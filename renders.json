@@ -1,5 +1,5 @@
 {
- "at": 1797549766,
+ "at": 1797549861,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -32,14 +32,6 @@
    "start": 1797547364,
    "slut": 1797547370,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
-   "vad": "render",
-   "koad": 1797546944,
-   "start": 1797547276,
-   "slut": 1797547357,
-   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
@@ -116,7 +108,9 @@
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken --de",
    "vad": "förhandsvisning",
    "koad": 1797547640,
-   "start": 1797547671
+   "start": 1797547671,
+   "slut": 1797549860,
+   "kod": 0
   },
   {
    "text": "avsnitt/095-fruktsallad/scener/stills.sh",
