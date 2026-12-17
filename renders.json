@@ -1,5 +1,5 @@
 {
- "at": 1797545931,
+ "at": 1797546116,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh --de",
@@ -7,14 +7,6 @@
    "koad": 1797544654,
    "start": 1797544654,
    "slut": 1797544824,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
-   "vad": "render",
-   "koad": 1797544666,
-   "start": 1797544666,
-   "slut": 1797544705,
    "kod": 0
   },
   {
@@ -77,7 +69,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797545174,
-   "start": 1797545205
+   "start": 1797545205,
+   "slut": 1797546116,
+   "kod": 0
   },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
