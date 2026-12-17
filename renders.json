@@ -1,14 +1,6 @@
 {
- "at": 1797523496,
+ "at": 1797523512,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/aubergine",
-   "vad": "render",
-   "koad": 1797521365,
-   "start": 1797521365,
-   "slut": 1797521402,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/raket",
    "vad": "render",
@@ -140,7 +132,9 @@
    "text": "produktion/youtube/shorts/gissa/bondgarden/far --en",
    "vad": "render",
    "koad": 1797523442,
-   "start": 1797523442
+   "start": 1797523442,
+   "slut": 1797523511,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/hast",
