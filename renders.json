@@ -1,5 +1,5 @@
 {
- "at": 1797518682,
+ "at": 1797518691,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797516273,
    "start": 1797516739,
    "slut": 1797517720,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797516682,
-   "start": 1797516682,
-   "slut": 1797516726,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797518680,
-   "start": 1797518680
+   "start": 1797518680,
+   "slut": 1797518690,
+   "kod": 0
   }
  ]
 }
