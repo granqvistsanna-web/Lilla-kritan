@@ -1,4 +1,4 @@
-# 096 – bildlista (grind 2, föreslagen 2026-12-17)
+# 096 – bildlista (grind 2, ✅ godkänd av Sanna 2026-12-17: *"Approve, try A"*)
 
 **Ingen ny sak behövs.** Allt finns eller ritas i kod. Två saker byts mot manuset (hinken och handduken, se nedan), och en ny bild är **valfri**: elefantens lyfta snabel, om sprutet i kod inte räcker.
 
@@ -56,7 +56,7 @@ Leverans för B: tagningarna i `assets/karaktarer/elefanten-elsa/premium/origina
 ## Kritans två teckningar
 
 1. **Hinken:** `hink-bla-kontur.json`, finns.
-2. **Handduken:** ny kontur ur `handduk-rutig-utan-knopp-tunn.png` (`verktyg/kontur.py … --mitt`) och 2–3 rutstreck.
+2. **Handduken:** `assets/rekvisita/handduk/cut/handduk-rutig-utan-knopp-kontur.json` (gjord 2026-12-17, `--krymp 8 --mitt`, 175 stödpunkter, bbox [13, 65, 513, 956], mitt [269, 764]). Ytterkonturen; 2–3 rutstreck läggs till som egna `drag` i grind 5.
 
 Båda fylls i inifrån enligt `kritan-ritar`.
 
