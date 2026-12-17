@@ -1,14 +1,6 @@
 {
- "at": 1797551143,
+ "at": 1797551166,
  "jobb": [
-  {
-   "text": "avsnitt/020-grisen-badar/scener/badet --de",
-   "vad": "kort bit",
-   "koad": 1797545515,
-   "start": 1797547671,
-   "slut": 1797548178,
-   "kod": 0
-  },
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
    "vad": "förhandsvisning",
@@ -29,7 +21,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "render",
    "koad": 1797547603,
-   "start": 1797551122
+   "start": 1797551122,
+   "slut": 1797551165,
+   "kod": 0
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
