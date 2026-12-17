@@ -1,14 +1,6 @@
 {
- "at": 1797497965,
+ "at": 1797498168,
  "jobb": [
-  {
-   "text": "avsnitt/089-baten-guppar/scener/havet",
-   "vad": "förhandsvisning",
-   "koad": 1797495044,
-   "start": 1797495044,
-   "slut": 1797495050,
-   "kod": 0
-  },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kontroll",
@@ -125,7 +117,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kontroll",
    "koad": 1797497963,
-   "start": 1797497963
+   "start": 1797497963,
+   "slut": 1797498167,
+   "kod": 0
   }
  ]
 }
