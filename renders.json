@@ -1,5 +1,5 @@
 {
- "at": 1797539805,
+ "at": 1797539914,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1797539774,
    "start": 1797539804
+  },
+  {
+   "text": "avsnitt/078-raven-och-paraplyet-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797539914
   }
  ]
 }
