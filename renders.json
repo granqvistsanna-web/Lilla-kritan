@@ -1,5 +1,5 @@
 {
- "at": 1797536641,
+ "at": 1797536646,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -31,14 +31,6 @@
    "koad": 1797535724,
    "start": 1797535799,
    "slut": 1797535824,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/frukost/kanelbulle",
-   "vad": "render",
-   "koad": 1797535735,
-   "start": 1797535735,
-   "slut": 1797535774,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797536639,
-   "start": 1797536639
+   "start": 1797536639,
+   "slut": 1797536645,
+   "kod": 0
   }
  ]
 }
