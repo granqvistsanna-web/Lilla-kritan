@@ -18069,11 +18069,11 @@
   "approved": 1797450686757
  },
  "027-pl": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/027-pl-1216-2048.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/027-pl-1217-1613.mp4",
   "duration": 263.9,
-  "rendered": "2026-12-16 20:49 (polsk förhandsvisning (--snabb), utan intro, Julia; zebrans hej då bytt mot ordlöst läte)",
-  "file": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-pl-snabb.mp4",
-  "status": "klar",
+  "rendered": "2026-12-17 16:13 (slutrendering)",
+  "file": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-pl.mp4",
+  "status": "granska",
   "name": "027 Zebran plockar undan (PL)",
   "approved": 1797450682875
  },
