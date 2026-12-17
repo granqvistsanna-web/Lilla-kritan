@@ -17936,11 +17936,11 @@
   "approved": 1797406618033
  },
  "080-pl": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/080-pl-1216-1814.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/080-pl-1217-1025.mp4",
   "duration": 297.2,
-  "rendered": "2026-12-16 18:14 (polska rader rättade efter QA 16/12: rad 09, 38)",
+  "rendered": "2026-12-17 10:26 (slutrendering)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-pl.mp4",
-  "status": "klar",
+  "status": "granska",
   "approved": 1797429072625
  },
  "066-pl": {
