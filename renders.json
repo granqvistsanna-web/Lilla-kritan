@@ -1,14 +1,6 @@
 {
- "at": 1797533034,
+ "at": 1797533038,
  "jobb": [
-  {
-   "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
-   "vad": "kontroll",
-   "koad": 1797530150,
-   "start": 1797530150,
-   "slut": 1797531101,
-   "kod": 0
-  },
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "render.mjs",
    "vad": "render",
    "koad": 1797533032,
-   "start": 1797533032
+   "start": 1797533032,
+   "slut": 1797533038,
+   "kod": 0
   }
  ]
 }
