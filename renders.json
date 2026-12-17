@@ -1,14 +1,6 @@
 {
- "at": 1797494905,
+ "at": 1797494926,
  "jobb": [
-  {
-   "text": "avsnitt/066-kaninen-och-vanten-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797472517,
-   "start": 1797472667,
-   "slut": 1797472829,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "förhandsvisning",
    "koad": 1797494903,
-   "start": 1797494903
+   "start": 1797494903,
+   "slut": 1797494926,
+   "kod": 0
   }
  ]
 }
