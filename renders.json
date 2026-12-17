@@ -1,5 +1,5 @@
 {
- "at": 1797528217,
+ "at": 1797528614,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -120,6 +120,12 @@
    "start": 1797528204,
    "slut": 1797528216,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
+   "vad": "render",
+   "koad": 1797528614,
+   "start": 1797528614
   }
  ]
 }
