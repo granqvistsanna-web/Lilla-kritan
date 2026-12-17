@@ -1,5 +1,5 @@
 {
- "at": 1797535617,
+ "at": 1797535618,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
@@ -136,6 +136,12 @@
    "start": 1797535578,
    "slut": 1797535616,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/apelsin",
+   "vad": "render",
+   "koad": 1797535616,
+   "start": 1797535616
   }
  ]
 }
