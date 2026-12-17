@@ -1,5 +1,5 @@
 {
- "at": 1797545222,
+ "at": 1797545240,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797542381,
    "start": 1797542381,
    "slut": 1797544620,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen --de",
-   "vad": "kort bit",
-   "koad": 1797544116,
-   "start": 1797544161,
-   "slut": 1797544353,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797545058,
-   "start": 1797545058
+   "start": 1797545058,
+   "slut": 1797545239,
+   "kod": 1
   },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
