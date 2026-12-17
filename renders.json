@@ -1,5 +1,5 @@
 {
- "at": 1797526975,
+ "at": 1797526977,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
@@ -7,14 +7,6 @@
    "koad": 1797524902,
    "start": 1797524902,
    "slut": 1797525015,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
-   "vad": "render",
-   "koad": 1797525001,
-   "start": 1797525001,
-   "slut": 1797525009,
    "kod": 0
   },
   {
@@ -124,7 +116,10 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/storyboard/bygg.mjs",
    "vad": "render",
-   "koad": 1797526974
+   "koad": 1797526974,
+   "start": 1797526974,
+   "slut": 1797526974,
+   "kod": 1
   }
  ]
 }
