@@ -1,5 +1,5 @@
 {
- "at": 1797509331,
+ "at": 1797509343,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/storyboard/bygg.mjs",
@@ -120,6 +120,11 @@
    "start": 1797508815,
    "slut": 1797509331,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
+   "vad": "kontroll",
+   "koad": 1797509343
   }
  ]
 }
