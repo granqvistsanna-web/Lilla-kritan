@@ -1,5 +1,5 @@
 {
- "at": 1797540700,
+ "at": 1797540702,
  "jobb": [
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken/stillbilder.mjs",
    "vad": "render",
-   "koad": 1797540700
+   "koad": 1797540700,
+   "start": 1797540700
   }
  ]
 }
