@@ -271,7 +271,7 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
   <section class="view" id="v-todo" hidden>
     <div class="vhead"><div><h1>Att göra</h1><p class="lead" id="todoLead"></p></div>
       <button class="btn ghost" id="copyAllBtn" type="button">Kopiera all feedback</button></div>
-    <div class="panel" id="todoBody"></div>
+    <div id="todoBody"></div>
   </section>
 
   <section class="view" id="v-publicera" hidden>
@@ -539,10 +539,18 @@ function itemRow(i, withDel) {
 const bySec = (a, b) => (a.sec - b.sec) || ((a.at || 0) - (b.at || 0));
 function renderTodo() {
   const open = openItems().filter(i => !isShort(i.ep)), eps = [...new Set(open.map(i => i.ep))].map(id => ({ id })).sort(byType);
-  $("#todoLead").textContent = !loaded ? "Laddar…" : open.length ? `${open.length} öppna i ${eps.length} ${eps.length === 1 ? "video" : "videor"}. Bocka av när det är fixat.` : "";
-  put($("#todoBody"), eps.length ? eps.map(e => `<div class="todo-ep"><h3><button type="button" data-go="${esc(e.id)}">${esc(titleOf(e.id))}</button><span class="dot ${statusOf(e.id)}"></span><span class="cnt">${open.filter(i => i.ep === e.id).length}</span></h3>
+  const nPagar = ALL.filter(e => !isBg(e.id) && statusOf(e.id) === "pagar").length, nPlan = ALL.filter(e => !isBg(e.id) && statusOf(e.id) === "plan").length;
+  $("#todoLead").textContent = !loaded ? "Laddar…" : `${open.length} öppna i ${eps.length} ${eps.length === 1 ? "video" : "videor"}, ${nPagar} pågår, ${nPlan} planerade.`;
+  const fb = eps.length ? eps.map(e => `<div class="todo-ep"><h3><button type="button" data-go="${esc(e.id)}">${esc(titleOf(e.id))}</button><span class="dot ${statusOf(e.id)}"></span><span class="cnt">${open.filter(i => i.ep === e.id).length}</span></h3>
     ${open.filter(i => i.ep === e.id).sort(bySec).map(i => itemRow(i, false)).join("")}</div>`).join("")
-    : `<div class="empty">${loaded ? "Ingen öppen feedback. Allt är fixat." : "Laddar…"}</div>`);
+    : `<div class="empty">${loaded ? "Ingen öppen feedback. Allt är fixat." : "Laddar…"}</div>`;
+  // Pågående och planerade videor (även shorts), under feedbacken
+  const wip = [["pagar", "Pågår"], ["plan", "Planerade"]].map(([st, n]) => [n, ALL.filter(e => !isBg(e.id) && statusOf(e.id) === st).sort(byType)]).filter(g => g[1].length);
+  put($("#todoBody"), `<h2 class="sec">Öppen feedback <span class="cnt">${open.length || ""}</span></h2><div class="panel">${fb}</div>`
+    + wip.map(([n, list]) => `<h2 class="sec">${n} <span class="cnt">${list.length}</span></h2><div class="panel"><div class="rows">${list.map(e => { const d = rDate(V(e.id).rendered), c = openItems().filter(i => i.ep === e.id).length;
+      return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num">${esc(e.id)}</span><span class="name">${esc(shortName(e.id))}</span>
+      <span class="st"><span class="dot ${statusOf(e.id)}"></span>${esc(statusText(e.id))}</span><span class="when">${d ? esc(when(d, true)) : "–"}</span>
+      <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join("")}</div></div>`).join(""));
 }
 // Att publicera: approved videos (status klar), oldest approval first = the publishing queue
 const approvedAt = id => V(id).approved || +(rDate(V(id).rendered) || 0);
