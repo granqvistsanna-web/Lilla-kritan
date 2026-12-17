@@ -1,5 +1,5 @@
 {
- "at": 1797535822,
+ "at": 1797535824,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797535478,
    "start": 1797535658,
    "slut": 1797535694,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/banan",
-   "vad": "render",
-   "koad": 1797535478,
-   "start": 1797535538,
-   "slut": 1797535578,
    "kod": 0
   },
   {
@@ -106,7 +98,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797535724,
-   "start": 1797535799
+   "start": 1797535799,
+   "slut": 1797535824,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/raket",
