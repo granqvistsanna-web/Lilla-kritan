@@ -1,5 +1,5 @@
 {
- "at": 1797524712,
+ "at": 1797524716,
  "jobb": [
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
@@ -7,14 +7,6 @@
    "koad": 1797523350,
    "start": 1797524359,
    "slut": 1797524373,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-liggande/intro",
-   "vad": "render",
-   "koad": 1797523358,
-   "start": 1797524158,
-   "slut": 1797524187,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "produktion/youtube/shorts/gissa/fordon/bat",
    "vad": "render",
    "koad": 1797524614,
-   "start": 1797524614
+   "start": 1797524614,
+   "slut": 1797524715,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/bat --en",
