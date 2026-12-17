@@ -1,5 +1,5 @@
 {
- "at": 1797483979,
+ "at": 1797483999,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -126,6 +126,11 @@
    "vad": "sätter ihop",
    "koad": 1797483979,
    "start": 1797483979
+  },
+  {
+   "text": "avsnitt/072-kaninen-och-isen-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797483998
   }
  ]
 }
