@@ -1,14 +1,6 @@
 {
- "at": 1797544648,
+ "at": 1797544650,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797541854,
-   "start": 1797541929,
-   "slut": 1797542381,
-   "kod": 137
-  },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "förhandsvisning",
@@ -117,7 +109,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797544612,
-   "start": 1797544612
+   "start": 1797544612,
+   "slut": 1797544649,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
