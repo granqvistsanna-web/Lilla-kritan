@@ -1,5 +1,5 @@
 {
- "at": 1797535799,
+ "at": 1797535801,
  "jobb": [
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
@@ -113,7 +113,8 @@
   {
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
    "vad": "render",
-   "koad": 1797535724
+   "koad": 1797535724,
+   "start": 1797535799
   },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/raket",
