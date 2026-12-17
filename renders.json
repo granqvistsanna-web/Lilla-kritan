@@ -1,5 +1,5 @@
 {
- "at": 1797527059,
+ "at": 1797527571,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/skogen/bi",
@@ -120,6 +120,12 @@
    "start": 1797527026,
    "slut": 1797527058,
    "kod": 1
+  },
+  {
+   "text": "avsnitt/100-kulan-rullar-i-boken/storyboard/bygg.mjs",
+   "vad": "render",
+   "koad": 1797527570,
+   "start": 1797527570
   }
  ]
 }
