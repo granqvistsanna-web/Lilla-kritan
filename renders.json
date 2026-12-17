@@ -1,14 +1,6 @@
 {
- "at": 1797535810,
+ "at": 1797535822,
  "jobb": [
-  {
-   "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797535204,
-   "start": 1797535355,
-   "slut": 1797535537,
-   "kod": 1
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "produktion/youtube/shorts/gissa/djur/pafagel",
    "vad": "render",
    "koad": 1797535771,
-   "start": 1797535771
+   "start": 1797535771,
+   "slut": 1797535821,
+   "kod": 0
   },
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
