@@ -1,5 +1,5 @@
 {
- "at": 1797535204,
+ "at": 1797535227,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -15,14 +15,6 @@
    "koad": 1797532252,
    "start": 1797533021,
    "slut": 1797533025,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
-   "vad": "render",
-   "koad": 1797532822,
-   "start": 1797532958,
-   "slut": 1797533006,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "förhandsvisning",
    "koad": 1797535012,
-   "start": 1797535012
+   "start": 1797535012,
+   "slut": 1797535227,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/lekplatsen/hink",
