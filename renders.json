@@ -1,14 +1,6 @@
 {
- "at": 1797525377,
+ "at": 1797525470,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/cykel",
-   "vad": "render",
-   "koad": 1797524779,
-   "start": 1797524824,
-   "slut": 1797524882,
-   "kod": 0
-  },
   {
    "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/tittut/bondgarden/fordon",
    "vad": "render",
    "koad": 1797525247,
-   "start": 1797525247
+   "start": 1797525247,
+   "slut": 1797525470,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
