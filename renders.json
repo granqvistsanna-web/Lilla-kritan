@@ -1,5 +1,5 @@
 {
- "at": 1797547365,
+ "at": 1797547370,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797545174,
    "start": 1797545205,
    "slut": 1797546116,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
-   "vad": "render",
-   "koad": 1797545337,
-   "start": 1797545518,
-   "slut": 1797545557,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "render",
    "koad": 1797546686,
-   "start": 1797547364
+   "start": 1797547364,
+   "slut": 1797547370,
+   "kod": 1
   },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh",
