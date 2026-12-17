@@ -1,14 +1,6 @@
 {
- "at": 1797484941,
+ "at": 1797485134,
  "jobb": [
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py",
-   "vad": "render",
-   "koad": 1797459324,
-   "start": 1797459324,
-   "slut": 1797459463,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797484939,
-   "start": 1797484939
+   "start": 1797484939,
+   "slut": 1797485134,
+   "kod": 0
   }
  ]
 }
