@@ -1,5 +1,5 @@
 {
- "at": 1797548981,
+ "at": 1797549252,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -16,14 +16,6 @@
    "start": 1797547371,
    "slut": 1797547409,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797546369,
-   "start": 1797547093,
-   "slut": 1797547275,
-   "kod": 1
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -176,7 +168,9 @@
    "text": "avsnitt/020-grisen-badar/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1797548905,
-   "start": 1797548905
+   "start": 1797548905,
+   "slut": 1797549252,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099.mp4",
