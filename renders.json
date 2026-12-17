@@ -1,5 +1,5 @@
 {
- "at": 1797528099,
+ "at": 1797528108,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
@@ -120,6 +120,11 @@
    "start": 1797528092,
    "slut": 1797528098,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken/stillbilder.mjs",
+   "vad": "render",
+   "koad": 1797528108
   }
  ]
 }
