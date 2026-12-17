@@ -1,5 +1,5 @@
 {
- "at": 1797547095,
+ "at": 1797547099,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
@@ -162,6 +162,11 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "render",
    "koad": 1797546976
+  },
+  {
+   "text": "avsnitt/094-frukten-dansar/scener/frukten",
+   "vad": "förhandsvisning",
+   "koad": 1797547099
   }
  ]
 }
