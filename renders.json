@@ -1,5 +1,5 @@
 {
- "at": 1797544889,
+ "at": 1797544977,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -126,6 +126,11 @@
    "vad": "render",
    "koad": 1797544872,
    "start": 1797544872
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
+   "vad": "förhandsvisning",
+   "koad": 1797544977
   }
  ]
 }
