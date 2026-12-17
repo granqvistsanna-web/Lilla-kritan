@@ -1,5 +1,5 @@
 {
- "at": 1797525092,
+ "at": 1797525122,
  "jobb": [
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
@@ -7,14 +7,6 @@
    "koad": 1797524392,
    "start": 1797524783,
    "slut": 1797524797,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
-   "vad": "render",
-   "koad": 1797524493,
-   "start": 1797524779,
-   "slut": 1797524783,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/skogen/bi",
    "vad": "render",
    "koad": 1797525072,
-   "start": 1797525072
+   "start": 1797525072,
+   "slut": 1797525121,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/skogen/bi --en",
