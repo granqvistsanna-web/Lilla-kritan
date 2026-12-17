@@ -1,5 +1,5 @@
 {
- "at": 1797524229,
+ "at": 1797524230,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/grind2/p.mjs",
@@ -141,6 +141,12 @@
    "start": 1797524213,
    "slut": 1797524228,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-liggande/outro --en",
+   "vad": "render",
+   "koad": 1797524228,
+   "start": 1797524228
   }
  ]
 }
