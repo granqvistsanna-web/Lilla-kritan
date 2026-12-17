@@ -11,8 +11,8 @@ Idé: researchen om amerikansk barn-YouTube 2026-12-17 (`produktion/youtube/kana
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-17 (*"Ja, godkänt"*), förslagen under Öppet gäller tills annat sägs | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | ✅ godkänd av Sanna 2026-12-17 (*"Approve, try A"*): ingen ny sak, `hink-bla` och den rosa rutiga handduken; sprutet görs i kod (A) | [`bildlista.md`](bildlista.md) |
 | 3 · Röst | ✅ godkänd av Sanna 2026-12-17 (*"Approve the voice"*). Inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 92 s), delad i 46 filer i `assets/ljud/roster/motsatser-i-boken/`. 07, 08, 11 och 12 omklippta samma dag: *"upp"* ur raden före låg i början av 08 och 12 (12 börjar efter andningen). Whisper-koll och QA:s röstkoll: alla rader stämmer. | `produktion/ljud-original/roster/motsatser-i-boken/tagning-1.mp3`, [`ljud/provlyssna-096-rost.m4a`](ljud/provlyssna-096-rost.m4a) |
-| 4 · Ljud | inte börjad | – |
-| 5 · Animatik | inte börjad | – |
+| 4 · Ljud | ✅ godkänd av Sanna 2026-12-17 (*"Yes, go on"*): allt finns i ljudbanken, inga nya ljud | listan under *Ljud (grind 4)* |
+| 5 · Animatik | ⏳ 2026-12-17: 48 stillbilder i three.js-boken (091:s lekplats, blå pärm), 3:16.5 utan intro och outro, med Malins röst, ljuden och lekplatsljudet. Elefanten 0,34, kycklingen 0,17 (öppet 2). Sprutet A i kod. Väntar på Sanna | [`storyboard/storyboard.md`](storyboard/storyboard.md), [kontaktark](storyboard/kontaktark.jpg), `storyboard/animatik.mp4`, feedbacksidan #096 |
 | 6 · Scenen | inte börjad | – |
 
 ## Kort

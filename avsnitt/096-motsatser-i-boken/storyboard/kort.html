@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>096 – korten till storyboarden, grind 5</title>
+<!-- Platta stillbilder (en liten tablå per kort) med de riktiga v2-riggarna (elefanten, kycklingen), hink-bla och den rosa handduken,
+     vatten, sand och droppar i kod. window.visa(namn). Kortet är 1920 × 1080, foten i (960, 1008), 1350 px per världsenhet
+     (hälften av 091:s 2700, så att kycklingen på elefantens huvud får plats). Serveras från repots rot av bygg.mjs -->
+<style>html,body{margin:0;background:transparent}svg{display:block;width:1920px;height:1080px}</style>
+<script src="/verktyg/blinka.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+</head><body>
+<svg id="s" viewBox="0 0 1920 1080">
+  <g id="kam" transform="translate(960 540) scale(0.9) translate(-600 -360)"><g id="bak"></g><g id="mitt"></g><g id="fram"></g><g id="ov"></g></g>
+</svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg', R = '/assets/rekvisita/', U = 1500, MX = 600, MY = 880;
+const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+const $ = id => document.getElementById(id);
+const X = dx => MX + dx * U, Y = dy => MY - dy * U;
+const EH = 0.34, CH = 0.17;   // elefanten ca 2 gånger kycklingen (öppet 2)
+let E, K, GE, GK, ES, KS;
+const ETOPP = 125, KTOPP = 72, KRONA = 176, SNABEL = [612, 628];   // riggens px: toppen, elefantens hjässa, snabelns spets
+
+// ---------- figurerna ----------
+const ans = (L, n = 'glad', k = 0.6, titt) => { const f = L.blanda('neutral', n, k); return titt ? { ...f, titt } : f; };
+const pose = (L, n = 'neutral', mer = {}) => ({ ...L.POSE0, ...(L.POSER[n] || {}), ...mer });
+function fig(L, G, S, lager, dx, dy, f, p, spegel = 1) {
+  $(lager).appendChild(G); G.style.display = '';
+  G.setAttribute('transform', `translate(${X(dx)} ${Y(dy)}) scale(${S * spegel} ${S}) translate(-512 ${-L.FOTTER})`); L.rita(G, f, p);
+}
+const ele = (dx, f, p, o = {}) => fig(E, GE, ES, o.lager || 'mitt', dx, o.dy || 0, f, p, o.spegel);
+const kyc = (dx, f, p, o = {}) => fig(K, GK, KS, o.lager || 'fram', dx, o.dy || 0, f, p, o.spegel);
+const snabel = dx => [X(dx) + (SNABEL[0] - 512) * ES, MY - (E.FOTTER - SNABEL[1]) * ES];
+const hjassa = (dx, sank = 0) => (E.FOTTER - KRONA) * ES / U - sank;
+
+// ---------- saker ----------
+async function bild(url) { const im = new Image(); im.src = url; await im.decode(); return im; }
+let HINK, DUK, HKONTUR, DKONTUR;
+const HY0 = 70, HY1 = 947, HH = 0.085;   // hinkens alfa (px) och höjd i världen
+function hink(dx, lage = 'tom', o = {}) {   // lage: tom, sand, vatten, ingen (bara hinken), kontur
+  const s = (o.h || HH) * U / (HY1 - HY0), g = el('g', { transform: `translate(${X(dx)} ${Y(o.dy || 0)}) rotate(${o.rot || 0}) scale(${s}) translate(-512 ${-HY1})` }, $(o.lager || 'mitt'));
+  if (lage === 'kontur') { for (const d of HKONTUR) el('path', { d, fill: 'none', stroke: '#3a2a20', 'stroke-width': 15, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g); return g; }
+  el('image', { href: HINK, width: 1024, height: 1024 }, g);
+  if (lage === 'tom') el('ellipse', { cx: 512, cy: 374, rx: 292, ry: 34, fill: '#1E4C78' }, g);
+  if (lage === 'sand') { el('ellipse', { cx: 512, cy: 374, rx: 292, ry: 34, fill: '#D9B46A' }, g);
+    el('path', { d: 'M230 378 C300 250 420 205 512 205 C610 205 720 250 794 378 Z', fill: '#E8C77E', stroke: '#FFFDF6', 'stroke-width': 12 }, g);
+    for (const [x, y] of [[420, 300], [560, 270], [640, 330], [480, 340]]) el('circle', { cx: x, cy: y, r: 9, fill: '#C9A15A' }, g); }
+  if (lage === 'vatten') { el('ellipse', { cx: 512, cy: 374, rx: 292, ry: 34, fill: '#7EC8F0' }, g);
+    for (const [x, w] of [[400, 70], [600, 50]]) el('path', { d: `M${x - w} 372 Q${x} 360 ${x + w} 372`, stroke: '#fff', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' }, g); }
+  return g;
+}
+function sandkaka(dx) {   // hinkens form upp och ner, i sand
+  const s = HH * U / (HY1 - HY0), g = el('g', { transform: `translate(${X(dx)} ${Y(0)}) scale(${s}) translate(-512 -947)` }, $('mitt'));
+  el('path', { d: 'M222 400 L802 400 L858 935 L166 935 Z', fill: '#E8C77E', stroke: '#FFFDF6', 'stroke-width': 16, 'stroke-linejoin': 'round' }, g);
+  el('path', { d: 'M190 700 L834 700', stroke: '#C9A15A', 'stroke-width': 10 }, g);
+}
+const DH = 0.12, DY0 = 65, DY1 = 1020;   // handduken
+function handduk(dx, dy = 0, o = {}) {
+  const s = (o.h || DH) * U / (DY1 - DY0), g = el('g', { transform: `translate(${X(dx)} ${Y(dy)}) rotate(${o.rot || 0}) scale(${s}) translate(-269 ${-DY1})` }, $(o.lager || 'fram'));
+  if (o.kontur) el('path', { d: DKONTUR, fill: 'none', stroke: '#3a2a20', 'stroke-width': 18, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  else el('image', { href: DUK, width: 538, height: 1033 }, g);
+}
+const droppe = (x, y, k = 1) => el('path', { d: `M${x} ${y - 15 * k} Q${x + 11 * k} ${y + 2} ${x} ${y + 9 * k} Q${x - 11 * k} ${y + 2} ${x} ${y - 15 * k} Z`, fill: '#4FA9E0', stroke: '#EAF6FD', 'stroke-width': 1.5 }, $('ov'));
+function droppar(cx, cy, r, n = 9, k = 1.2, ut = 0) { for (let i = 0; i < n; i++) { const a = i * 2.39, rr = r * (0.35 + 0.65 * ((i * 0.618) % 1)); droppe(cx + Math.cos(a) * rr * (1 + ut), cy + Math.sin(a) * rr * 0.8, k); } }
+function stral(a, b, hojd = 120) {   // vattenbågen ur snabeln
+  const d = `M${a[0]} ${a[1]} Q${(a[0] + b[0]) / 2} ${Math.min(a[1], b[1]) - hojd} ${b[0]} ${b[1]}`;
+  el('path', { d, stroke: '#7EC8F0', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round' }, $('ov'));
+  el('path', { d, stroke: '#EAF6FD', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round', opacity: 0.9 }, $('ov'));
+}
+function burr(dx, dy) { const cx = X(dx), cy = Y(dy + CH * 0.5); for (let i = 0; i < 10; i++) { const a = i * 0.63 - 0.4, r = CH * U * 0.47;
+  el('path', { d: `M${cx + Math.cos(a) * r} ${cy - Math.sin(a) * r * 1.05} l${Math.cos(a) * 14} ${-Math.sin(a) * 14}`, stroke: '#E8B92E', 'stroke-width': 5, 'stroke-linecap': 'round' }, $('ov')); } }
+
+async function bygg() {
+  E = await v2rigg('elefanten-elsa'); K = await v2rigg('kycklingen-pip');
+  GE = E.figur(512, E.FOTTER, 1, $('mitt')); GK = K.figur(512, K.FOTTER, 1, $('fram'));
+  for (const G of [GE, GK]) G.querySelector('.skugga')?.setAttribute('visibility', 'hidden');
+  ES = EH * U / (E.FOTTER - ETOPP); KS = CH * U / (K.FOTTER - KTOPP);
+  HINK = R + 'hink-bla/cut/hink-bla.png'; DUK = R + 'handduk/cut/handduk-rutig-utan-knopp-tunn.png';
+  HKONTUR = (await (await fetch(R + 'hink-bla/cut/hink-bla-kontur.json')).json()).drag;
+  DKONTUR = (await (await fetch(R + 'handduk/cut/handduk-rutig-utan-knopp-kontur.json')).json()).d;
+}
+
+const HEJ = { armar: [104, 8] }, HEJV = { armar: [8, 104] };
+window.visa = n => {
+  for (const id of ['bak', 'mitt', 'fram', 'ov']) for (const c of [...$(id).children]) if (c !== GE && c !== GK) c.remove();
+  GE.style.display = GK.style.display = 'none';
+  const e = E, k = K;
+  switch (n) {
+    // ---- en figur ----
+    case 'e-hej': ele(0, ans(e, 'glad'), pose(e, 'neutral', HEJ)); break;
+    case 'e-glad': ele(0, ans(e, 'jatteglad', 1), pose(e)); break;
+    case 'k-hej': kyc(0, ans(k, 'glad'), pose(k, 'neutral', HEJ)); break;
+    case 'k-glad': kyc(0, ans(k, 'jatteglad', 1), pose(k, 'hurra')); break;
+    case 'k-ga': kyc(0, ans(k, 'glad', 0.6, [12, -4]), pose(k, 'hoger')); break;
+    case 'k-stege': kyc(0, ans(k, 'glad', 0.6, [6, -10]), pose(k, 'nar', { rikt: 0.6 })); break;
+    case 'k-topp': kyc(0, ans(k, 'jatteglad', 1), pose(k, 'sitter', { armar: [60, 60], rikt: -0.6 })); break;
+    case 'k-sand': kyc(0, ans(k, 'skrattar', 1), pose(k, 'sitter', { armar: [70, 70] })); break;
+    case 'k-pekar': kyc(0, ans(k, 'glad', 0.6, [12, -6]), pose(k, 'pekar')); break;
+    // ---- elefanten och kycklingen ----
+    case 'ek-ora': kyc(-0.075, ans(k, 'glad', 0.6, [-6, 0]), pose(k, 'neutral', HEJV), { lager: 'bak', dy: 0.14 }); ele(0.03, ans(e, 'glad'), pose(e)); break;
+    case 'ek-glad': ele(0.12, ans(e, 'glad'), pose(e)); kyc(-0.12, ans(k, 'glad'), pose(k)); break;
+    case 'ek-hej': ele(0.12, ans(e, 'glad'), pose(e, 'neutral', HEJ)); kyc(-0.12, ans(k, 'glad'), pose(k, 'neutral', HEJV)); break;
+    case 'ek-huka': ele(0.05, ans(e, 'glad', 0.6, [-10, 6]), pose(e, 'huka', { armar: [10, 30] })); kyc(-0.11, ans(k, 'glad'), pose(k, 'neutral', { armar: [40, 40] })); break;
+    case 'ek-lyft': ele(0.0, ans(e, 'jatteglad', 1, [0, -10]), pose(e, 'strack', { upp: 0.6 })); kyc(0.0, ans(k, 'jatteglad', 1), pose(k, 'hurra'), { dy: hjassa(0) + 0.06 }); break;
+    case 'ek-ner': ele(0.05, ans(e, 'glad', 0.6, [-10, 6]), pose(e, 'ner', { armar: [-10, -10] })); kyc(-0.09, ans(k, 'glad'), pose(k)); break;
+    case 'ek-huvud': ele(0.0, ans(e, 'glad', 0.6, [0, -8]), pose(e, 'neutral')); kyc(0.0, ans(k, 'jatteglad', 1), pose(k, 'sitter', HEJ), { dy: hjassa(0, 0.035) }); break;
+    case 'ek-huvud-klapp': ele(0.0, ans(e, 'glad', 0.6, [0, -8]), pose(e, 'neutral')); kyc(0.0, ans(k, 'skrattar', 1), pose(k, 'sitter', { armar: [80, 80] }), { dy: hjassa(0, 0.035) }); break;
+    // ---- hinken ----
+    case 'hink': hink(0, 'ingen'); break;
+    case 'hink-kontur': hink(0, 'kontur'); break;
+    case 'hink-vatten': hink(0, 'vatten'); break;
+    case 'k-hink': kyc(-0.06, ans(k, 'jatteglad', 1), pose(k, 'nar', { rikt: 0.5 })); hink(0.065, 'tom', { lager: 'fram' }); break;
+    case 'k-hink-tom': kyc(-0.06, ans(k, 'nyfiken', 1, [10, 12]), pose(k, 'ner', { luta: 6, rikt: 0.5 })); hink(0.065, 'tom', { lager: 'fram' }); break;
+    case 'k-hink-sand': kyc(-0.06, ans(k, 'glad', 0.6, [10, 8]), pose(k, 'nar', { rikt: 0.5, armar: [0, 30] })); hink(0.065, 'sand', { lager: 'fram' }); break;
+    case 'k-full-sand': kyc(-0.06, ans(k, 'jatteglad', 1), pose(k, 'hurra')); hink(0.065, 'sand', { lager: 'fram' }); break;
+    case 'k-tippa': kyc(-0.09, ans(k, 'jatteglad', 1), pose(k, 'hurra')); sandkaka(0.02); hink(0.11, 'tom', { rot: 70, dy: 0.012, lager: 'fram' }); break;
+    case 'e-spruta-hink': ele(0.13, ans(e, 'glad', 0.6, [-12, 4]), pose(e, 'upp', { luta: -4, armar: [20, 20] })); hink(-0.1, 'vatten', { lager: 'fram' });
+      kyc(-0.22, ans(k, 'glad', 0.6, [10, 0]), pose(k)); stral(snabel(0.13), [X(-0.1), Y(HH * 0.6)], 90); break;
+    case 'ek-vat': ele(0.15, ans(e, 'glad', 0.6, [-12, -6]), pose(e, 'upp', { luta: -6 })); kyc(-0.12, ans(k, 'forvanad', 1), pose(k, 'neutral', { armar: [40, 40] }));
+      stral(snabel(0.15), [X(-0.12), Y(CH * 0.9)], 160); droppar(X(-0.12), Y(CH * 0.55), CH * U * 0.55, 12); break;
+    case 'k-vat': kyc(0, ans(k, 'forvanad', 1), pose(k, 'neutral', { armar: [40, 40] })); droppar(X(0), Y(CH * 0.55), CH * U * 0.55, 12); break;
+    case 'k-skaka': kyc(0, ans(k, 'fnissig', 1), pose(k, 'neutral', { armar: [50, 50], luta: 8 })); droppar(X(0), Y(CH * 0.5), CH * U * 0.75, 14, 1.1, 0.9); break;
+    // ---- handduken ----
+    case 'handduk': handduk(0); break;
+    case 'handduk-kontur': handduk(0, 0, { kontur: true }); break;
+    case 'k-handduk': kyc(-0.04, ans(k, 'jatteglad', 1), pose(k, 'nar', { rikt: 0.6 })); handduk(0.06, 0, { rot: 8 }); droppar(X(-0.04), Y(CH * 0.55), CH * U * 0.5, 6); break;
+    case 'k-torkar': kyc(0, ans(k, 'glad', 1, [0, 0]), pose(k, 'magen', { luta: 4 })); handduk(-0.05, CH * 0.45, { rot: 80, h: 0.1 }); break;
+    case 'k-torr': kyc(0, ans(k, 'jatteglad', 1), pose(k, 'hurra')); burr(0, 0); break;
+    case 'e-vat': ele(0, ans(e, 'skrattar', 1, [0, -12]), pose(e, 'upp', { luta: -4 })); stral(snabel(0), [X(-0.02), Y(EH * 0.95)], 200);
+      droppar(X(0), Y(EH * 0.6), EH * U * 0.45, 16, 1.4); break;
+    case 'e-droppar': ele(0, ans(e, 'glad', 0.6), pose(e)); droppar(X(0), Y(EH * 0.55), EH * U * 0.45, 14, 1.4); break;
+    case 'e-skaka': ele(0, ans(e, 'skrattar', 1), pose(e, 'neutral', { oron: [-25, -25] })); droppar(X(0), Y(EH * 0.6), EH * U * 0.8, 18, 1.4, 0.8); break;
+    case 'ek-torkar': ele(0.0, ans(e, 'glad', 1, [0, -10]), pose(e, 'neutral')); droppar(X(0.1), Y(EH * 0.5), EH * U * 0.25, 6, 1.4);
+      kyc(-0.07, ans(k, 'jatteglad', 1), pose(k, 'hurra', { rikt: 0.6 }), { dy: EH * 0.72 }); handduk(-0.0, EH * 0.8, { rot: 70, h: 0.1 }); break;
+    case 'ek-vila': ele(0.02, ans(e, 'somnig', 1), pose(e, 'sitter')); kyc(0.02, ans(k, 'glad', 1), pose(k, 'sitter'), { dy: 0.02 }); break;
+    case 'ek-gaspar': ele(0.08, ans(e, 'somnig', 1), pose(e, 'sitter', { armar: [60, 8] })); kyc(-0.14, ans(k, 'nyfiken', 1, [12, -4]), pose(k)); break;
+  }
+};
+bygg().then(() => { window.klar = true; }).catch(e => { document.title = 'FEL ' + e.message; console.error(e); });
+</script></body></html>
