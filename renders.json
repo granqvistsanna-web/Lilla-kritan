@@ -1,5 +1,5 @@
 {
- "at": 1797547525,
+ "at": 1797547567,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -44,14 +44,6 @@
    "koad": 1797545930,
    "start": 1797546276,
    "slut": 1797546483,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797546116,
-   "start": 1797546116,
-   "slut": 1797546273,
    "kod": 0
   },
   {
@@ -151,7 +143,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "render",
    "koad": 1797547483,
-   "start": 1797547514
+   "start": 1797547514,
+   "slut": 1797547566,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
