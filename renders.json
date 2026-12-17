@@ -1,14 +1,6 @@
 {
- "at": 1797506716,
+ "at": 1797507233,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/prov/gaffel",
-   "vad": "render",
-   "koad": 1797499828,
-   "start": 1797499828,
-   "slut": 1797499837,
-   "kod": 0
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/prov/gaffel",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797506714,
-   "start": 1797506714
+   "start": 1797506714,
+   "slut": 1797507233,
+   "kod": 0
   }
  ]
 }
