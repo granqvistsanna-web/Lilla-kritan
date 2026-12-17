@@ -15232,9 +15232,11 @@
   "duration": 26.0,
   "rendered": "2026-12-13 20:20 (utan flaggan)",
   "file": "produktion/youtube/shorts/gissa/arstider/snogubbe/snogubbe-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Rate mal: Ein Schneemann (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "publish": "2026-12-21 17:00",
+  "youtube": "https://youtube.com/shorts/zoizjKUCglo"
  },
  "gissa-anka-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-anka-de-1213-1454.mp4",
