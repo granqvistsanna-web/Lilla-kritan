@@ -1,14 +1,6 @@
 {
- "at": 1797503792,
+ "at": 1797503825,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/prov/gaffel",
-   "vad": "render",
-   "koad": 1797498632,
-   "start": 1797498632,
-   "slut": 1797498805,
-   "kod": 0
-  },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797503790,
-   "start": 1797503790
+   "start": 1797503790,
+   "slut": 1797503825,
+   "kod": 0
   }
  ]
 }
