@@ -18163,5 +18163,13 @@
   "file": "produktion/three-rum/popupbok/kedja-prov/kedja-prov.mp4",
   "status": "granska",
   "name": "Kedjereaktion i boken (prov)"
+ },
+ "090": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/090-1217-1735.mp4",
+  "duration": 201.6,
+  "rendered": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090.mp4",
+  "status": "granska",
+  "name": "Leoparden städar stallet i boken, slutfilm"
  }
 }
