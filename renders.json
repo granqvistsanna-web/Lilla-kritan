@@ -1,14 +1,6 @@
 {
- "at": 1797547099,
+ "at": 1797547275,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
-   "vad": "render",
-   "koad": 1797545078,
-   "start": 1797545243,
-   "slut": 1797545313,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -119,7 +111,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797546369,
-   "start": 1797547093
+   "start": 1797547093,
+   "slut": 1797547275,
+   "kod": 1
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
