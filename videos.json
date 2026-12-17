@@ -16216,11 +16216,11 @@
   "approved": 1797315454536
  },
  "085": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/085-1215-2150.mp4",
-  "duration": 153.3,
-  "rendered": "2026-12-15 21:51 (förhandsvisning 7: sandlåda med leksaker, raka klipp, stilla moln, mjukare ringdans)",
-  "file": "avsnitt/085-fyrkant-trekant-cirkel/film/forhandsvisning-085.mp4",
-  "status": "klar",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/085-1217-0256.mp4",
+  "duration": 160.0,
+  "rendered": "2026-12-17 02:57 (slutrendering)",
+  "file": "avsnitt/085-fyrkant-trekant-cirkel/film/avsnitt-085.mp4",
+  "status": "granska",
   "name": "Fyrkant, trekant, cirkel",
   "approved": 1797429494713
  },
