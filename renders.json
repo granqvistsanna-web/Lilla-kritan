@@ -1,14 +1,6 @@
 {
- "at": 1797523359,
+ "at": 1797523364,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797519898,
-   "start": 1797519898,
-   "slut": 1797519947,
-   "kod": 0
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "kontroll",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/bondgarden/ko --en",
    "vad": "render",
    "koad": 1797523282,
-   "start": 1797523282
+   "start": 1797523282,
+   "slut": 1797523360,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/grind2/p.mjs",
@@ -147,6 +141,12 @@
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/intro",
    "vad": "render",
    "koad": 1797523358
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/bondgarden/gris --en",
+   "vad": "render",
+   "koad": 1797523360,
+   "start": 1797523361
   }
  ]
 }
