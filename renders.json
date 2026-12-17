@@ -1,5 +1,5 @@
 {
- "at": 1797514933,
+ "at": 1797514954,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken/stillbilder.mjs",
@@ -120,6 +120,11 @@
    "start": 1797514924,
    "slut": 1797514933,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
+   "vad": "render",
+   "koad": 1797514954
   }
  ]
 }
