@@ -39,7 +39,7 @@
 39-kryper-in  [warm] Schön reinkuscheln, kleiner Igel.
 40-raven-baddar-om  [warm] Ein Blatt… zwei Blätter… drei Blätter. So!
 41-god-natt  [warm] Gute Nacht, kleiner Igel.
-42-ater-tyst  [warm] Mampf, mampf. Psst, ganz leise.
+42-ater-tyst  [warm] Mampf, mampf. Pst, ganz leise.
 43-hej-da-appeltraden  [warm] Tschüss, ihr Apfelbäume!
 44-hej-da-skottkarran  [playful] Tschüss, Schubkarre! Tschüss, Rechen!
 45-sov-gott  [warm] Tschüss, kleiner Igel. Schlaf schön.
