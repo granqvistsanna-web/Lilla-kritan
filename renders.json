@@ -1,14 +1,6 @@
 {
- "at": 1797527012,
+ "at": 1797527022,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/skogen/mus",
-   "vad": "render",
-   "koad": 1797525011,
-   "start": 1797525011,
-   "slut": 1797525072,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/skogen/mus --en",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797527010,
-   "start": 1797527010
+   "start": 1797527010,
+   "slut": 1797527022,
+   "kod": 0
   }
  ]
 }
