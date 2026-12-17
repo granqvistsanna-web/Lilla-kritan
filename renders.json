@@ -1,5 +1,5 @@
 {
- "at": 1797495067,
+ "at": 1797495069,
  "jobb": [
   {
    "text": "produktion/youtube/mix/zima-mix-pl/satt-ihop.sh",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kontroll",
-   "koad": 1797495067
+   "koad": 1797495067,
+   "start": 1797495067
   }
  ]
 }
