@@ -1,14 +1,6 @@
 {
- "at": 1797547494,
+ "at": 1797547511,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797545174,
-   "start": 1797545205,
-   "slut": 1797546116,
-   "kod": 0
-  },
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
    "vad": "kort bit",
@@ -90,7 +82,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "render",
    "koad": 1797546574,
-   "start": 1797547327
+   "start": 1797547327,
+   "slut": 1797547509,
+   "kod": 1
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
