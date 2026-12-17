@@ -1,5 +1,5 @@
 {
- "at": 1797546945,
+ "at": 1797546977,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -162,6 +162,11 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797546944
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
+   "vad": "render",
+   "koad": 1797546976
   }
  ]
 }
