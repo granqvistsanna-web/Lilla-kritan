@@ -1,5 +1,5 @@
 {
- "at": 1797484000,
+ "at": 1797484027,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -132,6 +132,11 @@
    "vad": "sätter ihop",
    "koad": 1797483998,
    "start": 1797483998
+  },
+  {
+   "text": "produktion/youtube/mix/zima-mix-pl/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797484027
   }
  ]
 }
