@@ -23455,8 +23455,9 @@
   "sec": 94,
   "tags": [],
   "note": "no book same as kritans bok, polish scene make it more stunning",
-  "fixed": false,
+  "fixed": true,
   "at": 1797536029298,
-  "render": "2026-12-17 20:25 (30 stillbilder i boken, 2:05.7, med rösten och ljuden)"
+  "render": "2026-12-17 20:25 (30 stillbilder i boken, 2:05.7, med rösten och ljuden)",
+  "fixedAt": 1797536989661
  }
 }
