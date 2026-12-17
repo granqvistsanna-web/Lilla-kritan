@@ -18558,5 +18558,13 @@
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/02-ett-lov-som-gar.mp4",
   "status": "granska",
   "name": "Räven och paraplyet i boken: Ett löv som går!"
+ },
+ "JP-short-080-2": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-080-2-1217-2350.mp4",
+  "duration": 37.7,
+  "rendered": "2026-12-17 23:50",
+  "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/02-en-bla-och-en-rod-fagel.mp4",
+  "status": "granska",
+  "name": "Leoparden odlar morötter i boken: En blå och en röd fågel"
  }
 }
