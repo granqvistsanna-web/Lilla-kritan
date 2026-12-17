@@ -1,5 +1,5 @@
 {
- "at": 1797484940,
+ "at": 1797484941,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797484939
+   "koad": 1797484939,
+   "start": 1797484939
   }
  ]
 }
