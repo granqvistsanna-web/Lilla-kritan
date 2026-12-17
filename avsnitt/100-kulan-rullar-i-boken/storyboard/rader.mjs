@@ -44,7 +44,7 @@ export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1;
 export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
 // orden (whisper -ml 1 och tystnaderna, 2026-12-17)
-const TAL = [0.06, 0.64, 1.29, 1.85, 2.50], FARG = [0.07, 0.78, 1.55, 2.25, 3.03];
+export const TAL = [0.06, 0.64, 1.29, 1.85, 2.50], FARG = [0.07, 0.78, 1.55, 2.25, 3.03];
 const GLES = 1.1, GISS = 3.0;   // manus: GLES 1,1 s, gisspaus 3 s
 const K = n => [`knack/knack-${n % 3 + 1}`, 0, 0.5];
 

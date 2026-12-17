@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Kritans bok – scenen</title>
+<!-- 100 Kulan rullar i boken, grind 6: hela avsnittet i three.js-boken (produktion/three-rum/popupbok/uppslag.js och bok-parm.js).
+     Raderna och tiderna ur storyboard/rader.mjs, sakerna och kedjan som provet kedja-prov (kedja.js) och storyboardens scen.js.
+     Kritan går genom verktyg/kritan-ritar.js (#ov), siffrorna är klistermärken (klistermarke.js). Ingen line boil: sakerna är 3D och bilder, som 093. -->
+<style>
+  html, body { margin: 0; background: #111; overflow: hidden; }
+  canvas#bild { display: block; width: 100vw; height: 100vh; }
+  #ov { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
+  #vinjett { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(60, 35, 20, 0.12) 100%); }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas id="bild"></canvas>
+<div id="vinjett"></div>
+<svg id="ov" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script type="module" src="boken.js"></script>
+</body>
+</html>
