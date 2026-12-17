@@ -1,5 +1,5 @@
 {
- "at": 1797484480,
+ "at": 1797484574,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -120,6 +120,11 @@
    "start": 1797484147,
    "slut": 1797484480,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/bilderbok-intro --de",
+   "vad": "sätter ihop",
+   "koad": 1797484573
   }
  ]
 }
