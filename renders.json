@@ -1,5 +1,5 @@
 {
- "at": 1797535708,
+ "at": 1797535725,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -147,6 +147,11 @@
    "text": "produktion/three-rum/popupbok/kedja-prov",
    "vad": "kontroll",
    "koad": 1797535706
+  },
+  {
+   "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
+   "vad": "render",
+   "koad": 1797535724
   }
  ]
 }
