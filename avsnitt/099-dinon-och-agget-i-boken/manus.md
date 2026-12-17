@@ -11,7 +11,7 @@ Idé: punkt 9 i researchen om amerikansk barn-YouTube ([`produktion/youtube/kana
 | 1 · Manus | ✅ Sanna 2026-12-17 (*"Approve, record voice"*), med förslagen under Öppet | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | ✅ valda 2026-12-17 (dino 3, bo 1, bro 2), urklippta och delade; rigg-provet godkänt 2026-12-17 | [`bildlista.md`](bildlista.md), [`grind2/tagningar.jpg`](grind2/tagningar.jpg) |
 | 3 · Röst | ✅ Sanna 2026-12-17 (*"Voice OK"*). Inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 81 s), delad i 32 filer, toppen −3 dBFS, 77 s röst. Whisper-koll: alla rader stämmer, utom att 03 hörs som *"Kvitan"* (Sanna lyssnade, godkänd) | `produktion/ljud-original/roster/dinon-och-agget-i-boken/tagning-1.mp3`, `assets/ljud/roster/dinon-och-agget-i-boken/`, [`ljud/provlyssna-099-rost.m4a`](ljud/provlyssna-099-rost.m4a) |
-| 4 · Ljud | ⏳ 2026-12-17: allt finns utom lila dinons rar och de smås pip. Openverse-provet passade inte (Sanna: *"None fit, try ElevenLabs"*). 28 tagningar i ElevenLabs Sound Effects (5 känslor för rar, 2 sorters pip, 4 tagningar var). Runda 2 (Sanna: *"Deeper, rounder, Softer, calmer"*): lila dinons fem känslor omgjorda, 20 tagningar, mörkare (1 860 Hz mot 4 900 Hz). Väntar på Sanna | [`ljud/provlyssna-099-sfx.m4a`](ljud/provlyssna-099-sfx.m4a), [`ljud/provlyssna-099-sfx.md`](ljud/provlyssna-099-sfx.md), runda 2: [`ljud/provlyssna-099-sfx-2.m4a`](ljud/provlyssna-099-sfx-2.m4a), [`ljud/provlyssna-099-sfx-2.md`](ljud/provlyssna-099-sfx-2.md), original i `produktion/ljud-original/effekter/rar/` och `pip-dino/` |
+| 4 · Ljud | ✅ Sanna 2026-12-17 (*"use"*: Claudes förslag). Lila dinon runda 2 (djupare och lugnare, *"Deeper, rounder, Softer, calmer"*), pipen ur runda 1. I ljudbanken: `rar-hej`, `rar-svar`, `rar-oj`, `rar-undrar`, `rar-glad` (2 var), `pip-dino` (3), `pip-dino-trott` (2). Allt annat fanns | [`ljud/provlyssna-099-sfx.md`](ljud/provlyssna-099-sfx.md), [`ljud/provlyssna-099-sfx-2.md`](ljud/provlyssna-099-sfx-2.md), `assets/ljud/effekter/README.md` |
 | 5 · Animatik | inte börjad | – |
 | 6 · Scenen | inte börjad | – |
 
@@ -81,8 +81,8 @@ Tio små dinor och lila dinon på ett uppslag är trångt. **Förslag:** boet st
 | 02 | Pärmen slås upp, korten fälls upp: kullarna, bladen, sjön och boet längst bak | Titta! Stora blad och en blå sjö. | `prassel-tyg-1`, `pop-1` |
 | 03 | Kritan kommer och ritar en stor rund form på gräset, sedan prickarna. **Gisspaus 3 s** | Kritan ritar något runt. Vad blir det? | `krita-ritar-2`, `krita-ritar-3` |
 | 04 | Ägget fylls i och glimtar till | Ett ägg! Ett stort, prickigt ägg. | `glitter-1` |
-| 05 | Lila dinon skuttar upp på sitt kort bredvid ägget och vinkar **först** | Titta, där är lila dinon! Hej, lila dinon! | `rar-1` |
-| 06 | ✱ Lila dinon nosar på ägget **först** och tittar på oss. *Pausen:* nick och ett litet rar | Har du hittat ett ägg, lila dinon? | `rar-2` |
+| 05 | Lila dinon skuttar upp på sitt kort bredvid ägget och vinkar **först** | Titta, där är lila dinon! Hej, lila dinon! | `rar-hej` |
+| 06 | ✱ Lila dinon nosar på ägget **först** och tittar på oss. *Pausen:* nick och ett litet rar | Har du hittat ett ägg, lila dinon? | `rar-svar` |
 | 07 | Ägget gungar två gånger, rullar mot sjön. Lila dinon kliver efter och stoppar det. Stora ögon, paus 1 s | Oj! Ägget rullar! | `rull`, `rar-oj` |
 | 08 | Lila dinon tittar sig omkring med ägget i tassarna. Kameran glider sakta ut så att boet syns. **Gisspaus 3 s** | Var bor ägget? Ser du ett bo? | – |
 | 09 | Boet glimtar till och kameran glider dit | Där! Ett bo, på andra sidan vattnet. | `glimt-1` |
@@ -98,13 +98,13 @@ Tio små dinor och lila dinon på ett uppslag är trångt. **Förslag:** boet st
 | 19 | Sprickan, skalet öppnas, en liten turkos dino sträcker på sig med skalet som hatt. Paus 0,8 s | En liten dino! Hej, lilla dino! | `knack-3`, `pop-1`, `pip-dino-1` |
 | 20 | Ett ägg till kläcks, en liten gul dino | Oj! En till! | `knack-3`, `pop-1`, `pip-dino-2` |
 | 21 | Alla de andra äggen vickar samtidigt, kameran glider ut lite. Lila dinon tittar med stora ögon | Titta! Alla äggen rör sig! | `knack` |
-| 21b | **Utan ord:** äggen kläcks ett i taget i en våg, pip, pip, pip. Paus 1 s | – | `knack-3`, `pop-1`, `pip-dino-1`–`4` |
+| 21b | **Utan ord:** äggen kläcks ett i taget i en våg, pip, pip, pip. Paus 1 s | – | `knack-3`, `pop-1`, `pip-dino-1`–`3` |
 | 22 | Alla tio tittar upp på lila dinon, som tittar tillbaka | Åh, så många små dinosaurier! | `rar-glad` |
 | 23 | Kameran glider till de små i två rader | Hur många är de? | – |
 | 24 | De små skuttar fram en i taget på sitt tal, en siffra poppar upp ovanför varje | Ett, två, tre, fyra, fem, sex, sju, åtta, nio, tio! Tio små dinosaurier! | `pop-1` per tal, `jippi-4` |
 | 25 | Lila dinon går längs sjön, de små skuttar efter i en rad | Alla följer lila dinon. Hopp, hopp, hopp! | `hopp-mjuk-1`–`3` |
 | 26 | Hela uppslaget i solen | Åh, vilken mysig dinodag! | – |
-| 27 | ✱ De små gäspar **först**. *Pausen:* lila dinon nickar och säger ett litet rar | Vad sa du, lila dinon? Ska ni sova nu? | `gaspning`, `rar-2` |
+| 27 | ✱ De små gäspar **först**. *Pausen:* lila dinon nickar och säger ett litet rar | Vad sa du, lila dinon? Ska ni sova nu? | `gaspning`, `rar-svar` |
 | 28 | De små kryper ner i boet, blundar och lägger sig på sidan | Ja, bra idé! | – |
 | 29 | Hela uppslaget | Då säger vi hej då. | – |
 | 30 | Bron gungar lite, boet glimtar | Hej då, bron! Hej då, boet! | `glimt-1` |
@@ -163,8 +163,8 @@ Image 1 is a STYLE reference only: copy its drawing technique exactly (flat, eve
 ## Ljud (grind 4)
 
 Ur ljudbanken: `knack` (075 knäckte äggen med den), `rull`, `tra-knarr`, `gaspning`, `pop-1`, `glimt-1`, `glitter-1`, `hopp-mjuk-1`–`3`, `jippi-4`, `krita-ritar-2`–`3`. **Nytt:**
-- **Lila dinons läte**, ett mjukt litet rar (`rar-1`, `rar-2`, `rar-oj`, `rar-undrar`, `rar-glad`). 033 och Disa har inget eget läte än. Openverse först, sedan ElevenLabs SFX. Inga ord i prompten, och kolla varje tagning med whisper.
-- **De smås pip** (`pip-dino-1`–`4`): fyra olika små, höga, mjuka pip. Prova `fagelunge-pip` först.
+- **Lila dinons läte**, ett mjukt litet rar (`rar-hej`, `rar-svar`, `rar-oj`, `rar-undrar`, `rar-glad`, gjorda i ElevenLabs 2026-12-17). 033 och Disa har inget eget läte än. Openverse först, sedan ElevenLabs SFX. Inga ord i prompten, och kolla varje tagning med whisper.
+- **De smås pip** (`pip-dino-1`–`3`): fyra olika små, höga, mjuka pip. Prova `fagelunge-pip` först.
 
 ## Längd, uppskattad
 
