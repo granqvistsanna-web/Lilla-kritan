@@ -1,18 +1,10 @@
 {
- "at": 1797547646,
+ "at": 1797547665,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
    "vad": "kort bit",
    "koad": 1797545515
-  },
-  {
-   "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
-   "vad": "render",
-   "koad": 1797545617,
-   "start": 1797546369,
-   "slut": 1797546403,
-   "kod": 0
   },
   {
    "text": "avsnitt/095-fruktsallad/scener/stills.sh",
@@ -146,7 +138,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "render",
    "koad": 1797547493,
-   "start": 1797547629
+   "start": 1797547629,
+   "slut": 1797547664,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
