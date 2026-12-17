@@ -1,14 +1,6 @@
 {
- "at": 1797526979,
+ "at": 1797526990,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797524902,
-   "start": 1797524902,
-   "slut": 1797525015,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/skogen/mus",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797526977,
-   "start": 1797526977
+   "start": 1797526977,
+   "slut": 1797526990,
+   "kod": 0
   }
  ]
 }
