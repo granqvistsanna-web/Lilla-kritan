@@ -23254,9 +23254,10 @@
   "sec": 9,
   "tags": [],
   "note": "maybe line more like solen går ner på bondgården. turn off light in barn",
-  "fixed": false,
+  "fixed": true,
   "at": 1797533993312,
-  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)",
+  "fixedAt": 1797535517625
  },
  "bqx7ud9afmmxrxcg4w": {
   "ep": "093",
@@ -23264,9 +23265,10 @@
   "sec": 32,
   "tags": [],
   "note": "remove the hay here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534022064,
-  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)",
+  "fixedAt": 1797535517625
  },
  "vnk67zugbnmxrxct6c": {
   "ep": "093",
@@ -23274,9 +23276,10 @@
   "sec": 42,
   "tags": [],
   "note": "lower the sound bg",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534038964,
-  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)",
+  "fixedAt": 1797535517625
  },
  "brx0vvrr72mxrxdeuk": {
   "ep": "093",
@@ -23284,9 +23287,10 @@
   "sec": 62,
   "tags": [],
   "note": "remove klick malin line",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534067052,
-  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)",
+  "fixedAt": 1797535517625
  },
  "z1htzjb976mxrxdy7r": {
   "ep": "093",
@@ -23294,9 +23298,10 @@
   "sec": 69,
   "tags": [],
   "note": "the bg soundtrack is not seamless. create new more long seamless loop to use",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534092151,
-  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)",
+  "fixedAt": 1797535517625
  },
  "tldoqbc3ypmxrxfs42": {
   "ep": "093",
@@ -23304,9 +23309,10 @@
   "sec": 143,
   "tags": [],
   "note": "spead out stars a bit more and hide clouds",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534177554,
-  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)",
+  "fixedAt": 1797535517625
  },
  "7r4c7ht627mxrxgjuo": {
   "ep": "093",
@@ -23314,9 +23320,10 @@
   "sec": 168,
   "tags": [],
   "note": "add more faint small stars to night sky",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534213504,
-  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)",
+  "fixedAt": 1797535517625
  },
  "px5feekklomxrxh7f2": {
   "ep": "086",
