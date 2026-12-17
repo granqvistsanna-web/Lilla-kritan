@@ -1,5 +1,5 @@
 {
- "at": 1797535689,
+ "at": 1797535694,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -7,14 +7,6 @@
    "koad": 1797534982,
    "start": 1797534997,
    "slut": 1797535346,
-   "kod": 0
-  },
-  {
-   "text": "produktion/three-rum/popupbok/kedja-prov",
-   "vad": "render",
-   "koad": 1797534996,
-   "start": 1797534996,
-   "slut": 1797534999,
    "kod": 0
   },
   {
@@ -85,7 +77,9 @@
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat",
    "vad": "render",
    "koad": 1797535478,
-   "start": 1797535658
+   "start": 1797535658,
+   "slut": 1797535694,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/banan",
