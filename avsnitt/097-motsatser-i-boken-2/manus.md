@@ -10,8 +10,8 @@ Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bo
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-17 (*"Ja, godkänt"*), förslagen under Öppet gäller tills annat sägs | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | ✅ godkänt av Sanna 2026-12-17 (inga nya bilder), allt finns (solen, glassen med kontur, lekplatsen, riggarna) | [bildlista.md](bildlista.md) |
-| 3 · Röst | ⏳ 2026-12-17: hela manuset i en tagning (Eleven v4, 74 s), delad i 35 filer, whisper hör alla rätt, väntar på Sanna | [`ljud/provlyssna-097-rost.m4a`](ljud/provlyssna-097-rost.m4a), `assets/ljud/roster/motsatser-i-boken-2/`, tagningen i `produktion/ljud-original/roster/motsatser-i-boken-2/` |
-| 4 · Ljud | inte börjad | – |
+| 3 · Röst | ✅ godkänt av Sanna 2026-12-17: hela manuset i en tagning (Eleven v4, 74 s), delad i 35 filer, whisper hör alla rätt | [`ljud/provlyssna-097-rost.m4a`](ljud/provlyssna-097-rost.m4a), `assets/ljud/roster/motsatser-i-boken-2/`, tagningen i `produktion/ljud-original/roster/motsatser-i-boken-2/` |
+| 4 · Ljud | ⏳ 2026-12-17: inga nya ljud, allt ur ljudbanken; fyra byten (slurp-3, mums-5, smasteg-2, tass-1) eftersom slurp-1 och smasteg-1 är nästan tysta och mums-1 är 8 s, väntar på Sanna | [`ljud/provlyssna-097-ljud.m4a`](ljud/provlyssna-097-ljud.m4a) + `.txt` |
 | 5 · Animatik | inte börjad | – |
 | 6 · Scenen | inte börjad | – |
 
@@ -69,16 +69,16 @@ Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bo
 | 09 | Kritan ritar glassen. **Gisspaus 3 s** | Kritan ritar något. Vad blir det? | `krita-ritar-4` |
 | 10 | Glassen fylls i och poppar upp, kritan räcker fram den | En glass! Varsågod, kycklingen. | `pop-2`, `glitter-1` |
 | 11 | Kycklingen tar glassen | Tack, kritan! | `fagelunge-pip-3` |
-| 12 | Kycklingen smakar. Stora ögon, **paus 1 s** **före** repliken | Kycklingen smakar. Glassen är kall! | `slurp-1` |
+| 12 | Kycklingen smakar. Stora ögon, **paus 1 s** **före** repliken | Kycklingen smakar. Glassen är kall! | `slurp-3` |
 | 13 | Rysning, tofsen reser sig, frostånga | Brr! | `brr-1` |
 | 14 | Närbild på glassen, stilla. **Gisspaus 3 s** | Är glassen varm eller kall? | – |
-| 15 | Kycklingen smakar igen, glad. Elefanten får smaka med snabeln | Kall! Mums. | `mums-1`, `elefant-trut-2` |
+| 15 | Kycklingen smakar igen, glad. Elefanten får smaka med snabeln | Kall! Mums. | `mums-5`, `elefant-trut-2` |
 | 16 | Kameran från solen till glassen | Solen är varm. Glassen är kall. | `tindra-2` |
 | **Snabb och långsam** | | | |
-| 17 | Kycklingen springer **först**, fram och tillbaka | Kycklingen springer. Snabbt, snabbt, snabbt! | `smasteg-1`, `smasteg-2` |
+| 17 | Kycklingen springer **först**, fram och tillbaka | Kycklingen springer. Snabbt, snabbt, snabbt! | `smasteg-2` |
 | 18 | Elefanten kliver långsamt **först** | Elefanten går. Långsamt … långsamt … | `steg-1`, `steg-2` |
 | 19 | Elefanten börjar springa, studsigt **först** | Oj! Nu springer elefanten snabbt! | `steg-3`, `fniss-1` |
-| 20 | Kycklingen går långsamt och vickar | Och kycklingen går långsamt. | `smasteg-1` |
+| 20 | Kycklingen går långsamt och vickar | Och kycklingen går långsamt. | `tass-1` |
 | 20b | Kycklingen klättrar upp och åker ner snabbt, landar i sanden **innan** frågan | – | `wiii-1`, `sand-1` |
 | 21 | Kycklingen sitter stilla i sanden. **Gisspaus 3 s** | Åkte kycklingen snabbt eller långsamt? | – |
 | 22 | Kycklingen fnissar och skakar sanden ur fjädrarna | Snabbt! Det gick fort! | `fagelunge-pip-1` |
@@ -120,7 +120,7 @@ Inga nya saker och inga nya konturer: glassens (`glass-rosa-kontur.json`) och so
 
 ## Ljud (grind 4)
 
-Allt ur ljudbanken: `elefant-trut-1`–`3`, `fagelunge-pip-1`–`3`, `flakt-1`, `flamt-1`, `slurp-1`, `brr-1`, `mums-1`, `smasteg-1`–`2`, `steg-1`–`3`, `wiii-1`, `sand-1`, `fniss-1`, `hopp-mjuk-1`, `jippi-4`, `krita-ritar`, `tindra`, `glimt`, `pop`, `glitter`. Mattan: `lekplatsljud-1` lågt.
+Allt ur ljudbanken: `elefant-trut-1`–`3`, `fagelunge-pip-1`–`3`, `flakt-1` (de första 3 s), `flamt-1`, `slurp-3`, `brr-1`, `mums-5`, `smasteg-2`, `tass-1` (kycklingen går långsamt), `steg-1`–`3`, `wiii-1`, `sand-1`, `fniss-1`, `hopp-mjuk-1`, `jippi-4`, `krita-ritar`, `tindra`, `glimt`, `pop`, `glitter`. Mattan: `lekplatsljud-1` lågt.
 
 ## Längd, uppskattad
 
