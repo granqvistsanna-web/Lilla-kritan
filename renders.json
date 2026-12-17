@@ -1,5 +1,5 @@
 {
- "at": 1797524825,
+ "at": 1797524831,
  "jobb": [
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1797524814,
    "start": 1797524814
+  },
+  {
+   "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
+   "vad": "render",
+   "koad": 1797524831
   }
  ]
 }
