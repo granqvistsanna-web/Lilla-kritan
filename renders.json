@@ -1,5 +1,5 @@
 {
- "at": 1797551122,
+ "at": 1797551140,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -157,6 +157,11 @@
    "start": 1797550860,
    "slut": 1797551041,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/095-fruktsallad/scener/salladen",
+   "vad": "render",
+   "koad": 1797551139
   }
  ]
 }
