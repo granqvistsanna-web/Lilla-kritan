@@ -1,5 +1,5 @@
 {
- "at": 1797535781,
+ "at": 1797535795,
  "jobb": [
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
@@ -8,14 +8,6 @@
    "start": 1797535355,
    "slut": 1797535537,
    "kod": 1
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat",
-   "vad": "render",
-   "koad": 1797535374,
-   "start": 1797535374,
-   "slut": 1797535409,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/lekplatsen/hink",
@@ -114,7 +106,9 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797535706,
-   "start": 1797535781
+   "start": 1797535781,
+   "slut": 1797535794,
+   "kod": 0
   },
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
