@@ -1,5 +1,5 @@
 {
- "at": 1797550862,
+ "at": 1797551041,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -31,14 +31,6 @@
    "koad": 1797547418,
    "start": 1797548179,
    "slut": 1797548831,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/095-fruktsallad/scener/stills.sh",
-   "vad": "render",
-   "koad": 1797547463,
-   "start": 1797547568,
-   "slut": 1797547628,
    "kod": 0
   },
   {
@@ -171,7 +163,9 @@
    "text": "produktion/youtube/bilderbok-outro",
    "vad": "sätter ihop",
    "koad": 1797550859,
-   "start": 1797550860
+   "start": 1797550860,
+   "slut": 1797551041,
+   "kod": 0
   }
  ]
 }
