@@ -1,5 +1,5 @@
 {
- "at": 1797528033,
+ "at": 1797528034,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/traktor",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
-   "koad": 1797528032
+   "koad": 1797528032,
+   "start": 1797528032
   }
  ]
 }
