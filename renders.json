@@ -1,5 +1,5 @@
 {
- "at": 1797547700,
+ "at": 1797548161,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -172,6 +172,11 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797547699
+  },
+  {
+   "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
+   "vad": "render",
+   "koad": 1797548160
   }
  ]
 }
