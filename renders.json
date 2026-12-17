@@ -1,5 +1,5 @@
 {
- "at": 1797528180,
+ "at": 1797528181,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken",
    "vad": "kontroll",
-   "koad": 1797528179
+   "koad": 1797528179,
+   "start": 1797528179
   }
  ]
 }
