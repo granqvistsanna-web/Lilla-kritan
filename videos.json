@@ -18147,5 +18147,13 @@
   "name": "Auf dem Bauernhof (Mix, DE, Kleine Kreide)",
   "approved": 1797457039014,
   "youtube": "https://youtu.be/pHzvR7PrgIg"
+ },
+ "MIX-zima-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-zima-pl-1217-0625.mp4",
+  "duration": 1223.6,
+  "rendered": "2026-12-17 06:27 (064, Zgadnij sanki, pussel śnieżynka, 072, Zgadnij bałwanek, 073, pussel rękawiczka, 066; 20:24)",
+  "file": "produktion/youtube/mix/zima-mix-pl/zima-mix-pl.mp4",
+  "status": "granska",
+  "name": "Zimowe bajki w książeczce (polska vintermixen)"
  }
 }
