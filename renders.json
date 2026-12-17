@@ -1,5 +1,5 @@
 {
- "at": 1797551116,
+ "at": 1797551122,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -28,7 +28,8 @@
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "render",
-   "koad": 1797547603
+   "koad": 1797547603,
+   "start": 1797551122
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
