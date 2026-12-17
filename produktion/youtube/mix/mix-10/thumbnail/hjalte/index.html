@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Miniatyr mix 10 – hjältebilden</title>
+<style>html, body { margin:0; overflow:hidden; } svg { width:100vw; height:100vh; display:block; }</style></head>
+<body>
+<!-- Hjältebilden till mix 10:s miniatyr (Alla färgsångerna), utan text: räven (blå sången), katten (silversången) och apan (turkosa sången),
+     de tre som inte står på mix 4:s eller mix 8:s bild, på introts himmel och gräs (som mix 8). Över dem en båge av tio färgklistermärken,
+     samma märken som slås upp i mixens Gissa teckningen ("En blå hink!"), i sångernas ordning.
+     Figurerna: figurer.mjs (riggarnas uttryck.html). Varje figur: [fil, fotens x, fotens y, skala]; foten ligger vid (960, 842) i figurens 1920-bild. -->
+<svg viewBox="0 0 1280 720">
+  <defs>
+    <filter id="kant" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter>
+    <filter id="skugga" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <g transform="translate(900 720) scale(1.32) translate(-900 -720)">
+    <image href="bakgrund.png" width="1280" height="720"/>
+    <g id="f"></g>
+  </g>
+  <g id="marken"></g>
+</svg>
+<script>
+const FIG = [['raven-rut', 640, 640, 0.58], ['katten-kaj', 1090, 650, 0.58], ['apan-alfons', 865, 680, 0.6]];   // katten till höger: svansen går ut ur bild, inte över apan
+document.getElementById('f').innerHTML = FIG.map(([n, x, y, s]) =>
+  `<image href="${n}.png" width="1920" height="1080" transform="translate(${x} ${y}) scale(${s}) translate(-960 -842)"/>`).join('');
+// sångernas färger i mixens ordning (delar.sh), i en båge över figurerna; tidscirkeln står uppe till höger, så bågen slutar före den
+const FARG = ['#DE4B2B', '#3B8FE0', '#F7C225', '#8E44C9', '#F28D3C', '#4FAE4A', '#F3A1BB', '#9AA1B0', '#A8784E', '#1C9C9A'];
+const [cx, cy, r, a0, a1] = [800, 660, 510, 244, 294];   // över huvudena, mellan strimmans kant (x ca 560) och tidscirkeln uppe till höger
+document.getElementById('marken').innerHTML = FARG.map((f, i) => {
+  const a = (a0 + (a1 - a0) * i / (FARG.length - 1)) * Math.PI / 180, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a), d = 21, v = [-6, 4, -3, 5][i % 4];
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${v})"><circle cx="2" cy="3.5" r="${d}" fill="rgba(70,45,20,0.22)" filter="url(#skugga)"/>
+    <circle r="${d}" fill="#fff" filter="url(#kant)"/><circle r="${d - 5}" fill="${f}"/></g>`;
+}).join('');
+</script>
+</body></html>
