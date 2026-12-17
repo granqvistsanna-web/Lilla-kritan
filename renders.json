@@ -1,5 +1,5 @@
 {
- "at": 1797545922,
+ "at": 1797545924,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh --de",
@@ -140,7 +140,8 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kontroll",
-   "koad": 1797545606
+   "koad": 1797545606,
+   "start": 1797545922
   },
   {
    "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
