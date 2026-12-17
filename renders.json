@@ -1,5 +1,5 @@
 {
- "at": 1797547640,
+ "at": 1797547646,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -167,6 +167,11 @@
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken --de",
    "vad": "förhandsvisning",
    "koad": 1797547640
+  },
+  {
+   "text": "avsnitt/095-fruktsallad/scener/stills.sh",
+   "vad": "render",
+   "koad": 1797547645
   }
  ]
 }
