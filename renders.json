@@ -1,5 +1,5 @@
 {
- "at": 1797547413,
+ "at": 1797547419,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -147,6 +147,11 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797547292
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797547418
   }
  ]
 }
