@@ -1,14 +1,6 @@
 {
- "at": 1797497295,
+ "at": 1797497310,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro --en",
-   "vad": "sätter ihop",
-   "koad": 1797488003,
-   "start": 1797488003,
-   "slut": 1797488246,
-   "kod": 0
-  },
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -109,7 +101,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kontroll",
    "koad": 1797497067,
-   "start": 1797497067
+   "start": 1797497067,
+   "slut": 1797497309,
+   "kod": 0
   },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
