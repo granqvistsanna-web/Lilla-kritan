@@ -23672,8 +23672,9 @@
   "sec": 87,
   "tags": [],
   "note": "remove gula kanan to över bron",
-  "fixed": false,
+  "fixed": true,
   "at": 1797541147054,
-  "render": "2026-12-17 21:48 (jämn vit kant runt rutschkanan och rund fot, kulan helt röd, bron ritad efter brons egna linjer (--snabb))"
+  "render": "2026-12-17 21:48 (jämn vit kant runt rutschkanan och rund fot, kulan helt röd, bron ritad efter brons egna linjer (--snabb))",
+  "fixedAt": 1797541838801
  }
 }
