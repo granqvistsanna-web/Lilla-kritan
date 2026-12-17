@@ -1,5 +1,5 @@
 {
- "at": 1797536680,
+ "at": 1797536688,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -8,14 +8,6 @@
    "start": 1797536012,
    "slut": 1797536195,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797535706,
-   "start": 1797535781,
-   "slut": 1797535794,
-   "kod": 0
   },
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
@@ -131,7 +123,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797536678,
-   "start": 1797536678
+   "start": 1797536678,
+   "slut": 1797536687,
+   "kod": 0
   }
  ]
 }
