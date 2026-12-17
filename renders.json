@@ -1,5 +1,5 @@
 {
- "at": 1797531102,
+ "at": 1797531116,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -120,6 +120,11 @@
    "start": 1797530958,
    "slut": 1797531005,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
+   "vad": "kontroll",
+   "koad": 1797531115
   }
  ]
 }
