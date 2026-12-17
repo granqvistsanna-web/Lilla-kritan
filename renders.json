@@ -1,14 +1,6 @@
 {
- "at": 1797524878,
+ "at": 1797524883,
  "jobb": [
-  {
-   "text": "produktion/three-rum/popupbok/kedja-prov",
-   "vad": "förhandsvisning",
-   "koad": 1797523350,
-   "start": 1797524359,
-   "slut": 1797524373,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/bil",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/shorts/gissa/fordon/cykel",
    "vad": "render",
    "koad": 1797524779,
-   "start": 1797524824
+   "start": 1797524824,
+   "slut": 1797524882,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/cykel --en",
