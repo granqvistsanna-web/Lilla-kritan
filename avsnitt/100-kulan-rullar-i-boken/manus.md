@@ -14,7 +14,7 @@ Idé: research 2026-12-17. Sanna valde variant A (*"Vi kör variant A, Kulan rul
 | 2 · Rekvisita | ✅ Sanna 2026-12-17 (*"Use 099's bridge"*): träbron `bro-tra` från 099, inget nytt. Kulans väg går över bågen (mäts ur urklippet i animatiken) | [`bildlista.md`](bildlista.md) |
 | 3 · Röst | ⏳ inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 61 s), delad i 32 filer. 06–08 omklippta samma dag: *"Wiii!"* låg i början av 08 och slutet av *"Putt!"* i början av 07. Whisper-koll: alla rader stämmer. Väntar på Sanna | `produktion/ljud-original/roster/kulan-rullar-i-boken/tagning-1.mp3`, [`ljud/provlyssna-100-rost.m4a`](ljud/provlyssna-100-rost.m4a) |
 | 4 · Ljud | inte börjad (alla finns utom brickornas toner, se nedan) | – |
-| 5 · Animatik | inte börjad. Hela banan byggs vidare ur provscenen (`kedja-prov/kedja.js`) när manuset är godkänt | – |
+| 5 · Animatik | ⏳ 2026-12-17: 43 stillbilder i three.js-boken, 1:57 utan intro och outro, med rösten och manusets ljud. Väntar på Sanna. Ett avsteg: den blå brickan vilar mot gungbrädan medan vi räknar och trycker ner den på rad 20 | [`storyboard/storyboard.md`](storyboard/storyboard.md), [kontaktark](storyboard/kontaktark.jpg), `storyboard/animatik.mp4`, feedbacksidan #100 |
 | 6 · Scenen | inte börjad | – |
 
 ## Kort
