@@ -1,0 +1,48 @@
+1
+00:00:10,600 --> 00:00:12,400
+Hoppa på, hoppa på,
+
+2
+00:00:12,500 --> 00:00:14,900
+nu ska lilla tåget gå!
+
+3
+00:00:15,000 --> 00:00:17,400
+Vinka så, vinka så,
+
+4
+00:00:17,500 --> 00:00:19,890
+hjulen rullar, två och två!
+
+5
+00:00:19,990 --> 00:00:22,230
+Tuff, tuff, tuff, tåget går,
+
+6
+00:00:22,330 --> 00:00:24,580
+tuff, tuff, tuff, på sitt spår!
+
+7
+00:00:24,680 --> 00:00:26,920
+Tuff, tuff, tuff, tåget går,
+
+8
+00:00:27,020 --> 00:00:29,270
+tut, tut, tut, på sitt spår!
+
+9
+00:00:29,370 --> 00:00:31,600
+Sakta in, sakta in,
+
+10
+00:00:31,700 --> 00:00:34,200
+till stationen, stor och fin!
+
+11
+00:00:34,300 --> 00:00:36,290
+Lilla lamm, lilla lamm,
+
+12
+00:00:36,390 --> 00:00:39,190
+kom fram, kom fram, kom fram!
+

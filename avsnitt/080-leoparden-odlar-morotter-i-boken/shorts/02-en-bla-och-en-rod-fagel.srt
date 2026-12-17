@@ -1,0 +1,28 @@
+1
+00:00:00,290 --> 00:00:04,080
+Oj! Här kommer en blå fågel! Hej, hej, fågeln!
+
+2
+00:00:07,280 --> 00:00:10,060
+Oj! Nu äter fågeln på morötterna!
+
+3
+00:00:11,860 --> 00:00:14,430
+Nej, nej, fågeln! Bort, bort!
+
+4
+00:00:16,730 --> 00:00:18,850
+Så! Nu är fågeln borta.
+
+5
+00:00:26,650 --> 00:00:29,530
+Åh, nej! Nu är det två fåglar!
+
+6
+00:00:30,330 --> 00:00:33,110
+En blå fågel … och en röd fågel!
+
+7
+00:00:34,610 --> 00:00:37,150
+Nej, nej, fåglarna! Bort, bort!
+

@@ -1,0 +1,28 @@
+1
+00:00:00,330 --> 00:00:02,640
+Titta på skylten! Vad växer här?
+
+2
+00:00:06,040 --> 00:00:08,740
+Morötter! Här växer morötter.
+
+3
+00:00:10,140 --> 00:00:12,410
+Ska du vattna morötterna, leoparden?
+
+4
+00:00:14,710 --> 00:00:16,520
+Vad ska leoparden vattna med?
+
+5
+00:00:22,320 --> 00:00:24,390
+Ja! Med vattenkannan!
+
+6
+00:00:26,790 --> 00:00:28,360
+Vattna, vattna!
+
+7
+00:00:36,030 --> 00:00:38,190
+Nu växer morötterna lite till.
+

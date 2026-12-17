@@ -1,0 +1,36 @@
+1
+00:00:01,180 --> 00:00:03,180
+Oj! Skålen är tom.
+
+2
+00:00:05,580 --> 00:00:07,900
+Är du hungrig, katten? Vill du ha mjölk?
+
+3
+00:00:11,100 --> 00:00:13,090
+Mjölk får vi av kon.
+
+4
+00:00:15,490 --> 00:00:17,450
+Då måste vi gå och mjölka kon!
+
+5
+00:00:18,450 --> 00:00:20,460
+Men vad ska vi ha mjölken i?
+
+6
+00:00:22,060 --> 00:00:24,240
+Titta, kritan ritar något.
+
+7
+00:00:25,740 --> 00:00:26,870
+Vad blir det nu?
+
+8
+00:00:30,670 --> 00:00:33,020
+En hink! Varsågod, leoparden.
+
+9
+00:00:35,020 --> 00:00:36,020
+Tack, kritan!
+

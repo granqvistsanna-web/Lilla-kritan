@@ -1,0 +1,24 @@
+1
+00:00:00,300 --> 00:00:02,050
+En hund! Hej, hunden!
+
+2
+00:00:03,450 --> 00:00:04,730
+Vill du leka, hunden?
+
+3
+00:00:09,230 --> 00:00:11,240
+Men vad ska vi leka med?
+
+4
+00:00:13,240 --> 00:00:16,560
+Kritan ritar något långt och smalt. Vad blir det?
+
+5
+00:00:20,160 --> 00:00:22,450
+En pinne! Varsågod, leoparden.
+
+6
+00:00:23,950 --> 00:00:24,870
+Tack, kritan!
+
