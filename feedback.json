@@ -23496,9 +23496,10 @@
   "sec": 13,
   "tags": [],
   "note": "draw ball with no patter. draw it a bit higher and then it drops down",
-  "fixed": false,
+  "fixed": true,
   "at": 1797538671282,
-  "render": "2026-12-17 21:16 (dal med slingrande bäck till horisonten, kullar i djup, vita kanter på alla 3D-saker (--snabb))"
+  "render": "2026-12-17 21:16 (dal med slingrande bäck till horisonten, kullar i djup, vita kanter på alla 3D-saker (--snabb))",
+  "fixedAt": 1797539380324
  },
  "sxha1y7s02mxs04n2q": {
   "ep": "100",
@@ -23506,9 +23507,10 @@
   "sec": 12,
   "tags": [],
   "note": "polish white line rim, looks a bit odd how it follows th ball",
-  "fixed": false,
+  "fixed": true,
   "at": 1797538696658,
-  "render": "2026-12-17 21:16 (dal med slingrande bäck till horisonten, kullar i djup, vita kanter på alla 3D-saker (--snabb))"
+  "render": "2026-12-17 21:16 (dal med slingrande bäck till horisonten, kullar i djup, vita kanter på alla 3D-saker (--snabb))",
+  "fixedAt": 1797539380324
  },
  "ajjdja8ljcmxs051qy": {
   "ep": "100",
@@ -23516,9 +23518,10 @@
   "sec": 35,
   "tags": [],
   "note": "can water be a bit more liquid like reflections",
-  "fixed": false,
+  "fixed": true,
   "at": 1797538715674,
-  "render": "2026-12-17 21:16 (dal med slingrande bäck till horisonten, kullar i djup, vita kanter på alla 3D-saker (--snabb))"
+  "render": "2026-12-17 21:16 (dal med slingrande bäck till horisonten, kullar i djup, vita kanter på alla 3D-saker (--snabb))",
+  "fixedAt": 1797539380324
  },
  "y9xtyz8j6fmxs05927": {
   "ep": "100",
@@ -23526,9 +23529,10 @@
   "sec": 40,
   "tags": [],
   "note": "better drawing of bro",
-  "fixed": false,
+  "fixed": true,
   "at": 1797538725151,
-  "render": "2026-12-17 21:16 (dal med slingrande bäck till horisonten, kullar i djup, vita kanter på alla 3D-saker (--snabb))"
+  "render": "2026-12-17 21:16 (dal med slingrande bäck till horisonten, kullar i djup, vita kanter på alla 3D-saker (--snabb))",
+  "fixedAt": 1797539380324
  },
  "x5fjsjhxfzmxs05p0q": {
   "ep": "100",
@@ -23536,9 +23540,10 @@
   "sec": 73,
   "tags": [],
   "note": "a bitjagged cuts here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797538745834,
-  "render": "2026-12-17 21:16 (dal med slingrande bäck till horisonten, kullar i djup, vita kanter på alla 3D-saker (--snabb))"
+  "render": "2026-12-17 21:16 (dal med slingrande bäck till horisonten, kullar i djup, vita kanter på alla 3D-saker (--snabb))",
+  "fixedAt": 1797539380324
  },
  "es36ylz0pimxs064pg": {
   "ep": "100",
@@ -23546,8 +23551,9 @@
   "sec": 90,
   "tags": [],
   "note": "polish use of highlight here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797538766164,
-  "render": "2026-12-17 21:16 (dal med slingrande bäck till horisonten, kullar i djup, vita kanter på alla 3D-saker (--snabb))"
+  "render": "2026-12-17 21:16 (dal med slingrande bäck till horisonten, kullar i djup, vita kanter på alla 3D-saker (--snabb))",
+  "fixedAt": 1797539380324
  }
 }
