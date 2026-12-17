@@ -18654,5 +18654,13 @@
   "file": "avsnitt/084-ett-tva-tre/shorts/01-rakningen.mp4",
   "status": "granska",
   "name": "Ett, två, tre: räkningen"
+ },
+ "JP-short-087-1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-087-1-1217-2354.mp4",
+  "duration": 26.2,
+  "rendered": "2026-12-17 23:54",
+  "file": "avsnitt/087-flygplanet/shorts/01-refrangen.mp4",
+  "status": "granska",
+  "name": "Flygplanet: refrängen"
  }
 }
