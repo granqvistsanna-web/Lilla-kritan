@@ -1,5 +1,5 @@
 {
- "at": 1797539742,
+ "at": 1797539775,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -132,6 +132,11 @@
    "vad": "kontroll",
    "koad": 1797539740,
    "start": 1797539740
+  },
+  {
+   "text": "djur_rund_riggtest.py",
+   "vad": "render",
+   "koad": 1797539774
   }
  ]
 }
