@@ -1,5 +1,5 @@
 {
- "at": 1797528181,
+ "at": 1797528204,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -16,14 +16,6 @@
    "start": 1797526067,
    "slut": 1797526974,
    "kod": 137
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/storyboard/bygg.mjs",
-   "vad": "render",
-   "koad": 1797526974,
-   "start": 1797526974,
-   "slut": 1797526974,
-   "kod": 1
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/storyboard/bygg.mjs",
@@ -125,7 +117,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797528179,
-   "start": 1797528179
+   "start": 1797528179,
+   "slut": 1797528204,
+   "kod": 0
   }
  ]
 }
