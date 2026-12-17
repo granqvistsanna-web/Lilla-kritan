@@ -15353,9 +15353,11 @@
   "duration": 27.6,
   "rendered": "2026-12-13 15:21 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/fordon/brandbil/brandbil-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Rate mal: Ein Feuerwehrauto (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "publish": "2026-12-23 17:00",
+  "youtube": "https://youtube.com/shorts/whi6lQH2ekc"
  },
  "gissa-buss-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-buss-de-1213-1521.mp4",
