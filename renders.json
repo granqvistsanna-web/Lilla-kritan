@@ -1,5 +1,5 @@
 {
- "at": 1797524812,
+ "at": 1797524814,
  "jobb": [
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
@@ -7,14 +7,6 @@
    "koad": 1797523350,
    "start": 1797524359,
    "slut": 1797524373,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/skogen/uggla --en",
-   "vad": "render",
-   "koad": 1797524147,
-   "start": 1797524268,
-   "slut": 1797524342,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/fordon/flygplan --en",
    "vad": "render",
    "koad": 1797524745,
-   "start": 1797524745
+   "start": 1797524745,
+   "slut": 1797524814,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/cykel",
