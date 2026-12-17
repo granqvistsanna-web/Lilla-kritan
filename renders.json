@@ -1,14 +1,6 @@
 {
- "at": 1797495471,
+ "at": 1797495855,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro --de",
-   "vad": "sätter ihop",
-   "koad": 1797484573,
-   "start": 1797484573,
-   "slut": 1797484747,
-   "kod": 0
-  },
   {
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kontroll",
    "koad": 1797495469,
-   "start": 1797495469
+   "start": 1797495469,
+   "slut": 1797495854,
+   "kod": 0
   }
  ]
 }
