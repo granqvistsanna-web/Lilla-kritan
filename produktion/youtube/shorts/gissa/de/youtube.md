@@ -90,16 +90,16 @@ Varannan dag kl. 17:00 från 19 dec 2026 till 23 feb 2027, 34 Shorts. Traktorn, 
 | 5 | 27/12 2026 17:00 | gissa-cykel-de | `fordon/cykel/cykel-staende-de.mp4` | Rate mal! Fahrzeuge | https://youtube.com/shorts/GvGcf9RVGS4 |
 | 6 | 29/12 2026 17:00 | gissa-anka-de | `bondgarden/anka/anka-staende-de.mp4` | Rate mal! Bauernhof | https://youtube.com/shorts/2NobDM81SQI |
 | 7 | 31/12 2026 17:00 | gissa-tag-de | `fordon/tag/tag-staende-de.mp4` | Rate mal! Fahrzeuge | https://youtube.com/shorts/TbK2HVi346o |
-| 8 | 2/1 2027 17:00 | gissa-hona-de | `bondgarden/hona/hona-staende-de.mp4` | Rate mal! Bauernhof |  |
-| 9 | 4/1 2027 17:00 | gissa-far-de | `bondgarden/far/far-staende-de.mp4` | Rate mal! Bauernhof |  |
-| 10 | 6/1 2027 17:00 | gissa-boll-de | `lekplatsen/boll/boll-staende-de.mp4` | Rate mal! Spielplatz |  |
-| 11 | 8/1 2027 17:00 | gissa-ko-de | `bondgarden/ko/ko-staende-de.mp4` | Rate mal! Bauernhof |  |
-| 12 | 10/1 2027 17:00 | gissa-samling-de | `bondgarden/samling/samling-staende-de.mp4` | Rate mal! Bauernhof |  |
-| 13 | 12/1 2027 17:00 | gissa-bil-de | `fordon/bil/bil-staende-de.mp4` | Rate mal! Fahrzeuge |  |
-| 14 | 14/1 2027 17:00 | gissa-uggla-de | `skogen/uggla/uggla-staende-de.mp4` | Rate mal! Wald |  |
-| 15 | 16/1 2027 17:00 | gissa-gris-de | `bondgarden/gris/gris-staende-de.mp4` | Rate mal! Bauernhof |  |
-| 16 | 18/1 2027 17:00 | gissa-buss-de | `fordon/buss/buss-staende-de.mp4` | Rate mal! Fahrzeuge |  |
-| 17 | 20/1 2027 17:00 | gissa-gunga-de | `lekplatsen/gunga/gunga-staende-de.mp4` | Rate mal! Spielplatz |  |
+| 8 | 2/1 2027 17:00 | gissa-hona-de | `bondgarden/hona/hona-staende-de.mp4` | Rate mal! Bauernhof | https://youtube.com/shorts/zkoz2pOUqGc |
+| 9 | 4/1 2027 17:00 | gissa-far-de | `bondgarden/far/far-staende-de.mp4` | Rate mal! Bauernhof | https://youtube.com/shorts/pJuMWSS0qSE |
+| 10 | 6/1 2027 17:00 | gissa-boll-de | `lekplatsen/boll/boll-staende-de.mp4` | Rate mal! Spielplatz | https://youtube.com/shorts/nvHdvKedbTQ |
+| 11 | 8/1 2027 17:00 | gissa-ko-de | `bondgarden/ko/ko-staende-de.mp4` | Rate mal! Bauernhof | https://youtube.com/shorts/65pEL33bDJY |
+| 12 | 10/1 2027 17:00 | gissa-samling-de | `bondgarden/samling/samling-staende-de.mp4` | Rate mal! Bauernhof | https://youtube.com/shorts/PUjtgtb3E50 |
+| 13 | 12/1 2027 17:00 | gissa-bil-de | `fordon/bil/bil-staende-de.mp4` | Rate mal! Fahrzeuge | https://youtube.com/shorts/yaSjEo1BYk4 |
+| 14 | 14/1 2027 17:00 | gissa-uggla-de | `skogen/uggla/uggla-staende-de.mp4` | Rate mal! Wald | https://youtube.com/shorts/aA3awrODFoA |
+| 15 | 16/1 2027 17:00 | gissa-gris-de | `bondgarden/gris/gris-staende-de.mp4` | Rate mal! Bauernhof | https://youtube.com/shorts/RxCBEEuuZ9U |
+| 16 | 18/1 2027 17:00 | gissa-buss-de | `fordon/buss/buss-staende-de.mp4` | Rate mal! Fahrzeuge | https://youtube.com/shorts/IjSSWAk5c7U |
+| 17 | 20/1 2027 17:00 | gissa-gunga-de | `lekplatsen/gunga/gunga-staende-de.mp4` | Rate mal! Spielplatz | https://youtube.com/shorts/02ZhYUMHtwc |
 | 18 | 22/1 2027 17:00 | gissa-ekorre-de | `skogen/ekorre/ekorre-staende-de.mp4` | Rate mal! Wald |  |
 | 19 | 24/1 2027 17:00 | gissa-hast-de | `bondgarden/hast/hast-staende-de.mp4` | Rate mal! Bauernhof |  |
 | 20 | 26/1 2027 17:00 | gissa-flygplan-de | `fordon/flygplan/flygplan-staende-de.mp4` | Rate mal! Fahrzeuge |  |
