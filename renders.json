@@ -1,5 +1,5 @@
 {
- "at": 1797537985,
+ "at": 1797537998,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -120,6 +120,11 @@
    "start": 1797537393,
    "slut": 1797537985,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
+   "vad": "förhandsvisning",
+   "koad": 1797537998
   }
  ]
 }
