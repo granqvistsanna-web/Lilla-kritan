@@ -23246,9 +23246,10 @@
   "sec": 195,
   "tags": [],
   "note": "highlight colors of all gissa teckningen and show color somehow",
-  "fixed": false,
+  "fixed": true,
   "at": 1797526141175,
-  "render": "2026-12-17 17:45 (Utkast 1: tio färgsånger, före varje en Gissa teckningen i sångens färg; 36:16)"
+  "render": "2026-12-17 17:45 (Utkast 1: tio färgsånger, före varje en Gissa teckningen i sångens färg; 36:16)",
+  "fixedAt": 1797536425915
  },
  "7ggmgyb4bbmxrxbty9": {
   "ep": "093",
