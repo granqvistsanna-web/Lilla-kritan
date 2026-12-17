@@ -15243,9 +15243,11 @@
   "duration": 24.9,
   "rendered": "2026-12-13 14:54 (nya repliker efter ljudkollen)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/anka/anka-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Rate mal: Eine Ente (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "publish": "2026-12-29 17:00",
+  "youtube": "https://youtube.com/shorts/2NobDM81SQI"
  },
  "gissa-far-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-far-de-1213-1520.mp4",
