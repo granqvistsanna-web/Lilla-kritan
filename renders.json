@@ -1,5 +1,5 @@
 {
- "at": 1797546468,
+ "at": 1797546471,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
@@ -157,6 +157,11 @@
    "vad": "förhandsvisning",
    "koad": 1797546374,
    "start": 1797546404
+  },
+  {
+   "text": "avsnitt/092-kritan-overraskar-med-farger/intro",
+   "vad": "sätter ihop",
+   "koad": 1797546471
   }
  ]
 }
