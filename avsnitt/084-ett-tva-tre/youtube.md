@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 084 Ett, två, tre
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-084.mp4` (slutrenderad 16 dec 2026, `satt-ihop-musik.sh`). Miniatyr: finns inte än. Uppladdad som privat 16 dec 2026: https://youtu.be/XCaDoalPX9o (titel, beskrivning, taggar, spellistor, gjord för barn, ingen miniatyr). Inget datum än.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-084.mp4` (slutrenderad 16 dec 2026, `satt-ihop-musik.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (väntar på Sanna). Uppladdad som privat 16 dec 2026: https://youtu.be/XCaDoalPX9o (titel, beskrivning, taggar, spellistor, gjord för barn, ingen miniatyr). Inget datum än.
 
 Utkast 15 dec 2026, skrivet av Claude ur manus och sångtext. En musikvideo med Sannas egen sång, utan berättare.
 

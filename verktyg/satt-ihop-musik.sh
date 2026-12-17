@@ -1,7 +1,7 @@
 #!/bin/bash
 # Sätter ihop en Kritans musik-video (081–084, format/kritans-musik.md) efter molnrenderingen:
 # bilden från scenen (1080p, molnrender.sh) + ljudet ur den godkända förhandsvisningen (sången + effekterna, precis den mix
-# Sanna godkände) + prenumerera-kortet. Ingen logotyp-outro, som bokavsnitten (080). Mastras till −14 LUFS / −1,5 dBTP, AAC 192k.
+# Sanna godkände) + prenumerera-kortet. Ingen logotyp-outro, som bokavsnitten (080). Mastras till −14 LUFS / −1,5 dBTP, AAC 192k. Begränsaren 0,68 (förut 0,76): AAC-kodningen lade på toppar, 082 fick −0,5 dBTP (2026-12-17).
 #   bash verktyg/satt-ihop-musik.sh avsnitt/083-taget-gar spar   → avsnitt/083-taget-gar/film/avsnitt-083.mp4
 #   bash verktyg/satt-ihop-musik.sh avsnitt/082-traktorn-kor-i-boken landet en   → scenen landet-en.mp4, forhandsvisning-082-en.mp4, prenumerera-en, avsnitt-082-en.mp4 (en/de/pl)
 set -e
@@ -26,6 +26,6 @@ M=$(ffmpeg -hide_banner -i $T/mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_fo
 v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
 [ -f "$UT" ] && { mkdir -p $A/film/aldre; mv "$UT" "$A/film/aldre/avsnitt-$NR$SUF-$(date +%Y%m%d%H%M).mp4"; }
 ffmpeg -loglevel error -y -i $T/bild.mp4 -i $T/mix.wav -filter_complex \
-  "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,alimiter=limit=0.76:level=false[a]" \
+  "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,alimiter=limit=0.68:level=false[a]" \
   -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -movflags +faststart "$UT"
 echo "$UT $(langd "$UT") s (scenen $SC s, förhandsvisningens ljud $(langd "$LJUD") s)"
