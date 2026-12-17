@@ -1,5 +1,5 @@
 {
- "at": 1797474685,
+ "at": 1797474772,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -7,14 +7,6 @@
    "koad": 1797457610,
    "start": 1797457610,
    "slut": 1797458880,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/089-baten-guppar/scener/havet",
-   "vad": "kort bit",
-   "koad": 1797457957,
-   "start": 1797458528,
-   "slut": 1797458579,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797474685,
-   "start": 1797474685
+   "start": 1797474685,
+   "slut": 1797474771,
+   "kod": 0
   }
  ]
 }
