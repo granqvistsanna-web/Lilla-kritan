@@ -1,14 +1,6 @@
 {
- "at": 1797487847,
+ "at": 1797488003,
  "jobb": [
-  {
-   "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797472461,
-   "start": 1797472461,
-   "slut": 1797472662,
-   "kod": 0
-  },
   {
    "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-intro --en",
    "vad": "sätter ihop",
    "koad": 1797487845,
-   "start": 1797487845
+   "start": 1797487845,
+   "slut": 1797488003,
+   "kod": 0
   }
  ]
 }
