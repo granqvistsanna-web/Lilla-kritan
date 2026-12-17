@@ -2,7 +2,7 @@
 02-sommar-i-boken  [happy] Im Buch ist Sommer!
 03-solen-skiner  [warm] Die Sonne scheint auf den Teich.
 04-hej-grodan  [happy] Hallo, kleiner Frosch!
-05-vad-vill-du-gora  [curious] Was möchtest du heute machen, kleiner Frosch?
+05-vad-vill-du-gora  [curious] Was willst du heute machen, kleiner Frosch?
 06-leka-vid-dammen  [happy] Ach so, du willst am Teich spielen!
 07-inget-att-leka-med  [warm] Aber du hast ja gar nichts zum Spielen.
 08-kritan-ritar-nagot  [warm] Schau mal, der Malstift malt was!
