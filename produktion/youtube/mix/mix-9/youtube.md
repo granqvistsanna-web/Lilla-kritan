@@ -1,6 +1,6 @@
 # Mix 9 – Mix på bondgården – text till YouTube
 
-**Inte uppladdad än.** Laddas upp när 067, 075, 076, 077, 081, 082 och 083 har haft premiär som egna videor (076 den 29 dec, 077 den 30 dec, 075 den 31 dec; 081, 082 och 083 har inget datum än).
+**Uppladdad 2026-12-17: https://youtu.be/j0ZfNuyFULk, schemalagd 5 jan 2027 kl. 12:00 (taggen "räv" borttagen, räven är inte med längre).**
 Kanal: **lilla kritan**. Fil: `mix-9.mp4` (slutbygget, inte utkastet). Miniatyr: `thumbnail/miniatyr-strimma.png` (grön strimma, "Mix på bondgården", "50 min", bilden godkänd av Sanna 2026-12-13, tiden ändrad 15/12 (084 och tre Gissa till)).
 
 Kapitlen kommer ur `kapitel.txt` (utkast 8, 16/12, 50:19: räven (069) och leopardens morotsbok (080) ut, Borsta bondgården (031), Grodan och badbollen (067) och Bä, bä, vita lamm (015) in, mindre gult), med ändringar för YouTube: introt (9 s) ingår i första kapitlet och prenumerera-kortet (7 s) i det sista, eftersom kapitel måste vara minst 10 s. **Kontrollera tiderna mot slutbygget:** 081, 082 och 084 är förhandsvisningar.
