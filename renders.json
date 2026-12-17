@@ -1,5 +1,5 @@
 {
- "at": 1797548904,
+ "at": 1797548905,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -171,6 +171,11 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797548614
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/film/satt-ihop.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1797548905
   }
  ]
 }
