@@ -1,5 +1,5 @@
 {
- "at": 1797528047,
+ "at": 1797528093,
  "jobb": [
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon",
@@ -120,6 +120,11 @@
    "start": 1797528032,
    "slut": 1797528047,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken/stillbilder.mjs",
+   "vad": "render",
+   "koad": 1797528092
   }
  ]
 }
