@@ -1,5 +1,5 @@
 {
- "at": 1797525877,
+ "at": 1797525882,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
-   "koad": 1797525716
+   "koad": 1797525716,
+   "start": 1797525882
   }
  ]
 }
