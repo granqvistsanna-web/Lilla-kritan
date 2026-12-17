@@ -1,14 +1,6 @@
 {
- "at": 1797523670,
+ "at": 1797523693,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/scenmix.sh",
-   "vad": "render",
-   "koad": 1797522216,
-   "start": 1797522216,
-   "slut": 1797522455,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
@@ -140,7 +132,9 @@
    "text": "produktion/youtube/shorts/gissa/bondgarden/anka",
    "vad": "render",
    "koad": 1797523630,
-   "start": 1797523630
+   "start": 1797523630,
+   "slut": 1797523692,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/anka --en",
