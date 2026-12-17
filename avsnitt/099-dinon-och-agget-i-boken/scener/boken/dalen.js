@@ -47,15 +47,22 @@ export async function dalen(scen, kort) {
     platta(tex(c), 2.0, 1.55, -0.05, -4.9); }
   const PUFF = [[M3, 0.18, 1.52, 1.92], [M2, 0.27, 1.68, 2.12]].map(([b, h, x, y], i) => platta(b, h, x, y, -4.86 + 0.01 * i));
 
-  // ---- långhalsen: en stor snäll dinosaurie långt borta i diset, äter löv ----
+  // ---- långhalsen: en stor snäll dinosaurie långt borta i diset. Ett mjukt böjt ark: halsen vajar, svansen gungar, han blinkar (Sanna 2026-12-17: "add subtle motion to big dino in the back") ----
   const LANG = (() => { const W = 1200, H = 1000;
-    const c = form(W, H, ['#7CC7BC', '#93D5CB', '#69B5AB'], x => { x.beginPath(); x.moveTo(20, 800);
+    const rita = blund => form(W, H, ['#7CC7BC', '#93D5CB', '#69B5AB'], x => { x.beginPath(); x.moveTo(20, 800);
       x.bezierCurveTo(140, 790, 230, 640, 330, 560); x.bezierCurveTo(450, 470, 600, 470, 690, 540); x.bezierCurveTo(800, 560, 830, 380, 850, 210); x.bezierCurveTo(865, 70, 960, 40, 1040, 62); x.bezierCurveTo(1150, 92, 1165, 190, 1080, 208); x.bezierCurveTo(1020, 220, 985, 215, 968, 262);
       x.bezierCurveTo(945, 420, 930, 640, 830, 740); x.lineTo(830, H); x.lineTo(700, H); x.lineTo(690, 830); x.quadraticCurveTo(580, 860, 480, 835); x.lineTo(480, H); x.lineTo(350, H); x.lineTo(335, 760); x.bezierCurveTo(240, 800, 120, 850, 20, 800); x.closePath(); x.fill(); },
     x => { x.fillStyle = 'rgba(84,160,152,0.6)'; for (const [u, v, r] of [[430, 590, 34], [530, 555, 26], [610, 600, 30], [500, 660, 22], [860, 420, 18], [880, 330, 15]]) { x.beginPath(); x.arc(u, v, r, 0, 7); x.fill(); }
-      x.strokeStyle = '#3F7F79'; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.arc(1010, 112, 17, PI * 1.05, PI * 1.95); x.stroke(); x.beginPath(); x.arc(1078, 140, 34, PI * 0.25, PI * 0.75); x.stroke();
+      x.strokeStyle = '#3F7F79'; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); if (blund) { x.arc(1010, 104, 17, PI * 0.08, PI * 0.92); x.stroke(); } else { x.fillStyle = '#2F5F5B'; x.ellipse(1010, 112, 14, 19, 0, 0, 7); x.fill(); x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(1015, 105, 5, 0, 7); x.fill(); } x.beginPath(); x.arc(1078, 140, 34, PI * 0.25, PI * 0.75); x.stroke();
       x.fillStyle = 'rgba(244,150,140,0.5)'; x.beginPath(); x.arc(1015, 160, 19, 0, 7); x.fill(); }, 9);
-    return platta(tex(c), 1.3, -0.95, 0.12, -3.5); })();
+    const T = [false, true].map(v => tex(rita(v))), h = 1.3, w = h * W / H, g = new THREE.PlaneGeometry(w, h, 36, 30); g.translate(0, h / 2, 0);
+    const m = new THREE.Mesh(g, basic(T[0])); m.customDepthMaterial = djup(T[0]); m.position.set(-0.95, SIDA + 0.12, -3.5); m.name = 'långhalsen'; scen.add(m);
+    const P0 = g.attributes.position.array.slice(), mj = k => (k = Math.min(1, Math.max(0, k)), k * k * (3 - 2 * k));
+    const ror = t => { const a = g.attributes.position, hals = 0.05 * Math.sin(t * 0.7) + 0.02 * Math.sin(t * 0.31 + 1), nick = 0.018 * Math.sin(t * 1.4 + 0.6), sv = 0.035 * Math.sin(t * 0.9 + 2), and = 0.006 * Math.sin(t * 1.1);
+      for (let i = 0; i < a.count; i++) { const x = P0[3 * i], y = P0[3 * i + 1], u = x / w + 0.5, v = y / h, k = mj((v - 0.42) / 0.6) * mj((u - 0.52) / 0.12), s = mj((0.3 - u) / 0.3), hu = mj((u - 0.74) / 0.16) * mj((v - 0.72) / 0.15);
+        a.setXYZ(i, x + hals * k, y + nick * hu + sv * s + and * mj((v - 0.2) / 0.3) * (1 - k), 0); }
+      a.needsUpdate = true; const bl = t % 4.7; m.material.map = T[+(bl > 4.5)]; };
+    return Object.assign(m, { ror }); })();
 
   // ---- djungeln: två rader rundade trädkronor, den bortre i dis ----
   const krona = (farg, h, z, fas, dis) => { const W = 2048, H = 420, c = form(W, H, farg, x => { for (let i = -1; i < 17; i++) { const u = (i + 0.5) * W / 16, r = 95 + 45 * Math.sin(i * 2.4 + fas) ** 2; x.beginPath(); x.arc(u, 190 + 28 * Math.sin(i / 16 * 4 * PI + fas), r, 0, 7); x.fill(); } x.fillRect(0, 200, W, H); },
@@ -146,7 +153,7 @@ export async function dalen(scen, kort) {
   function lev(t) { FALL.offset.y = t * 0.35; VATTEN.offset.y = t * 0.02;
     MOLN.forEach((m, i) => m.position.x = x0.get(m) + 0.05 * Math.sin(t * 0.06 * (1 + 0.3 * i) + 2 * i)); PUFF.forEach((m, i) => { m.position.x = x0.get(m) + 0.03 * Math.sin(t * 0.5 + i); m.scale.setScalar(1 + 0.05 * Math.sin(t * 0.7 + 2 * i)); });
     SKUM.forEach((m, i) => m.scale.setScalar(1 + 0.12 * Math.sin(t * 3.1 + i * 1.7))); DIMMA.forEach((m, i) => m.material.opacity = 0.42 + 0.1 * Math.sin(t * 0.8 + 2 * i));
-    LANG.rotation.z = 0.012 * Math.sin(t * 0.5); STRIMMA.forEach((m, i) => m.material.opacity = 0.17 + 0.06 * Math.sin(t * 0.35 + 2 * i));
+    LANG.ror(t); STRIMMA.forEach((m, i) => m.material.opacity = 0.17 + 0.06 * Math.sin(t * 0.35 + 2 * i));
     for (const k of VAXT) if (k.gung) k.m.rotation.z = 0.014 * Math.sin(t * 0.9 + k.i * 1.3); }
   return { HIMMEL, SOL, MOLN, LANG, VAXT, lev };
 }

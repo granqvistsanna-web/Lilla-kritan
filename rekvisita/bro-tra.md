@@ -2,11 +2,11 @@
 
 En liten, knubbig gångbro av trä i en låg båge: varma ljusbruna plankor (`#C08A55`) med mörkare plankstreck (`#9A6A3C`), ett rundat räcke med fyra korta stolpar, båda ändarna lika högt. Sedd från sidan, plankorna syns lite uppifrån. Vit klistermärkeskant. Öppningarna i räcket är genomskinliga, så att vattnet syns igenom.
 
-**I 099 Dinon och ägget i boken:** kritans teckning 2 (rad 11–12). Kritan ritar bron över sjön, och lila dinon rullar ägget över den (*"Rulla, rulla … försiktigt …"*). Bron gungar lite när hon går på den.
+**I 099 Dinon och ägget:** kritans teckning 2 (rad 11–12). Kritan ritar bron över sjön, och lila dinon rullar ägget över den (*"Rulla, rulla … försiktigt …"*). Bron gungar lite när hon går på den.
 
 **Urklippet:** `cut/bro-tra.png` (1675 × 754), kant 9 px (ca 1 % av höjden), räknad direkt ur färgytan och utan att fylla öppningarna (`tunn_kant.py` hade fyllt dem). **Kontur för kritan:** `cut/bro-tra-kontur.json` (`kontur.py --krymp 9`), ytterkonturen i ett drag. Detaljstreck: plankornas kant, de fyra stolparna och räcket.
 
-Används i: 099 Dinon och ägget i boken, 100 Kulan rullar i boken (kulan rullar över bågen).
+Används i: 099 Dinon och ägget, 100 Kulan rullar i boken (kulan rullar över bågen).
 
 **Bild (2026-12-17, Google Flow, Nano Banana 3, 0 krediter, 1:1, bild 1 = `fagelbo/cut/fagelbo.png`):** fyra tagningar i `assets/rekvisita/bro-tra/original/bro-tra-v1…4.jpeg`, sida vid sida i `original/jamforelse.jpg`. **Vald: tagning 2** (Sanna 2026-12-17). Urklippt med `verktyg/egen_kant.py`.
 

@@ -1,4 +1,6 @@
-# Avsnitt 098 – Traktorn drar loss vagnen i boken (plan)
+# Avsnitt 098 – Traktorn drar loss vagnen (plan)
+
+> **Utan bok (Sanna 2026-12-17):** *"no book same as kritans bok, polish scene make it more stunning"*, *"seamless scene no book"*, *"add fia somewhere for visual interest, maybe at the start"*. Filmen är nu en hel värld i Kritans boks papper och krita, som 093:s gård: äppelträden till vänster, vägen förbi hagen, stallet till höger. Den börjar med titeln i himlen och **Fia fjäril** som leder kameran ner. *"En bok!"* (rad 01) sägs inte längre, och slutet är kritringen i stället för att boken stängs. Det som står om bok, pärm och uppslag längre ner gäller inte.
 
 Piloten för **Fordon med ett uppdrag**, en gren av **Kritans fordon** ([`format/kritans-fordon.md`](../../format/kritans-fordon.md)) i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)). Ett fordon, ett uppdrag, ett verb (*drar*). Ingen sång.
 
@@ -12,7 +14,7 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 | 2 · Rekvisita | inget nytt behövs (se *Uppslaget*) | – |
 | 3 · Röst | ✅ Sanna 2026-12-17 (*"Rösten OK"*). Inspelad 2026-12-17: hela manuset i en tagning (Eleven v4, Malin, 55 s), delad i 29 filer, toppen −3 dBFS, 53 s röst. Whisper-koll: alla rader stämmer, utom att 20 hörs som *"ett ättle"* (samma som i en tidigare godkänd tagning, troligen whisper) och 21 som *"Mooms"* (Sanna lyssnade, godkänd) | `produktion/ljud-original/roster/traktorn-drar-loss-vagnen-i-boken/tagning-1.mp3`, `assets/ljud/roster/traktorn-drar-loss-vagnen-i-boken/`, [`ljud/provlyssna-098-rost.m4a`](ljud/provlyssna-098-rost.m4a) |
 | 4 · Ljud | ✅ Sanna 2026-12-17 (*"Välj du"*): Claude valde nr 18, 6 och 20 (`lera-1`–`3`) och 23 (`traktor-nara-1`) ur mätningarna, mjukast och mörkast. Provlyssningen 2026-12-17: allt finns i ljudbanken utom lerljuden och ett nära traktorbrum. 42 bitar ur sex lerljud (CC0) och fyra traktorljud (tre CC0, ett CC BY) från Openverse, plus bankens `tuff-tuff`, `brum`, `puff`, `plopp`, `plupp` och `plask`, i en provlyssning. Väntar på Sanna | [`ljud/provlyssna-098-ljud.m4a`](ljud/provlyssna-098-ljud.m4a), [`ljud/provlyssna-098-ljud.md`](ljud/provlyssna-098-ljud.md), original i `produktion/ljud-original/effekter/098-openverse/` |
-| 5 · Animatik | ⏳ 2026-12-17: 30 stillbilder i three.js-boken (075:s gård med staketet v2, tre träd, stallet till höger och lerpölen på vägen; grön pärm med traktorns bakhjul), 2:05.7 utan outro, med Malins röst, ljuden från grind 4 och gårdsljudet. Vagnen, hästen (med sele i kod), traktorn med kaninen i sätet, repet, leran och puffarna är platta kort ur de riktiga delarna. Väntar på Sanna | [storyboard/animatik.mp4](storyboard/animatik.mp4), [kontaktark](storyboard/kontaktark.jpg), [storyboard.md](storyboard/storyboard.md) |
+| 5 · Animatik | ⏳ 2026-12-17, version 2 utan bok: en film på 2:03 där kameran glider genom hela världen i three.js (`storyboard/varlden.js`), med Malins röst, ljuden från grind 4 och gårdsljudet. Figurerna är platta kort som byter pose, riggarna kommer i grind 6. Väntar på Sanna | [storyboard/animatik.mp4](storyboard/animatik.mp4), [kontaktark](storyboard/kontaktark.jpg), [storyboard.md](storyboard/storyboard.md) |
 | 6 · Scenen | inte börjad | – |
 
 ## Kort
@@ -75,8 +77,8 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 
 | # | Bild (en rörelse) | Malin säger | Ljud |
 |---|---|---|---|
-| 01 | Stängd grön bok, traktorns hjul i siluett | En bok! | `glimt` |
-| 02 | Pärmen slås upp, korten fälls upp: vägen, hagen, lerpölen | Titta, en väg vid hagen! | `prassel-tyg`, `pop` |
+| 01 | Himlen. Titeln kommer bokstav för bokstav, Fia fjäril flyger in | – | `glimt`, `fagelkvitter`, `vingflax` |
+| 02 | Kameran följer Fia ner: äppelträden, vägen, hagen, stallet. Hästen kommer med vagnen | Titta, en väg vid hagen! | `trav` |
 | 03 | Hästen travar in med vagnen och nickar **först** | Hej, hästen! | `trav`, `hast-mhm` |
 | 04 | Vagnen full med röda äpplen | Hästen drar en vagn med äpplen. | `trav` |
 | 05 | Hjulet sjunker ner i leran, vagnen stannar | Oj! Hjulet fastnade i leran. | `plupp` |
@@ -84,7 +86,7 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 | 07 | Vagnen står kvar. Hästen tittar bak, öronen ner | Vagnen sitter fast. | `hast-mhm` |
 | 08 | Stilla. Bakom kullen hörs motorn och tuff-tuff **först**, hästen spetsar öronen | Hör du? | `brum`, `tuff-tuff` |
 | 09 | En vit puff stiger upp bakom kullen, sedan en till. **Gisspaus 4 s** | Vem puffar så? | `tuff-tuff`, `puff` |
-| 10 | Traktorn rullar in, stannar mjukt, tutar. Still 0,4 s **först** | En traktor! | `tuta-tut` |
+| 10 | Traktorn backar in från höger, stannar mjukt, tutar. Still 0,4 s **först** | En traktor! | `tuta-tut` |
 | 11 | Kaninen vinkar från sitsen | Och kaninen! Hej, kaninen! | `kanin-gullig` |
 | 12 | Hästen pekar med mulen på vagnen. Kaninen nickar och traktorn tutar **efter** frågan | Traktorn, kan du dra loss vagnen? | `hast-mhm`, `tuta-tut` |
 | 13 | Kaninen hoppar ner och knyter repet | Fram med repet! | `prassel` |
@@ -104,7 +106,7 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 | 27 | Hela uppslaget | Då säger vi hej då. | – |
 | 28 | Traktorn tutar, hästen nickar och gnäggar mjukt | Hej då, traktorn! Hej då, hästen! | `tuta-tut`, `hast-mhm` |
 | 29 | Kaninen vinkar (armen bakom kroppen, högt) | Och hej då, kaninen! Vi ses! | `kanin-gullig` |
-| 30 | Som 080: korten ner, pärmen stängs, kritirisen | – | `prassel-tyg`, `landa-mjuk` |
+| 30 | Kritringen sluter sig mjukt runt kaninen | – | `glimt` |
 
 ## Gissa, lära, lugnt
 

@@ -27,11 +27,9 @@ export const ROST = [
   ['14-lyft-lyft', 2.41, 'Lyft, lyft … i släpet!'],
   ['16x-asnan-ater', 2.59, 'Oj! Åsnan äter det gamla höet!'],
   ['17-nej-nej-asnan', 2.72, 'Nej, nej, åsnan! Det är gammalt hö.'],
-  ['19-tre-lass', 4.11, 'Vi räknar! En, två, tre. Tre lass!'],
   ['20-slapet-fullt', 1.55, 'Nu är släpet fullt!'],
   ['20b-hasten-bajsade', 2.26, 'Oj! Hästen bajsade!'],   // ny tagning 2026-12-17 (Sanna: "maybe horse can do a poo? which needs to be cleaned too")
   ['20c-ocksa-i-slapet', 2.14, 'Det ska också i släpet.'],
-  ['21-brum-tipp', 2.10, 'Brum, brum … tipp!'],
   ['22-stallet-rent', 1.60, 'Nu är stallet rent!'],
   ['23-hungriga', 2.13, 'Men hästen och åsnan är hungriga.'],
   ['24-stort-fyrkantigt', 3.52, 'Kritan ritar något stort och fyrkantigt. Vad blir det?'],
@@ -55,7 +53,7 @@ export const ORD14 = { lyft: [0.09, 0.63], slap: 0.87 }, TAL = [1.1, 1.36, 2.01]
 // platser i uppslaget (scen.js): leoparden vid höet (LX), vid tråget (TRX), i traktorn ('tr')
 const LX = 0.0, LZ = 0.13, TRX = -0.45;   // rad 24–31: leoparden står till höger om höbalen (0,38), så att kritan ritar den fritt (Sanna 2026-12-17)
 // när hon lastar står hon bakom högen (gaffelprovet), och bakom bajset på rad 20d (stallet.js: BAJSX −0,232, BAJSZ −0,13)
-const LYFTP = [-0.015, -0.09], BAJSP = [-0.047, -0.16];
+const LYFTP = [-0.04, 0.0], BAJSP = [-0.047, -0.16];   // framför höet och till vänster om släpet (Sanna 2026-12-17, feedback 1:06: hon gick genom släpet)
 const leo = (n, x = LX, z = LZ) => [n, x, z];
 const S = 'spinn-gullig/spinn-gullig-', LEO = (n, s, v = 0.7) => ['leo/leo-' + n, s, v];
 const LYFT = (s0) => [['prassel-ho/prassel-ho-1', s0 + ORD14.lyft[0], 0.5], ['prassel-gras/prassel-gras-1', s0 + ORD14.lyft[1], 0.4], ['duns/duns-2', s0 + ORD14.slap + 0.5, 0.45]];
@@ -100,21 +98,22 @@ export const RADER = [
     bild: 'Leoparden skakar på huvudet. Åsnan drar in huvudet, *i-a* lite snopet', s: { vy: 'lyft', leo: leo('undrar', ...LYFTP), asna: 1 } },
   { id: '18', d: 0.6 + L('14') + 1.6, plats: 'Högen och släpet', malin: [M('14', 0.6)], ljud: LYFT(0.6), ljudtext: 'prassel-ho, prassel-gras, duns',
     bild: 'Tredje lasset i släpet', s: { vy: 'lyft', leo: leo('lyft', ...LYFTP), lass: 3, hog: 0 } },
-  { id: '19', d: 0.4 + L('19') + GLES, plats: 'Släpet, närbild', malin: [M('19', 0.4)], ljud: TAL.map(o => ['pop/pop-1', 0.4 + o, 0.3]), ljudtext: 'pop × 3',
-    bild: 'De tre lassen i släpet skuttar till ett i taget, siffrorna 1–3', s: { vy: 'slap', leo: null, siffror: 3 } },
+  // rad 19 ("Vi räknar! En, två, tre. Tre lass!") borttagen: lassen syntes inte tydligt (Sanna 2026-12-17, feedback 1:37)
   { id: '20', d: 0.4 + L('20') + 1.6, plats: 'Släpet och leoparden', malin: [M('20', 0.4)], ljud: [['tindra/tindra-3', 0.1, 0.5], LEO('glad', 0.4 + L('20') + 0.1, 0.6)], ljudtext: 'tindra, leo-glad',
     bild: 'Hela släpet, höet över kanten', s: { vy: 'slap2', leo: leo('glad', 0.0), siffror: 0 } },
-  // 20b (Sanna 2026-12-17: hästen ska gå ut ur dörren i bild): hästen skrittar ut ur sin dörr 0,1–2,4 s, plopp när den stannar, Malin efter gnägget
-  { id: '20b', d: 3.0 + L('20b') + GLES, plats: 'Hästen går ut, halvbild', malin: [M('20b', 3.0)], ljud: [['plopp/plopp-1', 2.35, 0.6], ['gnagg/gnagg-3', 2.65, 0.45]], ljudtext: 'plopp, gnägg',
-    bild: 'Hästen kliver ut ur sin dörr och skrittar fram mot släpet. *Plopp!* **först** när den stannar: hästen tittar förvånad bakåt, en liten bajshög ligger bakom den', s: { vy: 'bajs', leo: null, hast: 'ute', bajs: 1 } },
+  // 20b (Sanna 2026-12-17: hästen ska gå ut ur dörren i bild; feedback 1:45 "improve animation of horse taking a poo, more time"): hästen skrittar ut
+  // 0,1–2,4 s och stannar, lyfter svansen 2,5 s, bajset faller och landar 3,0 s (plopp), hästen tittar bakåt och gnäggar, Malin efter
+  { id: '20b', d: 4.0 + L('20b') + GLES, plats: 'Hästen går ut, halvbild', malin: [M('20b', 4.0)], ljud: [['plopp/plopp-1', 3.0, 0.6], ['gnagg/gnagg-3', 3.45, 0.45]], ljudtext: 'plopp, gnägg',
+    bild: 'Hästen kliver ut ur sin dörr och skrittar fram. Den stannar, lyfter svansen, och *plopp!* **först**: bajset faller ner bakom den. Hästen tittar förvånad bakåt', s: { vy: 'bajs', leo: null, hast: 'ute', bajs: 1 } },
   { id: '20c', d: 0.9 + 0.6 + L('20c') + GLES, plats: 'Leoparden, närbild', malin: [M('20c', 1.5)], ljud: [LEO('oj', 0.15), LEO('fniss', 0.8)], ljudtext: 'leo-oj, leo-fniss',
     bild: 'Leoparden får stora ögon och fnissar sedan', s: { vy: 'nara', leo: leo('oj', 0.0) } },
   { id: '20d', d: 0.6 + L('14') + 1.6, plats: 'Bajset och släpet', malin: [M('14', 0.6)], ljud: LYFT(0.6), ljudtext: 'prassel-ho, prassel-gras, duns',
     bild: 'Leoparden lyfter bajset med gaffeln och lägger det överst i det fulla släpet', s: { vy: 'lyft', leo: leo('lyft', ...BAJSP), bajs: 0 } },
-  { id: '21', d: 1.0 + L('21') + 1.4, plats: 'Helbild', malin: [M('21', 1.0)], ljud: [TRAKTOR(0, 3.6), ['duns/duns-3', 1.0 + TIPP + 0.1, 0.5]], ljudtext: 'tuff-tuff, duns',
-    bild: 'Leoparden kör ut till höger. Bakom kullen flyger höet upp på *"tipp"*', s: { vy: 'hel', traktor: 0, leo: null, lass: 0, tipp: 1 } },
+  // 21 (Sanna 2026-12-17, feedback 2:01 "remove the tipp animtions and remove line"): bara traktorn som kör ut till höger, ingen replik och ingen tipp
+  { id: '21', d: 3.8, plats: 'Helbild', ljud: [TRAKTOR(0, 3.6)], ljudtext: 'tuff-tuff',
+    bild: 'Leoparden kör ut till höger med det fulla släpet', s: { vy: 'hel', traktor: 0, leo: null, lass: 0 } },
   { id: '22', d: 3.2 + L('22') + 1.4, plats: 'Det rena golvet', malin: [M('22', 3.2)], ljud: [TRAKTOR(0, 3.0), LEO('stolt', 3.2 + L('22') + 0.1)], ljudtext: 'tuff-tuff, leo-stolt',
-    bild: 'Leoparden kör tillbaka med tomt släp och kliver ner. Kameran glider in mot det rena golvet', s: { vy: 'hel', traktor: 1, leo: leo('stolt', 0.05), tipp: 0 } },
+    bild: 'Leoparden kör tillbaka med tomt släp och kliver ner. Kameran glider in mot det rena golvet', s: { vy: 'hel', traktor: 1, leo: leo('stolt', 0.05) } },
   { id: '23', d: 1.8 + L('23') + GLES, plats: 'Djuren och de tomma trågen', malin: [M('23', 1.8)], ljud: [['kurr/kurr-1-ljus', 0.2, 0.6], ['kurr/kurr-1-ljus', 1.0, 0.5]], ljudtext: 'kurr-1-ljus × 2',
     bild: 'Magarna kurrar **först**, en i taget. Hästen (ute) och åsnan (i dörren) tittar på det tomma tråget', s: { vy: 'dorrar', leo: null } },
   { id: '24', d: 0.5 + L('24') + GISS, plats: 'Framför stallet', malin: [M('24', 0.5)], ljud: [['krita-ritar/krita-ritar-4', 0, 0.45], ['krita-ritar/krita-ritar-2', 1.8, 0.45]], ljudtext: 'krita-ritar × 2',
@@ -123,10 +122,12 @@ export const RADER = [
     bild: 'Höbalen fylls i, guldgul', s: { hobal: 'ja', kritan: '' } },
   { id: '26', d: 0.3 + L('13') + 1.6, plats: 'Leoparden, närbild', malin: [M('13', 0.3)], ljud: [[S + '2b', 0.3 + L('13') + 0.2, 0.8]], ljudtext: 'spinn-gullig-2b',
     bild: 'Leoparden nickar', s: { vy: 'nara', leo: leo('glad', 0.38) } },
-  { id: '27', d: 0.5 + L('27') + 1.2, plats: 'Trågen', malin: [M('27', 0.5)], ljud: HO27.map(o => ['prassel-gras/prassel-gras-2', 0.5 + o, 0.45]), ljudtext: 'prassel-gras × 2',
-    bild: 'Leoparden lägger hö i tråget ute i hagen, på hästens sida på *"hästen"*, sedan på åsnans', s: { vy: 'dorrar', leo: leo('gaffel', -0.2), trag: 'full' } },
+  // 27 (Sanna 2026-12-17, feedback 1:45 "remove the food tray" och 2:32 "leo can put hay on ground"): inget tråg. Leoparden kommer med gaffeln full av nytt hö
+  // och lägger en hög på marken framför hästen på "hästen" och en framför åsnan på "åsnan" (boken.js HOGAR)
+  { id: '27', d: 1.4 + L('27') + 1.2, plats: 'Framför stallet', malin: [M('27', 1.4)], ljud: HO27.map(o => ['prassel-gras/prassel-gras-2', 1.4 + o, 0.45]), ljudtext: 'prassel-gras × 2',
+    bild: 'Leoparden kommer med gaffeln full av nytt hö och lägger en hög på marken framför hästen på *"hästen"*, sedan en framför åsnan', s: { vy: 'dorrar', leo: leo('gaffel', -0.1), trag: 'full' } },
   { id: '28', d: 2.0 + L('28') + GLES, plats: 'Djuren äter, närbild', malin: [M('28', 2.0)], ljud: [['hast-ater/hast-ater-1', 0.1, 0.5], ['mums/mums-6', 0.9, 0.5]], ljudtext: 'hast-ater, mums-6',
-    bild: 'Åsnan kliver också ut. Hästen och åsnan äter bredvid varandra ur tråget **först**', s: { vy: 'ater', leo: null, ater: 1, asna: 'ute' } },
+    bild: 'Åsnan kliver också ut. Hästen och åsnan äter var sin hög på marken **först**', s: { vy: 'ater', leo: null, ater: 1, asna: 'ute' } },
   { id: '29', d: 2.4, plats: 'Stallet', ljud: [['gnagg/gnagg-4', 0.2, 0.6], ['i-a/i-a-glad-1', 0.8, 0.55], LEO('fniss', 1.3)], ljudtext: 'gnagg, i-a-glad-1, leo-fniss',
     bild: '**Utan ord:** hästen gnäggar glatt, åsnan *i-a*, leoparden skuttar till', s: { vy: 'dorrar', leo: leo('glad', 0.38), ater: 0 } },
   { id: '30', d: 0.6 + L('30') + GLES, plats: 'Helbild', malin: [M('30', 0.6)], ljudtext: '–', bild: 'Allt i solen, djuren äter', s: { vy: 'hel', ater: 1 } },

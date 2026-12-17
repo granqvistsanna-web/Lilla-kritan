@@ -59,11 +59,11 @@ export const ROST = [
   ['52-brun-nalle', 1.52, 'En brun nalle!'],
   ['53-som-kaninen', 2.59, 'Oj! Brun, precis som kaninen!'],
   ['54-kram', 1.61, 'En stor kram.'],
-  ['55-en-snogubbe', 1.34, 'En snögubbe!'],
-  ['56-farg-snogubben', 1.76, 'Vilken färg blir snögubben?'],
-  ['57-vit', 0.92, 'Vit!'],
-  ['58-vit-snogubbe', 1.62, 'En vit snögubbe!'],
-  ['59-brr', 2.12, 'Brr! Den är kall!'],
+  ['55-ett-agg', 1.07, 'Ett ägg!'],
+  ['56-farg-agget', 1.70, 'Vilken färg blir ägget?'],
+  ['57-vit', 0.80, 'Vit!'],
+  ['58-vitt-agg', 1.55, 'Ett vitt ägg!'],
+  ['59-forsiktigt', 2.16, 'Försiktigt, försiktigt!'],
   ['60-minns-du', 2.81, 'Titta, så många färger! Minns du?'],
   ['61-vad-var-rott', 1.10, 'Vad var rött?'],
   ['62-vad-var-gult', 1.11, 'Vad var gult?'],
@@ -118,8 +118,8 @@ export const FARGER = [
     ljud: [['plopp/plopp-1', 0.85], ['plopp/plopp-1', 1.35], ['plopp/plopp-1', 1.85]], kanin: 'fortjust-1', text: 'tre druvor lyser upp en i taget, klistermärken 1–2–3' },
   { id: 'brun', farg: 'brun', hex: '#9A6237', sak: 'nalle', in: 24, namn: 49, fraga: 50, ord: 51, sakord: 52, reakt: [53, 54], hmm: 80,
     ljud: [NY('fniss-2', 'efter:53'), ['kanin-gullig/kanin-gullig-4', 'efter:54']], kanin: 'fortjust-2', text: 'kaninen kramar nallen (nya posen)' },
-  { id: 'vit', farg: 'vit', hex: '#FFFFFF', sak: 'snogubbe', in: 18, namn: 55, fraga: 56, ord: 57, sakord: 58, reakt: [59], hmm: 81,
-    ljud: [['knarr-sno/knarr-sno-1', 0.6], NY('brr-1', 'efter:59')], kanin: 'fortjust-1', text: 'kaninen huttrar vid snögubben' },
+  { id: 'vit', farg: 'vit', hex: '#FFFFFF', sak: 'agg', in: 18, namn: 55, fraga: 56, ord: 57, sakord: 58, reakt: [59], hmm: 81,
+    ljud: [['tass-klapp/tass-klapp-1', 0.5, 0.5], ['tass-klapp/tass-klapp-2', 1.0, 0.5], NY('fniss-1', 'efter:59')], kanin: 'fortjust-1', text: 'kaninen klappar ägget försiktigt' },
 ];
 
 // reaktionsraden: rörelsen först (0,8 s), sedan replikerna med luft emellan; 'efter:N' = ljudet direkt efter replik N

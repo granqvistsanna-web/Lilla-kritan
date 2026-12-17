@@ -2,7 +2,7 @@
 
 **Art:** dinosaurie (statist) · **Favoritsak:** dinosaurie 🦕 · **Status:** ✅ Delar och rigg godkända av Sanna 2026-12-17 ("Ja, ser bra ut")
 
-> Gjord för **099 Dinon och ägget i boken**: tio små dinosaurier kläcks i boet, en bild i tio färger som byts i kod (som 033:s tandborstar). En **statist**: säger inget, pratar inte med Malin, bara ett litet pip, små hopp och små steg. Heter *den lilla dinon* / *de små dinosaurierna* i det som sägs. Från samma familj som lila dinon ([`dinon-disa`](dinon-disa.md)): ögon, kinder och mun sitter på nästan exakt samma ställen.
+> Gjord för **099 Dinon och ägget**: tio små dinosaurier kläcks i boet, en bild i tio färger som byts i kod (som 033:s tandborstar). En **statist**: säger inget, pratar inte med Malin, bara ett litet pip, små hopp och små steg. Heter *den lilla dinon* / *de små dinosaurierna* i det som sägs. Från samma familj som lila dinon ([`dinon-disa`](dinon-disa.md)): ögon, kinder och mun sitter på nästan exakt samma ställen.
 >
 > **Konsten** (Google Flow, Nano Banana 3, 0 krediter, 2026-12-17, bild 1 = `dinon-disa/premium/original/disa-djup.jpg`): fyra tagningar i [`assets/karaktarer/dinon-liten/premium/original/`](../assets/karaktarer/dinon-liten/premium/original/) (`jamforelse.jpg`), **vald tagning 3** (Sanna 2026-12-17). Sedan samma bild utan ansikte (`dinon-liten-faceless-v1`) och bara kroppen utan ansikte, armar, ben och svans (`dinon-liten-body-v1`), båda image2image med tagning 3 som referens, nedskalade till 1024.
 >

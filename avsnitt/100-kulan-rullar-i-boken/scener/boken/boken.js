@@ -14,6 +14,7 @@ import { duk, tex, ton, trim, SIDA } from '/produktion/three-rum/popupbok/bok-pa
 import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kortmotor, kritan,
   skugga, ljuset, DAGSLJUS, djupskarpa, kamera, starta, mat, kontur } from '/produktion/three-rum/popupbok/uppslag.js';
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
+import { kant3d } from '/produktion/three-rum/popupbok/kant3d.js';
 import { landet } from './landet.js';
 import { RK, RX0, RX1, RXE, RH, RY1, rutschY, XB, BROB, dack, rullning } from './bana.mjs';
 
@@ -33,24 +34,9 @@ const kritMat = farg => new THREE.MeshLambertMaterial({ map: kritTex(farg) });
 
 // ---- världen utan bok (landet.js, samma som kedjeprovet) och titeln i himlen ----
 const { kort } = kortmotor(scen, null, { kskugga: ['28,52,18', 0.42, 0.16], mjuk: true });
-await landet(scen, kort);
+const LAND_ = await landet(scen, kort, { back: true });   // bäcken slingrar sig från kameran under bron (XB) till horisonten
 const TX = -0.12, TY = Y0 + 2.25, TZ = -3.0;
 const TITEL = await titeln(scen, 'Kulan rullar', 0.44, '#E5302A', 3); TITEL.G.position.set(TX, TY, TZ);
-
-// ---- bäcken i dammens stil (062), vattnet flyter sakta ----
-const BB = 0.2, DJB = 5.95, ZB = 0.525;   // bäcken från bakom de främre kullarna till framför kameran
-const VATTEN = (() => { const c = duk(256, 1024), x = c.getContext('2d'); x.fillStyle = '#66A9DC'; x.fillRect(0, 0, 256, 1024);
-  for (let i = 0; i < 9000; i++) { const u = (i * 37.17) % 256, v = (i * 91.31) % 1024; x.fillStyle = i % 3 ? 'rgba(90,160,215,0.5)' : 'rgba(120,185,232,0.55)'; x.fillRect(u, v, 2, 2); }
-  x.strokeStyle = 'rgba(255,255,255,0.55)'; x.lineCap = 'round';
-  for (const [u, v, l, b] of [[70, 90, 220, 0.25], [170, 330, 180, -0.2], [90, 560, 240, 0.3], [180, 800, 170, -0.25]]) {
-    for (let j = 0; j < 40; j++) { x.lineWidth = 2 + (j % 3); x.globalAlpha = 0.25; const o = (j % 8) - 4, w = (j * 7) % 14 - 7;
-      x.beginPath(); x.moveTo(u + o, v + w); x.quadraticCurveTo(u + o + b * l, v + l / 2 + w, u + o, v + l + w); x.stroke(); } }
-  x.globalAlpha = 1; const t = tex(c); t.wrapT = THREE.RepeatWrapping; t.repeat.y = DJB / 1.87;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(BB, DJB), mat(t)); m.rotation.x = -PI / 2; m.position.set(XB, Y0 + 0.0012, ZB); m.receiveShadow = true; scen.add(m);
-  const KANT = 0.022, KH = 0.007, topp = new THREE.MeshLambertMaterial({ color: '#FBF7EE' }), sida = new THREE.MeshLambertMaterial({ color: '#CFC4AA' });
-  for (const sx of [-1, 1]) { const k = skugga(new THREE.Mesh(new THREE.BoxGeometry(KANT, KH, DJB), [sida, sida, topp, sida, sida, sida]));
-    k.position.set(XB + sx * (BB / 2 + KANT / 2 - 0.004), Y0 + KH / 2, ZB); scen.add(k); }
-  return t; })();
 
 // ---- 3D-sakerna ----
 // rutschkanan (gul, en färg, ingen vit kant): stege, plattform, en ränna som böjer ner till en kort fot. Kulan rullar i rännan (z = KZ)
@@ -93,7 +79,7 @@ const HINK = new THREE.Group(); HINK.name = 'hinken'; for (const [n, g] of Objec
 function kulTex(farg, rand) { const c = duk(256, 128), x = c.getContext('2d'); x.fillStyle = farg; x.fillRect(0, 0, 256, 128);
   x.fillStyle = rand; for (const u of [40, 168]) x.fillRect(u, 0, 26, 128); x.fillStyle = ton(farg, -0.06); x.fillRect(0, 118, 256, 10); return tex(c); }
 function klot(r, farg, rand, namn) { const g = new THREE.Group(), m = skugga(new THREE.Mesh(new THREE.SphereGeometry(r, 40, 24), new THREE.MeshLambertMaterial({ map: kulTex(farg, rand) })));
-  const kant = new THREE.Mesh(new THREE.SphereGeometry(r * 1.09, 40, 24), new THREE.MeshBasicMaterial({ color: '#FFFFFF', side: THREE.BackSide })); g.add(m, kant); g.name = namn; scen.add(g); return { g, m, r }; }
+  g.add(m); g.name = namn; scen.add(g); return { g, m, r }; }
 const KULA = klot(0.035, '#E5302A', '#F6C531', 'kulan'), BOLL = klot(0.042, '#2F6FD6', '#FFFFFF', 'bollen');
 
 // ---- brickorna och gungbrädan (provet, 0,2 åt höger) ----
@@ -133,6 +119,7 @@ const RB = BOLL.r, RKB = RB * 1.1, DB = 173;
 const bollPaPlanka = tl => { const [x, y] = iPlanka(tl, [DB, VTOPP]); return [x + RKB * Math.sin(tl), y + RKB * Math.cos(tl)]; };
 
 // ---- tiderna: kulans tre rullningar (bana.mjs) ----
+const BB = 0.2;   // bäckens bredd under bron (landet.js BACK)
 const TOPP = -1.32, STOPP = XB - BB / 2 - 0.08 - RK, TRAFF = BRICKOR[0].e - TH - RK;
 const PUTT = [S('06') + 0.55, S('13') + 0.55];   // kritans nudd; kulan rullar 0,05 s efter, "Putt!" på 0,8
 const R1 = rullning(TOPP, STOPP, PUTT[0] + 0.05, S('08') + 0.6, { v0: 0.25, broms: RX1 });
@@ -249,12 +236,16 @@ const SKEN = Object.fromEntries([...new Set(GLIMT.map(g => g[0]))].map(n => { co
 
 ljuset(scen, DAGSLJUS);
 const DOF = djupskarpa(SC);
+// vit kant runt alla 3D-saker (kant3d.js, 3 px + 1 % av höjden i bild). Klockan, knappen och plankan får egna, så att de syns mot stolpen och foten
+const KANT = kant3d(DOF);
+KANT.lagg(RUTSCH); KANT.lagg(STOLPE, { utom: [KNAPP, KLOCKA, KOLV] }); for (const g of [KNAPP, KLOCKA, KOLV, HINK]) KANT.lagg(g);
+KANT.lagg(PLG, { utom: [PL] }); KANT.lagg(PL); for (const b of BRICKOR) KANT.lagg(b.m); for (const k of [KULA, BOLL]) KANT.lagg(k.g, { min: 0.09 * k.r });
 
 async function bildruta(t) {
   TITEL.G.visible = t < S('02') + 2.6;
   if (TITEL.G.visible) for (const { o, i } of TITEL.lista) { const e = reser((t - 0.3 - i * 0.07) / 0.4); o.visible = e > 0.01; o.scale.setScalar(Math.max(0.01, e)); }
   BROK.m.visible = BROK.flik.visible = t >= BROFYLL[1];
-  VATTEN.offset.y = t * 0.012;
+  LAND_.lev(t);
   // brickorna och gungbrädan
   const th = brickvinklar(t), tl = tilt(t);
   BRICKOR.forEach((b, i) => b.m.rotation.z = -th[i]); PL.rotation.z = -tl;
@@ -281,14 +272,14 @@ async function bildruta(t) {
   if (t > S('18a') - 0.2 && t < S('20')) BRICKOR.forEach((b, i) => { const [x, y] = topp(b.e, th[i]), [sx, sy] = skarm(v3((b.e + x) / 2, Y0 + y + 0.055, ZC + 0.06));
     ov += klistermarke(t, { x: sx, y: sy, d: 96, t0: S('18a') + TAL[i], t1: S('19') + L_('18') + 0.5, siffra: String(i + 1), tilt: [-5, 4, -3, 5, -4][i] }); });
   $('ov').innerHTML = ov;
-  DOF.fokus(KAM.aktiv(t)); DOF.komp.render();
+  KANT.satt(cam); DOF.fokus(KAM.aktiv(t)); DOF.komp.render();
 }
 
 // ---- kameran: storyboardens vyer, lugna glidningar mellan stoppen; klipp bara i kritövergången (NOLL) ----
 const vy = (x, y, avst, mx = x, my = y - 0.2, z = ZC) => () => [v3(x, Y0 + y, z + avst), v3(mx, Y0 + my, z), 30];
 const KX = TRAFF - STUDS;   // där kulan vilar sist
 const VY = { titel: () => [v3(TX, Y0 + 1.75, 2.4), v3(TX, TY + 0.05, TZ), 32],   // titeln i himlen; kameran åker ner till hel på rad 02
-  hel: () => [v3(0.0, Y0 + 1.12, ZC + 3.3), v3(0.0, Y0 + 0.28, ZC - 0.1), 30], hel2: () => [v3(0.05, Y0 + 0.9, ZC + 3.35), v3(0.0, Y0 + 0.28, ZC - 0.1), 30],
+  hel: () => [v3(0.0, Y0 + 1.12, ZC + 3.3), v3(0.0, Y0 + 0.42, ZC - 0.1), 30], hel2: () => [v3(0.05, Y0 + 0.95, ZC + 3.35), v3(0.0, Y0 + 0.4, ZC - 0.1), 30],   // lite uppåt, så att dalen och solen syns
   kulan: vy(KX - 0.02, 0.24, 0.7, KX - 0.02, 0.06, KZ),
   topp: vy(-1.18, 0.5, 0.9, -1.27, 0.26), rutsch: vy(-1.05, 0.45, 1.3, -1.15, 0.15), backen: vy(-0.8, 0.42, 1.15, -0.84, 0.08),
   nara: vy(-0.88, 0.2, 0.55, -0.9, 0.04), bron: vy(-0.68, 0.4, 1.1, -0.72, 0.08), brickor: vy(-0.1, 0.5, 1.35, -0.1, 0.12),

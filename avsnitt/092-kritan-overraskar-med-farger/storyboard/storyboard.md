@@ -1,6 +1,6 @@
 # 092 Kritan överraskar med färger – storyboard (grind 5)
 
-**Längd:** 6:36.6 med sångintrot, utan prenumerera och outro (räknat av bygg.mjs ur raderna).
+**Längd:** 6:36.0 med sångintrot, utan prenumerera och outro (räknat av bygg.mjs ur raderna).
 
 Byggs av `bygg.mjs` ur `rader.mjs` och `scen.html`. Bilderna: `frames/`, översikt: `index.html`, animatiken: `animatik.mp4`, kontaktark: `kontaktark.jpg`.
 
@@ -77,26 +77,26 @@ Byggs av `bygg.mjs` ur `rader.mjs` och `scen.html`. Bilderna: `frames/`, översi
 | [vit-a](frames/vit-a.jpg) | 4:31.0 | 3.2 s | Helbild | *"Nu ritar kritan något nytt."* (4:31.4) | vit: kaninen tittar mot papperet, kritan kommer in | – | nyfiken |
 | [vit-b](frames/vit-b.jpg) | 4:34.1 | 4.6 s | Detalj: papperet | *"Hmm …"* (4:35.7) | vit: kritan ritar konturen i ett drag och sedan detaljstrecken (neutral linje) | kritan ritar | – |
 | [vit-c](frames/vit-c.jpg) | 4:38.7 | 4.0 s | Detalj, kryper in | *"Vad blir det?"* (4:38.7) | vit: konturen klar, kritan svajar på väntplatsen. **Gisspaus 3 s** | bara bädden | – |
-| [vit-d](frames/vit-d.jpg) | 4:42.7 | 2.9 s | Närbild kaninen | *"En snögubbe!"* (4:42.9) | vit: kaninen ser vad det är och blir glad (reaktionsslag) | `kanin-ny-fortjust-1` | förtjust |
-| [vit-e](frames/vit-e.jpg) | 4:45.7 | 5.8 s | Detalj: papperet | *"Vilken färg blir snögubben?"* (4:45.7) | vit: konturen, kritan svajar. **Gisspaus 4 s** | bara bädden | – |
-| [vit-f](frames/vit-f.jpg) | 4:51.4 | 4.3 s | Detalj | *"Vit!"* (4:52.3) … *"En vit snögubbe!"* (4:53.6) | vit: bilden fylls i inifrån, gnistor; färgklicken slås upp som klistermärke på färgordet | `pling`, `klistra` | – |
-| [vit-g](frames/vit-g.jpg) | 4:55.8 | 4.3 s | Halvnära kaninen och saken | *"Brr! Den är kall!"* (4:56.6) | vit: kaninen huttrar vid snögubben | `knarr-sno-1`, `kanin-ny-brr-1` | glad |
-| [vit-h](frames/vit-h.jpg) | 5:00.1 | 1.6 s | Helbild | – | vit: klicken flyger upp i raden, bladet rivs av och ett nytt blad är under | `ritsch` | glad |
-| [m0](frames/m0.jpg) | 5:01.7 | 3.8 s | Klistermärkesraden | *"Titta, så många färger! Minns du?"* (5:02.1) | Kameran går upp till raden med nio färgklickar | – | – |
-| [m-rod](frames/m-rod.jpg) | 5:05.5 | 6.0 s | Klicken → saken | *"Vad var rött?"* (5:05.5) … *"Ett rött äpple!"* (5:09.6) | röd: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
-| [m-gul](frames/m-gul.jpg) | 5:11.5 | 6.1 s | Klicken → saken | *"Vad var gult?"* (5:11.5) … *"En gul banan!"* (5:15.6) | gul: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
-| [m-gron](frames/m-gron.jpg) | 5:17.6 | 6.2 s | Klicken → saken | *"Vad var grönt?"* (5:17.6) … *"En grön groda!"* (5:21.7) | grön: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
-| [m-orange](frames/m-orange.jpg) | 5:23.8 | 6.2 s | Klicken → saken | *"Vad var orange?"* (5:23.8) … *"En orange morot!"* (5:28.0) | orange: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
-| [m-bla](frames/m-bla.jpg) | 5:29.9 | 5.8 s | Klicken → saken | *"Vad var blått?"* (5:29.9) … *"En blå hink!"* (5:34.0) | blå: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
-| [m-rosa](frames/m-rosa.jpg) | 5:35.8 | 6.1 s | Klicken → saken | *"Vad var rosa?"* (5:35.8) … *"En rosa glass!"* (5:39.9) | rosa: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
-| [m-lila](frames/m-lila.jpg) | 5:41.8 | 5.9 s | Klicken → saken | *"Vad var lila?"* (5:41.8) … *"Lila druvor!"* (5:45.9) | lila: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
-| [m-brun](frames/m-brun.jpg) | 5:47.8 | 6.2 s | Klicken → saken | *"Vad var brunt?"* (5:47.8) … *"En brun nalle!"* (5:52.0) | brun: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
-| [m-vit](frames/m-vit.jpg) | 5:54.0 | 6.2 s | Klicken → saken | *"Vad var vitt?"* (5:54.0) … *"En vit snögubbe!"* (5:58.0) | vit: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
-| [r1](frames/r1.jpg) | 6:00.2 | 5.6 s | Detalj: papperet | *"Nu ritar kritan en sista sak. En stor båge …"* (6:00.5) | Kritan ritar en stor båge, fem band | kritan ritar | – |
-| [r2](frames/r2.jpg) | 6:05.8 | 5.5 s | Detalj | *"Vilken färg blir den?"* (6:05.8) | Bågen klar, kritan svajar. **Gisspaus 4 s** | bädden | – |
-| [r3](frames/r3.jpg) | 6:11.3 | 5.2 s | Detalj → helbild | *"Alla färger!"* (6:12.1) … *"En regnbåge!"* (6:13.6) | Bandet fylls ett i taget från vänster, glitter; kaninen hoppar jätteglad | `glitter`, `kanin-ny-jippi-2` | jätteglad |
-| [r4](frames/r4.jpg) | 6:16.4 | 3.1 s | Halvnära | *"Tack, kritan! Vad fint."* (6:16.7) | Kaninen vinkar till kritan som flyger ut | – | glad |
-| [h1](frames/h1.jpg) | 6:19.5 | 3.2 s | Helbild, alla saker | *"Åh, vad många fina färger!"* (6:19.9) | Alla nio saker runt kaninen, regnbågen på papperet | – | glad |
-| [h2](frames/h2.jpg) | 6:22.7 | 6.2 s | Närbild | *"Vad sa du, kaninen? Ska du rita också?"* (6:23.0) … *"Ja, bra idé!"* (6:26.8) | Kaninen nickar: ja, rita också! | `kanin-ny-ja-2` | glad |
-| [h3](frames/h3.jpg) | 6:28.9 | 7.6 s | Helbild → kritirisen | *"Då säger vi hej då."* (6:29.2) … *"Hej då, kritan! Och hej då, kaninen! Vi ses!"* (6:30.8) | Kaninen vinkar hej då, kritirisen sluts runt kaninen | `kanin-hejda-1` | jätteglad |
+| [vit-d](frames/vit-d.jpg) | 4:42.7 | 2.7 s | Närbild kaninen | *"Ett ägg!"* (4:42.9) | vit: kaninen ser vad det är och blir glad (reaktionsslag) | `kanin-ny-fortjust-1` | förtjust |
+| [vit-e](frames/vit-e.jpg) | 4:45.4 | 5.7 s | Detalj: papperet | *"Vilken färg blir ägget?"* (4:45.4) | vit: konturen, kritan svajar. **Gisspaus 4 s** | bara bädden | – |
+| [vit-f](frames/vit-f.jpg) | 4:51.1 | 4.1 s | Detalj | *"Vit!"* (4:52.0) … *"Ett vitt ägg!"* (4:53.1) | vit: bilden fylls i inifrån, gnistor; färgklicken slås upp som klistermärke på färgordet | `pling`, `klistra` | – |
+| [vit-g](frames/vit-g.jpg) | 4:55.3 | 4.4 s | Halvnära kaninen och saken | *"Försiktigt, försiktigt!"* (4:56.1) | vit: kaninen klappar ägget försiktigt | `tass-klapp-1`, `tass-klapp-2`, `kanin-ny-fniss-1` | glad |
+| [vit-h](frames/vit-h.jpg) | 4:59.6 | 1.6 s | Helbild | – | vit: klicken flyger upp i raden, bladet rivs av och ett nytt blad är under | `ritsch` | glad |
+| [m0](frames/m0.jpg) | 5:01.2 | 3.8 s | Klistermärkesraden | *"Titta, så många färger! Minns du?"* (5:01.6) | Kameran går upp till raden med nio färgklickar | – | – |
+| [m-rod](frames/m-rod.jpg) | 5:05.0 | 6.0 s | Klicken → saken | *"Vad var rött?"* (5:05.0) … *"Ett rött äpple!"* (5:09.1) | röd: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
+| [m-gul](frames/m-gul.jpg) | 5:11.1 | 6.1 s | Klicken → saken | *"Vad var gult?"* (5:11.1) … *"En gul banan!"* (5:15.2) | gul: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
+| [m-gron](frames/m-gron.jpg) | 5:17.1 | 6.2 s | Klicken → saken | *"Vad var grönt?"* (5:17.1) … *"En grön groda!"* (5:21.3) | grön: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
+| [m-orange](frames/m-orange.jpg) | 5:23.3 | 6.2 s | Klicken → saken | *"Vad var orange?"* (5:23.3) … *"En orange morot!"* (5:27.6) | orange: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
+| [m-bla](frames/m-bla.jpg) | 5:29.5 | 5.8 s | Klicken → saken | *"Vad var blått?"* (5:29.5) … *"En blå hink!"* (5:33.6) | blå: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
+| [m-rosa](frames/m-rosa.jpg) | 5:35.3 | 6.1 s | Klicken → saken | *"Vad var rosa?"* (5:35.3) … *"En rosa glass!"* (5:39.4) | rosa: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
+| [m-lila](frames/m-lila.jpg) | 5:41.4 | 5.9 s | Klicken → saken | *"Vad var lila?"* (5:41.4) … *"Lila druvor!"* (5:45.4) | lila: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
+| [m-brun](frames/m-brun.jpg) | 5:47.3 | 6.2 s | Klicken → saken | *"Vad var brunt?"* (5:47.3) … *"En brun nalle!"* (5:51.5) | brun: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
+| [m-vit](frames/m-vit.jpg) | 5:53.5 | 6.1 s | Klicken → saken | *"Vad var vitt?"* (5:53.5) … *"Ett vitt ägg!"* (5:57.6) | vit: klicken lyser i raden, paus 3 s, sedan saken i närbild | `pling` | – |
+| [r1](frames/r1.jpg) | 5:59.6 | 5.6 s | Detalj: papperet | *"Nu ritar kritan en sista sak. En stor båge …"* (5:59.9) | Kritan ritar en stor båge, fem band | kritan ritar | – |
+| [r2](frames/r2.jpg) | 6:05.2 | 5.5 s | Detalj | *"Vilken färg blir den?"* (6:05.2) | Bågen klar, kritan svajar. **Gisspaus 4 s** | bädden | – |
+| [r3](frames/r3.jpg) | 6:10.7 | 5.2 s | Detalj → helbild | *"Alla färger!"* (6:11.5) … *"En regnbåge!"* (6:13.0) | Bandet fylls ett i taget från vänster, glitter; kaninen hoppar jätteglad | `glitter`, `kanin-ny-jippi-2` | jätteglad |
+| [r4](frames/r4.jpg) | 6:15.9 | 3.1 s | Halvnära | *"Tack, kritan! Vad fint."* (6:16.2) | Kaninen vinkar till kritan som flyger ut | – | glad |
+| [h1](frames/h1.jpg) | 6:19.0 | 3.2 s | Helbild, alla saker | *"Åh, vad många fina färger!"* (6:19.4) | Alla nio saker runt kaninen, regnbågen på papperet | – | glad |
+| [h2](frames/h2.jpg) | 6:22.2 | 6.2 s | Närbild | *"Vad sa du, kaninen? Ska du rita också?"* (6:22.5) … *"Ja, bra idé!"* (6:26.3) | Kaninen nickar: ja, rita också! | `kanin-ny-ja-2` | glad |
+| [h3](frames/h3.jpg) | 6:28.4 | 7.6 s | Helbild → kritirisen | *"Då säger vi hej då."* (6:28.7) … *"Hej då, kritan! Och hej då, kaninen! Vi ses!"* (6:30.2) | Kaninen vinkar hej då, kritirisen sluts runt kaninen | `kanin-hejda-1` | jätteglad |
 <!-- /tabell -->

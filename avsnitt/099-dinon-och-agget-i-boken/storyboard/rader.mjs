@@ -1,9 +1,9 @@
-// 099 Dinon och ägget i boken: storyboardens rader, en stillbild per rad i manus.md (01–33, 21b utan ord, 24 i två bilder: ett till
+// 099 Dinon och ägget: storyboardens rader, en stillbild per rad i manus.md (01–33, 21b utan ord, 24 i två bilder: ett till
 // fem och sex till tio), en hel dinodal utan bok (Sanna 2026-12-17, ../scener/boken/dalen.js). Byggd ur 096:s rader.mjs: GLES, gisspauserna,
 // hej då och slutet.
 // d = bildens längd i s. malin = [[replikens nr i ROST, s in i bilden]]. ljud = [[fil under assets/ljud/effekter/ utan .m4a, s in, vol 0–1, { langd, fade }]].
 // s = bokens läge (scen.js), ärvs från raden före. s.k = [[kort, x, z, y]] (kort.html). s.bro: 0, 'kontur' eller 1. s.glimt: ['agg', 'bo', 'bro'].
-export const TITEL = 'Dinon och ägget i boken';
+export const TITEL = 'Dinon och ägget';
 export const ROSTMAPP = 'dinon-och-agget-i-boken';
 export const UPPSKATTAD = false;
 export const MATTA = ['skog-lugn/skog-lugn-1.m4a', 0.12];   // skogen lågt under hela uppslaget (som 100)

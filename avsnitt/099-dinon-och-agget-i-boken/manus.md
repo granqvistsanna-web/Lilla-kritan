@@ -1,4 +1,4 @@
-# Avsnitt 099 – Dinon och ägget i boken
+# Avsnitt 099 – Dinon och ägget
 
 En bok i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)). Ett uppslag, lila dinon och tio små dinosaurier som kläcks. Ingen sång.
 
@@ -19,7 +19,7 @@ Idé: punkt 9 i researchen om amerikansk barn-YouTube ([`produktion/youtube/kana
 
 | | |
 |---|---|
-| **Titel** | Dinon och ägget i boken (avsnitt 99) |
+| **Titel** | Dinon och ägget (avsnitt 99) |
 | **Pärm och siluett** | **grön** pärm (förslag `#5FA05A`, bladgrön), siluetten är **det prickiga ägget** |
 | **Figur (1)** | **lila dinon** ([`dinon-disa`](../../karaktarer/dinon-disa.md), v2-rigg och uttryckssida från 033). Heter *lila dinon* i det som sägs, som i 033 |
 | **Statist (1 ny)** | **den lilla dinon** (**ny**), en bild i tio färger som byts i kod, som 033:s tandborstar. Statisterna säger inget och pratar inte med Malin. Ett litet pip och små hopp |

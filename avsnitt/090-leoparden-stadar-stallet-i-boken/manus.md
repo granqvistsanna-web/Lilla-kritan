@@ -13,7 +13,7 @@ Idé: Sanna 2026-12-16 (*"maybe something more simple like cleaning stable"*, *"
 | 3 · Röst | ✅ godkänd av Sanna 2026-12-17: hela manuset i en tagning (Eleven v4, 77 s), delad i 31 filer | [`ljud/provlyssna-090-rost.m4a`](ljud/provlyssna-090-rost.m4a), `assets/ljud/roster/leoparden-stadar-stallet-i-boken/`, tagningen i `produktion/ljud-original/roster/leoparden-stadar-stallet-i-boken/` |
 | 4 · Ljud | ✅ godkända av Sanna 2026-12-17: inga nya ljud, 40 ur ljudbanken (hästen och åsnan som i 076, traktorn `tuff-tuff`) | [`ljud/provlyssna-090-ljud.m4a`](ljud/provlyssna-090-ljud.m4a) + `.txt` |
 | 5 · Animatik | ✅ Sanna 2026-12-17 ("kör grind 6"), sedan hästen i öppen dörr och släpet fast i traktorn | [storyboard/animatik.mp4](storyboard/animatik.mp4), 38 bilder, 2:59.1, [kontaktark](storyboard/kontaktark.jpg) |
-| 6 · Scenen (6a stillbilder, 6b förhandsvisning) | inte börjad | – |
+| 6 · Scenen (6a stillbilder, 6b förhandsvisning) | ⏳ 2026-12-17: förhandsvisning 2 efter 19 punkter, väntar på Sanna | [film/](film/) |
 
 ## Kort
 
@@ -172,3 +172,12 @@ Inga nya planerade. Gnägg och *i-a* som i 076, traktorn som i 082, tugg och fru
 
 - **Ett tråg ute i hagen**, inte ett vid varje dörr (*"maybe there can be one food place outside"*, *"and not two in front of each door"*). Hästen kliver ut ur sin öppna dörr inför bajset och stannar ute, och åsnan kliver ut på rad 28. De äter bredvid varandra ur tråget (*"maybe horse kan step outside and eat some hay"*).
 - **Hästen och åsnan står i öppna dörrar** (*"i would like to see more of the horse"*, *"polish donkey"*), och **släpet sitter fast i traktorn** (*"connect cart better with tractor"*).
+
+## Ändrat efter förhandsvisningen (Sanna 2026-12-17, 19 punkter)
+
+- **Räkningen borta** (*"remove vi räknar"*): rad 19 *"Vi räknar! En, två, tre. Tre lass!"* är struken.
+- **Ingen tipp** (*"remove the tipp animations and the line"*): rad 21 är bara traktorn som kör ut, utan *"Brum, brum … tipp!"* och utan höet som flyger.
+- **Inget tråg** (*"remove the food tray"*, *"leoparden lägger höet på marken"*): leoparden kastar nytt hö med gaffeln i två högar på marken (rad 27), och hästen och åsnan äter var sin hög.
+- **Hästen** står till vänster framför sin egen dörr och skymmer inte åsnan, bajsar med svansen upp (rad 20b längre), mer uttryck (hungrig, glad).
+- **Traktorn** större, hjulen snurrar, rökpuffar; leoparden sitter kvar tills hon hoppar ner, nickar efter Malins repliker. Flugor och lukt vid det gamla höet. Ingen svart kant över luckorna, gaffeln klipps inte, ingen oskärpa på åsnan.
+- `rost.txt` är orörd: replikerna 19 och 21 används inte i filmen.

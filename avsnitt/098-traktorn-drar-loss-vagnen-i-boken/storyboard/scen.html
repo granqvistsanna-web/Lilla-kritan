@@ -2,15 +2,16 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<title>Kritans bok – storyboardens scener</title>
-<!-- Mall för Kritans bok: stillbilderna till storyboarden i three.js-boken (scen.js). window.rad(s) ritar en bild. Serveras från repots rot (bygg.mjs). -->
-<style>html, body { margin:0; background:#111; } canvas#bild { display:block; width:1920px; height:1090px; }</style>
+<title>098 – storyboardens scener</title>
+<!-- 098: storyboarden i hela världen utan bok (scen.js). window.tid(t) ritar bilden vid t s. Serveras från repots rot (bygg.mjs). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=block">
+<style>html, body { margin:0; background:#111; } canvas#bild { display:block; width:1920px; height:1080px; } #iris { position:fixed; inset:0; width:1920px; height:1080px; }</style>
 <script type="importmap">{ "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 </head>
 <body>
-<canvas id="bild"></canvas>
+<canvas id="bild"></canvas><svg id="iris" viewBox="0 0 1920 1080"></svg>
 <script type="module" src="scen.js"></script>
 </body>
 </html>

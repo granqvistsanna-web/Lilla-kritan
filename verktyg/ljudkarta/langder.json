@@ -5130,5 +5130,385 @@
 "wiii/wiii-4.m4a": [
 1796242986.0074403,
 3.75
+],
+"ba-gullig-de/ba-gullig-1.m4a": [
+1797168158.5319068,
+1.0
+],
+"brum-gullig-de/brum-gullig-1.m4a": [
+1797176903.2223246,
+1.2
+],
+"brum-gullig-de/brum-gullig-8.m4a": [
+1797176903.317516,
+0.8
+],
+"flygplan/flygplan-2.m4a": [
+1797170375.1469417,
+4.0
+],
+"gnagg-gullig-de/gnagg-gullig-1c.m4a": [
+1797168054.1410904,
+1.15
+],
+"gnagg-gullig-de/gnagg-gullig-8c.m4a": [
+1797168099.5668209,
+0.75
+],
+"gnagg-mjuk-de/gnagg-mjuk-hej-b.m4a": [
+1797168086.2147827,
+1.08
+],
+"gnagg-mjuk-de/gnagg-mjuk-hej.m4a": [
+1797168071.1181421,
+1.05
+],
+"gnagg-mjuk-de/gnagg-mjuk-hejda.m4a": [
+1797168112.9796154,
+0.8
+],
+"gnagg-mjuk-de/gnagg-mjuk-nej.m4a": [
+1797168142.5607555,
+0.68
+],
+"gnagg-nej-de/gnagg-nej-3.m4a": [
+1797168124.3763366,
+0.71
+],
+"groda-hej-de/groda-hej-1.m4a": [
+1797179440.316109,
+1.0
+],
+"groda-hej-de/groda-hej-2.m4a": [
+1797179440.1732626,
+0.9
+],
+"groda-hejda-de/groda-hejda-1.m4a": [
+1797179440.6921763,
+0.8
+],
+"groda-hejda-de/groda-hejda-2.m4a": [
+1797179440.502018,
+0.8
+],
+"kanin-gullig-de/kanin-hej-4.m4a": [
+1797148060.447209,
+1.07
+],
+"kanin-gullig-de/kanin-hejda-2.m4a": [
+1797343360.250138,
+1.27
+],
+"kanin-gullig-de/kanin-hejda-3.m4a": [
+1797148063.962587,
+1.27
+],
+"kanin-gullig-pl/kanin-hejda-2.m4a": [
+1797368375.02536,
+0.82
+],
+"kanin-gullig-pl/kanin-hejda-3.m4a": [
+1797201021.321968,
+0.82
+],
+"kanin-ny-de/kanin-ny-hej-2.m4a": [
+1797148062.2297707,
+1.09
+],
+"kurr/kurr-1-ljus.m4a": [
+1797159863.919745,
+1.59
+],
+"leo/leo-besviken.m4a": [
+1797170338.4264271,
+1.22
+],
+"leo/leo-fniss.m4a": [
+1797170339.0475628,
+1.08
+],
+"leo/leo-glad.m4a": [
+1797170339.4174817,
+1.06
+],
+"leo/leo-ledsen.m4a": [
+1797170338.6502626,
+1.46
+],
+"leo/leo-oj.m4a": [
+1797170338.2061884,
+0.89
+],
+"leo/leo-stolt.m4a": [
+1797170339.2284663,
+1.2
+],
+"leo/leo-tar-i.m4a": [
+1797170339.6244998,
+1.07
+],
+"leo/leo-undrar.m4a": [
+1797170338.839508,
+0.5
+],
+"mjau-gullig-de/mjau-gullig-1.m4a": [
+1797168219.7278202,
+0.87
+],
+"mjau-gullig-de/mjau-gullig-8.m4a": [
+1797168224.4453826,
+1.07
+],
+"mus-hej-de/mus-hej-1.m4a": [
+1797148067.4778063,
+1.06
+],
+"mus-hejda-de/mus-hejda-3.m4a": [
+1797148069.2229972,
+1.28
+],
+"natt-ang/natt-ang-1.m4a": [
+1797526322.8978925,
+634.63
+],
+"nos/nos-hast-1.m4a": [
+1797105364.4716682,
+1.15
+],
+"pafagel/pafagel-1.m4a": [
+1797521711.056141,
+0.85
+],
+"pafagel/pafagel-2.m4a": [
+1797521711.1541352,
+1.35
+],
+"pip-dino/pip-dino-1.m4a": [
+1797534620.7924027,
+0.6
+],
+"pip-dino/pip-dino-2.m4a": [
+1797534620.8946896,
+0.58
+],
+"pip-dino/pip-dino-3.m4a": [
+1797534620.99133,
+0.6
+],
+"pip-dino-trott/pip-dino-trott-1.m4a": [
+1797534621.0815191,
+1.2
+],
+"pip-dino-trott/pip-dino-trott-2.m4a": [
+1797534621.168203,
+1.2
+],
+"rar-glad/rar-glad-1.m4a": [
+1797534620.6015213,
+1.06
+],
+"rar-glad/rar-glad-2.m4a": [
+1797534620.702348,
+1.36
+],
+"rar-hej/rar-hej-1.m4a": [
+1797534619.7853708,
+1.17
+],
+"rar-hej/rar-hej-2.m4a": [
+1797534619.9331644,
+1.15
+],
+"rar-oj/rar-oj-1.m4a": [
+1797534620.2074292,
+0.78
+],
+"rar-oj/rar-oj-2.m4a": [
+1797534620.2985013,
+0.8
+],
+"rar-svar/rar-svar-1.m4a": [
+1797534620.0275445,
+0.66
+],
+"rar-svar/rar-svar-2.m4a": [
+1797534620.1147068,
+0.79
+],
+"rar-undrar/rar-undrar-1.m4a": [
+1797534620.3995078,
+1.12
+],
+"rar-undrar/rar-undrar-2.m4a": [
+1797534620.5015466,
+1.14
+],
+"rav-gullig-de/rav-gullig-1.m4a": [
+1797168172.7837186,
+1.02
+],
+"rav-gullig-de/rav-gullig-1b.m4a": [
+1797179440.8840227,
+1.02
+],
+"rav-gullig-de/rav-gullig-8.m4a": [
+1797168189.9816785,
+0.8
+],
+"rav-gullig-de/rav-gullig-8b.m4a": [
+1797168204.2689073,
+1.08
+],
+"rav-gullig-de/rav-gullig-8c.m4a": [
+1797179441.0196722,
+0.8
+],
+"rav-gullig-pl/rav-gullig-8.m4a": [
+1797368374.859991,
+0.8
+],
+"rav-gullig-pl/rav-gullig-8b.m4a": [
+1797368375.0048878,
+1.08
+],
+"regn-borjan/regn-borjan-1.m4a": [
+1797162077.3385813,
+7.6
+],
+"regn-lovtak/regn-lovtak-1.m4a": [
+1797154835.763287,
+8.0
+],
+"regn-lovtak/regn-lovtak-2.m4a": [
+1797154839.1711133,
+8.0
+],
+"regn-paraply/regn-paraply-1.m4a": [
+1797154828.6612866,
+8.0
+],
+"regn-paraply/regn-paraply-2.m4a": [
+1797154833.3499515,
+8.0
+],
+"skaka-vatten/skaka-vatten-1.m4a": [
+1797154797.718279,
+2.03
+],
+"sno-dyk/sno-dyk-1.m4a": [
+1797105551.198379,
+1.2
+],
+"spinn-gullig/spinn-gullig-9.m4a": [
+1797159656.1387079,
+1.44
+],
+"spinn-gullig/spinn-gullig-9b.m4a": [
+1797159656.3695197,
+1.47
+],
+"spinn-gullig/spinn-gullig-10.m4a": [
+1797159656.7970858,
+1.76
+],
+"spinn-gullig/spinn-gullig-11.m4a": [
+1797159657.0723302,
+1.48
+],
+"spinn-gullig/spinn-gullig-11b.m4a": [
+1797159657.368221,
+1.38
+],
+"spinn-gullig/spinn-gullig-12.m4a": [
+1797159657.735619,
+1.37
+],
+"spinn-gullig/spinn-gullig-12b.m4a": [
+1797159657.9976826,
+1.39
+],
+"spinn-gullig/spinn-gullig-13.m4a": [
+1797159658.2609642,
+1.48
+],
+"spinn-gullig/spinn-gullig-13b.m4a": [
+1797159658.5558,
+1.37
+],
+"spinn-gullig/spinn-gullig-14.m4a": [
+1797159658.7996352,
+1.44
+],
+"spinn-gullig/spinn-gullig-14b.m4a": [
+1797159659.038955,
+1.48
+],
+"spinn-gullig/spinn-gullig-15.m4a": [
+1797159659.281444,
+2.15
+],
+"spinn-gullig/spinn-gullig-16.m4a": [
+1797159659.5331395,
+1.2
+],
+"spinn-gullig/spinn-gullig-16b.m4a": [
+1797159659.7558014,
+1.18
+],
+"spinn-gullig/spinn-gullig-17.m4a": [
+1797159659.9698727,
+1.48
+],
+"spinn-gullig/spinn-gullig-17b.m4a": [
+1797159660.1775239,
+1.48
+],
+"spinn-gullig/spinn-gullig-18.m4a": [
+1797159660.3799746,
+1.56
+],
+"spinn-gullig/spinn-gullig-18b.m4a": [
+1797159660.5814297,
+1.44
+],
+"syrsor-lang/syrsor-lang-1.m4a": [
+1797526027.6873446,
+139.01
+],
+"tvattbjorn-gullig-de/tvattbjorn-gullig-1.m4a": [
+1797176836.5970209,
+1.2
+],
+"tvattbjorn-gullig-de/tvattbjorn-gullig-8.m4a": [
+1797176903.3889217,
+0.8
+],
+"tvattbjorn-gullig-de/tvattbjorn-gullig-8b.m4a": [
+1797176836.9452186,
+0.8
+],
+"uggla/uggla-4.m4a": [
+1797170092.7692163,
+3.21
+],
+"xylofon/xylofon-c.m4a": [
+1797527861.380079,
+1.1
+],
+"xylofon/xylofon-d.m4a": [
+1797527861.5818453,
+1.1
+],
+"xylofon/xylofon-e.m4a": [
+1797527861.7770712,
+1.1
+],
+"xylofon/xylofon-f.m4a": [
+1797527861.9758918,
+1.1
+],
+"xylofon/xylofon-g.m4a": [
+1797527862.1625047,
+1.1
 ]
 }

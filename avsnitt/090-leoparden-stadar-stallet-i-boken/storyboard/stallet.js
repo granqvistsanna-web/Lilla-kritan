@@ -1,8 +1,9 @@
 // 090: uppslaget med stallet, delat av storyboarden (scen.js, grind 5) och scenen (scener/boken/boken.js, grind 6), så att det Sanna godkänner
 // ritas på samma ställe i båda (format/kritans-bok.md, "Uppslaget byggs en gång"). 076:s hage (uppslaget.js) utan höstacken, stallet 0,17 åt höger
 // med de nedre halvdörrarna öppna, hästen och åsnan i dörrarna, det gamla höet, trågen, traktorn med släpet och höbalen.
+import * as THREE from 'three';
 import { duk, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { v3, bild, lad, stall, urklipp } from '/produktion/three-rum/popupbok/uppslag.js';
+import { v3, bild, lad, stall, urklipp, djup } from '/produktion/three-rum/popupbok/uppslag.js';
 import { P, RQ, KORT as KORTMAPP, byggUppslaget, fotSank } from './uppslaget.js';
 
 export async function byggStallet(scen) {
@@ -132,7 +133,8 @@ export async function byggStallet(scen) {
   // gångjärn, utåt mot kameran och nästan in mot väggen (LUCKA_OPPEN), så att de inte når leoparden, djuren ute eller tråget. Kortet vrids kring
   // gångjärnet (geometrin flyttad dit), insidan av luckan är samma trä, lite mörkare ----
   const LUCKOR = Object.entries(U.DORR).map(([d, k]) => { flytta(k, DX); const g = k.gang + DX - k.m.position.x;
-    k.m.geometry.translate(-g, d[1] === 'o' ? -0.006 : 0, d[1] === 'o' ? 0.0008 : 0); k.m.position.x += g; k.x += g; k.sida = Math.sign(g); k.dorr = d;   // övre halvan når 6 mm ner över den nedre: ingen glipa
+    k.m.geometry.translate(-g, d[1] === 'o' ? -0.006 : 0, d[1] === 'o' ? 0.0008 : 0); if (d[1] === 'o') { const G = k.m.geometry; G.computeBoundingBox(); const b = G.boundingBox, hh = b.max.y - b.min.y; G.translate(0, -b.min.y, 0); G.scale(1, (hh + 0.021) / hh, 1); G.translate(0, b.min.y, 0); }   // övre luckan 2 cm högre: ingen svart kant upptill
+    k.m.position.x += g; k.x += g; k.sida = Math.sign(g); k.dorr = d;   // övre halvan når 6 mm ner över den nedre: ingen glipa
     const b = urklipp(k.m.material.map); b.side = 1; b.color?.set('#A88E7A'); k.m.children[0].material = b; return k; });   // 1 = THREE.BackSide
   const LUCKA_OPPEN = 155 * Math.PI / 180;
   const luckor = (v, h) => { for (const k of LUCKOR) k.m.rotation.y = k.sida * LUCKA_OPPEN * (k.dorr[0] === 'v' ? v : h); };   // 0 = stängd, 1 = öppen
@@ -152,7 +154,7 @@ export async function byggStallet(scen) {
   // ---- höet ----
   async function ho(gammalt, platt = 1) { const i = await bild(P + 'hostack.png'), c = duk(i.width, Math.round(i.height * platt)), q = c.getContext('2d');
     if (gammalt) q.filter = 'saturate(0.22) brightness(0.86) sepia(0.12)'; q.drawImage(i, 0, 0, i.width, c.height); return tex(c); }
-  const GAMMALT = await ho(true, 0.55);
+  const GAMMALT = await ho(true, 0.55), NYTT = await ho(false, 0.62);   // NYTT: höet leoparden lägger på marken till djuren (rad 27, inget tråg)
   const HX = -0.2, HZ = -0.035,   // framför trågets djup (TRZ −0,06), annars blinkar de mot varandra (Sanna 2026-12-17)
     HOG = K(GAMMALT, 0.13, HX, HZ, { sank: 0.02 });
   const TIPPHO = K(GAMMALT, 0.12, 1.0, -0.55, { y: SIDA + 0.42, flik: false });   // tipp: höet flyger upp bakom kullen till höger
@@ -160,9 +162,22 @@ export async function byggStallet(scen) {
   // ---- traktorn och släpet: dragstången slutar bakom bakhjulet (px 250, 786 i traktorns 1024-ruta; Sanna 2026-12-17 "connect cart better with tractor") ----
   // Sanna 2026-12-17: "need to polish how cart and tractor are atttached and wheels are aligned". Traktorns hjul (mörka däckets underkant px 878 i
   // traktor-fram.png) står nu på marken som släpets (fotSank), förut svävade de 0,03 över; dragstången når ett kopplingsjärn bakom bakhjulet
-  const T = '/assets/rekvisita/traktor-gron-v2/cut/', TH = 0.5, TX = 0.66, TZ = 0.1, TSANK = (1024 - 878) / 1024 + 0.003;
-  const tk = async f => { const k = kort(tex(await bild(T + f)), TH, TX, TZ, { y: SIDA - TSANK * TH, flik: f === 'traktor-bak.png' }); stall(k, 1); return k; };
-  const TBAK = await tk('traktor-bak.png'), TFRAM = await tk('traktor-fram.png'); flytta(TFRAM, 0, 0.006);
+  // Sanna 2026-12-17 (feedback 0:25): större traktor (0,5 → 0,64; leoparden sitter i skala 1 i sätet, som förut i förhållande till traktorn), puffar ur
+  // avgasröret och hjul som snurrar (boken.js). Taket (framsidans px över y 300) är ett eget kort bakom leoparden, som i 082, så att hon kan kliva rakt upp
+  const T = '/assets/rekvisita/traktor-gron-v2/cut/', TH = 0.64, TX = 0.72, TZ = 0.1, TSANK = (1024 - 878) / 1024 + 0.003;
+  const delY = (i, a, b) => { const c = duk(1024, 1024); c.getContext('2d').drawImage(i, 0, a, 1024, b - a, 0, a, 1024, b - a); return tex(c); };
+  const tk = async (f, a = 0, b = 1024, flik = false) => { const k = kort(delY(await bild(T + f), a, b), TH, TX, TZ, { y: SIDA - TSANK * TH, flik }); stall(k, 1); return k; };
+  const TBAK = await tk('traktor-bak.png', 0, 1024, true), TTAK = await tk('traktor-fram.png', 0, 300), TFRAM = await tk('traktor-fram.png', 300, 1024);
+  flytta(TTAK, 0, 0.001); flytta(TFRAM, 0, 0.006);   // leoparden sitter på TZ + 0,003
+  // hjulen: egna kort med klackar och bultar (082:s hjulC), barn till traktorns framsida och släpet, så att de fälls med korten; boken.js vrider dem
+  const hjulC = (i, r) => { const c = duk(i.width, i.height), x = c.getContext('2d'); x.drawImage(i, 0, 0); x.translate(i.width / 2, i.height / 2);
+    x.fillStyle = 'rgba(61,59,58,.75)'; for (let j = 0; j < 16; j++) { const v = j * Math.PI / 8; x.beginPath(); for (const [q, d] of [[0.8, -0.09], [0.955, -0.04], [0.955, 0.14], [0.8, 0.09]]) x.lineTo(q * r * Math.cos(v + d), q * r * Math.sin(v + d)); x.fill(); }
+    const nav = r * 0.4; x.fillStyle = '#8E8E8A'; for (let j = 0; j < 5; j++) { const v = j * 2 * Math.PI / 5; x.beginPath(); x.arc(0.58 * nav * Math.cos(v), 0.58 * nav * Math.sin(v), nav * 0.12, 0, 7); x.fill(); } x.beginPath(); x.arc(0, 0, nav * 0.24, 0, 7); x.fill(); return c; };
+  const klippR = (i, cx, cy, r) => { const c = duk(2 * r + 4, 2 * r + 4); c.getContext('2d').drawImage(i, r + 2 - cx, r + 2 - cy); return c; };
+  const HJUL = [], hjulPa = (k, c, r, lx, ly, skala) => { const map = tex(c), m = new THREE.Mesh(new THREE.PlaneGeometry(c.width * skala, c.height * skala), urklipp(map));
+    m.customDepthMaterial = djup(map); m.castShadow = true; m.position.set(lx, ly, 0.0012); k.m.add(m); HJUL.push({ m, r: r * skala }); };
+  for (const [n, cx, cy, r] of [['hjul-bak', 290.9, 690.5, 186.5], ['hjul-fram', 800.8, 753.9, 119.1]])
+    hjulPa(TFRAM, hjulC(klippR(await bild(T + n + '.png'), cx, cy, Math.ceil(r) + 14), r), r, (cx / 1024 - 0.5) * TH, (1024 - cy) / 1024 * TH, TH / 1024);
   const tY = py => SIDA - TSANK * TH + (1024 - py) / 1024 * TH, tXp = px => TX - TH / 2 + px / 1024 * TH;
   // kopplingsjärnet: en kort grå stång ut bakom bakhjulet (vänsterkant px 105) i dragstångens höjd, med en ögla där dragstångens spets (slap.png
   // px 1760, 445) sitter; kortet står mellan traktorns bak- och framkort, så att bakhjulet täcker dess fäste
@@ -177,7 +192,10 @@ export async function byggStallet(scen) {
     q.strokeStyle = 'rgba(255,255,255,0.18)'; q.lineWidth = 5; q.beginPath(); q.moveTo(90, my - 6); q.lineTo(w - 40, my - 9); q.stroke();   // kritans ljusa drag
     const k = kort(tex(c), 0.026, (tXp(KROK - 24) + tXp(KROK - 24 + w / h * 0.026 / TH * 1024)) / 2, TZ + 0.002, { y: DRAGY - 0.013, flik: false }); stall(k, 1); return k; })();
   const LASS = [1, 2, 3].map(n => K(GAMMALT, 0.05 + 0.03 * n, SLAP.x - 0.02, SLAP.z - 0.002, { y: SIDA + 0.115, flik: false }));
-  const FORDON = [TBAK, JARN, TFRAM, SLAP];
+  { const SR = await (await fetch(RQ + 'slap-rott/slap-rott-rigg.json')).json(), [SW_, SH_] = SR.storlek, hi = await bild(RQ + 'slap-rott/cut/slap-hjul.png');
+    for (const [cx, cy, r] of SR.hjul) hjulPa(SLAP, hjulC(hi, r), r, (cx / SW_ - 0.5) * SLAPB, (SH_ - cy) / SH_ * SLAPH, SLAPH / SH_ * 1.0); }
+  const FORDON = [TBAK, TTAK, JARN, TFRAM, SLAP];
+  ['traktor-bak', 'traktor-tak', 'jarn', 'traktor-fram', 'slap'].forEach((n, i) => { FORDON[i].m.name = n; }); HJUL.forEach((h, i) => { h.m.name = 'hjul-' + i; });   // namn i kontrollen (qa-3d)
 
   // ---- höbalen (kritans andra teckning) ----
   const BX = MITT + 0.36, BZ = SZ + 0.3, HOBAL = K(await lad(P + 'halmbal.png'), 0.17, BX, BZ);
@@ -189,7 +207,7 @@ export async function byggStallet(scen) {
     stall: () => [v3(MITT, 0.46, 1.35), v3(MITT, 0.32, SZ), 31],
     hast: () => [v3(VDX + 0.04, 0.33, 0.95), v3(VDX + 0.04, 0.23, SZ), 30],
     asna: () => [v3(HDX + 0.03, 0.33, 0.95), v3(HDX + 0.03, 0.23, SZ), 30],
-    traktor: () => [v3(0.48, 0.38, 1.2), v3(0.48, 0.28, 0.05), 31],
+    traktor: () => [v3(TX - 0.14, 0.4, 1.32), v3(TX - 0.14, 0.29, 0.05), 31],   // större traktor (feedback 0:25)
     ho: () => [v3(HX, 0.28, 0.72), v3(HX, 0.17, -0.12), 30],
     ho2: () => [v3(-0.42, 0.38, 1.1), v3(-0.42, 0.26, -0.15), 31],
     halv: x => [v3(x, 0.3, 0.95), v3(x, 0.22, 0.1), 30],
@@ -204,6 +222,6 @@ export async function byggStallet(scen) {
     bajs: () => [v3(-0.4, 0.36, 1.05), v3(-0.4, 0.21, UTEZ), 31],   // rad 20b: hästens dörr till vänster, bajset och hästen till höger (boken.js)
     hobal: () => [v3(BX + 0.1, 0.34, 0.95), v3(BX + 0.1, 0.22, 0.0), 30],
   };
-  return { U, K, flytta, HAGEN, STALLET, SX, SZ, sx, sy, VDX, HDX, MITT, HAST, ASNA, HASTT, ASNAT, HASTD, ASNAD, DORRP, ritaDorr, ritaUte, DUK, DTEX, KD, LUCKOR, luckor, HASTUTE, ASNAUTE, djuren, GAMMALT, HX, HZ, HOG, TRAGET, TRX, TRZ, UTEZ, BAJSX, BAJSZ, BAJS, TIPPHO,
-    TH, TX, TZ, tY, tXp, TBAK, TFRAM, SLAP, LASS, FORDON, BX, BZ, HOBAL, VY };
+  return { U, K, flytta, HAGEN, STALLET, SX, SZ, sx, sy, VDX, HDX, MITT, HAST, ASNA, HASTT, ASNAT, HASTD, ASNAD, DORRP, ritaDorr, ritaUte, DUK, DTEX, KD, LUCKOR, luckor, HASTUTE, ASNAUTE, djuren, GAMMALT, NYTT, HX, HZ, HOG, TRAGET, TRX, TRZ, UTEZ, BAJSX, BAJSZ, BAJS, TIPPHO,
+    TH, TX, TZ, TSANK, tY, tXp, TBAK, TTAK, TFRAM, HJUL, SLAP, LASS, FORDON, BX, BZ, HOBAL, VY };
 }

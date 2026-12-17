@@ -116,7 +116,7 @@ function dansen(s) { const D = DANSER.find(([a, b]) => s > a - 0.5 && s < b + 0.
 const HANG = { e: 12, c: 0 }, UPP = { e: 112, c: 34 };   // elefantens armar: uppe ovanför gömzonen (26–80°); kycklingens vingar har ingen gömzon, −22 … 30°
 function kropp(X, s, o) {   // takten, koreografin och dansen. o: { nyckel 'e'/'c', fas, k: hur mycket den gungar }
   const { L } = X, x = slag(s + o.fas), S = vikt(x), E = vikt(x - 0.22), nr = (1 + Math.cos(2 * PI * x)) / 2, k = o.k ?? 0.6;
-  let f = ans(L, 'glad'), p = { ...L.POSE0, armar: [HANG[o.n], HANG[o.n]], fram: [0, 0] }; [f, p] = L.vila(f, p, s + o.fas); p.fram = [0, 0]; p.armar = [HANG[o.n], HANG[o.n]];
+  let f = ans(L, 'glad'), p = { ...L.POSE0, armar: [HANG[o.n], HANG[o.n]], fram: [0, 0] }; [f, p] = L.vila(f, p, s + o.fas); p.fram = [0, 0]; p.armar = [HANG[o.n], HANG[o.n]]; for (const n in p) if (Array.isArray(p[n])) p[n] = [...p[n]];   // egna listor varje bildruta: gang() ändrar benY på plats, och POSE0:s listor fick annars benet att krypa uppåt i filmen
   Object.assign(p, { luta: 2.2 * S * k, boj: 1.5 * E * k, strack: (0.01 - 0.028 * nr) * k, bred: 0.014 * nr * k });
   const K = koreografi(s), D = dansen(s); let skala = 1 + 0.2 * K.vaxt - 0.12 * K.huk, dy = 0, dx = 0;
   p.armar = p.armar.map(a => lerp(a, UPP[o.n], Math.max(K.upp, 0.6 * K.vaxt))); p.strack += 0.04 * K.upp - 0.05 * K.huk + 0.04 * K.hopp; p.bred += 0.04 * K.huk;

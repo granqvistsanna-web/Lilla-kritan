@@ -60,7 +60,7 @@ const SAK = {   // [bild, [w, h], kontur]
   glass:    [R_ + 'glass-rosa/cut/glass-rosa.png', [252, 427], 'glass-rosa/cut/glass-rosa-kontur.json'],
   druvor:   [R_ + 'druvor/cut/druvor-tunn.png', [752, 900], 'druvor/cut/druvor-tunn-kontur.json'],
   nalle:    [R_ + 'nalle/cut/nalle-v2-ljus-tunn.png', [848, 856], 'nalle/cut/nalle-v2-ljus-tunn-kontur.json'],
-  snogubbe: [R_ + 'snogubbe/cut/snogubbe.png', [1024, 1371], 'snogubbe/cut/snogubbe-kontur.json'],
+  agg:      [R_ + 'agg-abc/cut/agg-abc.png', [620, 834], 'agg-abc/cut/agg-abc-kontur.json'],
 };
 const KONTUR = {};
 // ansikten i kod (bildens pixlar), blinkar lugnt: grodan som ABC G, nallen som 026
@@ -99,11 +99,11 @@ const K_HALV = (dx = 150) => [1.4, KAN[0] + dx, GOLV - 330], K_NARA = [2.0, KAN[
 
 // --- Rummet och papperet --------------------------------------------------------------------------------------------------------
 function rum() {
-  $('platta').innerHTML = '<rect x="-100" y="-100" width="2120" height="920" fill="#CFE5F4"/><rect x="-100" y="820" width="2120" height="360" fill="#FBF9F4"/>'
-    + '<rect x="-100" y="812" width="2120" height="10" fill="#fff"/><rect x="-100" y="821" width="2120" height="3" fill="#b9d3e6" opacity=".6"/>';
+  $('platta').innerHTML = '<rect x="-100" y="-100" width="2120" height="920" fill="#A3CDEE"/><rect x="-100" y="820" width="2120" height="360" fill="#F1D7A6"/>'
+    + '<rect x="-100" y="812" width="2120" height="10" fill="#fff"/><rect x="-100" y="821" width="2120" height="3" fill="#7fb0d8" opacity=".6"/>';
 }
 const tejp = (tx, ty, v) => `<rect x="${tx - 46}" y="${ty - 15}" width="92" height="30" rx="3" fill="#F3E3B5" opacity=".88" transform="rotate(${v} ${tx} ${ty})"/>`;
-const arkFarg = sak => sak === 'snogubbe' ? '#A9CDE8' : '#FBF7EE';
+const arkFarg = sak => sak === 'agg' ? '#CBE2F4' : '#FBF7EE';
 // bladet som syns (under) och bladet som rivs av (ovan, rivs 0–1: lyfts i hörnet och glider ner åt höger)
 function papper(under, ovan = null, riv = 0) {
   const { x, y, w, h } = PAP, ark = (fg, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fg}" ${extra}/>`;
@@ -217,7 +217,7 @@ function reaktSak(namn, tl, r) {
     case 'glass': return { p: flyg([hand[0] + 10, hand[1] - 30, 200], 0.6) };
     case 'druvor': return { p: flyg(golv(250), 0.6, 150) };
     case 'nalle': return { p: flyg([KAN[0] + 15, GOLV - 230, 280], 0.7, 120) };
-    case 'snogubbe': return { p: flyg(golv(340, REAKT_X + 30), 0.6, 120) };
+    case 'agg': { const k = [0.5, 1.0]; return { p: flyg(golv(230, REAKT_X + 10), 0.6, 120), sx: 1 + 0.03 * (bump(k[0], k[0] + 0.2, tl) + bump(k[1], k[1] + 0.2, tl)), sy: 1 - 0.04 * (bump(k[0], k[0] + 0.2, tl) + bump(k[1], k[1] + 0.2, tl)) }; }
   }
 }
 // kaninen i reaktionen
@@ -233,7 +233,7 @@ function reaktKanin(namn, tl, r) {
     case 'glass': return { f: tl > 0.7 ? F('somnig', { le: 1, lock: [0.5, 0.5] }) : F('jatteglad'), p: P(H) };
     case 'druvor': return { f: F('glad', { titt: [14, 6] }), p: P(MOT) };
     case 'nalle': return { f: tl > 0.7 ? F('somnig', { le: 1, lock: [0.6, 0.6] }) : F('jatteglad'), p: P({ armar: [80, 80] }) };
-    case 'snogubbe': { const b = efter(59); return { f: F('forvanad'), p: P({ armar: [40, 40], x: 4 * Math.sin(tl * 40) * bump(b, b + 1.2, tl) }) }; }
+    case 'agg': return { f: F('glad', { titt: [14, 6] }), p: P({ armar: [6, 66 + 12 * (bump(0.38, 0.6, tl) + bump(0.88, 1.1, tl))], rikt: 0.3 }) };
   }
 }
 
@@ -249,7 +249,7 @@ function rita(t) {
     namn: K_NARA, fraga: K_DETALJ(1.42), fyll: K_DETALJ(), reakt: K_HALV(), blad: K_HEL, minns: K_RAD, 'minns-sak': K_RAD,
     'regn-ritar': K_DETALJ(), 'regn-vanta': K_DETALJ(1.36), 'regn-fyll': K_HEL, 'regn-tack': K_HALV(220), alla: K_HEL, 'hejda-nara': K_NARA, hejda: K_HEL })[r.vy];
   kamera(kam);
-  // papperet: ett nytt blad under det som rivs; snögubbens blad är blått
+  // papperet: ett nytt blad under det som rivs; äggets blad är blått
   const ark = fi >= 0 ? arkFarg(FF.sak) : arkFarg(null);
   if (r.vy === 'blad') { const nasta = FARGER[fi + 1]; papper(arkFarg(nasta?.sak), ark, del(0.55, 1.35, tl)); } else papper(ark);
   // sakerna på golvet (de som är klara; under bladraden flyttar den nya dit)

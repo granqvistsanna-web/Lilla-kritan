@@ -13,7 +13,7 @@ Rösten, figurens ljud och klistermärkena görs som i bilderboken (`format/bild
 | 2 · Saker | 2026-12-17 | ✅ ritytan: *"Papper på väggen"* (i kod, ingen ny sak); sakerna och konturerna: *"Ja, sakerna är bra"* (ABC-grodan, nalle-v2-ljus-tunn) | `bildlista.md`, `grind2/` |
 | 3 · Rösten | 2026-12-17 | ✅ *"Ja, rösten är bra"*: tagning 1 (v4, 2:05) delad i 79 filer, inga avklippta ord | `produktion/ljud-original/roster/092/malin-tagning-1.mp3` → `assets/ljud/roster/kritan-overraskar-med-farger/`, alla i följd: `ljud/provlyssna-rost.m4a` |
 | 4 · Figurens ljud | 2026-12-17 | ✅ *"Ja, ljuden är bra"*: bara befintliga ljud | `ljud-effekter.md`, `ljud/provlyssna-ljud.m4a` |
-| 5 · Animatiken | 2026-12-17 | ⏳ 92 stillbilder, 6:37 med sångintrot (utan prenumerera och outro, ca 6:55 med dem) | `storyboard/animatik.mp4`, `storyboard/kontaktark.jpg`, `storyboard/index.html` |
+| 5 · Animatiken | 2026-12-17 | ⏳ (Sanna 17/12 kväll: snögubben → ägget, ny tagning `produktion/ljud-original/roster/092/malin-tagning-2-agg.mp3` för 55–59; blåare vägg `#A3CDEE`, honungsgult golv `#F1D7A6`; Sanna: *"Ja, bra"*) 92 stillbilder, 6:37 med sångintrot (utan prenumerera och outro, ca 6:55 med dem) | `storyboard/animatik.mp4`, `storyboard/kontaktark.jpg`, `storyboard/index.html` |
 | 6 · Förhandsvisning | – | – | – |
 
 ## Kort
@@ -24,7 +24,7 @@ Rösten, figurens ljud och klistermärkena görs som i bilderboken (`format/bild
 | **Figurer (max 3)** | kaninen ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md), v2-rigg klar). Kritan är en sak |
 | **Platser (max 2)** | ett enkelt rum i kod: bara ljusblå vägg och vitt golv (Sanna 2026-12-17; vardagsrummet v2 kasserat), en enda plats |
 | **Nya saker (max 2)** | regnbågen (i kod). Ritytan är ett stort papper fasttejpat på väggen, ritat i kod (pynt) |
-| **Saker som finns** | applet-rott, banan (v2), groda-abc, morot, hink-bla, glass-rosa, druvor, nalle, snogubbe |
+| **Saker som finns** | applet-rott, banan (v2), groda-abc, morot, hink-bla, glass-rosa, druvor, nalle, agg-abc |
 | **Nya poser** | kaninen kramar nallen (avsnittets enda nya pose); resten är standard: titta, hoppa, glad, förvånad, vinka, nosa |
 | **Kärna (en mening)** | Kritan ritar tio saker, barnet gissar vad de blir och vilken färg de får, kaninen blir glad av varje, och till sist ritar kritan en regnbåge med alla färger. |
 | **Barnet övar på** | färger (röd, gul, grön, orange, blå, rosa, lila, brun, vit), saker, att gissa och vänta, minnas |
@@ -36,7 +36,7 @@ Rösten, figurens ljud och klistermärkena görs som i bilderboken (`format/bild
 1. **Längden blir ca 9:30**, inte 3–4 min (`regler.md`): filmen ska kunna gå för sig och i en färgmix. Varje färg är ett eget block, så att den går att dela upp.
 2. **Kritans linje är neutral `#3a2c28`**, inte sakens mörka ton (`kritan-ritar`): annars avslöjar linjen färgen. Ge inte `farg` till `ritBana`; `qa-scen.py` säger då inget, och det är rätt här.
 3. **20 frågor till tittaren** i stället för en (`regler.md`): frågorna är formatet. Pausen efter varje är 3 s (vad) och 4 s (färg).
-4. **Snögubben ritas på ett ljusblått blad**, annars försvinner den vita mot krämvitt (minnet om ljusa saker: färgad platta).
+4. **Ägget ritas på ett ljusblått blad**, annars försvinner den vita mot krämvitt (minnet om ljusa saker: färgad platta).
 
 ## Varje färg, ca 38 s, alltid samma ordning
 
@@ -66,7 +66,7 @@ Saken som kritan fyllt flyttas till golvet eller bordet bredvid kaninen och stå
 | rosa | glass | kaninen smakar, ögonen sluts av njutning | `slick` |
 | lila | druvor | tre druvor lyser upp en i taget, klistermärkena 1–2–3 (filmens enda räkning) | `plopp` |
 | brun | nalle | kaninen kramar nallen (nya posen), Malin: *precis som kaninen* | `nalle-hopp` |
-| vit | snögubbe | kaninen huttrar | `brr`, `knarr-sno` |
+| vit | ägg | kaninen klappar ägget försiktigt | `tass-klapp`, `fniss` |
 | alla | regnbåge (kod) | båge i fem kritfärger fylls i från vänster, glitter, kaninen hoppar jätteglad | `glitter`, `jippi-4` |
 
 ## Formen
@@ -81,7 +81,7 @@ Saken som kritan fyllt flyttas till golvet eller bordet bredvid kaninen och stå
 | Hej då | 75–79, i bokens ordning: fråga till djuret, svar, *Ja, bra idé!*, hej då. Kaninen tar en krita och ritar en liten egen klick | 8:35–9:05 |
 | Prenumerera, kritirisen, outro | – | 9:05–9:30 |
 
-Rad 05 *Vad blir det?* används före varje sak (samma tagning eller `roster/vad-blir-det-1`), liksom `hmm-1…7`. Inledningarna (12, 18, 24, 32, 38) växlar, och saker utan egen rad (druvor, nalle, snögubbe) tar en av dem igen.
+Rad 05 *Vad blir det?* används före varje sak (samma tagning eller `roster/vad-blir-det-1`), liksom `hmm-1…7`. Inledningarna (12, 18, 24, 32, 38) växlar, och saker utan egen rad (druvor, nalle, ägg) tar en av dem igen.
 
 ## Gissa, lära, lugnt
 

@@ -6,7 +6,7 @@ Grind 2. Allt utom ritytan finns redan. Inget görs förrän Sanna har valt.
 |---|---|---|---|---|
 | 1 | Titelkort | Avsnitt 92 · Kritan överraskar med färger, liten bild: regnbågen eller äpplet | ny text | ☐ |
 | 2 | Plats | enkelt rum i kod: ljusblå vägg `#CFE5F4`, vitt golv från y 820 (Sanna 2026-12-17) | i koden | ✅ |
-| 3 | Rityta | ett stort ritpapper fasttejpat på väggen (krämvitt, snögubbens blad ljusblått), ritas i kod och räknas som pynt. Sanna 2026-12-17: *"Papper på väggen"* | kod | ☐ |
+| 3 | Rityta | ett stort ritpapper fasttejpat på väggen (krämvitt, äggets blad ljusblått), ritas i kod och räknas som pynt. Sanna 2026-12-17: *"Papper på väggen"* | kod | ☐ |
 | 4 | Sak | regnbåge, fem kritfärgade band i kod med vit kant | kod | ☐ |
 | 5 | Pose | kaninen kramar nallen | ny pose | ☐ |
 | 6 | Konturer | `kontur.json` finns för alla nio: äpplet (v3), bananen (v2), moroten, hinken, glassen, druvorna och snögubben. grodan (`groda-abc`) och nallen (`nalle-v2-ljus-tunn-kontur.json`, gjord 2026-12-17) finns nu också. Detaljstreck mäts ur bilderna för alla nio | delvis | ☐ |
@@ -23,7 +23,7 @@ Grind 2. Allt utom ritytan finns redan. Inget görs förrän Sanna har valt.
 | rosa | `assets/rekvisita/glass-rosa/cut/glass-rosa.png` |
 | lila | `assets/rekvisita/druvor/cut/druvor-tunn.png` |
 | brun | `assets/rekvisita/nalle/cut/nalle-v2-ljus-tunn.png` (den som används mest i andra avsnitt) |
-| vit | `assets/rekvisita/snogubbe/cut/snogubbe.png` |
+| vit | `assets/rekvisita/agg-abc/cut/agg-abc.png` (snögubben bytt 17/12) |
 
 Mät kanten på varje urklipp (ca 1 % av höjden, `tunn_kant.py`) innan de går in i scenen.
 

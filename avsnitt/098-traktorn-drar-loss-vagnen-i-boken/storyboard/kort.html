@@ -24,36 +24,46 @@ const S = 0.7 * 0.5 / 735, KT = S * U;                       // traktorn: kort-p
 const SW = 1772, SH = 806, SLAPB = 720, KS = KT * SLAPB / SW, SFOT = SH - 9;   // släpet: 720 traktor-px brett
 const HH = 0.32, HFOT = 935, HTOPP = 62, KH = HH * U / (HFOT - HTOPP), HMITT = 507;   // hästen
 const KANINH = 505;                                           // kaninen, traktor-px (082)
-const VAGN = -0.38, HAST = 0.0, TRAK = 0.46;
-const DRAG = [1772, 590], KROK = [165, 590];                 // släpets dragstång (släp-px) och traktorns krok (traktor-px)
+const VAGN = -0.38, TRAK = 0.46;
+const DRAG = [1745, 440], KROK = [62, 700];                  // släpets dragstång (släp-px) och traktorns krok (traktor-px)
+const HAST = 0.02, HASTVAGN = -0.40;                         // hästen dragen: vagnens mitt sedd från hästen
 const LERA = '#7A5232', LERA2 = '#9A6E46';
 let L, HR, HV = {}, TR = R + 'traktor-gron-v2/cut/';
 
-// ---- släpet: x = vagnens mitt (dx i världen), sjunk = hur djupt bakhjulet står i leran (släp-px), lut grader ----
+// ---- hjulet: bilden med klackar och bultar i kod (082), så att det ser ut som ett riktigt traktorhjul ----
+function hjul(p, cx, cy, r, href, a) {
+  if (href) img(href, p, a); const g = el('g', { transform: `translate(${cx} ${cy})` }, p), P = (q, v) => `${(q * r * Math.cos(v)).toFixed(1)} ${(q * r * Math.sin(v)).toFixed(1)}`;
+  for (let j = 0; j < 16; j++) { const v = j * Math.PI / 8; el('path', { d: `M${P(0.8, v - 0.09)}L${P(0.955, v - 0.04)}L${P(0.955, v + 0.14)}L${P(0.8, v + 0.09)}Z`, fill: 'rgba(61,59,58,.75)' }, g); }
+  for (let j = 0; j < 5; j++) { const v = j * 2 * Math.PI / 5; el('circle', { cx: 0.23 * r * Math.cos(v), cy: 0.23 * r * Math.sin(v), r: r * 0.045, fill: '#8E8E8A' }, g); } el('circle', { r: r * 0.09, fill: '#8E8E8A' }, g);
+}
+// ---- släpet: dx = vagnens mitt, sjunk = hur djupt bakhjulet står i leran (släp-px): hela vagnen lutar runt framhjulet och marken döljer resten ----
+const LUT = sjunk => -Math.asin(sjunk / 749) * 180 / Math.PI, NAV = [1158.5, 795];
+const AP = [[600, -58, -12], [800, -82, 8], [1000, -70, -6], [1180, -52, 14], [430, -18, 6], [610, -8, -9], [790, -22, 12], [980, -10, -4], [1160, -16, 9], [1330, -6, -12]];   // högen: bakre raden, främre raden
 function slap(p, dx, o = {}) {
-  const { sjunk = 0, lut = 0, applen = 5, lera = 0, dy = 0 } = o;
-  const g = el('g', { transform: `translate(${X(dx)} ${Y(dy)}) scale(${KS}) translate(${-SW / 2} ${-SFOT}) rotate(${lut} 409 ${592 + 203})` }, p);
-  // äpplena i flaket: bakom släpets kort, bara toppen sticker upp
-  const AP = [[520, 40], [700, 22], [880, 44], [1060, 26], [1240, 42]].slice(0, applen);
-  for (const [x, y] of AP) img(R + 'applet-rott/cut/applet-rott-v3.png', g, { x: x - 95, y: y - 110, width: 190, height: 218 });
+  const { sjunk = 0, applen = 10, lera = 0 } = o;
+  const g = el('g', { transform: `translate(${X(dx)} ${MY}) scale(${KS}) translate(${-SW / 2} ${-SFOT}) rotate(${LUT(sjunk)} ${NAV})` }, p);
+  for (const [x, y, v] of AP.slice(0, applen)) img(R + 'applet-rott/cut/applet-rott-v3-tunn.png', g, { x: x - 95, y: y - 109, width: 190, height: 218, transform: `rotate(${v} ${x} ${y})` });
   img(R + 'slap-rott/cut/slap.png', g, { width: SW, height: SH });
   for (const [i, [cx, cy, r]] of [[409.5, 592, 203.2], [1158.5, 591.5, 203.5]].entries()) {
-    const y = cy + (i === 0 ? sjunk : 0);
-    img(R + 'slap-rott/cut/slap-hjul.png', g, { x: cx - 205, y: y - 205, width: 411, height: 410 });
-    if (i === 0 && lera) {   // leran på hjulets nedre del
-      el('path', { d: `M${cx - r - 10} ${y + r * 0.15} Q${cx} ${y + r * 0.45} ${cx + r + 10} ${y + r * 0.1} L${cx + r + 30} ${y + r + 40} L${cx - r - 30} ${y + r + 40} Z`, fill: LERA, opacity: 0.92 }, g);
-      for (const [a, b, rr] of [[-120, 40, 26], [60, 70, 20], [130, -10, 16]]) el('circle', { cx: cx + a, cy: y + b, r: rr, fill: LERA2 }, g);
-    }
+    hjul(g, cx, cy, r, R + 'slap-rott/cut/slap-hjul.png', { x: cx - 205, y: cy - 205, width: 411, height: 410 });
+    if (i === 0 && lera) for (const [a, q, rr] of [[1.2, 0.86, 30], [1.75, 0.9, 36], [2.3, 0.84, 26], [0.75, 0.9, 20], [2.8, 0.9, 16], [1.5, 0.66, 14]]) el('circle', { cx: cx + q * r * Math.cos(a), cy: cy + q * r * Math.sin(a), r: rr, fill: q < 0.85 ? LERA2 : LERA }, g);   // lerstänk på däcket
+  }
+  if (sjunk > 10) {   // leran trycks upp framför hjulet: en låg, mjuk vall
+    const cx = X(dx) + (400 - SW / 2) * KS, h = 7 + sjunk * 0.13, w = 66;
+    el('path', { d: `M${cx - w} ${MY + 6}C${cx - w * 0.9} ${MY - h * 0.6} ${cx - w * 0.55} ${MY - h * 1.15} ${cx - w * 0.3} ${MY - h * 0.8}S${cx + w * 0.1} ${MY - h * 1.3} ${cx + w * 0.35} ${MY - h * 0.85}S${cx + w * 0.9} ${MY - h * 0.5} ${cx + w} ${MY + 6}Z`, fill: LERA }, p);
+    el('path', { d: `M${cx - w * 0.5} ${MY - h * 0.62}Q${cx - w * 0.3} ${MY - h * 0.95} ${cx - w * 0.08} ${MY - h * 0.6}`, fill: 'none', stroke: '#B58C62', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, p);
   }
   return g;
 }
-const dragpunkt = (dx, dy = 0) => [X(dx) + (DRAG[0] - SW / 2) * KS, Y(dy) - (SFOT - DRAG[1]) * KS];
+const dragpunkt = (dx, sjunk = 0) => { const v = LUT(sjunk) * Math.PI / 180, a = DRAG[0] - NAV[0], b = DRAG[1] - NAV[1]; return [X(dx) + (NAV[0] + a * Math.cos(v) - b * Math.sin(v) - SW / 2) * KS, MY + (NAV[1] + a * Math.sin(v) + b * Math.cos(v) - SFOT) * KS]; };
 const krokpunkt = dx => [X(dx) + (KROK[0] - 525) * KT, MY - (877 - KROK[1]) * KT];
-function rep(a, b, spant = 0) {   // repet: slakt (spant 0) eller sträckt (1)
-  const [x1, y1] = a, [x2, y2] = b, sag = (1 - spant) * 60 + 4;
-  for (const [w, c] of [[16, '#FFFDF6'], [9, '#C79A4E']]) el('path', { d: `M${x1} ${y1} Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + sag} ${x2} ${y2}`, fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' }, $('bak'));
+function rep(a, b, spant = 0) {   // repet: slakt (spant 0) eller sträckt (1), tvinnat, med en knut i varje ände
+  const [x1, y1] = a, [x2, y2] = b, sag = (1 - spant) * 70 + 3, d = `M${x1} ${y1}Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + sag} ${x2} ${y2}`, f = $('fram');
+  for (const [w, c, dash] of [[17, '#FFFDF6'], [11, '#C9974A'], [11, '#E4BC78', '5 9']]) el('path', { d, fill: 'none', stroke: c, 'stroke-width': w, ...(dash ? { 'stroke-dasharray': dash } : { 'stroke-linecap': 'round' }) }, f);
+  for (const [x, y] of [a, b]) { el('ellipse', { cx: x, cy: y, rx: 14, ry: 16, fill: '#FFFDF6' }, f); el('ellipse', { cx: x, cy: y, rx: 10.5, ry: 12.5, fill: '#C9974A' }, f); el('path', { d: `M${x - 7} ${y - 5}L${x + 7} ${y + 1}M${x - 7} ${y + 2}L${x + 6} ${y + 8}`, stroke: '#E4BC78', 'stroke-width': 3, 'stroke-linecap': 'round' }, f); }
 }
 
+const SELE = [548, 625];   // remmens fäste på hästens sida (rigg-px)
 // ---- hästen (hast-fyra, tittar åt vänster i riggen; vand 1 = åt höger). hg = huvudets vridning (grader, + = nosen ner), ned px ----
 function hast(p, dx, o = {}) {
   const { vand = 1, hg = 0, ned = 0, lut = 0, titt = 0, stora = 0, mu = 0, gl = 1, bl = 1, ben = [0, 0], dz = 0, sele = false, svans = 0 } = o;
@@ -62,13 +72,15 @@ function hast(p, dx, o = {}) {
   for (const d of HR.lager) {
     if (d === 'svans') del(d, q => q.setAttribute('transform', `rotate(${svans} ${HR.delar.svans.vridpunkt})`));
     else if (d.startsWith('ben')) { const [vx, vy] = HR.delar[d].vridpunkt, i = d === 'ben-1' || d === 'ben-4' ? 0 : 1; del(d, q => q.setAttribute('transform', `rotate(${ben[i]} ${vx} ${vy - 300})`)); }
-    else if (d === 'body') del(d, () => {});
+    else if (d === 'body') { const q = del(d, () => {});   // selgjorden runt kroppen, remmen fäster i ringen
+      for (const [w, c] of [[40, '#FFFDF6'], [28, '#B4472F'], [5, '#E79A6E']]) el('path', { d: 'M566 396Q526 560 560 728', fill: 'none', stroke: c, 'stroke-width': w }, q); }
     else if (d === 'huvud') {
       const [vx, vy] = HR.delar.huvud.vridpunkt, q = el('g', { transform: `translate(0 ${ned}) rotate(${-hg} ${vx} ${vy})` }, g);
       img(R + 'hast-fyra/' + HR.delar.huvud.fil, q, { width: 1024, height: 1024 });
       for (const [x, y, r] of HR.kinder) el('ellipse', { cx: x, cy: y, rx: r, ry: r * 0.78, fill: HR.kind_farg, opacity: 0.45 }, q);
       for (const [x0, y, r0] of HR.oga) { const r = r0 * (1 + 0.25 * stora), x = x0 - 6 * titt;
-        el('ellipse', { cx: x, cy: y, rx: r, ry: Math.max(2, r * 1.12 * bl), fill: '#2B2523' }, q);
+        if (bl < 0.3) { el('path', { d: `M${x - r * 1.1} ${y + 3}Q${x} ${y - r * 1.1} ${x + r * 1.1} ${y + 3}`, fill: 'none', stroke: '#2B2523', 'stroke-width': 7, 'stroke-linecap': 'round' }, q); continue; }
+        el('ellipse', { cx: x, cy: y, rx: r, ry: r * 1.12 * bl, fill: '#2B2523' }, q);
         if (bl > 0.5) el('circle', { cx: x - r * 0.35, cy: y - r * 0.4, r: r * 0.32, fill: '#fff', opacity: 0.85 }, q); }
       const [mx, my, mw0] = HR.mun, w = mw0 * (1 + 0.25 * mu);
       el('path', mu > 0.05 ? { d: `M${mx - w / 2} ${my} Q${mx} ${my + 42 * mu} ${mx + w / 2} ${my} Z`, fill: '#5A2E14', stroke: '#5A2E14', 'stroke-width': 5, 'stroke-linejoin': 'round' }
@@ -76,9 +88,10 @@ function hast(p, dx, o = {}) {
       if (o.apple) img(R + 'applet-rott/cut/applet-rott-v3.png', q, { x: mx - 60, y: my - 10, width: 120, height: 138 });
     }
   }
-  if (sele) {   // selen: en dragrem från hästens bakdel i bukhöjd till vagnens dragstång
-    const bx = X(dx) - vand * 0.11 * U, by = MY - 0.11 * U, [vx, vy] = dragpunkt(VAGN - HAST + dx);
-    for (const [w, c] of [[14, '#FFFDF6'], [8, '#8A4B2A']]) el('path', { d: `M${bx} ${by} L${vx} ${vy}`, stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' }, $('bak'));
+  if (sele) {   // dragremmen från selen på kroppen till vagnens dragstång
+    const [vx, vy] = dragpunkt(HASTVAGN + dx, o.sjunk), q = new DOMPoint(SELE[0], SELE[1]).matrixTransform(g.transform.baseVal.consolidate().matrix);
+    for (const [w, c] of [[13, '#FFFDF6'], [8, '#B4472F']]) el('path', { d: `M${q.x} ${q.y}L${vx} ${vy}`, stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' }, $('fram'));
+    el('circle', { cx: vx, cy: vy, r: 9, fill: '#E8B84A', stroke: '#FFFDF6', 'stroke-width': 3 }, $('fram'));
   }
   return g;
 }
@@ -87,12 +100,14 @@ function hast(p, dx, o = {}) {
 function traktor(p, dx, o = {}) {
   const { kanin = null, dy = 0, gung = 0, puff = 0, tut = false, lera = false } = o;
   const g = el('g', { transform: `translate(${X(dx)} ${Y(dy)}) scale(${KT}) translate(-525 -877) rotate(${gung} 525 877)` }, p);
+  for (let i = 0; i < puff; i++) moln(g, 800 + i * 34, 130 - i * 130, 48 + i * 18);   // avgaspuffarna bakom hela traktorn, ovanför taket (082)
+  for (const [w, c] of [[40, '#FFFDF6'], [26, '#5A5855']]) el('path', { d: `M${KROK[0] + 6} ${KROK[1]}H300`, stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' }, g);   // kroken bak
   img(TR + 'traktor-bak.png', g, { width: 1024, height: 1024 });
   if (kanin) { const G = L.figur(512, L.FOTTER, 1, g); G.querySelector('.skugga')?.setAttribute('visibility', 'hidden');
     const s = KANINH / (L.FOTTER - 31); G.setAttribute('transform', `translate(488 ${740 - (kanin.upp || 0)}) scale(${s}) translate(-512 ${-L.FOTTER})`); L.rita(G, kanin.f, kanin.p);
     if (lera) nosLera(G); }
   for (const n of ['traktor-fram', 'hjul-bak', 'hjul-fram']) img(TR + n + '.png', g, { width: 1024, height: 1024 });
-  for (let i = 0; i < puff; i++) moln(g, 700 + i * 40, 150 - i * 120, 50 + i * 18);   // avgaspuffar över avgasröret
+  hjul(g, 290.9, 690.5, 186.5); hjul(g, 800.8, 753.9, 119.1);
   if (tut) for (const r of [70, 120]) el('path', { d: `M${960 + r * 0.3} ${560 - r} a${r} ${r} 0 0 1 0 ${2 * r}`, fill: 'none', stroke: '#FFFDF6', 'stroke-width': 18, 'stroke-linecap': 'round' }, g);
   return g;
 }
@@ -100,12 +115,10 @@ function moln(p, x, y, r) {   // en vit puff: tre mjuka cirklar med krämvit kan
   for (const [a, b, k] of [[-0.6, 0.15, 0.75], [0.55, 0.2, 0.7], [0, -0.1, 1]]) el('circle', { cx: x + a * r, cy: y + b * r, r: r * k + 8, fill: '#EDE6D8' }, p);
   for (const [a, b, k] of [[-0.6, 0.15, 0.75], [0.55, 0.2, 0.7], [0, -0.1, 1]]) el('circle', { cx: x + a * r, cy: y + b * r, r: r * k, fill: '#FFFFFF' }, p);
 }
-function nosLera(G) {   // en lerklick på nosen: riggens nos ligger i (512, NOSY) i 1024-rutan
-  const n = G.querySelector('[class*="nos"], .nose'), b = n?.getBBox(), x = b ? b.x + b.width / 2 : 512, y = b ? b.y + b.height / 2 : NOSY;
-  el('ellipse', { cx: x + 6, cy: y - 4, rx: 62, ry: 44, fill: LERA, stroke: '#FFFDF6', 'stroke-width': 6 }, G);
-  el('circle', { cx: x + 34, cy: y + 26, r: 12, fill: LERA }, G); el('circle', { cx: x - 30, cy: y - 30, r: 9, fill: LERA2 }, G);
+function nosLera(G) {   // en lerklick på nosen (nosen i riggen ligger i 512, 430): ovanför munnen, i ansiktets grupp så att den följer med
+  const n = G.querySelector('.nos').closest('.drag') || G; el('path', { d: 'M474 412C470 392 492 380 510 386C524 374 552 380 554 398C568 404 562 428 546 430C536 442 516 436 508 432C494 440 474 430 474 412Z', fill: LERA, stroke: '#FFFDF6', 'stroke-width': 5 }, n);
+  el('path', { d: 'M492 402Q506 392 522 398', fill: 'none', stroke: '#B58C62', 'stroke-width': 6, 'stroke-linecap': 'round' }, n); for (const [x, y, r] of [[578, 392, 8], [456, 394, 6]]) el('circle', { cx: x, cy: y, r, fill: LERA }, n);
 }
-let NOSY = 300;
 function stank(cx, cy, n = 7) { for (let i = 0; i < n; i++) { const a = -Math.PI * (0.15 + 0.7 * i / (n - 1)), r = 70 + 30 * (i % 3);
   el('ellipse', { cx: cx + Math.cos(a) * r, cy: cy + Math.sin(a) * r, rx: 14 - (i % 3) * 3, ry: 10, fill: LERA, stroke: '#FFFDF6', 'stroke-width': 3 }, $('ov')); } }
 
@@ -117,7 +130,7 @@ function kaninMark(dx, f, p, dy = 0) {
 
 const ans = (n = 'glad', k = 0.6, titt) => { const f = L.blanda('neutral', L.UTTRYCK[n] ? n : 'glad', k); return titt ? { ...f, titt } : f; };
 const pose = (n = 'neutral', mer = {}) => ({ ...L.POSE0, ...(L.POSER[n] || {}), ...mer });
-const HEJ = { armar: [104, 8] }, KOR = { rikt: 0.3 };
+const HEJ = { armar: [80, -30], armY: -185, gom: [0.15, 0.7], rikt: 0 }, KOR = { rikt: 0.3 };
 const kanin = (n, k, mer = {}, titt, upp = 0) => ({ f: ans(n, k, titt), p: pose('neutral', { ...KOR, ...mer }), upp });
 
 async function bygg() {
@@ -131,27 +144,29 @@ window.visa = n => {
   switch (n) {
     // ---- vagnen (mitten i VAGN på sidan, kortet ställs i VAGN) ----
     case 'vagn': slap(m, 0); break;
-    case 'vagn-fast': slap(m, 0, { sjunk: 90, lut: -4, lera: 1 }); break;
-    case 'vagn-rubbas': slap(m, 0, { sjunk: 70, lut: -2.5, lera: 1 }); break;
-    case 'vagn-halv': slap(m, 0, { sjunk: 35, lut: -1.2, lera: 1 }); break;
+    case 'vagn-fast': slap(m, 0, { sjunk: 90, lera: 1 }); break;
+    case 'vagn-rubbas': slap(m, 0, { sjunk: 70, lera: 1 }); break;
+    case 'vagn-halv': slap(m, 0, { sjunk: 35, lera: 1 }); break;
     case 'vagn-loss': slap(m, 0, { lera: 1 }); stank(X(0) + (409 - SW / 2) * KS, MY - 40, 8); break;
-    case 'vagn-4': slap(m, 0, { applen: 4, lera: 1 }); break;
+    case 'vagn-4': slap(m, 0, { applen: 9, lera: 1 }); break;
     // vagnen med repet till traktorn (repet slutar i traktorns krok i TRAK)
-    case 'vagn-rep': slap(m, 0, { sjunk: 90, lut: -4, lera: 1 }); rep(dragpunkt(0), krokpunkt(TRAK - VAGN), 0); break;
-    case 'vagn-rep-drar': slap(m, 0, { sjunk: 70, lut: -2.5, lera: 1 }); rep(dragpunkt(0), krokpunkt(TRAK - VAGN), 1); break;
-    case 'vagn-rep-halv': slap(m, 0, { sjunk: 35, lut: -1.2, lera: 1 }); rep(dragpunkt(0), krokpunkt(TRAK - VAGN), 1); break;
+    case 'vagn-rep': slap(m, 0, { sjunk: 90, lera: 1 }); rep(dragpunkt(0, 90), krokpunkt(TRAK - VAGN), 0); break;
+    case 'vagn-rep-drar': slap(m, 0, { sjunk: 70, lera: 1 }); rep(dragpunkt(0, 70), krokpunkt(TRAK - VAGN), 1); break;
+    case 'vagn-rep-halv': slap(m, 0, { sjunk: 35, lera: 1 }); rep(dragpunkt(0, 35), krokpunkt(TRAK - VAGN), 1); break;
     case 'vagn-rep-loss': slap(m, 0, { lera: 1 }); rep(dragpunkt(0), krokpunkt(TRAK - VAGN), 1); stank(X(0) + (409 - SW / 2) * KS, MY - 40, 8); break;
-    case 'vagn-rep-4': slap(m, 0, { applen: 4, lera: 1 }); rep(dragpunkt(0), krokpunkt(TRAK - VAGN), 0.6); break;
+    case 'vagn-rep-4': slap(m, 0, { applen: 9, lera: 1 }); rep(dragpunkt(0), krokpunkt(TRAK - VAGN), 0.6); break;
     // ---- hästen (kortet i HAST, selen går till vagnen i VAGN − HAST) ----
     case 'h-hej': hast(m, 0, { hg: 8, sele: true, gl: 1 }); break;
-    case 'h-dra': hast(m, 0, { hg: 14, ned: 30, lut: 7, ben: [-10, 10], sele: true, mu: 0.25 }); break;
-    case 'h-bak': hast(m, 0, { hg: -4, titt: 1, sele: true, gl: 0 }); break;
-    case 'h-lyssnar': hast(m, 0, { hg: -12, titt: -1, stora: 1, sele: true, gl: 0.5 }); break;
+    case 'h-fast': hast(m, 0, { hg: 2, sele: true, sjunk: 90, stora: 1, gl: 0.2 }); break;
+    case 'h-trav-sele': hast(m, 0, { hg: 4, ben: [16, -16], svans: 8, sele: true }); break;
+    case 'h-dra': hast(m, 0, { sjunk: 90, hg: 14, ned: 30, lut: 7, ben: [-10, 10], sele: true, mu: 0.25 }); break;
+    case 'h-bak': hast(m, 0, { hg: -4, titt: -1, sjunk: 90, sele: true, gl: 0 }); break;
+    case 'h-lyssnar': hast(m, 0, { sjunk: 90, hg: -12, titt: 1, stora: 1, sele: true, gl: 0.5 }); break;
     case 'h-sida': hast(m, 0, { hg: 0, gl: 1 }); break;
     case 'h-titt-vagn': hast(m, 0, { hg: 0, titt: 1, gl: 1 }); break;
-    case 'h-pekar': hast(m, 0, { vand: -1, hg: 22, ned: 20, gl: 1 }); break;
-    case 'h-apple': hast(m, 0, { vand: -1, hg: 10, stora: 1, mu: 0.5, apple: true }); break;
-    case 'h-mums': hast(m, 0, { vand: -1, hg: 6, mu: 0.6, bl: 0.1, apple: true }); break;
+    case 'h-pekar': hast(m, 0, { titt: 1, hg: 22, ned: 20, gl: 1 }); break;
+    case 'h-apple': hast(m, 0, { hg: 10, stora: 1, mu: 0.5, apple: true }); break;
+    case 'h-mums': hast(m, 0, { hg: 6, mu: 0.6, bl: 0.1, apple: true }); break;
     case 'h-nick': hast(m, 0, { hg: 18, ned: 14, gl: 1, bl: 0.1 }); break;
     case 'h-trav': hast(m, 0, { hg: 4, ben: [16, -16], svans: 8, gl: 1 }); break;
     // ---- traktorn (kortet i TRAK) ----
@@ -166,14 +181,14 @@ window.visa = n => {
     case 'tr-lera-fniss': traktor(m, 0, { kanin: kanin('fnissig', 1), lera: true }); break;
     case 'tr-lera-tut': traktor(m, 0, { kanin: kanin('glad', 1), lera: true, tut: true }); break;
     case 'tr-lera-hej': traktor(m, 0, { kanin: kanin('jatteglad', 1, HEJ), lera: true }); break;
-    case 'tr-nos': traktor(m, 0, { kanin: kanin('glad', 1, { armar: [70, 8] }, [0, 4]), lera: true }); break;
+    case 'tr-nos': traktor(m, 0, { kanin: kanin('glad', 1, { armar: [112, -30], armY: -185, gom: [0.15, 0.7], rikt: 0 }, [0, 4]), lera: true }); break;
     case 'tr-skutt': traktor(m, 0, { kanin: kanin('jatteglad', 1, { armar: [60, 60] }, null, 70), lera: true }); break;
     case 'tr-hem': traktor(m, 0, { kanin: kanin('glad', 1), lera: true, puff: 1, gung: 1 }); break;
     // ---- kaninen på marken, knyter repet vid dragstången ----
     case 'k-knyter': kaninMark(0, ans('nyfiken', 1, [-12, 8]), pose('neutral', { armar: [45, 45], rikt: -0.3 })); break;
     // ---- puffarna bakom kullen ----
     case 'puff1': moln($('mitt'), X(0), Y(0.1), 46); break;
-    case 'puff2': moln($('mitt'), X(-0.03), Y(0.08), 40); moln($('mitt'), X(0.05), Y(0.2), 52); break;
+    case 'puff2': moln($('mitt'), X(-0.05), Y(0.12), 82); moln($('mitt'), X(0.07), Y(0.36), 112); break;
   }
 };
 bygg().then(() => { window.klar = true; }).catch(e => { document.title = 'FEL ' + e.message; console.error(e); });

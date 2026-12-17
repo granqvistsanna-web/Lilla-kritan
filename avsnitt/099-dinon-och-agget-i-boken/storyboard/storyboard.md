@@ -1,4 +1,4 @@
-# Storyboard – Avsnitt 099 Dinon och ägget i boken (grind 5)
+# Storyboard – Avsnitt 099 Dinon och ägget (grind 5)
 
 En stillbild per rad i [`manus.md`](../manus.md) (21b är kläckningsvågen utan ord, 24 är två bilder). **Sedan 2026-12-17 kväll utan bok** (Sanna: *"make more dino scene and not book"*, *"style scene so its more visally stunning"*, *"more dino themed"*): en hel dinodal i [`../scener/boken/dalen.js`](../scener/boken/dalen.js), samma värld som filmen får. Figurerna är platta kort ur `kort.html`. Rörelserna kommer i grind 6.
 

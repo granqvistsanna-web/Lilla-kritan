@@ -28,8 +28,8 @@ Provlyssning: [`ljud/provlyssna-ljud.m4a`](ljud/provlyssna-ljud.m4a), i radordni
   44.2 s  48 druva 1–3  plopp-1
   45.7 s  53 förvånad fniss  kanin-ny-fniss-2
   48.3 s  54 kram, mysig suck  kanin-gullig-4
-  50.7 s  59 snön knarrar  knarr-sno-1
-  53.8 s  59b huttrar  kanin-ny-brr-1
+  50.7 s  59 tassen klappar ägget  tass-klapp-1, tass-klapp-2 (17/12, i stället för snön)
+  53.8 s  59b fnissar  kanin-ny-fniss-1
   56.4 s  73 regnbågen  glitter-1
   58.2 s  73b jätteglad  kanin-ny-jippi-2
   60.8 s  76 ja (rita också)  kanin-ny-ja-2

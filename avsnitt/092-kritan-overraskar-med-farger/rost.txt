@@ -52,11 +52,11 @@
 52-brun-nalle  [warm] En brun nalle!
 53-som-kaninen  [surprised] Oj! Brun, precis som kaninen!
 54-kram  [warm] En stor kram.
-55-en-snogubbe  [happy] En snögubbe!
-56-farg-snogubben  [curious] Vilken färg blir snögubben?
+55-ett-agg  [happy] Ett ägg!
+56-farg-agget  [curious] Vilken färg blir ägget?
 57-vit  [happy] Vit!
-58-vit-snogubbe  [warm] En vit snögubbe!
-59-brr  [chuckles] Brr! Den är kall!
+58-vitt-agg  [warm] Ett vitt ägg!
+59-forsiktigt  [warm] Försiktigt, försiktigt!
 60-minns-du  [curious] Titta, så många färger! Minns du?
 61-vad-var-rott  [curious] Vad var rött?
 62-vad-var-gult  [curious] Vad var gult?

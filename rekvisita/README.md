@@ -111,6 +111,9 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Blå gungan | [gunga-bla.md](gunga-bla.md) | Shorts: gissa teckningen |
 | Gungbrädan | [gungbrada.md](gungbrada.md) | Shorts: gissa teckningen |
 | Gula rutschkanan | [rutschkana-gul.md](rutschkana-gul.md) | Shorts: gissa teckningen |
+| Gula rutschkanan v2 | [rutschkana-gul-v2.md](rutschkana-gul-v2.md) | 097 |
+| Gungställningen | [gungstallning.md](gungstallning.md) | 097 |
+| Staketet v2 | [staket-v2.md](staket-v2.md) | 097 |
 | Sandlådan | [sandlada.md](sandlada.md) | Shorts: gissa teckningen |
 | Röda spaden | [spade-rod.md](spade-rod.md) | Shorts: gissa teckningen, 050 Kaninen bygger torn |
 | Bruna hästen | [hast-brun.md](hast-brun.md) | Shorts: gissa teckningen |

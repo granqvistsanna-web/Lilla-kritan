@@ -62,8 +62,8 @@ const VY = {
 };
 const plats = { agg: () => v3(DINO.x + 0.2, Y0 + 0.06, DINO.z + 0.03), bo: () => v3(BO.x, Y0 + 0.17, BO.z + 0.02), bro: () => v3(BL.x, Y0 + BRODACK * 0.6, BL.z + 0.02) };
 let nr = 0;
-window.rad = s => {
-  DAL.lev(1.7 * nr++); TITEL.G.visible = !!s.titel;
+window.rad = (s, t = 1.7 * nr++) => {   // t: tiden i dalen (prov av rörelsen i bakgrunden)
+  DAL.lev(t); TITEL.G.visible = !!s.titel;
   BROK.m.visible = s.bro === 1; if (BROK.flik) BROK.flik.visible = s.bro === 1; BROKONTUR.visible = s.bro === 'kontur';
   RINGAR.forEach(r => r.visible = !!s.ringar);
   for (const m of Object.values(KORT)) m.visible = false;

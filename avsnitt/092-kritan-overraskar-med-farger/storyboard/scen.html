@@ -53,7 +53,7 @@ const SAK = {
   glass:    [R + 'glass-rosa/cut/glass-rosa.png', [252, 427], R + 'glass-rosa/cut/glass-rosa-kontur.json'],
   druvor:   [R + 'druvor/cut/druvor-tunn.png', [752, 900], R + 'druvor/cut/druvor-tunn-kontur.json'],
   nalle:    [R + 'nalle/cut/nalle-v2-ljus-tunn.png', [848, 856], R + 'nalle/cut/nalle-v2-ljus-tunn-kontur.json'],
-  snogubbe: [R + 'snogubbe/cut/snogubbe.png', [1024, 1371], R + 'snogubbe/cut/snogubbe-kontur.json'],
+  agg:      [R + 'agg-abc/cut/agg-abc.png', [620, 834], R + 'agg-abc/cut/agg-abc-kontur.json'],
 };
 const KONTUR = {};
 // ansikten i kod (bildens pixlar): grodan som ABC G, nallen som 016/026
@@ -160,7 +160,7 @@ function kanin([x, fot], f, p, s = DS) {
 const nr = id => FARGER.findIndex(f => f.id === id);
 // grundbilden för färg i: rummet, sakerna före i på golvet, klickarna före i i raden
 function bas(i, { klar = false, bla, golv = true } = {}) {
-  rum({ blaFarg: bla ?? FARGER[i]?.sak === 'snogubbe' });
+  rum({ blaFarg: bla ?? FARGER[i]?.sak === 'agg' });
   const n = klar ? i + 1 : i;
   if (golv) FARGER.slice(0, n).forEach((f, j) => paGolv(f.sak, j));
   raden(n);
@@ -197,7 +197,7 @@ const VY = {
       druvor: () => { kanin(K, F('glad', { titt: [14, -4] }), P(MOT_PAPPER)); golv('druvor', K[0] + 320, 230);
         ['1', '2', '3'].forEach((n, j) => lagg('pilar', `<text x="${K[0] + 170 + j * 60}" y="${GOLV - 200}" style="font:800 46px Fredoka,system-ui;fill:#6B3F1D;text-anchor:middle">${n}</text>`)); },
       nalle: () => { kanin(K, F('somnig', { le: 1, lock: [0.6, 0.6] }), P({ armar: [80, 80] })); sakVid('nalle', K[0] + 10, K[1] - 210, 260); text('kram (nya posen)', K[0], K[1] - 560); },
-      snogubbe: () => { kanin(K, F('forvanad'), P({ armar: [40, 40] })); golv('snogubbe', K[0] + 360, 320); text('brr!', K[0] - 120, K[1] - 480); },
+      agg: () => { kanin(K, F('glad'), P({ armar: [6, 70], rikt: 0.3 })); golv('agg', K[0] + 340, 230); text('klapp klapp', K[0] - 120, K[1] - 480); },
     })[F0.sak](); },
   blad: f => { const i = nr(f), F0 = FARGER[i]; bas(i); HEL(); kanin(KAN, F('glad', { titt: [14, -10] }), P(MOT_PAPPER));
     paPapper(F0.sak); klick(PAP.x + 130, PAP.y + 130, 110, F0.hex);
