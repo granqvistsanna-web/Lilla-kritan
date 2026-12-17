@@ -1,6 +1,6 @@
 # Kycklingen Pip
 
-**Art:** kyckling · **Favoritsak:** kyckling 🐥 · **Status:** ⏳ Inget referensark ännu
+**Art:** kyckling · **Favoritsak:** kyckling 🐥 · **Status:** ✅ Referensark klart (v2-riggen, godkänd av Sanna 2026-12-17: *"Approve the sheet"*, [`referensark/kycklingen-pip-v2-uttryck.png`](../assets/karaktarer/kycklingen-pip/referensark/kycklingen-pip-v2-uttryck.png), ur `premium/uttryck.html`)
 
 > **Art direction v2 (2026-11-07):** gjord som Ludde ([`stil/art-direction-v2.md`](../stil/art-direction-v2.md), skillen `lk-figur`). Riggen ligger i [`assets/karaktarer/kycklingen-pip/premium/`](../assets/karaktarer/kycklingen-pip/premium/): kropp, tofs, vingar och ben i `cut/`, vridpunkter i `pip-rigg.json`. Konsten är gjord i Flow med v1-kycklingen som bild 1: `premium/original/pip-forsta.jpg` (med ansikte), `pip-faceless.jpg` (utan ansikte och utan näbb) och `pip-body.jpg` (bara kroppen), 16:9 och beskurna till 1024-kvadrat (x 604–2140). Det plattare steget hoppades över, så botten har kvar en svag skugga. Alla delar har 10 px vit kant vid SKALA 0,5 (`verktyg/tunn_kant.py`). Tofsen (tre fjädrar) är en del med en rund rot inne i huvudet, vridpunkt (515, 205). Vingarna är ritade om av en ren kritbit (`rita-lemmar.py`, bit 440,600,536,696, kortare kapsel som hänger nära kroppen, vridpunkter (212, 540) och (812, 533)). Konstens vingar var tunna halvmånar över kroppskanten. Vingarna framför kroppen (`pip-arm-*-fram.png`) har en tunn mörkgul kritlinje i stället för vit kant, annars syns bara kanten mot den gula magen. Utseendet nedan är v1.
 >

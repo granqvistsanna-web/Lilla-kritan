@@ -21,7 +21,7 @@ Idé: researchen om amerikansk barn-YouTube 2026-12-17 (`produktion/youtube/kana
 |---|---|
 | **Titel** | Motsatser i boken (avsnitt 96) |
 | **Pärm och siluett** | **blå** pärm (förslag, som `hink-bla`), siluetten är **hinken** |
-| **Figurer (2)** | **Elefanten** ([`elefanten-elsa`](../../karaktarer/elefanten-elsa.md), låst, v2-rigg) och **kycklingen** ([`kycklingen-pip`](../../karaktarer/kycklingen-pip.md), v2-rigg, inget godkänt referensark) |
+| **Figurer (2)** | **Elefanten** ([`elefanten-elsa`](../../karaktarer/elefanten-elsa.md), låst, v2-rigg) och **kycklingen** ([`kycklingen-pip`](../../karaktarer/kycklingen-pip.md), v2-rigg, referensark godkänt 2026-12-17) |
 | **Plats (1)** | **lekplatsen**: 091:s uppslag när lekplatsen är klar (gräsplätten vid kullarna, staketet, sandlådan och den gula rutschkanan) |
 | **Motsatserna (3)** | **upp och ner**, **full och tom**, **våt och torr**, de lättaste först |
 | **Kritans teckningar** | **hinken** och **handduken** |
@@ -174,7 +174,7 @@ Allt ur ljudbanken: `elefant-trut-1`–`3`, `fagelunge-pip-1`–`3`, `visselpipa
 
 1. **Två figurer i Kritans bok:** receptet har en figur. Här pratar Malin med båda, men bara en svarar i taget. (Två, som i 086. Avsteg som Sanna godkänner.)
 2. **Elefantens storlek:** samma fråga som i 086. (Ca 2 gånger kycklingen i boken, så att båda får plats i halvbild.)
-3. **Kycklingens referensark** är inte godkänt. (Godkänn v2-riggen i `uttryck.html` innan grind 5.)
+3. ~~**Kycklingens referensark** är inte godkänt.~~ Sanna 2026-12-17: v2-riggen godkänd som referensark (*"Approve the sheet"*).
 4. **Snabeln** som sprutar: ~~ny del eller bara vatten ur snabelns spets?~~ Sanna 2026-12-17: A, vattnet ur snabelns spets i kod. B (lyft snabel, prompt i `bildlista.md`) bara om A ser fel ut i grind 5.
 5. **091 först:** uppslaget är 091:s färdiga lekplats, så 091 behöver vara godkänt innan grind 5 här.
 6. **Sex gisspauser** är fler än receptets tre–fyra. Motsatserna bygger på frågorna. (Behåll alla sex, ta bort truten (03) om filmen blir för lång.)
