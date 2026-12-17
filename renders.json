@@ -1,19 +1,11 @@
 {
- "at": 1797528206,
+ "at": 1797528217,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1797525716,
    "start": 1797525882,
-   "slut": 1797526974,
-   "kod": 137
-  },
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
-   "vad": "förhandsvisning",
-   "koad": 1797525977,
-   "start": 1797526067,
    "slut": 1797526974,
    "kod": 137
   },
@@ -125,7 +117,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797528204,
-   "start": 1797528204
+   "start": 1797528204,
+   "slut": 1797528216,
+   "kod": 0
   }
  ]
 }
