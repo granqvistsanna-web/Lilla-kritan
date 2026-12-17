@@ -1,5 +1,5 @@
 {
- "at": 1797545467,
+ "at": 1797545468,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -135,7 +135,8 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "render",
-   "koad": 1797545347
+   "koad": 1797545347,
+   "start": 1797545467
   },
   {
    "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
