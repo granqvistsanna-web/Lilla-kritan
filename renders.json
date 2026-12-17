@@ -1,5 +1,5 @@
 {
- "at": 1797546835,
+ "at": 1797546836,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -160,7 +160,8 @@
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797546804
+   "koad": 1797546804,
+   "start": 1797546835
   }
  ]
 }
