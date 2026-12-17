@@ -15205,272 +15205,306 @@
   "duration": 24.9,
   "rendered": "2026-12-13 20:19 (utan flaggan)",
   "file": "produktion/youtube/shorts/gissa/arstider/blomma/blomma-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Eine Blume (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Eine Blume (tyska)",
+  "approved": 1797529966221
  },
  "gissa-glass-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-glass-de-1213-2019.mp4",
   "duration": 21.4,
   "rendered": "2026-12-13 20:19 (utan flaggan)",
   "file": "produktion/youtube/shorts/gissa/arstider/glass/glass-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Eis (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Eis (tyska)",
+  "approved": 1797529966221
  },
  "gissa-lov-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-lov-de-1213-2020.mp4",
   "duration": 23.4,
   "rendered": "2026-12-13 20:20 (utan flaggan)",
   "file": "produktion/youtube/shorts/gissa/arstider/lov/lov-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Blatt (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Blatt (tyska)",
+  "approved": 1797529966221
  },
  "gissa-snogubbe-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-snogubbe-de-1213-2020.mp4",
   "duration": 26.0,
   "rendered": "2026-12-13 20:20 (utan flaggan)",
   "file": "produktion/youtube/shorts/gissa/arstider/snogubbe/snogubbe-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Schneemann (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Schneemann (tyska)",
+  "approved": 1797529966221
  },
  "gissa-anka-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-anka-de-1213-1454.mp4",
   "duration": 24.9,
   "rendered": "2026-12-13 14:54 (nya repliker efter ljudkollen)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/anka/anka-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Eine Ente (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Eine Ente (tyska)",
+  "approved": 1797529966221
  },
  "gissa-far-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-far-de-1213-1520.mp4",
   "duration": 24.4,
   "rendered": "2026-12-13 15:20 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/far/far-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Schaf (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Schaf (tyska)",
+  "approved": 1797529966221
  },
  "gissa-gris-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-gris-de-1213-1632.mp4",
   "duration": 25.8,
   "rendered": "2026-12-13 16:32 (Nytt ljud 13/12: jämnare röst och tydligare ljud. Inte uppladdad.)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/gris/gris-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Schwein (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Schwein (tyska)",
+  "approved": 1797529966221
  },
  "gissa-hast-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-hast-de-1213-1632.mp4",
   "duration": 24.7,
   "rendered": "2026-12-13 16:32 (Nytt ljud 13/12: jämnare röst och tydligare ljud. Inte uppladdad.)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/hast/hast-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Pferd (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Pferd (tyska)",
+  "approved": 1797529966221
  },
  "gissa-hona-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-hona-de-1213-1520.mp4",
   "duration": 25.8,
   "rendered": "2026-12-13 15:20 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/hona/hona-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Huhn (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Huhn (tyska)",
+  "approved": 1797529966221
  },
  "gissa-hund-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-hund-de-1213-1520.mp4",
   "duration": 22.6,
   "rendered": "2026-12-13 15:20 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/hund/hund-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Hund (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Hund (tyska)",
+  "approved": 1797529966221
  },
  "gissa-katt-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-katt-de-1213-1520.mp4",
   "duration": 27.1,
   "rendered": "2026-12-13 15:21 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/katt/katt-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Eine Katze (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Eine Katze (tyska)",
+  "approved": 1797529966221
  },
  "gissa-ko-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-ko-de-1213-1521.mp4",
   "duration": 28.6,
   "rendered": "2026-12-13 15:21 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/ko/ko-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Eine Kuh (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Eine Kuh (tyska)",
+  "approved": 1797529966221
  },
  "gissa-samling-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-samling-de-1213-1632.mp4",
   "duration": 13.0,
   "rendered": "2026-12-13 16:32 (Nytt ljud 13/12: jämnare röst och tydligare ljud. Inte uppladdad.)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/samling/samling-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Wo ist die Kuh? (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Wo ist die Kuh? (tyska)",
+  "approved": 1797529966221
  },
  "gissa-traktor-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-traktor-de-1213-1521.mp4",
   "duration": 27.1,
   "rendered": "2026-12-13 15:21 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/traktor/traktor-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Traktor (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Traktor (tyska)",
+  "approved": 1797529966221
  },
  "gissa-bat-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-bat-de-1213-1521.mp4",
   "duration": 27.2,
   "rendered": "2026-12-13 15:21 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/fordon/bat/bat-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Boot (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Boot (tyska)",
+  "approved": 1797529966221
  },
  "gissa-bil-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-bil-de-1213-1455.mp4",
   "duration": 31.4,
   "rendered": "2026-12-13 14:55 (nya repliker efter ljudkollen)",
   "file": "produktion/youtube/shorts/gissa/fordon/bil/bil-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Auto (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Auto (tyska)",
+  "approved": 1797529966221
  },
  "gissa-brandbil-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-brandbil-de-1213-1521.mp4",
   "duration": 27.6,
   "rendered": "2026-12-13 15:21 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/fordon/brandbil/brandbil-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Feuerwehrauto (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Feuerwehrauto (tyska)",
+  "approved": 1797529966221
  },
  "gissa-buss-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-buss-de-1213-1521.mp4",
   "duration": 28.6,
   "rendered": "2026-12-13 15:21 (ny sagorad, nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/fordon/buss/buss-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Bus (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Bus (tyska)",
+  "approved": 1797529966221
  },
  "gissa-cykel-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-cykel-de-1213-1633.mp4",
   "duration": 23.8,
   "rendered": "2026-12-13 16:33 (Nytt ljud 13/12: jämnare röst och tydligare ljud. Inte uppladdad.)",
   "file": "produktion/youtube/shorts/gissa/fordon/cykel/cykel-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Fahrrad (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Fahrrad (tyska)",
+  "approved": 1797529966221
  },
  "gissa-flygplan-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-flygplan-de-1213-1521.mp4",
   "duration": 26.7,
   "rendered": "2026-12-13 15:21 (nytt ljud, nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/fordon/flygplan/flygplan-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Flugzeug (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Flugzeug (tyska)",
+  "approved": 1797529966221
  },
  "gissa-tag-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-tag-de-1213-1521.mp4",
   "duration": 26.4,
   "rendered": "2026-12-13 15:21 (nytt ljud, nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/fordon/tag/tag-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Zug (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Zug (tyska)",
+  "approved": 1797529966221
  },
  "gissa-boll-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-boll-de-1213-1632.mp4",
   "duration": 24.6,
   "rendered": "2026-12-13 16:32 (Nytt ljud 13/12: jämnare röst och tydligare ljud. Inte uppladdad.)",
   "file": "produktion/youtube/shorts/gissa/lekplatsen/boll/boll-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Ball (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Ball (tyska)",
+  "approved": 1797529966221
  },
  "gissa-gunga-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-gunga-de-1213-1632.mp4",
   "duration": 25.3,
   "rendered": "2026-12-13 16:32 (Nytt ljud 13/12: jämnare röst och tydligare ljud. Inte uppladdad.)",
   "file": "produktion/youtube/shorts/gissa/lekplatsen/gunga/gunga-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Eine Schaukel (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Eine Schaukel (tyska)",
+  "approved": 1797529966221
  },
  "gissa-gungbrada-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-gungbrada-de-1213-1521.mp4",
   "duration": 25.6,
   "rendered": "2026-12-13 15:22 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/lekplatsen/gungbrada/gungbrada-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Eine Wippe (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Eine Wippe (tyska)",
+  "approved": 1797529966221
  },
  "gissa-hink-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-hink-de-1213-1522.mp4",
   "duration": 25.5,
   "rendered": "2026-12-13 15:22 (ny sagorad, nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/lekplatsen/hink/hink-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Eimer (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Eimer (tyska)",
+  "approved": 1797529966221
  },
  "gissa-rutschkana-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-rutschkana-de-1213-1522.mp4",
   "duration": 23.9,
   "rendered": "2026-12-13 15:22 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/lekplatsen/rutschkana/rutschkana-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Eine Rutsche (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Eine Rutsche (tyska)",
+  "approved": 1797529966221
  },
  "gissa-sandlada-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-sandlada-de-1213-1522.mp4",
   "duration": 23.7,
   "rendered": "2026-12-13 15:22 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/lekplatsen/sandlada/sandlada-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Sandkasten (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Sandkasten (tyska)",
+  "approved": 1797529966221
  },
  "gissa-spade-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-spade-de-1213-1522.mp4",
   "duration": 24.6,
   "rendered": "2026-12-13 15:22 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/lekplatsen/spade/spade-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Eine Schaufel (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Eine Schaufel (tyska)",
+  "approved": 1797529966221
  },
  "gissa-bi-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-bi-de-1213-1522.mp4",
   "duration": 24.6,
   "rendered": "2026-12-13 15:22 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/skogen/bi/bi-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Eine Biene (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Eine Biene (tyska)",
+  "approved": 1797529966221
  },
  "gissa-ekorre-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-ekorre-de-1213-1522.mp4",
   "duration": 24.2,
   "rendered": "2026-12-13 15:22 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/skogen/ekorre/ekorre-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Eichhörnchen (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Eichhörnchen (tyska)",
+  "approved": 1797529966221
  },
  "gissa-groda-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-groda-de-1213-1456.mp4",
   "duration": 24.1,
   "rendered": "2026-12-13 14:56 (nya repliker efter ljudkollen)",
   "file": "produktion/youtube/shorts/gissa/skogen/groda/groda-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Frosch (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Frosch (tyska)",
+  "approved": 1797529966221
  },
  "gissa-igelkott-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-igelkott-de-1213-1633.mp4",
   "duration": 24.5,
   "rendered": "2026-12-13 16:33 (Nytt ljud 13/12: jämnare röst och tydligare ljud. Inte uppladdad.)",
   "file": "produktion/youtube/shorts/gissa/skogen/igelkott/igelkott-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Ein Igel (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Ein Igel (tyska)",
+  "approved": 1797529966221
  },
  "gissa-mus-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-mus-de-1213-1632.mp4",
   "duration": 21.9,
   "rendered": "2026-12-13 16:33 (Nytt ljud 13/12: jämnare röst och tydligare ljud. Inte uppladdad.)",
   "file": "produktion/youtube/shorts/gissa/skogen/mus/mus-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Eine Maus (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Eine Maus (tyska)",
+  "approved": 1797529966221
  },
  "gissa-uggla-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-uggla-de-1213-1522.mp4",
   "duration": 24.2,
   "rendered": "2026-12-13 15:23 (nytt hoande, nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/skogen/uggla/uggla-staende-de.mp4",
-  "status": "arkiv",
-  "name": "Rate mal: Eine Eule (tyska)"
+  "status": "klar",
+  "name": "Rate mal: Eine Eule (tyska)",
+  "approved": 1797529966221
  },
  "080": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/080-1216-0615.mp4",
