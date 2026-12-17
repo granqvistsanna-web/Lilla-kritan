@@ -1,14 +1,6 @@
 {
- "at": 1797539037,
+ "at": 1797539039,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797536696,
-   "start": 1797536696,
-   "slut": 1797537283,
-   "kod": 0
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "render",
    "koad": 1797539035,
-   "start": 1797539035
+   "start": 1797539035,
+   "slut": 1797539038,
+   "kod": 1
   }
  ]
 }
