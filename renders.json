@@ -1,14 +1,6 @@
 {
- "at": 1797540879,
+ "at": 1797540885,
  "jobb": [
-  {
-   "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797539181,
-   "start": 1797539181,
-   "slut": 1797539242,
-   "kod": 0
-  },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797540876,
-   "start": 1797540876
+   "start": 1797540876,
+   "slut": 1797540884,
+   "kod": 0
   }
  ]
 }
