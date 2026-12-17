@@ -1,5 +1,5 @@
 {
- "at": 1797541594,
+ "at": 1797541596,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -131,6 +131,12 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797541215
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797541594,
+   "start": 1797541594
   }
  ]
 }
