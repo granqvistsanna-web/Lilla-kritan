@@ -1,5 +1,5 @@
 {
- "at": 1797549254,
+ "at": 1797549763,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -15,14 +15,6 @@
    "koad": 1797545624,
    "start": 1797547371,
    "slut": 1797547409,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797546374,
-   "start": 1797546404,
-   "slut": 1797547326,
    "kod": 0
   },
   {
@@ -111,11 +103,6 @@
    "kod": 0
   },
   {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "render",
-   "koad": 1797547524
-  },
-  {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "render",
    "koad": 1797547603
@@ -181,7 +168,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "förhandsvisning",
    "koad": 1797548980,
-   "start": 1797549252
+   "start": 1797549252,
+   "slut": 1797549762,
+   "kod": 0
   }
  ]
 }
