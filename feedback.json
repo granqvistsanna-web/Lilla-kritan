@@ -23459,5 +23459,15 @@
   "at": 1797536029298,
   "render": "2026-12-17 20:25 (30 stillbilder i boken, 2:05.7, med rösten och ljuden)",
   "fixedAt": 1797536989661
+ },
+ "x3y5vjavl4mxrzl649": {
+  "ep": "100",
+  "time": "1:39",
+  "sec": 99,
+  "tags": [],
+  "note": "make the scene a bit more visually stunning, some curves to water dissappearing in the horsont . maybe white rims to 3d objects to be more consistant",
+  "fixed": false,
+  "at": 1797537788217,
+  "render": "2026-12-17 20:38 (djupare klocka (ElevenLabs): ding-dong när kolven slår, utan bok, 3D-hink på knappen (--snabb))"
  }
 }
