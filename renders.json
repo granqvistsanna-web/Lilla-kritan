@@ -1,5 +1,5 @@
 {
- "at": 1797523349,
+ "at": 1797523351,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -137,6 +137,11 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/grind2/p.mjs",
    "vad": "render",
    "koad": 1797523296
+  },
+  {
+   "text": "produktion/three-rum/popupbok/kedja-prov",
+   "vad": "förhandsvisning",
+   "koad": 1797523350
   }
  ]
 }
