@@ -18469,7 +18469,11 @@
  },
  "092": {
   "name": "Kritan överraskar med färger",
-  "status": "pagar"
+  "status": "granska",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/092-1217-2348.mp4",
+  "duration": 409.1,
+  "rendered": "2026-12-17 23:50 (Förhandsvisning (snabb), hela avsnittet med intro, prenumerera och outro)",
+  "file": "avsnitt/092-kritan-overraskar-med-farger/film/avsnitt-092-forhandsvisning.mp4"
  },
  "094": {
   "name": "Frukten dansar",
