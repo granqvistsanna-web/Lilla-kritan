@@ -1,14 +1,6 @@
 {
- "at": 1797522381,
+ "at": 1797522456,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797518680,
-   "start": 1797518680,
-   "slut": 1797518690,
-   "kod": 0
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "kontroll",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1797522216,
-   "start": 1797522216
+   "start": 1797522216,
+   "slut": 1797522455,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/djur/pafagel",
