@@ -1,5 +1,5 @@
 {
- "at": 1797524421,
+ "at": 1797524491,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/grind2/p.mjs",
@@ -23,14 +23,6 @@
    "koad": 1797523358,
    "start": 1797524158,
    "slut": 1797524187,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/skogen/bi",
-   "vad": "render",
-   "koad": 1797523944,
-   "start": 1797523944,
-   "slut": 1797524056,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/fordon/bil --en",
    "vad": "render",
    "koad": 1797524359,
-   "start": 1797524374
+   "start": 1797524374,
+   "slut": 1797524490,
+   "kod": 0
   },
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
