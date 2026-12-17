@@ -1,5 +1,5 @@
 {
- "at": 1797531804,
+ "at": 1797531807,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken",
@@ -126,6 +126,12 @@
    "start": 1797531797,
    "slut": 1797531804,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
+   "vad": "kontroll",
+   "koad": 1797531804,
+   "start": 1797531804
   }
  ]
 }
