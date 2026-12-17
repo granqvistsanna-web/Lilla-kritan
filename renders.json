@@ -1,5 +1,5 @@
 {
- "at": 1797547293,
+ "at": 1797547327,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797545174,
    "start": 1797545205,
    "slut": 1797546116,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
-   "vad": "render",
-   "koad": 1797545222,
-   "start": 1797545313,
-   "slut": 1797545466,
    "kod": 0
   },
   {
@@ -119,7 +111,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797546374,
-   "start": 1797546404
+   "start": 1797546404,
+   "slut": 1797547326,
+   "kod": 0
   },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/intro",
