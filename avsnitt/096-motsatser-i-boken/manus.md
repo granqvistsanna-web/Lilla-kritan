@@ -10,7 +10,7 @@ Idé: researchen om amerikansk barn-YouTube 2026-12-17 (`produktion/youtube/kana
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-17 (*"Ja, godkänt"*), förslagen under Öppet gäller tills annat sägs | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | ✅ godkänd av Sanna 2026-12-17 (*"Approve, try A"*): ingen ny sak, `hink-bla` och den rosa rutiga handduken; sprutet görs i kod (A) | [`bildlista.md`](bildlista.md) |
-| 3 · Röst | ⏳ inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 92 s), delad i 46 filer i `assets/ljud/roster/motsatser-i-boken/`. 07, 08, 11 och 12 omklippta samma dag: *"upp"* ur raden före låg i början av 08 och 12 (12 börjar efter andningen). Whisper-koll och QA:s röstkoll: alla rader stämmer. Lyssna särskilt på 13 (whisper hörde *"kyttlingen"*) och 35 (*"Våt! Plask!"* utan paus). Väntar på Sanna | `produktion/ljud-original/roster/motsatser-i-boken/tagning-1.mp3`, [`ljud/provlyssna-096-rost.m4a`](ljud/provlyssna-096-rost.m4a) |
+| 3 · Röst | ✅ godkänd av Sanna 2026-12-17 (*"Approve the voice"*). Inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 92 s), delad i 46 filer i `assets/ljud/roster/motsatser-i-boken/`. 07, 08, 11 och 12 omklippta samma dag: *"upp"* ur raden före låg i början av 08 och 12 (12 börjar efter andningen). Whisper-koll och QA:s röstkoll: alla rader stämmer. | `produktion/ljud-original/roster/motsatser-i-boken/tagning-1.mp3`, [`ljud/provlyssna-096-rost.m4a`](ljud/provlyssna-096-rost.m4a) |
 | 4 · Ljud | inte börjad | – |
 | 5 · Animatik | inte börjad | – |
 | 6 · Scenen | inte börjad | – |
