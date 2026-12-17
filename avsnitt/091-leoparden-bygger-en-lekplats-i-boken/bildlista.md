@@ -2,13 +2,15 @@
 
 Tagningarna sida vid sida: [`grind2/fordon.jpg`](grind2/fordon.jpg). Alla tagningar ligger i `assets/rekvisita/<fordon>/original/`.
 
+**Rörelseprov:** [`grind2/rorelseprov.mp4`](grind2/rorelseprov.mp4) (8 s): de tre fordonen kör in, stannar med en gungning och gör sitt jobb med riggen. Rendera om: `python3 avsnitt/091-leoparden-bygger-en-lekplats-i-boken/grind2/rorelseprov.py`. Delarna klipps med `python3 verktyg/klipp_fordon.py` ur tagning 3 av varje fordon.
+
 ## Saker
 
 | Sak | Fil | Status |
 |---|---|---|
-| **Grävskopan** | `assets/rekvisita/gravskopa/` | **ny**, fyra tagningar, väntar på Sannas val |
-| **Tippbilen** | `assets/rekvisita/tippbil/` | **ny**, fyra tagningar, väntar på Sannas val |
-| **Kranen** | `assets/rekvisita/kran/` | **ny**, fyra tagningar, väntar på Sannas val |
+| **Grävskopan** | `assets/rekvisita/gravskopa/` (`cut/`: kaross, arm, skopa, två hjul) | **ny**, ✅ tagning 3 vald av Sanna 2026-12-17, riggad |
+| **Tippbilen** | `assets/rekvisita/tippbil/` (`cut/`: kaross, flak, tre hjul; kolven i kod) | **ny**, ✅ tagning 3 vald av Sanna 2026-12-17, riggad |
+| **Kranen** | `assets/rekvisita/kran/` (`cut/`: kaross, bom, krok, tre hjul; repet i kod) | **ny**, ✅ tagning 3 vald av Sanna 2026-12-17, riggad |
 | Sandlådan | `sandlada` | fanns |
 | Rutschkanan | `rutschkana-gul` | fanns |
 | Staketet, himlen, kullarna | 075:s uppslag 1 | fanns |
@@ -50,8 +52,29 @@ truck body with cab and turntable, boom, rope and hook (in code), three wheels
 
 Rep och krok ritas helst i kod (repet blir längre och kortare när kroken sänks). Kranen speglas i scenen, så att den kommer in från höger.
 
-## Kvar efter valet
+## Varför tagning 3
 
-1. Klipp delarna och lägg kanten (ca 1 % av höjden, `tunn_kant.py`), rigg-json med vridpunkterna.
-2. `rekvisita/gravskopa.md`, `tippbil.md`, `kran.md` och README.
-3. Stillbilder i boken: P1 varje fordon med bara delen synlig och helt i bild, P2 hela lekplatsen med fordonen vid staketet, P3 ritningen som kontur på gräset.
+Alla tre valdes för att de går att rigga rent: varje rörlig del har **en** tydlig led och ligger mest utanför karossen.
+- **Grävskopan 3:** armen sitter i en rund led på karossens framkant, skopan i en egen tapp. Armen vrids kring leden och skopan kring tappen. Karossen under armens led är ifylld, så inget hål syns när armen rör sig.
+- **Tippbilen 3:** flaket är en ren låda med gångjärnet synligt längst bak, och en lucka mellan flaket och hytten. Flakets underkant är ifylld där hjulen låg över den.
+- **Kranen 3:** bommen sitter på en grå sockel med en tydlig tapp, så den kan svänga långt.
+
+## Ändrat mot manuset
+
+- **Kranen lyfter bakom sig.** Bommen pekar framåt över hytten, så kroken skulle gå genom hytten om den sänktes där. I provet svänger bommen bakåt över flaket (ca 100°) och kroken sänks bakom bilen, som en riktig kranbil. I scenen kör kranen därför förbi rutschkanan och stannar med baksidan mot ritningen.
+
+## Stillbilder i boken (P1–P3)
+
+Alla sida vid sida: [`grind2/stillbilder.jpg`](grind2/stillbilder.jpg). Rendera om: `node avsnitt/091-leoparden-bygger-en-lekplats-i-boken/grind2/p.mjs` (`grind2/boken.js`, 075:s uppslag 1 utan ladugård, staketet utdraget längs baksidan).
+
+| Bild | Vad |
+|---|---|
+| `p1a-gravskopan-armen.jpg` | Grävskopans arm och skopa sticker in från vänster kant, resten utanför boken |
+| `p1b-tippbilen-flaket.jpg` | Tippbilens flak sticker in från höger kant |
+| `p1c-kranen-kroken.jpg` | Kranens bom, bakåtsvängd, och kroken sticker in från höger kant |
+| `p2-lekplatsen-klar.jpg` | Hela uppslaget: sandlådan, rutschkanan, leoparden, fordonen vid staketet |
+| `p3-ritningen.jpg` | Ritningen: kritans kontur av sandlådan och rutschkanan, stående som kritans teckningar i de andra böckerna |
+
+- **Ritningen står upp** som de andra teckningarna i Kritans bok, inte platt på gräset (platt blir den svår att läsa från kamerans höjd). Konturerna: `assets/rekvisita/sandlada/cut/sandlada-kontur.json`, `rutschkana-gul/cut/rutschkana-gul-kontur.json` (`verktyg/kontur.py`).
+- **Ögon och mun** på fordonen (regler.md) ritas i kod i grind 3; stillbilderna har dem inte än.
+- **P2 är trångt men läsbart:** fordonen står mindre längs staketet, tippbilen bakom sandlådan.

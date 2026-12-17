@@ -1,0 +1,15 @@
+1
+00:00:18,510 --> 00:00:20,290
+Oh! Wie spannend!
+
+2
+00:00:27,715 --> 00:00:28,990
+Ein Flugzeug!
+
+3
+00:00:29,690 --> 00:00:31,920
+Das Flugzeug fliegt ganz hoch!
+
+4
+00:00:35,720 --> 00:00:37,890
+Danke fürs Mitraten! Tschüss!

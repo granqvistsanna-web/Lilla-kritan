@@ -1,0 +1,41 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/dinon-liten-body.png",
+  "delar": {
+    "arm-l": {
+      "fil": "cut/dinon-liten-arm-l.png",
+      "vridpunkt": [
+        206,
+        576
+      ]
+    },
+    "leg-l": {
+      "fil": "cut/dinon-liten-leg-l.png",
+      "vridpunkt": [
+        432,
+        840
+      ]
+    },
+    "leg-r": {
+      "fil": "cut/dinon-liten-leg-r.png",
+      "vridpunkt": [
+        606,
+        834
+      ]
+    },
+    "tail": {
+      "fil": "cut/dinon-liten-tail.png",
+      "vridpunkt": [
+        750,
+        732
+      ]
+    },
+    "arm-r": {
+      "fil": "cut/dinon-liten-arm-r.png",
+      "vridpunkt": [
+        808,
+        563
+      ]
+    }
+  }
+}

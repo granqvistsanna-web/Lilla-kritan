@@ -1,0 +1,145 @@
+# Avsnitt 098 – Traktorn drar loss vagnen i boken (plan)
+
+Piloten för **Fordon med ett uppdrag**, en gren av **Kritans fordon** ([`format/kritans-fordon.md`](../../format/kritans-fordon.md)) i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)). Ett fordon, ett uppdrag, ett verb (*drar*). Ingen sång.
+
+Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-research-2026-12-17.md`](../../produktion/youtube/kanal-en/usa-research-2026-12-17.md)), formatet "fordon med uppdrag" utan andras figurer eller ansikten. Sanna 2026-12-17: *"traktor först"*, *"Ja, nästa lediga nr"*. Raderna är Claudes förslag.
+
+## Status
+
+| Grind | Status | Underlag |
+|---|---|---|
+| 1 · Manus | ⏳ föreslaget 2026-12-17 | den här filen, [`rost.txt`](rost.txt) |
+| 2 · Rekvisita | inget nytt behövs (se *Uppslaget*) | – |
+| 3 · Röst | inte börjad | – |
+| 4 · Ljud | inte börjad | – |
+| 5 · Animatik | inte börjad | – |
+| 6 · Scenen | inte börjad | – |
+
+## Kort
+
+| | |
+|---|---|
+| **Titel** | Traktorn drar loss vagnen i boken (avsnitt 98) |
+| **Engelsk titel** | *Tractor Pulls the Stuck Wagon! 🚜🍎 Slow Paced Story for Toddlers* |
+| **Pärm och siluett** | **grön** pärm (traktorgrön), siluetten är traktorns stora bakhjul |
+| **Figur (1)** | **Kaninen** ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md), låst), kör traktorn som i 082 |
+| **Statister** | **Gröna traktorn** ([`traktor-gron-v2`](../../rekvisita/traktor-gron-v2.md)): ett fordon som någon kör och som inte pratar är en statist (`regler.md`). Inget ansikte. **Hästen** ([`hast-fyra`](../../rekvisita/hast-fyra.md), benen och travet i kod från 082) |
+| **Plats (1)** | **vägen vid hagen**: ett uppslag med 082:s land (vägen, kullarna, staketet, hagen), dag. 082:s vattenpöl i kod blir en **lerpöl** (brun) |
+| **Saker** | **vagnen** = röda släpet ([`slap-rott`](../../rekvisita/slap-rott.md), 082) med en dragstång framtill i kod, **äpplen** ([`applet-rott`](../../rekvisita/applet-rott.md)) i vagnen, **repet** i kod. Inget nytt |
+| **Kärna** | Hästen drar en vagn full av äpplen. Hjulet fastnar i leran, och hästen drar och drar, men vagnen sitter fast. Traktorn hörs bakom kullen och gissas. Kaninen knyter repet: *"Dra, dra …"* tre gånger, och vagnen lossnar med ett plopp. Leran stänker på kaninens nos. Hästen får ett äpple, och traktorn drar hem vagnen. |
+| **Känslan** | Ett litet problem för en kompis som löses med ett fordons kraft. Inget läskigt: ingen fara, hästen är bara lite fundersam |
+| **Musik** | ingen ny. Bokens E (`kritans-bok.m4a`) i intro och slut |
+
+## Så skiljer den sig
+
+| Avsnitt | Det som fanns där | Här |
+|---|---|---|
+| 091 | tre fordon, ett projekt, tre namn | **ett** fordon, ett uppdrag, ett verb |
+| 082 | kaninen kör traktorn med morötter i en musikvideo | samma traktor, släp och land, men en berättelse med Malin, och traktorn *drar* |
+| 068 | en morot sitter fast i jorden, *"Dra, dra … upp!"*, hjälpen kommer underifrån | en **vagn** sitter fast i **leran**, och ett fordon drar |
+| 013 | kaninen kör brandbilen i en färgsång | nästa uppdrag i serien kan bli brandbilen som vattnar blommorna |
+
+## Uppslaget – korten
+
+| Kort | Bild | Finns? |
+|---|---|---|
+| Himlen, kullarna, staketet, hagen | 082:s land (`scener/landet/landet.js`) | finns |
+| Vägen och **lerpölen** | 082:s väg och vattenpöl, omfärgad brun | kod |
+| **Vagnen** (släpet + dragstång) | `slap-rott` + kod | finns |
+| Äpplen i vagnen | `applet-rott` | finns |
+| **Repet** mellan traktorn och dragstången | kod (en böjd linje som sträcks) | kod |
+| Lerklicken | kod | kod |
+| Gröna traktorn | `traktor-gron-v2` (rigg med sits) | finns |
+| Kaninen och hästen | riggarna från 082 | finns |
+
+## Så rör det sig
+
+| Rörelse | Hur |
+|---|---|
+| Hjulet fastnar | Vagnens bakhjul sjunker sakta ner i lerpölen och stannar. Vagnen lutar en aning |
+| Hästen drar | Hästen lutar sig fram med huvudet lågt, hovarna glider lite i leran (hovarna står still på vägen, som i 082). Vagnen rör sig inte |
+| Ljudet först | Motorn och tuff-tuff hörs bakom kullen. Hästen spetsar öronen och tittar åt hållet. Kameran glider långsamt mot kullen |
+| Delen sticker fram | Vita avgaspuffar (082:s) stiger upp bakom kullen, en i taget. Under gisspausen kommer en puff till |
+| Köra in | Traktorn rullar in och stannar mjukt med en gungning framåt och bakåt, tutar en gång. Hjulen rullar (rotation = sträckan / radien) |
+| Knyta repet | Kaninen hoppar ner från sitsen och knyter repet från traktorns bakdel till vagnens stång, hoppar upp igen |
+| **Dra, dra …** | Traktorn puffar, repet sträcks, vagnen rubbas och gungar tillbaka. Andra gången kommer hjulet halvvägs upp. Tredje gången: *plopp*, hjulet lossnar och vagnen rullar upp på vägen |
+| Leran stänker | En lerklick flyger upp och landar på kaninens nos. Stora ögon, paus 1 s, sedan fniss |
+| Äpplet | Ett äpple rullar av vagnen, hästen fångar det med mulen och knaprar |
+| Hem | Traktorn drar vagnen längs vägen, hästen travar bredvid, kameran följer en bit |
+
+**Prov i grind 2 (stillbilder):** P1 vagnen i lerpölen med hästen som drar · P2 traktorn med repet sträckt till vagnen · P3 kaninen med lera på nosen.
+
+## Rader
+
+✱ = figuren svarar i pausen. *(nr)* är repliken i `rost.txt` när den skiljer sig.
+
+| # | Bild (en rörelse) | Malin säger | Ljud |
+|---|---|---|---|
+| 01 | Stängd grön bok, traktorns hjul i siluett | En bok! | `glimt` |
+| 02 | Pärmen slås upp, korten fälls upp: vägen, hagen, lerpölen | Titta, en väg vid hagen! | `prassel-tyg`, `pop` |
+| 03 | Hästen travar in med vagnen och nickar **först** | Hej, hästen! | `trav`, `hast-mhm` |
+| 04 | Vagnen full med röda äpplen | Hästen drar en vagn med äpplen. | `trav` |
+| 05 | Hjulet sjunker ner i leran, vagnen stannar | Oj! Hjulet fastnade i leran. | `plupp` |
+| 06 | Hästen lutar sig fram och drar, hovarna glider lite | Hästen drar och drar … | `trav` |
+| 07 | Vagnen står kvar. Hästen tittar bak, öronen ner | Vagnen sitter fast. | `hast-mhm` |
+| 08 | Stilla. Bakom kullen hörs motorn och tuff-tuff **först**, hästen spetsar öronen | Hör du? | `brum`, `tuff-tuff` |
+| 09 | En vit puff stiger upp bakom kullen, sedan en till. **Gisspaus 4 s** | Vem puffar så? | `tuff-tuff`, `puff` |
+| 10 | Traktorn rullar in, stannar mjukt, tutar. Still 0,4 s **först** | En traktor! | `tuta-tut` |
+| 11 | Kaninen vinkar från sitsen | Och kaninen! Hej, kaninen! | `kanin-gullig` |
+| 12 | Hästen pekar med mulen på vagnen | Kan du dra loss vagnen? | `hast-mhm` |
+| 13 | Kaninen hoppar ner och knyter repet | Fram med repet! | `prassel` |
+| 14 | Repet sträcks, traktorn puffar, vagnen rubbas lite | Dra, dra … | `brum`, `tuff-tuff` |
+| 15 | Vagnen gungar tillbaka. Kaninen tittar på hästen | Lite till? | – |
+| 16 | Andra gången, hjulet kommer halvvägs upp | Dra, dra … *(14)* | `brum`, `tuff-tuff` |
+| 17 | Tredje gången: *plopp*, vagnen rullar upp på vägen | Dra, dra … loss! | `plopp` |
+| 18 | **Utan ord först:** lerklicken på kaninens nos, stora ögon, paus 1 s, fniss | Oj! Kaninen fick lera på nosen! | `plask`, `kanin-gullig` |
+| 19 | Traktorn tutar | Traktorn drar. Bra, traktorn! | `tuta-tut` |
+| 20 | Ett äpple rullar av vagnen, hästen fångar det | Titta! Ett äpple till hästen. | `plopp` |
+| 21 | Hästen knaprar | Mums, mums! | `hast-ater` |
+| 22 | Hästen nickar, kaninen vinkar | Tack, traktorn! Tack, kaninen! | – |
+| 23 | Traktorn drar vagnen längs vägen, hästen travar bredvid | Brum, brum … hem till stallet! | `brum`, `trav` |
+| 24 | Allt i solen | Åh, vilken rolig dag vid hagen! | – |
+| 25 | ✱ Kaninen pratar **först** och pekar på nosen | Vad sa du, kaninen? Ska du tvätta nosen? | `kanin-gullig` |
+| 26 | Kaninen skuttar | Ja, bra idé! | – |
+| 27 | Hela uppslaget | Då säger vi hej då. | – |
+| 28 | Traktorn tutar, kaninen vinkar | Hej då, traktorn! Hej då, kaninen! | `tuta-tut` |
+| 29 | Hästen nickar och gnäggar mjukt | Och hej då, hästen! Vi ses! | `hast-mhm` |
+| 30 | Som 080: korten ner, pärmen stängs, kritirisen | – | `prassel-tyg`, `landa-mjuk` |
+
+## Gissa, lära, lugnt
+
+- **Gissa (en gång):** traktorn, 4 s, på ljudet och puffarna.
+- **Lära:** ett fordon, **namnet, ljudet och ett jobb**: traktorn *drar*. Namnet sägs fyra gånger: svaret, berömmet, tacket och hej då. Verbet är *drar* varje gång.
+- **Visa, vänta, säg:** hjulet sjunker före *"Oj!"*, ljudet före *"Hör du?"*, puffen före frågan, traktorn står still före namnet, leran på nosen utan ord före repliken.
+- **Upprepning:** *"Dra, dra …"* tre gånger, den tredje med *loss!*
+- **Lugnt:** `GLES` 1,1 s. Traktorn kör sakta och stannar mjukt. Motorn låg under Malin.
+- **Kompisar hjälper:** traktorn och kaninen hjälper hästen.
+
+## Malins repliker
+
+28 repliker i [`rost.txt`](rost.txt), **Eleven v4** (`eleven_v4`, sv), stability 0,5, similarity 0,75, hela manuset i en tagning. 14 används igen som 16.
+
+## Ljud (grind 4)
+
+Ur ljudbanken: `brum`, `tuff-tuff`, `puff`, `tuta-tut`, `plupp`, `plopp`, `plask`, `trav`, `hast-mhm`, `hast-ater`, `kanin-gullig`, `prassel`. **Nytt, om det behövs:** ett lugnt traktorbrum som läggs i `assets/ljud/effekter/fordon/` (Openverse först), samma i hela serien.
+
+## Längd, uppskattad
+
+28 repliker ≈ 60 s röst + en återanvänd 2 s + luft 1,1 s × 30 rader ≈ 33 s + gisspaus 4 s + svarspaus 3 s + rörelser ca 55 s (hjulet fastnar, traktorn in, repet, tre drag, hem) + öppning och stängning 15 s ≈ **2:55** före prenumerera-kortet. Med feedback räkna med **ca 3:15–3:45**. Fyra uppdrag blir en mix på ca 15 min.
+
+## Regelkoll
+
+- [x] En riggad figur, två statister (traktorn och hästen), en plats
+- [x] Inga djurnamn i repliker eller filnamn
+- [x] Alla repliker har tagg, ingen `[excited]`, `[softly]` eller `[gently]`
+- [x] Aldrig *"Vad kan det vara?"*, inga tomma medhåll, ingen tack-fråga
+- [x] Inte *"du"* i berättelsen (*"Traktorn drar"*), frågor till kaninen och traktorn går bra
+- [x] Hej då i receptets ordning
+- [x] Inget läskigt: ingen fara, ingen fart, leran är en lek
+- [x] Inget går genom något: hjulet sjunker i lerpölen och inte genom vägen, repet knyts runt stången och inte genom den, äpplet rullar över vagnens kant
+
+## Öppet (förslag i parentes)
+
+1. **Hästen som statist eller figur:** hästen gör mer än en rörelse (drar, fångar äpplet, äter). Hon pratar inte, bara läten, som i 082. (Statist, som i 082; annars är det två figurer, vilket också går.)
+2. **Fordonen utan ansikte:** `kritans-fordon.md` säger ögon och mun i kod. Här har traktorn en förare och inget ansikte, som i 014 och 082. (Inget ansikte i den här grenen.)
+3. **Stallet i bild:** *"hem till stallet"* kan sluta med att kameran följer en bit och stallet (082) skymtar. (Bara skymtar, ingen ny plats.)

@@ -20,12 +20,12 @@ Systerkanal till lilla kritan, samma värld och stil, men på engelska.
 - **Fliken Hem** påslagen 7 nov. Under YouTubes standardrader (För dig, Videor, Shorts, Skapade spellistor, Inlägg, Samarbeten) ligger fyra rader "En spellista": All episodes, Kids songs, Color songs, Cars, buses and boats.
 - Inte gjort än: standardinställningar för uppladdning.
 
-## Beskrivning (ny, kortare 5 dec 2026, med Little Animal Stories)
+## Beskrivning (17 dec 2026, sökord ur `usa-research-2026-12-17.md`; inte inlagd på YouTube än)
 
 ```
-Crayon cartoons for little kids, about 1–4 years old.
+Slow paced crayon cartoons for toddlers and preschoolers.
 
-A crayon draws, and the picture comes to life. There are songs about colors and vehicles, and Little Animal Stories about everyday things like breakfast, bath time and bedtime.
+A crayon draws, and the picture comes to life. Toddlers learn colors, animal sounds and first words with songs about colors and vehicles, and Little Animal Stories about everyday things like breakfast, bath time and bedtime.
 
 One thing happens at a time, with lots of repetition and pauses to sing along, count, wave and say the words. Nothing is scary.
 
@@ -34,7 +34,9 @@ All songs and stories are our own. New episodes are added regularly.
 
 Amerikansk stavning (colors), ändrat på YouTube 6 nov.
 
-Sökord: kids songs, toddler songs, songs for toddlers, sing along, learn colors, color songs, preschool, cartoons for kids, crayon, tiny crayon tv.
+Sökord (17 dec 2026): toddler learning videos, learning videos for toddlers, videos for toddlers, slow paced cartoons for toddlers, nursery rhymes for toddlers, toddler songs, bedtime stories for toddlers, learn colors for toddlers, animal sounds for toddlers, first words for toddlers, preschool, kids songs, crayon, tiny crayon tv.
+
+Förra sökorden (6 nov–17 dec): kids songs, toddler songs, songs for toddlers, sing along, learn colors, color songs, preschool, cartoons for kids, crayon, tiny crayon tv.
 
 ## Kanalbilder
 

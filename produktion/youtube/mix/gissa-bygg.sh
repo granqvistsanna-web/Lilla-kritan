@@ -10,6 +10,7 @@
 # Där en ny del börjar (en färg i DELAR) kommer 003:s kritsvep, bilderna från ../mix-1/kritsvep/bilder/
 # förstorade så att de täcker den stående bilden.
 #
+# MIXSUF=-ljud: Gissa ljudet (gissa-ljudet-liggande/), Shortsen renderade med --mix --ljudforst (lätet före ritandet)
 # DELAR: "ord|kritsvepets färg in i delen (tom = inget svep)", ord som i shorts/gissa/export/gissa-<ord>.mp4
 #
 # LIGG=1 (gissa-<tema>-liggande/): 16:9, som ett avsnitt. Formatets intro (intro/, kopierat från 015:s "Kort i himlen", med
@@ -32,7 +33,7 @@ sist() { [ "$1" = "$SISTA" ] && [ "$1" != bondgarden-samling ] && echo -sist; } 
 kalla() {   # delens fil: $1 = ord, $2 = "" eller -en
   if [ "$1" = intro ]; then echo intro/intro-med-jingel$2.mp4
   elif [ "$1" = outro ]; then echo outro/outro$2.mp4
-  elif [ -n "$LIGG" ]; then m=${1/bondgarden-samling/samling}; ls $R/produktion/youtube/shorts/gissa/*/$m/$m-liggande-mix$(sist $1)$2.mp4   # samlingen ligger i bondgarden/samling/
+  elif [ -n "$LIGG" ]; then m=${1/bondgarden-samling/samling}; ls $R/produktion/youtube/shorts/gissa/*/$m/$m-liggande-mix$MIXSUF$(sist $1)$2.mp4   # samlingen ligger i bondgarden/samling/
   else echo $G/gissa-$1$2.mp4; fi
 }
 V="-c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -r 30 -an"
@@ -95,7 +96,7 @@ for SPRAK in sv en; do
   afk=""; m=0; j=0; : > $KAP; : > $D/srt.txt
   while IFS='|' read -r ord farg L g; do
     s=$(awk "BEGIN{printf \"%d\", $j+0.5}"); printf "%d:%02d %s\n" $((s/60)) $((s%60)) $(case $ord in (intro|outro) echo $ord;; (*) echo gissa-$ord$S;; esac) >> $KAP
-    case $ord in intro|outro) ;; *) [ -n "$LIGG" ] && echo "$U/mix/gissa-$ord$(sist $ord)$S.srt|$j" >> $D/srt.txt || echo "$U/gissa-$ord$S.srt|$j" >> $D/srt.txt;; esac
+    case $ord in intro|outro) ;; *) [ -n "$LIGG" ] && echo "$U/mix/gissa-$ord$MIXSUF$(sist $ord)$S.srt|$j" >> $D/srt.txt || echo "$U/gissa-$ord$S.srt|$j" >> $D/srt.txt;; esac
     if [ -n "$farg" ]; then
       m=$((m+1)); ms=$(awk "BEGIN{printf \"%d\", ($j-0.9)*1000}"); afk="$afk[x$m]adelay=$ms:all=1[s$m];"
     fi

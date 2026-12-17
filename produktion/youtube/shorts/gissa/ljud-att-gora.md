@@ -360,3 +360,18 @@ Fyra nya ritförhandsvisningar i `frukt-och-gronsaker/`. Bilder och animationer 
 6. `frukt-och-gronsaker/morot/saga.m4a`: `[warm] Moroten är orange.`
 7. `frukt-och-gronsaker/gurka/svar.m4a`: `[happy] En gurka!`
 8. `frukt-och-gronsaker/gurka/saga.m4a`: `[warm] Gurkan är grön.`
+
+## Gissa ljudet (2026-12-17, mixen gissa-ljudet-liggande, inspelade via API med eleven_v4 samma dag)
+
+Före ritandet: lätet, "Hör du?", lätet igen, "Vem låter så?". Två varianter av varje; Shorten väljer efter mappen. Malin v4, engelska Shanny (`roster/en/`).
+
+| Fil | Text |
+|---|---|
+| `assets/ljud/roster/hor-du-1.m4a` | `[curious] Hör du?` |
+| `assets/ljud/roster/hor-du-2.m4a` | `[curious] Hör du? Vem är det?` |
+| `assets/ljud/roster/vem-later-sa-1.m4a` | `[curious] Vem låter så?` |
+| `assets/ljud/roster/vem-later-sa-2.m4a` | `[curious] Hmm … vem låter så?` |
+| `assets/ljud/roster/en/hor-du-1.m4a` | `[curious] Do you hear that?` |
+| `assets/ljud/roster/en/hor-du-2.m4a` | `[curious] Do you hear it? Who is that?` |
+| `assets/ljud/roster/en/vem-later-sa-1.m4a` | `[curious] Who makes that sound?` |
+| `assets/ljud/roster/en/vem-later-sa-2.m4a` | `[curious] Hmm … who makes that sound?` |

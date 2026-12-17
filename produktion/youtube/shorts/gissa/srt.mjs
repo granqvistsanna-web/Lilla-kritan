@@ -2,6 +2,7 @@
 //   node produktion/youtube/shorts/gissa/srt.mjs   -> produktion/youtube/shorts/undertexter/gissa-<ord>(-en).srt
 //   --mix: sidorna i mixläget (?liggande&mix, utan intro och hej då; -sist med hej då, ?sist) -> undertexter/mix/gissa-<ord>{-sist}(-en).srt
 //          för Gissa-mixarna (produktion/youtube/mix/gissa-bygg.sh); Shortsens egna srt rörs inte
+//   --mix --ljudforst: Gissa ljudet (?ljudforst, lätet före ritandet) -> undertexter/mix/gissa-<ord>-ljud{-sist}(-en).srt
 import { createServer } from 'node:http';
 import { readFile, writeFile, readdir, access, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -10,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 
-const MIX = process.argv.includes('--mix');
+const MIX = process.argv.includes('--mix'), LJF = MIX && process.argv.includes('--ljudforst');   // --mix --ljudforst: Gissa ljudet, gissa-<ord>-ljud{-sist}(-en).srt
 const ROT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..'), G = 'produktion/youtube/shorts/gissa', UT = join(ROT, 'produktion/youtube/shorts/undertexter', MIX ? 'mix' : '');
 const md = await readFile(join(ROT, G, 'ljud-att-gora.md'), 'utf8');
 const ren = s => s.replace(/\[[a-z ]+\]\s*/g, '').trim();
@@ -46,7 +47,7 @@ const fel = [];
 if (MIX) await mkdir(UT, { recursive: true });
 for (const [tema, ord] of sidor) for (const sprak of ['sv', 'en', 'de', 'pl']) for (const sist of MIX ? ['', '-sist'] : ['']) {
   if (sprak !== 'sv' && !await finns(`${G}/${tema}/${ord}/${sprak}`)) continue;   // ingen inläsning på språket än
-  const q = MIX ? `liggande&mix${sist ? '&sist' : ''}` : 'staende';
+  const q = MIX ? `liggande&mix${LJF ? '&ljudforst' : ''}${sist ? '&sist' : ''}` : 'staende';
   await p.goto(`http://localhost:${port}/${G}/${tema}/${ord}/index.html?${q}${sprak === 'sv' ? '' : '&' + sprak}`, { waitUntil: 'networkidle' });
   await p.waitForFunction(() => window.ready);
   const ljud = await p.evaluate(() => window.LJUD.map(c => ({ t: c.t, fil: c.fil, tal: c.tal })));
@@ -54,7 +55,7 @@ for (const [tema, ord] of sidor) for (const sprak of ['sv', 'en', 'de', 'pl']) f
   for (const c of ljud) {
     const fil = c.fil.replace(/^\//, ''), namn = fil.split('/').pop().replace('.m4a', '');
     let text;
-    if (fil.includes('/roster/')) text = TXT[sprak][namn];
+    if (fil.includes('/roster/')) text = TXT[sprak][namn] ?? (/^(hor-du|vem-later-sa)-/.test(namn) ? c.tal : undefined);   // Gissa ljudets repliker: texten ur sidan
     else if (/\/(svar|saga)\.m4a$/.test(fil)) text = c.tal;
     else if (SAML[sprak][namn]) text = SAML[sprak][namn];
     else continue;   // effekter och musik
@@ -64,7 +65,7 @@ for (const [tema, ord] of sidor) for (const sprak of ['sv', 'en', 'de', 'pl']) f
   }
   rader.sort((a, b) => a[0] - b[0]);
   const namn = ord === 'samling' ? `gissa-${tema}-samling` : `gissa-${ord}`;
-  await writeFile(join(UT, `${namn}${sist}${sprak === 'sv' ? '' : '-' + sprak}.srt`), rader.map(([a, e, t], i) => `${i + 1}\n${tid(a)} --> ${tid(e)}\n${t}\n`).join('\n'));
+  await writeFile(join(UT, `${namn}${LJF ? '-ljud' : ''}${sist}${sprak === 'sv' ? '' : '-' + sprak}.srt`), rader.map(([a, e, t], i) => `${i + 1}\n${tid(a)} --> ${tid(e)}\n${t}\n`).join('\n'));
 }
 await b.close(); server.close();
 console.log(`${sidor.length * (MIX ? 4 : 2)} SRT`); fel.forEach(f => console.log(f));

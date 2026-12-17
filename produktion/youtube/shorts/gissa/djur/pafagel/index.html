@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – påfågel</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+// Mix 10 (Alla färgsångerna, 2026-12-17): den turkosa påfågeln före Turkosa sången. Först en rund fågel med ben och
+// näbb (en höna? en anka?); frågan kommer före solfjädern, som avslöjar påfågeln. Ritat i bildens px
+// (pafagel-turkos, 1024 × 1024). Sist går påfågeln ut åt höger, benen ur pafagel-turkos-rigg.json.
+const { spiral, sick, ruta, FARG: F } = gissa;
+const REK = 'assets/rekvisita/pafagel-turkos/cut/pafagel-turkos';
+const R = ruta(1024, 1024, [89, 93, 910, 950], 640);
+const TURKOS = '#3CC7B6', GRON = '#5DB97C', MORK = '#1D9A8E', BLA = '#2F5FA8', GRA = '#9A928A';
+// en fjäder: ett brett kritdrag från spetsen in mot kroppen (mitt 560, 640), med ögonfläcken nära spetsen. Varje drag slutar
+// utanför kroppen (BAS = avstånd från mitten), så att fjädrarna aldrig ritas över kroppen och halsen.
+const M = [560, 640], fjadrar = [[125, 640], [100, 515], [130, 375], [210, 255], [320, 185], [445, 165], [570, 215], [655, 335]], BAS = [285, 280, 250, 230, 225, 225, 230, 230];
+const fjader = ([x, y], i) => {
+  const dx = x - M[0], dy = y - M[1], L = Math.hypot(dx, dy), bx = M[0] + dx / L * BAS[i], by = M[1] + dy / L * BAS[i];
+  const ox = x - dx / L * 50, oy = y - dy / L * 50;
+  return [
+    [`fjader${i + 1}`, R.pa(`M${ox.toFixed(0)} ${oy.toFixed(0)} L${bx.toFixed(0)} ${by.toFixed(0)}`), i % 2 ? GRON : TURKOS, 96 * R.f, 0.32],
+    [`oga${i + 1}`, R.pa(spiral(x - dx / L * 70, y - dy / L * 70, 22, 1.8)), BLA, 12, 0.14],
+  ];
+};
+gissa.kor({
+  rost: 4, svar: 'En påfågel!', saga: 'Påfågeln är turkos.', lat: 'pafagel', latText: 'Ii-aa', fragaFore: 'fjader1',
+  bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala, oga: [800, 288, 13], ben: [
+    [[REK + '-benV.png', [535, 808]]], [[REK + '-benH.png', [640, 808]]]] },
+  mjuk: true,
+  liv: { typ: 'ga', ben: [['benV'], ['benH']], ljud: 'steg', takt: 2.2, studs: 6, vagga: 2, sek: 3.8 },
+  streck: [
+    ['kropp', R.pa('M760 190 C820 190 860 230 858 285 C856 320 830 345 800 352 C790 400 830 470 835 560 C840 680 760 790 640 805 C540 815 440 780 375 700 C330 640 350 580 400 530 C470 470 580 455 660 475 C675 420 665 330 670 280 C680 225 715 190 760 190 Z'), F.svart, 14, 1.6],
+    ['turkos', R.pa(sick(340, 865, 185, 812, R.steg)), TURKOS, 30, 1.2, 'kropp'],
+    ['vinge', R.pa('M372 645 C430 565 530 525 640 545 C660 610 635 680 560 700 C480 712 410 692 372 645'), MORK, 12, 0.5],
+    ['benV', R.pa('M535 808 L530 900 M498 905 C530 905 565 910 600 920'), GRA, 13, 0.35],
+    ['benH', R.pa('M640 808 L650 890 M615 895 C650 895 690 898 722 906'), GRA, 13, 0.35],
+    ['nabb', R.pa('M832 300 C860 305 885 318 902 332 C880 336 858 334 836 330'), GRA, 12, 0.3],
+    ...fjadrar.flatMap(fjader),
+    ['topp', R.pa('M748 192 L706 142 M762 188 L760 118 M776 192 L800 128'), MORK, 9, 0.35],
+    ['toppar', R.pa(spiral(690, 138, 15, 1.6) + ' ' + spiral(728, 110, 15, 1.6) + ' ' + spiral(780, 122, 15, 1.6)), TURKOS, 10, 0.3],
+  ],
+});
+</script>

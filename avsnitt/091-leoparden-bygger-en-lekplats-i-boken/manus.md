@@ -9,10 +9,10 @@ Idé: Sanna 2026-12-17 (*"kan man komma på ett nytt recept som är typ om fordo
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ⏳ föreslaget 2026-12-17 | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | inte börjad | – |
-| 3 · Röst | inte börjad | – |
-| 4 · Ljud | inte börjad | – |
-| 5 · Animatik | inte börjad | – |
+| 2 · Rekvisita | fordonen valda (tagning 3) och riggade 2026-12-17, stillbilderna P1–P3 väntar på Sanna | [bildlista.md](bildlista.md), `grind2/rorelseprov.mp4`, `grind2/stillbilder.jpg` |
+| 3 · Röst | ⏳ 2026-12-17: hela manuset i en tagning (Eleven v4, 80 s), delad i 37 filer, väntar på Sanna | [`ljud/provlyssna-091-rost.m4a`](ljud/provlyssna-091-rost.m4a), `assets/ljud/roster/leoparden-bygger-en-lekplats-i-boken/`, tagningen i `produktion/ljud-original/roster/leoparden-bygger-en-lekplats-i-boken/` |
+| 4 · Ljud | ⏳ 2026-12-17: inga nya ljud, allt ur ljudbanken; motorerna föreslagna ur bussen, brandbilen och brum, väntar på Sanna | [`ljud/provlyssna-091-ljud.m4a`](ljud/provlyssna-091-ljud.m4a) + `.txt` |
+| 5 · Animatik | ⏳ 2026-12-17: 44 bilder, 3:15.5, med rösten och ljuden från grind 3–4; fordonen riggade i sina poser med ögon och mun; rutschkanan speglad, väntar på Sanna | [storyboard/animatik.mp4](storyboard/animatik.mp4), [kontaktark](storyboard/kontaktark.jpg) |
 | 6 · Scenen | inte börjad | – |
 
 ## Kort
@@ -107,8 +107,8 @@ Tre fordon och en lekplats på ett uppslag är trångt. **Förslag:** fordonen k
 | 23 | Leoparden tittar på rutschkanans ritning. Den riktiga rutschkanan ligger på gräset till höger, för tung | Rutschkanan är så tung. | `leo-undrar` |
 | 24 | Stilla. Från höger hörs motorn och ett klirr av kättingen **först** | Hör du? *(08)* | motor, `kran-1` |
 | 25 | Kranarmen svänger in högt över kullen, kroken dinglar. **Gisspaus 4 s** | Vem har en lång arm och en krok? | `kran-1` |
-| 26 | Kranen kör in från höger och stannar, tutar. Står still 0,4 s **först** | En kran! | `tuta-tut-3` |
-| 27 | Kroken sänks. Leoparden hakar fast rutschkanan | Hej, kranen! Kan du lyfta rutschkanan? | `kran-1` |
+| 26 | Kranen kör in, förbi rutschkanan, och stannar med baksidan mot ritningen, tutar. Står still 0,4 s **först** | En kran! | `tuta-tut-3` |
+| 27 | Bommen svänger bakåt över flaket, kroken sänks. Leoparden hakar fast rutschkanan | Hej, kranen! Kan du lyfta rutschkanan? | `kran-1` |
 | 28 | Rutschkanan lyfts sakta. Leoparden tittar upp | Upp, upp … | `kran-1` |
 | 29 | **Utan ord:** den svänger lite för långt, förbi ritningen. Leoparden pekar tillbaka, kranen backar lite | – | `leo-oj` |
 | 30 | Den sänks ner på ritningen och landar mjukt | … och ner! | `duns-2`, `glitter-1` |

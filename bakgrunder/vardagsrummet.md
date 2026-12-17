@@ -4,7 +4,7 @@
 
 Vardagsrummet i art direction v2 (`stil/art-direction-v2.md`): en kraftig kvällsblå vägg med kornig oljepastell och några ljusa kritstreck, och ett varmt trägolv (inte helvitt). Inbakat i plattan: ett stort fönster med spröjskors och fönsterbleck och **tom vit insida** (himlen och snön som faller utanför läggs i kod bakom ramen), röda uppknutna gardiner på var sida, en knubbig senapsgul fåtölj med en stickad filt längst till vänster och en randig röd matta framför den. Högra halvan är tom: där står granen, eller något annat, som eget urklipp. Ingen säng (Sanna 2026-11-13: *"ej säng i rummet, mysig snö som faller utanför fönster, mysig inredning"*).
 
-**Bild som används:** `assets/bakgrunder/vardagsrummet/vardagsrummet-v2.jpeg` (1376×768), blå 2 med varmt trägolv, vald till 034 2026-11-13. Prompten nedan gav v1 med vitt golv; v2 är samma rum med trägolv. Kontrollera golvlinjen i v2 innan måtten nedan används.
+**⛔ v2 kasserad (Sanna 2026-12-17: *"släng detta rum och använd ej igen"*):** `vardagsrummet-v2.jpeg` (blå 2 med trägolv) är borttagen och får inte användas igen. Tidigare: blå 2 med varmt trägolv, vald till 034 2026-11-13. Prompten nedan gav v1 med vitt golv; v2 är samma rum med trägolv. Kontrollera golvlinjen i v2 innan måtten nedan används.
 
 **Första bilden, v1 (2026-11-13, Google Flow, Nano Banana, 0 krediter, sovrummet och hallen som stil- och layoutreferens):** `assets/bakgrunder/vardagsrummet/vardagsrummet-v1.jpeg` (1376×768), vald av Sanna som blå nr 2. Tagningarna, också i terrakotta `#C9785A`, ligger i `original/` med `jamforelse.jpg`.
 

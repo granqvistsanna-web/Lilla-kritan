@@ -1,0 +1,65 @@
+{
+  "_anm": "Klippt ur kran-v3.jpeg (2048x2048) med verktyg/klipp_fordon.py. Fordonet vetter at hoger.",
+  "canvas": {
+    "w": 2048,
+    "h": 2048
+  },
+  "kant_px": 22,
+  "ordning": [
+    "kaross",
+    "bom",
+    "rep",
+    "krok",
+    "hjul"
+  ],
+  "delar": {
+    "bom": {
+      "fil": "cut/bom.png",
+      "vrid": [
+        559.7,
+        1044.1
+      ]
+    },
+    "krok": {
+      "fil": "cut/krok.png",
+      "vrid": [
+        1643.1,
+        699.6
+      ]
+    }
+  },
+  "hjul": [
+    {
+      "fil": "cut/hjul-1.png",
+      "cx": 490.6,
+      "cy": 1569.9,
+      "r": 183.4
+    },
+    {
+      "fil": "cut/hjul-2.png",
+      "cx": 894.3,
+      "cy": 1569.7,
+      "r": 183.6
+    },
+    {
+      "fil": "cut/hjul-3.png",
+      "cx": 1514.6,
+      "cy": 1569.8,
+      "r": 184.0
+    }
+  ],
+  "rep": {
+    "fran": [
+      1643.1,
+      418.7
+    ],
+    "till": [
+      1643.1,
+      699.6
+    ],
+    "farg": "#4a4a4a",
+    "bredd": 14,
+    "_anm": "repet ritas i kod mellan bommens topp och krokens topp"
+  },
+  "fil_kaross": "cut/kaross.png"
+}

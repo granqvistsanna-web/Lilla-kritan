@@ -1,0 +1,30 @@
+{
+ "kropp": "cut/pafagel-turkos.png",
+ "ben": {
+  "benV": [
+   "assets/rekvisita/pafagel-turkos/cut/pafagel-turkos-benV.png",
+   [
+    535,
+    808
+   ]
+  ],
+  "benH": [
+   "assets/rekvisita/pafagel-turkos/cut/pafagel-turkos-benH.png",
+   [
+    640,
+    808
+   ]
+  ]
+ },
+ "oga": [
+  800,
+  288,
+  13
+ ],
+ "bbox": [
+  89,
+  93,
+  910,
+  950
+ ]
+}

@@ -10,22 +10,22 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 | 🐝 Humla | Humlan Humle | 001 (B), 005 (S), 008 (S, plan), 009 (S, plan), 010 (S, plan), 011 (S, plan) |
 | 🚌 Buss | Bussen Bettan | 001, 002, 003, 004, 013 (S, plan) |
 | ✈️ Flygplan | Flygplanet Pella | 003 (B), 004 (B), 009 (B, plan), 010 (B, plan), 011 (B, plan), 012 (S, plan), 013 (B, plan), 014 (B), 087 (plan) |
-| 🚜 Traktor | Traktorn Tuff, Gröna traktorn (sak) | 002 (S), 003 (S), 004 (S), 008 (B, plan), 012 (S, plan), 014 (Gröna traktorn) |
-| 🐭 Mus | Musen Mille | 001, 002, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 019 (plan), 083 (plan) |
+| 🚜 Traktor | Traktorn Tuff, Gröna traktorn (sak) | 002 (S), 003 (S), 004 (S), 008 (B, plan), 012 (S, plan), 014 (Gröna traktorn), 093 (sak, plan) |
+| 🐭 Mus | Musen Mille | 001, 002, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 019 (plan), 083 (plan), 095 (plan) |
 | 🐥 Kyckling | Kycklingen Pip | 001, 002, 010 (S, plan), 012 (plan), 014 |
-| 🍎 Äpple | rekvisita, Äppelträdet | 013 (plan) |
+| 🍎 Äpple | rekvisita, Äppelträdet | 013 (plan), 094 (plan), 095 (plan) |
 | 🚗 Bil | Bilen Brum, Rosa bilen (sak) | 005 (Rosa bilen), 019 (Rosa bilen, plan), 027 (röda bilen, plan), 037 (röda bilen) |
 | 🍦 Glass | rekvisita | 001, 005, 019 (glassberget, plan) |
-| 🐰 Kanin | Kaninen Kanel | 003, 005 (S), 008 (S, plan), 012 (plan), 013 (S, plan), 018 (plan), 019 (plan), 022 (plan), 030 (plan), 037, 038 (plan), 039 (plan), 041, 066 (manusplan), 072 (plan), 073 (plan), 088 (parkerad) |
-| 🦕 Dinosaurie | Dinon Disa | 005 (S), 006 (plan), 012 (S, plan), 033 (plan) |
-| 🐸 Groda | Grodan Gurra | 004, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 011 (plan), 012 (S, plan), 014 |
+| 🐰 Kanin | Kaninen Kanel | 003, 005 (S), 008 (S, plan), 012 (plan), 013 (S, plan), 018 (plan), 019 (plan), 022 (plan), 030 (plan), 037, 038 (plan), 039 (plan), 041, 066 (manusplan), 072 (plan), 073 (plan), 088 (parkerad), 095 (plan) |
+| 🦕 Dinosaurie | Dinon Disa | 005 (S), 006 (plan), 012 (S, plan), 033 (plan), 099 (plan) |
+| 🐸 Groda | Grodan Gurra | 004, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 011 (plan), 012 (S, plan), 014, 095 (plan) |
 | 🐯 Tiger | (ingen figur än) | |
 | 🦝 Tvättbjörn | (ingen figur än) | |
 | 🐶 Hund | Hunden Hugo | 008 (plan), 013 (S, plan), 021 (plan), 087 (plan) |
 | 🐱 Katt | Katten Kaj | 009 (S, plan), 012 (plan), 025 (plan), 030 (plan), 038 (plan) |
 | 🦓 Zebra | Zebran Zebbe | 026 (plan), 027 (plan) |
 | 🧸 Gosedjur | Gosekaninen, nallen (rekvisita) | 007, 008 (plan), 010 (plan), 013 (plan), 016 (B, plan), 026 (plan), 027 (plan), 037 |
-| 🍌 Banan | rekvisita | 006, 011 (plan), 022 (plan) |
+| 🍌 Banan | rekvisita | 006, 011 (plan), 022 (plan), 094 (plan), 095 (plan) |
 | 🧦 Strumpor | i kod på figuren, Strumporna (sak) | 008 (plan), 013 (plan), 015 (sak, plan), 024 (plan) |
 | 🧥 Jacka | i kod på figuren | 014 |
 | ☀️ Solen | i bakgrunden | 010 (B, plan), 011 (plan) |
@@ -135,3 +135,12 @@ Bygger på de mest sedda svenska barnvideorna på YouTube (vidIQ, 6–7 nov 2026
 | **63. Båten guppar** → 089 (plan, ✅ godkänd 2026-12-16), se `avsnitt/089-baten-guppar/manus.md`. Kritans musik på havet: pandan seglar ut från bryggan i en gul segelbåt, fiskar hoppar, valen kommer upp och sprutar en fontän, och de seglar hem till bryggan tillsammans. | Pim, Vilma | Havet, bryggan | fjäril, fisk |
 | **64. Leoparden städar stallet i boken** → 090 (plan, grind 1 föreslagen 2026-12-16), se `avsnitt/090-leoparden-stadar-stallet-i-boken/manus.md`. Kritans bok på bondgården, ett uppslag, Sannas idé: det gamla höet i stallet är grått, leoparden kör fram traktorn med släpet, kritan ritar en högaffel, "Lyft, lyft … i släpet!" tre lass (åsnan smaskar på det gamla), "Brum, brum … tipp!", kritan ritar en höbal och hästen och åsnan får nytt hö. | Lova (hästen och åsnan som statister) | Stallet | traktor, släp |
 | **65. Leoparden bygger en lekplats i boken** → 091 (plan, grind 1 föreslagen 2026-12-17), se `avsnitt/091-leoparden-bygger-en-lekplats-i-boken/manus.md`. Piloten för Kritans fordon (`format/kritans-fordon.md`): kritan ritar en lekplats på gräset, grävskopan gräver ("Gräv, gräv … töm!"), tippbilen tippar sand ("Backa, backa … tipp!"), kranen lyfter rutschkanan ("Upp, upp … och ner!"), varje fordon hörs och gissas innan det syns, leoparden åker rutschkana ner i sanden. | Lova (grävskopan, tippbilen och kranen som statister) | Gräsplätten vid kullarna | grävskopa, tippbil, kran |
+| **66. Kritan överraskar med färger** → 092 (✅ grind 1 godkänd 2026-12-17), se `avsnitt/092-kritan-overraskar-med-farger/manus.md`. Gissningslek, ca 9:30: kritan ritar konturen av nio saker, barnet gissar vad de blir och vilken färg (röd, gul, grön, orange, blå, rosa, lila, brun, vit), färgklickarna blir klistermärken, "Minns du?" och sist en regnbåge med alla färger. Kaninen vid ritblocket reagerar. Ska kunna gå i en färgmix och bli "Learn Colors with Crayon Surprises" på engelska. | Kanel | Vardagsrummet | – |
+| **67. God natt, bondgården i boken** → 093 (plan, grind 1 föreslagen 2026-12-17), se `avsnitt/093-god-natt-bondgarden-i-boken/manus.md`. Kritans bok på bondgården, kväll, ingen huvudfigur, ca 10 min plus en timmesversion med nattljud: fem god natt (traktorn, kon, grisen, lammet, ladugården), kritan färgar varje lampa nattblå och tänder en stjärna, räkna fem stjärnor. | kon, grisen och lammet som statister | Bondgårdsuppslaget, kväll | lampan |
+| **68. Motsatser i boken** → 096 (✅ grind 1 godkänd 2026-12-17), se `avsnitt/096-motsatser-i-boken/manus.md`. Kritans bok på lekplatsen, fortsättningen på 086: upp och ner i rutschkanan och på elefantens huvud, kritan ritar en hink som är tom och full, elefanten sprutar och kycklingen blir våt, kritan ritar en handduk och de torkar varandra. Frågor med "eller" i pausen. | Elsa, Pip | Lekplatsen (091) | – |
+| **69. Motsatser i boken 2** → 097 (✅ grind 1 godkänd 2026-12-17), se `avsnitt/097-motsatser-i-boken-2/manus.md`. Kritans bok på lekplatsen: kritan ritar solen (varmt, elefanten fläktar med öronen) och en glass (kallt, brr), springa snabbt och gå långsamt, sist stor och liten igen. Mix med 086 och 096, ca 13 min. | Elsa, Pip | Lekplatsen (091) | – |
+| **70. Traktorn drar loss vagnen i boken** → 098 (plan, grind 1 föreslagen 2026-12-17), se `avsnitt/098-traktorn-drar-loss-vagnen-i-boken/manus.md`. Piloten för Fordon med ett uppdrag (gren av Kritans fordon): hästens vagn med äpplen fastnar i leran, traktorn hörs och gissas bakom kullen, kaninen knyter repet, "Dra, dra … loss!", lera på nosen, ett äpple till hästen. Ett fordon, ett verb (drar). | Kanel (traktorn och hästen som statister) | Vägen vid hagen (082) | – |
+| **71. Frukten dansar** → 094 (plan, grind 0 godkänd 2026-12-17), se `avsnitt/094-frukten-dansar/manus.md`. Kritans musik utan sång (bädden tiny-curious-steps): åtta frukter hoppar ur skålen på ängen och dansar en i taget på var sin tonbotten, sedan alla ihop på basens slag. Ingen berättare. | inga (frukterna är saker) | Ängen, tonbottnarna | – |
+| **72. Fruktsallad** → 095 (plan, grind 0 godkänd 2026-12-17), se `avsnitt/095-fruktsallad/manus.md`. Kritans musik med Malin (bädden playtime-groove): kaninen gör fruktsallad till kompisarna, tio frukter hoppar ner i skålen och vi räknar 1–10, sedan kommer musen och grodan och äter. Sedan en lång fruktfest-mix (094 + 081 + 095 + 084). | Kanel, Mille, Gurra | Ängen, tonbottnarna | – |
+| **73. Dinon och ägget i boken** → 099 (plan, grind 1 föreslagen 2026-12-17), se `avsnitt/099-dinon-och-agget-i-boken/manus.md`. Kritans bok i dalen med stora blad: kritan ritar ett prickigt ägg, det rullar och hör hemma i boet på andra sidan sjön, kritan ritar en bro, "Rulla, rulla … försiktigt", ägget kläcks först, sedan ett till, sedan alla, och vi räknar 1–10: tio små dinosaurier. | Disa (de tio små som statister) | Dalen med stora blad | – |
+| **74. Kulan rullar i boken** → 100 (✅ grind 1 godkänd 2026-12-17), se `avsnitt/100-kulan-rullar-i-boken/manus.md`. Kritans bok som kedjereaktion, ingen figur: kritan ritar en röd kula och puttar den, ner för rutschkanan, stopp vid bäcken, kritan ritar en bro, fem brickor välter och räknas 1–5, gungbrädan slungar bollen i hinken och klockan ringer. Sedan en gång till, sakta, med färgerna. | inga (kritan och sakerna) | Gräsmattan vid kullarna | – |

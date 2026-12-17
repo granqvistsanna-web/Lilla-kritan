@@ -1,0 +1,30 @@
+01-en-bok  [warm] En bok!
+02-kvall-pa-garden  [warm] Titta, det är kväll på bondgården.
+03-solen-gar-ner  [warm] Solen går ner. Nu ska alla på gården sova.
+04-kritan-hjalper  [warm] Kritan hjälper till att säga god natt.
+05-hor-du-brum  [curious] Hör du? Brum, brum …
+06-traktorn-kor-hem  [warm] Där är traktorn. Traktorn kör hem.
+07-motorn-tyst  [quietly] Traktorn stannar. Nu är motorn tyst.
+08-kritan-slacker  [quietly] Kritan släcker lampan. Klick.
+09-god-natt-traktorn  [warm] God natt, traktorn.
+10-hej-kon  [warm] Där är kon. Hej, kon.
+11-kon-gaspar  [warm] Oj, vad kon gäspar. Kon är trött.
+12-kon-lagger-sig  [warm] Kon lägger sig i halmen.
+13-god-natt-kon  [warm] God natt, kon. Sov gott.
+14-hej-grisen  [warm] Och där är grisen. Hej, grisen.
+15-grisen-boll  [playful] Grisen rullar ihop sig i höet. Som en liten boll.
+16-god-natt-grisen  [warm] God natt, grisen. Sov gott.
+17-hej-lammet  [warm] Och där är lammet. Hej, lammet.
+18-lammet-gaspar  [warm] Lammet gäspar. Ett litet gäsp.
+19-bredvid-kon  [warm] Lammet vill sova bredvid kon. Så mysigt.
+20-god-natt-lammet  [warm] God natt, lammet. Sov gott.
+21-bara-ladugarden  [warm] Nu är det bara ladugården kvar.
+22-sista-lampan  [quietly] Kritan släcker den sista lampan. Klick.
+23-god-natt-ladugarden  [warm] God natt, ladugården.
+24-titta-stjarnorna  [warm] Titta, stjärnorna lyser.
+25-fem-stjarnor  [warm] En, två, tre, fyra, fem. Fem stjärnor!
+26-en-for-var  [warm] En stjärna för var och en som sover.
+27-alla-sover  [quietly] Nu sover alla på gården.
+28-manen-lyser  [warm] Och månen lyser hela natten.
+29-god-natt-garden  [warm] God natt, gården.
+30-sov-gott  [quietly] Sov gott.

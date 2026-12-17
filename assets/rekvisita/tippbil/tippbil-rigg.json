@@ -1,0 +1,43 @@
+{
+  "_anm": "Klippt ur tippbil-v3.jpeg (2048x2048) med verktyg/klipp_fordon.py. Fordonet vetter at hoger.",
+  "canvas": {
+    "w": 2048,
+    "h": 2048
+  },
+  "kant_px": 22,
+  "ordning": [
+    "kaross",
+    "flak",
+    "hjul"
+  ],
+  "delar": {
+    "flak": {
+      "fil": "cut/flak.png",
+      "vrid": [
+        371.0,
+        1192.5
+      ]
+    }
+  },
+  "hjul": [
+    {
+      "fil": "cut/hjul-1.png",
+      "cx": 537.8,
+      "cy": 1367.7,
+      "r": 164.9
+    },
+    {
+      "fil": "cut/hjul-2.png",
+      "cx": 894.0,
+      "cy": 1367.6,
+      "r": 165.1
+    },
+    {
+      "fil": "cut/hjul-3.png",
+      "cx": 1560.8,
+      "cy": 1367.7,
+      "r": 165.0
+    }
+  ],
+  "fil_kaross": "cut/kaross.png"
+}

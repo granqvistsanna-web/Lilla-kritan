@@ -1,0 +1,32 @@
+01-en-bok  [warm] En bok!
+02-stora-blad  [happy] Titta! Stora blad och en blå sjö.
+03-ritar-nagot-runt  [curious] Kritan ritar något runt. Vad blir det?
+04-ett-agg  [happy] Ett ägg! Ett stort, prickigt ägg.
+05-hej-lila-dinon  [happy] Titta, där är lila dinon! Hej, lila dinon!
+06-hittat-ett-agg  [curious] Har du hittat ett ägg, lila dinon?
+07-agget-rullar  [surprised] Oj! Ägget rullar!
+08-ser-du-ett-bo  [curious] Var bor ägget? Ser du ett bo?
+09-dar-ar-boet  [happy] Där! Ett bo, på andra sidan vattnet.
+10-over-vattnet  [curious] Men hur ska lila dinon komma över vattnet?
+11-ritar-nagot-langt  [curious] Kritan ritar något långt. Vad blir det?
+12-en-bro  [happy] En bro! Varsågod, lila dinon.
+13-tack-kritan  [happy] Tack, kritan!
+14-rulla-rulla  [playful] Rulla, rulla … försiktigt …
+15-framme  [happy] Framme! Nu är ägget hemma i boet.
+16-sa-manga-agg  [surprised] Oj! Så många ägg!
+17-agget-ror-sig  [surprised] Titta! Ägget rör sig!
+18-hor-du  [curious] Hör du? Vem är det där inne?
+19-en-liten-dino  [happy] En liten dino! Hej, lilla dino!
+20-en-till  [surprised] Oj! En till!
+21-alla-ror-sig  [surprised] Titta! Alla äggen rör sig!
+22-sa-manga-sma  [warm] Åh, så många små dinosaurier!
+23-hur-manga  [curious] Hur många är de?
+24-tio-sma  [happy] Ett, två, tre, fyra, fem, sex, sju, åtta, nio, tio! Tio små dinosaurier!
+25-foljer-lila-dinon  [playful] Alla följer lila dinon. Hopp, hopp, hopp!
+26-mysig-dinodag  [warm] Åh, vilken mysig dinodag!
+27-ska-ni-sova  [curious] Vad sa du, lila dinon? Ska ni sova nu?
+28-bra-ide  [warm] Ja, bra idé!
+29-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+30-hej-da-bron-boet  [warm] Hej då, bron! Hej då, boet!
+31-hej-da-sma-dinosaurier  [warm] Hej då, små dinosaurier!
+32-hej-da-lila-dinon  [happy] Och hej då, lila dinon! Vi ses!

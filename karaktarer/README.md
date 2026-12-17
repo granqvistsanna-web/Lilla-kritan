@@ -42,6 +42,7 @@ Alla figurer följer stilguiden: mjuka runda former framifrån, prickögon i vit
 | Wapitin Wille | [wapitin-wille.md](wapitin-wille.md) (v2-rigg i `assets/karaktarer/wapitin-wille/premium/`, Kritans ABC W; heter "wapitin") |
 | Blå dinon | [dinon-bla.md](dinon-bla.md) (v2-rigg i `assets/karaktarer/dinon-bla/premium/`; inget eget namn, heter "blå dinon") |
 | Röda dinon | [dinon-rod.md](dinon-rod.md) (v2-rigg i `assets/karaktarer/dinon-rod/premium/`; inget eget namn, heter "röda dinon") |
+| Den lilla dinon | [dinon-liten.md](dinon-liten.md) (statist, v2-delar i `assets/karaktarer/dinon-liten/premium/`, tio färger i kod; heter "den lilla dinon") |
 
 ## Människor
 

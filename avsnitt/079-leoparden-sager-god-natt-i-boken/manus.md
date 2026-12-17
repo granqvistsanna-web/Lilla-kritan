@@ -4,7 +4,7 @@ Den fjärde bondgårdsboken i **Kritans bok** ([`format/kritans-bok.md`](../../f
 
 Idé: Sanna 2026-12-13 (*"plan a fourth Kritans bok farm episode with the leopard"*). Berättelsen är Claudes förslag.
 
-**⏸ Pausad 2026-12-13.** Manuset är godkänt, men Sanna bad om en enklare bok först: [080 Leoparden odlar morötter](../080-leoparden-odlar-morotter-i-boken/manus.md). Inga bilder är gjorda.
+**▶ Upptagen igen 2026-12-17** (Sanna: *"Ta upp 079 igen och planera den som Gute Nacht, Bauernhof på tyska och Goodnight, Farm på engelska, med en lång sovversion med nattljud"*). Pausad 13/12 för 080. Inga bilder är gjorda. Planen för språken och sovversionen står i [*Tre språk och en sovversion*](#tre-språk-och-en-sovversion-plan-2026-12-17) längst ner.
 
 ## Status
 
@@ -179,4 +179,82 @@ Nytt: **grissnark** (mjuk, kort) och **ett litet knäck** av en pinne, båda fr�
 
 1. **Titeln:** *Leoparden säger god natt i boken* eller *God natt, bondgården!* (Den första, samma form som 075–077.)
 2. **Slutet på bordet:** leoparden skuttar fram och vinkar som i 075–077, eller går hon ut med lyktan och lägger sig? (Som 075–077.)
-3. **Kon:** ska hon vara med i bakgrunden, sovande, på sista uppslaget? (Nej, tre stopp räcker.)
+3. **Kon:** ska hon vara med i bakgrunden, sovande, på sista uppslaget? (Nej, tre stopp räcker. Men hon sover i sovversionen.)
+
+## Tre språk och en sovversion (plan 2026-12-17)
+
+Varför: godnattsagor är bland de största sökningarna i Tyskland (*Gute Nacht Geschichte für Kleinkinder*, *zum Einschlafen*) och USA (*bedtime stories for toddlers*, *videos for toddlers to sleep*), och ingen tecknad kanal utan ansikte gör lugna godnattsagor på tyska. "God natt till en hel värld" (som *Goodnight Construction Site*, 1,8 M) är precis den här boken. Underlag: [`kanal-de/research-2026-12-17.md`](../../produktion/youtube/kanal-de/research-2026-12-17.md), [`kanal-en/usa-research-2026-12-17.md`](../../produktion/youtube/kanal-en/usa-research-2026-12-17.md).
+
+### Fyra filmer ur samma scener
+
+| Film | Kanal | Titel (förslag) | Längd |
+|---|---|---|---|
+| **A** berättelsen, svenska | Lilla Kritan | God natt, bondgården! 🌙🐆 \| Godnattsaga för barn på svenska \| Lilla Kritan | ca 5 min |
+| **B** berättelsen, tyska | Kleine Kreide | Gute Nacht, Bauernhof! 🌙🐄 \| Gute Nacht Geschichte für Kleinkinder \| Kleine Kreide | ca 5:30 |
+| **C** berättelsen, engelska | Tiny Crayon TV | Goodnight, Farm! 🌙🐄 \| Bedtime Story for Toddlers \| Tiny Crayon TV | ca 5 min |
+| **D1** sovversionen med vaggvisor | alla tre | SV *Sov gott på bondgården 1 timme 🌙 \| Vaggvisor för små barn*; DE *Gute Nacht, Bauernhof 1 Stunde 🌙 \| Einschlafmusik für Kleinkinder*; EN *Goodnight, Farm 1 Hour 🌙 \| Lullabies for Toddlers* | 1 h |
+| **D2** sovversionen utan musik | alla tre | SV *Sov gott på bondgården 1 timme 🌙 \| Nattljud utan musik för små barn*; DE *Gute Nacht, Bauernhof 1 Stunde 🌙 \| Einschlafen ganz ohne Musik \| Naturgeräusche*; EN *Goodnight, Farm 1 Hour 🌙 \| Night Sounds, No Music \| Sleep Video for Toddlers* | 1 h |
+
+- **Svenska titeln:** öppen fråga 1 får nytt förslag, *God natt, bondgården!*, så att alla tre språken heter samma sak och godnattsökordet står först. Filmappen heter som förut.
+- **D1 och D2 har inga ord,** så samma fil går ut på alla tre kanalerna. Bara titel, beskrivning och miniatyr skiljer.
+- Titlarna följer sökordsmönstren i `kanal-de/titlar-sokord-forslag.md` och det svenska titeltestet. Putsas före uppladdning (DE med `tysk-putsning`).
+
+### Berättelsen på tre språk (A, B, C)
+
+1. **Byggs med språkväxel från början** (`?de`, `?en`, `DE=1`), som 077, inte i efterhand som 080. Ordtiderna (`ORD`) ska finnas per språk: räkningen *en, två, tre* (rad 15, 18), *klick* (10), *smyg … sch* (25), pinnen (26).
+2. **Manusen skrivs nu, spelas in senare.** `de/rost.txt` med `tysk-putsning` (berättare Mama), `en/rost.txt` omskriven till naturlig amerikansk engelska (berättare Shanny). Det är bara text och kostar inget. Regeln *"översätt bara videor som är godkända på svenska"* gäller inspelningen: tyska och engelska röster spelas in när svenska 079 är godkänd. Se öppen fråga 4.
+3. **Fasta fraser,** förslag till ordlistan:
+   | Svenska | Tyska | Engelska |
+   |---|---|---|
+   | God natt, hönan! | Gute Nacht, liebes Huhn! | Goodnight, hen! |
+   | God natt, grisen! | Gute Nacht, kleines Schwein! | Goodnight, piggy! |
+   | God natt, lammet! Sov gott. | Gute Nacht, kleines Lamm! Schlaf gut. | Goodnight, little lamb! Sleep tight. |
+   | Smyg, smyg … sch! | Schleich, schleich … pst! | Tiptoe, tiptoe … shh! |
+   | Vem är det som snarkar? | Wer schnarcht denn da? | Who's snoring? |
+   | Klick! Nu lyser lyktan. | Klick! Jetzt leuchtet die Laterne. | Click! Now the lantern is on. |
+   *Laterne* passar extra bra: barn i Tyskland går med lyktor i november (St. Martin). Bara ordet, inga lyktsånger.
+4. **Slutet** säger *"Gute Nacht, Bauernhof!"* / *"Goodnight, farm!"* på rad 38, så att titeln sägs i filmen. På svenska *"God natt, bondgården!"* om titeln byts. En rad, samma bild.
+5. **Shorts:** *Wer schnarcht denn da?* / *Who's snoring?* (rad 21–28, ca 35 s) och kycklingen i hatten (rad 14–18, ca 30 s) på alla tre kanalerna.
+
+### Sovversionerna (D1 och D2)
+
+**Idé:** samma gård efter berättelsen. Alla sover, lyktan står och lyser, månen är uppe. En lång loop som går runt utan skarv, som `produktion/youtube/sov-gott/kaninen-sover/` (3 minuters varv, loopat till en timme).
+
+| | |
+|---|---|
+| **Bild** | Bokens fyra uppslag stående öppna i nattljus, som ett panorama. Kameran glider mycket långsamt längs gården (`kamera3d.mjs`: glid och hold, inga klipp, inga sidvändningar) och tillbaka till startbilden, så att varvet går runt |
+| **Vem som sover** | hönan med kycklingarna under vingen, grisen i halmen, lammet med gosedjursleoparden, och sist **leoparden** under trädet med lyktan bredvid. Kon och hästen sover i bakgrunden (finns i 076 och 077). Alla ligger ner (`sova-liggande`) |
+| **Små händelser** (en var 20–40 s, aldrig två samtidigt) | en kyckling tittar fram under vingen och kryper tillbaka · grisens mage går upp och ner, en mjuk snarkning · lammets öra rycker · en stjärna tindrar · leopardens svans rör sig lite · ett moln glider förbi månen |
+| **Ljus** | mörkblått, aldrig svart (som berättelsen). Lyktans sken jämnt, inget flimmer. Ingen förändring under timmen |
+| **Ljud** | nattmatta av syrsor och svag vind (Openverse först), grisens snarkning sällan och lågt, en avlägsen uggla högst en gång per varv om den inte låter läskig. **Inget knäck, inga plötsliga ljud.** Mattan ligger tydligt under musiken |
+| **Musik** | två videor ur samma bild (Sanna 2026-12-17: *"Ja, lägg till D2"*): **D1** med Murekas vaggvisor (`sov-gott/kaninen-sover/vaggvisor-1h.m4a`, redan gjord) över nattljuden, och **D2** bara nattljud och djurens läten, *"ganz ohne Musik"* (förebild: bondgårdsdjur med naturljud utan musik, 7,4 M på tyska). Ingen ny musik |
+| **D2:s ljud** | utan musik bär ljudet allt, så mattan blir rikare men inte högre: syrsor, svag vind i träden, löv, ett avlägset bäckporl. Djuren hörs mjukt när de rör sig: hönans kluck, grisens snarkning, lammets suck, leopardens spinn. Varje ljud har sin plats i bild (snarkningen när kameran är vid grisen). Inga ljud starkare än mattan med mer än några dB |
+| **Inga ord** | ingen berättare, ingen text i bild, inget intro med logotyp och avsnittsnummer, ingen kritiris. Bara en mjuk tonande start och slut. Prenumerera-kortet bara i beskrivningen, som kaninen-sover |
+| **Längd** | 1 h först. 3 h eller mer bara om den första går bra |
+
+- **Kan göras före berättelsen.** Den behöver bara uppslagen, de sovande lägena (prov P2) och lyktan, inga röster. Den kan alltså gå ut på alla tre kanalerna innan A–C är färdiga.
+- **Rendering:** ett varv på ca 3 min i molnet (`molnrender.sh`), sedan loopat och mixat lokalt med ffmpeg, som kaninen-sover.
+- **Kontroll:** att varvet går runt utan skarv (första och sista bilden lika), `qa-3d` (figurer som står still i 2 s är meningen här, så den varningen gäller inte), och ett lyssningspass med låg volym efter plötsliga ljud.
+- **Texterna:** inte *"lugn"* om musiken på svenska. På engelska får *slow paced* stå (Sannas beslut 17/12 för bilderböcker och godnattsagor). På tyska är *ruhig* inte beslutat, se öppen fråga 5.
+
+### Ordning
+
+1. **Grind 2:** lyktan i Flow, prov P1–P3, **plus P4: nattpanoramat** med alla sovande djur (blir sovversionens första bild).
+2. Skriv `de/rost.txt` och `en/rost.txt` (bara text).
+3. **Sovversionerna D1 och D2:** ett varv, två ljudmixar, 1 h var, miniatyrer på tre språk. D2 först i granskningen: hörs något för högt där, hörs det i D1 också. Publiceras med någon veckas mellanrum, D1 först.
+4. Grind 3–6 för svenska A, med språkväxeln inbyggd.
+5. När A är godkänd: spela in B och C, `tysk-ljudkoll` på B, rendera i molnet.
+6. Shorts och mixar: B i *Auf dem Bauernhof* (blir fem böcker), C i en engelsk bondgårdsmix.
+
+### Kostnad, ungefär
+
+- ElevenLabs: svenska ca 1 300 talade tecken, tyska ca 1 600, engelska ca 1 400. Med taggar och omtagningar ca **9 000 tecken** för alla tre.
+- Flow: lyktan (4 tagningar), eventuellt sovande gris och lamm (P2).
+- Ingen Suno, ingen Mureka.
+
+### Öppet för språken och sovversionen
+
+4. **Tyska och engelska manus skrivs nu**, men spelas in först när svenska 079 är godkänd? (Ja.)
+5. **Får *ruhig* stå i tyska titlar för godnattsagor och sovvideon,** som *slow paced* på engelska? (Ja för D1 och D2, *zum Einschlafen* räcker för B.)
+6. ~~Sovversionen med vaggvisor (D1) eller bara nattljud (D2)?~~ **Båda, som två videor** (Sanna 2026-12-17).
+7. **Svenska titeln *God natt, bondgården!*?** (Ja, samma på alla tre språken.)

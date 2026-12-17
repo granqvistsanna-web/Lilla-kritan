@@ -140,6 +140,9 @@ async function kor(g) {
   // 16:9: halva bildbredden i teckningens ruta, jämfört med stående (540 px); vägarna ut ur bild sträcks lika mycket
   const [VW, VH] = LIGG ? [1920, 1080] : [1080, 1920], BRED = LIGG ? 960 / LIGG_SKALA / 540 : 1;
   const MIX = q.has('mix'), HEJ = !MIX || q.has('sist');   // mix: ingen intro-replik, "Hej då" bara i sista Shorten
+  // ?mix&ljudforst (render.mjs --mix --ljudforst, mixen Gissa ljudet, 2026-12-17): före ritandet hörs lätet på tomt papper,
+  // "Hör du?", lätet igen och "Vem låter så?"; sedan ritar kritan (ledtrådarna) utan "Vad blir det?", och resten som vanligt
+  const LJF = MIX && q.has('ljudforst');
   // bokstav.mix: märket bara i mixen (D och E har inget i sina Shorts); bokstav.rad: Malins "Ankunge börjar på A!" efter märket,
   // bara i mixen (ABC-mixen A–J, 2026-12-08), filen <short>/rad.m4a. Shortsen renderas som förut
   if (g.bokstav?.mix && !MIX) delete g.bokstav;
@@ -212,7 +215,16 @@ async function kor(g) {
   const [dIntro, dHmm, dFraga, dSvar, dSaga, dHejda] = await Promise.all([[INTROFIL, 1.3], [HMM, 0], [FRAGA, 1.5],
     [`${rmapp}svar.m4a`, 1.1], [`${rmapp}saga.m4a`, 1.6], [HEJDA, 0]].map(a => langd(...a)));
   const T = {}, KAL = N ? await lucka.bygg(document.querySelector('svg'), N) : null;   // julkalendern ligger överst i bilden
-  let t = KAL ? KAL.oppen + 0.2 : MIX ? MIX_RITA : Math.max(INTRO, T0 + dIntro + 0.4 + PE);   // ritandet börjar när introt är sagt (mix: direkt; kalendern: när luckan är öppen)
+  const LJ = LJF && { lat: effekt(g.lat), hor: `${R}/hor-du-${(nr - 1) % 2 + 1}.m4a`, vem: `${R}/vem-later-sa-${(nr - 1) % 2 + 1}.m4a` };
+  if (LJF) {   // lätet, "Hör du?", lätet, "Vem låter så?" (två varianter av varje, efter mappen), medan kritan väntar och gungar
+    // lätets längd som det spelas: ljudniva.json kan byta fil, börja senare (ss) eller korta det (langd), som surret (15 s fil, 0,6 s spelas)
+    const nv = (await (await fetch('/produktion/youtube/shorts/gissa/ljudniva.json')).json())[LJ.lat] ?? {};
+    const [dFil, dHor, dVem] = await Promise.all([[nv.fil ?? LJ.lat, 1.5], [LJ.hor, 1.0], [LJ.vem, 1.3]].map(a => langd(...a)));
+    const dLat = nv.langd ?? dFil - (nv.ss ?? 0);
+    T.lat1 = MIX_RITA; T.hor = T.lat1 + dLat + 0.6 + PE; T.lat2 = T.hor + dHor + 0.5 + PE; T.vem = T.lat2 + dLat + 0.6 + PE;
+    T.ljfKlar = T.vem + dVem + 0.6 + PE;
+  }
+  let t = KAL ? KAL.oppen + 0.2 : LJF ? T.ljfKlar : MIX ? MIX_RITA : Math.max(INTRO, T0 + dIntro + 0.4 + PE);   // ritandet börjar när introt är sagt (mix: direkt; kalendern: när luckan är öppen)
   // g.mjuk (frukt och grönsaker): glidningen mellan strecken tar tid efter avståndet, så att kritan aldrig rycker till nästa streck
   const andar = g.mjuk && S.map(s => { const q = document.createElementNS(NS, 'path'); q.setAttribute('d', s[1]); return [0, q.getTotalLength()].map(l => q.getPointAtLength(l)); });
   const lyft = i => !g.mjuk ? PAUS_MELLAN : i + 1 < S.length ? clamp(0.18 + Math.hypot(andar[i + 1][0].x - andar[i][1].x, andar[i + 1][0].y - andar[i][1].y) / 1500, 0.22, 0.5) : 0.2;
@@ -558,7 +570,9 @@ async function kor(g) {
     ...(HEJ && !N ? [{ t: T.hejda, fil: HEJDA, vol: 2.5, tal: EN ? 'Bye-bye!' : DE ? 'Tschüss!' : PL ? 'Pa, pa!' : 'Hej då!' }] : []),
     ...S.map(s => ({ t: T[s[0]][0], fil: effekt('skrrrrt-lang'), loop: true, langd: s[4] * TEMPO, vol: 4, fade: 0.1 })),
     { t: T.hmm, fil: HMM, vol: 2.2, tal: 'Hmm…' },
-    { t: T.fraga, fil: FRAGA, vol: 2.5, tal: EN ? 'What can it be?' : DE ? 'Was wird das wohl?' : PL ? 'Co to będzie?' : 'Vad blir det?' },
+    ...(LJF ? [{ t: T.lat1, fil: LJ.lat, vol: 1.5, tal: g.latText }, { t: T.hor, fil: LJ.hor, vol: 2.5, tal: EN ? 'Do you hear that?' : 'Hör du?' },
+      { t: T.lat2, fil: LJ.lat, vol: 1.5, tal: g.latText }, { t: T.vem, fil: LJ.vem, vol: 2.5, tal: EN ? 'Who makes that sound?' : 'Vem låter så?' }] : []),
+    ...(LJF ? [] : [{ t: T.fraga, fil: FRAGA, vol: 2.5, tal: EN ? 'What can it be?' : DE ? 'Was wird das wohl?' : PL ? 'Co to będzie?' : 'Vad blir det?' }]),
     { t: T.svar, fil: effekt('pop'), vol: 0.7 }, { t: T.svar + 0.1, fil: effekt('pling'), vol: 0.5 },
     { t: T.svar, fil: `${rmapp}svar.m4a`, vol: 2.5, tal: g.svar },
     ...(g.saga ? [{ t: T.saga, fil: `${rmapp}saga.m4a`, vol: 2.5, tal: g.saga }] : []),

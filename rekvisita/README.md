@@ -35,6 +35,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Pumpan | [pumpa.md](pumpa.md) | 006 |
 | Orange solen | [sol-orange.md](sol-orange.md) | 006 |
 | Bananen | [banan.md](banan.md) | 006, 022 |
+| Tunneln | [tunnel.md](tunnel.md) | Tittut med fordonen |
 | Molnen över sjön | [moln.md](moln.md) | 006 |
 | Öarna | [oar.md](oar.md) | 006 |
 | Segelbåten | [segelbat.md](segelbat.md) | 006 |
@@ -142,6 +143,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Turkosa snäckan | [snacka-turkos.md](snacka-turkos.md) | 070 |
 | Turkosa sjöhästen | [sjohast-turkos.md](sjohast-turkos.md) | 070 |
 | Turkosa krabban | [krabba-turkos.md](krabba-turkos.md) | 070 |
+| Turkosa påfågeln | [pafagel-turkos.md](pafagel-turkos.md) | Gissa, Mix 10 |
 | Badringen | [badring.md](badring.md) | 028 |
 | Tavlan i sovrummet | [tavla-sovrum.md](tavla-sovrum.md) | 026, 027 |
 | Köksklockan | [klocka-rod.md](klocka-rod.md) | 022 |
@@ -342,5 +344,14 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Musen (fyra ben, rund) | [mus-fyra.md](mus-fyra.md) | 078 |
 | Igelkotten (fyra ben, rund) | [igelkott-fyra.md](igelkott-fyra.md) | 078 |
 | Fågelskrämman | [fagelskramma.md](fagelskramma.md) | 080 |
+| Lyktan | [lyktan.md](lyktan.md) | 079 |
 | Högaffeln | [hogaffel.md](hogaffel.md) | 090 |
+| Grävskopan | [gravskopa.md](gravskopa.md) | 091 |
+| Tippbilen | [tippbil.md](tippbil.md) | 091 |
+| Kranen | [kran.md](kran.md) | 091 |
 | Bajshögen | [bajshog.md](bajshog.md) | 090 |
+| Lampan på stolpen | [lampa-stolpe.md](lampa-stolpe.md) | 093 |
+| Jordgubben | [jordgubbe.md](jordgubbe.md) | 094, 095, Tittut med frukterna |
+| Päronet | [paron.md](paron.md) | 095 |
+| Dinoboet | [dinobo.md](dinobo.md) | 099 |
+| Träbron | [bro-tra.md](bro-tra.md) | 099 |

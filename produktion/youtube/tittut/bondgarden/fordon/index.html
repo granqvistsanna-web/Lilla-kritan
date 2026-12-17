@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Tittut med fordonen (v3)</title>
+<style>html, body { margin:0; background:#FBF7EE; overflow:hidden; } svg { width:100vw; height:100vh; display:block; }</style>
+</head>
+<body>
+<!-- Tittut med fordonen (plan.md här, recept v3 i format/tittut.md). Tre fordon gömmer sig, ett per runda: traktorn bakom ladugården,
+     grävskopan under höet, tippbilen i tunneln. Fordonen är statister (inget ansikte, pratar inte), så tittut.js (byggd kring en riggad
+     djurfigur) används inte; den här sidan har en egen liten tidslinje på samma kit.js och samma kort (kopierat ur tittut.js).
+     Platsen är ängen (bondgårdens platta är v1 och en gul ladugårdsvägg); ladugården och höet gör den till en gård.
+     Fordonen kör alltid BAKOM sakerna (Sanna 2026-11-23: inget går genom något): djupet är fast, varje fordon har sin fil.
+     Förhandsvisning: python3 -m http.server 8765 i repots rot → http://127.0.0.1:8765/produktion/youtube/tittut/bondgarden/fordon/
+     Rendering: bash verktyg/rendera-plats.sh node avsnitt/004-bussen-badar/scener/render.mjs produktion/youtube/tittut/bondgarden/fordon -->
+<script src="../../scener/kit.js"></script>
+<script>
+(async () => {
+const { el, clamp, lerp, del, mjuk, inUt, over, ut: utE } = kit;
+const S = kit.W / 1920;
+const RM = 'assets/ljud/roster/tittut/fordon-gard';
+const REK = 'assets/rekvisita';
+
+// ---------- hjälp ----------
+const langd = async (fil, reserv = 1) => {
+  const r = await fetch('/' + fil).catch(() => null); if (!r?.ok) return reserv;
+  const b = new DataView(await r.arrayBuffer());
+  for (let i = 0; i < b.byteLength - 32; i++) if (b.getUint32(i) === 0x6d766864) {
+    const v1 = b.getUint8(i + 4) === 1, o = i + (v1 ? 24 : 16);
+    return (v1 ? Number(b.getBigUint64(o + 4)) : b.getUint32(o + 4)) / b.getUint32(o);
+  }
+  return reserv;
+};
+const finns = async fil => (await fetch('/' + fil, { method: 'HEAD' }).catch(() => ({}))).ok;
+const alfa = src => new Promise(ok => {   // alfats ruta i bildens px: [x0, y0, x1, y1, w, h]
+  const i = new Image();
+  i.onload = () => {
+    const c = document.createElement('canvas'); c.width = i.width; c.height = i.height;
+    const x = c.getContext('2d'); x.drawImage(i, 0, 0);
+    const d = x.getImageData(0, 0, i.width, i.height).data;
+    let x0 = i.width, y0 = i.height, x1 = 0, y1 = 0;
+    for (let y = 0; y < i.height; y += 2) for (let xx = 0; xx < i.width; xx += 2) if (d[(y * i.width + xx) * 4 + 3] > 40) { x0 = Math.min(x0, xx); x1 = Math.max(x1, xx); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    ok([x0, y0, x1, y1, i.width, i.height]);
+  };
+  i.src = src;
+});
+// nyckelbilder [[t, v], …]: mjukt mellan två, stilla före första och efter sista
+const spar = (K, t) => {
+  if (t <= K[0][0]) return K[0][1];
+  for (let i = 1; i < K.length; i++) if (t < K[i][0]) return lerp(K[i - 1][1], K[i][1], mjuk(del(K[i - 1][0], K[i][0], t)));
+  return K.at(-1)[1];
+};
+
+// ---------- duken ----------
+const lager = kit.duk('angen');
+const defs = lager.plate.ownerSVGElement.querySelector('defs');
+defs.insertAdjacentHTML('beforeend', '<filter id="f-skugga" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>');
+const varld = el('g', { transform: `scale(${S})` }, lager.figurer);
+
+// sakerna: [x, y] = fotpunkten i 1920-mått, h = höjd i bild. Djupet är fast (ordningen nedan): tunneln längst bak, sedan fordonen, höet och ladugården fram.
+const sak = async (fil, x, y, h, forelder) => {
+  const [x0, y0, x1, y1, w, hh] = await alfa('/' + fil), s = h / (y1 - y0), mx = (x0 + x1) / 2;
+  const yttre = el('g', {}, forelder), inre = el('g', {}, yttre);
+  const im = kit.bild('/' + fil, inre, { width: w, height: hh, transform: `translate(${x} ${y}) scale(${s}) translate(${-mx} ${-y1})` });
+  return { x, y, h, w: (x1 - x0) * s, s, mx, y1, yttre, inre, im, px: (px, py) => [x + s * (px - mx), y + s * (py - y1)] };
+};
+const TUNNEL = { x: 1400, y: 985, h: 420 }, HO = { x: 1400, y: 1015, h: 280 }, LADA = { x: 380, y: 1010, h: 430 };   // tunneln så hög att tippbilen ryms under kullen vid valven
+const tunnelBak = await sak(`${REK}/tunnel/cut/tunnel.png`, TUNNEL.x, TUNNEL.y, TUNNEL.h, varld);   // samma bild bakom tippbilen: valven ser lika ut tomma
+const tippG = el('g', {}, varld);
+const tunnel = await sak(`${REK}/tunnel/cut/tunnel.png`, TUNNEL.x, TUNNEL.y, TUNNEL.h, varld);
+// valven (rekvisita/tunnel.md, urklippets px) skärs ur den främre tunneln, så att tippbilen syns i öppningarna
+const valv = (a, b, y0, y1) => { const r = (b - a) / 2; return `M${a} ${y1 + 4}V${y0 + r}A${r} ${r} 0 0 1 ${b} ${y0 + r}V${y1 + 4}Z`; };
+el('path', { d: valv(268, 561, 409, 710) + valv(1317, 1608, 409, 708), fill: '#000' },
+  el('mask', { id: 'valv', maskUnits: 'userSpaceOnUse', x: -100, y: -100, width: 2100, height: 1000 }, defs)).insertAdjacentHTML('beforebegin', '<rect x="-100" y="-100" width="2100" height="1000" fill="#fff"/>');
+tunnel.im.setAttribute('mask', 'url(#valv)');
+const VALV_V = tunnel.px(268, 709), VALV_H = tunnel.px(1608, 709);   // vänstra valvets vänsterkant, högra valvets högerkant (bild)
+const fordonG = el('g', {}, varld);
+const ho = await sak(`${REK}/hotuss/cut/hotuss.png`, HO.x, HO.y, HO.h, varld);
+const lada = await sak(`${REK}/ladugard/cut/ladugard.png`, LADA.x, LADA.y, LADA.h, varld);
+const SAKER = [lada, ho, tunnel];
+
+// ---------- fordonen (riggarna: kaross + delar med vridpunkt + hjul, fordonet vetter åt höger) ----------
+async function fordon({ mapp, kaross, bak, delar = {}, hjul, h, y, forelder }) {
+  const filer = [bak, kaross, ...Object.values(delar).map(d => d.fil), ...hjul.map(j => j.fil)].filter(Boolean);
+  const rutor = await Promise.all(filer.map(f => alfa(`/${REK}/${mapp}/${f}`)));
+  const W0 = rutor[0][4], H0 = rutor[0][5];
+  const bb = rutor.reduce((b, r) => [Math.min(b[0], r[0]), Math.min(b[1], r[1]), Math.max(b[2], r[2]), Math.max(b[3], r[3])], [1e9, 1e9, 0, 0]);
+  const s = h / (bb[3] - bb[1]), mx = (bb[0] + bb[2]) / 2, fot = bb[3];
+  const yttre = el('g', {}, forelder);
+  const skugga = el('ellipse', { rx: (bb[2] - bb[0]) * s * 0.48, ry: 16, fill: '#24301a', opacity: 0.18, filter: 'url(#f-skugga)' }, yttre);
+  const g = el('g', {}, yttre), inre = el('g', { transform: `scale(${s}) translate(${-mx} ${-fot})` }, g);
+  const bildD = f => kit.bild(`/${REK}/${mapp}/${f}`, inre, { width: W0, height: H0 });
+  if (bak) bildD(bak);
+  const D = {};
+  for (const [n, d] of Object.entries(delar)) if (d.bakom) { D[n] = el('g', {}, inre); kit.bild(`/${REK}/${mapp}/${d.fil}`, D[n], { width: W0, height: H0 }); }
+  bildD(kaross);
+  for (const [n, d] of Object.entries(delar)) if (!d.bakom) { D[n] = el('g', {}, inre); kit.bild(`/${REK}/${mapp}/${d.fil}`, D[n], { width: W0, height: H0 }); }
+  const J = hjul.map(j => ({ ...j, g: el('g', {}, inre) }));
+  for (const j of J) kit.bild(`/${REK}/${mapp}/${j.fil}`, j.g, { width: W0, height: H0 });
+  const V = { s, y, h, b: (bb[2] - bb[0]) * s, D, delar, J, inre, g, x: [[0, -600]], vink: {}, gung: [], tut: [] };
+  V.lage = t => spar(V.x, t);
+  V.render = t => {
+    const x = V.lage(t), v = (V.lage(t + 0.02) - V.lage(t - 0.02)) / 0.04, kor = Math.min(1, Math.abs(v) / 120);
+    // motorn skakar lite när den kör; gungar när den stannar och när den tutar (dämpad, från bakhjulet)
+    let rot = 0, dy = kor * 1.6 * Math.sin(t * 38);
+    for (const t0 of V.gung) if (t >= t0 && t < t0 + 1.4) rot += 2.6 * Math.exp(-3 * (t - t0)) * Math.sin((t - t0) * 9);
+    for (const t0 of V.tut) if (t >= t0 && t < t0 + 0.5) { const k = (t - t0) / 0.5; dy -= 10 * Math.sin(Math.PI * k); }
+    g.setAttribute('transform', `translate(${x.toFixed(1)} ${(y + dy).toFixed(1)}) rotate(${rot.toFixed(2)} ${(-V.b * 0.4).toFixed(0)} 0)`);
+    skugga.setAttribute('cx', x.toFixed(1)); skugga.setAttribute('cy', y - 4);
+    for (const j of J) j.g.setAttribute('transform', `rotate(${(x / (j.r * s) * 180 / Math.PI).toFixed(1)} ${j.cx} ${j.cy})`);
+    for (const [n, d] of Object.entries(delar)) if (d.vrid && V.vink[n]) D[n].setAttribute('transform', `rotate(${spar(V.vink[n], t).toFixed(2)} ${d.vrid[0]} ${d.vrid[1]})`);
+    yttre.style.display = x < -500 || x > 2500 ? 'none' : '';
+  };
+  return V;
+}
+const traktor = await fordon({ mapp: 'traktor-gron-v2', bak: 'cut/traktor-bak.png', kaross: 'cut/traktor-fram.png', h: 260, y: 997, forelder: fordonG,
+  hjul: [{ fil: 'cut/hjul-bak.png', cx: 291, cy: 691, r: 187 }, { fil: 'cut/hjul-fram.png', cx: 801.5, cy: 754.5, r: 120 }] });
+const rigg = async m => (await fetch(`/${REK}/${m}/${m}-rigg.json`)).json();
+const RG = await rigg('gravskopa'), RT = await rigg('tippbil');
+// grävskopan: skopan sitter i armens ände och följer med när armen vrids (skopan är ett barn till armen)
+const grav = await fordon({ mapp: 'gravskopa', kaross: RG.fil_kaross, h: 238, y: 995, forelder: fordonG, delar: { arm: RG.delar.arm }, hjul: RG.hjul });
+const skopaG = el('g', {}, grav.D.arm);
+kit.bild(`/${REK}/gravskopa/${RG.delar.skopa.fil}`, skopaG, { width: 2048, height: 2048 });
+const tipp = await fordon({ mapp: 'tippbil', kaross: RT.fil_kaross, h: 195, y: 975, forelder: tippG, delar: { flak: { ...RT.delar.flak, bakom: true } }, hjul: RT.hjul });
+// höet på skopan (runda 2): en liten tuss av höet i skopan, i skopans egna px
+const tussG = el('g', { opacity: 0 }, skopaG);
+kit.bild(`/${REK}/hotuss/cut/hotuss.png`, tussG, { width: 806, height: 601, transform: 'translate(1400 700) scale(0.75)' });
+const FORDON = [traktor, grav, tipp];
+
+// ---------- rösterna och ljuden ----------
+const FIL = {}, LANGD = {};
+for (const n of ['hej-1', 'lek-1', 'borta-1', 'fraga-1', 'tittut-1', 'dar-ar-du-1', 'borta-2', 'fraga-2', 'tittut-2', 'dar-ar-du-2', 'busig-1',
+  'borta-3', 'fraga-3', 'tittut-3', 'dar-ar-du-3', 'nara-1', 'tittut-4', 'namn-1', 'namn-2', 'namn-3', 'slut-1', 'hej-da-1']) {
+  FIL[n] = `${RM}/${n}.m4a`; LANGD[n] = await langd(FIL[n]);
+}
+const UT = { 'tittut-1': 0.23, 'tittut-2': 0.27, 'tittut-3': 0.22, 'tittut-4': 0.22 };   // när "ut" börjar (silencedetect 2026-12-17)
+const ljud = [];
+const sag = (t, n) => { ljud.push({ t, fil: FIL[n], vol: 2.5 }); return t + LANGD[n]; };
+const tur = {};
+const ANTAL = { 'tuta-tut': 5, brum: 7, 'tuff-tuff': 4, skrammel: 2, grav: 1, 'prassel-ho': 1, pop: 4, glitter: 4, swoosh: 4, klonk: 1, pip: 1, glimt: 2, 'skrrrrt-lang': 4 };
+const fx = (t, n, vol = 1, extra = {}) => { const k = (tur[n] = ((tur[n] ?? 0) % (ANTAL[n] ?? 1)) + 1); ljud.push({ t, fil: `assets/ljud/effekter/${n}/${n}-${k}.m4a`, vol, ...extra }); };
+const motor = (V, t0, t1, n = 'brum', vol = 0.35) => fx(t0, n, vol, { loop: true, langd: t1 - t0, fade: 0.4 });
+const ANDAS = 0.45;
+
+// ---------- tidslinjen ----------
+const T = { rundor: [] }, KAM = [];
+const HEL = [960, 540, 1];
+const kam = (t, k) => KAM.push([t, ...k]);
+const klipp = (t, k) => { kam(t - 0.03, KAM.at(-1).slice(1)); kam(t, k); };
+const hopp = (V, t, x) => V.x.push([t - 0.001, V.lage(t - 0.001)], [t, x]);   // flyttar fordonet direkt (utanför bild)
+const korTill = (V, t0, x1, v = 380) => { const x0 = V.lage(t0), t1 = t0 + Math.max(0.6, Math.abs(x1 - x0) / v); V.x.push([t0, x0], [t1, x1]); if (Math.abs(x1 - x0) > 40) V.gung.push(t1); return t1; };
+
+// introt: kortet med "tittut!" på jingeln (som tittut.js)
+const SLAG = [0.05, 0.29, 0.43, 0.86, 1.14, 1.30, 1.57];
+T.kort = { skriv: [0.35, 2.2], bort: [3.0, 3.9], slag: SLAG, ut: SLAG[6] };
+ljud.push({ t: 0, fil: 'assets/ljud/musik/tittut-jingel.m4a', vol: 1 });
+ljud.push({ t: SLAG[3] - 0.07, fil: 'assets/ljud/roster/tittut/tittut-6.m4a', vol: 2.5 });
+kam(0, HEL);
+
+// hej: fordonen kör in i en rad på den tomma ängen och tutar ett i taget. "Hej, fordonen!" "Ska vi leka tittut på gården?"
+let t = 3.6;
+const RAD = [[tipp, 1370], [grav, 960], [traktor, 560]];
+const RADKAM = [965, 800, 1.45];   // hej och tutet i halvnära (v3: hej i närbild)
+RAD.forEach(([V, x], i) => { V.x = [[0, -500 - i * 450]]; korTill(V, t + i * 0.5, x, 420); });
+const framme = Math.max(...RAD.map(([V]) => V.x.at(-1)[0]));
+motor(null, t, framme + 0.3, 'brum', 0.3);
+RAD.slice().reverse().forEach(([V], i) => { const tt = framme + 0.4 + i * 0.75; V.tut.push(tt); fx(tt, 'tuta-tut', 0.8); });
+klipp(RAD[2][0].x.at(-1)[0] - 0.3, RADKAM);
+t = framme + 0.4 + 3 * 0.75 + 0.5;
+t = sag(t, 'hej-1') + ANDAS;
+t = sag(t, 'lek-1') + 0.6;
+// de kör ut åt höger, och sakerna poppar fram med glitter
+const ut0 = t;
+klipp(ut0 + 2.2, HEL);
+RAD.forEach(([V], i) => korTill(V, ut0 + (2 - i) * 0.25, 2500 + i * 100, 520));
+motor(null, ut0, ut0 + 2.6, 'brum', 0.3);
+T.pop = SAKER.map((s, i) => { const tp = ut0 + 2.6 + i * 0.35; fx(tp + 0.05, 'pop', 0.7); if (!i) fx(tp + 0.07, 'glitter', 0.6); return tp; });
+t = T.pop.at(-1) + 1.0;
+
+// tre rundor. Varje runda: in från vänster i halvnära, gömmer sig, "Borta!", klipp till gömstället, ljudet och frågan, en kik,
+// "Tittut!" på "ut" i närbild, svaret med namnet, tut och gung, ut åt höger.
+const HALV = (cx, cy = 760) => [cx, cy, 1.45], NAR = (cx, cy = 820) => [cx, cy, 1.9];
+function runda({ V, gom, kik, fram, borta, fraga, tittut, svar, ljudSort, bus }) {
+  const R = { V };
+  hopp(V, t - 0.05, -500);
+  klipp(t, HALV(gom.halv));
+  let a = korTill(V, t, gom.syns, 360); motor(V, t, a, ljudSort, 0.35);
+  a += 0.5;                                                   // står still, syns (barnet hinner se vem)
+  const b = korTill(V, a, gom.x, 300); motor(V, a, b, ljudSort, 0.3);
+  R.gomt = b;
+  let e = sag(b + 0.4, borta);                                // Malin efter handlingen
+  klipp(e + 0.15, NAR(gom.nar));
+  fx(e + 0.3, ljudSort, 0.45, { langd: 1.2, fade: 0.4 });     // ljudet från gömstället först, sedan frågan
+  e = sag(e + 1.0, fraga);
+  R.kik = [e + 0.2, e + 1.4]; kik(R);                         // en kik i pausen
+  const tUt = R.kik[1] + 0.6;                                 // fordonet syns på "ut"
+  const f0 = tUt - UT[tittut];
+  sag(f0, tittut);
+  klipp(f0 - 0.05, NAR(fram.nar));
+  R.fram = fram(R, tUt);                                      // returnerar när det står still
+  let s = sag(Math.max(R.fram, f0 + LANGD[tittut]) + 0.25, svar);
+  V.tut.push(s + 0.2); fx(s + 0.2, 'tuta-tut', 0.8);
+  s += 0.9;
+  if (bus) s = bus(R, s);
+  klipp(s, HALV(fram.halv));
+  const c = korTill(V, s + 0.3, 2400, 420); motor(V, s + 0.3, c, ljudSort, 0.3);
+  t = Math.min(c, s + 2.4);
+  T.rundor.push(R);
+}
+
+// runda 1: traktorn bakom ladugården; kiken är bakhjulet som backar ut vid vänsterkanten, sedan kör den fram ut på höger sida
+const ladaV = lada.x - lada.w / 2, ladaH = lada.x + lada.w / 2;
+runda({ V: traktor, ljudSort: 'tuff-tuff', borta: 'borta-1', fraga: 'fraga-1', tittut: 'tittut-1', svar: 'dar-ar-du-1',
+  gom: { syns: 150, x: lada.x, halv: 520, nar: lada.x },
+  kik: R => { const k = ladaV + traktor.b * 0.28; R.V.x.push([R.kik[0], lada.x], [R.kik[0] + 0.5, k], [R.kik[1] - 0.4, k], [R.kik[1], lada.x]); fx(R.kik[0], 'tuff-tuff', 0.4, { langd: 1.0 }); },
+  fram: Object.assign((R, tUt) => { const x = ladaH + traktor.b * 0.52; R.V.x.push([tUt - 0.35, lada.x], [tUt + 0.35, x]); R.V.gung.push(tUt + 0.35); fx(tUt - 0.3, 'tuff-tuff', 0.5, { langd: 0.8 }); return tUt + 0.4; },
+    { nar: ladaH + 120, halv: 900 }) });
+
+// runda 2: grävskopan under höet; höet buktar och skopan nickar i kiken, på "ut" lyfts skopan upp med hö på, sedan kör den fram
+grav.vink.arm = [[0, 0]];
+T.buktar = [];
+runda({ V: grav, ljudSort: 'skrammel', borta: 'borta-2', fraga: 'fraga-2', tittut: 'tittut-2', svar: 'dar-ar-du-2',
+  gom: { syns: 920, x: ho.x + 25, halv: 1150, nar: ho.x + 40 },
+  kik: R => { T.buktar.push(R.kik[0]); fx(R.kik[0], 'prassel-ho', 0.7); grav.vink.arm.push([R.gomt - 0.6, 0], [R.gomt, 25], [R.kik[0] + 0.1, 25], [R.kik[0] + 0.5, -15], [R.kik[1] - 0.2, -15], [R.kik[1], 25]); },   // armen ner (+25) så att hela grävskopan ryms bakom höet
+  fram: Object.assign((R, tUt) => {
+    grav.vink.arm.push([tUt - 0.3, 25], [tUt + 0.1, -45]); R.V.x.push([tUt - 0.3, ho.x + 25], [tUt + 0.25, ho.x + 120]);   // rullar fram en bit: skopan med hö syns till höger om höet T.buktar.push(tUt - 0.25); fx(tUt - 0.25, 'prassel-ho', 0.9); fx(tUt - 0.2, 'grav', 0.6);
+    T.tuss = [tUt - 0.1, 0]; return tUt + 0.3; }, { nar: ho.x, halv: 1300 }),
+  bus: (R, s) => {   // "Hö på skopan!" och skopan skakar av höet, armen ner igen
+    s = sag(s, 'busig-1') + 0.2;
+    T.skaka = [s, s + 1.0]; T.tuss[1] = s + 0.35; fx(s, 'prassel-ho', 0.8);
+    grav.vink.arm.push([s + 1.0, -45], [s + 1.6, 0]);
+    // först nu kör den fram ur höet (åt höger, framför tunnelns högra ände)
+    const x = korTill(grav, s + 1.7, ho.x + 330, 320); motor(grav, s + 1.7, x, 'skrammel', 0.3);
+    return x + 0.3;
+  } });
+
+// runda 3: tippbilen i tunneln; flaket syns i vänstra valvet i kiken, på "ut" kommer hytten ut ur det högra
+runda({ V: tipp, ljudSort: 'brum', borta: 'borta-3', fraga: 'fraga-3', tittut: 'tittut-3', svar: 'dar-ar-du-3',
+  gom: { syns: VALV_V[0] - tipp.b * 0.62, x: TUNNEL.x, halv: 1180, nar: TUNNEL.x },
+  kik: R => { const k = VALV_V[0] + tipp.b * 0.35; R.V.x.push([R.kik[0], TUNNEL.x], [R.kik[0] + 0.6, k], [R.kik[1] - 0.4, k], [R.kik[1], TUNNEL.x]); fx(R.kik[0], 'pip', 0.4); },
+  fram: Object.assign((R, tUt) => { const x = VALV_H[0] - tipp.b * 0.02; R.V.x.push([tUt - 0.45, TUNNEL.x], [tUt + 0.3, x]); R.V.gung.push(tUt + 0.3); fx(tUt - 0.4, 'brum', 0.5, { langd: 0.8 }); return tUt + 0.35; },
+    { nar: VALV_H[0], halv: 1500 }) });
+
+// finalen: traktorn rullar in så nära att motorhuven fyller bilden ("Så nära!"), backar ut ur bild, och på "ut" tittar nosen in igen
+T.final = {};
+// sakerna poppar bort först (i helbild), så att finalen och tutet händer på den tomma ängen
+klipp(t, HEL);
+T.bort = SAKER.map((s, i) => t + i * 0.25); fx(t, 'pop', 0.6);
+t += 1.3;
+hopp(traktor, t - 0.05, -500);
+const FX = 150;
+klipp(t, [FX + 70, 860, 3.2]);   // så nära att motorhuven fyller bilden
+let f = korTill(traktor, t, FX, 300); motor(traktor, t, f, 'tuff-tuff', 0.35);
+f = sag(f + 0.4, 'nara-1') + 0.2;
+const bak = korTill(traktor, f, -260, 380); motor(traktor, f, bak, 'tuff-tuff', 0.3); fx(f, 'pip', 0.35);
+const tUt4 = bak + 1.2;
+sag(tUt4 - UT['tittut-4'], 'tittut-4');
+traktor.x.push([tUt4 - 0.3, -260], [tUt4 + 0.2, 40]); traktor.gung.push(tUt4 + 0.2); fx(tUt4 + 0.35, 'tuta-tut', 0.8); traktor.tut.push(tUt4 + 0.35);
+t = tUt4 + 1.6;
+
+// tutet: sakerna poppar bort, fordonen kör in i raden igen och tutar ett i taget medan Malin säger namnen
+klipp(t, HEL);
+hopp(traktor, t + 0.05, -500);
+t += 0.6;
+RAD.forEach(([V, x], i) => { hopp(V, t - 0.05, -500 - i * 450); korTill(V, t + i * 0.5, x, 420); });
+const framme2 = Math.max(...RAD.map(([V]) => V.x.at(-1)[0]));
+klipp(framme2 - 1.2, RADKAM);
+motor(null, t, framme2 + 0.3, 'brum', 0.3);
+t = framme2 + 0.5;
+[[traktor, 'namn-1'], [grav, 'namn-2'], [tipp, 'namn-3']].forEach(([V, n]) => { V.tut.push(t); fx(t, 'tuta-tut', 0.8); t = sag(t + 0.45, n) + 0.35; });
+t = sag(t + 0.2, 'slut-1') + ANDAS;
+t = sag(t, 'hej-da-1') + 0.2;
+RAD.forEach(([V], i) => { V.tut.push(t + i * 0.3); fx(t + i * 0.3, 'tuta-tut', 0.6); korTill(V, t + 0.8 + (2 - i) * 0.25, 2500 + i * 100, 520); });
+motor(null, t + 0.8, t + 3.4, 'brum', 0.3);
+// slutkortet fälls ner när de kört ut: "tittut!" skrivs, sedan 10 s slutbild för YouTubes slutskärm
+const k0 = t + 2.6;
+T.slut = { ner: [k0, k0 + 1.0], skriv: [k0 + 0.8, k0 + 2.0] };
+T.slut.kort = [T.slut.skriv[1] + 0.8, T.slut.skriv[1] + 1.8];
+fx(k0, 'swoosh', 0.7); fx(T.slut.skriv[0], 'skrrrrt-lang', 2.0); fx(T.slut.skriv[1] + 0.1, 'glimt', 0.45);
+const DURATION = T.slut.kort[1] + 10;
+ljud.unshift({ t: 2.6, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.18, loop: true, langd: DURATION - 2.6, fade: 1.5, fadeIn: 1.5 },
+  { t: 0, fil: 'assets/ljud/effekter/skogsljud/skogsljud-1.m4a', vol: 0.3, loop: true, langd: DURATION, fade: 1.5 });
+KAM.sort((a, b) => a[0] - b[0]);
+
+// ---------- kortet (kopierat ur tittut.js: kritbokstäverna, poppen på jingeln, slutbilden) ----------
+const GLYF = {
+  l: { d: 'M20 -182 Q17 -90 19 -20 Q20 2 36 -4', b: 44 },
+  i: { d: 'M16 -98 Q14 -50 16 0', b: 32, prick: [16, -150] },
+  a: { d: 'M74 -78 Q58 -106 32 -98 Q2 -88 4 -46 Q6 -2 36 -2 Q64 -2 74 -40 M76 -100 Q74 -50 78 0', b: 92 },
+  k: { d: 'M16 -182 Q14 -90 16 0 M70 -100 Q40 -70 20 -46 Q46 -28 74 0', b: 82 },
+  r: { d: 'M16 -98 Q14 -50 16 0 M16 -56 Q26 -100 66 -94', b: 70 },
+  t: { d: 'M32 -158 Q30 -80 32 -22 Q34 2 58 -6 M6 -100 Q34 -103 62 -98', b: 66 },
+  n: { d: 'M16 -98 Q14 -50 16 0 M16 -62 Q28 -104 56 -100 Q80 -96 79 -58 Q78 -30 80 0', b: 96 },
+  u: { d: 'M14 -98 Q12 -40 28 -12 Q46 6 66 -12 Q80 -40 80 -98 M80 -98 Q78 -50 82 0', b: 96 },
+  '!': { d: 'M20 -182 Q17 -120 19 -58', b: 38, prick: [19, -8] },
+};
+const FARG = ['#df342f', '#f28d3c', '#4fae4a', '#2fb3b5', '#8e44c9', '#e93c8f', '#3b8fe0'];
+const VRID = [3, -4, 2.5, -3, 4, -2.5, 3.5, -4, 2, -3.5, 3];
+const STJARNA = 'M0 -1 Q0.16 -0.16 1 0 Q0.16 0.16 0 1 Q-0.16 0.16 -1 0 Q-0.16 -0.16 0 -1Z';
+defs.insertAdjacentHTML('beforeend', `
+  <filter id="kort-vax" x="-50%" y="-50%" width="200%" height="200%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" seed="3" result="korn"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.035 0.55" numOctaves="2" seed="8" result="strak"/>
+    <feComposite in="korn" in2="strak" operator="arithmetic" k2="0.55" k3="0.45" result="mix"/>
+    <feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 0 0 4.5" result="tand"/>
+    <feComposite in="SourceGraphic" in2="tand" operator="in" result="fyll"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="5" result="kant"/>
+    <feDisplacementMap in="fyll" in2="kant" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="kort-skugga" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <linearGradient id="kort-sken" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="kort-korn" x="0" y="0" width="1" height="1">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="2"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.47  0 0 0 0 0.36  1.1 0 0 0 -0.47"/>
+  </filter>`);
+const kortG = el('g', { transform: `scale(${S})` }, lager.overst), papper = el('g', {}, kortG);
+el('rect', { x: -60, y: -60, width: 2040, height: 1200, fill: '#FBF7EE' }, papper);
+el('rect', { x: -60, y: -60, width: 2040, height: 1200, filter: 'url(#kort-korn)' }, papper);
+function ord(text, bas, s, start, parent) {
+  let x = 0; const pos = [];
+  for (const ch of text) { if (ch === ' ') { x += 36; continue; } pos.push({ ch, x }); x += GLYF[ch].b + 26; }
+  const g = el('g', { transform: `translate(960 ${bas}) scale(${s}) translate(${-(x - 26) / 2} 0)` }, parent);
+  const vax = p => el('g', { transform: 'rotate(28)' }, el('g', { filter: 'url(#kort-vax)' }, el('g', { transform: 'rotate(-28)' }, p)));
+  const skuggG = el('g', { filter: 'url(#kort-skugga)', opacity: 0.22, transform: 'translate(0 12)' }, g), id = `kort-glans-${start}`;
+  const mask = el('mask', { id, maskUnits: 'userSpaceOnUse', x: -400, y: -400, width: x + 800, height: 800 }, defs);
+  const bokstaver = pos.map((b, i) => {
+    const gl = GLYF[b.ch], farg = FARG[(start + i) % FARG.length], st = { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+    const tr = `translate(${b.x} 0) rotate(${VRID[(start + i) % VRID.length] * 0.4} ${gl.b / 2} -60)`, p = el('g', { transform: tr }, g);
+    const ps = el('g', { transform: tr }, skuggG), pm = el('g', { transform: tr }, mask);
+    el('path', { d: gl.d, fill: 'none', stroke: '#fff', 'stroke-width': 40, 'stroke-linecap': 'round' }, pm);
+    el('path', { ...st, d: gl.d, stroke: '#3a2a1a', 'stroke-width': 46 }, ps); el('path', { ...st, d: gl.d, stroke: '#fff', 'stroke-width': 46 }, p);
+    el('path', { ...st, d: gl.d, stroke: farg, 'stroke-width': 32 }, vax(p));
+    el('path', { ...st, d: gl.d, stroke: '#fff', 'stroke-width': 7, opacity: 0.6, transform: 'translate(-5 -6)' }, p);
+    if (gl.prick) { el('circle', { cx: gl.prick[0], cy: gl.prick[1], r: 30, fill: '#3a2a1a' }, ps); el('circle', { cx: gl.prick[0], cy: gl.prick[1], r: 30, fill: '#fff' }, p);
+      el('circle', { cx: gl.prick[0], cy: gl.prick[1], r: 16, fill: farg }, vax(p)); el('circle', { cx: gl.prick[0] - 5, cy: gl.prick[1] - 6, r: 5, fill: '#fff', opacity: 0.7 }, p);
+      el('circle', { cx: gl.prick[0], cy: gl.prick[1], r: 20, fill: '#fff' }, pm); }
+    return { g: p, s: ps, tr, w: gl.b };
+  });
+  const sken = el('rect', { x: -60, y: -330, width: 70, height: 460, fill: 'url(#kort-sken)', transform: 'skewX(-22)' }, el('g', { mask: `url(#${id})` }, g));
+  sken.style.display = 'none';
+  bokstaver.glans = k => { sken.style.display = k > 0 && k < 1 ? '' : 'none'; sken.setAttribute('x', lerp(-260, x + 200, k).toFixed(1)); };
+  bokstaver.bredd = (x - 26) * s;
+  return bokstaver;
+}
+const ORD_Y = 640, ordG = el('g', {}, papper), ORD = ord('tittut!', ORD_Y, 1.7, 0, ordG), MARKE = el('g', {}, papper);
+ord('lilla kritan', 1010, 0.4, 3, MARKE);
+const GNISTA = [[-0.52, -200, 0, 60], [-0.2, -270, 0.08, 44], [0.18, -235, 0.16, 66], [0.55, -160, 0.05, 52], [-0.42, 45, 0.12, 40], [0.38, 55, 0.2, 48]].map(([fx_, dy, d, r], j) =>
+  ({ x: 960 + fx_ * ORD.bredd, y: ORD_Y + dy, d, r, el: el('path', { d: STJARNA, fill: j % 2 ? '#FFE27A' : '#FFFFFF', stroke: '#F2C94C', 'stroke-width': 0.08 }, ordG) }));
+function kort(t) {
+  const K = T.kort, U = T.slut, intro = t < K.bort[1];
+  let y = null, skriv;
+  if (intro) { y = 0; skriv = K.skriv; } else if (t >= U.ner[0]) { y = -1250 * (1 - mjuk(del(U.ner[0], U.ner[1], t))); skriv = U.skriv; }
+  if (y == null) { papper.style.display = 'none'; return; }
+  papper.style.display = '';
+  papper.setAttribute('transform', `translate(0 ${y.toFixed(1)})`);
+  papper.setAttribute('opacity', intro ? (1 - mjuk(del(K.bort[0], K.bort[1], t))).toFixed(3) : 1);
+  const steg = (skriv[1] - skriv[0]) / ORD.length;
+  ORD.forEach((b, i) => {
+    let k = mjuk(del(skriv[0] + i * steg, skriv[0] + i * steg + 0.7, t)), lyft = (1 - k) * 30, sk = 0.9 + 0.1 * k;
+    if (intro) { const q = del(K.slag[i] - 0.06, K.slag[i] + 0.24, t); k = clamp(q * 3); lyft = 0; sk = q < 0.6 ? 1.18 * utE(q / 0.6) : lerp(1.18, 1, mjuk((q - 0.6) / 0.4)); }
+    for (const e of [b.g, b.s]) { e.setAttribute('opacity', k.toFixed(3)); e.setAttribute('transform', `translate(0 ${lyft.toFixed(1)}) ${b.tr} translate(${b.w / 2} -90) scale(${sk.toFixed(3)}) translate(${-b.w / 2} 90)`); }
+  });
+  ORD.glans(intro ? 0 : mjuk(del(skriv[1] + 0.05, skriv[1] + 0.65, t)));
+  GNISTA.forEach(({ x, y, d, r, el: st }) => {
+    const k = intro ? 0 : del(skriv[1] + 0.2 + d * 2, skriv[1] + 1.4 + d * 2, t);
+    if (k <= 0 || k >= 1) { st.style.display = 'none'; return; }
+    const sk = Math.sin(Math.PI * k); st.style.display = '';
+    st.setAttribute('opacity', (0.85 * sk).toFixed(2)); st.setAttribute('transform', `translate(${x} ${y}) rotate(${(k * 25).toFixed(1)}) scale(${(r * 0.65 * sk).toFixed(1)})`);
+  });
+  const s = intro ? 0 : mjuk(del(U.kort[0], U.kort[1], t)), cy = ORD_Y - 120;
+  const studs = intro ? 1 + 0.07 * Math.sin(Math.PI * del(K.ut, K.ut + 0.26, t)) : 1;
+  ordG.setAttribute('transform', `translate(960 ${(cy - 330 * s + 6 * s * Math.sin(t * 2.2)).toFixed(1)}) scale(${(lerp(1, 0.55, s) * studs).toFixed(3)}) translate(-960 ${-cy})`);
+  MARKE.setAttribute('opacity', s.toFixed(2));
+}
+
+// ---------- en bildruta ----------
+function render(t) {
+  // kameran: mjukt mellan punkterna (klipp = två punkter 0,03 s isär)
+  let i = KAM.findIndex(k => k[0] > t); if (i < 0) i = KAM.length; const a = KAM[Math.max(0, i - 1)], b = KAM[Math.min(KAM.length - 1, i)];
+  const q = a === b ? 0 : mjuk(del(a[0], b[0], t));
+  kit.kamera(lerp(a[1], b[1], q) * S, lerp(a[2], b[2], q) * S, lerp(a[3], b[3], q));
+  // sakerna poppar fram (och bort före tutet)
+  SAKER.forEach((s, j) => {
+    const p = T.pop[j], bort = T.bort[j];
+    let k = t < p ? 0 : t < p + 0.45 ? over(del(p, p + 0.45, t)) : 1;
+    if (t >= bort) k = 1 - inUt(del(bort, bort + 0.35, t));
+    s.yttre.setAttribute('transform', `translate(${s.x} ${s.y}) scale(${k.toFixed(3)}) translate(${-s.x} ${-s.y})`);
+    if (s === tunnel) tunnelBak.yttre.setAttribute('transform', s.yttre.getAttribute('transform'));
+  });
+  // höet buktar (kiken och när skopan lyfts) och skakar lite när grävskopan kör in bakom
+  let sy = 1, sx = 1;
+  for (const t0 of T.buktar) if (t >= t0 && t < t0 + 1.2) { const k = (t - t0) / 1.2; sy += 0.06 * Math.sin(k * Math.PI * 3) * (1 - k); sx -= 0.025 * Math.sin(k * Math.PI * 3) * (1 - k); }
+  ho.inre.setAttribute('transform', `translate(${ho.x} ${ho.y}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(${-ho.x} ${-ho.y})`);
+  // tussen på skopan: syns från "ut", skakas av och faller
+  if (T.tuss) {
+    const [a0, a1] = T.tuss, fall = t > a1 ? t - a1 : 0;
+    tussG.setAttribute('opacity', t < a0 ? 0 : (1 - clamp(fall / 0.7)).toFixed(2));
+    tussG.setAttribute('transform', `translate(${(fall * 120).toFixed(1)} ${(fall * fall * 2600).toFixed(1)})`);
+    const sk = T.skaka && t > T.skaka[0] && t < T.skaka[1] ? 5 * Math.sin((t - T.skaka[0]) * 30) * (1 - del(T.skaka[0], T.skaka[1], t)) : 0;
+    skopaG.setAttribute('transform', `rotate(${sk.toFixed(2)} ${RG.delar.skopa.vrid[0]} ${RG.delar.skopa.vrid[1]})`);
+  }
+  for (const V of FORDON) V.render(t);
+  kort(t);
+}
+
+kit.kor(render, DURATION);
+for (const c of ljud) if (c.fil && await finns(c.fil)) window.LJUD.push(c);
+window.TIDER = T;
+})();
+</script>
+</body>
+</html>

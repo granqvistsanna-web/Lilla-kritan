@@ -1,0 +1,21 @@
+# Tittut med frukterna (v3). En tagning, delas vid pauserna till assets/ljud/roster/tittut/frukt-backen/
+hej-1            [happy] Hej, frukterna!
+lek-1            [playful] Ska vi leka tittut i backen?
+borta-1          [playful] Borta!
+fraga-1          [curious] Bakom trädet?
+tittut-1         [happy] Tittut!
+dar-ar-du-1      [happy] Bananen! Bakom trädet!
+borta-2          [playful] Borta igen!
+fraga-2          [curious] Under filten?
+tittut-2         [happy] Tittut!
+dar-ar-du-2      [happy] Apelsinen! Under filten!
+busig-1          [laughs] Ett blad på apelsinen!
+borta-3          [playful] Borta!
+fraga-3          [curious] I korgen?
+tittut-3         [happy] Tittut!
+dar-ar-du-3      [happy] Jordgubben! I korgen!
+fraga-4          [curious] Var är alla frukterna?
+tittut-4         [happy] Tittut!
+alla-1           [laughs] En, två, tre! Alla tre!
+slut-1           [warm] Nu är leken slut.
+hej-da-1         [warm] Hej då, frukterna!

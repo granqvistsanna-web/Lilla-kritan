@@ -1,0 +1,35 @@
+01-en-bok  [warm] En bok!
+02-lekplatsen-igen  [happy] Titta, lekplatsen igen!
+03-hej-elefanten  [happy] Hej, elefanten!
+04-hej-kycklingen  [happy] Hej, kycklingen!
+05-var-ar-solen  [curious] Himlen är blå. Men var är solen?
+06-solen  [happy] Solen!
+07-flaktar  [playful] Elefanten fläktar med öronen. Fläkt, fläkt!
+08-ar-du-varm  [curious] Vad sa du, kycklingen? Är du varm?
+09-ritar-nagot  [curious] Kritan ritar något. Vad blir det?
+10-en-glass  [happy] En glass! Varsågod, kycklingen.
+11-tack-kritan  [happy] Tack, kritan!
+12-glassen-ar-kall  [surprised] Kycklingen smakar. Glassen är kall!
+13-brr  [playful] Brr!
+14-varm-eller-kall  [curious] Är glassen varm eller kall?
+15-kall  [happy] Kall! Mums.
+16-solen-varm  [warm] Solen är varm. Glassen är kall.
+17-springer-snabbt  [playful] Kycklingen springer. Snabbt, snabbt, snabbt!
+18-gar-langsamt  [warm] Elefanten går. Långsamt … långsamt …
+19-elefanten-snabbt  [surprised] Oj! Nu springer elefanten snabbt!
+20-kycklingen-langsamt  [playful] Och kycklingen går långsamt.
+21-snabbt-eller-langsamt  [curious] Åkte kycklingen snabbt eller långsamt?
+22-snabbt  [happy] Snabbt! Det gick fort!
+23-stor  [happy] Elefanten är stor.
+24-liten  [warm] Kycklingen är liten.
+25-tva-kompisar  [warm] Stor och liten. Två kompisar!
+26-varm-och-kall  [happy] Varm och kall!
+27-snabb-och-langsam  [happy] Snabb och långsam!
+28-stor-och-liten  [happy] Stor och liten!
+29-varm-dag  [warm] Åh, vilken varm dag!
+30-skuggan  [curious] Vad sa du, elefanten? Ska ni sitta i skuggan nu?
+31-bra-ide  [happy] Ja, bra idé!
+32-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+33-hej-da-sakerna  [warm] Hej då, solen! Hej då, glassen! Hej då, rutschkanan!
+34-hej-da-kycklingen  [happy] Hej då, kycklingen!
+35-hej-da-elefanten  [happy] Och hej då, elefanten! Vi ses!

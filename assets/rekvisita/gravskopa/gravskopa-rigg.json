@@ -1,0 +1,45 @@
+{
+  "_anm": "Klippt ur gravskopa-v3.jpeg (2048x2048) med verktyg/klipp_fordon.py. Fordonet vetter at hoger.",
+  "canvas": {
+    "w": 2048,
+    "h": 2048
+  },
+  "kant_px": 22,
+  "ordning": [
+    "kaross",
+    "arm",
+    "skopa",
+    "hjul"
+  ],
+  "delar": {
+    "arm": {
+      "fil": "cut/arm.png",
+      "vrid": [
+        1065.3,
+        1022.9
+      ]
+    },
+    "skopa": {
+      "fil": "cut/skopa.png",
+      "vrid": [
+        1699.2,
+        980.5
+      ]
+    }
+  },
+  "hjul": [
+    {
+      "fil": "cut/hjul-1.png",
+      "cx": 437.5,
+      "cy": 1421.5,
+      "r": 236.5
+    },
+    {
+      "fil": "cut/hjul-2.png",
+      "cx": 1131.6,
+      "cy": 1421.2,
+      "r": 236.0
+    }
+  ],
+  "fil_kaross": "cut/kaross.png"
+}

@@ -1,0 +1,20 @@
+# Tittut i snön (v3). En tagning, delas vid pauserna till assets/ljud/roster/tittut/kanin-sno/
+# "Hej kaninen!" och "Hej då kaninen!" är de delade filerna kanin-hej.m4a och kanin-hejda.m4a
+lek-1            [playful] Ska vi leka tittut i snön?
+kul-1            [happy] Ja! Nu leker vi.
+borta-1          [playful] Borta!
+fraga-1          [curious] Bakom snögubben?
+tittut-1         [happy] Tittut!
+dar-ar-du-1      [happy] Där är du! Bakom snögubben!
+borta-2          [playful] Borta igen!
+fraga-2          [curious] Under snön?
+tittut-2         [happy] Tittut!
+busig-1          [laughs] Snö på huvudet!
+dar-ar-du-2      [happy] Under snön! Skaka bort snön!
+borta-3          [playful] Borta!
+fraga-3          [curious] I igloon?
+tittut-3         [happy] Tittut!
+dar-ar-du-3      [happy] Där! I igloon!
+nara-1           [laughs] Så nära!
+tittut-4         [happy] Tittut!
+slut-1           [warm] Nu är leken slut.

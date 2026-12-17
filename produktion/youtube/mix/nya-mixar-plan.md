@@ -39,11 +39,11 @@ Alla tio färgsånger i v2 i en mix. **Sanna 17/12:** *"gissa teckningen eller p
 | 13 | Gröna sången (014 v2) | | schemalagd |
 | 14 | Gissa: grisen | rosa | finns i mixläget |
 | 15 | Rosa, min favoritfärg (019) | | live |
-| 16 | Gissa: **? (silver)** | silver | **finns inte** |
+| 16 | Gissa: raketen (silverraketen ur 071, *"Raketen är silver."*) | silver | ny 17/12, `fordon/raket/` |
 | 17 | Silversången (071) | | live |
 | 18 | Gissa: kanelbullen | brun | finns i mixläget |
 | 19 | Bruna sången (007 v2) | | live |
-| 20 | Gissa: **? (turkos)** | turkos | **finns inte** |
+| 20 | Gissa: påfågeln (*"Påfågeln är turkos."*; Sanna 17/12: inte krabban, krabbor är sällan turkos) | turkos | ny 17/12, `djur/pafagel/` |
 | 21 | Turkosa sången (070), sist | | live |
 | 22 | Prenumerera | | klart |
 

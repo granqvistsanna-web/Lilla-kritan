@@ -1,0 +1,152 @@
+# Avsnitt 097 – Motsatser i boken 2
+
+Del 2 av **Motsatser i boken**, efter [096](../096-motsatser-i-boken/manus.md). Samma bok, samma uppslag (lekplatsen) och samma två djur, i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)). Ingen sång. Sist kommer stor och liten från [086](../086-stor-och-liten/manus.md) igen, så att de tre filmerna hänger ihop i mixen.
+
+Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bokfilmer"*, och sa *"Ja, börja"*. Raderna är Claudes förslag.
+
+## Status
+
+| Grind | Status | Underlag |
+|---|---|---|
+| 1 · Manus | ✅ godkänt av Sanna 2026-12-17 (*"Ja, godkänt"*), förslagen under Öppet gäller tills annat sägs | den här filen, [`rost.txt`](rost.txt) |
+| 2 · Rekvisita | inte börjad | – |
+| 3 · Röst | inte börjad | – |
+| 4 · Ljud | inte börjad | – |
+| 5 · Animatik | inte börjad | – |
+| 6 · Scenen | inte börjad | – |
+
+## Kort
+
+| | |
+|---|---|
+| **Titel** | Motsatser i boken 2 (avsnitt 97) |
+| **Pärm och siluett** | **rosa** pärm (förslag, som glassen), siluetten är **glassen** |
+| **Figurer (2)** | **Elefanten** och **kycklingen**, som i 096 |
+| **Plats (1)** | **lekplatsen**, samma uppslag som 096, men solen saknas i början |
+| **Motsatserna (2 + 1)** | **varm och kall**, **snabb och långsam**, och **stor och liten** igen |
+| **Kritans teckningar** | **solen** (som i 062) och **glassen** |
+| **Kärna** | Himlen är blå men solen saknas. Kritan ritar solen, och det blir varmt. Elefanten fläktar med öronen. Kritan ritar en glass, och den är kall. Sedan springer och går de, snabbt och långsamt, och kycklingen åker rutschkanan snabbt. Sist är elefanten stor och kycklingen liten, två kompisar. |
+| **Musik** | ingen ny. Bokens E i intro och slut |
+
+## Uppslaget – korten
+
+| Kort | Bild | Finns? |
+|---|---|---|
+| Lekplatsen som i 096 (himlen, kullarna, staketet, gräsplätten, sandlådan, rutschkanan) | 091:s uppslag | finns när 091 är klart |
+| **Solen**, kritans första teckning | `popupbok/bilder/sol-bok.png` med `sol-bok-kontur.json` (062) | finns |
+| **Glassen**, kritans andra teckning | `popupbok/bilder/glass.png`, kontur ur `verktyg/kontur.py` | finns, kontur ny |
+| Värmen (svagt flimmer över sanden), frostånga från glassen | kod | kod |
+| Skuggan under rutschkanan | kod | kod |
+
+## Så rör det sig
+
+| Rörelse | Hur |
+|---|---|
+| **Varmt** | När solen fylls i blir ljuset varmare. Elefanten fläktar med de stora öronen **före** repliken, kycklingen flämtar med öppen näbb |
+| **Kallt** | Kycklingen smakar på glassen. Stora ögon, **paus 1 s**, en rysning genom kroppen och tofsen reser sig: *"Brr!"* En liten frostånga från glassen |
+| **Snabbt** | Kycklingen springer över gräset, små snabba steg, tre gånger fram och tillbaka på *snabbt, snabbt, snabbt* |
+| **Långsamt** | Elefanten går stora, långsamma kliv, ett kliv per *långsamt*. Kameran glider sakta med |
+| Byta | Elefanten springer snabbt (lugnt studsigt, inte vilt), kycklingen går långsamt och vickar. Båda gör båda |
+| Rutschkanan | Kycklingen åker ner snabbt och landar i sanden **innan** frågan |
+| **Stor och liten** | Elefanten sträcker på sig och lyfter armarna (086:s *stor*), kycklingen hukar (086:s *liten*). Sedan står de bredvid varandra |
+| Sammanfattningen | Solen och glassen, kycklingen springer och elefanten går, de två bredvid varandra. En bild per par |
+
+## Rader
+
+✱ = figuren svarar i pausen.
+
+| # | Bild (en rörelse) | Malin säger | Ljud |
+|---|---|---|---|
+| 01 | Den stängda rosa boken med glassen i siluett på pärmen | En bok! | `glimt-1` |
+| 02 | Pärmen slås upp, lekplatsen fälls upp | Titta, lekplatsen igen! | `prassel-tyg-1`, `pop-1`, `lekplatsljud-1` lågt |
+| 03 | Elefanten skuttar upp på sitt kort och vinkar **först** | Hej, elefanten! | `elefant-trut-1` |
+| 04 | Kycklingen poppar upp bredvid och vinkar | Hej, kycklingen! | `fagelunge-pip-1` |
+| **Varm och kall** | | | |
+| 05 | Kameran åker upp till den tomma blå himlen. Kritan ritar solen. **Gisspaus 3 s** | Himlen är blå. Men var är solen? | `krita-ritar-2`, `krita-ritar-3` |
+| 06 | Solen fylls i och lyser, ljuset blir varmare | Solen! | `tindra-1` |
+| 07 | Elefanten fläktar med öronen **först** | Elefanten fläktar med öronen. Fläkt, fläkt! | `flakt-1` |
+| 08 | ✱ Kycklingen flämtar **först**. *Pausen:* pip och nick | Vad sa du, kycklingen? Är du varm? | `flamt-1`, `fagelunge-pip-2` |
+| 09 | Kritan ritar glassen. **Gisspaus 3 s** | Kritan ritar något. Vad blir det? | `krita-ritar-4` |
+| 10 | Glassen fylls i och poppar upp, kritan räcker fram den | En glass! Varsågod, kycklingen. | `pop-2`, `glitter-1` |
+| 11 | Kycklingen tar glassen | Tack, kritan! | `fagelunge-pip-3` |
+| 12 | Kycklingen smakar. Stora ögon, **paus 1 s** **före** repliken | Kycklingen smakar. Glassen är kall! | `slurp-1` |
+| 13 | Rysning, tofsen reser sig, frostånga | Brr! | `brr-1` |
+| 14 | Närbild på glassen, stilla. **Gisspaus 3 s** | Är glassen varm eller kall? | – |
+| 15 | Kycklingen smakar igen, glad. Elefanten får smaka med snabeln | Kall! Mums. | `mums-1`, `elefant-trut-2` |
+| 16 | Kameran från solen till glassen | Solen är varm. Glassen är kall. | `tindra-2` |
+| **Snabb och långsam** | | | |
+| 17 | Kycklingen springer **först**, fram och tillbaka | Kycklingen springer. Snabbt, snabbt, snabbt! | `smasteg-1`, `smasteg-2` |
+| 18 | Elefanten kliver långsamt **först** | Elefanten går. Långsamt … långsamt … | `steg-1`, `steg-2` |
+| 19 | Elefanten börjar springa, studsigt **först** | Oj! Nu springer elefanten snabbt! | `steg-3`, `fniss-1` |
+| 20 | Kycklingen går långsamt och vickar | Och kycklingen går långsamt. | `smasteg-1` |
+| 20b | Kycklingen klättrar upp och åker ner snabbt, landar i sanden **innan** frågan | – | `wiii-1`, `sand-1` |
+| 21 | Kycklingen sitter stilla i sanden. **Gisspaus 3 s** | Åkte kycklingen snabbt eller långsamt? | – |
+| 22 | Kycklingen fnissar och skakar sanden ur fjädrarna | Snabbt! Det gick fort! | `fagelunge-pip-1` |
+| **Stor och liten** | | | |
+| 23 | Elefanten sträcker på sig, armarna upp **först** | Elefanten är stor. | `elefant-trut-3` |
+| 24 | Kycklingen hukar | Kycklingen är liten. | `fagelunge-pip-2` |
+| 25 | De står bredvid varandra, kycklingen hoppar upp på elefantens huvud (086) | Stor och liten. Två kompisar! | `hopp-mjuk-1`, `jippi-4` |
+| **Sammanfattningen** | | | |
+| 26 | Solen, sedan glassen | Varm och kall! | `glimt-1` |
+| 27 | Kycklingen springer, elefanten går | Snabb och långsam! | `smasteg-2` |
+| 28 | De två bredvid varandra | Stor och liten! | `glimt-2` |
+| **Hej då** | | | |
+| 29 | Allt i solen, värmen flimrar svagt | Åh, vilken varm dag! | – |
+| 30 | ✱ Elefanten pekar på skuggan under rutschkanan **först**. *Pausen:* trut och nick | Vad sa du, elefanten? Ska ni sitta i skuggan nu? | `elefant-trut-1` |
+| 31 | De går dit och sätter sig | Ja, bra idé! | `steg-1` |
+| 32 | Hela uppslaget | Då säger vi hej då. | – |
+| 33 | Solen, glassen, rutschkanan, en i taget, var och en studsar och glimtar | Hej då, solen! Hej då, glassen! Hej då, rutschkanan! | `glimt-1`, `glimt-2`, `glimt-1` |
+| 34 | Kycklingen vinkar | Hej då, kycklingen! | `fagelunge-pip-3` |
+| 35 | Elefanten vinkar | Och hej då, elefanten! Vi ses! | `elefant-trut-2` |
+| 36 | Korten ner, pärmen stängs, kritirisen | – | `prassel-tyg-1`, `landa-mjuk-1` |
+
+## Gissa, lära, lugnt
+
+- **Gissa (fyra gånger, 3 s var):** solen (05), glassen (09), och två frågor med *eller* (14, 21). Frågan om farten kommer **efter** åket, när kycklingen sitter still, eftersom fart inte syns i en stillbild.
+- **Lära:** två nya motsatspar och stor och liten igen. Varje ord visas först och sägs sedan, och sägs minst tre gånger.
+- **Visa, vänta, säg:** fläktandet före *"fläktar"*, smaken och pausen före *"kall"*, springet före *"snabbt"*.
+- **Lugnt:** `GLES` 1,1 s. Det snabba är snabba småsteg, aldrig vild fart. Det långsamma är verkligen långsamt.
+- **Kompisar hjälper:** kritan ritar solen och glassen, kycklingen delar glassen med elefanten (15).
+
+## Malins repliker
+
+35 repliker i [`rost.txt`](rost.txt), **Eleven v4** (`eleven_v4`, sv), stability 0,5, similarity 0,75, hela manuset i en tagning, gärna samma dag som 096 så att rösten låter likadant.
+
+## Nya saker (grind 2)
+
+Inga nya saker. En kontur: glassen (`glass.png`). Solens kontur finns.
+
+**Nya poser:** elefanten fläktar med öronen (öronen finns som egna delar), kycklingen ryser (tofsen och kroppen, i kod).
+
+## Ljud (grind 4)
+
+Allt ur ljudbanken: `elefant-trut-1`–`3`, `fagelunge-pip-1`–`3`, `flakt-1`, `flamt-1`, `slurp-1`, `brr-1`, `mums-1`, `smasteg-1`–`2`, `steg-1`–`3`, `wiii-1`, `sand-1`, `fniss-1`, `hopp-mjuk-1`, `jippi-4`, `krita-ritar`, `tindra`, `glimt`, `pop`, `glitter`. Mattan: `lekplatsljud-1` lågt.
+
+## Längd, uppskattad
+
+35 repliker ≈ 60 s röst + luft 1,1 s × 38 rader ≈ 42 s + gisspauser 4 × 3 = 12 s + svarspauser 6 s + rörelser ca 50 s (springa och gå fyra gånger, åket, glassen) + öppning och stängning 15 s ≈ **3:05**. Med feedback räkna med **ca 3:30–4:00**.
+
+**Mixen:** 086 (sången, ca 3 min) + 096 (ca 4:30) + 097 (ca 3:45) + kritövergångar och prenumerera ≈ **12–13 min**.
+
+## Regelkoll
+
+- [x] Två riggade figurer, en plats
+- [x] Inga djurnamn i repliker eller filnamn
+- [x] Alla repliker har tagg, ingen `[excited]`, `[softly]` eller `[gently]`
+- [x] Aldrig *"Vad kan det vara?"*, inga tomma medhåll, inga utdragna ord
+- [x] Inte *"du"* i berättelsen, frågor till djuren går bra
+- [x] *"Varsågod"* – *"Tack, kritan!"* direkt
+- [x] Hej då i receptets ordning
+- [x] Inget läskigt: ingen vild fart, ingen krock
+- [x] Inget går genom något: kycklingen på huvudet, glassen i vingen, inte i den
+
+## Öppet (förslag i parentes)
+
+1. Samma som 096: två figurer, elefantens storlek, kycklingens ark, 091 först.
+2. **Varm** syns inte i sig. (Solen, varmare ljus, fläktandet och flämtandet räcker. Inga svettdroppar.)
+3. **Elefanten springer:** ska den stora springa? (Ja, kort och glatt, så att ingen är bara långsam.)
+4. **Pärmens färg:** rosa som glassen. (Rosa.)
+
+## Engelska (när den svenska är godkänd)
+
+*Opposites for Toddlers 2 🐘🐥 Hot and Cold, Fast and Slow | Slow Paced*

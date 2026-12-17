@@ -1,0 +1,32 @@
+01-en-bok  [warm] En bok!
+02-en-lang-bana  [happy] Titta, en lång bana!
+03-kritan-ritar-runt  [curious] Kritan ritar något runt. Vad blir det?
+04-en-rod-kula  [happy] En kula! En röd kula.
+05-var-ska-kulan-rulla  [curious] Var ska kulan rulla?
+06-putt  [playful] Putt!
+07-ner-for-rutschkanan  [playful] Ner för rutschkanan. Wiii!
+08-stannade-vid-backen  [surprised] Oj! Kulan stannade vid bäcken.
+09-hur-kommer-den-over  [curious] Hm … hur kommer kulan över?
+10-kritan-ritar-langt  [curious] Titta! Kritan ritar något långt.
+11-en-bro  [happy] En bro!
+12-tack-kritan  [warm] Tack, kritan!
+13-over-bron  [happy] Kulan rullar över bron.
+14-vad-hander-nu  [curious] Vad händer nu?
+15-alla-ramlade  [surprised] Oj! Alla ramlade!
+16-ska-vi-rakna  [happy] Ska vi räkna?
+17-ett-till-fem  [playful] Ett, två, tre, fyra, fem!
+18-fem-brickor  [happy] Fem brickor!
+19-bollen-flog  [surprised] Oj! Bollen flög!
+20-i-hinken  [happy] Plopp! Rakt i hinken.
+21-hor-du  [curious] Hör du?
+22-klockan-ringer  [happy] Klockan ringer! Ding, ding!
+23-en-gang-till  [playful] En gång till? Sakta …
+24-den-roda-kulan  [warm] Den röda kulan.
+25-den-gula-rutschkanan  [warm] Den gula rutschkanan.
+26-brickornas-farger  [playful] Röd, orange, gul, grön … blå!
+27-den-bla-bollen  [warm] Och den blå bollen.
+28-vilken-rolig-bana  [happy] Åh, vilken rolig bana!
+29-hej-da  [warm] Då säger vi hej då.
+30-hej-da-brickorna  [warm] Hej då, brickorna!
+31-hej-da-bollen  [happy] Hej då, bollen!
+32-hej-da-kulan  [warm] Och hej då, kulan! Vi ses!

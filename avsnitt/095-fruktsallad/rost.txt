@@ -1,0 +1,19 @@
+01-hej-kaninen  [warm] Hej, kaninen!
+02-stor-skal  [curious] En stor skål. Ska du göra fruktsallad?
+03-vi-raknar  [happy] Kom, vi räknar frukterna!
+04-ett-banan  [happy] Ett! Banan.
+05-tva-apple  [happy] Två! Äpple.
+06-tre-apelsin  [happy] Tre! Apelsin.
+07-fyra-jordgubbe  [playful] Fyra! Jordgubbe.
+08-fem-druvor  [happy] Fem! Druvor.
+09-sex-blabar  [playful] Sex! Blåbär.
+10-sju-citron  [playful] Sju! Citron. Oj, sur!
+11-atta-paron  [happy] Åtta! Päron.
+12-nio-ananas  [happy] Nio! Ananas.
+13-tio-vattenmelon  [happy] Tio! Vattenmelon. Plopp!
+14-tio-frukter  [warm] Tio frukter. En fruktsallad!
+15-ror-ror  [playful] Rör, rör, rör!
+16-vem-kommer  [curious] Hör du? Vem kommer där?
+17-musen-och-grodan  [happy] Musen och grodan! Hej!
+18-mums  [playful] Mums, mums, mums!
+19-hej-da  [warm] Hej då!

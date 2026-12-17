@@ -6,6 +6,7 @@
 //        <scen>-en.mp4, <scen>-en-effekter.wav, stills-en/ (med --staende: <scen>-staende-en.mp4). Utan --en är allt som förut.
 //   node render.mjs <scenmapp> --bara-ljud            -> bara <scen>-effekter.wav (skrivs också efter varje hel rendering)
 //   node render.mjs <scenmapp> --mix [--sist]         -> Gissa i mixarna (?mix, ?sist): <scen>(-liggande)-mix(-sist)(-en).mp4
+//   node render.mjs <scenmapp> --mix --ljudforst      -> Gissa ljudet (?ljudforst): lätet före ritandet, <scen>(-liggande)-mix-ljud(-sist)(-en).mp4
 //   node render.mjs <scenmapp> --liggande             -> Gissa teckningen i 16:9 (1920×1080, ?liggande): <scen>-liggande(-en).mp4, stills-liggande/
 // Sidan hämtas via en liten lokal server från repots rot, så att kit.js kan läsa riggarnas json.
 import { createServer } from 'node:http';
@@ -23,7 +24,8 @@ const flagga = n => { const i = args.indexOf(n); return i < 0 ? undefined : +arg
 const staende = args.includes('--staende') && !!args.splice(args.indexOf('--staende'), 1), [W, H] = staende ? [1080, 1920] : [1920, 1080];
 const liggande = args.includes('--liggande') && !!args.splice(args.indexOf('--liggande'), 1);   // Gissa: ?liggande, samma 1920×1080
 const mix = args.includes('--mix') && !!args.splice(args.indexOf('--mix'), 1);   // Gissa: ?mix, utan intro-replik och hej då
-const sist = args.includes('--sist') && !!args.splice(args.indexOf('--sist'), 1);   // Gissa: ?sist, mixens sista Short behåller hej då
+const sist = args.includes('--sist') && !!args.splice(args.indexOf('--sist'), 1);
+const ljudforst = args.includes('--ljudforst') && !!args.splice(args.indexOf('--ljudforst'), 1);   // Gissa ljudet: ?ljudforst (med --mix), lätet före ritandet   // Gissa: ?sist, mixens sista Short behåller hej då
 const en = args.includes('--en') && !!args.splice(args.indexOf('--en'), 1);   // Gissa: ?en, engelska repliker, <scen>-staende-en.mp4
 const de = args.includes('--de') && !!args.splice(args.indexOf('--de'), 1);   // Gissa: ?de, tyska repliker, <scen>-staende-de.mp4
 const pl = args.includes('--pl') && !!args.splice(args.indexOf('--pl'), 1);   // Gissa: ?pl, polska repliker, <scen>-staende-pl.mp4
@@ -40,7 +42,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': TYP[extname(fil)] || 'application/octet-stream' }); res.end(data); }
   catch { console.error('saknas:', req.url); res.writeHead(404); res.end(); }
 }).listen(0);
-const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html${(p => p ? '?' + p : '')([staende && 'staende', kort && 'kort', liggande && 'liggande', mix && 'mix', sist && 'sist', en && 'en', de && 'de', pl && 'pl'].filter(Boolean).join('&'))}`;
+const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html${(p => p ? '?' + p : '')([staende && 'staende', kort && 'kort', liggande && 'liggande', mix && 'mix', ljudforst && 'ljudforst', sist && 'sist', en && 'en', de && 'de', pl && 'pl'].filter(Boolean).join('&'))}`;
 
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: W, height: H } });
@@ -64,7 +66,7 @@ if (ts.length) {
   console.log(join(STILLS, 'sheet.jpg'));
 } else {
   const { DURATION, SANG: sang, LJUD: ljud = [], OPPEN: oppen } = await p.evaluate(() => ({ DURATION: window.DURATION, SANG: window.SANG, LJUD: window.LJUD, OPPEN: window.OPPEN }));
-  const till = tillArg ?? DURATION, ut = UT ?? join(dir, `${basename(dir)}${staende ? '-staende' : ''}${kort ? '-kort' : ''}${liggande ? '-liggande' : ''}${mix ? '-mix' : ''}${sist ? '-sist' : ''}${X}${fran || tillArg ? `-${fran}-${till}` : ''}.mp4`);
+  const till = tillArg ?? DURATION, ut = UT ?? join(dir, `${basename(dir)}${staende ? '-staende' : ''}${kort ? '-kort' : ''}${liggande ? '-liggande' : ''}${mix ? '-mix' : ''}${ljudforst ? '-ljud' : ''}${sist ? '-sist' : ''}${X}${fran || tillArg ? `-${fran}-${till}` : ''}.mp4`);
   if (LANGD) { console.log(JSON.stringify({ langd: till - fran, fps: FPS, ut, oppen })); process.exit(0); }
   // Ljud: sångbiten (scenens t = 0 är sångens sang[0], tonas ut vid sang[1], sedan tystnad) + effekterna ur kit.ljud,
   // var och en fördröjd till sin tid, −8 dB × vol, loopar kortade med uttoning. Tysta (saknade) effekter hoppas över.

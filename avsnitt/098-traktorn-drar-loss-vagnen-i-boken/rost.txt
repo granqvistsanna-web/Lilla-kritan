@@ -1,0 +1,28 @@
+01-en-bok  [warm] En bok!
+02-vag-vid-hagen  [happy] Titta, en väg vid hagen!
+03-hej-hasten  [happy] Hej, hästen!
+04-vagn-med-applen  [happy] Hästen drar en vagn med äpplen.
+05-fastnade-i-leran  [surprised] Oj! Hjulet fastnade i leran.
+06-drar-och-drar  [curious] Hästen drar och drar …
+07-sitter-fast  [warm] Vagnen sitter fast.
+08-hor-du  [curious] Hör du?
+09-vem-puffar  [curious] Vem puffar så?
+10-en-traktor  [happy] En traktor!
+11-hej-kaninen  [happy] Och kaninen! Hej, kaninen!
+12-kan-du-dra-loss  [warm] Kan du dra loss vagnen?
+13-fram-med-repet  [playful] Fram med repet!
+14-dra-dra  [playful] Dra, dra …
+15-lite-till  [curious] Lite till?
+17-dra-dra-loss  [playful] Dra, dra … loss!
+18-lera-pa-nosen  [surprised] Oj! Kaninen fick lera på nosen!
+19-bra-traktorn  [happy] Traktorn drar. Bra, traktorn!
+20-ett-apple  [happy] Titta! Ett äpple till hästen.
+21-mums-mums  [happy] Mums, mums!
+22-tack  [happy] Tack, traktorn! Tack, kaninen!
+23-hem-till-stallet  [playful] Brum, brum … hem till stallet!
+24-rolig-dag  [warm] Åh, vilken rolig dag vid hagen!
+25-tvatta-nosen  [curious] Vad sa du, kaninen? Ska du tvätta nosen?
+26-bra-ide  [happy] Ja, bra idé!
+27-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+28-hej-da-traktorn  [warm] Hej då, traktorn! Hej då, kaninen!
+29-hej-da-hasten  [happy] Och hej då, hästen! Vi ses!
