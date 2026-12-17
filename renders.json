@@ -1,14 +1,6 @@
 {
- "at": 1797498375,
+ "at": 1797498547,
  "jobb": [
-  {
-   "text": "avsnitt/089-baten-guppar/scener/havet",
-   "vad": "förhandsvisning",
-   "koad": 1797495870,
-   "start": 1797495870,
-   "slut": 1797496052,
-   "kod": 1
-  },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/prov/gaffel",
    "vad": "render",
    "koad": 1797498373,
-   "start": 1797498374
+   "start": 1797498374,
+   "slut": 1797498546,
+   "kod": 0
   }
  ]
 }
