@@ -1,14 +1,6 @@
 {
- "at": 1797531402,
+ "at": 1797531466,
  "jobb": [
-  {
-   "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
-   "vad": "render",
-   "koad": 1797528847,
-   "start": 1797528847,
-   "slut": 1797528916,
-   "kod": 0
-  },
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797531399,
-   "start": 1797531399
+   "start": 1797531399,
+   "slut": 1797531466,
+   "kod": 0
   }
  ]
 }
