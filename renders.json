@@ -1,5 +1,5 @@
 {
- "at": 1797550283,
+ "at": 1797550385,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -20,7 +20,8 @@
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
    "vad": "förhandsvisning",
-   "koad": 1797547099
+   "koad": 1797547099,
+   "start": 1797550385
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -36,14 +37,6 @@
    "koad": 1797547418,
    "start": 1797548179,
    "slut": 1797548831,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797547443,
-   "start": 1797547458,
-   "slut": 1797547485,
    "kod": 0
   },
   {
@@ -115,7 +108,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797548488,
-   "start": 1797550203
+   "start": 1797550203,
+   "slut": 1797550384,
+   "kod": 1
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
