@@ -1,14 +1,6 @@
 {
- "at": 1797524900,
+ "at": 1797524902,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/bil --en",
-   "vad": "render",
-   "koad": 1797524359,
-   "start": 1797524374,
-   "slut": 1797524490,
-   "kod": 0
-  },
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
    "vad": "förhandsvisning",
@@ -117,7 +109,9 @@
    "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
    "vad": "render",
    "koad": 1797524831,
-   "start": 1797524891
+   "start": 1797524891,
+   "slut": 1797524902,
+   "kod": 0
   },
   {
    "text": "avsnitt/079-leoparden-sager-god-natt-i-boken/grind2/p.mjs",
