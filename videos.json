@@ -16149,7 +16149,7 @@
   "duration": 327.8,
   "rendered": "2026-12-14 21:58 (slutrendering i full kvalitet)",
   "file": "avsnitt/064-vintern-i-boken/film/avsnitt-064-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "064 Zima w książeczce (polska)",
   "stills": [
    {
@@ -16158,7 +16158,9 @@
    }
   ],
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/064-pl-1214-2157.mp4",
-  "approved": 1797282685985
+  "approved": 1797282685985,
+  "publish": "2026-12-18 17:00",
+  "youtube": "https://youtu.be/3LxxOI6BfHs"
  },
  "083": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/083-1217-1558.mp4",
