@@ -1,5 +1,5 @@
 {
- "at": 1797497067,
+ "at": 1797497069,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro --en",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kontroll",
-   "koad": 1797497067
+   "koad": 1797497067,
+   "start": 1797497067
   }
  ]
 }
