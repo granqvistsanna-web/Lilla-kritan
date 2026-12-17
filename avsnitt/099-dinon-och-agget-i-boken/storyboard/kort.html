@@ -18,7 +18,7 @@ const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (c
 const $ = id => document.getElementById(id);
 const X = dx => MX + dx * U, Y = dy => MY - dy * U;
 // storlekar i världen: lila dinon 0,24, de små 0,06 (en fjärdedel), äggen 0,07, boet 0,36 brett
-const DH = 0.24, SH = 0.06, AH = 0.07, BW = 0.36;
+const DH = 0.26, SH = 0.085, AH = 0.1, BW = 0.54, BAH = 0.084;   // BAH: äggen i boet
 let D, GD, DS;
 const DTOPP = 161;   // riggens px: kroppens topp (cut/disa-body.png), fötterna i FOTTER
 
@@ -27,7 +27,7 @@ const ans = (L, n = 'glad', k = 0.6, titt) => { const f = L.blanda('neutral', n,
 const pose = (L, n = 'neutral', mer = {}) => ({ ...L.POSE0, ...(L.POSER[n] || {}), ...mer });
 function disa(dx, f, p, o = {}) {
   $(o.lager || 'mitt').appendChild(GD); GD.style.display = '';
-  GD.setAttribute('transform', `translate(${X(dx)} ${Y(o.dy || 0)}) scale(${DS * (o.spegel || 1)} ${DS}) translate(-512 ${-D.FOTTER})`); D.rita(GD, f, p);
+  GD.setAttribute('transform', `translate(${X(dx)} ${Y(o.dy || 0)}) scale(${DS * (o.spegel || 1)} ${DS}) translate(-512 ${-D.FOTTER})`); D.rita(GD, f, Math.max(...p.armar) > 25 ? { ...p, vink: 1 } : p);   // vink 1: den lyfta armen sitter kvar i kroppen (033, Sanna 2026-12-05)
 }
 
 // ---------- de små: tio färger ----------
@@ -37,7 +37,8 @@ const hsl = h => { const r = parseInt(h.slice(1, 3), 16) / 255, g = parseInt(h.s
   if (d) { s = d / (1 - Math.abs(2 * l - 1)); hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hh *= 60; if (hh < 0) hh += 360; } return [hh, s, l]; };
 const rgb = (h, s, l) => { const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
   const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x]; return [(r + m) * 255, (g + m) * 255, (b + m) * 255]; };
-let SMA = [];   // dataURL per färg
+let SMA = [], HUD = [];   // HUD: ansiktets färg, för ögonlocken
+//   // dataURL per färg
 async function bild(url) { const im = new Image(); im.src = url; await im.decode(); return im; }
 async function farga(im, mal) {
   const W = 480, Hh = Math.round(im.height * W / im.width), c = document.createElement('canvas'); c.width = W; c.height = Hh;
@@ -53,7 +54,7 @@ const SW = 1447, SHH = 1500, SBOT = 1483, STOP = 18;
 function liten(dx, dy, i, o = {}) {   // o: blund, ligg (grader), hatt (skalet på huvudet), spegel, lager, s (skala)
   const s = (o.s || 1) * SH * U / (SBOT - STOP), g = el('g', { transform: `translate(${X(dx)} ${Y(dy)}) rotate(${o.ligg || 0}) scale(${s * (o.spegel || 1)} ${s}) translate(${-SW / 2} ${-SBOT})` }, $(o.lager || 'fram'));
   el('image', { href: SMA[i % 10], width: SW, height: SHH }, g);
-  if (o.blund) for (const [x, y] of [[498, 438], [868, 435]]) { el('ellipse', { cx: x, cy: y + 4, rx: 50, ry: 62, fill: FARG[i % 10] }, g);
+  if (o.blund) for (const [x, y] of [[498, 438], [868, 435]]) { el('ellipse', { cx: x, cy: y + 4, rx: 50, ry: 62, fill: HUD[i % 10] }, g);
     el('path', { d: `M${x - 38} ${y} Q${x} ${y + 30} ${x + 38} ${y}`, fill: 'none', stroke: '#2B1D1D', 'stroke-width': 16, 'stroke-linecap': 'round' }, g); }
   if (o.hatt) skal(g, 690, 60, 1.25, i, -8);
   return g;
@@ -70,20 +71,20 @@ function agg(dx, dy, i = 0, o = {}) {   // o: rot, vick (streck), kontur, h, lag
   const id = 'ak' + Math.random().toString(36).slice(2);
   const cp = el('clipPath', { id }, g); el('ellipse', { cx: 310, cy: 440, rx: 292, ry: 392 }, cp);
   el('image', { href: AGG, width: AW, height: AHH }, g);
-  el('ellipse', { cx: 310, cy: 440, rx: 292, ry: 392, fill: ton(FARG[i % 10], 0.62), opacity: 0.45, 'clip-path': `url(#${id})`, style: 'mix-blend-mode:multiply' }, g);
-  for (const [x, y, r] of PRICKAR) el('circle', { cx: x, cy: y, r, fill: ton(FARG[i % 10], 0.25), opacity: 0.8 }, g);
+  el('ellipse', { cx: 310, cy: 440, rx: 292, ry: 392, fill: ton(FARG[i % 10], 0.4), opacity: 0.85, 'clip-path': `url(#${id})`, style: 'mix-blend-mode:multiply' }, g);
+  for (const [x, y, r] of PRICKAR) el('circle', { cx: x, cy: y, r, fill: FARG[i % 10], opacity: 0.95 }, g);
   if (o.spricka) el('path', { d: 'M40 470 L120 420 L190 480 L270 410 L350 480 L430 415 L510 475 L585 430', fill: 'none', stroke: '#3a2a20', 'stroke-width': 16, 'stroke-linejoin': 'round' }, g);
   if (o.vick) for (const sx of [-1, 1]) for (const k of [0, 1]) el('path', { d: `M${310 + sx * (360 + k * 70)} ${330 + k * 40} q${sx * 30} 60 0 120`, fill: 'none', stroke: '#3a2a20', 'stroke-width': 14, 'stroke-linecap': 'round', opacity: 0.7 }, g);
   return g;
 }
 function skal(p, x, y, k, i, rot = 0) {   // överdelen av skalet, sicksack nertill, i ett barns huvud (p är dinons grupp, 1447 px)
   const g = el('g', { transform: `translate(${x} ${y}) rotate(${rot}) scale(${k})` }, p);
-  el('path', { d: 'M-230 40 C-230 -180 230 -180 230 40 L170 10 L110 50 L50 5 L-10 50 L-70 5 L-130 50 L-190 10 Z', fill: ton(FARG[i % 10], 0.8), stroke: '#FFFDF6', 'stroke-width': 18, 'stroke-linejoin': 'round' }, g);
+  el('path', { d: 'M-230 40 C-230 -180 230 -180 230 40 L170 10 L110 50 L50 5 L-10 50 L-70 5 L-130 50 L-190 10 Z', fill: ton(FARG[i % 10], 0.55), stroke: '#FFFDF6', 'stroke-width': 18, 'stroke-linejoin': 'round' }, g);
   for (const [px, py, r] of [[-90, -70, 26], [60, -100, 20], [120, -30, 22]]) el('circle', { cx: px, cy: py, r, fill: ton(FARG[i % 10], 0.25), opacity: 0.8 }, g);
 }
 function underskal(dx, dy, i) {   // underdelen av ett kläckt ägg
-  const s = AH * U / AHH, g = el('g', { transform: `translate(${X(dx)} ${Y(dy)}) scale(${s}) translate(${-AW / 2} ${-AHH})` }, $('fram'));
-  el('path', { d: 'M18 470 L100 420 L180 480 L260 410 L350 480 L430 415 L510 475 L602 430 C620 700 480 830 310 830 C140 830 0 700 18 470 Z', fill: ton(FARG[i % 10], 0.8), stroke: '#FFFDF6', 'stroke-width': 18, 'stroke-linejoin': 'round' }, g);
+  const s = BAH * U / AHH, g = el('g', { transform: `translate(${X(dx)} ${Y(dy)}) scale(${s}) translate(${-AW / 2} ${-AHH})` }, $('fram'));
+  el('path', { d: 'M18 470 L100 420 L180 480 L260 410 L350 480 L430 415 L510 475 L602 430 C620 700 480 830 310 830 C140 830 0 700 18 470 Z', fill: ton(FARG[i % 10], 0.55), stroke: '#FFFDF6', 'stroke-width': 18, 'stroke-linejoin': 'round' }, g);
 }
 
 // ---------- boet ----------
@@ -91,7 +92,7 @@ let BO;   // dinobo 1649 × 1086, boet 28–1622 × 28–1058
 const BOW = 1649, BOH = 1086;
 const bs = () => BW * U / (1622 - 28);
 // äggens platser i boet [dx, dy] (världen, från boets mitt vid foten): två rader, den bakre högre upp
-const IBO = [[-0.115, 0.115], [-0.058, 0.12], [0, 0.122], [0.058, 0.12], [0.115, 0.115], [-0.09, 0.085], [-0.03, 0.088], [0.03, 0.088], [0.09, 0.085], [0.0, 0.07]];
+const IBO = [[-0.173, 0.173], [-0.087, 0.18], [0.0, 0.183], [0.087, 0.18], [0.173, 0.173], [-0.135, 0.128], [-0.045, 0.132], [0.045, 0.132], [0.135, 0.128], [0.0, 0.105]];
 const BURET = 9;   // det burna ägget ligger fram i mitten (IBO[9]) och är det turkosa (färg 0); de andra har färg 1–9
 const AGGFARG = i => i === BURET ? 0 : i + 1;
 function bo(dx, inne) {   // inne(i, x, y): ritar det som ligger på plats i (ägg, skal, dino) mellan boets bakkant och framkant
@@ -105,24 +106,31 @@ function bo(dx, inne) {   // inne(i, x, y): ritar det som ligger på plats i (ä
 const sifr = (dx, dy, n, i) => { const t = el('text', { x: X(dx), y: Y(dy), 'font-family': 'Fredoka, "Comic Sans MS", sans-serif', 'font-weight': 700, 'font-size': 92, 'text-anchor': 'middle',
   fill: FARG[i % 10], stroke: '#fff', 'stroke-width': 16, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, $('ov')); t.textContent = n; };
 // de tio i två rader framför boet (räkningen): [dx, dy], bakre raden lite högre
-const RADER2 = Array.from({ length: 10 }, (_, i) => [(i % 5 - 2) * 0.075 + (i < 5 ? 0 : 0.0375), i < 5 ? 0.035 : 0]);
-const SY = i => i < 5 ? 0.035 + SH + 0.07 : SH + 0.035;   // siffrans baslinje: den bakre radens högre upp, så att de inte krockar
+const RADER2 = Array.from({ length: 10 }, (_, i) => [(i % 5 - 2) * 0.105 + (i < 5 ? -0.026 : 0.026), i < 5 ? 0.055 : 0]);
 
 async function bygg() {
   D = await v2rigg('dinon-disa'); GD = D.figur(512, D.FOTTER, 1, $('mitt')); GD.querySelector('.skugga')?.setAttribute('visibility', 'hidden');
   DS = DH * U / (D.FOTTER - DTOPP);
   const hel = await bild('/assets/karaktarer/dinon-liten/premium/cut/dinon-liten-hel.png');
   SMA = await Promise.all(FARG.map(f => farga(hel, f)));
+  HUD = await Promise.all(SMA.map(async u => { const im = await bild(u), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const q = c.getContext('2d'); q.drawImage(im, 0, 0);
+    const [r, g, b] = q.getImageData(Math.round(683 / SW * im.width), Math.round(400 / SHH * im.height), 1, 1).data; return `rgb(${r},${g},${b})`; }));
   AGG = R + 'agg-abc/cut/agg-abc.png'; BO = R + 'dinobo/cut/dinobo.png';
   AKONTUR = (await (await fetch(R + 'agg-abc/cut/agg-abc-kontur.json')).json()).d;
 }
 
-const HEJ = { armar: [104, 8] }, HEJV = { armar: [8, 104] };
-const AX = 0.16;   // ägget till höger om lila dinon
+const HEJ = { armar: [80, 8] };
+const AX = 0.2;   // ägget till höger om lila dinon
+const SMA2 = { 'sma-tittar': i => ({ spegel: -1 }), 'sma-rader': () => ({}), 'sma-rakna5': i => ({ nr: i < 5, upp: i === 4 }), 'sma-rakna10': i => ({ nr: 1, upp: i === 9 }), 'sma-gaspar': i => ({ blund: i % 2 === 0 }) };
+// de sover på sidan i boet, två rader, alla lutar åt samma håll (mitten i världen; foten räknas bakåt ur vinkeln)
+const SOVER = Array.from({ length: 10 }, (_, i) => [((i % 5) - 2) * (i < 5 ? 0.083 : 0.068), i < 5 ? 0.234 : 0.178]);
+const sover = vakna => SOVER.forEach(([x, y], i) => { const v = i === vakna ? 20 : 72, a = v * Math.PI / 180, h = SH * 0.9 / 2; liten(x - Math.sin(a) * h, y - Math.cos(a) * h, i, { s: 0.9, blund: 1, ligg: v }); });
 window.visa = n => {
   for (const id of ['bak', 'mitt', 'fram', 'ov']) for (const c of [...$(id).children]) if (c !== GD) c.remove();
   GD.style.display = 'none';
   const d = D;
+  const sm = /^(sma-.+)-([bf])$/.exec(n);
+  if (sm) { for (let j = 0; j < 5; j++) { const i = j + (sm[2] === 'f' ? 5 : 0), o = SMA2[sm[1]](i), x = RADER2[i][0], y = o.upp ? 0.02 : 0; liten(x, y, i, o); if (o.nr) sifr(x, y + SH + 0.02, i + 1, i); } return; }
   switch (n) {
     // ---- ägget ----
     case 'agg-kontur': agg(0, 0, 0, { kontur: true }); break;
@@ -131,36 +139,32 @@ window.visa = n => {
     case 'd-hej': disa(0, ans(d, 'glad'), pose(d, 'neutral', HEJ)); agg(AX, 0, 0); break;
     case 'd-nosar': disa(0.03, ans(d, 'nyfiken', 1, [14, 8]), pose(d, 'nar', { armar: [0, 40] })); agg(AX, 0, 0); break;
     case 'd-stoppar': disa(0.08, ans(d, 'forvanad', 1, [14, 6]), pose(d, 'nar')); agg(AX + 0.08, 0, 0, { rot: 20 }); break;
-    case 'd-haller': disa(0, ans(d, 'nyfiken', 1, [12, -6]), pose(d, 'magen', { upp: 0.4 })); agg(0, 0.05, 0, { lager: 'ov', h: 0.065 }); break;
-    case 'd-tan': disa(0, ans(d, 'forvanad', 0.8, [10, 10]), pose(d, 'hoger', { ben: [0, -30], luta: -1.5 })); agg(-0.11, 0, 0); break;
-    case 'd-glad': disa(0, ans(d, 'jatteglad', 1), pose(d)); agg(-0.11, 0, 0); break;
-    case 'd-hurra': disa(0, ans(d, 'jatteglad', 1), pose(d, 'hurra')); agg(-0.11, 0, 0); break;
-    case 'd-puttar': disa(-0.06, ans(d, 'glad', 0.8, [14, 10]), pose(d, 'nar', { armar: [0, 30] })); agg(0.07, 0, 0, { rot: 30 }); break;
+    case 'd-haller': disa(0, ans(d, 'nyfiken', 1, [12, -6]), pose(d, 'magen', { upp: 0.4 })); agg(0, 0.05, 0, { lager: 'ov', h: 0.09 }); break;
+    case 'd-tan': disa(0, ans(d, 'forvanad', 0.8, [10, 10]), pose(d, 'hoger', { ben: [0, -30], luta: -1.5 })); agg(-0.19, 0, 0); break;
+    case 'd-glad': disa(0, ans(d, 'jatteglad', 1), pose(d)); agg(-0.19, 0, 0); break;
+    case 'd-hurra': disa(0, ans(d, 'jatteglad', 1), pose(d, 'neutral', { armar: [76, 76] })); agg(-0.19, 0, 0); break;
+    case 'd-puttar': disa(-0.06, ans(d, 'glad', 0.8, [14, 10]), pose(d, 'nar', { armar: [0, 30] })); agg(0.12, -0.022, 0, { rot: 30 }); break;
     // ---- vid boet (lila dinon till vänster om boet, kortet står i boets x) ----
-    case 'bo-9': bo(0, (i, x, y) => i !== BURET && agg(x, y, AGGFARG(i), { h: 0.055 })); break;
-    case 'bo-lagger': disa(-0.27, ans(d, 'glad', 0.8, [12, 6]), pose(d, 'nar')); bo(0, (i, x, y) => i !== BURET && agg(x, y, AGGFARG(i), { h: 0.055 })); agg(-0.11, 0.1, 0, { h: 0.055, lager: 'ov' }); break;
-    case 'bo-10': disa(-0.27, ans(d, 'jatteglad', 1), pose(d)); bo(0, (i, x, y) => agg(x, y, AGGFARG(i), { h: 0.055 })); break;
-    case 'bo-vick1': disa(-0.27, ans(d, 'nyfiken', 1, [12, 4]), pose(d, 'lyssnar')); bo(0, (i, x, y) => agg(x, y, AGGFARG(i), { h: 0.055, vick: i === BURET, rot: i === BURET ? 10 : 0 })); break;
-    case 'bo-knack': disa(-0.24, ans(d, 'nyfiken', 1, [14, 8]), pose(d, 'lyssnar', { luta: 2.5 })); bo(0, (i, x, y) => agg(x, y, AGGFARG(i), { h: 0.055, vick: i === BURET })); break;
-    case 'bo-klackt1': disa(-0.27, ans(d, 'jatteglad', 1), pose(d)); bo(0, (i, x, y) => i === BURET ? (underskal(x, y, 0), liten(x, y + 0.02, 0, { hatt: 1, s: 0.9 })) : agg(x, y, AGGFARG(i), { h: 0.055 })); break;
-    case 'bo-klackt2': disa(-0.27, ans(d, 'jatteglad', 1), pose(d)); bo(0, (i, x, y) => i === BURET ? (underskal(x, y, 0), liten(x, y + 0.02, 0, { s: 0.9 })) : i === 2 ? (underskal(x, y, AGGFARG(i)), liten(x, y + 0.02, AGGFARG(i), { hatt: 1, s: 0.9 })) : agg(x, y, AGGFARG(i), { h: 0.055 })); break;
-    case 'bo-vickalla': disa(-0.27, ans(d, 'forvanad', 1, [14, 4]), pose(d)); bo(0, (i, x, y) => i === BURET || i === 2 ? (underskal(x, y, AGGFARG(i)), liten(x, y + 0.02, AGGFARG(i), { s: 0.9 })) : agg(x, y, AGGFARG(i), { h: 0.055, vick: 1, rot: i % 2 ? 8 : -8 })); break;
-    case 'bo-alla': disa(-0.27, ans(d, 'jatteglad', 1), pose(d)); bo(0, (i, x, y) => { underskal(x, y, AGGFARG(i)); liten(x, y + 0.02, AGGFARG(i), { s: 0.9, hatt: i % 3 === 0 }); }); break;
+    case 'bo-9': bo(0, (i, x, y) => i !== BURET && agg(x, y, AGGFARG(i), { h: BAH })); break;
+    case 'bo-lagger': disa(-0.38, ans(d, 'glad', 0.8, [12, 6]), pose(d, 'nar')); bo(0, (i, x, y) => i !== BURET && agg(x, y, AGGFARG(i), { h: BAH })); agg(-0.17, 0.15, 0, { h: BAH, lager: 'ov' }); break;
+    case 'bo-10': disa(-0.38, ans(d, 'jatteglad', 1), pose(d)); bo(0, (i, x, y) => agg(x, y, AGGFARG(i), { h: BAH })); break;
+    case 'bo-vick1': disa(-0.38, ans(d, 'nyfiken', 1, [12, 4]), pose(d, 'lyssnar')); bo(0, (i, x, y) => agg(x, y, AGGFARG(i), { h: BAH, vick: i === BURET, rot: i === BURET ? 10 : 0 })); break;
+    case 'bo-knack': disa(-0.34, ans(d, 'nyfiken', 1, [14, 8]), pose(d, 'lyssnar', { luta: 2.5 })); bo(0, (i, x, y) => agg(x, y, AGGFARG(i), { h: BAH, vick: i === BURET })); break;
+    case 'bo-klackt1': disa(-0.38, ans(d, 'jatteglad', 1), pose(d)); bo(0, (i, x, y) => i === BURET ? (underskal(x, y, 0), liten(x, y + 0.028, 0, { hatt: 1, s: 0.9 })) : agg(x, y, AGGFARG(i), { h: BAH })); break;
+    case 'bo-klackt2': disa(-0.38, ans(d, 'jatteglad', 1), pose(d)); bo(0, (i, x, y) => i === BURET ? (underskal(x, y, 0), liten(x, y + 0.028, 0, { s: 0.9 })) : i === 2 ? (underskal(x, y, AGGFARG(i)), liten(x, y + 0.028, AGGFARG(i), { hatt: 1, s: 0.9 })) : agg(x, y, AGGFARG(i), { h: BAH })); break;
+    case 'bo-vickalla': disa(-0.38, ans(d, 'forvanad', 1, [14, 4]), pose(d)); bo(0, (i, x, y) => i === BURET || i === 2 ? (underskal(x, y, AGGFARG(i)), liten(x, y + 0.028, AGGFARG(i), { s: 0.9 })) : agg(x, y, AGGFARG(i), { h: BAH, vick: 1, rot: i % 2 ? 8 : -8 })); break;
+    case 'bo-alla': disa(-0.38, ans(d, 'jatteglad', 1), pose(d)); bo(0, (i, x, y) => { underskal(x, y, AGGFARG(i)); liten(x, y + 0.028, AGGFARG(i), { s: 0.9, hatt: i % 3 === 0 }); }); break;
     // ---- de tio framför boet (egna kort, står framför boet) och lila dinon för sig ----
     case 'bo': bo(0); break;
     case 'd-glad0': disa(0, ans(d, 'jatteglad', 1, [14, 0]), pose(d)); break;
     case 'd-tittar0': disa(0, ans(d, 'glad', 0.8, [14, 4]), pose(d)); break;
     case 'd-nick0': disa(0, ans(d, 'glad', 0.8, [14, 6]), pose(d, 'ner')); break;
-    case 'sma-tittar': RADER2.forEach(([x, y], i) => liten(x, y, i, { spegel: -1 })); break;
-    case 'sma-rader': RADER2.forEach(([x, y], i) => liten(x, y, i)); break;
-    case 'sma-rakna5': RADER2.forEach(([x, y], i) => { liten(x, y + (i === 4 ? 0.02 : 0), i); if (i < 5) sifr(x, SY(i), i + 1, i); }); break;
-    case 'sma-rakna10': RADER2.forEach(([x, y], i) => { liten(x, y + (i === 9 ? 0.02 : 0), i); sifr(x, SY(i), i + 1, i); }); break;
-    case 'sma-gaspar': RADER2.forEach(([x, y], i) => liten(x, y, i, { blund: i % 2 === 0 })); break;
-    case 'bo-sover': disa(-0.27, ans(d, 'glad', 0.8, [10, 6]), pose(d)); bo(0, (i, x, y) => liten(x, y + 0.035, AGGFARG(i), { s: 0.9, blund: 1, ligg: i % 2 ? 78 : -78 })); break;
-    case 'bo-sover-vink': bo(0, (i, x, y) => liten(x, y + 0.035, AGGFARG(i), { s: 0.9, blund: 1, ligg: i === 2 ? 0 : i % 2 ? 78 : -78 })); break;
+    // två kort per läge: den bakre raden (-b, ett till fem) och den främre (-f, sex till tio), så att siffrorna får plats mellan raderna
+    case 'bo-sover': disa(-0.38, ans(d, 'glad', 0.8, [10, 6]), pose(d)); bo(0, i => i || sover(-1)); break;
+    case 'bo-sover-vink': bo(0, i => i || sover(7)); break;
     // ---- lila dinon går, de små efter ----
-    case 'tag': disa(0, ans(d, 'jatteglad', 1), pose(d, 'hoger')); for (let i = 0; i < 10; i++) liten(-0.16 - i * 0.07, i % 2 ? 0.02 : 0, i); break;
-    case 'd-hejda': disa(0, ans(d, 'jatteglad', 1), pose(d, 'neutral', { armar: [115, 8] })); break;
+    case 'tag': disa(0.5, ans(d, 'jatteglad', 1), pose(d, 'hoger')); for (let i = 0; i < 10; i++) liten(0.28 - i * 0.1, i % 2 ? 0.015 : 0, i); break;
+    case 'd-hejda': disa(0, ans(d, 'jatteglad', 1), pose(d, 'neutral', { armar: [80, 8] })); break;
   }
 };
 bygg().then(() => { window.klar = true; }).catch(e => { document.title = 'FEL ' + e.message; console.error(e); });
