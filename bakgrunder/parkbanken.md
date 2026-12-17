@@ -1,5 +1,7 @@
 # Parkbanken
 
+> **Arkiverad 2026-12-17 (Sanna):** används inte i nya avsnitt. Filerna ligger kvar för de färdiga avsnitten.
+
 **Väggfärg:** hallon som tonar till ljusrosa `#D94A72` → `#F49AB4`, mjuk toning inom samma färg · **Golv:** platt vit snö `#FAF8F2` · **Används till:** julavsnitten (utomhus)
 
 En snöig park en ljus vinterdag: gul parkbänk med snö på sitsen längst till vänster, rund snöig buske med röda bär längst till höger. Art direction v2, samma stil som de nya julrummen.

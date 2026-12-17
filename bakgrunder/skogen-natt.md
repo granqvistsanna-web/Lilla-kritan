@@ -1,5 +1,7 @@
 # Skogen på natten
 
+> **Arkiverad 2026-12-17 (Sanna):** används inte i nya avsnitt. Filerna ligger kvar för de färdiga avsnitten.
+
 **Väggfärg:** nattblå `#1F3170` · **Används till:** Godnattsagan (Leoparden Lova)
 
 Skogen 2 på kvällen, 9:16, för Godnattsagan. En djupblå himmel över övre halvan, en rad runda gröna träd vid golvlinjen med ett stort träd längst till vänster, en blek mark och en orange lövhög till höger. Det stora trädet och lövhögen är de två sakerna man säger godnatt till; de finns i bilden (inga egna urklipp). Mitten av marken är tom, där ligger figuren. Månen läggs på i kod (`assets/bakgrunder/nattkullen-saker/mane.png`).

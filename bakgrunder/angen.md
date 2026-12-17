@@ -1,5 +1,7 @@
 # Ängen
 
+> **Arkiverad 2026-12-17 (Sanna):** används inte i nya avsnitt. Filerna ligger kvar för de färdiga avsnitten.
+
 **Väggfärg:** sky blue `#4FB3E8` · **Används till:** blommor, fjärilar, humlor, lek
 
 Gänget träffas här oftast. Fia och Humle bor här.

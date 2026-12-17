@@ -17,7 +17,7 @@ Två bilder från samma skog, med **tre gömställen i varje**:
 | Bild | Bakgrund | Gömställen |
 |---|---|---|
 | Skogen 1 | `assets/bakgrunder/skogen/skogen.png` (= `skogen-krita.png`) | busken, stenen, stocken |
-| Skogen 2, längre in i skogen, med stig | `assets/bakgrunder/skogen-2/skogen-2.png` (= `skogen-2-v2.png`) | lövhögen, trädet, stubben |
+| Skogen 2, längre in i skogen, med stig (**arkiverad 2026-12-17**, inte i nya avsnitt) | `assets/bakgrunder/skogen-2/skogen-2.png` (= `skogen-2-v2.png`) | lövhögen, trädet, stubben |
 
 - Båda är 2752×1536, och golvlinjen ligger på ca 66 % av höjden. Äldre tagningar ligger kvar i mapparna (`skogen-v1` är den släta versionen).
 - Gömställena är urklippta med `cutout.py … 14` (bredare vit kant än standardens 8 px): `assets/bakgrunder/skogen-saker/buske.png`, `sten.png`, `stock.png`, `lovhog.png`, `trad.png`, `stubbe.png`. Alla tagningar ligger i `skogen-saker/original/`.

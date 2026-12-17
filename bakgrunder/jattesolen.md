@@ -1,5 +1,7 @@
 # Jättesolen
 
+> **Arkiverad 2026-12-17 (Sanna):** används inte i nya avsnitt. Filerna ligger kvar för de färdiga avsnitten.
+
 **Väggfärg:** gyllene orange `#F5A33C` (hela bilden, inget golv) · **Sol:** solgul `#F6C21C` · **Används till:** refrängen i 011, "Gul är den gladaste färgen! (Ha-ha!)"
 
 Refrängens fantasiplats, ett medvetet undantag som kolasåshavet i 007 och äppelbacken i 013: en tredje plats utöver himlen och dammen, bara i refrängen (bildplan: [refrang-plan.md](../avsnitt/011-gula-helikoptern/refrang-plan.md)). En platt platta: en färg per yta, glesa kritrispor, nästan ingen struktur.

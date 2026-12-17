@@ -11,7 +11,9 @@ IMG = {".png", ".jpg", ".jpeg", ".webp"}
 DOLD = {"vinterkullen-natt-v3", "vinterkullen-v2", "vinterkullen-v3", "julskogen-v2", "dammen", "busshallplatsen",
         "bondgarden-natt", "badplatsen", "bjornen-bulle",
         "julskogen", "julskogen-v3", "julsovrummet", "julrummet", "vinterkullen-natt", "vinterkullen-natt-v2", "vardagsrummet", "granrummet", "granrummet-tom", "glasskiosken",  # 2026-11-27
-        "bilen-brum", "bussen-bettan", "lammets-rum"}  # 2026-12-05
+        "bilen-brum", "bussen-bettan", "lammets-rum",  # 2026-12-05
+        "vardagsrummet-gult-tom", "skogen-natt", "skogen-2", "rosa-sovrummet-tom", "parkbanken", "angen",
+        "appeltradet-natt", "jattesolen", "julsovrummet-tom", "grinden"}  # 2026-12-17, arkiverade: inte i nya avsnitt
 HUVUD = {  # v2-bilden (godkänd konst i karaktarer/<namn>.md); mappens egen huvudbild är v1
     "ankan-agda": "premium/original/agda-platt.png", "dinon-disa": "premium/original/disa-djup.jpg",
     "fjarilen-fia": "premium/original/fia-platt.png", "grodan-gurra": "premium/original/gurra-platt.png",

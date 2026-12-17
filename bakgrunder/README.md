@@ -4,7 +4,7 @@ Alla platser är byggda på samma sätt: **en färgad vägg och ett vitt golv**,
 
 | Plats | Väggfärg | Fil |
 |---|---|---|
-| Ängen | himmelsblå `#4FB3E8` | [angen.md](angen.md) |
+| Ängen | himmelsblå `#4FB3E8` **Arkiverad 2026-12-17, inte i nya avsnitt.** | [angen.md](angen.md) |
 | Bondgården | solgul `#F6C21C` | [bondgarden.md](bondgarden.md) |
 | Äppelträdet | orange `#F26B1D` (v2 utan träd och träd med bred stam som urklipp: 029) | [appeltradet.md](appeltradet.md) |
 | Dammen | turkos `#2BB7A6` | [dammen.md](dammen.md) |
@@ -22,7 +22,7 @@ Alla platser är byggda på samma sätt: **en färgad vägg och ett vitt golv**,
 | Sjön (v2) | ljusblå himmel, sjöblått vatten, sömlös i sidled, tom platta (006 v2) | [sjon-v2.md](sjon-v2.md) |
 | Bryggan | ljusblå `#A8DCF2` himmel, sjöblått vatten | [bryggan.md](bryggan.md) |
 | Äppelbacken | teal `#2A8C7A`, en lång grön backe med äppelträd, v2 (refrängen i 013) | [appelbacken.md](appelbacken.md) |
-| Jättesolen | gyllene orange `#F5A33C`, inget golv, jättestor sol utan ansikte (refrängen i 011) | [jattesolen.md](jattesolen.md) |
+| Jättesolen | gyllene orange `#F5A33C`, inget golv, jättestor sol utan ansikte (refrängen i 011) **Arkiverad 2026-12-17, inte i nya avsnitt.** | [jattesolen.md](jattesolen.md) |
 | Skogen | blek mint `#BFE6C8`, två bilder med tre gömställen var som egna urklipp (Tittut) | [skogen.md](skogen.md) |
 | Skogen grön | gräsgrön `#5DB85C`, art direction v2, tom platta, tre gömställen som egna urklipp och två grästuvor i förgrunden (Tittut) | [skogen-gron.md](skogen-gron.md) |
 | Lekplatsen | himmelsblå `#4FA3D9`, art direction v2, blekt staket och gunga i plattan, bollen, rutschkanekullen och sandlådan som egna urklipp (Tittut) | [lekplatsen.md](lekplatsen.md) |
@@ -40,8 +40,8 @@ Alla platser är byggda på samma sätt: **en färgad vägg och ett vitt golv**,
 | Julrummet | granggrön vägg, fönster med tom vit insida (snön i kod), röda gardiner, gran och julstrumpor i plattan, gräddvitt golv, 16:9 (julkalendern lucka 6) | [julrummet.md](julrummet.md) |
 | Stranden | ljusblå himmel `#89CFF3`, havet, ljust grå-beige sand (inte gul), v2, tom platta (011) | [stranden.md](stranden.md) |
 | Ängen på natten | djup nattblå `#283C78`, mörkt gräs, blomtuvor nere till vänster och höger, 9:16 (Godnattsagan: Fjärilen Fia) | [angen-natt.md](angen-natt.md) |
-| Äppelträdet på natten | djup nattblå `#243972`, grön mark, äppelträdet vid högra kanten, 9:16 (Godnattsagan, Kanel) | [appeltradet-natt.md](appeltradet-natt.md) |
-| Skogen på natten | nattblå himmel, rad av runda träd, stort träd till vänster, orange lövhög till höger, 9:16 (Godnattsagan) | [skogen-natt.md](skogen-natt.md) |
+| Äppelträdet på natten | djup nattblå `#243972`, grön mark, äppelträdet vid högra kanten, 9:16 (Godnattsagan, Kanel) **Arkiverad 2026-12-17, inte i nya avsnitt.** | [appeltradet-natt.md](appeltradet-natt.md) |
+| Skogen på natten | nattblå himmel, rad av runda träd, stort träd till vänster, orange lövhög till höger, 9:16 (Godnattsagan) **Arkiverad 2026-12-17, inte i nya avsnitt.** | [skogen-natt.md](skogen-natt.md) |
 | Bondgården på natten | ockra vägg under mörk nattblå himmel `#051832`, röd ladugårdsdörr, höhög, 9:16 (Godnattsagan: Lammet Ludde) | [bondgarden-natt.md](bondgarden-natt.md) |
 | Dammen på natten | djup nattblå `#20336D`, grön gräsmark, damm med näckros och vass nere till höger, 9:16 (Godnattsagan, Zebran Zebbe) | [dammen-natt.md](dammen-natt.md) |
 | Vinterkullen | blek vinterhimmel `#C3E1F7`, gräddvit snökulle, snöiga granar längst ut i kanterna, tom mitt, v2, 16:9 (julkalendern) | [vinterkullen.md](vinterkullen.md) |
@@ -54,8 +54,8 @@ Alla platser är byggda på samma sätt: **en färgad vägg och ett vitt golv**,
 | Pulkagården | klar himmelsblå `#4BA3C9`, platt snö, kort staket till vänster, röd kälke till höger, tom mitt, v2, 16:9 (julavsnitt ute) | [pulkagarden.md](pulkagarden.md) |
 | Pulkabacken | klar himmelsblå `#3FA2DC`, snöbacke med krön och granar till vänster, plan snö och staket till höger, v2, 16:9 (039) | [pulkabacken.md](pulkabacken.md) |
 | Julgranen ute | klar violett `#6852D0`, platt snö, snögubbe till vänster, pyntad gran till höger, tom mitt, v2, 16:9 (julavsnitt ute) | [julgranen-ute.md](julgranen-ute.md) |
-| Parkbanken | hallon som tonar till ljusrosa `#D94A72` → `#F49AB4`, platt snö, tom mitt, v2, 16:9 (julavsnitt ute) | [parkbanken.md](parkbanken.md) |
-| Grinden | kungsblå som tonar till klar blå `#1F4FBF` → `#5B8FE0`, platt snö, tom mitt, v2, 16:9 (julavsnitt ute) | [grinden.md](grinden.md) |
+| Parkbanken | hallon som tonar till ljusrosa `#D94A72` → `#F49AB4`, platt snö, tom mitt, v2, 16:9 (julavsnitt ute) **Arkiverad 2026-12-17, inte i nya avsnitt.** | [parkbanken.md](parkbanken.md) |
+| Grinden | kungsblå som tonar till klar blå `#1F4FBF` → `#5B8FE0`, platt snö, tom mitt, v2, 16:9 (julavsnitt ute) **Arkiverad 2026-12-17, inte i nya avsnitt.** | [grinden.md](grinden.md) |
 | Björkdungen | djup turkos som tonar till mint `#1A9490` → `#6CCFC4`, platt snö, tom mitt, v2, 16:9 (julavsnitt ute) | [bjorkdungen.md](bjorkdungen.md) |
 | Granstugan | himmelsblå som tonar till ljusblå `#2F8FD6` → `#7CC4EE`, platt snö, tom mitt, v2, 16:9 (julavsnitt ute) | [granstugan.md](granstugan.md) |
 
@@ -64,3 +64,5 @@ Generera: `python3 verktyg/prompt.py --plats glasskiosken`. Spara i `assets/bakg
 **Tips:** Generera väggen och golvet tomma, och sakerna (moln, träd, skylt) separat. Då kan samma vägg återanvändas och sakerna flyttas eller röra sig lite.
 
 **Ny plats:** välj en väggfärg som inte redan används och följ samma prompt-mall.
+
+**Arkiverade 2026-12-17 (Sanna):** ängen, jättesolen, äppelträdet på natten, skogen på natten, skogen 2, parkbanken, grinden, vardagsrummet gult tom, rosa sovrummet tom och julsovrummet tom används inte i nya avsnitt. Filerna i `assets/bakgrunder/` ligger kvar för de färdiga avsnitten, men syns inte under Assets på feedbacksidan.

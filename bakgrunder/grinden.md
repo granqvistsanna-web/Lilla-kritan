@@ -1,5 +1,7 @@
 # Grinden
 
+> **Arkiverad 2026-12-17 (Sanna):** används inte i nya avsnitt. Filerna ligger kvar för de färdiga avsnitten.
+
 **Väggfärg:** kungsblå som tonar till klar blå `#1F4FBF` → `#5B8FE0`, mjuk toning inom samma färg · **Golv:** platt vit snö `#FAF8F2` · **Används till:** julavsnitten (utomhus)
 
 En snöig trädgårdsgrind: röd grind med grön krans och röd rosett längst till vänster, snöig buske med gul ljusslinga längst till höger. Art direction v2, samma stil som de nya julrummen.

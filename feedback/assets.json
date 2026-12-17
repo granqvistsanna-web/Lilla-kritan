@@ -1561,12 +1561,6 @@
  },
  {
   "typ": "bakgrunder",
-  "name": "angen",
-  "thumb": "assets/bakgrunder/angen.jpg",
-  "src": "../assets/bakgrunder/angen/angen.png"
- },
- {
-  "typ": "bakgrunder",
   "name": "angen-natt",
   "thumb": "assets/bakgrunder/angen-natt.jpg",
   "src": "../assets/bakgrunder/angen-natt/angen-natt.png"
@@ -1594,12 +1588,6 @@
   "name": "appeltradet",
   "thumb": "assets/bakgrunder/appeltradet.jpg",
   "src": "../assets/bakgrunder/appeltradet/appeltradet.png"
- },
- {
-  "typ": "bakgrunder",
-  "name": "appeltradet-natt",
-  "thumb": "assets/bakgrunder/appeltradet-natt.jpg",
-  "src": "../assets/bakgrunder/appeltradet-natt/appeltradet-natt.png"
  },
  {
   "typ": "bakgrunder",
@@ -1705,12 +1693,6 @@
  },
  {
   "typ": "bakgrunder",
-  "name": "grinden",
-  "thumb": "assets/bakgrunder/grinden.jpg",
-  "src": "../assets/bakgrunder/grinden/grinden.jpeg"
- },
- {
-  "typ": "bakgrunder",
   "name": "grona-dorren",
   "thumb": "assets/bakgrunder/grona-dorren.jpg",
   "src": "../assets/bakgrunder/grona-dorren/grona-dorren-v1.jpeg"
@@ -1753,12 +1735,6 @@
  },
  {
   "typ": "bakgrunder",
-  "name": "jattesolen",
-  "thumb": "assets/bakgrunder/jattesolen.jpg",
-  "src": "../assets/bakgrunder/jattesolen/jattesolen.png"
- },
- {
-  "typ": "bakgrunder",
   "name": "julgranen-ute",
   "thumb": "assets/bakgrunder/julgranen-ute.jpg",
   "src": "../assets/bakgrunder/julgranen-ute/julgranen-ute.jpeg"
@@ -1780,12 +1756,6 @@
   "name": "julskogen-saker",
   "thumb": "assets/bakgrunder/julskogen-saker.jpg",
   "src": "../assets/bakgrunder/julskogen-saker/gran.png"
- },
- {
-  "typ": "bakgrunder",
-  "name": "julsovrummet-tom",
-  "thumb": "assets/bakgrunder/julsovrummet-tom.jpg",
-  "src": "../assets/bakgrunder/julsovrummet-tom/julsovrummet-tom.jpeg"
  },
  {
   "typ": "bakgrunder",
@@ -1873,12 +1843,6 @@
  },
  {
   "typ": "bakgrunder",
-  "name": "parkbanken",
-  "thumb": "assets/bakgrunder/parkbanken.jpg",
-  "src": "../assets/bakgrunder/parkbanken/parkbanken.jpeg"
- },
- {
-  "typ": "bakgrunder",
   "name": "pulkabacken",
   "thumb": "assets/bakgrunder/pulkabacken.jpg",
   "src": "../assets/bakgrunder/pulkabacken/pulkabacken.jpeg"
@@ -1909,12 +1873,6 @@
  },
  {
   "typ": "bakgrunder",
-  "name": "rosa-sovrummet-tom",
-  "thumb": "assets/bakgrunder/rosa-sovrummet-tom.jpg",
-  "src": "../assets/bakgrunder/rosa-sovrummet-tom/rosa-sovrummet-tom.jpeg"
- },
- {
-  "typ": "bakgrunder",
   "name": "sjon",
   "thumb": "assets/bakgrunder/sjon.jpg",
   "src": "../assets/bakgrunder/sjon/sjon.png"
@@ -1939,12 +1897,6 @@
  },
  {
   "typ": "bakgrunder",
-  "name": "skogen-2",
-  "thumb": "assets/bakgrunder/skogen-2.jpg",
-  "src": "../assets/bakgrunder/skogen-2/skogen-2.png"
- },
- {
-  "typ": "bakgrunder",
   "name": "skogen-gron",
   "thumb": "assets/bakgrunder/skogen-gron.jpg",
   "src": "../assets/bakgrunder/skogen-gron/skogen-gron.png"
@@ -1954,12 +1906,6 @@
   "name": "skogen-gron-saker",
   "thumb": "assets/bakgrunder/skogen-gron-saker.jpg",
   "src": "../assets/bakgrunder/skogen-gron-saker/barbuske.png"
- },
- {
-  "typ": "bakgrunder",
-  "name": "skogen-natt",
-  "thumb": "assets/bakgrunder/skogen-natt.jpg",
-  "src": "../assets/bakgrunder/skogen-natt/skogen-natt.png"
  },
  {
   "typ": "bakgrunder",
@@ -2014,12 +1960,6 @@
   "name": "vardagsrummet-gult",
   "thumb": "assets/bakgrunder/vardagsrummet-gult.jpg",
   "src": "../assets/bakgrunder/vardagsrummet-gult/vardagsrummet-gult-v1.jpeg"
- },
- {
-  "typ": "bakgrunder",
-  "name": "vardagsrummet-gult-tom",
-  "thumb": "assets/bakgrunder/vardagsrummet-gult-tom.jpg",
-  "src": "../assets/bakgrunder/vardagsrummet-gult-tom/vardagsrummet-gult-tom.jpeg"
  },
  {
   "typ": "bakgrunder",

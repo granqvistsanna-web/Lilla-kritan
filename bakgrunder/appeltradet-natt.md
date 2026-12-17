@@ -1,5 +1,7 @@
 # Äppelträdet på natten
 
+> **Arkiverad 2026-12-17 (Sanna):** används inte i nya avsnitt. Filerna ligger kvar för de färdiga avsnitten.
+
 **Väggfärg:** djup nattblå `#243972` · **Används till:** Godnattsagan (Kaninen Kanel)
 
 Äppelträdet en kväll, 9:16. En djupblå himmel, grön mark längst ner och äppelträdet vid högra kanten med röda äpplen i kronan och två äpplen i gräset. Kronan går ut över bildens högra kant. Himlen är tom: månen (`assets/bakgrunder/nattkullen-saker/mane.png`) läggs dit i kod, högt upp till vänster. Kanel står till vänster om trädet.
