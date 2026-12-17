@@ -1,5 +1,5 @@
 {
- "at": 1797550856,
+ "at": 1797550860,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -166,6 +166,11 @@
    "start": 1797550593,
    "slut": 1797550856,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/bilderbok-outro",
+   "vad": "sätter ihop",
+   "koad": 1797550859
   }
  ]
 }
