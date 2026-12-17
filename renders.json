@@ -1,5 +1,5 @@
 {
- "at": 1797536196,
+ "at": 1797536198,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat",
@@ -114,7 +114,8 @@
   {
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
    "vad": "render",
-   "koad": 1797535834
+   "koad": 1797535834,
+   "start": 1797536195
   },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
