@@ -1,5 +1,5 @@
 {
- "at": 1797541930,
+ "at": 1797542079,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -132,6 +132,11 @@
    "vad": "förhandsvisning",
    "koad": 1797541854,
    "start": 1797541929
+  },
+  {
+   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken/stillbilder.mjs",
+   "vad": "render",
+   "koad": 1797542078
   }
  ]
 }
