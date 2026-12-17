@@ -1,14 +1,6 @@
 {
- "at": 1797497722,
+ "at": 1797497726,
  "jobb": [
-  {
-   "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797494805,
-   "start": 1797494805,
-   "slut": 1797494929,
-   "kod": 0
-  },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/grind2/p.mjs",
    "vad": "render",
    "koad": 1797497720,
-   "start": 1797497720
+   "start": 1797497720,
+   "slut": 1797497726,
+   "kod": 0
   }
  ]
 }
