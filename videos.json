@@ -18249,9 +18249,11 @@
   "duration": 2187.0,
   "rendered": "2026-12-17 20:40 (utkast 2: färgen i alla Gissa teckningen)",
   "file": "produktion/youtube/mix/mix-10/mix-10-utkast-2.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "Mix 10: Alla färgsångerna",
-  "final": true
+  "final": true,
+  "publish": "2026-12-19 12:00",
+  "youtube": "https://youtu.be/u9iVuheMvVs"
  },
  "093": {
   "duration": 174.9,
