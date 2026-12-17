@@ -1,14 +1,6 @@
 {
- "at": 1797528131,
+ "at": 1797528172,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797525374,
-   "start": 1797525375,
-   "slut": 1797526053,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797528129,
-   "start": 1797528129
+   "start": 1797528129,
+   "slut": 1797528172,
+   "kod": 0
   }
  ]
 }
