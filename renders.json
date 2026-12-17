@@ -1,14 +1,6 @@
 {
- "at": 1797521673,
+ "at": 1797521705,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "render",
-   "koad": 1797518266,
-   "start": 1797518266,
-   "slut": 1797518274,
-   "kod": 0
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/mix-10/intro",
    "vad": "render",
    "koad": 1797521673,
-   "start": 1797521673
+   "start": 1797521673,
+   "slut": 1797521704,
+   "kod": 0
   }
  ]
 }
