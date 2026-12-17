@@ -140,6 +140,7 @@ Lugnt ändå: gungan är liten, skutt bara på utvalda ord, inga studsar däreme
 - **Molnen står nästan still i bild** även när kameran går i en båge (Sanna om 085, 2026-12-15: *"have clouds move less in the sky"*): `HDX` i 085:s `angen.js`.
 - **Byter figuren sak i tassen:** zooma in tills figuren är utanför bild, byt där, zooma ut (081 vattenkannan, Sanna: *"maybe zoom in and out"*).
 - Blanda hel, halvnära och nära, och gå hellre närmare än längre bort (Sanna: *"closer crop"*).
+- **Rörlig men lugn** (Sanna om 089, 2026-12-17, efter en kamera som i 087 åkte runt båten och klippte på varje rad: *"a bit more calm"*): högst tre bilder per refräng, varv runt figuren på högst ca 10°, och en lång glidning hellre än ett ryck på varje ord (`LUGN` och `refr()` i 089:s `havet.js`). *(väntar på Sannas ja)*
 - `kamera(cam, VY, { fovGlid: true })`, `KAM.glid()`, `KAM.vy()` och `KAM.irisVid()` ur `uppslag.js`.
 
 ## Världen
@@ -149,6 +150,8 @@ Lugnt ändå: gungan är liten, skutt bara på utvalda ord, inga studsar däreme
 - **Neutralt dagsljus, inte bokens varma ljus** (Sanna om 082, 2026-12-13: *"looks a bit too yellow"*, *"update recept so not all get this yellow glow"*): `ljuset(scen, DAGSLJUS)`, båda ur `uppslag.js`. Bara `ljuset(scen)` ger bokens persikofärgade sol, som gör vitt beige och himlen turkos. Koll: moln, vita kanter och kaninens mage ska se vita ut, inte gräddgula, och himlen blå. Varmt ljus bara när sången handlar om kväll, och då bara i den delen.
 - **En skugga per sak** (Sanna om 082, 2026-12-13: *"shadows are a bit double, both under object and cast to the side"*): behåll den mjuka, ljusa kontaktskuggan under saken (`KSKUGGA`, täckning 0,34 utan svart kärna, Sanna 2026-12-14: *"soften shadows"*) och låt inte mark, väg, kullar, himmel eller pölar ta emot solens skugga (ingen `receiveShadow` på dem). Saker som görs utan `kort()` (korg, fordon, djur) behöver en egen kontaktskugga, annars svävar de.
 
+- **Rena linjer i bakgrunden** (Sanna om 089, 2026-12-17: *"more minimal clean lines in bg"*): en eller två rader kullar i långa linjer, inga lager vars vita kanter korsar varandra, inga täta små streck i vatten eller mark. Vatten får ha kurvor, men långa och stora, inte många små vågor (*"water can be curved but less small curves waves"*, *"a bit too much going on"*). Kullarna får vara höga (*"bg hill should be a bit higher"*).
+- **Väder görs av vädret, inte av figuren** (Sanna om 089: *"maybe wind is blowing sail not mouth"*): vinden är vita kritstreck med en lock, figuren reagerar.
 - **Inga gnistor** (Sanna: *"no sparkles"*).
 - Solen lyser svagt (*"more subtle shine of sun"*).
 - Vita kanter tunna: kaninens var för tjock i 081. Se skillen `vita-kanter`.

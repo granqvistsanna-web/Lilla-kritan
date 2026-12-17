@@ -51,3 +51,6 @@ Alle Geschichten sind selbst gemacht. Neue Folgen kommen regelmäßig.
 | 061 Der Waschbär buddelt im Sand | offentlig 13 dec 2026 | https://youtu.be/7cVnawWVTeI | `avsnitt/061-tvattbjornen-bygger-i-sanden/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
 | Die vier Jahreszeiten (mix) | offentlig 15 dec 2026 | https://youtu.be/tAlbtLY7GnU | `produktion/youtube/mix/jahreszeiten-mix-de/thumbnail/miniatyr-collage-de.png`, inlagd 15 dec 2026 |
 | 062 Sommer im Buch | offentlig 13 dec 2026 | https://youtu.be/ZGqbWM-b_e0 | `avsnitt/062-sommaren-i-boken/thumbnail/miniatyr-bok-de.png`, uppladdad 13 dec 2026 |
+| 080 Der Leopard pflanzt Möhren | offentlig 16 dec 2026 | https://youtu.be/yraSGg6iVNU | `avsnitt/080-leoparden-odlar-morotter-i-boken/thumbnail/miniatyr-bok-de.png`, uppladdad 16 dec 2026 |
+| 075 Der Leopard füttert die Tiere | offentlig 16 dec 2026 | https://youtu.be/ZGnrwQUojic | `avsnitt/075-leoparden-matar-djuren-i-boken/thumbnail/miniatyr-bok-de.png`, uppladdad 16 dec 2026 |
+| Auf dem Bauernhof (mix) | offentlig 16 dec 2026 | https://youtu.be/pHzvR7PrgIg | `produktion/youtube/mix/bauernhof-mix-de/thumbnail/miniatyr-collage-de.png` (titel och minuter uppe, inget nere till höger), uppladdad 16 dec 2026 |

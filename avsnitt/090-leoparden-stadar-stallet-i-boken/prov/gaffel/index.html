@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>090 – rörelseprov: leoparden och högaffeln</title>
+<!-- 090 rörelseprov: leoparden (v2-riggen i 075:s hängselbyxor och halmhatt, som 080) lastar gammalt hö med högaffeln i släpet, två gånger.
+     Stallet och placeringarna ur ../../grind2/boken.js. Ingen line boil (som 076): #figurer ligger utan filter. -->
+<style>
+  html, body { margin: 0; background: #111; overflow: hidden; }
+  canvas#bild { display: block; width: 100vw; height: 100vh; }
+  #kort { position: absolute; left: -99999px; top: 0; visibility: hidden; }
+  #vinjett { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(18, 26, 58, 0.13) 100%); }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<svg id="kort" xmlns="http://www.w3.org/2000/svg" viewBox="-150 -200 1324 1200" width="1324" height="1200">
+  <defs id="defs">
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800">
+      <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
+      <feDisplacementMap id="boilStyrka" in="SourceGraphic" scale="0"/>
+    </filter>
+  </defs>
+  <g><g id="figurer"></g></g>   <!-- ingen line boil (som 076) -->
+</svg>
+<canvas id="bild"></canvas>
+<div id="vinjett"></div>
+<script src="/verktyg/blinka.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script type="module" src="prov.js"></script>
+</body>
+</html>

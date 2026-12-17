@@ -33,3 +33,17 @@ traktorn-ror          [curious] Jakaś rura.
 traktorn-ratt         [happy] Patrz, kierownica!
 traktorn-stort-hjul   [happy] I wielkie koło!
 en-traktor            [happy] Traktor!
+
+# Zimowa mieszanka (vintermixen), 2026-12-16: śnieżynka och rękawiczka, take 1 av 2 (zima-julia-1.mp3).
+snoflingan-vitt     [curious] Coś białego.
+snoflingan-blatt    [curious] Coś niebieskiego.
+snoflingan-gren     [curious] Patrz, gałązka.
+snoflingan-grenar   [curious] Więcej gałązek!
+snoflingan-manga    [happy] Ile gałązek!
+en-snoflinga        [happy] Śnieżynka!
+vanten-rott         [curious] Coś czerwonego.
+vanten-mjukt        [curious] Coś mięciutkiego.
+vanten-prickar      [curious] Białe kropki.
+vanten-kant         [curious] Biały brzeżek.
+vanten-tumme        [happy] Jest kciuk!
+en-vante            [happy] Rękawiczka!

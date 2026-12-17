@@ -17,3 +17,7 @@ mat/spagetti/svar  [happy] Spaghetti!
 mat/spagetti/saga  [playful] Jaki długi makaron!
 mat/hamburgare/svar  [happy] Hamburger!
 mat/hamburgare/saga  [surprised] Ojej, jaki wysoki!
+arstider/pulka/svar  [happy] Sanki!
+arstider/pulka/saga  [playful] Sanki jadą po śniegu!
+arstider/snogubbe/svar  [happy] Bałwanek!
+arstider/snogubbe/saga  [playful] Bałwanek skacze w śniegu!

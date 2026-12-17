@@ -97,7 +97,8 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Röda cykeln (v2) | [cykel-v2.md](cykel-v2.md) | Kritans ABC C, recept 3 |
 | Orangea båten (v2) | [orange-baten-v2.md](orange-baten-v2.md) | 006 v2 |
 | Apelsinen (v2) | [apelsin-v2.md](apelsin-v2.md) | 006 v2 |
-| Bryggan (v2) | [bryggan-v2.md](bryggan-v2.md) | 006 v2 |
+| Bryggan (v2) | [bryggan-v2.md](bryggan-v2.md) | 006 v2, 089 |
+| Gula segelbåten | [segelbat-gul.md](segelbat-gul.md) | 089 |
 | Orange fisken (v2) | [fisk-orange-v2.md](fisk-orange-v2.md) | 006 v2 |
 | Orange fågeln (v2) | [fagel-orange-v2.md](fagel-orange-v2.md) | 006 v2 |
 | Gula fågeln | [fagel-gul.md](fagel-gul.md) | 087 |
@@ -341,3 +342,5 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Musen (fyra ben, rund) | [mus-fyra.md](mus-fyra.md) | 078 |
 | Igelkotten (fyra ben, rund) | [igelkott-fyra.md](igelkott-fyra.md) | 078 |
 | Fågelskrämman | [fagelskramma.md](fagelskramma.md) | 080 |
+| Högaffeln | [hogaffel.md](hogaffel.md) | 090 |
+| Bajshögen | [bajshog.md](bajshog.md) | 090 |

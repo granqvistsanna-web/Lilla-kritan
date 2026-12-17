@@ -1,0 +1,33 @@
+01-en-bok  [warm] En bok!
+02-ett-stall  [happy] Titta, ett stall!
+03-vem-later-sa  [curious] Hör du? Vem låter så?
+04-hej-hasten  [happy] Hästen! Hej, hästen!
+05-hej-asnan  [happy] Och åsnan! Hej, åsnan!
+06-brum-hej-leoparden  [playful] Brum, brum! Hej, leoparden!
+07-gamla-hoet  [surprised] Oj! Titta på det gamla höet.
+08-vill-inte-ata  [warm] Hästen och åsnan vill inte äta det.
+09-stada-stallet  [curious] Ska du städa stallet, leoparden?
+10-hur-lyfta  [curious] Hm … hur ska leoparden lyfta allt höet?
+11-langa-pinnar  [curious] Titta, kritan ritar något med långa pinnar. Vad blir det?
+12-en-hogaffel  [happy] En högaffel! Varsågod, leoparden.
+13-tack-kritan  [happy] Tack, kritan!
+14-lyft-lyft  [playful] Lyft, lyft … i släpet!
+16x-asnan-ater  [surprised] Oj! Åsnan äter det gamla höet!
+17-nej-nej-asnan  [playful] Nej, nej, åsnan! Det är gammalt hö.
+19-tre-lass  [happy] Vi räknar! En, två, tre. Tre lass!
+20-slapet-fullt  [happy] Nu är släpet fullt!
+20b-hasten-bajsade  [happy] Oj! Hästen bajsade!
+20c-ocksa-i-slapet  [warm] Det ska också i släpet.
+21-brum-tipp  [playful] Brum, brum … tipp!
+22-stallet-rent  [happy] Nu är stallet rent!
+23-hungriga  [warm] Men hästen och åsnan är hungriga.
+24-stort-fyrkantigt  [curious] Kritan ritar något stort och fyrkantigt. Vad blir det?
+25-en-hobal  [happy] En höbal! Nytt hö till hästen och åsnan.
+27-lite-ho  [happy] Lite hö till hästen … och lite hö till åsnan!
+28-mums-mums  [happy] Mums, mums! Nytt hö är gott.
+30-rolig-dag  [warm] Åh, vilken rolig dag i stallet!
+31-kora-igen  [curious] Vad sa du, leoparden? Ska du köra traktorn igen?
+32-bra-ide  [happy] Ja, bra idé!
+33-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+34-hej-da-hasten-asnan  [warm] Hej då, hästen! Hej då, åsnan!
+35-hej-da-leoparden  [happy] Och hej då, leoparden! Vi ses!

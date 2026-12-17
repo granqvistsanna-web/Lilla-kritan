@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 080 Der Leopard pflanzt Möhren
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-080-de.mp4` (5:08, med det tyska prenumerera-kortet *Abonnieren*). Miniatyr: `thumbnail/miniatyr-bok-de.png`. Ej uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-080-de.mp4` (5:08, med det tyska prenumerera-kortet *Abonnieren*). Miniatyr: `thumbnail/miniatyr-bok-de.png`. Uppladdad och offentlig 16 dec 2026: https://youtu.be/yraSGg6iVNU (spellistor Alle Folgen och Geschichten aus dem Pop-up-Buch).
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och djuren svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Kommer också i mixen *Auf dem Bauernhof* (`produktion/youtube/mix/bauernhof-mix-de/`).
 

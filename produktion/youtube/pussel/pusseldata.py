@@ -268,6 +268,8 @@ FILMER = {
     'pussel-bauernhof-1': ['faret', 'honan-bok'],   # tyska mixen Auf dem Bauernhof (2026-12-16): mix 9:s sex pussel, två per skarv
     'pussel-bauernhof-2': ['kycklingen', 'traktorn-svar'],
     'pussel-bauernhof-3': ['fagelskramman', 'ladugarden'],
+    'pussel-zima-1': ['snoflingan'],   # polska vintermixen Zima w książeczce (2026-12-16), före 072
+    'pussel-zima-2': ['vanten'],   # samma mix, före 066 (vanten)
     'pussel-lucka-10': ['julgranen', 'snogubben', 'julklappen'],   # julkalenderns lucka 10 (Sanna 2026-11-19: ett till julpussel)   # julkalenderns lucka 13 (Sanna 2026-11-17: tre pussel i stället för Lucia)
 }
 
