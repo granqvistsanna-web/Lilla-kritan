@@ -1,5 +1,5 @@
 {
- "at": 1797545244,
+ "at": 1797545314,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797542381,
    "start": 1797542381,
    "slut": 1797544620,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797544164,
-   "start": 1797544360,
-   "slut": 1797544368,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797545078,
-   "start": 1797545243
+   "start": 1797545243,
+   "slut": 1797545313,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
