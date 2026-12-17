@@ -1,5 +1,5 @@
 {
- "at": 1797495955,
+ "at": 1797495957,
  "jobb": [
   {
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797495955
+   "koad": 1797495955,
+   "start": 1797495955
   }
  ]
 }
