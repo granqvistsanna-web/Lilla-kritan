@@ -47,6 +47,12 @@ Don't:
 - Don't rim background plates, or clouds and islands painted into the plate (a cloud that is its own cut-out image, as in the godnattsagor, does get a rim), or things already inside a white sticker disc (the stickers in an arc).
 - Don't change a locked character's image to change its rim. The code rim goes on top.
 
+## 3D things in the three.js scenes (100)
+
+3D models and shapes (Sculta GLB, boxes, balls) get the same rule from `produktion/three-rum/popupbok/kant3d.js` (Sanna 2026-12-17 on 100: "white rims to 3d objects to be more consistent"). See `avsnitt/100-kulan-rullar-i-boken/scener/boken/boken.js`:
+- `const KANT = kant3d(DOF)` after `djupskarpa`, `KANT.lagg(group)` once per thing, and `KANT.satt(cam)` every frame before rendering.
+- One group = one rim. `utom: [part]` leaves out a part that gets its own rim (the bell on its post). `med: id` shares a rim between things that touch (the fallen bricks), otherwise stray white lines show where they meet.
+
 ## Baked rims in v2 code scenes (013)
 
 013's scenes (`storyboard-v2/scen-kit.js`) don't load `kant.js`: the rim is baked into each cut-out with `verktyg/tunn_kant.py N file.png`, which recomputes the rim as exactly N px around the colour.

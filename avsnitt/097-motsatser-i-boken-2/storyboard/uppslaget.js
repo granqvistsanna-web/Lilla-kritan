@@ -10,7 +10,7 @@ export const SKUGGTRAD = [0.2, -0.12];   // [x, z]
 export const RK = [-0.12, 0.08, 0.26];        // rutschkanan v2 (Flow 17/12, tagning 3, vald av Sanna): stegen till höger, kanan slutar i sandlådans högra del
 const P = '/produktion/three-rum/popupbok/bilder/';
 // solens ansikte (som 065 och 067): skivan i (512, 512) i sol-bok.png
-function solAnsikte(i) {
+export function solAnsikte(i) {
   const c = duk(i.width, i.height), x = c.getContext('2d'), cx = 433, cy = 434; x.drawImage(i, 0, 0);
   x.translate(512, 512); x.scale(1.37, 1.37); x.translate(-cx, -cy); x.lineCap = 'round';
   x.fillStyle = 'rgba(236,92,96,0.5)'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 128, cy + 50, 42, 28, 0, 0, 7); x.fill(); }
@@ -53,7 +53,7 @@ export async function byggLekplatsen(SC) {
   // solen: den sista i SOLMOLN (0,5 hög i (0,62; 1,05) på pärmen). Konturen ligger strax framför, i samma storlek
   // solen med glatt ansikte (Sanna 17/12, 0:37 "add happy face to sun"), samma ansikte som 065 och 067
   const SOL = U.SOLMOLN.at(-1), SOLK = U.pa(await teckning(P + 'sol-bok'), 0.5, 0.62, 1.05, 0.03);
-  SOL.material.map = tex(trim(solAnsikte(await bild(P + 'sol-bok.png')))); SOL.material.needsUpdate = true;
+  const SOLBILD = solAnsikte(await bild(P + 'sol-bok.png')); SOL.material.map = tex(trim(SOLBILD)); SOL.material.needsUpdate = true;   // SOLBILD: hela bilden, till kritans teckning i scenen (grind 6)
   const VY = {
     hel: () => [v3(0.0, 0.52, 2.15), v3(0.0, 0.34, -0.05), 33],
     halv: g => [v3(g, 0.42, 1.4), v3(g, 0.27, 0.1), 28],
@@ -65,5 +65,5 @@ export async function byggLekplatsen(SC) {
     skugga: () => [v3(0.06, 0.38, 1.3), v3(0.06, 0.18, 0.1), 29],     // rutschkanan och skuggan bredvid den
     ut: () => [v3(0.0, 0.58, 2.3), v3(0.0, 0.38, 0), 33],
   };
-  return { ...U, K, GARD, SAND, RUTSCH, SOL, SOLK, VY };
+  return { ...U, K, GARD, SAND, RUTSCH, SOL, SOLK, SOLBILD, VY };
 }

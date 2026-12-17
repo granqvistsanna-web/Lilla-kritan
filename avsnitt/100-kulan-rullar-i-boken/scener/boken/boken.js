@@ -42,8 +42,9 @@ const TITEL = await titeln(scen, 'Kulan rullar', 0.44, '#E5302A', 3); TITEL.G.po
 // rutschkanan (gul, en färg, ingen vit kant): stege, plattform, en ränna som böjer ner till en kort fot. Kulan rullar i rännan (z = KZ)
 const RBR = 0.1, RZ = ZC + 0.02, KZ = RZ;
 const RUTSCH = (() => { const GUL = kritMat('#F6C531'), MORK = kritMat(ton('#F6C531', -0.12)), g = new THREE.Group(); g.name = 'rutschkanan';
-  const profil = (over, under, x0 = -1.37, x1 = RXE) => { const sh = new THREE.Shape(), n = 40, X = i => x0 + (x1 - x0) * i / n;
-    sh.moveTo(X(0), rutschY(X(0)) + over); for (let i = 1; i <= n; i++) sh.lineTo(X(i), rutschY(X(i)) + over);
+  const profil = (over, under, x0 = -1.37, x1 = RXE) => { const sh = new THREE.Shape(), n = 80, X = i => x0 + (x1 - x0) * i / n;
+    const ov = x => over * Math.min(1, (x1 - x) / 0.045) ** 0.5;   // sidokanterna rundas av ner mot foten, så att kanten inte får trappsteg där (Sanna om 0:26)
+    sh.moveTo(X(0), rutschY(X(0)) + ov(X(0))); for (let i = 1; i <= n; i++) sh.lineTo(X(i), rutschY(X(i)) + ov(X(i)));
     for (let i = n; i >= 0; i--) sh.lineTo(X(i), rutschY(X(i)) - under); return sh; };
   const ex = (sh, d) => new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 1 });
   const bad = skugga(new THREE.Mesh(ex(profil(0, 0.012), RBR), GUL)); bad.position.z = -RBR / 2; g.add(bad);
@@ -52,7 +53,7 @@ const RUTSCH = (() => { const GUL = kritMat('#F6C531'), MORK = kritMat(ton('#F6C
   const sken = (a, b, r, m) => { const d = v3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), c = skugga(new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 12), m));
     c.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); c.quaternion.setFromUnitVectors(v3(0, 1, 0), d.normalize()); g.add(c); };
   for (const sz of [-1, 1]) { sken([SB[0], 0, sz * 0.055], [ST[0], RH + 0.07, sz * 0.055], 0.007, MORK); sken([RXE - 0.25, 0, sz * 0.055], [RXE - 0.25, rutschY(RXE - 0.25), sz * 0.055], 0.006, MORK); }
-  for (let i = 1; i <= 5; i++) { const f = i / 6, x = SB[0] + (ST[0] - SB[0]) * f, y = RH * f; sken([x, y, -0.055], [x, y, 0.055], 0.0055, MORK); }
+  for (let i = 1; i <= 5; i++) { const f = i / 6, y = RH * f, x = SB[0] + (ST[0] - SB[0]) * y / (RH + 0.07); sken([x, y, -0.055], [x, y, 0.055], 0.0055, MORK); }
   const plat = skugga(new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.012, RBR + 0.012), GUL)); plat.position.set(-1.34, RH - 0.006, 0); g.add(plat);
   g.position.set(0, Y0, RZ); scen.add(g); return g; })();
 // bron: kortet 0,045 bakom kulans väg (kulan går aldrig in i kortet); däcket i bana.mjs. Kritan ritar den
@@ -80,13 +81,14 @@ function kulTex(farg, rand) { const c = duk(256, 128), x = c.getContext('2d'); x
   x.fillStyle = rand; for (const u of [40, 168]) x.fillRect(u, 0, 26, 128); x.fillStyle = ton(farg, -0.06); x.fillRect(0, 118, 256, 10); return tex(c); }
 function klot(r, farg, rand, namn) { const g = new THREE.Group(), m = skugga(new THREE.Mesh(new THREE.SphereGeometry(r, 40, 24), new THREE.MeshLambertMaterial({ map: kulTex(farg, rand) })));
   g.add(m); g.name = namn; scen.add(g); return { g, m, r }; }
-const KULA = klot(0.035, '#E5302A', '#F6C531', 'kulan'), BOLL = klot(0.042, '#2F6FD6', '#FFFFFF', 'bollen');
+// kulan helt röd, utan gul rand (Sanna 2026-12-17 om 0:26: "remove yellow from ball"); randen bara lite mörkare röd, så att man ser att den rullar
+const KULA = klot(0.035, '#E5302A', ton('#E5302A', -0.1), 'kulan'), BOLL = klot(0.042, '#2F6FD6', '#FFFFFF', 'bollen');
 
 // ---- brickorna och gungbrädan (provet, 0,2 åt höger) ----
 const SH = 0.2, H = 0.22, TH = 0.032, W = 0.11, AVST = 0.14, FARGER = ['#E8483B', '#F28C28', '#F6C531', '#4BB35E', '#3B7FD9'];
 function bricktex(farg) { const c = duk(160, 320), x = c.getContext('2d'); x.fillStyle = '#FBF7EE'; x.fillRect(0, 0, 160, 320);
-  x.beginPath(); x.roundRect(10, 10, 140, 300, 14); x.fillStyle = farg; x.fill();
-  x.lineWidth = 7; x.strokeStyle = ton(farg, -0.09); x.globalAlpha = 0.55; x.beginPath(); x.roundRect(13, 13, 134, 294, 12); x.stroke(); return tex(c); }
+  x.beginPath(); x.roundRect(7, 7, 146, 306, 14); x.fillStyle = farg; x.fill();
+  x.lineWidth = 7; x.strokeStyle = ton(farg, -0.09); x.globalAlpha = 0.55; x.beginPath(); x.roundRect(10, 10, 140, 300, 12); x.stroke(); return tex(c); }
 const BRICKOR = FARGER.map((f, i) => { const g = new THREE.BoxGeometry(TH, H, W); g.translate(-TH / 2, H / 2, 0);
   const yta = new THREE.MeshLambertMaterial({ map: bricktex(f) }), kant = new THREE.MeshLambertMaterial({ color: ton(f, -0.05) });
   const m = skugga(new THREE.Mesh(g, [yta, yta, kant, kant, kant, kant])); m.name = `bricka ${i + 1}`; const e = -0.55 + SH + i * AVST + TH / 2; m.position.set(e, Y0, ZC); scen.add(m);
@@ -127,13 +129,16 @@ const R2 = rullning(STOPP, TRAFF, PUTT[1] + 0.05, S('16a'), { bro: true, v0: 0.8
 const HIT2 = S('27a') + FARG[0] - 0.05;   // röda brickan välter på "röd"
 const R3 = rullning(TOPP, TRAFF, S('25') + 0.05, HIT2, { bro: true, v0: 0.3, ankare: [RXE + 0.03, S('26') + 0.25] });
 const HIT1 = R2.T1, STUDS = 0.025;
+// kritan ritar kulan en bit ovanför rutschkanan; när den fyllts faller den ner (som tyngden) och studsar en gång (Sanna om 0:13: "draw it a bit higher and then it drops down")
+const FALL = { h: 0.065, t0: S('04') + 0.35, d: 0.36, studs: 0.016, sd: 0.26 }; FALL.t1 = FALL.t0 + FALL.d;
+const fall = t => t < FALL.t0 ? FALL.h : t < FALL.t1 ? FALL.h * (1 - ((t - FALL.t0) / FALL.d) ** 2) : FALL.studs * Math.sin(PI * k01((t - FALL.t1) / FALL.sd));
 const vick = (t, t0, t1, a = 0.004) => a * Math.sin(2 * PI * 1.7 * (t - t0)) * bump(t0, t1, t, 0.25);
 const VICK = [[S('05'), S('05') + 1.6], [PUTT[0] - 0.7, PUTT[0] - 0.1], [S('08') + 0.6, S('08') + 1.5], [PUTT[1] - 0.7, PUTT[1] - 0.1], [S('33') + 0.2, S('33') + 1.1]];
 // [x, y över sidan, båglängd]
 function kulan(t) {
   let x, y = RK, s = 0, v = VICK.reduce((a, [t0, t1]) => a + vick(t, t0, t1), 0);
   if (t < NOLL) {
-    if (t < R1.T0) ({ x, y, s } = R1.vid(t));
+    if (t < R1.T0) { ({ x, y, s } = R1.vid(t)); y += fall(t); }
     else if (t < R1.T1) ({ x, y, s } = R1.vid(t));
     else if (t < R2.T0) { x = STOPP; s = R1.S1; }
     else if (t < HIT1) { const p = R2.vid(t); x = p.x; y = p.y; s = R1.S1 + p.s; }
@@ -197,19 +202,18 @@ const hinkVinkel = t => LAND.reduce((a, l) => a + 0.03 * Math.sin(PI * k01((t - 
 const KR = kritan(cam), { skarm } = KR, KS = KRITAN.SKALA_SCEN * 1.25;
 const KULBILD = (() => { const c = duk(256, 256), x = c.getContext('2d'); x.fillStyle = '#FFF'; x.beginPath(); x.arc(128, 128, 124, 0, 7); x.fill();
   x.save(); x.beginPath(); x.arc(128, 128, 114, 0, 7); x.clip(); x.fillStyle = '#E5302A'; x.fillRect(0, 0, 256, 256);
-  x.fillStyle = '#F6C531'; x.beginPath(); for (let i = 0; i <= 40; i++) { const th = PI * i / 40; x.lineTo(128 - 0.56 * 114 * Math.sin(th), 128 - 114 * Math.cos(th)); }
+  x.fillStyle = ton('#E5302A', -0.1); x.beginPath(); for (let i = 0; i <= 40; i++) { const th = PI * i / 40; x.lineTo(128 - 0.56 * 114 * Math.sin(th), 128 - 114 * Math.cos(th)); }
   for (let i = 40; i >= 0; i--) { const th = PI * i / 40; x.lineTo(128 + 0.035 * 114 * Math.sin(th), 128 - 114 * Math.cos(th)); } x.fill(); x.restore(); return c.toDataURL(); })();
-const KULIMG = await bild(KULBILD), KULDRAG = ['M128 9 A119 119 0 1 1 127.9 9', 'M128 14 A64 114 0 0 0 128 242', 'M132 14 Q133 128 132 242'];
+const KULIMG = await bild(KULBILD), KULDRAG = ['M128 9 A119 119 0 1 1 127.9 9'];   // bara ringen, inget mönster (Sanna 2026-12-17 om 0:13)
 const KULYTA = new THREE.Mesh(new THREE.PlaneGeometry(2 * RK, 2 * RK), new THREE.MeshBasicMaterial({ map: tex(KULIMG), transparent: true })); KULYTA.visible = false; scen.add(KULYTA);
 { const [x, y] = kulan(0); KULYTA.position.set(x, Y0 + y, KZ + RK); }
-const KULFYLL = [S('04') - 0.4, S('04') + 0.1];
+const KULFYLL = [S('04') - 0.4, S('04') + 0.1];   // fylls i luften, faller i FALL
 KR.teckning('kula', KULBILD, KULDRAG, ruta(KULIMG), KULYTA, { in: [S('03') + 0.1, S('03') + 0.5], rit: [S('03') + 0.55, S('03') + 2.4], vanta: [S('03') + 2.5, KULFYLL[0] - 0.05], ut: [S('04') + 0.3, S('04') + 1.1] },
   KULFYLL, [150, -130], { gnista: 30 });
-// bron: konturen ur bro-tra-kontur.json, plus däckets bakkant mellan stolparna och två plankskarvar (bildens px)
-const dackPx = x => 753 - 415 * Math.sin(PI * (x - 1) / 1672) ** 0.7;
-const BRODRAG = [...await kontur(R_ + 'bro-tra/cut/bro-tra-kontur.json'),
-  'M' + Array.from({ length: 23 }, (_, i) => { const x = 560 + i * 25; return `${x} ${dackPx(x).toFixed(0)}`; }).join(' L'),
-  ...[700, 980].map(x => `M${x} ${(dackPx(x) + 8).toFixed(0)} L${x - (x - 837) * 0.08} ${(dackPx(x) + 140).toFixed(0)}`)];
+// bron: brons delar (bro-drag.json, bildens px)
+// sedan 2026-12-17 kväll brons linjer mätta på den bruna bron, inte på klistermärkets vita kant (Sanna om 0:40: "better drawing of bro", två gånger):
+// ytterkonturen, öppningarna under räcket, däckets framkant och de främre stolparnas innersidor (bro-drag.py)
+const BRODRAG = await (await fetch(new URL('./bro-drag.json', import.meta.url))).json();
 const BROFYLL = [S('11') - 0.6, S('11') + 0.1];
 KR.teckning('bro', R_ + 'bro-tra/cut/bro-tra.png', BRODRAG, ruta(BROIMG), BROK.m, { in: [S('10') + 0.3, S('10') + 0.7], rit: [S('10') + 0.75, S('10') + 3.3], vanta: [S('10') + 3.4, BROFYLL[0] - 0.05], ut: [S('12') + 1.5, S('12') + 2.3] },
   BROFYLL, [230, -200]);
@@ -227,19 +231,25 @@ function putt(t, n0) {
 // ---- glimt: ett mjukt sken och krit-gnistor på ordet ----
 const GLOD = (() => { const c = duk(256, 256), q = c.getContext('2d'), g = q.createRadialGradient(128, 128, 0, 128, 128, 128);
   g.addColorStop(0, 'rgba(255,246,200,0.95)'); g.addColorStop(0.35, 'rgba(255,232,150,0.45)'); g.addColorStop(1, 'rgba(255,230,150,0)'); q.fillStyle = g; q.fillRect(0, 0, 256, 256); return tex(c); })();
-const B5 = ['b0', 'b1', 'b2', 'b3', 'b4'];
+const B5 = ['b0', 'b1', 'b2', 'b3', 'b4'], LYS = FARGER.map(f => new THREE.Color(f));   // brickan lyser i sin egen färg (vitt gjorde den röda rosa)
 const GLIMT = [['kula', S('04') + 0.1, false], ['bro', S('11') + 0.1, false], ...B5.map((b, i) => [b, S('18a') + TAL[i]]), ...B5.map(b => [b, S('19') + 0.05]),
   ['kula', S('25') + 0.7], ['rutsch', R3.nar(RXE) + 0.05], ...B5.map((b, i) => [b, S('27a') + FARG[i]]), ['boll', S('28') + 0.85],
   ...B5.map(b => [b, S('31') + 0.25]), ['boll', S('32') + 0.25], ['kula', S('33') + 0.25]];
-const SKEN = Object.fromEntries([...new Set(GLIMT.map(g => g[0]))].map(n => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOD, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-  const r = n === 'bro' || n === 'rutsch' ? 0.42 : n[0] === 'b' && n !== 'boll' ? 0.2 : 0.16; s.scale.set(r, r, 1); scen.add(s); return [n, s]; }));
+const arBricka = n => n[0] === 'b' && n !== 'boll';
+const SKEN = Object.fromEntries([...new Set(GLIMT.map(g => g[0]))].filter(n => !arBricka(n)).map(n => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOD, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  const r = n === 'bro' ? 0.26 : n === 'rutsch' ? 0.3 : 0.13; s.scale.set(r, r, 1); scen.add(s); return [n, s]; }));
 
 ljuset(scen, DAGSLJUS);
 const DOF = djupskarpa(SC);
 // vit kant runt alla 3D-saker (kant3d.js, 3 px + 1 % av höjden i bild). Klockan, knappen och plankan får egna, så att de syns mot stolpen och foten
 const KANT = kant3d(DOF);
 KANT.lagg(RUTSCH); KANT.lagg(STOLPE, { utom: [KNAPP, KLOCKA, KOLV] }); for (const g of [KNAPP, KLOCKA, KOLV, HINK]) KANT.lagg(g);
-KANT.lagg(PLG, { utom: [PL] }); KANT.lagg(PL); for (const b of BRICKOR) KANT.lagg(b.m); for (const k of [KULA, BOLL]) KANT.lagg(k.g, { min: 0.09 * k.r });
+KANT.lagg(PLG, { utom: [PL] }); KANT.lagg(PL); { const id = KANT.lagg(BRICKOR[0].m); for (const b of BRICKOR.slice(1)) KANT.lagg(b.m, { med: id }); }   // brickorna en gemensam: mellan dem räcker bildens egen kant
+// kulan och bollen: en vit skiva i klotets mitt, vänd mot kameran, så att kanten är en jämn ring runt klotet. Det som står framför
+// (rännans kant, hinken) döljer den som klotet, och den drar aldrig ut längs rännan som skalet gjorde
+const RINGAR = [KULA, BOLL].map(k => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshBasicMaterial({ color: '#FFFDF6' })); m.name = 'kant ' + k.g.name; scen.add(m); return [k, m]; });
+function ringar() { for (const [k, m] of RINGAR) { m.visible = k.g.visible; if (!m.visible) continue; k.g.getWorldPosition(m.position); m.quaternion.copy(cam.quaternion);
+  const d = cam.position.distanceTo(m.position), px = 1080 / (2 * d * Math.tan(cam.fov * PI / 360)); m.scale.setScalar(k.r * Math.max(k.g.scale.x, k.g.scale.y) + 3 / px + 0.02 * k.r); } }
 
 async function bildruta(t) {
   TITEL.G.visible = t < S('02') + 2.6;
@@ -263,7 +273,9 @@ async function bildruta(t) {
   // glimtarna
   const plats = { kula: () => KULA.g.position, boll: () => BOLL.g.position, bro: () => v3(XB, Y0 + 0.08, BROZ + 0.03), rutsch: () => v3((RX0 + RX1) / 2, Y0 + rutschY((RX0 + RX1) / 2) + 0.03, RZ),
     ...Object.fromEntries(BRICKOR.map((b, i) => ['b' + i, () => { const [x, y] = topp(b.e, th[i]); return v3((b.e + x) / 2, Y0 + y * 0.55, ZC + 0.06); }])) };
-  for (const [n, s] of Object.entries(SKEN)) { const op = Math.max(0, ...GLIMT.filter(g => g[0] === n).map(([, t0]) => bump(t0, t0 + 0.9, t, 0.25))); s.visible = op > 0.01; if (s.visible) { s.position.copy(plats[n]()); s.material.opacity = op; } }
+  for (const [n, s] of Object.entries(SKEN)) { const op = Math.max(0, ...GLIMT.filter(g => g[0] === n).map(([, t0]) => bump(t0, t0 + 0.9, t, 0.25))); s.visible = op > 0.01; if (s.visible) { s.position.copy(plats[n]()); s.material.opacity = 0.75 * op; } }
+  BRICKOR.forEach((b, i) => { const op = Math.max(0, ...GLIMT.filter(g => g[0] === 'b' + i).map(([, t0]) => bump(t0, t0 + 0.9, t, 0.25)));
+    for (const m of new Set([].concat(b.m.material))) m.emissive.copy(LYS[i]).multiplyScalar(0.3 * op); });
   scen.updateMatrixWorld(true);
   // overlay: kritan, gnistorna och siffrorna (klistermärken, rad 18–19)
   KULYTA.position.set(kx, Y0 + ky, KZ + RK); KULYTA.updateMatrixWorld();
@@ -272,7 +284,7 @@ async function bildruta(t) {
   if (t > S('18a') - 0.2 && t < S('20')) BRICKOR.forEach((b, i) => { const [x, y] = topp(b.e, th[i]), [sx, sy] = skarm(v3((b.e + x) / 2, Y0 + y + 0.055, ZC + 0.06));
     ov += klistermarke(t, { x: sx, y: sy, d: 96, t0: S('18a') + TAL[i], t1: S('19') + L_('18') + 0.5, siffra: String(i + 1), tilt: [-5, 4, -3, 5, -4][i] }); });
   $('ov').innerHTML = ov;
-  KANT.satt(cam); DOF.fokus(KAM.aktiv(t)); DOF.komp.render();
+  ringar(); KANT.satt(cam); DOF.fokus(KAM.aktiv(t)); DOF.komp.render();
 }
 
 // ---- kameran: storyboardens vyer, lugna glidningar mellan stoppen; klipp bara i kritövergången (NOLL) ----
@@ -289,12 +301,13 @@ const BLUR = { titel: 0.002, kulan: 0.006, hel: 0.003, hel2: 0.003, brickor: 0.0
 scen.updateMatrixWorld(true);
 const KAM = kamera(cam, VY, { fovGlid: true, blur: n => BLUR[n] ?? 0.003 }), { glid } = KAM;
 const GLIDER = { '02': [0.1, 2.6], '33': [-0.2, 1.6], '03': [-1.0, 1.4], '07': [0.2, 2.2], '08': [0, 1.6], '09': [0, 1.3], '10': [-0.8, 1.1], '14': [0.3, 2.2], '15': [0.3, 2.2], '17': [0, 1.5],
-  '20': [-0.9, 1.0], '21': [0.3, 1.4], '22': [-0.3, 1.2], '25': [0, 2.4], '27a': [-1.6, 2.0], '28': [-0.6, 1.2], '29': [0.4, 1.8], '30': [0, 2.2] };
+  '20': [-0.9, 1.0], '22': [-1.4, 2.4], '25': [0, 2.4], '27a': [-1.6, 2.0], '28': [-0.6, 1.2], '29': [0.4, 1.8], '30': [0, 2.2] };
 let forra = 'titel';
 for (const r of RAD) {
   if (r.id === '01') { KAM.vy(0, 'titel'); continue; }
   if (r.id === '34') { const [x, y] = kulan(r.s); KAM.irisVid(r.s, v3(x, Y0 + y, KZ), 230, { iris: [0, 1.1, 1.45, 2.2], len: true }); continue; }
   if (r.id === '24') { KAM.vy(NOLL, 'hel'); forra = 'hel'; continue; }
+  if (r.id === '21') continue;   // ingen egen vy: kameran glider i ett svep från flyget till klockan (rad 22), Sanna om 1:13: "a bit jagged cuts here"
   const namn = r.st.vy; if (!namn || namn === forra || namn === 'bord') continue; forra = namn;
   const [o, d] = GLIDER[r.id] || [0, 1.5]; glid(r.s + o, d, namn);
 }
@@ -304,7 +317,7 @@ const VOL = f => 0.7 * (NIV[f] ?? 1) / 0.4, EF = 'assets/ljud/effekter/';
 const RORELSE = /^(rull|glid|knack|klonk|boing|plopp|tra-knarr|ringklocka|klockstolpe|lampa-klick|skrrrrt-kort)\//;
 const e_ = (t, f, v, o = {}) => ({ t, fil: EF + f + '.m4a', vol: VOL(f) * v / 0.7, ...o });
 const EXTRA = [
-  ...PUTT.map(n => e_(n, 'knack/knack-1', 0.3)),
+  ...PUTT.map(n => e_(n, 'knack/knack-1', 0.3)), e_(FALL.t1, 'knack/knack-2', 0.4), e_(FALL.t1 + FALL.sd, 'knack/knack-3', 0.15),   // kulan landar och studsar
   e_(R1.T0, 'rull/rull-1', 0.5, { langd: R1.T1 - R1.T0, loop: true, fade: 0.6 }), e_(R1.nar(RX0 + 0.02), 'glid/glid-1', 0.45),
   e_(R2.T0, 'rull/rull-1', 0.45, { langd: R2.T1 - R2.T0 + 0.05, loop: true, fade: 0.1 }), e_(R2.nar(XB - BROB / 2 + 0.02), 'tra-knarr/tra-knarr-1', 0.2),
   e_(R3.T0, 'rull/rull-1', 0.3, { langd: R3.T1 - R3.T0 + 0.05, loop: true, fadeIn: 0.3, fade: 0.1 }), e_(R3.nar(RX0 + 0.02), 'glid/glid-1', 0.3), e_(R3.nar(XB - BROB / 2 + 0.02), 'tra-knarr/tra-knarr-1', 0.15),

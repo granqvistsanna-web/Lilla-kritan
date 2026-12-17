@@ -36,7 +36,7 @@ export async function landet(scen, kort, { back = false } = {}) {
     m.position.set(x, y, z); scen.add(m); return m; };
   const [SOLB, M1, M2, M3, T1, T2, T3, ROD, LILA] = await Promise.all(['sol-bok', 'moln-stor', 'moln-mellan', 'moln-liten', 'trad-var-1', 'trad-var-2', 'trad-var-3', 'tulpan-rod', 'tulpan-lila'].map(n => lad(P + n + '.png')));
   const SOL = platta(SOLB, 0.78, -2.3, 1.5, -8.2);
-  const MOLN = [[M1, 0.42, 1.0, 1.62], [M2, 0.3, 3.6, 1.72], [M3, 0.24, -4.2, 1.62], [M1, 0.6, -3.6, 3.3], [M2, 0.45, 3.6, 4.4], [M3, 0.34, -2.9, 4.7]].map(([b, h, x, y], i) => platta(b, h, x, y, -8.1 - 0.004 * i));
+  const MOLN = [[M1, 0.42, 1.0, 1.62], [M2, 0.3, 3.6, 1.72], [M3, 0.24, -4.2, 1.62], [M1, 0.55, -4.5, 3.3], [M2, 0.45, 3.6, 4.4], [M3, 0.34, -2.9, 4.7]].map(([b, h, x, y], i) => platta(b, h, x, y, -8.1 - 0.004 * i));
 
   // gräsmattan, ända bort till horisonten
   { const t = upprep(krit(2048, 1600, ['#6CC04A', '#8ED46A', '#56A83A'])); t.repeat.set(26 / 3.2, 14 / 2.5);
@@ -46,12 +46,12 @@ export async function landet(scen, kort, { back = false } = {}) {
   const KULLAR = [[-2.05, -0.64, -1, 0.36, 2.4, ['#7CC95A', '#92D871', '#68B548']], [-3.35, 0.16, 1, 0.5, 3.0, ['#66BC5E', '#7CCB73', '#54A84D']],
     [-4.75, 0.2, -1, 0.6, 3.4, ['#7FCB72', '#95D988', '#6CB960']], [-6.15, -0.02, 1, 0.8, 4.0, ['#6DC08A', '#83CE9C', '#5BAE78']]];
   const topp = ([, xf, s, H, L], x) => { const d = s * (x - xf); return d < 0 ? -0.3 : H * Math.sin(PI / 2 * Math.min(1, d / L)) ** 0.9 + 0.05 * H * Math.sin(d * 1.3) * Math.min(1, d / L); };
-  // kullens färg går över i gräsets vid foten, så att ingen rak linje syns där kullen står på marken
+  // kullens färg går över i gräsets vid foten, och ljuset faller som på gräset (normalen rakt upp), så att ingen rak linje syns där kullen står på marken
   const kullTex = farg => { const c = krit(1024, 1024, farg, 0.5), x = c.getContext('2d'), g = x.createLinearGradient(0, 1024, 0, 1024 - 0.42 * 512); g.addColorStop(0, 'rgba(108,192,74,1)'); g.addColorStop(1, 'rgba(108,192,74,0)'); x.fillStyle = g; x.fillRect(0, 0, 1024, 1024);
     const t = upprep(c); t.repeat.set(0.4, 0.5); return t; };
   const form = (y, z, farg, kant) => { for (const [ner, dz, M] of [[0, 0, new THREE.MeshBasicMaterial({ color: KRAM })], [kant, 0.004, new THREE.MeshLambertMaterial({ map: kullTex(farg) })]]) {
       const f = new THREE.Shape(); f.moveTo(-13, -0.4); for (let i = 0; i <= 520; i++) { const x = -13 + i * 0.05; const h = y(x); f.lineTo(x, h - ner * Math.min(1, Math.max(0.15, h / 0.1))); } f.lineTo(13, -0.4); f.closePath();
-      const g = new THREE.ShapeGeometry(f), n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); const m = new THREE.Mesh(g, M);   // ljuset som gräset m.position.set(0, SIDA, z + dz); scen.add(m); } };
+      const g = new THREE.ShapeGeometry(f), n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); const m = new THREE.Mesh(g, M); m.position.set(0, SIDA, z + dz); scen.add(m); } };
   form(x => 0.62 + 0.2 * Math.cos(x * 0.75 + 2.6) + 0.08 * Math.cos(x * 1.7 + 1), -7.5, ['#86C6B4', '#99D2C2', '#74B7A4'], 0.026);   // den bortersta åsen, blågrön
   for (const K of KULLAR) form(x => topp(K, x), K[0], K[5], 0.012 + 0.0017 * (3.4 - K[0]));
 
@@ -64,15 +64,26 @@ export async function landet(scen, kort, { back = false } = {}) {
     .map(([b, h, x, z]) => kort(b, h, x, z));
 
   // bäcken: vit kant, ljus strand, blått vatten med långa vågstreck som flyter med strömmen
-  let STROM = null;
+  let STROM = null, SPEGEL = [];
   if (back) { const lager = (ut, y, M) => { const m = new THREE.Mesh(band(ut), M); m.position.y = SIDA + y; m.receiveShadow = true; scen.add(m); };
     lager(0.022, 0.0008, new THREE.MeshLambertMaterial({ color: KRAM })); lager(0, 0.0014, new THREE.MeshLambertMaterial({ color: '#A5E1F2' }));
     const c = krit(512, 2048, ['#4FB0E6', '#68C0EE', '#3F9FD8'], 0.4), x = c.getContext('2d'); x.lineCap = 'round';
     for (const [u, v, l, b] of [[130, 120, 300, 46], [360, 420, 340, -50], [190, 830, 280, 40], [390, 1130, 300, -44], [140, 1480, 320, 48], [340, 1790, 200, -36]]) for (const [q, w, a] of [[0, 13, 0.85], [34, 7, 0.45]]) {
       x.strokeStyle = `rgba(255,255,255,${a})`; x.lineWidth = w; x.beginPath(); x.moveTo(u + q, v + q); x.bezierCurveTo(u + q + b, v + l / 3, u + q - b, v + 2 * l / 3, u + q, v + l - q); x.stroke(); }
-    STROM = tex(c); STROM.wrapT = THREE.RepeatWrapping; STROM.repeat.y = 1 / 1.3; lager(-0.016, 0.002, mat(STROM)); }
+    STROM = tex(c); STROM.wrapT = THREE.RepeatWrapping; STROM.repeat.y = 1 / 1.3; lager(-0.016, 0.002, mat(STROM));
+    // vattnet blankt (Sanna 2026-12-17 om 0:35: "can water be a bit more liquid like reflections"): himlens ljus speglas i mjuka fläckar
+    // tvärs över strömmen, i två lager som glider i olika fart, så att ljuset skimrar där de möts. Mitten ljusast, mörkare mot stränderna
+    const spegel = (fro, n, ljus) => { const c = duk(256, 1024), x = c.getContext('2d');
+      for (let i = 0; i < n; i++) { const u = 40 + ((i * 137.5 + fro * 53) % 176), v = (i * 1024 / n + fro * 41) % 1024, w = 34 + (i * 29 + fro * 7) % 60, h = 5 + (i * 13) % 9;
+        for (const dv of [-1024, 0, 1024]) { const g = x.createRadialGradient(u, v + dv, 0, u, v + dv, w); g.addColorStop(0, `rgba(${ljus},0.9)`); g.addColorStop(0.5, `rgba(${ljus},0.35)`); g.addColorStop(1, `rgba(${ljus},0)`);
+          x.save(); x.translate(u, v + dv); x.scale(1, h / w); x.translate(-u, -v - dv); x.fillStyle = g; x.beginPath(); x.arc(u, v + dv, w, 0, 7); x.fill(); x.restore(); } }
+      const k = x.createLinearGradient(0, 0, 256, 0); k.addColorStop(0, 'rgba(0,0,0,1)'); k.addColorStop(0.22, 'rgba(0,0,0,0)'); k.addColorStop(0.78, 'rgba(0,0,0,0)'); k.addColorStop(1, 'rgba(0,0,0,1)');
+      x.globalCompositeOperation = 'destination-out'; x.fillStyle = k; x.fillRect(0, 0, 256, 1024);
+      const t = tex(c); t.wrapT = THREE.RepeatWrapping; t.repeat.y = 1 / 1.6; return t; };
+    SPEGEL = [spegel(0, 26, '255,255,255'), spegel(1, 18, '214,242,255')];
+    SPEGEL.forEach((t, i) => lager(-0.03, 0.0026 + i * 0.0004, new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: [0.55, 0.45][i], depthWrite: false }))); }
 
   const x0 = MOLN.map(m => m.position.x);
-  function lev(t) { if (STROM) STROM.offset.y = t * 0.05; MOLN.forEach((m, i) => m.position.x = x0[i] + 0.05 * Math.sin(t * 0.05 * (1 + 0.3 * i) + 2 * i)); BLOM.forEach((k, i) => k.m.rotation.z = 0.03 * Math.sin(t * 0.9 + i * 1.3)); }
+  function lev(t) { if (STROM) STROM.offset.y = t * 0.05; SPEGEL.forEach((s, i) => { s.offset.y = t * [0.07, 0.03][i]; s.offset.x = 0.03 * Math.sin(t * [0.5, 0.37][i] + i); }); MOLN.forEach((m, i) => m.position.x = x0[i] + 0.05 * Math.sin(t * 0.05 * (1 + 0.3 * i) + 2 * i)); BLOM.forEach((k, i) => k.m.rotation.z = 0.03 * Math.sin(t * 0.9 + i * 1.3)); }
   return { HIMMEL, SOL, MOLN, TRAD, lev };
 }

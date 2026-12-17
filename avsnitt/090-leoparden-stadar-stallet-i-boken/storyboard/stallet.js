@@ -144,7 +144,7 @@ export async function byggStallet(scen) {
   const TRAGET = { tom: K(TRAG, TRB * TRAG.image.height / TRAG.image.width, TRX, TRZ), full: K(TRAGHO, 1.3 * TRB * TRAG.image.height / TRAG.image.width, TRX, TRZ) };
   const UTEZ = TRZ - 0.12, HASTUTE = K(DTEX.hastUte, 0.4, TRX - 0.1 + 0.294 * 0.4 * HBILD.width / HBILD.height, UTEZ, { flik: false });
   const ASNAUTE = K(DTEX.asnaUte, 0.36, TRX + 0.1 + 0.25 * 0.36 * ABILD.width / ABILD.height, UTEZ + 0.01, { flik: false });
-  const BAJSX = HASTUTE.x + 0.21, BAJSZ = UTEZ + 0.05;   // bakom hästen när den står ute (rad 20b)
+  const BAJSX = HASTUTE.x + 0.21 - 0.5, BAJSZ = UTEZ + 0.05;   // bakom hästen när den står ute (rad 20b); 0,5 åt vänster med hästen (feedback 1:40)
   const BAJS = K(await lad(RQ + 'bajshog/cut/bajshog.png'), 0.075, BAJSX, BAJSZ, { flik: false });   // tagning 1, vald av Sanna 2026-12-17
   const djuren = s => {   // s.hast, s.asna: 0 | 1 (i dörren) | 'ute' (vid tråget), åsnan också 'strack'; s.ater: mulen ner i tråget
     HAST.m.material.map = HASTT[s.hast === 1 ? (s.ater ? 'ater' : 'dorr') : 'tom']; ASNA.m.material.map = ASNAT[s.asna === 'strack' ? 'strack' : s.asna === 1 ? (s.ater ? 'ater' : 'dorr') : 'tom'];
@@ -156,7 +156,7 @@ export async function byggStallet(scen) {
     if (gammalt) q.filter = 'saturate(0.22) brightness(0.86) sepia(0.12)'; q.drawImage(i, 0, 0, i.width, c.height); return tex(c); }
   const GAMMALT = await ho(true, 0.55), NYTT = await ho(false, 0.62);   // NYTT: höet leoparden lägger på marken till djuren (rad 27, inget tråg)
   const HX = -0.2, HZ = -0.035,   // framför trågets djup (TRZ −0,06), annars blinkar de mot varandra (Sanna 2026-12-17)
-    HOG = K(GAMMALT, 0.13, HX, HZ, { sank: 0.02 });
+    HOG = K(GAMMALT, 0.16, HX, HZ, { sank: 0.02 });   // 0,13 → 0,16: större hög (feedback 0:31)
   const TIPPHO = K(GAMMALT, 0.12, 1.0, -0.55, { y: SIDA + 0.42, flik: false });   // tipp: höet flyger upp bakom kullen till höger
 
   // ---- traktorn och släpet: dragstången slutar bakom bakhjulet (px 250, 786 i traktorns 1024-ruta; Sanna 2026-12-17 "connect cart better with tractor") ----
@@ -218,7 +218,7 @@ export async function byggStallet(scen) {
     slap: () => [v3(SLAP.x, 0.3, 0.72), v3(SLAP.x, 0.2, 0.08), 30],
     slap2: () => [v3(0.12, 0.34, 1.0), v3(0.12, 0.22, 0.05), 30],
     dorrar: () => [v3(MITT, 0.38, 1.15), v3(MITT, 0.25, -0.15), 31],
-    ater: () => [v3(TRX + 0.08, 0.32, 1.0), v3(TRX + 0.08, 0.2, UTEZ), 30],
+    ater: () => [v3(TRX - 0.05, 0.32, 1.0), v3(TRX - 0.05, 0.2, UTEZ), 31],   // hästen står längre till vänster (feedback 1:40)
     bajs: () => [v3(-0.4, 0.36, 1.05), v3(-0.4, 0.21, UTEZ), 31],   // rad 20b: hästens dörr till vänster, bajset och hästen till höger (boken.js)
     hobal: () => [v3(BX + 0.1, 0.34, 0.95), v3(BX + 0.1, 0.22, 0.0), 30],
   };

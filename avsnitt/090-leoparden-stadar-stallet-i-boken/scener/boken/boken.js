@@ -30,7 +30,10 @@ const GAFFEL_KLAR = S('12') + 0.7, GREPP = S('12') + 1.2, BAL_KLAR = S('25') + 0
 const OPPNA = S('02'), STANG = S('36'), FALL = fallning(U.satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });
 // höet på marken (rad 27, Sanna 2026-12-17: "remove the food tray", "leo can put hay on ground"): en hög framför hästen och en framför åsnan, där de äter.
 // Hästen står till vänster (HP.vanster) med mulen över sin hög, åsnan kliver ut till ASNAUTE (stallet.js) med mulen över sin
-const HPX_ = 0.4 / 870, HOGX = [-0.56 + (318 - 512) * HPX_ - 0.01, ST.ASNAUTE.x + (210 / 886 - 0.5) * 0.36 * 886 / 900], HOGZ = [-0.2, ST.UTEZ - 0.01];
+// åsnan är riggad som hästen (hasten.js med asna-fyra, samma åsna som 076:s kort): den kan gå, skaka på huvudet och ändra munnen (Sanna 2026-12-17, feedback 1:23 och 0:33)
+const ASNAR = await hastRigg(scen, 0.36, 'asna');
+const HVX = -0.80;   // hästens plats till vänster, framför sin egen dörr (feedback 1:40: längre från åsnan)
+const HPX_ = 0.4 / 870, HOGX = [HVX + (318 - 512) * HPX_ - 0.01, ST.ASNAUTE.x + ASNAR.MUN[0]], HOGZ = [-0.2, ST.UTEZ - 0.01];
 const HOGAR = [0, 1].map(i => ST.K(ST.NYTT, [0.12, 0.105][i], HOGX[i], HOGZ[i])); HOGAR.forEach((h, i) => { h.m.name = 'hog-' + i; });
 const SAKER = [ST.HAST, ST.ASNA, ST.HASTD, ST.ASNAD, ...ST.LUCKOR, ST.HASTUTE, ST.ASNAUTE, ST.HOG, ST.TRAGET.tom, ST.TRAGET.full, ST.BAJS, ST.HOBAL, ...ST.FORDON, ...ST.LASS, ...HOGAR, GAFFELKORT];
 const BOKKORT = [...U.BAK, ...ST.HAGEN, ...ST.STALLET];
@@ -95,7 +98,10 @@ function ho27(n, t) {
   for (const k of KAST) { const w = t - k; if (w > -0.5 && w < 0.6) x = w < -0.2 ? v(BARA, DOPP_, mjuk((w + 0.5) / 0.3)) : w < 0 ? v(DOPP_, KASTA, mjuk((w + 0.2) / 0.2)) : v(KASTA, BARA, mjuk(w / 0.6)); }
   return lerp(x, VILA[n] ?? x, ut); }
 const iRad27 = t => t >= S('27') && t < S('28');
-function spar(n, t) {   // nyckelvärdet i det lyft som pågår; rad 15 stannar uppe (åsnan äter), före och mellan lyften står gaffeln nere
+// rad 15–17: hon håller gaffeln vågrätt ut åt vänster, fram till åsnan som kliver ut ur dörren och äter (feedback 1:23)
+const GE = { vinkel: -176, gx: 395, gy: 650, rikt: -0.45, tittX: -11, tittY: 3 }, geK = t => bump(S('15') + 1.0, S('17') + 0.4 + L_('17') + 0.4, t, 0.5);
+function spar(n, t) { const v = spar0(n, t), l = aktuellt(t); return l && !l.n && n in GE ? lerp(v, GE[n], geK(t)) : v; }
+function spar0(n, t) {   // nyckelvärdet i det lyft som pågår; rad 15 stannar uppe (åsnan äter), före och mellan lyften står gaffeln nere
   if (iRad27(t)) return ho27(n, t);
   const l = aktuellt(t), ks = NYCKLAR[n], vila = VILA[n] ?? ks[0][1]; if (!l) return vila;
   let tl = t - l.a;
@@ -170,8 +176,8 @@ const HOPP = 0.9;
 { let fore = null; for (const r of RAD) { const l = r.st.leo; if (!l) continue;
     if (l === 'tr') { if (Array.isArray(fore)) { const v = BREDVID(r.s + 0.6); VAG.push([r.s + 0.05, r.s + 0.6, [fore[1], fore[2]], v, 'ga'], [r.s + 0.6, r.s + 0.6 + HOPP, v, 'sate', 'upp']); } fore = l; continue; }
     const ner = r.id === '22' ? r.s + 3.0 : r.s + 0.3;
-    if (fore === 'tr' || r.id === '22') { NER[r.id] = ner; const v = BREDVID(ner + HOPP); VAG.push([ner, ner + HOPP, 'sate', v, 'ner']); const d = Math.hypot(l[1] - v[0], l[2] - v[1]); VAG.push([ner + HOPP + 0.05, ner + HOPP + 0.05 + Math.min(1.6, 0.4 + 2.2 * d), v, [l[1], l[2]], 'ga']); }
-    else if (fore && Math.hypot(l[1] - fore[1], l[2] - fore[2]) > 0.02) { const d = Math.hypot(l[1] - fore[1], l[2] - fore[2]); VAG.push([r.s + 0.05, r.s + 0.05 + Math.min(1.4, 0.35 + 2.2 * d), [fore[1], fore[2]], [l[1], l[2]], 'ga']); }
+    if (fore === 'tr' || r.id === '22') { NER[r.id] = ner; const v = BREDVID(ner + HOPP); VAG.push([ner, ner + HOPP, 'sate', v, 'ner']); const d = Math.hypot(l[1] - v[0], l[2] - v[1]); VAG.push([ner + HOPP, ner + HOPP + Math.min(1.6, 0.4 + 2.2 * d), v, [l[1], l[2]], 'ga']); }   // utan glapp efter hoppet: i 0,05 s stod hon på slutplatsen (feedback 2:00 "leo flash")
+    else if (fore && Math.hypot(l[1] - fore[1], l[2] - fore[2]) > 0.02) { const d = Math.hypot(l[1] - fore[1], l[2] - fore[2]); VAG.push([r.s, r.s + Math.min(1.4, 0.35 + 2.2 * d), [fore[1], fore[2]], [l[1], l[2]], 'ga']); }
     fore = l; } }
 const iSatet = (t, r) => r.st.leo === 'tr' || r.id === '21' || (NER[r.id] != null && t < NER[r.id]);   // rad 09: sitter kvar tills hon kliver ur (förut stod hon 0,3 s på sin plats först, feedback 0:39)
 function leoPlats(t, r) {   // [x, y, z, skala, gång { k, dir, fas } | null]
@@ -211,7 +217,8 @@ const blink = (t, i) => ((t + 1.3 * i) % (3.1 + 0.7 * i)) < 0.15 || ((t + 1.3 * 
 const vag = (t, per, fas) => Math.sin(t * 2 * PI / per + fas);
 const puls = (t, per, fas, upp, ner) => { const u = ((t + fas) % per + per) % per; return u < upp ? mjuk(u / upp) : u < upp + ner ? 1 - mjuk((u - upp) / ner) : 0; };   // 0 → 1 → 0 en gång per period
 // reaktioner på radernas ljud: [rad, djur (0 häst, 1 åsna), s in i raden, typ]: lyft = huvudet upp när det gnäggar/i-a, bort = vänder bort huvudet, skak = skakar lite
-const REAK = [['04', 0, 0.3, 'lyft'], ['05', 1, 0.2, 'lyft'], ['08', 0, 0.85, 'bort'], ['08', 1, 1.3, 'skak'], ['17', 1, 0.4 + L_('17') + 0.2, 'skak'],
+// nej: skakar huvudet från sida till sida, munnen sur (rad 08, Sanna 2026-12-17 feedback 0:33 "add more expressions … saying noo with heads")
+const REAK = [['04', 0, 0.3, 'lyft'], ['05', 1, 0.2, 'lyft'], ['08', 0, 0.85, 'nej'], ['08', 1, 1.3, 'nej'], ['08', 0, 3.0, 'nej'], ['08', 1, 3.3, 'nej'], ['17', 1, 0.4 + L_('17') + 0.2, 'skak'],
   ['20b', 0, 2.65, 'lyft'], ['29', 0, 0.2, 'lyft'], ['29', 1, 0.8, 'lyft'], ['34', 0, 1.3, 'lyft'], ['34', 1, 0.3 + L_('34') + 0.1, 'lyft']];
 const DOPP = [100, 90];   // hur långt mulen doppas ner i höet (bildens px)
 function djurPose(t, i, r, ater) {
@@ -221,6 +228,7 @@ function djurPose(t, i, r, ater) {
   for (const [id, j, o, typ] of REAK) { if (j !== i) continue; const a = S(id) + o, u = t - a; if (u < 0 || u > 2.2) continue;
     if (typ === 'lyft') { const k = bump(a, a + 1.0, t, 0.3); p.hy -= 12 * k; p.hr += 0.03 * k * Math.sin(u * 2 * PI * 1.4); p.or += (i ? -1 : 1) * 0.12 * k; }
     if (typ === 'bort') { const k = bump(a, a + 1.6, t, 0.4); p.hr += -0.07 * k; p.hx -= 10 * k; }
+    if (typ === 'nej') { const k = bump(a, a + 1.5, t, 0.25), w = Math.sin(u * 2 * PI * 2.1); p.hx += 16 * k * w; p.hr += 0.07 * k * w; }
     if (typ === 'skak') { const k = bump(a, a + 0.9, t, 0.2); p.hr += 0.045 * k * Math.sin(u * 2 * PI * 2.6); } }
   if (i === 1 && /^(15|16|16x|17)$/.test(r.id)) {   // åsnan tuggar på lasset och fortsätter tugga tills hon drar in huvudet (Sanna 2026-12-17, feedback 1:25 "polish donkey eating animation")
     const k = bump(S('15') + 1.25, S('17') + 2.4, t, 0.3), c = Math.sin(t * 2 * PI * 1.7), tugg = Math.max(0, c);
@@ -234,8 +242,6 @@ function djurPose(t, i, r, ater) {
 // vid tråget: mulen ner under rader med s.ater, mjukt in och ut när läget byts
 function aterK(t) { const i = RAD.indexOf(rad(t)), r = RAD[i], f = RAD[i - 1], nu = !!r.st.ater, fore = !!f?.st.ater;
   return nu === fore ? +nu : nu ? mjuk((t - r.s - 0.15) / 0.7) : 1 - mjuk((t - r.s) / 0.6); }
-// åsnan lutar sig ut mot gaffeln på rad 15 och drar in huvudet igen på rad 17, efter "Det är gammalt hö"
-const strackK = t => t < S('15') || t > S('18') ? 0 : t < S('17') ? mjuk((t - S('15') - 0.2) / 0.9) : 1 - mjuk((t - S('17') - 2.3) / 0.8);
 // ---- hästen är 082:s rigg (hasten.js; Sanna 2026-12-17: "look at tractor song and motion of horse"): i dörren på raderna 04–20 ritad in i dörrhålets
 // duk, ute i hagen ett eget kort. På rad 20b skrittar den ut ur sin dörr i bild (vänd åt höger, bytt vid klippet) och stannar med bakdelen vid bajset
 // (plopp 2,35 s in), kliver undan åt höger på 20c så att leoparden kommer åt bajset, och galopperar på rad 21 i helbild bort till tråget (vänd åt
@@ -244,7 +250,7 @@ const strackK = t => t < S('15') || t > S('18') ? 0 : t < S('17') ? mjuk((t - S(
 const HAST = await hastRigg(scen, 0.4), HZ_ = -0.18, UT0 = S('20b');
 // Sanna 2026-12-17 (feedback 1:56 "place horse elsewhere and avoid too much overlapping things", 2:10 "avoid horse blocking donkey"): inte bakom släpet och inte framför
 // åsnans dörr. Efter bajset går den till vänster och står framför sin egen dörr (vanster), med mulen över sin hög (HOGAR)
-const HP = { dorr: [-0.97, -0.2], bajs: [-0.05, HZ_], vanster: [-0.56, HZ_] };   // dorr: bakom karmen, framför luckan (dess framkant z −0,211)
+const HP = { dorr: [-0.97, -0.2], bajs: [-0.55, HZ_], vanster: [HVX, HZ_] };   // bajs −0,05 → −0,40 (feedback 1:40 "move horse more to the left … dont cover donkey"); på 20c går den till vänster bakom bajset   // dorr: bakom karmen, framför luckan (dess framkant z −0,211)
 const HVAG = [[UT0 + 0.1, UT0 + 2.4, HP.dorr, HP.bajs, 'ut'], [S('20c') + 0.5, S('20c') + 3.4, HP.bajs, HP.vanster, 'ga']];
 const jamn = u => u - Math.sin(2 * PI * u) / (2 * PI);   // mjuk start och stopp, farten 1 − cos
 const platå = u => { const a = 0.22, b = 0.3, v = 1 / (1 - a / 2 - b / 2); return u < a ? v * u * u / (2 * a) : u < 1 - b ? v * (a / 2 + u - a) : 1 - v * (1 - u) ** 2 / (2 * b); };   // jämn skritt med mjuk start och stopp
@@ -263,10 +269,11 @@ const hastFart = t => { const a = hastPos(t - 0.01), b = hastPos(t + 0.01); retu
 const FAS0 = S('20b') - 1, FASDT = 1 / 60, FAS = [0];   // stegfasen räknad ur farten, så att hovarna inte glider (082)
 for (let i = 1; FAS0 + i * FASDT < S('23'); i++) FAS.push(FAS[i - 1] + FASDT * HAST.takt(hastFart(FAS0 + i * FASDT)));
 const hastFas = t => { const i = Math.max(0, Math.min(FAS.length - 2, (t - FAS0) / FASDT)), j = Math.floor(i); return lerp(FAS[j], FAS[j + 1], i - j); };
-const HDOPP = 200;   // mulen ner i höet på marken (riggens px)
+const HDOPP = 165;   // 200 → 165: kroppen sänks 40 px när den äter   // mulen ner i höet på marken (riggens px)
 const PLOPP = S('20b') + RR['20b'].ljud.find(l => l[0].startsWith('plopp'))[1], BAJSFALL = 0.42;   // bajset landar på plopp, faller BAJSFALL s från svansen
 const SVANSUPP = t => bump(PLOPP - 0.75, PLOPP + 0.45, t, 0.3);   // svansen lyfts och hästen sätter sig lite på huk
 // hungrig (rad 23, feedback 2:10 "add more expression to horse and donkey"): huvudet sjunker, munnen ledsen, ögonen ner; magen kurrar och de rycker till
+const SUR = t => bump(S('08') + 0.8, S('09') - 0.3, t, 0.3);   // rad 08: sur mun medan de inte vill äta
 const HUNGER = t => bump(S('23') + 0.1, S('24') - 0.2, t, 0.45), KURR = (t, i) => { const a = S('23') + [0.2, 1.0][i], u = t - a; return u < 0 || u > 0.6 ? 0 : Math.sin(u * 2 * PI * 5) * (1 - u / 0.6); };
 const GLAD = t => Math.max(bump(S('29') + 0.1, S('29') + 1.6, t, 0.2), bump(S('34') + 1.2, S('34') + 2.4, t, 0.2));   // gnägget på 29 och hej då: öppen glad mun
 function hastHuvud(t, r, b, gar, tr) {   // djurPose för huvudet, som riggens hg (grader) och ned (px); svansen och munnen
@@ -277,8 +284,8 @@ function hastHuvud(t, r, b, gar, tr) {   // djurPose för huvudet, som riggens h
   const upp = SVANSUPP(t), hu = HUNGER(t), gl = GLAD(t), tit = bump(PLOPP + 0.1, PLOPP + 1.9, t, 0.25);
   const svans = lerp((1 - gar) * (6 * Math.sin(t * 2 * PI / 2.6) + 12 * puls(t, 5.3, 1.2, 0.3, 0.7)) + gar * (-16 + 9 * Math.sin(tr.v - 0.6)), -42 + 4 * Math.sin(t * 9), upp);
   hg += 5 * hu + 1.5 * KURR(t, 0) - 6 * gl * Math.sin(t * 2 * PI * 1.6); ned += 12 * hu - 14 * tit;
-  const trav = upp > 0 ? { ...tr, dy: tr.dy - 12 * upp } : tr;   // på huk: hovarna står kvar (benen räknas ur dy)
-  return { trav, hg, ned, svans, mu: Math.max(ater * 0.5 * tugg * (1 - up), 0.45 * tit * bump(PLOPP + 0.1, PLOPP + 0.9, t, 0.15), 0.55 * gl), gl: lerp(1, -1.5, hu), titt: 1.6 * tit, bl: b ? 0.08 : hu > 0.5 && puls(t, 2.2, 0.4, 0.25, 0.4) > 0.5 ? 0.3 : 1 };
+  const trav = { ...tr, dy: tr.dy - 12 * upp - 40 * ater, lut: tr.lut - 5 * ater };   // på huk: hovarna står kvar (benen räknas ur dy); när den äter böjer den benen och sänker framdelen (feedback 2:34)
+  return { trav, hg, ned, hx: p.hx, svans, mu: Math.max(ater * 0.5 * tugg * (1 - up), 0.45 * tit * bump(PLOPP + 0.1, PLOPP + 0.9, t, 0.15), 0.55 * gl), gl: lerp(1, -1.5, Math.max(hu, SUR(t))), titt: 1.6 * tit, bl: b ? 0.08 : hu > 0.5 && puls(t, 2.2, 0.4, 0.25, 0.4) > 0.5 ? 0.3 : 1 };
 }
 function hastIDorr(t, r, b) { HAST.rita(hastHuvud(t, r, b, 0, HAST.travet(0, 0, 0, false))); HAST.iDorr(ST.DUK.hast, ST.KD, 420, 120); ST.DTEX.hast.needsUpdate = true; }
 function hastenUte(t, r, e) {
@@ -287,6 +294,39 @@ function hastenUte(t, r, e) {
   HAST.mesh.position.set(x, SIDA + 0.001 + (5 + 8 * (1 - e)) * HAST.HPX, z);   // nedfälld ligger den 13 px upp, över det fällda tråget
   hastKlipp(t); HAST.mesh.scale.x = flip; HAST.mesh.rotation.x = PI / 2 * (1 - e); HAST.SK.position.set(x, SIDA + 0.0026, z + 0.01);   // hovens tunna vita kant står på marken, inte under (Bokkollen)
   HAST.rita(hastHuvud(t, r, +blink(t, 0), gar, tr)); }
+// ---- åsnan (Sanna 2026-12-17, feedback 1:23 "have donkey step out and closer to eat"): på raderna 14–18 är hon riggen vänd åt höger mot leoparden
+// (bytt vid klippet till rad 14), skrittar på rad 15 ut ur dörren fram till gaffeln och backar in igen efter "Nej, nej" på rad 17. Bakdelen är kvar
+// i dörren: kortet står framför den öppna luckan och klipps längs dörrkarmens vänstra kant sedd från kameran (AKLIPP), som hästen på 20b ----
+const A14 = S('14'), A19 = S('20'), AP = { dorr: [-0.36, -0.2], gaffel: [-0.29, -0.16] }, BAKA = S('17') + 0.4 + L_('17') + 0.3;
+const AVAG = [[S('15') + 0.1, S('15') + 1.2, AP.dorr, AP.gaffel], [BAKA, BAKA + 1.6, AP.gaffel, AP.dorr]];
+function asnaPos(t) { let p = AP.dorr; for (const [a, b, f, g] of AVAG) { if (t < a) break; if (t > b) { p = g; continue; } const e = platå((t - a) / (b - a)); return [lerp(f[0], g[0], e), lerp(f[1], g[1], e)]; } return p; }
+const asnaFart = t => { const a = asnaPos(t - 0.01), b = asnaPos(t + 0.01); return Math.sign(b[0] - a[0]) * Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.02; };   // + framåt (åt höger), − backar
+const AFAS = [0];
+for (let i = 1; A14 + i * FASDT < A19; i++) { const v = asnaFart(A14 + i * FASDT); AFAS.push(AFAS[i - 1] + FASDT * ASNAR.takt(Math.abs(v)) * Math.sign(v)); }
+const asnaFas = t => { const i = Math.max(0, Math.min(AFAS.length - 2, (t - A14) / FASDT)), j = Math.floor(i); return lerp(AFAS[j], AFAS[j + 1], i - j); };
+const AKLIPP = new THREE.Plane(); for (const m of [ASNAR.mesh.material, ASNAR.mesh.customDepthMaterial, ASNAR.SK.material]) m.clippingPlanes = [AKLIPP];
+function asnaKlipp(pa) { if (!pa) { AKLIPP.set(v3(1, 0, 0), 99); return; }
+  const C = cam.getWorldPosition(v3()), x0 = ST.sx(676), A = v3(x0, SIDA, ST.SZ), B = v3(x0, SIDA + 0.6, ST.SZ);
+  AKLIPP.setFromCoplanarPoints(C, A, B); if (AKLIPP.distanceToPoint(v3(x0 + 0.2, SIDA + 0.2, ST.SZ)) < 0) AKLIPP.negate(); }
+const GAFTUGG = t => bump(S('15') + 1.25, S('17') + 2.4, t, 0.3);   // tuggar på lasset (djurPose har huvudets tuggning)
+const ADOPP = 105;   // lägre visar kroppens hals bakom huvudet
+function asnaHuvud(t, r, b, gar, tr, ute) {
+  const ater = ute ? aterK(t) : 0, p = djurPose(t, 1, r, 0), up = puls(t, 2.9, 0.9, 0.35, 0.7), tugg = Math.max(0, Math.sin(t * 2 * PI * 1.6 + 2)), gt = GAFTUGG(t);
+  let hg = p.hr / GR, ned = p.hy;
+  hg = lerp(hg, 3 * Math.sin(2 * tr.v - 0.9), gar); ned = lerp(ned, 6 * Math.cos(2 * tr.v - 0.7), gar);
+  if (ater > 0) { hg = lerp(hg, -1.5 * Math.sin(t * 2 * PI * 0.8), ater); ned = lerp(ned, ADOPP * (1 - 0.35 * up) + 4 * tugg * (1 - up), ater); }
+  const hu = HUNGER(t), gl = GLAD(t);
+  const trav = { ...tr, dy: tr.dy - 36 * ater, lut: tr.lut - 5 * ater };   // böjer benen och sänker framdelen när hon äter, som hästen
+  return { trav, hg, ned, hx: p.hx, svans: 6 * Math.sin(t * 2 * PI / 2.3 + 1) + 10 * puls(t, 6.1, 2, 0.3, 0.7),
+    mu: Math.max(ater * 0.5 * tugg * (1 - up), 0.45 * gt * Math.max(0, Math.sin(t * 2 * PI * 1.7)), 0.55 * gl), gl: lerp(1, -1.5, Math.max(hu, SUR(t))),
+    bl: b ? 0.08 : hu > 0.5 && puls(t, 2.4, 1.1, 0.25, 0.4) > 0.5 ? 0.3 : 1 }; }
+function asnaIDorr(t, r, b) { ASNAR.rita(asnaHuvud(t, r, b, 0, ASNAR.travet(0, 0, 0, false), false)); ASNAR.iDorr(ST.DUK.asna, ST.KD, 372, 118); ST.DTEX.asna.needsUpdate = true; }
+function asnaUte(t, r, iVag, e) {
+  const ute = r.st.asna === 'ute', syns_ = (iVag || ute) && e > 0.001; ASNAR.mesh.visible = syns_; ASNAR.SK.visible = syns_ && e > 0.9; if (!syns_) return;
+  const [x, z] = iVag ? asnaPos(t) : [ST.ASNAUTE.x, ST.UTEZ + 0.01], fart = iVag ? Math.abs(asnaFart(t)) : 0, gar = mjuk(k01(fart / 0.04)), tr = ASNAR.travet(iVag ? asnaFas(t) : 0, fart, gar, false);
+  ASNAR.mesh.position.set(x, SIDA + 0.001 + (5 + 8 * (1 - e)) * ASNAR.HPX, z); ASNAR.mesh.scale.x = iVag ? -1 : 1; ASNAR.mesh.rotation.x = PI / 2 * (1 - e);
+  ASNAR.SK.position.set(x, SIDA + 0.0026, z + 0.01); asnaKlipp(iVag);
+  ASNAR.rita(asnaHuvud(t, r, +blink(t, 1), gar, tr, ute)); }
 // ---- luckorna: stängda på rad 03, hästens öppnas på rad 04 och åsnans på rad 05 (övre halvan först), med ett knarr ----
 const LUCKT = { v: S('04') + 0.15, h: S('05') + 0.1 }, LUCKD = 1.0;
 const sving = (t, a) => { const u = k01((t - a) / LUCKD); return 1 - (1 - u) ** 2.6 + 0.025 * Math.sin(PI * k01((t - a - LUCKD * 0.8) / 0.45)); };   // ut, en liten gungning när den stannar
@@ -309,8 +349,9 @@ async function bildruta(t) {
     const iDorr = (st === 1 || st === 'strack') && (i || t < UT0), b = +blink(t, i);
     dorr.m.material.map = (i ? ST.ASNAT : ST.HASTT).tom;
     if (!i) { ST.HASTUTE.m.visible = false; syns(dk, iDorr); if (iDorr) hastIDorr(t, r, b); continue; }   // hästen är riggen (hastenRitas)
-    syns(dk, iDorr); if (iDorr) { const k = i ? strackK(t) : 0, P = k ? ST.DORRP.asna.map((v, j) => lerp(v, ST.DORRP.strack[j], mjuk(k))) : undefined; ST.ritaDorr(n, b, djurPose(t, i, r, 0), P); }
-    if (ute.m.visible) ST.ritaUte(n, b, djurPose(t, i, r, aterK(t))); }
+    const iVag = t >= A14 && t < A19; ute.m.visible = false;   // åsnan är riggen: i dörren (duken) eller ute (ASNAR.mesh)
+    syns(dk, iDorr && !iVag); if (iDorr && !iVag) asnaIDorr(t, r, b);
+    asnaUte(t, r, iVag, FALL.e(ST.ASNAUTE, t)); }
   const hog = 1 - 0.25 * tagna(t); syns(ST.HOG, hog > 0.01); ST.HOG.m.scale.set(0.6 + 0.4 * hog, 0.5 + 0.5 * hog, 1);
   syns(ST.TRAGET.tom, false); syns(ST.TRAGET.full, false);   // inget tråg (Sanna 2026-12-17: "remove the food tray")
   HOGAR.forEach((k, i) => { const a = KAST[i] + KASTD; syns(k, t >= a && t < STANG + 3); const q = Math.exp(-6 * (t - a)) * Math.sin(PI * k01((t - a) / 0.45)); k.m.scale.set(1 + 0.1 * q, 1 - 0.22 * q, 1); });

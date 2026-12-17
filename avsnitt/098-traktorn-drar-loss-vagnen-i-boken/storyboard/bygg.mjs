@@ -15,9 +15,9 @@ const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/s
 
 const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname;
 const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/' + ROSTMAPP + '/';
-// scenens tider (grind 6): scener/boken/rader.json
+// scenens tider (grind 6): scener/hagen/rader.json
 await mkdir(HÄR + '../scener/boken', { recursive: true });
-await writeFile(HÄR + '../scener/boken/rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST }));
+await writeFile(HÄR + '../scener/hagen/rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST }));
 const ARG = process.argv, PROV = ARG.includes('--prov') ? ARG[ARG.indexOf('--prov') + 1].split(',') : null, FILM = ARG.includes('--animatik'), FPS = 12.5, STUM = join(tmpdir(), ROSTMAPP + '-stum.mp4');
 const tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 

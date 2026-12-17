@@ -53,7 +53,7 @@ export const ORD14 = { lyft: [0.09, 0.63], slap: 0.87 }, TAL = [1.1, 1.36, 2.01]
 // platser i uppslaget (scen.js): leoparden vid höet (LX), vid tråget (TRX), i traktorn ('tr')
 const LX = 0.0, LZ = 0.13, TRX = -0.45;   // rad 24–31: leoparden står till höger om höbalen (0,38), så att kritan ritar den fritt (Sanna 2026-12-17)
 // när hon lastar står hon bakom högen (gaffelprovet), och bakom bajset på rad 20d (stallet.js: BAJSX −0,232, BAJSZ −0,13)
-const LYFTP = [-0.04, 0.0], BAJSP = [-0.047, -0.16];   // framför höet och till vänster om släpet (Sanna 2026-12-17, feedback 1:06: hon gick genom släpet)
+const LYFTP = [-0.04, 0.0], BAJSP = [-0.547, -0.16];   // bajset 0,5 åt vänster med hästen (feedback 1:40)   // framför höet och till vänster om släpet (Sanna 2026-12-17, feedback 1:06: hon gick genom släpet)
 const leo = (n, x = LX, z = LZ) => [n, x, z];
 const S = 'spinn-gullig/spinn-gullig-', LEO = (n, s, v = 0.7) => ['leo/leo-' + n, s, v];
 const LYFT = (s0) => [['prassel-ho/prassel-ho-1', s0 + ORD14.lyft[0], 0.5], ['prassel-gras/prassel-gras-1', s0 + ORD14.lyft[1], 0.4], ['duns/duns-2', s0 + ORD14.slap + 0.5, 0.45]];
