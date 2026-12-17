@@ -11,7 +11,7 @@ Idé: punkt 9 i researchen om amerikansk barn-YouTube ([`produktion/youtube/kana
 | 1 · Manus | ✅ Sanna 2026-12-17 (*"Approve, record voice"*), med förslagen under Öppet | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | ✅ valda 2026-12-17 (dino 3, bo 1, bro 2), urklippta och delade; rigg-provet godkänt 2026-12-17 | [`bildlista.md`](bildlista.md), [`grind2/tagningar.jpg`](grind2/tagningar.jpg) |
 | 3 · Röst | ✅ Sanna 2026-12-17 (*"Voice OK"*). Inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 81 s), delad i 32 filer, toppen −3 dBFS, 77 s röst. Whisper-koll: alla rader stämmer, utom att 03 hörs som *"Kvitan"* (Sanna lyssnade, godkänd) | `produktion/ljud-original/roster/dinon-och-agget-i-boken/tagning-1.mp3`, `assets/ljud/roster/dinon-och-agget-i-boken/`, [`ljud/provlyssna-099-rost.m4a`](ljud/provlyssna-099-rost.m4a) |
-| 4 · Ljud | ⏳ 2026-12-17: allt finns utom lila dinons rar och de smås pip. 52 bitar ur tio Openverse-ljud (CC0/CC BY) och ljudbankens fågelungepip i en provlyssning. Väntar på Sanna | [`ljud/provlyssna-099-ljud.m4a`](ljud/provlyssna-099-ljud.m4a), [`ljud/provlyssna-099-ljud.md`](ljud/provlyssna-099-ljud.md), original i `produktion/ljud-original/effekter/099-openverse/` | – |
+| 4 · Ljud | ⏳ 2026-12-17: allt finns utom lila dinons rar och de smås pip. Openverse-provet passade inte (Sanna: *"None fit, try ElevenLabs"*). 28 tagningar i ElevenLabs Sound Effects (5 känslor för rar, 2 sorters pip, 4 tagningar var). Väntar på Sanna | [`ljud/provlyssna-099-sfx.m4a`](ljud/provlyssna-099-sfx.m4a), [`ljud/provlyssna-099-sfx.md`](ljud/provlyssna-099-sfx.md), original i `produktion/ljud-original/effekter/rar/` och `pip-dino/` |
 | 5 · Animatik | inte börjad | – |
 | 6 · Scenen | inte börjad | – |
 
