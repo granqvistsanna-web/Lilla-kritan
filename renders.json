@@ -1,14 +1,6 @@
 {
- "at": 1797536242,
+ "at": 1797536249,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat",
-   "vad": "render",
-   "koad": 1797535478,
-   "start": 1797535658,
-   "slut": 1797535694,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/gurka",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797536227,
-   "start": 1797536242
+   "start": 1797536242,
+   "slut": 1797536249,
+   "kod": 0
   }
  ]
 }
