@@ -1,5 +1,5 @@
 {
- "at": 1797487426,
+ "at": 1797487427,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro --de",
@@ -120,6 +120,12 @@
    "start": 1797487363,
    "slut": 1797487425,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/bilderbok-intro --en",
+   "vad": "sätter ihop",
+   "koad": 1797487425,
+   "start": 1797487426
   }
  ]
 }
