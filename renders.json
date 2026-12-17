@@ -1,14 +1,6 @@
 {
- "at": 1797472668,
+ "at": 1797472728,
  "jobb": [
-  {
-   "text": "avsnitt/089-baten-guppar/scener/havet",
-   "vad": "förhandsvisning",
-   "koad": 1797456701,
-   "start": 1797456701,
-   "slut": 1797457904,
-   "kod": 0
-  },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797472503,
-   "start": 1797472503
+   "start": 1797472503,
+   "slut": 1797472728,
+   "kod": 0
   },
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/film/satt-ihop.sh",
