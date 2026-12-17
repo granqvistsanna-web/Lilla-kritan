@@ -8,9 +8,9 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | ⏳ föreslaget 2026-12-17 | den här filen, [`rost.txt`](rost.txt) |
+| 1 · Manus | ✅ Sanna 2026-12-17 (*"Godkänt, spela in"*), med rättelserna (fråga 12, verbet på jobbet, hej då-ordningen) och de tre öppna frågorna enligt förslagen | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | inget nytt behövs (se *Uppslaget*) | – |
-| 3 · Röst | inte börjad | – |
+| 3 · Röst | ⏳ 2026-12-17: hela manuset i en tagning (Eleven v4, Malin, 55 s), delad i 29 filer, toppen −3 dBFS, 53 s röst. Whisper-koll: alla rader stämmer, utom att 20 hörs som *"ett ättle"* (samma som i en tidigare godkänd tagning, troligen whisper) och 21 som *"Mooms"*. Väntar på Sanna | `produktion/ljud-original/roster/traktorn-drar-loss-vagnen-i-boken/tagning-1.mp3`, `assets/ljud/roster/traktorn-drar-loss-vagnen-i-boken/`, [`ljud/provlyssna-098-rost.m4a`](ljud/provlyssna-098-rost.m4a) |
 | 4 · Ljud | inte börjad | – |
 | 5 · Animatik | inte börjad | – |
 | 6 · Scenen | inte börjad | – |
@@ -86,14 +86,14 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 | 09 | En vit puff stiger upp bakom kullen, sedan en till. **Gisspaus 4 s** | Vem puffar så? | `tuff-tuff`, `puff` |
 | 10 | Traktorn rullar in, stannar mjukt, tutar. Still 0,4 s **först** | En traktor! | `tuta-tut` |
 | 11 | Kaninen vinkar från sitsen | Och kaninen! Hej, kaninen! | `kanin-gullig` |
-| 12 | Hästen pekar med mulen på vagnen | Kan du dra loss vagnen? | `hast-mhm` |
+| 12 | Hästen pekar med mulen på vagnen. Kaninen nickar och traktorn tutar **efter** frågan | Traktorn, kan du dra loss vagnen? | `hast-mhm`, `tuta-tut` |
 | 13 | Kaninen hoppar ner och knyter repet | Fram med repet! | `prassel` |
-| 14 | Repet sträcks, traktorn puffar, vagnen rubbas lite | Dra, dra … | `brum`, `tuff-tuff` |
+| 14 | Repet sträcks, traktorn puffar, vagnen rubbas lite | Traktorn drar. Dra, dra … | `brum`, `tuff-tuff` |
 | 15 | Vagnen gungar tillbaka. Kaninen tittar på hästen | Lite till? | – |
-| 16 | Andra gången, hjulet kommer halvvägs upp | Dra, dra … *(14)* | `brum`, `tuff-tuff` |
+| 16 | Andra gången, hjulet kommer halvvägs upp | Dra, dra … | `brum`, `tuff-tuff` |
 | 17 | Tredje gången: *plopp*, vagnen rullar upp på vägen | Dra, dra … loss! | `plopp` |
 | 18 | **Utan ord först:** lerklicken på kaninens nos, stora ögon, paus 1 s, fniss | Oj! Kaninen fick lera på nosen! | `plask`, `kanin-gullig` |
-| 19 | Traktorn tutar | Traktorn drar. Bra, traktorn! | `tuta-tut` |
+| 19 | Traktorn tutar | Bra, traktorn! | `tuta-tut` |
 | 20 | Ett äpple rullar av vagnen, hästen fångar det | Titta! Ett äpple till hästen. | `plopp` |
 | 21 | Hästen knaprar | Mums, mums! | `hast-ater` |
 | 22 | Hästen nickar, kaninen vinkar | Tack, traktorn! Tack, kaninen! | – |
@@ -102,14 +102,14 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 | 25 | ✱ Kaninen pratar **först** och pekar på nosen | Vad sa du, kaninen? Ska du tvätta nosen? | `kanin-gullig` |
 | 26 | Kaninen skuttar | Ja, bra idé! | – |
 | 27 | Hela uppslaget | Då säger vi hej då. | – |
-| 28 | Traktorn tutar, kaninen vinkar | Hej då, traktorn! Hej då, kaninen! | `tuta-tut` |
-| 29 | Hästen nickar och gnäggar mjukt | Och hej då, hästen! Vi ses! | `hast-mhm` |
+| 28 | Traktorn tutar, hästen nickar och gnäggar mjukt | Hej då, traktorn! Hej då, hästen! | `tuta-tut`, `hast-mhm` |
+| 29 | Kaninen vinkar (armen bakom kroppen, högt) | Och hej då, kaninen! Vi ses! | `kanin-gullig` |
 | 30 | Som 080: korten ner, pärmen stängs, kritirisen | – | `prassel-tyg`, `landa-mjuk` |
 
 ## Gissa, lära, lugnt
 
 - **Gissa (en gång):** traktorn, 4 s, på ljudet och puffarna.
-- **Lära:** ett fordon, **namnet, ljudet och ett jobb**: traktorn *drar*. Namnet sägs fyra gånger: svaret, berömmet, tacket och hej då. Verbet är *drar* varje gång.
+- **Lära:** ett fordon, **namnet, ljudet och ett jobb**: traktorn *drar*. Namnet sägs i svaret, frågan, jobbet (*"Traktorn drar"* medan repet sträcks, som *"Grävskopan gräver"* i receptet), berömmet, tacket och hej då. Verbet är *drar* varje gång.
 - **Visa, vänta, säg:** hjulet sjunker före *"Oj!"*, ljudet före *"Hör du?"*, puffen före frågan, traktorn står still före namnet, leran på nosen utan ord före repliken.
 - **Upprepning:** *"Dra, dra …"* tre gånger, den tredje med *loss!*
 - **Lugnt:** `GLES` 1,1 s. Traktorn kör sakta och stannar mjukt. Motorn låg under Malin.
@@ -117,7 +117,7 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 
 ## Malins repliker
 
-28 repliker i [`rost.txt`](rost.txt), **Eleven v4** (`eleven_v4`, sv), stability 0,5, similarity 0,75, hela manuset i en tagning. 14 används igen som 16.
+29 repliker i [`rost.txt`](rost.txt), **Eleven v4** (`eleven_v4`, sv), stability 0,5, similarity 0,75, hela manuset i en tagning (tre olika *"Dra, dra …"*, inte samma fil tre gånger).
 
 ## Ljud (grind 4)
 
@@ -134,7 +134,7 @@ Ur ljudbanken: `brum`, `tuff-tuff`, `puff`, `tuta-tut`, `plupp`, `plopp`, `plask
 - [x] Alla repliker har tagg, ingen `[excited]`, `[softly]` eller `[gently]`
 - [x] Aldrig *"Vad kan det vara?"*, inga tomma medhåll, ingen tack-fråga
 - [x] Inte *"du"* i berättelsen (*"Traktorn drar"*), frågor till kaninen och traktorn går bra
-- [x] Hej då i receptets ordning
+- [x] Hej då i receptets ordning: sakerna först, **figuren (kaninen) sist** (`kritans-bok.md`)
 - [x] Inget läskigt: ingen fara, ingen fart, leran är en lek
 - [x] Inget går genom något: hjulet sjunker i lerpölen och inte genom vägen, repet knyts runt stången och inte genom den, äpplet rullar över vagnens kant
 

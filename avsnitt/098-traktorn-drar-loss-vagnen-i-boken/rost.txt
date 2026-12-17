@@ -9,13 +9,14 @@
 09-vem-puffar  [curious] Vem puffar så?
 10-en-traktor  [happy] En traktor!
 11-hej-kaninen  [happy] Och kaninen! Hej, kaninen!
-12-kan-du-dra-loss  [warm] Kan du dra loss vagnen?
+12-kan-du-dra-loss  [warm] Traktorn, kan du dra loss vagnen?
 13-fram-med-repet  [playful] Fram med repet!
-14-dra-dra  [playful] Dra, dra …
+14-traktorn-drar  [playful] Traktorn drar. Dra, dra …
 15-lite-till  [curious] Lite till?
+16-dra-dra  [playful] Dra, dra …
 17-dra-dra-loss  [playful] Dra, dra … loss!
 18-lera-pa-nosen  [surprised] Oj! Kaninen fick lera på nosen!
-19-bra-traktorn  [happy] Traktorn drar. Bra, traktorn!
+19-bra-traktorn  [happy] Bra, traktorn!
 20-ett-apple  [happy] Titta! Ett äpple till hästen.
 21-mums-mums  [happy] Mums, mums!
 22-tack  [happy] Tack, traktorn! Tack, kaninen!
@@ -24,5 +25,5 @@
 25-tvatta-nosen  [curious] Vad sa du, kaninen? Ska du tvätta nosen?
 26-bra-ide  [happy] Ja, bra idé!
 27-da-sager-vi-hej-da  [warm] Då säger vi hej då.
-28-hej-da-traktorn  [warm] Hej då, traktorn! Hej då, kaninen!
-29-hej-da-hasten  [happy] Och hej då, hästen! Vi ses!
+28-hej-da-traktorn  [warm] Hej då, traktorn! Hej då, hästen!
+29-hej-da-kaninen  [happy] Och hej då, kaninen! Vi ses!
