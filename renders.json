@@ -1,5 +1,5 @@
 {
- "at": 1797547567,
+ "at": 1797547569,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -137,7 +137,8 @@
   {
    "text": "avsnitt/095-fruktsallad/scener/stills.sh",
    "vad": "render",
-   "koad": 1797547463
+   "koad": 1797547463,
+   "start": 1797547568
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
