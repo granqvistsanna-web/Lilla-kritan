@@ -8,7 +8,7 @@ Sjätte filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](.
 |---|---|
 | 0 · Sångtext och plan | ✅ sångtexten godkänd av Sanna 2026-12-14 (*"Ja, godkänd"*). Elefantens storlek, se "Att se upp med", är inte avgjord |
 | Sången | ✅ Sannas tagning 2026-12-17 (Suno-filen hette *Stor och liten*), `sang.m4a` (original `sang-original.mp3`), 1:51, oförändrad. Hela texten sjungs i ordning. **92 slag per minut**, en rad är fyra slag. 9,8 s musik före första ordet, 5 s musik efter refräng 1 (0:31–0:37), mellanspelet ca 10 s (1:08–1:19), utklangen ca 11 s (1:40–1:51). Uppmätt i `storyboard/takt.mjs`. **Lyssna på** 0:58: whisper hör *en är hund*, ska vara *tung* |
-| 1 · Stillbilder | ⏳ väntar på Sanna (2026-12-17): 39 bilder, en per sångrad plus intro, musiken, mellanspelet och slutet: [`scener/stillbilder.jpg`](scener/stillbilder.jpg), och på feedbacksidan som 086. Scenen är `scener/lekplatsen/lekplatsen.js` (världen och kameran som 089, figurerna som 085). Elefanten är 0,5 hög och kycklingen 0,17, alltså tre gånger så hög, som förslaget i "Att se upp med" (*Sanna bestämmer*). Kycklingens rigg (`premium/`) används fast referensarket inte är godkänt |
+| 1 · Stillbilder | ✅ Sanna 2026-12-17 (*"Ja, bygg vidare"*): 39 bilder, en per sångrad, [`scener/stillbilder.jpg`](scener/stillbilder.jpg). Elefanten tre gånger så hög som kycklingen, som i stillbilderna |
 | 2 · Förhandsvisning | – |
 | 3 · Slutrendering | – |
 
@@ -151,6 +151,7 @@ Tiderna sätts när sången är mätt.
 - **Bryggan:** elefanten sätter sig på den vänstra änden på *tippar*. Kycklingen åker upp, skuttar på varje *upp*, flyger i en låg båge och flaxar, och landar på huvudet på *huvud*.
 - **Mellanspelet:** en stor och en liten röd boll studsar ihop på slaget, på ljusturkos botten. Sedan ett rakt klipp till de två som dansar, med kycklingen på huvudet. Där har elefanten rest sig och står framför gungbrädan.
 - **Refräng 3 och slutet:** kycklingen står på huvudet hela tiden, och i slutet blir det närbilder på *hand* och *tå*. Kritringen sluter sig runt dem båda.
+- **Mer lekplats (Sanna 2026-12-17, *"maybe they can be at more playground style scene"*):** befintlig rekvisita bakom handlingen, den gula rutschkanan till vänster, sandlådan med den röda spaden i mitten och den blå gungan till höger (sitsen gungar lugnt). Nya stillbilder på feedbacksidan. Kontrollen (`--kontroll`) är ren.
 - **Kameran:** som 089 med `LUGN`, högst tre bilder per refräng och raka klipp till och från den rena bottnen.
 - **Kvar till grind 2:** koreografin (växa och huka syns bara svagt i stillbilderna), elefanten som sitter på plankan, dansen och slagen kring 0:20, 0:31 och 1:20.
 

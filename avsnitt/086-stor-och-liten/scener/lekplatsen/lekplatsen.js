@@ -25,7 +25,7 @@ for (const [farg, hojd, rutaB, z, [a, b, tk]] of [[['#A9DC9B', '#B4E2A6', '#9DD5
   const W = 2048, H = Math.round(W * hojd / rutaB), c = duk(W, H), x = c.getContext('2d'), y = i => { const u = PI * i / W; return H * (0.32 - tk * 0.15 * Math.cos(2 * a * u) - 0.07 * Math.cos(2 * b * u)); };
   const form = e => { x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W; i += 8) x.lineTo(i, y(i) + 7 - e); x.lineTo(W, H); x.closePath(); };
   x.fillStyle = '#FFFDF6'; form(5); x.fill(); x.save(); form(0); x.clip(); x.drawImage(krit(W, H, farg, 0.4), 0, 0); x.restore();
-  const t = tex(c); t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.x = BRED / rutaB; const m = new THREE.Mesh(new THREE.PlaneGeometry(BRED, hojd), urklipp(t)); m.position.set(0, SIDA + hojd / 2 - 0.03, z); m.name = 'kullarna'; scen.add(m); }
+  const t = tex(c); t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.x = BRED / rutaB; const m = new THREE.Mesh(new THREE.PlaneGeometry(BRED, hojd), urklipp(t)); m.position.set(0, SIDA + hojd / 2 - 0.015, z); m.name = 'kullarna'; scen.add(m); }
 { const h = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 6), new THREE.MeshLambertMaterial({ map: tex(krit(2048, 878, ['#4DB2EE', '#5CBBF1', '#45ABEA'], 0.15)), emissive: '#4DB2EE', emissiveIntensity: 0.12 })); h.position.set(0, 2.4, -2.35); scen.add(h); }   // slät klarblå himmel (087)
 const [MOLN1, MOLN2, SOL] = await Promise.all([P + 'moln-mellan.png', P + 'moln-liten.png', P + 'sol-bok.png'].map(lad));
 const himlen = (m, h, x, y, z) => ({ o: kort(m, h * m.image.width / m.image.height, h, x, y, z), x });
@@ -46,6 +46,13 @@ const BRADA = new THREE.Group(); BRADA.position.set(BX, SIDA + BH, BZ); BRADA.na
 { const m = kort(PLK, 1024 * PK, 1024 * PK, 0, (505 - 512) * PK, 0, BRADA); m.name = 'plankan'; }   // vridpunkten: plankans underkant mitt över triangeln (px 512, 505)
 { const k = BH / 179, m = kort(TRI, 1024 * k, 1024 * k, BX, SIDA + (682 - 512) * k, BZ - 0.004); m.name = 'triangeln'; }   // triangeln px 503–682: foten i gräset, toppen under plankan
 { const f = markskugga(0.34, 0.09); f.position.set(BX, SIDA + 0.0015, BZ + 0.01); }
+// lekplatsen bakom (Sanna 2026-12-17: "maybe they can be at more playground style scene"): rutschkanan till vänster, sandlådan med spaden i mitten, gungan till höger.
+// Befintlig rekvisita, en färg per sak. Den gula rutschkanan står till vänster bakom elefanten, aldrig bakom kycklingen. Gungans sits gungar svagt i takt
+const RQB = async n => tex(await bild(`${RQ}${n}.png`)), [RUT, SANDL, SPADE, GUNGA, SITS] = await Promise.all(['rutschkana-gul/cut/rutschkana-gul', 'sandlada/cut/sandlada', 'spade-rod/cut/spade-rod', 'gunga-bla/cut/gunga-bla', 'gunga-bla/cut/gunga-bla-sving'].map(RQB));
+const sak = (map, hojd, [y0, y1], x, z, namn) => { const k = hojd / (y1 - y0), m = kort(map, 1024 * k, 1024 * k, x, SIDA + (y1 - 512) * k, z); m.name = namn; const f = markskugga(0.8 * hojd, 0.12 * hojd); f.position.set(x, SIDA + 0.0015, z + 0.01); return { m, k }; };   // [y0, y1]: sakens topp och fot i bildens px
+sak(RUT, 0.62, [131, 894], -1.9, -0.88, 'rutschkanan'); sak(SANDL, 0.15, [329, 696], -0.25, -0.78, 'sandlådan'); { const { m } = sak(SPADE, 0.19, [42, 981], -0.5, -0.74, 'spaden'); m.position.y += 0.06; m.rotation.z = 0.25; }
+const GU = sak(GUNGA, 0.62, [193, 831], 2.0, -0.88, 'gungan'), GUNGSITS = new THREE.Group(); GUNGSITS.position.set(2.0 + (513 - 512) * GU.k, SIDA + (831 - 242) * GU.k, -0.878); scen.add(GUNGSITS);   // sitsen hänger i ställningens överliggare (px 513, 242)
+{ const m = kort(SITS, 1024 * GU.k, 1024 * GU.k, 0, (242 - 512) * GU.k, 0, GUNGSITS); m.name = 'gungsitsen'; }
 const TOPP = 0.074;   // plankans ovansida över vridpunkten (px 505 → 437)
 const vinkel = s => { const ner = -LUT, upp = LUT, u = k01((s - ORD.tippar + 0.05) / 0.5), d = s > ORD.tippar + 0.4 ? 0.04 * Math.exp(-3 * (s - ORD.tippar - 0.4)) * Math.sin(9 * (s - ORD.tippar - 0.4)) : 0;
   return s < 70 ? lerp(ner, upp, mjuk(u)) - d : 0.4 * LUT; };   // efter mellanspelet har elefanten gått av: plankan vilar lite snett
@@ -111,7 +118,7 @@ function kropp(X, s, o) {   // takten, koreografin och dansen. o: { nyckel 'e'/'
   const { L } = X, x = slag(s + o.fas), S = vikt(x), E = vikt(x - 0.22), nr = (1 + Math.cos(2 * PI * x)) / 2, k = o.k ?? 0.6;
   let f = ans(L, 'glad'), p = { ...L.POSE0, armar: [HANG[o.n], HANG[o.n]], fram: [0, 0] }; [f, p] = L.vila(f, p, s + o.fas); p.fram = [0, 0]; p.armar = [HANG[o.n], HANG[o.n]];
   Object.assign(p, { luta: 2.2 * S * k, boj: 1.5 * E * k, strack: (0.01 - 0.028 * nr) * k, bred: 0.014 * nr * k });
-  const K = koreografi(s), D = dansen(s); let skala = 1 + 0.14 * K.vaxt - 0.08 * K.huk, dy = 0, dx = 0;
+  const K = koreografi(s), D = dansen(s); let skala = 1 + 0.2 * K.vaxt - 0.12 * K.huk, dy = 0, dx = 0;
   p.armar = p.armar.map(a => lerp(a, UPP[o.n], Math.max(K.upp, 0.6 * K.vaxt))); p.strack += 0.04 * K.upp - 0.05 * K.huk + 0.04 * K.hopp; p.bred += 0.04 * K.huk;
   if (K.klapp) { p.armar = p.armar.map(a => lerp(a, o.n === 'e' ? 8 : -18, K.klapp)); p.fram = [0.6 * K.klapp, 0.6 * K.klapp]; p.upp = -0.5 * K.klapp; }
   dy += (o.n === 'e' ? 0.06 : 0.035) * K.hopp; if (K.vaxt > 0.2 || K.upp > 0.3) f = ans(L, 'glad', 'jatteglad', Math.max(K.vaxt, K.upp)); if (K.huk > 0.4) f = ans(L, 'glad', 'kawaii', K.huk); if (K.hopp > 0.2) f = ans(L, 'glad', 'skrattar', 1);
@@ -128,7 +135,7 @@ const bana = (lista, s) => { let i = lista.findLastIndex(q => q[0] <= s); if (i 
 // elefanten: [tid, x, z]. Vers 1 kliver den in från vänster, över grenen på "gren" och stenen på "sten". Vers 2 till gungbrädans vänstra ände
 const EZ = 0.1, ESTEG = [[10.75, 11.4], [12.1, 12.75], [13.25, 13.95], [14.22, 14.85], [14.95, 15.55]];
 const EBANA = [[0, -1.3, EZ], [10.75, -1.3, EZ], [11.4, -1.24, EZ], [12.1, -1.24, EZ], [12.75, -1.18, EZ], [13.25, -1.18, EZ], [13.95, -1.1, EZ], [14.22, -1.1, EZ], [14.85, -0.92, EZ], [14.95, -0.92, EZ], [15.55, -0.72, EZ],
-  [42.6, -0.72, EZ], [44.4, -0.08, -0.12]];
+  [42.1, -0.72, EZ], [43.4, -0.08, -0.12]];   // går till gungbrädan med kycklingen bakom örat
 const SITT = [ORD.bradan2 - 0.05, ORD.tippar], RES = [69.0, 71.0], EST2 = [0.15, 0.02];   // sätter sig på plankans ände på "tippar", reser sig i mellanspelet (utanför bild) och står framför gungbrädan
 function elefanten(s) { const { L } = ELE, o = kropp(ELE, s, { n: 'e', fas: 0, k: s < 9.6 ? 0.45 : 0.7 }); let { f, p, dx, dy, skala } = o;
   dy += gang(p, s, ESTEG, 34) + 0.075 * Math.max(skutt(s, 14.22, 0.63), skutt(s, 14.95, 0.6));   // över grenen och stenen: ett högt kliv
@@ -137,7 +144,7 @@ function elefanten(s) { const { L } = ELE, o = kropp(ELE, s, { n: 'e', fas: 0, k
   if (inom(s, 18.3, 20.8)) { const k = bump(ORD.titta - 0.2, 20.7, s, 0.35); p.rikt += 0.45 * k; p.luta -= 5 * k; p.upp = -0.6 * k; p.strack -= 0.04 * k; f = ans(L, 'glad', 'nyfiken', k, [12 * k, 6 * k]); if (s > ORD.gar - 0.1) f = ans(L, 'glad', 'jatteglad', bump(ORD.gar - 0.1, 21.0, s, 0.2), [10, 4]); }
   if (inom(s, 34.3, 41.2)) { const v = bump(34.4, 36.9, s, 0.4), h = bump(ORD.litenVan[0], ORD.litenVan[0] + 1.3, s, 0.3), g = bump(ORD.litenVan[1], ORD.bakom, s, 0.3); p.rikt += -0.45 * v - 0.45 * h + 0.45 * g; f = ans(L, 'glad', 'nyfiken', Math.max(v, h, g), [-12 * (v + h) + 12 * g, 0]); }   // letar: åt vänster, sedan åt höger
   const ora = bump(ORD.bakom + 0.1, ORD.bort - 0.2, s, 0.3); if (ora) { p.oron = [p.oron[0], p.oron[1] - 26 * ora]; f = ans(L, 'glad', s > ORD.hej - 0.1 ? 'jatteglad' : 'forvanad', ora, [12 * ora, -6 * ora]); p.rikt += 0.35 * ora; }   // örat lyfts: där är den!
-  if (inom(s, 42.4, 47.0)) { p.rikt += -0.0 + 0.35 * bump(42.5, 44.4, s, 0.3); dy += gang(p, s, [[42.7, 43.3], [43.4, 44.0]], 28); }
+  if (inom(s, 42.0, 47.0)) { p.rikt += 0.35 * bump(42.1, 43.5, s, 0.3); dy += gang(p, s, [[42.1, 42.75], [42.75, 43.4]], 28); if (s > 43.4) f = ans(L, 'glad', 'jatteglad', bump(43.5, 46.9, s, 0.3), [12, 0]); }
   // bryggan: stampar på "tung", vänder sig mot plankan och sätter sig på "tippar". Sitter kvar tills kycklingen landat
   const tung = bump(ORD.tung - 0.1, ORD.tung + 0.5, s, 0.12); if (tung) { p.benY = [p.benY[0] - 30 * tung, p.benY[1]]; p.strack -= 0.05 * bump(ORD.tung + 0.1, ORD.tung + 0.55, s, 0.1); p.luta -= 3 * tung; f = ans(L, 'glad', 'stolt', tung); }
   const sitt = s > 70 ? 0 : mjuk(k01((s - SITT[0]) / (SITT[1] - SITT[0]))); let pos;
@@ -159,7 +166,7 @@ const orat = () => ELE.m.localToWorld(v3((830 - 512) * ELE.E, (ELE.L.FOTTER - 47
 // kycklingen: trippar in från höger, gömmer sig bakom örat, går till gungbrädan, flyger och landar på huvudet
 const CZ = 0.14, CSTEG = [15.72, 16.3, 16.62, 17.28, 17.62, 17.86].map(a => [a - 0.04, a + 0.24]);
 const CBANA = [[0, 1.15, CZ], [15.7, 1.15, CZ], [18.1, 0.1, CZ]];   // stannar mellan elefanten och gungbrädan
-const GOM = [34.7, 36.1], FRAM = [ORD.orat - 0.05, ORD.hej], NER = [ORD.bort, ORD.bort + 0.55], GA = [ORD.bort + 0.55, ORD.klattra], UPPA = [ORD.klattra, ORD.pa];
+const GOM = [34.7, 36.1], FRAM = [ORD.orat - 0.05, ORD.hej], NER = [43.0, ORD.klattra], UPPA = [ORD.klattra, ORD.pa], CU = 0.4, CMARK = 0.6;   // åker med bakom örat till gungbrädan, skuttar ner och upp på den låga änden
 const FLYG = [ORD.upp[2] + 0.05, ORD.huvud];
 function kycklingen(s, Ep) { const { L } = KYC, o = kropp(KYC, s, { n: 'c', fas: 0.35, k: 0.8 }); let { f, p, dx, dy, skala } = o, pos, rot = 0;
   dy += gang(p, s, CSTEG, 24);
@@ -168,13 +175,12 @@ function kycklingen(s, Ep) { const { L } = KYC, o = kropp(KYC, s, { n: 'c', fas:
   if (s < GOM[0]) { const [x, z] = bana(CBANA, s); pos = v3(x, SIDA, z); }
   else if (s < FRAM[0]) { const A = v3(0.1, SIDA, CZ), B = orat(), u = k01((s - GOM[0]) / (GOM[1] - GOM[0])); pos = A.lerp(B, mjuk(u)); pos.y += 0.22 * Math.sin(PI * u); f = ans(L, 'glad', 'fnissig', 1, [-10, 0]); }   // två skutt upp bakom örat, elefanten tittar åt andra hållet
   else if (s < NER[0]) { const B = orat(), ut = mjuk(k01((s - FRAM[0]) / 0.5)); pos = B.add(v3(0.075 * ut, 0.035 * ut, 0)); f = ans(L, 'glad', 'jatteglad', ut, [-12, 0]); p.rikt -= 0.3 * ut; vinka(p, 0, s, ORD.hej - 0.1, ORD.bort - 0.1, 30, 8); }   // tittar fram på "örat", vinkar på "hej"
-  else if (s < GA[0]) { const A = orat().add(v3(0.075, 0.035, 0)), B = v3(-0.42, SIDA, CZ), u = k01((s - NER[0]) / (NER[1] - NER[0])); pos = A.lerp(B, u); pos.y += 0.1 * Math.sin(PI * u); }
-  else if (s < UPPA[0]) { const u = mjuk(k01((s - GA[0]) / (GA[1] - GA[0]))); pos = v3(lerp(-0.42, 1.0, u), SIDA, CZ); dy += 0.02 * Math.abs(Math.sin(PI * 6 * u)); p.rikt += 0.35; }
-  else if (s < FLYG[0]) { const P0 = plankPunkt(0.62, s), u = k01((s - UPPA[0]) / (UPPA[1] - UPPA[0])); pos = u < 1 ? v3(1.0, SIDA, CZ).lerp(P0, mjuk(u)) : P0; if (u < 1) pos.y += 0.1 * Math.sin(PI * u); rot = u >= 1 ? vinkel(s) : 0;
+  else if (s < UPPA[0]) { const A = orat().add(v3(0.075, 0.035, 0)), B = v3(CMARK, SIDA, CZ), u = k01((s - NER[0]) / (NER[1] - NER[0])); pos = A.lerp(B, mjuk(u)); pos.y += 0.1 * Math.sin(PI * u); p.rikt += 0.3; f = ans(L, 'glad', 'jatteglad', 1, [8, 0]); }
+  else if (s < FLYG[0]) { const P0 = plankPunkt(CU, s), u = k01((s - UPPA[0]) / (UPPA[1] - UPPA[0])); pos = u < 1 ? v3(CMARK, SIDA, CZ).lerp(P0, mjuk(u)) : P0; if (u < 1) pos.y += 0.1 * Math.sin(PI * u); rot = u >= 1 ? vinkel(s) : 0;
     if (s > ORD.tippar + 0.2 && s < ORD.upp[0]) f = ans(L, 'glad', 'forvanad', bump(ORD.tippar + 0.2, ORD.upp[0], s, 0.25), [-6, 6]);
     const hu = Math.max(...ORD.upp.map((a, i) => (0.6 + 0.3 * i) * skutt(s, a - 0.04, 0.34))); dy += 0.06 * hu; if (s > ORD.upp[0] - 0.1) f = ans(L, 'glad', 'jatteglad', 1, [-6, 0]); }
-  else if (s < FLYG[1] || s < 70) { const A = plankPunkt(0.62, FLYG[0]), B = hjassa(Ep), u = k01((s - FLYG[0]) / (FLYG[1] - FLYG[0])), e = mjuk(u);   // en låg, mjuk båge och flaxar; landar mjukt på huvudet
-    pos = u < 1 ? v3(lerp(A.x, B.x, e), lerp(A.y, B.y, e) + 0.32 * Math.sin(PI * u), lerp(A.z, B.z + 0.01, e)) : B.setZ(B.z + 0.01); f = ans(L, 'glad', u < 1 ? 'jatteglad' : 'skrattar', 1, [-4, 0]);
+  else if (s < FLYG[1] || s < 70) { const A = plankPunkt(CU, FLYG[0]), B = hjassa(Ep), u = k01((s - FLYG[0]) / (FLYG[1] - FLYG[0])), e = mjuk(u);   // en låg, mjuk båge och flaxar; landar mjukt på huvudet
+    pos = u < 1 ? v3(lerp(A.x, B.x, e), lerp(A.y, B.y, e) + 0.18 * Math.sin(PI * u), lerp(A.z, B.z + 0.01, e)) : B.setZ(B.z + 0.01); f = ans(L, 'glad', u < 1 ? 'jatteglad' : 'skrattar', 1, [-4, 0]);
     if (u < 0.97) { const w = Math.sin(2 * PI * 4.5 * s); p.armar = [8 + 22 * w, 8 + 22 * w]; p.ben = [10, 10]; p.strack += 0.03; } rot = 0.25 * Math.sin(PI * u) * (u < 1 ? 1 : 0); }
   else pos = hjassa(Ep).setZ(ELE.m.position.z + 0.003);   // mellanspelet, refräng 3, slutet: på huvudet
   if (s > FLYG[1]) { skala = 1 + 0.12 * (skala - 1); f.titt = [0, 0]; }   // på huvudet växer den inte lika mycket
@@ -207,9 +213,9 @@ const SK = [
   [39.4, 1.0, s => [m3(-0.6, 0.36, EZ), lerp(6, 0, u(s, 39.4, 42)), 5, 0.95], 0.003],   // "bakom örat, hej igen"
   [42.0, 0, s => [m3(0.2, 0.22, -0.05), lerp(-8, 4, u(s, 42, 44.7)), 12, 2.6]],   // "Bort till brädan, klättra på"
   [44.7, 1.3, s => [m3(0.45, 0.25, -0.12), lerp(6, -2, u(s, 44.7, 47)), 8, 2.25]],   // "plats för båda två": helbild
-  ...refr(ORD.refr2, { hel: m3(0.45, 0.27, -0.12), nara: m3(1.08, 0.22, BZ) }, -1),
+  ...refr(ORD.refr2, { hel: m3(0.45, 0.27, -0.12), nara: m3(0.96, 0.2, BZ) }, -1),
   [57.6, 0, s => [m3(-0.08, 0.3, -0.12), lerp(-6, 2, u(s, 57.6, 59.4)), 6, 1.3], 0.003],   // "En är tung"
-  [59.4, 0.4, s => [m3(1.08, 0.24, BZ), lerp(4, -2, u(s, 59.4, 60.5)), 6, 0.95], 0.003],   // "en är lätt"
+  [59.4, 0.4, s => [m3(0.96, 0.22, BZ), lerp(4, -2, u(s, 59.4, 60.5)), 6, 0.95], 0.003],   // "en är lätt"
   [60.5, 0, s => [m3(0.5, 0.26, -0.18), lerp(-8, 4, u(s, 60.5, 63.2)), 8, 2.3]],   // "brädan tippar"
   [63.2, 0, s => [m3(0.65, 0.42, -0.2), lerp(4, -6, u(s, 63.2, 66.2)), 5, 2.4]],   // "Upp, upp, upp, vilken fart": flygturen
   [66.0, 0.7, s => [m3(0.28, 0.52, -0.2), lerp(-4, 6, u(s, 66, 68)), 5, 1.4], 0.003],   // "på ett huvud, underbart"
@@ -239,7 +245,7 @@ async function bildruta(t) { const s = t - FORE, FOK = kameran(s);
   ritaTitel(s); ritaFia(s); MOLNEN.forEach(({ o, x }) => { o.position.x = x - 0.003 * s; });
   DANSG.visible = cam.position.y > 4; { const y = DANSG.visible ? DGY : 0; ljus.position.set(-2.2, 4 + y, 3); ljus.target.position.set(0, y, 0); ljus.target.updateMatrixWorld(); }
   if (DANSG.visible) bollarna(s);
-  BRADA.rotation.z = vinkel(s); BRADA.updateMatrixWorld(true);
+  BRADA.rotation.z = vinkel(s); BRADA.updateMatrixWorld(true); GUNGSITS.rotation.z = 0.1 * gunga(s, 4);   // gungar lugnt, ett varv på fyra slag
   const [ef, ep] = elefanten(s); ELE.m.updateMatrixWorld(true); const [cf, cp] = kycklingen(s, ep);
   RINGEN.copy(ELE.m.position); RINGEN.y += 0.42;
   await figur(KYC, t, cf, cp); await figur(ELE, t, ef, ep);
