@@ -1,5 +1,5 @@
 {
- "at": 1797538394,
+ "at": 1797538450,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -16,14 +16,6 @@
    "start": 1797536273,
    "slut": 1797536456,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797536227,
-   "start": 1797536242,
-   "slut": 1797536249,
-   "kod": 0
   },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
@@ -136,7 +128,9 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797538392,
-   "start": 1797538392
+   "start": 1797538392,
+   "slut": 1797538450,
+   "kod": 0
   }
  ]
 }
