@@ -5,6 +5,8 @@
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/t9DABoy7yw4: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
 
+**v2 (schemalagd):** https://youtu.be/_f_CnfUOhc0, "Gröna sången 🚜💚 | Färgsång för barn – leoparden kör grön traktor". **Miniatyr bytt 2026-12-17** i YouTube Studio: `thumbnail/v2/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; sparad i Studio ("Ändringarna har sparats"), inte kontrollerad utifrån.
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-014.mp4` (3:37, slutklippet 7 nov). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, husstilen; B-varianten `thumbnail/miniatyr-strimma-b.png`, utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 
 Kapitlen är sångtiden i `rader.txt` + 11 s (sången börjar vid 11 s, `adelay=11000` i `film/satt-ihop.sh`), avrundat nedåt, minst 10 s per kapitel (YouTubes krav). Undantag: danspausen står på 2:51 i stället för 2:52, så att sista refrängen (3:01) får 10 s; vid 2:51 poppar ärtskidorna fram och tar oss till discot.
