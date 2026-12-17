@@ -1,14 +1,6 @@
 {
- "at": 1797525123,
+ "at": 1797525147,
  "jobb": [
-  {
-   "text": "produktion/three-rum/popupbok/kedja-prov",
-   "vad": "förhandsvisning",
-   "koad": 1797524392,
-   "start": 1797524783,
-   "slut": 1797524797,
-   "kod": 0
-  },
   {
    "text": "avsnitt/079-leoparden-sager-god-natt-i-boken/grind2/p.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/skogen/bi --en",
    "vad": "render",
    "koad": 1797525089,
-   "start": 1797525090
+   "start": 1797525090,
+   "slut": 1797525146,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/skogen/uggla",
