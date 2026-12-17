@@ -1,14 +1,6 @@
 {
- "at": 1797484027,
+ "at": 1797484133,
  "jobb": [
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "förhandsvisning",
-   "koad": 1797457610,
-   "start": 1797457610,
-   "slut": 1797458880,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/072-kaninen-och-isen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797483998,
-   "start": 1797483998
+   "start": 1797483998,
+   "slut": 1797484132,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/zima-mix-pl/satt-ihop.sh",
