@@ -1,5 +1,5 @@
 {
- "at": 1797539248,
+ "at": 1797539664,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -8,14 +8,6 @@
    "start": 1797537998,
    "slut": 1797538974,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "render",
-   "koad": 1797538761,
-   "start": 1797538761,
-   "slut": 1797538764,
-   "kod": 1
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -125,7 +117,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kontroll",
    "koad": 1797539198,
-   "start": 1797539198
+   "start": 1797539198,
+   "slut": 1797539663,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
