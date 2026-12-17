@@ -1,6 +1,6 @@
 #!/bin/bash
 # Renderar en kodscen i molnet (GitHub Actions, .github/workflows/render.yml) och lägger in filmen som render-delat.mjs gör.
-#   bash verktyg/molnrender.sh <scenmapp> [--bitar 16] [--gpu] [--ut fil.mp4] [flaggor till render.mjs: --en …]
+#   bash verktyg/molnrender.sh <scenmapp> [--bitar 16] [--gpu] [--ut fil.mp4] [--id körning] [flaggor till render.mjs: --en …]
 # --gpu: render-gpu.yml i lilla-kritan/gpu-prov (Tesla T4, betalt per minut, budget i org:en) i stället för render.yml.
 # Molnet ser bara det som är pushat: skriptet stoppar om scenens avsnitt, verktyg/ eller assets/ skiljer sig från origin.
 # Efteråt: stoppar om en fil som saknades i molnet finns lokalt (inte pushad), flyttar den gamla filmen till aldre/,
@@ -9,8 +9,8 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 SCEN=${1:?användning: bash verktyg/molnrender.sh <scenmapp> [--bitar 16] [--ut fil.mp4] [--en …]}; shift
-SCEN=${SCEN%/}; BITAR=16; UT=; FLAGGOR=(); REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner); WF=render.yml; EXTRA=()
-while [ $# -gt 0 ]; do case $1 in --bitar) BITAR=$2; shift 2;; --gpu) REPO=lilla-kritan/gpu-prov; WF=render-gpu.yml; shift;; --ut) UT=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); shift 2;; *) FLAGGOR+=("$1"); shift;; esac; done
+SCEN=${SCEN%/}; BITAR=16; UT=; ID=; FLAGGOR=(); REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner); WF=render.yml; EXTRA=()
+while [ $# -gt 0 ]; do case $1 in --bitar) BITAR=$2; shift 2;; --id) ID=$2; shift 2;; --gpu) REPO=lilla-kritan/gpu-prov; WF=render-gpu.yml; shift;; --ut) UT=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); shift 2;; *) FLAGGOR+=("$1"); shift;; esac; done
 R=$(dirname "$SCEN")/render.mjs; AVSNITT=$(dirname "$(dirname "$SCEN")")
 [ -f "$SCEN/index.html" ] && [ -f "$R" ] || { echo "ingen kodscen: $SCEN"; exit 1; }
 
@@ -37,9 +37,10 @@ STD=$(node "$R" "$SCEN" "${FLAGGOR[@]+"${FLAGGOR[@]}"}" --langd 2>/dev/null | ta
 UT=${UT:-$STD}
 START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 [ "$WF" = render-gpu.yml ] && EXTRA=(-f ref="$GREN") || EXTRA=(--ref "$GREN")
-gh workflow run "$WF" -R "$REPO" "${EXTRA[@]}" -f scen="$SCEN" -f bitar="$BITAR" -f flaggor="${FLAGGOR[*]+"${FLAGGOR[*]}"}"
-ID=
-for _ in $(seq 20); do
+# --id <körning>: starta ingen ny, vänta på och hämta en som redan går (omkörd med `gh run rerun <id> --failed` när en
+# maskin tappat kontakten, eller startad av en session som inte finns kvar). Samma flaggor som när den startades.
+[ -n "$ID" ] || gh workflow run "$WF" -R "$REPO" "${EXTRA[@]}" -f scen="$SCEN" -f bitar="$BITAR" -f flaggor="${FLAGGOR[*]+"${FLAGGOR[*]}"}"
+[ -n "$ID" ] || for _ in $(seq 20); do
   sleep 3
   ID=$(gh run list -R "$REPO" -w "$WF" -e workflow_dispatch -L 10 --json databaseId,createdAt,displayTitle \
     --jq "[.[] | select(.createdAt >= \"$START\" and (.displayTitle | contains(\"$SCEN\")))] | last | .databaseId // empty")
