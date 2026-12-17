@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – raket</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+// Fordon, Mix 10 (Alla färgsångerna, 2026-12-17): silverraketen ur 071, före Silversången. Först ett ägg med ett runt
+// fönster (ett ägg? en ballong?), frågan kommer före fenorna. Ritat i bildens px (silverraketen/cut/raket.png).
+// Sist skakar raketen och åker rakt upp ur bild (liv 'raket' i gissa.js).
+const { sick, ruta, FARG: F } = gissa;
+const REK = 'assets/rekvisita/silverraketen/cut/raket';
+const R = ruta(608, 825, [0, 0, 608, 825], 640);
+const SILVER = '#C3C6D4', MORK = '#9297AC';
+const cirkel = (x, y, r, k = 0.5523 * r) =>   // en cirkel som fyra kurvor (R.pa flyttar bara punktpar, inga bågar)
+  `M${x - r} ${y} C${x - r} ${y - k} ${x - k} ${y - r} ${x} ${y - r} C${x + k} ${y - r} ${x + r} ${y - k} ${x + r} ${y} ` +
+  `C${x + r} ${y + k} ${x + k} ${y + r} ${x} ${y + r} C${x - k} ${y + r} ${x - r} ${y + k} ${x - r} ${y}`;
+gissa.kor({
+  rost: 3, svar: 'En raket!', saga: 'Raketen är silver.', lat: 'raket-start', latText: 'Wooosh', fragaFore: 'fena1',
+  bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala }, mjuk: true, ton: 0.66,
+  liv: { typ: 'raket', sek: 3.4 },
+  streck: [
+    ['kropp', R.pa('M300 10 C380 40 450 130 490 230 C525 330 530 470 510 570 C490 660 430 715 300 722 C170 715 110 660 90 570 C70 470 75 330 110 230 C150 130 220 40 300 10 Z'), F.svart, 14, 1.4],
+    ['silver', R.pa(sick(70, 530, 10, 725, R.steg)), SILVER, 30, 1.0, 'kropp'],
+    ['ring', R.pa(cirkel(302, 399, 128)), MORK, 40, 0.8],
+    ['fonster', R.pa(cirkel(302, 399, 107)), F.svart, 12, 0.7],
+    ['nosband', R.pa('M158 150 C230 185 370 185 448 150'), MORK, 14, 0.4],
+    ['fena1', R.pa('M92 565 C45 590 12 690 22 800 C55 780 100 735 145 700 C120 660 100 610 92 565 Z'), F.svart, 13, 0.6],
+    ['fena1f', R.pa(sick(10, 150, 560, 805, R.steg)), MORK, 30, 0.3, 'fena1'],
+    ['fena2', R.pa('M508 565 C555 590 590 690 580 800 C548 780 505 735 460 700 C480 660 500 610 508 565 Z'), F.svart, 13, 0.6],
+    ['fena2f', R.pa(sick(455, 595, 560, 805, R.steg)), MORK, 30, 0.3, 'fena2'],
+    ['fena3', R.pa('M300 590 C278 630 276 770 300 815 C322 770 320 630 300 590 Z'), F.svart, 12, 0.45],
+    ['munstycke', R.pa('M208 715 L210 758 C260 772 345 772 398 758 L400 715'), F.svart, 12, 0.4],
+    ['fena3f', R.pa(sick(275, 325, 588, 815, R.steg)), MORK, 24, 0.2, 'fena3'],
+  ],
+});
+</script>

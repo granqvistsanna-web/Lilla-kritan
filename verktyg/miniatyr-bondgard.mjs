@@ -11,7 +11,9 @@ const POSER = {
   '076-leoparden-halsar-pa-djuren-i-boken': ['glad', 78, 12, [-3, 6]],
   '077-leoparden-mjolkar-kon-i-boken': ['jatteglad', 25, 5, [-6, 2]],
   '080-leoparden-odlar-morotter-i-boken': ['glad', 62, 25, [-4, 6]],
+  '090-leoparden-stadar-stallet-i-boken': ['jatteglad', 30, 75, [-5, 6]],   // höger arm upp mot högaffeln
 };
+const BARA = process.argv.slice(2);   // t.ex. 090: bara de avsnitten, så att de andras bilder inte skrivs om
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.json': 'application/json', '.jpg': 'image/jpeg' };
 const s = createServer(async (q, r) => { const u = decodeURIComponent(new URL(q.url, 'http://x').pathname);
   try { const d = await readFile(join(ROT, u)); r.writeHead(200, { 'content-type': T[extname(u)] || 'application/octet-stream' }); r.end(d); } catch { r.writeHead(404); r.end(); } }).listen(0);
@@ -22,7 +24,7 @@ await p.waitForFunction(() => window.seek && window.ready, null, { timeout: 9000
 const trimma = f => execFileSync('python3', ['-c', `from PIL import Image; a=Image.open('${f}'); a=a.crop(a.getbbox()); a.save('${f}'); print('${f.slice(ROT.length + 1)}', a.size)`], { stdio: 'inherit' });
 
 await mkdir(join(ROT, 'verktyg/miniatyr-gard'), { recursive: true });
-for (const n of ['ko', 'gris', 'hona']) {
+for (const n of BARA.length ? [] : ['ko', 'gris', 'hona']) {
   const url = await p.evaluate(async n => { const M = `/assets/rekvisita/${n}-fyra/`, rig = await fetch(`${M}${n}-rigg.json`).then(r => r.json());
     const bild = u => new Promise((ok, nej) => { const i = new Image(); i.onload = () => ok(i); i.onerror = nej; i.src = u; });
     const c = document.createElement('canvas'); c.width = c.height = rig.storlek; const q = c.getContext('2d');
@@ -35,7 +37,7 @@ for (const n of ['ko', 'gris', 'hona']) {
 }
 
 // fågelskrämman med ansiktet (080:s skramma() i storyboard/uppslaget.js)
-{ const url = await p.evaluate(async () => { const i = new Image(); i.src = '/assets/rekvisita/fagelskramma/cut/fagelskramma.png'; await i.decode();
+if (!BARA.length) { const url = await p.evaluate(async () => { const i = new Image(); i.src = '/assets/rekvisita/fagelskramma/cut/fagelskramma.png'; await i.decode();
   const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const q = c.getContext('2d'); q.drawImage(i, 0, 0);
   const el = (x, y, a, b, f, o = 1) => { q.globalAlpha = o; q.fillStyle = f; q.beginPath(); q.ellipse(x, y, a, b, 0, 0, 7); q.fill(); q.globalAlpha = 1; };
   for (const x of [598, 794]) { el(x, 488, 27, 34, '#3B2A22'); el(x - 9, 475, 9, 9, '#fff'); } el(530, 566, 42, 30, '#F29C85', 0.6); el(862, 566, 42, 30, '#F29C85', 0.6);
@@ -49,7 +51,7 @@ await p.evaluate(async () => { await window.ready; await window.seek(140);
   document.getElementById('figurer').parentElement.removeAttribute('filter');
   document.querySelectorAll('#figurer > g').forEach((e, i) => i && e.remove());
   document.querySelectorAll('canvas,#ov,#vinjett').forEach(e => e.remove()); document.documentElement.style.background = document.body.style.background = 'transparent'; });
-for (const [ep, pose] of Object.entries(POSER)) {
+for (const [ep, pose] of Object.entries(POSER).filter(([e]) => !BARA.length || BARA.some(b => e.startsWith(b)))) {
   await p.evaluate(async ([u, v, h, oron]) => { const L = window.LEO_ ??= await v2rigg('leoparden-lova'), G = document.querySelector('#figurer > g'), A = L.ARMROR;
     let f = L.blanda('neutral', u, 1), q = { ...L.POSE0, oron }; [f, q] = A.satt(f, q, 0, v, 1); [f, q] = A.satt(f, q, 1, h, 1); L.rita(G, f, q);
     for (const n of ['l', 'r']) G.querySelector('.byxben-' + n).setAttribute('transform', `translate(0 -18) ${G.querySelector('.leg-' + n).getAttribute('transform') || ''}`); }, pose);   // byxbenen 18 px upp: ingen ljus springa under magen

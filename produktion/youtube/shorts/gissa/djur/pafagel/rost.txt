@@ -1,0 +1,2 @@
+svar  [happy] En påfågel!
+saga  [warm] Påfågeln är turkos.

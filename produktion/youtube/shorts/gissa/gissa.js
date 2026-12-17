@@ -425,6 +425,11 @@ async function kor(g) {
       const tt = t - T.liv[0], upp = inUt(clamp((tt - 0.8) / 1.2)), ut = clamp((tt - 2.2) / ((L.sek ?? 4.4) - 2.2)) ** 2, sv = clamp(tt - 0.8);
       return { dx: r * 1400 * BRED * ut, dy: -150 * upp - 700 * ut + 8 * Math.sin(tt * 5) * sv, vrid: 7 * r * clamp(ut * 6) + 1.5 * Math.sin(tt * 3.1) * sv, ben: 0 };
     }
+    // raket (Mix 10, 2026-12-17): skakar en sekund på marken och åker sedan rakt upp ur bild, fortare och fortare (liv.sek)
+    if (L.typ === 'raket') {
+      const tt = t - T.liv[0], sk = clamp(tt / 0.3) * (1 - clamp((tt - 1.0) / 0.4)), upp = clamp((tt - 1.0) / ((L.sek ?? 3.4) - 1.0)) ** 2;
+      return { dx: 4 * Math.sin(tt * 47) * sk, dy: -1900 * upp, vrid: 0.8 * Math.sin(tt * 39) * sk, ben: 0 };
+    }
     // drake: dansar i vinden (lutar fram och tillbaka kring snörets fäste nedtill), stiger och seglar ut uppe till höger
     if (L.typ === 'drake') {
       const tt = t - T.liv[0], ut = inUt(clamp((k - 0.3) / 0.7));

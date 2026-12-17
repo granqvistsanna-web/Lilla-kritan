@@ -10,6 +10,7 @@ Själva ljudfilerna checkas inte in (39 MB, se `.gitignore`), bara den här list
 |---|---|---|
 | `roster/gissa-teckningen/delade/` | Shortsens delade repliker: intro, hmm, frågan, hej då | `<replik>-tagning-N.mp3`, samma namn som i `assets/ljud/roster/` |
 | `roster/gissa-teckningen/<tema>/<sak>/` | Svaret, namnet och sagan för varje Short | `svar-`, `namn-`, `saga-tagning-N.mp3`, samma mappar som i `produktion/youtube/shorts/gissa/` |
+| `pafagel/` | Påfågelrop från Openverse (CC0) till Gissa: påfågeln, 2026-12-17: `peacock-call-kinoton-688203` → `effekter/pafagel/pafagel-1`, `peacock-july-2022-lexana-646948` → `pafagel-2` | originalnamn + upphovsperson + freesound-id |
 | `effekter/<namn>/` | ElevenLabs-effekterna | `<namn>-original-N`, samma namn som i `assets/ljud/effekter/` |
 | `musik/007-vad-ar-brunt/` | Alla Suno-tagningar av sången i avsnitt 007 | `NN-sang-vX` = samma som avsnittets `sang-vX.m4a`, `ej-vald` = aldrig använd |
 | `musik/gissa-bad/` | Suno-tagningar av Shortsens bakgrundsmusik | |
