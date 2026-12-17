@@ -1,14 +1,6 @@
 {
- "at": 1797544614,
+ "at": 1797544620,
  "jobb": [
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797540885,
-   "start": 1797540885,
-   "slut": 1797542209,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -29,7 +21,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797542381,
-   "start": 1797542381
+   "start": 1797542381,
+   "slut": 1797544620,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
