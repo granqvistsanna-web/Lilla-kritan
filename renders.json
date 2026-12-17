@@ -1,14 +1,6 @@
 {
- "at": 1797484133,
+ "at": 1797484141,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro --de",
-   "vad": "sätter ihop",
-   "koad": 1797459184,
-   "start": 1797459184,
-   "slut": 1797459252,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/arstider/pulka",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797483979,
-   "start": 1797483979
+   "start": 1797483979,
+   "slut": 1797484141,
+   "kod": 0
   },
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/film/satt-ihop.sh",
