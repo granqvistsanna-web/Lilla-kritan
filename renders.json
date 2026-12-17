@@ -1,5 +1,5 @@
 {
- "at": 1797547484,
+ "at": 1797547486,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -13,14 +13,6 @@
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
    "vad": "kort bit",
    "koad": 1797545515
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
-   "vad": "render",
-   "koad": 1797545583,
-   "start": 1797545884,
-   "slut": 1797545922,
-   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -151,7 +143,9 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797547443,
-   "start": 1797547458
+   "start": 1797547458,
+   "slut": 1797547485,
+   "kod": 0
   },
   {
    "text": "avsnitt/095-fruktsallad/scener/stills.sh",
