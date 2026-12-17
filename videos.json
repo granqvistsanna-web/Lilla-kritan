@@ -18053,11 +18053,11 @@
   "approved": 1797450687714
  },
  "020-de": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/020-de-1216-2041.mp4",
-  "duration": 270.3,
-  "rendered": "2026-12-16 20:42 (tysk förhandsvisning)",
-  "file": "avsnitt/020-grisen-badar/film/avsnitt-020-de-snabb.mp4",
-  "status": "klar",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/020-de-1217-0630.mp4",
+  "duration": 270.2,
+  "rendered": "2026-12-17 06:31 (slutrendering)",
+  "file": "avsnitt/020-grisen-badar/film/avsnitt-020-de.mp4",
+  "status": "granska",
   "approved": 1797450685612
  },
  "021-de": {
