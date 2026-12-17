@@ -1,5 +1,5 @@
 {
- "at": 1797534902,
+ "at": 1797534915,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -120,6 +120,11 @@
    "start": 1797534893,
    "slut": 1797534898,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
+   "vad": "förhandsvisning",
+   "koad": 1797534914
   }
  ]
 }
