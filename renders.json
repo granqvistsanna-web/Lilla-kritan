@@ -1,11 +1,13 @@
 {
- "at": 1797548161,
+ "at": 1797548178,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
    "vad": "kort bit",
    "koad": 1797545515,
-   "start": 1797547671
+   "start": 1797547671,
+   "slut": 1797548178,
+   "kod": 0
   },
   {
    "text": "avsnitt/095-fruktsallad/scener/stills.sh",
@@ -38,14 +40,6 @@
    "start": 1797546404,
    "slut": 1797547326,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/intro",
-   "vad": "sätter ihop",
-   "koad": 1797546471,
-   "start": 1797546486,
-   "slut": 1797546797,
-   "kod": 254
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
