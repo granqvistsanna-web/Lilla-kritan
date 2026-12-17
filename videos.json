@@ -18002,11 +18002,11 @@
   "approved": 1797429052599
  },
  "020-pl": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/020-pl-1216-0036.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/020-pl-1217-1538.mp4",
   "duration": 265.2,
-  "rendered": "2026-12-16 00:36 (polsk förhandsvisning, utan intro, Julia)",
-  "file": "avsnitt/020-grisen-badar/film/avsnitt-020-pl-snabb.mp4",
-  "status": "klar",
+  "rendered": "2026-12-17 15:38 (slutrendering)",
+  "file": "avsnitt/020-grisen-badar/film/avsnitt-020-pl.mp4",
+  "status": "granska",
   "name": "020 Grisen badar (PL)",
   "approved": 1797429057348
  },
