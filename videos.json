@@ -17993,11 +17993,11 @@
   "approved": 1797410043522
  },
  "024-pl": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/024-pl-1216-0036.mp4",
-  "duration": 177.7,
-  "rendered": "2026-12-16 00:36 (polsk förhandsvisning --snabb, inget intro, inte lyssnad av polsktalande)",
-  "file": "avsnitt/024-lammet-klar-pa-sig/film/avsnitt-024-pl-snabb.mp4",
-  "status": "klar",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/024-pl-1217-1539.mp4",
+  "duration": 177.6,
+  "rendered": "2026-12-17 15:39 (slutrendering)",
+  "file": "avsnitt/024-lammet-klar-pa-sig/film/avsnitt-024-pl.mp4",
+  "status": "granska",
   "name": "024 Baranek się ubiera (PL)",
   "approved": 1797429052599
  },
