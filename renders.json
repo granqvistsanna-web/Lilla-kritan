@@ -1,5 +1,5 @@
 {
- "at": 1797536969,
+ "at": 1797537283,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -8,14 +8,6 @@
    "start": 1797536012,
    "slut": 1797536195,
    "kod": 1
-  },
-  {
-   "text": "produktion/three-rum/popupbok/kedja-prov",
-   "vad": "förhandsvisning",
-   "koad": 1797535810,
-   "start": 1797535825,
-   "slut": 1797535837,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -109,7 +101,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797536696,
-   "start": 1797536696
+   "start": 1797536696,
+   "slut": 1797537283,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/storyboard/bygg.mjs",
