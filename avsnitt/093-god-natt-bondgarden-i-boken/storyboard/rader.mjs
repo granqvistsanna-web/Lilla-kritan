@@ -122,7 +122,7 @@ export const RADER = [
   { id: '29', d: 0.5 + L('29') + GLES, plats: 'Helbild, stilla', malin: [M('29', 0.5)], ljudtext: '–', bild: 'Allt stilla', s: {} },
   { id: '30', d: 0.3 + L('30') + 2.0, plats: 'Helbild, stilla', malin: [M('30', 0.3)], ljudtext: '–', bild: 'Allt stilla', s: {} },
   vila('30', 25, [['uggla/uggla-1', 10, 0.15]], 'syrsor, uggla', 'Bara nattljud. Alla sover, månen lyser'),
-  { id: '31', d: 7.0, plats: 'Boken stängs', ljud: [['prassel-tyg/prassel-tyg-1', 0.6, 0.5], ['landa-mjuk/landa-mjuk-1', 2.4, 0.35]], ljudtext: 'prassel-tyg, landa-mjuk, musik E',
+  { id: '31', d: 3.1, plats: 'Boken stängs', ljud: [['prassel-tyg/prassel-tyg-1', 0.8, 0.5], ['landa-mjuk/landa-mjuk-1', 1.3, 0.35]], ljudtext: 'prassel-tyg, landa-mjuk, musik E',   // grind 6: bokens vanliga slut (SLUTET, 3,05 s), sedan prenumerera-kortet
     bild: 'Kameran glider ut, korten fälls ner, pärmen stängs, kritirisen. Ingen figur skuttar ut', s: { vy: 'bord', parm: 0, zzz: 0 } },
 ];
 for (const r of RADER) r.plats = String(r.plats);

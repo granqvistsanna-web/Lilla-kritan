@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Kritans bok – scenen</title>
+<!-- 093 God natt, bondgården i boken, grind 6: hela avsnittet i three.js-boken (produktion/three-rum/popupbok/uppslag.js och bok-parm.js).
+     Raderna och tiderna ur storyboard/rader.mjs, uppslaget är 075:s uppslag 6 (som storyboardens scen.js). Djuren är bildrutor ur riggarna
+     (djurkort.py). Kritan går genom verktyg/kritan-ritar.js (#ov). Ingen line boil: korten är bilder, som 076–080. -->
+<style>
+  html, body { margin: 0; background: #111; overflow: hidden; }
+  canvas#bild { display: block; width: 100vw; height: 100vh; }
+  #ov { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
+  #vinjett { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(18, 26, 58, 0.13) 100%); }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas id="bild"></canvas>
+<div id="vinjett"></div>
+<svg id="ov" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script type="module" src="boken.js"></script>
+</body>
+</html>

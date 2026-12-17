@@ -12,8 +12,8 @@ Idé 4 i [`usa-research-2026-12-17.md`](../../produktion/youtube/kanal-en/usa-re
 | 2 · Rekvisita | ✅ 2026-12-17 (*"Ja, lykta 1 och A"*): lyktan tagning 1, sovläge A | [`bildlista.md`](bildlista.md), `grind2/` |
 | 3 · Röst | ✅ godkänd av Sanna 2026-12-17 (*"Ja, grind 4"*): tagning 1 (Eleven v4, Malin, hela manuset i ett, 75 s), 23 och 29 ur tagning 2 (lugnare, *"gården"* tydligare). 30 filer, 69 s röst, −18 LUFS | [`ljud/provlyssna-093-rost.m4a`](ljud/provlyssna-093-rost.m4a), `assets/ljud/roster/god-natt-bondgarden-i-boken/`, tagningarna och `normalisera.py` i `produktion/ljud-original/roster/god-natt-bondgarden-i-boken/` |
 | 4 · Ljud | förslag 2026-12-17: allt ur ljudbanken utom nattmattan (två Openverse-kandidater, inte nedladdade) | [`ljud-effekter.md`](ljud-effekter.md), [`ljud/provlyssna-093-ljud.m4a`](ljud/provlyssna-093-ljud.m4a) |
-| 5 · Animatik | ⏳ 2026-12-17: 48 stillbilder, 5:09 med rösten och ljuden (grind 4, A-valen), vilor 15–20 s, glidningar 4 s; väntar på Sanna. Längden: 10 min kräver mycket längre vilor, se storyboard.md | [storyboard/animatik.mp4](storyboard/animatik.mp4), [kontaktark](storyboard/kontaktark.jpg), [storyboard.md](storyboard/storyboard.md) |
-| 6 · Scenen (6a stillbilder, 6b förhandsvisning) | inte börjad | – |
+| 5 · Animatik | ✅ godkänd av Sanna 2026-12-17 (*"Ja, grind 6"*): 48 stillbilder, 5:09 med rösten och ljuden, vilor 15–20 s, glidningar 4 s | [storyboard/animatik.mp4](storyboard/animatik.mp4), [kontaktark](storyboard/kontaktark.jpg), [storyboard.md](storyboard/storyboard.md) |
+| 6 · Scenen (6a stillbilder, 6b förhandsvisning) | ⏳ 6a väntar på Sanna (2026-12-17): en stillbild per rad ur three.js-scenen; djuren lägger sig med vikta ben (djurkort.py), mjukare sken (Sanna: *"soften light"*), månskära på pärmen; 3D-kontrollen utan fel | [stillbilder-6a.jpg](stillbilder-6a.jpg), [scener/boken/boken.js](scener/boken/boken.js) |
 | 7 · Timmesversionen | inte börjad | *Timmesversionen* nedan |
 
 ## Kort
