@@ -1,14 +1,6 @@
 {
- "at": 1797525717,
+ "at": 1797525877,
  "jobb": [
-  {
-   "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
-   "vad": "render",
-   "koad": 1797524831,
-   "start": 1797524891,
-   "slut": 1797524902,
-   "kod": 0
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
    "vad": "förhandsvisning",
    "koad": 1797525653,
-   "start": 1797525653
+   "start": 1797525653,
+   "slut": 1797525877,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
