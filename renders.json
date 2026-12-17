@@ -1,24 +1,8 @@
 {
- "at": 1797535656,
+ "at": 1797535657,
  "jobb": [
   {
-   "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
-   "vad": "render",
-   "koad": 1797534935,
-   "start": 1797534936,
-   "slut": 1797534977,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/banan",
-   "vad": "render",
-   "koad": 1797534962,
-   "start": 1797534977,
-   "slut": 1797534983,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat",
    "vad": "render",
    "koad": 1797534962,
    "start": 1797534977,
@@ -101,7 +85,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797535474,
-   "start": 1797535474
+   "start": 1797535474,
+   "slut": 1797535656,
+   "kod": 1
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat",
@@ -141,7 +127,9 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797535638,
-   "start": 1797535654
+   "start": 1797535654,
+   "slut": 1797535656,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/gurka",
