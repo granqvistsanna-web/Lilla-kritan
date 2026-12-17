@@ -1,5 +1,5 @@
 {
- "at": 1797535659,
+ "at": 1797535664,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/banan",
@@ -106,7 +106,8 @@
   {
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
    "vad": "render",
-   "koad": 1797535544
+   "koad": 1797535544,
+   "start": 1797535664
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/aubergine",
