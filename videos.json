@@ -18590,5 +18590,13 @@
   "file": "avsnitt/089-baten-guppar/shorts/01-refrangen.mp4",
   "status": "granska",
   "name": "Båten guppar: refrängen"
+ },
+ "JP-short-075-2": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-075-2-1217-2352.mp4",
+  "duration": 21.6,
+  "rendered": "2026-12-17 23:52",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/02-vem-sager-mu.mp4",
+  "status": "granska",
+  "name": "Leoparden matar djuren i boken: Vem säger mu?"
  }
 }
