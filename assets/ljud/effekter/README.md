@@ -18,6 +18,7 @@ Lägger du till ett ljud: ny mapp med filerna numrerade från 1, en rad i tabell
 | `pop` | 4 | 0,5 s | saker poppar fram, en bokstav i taget i titeln |
 | `plupp` | 5 | 2 s | något ramlar ner (glassen i tassen) |
 | `ding` | 4 | 0,4–1 s | en liten klocka, en sak är på plats |
+| `klockstolpe` | 2 | 2,5 s | den stora klockan i 100 Kulan rullar, ett slag per sväng: `-dong` djup (grundton ca 90 Hz, *one big heavy bronze bell struck once, very low deep bong, rich warm hum, slow fade*, influence 0,7) och `-ding` ljusare (ca 620 Hz, *single deep warm brass bell strike, large hand bell, soft resonant low tone with long gentle ring out*, 0,6), växelvis som ding-dong. ElevenLabs SFX 2026-12-17, högpass 55 Hz, uttoning från 1,6 s, topp −1 dBFS. Whisper: inga ord. Originalen i `produktion/ljud-original/effekter/klockstolpe/` |
 | `glitter` | 4 | 0,7–1 s | glitter och stjärnor |
 | `glimt` | 2 | 2,2 s | ett mjukt klockspel, något blänker (stjärnor på regnbågen, västen och flaggan i 006), ur `chime-2` och `chime-4` i `produktion/sfx/new/` |
 | `studs` | 4 | 0,45 s | en liten mjuk studs (apelsinen skuttar i korgen i 006), ur `ball-soft-3` |

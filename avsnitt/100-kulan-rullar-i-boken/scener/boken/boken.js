@@ -310,7 +310,7 @@ for (const r of RAD) {
 
 // ---- ljudet: rörelsens ljud räknas ur rörelsen (som provet), radernas övriga ljud ligger kvar. Filerna jämnade (nivaer.json) ----
 const VOL = f => 0.7 * (NIV[f] ?? 1) / 0.4, EF = 'assets/ljud/effekter/';
-const RORELSE = /^(rull|glid|knack|klonk|boing|plopp|tra-knarr|ringklocka|ding|lampa-klick|skrrrrt-kort)\//;
+const RORELSE = /^(rull|glid|knack|klonk|boing|plopp|tra-knarr|ringklocka|klockstolpe|lampa-klick|skrrrrt-kort)\//;
 const e_ = (t, f, v, o = {}) => ({ t, fil: EF + f + '.m4a', vol: VOL(f) * v / 0.7, ...o });
 const EXTRA = [
   ...PUTT.map(n => e_(n, 'knack/knack-1', 0.3)),
@@ -322,7 +322,7 @@ const EXTRA = [
   e_(SLAG[0], 'klonk/klonk-1', 0.6), e_(NERE[0], 'boing/boing-1', 0.4), e_(LAND[0], 'plopp/plopp-1', 0.6),
   e_(SLAG[1], 'klonk/klonk-1', 0.4), e_(NERE[1], 'boing/boing-1', 0.35), e_(LAND[1], 'plopp/plopp-1', 0.5),
   ...LAND.map((l, i) => e_(l + 0.06, 'lampa-klick/lampa-klick-1', [0.6, 0.45][i])),   // knappen
-  ...DING.map(([t, v], i) => e_(t, `ding/ding-${i % 2 + 1}`, 0.55 * v)),   // kolven slår i klockan
+  ...DING.map(([t, v], i) => e_(t, `klockstolpe/klockstolpe-${i % 2 ? 'ding' : 'dong'}`, 0.55 * v)),   // kolven slår i klockan: djupt dong, ljusare ding (ElevenLabs 2026-12-17)
   // radljud med { langd, fade } (bäckens porl)
   ...RAD.flatMap(r => (r.ljud || []).filter(l => l[3] && !RORELSE.test(l[0])).map(([f, o, v, x]) => e_(r.s + o, f, v, x))),
   // mattan från rad 02, tonad in och ut
