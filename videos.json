@@ -18155,5 +18155,13 @@
   "file": "produktion/youtube/mix/zima-mix-pl/zima-mix-pl.mp4",
   "status": "granska",
   "name": "Zimowe bajki w książeczce (polska vintermixen)"
+ },
+ "kedja-prov": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/kedja-prov-1217-1727.mp4",
+  "duration": 15.0,
+  "rendered": "2026-12-17 17:27 (15 s prov: kulan, fem brickor, gungbrädan, handtajmat)",
+  "file": "produktion/three-rum/popupbok/kedja-prov/kedja-prov.mp4",
+  "status": "granska",
+  "name": "Kedjereaktion i boken (prov)"
  }
 }
