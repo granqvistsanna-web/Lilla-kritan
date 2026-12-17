@@ -1,5 +1,5 @@
 {
- "at": 1797521614,
+ "at": 1797521673,
  "jobb": [
   {
    "text": "render.mjs",
@@ -120,6 +120,12 @@
    "start": 1797521575,
    "slut": 1797521613,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/mix-10/intro",
+   "vad": "render",
+   "koad": 1797521673,
+   "start": 1797521673
   }
  ]
 }
