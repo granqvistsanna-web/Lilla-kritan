@@ -17977,11 +17977,11 @@
   "approved": 1797429068873
  },
  "049-pl": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/049-pl-1216-1812.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/049-pl-1217-1549.mp4",
   "duration": 307.4,
-  "rendered": "2026-12-16 18:12 (polska rader rättade efter QA 16/12: rad 08, 21, 22, 47)",
-  "file": "avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049-pl-snabb.mp4",
-  "status": "klar",
+  "rendered": "2026-12-17 15:49 (slutrendering)",
+  "file": "avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049-pl.mp4",
+  "status": "granska",
   "approved": 1797429063007
  },
  "021-pl": {
