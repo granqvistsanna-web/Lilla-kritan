@@ -9,7 +9,7 @@ Idé: researchen om amerikansk barn-YouTube 2026-12-17 (`produktion/youtube/kana
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-17 (*"Ja, godkänt"*), förslagen under Öppet gäller tills annat sägs | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | inte börjad | – |
+| 2 · Rekvisita | ⏳ föreslagen 2026-12-17: ingen ny sak; `hink-bla` och den rosa rutiga handduken i stället för `hink.png` och den gula; lyft snabel valfri | [`bildlista.md`](bildlista.md) |
 | 3 · Röst | inte börjad | – |
 | 4 · Ljud | inte börjad | – |
 | 5 · Animatik | inte börjad | – |
@@ -144,7 +144,7 @@ Idé: researchen om amerikansk barn-YouTube 2026-12-17 (`produktion/youtube/kana
 
 ## Nya saker (grind 2)
 
-Inga nya saker. Två konturer: hinken (`hink.png`) och handduken (`handduk`, kopia med kanten ca 1 %).
+Inga nya saker. Se [`bildlista.md`](bildlista.md) (förslag): hinken blir `hink-bla` (konturen finns), handduken den rosa rutiga ur 054 (ny kontur), eftersom den gula försvinner mot kycklingen.
 
 **Nya poser (en per figur):**
 1. **Elefanten sprutar med snabeln** (snabeln lyfts, vattnet i kod). Snabeln är i dag kritlinjer inne i ansiktet, så den behöver lyftas som en egen del eller ritas om. Grind 2 provar det.
