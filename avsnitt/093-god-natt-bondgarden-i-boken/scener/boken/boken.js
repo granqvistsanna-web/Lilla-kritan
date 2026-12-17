@@ -124,7 +124,9 @@ function natten(t) { const k = stegVid(t) / 5;
   hemi.color.copy(H0[0]).lerp(H5[0], k); hemi.groundColor.copy(H0[1]).lerp(H5[1], k); hemi.intensity = H0[2] + (H5[2] - H0[2]) * k;
   ljus.color.copy(S0[0]).lerp(S5[0], k); ljus.intensity = S0[1] + (S5[1] - S0[1]) * k;
   const sky = SKY[0].clone().lerp(SKY[1], 0.25 + 0.75 * k); for (const m of HIMLAR) m.color.copy(sky);
-  const ton = TON[0].clone().lerp(TON[1], k); for (const [m, c0] of TONADE) m.color.copy(c0).multiply(ton);
+  // rad 27–30: månskenet lyfter natten lite, så att de sovande syns (Sanna 2026-12-17: rad 27–30 för mörka)
+  const lyft = mjuk((t - S('27')) / 3); hemi.intensity += 0.5 * lyft; hemi.color.lerp(new THREE.Color('#B4C0F0'), 0.3 * lyft); ljus.intensity += 0.15 * lyft;
+  const ton = TON[0].clone().lerp(TON[1], k).lerp(new THREE.Color('#A8B2E0'), 0.4 * lyft); for (const [m, c0] of TONADE) m.color.copy(c0).multiply(ton);
   // solen sjunker bakom kullen på rad 03 (före repliken), månen kommer upp på rad 04
   const sol = t < S('03') ? 0.15 : 0.15 + 0.6 * mjuk((t - S('03') - 0.1) / 2.6); SOLEN.position.z = SOLZ - sol; SOLEN.visible = t < S('04') + 0.3;
   const mu = reser((t - S('04') - 0.2) / 0.5); MANEN.visible = mu > 0.01; MANEN.scale.setScalar(Math.max(0.01, mu));
