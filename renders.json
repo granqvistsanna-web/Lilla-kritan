@@ -1,5 +1,5 @@
 {
- "at": 1797525655,
+ "at": 1797525717,
  "jobb": [
   {
    "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
@@ -132,6 +132,11 @@
    "vad": "förhandsvisning",
    "koad": 1797525653,
    "start": 1797525653
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1797525716
   }
  ]
 }
