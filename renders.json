@@ -1,5 +1,5 @@
 {
- "at": 1797523943,
+ "at": 1797523945,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/grind2/p.mjs",
@@ -15,14 +15,6 @@
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/intro",
    "vad": "render",
    "koad": 1797523358
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/bondgarden/gris --en",
-   "vad": "render",
-   "koad": 1797523360,
-   "start": 1797523361,
-   "slut": 1797523442,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/far",
@@ -140,7 +132,21 @@
    "text": "produktion/youtube/shorts/gissa/skogen/mus",
    "vad": "render",
    "koad": 1797523878,
-   "start": 1797523878
+   "start": 1797523878,
+   "slut": 1797523944,
+   "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/skogen/mus --en",
+   "vad": "render",
+   "koad": 1797523943,
+   "start": 1797523943
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/skogen/bi",
+   "vad": "render",
+   "koad": 1797523944,
+   "start": 1797523944
   }
  ]
 }
