@@ -1,14 +1,6 @@
 {
- "at": 1797546687,
+ "at": 1797546798,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797544977,
-   "start": 1797544977,
-   "slut": 1797545158,
-   "kod": 1
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "render",
@@ -123,7 +115,8 @@
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "render",
-   "koad": 1797545908
+   "koad": 1797545908,
+   "start": 1797546797
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -156,7 +149,9 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/intro",
    "vad": "sätter ihop",
    "koad": 1797546471,
-   "start": 1797546486
+   "start": 1797546486,
+   "slut": 1797546797,
+   "kod": 254
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
