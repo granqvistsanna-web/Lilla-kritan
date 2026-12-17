@@ -1,5 +1,5 @@
 {
- "at": 1797526053,
+ "at": 1797526068,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
    "vad": "förhandsvisning",
-   "koad": 1797525977
+   "koad": 1797525977,
+   "start": 1797526067
   }
  ]
 }
