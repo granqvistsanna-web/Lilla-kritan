@@ -1,14 +1,6 @@
 {
- "at": 1797488005,
+ "at": 1797488246,
  "jobb": [
-  {
-   "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797472503,
-   "start": 1797472503,
-   "slut": 1797472728,
-   "kod": 0
-  },
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-intro --en",
    "vad": "sätter ihop",
    "koad": 1797488003,
-   "start": 1797488003
+   "start": 1797488003,
+   "slut": 1797488246,
+   "kod": 0
   }
  ]
 }
