@@ -23665,5 +23665,15 @@
   "at": 1797539960193,
   "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)",
   "fixedAt": 1797541745835
+ },
+ "ywrsbon9m2mxs1l5ta": {
+  "ep": "100",
+  "time": "1:27",
+  "sec": 87,
+  "tags": [],
+  "note": "remove gula kanan to över bron",
+  "fixed": false,
+  "at": 1797541147054,
+  "render": "2026-12-17 21:48 (jämn vit kant runt rutschkanan och rund fot, kulan helt röd, bron ritad efter brons egna linjer (--snabb))"
  }
 }
