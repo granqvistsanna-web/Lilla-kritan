@@ -1,5 +1,5 @@
 {
- "at": 1797547458,
+ "at": 1797547464,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -152,6 +152,11 @@
    "vad": "förhandsvisning",
    "koad": 1797547443,
    "start": 1797547458
+  },
+  {
+   "text": "avsnitt/095-fruktsallad/scener/stills.sh",
+   "vad": "render",
+   "koad": 1797547463
   }
  ]
 }
