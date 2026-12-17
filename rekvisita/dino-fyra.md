@@ -7,7 +7,8 @@ En nykläckt liten dinosaurie på fyra ben, som ett barn till lila dinon: stort 
 **Riggen** (allt i `assets/rekvisita/dino-fyra/`): ett dockark, `dockark.jpeg` (tagning 4 av 4 i `original/`, Google Flow, 0 krediter), med kropp, huvud och två bullar (riggens `ora-1` och `ora-2`), och en målad svans (`svans.png`). `rund-spec.json` och `python3 verktyg/djur_rund.py assets/rekvisita/dino-fyra dino` ger `cut/`, `dino-rigg.json` och `prov.jpg`. Ben ritas i skriptet; ögon, kinder och mun i scenen. Vänd åt vänster.
 
 - `cut/dino-hel.png`: hela figuren med ansikte, för stillbilder. Ögonen (203, 391) och (460, 391).
-- `cut/dino-sover.png`: hoprullad på sidan med stängda ögon (tagning 2 av 4).
+- `cut/dino-sover.png`: hoprullad på sidan med stängda ögon (tagning 2 av 4, ✅ Sanna 2026-12-17, *"Yes, take 2"*). 1024², huvudet åt vänster, figuren x 42–981, ligger på marken vid y 959. Ansiktet är målat i bilden. Egen grundfärg för färgbytet: `#6AD6D2`. Skala ca 1,15 om den ska se lika stor ut som stående.
+- **Rosa:** kinderna syns knappt mot kroppen, så ge den rosa lite mörkare kinder i scenen.
 - **Färgbytet** (`farga` i 099:s `storyboard/kort.html`): nyansen räknas från konstens turkosa `#5CD3D0`. Mörka bildpunkter (ögonen) och kinderna byter inte färg.
 - `prov-dalen.jpg`: den godkända bilden, alla fem i dalen.
 
