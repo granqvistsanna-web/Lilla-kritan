@@ -1,5 +1,5 @@
 {
- "at": 1797525607,
+ "at": 1797525640,
  "jobb": [
   {
    "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
@@ -7,14 +7,6 @@
    "koad": 1797524831,
    "start": 1797524891,
    "slut": 1797524902,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/079-leoparden-sager-god-natt-i-boken/grind2/p.mjs",
-   "vad": "render",
-   "koad": 1797524859,
-   "start": 1797524889,
-   "slut": 1797524900,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
    "vad": "kontroll",
    "koad": 1797525604,
-   "start": 1797525604
+   "start": 1797525604,
+   "slut": 1797525639,
+   "kod": 0
   }
  ]
 }
