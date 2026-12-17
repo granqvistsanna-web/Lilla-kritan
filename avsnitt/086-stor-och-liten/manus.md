@@ -7,8 +7,8 @@ Sjätte filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](.
 | Grind | Status |
 |---|---|
 | 0 · Sångtext och plan | ✅ sångtexten godkänd av Sanna 2026-12-14 (*"Ja, godkänd"*). Elefantens storlek, se "Att se upp med", är inte avgjord |
-| Sången | ⏳ väntar på Sannas tagning från Suno |
-| 1 · Stillbilder | – |
+| Sången | ✅ Sannas tagning 2026-12-17 (Suno-filen hette *Stor och liten*), `sang.m4a` (original `sang-original.mp3`), 1:51, oförändrad. Hela texten sjungs i ordning. **92 slag per minut**, en rad är fyra slag. 9,8 s musik före första ordet, 5 s musik efter refräng 1 (0:31–0:37), mellanspelet ca 10 s (1:08–1:19), utklangen ca 11 s (1:40–1:51). Uppmätt i `storyboard/takt.mjs`. **Lyssna på** 0:58: whisper hör *en är hund*, ska vara *tung* |
+| 1 · Stillbilder | ⏳ väntar på Sanna (2026-12-17): 39 bilder, en per sångrad plus intro, musiken, mellanspelet och slutet: [`scener/stillbilder.jpg`](scener/stillbilder.jpg), och på feedbacksidan som 086. Scenen är `scener/lekplatsen/lekplatsen.js` (världen och kameran som 089, figurerna som 085). Elefanten är 0,5 hög och kycklingen 0,17, alltså tre gånger så hög, som förslaget i "Att se upp med" (*Sanna bestämmer*). Kycklingens rigg (`premium/`) används fast referensarket inte är godkänt |
 | 2 · Förhandsvisning | – |
 | 3 · Slutrendering | – |
 
@@ -141,6 +141,18 @@ Tiderna sätts när sången är mätt.
 - **Tung är något bra:** utan elefanten blir det ingen flygtur. Ingen skrattar åt den som är stor.
 - **Elefanten är grålila och kycklingen gul:** inga gula eller grå ytor bakom dem.
 - **Ordet *gunga*** undviks i sången, eftersom Suno har svårt för det. Därför heter det *brädan*.
+
+## Grind 1 (2026-12-17): så ser det ut
+
+- **Lekplatsen:** gräs, två rena rader kullar, slät blå himmel, solen och tre moln. Gungbrädan står till höger (`rekvisita/gungbrada`, plankan och triangeln var för sig). Grenen (`rekvisita/kvist`) och en varm brungrå sten, inte grå bakom elefanten.
+- **Vers 1:** elefanten kliver in från vänster, över grenen och stenen. Kycklingen trippar in från höger och stannar mellan elefanten och gungbrädan.
+- **Musiken efter refräng 1:** de dansar, och medan elefanten tittar åt vänster skuttar kycklingen upp bakom elefantens högra öra.
+- **Vers 2:** örat lyfts på *örat*, och kycklingen tittar fram och vinkar på *hej*. Sedan går de till gungbrädan. Kycklingen kliver upp på den låga högra änden, och elefanten ställer sig vid den höga vänstra.
+- **Bryggan:** elefanten sätter sig på den vänstra änden på *tippar*. Kycklingen åker upp, skuttar på varje *upp*, flyger i en låg båge och flaxar, och landar på huvudet på *huvud*.
+- **Mellanspelet:** en stor och en liten röd boll studsar ihop på slaget, på ljusturkos botten. Sedan ett rakt klipp till de två som dansar, med kycklingen på huvudet. Där har elefanten rest sig och står framför gungbrädan.
+- **Refräng 3 och slutet:** kycklingen står på huvudet hela tiden, och i slutet blir det närbilder på *hand* och *tå*. Kritringen sluter sig runt dem båda.
+- **Kameran:** som 089 med `LUGN`, högst tre bilder per refräng och raka klipp till och från den rena bottnen.
+- **Kvar till grind 2:** koreografin (växa och huka syns bara svagt i stillbilderna), elefanten som sitter på plankan, dansen och slagen kring 0:20, 0:31 och 1:20.
 
 ## Ljud
 
