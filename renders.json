@@ -1,5 +1,5 @@
 {
- "at": 1797548843,
+ "at": 1797548904,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -48,14 +48,6 @@
    "start": 1797547364,
    "slut": 1797547370,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797546804,
-   "start": 1797546835,
-   "slut": 1797547093,
-   "kod": 0
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
@@ -156,7 +148,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "render",
    "koad": 1797547687,
-   "start": 1797548842
+   "start": 1797548842,
+   "slut": 1797548903,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
