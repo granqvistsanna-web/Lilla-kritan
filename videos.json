@@ -18614,5 +18614,13 @@
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/01-skalen-ar-tom.mp4",
   "status": "granska",
   "name": "Leoparden mjölkar kon i boken: Skålen är tom!"
+ },
+ "JP-short-078-1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-078-1-1217-2352.mp4",
+  "duration": 38.1,
+  "rendered": "2026-12-17 23:53",
+  "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/01-dropp-dropp.mp4",
+  "status": "granska",
+  "name": "Räven och paraplyet i boken: Dropp, dropp"
  }
 }
