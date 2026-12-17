@@ -1,5 +1,5 @@
 {
- "at": 1797528204,
+ "at": 1797528206,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -120,6 +120,12 @@
    "start": 1797528179,
    "slut": 1797528204,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken/stillbilder.mjs",
+   "vad": "render",
+   "koad": 1797528204,
+   "start": 1797528204
   }
  ]
 }
