@@ -1,5 +1,5 @@
 {
- "at": 1797535664,
+ "at": 1797535667,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/banan",
@@ -137,6 +137,11 @@
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/gurka",
    "vad": "render",
    "koad": 1797535654
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
+   "vad": "render",
+   "koad": 1797535666
   }
  ]
 }
