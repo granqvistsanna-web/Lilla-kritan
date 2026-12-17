@@ -1,4 +1,21 @@
-# Avsnitt 093 – God natt, bondgården i boken (plan)
+# Avsnitt 093 – God natt, bondgården (plan)
+
+## Omtaget 2026-12-17 (gäller före allt nedanför)
+
+Sanna om grind 6b: *"this video needs a rethink, lets remove the visable book and have full scene so each can have better space. improve sundown look and light start light on sundown. slight motion to animals so it looks more real"*, *"overall its a bit too boring with long pauses"*, *"never say ladugård say lada"*, *"malin say en stjärna för var och en som sover men vi har bara nattat 3 djur och en traktor"*.
+
+| | Nu |
+|---|---|
+| **Scenen** | `scener/garden/`: hela gården utan bok. Från vänster traktorn vid trädet, lammets hage, kon i halmen, ladan, grisen vid tråget. Den gamla bokscenen ligger kvar i `scener/boken/` tills den nya är godkänd |
+| **Öppningen** | Titeln *God natt, bondgården* i solnedgångshimlen, kameran åker ner till gården. *"En bok!"* är borta. Slutet är kritringen runt kon |
+| **Ljuset** | Sex steg från ljus, gyllene solnedgång med solen i bild via rosa och lila till blå natt. Lyktorna lyser starkare ju mörkare det blir |
+| **Djuren** | Levande riggar (`djuren.js`): andas, vänder på huvudet, rycker på öronen, svänger svansen, kon tuggar, grisen viftar på knorren. Lägger sig mjukt |
+| **Längden** | 2:55 plus prenumerera (förut 5:09). Vilorna är 2,6–4,4 s (förut 15–25 s) och i varje vila händer något: traktorn puffar en sista gång, en eldfluga landar på kons nos, grisen får en snarkbubbla, lammet lutar sig mot kon, ett stjärnfall vid månen |
+| **Stjärnorna** | **Fyra**, en var till traktorn, kon, grisen och lammet. När ladan släcks lyser månen upp i stället |
+| **Rösten** | 21, 23, 24, 25 och 26 ur en ny hel tagning (v4, 2026-12-17): *"Nu är det bara ladan kvar."*, *"God natt, ladan."*, *"Titta, stjärnorna lyser."*, *"En, två, tre, fyra. Fyra stjärnor!"*, *"En stjärna för var och en som sover."* Resten som förut |
+| **Tiderna** | `scener/garden/rader.mjs` (inte längre `storyboard/rader.mjs`) |
+
+Raderna, uppslaget och rörelserna nedanför är den första versionen i boken. Timmesversionen (grind 7) planeras om när filmen är godkänd.
 
 En godnattbok i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)) på gården ur [075](../075-leoparden-matar-djuren-i-boken/manus.md). **Ingen huvudfigur och ingen sång.** Kritan säger god natt till en sak eller ett djur i taget och släcker deras ljus, och Malin berättar lugnt. Först en film på ca 10 min, sedan en timmesversion med nattljud (se *Timmesversionen*).
 
@@ -13,7 +30,7 @@ Idé 4 i [`usa-research-2026-12-17.md`](../../produktion/youtube/kanal-en/usa-re
 | 3 · Röst | ✅ godkänd av Sanna 2026-12-17 (*"Ja, grind 4"*): tagning 1 (Eleven v4, Malin, hela manuset i ett, 75 s), 23 och 29 ur tagning 2 (lugnare, *"gården"* tydligare). 30 filer, 69 s röst, −18 LUFS | [`ljud/provlyssna-093-rost.m4a`](ljud/provlyssna-093-rost.m4a), `assets/ljud/roster/god-natt-bondgarden-i-boken/`, tagningarna och `normalisera.py` i `produktion/ljud-original/roster/god-natt-bondgarden-i-boken/` |
 | 4 · Ljud | förslag 2026-12-17: allt ur ljudbanken utom nattmattan (två Openverse-kandidater, inte nedladdade) | [`ljud-effekter.md`](ljud-effekter.md), [`ljud/provlyssna-093-ljud.m4a`](ljud/provlyssna-093-ljud.m4a) |
 | 5 · Animatik | ✅ godkänd av Sanna 2026-12-17 (*"Ja, grind 6"*): 48 stillbilder, 5:09 med rösten och ljuden, vilor 15–20 s, glidningar 4 s | [storyboard/animatik.mp4](storyboard/animatik.mp4), [kontaktark](storyboard/kontaktark.jpg), [storyboard.md](storyboard/storyboard.md) |
-| 6 · Scenen (6a stillbilder, 6b förhandsvisning) | 6a ✅ (Sanna 2026-12-17: *"Ja, 6b"*). ⏳ 6b väntar på Sanna: hela avsnittet `--snabb`, 5:12 med prenumerera; rad 27–30 ljusare (månskenet lyfter natten, Sanna: för mörka) | [film/avsnitt-093.mp4](film/avsnitt-093.mp4), [stillbilder-6a.jpg](stillbilder-6a.jpg), [scener/boken/boken.js](scener/boken/boken.js) |
+| 6 · Scenen | 6b omtagen 2026-12-17 (se *Omtaget*), förhandsvisning `--snabb` ⏳ väntar på Sanna | [film/avsnitt-093.mp4](film/avsnitt-093.mp4), [scener/garden/garden.js](scener/garden/garden.js) |
 | 7 · Timmesversionen | inte börjad | *Timmesversionen* nedan |
 
 ## Kort
@@ -94,8 +111,8 @@ Allt på ett uppslag, bakifrån och fram. Kameran visar ett stopp i taget i halv
 |---|---|---|---|
 | **Öppningen** | | | |
 | 01 | Skrivbordet, den stängda nattblå boken med månen i siluett | En bok! | musik E |
-| 02 | Pärmen slås upp, korten fälls upp i varmt kvällsljus. Repliken när allt står uppe | Titta, det är kväll på bondgården. | `prassel-tyg`, `pop` |
-| 03 | Solen sjunker bakom kullen **först** | Solen går ner. Nu ska alla på gården sova. | fågelkvitter tonar ut, `syrsor` tonar in |
+| 02 | Pärmen slås upp, korten fälls upp i varmt kvällsljus. Repliken när allt står uppe | Titta, solen går ner på bondgården. *(ny tagning 2026-12-17)* | `prassel-tyg`, `pop` |
+| 03 | Solen sjunker bakom kullen **först** | Nu ska alla på gården sova. *(klippt ur förra tagningen)* | fågelkvitter tonar ut, `syrsor-slinga` tonar in |
 | 04 | Kritan flyger in, svajar mitt i uppslaget och flyger ut | Kritan hjälper till att säga god natt. | `glimt` |
 | **Stopp 1 · Traktorn** | | | |
 | 05 | Kameran glider till vänster. Motorljud långt bort **först** | Hör du? Brum, brum … | traktormotor lågt |
@@ -108,29 +125,29 @@ Allt på ett uppslag, bakifrån och fram. Kameran visar ett stopp i taget i halv
 | 10 | Kameran glider till halmbädden under stallampan. Kon säger mu lågt **först** | Där är kon. Hej, kon. | `mu` lågt |
 | 11 | Kon gäspar **först** | Oj, vad kon gäspar. Kon är trött. | `gaspning` |
 | 12 | Kon lägger sig på sidan och blundar **först** | Kon lägger sig i halmen. | `prassel-tyg` lågt |
-| 13a | Kritan färgar stallampans sken nattblått | Kritan släcker lampan. Klick. *(08)* | `lampa-klick` |
+| 13a | Kritan färgar stallampans sken nattblått | – *(bara klicket, Sanna 2026-12-17)* | `lampa-klick` |
 | 13 | Stjärna 2, himlen steg 2 | God natt, kon. Sov gott. | `tindra` |
 | – | Vila 18 s, kon andas | – | `syrsor` |
 | **Stopp 3 · Grisen** | | | |
 | 14 | Kameran glider till höet vid tråget. Grisen nöffar lågt **först** | Och där är grisen. Hej, grisen. | `noff-sot` lågt |
 | 15 | Grisen rullar ihop sig till en boll **först** | Grisen rullar ihop sig i höet. Som en liten boll. | `prassel-tyg` lågt |
-| 16a | Kritan färgar lampan över tråget nattblå | Kritan släcker lampan. Klick. *(08)* | `lampa-klick` |
+| 16a | Kritan färgar lampan över tråget nattblå | – *(bara klicket)* | `lampa-klick` |
 | 16 | Stjärna 3, himlen steg 3 | God natt, grisen. Sov gott. | `tindra` |
 | – | Vila 18 s, grisen snarkar lågt | – | grissnark lågt, `syrsor` |
 | **Stopp 4 · Lammet** | | | |
 | 17 | Kameran glider till staketet och lyktan. Lammet bräker lågt **först** | Och där är lammet. Hej, lammet. | `ba-gullig` lågt |
 | 18 | Lammet gäspar **först** | Lammet gäspar. Ett litet gäsp. | `gaspning` kort |
 | 19 | Lammet går till kon och lägger sig tätt intill henne **först** | Lammet vill sova bredvid kon. Så mysigt. | små steg |
-| 20a | Kritan färgar lyktans sken nattblått | Kritan släcker lampan. Klick. *(08)* | `lampa-klick` |
+| 20a | Kritan färgar lyktans sken nattblått | – *(bara klicket)* | `lampa-klick` |
 | 20 | Stjärna 4, himlen steg 4 | God natt, lammet. Sov gott. | `tindra` |
 | – | Vila 18 s, kon och lammet andas | – | `syrsor`, `uggla` långt bort |
 | **Stopp 5 · Ladugården** | | | |
-| 21 | Kameran glider till ladugården, fönstret lyser | Nu är det bara ladugården kvar. | – |
+| 21 | Kameran glider till ladugården, fönstret lyser | Nu är det bara ladan kvar. | – |
 | 22 | Kritan färgar fönstret nattblått | Kritan släcker den sista lampan. Klick. | `lampa-klick` |
-| 23 | Stjärna 5, himlen steg 5 (nattblå, inte svart) | God natt, ladugården. | `tindra` |
+| 23 | Stjärna 5, himlen steg 5 (nattblå, inte svart) | God natt, ladan. | `tindra` |
 | **Stjärnorna** | | | |
 | 24 | Kameran glider ut till helbild, alla sover | Titta, stjärnorna lyser. | `syrsor` |
-| 25 | Stjärnorna glimtar en i taget, ett klistermärke var | En, två, tre, fyra, fem. Fem stjärnor! | `glimt` × 5 |
+| 25 | Stjärnorna glimtar en i taget, ett klistermärke var | En, två, tre, fyra. Fyra stjärnor! | `glimt` × 5 |
 | 26 | Samma, stjärnorna tindrar | En stjärna för var och en som sover. | – |
 | 27 | Kameran glider långsamt över de sovande | Nu sover alla på gården. | – |
 | 28 | Månen lyser upp lite **först** | Och månen lyser hela natten. | `tindra` |

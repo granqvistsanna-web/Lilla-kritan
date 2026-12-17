@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>God natt, bondgården – scenen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=block">
+<style>
+  html, body { margin: 0; background: #111; overflow: hidden; }
+  canvas#bild { display: block; width: 100vw; height: 100vh; }
+  #ov { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
+  #vinjett { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(18, 26, 58, 0.13) 100%); }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas id="bild"></canvas>
+<div id="vinjett"></div>
+<svg id="ov" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script type="module" src="garden.js"></script>
+</body>
+</html>

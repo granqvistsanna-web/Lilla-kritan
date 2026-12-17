@@ -205,6 +205,7 @@ Natt-ljuden på kullen. `syrsor` och `sus` ur Openverse (CC0), resten ElevenLabs
 | Ljud | Tagningar | Längd | Används när |
 |---|---|---|---|
 | `syrsor` | 1 | 30 s (loop) | syrsor en lugn sommarnatt, under nattkullen i 016. Ur [Crickets Night 2](https://freesound.org/s/245834/), PhilllChabbb, CC0 (Openverse 2026-11-09), högpass 250 Hz, −24 LUFS |
+| `syrsor-slinga` | 1 | 200 s (sömlös loop) | syrsorna som matta under 093 God natt, bondgården (2026-12-17). Byggd ur `syrsor-1`: först en sömlös 27 s-slinga (3 s toning slut → början), ovanpå samma slinga 4,5 % lägre med bytta kanaler (−7 dB, annan periodlängd så att mönstret inte upprepas), ±1,2 dB svag böljning på 40 s, slutet tonat in i början igen. Högpass 250 Hz, −24 LUFS. Samma källa och licens som `syrsor` |
 | `syrsa-kort` | 2 | 0,8–0,9 s | gräshoppan kvittrar (ABC G engelska, grasshopper, 2026-12-06): två bitar ur `syrsor-1` (0,7–1,6 s och 11,5–12,3 s), toppen −6 dBFS, tonade in och ut. Ingen nedladdning, samma källa och licens som `syrsor` |
 | `sus` | 1 | 8 s | ett mjukt vindsus, molnet glider förbi i 016. Ur [a gentle breeze, wind 2](https://freesound.org/s/181251/), mario1298, CC0 (Openverse 2026-11-09) |
 | `uggla` | 3 | 2,5–3,5 s | en uggla hoar två gånger långt borta, mycket lågt under natten (*A gentle owl hooting twice, far away in a calm summer night, soft and distant with light reverb.*) |
