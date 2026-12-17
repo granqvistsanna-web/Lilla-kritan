@@ -1,5 +1,5 @@
 {
- "at": 1797535347,
+ "at": 1797535355,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -122,7 +122,8 @@
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
    "vad": "render",
-   "koad": 1797535204
+   "koad": 1797535204,
+   "start": 1797535355
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
