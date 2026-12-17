@@ -1,5 +1,5 @@
 {
- "at": 1797548921,
+ "at": 1797548981,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -182,6 +182,11 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099.mp4",
    "vad": "render",
    "koad": 1797548920
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
+   "vad": "förhandsvisning",
+   "koad": 1797548980
   }
  ]
 }
