@@ -1,5 +1,5 @@
 {
- "at": 1797547443,
+ "at": 1797547451,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797545174,
    "start": 1797545205,
    "slut": 1797546116,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
-   "vad": "förhandsvisning",
-   "koad": 1797545474,
-   "start": 1797545595,
-   "slut": 1797545882,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "render",
    "koad": 1797546976,
-   "start": 1797547413
+   "start": 1797547413,
+   "slut": 1797547450,
+   "kod": 0
   },
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
