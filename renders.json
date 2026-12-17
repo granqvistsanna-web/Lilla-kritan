@@ -1,5 +1,5 @@
 {
- "at": 1797472728,
+ "at": 1797472829,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -7,14 +7,6 @@
    "koad": 1797457610,
    "start": 1797457610,
    "slut": 1797458880,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/scenmix.sh",
-   "vad": "render",
-   "koad": 1797457941,
-   "start": 1797457941,
-   "slut": 1797458524,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797472517,
-   "start": 1797472667
+   "start": 1797472667,
+   "slut": 1797472829,
+   "kod": 0
   }
  ]
 }
