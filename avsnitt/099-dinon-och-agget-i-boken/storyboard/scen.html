@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Kritans bok – 099, grind 5: storyboardens scener</title>
+<!-- Mall för Kritans bok: stillbilderna till storyboarden i three.js-boken (scen.js). window.rad(s) ritar en bild. Serveras från repots rot (bygg.mjs). -->
+<style>html, body { margin:0; background:#111; } #ram { position:relative; width:1920px; height:1080px; } canvas#bild { display:block; width:1920px; height:1080px; } #ov { position:absolute; inset:0; }</style>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="ram"><canvas id="bild"></canvas><svg id="ov" viewBox="0 0 1920 1080"></svg></div>
+<script type="module" src="scen.js"></script>
+</body>
+</html>

@@ -12,7 +12,7 @@ Idé: punkt 9 i researchen om amerikansk barn-YouTube ([`produktion/youtube/kana
 | 2 · Rekvisita | ✅ valda 2026-12-17 (dino 3, bo 1, bro 2), urklippta och delade; rigg-provet godkänt 2026-12-17 | [`bildlista.md`](bildlista.md), [`grind2/tagningar.jpg`](grind2/tagningar.jpg) |
 | 3 · Röst | ✅ Sanna 2026-12-17 (*"Voice OK"*). Inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 81 s), delad i 32 filer, toppen −3 dBFS, 77 s röst. Whisper-koll: alla rader stämmer, utom att 03 hörs som *"Kvitan"* (Sanna lyssnade, godkänd) | `produktion/ljud-original/roster/dinon-och-agget-i-boken/tagning-1.mp3`, `assets/ljud/roster/dinon-och-agget-i-boken/`, [`ljud/provlyssna-099-rost.m4a`](ljud/provlyssna-099-rost.m4a) |
 | 4 · Ljud | ✅ Sanna 2026-12-17 (*"use"*: Claudes förslag). Lila dinon runda 2 (djupare och lugnare, *"Deeper, rounder, Softer, calmer"*), pipen ur runda 1. I ljudbanken: `rar-hej`, `rar-svar`, `rar-oj`, `rar-undrar`, `rar-glad` (2 var), `pip-dino` (3), `pip-dino-trott` (2). Allt annat fanns | [`ljud/provlyssna-099-sfx.md`](ljud/provlyssna-099-sfx.md), [`ljud/provlyssna-099-sfx-2.md`](ljud/provlyssna-099-sfx-2.md), `assets/ljud/effekter/README.md` |
-| 5 · Animatik | inte börjad | – |
+| 5 · Animatik | föreslagen 2026-12-17 | `storyboard/animatik.mp4` (2:38, 35 stillbilder i boken, Malins röst och ljuden ur grind 4). Sjön går från bakkanten och fram så att bron syns från sidan; väntar på Sanna |
 | 6 · Scenen | inte börjad | – |
 
 ## Kort
