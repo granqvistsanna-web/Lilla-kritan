@@ -1,5 +1,5 @@
 {
- "at": 1797500494,
+ "at": 1797500522,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -7,14 +7,6 @@
    "koad": 1797497327,
    "start": 1797497327,
    "slut": 1797497939,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/grind2/p.mjs",
-   "vad": "render",
-   "koad": 1797497720,
-   "start": 1797497720,
-   "slut": 1797497726,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797500492,
-   "start": 1797500492
+   "start": 1797500492,
+   "slut": 1797500522,
+   "kod": 0
   }
  ]
 }
