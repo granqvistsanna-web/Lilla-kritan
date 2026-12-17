@@ -18566,5 +18566,13 @@
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/02-en-bla-och-en-rod-fagel.mp4",
   "status": "granska",
   "name": "Leoparden odlar morötter i boken: En blå och en röd fågel"
+ },
+ "JP-short-082-1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-082-1-1217-2351.mp4",
+  "duration": 26.7,
+  "rendered": "2026-12-17 23:51",
+  "file": "avsnitt/082-traktorn-kor-i-boken/shorts/01-refrangen.mp4",
+  "status": "granska",
+  "name": "Traktorn kör: refrängen"
  }
 }
