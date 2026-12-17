@@ -23595,9 +23595,10 @@
   "sec": 31,
   "tags": [],
   "note": "make book bigger",
-  "fixed": false,
+  "fixed": true,
   "at": 1797539773906,
-  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)"
+  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)",
+  "fixedAt": 1797541745835
  },
  "0ebl4ee3skmxs0shtu": {
   "ep": "090",
@@ -23605,9 +23606,10 @@
   "sec": 33,
   "tags": [],
   "note": "add more expressions face to donkey and horse, here saying noo with heads",
-  "fixed": false,
+  "fixed": true,
   "at": 1797539809602,
-  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)"
+  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)",
+  "fixedAt": 1797541745835
  },
  "s6pedkj9jrmxs0tfj2": {
   "ep": "090",
@@ -23615,9 +23617,10 @@
   "sec": 83,
   "tags": [],
   "note": "have donkey step out and closer to eat",
-  "fixed": false,
+  "fixed": true,
   "at": 1797539853277,
-  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)"
+  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)",
+  "fixedAt": 1797541745835
  },
  "pjmiiulkozmxs0u7ha": {
   "ep": "090",
@@ -23625,9 +23628,10 @@
   "sec": 100,
   "tags": [],
   "note": "move horse more to the left here, s it dont cover donkey as much",
-  "fixed": false,
+  "fixed": true,
   "at": 1797539889502,
-  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)"
+  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)",
+  "fixedAt": 1797541745835
  },
  "ns4k9ggwalmxs0url0": {
   "ep": "090",
@@ -23635,9 +23639,10 @@
   "sec": 120,
   "tags": [],
   "note": "error leo flash here fix",
-  "fixed": false,
+  "fixed": true,
   "at": 1797539915556,
-  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)"
+  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)",
+  "fixedAt": 1797541745835
  },
  "ctx1h7yky6mxs0v4fi": {
   "ep": "090",
@@ -23645,9 +23650,10 @@
   "sec": 125,
   "tags": [],
   "note": "some odd line by donkey ear here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797539932206,
-  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)"
+  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)",
+  "fixedAt": 1797541745835
  },
  "vv3x5daedymxs0vq0x": {
   "ep": "090",
@@ -23655,8 +23661,9 @@
   "sec": 154,
   "tags": [],
   "note": "have horse bend legs on earng and lower body",
-  "fixed": false,
+  "fixed": true,
   "at": 1797539960193,
-  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)"
+  "render": "2026-12-17 21:27 (förhandsvisning 2: 19 punkter rättade, höet på marken i stället för tråget)",
+  "fixedAt": 1797541745835
  }
 }
