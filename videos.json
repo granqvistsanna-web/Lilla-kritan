@@ -18431,5 +18431,53 @@
   "status": "pagar",
   "name": "Motsatser i boken – animatik",
   "approved": 1797530600031
+ },
+ "078": {
+  "name": "Räven och paraplyet i boken",
+  "status": "pagar"
+ },
+ "079": {
+  "name": "Leoparden säger god natt i boken",
+  "status": "pagar"
+ },
+ "091": {
+  "name": "Leoparden bygger en lekplats i boken",
+  "status": "pagar"
+ },
+ "092": {
+  "name": "Kritan överraskar med färger",
+  "status": "pagar"
+ },
+ "094": {
+  "name": "Frukten dansar",
+  "status": "pagar"
+ },
+ "095": {
+  "name": "Fruktsallad",
+  "status": "pagar"
+ },
+ "097": {
+  "name": "Motsatser i boken 2",
+  "status": "pagar"
+ },
+ "098": {
+  "name": "Traktorn drar loss vagnen i boken",
+  "status": "pagar"
+ },
+ "099": {
+  "name": "Dinon och ägget i boken",
+  "status": "pagar"
+ },
+ "088": {
+  "name": "Rulla snögubbe (parkerad)",
+  "status": "plan"
+ },
+ "009": {
+  "name": "Svarta loket",
+  "status": "plan"
+ },
+ "010": {
+  "name": "Vita ballongen",
+  "status": "plan"
  }
 }
