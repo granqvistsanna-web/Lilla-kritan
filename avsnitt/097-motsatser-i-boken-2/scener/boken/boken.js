@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { duk, tex, trim, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, lad, ruta, kontur, figurKort, renaOgon, vink, kritan,
-  urklipp, djup, skugga, stall, PARM, SLUTET, fallning, ljuset, djupskarpa, kamera, starta, dataUrl, VB } from '/produktion/three-rum/popupbok/uppslag.js';
+  urklipp, djup, skugga, stall, PARM, SLUTET, fallning, ljuset, BONDGARD, djupskarpa, kamera, starta, dataUrl, VB } from '/produktion/three-rum/popupbok/uppslag.js';
 import { byggLekplatsen, RK, SKUGGTRAD } from '../../storyboard/uppslaget.js';
 
 const RM = await import('./rader.mjs'), NIV = await (await fetch(new URL('./nivaer.json', import.meta.url))).json();
@@ -281,8 +281,8 @@ function rys(t, p, r, k) { if (k < 0.01) return ''; const [cx, cy] = skarm(p), d
   return h; }
 
 // ================= ljuset =================
-const LJ = ljuset(scen), DOF = djupskarpa(SC);
-const LJUS = [LJ?.ljus, LJ?.hemi].filter(Boolean), BAS = LJUS.map(l => l.color.clone()), VARM = new THREE.Color('#FFD9A8');   // Sanna 17/12: varmare ljus 0,12 när solen kommer
+const LJ = ljuset(scen, BONDGARD), DOF = djupskarpa(SC);
+const LJUS = [LJ?.ljus, LJ?.hemi].filter(Boolean), BAS = LJUS.map(l => l.color.clone()), VARM = new THREE.Color('#FFE8CC');   // en aning varmare när solen kommer
 
 // ================= en bildruta =================
 async function figur(X, t, f, p) { $('figurer').append(X.G); X.L.rita(X.G, f, p); scen.updateMatrixWorld(true); await X.F.textur(t); X.G.remove(); }
@@ -292,7 +292,7 @@ async function bildruta(t) {
   FALL.parm(t);
   for (const k of KORTEN) stall(k, FALL.e(k, t));
   U.SOL.visible = t >= SOLF[1];
-  { const k = 0.12 * mjuk((t - SOLF[1]) / 1.0); LJUS.forEach((l, i) => l.color.copy(BAS[i]).lerp(VARM, k)); }
+  { const k = 0.03 * mjuk((t - SOLF[1]) / 1.0); LJUS.forEach((l, i) => l.color.copy(BAS[i]).lerp(VARM, k)); }   // bara en aning varmare när solen kommer (Sanna 17/12: ljuset såg gult ut)
   TRADSKUGGA.visible = t > OPPNA + 1.4 && t < STANG + 0.4;
   // hej då-raden: solen, glassen och rutschkanan studsar på sitt ord
   const hej = S('36'); U.SOL.scale.setScalar(1 + 0.08 * Math.sin(PI * k01((t - hej - 0.6) / 0.45)));
@@ -329,7 +329,7 @@ const KAM = kamera(cam, VY, { fovGlid: true, blur: n => BLUR[n] ?? 0.005 }), { v
 // per rad: [vy, g, glid (0 = klipp), förskjutning in i raden]. Rader som saknas behåller förra vyn
 const KV = {
   '03': ['halv', 0.38], '07': ['himmel', null, 1.6, 0.4], '09': ['halv', 0.38], '10': ['halv', 0.28, 1.0, 0.0], '11': ['rita', 0.17], '14': ['kyc', 0.25], '16': ['glassnara', 0.26],
-  '17': ['kyc', 0.25], '18': ['halv', 0.38], '20': ['hel', null, 1.4, 0.2], '21': ['halv', 0.28], '22': ['spring', 0.12], '22b': ['rutsch', null, 0.7, 0.0], '23': ['kyc', SANDP[0] + 0.02],
+  '17': ['kyc', 0.25], '18': ['halv', 0.38], '20': ['hel', null, 1.4, 0.2], '21': ['halv', 0.28], '22': ['spring', 0.12], '22b': ['rutsch', null, 0.7, 0.0], '23': ['kyc', SANDP[0] + 0.05],
   '25': ['spring', 0.36], '26': ['rutsch'], '28': ['halv', 0.08], '29': ['hog', EVR], '31': ['halv', 0.27], '32': ['hel'], '33': ['halv', 0.27], '34': ['skugga'], '35': ['ut', null, 1.4, 0.0],
   '36': ['hel'], '37': ['skugga'],
 };

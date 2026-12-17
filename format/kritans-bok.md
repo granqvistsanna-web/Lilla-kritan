@@ -184,7 +184,7 @@ Börja från en kopia av **065:s eller 064:s** `scener/` och `storyboard/` (de n
 - **Små djur och insekter sitter på något som betyder något** (Sanna 28/11), till exempel på tulpanerna som just vattnats, inte löst i gräset.
 - Siluetten på pärmen är **temats huvudsak**, inte figuren (runda 5: *"book cover silhouette should be sun"*). `skapaBok(scen, { farg, figur: <huvudsakens urklipp> })`. Välj en form som går att känna igen som siluett: solen, lövet och snöflingan gör det, men 065:s tulpan i knopp blir en klump. Titta på pärmen i liten storlek (miniatyrens storlek) innan den bestäms.
 - **Korten ska passa temat.** Ett kort som lånas från ett annat avsnitt kan ha fel årstid: 065:s vår har äppelträd med röda äpplen och en ek med ekollon. Gå igenom varje lånat kort i grind 2.
-- **Vinjetten får temats ton** (064: kall blågrå i stället för varm brun), högst 0,14.
+- **Vinjetten får temats ton** (064: kall blågrå i stället för varm brun), högst 0,14. I dagsljus grå, inte brun (097, 2026-12-17).
 
 ### Figuren på kortet
 
@@ -284,6 +284,7 @@ Godkänt i 076 efter stillbildsprov och ett rörligt prov (`avsnitt/076-leoparde
 | **Bortre kullar i dis** | breda kort längst bak (bredd över 2, z under −0,4) blir ljusare och blåare: 0,2 på den bakre kullen, 0,1 på den främre, 0,14 på fälten. Bara i varmt dagsljus (solens styrka över 2, alltså inte vintern eller natten i 073) |
 | **Molnskugga** | ett plan 1,4 × 0,7 på sidan (`SIDA + 0,0006`, under kontaktskuggorna) med mjuka mörkblå fläckar (`rgba(20,40,70,…)`), opacitet 0,5, som driver långsamt (x: 0,5 · sin(2πt/70), z: 0,05 + 0,25 · sin(2πt/110)). Bara i varmt dagsljus: på snön blev den en grå fläck |
 | **Bondgårdsljus (075, 076, 077, 080)** | `ljuset(scen, BONDGARD)`: nästan neutralt (himmel `#FFFFFF`/`#C6CBC4` 2,25, sol `#FFF6EA` 2,2), kontaktskuggorna × 0,65 och molnskuggan 0,25. Det varma ljuset gjorde vitt gult (hinken, kon, kanterna) och skuggorna hårda (Sanna 2026-12-15: *"shadows might be too harsh and also a bit yellow tint"*). Vitt i bild gick från (241, 224, 195) till (241, 243, 236). Nya bondgårdsböcker tar `BONDGARD` |
+| **Neutralt ljus i alla dagsljusböcker (097, Sanna 2026-12-17)** | Det varma standardljuset såg gult ut också på lekplatsen (*"ljuset ser lite gult ut"*), så **nya böcker i dagsljus tar `ljuset(scen, BONDGARD)`**, inte bara bondgården. Ingen extra gul ton ovanpå: när kritan ritat solen värms ljuset högst 0,03 mot `#FFE8CC` (0,12 mot `#FFD9A8` var för gult). Vinjetten grå `rgba(30, 32, 40, 0.10)`, inte brun. Natt, vinter och regn behåller sitt eget ljus |
 | **Kontaktskuggan vid sidvändning** | krymper med kortet när det fälls (`k01((e − 0,35) / 0,55)`), slocknar inte på en bildruta: ett dussin kort i rad blinkade i varje vändning (Sanna 2026-12-15, *"a bit flickery"*) |
 
 **En sak i tassen (076 korgen, Sanna 11/12 *"flies in the air, need to be closer to body"*):** saken hänger från tassen intill kroppen, 4 cm innanför riggens tasspunkt, med handtaget i tassen, och följer kroppens gupp i stegen.
