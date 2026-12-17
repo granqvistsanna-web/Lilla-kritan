@@ -13878,9 +13878,11 @@
   "duration": 41.0,
   "rendered": "2026-12-09 23:45 (stående, bokstaven + nyckelpigan)",
   "file": "produktion/youtube/shorts/abc/abc-n-1-vem-ar-det/abc-n-1-vem-ar-det.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kritans ABC N, Short 1: Vem är det?",
-  "approved": 1797191067137
+  "approved": 1797191067137,
+  "publish": "2026-12-27 17:00",
+  "youtube": "https://youtube.com/shorts/zc9EmkEs0XA"
  },
  "ABC-SH-n2": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-SH-n2-1209-2345.mp4",
