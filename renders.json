@@ -1,5 +1,5 @@
 {
- "at": 1797548905,
+ "at": 1797548909,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -175,7 +175,8 @@
   {
    "text": "avsnitt/020-grisen-badar/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
-   "koad": 1797548905
+   "koad": 1797548905,
+   "start": 1797548905
   }
  ]
 }
