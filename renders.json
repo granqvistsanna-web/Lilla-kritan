@@ -1,5 +1,5 @@
 {
- "at": 1797524803,
+ "at": 1797524812,
  "jobb": [
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
@@ -15,14 +15,6 @@
    "koad": 1797524147,
    "start": 1797524268,
    "slut": 1797524342,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/bondgarden/traktor",
-   "vad": "render",
-   "koad": 1797524187,
-   "start": 1797524187,
-   "slut": 1797524274,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/079-leoparden-sager-god-natt-i-boken/grind2/p.mjs",
    "vad": "render",
    "koad": 1797524712,
-   "start": 1797524802
+   "start": 1797524802,
+   "slut": 1797524812,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/flygplan",
