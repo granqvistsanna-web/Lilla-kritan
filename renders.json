@@ -1,5 +1,5 @@
 {
- "at": 1797550430,
+ "at": 1797550548,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -172,6 +172,11 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797550414
+  },
+  {
+   "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
+   "vad": "förhandsvisning",
+   "koad": 1797550548
   }
  ]
 }
