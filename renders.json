@@ -1,5 +1,5 @@
 {
- "at": 1797546371,
+ "at": 1797546374,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
@@ -162,6 +162,11 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797546369
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
+   "vad": "förhandsvisning",
+   "koad": 1797546374
   }
  ]
 }
