@@ -1,5 +1,5 @@
 {
- "at": 1797512262,
+ "at": 1797512372,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh",
@@ -126,6 +126,11 @@
    "vad": "kontroll",
    "koad": 1797512260,
    "start": 1797512260
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
+   "vad": "render",
+   "koad": 1797512372
   }
  ]
 }
