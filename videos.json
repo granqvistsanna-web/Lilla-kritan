@@ -17952,11 +17952,11 @@
   "approved": 1797406615503
  },
  "072-pl": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/072-pl-1216-0011.mp4",
-  "duration": 225.3,
-  "rendered": "2026-12-16 00:12 (Polsk förhandsvisning (--snabb), Julia. Ingen polsktalande har lyssnat.)",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/072-pl-1217-1557.mp4",
+  "duration": 225.2,
+  "rendered": "2026-12-17 15:57 (slutrendering)",
   "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-pl.mp4",
-  "status": "klar",
+  "status": "granska",
   "name": "072 Lód w książeczce (polska)",
   "approved": 1797406607380
  },
