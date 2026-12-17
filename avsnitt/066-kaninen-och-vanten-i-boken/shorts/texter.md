@@ -10,6 +10,8 @@ En bilderbok utan sång: texterna kallar den aldrig sång.
 
 ## 01-en-rod-pulka (27 s, film 0:21,3–0:48,4)
 
+**Uppladdad 2026-12-17, schemalagd 2026-12-28 17:00:** https://youtube.com/shorts/rSOH6xaGTL8
+
 ```
 En röd pulka! 🛷🐰 | Kaninen och vanten i boken | lilla kritan
 ```

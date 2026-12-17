@@ -123,7 +123,7 @@ Stående Shorts (`arstider/<ord>/<ord>-staende.mp4`, engelska `-staende-en.mp4`)
 | Short | Emoji | Svenska | English |
 |---|---|---|---|
 | snogubbe | ⛄ | Titel `Vad ritar kritan? ⛄ \| Gissa teckningen \| lilla kritan`. `Kritan ritar en stor rund boll och sedan en mindre med tre knappar … vad blir det? Gissa i pausen, och se den hoppa i snön!` | Titel `Can you guess? ⛄ \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a big round ball, then a smaller one with three buttons … what do you think it is? Guess in the pause, then watch it jump in the snow!` |
-| pulka | 🛷 | — | Titel `Can you guess? 🛷 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a red seat on two short legs … what do you think it is? Guess in the pause, then wheee, off it slides through the snow!` |
+| pulka | 🛷 | Titel `Vad ritar kritan? 🛷 \| Gissa teckningen \| lilla kritan`. `Kritan ritar en röd sits på två korta ben … vad blir det? Gissa i pausen, och se den susa iväg i snön!` | Titel `Can you guess? 🛷 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a red seat on two short legs … what do you think it is? Guess in the pause, then wheee, off it slides through the snow!` |
 | blomma | 🌷 | Titel `Vad ritar kritan? 🌷 \| Gissa teckningen \| lilla kritan`. `Kritan ritar en grön stjälk och två blad … vad blir det? Gissa i pausen, och se den dansa i vinden!` | Titel `Can you guess? 🌷 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a green stem and two leaves … what do you think it is? Guess in the pause, then watch it dance in the breeze!` |
 | fagel | 🐦 | — | Titel `Can you guess? 🐦 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round red ball with a tail and two thin legs … what do you think it is? Guess in the pause, then watch it hop and fly away!` |
 | sol | ☀️ | — | Titel `Can you guess? ☀️ \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round ring and colors it yellow … what do you think it is? Guess in the pause, then watch it twinkle!` |
@@ -158,6 +158,7 @@ Stående Shorts (`arstider/<ord>/<ord>-staende.mp4`, engelska `-staende-en.mp4`)
 | gungbrada | svenska (Lilla Kritan) | https://youtube.com/shorts/xnzaB4dYBhw | 28 nov 2026 (schemalagd) |
 | hund | svenska (Lilla Kritan) | https://youtube.com/shorts/euSMm4f0fog | 29 nov 2026 (schemalagd) |
 | traktor | svenska (Lilla Kritan) | https://youtube.com/shorts/eXnBD1SAMMo | 30 nov 2026 (schemalagd) |
+| pulka | svenska (Lilla Kritan) | https://youtube.com/shorts/NYX6RQ9rjSE | 29 dec 2026, 17:00 (schemalagd) |
 | ko | engelska (Tiny Crayon TV) | https://youtube.com/shorts/VaYoQ59rjd0 | 8 nov 2026, 17:00 (schemalagd) |
 | bil | engelska (Tiny Crayon TV) | https://youtube.com/shorts/pOOlbXsCZkY | 9 nov 2026, 14:00 (schemalagd) |
 | boll | engelska (Tiny Crayon TV) | https://youtube.com/shorts/_M5DRBn9OUc | 10 nov 2026, 14:00 (schemalagd) |

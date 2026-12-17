@@ -36,6 +36,8 @@ Hela avsnittet: https://youtu.be/oFwU5Qjd1YQ
 
 ## 03-vems-spar-ar-det (41 s, film 1:56,6–2:37,5)
 
+**Uppladdad 2026-12-17, schemalagd 2026-12-30 17:00:** https://youtube.com/shorts/j9S31sGULhg
+
 ```
 Vems spår är det? 🐾 | Kaninen och stjärnorna i boken | lilla kritan
 ```

@@ -23,6 +23,8 @@ Hela avsnittet: https://youtu.be/9p2nvHSxhh0
 
 ## 02-rulla-rulla-snoboll (33 s, film 1:45,6–2:18,5)
 
+**Uppladdad 2026-12-17, schemalagd 2026-12-26 17:00:** https://youtube.com/shorts/yPwVyRWNYGQ
+
 ```
 Rulla, rulla … snöboll! ⛄ | Vintern i boken | lilla kritan
 ```

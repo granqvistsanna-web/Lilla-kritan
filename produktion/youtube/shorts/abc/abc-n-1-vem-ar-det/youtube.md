@@ -1,6 +1,6 @@
 # Kritans ABC N – Vem är det? 🐞
 
-**Ej uppladdad.** Bör gå ut samtidigt som Kritans ABC N, som är schemalagd 27 dec 2026 12:00: https://youtu.be/HnimctAtivE. Klippt ur `produktion/youtube/alfabet/abc-n-recept-3/abc-n-recept-3.mp4` (Kritans ABC N, *Nyckelpigan öppnar lådan*), film 0:02,5–0:43,4, med `../klipp.sh` (stående 1080×1920 ur scenens kod, ljudet oförändrat ur filmen, 0,3 s toning). Undertexter: `abc-n-1-vem-ar-det.srt` (`../srt.py`). Innehåll: kritan ritar bokstaven, bokstaven hälsar, kritan ritar nyckelpigan, gissningspausen, svaret och "Hej, nyckelpigan!".
+**Uppladdad 2026-12-17, schemalagd 2026-12-27 17:00:** https://youtube.com/shorts/zc9EmkEs0XA. Hör ihop med Kritans ABC N, schemalagd 27 dec 2026 12:00: https://youtu.be/HnimctAtivE. Klippt ur `produktion/youtube/alfabet/abc-n-recept-3/abc-n-recept-3.mp4` (Kritans ABC N, *Nyckelpigan öppnar lådan*), film 0:02,5–0:43,4, med `../klipp.sh` (stående 1080×1920 ur scenens kod, ljudet oförändrat ur filmen, 0,3 s toning). Undertexter: `abc-n-1-vem-ar-det.srt` (`../srt.py`). Innehåll: kritan ritar bokstaven, bokstaven hälsar, kritan ritar nyckelpigan, gissningspausen, svaret och "Hej, nyckelpigan!".
 
 ## Titel
 

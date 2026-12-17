@@ -1,6 +1,6 @@
 # Kritans ABC L – Busiga kritan! 🐮
 
-**Ej uppladdad.** Bör gå ut samtidigt som Kritans ABC L, som är schemalagd 25 dec 2026 12:00: https://youtu.be/8rD_o0dZIk8. Klippt ur `produktion/youtube/alfabet/abc-l-recept-3/abc-l-recept-3.mp4` (Kritans ABC L, *Lammet leker tittut*), film 1:01,0–1:30,4, med `../klipp.sh` (stående 1080×1920 ur scenens kod, ljudet oförändrat ur filmen, 0,3 s toning). Undertexter: `abc-l-2-busiga-kritan.srt` (`../srt.py`). Innehåll: kritan ritar fel, gissningspausen, "En ko!", Malin skrattar och "Hej då, kon!".
+**Uppladdad 2026-12-17, schemalagd 2026-12-25 17:00:** https://youtube.com/shorts/fC4biE7Xcw8. Hör ihop med Kritans ABC L, schemalagd 25 dec 2026 12:00: https://youtu.be/8rD_o0dZIk8. Klippt ur `produktion/youtube/alfabet/abc-l-recept-3/abc-l-recept-3.mp4` (Kritans ABC L, *Lammet leker tittut*), film 1:01,0–1:30,4, med `../klipp.sh` (stående 1080×1920 ur scenens kod, ljudet oförändrat ur filmen, 0,3 s toning). Undertexter: `abc-l-2-busiga-kritan.srt` (`../srt.py`). Innehåll: kritan ritar fel, gissningspausen, "En ko!", Malin skrattar och "Hej då, kon!".
 
 ## Titel
 
