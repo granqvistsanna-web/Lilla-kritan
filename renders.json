@@ -1,5 +1,5 @@
 {
- "at": 1797535654,
+ "at": 1797535656,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
@@ -142,6 +142,11 @@
    "vad": "render",
    "koad": 1797535638,
    "start": 1797535654
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/gurka",
+   "vad": "render",
+   "koad": 1797535654
   }
  ]
 }
