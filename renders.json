@@ -1,5 +1,5 @@
 {
- "at": 1797546273,
+ "at": 1797546277,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
@@ -152,7 +152,8 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kort bit",
-   "koad": 1797545930
+   "koad": 1797545930,
+   "start": 1797546276
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
