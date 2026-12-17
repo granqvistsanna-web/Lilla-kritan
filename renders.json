@@ -1,5 +1,5 @@
 {
- "at": 1797484141,
+ "at": 1797484147,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/pulka",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/mix/zima-mix-pl/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797484027
+   "koad": 1797484027,
+   "start": 1797484147
   }
  ]
 }
