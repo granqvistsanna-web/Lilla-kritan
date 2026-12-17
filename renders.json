@@ -1,5 +1,5 @@
 {
- "at": 1797546116,
+ "at": 1797546119,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh --de",
@@ -161,6 +161,12 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797545930
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797546116,
+   "start": 1797546116
   }
  ]
 }
