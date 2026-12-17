@@ -1,5 +1,5 @@
 {
- "at": 1797543442,
+ "at": 1797543479,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -132,6 +132,11 @@
    "vad": "sätter ihop",
    "koad": 1797542734,
    "start": 1797543441
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
+   "vad": "render",
+   "koad": 1797543478
   }
  ]
 }
