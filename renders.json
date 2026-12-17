@@ -1,5 +1,5 @@
 {
- "at": 1797544650,
+ "at": 1797544654,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -120,6 +120,11 @@
    "start": 1797544622,
    "slut": 1797544648,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1797544654
   }
  ]
 }
