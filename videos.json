@@ -18459,8 +18459,12 @@
   "status": "pagar"
  },
  "097": {
-  "name": "Motsatser i boken 2",
-  "status": "pagar"
+  "name": "097 Motsatser i boken 2 – animatik",
+  "status": "granska",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/097-1217-1910.mp4",
+  "duration": 160.5,
+  "rendered": "2026-12-17 19:10 (Grind 5. Elefanten 3 gånger kycklingen (förslag, 096 har 2). Skuggan bredvid rutschkanan.)",
+  "file": "avsnitt/097-motsatser-i-boken-2/storyboard/animatik.mp4"
  },
  "098": {
   "name": "Traktorn drar loss vagnen i boken",
