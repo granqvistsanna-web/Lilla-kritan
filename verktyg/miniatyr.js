@@ -147,10 +147,19 @@ function notMarke(g, ljus) {
   }
 }
 
-async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null, etikett = '', del = '', sang = false, cirkelHoger = false }) {
+// Vad man lär sig (Sanna 2026-12-17: miniatyrer med "Lär dig …" presterar bättre): en gul etikett som i Kritans bok
+// (miniatyr-bok.html .lar), överst till höger om cirkeln, över strimmans kant. Den går fram till x ca 700, så att hjälten får plats.
+function larEtikett(g, lar) {
+  const m = el('g', { transform: 'rotate(-4 470 72)', filter: 'url(#mi-skugga)' }, g), r = el('rect', {}, m);
+  const t = text(lar, 0, 92, 54, 400, '#3A2414', m, { 'text-anchor': 'start' }), w = t.getComputedTextLength(), x0 = 270;
+  t.setAttribute('x', x0 + 30);
+  Object.entries({ x: x0, y: 34, width: w + 60, height: 78, rx: 39, fill: '#FFD43B', stroke: '#fff', 'stroke-width': 7 }).forEach(([k, v]) => r.setAttribute(k, v));
+}
+
+async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null, etikett = '', del = '', sang = false, cirkelHoger = false, lar = '' }) {
   if (jul) cirkel = [];
   const svg = parent.ownerSVGElement; defs(svg);
-  await document.fonts.load('600 100px Fredoka', titel.join(' ') + kanal + etikett + '0123456789 min');
+  await document.fonts.load('600 100px Fredoka', titel.join(' ') + kanal + etikett + lar + '0123456789 min');
   const vb = svg.viewBox.baseVal, box = svg.getBoundingClientRect(), k = Math.max(box.width / vb.width, box.height / vb.height), w = box.width / k, h = box.height / k;
   const g = el('g', { transform: `translate(${(vb.width - w) / 2} ${(vb.height - h) / 2}) scale(${w / 1280})` }, parent);
   const ljus = ljushet(farg) > 0.4, fg = ljus ? MORK_TEXT : '#fff';   // ljusa färger (gult, vitt, rosa) får mörk text
@@ -193,6 +202,7 @@ async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = nul
   if (jul) julpynt(g, jul.lucka);
   if (del) delMarke(cirkelHoger ? el('g', { transform: 'translate(0 -40)' }, g) : g, del);
   if (sang) notMarke(g, ljus);
+  if (lar) larEtikett(g, lar);
   return g;
 }
 
