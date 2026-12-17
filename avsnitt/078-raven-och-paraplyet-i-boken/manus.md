@@ -13,7 +13,7 @@ Idé: Sanna 2026-12-12 (*"plan next video kritans bok"*, *"höst"*). Berättelse
 | 3 · Röst | ✅ godkänd av Sanna 2026-12-13 (*"Ja, grind 4"*). Tagning 1 (Eleven v4, Malin, 2026-12-13, hela manuset i ett), 58 filer i `assets/ljud/roster/raven-och-paraplyet-i-boken/`, ca −18 LUFS, topp −3, 133 s röst. Original, längder och `normalisera.py` i `produktion/ljud-original/roster/raven-och-paraplyet-i-boken/` | [`ljud/provlyssna-078-rost.m4a`](ljud/provlyssna-078-rost.m4a) med tider i [`.txt`](ljud/provlyssna-078-rost.txt) |
 | 4 · Ljud | ✅ godkänd av Sanna 2026-12-13 (*"Ja, grind 5"*). Ljudbanken plus tre nya ljud från Openverse (CC0) | [`ljud-effekter.md`](ljud-effekter.md), [`ljud/provlyssna-078-ljud.m4a`](ljud/provlyssna-078-ljud.m4a) |
 | 5 · Animatik | ✅ godkänd av Sanna 2026-12-13 (*"Ja, grind 6"*). 60 stillbilder, 4:59. Ny mus och igelkott med rörliga delar och ett mindre paraply med smalare skaft (Sanna 2026-12-13). Ekorren är inte med | [`storyboard/animatik.mp4`](storyboard/animatik.mp4), [`storyboard/storyboard.md`](storyboard/storyboard.md), [`storyboard/kontaktark.jpg`](storyboard/kontaktark.jpg) |
-| 6 · Scenen (6a stillbilder, 6b förhandsvisning) | 6a ✅ Sanna 2026-12-13 (`scener/boken/ark-6a-1..3.jpg`), 6b klar för granskning 2026-12-13: `scener/boken/boken.mp4` (960×540, inte slutrendering) | – |
+| 6 · Scenen (6a stillbilder, 6b förhandsvisning) | 6a ✅ Sanna 2026-12-13 (`scener/boken/ark-6a-1..3.jpg`), 6b ✅ godkänd av Sanna 2026-12-17 (*"Ja, slutrendera i molnet"*), förhandsvisningen `scener/boken/boken.mp4` (960×540). Slutrendering i molnet 2026-12-17 | – |
 
 ## Kort
 
