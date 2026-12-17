@@ -1,5 +1,5 @@
 {
- "at": 1797500569,
+ "at": 1797500611,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -120,6 +120,11 @@
    "start": 1797500539,
    "slut": 1797500569,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/storyboard/bygg.mjs",
+   "vad": "render",
+   "koad": 1797500611
   }
  ]
 }
