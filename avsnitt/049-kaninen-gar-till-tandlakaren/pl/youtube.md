@@ -13,7 +13,7 @@ Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Króliczek u dentysty 🐰🦷 | Bajka dla dzieci: Pierwsza wizyta u dentysty | Mała Kredka
+Bajka o dentyście 🐰🦷 Króliczek u dentysty | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -52,7 +52,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, dentysta, wizyta u dentysty, pierwsza wizyta u dentysty, u dentysty, ząbki, mycie zębów, szczoteczka do zębów, fotel dentystyczny, króliczek, słonik, naklejka, oswajanie dentysty, codzienne czynności, pierwsze słowa, mała kredka
+bajka o dentyście, dentysta bajka dla dzieci, bajka o króliczku, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, dentysta, wizyta u dentysty, pierwsza wizyta u dentysty, u dentysty, ząbki, mycie zębów, szczoteczka do zębów, fotel dentystyczny, króliczek, słonik, naklejka, bajka o dentyscie, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

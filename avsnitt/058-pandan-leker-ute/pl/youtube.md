@@ -13,7 +13,7 @@ Inga CC BY-krediter behövs (som den svenska och den engelska 058: rösten och e
 ## Titel
 
 ```
-Panda bawi się na dworze 🐼⚽ | Bajka dla dzieci: Gdzie jest piłka? | Mała Kredka
+Bajka o placu zabaw 🐼⚽ Panda bawi się na dworze | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -50,7 +50,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, plac zabaw, zabawa na dworze, panda, piłka, czerwona piłka, gdzie jest piłka, kaczka na sprężynie, piaskownica, jabłko, drzewo, wiaderko, kolory, kolory dla dzieci, żółty, czerwony, pierwsze słowa, nauka mówienia, mała kredka
+bajka o placu zabaw, panda bajka dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, plac zabaw, zabawa na dworze, panda, piłka, czerwona piłka, gdzie jest piłka, kaczka na sprężynie, piaskownica, jabłko, drzewo, wiaderko, kolory, kolory dla dzieci, żółty, czerwony, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

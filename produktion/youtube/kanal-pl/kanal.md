@@ -24,6 +24,11 @@ Wszystkie historie są autorskie. Nowe odcinki pojawiają się regularnie.
 
 - Land: Sverige. Avsedd för barn: ja, hela kanalen.
 - Sökord: bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka dla dzieci, zwierzątka dla dzieci, opowiadania dla dzieci, Mała Kredka.
+- **Förslag 17 dec (inte satt på YouTube):** lägg till *spokojne bajki, bajki na dobranoc, bajki edukacyjne, bajki dla dwulatka, bajki o zwierzętach* (ur `research-2026-12.md`).
+
+## Titlar (17 dec 2026)
+
+Alla `pl/youtube.md` följer mallen `Bajka o kąpieli 🐷🛁 Świnka się kąpie | Spokojne bajki dla maluchów | Mała Kredka`: sökfrasen först, sedan vår titel. Taggarna börjar med sökfraserna, sedan de breda orden och sist samma ord utan diakriter. Under 500 tecken. Se `research-2026-12.md`.
 
 ## Berättarröst
 

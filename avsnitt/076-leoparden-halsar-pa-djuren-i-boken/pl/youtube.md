@@ -11,7 +11,7 @@ Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Lamparcik odwiedza zwierzątka 🐴🐶 | Bajka dla dzieci: Jak robi konik? | Mała Kredka
+Odgłosy zwierząt 🐴🐶 Lamparcik odwiedza zwierzątka | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -47,7 +47,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, zwierzęta na wsi, zwierzątka dla dzieci, odgłosy zwierząt, jak robi konik, konik, osiołek, piesek, kotek, kociątka, a kuku, stajnia, farma, nauka liczenia, lamparcik, lampart, pierwsze słowa, nauka mówienia, mała kredka
+odgłosy zwierząt dla dzieci, odgłosy zwierząt zgadywanka, zwierzęta na farmie, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, zwierzęta na wsi, zwierzątka dla dzieci, odgłosy zwierząt, jak robi konik, konik, osiołek, piesek, kotek, kociątka, a kuku, stajnia, odglosy zwierzat dla dzieci, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

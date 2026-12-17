@@ -11,7 +11,7 @@ Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Jabłka w książeczce 🍎🦊 | Bajka dla dzieci: Lisek i jeżyk | Mała Kredka
+Jesienna bajka 🍎🦊 Jabłka w książeczce | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -52,7 +52,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, jesień, jesień dla dzieci, pory roku, jabłka, jabłko, jabłonka, liście, taczka, grabki, jeżyk, jeż, lisek, nauka liczenia, pierwsze słowa, mała kredka
+jesienna bajka, jesień bajka dla dzieci, lisek bajka dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, jesień, jesień dla dzieci, pory roku, jabłka, jabłko, jabłonka, liście, taczka, grabki, jeżyk, jeż, lisek, nauka liczenia, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

@@ -13,7 +13,7 @@ Inga CC BY-krediter behövs (rösten och effekterna är ElevenLabs eller CC0; se
 ## Titel
 
 ```
-Baranek się ubiera 🐑🧦 | Bajka dla dzieci: Gdzie są kaloszki? | Mała Kredka
+Bajka o ubieraniu się 🐑🧦 Baranek się ubiera | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -45,7 +45,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, ubieranie, ubieranie się, nauka ubierania, baranek, owieczka, czapka, skarpetki, kalosze, kaloszki, a kuku, zabawa w a kuku, codzienne czynności, pierwsze słowa, nauka mówienia, mała kredka
+bajka o ubieraniu się, bajka o baranku, bajka o owieczkach, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, ubieranie, ubieranie się, nauka ubierania, baranek, owieczka, czapka, skarpetki, kalosze, kaloszki, a kuku, zabawa w a kuku, bajka o ubieraniu sie, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

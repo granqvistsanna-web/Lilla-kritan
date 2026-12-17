@@ -11,7 +11,7 @@ Inga ljud kräver kredit (samma ljud som på tyska). Kontrollera om nya polska d
 ## Titel
 
 ```
-Zebra się ubiera 🦓🧣 | Bajka dla dzieci: Gdzie jest druga skarpetka? | Mała Kredka
+Bajka o ubieraniu się 🦓🧣 Zebra się ubiera | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -46,7 +46,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, ubieranie się, nauka ubierania się, ubranka, ubrania dla dzieci, zimowe ubrania, zima, śnieg, zebra, skarpetki, czapka, szalik, kurtka, kalosze, nauka kolorów, codzienne czynności, pierwsze słowa, nauka mówienia, mała kredka
+bajka o ubieraniu się, zimowa bajka, zebra dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, ubieranie się, nauka ubierania się, ubranka, ubrania dla dzieci, zimowe ubrania, zima, śnieg, zebra, skarpetki, czapka, szalik, kurtka, kalosze, nauka kolorów, bajka o ubieraniu sie, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

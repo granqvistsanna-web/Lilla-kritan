@@ -11,7 +11,7 @@ Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Lisek zbiera jagody 🦊🫐 | Bajka dla dzieci: Gdzie jeszcze są jagody? | Mała Kredka
+Bajka o jagodach 🦊🫐 Lisek zbiera jagody | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -47,7 +47,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, zbieranie jagód, jagody, jagoda, koszyk, las, w lesie, lisek, lis, owoce, owoce dla dzieci, szukanie jagód, niebieski język, kolor niebieski, pierwsze słowa, nauka mówienia, mała kredka
+bajka o jagodach, lisek bajka dla dzieci, bajki o zwierzętach leśnych, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, zbieranie jagód, jagody, jagoda, koszyk, las, w lesie, lisek, lis, owoce, owoce dla dzieci, szukanie jagód, niebieski język, kolor niebieski, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

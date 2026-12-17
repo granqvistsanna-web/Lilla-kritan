@@ -11,7 +11,7 @@ Inga ljud kräver kredit (samma ljud som på tyska). Kontrollera om nya polska d
 ## Titel
 
 ```
-Jesień w książeczce 🍂🦊 | Bajka dla dzieci: Hop w listki! | Mała Kredka
+Bajka o jesieni 🍂🦊 Jesień w książeczce | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -50,7 +50,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, jesień, jesień dla dzieci, pory roku, pory roku dla dzieci, liście, jesienne liście, lisek, wiewiórka, żołędzie, muchomor, deszcz, kalosze, kałuża, nauka kolorów, nauka liczenia, pierwsze słowa, nauka mówienia, mała kredka
+bajka o jesieni, jesień bajka dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, jesień, jesień dla dzieci, pory roku, pory roku dla dzieci, liście, jesienne liście, lisek, wiewiórka, żołędzie, muchomor, deszcz, kalosze, kałuża, nauka kolorów, nauka liczenia, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

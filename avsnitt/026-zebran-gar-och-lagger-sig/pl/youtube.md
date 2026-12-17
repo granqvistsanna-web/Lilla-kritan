@@ -13,7 +13,7 @@ Utkast 16 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Zebra idzie spać 🦓🌙 | Bajka dla dzieci: Gdzie jest miś? | Mała Kredka
+Bajka na dobranoc 🦓🌙 Zebra idzie spać | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -50,7 +50,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, bajka na dobranoc, dobranoc, pora spać, kładzenie się spać, zasypianie, zebra, poduszka, kołderka, miś, pluszowy miś, księżyc, lampka, ziewanie, a kuku, codzienne czynności, pierwsze słowa, nauka mówienia, mała kredka
+bajka na dobranoc, bajki na dobranoc, spokojne bajki do snu, zebra dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, dobranoc, pora spać, kładzenie się spać, zasypianie, zebra, poduszka, kołderka, miś, pluszowy miś, księżyc, lampka, ziewanie, a kuku, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

@@ -11,7 +11,7 @@ Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Lamparcik karmi zwierzątka 🐄🐷 | Bajka dla dzieci: Kto robi muu? | Mała Kredka
+Bajka o farmie 🐄🐷 Lamparcik karmi zwierzątka | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -47,7 +47,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, zwierzęta na wsi, zwierzątka dla dzieci, odgłosy zwierząt, jak robi krówka, krówka, świnka, baranek, kurka, kurczaczki, farma, wieś, karmienie zwierząt, nauka liczenia, lamparcik, lampart, pierwsze słowa, nauka mówienia, mała kredka
+bajka o farmie, odgłosy zwierząt dla dzieci, zwierzęta na farmie, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, zwierzęta na wsi, zwierzątka dla dzieci, odgłosy zwierząt, jak robi krówka, krówka, świnka, baranek, kurka, kurczaczki, farma, wieś, karmienie zwierząt, nauka liczenia, lamparcik, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

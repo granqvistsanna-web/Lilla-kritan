@@ -11,7 +11,7 @@ Inga CC BY-krediter behövs, enligt den engelska versionen (`en/youtube.md`). `a
 ## Titel
 
 ```
-Lamparcik zbiera jabłka 🐆🍎 | Bajka dla dzieci: Gdzie jest ostatnie jabłko? | Mała Kredka
+Bajka o jabłkach 🐆🍎 Lamparcik zbiera jabłka | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -47,7 +47,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, jabłka, jabłko, zbieranie jabłek, zbieramy jabłka, jabłoń, sad, jesień, owoce, koszyk, a kuku, zabawa w a kuku, akuku, zabawa w chowanego, lamparcik, lampart, pierwsze słowa, nauka mówienia, mała kredka
+bajka o jabłkach, jesień bajka dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, jabłka, jabłko, zbieranie jabłek, zbieramy jabłka, jabłoń, sad, jesień, owoce, koszyk, a kuku, zabawa w a kuku, akuku, zabawa w chowanego, lamparcik, lampart, bajka o jablkach, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

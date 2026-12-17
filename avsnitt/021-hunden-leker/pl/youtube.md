@@ -13,7 +13,7 @@ Inga CC BY-krediter behövs (hundens, bollens och stegens ljud är ElevenLabs, l
 ## Titel
 
 ```
-Piesek się bawi 🐶⚽ | Bajka dla dzieci: Gdzie jest piłka? | Mała Kredka
+Bajka o piesku 🐶⚽ Piesek się bawi | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -46,7 +46,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, piesek, piesek bajka, piłka, zabawa piłką, plac zabaw, zjeżdżalnia, drabinka, wiaderko, gdzie jest piłka, szukanie, zabawa dla dzieci, pierwsze słowa, nauka mówienia, mała kredka
+bajka o piesku, bajka o pieskach dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, piesek, piesek bajka, piłka, zabawa piłką, plac zabaw, zjeżdżalnia, drabinka, wiaderko, gdzie jest piłka, szukanie, zabawa dla dzieci, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

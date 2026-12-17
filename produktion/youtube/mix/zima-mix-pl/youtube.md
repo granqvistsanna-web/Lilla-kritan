@@ -11,7 +11,7 @@ Kapitlen kommer ur `kapitel.txt` (Subskrybuj utelämnat). Räkna om ifall mixen 
 ## Titel
 
 ```
-Zimowe bajki w książeczce ❄️🐰 Bajki dla dzieci: bałwanek, łyżwy, gwiazdki i sanki | Mała Kredka
+MIX 20 MINUT ❄️🐰 Zimowe bajki w książeczce | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -42,7 +42,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, długie bajki dla dzieci, książeczka pop-up, zima, zima dla dzieci, zimowe bajki, śnieg, śnieżynka, bałwanek, lepimy bałwana, lód, łyżwy, sanki, rękawiczka, gwiazdki, księżyc, bajka na dobranoc, króliczek, ptaszek, zgadywanki dla dzieci, puzzle dla dzieci, nauka liczenia, pierwsze słowa, nauka mówienia, mała kredka
+zimowe bajki, zima bajka dla dzieci, bajka o śniegu, długie bajki dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, zima, zima dla dzieci, śnieg, śnieżynka, bałwanek, lepimy bałwana, lód, łyżwy, sanki, rękawiczka, gwiazdki, księżyc, bajka na dobranoc, króliczek, ptaszek, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

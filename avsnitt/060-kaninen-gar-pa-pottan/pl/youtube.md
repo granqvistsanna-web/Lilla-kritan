@@ -11,7 +11,7 @@ Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Króliczek siada na nocniczek 🐰🚽 | Bajka o nocniku: Gdzie jest papier? | Mała Kredka
+Bajka o nocniku 🐰🚽 Króliczek siada na nocniczek | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -49,7 +49,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, nocnik, nocniczek, bajka o nocniku, nauka korzystania z nocnika, odpieluchowanie, siusiu, toaleta, papier toaletowy, mycie rąk, króliczek, królik, naklejka, codzienne czynności, pierwsze słowa, nauka mówienia, mała kredka
+bajka o nocniku dla dzieci, bajki o nocniku, bajka o króliczku, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, nocnik, nocniczek, bajka o nocniku, nauka korzystania z nocnika, odpieluchowanie, siusiu, toaleta, papier toaletowy, mycie rąk, króliczek, królik, naklejka, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

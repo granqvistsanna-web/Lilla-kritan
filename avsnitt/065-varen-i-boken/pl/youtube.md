@@ -11,7 +11,7 @@ Inga ljud kräver kredit (samma ljud som på tyska). Kontrollera om nya polska d
 ## Titel
 
 ```
-Wiosna w książeczce 🌷🐭 | Bajka dla dzieci: Podlewamy kwiatki | Mała Kredka
+Bajka o wiośnie 🌷🐭 Wiosna w książeczce | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -48,7 +48,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, wiosna, wiosna dla dzieci, pory roku, pory roku dla dzieci, kwiaty, tulipan, podlewanie kwiatów, myszka, motyl, biedronka, ptasie gniazdo, pisklęta, nauka kolorów, nauka liczenia, pierwsze słowa, nauka mówienia, mała kredka
+bajka o wiośnie, wiosna bajka dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, wiosna, wiosna dla dzieci, pory roku, pory roku dla dzieci, kwiaty, tulipan, podlewanie kwiatów, myszka, motyl, biedronka, ptasie gniazdo, pisklęta, nauka kolorów, nauka liczenia, bajka o wiosnie, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

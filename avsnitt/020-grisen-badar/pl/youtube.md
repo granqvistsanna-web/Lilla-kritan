@@ -13,7 +13,7 @@ Inga CC BY-krediter behövs (grisljuden och badrumsljudet är CC0, resten är El
 ## Titel
 
 ```
-Świnka się kąpie 🐷🛁 | Bajka dla dzieci: Gdzie jest błotko? | Mała Kredka
+Bajka o kąpieli 🐷🛁 Świnka się kąpie | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -49,7 +49,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, kąpiel, kąpiel dla dzieci, czas na kąpiel, świnka, świnka w błocie, błoto, gumowa kaczuszka, kaczuszka, łódeczka, bańki mydlane, wanna, mycie, codzienne czynności, pierwsze słowa, nauka mówienia, mała kredka
+bajka o kąpieli, bajka o kąpaniu, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, kąpiel, kąpiel dla dzieci, czas na kąpiel, świnka, świnka w błocie, błoto, gumowa kaczuszka, kaczuszka, łódeczka, bańki mydlane, wanna, mycie, bajka o kapieli, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

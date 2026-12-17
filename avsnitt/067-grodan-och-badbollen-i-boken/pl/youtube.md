@@ -11,7 +11,7 @@ Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Piłka plażowa w książeczce 🏖️🐸 | Bajka dla dzieci: Żabka i kaczuszka | Mała Kredka
+Bajka o żabce 🏖️🐸 Piłka plażowa w książeczce | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -51,7 +51,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, lato, lato dla dzieci, pory roku, pory roku dla dzieci, żabka, żaba, kaczuszka, kaczka, piłka, piłka plażowa, poziomki, staw, zabawa z piłką, nauka liczenia, pierwsze słowa, nauka mówienia, mała kredka
+bajka o żabce, lato bajka dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, lato, lato dla dzieci, pory roku, pory roku dla dzieci, żabka, żaba, kaczuszka, kaczka, piłka, piłka plażowa, poziomki, staw, zabawa z piłką, nauka liczenia, bajka o zabce, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

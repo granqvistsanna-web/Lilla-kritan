@@ -11,7 +11,7 @@ Kapitlen är mätta med whisper i förhandsvisningen (5:28, 14 dec 2026), på n�
 ## Titel
 
 ```
-Zima w książeczce ❄️⛄ | Bajka dla dzieci: Lepimy bałwanka | Mała Kredka
+Bajka o śniegu ❄️⛄ Zima w książeczce | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -51,7 +51,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, zima, zima dla dzieci, pory roku, pory roku dla dzieci, śnieg, śnieżynka, bałwanek, lepimy bałwana, króliczek, ptaszki, nauka kolorów, nauka liczenia, pierwsze słowa, nauka mówienia, mała kredka
+bajka o śniegu, zima bajka dla dzieci, zimowa bajka, bajka o pierwszym śniegu, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, zima, zima dla dzieci, pory roku, pory roku dla dzieci, śnieg, śnieżynka, bałwanek, lepimy bałwana, króliczek, ptaszki, nauka kolorów, bajka o sniegu, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

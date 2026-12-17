@@ -11,7 +11,7 @@ Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Lisek myje ząbki 🦊🪥 | Bajka dla dzieci: Gdzie jest pasta do zębów? | Mała Kredka
+Bajka o myciu zębów 🦊🪥 Lisek myje ząbki | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -48,7 +48,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, mycie zębów, mycie zębów dla dzieci, myjemy zęby, jak zachęcić dziecko do mycia zębów, szczoteczka do zębów, pasta do zębów, lisek, lis, jagody, higiena dla dzieci, codzienne czynności, nauka liczenia, pierwsze słowa, nauka mówienia, mała kredka
+bajka o myciu zębów, bajki o myciu ząbków, mycie zębów bajka, lisek bajka dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, mycie zębów, mycie zębów dla dzieci, myjemy zęby, jak zachęcić dziecko do mycia zębów, szczoteczka do zębów, pasta do zębów, lisek, lis, jagody, bajka o myciu zebow, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

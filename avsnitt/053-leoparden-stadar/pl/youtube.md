@@ -11,7 +11,7 @@ Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Lamparcik sprząta klocki 🐆🔺 | Bajka dla dzieci: Gdzie jest trójkąt? | Mała Kredka
+Bajka o kształtach 🐆🔺 Lamparcik sprząta klocki | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -49,7 +49,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, sprzątanie, sprzątanie zabawek, sprzątamy klocki, klocki, klocki dla dzieci, kształty, kształty dla dzieci, nauka kształtów, kółko kwadrat trójkąt, sorter kształtów, lamparcik, lampart, codzienne czynności, pierwsze słowa, nauka mówienia, mała kredka
+bajka o kształtach, bajka o sprzątaniu zabawek, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, sprzątanie, sprzątanie zabawek, sprzątamy klocki, klocki, klocki dla dzieci, kształty, kształty dla dzieci, nauka kształtów, kółko kwadrat trójkąt, sorter kształtów, lamparcik, lampart, bajka o ksztaltach, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

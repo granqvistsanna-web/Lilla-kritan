@@ -11,7 +11,7 @@ Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Rękawiczka w książeczce ❄️🧤 | Bajka dla dzieci: Króliczek szuka rękawiczki | Mała Kredka
+Zimowa bajka ❄️🧤 Rękawiczka w książeczce | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -53,7 +53,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, zima, zima dla dzieci, śnieg, sanki, zjeżdżanie na sankach, rękawiczka, rękawiczki, kakao, króliczek, ptaszek, nauka liczenia, pierwsze słowa, nauka mówienia, mała kredka
+zimowa bajka, zima bajka dla dzieci, bajka o króliczku, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, zima, zima dla dzieci, śnieg, sanki, zjeżdżanie na sankach, rękawiczka, rękawiczki, kakao, króliczek, ptaszek, nauka liczenia, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

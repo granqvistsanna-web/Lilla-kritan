@@ -11,7 +11,7 @@ Kapitlen är räknade ur scenens radtider (`render.mjs --pl --tider`) på förha
 ## Titel
 
 ```
-Doimy krówkę 🐄🥛 | Bajka dla dzieci: Skąd się bierze mleko? | Mała Kredka
+Bajka o krówce 🐄🥛 Doimy krówkę | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -44,7 +44,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, krowa, krówka, krowa dla dzieci, skąd się bierze mleko, mleko, dojenie krowy, wieś, zwierzęta na wsi, zwierzęta gospodarskie, kotek, małe kotki, lampart, nauka liczenia, pierwsze słowa, nauka mówienia, mała kredka
+bajka o krówce, skąd się bierze mleko, zwierzęta na farmie, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, krowa, krówka, krowa dla dzieci, mleko, dojenie krowy, wieś, zwierzęta na wsi, zwierzęta gospodarskie, kotek, małe kotki, lampart, nauka liczenia, bajka o krowce, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

@@ -11,7 +11,7 @@ Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Dobranoc, lisku! 🦊🧸 | Bajka dla dzieci: Gdzie się schował miś? | Mała Kredka
+Bajka do snu 🦊🧸 Dobranoc, lisku! | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -49,7 +49,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, bajka na dobranoc, bajki na dobranoc, dobranoc, pora spać, zasypianie, idziemy spać, lampka nocna, pluszowy miś, miś, lisek, lis, gwiazdki, cień, duży i mały, codzienne czynności, pierwsze słowa, nauka mówienia, mała kredka
+bajka do snu, bajki na dobranoc, spokojne bajki do snu, lisek bajka dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, bajka na dobranoc, dobranoc, pora spać, zasypianie, idziemy spać, lampka nocna, pluszowy miś, miś, lisek, lis, gwiazdki, cień, duży i mały, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

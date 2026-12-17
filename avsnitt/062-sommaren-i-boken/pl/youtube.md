@@ -11,7 +11,7 @@ Inga ljud kräver kredit (samma ljud som på tyska). Kontrollera om nya polska d
 ## Titel
 
 ```
-Lato w książeczce ☀️🐸 | Bajka dla dzieci: Zamek z piasku i lody | Mała Kredka
+Bajka o lecie ☀️🐸 Lato w książeczce | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -49,7 +49,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, lato, lato dla dzieci, pory roku, pory roku dla dzieci, żabka, żaba, lody, zamek z piasku, zabawa w piasku, kwiaty, słońce, nauka kolorów, kolory dla dzieci, nauka liczenia, pierwsze słowa, nauka mówienia, mała kredka
+bajka o lecie, lato bajka dla dzieci, bajka o żabce, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, lato, lato dla dzieci, pory roku, pory roku dla dzieci, żabka, żaba, lody, zamek z piasku, zabawa w piasku, kwiaty, słońce, nauka kolorów, kolory dla dzieci, nauka liczenia, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

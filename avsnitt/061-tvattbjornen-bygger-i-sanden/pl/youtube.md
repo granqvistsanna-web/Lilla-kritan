@@ -11,7 +11,7 @@ Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Szop bawi się w piasku 🦝🏖️ | Bajka dla dzieci: Wiaderko i łopatka | Mała Kredka
+Bajka o plaży 🦝🏖️ Szop bawi się w piasku | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -50,7 +50,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, zabawa w piasku, piasek, plaża, plaża dla dzieci, wiaderko i łopatka, woda, fale, morze, szop pracz, szop, lato, wakacje, zabawy na plaży, pierwsze słowa, nauka mówienia, mała kredka
+bajka o plaży, lato bajka dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, zabawa w piasku, piasek, plaża, plaża dla dzieci, wiaderko i łopatka, woda, fale, morze, szop pracz, szop, lato, wakacje, zabawy na plaży, bajka o plazy, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

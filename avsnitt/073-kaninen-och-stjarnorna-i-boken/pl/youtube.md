@@ -11,7 +11,7 @@ Inga ljud kräver kredit, enligt den engelska versionen (`en/youtube.md`). Kontr
 ## Titel
 
 ```
-Gwiazdki w książeczce 🌙⭐🐰 | Bajka na dobranoc dla dzieci: Kredka rysuje księżyc | Mała Kredka
+Bajka o gwiazdach 🌙⭐🐰 Gwiazdki w książeczce | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -46,7 +46,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajka na dobranoc, książeczka pop-up, zima, zima dla dzieci, zimowy wieczór, księżyc, gwiazdki, spadająca gwiazda, ślady na śniegu, śnieg, króliczek, ptaszek, wiewiórka, gniazdko, kołderka, dobranoc, nauka liczenia, pierwsze słowa, mała kredka
+bajka o gwiazdach, bajki na dobranoc, zimowa bajka, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, bajka na dobranoc, książeczka pop-up, zima, zima dla dzieci, zimowy wieczór, księżyc, gwiazdki, spadająca gwiazda, ślady na śniegu, śnieg, króliczek, ptaszek, wiewiórka, gniazdko, kołderka, dobranoc, nauka liczenia, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

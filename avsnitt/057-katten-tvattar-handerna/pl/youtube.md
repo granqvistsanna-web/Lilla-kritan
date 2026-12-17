@@ -11,7 +11,7 @@ Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Kotek myje łapki 🐱🧼 | Bajka dla dzieci: Myjemy ręce | Mała Kredka
+Bajka o myciu rąk 🐱🧼 Kotek myje łapki | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -50,7 +50,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, mycie rąk, mycie rąk dla dzieci, myjemy ręce, jak myć ręce, mydło, piana, bańki mydlane, kotek, kot, malowanie rączkami, farby, nauka kolorów, higiena dla dzieci, codzienne czynności, pierwsze słowa, nauka mówienia, mała kredka
+bajka o myciu rąk, bajka o kotku, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, mycie rąk, mycie rąk dla dzieci, myjemy ręce, jak myć ręce, mydło, piana, bańki mydlane, kotek, kot, malowanie rączkami, farby, nauka kolorów, higiena dla dzieci, bajka o myciu rak, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

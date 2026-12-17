@@ -11,7 +11,7 @@ Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Baranek się kąpie 🐑🛁 | Bajka dla dzieci: Hop do wanny! | Mała Kredka
+Bajka o kąpieli 🐑🛁 Baranek się kąpie | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -50,7 +50,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, kąpiel, kąpiel dla dzieci, czas na kąpiel, wanna, piana, gumowa kaczuszka, baranek, owieczka, ręcznik, czesanie, higiena dla dzieci, codzienne czynności, pierwsze słowa, nauka mówienia, mała kredka
+bajka o kąpieli, bajka o baranku, bajka o owieczkach, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, kąpiel, kąpiel dla dzieci, czas na kąpiel, wanna, piana, gumowa kaczuszka, baranek, owieczka, ręcznik, czesanie, higiena dla dzieci, bajka o kapieli, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

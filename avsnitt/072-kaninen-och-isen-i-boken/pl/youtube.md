@@ -11,7 +11,7 @@ Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Lód w książeczce ⛸️🐰 | Bajka dla dzieci: Kredka rysuje łyżwy | Mała Kredka
+Bajka o łyżwach ⛸️🐰 Lód w książeczce | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -48,7 +48,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, zima, zima dla dzieci, pory roku, lód, zamarznięty staw, łyżwy, jazda na łyżwach, śnieg, rękawiczki, króliczek, ptaszek, czerwony ptaszek, nauka liczenia, pierwsze słowa, nauka mówienia, mała kredka
+bajka o łyżwach, zima bajka dla dzieci, zimowa bajka, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, zima, zima dla dzieci, pory roku, lód, zamarznięty staw, łyżwy, jazda na łyżwach, śnieg, rękawiczki, króliczek, ptaszek, czerwony ptaszek, nauka liczenia, bajka o lyzwach, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

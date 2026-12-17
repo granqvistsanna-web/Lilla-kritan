@@ -11,7 +11,7 @@ Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 ## Titel
 
 ```
-Lamparcik i marchewki 🐆🥕 | Bajka dla dzieci: Strach na wróble | Mała Kredka
+Bajka o ogródku 🐆🥕 Lamparcik i marchewki | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -45,7 +45,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, marchewka, marchewki, ogródek, podlewanie, konewka, taczka, strach na wróble, ptaszki, farma, warzywa dla dzieci, nauka liczenia, lamparcik, lampart, pierwsze słowa, nauka mówienia, mała kredka
+bajka o ogródku, bajka o marchewce, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, marchewka, marchewki, ogródek, podlewanie, konewka, taczka, strach na wróble, ptaszki, farma, warzywa dla dzieci, nauka liczenia, lamparcik, lampart, bajka o ogrodku, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

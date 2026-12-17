@@ -13,7 +13,7 @@ Inga CC BY-krediter behövs (som den svenska och den engelska 028: alla ljud är
 ## Titel
 
 ```
-Lamparcik buduje w piasku 🐆🏖️ | Bajka dla dzieci: Gdzie jest łopatka? | Mała Kredka
+Bajka o wakacjach 🐆🏖️ Lamparcik buduje w piasku | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -48,7 +48,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, zabawa w piasku, piasek, plaża, babki z piasku, wiaderko, łopatka, wiaderko i łopatka, fale, kółko do pływania, kąpiel, lato, wakacje, lamparcik, pierwsze słowa, nauka mówienia, mała kredka
+bajka o wakacjach, bajka o plaży, lato bajka dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, zabawa w piasku, piasek, plaża, babki z piasku, wiaderko, łopatka, wiaderko i łopatka, fale, kółko do pływania, kąpiel, lato, wakacje, lamparcik, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

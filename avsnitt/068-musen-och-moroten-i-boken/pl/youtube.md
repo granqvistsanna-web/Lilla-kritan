@@ -13,7 +13,7 @@ Mullvaden heter *kret* här, inte *krecik* som i repliken: *Krecik* är också n
 ## Titel
 
 ```
-Marchewka w książeczce 🥕🐭 | Bajka dla dzieci: Jak rośnie marchewka? | Mała Kredka
+Bajka o myszce 🥕🐭 Marchewka w książeczce | Spokojne bajki dla maluchów | Mała Kredka
 ```
 
 ## Beskrivning
@@ -50,7 +50,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, wiosna, wiosna dla dzieci, pory roku, pory roku dla dzieci, myszka, mysz, kret, marchewka, jak rośnie marchewka, nasionka, ogródek, warzywa dla dzieci, deszcz, nauka liczenia, duży i mały, pierwsze słowa, nauka mówienia, mała kredka
+bajka o myszce, bajka o marchewce, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, książeczka pop-up, wiosna, wiosna dla dzieci, pory roku, pory roku dla dzieci, myszka, mysz, kret, marchewka, jak rośnie marchewka, nasionka, ogródek, warzywa dla dzieci, deszcz, nauka liczenia, duży i mały, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar
