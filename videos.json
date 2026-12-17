@@ -18247,18 +18247,18 @@
   "name": "Mix 10: Alla färgsångerna"
  },
  "093": {
-  "duration": 312.3,
-  "rendered": "2026-12-17 19:06 (Hela avsnittet i boken (--snabb), 5:12 med prenumerera. Raderna 27–30 ljusare (månskenet lyfter natten).)",
+  "duration": 181.2,
+  "rendered": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093.mp4",
   "status": "granska",
-  "name": "Grind 6b: förhandsvisning",
+  "name": "093 Grind 6b: omtaget utan bok",
   "stills": [
    {
     "label": "stillbilder-6a",
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/093-1217-1823-1.jpg"
    }
   ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/093-1217-1905.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/093-1217-1945.mp4"
  },
  "100": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/100-1217-1924.mp4",
