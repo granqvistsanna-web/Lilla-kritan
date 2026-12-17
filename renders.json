@@ -1,5 +1,5 @@
 {
- "at": 1797535797,
+ "at": 1797535799,
  "jobb": [
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
@@ -8,14 +8,6 @@
    "start": 1797535355,
    "slut": 1797535537,
    "kod": 1
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/lekplatsen/hink",
-   "vad": "render",
-   "koad": 1797535424,
-   "start": 1797535424,
-   "slut": 1797535466,
-   "kod": 0
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -114,7 +106,9 @@
    "text": "produktion/three-rum/popupbok/kedja-prov",
    "vad": "kontroll",
    "koad": 1797535706,
-   "start": 1797535796
+   "start": 1797535796,
+   "slut": 1797535799,
+   "kod": 0
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
