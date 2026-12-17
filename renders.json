@@ -1,5 +1,5 @@
 {
- "at": 1797538768,
+ "at": 1797538769,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/storyboard/bygg.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "render",
-   "koad": 1797538767
+   "koad": 1797538767,
+   "start": 1797538767
   }
  ]
 }
