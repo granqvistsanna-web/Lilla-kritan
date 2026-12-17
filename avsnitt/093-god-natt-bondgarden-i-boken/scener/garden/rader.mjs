@@ -7,10 +7,13 @@ export const ROSTMAPP = RM, MATTA = ['syrsor-slinga/syrsor-slinga-1', 0.09];   /
 const NYA = { 2: ['02-solen-gar-ner-pa-garden', 2.92, 'Titta, solen går ner på bondgården.'], 3: ['03-nu-ska-alla-sova', 1.97, 'Nu ska alla på gården sova.'],   // Sanna 2026-12-17: "more like solen går ner på bondgården"; 03 klippt ur förra tagningen
   21: ['21-bara-ladan', 2.25, 'Nu är det bara ladan kvar.'],
   23: ['23-god-natt-ladan', 1.38, 'God natt, ladan.'], 24: ['24-stjarnorna-lyser', 2.08, 'Titta, stjärnorna lyser.'],
-  25: ['25-fyra-stjarnor', 4.25, 'En, två, tre, fyra. Fyra stjärnor!'], 26: ['26-var-och-en', 2.58, 'En stjärna för var och en som sover.'] };
-export const ROST = R0.map(r => NYA[+r[0].slice(0, 2)] ?? r);
+  25: ['25-atta-stjarnor', 6.74, 'En, två, tre, fyra, fem, sex, sju, åtta. Åtta stjärnor!'], 26: ['26-var-och-en', 2.58, 'En stjärna för var och en som sover.'] };
+// hönan och kycklingarna (Sanna 2026-12-17 kväll: "add another animal a höna with chicks and more stars to count"), en tagning (v4) i produktion/ljud-original/roster/god-natt-bondgarden-i-boken/honan/
+const HONAN = [['41-hej-honan', 2.80, 'Och där är hönan. Hej, hönan.'], ['42-kycklingarna', 2.20, 'Och där är kycklingarna. Pip, pip!'],
+  ['43-under-vingen', 3.97, 'Kycklingarna kryper in under hönans vinge. Så varmt.'], ['44-god-natt-honan', 2.52, 'God natt, hönan. God natt, kycklingarna.']];
+export const ROST = [...R0.map(r => NYA[+r[0].slice(0, 2)] ?? r), ...HONAN];
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1, L = nr => ROST[N(nr) - 1][1];
-export const TAL = [0.12, 0.80, 1.50, 2.15];   // en, två, tre, fyra i 25-fyra-stjarnor (whisper och teckentiderna)
+export const TAL = [0.34, 0.66, 1.50, 2.06, 2.70, 3.30, 3.90, 4.46];   // en … åtta i 25-atta-stjarnor (teckentiderna i honan/tagning-1.json)
 // rad(id, replikens start, luften efter, ljud, nr): längden följer repliken
 const rad = (id, s, luft, ljud = [], nr = id) => ({ id, d: s + L(nr) + luft, malin: [[N(nr), s]], ljud });
 const tyst = (id, d, ljud = []) => ({ id, d, ljud });
@@ -36,6 +39,11 @@ export const RADER = [
   rad('17', 3.7, 0.5, [['ba-gullig/ba-gullig-1', 2.5, 0.3]]), rad('18', 1.3, 0.5, [['GASP_LAMM', 0.2, 0.4]]),
   rad('19', 4.0, 0.7, [['smasteg/smasteg-1', 0.3, 0.2, { langd: 2.6, fade: 0.4 }], ['lamm-aah/lamm-aah-1', 3.0, 0.3]]),
   ...slack('20a', '20b', '20', '20', false), tyst('20v', 3.2, [['uggla/uggla-1', 0.6, 0.18]]),
+  // hönan vid hönshuset: kluck först, kycklingarna piper, hönan lägger sig och kycklingarna kryper in under vingen. Fyra stjärnor: hönan och de tre kycklingarna
+  rad('41', 3.0, 0.5, [['kluck/kluck-2', 1.7, 0.3]]), rad('42', 1.5, 0.5, [['fagelunge-pip/fagelunge-pip-1', 0.2, 0.28]]),
+  rad('43', 2.0, 0.7, [['prassel-ho/prassel-ho-1', 0.2, 0.2], ['smasteg/smasteg-1', 1.0, 0.15, { langd: 1.8, fade: 0.4 }]]),
+  ...slack('44a', '44b', '44', '44', false).map((r, i) => i < 2 ? r : { ...r, d: r.d + 0.3, ljud: [...r.ljud, ...[0.55, 0.85, 1.15].map(o => ['tindra/tindra-1', o, 0.16])] }),
+  tyst('44v', 3.6, [['fagelunge-pip/fagelunge-pip-2', 1.2, 0.14], ['kluck/kluck-5', 2.4, 0.16]]),
   // ladan: ingen stjärna, månen lyser upp i stället
   rad('21', 2.7, 0.5), tyst('22', 1.4, [['glimt/glimt-2', 0, 0.25]]), rad('22b', 0.4, 0.5, [KLICK], '22'), rad('23', 1.3, 0.9, [['tindra/tindra-1', 0.1, 0.3]]),
   // stjärnorna

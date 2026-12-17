@@ -17,11 +17,15 @@
 18-lammet-gaspar  [warm] Lammet gäspar. Ett litet gäsp.
 19-bredvid-kon  [warm] Lammet vill sova bredvid kon. Så mysigt.
 20-god-natt-lammet  [warm] God natt, lammet. Sov gott.
+41-hej-honan  [warm] Och där är hönan. Hej, hönan.
+42-kycklingarna  [happy] Och där är kycklingarna. Pip, pip!
+43-under-vingen  [warm] Kycklingarna kryper in under hönans vinge. Så varmt.
+44-god-natt-honan  [warm] God natt, hönan. God natt, kycklingarna.
 21-bara-ladan  [warm] Nu är det bara ladan kvar.
 22-sista-lampan  [quietly] Kritan släcker den sista lampan. Klick.
 23-god-natt-ladan  [warm] God natt, ladan.
 24-stjarnorna-lyser  [warm] Titta, stjärnorna lyser.
-25-fyra-stjarnor  [warm] En, två, tre, fyra. Fyra stjärnor!
+25-atta-stjarnor  [warm] En, två, tre, fyra, fem, sex, sju, åtta. Åtta stjärnor!
 26-var-och-en  [warm] En stjärna för var och en som sover.
 27-alla-sover  [quietly] Nu sover alla på gården.
 28-manen-lyser  [warm] Och månen lyser hela natten.

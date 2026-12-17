@@ -11,9 +11,11 @@ Sanna om grind 6b: *"this video needs a rethink, lets remove the visable book an
 | **Ljuset** | Sex steg från ljus, gyllene solnedgång med solen i bild via rosa och lila till blå natt. Lyktorna lyser starkare ju mörkare det blir |
 | **Djuren** | Levande riggar (`djuren.js`): andas, vänder på huvudet, rycker på öronen, svänger svansen, kon tuggar, grisen viftar på knorren. Lägger sig mjukt |
 | **Längden** | 2:55 plus prenumerera (förut 5:09). Vilorna är 2,6–4,4 s (förut 15–25 s) och i varje vila händer något: traktorn puffar en sista gång, en eldfluga landar på kons nos, grisen får en snarkbubbla, lammet lutar sig mot kon, ett stjärnfall vid månen |
-| **Stjärnorna** | **Fyra**, en var till traktorn, kon, grisen och lammet. När ladan släcks lyser månen upp i stället |
+| **Stjärnorna** | ~~Fyra~~ **åtta** (se *Hönan*): traktorn, kon, grisen, lammet, hönan och tre kycklingar. När ladan släcks lyser månen upp i stället |
 | **Rösten** | 21, 23, 24, 25 och 26 ur en ny hel tagning (v4, 2026-12-17): *"Nu är det bara ladan kvar."*, *"God natt, ladan."*, *"Titta, stjärnorna lyser."*, *"En, två, tre, fyra. Fyra stjärnor!"*, *"En stjärna för var och en som sover."* Resten som förut |
 | **Tiderna** | `scener/garden/rader.mjs` (inte längre `storyboard/rader.mjs`) |
+| **Hönan (kväll 2026-12-17)** | Sanna: *"no moon here"* (0:16) och *"add another animal a höna with chicks and more stars to count"* (2:19). Månen kommer upp först när det mörknar (efter kons stjärna). Nytt stopp mellan lammet och ladan: hönan vid hönshuset (`hona-fyra`) pickar, tre kycklingar (`kyckling-tre`) piper, hönan lägger sig och lyfter vingen och kycklingarna kryper in under den. Lyktan släcks, fyra stjärnor (hönan och de tre kycklingarna, de tre mindre). **Åtta stjärnor** totalt, månen till höger om dem |
+| **Ny röst (v4, 2026-12-17 kväll)** | en tagning i `produktion/ljud-original/roster/god-natt-bondgarden-i-boken/honan/`: 41 *"Och där är hönan. Hej, hönan."*, 42 *"Och där är kycklingarna. Pip, pip!"*, 43 *"Kycklingarna kryper in under hönans vinge. Så varmt."*, 44 *"God natt, hönan. God natt, kycklingarna."*, 25 *"En, två, tre, fyra, fem, sex, sju, åtta. Åtta stjärnor!"* |
 
 Raderna, uppslaget och rörelserna nedanför är den första versionen i boken. Timmesversionen (grind 7) planeras om när filmen är godkänd.
 
