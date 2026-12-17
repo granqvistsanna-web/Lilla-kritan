@@ -1,5 +1,5 @@
 {
- "at": 1797535376,
+ "at": 1797535410,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -7,14 +7,6 @@
    "koad": 1797532059,
    "start": 1797532059,
    "slut": 1797534901,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/lekplatsen/hink",
-   "vad": "render",
-   "koad": 1797534781,
-   "start": 1797534781,
-   "slut": 1797534819,
    "kod": 0
   },
   {
@@ -128,15 +120,12 @@
    "kod": 0
   },
   {
-   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/banan",
-   "vad": "render",
-   "koad": 1797535374
-  },
-  {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat",
    "vad": "render",
    "koad": 1797535374,
-   "start": 1797535374
+   "start": 1797535374,
+   "slut": 1797535409,
+   "kod": 0
   }
  ]
 }
