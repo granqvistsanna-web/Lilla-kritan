@@ -15288,9 +15288,11 @@
   "duration": 22.6,
   "rendered": "2026-12-13 15:20 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/hund/hund-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Rate mal: Ein Hund (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "publish": "2026-12-25 17:00",
+  "youtube": "https://youtube.com/shorts/7y__YEJMIoo"
  },
  "gissa-katt-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-katt-de-1213-1520.mp4",
