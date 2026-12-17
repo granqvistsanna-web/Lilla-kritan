@@ -11,7 +11,7 @@ Idé: research 2026-12-17. Sanna valde variant A (*"Vi kör variant A, Kulan rul
 | 0 · Variant | ✅ Sanna 2026-12-17: variant A | sessionens förslag (A, B, C) |
 | Prov · rörelsen | ✅ Sanna 2026-12-17 (*"Ja, bygg vidare"*): kulan, fem brickor, gungbrädan, handtajmat | `produktion/three-rum/popupbok/kedja-prov/` |
 | 1 · Manus | ✅ Sanna 2026-12-17 (*"Ja, godkänt"*), med bron kvar | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | ⏳ bara bron är ny; träbron från 099 (`bro-tra`, tagning 2) finns urklippt, men den har räcke och båge, inte bildlistans raka planka. Väntar på Sanna: samma bro eller en ny ([`bildlista.md`](bildlista.md)) | – |
+| 2 · Rekvisita | ✅ Sanna 2026-12-17 (*"Use 099's bridge"*): träbron `bro-tra` från 099, inget nytt. Kulans väg går över bågen (mäts ur urklippet i animatiken) | [`bildlista.md`](bildlista.md) |
 | 3 · Röst | ⏳ inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 61 s), delad i 32 filer. 06–08 omklippta samma dag: *"Wiii!"* låg i början av 08 och slutet av *"Putt!"* i början av 07. Whisper-koll: alla rader stämmer. Väntar på Sanna | `produktion/ljud-original/roster/kulan-rullar-i-boken/tagning-1.mp3`, [`ljud/provlyssna-100-rost.m4a`](ljud/provlyssna-100-rost.m4a) |
 | 4 · Ljud | inte börjad (alla finns utom brickornas toner, se nedan) | – |
 | 5 · Animatik | inte börjad. Hela banan byggs vidare ur provscenen (`kedja-prov/kedja.js`) när manuset är godkänt | – |
@@ -50,7 +50,7 @@ Idé: research 2026-12-17. Sanna valde variant A (*"Vi kör variant A, Kulan rul
 | **Bäcken** tvärs över uppslaget, mellan rutschkanan och brickorna | blå vattenremsa med ljusa glimtar, ligger platt på sidan | kod |
 | **Kulan** | röd med gula ränder, vit kant (provet) | kod |
 | **Rutschkanan**, längst till vänster | `rutschkana-gul` (Gissa teckningen) | finns |
-| **Bron** över bäcken | en planka med två små ramper, kritan ritar den | **ny** (Flow) eller kod, se `bildlista.md` |
+| **Bron** över bäcken | träbron från 099 (låg båge, räcke), kritan ritar den | finns: `bro-tra` |
 | **Fem brickor** | tjocka papperskort i fem färger med vit kant (provet) | kod |
 | **Gungbrädan** | `gungbrada` (plankan och triangeln, provet) | finns |
 | **Bollen** | blå med vit rand, vit kant (provet) | kod |
@@ -150,7 +150,7 @@ Ur ljudbanken: `rull-1` (kulan), `glid-1` (rutschkanan), `porl` (bäcken), `knac
 
 ## Öppet (förslag i parentes)
 
-1. **Bron finns också i 099** (Dinon och ägget, kritan ritar en bro över sjön, föreslaget samma dag). (Behåll bron här, den är banans naturliga hjälp. Vill Sanna ha olika hjälp i de två: kritan ritar en **ränna** som kulan rullar i över bäcken.)
+1. ~~Bron finns också i 099.~~ Beslut: samma träbron i båda (Sanna 2026-12-17).
 2. **Musen som tittar på**, bakom klockan när den ringer. (Nej, inte i första versionen.)
 3. **Omtagningen i halv fart** gör filmen ca 30 s längre. (Behåll den: den bär färgerna och passar "slow paced".)
 4. **Engelska:** EN-versionen kommer efter att den svenska är godkänd (*engelska-bara-godkanda*), med titeln ovan.
