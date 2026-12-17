@@ -16286,7 +16286,7 @@
   "duration": 160.0,
   "rendered": "2026-12-17 02:57 (slutrendering)",
   "file": "avsnitt/085-fyrkant-trekant-cirkel/film/avsnitt-085.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "Fyrkant, trekant, cirkel",
   "approved": 1797429494713
  },
@@ -17930,7 +17930,7 @@
   "duration": 118.8,
   "rendered": "2026-12-17 22:15 (slutrenderad i molnet, 1080p, ljudet ur den godkända förhandsvisningen, prenumerera-kortet)",
   "file": "avsnitt/087-flygplanet/film/avsnitt-087.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "087 Flygplanet – hela sången (förhandsvisning)"
  },
  "seasons-in-the-book-en": {
