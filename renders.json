@@ -1,5 +1,5 @@
 {
- "at": 1797544793,
+ "at": 1797544825,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797542381,
    "start": 1797542381,
    "slut": 1797544620,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/089-baten-guppar",
-   "vad": "sätter ihop",
-   "koad": 1797542734,
-   "start": 1797543441,
-   "slut": 1797543539,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1797544654,
-   "start": 1797544654
+   "start": 1797544654,
+   "slut": 1797544824,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
