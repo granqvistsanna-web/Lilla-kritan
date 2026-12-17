@@ -18582,5 +18582,13 @@
   "file": "avsnitt/085-fyrkant-trekant-cirkel/shorts/01-formerna.mp4",
   "status": "granska",
   "name": "Fyrkant, trekant, cirkel: formerna"
+ },
+ "JP-short-089-1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-089-1-1217-2351.mp4",
+  "duration": 26.2,
+  "rendered": "2026-12-17 23:51",
+  "file": "avsnitt/089-baten-guppar/shorts/01-refrangen.mp4",
+  "status": "granska",
+  "name": "Båten guppar: refrängen"
  }
 }
