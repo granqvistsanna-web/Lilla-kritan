@@ -6,6 +6,7 @@ import { v3, bild, lad, stall } from '/produktion/three-rum/popupbok/uppslag.js'
 import { RQ, fotSank, byggUppslaget, teckning } from '/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppslaget.js';
 
 export const SL = [-0.62, 0.1, 0.15];         // sandlådan (Sanna 17/12: mer luft, en bit från rutschkanan)
+export const SKUGGTRAD = [0.2, -0.12];   // [x, z]
 export const RK = [-0.12, 0.08, 0.26];        // rutschkanan v2 (Flow 17/12, tagning 3, vald av Sanna): stegen till höger, kanan slutar i sandlådans högra del
 const P = '/produktion/three-rum/popupbok/bilder/';
 // solens ansikte (som 065 och 067): skivan i (512, 512) i sol-bok.png
@@ -36,7 +37,13 @@ export async function byggLekplatsen(SC) {
     RQ + 'badboll/cut/badboll.png', RQ + 'hink-bla/cut/hink-bla.png', RQ + 'spade/cut/spade.png', RQ + 'gungstallning/cut/gungstallning-plan.png'].map(lad));
   const trad = (m, h, x, z) => K(m, h, x, z, { sank: fotSank(m.image) + 0.05 });
   const TRAD = [trad(TV1, 0.8, -1.02, -0.44), trad(TV3, 0.62, -0.68, -0.52), trad(TV2, 0.74, 1.08, -0.46), trad(TV3, 0.56, 0.78, -0.56)];
-  const LEK = [K(BOLL, 0.085, SL[0] + 0.12, SL[1] + 0.14), K(HINKG, 0.09, SL[0] - 0.28, SL[1] + 0.08), K(SPADE, 0.13, SL[0] - 0.21, SL[1] + 0.05)];   // Sanna "improve the toys": badbollen framför sandlådan, blå hinken och spaden bredvid
+  // spaden (Sanna 17/12 kväll "make spade set in sandlåda a bit more natural"): nedstucken snett i sanden
+  const SPADEN = K(SPADE, 0.11, SL[0] + 0.08, SL[1] + 0.012, { sank: fotSank(SPADE.image) - 0.62 }); SPADEN.m.rotation.z = -0.42;   // i sanden, framför sandlådans kort men med foten på sandytan
+  const LEK = [K(BOLL, 0.085, SL[0] + 0.12, SL[1] + 0.14), K(HINKG, 0.09, SL[0] - 0.28, SL[1] + 0.08), SPADEN];   // Sanna "improve the toys": badbollen framför sandlådan, blå hinken bredvid
+  // blommor i förgrunden (Sanna 17/12 kväll "add 2-3 flower assets fg"), blomgrupperna ur rekvisitan, långt från figurerna
+  for (const [f, h, x, z] of [['lag-gul', 0.1, -0.72, 0.5], ['flack-rosa', 0.07, -0.3, 0.66], ['lag-blandad', 0.1, 0.72, 0.52]]) LEK.push(K(await lad(RQ + 'blomgrupper/cut/' + f + '.png'), h, x, z));
+  // trädet som ger skugga (Sanna 17/12 kväll "need to add something that creates shade"): ett stort träd på gräset bakom platsen där de vilar
+  LEK.push(trad(TV2, 0.78, SKUGGTRAD[0], SKUGGTRAD[1]));
   const GX = 0.9, GZ = -0.22;   // Sanna 17/12 (0:12) "set gunga flat on the ground": gungstallning-plan.png har alla fyra benen på samma marklinje (varianter.py)
   // gungställningen v2 (Flow 17/12, tagning 2, vald av Sanna): två gungor, röd och blå, i en bild
   LEK.push(K(GUNGA, 0.4, GX, GZ));

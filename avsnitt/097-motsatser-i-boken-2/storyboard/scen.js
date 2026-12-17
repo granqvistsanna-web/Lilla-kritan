@@ -4,7 +4,7 @@
 // (då blir ljuset varmare). s.kritan: [x, y, z] på sidan, eller 'sol' vid solen. Ingen line boil (som 076–096).
 import * as THREE from 'three';
 import { tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { bild, scenen, mat, urklipp, djup, skugga, ljuset, djupskarpa, BOKVYER, stall, v3 } from '/produktion/three-rum/popupbok/uppslag.js';
+import { kritan, bild, scenen, mat, urklipp, djup, skugga, ljuset, djupskarpa, BOKVYER, stall, v3 } from '/produktion/three-rum/popupbok/uppslag.js';
 import { byggLekplatsen } from './uppslaget.js';
 import { KORTEN } from './rader.mjs';
 
@@ -15,7 +15,7 @@ const PX = 1350, KORT = {};
 for (const n of KORTEN) {
   const t = tex(await bild(`kort/${n}.png`)), g = new THREE.PlaneGeometry(1920 / PX, 1080 / PX); g.translate(0, (1008 - 540) / PX, 0);
   const m = skugga(new THREE.Mesh(g, urklipp(t))); m.customDepthMaterial = djup(t); m.material.side = m.customDepthMaterial.side = THREE.DoubleSide; m.visible = false; scen.add(m); KORT[n] = m; }
-const kritan = new THREE.Group(); { const kr = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.12, 20), mat(null, { color: '#F2C23A' })), sp = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.028, 20), mat(null, { color: '#3a2a20' })); sp.position.y = -0.074; sp.rotation.x = Math.PI; kritan.add(kr, sp); kritan.rotation.set(0.3, 0, -0.6); scen.add(kritan); }
+const KR = kritan(cam);   // den riktiga kritan (verktyg/kritan-ritar.js) i #ov, Sanna 17/12 "use correct crayon"
 const LJ = ljuset(scen), DOF = djupskarpa(SC);
 const ljus = [LJ?.ljus, LJ?.hemi].filter(Boolean), bas = ljus.map(l => l.color.clone()), VARM = new THREE.Color('#FFD9A8');
 const syns = (k, v) => { k.m.visible = !!v; if (k.flik) k.flik.visible = !!v; };
@@ -29,8 +29,11 @@ window.rad = s => {
   ljus.forEach((l, i) => l.color.copy(bas[i]).lerp(VARM, s.sol === 1 && u ? 0.12 : 0));   // Sanna 17/12 (0:31 "a bit too yellow tint"): 0,35 → 0,12
   for (const m of Object.values(KORT)) m.visible = false;
   if (u) for (const [n, x, z, y = 0] of s.k || []) { const m = KORT[n]; m.visible = true; m.position.set(x, SIDA + y, z); }
-  kritan.visible = u && !!s.kritan;
-  if (kritan.visible) s.kritan === 'sol' ? kritan.position.copy(solpos()).add(v3(0.16, -0.12, 0.08)) : kritan.position.set(s.kritan[0], SIDA + s.kritan[1], s.kritan[2]);
-  const [pos, mal, fov] = VY[s.vy](s.g ?? 0); cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(mal); scen.updateMatrixWorld(true); DOF.fokus({ mal, blur: 0.003 }); DOF.komp.render();
+  const [pos, mal, fov] = VY[s.vy](s.g ?? 0); cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(mal); scen.updateMatrixWorld(true); cam.updateMatrixWorld(true);
+  let ov = '';   // spetsen på teckningens linje, 125° som när den ritar
+  if (u && s.kritan) { const q = s.kritan === 'sol' ? solpos().add(v3(0.1, -0.13, 0.02)) : v3(s.kritan[0], SIDA + s.kritan[1] - 0.06, s.kritan[2]); const [x, y] = KR.skarm(q);
+    ov = kritaBild(x, y, { s: KRITAN.SKALA_SCEN, v: 125 }); }
+  document.getElementById('ov').innerHTML = ov;
+  DOF.fokus({ mal, blur: 0.003 }); DOF.komp.render();
 };
 window.klar = true;

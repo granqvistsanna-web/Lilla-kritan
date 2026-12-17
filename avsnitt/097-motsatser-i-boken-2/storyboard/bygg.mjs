@@ -34,7 +34,7 @@ await p.waitForFunction(() => window.klar, null, { timeout: 120000 });
 await mkdir(HÄR + 'frames', { recursive: true });
 for (const r of RADER) {
   await p.evaluate(s => window.rad(s), r.s); await p.waitForTimeout(80);
-  await (await p.$('canvas')).screenshot({ path: `${HÄR}frames/${r.id}.jpg`, type: 'jpeg', quality: 86 });
+  await p.screenshot({ path: `${HÄR}frames/${r.id}.jpg`, type: 'jpeg', quality: 86, clip: { x: 0, y: 0, width: 1920, height: 1080 } });
 }
 await b.close(); srv.close();
 

@@ -124,6 +124,17 @@ window.visa = n => {
     case 'ek-stor': ele(ED, ans(e, 'jatteglad', 1, [0, -10]), pose(e, 'strack', { upp: 0.6 })); kyc(KD, ans(k, 'glad', 0.6, [6, -14]), pose(k)); break;
     case 'ek-liten': ele(ED, ans(e, 'glad', 0.6, [-10, 6]), pose(e)); kyc(KD, ans(k, 'glad', 1), pose(k, 'huka')); break;
     case 'ek-huvud': ele(0, ans(e, 'glad', 0.6, [0, -8]), pose(e, 'neutral')); kyc(0, ans(k, 'jatteglad', 1), pose(k, 'sitter', HEJ), { dy: hjassa(0, 0.025) }); break;
+    // ---- manus v2 (Sanna 17/12 kväll): leka, dela, rutschkanan, snabeln ----
+    case 'ek-leka': ele(ED, ans(e, 'jatteglad', 1), pose(e, 'neutral', HEJ)); kyc(KD, ans(k, 'jatteglad', 1), pose(k, 'hurra')); break;   // "Ja, det gör vi!"
+    case 'ek-dela': ele(KD + 0.19, ans(e, 'nyfiken', 1, [-14, 6]), pose(e, 'nar', { rikt: -0.5, luta: -4 })); kyc(KD, ans(k, 'glad', 1, [10, 0]), haller(k)); iVingen({ frost: true }); break;
+    case 'k-jubel': kyc(0, ans(k, 'jatteglad', 1), pose(k, 'sitter', { armar: [80, 80] })); break;
+    case 'e-rutsch': ele(0, ans(e, 'nyfiken', 1, [-14, -4]), pose(e)); break;            // elefanten tittar på rutschkanan (till vänster)
+    case 'e-for-stor': ele(0, ans(e, 'forvanad', 1, [-12, -6]), pose(e)); break;
+    case 'ek-ide': ele(ED, ans(e, 'jatteglad', 1, [-10, 0]), pose(e, 'pekar', { armar: [0, 70] })); kyc(KD, ans(k, 'nyfiken', 1, [8, -10]), pose(k)); break;
+    case 'ek-snabel': ele(0, ans(e, 'skrattar', 1), pose(e));   // kycklingen glider från huvudet ner längs elefantens framsida, över snabeln (framför, inte i)
+      kyc((SNABEL[0] - 512) * ES / U + 0.012, ans(k, 'jatteglad', 1), pose(k, 'sitter', { armar: [90, 90], luta: 20 }), { dy: (E.FOTTER - SNABEL[1]) * ES / U - 0.01 }); break;   // på snabelns spets, under ansiktet
+    case 'ek-kompisar': ele(ED, ans(e, 'jatteglad', 1), pose(e, 'neutral', HEJ)); kyc(KD, ans(k, 'jatteglad', 1), pose(k, 'hurra')); break;
+    case 'ek-pekar-k': ele(ED, ans(e, 'nyfiken', 1, [-14, 4]), pose(e)); kyc(KD, ans(k, 'nyfiken', 1, [-10, 0]), pose(k, 'pekar'), { spegel: -1 }); break;
     // ---- hej då ----
     case 'ek-pekar': ele(ED, ans(e, 'glad', 0.6, [-14, 4]), pose(e, 'pekar'), { spegel: -1 }); kyc(KD, ans(k, 'nyfiken', 1, [-10, 0]), pose(k)); break;
     case 'ek-skugga': skugga(0, 0.5); ele(0.08, ans(e, 'glad', 1), pose(e, 'sitter')); kyc(-0.12, ans(k, 'glad', 1), pose(k, 'sitter')); break;
