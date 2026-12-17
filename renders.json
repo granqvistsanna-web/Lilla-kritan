@@ -1,5 +1,5 @@
 {
- "at": 1797535319,
+ "at": 1797535347,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -7,14 +7,6 @@
    "koad": 1797532059,
    "start": 1797532059,
    "slut": 1797534901,
-   "kod": 0
-  },
-  {
-   "text": "render.mjs",
-   "vad": "render",
-   "koad": 1797533032,
-   "start": 1797533032,
-   "slut": 1797533038,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
    "vad": "kort bit",
    "koad": 1797534982,
-   "start": 1797534997
+   "start": 1797534997,
+   "slut": 1797535346,
+   "kod": 0
   },
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
