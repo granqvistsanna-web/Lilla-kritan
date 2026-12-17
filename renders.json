@@ -1,5 +1,5 @@
 {
- "at": 1797528701,
+ "at": 1797528705,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/storyboard/bygg.mjs",
@@ -120,6 +120,11 @@
    "start": 1797528696,
    "slut": 1797528701,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
+   "vad": "render",
+   "koad": 1797528705
   }
  ]
 }
