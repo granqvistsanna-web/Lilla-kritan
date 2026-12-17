@@ -1,5 +1,5 @@
 {
- "at": 1797541793,
+ "at": 1797541824,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -7,14 +7,6 @@
    "koad": 1797539202,
    "start": 1797539248,
    "slut": 1797540628,
-   "kod": 0
-  },
-  {
-   "text": "djur_rund_riggtest.py",
-   "vad": "render",
-   "koad": 1797539774,
-   "start": 1797539804,
-   "slut": 1797540118,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/prenumerera",
    "vad": "sätter ihop",
    "koad": 1797541752,
-   "start": 1797541752
+   "start": 1797541752,
+   "slut": 1797541823,
+   "kod": 0
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken/stillbilder.mjs",
