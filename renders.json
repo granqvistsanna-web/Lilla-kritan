@@ -1,14 +1,6 @@
 {
- "at": 1797535580,
+ "at": 1797535617,
  "jobb": [
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
-   "vad": "förhandsvisning",
-   "koad": 1797534914,
-   "start": 1797534915,
-   "slut": 1797534952,
-   "kod": 0
-  },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
    "vad": "render",
@@ -141,7 +133,9 @@
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/aubergine",
    "vad": "render",
    "koad": 1797535578,
-   "start": 1797535578
+   "start": 1797535578,
+   "slut": 1797535616,
+   "kod": 0
   }
  ]
 }
