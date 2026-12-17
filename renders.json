@@ -1,5 +1,5 @@
 {
- "at": 1797535835,
+ "at": 1797535838,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -23,14 +23,6 @@
    "koad": 1797535544,
    "start": 1797535664,
    "slut": 1797535689,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/aubergine",
-   "vad": "render",
-   "koad": 1797535578,
-   "start": 1797535578,
-   "slut": 1797535616,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "produktion/three-rum/popupbok/kedja-prov",
    "vad": "förhandsvisning",
    "koad": 1797535810,
-   "start": 1797535825
+   "start": 1797535825,
+   "slut": 1797535837,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
