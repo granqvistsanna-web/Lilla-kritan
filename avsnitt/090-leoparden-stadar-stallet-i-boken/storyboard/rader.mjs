@@ -53,7 +53,7 @@ const GLES = 1.1, GISS = 3.0;
 // "En, två, tre" (1,10 1,36 2,01), "Brum, brum … tipp!" (tipp 1,54), "… till hästen … till åsnan" (hästen 0,99, åsnan 2,32)
 export const ORD14 = { lyft: [0.09, 0.63], slap: 0.87 }, TAL = [1.1, 1.36, 2.01], TIPP = 1.54, HO27 = [0.99, 2.32];
 // platser i uppslaget (scen.js): leoparden vid höet (LX), vid tråget (TRX), i traktorn ('tr')
-const LX = 0.0, LZ = 0.13, TRX = -0.45;
+const LX = 0.0, LZ = 0.13, TRX = -0.45;   // rad 24–31: leoparden står till höger om höbalen (0,38), så att kritan ritar den fritt (Sanna 2026-12-17)
 // när hon lastar står hon bakom högen (gaffelprovet), och bakom bajset på rad 20d (stallet.js: BAJSX −0,232, BAJSZ −0,13)
 const LYFTP = [-0.015, -0.09], BAJSP = [-0.047, -0.16];
 const leo = (n, x = LX, z = LZ) => [n, x, z];
@@ -104,8 +104,9 @@ export const RADER = [
     bild: 'De tre lassen i släpet skuttar till ett i taget, siffrorna 1–3', s: { vy: 'slap', leo: null, siffror: 3 } },
   { id: '20', d: 0.4 + L('20') + 1.6, plats: 'Släpet och leoparden', malin: [M('20', 0.4)], ljud: [['tindra/tindra-3', 0.1, 0.5], LEO('glad', 0.4 + L('20') + 0.1, 0.6)], ljudtext: 'tindra, leo-glad',
     bild: 'Hela släpet, höet över kanten', s: { vy: 'slap2', leo: leo('glad', 0.0), siffror: 0 } },
-  { id: '20b', d: 1.2 + L('20b') + GLES, plats: 'Hästen ute, närbild', malin: [M('20b', 1.2)], ljud: [['plopp/plopp-1', 0.35, 0.6], ['gnagg/gnagg-3', 0.6, 0.45]], ljudtext: 'plopp, gnägg',
-    bild: 'Hästen har klivit ut för att titta på släpet. *Plopp!* **först**: hästen tittar förvånad bakåt, en liten bajshög ligger bakom den', s: { vy: 'bajs', leo: null, hast: 'ute', bajs: 1 } },
+  // 20b (Sanna 2026-12-17: hästen ska gå ut ur dörren i bild): hästen skrittar ut ur sin dörr 0,1–2,4 s, plopp när den stannar, Malin efter gnägget
+  { id: '20b', d: 3.0 + L('20b') + GLES, plats: 'Hästen går ut, halvbild', malin: [M('20b', 3.0)], ljud: [['plopp/plopp-1', 2.35, 0.6], ['gnagg/gnagg-3', 2.65, 0.45]], ljudtext: 'plopp, gnägg',
+    bild: 'Hästen kliver ut ur sin dörr och skrittar fram mot släpet. *Plopp!* **först** när den stannar: hästen tittar förvånad bakåt, en liten bajshög ligger bakom den', s: { vy: 'bajs', leo: null, hast: 'ute', bajs: 1 } },
   { id: '20c', d: 0.9 + 0.6 + L('20c') + GLES, plats: 'Leoparden, närbild', malin: [M('20c', 1.5)], ljud: [LEO('oj', 0.15), LEO('fniss', 0.8)], ljudtext: 'leo-oj, leo-fniss',
     bild: 'Leoparden får stora ögon och fnissar sedan', s: { vy: 'nara', leo: leo('oj', 0.0) } },
   { id: '20d', d: 0.6 + L('14') + 1.6, plats: 'Bajset och släpet', malin: [M('14', 0.6)], ljud: LYFT(0.6), ljudtext: 'prassel-ho, prassel-gras, duns',
@@ -117,20 +118,20 @@ export const RADER = [
   { id: '23', d: 1.8 + L('23') + GLES, plats: 'Djuren och de tomma trågen', malin: [M('23', 1.8)], ljud: [['kurr/kurr-1-ljus', 0.2, 0.6], ['kurr/kurr-1-ljus', 1.0, 0.5]], ljudtext: 'kurr-1-ljus × 2',
     bild: 'Magarna kurrar **först**, en i taget. Hästen (ute) och åsnan (i dörren) tittar på det tomma tråget', s: { vy: 'dorrar', leo: null } },
   { id: '24', d: 0.5 + L('24') + GISS, plats: 'Framför stallet', malin: [M('24', 0.5)], ljud: [['krita-ritar/krita-ritar-4', 0, 0.45], ['krita-ritar/krita-ritar-2', 1.8, 0.45]], ljudtext: 'krita-ritar × 2',
-    bild: 'Kritan ritar en stor fyrkant med snöre runt. **Gisspaus 3 s**', s: { vy: 'hobal', leo: leo('star', 0.12), hobal: 'kontur', kritan: 'hobal' } },
+    bild: 'Kritan ritar en stor fyrkant med snöre runt. **Gisspaus 3 s**', s: { vy: 'hobal', leo: leo('star', 0.38), hobal: 'kontur', kritan: 'hobal' } },
   { id: '25', d: 1.0 + L('25') + GLES, plats: 'Höbalen', malin: [M('25', 1.0)], ljud: [['glitter/glitter-1', 0.1, 0.5], ['pop/pop-1', 0.7, 0.35]], ljudtext: 'glitter, pop',
     bild: 'Höbalen fylls i, guldgul', s: { hobal: 'ja', kritan: '' } },
   { id: '26', d: 0.3 + L('13') + 1.6, plats: 'Leoparden, närbild', malin: [M('13', 0.3)], ljud: [[S + '2b', 0.3 + L('13') + 0.2, 0.8]], ljudtext: 'spinn-gullig-2b',
-    bild: 'Leoparden nickar', s: { vy: 'nara', leo: leo('glad', 0.12) } },
+    bild: 'Leoparden nickar', s: { vy: 'nara', leo: leo('glad', 0.38) } },
   { id: '27', d: 0.5 + L('27') + 1.2, plats: 'Trågen', malin: [M('27', 0.5)], ljud: HO27.map(o => ['prassel-gras/prassel-gras-2', 0.5 + o, 0.45]), ljudtext: 'prassel-gras × 2',
     bild: 'Leoparden lägger hö i tråget ute i hagen, på hästens sida på *"hästen"*, sedan på åsnans', s: { vy: 'dorrar', leo: leo('gaffel', -0.2), trag: 'full' } },
   { id: '28', d: 2.0 + L('28') + GLES, plats: 'Djuren äter, närbild', malin: [M('28', 2.0)], ljud: [['hast-ater/hast-ater-1', 0.1, 0.5], ['mums/mums-6', 0.9, 0.5]], ljudtext: 'hast-ater, mums-6',
     bild: 'Åsnan kliver också ut. Hästen och åsnan äter bredvid varandra ur tråget **först**', s: { vy: 'ater', leo: null, ater: 1, asna: 'ute' } },
   { id: '29', d: 2.4, plats: 'Stallet', ljud: [['gnagg/gnagg-4', 0.2, 0.6], ['i-a/i-a-glad-1', 0.8, 0.55], LEO('fniss', 1.3)], ljudtext: 'gnagg, i-a-glad-1, leo-fniss',
-    bild: '**Utan ord:** hästen gnäggar glatt, åsnan *i-a*, leoparden skuttar till', s: { vy: 'dorrar', leo: leo('glad', 0.12), ater: 0 } },
+    bild: '**Utan ord:** hästen gnäggar glatt, åsnan *i-a*, leoparden skuttar till', s: { vy: 'dorrar', leo: leo('glad', 0.38), ater: 0 } },
   { id: '30', d: 0.6 + L('30') + GLES, plats: 'Helbild', malin: [M('30', 0.6)], ljudtext: '–', bild: 'Allt i solen, djuren äter', s: { vy: 'hel', ater: 1 } },
   { id: '31', d: 1.6 + L('31') + 1.9, plats: 'Leoparden, halvbild', malin: [M('31', 1.6)], ljud: [[S + '7', 0.0, 0.8], LEO('stolt', 1.6 + L('31') + 0.2)], ljudtext: 'spinn-gullig-7, leo-stolt',
-    bild: 'Leoparden pratar **först**. *Pausen:* nick och spinn', s: { vy: 'halv', leo: leo('star', 0.3) } },
+    bild: 'Leoparden pratar **först**. *Pausen:* nick och spinn', s: { vy: 'halv', leo: leo('star', 0.38) } },
   { id: '32', d: 0.3 + L('32') + 1.7, plats: 'Leoparden och traktorn', malin: [M('32', 0.3)], ljud: [TRAKTOR(0.3 + L('32'), 1.4, 0.3)], ljudtext: 'tuff-tuff lågt',
     bild: 'Leoparden klättrar upp i traktorn', s: { vy: 'traktor', leo: 'tr' } },
   { id: '33', d: 0.5 + L('33') + 0.8, plats: 'Kameran glider ut', malin: [M('33', 0.5)], ljudtext: '–', bild: 'Hela uppslaget', s: { vy: 'ut' } },
