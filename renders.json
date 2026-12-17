@@ -1,5 +1,5 @@
 {
- "at": 1797531593,
+ "at": 1797531596,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797531592
+   "koad": 1797531592,
+   "start": 1797531592
   }
  ]
 }
