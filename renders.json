@@ -1,5 +1,5 @@
 {
- "at": 1797550203,
+ "at": 1797550206,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -167,6 +167,11 @@
    "vad": "förhandsvisning",
    "koad": 1797549986,
    "start": 1797550002
+  },
+  {
+   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
+   "vad": "förhandsvisning",
+   "koad": 1797550206
   }
  ]
 }
