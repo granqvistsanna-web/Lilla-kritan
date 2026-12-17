@@ -1,5 +1,5 @@
 {
- "at": 1797534963,
+ "at": 1797534966,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -7,14 +7,6 @@
    "koad": 1797531115,
    "start": 1797531115,
    "slut": 1797532050,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
-   "vad": "kontroll",
-   "koad": 1797531804,
-   "start": 1797531804,
-   "slut": 1797531856,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
    "vad": "render",
    "koad": 1797534942,
-   "start": 1797534957
+   "start": 1797534957,
+   "slut": 1797534965,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/banan",
