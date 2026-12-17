@@ -1,5 +1,5 @@
 {
- "at": 1797528917,
+ "at": 1797529842,
  "jobb": [
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/storyboard/bygg.mjs",
@@ -120,6 +120,11 @@
    "start": 1797528847,
    "slut": 1797528916,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
+   "vad": "render",
+   "koad": 1797529841
   }
  ]
 }
