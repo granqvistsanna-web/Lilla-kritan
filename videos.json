@@ -15695,7 +15695,7 @@
   "duration": 173.6,
   "rendered": "2026-12-17 15:58 (slutrendering)",
   "file": "avsnitt/081-lilla-morot-i-boken/film/avsnitt-081.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "Lilla morot",
   "approved": 1797429337789
  },
@@ -16078,7 +16078,7 @@
   "duration": 139.2,
   "rendered": "2026-12-17 16:04 (slutrendering, toppen sänkt till −2,4 dBTP)",
   "file": "avsnitt/082-traktorn-kor-i-boken/film/avsnitt-082.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "Traktorn kör",
   "approved": 1797231507755
  },
@@ -16167,7 +16167,7 @@
   "duration": 117.6,
   "rendered": "2026-12-17 15:58 (slutrendering)",
   "file": "avsnitt/083-taget-gar/film/avsnitt-083.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "Tåget går",
   "approved": 1797316042956
  },
@@ -16277,7 +16277,7 @@
   "duration": 140.3,
   "rendered": "2026-12-17 15:58 (slutrendering)",
   "file": "avsnitt/084-ett-tva-tre/film/avsnitt-084.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "Ett, två, tre",
   "approved": 1797315454536
  },
