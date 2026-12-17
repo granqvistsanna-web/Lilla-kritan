@@ -1,7 +1,7 @@
 # YouTube (engelska) – Avsnitt 012 The Blue Song
 Uploaded 7 Dec 2026, scheduled 27 Dec 2026 17:00: https://youtu.be/hTargYWOQLs
 
-**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/hTargYWOQLs: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/hTargYWOQLs: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-012-en-final.mp4` (3:21, slutrenderad 5 dec 2026, med prenumerera-kortet sist). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "3 min").
 

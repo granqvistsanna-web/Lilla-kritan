@@ -2,7 +2,7 @@
 
 **Uppladdad 9 dec 2026, schemalagd 31 dec 17:00:** https://youtu.be/sUwSPr0JeQQ. Utkast 2026-12-09, filmen godkänd av Sanna på feedbacksidan (status klar). Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-e-recept-3-en.mp4` (4:32, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "5 min"). Ställ in **Ja, det är gjort för barn**.
 
-**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/sUwSPr0JeQQ: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/sUwSPr0JeQQ: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.
 
 På engelska är orden **elephant, eagle, egg** (på svenska elefant, ekorre, ekollon). Shanny berättar och Clara säger bokstaven. Kapitlen är mätta med whisper (large-v3-turbo) 9 dec 2026 mot filmen, alla minst 10 s.
 

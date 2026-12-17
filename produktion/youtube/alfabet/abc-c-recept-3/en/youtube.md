@@ -2,7 +2,7 @@
 
 **Uppladdad 9 dec 2026, schemalagd 30 dec 17:00:** https://youtu.be/Rwwl0pagN7w. Utkast 2026-12-09, filmen godkänd av Sanna på feedbacksidan (status klar). Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-c-recept-3-en.mp4` (4:27, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "4 min"). Ställ in **Ja, det är gjort för barn**.
 
-**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/Rwwl0pagN7w: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/Rwwl0pagN7w: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.
 
 På engelska är orden **cow, car, cookie** (på svenska citron, cykel, cirkel). Shanny berättar och Clara säger bokstaven. Kapitlen är mätta med whisper (large-v3-turbo) 9 dec 2026 mot filmen, alla minst 10 s.
 

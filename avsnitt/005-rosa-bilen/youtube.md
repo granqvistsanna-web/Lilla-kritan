@@ -2,7 +2,7 @@
 
 Fil: `film/avsnitt-005.mp4` (3:06, ny version 5 nov 20:28). Miniatyr: `thumbnail/miniatyr.png` (1280×720), utan text: `thumbnail/miniatyr-utan-text.png`. Ställ in **Ja, det är gjort för barn**.
 
-**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/TDYJbEl6qlM: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/TDYJbEl6qlM: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.
 
 ## Titel
 

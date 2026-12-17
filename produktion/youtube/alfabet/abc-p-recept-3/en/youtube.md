@@ -1,7 +1,7 @@
 # YouTube (engelska) – Crayon's ABC: The Letter P
 Uppladdad 13 dec 2026, schemalagd 6 jan 2027 17:00: https://youtu.be/w9S5L65QA_8
 
-**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/w9S5L65QA_8: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/w9S5L65QA_8: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-p-recept-3-en.mp4` (4:37, 1920×1080, slutrenderad 13 dec 2026). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, bokstavsklossen, "Crayon's ABC", "5 min").
 

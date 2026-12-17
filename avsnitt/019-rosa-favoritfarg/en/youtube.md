@@ -1,7 +1,7 @@
 # YouTube (engelska) – Avsnitt 019 Pink Is My Favorite Color
 Uploaded 13 Dec 2026, scheduled 26 Dec 2026 17:00: https://youtu.be/mO153eXMyN0
 
-**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/mO153eXMyN0: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/mO153eXMyN0: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.
 
 Ersätter den gamla filmen från 7 dec (https://youtu.be/7CSA7Usg9Q8), som är privat. Filmen gjordes om 12 dec (jämnt tempo, bilden gjord efter den engelska sången, se `en/omtajmning.md`). Titeln och miniatyren gjordes tydligare 13 dec (Sanna: "make title + thumbnails a bit more clear"), och kapitlen kontrollerades mot den färdiga filmen.
 

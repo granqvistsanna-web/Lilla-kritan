@@ -1,7 +1,7 @@
 # YouTube (engelska) – Crayon's ABC: The Letter O
 Uppladdad 13 dec 2026, schemalagd 6 jan 2027 09:00: https://youtu.be/iqDshZwK5-k
 
-**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/iqDshZwK5-k: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/iqDshZwK5-k: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-o-recept-3-en.mp4` (4:28, 1920×1080, slutrenderad 13 dec 2026). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, bokstavsklossen, "Crayon's ABC", "4 min").
 

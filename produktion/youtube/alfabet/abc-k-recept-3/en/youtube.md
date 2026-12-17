@@ -1,7 +1,7 @@
 # YouTube (engelska) – Crayon's ABC: The Letter K
 Uploaded 7 Dec 2026, scheduled 29 Dec 2026 09:00: https://youtu.be/G4izFAOSFNg
 
-**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/G4izFAOSFNg: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/G4izFAOSFNg: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-k-recept-3-en.mp4` (4:47, 1920×1080, renderad i molnet 7 dec, godkänd av Sanna 7 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, bokstavsklossen, "Crayon's ABC", "5 min").
 

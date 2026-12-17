@@ -2,7 +2,7 @@
 
 **Uppladdad 9 dec 2026, schemalagd 4 jan 2027 17:00:** https://youtu.be/nmGuUAsdC74. Utkast 2026-12-09, filmen godkänd av Sanna på feedbacksidan (status klar). Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-j-recept-3-en.mp4` (4:54, 1920×1080, renderad i molnet 9 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "5 min"). Ställ in **Ja, det är gjort för barn**.
 
-**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/nmGuUAsdC74: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/nmGuUAsdC74: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.
 
 På engelska är orden **jelly bean, jacket, juice** (på svenska jordgubbe, jacka, juice). Shanny berättar och Clara säger bokstaven. Kapitlen är mätta med whisper (large-v3-turbo) 9 dec 2026 mot förhandsvisningen 960×540 (samma tider som molnrenderingen på 1080p), alla minst 10 s.
 
