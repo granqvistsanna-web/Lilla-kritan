@@ -18477,8 +18477,12 @@
   "file": "avsnitt/097-motsatser-i-boken-2/storyboard/animatik.mp4"
  },
  "098": {
-  "name": "Traktorn drar loss vagnen i boken",
-  "status": "pagar"
+  "name": "Animatik (grind 5)",
+  "status": "granska",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/098-1217-2025.mp4",
+  "duration": 125.7,
+  "rendered": "2026-12-17 20:25 (30 stillbilder i boken, 2:05.7, med rösten och ljuden)",
+  "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/storyboard/animatik.mp4"
  },
  "099": {
   "name": "Dinon och ägget i boken",
