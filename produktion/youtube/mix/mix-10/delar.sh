@@ -16,27 +16,28 @@
 # Claude 2026-12-17: röd, gul, brun och blå spelar vidare in i sin egen iris (röd ca 2,5 s, brun "mums!" ca 3 s, blå 2 s),
 # och sången klipps aldrig. De tas ur kallor/ (frys.sh): bilden står still på sista rena bilden före irisen, ljudet är orört.
 # Slut (sångtid): röd 159,5 (musiken tystnar 159,4), gul 232,6 (sista tonen 231,7, svans till ca 232,5), brun 228,9 (svansen tystnar).
+# Utkast 2 (Sanna 2026-12-17, 3:15 "highlight colors of all gissa teckningen"): Gissa renderas med --farg <färg> (-mix-farg.mp4): svaret blir "En blå hink!" (roster/fargord/) och ett klistermärke i färgen slås upp uppe till vänster, som i 092.
 DELAR=(
   "intro|$INTROMAPP/intro.mp4|||||Intro"
-  "gissa|$G/frukt-och-gronsaker/tomat/tomat-liggande-mix.mp4|a-de4b2b||||Gissa teckningen: tomaten"
+  "gissa|$G/frukt-och-gronsaker/tomat/tomat-liggande-mix-farg.mp4|a-de4b2b||||Gissa teckningen: tomaten"
   "sang|kallor/013-fryst.mp4|a-de4b2b-h|149.6|149.6|0.5|Röda sången|9.9"
-  "gissa|$G/lekplatsen/hink/hink-liggande-mix.mp4|a-3b8fe0||||Gissa teckningen: hinken"
+  "gissa|$G/lekplatsen/hink/hink-liggande-mix-farg.mp4|a-3b8fe0||||Gissa teckningen: hinken"
   "sang|kallor/bla-fryst.mp4|a-3b8fe0-h||||Blå sången"
-  "gissa|$G/frukt-och-gronsaker/banan/banan-liggande-mix.mp4|a-f7c225||||Gissa teckningen: bananen"
+  "gissa|$G/frukt-och-gronsaker/banan/banan-liggande-mix-farg.mp4|a-f7c225||||Gissa teckningen: bananen"
   "sang|kallor/011-fryst.mp4|a-f7c225-h|222.7|222.7|0.6|Gula sången|9.9"
-  "gissa|$G/frukt-och-gronsaker/aubergine/aubergine-liggande-mix.mp4|a-8e44c9||||Gissa teckningen: auberginen"
+  "gissa|$G/frukt-och-gronsaker/aubergine/aubergine-liggande-mix-farg.mp4|a-8e44c9||||Gissa teckningen: auberginen"
   "sang|$A/008-lila-cykeln/film/avsnitt-008-final.mp4|a-8e44c9-h|225.0|225.0|0.3|Lila sången|9.0"
-  "gissa|$G/frukt-och-gronsaker/apelsin/apelsin-liggande-mix.mp4|a-f28d3c||||Gissa teckningen: apelsinen"
+  "gissa|$G/frukt-och-gronsaker/apelsin/apelsin-liggande-mix-farg.mp4|a-f28d3c||||Gissa teckningen: apelsinen"
   "sang|$A/006-orange-baten/v2/film/avsnitt-006-v2.mp4|a-f28d3c-h|212.90|212.90|0.5|Orangea sången|9.0"
-  "gissa|$G/frukt-och-gronsaker/gurka/gurka-liggande-mix.mp4|a-4fae4a||||Gissa teckningen: gurkan"
+  "gissa|$G/frukt-och-gronsaker/gurka/gurka-liggande-mix-farg.mp4|a-4fae4a||||Gissa teckningen: gurkan"
   "sang|$A/014-grona-traktorn/film/avsnitt-014-v2-grovklipp.mp4|a-4fae4a-h|206.40|206.40|0.5|Gröna sången|7.32"
-  "gissa|$G/bondgarden/gris/gris-liggande-mix.mp4|a-f3a1bb||||Gissa teckningen: grisen"
+  "gissa|$G/bondgarden/gris/gris-liggande-mix-farg.mp4|a-f3a1bb||||Gissa teckningen: grisen"
   "sang|$A/019-rosa-favoritfarg/film/avsnitt-019.mp4|a-f3a1bb-h|201.20|201.20|0.5|Rosa sången|11.3"
-  "gissa|$G/fordon/raket/raket-liggande-mix.mp4|a-9aa1b0||||Gissa teckningen: raketen"
+  "gissa|$G/fordon/raket/raket-liggande-mix-farg.mp4|a-9aa1b0||||Gissa teckningen: raketen"
   "sang|$A/071-silverraketen/film/avsnitt-071.mp4|b-9aa1b0|167.9|167.9|0.6|Silversången|8.7"
-  "gissa|$G/frukost/kanelbulle/kanelbulle-liggande-mix.mp4|a-a8784e||||Gissa teckningen: kanelbullen"
+  "gissa|$G/frukost/kanelbulle/kanelbulle-liggande-mix-farg.mp4|a-a8784e||||Gissa teckningen: kanelbullen"
   "sang|kallor/007-fryst.mp4|a-a8784e-h|219.9|219.9|0.3|Bruna sången|9.0"
-  "gissa|$G/djur/pafagel/pafagel-liggande-mix.mp4|a-1c9c9a||||Gissa teckningen: påfågeln"
+  "gissa|$G/djur/pafagel/pafagel-liggande-mix-farg.mp4|a-1c9c9a||||Gissa teckningen: påfågeln"
   "sang|$A/070-turkosa-ubaten/film/avsnitt-070.mp4|c-000000-h|160.90|160.90|0.5|Turkosa sången|9.9"
   "kort|$R/produktion/youtube/prenumerera/prenumerera.mp4|||||Prenumerera|0.75"
 )

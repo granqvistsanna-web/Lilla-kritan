@@ -1,21 +1,21 @@
 9.000 Gissa teckningen: tomaten
-29.233 Röda sången
-176.100 Gissa teckningen: hinken
-198.700 Blå sången
-375.800 Gissa teckningen: bananen
-396.200 Gula sången
-617.666 Gissa teckningen: auberginen
-640.100 Lila sången
-865.100 Gissa teckningen: apelsinen
-886.633 Orangea sången
-1099.533 Gissa teckningen: gurkan
-1120.433 Gröna sången
-1326.833 Gissa teckningen: grisen
-1349.566 Rosa sången
-1550.766 Gissa teckningen: raketen
-1573.733 Silversången
-1741.633 Gissa teckningen: kanelbullen
-1764.233 Bruna sången
-1981.233 Gissa teckningen: påfågeln
-2009.233 Turkosa sången
-2170.133 Prenumerera
+29.566 Röda sången
+179.166 Gissa teckningen: hinken
+200.566 Blå sången
+377.666 Gissa teckningen: bananen
+398.666 Gula sången
+621.366 Gissa teckningen: auberginen
+644.366 Lila sången
+869.366 Gissa teckningen: apelsinen
+891.666 Orangea sången
+1104.566 Gissa teckningen: gurkan
+1126.400 Gröna sången
+1332.800 Gissa teckningen: grisen
+1356.000 Rosa sången
+1557.200 Gissa teckningen: raketen
+1580.366 Silversången
+1748.266 Gissa teckningen: kanelbullen
+1771.600 Bruna sången
+1991.500 Gissa teckningen: påfågeln
+2020.100 Turkosa sången
+2181.000 Prenumerera

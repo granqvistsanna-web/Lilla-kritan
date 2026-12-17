@@ -147,6 +147,13 @@ async function kor(g) {
   // bara i mixen (ABC-mixen A–J, 2026-12-08), filen <short>/rad.m4a. Shortsen renderas som förut
   if (g.bokstav?.mix && !MIX) delete g.bokstav;
   const RAD = MIX && g.bokstav?.rad;
+  // ?mix&farg=bla (render.mjs --farg bla, Mix 10 Alla färgsångerna, Sanna 2026-12-17: "highlight colors … show color somehow",
+  // "more clear en blå hink", "only en blå hink"): svaret blir färgen och saken ("En blå hink!", roster/fargord/<färg>-<mapp>.m4a, v4)
+  // och ett klistermärke i sakens färg slås upp uppe till vänster, som färgorden i 092
+  const FARGORD = { rod: '#DE4B2B', bla: '#3B8FE0', gul: '#F7C225', lila: '#8E44C9', orange: '#F28D3C', gron: '#4FAE4A',
+    rosa: '#F3A1BB', silver: '#9AA1B0', brun: '#A8784E', turkos: '#1C9C9A' };
+  const FG = MIX && FARGORD[q.get('farg')], FGLJUD = FG && `assets/ljud/roster/fargord/${q.get('farg')}-${location.pathname.split('/').at(-2)}.m4a`;
+  if (FG && typeof klistermarke === 'undefined') await new Promise(r => { const e = document.createElement('script'); e.src = '/verktyg/klistermarke.js'; e.onload = r; document.head.append(e); });
   const N = !MIX && g.lucka;   // julkalendern: dagens lucka (inte i mixarna, som saknar intro)
   const EN = q.has('en');   // ?en (render.mjs --en): engelska repliker ur roster/en/ och <short>/en/, texterna ur g.en
   const DE = q.has('de');   // ?de (render.mjs --de): tyska repliker ur roster/de/ och <short>/de/, texterna ur de/rost.txt (Kleine Kreide)
@@ -234,7 +241,9 @@ async function kor(g) {
   T.klar = T[sist][1];
   T.tyst = Math.max(T.klar, T.fraga + dFraga) + 0.3;   // pausen börjar när både teckningen och frågan är klara
   T.svar = T.tyst + PAUS;
-  T.saga = T.svar + Math.max(1.0, dSvar + 0.5 + PE);   // "Kon säger muu." medan saken står still, sedan det riktiga lätet (namnet sägs inte en gång till)
+  const dFarg = FG ? await langd(FGLJUD, 0.9) : 0;
+  T.farg = T.svar;   // FG: svaret är "En blå hink!" i stället för "En hink!" (Sanna: "only en blå hink, gets too cramped"), märket landar på färgordet
+  T.saga = T.svar + Math.max(1.0, (FG ? dFarg : dSvar) + 0.5 + PE);   // "Kon säger muu." medan saken står still, sedan det riktiga lätet (namnet sägs inte en gång till)
   // bokstav: { tecken: 'A', ljud }: efter sagoraden slås bokstaven upp som klistermärke i hörnet (verktyg/klistermarke.js, kräver
   // kritan-ritar.js) och säger sin bokstav med ABC:s bokstavsröst; sedan lätet. Text i bild: medvetet undantag (format/shorts.md)
   const dBok = g.bokstav ? await langd(g.bokstav.ljud, 0.7) : 0, efterSaga = (g.saga ? T.saga + dSaga : T.saga) + 0.5;
@@ -507,6 +516,8 @@ async function kor(g) {
     t >= T.svar ? kantG.setAttribute('filter', KANT) : kantG.removeAttribute('filter');
     ritning.setAttribute('transform', `translate(${mx + L.dx} ${my + 290 + hopp + L.dy}) rotate(${L.vrid}) scale(${p * (L.skala ?? 1) * (L.sx ?? 1)} ${p * (L.skala ?? 1) * (L.sy ?? 1)}) translate(${-mx} ${-my - 290})`);
     KAL?.rita(t);
+    if (FG) document.getElementById('marke').innerHTML = klistermarke(t, { x: LIGG ? 230 : 210, y: LIGG ? 230 : 330, d: LIGG ? 250 : 260,   // vänster hörn: kritan väntar till höger
+      t0: T.farg + 0.3, t1: T.ut[1], skiva: FG, tilt: -5 });
     if (g.bokstav) document.getElementById('marke').innerHTML = klistermarke(t, { x: LIGG ? 1720 : 210, y: LIGG ? 210 : 330, d: LIGG ? 230 : 260,
       t0: T.bokstav, t1: T.ut[1], bokstav: g.bokstav.tecken, tilt: -5, ritFran: 0.5, ritSek: RITB, ut: MK });
     (g.liv?.ben ?? []).forEach((par, i) => par.forEach(id => {
@@ -574,7 +585,8 @@ async function kor(g) {
       { t: T.lat2, fil: LJ.lat, vol: 1.5, tal: g.latText }, { t: T.vem, fil: LJ.vem, vol: 2.5, tal: EN ? 'Who makes that sound?' : 'Vem låter så?' }] : []),
     ...(LJF ? [] : [{ t: T.fraga, fil: FRAGA, vol: 2.5, tal: EN ? 'What can it be?' : DE ? 'Was wird das wohl?' : PL ? 'Co to będzie?' : 'Vad blir det?' }]),
     { t: T.svar, fil: effekt('pop'), vol: 0.7 }, { t: T.svar + 0.1, fil: effekt('pling'), vol: 0.5 },
-    { t: T.svar, fil: `${rmapp}svar.m4a`, vol: 2.5, tal: g.svar },
+    { t: T.svar, fil: FG ? FGLJUD : `${rmapp}svar.m4a`, vol: 2.5, tal: g.svar },
+    ...(FG ? [{ t: T.farg + 0.3, fil: effekt('pop'), vol: 0.6 }] : []),
     ...(g.saga ? [{ t: T.saga, fil: `${rmapp}saga.m4a`, vol: 2.5, tal: g.saga }] : []),
     ...(g.bokstav ? [{ t: T.bokstav, fil: effekt('pop'), vol: 0.6 }, { t: T.bokSag, fil: g.bokstav.ljud, vol: 2.5, tal: g.bokstav.tecken }] : []),
     ...(RAD ? [{ t: T.rad, fil: `${rmapp}rad.m4a`, vol: 2.5, tal: g.bokstav.rad }] : []),
