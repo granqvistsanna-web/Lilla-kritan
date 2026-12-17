@@ -13071,7 +13071,7 @@
   "duration": 392.8,
   "rendered": "2026-12-16 06:11 (Nytt bondgårdsljus (BONDGARD): neutralt, mjukare skuggor)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/avsnitt-075.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Fix 21 (snabb): gömbilderna högre, kon längre bort 1:36, leoparden på Kom vi går, hönan hel 4:52, kycklingarna syns mer",
   "approved": 1797429037574,
   "publish": "2026-12-31 12:00",
@@ -13580,7 +13580,7 @@
   "duration": 343.0,
   "rendered": "2026-12-16 06:12 (Nytt bondgårdsljus (BONDGARD): neutralt, mjukare skuggor)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "approved": 1797429025249,
   "publish": "2026-12-29 12:00",
   "youtube": "https://youtu.be/byJl4K57vMI"
@@ -13903,7 +13903,7 @@
   "duration": 266.0,
   "rendered": "2026-12-16 06:14 (Nytt bondgårdsljus (BONDGARD): neutralt, mjukare skuggor)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "fix 2: 9 punkter, 1 ny replik",
   "approved": 1797410052806,
   "publish": "2026-12-30 12:00",
@@ -13911,7 +13911,7 @@
  },
  "076-en": {
   "name": "076-en",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-en-bok",
@@ -14506,7 +14506,7 @@
   "duration": 419.2,
   "rendered": "2026-12-16 06:12 (Nytt bondgårdsljus (BONDGARD): neutralt, mjukare skuggor)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/avsnitt-075-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "075 The Leopard Feeds the Farm Animals (English)",
   "manus": [
    [
@@ -14900,7 +14900,7 @@
   "duration": 287.9,
   "rendered": "2026-12-16 06:14 (Nytt bondgårdsljus (BONDGARD): neutralt, mjukare skuggor)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "077 Milking the Cow in the Book (EN)",
   "manus": [
    [
@@ -15525,7 +15525,7 @@
   "duration": 272.2,
   "rendered": "2026-12-16 06:16 (Nytt bondgårdsljus (BONDGARD): neutralt, mjukare skuggor)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "080 Leoparden odlar morötter i boken",
   "approved": 1797406639290,
   "youtube": "https://youtu.be/sWOtTbrcf_4",
