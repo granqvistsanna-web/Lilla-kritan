@@ -1,5 +1,5 @@
 {
- "at": 1797536488,
+ "at": 1797536615,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -120,6 +120,11 @@
    "start": 1797536463,
    "slut": 1797536487,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/storyboard/bygg.mjs",
+   "vad": "render",
+   "koad": 1797536615
   }
  ]
 }
