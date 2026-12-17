@@ -1,14 +1,6 @@
 {
- "at": 1797535737,
+ "at": 1797535771,
  "jobb": [
-  {
-   "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
-   "vad": "kort bit",
-   "koad": 1797534982,
-   "start": 1797534997,
-   "slut": 1797535346,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/lekplatsen/hink",
    "vad": "render",
@@ -145,7 +137,9 @@
    "text": "produktion/youtube/shorts/gissa/fordon/raket",
    "vad": "render",
    "koad": 1797535732,
-   "start": 1797535732
+   "start": 1797535732,
+   "slut": 1797535771,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukost/kanelbulle",
