@@ -1,5 +1,5 @@
 {
- "at": 1797535618,
+ "at": 1797535639,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
@@ -142,6 +142,11 @@
    "vad": "render",
    "koad": 1797535616,
    "start": 1797535616
+  },
+  {
+   "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
+   "vad": "render",
+   "koad": 1797535638
   }
  ]
 }
