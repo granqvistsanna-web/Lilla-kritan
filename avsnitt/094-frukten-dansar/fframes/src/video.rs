@@ -112,9 +112,11 @@ impl Frukten {
 
         // bilderna: raka klipp på slaget, en lugn åkning i varje (frukten.js KAMERA)
         let t = |n: f32| takt.t(n);
+        // snabbare intro (Sanna 2026-12-18, 0:05): titeln direkt, ner till skålen efter 2,4 s, sedan närmare på första slaget
         let mut bilder = vec![Bild { t0: 0., fran: HIMMEL, till: HIMMEL.mot(0., 0.97, 0.), vad: Vad::Angen },
-            Bild { t0: t(takt.d(0)) - 3.4, fran: HIMMEL, till: KORG, vad: Vad::Angen },
-            Bild { t0: t(takt.d(0)), fran: KORG, till: KORG.mot(6., 0.85, 0.), vad: Vad::Angen }];
+            Bild { t0: 2.4, fran: HIMMEL, till: KORG, vad: Vad::Angen },
+            Bild { t0: 4.4, fran: KORG, till: KORG.mot(-8., 0.9, 0.), vad: Vad::Angen },
+            Bild { t0: t(takt.d(0)), fran: KORGN.mot(8., 1., 0.), till: KORGN.mot(-4., 0.88, 0.), vad: Vad::Angen }];
         for (i, &k) in SOLO.iter().enumerate() {
             let d = takt.d(k);
             { bilder.push(Bild { t0: t(d - 3.), fran: KORGN, till: KORGN.mot(-10., 0.9, 0.), vad: Vad::Angen }); }
@@ -156,7 +158,9 @@ impl Frukten {
 
     /// frukt i dansar (frukten.js dansa): från fot till fot över två slag, landningen på varje slag, tyngre på taktens ettor och treor.
     /// `hopp`: stora hopp, `skutt`: små, båda som slaget där frukten landar. `strack`: 0–1, upp på tå
-    fn dansa(&self, s: &mut Scene, i: usize, t: f32, x: f32, k: f32, hopp: &[f32], skutt: &[f32], strack: f32) {
+    /// `fest`: 0–1, de roliga stegen över varje del på 16 slag (Sanna 2026-12-18, 0:37: "much more fun dancing"):
+    /// sidosteg med lutning (slag 1–5), studs på varje slag (5–8), vicka hit och dit (8–12), sträcka på sig före det stora hoppet (12–14)
+    fn dansa(&self, s: &mut Scene, i: usize, t: f32, x: f32, k: f32, hopp: &[f32], skutt: &[f32], strack: f32, fest: f32) {
         let tk = &self.takt; let xb = tk.slag(t); let u = xb.rem_euclid(1.); let n = xb.floor() as i64;
         let bas = if n.rem_euclid(2) == 1 { 1. } else { 0.45 };
         let h = H[i];
@@ -168,11 +172,20 @@ impl Frukten {
             if (1. ..1.6).contains(&q) { land = land.max(1.4 * (-6. * (q - 1.)).exp()); }
         }
         let sv = vikt(xb) * (1. - stor) * (1. - strack);
+        let p = (xb - tk.d0).rem_euclid(16.); let fas = |a: f32, b: f32| mjuk((p - a) / 0.5) * mjuk((b - p) / 0.5) * fest * (1. - stor);
+        let (steg, studsa, vicka, upp) = (fas(1., 5.), fas(5., 8.5), fas(8.5, 12.), fas(12., 14.));
+        let sida = (PI * xb / 2.).sin();
+        let dx = 0.34 * h * k * steg * sida;
+        let vick = if n.rem_euclid(2) == 0 { 1. } else { -1. } * (1. - (-8. * u).exp());
+        y += 0.22 * h * studsa * (PI * u).sin().powf(0.8) + 0.06 * h * upp * (PI * u).sin();
+        let rot = -0.07 * sv - 0.24 * steg * (PI * xb / 2.).cos() + 0.32 * vicka * vick;
+        let st = 0.16 * upp * mjuk(p - 12.);
         let d = &self.dans[i]; let n_ = &mut s[d.id];
         n_.visible = true;
-        n_.position = vec3(x + 0.022 * h * sv, y, 0.);
-        n_.rotation = Quat::from_rotation_z(-0.07 * sv);
-        n_.scale = vec3(k * (1. + 0.05 * land + 0.06 * huk - 0.05 * strack), k * (1. - 0.06 * land - 0.09 * huk + 0.04 * stor + 0.14 * strack), k);
+        n_.position = vec3(x + 0.022 * h * sv + dx, y, 0.);
+        n_.rotation = Quat::from_rotation_z(rot);
+        let tryck = 0.14 * studsa * (-7. * u).exp() + 0.06 * vicka * (-7. * u).exp();
+        n_.scale = vec3(k * (1. + 0.05 * land + 0.06 * huk - 0.05 * strack + tryck - 0.5 * st), k * (1. - 0.06 * land - 0.09 * huk + 0.04 * stor + 0.14 * strack - tryck + st), k);
         let blunda = stor > 0.3 || (t + 1.7 * i as f32).rem_euclid(3.9) < 0.13;   // blinkar ibland, blundar glatt i hoppen
         if let Some(m) = s[d.id].material_mut() { let b = if blunda { &d.blund } else { &d.oppen }; m.map = Some(b.clone()); m.emissive_map = Some(b.clone()); }
     }
@@ -198,12 +211,11 @@ impl Frukten {
             let dr = (mal - pos).normalize(); let hdx = 0.85 * (pos.x + dr.x * (-2.28 - pos.z) / dr.z);
             for &(id, x) in &self.moln { s[id].position.x = x + hdx; }
             for (j, &id) in self.blommor.iter().enumerate() { s[id].rotation = Quat::from_rotation_z(0.035 * (PI * (sl / 2. + j as f32 * 0.13)).sin()); }
-            s[self.skalen].rotation = Quat::from_rotation_z(0.012 * vikt(sl / 2.));
-            s[self.skalen].scale = vec3(1., 1. - 0.015 * (-6. * sl.rem_euclid(1.)).exp(), 1.);
+            // skålen står still (0:14: "remove the twitching of bowl")
         }
         for &(id, y0) in &self.bokstaver {
             let j = self.bokstaver.iter().position(|b| b.0 == id).unwrap() as f32;
-            let e = if t < 10. { studs((t - tk.t(if j < 7. { 2. } else { 4. }) + 0.1 - 0.05 * (j % 7.)) / 0.4) } else { 0. };
+            let e = if t < 4.4 { studs((t - if j < 7. { 0.25 } else { 0.75 } - 0.035 * (j % 7.)) / 0.3) } else { 0. };   // båda orden inom 1 s (0:05: "text should show quicker")
             s[id].visible = e > 0.01 && !pa_botten;
             s[id].position.y = y0 + 0.007 * (PI * (sl - 0.18 * j)).sin();
             s[id].rotation = Quat::from_rotation_z(0.03 * (PI * (sl / 2. - 0.2 * j)).sin());
@@ -229,7 +241,7 @@ impl Frukten {
         let mut farg = ton(0);
         match b.vad {
             Vad::Solo(j) => { farg = ton(j); let d = tk.d(SOLO[j]);
-                self.dansa(&mut s, j, t, 0., 1., &[d + 14.], &[d + 6., d + 10.], 0.);
+                self.dansa(&mut s, j, t, 0., 1., &[d + 14.], &[d + 6., d + 10.], 0., 1.);
                 if t < tk.t(d + 1.) { let q = (t - tk.t(d)) / (tk.t(d + 1.) - tk.t(d)); let n = &mut s[self.dans[j].id]; n.position.y = 0.7 * (1. - q * q); n.scale = Vec3::ONE; }   // faller in uppifrån, landar på slag 2
             }
             Vad::Grupp(_) | Vad::Alla => {
@@ -247,7 +259,7 @@ impl Frukten {
                     let mut sk = vec![upp];
                     for (o, vem) in &ord { if vem.contains(&f) { sk.push(tk.slag(tk.refr(rj, o)) + 0.5); } }
                     let (x, k) = if alla { (-1.19 + 0.34 * j as f32, 0.46) } else { (-0.72 + 0.48 * j as f32, 0.68) };
-                    self.dansa(&mut s, f, t, x, k, &hopp, &sk, 0.);
+                    self.dansa(&mut s, f, t, x, k, &hopp, &sk, 0., 0.8);
                 }
             }
             Vad::Rad => {
@@ -255,7 +267,7 @@ impl Frukten {
                 let st = mjuk((t - tk.o("upp_pa_ta")) / 0.4) * mjuk((tk.o("upp_pa_ta") + 1.6 - t) / 0.4);
                 for f in 0..8 {
                     let mut sk = vec![]; if [0, 4, 6].contains(&f) { sk.push(tk.slag(tk.o("stora")) + 0.5); } if [1, 3, 7].contains(&f) { sk.push(tk.slag(tk.o("sma")) + 0.5); }
-                    self.dansa(&mut s, f, t, -1.19 + 0.34 * f as f32, 0.46, &[tk.slag(tk.o("stort_hopp")) + 0.5], &sk, st);
+                    self.dansa(&mut s, f, t, -1.19 + 0.34 * f as f32, 0.46, &[tk.slag(tk.o("stort_hopp")) + 0.5], &sk, st, 0.7);
                 }
                 farg = ton(((sl - tk.d(11)) / 2.).rem_euclid(8.) as usize);
             }

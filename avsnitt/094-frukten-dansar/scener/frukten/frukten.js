@@ -23,7 +23,7 @@ const BRED = 9, HIM = 0.25, BORD = 0.62, VAGG = -0.75;   // bordets höjd (golve
 const lam = f => new THREE.MeshLambertMaterial({ color: f[0] });   // jämna färger, inget kritkorn (Sanna 2026-12-18: "use more flat bg please")
 const lada = (w, h, d, mat, x, y, z, namn) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; m.name = namn; scen.add(m); return m; };
 // rumsförslag (Sanna 2026-12-18: "suggest some different styles for room bg and table"), valt: b. a klarblå/mörkblått, b gul/trä + rutig duk, c mint/rosa leksaksbord, d tvåfärgad vägg/vitt bord
-const RUM = 'b', R = { a: { vagg: '#8CD2F8', golv: '#2F5E9E', skiva: '#F2D3A2', ben: '#E2B87E' }, b: { vagg: '#FBDF8C', golv: '#E9CFA4', skiva: '#F2D3A2', ben: '#D9A86C', duk: ['#E8574A', '#FBF7EC'] },
+const RUM = 'b', R = { a: { vagg: '#8CD2F8', golv: '#2F5E9E', skiva: '#F2D3A2', ben: '#E2B87E' }, b: { vagg: '#FBDF8C', golv: '#E9CFA4', skiva: '#F2D3A2', ben: '#D9A86C', duk: ['#F4A08F', '#FBF3E4'] },
   c: { vagg: '#A8E6CF', golv: '#F4EFE6', skiva: '#F7B8C8', ben: '#F29CB2' }, d: { vagg: '#BFE6FA', nere: '#5FA8DE', golv: '#F4EFE6', skiva: '#FBF7EC', ben: '#EDE6D8' } }[RUM];
 { const v = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 4.2), new THREE.MeshLambertMaterial({ color: R.vagg, emissive: R.vagg, emissiveIntensity: 0.12 })); v.position.set(0, SIDA - BORD + 2.1, VAGG); v.receiveShadow = true; v.name = 'väggen'; scen.add(v);
   if (R.nere) { const n = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 0.62), new THREE.MeshLambertMaterial({ color: R.nere })); n.position.set(0, SIDA - BORD + 0.31, VAGG + 0.002); n.receiveShadow = true; n.name = 'väggen nere'; scen.add(n);
@@ -33,7 +33,7 @@ const RUM = 'b', R = { a: { vagg: '#8CD2F8', golv: '#2F5E9E', skiva: '#F2D3A2', 
   lada(bw, 0.05, bd, tra, 0, SIDA - 0.025, BZ, 'bordsskivan');
   for (const [i, [sx, sz]] of [[-1, -1], [1, -1], [-1, 1], [1, 1]].entries()) lada(0.06, BORD - 0.05, 0.06, ben, sx * (bw / 2 - 0.08), SIDA - 0.05 - (BORD - 0.05) / 2, BZ + sz * (bd / 2 - 0.08), `bordsben ${i}`);
   if (R.duk) { const c = duk(512, 512), x = c.getContext('2d'); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { x.fillStyle = (i + j) % 2 ? R.duk[0] : R.duk[1]; x.fillRect(i * 64, j * 64, 64, 64); }
-    const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1.6);
+    const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.4, 0.75);   // stora, mjuka rutor (Sanna 2026-12-18: "less busy")
     lada(bw + 0.08, 0.012, bd + 0.08, new THREE.MeshLambertMaterial({ map: t }), 0, SIDA - 0.004, BZ, 'duken'); } }
 
 // ---- frukterna: urklippen ur assets/rekvisita, ansiktet ritas i kod (som formerna i 085). ans: ansiktets mitt (andel av bilden) och bredd (andel av bildens bredd) ----
@@ -66,7 +66,7 @@ const KORG = (() => { const r = 0.19, rk = 0.36, h = 0.22, ri = 0.93 * rk, buk =
   G.name = 'skålen'; G.position.set(0, SIDA, 0.1); scen.add(G); return { m: G, w: 2 * rk, z: 0.1, h }; })(), KW = KORG.w;
 const KORGPLATS = [[0.09, 1], [-0.26, 0], [-0.1, 0], [-0.21, 1], [0.07, 0], [-0.06, 1], [0.25, 1], [0.25, 0]];   // två rader: bakre (ananas, päron, druvor, banan) lite högre
 const IKORG = FRUKT.map((f, i) => { const img = BILD[i].image, h = f.h * 0.38, w = h * img.width / img.height, g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2, 0);
-  const m = new THREE.Mesh(g, urklipp(BILD[i])); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: BILD[i], emissiveIntensity: 0.1 });
+  const ans = ansikte(img, f.ans, false), m = new THREE.Mesh(g, urklipp(ans)); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: ans, emissiveIntensity: 0.1 });   // ansikten i skålen också (Sanna 2026-12-18)
   const [px, bak] = KORGPLATS[i], x0 = 0.9 * px * KW, y0 = SIDA + (bak ? 0.15 : 0.06); m.position.set(x0, y0, KORG.z + (bak ? -0.1 : 0.05) + 0.002 * i); m.rotation.z = 0.12 * Math.sin(i * 2.1); m.name = `i skålen ${i}`; scen.add(m); return { m, x0, y0, h }; });
 
 // ---- tonbottnarna (085): en ateljé högt upp, golv som rundar av upp i en vägg, färgen i fruktens egen ton ----
@@ -122,8 +122,8 @@ function frukterna(s) {
   KORG.m.rotation.z = 0.012 * vikt(slag(s) / 2); KORG.m.scale.y = 1 - 0.015 * Math.exp(-6 * (((slag(s) % 1) + 1) % 1));   // korgen gungar lite på slaget
 }
 
-// ---- titeln: Frukten dansar, ett ord i taget på slaget, i bananens gul ----
-const TITEL = await titeln(scen, 'Frukten dansar', 0.13, '#FFC928', 10); TITEL.G.position.set(0, 2.05 + HIM, 0); TITEL.lista.forEach(({ o, i }) => { o.name = `bokstav ${i}`; });
+// ---- titeln: Frukten dansar, ett ord i taget, röd mot den gula väggen (Sanna 2026-12-18: "better text contrast") ----
+const TITEL = await titeln(scen, 'Frukten dansar', 0.13, '#E8473C', 10); TITEL.G.position.set(0, 2.05 + HIM, 0); TITEL.lista.forEach(({ o, i }) => { o.name = `bokstav ${i}`; });
 function ritaTitel(s) { TITEL.G.visible = s < 10; if (!TITEL.G.visible) return; for (const { o, i } of TITEL.lista) { const e = studs((s - (i < 7 ? SLAG[1] : SLAG[3]) + 0.1 - 0.05 * (i % 7)) / 0.4); o.visible = e > 0.01; o.position.y = 0.007 * Math.sin(PI * (slag(s) - 0.18 * i)); o.rotation.z = 0.03 * Math.sin(PI * (slag(s) / 2 - 0.2 * i)); o.scale.setScalar(Math.max(0.01, e)); } }
 
 const { ljus } = ljuset(scen, DAGSLJUS), DOF = djupskarpa(SC); ljus.shadow.camera.far = 14; ljus.shadow.camera.updateProjectionMatrix();
