@@ -1,14 +1,6 @@
 {
- "at": 1797577137,
+ "at": 1797577148,
  "jobb": [
-  {
-   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
-   "vad": "render",
-   "koad": 1797575964,
-   "start": 1797576476,
-   "slut": 1797576487,
-   "kod": 0
-  },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "render",
@@ -146,7 +138,9 @@
    "text": "avsnitt/030-borsta-borsta-gulliga-djur/scener/render.mjs --en",
    "vad": "render",
    "koad": 1797577130,
-   "start": 1797577130
+   "start": 1797577130,
+   "slut": 1797577148,
+   "kod": 0
   }
  ]
 }
