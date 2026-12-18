@@ -1,5 +1,5 @@
 {
- "at": 1797560277,
+ "at": 1797560373,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
@@ -31,14 +31,6 @@
    "koad": 1797551175,
    "start": 1797552273,
    "slut": 1797554852,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "kort bit",
-   "koad": 1797554233,
-   "start": 1797554233,
-   "slut": 1797554742,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1797560275,
-   "start": 1797560275
+   "start": 1797560275,
+   "slut": 1797560373,
+   "kod": 0
   }
  ]
 }
