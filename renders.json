@@ -1,14 +1,6 @@
 {
- "at": 1797597187,
+ "at": 1797597247,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/flygplan/flygplan-liggande-mix-ljud.mp4",
-   "vad": "render",
-   "koad": 1797595158,
-   "start": 1797595158,
-   "slut": 1797595171,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/flygplan/flygplan-liggande-mix-ljud-en.mp4",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797596819,
-   "start": 1797596819
+   "start": 1797596819,
+   "slut": 1797597247,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
