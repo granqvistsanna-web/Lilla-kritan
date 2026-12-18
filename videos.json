@@ -18823,5 +18823,13 @@
   "file": "produktion/youtube/mix/leka-mix/leka-mix-utkast-2.mp4",
   "status": "granska",
   "name": "Mix: Leka med djuren (utkast 2)"
+ },
+ "101": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1218-2347.mp4",
+  "duration": 249.1,
+  "rendered": "2026-12-18 23:47 (Grind 5: animatik, 4:09. Platta kort utan poser; mamma görs om i egen session.)",
+  "file": "avsnitt/101-var-ar-mamma/storyboard/animatik.mp4",
+  "status": "granska",
+  "name": "101 Var är mamma? (animatik)"
  }
 }
