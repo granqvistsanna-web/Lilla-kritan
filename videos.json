@@ -18524,10 +18524,10 @@
  "097": {
   "name": "097 Motsatser i boken 2 – animatik",
   "status": "granska",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/097-1218-1601.mp4",
-  "duration": 198.3,
-  "rendered": "2026-12-18 16:01 (Ombyggd i Rust (fframes) med feedbacken 18/12: fler uttryck och reaktioner, svag andning, kameran högre och lugnare vid 1:12 och 2:00, elefanten håller glassen vid 1:39)",
-  "file": "avsnitt/097-motsatser-i-boken-2/scener/boken/boken.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/097-1218-1720.mp4",
+  "duration": 198.2,
+  "rendered": "2026-12-18 17:20 (v3 i Rust (feedback 18/12 kväll): solscenen borta (solen finns från början), glassen efter leken, nytt mjukare elefanttut, kritan ritar ett parasoll och de sitter i skuggan)",
+  "file": "avsnitt/097-motsatser-i-boken-2/fframes/film/097-v3.mp4"
  },
  "098": {
   "name": "098 Traktorn drar loss vagnen – animatik",
