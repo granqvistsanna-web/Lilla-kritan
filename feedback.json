@@ -24057,9 +24057,10 @@
   "sec": 77,
   "tags": [],
   "note": "truck is clipped",
-  "fixed": false,
+  "fixed": true,
   "at": 1797577176027,
-  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))"
+  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))",
+  "fixedAt": 1797580863493
  },
  "79bjak8z5hmxsn1qgg": {
   "ep": "091",
@@ -24067,9 +24068,10 @@
   "sec": 6,
   "tags": [],
   "note": "can we do this without book, semaless scene like kritans musik",
-  "fixed": false,
+  "fixed": true,
   "at": 1797577192240,
-  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))"
+  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))",
+  "fixedAt": 1797580863493
  },
  "t6q2ll9yb2mxsn21u2": {
   "ep": "091",
@@ -24077,9 +24079,10 @@
   "sec": 14,
   "tags": [],
   "note": "all same white flower + grass fg assets",
-  "fixed": false,
+  "fixed": true,
   "at": 1797577206986,
-  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))"
+  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))",
+  "fixedAt": 1797580863493
  },
  "5v62v9f6iemxsn2f89": {
   "ep": "091",
@@ -24087,9 +24090,10 @@
   "sec": 30,
   "tags": [],
   "note": "more space between the sandlåda + rutchkana",
-  "fixed": false,
+  "fixed": true,
   "at": 1797577224345,
-  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))"
+  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))",
+  "fixedAt": 1797580863493
  },
  "g8uom13dpmmxsn2nx8": {
   "ep": "091",
@@ -24097,9 +24101,10 @@
   "sec": 66,
   "tags": [],
   "note": "make fordon a bit larger",
-  "fixed": false,
+  "fixed": true,
   "at": 1797577235612,
-  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))"
+  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))",
+  "fixedAt": 1797580863493
  },
  "9tsknay1zvmxsn3p6s": {
   "ep": "091",
@@ -24107,8 +24112,9 @@
   "sec": 153,
   "tags": [],
   "note": "make rutchkana bigger",
-  "fixed": false,
+  "fixed": true,
   "at": 1797577283908,
-  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))"
+  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))",
+  "fixedAt": 1797580863493
  }
 }
