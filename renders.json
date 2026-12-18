@@ -1,5 +1,5 @@
 {
- "at": 1797552705,
+ "at": 1797552739,
  "jobb": [
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
@@ -73,14 +73,6 @@
    "kod": 0
   },
   {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
-   "vad": "förhandsvisning",
-   "koad": 1797548980,
-   "start": 1797549252,
-   "slut": 1797549762,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797549762,
@@ -137,7 +129,9 @@
    "text": "avsnitt/095-fruktsallad/scener/salladen",
    "vad": "render",
    "koad": 1797551139,
-   "start": 1797552703
+   "start": 1797552703,
+   "slut": 1797552738,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
