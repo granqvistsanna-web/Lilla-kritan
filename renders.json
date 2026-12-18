@@ -1,14 +1,6 @@
 {
- "at": 1797623372,
+ "at": 1797623409,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797612929,
-   "start": 1797612929,
-   "slut": 1797613080,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797623238,
-   "start": 1797623238
+   "start": 1797623238,
+   "slut": 1797623409,
+   "kod": 0
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/fframes",
