@@ -1,5 +1,5 @@
 {
- "at": 1797603695,
+ "at": 1797603729,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797600943,
    "start": 1797600943,
    "slut": 1797602413,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797601068,
-   "start": 1797601069,
-   "slut": 1797601292,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "kort bit",
    "koad": 1797603693,
-   "start": 1797603693
+   "start": 1797603693,
+   "slut": 1797603728,
+   "kod": 0
   }
  ]
 }
