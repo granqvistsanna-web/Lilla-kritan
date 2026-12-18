@@ -1,0 +1,128 @@
+{
+ "bakgrund": "#8fd6de",
+ "ljus": [
+  {
+   "typ": "HemisphereLight",
+   "farg": "#fff9f0",
+   "styrka": 2,
+   "mark": "#a9cdb8"
+  },
+  {
+   "typ": "DirectionalLight",
+   "farg": "#ffefd2",
+   "styrka": 2.5,
+   "fran": [
+    -2.2,
+    3.4,
+    3
+   ],
+   "mal": [
+    0,
+    0,
+    0
+   ],
+   "skugga": true
+  }
+ ],
+ "dolda": [
+  "mesh-67",
+  "mesh-69",
+  "mesh-71",
+  "mesh-73",
+  "mesh-75",
+  "mesh-77",
+  "mesh-79",
+  "mesh-81",
+  "mesh-83",
+  "mesh-85",
+  "mesh-87",
+  "mesh-89",
+  "mesh-91",
+  "bron",
+  "mesh-94",
+  "skal 0",
+  "skalbotten 0",
+  "skal 1",
+  "skalbotten 1",
+  "skal 2",
+  "skalbotten 2",
+  "skal 3",
+  "skalbotten 3",
+  "ägg 4",
+  "skal 4",
+  "skalbotten 4",
+  "äggets skugga",
+  "lilla dinon 3",
+  "lilla dinon 1",
+  "lilla dinon 2",
+  "lilla dinon 4",
+  "lilla dinon 5",
+  "sover 2",
+  "sover 1",
+  "sover 3",
+  "sover 4",
+  "sover 5",
+  "lila dinons skugga",
+  "sken agg",
+  "sken bo",
+  "sken bro",
+  "bladet",
+  "vattenring 0",
+  "vattenring 0.35"
+ ],
+ "forskjutning": {},
+ "maskade": {
+  "ån": {
+   "karta": "bilder/8.png",
+   "mask": "bilder/9.png",
+   "repeat": [
+    32.5,
+    7.583333333333333
+   ],
+   "offset": [
+    0,
+    0
+   ]
+  },
+  "fallet strimmor": {
+   "karta": "bilder/10.png",
+   "mask": "bilder/11.png",
+   "repeat": [
+    1,
+    1
+   ],
+   "offset": [
+    0,
+    0
+   ]
+  },
+  "fallet skum": {
+   "karta": "bilder/12.png",
+   "mask": "bilder/13.png",
+   "repeat": [
+    1,
+    1
+   ],
+   "offset": [
+    0,
+    0
+   ]
+  }
+ },
+ "extra": {
+  "långhalsen blund": "bilder/0.png",
+  "ägg spricka 0": "bilder/1.png",
+  "ägg spricka 1": "bilder/2.png",
+  "ägg spricka 2": "bilder/3.png",
+  "ägg spricka 3": "bilder/4.png",
+  "ägg spricka 4": "bilder/5.png",
+  "ägg hel 0": "bilder/6.png",
+  "glöd": "bilder/7.png"
+ },
+ "omatt": [
+  "mesh-1",
+  "mesh-2",
+  "mesh-5",
+  "sjön"
+ ]
+}
