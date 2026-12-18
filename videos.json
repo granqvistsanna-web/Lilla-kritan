@@ -18007,7 +18007,7 @@
   "duration": 100.4,
   "rendered": "2026-12-17 15:50 (slutrendering)",
   "file": "avsnitt/082-traktorn-kor-i-boken/film/avsnitt-082-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "082 Tractor Song (English)",
   "approved": 1797520432294
  },
@@ -18016,7 +18016,7 @@
   "duration": 128.3,
   "rendered": "2026-12-17 15:58 (slutrendering)",
   "file": "avsnitt/081-lilla-morot-i-boken/film/avsnitt-081-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "081 Little Carrot (EN)",
   "approved": 1797520423858
  },
