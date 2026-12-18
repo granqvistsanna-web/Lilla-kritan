@@ -1,5 +1,5 @@
 {
- "at": 1797578755,
+ "at": 1797578764,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -15,14 +15,6 @@
    "koad": 1797576634,
    "start": 1797577175,
    "slut": 1797577825,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/089-baten-guppar/scener/havet",
-   "vad": "render",
-   "koad": 1797576714,
-   "start": 1797577150,
-   "slut": 1797577156,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "produktion/fframes-bok/exportera.mjs",
    "vad": "render",
    "koad": 1797578693,
-   "start": 1797578753
+   "start": 1797578753,
+   "slut": 1797578764,
+   "kod": 0
   }
  ]
 }
