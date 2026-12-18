@@ -1,5 +1,5 @@
 {
- "at": 1797596820,
+ "at": 1797596821,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/fordon/buss/buss-liggande-mix-ljud.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797596819
+   "koad": 1797596819,
+   "start": 1797596819
   }
  ]
 }
