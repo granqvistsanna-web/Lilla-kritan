@@ -1,14 +1,6 @@
 {
- "at": 1797575795,
+ "at": 1797575801,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797555615,
-   "start": 1797555660,
-   "slut": 1797556790,
-   "kod": 0
-  },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "kort bit",
@@ -136,7 +128,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "render",
    "koad": 1797575794,
-   "start": 1797575794
+   "start": 1797575794,
+   "slut": 1797575800,
+   "kod": 0
   }
  ]
 }
