@@ -59,6 +59,22 @@ Kompositionen följer referensbilderna: **en kraftig platt väggfärg och ett vi
 
 Valda: Skogen grön (`skogen-gron-a.png`, väggen `#5DB85C`, och utan träd `skogen-gron-utan-trad-a.png`, som är den att använda) och Skogen tapet (`skogen-monster-mild-a.png`, väggen teal `#2E8B7A`).
 
+### Färgerna: ett utgångsläge, inte en regel
+
+Sanna 2026-12-18, om tre bilder hon gillar (lammet bakom trädet i skogen, zebran mot den korallröda väggen, grisen mot det tealfärgade kaklet): *"i really like this color combo perhaps we should try to use this more overall"*. Börja här när en ny bild ska färgsättas, och gå ifrån det när bilden blir bättre av något annat.
+
+- **Ett kraftigt färgfält**, ungefär halva bilden: väggen, kaklet, lövverket. Mättat men kritigt och mellanmörkt, aldrig en ren grundfärg.
+- **En neutral yta att vila på**, ungefär en tredjedel: vitt golv eller pappersvit himmel (`#FAF8F2`). Den är samma vita som klistermärkeskanten, så figur och papper hör ihop.
+- **En ljus figur mot det kraftiga fältet.** Figuren syns för att den är ljus mot mörkare, inte för att den har en egen stark färg. En vit figur (lammet, zebran) står därför framför färgen, inte framför det vita.
+- **Några små varma färgklickar:** kinder, mössa, halsduk, en mugg. Antingen grannar till väggfärgen (orange vägg, gult och rött) eller dess motsats (teal vägg, rosa och orange).
+- **Mönster ton i ton:** kakelfogar, lövstreck och tapet i en ljusare ton av samma färg, aldrig en ny färg.
+- **Nästan inget mörkt.** En trädstam får vara det mörkaste stora i bilden. Svart bara i små detaljer.
+- **Lite teal i det gröna:** nära träd drar åt gulgrönt, träd längre bort åt blågrönt. Det ger djup utan fler färger och knyter skogen till den tealfärgade väggen.
+
+Ute är det himlen som är den neutrala ytan och lövverket som är färgfältet. Färgsångerna har kvar sin mättade himmel (Sanna 2026-12-01).
+
+Prov: `produktion/three-rum/skogen-prov/` (skogen i Kritans musiks papperskort, färgerna samlade överst i `skogen.js`). Sanna 2026-12-18 om provet: *"love this"*.
+
 ## Saker och förgrund
 
 - **Enkla former**: ett klubbträd är en rund krona på en rak stam, utan lövkrullar. En buske är en knölig klump.

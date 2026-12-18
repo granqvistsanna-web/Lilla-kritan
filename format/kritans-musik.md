@@ -180,6 +180,12 @@ Sanna: *"can we have just ground and look inside ground instead?"* och *"only sh
 
 En liten rund jord i 3D rullar under planet och kameran åker runt det, se `avsnitt/087-flygplanet/storyboard/varlden.js` (`jorden`, `saker`, `molnhav`, `molnbank`, `rok`, `fallskarm`, `regnbage`). Få saker, en färg per sak, kritstreck i mark och vatten men en ren, slät himmel utan krita (Sanna 2026-12-15: *"odd texture to blue sky"*, *"too cluttered"*).
 
+### När vi åker in i skogen (prov 2026-12-18)
+
+Sanna 2026-12-18 om provet: *"love this"*. Det är ett prov på 19 s utan sång, inte en färdig film.
+
+Kameran börjar bland trädtopparna mot en pappersvit himmel och åker ner och **in mellan stammarna**, i djupled, fram till ett stort träd där figuren tittar fram. Träden är klubbträd i kod (tre klumpar på en stam), gulgröna nära, gröna i mitten och tealfärgade längst bak, med två rader dis-skog utan vit kant bakom. Gången i mitten hålls fri för kameran, och kameran står lägre än figurens huvud så att träden reser sig och himlen får plats. Färgerna följer utgångsläget i `stil/art-direction-v2.md`. Se `produktion/three-rum/skogen-prov/skogen.js`.
+
 ## Figurerna
 
 - **En huvudfigur**, och högst en vän som kommer in halvvägs.
