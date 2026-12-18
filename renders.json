@@ -1,5 +1,5 @@
 {
- "at": 1797556792,
+ "at": 1797556891,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
@@ -39,14 +39,6 @@
    "koad": 1797551175,
    "start": 1797552273,
    "slut": 1797554852,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/072-kaninen-och-isen-i-boken/film/satt-ihop.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1797553168,
-   "start": 1797553500,
-   "slut": 1797553681,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797556790,
-   "start": 1797556790
+   "start": 1797556790,
+   "slut": 1797556891,
+   "kod": 0
   }
  ]
 }
