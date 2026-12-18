@@ -1,5 +1,5 @@
 {
- "at": 1797555652,
+ "at": 1797555661,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "förhandsvisning",
-   "koad": 1797555615
+   "koad": 1797555615,
+   "start": 1797555660
   }
  ]
 }
