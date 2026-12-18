@@ -1,5 +1,5 @@
 {
- "at": 1797553565,
+ "at": 1797553681,
  "jobb": [
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
@@ -42,14 +42,6 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
    "vad": "render",
    "koad": 1797548160
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797548488,
-   "start": 1797550203,
-   "slut": 1797550384,
-   "kod": 1
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -151,7 +143,9 @@
    "text": "avsnitt/072-kaninen-och-isen-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1797553168,
-   "start": 1797553500
+   "start": 1797553500,
+   "slut": 1797553681,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
