@@ -1,14 +1,6 @@
 {
- "at": 1797595105,
+ "at": 1797595114,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/bondgarden/far/far-liggande-mix-ljud-en.mp4",
-   "vad": "render",
-   "koad": 1797594934,
-   "start": 1797594934,
-   "slut": 1797594945,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/hast/hast-liggande-mix-ljud.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/fordon/bil/bil-liggande-mix-ljud.mp4",
    "vad": "render",
    "koad": 1797595104,
-   "start": 1797595104
+   "start": 1797595104,
+   "slut": 1797595114,
+   "kod": 0
   }
  ]
 }
