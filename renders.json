@@ -1,14 +1,6 @@
 {
- "at": 1797602014,
+ "at": 1797602292,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797597689,
-   "start": 1797597689,
-   "slut": 1797597761,
-   "kod": 0
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "kort bit",
@@ -136,7 +128,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797602012,
-   "start": 1797602012
+   "start": 1797602012,
+   "slut": 1797602292,
+   "kod": 0
   }
  ]
 }
