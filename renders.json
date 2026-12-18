@@ -1,14 +1,6 @@
 {
- "at": 1797598289,
+ "at": 1797598351,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/cykel/cykel-liggande-mix-ljud-sist-en.mp4",
-   "vad": "render",
-   "koad": 1797595202,
-   "start": 1797595202,
-   "slut": 1797595221,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "kort bit",
    "koad": 1797598287,
-   "start": 1797598287
+   "start": 1797598287,
+   "slut": 1797598350,
+   "kod": 0
   }
  ]
 }
