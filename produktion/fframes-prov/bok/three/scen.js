@@ -1,0 +1,65 @@
+// fframes-provet: mallens bok öppnas (9 s). Samma rörelser som rust-versionen i ../src/lib.rs, så att de kan jämföras bild för bild.
+// window.exportera() ger bok.glb (scenen utan ljus) och kort.json (korten i uppfällningsordning) till exportera.mjs.
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { stall, PARM, fallning, ljuset, scenen, k01, mjuk, v3, BOKVYER } from '/produktion/three-rum/popupbok/uppslag.js';
+import { byggUppslaget } from '/avsnitt/_mall-kritans-bok/storyboard/uppslaget.js';
+
+const DURATION = 9, OPPNA = 1.0, GLID = [1.6, 4.6];
+const SC = scenen(), { R, scen, cam } = SC;
+const U = await byggUppslaget(scen);
+const FALL = fallning(U.satt, OPPNA, 99);
+const ORDNING = FALL.upp([...U.BAK, ...U.SKOG, ...U.BLOMMOR]);
+const { hemi, ljus } = ljuset(scen);
+U.SOLEN.visible = false; U.SAKKORT.m.visible = false; U.SAKKORT.flik.visible = false;   // ritas senare i avsnittet
+
+const BORD = BOKVYER.bord(), IN = U.VY.in();
+function kamera(t) {
+  const k = mjuk((t - GLID[0]) / (GLID[1] - GLID[0]));
+  cam.position.lerpVectors(BORD[0], IN[0], k); cam.lookAt(v3().lerpVectors(BORD[1], IN[1], k));
+  cam.fov = BORD[2] + (IN[2] - BORD[2]) * k; cam.updateProjectionMatrix();
+}
+window.DURATION = DURATION; window.LJUD = [];
+window.seek = async t => {
+  FALL.parm(t);
+  for (const k of ORDNING) stall(k, FALL.e(k, t));
+  for (const k of U.MOLNEN) k.m.position.x = k.x + 0.012 * t * (k.i % 2 ? -1 : 1) * (1 + k.i * 0.3);
+  kamera(t); R.render(scen, cam);
+};
+
+// ---- exporten ----
+window.exportera = async () => {
+  await window.seek(0);
+  U.parmen = scen.getObjectByName('parmen');
+  ORDNING.forEach((k, i) => { k.m.name = `kort-${i}`; if (k.flik) k.flik.name = `flik-${i}`; stall(k, 1); });
+  U.MOLNEN.forEach(k => k.m.name = `moln-${k.i}`);
+  U.SOLEN.name = 'solen'; U.SAKKORT.m.name = 'sakkort'; U.SAKKORT.flik.name = 'sakflik';   // dolda i provet (ritas senare i avsnittet)
+  scen.traverse(o => { if (o.isMesh && o.material?.map?.repeat && (o.material.map.repeat.x !== 1 || o.material.map.repeat.y !== 1)) {   // fframes läser inte KHR_texture_transform: upprepningen in i uv
+    const r = o.material.map.repeat, uv = o.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * r.x, uv.getY(i) * r.y);
+    o.material.map = o.material.map.clone(); o.material.map.repeat.set(1, 1); o.material.map.needsUpdate = true; } });
+  // glTF har ingen BackSide: kortens baksidor (vitt papper) vänds, så att de blir riktiga framsidor åt andra hållet
+  scen.traverse(o => { if (o.isMesh && o.material.side === THREE.BackSide) {
+    const g = o.geometry.clone(), ix = g.index.array; for (let i = 0; i < ix.length; i += 3) [ix[i + 1], ix[i + 2]] = [ix[i + 2], ix[i + 1]];
+    const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i));
+    o.geometry = g; o.material = o.material.clone(); o.material.side = THREE.FrontSide; } });
+  // fframes ritar urklipp med blandning (ingen alphaTest), ogenomskinligt först och sedan bakifrån och fram. Himlen och marken är
+  // botten som allt annat står på: ogenomskinliga, med papperet i hörnen, så att de alltid ritas först
+  const botten = (o, farg) => { const i = o.material.map.image, c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }), x = c.getContext('2d');
+    x.fillStyle = farg; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.flipY = o.material.map.flipY;
+    o.material = new THREE.MeshLambertMaterial({ map: t }); };
+  const himlen = U.parmen.getObjectByName('parmen') ?? U.parmen; let stor = null;
+  himlen.traverse(o => { if (o.isMesh && o.geometry.parameters?.height > 1.5) stor = o; }); botten(stor, '#FBF6EA'); stor.name = 'himlen';
+  scen.traverse(o => { if (o.isMesh && Math.abs((o.geometry.parameters?.width ?? 0) - 2.26 * 1.3) < 0.01) { botten(o, '#FBF6EA'); o.name = 'marken'; } });
+  // glTF har ingen emissiveIntensity under 1: de bortre kullarnas dis (ljuset(): emissive × 0,1–0,2) bakas in i färgen
+  scen.traverse(o => { const m = o.material; if (o.isMesh && m.emissive && m.emissiveIntensity !== 1) { m.emissive.multiplyScalar(m.emissiveIntensity); m.emissiveIntensity = 1; } });
+  scen.remove(hemi, ljus);
+  const kort = ORDNING.map((k, i) => ({ namn: `kort-${i}`, flik: k.flik ? `flik-${i}` : null, y: k.y, hog: k.hog, upp: k.upp }));
+  const moln = U.MOLNEN.map(k => ({ namn: `moln-${k.i}`, x: k.x, i: k.i }));
+  const glb = await new GLTFExporter().parseAsync(scen, { binary: true, onlyVisible: false });
+  scen.add(hemi, ljus);
+  const b = new Uint8Array(glb); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return { glb: btoa(s), json: JSON.stringify({ oppna: OPPNA, glid: GLID, parm: PARM, kort, moln,
+    vyer: { bord: BORD.map(v => v.isVector3 ? v.toArray() : v), in: IN.map(v => v.isVector3 ? v.toArray() : v) } }, null, 1) };
+};
+window.ready = Promise.resolve(true);

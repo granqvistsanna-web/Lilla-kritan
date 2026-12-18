@@ -236,7 +236,7 @@ export async function skapaBok(scen, { farg = '#E8683A', figur = 'kritan', doodl
   rg.rotateY(Math.PI / 2); rg.translate(-(BR - 2 * HORN) / 2, 0, PARM_Z);
   const ryggen = skugga(new THREE.Mesh(rg, mat(tex(kritDuk(64, 64, o.rygg, 0.5))))); bok.add(ryggen);
   // framärmen med gångjärn i bakkanten
-  const parmen = new THREE.Group(); parmen.position.set(0, PARM_H, PARM_Z); bok.add(parmen);
+  const parmen = new THREE.Group(); parmen.name = 'parmen'; parmen.position.set(0, PARM_H, PARM_Z); bok.add(parmen);
   const fram = skiva(farg, omslag(o, trim(bild)), insidan(o)); fram.position.z = DJ / 2; parmen.add(fram);
   const insida = new THREE.Group(); insida.position.y = -0.0006; parmen.add(insida);
   const satt = t => { parmen.rotation.x = -vinkel * slaUpp((t - oppna[0]) / (oppna[1] - oppna[0])); };
