@@ -1,14 +1,6 @@
 {
- "at": 1797575810,
+ "at": 1797575837,
  "jobb": [
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797555674,
-   "start": 1797556533,
-   "slut": 1797557102,
-   "kod": 0
-  },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "kontroll",
@@ -69,7 +61,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797575360,
-   "start": 1797575360
+   "start": 1797575360,
+   "slut": 1797575837,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
