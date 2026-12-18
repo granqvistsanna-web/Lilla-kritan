@@ -1,5 +1,5 @@
 {
- "at": 1797598641,
+ "at": 1797598653,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -120,6 +120,11 @@
    "start": 1797598622,
    "slut": 1797598641,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
+   "vad": "kontroll",
+   "koad": 1797598653
   }
  ]
 }
