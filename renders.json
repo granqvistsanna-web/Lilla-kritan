@@ -1,5 +1,5 @@
 {
- "at": 1797636240,
+ "at": 1797636243,
  "jobb": [
   {
    "text": "produktion/three-rum/skogen-prov",
@@ -120,6 +120,11 @@
    "start": 1797636150,
    "slut": 1797636240,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/101-var-ar-mamma/storyboard/bygg.mjs",
+   "vad": "render",
+   "koad": 1797636242
   }
  ]
 }
