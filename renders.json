@@ -1,5 +1,5 @@
 {
- "at": 1797578598,
+ "at": 1797578694,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -147,6 +147,11 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797578598
+  },
+  {
+   "text": "produktion/fframes-bok/exportera.mjs",
+   "vad": "render",
+   "koad": 1797578693
   }
  ]
 }
