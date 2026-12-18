@@ -48,12 +48,7 @@
   "bokstav 11",
   "bokstav 12"
  ],
- "forskjutning": {
-  "kulle -1.75": [
-   0.15,
-   0
-  ]
- },
+ "forskjutning": {},
  "maskade": {},
  "extra": {
   "dans 0 blund": "bilder/0.png",
@@ -65,9 +60,5 @@
   "dans 6 blund": "bilder/6.png",
   "dans 7 blund": "bilder/7.png"
  },
- "omatt": [
-  "gräs",
-  "kulle -1.75",
-  "kulle -1.3"
- ]
+ "omatt": []
 }

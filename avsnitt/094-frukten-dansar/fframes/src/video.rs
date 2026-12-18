@@ -50,8 +50,9 @@ impl Takt {
 struct V { x: f32, y: f32, d: f32, v: f32, dy: f32 }
 const fn vy(x: f32, y: f32, d: f32, v: f32, dy: f32) -> V { V { x, y, d, v, dy } }
 const HIMMEL: V = vy(0., 2.25, 1.75, 0., -0.05);
-const KORG: V = vy(0., 0.2, 1.55, -3., 0.25);
-const KORGN: V = vy(0., 0.2, 1.05, 3., 0.2);
+// högre vinkel mot skålen (Sanna 2026-12-18, 0:17: "can angle be a bit higher")
+const KORG: V = vy(0., 0.2, 1.55, -3., 0.5);
+const KORGN: V = vy(0., 0.32, 1.4, 3., 0.26);
 // tonbottnarna: dansgruppen flyttas ner till y = 0 när den syns (frukten.js hade den 5 upp)
 const SOLO_V: V = vy(0., 0.3, 1.8, -6., 0.17);
 const GRUPP: V = vy(0., 0.24, 2.35, -5., 0.18);
@@ -117,7 +118,7 @@ impl Frukten {
             Bild { t0: t(takt.d(0)), fran: KORG, till: KORG.mot(6., 0.85, 0.), vad: Vad::Angen }];
         for (i, &k) in SOLO.iter().enumerate() {
             let d = takt.d(k);
-            if k > 1 { bilder.push(Bild { t0: t(d - 2.), fran: KORGN, till: KORGN.mot(-6., 0.95, 0.), vad: Vad::Angen }); }
+            { bilder.push(Bild { t0: t(d - 3.), fran: KORGN, till: KORGN.mot(-6., 0.95, 0.), vad: Vad::Angen }); }
             let s = if k % 2 == 1 { SOLO_V } else { vy(0., 0.3, 1.8, 6., 0.17) };
             bilder.push(Bild { t0: t(d), fran: s, till: s.mot(if k % 2 == 1 { 10. } else { -10. }, 0.9, 0.), vad: Vad::Solo(i) });
         }
@@ -133,7 +134,7 @@ impl Frukten {
         let f = |fil: &str| format!("assets/ljud/effekter/{fil}.m4a");
         let mut lj = vec![serde_json::json!({ "t": 0, "fil": "avsnitt/094-frukten-dansar/sang.m4a", "vol": 1.0 }),
             serde_json::json!({ "t": 0, "fil": f("fagelkvitter/fagelkvitter-1-stark"), "vol": 0.04, "langd": sang, "loop": true })];
-        for &k in &SOLO { lj.push(serde_json::json!({ "t": t(takt.d(k) - 1.5), "fil": f("pop/pop-1"), "vol": 0.2 })); }
+        for &k in &SOLO { lj.push(serde_json::json!({ "t": t(takt.d(k) - 2.5), "fil": f("pop/pop-1"), "vol": 0.2 })); }
         for i in 0..8 { lj.push(serde_json::json!({ "t": t(takt.d(HEM) + 2. + 0.5 * i as f32), "fil": f("pop/pop-2"), "vol": 0.18 })); }
         let ljud = ljud::las(&serde_json::Value::Array(lj).to_string(), ROT);
 
@@ -199,15 +200,18 @@ impl Frukten {
             s[id].scale = Vec3::splat(e.max(0.01));
         }
 
-        // frukterna i skålen: hoppar ur 1,5 slag före sin del, faller hem en i taget på halvslagen i del 13, den sista kikar upp
+        // frukterna i skålen: hoppar upp ur skålen 2,5 slag före sin del, stannar i luften och flyger sedan upp ur bild (0:18: "more clear one fruit goes up"); faller hem en i taget på halvslagen i del 13, den sista kikar upp
         let dh = tk.d(HEM);
         for (j, &(id, p0)) in self.i_skalen.iter().enumerate() {
-            let d = tk.d(SOLO[j]); let (a, z) = (tk.t(d - 1.5), tk.t(d)); let (ha, hz) = (tk.t(dh + 1. + 0.5 * j as f32), tk.t(dh + 2. + 0.5 * j as f32));
+            let d = tk.d(SOLO[j]); let (a, b1, b2, z) = (tk.t(d - 2.5), tk.t(d - 2.), tk.t(d - 0.75), tk.t(d)); let (ha, hz) = (tk.t(dh + 1. + 0.5 * j as f32), tk.t(dh + 2. + 0.5 * j as f32));
             let mut p = p0 + vec3(0., 0.006 * (PI * (sl / 2. + j as f32 * 0.4)).sin(), 0.);
-            let synlig = if t < a || t >= hz { true } else if t < z { let q = (t - a) / (z - a); p.y += 0.9 * q.powf(1.4) + 0.08 * (PI * (q * 3.).min(1.)).sin(); true }
+            let mut sk = 1.;
+            let synlig = if t < a || t >= hz { true } else if t < z {
+                let upp = 0.17 * studs((t - a) / (b1 - a)); sk = 1. + 0.15 * mjuk((t - a) / (b1 - a));   // upp över de andra (inte fram: då går den genom skålens kant), lite större
+                p.y += upp + if t < b2 { 0.02 * (PI * (sl - d)).sin().abs() } else { 1.3 * ((t - b2) / (z - b2)).powi(2) }; true }
                 else if t >= ha { let q = (t - ha) / (hz - ha); p.y += 0.8 * (1. - q * q); true } else { false };
             if j == 7 { let k = tk.o("kikar"); p.y += 0.06 * mjuk((t - k) / 0.35) * mjuk((k + 2.2 - t) / 0.4); }
-            s[id].visible = synlig && !pa_botten; s[id].position = p;
+            s[id].visible = synlig && !pa_botten; s[id].position = p; s[id].scale = Vec3::splat(sk);
         }
 
         // tonbottnarna

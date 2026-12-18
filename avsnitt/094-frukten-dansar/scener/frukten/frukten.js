@@ -17,26 +17,29 @@ const studs = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k -
 const krit = (w, h, f, n = 0.7) => { const c = duk(w, h); kritYta(c.getContext('2d'), w, h, ...f, n); return c; };
 const del = (map, w, h, x, y, z, G = scen) => { const m = skugga(new THREE.Mesh(new THREE.PlaneGeometry(w, h), urklipp(map))); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: map, emissiveIntensity: 0.1, side: THREE.DoubleSide }); m.customDepthMaterial = djup(map); m.castShadow = m.receiveShadow = false; m.position.set(x, y, z); G.add(m); return m; };
 
-// ---- ängen (085 med ?ang): gräs, två rader höga kullar i långa linjer, blå himmel, få moln. Inga träd ----
-const BRED = 9, HIM = 0.25;
-// speglad upprepning som en dubbelt så bred bild (fframes har bara vanlig upprepning): samma bild som MirroredRepeatWrapping
-const spegla = (c, r, o = 0) => { const d = duk(2 * c.width, c.height), x = d.getContext('2d'); x.drawImage(c, 0, 0); x.scale(-1, 1); x.drawImage(c, -2 * c.width, 0); const t = tex(d); t.wrapS = THREE.RepeatWrapping; t.repeat.x = r / 2; t.offset.x = o / 2; return t; };
-{ const t = spegla(krit(2048, 1600, ['#7CCB4E', '#A2DE72', '#5DB040']), BRED / 3.2); const g = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 3.4), new THREE.MeshLambertMaterial({ map: t })); g.rotation.x = -PI / 2; g.position.set(0, SIDA, 0.55); g.name = 'gräs'; scen.add(g); }
-for (const [farg, z, hojd, rutaB, a, b, dx] of [[['#93CB7E', '#A6D892', '#80BC6B'], -1.75, 1.05, 3.6, 0.17, 0.04, 0.3], [['#6FBA52', '#86C96A', '#5EAA42'], -1.3, 0.62, 2.8, -0.12, 0.04, 0]]) {
-  const W = 1536, H = Math.round(W * hojd / rutaB), q = duk(W, H), x = q.getContext('2d'), px = W / rutaB, y = i => (0.02 + Math.abs(a) + Math.abs(b) + a * Math.cos(PI * i / W) + b * Math.cos(3 * PI * i / W)) * px;
-  const form = e => { x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W; i += 8) x.lineTo(i, y(i) + e); x.lineTo(W, H); x.closePath(); };
-  x.fillStyle = '#FFFDF6'; form(0); x.fill(); x.save(); form(0.016 * px); x.clip(); x.drawImage(krit(W, H, farg), 0, 0); x.restore();
-  const t = spegla(q, BRED / rutaB, dx); const m = new THREE.Mesh(new THREE.PlaneGeometry(BRED, hojd), urklipp(t)); m.position.set(0, SIDA + hojd / 2 - 0.02, z); m.name = `kulle ${z}`; scen.add(m); }
-{ const h = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.MeshLambertMaterial({ map: tex(krit(2048, 878, ['#2FA3EC', '#4BB5F4', '#1E90DE'], 0.5)), emissive: '#2FA3EC', emissiveIntensity: 0.12 })); h.position.set(0, 2.4, -2.35); h.name = 'himmel'; scen.add(h); }   // ren, slät himmel
-const { kort } = kortmotor(scen, null, { kskugga: ['38,58,30', 0.34, 0.2], mjuk: true });
-const [MOLN1, MOLN2, ...BLOM] = await Promise.all([P + 'moln-mellan.png', P + 'moln-liten.png', RQ + 'blomgrupper/cut/lag-gul.png', RQ + 'blomgrupper/cut/hog-rosa.png'].map(lad));
-const SAKER = [[BLOM[0], 0.13, -0.95, -0.5], [BLOM[1], 0.13, 1.05, -0.55]].map(([m, h, x, z]) => kort(m, h, x, z)); SAKER.forEach((k, i) => { k.m.castShadow = false; k.m.name = `blomma ${i}`; });
-const MOLNEN = [[MOLN1, 0.22, -1.15, 1.05], [MOLN2, 0.16, 1.2, 1.25], [MOLN1, 0.26, -1.6, 2.75], [MOLN2, 0.19, 1.55, 2.05]].map(([m, h, x, y], i) => ({ o: Object.assign(del(m, h * m.image.width / m.image.height, h, x, y, -2.28 - 0.004 * i), { name: `moln ${i}` }), x }));
+// ---- köket (Sanna 2026-12-18: "bowl on a table inside ... light blue wall and dark blue floor, simple table and maybe a window in bg"):
+// ljusblå vägg, mörkblått golv, ett enkelt träbord (skivan i SIDA, där skålen står) och ett fönster med himmel och ett moln ----
+const BRED = 9, HIM = 0.25, BORD = 0.62, VAGG = -0.75;   // bordets höjd (golvet ligger BORD under skivan), väggens z
+const lam = f => new THREE.MeshLambertMaterial({ color: f[0] });   // jämna färger, inget kritkorn (Sanna 2026-12-18: "use more flat bg please")
+const lada = (w, h, d, mat, x, y, z, namn) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; m.name = namn; scen.add(m); return m; };
+{ const v = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 4.2), lam(['#C4E4F7'])); v.position.set(0, SIDA - BORD + 2.1, VAGG); v.receiveShadow = true; v.name = 'väggen'; scen.add(v); }
+{ const g = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 4), lam(['#2F5E9E'])); g.rotation.x = -PI / 2; g.position.set(0, SIDA - BORD, VAGG + 2); g.receiveShadow = true; g.name = 'golvet'; scen.add(g); }
+{ const tra = lam(['#F2D3A2']), ben = lam(['#E2B87E']), [bw, bd, BZ] = [1.5, 0.78, 0.04];
+  lada(bw, 0.05, bd, tra, 0, SIDA - 0.025, BZ, 'bordsskivan');
+  for (const [i, [sx, sz]] of [[-1, -1], [1, -1], [-1, 1], [1, 1]].entries()) lada(0.06, BORD - 0.05, 0.06, ben, sx * (bw / 2 - 0.08), SIDA - 0.05 - (BORD - 0.05) / 2, BZ + sz * (bd / 2 - 0.08), `bordsben ${i}`); }
+const [MOLN1] = await Promise.all([P + 'moln-mellan.png'].map(lad));
+{ const [fx, fy, fw, fh, z] = [-0.42, SIDA + 0.52, 0.62, 0.46, VAGG + 0.004], vit = new THREE.MeshLambertMaterial({ color: '#FBF7EC' });
+  const him = new THREE.Mesh(new THREE.PlaneGeometry(fw, fh), new THREE.MeshLambertMaterial({ color: '#5BBBF3', emissive: '#5BBBF3', emissiveIntensity: 0.15 })); him.position.set(fx, fy, z); him.name = 'fönsterhimmel'; scen.add(him);
+  del(MOLN1, 0.2 * MOLN1.image.width / MOLN1.image.height, 0.2, fx + 0.12, fy + 0.08, z + 0.003).name = 'fönstermoln';
+  const k = 0.035; for (const [w, h, x, y, n] of [[fw + k, k, fx, fy + fh / 2, 'uppe'], [fw + k, k, fx, fy - fh / 2, 'nere'], [k, fh + k, fx - fw / 2, fy, 'vänster'], [k, fh + k, fx + fw / 2, fy, 'höger'], [0.022, fh, fx, fy, 'mitt'], [fw, 0.022, fx, fy, 'tvärs']])
+    lada(w, h, 0.025, vit, x, y, z + 0.012, `fönsterkarm ${n}`);
+  lada(fw + 0.12, 0.03, 0.07, vit, fx, fy - fh / 2 - 0.03, z + 0.035, 'fönsterbräda');
+  scen.traverse(o => { if (o.name.startsWith('fönster')) o.castShadow = false; }); }
 
 // ---- frukterna: urklippen ur assets/rekvisita, ansiktet ritas i kod (som formerna i 085). ans: ansiktets mitt (andel av bilden) och bredd (andel av bildens bredd) ----
 const FRUKT = [
   { n: 'banan', fil: 'banan/cut/banan-v2.png', h: 0.6, ton: '#FCE29A', ans: [0.5, 0.6, 0.28, -0.55] },
-  { n: 'applet', fil: 'applet-rott/cut/applet-rott-v3.png', h: 0.55, ton: '#F8C0B6', ans: [0.5, 0.6, 0.42, 0] },
+  { n: 'applet', fil: 'applet-rott/cut/applet-rott-v3-tunn.png', h: 0.55, ton: '#F8C0B6', ans: [0.5, 0.6, 0.42, 0] },
   { n: 'apelsin', fil: 'apelsin-v2/cut/apelsin-v2.png', h: 0.5, ton: '#FBCB98', ans: [0.48, 0.56, 0.42, 0] },
   { n: 'druvor', fil: 'druvor/cut/druvor.png', h: 0.58, ton: '#DCCAF3', ans: [0.5, 0.5, 0.46, 0] },
   { n: 'vattenmelon', fil: 'vattenmelon/cut/vattenmelon.png', h: 0.5, ton: '#C2E9CF', ans: [0.55, 0.56, 0.36, 0] },
@@ -124,10 +127,7 @@ const TITEL = await titeln(scen, 'Frukten dansar', 0.13, '#FFC928', 10); TITEL.G
 function ritaTitel(s) { TITEL.G.visible = s < 10; if (!TITEL.G.visible) return; for (const { o, i } of TITEL.lista) { const e = studs((s - (i < 7 ? SLAG[1] : SLAG[3]) + 0.1 - 0.05 * (i % 7)) / 0.4); o.visible = e > 0.01; o.position.y = 0.007 * Math.sin(PI * (slag(s) - 0.18 * i)); o.rotation.z = 0.03 * Math.sin(PI * (slag(s) / 2 - 0.2 * i)); o.scale.setScalar(Math.max(0.01, e)); } }
 
 const { ljus } = ljuset(scen, DAGSLJUS), DOF = djupskarpa(SC); ljus.shadow.camera.far = 14; ljus.shadow.camera.updateProjectionMatrix();
-let HDX = 0;
 async function bildruta(t) { const s = t - FORE;
-  SAKER.forEach((k, i) => { k.m.rotation.z = 0.035 * Math.sin(PI * (slag(s) / 2 + i * 0.13)); });
-  { const d = cam.getWorldDirection(v3()); HDX = cam.position.y > 4 ? 0 : 0.85 * (cam.position.x + d.x * (-2.28 - cam.position.z) / d.z); } MOLNEN.forEach(({ o, x }) => { o.position.x = x + HDX; });   // molnen står nästan still i bild (085)
   DANSG.visible = cam.position.y > 4; { const y = DANSG.visible ? DGY : 0; ljus.position.set(-2.2, 4 + y, 3); ljus.target.position.set(0, y, 0); ljus.target.updateMatrixWorld(); }
   ritaTitel(s); frukterna(s); scen.updateMatrixWorld(true); DOF.fokus(KAM.aktiv(t)); DOF.komp.render(); }
 
