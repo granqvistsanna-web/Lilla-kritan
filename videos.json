@@ -2747,9 +2747,11 @@
   "duration": 22.5,
   "rendered": "2026-12-02 15:29",
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/potatis/potatis-liggande.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Gissa Potatis 16:9",
-  "approved": 1797271854295
+  "approved": 1797271854295,
+  "publish": "2027-01-04",
+  "youtube": "https://youtu.be/nJ82SYo5jYI"
  },
  "gissa-jordgubbe": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-jordgubbe-1202-1529.mp4",
