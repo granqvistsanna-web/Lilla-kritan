@@ -1,5 +1,5 @@
 {
- "at": 1797578753,
+ "at": 1797578755,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -145,7 +145,8 @@
   {
    "text": "produktion/fframes-bok/exportera.mjs",
    "vad": "render",
-   "koad": 1797578693
+   "koad": 1797578693,
+   "start": 1797578753
   }
  ]
 }
