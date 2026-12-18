@@ -1,5 +1,5 @@
 {
- "at": 1797577794,
+ "at": 1797577810,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -31,14 +31,6 @@
    "koad": 1797576526,
    "start": 1797577157,
    "slut": 1797577164,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "render",
-   "koad": 1797576536,
-   "start": 1797576551,
-   "slut": 1797576556,
    "kod": 0
   },
   {
@@ -128,7 +120,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797577252,
-   "start": 1797577793
+   "start": 1797577793,
+   "slut": 1797577809,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-prov/bok/three",
