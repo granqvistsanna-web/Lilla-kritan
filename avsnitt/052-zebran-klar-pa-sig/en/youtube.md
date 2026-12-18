@@ -56,3 +56,5 @@ stories for kids, toddler stories, picture book, read aloud, getting dressed, ge
 - Språk: English (US)
 - Synlighet: Public
 - Spellistor: All episodes, Little Animal Stories
+
+**Miniatyr bytt 2026-12-19** i YouTube Studio: `../thumbnail/flow/miniatyr-strimma-en.png` (Flow-bilden 18/12).

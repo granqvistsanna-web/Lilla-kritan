@@ -105,6 +105,8 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | 076 Visiting the Farm Animals | klar (6:35) | `miniatyr-bok-en.png` | `en/youtube.md` | 📅 8 jan 2027 09:00, https://youtu.be/tujPcbs72QM |
 | ABC N (uppladdad 13 dec) | klar (4:27) | `miniatyr-strimma-en.png` (sjuksköterskan) | `en/youtube.md` | 📅 8 jan 2027 17:00, https://youtu.be/3Oe8Vf9Cvwk |
 | Color Songs (mix, 24 min) | klar (24:16), QA ren | `miniatyr-strimma-en.png` (`mix/color-songs-en/thumbnail/`) | `mix/color-songs-en/youtube.md` | ✅ uppladdad 15 dec, offentlig direkt, https://youtu.be/Q-CUuaC9X6s |
+| 081 Little Carrot (uppladdad 19 dec) | klar (2:08), slutrendering 17 dec | `miniatyr-strimma-en.png` ("Learn to Grow") | `en/youtube.md` | 📅 9 jan 2027 09:00, https://youtu.be/9QScWBNyrKU |
+| 082 Tractor Song (uppladdad 19 dec) | klar (1:40), slutrendering 17 dec (omgång 3) | `miniatyr-strimma-en.png` ("Learn About Tractors") | `en/youtube.md` | 📅 9 jan 2027 17:00, https://youtu.be/KNaMRFEYQ6c |
 
 Bilderböckernas engelska miniatyrer har titeln och YouTube-titeln i `verktyg/miniatyr.html` (*… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) och längden ur slutfilmen (4 dec kväll); ändras filmen till en annan hel minut, ändra `tid` och rendera om. Kapitlen börjar med kritan vid 0:00 (introt ingår, YouTube kräver minst 10 s per kapitel).
 
@@ -133,3 +135,6 @@ Bilderböckernas kapitel mäts med whisper på den slutrenderade filmen (introt 
 ## Miniatyrer bytta 2026-12-17
 
 Alla engelska färgsånger och Crayon's ABC på Tiny Crayon TV har fått den nya miniatyren med etiketten "Learn Colors" / "Learn the ABCs" (`miniatyr-strimma-en.png` i respektive mapp), bytt i YouTube Studio, bara miniatyren: 005 (WMbwcv4m798), 006 v2 (fIZkTqJ_X5s), 007 (Is6FrzpEACw), 011 (73jhTv_wBY4), 012 (hTargYWOQLs), 014 (WUNGVpNaPK8), 019 (mO153eXMyN0), ABC A–P (en/youtube.md i varje bokstav) och mixarna ABC A–H (nWhbEMQwc_g) och I–P (LmNomeKVxDE). De offentliga är kontrollerade mot YouTubes bild; de schemalagda är kontrollerade mot bilden i Studio samma dag. 081-en och 082-en är inte uppladdade än och ska ha etiketten när de laddas upp. En andra "The Brown Song" (3xM0aHm81gs, björnen) ligger kvar med den gamla miniatyren.
+
+
+**Nya Flow-miniatyrer 19 dec 2026** (`thumbnail/flow/miniatyr-strimma-en.png`), bytta i Studio, bara miniatyren: 003 (Rzbb1gUDE0Q), 007 (Is6FrzpEACw), 031 (fWWxEpHe9Mc), 033 (a72-ZAC9Fpg), 052 (k6YTgE3N7_o), 055 (0UNggw9j9vM). Mix-10:s engelska Flow-bild ("All Color Songs", 36 min) är inte använd: Color Songs-mixen på kanalen (Q-CUuaC9X6s) är 24 min.

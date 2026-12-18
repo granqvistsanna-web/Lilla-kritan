@@ -51,3 +51,5 @@ kids songs, toddler songs, songs for toddlers, nursery songs, sing along, brush 
 - Språk: English (US)
 - Synlighet: Schemalagd 17 dec 2026 09:00
 - Spellistor: All episodes, Kids songs
+
+**Miniatyr bytt 2026-12-19** i YouTube Studio: `../thumbnail/flow/miniatyr-strimma-en.png` (Flow-bilden 18/12).

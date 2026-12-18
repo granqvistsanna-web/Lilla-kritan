@@ -48,3 +48,5 @@ kids songs, toddler songs, songs for toddlers, nursery songs, sing along, bus so
 - Språk: English (US)
 - Synlighet: Public
 - Spellistor: All episodes, Kids songs, Cars, buses and boats
+
+**Miniatyr bytt 2026-12-19** i YouTube Studio: `../thumbnail/flow/miniatyr-strimma-en.png` (Flow-bilden 18/12).

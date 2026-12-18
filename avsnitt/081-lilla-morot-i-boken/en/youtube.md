@@ -1,6 +1,6 @@
 # YouTube (engelska) – Avsnitt 081 Little Carrot
 
-**Utkast 2026-12-17, skrivet av Claude ur `en/sang.md` och den svenska `youtube.md`. Inte uppladdad än.**
+**Uppladdad 2026-12-19, schemalagd 9 jan 2027 09:00: https://youtu.be/9QScWBNyrKU** (Tiny Crayon TV, kontrollerad i Studio). Miniatyr `thumbnail/miniatyr-strimma-en.png` med etiketten, gjord för barn, engelska (USA), 25 taggar, spellistor All episodes och Kids songs. Texten är utkastet från 17/12 oförändrad (kapitlen stämmer med whisper-tiderna i `en/sang.md`).
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-081-en.mp4` (2:08, sången 2:01 + prenumerera-kortet). Miniatyr: `thumbnail/miniatyr-strimma-en.png`. Ställ in **Yes, it's made for kids**, English (US).
 
@@ -48,4 +48,4 @@ kids songs, toddler songs, songs for toddlers, nursery songs, sing along, planti
 - Målgrupp: Yes, it's made for kids
 - Språk: English (US)
 - Spellistor: All episodes och Kids songs
-- Synlighet: Sanna väljer
+- Synlighet: schemalagd offentlig 9 jan 2027 09:00

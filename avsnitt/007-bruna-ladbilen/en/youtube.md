@@ -51,3 +51,5 @@ kids songs, toddler songs, songs for toddlers, nursery songs, sing along, learn 
 - Målgrupp: Yes, it's made for kids
 - Språk: English
 - Synlighet: Public
+
+**Miniatyr bytt 2026-12-19** i YouTube Studio: `../thumbnail/flow/miniatyr-strimma-en.png` (Flow-bilden 18/12).
