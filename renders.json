@@ -1,14 +1,6 @@
 {
- "at": 1797575747,
+ "at": 1797575755,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797550414,
-   "start": 1797554858,
-   "slut": 1797554903,
-   "kod": 0
-  },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "render",
    "koad": 1797575745,
-   "start": 1797575745
+   "start": 1797575745,
+   "slut": 1797575755,
+   "kod": 0
   }
  ]
 }
