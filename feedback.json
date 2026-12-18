@@ -24509,9 +24509,10 @@
   "sec": 30,
   "tags": [],
   "note": "more space vbetween sandlåda and rutch kana and dont have leo stand in the way",
-  "fixed": false,
+  "fixed": true,
   "at": 1797582028976,
-  "render": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)"
+  "render": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)",
+  "fixedAt": 1797606111931
  },
  "2br29lo9famxspxyoe": {
   "ep": "091",
