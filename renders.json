@@ -1,5 +1,5 @@
 {
- "at": 1797627572,
+ "at": 1797627573,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797627571
+   "koad": 1797627571,
+   "start": 1797627571
   }
  ]
 }
