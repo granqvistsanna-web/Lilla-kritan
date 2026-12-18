@@ -1,14 +1,6 @@
 {
- "at": 1797576492,
+ "at": 1797576503,
  "jobb": [
-  {
-   "text": "avsnitt/067-grodan-och-badbollen-i-boken/film/satt-ihop.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1797561396,
-   "start": 1797561396,
-   "slut": 1797561494,
-   "kod": 0
-  },
   {
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "render",
    "koad": 1797575966,
-   "start": 1797576492
+   "start": 1797576492,
+   "slut": 1797576503,
+   "kod": 0
   },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
