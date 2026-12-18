@@ -1,5 +1,5 @@
 {
- "at": 1797623417,
+ "at": 1797623599,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1797615073,
    "start": 1797615073,
    "slut": 1797615182,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/bondgarden/anka/anka-liggande-mix-ljud.mp4",
-   "vad": "render",
-   "koad": 1797615131,
-   "start": 1797615131,
-   "slut": 1797615150,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797623199,
-   "start": 1797623199
+   "start": 1797623199,
+   "slut": 1797623598,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
