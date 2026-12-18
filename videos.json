@@ -18801,5 +18801,13 @@
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/fframes/prov/sandlada-3-35.mp4",
   "status": "granska",
   "name": "091 Sandlådan 3:35–3:42"
+ },
+ "MIX-leka": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-leka-1218-2117.mp4",
+  "duration": 2857.4,
+  "rendered": "2026-12-18 21:21 (47:37. 021 böcker, Gissa före saken, sånger 008, 085, 094, 089. 091, 094 och tittut fordon är förhandsvisningar, 100 bara --snabb)",
+  "file": "produktion/youtube/mix/leka-mix/leka-mix-utkast.mp4",
+  "status": "granska",
+  "name": "Mix: Leka med djuren (utkast 1)"
  }
 }
