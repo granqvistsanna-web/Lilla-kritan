@@ -1,14 +1,6 @@
 {
- "at": 1797624847,
+ "at": 1797624855,
  "jobb": [
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/fframes",
-   "vad": "render",
-   "koad": 1797620420,
-   "start": 1797620420,
-   "slut": 1797620600,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
    "vad": "render",
    "koad": 1797624845,
-   "start": 1797624845
+   "start": 1797624845,
+   "slut": 1797624854,
+   "kod": 0
   }
  ]
 }
