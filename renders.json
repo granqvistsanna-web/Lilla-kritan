@@ -1,14 +1,6 @@
 {
- "at": 1797611059,
+ "at": 1797611117,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797606056,
-   "start": 1797606057,
-   "slut": 1797606068,
-   "kod": 0
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -93,7 +85,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "förhandsvisning",
    "koad": 1797610048,
-   "start": 1797610048
+   "start": 1797610048,
+   "slut": 1797611117,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
