@@ -1,14 +1,6 @@
 {
- "at": 1797577096,
+ "at": 1797577110,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797575837,
-   "start": 1797575837,
-   "slut": 1797575846,
-   "kod": 0
-  },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
@@ -45,7 +37,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "render",
    "koad": 1797575968,
-   "start": 1797577095
+   "start": 1797577095,
+   "slut": 1797577109,
+   "kod": 0
   },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
