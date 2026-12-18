@@ -97,6 +97,8 @@ pub struct Frukten {
     angen: Vec<NodeId>,
     dans: Vec<Dans>,
     i_skalen: Vec<(NodeId, Vec3, Dans)>,
+    /// kopiorna i skålen (två jordgubbar, ett äpple, en apelsin): följer sin tvilling ut och hem, så att skålen blir tom (granskning 2)
+    extra: Vec<(NodeId, Vec3, usize)>,
     skalen: NodeId,
     moln: Vec<(NodeId, f32)>,
     blommor: Vec<NodeId>,
@@ -125,6 +127,7 @@ impl Frukten {
             let b = image::imageops::flip_vertical(&Varld::bild(&data, v.json["extra"][format!("skål {i} blund")].as_str().unwrap()));
             (id, v.scen[id].position, Dans { id, oppen: v.scen[id].as_mesh().unwrap().material.map.clone().unwrap(), blund: Arc::new(Texture::from_rgba8(b.width(), b.height(), b.as_raw(), true)) })
         }).collect();
+        let extra = alla("extra i skålen").into_iter().zip([7usize, 7, 1, 2]).map(|(id, tv)| (id, v.scen[id].position, tv)).collect();
         let moln = alla("moln").into_iter().map(|id| (id, v.scen[id].position.x)).collect();
 
         // bilderna: raka klipp på slaget, en lugn åkning i varje (frukten.js KAMERA)
@@ -153,16 +156,18 @@ impl Frukten {
             let a = vy(-0.4 * r, 0.24, 1.7, 12. * r, 0.06);   // låg åkning längs de fyra
             bilder.push(Bild { t0: t(takt.d(k) + 8.), fran: a, till: vy(0.4 * r, 0.24, 1.7, -12. * r, 0.06), vad: Vad::Grupp(g) }); }
         // raden (granskningen): en låg åkning längs raden till "stora", sedan hela raden nära nog att se storlekarna, närbild på "upp på tå"
-        bilder.push(Bild { t0: t(takt.d(11) - 1.), fran: vy(-0.75, 0.2, 1.7, 10., 0.1), till: vy(0.75, 0.2, 1.7, -10., 0.1), vad: Vad::Rad });
+        bilder.push(Bild { t0: t(takt.d(11) - 1.), fran: vy(-0.5, 0.2, 1.9, 10., 0.1), till: vy(0.5, 0.2, 1.9, -10., 0.1), vad: Vad::Rad });
         let stora = t(takt.slag(takt.o("stora")).floor());
-        bilder.push(Bild { t0: stora, fran: vy(-0.1, 0.1, 3.0, -4., 0.15), till: vy(-0.1, 0.1, 2.85, 4., 0.15), vad: Vad::Rad });
+        bilder.push(Bild { t0: stora, fran: vy(-0.1, 0.18, 2.65, -4., 0.04), till: vy(-0.1, 0.18, 2.55, 4., 0.04), vad: Vad::Rad });
         let ta = t(takt.slag(takt.o("upp_pa_ta")).floor());
-        bilder.push(Bild { t0: ta, fran: vy(0.25, 0.22, 1.5, -8., 0.0), till: vy(0.25, 0.22, 1.35, 6., 0.04), vad: Vad::Rad });
+        bilder.push(Bild { t0: ta, fran: vy(0.5, 0.24, 1.75, -8., 0.02), till: vy(0.5, 0.24, 1.6, 6., 0.05), vad: Vad::Rad });
         bilder.push(Bild { t0: t(takt.d(12) - 2.), fran: vy(-0.55, 0.2, 1.8, -8., 0.1), till: vy(0.1, 0.2, 1.8, 6., 0.1), vad: Vad::Alla });
-        bilder.push(Bild { t0: t(takt.d(12) + 8.), fran: vy(0.5, 0.2, 1.8, 8., 0.12), till: vy(-0.1, 0.1, 2.9, -6., 0.2), vad: Vad::Alla });
+        bilder.push(Bild { t0: t(takt.d(12) + 8.), fran: vy(0.5, 0.2, 1.8, 8., 0.12), till: vy(-0.1, 0.18, 2.6, -6., 0.05), vad: Vad::Alla });
         bilder.push(Bild { t0: t(takt.d(HEM)), fran: KORG, till: KORG.mot(5., 0.9, 0.), vad: Vad::Angen });
         bilder.push(Bild { t0: takt.o("kikar") - 1.6, fran: KORG.mot(5., 0.9, 0.), till: KORGN, vad: Vad::Angen });
         bilder.push(Bild { t0: takt.o("kikar") + 0.4, fran: KORGN, till: KORGN.mot(6., 0.9, 0.), vad: Vad::Angen });   // långsam push in i slutet (granskningen)
+        let hej = t(takt.slag(takt.o("hej_da")).floor());   // nära på "hej då", så att det syns när ögonen sluts (granskning 2)
+        bilder.push(Bild { t0: hej, fran: vy(0., 0.3, 1.1, -4., 0.18), till: vy(0., 0.3, 0.95, 4., 0.15), vad: Vad::Angen });
         bilder.sort_by(|a, b| a.t0.total_cmp(&b.t0));
 
         // ljudet: sången hel (som frukten.js bädden), plopp när en frukt hoppar ur skålen och när den landar hemma, fågelkvitter mycket lågt
@@ -173,7 +178,7 @@ impl Frukten {
         for i in 0..8 { lj.push(serde_json::json!({ "t": t(takt.d(HEM) + 2. + 0.5 * i as f32), "fil": f("pop/pop-2"), "vol": 0.18 })); }
         let ljud = ljud::las(&serde_json::Value::Array(lj).to_string(), ROT);
 
-        Frukten { iris: sang - 3.35, ljud, renderer: bild::renderer(), bilder, dansgrupp, botten: v.hitta("botten"), angen, dans, i_skalen, skalen: v.hitta("skålen"), moln,
+        Frukten { iris: sang - 3.35, ljud, renderer: bild::renderer(), bilder, dansgrupp, botten: v.hitta("botten"), angen, dans, i_skalen, extra, skalen: v.hitta("skålen"), moln,
             blommor: alla("blomma"), bokstaver, scen: v.scen, takt }
     }
 
@@ -201,7 +206,7 @@ impl Frukten {
         let sida = (PI * xb / 2.).sin();
         let dx = 0.34 * h * k * steg * sida;
         let vick = if n.rem_euclid(2) == 0 { 1. } else { -1. } * (1. - (-8. * u).exp());
-        y += 0.22 * h * studsa * (PI * u).sin().powf(0.8) + 0.06 * h * upp * (PI * u).sin();
+        y += 0.22 * h * studsa * (PI * u).sin().powf(0.8) + 0.06 * h * upp * (PI * u).sin() + 0.05 * h * strack;   // upp på tå lyfter också
         let rot = -0.07 * sv - 0.24 * steg * (PI * xb / 2.).cos() + 0.32 * vicka * vick;
         let st = 0.16 * upp;
         let d = &self.dans[i]; let n_ = &mut s[d.id];
@@ -265,6 +270,7 @@ impl Frukten {
             let blunda = t > tk.t(tk.slag(hej) + 3. + j as f32) || (t + 1.3 * j as f32).rem_euclid(4.1) < 0.13;
             if let Some(m) = s[id].material_mut() { let b = if blunda { &dn.blund } else { &dn.oppen }; m.map = Some(b.clone()); m.emissive_map = Some(b.clone()); }
             s[id].visible = synlig && !pa_botten; s[id].position = p; s[id].scale = Vec3::splat(sk);
+            for &(eid, e0, tv) in &self.extra { if tv == j { s[eid].visible = synlig && !pa_botten; s[eid].position = e0 + (p - p0); } }
         }
 
         // tonbottnarna
@@ -304,10 +310,10 @@ impl Frukten {
                     let stor = [0, 4, 6].contains(&f); let liten = [1, 3, 7].contains(&f);
                     let hopp = if stor { vec![tk.slag(tk.o("stort_hopp")) + 0.5, tk.slag(os) + 0.5] } else { vec![tk.slag(tk.o("stort_hopp")) + 0.5] };
                     let k = RADK * if stor { 1. + 0.25 * vara(os) } else if liten { 1. - 0.2 * vara(om) } else { 1. };
-                    self.dansa(&mut s, f, t, RADX[f], k, &hopp, &[], 2. * st, 0.3);
+                    self.dansa(&mut s, f, t, RADX[f], k, &hopp, &[], 2.5 * st, 0.3);
                 }
                 farg = ton(5);
-                for (o, f) in [(os, 4), (om, 7), (ot, 6)] { if t >= o { farg = Rgb(farg.0.lerp(ton(f).0, mjuk((t - o) / 0.35))); } }
+                for (o, f) in [(os, 4), (om, 7), (ot, 6)] { if t >= o { farg = ton(f); } }   // rakt byte på ordet: en mjuk toning grön → rosa gick genom grått (granskning 2)
             }
             _ => {}
         }
