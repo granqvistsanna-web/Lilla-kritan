@@ -1,0 +1,29 @@
+02-vem-gommer-sig-bakom  [curious] Vem gömmer sig bakom trädet?
+03-tittut-det-ar-lammet  [happy] Tittut! Det är lammet!
+04-och-tittut  [playful] Och … tittut!
+05-hej-lammet  [warm] Hej, lammet!
+06-vem-ar-det-som  [curious] Vem är det som piper?
+07-det-ar-en-liten  [happy] Det är en liten fågel!
+08-fageln-vill-ocksa-leka  [warm] Fågeln vill också leka.
+09-ett-trad-tva-trad  [happy] Ett träd. Två träd. Tre träd!
+10-var-ar-fageln  [curious] Var är fågeln?
+11-inte-dar  [playful] Inte där!
+12-dar-tittut-fageln  [happy] Där! Tittut, fågeln!
+13-ser-du-lammet  [curious] Ser du lammet?
+13b-dar-ar-lammet-svansen  [happy] Där är lammet! Svansen syntes!
+14-oj-det-regnar  [warm] Oj. Det regnar.
+15-ar-du-blot-lammet  [curious] Är du blöt, lammet?
+16-vad-ritar-kritan  [curious] Vad ritar kritan?
+17-ett-paraply-tack-kritan  [happy] Ett paraply! Tack, kritan!
+18-ska-fageln-ocksa-vara  [curious] Ska fågeln också vara under paraplyet?
+19-lammet-delar-vad-snallt  [warm] Lammet delar. Vad snällt!
+21-regnet-ar-slut-och  [happy] Regnet är slut! Och kritan ritar …
+22-en-regnbage  [happy] En regnbåge!
+23-ah-vilken-harlig-skogsdag  [warm] Åh, vilken härlig skogsdag!
+24-vad-sa-du-lammet  [curious] Vad sa du, lammet? Ska du leka tittut en gång till?
+25-ja-gor-det  [happy] Ja, gör det!
+26-da-sager-vi-hej  [warm] Då säger vi hej då.
+27-hej-da-fageln  [warm] Hej då, fågeln!
+28-hej-da-regnbagen  [happy] Hej då, regnbågen!
+29-hej-da-skogen  [warm] Hej då, skogen!
+30-tittut-hej-da-lammet  [happy] Tittut! Hej då, lammet! Vi ses!
