@@ -24610,9 +24610,10 @@
   "sec": 16,
   "tags": [],
   "note": "this needs a bit work to fit",
-  "fixed": false,
+  "fixed": true,
   "at": 1797590020798,
-  "render": "2026-12-18 08:09"
+  "render": "2026-12-18 08:09",
+  "fixedAt": 1797605822677
  },
  "q39of8mcysmxt2f4bd": {
   "ep": "098",
