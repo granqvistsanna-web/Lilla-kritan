@@ -1,5 +1,5 @@
 {
- "at": 1797601069,
+ "at": 1797601070,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/far/far-liggande-mix-ljud-en.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "kort bit",
-   "koad": 1797601068
+   "koad": 1797601068,
+   "start": 1797601069
   }
  ]
 }
