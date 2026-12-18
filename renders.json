@@ -1,5 +1,5 @@
 {
- "at": 1797629555,
+ "at": 1797629557,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797629555
+   "koad": 1797629555,
+   "start": 1797629555
   }
  ]
 }
