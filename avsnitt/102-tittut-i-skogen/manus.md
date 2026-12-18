@@ -10,7 +10,7 @@ Grind 1 godkänd 2026-12-18. Byggt på skogsprovet `produktion/three-rum/skogen-
 |---|---|---|
 | 1 · Manus | ✅ Sanna 2026-12-18 (*"Godkänn, spela in"*) | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | – Paraplyet finns (`rekvisita/paraply.md`, bokens version ur 078). Fågeln saknas (öppen fråga 1). Regnet och regnbågen görs i kod | [`bildlista.md`](bildlista.md) |
-| 3 · Röst | ⏳ Inspelad 2026-12-18: Eleven v4, Malin, hela manuset i **en** tagning (`tagning-1.mp3`, 54,6 s), delad i 29 filer. Whisper hör alla rader, inga filer börjar eller slutar mitt i ett ord. Att lyssna på: rad 12 hörs som *"Titta ut"*, rad 18 som *"parapriet"* (kan vara whisper). Väntar på Sanna | `produktion/ljud-original/roster/tittut-i-skogen/tagning-1.mp3`, `assets/ljud/roster/tittut-i-skogen/`, [`ljud/provlyssna-102-rost.m4a`](ljud/provlyssna-102-rost.m4a) |
+| 3 · Röst | ✅ Sanna 2026-12-19 (*"Rösten OK"*), också rad 12 och 18 som de är. Inspelad 2026-12-18: Eleven v4, Malin, hela manuset i **en** tagning (`tagning-1.mp3`, 54,6 s), delad i 29 filer. Whisper hör alla rader, inga filer börjar eller slutar mitt i ett ord. Att lyssna på: rad 12 hörs som *"Titta ut"*, rad 18 som *"parapriet"* (kan vara whisper) | `produktion/ljud-original/roster/tittut-i-skogen/tagning-1.mp3`, `assets/ljud/roster/tittut-i-skogen/`, [`ljud/provlyssna-102-rost.m4a`](ljud/provlyssna-102-rost.m4a) |
 | 4 · Ljud | – Allt finns i banken (se *Rader*) | |
 | 5 · Animatik | – | |
 | 6 · Scenen | – Byggs vidare ur skogsprovet | |
