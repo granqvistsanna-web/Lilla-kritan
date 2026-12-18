@@ -1,5 +1,5 @@
 {
- "at": 1797592800,
+ "at": 1797592832,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/fframes/facit099.mjs",
@@ -126,6 +126,11 @@
    "vad": "render",
    "koad": 1797592799,
    "start": 1797592799
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
+   "vad": "kontroll",
+   "koad": 1797592832
   }
  ]
 }
