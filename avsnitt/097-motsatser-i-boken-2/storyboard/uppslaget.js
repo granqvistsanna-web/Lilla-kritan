@@ -68,3 +68,16 @@ export async function byggLekplatsen(SC) {
   };
   return { ...U, K, GARD, SAND, RUTSCH, SOL, SOLK, SOLBILD, VY };
 }
+
+// fframes (produktion/fframes-bok/exportera.mjs): uppslaget med namn på korten som fälls (boken.js KORTEN), solen på pärmen och
+// kritans solkontur (döljs i Rust, kritan ritar den), och ljuset (BONDGARD, som boken.js) som exporten ska bygga
+async function byggUppslaget097(scen) {
+  const { BONDGARD } = await import('/produktion/three-rum/popupbok/uppslag.js');
+  const U = await byggLekplatsen({ scen });
+  U.SOL.name = 'solen'; U.SOLK.name = 'solkontur';
+  // 075:s kort som byggLekplatsen döljer (ladan, djuren, traktorn …): glTF har ingen synlighet, så de tas bort ur scenen
+  const bort = []; scen.traverse(o => { if (!o.visible) bort.push(o); }); for (const o of bort) o.parent?.remove(o);
+  const KORT = [...U.BAK.map((k, i) => [`bak-${i}`, k]), ...U.GARD.map((k, i) => [`gard-${i}`, k]), ['sand', U.SAND], ['rutsch', U.RUTSCH]];
+  return { ...U, KORT, LJUS: BONDGARD, MARK: scen.getObjectByName('sidan') };
+}
+export { byggUppslaget097 as byggUppslaget };

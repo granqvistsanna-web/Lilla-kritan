@@ -457,4 +457,11 @@ const EXTRA = [
   e_(S('02'), 'lekplatsljud/lekplatsljud-1', 0.25, { langd: DURATION - S('02'), loop: true, fadeIn: 2, fade: 2.5 }),
 ];
 window.MOTSATS097 = { GRAB, BETT, GONE, F2, EBETT, GONE2, AKEN, SOLF, GLF, HUVUD, NERSN, SITTE };
+// fframes (avsnitt/097-…/fframes/facit097.mjs): det Rust läser ur three.js en gång: rännan som punkter (CatmullRom med båglängd), glassens bilder och
+// rutor, figurernas mått, och scenen och kameran för jämförelsebilderna
+window.SCEN = scen; window.CAM = cam;
+window.FF097 = () => { const png = c => { const d = duk(c.width, c.height); d.getContext('2d').drawImage(c, 0, 0); return d.toDataURL('image/png'); };
+  const N = 400, ranna = Array.from({ length: N + 1 }, (_, i) => { const u = i / N, q = RANNA.getPointAt(u), tg = RANNA.getTangentAt(u); return [q.x, q.y, tg.x, tg.y]; });
+  return { ranna, glast: [GLAST.image.width, GLAST.image.height], gr: GR, gk: GK, ele: { E: ELE.E, fot: ELE.L.FOTTER }, kyc: { E: KYC.E, fot: KYC.L.FOTTER }, gvis: GVIS,
+    bilder: { 'glass-trim': png(GLAST.image), 'sol-ansikte': png(U.SOLBILD) } }; };
 starta(RD, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: VOL, matta: ['lekplatsljud/lekplatsljud-1', 0], RIT: KR.RIT, extra: EXTRA });

@@ -282,7 +282,7 @@ export function ljuset(scen, { himmel = NYLJUS ? ['#FFF6E7', '#C8A37A', 1.9] : [
     for (const [x, y, r] of [[170, 130, 80], [260, 110, 95], [350, 135, 75], [230, 150, 70]]) { const g = q.createRadialGradient(x, y, 0, x, y, r);
       g.addColorStop(0, 'rgba(20,40,70,0.55)'); g.addColorStop(1, 'rgba(20,40,70,0)'); q.fillStyle = g; q.fillRect(0, 0, 512, 256); }
     const moln = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, opacity: molnA, depthWrite: false }));
-    moln.rotation.x = -Math.PI / 2; moln.renderOrder = 1; scen.add(moln);
+    moln.rotation.x = -Math.PI / 2; moln.renderOrder = 1; moln.name = 'molnskugga'; scen.add(moln);
     FORE.push(() => { moln.position.set(0.5 * Math.sin(2 * Math.PI * TID / 70 + 0.6), SIDA + 0.0006, 0.05 + 0.25 * Math.sin(2 * Math.PI * TID / 110)); moln.updateMatrixWorld(); });
   }
   return { hemi, ljus };

@@ -1,0 +1,3567 @@
+{
+ "s": 0.5,
+ "fall": [
+  {
+   "n": "neutral",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": 0,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 0.75,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "armar": [
+     8,
+     8
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ]
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "glad",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": -2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1.3,
+    "leBred": 1.15,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "armar": [
+     16,
+     16
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "glad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "jatteglad",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": 0,
+    "glad": [
+     1,
+     1
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     22,
+     20,
+     1,
+     456
+    ],
+    "oron": [
+     -8,
+     -8
+    ],
+    "armar": [
+     40,
+     40
+    ],
+    "luta": 0,
+    "strack": 1.03,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "jätteglad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "mums",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": -2,
+    "glad": [
+     1,
+     1
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     8,
+     9,
+     0,
+     456
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "armar": [
+     10,
+     10
+    ],
+    "luta": 3,
+    "strack": 1.01,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0.8,
+     0.75,
+     130
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "mums"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "nyfiken",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     11,
+     -2
+    ],
+    "ogonY": 0,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0.9,
+    "brynY": [
+     0,
+     -8
+    ],
+    "brynV": 0,
+    "kind": 0.75,
+    "le": 0.6,
+    "leBred": 0.8,
+    "leX": 4,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -2,
+     10
+    ],
+    "armar": [
+     8,
+     8
+    ],
+    "luta": 5,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "nyfiken"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "forvanad",
+   "f": {
+    "ogonS": [
+     1.2,
+     1.16
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": 0,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 1,
+    "brynY": [
+     -12,
+     -12
+    ],
+    "brynV": 0,
+    "kind": 0.6,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     9,
+     11,
+     0,
+     466
+    ],
+    "oron": [
+     -9,
+     -9
+    ],
+    "armar": [
+     22,
+     22
+    ],
+    "luta": 0,
+    "strack": 1.04,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "förvånad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "skrattar",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": -2,
+    "glad": [
+     1,
+     1
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     30,
+     30,
+     1,
+     456
+    ],
+    "oron": [
+     -10,
+     -10
+    ],
+    "armar": [
+     30,
+     30
+    ],
+    "luta": -3,
+    "strack": 1.04,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "skrattar"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "blink",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": -2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0.7,
+     0.4
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1.3,
+    "leBred": 1.15,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "armar": [
+     16,
+     16
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "glad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     30,
+     30
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "sover",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": 4,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 0.85,
+    "le": 0.5,
+    "leBred": 0.7,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     18,
+     18
+    ],
+    "armar": [
+     0,
+     0
+    ],
+    "luta": 0,
+    "strack": 0.97,
+    "sov": 1,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "sover"
+   },
+   "p": {
+    "luta": 4,
+    "rikt": 0,
+    "upp": -0.6,
+    "bred": 0.04,
+    "strack": -0.03,
+    "sank": 56,
+    "armar": [
+     -95,
+     -95
+    ],
+    "fram": [
+     1,
+     1
+    ],
+    "oron": [
+     10,
+     10
+    ],
+    "benFram": 0,
+    "ben": [
+     40,
+     40
+    ],
+    "benY": [
+     -40,
+     -40
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 58,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "upp",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     11,
+     -2
+    ],
+    "ogonY": 0,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0.9,
+    "brynY": [
+     0,
+     -8
+    ],
+    "brynV": 0,
+    "kind": 0.75,
+    "le": 0.6,
+    "leBred": 0.8,
+    "leX": 4,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -2,
+     10
+    ],
+    "armar": [
+     8,
+     8
+    ],
+    "luta": 5,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "nyfiken"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 1,
+    "bred": 0,
+    "strack": 0.02,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "hurra",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": 0,
+    "glad": [
+     1,
+     1
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     22,
+     20,
+     1,
+     456
+    ],
+    "oron": [
+     -8,
+     -8
+    ],
+    "armar": [
+     40,
+     40
+    ],
+    "luta": 0,
+    "strack": 1.03,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "jätteglad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0.03,
+    "sank": 0,
+    "armar": [
+     70,
+     70
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     -6,
+     -6
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "sitter",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": -2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1.3,
+    "leBred": 1.15,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "armar": [
+     16,
+     16
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "glad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0.03,
+    "strack": 0,
+    "sank": 48,
+    "armar": [
+     6,
+     6
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     40,
+     40
+    ],
+    "benY": [
+     -40,
+     -40
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "haller",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": -2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1.3,
+    "leBred": 1.15,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "armar": [
+     16,
+     16
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "glad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0.3,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     10,
+     -85
+    ],
+    "fram": [
+     0,
+     1
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 40,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "pekar",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": 0,
+    "glad": [
+     1,
+     1
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     22,
+     20,
+     1,
+     456
+    ],
+    "oron": [
+     -8,
+     -8
+    ],
+    "armar": [
+     40,
+     40
+    ],
+    "luta": 0,
+    "strack": 1.03,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "jätteglad"
+   },
+   "p": {
+    "luta": 1,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     70
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 2.5,
+    "bada": 0
+   }
+  },
+  {
+   "n": "rikt+",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     11,
+     -2
+    ],
+    "ogonY": 0,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0.9,
+    "brynY": [
+     0,
+     -8
+    ],
+    "brynV": 0,
+    "kind": 0.75,
+    "le": 0.6,
+    "leBred": 0.8,
+    "leX": 4,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -2,
+     10
+    ],
+    "armar": [
+     8,
+     8
+    ],
+    "luta": 5,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "nyfiken"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0.6,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "rikt-",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": -2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1.3,
+    "leBred": 1.15,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "armar": [
+     16,
+     16
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "glad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": -0.6,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "rikt-bada",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": -2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1.3,
+    "leBred": 1.15,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "armar": [
+     16,
+     16
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "glad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": -0.6,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     25,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 1
+   }
+  },
+  {
+   "n": "luta",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     11,
+     -2
+    ],
+    "ogonY": 0,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0.9,
+    "brynY": [
+     0,
+     -8
+    ],
+    "brynV": 0,
+    "kind": 0.75,
+    "le": 0.6,
+    "leBred": 0.8,
+    "leX": 4,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -2,
+     10
+    ],
+    "armar": [
+     8,
+     8
+    ],
+    "luta": 5,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "nyfiken"
+   },
+   "p": {
+    "luta": 1.5,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     4,
+     -4
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 4.5,
+    "bada": 0
+   }
+  },
+  {
+   "n": "boj",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": -2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1.3,
+    "leBred": 1.15,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "armar": [
+     16,
+     16
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "glad"
+   },
+   "p": {
+    "luta": -1.5,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     -4,
+     4
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": -4.5,
+    "bada": 0
+   }
+  },
+  {
+   "n": "steg0",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     5,
+     0
+    ],
+    "ogonY": -1.2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 0.9,
+    "le": 1.18,
+    "leBred": 1.0899999999999999,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -2.4,
+     -2.4
+    ],
+    "armar": [
+     12.8,
+     12.8
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ]
+   },
+   "p": {
+    "luta": 2.7381884237147545,
+    "rikt": 1,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     3.0187585457922412,
+     2.059907468583835
+    ],
+    "benFram": 0,
+    "ben": [
+     10.952753694859018,
+     10.952753694859018
+    ],
+    "benY": [
+     0,
+     -27.381884237147545
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": -8.214565271144263,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 1,
+    "sving": 0.6845471059286886,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 3.5,
+    "bada": 0
+   },
+   "gen": [
+    "steg",
+    0.1,
+    1,
+    1
+   ]
+  },
+  {
+   "n": "steg1",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     -5,
+     0
+    ],
+    "ogonY": -1.2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 0.9,
+    "le": 1.18,
+    "leBred": 1.0899999999999999,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -2.4,
+     -2.4
+    ],
+    "armar": [
+     12.8,
+     12.8
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ]
+   },
+   "p": {
+    "luta": 1.9270146964068624,
+    "rikt": -1,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     -1.8386912674510103,
+     -3.806663161198884
+    ],
+    "benFram": 0,
+    "ben": [
+     7.70805878562745,
+     7.70805878562745
+    ],
+    "benY": [
+     0,
+     -19.270146964068623
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": -5.781044089220587,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 1,
+    "sving": 0.4817536741017156,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": -3.5,
+    "bada": 0
+   },
+   "gen": [
+    "steg",
+    0.35,
+    1,
+    -1
+   ]
+  },
+  {
+   "n": "steg2",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     4,
+     0
+    ],
+    "ogonY": -1.2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 0.9,
+    "le": 1.18,
+    "leBred": 1.0899999999999999,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -2.4,
+     -2.4
+    ],
+    "armar": [
+     12.8,
+     12.8
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ]
+   },
+   "p": {
+    "luta": -2.701849361606449,
+    "rikt": 0.5,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     1.9054960220445818,
+     1.1421740379399183
+    ],
+    "benFram": 0,
+    "ben": [
+     -10.807397446425796,
+     -10.807397446425796
+    ],
+    "benY": [
+     -27.01849361606449,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": -8.105548084819347,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0.5,
+    "sving": -0.6754623404016122,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 1.75,
+    "bada": 0
+   },
+   "gen": [
+    "steg",
+    0.55,
+    0.8,
+    0.5
+   ]
+  },
+  {
+   "n": "spring",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     6.5,
+     0
+    ],
+    "ogonY": -1.2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 0.9,
+    "le": 1.18,
+    "leBred": 1.0899999999999999,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -2.4,
+     -2.4
+    ],
+    "armar": [
+     12.8,
+     12.8
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ]
+   },
+   "p": {
+    "luta": -1.2931874132572478,
+    "rikt": 1,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     -3.6252577510117794,
+     -2.1116527603959234
+    ],
+    "benFram": 0,
+    "ben": [
+     -5.172749653028991,
+     -5.172749653028991
+    ],
+    "benY": [
+     -12.931874132572478,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": -3.8795622397717437,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 1,
+    "sving": -0.32329685331431196,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 3.5,
+    "bada": 0
+   },
+   "gen": [
+    "steg",
+    0.8,
+    1.3,
+    1
+   ]
+  },
+  {
+   "n": "strack",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     3
+    ],
+    "ogonY": 0,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0.66,
+     0.66
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 0.7,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     10,
+     13,
+     0,
+     468
+    ],
+    "oron": [
+     16,
+     16
+    ],
+    "armar": [
+     2,
+     2
+    ],
+    "luta": 3,
+    "strack": 0.97,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "sömnig"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0.04,
+    "sank": -6,
+    "armar": [
+     30,
+     30
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     -5,
+     -5
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0.06,
+     0.06
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "bred",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": -2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1.3,
+    "leBred": 1.15,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "armar": [
+     16,
+     16
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "glad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0.06,
+    "strack": -0.04,
+    "sank": 10,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "magen",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": -2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1.3,
+    "leBred": 1.15,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "armar": [
+     16,
+     16
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "glad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     -95,
+     -95
+    ],
+    "fram": [
+     1,
+     1
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 58,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "klapp",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": 0,
+    "glad": [
+     1,
+     1
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     22,
+     20,
+     1,
+     456
+    ],
+    "oron": [
+     -8,
+     -8
+    ],
+    "armar": [
+     40,
+     40
+    ],
+    "luta": 0,
+    "strack": 1.03,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ]
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 1.1476501272556918e-7,
+    "strack": -1.4345626590696147e-7,
+    "sank": 0,
+    "armar": [
+     -108.88098270668723,
+     -108.88098270668723
+    ],
+    "fram": [
+     1,
+     1
+    ],
+    "oron": [
+     0.000022953002545113834,
+     0.000022953002545113834
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0.00003442950381767075,
+    "svans": -1.3275613298845563,
+    "x": 0,
+    "klapp": 146.95773934819385,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 35,
+    "hand": 1,
+    "gnista": 0.7999999999999998,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "nick",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     11,
+     3
+    ],
+    "ogonY": 0,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0.9,
+    "brynY": [
+     0,
+     -8
+    ],
+    "brynV": 0,
+    "kind": 0.75,
+    "le": 0.6,
+    "leBred": 0.8,
+    "leX": 4,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -2,
+     10
+    ],
+    "armar": [
+     8,
+     8
+    ],
+    "luta": 5,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "nyfiken"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0.006,
+    "strack": -0.012,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     5.999999999999999,
+     5.999999999999999
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     1,
+     0.7499999999999999
+    ],
+    "boj": 0,
+    "bada": 0
+   },
+   "gen": [
+    "nick",
+    "nyfiken",
+    0.4
+   ]
+  },
+  {
+   "n": "vila",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     -7.18110853909465,
+     -1.875514403292181
+    ],
+    "ogonY": -2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1.3,
+    "leBred": 1.15,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     446
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "armar": [
+     16,
+     16
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "glad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     -0.16,
+     -0.10700231531410366
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": -0.7153467800058542,
+    "bada": 0
+   },
+   "gen": [
+    "vila",
+    "glad",
+    5.2
+   ]
+  },
+  {
+   "n": "ner",
+   "f": {
+    "ogonS": [
+     1.2,
+     1.16
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": 0,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 1,
+    "brynY": [
+     -12,
+     -12
+    ],
+    "brynV": 0,
+    "kind": 0.6,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     9,
+     11,
+     0,
+     466
+    ],
+    "oron": [
+     -9,
+     -9
+    ],
+    "armar": [
+     22,
+     22
+    ],
+    "luta": 0,
+    "strack": 1.04,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "förvånad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": -1,
+    "bred": 0,
+    "strack": -0.02,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     6,
+     6
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  },
+  {
+   "n": "lyft",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": 0,
+    "glad": [
+     1,
+     1
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     22,
+     20,
+     1,
+     456
+    ],
+    "oron": [
+     -8,
+     -8
+    ],
+    "armar": [
+     40,
+     40
+    ],
+    "luta": 0,
+    "strack": 1.03,
+    "sov": 0,
+    "glans": 0,
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "jätteglad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0.5,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     0,
+     0
+    ],
+    "fram": [
+     0,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     10,
+     10
+    ],
+    "benY": [
+     -20,
+     -30
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": -60,
+    "svans": 0,
+    "x": 30,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "ligg": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0
+   }
+  }
+ ]
+}

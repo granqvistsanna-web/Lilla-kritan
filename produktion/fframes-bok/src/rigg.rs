@@ -109,6 +109,8 @@ impl Rigg {
     pub fn kanel() -> Self { Self::ny(include_str!("../figurer/kaninen-kanel.json"), 62) }
     /// Lila dinon (099: figurKort utan eget blink-frö, alltså 62 som Kanel). Disas blandaPose är rak (ingen gömning, se blanda_rak).
     pub fn disa() -> Self { Self::ny(include_str!("../figurer/dinon-disa.json"), 62) }
+    /// Hunden Hugo (091: figurKort utan eget blink-frö, alltså 62). Hugos blandaPose är rak (ingen gömning): använd blanda_rak.
+    pub fn hugo() -> Self { Self::ny(include_str!("../figurer/hunden-hugo.json"), 62) }
 
     pub fn neutral(&self) -> Ansikte { fran(self.d["NEUTRAL"].clone()) }
     pub fn pose0(&self) -> Pose { fran(self.d["POSE0"].clone()) }

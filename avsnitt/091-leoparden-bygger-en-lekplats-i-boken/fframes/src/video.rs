@@ -1,0 +1,372 @@
+//! 091 Hunden bygger en lekplats i fframes: gården utan bok ur data/scen.glb (exportera-scen.mjs) och allt som rör sig ur Rust, rad för rad
+//! efter scener/boken/boken.js bildruta(t): titeln i himlen, molnen och solen, fordonen (fordon.rs, ritade varje bildruta), ramen som
+//! fylls med sand, gropen och jordhögarna, jordklumpen, rutschkanan i kroken, siffrorna, hunden med bygghjälmen (kritan::hugo), dammtussarna,
+//! sandstrålen, kritans två teckningar, glimtarna, kameran och kritringen. Ljudet ur raderna (ljud_lista).
+use crate::fordon::{Rigg as FRigg, SKALA};
+use crate::hund::{self, ENHET, HOJD};
+use crate::tider::*;
+use fframes::three_d::*;
+use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video, include_media_dir};
+use kritan::bild::{self, skarm, v};
+use kritan::figur::FigurKort;
+use kritan::hugo::{self, Plats, Tillagg};
+use kritan::kamera::{Kam, Kamera, Skarpa, V3, VyVal};
+use kritan::kritan_ritar::{self as kr, Kritan, Ruta, glimt};
+use kritan::ljud::{self, Ljud};
+use kritan::ljus::hex;
+use kritan::rigg::{Rigg, mjuk};
+use kritan::varld::Varld;
+use std::f64::consts::PI;
+use std::sync::Arc;
+
+include_media_dir!(pub struct Bilder, "media");
+pub use kritan::bild::{FPS, HEIGHT, WIDTH};
+
+/// ljuset(scen, BONDGARD): gradering mot three.js (passas med prov/passa.py)
+const GRADERING: &str = "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0";
+const TON: &str = "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0";
+const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
+/// BONDGARD.fotskugga
+const FOTK: f64 = 0.65;
+const MOLN_X: [f64; 6] = [-1.05, -0.2, 1.6, -1.85, 1.7, 0.25];
+
+pub fn ljudmapp(l: &[Ljud]) -> std::path::PathBuf { ljud::ljudmapp(l, ROT, "bok091") }
+fn kamera_av(c: &Kam) -> Camera { Camera::perspective(c.fov as f32).position(v(c.pos)).look_at(v(c.mal)).clip(0.05, 60.) }
+fn v3(x: f64, y: f64, z: f64) -> Vec3 { vec3(x as f32, y as f32, z as f32) }
+fn f1(x: f64) -> String { format!("{x:.1}") }
+
+/// uppslaget.js VY och kameran i boken.js (glid mellan närliggande vyer, GLID)
+fn kameran(td: &Tider) -> Kamera<'static> {
+    let blur = |n: &str| if n.contains("nara") || n.contains("gropen") { 0.006 } else if n.contains("halv") || n.contains("rutsch") || n.contains("ritar") { 0.005 } else { 0.003 };
+    let mut k = Kamera::ny(blur, |_, _| 0., true);
+    fn vy(p: V3, m: V3, fov: f64) -> impl Fn(Option<V3>) -> (V3, V3, f64) { move |_| (p, m, fov) }
+    k.lagg("hel", vy([0., 0.52, 2.15], [0., 0.34, -0.05], 33.));
+    k.lagg("halv", |g| { let x = g.map_or(0., |g| g[0]); ([x, 0.4, 1.35], [x, 0.28, 0.1], 27.) });
+    k.lagg("nara", |g| { let x = g.map_or(0., |g| g[0]); ([x, 0.34, 1.0], [x, 0.27, 0.15], 25.) });
+    k.lagg("ritar", vy([-0.06, 0.42, 1.5], [-0.06, 0.22, 0.05], 31.));
+    k.lagg("ritning", vy([0., 0.44, 1.7], [0., 0.24, 0.05], 31.));
+    k.lagg("vanster", vy([-0.74, 0.4, 1.45], [-0.74, 0.27, 0.], 31.));
+    k.lagg("hoger", vy([0.74, 0.4, 1.45], [0.74, 0.27, 0.], 31.));
+    k.lagg("hogerhog", vy([0.69, 0.44, 1.55], [0.69, 0.3, 0.], 31.));
+    k.lagg("titel", vy([0., 1.78, 2.1], [0., 1.92, 0.], 32.));
+    k.lagg("grav", vy([-0.55, 0.42, 1.45], [-0.55, 0.24, 0.], 30.));
+    k.lagg("gaffel", vy([-0.6, 0.42, 1.45], [-0.6, 0.24, 0.], 30.));
+    k.lagg("gropen", vy([SL[0] + 0.08, 0.32, 0.98], [SL[0] + 0.08, 0.14, 0.05], 29.));
+    k.lagg("tipp", vy([-0.12, 0.42, 1.55], [-0.12, 0.24, 0.], 30.));
+    k.lagg("kran", vy([0.5, 0.5, 1.75], [0.5, 0.3, 0.], 30.));
+    k.lagg("kranlyft", vy([0.35, 0.5, 1.7], [0.35, 0.3, 0.], 30.));
+    k.lagg("rutsch", vy([-0.1, 0.44, 1.6], [-0.1, 0.27, 0.08], 30.));
+    k.lagg("staket", vy([-0.17, 0.47, 2.45], [-0.17, 0.3, -0.2], 34.));
+    k.lagg("ut", vy([0., 0.58, 2.3], [0., 0.38, 0.], 33.));
+    let glid = |id: &str| match id { "07" => Some((0., 1.0)), "08" => Some((0.1, 1.4)), "10" => Some((0.25, 2.1)), "13" => Some((0., 0.9)), "15" => Some((0.1, 1.1)),
+        "g1" => Some((0.1, 1.4)), "g3" => Some((0.25, 2.1)), "g5" => Some((0., 0.9)), "g6" => Some((0.6, 1.3)), "16" => Some((0.1, 1.4)), "18" => Some((0.25, 2.1)),
+        "21" => Some((0., 0.9)), "22" => Some((0.2, 1.1)), "24" => Some((0.1, 1.4)), "26" => Some((0.25, 2.1)), "32" => Some((0., 1.4)), "40" => Some((0., 1.2)), _ => None };
+    let mut forra = String::new();
+    for (i, r) in td.rad.iter().enumerate() {
+        let namn = td.st[i]["vy"].as_str().unwrap_or("hel").to_string();
+        let g = td.st[i]["leo"].as_array().and_then(|l| l.get(1)).and_then(|x| x.as_f64()).unwrap_or(0.);
+        let key = if namn == "halv" || namn == "nara" { format!("{namn}{g}") } else { namn.clone() };
+        if r.id == "01" { k.vy(r.s, "titel", None, VyVal::default()); continue; }
+        if r.id == "02" { k.glid(r.s + 0.1, 2.3, "hel", None); forra = "hel".into(); continue; }
+        if r.id == "43" { continue; }   // kritringen (kritring nedan)
+        if key == forra { continue; } forra = key;
+        let gg = Some([g, 0., 0.]);
+        match glid(&r.id) { Some((o, d)) => k.glid(r.s + o, d, &namn, gg), None => k.vy(r.s, &namn, gg, VyVal::default()) }
+    }
+    k.plan(td.duration);
+    k
+}
+
+/// kritringen (irisVid med iris [0, 1,1, 1,45, 2,2], ring 300, len: jämn ring)
+fn kritring<'a>(t: f64, t0: f64, [cx, cy]: [f64; 2]) -> Option<Svgr<'a>> {
+    let (e, [i0, i1, i2, i3], r0, ring0) = (t - t0, [0., 1.1, 1.45, 2.2], 1400., 300.);
+    let r = if e < i0 { r0 } else if e < i2 { r0 + (ring0 - r0) * mjuk((e - i0) / (i1 - i0)) } else { ring0 * (1. - mjuk((e - i2) / (i3 - i2))) };
+    if r >= r0 { return None; }
+    let n = 720;
+    let ring = (0..=n).map(|j| { let a = j as f64 / n as f64 * 2. * PI; let rr = r * (1. + 0.007 * (3. * a + t * 0.5).sin() + 0.008 * (5. * a - t * 0.4).sin());
+        format!("{:.1} {:.1}", cx + rr * a.cos(), cy + rr * a.sin()) }).collect::<Vec<_>>().join("L");
+    let ring = format!("M{ring}Z");
+    let svart = if r > 1. { format!("M-50 -50H1970V1130H-50Z {ring}") } else { "M-50 -50H1970V1130H-50Z".to_string() };
+    let bredd = format!("{:.1}", (r / 4.).min(14.));
+    Some(fframes::svgr!(<g>
+        <path d={svart} fill="#101010" fill-rule="evenodd" />
+        {if r > 1. { fframes::svgr!(<path d={ring} fill="none" stroke="#fff8e0" stroke-width={bredd} stroke-linejoin="round" />) } else { Svgr::empty() }}
+    </g>))
+}
+
+/// ett kort ur GLB:n med ny yta: samma mått, men bilden läses rakt (Texture ur Rust), för noden och dess baksida
+fn ny_yta(s: &mut Scene, id: NodeId) {
+    let mut ids = vec![id]; ids.extend(s[id].children().iter().copied());
+    for i in ids { if let Some(m) = s[i].mesh_mut() { let b = m.geometry.bounds();
+        let (w, h) = (b.max.x - b.min.x, b.max.y - b.min.y);
+        m.geometry = Arc::new(Geometry::plane(w, h).translate((b.min.x + b.max.x) / 2., (b.min.y + b.max.y) / 2., 0.)); } }
+}
+fn satt_bild(s: &mut Scene, id: NodeId, tex: &Arc<Texture>) {
+    let mut ids = vec![id]; ids.extend(s[id].children().iter().copied());
+    for i in ids { if let Some(m) = s[i].material_mut() { m.map = Some(tex.clone()); if m.emissive_map.is_some() { m.emissive_map = Some(tex.clone()); } } }
+}
+fn las_tex(fil: &str) -> Arc<Texture> { Arc::new(Texture::decode(&std::fs::read(fil).unwrap_or_else(|_| panic!("{fil}"))).expect("bilden")) }
+
+pub struct Boken {
+    pub ljud: Vec<Ljud>,
+    scen: Scene,
+    renderer: Renderer,
+    td: Tider,
+    rigg: Rigg,
+    kam: Vec<Kam>,
+    skarpa: Vec<Skarpa>,
+    figur: FigurKort,
+    kontakt: NodeId,
+    titel: Vec<Vec<NodeId>>,
+    titel_g: Vec<NodeId>,
+    moln: Vec<NodeId>,
+    sol: NodeId,
+    molnskugga: Option<NodeId>,
+    fordon: Vec<(NodeId, f64)>,
+    ram: NodeId, ram_flik: Option<NodeId>, sand_flik: Option<NodeId>, rutsch_flik: Option<NodeId>,
+    sand: NodeId, rutsch: NodeId, sandk: NodeId, rutschk: NodeId, lyft: NodeId, klump: NodeId,
+    grop: Vec<NodeId>, hog: Vec<NodeId>, siffror: Vec<NodeId>,
+    tussar: Vec<NodeId>,
+    strale: NodeId,
+    kritan: Kritan<'static>,
+}
+
+
+impl Boken {
+    pub fn new() -> Self {
+        let dir = env!("CARGO_MANIFEST_DIR");
+        let data = format!("{dir}/data");
+        let las = |f: &str| std::fs::read_to_string(format!("{data}/{f}")).unwrap_or_else(|_| panic!("data/{f}"));
+        let (rader, mal) = (las("rader.json"), las("mal.json"));
+        let riggar = ["gravskopa", "gaffeltruck", "tippbil", "kran"].map(|n| FRigg::las(ROT, n));
+        let td = Tider::las(&rader, &mal, riggar);
+        let ljud = ljud::las(&ljud_lista(&td, &rader), ROT);
+        let mut v = Varld::las(&data);
+        if let Some(b) = v.json["bakgrund"].as_str() { v.scen.background = Background::Color(hex(b)); }
+        let h = |v: &Varld, n: &str| v.hitta(n);
+        let titel_g = vec![h(&v, "titel 1"), h(&v, "titel 2")];
+        let titel = titel_g.iter().map(|&g| v.scen[g].children().to_vec()).collect();
+        let moln = (0..6).map(|i| h(&v, &format!("moln {i}"))).collect();
+        let sol = h(&v, "solen");
+        let molnskugga = v.finns("molnskugga");
+        let fordon: Vec<(NodeId, f64)> = NAMN.iter().map(|n| { let id = h(&v, &format!("fordon {n}")); ny_yta(&mut v.scen, id); (id, v.scen[id].position.y as f64) }).collect();
+        let ram = h(&v, "ramen");   // GLB:ns yta och bild (f = 0); fylld ritas den vänd (ram_fyll), som GLB:n läser bilden
+        let (ram_flik, sand_flik, rutsch_flik) = (v.finns("ramen flik"), v.finns("sandlådan flik"), v.finns("rutschkanan flik"));
+        let (sand, rutsch, sandk, rutschk, lyft, klump) = (h(&v, "sandlådan"), h(&v, "rutschkanan"), h(&v, "ritning sandlåda"), h(&v, "ritning rutschkana"), h(&v, "rutschkanan i kroken"), h(&v, "jordklumpen"));
+        let grop = (1..=3).map(|i| h(&v, &format!("grop {i}"))).collect();
+        let hog = (1..=3).map(|i| h(&v, &format!("jordhög {i}"))).collect();
+        let siffror = (1..=4).map(|i| h(&v, &format!("siffra {i}"))).collect();
+        let kontakt = h(&v, "hundens skugga");
+        // dammtussarna (24 plattor) och sandstrålen: egna plattor med bilden rak
+        let tuss = las_tex(&format!("{dir}/media/tuss.png"));
+        let tussar = (0..24).map(|i| { let mut m = Material::unlit(Rgb::WHITE).transparent(); m.map = Some(tuss.clone()); m.depth_write = false;
+            let mut n = Node::mesh(Geometry::plane(1., 1.), m).named(&format!("tuss fframes {i}")); n.visible = false; v.scen.add(n) }).collect();
+        let strale = { let mut m = Material::unlit(Rgb::WHITE).transparent(); m.depth_write = false;
+            let mut n = Node::mesh(Geometry::plane(1., 1.), m).named("sandstrale fframes"); n.visible = false; v.scen.add(n) };
+        let figur = FigurKort::ny(&mut v.scen, "hunden fframes", hugo::VB, hugo::FOTTER, ENHET, Rgb::WHITE);
+        figur.skugga(&mut v.scen, 1.);
+        let k = kameran(&td);
+        let n = (td.duration * FPS as f64) as usize;
+        let kam: Vec<Kam> = (0..=n).map(|i| k.vid(i as f64 / FPS as f64)).collect();
+        let skarpa = (0..=n).map(|i| k.aktiv(i as f64 / FPS as f64)).collect();
+        let kritan = kritan_091(&v, &mal, &kam);
+        Self { ljud, scen: v.scen.clone(), renderer: bild::renderer(), rigg: Rigg::hugo(), kam, skarpa, figur, kontakt, titel, titel_g, moln, sol, molnskugga, fordon,
+            ram, ram_flik, sand_flik, rutsch_flik, sand, rutsch, sandk, rutschk, lyft, klump, grop, hog, siffror, tussar, strale, kritan, td }
+    }
+
+    fn bild<'a>(&'a self, t: f64, ctx: &FFramesContext<'a, '_>) -> (fframes::media::ImageData<'static>, Svgr<'a>) {
+        let td = &self.td;
+        let s_ = |id: &str| td.s(id);
+        let mut s = self.scen.clone();
+        let ri = td.rad_i(t); let r = &td.rad[ri];
+        let c = self.kam[((t * FPS as f64).round() as usize).min(self.kam.len() - 1)];
+        let (pos, mal) = (v(c.pos), v(c.mal));
+        let kamera = kamera_av(&c);
+        // titeln, molnen, solen, molnskuggan
+        for (rr, (g, lista)) in self.titel_g.iter().zip(&self.titel).enumerate() {
+            s[*g].visible = t < s_("02") + 2.6;
+            for (i, &o) in lista.iter().enumerate() { let e = reser((t - 0.3 - rr as f64 * 0.6 - i as f64 * 0.05) / 0.4); s[o].visible = e > 0.01; s[o].scale = Vec3::splat(e.max(0.01) as f32); }
+        }
+        for (i, &m) in self.moln.iter().enumerate() { s[m].position.x = (MOLN_X[i] + if i % 2 == 1 { 1. } else { -1. } * 0.004 * t) as f32; }
+        s[self.sol].rotation = Quat::from_rotation_z((0.04 * (2. * PI * t / 9.).sin()) as f32);
+        if let Some(m) = self.molnskugga { s[m].position = v3(0.5 * (2. * PI * t / 70. + 0.6).sin(), SIDA + 0.0006, 0.05 + 0.25 * (2. * PI * t / 110.).sin()); }
+        // fordonen
+        let mut fo = td.fordon(t);
+        for (i, g) in fo.iter_mut().enumerate() {
+            let (id, y0) = self.fordon[i];
+            let Some(g) = g else { s[id].visible = false; continue };
+            let b = ((t + 1.7 * i as f64) % (3.4 + 0.9 * i as f64)) < 0.15 || ((t + 1.7 * i as f64 + 0.4) % (7.9 + i as f64)) < 0.13;
+            g.pose.hjul = g.x / td.rigg[i].r; g.pose.blunda = b;
+            g.dy += 0.0025 * (2. * PI * (t / (2.6 + 0.3 * i as f64) + 0.3 * i as f64)).sin();
+            s[id].visible = true; s[id].position = v3(g.x, y0 + g.dy, g.z);
+            let (w, hh) = ((crate::fordon::DW * SKALA).round() as u32, (crate::fordon::DH * SKALA).round() as u32);
+            if let Some(im) = ctx.render_svgr(td.rigg[i].rita(ctx, &g.pose), w, hh) { satt_bild(&mut s, id, &Arc::new(Texture::from_image(&im))); }
+        }
+        // gropen, jordhögarna
+        let ng = if t < td.sandlada + 0.5 { td.grop(t) } else { 0 }; let nh = td.hog_n(t);
+        for (i, &m) in self.grop.iter().enumerate() { s[m].visible = ng == i + 1; }
+        for (i, &k) in self.hog.iter().enumerate() { let on = nh == i + 1; s[k].visible = on;
+            if on { let a = td.tagen[i][2] + 0.3; let q = (-6. * (t - a)).exp() * (PI * k01((t - a) / 0.45)).sin(); s[k].scale = v3(1. + 0.1 * q, 1. - 0.2 * q, 1.); } }
+        // ramen: på gafflarna, runt gropen efter "där", fylls med sand när lastbilen tippar
+        let mut ramf = 0.;
+        { let g = fo[1]; let bars = g.is_some() && t < td.land && t >= s_("g2"); let on = t >= s_("g2") && t < td.sandlada + 0.05;
+          s[self.ram].visible = on; if let Some(f) = self.ram_flik { s[f].visible = on && !bars; }
+          if on { let gg = g.unwrap_or_default(); let gaf = if bars { gg.pose.gafflar } else { -GAFFEL_NER }; let x = if bars { gg.x + td.ramdx } else { SL[0] };
+            s[self.ram].position.x = x as f32; s[self.ram].position.y = (td.ram_y + (GAFFEL_NER + gaf).max(0.) * PX + if bars { gg.dy } else { 0. }) as f32;
+            ramf = mjuk(k01((t - td.sand_in[0]) / (td.sand_in[1] - td.sand_in[0])));
+            if ramf > 0. { if let Some(im) = ctx.render_svgr(ram_fyll(ctx, ramf), 927, 365) { satt_bild(&mut s, self.ram, &Arc::new(Texture::from_image(&im))); } } } }
+        self.sandstrale(&mut s, ctx, t, fo[2], ramf);
+        // ritningen och lekplatsen
+        let ritn = t >= td.ritning_klar;
+        s[self.sandk].visible = ritn && t < td.land; s[self.rutschk].visible = ritn && t < s_("31") + 0.1;
+        for (id, fl, on) in [(self.sand, self.sand_flik, t >= td.sandlada), (self.rutsch, self.rutsch_flik, t >= s_("31"))] { s[id].visible = on; if let Some(f) = fl { s[f].visible = on; } }
+        { let kp = fo[3].map(|g| td.rigg[3].krok(g.x, &g.pose)); let p = td.rutsch_plats(t, kp); s[self.lyft].visible = p.is_some();
+          if let Some(p) = p { s[self.lyft].position = v3(p[0], p[1], p[2]); } }
+        // siffrorna över fordonen (rad 36)
+        for (i, &k) in self.siffror.iter().enumerate() { let a = td.m("36") + td.tal()[i]; let on = r.id == "36" && t >= a; s[k].visible = on;
+            if on { s[k].position = v3(STAKET[i][0] + if i == 0 { 0.12 } else { 0. }, SIDA + 0.42, STAKET[i][1] + 0.12); s[k].scale = Vec3::splat(reser((t - a) / 0.35).max(0.01) as f32); } }
+        // hunden
+        let lp = if t >= s_("03") { td.leo_plats(t) } else { None };
+        let fid = self.figur.fram;
+        s[fid].visible = lp.is_some();
+        let mut fig = None;
+        if let Some((p, gang)) = lp {
+            let hp = v3(p[0], p[1], p[2]); s[fid].position = hp; fig = Some(hp + vec3(0., (HOJD / 2.) as f32, 0.));
+            let dirv = (mal - pos).normalize(); let d = (hp + vec3(0., (HOJD / 2.) as f32, 0.) - pos).dot(dirv); let d = if d == 0. { 3. } else { d };
+            let px = HEIGHT as f64 / 2. / (d as f64 * (c.fov.to_radians() / 2.).tan()) * ENHET;
+            let (f, po) = hund::hunden(&self.rigg, td, t, gang);
+            let lagg = |pl: Plats| if matches!(pl, Plats::SistIKropp) { hund::hjalm() } else { Svgr::empty() };
+            let svg = hugo::rita(ctx, &f, &po, px, t, &Tillagg { lagg: &lagg, byt_ben: [false, false] });
+            self.figur.satt(&mut s, ctx, svg, TON, 1.);
+            // jordklumpen på hjälmen
+            let [a, b, c2, d2] = td.klump; let on = t >= a && t < d2; s[self.klump].visible = on;
+            if on { let (w, ut) = (k01((t - a) / (b - a)), k01((t - c2) / (d2 - c2)));
+                s[self.klump].position = v3(p[0] + 0.01 + 0.12 * ut, p[1] + HJALM + 0.3 * (1. - w * w) - 0.3 * ut * ut, p[2] + 0.004); s[self.klump].rotation = Quat::from_rotation_z((2. * ut) as f32); }
+        } else { s[self.klump].visible = false; }
+        // kontaktskuggan: krymper och tonar när han hoppar eller står högt
+        { let ks = self.kontakt; match lp { Some((p, _)) => { let hh = p[1] - SIDA; let k = if hh < -0.01 { 0. } else { 1. - k01((hh - 0.002) / 0.08) };
+            s[ks].visible = k > 0.02; s[ks].position = v3(p[0], SIDA + 0.0009, p[2] + 0.004); s[ks].scale = Vec3::splat((0.6 + 0.4 * k) as f32);
+            if let Some(m) = s[ks].material_mut() { m.opacity = (1.5 * k * FOTK) as f32; } } None => s[ks].visible = false } }
+        // dammtussarna
+        { let mut j = 0;
+          for tu in &td.tussar { let u = (t - tu.t0) / tu.liv; if !(0. ..=1.).contains(&u) || j >= self.tussar.len() { continue; } let m = self.tussar[j]; j += 1;
+            s[m].visible = true; let e = 1. - (1. - u).powi(2);
+            s[m].position = v3(tu.x + tu.dx * mjuk(u), tu.y + 0.05 * tu.st / 0.05 * e, tu.z); s[m].scale = Vec3::splat((tu.st * (0.5 + 0.9 * e)) as f32);
+            s[m].rotation = Quat::from_rotation_z((0.6 * u + tu.x * 10.) as f32);
+            if let Some(mm) = s[m].material_mut() { mm.color = hex(match tu.farg { "jord" => "#A97E58", "sand" => "#F0D896", _ => "#EADFC6" });
+                mm.opacity = (0.85 * (PI * (u * 3.).min(1.)).sin() * (1. - mjuk((u - 0.45) / 0.55))) as f32; } } }
+        // överlägget: kritan, glimtarna och kritringen
+        let mut ov: Vec<Svgr<'a>> = vec![self.kritan.rita(ctx, t)];
+        for (t0, p, rr, n) in [(s_("06") + 0.1, v3(RK[0] - 0.15, SIDA + 0.15, RK[1]), 140., 5), (td.sandlada, v3(SL[0], SIDA + 0.08, SL[1]), 90., 4),
+            (td.m("30") + td.ln("30") + 0.2, v3(RK[0], SIDA + 0.18, RK[1]), 110., 4), (s_("32") + 0.1, v3(-0.1, SIDA + 0.15, 0.1), 160., 5)] {
+            ov.push(glimt(t, t0, skarm(&kamera, p), rr, n, 44.)); }
+        if let Some(i) = kritring(t, s_("43") + 0.2, skarm(&kamera, v3(RK[0] + plattform()[0], SIDA + plattform()[1] + 0.27, RK[1] - 0.012))) { ov.push(i); }
+        let sk = self.skarpa[((t * FPS as f64).round() as usize).min(self.skarpa.len() - 1)];
+        let fokus = bild::fokus(&kamera, pos, mal, v(sk.mal), fig);
+        let kamera = kamera.bokeh(fokus as f32, (sk.ap * 1.8) as f32, (sk.blur * 1.5) as f32);
+        if let Ok(d) = std::env::var("DOLJ") { for n in d.split(',') { if let Some(id) = s.find(n) { s[id].visible = false; } } }
+        (self.renderer.render(&s, &kamera), fframes::svgr!(<g>{ov}</g>))
+    }
+
+    /// sandstrålen (rad 20): från flakets kant ner till sandytan i ramen, ett eget kort framför ramen
+    fn sandstrale<'a>(&self, s: &mut Scene, ctx: &FFramesContext<'a, '_>, t: f64, g: Option<Fg>, ramf: f64) {
+        let id = self.strale; s[id].visible = false;
+        let Some(g) = g else { return }; let k = g.pose.sand; if k <= 0.02 { return; }
+        let kant = self.td.rigg[2].flakkant(g.pose.flak); let [x0, y0] = self.td.rigg[2].varld(g.x, kant);
+        let yb = SIDA + 0.095 + 0.015 * ramf; let h = y0 - yb; let w = 0.085; if h < 0.01 { return; }
+        let (ww, hh) = (96., 256.);
+        let a = format!("{:.3}", (1.5 * k).min(1.));
+        let d1 = format!("M{} 0Q{} {} {} {}L{} {}Q{} {} {} 0Z", f1(ww * 0.62), f1(ww * 0.45), f1(hh * 0.5), f1(ww * 0.5 - 0.4 * ww * k), f1(hh), f1(ww * 0.5 + 0.4 * ww * k), f1(hh), f1(ww * 0.62), f1(hh * 0.5), f1(ww * 0.82));
+        let d2 = format!("M{} 0Q{} {} {} {}L{} {}Q{} {} {} 0Z", f1(ww * 0.68), f1(ww * 0.55), f1(hh * 0.5), f1(ww * 0.5), f1(hh), f1(ww * 0.58), f1(hh), f1(ww * 0.64), f1(hh * 0.5), f1(ww * 0.76));
+        let korn: Vec<Svgr<'a>> = (0..10).map(|i| { let fi = i as f64; let f = (t * 1.9 + fi / 10.) % 1.;
+            let cx = ww * (0.6 + 0.25 * (fi * 2.3).sin()) - 18. * f * if i % 2 == 1 { 1. } else { -1. };
+            let fill = if i % 3 != 0 { "#D4AE62" } else { "#F6E0AA" };
+            fframes::svgr!(<circle cx={f1(cx)} cy={f1(f * hh)} r={f1(4. + (i % 3) as f64 * 2.)} fill={fill} />) }).collect();
+        let svg = fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="96" height="256"><g opacity={a}><path d={d1} fill="#E8C77E" /><path d={d2} fill="#F2D69A" />{korn}</g></svg>);
+        if let Some(im) = ctx.render_svgr(svg, 96, 256) { if let Some(m) = s[id].material_mut() { m.map = Some(Arc::new(Texture::from_image(&im))); } }
+        s[id].visible = true; s[id].scale = v3(w, h, 1.); s[id].position = v3(x0 - 0.025, yb + h / 2., SL[1] + 0.012);
+    }
+}
+
+/// RAM.fyll(f): ramen med jord, sanden växer fram i en ellips från höger (sandytan 11–914 × 11–161 i den trimmade bilden)
+fn ram_fyll<'a>(ctx: &FFramesContext<'a, '_>, f: f64) -> Svgr<'a> {
+    let (Some(tom), Some(full)) = (ctx.get_image("ram-tom.png"), ctx.get_image("sand-full.png")) else { return Svgr::empty() };
+    let (x0, x1, y0, y1) = (11., 914., 11., 161.);
+    fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="927" height="365">
+        <defs><clipPath id="ramfyll"><ellipse cx={f1(x1 - 0.1 * (x1 - x0))} cy={f1((y0 + y1) / 2.)} rx={f1(1.15 * f * (x1 - x0))} ry={f1(1.4 * f * (y1 - y0))} /></clipPath></defs>
+        <g transform="translate(0 365) scale(1 -1)">
+            <image href={tom.href()} width="927" height="365" />
+            <image href={full.href()} width="927" height="365" clip-path="url(#ramfyll)" />
+        </g>
+    </svg>)
+}
+
+/// kritans två teckningar (rad 05): sandlådans fyrkant och rutschkanan, tider och drag ur mal.json (RIT, mätta i three.js)
+fn kritan_091(v: &Varld, mal: &str, kam: &[Kam]) -> Kritan<'static> {
+    let m: serde_json::Value = serde_json::from_str(mal).unwrap();
+    let kams: Vec<Camera> = kam.iter().map(kamera_av).collect();
+    let mut k = Kritan::new();
+    for d in m["RIT"].as_array().unwrap() {
+        let namn = d["namn"].as_str().unwrap();
+        let mesh = v.hitta(if namn == "sandlada" { "ritning sandlåda" } else { "ritning rutschkana" });
+        let vm = v.scen.world_matrix(mesh);
+        let rr = &d["r"]; let g = |k: &str| rr[k].as_f64().unwrap();
+        let r = Ruta { ox: g("ox"), oy: g("oy"), w: g("w"), h: g("h"), W: g("W"), H: g("H") };
+        let bb = v.scen[mesh].as_mesh().unwrap().geometry.bounds();
+        let varld = |ix: f64, iy: f64| vm.transform_point3(vec3(bb.min.x + (bb.max.x - bb.min.x) * ((ix - r.ox) / r.w) as f32, bb.max.y + (bb.min.y - bb.max.y) * ((iy - r.oy) / r.h) as f32, 0.));
+        let (cx, cy, dd) = (r.W / 2., r.H / 2., r.W / 4.);
+        let aff: Vec<[f64; 6]> = kams.iter().map(|c| {
+            let ([x0, y0], [x1, y1], [x2, y2]) = (skarm(c, varld(cx, cy)), skarm(c, varld(cx + dd, cy)), skarm(c, varld(cx, cy + dd)));
+            let (a, b2, c_, e) = ((x1 - x0) / dd, (y1 - y0) / dd, (x2 - x0) / dd, (y2 - y0) / dd);
+            [a, b2, c_, e, x0 - a * cx - c_ * cy, y0 - b2 * cx - e * cy]
+        }).collect();
+        let tt: kr::Tider = serde_json::from_value(d["T"].clone()).unwrap();
+        let p2 = |x: &serde_json::Value| [x[0].as_f64().unwrap(), x[1].as_f64().unwrap()];
+        let drag: Vec<String> = d["drag"].as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect();
+        let bild: &'static str = if namn == "sandlada" { "ritning-sandlada.png" } else { "ritning-rutsch.png" };
+        k.teckning(namn, bild, &drag, r, move |t| aff[((t * FPS as f64).round() as usize).min(aff.len() - 1)], tt, p2(&d["fyll"]), p2(&d["vanta"]), d["farg"].as_str().unwrap_or("#3a2a20"));
+        let sist = k.rit.last_mut().unwrap(); sist.gnista = d["gnista"].as_f64().unwrap_or(44.); sist.tona = d["tona"].as_f64().unwrap_or(0.2);
+        sist.fran_forra = d["fran"].as_bool().unwrap_or(false);
+    }
+    k
+}
+
+/// ljudet (boken.js starta): radernas ljud utan de tonade (fjärde fältet { langd, fade }: motorerna), som läggs som extra, ritljudet per teckning och mattan
+fn ljud_lista(td: &Tider, rader: &str) -> String {
+    use serde_json::json;
+    let niv: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../scener/boken/nivaer.json")).expect("nivaer.json")).unwrap();
+    let vol = |f: &str| 0.7 * niv[f].as_f64().unwrap_or(1.) / 0.4;
+    let mut rj: serde_json::Value = serde_json::from_str(rader).unwrap();
+    let mut extra = vec![];
+    for r in rj["RAD"].as_array_mut().unwrap() {
+        let s = r["s"].as_f64().unwrap();
+        if let Some(l) = r["ljud"].as_array_mut() {
+            for x in l.iter().filter(|x| x.get(3).is_some_and(|o| o.is_object())) {
+                let f = x[0].as_str().unwrap(); let mut e = json!({ "t": s + x[1].as_f64().unwrap(), "fil": format!("assets/ljud/effekter/{f}.m4a"), "vol": vol(f) * x[2].as_f64().unwrap_or(0.7) / 0.7 });
+                for (k, w) in x[3].as_object().unwrap() { e[k] = w.clone(); }
+                extra.push(e);
+            }
+            l.retain(|x| !x.get(3).is_some_and(|o| o.is_object()));
+        }
+    }
+    let m: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/data/mal.json")).unwrap()).unwrap();
+    let rit: Vec<[f64; 2]> = m["RIT"].as_array().unwrap().iter().map(|d| [d["T"]["rit"][0].as_f64().unwrap(), d["T"]["rit"][1].as_f64().unwrap()]).collect();
+    let _ = td;
+    ljud::ur_rader(&rj.to_string(), None, &vol, &rit, extra)
+}
+
+impl Default for Boken { fn default() -> Self { Self::new() } }
+impl std::fmt::Debug for Boken { fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { f.write_str("Boken") } }
+
+impl Video for Boken {
+    const FPS: usize = FPS;
+    const WIDTH: usize = WIDTH;
+    const HEIGHT: usize = HEIGHT;
+    const BACKGROUND_COLOR: Color = Color::WHITE;
+    fn duration(&self) -> Duration<'_> { Duration::Seconds(self.td.duration as f32) }
+    fn audio(&self) -> AudioMap<'_> { ljud::audio_map(&self.ljud) }
+    fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (b, ov) = self.bild(frame.seconds() as f64, ctx);
+        bild::ram(&b, GRADERING, ov)
+    }
+}

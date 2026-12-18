@@ -268,6 +268,8 @@ pub struct Teckning<'f> {
     ruta: [f64; 4],
     /// krit-gnistornas radie i px när fyllningen kommer (o.gnista, standard 44; 099:s ägg 30)
     pub gnista: f64,
+    /// o.fran = förra teckningens sista spets (uppslag.js: fran: () => KR.RIT[i - 1].spets), annars FRAN
+    pub fran_forra: bool,
 }
 
 /// staende(): teckningen står på sakens fotpunkt i sakens storlek, utan lutning. Ger (m, s).
@@ -282,12 +284,14 @@ fn ap(m: &[f64; 6], p: P) -> P { [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] 
 /// Kritans läge (kritaFas): x, y, vinkel i grader
 pub struct Fas { pub x: f64, pub y: f64, pub v: f64 }
 /// kritaFas för kritan i en bokscen (skala KS, kommer in uppe till höger)
-pub fn krita_fas(t: f64, tt: &Tider, start: P, spets: P, slut: P, vanta: P) -> Option<Fas> {
+pub fn krita_fas(t: f64, tt: &Tider, start: P, spets: P, slut: P, vanta: P) -> Option<Fas> { krita_fas_fran(t, tt, start, spets, slut, vanta, FRAN) }
+/// kritaFas med fran: var kritan kommer in (standard FRAN uppe till höger; 091: förra teckningens sista spets)
+pub fn krita_fas_fran(t: f64, tt: &Tider, start: P, spets: P, slut: P, vanta: P, fran: P) -> Option<Fas> {
     let (ax, ay, fxx, fyy, av, fv) = SVAJ;
     let sv = [vanta[0] + ax * (t * fxx).sin(), vanta[1] + ay * (t * fyy).sin()];
     let vs = VINKEL_VANTAR + av * (t * fv).sin();
     if t < tt.inn[0] { return None; }
-    if t < tt.rit[0] { let m = mjuk((t - tt.inn[0]) / (tt.inn[1] - tt.inn[0])); return Some(Fas { x: lerp(FRAN[0], start[0], m), y: lerp(FRAN[1], start[1], m), v: VINKEL_RITAR }); }
+    if t < tt.rit[0] { let m = mjuk((t - tt.inn[0]) / (tt.inn[1] - tt.inn[0])); return Some(Fas { x: lerp(fran[0], start[0], m), y: lerp(fran[1], start[1], m), v: VINKEL_RITAR }); }
     if t < tt.vanta[0] { return Some(Fas { x: spets[0], y: spets[1], v: VINKEL_RITAR }); }
     if t < tt.ut[0] { let m = mjuk((t - tt.vanta[0]) / (tt.vanta[1] - tt.vanta[0]));
         return Some(Fas { x: lerp(slut[0], sv[0], m), y: lerp(slut[1], sv[1], m) - 60. * (PI * m).sin(), v: lerp(VINKEL_RITAR, vs, m) }); }
@@ -339,13 +343,16 @@ impl<'f> Kritan<'f> {
     #[allow(clippy::too_many_arguments)]
     pub fn teckning(&mut self, namn: &str, bild: &str, drag: &[String], r: Ruta, affin: impl Fn(f64) -> [f64; 6] + Send + Sync + 'f, t: Tider, fyll: [f64; 2], vanta: [f64; 2], farg: &str) {
         let (drag, ruta) = mat(drag);
-        self.rit.push(Teckning { namn: namn.into(), bild: bild.into(), r, t, fyll, vanta, tona: 0.2, farg: farg_hex(farg), affin: Box::new(affin), drag, ruta, gnista: 44. });
+        self.rit.push(Teckning { namn: namn.into(), bild: bild.into(), r, t, fyll, vanta, tona: 0.2, farg: farg_hex(farg), affin: Box::new(affin), drag, ruta, gnista: 44., fran_forra: false });
     }
 
     /// rita(t): #ov:s innehåll (1920 × 1080) för alla teckningar
     pub fn rita<'a>(&self, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
         let mut ut: Vec<Svgr<'a>> = vec![];
+        let mut forra: Option<P> = None;   // förra teckningens sista spets i bild (D.spets i uppslag.js)
         for dd in &self.rit {
+            let fran = if dd.fran_forra { forra.unwrap_or(FRAN) } else { FRAN };
+            if dd.fran_forra || self.rit.iter().any(|x| x.fran_forra) { let (m, _) = staende((dd.affin)(t), &dd.r); forra = Some(ap(&m, dd.drag[dd.drag.len() - 1].b)); }
             let (tt, [f0, f1_], r) = (&dd.t, dd.fyll, &dd.r);
             if t < tt.inn[0] || t > tt.ut[1].max(f1_ + dd.tona.max(0.5)) { continue; }
             let (m, s) = staende((dd.affin)(t), r);
@@ -366,7 +373,7 @@ impl<'f> Kritan<'f> {
             }
             if k > 0. && f < 1. { if let Some(h) = rb.html { ut.push(fframes::svgr!(<g opacity={fx(linje_opacitet(f), 2)}><g transform={mm}>{h}</g></g>)); } }
             let sc = ap(&m, [cx, cy]);
-            if let Some(kr) = krita_fas(t, tt, ap(&m, rb.start), ap(&m, rb.spets), ap(&m, rb.slut), [sc[0] + dd.vanta[0], sc[1] + dd.vanta[1]]) {
+            if let Some(kr) = krita_fas_fran(t, tt, ap(&m, rb.start), ap(&m, rb.spets), ap(&m, rb.slut), [sc[0] + dd.vanta[0], sc[1] + dd.vanta[1]], fran) {
                 ut.push(krita_bild(ctx, kr.x, kr.y, kr.v, KS));
             }
             if f > 0. { ut.push(gnistor(sc[0], sc[1], s * (r.w + r.h) / 4. * 1.1, t - f0, 5, dd.gnista)); }

@@ -52,6 +52,7 @@ Lägger du till ett ljud: ny mapp med filerna numrerade från 1, en rad i tabell
 |---|---|---|---|
 | `brum` | 7 | 5 s | bussens och bilens motor, loopas medan de kör |
 | `tuta-tut` | 5 | 3 s | bussen tutar och hälsar |
+| `leksakstut` | 4 | 0,5–0,8 s | ett leksaksfordon tutar; används i stället för `tuta-tut`, som låter som en fågel (tittut med fordonen 2026-12-18). 4 = 1 en ters lägre (gaffeltrucken i 091) |
 | `pschhh` | 5 | 3 s | bussdörren öppnas eller stängs |
 | `hjul-gnissel` | 4 | 2 s | bussen stannar |
 | `tuff-tuff` | 4 | 10 s | traktorn långt bort |

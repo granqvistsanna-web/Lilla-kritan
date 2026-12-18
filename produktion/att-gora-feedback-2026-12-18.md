@@ -4,17 +4,17 @@ Sannas feedback från 18/12. Det som redan var klart är avbockat på feedbacksi
 
 Gäller för alla: en session per avsnitt. Rendera förhandsvisningar med `--snabb` genom `bash verktyg/rendera-plats.sh`. Kör sedan `bash verktyg/qa-film.sh`, ladda upp med `python3 verktyg/feedback.py video <EP> <mp4> --not "…"` och avsluta med länken `https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#<EP>`.
 
-## 091 Leoparden bygger en lekplats (påbörjad)
-Förhandsvisning 2, utan bok (09:20). Påbörjat: `storyboard/uppslaget.js` har sandlådan längre från rutschkanan och en gaffeltruck vid staketet (`assets/rekvisita/gaffeltruck/`, rigg i `verktyg/klipp_fordon.py`). Där finns också ramen `assets/rekvisita/sandlada/cut/sandlada-ram.png`, som sanden fylls i med `RAM.fyll(f)`, och jord i grävskopan med smulor. Backpipet är `assets/ljud/effekter/backpip` och ersätter fågelpipet. Nya röster ligger i `assets/ljud/roster/hunden-bygger-en-lekplats/` ("Hej, hunden!"). Byggdjuret är hunden (`karaktarer/hunden-hugo.md`). **Kolla med Sanna att hunden är rätt figur och att avsnittet ska heta "hunden bygger en lekplats" innan scenerna byggs vidare.** Ingen ny förhandsvisning är gjord.
+## 091 Hunden bygger en lekplats (klar, uppladdad 18/12 16:01)
+Förhandsvisning 3 (091-1218-1601), byggd om i fframes (Rust) på Sannas begäran, med hunden, gaffeltrucken som bär ramen, sanden i ramen, backpip och två träd färre. QA ren. Rendering och export: `manus.md`, grind 6.
 
-- [ ] 0:12 `hw1blonsy0mxspw7ut` djuret går in i bild
-- [ ] 0:15 `cpikg0m25pmxsq1q2p` ett byggdjur i stället för bonden (hund med bygghjälm?)
-- [ ] 0:30 `gn538nnorxmxspxei8` mer plats mellan sandlådan och rutschkanan, djuret står inte i vägen (avståndet är påbörjat)
-- [ ] 0:41 `2br29lo9famxspxyoe` hackiga klipp, putsa
-- [ ] 0:54 `wkgvrjpqktmxsq0tb2` gaffeltrucken bär in sandlådans ram, lastbilen tippar sand i den (påbörjad)
-- [ ] 1:04 `6df8oijml5mxspyzfj` tydligare varför grävskopan gräver i sandlådan, bättre animation (jorden i skopan är påbörjad)
-- [ ] 1:22 `cd0rvrztd7mxspzmyc` inget fågelpip (backpipet är gjort, inte inlagt i filmen än)
-- [ ] 1:34 `cffj0kwvkgmxspzudn` bättre animation
+- [x] 0:12 `hw1blonsy0mxspw7ut` djuret går in i bild
+- [x] 0:15 `cpikg0m25pmxsq1q2p` ett byggdjur i stället för bonden (hund med bygghjälm?)
+- [x] 0:30 `gn538nnorxmxspxei8` mer plats mellan sandlådan och rutschkanan, djuret står inte i vägen (avståndet är påbörjat)
+- [x] 0:41 `2br29lo9famxspxyoe` hackiga klipp, putsa
+- [x] 0:54 `wkgvrjpqktmxsq0tb2` gaffeltrucken bär in sandlådans ram, lastbilen tippar sand i den (påbörjad)
+- [x] 1:04 `6df8oijml5mxspyzfj` tydligare varför grävskopan gräver i sandlådan, bättre animation (jorden i skopan är påbörjad)
+- [x] 1:22 `cd0rvrztd7mxspzmyc` inget fågelpip (backpipet är gjort, inte inlagt i filmen än)
+- [x] 1:34 `cffj0kwvkgmxspzudn` bättre animation
 
 ## 097 Motsatser i boken 2 (påbörjad)
 Förhandsvisning 7 (02:25). Påbörjat i `scener/boken/boken.js`: elefanten tar den stora glassen och håller den i tassen, och tuggorna når munnen. Det som återstod när sessionen stoppades: 3D-kontrollen (`--snabb --kontroll`) och förhandsvisningen.

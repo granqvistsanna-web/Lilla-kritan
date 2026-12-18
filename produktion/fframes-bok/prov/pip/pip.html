@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Pipprovet: JS-facit</title>
+<!-- Kycklingen Pips rigg i JS, samma #kort som 097:s (1500 hög) och figurKort med kanten 3. facit.mjs ritar fallen här, src/main.rs i Rust, jamfor.py jämför. -->
+<style>#kort { position: absolute; left: -99999px; top: 0; visibility: hidden; }</style></head>
+<body>
+<svg id="kort" xmlns="http://www.w3.org/2000/svg" viewBox="-150 -200 1324 1500" width="1324" height="1500">
+  <defs id="defs">
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800">
+      <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
+      <feDisplacementMap id="boilStyrka" in="SourceGraphic" scale="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#boil)"><g id="figurer"></g></g>
+</svg>
+<script src="/verktyg/blinka.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script type="module">
+const $ = id => document.getElementById(id);
+const L = await v2rigg('kycklingen-pip'), G = L.figur(512, L.FOTTER, 1, $('figurer'));
+G.querySelector('.skugga')?.setAttribute('display', 'none');
+const dataUrl = async src => { const b = await (await fetch(src)).blob(); return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); };
+await Promise.all([...$('kort').querySelectorAll('image')].map(async im => im.setAttribute('href', await dataUrl(im.getAttribute('href')))));
+window.kant.lagg(G); const kantF = $('defs').lastElementChild;
+const P = o => ({ ...L.POSE0, ...o }), N = () => L.blanda('neutral', 'neutral', 1);
+const hur = n => { const { namn, ...q } = L.POSER[n]; return q; };
+// 097:s greppet: posen('haller', k, GREPP) vid k = 1 (boken.js: kycklingen håller glassen)
+const GREPP = { rikt: 0.3, bada: 0, armar: [10, -85], fram: [0, 1], klapp: 40 };
+const mums = { ...L.param('mums') };
+// fallen: [namn, f, p, gen?]; gen = hur Rust ska räkna samma f och p ur riggen (kontrollen i src/main.rs)
+const FALL = [
+  ['neutral', N(), P()], ['glad', L.param('glad'), P()], ['jatteglad', L.param('jatteglad'), P()], ['mums', mums, P()],
+  ['nyfiken', L.param('nyfiken'), P()], ['forvanad', L.param('forvanad'), P()], ['skrattar', L.param('skrattar'), P()],
+  ['blink', { ...L.param('glad'), lock: [0.7, 0.4] }, P({ armar: [30, 30] })],
+  ['sover', { ...L.param('sover'), sov: 1 }, L.blandaPose('neutral', 'sover', 1)],
+  ['upp', L.param('nyfiken'), L.blandaPose('neutral', 'upp', 1)],
+  ['hurra', L.param('jatteglad'), L.blandaPose('neutral', 'hurra', 1)],
+  ['sitter', L.param('glad'), L.blandaPose('neutral', 'sitter', 1)],
+  ['haller', L.param('glad'), P({ ...hur('haller'), ...GREPP })],
+  ['pekar', L.param('jatteglad'), P({ ...hur('pekar'), armar: [0, 70] })],
+  ['rikt+', L.param('nyfiken'), P({ rikt: 0.6 })], ['rikt-', L.param('glad'), P({ rikt: -0.6 })],
+  ['rikt-bada', L.param('glad'), P({ rikt: -0.6, bada: 1, armar: [25, 0] })],
+  ['luta', L.param('nyfiken'), L.blandaPose('neutral', 'lutaH', 1)],
+  ['boj', L.param('glad'), P({ boj: -4.5, luta: -1.5, oron: [-4, 4] })],
+  ['steg0', ...L.steg(0.1, 1, 1), ['steg', 0.1, 1, 1]], ['steg1', ...L.steg(0.35, 1, -1), ['steg', 0.35, 1, -1]],
+  ['steg2', ...L.steg(0.55, 0.8, 0.5), ['steg', 0.55, 0.8, 0.5]], ['spring', ...L.steg(0.8, 1.3, 1), ['steg', 0.8, 1.3, 1]],
+  ['strack', L.param('somnig'), L.blandaPose('neutral', 'strack', 1)],
+  ['bred', L.param('glad'), P({ bred: 0.06, strack: -0.04, sank: 10 })],
+  ['magen', L.param('glad'), L.blandaPose('neutral', 'magen', 1)],
+  ['klapp', ...L.ROR.klappa(1.2)],
+  ['nick', ...L.nicka(L.param('nyfiken'), L.POSE0, 0.4), ['nick', 'nyfiken', 0.4]],
+  ['vila', ...L.vila(L.param('glad'), L.POSE0, 5.2), ['vila', 'glad', 5.2]],
+  ['ner', L.param('forvanad'), L.blandaPose('neutral', 'ner', 1)],
+  ['lyft', L.param('jatteglad'), P({ lyft: -60, ben: [10, 10], benY: [-20, -30], upp: 0.5, x: 30 })],
+];
+window.fall = FALL.map(([n, f, p, gen]) => ({ n, f, p, gen }));
+window.rita = async (i, s) => {
+  const { f, p } = window.fall[i]; L.rita(G, f, p);
+  $('brus').setAttribute('seed', 1); $('boilStyrka').setAttribute('scale', (2.5 / s).toFixed(3));
+  const ru = 3 / s;   // figurKorts kant 3
+  kantF.querySelector('feMorphology[result="d"]').setAttribute('radius', ru.toFixed(3));
+  kantF.querySelector('feDisplacementMap').setAttribute('scale', (0.35 * ru).toFixed(3));
+  const tu = kantF.querySelectorAll('feTurbulence'); tu[0].setAttribute('baseFrequency', (0.05 * s).toFixed(5)); tu[1].setAttribute('baseFrequency', (0.35 * s).toFixed(5));
+  kantF.setAttribute('filterUnits', 'userSpaceOnUse'); for (const [k, v] of [['x', -400], ['y', -400], ['width', 2000], ['height', 1800]]) kantF.setAttribute(k, v);
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString($('kort'))], { type: 'image/svg+xml' }));
+  const im = new Image(); im.src = url; await im.decode(); URL.revokeObjectURL(url);
+  const c = document.createElement('canvas'); c.width = 1324; c.height = 1500; c.getContext('2d').drawImage(im, 0, 0, 1324, 1500);
+  return c.toDataURL('image/png');
+};
+window.ready = true;
+</script>
+</body></html>

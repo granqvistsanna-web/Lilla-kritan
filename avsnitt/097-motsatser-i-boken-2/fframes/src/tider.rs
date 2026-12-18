@@ -1,0 +1,231 @@
+//! 097:s tider och platser, räknade ur raderna som i boken.js (GRAB, BETT, F2, EGRAB, åken, vägarna …).
+use kritan::rader::{Rader, bump};
+use kritan::rigg::{kl, mix, mjuk};
+use std::f64::consts::PI;
+
+pub const SIDA: f64 = 0.075;
+pub const EH: f64 = 0.36;
+pub const CH: f64 = 0.12;
+pub const KRONA: f64 = 176.;
+pub const SNABEL: [f64; 2] = [612., 628.];
+pub const EZ: f64 = 0.22;
+pub const CZ: f64 = 0.25;
+pub const E0: f64 = 0.48;
+pub const C0: f64 = 0.23;
+pub const GX: f64 = 0.11;
+pub const GZ: f64 = 0.26;
+pub const EBR: f64 = E0 - 0.06;
+pub const EVR: f64 = 0.18;
+pub const CVR: f64 = -0.05;
+pub const CHO: f64 = EVR + 0.18;
+pub const SKE: [f64; 2] = [0.12, 0.14];
+pub const SKC: [f64; 2] = [0.32, 0.14];
+pub const SANDP: [f64; 2] = [-0.30, 0.18];
+pub const EHX: f64 = EBR + 0.05;
+pub const EGS: f64 = 0.155;
+pub const GH0: f64 = 0.075;
+pub const GBH: f64 = 0.17;
+pub const GAT: [f64; 2] = [760., 560.];
+pub const GS: f64 = 0.9;
+pub const BNIV: [f64; 3] = [130., 260., 440.];
+pub const EARM: [f64; 4] = [32., 35., 20., 40.];
+/// rutschkanan [x, z, höjd] och skuggträdet [x, z] (storyboard/uppslaget.js)
+pub const RK: [f64; 3] = [-0.12, 0.08, 0.26];
+pub const SKUGGTRAD: [f64; 2] = [0.2, -0.12];
+
+pub fn ease(u: f64) -> f64 { let u = kl(0., 1., u); 0.6 * u + 0.4 * mjuk(u) }
+pub fn k01(x: f64) -> f64 { kl(0., 1., x) }
+pub fn i_(a: f64, b: f64, t: f64) -> f64 { bump(a, b, t, 0.25) }
+fn studs(t: f64, t0: f64) -> f64 { 1. + 0.14 * (PI * k01((t - t0) / 0.4)).sin() }
+fn rx(u: f64) -> f64 { RK[0] + (u - 931.5) * RK[2] / 1158. }
+fn ry(v: f64) -> f64 { (1158. - v) * RK[2] / 1158. }
+
+#[derive(Clone, Copy)]
+pub struct Ak { pub klatt: [f64; 2], pub satt: [f64; 2], pub ack: [f64; 2], pub av: [f64; 2], pub ryck: Option<[f64; 3]> }
+fn aket(a: f64) -> Ak { Ak { klatt: [a, a + 0.55], satt: [a + 0.55, a + 0.8], ack: [a + 0.8, a + 1.9], av: [a + 1.9, a + 2.2], ryck: None } }
+
+#[derive(Clone, Copy, PartialEq)]
+pub enum Typ { Ga, Kliv, Tripp }
+#[derive(Clone, Copy)]
+pub struct Seg { pub a: f64, pub b: f64, pub f: [f64; 2], pub g: [f64; 2], pub typ: Typ }
+#[derive(Clone, Copy)]
+pub struct Gang { pub k: f64, pub rikt: f64, pub fas: f64, pub amp: f64 }
+
+/// kycklingens plats (kycklingPlats)
+#[derive(Clone, Copy, Default)]
+pub struct Plats { pub x: f64, pub y: f64, pub z: f64, pub g: Option<Gang>, pub sitt: f64, pub rot: f64, pub klatt: Option<f64>, pub hopp: Option<f64> }
+
+pub struct Tider {
+    pub r: Rader,
+    pub oppna: f64, pub stang: f64,
+    pub grab: [f64; 2], pub bett: [f64; 3], pub gone: f64,
+    pub f2: [f64; 2], pub ebett: [f64; 3], pub gone2: f64,
+    pub studs_stor: [f64; 2], pub studs_liten: [f64; 2],
+    pub solf: [f64; 2], pub glf: [f64; 2], pub egrab: [f64; 2],
+    pub aken: [Ak; 2],
+    pub stege: [f64; 2], pub topp: [f64; 2], pub rz: f64,
+    pub huvud: [f64; 2], pub nersn: [f64; 2], pub nerav: [f64; 2], pub sitte: [f64; 2],
+    pub eseg: Vec<Seg>, pub cseg: Vec<Seg>,
+    pub trut: Vec<f64>, pub pip: Vec<f64>,
+    /// rännans ovansida, båglängd: [x, y, tx, ty] (facit097.mjs ur THREE.CatmullRomCurve3)
+    pub ranna: Vec<[f64; 4]>,
+    pub kyc_e: f64,
+    pub er: Vec<(f64, &'static str, f64)>, pub cr: Vec<(f64, &'static str, f64)>,
+}
+
+impl Tider {
+    pub fn ny(rjson: &str, mal: &serde_json::Value) -> Self {
+        let mut r = Rader::las(rjson);
+        // sista raden 3,05 s, som scener/render.mjs (storyboardens 7,75 s hade en lång stillbild efter kritirisen)
+        let sist = r.rad.len() - 1; r.rad[sist].d = 3.05; r.duration = r.rad[sist].s + 3.05;
+        let s = |id: &str| r.s(id);
+        let ms = |id: &str| r.m(id);
+        let me = |id: &str| r.m(id) + r.ln(id);
+        let kyc_e = mal["kyc"]["E"].as_f64().unwrap();
+        let grab = [s("12") + 3.45, s("12") + 3.9];
+        let bett = [s("19") + 0.3, s("19") + 3.0, me("20") + 0.15];
+        let f2 = [ms("18c") - 1.05, ms("18c") - 0.45];
+        let ebett = [s("19") + 1.0, s("19") + 2.2, me("20") + 0.15];
+        let solf = [ms("08") - 1.05, ms("08") - 0.45];
+        let glf = [ms("12") - 1.05, ms("12") - 0.45];
+        let egrab = [me("18c") - 1.15, me("18c") - 0.65];
+        let ryck = [2.21, 3.32, 4.77].map(|o| ms("24b") + o);
+        let ak2 = s("24b") + 1.3;
+        let aken = [aket(s("22b")), Ak { klatt: [ak2, ak2 + 0.55], satt: [ak2 + 0.55, ak2 + 0.8], ack: [ryck[0], ryck[2] + 1.0], av: [ryck[2] + 1.0, ryck[2] + 1.3], ryck: Some(ryck) }];
+        let stege = [rx(1580.), ry(250.)];
+        let topp = [rx(1320.), ry(150.)];
+        let rz = RK[1] + 0.025;
+        let huvud = [s("29") + 0.15, s("29") + 0.85];
+        let nersn = [s("30") + 0.15, s("30") + 1.05];
+        let nerav = [s("30") + 1.05, s("30") + 1.45];
+        let sitte = [s("34") + 1.0, s("34") + 1.4];
+        let sg = |a: f64, b: f64, f: [f64; 2], g: [f64; 2], typ: Typ| Seg { a, b, f, g, typ };
+        let eseg = vec![
+            sg(s("03") - 0.3, s("03") + 1.0, [1.1, EZ], [E0, EZ], Typ::Ga),
+            sg(s("18") + 0.1, s("18") + 0.9, [E0, EZ], [EBR, EZ], Typ::Ga),
+            sg(egrab[0] - 1.0, egrab[0] - 0.1, [EBR, EZ], [EHX, EZ], Typ::Ga),
+            sg(s("25") + 0.1, s("25") + 6.5, [EHX, EZ], [EVR, EZ], Typ::Kliv),
+            sg(s("34") + 0.1, sitte[0], [EVR, EZ], SKE, Typ::Ga),
+        ];
+        let gx = GX - (GAT[0] - 512.) * kyc_e;
+        let cseg = vec![
+            sg(s("04") - 0.2, s("04") + 1.1, [-0.25, CZ], [C0, CZ], Typ::Tripp),
+            sg(s("12") + 2.45, grab[0] - 0.05, [C0, CZ], [gx, 0.225], Typ::Tripp),
+            sg(s("13") + 1.3, s("13") + 2.3, [gx, 0.225], [C0, CZ], Typ::Tripp),
+            sg(s("21") + 2.3, s("22b") - 0.05, [C0, CZ], [stege[0], rz + 0.01], Typ::Tripp),
+            sg(s("24b") + 0.25, aken[1].klatt[0] - 0.05, SANDP, [stege[0], rz + 0.01], Typ::Tripp),
+            sg(s("27") + 0.3, s("27") + 1.6, SANDP, [CVR, CZ], Typ::Tripp),
+            sg(s("34") + 0.1, sitte[0], [CHO, CZ], SKC, Typ::Tripp),
+        ];
+        // munnen öppnas på varje trut och pip (radernas ljud)
+        let rj: serde_json::Value = serde_json::from_str(rjson).unwrap();
+        let ljudt = |n: &str| -> Vec<f64> {
+            let mut v = vec![];
+            for rad in rj["RAD"].as_array().unwrap() {
+                let rs = rad["s"].as_f64().unwrap();
+                for l in rad["ljud"].as_array().into_iter().flatten() { if l[0].as_str().unwrap().starts_with(n) { v.push(rs + l[1].as_f64().unwrap()); } }
+            }
+            v
+        };
+        let (trut, pip) = (ljudt("elefant-trut"), ljudt("fagelunge-pip"));
+        let ranna = mal["ranna"].as_array().unwrap().iter().map(|p| [0, 1, 2, 3].map(|i| p[i].as_f64().unwrap())).collect();
+        let gone = bett[2] + 0.15;
+        let gone2 = ebett[2] + 0.15;
+        let er = vec![(s("04") + 1.3, "oron", 1.), (ms("05") + 0.1, "tilt", -1.), (ms("07") + 0.05, "oj", 1.), (solf[1] + 0.05, "studs", 1.), (ms("10") + 1.0, "tilt", -1.),
+            (glf[1] + 0.05, "studs", 1.), (ms("13") + 0.2, "nick", 1.), (ms("14") + 0.05, "oj", 1.), (ms("17") + 0.1, "studs", 1.), (ms("18b") + 1.9, "tilt", 1.),
+            (f2[1] + 0.05, "studs", 1.), (gone2 + 0.3, "oron", 1.), (aken[0].ack[0] + 0.4, "skratt", 1.), (ms("23") + 0.3, "tilt", -1.), (ms("24") + 0.1, "studs", 1.), (ryck[1] - 0.2, "tilt", -1.),
+            (me("33") + 0.3, "nick", 1.), (ms("35") + 0.1, "tilt", -1.)];
+        let cr = vec![(ms("05") + 0.2, "tilt", 1.), (ms("07") + 0.05, "oj", 1.), (solf[1] + 0.1, "hopp", 1.), (glf[1] + 0.1, "hopp", 1.), (ms("16") + 0.4, "tilt", 1.), (me("16") + 1.3, "rys", 1.),
+            (f2[1] + 0.1, "hopp", 1.), (ms("18") + 1.6, "tilt", 1.), (gone + 0.3, "hopp", 1.), (ms("23") + 0.3, "tilt", 1.), (me("23") + 1.4, "studs", 1.), (ms("26") + 0.9, "tilt", 1.),
+            (ms("27") + 0.05, "oj", 1.), (ms("28") + 0.7, "hopp", 1.), (ms("35") + 0.1, "tilt", 1.), (ms("38") + 0.3, "studs", 1.)];
+        Tider {
+            oppna: s("02"), stang: s("39"), grab, bett, gone, f2, ebett, gone2,
+            studs_stor: [ms("18d") + 0.13, ms("20") + 1.88], studs_liten: [ms("18d") + 1.1, ms("20") + 1.88],
+            solf, glf, egrab, aken, stege, topp, rz, huvud, nersn, nerav, sitte, eseg, cseg, trut, pip, ranna, kyc_e, er, cr, r,
+        }
+    }
+    pub fn s(&self, id: &str) -> f64 { self.r.s(id) }
+    pub fn ms(&self, id: &str) -> f64 { self.r.m(id) }
+    pub fn me(&self, id: &str) -> f64 { self.r.m(id) + self.r.ln(id) }
+    /// ST, LT: studsen på "stor"/"liten" och "kall"
+    pub fn st(&self, t: f64) -> f64 { self.studs_stor.iter().fold(1., |a, &b| a * studs(t, b)) }
+    pub fn lt(&self, t: f64) -> f64 { self.studs_liten.iter().fold(1., |a, &b| a * studs(t, b)) }
+    pub fn ebett_k(&self, t: f64) -> f64 { self.ebett.iter().fold(0., |m: f64, &b| m.max(bump(b - 0.3, b + 0.35, t, 0.2))) }
+    pub fn bett_k(&self, t: f64) -> f64 { self.bett.iter().fold(0., |m: f64, &b| m.max(bump(b - 0.25, b + 0.3, t, 0.2))) }
+    pub fn ehall(&self, t: f64) -> f64 { mjuk((t - self.egrab[0] + 0.25) / 0.5) * (1. - mjuk((t - self.gone2 - 0.1) / 0.4)) }
+    pub fn mun_vid(lista: &[f64], t: f64) -> f64 { lista.iter().fold(0., |m: f64, &a| m.max(bump(a - 0.05, a + 0.45, t, 0.1))) }
+    /// tuggornas nivå (glassens överkant i 427-skalan)
+    pub fn niva(b: &[f64; 3], t: f64) -> f64 { let mut y = -20.; for (i, &bb) in b.iter().enumerate() { y = mix(y, BNIV[i], mjuk((t - bb) / 0.12)); } y }
+
+    /// rännans punkt och tangent vid båglängden u (getPointAt, getTangentAt)
+    pub fn ranna(&self, u: f64) -> [f64; 4] {
+        let n = self.ranna.len() - 1;
+        let q = k01(u) * n as f64;
+        let i = (q.floor() as usize).min(n - 1);
+        let k = q - i as f64;
+        let (a, b) = (self.ranna[i], self.ranna[i + 1]);
+        [0, 1, 2, 3].map(|j| mix(a[j], b[j], k))
+    }
+
+    /// vag(SEG, t, start): plats och gång
+    pub fn vag(seg: &[Seg], t: f64, start: [f64; 2]) -> ([f64; 3], Option<Gang>) {
+        if t < seg[0].a { return ([start[0], 0., start[1]], None); }
+        let s = seg.iter().rev().find(|s| s.a <= t).unwrap();
+        if t > s.b { return ([s.g[0], 0., s.g[1]], None); }
+        let u = (t - s.a) / (s.b - s.a);
+        let d = (s.g[0] - s.f[0]).hypot(s.g[1] - s.f[1]);
+        let rikt = if (s.g[0] - s.f[0]).abs() > 0.02 { (s.g[0] - s.f[0]).signum() } else { 0. };
+        if s.typ == Typ::Kliv {
+            let n = 4.; let q = u * n; let j = (n - 1.).min(q.floor()); let w = mjuk(q - j); let e = (j + w) / n;
+            return ([mix(s.f[0], s.g[0], e), 0.006 * (PI * w).sin(), mix(s.f[1], s.g[1], e)], Some(Gang { k: bump(s.a, s.b, t, 0.3), rikt, fas: (j + w) * 0.4167, amp: 1.2 }));
+        }
+        let stegl = match s.typ { Typ::Ga => 0.17 * EH / 0.26, _ => 0.075 };
+        let e = ease(u);
+        ([mix(s.f[0], s.g[0], e), 0., mix(s.f[1], s.g[1], e)], Some(Gang { k: bump(s.a, s.b, t, 0.2), rikt, fas: d * e / stegl * 0.4167 * 2., amp: 1. }))
+    }
+
+    /// kycklingPlats(t). hjassa, snabel: elefantens hjässa och snabelspets i världen (y räknat från marken, inte SIDA)
+    pub fn kyckling_plats(&self, t: f64, hjassa: [f64; 3], sn: [f64; 3]) -> Plats {
+        let p = |x: f64, y: f64, z: f64| Plats { x, y, z, ..Default::default() };
+        for a in &self.aken {
+            if t >= a.klatt[0] && t < a.av[1] {
+                if t < a.klatt[1] { let u = (t - a.klatt[0]) / (a.klatt[1] - a.klatt[0]);
+                    return Plats { klatt: Some(u), ..p(self.stege[0], self.stege[1] * mjuk(u) + 0.008 * (4. * PI * u).sin().abs(), self.rz + 0.01) }; }
+                if t < a.satt[1] { let u = mjuk((t - a.satt[0]) / (a.satt[1] - a.satt[0]));
+                    return Plats { sitt: u, ..p(mix(self.stege[0], self.topp[0], u), mix(self.stege[1], self.topp[1], u) + 0.01 * (PI * u).sin(), self.rz) }; }
+                if t < a.ack[1] {
+                    let u = match a.ryck { Some(r) => r.iter().map(|&x| mjuk((t - x) / 0.9) / 3.).sum(), None => (t - a.ack[0]) / (a.ack[1] - a.ack[0]) };
+                    let q = self.ranna(if a.ryck.is_some() { u } else { u * u * (1.6 - 0.6 * u) });
+                    let tg = self.ranna(u);
+                    return Plats { sitt: 1., rot: 0.6 * tg[3].atan2(-tg[2]) * (1. - mjuk((u - 0.85) / 0.15)), ..p(q[0], q[1], self.rz) };
+                }
+                let u = (t - a.av[0]) / (a.av[1] - a.av[0]);
+                let q = self.ranna(1.);
+                return Plats { sitt: 1., ..p(mix(q[0], SANDP[0], mjuk(u)), mix(q[1], 0., u) + 0.03 * (PI * u).sin(), mix(self.rz, SANDP[1], mjuk(u))) };
+            }
+        }
+        let (a0, a1) = (self.aken[0], self.aken[1]);
+        if t >= a0.av[1] && t < self.s("24b") + 0.25 { return Plats { sitt: 1. - mjuk((t - self.s("24b")) / 0.25), ..p(SANDP[0], 0., SANDP[1]) }; }
+        if t >= a1.av[1] && t < self.s("25") + 0.4 { return Plats { sitt: 1. - mjuk((t - self.s("25")) / 0.4), ..p(SANDP[0], 0., SANDP[1]) }; }
+        if t >= self.huvud[0] && t < self.nerav[1] {
+            let (h, sn) = (hjassa, sn);
+            if t < self.huvud[1] { let u = (t - self.huvud[0]) / (self.huvud[1] - self.huvud[0]); let e = mjuk(u);
+                return Plats { hopp: Some(u), sitt: mjuk((u - 0.7) / 0.3), ..p(mix(CVR, h[0] - 0.01, e), mix(0., h[1] - SIDA - 0.012, e) + 0.12 * (PI * u).sin(), mix(CZ, EZ + 0.004, mjuk(u * 1.4))) }; }
+            if t < self.nersn[0] { return Plats { sitt: 1., ..p(h[0] - 0.01, h[1] - SIDA - 0.012, EZ + 0.004) }; }
+            if t < self.nersn[1] {
+                let u = (t - self.nersn[0]) / (self.nersn[1] - self.nersn[0]); let e = u * u * (1.5 - 0.5 * u);
+                let a = [h[0] - 0.01, h[1] - 0.012, EZ + 0.004];
+                let m = [h[0] + 0.03, mix(h[1], sn[1], 0.45), EZ + 0.016];
+                let b = [sn[0] + 0.012, sn[1] - 0.01, EZ + 0.016];
+                let q: Vec<f64> = (0..3).map(|i| (1. - e).powi(2) * a[i] + 2. * (1. - e) * e * m[i] + e * e * b[i]).collect();
+                return Plats { sitt: 1., rot: -0.35 * (PI * u).sin(), ..p(q[0], q[1] - SIDA, q[2]) };
+            }
+            let u = (t - self.nerav[0]) / (self.nerav[1] - self.nerav[0]);
+            return Plats { sitt: 1. - mjuk(u / 0.6), hopp: Some(u), ..p(mix(sn[0] + 0.012, CHO, mjuk(u)), mix(sn[1] - SIDA - 0.01, 0., u) + 0.05 * (PI * u).sin(), mix(EZ + 0.016, CZ, mjuk(u))) };
+        }
+        if t >= self.nerav[1] && t < self.s("34") { return p(CHO, 0., CZ); }
+        let (seg, start): (&[Seg], [f64; 2]) = if t >= self.s("34") { (&self.cseg[6..], [CHO, CZ]) } else if t >= a1.av[1] { (&self.cseg[5..6], SANDP) } else if t >= a0.av[1] { (&self.cseg[4..5], SANDP) } else { (&self.cseg[0..4], [-0.25, CZ]) };
+        let (q, g) = Self::vag(seg, t, start);
+        Plats { g, ..p(q[0], q[1], q[2]) }
+    }
+}
