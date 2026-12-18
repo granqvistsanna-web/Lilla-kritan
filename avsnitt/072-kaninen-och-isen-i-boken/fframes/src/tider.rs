@@ -298,7 +298,7 @@ impl Tider {
     /// kaninens plats i bild, med jippi-hoppen (bildruta: kp.y += 0,026·jippi)
     pub fn kanin(&self, t: f64) -> V3 { let mut k = self.kanin_pos(t); for id in ["13", "32"] { k[1] += 0.026 * self.jippi(t, id); } k }
 
-    fn ag_u(g: &AGlid, t: f64) -> f64 { 1. - (1. - k01((t - g.a) / (g.b - g.a))).powf(2.2) }
+    pub fn ag_u(g: &AGlid, t: f64) -> f64 { 1. - (1. - k01((t - g.a) / (g.b - g.a))).powf(2.2) }
 
     pub fn ank_lage(&self, t: f64) -> AnkLage {
         let (s, m, sv, ln) = (|id| self.s(id), |id| self.m(id), |id| self.sv(id), |id| self.ln(id));

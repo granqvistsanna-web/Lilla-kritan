@@ -4,4 +4,11 @@ Kopia av crates.io-versionen med en ändring: ett blandat material som skriver d
 bildpunkter med alfa under 0,5, som three.js `alphaTest`. Utan den skriver kortets genomskinliga del djup över hela
 rektangeln, och ett kort längre bak som ritas efter får ett hål (072: kullen bakom granen visade skuggkroppen).
 Ändringen är märkt `Lilla Kritan` i `src/gpu/mod.rs` och `src/gpu/scene.wgsl`. 1.5.1-rc.0 har samma beteende (18/12).
+Lapp 2 (18/12): ett sådant urklipp kastar också skugga genom alfa. Ett eget skuggpass (`src/gpu/shadow_alpha.wgsl`,
+`shadow_alpha_pipeline` i `src/gpu/mod.rs`) läser kortets bild och kastar bildpunkter under gränsen, som three.js
+`customDepthMaterial` med alphaTest. Förut kastade inget blandat material skugga alls. Avsnittet väljer själv vilka
+urklipp som kastar (072: bara fågeln; korten har skuggkroppar och kaninen är FrontSide, som i three.js inte kastar).
+
+Fallgrop utan lapp: en geometri utan UV bredvid urklipp med UV gav fel bild på ett annat kort (072: fågelns kontaktskugga
+visade drivan). Ge alltid UV, även nollor.
 Används med `[patch.crates-io]` i avsnittens Cargo.toml.

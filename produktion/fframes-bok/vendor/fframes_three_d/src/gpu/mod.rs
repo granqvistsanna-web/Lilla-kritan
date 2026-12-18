@@ -349,6 +349,8 @@ pub(crate) struct Gpu {
     scene_pipeline_layout: wgpu::PipelineLayout,
     pipelines: Mutex<HashMap<PipelineKey, wgpu::RenderPipeline>>,
     shadow_pipeline: wgpu::RenderPipeline,
+    /// Lilla Kritan: the shadow pipeline of cut outs, which tests the alpha of the map.
+    shadow_alpha_pipeline: wgpu::RenderPipeline,
     background_pipeline: wgpu::RenderPipeline,
     /// The background pipeline of the reflection (one sample).
     background_1x: wgpu::RenderPipeline,
@@ -730,6 +732,8 @@ impl Gpu {
             pipeline_layout("scene", &[Some(&frame_layout), Some(&draw_layout)]);
         let shadow_pipeline_layout =
             pipeline_layout("shadow", &[Some(&shadow_layout), Some(&shadow_draw_layout)]);
+        let shadow_alpha_layout =
+            pipeline_layout("shadow alpha", &[Some(&shadow_layout), Some(&draw_layout)]);
         let frame_only_layout = pipeline_layout("frame only", &[Some(&frame_layout)]);
         let post_pipeline_layout = pipeline_layout("post", &[Some(&post_layout)]);
 
@@ -754,6 +758,40 @@ impl Gpu {
             multisample: wgpu::MultisampleState::default(),
             fragment: Some(wgpu::FragmentState {
                 module: &shadow_module,
+                entry_point: Some("fs_shadow"),
+                compilation_options: wgpu::PipelineCompilationOptions::default(),
+                targets: &[],
+            }),
+            multiview_mask: None,
+            cache: None,
+        });
+
+        let shadow_alpha_module = device.create_shader_module(wgpu::include_wgsl!("shadow_alpha.wgsl"));
+        let shadow_alpha_attributes = [
+            wgpu::VertexAttribute { format: wgpu::VertexFormat::Float32x3, offset: 0, shader_location: 0 },
+            wgpu::VertexAttribute { format: wgpu::VertexFormat::Float32x2, offset: std::mem::offset_of!(Vertex, uv) as u64, shader_location: 5 },
+        ];
+        let shadow_alpha_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+            label: Some("shadow alpha"),
+            layout: Some(&shadow_alpha_layout),
+            vertex: wgpu::VertexState {
+                module: &shadow_alpha_module,
+                entry_point: Some("vs_shadow"),
+                compilation_options: wgpu::PipelineCompilationOptions::default(),
+                buffers: &[
+                    Some(wgpu::VertexBufferLayout {
+                        array_stride: size_of::<Vertex>() as u64,
+                        step_mode: wgpu::VertexStepMode::Vertex,
+                        attributes: &shadow_alpha_attributes,
+                    }),
+                    Some(instance_layout(&SHADOW_INSTANCE_ATTRIBUTES)),
+                ],
+            },
+            primitive: wgpu::PrimitiveState::default(),
+            depth_stencil: Some(depth_test(true, wgpu::CompareFunction::Less)),
+            multisample: wgpu::MultisampleState::default(),
+            fragment: Some(wgpu::FragmentState {
+                module: &shadow_alpha_module,
                 entry_point: Some("fs_shadow"),
                 compilation_options: wgpu::PipelineCompilationOptions::default(),
                 targets: &[],
@@ -929,6 +967,7 @@ impl Gpu {
             env_sampler: linear(repeat, clamp, 1),
             shadow_sampler,
             shadow_pipeline,
+            shadow_alpha_pipeline,
             background_pipeline: background(msaa),
             background_1x: background(wgpu::MultisampleState::default()),
             particle_additive: particle("fs_particle_additive", ADD_LIGHT),
@@ -1556,7 +1595,7 @@ impl Gpu {
                         instance_count,
                         batched: false,
                         cast_shadow: mesh.cast_shadow
-                            && !material.is_blended()
+                            && (!material.is_blended() || material.depth_write)
                             && material.shading != Shading::ShadowCatcher,
                         mirrored: mesh.skin.is_none() && world.determinant() < 0.0,
                         depth: -view.transform_point3(bounds.center()).z,
@@ -1705,7 +1744,7 @@ impl Gpu {
         let mut encoder = self
             .device
             .create_command_encoder(&wgpu::CommandEncoderDescriptor::default());
-        self.draw_shadow_maps(&mut encoder, cx, &items, &shadows);
+        self.draw_shadow_maps(&mut encoder, cx, &items, &shadows, &draw_groups);
 
         let clear = match &scene.background {
             Background::Color(c) => wgpu::Color {
@@ -1905,6 +1944,7 @@ impl Gpu {
         cx: &FrameContext,
         items: &[DrawItem],
         shadows: &[Option<GpuShadow>],
+        draw_groups: &[wgpu::BindGroup],
     ) {
         let matrix = size_of::<[f32; 16]>();
         let draw_group = self.bind_group(
@@ -1934,12 +1974,16 @@ impl Gpu {
                 )),
                 ..Default::default()
             });
-            pass.set_pipeline(&self.shadow_pipeline);
-            pass.set_bind_group(0, &pass_group, &[]);
-            for (slot, item) in items.iter().enumerate() {
-                if item.cast_shadow && !item.batched {
-                    pass.set_bind_group(1, &draw_group, &[(slot as u64 * DRAW_STRIDE) as u32]);
-                    item.draw(&mut pass, cx);
+            // Lilla Kritan: opaque casters first, then the cut outs with their own pipeline
+            for cut in [false, true] {
+                pass.set_pipeline(if cut { &self.shadow_alpha_pipeline } else { &self.shadow_pipeline });
+                pass.set_bind_group(0, &pass_group, &[]);
+                for (slot, item) in items.iter().enumerate() {
+                    if item.cast_shadow && !item.batched && item.material.is_blended() == cut {
+                        let group = if cut { &draw_groups[slot] } else { &draw_group };
+                        pass.set_bind_group(1, group, &[(slot as u64 * DRAW_STRIDE) as u32]);
+                        item.draw(&mut pass, cx);
+                    }
                 }
             }
         }

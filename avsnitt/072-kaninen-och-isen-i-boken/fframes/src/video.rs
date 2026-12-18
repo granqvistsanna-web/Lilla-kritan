@@ -1,6 +1,6 @@
 //! 072 i fframes: boken ur data/bok.glb (exportera.mjs), och allt som rör sig ur Rust (tider, korten, kameran, kaninen).
-//! Ännu inte med: snön, spåren och ringen, glansen, kontaktskuggorna, halvorna som poppar på
-//! fötterna, fartstrecken, skärpedjupet, ljudet och irisen (se PLAN.md).
+//! Effekterna (skuggor, spår, ring, glans, snö) i effekter.rs. Ännu inte med: halvorna som poppar på fötterna, fartstrecken, skärpedjupet, ljudet och irisen (se PLAN.md).
+use crate::effekter::Effekter;
 use crate::kamera072;
 use crate::korten::{FAST, Korten};
 use crate::tider::*;
@@ -51,6 +51,7 @@ pub struct Video072 {
     anka: NodeId,
     kritan: Kritan<'static>,
     rakna: Vec<Rakna>,
+    fx: Effekter,
 }
 
 impl Video072 {
@@ -91,6 +92,9 @@ impl Video072 {
         for id in flackar { if let Some(m) = scen[id].material_mut() { m.depth_write = false; } }
         let alla: Vec<NodeId> = scen.nodes().filter(|(_, n)| n.as_mesh().is_some_and(|m| m.material.shading == Shading::Standard)).map(|(id, _)| id).collect();
         for id in alla { if let Some(m) = scen[id].material_mut() { m.metalness = 0.; m.roughness = 1.; } }
+        // urklippta kort kastar skugga genom sina skuggkroppar (export.js); bara fågeln (DoubleSide) kastar genom alfa (vendor-lappen, skuggpasset)
+        let urklipp: Vec<NodeId> = scen.nodes().filter(|(_, n)| n.as_mesh().is_some_and(|m| m.material.transparent)).map(|(id, _)| id).collect();
+        for id in urklipp { if let Some(m) = scen[id].mesh_mut() { m.cast_shadow = false; } }
         // vinterljuset (boken.js: ljuset(scen, { himmel: ['#F4F8FF', '#C8D2DC', 2.3], sol: ['#FFF6EA', 2.0], hojd: 4.4 })): ingen molnskugga
         scen.add(Node::light(Light::hemisphere(hex("#F4F8FF"), hex("#C8D2DC"), 2.3)));
         scen.add(Node::light(Light::directional(hex("#FFF6EA"), 2.0, vec3(-2.2, 4.4, 3.0)).with_shadow(Shadow {
@@ -102,6 +106,8 @@ impl Video072 {
         let en = E as f32;
         let geo = Geometry::plane(bw * en, bh * en).translate((bx + bw / 2. - 512.) * en, (kanel::FOTTER as f32 - (by + bh / 2.)) * en, 0.);
         let figur = scen.add(Node::mesh(geo, Material::standard(TON).roughness(1.).emissive(TON, 0.3).transparent()).named("figur"));
+        // ingen kastad skugga: figurKort är FrontSide, och three.js ritar då skuggan med baksidan (shadowSide), som solen framifrån aldrig ser
+        if let Some(m) = scen[figur].mesh_mut() { m.cast_shadow = false; }
         // kritans skridskopar (skrkort, ankskrkort): syns bara kring fyllningen
         let teck = [("skrkort", "13"), ("ankskrkort", "29c")].map(|(n, b)| { let k = hitta(&scen, n); let f0 = tider.m(b) - 1.05; (k, bok.find(&scen, &format!("{n}-flik")), f0, f0 + 0.65) });
         // fågeln (ankungen): ett kort med origo i fötterna, ny textur ur fagel::anka när läget ändras
@@ -157,8 +163,9 @@ impl Video072 {
         rakna.push(Rakna { t0: m31 + o("kan31b"), t1: slut_rad("31b"), i: 0, d: 0.09, q: kp(m31) + vec3(-0.20, fh * 0.62, 0.02) });   // bredvid huvudet
         { let a = al(m31); rakna.push(Rakna { t0: m31 + o("fag31b"), t1: slut_rad("31b"), i: 1, d: 0.09, q: vec3(a.x as f32, sida + bh + 0.09, a.z as f32) }); }
 
+        let fx = Effekter::ny(&mut scen, &tider);
         let renderer = Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).exposure(1.0);
-        Self { scen, renderer, tider, korten, rigg: Rigg::kanel(), kam, parmen, noder, moln, figur, teck, anka, kritan, rakna }
+        Self { scen, renderer, tider, korten, rigg: Rigg::kanel(), kam, parmen, noder, moln, figur, teck, anka, kritan, rakna, fx }
     }
 
     fn nod(&self, n: &str) -> &Nod { &self.noder.iter().find(|(m, _)| m == n).unwrap().1 }
@@ -210,7 +217,7 @@ impl Video072 {
                 let tex = Arc::new(Texture::from_image(&im));
                 if let Some(m) = s[self.anka].material_mut() { m.map = Some(tex.clone()); m.emissive_map = Some(tex); }
             }
-        }   // ponytail: ingen fågelskugga (fframes låter inget blandat kasta skugga), askugga saknas
+        }
 
         // kaninen
         let kp = td.kanin(t);
@@ -253,6 +260,12 @@ impl Video072 {
         // kaninens kort i världen (fig2varld): bildens px → världen
         let fig_m = Mat4::from_rotation_translation(s[self.figur].rotation, s[self.figur].position);
         let fig2varld = |x: f64, y: f64| fig_m.transform_point3(vec3(((x - 512.) * E) as f32, ((FOT - y) * E) as f32, 0.01));
+        if let Ok(d) = std::env::var("DOLJ") {   // DOLJ når också figuren och fågeln, som läggs till efter glTF-noderna
+            for (namn, id) in [("figur", self.figur), ("anka", self.anka)] { if d.split(',').any(|x| x == namn) { s[id].visible = false; } }
+        }
+        let kam_rot = Quat::from_mat4(&kamera.view_matrix().inverse());
+        let kanin_syns = s[self.figur].visible;
+        self.fx.stall(&mut s, td, t, kp, &al, kanin_syns, &fig2varld, kam_rot);
 
         // #ov: kritan, klistermärkena och gnistorna
         let mut ov: Vec<Svgr<'a>> = vec![self.kritan.rita(ctx, t)];
