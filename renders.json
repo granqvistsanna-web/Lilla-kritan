@@ -1,5 +1,5 @@
 {
- "at": 1797600938,
+ "at": 1797600939,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/far/far-liggande-mix-ljud.mp4",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/083-taget-gar",
    "vad": "sätter ihop",
-   "koad": 1797600938
+   "koad": 1797600938,
+   "start": 1797600938
   }
  ]
 }
