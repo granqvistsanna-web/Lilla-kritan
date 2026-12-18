@@ -1,5 +1,5 @@
 {
- "at": 1797578511,
+ "at": 1797578579,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -15,14 +15,6 @@
    "koad": 1797576564,
    "start": 1797576579,
    "slut": 1797577135,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/030-borsta-borsta-gulliga-djur/scener/render.mjs",
-   "vad": "render",
-   "koad": 1797576570,
-   "start": 1797577111,
-   "slut": 1797577130,
    "kod": 0
   },
   {
@@ -151,7 +143,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797578509,
-   "start": 1797578509
+   "start": 1797578509,
+   "slut": 1797578579,
+   "kod": 0
   }
  ]
 }
