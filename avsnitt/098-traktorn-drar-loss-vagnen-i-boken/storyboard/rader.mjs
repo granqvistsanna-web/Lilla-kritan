@@ -29,10 +29,12 @@ export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
 const GLES = 1.1, GISS = 4.0;
 const FX = (n, i = 1) => `${n}/${n}-${i}`;
+const TUT = FX('leksakstut');   // traktorns tuta: leksakstut-1 (traktorns ton, som tittut med fordonen), inte tuta-tut som låter som en fågel (Sanna 2026-12-18)
 // platserna. Efter "loss!" (rad 17) har vagnen och traktorn rullat 0,1 fram. Hemvägen (rad 23–24): ekipaget HEM längre till höger
 const V = VAGN[0], VZ = VAGN[1], H = HAST[0], HZ = HAST[1] + 0.01, T = TRAK[0], TZ = TRAK[1], SX = HASTSIDA[0], SZ = HASTSIDA[1];
 const FRAM = 0.1, KX = V + 0.25, KZ = VZ + 0.06;
-const SATE = -0.0225;   // kaninen i sätet: (488 − 525) traktor-px från traktorns mitt (traktorn 1,3 × större)
+const AT = SX + FRAM + 0.2;   // hästen går fram bakom vagnen och äter ur den, mulen över äpplena (Sanna 2026-12-18: "horse can maybe eat from the cart")
+const SATE = -0.0203;   // kaninen i sätet: (488 − 525) traktor-px från traktorns mitt (traktorn 1,15 × större, Sanna 2026-12-18: "make tractor a bit smaller")
 const vagn = (n, d = 0) => [n, V + d, VZ], hast = (n, x = H, z = HZ) => [n, x, z], trak = (n, d = 0) => [n, T + d, TZ];
 const MOTOR = (s, langd, v = 0.3) => [FX('traktor-nara'), s, v, { langd, fade: 0.6 }];
 export const KORTEN = ['vagn', 'vagn-fast', 'vagn-rep', 'vagn-rep-drar', 'vagn-rep-halv', 'vagn-rep-loss', 'vagn-rep-4',
@@ -59,11 +61,11 @@ export const RADER = [
     bild: 'Stilla. Bakom kullen hörs motorn och tuff-tuff **först**, hästen spetsar öronen och tittar mot kullen', s: { vy: 'kulle', g: 0, k: [...FAST, hast('h-lyssnar')] } },
   { id: '09', d: 1.0 + L('09') + GISS, plats: 'Kullen, puffarna', malin: [M('09', 1.0)], ljud: [[FX('tuff-tuff'), 0, 0.35, { langd: 6, fade: 1 }], [FX('puff'), 0.3, 0.5], [FX('puff', 2), 3.2, 0.5]], ljudtext: 'tuff-tuff-1, puff-1, puff-2',
     bild: 'Bara ljudet: tuff-tuff och puffar bakom kullen, ingen puff syns förrän traktorn är i bild. **Gisspaus 4 s**', s: { k: [...FAST, hast('h-lyssnar'), ['puff2', PUFF[0], PUFF[1], PUFF[2]]] } },
-  { id: '10', flytt: 1.6, still: 0.75, d: 2.0 + L('10') + GLES, plats: 'Vägen, alla tre', malin: [M('10', 2.0)], ljud: [MOTOR(0, 2.2, 0.4), [FX('tuta-tut'), 1.4, 0.45]], ljudtext: 'traktor-nara-1, tuta-tut-1',
+  { id: '10', flytt: 1.6, still: 0.75, d: 2.0 + L('10') + GLES, plats: 'Vägen, alla tre', malin: [M('10', 2.0)], ljud: [MOTOR(0, 2.2, 0.4), [TUT, 1.4, 0.45]], ljudtext: 'traktor-nara-1, leksakstut-1',
     bild: 'Traktorn backar in längs vägen från höger och stannar mjukt framför hästen, tutar. Still 0,4 s **före** namnet.', s: { vy: 'alla', g: 0.04 + TRAKIN / 2, fran: { trak: [T + TRAKIN + 1.9, TZ] }, k: [...FAST, hast('h-lyssnar'), trak('tr-in', TRAKIN)] } },
   { id: '11', d: 0.4 + L('11') + GLES, plats: 'Kaninen i traktorn, halvbild', malin: [M('11', 0.4)], ljud: [[FX('kanin-gullig'), 0.4 + 0.8, 0.45]], ljudtext: 'kanin-gullig-1',
     bild: 'Kaninen vinkar från sätet', s: { vy: 'vagn', g: T + TRAKIN, k: [...FAST, hast('h-lyssnar'), trak('tr-hej', TRAKIN)] } },
-  { id: '12', glid: 1.0, d: 1.6 + L('12') + 1.6, plats: 'Alla tre', malin: [M('12', 1.6)], ljud: [[FX('hast-mhm'), 0.1, 0.45], [FX('plopp'), 0.5, 0.4], [FX('trav', 3), 0.8, 0.3, { langd: 2.3, fade: 0.6 }], MOTOR(3.0, 1.5, 0.3), [FX('tuta-tut', 2), 1.6 + L('12') + 0.9, 0.4]], ljudtext: 'hast-mhm-1, plopp-1, trav-3, traktor-nara-1, tuta-tut-2',
+  { id: '12', glid: 1.0, d: 1.6 + L('12') + 1.6, plats: 'Alla tre', malin: [M('12', 1.6)], ljud: [[FX('hast-mhm'), 0.1, 0.45], [FX('plopp'), 0.5, 0.4], [FX('trav', 3), 0.8, 0.3, { langd: 2.3, fade: 0.6 }], MOTOR(3.0, 1.5, 0.3), [TUT, 1.6 + L('12') + 0.9, 0.4]], ljudtext: 'hast-mhm-1, plopp-1, trav-3, traktor-nara-1, leksakstut-1',
     bild: 'Hästen rycker i selen, draglinan lossnar från vagnen (*plopp*) och faller. Hästen backar ut och går bakom vagnen till gräset, tittar bakåt, och pekar med mulen på vagnen. Efter frågan backar traktorn närmare vagnen, kaninen nickar och traktorn tutar', s: { vy: 'alla', g: -0.06, fran: { hast: [SX, SZ] }, k: [...FAST, hast('h-pekar', SX, SZ), trak('tr-kanin')] } },
   { id: '13', d: 1.6 + L('13') + GLES, plats: 'Kaninen vid vagnen', malin: [M('13', 1.6)], ljud: [[FX('hopp-mjuk'), 0.1, 0.4], [FX('prassel-tyg'), 1.6 + L('13') + 0.1, 0.4]], ljudtext: 'hopp-mjuk-1, prassel-tyg-1',
     bild: 'Kaninen hoppar ner från sätet och knyter repet från traktorns bakdel till vagnens dragstång, hoppar upp igen', s: { vy: 'vagn', g: (V + T) / 2 - 0.02, k: [vagn('vagn-rep'), hast('h-titt-vagn', SX, SZ), trak('tr-tom'), ['k-knyter', KX, KZ]] } },
@@ -77,14 +79,14 @@ export const RADER = [
     bild: 'Tredje gången: *plopp*, hjulet lossnar på *"loss!"* och vagnen rullar upp på vägen. Leran stänker', s: { k: [vagn('vagn-rep-halv'), hast('h-titt-vagn', SX, SZ), trak('tr-drar')] } },
   { id: '18', byt: [0.3, [vagn('vagn-rep-4', FRAM), hast('h-titt-vagn', SX, SZ), trak('tr-lera', FRAM)]], d: 1.0 + 1.0 + L('18') + GLES, plats: 'Kaninen, närbild', malin: [M('18', 2.0)], ljud: [[FX('lera', 3), 0.1, 0.55], [FX('kanin-gullig', 3), 2.0 + L('18') + 0.2, 0.45]], ljudtext: 'lera-3, kanin-gullig-3 (fniss)',
     bild: '**Utan ord först:** lerklicken landar på kaninens nos, stora ögon, paus 1 s. Efter repliken fnissar kaninen', s: { vy: 'kanin', g: T + FRAM + SATE, k: [vagn('vagn-rep-4', FRAM), hast('h-titt-vagn', SX, SZ), trak('tr-drar2', FRAM)] } },
-  { id: '19', d: 0.6 + L('19') + GLES, plats: 'Alla tre', malin: [M('19', 0.6)], ljud: [[FX('tuta-tut'), 0.1, 0.45]], ljudtext: 'tuta-tut-1',
+  { id: '19', d: 0.6 + L('19') + GLES, plats: 'Alla tre', malin: [M('19', 0.6)], ljud: [[TUT, 0.1, 0.45]], ljudtext: 'leksakstut-1',
     bild: 'Traktorn tutar **först**, kaninen fnissar med lera på nosen', s: { vy: 'alla', g: 0.0, k: [vagn('vagn-rep-4', FRAM), hast('h-titt-vagn', SX, SZ), trak('tr-lera-tut', FRAM)] } },
-  { id: '20', d: 1.4 + L('20') + GLES, plats: 'Hästen och vagnen', malin: [M('20', 1.4)], ljud: [[FX('plopp'), 0.2, 0.35]], ljudtext: 'plopp-1',
-    bild: 'Ett äpple rullar över vagnens kant och ner, hästen fångar det med mulen **före** repliken', s: { vy: 'vagn', g: V + FRAM - 0.1, k: [vagn('vagn-rep-4', FRAM), hast('h-apple', SX + FRAM + 0.04, SZ), trak('tr-lera-fniss', FRAM)] } },
+  { id: '20', flytt: 1.1, d: 1.8 + L('20') + GLES, plats: 'Hästen och vagnen', malin: [M('20', 1.8)], ljud: [[FX('trav', 3), 0, 0.3, { langd: 1.1, fade: 0.4 }], [FX('plopp'), 1.35, 0.35]], ljudtext: 'trav-3, plopp-1',
+    bild: 'Hästen går fram till vagnen, sticker ner mulen bland äpplena och tar ett (*plopp*), lyfter huvudet med äpplet **före** repliken', s: { vy: 'vagn', g: V + FRAM - 0.1, k: [vagn('vagn-rep-4', FRAM), hast('h-apple', AT, SZ), trak('tr-lera-fniss', FRAM)] } },
   { id: '21', d: 0.8 + L('21') + GLES, plats: 'Hästen, närbild', malin: [M('21', 0.8)], ljud: [[FX('hast-ater'), 0.1, 0.45, { langd: 3, fade: 0.6 }]], ljudtext: 'hast-ater-1 (3 s)',
-    bild: 'Hästen knaprar på äpplet **först**', s: { vy: 'hastnara', g: SX + FRAM + 0.16, k: [vagn('vagn-rep-4', FRAM), hast('h-mums', SX + FRAM + 0.04, SZ), trak('tr-lera-fniss', FRAM)] } },
+    bild: 'Hästen knaprar på äpplet **först**', s: { vy: 'hastnara', g: AT + 0.12, k: [vagn('vagn-rep-4', FRAM), hast('h-mums', AT, SZ), trak('tr-lera-fniss', FRAM)] } },
   { id: '22', d: 0.6 + L('22') + GLES, plats: 'Alla tre', malin: [M('22', 0.6)], ljud: [[FX('hast-mhm'), 0.6 + 1.1, 0.4], [FX('kanin-gullig', 2), 0.6 + L('22') + 0.1, 0.4]], ljudtext: 'hast-mhm-1, kanin-gullig-2',
-    bild: 'Hästen nickar mot traktorn, kaninen vinkar', s: { vy: 'alla', g: 0.0, k: [vagn('vagn-rep-4', FRAM), hast('h-nick', SX + FRAM, SZ), trak('tr-lera-hej', FRAM)] } },
+    bild: 'Hästen nickar mot traktorn, kaninen vinkar', s: { vy: 'alla', g: 0.0, k: [vagn('vagn-rep-4', FRAM), hast('h-nick', AT, SZ), trak('tr-lera-hej', FRAM)] } },
   { id: '23', flytt: 5.2, glid: 4.6, d: 1.4 + L('23') + GLES + 0.6, plats: 'Vägen hem, kameran följer', malin: [M('23', 1.4)], ljud: [MOTOR(0, 5.4, 0.35), [FX('trav', 2), 0.4, 0.35, { langd: 4.6, fade: 0.8 }]], ljudtext: 'traktor-nara-1, trav-2',
     bild: 'Traktorn drar vagnen längs vägen, hästen travar bredvid. Stallet skymtar till höger', s: { vy: 'hem', g: HEM + 0.15, k: [vagn('vagn-rep-4', HEM), hast('h-trav', SX + HEM, SZ), trak('tr-hem', HEM)] } },
   { id: '24', d: 0.6 + L('24') + GLES, plats: 'Helbild', malin: [M('24', 0.6)], ljudtext: 'gårdsljud',
@@ -94,7 +96,7 @@ export const RADER = [
   { id: '26', d: 2.4, plats: 'Kaninen i traktorn', ljud: [[FX('hopp-mjuk'), 0.2, 0.4], [FX('kanin-gullig', 1), 0.35, 0.4]], ljudtext: 'hopp-mjuk-1, kanin-gullig-1',
     bild: 'Kaninen skuttar glatt i sätet (ingen replik)', s: { k: [vagn('vagn-rep-4', HEM), hast('h-nick', SX + HEM, SZ), trak('tr-skutt', HEM)] } },
   { id: '27', d: 0.5 + L('27') + 0.8, plats: 'Kameran glider ut', malin: [M('27', 0.5)], ljudtext: '–', bild: 'Vägen, stallet och alla tre', s: { vy: 'hem', g: HEM + 0.1, k: [vagn('vagn-rep-4', HEM), hast('h-nick', SX + HEM, SZ), trak('tr-lera', HEM)] } },
-  { id: '28', d: 0.3 + L('28') + GLES + 0.4, plats: 'Traktorn och hästen', malin: [M('28', 0.3)], ljud: [[FX('tuta-tut'), 0.3 + 0.6, 0.4], [FX('hast-mhm'), 0.3 + L('28') - 0.3, 0.4]], ljudtext: 'tuta-tut-1, hast-mhm-1',
+  { id: '28', d: 0.3 + L('28') + GLES + 0.4, plats: 'Traktorn och hästen', malin: [M('28', 0.3)], ljud: [[TUT, 0.3 + 1.1, 0.4], [FX('hast-mhm'), 0.3 + L('28') - 0.3, 0.4]], ljudtext: 'leksakstut-1, hast-mhm-1',
     bild: 'Traktorn tutar på sitt ord, hästen nickar och gnäggar mjukt på sitt', s: { vy: 'alla', g: HEM - 0.02, k: [vagn('vagn-rep-4', HEM), hast('h-nick', SX + HEM, SZ), trak('tr-lera-tut', HEM)] } },
   { id: '29', d: 0.6 + L('29') + 2.4, plats: 'Kaninen', malin: [M('29', 0.6)], ljud: [['kanin-gullig/kanin-hejda-2', 0.6 + L('29') + 0.2, 0.5]], ljudtext: 'kanin-hejda-2 (kaninens hej då)',
     bild: 'Kaninen vinkar (armen bakom kroppen, högt)', s: { vy: 'vagn', g: T + HEM, k: [vagn('vagn-rep-4', HEM), hast('h-nick', SX + HEM, SZ), trak('tr-lera-hej', HEM)] } },

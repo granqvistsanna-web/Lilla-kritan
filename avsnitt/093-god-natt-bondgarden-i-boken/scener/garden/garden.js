@@ -96,7 +96,13 @@ const markljus = r => { const m = sken(r, '255,170,80', 0.5); m.rotation.x = -PI
 function lampa(x, z, av) { const H = 0.34; kort(LAMPBILD, H, x, z); const w = bredd(LAMPBILD, H), gx = x + (655 / 854 - 0.5) * w, gy = SIDA + (1 - 760 / 1455) * H;
   const mork = platta(null, 1, 1, gx, gy, z + 0.002, { color: '#33407A', transparent: true, alphaTest: 0, alphaToCoverage: false }); mork.geometry = new THREE.CircleGeometry(0.032, 32); mork.scale.y = 1.25; mork.customDepthMaterial = INGET;
   const a = sken(0.3, '255,196,110', 0.75), b = markljus(0.55); a.position.set(gx, gy, z + 0.01); b.position.set(gx, SIDA + 0.003, z + 0.06);
-  return { gx, gy, z, av, satt(e, t) { const fl = 1 + 0.04 * Math.sin(t * 5.1 + x) + 0.03 * Math.sin(t * 8.3 + 2 * x); a.material.opacity = e * fl; b.material.opacity = 0.85 * e * fl; mork.material.opacity = 0.75 * (1 - Math.min(1, e * 3)); } }; }
+  // hönans lampa lyser upp mer (Sanna 2026-12-18 vid 2:07: "this part is a bit dark, the light should light up more"): ett varmt punktljus på hönan, höet och kycklingarna,
+  // större sken och ljuspöl. Tonas in först efter lammets god natt, så att resten av filmen ser ut som förut
+  const pl = new THREE.PointLight('#FFB872', 0, 1.9, 1.2); pl.position.set(gx - 0.12, gy + 0.05, z + 0.32); scen.add(pl);
+  const c = sken(0.62, '255,190,110', 0.42), g = markljus(1.05);
+  c.position.set(gx, gy, z + 0.008); g.position.set(gx - 0.2, SIDA + 0.002, z + 0.12);
+  return { gx, gy, z, av, satt(e, t, mer = 0) { const fl = 1 + 0.04 * Math.sin(t * 5.1 + x) + 0.03 * Math.sin(t * 8.3 + 2 * x); a.material.opacity = e * fl; b.material.opacity = 0.85 * e * fl; mork.material.opacity = 0.75 * (1 - Math.min(1, e * 3));
+    pl.intensity = 1.6 * mer * e * fl; c.material.opacity = mer * e * fl; g.material.opacity = 0.8 * mer * e * fl; c.visible = g.visible = pl.visible = mer * e > 0.001; } }; }
 const LAMPOR = { lamm: lampa(X.lamm - 0.46, -0.16, S('20b')), ko: lampa(X.ko + 0.4, -0.14, S('13b')), gris: lampa(X.gris + 0.42, -0.14, S('16b')), hona: lampa(X.hona + 0.5, -0.14, S('44b')) };
 const FONSTER = (() => { const lw = bredd(B.lada, LADH), x = X.lada + (443 / 890 - 0.5) * lw, y = SIDA + (1 - 283 / 874) * LADH - 0.012 * LADH, r = 0.068 * LADH, c = duk(128, 128), q = c.getContext('2d'), g = q.createRadialGradient(64, 64, 0, 64, 64, 62); g.addColorStop(0, '#FFF0B8'); g.addColorStop(0.8, '#FFD47A'); g.addColorStop(1, '#F2B95C'); q.fillStyle = g; q.fillRect(0, 0, 128, 128);
   const m = platta(tex(c), 1, 1, x, y, LADZ + 0.004, { transparent: true, alphaTest: 0, alphaToCoverage: false }); m.geometry = new THREE.CircleGeometry(r, 40); const s = sken(0.42, '255,205,120', 0.6); s.position.set(x, y, LADZ + 0.01);
@@ -233,7 +239,7 @@ function siffror(t) { if (t < S('25a') || t > S('26') + 1) return ''; return STJ
 
 async function bildruta(t) {
   natten(t); TR.satt(t); djuren(t); flugor(t); bubblan(t);
-  const tat = 0.6 + 0.4 * k01((steg(t) - 1) / 3); for (const L of Object.values(LAMPOR)) L.satt(tat * tand(t, L.av), t); FONSTER.satt(k01((steg(t) - 1.1) / 1.2) * tand(t, FONSTER.av));   // ladans fönster släckt i solnedgången, tänds när det mörknar (Sanna 2026-12-17)   // lamporna är svaga i solnedgången och starkare när det mörknar
+  const tat = 0.6 + 0.4 * k01((steg(t) - 1) / 3); for (const L of Object.values(LAMPOR)) L.satt(tat * tand(t, L.av), t, L === LAMPOR.hona ? mjuk((t - S('20v')) / 2.5) : 0); FONSTER.satt(k01((steg(t) - 1.1) / 1.2) * tand(t, FONSTER.av));   // ladans fönster släckt i solnedgången, tänds när det mörknar (Sanna 2026-12-17)   // lamporna är svaga i solnedgången och starkare när det mörknar
   SOVSKEN.forEach((m, i) => { m.material.opacity = bump(S('26') + 1.0 + 0.25 * i, S('26') + 2.0 + 0.25 * i, t, 0.3) * (i > 4 ? 0.6 : 1); m.visible = m.material.opacity > 0.01; });
   for (const m of SKEN) if (!m.liggande) m.quaternion.copy(cam.quaternion);
   scen.updateMatrixWorld(true);

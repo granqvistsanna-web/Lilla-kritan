@@ -122,9 +122,13 @@ const TRUT = LJUDT('elefant-trut'), PIP = LJUDT('fagelunge-pip');
 const munVid = (lista, t) => Math.max(0, ...lista.map(a => bump(a - 0.05, a + 0.45, t, 0.1)));
 
 // ================= uttryck och poser (099:s hjälpare) =================
-function hjalp(L, t) {
+// andningen (Sanna 18/12 "subtle breathing"): som motorns liv(), kroppen lite högre och bredare och öronen spetsas lite i varje andetag;
+// elefanten andas långsamt (4,2 s), kycklingen fortare (3,0 s)
+function hjalp(L, t, andetag = 3.6) {
   let f = L.blanda('neutral', 'glad', 0.6), p = { ...L.POSE0 };
-  [f, p] = L.vila(f, p, t); p = { ...p, armar: [...(p.armar || [0, 0])], fram: [...(p.fram || [0, 0])], strack: (p.strack || 0) + 0.006 * Math.sin(2 * PI * t / 3.2) };
+  const a = (1 - Math.cos(2 * PI * t / andetag)) / 2;
+  [f, p] = L.vila(f, p, t); p = { ...p, armar: [...(p.armar || [0, 0])], fram: [...(p.fram || [0, 0])], strack: (p.strack || 0) + 0.012 * a, bred: (p.bred || 0) + 0.006 * a,
+    oron: (p.oron || [0, 0]).map(o => o - 2 * a) };
   const H = {
     get f() { return f; }, get p() { return p; }, set f(v) { f = v; }, set p(v) { p = v; },
     min(n, k) { if (k > 0.001) f = L.blanda(f, n, /jatteglad|sover/.test(n) ? mjuk(k * 2 - 0.5) : k); },

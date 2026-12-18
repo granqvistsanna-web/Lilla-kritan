@@ -213,11 +213,16 @@ impl Boken {
         let skarpa = (0..=n).map(|i| k.aktiv(i as f64 / FPS as f64)).collect();
         let kritan = kritan_099(&td, &v, &mal, &kam);
         // v2: stenen (26b) är dalens lilla sten (växt 17), en kopia som lila dinon kan bära
+        // v2: marklagren (gräs, sand, strandkant, sjön) ligger tiondels millimeter över varandra och kastade skugga på varandra,
+        // så sanden flimrade när kameran rörde sig (Sanna 0:24). Marken kastar ingen skugga.
+        let platta: Vec<NodeId> = v.scen.nodes().filter(|(_, n)| n.name.as_deref().is_some_and(|m| m.starts_with("mesh-") || m == "sjön" || m == "jorden runt boet") && n.position.y < 0.09).map(|(id, _)| id).collect();
+        for id in platta { if let Some(m) = v.scen[id].mesh_mut() { m.cast_shadow = false; } }
+        if std::env::var("VISA_MARK").is_ok() { for (id, n) in v.scen.nodes() { if let (Some(nm), Some(m)) = (n.name.as_deref(), n.as_mesh()) { if n.position.y < 0.09 { eprintln!("{nm} y={} transp={} op={} dw={} map={}", n.position.y, m.material.transparent, m.material.opacity, m.material.depth_write, m.material.map.is_some()); } } let _ = id; } }
         let sten = { let m = v.scen[v.hitta("växt 17")].as_mesh().expect("stenen"); let mut n = Node::mesh((*m.geometry).clone(), m.material.clone()).named("stenen fframes");
             n.position = v3(STEN[0], Y0, STEN[1]); n.scale = Vec3::splat(STENK as f32); v.scen.add(n) };
         let mamma = Mamma::ny(&mut v.scen, ROT, kontakt);
         let ring0 = v.scen[ringar[0]].position;
-        Self { ljud, scen: v.scen, dal, renderer: bild::renderer(), rigg: Rigg::disa(), kam, skarpa, figur, kontakt, titel, bokstaver, bron, bron_flik, ringar, agg, aggskugga,
+        Self { ljud, scen: v.scen, dal, renderer: bild::renderer().scaled(4. / 3.), rigg: Rigg::disa(), kam, skarpa, figur, kontakt, titel, bokstaver, bron, bron_flik, ringar, agg, aggskugga,
             sma, sma_kort, blad, sken, molnskugga, boet, kant, kritan, sten, mamma, ring0, td }
     }
 
@@ -258,6 +263,9 @@ impl Boken {
         let burna = &self.agg[CS];
         if let Some([x, y, z, th, k]) = b {
             s[burna.egg].visible = t >= td.aggfyll[1]; byt(&mut s, burna.egg, &burna.hel);
+            // v2 (Sanna 0:41): när hon håller ägget ritas det på hennes kort, mellan kroppen och armarna framför, så att tassarna
+            // ligger runt det och det följer magen när hon andas och vänder sig
+            if halls(td, t) { s[burna.egg].visible = false; }
             s[burna.egg].position = v3(x, Y0 + y, z); s[burna.egg].rotation = Quat::from_rotation_z(th as f32); s[burna.egg].scale = Vec3::splat(k as f32);
             let golv = if z < 0.2 && x > td.bro0 && x < td.bro1 { td.yta(x) } else { 0. };
             let syns = s[burna.egg].visible && golv == 0.; skugga_vid(&mut s, self.aggskugga, syns, x, z, y - stod(th));
@@ -325,8 +333,9 @@ impl Boken {
             let d = if d == 0. { 3. } else { d };
             let px = HEIGHT as f64 / 2. / (d as f64 * (c.fov.to_radians() / 2.).tan()) * ENHET;
             let (f, p) = disa_fp(td, &self.rigg, t, r, gang);
-            let ingen = |_: disa::Plats| Svgr::empty();
-            let svg = disa::rita(ctx, &f, &p, px, t, &Tillagg { lagg: &ingen, byt_ben: [false, false] });
+            let held = halls(td, t);
+            let agget = |pl: disa::Plats| if held && matches!(pl, disa::Plats::EfterKropp) { agg_i_famnen(ctx, td, t) } else { Svgr::empty() };
+            let svg = disa::rita(ctx, &f, &p, px, t, &Tillagg { lagg: &agget, byt_ben: [false, false] });
             self.figur.satt(&mut s, ctx, svg, DISA_TON, 1.);
         }
         // figurKort:s kontaktskugga: krymper och tonar när hon hoppar
@@ -366,9 +375,10 @@ impl Boken {
         if let Some(i) = kritring(t, s_("33") + 1.0, skarm(&kamera, v3(DV[0], Y0 + 0.13, DV[1]))) { ov.push(i); }
         // skärpedjupet: fokus på vyns mål, lila dinon skarp när hon syns i bild och står närmare
         let sk = self.skarpa[((t * FPS as f64).round() as usize).min(self.skarpa.len() - 1)];
-        let fig = syns.then(|| dpos + vec3(0., (HOJD / 2.) as f32, 0.));
+        // fokus på hennes plats utan hopp och andning: annars gungar skärpan med henne och den suddiga stranden nära kameran flimrar (Sanna 0:24)
+        let fig = syns.then(|| v3(dx, Y0 + 0.004 + if pa_bron { td.yta(dx) } else { 0. } + HOJD / 2., dz));
         let fokus = bild::fokus(&kamera, pos, mal, v(sk.mal), fig);
-        let kamera = kamera.bokeh(fokus as f32, (sk.ap * 1.8) as f32, (sk.blur * 1.5) as f32);
+        let kamera = if std::env::var("UTAN_DOF").is_ok() { kamera } else { kamera.bokeh(fokus as f32, (sk.ap * 1.8) as f32, (sk.blur * 1.5) as f32) };
         if let Ok(d) = std::env::var("DOLJ") { for n in d.split(',') { if let Some(id) = s.find(n) { s[id].visible = false; } } }
         (self.renderer.render(&s, &kamera), fframes::svgr!(<g>{ov}</g>))
     }
@@ -535,5 +545,21 @@ impl Video for Boken {
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (b, ov) = self.bild(frame.seconds() as f64, ctx);
         ram(&b, ov)
+    }
+}
+
+/// v2: håller hon ägget i famnen (efter att ha lyft upp det, tills hon sätter ner det)?
+fn halls(td: &Tider, t: f64) -> bool { t >= td.ta[1] && t < td.ned[0] }
+
+/// v2: ägget i famnen, i figurens riggpixlar (1024-riggen, foten på FOTTER): mitt för magen, i samma höjd som det burna ägget
+fn agg_i_famnen<'a>(ctx: &FFramesContext<'a, '_>, td: &Tider, t: f64) -> Svgr<'a> {
+    let Some([x, y, _, _, k]) = td.burna(t) else { return Svgr::empty() };
+    let (dx, dy, _, _) = td.disa_plats(t);
+    let e = ENHET;
+    let (h, w) = (AH * k / e, AH * k * 620. / 834. / e);
+    let (cx, cy) = (512. + (x - dx) / e, disa::FOTTER - (y - dy) / e + 8.);
+    match ctx.get_image("agg-hel.png") {
+        Some(im) => fframes::svgr!(<image href={im.href()} x={format!("{:.1}", cx - w / 2.)} y={format!("{:.1}", cy - h / 2.)} width={format!("{w:.1}")} height={format!("{h:.1}")} preserveAspectRatio="none" />),
+        None => Svgr::empty(),
     }
 }

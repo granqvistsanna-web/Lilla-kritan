@@ -12,4 +12,6 @@ tomt papper, kritan väntar och gungar → lätet → *"Hör du?"* → lätet ig
 2. ~~Ugglan~~ redan löst: `ljudniva.json` byter uggla-1 mot det nära uggla-4.
 4. Rendera 19 Shorts × sv/en med `--ljudforst` (sista med `--sist`), `srt.mjs --mix --ljudforst`, rendera intro/outro (`intro/`: "Gissa ljudet", "Djur och fordon"; kolla att titeln får plats), sedan `satt-ihop.sh`. Slutrendering i molnet om datorn är upptagen.
 
+**fframes och v2-bilder (Sanna 2026-12-18: *"rebuild in rust and more v2 images"*):** 14 av 19 saker är ombyggda i Rust (`fframes/`, se README) med v2-bilderna; de gamla three.js-filmerna ligger i varje saks `aldre/*-threejs.mp4` och mixen i `aldre/`. Kvar: v2-bilder för anka, bi, uggla, tåg och båt i Flow (prompterna är köade i Flow-projektet `gissa-ljudet-v2`, Flow var vid sin gräns), sedan in i `prep.py`/`lib.rs` och `rendera.sh`.
+
 **Titlar:** `Guess the Animal Sound! 🐄🚂 | 10 Min Toddler Learning Video | Tiny Crayon TV` · `Gissa ljudet! 🐄🚂 | Djur och fordon för små barn | lilla kritan`

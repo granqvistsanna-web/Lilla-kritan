@@ -5,6 +5,7 @@
 import { ROST as R0, ROSTMAPP as RM } from '../../storyboard/rader.mjs';
 export const ROSTMAPP = RM, MATTA = ['syrsor-slinga/syrsor-slinga-1', 0.09];   // 200 s sömlös slinga, lägre (Sanna 2026-12-17: "lower the sound bg", "not seamless")
 const NYA = { 2: ['02-solen-gar-ner-pa-garden', 2.92, 'Titta, solen går ner på bondgården.'], 3: ['03-nu-ska-alla-sova', 1.97, 'Nu ska alla på gården sova.'],   // Sanna 2026-12-17: "more like solen går ner på bondgården"; 03 klippt ur förra tagningen
+  8: ['08-kritan-slacker-lampan', 1.70, 'Kritan släcker lampan.'],   // "Klick." klippt bort (Sanna 2026-12-18: "remove klick")
   21: ['21-bara-ladan', 2.25, 'Nu är det bara ladan kvar.'],
   23: ['23-god-natt-ladan', 1.38, 'God natt, ladan.'], 24: ['24-stjarnorna-lyser', 2.08, 'Titta, stjärnorna lyser.'],
   25: ['25-atta-stjarnor', 6.74, 'En, två, tre, fyra, fem, sex, sju, åtta. Åtta stjärnor!'], 26: ['26-var-och-en', 2.58, 'En stjärna för var och en som sover.'] };
@@ -17,9 +18,11 @@ export const TAL = [0.34, 0.66, 1.50, 2.06, 2.70, 3.30, 3.90, 4.46];   // en …
 // rad(id, replikens start, luften efter, ljud, nr): längden följer repliken
 const rad = (id, s, luft, ljud = [], nr = id) => ({ id, d: s + L(nr) + luft, malin: [[N(nr), s]], ljud });
 const tyst = (id, d, ljud = []) => ({ id, d, ljud });
-const KLICK = ['lampa-klick/lampa-klick-1', 0, 0.5], TINDRA = ['tindra/tindra-2', 0.2, 0.4];
+// inget klickljud när lampan släcks, och Malin säger inte "Klick." (Sanna 2026-12-18: "remove klick")
+const TINDRA = ['tindra/tindra-2', 0.2, 0.4];
 // tal = false: bara klicket, Malin säger inte "Kritan släcker lampan. Klick." igen (Sanna 2026-12-17: "remove klick malin line"; repliken bara vid traktorn)
-const slack = (a, b, c, nr, tal = true) => [tyst(a, 1.4, [['glimt/glimt-2', 0, 0.25]]), tal ? rad(b, 0.4, 0.5, [KLICK], '08') : tyst(b, 1.7, [KLICK]), rad(c, 0.9, 0.8, [TINDRA], nr)];
+// 08b behåller längden från repliken med "Klick." (2,36 s), så att bilden efter den inte flyttas (Sanna 2026-12-18)
+const slack = (a, b, c, nr, tal = true) => [tyst(a, 1.4, [['glimt/glimt-2', 0, 0.25]]), tal ? rad(b, 0.4, 0.5, [], '08') : tyst(b, 1.7), rad(c, 0.9, 0.8, [TINDRA], nr)];
 export const RADER = [
   // solnedgången: titeln i himlen, kameran åker ner till gården
   tyst('01', 3.6, [['glimt/glimt-1', 0.1, 0.35], ['fagelkvitter/fagelkvitter-1', 0.2, 0.12, { langd: 12, fade: 5 }]]),
@@ -28,7 +31,7 @@ export const RADER = [
   rad('05', 2.4, 0.3, [['tuff-tuff/tuff-tuff-1', 1.4, 0.22, { langd: 4.0, fade: 0.6 }]]),
   rad('06', 1.5, 0.7, [['tuff-tuff/tuff-tuff-2', 0, 0.35, { langd: 4.8, fade: 0.4 }]]),
   rad('07', 1.7, 0.6, [['MOTORSTOPP', 0, 0.4]]),
-  ...slack('08', '08b', '09', '09'), tyst('09v', 2.6, [['puff/puff-1', 0.3, 0.25]]),
+  ...slack('08', '08b', '09', '09').map(r => r.id === '08b' ? { ...r, d: r.d + 2.36 - L('08') } : r), tyst('09v', 2.6, [['puff/puff-1', 0.3, 0.25]]),
   // kon
   rad('10', 3.5, 0.6, [['mu/mu-15', 2.2, 0.35]]), rad('11', 1.6, 0.5, [['GASP_KO', 0.2, 0.45]]), rad('12', 1.7, 0.6, [['prassel-ho/prassel-ho-1', 0.3, 0.3]]),
   ...slack('13a', '13b', '13', '13', false), tyst('13v', 4.2, [['tindra/tindra-1', 1.0, 0.14], ['fnys/fnys-1', 2.3, 0.2]]),
@@ -45,7 +48,7 @@ export const RADER = [
   ...slack('44a', '44b', '44', '44', false).map((r, i) => i < 2 ? r : { ...r, d: r.d + 0.3, ljud: [...r.ljud, ...[0.55, 0.85, 1.15].map(o => ['tindra/tindra-1', o, 0.16])] }),
   tyst('44v', 3.6, [['fagelunge-pip/fagelunge-pip-2', 1.2, 0.14], ['kluck/kluck-5', 2.4, 0.16]]),
   // ladan: ingen stjärna, månen lyser upp i stället. Bara klicket, Malin säger inte "Kritan släcker den sista lampan. Klick." (Sanna 2026-12-18: "remove the klick line at the barn")
-  rad('21', 2.7, 0.5), tyst('22', 1.4, [['glimt/glimt-2', 0, 0.25]]), tyst('22b', 1.7, [KLICK]), rad('23', 1.3, 0.9, [['tindra/tindra-1', 0.1, 0.3]]),
+  rad('21', 2.7, 0.5), tyst('22', 1.4, [['glimt/glimt-2', 0, 0.25]]), tyst('22b', 1.7), rad('23', 1.3, 0.9, [['tindra/tindra-1', 0.1, 0.3]]),
   // stjärnorna
   rad('24', 2.0, 0.5),
   { id: '25a', d: 0.3 + L('25') + 0.8, malin: [[N('25'), 0.3]], ljud: TAL.map(t => ['pop/pop-2', 0.3 + t, 0.3]) },

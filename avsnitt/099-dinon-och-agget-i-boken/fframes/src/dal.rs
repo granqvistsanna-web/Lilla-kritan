@@ -8,7 +8,7 @@ use std::sync::Arc;
 const FX: f32 = 0.3; // vattenfallets mitt (dalen.js FX)
 
 pub struct Dal {
-    an: Maskad,
+    an: An,
     strimmor: Maskad,
     skum_fall: Maskad,
     sjon: NodeId,
@@ -53,8 +53,17 @@ impl Dal {
         // PNG:n vänds: GLB:ns bilder läses med v uppåt
         let b = image::imageops::flip_vertical(&Varld::bild(data, v.json["extra"]["långhalsen blund"].as_str().unwrap()));
         let blund = Arc::new(Texture::from_rgba8(b.width(), b.height(), b.as_raw(), true));
-        Dal { an: v.maskad(data, "ån"), strimmor: v.maskad(data, "fallet strimmor"), skum_fall: v.maskad(data, "fallet skum"), sjon: v.hitta("sjön"),
-            moln, puff, skum, stank: alla(v, "stank"), ring: alla(v, "ring"), dimma, strimma: alla(v, "strimma"), vaxt, lang, lang_pos: v.scen[lang].position, lang_p0, lang_bild: [oppen, blund], sida }
+        // v2: solens strimmor fick en hård kant i introt (bilden låg upp och ner, starkast i ena änden) och låg framför titeln
+        // (Sanna: "light in intro looks clipped and overlap text"). Ny mjuk strimma som tonas ut i båda ändar och åt sidorna, bakom titeln.
+        let strimma = alla(v, "strimma");
+        { let (w, h) = (64u32, 256u32); let mut px = Vec::with_capacity((w * h * 4) as usize);
+          for y in 0..h { for x in 0..w { let u = (x as f32 + 0.5) / w as f32 * 2. - 1.; let q = (y as f32 + 0.5) / h as f32;
+              let a = (1. - u * u).max(0.).powf(1.5) * (std::f32::consts::PI * q).sin().powf(1.6);
+              px.extend_from_slice(&[255, 255, 255, (a * 200.) as u8]); } }
+          let tex = std::sync::Arc::new(Texture::from_rgba8(w, h, &px, true));
+          for &id in &strimma { v.scen[id].position.z -= 0.6; if let Some(m) = v.scen[id].material_mut() { m.map = Some(tex.clone()); } } }
+        Dal { an: An::ny(v, data), strimmor: v.maskad(data, "fallet strimmor"), skum_fall: v.maskad(data, "fallet skum"), sjon: v.hitta("sjön"),
+            moln, puff, skum, stank: alla(v, "stank"), ring: alla(v, "ring"), dimma, strimma, vaxt, lang, lang_pos: v.scen[lang].position, lang_p0, lang_bild: [oppen, blund], sida }
     }
 
     /// v2: långhalsen går (dx åt höger, dy gungar), och syns inte när hon gått ut ur dalen
@@ -63,7 +72,7 @@ impl Dal {
     }
 
     pub fn lev(&self, s: &mut Scene, t: f32) {
-        self.an.satt(s, [0., t * 0.25]);
+        self.an.satt(s, t);
         self.strimmor.satt(s, [0., t * 0.22]);
         self.skum_fall.satt(s, [0., t * 0.5]);
         if let Some(m) = s[self.sjon].material_mut() { if let Some(k) = &m.map { let mut k = (**k).clone(); k.offset = vec2(0., t * 0.02); m.map = Some(Arc::new(k)); } }
@@ -97,3 +106,57 @@ impl Dal {
         }
     }
 }
+
+/// v2: ån uppe på berget, ritad här i stället för den upprepade vågbilden (32 × 8 gånger, med vågbågarna upp och ner):
+/// sjöns turkos, mörkare bakåt och ljusare mot fallets kant, mjuka ljusa strimmor som glider ner mot fallet och några
+/// glittrande prickar (Sanna: "polish water above waterfall"). Samma mask som förut, mjukad lite i kanten.
+pub struct An { nod: NodeId, mask: Vec<f32>, w: u32, h: u32, ruta: [u32; 4] }
+
+impl An {
+    fn ny(v: &Varld, data: &str) -> Self {
+        let j = &v.json["maskade"]["ån"];
+        let m = Varld::bild(data, j["mask"].as_str().unwrap());
+        let (w, h) = (m.width(), m.height());
+        let rå: Vec<f32> = m.pixels().map(|p| p[1] as f32 * p[3] as f32 / 65025.).collect();
+        // mjuk kant: medel över 5 × 5
+        let mut mask = vec![0f32; rå.len()];
+        let (mut x0, mut y0, mut x1, mut y1) = (w, h, 0, 0);
+        for y in 0..h { for x in 0..w { let i = (y * w + x) as usize; if rå[i] > 0. { x0 = x0.min(x); y0 = y0.min(y); x1 = x1.max(x); y1 = y1.max(y); } } }
+        let (x0, y0, x1, y1) = (x0.saturating_sub(3), y0.saturating_sub(3), (x1 + 3).min(w - 1), (y1 + 3).min(h - 1));
+        for y in y0..=y1 { for x in x0..=x1 { let mut a = 0.; let mut n = 0.;
+            for dy in -2i32..=2 { for dx in -2i32..=2 { let (xx, yy) = (x as i32 + dx, y as i32 + dy); if xx >= 0 && yy >= 0 && (xx as u32) < w && (yy as u32) < h { a += rå[(yy as u32 * w + xx as u32) as usize]; n += 1.; } } }
+            mask[(y * w + x) as usize] = (a / n).min(rå[(y * w + x) as usize] + 0.5).min(1.); } }
+        An { nod: v.hitta("ån"), mask, w, h, ruta: [x0, y0, x1, y1] }
+    }
+
+    fn satt(&self, s: &mut Scene, t: f32) {
+        let [x0, y0, x1, y1] = self.ruta;
+        let mut ut = vec![0u8; (self.w * self.h * 4) as usize];
+        let hash = |a: f32, b: f32| ((a * 127.1 + b * 311.7).sin() * 43758.545).rem_euclid(1.);
+        for y in y0..=y1 { for x in x0..=x1 {
+            let a = self.mask[(y * self.w + x) as usize]; if a <= 0.01 { continue; }
+            let v = (y - y0) as f32 / (y1 - y0).max(1) as f32;   // 0 bak, 1 vid fallets kant
+            let (xf, yf) = (x as f32, y as f32);
+            // grundfärgen: sjöns turkos, ljusare mot kanten
+            let mut c = [lerp_f(64., 112., v), lerp_f(174., 210., v), lerp_f(200., 226., v)];
+            // strimmor som glider ner mot fallet (fart ökar mot kanten)
+            let fy = yf - t * (14. + 22. * v);
+            let st = ((xf * 0.33 + 1.6 * (fy * 0.045).sin()).sin() * 0.5 + 0.5).powf(6.) * (0.5 + 0.5 * (fy * 0.11 + xf * 0.05).sin());
+            let k = 0.35 * st;
+            for i in 0..3 { c[i] = c[i] + (255. - c[i]) * k; }
+            // mot kanten blir vattnet skum, så att det går mjukt över i fallets vita kant
+            let sk = ((v - 0.72) / 0.28).clamp(0., 1.); let sk = sk * sk * (3. - 2. * sk) * 0.65;
+            for i in 0..3 { c[i] = c[i] + ([232., 247., 250.][i] - c[i]) * sk; }
+            // glitter: några prickar per ruta som tänds och släcks
+            let (cx, cy) = ((xf / 9.).floor(), ((yf - t * 10.) / 9.).floor());
+            if hash(cx, cy) > 0.86 { let (px, py) = (cx * 9. + 4.5, cy * 9. + 4.5 + t * 10.); let d = ((xf - px).powi(2) + (yf - py).powi(2)).sqrt();
+                let g = (1. - d / 1.8).max(0.) * (0.5 + 0.5 * (t * 3. + hash(cy, cx) * 6.3).sin()).powf(3.);
+                for i in 0..3 { c[i] = c[i] + (255. - c[i]) * g; } }
+            let i = ((self.h - 1 - y) * self.w + x) as usize;   // GLB:ns kort läser bilden med v uppåt
+            ut[i * 4] = c[0] as u8; ut[i * 4 + 1] = c[1] as u8; ut[i * 4 + 2] = c[2] as u8; ut[i * 4 + 3] = (a * 255.) as u8;
+        } }
+        let tx = Arc::new(Texture::from_rgba8(self.w, self.h, &ut, true));
+        if let Some(m) = s[self.nod].material_mut() { m.map = Some(tx); }
+    }
+}
+fn lerp_f(a: f32, b: f32, k: f32) -> f32 { a + (b - a) * k }
