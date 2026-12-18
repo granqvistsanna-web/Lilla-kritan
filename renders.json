@@ -1,5 +1,5 @@
 {
- "at": 1797574862,
+ "at": 1797574863,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kontroll",
-   "koad": 1797574861
+   "koad": 1797574861,
+   "start": 1797574861
   }
  ]
 }
