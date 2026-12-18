@@ -18718,9 +18718,9 @@
   "name": "Gissa ljudet: djur och fordon"
  },
  "MIX-gissa-ljudet-en": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-en-1218-1703.mp4",
-  "duration": 681.0,
-  "rendered": "2026-12-18 17:04 (nytt intro som svenskan, Shortsen ombyggda i Rust med v2-bilder)",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-en-1218-1856.mp4",
+  "duration": 683.6,
+  "rendered": "2026-12-18 18:56 (duck, bee and train rebuilt in Rust with v2 images)",
   "file": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4",
   "status": "granska",
   "name": "Guess the Animal Sound (engelska)"
