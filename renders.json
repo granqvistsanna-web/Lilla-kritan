@@ -1,5 +1,5 @@
 {
- "at": 1797602343,
+ "at": 1797602407,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera. --en",
@@ -132,6 +132,11 @@
    "vad": "kort bit",
    "koad": 1797602328,
    "start": 1797602343
+  },
+  {
+   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
+   "vad": "förhandsvisning",
+   "koad": 1797602407
   }
  ]
 }
