@@ -1,5 +1,5 @@
 {
- "at": 1797576537,
+ "at": 1797576540,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797575360,
    "start": 1797575360,
    "slut": 1797575837,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "render",
-   "koad": 1797575745,
-   "start": 1797575745,
-   "slut": 1797575755,
    "kod": 0
   },
   {
@@ -119,7 +111,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "render",
    "koad": 1797575973,
-   "start": 1797576530
+   "start": 1797576530,
+   "slut": 1797576540,
+   "kod": 0
   },
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
