@@ -1,5 +1,5 @@
 {
- "at": 1797601570,
+ "at": 1797601572,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "kort bit",
-   "koad": 1797601361
+   "koad": 1797601361,
+   "start": 1797601572
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
