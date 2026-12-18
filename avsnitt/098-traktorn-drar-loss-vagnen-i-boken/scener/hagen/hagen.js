@@ -227,7 +227,7 @@ const klump = (w, h, s = 1) => { const c = duk(w, h), x = c.getContext('2d'), fo
   x.fillStyle = '#FFFDF6'; form(0); x.fill(); x.fillStyle = LERA; form(w * 0.08); x.fill(); x.fillStyle = '#B58C62'; x.beginPath(); x.ellipse(w * 0.4, h * 0.36, w * 0.1, h * 0.07, -0.4, 0, 7); x.fill(); return tex(c); };
 const STANK = Array.from({ length: 8 }, (_, i) => ({ m: fri(klump(64, 48), 0.016 - 0.003 * (i % 3), 0.012), vx: -0.32 + 0.09 * i, vy: 0.5 + 0.18 * ((i * 0.618) % 1), z: 0.03 + 0.02 * (i % 2) }));
 const KLICK = fri(klump(96, 80, 1.6), 0.03, 0.025), KLICK0 = TL + 0.08, KLICK1 = S('18') + 0.3;
-const RUND = fri(APT, 190 * SP, 218 * SP), TAGET = 0, TRILL = fri(APT, 190 * SP, 218 * SP), TRILLN = 4, AR = 0.5 * 218 * SP * 0.85, ASK = KSK(0.03);   // TRILL: äpplet som trillar av (APPLEN[4], främre raden längst bak)   // äpplet hästen tar ur vagnen (APPLEN[TAGET], bakre raden längst till vänster)
+const RUND = fri(APT, 190 * SP, 218 * SP), TAGET = 0, TRILL = fri(APT, 190 * SP, 218 * SP), TRILLN = 4, AR = 0.5 * 218 * SP, ASK = KSK(0.03);   // TRILL: äpplet som trillar av (APPLEN[4], främre raden längst bak)   // äpplet hästen tar ur vagnen (APPLEN[TAGET], bakre raden längst till vänster)
 // lera på traktorn (Sanna 2026-12-17: "add more splatter of mud to the tractor"): klickar flyger från vagnens hjul och fastnar på traktorns bakdel och sida
 const TLERA = [[300, 600, 0.03], [430, 545, 0.024], [650, 640, 0.034], [700, 515, 0.028], [830, 630, 0.03]]   // på den gröna karossen (px i traktor-gron-v2); hälften så många, baktill bara två små (Sanna 2026-12-18: "a bit less splatter on tractor, mainly back part")
   .map(([x, y, w], i) => { const m = del(TRAKG, klump(96, 80, 1.6), w * TSKALA, w * TSKALA * 0.83, tx(x), ty(y), 0.0125); m.rotation.z = i * 1.7; m.name = 'leran-traktorn'; return { m, x, y, t0: TL + 0.5 + 0.05 * i, f: fri(klump(96, 80, 1.6), 0.016, 0.013) }; });
@@ -318,7 +318,7 @@ async function bildruta(t) {
     else { const m = HAST.punkt(HAST.HR.mun, hl.pose, true), u = mjuk(k01((t - SLAPP) / 0.15)), d = vagnPunkt(430, -18), g = mjuk(k01((t - GRIP) / 0.35)), gb = k01((t - GRIP) / 0.35);   // mulen når inte ner i gräset: hästen knuffar till, äpplet poppar upp i en liten båge till mulen (plopp)
       const mx = lerp(APP[0], m[0], g), my = lerp(SIDA + AR, m[1] + 0.004, g) + 0.035 * 4 * gb * (1 - gb), mz = lerp(APP[1], hl.z + 0.014, g);
       TRILL.position.set(lerp(mx, d.x, u), lerp(my, d.y, u), lerp(mz, d.z - 0.003, u)); arz = -12 * GR * g; }
-    TRILL.scale.setScalar(0.85); }
+    TRILL.scale.setScalar(1); }
   TRILL.userData.rz = arz;
   // puffarna
   let n = 0; for (const a of FODD) { const u = (t - a) / 1.5; if (u < 0 || u > 1 || !tp || n >= PUFFAR.length) continue; const m = PUFFAR[n++], x0 = plats('trak', a)?.[0] ?? tp[0];

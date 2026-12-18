@@ -84,8 +84,8 @@ export const RADER = [
   { id: '19', d: 0.6 + L('19') + GLES, plats: 'Alla tre', malin: [M('19', 0.6)], ljud: [[TUT, 0.1, 0.45]], ljudtext: 'leksakstut-1',
     bild: 'Traktorn tutar **först**, kaninen fnissar med lera på nosen', s: { vy: 'alla', g: 0.0, k: [vagn('vagn-rep-4', FRAM), hast('h-titt-vagn', SX, SZ), trak('tr-lera-tut', FRAM)] } },
   // äpplet trillar av (Sanna 2026-12-18: "any ideas what we can add to make video a bit longer"; valde "Äpplet trillar av"). Efter "loss!" är hästen lös och kan hämta det
-  { id: '19b', d: 1.0 + L('04b') + GLES, plats: 'Alla tre, vägkanten', malin: [M('04b', 1.0)], ljud: [[FX('plopp'), 0.12, 0.35], [FX('apple-studs'), 0.72, 0.45], [FX('rull', 2), 0.8, 0.25, { langd: 1.1, fade: 0.4 }]], ljudtext: 'plopp-1, apple-studs-1, rull-2',
-    bild: 'Vagnen skumpar till **först**, ett äpple studsar ur vagnen, rullar ut över vägen och stannar bland blommorna vid vägkanten', s: { vy: 'alla', g: -0.35, k: [vagn('vagn-rep-4', FRAM), hast('h-titt-vagn', SX, SZ), trak('tr-lera-fniss', FRAM)] } },
+  { id: '19b', klipp: true, d: 1.0 + L('04b') + GLES, plats: 'Alla tre, vägkanten', malin: [M('04b', 1.0)], ljud: [[FX('plopp'), 0.12, 0.35], [FX('apple-studs'), 0.72, 0.45], [FX('rull', 2), 0.8, 0.25, { langd: 1.1, fade: 0.4 }]], ljudtext: 'plopp-1, apple-studs-1, rull-2',
+    bild: 'Vagnen skumpar till **först**, ett äpple studsar ur vagnen, rullar ut över vägen och stannar bland blommorna vid vägkanten', s: { vy: 'vagn', g: -0.8, k: [vagn('vagn-rep-4', FRAM), hast('h-titt-vagn', SX, SZ), trak('tr-lera-fniss', FRAM)] } },   // närmare bild med klipp, så att äpplet syns när det trillar (Sanna 2026-12-18)
   { id: '19c', d: 0.8 + L('04c') + 3.0, plats: 'Hästen och blommorna', malin: [M('04c', 0.8)], ljud: [[FX('hast-mhm'), 0.2, 0.4]], ljudtext: 'hast-mhm-1',
     bild: 'Hästen tittar sig omkring, först åt fel håll. Äpplet skymtar bland blommorna. **Letpaus 3 s**', s: { vy: 'vagn', g: -0.95 } },
   { id: '19d', d: 0.5 + L('04d') + 0.8, plats: 'Hästen och blommorna', malin: [M('04d', 0.5)], ljud: [[FX('glimt'), 0.1, 0.3]], ljudtext: 'glimt-1',
