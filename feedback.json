@@ -25039,9 +25039,10 @@
   "sec": 54,
   "tags": [],
   "note": "put away phone behidn back",
-  "fixed": false,
+  "fixed": true,
   "at": 1797619509255,
-  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)",
+  "fixedAt": 1797621688302
  },
  "6mjv215j3kmxtc8zlf": {
   "ep": "091",
@@ -25049,9 +25050,10 @@
   "sec": 59,
   "tags": [],
   "note": "malin comments on skopa before it shows",
-  "fixed": false,
+  "fixed": true,
   "at": 1797619521075,
-  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)",
+  "fixedAt": 1797621688302
  },
  "g0ovj0f9o1mxtc95h8": {
   "ep": "091",
@@ -25059,9 +25061,10 @@
   "sec": 62,
   "tags": [],
   "note": "remove sparkle",
-  "fixed": false,
+  "fixed": true,
   "at": 1797619528700,
-  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)",
+  "fixedAt": 1797621688302
  },
  "bs4xhq7j4emxtc9r00": {
   "ep": "091",
@@ -25069,9 +25072,10 @@
   "sec": 83,
   "tags": [],
   "note": "remove getting dirt at head",
-  "fixed": false,
+  "fixed": true,
   "at": 1797619556592,
-  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)",
+  "fixedAt": 1797621688302
  },
  "p0fdbou2ejmxtcb0h0": {
   "ep": "091",
@@ -25079,9 +25083,10 @@
   "sec": 154,
   "tags": [],
   "note": "imporve wheels spinning",
-  "fixed": false,
+  "fixed": true,
   "at": 1797619615524,
-  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)",
+  "fixedAt": 1797621688302
  },
  "5rji39n3n6mxtcb6n0": {
   "ep": "091",
@@ -25089,9 +25094,10 @@
   "sec": 158,
   "tags": [],
   "note": "remove sparkle",
-  "fixed": false,
+  "fixed": true,
   "at": 1797619623516,
-  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)",
+  "fixedAt": 1797621688302
  },
  "6dzomnsv0amxtcbihq": {
   "ep": "091",
@@ -25099,9 +25105,10 @@
   "sec": 158,
   "tags": [],
   "note": "have kran fordon lyft in rutchkana",
-  "fixed": false,
+  "fixed": true,
   "at": 1797619638878,
-  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)",
+  "fixedAt": 1797621688302
  },
  "alrgliydq1mxtcbtgi": {
   "ep": "091",
@@ -25109,8 +25116,9 @@
   "sec": 214,
   "tags": [],
   "note": "use stickers for numbers counting",
-  "fixed": false,
+  "fixed": true,
   "at": 1797619653090,
-  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)",
+  "fixedAt": 1797621688302
  }
 }
