@@ -1,5 +1,5 @@
 {
- "at": 1797589139,
+ "at": 1797589189,
  "jobb": [
   {
    "text": "produktion/fframes-bok/facit.mjs",
@@ -120,6 +120,12 @@
    "start": 1797589116,
    "slut": 1797589138,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797589187,
+   "start": 1797589187
   }
  ]
 }
