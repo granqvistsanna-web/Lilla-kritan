@@ -1,5 +1,5 @@
 {
- "at": 1797602407,
+ "at": 1797602413,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera. --en",
@@ -7,14 +7,6 @@
    "koad": 1797598405,
    "start": 1797598405,
    "slut": 1797598572,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
-   "vad": "render",
-   "koad": 1797598533,
-   "start": 1797598533,
-   "slut": 1797598566,
    "kod": 0
   },
   {
@@ -69,7 +61,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "kontroll",
    "koad": 1797600943,
-   "start": 1797600943
+   "start": 1797600943,
+   "slut": 1797602413,
+   "kod": 0
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
