@@ -18730,5 +18730,13 @@
   "file": "avsnitt/082-traktorn-kor-i-boken/shorts/01-refrangen-staende.mp4",
   "status": "granska",
   "name": "Traktorn kör i boken: refrängen (stående)"
+ },
+ "JP-short-085-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-085-1-staende-1218-0808.mp4",
+  "duration": 26.0,
+  "rendered": "2026-12-18 08:09",
+  "file": "avsnitt/085-fyrkant-trekant-cirkel/shorts/01-formerna-staende.mp4",
+  "status": "granska",
+  "name": "Fyrkant, trekant, cirkel: formerna (stående)"
  }
 }
