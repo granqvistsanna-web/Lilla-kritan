@@ -35,6 +35,8 @@ fn mixv(a: &Value, b: &Value, k: f64) -> Value {
     match (a, b) {
         (Value::Number(x), Value::Number(y)) => Value::from(mix(x.as_f64().unwrap_or(0.), y.as_f64().unwrap_or(0.), k)),
         (Value::Array(x), Value::Array(y)) => Value::Array(x.iter().zip(y).map(|(p, q)| mixv(p, q, k)).collect()),
+        // hela ansiktet/posen: fält för fält (utan den här grenen kom a tillbaka oblandat)
+        (Value::Object(x), Value::Object(y)) => Value::Object(x.iter().map(|(n, p)| (n.clone(), y.get(n).map_or(p.clone(), |q| mixv(p, q, k)))).collect()),
         _ => a.clone(),
     }
 }
