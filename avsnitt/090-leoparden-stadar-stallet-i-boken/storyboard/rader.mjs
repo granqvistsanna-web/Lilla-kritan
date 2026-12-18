@@ -108,7 +108,7 @@ export const RADER = [
   { id: '20c', d: 0.9 + 0.6 + L('20c') + GLES, plats: 'Leoparden, närbild', malin: [M('20c', 1.5)], ljud: [LEO('oj', 0.15), LEO('fniss', 0.8)], ljudtext: 'leo-oj, leo-fniss',
     bild: 'Leoparden får stora ögon och fnissar sedan', s: { vy: 'nara', leo: leo('oj', 0.0) } },
   { id: '20d', d: 0.6 + L('14') + 1.6, plats: 'Bajset och släpet', malin: [M('14', 0.6)], ljud: LYFT(0.6), ljudtext: 'prassel-ho, prassel-gras, duns',
-    bild: 'Leoparden lyfter bajset med gaffeln och lägger det överst i det fulla släpet', s: { vy: 'lyft', leo: leo('lyft', ...BAJSP), bajs: 0 } },
+    bild: 'Leoparden lyfter bajset med gaffeln och lägger det överst i det fulla släpet', s: { vy: 'lyft2', leo: leo('lyft', ...BAJSP), bajs: 0 } },
   // 21 (Sanna 2026-12-17, feedback 2:01 "remove the tipp animtions and remove line"): bara traktorn som kör ut till höger, ingen replik och ingen tipp
   { id: '21', d: 3.8, plats: 'Helbild', ljud: [TRAKTOR(0, 3.6)], ljudtext: 'tuff-tuff',
     bild: 'Leoparden kör ut till höger med det fulla släpet', s: { vy: 'hel', traktor: 0, leo: null, lass: 0 } },
