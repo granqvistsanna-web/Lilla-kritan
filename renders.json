@@ -1,5 +1,5 @@
 {
- "at": 1797577810,
+ "at": 1797577818,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -135,7 +135,8 @@
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kort bit",
-   "koad": 1797577261
+   "koad": 1797577261,
+   "start": 1797577817
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
