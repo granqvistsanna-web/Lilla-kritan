@@ -51,14 +51,11 @@ window.exportera = async () => {
   ORDNING.forEach((k, i) => { k.m.name = `kort-${i}`; if (k.flik) k.flik.name = `flik-${i}`; stall(k, 1); });
   U.MOLNEN.forEach(k => k.m.name = `moln-${k.i}`);
   U.SOLEN.name = 'solen'; U.SAKKORT.m.name = 'sakkort'; U.SAKKORT.flik.name = 'sakflik';   // dolda i provet (ritas senare i avsnittet)
-  scen.traverse(o => { if (o.isMesh && o.material?.map?.repeat && (o.material.map.repeat.x !== 1 || o.material.map.repeat.y !== 1)) {   // fframes läser inte KHR_texture_transform: upprepningen in i uv
-    const r = o.material.map.repeat, uv = o.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * r.x, uv.getY(i) * r.y);
-    o.material.map = o.material.map.clone(); o.material.map.repeat.set(1, 1); o.material.map.needsUpdate = true; } });
   // glTF har ingen BackSide: kortens baksidor (vitt papper) vänds, så att de blir riktiga framsidor åt andra hållet
   scen.traverse(o => { if (o.isMesh && o.material.side === THREE.BackSide) {
     const g = o.geometry.clone(), ix = g.index.array; for (let i = 0; i < ix.length; i += 3) [ix[i + 1], ix[i + 2]] = [ix[i + 2], ix[i + 1]];
     const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i));
-    o.geometry = g; o.material = o.material.clone(); o.material.side = THREE.FrontSide; } });
+    o.geometry = g; o.material = o.material.clone(); o.material.side = THREE.FrontSide; o.userData.bak = true; } });
   // fframes ritar urklipp med blandning (ingen alphaTest), ogenomskinligt först och sedan bakifrån och fram. Himlen och marken är
   // botten som allt annat står på: ogenomskinliga, med papperet i hörnen, så att de alltid ritas först
   const botten = (o, farg) => { const i = o.material.map.image, c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }), x = c.getContext('2d');
@@ -68,6 +65,29 @@ window.exportera = async () => {
   const himlen = U.parmen.getObjectByName('parmen') ?? U.parmen; let stor = null;
   himlen.traverse(o => { if (o.isMesh && o.geometry.parameters?.height > 1.5) stor = o; }); botten(stor, '#FBF6EA'); stor.name = 'himlen';
   scen.traverse(o => { if (o.isMesh && Math.abs((o.geometry.parameters?.width ?? 0) - 2.26 * 1.3) < 0.01) { botten(o, '#FBF6EA'); o.name = 'marken'; } });
+  // fframes låter inget genomskinligt (urklippen) kasta skugga, och skuggan tar inte hänsyn till alfa. Varje kort som kastar skugga
+  // får därför en skuggkropp: urklippets form som ogenomskinliga rutor (bara rutor helt inne i bilden), strax bakom kortet, så att
+  // den syns som skugga men aldrig i bild. Mjuka skuggor (softness 8) döljer trappstegen.
+  const fig = new Set(); FIGDELAR.forEach(o => o.traverse(c => fig.add(c)));
+  const kastare = []; scen.traverse(o => { if (o.isMesh && o.castShadow && o.material?.map?.image && (o.material.alphaTest > 0 || o.material.transparent) && !o.userData.bak && !fig.has(o)) kastare.push(o); });
+  for (const o of kastare) {
+    const im = o.material.map.image, W = im.width, H = im.height, c = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = c.getContext('2d');
+    x.drawImage(im, 0, 0); const a = x.getImageData(0, 0, W, H).data, alfa = (u, v) => a[(Math.min(H - 1, Math.floor((1 - v) * H)) * W + Math.min(W - 1, Math.floor(u * W))) * 4 + 3] > 128;
+    o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox, NX = 64, NY = Math.max(8, Math.round(NX * (b.max.y - b.min.y) / (b.max.x - b.min.x))), pos = [];
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+      const [u0, u1, v0, v1] = [i / NX, (i + 1) / NX, j / NY, (j + 1) / NY];
+      if (![[u0, v0], [u1, v0], [u0, v1], [u1, v1], [(u0 + u1) / 2, (v0 + v1) / 2]].every(([u, v]) => alfa(Math.min(u, 0.9999), Math.min(v, 0.9999)))) continue;
+      const X = u => b.min.x + (b.max.x - b.min.x) * u, Y = v => b.min.y + (b.max.y - b.min.y) * v;
+      pos.push(X(u0), Y(v0), 0, X(u1), Y(v0), 0, X(u1), Y(v1), 0, X(u0), Y(v0), 0, X(u1), Y(v1), 0, X(u0), Y(v1), 0);
+    }
+    if (!pos.length) continue;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+    const k = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: '#F4ECDD' })); k.name = 'skuggkropp'; k.position.z = -0.003; k.castShadow = true; k.receiveShadow = false;
+    o.add(k);
+  }
+  scen.traverse(o => { if (o.isMesh && o.material?.map?.repeat && (o.material.map.repeat.x !== 1 || o.material.map.repeat.y !== 1)) {   // fframes läser inte KHR_texture_transform: upprepningen in i uv
+    const r = o.material.map.repeat, uv = o.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * r.x, uv.getY(i) * r.y);
+    o.material.map = o.material.map.clone(); o.material.map.repeat.set(1, 1); o.material.map.needsUpdate = true; } });
   // glTF har ingen emissiveIntensity under 1: de bortre kullarnas dis (ljuset(): emissive × 0,1–0,2) bakas in i färgen
   scen.traverse(o => { const m = o.material; if (o.isMesh && m.emissive && m.emissiveIntensity !== 1) { m.emissive.multiplyScalar(m.emissiveIntensity); m.emissiveIntensity = 1; } });
   scen.remove(hemi, ljus, ...FIGDELAR);

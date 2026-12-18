@@ -14,6 +14,11 @@ include_media_dir!(pub struct BokMedia, "media");
 
 pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
+const EXPONERING: f32 = 1.0;
+/// fframes har bara PBR-material: även helt matt (metall 0, grovhet 1) får en svag vit glans (F0 0,04 och den indirekta
+/// glansen), som three.js Lambert saknar. Den tas bort med en färgmatris på 3D-bilden, passad mot three.js i 2 566 jämna rutor
+/// vid sju tider (jamfor/passa.py, medelfel 8 → 2–3 av 255). Raderna: ut R, G, B = matris × in + förskjutning (0–1).
+const GRADERING: &str = "1.091 0.026 -0.061 0 -0.0302  -0.017 1.076 0.033 0 -0.0219  -0.015 -0.020 1.116 0 -0.0171  0 0 0 1 0";
 const VINKEL: f32 = 0.53 * PI; // pärmen öppen (bok-parm.js skapaBok vinkel)
 
 // ---- kurvorna, som i uppslag.js och bok-parm.js ----
@@ -66,17 +71,21 @@ impl BokVideo {
         }).collect();
         let moln = data["moln"].as_array().unwrap().iter().map(|m| Moln { id: hitta(&scen, m["namn"].as_str().unwrap()), x: f(&m["x"]), i: f(&m["i"]) }).collect();
         let parmen = hitta(&scen, "parmen");
-        for n in ["solen", "sakkort", "sakflik"] { let id = hitta(&scen, n); scen[id].visible = false; } // ritas senare i avsnittet
+        for n in ["solen", "sakkort", "sakflik"] { let id = hitta(&scen, n); let barn: Vec<NodeId> = scen.descendants(id); for b in std::iter::once(id).chain(barn) { scen[b].visible = false; } } // ritas senare i avsnittet
         // skuggfläckarna (kontaktskuggorna och molnskuggan, olysta och genomskinliga) skriver inget djup, som i three.js (depthWrite: false)
         let flackar: Vec<NodeId> = scen.nodes().filter(|(_, n)| n.as_mesh().is_some_and(|m| m.material.transparent && m.material.shading == Shading::Unlit)).map(|(id, _)| id).collect();
         for id in flackar { if let Some(m) = scen[id].material_mut() { m.depth_write = false; } }
+        // three.js GLTFExporter skriver Lambert-material som metallisk 0,5 och grovhet 0,5 (den har ingen Lambert): boken blev
+        // mörkare och gråare. Allt i boken är matt papper och trä, som MeshLambertMaterial: ingen metall, helt grovt.
+        let alla: Vec<NodeId> = scen.nodes().filter(|(_, n)| n.as_mesh().is_some_and(|m| m.material.shading == Shading::Standard)).map(|(id, _)| id).collect();
+        for id in alla { if let Some(m) = scen[id].material_mut() { m.metalness = 0.; m.roughness = 1.; } }
         // ljuset (uppslag.js ljuset(), det nya ljuset från 076): himmel och mark, och en varm sol snett framifrån med mjuk skugga
         scen.add(Node::light(Light::hemisphere(hex("#FFF6E7"), hex("#C8A37A"), 1.9)));
         scen.add(Node::light(Light::directional(hex("#FFE3BE"), 2.65, vec3(-2.2, 3.4, 3.0)).with_shadow(Shadow {
             map_size: 4096, softness: 8.0, bias: 1.5,
             bounds: Some(Aabb::from_points([vec3(-2.6, -0.1, -2.6), vec3(2.6, 2.0, 2.6)])), ..Default::default() })));
-        // ljuset höjs för boken (exponering 1,45), så kaninen tonas ner till three.js-färgen: uppmätt kropp 192,109,66 mot 227,132,82
-        const TON: Rgb = Rgb::linear(0.69, 0.66, 0.61); // Rgb::srgb(0.85, 0.83, 0.80)
+        // färgkorrigeringen (GRADERING) ändrar kaninen också: den tonas tillbaka, så att den blir som i three.js
+        const TON: Rgb = Rgb::linear(0.908, 0.967, 1.0); // Rgb::srgb(0.957, 0.985, 1.0)
         // kaninen: kortet i #kort:s viewBox, origo i fötterna, och kontaktskuggan under fötterna (FOTSKUGGA, 28,52,18 med 0,42 → 0,16 → 0 × 1,7)
         let fd = &data["figur"];
         let (hojd, upp) = (f(&fd["hojd"]), f(&fd["upp"]));
@@ -95,7 +104,7 @@ impl BokVideo {
         let p = &fd["pos"];
         let figur = Figur { kort: figkort, skugga, pos: vec3(f(&p[0]), f(&p[1]), f(&p[2])), y: f(&p[1]), hog: f(&fd["hog"]), upp, hojd, enhet,
             vink: (f(&data["vink"][0]), f(&data["vink"][1])), blink: kanin::Blinka::new(62) };
-        let renderer = Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).exposure(1.45);
+        let renderer = Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).exposure(EXPONERING);
         Self { scen, parmen, kort, moln, oppna: f(&data["oppna"]), glid: (f(&data["glid"][0]), f(&data["glid"][1])),
             glid2: (f(&data["glid2"][0]), f(&data["glid2"][1])), bord: vy(&data["vyer"]["bord"]), inne: vy(&data["vyer"]["in"]),
             halv: vy(&data["vyer"]["halv"]), langd: f(&data["langd"]), figur, renderer }
@@ -170,9 +179,12 @@ impl Video for BokVideo {
                     <stop offset="55%" stop-color="#3C2314" stop-opacity="0" />
                     <stop offset="100%" stop-color="#3C2314" stop-opacity="0.12" />
                 </radialGradient>
+                <filter id="gradering" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values={GRADERING} />
+                </filter>
             </defs>
             <rect width="1920" height="1080" fill="#E9D9C2" />
-            <image href={bild.href()} x="0" y="0" width="1920" height="1080" />
+            <image href={bild.href()} x="0" y="0" width="1920" height="1080" filter="url(#gradering)" />
             <rect width="1920" height="1080" fill="url(#vinjett)" />
         </svg>)
     }
