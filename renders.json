@@ -1,5 +1,5 @@
 {
- "at": 1797576542,
+ "at": 1797576551,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797575360,
    "start": 1797575360,
    "slut": 1797575837,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "render",
-   "koad": 1797575755,
-   "start": 1797575755,
-   "slut": 1797575765,
    "kod": 0
   },
   {
@@ -106,7 +98,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "render",
    "koad": 1797575969,
-   "start": 1797576540
+   "start": 1797576540,
+   "slut": 1797576551,
+   "kod": 0
   },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
