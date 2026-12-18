@@ -18722,5 +18722,13 @@
   "file": "avsnitt/087-flygplanet/shorts/01-refrangen-staende.mp4",
   "status": "granska",
   "name": "Flygplanet: refrängen (stående)"
+ },
+ "JP-short-082-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-082-1-staende-1218-0759.mp4",
+  "duration": 26.7,
+  "rendered": "2026-12-18 07:59",
+  "file": "avsnitt/082-traktorn-kor-i-boken/shorts/01-refrangen-staende.mp4",
+  "status": "granska",
+  "name": "Traktorn kör i boken: refrängen (stående)"
  }
 }
