@@ -23,15 +23,29 @@ const rad = (id, d, s, ljud = [], vy) => ({ id, d, malin: s == null ? [] : [M(id
 
 const RADER = [
   v1('01'), v1('02'), v1('03'), v1('04'),
-  // 05: hon skuttar upp, ser ägget, hoppar till lite (rar-oj), kikar, ler, vinkar; Malin efter
-  rad('05', 1.1 + L('05') + GLES, 1.1, [[FX('rar-oj', 2), 0.75, 0.4]]),
-  v1('06'), v1('07'),
+  // v3 (Sanna 2026-12-18, manus-v3-forslag.md): 05 hon skuttar in och vinkar medan Malin hälsar
+  rad('05', 0.7 + L('05') + GLES, 0.7),
+  // 05b: hon ser ägget, hoppar till (rar-oj), stora ögon, kikar; Malin efter. 06 stryks
+  rad('05b', 1.2 + L('05b') + GLES, 1.2, [[FX('rar-oj', 2), 0.2, 0.4]]),
+  v1('07'),
   // 07b: hon kramar ägget och andas ut
   rad('07b', 1.3 + L('07b') + GLES, 1.3),
+  // 07c ✱: hon håller ägget och tittar på oss. Pausen: hon nickar, rar-svar
+  rad('07c', 0.3 + L('07c') + 1.6, 0.3, [[FX('rar-svar'), 0.3 + L('07c') + 0.3, 0.55]]),
+  // 07d: hon kramar ägget
+  rad('07d', 0.4 + L('07d') + GLES, 0.4),
   rad('08', 0.6 + L('08') + GISS, 0.6, [], 'glid'),
   v1('09'),
-  // 10: tån i vattnet, hon ryser och skakar foten
-  rad('10', 1.6 + L('10') + GLES, 1.6, [[FX('plask'), 0.2, 0.45], [FX('rar-oj', 2), 1.0, 0.4], [FX('rar-undrar'), 1.6 + L('10') + 0.1, 0.55]], 'vatten'),
+  // 10 ✱ (v3): tån i vattnet, hon ryser; Malin frågar om hon kan simma. Pausen: hon skakar på huvudet, rar-undrar
+  rad('10', 1.6 + L('10') + 2.4, 1.6, [[FX('plask'), 0.2, 0.45], [FX('rar-oj', 2), 1.0, 0.4], [FX('rar-undrar'), 1.6 + L('10') + 0.35, 0.55]], 'vatten'),
+  // 10b: hon tittar ner i vattnet
+  rad('10b', 0.3 + L('10b') + GLES, 0.3),
+  // 10c ✱: Malin frågar; i pausen backar hon, tar sats och hoppar, landar vid kanten (hoppljudet i video.rs)
+  rad('10c', 0.3 + L('10c') + 2.4, 0.3),
+  // 10d: hon tittar ner på tårna, sedan på boet långt borta
+  rad('10d', 1.0 + L('10d') + GLES, 1.0),
+  // 10e: hon sätter sig och tittar på oss. Gisspaus
+  rad('10e', 0.9 + L('10e') + GISS, 0.9),
   v1('11'), v1('12'),
   // 13: hon provar bron med en fot, två knarr
   rad('13', 0.3 + L('13') + GLES + 2.6, 0.3, [[FX('rar-glad'), 0.3 + L('13') + 0.1, 0.55], [FX('tra-knarr'), 2.05, 0.25], [FX('tra-knarr', 2), 2.6, 0.22]]),
@@ -49,16 +63,21 @@ const RADER = [
   // 25: promenaden får plats i raden (förut gick den in i 26)
   { ...v1('25'), d: v1('25').d + 2.9 },
   // 25b: ✱ de små trycker sig mot henne och piper. Pausen: hon skakar på huvudet, litet rar
-  rad('25b', 1.5 + L('25b') + 0.3 + 1.6, 1.5, [[FX('pip-dino'), 0.7, 0.4], [FX('pip-dino', 2), 0.95, 0.4], [FX('pip-dino', 3), 1.2, 0.4], [FX('rar-svar'), 1.5 + L('25b') + 0.3, 0.55]], 'rader'),
+  rad('25b', 1.5 + L('25b') + 0.3 + 2.0, 1.5, [[FX('pip-dino'), 0.7, 0.4], [FX('pip-dino', 2), 0.95, 0.4], [FX('pip-dino', 3), 1.2, 0.4], [FX('rar-svar'), 1.5 + L('25b') + 0.3, 0.55]], 'rader'),
   rad('25c', 0.8 + L('25c') + GLES, 0.8, [[FX('pip-dino', 2), 0.6, 0.35]]),
   // 26a: de små gapar och piper; i gisspausen tittar hon åt vänster, åt höger och rycker på axlarna
-  rad('26a', 1.0 + L('26a') + GISS, 1.0, [[FX('pip-dino'), 0.15, 0.45], [FX('pip-dino', 2), 0.4, 0.45], [FX('pip-dino', 3), 0.65, 0.45], [FX('rar-undrar'), 1.0 + L('26a') + 1.6, 0.5]]),
+  // v3-fix (Sanna 3:13, "make it more clear that dom små är hungriga"): först kurrar magarna (de tittar ner på magen), sedan gapar de stort och
+  // piper som fågelungar, tre gånger var, mot lila dinon. Malin efter, när barnet sett det
+  rad('26a', 2.6 + L('26a') + GISS, 2.6, [['kurr/kurr-1-ljus', 0.15, 0.55], ...[0.95, 1.2, 1.45, 1.75, 2.0, 2.25].map((t, i) => [FX('pip-dino', i % 3 + 1), t, 0.42]),
+    [FX('rar-undrar'), 2.6 + L('26a') + 1.6, 0.5]]),
   // 26b: hon kommer med en sten, de små nosar och vänder bort huvudet; hon lägger ner stenen
   rad('26b', 3.5 + L('26b') + GLES + 0.4, 3.5, [[FX('sten-gras'), 3.5 + L('26b') + 0.75, 0.5]]),
   // 26c: hon tittar upp, kameran följer till bladen högt upp i palmen, hon pekar
   rad('26c', 1.4 + L('26c') + GLES, 1.4, [], 'tradet'),
-  // 26d: hon sträcker sig och skuttar två gånger, når inte
-  rad('26d', 2.3 + L('26d') + GLES, 2.3, [[FX('rar-undrar', 2), 2.0, 0.45]], 'tradut'),
+  // 26d ✱ (v3): Malin frågar först; i pausen sträcker hon sig och skuttar två gånger, når inte, skakar på huvudet
+  rad('26d', 0.3 + L('26d') + 4.6, 0.3, [[FX('rar-undrar', 2), 0.3 + L('26d') + 2.7, 0.45]], 'tradut'),
+  // 26d2: hon kommer ner och tänker
+  rad('26d2', 0.3 + L('26d2') + GLES, 0.3),
   // 26e (v2, mer förväntan): ett första, tyst steg långt bort när raden tar slut
   rad('26e', 1.2 + L('26e') + GLES + 0.4, 1.2, [[FX('steg-stor'), 1.2 + L('26e') + GLES + 0.4 - 0.7, 0.14]], 'rader'),
   // 26f: duns … duns, ringar på sjön, de små lyfter huvudet och piper glatt. Gisspaus (en tredje duns, närmare)
@@ -66,7 +85,8 @@ const RADER = [
   rad('26f', 2.4 + L('26f') + GISS, 2.4, [[FX('steg-stor'), 0.3, 0.26], [FX('steg-stor'), 1.2, 0.38], [FX('pip-dino'), 2.0, 0.4], [FX('pip-dino', 3), 2.2, 0.4], [FX('steg-stor'), 2.4 + L('26f') + 1.4, 0.5]]),
   // 26g: en stor rund fot kliver in bredvid boet
   // v2: skuggan glider in, foten saktar in och landar 0,9 s in (FOT_LAND) med ett dammoln; Malin efter
-  rad('26g', 1.7 + L('26g') + GLES, 1.7, [[FX('steg-stor'), 0.9, 0.6], [FX('pip-dino', 2), 1.25, 0.4]], 'foten'),
+  // v3-fix (Sanna 3:53): tom bild först, de små tittar upp; foten kommer ner och landar 1,7 s in (FOT_LAND), Malin efter
+  rad('26g', 2.3 + L('26g') + GLES, 2.3, [[FX('steg-stor'), 1.7, 0.6], [FX('pip-dino', 2), 2.05, 0.4]], 'foten'),
   // 26h: kameran glider sakta upp längs benet och halsen till ansiktet
   rad('26h', 3.2 + L('26h') + GLES + 0.4, 3.2, [], 'ansikte'),
   // 26i: de små skuttar mot henne, hon sträcker halsen upp i palmen, plockar ett blad och sänker det

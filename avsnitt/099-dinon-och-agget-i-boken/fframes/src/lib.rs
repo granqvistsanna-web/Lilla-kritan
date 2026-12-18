@@ -4,3 +4,4 @@ pub mod lila;
 pub mod tider;
 pub mod video;
 pub mod mamma;
+pub mod rorelser;

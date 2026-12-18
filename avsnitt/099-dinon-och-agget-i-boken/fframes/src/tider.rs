@@ -50,7 +50,9 @@ pub const XP1: f64 = 0.74;
 /// v2: lila dinon 15 % större (Sanna 2026-12-18: "make lila dino a bit larger"); hennes mått i tider och video skalas med STOR
 pub const STOR: f64 = 1.15;
 /// v2: när mammas fot landar i 26g, s in i raden (den saktar in före)
-pub const FOT_LAND: f64 = 0.9;
+/// v3-fix (Sanna 3:53, "improve entrance"): bilden står först tom med de små som tittar upp, foten börjar FOT_START s in, långt ovanför bild, och landar FOT_LAND s in
+pub const FOT_LAND: f64 = 1.7;
+pub const FOT_START: f64 = 0.6;
 pub const GRIPP: f64 = 0.17 * STOR;
 pub const DV: [f64; 2] = [BO.0 - 0.42, BO.1 + 0.32];
 pub const FERN: [f64; 2] = [0.8, 0.07];
@@ -77,9 +79,12 @@ pub const VISA: [f64; 2] = [0.76, 0.3];
 /// v2: hon provar bron med en fot (13)
 pub const XPROV: f64 = -0.09;
 pub const BLADM: f64 = 0.46 / BLADH;
+/// v3: när rorelser::sats_hopp (10c) och stracka_skutta (26d) börjar, s efter repliken
+pub const SATS: f64 = 0.6;
+pub const STRACK: f64 = 0.1;
 
 #[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Typ { Hopp, Ga, Putt, Bana }
+pub enum Typ { Hopp, Ga, Putt, Bana, Glid }   // Glid: flyttas utan höjd och utan steg, när riggen själv hoppar (rorelser::sats_hopp)
 /// lila dinons gång { k, rikt, fas }
 #[derive(Clone, Copy, Debug)]
 pub struct Gang { pub k: f64, pub rikt: f64, pub fas: f64 }
@@ -197,7 +202,8 @@ impl Tider {
         let atit = [mj + 0.3, mj + 4.3];
         // kläckningen: [sprickan, skalet av] per plats. 19: det burna, 20: nummer två, 21b: de andra i en våg från vänster
         let mut klack = [[0.; 2]; 5];
-        klack[CS] = [s("18b") + 0.2, s("19") + 0.4];   // v2: sprickan i 18b, hålet och ögat, skalet av i 19 klack[TVA] = [s("20"), s("20") + 0.4];
+        klack[CS] = [s("18b") + 0.2, s("19") + 0.4];   // v2: sprickan i 18b, hålet och ögat, skalet av i 19
+        klack[TVA] = [s("20"), s("20") + 0.4];   // v3-fix (Sanna 1:40): stod i kommentaren ovan, så den gula ungen syntes i boet från början
         let mut vag: Vec<usize> = (0..ANTAL).filter(|&q| q != CS && q != TVA).collect();
         vag.sort_by(|a, b| ibo[*a][0].total_cmp(&ibo[*b][0]));
         for (j, &q) in vag.iter().enumerate() { let h = s("21b") + 0.5 + j as f64 * 0.75; klack[q] = [h, h + 0.2]; }
@@ -216,14 +222,18 @@ impl Tider {
         let bak_ = [0, 1, 2, 3, 4].map(|i| s0 - narmast(rad2(i), 0., s0));
         // lila dinons segment: [start, slut, från [x, z], till [x, z], typ]
         let dz = DINO.1;
+        let (me10c, me26d) = (ms("10c") + r.ln("10c"), ms("26d") + r.ln("26d"));
         use Typ::*;
         let seg = vec![
             (s("05") - 0.3, s("05") + 0.12, [-0.86, dz], [-0.64, dz], Hopp), (s("05") + 0.2, s("05") + 0.62, [-0.64, dz], [DINO.0, dz], Hopp),
-            (s("05") + 0.7, s("05") + 0.98, [DINO.0, dz], [DINO.0 - 0.025, dz], Hopp),   // v2: hon hoppar till lite av ägget
-            (rull[0] + 0.3, rull[1], [DINO.0 - 0.025, dz], [XL - 0.21, dz], Ga),
+            // 05b: hon hoppar till på stället (rorelser::hoppa_till i lila.rs), ingen väg
+            (rull[0] + 0.3, rull[1], [DINO.0, dz], [XL - 0.21, dz], Ga),
             (rull[1] + 0.45, rull[1] + 0.85, [XL - 0.21, dz], [XL - 0.18, dz], Ga),   // v2: hon skyndar fram och fångar ägget vid kanten
             (s("07b") + 0.05, ta[0] - 0.05, [XL - 0.18, dz], [XT, dz], Ga),
             (s("09") + 1.4, ned[0] - 0.05, [XT, dz], [XN, dz], Ga), (ned[1] + 0.2, ned[1] + 1.2, [XN, dz], [XST, dz], Ga),
+            // v3 (10c): ett litet skutt bakåt, sats, och ett hopp fram som landar vid kanten igen (inte långt)
+            // hoppet fram görs av rorelser::sats_hopp (start me10c + SATS, i luften 0,62–1,37 s in); vägen glider bara i sidled under tiden
+            (me10c + 0.15, me10c + 0.5, [XST, dz], [XST - 0.07, dz], Hopp), (me10c + SATS + 0.62, me10c + SATS + 1.37, [XST - 0.07, dz], [XST, dz], Glid),
             (s("13"), s("13") + 0.4, [XST, dz], [XST, dz], Hopp), (s("13") + 0.45, s("13") + 0.85, [XST, dz], [XST, dz], Hopp),
             (s("13") + 1.0, s("13") + 1.45, [XST, dz], [XPROV, dz], Ga),   // v2: fram till bron, provar den med foten
             (s("13") + 3.0, s("13") + 3.9, [XPROV, dz], [XN, 0.14], Ga), (s("13") + 3.9, putt[0] - 0.1, [XN, 0.14], [XP0, dz], Ga),   // bakom ägget, aldrig genom det
@@ -235,11 +245,12 @@ impl Tider {
             (bant[0], bant[1], DV, DV, Bana),
             (s("26b") + 0.1, s("26b") + 0.9, DV, STEN_V, Ga), (s("26b") + 1.5, s("26b") + 2.2, STEN_V, VISA, Ga),   // hämtar stenen och visar den
             (sten_ner[1] + 0.15, sten_ner[1] + 0.75, VISA, DV, Ga),
-            (s("26d") + 0.75, s("26d") + 1.15, DV, DV, Hopp), (s("26d") + 1.35, s("26d") + 1.75, DV, DV, Hopp),   // når inte bladen
+            // 26d: skutten mot bladen görs av rorelser::stracka_skutta i lila.rs
             (s("26k") + 1.05, s("26k") + 1.45, DV, DV, Hopp),   // mamma puffar henne
             (s("33") + 0.35, s("33") + 0.8, DV, DV, Hopp),
         ];
-        let hoppland = seg.iter().filter(|q| q.4 == Hopp).map(|q| q.1).collect();
+        let mut hoppland: Vec<f64> = seg.iter().filter(|q| q.4 == Hopp || q.4 == Glid).map(|q| q.1).collect();
+        hoppland.extend([1.0, 1.7].map(|o| me26d + STRACK + o + 0.42));   // stracka_skutta landar
         let aggfyll = [s("04") - 0.65, s("04") - 0.05];
         let brofyll = [s("12") - 0.65, s("12") - 0.05];
         Tider { bro0: BL.0 - brow / 2., bro1: BL.0 + brow / 2., brow, bh, dack, bc, byc, bry, ibo, sovp, rull, ta, ned, putt, lyft, plock, lagg, bitar, atit, paus, sten_upp, sten_ner,
@@ -289,6 +300,7 @@ impl Tider {
         if t > b { return (g[0], 0., g[1], None); }
         match typ {
             Typ::Hopp => (lerp(f[0], g[0], u), 0.05 * (PI * u).sin(), lerp(f[1], g[1], u), None),
+            Typ::Glid => { let e = mjuk(u); (lerp(f[0], g[0], e), 0., lerp(f[1], g[1], e), None) }
             Typ::Putt => { let x = self.x_putt(t); (x, 0., self.z_putt(x), Some(Gang { k: bump(a, b, t, 0.3), rikt: 1., fas: (x - XP0) / 0.15 })) }
             Typ::Bana => { let s = self.s_l(t); let (p, q) = (self.bana_p(s), self.bana_p(s + 0.01)); let d = (q[0] - p[0]).hypot(q[1] - p[1]); let d = if d == 0. { 1. } else { d };
                 (p[0], 0., p[1], Some(Gang { k: bump(a, b, t, 0.35), rikt: (q[0] - p[0]) / d, fas: s / 0.17 })) }
@@ -390,16 +402,20 @@ impl Tider {
             o.str += tyngd(sb + 0.5 + 0.05 * fi) + tyngd(si + 0.35 + 0.08 * fi);
             // vila: var och en på sitt sätt, men inte när något händer
             let mut w = mjuk((t - bant[1] - 0.7) / 0.6) * (1. - mjuk((t - sb - 0.2) / 0.3))
-                + mjuk((t - sa - 0.8) / 0.6) * (1. - mjuk((t - sf - 0.2) / 0.3))
+                + mjuk((t - sa - 2.6) / 0.6) * (1. - mjuk((t - sf - 0.2) / 0.3))
                 + mjuk((t - self.atit[1] - 0.6) / 0.6) * (1. - mjuk((t - sv + 0.45) / 0.3));
             // 25b: de piper "mamma" åt lila dinon
             if i < 3 { let a = sb + 0.7 + 0.25 * fi; if t > a && t < a + 0.3 { o.mun = Mun::O; o.oga = Oga::Glad; } }
             if t > sb + 0.6 && t < sc + 0.1 { o.str = 0.3 * tryck; }
             // 25c: den turkosa blir klappad
             if i == 0 && t > sc + 0.2 && t < sc + 1.7 { o.oga = Oga::Glad; o.hg = 4. * (2. * PI * 1.2 * (t - sc)).sin(); }
-            // 26a: piper och gapar, hungriga
-            let a = sa + 0.15 + 0.25 * fi;
-            if t > a && t < a + 0.6 { o.mun = Mun::O; o.oga = Oga::Stor; }
+            // 26a (v3-fix, Sanna 3:13): hungriga. Magen kurrar: de tittar ner på magen och den darrar; sedan gapar de stort mot lila dinon
+            // med huvudet upp och ett litet skutt, tre gånger var, i en våg som fågelungar
+            let kurr = bump(sa + 0.15, sa + 0.85, t, 0.15);
+            o.ned += 14. * kurr; o.str += 0.05 * kurr * (2. * PI * 9. * (t - sa)).sin();
+            for j in 0..3 { let a = sa + 0.9 + 0.48 * j as f64 + 0.09 * fi;
+                if t > a && t < a + 0.32 { o.mun = Mun::Gap; o.oga = Oga::Glad; }
+                let g = bump(a - 0.05, a + 0.37, t, 0.08); o.hg += -9. * g; o.y += skutt(a - 0.05, 0.012); }
             // 26b: de tre närmaste nosar på stenen och vänder bort huvudet
             if i < 3 { let n0 = sbb + 2.4 + 0.25 * fi; w *= 1. - bump(n0 - 0.3, n0 + 2.0, t, 0.3);
                 let nos = bump(n0, n0 + 0.6, t, 0.15); let bort = bump(n0 + 0.6, n0 + 1.9, t, 0.2);
@@ -410,6 +426,8 @@ impl Tider {
             o.y += skutt(sf + 2.0 + 0.1 * fi, 0.025) + skutt(sg + FOT_LAND + 0.2 + 0.08 * fi, 0.03);
             o.str += tyngd(sf + 2.0 + 0.1 * fi) + tyngd(sg + FOT_LAND + 0.2 + 0.08 * fi);
             if t > sg + FOT_LAND && t < sg + FOT_LAND + 0.9 { o.oga = Oga::Glad; }
+            // v3-fix: medan foten kommer ner tittar de upp med stora ögon
+            if t >= sg && t <= sg + FOT_LAND { o.oga = Oga::Stor; o.hg += -8. * mjuk((t - sg) / 0.3); }
             // 26j: de tassar fram till bladet, pickar i det i egen takt och tassar tillbaka efteråt
             let atit = self.atit;
             let fram = mjuk((t - atit[0] + 0.35) / 0.5) * (1. - mjuk((t - atit[1] - 0.05) / 0.5));

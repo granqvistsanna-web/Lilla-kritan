@@ -2,13 +2,19 @@
 02-stora-blad  [happy] Titta! Stora blad och en blå sjö.
 03-ritar-nagot-runt  [curious] Kritan ritar något runt. Vad blir det?
 04-ett-agg  [happy] Ett ägg! Ett stort, prickigt ägg.
-05-hej-lila-dinon  [happy] Titta, där är lila dinon! Hej, lila dinon!
-06-hittat-ett-agg  [curious] Har du hittat ett ägg, lila dinon?
+05-har-kommer-lila-dinon  [happy] Här kommer lila dinon! Hej, hej, lila dinon!
+05b-ser-forvanad-ut  [surprised] Lila dinon ser förvånad ut. Det har dykt upp ett ägg!
 07-agget-rullar  [surprised] Oj! Ägget rullar!
 07b-puh  [happy] Puh! Lila dinon fångade ägget.
+07c-hjalpa-agget-hem  [curious] Kan du hjälpa ägget att hitta hem, lila dinon?
+07d-vill-hjalpa  [happy] Ja! Lila dinon vill hjälpa.
 08-var-hor-agget-hemma  [curious] Var hör ägget hemma? Ser du ett bo?
 09-dar-ar-boet  [happy] Där! Ett bo, på andra sidan vattnet.
-10-over-vattnet  [curious] Men hur ska lila dinon komma över vattnet?
+10-kan-du-simma  [curious] Kan du simma, lila dinon?
+10b-kan-inte-simma  [warm] Nej. Lila dinon kan inte simma.
+10c-kan-du-hoppa  [playful] Men du kanske kan hoppa? Hur långt kan du hoppa?
+10d-inte-langt  [warm] Nej, det var inte långt. Hmm …
+10e-vad-ska-vi-gora  [curious] Vad ska vi göra? Hur ska ägget komma hem till boet?
 11-ritar-nagot-langt  [curious] Kritan ritar något långt. Vad blir det?
 12-en-bro  [happy] En bro! Varsågod, lila dinon.
 13-tack-kritan  [happy] Tack, kritan!
@@ -29,17 +35,18 @@
 25b-tror-de-mamma  [playful] Tror de små att lila dinon är mamma?
 25c-en-kompis  [warm] Nej! Lila dinon är en kompis.
 26a-vad-ater-de  [curious] De små är hungriga. Vad äter små dinosaurier?
-26b-en-sten  [playful] En sten? Nej, inte en sten!
+26b-vill-inte-ha-sten  [playful] En sten? Nej, de små vill inte ha en sten.
 26c-hogt-upp  [happy] Titta! Gröna blad, högt upp i trädet.
-26d-for-hogt  [warm] Det är för högt.
-26e-var-ar-mamma  [curious] Var är mamma?
+26d-kan-du-na  [curious] Kan du nå bladen, lila dinon?
+26d2-for-hogt  [warm] Nej, det är för högt.
+26e-vem-nar-sa-hogt  [curious] Vem kan nå så högt? Var är mamma?
 26f-vem-kommer  [curious] Hör du? Vem kommer där?
 26g-en-stor-fot  [surprised] Oj! En stor fot!
 26h-det-ar-mamma  [warm] Det är mamma! Hej, mamma!
 26i-mamma-nar  [happy] Mamma når de gröna bladen.
 26j-mums-bladen  [playful] Mums, mums! De små äter bladen.
 26k-mamma-ar-glad  [warm] Mamma är glad. Lila dinon bar hem ägget.
-27-ar-de-trotta  [curious] Är de små trötta? Ska ni sova nu?
+27-ska-de-sova  [curious] De små gäspar. Ska de sova nu, mamma?
 28-bra-ide  [warm] Ja, bra idé!
 29-da-sager-vi-hej-da  [warm] Då säger vi hej då.
 30-hej-da-bron-boet  [warm] Hej då, bron! Hej då, boet!

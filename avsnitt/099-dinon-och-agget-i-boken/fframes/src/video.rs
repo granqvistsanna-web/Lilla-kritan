@@ -363,7 +363,7 @@ impl Boken {
             let held = halls(td, t);
             let agget = |pl: disa::Plats| if held && matches!(pl, disa::Plats::EfterKropp) { agg_i_famnen(ctx, td, t) } else { Svgr::empty() };
             let svg = disa::rita(ctx, &f, &p, px, t, &Tillagg { lagg: &agget, byt_ben: [false, false] });
-            self.figur.satt(&mut s, ctx, svg, DISA_TON, 1.);
+            self.figur.satt(&mut s, ctx, svg, DISA_TON, 0.);   // v3-fix (Sanna 0:22): kortet skriver inget djup, annars syns dess rektangel som ett flimrande lager över strandkanten (099 har ingen bok som fäller kortet)
         }
         // figurKort:s kontaktskugga: krymper och tonar när hon hoppar
         { let (y, golv) = (dpos.y as f64, Y0); let hh = y - golv; let k = if hh < -0.01 { 0. } else { 1. - k01((hh - 0.002) / 0.08) };

@@ -37,7 +37,37 @@ const KY: [f64; 2] = [-0.03, 1.5];
 
 /// mammas läge vid t: framfotens lyft och x, halsens slut J (där huvudet sitter) och huvudets vridning (grader, moturs), hur mycket hon ligger, om hon blundar
 #[derive(Clone, Copy, Debug)]
-pub struct Lage { pub lyft: f64, pub fx: f64, pub j: [f64; 2], pub rot: f64, pub ligg: f64, pub blund: bool }
+pub struct Lage { pub lyft: f64, pub fx: f64, pub j: [f64; 2], pub rot: f64, pub ligg: f64, pub blund: bool, pub ans: Min }
+
+/// mammas ansikte (riggprov 2026-12-18, Sanna: "more face expressions for mama dino"). Aldrig läskig: inga tänder, runda ögon,
+/// rosa kinder. oga: ögats storlek, glad: glada ^-ögon, blund: slutna ögon (båda byts helt, aldrig halvt), lock: sömnigt ögonlock
+/// 0–0,6, titt: blicken (m i huvudets ram), bryn: ögonbrynet (0–1) och hur högt det sitter (m), le: leendets storlek, mun: öppen
+/// rund mun (0–1,6), kind: kindens styrka
+#[derive(Clone, Copy, Debug)]
+pub struct Min { pub oga: f64, pub glad: bool, pub blund: bool, pub lock: f64, pub titt: [f64; 2], pub bryn: f64, pub bryn_y: f64, pub le: f64, pub mun: f64, pub kind: f64 }
+
+impl Min {
+    pub fn ny(namn: &str) -> Min {
+        let g = Min { oga: 1., glad: false, blund: false, lock: 0., titt: [0., 0.], bryn: 0., bryn_y: 0., le: 1., mun: 0., kind: 0.9 };
+        match namn {
+            "glad" => Min { le: 1.3, kind: 1., ..g },
+            "forvanad" => Min { oga: 1.28, bryn: 1., bryn_y: 0.018, le: 0., mun: 0.7, kind: 0.75, ..g },
+            "nyfiken" => Min { oga: 1.1, titt: [-0.008, -0.004], bryn: 0.8, bryn_y: 0.008, le: 0.7, ..g },
+            "varm" => Min { glad: true, le: 1.5, kind: 1.05, ..g },
+            "tacksam" => Min { glad: true, le: 1.7, kind: 1.25, bryn: 0.6, bryn_y: -0.004, ..g },
+            "somnig" => Min { lock: 0.45, titt: [0., -0.004], le: 0.6, kind: 0.85, ..g },
+            "sover" => Min { blund: true, le: 0.6, kind: 0.85, ..g },
+            _ => g,
+        }
+    }
+    /// blandar mot b med k; ögonen (glad, blund) byts helt vid halva
+    pub fn mot(&self, b: &Min, k: f64) -> Min {
+        let k = k.clamp(0., 1.); let l = |x: f64, y: f64| x + (y - x) * k;
+        Min { oga: l(self.oga, b.oga), glad: if k >= 0.5 { b.glad } else { self.glad }, blund: if k >= 0.5 { b.blund } else { self.blund },
+            lock: l(self.lock, b.lock), titt: [l(self.titt[0], b.titt[0]), l(self.titt[1], b.titt[1])], bryn: l(self.bryn, b.bryn),
+            bryn_y: l(self.bryn_y, b.bryn_y), le: l(self.le, b.le), mun: l(self.mun, b.mun), kind: l(self.kind, b.kind) }
+    }
+}
 
 pub struct Mamma { kort: FigurKort, skugga: [NodeId; 2] }
 
@@ -56,10 +86,11 @@ impl Mamma {
     pub fn lage(td: &Tider, t: f64) -> Option<Lage> {
         let s = |id: &str| td.s(id);
         // 26f hörs hon bara (dunsar, ringar på sjön); foten syns först i 26g
-        if t < s("26g") { return None; }
+        if t < s("26g") + FOT_START { return None; }
         // v2: foten kommer in uppifrån utanför bild, glider in från höger och saktar in före marken (landar FOT_LAND s in i 26g)
-        let k = ((t - s("26g")) / FOT_LAND).clamp(0., 1.); let e = 1. - (1. - k).powi(3);
-        let (lyft, fx) = (0.62 * (1. - e), 0.3 * (1. - e));
+        // v3-fix: börjar FOT_START s in, högre upp (magen utanför bild) och mjukare (ease-out), så att bilden först står tom
+        let k = ((t - s("26g") - FOT_START) / (FOT_LAND - FOT_START)).clamp(0., 1.); let e = 1. - (1. - k).powi(3);
+        let (lyft, fx) = (1.05 * (1. - e), 0.22 * (1. - e));
         // halsen: nyckelbilder [t, J.x, J.y, vridning]; stående tittar hon ner åt vänster mot de små
         let (si, sk, s28) = (s("26i"), s("26k"), s("28"));
         const STA: [f64; 3] = [-0.12, 1.12, 0.];
@@ -81,8 +112,26 @@ impl Mamma {
         if (0. ..1.6).contains(&nt) { let n = (1. - (2. * PI * 2. * nt / 1.6).cos()) / 2.; j[1] -= 0.045 * n; j[2] += 6. * n; }
         // blinkar var fjärde sekund; sömnig i 31b och sover sedan
         let b = s("31b");
-        let blund = ((t + 1.3) % 4.2 < 0.13) || (t > b + 0.25 && t < b + 0.85) || t > b + 1.5;
-        Some(Lage { lyft, fx, j: [j[0], j[1]], rot: j[2], ligg, blund })
+        // ansiktet: glad; förvånad och sedan nyfiken när hon ser lila dinon (26h), tittar upp mot bladen (26i), varm ner mot de små (26j),
+        // tacksam efter puffen (26k), ler när hon nickar (27), varm när hon lägger sig (28), sömnig i 31b och sover sedan
+        let (sh, sj, s27) = (s("26h"), s("26j"), td.s("27"));
+        let syns = s("26g") + FOT_LAND;
+        let mut ans = Min::ny("glad");
+        ans = ans.mot(&Min::ny("forvanad"), bump(syns + 0.3, sh + 0.7, t, 0.15));
+        ans = ans.mot(&Min::ny("nyfiken"), bump(sh + 0.7, si + 0.2, t, 0.3));
+        ans.titt[1] += 0.008 * bump(si + 0.4, si + 2.4, t, 0.3);
+        ans = ans.mot(&Min::ny("varm"), bump(sj, sk + 0.7, t, 0.3));
+        ans = ans.mot(&Min::ny("tacksam"), bump(sk + 1.05, s27 + 0.4, t, 0.3));
+        { let n0 = td.me("27") + 0.2; ans.le += 0.3 * bump(n0, n0 + 1.8, t, 0.3); }
+        ans = ans.mot(&Min::ny("varm"), bump(s28 + 0.3, b - 0.2, t, 0.4));
+        ans = ans.mot(&Min::ny("somnig"), mjuk((t - b + 0.3) / 0.6));
+        // 31b: gäspar lite (ingen tand), blinkar långsamt och somnar
+        ans.mun = ans.mun.max(0.9 * bump(b - 0.2, b + 0.3, t, 0.2));
+        let blink = (t + 1.3) % 4.2 < 0.13 && !ans.glad;
+        let blund = blink || (t > b + 0.35 && t < b + 0.95) || t > b + 1.5;
+        if t > b + 1.5 { ans = ans.mot(&Min::ny("sover"), 1.); }
+        ans.blund = blund;
+        Some(Lage { lyft, fx, j: [j[0], j[1]], rot: j[2], ligg, blund, ans })
     }
 
     /// en punkt i huvudets ram (m, origo J, före vridningen) → världen
@@ -122,7 +171,7 @@ fn bez(q: [[f64; 2]; 4], u: f64) -> [f64; 2] {
 /// mamma i kod. Lager: de bortre benen, svansen, de närmre benen (var och en med egen vit kant, som de smås ben), sedan kroppen,
 /// halsen och huvudet som en form med gemensam kant, så att kroppens kant korsar benens överdel. Över allt ett svagt vaxkorn
 /// (ljusare fläckar och fina mörka korn) som figurernas målade korn.
-fn rita<'a>(l: &Lage) -> Svgr<'a> {
+pub fn rita<'a>(l: &Lage) -> Svgr<'a> {
     let px = |x: f64| (x - KX[0]) * P; let py = |y: f64| (KY[1] - y) * P; let m = |v: f64| v * P;
     let f = |v: f64| format!("{v:.1}");
     let pt = |p: [f64; 2]| format!("{} {}", f(px(p[0])), f(py(p[1])));
@@ -197,10 +246,29 @@ fn rita<'a>(l: &Lage) -> Svgr<'a> {
     let mage = ell(bx - rx * 0.12, by - ry * 0.62, rx * 0.62, ry * 0.2);
     // ansiktet
     let oga = hp([-0.19, 0.1]); let glans = hp([-0.177, 0.118]); let kind = hp([-0.115, 0.045]); let nasa = hp([-0.345, 0.045]);
-    let le = [hp([-0.33, -0.02]), hp([-0.3, -0.045]), hp([-0.26, -0.03])];
     let blund = [hp([-0.225, 0.095]), hp([-0.19, 0.075]), hp([-0.155, 0.095])];
-    let ansikte = if l.blund { fframes::svgr!(<path d={format!("M{} {} Q{} {} {} {}", f(blund[0][0]), f(blund[0][1]), f(blund[1][0]), f(blund[1][1]), f(blund[2][0]), f(blund[2][1]))} fill="none" stroke="#2E2220" stroke-width={f(m(0.012))} stroke-linecap="round" />) }
-        else { fframes::svgr!(<g><circle cx={f(oga[0])} cy={f(oga[1])} r={f(m(0.034))} fill="#2A1E1A" /><circle cx={f(glans[0])} cy={f(glans[1])} r={f(m(0.012))} fill="#FFFFFF" /></g>) };
+    let a = l.ans;
+    let bage = |q: [[f64; 2]; 3], w: f64| fframes::svgr!(<path d={format!("M{} {} Q{} {} {} {}", f(q[0][0]), f(q[0][1]), f(q[1][0]), f(q[1][1]), f(q[2][0]), f(q[2][1]))} fill="none" stroke="#2E2220" stroke-width={f(m(w))} stroke-linecap="round" />);
+    let ansikte = if l.blund { bage(blund, 0.012) }
+        else if a.glad { bage([hp([-0.222, 0.092]), hp([-0.19, 0.13]), hp([-0.158, 0.092])], 0.012) }
+        else {
+            // ögat (storlek, blick) med glans, och ett sömnigt ögonlock i huvudets färg ovanpå
+            let r = 0.034 * a.oga; let (ox, oy) = (-0.19 + a.titt[0], 0.1 + a.titt[1]);
+            let oc = hp([ox, oy]); let gl = hp([ox + 0.013 * a.oga, oy + 0.018 * a.oga - 0.06 * a.lock]);
+            // ögonlocket: en rund lockform ovanifrån, vars underkant buktar nedåt som ett tungt, nöjt lock (en rak kant såg arg ut)
+            let lock = if a.lock > 0.01 { let rl = r * 1.25; let c = hp([ox, oy + r + rl - 2. * r * a.lock.min(0.9)]);
+                fframes::svgr!(<g clip-path="url(#mamma-oga)"><circle cx={f(c[0])} cy={f(c[1])} r={f(m(rl))} fill={FYLL} stroke="#2E2220" stroke-width={f(m(0.018))} /></g>) }
+                else { Svgr::empty() };
+            let klipp = fframes::svgr!(<clipPath id="mamma-oga"><circle cx={f(oc[0])} cy={f(oc[1])} r={f(m(r + 0.006))} /></clipPath>);
+            fframes::svgr!(<g>{klipp}<circle cx={f(oc[0])} cy={f(oc[1])} r={f(m(r))} fill="#2A1E1A" /><circle cx={f(gl[0])} cy={f(gl[1])} r={f(m((0.012 - 0.006 * a.lock) * a.oga))} fill="#FFFFFF" />{lock}</g>) };
+    let _ = (oga, glans);
+    let bryn = if a.bryn > 0.01 { let y = 0.158 + a.bryn_y; let q = [hp([-0.218, y - 0.006]), hp([-0.19, y + 0.008]), hp([-0.162, y - 0.006])];
+        fframes::svgr!(<g opacity={f(a.bryn)}>{bage(q, 0.009)}</g>) } else { Svgr::empty() };
+    // leendet (le: storlek) eller den öppna runda munnen (förvånad, gäspar), aldrig tänder
+    let lek = a.le.max(0.);
+    let le = [hp([-0.3 - 0.03 * (0.6 + 0.4 * lek), -0.02 - 0.004 * lek]), hp([-0.3, -0.025 - 0.02 * lek]), hp([-0.3 + 0.04 * (0.6 + 0.4 * lek), -0.03 - 0.004 * lek])];
+    let le_op = (1. - (a.mun - 0.2) / 0.3).clamp(0., 1.) * lek.min(1.).max(0.15);
+    let munnen = if a.mun > 0.05 { let c = hp([-0.3, -0.04]); fframes::svgr!(<ellipse cx={f(c[0])} cy={f(c[1])} rx={f(m(0.012 * a.mun))} ry={f(m(0.016 * a.mun))} fill="#7A3A32" transform={format!("rotate({:.1} {:.1} {:.1})", -l.rot, c[0], c[1])} />) } else { Svgr::empty() };
     let (w, h) = ((KX[1] - KX[0]) * P, (KY[1] - KY[0]) * P);
     let glans_k = ell(bx - rx * 0.3, by + ry * 0.5, rx * 0.5, ry * 0.3);
     let skugga_k = ell(bx + rx * 0.1, by - ry * 0.8, rx * 0.95, ry * 0.4);
@@ -236,10 +304,11 @@ fn rita<'a>(l: &Lage) -> Svgr<'a> {
             {fyll(&hals, FYLL)}
             {prickar}
             {huv(FYLL, 0.)}
-            <ellipse cx={f(kind[0])} cy={f(kind[1])} rx={f(m(0.034))} ry={f(m(0.024))} fill="#F4A3A6" opacity="0.9" />
+            <ellipse cx={f(kind[0])} cy={f(kind[1])} rx={f(m(0.034 * (0.85 + 0.15 * a.kind)))} ry={f(m(0.024 * (0.85 + 0.15 * a.kind)))} fill="#F4A3A6" opacity={f(a.kind.min(1.))} />
             <circle cx={f(nasa[0])} cy={f(nasa[1])} r={f(m(0.008))} fill="#3B6E66" />
-            <path d={format!("M{} {} Q{} {} {} {}", f(le[0][0]), f(le[0][1]), f(le[1][0]), f(le[1][1]), f(le[2][0]), f(le[2][1]))} fill="none" stroke="#2E2220" stroke-width={f(m(0.009))} stroke-linecap="round" />
-            {ansikte}
+            <path d={format!("M{} {} Q{} {} {} {}", f(le[0][0]), f(le[0][1]), f(le[1][0]), f(le[1][1]), f(le[2][0]), f(le[2][1]))} fill="none" stroke="#2E2220" stroke-width={f(m(0.009))} stroke-linecap="round" opacity={f(le_op)} />
+            {munnen}
+            {ansikte}{bryn}
         </g>
     </svg>)
 }
