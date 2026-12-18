@@ -1,14 +1,6 @@
 {
- "at": 1797634584,
+ "at": 1797634621,
  "jobb": [
-  {
-   "text": "produktion/three-rum/skogen-prov",
-   "vad": "kontroll",
-   "koad": 1797628503,
-   "start": 1797628503,
-   "slut": 1797628574,
-   "kod": 0
-  },
   {
    "text": "produktion/three-rum/skogen-prov",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797634582,
-   "start": 1797634582
+   "start": 1797634582,
+   "slut": 1797634620,
+   "kod": 0
   }
  ]
 }
