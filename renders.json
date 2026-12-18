@@ -1,14 +1,6 @@
 {
- "at": 1797626374,
+ "at": 1797626681,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797624939,
-   "start": 1797624939,
-   "slut": 1797624988,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/fframes",
    "vad": "render",
    "koad": 1797626373,
-   "start": 1797626373
+   "start": 1797626373,
+   "slut": 1797626680,
+   "kod": 0
   }
  ]
 }
