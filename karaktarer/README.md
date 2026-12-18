@@ -43,6 +43,7 @@ Alla figurer följer stilguiden: mjuka runda former framifrån, prickögon i vit
 | Blå dinon | [dinon-bla.md](dinon-bla.md) (v2-rigg i `assets/karaktarer/dinon-bla/premium/`; inget eget namn, heter "blå dinon") |
 | Röda dinon | [dinon-rod.md](dinon-rod.md) (v2-rigg i `assets/karaktarer/dinon-rod/premium/`; inget eget namn, heter "röda dinon") |
 | Den lilla dinon | [dinon-liten.md](dinon-liten.md) (statist, v2-delar i `assets/karaktarer/dinon-liten/premium/`, tio färger i kod; heter "den lilla dinon") |
+| Mamma långhals | [mamma-langhals.md](mamma-langhals.md) (099: foten och huvudet nära i `assets/karaktarer/mamma-langhals/cut/`; långt borta ritas hon i kod; heter "mamma") |
 
 ## Människor
 

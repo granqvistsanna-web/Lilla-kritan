@@ -1,0 +1,186 @@
+{
+ "fall": [
+  {
+   "n": "star",
+   "farg": "#6dcbc2",
+   "kind": null,
+   "st": {}
+  },
+  {
+   "n": "gar-a",
+   "farg": "#f6db83",
+   "kind": null,
+   "st": {
+    "ben": [
+     0.7,
+     0
+    ]
+   }
+  },
+  {
+   "n": "gar-b",
+   "farg": "#f6afc9",
+   "kind": "#E0607A",
+   "st": {
+    "ben": [
+     0,
+     0.7
+    ]
+   }
+  },
+  {
+   "n": "hopp",
+   "farg": "#f6b880",
+   "kind": null,
+   "st": {
+    "ben": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "n": "hg-plus",
+   "farg": "#84b1e9",
+   "kind": null,
+   "st": {
+    "hg": 5
+   }
+  },
+  {
+   "n": "hg-minus",
+   "farg": "#6dcbc2",
+   "kind": null,
+   "st": {
+    "hg": -5
+   }
+  },
+  {
+   "n": "ned",
+   "farg": "#f6db83",
+   "kind": null,
+   "st": {
+    "ned": 10
+   }
+  },
+  {
+   "n": "oga-stor",
+   "farg": "#f6afc9",
+   "kind": "#E0607A",
+   "st": {
+    "oga": "stor"
+   }
+  },
+  {
+   "n": "oga-glad",
+   "farg": "#f6b880",
+   "kind": null,
+   "st": {
+    "oga": "glad"
+   }
+  },
+  {
+   "n": "oga-blund",
+   "farg": "#84b1e9",
+   "kind": null,
+   "st": {
+    "oga": "blund"
+   }
+  },
+  {
+   "n": "mun-o",
+   "farg": "#6dcbc2",
+   "kind": null,
+   "st": {
+    "mun": "o"
+   }
+  },
+  {
+   "n": "svans-plus",
+   "farg": "#f6db83",
+   "kind": null,
+   "st": {
+    "mun": "le",
+    "svans": 8
+   }
+  },
+  {
+   "n": "svans-minus",
+   "farg": "#f6afc9",
+   "kind": "#E0607A",
+   "st": {
+    "svans": -8
+   }
+  },
+  {
+   "n": "ligg-halv",
+   "farg": "#f6b880",
+   "kind": null,
+   "st": {
+    "ligg": 0.5
+   }
+  },
+  {
+   "n": "ligg-hel",
+   "farg": "#84b1e9",
+   "kind": null,
+   "st": {
+    "ligg": 1,
+    "oga": "blund",
+    "hg": 3
+   }
+  },
+  {
+   "n": "hoger",
+   "farg": "#6dcbc2",
+   "kind": null,
+   "st": {
+    "hoger": true,
+    "oga": "stor"
+   }
+  },
+  {
+   "n": "blandat",
+   "farg": "#f6afc9",
+   "kind": "#E0607A",
+   "st": {
+    "hoger": true,
+    "ben": [
+     0.3,
+     0.1
+    ],
+    "hg": 3.2,
+    "ned": 4,
+    "svans": 5.5,
+    "mun": "gap",
+    "oga": "oppen"
+   }
+  },
+  {
+   "n": "gar-hoger",
+   "farg": "#f6b880",
+   "kind": null,
+   "st": {
+    "hoger": true,
+    "ben": [
+     0.62,
+     0
+    ],
+    "hg": -2.7,
+    "svans": -6.1
+   }
+  },
+  {
+   "n": "sov-rosa",
+   "farg": "#f6afc9",
+   "kind": "#E0607A",
+   "sov": true
+  },
+  {
+   "n": "sov-turkos",
+   "farg": "#6dcbc2",
+   "kind": null,
+   "sov": true
+  }
+ ]
+}

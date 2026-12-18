@@ -32,9 +32,9 @@ export async function dalen(scen, kort) {
     fragmentShader: `varying vec2 p; vec3 c(float r, float g, float b) { return pow(vec3(r, g, b) / 255.0, vec3(2.2)); }
       void main() { float y = p.y; vec3 k = mix(c(255., 214., 170.), c(255., 238., 205.), smoothstep(0.2, 1.1, y)); k = mix(k, c(158., 224., 222.), smoothstep(0.9, 2.1, y)); k = mix(k, c(52., 164., 208.), smoothstep(1.9, 4.6, y));
       k = mix(k, c(255., 246., 214.), 0.75 * exp(-1.1 * dot(p - vec2(-1.75, 2.1), p - vec2(-1.75, 2.1)))); gl_FragColor = vec4(k, 1.0); }` }));
-  HIMMEL.position.set(0, 6, -5.4); scen.add(HIMMEL);
+  HIMMEL.position.set(0, 6, -5.4); HIMMEL.name = 'himlen'; scen.add(HIMMEL);
   const [SOLB, M1, M2, M3] = await Promise.all(['sol-bok', 'moln-stor', 'moln-mellan', 'moln-liten'].map(n => lad(P + n + '.png')));
-  const SOL = platta(SOLB, 0.72, -1.75, 1.75, -5.2);
+  const SOL = platta(SOLB, 0.72, -1.75, 1.75, -5.2); SOL.name = 'solen';
   const MOLN = [[M1, 0.34, -2.9, 2.2], [M2, 0.26, 0.0, 2.35], [M3, 0.2, 2.9, 1.7], [M1, 0.4, 2.3, 3.2], [M2, 0.32, -2.2, 3.5]].map(([b, h, x, y], i) => platta(b, h, x, y, -5.1 - 0.004 * i));
 
   // ---- vulkanen: rund, snäll och i dis, glöd i toppen och en molnpuff ----
@@ -62,7 +62,7 @@ export async function dalen(scen, kort) {
       for (let i = 0; i < a.count; i++) { const x = P0[3 * i], y = P0[3 * i + 1], u = x / w + 0.5, v = y / h, k = mj((v - 0.42) / 0.6) * mj((u - 0.52) / 0.12), s = mj((0.3 - u) / 0.3), hu = mj((u - 0.74) / 0.16) * mj((v - 0.72) / 0.15);
         a.setXYZ(i, x + hals * k, y + nick * hu + sv * s + and * mj((v - 0.2) / 0.3) * (1 - k), 0); }
       a.needsUpdate = true; const bl = t % 4.7; m.material.map = T[+(bl > 4.5)]; };
-    return Object.assign(m, { ror }); })();
+    return Object.assign(m, { ror, blund: T[1] }); })();
 
   // ---- djungeln: två rader rundade trädkronor, den bortre i dis ----
   const krona = (farg, h, z, fas, dis) => { const W = 2048, H = 420, c = form(W, H, farg, x => { for (let i = -1; i < 17; i++) { const u = (i + 0.5) * W / 16, r = 95 + 45 * Math.sin(i * 2.4 + fas) ** 2; x.beginPath(); x.arc(u, 190 + 28 * Math.sin(i / 16 * 4 * PI + fas), r, 0, 7); x.fill(); } x.fillRect(0, 200, W, H); },
@@ -89,7 +89,7 @@ export async function dalen(scen, kort) {
     for (let i = 0; i < 10; i++) { const u = (i * 0.618 % 1) * 440 + 36, v = (i * 0.41 % 1) * 470 + 20, l = 50 + 40 * (i * 0.29 % 1); vx.beginPath(); vx.moveTo(u - l / 2, v); vx.quadraticCurveTo(u, v - 12, u + l / 2, v); vx.stroke(); }
     const vt = tex(vc); vt.wrapS = vt.wrapT = THREE.RepeatWrapping; vt.repeat.set(5.2 / 0.16, h / 0.16);
     const am = new THREE.Mesh(new THREE.PlaneGeometry(5.2, h), new THREE.MeshBasicMaterial({ map: vt, alphaMap: new THREE.CanvasTexture(ut), alphaTest: 0.5 }));
-    am.position.set(FX, SIDA - 0.06 + h / 2, -2.655); scen.add(am); var AN = vt; }
+    am.position.set(FX, SIDA - 0.06 + h / 2, -2.655); am.name = 'ån'; scen.add(am); var AN = vt; }
   // vattenfallet (Sanna 2026-12-17: "polish the waterfall"): en papperform med rundad kant där vattnet rullar över, sidorna svänger ut lite nedåt.
   // Grunden står still (krita, mörkare mot kanterna och foten), två lager strimmor faller i olika fart inuti formen, ljus kant överst.
   const FALL = (() => { const CW = 768, CH = 1024, fh = FH + 0.08, fw = fh * CW / CH, y0 = 0.03;
@@ -111,9 +111,9 @@ export async function dalen(scen, kort) {
       x.strokeStyle = 'rgba(70,170,206,0.35)'; x.lineWidth = 9; x.beginPath(); x.moveTo(110, 205); x.bezierCurveTo(270, 172, 498, 172, 658, 205); x.stroke(); x.restore(); }
     const plan = (map, z, M) => { const g = new THREE.PlaneGeometry(fw, fh); const m = new THREE.Mesh(g, M ?? new THREE.MeshBasicMaterial({ map, alphaMap: ALFA, transparent: true, depthWrite: false }));
       m.position.set(FX, SIDA + y0 + fh / 2, z); scen.add(m); return m; };
-    plan(null, -2.606, basic(tex(grund)));
+    plan(null, -2.606, basic(tex(grund))).name = 'fallet';
     const L = strimmor(34, ['rgba(70,172,210,0.55)', 'rgba(120,206,230,0.6)'], 14, 30, 180, 420, 11), S = strimmor(40, ['rgba(255,255,255,0.9)', 'rgba(232,250,253,0.85)', 'rgba(255,255,255,0.7)'], 10, 22, 120, 300, 29);
-    plan(L, -2.602).renderOrder = 1; plan(S, -2.599).renderOrder = 2;
+    Object.assign(plan(L, -2.602), { renderOrder: 1, name: 'fallet strimmor' }); Object.assign(plan(S, -2.599), { renderOrder: 2, name: 'fallet skum' });
     plan(null, -2.596, new THREE.MeshBasicMaterial({ map: tex(kant), transparent: true, depthWrite: false })).renderOrder = 3;
     return { L, S }; })();
   // skum och vattendimma vid foten
@@ -141,7 +141,7 @@ export async function dalen(scen, kort) {
   lager(0, 0.0014, new THREE.MeshLambertMaterial({ color: '#8FE0DF' }));
   const VATTEN = (() => { const c = krit(1024, 1024, ['#3DB8CF', '#58C8DA', '#2FA8C2'], 0.5), x = c.getContext('2d'); x.lineCap = 'round';
     for (let i = 0; i < 9; i++) { const u = (i * 0.618 % 1) * 900 + 60, v = (i * 0.41 % 1) * 940 + 40, l = 90 + 90 * (i * 0.29 % 1); x.strokeStyle = 'rgba(255,255,255,0.65)'; x.lineWidth = 8; x.beginPath(); x.moveTo(u - l / 2, v); x.quadraticCurveTo(u, v - 16, u + l / 2, v); x.stroke(); }
-    const t = upprep(c, 1.1); lager(-0.035, 0.0018, mat(t)); return t; })();
+    const t = upprep(c, 1.1); lager(-0.035, 0.0018, mat(t)).name = 'sjön'; return t; })();
 
   // ---- fotspår: tre tår, två rader genom gräset ----
   { const c = duk(256, 256), x = c.getContext('2d'); x.fillStyle = '#3F9440'; x.beginPath(); x.ellipse(128, 165, 52, 46, 0, 0, 7); x.fill(); for (const [a, u] of [[-0.45, 70], [0, 128], [0.45, 186]]) { x.beginPath(); x.ellipse(u, a ? 88 : 66, 24, 44, a, 0, 7); x.fill(); }
@@ -200,5 +200,8 @@ export async function dalen(scen, kort) {
     RING.forEach((m, i) => { const k = (t / 3.2 + i / 3) % 1; m.scale.setScalar(1 + 2.6 * k); m.material.opacity = 0.55 * Math.sin(PI * Math.min(1, k * 1.2)) * (1 - k); });
     LANG.ror(t); STRIMMA.forEach((m, i) => m.material.opacity = 0.17 + 0.06 * Math.sin(t * 0.35 + 2 * i));
     for (const k of VAXT) if (k.gung) k.m.rotation.z = 0.014 * Math.sin(t * 0.9 + k.i * 1.3); }
+  // namnen: fframes (produktion/fframes-bok/exportera-scen.mjs) hittar delarna med dem och gör lev(t) i Rust
+  for (const [n, l] of Object.entries({ moln: MOLN, puff: PUFF, skum: SKUM, stank: STANK, ring: RING, dimma: DIMMA, strimma: STRIMMA })) l.forEach((m, i) => { m.name = `${n} ${i}`; });
+  VAXT.forEach((k, i) => { k.m.name = `växt ${i}${k.gung ? ' gungar' : ''}`; });
   return { HIMMEL, SOL, MOLN, LANG, VAXT, lev };
 }

@@ -45,6 +45,9 @@ export async function smadjur(scen, n, h, KSKUGGA, { farg, bas = '#5CD3D0', kind
   const sk = new THREE.Mesh(new THREE.PlaneGeometry(bredd * 1.05, h * 0.32), KSKUGGA); sk.rotation.x = -Math.PI / 2; sk.position.y = 0.0012; sk.renderOrder = 1; m.add(sk);
   const HV = R.huvud, hatt = [((HV.x0 + HV.x1) / 2 - mitt) * s, (960 - HV.y0) * s];   // huvudets topp (världen, från fotens mitt, vänd åt vänster)
   const benH = Math.max(...rig.lager.filter(d => d.startsWith('ben')).map(d => R[d].y1 - R[d].y0)) * s;   // benens längd: så mycket sjunker den när den ligger
+  // inget genom marken (kontrollen 2026-12-18: magen gick 141 px ner i gräset när den låg): kortet sjunker bara tills det lägsta som inte är ben
+  // (magen, svansen, huvudet, med den vita kanten 16 px) vilar på marken. Benen dras ändå upp som förut, bakom kroppen
+  const sjunk = Math.min(benH * 0.9, Math.max(0, 960 - (Math.max(...rig.lager.filter(d => !d.startsWith('ben')).map(d => R[d].y1)) + 16)) * s);
   const ell = (x, y, a, b, f) => { q.fillStyle = f; q.beginPath(); q.ellipse(x, y, a, b, 0, 0, 7); q.fill(); }, vrid = (p, v) => { q.translate(...p); q.rotate(v * GR); q.translate(-p[0], -p[1]); };
   function huvud({ oga = 'oppen', mun = 'le', hg = 0, ned = 0, oron = [0, 0] }) {
     q.save(); q.translate(0, ned); vrid(P.huvud.vridpunkt, hg);
@@ -64,7 +67,7 @@ export async function smadjur(scen, n, h, KSKUGGA, { farg, bas = '#5CD3D0', kind
   let forra = '';
   // ligg 0–1: benen in under kroppen, kortet sjunker benens längd, huvudet lite ner (sover, rad 28–33)
   function satt(p, st = {}) {
-    m.visible = !!p; if (!p) return; const [x, z, y = 0] = p, ligg = st.ligg || 0; m.position.set(x, SIDA + y - ligg * benH * 0.9, z); m.scale.x = st.hoger ? -1 : 1;
+    m.visible = !!p; if (!p) return; const [x, z, y = 0] = p, ligg = st.ligg || 0; m.position.set(x, SIDA + y - ligg * sjunk, z); m.scale.x = st.hoger ? -1 : 1;
     const nyckel = JSON.stringify([m.scale.x, st.oga, st.mun, st.hg, st.ned, st.ben, st.svans, st.oron, ligg]); if (nyckel === forra) return; forra = nyckel;   // samma bild: rita inte om
     q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, 1200, 1100); q.setTransform(1, 0, 0, 1, OX, OY); const ben = st.ben || [0, 0]; let klar = false;
     for (const d of rig.lager) {
@@ -88,5 +91,5 @@ export async function smadjur(scen, n, h, KSKUGGA, { farg, bas = '#5CD3D0', kind
   }
   // sover: [x, z, y (lägsta punkten), andning] eller null
   function sov(p) { if (!zz) return; zz.visible = !!p; if (!p) return; const [x, z, y, a = 1] = p; zz.position.set(x, SIDA + y, z); zz.scale.set(1 + (a - 1) * 0.4, a, 1); }
-  return { m, satt, s, bredd, hatt, sk, sov, harSov: !!zz };
+  return { m, satt, s, bredd, hatt, sk, sov, harSov: !!zz, zz };
 }

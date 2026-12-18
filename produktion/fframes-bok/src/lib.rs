@@ -1,11 +1,13 @@
 //! Kritans bok i fframes: det som är gemensamt för bokavsnitten, porterat ur three.js-koden (se PLAN.md).
-//! bok: pärmen och korten · kamera: vyerna · rigg: rörelsemotorn för v2-riggarna · kanel: kaninen ritad som SVG
+//! bok: pärmen och korten · kamera: vyerna · rigg: rörelsemotorn för v2-riggarna · kanel: kaninen ritad som SVG · disa: lila dinon ritad som SVG
 //! rader: radernas tider · uppslag: bok.glb in i scenen · ljus: ljuset + graderingen · bild: renderaren, ramen, skärpan, kritirisen
-//! figur: en figur på ett kort · ljud: effektljudet
+//! figur: en figur på ett kort · ljud: effektljudet · varld: en hel three.js-scen utan bok (exportera-scen.mjs)
 pub mod bild;
 pub mod bok;
+pub mod disa;
 pub mod fagel;
 pub mod figur;
+pub mod fyrben;
 pub mod kamera;
 pub mod kanel;
 pub mod klistermarke;
@@ -15,3 +17,4 @@ pub mod ljus;
 pub mod rader;
 pub mod rigg;
 pub mod uppslag;
+pub mod varld;

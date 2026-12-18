@@ -17,12 +17,13 @@ const RM = await import('./rader.mjs'), NIV = await (await fetch(new URL('./niva
 const RD = rader(RM), { RAD, RR, S, DURATION, ROSTMAPP } = RD, { MATTA, LAGE, ROST } = RM;
 const MS = id => S(id) + RR[id].malin[0][1], ME = id => MS(id) + ROST[RR[id].malin[0][0] - 1][1];   // radens replik: början, slut
 const PI = Math.PI, SC = scenen(), { scen, cam } = SC, R_ = '/assets/rekvisita/', Y0 = SIDA;
+window.SCEN = scen; window.CAM = cam;   // fframes: produktion/fframes-bok/exportera-scen.mjs sparar scenen som GLB
 const { BRO: BL, BO, DINO } = LAGE;
 const ease = u => (u = k01(u), 0.6 * u + 0.4 * mjuk(u));   // jämn fart med mjuka ändar (gång, puttandet)
 
 // ---- världen (dalen.js) och titeln i himlen ----
 const { kort, KSKUGGA } = kortmotor(scen, null, { kskugga: ['16,62,44', 0.42, 0.16], mjuk: true });
-const DAL = await dalen(scen, kort);
+const DAL = await dalen(scen, kort); window.FF_BILDER = { 'långhalsen blund': DAL.LANG.blund };
 const TITEL = await titeln(scen, 'Dinon och ägget', 0.5, '#7A4FB5', 3); TITEL.G.position.set(0, Y0 + 3.0, -3.0);
 
 // ---- korten: plan(bild, höjd, dy) med origo i dy (h/2 = foten, 0 = mitten), en kontaktskugga som följer med ----
@@ -100,7 +101,9 @@ const AGGT = FARG.map((_, c) => { const d = aggDuk(c); return { duk: d, hel: tex
 const AGG = IBO.map((_, s) => { const c = AGGT[FARGI[s]]; return { egg: plan(c.hel, AH, 0, 'ägg ' + s), topp: plan(c.topp, AH, 0, 'skal ' + s), botten: plan(c.botten, AH, 0, 'skalbotten ' + s) }; });
 const EA = AH / 2 * 620 / 834, EB = AH / 2;   // äggets halva bredd och höjd i världen
 const stod = (th, k = 1) => k * Math.hypot(EA * Math.sin(th), EB * Math.cos(th));   // ellipsens mitt över marken när den ligger vriden th
-const AGGSKUGGA = fotskugga(2 * EA);
+const AGGSKUGGA = fotskugga(2 * EA); AGGSKUGGA.name = 'äggets skugga';
+// fframes: äggens spruckna bilder följer med exporten (FF_BILDER)
+AGGT.forEach((a, c) => { window.FF_BILDER['ägg spricka ' + c] = a.spr; }); window.FF_BILDER['ägg hel 0'] = AGGT[0].hel;
 
 // ---- de små: på fyra ben (smadjur.js, mus-fyra-riggen ur verktyg/djur_rund.py), en bild i ANTAL färger. Riggen: dino-fyra när huvudsessionens
 // konst finns (assets/rekvisita/dino-fyra/dino-rigg.json), annars mus-fyra som platshållare. Vända åt vänster, mot lila dinon; speglas aldrig
@@ -108,13 +111,14 @@ const SMN = (await fetch('/assets/rekvisita/dino-fyra/dino-rigg.json', { method:
 // Sanna 2026-12-18 (1:57): "a bit paler colors": ungarna 30 % mot vitt (äggen och siffrorna behåller FARG)
 const blek = (h, k = 0.3) => '#' + [1, 3, 5].map(j => Math.round(parseInt(h.slice(j, j + 2), 16) * (1 - k) + 255 * k).toString(16).padStart(2, '0')).join('');
 const SMA = await Promise.all(FARG.map(farg => smadjur(scen, SMN, SH, KSKUGGA, { farg: blek(farg), kind: farg === '#F28DB2' ? '#E0607A' : undefined })));
-SMA.forEach((D, i) => { D.m.name = 'lilla dinon ' + (i + 1); });
+SMA.forEach((D, i) => { D.m.name = 'lilla dinon ' + (i + 1); D.sk.name = 'skugga lilla dinon ' + (i + 1); if (D.zz) D.zz.name = 'sover ' + (i + 1); });
 const SB = Math.max(...SMA.map(D => D.bredd));   // de smås bredd: raden och ledet räknas ur den (de är bredare än höga)
 const slotAv = i => FARGI.indexOf(i);   // den lilla dinon i (färg i) kläcks på platsen slotAv(i)
 
 // ---- lila dinon: v2-riggen på sitt kort (090) ----
 const L = await v2rigg('dinon-disa'), FOT = L.FOTTER, G = L.figur(512, FOT, 1, $('figurer'));
 const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: 161, hojd: 0.26, kant: 1.5 }), { m: DISA, BL: BLINK, nick } = FIG; DISA.name = 'lila dinon';
+if (scen.children.at(-1) !== DISA) scen.children.at(-1).name = 'lila dinons skugga';   // figurKort:s kontaktskugga (fframes hittar den på namnet)
 // vinkar som storyboardens d-hej (armar [80, 8]) och 033:s lila: armen bakom kroppen men högt, 80° ± 10° plus uttryckets 16–20° ≈ 95–100° i bild,
 // 1 sväng/s. Högre gömmer den korta armen bakom taggarna (033: "flying"), engine-vink() (100 ± 14) gav bara en stump
 const vinka = (f, p, tl, d, stor = false) => { if (tl < 0 || tl > d) return [f, p];
@@ -378,7 +382,8 @@ const GLOD = (() => { const c = duk(256, 256), q = c.getContext('2d'), g = q.cre
   g.addColorStop(0, 'rgba(255,246,210,0.8)'); g.addColorStop(0.4, 'rgba(255,236,170,0.28)'); g.addColorStop(0.85, 'rgba(255,230,150,0)'); g.addColorStop(1, 'rgba(255,230,150,0)'); q.fillStyle = g; q.fillRect(0, 0, 256, 256); return tex(c); })();
 const GLIMT = [['agg', AGGFYLL[1] + 0.05], ['bo', S('09') + 0.1], ['bro', BROFYLL[1] + 0.05], ['bo', S('16') + 0.1], ['bro', S('30') + 0.3], ['bo', S('30') + 1.3]];
 const SKEN = Object.fromEntries(['agg', 'bo', 'bro'].map(n => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOD, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true }));   // depthTest av: marken klipper inte skenet (Sanna 17/12: "gets clipped at bottom")
-  const r = n === 'agg' ? 0.26 : 0.36; s.scale.set(r, r, 1); s.renderOrder = 20; scen.add(s); return [n, s]; }));
+  const r = n === 'agg' ? 0.26 : 0.36; s.scale.set(r, r, 1); s.renderOrder = 20; s.name = 'sken ' + n; scen.add(s); return [n, s]; }));
+window.FF_BILDER['glöd'] = GLOD;
 const GSTYRKA = { agg: 0.6, bo: 0.38, bro: 0.5 };   // Sanna 17/12: "a bit more subtle glow" (förut 0,8 på alla)
 const GPLATS = { agg: () => v3(XE0, Y0 + EB, ZE + 0.02), bo: () => v3(BO.x, Y0 + 0.17, BO.z + 0.06), bro: () => v3(BL.x, Y0 + DACK * 0.6, BL.z + 0.02) };
 
@@ -389,20 +394,22 @@ const BLADT = await (async () => { const i = await bild(R_ + 'palmblad-abc/cut/p
 const BLAD = plan(BLADT, BLADH, 0, 'bladet');
 function bladet(t, dx, dy, dz) {
   BLAD.visible = t >= PLOCK && t < ATIT[1] + 0.1; if (!BLAD.visible) return;
-  const hand = [dx + 0.035, Y0 + dy + 0.1, dz + 0.03], mark = [BLADP[0], Y0 + 0.003, BLADP[1]], u = mjuk((t - LAGG[0]) / (LAGG[1] - LAGG[0]));
+  const u = mjuk((t - LAGG[0]) / (LAGG[1] - LAGG[0])), v = mjuk(Math.min(1, u * 1.8));   // bladet läggs platt tidigt, framför henne, och sänks sedan ner platt
+  // inget genom något (kontrollen 2026-12-18, 2:22): när bladet fälls platt flyttas det fram så att dess bakre halva inte går in i hennes kort,
+  // och det växer till sin längd på marken först när det ligger platt, inte i luften framför de små
+  const hand = [dx + 0.035, Y0 + dy + 0.1, dz + 0.05 + 0.5 * BLADH * v], mark = [BLADP[0], Y0 + 0.003, BLADP[1] + 0.05];   // 5 cm framför där de små äter: det landar framför den rosa, inte genom henne
   const tugg = BITAR.reduce((k, b) => k - 0.2 * mjuk((t - b) / 0.15), 1) * (1 - mjuk((t - ATIT[1] + 0.35) / 0.3));   // 1 → 0,2 i fyra tuggor, sedan borta
-  const v = mjuk(Math.min(1, u * 1.8));   // bladet läggs platt tidigt, framför henne, och sänks sedan ner platt
-  BLAD.position.set(...hand.map((h, k) => lerp(h, mark[k], u))); BLAD.position.y += 0.1 * Math.sin(PI * u); BLAD.position.z += 0.08 * Math.sin(PI * u);
+  BLAD.position.set(...hand.map((h, k) => lerp(h, mark[k], u))); BLAD.position.y += 0.2 * Math.sin(PI * u);   // högt nog att gå över de små, inte genom dem (förut 0,1) BLAD.position.z += 0.08 * Math.sin(PI * u);
   BLAD.rotation.set(-PI / 2 * v, 0, PI / 2 * v + 0.06 * Math.sin(2 * PI * 0.8 * t) * (1 - v));
-  BLAD.scale.setScalar(lerp(mjuk((t - PLOCK) / 0.2), BLADM, u) * (t > LAGG[1] ? Math.max(0.001, tugg) : 1)); BLAD.renderOrder = u > 0.99 ? 2 : 0;
+  BLAD.scale.setScalar(lerp(mjuk((t - PLOCK) / 0.2), BLADM, mjuk((t - LAGG[1] + 0.05) / 0.25)) * (t > LAGG[1] ? Math.max(0.001, tugg) : 1)); BLAD.renderOrder = u > 0.99 ? 2 : 0;
 }
 
 // ---- ringar på vattnet där tån doppas (rad 10) ----
 const RINGAR = [0, 0.35].map(d => { const m = new THREE.Mesh(new THREE.RingGeometry(0.95, 1, 48), new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, depthWrite: false }));
-  m.rotation.x = -PI / 2; m.position.set(0.1, Y0 + 0.0024, DINO.z + 0.04); m.renderOrder = 2; m.visible = false; scen.add(m); return { m, d }; });
+  m.rotation.x = -PI / 2; m.position.set(0.1, Y0 + 0.0024, DINO.z + 0.04); m.renderOrder = 2; m.visible = false; m.name = 'vattenring ' + d; scen.add(m); return { m, d }; });
 const PLASK = S('10') + 0.3;
 
-ljuset(scen, { himmel: ['#FFF9F0', '#A9CDB8', 2.0], sol: ['#FFEFD2', 2.5], moln: 0.22 });
+ljuset(scen, { himmel: ['#FFF9F0', '#A9CDB8', 2.0], sol: ['#FFEFD2', 2.5], moln: 0.22 }); if (scen.children.at(-1).isMesh) scen.children.at(-1).name = 'molnskuggan';
 const DOF = djupskarpa(SC);
 
 // ================= en bildruta =================
@@ -515,6 +522,9 @@ const EXTRA = [
   e_(S('02'), MATTA[0].replace(/\.m4a$/, ''), MATTA[1], { langd: DURATION - S('02'), loop: true, fadeIn: 2, fade: 2.5 }),
 ];
 window.DINO099 = { ANTAL, SH, KLACK, TAL, PUTT, LYFT, RULL, BANT, SOV: [...Array(ANTAL).keys()].map(i => +SOV(i).toFixed(2)) };
+// fframes: mätta tal som Rust inte räknar själv (bildernas mått efter trim, rutorna, de smås bredd, banans längd)
+window.DINO099.FF = { BROW: BROK.w, BH, DACK, BOTC: [BOTC.width, BOTC.height], BOIMGW: BOIMG.width, BOH, BC, BYC, BRY, SB, SMB: SMA.map(D => D.bredd), SMS: SMA.map(D => D.s), HARSOV: SMA.map(D => D.harSov),
+  AGGR: ruta(AGGT[0].duk), BROR: ruta(BROIMG), BL_, S0, BAK_, PABRO, MITTBRO, EA, EB, AK, HOPPLAND };
 starta({ ...RD, RAD: RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => !(BORT[r.id] && BORT[r.id].test(l[0]))) })) }, KAM.plan(DURATION), bildruta,
   { rost: ROSTMAPP, vol: VOL, matta: [MATTA[0].replace(/\.m4a$/, ''), 0], RIT: KR.RIT, extra: EXTRA });
 // den gamla tagningen räknar till tio: bara de fem första orden spelas, tills 24 spelas in igen (fem)

@@ -22,13 +22,15 @@ pub struct Ansikte {
 }
 
 /// Posen (POSE0). Saker i handen, borsten, kläderna, ligga och golv finns inte här (används inte i bokavsnitten).
+/// gom finns bara i Kanels POSE0 och vink/vinkUt bara i Disas; det som saknas i figurens JSON blir 0.
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Pose {
     pub luta: f64, pub rikt: f64, pub upp: f64, pub bred: f64, pub strack: f64, pub sank: f64, pub armar: [f64; 2], pub fram: [f64; 2],
     pub oron: [f64; 2], pub ben_fram: f64, pub ben: [f64; 2], pub ben_y: [f64; 2], pub ben_s: [f64; 2], pub lyft: f64, pub svans: f64,
-    pub x: f64, pub klapp: f64, pub gang: f64, pub sving: f64, pub arm_y: f64, pub hand: f64, pub gnista: f64, pub gom: [f64; 2],
+    pub x: f64, pub klapp: f64, pub gang: f64, pub sving: f64, pub arm_y: f64, pub hand: f64, pub gnista: f64, #[serde(default)] pub gom: [f64; 2],
     pub skak: [f64; 2], pub nick: [f64; 2], pub boj: f64, pub bada: f64,
+    #[serde(default)] pub vink: f64, #[serde(default)] pub vink_ut: f64,
 }
 
 fn mixv(a: &Value, b: &Value, k: f64) -> Value {
@@ -105,6 +107,8 @@ impl Rigg {
         Self { d, fotter, blink: Blinka::new(blink), blickar }
     }
     pub fn kanel() -> Self { Self::ny(include_str!("../figurer/kaninen-kanel.json"), 62) }
+    /// Lila dinon (099: figurKort utan eget blink-frö, alltså 62 som Kanel). Disas blandaPose är rak (ingen gömning, se blanda_rak).
+    pub fn disa() -> Self { Self::ny(include_str!("../figurer/dinon-disa.json"), 62) }
 
     pub fn neutral(&self) -> Ansikte { fran(self.d["NEUTRAL"].clone()) }
     pub fn pose0(&self) -> Pose { fran(self.d["POSE0"].clone()) }
@@ -225,5 +229,13 @@ mod test {
         let s = r.pa(&r.pose0(), "sitter");
         assert_eq!((s.sank, s.ben[0], s.armar[0]), (48., 40., 6.));
         assert!((r.blink.0[0] - (0.6 + 1.8 * ((((62. * 7919.) % 233280.) * 9301. + 49297.) % 233280.) / 233280.)).abs() < 1e-12);
+    }
+    #[test]
+    fn disa_laser() {
+        let r = Rigg::disa();
+        assert_eq!(r.fotter, 921.);
+        let (g, h) = (r.uttryck("jatteglad"), r.pa(&r.pose0(), "hurra"));
+        assert_eq!((g.glad, g.armar, h.armar, h.vink), ([1., 1.], [20., 20.], [80., 80.], 0.));
+        assert_eq!(r.blanda_rak(&r.pose0(), &r.pose("magen"), 0.5).klapp, 20.);
     }
 }

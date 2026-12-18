@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Fyrbensprovet: JS-facit</title>
+<!-- De små dinorna i 099 (scener/boken/smadjur.js) i fem färger: facit.mjs ritar fallen här (duken, kortets textur), src/main.rs i Rust, jamfor.py jämför. -->
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { smadjur } from '/avsnitt/099-dinon-och-agget-i-boken/scener/boken/smadjur.js';
+// som boken.js rad 84, 110–111: fem färger, 30 % mot vitt, den rosa får mörkare kinder
+const FARG = ['#2FB5A8', '#F2CB4E', '#F28DB2', '#F29A4A', '#4F8FE0'];
+const blek = (h, k = 0.3) => '#' + [1, 3, 5].map(j => Math.round(parseInt(h.slice(j, j + 2), 16) * (1 - k) + 255 * k).toString(16).padStart(2, '0')).join('');
+const KSKUGGA = new THREE.MeshBasicMaterial();
+const SMA = await Promise.all(FARG.map(async farg => { const scen = new THREE.Scene(), kind = farg === '#F28DB2' ? '#E0607A' : undefined;
+  const D = await smadjur(scen, 'dino', 0.135, KSKUGGA, { farg: blek(farg), kind }); return { D, scen, farg: blek(farg), kind }; }));
+// fallen: [namn, färg, ställning] eller [namn, färg, 'sov']
+const FALL = [
+  ['star', 0, {}], ['gar-a', 1, { ben: [0.7, 0] }], ['gar-b', 2, { ben: [0, 0.7] }], ['hopp', 3, { ben: [0.5, 0.5] }],
+  ['hg-plus', 4, { hg: 5 }], ['hg-minus', 0, { hg: -5 }], ['ned', 1, { ned: 10 }], ['oga-stor', 2, { oga: 'stor' }],
+  ['oga-glad', 3, { oga: 'glad' }], ['oga-blund', 4, { oga: 'blund' }], ['mun-o', 0, { mun: 'o' }], ['svans-plus', 1, { mun: 'le', svans: 8 }],
+  ['svans-minus', 2, { svans: -8 }], ['ligg-halv', 3, { ligg: 0.5 }], ['ligg-hel', 4, { ligg: 1, oga: 'blund', hg: 3 }], ['hoger', 0, { hoger: true, oga: 'stor' }],
+  ['blandat', 2, { hoger: true, ben: [0.3, 0.1], hg: 3.2, ned: 4, svans: 5.5, mun: 'gap', oga: 'oppen' }], ['gar-hoger', 3, { hoger: true, ben: [0.62, 0], hg: -2.7, svans: -6.1 }],
+  ['sov-rosa', 2, 'sov'], ['sov-turkos', 0, 'sov'],
+];
+window.fall = FALL.map(([n, i, st]) => ({ n, farg: SMA[i].farg, kind: SMA[i].kind ?? null, ...(st === 'sov' ? { sov: true } : { st }) }));
+window.rita = i => { const [, f, st] = FALL[i], { D, scen } = SMA[f];
+  if (st === 'sov') return scen.children[1].material.map.image.toDataURL('image/png');
+  D.satt([0, 0, 0], st); return D.m.material.map.image.toDataURL('image/png'); };
+window.ready = true;
+</script>
+</body></html>

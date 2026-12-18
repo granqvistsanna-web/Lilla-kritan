@@ -148,10 +148,40 @@ fn tolka(d: &str) -> Vec<Seg> {
             'L' => { let q = [tal(&mut i), tal(&mut i)]; seg.push(Seg::Linje(p, q)); p = q; }
             'Q' => { let b = [tal(&mut i), tal(&mut i)]; let c = [tal(&mut i), tal(&mut i)]; seg.push(Seg::Kvad(p, b, c)); p = c; }
             'C' => { let b = [tal(&mut i), tal(&mut i)]; let c = [tal(&mut i), tal(&mut i)]; let e = [tal(&mut i), tal(&mut i)]; seg.push(Seg::Kub(p, b, c, e)); p = e; }
+            'A' => { let (rx, ry, _rot, stor, svep) = (tal(&mut i), tal(&mut i), tal(&mut i), tal(&mut i), tal(&mut i)); let e = [tal(&mut i), tal(&mut i)];
+                seg.extend(bage(p, e, rx, ry, stor != 0., svep != 0.)); p = e; }
             c => panic!("kritan_ritar: kommandot {c} i banan stöds inte"),
         }
     }
     seg
+}
+
+/// Ett cirkulärt SVG-A (ingen vridning, 099:s prickar på ägget) som kubiska bågar på högst 90°. Felet är 0,03 % av radien,
+/// och _mjukD lägger ändå om draget i jämna punkter.
+fn bage(a: P, b: P, rx: f64, ry: f64, stor: bool, svep: bool) -> Vec<Seg> {
+    let (x1, y1) = ((a[0] - b[0]) / 2., (a[1] - b[1]) / 2.);
+    let l = (x1 * x1) / (rx * rx) + (y1 * y1) / (ry * ry);
+    let (rx, ry) = if l > 1. { (rx * l.sqrt(), ry * l.sqrt()) } else { (rx, ry) };
+    let tal = (rx * rx * ry * ry - rx * rx * y1 * y1 - ry * ry * x1 * x1).max(0.) / (rx * rx * y1 * y1 + ry * ry * x1 * x1);
+    let k = if stor == svep { -tal.sqrt() } else { tal.sqrt() };
+    let (cx_, cy_) = (k * rx * y1 / ry, -k * ry * x1 / rx);
+    let (cx, cy) = (cx_ + (a[0] + b[0]) / 2., cy_ + (a[1] + b[1]) / 2.);
+    let vinkel = |ux: f64, uy: f64, vx: f64, vy: f64| { let d = (ux * vx + uy * vy) / (ux.hypot(uy) * vx.hypot(vy)); let v = d.clamp(-1., 1.).acos(); if ux * vy - uy * vx < 0. { -v } else { v } };
+    let t1 = vinkel(1., 0., (x1 - cx_) / rx, (y1 - cy_) / ry);
+    let mut dt = vinkel((x1 - cx_) / rx, (y1 - cy_) / ry, (-x1 - cx_) / rx, (-y1 - cy_) / ry);
+    if !svep && dt > 0. { dt -= 2. * PI; } else if svep && dt < 0. { dt += 2. * PI; }
+    let n = (dt.abs() / (PI / 2.) - 1e-9).ceil().max(1.) as usize;
+    let h = dt / n as f64; let kk = 4. / 3. * (h / 4.).tan();
+    let pt = |t: f64| [cx + rx * t.cos(), cy + ry * t.sin()];
+    let mut ut = vec![]; let mut p0 = a;
+    for j in 0..n {
+        let (ta, tb) = (t1 + h * j as f64, t1 + h * (j + 1) as f64);
+        let p3 = if j == n - 1 { b } else { pt(tb) };
+        let c1 = [p0[0] - kk * rx * ta.sin(), p0[1] + kk * ry * ta.cos()];
+        let c2 = [p3[0] + kk * rx * tb.sin(), p3[1] - kk * ry * tb.cos()];
+        ut.push(Seg::Kub(p0, c1, c2, p3)); p0 = p3;
+    }
+    ut
 }
 
 /// _mjukD: draget lagt om i jämna punkter, hörnen rundade, en svag buktning, skrivet som en mjuk kurva (tal med en decimal, som JS)
@@ -236,6 +266,8 @@ pub struct Teckning<'f> {
     affin: Box<dyn Fn(f64) -> [f64; 6] + Send + Sync + 'f>,
     drag: Vec<Drag>,
     ruta: [f64; 4],
+    /// krit-gnistornas radie i px när fyllningen kommer (o.gnista, standard 44; 099:s ägg 30)
+    pub gnista: f64,
 }
 
 /// staende(): teckningen står på sakens fotpunkt i sakens storlek, utan lutning. Ger (m, s).
@@ -307,7 +339,7 @@ impl<'f> Kritan<'f> {
     #[allow(clippy::too_many_arguments)]
     pub fn teckning(&mut self, namn: &str, bild: &str, drag: &[String], r: Ruta, affin: impl Fn(f64) -> [f64; 6] + Send + Sync + 'f, t: Tider, fyll: [f64; 2], vanta: [f64; 2], farg: &str) {
         let (drag, ruta) = mat(drag);
-        self.rit.push(Teckning { namn: namn.into(), bild: bild.into(), r, t, fyll, vanta, tona: 0.2, farg: farg_hex(farg), affin: Box::new(affin), drag, ruta });
+        self.rit.push(Teckning { namn: namn.into(), bild: bild.into(), r, t, fyll, vanta, tona: 0.2, farg: farg_hex(farg), affin: Box::new(affin), drag, ruta, gnista: 44. });
     }
 
     /// rita(t): #ov:s innehåll (1920 × 1080) för alla teckningar
@@ -337,7 +369,7 @@ impl<'f> Kritan<'f> {
             if let Some(kr) = krita_fas(t, tt, ap(&m, rb.start), ap(&m, rb.spets), ap(&m, rb.slut), [sc[0] + dd.vanta[0], sc[1] + dd.vanta[1]]) {
                 ut.push(krita_bild(ctx, kr.x, kr.y, kr.v, KS));
             }
-            if f > 0. { ut.push(gnistor(sc[0], sc[1], s * (r.w + r.h) / 4. * 1.1, t - f0, 5, 44.)); }
+            if f > 0. { ut.push(gnistor(sc[0], sc[1], s * (r.w + r.h) / 4. * 1.1, t - f0, 5, dd.gnista)); }
         }
         fframes::svgr!(<g>{ut}</g>)
     }
