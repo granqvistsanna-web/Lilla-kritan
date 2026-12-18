@@ -25121,5 +25121,55 @@
   "at": 1797619653090,
   "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)",
   "fixedAt": 1797621688302
+ },
+ "60jerqpab3mxte71p2": {
+  "ep": "097",
+  "time": "0:29",
+  "sec": 29,
+  "tags": [],
+  "note": "this question comes too abrupt, need more context",
+  "fixed": false,
+  "at": 1797622789718,
+  "render": "2026-12-18 20:07 (v5: elefanten åker en stor rutschkana, tydligare motsatser, mer fniss, ingen 'lekplatsen igen', sandlådan till vänster)"
+ },
+ "htehds6ejtmxte7lfm": {
+  "ep": "097",
+  "time": "0:29",
+  "sec": 29,
+  "tags": [],
+  "note": "maybe first mention hej elefanten oj en stor elefant. och hej kycklingen oj liten",
+  "fixed": false,
+  "at": 1797622815298,
+  "render": "2026-12-18 20:07 (v5: elefanten åker en stor rutschkana, tydligare motsatser, mer fniss, ingen 'lekplatsen igen', sandlådan till vänster)"
+ },
+ "4uynfjfjjcmxte7vod": {
+  "ep": "097",
+  "time": "0:29",
+  "sec": 29,
+  "tags": [],
+  "note": "elefanten är bland det största djuret och kycklingen ett litet djur",
+  "fixed": false,
+  "at": 1797622828573,
+  "render": "2026-12-18 20:07 (v5: elefanten åker en stor rutschkana, tydligare motsatser, mer fniss, ingen 'lekplatsen igen', sandlådan till vänster)"
+ },
+ "rvygd71xxjmxtf2tqe": {
+  "ep": "097",
+  "time": "2:19",
+  "sec": 139,
+  "tags": [],
+  "note": "add a bit of sweat to highlight heat",
+  "fixed": false,
+  "at": 1797624272390,
+  "render": "2026-12-18 20:59 (v6: stor/liten i hejet, kycklingen hämtar elefanten, Var det kul elefanten + klapp, 1:42 fixad, gungor borta, rutschkanor mindre och i mitten, ny gång/spring)"
+ },
+ "qm6ghynglemxtf30zp": {
+  "ep": "097",
+  "time": "2:22",
+  "sec": 142,
+  "tags": [],
+  "note": "show wind animairion",
+  "fixed": false,
+  "at": 1797624281797,
+  "render": "2026-12-18 20:59 (v6: stor/liten i hejet, kycklingen hämtar elefanten, Var det kul elefanten + klapp, 1:42 fixad, gungor borta, rutschkanor mindre och i mitten, ny gång/spring)"
  }
 }
