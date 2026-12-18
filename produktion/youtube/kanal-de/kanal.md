@@ -38,6 +38,7 @@ Alle Geschichten sind selbst gemacht. Neue Folgen kommen regelmäßig.
 
 - Flow-miniatyrerna ligger på 052 och 055.
 - **Dagsgränsen nådd 18/12** (Rate mal! 18–27 laddades upp tidigare samma dag). Väntar på uppladdning, i den här ordningen: 076-de (20 dec 09:00, måste upp senast 19/12), 020-de 22/12, 024-de 29/12, 021-de 31/12, 056-de 3/1, 060-de 5/1, 049-de 7/1, alla 09:00, spellistor Alle Folgen + Kleine Tiergeschichten (076: Geschichten aus dem Pop-up-Buch). Sedan Rate mal! 28–34 (11–23 feb, `produktion/youtube/shorts/gissa/de/youtube.md`). Texterna är putsade med tysk-putsning 18/12 (inga ändringar), miniatyrerna finns. Huvudtiteln i `de/youtube.md` används, inte sökordsförslaget.
+- **19/12 kl. 00:30:** uppladdningen av 076-de gick igenom men "Schemalägg" var gråat: "Daglig uppladdningsgräns uppnådd" (24 h-gränsen från 18/12 gällde fortfarande). Inget sparades, inget utkast. Allt i listan ovan väntar. Gränsen släpps med engångsverifieringen ("Verifiera" i uppladdningsrutan, Sanna) eller efter 24 h. Spellisterutan i uppladdningen visade "Inga tillgängliga spellistor" direkt efter kanalbytet: lägg då till via spellistans sida.
 - Direktlänken `studio.youtube.com/video/<id>/edit` ger "Hoppsan" när en annan kanal är aktiv i Chrome; öppna videon genom att klicka i `…/channel/UCfMCEVQQx9KNGpcgjaOSPLw/videos/upload` i stället.
 
 ## Uppladdade filmer
