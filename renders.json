@@ -1,5 +1,5 @@
 {
- "at": 1797575802,
+ "at": 1797575810,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797556554,
    "start": 1797556900,
    "slut": 1797557887,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797556790,
-   "start": 1797556790,
-   "slut": 1797556891,
    "kod": 0
   },
   {
@@ -107,7 +99,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797575772,
-   "start": 1797575802
+   "start": 1797575802,
+   "slut": 1797575810,
+   "kod": 0
   },
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
