@@ -1,14 +1,6 @@
 {
- "at": 1797612931,
+ "at": 1797613080,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797609674,
-   "start": 1797609674,
-   "slut": 1797609797,
-   "kod": 0
-  },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797612929,
-   "start": 1797612929
+   "start": 1797612929,
+   "slut": 1797613080,
+   "kod": 0
   }
  ]
 }
