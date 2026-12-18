@@ -25171,5 +25171,15 @@
   "fixed": false,
   "at": 1797624281797,
   "render": "2026-12-18 20:59 (v6: stor/liten i hejet, kycklingen hämtar elefanten, Var det kul elefanten + klapp, 1:42 fixad, gungor borta, rutschkanor mindre och i mitten, ny gång/spring)"
+ },
+ "8eu43zcbzsmxtf5sla": {
+  "ep": "091",
+  "time": "3:38",
+  "sec": 218,
+  "tags": [],
+  "note": "imporve animation INSIDE sandlåda",
+  "fixed": false,
+  "at": 1797624410878,
+  "render": "2026-12-18 20:58 (hjälmen ur Flow, kranen bär in rutschkanan, telefonen bakom ryggen, klistermärken 1–4, hjulen snurrar)"
  }
 }
