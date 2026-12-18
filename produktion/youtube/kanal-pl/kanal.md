@@ -5,7 +5,9 @@ Systerkanal till lilla kritan, Tiny Crayon TV och Kleine Kreide, samma värld oc
 - **Mała Kredka**, `@MalaKredkaBajki`, kanal-id `UCn-yaEQjr-ELkY5qx-bT2Fw`.
 - Studio direkt: `https://studio.youtube.com/channel/UCn-yaEQjr-ELkY5qx-bT2Fw/editing/profile`
 - Status 13 dec 2026: kanalen skapad (Sanna: *"Yes, create it"*). Banner, profilbild, vattenstämpel och beskrivning publicerade. Land, sökord och "avsedd för barn" satta.
-- Inte gjort än: telefonverifiering (behövs för egna miniatyrer), spellistor, fliken Hem, standardinställningar för uppladdning. Ingen polsktalande har läst texterna.
+- **19 dec 2026:** egna miniatyrer fungerar (lagda på 020, 064, 065, 066, 072, 073, 075, 076, 077, 080). Spellistor skapade: *Bajki w książeczce* (bokavsnitten), *Bajki o zwierzątkach* (bilderböckerna 020 m.fl.), *Zimowe bajki* (064, 066, 072, 073, sedan vintermixen), *Układanki dla maluchów* (pusslen). Fliken Hem på: 064 som kanaltrailer, sedan de fyra spellistorna. Lägg nya videor i spellistan från spellistans sida (Lägg till videor → Välj befintliga).
+- **Dagsgräns:** 18 dec ca 23.30 stoppade YouTube nya uppladdningar ("Daglig uppladdningsgräns uppnådd … vänta 24 timmar. Verifiera"). Väntar: 021, 024, 026, 027, 028, 049, 058, 069, vintermixen och vinterpusslen 1–2 (texter och datum i respektive `pl/youtube.md`, `pussel/pl/youtube.md` och `mix/zima-mix-pl/youtube.md`). Dubbletten av 064 (`gybMle6Ogvo`) och vintermixens avbrutna uppladdning ligger kvar i Studio tills Sanna säger ja till att radera dem.
+- Inte gjort än: standardinställningar för uppladdning. Ingen polsktalande har läst texterna.
 - `@MalaKredka` var upptaget. En liten ritkanal heter också Mała Kredka (`@malakredka-de1ot`, 3 prenumeranter, inget nytt på 3 år).
 
 ## Beskrivning

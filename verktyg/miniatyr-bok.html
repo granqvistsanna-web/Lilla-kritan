@@ -96,6 +96,11 @@
       sak: { bild: '/assets/rekvisita/manen/cut/manen-ansikte-glad.png', h: 200, x: 830, y: 260 },
       pl: { lar: 'Poznaj zimę', ord: 'Gwiazdki' },   // polska 2026-12-17 (Mała Kredka)
       en: { lar: 'Learn About Winter', ord: 'Stars', stor: 170 } },   // engelska 12/12
+    // Polska vintermixen (064, 072, 073, 066; 20:24), 2026-12-18: kaninen på skridskor, snögubben och månen ur böckerna, längden i etiketten. Bara polsk bild (miniatyr-bok.png för sv blir över, radera den).
+    { id: 'zima-mix-pl', arstid: 'vinter', ut: 'produktion/youtube/mix/zima-mix-pl/thumbnail', hjalte: '/avsnitt/072-kaninen-och-isen-i-boken/thumbnail/hjalte-skridskor.png', hojd: 600, x: 1010, y: 702, utanSno: [1, 2, 10], is: 1,
+      lar: '20 min', ord: 'Zimowe<br>bajki', stor: 150,
+      sak: [{ bild: '/assets/rekvisita/snogubbe/cut/snogubbe.png', h: 300, x: 700, y: 705, fram: 1 }, { bild: '/assets/rekvisita/manen/cut/manen-ansikte-glad.png', h: 170, x: 1170, y: 230 }],
+      pl: { lar: '20 minut', ord: 'Zimowe<br>bajki', stor: 150 } },
     // Bondgårdsböckerna 075–077 och 080 (omgjorda 2026-12-13, Sanna: "mix up thumbnails so they feel a bit more farm themed"; alla fyra godkända samma dag): gård, leoparden i hatt och snickarbyxor, och bilden visar det titeln säger.
     { id: '075', arstid: 'sommar', gard: 1, ut: 'avsnitt/075-leoparden-matar-djuren-i-boken/thumbnail', hjalte: '/avsnitt/075-leoparden-matar-djuren-i-boken/thumbnail/hjalte-gard.png', hojd: 510, x: 925, y: 690,
       lar: 'Lär dig vad djuren säger', ord: 'Mata<br>djuren', stor: 150,
@@ -173,8 +178,15 @@
       ${[r.sak || []].flat().map(k => `<img class="sak" src="${k.bild}" style="height:${k.h}px;bottom:${720 - k.y}px;left:${k.x}px;transform:translateX(-50%) rotate(${k.vrid || 0}deg);z-index:${k.fram ? 1 : 0}">`).join('')}
       <img class="hjalte" src="${r.hjalte || `/${r.ut}/hjalte-klipp.png`}" style="height:${r.hojd}px;bottom:${720 - (r.y || 665)}px;left:${r.x}px;transform:translateX(-50%)">
       <div class="lar">${r.lar || 'Lär dig årstiderna'}</div><div class="titel" style="${r.gard ? 'bottom:198px;' : ''}--sk:${a.skugga};text-shadow:0 6px 0 ${a.skugga},0 0 22px ${a.skugga}"><b${r.stor ? ` style="font-size:${r.stor}px"` : ''}>${pol(a.ord)}</b></div>`;
+    if (r.flow) m.innerHTML = `<img class="abs" src="${r.flow}" style="left:0;top:0;width:1280px;height:720px">` + m.querySelector('.lar').outerHTML + m.querySelector('.titel').outerHTML;   // Flow-hjälte: hela bilden ur Flow, bara etiketten och titeln från mallen
     if (a.ansikte) m.querySelector('.marke')?.append(document.getElementById('solansikte').content.cloneNode(true));
     return m; };
+  // Flow-hjältar (Sanna 2026-12-19, Mała Kredka): hela bilden gjord i Google Flow (Nano Banana 2.1) ur avsnittets miniatyr, sparad i <ut>/flow/miniatyr-utan-text.png.
+  // Raden NNN-flow är A-raden med bara bilden bytt, polska, och renderas till <ut>/flow/miniatyr-bok-pl.png (sv-bilden som också blir är över).
+  for (const id of ['066', '069', '072', '073', '075', '076', '080', 'zima-mix-pl']) {
+    const i = BOK.findIndex(r => r.id === id), a = BOK[i];
+    BOK.splice(i + 1, 0, { ...a, id: `${id}-flow`, ut: `${a.ut}/flow`, flow: `/${a.ut}/flow/miniatyr-utan-text.png`, en: undefined, de: undefined });
+  }
   window.BOK = BOK;
   const q = new URLSearchParams(location.search), id = q.get('id'), ut = document.getElementById('ut');
   const lista = q.has('exempel') ? [BOK[0], ...EXEMPEL] : BOK;

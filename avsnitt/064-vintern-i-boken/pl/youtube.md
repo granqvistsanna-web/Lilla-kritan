@@ -1,6 +1,6 @@
 # YouTube (polska) – Avsnitt 064 Zima w książeczce
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-064-pl.mp4` (slutrenderad och godkänd av Sanna 14 dec 2026). Miniatyr: `thumbnail/miniatyr-bok-pl.png` (godkänd av Sanna 14 dec 2026). Uppladdad som privat 14 dec 2026 och schemalagd 18 dec 2026 17:00: https://youtu.be/3LxxOI6BfHs (dubbletten gybMle6Ogvo ska bort). Miniatyren är inte inlagd än, inget datum.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-064-pl.mp4` (slutrenderad och godkänd av Sanna 14 dec 2026). Miniatyr: `thumbnail/miniatyr-bok-pl.png` (godkänd av Sanna 14 dec 2026). Uppladdad som privat 14 dec 2026 och schemalagd 18 dec 2026 17:00: https://youtu.be/3LxxOI6BfHs (dubbletten gybMle6Ogvo ska bort, väntar på Sannas ja). **19 dec 2026:** miniatyren inlagd, spellistor *Bajki w książeczce* och *Zimowe bajki*, kanaltrailer på fliken Hem.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
