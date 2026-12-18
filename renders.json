@@ -1,5 +1,5 @@
 {
- "at": 1797575757,
+ "at": 1797575765,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797554870,
    "start": 1797554885,
    "slut": 1797556520,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797554909,
-   "start": 1797554909,
-   "slut": 1797555557,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "render",
    "koad": 1797575755,
-   "start": 1797575755
+   "start": 1797575755,
+   "slut": 1797575765,
+   "kod": 0
   }
  ]
 }
