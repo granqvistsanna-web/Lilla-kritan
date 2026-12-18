@@ -1,14 +1,6 @@
 {
- "at": 1797597387,
+ "at": 1797597431,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/flygplan/flygplan-liggande-mix-ljud-en.mp4",
-   "vad": "render",
-   "koad": 1797595171,
-   "start": 1797595171,
-   "slut": 1797595185,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/cykel/cykel-liggande-mix-ljud-sist.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes",
    "vad": "render",
    "koad": 1797597385,
-   "start": 1797597385
+   "start": 1797597385,
+   "slut": 1797597430,
+   "kod": 0
   }
  ]
 }
