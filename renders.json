@@ -1,5 +1,5 @@
 {
- "at": 1797580348,
+ "at": 1797580433,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -16,14 +16,6 @@
    "start": 1797578765,
    "slut": 1797578770,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
-   "vad": "render",
-   "koad": 1797578393,
-   "start": 1797578588,
-   "slut": 1797578769,
-   "kod": 1
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
@@ -131,7 +123,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797580345,
-   "start": 1797580346
+   "start": 1797580346,
+   "slut": 1797580432,
+   "kod": 0
   }
  ]
 }
