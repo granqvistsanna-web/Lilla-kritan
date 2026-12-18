@@ -32,6 +32,8 @@ const GRADERING: &str = "1.0281 0.0212 -0.0326 0 -0.0079  -0.0340 1.0882 -0.0303
 const DISA_TON: &str = "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0";
 /// figurKort { fot: 921, topp: 161, hojd: 0.26 }
 const HOJD: f64 = 0.26 * STOR;
+/// v2: så mycket boet sjunker ner i marken (m), så att kortets nedre kant göms
+const BO_SJUNK: f32 = 0.008;
 const ENHET: f64 = HOJD / (disa::FOTTER - disa::TOPP);
 const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
 const GSTYRKA: [f64; 3] = [0.6, 0.38, 0.5];
@@ -213,15 +215,35 @@ impl Boken {
         let skarpa = (0..=n).map(|i| k.aktiv(i as f64 / FPS as f64)).collect();
         let kritan = kritan_099(&td, &v, &mal, &kam);
         // v2: stenen (26b) är dalens lilla sten (växt 17), en kopia som lila dinon kan bära
-        // v2: marklagren (gräs, sand, strandkant, sjön) ligger tiondels millimeter över varandra och kastade skugga på varandra,
-        // så sanden flimrade när kameran rörde sig (Sanna 0:24). Marken kastar ingen skugga.
-        let platta: Vec<NodeId> = v.scen.nodes().filter(|(_, n)| n.name.as_deref().is_some_and(|m| m.starts_with("mesh-") || m == "sjön" || m == "jorden runt boet") && n.position.y < 0.09).map(|(id, _)| id).collect();
-        for id in platta { if let Some(m) = v.scen[id].mesh_mut() { m.cast_shadow = false; } }
-        if std::env::var("VISA_MARK").is_ok() { for (id, n) in v.scen.nodes() { if let (Some(nm), Some(m)) = (n.name.as_deref(), n.as_mesh()) { if n.position.y < 0.09 { eprintln!("{nm} y={} transp={} op={} dw={} map={}", n.position.y, m.material.transparent, m.material.opacity, m.material.depth_write, m.material.map.is_some()); } } let _ = id; } }
+        // v2 (Sanna: "polish nest ... flush to the ground with brown around it"): boet sjunker en aning ner i marken, så att kortets
+        // nedre vita kant göms, och jordfläcken ritas om här: en mjuk kritfläck i brunt mitt under boet (inte framför), mörkare där
+        // boet står, med kritstreck och en mjuk, ojämn kant
+        { let id = v.hitta("boet"); v.scen[id].position.y -= BO_SJUNK;
+          let id = v.hitta("jorden runt boet"); let (w, h) = (512u32, 220u32);
+          let hash = |a: f32, b: f32| ((a * 127.1 + b * 311.7).sin() * 43758.545).rem_euclid(1.);
+          let mut px = Vec::with_capacity((w * h * 4) as usize);
+          for y in 0..h { for x in 0..w {
+              let (u, q) = ((x as f32 + 0.5) / w as f32 * 2. - 1., (y as f32 + 0.5) / h as f32 * 2. - 1.);
+              let vin = q.atan2(u);
+              let kant = 0.86 + 0.06 * (3. * vin + 0.7).sin() + 0.04 * (7. * vin + 2.).sin() + 0.025 * (13. * vin).sin();
+              let r = (u * u + q * q).sqrt() / kant;
+              let a = (1. - ((r - 0.62) / 0.38).clamp(0., 1.)).powf(1.2);
+              // kritstreck: korta vågräta drag och korn
+              let streck = 0.5 + 0.5 * ((y as f32 * 0.9 + 3. * (x as f32 * 0.02).sin()).sin());
+              let korn = hash(x as f32, y as f32);
+              let mork = (1. - r * 1.1).clamp(0., 1.);   // mörkare in mot mitten, där boet står
+              let ljus = 0.9 + 0.1 * streck - 0.08 * korn - 0.12 * mork;
+              let c = [178. * ljus, 128. * ljus, 80. * ljus];
+              let al = 0.85 * a * (0.8 + 0.2 * streck) * (0.9 + 0.1 * korn);
+              px.extend_from_slice(&[c[0] as u8, c[1] as u8, c[2] as u8, (al.min(1.) * 255.) as u8]); } }
+          let tex = Arc::new(Texture::from_rgba8(w, h, &px, true));
+          v.scen[id].position = v3(BO.0, Y0 + 0.0012, BO.1 + 0.045); v.scen[id].scale = Vec3::new(0.98, 0.95, 1.);
+          if let Some(m) = v.scen[id].material_mut() { m.map = Some(tex); m.opacity = 1.; m.depth_write = false; } }
         let sten = { let m = v.scen[v.hitta("växt 17")].as_mesh().expect("stenen"); let mut n = Node::mesh((*m.geometry).clone(), m.material.clone()).named("stenen fframes");
             n.position = v3(STEN[0], Y0, STEN[1]); n.scale = Vec3::splat(STENK as f32); v.scen.add(n) };
         let mamma = Mamma::ny(&mut v.scen, ROT, kontakt);
         let ring0 = v.scen[ringar[0]].position;
+        // v2: bilden räknas i 2× (1,5 × 4/3) i stället för 1,5×, så strandkanten och sanden inte flimrar när kameran glider (Sanna 0:24)
         Self { ljud, scen: v.scen, dal, renderer: bild::renderer().scaled(4. / 3.), rigg: Rigg::disa(), kam, skarpa, figur, kontakt, titel, bokstaver, bron, bron_flik, ringar, agg, aggskugga,
             sma, sma_kort, blad, sken, molnskugga, boet, kant, kritan, sten, mamma, ring0, td }
     }
@@ -232,10 +254,14 @@ impl Boken {
         let mut s = self.scen.clone();
         let r = td.rad_vid(t);
         self.dal.lev(&mut s, t as f32);
+        // v2: mammas steg (26e–26g): växterna darrar till, och bilden skakar lite, mer ju närmare hon kommer
+        let darr = td.darr(t);
+        if darr != 0. { self.dal.darra(&mut s, t as f32, darr as f32); }
         // v2: långhalsen långt borta går ut ur bild åt höger under räkningen (20–25) och är borta sedan; nära är hon mamma
         { let (a, b) = (s_("20"), s_("25b")); let u = k01((t - a) / (b - a));
           self.dal.ga(&mut s, 6.5 * ease(u), 0.012 * (2. * PI * 0.55 * t).sin().abs() * bump(a, b, t, 0.8), t < b); }
-        let c = self.kam[((t * FPS as f64).round() as usize).min(self.kam.len() - 1)];
+        let mut c = self.kam[((t * FPS as f64).round() as usize).min(self.kam.len() - 1)];
+        c.pos[1] += 0.0035 * darr; c.mal[1] += 0.0035 * darr;
         let (pos, mal) = (v(c.pos), v(c.mal));
         let kamera = kamera_av(&c);
         // titeln
@@ -251,7 +277,8 @@ impl Boken {
         // ringarna
         // ringarna: tån i 10, och v2: mammas steg i 26f (på sjön bakom boet)
         let sjo = v3(SJO[0], self.ring0.y as f64, SJO[1]);
-        let plask = [(s_("10") + 0.3, self.ring0, 1.), (s_("26f") + 0.3, sjo, 1.3), (s_("26f") + 1.3, sjo, 1.6), (td.me("26f") + 1.4, sjo, 1.9)];
+        // v2 (Sanna: "more anticipation"): ringarna växer med stegen, från ett litet krusande långt bort till stora ringar
+        let plask: Vec<(f64, Vec3, f64)> = std::iter::once((s_("10") + 0.3, self.ring0, 1.)).chain(td.mammas_steg().into_iter().filter(|st| st.0 < s_("26g")).map(|(t0, k)| (t0, sjo, 1.2 + 2.4 * k))).collect();
         for (j, &m) in self.ringar.iter().enumerate() {
             let akt = plask.iter().rev().find(|p| { let u = (t - p.0 - [0., 0.35][j]) / 1.6; u > 0. && u < 1. });
             s[m].visible = akt.is_some();
@@ -366,6 +393,10 @@ impl Boken {
         let mut ov: Vec<Svgr<'a>> = vec![self.kritan.rita(ctx, t)];
         for (n, t0) in glimtar(td) { ov.push(glimt(t, t0, skarm(&kamera, gplats(td, n)), 70., 4, 30.)); }
         if let Some(o) = ogat(td, t, &kamera) { ov.push(o); }
+        // v2: dammolnet när mammas fot landar i 26g
+        { let t0 = s_("26g") + FOT_LAND; if t > t0 - 0.02 && t < t0 + 1.4 { if let Some(l) = Mamma::lage(td, t) {
+            let fot = v3(MX + l.fx - 0.03, Y0 + 0.01, MZ + 0.03); let p = skarm(&kamera, fot); let p2 = skarm(&kamera, fot + vec3(0.1, 0., 0.));
+            ov.push(dammoln(t - t0, p, (p2[0] - p[0]).abs())); } } }
         for sl in 0..ANTAL { let k1 = td.klack[sl][1]; ov.push(glimt(t, k1, skarm(&kamera, v3(BO.0 + td.ibo[sl][0], Y0 + td.ibo[sl][1] + 0.06, zs(sl) + 0.05)), 40., 3, 20.)); }
         if t > td.tal[0] - 0.3 && t < s_("25") + 0.2 {
             for (i, o) in smpl.iter().enumerate() { let Some(o) = o else { continue };
@@ -378,7 +409,7 @@ impl Boken {
         // fokus på hennes plats utan hopp och andning: annars gungar skärpan med henne och den suddiga stranden nära kameran flimrar (Sanna 0:24)
         let fig = syns.then(|| v3(dx, Y0 + 0.004 + if pa_bron { td.yta(dx) } else { 0. } + HOJD / 2., dz));
         let fokus = bild::fokus(&kamera, pos, mal, v(sk.mal), fig);
-        let kamera = if std::env::var("UTAN_DOF").is_ok() { kamera } else { kamera.bokeh(fokus as f32, (sk.ap * 1.8) as f32, (sk.blur * 1.5) as f32) };
+        let kamera = kamera.bokeh(fokus as f32, (sk.ap * 1.8) as f32, (sk.blur * 1.5) as f32);
         if let Ok(d) = std::env::var("DOLJ") { for n in d.split(',') { if let Some(id) = s.find(n) { s[id].visible = false; } } }
         (self.renderer.render(&s, &kamera), fframes::svgr!(<g>{ov}</g>))
     }
@@ -402,7 +433,7 @@ impl Boken {
 const STENK: f64 = 0.6;
 /// v2: ungen som är vänd åt andra hållet (spegelvänt kort hela filmen)
 const VAND: usize = 0;
-const SJO: [f64; 2] = [0.45, -0.35];
+const SJO: [f64; 2] = [0.3, -0.42];
 
 /// v2 (18b): ett litet hål i det burna ägget och ett öga som tittar ut och blinkar, ritat ovanpå bilden på äggets plats
 fn ogat<'a>(td: &Tider, t: f64, kam: &Camera) -> Option<Svgr<'a>> {
@@ -562,4 +593,20 @@ fn agg_i_famnen<'a>(ctx: &FFramesContext<'a, '_>, td: &Tider, t: f64) -> Svgr<'a
         Some(im) => fframes::svgr!(<image href={im.href()} x={format!("{:.1}", cx - w / 2.)} y={format!("{:.1}", cy - h / 2.)} width={format!("{w:.1}")} height={format!("{h:.1}")} preserveAspectRatio="none" />),
         None => Svgr::empty(),
     }
+}
+
+/// v2: ett mjukt dammoln där mammas fot landar: kritiga beige tussar som puffar ut åt sidorna, stiger lite och tonas bort (u: s efter landningen,
+/// p: foten i bild, m: px per 0,1 m)
+fn dammoln<'a>(u: f64, p: [f64; 2], m: f64) -> Svgr<'a> {
+    if u < 0. { return Svgr::empty(); }
+    let k = 1. - (-u * 3.5).exp(); let op = (1. - k01((u - 0.3) / 1.0)) * 0.75 * k01(u / 0.08);
+    let tussar: Vec<Svgr<'a>> = (0..14).map(|i| { let fi = i as f64; let sid = if i % 2 == 0 { -1. } else { 1. }; let d = 0.4 + 0.6 * (fi * 1.7).sin().abs();
+        let x = p[0] + sid * m * (1.7 + 1.9 * d * k); let y = p[1] - m * (0.05 + 0.55 * k * (0.2 + 0.8 * (fi * 2.3).cos().abs()));
+        let r = m * (0.22 + 0.32 * k) * (0.8 + 0.4 * (fi * 1.3).sin().abs());
+        let fill = if i % 3 == 0 { "#EEE2C8" } else { "#DECBA8" };
+        fframes::svgr!(<circle cx={format!("{x:.1}")} cy={format!("{y:.1}")} r={format!("{:.1}", r.max(1.))} fill={fill} />) }).collect();
+    fframes::svgr!(<g opacity={format!("{op:.3}")} filter="url(#damm-mjuk)">
+        <defs><filter id="damm-mjuk" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter></defs>
+        {tussar}
+    </g>)
 }

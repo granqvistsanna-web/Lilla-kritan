@@ -57,9 +57,9 @@ impl Mamma {
         let s = |id: &str| td.s(id);
         // 26f hörs hon bara (dunsar, ringar på sjön); foten syns först i 26g
         if t < s("26g") { return None; }
-        // foten kliver in uppifrån och landar 0,6 s in i 26g
-        let e = mjuk((t - s("26g")) / 0.6);
-        let (lyft, fx) = (0.3 * (1. - e), 0.1 * (1. - e));
+        // v2: foten kommer in uppifrån utanför bild, glider in från höger och saktar in före marken (landar FOT_LAND s in i 26g)
+        let k = ((t - s("26g")) / FOT_LAND).clamp(0., 1.); let e = 1. - (1. - k).powi(3);
+        let (lyft, fx) = (0.62 * (1. - e), 0.3 * (1. - e));
         // halsen: nyckelbilder [t, J.x, J.y, vridning]; stående tittar hon ner åt vänster mot de små
         let (si, sk, s28) = (s("26i"), s("26k"), s("28"));
         const STA: [f64; 3] = [-0.12, 1.12, 0.];
@@ -100,8 +100,10 @@ impl Mamma {
         s[self.kort.fram].position = o(0., 0., 0.);
         // skuggorna: under framfoten (svagare när den lyfts) och bakfoten; liggande en bred under kroppen
         let [a, b] = self.skugga;
-        s[a].position = o(l.fx - 0.03, 0.0009, 0.004); s[a].scale = Vec3::splat((2.4 * (1. - (l.lyft / 0.4).min(1.) * 0.6)) as f32);
-        if let Some(m) = s[a].material_mut() { m.opacity = (1. - (l.lyft / 0.5).min(1.)) as f32; }
+        // v2: medan foten är högt uppe är skuggan stor och mjuk och glider in över gräset före foten, sedan krymper och mörknar den
+        let h = (l.lyft / 0.62).min(1.);
+        s[a].position = o(l.fx - 0.03, 0.0009, 0.004); s[a].scale = Vec3::splat((2.4 * (1. + 1.6 * h)) as f32);
+        if let Some(m) = s[a].material_mut() { m.opacity = (1. - 0.6 * h) as f32; }
         s[b].position = o(0.72 - 0.25 * l.ligg, 0.0009, -0.002); s[b].scale = vec3((2.4 + 3.5 * l.ligg) as f32, (1.8 + 1.0 * l.ligg) as f32, 1.);
         self.kort.satt(s, ctx, rita(&l), "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0", 1.);
     }

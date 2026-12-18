@@ -1,7 +1,8 @@
 //! 091 Hunden bygger en lekplats i fframes: gården utan bok ur data/scen.glb (exportera-scen.mjs) och allt som rör sig ur Rust, rad för rad
 //! efter scener/boken/boken.js bildruta(t): titeln i himlen, molnen och solen, fordonen (fordon.rs, ritade varje bildruta), ramen som
 //! fylls med sand, gropen och jordhögarna, jordklumpen, rutschkanan i kroken, siffrorna, hunden med bygghjälmen (kritan::hugo), dammtussarna,
-//! sandstrålen, kritans två teckningar, glimtarna, kameran och kritringen. Ljudet ur raderna (ljud_lista).
+//! sandstrålen, tankebubblan och telefonen kritan ritar (drom.rs), glimtarna, kameran och kritringen. Ljudet ur raderna (ljud_lista).
+use crate::drom::{self, Drom};
 use crate::fordon::{Rigg as FRigg, SKALA};
 use crate::hund::{self, ENHET, HOJD};
 use crate::tider::*;
@@ -44,21 +45,25 @@ fn kameran(td: &Tider) -> Kamera<'static> {
     k.lagg("halv", |g| { let x = g.map_or(0., |g| g[0]); ([x, 0.4, 1.35], [x, 0.28, 0.1], 27.) });
     k.lagg("nara", |g| { let x = g.map_or(0., |g| g[0]); ([x, 0.34, 1.0], [x, 0.27, 0.15], 25.) });
     k.lagg("ritar", vy([-0.06, 0.42, 1.5], [-0.06, 0.22, 0.05], 31.));
-    k.lagg("ritning", vy([0., 0.44, 1.7], [0., 0.24, 0.05], 31.));
-    k.lagg("vanster", vy([-0.74, 0.4, 1.45], [-0.74, 0.27, 0.], 31.));
+    // tankebubblan: hunden nere till vänster, molnet uppe till höger; telefonen: hunden till vänster, kritan ritar till höger om honom
+    k.lagg("drom", vy([0.12, 0.44, 1.5], [0.12, 0.36, 0.1], 30.));
+    k.lagg("telefon", vy([0.0, 0.36, 1.25], [0.0, 0.27, 0.15], 27.));
+    k.lagg("ritning", vy([0., 0.47, 1.8], [0., 0.3, 0.05], 31.));
+    k.lagg("vanster", vy([-0.6, 0.41, 1.55], [-0.6, 0.27, 0.], 31.));
     k.lagg("hoger", vy([0.74, 0.4, 1.45], [0.74, 0.27, 0.], 31.));
     k.lagg("hogerhog", vy([0.69, 0.44, 1.55], [0.69, 0.3, 0.], 31.));
     k.lagg("titel", vy([0., 1.78, 2.1], [0., 1.92, 0.], 32.));
     k.lagg("grav", vy([-0.55, 0.42, 1.45], [-0.55, 0.24, 0.], 30.));
     k.lagg("gaffel", vy([-0.6, 0.42, 1.45], [-0.6, 0.24, 0.], 30.));
-    k.lagg("gropen", vy([SL[0] + 0.08, 0.32, 0.98], [SL[0] + 0.08, 0.14, 0.05], 29.));
-    k.lagg("tipp", vy([-0.12, 0.42, 1.55], [-0.12, 0.24, 0.], 30.));
+    // grävbilden: hela grävskopan, gropen och hunden som tittar på (förut en närbild där hunden skymde och skopan var liten)
+    k.lagg("gropen", vy([SL[0] + 0.02, 0.37, 1.3], [SL[0] + 0.02, 0.2, 0.03], 30.));
+    k.lagg("tipp", vy([-0.05, 0.43, 1.7], [-0.05, 0.24, 0.], 30.));
     k.lagg("kran", vy([0.5, 0.5, 1.75], [0.5, 0.3, 0.], 30.));
-    k.lagg("kranlyft", vy([0.35, 0.5, 1.7], [0.35, 0.3, 0.], 30.));
-    k.lagg("rutsch", vy([-0.1, 0.44, 1.6], [-0.1, 0.27, 0.08], 30.));
+    k.lagg("kranlyft", vy([0.42, 0.5, 1.8], [0.42, 0.3, 0.], 30.));
+    k.lagg("rutsch", vy([-0.1, 0.48, 1.75], [-0.1, 0.32, 0.08], 30.));
     k.lagg("staket", vy([-0.17, 0.47, 2.45], [-0.17, 0.3, -0.2], 34.));
     k.lagg("ut", vy([0., 0.58, 2.3], [0., 0.38, 0.], 33.));
-    let glid = |id: &str| match id { "07" => Some((0., 1.0)), "08" => Some((0.1, 1.4)), "10" => Some((0.25, 2.1)), "13" => Some((0., 0.9)), "15" => Some((0.1, 1.1)),
+    let glid = |id: &str| match id { "43" => Some((0.5, 1.5)), "05" => Some((0., 0.9)), "07" => Some((0., 1.0)), "t1" => Some((0.1, 1.2)), "08" => Some((0.1, 1.4)), "10" => Some((0.25, 2.1)), "13" => Some((0., 0.9)), "15" => Some((0.1, 1.1)),
         "g1" => Some((0.1, 1.4)), "g3" => Some((0.25, 2.1)), "g5" => Some((0., 0.9)), "g6" => Some((0.6, 1.3)), "16" => Some((0.1, 1.4)), "18" => Some((0.25, 2.1)),
         "21" => Some((0., 0.9)), "22" => Some((0.2, 1.1)), "24" => Some((0.1, 1.4)), "26" => Some((0.25, 2.1)), "32" => Some((0., 1.4)), "40" => Some((0., 1.2)), _ => None };
     let mut forra = String::new();
@@ -68,7 +73,6 @@ fn kameran(td: &Tider) -> Kamera<'static> {
         let key = if namn == "halv" || namn == "nara" { format!("{namn}{g}") } else { namn.clone() };
         if r.id == "01" { k.vy(r.s, "titel", None, VyVal::default()); continue; }
         if r.id == "02" { k.glid(r.s + 0.1, 2.3, "hel", None); forra = "hel".into(); continue; }
-        if r.id == "43" { continue; }   // kritringen (kritring nedan)
         if key == forra { continue; } forra = key;
         let gg = Some([g, 0., 0.]);
         match glid(&r.id) { Some((o, d)) => k.glid(r.s + o, d, &namn, gg), None => k.vy(r.s, &namn, gg, VyVal::default()) }
@@ -125,7 +129,7 @@ pub struct Boken {
     moln: Vec<NodeId>,
     sol: NodeId,
     molnskugga: Option<NodeId>,
-    fordon: Vec<(NodeId, f64)>,
+    fordon: Vec<NodeId>,
     ram: NodeId, ram_flik: Option<NodeId>, sand_flik: Option<NodeId>, rutsch_flik: Option<NodeId>,
     sand: NodeId, rutsch: NodeId, sandk: NodeId, rutschk: NodeId, lyft: NodeId, klump: NodeId,
     grop: Vec<NodeId>, hog: Vec<NodeId>, siffror: Vec<NodeId>,
@@ -133,6 +137,9 @@ pub struct Boken {
     glitter: Vec<NodeId>,
     strale: NodeId,
     kritan: Kritan<'static>,
+    drom: Drom,
+    /// telefonen: när fyllningen är klar (överläggets bild tar över), och kamerorna per bildruta
+    tel_klar: f64,
 }
 
 
@@ -142,7 +149,7 @@ impl Boken {
         let data = format!("{dir}/data");
         let las = |f: &str| std::fs::read_to_string(format!("{data}/{f}")).unwrap_or_else(|_| panic!("data/{f}"));
         let (rader, mal) = (las("rader.json"), las("mal.json"));
-        let riggar = ["gravskopa", "gaffeltruck", "tippbil", "kran"].map(|n| FRigg::las(ROT, n));
+        let riggar = ["gravskopa", "gaffeltruck", "tippbil", "kran"].map(|n| { let r = FRigg::las(ROT, n); if n == "gravskopa" { r.skala(GS) } else { r } });
         let td = Tider::las(&rader, &mal, riggar);
         let ljud = ljud::las(&ljud_lista(&td, &rader), ROT);
         let mut v = Varld::las(&data);
@@ -153,7 +160,7 @@ impl Boken {
         let moln = (0..6).map(|i| h(&v, &format!("moln {i}"))).collect();
         let sol = h(&v, "solen");
         let molnskugga = v.finns("molnskugga");
-        let fordon: Vec<(NodeId, f64)> = NAMN.iter().map(|n| { let id = h(&v, &format!("fordon {n}")); ny_yta(&mut v.scen, id); (id, v.scen[id].position.y as f64) }).collect();
+        let fordon: Vec<NodeId> = NAMN.iter().map(|n| { let id = h(&v, &format!("fordon {n}")); ny_yta(&mut v.scen, id); id }).collect();
         let ram = h(&v, "ramen");   // GLB:ns yta och bild (f = 0); fylld ritas den vänd (ram_fyll), som GLB:n läser bilden
         let (ram_flik, sand_flik, rutsch_flik) = (v.finns("ramen flik"), v.finns("sandlådan flik"), v.finns("rutschkanan flik"));
         let (sand, rutsch, sandk, rutschk, lyft, klump) = (h(&v, "sandlådan"), h(&v, "rutschkanan"), h(&v, "ritning sandlåda"), h(&v, "ritning rutschkana"), h(&v, "rutschkanan i kroken"), h(&v, "jordklumpen"));
@@ -180,9 +187,11 @@ impl Boken {
         let n = (td.duration * FPS as f64) as usize;
         let kam: Vec<Kam> = (0..=n).map(|i| k.vid(i as f64 / FPS as f64)).collect();
         let skarpa = (0..=n).map(|i| k.aktiv(i as f64 / FPS as f64)).collect();
-        let kritan = kritan_091(&v, &mal, &kam);
+        let (tt, fyll) = tel_tider(&td);
+        let kritan = kritan_091(&kam, tt, fyll);
+        let drom = Drom::ny(&td);
         Self { ljud, scen: v.scen.clone(), renderer: bild::renderer(), rigg: Rigg::hugo(), kam, skarpa, figur, kontakt, titel, titel_g, moln, sol, molnskugga, fordon,
-            ram, ram_flik, sand_flik, rutsch_flik, sand, rutsch, sandk, rutschk, lyft, klump, grop, hog, siffror, tussar, glitter, strale, kritan, td }
+            ram, ram_flik, sand_flik, rutsch_flik, sand, rutsch, sandk, rutschk, lyft, klump, grop, hog, siffror, tussar, glitter, strale, kritan, drom, tel_klar: fyll[1], td }
     }
 
     fn bild<'a>(&'a self, t: f64, ctx: &FFramesContext<'a, '_>) -> (fframes::media::ImageData<'static>, Svgr<'a>) {
@@ -204,20 +213,22 @@ impl Boken {
         // fordonen
         let mut fo = td.fordon(t);
         for (i, g) in fo.iter_mut().enumerate() {
-            let (id, y0) = self.fordon[i];
+            let id = self.fordon[i]; let rg = &td.rigg[i];
             let Some(g) = g else { s[id].visible = false; continue };
             let b = ((t + 1.7 * i as f64) % (3.4 + 0.9 * i as f64)) < 0.15 || ((t + 1.7 * i as f64 + 0.4) % (7.9 + i as f64)) < 0.13;
             g.pose.hjul = g.x / td.rigg[i].r; g.pose.blunda = b;
             g.dy += 0.0025 * (2. * PI * (t / (2.6 + 0.3 * i as f64) + 0.3 * i as f64)).sin();
-            s[id].visible = true; s[id].position = v3(g.x, y0 + g.dy, g.z);
+            s[id].visible = true; s[id].position = v3(g.x, rg.kort().2 + g.dy, g.z);
+            s[id].scale = self.scen[id].scale * rg.k as f32; s[id].rotation = self.scen[id].rotation * Quat::from_rotation_z(g.rot as f32);
             let (w, hh) = ((crate::fordon::DW * SKALA).round() as u32, (crate::fordon::DH * SKALA).round() as u32);
             if let Some(im) = ctx.render_svgr(td.rigg[i].rita(ctx, &g.pose), w, hh) { satt_bild(&mut s, id, &Arc::new(Texture::from_image(&im))); }
         }
         // gropen, jordhögarna
-        let ng = if t < td.sandlada + 0.5 { td.grop(t) } else { 0 }; let nh = td.hog_n(t);
-        for (i, &m) in self.grop.iter().enumerate() { s[m].visible = ng == i + 1; }
+        let (ng, gk) = if t < td.sandlada + 0.5 { td.grop(t) } else { (0, 0.) }; let (nh, hk) = td.hog_n(t);
+        for (i, &m) in self.grop.iter().enumerate() { s[m].visible = ng == i + 1;
+            if ng == i + 1 { s[m].scale = self.scen[m].scale * lerp(if i == 0 { 0.35 } else { 0.8 }, 1., gk) as f32; } }
         for (i, &k) in self.hog.iter().enumerate() { let on = nh == i + 1; s[k].visible = on;
-            if on { let a = td.tagen[i][2] + 0.3; let q = (-6. * (t - a)).exp() * (PI * k01((t - a) / 0.45)).sin(); s[k].scale = v3(1. + 0.1 * q, 1. - 0.2 * q, 1.); } }
+            if on { let q = (-5. * hk).exp() * (PI * hk).sin(); let v = lerp(if i == 0 { 0.3 } else { 0.78 }, 1., mjuk(hk)); s[k].scale = self.scen[k].scale * v3(v * (1. + 0.12 * q), v * (1. - 0.2 * q), 1.); } }
         // ramen: på gafflarna, runt gropen efter "där", fylls med sand när lastbilen tippar
         let mut ramf = 0.;
         { let g = fo[1]; let bars = g.is_some() && t < td.land && t >= s_("g2"); let on = t >= s_("g2") && t < td.sandlada + 0.05;
@@ -228,16 +239,18 @@ impl Boken {
             if ramf > 0. { if let Some(im) = ctx.render_svgr(ram_fyll(ctx, ramf), 927, 365) { satt_bild(&mut s, self.ram, &Arc::new(Texture::from_image(&im))); } } } }
         self.sandstrale(&mut s, ctx, t, fo[2], ramf);
         // ritningen och lekplatsen
-        let ritn = t >= td.ritning_klar;
-        s[self.sandk].visible = ritn && t < td.land; s[self.rutschk].visible = ritn && t < s_("31") + 0.1;
+        // ritningen på gräset är borta: lekplatsen visas i tankebubblan (drom.rs)
+        s[self.sandk].visible = false; s[self.rutschk].visible = false;
+        for id in [self.rutsch, self.lyft] { s[id].scale = self.scen[id].scale * RKS as f32; }
         for (id, fl, on) in [(self.sand, self.sand_flik, t >= td.sandlada), (self.rutsch, self.rutsch_flik, t >= s_("31"))] { s[id].visible = on; if let Some(f) = fl { s[f].visible = on; } }
         { let kp = fo[3].map(|g| td.rigg[3].krok(g.x, &g.pose)); let p = td.rutsch_plats(t, kp); s[self.lyft].visible = p.is_some();
           if let Some(p) = p { s[self.lyft].position = v3(p[0], p[1], p[2]); } }
         // siffrorna över fordonen (rad 36)
         for (i, &k) in self.siffror.iter().enumerate() { let a = td.m("36") + td.tal()[i]; let on = r.id == "36" && t >= a; s[k].visible = on;
             if on { s[k].position = v3(STAKET[i][0] + if i == 0 { 0.12 } else { 0. }, SIDA + 0.42, STAKET[i][1] + 0.12); s[k].scale = Vec3::splat(reser((t - a) / 0.35).max(0.01) as f32); } }
-        // hunden
-        let lp = if t >= s_("03") { td.leo_plats(t) } else { None };
+        // hunden (och det som hör till honom i överlägget: tankebubblan, telefonen)
+        let mut ov: Vec<Svgr<'a>> = vec![];
+        let lp = td.leo_plats(t);
         let fid = self.figur.fram;
         s[fid].visible = lp.is_some();
         let mut fig = None;
@@ -245,8 +258,18 @@ impl Boken {
             let hp = v3(p[0], p[1], p[2]); s[fid].position = hp; fig = Some(hp + vec3(0., (HOJD / 2.) as f32, 0.));
             let dirv = (mal - pos).normalize(); let d = (hp + vec3(0., (HOJD / 2.) as f32, 0.) - pos).dot(dirv); let d = if d == 0. { 3. } else { d };
             let px = HEIGHT as f64 / 2. / (d as f64 * (c.fov.to_radians() / 2.).tan()) * ENHET;
-            let (f, po) = hund::hunden(&self.rigg, td, t, gang);
-            let lagg = |pl: Plats| if matches!(pl, Plats::SistIKropp) { hund::hjalm() } else { Svgr::empty() };
+            let (f, po, tel) = hund::hunden(&self.rigg, td, t, gang);
+            let lagg = |pl: Plats| match (pl, tel) { (Plats::SistIKropp, Some((c, v))) => fframes::svgr!(<g>{hund::hjalm()}{hund::telefon_i_tassen(ctx, c, v)}</g>),
+                (Plats::SistIKropp, None) => hund::hjalm(), _ => Svgr::empty() };
+            // riggens px → bild (figurKort: origo i fötterna, x från 512)
+            let rp = |q: [f64; 2]| skarm(&kamera, v3(p[0] + (q[0] - 512.) * ENHET, p[1] + (hugo::FOTTER - q[1]) * ENHET, p[2]));
+            if r.id == "05" || r.id == "06" || r.id == "07" { ov.push(drom::bubbla(ctx, &self.drom, t, rp([655., 215.]))); }
+            // telefonen: ligger där kritan ritade den tills den hoppar till tassen (rad t2); ringsignalen när han ringer
+            { let h0 = s_("t2") + hund::TEL_HOPP; let u = k01((t - h0) / hund::TEL_FLYG);
+              if t >= self.tel_klar && u < 1. { let a = tel_affin(&kamera); let c0 = [a[0] * drom::TEL_W / 2. + a[4], a[3] * drom::TEL_H / 2. + a[5] + 3. * (t * 2.2).sin()];
+                let c1 = rp(hund::tel_i_rigg(104.)); let m = mjuk(u); let pop = 1. + 0.12 * (PI * k01((t - self.tel_klar) / 0.35)).sin();
+                ov.push(drom::telefon(ctx, [lerp(c0[0], c1[0], m), lerp(c0[1], c1[1], m) - 110. * (PI * u).sin()], lerp(a[0] * pop, px * hund::TEL_S, m), -6. * m)); }
+              if let (Some((c, _)), Some(ton)) = (tel, hund::ring_ton(td, ri)) { ov.push(drom::ringer(rp([c[0] + 30., c[1] - 120.]), px * 1.5, t - ton)); } }
             let svg = hugo::rita(ctx, &f, &po, px, t, &Tillagg { lagg: &lagg, byt_ben: [false, false] });
             self.figur.satt(&mut s, ctx, svg, TON, 1.);
             // jordklumpen på hjälmen
@@ -275,11 +298,12 @@ impl Boken {
             s[id].visible = true; s[id].position = v3(x + (r(1.) - 0.5) * 0.44 * h, SIDA + h * (0.58 + 0.24 * r(2.)), z + 0.015);
             s[id].scale = Vec3::splat(st as f32); s[id].rotation = Quat::from_rotation_z((0.5 * u + r(4.)) as f32); }
         // överlägget: kritan, glimtarna och kritringen
-        let mut ov: Vec<Svgr<'a>> = vec![self.kritan.rita(ctx, t)];
-        for (t0, p, rr, n) in [(s_("06") + 0.1, v3(RK[0] - 0.15, SIDA + 0.15, RK[1]), 140., 5), (td.sandlada, v3(SL[0], SIDA + 0.08, SL[1]), 90., 4),
-            (td.m("30") + td.ln("30") + 0.2, v3(RK[0], SIDA + 0.18, RK[1]), 110., 4), (s_("32") + 0.1, v3(-0.1, SIDA + 0.15, 0.1), 160., 5)] {
+        ov.push(self.kritan.rita(ctx, t));
+        for (t0, p, rr, n) in [(td.sandlada, v3(SL[0], SIDA + 0.08, SL[1]), 90., 4),
+            (s_("30") + 1.4, v3(RK[0], SIDA + 0.2, RK[1]), 110., 4), (s_("32") + 0.1, v3(-0.1, SIDA + 0.15, 0.1), 160., 5)] {
             ov.push(glimt(t, t0, skarm(&kamera, p), rr, n, 44.)); }
-        if let Some(i) = kritring(t, s_("43") + 0.2, skarm(&kamera, v3(RK[0] + plattform()[0], SIDA + plattform()[1] + 0.27, RK[1] - 0.012))) { ov.push(i); }
+        for i in 0..2 { ov.push(glimt(t, self.drom.bild[i], self.drom.mitt(i), [110., 150.][i], 4, 40.)); }
+        if let Some(i) = kritring(t, s_("43") + 2.9, skarm(&kamera, v3(SANDPLATS[0], SIDA + SANDPLATS[2] + 0.19, SANDPLATS[1]))) { ov.push(i); }
         let sk = self.skarpa[((t * FPS as f64).round() as usize).min(self.skarpa.len() - 1)];
         let fokus = bild::fokus(&kamera, pos, mal, v(sk.mal), fig);
         let kamera = kamera.bokeh(fokus as f32, (sk.ap * 1.8) as f32, (sk.blur * 1.5) as f32);
@@ -320,40 +344,33 @@ fn ram_fyll<'a>(ctx: &FFramesContext<'a, '_>, f: f64) -> Svgr<'a> {
     </svg>)
 }
 
-/// kritans två teckningar (rad 05): sandlådans fyrkant och rutschkanan, tider och drag ur mal.json (RIT, mätta i three.js)
-fn kritan_091(v: &Varld, mal: &str, kam: &[Kam]) -> Kritan<'static> {
-    let m: serde_json::Value = serde_json::from_str(mal).unwrap();
-    let kams: Vec<Camera> = kam.iter().map(kamera_av).collect();
+/// telefonen kritan ritar (rad t1–t2): mitten i världen och det synligas höjd
+const TEL_P: [f64; 3] = [0.2, 0.285, 0.24];
+const TEL_HOJD: f64 = 0.2;
+/// telefon.png:s px → bild
+fn tel_affin(c: &Camera) -> [f64; 6] {
+    let p = v3(TEL_P[0], TEL_P[1], TEL_P[2]); let (a, b) = (skarm(c, p), skarm(c, p + vec3(0., 0.1, 0.)));
+    let s = (a[1] - b[1]) / 0.1 * TEL_HOJD / drom::TEL_RUTA[3];
+    [s, 0., 0., s, a[0] - s * (drom::TEL_RUTA[0] + drom::TEL_RUTA[2] / 2.), a[1] - s * (drom::TEL_RUTA[1] + drom::TEL_RUTA[3] / 2.)]
+}
+/// kritans tider för telefonen: in i rad t1, ritar i 3 s, väntar medan barnet gissar, fyller på "En telefon!" (t2) och flyger ut
+fn tel_tider(td: &Tider) -> (kr::Tider, [f64; 2]) {
+    let (a, b) = (td.s("t1"), td.s("t2"));
+    (kr::Tider { inn: [a + 0.6, a + 1.3], rit: [a + 1.3, a + 4.3], vanta: [a + 4.35, a + 4.95], ut: [b + 1.1, b + 1.8] }, [b + 0.15, b + 0.75])
+}
+fn kritan_091(kam: &[Kam], tt: kr::Tider, fyll: [f64; 2]) -> Kritan<'static> {
+    let aff: Vec<[f64; 6]> = kam.iter().map(|c| tel_affin(&kamera_av(c))).collect();
+    let [ox, oy, w, h] = drom::TEL_RUTA;
     let mut k = Kritan::new();
-    for d in m["RIT"].as_array().unwrap() {
-        let namn = d["namn"].as_str().unwrap();
-        let mesh = v.hitta(if namn == "sandlada" { "ritning sandlåda" } else { "ritning rutschkana" });
-        let vm = v.scen.world_matrix(mesh);
-        let rr = &d["r"]; let g = |k: &str| rr[k].as_f64().unwrap();
-        let r = Ruta { ox: g("ox"), oy: g("oy"), w: g("w"), h: g("h"), W: g("W"), H: g("H") };
-        let bb = v.scen[mesh].as_mesh().unwrap().geometry.bounds();
-        let varld = |ix: f64, iy: f64| vm.transform_point3(vec3(bb.min.x + (bb.max.x - bb.min.x) * ((ix - r.ox) / r.w) as f32, bb.max.y + (bb.min.y - bb.max.y) * ((iy - r.oy) / r.h) as f32, 0.));
-        let (cx, cy, dd) = (r.W / 2., r.H / 2., r.W / 4.);
-        let aff: Vec<[f64; 6]> = kams.iter().map(|c| {
-            let ([x0, y0], [x1, y1], [x2, y2]) = (skarm(c, varld(cx, cy)), skarm(c, varld(cx + dd, cy)), skarm(c, varld(cx, cy + dd)));
-            let (a, b2, c_, e) = ((x1 - x0) / dd, (y1 - y0) / dd, (x2 - x0) / dd, (y2 - y0) / dd);
-            [a, b2, c_, e, x0 - a * cx - c_ * cy, y0 - b2 * cx - e * cy]
-        }).collect();
-        let tt: kr::Tider = serde_json::from_value(d["T"].clone()).unwrap();
-        let p2 = |x: &serde_json::Value| [x[0].as_f64().unwrap(), x[1].as_f64().unwrap()];
-        let drag: Vec<String> = d["drag"].as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect();
-        let bild: &'static str = if namn == "sandlada" { "ritning-sandlada.png" } else { "ritning-rutsch.png" };
-        k.teckning(namn, bild, &drag, r, move |t| aff[((t * FPS as f64).round() as usize).min(aff.len() - 1)], tt, p2(&d["fyll"]), p2(&d["vanta"]), d["farg"].as_str().unwrap_or("#3a2a20"));
-        let sist = k.rit.last_mut().unwrap(); sist.gnista = d["gnista"].as_f64().unwrap_or(44.); sist.tona = d["tona"].as_f64().unwrap_or(0.2);
-        sist.fran_forra = d["fran"].as_bool().unwrap_or(false);
-    }
+    k.teckning("telefon", "telefon.png", &drom::tel_drag(), Ruta { ox, oy, w, h, W: drom::TEL_W, H: drom::TEL_H },
+        move |t| aff[((t * FPS as f64).round() as usize).min(aff.len() - 1)], tt, fyll, [250., -170.], "#3a2a20");
     k
 }
 
 /// ljudet (boken.js starta): radernas ljud utan de tonade (fjärde fältet { langd, fade }: motorerna), som läggs som extra, ritljudet per teckning och mattan
 fn ljud_lista(td: &Tider, rader: &str) -> String {
     use serde_json::json;
-    let niv: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../scener/boken/nivaer.json")).expect("nivaer.json")).unwrap();
+    let niv: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/data/nivaer.json")).expect("nivaer.json")).unwrap();
     let vol = |f: &str| 0.7 * niv[f].as_f64().unwrap_or(1.) / 0.4;
     let mut rj: serde_json::Value = serde_json::from_str(rader).unwrap();
     let mut extra = vec![];
@@ -368,9 +385,7 @@ fn ljud_lista(td: &Tider, rader: &str) -> String {
             l.retain(|x| !x.get(3).is_some_and(|o| o.is_object()));
         }
     }
-    let m: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/data/mal.json")).unwrap()).unwrap();
-    let rit: Vec<[f64; 2]> = m["RIT"].as_array().unwrap().iter().map(|d| [d["T"]["rit"][0].as_f64().unwrap(), d["T"]["rit"][1].as_f64().unwrap()]).collect();
-    let _ = td;
+    let rit = vec![tel_tider(td).0.rit];
     ljud::ur_rader(&rj.to_string(), None, &vol, &rit, extra)
 }
 

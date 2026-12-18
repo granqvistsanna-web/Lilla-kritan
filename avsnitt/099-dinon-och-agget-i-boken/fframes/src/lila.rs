@@ -147,6 +147,9 @@ pub fn disa_fp(td: &Tider, l: &Rigg, t: f64, r: &Rad, gang: Option<Gang>) -> (An
         x.p.ben = [16. * f, 16. * f]; x.p.ben_y = [-40. * (-f).max(0.), -40. * f.max(0.)]; x.p.lyft = -f.abs() * 12.;
         x.p.luta += 4. * f * 0.5; x.p.rikt += 0.35 * g.rikt * g.k;
     }
+    // v2 (Sanna 0:41): när hon bär ägget i famnen ligger båda armarna framför, runt ägget, med tassarna på det
+    let famn = mjuk((t - ta[1] + 0.15) / 0.15) * (1. - mjuk((t - ned[0] + 0.05) / 0.15));
+    if famn > 0.001 { x.p.fram = [famn, famn]; x.p.klapp = 165. * famn; x.p.arm_y += 40. * famn; x.p.armar = [x.p.armar[0] * (1. - famn), x.p.armar[1] * (1. - famn)]; }
     if x.p.armar[0].max(x.p.armar[1]) > 25. { x.p.vink = 1.; }   // den lyfta armen sitter kvar i kroppen
     (l.rena_ogon(&x.f, t), x.p)
 }

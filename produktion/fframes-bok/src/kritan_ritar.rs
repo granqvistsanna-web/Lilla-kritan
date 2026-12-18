@@ -223,7 +223,7 @@ fn mjuk_d(e: &Bana) -> String {
 }
 
 /// Ett mätt streck (_mat): den mjuka banan, längden, start och slut
-pub struct Drag { pub d: String, pub l: f64, a: P, b: P, bana: Bana }
+pub struct Drag { pub d: String, pub l: f64, pub a: P, pub b: P, bana: Bana }
 /// _mat: dragen mjukade och mätta, och rutan runt alla
 pub fn mat(drag: &[String]) -> (Vec<Drag>, [f64; 4]) {
     let m: Vec<Drag> = drag.iter().map(|d0| { let d = mjuk_d(&Bana::ny(d0)); let bana = Bana::ny(&d);
@@ -381,10 +381,14 @@ impl<'f> Kritan<'f> {
         fframes::svgr!(<g>{ut}</g>)
     }
 
-    /// ritBana: linjen ritad streck för streck fram till k, med vaxkornet; spetsen där kritan är
-    fn rit_bana<'a>(&self, dd: &Teckning, k: f64, t: f64, w: f64) -> RitBana<'a> {
+    /// ritBana för en teckning i boken (linjeFarg, kornet i teckningens namn)
+    fn rit_bana<'a>(&self, dd: &Teckning, k: f64, t: f64, w: f64) -> RitBana<'a> { bana(&dd.namn, &dd.drag, dd.ruta, &dd.farg, k, t, w) }
+}
+
+/// ritBana(drag, k, { t, attr }): linjen ritad streck för streck fram till k, med vaxkornet; spetsen där kritan är.
+/// drag och ruta ur `mat`, w = linjens bredd i dragens enheter, namn = kornets id (unikt per teckning i bilden). Också för 2D-scener (092).
+pub fn bana<'a>(namn: &str, mm: &[Drag], ruta: [f64; 4], farg: &str, k: f64, t: f64, w: f64) -> RitBana<'a> {
         enum Steg { Rita(usize), Resa(usize) }
-        let mm = &dd.drag;
         let mut steg: Vec<(Steg, f64)> = vec![];
         for i in 0..mm.len() {
             if i > 0 { let dist = avst(mm[i - 1].b, mm[i].a); if dist > 4. { steg.push((Steg::Resa(i), RESA.0 + dist * RESA.1)); } }
@@ -400,7 +404,7 @@ impl<'f> Kritan<'f> {
                     if u > 0. {
                         let l = mm[i].l;
                         let off: f64 = fx(1. - u, 4).parse().unwrap();
-                        paths.push(fframes::svgr!(<path d={mm[i].d.clone()} fill="none" stroke={dd.farg.clone()} stroke-width={fx(w, 2)} stroke-linecap="round" stroke-linejoin="round"
+                        paths.push(fframes::svgr!(<path d={mm[i].d.clone()} fill="none" stroke={farg.to_string()} stroke-width={fx(w, 2)} stroke-linecap="round" stroke-linejoin="round"
                             stroke-dasharray={format!("{l} {l}")} stroke-dashoffset={off * l} />));
                     }
                     if k >= a && k < b { spets = mm[i].bana.punkt(mm[i].l * u); }
@@ -412,9 +416,9 @@ impl<'f> Kritan<'f> {
             }
         }
         let html = if paths.is_empty() { None } else {
-            let p = 2. * w; let [x0, y0, x1, y1] = dd.ruta;
+            let p = 2. * w; let [x0, y0, x1, y1] = ruta;
             let n = (t * 6.).floor() as i64 % 97;
-            let id = format!("kk{}-{n}", dd.namn);
+            let id = format!("kk{namn}-{n}");
             let (q, sd) = (14. / w, 1 + n);
             let bf1 = p4(0.08 * q).to_string();
             let bf2 = format!("{} {}", p4(0.22 * q), p4(0.5 * q));
@@ -433,9 +437,9 @@ impl<'f> Kritan<'f> {
         };
         RitBana { html, spets, start: mm[0].a, slut: mm[mm.len() - 1].b }
     }
-}
 
-struct RitBana<'a> { html: Option<Svgr<'a>>, spets: P, start: P, slut: P }
+/// ritBanas svar: linjen (None när inget streck börjat), kritans spets, första strecket start och sista strecket slut
+pub struct RitBana<'a> { pub html: Option<Svgr<'a>>, pub spets: P, pub start: P, pub slut: P }
 
 /// kontur.json → konturen + detaljstrecken (kontur() i uppslag.js)
 pub fn kontur(json: &str) -> Vec<String> {

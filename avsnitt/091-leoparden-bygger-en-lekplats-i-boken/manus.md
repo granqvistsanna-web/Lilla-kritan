@@ -15,7 +15,7 @@ Idé: Sanna 2026-12-17 (*"kan man komma på ett nytt recept som är typ om fordo
 | 5 · Animatik | ✅ godkänd 2026-12-17: 44 bilder, 3:15.5, med rösten och ljuden från grind 3–4 | [storyboard/animatik.mp4](storyboard/animatik.mp4), [kontaktark](storyboard/kontaktark.jpg) |
 | 6 · Scenen | förhandsvisning 3 2026-12-18 efter feedbacken: hunden, gaffeltrucken med sandlådans ram, lastbilen, backpip, två träd färre (6a påbörjad 17/12). **Byggd om i fframes (Rust)** 2026-12-18 (Sanna: *"rebuild video in rust"*), fast `format/fframes.md` säger att avsnitt som påbörjats i three.js görs klart där | `scener/boken/boken.mp4`, [stillbilder-6a.jpg](stillbilder-6a.jpg) |
 
-**Rendering (fframes):** världen (uppslaget utan bok, fordonens kort, ramen, gropar) är three.js-scenen sparad som GLB. Exportera den igen efter ändringar i `storyboard/uppslaget.js` eller `scener/boken/boken.js`: `node produktion/fframes-bok/exportera-scen.mjs avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken avsnitt/091-leoparden-bygger-en-lekplats-i-boken/fframes/data --bort "tuss,sandstrale,hunden"`, och raderna och teckningarna med `node avsnitt/091-…/fframes/facit091.mjs data`. Hunden, fordonens rörelser, ramens fyllning, sanden, kameran, kritan och ljudet står i `fframes/src/` (`tider.rs` är boken.js tider, `fordon.rs` riggarna, `hund.rs` hunden, `video.rs` bilden). Film: i `fframes/`, `bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../scener/boken/boken.mp4`. Facit att jämföra med: `node fframes/facit091.mjs bilder <mapp> 12.5 40 …`. three.js-scenen finns kvar och ger samma bild.
+**Rendering (fframes):** världen (uppslaget utan bok, fordonens kort, ramen, gropar) är three.js-scenen sparad som GLB. Exportera den igen efter ändringar i `storyboard/uppslaget.js` eller `scener/boken/boken.js`: `node produktion/fframes-bok/exportera-scen.mjs avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken avsnitt/091-leoparden-bygger-en-lekplats-i-boken/fframes/data --bort "tuss,sandstrale,hunden"`, och raderna och teckningarna med `node avsnitt/091-…/fframes/facit091.mjs data`. Hunden, fordonens rörelser, ramens fyllning, sanden, kameran, kritan och ljudet står i `fframes/src/` (`tider.rs` är boken.js tider, `fordon.rs` riggarna, `hund.rs` hunden, `video.rs` bilden). Film: i `fframes/`, `bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../scener/boken/boken.mp4`. Facit att jämföra med: `node fframes/facit091.mjs bilder <mapp> 12.5 40 …`. three.js-scenen finns kvar och ger samma bild. **Sedan 2026-12-18 (feedback på förhandsvisning 2) gäller bara fframes-versionen:** raderna skrivs av `node avsnitt/091-…/fframes/rader-v2.mjs` (ur `data/rader-v1.json`, kör inte `facit091.mjs data` igen, den skriver över `rader.json`), och drömbubblan, telefonen, de nya entréerna, grävningen och slutet finns bara i Rust (`drom.rs`, `tider.rs`, `hund.rs`). three.js-scenen ger alltså inte längre samma bild.
 
 ## Kort
 
@@ -65,10 +65,10 @@ Tre fordon och en lekplats på ett uppslag är trångt. **Förslag:** fordonen k
 | Delen sticker fram | Skopan nickar fram bakom kullen, flaket syns bakom staketet, kranarmen svänger in över kullen. Bara delen syns, och den rör sig lite under gisspausen |
 | Köra in | Fordonet rullar in från vänster (kranen från höger), stannar mjukt med en liten gungning framåt och bakåt och tutar en gång. Hjulen rullar (rotation = sträckan / radien) |
 | Vinka in | Leoparden vinkar fordonet till rätt ställe och pekar på ritningen. Hon är byggledaren |
-| **Gräv, gräv … töm!** | Skopan går ner i gräset (ansats: armen lyfts först), kommer upp full med jord och tömmer på högen bredvid. Gropen blir djupare för varje gång. Tre gånger |
+| Gräva (utan ord) | Skopan går ner i gräset (ansats: armen lyfts först), kommer upp full med jord och tömmer på högen bredvid. Gropen blir djupare för varje gång. Tre gånger |
 | Jorden stänker | Tredje gången faller en liten jordklump på leopardens hatt. Chock och paus, sedan fnissar hon och skakar av den |
-| **Backa, backa … tipp!** | Tippbilen backar mot gropen med backpip, leoparden vinkar *"kom, kom"*. Flaket lyfts sakta, sanden rinner ner i gropen och lägger sig. Plankorna i ritningen fylls i: sandlådan är klar |
-| **Upp, upp … och ner!** | Kranen sänker kroken, leoparden hakar fast rutschkanan (tassarna på kroken, inte inne i den). Rutschkanan lyfts upp, svänger lite för långt, leoparden pekar *"lite till"*, och den sänks ner på ritningen |
+| Backa och tippa (utan ord) | Tippbilen backar mot gropen med backpip, leoparden vinkar *"kom, kom"*. Flaket lyfts sakta, sanden rinner ner i gropen och lägger sig. Plankorna i ritningen fylls i: sandlådan är klar |
+| Lyfta (utan ord) | Kranen sänker kroken, leoparden hakar fast rutschkanan (tassarna på kroken, inte inne i den). Rutschkanan lyfts upp, svänger lite för långt, leoparden pekar *"lite till"*, och den sänks ner på ritningen |
 | Åka rutschkana | Leoparden klättrar upp på stegen, sätter sig, ansats, åker ner och landar i sanden. Sanden stänker upp |
 | Tutet | Fordonen tutar en gång var vid staketet, i samma ordning som de kom, och kameran åker förbi dem |
 
@@ -84,32 +84,36 @@ Feedbacken 18/12 (förhandsvisning 2): **hunden** med bygghjälm i stället för
 | 02 | Kameran åker ner från himlen till gräsmattan: kullarna, staketet, den tomma gräsplätten | Titta, en stor gräsmatta! | swoosh |
 | 03 | Hunden i bygghjälm går in från höger, stannar och vinkar **först** | Hej, hunden! | prassel-gras, vov-hej |
 | 04 | ✱ Hunden pratar **först** och pekar ut över gräset. *Pausen:* nick och "ja" | Vad sa du? Ska du bygga något här? | vov-babbel, vov-ja |
-| 05 | Kritan ritar en fyrkant, sedan en lång böjd linje och en stege. Hunden står i luckan mellan dem. **Gisspaus 3 s** | Kritan ritar något på gräset. Vad blir det? | krita-ritar × 2 |
-| 06 | Ritningen glimtar till. Hunden skuttar till | En lekplats! En sandlåda och en rutschkana. | glitter, vov-pip |
-| 07 | Hunden tittar på ritningen, på tassarna, lutar huvudet | Men hur ska hunden bygga allt det här? | vov-gullig-5 |
+| 05 | En tankebubbla växer fram över hunden. I den tecknas en fyrkant och en böjd linje med stege. **Gisspaus 3 s** | Hunden tänker på något. Vad är det? | pop × 3 |
+| 06 | Teckningarna i bubblan blir sandlådan på "sandlåda" och rutschkanan på "rutschkana". Hunden skuttar till | En lekplats! En sandlåda och en rutschkana. | pop × 2, vov-pip |
+| 07 | Bubblan krymper bort. Hunden tittar på tassarna, lutar huvudet | Men hur ska hunden bygga allt det här? | pop, vov-gullig-5 |
+| t1 | Kritan kommer in och ritar en telefon bredvid hunden. Hunden tittar på | Titta, kritan ritar något till hunden! | krita-ritar |
+| t2 | Telefonen fylls i och glimtar till. Hunden sträcker sig, telefonen hoppar till tassen | En telefon! Tack, kritan! | tindra-3, vov-pip, hopp-mjuk |
+| t3 | Hunden håller telefonen mot örat. Knapptryck, ringsignal, ringbågar från telefonen | Hunden ringer efter hjälp. | telefon-knapp, telefon-ton |
 | **Grävskopan** | | | |
 | 08 | Kameran glider mot vänster kant. Bakom kanten hörs motorn och ett skrammel **först**. Hunden spetsar öronen | Hör du? | motor (buss-brum-2), grav |
 | 09 | Skopan nickar fram vid kanten. **Gisspaus 4 s**, skopan nickar | Vem har en stor skopa? | grav × 2 |
 | 10 | Grävskopan kör in och stannar mjukt bredvid fyrkanten, tutar. Står still 0,4 s **först** | En grävskopa! | motor, leksakstut-1 |
 | 11 | Hunden pekar på sandlådans fyrkant: där ska gropen vara | Hej, grävskopan! Sandlådan behöver en grop. Kan du gräva här? | vov-pip |
 | 12 | Grävskopan nickar med skopan och tutar | – | leksakstut-1 |
-| 13 | Armen lyfts, skopan sjunker ner i fyrkanten, kommer upp full med jord och tömmer på högen bakom | Gräv, gräv … töm! | grav × 2, duns |
-| 13b | Andra gången, gropen djupare | Gräv, gräv … töm! | grav × 2, duns |
+| 13 | **Utan ord:** armen lyfts, skopan sjunker ner i gräset, kommer upp full med jord och tömmer på högen bakom. Hunden tittar på | – | gravskopa-grav, gravskopa-tom |
+| 13b | **Utan ord:** andra gången, gropen djupare | – | gravskopa-grav, gravskopa-tom |
 | 14 | **Utan ord:** tredje gången. En jordklump faller på hundens hjälm. Stora ögon, paus 1 s, sedan fniss och han skakar av den | – | grav, duns-1, vov-pip, vov-fniss |
 | 15 | Gropen är klar. Grävskopan tutar och backar till staketet | Grävskopan gräver. Bra, grävskopan! | leksakstut-1, motor |
+| r2 | Hunden ringer igen (likadant före lastbilen, r3, och kranen, r4) | – | telefon-knapp, telefon-ton, vov-ja |
 | **Gaffeltrucken** | | | |
 | g1 | Stilla. Bakom kanten hörs en motor och ett klonk **först**. Hunden spetsar öronen | Hör du? | motor (brum-4), klonk |
 | g2 | Gafflarna sticker fram vid kanten med en träram på. **Gisspaus 4 s**, gafflarna hissas upp och ner | Vem har två långa gafflar? | klonk |
 | g3 | Gaffeltrucken kör in med ramen och stannar framför gropen, tutar. Står still 0,4 s **först** | En gaffeltruck! | motor, leksakstut-4 |
 | g4 | Hunden pekar på gropen | Hej, gaffeltrucken! Kan du lägga ramen runt gropen? | vov-ja |
-| g5 | Gafflarna sänks sakta, ramen landar runt gropen på "där" | Ner, ner … där! | duns-2 |
+| g5 | Gafflarna sänks sakta, ramen landar runt gropen. **Utan ord** | – | gaffeltruck-lyft, duns-2 |
 | g6 | Gaffeltrucken tutar, drar ut gafflarna och backar ut till vänster | Gaffeltrucken bär. Bra, gaffeltrucken! | leksakstut-4, motor, backpip |
 | **Lastbilen** | | | |
 | 16 | Kameran glider mot höger kant. Bakom kanten hörs motorn och ett backpip **först**. Hunden går åt sidan och tittar dit | Hör du? Vem piper så? | motor (brandbil-motor-1), backpip × 2 |
 | 17 | Flaket syns vid kanten, fullt med sand. **Gisspaus 4 s**, flaket gungar | Vem har ett stort flak med sand? | backpip × 2 |
 | 18 | Lastbilen backar in och stannar, tutar. Står still 0,4 s **först** | En lastbil! | motor, backpip, leksakstut-2 |
-| 19 | Hunden vinkar *"kom, kom"* medan lastbilen backar fram till ramen, backpip | Backa, backa … | backpip × 4 |
-| 20 | Flaket lyfts, sanden rinner ner i ramen och fyller den | … tipp! | sand-1, sand-2 |
+| 19 | Hunden vinkar *"kom, kom"* medan lastbilen backar fram till ramen, backpip. **Utan ord** | – | backpip × 4 |
+| 20 | Flaket lyfts, sanden syns på flaket och rinner ner i ramen och fyller den. **Utan ord** | – | lastbil-tipp, sand-1, sand-2 |
 | 21 | Sandlådan är klar, hunden skuttar till | Titta! En sandlåda! | glitter, pop, vov-pip |
 | 22 | Flaket sänks, lastbilen tutar och kör till staketet | Lastbilen tippar. Bra, lastbilen! | leksakstut-2, motor |
 | **Kranen** | | | |
@@ -118,14 +122,14 @@ Feedbacken 18/12 (förhandsvisning 2): **hunden** med bygghjälm i stället för
 | 25 | Kranarmen svänger in högt vid kanten, kroken dinglar. **Gisspaus 4 s** | Vem har en lång arm och en krok? | kran |
 | 26 | Kranen kör in, förbi rutschkanan, och stannar, tutar. Står still 0,4 s **först** | En kran! | motor, leksakstut-3 |
 | 27 | Bommen svänger bakåt över flaket, kroken sänks. Hunden hakar fast rutschkanan | Hej, kranen! Kan du lyfta rutschkanan? | kran |
-| 28 | Rutschkanan lyfts sakta. Hunden tittar upp | Upp, upp … | kran |
+| 28 | **Utan ord:** rutschkanan lyfts sakta. Hunden tittar upp | – | kran-vinsch |
 | 29 | **Utan ord:** den svänger lite för långt, förbi ritningen. Hunden går åt sidan och pekar tillbaka, kranen backar lite | – | motor, vov-pip |
-| 30 | Den sänks ner på ritningen och landar mjukt | … och ner! | duns-2, glitter |
+| 30 | Den sänks ner på ritningen och landar mjukt. **Utan ord** | – | duns-2, glitter |
 | 31 | Kranen lyfter kroken, tutar och kör till staketet | Kranen lyfter. Bra, kranen! | leksakstut-3, motor |
 | **Lekplatsen** | | | |
 | 32 | Sandlådan och rutschkanan står där ritningen var. Kameran glider ut till hela lekplatsen | Lekplatsen är klar! | tindra-3 |
-| 33 | Hunden klättrar upp på stegen, sätter sig, ansats | Ska hunden åka? | vov-ja |
-| 34 | Han åker ner, flyger ett litet skutt från kanans slut och landar i sandlådan, bakom kanten, sanden stänker | Wiii … i sanden! | wiii-1, sand-3 |
+| 33 | Hunden klättrar upp på stegen och hoppar över räcket upp på plattformen | Ska hunden åka? | vov-ja |
+| 34 | **Utan ord:** ansats, han hoppar ner i rännan, åker bakåtlutad, flyger ett skutt från kanans slut och landar i sandlådan, bakom kanten. Sanden stänker | – | wiii-1, sand-3, duns |
 | 35 | Paus 1 s. Hunden fnissar och viftar med tassarna i sanden | – | vov-fniss |
 | 36 | Fordonen vid staketet tutar en gång var. Varje fordon studsar på sitt tal, siffrorna 1–4 | En, två, tre, fyra! Grävskopan, gaffeltrucken, lastbilen och kranen! | leksakstut × 4 |
 | 37 | Allt i solen | Åh, vilken rolig dag! | – |
@@ -134,16 +138,17 @@ Feedbacken 18/12 (förhandsvisning 2): **hunden** med bygghjälm i stället för
 | 40 | Hela uppslaget | Då säger vi hej då. | – |
 | 41 | Grävskopan nickar med skopan, gaffeltrucken hissar gafflarna, lastbilen lyfter flaket lite, kranen svänger kroken. Ett fordon i taget | Hej då, grävskopan! Hej då, gaffeltrucken! Hej då, lastbilen! Hej då, kranen! | leksakstut × 4 |
 | 42 | Hunden vinkar från toppen av rutschkanan | Och hej då, hunden! Vi ses! | vov-hejda |
-| 43 | Hunden vinkar kvar på rutschkanan, kritringen sluter sig mjukt runt honom, till svart | – | glimt, musik E |
+| 43 | Hunden åker en gång till och landar i sanden. Han vinkar därifrån medan kritringen sluter sig mjukt runt honom, till svart | – | wiii-1, sand-3, vov-fniss, glimt, musik E |
 
 ## Gissa, lära, lugnt
 
 - **Gissa (fem gånger):** ritningen (3 s), grävskopan, gaffeltrucken, lastbilen och kranen (4 s var, eftersom barnet ska hinna säga ett nytt ord).
 - **Lära:** fyra fordon, och för varje fordon **namnet, ljudet och ett jobb**: grävskopan *gräver*, gaffeltrucken *bär*, lastbilen *tippar*, kranen *lyfter*. Namnet sägs fyra gånger per fordon: svaret, berömmet, räkningen och hej då. Räkna till fyra **en** gång.
 - **Visa, vänta, säg:** ljudet före *"Hör du?"*, delen före frågan, fordonet står still före namnet, jordklumpen utan ord, rutschkanan som svänger för långt utan ord, hunden landar före *"i sanden"*.
-- **Upprepning:** samma fem steg tre gånger. *"Gräv, gräv … töm!"* tre gånger, den tredje avbruten av jordklumpen.
+- **Upprepning:** samma steg för varje fordon: hunden ringer, ljudet, delen, namnet, jobbet. Grävtaget tre gånger, det tredje avbrutet av jordklumpen.
+- **Inga stödrepliker (Sanna 2026-12-18):** Malin hejar inte på jobbet (*"Gräv, gräv … töm!"*, *"Ner, ner … där!"*, *"Upp, upp …"*). Jobbet hörs i fordonets egna ljud, och Malin säger jobbet efteråt: *"Grävskopan gräver. Bra, grävskopan!"*
 - **Lugnt:** `GLES` 1,1 s. Fordonen kör sakta och stannar mjukt. Motorn låg under Malin.
-- **Kompisar hjälper:** kritan ritar ritningen, och fordonen bygger.
+- **Kompisar hjälper:** kritan ritar en telefon till hunden, hunden ringer, och fordonen bygger.
 
 ## Malins repliker
 

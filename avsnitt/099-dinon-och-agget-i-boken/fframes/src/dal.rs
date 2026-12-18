@@ -71,6 +71,11 @@ impl Dal {
         s[self.lang].position = self.lang_pos + vec3(dx as f32, dy as f32, 0.); s[self.lang].visible = syns;
     }
 
+    /// v2: växterna darrar till när mammas steg dunsar (d: stöten, -1–1), ovanpå sitt vanliga gungande
+    pub fn darra(&self, s: &mut Scene, t: f32, d: f32) {
+        for &(id, i) in &self.vaxt { s[id].rotation = Quat::from_rotation_z(0.014 * (t * 0.9 + i * 1.3).sin() + 0.03 * d * (1. + 0.3 * (i * 2.1).sin())); }
+    }
+
     pub fn lev(&self, s: &mut Scene, t: f32) {
         self.an.satt(s, t);
         self.strimmor.satt(s, [0., t * 0.22]);

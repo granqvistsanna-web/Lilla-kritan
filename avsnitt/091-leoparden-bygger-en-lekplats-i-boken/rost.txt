@@ -1,37 +1,33 @@
 02-stor-grasmatta  [happy] Titta, en stor gräsmatta!
 03-hej-hunden  [happy] Hej, hunden!
 04-bygga-nagot  [curious] Vad sa du? Ska du bygga något här?
-05-ritar-pa-graset  [curious] Kritan ritar något på gräset. Vad blir det?
+05-hunden-tanker  [curious] Hunden tänker på något. Vad är det?
 06-en-lekplats  [happy] En lekplats! En sandlåda och en rutschkana.
 07-hur-bygga  [curious] Men hur ska hunden bygga allt det här?
+t1-kritan-ritar  [curious] Titta, kritan ritar något till hunden!
+t2-en-telefon  [happy] En telefon! Tack, kritan!
+t3-hunden-ringer  [happy] Hunden ringer efter hjälp.
 08-hor-du  [curious] Hör du?
 09-stor-skopa  [curious] Vem har en stor skopa?
 10-en-gravskopa  [happy] En grävskopa!
 11-hej-gravskopan  [warm] Hej, grävskopan! Sandlådan behöver en grop. Kan du gräva här?
-13-grav-grav  [playful] Gräv, gräv … töm!
 15-bra-gravskopan  [happy] Grävskopan gräver. Bra, grävskopan!
 g2-langa-gafflar  [curious] Vem har två långa gafflar?
 g3-en-gaffeltruck  [happy] En gaffeltruck!
 g4-hej-gaffeltrucken  [warm] Hej, gaffeltrucken! Kan du lägga ramen runt gropen?
-g5-ner-ner  [playful] Ner, ner … där!
 g6-bra-gaffeltrucken  [happy] Gaffeltrucken bär. Bra, gaffeltrucken!
 16-vem-piper  [curious] Hör du? Vem piper så?
 17-stort-flak  [curious] Vem har ett stort flak med sand?
 18-en-lastbil  [happy] En lastbil!
-19-backa-backa  [playful] Backa, backa …
-20-tipp  [playful] … tipp!
 21-en-sandlada  [happy] Titta! En sandlåda!
 22-bra-lastbilen  [happy] Lastbilen tippar. Bra, lastbilen!
 23-sa-tung  [warm] Rutschkanan är så tung.
 25-lang-arm  [curious] Vem har en lång arm och en krok?
 26-en-kran  [happy] En kran!
 27-hej-kranen  [warm] Hej, kranen! Kan du lyfta rutschkanan?
-28-upp-upp  [playful] Upp, upp …
-30-och-ner  [playful] … och ner!
 31-bra-kranen  [happy] Kranen lyfter. Bra, kranen!
 32-lekplatsen-klar  [happy] Lekplatsen är klar!
 33-ska-hunden-aka  [curious] Ska hunden åka?
-34-wiii-i-sanden  [playful] Wiii … i sanden!
 36-en-tva-tre-fyra  [happy] En, två, tre, fyra! Grävskopan, gaffeltrucken, lastbilen och kranen!
 37-rolig-dag  [warm] Åh, vilken rolig dag!
 38-en-gang-till  [curious] Vad sa du, hunden? Ska du åka en gång till?

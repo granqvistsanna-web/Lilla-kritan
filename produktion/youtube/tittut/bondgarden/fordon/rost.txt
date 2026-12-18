@@ -1,4 +1,5 @@
 # Tittut med fordonen i sandlådan (2026-12-18). En tagning, delas vid pauserna till assets/ljud/roster/tittut/fordon-sand/
+# 2026-12-18 kväll (feedback 0:46 och 1:26): borta-2, var-3, fraga-2a, fraga-hog, nej-2 och dar-ar-du-1 omtagna i ElevenLabs (verktyg/eleven-repliker.py), de gamla i fordon-sand/aldre/fore-0046.
 # Malin säger aldrig fordonsljuden; de riktiga ljuden läggs i klippet. Förra versionen (ängen): rost-gard.txt, fordon-gard/.
 hej-1            [happy] Hej! Ska vi leka tittut i sandlådan?
 dar-1            [happy] Där är traktorn!
@@ -6,19 +7,21 @@ borta-1          [playful] Borta!
 var-1            [curious] Var är traktorn?
 fraga-1          [curious] Bakom klossarna?
 tittut-1         [happy] Tittut!
-dar-ar-du-1      [happy] Traktorn! Bakom klossarna!
+dar-ar-du-1      [happy] Ja! Traktorn! Bakom klossarna!
 dar-2            [happy] Där är grävskopan!
-borta-2          [playful] Borta igen!
+borta-2          [playful] Oj! Nu gömmer sig lastbilen!
 var-2            [curious] Var är grävskopan?
-fraga-2a         [curious] I hinken?
+fraga-2a         [curious] Är den i hinken?
 nej-1            [laughs] Nej, inte där!
+fraga-hog        [curious] Är den bakom sandhögen?
+nej-2            [laughs] Nej!
 fraga-2          [curious] Bakom sandhögen?
 tittut-2         [happy] Tittut!
 dar-ar-du-2      [happy] Grävskopan! Bakom sandhögen!
 busig-1          [laughs] Sand på skopan!
 dar-3            [happy] Där är lastbilen!
 borta-3          [playful] Borta!
-var-3            [curious] Var är lastbilen?
+var-3            [curious] Kan du se var lastbilen tog vägen?
 fraga-3          [curious] I hinken?
 tittut-3         [happy] Tittut!
 dar-ar-du-3      [happy] Lastbilen! Den var i hinken!

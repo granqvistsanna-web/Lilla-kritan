@@ -9,8 +9,8 @@ cd "$(dirname "$0")"
 R=$(cd ../../../../.. && pwd); B=$R/target-rust/release/gissaljud; G=$R/produktion/youtube/shorts/gissa
 export PATH=$HOME/.cargo/bin:$PATH
 cargo build --release 2>&1 | grep -E '^error' -A8 && exit 1
-mapp() { case $1 in groda|mus) echo skogen;; bil|buss|flygplan|cykel) echo fordon;; *) echo bondgarden;; esac; }
-SAKER=${@:-ko gris far hast hona katt hund groda mus traktor bil buss flygplan cykel}
+mapp() { case $1 in groda|mus|bi|uggla) echo skogen;; bil|buss|flygplan|cykel|tag|bat) echo fordon;; *) echo bondgarden;; esac; }
+SAKER=${@:-ko gris far hast hona anka katt hund groda mus bi traktor bil buss tag flygplan cykel}
 for s in $SAKER; do for sp in sv en; do
   sist=; [ $s = cykel ] && sist=-sist
   en=; [ $sp = en ] && en=-en

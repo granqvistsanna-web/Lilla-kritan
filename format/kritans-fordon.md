@@ -40,7 +40,7 @@ Samma fem steg för alla tre fordonen, så att barnet känner igen dem. Det som 
 2. **En del sticker fram.** Bara den del som gör jobbet syns: skopan över kullen, flaket bakom huset, kranens arm över trädet. Delen rör sig lite (skopan nickar, armen svänger), så att barnet ser vad den gör.
 3. **Gissningen.** *"Vem kommer där?"* eller *"Vem har en stor skopa?"* Gisspaus 3–4 s, delen vickar under pausen. Aldrig *"Vad kan det vara?"*.
 4. **Namnet.** Fordonet kör in i bild och stannar mjukt, med en liten gungning när det stannar. Det tutar en gång. *"En grävskopa!"* Fordonet är helt i bild och står still minst 0,4 s innan Malin säger namnet (*Teckningen blir klar före namnet*).
-5. **Jobbet på ordet.** Djuret visar på ritningen. Malin säger jobbet medan det händer: *"Grävskopan gräver."* Skopan går ner, upp och tömmer, två–tre gånger, med ansats före varje rörelse. Kameran går in på jobbet. Ritningen fylls i där jobbet gjordes. Malin pratar sedan med fordonet: *"Gräv, gräv! Bra, grävskopan!"*. Fordonet tutar och kör åt sidan, där det står kvar i uppslaget resten av filmen.
+5. **Jobbet på ordet.** Djuret visar på ritningen. Jobbet görs **utan ord**, med fordonets egna ljud: skopan går ner, upp och tömmer, två–tre gånger, med ansats före varje rörelse. Kameran går in på jobbet. Malin säger jobbet efteråt och berömmer: *"Grävskopan gräver. Bra, grävskopan!"*. Inga stödrepliker som *"Gräv, gräv!"* medan det händer (Sanna 2026-12-18, 091). Fordonet tutar och kör åt sidan, där det står kvar i uppslaget resten av filmen.
 
 **Ordet att lära** kommer tre gånger per fordon: i gissningen (svaret), i jobbet och i hej då. Sedan en fjärde gång i tutet på slutet. Det räcker; säg inte namnet fler gånger.
 

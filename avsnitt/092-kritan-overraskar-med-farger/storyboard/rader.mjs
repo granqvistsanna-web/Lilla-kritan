@@ -159,7 +159,7 @@ rad('filt-ner', 'filt-ner', 1.0 + L(37) + 1.2, { sak: 'filt', malin: [[37, 1.0]]
 
 // --- 6 Glassen: strut, kula, kula till ---------------------------------------------------------------------------------------
 rad('glass-rit', 'ritar-nara', 0.3 + L(38) + 2.0, { sak: 'glass', malin: [[38, 0.3]],
-  ev: [['rit', 'glass', 0.5, 1.6, 2], ['rit', 'glass', 2.0, 2.9, 3], ['rit', 'glass', 3.2, 4.2, -1]], ljud: [RIT(4, 0.4, 3.8)] });
+  ev: [['rit', 'glass', 0.5, 1.6, 4], ['rit', 'glass', 2.0, 2.9, 5], ['rit', 'glass', 3.2, 4.2, -1]], ljud: [RIT(4, 0.4, 3.8)] });
 namn('glass', 39, 'fortjust-2'); fraga('glass', 40, '-farg2'); fyll('glass', [41], { efter: 0.4 });
 rad('glass-mmm', 'mmm', 0.3 + L(42) + 0.7, { sak: 'glass', malin: [[42, 0.3]], ljud: [['slick/slick-1', 0.4 + L(42)], NY('mmm-2', 0.9 + L(42), 0.7)] });
 tillKorg('glass');

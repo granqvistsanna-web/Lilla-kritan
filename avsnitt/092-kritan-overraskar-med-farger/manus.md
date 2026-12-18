@@ -38,7 +38,7 @@ Rösten, figurens ljud och klistermärkena görs som i bilderboken (`format/bild
 | 3 · Rösten | 2026-12-17 | ✅ *"Ja, rösten är bra"*: tagning 1 (v4, 2:05) delad i 79 filer, inga avklippta ord | `produktion/ljud-original/roster/092/malin-tagning-1.mp3` → `assets/ljud/roster/kritan-overraskar-med-farger/`, alla i följd: `ljud/provlyssna-rost.m4a` |
 | 4 · Figurens ljud | 2026-12-17 | ✅ *"Ja, ljuden är bra"*: bara befintliga ljud | `ljud-effekter.md`, `ljud/provlyssna-ljud.m4a` |
 | 5 · Animatiken | 2026-12-17 | ⏳ (Sanna 17/12 kväll: snögubben → ägget, ny tagning `produktion/ljud-original/roster/092/malin-tagning-2-agg.mp3` för 55–59; blåare vägg `#A3CDEE`, honungsgult golv `#F1D7A6`; Sanna: *"Ja, bra"*) 92 stillbilder, 6:37 med sångintrot (utan prenumerera och outro, ca 6:55 med dem) | `storyboard/animatik.mp4`, `storyboard/kontaktark.jpg`, `storyboard/index.html` |
-| 6 · Förhandsvisning | – | – | – |
+| 6 · Förhandsvisning | 2026-12-18 | ⏳ feedback på v2 (musiken lägre, bättre äppelteckning, inget tickande, märket stort först, mycket större korg med sakerna i): scenen ombyggd i Rust (fframes) – Sanna: *"rebuild in rust"* | `fframes/` → `scener/rummet/rummet.mp4`, JS-versionen i `scener/rummet/aldre/` |
 
 ## Kort
 

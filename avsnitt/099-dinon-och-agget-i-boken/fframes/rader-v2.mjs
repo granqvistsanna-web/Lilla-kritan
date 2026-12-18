@@ -59,11 +59,14 @@ const RADER = [
   rad('26c', 1.4 + L('26c') + GLES, 1.4, [], 'tradet'),
   // 26d: hon sträcker sig och skuttar två gånger, når inte
   rad('26d', 2.3 + L('26d') + GLES, 2.3, [[FX('rar-undrar', 2), 2.0, 0.45]], 'tradut'),
-  rad('26e', 1.2 + L('26e') + GLES + 0.4, 1.2, [], 'rader'),
+  // 26e (v2, mer förväntan): ett första, tyst steg långt bort när raden tar slut
+  rad('26e', 1.2 + L('26e') + GLES + 0.4, 1.2, [[FX('steg-stor'), 1.2 + L('26e') + GLES + 0.4 - 0.7, 0.14]], 'rader'),
   // 26f: duns … duns, ringar på sjön, de små lyfter huvudet och piper glatt. Gisspaus (en tredje duns, närmare)
-  rad('26f', 2.0 + L('26f') + GISS, 2.0, [[FX('steg-stor'), 0.3, 0.35], [FX('steg-stor'), 1.3, 0.42], [FX('pip-dino'), 1.6, 0.4], [FX('pip-dino', 3), 1.8, 0.4], [FX('steg-stor'), 2.0 + L('26f') + 1.4, 0.5]]),
+  // v2: stegen hörs starkare och närmare (samma tider som Tider::mammas_steg); de små och hon stannar och tittar upp, sedan ett glatt pip
+  rad('26f', 2.4 + L('26f') + GISS, 2.4, [[FX('steg-stor'), 0.3, 0.26], [FX('steg-stor'), 1.2, 0.38], [FX('pip-dino'), 2.0, 0.4], [FX('pip-dino', 3), 2.2, 0.4], [FX('steg-stor'), 2.4 + L('26f') + 1.4, 0.5]]),
   // 26g: en stor rund fot kliver in bredvid boet
-  rad('26g', 1.3 + L('26g') + GLES, 1.3, [[FX('steg-stor'), 0.6, 0.55], [FX('pip-dino', 2), 0.9, 0.4]], 'foten'),
+  // v2: skuggan glider in, foten saktar in och landar 0,9 s in (FOT_LAND) med ett dammoln; Malin efter
+  rad('26g', 1.7 + L('26g') + GLES, 1.7, [[FX('steg-stor'), 0.9, 0.6], [FX('pip-dino', 2), 1.25, 0.4]], 'foten'),
   // 26h: kameran glider sakta upp längs benet och halsen till ansiktet
   rad('26h', 3.2 + L('26h') + GLES + 0.4, 3.2, [], 'ansikte'),
   // 26i: de små skuttar mot henne, hon sträcker halsen upp i palmen, plockar ett blad och sänker det

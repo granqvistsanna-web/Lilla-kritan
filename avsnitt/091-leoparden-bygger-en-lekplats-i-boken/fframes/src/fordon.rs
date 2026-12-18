@@ -14,7 +14,9 @@ pub const SKALA: f64 = 0.4;
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Pose { pub arm: f64, pub skopa: f64, pub gafflar: f64, pub flak: f64, pub bom: f64, pub ned: f64, pub hjul: f64, pub blunda: bool,
-    pub jord: f64, pub smulor: Option<f64>, pub dy: f64, pub sand: f64, pub tid: f64 }
+    pub jord: f64, pub smulor: Option<f64>, pub dy: f64, pub sand: f64, pub tid: f64,
+    /// sanden på flaket (1 = fullt lass, 0 = tomt)
+    pub last: f64 }
 
 #[derive(Clone, Copy, Debug)]
 pub struct Hjul { pub cx: f64, pub cy: f64, pub r: f64, fil: usize }
@@ -42,6 +44,8 @@ pub struct Rigg {
     /// hjulens underkant (px), hjulradien i världen
     pub fot: f64,
     pub r: f64,
+    /// fordonets storlek mot filen (grävskopan 1,25: Sanna 2026-12-18 "make grävskopan larger"); kortet skalas från hjulens underkant
+    pub k: f64,
 }
 
 /// vridP: punkten p vriden a grader kring c (duken: y nedåt, positiv a moturs i bild)
@@ -59,13 +63,14 @@ impl Rigg {
         let rep = j.get("rep").map(|r| (p2(&r["fran"]), r["farg"].as_str().unwrap().to_string(), r["bredd"].as_f64().unwrap()));
         let fot = hjul.iter().map(|w| w.cy + w.r).fold(f64::MIN, f64::max) + j["kant_px"].as_f64().unwrap();
         let r = hjul[0].r * PX;
-        Rigg { namn, kaross: fil(j["fil_kaross"].as_str().unwrap()), delar, hjul, hjulfil, rep, fot, r }
+        Rigg { namn, kaross: fil(j["fil_kaross"].as_str().unwrap()), delar, hjul, hjulfil, rep, fot, r, k: 1. }
     }
+    pub fn skala(mut self, k: f64) -> Self { self.r *= k / self.k; self.k = k; self }
     fn del(&self, n: &str) -> &Del { &self.delar.iter().find(|d| d.0 == n).unwrap().1 }
     /// kortets höjd och bredd i världen, och kortets y (foten)
-    pub fn kort(&self) -> (f64, f64, f64) { (DW * PX, DH * PX, SIDA - (2048. - self.fot) * PX) }
+    pub fn kort(&self) -> (f64, f64, f64) { (DW * PX * self.k, DH * PX * self.k, SIDA - (2048. - self.fot) * PX * self.k) }
     /// världens punkt för en px i filen, när fordonet står i x
-    pub fn varld(&self, x: f64, p: [f64; 2]) -> [f64; 2] { [x + (p[0] - 1024.) * PX, SIDA + (self.fot - p[1]) * PX] }
+    pub fn varld(&self, x: f64, p: [f64; 2]) -> [f64; 2] { [x + (p[0] - 1024.) * PX * self.k, SIDA + (self.fot - p[1]) * PX * self.k] }
     /// kranen: krokens underkant i världen
     pub fn krok(&self, x: f64, p: &Pose) -> [f64; 2] {
         let (fran, _, _) = self.rep.as_ref().unwrap(); let (bom, krok) = (self.del("bom"), self.del("krok"));
@@ -126,6 +131,15 @@ impl Rigg {
                         let fill = if i % 3 != 0 { "#D9B66A" } else { "#F2D69A" };
                         ut.push(fframes::svgr!(<circle cx={f1(cx)} cy={f1(cy)} r={f1(10. + (i % 3) as f64 * 5.)} fill={fill} opacity={format!("{k:.3}")} />)); }
                 }
+                if p.last > 0.02 { let k = p.last; let (cx, top, rx) = (700. - 190. * (1. - k), 668., 150. + 330. * k); let h = 40. + 150. * k;
+                    let d = format!("M{} {top}C{} {} {} {} {} {}S{} {} {} {top}Z", f1(cx - rx), f1(cx - 0.72 * rx), f1(top - 0.55 * h), f1(cx - 0.35 * rx), f1(top - 1.05 * h), f1(cx - 0.02 * rx), f1(top - h),
+                        f1(cx + 0.78 * rx), f1(top - 0.45 * h), f1(cx + rx));
+                    let glans = format!("M{} {}Q{} {} {} {}", f1(cx - 0.5 * rx), f1(top - 0.62 * h), f1(cx - 0.25 * rx), f1(top - 0.95 * h), f1(cx + 0.1 * rx), f1(top - 0.86 * h));
+                    ut.push(fframes::svgr!(<g transform={format!("translate({} {}) rotate({:.3}) translate({} {})", f1(fv[0] + PAD), f1(fv[1] + PAD), -a, f1(-fv[0]), f1(-fv[1]))}>
+                        <path d={d.clone()} fill="#FFFDF6" stroke="#FFFDF6" stroke-width="44" stroke-linejoin="round" />
+                        <path d={d} fill="#EBCB85" />
+                        <path d={glans} fill="none" stroke="#F7E3B0" stroke-width="26" stroke-linecap="round" />
+                    </g>)); }
                 ut.push(lagg(fl, a, fv));
             }
             "kran" => {

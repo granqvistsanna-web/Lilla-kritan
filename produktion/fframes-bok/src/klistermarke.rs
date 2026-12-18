@@ -145,3 +145,45 @@ pub fn klistermarke<'a>(t: f64, mk: &Marke) -> Svgr<'a> {
     }
     svgr!(<g>{marke}{gn}</g>)
 }
+
+/// Ett färgmärke utan siffra (092: färgklickarna, klistermarke(t, { x, y, d, t0, skiva, tilt, gnistor }) utan siffra):
+/// den vita kanten runt en platta i färgen `skiva`. x, y och d får ändras medan det sitter (092: stort först, sedan litet i raden),
+/// t1 = borta (tonas ut de sista 0,3 s). gnistor: de tre gnistorna när det landar.
+#[allow(clippy::too_many_arguments)]
+pub fn skiva<'a>(t: f64, x: f64, y: f64, d: f64, t0: f64, t1: f64, farg: &str, tilt: f64, gnistor: bool) -> Svgr<'a> {
+    let q = t - t0;
+    if q < -FALL || t > t1 { return Svgr::empty(); }
+    let (s, op) = (d / (2. * R), kl((t1 - t) / UT));
+    let mut u = slag(q);
+    if q > 0. { let g = (1.9 * t + x * 0.01).sin(); u.rot += 1.2 * g; u.dy += 3. * g; }
+    let kant = (KANT_BAS + KANT_ANDEL * d) / s;
+    let tr = format!("translate({} {}) rotate({}) scale({}) translate(0 {R}) scale({} {}) translate(0 {})",
+        f(x), f(y + u.dy * s), f(tilt + u.rot), f(s), f(u.sx), f(u.sy), -R);
+    let marke = svgr!(<g opacity={f(op)} transform={tr}>
+        <defs>
+            <filter id="mk-kant" x="-20%" y="-20%" width="140%" height="140%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7" />
+                <feDisplacementMap in="SourceGraphic" scale={VAG} />
+            </filter>
+            <filter id="mk-skugga" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={SKUGGA_BLUR} /></filter>
+        </defs>
+        <circle cx={SKUGGA_XY[0]} cy={SKUGGA_XY[1]} r={R} fill={SKUGGA} filter="url(#mk-skugga)" />
+        <circle r={R} fill="#fff" filter="url(#mk-kant)" />
+        <circle r={f(R - kant)} fill={farg.to_string()} />
+    </g>);
+    let mut gn: Vec<Svgr<'a>> = vec![];
+    if gnistor && (0. ..0.5).contains(&q) {
+        let (p, rr) = (poppa(q, 0.5), d / 2.);
+        for (j, (a, b)) in [(-1., -1.), (1., -0.6), (0.8, 1.)].into_iter().enumerate() {
+            let (gx, gy, r) = (x + a * (rr + 22. * s), y + b * (rr + 10. * s), 16. * s * p);
+            if r > 0.5 {
+                let tr = format!("rotate({} {} {})", j * 20, f(gx), f(gy));
+                gn.push(svgr!(<g transform={tr} opacity={f(op)}>
+                    <path d={stj(gx, gy, r)} fill="#F2C94C" stroke="#fff" stroke-width={f(3. + 0.16 * r)} stroke-linejoin="round" paint-order="stroke" />
+                    <path d={stj(gx, gy, r * 0.5)} fill="#FFF7D6" />
+                </g>));
+            }
+        }
+    }
+    svgr!(<g>{marke}{gn}</g>)
+}

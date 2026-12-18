@@ -9,6 +9,7 @@ cd "$(dirname "$0")"
 NAMN=gissa-ljudet-liggande
 LIGG=1
 MIXSUF=-ljud
+INTRO=intro-ny   # mixintrot (Mix 10:s, "Gissa ljudet"), inte avsnittens "Kort i himlen" (Sanna 2026-12-18: "wrong intro")
 DELAR=(
   # del 1: djuren
   "ko|" "gris|" "far|" "hast|" "hona|" "anka|" "katt|" "hund|" "groda|" "mus|" "bi|" "uggla|"

@@ -31,7 +31,7 @@ if [ -n "$LIGG" ]; then
 fi
 sist() { [ "$1" = "$SISTA" ] && [ "$1" != bondgarden-samling ] && echo -sist; }   # den sista Shorten säger hej då (samlingen gör det alltid)
 kalla() {   # delens fil: $1 = ord, $2 = "" eller -en
-  if [ "$1" = intro ]; then echo intro/intro-med-jingel$2.mp4
+  if [ "$1" = intro ]; then echo ${INTRO:-intro}/intro-med-jingel$2.mp4
   elif [ "$1" = outro ]; then echo outro/outro$2.mp4
   elif [ -n "$LIGG" ]; then m=${1/bondgarden-samling/samling}; ls $R/produktion/youtube/shorts/gissa/*/$m/$m-liggande-mix$MIXSUF$(sist $1)$2.mp4   # samlingen ligger i bondgarden/samling/
   else echo $G/gissa-$1$2.mp4; fi
@@ -45,7 +45,7 @@ lufs() { ffmpeg -nostats -i "$1" -af ebur128 -f null - 2>&1 | grep -A3 Summary |
 T=.tmp; rm -rf $T; mkdir -p $T
 
 # introt med jingeln, som avsnitten (014 film/satt-ihop.sh): svenska jingel.m4a, engelska de första 9,9 s av format/jingel-en.m4a
-if [ -n "$LIGG" ]; then
+if [ -n "$LIGG" ] && [ -z "$INTRO" ]; then   # INTRO=<mapp>: ett färdigt intro-med-jingel(-en).mp4 där (Gissa ljudet: intro-ny/, mixintrot)
   JF="[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:9.9"
   ffmpeg -loglevel error -y -i intro/intro.mp4 -i $R/avsnitt/014-grona-traktorn/intro/jingel.m4a -filter_complex "$JF,apad[a]" \
     -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest intro/intro-med-jingel.mp4

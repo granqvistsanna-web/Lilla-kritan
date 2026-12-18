@@ -191,6 +191,32 @@ impl Rigg {
         p.nick = [n, nl]; p.strack -= 0.012 * n; p.bred += 0.006 * n; p.oron = [p.oron[0] + 8. * nl, p.oron[1] + 8. * nl];
         (f, p)
     }
+    /// skakaHuvud(f, p, tl, d, varv) i rigg-motor.js: lugnt fram och tillbaka (standard 2,5 varv på 2,6 s), blicken följer,
+    /// kroppen lutar högst 1,5°, öronen släpar 0,9 rad efter och lutar 6°
+    pub fn skaka_huvud(&self, f: &Ansikte, p: &Pose, tl: f64, d: f64, varv: f64) -> (Ansikte, Pose) {
+        let e = mjuk(kl(0., 1., tl / 0.35)) * mjuk(kl(0., 1., (d - tl) / 0.45));
+        let fas = 2. * PI * varv * kl(0., d, tl) / d;
+        let (sk, sl) = (e * fas.sin(), e * (fas - 0.9).sin());
+        let mut f = f.clone(); f.titt = [f.titt[0] + 9. * sk, f.titt[1] + 2. * e];
+        let mut p = p.clone();
+        p.skak = [sk, sl]; p.luta += 1.5 * sk; p.oron = [p.oron[0] + 6. * sl, p.oron[1] - 6. * sl];
+        (f, p)
+    }
+    /// ARMROR.peka(f, p, mal, k): armen på målets sida pekar mot mal (figurens ruta), höjden mellan HAND.peka (standard −30 … 40),
+    /// blicken dit, figuren lutar 1,5° åt det hållet. ponytail: synlig()/gömzonen räknas inte (Kanel har ingen GOM och 092 pekar lågt).
+    pub fn peka(&self, f: &Ansikte, p: &Pose, mal: [f64; 2], k: f64) -> (Ansikte, Pose) {
+        let i = if mal[0] < 512. { 0 } else { 1 };
+        let n = if i == 1 { "r" } else { "l" };
+        let [px, py] = par(&self.d["RIGG"][format!("arm-{n}")]);
+        let s = if i == 1 { 1. } else { -1. };
+        let (lo, hi) = self.d["HAND"]["peka"].as_array().map_or((-30., 40.), |a| (a[0].as_f64().unwrap_or(-30.), a[1].as_f64().unwrap_or(40.)));
+        let h = kl(lo, hi, (py - mal[1]).atan2((s * (mal[0] - px)).max(40.)).to_degrees());
+        let mut f2 = f.clone();
+        f2.titt = mix2(f.titt, [kl(-12., 12., (mal[0] - 512.) / 25.), kl(-6., 12., (mal[1] - 430.) / 25.)], k);
+        let (f2, mut p2) = self.satt(&f2, p, i, h, k);
+        p2.luta = p.luta + (if i == 1 { -1.5 } else { 1.5 }) * k;
+        (f2, p2)
+    }
     /// figurKort().nick: nicka 2 s från tl 0
     pub fn nick(&self, f: &Ansikte, p: &Pose, tl: f64) -> (Ansikte, Pose) {
         if (0. ..2.).contains(&tl) { self.nicka(f, p, tl, 1.6, 2.) } else { (f.clone(), p.clone()) }

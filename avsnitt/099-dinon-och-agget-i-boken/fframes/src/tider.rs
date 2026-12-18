@@ -49,6 +49,8 @@ pub const XP0: f64 = XN - 0.17;
 pub const XP1: f64 = 0.74;
 /// v2: lila dinon 15 % större (Sanna 2026-12-18: "make lila dino a bit larger"); hennes mått i tider och video skalas med STOR
 pub const STOR: f64 = 1.15;
+/// v2: när mammas fot landar i 26g, s in i raden (den saktar in före)
+pub const FOT_LAND: f64 = 0.9;
 pub const GRIPP: f64 = 0.17 * STOR;
 pub const DV: [f64; 2] = [BO.0 - 0.42, BO.1 + 0.32];
 pub const FERN: [f64; 2] = [0.8, 0.07];
@@ -244,6 +246,17 @@ impl Tider {
             klack, vag, pip, tal, bana, bl_, bant, s0, bak_, seg, hoppland, aggfyll, brofyll, vy, r }
     }
 
+    /// v2 (Sanna: "more anticipation on mama dino arriving"): mammas steg [tid, styrka 0–1], från ett tyst steg långt bort i 26e
+    /// till foten som landar i 26g. Samma tider som stegljuden i rader-v2.mjs; ringarna, skakningen och växterna följer dem.
+    pub fn mammas_steg(&self) -> [(f64, f64); 5] {
+        let (e, f, g) = (self.s("26e"), self.s("26f"), self.s("26g"));
+        [(f - 0.7, 0.15), (f + 0.3, 0.35), (f + 1.2, 0.55), (self.me("26f") + 1.4, 0.75), (g + FOT_LAND, 1.)].map(|(t, k)| (t.max(e), k))
+    }
+    /// hur mycket marken darrar vid t (0–1): en kort, mjuk stöt efter varje steg
+    pub fn darr(&self, t: f64) -> f64 {
+        self.mammas_steg().iter().map(|&(t0, k)| { let u = t - t0; if u < 0. || u > 0.6 { 0. } else { k * (-u * 7.).exp() * (2. * PI * 9. * u).sin() } }).sum()
+    }
+
     /// radens replik: början, slut
     pub fn ms(&self, id: &str) -> f64 { self.m(id) }
     pub fn me(&self, id: &str) -> f64 { self.m(id) + self.ln(id) }
@@ -370,8 +383,11 @@ impl Tider {
             let mot = mjuk((t - si - 0.35 - 0.08 * fi) / 0.45);
             let bx = rx - (0.06 + if i == 0 { 0.012 } else { 0. }) * tryck + 0.05 * mot;
             let skutt = |a: f64, h: f64| h * (PI * k01((t - a) / 0.4)).sin();
+            // v2 (Sanna: "better animation"): tyngd i skutten, sträcker sig i luften och trycks ihop lite när de landar
+            let tyngd = |a: f64| { let u = (t - a) / 0.4; if u > 0. && u < 1. { 0.25 * (PI * u).sin() } else if u >= 1. && u < 1.4 { -0.35 * (PI * (u - 1.) / 0.4).sin() } else { 0. } };
             let mut o = Liten { x: bx, y: 0., z: rz, oga, mun: Mun::Le, ..d };
             o.y = skutt(sb + 0.5 + 0.05 * fi, 0.02) + skutt(si + 0.35 + 0.08 * fi, 0.03);
+            o.str += tyngd(sb + 0.5 + 0.05 * fi) + tyngd(si + 0.35 + 0.08 * fi);
             // vila: var och en på sitt sätt, men inte när något händer
             let mut w = mjuk((t - bant[1] - 0.7) / 0.6) * (1. - mjuk((t - sb - 0.2) / 0.3))
                 + mjuk((t - sa - 0.8) / 0.6) * (1. - mjuk((t - sf - 0.2) / 0.3))
@@ -389,10 +405,11 @@ impl Tider {
                 let nos = bump(n0, n0 + 0.6, t, 0.15); let bort = bump(n0 + 0.6, n0 + 1.9, t, 0.2);
                 o.ned += 28. * nos; o.hg += BORT * bort; if bort > 0.5 { o.oga = Oga::Blund; } }
             // 26f: de lyfter huvudet vid första dunsen och piper glatt; 26g: ett glatt skutt när foten landar
-            if t > sf + 0.4 && t < sf + 1.5 { o.oga = Oga::Stor; }
-            if t > sf + 1.5 && t < sg { o.oga = Oga::Glad; o.hg += -6. * mjuk((t - sf - 1.5) / 0.3); if (t - sf - 1.6 - 0.1 * fi).abs() < 0.15 { o.mun = Mun::O; } }
-            o.y += skutt(sf + 1.6 + 0.1 * fi, 0.025) + skutt(sg + 0.8 + 0.08 * fi, 0.03);
-            if t > sg + 0.6 && t < sg + 1.5 { o.oga = Oga::Glad; }
+            if t > sf + 0.4 && t < sf + 1.9 { o.oga = Oga::Stor; }
+            if t > sf + 1.9 && t < sg { o.oga = Oga::Glad; o.hg += -6. * mjuk((t - sf - 1.9) / 0.3); if (t - sf - 2.0 - 0.1 * fi).abs() < 0.15 { o.mun = Mun::O; } }
+            o.y += skutt(sf + 2.0 + 0.1 * fi, 0.025) + skutt(sg + FOT_LAND + 0.2 + 0.08 * fi, 0.03);
+            o.str += tyngd(sf + 2.0 + 0.1 * fi) + tyngd(sg + FOT_LAND + 0.2 + 0.08 * fi);
+            if t > sg + FOT_LAND && t < sg + FOT_LAND + 0.9 { o.oga = Oga::Glad; }
             // 26j: de tassar fram till bladet, pickar i det i egen takt och tassar tillbaka efteråt
             let atit = self.atit;
             let fram = mjuk((t - atit[0] + 0.35) / 0.5) * (1. - mjuk((t - atit[1] - 0.05) / 0.5));

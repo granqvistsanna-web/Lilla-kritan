@@ -46,9 +46,10 @@ SAKER = {
     'buss': dict(delar=[{'fil': 'buss-rod/cut/buss-rod-v3.png', 'roll': 'kropp'}], hjulklipp=[[368, 691, 142], [1075, 691, 142]], riktning=1),
     # cykeln: bakhjulet i egen bild, framhjulet samma bild flyttad till främre navet; hjulen under ramen
     # Sannas Flow-bilder 2026-12-18 (Nano Banana 2.1): ögon i kod, mätta i bilden; tågets målade hjul rullar som cirklar ur bilden
+    # kluster=5: fem färggrupper i stället för tre, så att basfyllningen blir största gruppens färg och resten egna fläckar
     'anka': dict(delar=[{'fil': 'anka-v2/cut/anka-v2.png', 'roll': 'kropp'}], ogon=[[590, 140, 13]], riktning=1),
-    'bi': dict(delar=[{'fil': 'bi-v2/cut/bi-v2.png', 'roll': 'kropp'}], ogon=[[585, 420, 15]], ogonvita=True, riktning=1),
-    'tag': dict(delar=[{'fil': 'tag-v2/cut/tag-v2.png', 'roll': 'kropp'}], hjulklipp=[[227, 493, 112], [479, 492, 112], [722, 492, 110]], riktning=1),
+    'bi': dict(delar=[{'fil': 'bi-v2/cut/bi-v2.png', 'roll': 'kropp'}], ogon=[[585, 420, 15]], ogonvita=True, kluster=5, bas=[237, 173, 75], riktning=1),   # bas: biet har mer brunt än orange, men fylls orange och får ränderna som fläckar
+    'tag': dict(delar=[{'fil': 'tag-v2/cut/tag-v2.png', 'roll': 'kropp'}], hjulklipp=[[227, 493, 112], [479, 492, 112], [722, 492, 110]], kluster=5, riktning=1),
     'cykel': dict(delar=[{'fil': 'cykel-v2/cut/cykel-v2-hjul.png', 'roll': 'hjul', 'vrid': [237, 675], 'r': 168},
                          {'fil': 'cykel-v2/cut/cykel-v2-hjul.png', 'roll': 'hjul', 'vrid': [785, 675], 'dx': 548, 'r': 168},
                          {'fil': 'cykel-v2/cut/cykel-v2.png', 'roll': 'kropp'}], riktning=1),
@@ -132,9 +133,11 @@ def gor(namn, s):
     for _, i, syns, rgb in sorted(ytor, key=lambda x: (x[0], x[1])):
         px = rgb[syns].astype(np.float32)
         lab = cv2.cvtColor(px.reshape(-1, 1, 3).astype(np.uint8), cv2.COLOR_RGB2LAB).reshape(-1, 3).astype(np.float32)
-        k = 3 if len(px) > 3000 else 1
+        k = s.get('kluster', 3) if len(px) > 3000 else 1   # kluster=5: en bild i en enda del (biet, tåget), annars blandas färgerna
         _, lbl, _ = cv2.kmeans(lab, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 20, 1.0), 3, cv2.KMEANS_PP_CENTERS) if k > 1 else (0, np.zeros((len(px), 1), np.int32), 0)
         lbl = lbl.ravel(); huvud = np.bincount(lbl).argmax()
+        if s.get('bas') and k > 1:   # bas=[r, g, b]: basfyllningen är gruppen närmast den färgen i stället för den största
+            huvud = int(np.argmin([np.linalg.norm(np.median(px[lbl == c], axis=0) - s['bas']) if (lbl == c).any() else 1e9 for c in range(k)]))
         farg = np.median(px[lbl == huvud], axis=0)
         kon = storsta(syns)
         if kon is None: continue
