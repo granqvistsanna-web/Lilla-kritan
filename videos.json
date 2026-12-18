@@ -18485,7 +18485,11 @@
  },
  "091": {
   "name": "Leoparden bygger en lekplats i boken",
-  "status": "pagar"
+  "status": "granska",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/091-1218-0735.mp4",
+  "duration": 195.5,
+  "rendered": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))",
+  "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/boken.mp4"
  },
  "092": {
   "name": "Kritan överraskar med färger",
