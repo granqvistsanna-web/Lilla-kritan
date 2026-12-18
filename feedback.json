@@ -25022,5 +25022,95 @@
   "at": 1797609004678,
   "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
   "fixedAt": 1797613335348
+ },
+ "yw0p9ju8g4mxtc7qin": {
+  "ep": "091",
+  "time": "0:14",
+  "sec": 14,
+  "tags": [],
+  "note": "need to make better hat in flow, generate dog with hat and use with rig",
+  "fixed": false,
+  "at": 1797619462655,
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+ },
+ "22ybrsqmqkmxtc8qh3": {
+  "ep": "091",
+  "time": "0:54",
+  "sec": 54,
+  "tags": [],
+  "note": "put away phone behidn back",
+  "fixed": false,
+  "at": 1797619509255,
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+ },
+ "6mjv215j3kmxtc8zlf": {
+  "ep": "091",
+  "time": "0:59",
+  "sec": 59,
+  "tags": [],
+  "note": "malin comments on skopa before it shows",
+  "fixed": false,
+  "at": 1797619521075,
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+ },
+ "g0ovj0f9o1mxtc95h8": {
+  "ep": "091",
+  "time": "1:02",
+  "sec": 62,
+  "tags": [],
+  "note": "remove sparkle",
+  "fixed": false,
+  "at": 1797619528700,
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+ },
+ "bs4xhq7j4emxtc9r00": {
+  "ep": "091",
+  "time": "1:23",
+  "sec": 83,
+  "tags": [],
+  "note": "remove getting dirt at head",
+  "fixed": false,
+  "at": 1797619556592,
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+ },
+ "p0fdbou2ejmxtcb0h0": {
+  "ep": "091",
+  "time": "2:34",
+  "sec": 154,
+  "tags": [],
+  "note": "imporve wheels spinning",
+  "fixed": false,
+  "at": 1797619615524,
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+ },
+ "5rji39n3n6mxtcb6n0": {
+  "ep": "091",
+  "time": "2:38",
+  "sec": 158,
+  "tags": [],
+  "note": "remove sparkle",
+  "fixed": false,
+  "at": 1797619623516,
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+ },
+ "6dzomnsv0amxtcbihq": {
+  "ep": "091",
+  "time": "2:38",
+  "sec": 158,
+  "tags": [],
+  "note": "have kran fordon lyft in rutchkana",
+  "fixed": false,
+  "at": 1797619638878,
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+ },
+ "alrgliydq1mxtcbtgi": {
+  "ep": "091",
+  "time": "3:34",
+  "sec": 214,
+  "tags": [],
+  "note": "use stickers for numbers counting",
+  "fixed": false,
+  "at": 1797619653090,
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
  }
 }
