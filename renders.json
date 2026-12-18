@@ -1,14 +1,6 @@
 {
- "at": 1797636274,
+ "at": 1797636284,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797628931,
-   "start": 1797628931,
-   "slut": 1797628932,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797636272,
-   "start": 1797636272
+   "start": 1797636272,
+   "slut": 1797636284,
+   "kod": 0
   }
  ]
 }
