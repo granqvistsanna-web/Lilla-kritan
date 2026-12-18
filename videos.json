@@ -18825,11 +18825,11 @@
   "name": "Mix: Leka med djuren (utkast 2)"
  },
  "101": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1218-2357.mp4",
-  "duration": 249.1,
-  "rendered": "2026-12-18 23:57 (Rosa dinon som huvudfigur (Sanna 18/12). Mamma och syskonen är fortfarande de gamla gula korten tills mamma-sessionen är klar.)",
-  "file": "avsnitt/101-var-ar-mamma/storyboard/animatik.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0019.mp4",
+  "duration": 18.0,
+  "rendered": "2026-12-19 00:19 (gångprov: går in, stannar, äter, går vidare)",
+  "file": "assets/karaktarer/triceratopsen/prov/triceratopsen-gang.mp4",
   "status": "granska",
-  "name": "101 Var är mamma? (animatik)"
+  "name": "Triceratopsen: gång"
  }
 }
