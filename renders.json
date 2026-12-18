@@ -1,5 +1,5 @@
 {
- "at": 1797556901,
+ "at": 1797557102,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
@@ -7,14 +7,6 @@
    "koad": 1797547625,
    "start": 1797554753,
    "slut": 1797554839,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
-   "vad": "render",
-   "koad": 1797548160,
-   "start": 1797553681,
-   "slut": 1797553713,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "kort bit",
    "koad": 1797555674,
-   "start": 1797556533
+   "start": 1797556533,
+   "slut": 1797557102,
+   "kod": 0
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
