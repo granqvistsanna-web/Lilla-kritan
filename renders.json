@@ -1,5 +1,5 @@
 {
- "at": 1797554870,
+ "at": 1797554884,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
@@ -21,7 +21,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797548614,
-   "start": 1797554843
+   "start": 1797554843,
+   "slut": 1797554884,
+   "kod": 0
   },
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken --de",
@@ -43,14 +45,6 @@
    "koad": 1797551139,
    "start": 1797552703,
    "slut": 1797552738,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "förhandsvisning",
-   "koad": 1797551143,
-   "start": 1797551218,
-   "slut": 1797552269,
    "kod": 0
   },
   {
