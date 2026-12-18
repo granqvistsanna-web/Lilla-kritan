@@ -1,5 +1,5 @@
 {
- "at": 1797594967,
+ "at": 1797594969,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/hona/hona-liggande-mix-ljud.mp4",
    "vad": "render",
-   "koad": 1797594967
+   "koad": 1797594967,
+   "start": 1797594967
   }
  ]
 }
