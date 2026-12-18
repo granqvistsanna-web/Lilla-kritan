@@ -1,5 +1,5 @@
 {
- "at": 1797615173,
+ "at": 1797615175,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -126,6 +126,12 @@
    "start": 1797615151,
    "slut": 1797615172,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/skogen/bi/bi-liggande-mix-ljud.mp4",
+   "vad": "render",
+   "koad": 1797615174,
+   "start": 1797615174
   }
  ]
 }
