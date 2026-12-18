@@ -1,14 +1,6 @@
 {
- "at": 1797624685,
+ "at": 1797624835,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797615241,
-   "start": 1797615241,
-   "slut": 1797615509,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -93,7 +85,9 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1797624258,
-   "start": 1797624258
+   "start": 1797624258,
+   "slut": 1797624833,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -136,7 +130,8 @@
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
    "vad": "render",
-   "koad": 1797624652
+   "koad": 1797624652,
+   "start": 1797624833
   },
   {
    "text": "okänt jobb",
