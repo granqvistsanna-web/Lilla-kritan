@@ -1,5 +1,5 @@
 {
- "at": 1797576579,
+ "at": 1797576597,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797575772,
    "start": 1797575802,
    "slut": 1797575810,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "render",
-   "koad": 1797575784,
-   "start": 1797575784,
-   "slut": 1797575793,
    "kod": 0
   },
   {
@@ -114,7 +106,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797576485,
-   "start": 1797576485
+   "start": 1797576485,
+   "slut": 1797576597,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
