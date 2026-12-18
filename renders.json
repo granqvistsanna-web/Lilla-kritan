@@ -1,5 +1,5 @@
 {
- "at": 1797576609,
+ "at": 1797576611,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -132,7 +132,8 @@
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "render",
-   "koad": 1797576566
+   "koad": 1797576566,
+   "start": 1797576611
   },
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
