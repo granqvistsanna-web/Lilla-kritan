@@ -1,5 +1,5 @@
 {
- "at": 1797612277,
+ "at": 1797612285,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -126,6 +126,11 @@
    "start": 1797612101,
    "slut": 1797612276,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/bilderbok-outro",
+   "vad": "sätter ihop",
+   "koad": 1797612284
   }
  ]
 }
