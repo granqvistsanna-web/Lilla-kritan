@@ -1,5 +1,5 @@
 {
- "at": 1797580346,
+ "at": 1797580348,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -126,6 +126,12 @@
    "start": 1797580057,
    "slut": 1797580345,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797580345,
+   "start": 1797580346
   }
  ]
 }
