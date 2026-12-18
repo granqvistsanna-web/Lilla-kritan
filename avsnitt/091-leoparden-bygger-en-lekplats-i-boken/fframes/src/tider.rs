@@ -254,10 +254,13 @@ impl Tider {
             else if rad(&["21"]) { fg(self.tx, self.tz, Pose { flak: 42. * (1. - mjuk((tl - 0.6) / 1.2)), ..p0 }, (0.004 * (PI * k01((tl - 1.8) / 0.3)).sin(), 0.)) }
             else if rad(&["22"]) { let u = kor(t, r.s + 0.8, r.s + 3.0); fg(lerp(self.tx, STAKET[2][0], u), lerp(self.tz, STAKET[2][1], u), p0, broms(t, r.s + 3.0, 1.)) }
             else if staket(2) { Some(st(2)) } else { None };
-        // kranen: kikar in med bommen uppe och kroken som svänger, fäller bommen medan den kör in
-        o[3] = if rad(&["25"]) { fg(kik(3), 0., Pose { bom: 100. + 5. * vis * (t * 1.3).sin(), ned: 120. + 25. * vis * (t * 2.1).sin(), ..p0 }, broms(t, kb, -1.)) }
-            else if rad(&["26"]) { let u = kor(t, r.s + 0.2, r.s + 2.3); let f = 1. - mjuk((tl - 0.3) / 1.7); fg(lerp(KIK[3], 0.93, u), lerp(0., -0.05, u), Pose { bom: 100. * f, ned: 120. * f, ..p0 }, broms(t, r.s + 2.3, -1.)) }
-            else if rad(&["27"]) { let u = mjuk((tl - 0.1) / 1.6); fg(lerp(0.93, self.x27, u), -0.05, Pose { bom: 95. * u, ned: self.n27 * mjuk((tl - 1.7) / 1.0), ..p0 }, ingen) }
+        // kranen bär in rutschkanan (Sanna 2026-12-18 2:38): kikar in med rutschkanan i kroken strax över gräset (25), kör in med den (26),
+        // sänker ner den på gräset och bommen dippar, den är tung (23), håller i den medan Malin frågar (27)
+        let bar = self.n27 - 0.07 / PX;
+        o[3] = if rad(&["25"]) { fg(kik(3), -0.05, Pose { bom: 95. + 3. * vis * (t * 1.3).sin(), ned: bar + 8. * vis * (t * 2.1).sin(), ..p0 }, broms(t, kb, -1.)) }
+            else if rad(&["26"]) { let u = kor(t, r.s + 0.2, r.s + 2.3); fg(lerp(KIK[3], self.x27, u), -0.05, Pose { bom: 95., ned: bar, ..p0 }, broms(t, r.s + 2.3, -1.)) }
+            else if rad(&["23"]) { let ner = mjuk((tl - 0.1) / 0.95); fg(self.x27, -0.05, Pose { bom: 95. - 4. * bump(r.s + 0.9, r.s + 2.2, t, 0.3), ned: lerp(bar, self.n27, ner), ..p0 }, ingen) }
+            else if rad(&["27"]) { fg(self.x27, -0.05, Pose { bom: 95., ned: self.n27, ..p0 }, ingen) }
             else if rad(&["28"]) { let u = mjuk((tl - 0.4) / 1.8); fg(self.x27, -0.05, Pose { bom: lerp(95., 78., u), ned: lerp(self.n27, 0., u), ..p0 }, ingen) }
             else if rad(&["29"]) { let x = if tl < 1.6 { lerp(self.x27, self.x29a, mjuk((tl - 0.2) / 1.4)) } else { lerp(self.x29a, self.x29b, mjuk((tl - 1.9) / 1.1)) };
                 fg(x, -0.05, Pose { bom: 78., ned: 6. * (t * 3.).sin() * bump(r.s + 0.2, r.s + r.d, t, 0.4), ..p0 }, ingen) }
@@ -275,11 +278,11 @@ impl Tider {
         o
     }
 
-    /// rutschkanan (LYFT): på gräset (23–27), i kroken (27–30), sedan på ritningen. `kp` = krokens underkant om kranen syns
+    /// rutschkanan (LYFT): i kroken från att kranen kikar in (25) tills den står på ritningen (31); på gräset när kroken är nere (23, 27).
+    /// `kp` = krokens underkant om kranen syns
     pub fn rutsch_plats(&self, t: f64, kp: Option<[f64; 2]>) -> Option<[f64; 3]> {
-        if t < self.s("23") || t >= self.s("31") { return None; }
-        let fast = t >= self.s("27") + 2.7;
-        let Some(kp) = kp.filter(|_| fast) else { return Some([RV[0], SIDA, RV[1]]) };
+        if t < self.s("25") || t >= self.s("31") { return None; }
+        let kp = kp?;
         let z = lerp(RV[1], RK[1], mjuk((t - self.s("29") - 0.2) / 2.6));
         Some([kp[0] - racke()[0], (kp[1] - racke()[1]).max(SIDA), z])
     }
@@ -289,8 +292,8 @@ impl Tider {
     fn tussa(&self) -> Vec<Tuss> {
         let mut ut = vec![];
         let mut tuss = |t0: f64, x: f64, y: f64, z: f64, st: f64, liv: f64, farg: &'static str, dx: f64| ut.push(Tuss { t0, x, y, z, st, liv, farg, dx });
-        let korning: [(usize, &str, f64, f64); 16] = [(0, "09", 0.1, 1.5), (1, "g2", 0.1, 1.5), (2, "17", 0.1, 1.5), (3, "25", 0.1, 1.5), (0, "10", 0.2, 2.3), (0, "15", 0.8, 3.0), (1, "g3", 0.2, 2.3), (1, "g6", 0.9, 3.6), (2, "18", 0.2, 2.3), (2, "19", 0.3, 2.1), (2, "22", 0.8, 3.0),
-            (3, "26", 0.2, 2.3), (3, "27", 0.1, 1.7), (3, "29", 0.2, 1.6), (3, "29", 1.9, 3.0), (3, "31", 0.9, 3.0)];
+        let korning: [(usize, &str, f64, f64); 15] = [(0, "09", 0.1, 1.5), (1, "g2", 0.1, 1.5), (2, "17", 0.1, 1.5), (3, "25", 0.1, 1.5), (0, "10", 0.2, 2.3), (0, "15", 0.8, 3.0), (1, "g3", 0.2, 2.3), (1, "g6", 0.9, 3.6), (2, "18", 0.2, 2.3), (2, "19", 0.3, 2.1), (2, "22", 0.8, 3.0),
+            (3, "26", 0.2, 2.3), (3, "29", 0.2, 1.6), (3, "29", 1.9, 3.0), (3, "31", 0.9, 3.0)];
         for (n, id, a0, b0) in korning {
             let (a, b) = (self.s(id) + a0, self.s(id) + b0);
             let pos = |t: f64| self.fordon(t)[n].unwrap_or_default();
@@ -305,10 +308,14 @@ impl Tider {
             tuss(g[2] + 0.3, HOGX, SIDA + 0.03, HOGZ + 0.01, 0.06, 1.0, "jord", 0.); }
         for d in [0., 0.5, 1.0] { tuss(self.sand_in[0] + d, SL[0] + 0.1 - 0.07 * d, SIDA + 0.13, SL[1] - 0.01, 0.06, 1.1, "sand", -0.02); }
         for dx in [-0.2, 0.2] { tuss(self.land, SL[0] + dx, SIDA + 0.01, SL[1] + 0.02, 0.05, 1.0, "damm", dx * 0.15); }
+        // rutschkanan landar på gräset (23)
+        let l23 = self.s("23") + 1.05; tuss(l23, RV[0] - 0.12, SIDA + 0.01, RV[1] + 0.02, 0.06, 1.1, "damm", -0.03); tuss(l23, RV[0] + 0.1, SIDA + 0.01, RV[1] + 0.02, 0.06, 1.1, "damm", 0.03);
         let m30 = self.m("30") + 0.9; tuss(m30, RK[0] - 0.1, SIDA + 0.01, RK[1] + 0.02, 0.06, 1.1, "damm", -0.03); tuss(m30, RK[0] + 0.12, SIDA + 0.01, RK[1] + 0.02, 0.06, 1.1, "damm", 0.03);
         for l in [self.ak[1], self.ak2[1]] { for (i, dx) in [(0., -0.1), (1., 0.09), (2., -0.04), (3., 0.04), (4., 0.)] { tuss(l + 0.03 * i, SANDPLATS[0] + dx, SIDA + 0.08, SANDPLATS[1] + 0.004, 0.075, 1.1, "sand", 1.4 * dx); } }
-        // leken i sanden (rad 35): sand yr vid tassarna i takt med armarna
-        for i in 0..5 { let sd = if i % 2 == 0 { -1. } else { 1. }; tuss(self.s("35") + 0.5 + 0.4 * i as f64, SANDPLATS[0] + 0.085 * sd, SIDA + 0.06, SANDPLATS[1] + 0.006, 0.05, 0.8, "sand", 0.05 * sd); }
+        // leken i sanden (rad 35): varje tag kastar sand upp över kanten bredvid kroppen på tassens sida (bakom framkanten, inte på brädan), i takt med hund.rs (topp 0,7 + 0,4 i)
+        for i in 0..5 { let sd = if i % 2 == 0 { -1. } else { 1. }; let a = self.s("35") + 0.62 + 0.4 * i as f64;
+            tuss(a, SANDPLATS[0] + 0.14 * sd, SIDA + 0.16, SANDPLATS[1] + 0.006, 0.11, 0.85, "sand", 0.10 * sd);
+            tuss(a + 0.08, SANDPLATS[0] + 0.12 * sd, SIDA + 0.15, SANDPLATS[1] + 0.008, 0.075, 0.75, "sand", 0.07 * sd); }
         ut
     }
 }

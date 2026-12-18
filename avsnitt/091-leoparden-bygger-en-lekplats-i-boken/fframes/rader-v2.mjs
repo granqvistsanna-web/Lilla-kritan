@@ -31,10 +31,13 @@ const hund = (n, [x, z] = LUCKA, y = 0) => [n, x, z, y];
 const stat = id => V1.find(r => r.id === id).s;
 // hunden ringer: knapparna, tonen, ett kort svar i luren
 const RING = s0 => [['telefon/telefon-knapp-1', s0, 0.4], ['telefon/telefon-ton-1', s0 + 0.65, 0.35]];
-const ring = (id, efter, plats) => ({ id, d: 2.5, malin: [], ljud: [...RING(0.55), ['vov-ja/vov-ja-3', 1.75, 0.6]], st: { ...stat(efter), ritning: 0, sand: null, vy: 'halv', leo: hund('ringer', plats) } });
+// 3,2 s (förut 2,5): han hinner lägga telefonen bakom ryggen efter svaret (Sanna 2026-12-18 0:54)
+const ring = (id, efter, plats) => ({ id, d: 3.2, malin: [], ljud: [...RING(0.55), ['vov-ja/vov-ja-3', 1.75, 0.6]], st: { ...stat(efter), ritning: 0, sand: null, vy: 'halv', leo: hund('ringer', plats) } });
 // grävtaget: skopan ner (0,35), upp full (1,15), tömmer (2,0), räknat från radens början + 0,25 (Rader::m för tysta rader)
 export const GRAV = [0.35, 1.15, 2.0], NER = [0.2, 0.9, 1.9], SANDEN = 1.75;
 const GRAVTAG = [[F('gravskopa-grav'), 0.25 + GRAV[0] - 0.15, 0.55], [F('gravskopa-tom'), 0.25 + GRAV[2] + 0.05, 0.5]];
+// "Vem har …?": fordonet rullar in till kanten på 1,5 s; Malin frågar först när delen syns (Sanna 2026-12-18 0:59 "malin comments on skopa before it shows")
+const KIK = 1.5, kik = id => { const r = v1(id); return { ...r, d: r.d + KIK, malin: r.malin.map(([n, s]) => [n, s + KIK]), ljud: r.ljud.map(([f, s, ...x]) => [f, s + KIK, ...x]) }; };
 const pip = (s0, n, v = 0.3) => Array.from({ length: n }, (_, i) => ['backpip/backpip-1', s0 + 0.5 * i, v]);
 
 const RADER = [
@@ -49,24 +52,30 @@ const RADER = [
   { id: 't1', d: 0.5 + L('t1') + 3.3, malin: [M('t1', 0.5)], ljud: [], st: { ...stat('07'), ritning: 0, sand: null, vy: 'telefon', leo: hund('tittar'), kritan: 1 } },
   { id: 't2', d: 0.9 + L('t2') + 1.5, malin: [M('t2', 0.9)], ljud: [[FX('tindra', 3), 0.15, 0.5], ['vov-pip/vov-pip-1', 0.9 + L('t2') + 0.15, 0.7], [FX('hopp-mjuk', 2), 0.9 + L('t2') + 0.45, 0.35]],
     st: { ...stat('07'), ritning: 0, sand: null, vy: 'telefon', leo: hund('glad'), kritan: 0 } },
-  { id: 't3', d: 0.4 + L('t3') + 2.5, malin: [M('t3', 0.4)], ljud: [...RING(0.4 + L('t3') + 0.3), ['vov-babbel/vov-babbel-3', 0.4 + L('t3') + 1.45, 0.7]],
+  { id: 't3', d: 0.4 + L('t3') + 3.2, malin: [M('t3', 0.4)], ljud: [...RING(0.4 + L('t3') + 0.3), ['vov-babbel/vov-babbel-3', 0.4 + L('t3') + 1.45, 0.7]],
     st: { ...stat('07'), ritning: 0, sand: null, vy: 'halv', leo: hund('ringer') } },
   // ---- grävskopan ----
-  v1('08'), v1('09'), v1('10'), v1('11'), v1('12'),
+  v1('08'), kik('09'), v1('10'), v1('11'), v1('12'),
   tyst('13', 3.0, GRAVTAG), tyst('13b', 3.0, GRAVTAG),
-  v1('14', { ljud: [[F('gravskopa-grav'), 0.0, 0.5], ['duns/duns-1', 0.9, 0.5], ['vov-pip/vov-pip-2', 1.1, 0.7], ['vov-fniss/vov-fniss-1', 2.6, 0.7]] }),
+  // sista taget utan jordklumpen på hjälmen (Sanna 2026-12-18 1:23 "remove getting dirt at head"): han ser på och blir glad när skopan töms
+  v1('14', { ljud: [[F('gravskopa-grav'), 0.0, 0.5], [F('gravskopa-tom'), 0.55, 0.5], ['vov-pip/vov-pip-2', 0.85, 0.7]], st: { leo: hund('star') } }),
   v1('15'),
   // ---- gaffeltrucken ----
-  ring('r2', '15', LUCKA), v1('g1'), v1('g2'), v1('g3'), v1('g4'),
+  ring('r2', '15', LUCKA), v1('g1'), kik('g2'), v1('g3'), v1('g4'),
   tyst('g5', 3.0, [[F('gaffeltruck-lyft'), 0.25 + NER[0], 0.45], ['duns/duns-2', 0.25 + NER[2] + 0.05, 0.4]]),
   v1('g6'),
   // ---- lastbilen ----
-  ring('r3', 'g6', LUCKA), v1('16'), v1('17'), v1('18'),
+  ring('r3', 'g6', LUCKA), v1('16'), kik('17'), v1('18'),
   tyst('19', 2.7, pip(0.3, 4)),
   tyst('20', 3.5, [[F('lastbil-tipp'), 0.3, 0.5], ['sand/sand-1', 0.8, 0.55], ['sand/sand-2', 1.7, 0.55]]),
-  v1('21'), v1('22'), v1('23'),
+  v1('21'), v1('22'),
   // ---- kranen ----
-  ring('r4', '23', VID_RUTSCH), v1('24'), v1('25'), v1('26'), v1('27'),
+  // kranen bär in rutschkanan i kroken (Sanna 2026-12-18 2:38 "have kran fordon lyft in rutchkana"): den syns först när kranen kikar in (25),
+  // kör in med den (26) och sänker ner den på gräset, där Malin säger "Rutschkanan är så tung" (23, flyttad hit). Förut stod den redan på gräset i 23.
+  // Hunden står kvar vid lastbilen medan han ringer (r4) och går till rutschkanan i 24
+  ring('r4', '22', VID_RUTSCH), v1('24'), kik('25'), v1('26'),
+  v1('23', { d: 1.7 + L('23') + 1.6, malin: [M('23', 1.7)], ljud: [[F('kran-vinsch'), 0.1, 0.4, { langd: 1.0, fade: 0.3 }], ['duns/duns-2', 1.05, 0.4], ['vov-gullig/vov-gullig-5', 1.3, 0.7]] }),
+  v1('27', { ljud: [] }),
   tyst('28', 2.7, [[F('kran-vinsch'), 0.3, 0.45, { langd: 2.2, fade: 0.5 }]]),
   v1('29'),
   tyst('30', 2.6, [[F('kran-vinsch'), 0.2, 0.4, { langd: 1.0, fade: 0.3 }], ['duns/duns-2', 1.15, 0.45], ['glitter/glitter-1', 1.4, 0.5]]),
@@ -86,7 +95,7 @@ const RADER = [
 // (förut 0,42: den större rutschkanan stod bakom honom)
 // i sandlådan: mitt i lådan och framför kortet, framkanten (video.rs) skymmer fötterna (Sanna 2026-12-18 091-sandlada "dog is behind the sandlåda, should be inside it")
 for (const r of RADER) { const l = r.st.leo; if (l && l[1] === -0.42 && l[2] === 0.095) r.st = { ...r.st, leo: [l[0], ...SANDPLATS] }; }
-for (const r of RADER) { const l = r.st.leo; if (l && l[1] === 0.52) r.st = { ...r.st, leo: [l[0], 0.42, ...l.slice(2)] }; else if (l && l[1] === 0.42 && r.id > '22') r.st = { ...r.st, leo: [l[0], 0.3, ...l.slice(2)] }; }
+for (const r of RADER) { const l = r.st.leo; if (l && l[1] === 0.52) r.st = { ...r.st, leo: [l[0], 0.42, ...l.slice(2)] }; else if (l && l[1] === 0.42 && r.id > '22' && r.id !== 'r4') r.st = { ...r.st, leo: [l[0], 0.3, ...l.slice(2)] }; }
 let acc = 0; const RAD = RADER.map(r => { const s = acc; acc += r.d; return { id: r.id, s, d: r.d, malin: r.malin, ljud: r.ljud, vy: r.st.vy ?? null, st: r.st }; });
 const DURATION = acc;
 const v1data = JSON.parse(readFileSync(HAR + 'data/rader-v1.json', 'utf8'));

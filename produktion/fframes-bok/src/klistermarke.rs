@@ -1,8 +1,8 @@
-//! Klistermärkena ur verktyg/klistermarke.js (skillen klistermarken), bara det 072 använder: siffrorna på sitt ord
+//! Klistermärkena ur verktyg/klistermarke.js (skillen klistermarken), bara det 072 använder: siffrorna (1–4) på sitt ord
 //! (siffror() i boken.js: klistermarke(t, { x, y, d, t0, t1, siffra, tilt, ritFran })), med standardvärdena för resten
 //! (ljust gyllene platta, brun kritlinje, gung och gnistor på, ritSek 0,4). Ger SVG i skärmens px (#ov, 1920 × 1080).
 //! Siffran ritas med kritan_ritar::mat (draget mjukat och mätt som i webbläsaren) och ritfart; siffrorna 1–3 är ett drag var,
-//! så ritBanas glidning mellan strecken behövs inte. Inga bilder behövs.
+//! fyran två som ritas efter varandra (ritBanas glidning mellan strecken behövs inte). Inga bilder behövs.
 use crate::kritan_ritar::{mat, ritfart};
 use fframes::{Svgr, svgr};
 
@@ -23,13 +23,14 @@ const FALL_PX: f64 = 46.;
 const RIT: f64 = 0.4;
 const UT: f64 = 0.3;
 
-/// MARKE_SIFFROR 1–3 (godkända, samma banor som 063 och 065), i en 100 × 140-ruta; mitt = siffrans mitt i x
-fn siffran(n: u8) -> (&'static str, f64) {
+/// MARKE_SIFFROR 1–4 (1–3 godkända, samma banor som 063 och 065; 4 ur klistermarke.js, två streck), i en 100 × 140-ruta; mitt = siffrans mitt i x
+fn siffran(n: u8) -> (&'static [&'static str], f64) {
     match n {
-        1 => ("M30 38 L56 14 L56 128", 43.),
-        2 => ("M20 46 C20 6 88 4 86 46 C84 78 40 96 18 128 L90 128", 54.),
-        3 => ("M22 26 C44 4 90 12 82 44 C77 64 52 68 44 68 C62 68 92 76 86 102 C80 136 30 136 16 112", 53.),
-        _ => panic!("klistermarke: siffran {n} är inte porterad (bara 1–3)"),
+        1 => (&["M30 38 L56 14 L56 128"], 43.),
+        2 => (&["M20 46 C20 6 88 4 86 46 C84 78 40 96 18 128 L90 128"], 54.),
+        3 => (&["M22 26 C44 4 90 12 82 44 C77 64 52 68 44 68 C62 68 92 76 86 102 C80 136 30 136 16 112"], 53.),
+        4 => (&["M62 14 L16 92 L88 92", "M64 52 L64 130"], 52.),   // 091 räknar fordonen (Sanna 2026-12-18 3:34 "use stickers for numbers counting")
+        _ => panic!("klistermarke: siffran {n} är inte porterad (bara 1–4)"),
     }
 }
 
@@ -73,12 +74,18 @@ fn ramp(u: f64, r: f64) -> f64 {
 }
 
 /// Siffran som ritBana(drag, k, { t, attr }) för ett drag: strecket fram till k i vaxkritan (kritKorn); w = linjens bredd
-fn siffra_linje<'a>(drag: &str, n: u8, k: f64, t: f64, w: f64) -> Svgr<'a> {
-    let (m, [x0, y0, x1, y1]) = mat(&[drag.to_string()]);
-    let l = m[0].l;
-    let u = ramp(k, (0.3 / (l / 300.)).max(0.12).min(0.45));
+/// Flera drag ritas efter varandra (fyran): k delas på dragen efter längden
+fn siffra_linje<'a>(drag: &[&str], n: u8, k: f64, t: f64, w: f64) -> Svgr<'a> {
+    let (m, [x0, y0, x1, y1]) = mat(&drag.iter().map(|d| d.to_string()).collect::<Vec<_>>());
+    let lt: f64 = m.iter().map(|d| d.l).sum();
+    let u = ramp(k, (0.3 / (lt / 300.)).max(0.12).min(0.45));
     if u <= 0. { return Svgr::empty(); }
-    let off: f64 = format!("{:.4}", 1. - u).parse().unwrap();
+    let mut fore = 0.;
+    let streck: Vec<Svgr<'a>> = m.iter().map(|dr| { let l = dr.l; let ui = if m.len() == 1 { u } else { kl((u * lt - fore) / l) }; fore += l;
+        if ui <= 0. { return Svgr::empty(); }
+        let off: f64 = format!("{:.4}", 1. - ui).parse().unwrap();
+        svgr!(<path d={dr.d.clone()} fill="none" stroke={LINJE} stroke-width={f(w)} stroke-linecap="round" stroke-linejoin="round"
+            stroke-dasharray={format!("{l} {l}")} stroke-dashoffset={off * l} />) }).collect();
     let (p, q, sd) = (2. * w, 14. / w, 1 + (t * 6.).floor() as i64 % 97);
     let id = format!("mk-korn{n}-{}", sd - 1);
     svgr!(<g>
@@ -92,10 +99,7 @@ fn siffra_linje<'a>(drag: &str, n: u8, k: f64, t: f64, w: f64) -> Svgr<'a> {
                 <feComposite in="d" in2="m" operator="in" />
             </filter>
         </defs>
-        <g filter={format!("url(#{id})")}>
-            <path d={m[0].d.clone()} fill="none" stroke={LINJE} stroke-width={f(w)} stroke-linecap="round" stroke-linejoin="round"
-                stroke-dasharray={format!("{l} {l}")} stroke-dashoffset={off * l} />
-        </g>
+        <g filter={format!("url(#{id})")}>{streck}</g>
     </g>)
 }
 

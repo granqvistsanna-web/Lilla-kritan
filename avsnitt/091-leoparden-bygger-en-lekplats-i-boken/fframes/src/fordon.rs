@@ -151,8 +151,24 @@ impl Rigg {
             }
             _ => {}
         }
-        // hjulen rullar: pose.hjul = sträckan / radien
-        for w in &self.hjul { ut.push(bild(&self.hjulfil[w.fil], format!("translate({} {}) rotate({:.3}) translate({} {})", f1(w.cx + PAD), f1(w.cy + PAD), p.hjul * 180. / PI, f1(-w.cx), f1(-w.cy)))); }
+        // hjulen rullar: pose.hjul = sträckan / radien. Bilden ligger kvar still under (vita kanten och karossens flik i urklippet står still),
+        // däcket inuti klipps till en cirkel och vrids, med fem muttrar på navet så att det syns att hjulet rullar
+        // (Sanna 2026-12-18 2:34 "improve wheels spinning": hjulen är runda, så förut syntes bara flikarna snurra)
+        for (i, w) in self.hjul.iter().enumerate() {
+            let (cx, cy, fil) = (w.cx + PAD, w.cy + PAD, &self.hjulfil[w.fil]);
+            let id = format!("hjul-{}-{i}", self.namn);
+            let muttrar: Vec<Svgr<'a>> = (0..5).map(|k| { let a = 2. * PI * k as f64 / 5.;
+                fframes::svgr!(<circle cx={f1(cx + 0.21 * w.r * a.cos())} cy={f1(cy + 0.21 * w.r * a.sin())} r={f1(0.055 * w.r)} fill="#8E8E8E" />) }).collect();
+            ut.push(bild(fil, format!("translate({PAD} {PAD})")));
+            ut.push(fframes::svgr!(<g>
+                <defs><clipPath id={id.clone()}><circle cx={f1(cx)} cy={f1(cy)} r={f1(0.93 * w.r)} /></clipPath></defs>
+                <g clip-path={format!("url(#{id})")}><g transform={format!("rotate({:.3} {} {})", p.hjul * 180. / PI, f1(cx), f1(cy))}>
+                    {bild(fil, format!("translate({PAD} {PAD})"))}
+                    {muttrar}
+                    <circle cx={f1(cx)} cy={f1(cy)} r={f1(0.07 * w.r)} fill="#A6A6A6" />
+                </g></g>
+            </g>));
+        }
         let (w, h) = ((DW * SKALA).round(), (DH * SKALA).round());
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width={w} height={h} viewBox={format!("0 0 {DW} {DH}")}>{ut}</svg>)
     }

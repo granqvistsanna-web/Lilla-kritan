@@ -11,24 +11,13 @@ pub const HOJD: f64 = 0.30;
 pub const ENHET: f64 = HOJD / (kritan::hugo::FOTTER - kritan::hugo::TOPP);
 const STEG: StegTal = StegTal { luta: 4., boj: true };   // Hugos RORELSE (prövat mot JS i prov/hugo)
 
-/// bygghjälmen: vit papperskant, gul kupa med skuggad nederkant, kam och två åsar, en rundad skärm och glans, och en mörkare
-/// kritlinje runt formerna som sakerna har. Den kastar en svag skugga på pannan (Sanna 2026-12-18 0:12 "improve hat on dog head").
-pub fn hjalm<'a>() -> Svgr<'a> {
-    const KUPA: &str = "M338 290 C338 188 414 144 512 144 C610 144 686 188 686 290 Z";
-    const SKARM: &str = "M294 282 H730 A17 17 0 0 1 744 302 Q512 352 280 302 A17 17 0 0 1 294 282 Z";
-    fframes::svgr!(<g>
-        <ellipse cx="512" cy="330" rx="205" ry="26" fill="#7A4A12" opacity="0.2" />
-        <path d={format!("{KUPA} {SKARM}")} fill="#FFFDF6" stroke="#FFFDF6" stroke-width="24" stroke-linejoin="round" />
-        <path d={KUPA} fill="#F7C83C" />
-        <path d="M338 290 C338 262 343 238 352 218 Q512 266 672 218 C681 238 686 262 686 290 Z" fill="#EDB12C" opacity="0.6" />
-        <path d="M488 150 Q512 140 536 150 L540 286 L484 286 Z" fill="#E9A82A" />
-        <path d="M416 170 Q392 222 388 284 M608 170 Q632 222 636 284" fill="none" stroke="#E3A126" stroke-width="11" stroke-linecap="round" opacity="0.85" />
-        <path d={KUPA} fill="none" stroke="#D48F1D" stroke-width="7" stroke-linejoin="round" />
-        <path d={SKARM} fill="#F2B62F" stroke="#D48F1D" stroke-width="7" stroke-linejoin="round" />
-        <path d="M312 297 Q512 322 712 297" fill="none" stroke="#FBD667" stroke-width="9" stroke-linecap="round" opacity="0.9" />
-        <path d="M372 252 Q382 204 432 176" fill="none" stroke="#FFF3BF" stroke-width="14" stroke-linecap="round" opacity="0.85" />
-        <circle cx="366" cy="272" r="7" fill="#FFF3BF" opacity="0.85" />
-    </g>)
+/// bygghjälmen ur Flow (Sanna 2026-12-18 0:14 "make better hat in flow, generate dog with hat and use with rig"): hunden med hjälm
+/// (Nano Banana, `assets/karaktarer/hunden-hugo/premium/original/hugo-hjalm-flow.jpg`) ligger i riggens px, så hjälmen klipps ut
+/// där den sitter (media/hugo-hjalm.png, rutan 364–653 × 121–331) med vit kant bara där bakgrunden var. Ingen extra skugga: bilden har sin egen.
+pub fn hjalm<'a>(ctx: &fframes::FFramesContext<'a, '_>) -> Svgr<'a> {
+    match ctx.get_image("hugo-hjalm.png") {
+        Some(im) => fframes::svgr!(<image href={im.href()} x="364" y="121" width="289" height="210" />),
+        None => Svgr::empty() }
 }
 
 /// armUpp: armen i upp till grad (bakom kroppen), blandat med k
@@ -39,8 +28,8 @@ fn vinkar(f: &Ansikte, p: Pose, tl: f64, d: f64, i: usize, grad: f64) -> Pose {
     let mut p = arm_upp(f, p, i, k, grad + 13. * s); p.luta += if i == 1 { -1. } else { 1. } * k * (2. + 2. * s); p
 }
 
-/// Hundens ansikte och pose i t, och telefonen när han håller den: Some((mitten i riggens px, lutning i grader))
-pub fn hunden(rg: &Rigg, td: &Tider, t: f64, gang: Option<Gang>) -> (Ansikte, Pose, Option<([f64; 2], f64)>) {
+/// Hundens ansikte och pose i t, och telefonen när han håller den: Some((mitten i riggens px, lutning i grader, Some(opacitet) när den är bakom ryggen i armens lager))
+pub fn hunden(rg: &Rigg, td: &Tider, t: f64, gang: Option<Gang>) -> (Ansikte, Pose, Option<([f64; 2], f64, Option<f64>)>) {
     let i = td.rad_i(t); let r = &td.rad[i]; let id = r.id.as_str(); let tl = t - r.s;
     let n = td.leo(i).map_or("glad".to_string(), |l| l.namn);
     let m0 = r.malin.first().map_or(0.3, |m| m.1);
@@ -63,10 +52,15 @@ pub fn hunden(rg: &Rigg, td: &Tider, t: f64, gang: Option<Gang>) -> (Ansikte, Po
     match n.as_str() {
         "hej" => {
             if ["11", "19", "29", "g4"].contains(&id) { let k = bump(r.s + 0.2, slut(id) - 0.2, t, 0.3); p = arm_upp(&f, p, 1, k, 92.); min(&mut f, "jatteglad", 0.5 * k); blick(&mut f, -10., 3., k); }
-            else if id == "35" {   // leker i sanden: armarna i otakt, sanden yr (tider::tussa), små hopp
-                let k = bump(r.s + 0.3, slut(id) - 0.1, t, 0.25); let s = (2. * PI * 1.25 * (tl - 0.5)).sin();
-                p = arm_upp(&f, p, 0, k, 78. + 22. * s); p = arm_upp(&f, p, 1, k, 78. - 22. * s);
-                p.lyft += -14. * k * s.abs(); p.luta += 3. * k * s; min(&mut f, "jatteglad", k); }
+            else if id == "35" {   // gräver i sanden: tassarna skyfflar växelvis (92–128°, utanför GOM så tassarna syns), sanden kastas
+                // över kanten i varje tag (tider::tussa, toppen var 0,4 s från 0,7), en liten nick ner i varje tag, tittar ner i sanden,
+                // strålar till på fnisset (0,5 och 1,5) (Sanna 2026-12-18 3:38 "improve animation INSIDE sandlåda")
+                let k = bump(r.s + 0.25, slut(id) - 0.1, t, 0.25); let s = (2. * PI * 1.25 * (tl - 0.5)).sin();
+                p = arm_upp(&f, p, 0, k, 110. + 18. * s); p = arm_upp(&f, p, 1, k, 110. - 18. * s);
+                let tag = (2. * PI * 2.5 * (tl - 0.5)).cos();   // ner när en tass är nere, upp när den kastar
+                p.lyft += -6. * k * (0.5 - 0.5 * tag); p.sank += 8. * k * (0.5 + 0.5 * tag); p.luta += 5. * k * s;
+                blick(&mut f, 3. * s, 7., k); min(&mut f, "jatteglad", [0.5, 1.5].iter().map(|w| bump(r.s + w, r.s + w + 0.6, t, 0.12)).fold(0., f64::max));
+                p.oron = p.oron.map(|v| v + 0.5 * k * s.abs()); }
             else { p = vinkar(&f, p, if id == "03" { t - td.in_[1] + 0.1 } else { tl - m0 }, if id == "42" { 3.0 } else { 2.6 }, 0, if id == "42" { 110. } else { 86. }); }
         }
         // glad: han strålar till (blundar) när raden börjar och när Malin säger sin replik, annars öppna glada ögon
@@ -85,14 +79,21 @@ pub fn hunden(rg: &Rigg, td: &Tider, t: f64, gang: Option<Gang>) -> (Ansikte, Po
         // kritan ritar telefonen bredvid honom
         "tittar" => { let k = mjuk((tl - 0.6) / 0.5); p.rikt = 0.3 * k; blick(&mut f, 11., 1., k); min(&mut f, "nyfiken", k); p.oron = p.oron.map(|v| v + 0.4 * k); }
         // han ringer: telefonen mot örat, trycker (kn), tonen går fram och han pratar
+        // efter samtalet lägger han telefonen bakom ryggen, och i r2–r4 tar han fram den därifrån (Sanna 2026-12-18 0:54 "put away phone behind back")
         "ringer" => { let kn = if id == "t3" { m0 + td.ln(id) + 0.3 } else { 0.55 }; let prat = bump(r.s + kn + 1.1, r.s + kn + 2.0, t, 0.15);
-            p = arm_upp(&f, p, 1, 1., 125. + 3. * (t * 5.).sin() * prat); p.arm_y = -30.; tel = Some((TEL_ORA, -12.));
+            let bort = mjuk((t - slut(id) + 0.75) / 0.55).max(if id == "t3" { 0. } else { 1. - mjuk(tl / 0.45) });
+            let grad = lerp(125., BAK_GRAD, bort);
+            p = arm_upp(&f, p, 1, 1., grad + 3. * (t * 5.).sin() * prat); p.arm_y = -30. * (1. - bort);
+            tel = Some(if grad > 100. { let k = (125. - grad) / 25.; let q = tel_i_rigg(grad);
+                ([lerp(TEL_ORA[0], q[0], k), lerp(TEL_ORA[1], q[1], k)], lerp(-12., -6., k), None) } else { let k = (100. - grad) / (100. - BAK_GRAD);
+                // telefonen är större än kroppen döljer: den tonas bort medan den glider in bakom ryggen
+                ([lerp(TEL_ARM[0], BAK[0], k), lerp(TEL_ARM[1], BAK[1], k)], lerp(-6., 30., k), Some(1. - mjuk((k - 0.25) / 0.6))) });
             p.luta += 4.; blick(&mut f, 7., -2., 1. - prat); min(&mut f, "nyfiken", 0.7 * (1. - prat)); min(&mut f, "jatteglad", prat);
             p.lyft += -9. * prat * (2. * PI * 2.4 * (tl - kn)).sin().abs(); }
         // han ser på när fordonet jobbar (tysta rader)
-        "star" if ["13", "13b", "g5", "20"].contains(&id) => {
+        "star" if ["13", "13b", "14", "g5", "20"].contains(&id) => {
             p.rikt = -0.28; blick(&mut f, -11., 3., 1.); min(&mut f, "nyfiken", 0.5);
-            let klart = match id { "13" => td.tagen[0][2] + 0.25, "13b" => td.tagen[1][2] + 0.25, "g5" => td.land, _ => td.sand_in[0] + 0.3 };
+            let klart = match id { "13" => td.tagen[0][2] + 0.25, "13b" => td.tagen[1][2] + 0.25, "14" => td.tagen[2][2] + 0.25, "g5" => td.land, _ => td.sand_in[0] + 0.3 };
             min(&mut f, "jatteglad", bump(klart, klart + 1.0, t, 0.15)); p.lyft += hopp(klart, 20.); }
         _ => {}
     }
@@ -102,7 +103,7 @@ pub fn hunden(rg: &Rigg, td: &Tider, t: f64, gang: Option<Gang>) -> (Ansikte, Po
         "07" => { let k = 1. - mjuk(tl / 0.6); blick(&mut f, 9., -9., k); p.upp = 0.8 * k; }
         // telefonen är klar: han tittar på den, sträcker fram tassen när den hoppar till honom och håller upp den
         "t2" => { let (ut, har) = (mjuk((tl - 3.75) / 0.3), mjuk((tl - TEL_HOPP - TEL_FLYG) / 0.25)); p.rikt = 0.3 * (1. - har); blick(&mut f, 11., 1., 1. - har);
-            p = arm_upp(&f, p, 1, ut, lerp(62., 104., har)); if tl >= TEL_HOPP + TEL_FLYG { tel = Some((tel_i_rigg(104.), -6.)); } p.lyft += hopp(r.s + TEL_HOPP + TEL_FLYG, 16.); }
+            p = arm_upp(&f, p, 1, ut, lerp(62., 104., har)); if tl >= TEL_HOPP + TEL_FLYG { tel = Some((tel_i_rigg(104.), -6., None)); } p.lyft += hopp(r.s + TEL_HOPP + TEL_FLYG, 16.); }
         // rutschkanan: tar sats uppe på plattformen, åker bakåtlutad med tassarna i luften, landar mjukt i sanden
         "34" | "43" => { let [a, b] = if id == "34" { td.ak } else { td.ak2 }; let (sats, u, nere) = (mjuk((tl - 0.15) / 0.5), k01((t - a) / (b - a)), t - b);
             let aker = bump(a, a + 0.62 * (b - a), t, 0.12);
@@ -125,6 +126,10 @@ pub const TEL_FLYG: f64 = 0.45;
 
 /// telefonen i höger tass: mitten strax utanför tassen i hugo-arm-r.png (riggens px), storleken mot telefon.png
 const TEL_ARM: [f64; 2] = [866., 626.];
+/// armen bakom kroppen med telefonen (GOM 26–80°: tassen syns inte)
+const BAK_GRAD: f64 = 70.;
+/// där telefonen ligger bakom ryggen, i armens px: in mot axeln, bakom kroppen
+const BAK: [f64; 2] = [AXEL[0] - 40., AXEL[1] - 10.];
 const AXEL: [f64; 2] = [809., 574.];   // hugo.rs RIGG_ARM[1]
 pub const TEL_S: f64 = 240. / 572.;
 /// mot örat när han ringer: framför öronlappen, tassen (armen i 125°) kommer upp bakom telefonens nedre kant

@@ -12,6 +12,7 @@ use kritan::bild::{self, skarm, v};
 use kritan::figur::FigurKort;
 use kritan::hugo::{self, Plats, Tillagg};
 use kritan::kamera::{Kam, Kamera, Skarpa, V3, VyVal};
+use kritan::klistermarke::{Marke, klistermarke};
 use kritan::kritan_ritar::{self as kr, Kritan, Ruta, glimt};
 use kritan::ljud::{self, Ljud};
 use kritan::ljus::hex;
@@ -260,9 +261,8 @@ impl Boken {
         s[self.sand_fram].visible = s[self.sand].visible;
         { let kp = fo[3].map(|g| td.rigg[3].krok(g.x, &g.pose)); let p = td.rutsch_plats(t, kp); s[self.lyft].visible = p.is_some();
           if let Some(p) = p { s[self.lyft].position = v3(p[0], p[1], p[2]); } }
-        // siffrorna över fordonen (rad 36)
-        for (i, &k) in self.siffror.iter().enumerate() { let a = td.m("36") + td.tal()[i]; let on = r.id == "36" && t >= a; s[k].visible = on;
-            if on { s[k].position = v3(STAKET[i][0] + if i == 0 { 0.12 } else { 0. }, SIDA + 0.42, STAKET[i][1] + 0.12); s[k].scale = Vec3::splat(reser((t - a) / 0.35).max(0.01) as f32); } }
+        // siffrorna över fordonen (rad 36) är klistermärken i överlägget (se nedan), inte 3D-siffror
+        for &k in &self.siffror { s[k].visible = false; }
         // hunden (och det som hör till honom i överlägget: tankebubblan, telefonen)
         let mut ov: Vec<Svgr<'a>> = vec![];
         let lp = td.leo_plats(t);
@@ -274,8 +274,8 @@ impl Boken {
             let dirv = (mal - pos).normalize(); let d = (hp + vec3(0., (HOJD / 2.) as f32, 0.) - pos).dot(dirv); let d = if d == 0. { 3. } else { d };
             let px = HEIGHT as f64 / 2. / (d as f64 * (c.fov.to_radians() / 2.).tan()) * ENHET;
             let (f, po, tel) = hund::hunden(&self.rigg, td, t, gang);
-            let lagg = |pl: Plats| match (pl, tel) { (Plats::SistIKropp, Some((c, v))) => fframes::svgr!(<g>{hund::hjalm()}{hund::telefon_i_tassen(ctx, c, v)}</g>),
-                (Plats::SistIKropp, None) => hund::hjalm(), _ => Svgr::empty() };
+            let lagg = |pl: Plats| match (pl, tel) { (Plats::SistIKropp, Some((c, v, None))) => fframes::svgr!(<g>{hund::hjalm(ctx)}{hund::telefon_i_tassen(ctx, c, v)}</g>),
+                (Plats::SistIKropp, _) => hund::hjalm(ctx), (Plats::Arm(1), Some((c, v, Some(op)))) => fframes::svgr!(<g opacity={format!("{op:.3}")}>{hund::telefon_i_tassen(ctx, c, v)}</g>), _ => Svgr::empty() };
             // riggens px → bild (figurKort: origo i fötterna, x från 512)
             let rp = |q: [f64; 2]| skarm(&kamera, v3(p[0] + (q[0] - 512.) * ENHET, p[1] + (hugo::FOTTER - q[1]) * ENHET, p[2]));
             if r.id == "05" || r.id == "06" || r.id == "07" { ov.push(drom::bubbla(ctx, &self.drom, t, rp([655., 215.]))); }
@@ -284,14 +284,12 @@ impl Boken {
               if t >= self.tel_klar && u < 1. { let a = tel_affin(&kamera); let c0 = [a[0] * drom::TEL_W / 2. + a[4], a[3] * drom::TEL_H / 2. + a[5] + 3. * (t * 2.2).sin()];
                 let c1 = rp(hund::tel_i_rigg(104.)); let m = mjuk(u); let pop = 1. + 0.12 * (PI * k01((t - self.tel_klar) / 0.35)).sin();
                 ov.push(drom::telefon(ctx, [lerp(c0[0], c1[0], m), lerp(c0[1], c1[1], m) - 110. * (PI * u).sin()], lerp(a[0] * pop, px * hund::TEL_S, m), -6. * m)); }
-              if let (Some((c, _)), Some(ton)) = (tel, hund::ring_ton(td, ri)) { ov.push(drom::ringer(rp([c[0] + 30., c[1] - 120.]), px * 1.5, t - ton)); } }
+              if let (Some((c, _, None)), Some(ton)) = (tel, hund::ring_ton(td, ri)) { ov.push(drom::ringer(rp([c[0] + 30., c[1] - 120.]), px * 1.5, t - ton)); } }
             let svg = hugo::rita(ctx, &f, &po, px, t, &Tillagg { lagg: &lagg, byt_ben: [false, false] });
             self.figur.satt(&mut s, ctx, svg, TON, 1.);
-            // jordklumpen på hjälmen
-            let [a, b, c2, d2] = td.klump; let on = t >= a && t < d2; s[self.klump].visible = on;
-            if on { let (w, ut) = (k01((t - a) / (b - a)), k01((t - c2) / (d2 - c2)));
-                s[self.klump].position = v3(p[0] + 0.01 + 0.12 * ut, p[1] + HJALM + 0.3 * (1. - w * w) - 0.3 * ut * ut, p[2] + 0.004); s[self.klump].rotation = Quat::from_rotation_z((2. * ut) as f32); }
-        } else { s[self.klump].visible = false; }
+        }
+        // jordklumpen på hjälmen är borta (Sanna 2026-12-18 1:23 "remove getting dirt at head")
+        s[self.klump].visible = false;
         // kontaktskuggan: krymper och tonar när han hoppar eller står högt
         { let ks = self.kontakt; match lp { Some((p, _)) => { let hh = p[1] - SIDA; let k = if hh < -0.01 { 0. } else { 1. - k01((hh - 0.002) / 0.08) };
             s[ks].visible = k > 0.02; s[ks].position = v3(p[0], SIDA + 0.0009, p[2] + 0.004); s[ks].scale = Vec3::splat((0.6 + 0.4 * k) as f32);
@@ -304,16 +302,15 @@ impl Boken {
             s[m].rotation = Quat::from_rotation_z((0.6 * u + tu.x * 10.) as f32);
             if let Some(mm) = s[m].material_mut() { mm.color = hex(match tu.farg { "jord" => "#A97E58", "sand" => "#F0D896", _ => "#EADFC6" });
                 mm.opacity = (0.85 * (PI * (u * 3.).min(1.)).sin() * (1. - mjuk((u - 0.45) / 0.55))) as f32; } } }
-        // glittret: varje träd blinkar till lugnt var 5–7:e sekund, på ett nytt ställe i kronan varje gång
-        for (i, (&id, &(x, z, h))) in self.glitter.iter().zip(TRAD.iter()).enumerate() {
-            let per = 5.0 + 0.37 * i as f64 * 1.9 % 2.0; let fas = t / per + 0.29 * i as f64; let (n, u) = (fas.floor(), (fas.fract() * per) / 0.9);
-            if !(0. ..1.).contains(&u) { s[id].visible = false; continue; }
-            let r = |k: f64| ((n * 12.9898 + i as f64 * 78.233 + k * 37.719).sin() * 43758.5453).fract().abs();
-            let st = 0.075 * (PI * u).sin() * (0.8 + 0.4 * r(3.));
-            s[id].visible = true; s[id].position = v3(x + (r(1.) - 0.5) * 0.44 * h, SIDA + h * (0.58 + 0.24 * r(2.)), z + 0.015);
-            s[id].scale = Vec3::splat(st as f32); s[id].rotation = Quat::from_rotation_z((0.5 * u + r(4.)) as f32); }
+        // glittret i trädkronorna är borta (Sanna 2026-12-18 1:02 och 2:38 "remove sparkle")
+        for &id in &self.glitter { s[id].visible = false; }
         // överlägget: kritan, glimtarna och kritringen
         ov.push(self.kritan.rita(ctx, t));
+        // räkningen (rad 36): ett klistermärke över varje fordon på sitt tal (Sanna 2026-12-18 3:34 "use stickers for numbers counting")
+        if r.id == "36" { for i in 0..4 { let a = td.m("36") + td.tal()[i];
+            let q = v3(STAKET[i][0] + if i == 0 { 0.12 } else { 0. }, SIDA + 0.42, STAKET[i][1] + 0.12);
+            let ([x, y], [_, y2]) = (skarm(&kamera, q), skarm(&kamera, q + vec3(0., 0.15, 0.)));
+            ov.push(klistermarke(t, &Marke { x, y, d: (y - y2).abs(), t0: a, t1: td.slut("36"), siffra: i as u8 + 1, tilt: [-5., 4., -4., 5.][i], rit_fran: -0.12 })); } }
         for (t0, p, rr, n) in [(td.sandlada, v3(SL[0], SIDA + 0.08, SL[1]), 90., 4),
             (s_("30") + 1.4, v3(RK[0], SIDA + 0.2, RK[1]), 110., 4), (s_("32") + 0.1, v3(-0.1, SIDA + 0.15, 0.1), 160., 5)] {
             ov.push(glimt(t, t0, skarm(&kamera, p), rr, n, 44.)); }
