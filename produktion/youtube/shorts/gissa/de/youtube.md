@@ -79,7 +79,7 @@ Abonniert Kleine Kreide und entdeckt neue kleine Geschichten für die Kleinsten.
 
 ## Schema (Sanna 2026-12-17: "schedule them")
 
-Varannan dag kl. 17:00 från 19 dec 2026 till 23 feb 2027, 34 Shorts. Traktorn, brandbilen, hunden och cykeln tidigt (bäst på svenska och engelska), snögubben i vintern, löven, blomman och glassen sist. Spellistan per tema skapas på kanalen före första uppladdningen.
+Varannan dag kl. 17:00 från 19 dec 2026 till 23 feb 2027, 34 Shorts. **Läge 18 dec 2026:** 1–27 schemalagda (18–27 laddades upp 18/12, länkarna avlästa i Studio samma dag). 28–34 väntar: Kleine Kreide nådde dagsgränsen 18/12. Traktorn, brandbilen, hunden och cykeln tidigt (bäst på svenska och engelska), snögubben i vintern, löven, blomman och glassen sist. Spellistan per tema skapas på kanalen före första uppladdningen.
 
 | # | Publiceras | Id | Fil | Spellista | Länk |
 |---|---|---|---|---|---|
@@ -100,16 +100,16 @@ Varannan dag kl. 17:00 från 19 dec 2026 till 23 feb 2027, 34 Shorts. Traktorn, 
 | 15 | 16/1 2027 17:00 | gissa-gris-de | `bondgarden/gris/gris-staende-de.mp4` | Rate mal! Bauernhof | https://youtube.com/shorts/RxCBEEuuZ9U |
 | 16 | 18/1 2027 17:00 | gissa-buss-de | `fordon/buss/buss-staende-de.mp4` | Rate mal! Fahrzeuge | https://youtube.com/shorts/IjSSWAk5c7U |
 | 17 | 20/1 2027 17:00 | gissa-gunga-de | `lekplatsen/gunga/gunga-staende-de.mp4` | Rate mal! Spielplatz | https://youtube.com/shorts/02ZhYUMHtwc |
-| 18 | 22/1 2027 17:00 | gissa-ekorre-de | `skogen/ekorre/ekorre-staende-de.mp4` | Rate mal! Wald |  |
-| 19 | 24/1 2027 17:00 | gissa-hast-de | `bondgarden/hast/hast-staende-de.mp4` | Rate mal! Bauernhof |  |
-| 20 | 26/1 2027 17:00 | gissa-flygplan-de | `fordon/flygplan/flygplan-staende-de.mp4` | Rate mal! Fahrzeuge |  |
-| 21 | 28/1 2027 17:00 | gissa-rutschkana-de | `lekplatsen/rutschkana/rutschkana-staende-de.mp4` | Rate mal! Spielplatz |  |
-| 22 | 30/1 2027 17:00 | gissa-igelkott-de | `skogen/igelkott/igelkott-staende-de.mp4` | Rate mal! Wald |  |
-| 23 | 1/2 2027 17:00 | gissa-katt-de | `bondgarden/katt/katt-staende-de.mp4` | Rate mal! Bauernhof |  |
-| 24 | 3/2 2027 17:00 | gissa-bat-de | `fordon/bat/bat-staende-de.mp4` | Rate mal! Fahrzeuge |  |
-| 25 | 5/2 2027 17:00 | gissa-sandlada-de | `lekplatsen/sandlada/sandlada-staende-de.mp4` | Rate mal! Spielplatz |  |
-| 26 | 7/2 2027 17:00 | gissa-mus-de | `skogen/mus/mus-staende-de.mp4` | Rate mal! Wald |  |
-| 27 | 9/2 2027 17:00 | gissa-hink-de | `lekplatsen/hink/hink-staende-de.mp4` | Rate mal! Spielplatz |  |
+| 18 | 22/1 2027 17:00 | gissa-ekorre-de | `skogen/ekorre/ekorre-staende-de.mp4` | Rate mal! Wald | https://youtube.com/shorts/8FRhBA8mAgA |
+| 19 | 24/1 2027 17:00 | gissa-hast-de | `bondgarden/hast/hast-staende-de.mp4` | Rate mal! Bauernhof | https://youtube.com/shorts/byWfgQQl6b8 |
+| 20 | 26/1 2027 17:00 | gissa-flygplan-de | `fordon/flygplan/flygplan-staende-de.mp4` | Rate mal! Fahrzeuge | https://youtube.com/shorts/Eg3wKjjnXOY |
+| 21 | 28/1 2027 17:00 | gissa-rutschkana-de | `lekplatsen/rutschkana/rutschkana-staende-de.mp4` | Rate mal! Spielplatz | https://youtube.com/shorts/XP74owBmQ0s |
+| 22 | 30/1 2027 17:00 | gissa-igelkott-de | `skogen/igelkott/igelkott-staende-de.mp4` | Rate mal! Wald | https://youtube.com/shorts/eWO1nID47x8 |
+| 23 | 1/2 2027 17:00 | gissa-katt-de | `bondgarden/katt/katt-staende-de.mp4` | Rate mal! Bauernhof | https://youtube.com/shorts/Toszzj4Bck4 |
+| 24 | 3/2 2027 17:00 | gissa-bat-de | `fordon/bat/bat-staende-de.mp4` | Rate mal! Fahrzeuge | https://youtube.com/shorts/8KKjo0eTLDc |
+| 25 | 5/2 2027 17:00 | gissa-sandlada-de | `lekplatsen/sandlada/sandlada-staende-de.mp4` | Rate mal! Spielplatz | https://youtube.com/shorts/dZd3ZzvUePI |
+| 26 | 7/2 2027 17:00 | gissa-mus-de | `skogen/mus/mus-staende-de.mp4` | Rate mal! Wald | https://youtube.com/shorts/yiRp7v9O1MY |
+| 27 | 9/2 2027 17:00 | gissa-hink-de | `lekplatsen/hink/hink-staende-de.mp4` | Rate mal! Spielplatz | https://youtube.com/shorts/Pj7yeJto0Oo |
 | 28 | 11/2 2027 17:00 | gissa-groda-de | `skogen/groda/groda-staende-de.mp4` | Rate mal! Wald |  |
 | 29 | 13/2 2027 17:00 | gissa-gungbrada-de | `lekplatsen/gungbrada/gungbrada-staende-de.mp4` | Rate mal! Spielplatz |  |
 | 30 | 15/2 2027 17:00 | gissa-bi-de | `skogen/bi/bi-staende-de.mp4` | Rate mal! Wald |  |

@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 052 Das Zebra zieht sich an
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-052-de.mp4` (4:23). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (färgstrimman, "Warm anziehen!", "4 min"). Uppladdad och offentlig 13 dec 2026: https://youtu.be/wr7kCLBrOWc. **Miniatyren är en automatisk bild ur filmen** tills kanalen är telefonverifierad, byt sedan till filen.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-052-de.mp4` (4:23). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png` (Flow-bilden, "Warm anziehen!", "4 min"), uppe på YouTube sedan 18 dec 2026; den förra var `thumbnail/miniatyr-strimma-de.png`. Uppladdad och offentlig 13 dec 2026: https://youtu.be/wr7kCLBrOWc.
 
 En bilderbok utan sång (Kleine Tiergeschichten): Mama (ElevenLabs) berättar och zebran svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 

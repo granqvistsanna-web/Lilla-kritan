@@ -34,6 +34,12 @@ Alle Geschichten sind selbst gemacht. Neue Folgen kommen regelmäßig.
 - Banner: `kanalbanner.png` (2560×1440). Renderas med `node verktyg/youtube-kanal.mjs produktion/youtube/kanal-de "kleine kreide"`.
 - Profilbild och vattenstämpel: samma som lilla kritan (`../kanal/`).
 
+## Läge 18 dec 2026
+
+- Flow-miniatyrerna ligger på 052 och 055.
+- **Dagsgränsen nådd 18/12** (Rate mal! 18–27 laddades upp tidigare samma dag). Väntar på uppladdning, i den här ordningen: 076-de (20 dec 09:00, måste upp senast 19/12), 020-de 22/12, 024-de 29/12, 021-de 31/12, 056-de 3/1, 060-de 5/1, 049-de 7/1, alla 09:00, spellistor Alle Folgen + Kleine Tiergeschichten (076: Geschichten aus dem Pop-up-Buch). Sedan Rate mal! 28–34 (11–23 feb, `produktion/youtube/shorts/gissa/de/youtube.md`). Texterna är putsade med tysk-putsning 18/12 (inga ändringar), miniatyrerna finns. Huvudtiteln i `de/youtube.md` används, inte sökordsförslaget.
+- Direktlänken `studio.youtube.com/video/<id>/edit` ger "Hoppsan" när en annan kanal är aktiv i Chrome; öppna videon genom att klicka i `…/channel/UCfMCEVQQx9KNGpcgjaOSPLw/videos/upload` i stället.
+
 ## Uppladdade filmer
 
 | Film | Publiceras | Länk | Miniatyr |
@@ -41,9 +47,9 @@ Alle Geschichten sind selbst gemacht. Neue Folgen kommen regelmäßig.
 | 064 Winter im Buch | 14 dec 2026 09:00 | https://youtu.be/lO4t9GvLcbI | `avsnitt/064-vintern-i-boken/thumbnail/miniatyr-bok-de.png`, uppladdad 13 dec 2026 |
 | 065 Frühling im Buch | 28 feb 2027 09:00 | https://youtu.be/KZrpmyW9Bic | `avsnitt/065-varen-i-boken/thumbnail/miniatyr-bok-de.png`, uppladdad 13 dec 2026 |
 | 077 Wir melken die Kuh | offentlig 13 dec 2026 | https://youtu.be/33viLaITRjw | `avsnitt/077-leoparden-mjolkar-kon-i-boken/thumbnail/miniatyr-bok-de.png`, uppladdad 13 dec 2026 |
-| 052 Das Zebra zieht sich an | offentlig 13 dec 2026 | https://youtu.be/wr7kCLBrOWc | `avsnitt/052-zebran-klar-pa-sig/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
+| 052 Das Zebra zieht sich an | offentlig 13 dec 2026 | https://youtu.be/wr7kCLBrOWc | `avsnitt/052-zebran-klar-pa-sig/thumbnail/flow/miniatyr-strimma-de.png`, bytt 18 dec 2026 (förut `thumbnail/miniatyr-strimma-de.png`) |
 | 054 Das Lamm badet | offentlig 13 dec 2026 | https://youtu.be/ZeqA_OsLOtQ | `avsnitt/054-lammet-badar/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
-| 055 Der Fuchs putzt sich die Zähne | offentlig 13 dec 2026 | https://youtu.be/vR6Ue7U6I9U | `avsnitt/055-raven-borstar-tanderna/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
+| 055 Der Fuchs putzt sich die Zähne | offentlig 13 dec 2026 | https://youtu.be/vR6Ue7U6I9U | `avsnitt/055-raven-borstar-tanderna/thumbnail/flow/miniatyr-strimma-de.png`, bytt 18 dec 2026 (förut `thumbnail/miniatyr-strimma-de.png`) |
 | 057 Die Katze wäscht sich die Pfoten | offentlig 13 dec 2026 | https://youtu.be/cqwvdlZNutY | `avsnitt/057-katten-tvattar-handerna/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
 | 023 Der Bär wäscht sich die Pfoten | schemalagd 27 dec 2026 09:00 | https://youtu.be/Q2dAxoLrlLg | `avsnitt/023-bjornen-tvattar-handerna/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
 | 063 Herbst im Buch | offentlig 15 dec 2026 | https://youtu.be/agAOYNkG5ZI | `avsnitt/063-hosten-i-boken/thumbnail/miniatyr-bok-de.png`, uppladdad 15 dec 2026 |
