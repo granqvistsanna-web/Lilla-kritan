@@ -1,5 +1,5 @@
 {
- "at": 1797552973,
+ "at": 1797552999,
  "jobb": [
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
@@ -152,6 +152,11 @@
    "vad": "render",
    "koad": 1797552792,
    "start": 1797552972
+  },
+  {
+   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
+   "vad": "kort bit",
+   "koad": 1797552999
   }
  ]
 }
