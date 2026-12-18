@@ -17135,7 +17135,7 @@
  },
  "067-de": {
   "name": "067 Grodan och badbollen i boken (tyska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-titta-en-bok",
@@ -17403,7 +17403,11 @@
     "[warm] Tschüss, kleiner Frosch! Bis bald!"
    ]
   ],
-  "manusAt": "2026-12-15 15:17"
+  "manusAt": "2026-12-15 15:17",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/067-de-1218-0342.mp4",
+  "duration": 285.0,
+  "rendered": "2026-12-18 03:42 (Tyska, full kvalitet: Mamas röst, rad 05 och 49–53 omtagna, −14,4 LUFS)",
+  "file": "avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-de.mp4"
  },
  "068-de": {
   "name": "068 Musen och moroten i boken (tyska)",
