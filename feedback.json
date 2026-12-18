@@ -25178,8 +25178,9 @@
   "sec": 218,
   "tags": [],
   "note": "imporve animation INSIDE sandlåda",
-  "fixed": false,
+  "fixed": true,
   "at": 1797624410878,
-  "render": "2026-12-18 20:58 (hjälmen ur Flow, kranen bär in rutschkanan, telefonen bakom ryggen, klistermärken 1–4, hjulen snurrar)"
+  "render": "2026-12-18 20:58 (hjälmen ur Flow, kranen bär in rutschkanan, telefonen bakom ryggen, klistermärken 1–4, hjulen snurrar)",
+  "fixedAt": 1797625064289
  }
 }
