@@ -1,14 +1,6 @@
 {
- "at": 1797597691,
+ "at": 1797597762,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/cykel/cykel-liggande-mix-ljud-sist.mp4",
-   "vad": "render",
-   "koad": 1797595186,
-   "start": 1797595186,
-   "slut": 1797595201,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/cykel/cykel-liggande-mix-ljud-sist-en.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797597689,
-   "start": 1797597689
+   "start": 1797597689,
+   "slut": 1797597761,
+   "kod": 0
   }
  ]
 }
