@@ -1,14 +1,6 @@
 {
- "at": 1797592426,
+ "at": 1797592429,
  "jobb": [
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
-   "vad": "förhandsvisning",
-   "koad": 1797581952,
-   "start": 1797581952,
-   "slut": 1797582214,
-   "kod": 0
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -117,7 +109,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797592351,
-   "start": 1797592351
+   "start": 1797592351,
+   "slut": 1797592429,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
