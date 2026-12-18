@@ -1,0 +1,73 @@
+{
+ "bakgrund": "#e9d9c2",
+ "ljus": [
+  {
+   "typ": "HemisphereLight",
+   "farg": "#ffffff",
+   "styrka": 1.9,
+   "mark": "#c3c8cc"
+  },
+  {
+   "typ": "DirectionalLight",
+   "farg": "#fff8f0",
+   "styrka": 2.45,
+   "fran": [
+    -2.2,
+    4,
+    3
+   ],
+   "mal": [
+    0,
+    0,
+    0
+   ],
+   "skugga": true
+  }
+ ],
+ "dolda": [
+  "dansgrupp",
+  "dans 0",
+  "dans 1",
+  "dans 2",
+  "dans 3",
+  "dans 4",
+  "dans 5",
+  "dans 6",
+  "dans 7",
+  "bokstav 0",
+  "bokstav 1",
+  "bokstav 2",
+  "bokstav 3",
+  "bokstav 4",
+  "bokstav 5",
+  "bokstav 6",
+  "bokstav 7",
+  "bokstav 8",
+  "bokstav 9",
+  "bokstav 10",
+  "bokstav 11",
+  "bokstav 12"
+ ],
+ "forskjutning": {
+  "kulle -1.75": [
+   0.15,
+   0
+  ]
+ },
+ "maskade": {},
+ "extra": {
+  "dans 0 blund": "bilder/0.png",
+  "dans 1 blund": "bilder/1.png",
+  "dans 2 blund": "bilder/2.png",
+  "dans 3 blund": "bilder/3.png",
+  "dans 4 blund": "bilder/4.png",
+  "dans 5 blund": "bilder/5.png",
+  "dans 6 blund": "bilder/6.png",
+  "dans 7 blund": "bilder/7.png"
+ },
+ "omatt": [
+  "gräs",
+  "kulle -1.75",
+  "kulle -1.3"
+ ]
+}

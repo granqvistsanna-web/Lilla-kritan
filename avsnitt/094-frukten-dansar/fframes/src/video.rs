@@ -1,0 +1,273 @@
+//! 094 Frukten dansar i fframes (Kritans musik, ingen bok). Världen ur data/scen.glb (exportera-scen.mjs ur scener/frukten,
+//! som förlaga), allt som rör sig här, på sångens slag och ord (data/takt.json). Förlagan för rörelserna: scener/frukten/frukten.js.
+//! Sången (sang.m4a, 2:57) är 14 delar à 16 slag från slag 15: 0 skålen, 1–4 en frukt var, 5 refräng (de fyra), 6–9 en frukt var,
+//! 10 refräng (de fyra nya), 11 alla på rad, 12 refräng (alla), 13 hem i skålen.
+//! Världen exporteras om (data/scen.glb och data/bilder/, inte i git) när scener/frukten/frukten.js ändras:
+//!   node produktion/fframes-bok/exportera-scen.mjs avsnitt/094-frukten-dansar/scener/frukten avsnitt/094-frukten-dansar/fframes/data --t 0
+//! Rendera (härifrån): bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../scener/frukten/frukten.mp4
+//!   och cargo run --release -- audio render -o ../scener/frukten/frukten-effekter.wav
+use fframes::three_d::*;
+use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video, include_media_dir};
+use kritan::bild::{self, kritiris, skarm};
+use kritan::ljud::{self, Ljud};
+use kritan::ljus::hex;
+use kritan::varld::Varld;
+use std::f32::consts::PI;
+use std::sync::Arc;
+
+include_media_dir!(pub struct Bilder, "media");
+pub use kritan::bild::{FPS, HEIGHT, WIDTH};
+
+const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
+/// index.html: canvas-filtret saturate(1.14) contrast(1.06). ponytail: ingen passad PBR-matris för dagsljuset än (passa.py)
+const GRADERING: &str = "1.1768 -0.1061 -0.0107 0 -0.03  -0.0316 1.1023 -0.0107 0 -0.03  -0.0316 -0.1061 1.1977 0 -0.03  0 0 0 1 0";
+/// frukterna: banan, äpple, apelsin, druvor, vattenmelon, päron, ananas, jordgubbe. Höjd på tonbotten och bottnens ton (frukten.js FRUKT)
+const H: [f32; 8] = [0.6, 0.55, 0.5, 0.58, 0.5, 0.58, 0.68, 0.55];
+const TON: [&str; 8] = ["#FCE29A", "#F8C0B6", "#FBCB98", "#DCCAF3", "#C2E9CF", "#E3F1B2", "#F9D49C", "#F9C9DC"];
+/// delen där frukt i dansar ensam
+const SOLO: [usize; 8] = [1, 2, 3, 4, 6, 7, 8, 9];
+const HEM: usize = 13;
+
+fn mjuk(k: f32) -> f32 { let k = k.clamp(0., 1.); k * k * (3. - 2. * k) }
+fn vikt(x: f32) -> f32 { (PI / 2. * (PI * x).cos()).sin() }
+fn studs(k: f32) -> f32 { if k <= 0. { 0. } else if k >= 1. { 1. } else { 1. + 2.2 * (k - 1.).powi(3) + 1.2 * (k - 1.).powi(2) } }
+
+/// sångens slag (librosa) och orden som bilden träffar
+struct Takt { b: Vec<f32>, d0: f32, ord: serde_json::Value }
+impl Takt {
+    /// slag nr n (med bråkdel) i sekunder
+    fn t(&self, n: f32) -> f32 { let i = (n.floor() as isize).clamp(0, self.b.len() as isize - 2) as usize; self.b[i] + (n - i as f32) * (self.b[i + 1] - self.b[i]) }
+    /// vilket slag vi är på vid s
+    fn slag(&self, s: f32) -> f32 { let i = self.b.iter().rposition(|&a| a <= s).unwrap_or(0).min(self.b.len() - 2); i as f32 + (s - self.b[i]) / (self.b[i + 1] - self.b[i]) }
+    /// första slaget i del k
+    fn d(&self, k: usize) -> f32 { self.d0 + 16. * k as f32 }
+    fn o(&self, n: &str) -> f32 { self.ord[n].as_f64().unwrap_or_else(|| panic!("takt.json ord.{n}")) as f32 }
+    fn refr(&self, j: usize, n: &str) -> f32 { self.ord["refr"][j][n].as_f64().unwrap() as f32 }
+}
+
+/// en vy som frukten.js V(): kameran d bort, vinkeln v°, dy över målet (x, y, 0)
+#[derive(Clone, Copy)]
+struct V { x: f32, y: f32, d: f32, v: f32, dy: f32 }
+const fn vy(x: f32, y: f32, d: f32, v: f32, dy: f32) -> V { V { x, y, d, v, dy } }
+const HIMMEL: V = vy(0., 2.25, 1.75, 0., -0.05);
+const KORG: V = vy(0., 0.2, 1.55, -3., 0.25);
+const KORGN: V = vy(0., 0.2, 1.05, 3., 0.2);
+// tonbottnarna: dansgruppen flyttas ner till y = 0 när den syns (frukten.js hade den 5 upp)
+const SOLO_V: V = vy(0., 0.3, 1.8, -6., 0.17);
+const GRUPP: V = vy(0., 0.24, 2.35, -5., 0.18);
+const RAD: V = vy(0., 0.18, 3.15, 4., 0.2);
+const RADN: V = vy(-0.35, 0.18, 2.0, -6., 0.15);
+impl V {
+    /// åkningen i en bild: vinkeln vrids dv°, avståndet och höjden krymper till k, målet flyttas dx
+    fn mot(self, dv: f32, k: f32, dx: f32) -> V { V { v: self.v + dv, d: self.d * k, dy: self.dy * k, x: self.x + dx, ..self } }
+    fn lerp(a: V, b: V, k: f32) -> V { let l = |p: f32, q: f32| p + (q - p) * k; V { x: l(a.x, b.x), y: l(a.y, b.y), d: l(a.d, b.d), v: l(a.v, b.v), dy: l(a.dy, b.dy) } }
+    fn kamera(self) -> (Vec3, Vec3) { let a = self.v.to_radians(); (vec3(self.x + self.d * a.sin(), self.y + self.dy, self.d * a.cos()), vec3(self.x, self.y, 0.)) }
+}
+
+/// vad bilden visar
+#[derive(Clone, Copy, PartialEq)]
+enum Vad { Angen, Solo(usize), Grupp(usize), Rad, Alla }
+/// en bild: från t0 till nästa bilds t0 åker kameran från `fran` till `till`
+struct Bild { t0: f32, fran: V, till: V, vad: Vad }
+
+struct Dans { id: NodeId, oppen: Arc<Texture>, blund: Arc<Texture> }
+
+pub struct Frukten {
+    takt: Takt,
+    ljud: Vec<Ljud>,
+    scen: Scene,
+    renderer: Renderer,
+    bilder: Vec<Bild>,
+    dansgrupp: NodeId,
+    botten: NodeId,
+    angen: Vec<NodeId>,
+    dans: Vec<Dans>,
+    i_skalen: Vec<(NodeId, Vec3)>,
+    skalen: NodeId,
+    moln: Vec<(NodeId, f32)>,
+    blommor: Vec<NodeId>,
+    bokstaver: Vec<(NodeId, f32)>,
+    iris: f32,
+}
+
+impl Frukten {
+    pub fn new() -> Self {
+        let dir = env!("CARGO_MANIFEST_DIR");
+        let data = format!("{dir}/data");
+        let tj: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(format!("{data}/takt.json")).expect("data/takt.json")).unwrap();
+        let takt = Takt { b: tj["slag"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap() as f32).collect(), d0: tj["d0"].as_f64().unwrap() as f32, ord: tj["ord"].clone() };
+        let sang = tj["sang"].as_f64().unwrap() as f32;
+        let v = Varld::las(&data);
+        let alla = |n: &str| -> Vec<NodeId> { (0..).map_while(|i| v.finns(&format!("{n} {i}"))).collect() };
+        let dansgrupp = v.hitta("dansgrupp");
+        let mut inne: Vec<NodeId> = v.scen.descendants(dansgrupp); inne.push(dansgrupp);
+        let bokstaver: Vec<(NodeId, f32)> = alla("bokstav").into_iter().map(|id| (id, v.scen[id].position.y)).collect();
+        let angen = v.scen.nodes().filter(|(id, n)| n.as_mesh().is_some() && !inne.contains(id) && !bokstaver.iter().any(|b| b.0 == *id)).map(|(id, _)| id).collect();
+        let dans = alla("dans").into_iter().enumerate().map(|(i, id)| {
+            let b = image::imageops::flip_vertical(&Varld::bild(&data, v.json["extra"][format!("dans {i} blund")].as_str().unwrap()));
+            Dans { id, oppen: v.scen[id].as_mesh().unwrap().material.map.clone().unwrap(), blund: Arc::new(Texture::from_rgba8(b.width(), b.height(), b.as_raw(), true)) }
+        }).collect();
+        let i_skalen = alla("i skålen").into_iter().map(|id| (id, v.scen[id].position)).collect();
+        let moln = alla("moln").into_iter().map(|id| (id, v.scen[id].position.x)).collect();
+
+        // bilderna: raka klipp på slaget, en lugn åkning i varje (frukten.js KAMERA)
+        let t = |n: f32| takt.t(n);
+        let mut bilder = vec![Bild { t0: 0., fran: HIMMEL, till: HIMMEL.mot(0., 0.97, 0.), vad: Vad::Angen },
+            Bild { t0: t(takt.d(0)) - 3.4, fran: HIMMEL, till: KORG, vad: Vad::Angen },
+            Bild { t0: t(takt.d(0)), fran: KORG, till: KORG.mot(6., 0.85, 0.), vad: Vad::Angen }];
+        for (i, &k) in SOLO.iter().enumerate() {
+            let d = takt.d(k);
+            if k > 1 { bilder.push(Bild { t0: t(d - 2.), fran: KORGN, till: KORGN.mot(-6., 0.95, 0.), vad: Vad::Angen }); }
+            let s = if k % 2 == 1 { SOLO_V } else { vy(0., 0.3, 1.8, 6., 0.17) };
+            bilder.push(Bild { t0: t(d), fran: s, till: s.mot(if k % 2 == 1 { 10. } else { -10. }, 0.9, 0.), vad: Vad::Solo(i) });
+        }
+        for (k, g) in [(5, 0), (10, 1)] { bilder.push(Bild { t0: t(takt.d(k) - 2.), fran: GRUPP, till: GRUPP.mot(if g == 0 { 10. } else { -10. }, 0.9, 0.), vad: Vad::Grupp(g) }); }
+        bilder.push(Bild { t0: t(takt.d(11) - 1.), fran: RAD, till: RAD.mot(-6., 0.93, 0.), vad: Vad::Rad });
+        bilder.push(Bild { t0: t(takt.d(12) - 2.), fran: RADN, till: RADN.mot(8., 1., 0.45), vad: Vad::Alla });
+        bilder.push(Bild { t0: t(takt.d(HEM)), fran: KORG, till: KORG.mot(5., 0.9, 0.), vad: Vad::Angen });
+        bilder.push(Bild { t0: takt.o("kikar") - 1.6, fran: KORG.mot(5., 0.9, 0.), till: KORGN, vad: Vad::Angen });
+        bilder.push(Bild { t0: takt.o("kikar") + 0.4, fran: KORGN, till: KORGN.mot(4., 1.05, 0.), vad: Vad::Angen });
+        bilder.sort_by(|a, b| a.t0.total_cmp(&b.t0));
+
+        // ljudet: sången hel (som frukten.js bädden), plopp när en frukt hoppar ur skålen och när den landar hemma, fågelkvitter mycket lågt
+        let f = |fil: &str| format!("assets/ljud/effekter/{fil}.m4a");
+        let mut lj = vec![serde_json::json!({ "t": 0, "fil": "avsnitt/094-frukten-dansar/sang.m4a", "vol": 1.0 }),
+            serde_json::json!({ "t": 0, "fil": f("fagelkvitter/fagelkvitter-1-stark"), "vol": 0.04, "langd": sang, "loop": true })];
+        for &k in &SOLO { lj.push(serde_json::json!({ "t": t(takt.d(k) - 1.5), "fil": f("pop/pop-1"), "vol": 0.2 })); }
+        for i in 0..8 { lj.push(serde_json::json!({ "t": t(takt.d(HEM) + 2. + 0.5 * i as f32), "fil": f("pop/pop-2"), "vol": 0.18 })); }
+        let ljud = ljud::las(&serde_json::Value::Array(lj).to_string(), ROT);
+
+        Frukten { iris: sang - 3.35, ljud, renderer: bild::renderer(), bilder, dansgrupp, botten: v.hitta("botten"), angen, dans, i_skalen, skalen: v.hitta("skålen"), moln,
+            blommor: alla("blomma"), bokstaver, scen: v.scen, takt }
+    }
+
+    pub fn ljudmapp(&self) -> std::path::PathBuf { ljud::ljudmapp(&self.ljud, ROT, "frukten094") }
+
+    /// frukt i dansar (frukten.js dansa): från fot till fot över två slag, landningen på varje slag, tyngre på taktens ettor och treor.
+    /// `hopp`: stora hopp, `skutt`: små, båda som slaget där frukten landar. `strack`: 0–1, upp på tå
+    fn dansa(&self, s: &mut Scene, i: usize, t: f32, x: f32, k: f32, hopp: &[f32], skutt: &[f32], strack: f32) {
+        let tk = &self.takt; let xb = tk.slag(t); let u = xb.rem_euclid(1.); let n = xb.floor() as i64;
+        let bas = if n.rem_euclid(2) == 1 { 1. } else { 0.45 };
+        let h = H[i];
+        let (mut y, mut land, mut huk, mut stor) = (0.035 * h * (PI * u).sin().powf(1.6), (-7. * u).exp() * bas, 0f32, 0f32);
+        for (&b, e) in hopp.iter().map(|b| (b, 0.42)).chain(skutt.iter().map(|b| (b, 0.16))) {
+            let (a, z) = (tk.t(b - 1.), tk.t(b)); let q = (t - a) / (z - a); let full = if e > 0.2 { 1. } else { 0.5 };
+            if q > -0.7 && q < 0. { huk = huk.max((PI * (q + 0.7) / 0.7).sin() * full); }
+            if (0. ..1.).contains(&q) { y = e * h * (PI * q).sin(); stor = stor.max(full); land = 0.; }
+            if (1. ..1.6).contains(&q) { land = land.max(1.4 * (-6. * (q - 1.)).exp()); }
+        }
+        let sv = vikt(xb) * (1. - stor) * (1. - strack);
+        let d = &self.dans[i]; let n_ = &mut s[d.id];
+        n_.visible = true;
+        n_.position = vec3(x + 0.022 * h * sv, y, 0.);
+        n_.rotation = Quat::from_rotation_z(-0.07 * sv);
+        n_.scale = vec3(k * (1. + 0.05 * land + 0.06 * huk - 0.05 * strack), k * (1. - 0.06 * land - 0.09 * huk + 0.04 * stor + 0.14 * strack), k);
+        let blunda = stor > 0.3 || (t + 1.7 * i as f32).rem_euclid(3.9) < 0.13;   // blinkar ibland, blundar glatt i hoppen
+        if let Some(m) = s[d.id].material_mut() { let b = if blunda { &d.blund } else { &d.oppen }; m.map = Some(b.clone()); m.emissive_map = Some(b.clone()); }
+    }
+
+    fn rendera<'a>(&'a self, t: f32) -> (fframes::media::ImageData<'static>, Svgr<'a>) {
+        let tk = &self.takt; let sl = tk.slag(t);
+        let mut s = self.scen.clone();
+
+        // kameran
+        let i = self.bilder.iter().rposition(|b| b.t0 <= t).unwrap_or(0); let b = &self.bilder[i];
+        let t1 = self.bilder.get(i + 1).map_or(b.t0 + 12., |n| n.t0);
+        let glid = if b.fran.d != b.till.d && (t1 - b.t0) < 4. { mjuk((t - b.t0) / (t1 - b.t0)) } else { (t - b.t0) / (t1 - b.t0) };
+        let (pos, mal) = V::lerp(b.fran, b.till, mjuk(glid)).kamera();
+        let kamera = Camera::perspective(30.).position(pos).look_at(mal).clip(0.05, 40.);
+
+        let pa_botten = b.vad != Vad::Angen;
+        for &id in &self.angen { s[id].visible = !pa_botten; }
+        s[self.dansgrupp].visible = pa_botten; s[self.dansgrupp].position.y = 0.;
+        for d in &self.dans { s[d.id].visible = false; }
+
+        // ängen: molnen står nästan still i bild, blommorna vajar, skålen gungar på slaget, titeln ett ord i taget
+        if !pa_botten {
+            let dr = (mal - pos).normalize(); let hdx = 0.85 * (pos.x + dr.x * (-2.28 - pos.z) / dr.z);
+            for &(id, x) in &self.moln { s[id].position.x = x + hdx; }
+            for (j, &id) in self.blommor.iter().enumerate() { s[id].rotation = Quat::from_rotation_z(0.035 * (PI * (sl / 2. + j as f32 * 0.13)).sin()); }
+            s[self.skalen].rotation = Quat::from_rotation_z(0.012 * vikt(sl / 2.));
+            s[self.skalen].scale = vec3(1., 1. - 0.015 * (-6. * sl.rem_euclid(1.)).exp(), 1.);
+        }
+        for &(id, y0) in &self.bokstaver {
+            let j = self.bokstaver.iter().position(|b| b.0 == id).unwrap() as f32;
+            let e = if t < 10. { studs((t - tk.t(if j < 7. { 2. } else { 4. }) + 0.1 - 0.05 * (j % 7.)) / 0.4) } else { 0. };
+            s[id].visible = e > 0.01 && !pa_botten;
+            s[id].position.y = y0 + 0.007 * (PI * (sl - 0.18 * j)).sin();
+            s[id].rotation = Quat::from_rotation_z(0.03 * (PI * (sl / 2. - 0.2 * j)).sin());
+            s[id].scale = Vec3::splat(e.max(0.01));
+        }
+
+        // frukterna i skålen: hoppar ur 1,5 slag före sin del, faller hem en i taget på halvslagen i del 13, den sista kikar upp
+        let dh = tk.d(HEM);
+        for (j, &(id, p0)) in self.i_skalen.iter().enumerate() {
+            let d = tk.d(SOLO[j]); let (a, z) = (tk.t(d - 1.5), tk.t(d)); let (ha, hz) = (tk.t(dh + 1. + 0.5 * j as f32), tk.t(dh + 2. + 0.5 * j as f32));
+            let mut p = p0 + vec3(0., 0.006 * (PI * (sl / 2. + j as f32 * 0.4)).sin(), 0.);
+            let synlig = if t < a || t >= hz { true } else if t < z { let q = (t - a) / (z - a); p.y += 0.9 * q.powf(1.4) + 0.08 * (PI * (q * 3.).min(1.)).sin(); true }
+                else if t >= ha { let q = (t - ha) / (hz - ha); p.y += 0.8 * (1. - q * q); true } else { false };
+            if j == 7 { let k = tk.o("kikar"); p.y += 0.06 * mjuk((t - k) / 0.35) * mjuk((k + 2.2 - t) / 0.4); }
+            s[id].visible = synlig && !pa_botten; s[id].position = p;
+        }
+
+        // tonbottnarna
+        let ton = |j: usize| hex(TON[j]);
+        let mut farg = ton(0);
+        match b.vad {
+            Vad::Solo(j) => { farg = ton(j); let d = tk.d(SOLO[j]);
+                self.dansa(&mut s, j, t, 0., 1., &[d + 14.], &[d + 6., d + 10.], 0.);
+                if t < tk.t(d + 1.) { let q = (t - tk.t(d)) / (tk.t(d + 1.) - tk.t(d)); let n = &mut s[self.dans[j].id]; n.position.y = 0.7 * (1. - q * q); n.scale = Vec3::ONE; }   // faller in uppifrån, landar på slag 2
+            }
+            Vad::Grupp(_) | Vad::Alla => {
+                let (lista, rj, ord): (Vec<usize>, usize, [(&str, &[usize]); 4]) = match b.vad {
+                    Vad::Grupp(0) => ((0..4).collect(), 0, [("gul", &[0]), ("rod", &[1]), ("tredje", &[2]), ("lila", &[3])]),
+                    Vad::Grupp(_) => ((4..8).collect(), 1, [("gul", &[6]), ("rod", &[7]), ("tredje", &[4, 5]), ("lila", &[])]),
+                    _ => ((0..8).collect(), 2, [("gul", &[0, 6]), ("rod", &[1, 7]), ("tredje", &[2]), ("lila", &[3])]),
+                };
+                // färgordet: de frukterna skuttar och bottnen tar deras ton; "upp": alla skuttar
+                let upp = tk.slag(tk.refr(rj, "upp")) + 1.;
+                farg = ton(lista[0]);
+                for (o, vem) in &ord { let to = tk.refr(rj, o); if let (Some(&f), true) = (vem.first(), t >= to) { farg = Rgb(farg.0.lerp(ton(f).0, mjuk((t - to) / 0.35))); } }
+                let alla = matches!(b.vad, Vad::Alla); let hopp = if alla { vec![tk.d(12) + 14.] } else { vec![] };
+                for (j, &f) in lista.iter().enumerate() {
+                    let mut sk = vec![upp];
+                    for (o, vem) in &ord { if vem.contains(&f) { sk.push(tk.slag(tk.refr(rj, o)) + 0.5); } }
+                    let (x, k) = if alla { (-1.19 + 0.34 * j as f32, 0.46) } else { (-0.72 + 0.48 * j as f32, 0.68) };
+                    self.dansa(&mut s, f, t, x, k, &hopp, &sk, 0.);
+                }
+            }
+            Vad::Rad => {
+                // alla på rad: ett stort hopp på "hopp", de stora skuttar på "stora", de små på "små", upp på tå
+                let st = mjuk((t - tk.o("upp_pa_ta")) / 0.4) * mjuk((tk.o("upp_pa_ta") + 1.6 - t) / 0.4);
+                for f in 0..8 {
+                    let mut sk = vec![]; if [0, 4, 6].contains(&f) { sk.push(tk.slag(tk.o("stora")) + 0.5); } if [1, 3, 7].contains(&f) { sk.push(tk.slag(tk.o("sma")) + 0.5); }
+                    self.dansa(&mut s, f, t, -1.19 + 0.34 * f as f32, 0.46, &[tk.slag(tk.o("stort_hopp")) + 0.5], &sk, st);
+                }
+                farg = ton(((sl - tk.d(11)) / 2.).rem_euclid(8.) as usize);
+            }
+            _ => {}
+        }
+        if let Some(m) = s[self.botten].material_mut() { m.color = farg; }
+
+        // skärpan på vyns mål (djupskarpa: blur 0,0015, bländare 0,002, × NYLJUS)
+        let kamera = kamera.bokeh((pos - mal).length(), 0.002 * 1.8, 0.0015 * 1.5);
+        let ov: Vec<Svgr<'a>> = kritiris(t as f64, self.iris as f64, skarm(&kamera, s[self.skalen].position + vec3(0., 0.16, 0.))).into_iter().collect();
+        (self.renderer.render(&s, &kamera), fframes::svgr!(<g>{ov}</g>))
+    }
+}
+
+impl Default for Frukten { fn default() -> Self { Self::new() } }
+impl std::fmt::Debug for Frukten { fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { f.write_str("Frukten") } }
+
+impl Video for Frukten {
+    const FPS: usize = FPS;
+    const WIDTH: usize = WIDTH;
+    const HEIGHT: usize = HEIGHT;
+    const BACKGROUND_COLOR: Color = Color::WHITE;
+    fn duration(&self) -> Duration<'_> { Duration::Seconds(self.iris + 3.35) }
+    fn audio(&self) -> AudioMap<'_> { ljud::audio_map(&self.ljud) }
+    fn render_frame<'a>(&'a self, frame: Frame, _ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (bild, ov) = self.rendera(frame.seconds());
+        bild::ram(&bild, GRADERING, ov)
+    }
+}

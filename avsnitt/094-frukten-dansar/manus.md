@@ -11,7 +11,7 @@ Syskon: [095 Fruktsallad](../095-fruktsallad/manus.md) (räkna 1–10) och den l
 | 0 · Plan | ✅ Sanna 2026-12-17: *"1 och 2, sedan 3"* (den här, sedan 095, sedan den långa mixen) |
 | Bädden | ✅ uppmätt 2026-12-17, se *Bädden* |
 | 1 · Stillbilder | ✅ Sanna 2026-12-17 (*"Ja, kör vidare"*): [`scener/stillbilder.jpg`](scener/stillbilder.jpg), en bild per fras och titeln. Scenen i `scener/frukten/`, stillbilder med `bash scener/stills.sh [tider]` |
-| 2 · Förhandsvisning | ⏳ **väntar på Sanna** (2026-12-18): på feedbacksidan (#094), med skålen i 3D. QA utan fel; ljudet −20,6 LUFS, höjs till −14 i slutrenderingen |
+| 2 · Förhandsvisning | ⏳ **väntar på Sanna** (2026-12-18 eftermiddag): **fframes-versionen med sången** på feedbacksidan (#094). Koden i `fframes/` (se `src/video.rs`), världen exporterad ur `scener/frukten/frukten.js`. Hela filmen renderas på 1:18. QA utan fel; ljudet −23 LUFS, höjs till −14 i slutmixen. Färgerna ögonmätta mot three.js (ingen passad matris än) |
 | 3 · Slutrendering | – |
 | **Ny sång + fframes** | Sanna 2026-12-18: sång i stället för bädden, och 094 görs om i **fframes** (Rust) och det är den versionen som publiceras (utrullningsplanen steg 7, `produktion/fframes-utrullning-plan.md`). three.js-scenen i `scener/frukten/` är nu bara förlaga. Sången ligger i `sang.m4a`, se *Sången* |
 
