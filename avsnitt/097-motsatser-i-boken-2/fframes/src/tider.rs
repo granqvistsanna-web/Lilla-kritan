@@ -15,8 +15,8 @@ pub const C0: f64 = 0.23;
 pub const GX: f64 = 0.11;
 pub const GZ: f64 = 0.26;
 pub const EBR: f64 = E0 - 0.06;
-pub const EVR: f64 = 0.18;
-pub const CVR: f64 = -0.05;
+pub const EVR: f64 = -0.07;
+pub const CVR: f64 = -0.30;
 pub const CHO: f64 = EVR + 0.18;
 /// platserna under parasollet (v3: elefanten till höger, kycklingen till vänster, så att ingen går genom den andra)
 pub const SKE: [f64; 2] = [0.30, 0.12];
@@ -24,7 +24,9 @@ pub const SKC: [f64; 2] = [0.09, 0.16];
 /// parasollet [x, z, höjd] (rader-v3.py), kycklingens väg runt framför elefanten på rad 32
 pub const PARASOLL: [f64; 3] = [0.20, 0.03, 0.62];
 pub const FRAMFOR: [f64; 2] = [0.28, 0.34];
-pub const SANDP: [f64; 2] = [-0.30, 0.18];
+pub const SANDP: [f64; 2] = [-0.505, 0.18];
+/// den lilla rutschkanan i 3/4 storlek (Sanna 18/12 "make the default rutchkana smaller"), runt foten
+pub const LITEN: f64 = 0.75;
 /// rad 24c (feedback 18/12 0:46): kycklingens rusningar (start i raden, 0,7 s var) till RUSA och tillbaka, elefantens fyra kliv E0 → EMID
 pub const DASH: [f64; 4] = [0.9, 1.7, 2.5, 3.3];
 pub const RUSA: [f64; 2] = [0.16, 0.30];
@@ -39,17 +41,22 @@ pub const GS: f64 = 0.9;
 pub const BNIV: [f64; 3] = [130., 260., 440.];
 pub const EARM: [f64; 4] = [32., 35., 20., 40.];
 /// rutschkanan [x, z, höjd] och skuggträdet [x, z] (storyboard/uppslaget.js)
-pub const RK: [f64; 3] = [-0.12, 0.08, 0.26];
+pub const RK: [f64; 3] = [-0.37, 0.08, 0.26];
+/// rutschkanans x när rännan räknades ut (mal.json, facit097.mjs); v6 flyttar den till RK[0] (Sanna 18/12 "have rutchkanor more in center")
+pub const RK0_DATA: f64 = -0.12;
 pub const SKUGGTRAD: [f64; 2] = [0.2, -0.12];
 /// v5 (Sanna 18/12 "A: big slide"): den stora rutschkanan [x, z, skala mot den lilla] (rader-v5.py STOR), elefantens z på den,
 /// där elefanten landar, och var de står på rad 31 (två kompisar)
-pub const STOR: [f64; 3] = [0.55, -0.05, 1.6];
+pub const STOR: [f64; 3] = [0.30, -0.05, 1.6];
 pub const ERZ: f64 = STOR[1] + 0.025 * STOR[2];
-pub const ELAND: [f64; 2] = [0.22, ERZ];
+pub const ELAND: [f64; 2] = [-0.03, ERZ];
 /// elefanten sjunker ner i rännan när den sitter (annars svävar den över den)
 pub const ESANK: f64 = 0.035;
-pub const EKOMP: [f64; 2] = [0.34, EZ];
-pub const CKOMP: [f64; 2] = [0.12, CZ];
+pub const EKOMP: [f64; 2] = [0.12, EZ];
+pub const CKOMP: [f64; 2] = [-0.10, CZ];
+/// 24d: kycklingen hämtar elefanten, rusar fram till den och tillbaka (start i raden, längd)
+pub const HAMTA: [[f64; 2]; 2] = [[0.3, 1.0], [3.3, 1.2]];
+pub const CHAMT: [f64; 2] = [E0 - 0.17, CZ];
 /// sandlådan, bollen och spaden flyttas till vänster (Sanna 18/12 "move sandlåda more to the left")
 pub const SAND_DX: f64 = -0.25;
 
@@ -57,10 +64,10 @@ pub fn ease(u: f64) -> f64 { let u = kl(0., 1., u); 0.6 * u + 0.4 * mjuk(u) }
 pub fn k01(x: f64) -> f64 { kl(0., 1., x) }
 pub fn i_(a: f64, b: f64, t: f64) -> f64 { bump(a, b, t, 0.25) }
 fn studs(t: f64, t0: f64) -> f64 { 1. + 0.14 * (PI * k01((t - t0) / 0.4)).sin() }
-fn rx(u: f64) -> f64 { RK[0] + (u - 931.5) * RK[2] / 1158. }
-fn ry(v: f64) -> f64 { (1158. - v) * RK[2] / 1158. }
+fn rx(u: f64) -> f64 { RK[0] + (u - 931.5) * RK[2] * LITEN / 1158. }
+fn ry(v: f64) -> f64 { (1158. - v) * RK[2] * LITEN / 1158. }
 fn sx(u: f64) -> f64 { STOR[0] + (u - 931.5) * RK[2] * STOR[2] / 1158. }
-fn sy(v: f64) -> f64 { ry(v) * STOR[2] }
+fn sy(v: f64) -> f64 { (1158. - v) * RK[2] * STOR[2] / 1158. }
 
 /// elefantens åk på den stora rutschkanan (27e ensam, 27g tillsammans): klättra, sätta sig, åka långsamt, landa
 #[derive(Clone, Copy)]
@@ -78,7 +85,7 @@ pub enum Typ { Ga, Kliv, Tripp, Rusa }
 #[derive(Clone, Copy)]
 pub struct Seg { pub a: f64, pub b: f64, pub f: [f64; 2], pub g: [f64; 2], pub typ: Typ }
 #[derive(Clone, Copy)]
-pub struct Gang { pub k: f64, pub rikt: f64, pub fas: f64, pub amp: f64 }
+pub struct Gang { pub k: f64, pub rikt: f64, pub fas: f64, pub amp: f64, pub typ: Typ }
 
 /// kycklingens plats (kycklingPlats)
 #[derive(Clone, Copy, Default)]
@@ -139,8 +146,7 @@ impl Tider {
         let sg = |a: f64, b: f64, f: [f64; 2], g: [f64; 2], typ: Typ| Seg { a, b, f, g, typ };
         let eseg = vec![
             sg(s("03") - 0.3, s("03") + 1.0, [1.1, EZ], [E0, EZ], Typ::Ga),
-            sg(s("24c") + EKLIV[0], s("24c") + EKLIV[1], [E0, EZ], [EMID, EZ], Typ::Kliv),
-            sg(s("26") + 0.1, s("26") + 2.3, [EMID, EZ], [EVR, EZ], Typ::Kliv),
+            sg(s("25") + 0.1, s("25") + 6.5, [E0, EZ], [EVR, EZ], Typ::Kliv),
             sg(e1 + 0.2, e1 + 2.0, [EVR, EZ], estege, Typ::Ga),
             sg(g + 0.1, g + 1.6, ELAND, estege, Typ::Ga),
             sg(s("31") + 0.2, s("31") + 1.4, ELAND, EKOMP, Typ::Ga),
@@ -154,10 +160,8 @@ impl Tider {
             sg(s("04") - 0.2, s("04") + 1.1, [-0.25, CZ], [C0, CZ], Typ::Tripp),
             sg(s("21") + 2.3, s("22b") - 0.05, [C0, CZ], [stege[0], rz + 0.01], Typ::Tripp),
             sg(s("24b") + 0.25, aken[1].klatt[0] - 0.05, SANDP, [stege[0], rz + 0.01], Typ::Tripp),
-            sg(s("24c") + DASH[0], s("24c") + DASH[0] + 0.7, SANDP, RUSA, Typ::Rusa),
-            sg(s("24c") + DASH[1], s("24c") + DASH[1] + 0.7, RUSA, SANDP, Typ::Rusa),
-            sg(s("24c") + DASH[2], s("24c") + DASH[2] + 0.7, SANDP, RUSA, Typ::Rusa),
-            sg(s("24c") + DASH[3], s("24c") + DASH[3] + 0.7, RUSA, SANDP, Typ::Rusa),
+            sg(s("24d") + HAMTA[0][0], s("24d") + HAMTA[0][0] + HAMTA[0][1], SANDP, CHAMT, Typ::Rusa),
+            sg(s("24d") + HAMTA[1][0], s("24d") + HAMTA[1][0] + HAMTA[1][1], CHAMT, SANDP, Typ::Rusa),
             sg(s("27") + 0.3, s("27") + 1.6, SANDP, [CVR, CZ], Typ::Tripp),
             sg(g + 0.2, ak3.klatt[0] - 0.05, [CVR, CZ], [stege[0], rz + 0.01], Typ::Tripp),
             // efter det gemensamma åket: fram till elefanten (31), tillbaka till mitten (32), glassen, in under parasollet
@@ -233,15 +237,17 @@ impl Tider {
         let rikt = if (s.g[0] - s.f[0]).abs() > 0.02 { (s.g[0] - s.f[0]).signum() } else { 0. };
         if s.typ == Typ::Kliv {
             let n = 4.; let q = u * n; let j = (n - 1.).min(q.floor()); let w = mjuk(q - j); let e = (j + w) / n;
-            return ([mix(s.f[0], s.g[0], e), 0.006 * (PI * w).sin(), mix(s.f[1], s.g[1], e)], Some(Gang { k: bump(s.a, s.b, t, 0.3), rikt, fas: (j + w) * 0.4167, amp: 1.2 }));
+            return ([mix(s.f[0], s.g[0], e), 0.006 * (PI * w).sin(), mix(s.f[1], s.g[1], e)], Some(Gang { k: bump(s.a, s.b, t, 0.3), rikt, fas: (j + w) * 0.4167, amp: 1.2, typ: s.typ }));
         }
         let stegl = match s.typ { Typ::Ga => 0.17 * EH / 0.26, Typ::Rusa => 0.11, _ => 0.075 };
         let e = ease(u);
-        ([mix(s.f[0], s.g[0], e), 0., mix(s.f[1], s.g[1], e)], Some(Gang { k: bump(s.a, s.b, t, 0.2), rikt, fas: d * e / stegl * 0.4167 * 2., amp: 1. }))
+        ([mix(s.f[0], s.g[0], e), 0., mix(s.f[1], s.g[1], e)], Some(Gang { k: bump(s.a, s.b, t, 0.2), rikt, fas: d * e / stegl * 0.4167 * 2., amp: 1., typ: s.typ }))
     }
 
     /// den stora rännan vid båglängden u: den lilla rännan skalad och flyttad
-    pub fn eranna(&self, u: f64) -> [f64; 4] { let q = self.ranna(u); [STOR[0] + (q[0] - RK[0]) * STOR[2], q[1] * STOR[2], q[2], q[3]] }
+    /// den lilla rännan (LITEN, runt foten)
+    pub fn lranna(&self, u: f64) -> [f64; 4] { let q = self.ranna(u); [RK[0] + (q[0] - RK0_DATA) * LITEN, q[1] * LITEN, q[2], q[3]] }
+    pub fn eranna(&self, u: f64) -> [f64; 4] { let q = self.ranna(u); [STOR[0] + (q[0] - RK0_DATA) * STOR[2], q[1] * STOR[2], q[2], q[3]] }
 
     /// elefantens plats: åken på den stora rutschkanan, annars vägen
     pub fn elefant_plats(&self, t: f64) -> EPlats {
@@ -265,8 +271,9 @@ impl Tider {
             }
         }
         // efter landningen: sitter kvar en stund och reser sig
-        for (a, upp) in [(self.eaken[0], self.s("27f") + 0.9), (self.eaken[1], self.s("31") + 0.2)] {
-            if t >= a.av[1] && t < upp { return EPlats { p: [ELAND[0], 0., ELAND[1]], sitt: 1. - mjuk((t - upp + 0.5) / 0.5), ..Default::default() }; }
+        // (v5 hade bara fram till upp: sedan hoppade elefanten till stegen ur bild, Sanna 18/12 "broken here 1.42")
+        for (a, upp, slut) in [(self.eaken[0], self.s("27f") + 0.9, self.s("27g") + 0.1), (self.eaken[1], self.s("31") + 0.2, self.s("31") + 0.2)] {
+            if t >= a.av[1] && t < slut { return EPlats { p: [ELAND[0], 0., ELAND[1]], sitt: 1. - mjuk((t - upp + 0.5) / 0.5), ..Default::default() }; }
         }
         let (q, g) = Self::vag(&self.eseg, t, [1.1, EZ]);
         EPlats { p: q, g, ..Default::default() }
@@ -283,20 +290,20 @@ impl Tider {
                     return Plats { sitt: u, ..p(mix(self.stege[0], self.topp[0], u), mix(self.stege[1], self.topp[1], u) + 0.01 * (PI * u).sin(), self.rz) }; }
                 if t < a.ack[1] {
                     let u = match a.ryck { Some(r) => r.iter().map(|&x| mjuk((t - x) / 0.9) / 3.).sum(), None => (t - a.ack[0]) / (a.ack[1] - a.ack[0]) };
-                    let q = self.ranna(if a.ryck.is_some() { u } else { u * u * (1.6 - 0.6 * u) });
-                    let tg = self.ranna(u);
+                    let q = self.lranna(if a.ryck.is_some() { u } else { u * u * (1.6 - 0.6 * u) });
+                    let tg = self.lranna(u);
                     return Plats { sitt: 1., rot: 0.6 * tg[3].atan2(-tg[2]) * (1. - mjuk((u - 0.85) / 0.15)), ..p(q[0], q[1], self.rz) };
                 }
                 let u = (t - a.av[0]) / (a.av[1] - a.av[0]);
-                let q = self.ranna(1.);
+                let q = self.lranna(1.);
                 return Plats { sitt: 1., ..p(mix(q[0], SANDP[0], mjuk(u)), mix(q[1], 0., u) + 0.03 * (PI * u).sin(), mix(self.rz, SANDP[1], mjuk(u))) };
             }
         }
         let (a0, a1, a2) = (self.aken[0], self.aken[1], self.aken[2]);
         if t >= a0.av[1] && t < self.s("24b") + 0.25 { return Plats { sitt: 1. - mjuk((t - self.s("24b")) / 0.25), ..p(SANDP[0], 0., SANDP[1]) }; }
-        if t >= a1.av[1] && t < self.s("24c") + 0.4 { return Plats { sitt: 1. - mjuk((t - self.s("24c")) / 0.4), ..p(SANDP[0], 0., SANDP[1]) }; }
+        if t >= a1.av[1] && t < self.s("24d") + 0.3 { return Plats { sitt: 1. - mjuk((t - self.s("24d")) / 0.3), ..p(SANDP[0], 0., SANDP[1]) }; }
         if t >= a2.av[1] && t < self.s("31") + 0.4 { return Plats { sitt: 1. - mjuk((t - self.s("31") - 0.1) / 0.3), ..p(SANDP[0], 0., SANDP[1]) }; }
-        let (seg, start): (&[Seg], [f64; 2]) = if t >= a2.av[1] { (&self.cseg[9..], SANDP) } else if t >= a1.av[1] { (&self.cseg[3..9], SANDP) } else if t >= a0.av[1] { (&self.cseg[2..3], SANDP) } else { (&self.cseg[0..2], [-0.25, CZ]) };
+        let (seg, start): (&[Seg], [f64; 2]) = if t >= a2.av[1] { (&self.cseg[7..], SANDP) } else if t >= a1.av[1] { (&self.cseg[3..7], SANDP) } else if t >= a0.av[1] { (&self.cseg[2..3], SANDP) } else { (&self.cseg[0..2], [-0.25, CZ]) };
         let (q, g) = Self::vag(seg, t, start);
         Plats { g, ..p(q[0], q[1], q[2]) }
     }

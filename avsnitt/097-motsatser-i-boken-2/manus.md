@@ -4,6 +4,26 @@ Del 2 av **Motsatser i boken**, efter [096](../096-motsatser-i-boken/manus.md). 
 
 Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bokfilmer"*, och sa *"Ja, börja"*. Raderna är Claudes förslag.
 
+## Manus v6 (feedback Sanna 2026-12-18 sent på v5)
+
+Gäller över v5. Byggt med [`fframes/rader-v6.py`](fframes/rader-v6.py) (v5:s skript, omdöpt).
+
+- **0:29 frågan kom för tvärt:** stor och liten sägs redan i hejet, elefanten sträcker upp armarna på *stor*, kycklingen hukar på *liten*. 23 får sammanhang.
+- **Varför springer kycklingen snabbt?** 24c → 24d: kycklingen hämtar elefanten, rusar snabbt fram till den, piper, och snabbt tillbaka. Elefanten kommer långsamt efter (25 tillbaka, gamla tagningen).
+- **27f:** *"Var det kul, elefanten?"* i stället för *"Elefanten fnissar!"*, elefanten tutar, nickar och fnissar, kycklingen klappar händerna.
+- **1:42 trasigt:** efter första åket hoppade elefanten till stegen ur bild. Nu sitter den kvar där den landat.
+- **Scenen:** gungorna borta, den lilla rutschkanan i 3/4 storlek, båda rutschkanorna mer i mitten.
+- **Kycklingens gång och spring:** den vaggar och lyfter vingarna när den tultar; när den springer lutar den framåt, studsar högre, tar längre steg och flaxar.
+
+```
+03-har-kommer-elefanten  [happy] Här kommer elefanten! Hej, elefanten! Oj, elefanten är stor. Ett stort djur!
+04-har-kommer-kycklingen  [happy] Och här kommer kycklingen! Hej, kycklingen! Oj, kycklingen är liten. Ett litet djur!
+23-snabbt-eller-langsamt  [curious] Kycklingen åkte rutschkana! Åkte den snabbt eller långsamt?
+24d-hamtar-elefanten  [happy] Kycklingen hämtar elefanten! Kycklingen springer snabbt, snabbt, snabbt!
+25-elefanten-kommer  [playful] Och här kommer elefanten. Långsamt … långsamt.
+27f-var-det-kul  [happy] Var det kul, elefanten?
+```
+
 ## Manus v5 (Sanna 2026-12-18 kväll, *"A: big slide"*, *"Yes, record v5"*)
 
 Gäller över allt nedan. [`rost.txt`](rost.txt) står nu i spelordning. Byggt med [`fframes/rader-v5.py`](fframes/rader-v5.py) ovanpå v4.

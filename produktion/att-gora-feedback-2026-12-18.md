@@ -62,3 +62,11 @@ Animatiken (01:46). Gjort i `manus.md`, `scener/hagen/hagen.js` och `storyboard/
 - [x] **JP-short-083-1-staende** 0:22 `hzig1aoqkgmxsun95x` "låter som i en burk". Hittat: sången ligger två gånger, 4,9 ms isär (kamfilter). Felet finns i 083:s förhandsvisningsljud, och därför också i **083-filmen och den liggande shorten**. Scenfilmen `spar.mp4` har sången bara en gång. Bygg ljudet ur `spar.mp4` för den stående shorten, den liggande och filmen. De andra stående sångshortsen 081–089 är kollade och har sången bara en gång. **Klart:** den stående var redan omgjord (ren), filmen ombyggd med `LJUD=…/spar.mp4 bash verktyg/satt-ihop-musik.sh avsnitt/083-taget-gar spar` och den liggande ur den; autokorrelationen vid 4,9 ms gick från 0,30 till −0,08. **083 är schemalagd på YouTube med det gamla ljudet: byt filen där.**
 - [x] **JP-short-080-1** 0:21 `fyx0crmsilmxs5uop5` tätare stående utsnitt (mer inzoomat). Kolla de andra shortsen ur 075–089 (bondgårdsböckerna) på samma sätt. **Klart:** 080-1 och 080-2 stående ur boken (`python3 avsnitt/gor-shorts-ur-srt.py 080 --staende boken`, kameran i `kort`/`JAGA` i boken.js) → `NN-namn-staende.mp4`. **Kvar:** 075 (3), 076 (2), 077 (2) och 078 (2) är samma brevlåda (16:9 i mitten); samma kommando, men varje vy behöver kollas och kanske flyttas med `kort` i scenens kamera, som i 080.
 - [x] **JP-short-085-1-staende** 0:16 `m7aqswtgqymxsuop1a` det som syns vid 0:16 passar inte i den stående bilden. **Klart:** vyn med raden fyrkant–trekant–cirkel (0:03 och 0:13–0:17) visade bara trekanten; nu alla tre (vidare fov i ?short, angen.js).
+
+## 097 Motsatser i boken 2, v6 (klar, uppladdad 18/12 20:59, 097-1218-2059)
+- [x] 0:29 frågan för tvär: stor/liten sägs i hejet (03, 04), elefanten sträcker på sig, kycklingen hukar; 23 med sammanhang
+- [x] varför springer kycklingen snabbt: 24d, kycklingen hämtar elefanten (rusar dit och tillbaka), 25 elefanten kommer långsamt
+- [x] 1:42 trasigt: elefanten sitter kvar vid landningen
+- [x] 27f "Var det kul, elefanten?", kycklingen klappar händerna
+- [x] gungorna borta, lilla rutschkanan 3/4, rutschkanorna i mitten
+- [x] kycklingens gång (vaggar) och spring (lutar, studsar, flaxar)

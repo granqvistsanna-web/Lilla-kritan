@@ -139,6 +139,10 @@ impl Boken {
             scen[nod.id].position.x += SAND_DX as f32;
             if let Some(f) = nod.flik { if !scen.descendants(nod.id).contains(&f) { scen[f].position.x += SAND_DX as f32; } }
         }
+        // gungorna borta (Sanna 18/12 "remove the swings from scene"), den lilla rutschkanan i 3/4 storlek
+        let gungor = u["kort"].as_array().unwrap().iter().position(|k| k["namn"] == "gard-12").expect("gungorna");
+        { let (nod, _) = kort.remove(gungor); scen[nod.id].visible = false; if let Some(f) = nod.flik { scen[f].visible = false; } }
+        scen[rutsch].scale = Vec3::splat(LITEN as f32); scen[rutsch].position.x = RK[0] as f32;
 
         // solens plats med boken öppen (himmel-vyn och glimtarna)
         let solpos = { let mut s2 = scen.clone(); s2[parmen].rotation = euler(fall.parm(td.oppna + 5.) as f32, 0., 0.); s2.world_matrix(sol).transform_point3(Vec3::ZERO) };
@@ -178,9 +182,9 @@ impl Boken {
             k.lagg("halv", move |g| ([gx(g), 0.42, 1.4], [gx(g), 0.27, 0.1], 28.));
             k.lagg("hog", move |g| ([gx(g), 0.5, 1.6], [gx(g), 0.32, 0.1], 28.));
             k.lagg("spring", move |g| ([gx(g), 0.36, 1.4], [gx(g), 0.2, 0.18], 28.));
-            k.lagg("rutsch", |_| ([-0.12, 0.42, 1.45], [-0.12, 0.24, 0.08], 30.));
+            k.lagg("rutsch", |_| ([RK[0] + 0.12, 0.42, 1.45], [RK[0] + 0.12, 0.24, 0.08], 30.));
             k.lagg("stor", |_| ([STOR[0] - 0.05, 0.5, 1.8], [STOR[0] - 0.05, 0.28, -0.05], 30.));
-            k.lagg("tva", |_| ([0.18, 0.54, 2.1], [0.18, 0.3, -0.02], 32.));
+            k.lagg("tva", |_| ([0.0, 0.54, 2.1], [0.0, 0.3, -0.02], 32.));
             k.lagg("skugga", |_| ([PARASOLL[0], 0.5, 1.62], [PARASOLL[0], 0.34, 0.08], 30.));
             k.lagg("ut", |_| ([0.0, 0.58, 2.3], [0.0, 0.38, 0.], 33.));
             k.lagg("himmel", move |_| ([sp[0] - 0.1, sp[1] - 0.1, sp[2] + 1.3], sp, 30.));
@@ -193,9 +197,9 @@ impl Boken {
             let kv: &[(&str, &str, Option<f64>, f64, f64)] = &[
                 ("03", "halv", Some(0.38), 0., 0.), ("09", "halv", Some(0.38), 0., 0.), ("10", "halv", Some(0.28), 1.0, 0.0), ("11", "rita", Some(0.17), 0., 0.),
                 ("14", "kyc", Some(0.25), 0., 0.), ("16", "glassnara", Some(0.26), 1.2, 0.0), ("18", "halv", Some(0.38), 0., 0.), ("18d", "halv", Some(0.32), 0.8, 0.0), ("20", "solen", None, 1.0, -0.1),
-                ("21", "halv", Some(0.28), 0., 0.), ("22b", "rutsch", None, 0.7, 0.0), ("23", "kyc", Some(SANDP[0] + 0.05), 0., 0.), ("24b", "rutsch", None, 0., 0.), ("24c", "spring", Some(0.1), 1.0, 0.0),
-                ("26", "spring", Some(0.1), 1.6, 0.2), ("27", "rutsch", None, 0., 0.), ("27b", "stor", None, 1.2, 0.0), ("27t", "halv", Some(0.2), 0., 0.), ("27d", "tva", None, 0.9, 0.0),
-                ("27e", "stor", None, 1.4, 0.3), ("27f", "halv", Some(0.12), 0., 0.), ("27g", "tva", None, 0., 0.), ("31", "halv", Some(0.2), 0., 0.), ("32", "hel", None, 0., 0.),
+                ("21", "halv", Some(0.28), 0., 0.), ("22b", "rutsch", None, 0.7, 0.0), ("23", "kyc", Some(SANDP[0] + 0.05), 0., 0.), ("24b", "rutsch", None, 0., 0.), ("24d", "tva", None, 0.8, 0.0),
+                ("26", "rutsch", None, 0.8, 0.0), ("27b", "stor", None, 1.2, 0.0), ("27t", "halv", Some(-0.05), 0., 0.), ("27d", "tva", None, 0.9, 0.0),
+                ("27e", "stor", None, 1.4, 0.3), ("27f", "halv", Some(-0.12), 0., 0.), ("27g", "tva", None, 0., 0.), ("31", "halv", Some(0.0), 0., 0.), ("32", "hel", None, 0., 0.),
                 ("33", "halv", Some(0.35), 0., 0.), ("34b", "skugga", None, 1.0, 0.0), ("35", "ut", None, 1.4, 0.0), ("36", "hel", None, 0., 0.), ("37", "skugga", None, 0., 0.)];
             let g3 = |g: Option<f64>| g.map(|x| [x, 0., 0.]);
             for r in &td.r.rad {
@@ -337,7 +341,7 @@ impl Boken {
         let kr_ = bump(s_("15"), s_("15") + 1.6, t, 0.15);
         if kr_ > 0.01 { ov.extend(rys(t, skarm(&kamera, v3(pl.x, SIDA + CH * 0.55, pl.z)), 70., kr_)); }
         let sp = self.solpos;
-        let (sm, lm) = (v3(STOR[0], SIDA + RK[2] * STOR[2] * 0.6, STOR[1] + 0.02), v3(RK[0], SIDA + 0.2, RK[1] + 0.02));
+        let (sm, lm) = (v3(STOR[0], SIDA + RK[2] * STOR[2] * 0.6, STOR[1] + 0.02), v3(RK[0], SIDA + 0.2 * LITEN, RK[1] + 0.02));
         let _ = hej;
         for (t0, p) in [(td.sol_studs - 0.2, sp), (td.liten_vick[0] + 0.03, lm), (td.liten_vick[1] + 0.03, lm), (td.stor_studs[0] + 0.05, sm), (td.stor_studs[1] + 0.05, sm), (td.sf[1] + 0.05, sm), (td.ms("20") + 0.6, sp), (td.pf[1] + 0.05, v3(PARASOLL[0], SIDA + PARASOLL[2] * 0.75, PARASOLL[1] + 0.02)),
             (td.glf[1] + 0.05, v3(GX, SIDA + 0.05, GZ)), (td.f2[1] + 0.05, v3(EBR + 0.24, SIDA + GBH * 0.6, EZ + 0.02))] {

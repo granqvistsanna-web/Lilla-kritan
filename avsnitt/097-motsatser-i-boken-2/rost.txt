@@ -1,20 +1,21 @@
 01-en-bok  [warm] En bok!
-03-har-kommer-elefanten  [happy] Här kommer elefanten! Hej, elefanten!
-04-har-kommer-kycklingen  [happy] Och här kommer kycklingen! Hej, kycklingen!
+03-har-kommer-elefanten  [happy] Här kommer elefanten! Hej, elefanten! Oj, elefanten är stor. Ett stort djur!
+04-har-kommer-kycklingen  [happy] Och här kommer kycklingen! Hej, kycklingen! Oj, kycklingen är liten. Ett litet djur!
 05-ska-vi-leka  [curious] Ska vi leka?
 06-ja-det-gor-vi  [happy] Ja, det gör vi!
 21-aka-rutschkana  [happy] Nu vill kycklingen åka rutschkana!
-23-snabbt-eller-langsamt  [curious] Åkte kycklingen snabbt eller långsamt?
+23-snabbt-eller-langsamt  [curious] Kycklingen åkte rutschkana! Åkte den snabbt eller långsamt?
 24-snabbt  [happy] Snabbt! Vad kul!
 24b-en-gang-till  [playful] En gång till! Nu åker kycklingen långsamt. Långsamt … långsamt.
-24c-springer-snabbt  [happy] Titta! Kycklingen springer snabbt, snabbt, snabbt! Och elefanten går långsamt … långsamt.
+24d-hamtar-elefanten  [happy] Kycklingen hämtar elefanten! Kycklingen springer snabbt, snabbt, snabbt!
+25-elefanten-kommer  [playful] Och här kommer elefanten. Långsamt … långsamt.
 26-vill-du-aka  [curious] Vad sa du, elefanten? Vill du också åka?
 27-for-liten  [surprised] Oj! Elefanten är stor. Rutschkanan är liten.
 27b-stor-eller-liten-rutschkana  [curious] Kritan ritar en rutschkana till. Blir den stor eller liten?
 27c-en-stor-rutschkana  [happy] Stor! En stor rutschkana till den stora elefanten. Varsågod, elefanten.
 27d-stor-och-liten-rutschkana  [warm] En stor rutschkana och en liten rutschkana.
 27e-elefanten-aker  [playful] Elefanten åker långsamt.
-27f-elefanten-fnissar  [happy] Elefanten fnissar! En gång till?
+27f-var-det-kul  [happy] Var det kul, elefanten?
 27g-tillsammans  [happy] Nu åker de tillsammans! Kycklingen åker snabbt. Elefanten åker långsamt.
 31-tva-kompisar  [warm] Stor och liten. Två kompisar!
 32-varm-dag  [warm] Åh, solen är varm! Vilken varm dag!

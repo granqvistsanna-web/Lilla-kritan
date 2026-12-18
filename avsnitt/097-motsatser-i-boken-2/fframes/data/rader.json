@@ -60,7 +60,7 @@
   },
   {
    "id": "03",
-   "d": 4.5600000000000005,
+   "d": 9.83,
    "plats": "Elefanten, halvbild",
    "malin": [
     [
@@ -76,12 +76,12 @@
     ],
     [
      "elefant-fniss/elefant-fniss-1",
-     3.7,
+     8.43,
      0.4
     ]
    ],
    "ljudtext": "elefant-trut-1",
-   "bild": "Elefanten kliver in från höger, skuttar upp och vinkar **först**",
+   "bild": "Elefanten kommer in och vinkar, sträcker på sig på \"stor\" och fnissar",
    "s": 5.6,
    "st": {
     "vy": "halv",
@@ -101,7 +101,7 @@
   },
   {
    "id": "04",
-   "d": 4.63,
+   "d": 8.940000000000001,
    "plats": "Elefanten och kycklingen, halvbild",
    "malin": [
     [
@@ -117,8 +117,8 @@
     ]
    ],
    "ljudtext": "fagelunge-pip-1",
-   "bild": "Kycklingen tultar in bredvid och vinkar",
-   "s": 10.16,
+   "bild": "Kycklingen poppar upp och vinkar, hukar på \"liten\"",
+   "s": 15.43,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -159,7 +159,7 @@
    ],
    "ljudtext": "elefant-trut-2, fagelunge-pip-2",
    "bild": "✱ *Pausen:* elefanten trutar och kycklingen piper, båda nickar",
-   "s": 14.79,
+   "s": 24.37,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -195,7 +195,7 @@
    ],
    "ljudtext": "jippi-4",
    "bild": "De skuttar glatt, armarna upp",
-   "s": 18.13,
+   "s": 27.71,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -231,7 +231,7 @@
    ],
    "ljudtext": "fagelunge-pip-3",
    "bild": "Kycklingen tittar mot rutschkanan och hoppar till",
-   "s": 21.05,
+   "s": 30.63,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -266,7 +266,7 @@
    ],
    "ljudtext": "wiii-1, sand-1",
    "bild": "Kycklingen klättrar upp och åker ner snabbt, landar i gräset vid rännans slut **innan** frågan",
-   "s": 24.81,
+   "s": 34.39,
    "st": {
     "vy": "rutsch",
     "parm": 1,
@@ -291,7 +291,7 @@
   },
   {
    "id": "23",
-   "d": 6.13,
+   "d": 8.17,
    "plats": "Kycklingen, närbild",
    "malin": [
     [
@@ -301,7 +301,7 @@
    ],
    "ljudtext": "–",
    "bild": "Kycklingen sitter stilla vid rännans slut. **Gisspaus 3 s**",
-   "s": 28.01,
+   "s": 37.59,
    "st": {
     "vy": "kyc",
     "parm": 1,
@@ -339,7 +339,7 @@
    ],
    "ljudtext": "fagelunge-pip-1",
    "bild": "Kycklingen jublar, vingarna upp",
-   "s": 34.14,
+   "s": 45.76,
    "st": {
     "vy": "kyc",
     "parm": 1,
@@ -391,7 +391,7 @@
    ],
    "ljudtext": "glid-1 på varje långsamt, sand-1",
    "bild": "Kycklingen tultar tillbaka till stegen och åker en gång till, nu **långsamt**: håller i kanterna och glider ett ryck per *långsamt* (Sanna 17/12 1:43)",
-   "s": 37.47,
+   "s": 49.09,
    "st": {
     "vy": "rutsch",
     "parm": 1,
@@ -415,18 +415,85 @@
    }
   },
   {
-   "id": "24c",
+   "id": "24d",
    "malin": [
     [
-     44,
+     51,
      0.4
     ]
    ],
-   "ljud": [],
-   "d": 8.44,
+   "ljud": [
+    [
+     "fagelunge-pip/fagelunge-pip-1",
+     1.75,
+     0.45
+    ],
+    [
+     "elefant-trut/elefant-trut-4",
+     2.15,
+     0.4
+    ]
+   ],
+   "d": 6.04,
    "plats": "Helbild",
-   "bild": "Kycklingen springer snabbt fram och tillbaka (fyra rusningar), elefanten går långsamt, fyra stora kliv (Sanna 18/12 0:46)",
-   "s": 44.82
+   "bild": "Kycklingen springer snabbt till elefanten, piper, och snabbt tillbaka till rutschkanan",
+   "s": 56.44
+  },
+  {
+   "id": "25",
+   "d": 6.74,
+   "plats": "Elefanten, kameran glider sakta",
+   "malin": [
+    [
+     28,
+     1.4
+    ]
+   ],
+   "ljud": [
+    [
+     "steg/steg-1",
+     0.2,
+     0.6
+    ],
+    [
+     "steg/steg-2",
+     1.8,
+     0.6
+    ],
+    [
+     "steg/steg-1",
+     3.4,
+     0.6
+    ],
+    [
+     "steg/steg-2",
+     5,
+     0.6
+    ]
+   ],
+   "ljudtext": "steg-1, steg-2 (ett per kliv)",
+   "bild": "Elefanten kommer långsamt efter, fyra stora kliv, fram till den lilla rutschkanan",
+   "s": 62.48,
+   "st": {
+    "vy": "spring",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "e-ga",
+      0.32,
+      0.24
+     ],
+     [
+      "k-titta",
+      -0.3,
+      0.13
+     ]
+    ],
+    "kritan": null,
+    "sol": 1,
+    "g": 0.2
+   }
   },
   {
    "id": "26",
@@ -446,8 +513,8 @@
     ]
    ],
    "ljudtext": "elefant-trut-1",
-   "bild": "Elefanten kliver långsamt fram till den lilla rutschkanan (fyra kliv), Malin frågar, trut och nick",
-   "s": 53.26,
+   "bild": "Elefanten vid den lilla rutschkanan, Malin frågar, trut och nick",
+   "s": 69.22,
    "st": {
     "vy": "rutsch",
     "parm": 1,
@@ -481,7 +548,7 @@
    ],
    "ljudtext": "–",
    "bild": "Elefanten bredvid den lilla rutschkanan, stora ögon: den är för stor",
-   "s": 59.35,
+   "s": 75.31,
    "st": {
     "vy": "rutsch",
     "parm": 1,
@@ -522,7 +589,7 @@
    "d": 8.36,
    "plats": "Bakom elefanten, kritan ritar",
    "bild": "Kritan ritar en stor rutschkana bakom dem. **Gisspaus 3 s**",
-   "s": 64.97
+   "s": 80.93
   },
   {
    "id": "27c",
@@ -552,7 +619,7 @@
    "d": 7.6499999999999995,
    "plats": "Den stora rutschkanan",
    "bild": "Den stora rutschkanan fylls i och poppar upp, elefanten blir jätteglad",
-   "s": 73.33
+   "s": 89.29
   },
   {
    "id": "27t",
@@ -572,7 +639,7 @@
    "d": 2.6900000000000004,
    "plats": "Elefanten",
    "bild": "Elefanten nickar och tutar: tack",
-   "s": 80.98
+   "s": 96.94
   },
   {
    "id": "27d",
@@ -597,7 +664,7 @@
    "d": 4.9,
    "plats": "Båda rutschkanorna",
    "bild": "Den stora studsar på \"stor\", den lilla vickar på \"liten\"",
-   "s": 83.67
+   "s": 99.63
   },
   {
    "id": "27e",
@@ -632,7 +699,7 @@
    "d": 9.0,
    "plats": "Den stora rutschkanan",
    "bild": "Elefanten går till stegen, klättrar upp, åker långsamt ner, landar och fnissar",
-   "s": 88.57
+   "s": 104.53
   },
   {
    "id": "27f",
@@ -650,19 +717,19 @@
     ],
     [
      "elefant-trut/elefant-trut-4",
-     4.1000000000000005,
+     2.65,
      0.45
     ],
     [
-     "fagelunge-pip/fagelunge-pip-1",
-     4.7,
-     0.45
+     "elefant-fniss/elefant-fniss-1",
+     3.55,
+     0.4
     ]
    ],
-   "d": 5.6000000000000005,
+   "d": 4.35,
    "plats": "Elefanten",
-   "bild": "✱ Elefanten fnissar **först**. *Pausen:* trut och nick, kycklingen piper",
-   "s": 97.57
+   "bild": "✱ Elefanten fnissar, kycklingen klappar händerna. *Pausen:* trut, nick och fniss",
+   "s": 113.53
   },
   {
    "id": "27g",
@@ -707,7 +774,7 @@
    "d": 9.6,
    "plats": "Båda rutschkanorna",
    "bild": "De klättrar upp samtidigt. Kycklingen åker snabbt på den lilla, elefanten långsamt på den stora",
-   "s": 103.17
+   "s": 117.88
   },
   {
    "id": "31",
@@ -733,7 +800,7 @@
    ],
    "ljudtext": "jippi-4",
    "bild": "Elefanten kliver fram, kycklingen springer till den, de står bredvid varandra",
-   "s": 112.77,
+   "s": 127.48,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -762,7 +829,7 @@
    ],
    "ljudtext": "–",
    "bild": "Helbild: de går tillbaka till mitten. Värmen flimrar",
-   "s": 118.73,
+   "s": 133.44,
    "st": {
     "vy": "hel",
     "parm": 1,
@@ -792,7 +859,7 @@
    ],
    "ljudtext": "oronflax-1, -2, ett per öronslag (boken.js EXTRA, Sanna 17/12 0:39)",
    "bild": "Elefanten fläktar med öronen **först**, värmen darrar svagt",
-   "s": 124.31,
+   "s": 139.02,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -834,7 +901,7 @@
    ],
    "ljudtext": "flamt-1, fagelunge-pip-2",
    "bild": "✱ Kycklingen flämtar **först**. *Pausen:* pip och nick",
-   "s": 129.88,
+   "s": 144.59,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -870,7 +937,7 @@
    ],
    "ljudtext": "krita-ritar-4",
    "bild": "Kritan ritar glassen på gräset. **Gisspaus 3 s**",
-   "s": 134.93,
+   "s": 149.64,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -920,7 +987,7 @@
    ],
    "ljudtext": "pop-2, glitter-1",
    "bild": "Glassen fylls i och poppar upp, kritan räcker fram den",
-   "s": 141.65,
+   "s": 156.36,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -965,7 +1032,7 @@
    ],
    "ljudtext": "fagelunge-pip-3",
    "bild": "Kycklingen tar glassen i vingen",
-   "s": 146.27,
+   "s": 160.98,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -1001,7 +1068,7 @@
    ],
    "ljudtext": "slurp-3",
    "bild": "Kycklingen smakar. Stora ögon, **paus 1 s** **före** repliken. Frostånga",
-   "s": 148.76,
+   "s": 163.47,
    "st": {
     "vy": "kyc",
     "parm": 1,
@@ -1037,7 +1104,7 @@
    ],
    "ljudtext": "brr-1",
    "bild": "Rysning, tofsen reser sig, frostånga",
-   "s": 153.84,
+   "s": 168.55,
    "st": {
     "vy": "kyc",
     "parm": 1,
@@ -1066,7 +1133,7 @@
    ],
    "ljudtext": "–",
    "bild": "Närbild på glassen i vingen, stilla, frostångan. **Gisspaus 3 s**",
-   "s": 156.12,
+   "s": 170.83,
    "st": {
     "vy": "glassnara",
     "parm": 1,
@@ -1103,7 +1170,7 @@
    ],
    "ljudtext": "fagelunge-pip-1",
    "bild": "Kycklingen nickar glatt",
-   "s": 161.66,
+   "s": 176.37,
    "st": {
     "vy": "kyc",
     "parm": 1,
@@ -1139,7 +1206,7 @@
    ],
    "ljudtext": "elefant-trut-1",
    "bild": "✱ Elefanten tittar på kycklingens lilla glass **först**. *Pausen:* trut och nick",
-   "s": 163.79,
+   "s": 178.5,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -1175,7 +1242,7 @@
    ],
    "ljudtext": "krita-ritar-4",
    "bild": "Kritan ritar en **stor** glass framför elefanten (samma glass-rosa, uppskalad). **Gisspaus 3 s**",
-   "s": 169.14,
+   "s": 183.85,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -1221,7 +1288,7 @@
    ],
    "ljudtext": "pop-2, glitter-1, elefant-trut-3",
    "bild": "Den stora glassen fylls i och poppar upp, elefanten lyser upp",
-   "s": 175.83,
+   "s": 190.54,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -1262,7 +1329,7 @@
    ],
    "ljudtext": "glimt-1 (stor), glimt-2 (liten)",
    "bild": "Den stora glassen och den lilla i samma bild. Den stora studsar på *stor*, den lilla på *liten*",
-   "s": 180.97,
+   "s": 195.68,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -1313,7 +1380,7 @@
    ],
    "ljudtext": "mums-6 (kycklingen), slurp-4 (snabeln), mums-7, elefant-trut-2",
    "bild": "Båda äter: kycklingen tar en tugga av den lilla, elefanten tar med snabeln av den stora. Glassarna krymper",
-   "s": 184.9,
+   "s": 199.61,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -1354,7 +1421,7 @@
    ],
    "ljudtext": "tindra-2 (på varm), mums-8 (sista tuggan)",
    "bild": "Solen pulserar på *varm*, kameran glider till dem, glassarna studsar på *kall*, sista tuggan: båda glassarna är uppätna (Sanna 17/12 1:24)",
-   "s": 189.37,
+   "s": 204.08,
    "st": {
     "vy": "hel",
     "parm": 1,
@@ -1395,7 +1462,7 @@
    ],
    "ljudtext": "fagelunge-pip-2, -3",
    "bild": "✱ Kycklingen pekar på rutschkanans skugga **först**. *Pausen:* pip och nick",
-   "s": 194.35,
+   "s": 209.06,
    "st": {
     "vy": "halv",
     "parm": 1,
@@ -1425,7 +1492,7 @@
    "ljud": [],
    "ljudtext": "steg-1",
    "bild": "De nickar",
-   "s": 200.72,
+   "s": 215.43,
    "st": {
     "vy": "skugga",
     "parm": 1,
@@ -1460,7 +1527,7 @@
    "d": 6.66,
    "plats": "Gräset bakom dem, kritan ritar",
    "bild": "Kritan ritar ett parasoll bakom dem. **Gisspaus 3 s**",
-   "s": 203.86
+   "s": 218.57
   },
   {
    "id": "34c",
@@ -1485,7 +1552,7 @@
    "d": 5.61,
    "plats": "Parasollet",
    "bild": "Parasollet fylls i och poppar upp, de går in under det och sätter sig i skuggan",
-   "s": 210.52
+   "s": 225.23
   },
   {
    "id": "35",
@@ -1499,7 +1566,7 @@
    ],
    "ljudtext": "–",
    "bild": "Hela uppslaget",
-   "s": 216.13,
+   "s": 230.84,
    "st": {
     "vy": "ut",
     "parm": 1,
@@ -1541,7 +1608,7 @@
    ],
    "ljudtext": "glimt-1 (varma solen), glimt-2 (snabba rutschkanan)",
    "bild": "Solen och rutschkanan, en i taget, var och en studsar och glimtar",
-   "s": 218.58,
+   "s": 233.29,
    "st": {
     "vy": "hel",
     "parm": 1,
@@ -1577,7 +1644,7 @@
    ],
    "ljudtext": "fagelunge-pip-3",
    "bild": "Kycklingen vinkar",
-   "s": 226.02,
+   "s": 240.73,
    "st": {
     "vy": "skugga",
     "parm": 1,
@@ -1618,7 +1685,7 @@
    ],
    "ljudtext": "elefant-trut-2",
    "bild": "Elefanten vinkar",
-   "s": 228.6,
+   "s": 243.31,
    "st": {
     "vy": "skugga",
     "parm": 1,
@@ -1653,7 +1720,7 @@
    ],
    "ljudtext": "prassel-tyg-1, landa-mjuk-1, musik E",
    "bild": "Korten ner, pärmen stängs, kritirisen",
-   "s": 233.99,
+   "s": 248.7,
    "st": {
     "vy": "bord",
     "parm": 0,
@@ -1678,12 +1745,12 @@
   ],
   [
    "03-har-kommer-elefanten",
-   2.56,
+   7.33,
    "Här kommer elefanten! Hej, elefanten!"
   ],
   [
    "04-har-kommer-kycklingen",
-   2.63,
+   7.04,
    "Och här kommer kycklingen! Hej, kycklingen!"
   ],
   [
@@ -1788,7 +1855,7 @@
   ],
   [
    "23-snabbt-eller-langsamt",
-   2.53,
+   4.57,
    "Åkte kycklingen snabbt eller långsamt?"
   ],
   [
@@ -1907,13 +1974,18 @@
    ""
   ],
   [
-   "27f-elefanten-fnissar",
-   3.2,
+   "27f-var-det-kul",
+   1.75,
    ""
   ],
   [
    "27g-tillsammans",
    6.29,
+   ""
+  ],
+  [
+   "24d-hamtar-elefanten",
+   4.84,
    ""
   ]
  ],
@@ -1922,5 +1994,5 @@
   "platsljud/lekplatsljud-1",
   0.25
  ],
- "DURATION": 241.74
+ "DURATION": 256.45
 }

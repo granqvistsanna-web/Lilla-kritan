@@ -41,6 +41,22 @@ impl<'r> H<'r> {
         let Some(g) = g else { return }; if g.k < 0.01 { return; }
         let (_, ps) = self.r.steg(g.fas, g.amp * g.k, g.rikt * g.k, (g.fas * 5.).sin(), &STEG);
         self.p.ben = ps.ben; self.p.ben_y = ps.ben_y; self.p.lyft = ps.lyft; self.p.luta += ps.luta * 0.5; self.p.rikt += 0.35 * g.rikt * g.k;
+        // kycklingens gång och spring (Sanna 18/12 "improve chick walking rig and running rig"): vaggar och lyfter vingarna när den tultar,
+        // lutar framåt, studsar högre, tar längre steg och flaxar när den springer
+        let fi = g.fas * 2.4 * PI; let (f, k) = (fi.sin(), g.k);
+        match g.typ {
+            Typ::Rusa => {
+                self.p.ben = ps.ben.map(|b| b * 1.7); self.p.ben_y = ps.ben_y.map(|b| b * 1.5);
+                self.p.lyft -= 14. * f.abs() * k; self.p.luta += 7. * g.rikt * k;
+                let flax = (2. * fi).sin(); self.p.armar = self.p.armar.map(|a| a + k * (45. + 30. * flax));
+                self.p.strack += 0.025 * f.abs() * k; self.p.bred -= 0.012 * f.abs() * k;
+            }
+            Typ::Tripp => {
+                self.p.luta += 5. * f * k; self.p.lyft -= 4. * f.abs() * k;
+                self.p.armar = self.p.armar.map(|a| a + k * (14. + 10. * (2. * fi).sin()));
+            }
+            _ => {}
+        }
     }
     fn nick(&mut self, tl: f64) { let (f, p) = self.r.nick(&self.f, &self.p, tl); self.f = f; self.p = p; }
     /// vink(f, p, tl, d, stor) i uppslag.js
@@ -79,7 +95,8 @@ pub fn elefanten(r: &Rigg, td: &Tider, t: f64, rad: &Rad, ep: &EPlats) -> (Ansik
     let mut h = H::ny(r, t, 4.2);
     let (id, tl, re) = (rad.id.as_str(), t - rad.s, rad.s + rad.d);
     let (s, ms) = (|i: &str| td.s(i), |i: &str| td.ms(i));
-    if t < s("04") { h.min("jatteglad", i_(s("03") + 0.9, s("04"), t)); h.titt(-4., 0., 1.); h.vink(t - s("03") - 1.15, 2.6, false); }
+    if t < s("04") { h.min("jatteglad", i_(s("03") + 0.9, s("04"), t)); h.titt(-4., 0., 1.); h.vink(t - s("03") - 1.15, 2.6, false);
+        let st = i_(ms("03") + 4.4, ms("03") + 6.4, t); h.p.armar = h.p.armar.map(|a| a + 75. * st); h.p.strack += 0.06 * st; h.p.bred -= 0.02 * st; h.min("jatteglad", st); }   // "stor": sträcker på sig (086)
     else { match id {
         "04" => { h.titt(-14., 4., mjuk(tl / 0.4)); h.min("glad", 1.); }
         "05" => { h.titt(0., 0., 1.); h.nick(t - forsta_efter(&td.trut, rad.s)); }
@@ -100,8 +117,9 @@ pub fn elefanten(r: &Rigg, td: &Tider, t: f64, rad: &Rad, ep: &EPlats) -> (Ansik
             if id == "20" { h.min("jatteglad", mjuk((t - td.gone2 - 0.1) / 0.3)); } }
         "21" => { h.min("glad", 1.); h.titt(-12., 2., 1.); }
         "22" | "22b" | "23" | "24" | "24b" => { h.min(if id == "24" { "jatteglad" } else { "glad" }, 1.); h.titt(-14., -2., 1.); }
-        "24c" => { h.min("glad", 1.); let k = mjuk((tl - DASH[3] - 0.7) / 0.4); h.titt(mix(-14., -10., k), mix(4., 2., k), 1.); }
-        "26" => { h.posen("upp", mjuk((tl - 2.3) / 0.5) * 0.8, &[]); h.titt(-10., -12., 1.); h.min("nyfiken", 1.); h.nick(t - forsta_efter(&td.trut, rad.s)); }
+        "24d" => { h.min("glad", 1.); h.titt(-14., 4., 1.); h.nick(t - forsta_efter(&td.trut, rad.s)); }
+        "25" => { h.min("glad", 1.); h.titt(-10., 2., 1.); }
+        "26" => { h.posen("upp", mjuk(tl / 0.5) * 0.8, &[]); h.titt(-10., -12., 1.); h.min("nyfiken", 1.); h.nick(t - forsta_efter(&td.trut, rad.s)); }
         "27" => { h.min("forvanad", mjuk((tl - 0.3) / 0.3)); h.titt(-10., mix(-10., 6., mjuk((tl - 2.2) / 0.5)), 1.); h.posen("upp", 1. - mjuk((tl - 2.2) / 0.5), &[]); }
         // v5: den stora rutschkanan (bakom till höger), elefanten åker långsamt och fnissar
         "27b" => { h.min("nyfiken", 1.); h.titt(12., -8., 1.); }
@@ -141,7 +159,8 @@ pub fn kycklingen(r: &Rigg, td: &Tider, t: f64, rad: &Rad, pl: &Plats) -> (Ansik
     let haller = t >= td.grab[1] - 0.05 && t < td.gone + 0.3;
     if t < s("04") + 1.1 { h.min("glad", 1.); h.titt(10., 0., 1.); }
     else { match id {
-        "04" => { h.min("jatteglad", i_(s("04") + 1.1, re, t)); h.p.armar[1] += bump(s("04") + 1.3, s("04") + 3.6, t, 0.35) * (60. + 14. * (2. * PI * 1.4 * t).sin()); }
+        "04" => { h.min("jatteglad", i_(s("04") + 1.1, re, t)); let hu = i_(ms("04") + 4.7, ms("04") + 6.3, t); h.p.strack -= 0.06 * hu; h.p.bred += 0.03 * hu; h.p.lyft += 18. * hu;   // "liten": hukar (086)
+            h.p.armar[1] += bump(s("04") + 1.3, s("04") + 3.6, t, 0.35) * (60. + 14. * (2. * PI * 1.4 * t).sin()); }
         "05" => { h.titt(0., 0., 1.); h.nick(t - forsta_efter(&td.pip, rad.s)); }
         "06" => { h.min("jatteglad", 1.); h.posen("hurra", i_(rad.s, re + 0.2, t), &[]); }
         "09" => { h.min("glad", 0.8); h.titt(10., -4., 1.); }
@@ -163,11 +182,15 @@ pub fn kycklingen(r: &Rigg, td: &Tider, t: f64, rad: &Rad, pl: &Plats) -> (Ansik
         "24b" => { let a = td.aken[1]; h.min("glad", 1.); if t > a.satt[1] && t < a.av[0] { h.p.armar = [30., 30.]; h.titt(-6., 6., 1.); } }
         "23" => { h.min("glad", 0.7); h.titt(0., 6., 1.); }
         "24" => { h.min("jatteglad", 1.); let k = i_(rad.s, re, t); h.p.armar = h.p.armar.map(|a| mix(a, 80., k)); }
-        "24c" => { let k = mjuk((tl - DASH[3] - 0.75) / 0.4); h.min("skrattar", 1. - k); h.min("glad", k); h.titt(14., 0., k); }
+        "24d" => { h.min("skrattar", 1.); let vid = bump(HAMTA[0][0] + HAMTA[0][1], HAMTA[1][0], tl, 0.15); h.titt(14., -6., vid); h.p.armar = h.p.armar.map(|a| a + 50. * vid * (2. * PI * 3. * t).sin().abs()); }
         "26" => { h.min("glad", 1.); h.titt(14., 0., 1.); }
         "27" => { h.min("nyfiken", 1.); h.titt(12., -6., 1.); }
         "27b" | "27c" | "27t" | "27d" => { h.min(if id == "27c" { "jatteglad" } else { "glad" }, 1.); h.titt(14., -6., 1.); }
-        "27e" | "27f" => { h.min("glad", 1.); h.titt(14., -4., 1.); }
+        "27e" => { h.min("glad", 1.); h.titt(14., -4., 1.); }
+        // 27f: kycklingen klappar händerna (Sanna 18/12 "and chick clapping hands")
+        "27f" => { h.min("jatteglad", 1.); h.titt(14., -4., 1.); let kp = h.r.klappa(tl + 0.6); let k = bump(rad.s, re - 0.2, t, 0.3);
+            h.p.fram = [mix(h.p.fram[0], kp.fram[0], k), mix(h.p.fram[1], kp.fram[1], k)]; h.p.hand = mix(h.p.hand, kp.hand, k);
+            h.p.armar = [mix(h.p.armar[0], kp.armar[0], k), mix(h.p.armar[1], kp.armar[1], k)]; h.p.klapp = mix(h.p.klapp, kp.klapp, k); h.p.arm_y = mix(h.p.arm_y, kp.arm_y, k); h.p.gnista = kp.gnista * k; }
         "27g" => { let a = td.aken[2]; h.min(if t > a.ack[0] { "skrattar" } else { "jatteglad" }, 1.); if t > a.ack[0] && t < a.av[0] { h.p.armar = [100., 100.]; }
             if t > a.av[1] { h.titt(14., -4., 1.); } }
         "31" => { h.min("jatteglad", 1.); h.posen("hurra", i_(rad.s + 1.7, re, t), &[]); h.titt(14., -4., 1.); }
