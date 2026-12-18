@@ -23705,9 +23705,10 @@
   "sec": 33,
   "tags": [],
   "note": "loose fia only keep in the opening",
-  "fixed": false,
+  "fixed": true,
   "at": 1797540918367,
-  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)"
+  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)",
+  "fixedAt": 1797554782160
  },
  "p6ouuq8n1jmxs1glkc": {
   "ep": "098",
@@ -23715,9 +23716,10 @@
   "sec": 37,
   "tags": [],
   "note": "remove puffs before we see tractor",
-  "fixed": false,
+  "fixed": true,
   "at": 1797540934188,
-  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)"
+  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)",
+  "fixedAt": 1797554782160
  },
  "biokv13qm1mxs1h7w5": {
   "ep": "098",
@@ -23725,9 +23727,10 @@
   "sec": 45,
   "tags": [],
   "note": "better animation showing horse loose itself from cart",
-  "fixed": false,
+  "fixed": true,
   "at": 1797540963125,
-  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)"
+  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)",
+  "fixedAt": 1797554782160
  },
  "7s0md9vw45mxs1hzn7": {
   "ep": "098",
@@ -23735,9 +23738,10 @@
   "sec": 73,
   "tags": [],
   "note": "add more splatter of mud to the tractor.",
-  "fixed": false,
+  "fixed": true,
   "at": 1797540999091,
-  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)"
+  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)",
+  "fixedAt": 1797554782160
  },
  "a4qltegfpxmxs1iai7": {
   "ep": "098",
@@ -23745,9 +23749,10 @@
   "sec": 73,
   "tags": [],
   "note": "make rope shorter to tractor is closer to cart",
-  "fixed": false,
+  "fixed": true,
   "at": 1797541013167,
-  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)"
+  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)",
+  "fixedAt": 1797554782160
  },
  "2vb5ep5qqkmxs1j97l": {
   "ep": "098",
@@ -23755,9 +23760,10 @@
   "sec": 100,
   "tags": [],
   "note": "change line to something like vad bra att du kunde hjälpa till kaninen tack osv",
-  "fixed": false,
+  "fixed": true,
   "at": 1797541058145,
-  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)"
+  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)",
+  "fixedAt": 1797554782160
  },
  "4t24a3de7vmxs1jezp": {
   "ep": "098",
@@ -23765,9 +23771,10 @@
   "sec": 100,
   "tags": [],
   "note": "make tractor larger",
-  "fixed": false,
+  "fixed": true,
   "at": 1797541065637,
-  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)"
+  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)",
+  "fixedAt": 1797554782160
  },
  "22z3gbxztkmxs1jtli": {
   "ep": "098",
@@ -23775,9 +23782,10 @@
   "sec": 120,
   "tags": [],
   "note": "hejdå in swedish video bunny sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1797541084566,
-  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)"
+  "render": "2026-12-17 21:51 (grind 6, förhandsvisning (--snabb) med riktiga riggar)",
+  "fixedAt": 1797554782160
  },
  "vh171fltc1mxs3vrxs": {
   "ep": "018",
