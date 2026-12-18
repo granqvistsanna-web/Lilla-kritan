@@ -1,14 +1,6 @@
 {
- "at": 1797603683,
+ "at": 1797603688,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar",
-   "vad": "sätter ihop",
-   "koad": 1797600938,
-   "start": 1797600938,
-   "slut": 1797601004,
-   "kod": 0
-  },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "render",
    "koad": 1797603261,
-   "start": 1797603682
+   "start": 1797603682,
+   "slut": 1797603688,
+   "kod": 0
   }
  ]
 }
