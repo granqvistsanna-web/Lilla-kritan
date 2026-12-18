@@ -24598,9 +24598,10 @@
   "sec": 22,
   "tags": [],
   "note": "audio sounds weird like inside a can",
-  "fixed": false,
+  "fixed": true,
   "at": 1797589953573,
-  "render": "2026-12-18 08:42"
+  "render": "2026-12-18 08:42",
+  "fixedAt": 1797605817266
  },
  "m7aqswtgqymxsuop1a": {
   "ep": "JP-short-085-1-staende",
