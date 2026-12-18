@@ -24123,9 +24123,10 @@
   "sec": 40,
   "tags": [],
   "note": "please polish fframes bunny color and sharpness. looks a bit blurry and a buit dull color of bunny in fframes versuib",
-  "fixed": false,
+  "fixed": true,
   "at": 1797585663648,
-  "render": "2026-12-18 10:15"
+  "render": "2026-12-18 10:15",
+  "fixedAt": 1797586628419
  },
  "og7ljnvpitmxss3xsr": {
   "ep": "072-fframes",
