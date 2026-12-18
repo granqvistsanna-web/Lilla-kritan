@@ -1,0 +1,677 @@
+[
+{
+"t": 0,
+"fil": "assets/ljud/effekter/skog-lugn/skog-lugn-1-sus.m4a",
+"vol": 0.25,
+"langd": 196.71000000000004,
+"loop": true,
+"fadeIn": 1,
+"fade": 2
+},
+{
+"t": 0.2,
+"fil": "assets/ljud/effekter/glimt/glimt-1.m4a",
+"vol": 0.7
+},
+{
+"t": 0.3,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/01-titta-en-bok.m4a",
+"vol": 2.5
+},
+{
+"t": 2.4,
+"fil": "assets/ljud/effekter/prassel-tyg/prassel-tyg-1.m4a",
+"vol": 0.7
+},
+{
+"t": 3,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/02-vinter-i-boken.m4a",
+"vol": 2.5
+},
+{
+"t": 3.0999999999999996,
+"fil": "assets/ljud/effekter/pop/pop-1.m4a",
+"vol": 0.7
+},
+{
+"t": 3.5999999999999996,
+"fil": "assets/ljud/effekter/pop/pop-2.m4a",
+"vol": 0.7
+},
+{
+"t": 4.699999999999999,
+"fil": "assets/ljud/effekter/vingflax/vingflax-2.m4a",
+"vol": 0.6
+},
+{
+"t": 7.1,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-1.m4a",
+"vol": 0.8
+},
+{
+"t": 8.63,
+"fil": "assets/ljud/effekter/glimt/glimt-2.m4a",
+"vol": 0.7
+},
+{
+"t": 9.13,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/03-en-damm.m4a",
+"vol": 2.5
+},
+{
+"t": 13.47,
+"fil": "assets/ljud/effekter/pop/pop-3.m4a",
+"vol": 0.7
+},
+{
+"t": 13.97,
+"fil": "assets/ljud/effekter/knarr-sno/knarr-sno-1.m4a",
+"vol": 0.7
+},
+{
+"t": 14.42,
+"fil": "assets/ljud/effekter/knarr-sno/knarr-sno-2.m4a",
+"vol": 0.7
+},
+{
+"t": 14.870000000000001,
+"fil": "assets/ljud/effekter/knarr-sno/knarr-sno-3.m4a",
+"vol": 0.7
+},
+{
+"t": 15.07,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/04-hej-kaninen.m4a",
+"vol": 2.5
+},
+{
+"t": 17.11,
+"fil": "assets/ljud/effekter/kanin-gullig/kanin-hej-4.m4a",
+"vol": 1.2
+},
+{
+"t": 18.31,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/04b-tva-vantar.m4a",
+"vol": 2.5
+},
+{
+"t": 20.26,
+"fil": "assets/ljud/effekter/pop/pop-1.m4a",
+"vol": 0.7
+},
+{
+"t": 21.25,
+"fil": "assets/ljud/effekter/pop/pop-2.m4a",
+"vol": 0.7
+},
+{
+"t": 23.09,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-fortjust-1.m4a",
+"vol": 1.2
+},
+{
+"t": 24.19,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/05-leka-pa-dammen.m4a",
+"vol": 2.5
+},
+{
+"t": 26.39,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-ja-1.m4a",
+"vol": 1.2
+},
+{
+"t": 28.740000000000002,
+"fil": "assets/ljud/effekter/is-glid/is-glid-2.m4a",
+"vol": 0.8
+},
+{
+"t": 29.44,
+"fil": "assets/ljud/effekter/duns/duns-1.m4a",
+"vol": 0.7
+},
+{
+"t": 30.59,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/06-kaninen-halkade.m4a",
+"vol": 2.5
+},
+{
+"t": 34.13,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/07-dammen-har-frusit.m4a",
+"vol": 2.5
+},
+{
+"t": 38.03,
+"fil": "assets/ljud/effekter/knack-is/knack-is-1.m4a",
+"vol": 0.8
+},
+{
+"t": 38.38,
+"fil": "assets/ljud/effekter/knack-is/knack-is-2.m4a",
+"vol": 0.8
+},
+{
+"t": 38.730000000000004,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/08-isen-ar-hard.m4a",
+"vol": 2.5
+},
+{
+"t": 41.910000000000004,
+"fil": "assets/ljud/effekter/is-glid/is-glid-2.m4a",
+"vol": 0.8
+},
+{
+"t": 42.410000000000004,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/09-kall-och-hal.m4a",
+"vol": 2.5
+},
+{
+"t": 44.32,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-fragande-1.m4a",
+"vol": 1.2
+},
+{
+"t": 45.42,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/10-hur-ska-kaninen-leka.m4a",
+"vol": 2.5
+},
+{
+"t": 48.82000000000001,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-fragande-2.m4a",
+"vol": 1.2
+},
+{
+"t": 51.32000000000001,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/11-kritan-ritar-langt.m4a",
+"vol": 2.5
+},
+{
+"t": 51.370000000000005,
+"fil": "assets/ljud/effekter/krita-ritar/krita-ritar-1.m4a",
+"vol": 1.2,
+"langd": 6.9899999999999975,
+"loop": true,
+"fade": 0.4
+},
+{
+"t": 56.25000000000001,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/12-tva-vad-blir-det.m4a",
+"vol": 2.5
+},
+{
+"t": 61.66000000000001,
+"fil": "assets/ljud/effekter/glitter/glitter-1.m4a",
+"vol": 0.55
+},
+{
+"t": 61.86000000000001,
+"fil": "assets/ljud/effekter/pop/pop-1.m4a",
+"vol": 0.7
+},
+{
+"t": 62.16000000000001,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/13-skridskor.m4a",
+"vol": 2.5
+},
+{
+"t": 64.64000000000001,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-fortjust-1.m4a",
+"vol": 1.2
+},
+{
+"t": 66.04,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/14-tack-kritan.m4a",
+"vol": 2.5
+},
+{
+"t": 67.29,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-ja-1.m4a",
+"vol": 1.2
+},
+{
+"t": 68.99000000000001,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/15-tar-pa-skridskorna.m4a",
+"vol": 2.5
+},
+{
+"t": 71.37,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/15b-tva-skridskor.m4a",
+"vol": 2.5
+},
+{
+"t": 71.4,
+"fil": "assets/ljud/effekter/pop/pop-2.m4a",
+"vol": 0.7
+},
+{
+"t": 72.52000000000001,
+"fil": "assets/ljud/effekter/pop/pop-3.m4a",
+"vol": 0.7
+},
+{
+"t": 76.03,
+"fil": "assets/ljud/effekter/is-glid/is-glid-1.m4a",
+"vol": 0.8
+},
+{
+"t": 76.53,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/16-aker-skridskor.m4a",
+"vol": 2.5
+},
+{
+"t": 79.53,
+"fil": "assets/ljud/effekter/is-glid/is-glid-1.m4a",
+"vol": 0.8
+},
+{
+"t": 80.13,
+"fil": "assets/ljud/effekter/is-glid/is-glid-3.m4a",
+"vol": 0.8
+},
+{
+"t": 80.53,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/17-det-gar-fort.m4a",
+"vol": 2.5
+},
+{
+"t": 82.32000000000001,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-ja-2.m4a",
+"vol": 1.2
+},
+{
+"t": 83.28,
+"fil": "assets/ljud/effekter/sno-dyk/sno-dyk-1.m4a",
+"vol": 0.8
+},
+{
+"t": 84.07000000000001,
+"fil": "assets/ljud/effekter/puff/puff-2.m4a",
+"vol": 0.7
+},
+{
+"t": 84.37,
+"fil": "assets/ljud/effekter/puff/puff-3.m4a",
+"vol": 0.7
+},
+{
+"t": 84.72,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/18-rakt-in-i-snon.m4a",
+"vol": 2.5
+},
+{
+"t": 88.29,
+"fil": "assets/ljud/effekter/knarr-sno/knarr-sno-4.m4a",
+"vol": 0.7
+},
+{
+"t": 88.79,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/19-sno-pa-oronen.m4a",
+"vol": 2.5
+},
+{
+"t": 91.69000000000001,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-fniss-1.m4a",
+"vol": 1.2
+},
+{
+"t": 92.64000000000001,
+"fil": "assets/ljud/effekter/knarr-sno/knarr-sno-1.m4a",
+"vol": 0.7
+},
+{
+"t": 93.04,
+"fil": "assets/ljud/effekter/knarr-sno/knarr-sno-2.m4a",
+"vol": 0.7
+},
+{
+"t": 93.54,
+"fil": "assets/ljud/effekter/is-glid/is-glid-2.m4a",
+"vol": 0.8
+},
+{
+"t": 94.39000000000001,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/24b-for-fort.m4a",
+"vol": 2.5
+},
+{
+"t": 98.32000000000001,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-ja-1.m4a",
+"vol": 1.2
+},
+{
+"t": 100.22000000000001,
+"fil": "assets/ljud/effekter/is-glid/is-glid-1.m4a",
+"vol": 0.8
+},
+{
+"t": 100.42000000000002,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/25-glid-stopp-1.m4a",
+"vol": 2.5
+},
+{
+"t": 103.65000000000002,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-1.m4a",
+"vol": 0.8
+},
+{
+"t": 104.05000000000001,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/26-vem-piper.m4a",
+"vol": 2.5
+},
+{
+"t": 106.90000000000002,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-5.m4a",
+"vol": 0.8
+},
+{
+"t": 107.45000000000002,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-2.m4a",
+"vol": 0.8
+},
+{
+"t": 108.15000000000002,
+"fil": "assets/ljud/effekter/vingflax/vingflax-1.m4a",
+"vol": 0.6
+},
+{
+"t": 109.75000000000003,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-3.m4a",
+"vol": 0.8
+},
+{
+"t": 110.05000000000003,
+"fil": "assets/ljud/effekter/is-glid/is-glid-2.m4a",
+"vol": 0.8
+},
+{
+"t": 110.50000000000003,
+"fil": "assets/ljud/effekter/landa-mjuk/landa-mjuk-1.m4a",
+"vol": 0.7
+},
+{
+"t": 111.55000000000003,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/27-en-fagel-halkar.m4a",
+"vol": 2.5
+},
+{
+"t": 114.24000000000002,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-fniss-2.m4a",
+"vol": 1.2
+},
+{
+"t": 115.64000000000001,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/28-hej-fageln.m4a",
+"vol": 2.5
+},
+{
+"t": 118.92000000000002,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-hej-2.m4a",
+"vol": 1.2
+},
+{
+"t": 119.72000000000003,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-4.m4a",
+"vol": 0.8
+},
+{
+"t": 120.02000000000002,
+"fil": "assets/ljud/effekter/is-glid/is-glid-2.m4a",
+"vol": 0.8
+},
+{
+"t": 120.22000000000003,
+"fil": "assets/ljud/effekter/vingflax/vingflax-1.m4a",
+"vol": 0.6
+},
+{
+"t": 120.72000000000003,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/29-fageln-vill-aka.m4a",
+"vol": 2.5
+},
+{
+"t": 123.24000000000002,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-5.m4a",
+"vol": 0.8
+},
+{
+"t": 124.44000000000003,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/29b-nagot-litet.m4a",
+"vol": 2.5
+},
+{
+"t": 124.59000000000002,
+"fil": "assets/ljud/effekter/krita-ritar/krita-ritar-2.m4a",
+"vol": 1.2,
+"langd": 3.350000000000011,
+"loop": true,
+"fade": 0.4
+},
+{
+"t": 131.94000000000003,
+"fil": "assets/ljud/effekter/glitter/glitter-3.m4a",
+"vol": 0.55
+},
+{
+"t": 132.44000000000003,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/29c-sma-skridskor-fageln.m4a",
+"vol": 2.5
+},
+{
+"t": 135.16000000000003,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-6.m4a",
+"vol": 0.8
+},
+{
+"t": 136.26000000000005,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/29e-tva-sma-skridskor.m4a",
+"vol": 2.5
+},
+{
+"t": 136.26000000000005,
+"fil": "assets/ljud/effekter/pop/pop-1.m4a",
+"vol": 0.7
+},
+{
+"t": 136.84000000000003,
+"fil": "assets/ljud/effekter/pop/pop-2.m4a",
+"vol": 0.7
+},
+{
+"t": 139.02000000000004,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-5.m4a",
+"vol": 0.8
+},
+{
+"t": 140.32000000000005,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/14-tack-kritan.m4a",
+"vol": 2.5
+},
+{
+"t": 141.57000000000005,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-ja-1.m4a",
+"vol": 1.2
+},
+{
+"t": 142.97000000000003,
+"fil": "assets/ljud/effekter/is-glid/is-glid-1.m4a",
+"vol": 0.8
+},
+{
+"t": 143.17000000000004,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/30-glid-stopp-2.m4a",
+"vol": 2.5
+},
+{
+"t": 143.17000000000004,
+"fil": "assets/ljud/effekter/is-glid/is-glid-3.m4a",
+"vol": 0.8
+},
+{
+"t": 146.22000000000003,
+"fil": "assets/ljud/effekter/is-glid/is-glid-3.m4a",
+"vol": 0.8
+},
+{
+"t": 147.32000000000002,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/31-fageln-aker.m4a",
+"vol": 2.5
+},
+{
+"t": 149.41000000000003,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-4.m4a",
+"vol": 0.8
+},
+{
+"t": 150.51000000000005,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/31b-tva-som-aker.m4a",
+"vol": 2.5
+},
+{
+"t": 150.59000000000003,
+"fil": "assets/ljud/effekter/pop/pop-1.m4a",
+"vol": 0.7
+},
+{
+"t": 151.73000000000005,
+"fil": "assets/ljud/effekter/pop/pop-2.m4a",
+"vol": 0.7
+},
+{
+"t": 154.38000000000002,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-4.m4a",
+"vol": 0.8
+},
+{
+"t": 154.78000000000003,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-fortjust-1.m4a",
+"vol": 1.2
+},
+{
+"t": 155.38000000000002,
+"fil": "assets/ljud/effekter/is-glid/is-glid-1.m4a",
+"vol": 0.8
+},
+{
+"t": 155.58000000000004,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/32-glid-stopp-3.m4a",
+"vol": 2.5
+},
+{
+"t": 157.73000000000005,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-fortjust-1.m4a",
+"vol": 1.2
+},
+{
+"t": 160.23000000000002,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/33-en-stor-ring.m4a",
+"vol": 2.5
+},
+{
+"t": 162.70000000000002,
+"fil": "assets/ljud/effekter/glitter/glitter-4.m4a",
+"vol": 0.55
+},
+{
+"t": 164.82000000000005,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-fortjust-1.m4a",
+"vol": 1.2
+},
+{
+"t": 165.37000000000003,
+"fil": "assets/ljud/effekter/is-glid/is-glid-2.m4a",
+"vol": 0.8
+},
+{
+"t": 165.92000000000004,
+"fil": "assets/ljud/effekter/duns/duns-1.m4a",
+"vol": 0.7
+},
+{
+"t": 166.42000000000004,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/34b-halkade-igen.m4a",
+"vol": 2.5
+},
+{
+"t": 166.92000000000004,
+"fil": "assets/ljud/effekter/is-glid/is-glid-3.m4a",
+"vol": 0.8
+},
+{
+"t": 168.52000000000004,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-4.m4a",
+"vol": 0.8
+},
+{
+"t": 168.92000000000004,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-fniss-1.m4a",
+"vol": 1.2
+},
+{
+"t": 169.72000000000003,
+"fil": "assets/ljud/effekter/is-glid/is-glid-2.m4a",
+"vol": 0.8
+},
+{
+"t": 171.62000000000003,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/35-harlig-vinterdag.m4a",
+"vol": 2.5
+},
+{
+"t": 175.14000000000004,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/36-varma-tassarna.m4a",
+"vol": 2.5
+},
+{
+"t": 178.41000000000003,
+"fil": "assets/ljud/effekter/kanin-ny/kanin-ny-ja-1.m4a",
+"vol": 1.2
+},
+{
+"t": 180.61,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/37-ja-gor-det.m4a",
+"vol": 2.5
+},
+{
+"t": 183.10000000000002,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/38-da-sager-vi-hej-da.m4a",
+"vol": 2.5
+},
+{
+"t": 185.12000000000003,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/39-hej-da-fageln.m4a",
+"vol": 2.5
+},
+{
+"t": 186.42000000000002,
+"fil": "assets/ljud/effekter/fagel-pip/fagel-pip-2.m4a",
+"vol": 0.8
+},
+{
+"t": 187.52000000000004,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/41-hej-da-dammen.m4a",
+"vol": 2.5
+},
+{
+"t": 188.07000000000002,
+"fil": "assets/ljud/effekter/glimt/glimt-2.m4a",
+"vol": 0.7
+},
+{
+"t": 190.22000000000003,
+"fil": "assets/ljud/roster/kaninen-och-isen-i-boken/42-hej-da-kaninen.m4a",
+"vol": 2.5
+},
+{
+"t": 192.66000000000003,
+"fil": "assets/ljud/effekter/kanin-gullig/kanin-hejda-2.m4a",
+"vol": 1.2
+},
+{
+"t": 194.46000000000004,
+"fil": "assets/ljud/effekter/prassel-tyg/prassel-tyg-1.m4a",
+"vol": 0.7
+},
+{
+"t": 194.96000000000004,
+"fil": "assets/ljud/effekter/landa-mjuk/landa-mjuk-1.m4a",
+"vol": 0.7
+}
+]

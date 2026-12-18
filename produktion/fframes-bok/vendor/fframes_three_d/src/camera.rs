@@ -46,6 +46,9 @@ pub struct Focus {
     /// The blur radius in pixels at 1080 lines, for things infinitely far behind the focus.
     /// Things in front blur by `blur * (focus / depth - 1)`.
     pub blur: f32,
+    /// Lilla Kritan: the largest blur radius in pixels at 1080 lines. `None`: `1.6 * blur`,
+    /// at most 40.
+    pub max_blur: Option<f32>,
 }
 
 impl Default for Camera {
@@ -108,7 +111,17 @@ impl Camera {
     /// `blur` is the blur radius of the far background in pixels at 1080p. 6 is subtle, 16
     /// looks like a macro lens.
     pub fn focus(mut self, distance: f32, blur: f32) -> Self {
-        self.focus = Some(Focus { distance, blur });
+        self.focus = Some(Focus { distance, blur, max_blur: None });
+        self
+    }
+
+    /// Lilla Kritan: depth of field as three.js BokehPass (16:9), where the blur grows by
+    /// `aperture` times the distance from the focus and stops at `max_blur`. BokehPass spreads
+    /// its taps to 0,4 of `blur` in image widths: 768 px at 1920 × 1080. Near the focus the
+    /// lens formula of fframes gives the same blur; farther away it differs by `focus / depth`.
+    pub fn bokeh(mut self, distance: f32, aperture: f32, max_blur: f32) -> Self {
+        const PX: f32 = 0.4 * 1920.0;
+        self.focus = Some(Focus { distance, blur: PX * aperture * distance, max_blur: Some(PX * max_blur) });
         self
     }
 

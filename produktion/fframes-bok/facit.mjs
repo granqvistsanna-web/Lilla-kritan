@@ -55,5 +55,6 @@ for (const t of tider) {
 const ut = join(ROT, AV, 'fframes/facit'); await mkdir(ut, { recursive: true });
 const js = JSON.stringify({ steg: STEG, ...stat, kolumner: ['x', 'y', 'z', 'qx', 'qy', 'qz', 'qw', 'sx', 'sy', 'sz', 'syns', 'opacitet'], tider: poster });
 await writeFile(join(ut, 'facit.json'), js);
+await writeFile(join(ROT, AV, 'fframes/data/ljud.json'), JSON.stringify(stat.LJUD, null, 0));   // ljudlistan till fframes AudioMap (video.rs)
 console.log('facit.json', Math.round(js.length / 1024), 'kB,', poster.length, 'tider,', Math.round((Date.now() - T0) / 1000), 's');
 await b.close(); server.close();

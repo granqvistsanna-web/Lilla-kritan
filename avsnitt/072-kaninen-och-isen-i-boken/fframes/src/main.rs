@@ -4,20 +4,24 @@
     any(target_os = "macos", target_os = "linux"), not(target_feature = "crt-static"),
 ))]
 use fframes_dylib as _;
-use fframes::{EncoderOptions, RenderOptions, cli};
+use fframes::{CombinedMediaProvider, EncoderOptions, MediaDirectory, MediaProvider, RenderOptions, cli};
 use fframes_skia_renderer::{
     SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig,
     metal::SkiaMetalCtx,
 };
-use bok072::video::{Media072, Video072, HEIGHT, WIDTH};
+use bok072::video::{Media072, Video072, HEIGHT, WIDTH, ljudmapp};
 use std::process::ExitCode;
 
 /// Flags of this video next to the standard ones of `fframes::cli` (render, frame, strip,
 /// inspect, audio, ...). Run `cargo run --release -- --help`.
 
 fn main() -> ExitCode {
-    let media = Media072::new().expect("media");
+    let bilder = Media072::new().expect("media");
     let video = Video072::new();
+    // ljudet (window.LJUD): stereo, läst vid start ur en mapp med länkar till assets/ljud
+    let ljudmapp = MediaDirectory::read_folder(ljudmapp(&video.ljud)).expect("ljudmappen");
+    let ljud = ljudmapp.process_media_source().expect("ljudet");
+    let media = CombinedMediaProvider::from([&bilder as &dyn MediaProvider, &ljud]);
     let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT).expect("GPU context");
 
     cli::new(

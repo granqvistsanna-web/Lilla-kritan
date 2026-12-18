@@ -9,5 +9,6 @@ fn main() {
     println!("puff {:.2} · snöskak {:.2} · glans {:.2} {:.2} {:.2}", t.s("18") + 0.42, t.sv("19") - 0.05, t.s("03") + 1.0, t.s("35") + 1.2, t.m("41") + 0.9);
     for g in &t.gl { print!("glid {:.1}–{:.1}  ", g.a, g.b); } println!();
     for g in &t.agl { print!("fågelglid {:.1}–{:.1}  ", g.a, g.b); } println!("pick {:?}", t.pick);
+    println!("slut {:.2}", t.s("slut"));
     println!("fågeln syns från {:.2}; ring {:.2}", (0..20000).map(|i| i as f64 * 0.01).find(|&x| t.ank_lage(x).syns).unwrap_or(-1.), t.m("33") + o("ring") - 0.1);
 }

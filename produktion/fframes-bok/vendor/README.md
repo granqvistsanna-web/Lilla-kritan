@@ -1,4 +1,4 @@
-# fframes_three_d 1.5.0 med en lapp
+# fframes_three_d 1.5.0 med lappar
 
 Kopia av crates.io-versionen med en ändring: ett blandat material som skriver djup (glTF MASK, korten i boken) kastar
 bildpunkter med alfa under 0,5, som three.js `alphaTest`. Utan den skriver kortets genomskinliga del djup över hela
@@ -8,6 +8,11 @@ Lapp 2 (18/12): ett sådant urklipp kastar också skugga genom alfa. Ett eget sk
 `shadow_alpha_pipeline` i `src/gpu/mod.rs`) läser kortets bild och kastar bildpunkter under gränsen, som three.js
 `customDepthMaterial` med alphaTest. Förut kastade inget blandat material skugga alls. Avsnittet väljer själv vilka
 urklipp som kastar (072: bara fågeln; korten har skuggkroppar och kaninen är FrontSide, som i three.js inte kastar).
+
+Lapp 3 (18/12): skärpedjupet som three.js BokehPass. `Camera::bokeh(avstånd, aperture, maxblur)` (`src/camera.rs`) räknar
+BokehPass-talen till bildpunkter (tapparna sprids till 0,4 · bildbredden) och `Focus::max_blur` sätter taket i
+`src/gpu/mod.rs` (förut fast 1,6 · blur, högst 40 px). Avsnittet ger samma tal som uppslag.js djupskarpa (072:
+aperture · 1,8, maxblur · 1,5 och fokus på figuren). CPU-vägen bryr sig inte om taket.
 
 Fallgrop utan lapp: en geometri utan UV bredvid urklipp med UV gav fel bild på ett annat kort (072: fågelns kontaktskugga
 visade drivan). Ge alltid UV, även nollor.
