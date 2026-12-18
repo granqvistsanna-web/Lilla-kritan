@@ -22,8 +22,8 @@ const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
 /// index.html: canvas-filtret saturate(1.14) contrast(1.06). ponytail: ingen passad PBR-matris för dagsljuset än (passa.py)
 const GRADERING: &str = "1.1768 -0.1061 -0.0107 0 -0.03  -0.0316 1.1023 -0.0107 0 -0.03  -0.0316 -0.1061 1.1977 0 -0.03  0 0 0 1 0";
 /// frukterna: banan, äpple, apelsin, druvor, vattenmelon, päron, ananas, jordgubbe. Höjd på tonbotten och bottnens ton (frukten.js FRUKT)
-const H: [f32; 8] = [0.6, 0.55, 0.5, 0.58, 0.5, 0.58, 0.68, 0.55];
-const TON: [&str; 8] = ["#FCE29A", "#F8C0B6", "#FBCB98", "#DCCAF3", "#C2E9CF", "#E3F1B2", "#F9D49C", "#F9C9DC"];
+const H: [f32; 8] = [0.6, 0.55, 0.5, 0.66, 0.72, 0.58, 0.8, 0.4];   // melonen jättestor, jordgubben pytteliten (granskningen 2026-12-18)
+const TON: [&str; 8] = ["#FFF3C4", "#F8C0B6", "#FBCB98", "#DCCAF3", "#C2E9CF", "#E3F1B2", "#F9D49C", "#F9C9DC"];
 /// delen där frukt i dansar ensam
 const SOLO: [usize; 8] = [1, 2, 3, 4, 6, 7, 8, 9];
 const HEM: usize = 13;
@@ -51,12 +51,26 @@ struct V { x: f32, y: f32, d: f32, v: f32, dy: f32 }
 const fn vy(x: f32, y: f32, d: f32, v: f32, dy: f32) -> V { V { x, y, d, v, dy } }
 const HIMMEL: V = vy(0., 2.25, 1.75, 0., -0.05);
 // högre vinkel mot skålen (Sanna 2026-12-18, 0:17: "can angle be a bit higher")
-const KORG: V = vy(0., 0.2, 1.55, -3., 0.5);
+const KORG: V = vy(0., 0.2, 1.5, -3., 0.4);
 const KORGN: V = vy(0., 0.32, 1.4, 3., 0.26);
 // tonbottnarna: dansgruppen flyttas ner till y = 0 när den syns (frukten.js hade den 5 upp)
 const GRUPP: V = vy(0., 0.24, 2.35, -5., 0.18);
-const RAD: V = vy(0., 0.18, 3.15, 4., 0.2);
-const RADN: V = vy(-0.35, 0.18, 2.0, -6., 0.15);
+// raden: x per frukt efter bredden (melonen bred, jordgubben smal), k 0,5
+const RADX: [f32; 8] = [-1.22, -0.87, -0.57, -0.27, 0.08, 0.44, 0.73, 1.02];
+const RADK: f32 = 0.5;
+// de roliga stegen per frukt (efter texten): (steg, studsa, vicka, sträcka) som slagintervall i delen på 16 slag
+type Fas = [(f32, f32); 2];
+const STIL: [[Fas; 4]; 8] = [
+    [[(1., 4.5), (13., 16.)], [(4.5, 7.5), (0., 0.)], [(7.5, 10.), (0., 0.)], [(10., 11.5), (0., 0.)]],   // banan
+    [[(0., 0.), (0., 0.)], [(1., 10.), (13., 16.)], [(0., 0.), (0., 0.)], [(10., 11.5), (0., 0.)]],      // äpplet studsar som en boll
+    [[(1., 10.), (13., 16.)], [(0., 0.), (0., 0.)], [(0., 0.), (0., 0.)], [(10., 11.5), (0., 0.)]],      // apelsinen gungar runt
+    [[(4.5, 7.5), (13., 16.)], [(0., 0.), (0., 0.)], [(1., 4.5), (7.5, 10.)], [(10., 11.5), (0., 0.)]], // druvorna vickar
+    [[(1., 6.), (13., 16.)], [(6., 10.), (0., 0.)], [(0., 0.), (0., 0.)], [(10., 11.5), (0., 0.)]],      // melonen tung
+    [[(1., 4.5), (13., 16.)], [(4.5, 7.5), (0., 0.)], [(7.5, 10.), (0., 0.)], [(10., 11.5), (0., 0.)]], // päronet
+    [[(3., 6.), (13., 16.)], [(0., 0.), (0., 0.)], [(8., 10.), (0., 0.)], [(1., 3.), (6., 8.)]],         // ananasen sträcker på sig som en kung
+    [[(1., 4.5), (14., 16.)], [(4.5, 7.5), (0., 0.)], [(7.5, 11.5), (0., 0.)], [(11.5, 12.5), (0., 0.)]],// jordgubben
+];
+const FEST: [f32; 8] = [1., 1., 1., 1., 0.6, 1., 1., 1.2];
 impl V {
     /// åkningen i en bild: vinkeln vrids dv°, avståndet och höjden krymper till k, målet flyttas dx
     fn mot(self, dv: f32, k: f32, dx: f32) -> V { V { v: self.v + dv, d: self.d * k, dy: self.dy * k, x: self.x + dx, ..self } }
@@ -82,7 +96,7 @@ pub struct Frukten {
     botten: NodeId,
     angen: Vec<NodeId>,
     dans: Vec<Dans>,
-    i_skalen: Vec<(NodeId, Vec3)>,
+    i_skalen: Vec<(NodeId, Vec3, Dans)>,
     skalen: NodeId,
     moln: Vec<(NodeId, f32)>,
     blommor: Vec<NodeId>,
@@ -107,7 +121,10 @@ impl Frukten {
             let b = image::imageops::flip_vertical(&Varld::bild(&data, v.json["extra"][format!("dans {i} blund")].as_str().unwrap()));
             Dans { id, oppen: v.scen[id].as_mesh().unwrap().material.map.clone().unwrap(), blund: Arc::new(Texture::from_rgba8(b.width(), b.height(), b.as_raw(), true)) }
         }).collect();
-        let i_skalen = alla("i skålen").into_iter().map(|id| (id, v.scen[id].position)).collect();
+        let i_skalen = alla("i skålen").into_iter().enumerate().map(|(i, id)| {
+            let b = image::imageops::flip_vertical(&Varld::bild(&data, v.json["extra"][format!("skål {i} blund")].as_str().unwrap()));
+            (id, v.scen[id].position, Dans { id, oppen: v.scen[id].as_mesh().unwrap().material.map.clone().unwrap(), blund: Arc::new(Texture::from_rgba8(b.width(), b.height(), b.as_raw(), true)) })
+        }).collect();
         let moln = alla("moln").into_iter().map(|id| (id, v.scen[id].position.x)).collect();
 
         // bilderna: raka klipp på slaget, en lugn åkning i varje (frukten.js KAMERA)
@@ -122,30 +139,36 @@ impl Frukten {
             { bilder.push(Bild { t0: t(d - 3.), fran: KORGN, till: KORGN.mot(-10., 0.9, 0.), vad: Vad::Angen }); }
             // fler kamerarörelser (Sanna 2026-12-18): tre bilder per frukt, klipp på slaget: båge, låg närbild som åker in, högre båge över det stora hoppet
             let r = if k % 2 == 1 { 1. } else { -1. };
-            let s = vy(0., 0.3, 1.8, -6. * r, 0.17);
+            let sk = |v: V| V { y: v.y * H[i] / 0.57, d: v.d * (0.2 + 0.8 * H[i] / 0.57), ..v };   // melonen större, jordgubben mindre i bild
+            let s = sk(vy(0., 0.3, 1.8, -6. * r, 0.17));
             bilder.push(Bild { t0: t(d), fran: s, till: s.mot(14. * r, 0.88, 0.), vad: Vad::Solo(i) });
-            let n = vy(0., 0.3, 1.45, 10. * r, 0.02);
+            let n = sk(vy(0., 0.3, 1.45, 10. * r, 0.02));
             bilder.push(Bild { t0: t(d + 6.), fran: n, till: n.mot(-8. * r, 0.82, 0.), vad: Vad::Solo(i) });
-            let h = vy(0., 0.32, 2.1, -16. * r, 0.42);
-            bilder.push(Bild { t0: t(d + 11.), fran: h, till: h.mot(26. * r, 0.92, 0.), vad: Vad::Solo(i) });
+            // bilden över det stora hoppet börjar på d+10, hoppet landar på d+12 (jordgubben på "jättehopp") så att landningen syns före klippet (granskningen)
+            let h = sk(vy(0., 0.32, 2.1, -16. * r, 0.42));
+            bilder.push(Bild { t0: t(d + 10.), fran: h, till: h.mot(26. * r, 0.92, 0.), vad: Vad::Solo(i) });
         }
         for (k, g) in [(5, 0), (10, 1)] { let r = if g == 0 { 1. } else { -1. };
             bilder.push(Bild { t0: t(takt.d(k) - 2.), fran: GRUPP, till: GRUPP.mot(14. * r, 0.88, 0.), vad: Vad::Grupp(g) });
-            let a = vy(-0.55 * r, 0.24, 1.5, 12. * r, 0.06);   // låg åkning längs de fyra
-            bilder.push(Bild { t0: t(takt.d(k) + 8.), fran: a, till: vy(0.55 * r, 0.24, 1.5, -12. * r, 0.06), vad: Vad::Grupp(g) }); }
-        bilder.push(Bild { t0: t(takt.d(11) - 1.), fran: RAD, till: RAD.mot(-12., 0.9, 0.), vad: Vad::Rad });
-        bilder.push(Bild { t0: t(takt.d(11) + 9.), fran: vy(0., 0.2, 2.7, 0., 0.6), till: vy(0., 0.2, 2.5, 10., 0.25), vad: Vad::Rad });   // uppifrån och ner mot raden
-        bilder.push(Bild { t0: t(takt.d(12) - 2.), fran: RADN, till: RADN.mot(8., 1., 0.45), vad: Vad::Alla });
-        bilder.push(Bild { t0: t(takt.d(12) + 8.), fran: vy(0.6, 0.18, 2.0, 8., 0.12), till: vy(-0.2, 0.18, 2.6, -10., 0.32), vad: Vad::Alla });
+            let a = vy(-0.4 * r, 0.24, 1.7, 12. * r, 0.06);   // låg åkning längs de fyra
+            bilder.push(Bild { t0: t(takt.d(k) + 8.), fran: a, till: vy(0.4 * r, 0.24, 1.7, -12. * r, 0.06), vad: Vad::Grupp(g) }); }
+        // raden (granskningen): en låg åkning längs raden till "stora", sedan hela raden nära nog att se storlekarna, närbild på "upp på tå"
+        bilder.push(Bild { t0: t(takt.d(11) - 1.), fran: vy(-0.75, 0.2, 1.7, 10., 0.1), till: vy(0.75, 0.2, 1.7, -10., 0.1), vad: Vad::Rad });
+        let stora = t(takt.slag(takt.o("stora")).floor());
+        bilder.push(Bild { t0: stora, fran: vy(-0.1, 0.1, 3.0, -4., 0.15), till: vy(-0.1, 0.1, 2.85, 4., 0.15), vad: Vad::Rad });
+        let ta = t(takt.slag(takt.o("upp_pa_ta")).floor());
+        bilder.push(Bild { t0: ta, fran: vy(0.25, 0.22, 1.5, -8., 0.0), till: vy(0.25, 0.22, 1.35, 6., 0.04), vad: Vad::Rad });
+        bilder.push(Bild { t0: t(takt.d(12) - 2.), fran: vy(-0.55, 0.2, 1.8, -8., 0.1), till: vy(0.1, 0.2, 1.8, 6., 0.1), vad: Vad::Alla });
+        bilder.push(Bild { t0: t(takt.d(12) + 8.), fran: vy(0.5, 0.2, 1.8, 8., 0.12), till: vy(-0.1, 0.1, 2.9, -6., 0.2), vad: Vad::Alla });
         bilder.push(Bild { t0: t(takt.d(HEM)), fran: KORG, till: KORG.mot(5., 0.9, 0.), vad: Vad::Angen });
         bilder.push(Bild { t0: takt.o("kikar") - 1.6, fran: KORG.mot(5., 0.9, 0.), till: KORGN, vad: Vad::Angen });
-        bilder.push(Bild { t0: takt.o("kikar") + 0.4, fran: KORGN, till: KORGN.mot(4., 1.05, 0.), vad: Vad::Angen });
+        bilder.push(Bild { t0: takt.o("kikar") + 0.4, fran: KORGN, till: KORGN.mot(6., 0.9, 0.), vad: Vad::Angen });   // långsam push in i slutet (granskningen)
         bilder.sort_by(|a, b| a.t0.total_cmp(&b.t0));
 
         // ljudet: sången hel (som frukten.js bädden), plopp när en frukt hoppar ur skålen och när den landar hemma, fågelkvitter mycket lågt
         let f = |fil: &str| format!("assets/ljud/effekter/{fil}.m4a");
         let mut lj = vec![serde_json::json!({ "t": 0, "fil": "avsnitt/094-frukten-dansar/sang.m4a", "vol": 1.0 }),
-            serde_json::json!({ "t": 0, "fil": f("fagelkvitter/fagelkvitter-1-stark"), "vol": 0.04, "langd": sang, "loop": true })];
+];   // inget fågelkvitter inomhus (granskningen)
         for &k in &SOLO { lj.push(serde_json::json!({ "t": t(takt.d(k) - 2.5), "fil": f("pop/pop-1"), "vol": 0.2 })); }
         for i in 0..8 { lj.push(serde_json::json!({ "t": t(takt.d(HEM) + 2. + 0.5 * i as f32), "fil": f("pop/pop-2"), "vol": 0.18 })); }
         let ljud = ljud::las(&serde_json::Value::Array(lj).to_string(), ROT);
@@ -165,21 +188,22 @@ impl Frukten {
         let bas = if n.rem_euclid(2) == 1 { 1. } else { 0.45 };
         let h = H[i];
         let (mut y, mut land, mut huk, mut stor) = (0.035 * h * (PI * u).sin().powf(1.6), (-7. * u).exp() * bas, 0f32, 0f32);
-        for (&b, e) in hopp.iter().map(|b| (b, 0.42)).chain(skutt.iter().map(|b| (b, 0.16))) {
-            let (a, z) = (tk.t(b - 1.), tk.t(b)); let q = (t - a) / (z - a); let full = if e > 0.2 { 1. } else { 0.5 };
+        for (&b, e) in hopp.iter().map(|b| (b, 0.42)).chain(skutt.iter().map(|b| (b, 0.26))) {
+            let (a, z) = (tk.t(b - 1.), tk.t(b)); let q = (t - a) / (z - a); let full = if e > 0.3 { 1. } else { 0.5 }; let e = e * (0.5 + 0.5 * FEST[i].min(1.));
             if q > -0.7 && q < 0. { huk = huk.max((PI * (q + 0.7) / 0.7).sin() * full); }
             if (0. ..1.).contains(&q) { y = e * h * (PI * q).sin(); stor = stor.max(full); land = 0.; }
             if (1. ..1.6).contains(&q) { land = land.max(1.4 * (-6. * (q - 1.)).exp()); }
         }
-        let sv = vikt(xb) * (1. - stor) * (1. - strack);
+        let sv = vikt(xb) * (1. - stor) * (1. - strack.min(1.));
         let p = (xb - tk.d0).rem_euclid(16.); let fas = |a: f32, b: f32| mjuk((p - a) / 0.5) * mjuk((b - p) / 0.5) * fest * (1. - stor);
-        let (steg, studsa, vicka, upp) = (fas(1., 5.), fas(5., 8.5), fas(8.5, 12.), fas(12., 14.));
+        let f4 = |k: usize| STIL[i][k].iter().filter(|(a, b)| b > a).map(|&(a, b)| fas(a, b)).fold(0f32, f32::max) * FEST[i];
+        let (steg, studsa, vicka, upp) = (f4(0), f4(1), f4(2), f4(3));
         let sida = (PI * xb / 2.).sin();
         let dx = 0.34 * h * k * steg * sida;
         let vick = if n.rem_euclid(2) == 0 { 1. } else { -1. } * (1. - (-8. * u).exp());
         y += 0.22 * h * studsa * (PI * u).sin().powf(0.8) + 0.06 * h * upp * (PI * u).sin();
         let rot = -0.07 * sv - 0.24 * steg * (PI * xb / 2.).cos() + 0.32 * vicka * vick;
-        let st = 0.16 * upp * mjuk(p - 12.);
+        let st = 0.16 * upp;
         let d = &self.dans[i]; let n_ = &mut s[d.id];
         n_.visible = true;
         n_.position = vec3(x + 0.022 * h * sv + dx, y, 0.);
@@ -224,7 +248,8 @@ impl Frukten {
 
         // frukterna i skålen: hoppar upp ur skålen 2,5 slag före sin del, stannar i luften och flyger sedan upp ur bild (0:18: "more clear one fruit goes up"); faller hem en i taget på halvslagen i del 13, den sista kikar upp
         let dh = tk.d(HEM);
-        for (j, &(id, p0)) in self.i_skalen.iter().enumerate() {
+        let hej = tk.o("hej_da");
+        for (j, (id, p0, dn)) in self.i_skalen.iter().enumerate() { let (id, p0) = (*id, *p0);
             let d = tk.d(SOLO[j]); let (a, b1, b2, z) = (tk.t(d - 2.5), tk.t(d - 2.), tk.t(d - 0.75), tk.t(d)); let (ha, hz) = (tk.t(dh + 1. + 0.5 * j as f32), tk.t(dh + 2. + 0.5 * j as f32));
             let mut p = p0 + vec3(0., 0.006 * (PI * (sl / 2. + j as f32 * 0.4)).sin(), 0.);
             let mut sk = 1.;
@@ -233,6 +258,12 @@ impl Frukten {
                 p.y += upp + if t < b2 { 0.02 * (PI * (sl - d)).sin().abs() } else { 1.3 * ((t - b2) / (z - b2)).powi(2) }; true }
                 else if t >= ha { let q = (t - ha) / (hz - ha); p.y += 0.8 * (1. - q * q); true } else { false };
             if j == 7 { let k = tk.o("kikar"); p.y += 0.06 * mjuk((t - k) / 0.35) * mjuk((k + 2.2 - t) / 0.4); }
+            // introt: en frukt i taget kikar upp på varannat slag (granskningen)
+            if t > 4.4 && t < tk.t(tk.d(1) - 3.) { let h2 = sl / 2.; if (h2.floor() as i64).rem_euclid(8) == j as i64 { p.y += 0.035 * (PI * h2.rem_euclid(1.)).sin(); } }
+            // hej då: alla hoppar till en i taget, sedan blundar de en i taget på slagen och vilar
+            let hq = (t - hej - 0.09 * j as f32) / 0.45; if (0. ..1.).contains(&hq) { p.y += 0.05 * (PI * hq).sin(); }
+            let blunda = t > tk.t(tk.slag(hej) + 3. + j as f32) || (t + 1.3 * j as f32).rem_euclid(4.1) < 0.13;
+            if let Some(m) = s[id].material_mut() { let b = if blunda { &dn.blund } else { &dn.oppen }; m.map = Some(b.clone()); m.emissive_map = Some(b.clone()); }
             s[id].visible = synlig && !pa_botten; s[id].position = p; s[id].scale = Vec3::splat(sk);
         }
 
@@ -241,8 +272,9 @@ impl Frukten {
         let mut farg = ton(0);
         match b.vad {
             Vad::Solo(j) => { farg = ton(j); let d = tk.d(SOLO[j]);
-                self.dansa(&mut s, j, t, 0., 1., &[d + 14.], &[d + 6., d + 10.], 0., 1.);
-                if t < tk.t(d + 1.) { let q = (t - tk.t(d)) / (tk.t(d + 1.) - tk.t(d)); let n = &mut s[self.dans[j].id]; n.position.y = 0.7 * (1. - q * q); n.scale = Vec3::ONE; }   // faller in uppifrån, landar på slag 2
+                let hopp = if j == 7 { tk.slag(tk.o("jattehopp")) + 0.5 } else { d + 12. };
+                self.dansa(&mut s, j, t, 0., 1., &[hopp], &[d + 6., d + 9.], 0., 1.);
+                if t < tk.t(d + 1.) { let q = (t - tk.t(d)) / (tk.t(d + 1.) - tk.t(d)); let n = &mut s[self.dans[j].id]; n.position.y = 0.35 * (1. - q * q); n.scale = Vec3::ONE; }   // faller in uppifrån, landar på slag 2
             }
             Vad::Grupp(_) | Vad::Alla => {
                 let (lista, rj, ord): (Vec<usize>, usize, [(&str, &[usize]); 4]) = match b.vad {
@@ -254,22 +286,28 @@ impl Frukten {
                 let upp = tk.slag(tk.refr(rj, "upp")) + 1.;
                 farg = ton(lista[0]);
                 for (o, vem) in &ord { let to = tk.refr(rj, o); if let (Some(&f), true) = (vem.first(), t >= to) { farg = Rgb(farg.0.lerp(ton(f).0, mjuk((t - to) / 0.35))); } }
-                let alla = matches!(b.vad, Vad::Alla); let hopp = if alla { vec![tk.d(12) + 14.] } else { vec![] };
+                let alla = matches!(b.vad, Vad::Alla); let hopp = if alla { vec![tk.d(12) + 12.] } else { vec![] };
                 for (j, &f) in lista.iter().enumerate() {
                     let mut sk = vec![upp];
                     for (o, vem) in &ord { if vem.contains(&f) { sk.push(tk.slag(tk.refr(rj, o)) + 0.5); } }
-                    let (x, k) = if alla { (-1.19 + 0.34 * j as f32, 0.46) } else { (-0.72 + 0.48 * j as f32, 0.68) };
-                    self.dansa(&mut s, f, t, x, k, &hopp, &sk, 0., 0.8);
+                    let (x, k) = if alla { (RADX[f], RADK) } else { (-0.72 + 0.48 * j as f32, 0.68) };
+                    self.dansa(&mut s, f, t, x, k, &hopp, &sk, 0., if alla { 0.35 } else { 0.8 });
                 }
             }
             Vad::Rad => {
                 // alla på rad: ett stort hopp på "hopp", de stora skuttar på "stora", de små på "små", upp på tå
-                let st = mjuk((t - tk.o("upp_pa_ta")) / 0.4) * mjuk((tk.o("upp_pa_ta") + 1.6 - t) / 0.4);
+                // granskningen: de stora växer och hoppar på "stora", de små hukar sig på "små", alla sträcker på sig på "upp på tå"; bottnen byter mjukt på orden
+                let (os, om, ot) = (tk.o("stora"), tk.o("sma"), tk.o("upp_pa_ta"));
+                let st = mjuk((t - ot) / 0.4) * mjuk((ot + 1.6 - t) / 0.4);
+                let vara = |a: f32| mjuk((t - a + 0.1) / 0.3) * mjuk((a + 1.2 - t) / 0.3);
                 for f in 0..8 {
-                    let mut sk = vec![]; if [0, 4, 6].contains(&f) { sk.push(tk.slag(tk.o("stora")) + 0.5); } if [1, 3, 7].contains(&f) { sk.push(tk.slag(tk.o("sma")) + 0.5); }
-                    self.dansa(&mut s, f, t, -1.19 + 0.34 * f as f32, 0.46, &[tk.slag(tk.o("stort_hopp")) + 0.5], &sk, st, 0.7);
+                    let stor = [0, 4, 6].contains(&f); let liten = [1, 3, 7].contains(&f);
+                    let hopp = if stor { vec![tk.slag(tk.o("stort_hopp")) + 0.5, tk.slag(os) + 0.5] } else { vec![tk.slag(tk.o("stort_hopp")) + 0.5] };
+                    let k = RADK * if stor { 1. + 0.25 * vara(os) } else if liten { 1. - 0.2 * vara(om) } else { 1. };
+                    self.dansa(&mut s, f, t, RADX[f], k, &hopp, &[], 2. * st, 0.3);
                 }
-                farg = ton(((sl - tk.d(11)) / 2.).rem_euclid(8.) as usize);
+                farg = ton(5);
+                for (o, f) in [(os, 4), (om, 7), (ot, 6)] { if t >= o { farg = Rgb(farg.0.lerp(ton(f).0, mjuk((t - o) / 0.35))); } }
             }
             _ => {}
         }

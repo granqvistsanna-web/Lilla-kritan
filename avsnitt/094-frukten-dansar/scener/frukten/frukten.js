@@ -41,11 +41,11 @@ const FRUKT = [
   { n: 'banan', fil: 'banan/cut/banan-v2.png', h: 0.6, ton: '#FCE29A', ans: [0.5, 0.6, 0.28, -0.55] },
   { n: 'applet', fil: 'applet-rott/cut/applet-rott-v3-tunn.png', h: 0.55, ton: '#F8C0B6', ans: [0.5, 0.6, 0.42, 0] },
   { n: 'apelsin', fil: 'apelsin-v2/cut/apelsin-v2.png', h: 0.5, ton: '#FBCB98', ans: [0.48, 0.56, 0.42, 0] },
-  { n: 'druvor', fil: 'druvor/cut/druvor.png', h: 0.58, ton: '#DCCAF3', ans: [0.5, 0.5, 0.46, 0] },
-  { n: 'vattenmelon', fil: 'vattenmelon/cut/vattenmelon.png', h: 0.5, ton: '#C2E9CF', ans: [0.55, 0.56, 0.36, 0] },
+  { n: 'druvor', fil: 'druvor/cut/druvor.png', h: 0.66, ton: '#DCCAF3', ans: [0.5, 0.5, 0.46, 0] },
+  { n: 'vattenmelon', fil: 'vattenmelon/cut/vattenmelon.png', h: 0.72, ton: '#C2E9CF', ans: [0.55, 0.56, 0.36, 0] },
   { n: 'paron', fil: 'paron/cut/paron.png', h: 0.58, ton: '#E3F1B2', ans: [0.5, 0.68, 0.5, 0] },
-  { n: 'ananas', fil: 'ananas/cut/ananas.png', h: 0.68, ton: '#F9D49C', ans: [0.5, 0.72, 0.58, 0] },
-  { n: 'jordgubbe', fil: 'jordgubbe/cut/jordgubbe.png', h: 0.55, ton: '#F9C9DC', ans: [0.5, 0.62, 0.46, 0] },
+  { n: 'ananas', fil: 'ananas/cut/ananas.png', h: 0.8, ton: '#F9D49C', ans: [0.5, 0.72, 0.58, 0] },
+  { n: 'jordgubbe', fil: 'jordgubbe/cut/jordgubbe.png', h: 0.4, ton: '#F9C9DC', ans: [0.5, 0.62, 0.46, 0] },
 ];
 const BILD = await Promise.all(FRUKT.map(f => lad(RQ + f.fil)));
 function ansikte(img, [ax, ay, ab, vrid], blunda) {   // samma ansikte som 085: kinder, ögon med glans (eller glada blundögon), leende
@@ -64,10 +64,18 @@ const KORG = (() => { const r = 0.19, rk = 0.36, h = 0.22, ri = 0.93 * rk, buk =
   L([...buk(r - 0.02, 0.06 * h).map(([x, y]) => [x * ri / rk, y]).reverse(), [0, 0.06 * h]], lam({ color: '#A3D0F2' }));                 // insidan
   L([[0, 0.0006], ...buk(r, 0).map(([x, y]) => [x + b, y + 0.0006]), [rk, h + b]], new THREE.MeshBasicMaterial({ color: '#FBF7EC', side: THREE.BackSide }), false);   // vita kanten: ett skal bakom
   G.name = 'skålen'; G.position.set(0, SIDA, 0.1); scen.add(G); return { m: G, w: 2 * rk, z: 0.1, h }; })(), KW = KORG.w;
-const KORGPLATS = [[0.09, 1], [-0.26, 0], [-0.1, 0], [-0.21, 1], [0.07, 0], [-0.06, 1], [0.25, 1], [0.25, 0]];   // två rader: bakre (ananas, päron, druvor, banan) lite högre
-const IKORG = FRUKT.map((f, i) => { const img = BILD[i].image, h = f.h * 0.38, w = h * img.width / img.height, g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2, 0);
+// storlekar som i verkligheten (Sanna 2026-12-18: "big melon, small strawberry x3"): melonen stor bak i mitten, jordgubbarna små fram till höger, tre stycken
+const KSTOR = [1.1, 0.9, 0.9, 1.14, 0.97, 1.0, 1.3, 0.69];   // melonen och jordgubben har egen h (0,72 och 0,4) sedan granskningen 2026-12-18   // full skål (Sanna 2026-12-18)
+// tre rader så att alla syns (Sanna 2026-12-18: "more balanced so as many as possible show"): bak druvor, melon, ananas; mitten päron, banan; fram äpple, apelsin, jordgubbarna
+// bakre raden inte för långt ut: där är skålen smalare, och ananasen gick genom kanten (Sanna 2026-12-18)
+const KORGPLATS = [[0.0, 0.65, 0.13], [-0.4, 0, 0.07], [-0.17, 0, 0.05], [-0.28, 0.85, 0.14], [-0.01, 1, 0.1], [-0.25, 0.5, 0.12], [0.3, 0.35, 0.08], [0.17, 0, 0.1]];   // [x, bak 0–1, höjd]
+const IKORG = FRUKT.map((f, i) => { const img = BILD[i].image, h = f.h * 0.38 * KSTOR[i], w = h * img.width / img.height, g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2, 0);
   const ans = ansikte(img, f.ans, false), m = new THREE.Mesh(g, urklipp(ans)); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: ans, emissiveIntensity: 0.1 });   // ansikten i skålen också (Sanna 2026-12-18)
-  const [px, bak] = KORGPLATS[i], x0 = 0.9 * px * KW, y0 = SIDA + (bak ? 0.15 : 0.06); m.position.set(x0, y0, KORG.z + (bak ? -0.1 : 0.05) + 0.002 * i); m.rotation.z = 0.12 * Math.sin(i * 2.1); m.name = `i skålen ${i}`; scen.add(m); return { m, x0, y0, h }; });
+  const [px, bak, dy] = KORGPLATS[i], x0 = 0.9 * px * KW, y0 = SIDA + dy; m.position.set(x0, y0, KORG.z + 0.05 - 0.15 * bak + 0.002 * i); m.rotation.z = 0.12 * Math.sin(i * 2.1); m.name = `i skålen ${i}`; scen.add(m); return { m, x0, y0, h }; });
+// fler frukter som alltid ligger kvar, så att skålen är full: två jordgubbar fram, ett äpple och en apelsin bak [frukt, x, bak, höjd, vrid, storlek]
+[[7, 0.38, 0, 0.1, 0.4, 0.66], [7, 0.04, 0, 0.11, -0.5, 0.66], [1, -0.17, 0.85, 0.15, 0.3, 0.85], [2, 0.2, 0.85, 0.14, -0.2, 0.85]].forEach(([fi, px, bak, dy, r, st], k) => { const f = FRUKT[fi], img = BILD[fi].image, h = f.h * 0.38 * st, g = new THREE.PlaneGeometry(h * img.width / img.height, h); g.translate(0, h / 2, 0);
+  const ans = ansikte(img, f.ans, false), m = new THREE.Mesh(g, urklipp(ans)); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: ans, emissiveIntensity: 0.1 });
+  m.position.set(0.9 * px * KW, SIDA + dy, KORG.z + 0.06 - 0.15 * bak + 0.002 * k); m.rotation.z = r; m.name = `extra i skålen ${k}`; scen.add(m); });
 
 // ---- tonbottnarna (085): en ateljé högt upp, golv som rundar av upp i en vägg, färgen i fruktens egen ton ----
 const DGY = 5, DANSG = new THREE.Group(); DANSG.name = 'dansgrupp'; DANSG.position.y = DGY; scen.add(DANSG);
@@ -78,7 +86,7 @@ const TON = FRUKT.map(f => new THREE.Color(f.ton)), TONB = BOTTEN.material;
 const DANS = FRUKT.map((f, i) => { const img = BILD[i].image, w = f.h * img.width / img.height, g = new THREE.PlaneGeometry(w, f.h); g.translate(0, f.h / 2, 0);
   const min = [ansikte(img, f.ans, false), ansikte(img, f.ans, true)], m = skugga(new THREE.Mesh(g, urklipp(min[0]))); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: min[0], emissiveIntensity: 0.1 });
   m.customDepthMaterial = djup(min[0]); m.castShadow = true; m.receiveShadow = false; m.name = `dans ${i}`; DANSG.add(m); return { m, min, i, w }; });
-window.FF_BILDER = Object.fromEntries(DANS.map(o => [`dans ${o.i} blund`, o.min[1]]));
+window.FF_BILDER = Object.fromEntries([...DANS.map(o => [`dans ${o.i} blund`, o.min[1]]), ...FRUKT.map((f, i) => [`skål ${i} blund`, ansikte(BILD[i].image, f.ans, true)])]);
 const minen = (o, glad) => { const M = o.m.material, k = o.min[+glad]; if (M.map !== k) { M.map = M.emissiveMap = k; o.m.customDepthMaterial.map = k; M.needsUpdate = true; } };
 
 // ---- filmens fraser: 0 intro, 1–4 en frukt i taget, 5 de fyra ihop, 6–9 en i taget, 10 de fyra nya ihop, 11–12 alla åtta, 13 tillbaka i korgen, 14 slutet ----
