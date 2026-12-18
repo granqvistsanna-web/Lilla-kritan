@@ -4,6 +4,20 @@ Del 2 av **Motsatser i boken**, efter [096](../096-motsatser-i-boken/manus.md). 
 
 Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bokfilmer"*, och sa *"Ja, börja"*. Raderna är Claudes förslag.
 
+## Manus v3 (feedback Sanna 2026-12-18 kväll, bara i fframes)
+
+Gäller över raderna nedan. Byggt med [`fframes/rader-v3.py`](fframes/rader-v3.py) ur v2:s data (`fframes/data/v2/`); three.js-scenen och storyboarden är kvar som v2.
+
+- **0:32 "skip this scene":** himmelscenen (07 *Var är solen?*, 08 *Solen! Nu blir det varmt.*) är borta. Solen sitter i himlen från början.
+- **0:55 glassen efter leken:** 01–06 → rutschkanan och snabeln (21–31) → 32 *Åh, vilken varm dag!* (de går tillbaka till mitten, kycklingen tultar framför elefanten) → värmen och glassarna (09–20) → 33 skuggan → 34 *Ja, bra idé!*
+- **3:06 parasollet:** 34b *Kritan ritar något. Vad blir det?* (kritan ritar ett parasoll bakom dem, gisspaus) → 34c *Ett parasoll! Nu blir det skugga.* (det poppar upp, de går in under det och sätter sig) → hej då. Parasollet är bokens paraply från 078 (`assets/rekvisita/paraply/cut/paraply-bok.png`) med rakt skaft i stället för kroken (`fframes/media/parasoll.png`).
+- **1:31 elefantljudet:** `elefant-trut-3` → `elefant-trut-4` (ny, mjukare, ElevenLabs SFX 18/12; `-5` och `-6` är fler tagningar).
+
+```
+34b-kritan-ritar-nagot  [curious] Kritan ritar något. Vad blir det?
+34c-ett-parasoll  [happy] Ett parasoll! Nu blir det skugga.
+```
+
 ## Status
 
 | Grind | Status | Underlag |

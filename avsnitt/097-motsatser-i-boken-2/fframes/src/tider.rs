@@ -18,8 +18,12 @@ pub const EBR: f64 = E0 - 0.06;
 pub const EVR: f64 = 0.18;
 pub const CVR: f64 = -0.05;
 pub const CHO: f64 = EVR + 0.18;
-pub const SKE: [f64; 2] = [0.12, 0.14];
-pub const SKC: [f64; 2] = [0.32, 0.14];
+/// platserna under parasollet (v3: elefanten till höger, kycklingen till vänster, så att ingen går genom den andra)
+pub const SKE: [f64; 2] = [0.30, 0.12];
+pub const SKC: [f64; 2] = [0.09, 0.16];
+/// parasollet [x, z, höjd] (rader-v3.py), kycklingens väg runt framför elefanten på rad 32
+pub const PARASOLL: [f64; 3] = [0.20, 0.03, 0.62];
+pub const FRAMFOR: [f64; 2] = [0.28, 0.34];
 pub const SANDP: [f64; 2] = [-0.30, 0.18];
 pub const EHX: f64 = EBR + 0.05;
 pub const EGS: f64 = 0.155;
@@ -61,7 +65,7 @@ pub struct Tider {
     pub grab: [f64; 2], pub bett: [f64; 3], pub gone: f64,
     pub f2: [f64; 2], pub ebett: [f64; 3], pub gone2: f64,
     pub studs_stor: [f64; 2], pub studs_liten: [f64; 2],
-    pub solf: [f64; 2], pub glf: [f64; 2], pub egrab: [f64; 2],
+    pub glf: [f64; 2], pub pf: [f64; 2], pub egrab: [f64; 2],
     pub aken: [Ak; 2],
     pub stege: [f64; 2], pub topp: [f64; 2], pub rz: f64,
     pub huvud: [f64; 2], pub nersn: [f64; 2], pub nerav: [f64; 2], pub sitte: [f64; 2],
@@ -86,8 +90,8 @@ impl Tider {
         let bett = [s("19") + 0.3, s("19") + 3.0, me("20") + 0.15];
         let f2 = [ms("18c") - 1.05, ms("18c") - 0.45];
         let ebett = [s("19") + 1.0, s("19") + 2.2, me("20") + 0.15];
-        let solf = [ms("08") - 1.05, ms("08") - 0.45];
         let glf = [ms("12") - 1.05, ms("12") - 0.45];
+        let pf = [ms("34c") - 1.05, ms("34c") - 0.45];
         let egrab = [me("18c") - 1.15, me("18c") - 0.65];
         let ryck = [2.21, 3.32, 4.77].map(|o| ms("24b") + o);
         let ak2 = s("24b") + 1.3;
@@ -98,24 +102,28 @@ impl Tider {
         let huvud = [s("29") + 0.15, s("29") + 0.85];
         let nersn = [s("30") + 0.15, s("30") + 1.05];
         let nerav = [s("30") + 1.05, s("30") + 1.45];
-        let sitte = [s("34") + 1.0, s("34") + 1.4];
+        let sitte = [s("34c") + 2.65, s("34c") + 3.05];
         let sg = |a: f64, b: f64, f: [f64; 2], g: [f64; 2], typ: Typ| Seg { a, b, f, g, typ };
         let eseg = vec![
             sg(s("03") - 0.3, s("03") + 1.0, [1.1, EZ], [E0, EZ], Typ::Ga),
+            sg(s("25") + 0.1, s("25") + 6.5, [E0, EZ], [EVR, EZ], Typ::Kliv),
+            sg(s("32") + 0.5, s("32") + 3.7, [EVR, EZ], [E0, EZ], Typ::Ga),
             sg(s("18") + 0.1, s("18") + 0.9, [E0, EZ], [EBR, EZ], Typ::Ga),
             sg(egrab[0] - 1.0, egrab[0] - 0.1, [EBR, EZ], [EHX, EZ], Typ::Ga),
-            sg(s("25") + 0.1, s("25") + 6.5, [EHX, EZ], [EVR, EZ], Typ::Kliv),
-            sg(s("34") + 0.1, sitte[0], [EVR, EZ], SKE, Typ::Ga),
+            sg(s("34c") + 1.4, sitte[0], [EHX, EZ], SKE, Typ::Ga),
         ];
         let gx = GX - (GAT[0] - 512.) * kyc_e;
         let cseg = vec![
             sg(s("04") - 0.2, s("04") + 1.1, [-0.25, CZ], [C0, CZ], Typ::Tripp),
-            sg(s("12") + 2.45, grab[0] - 0.05, [C0, CZ], [gx, 0.225], Typ::Tripp),
-            sg(s("13") + 1.3, s("13") + 2.3, [gx, 0.225], [C0, CZ], Typ::Tripp),
             sg(s("21") + 2.3, s("22b") - 0.05, [C0, CZ], [stege[0], rz + 0.01], Typ::Tripp),
             sg(s("24b") + 0.25, aken[1].klatt[0] - 0.05, SANDP, [stege[0], rz + 0.01], Typ::Tripp),
             sg(s("27") + 0.3, s("27") + 1.6, SANDP, [CVR, CZ], Typ::Tripp),
-            sg(s("34") + 0.1, sitte[0], [CHO, CZ], SKC, Typ::Tripp),
+            // efter snabeln (CHO): runt framför elefanten tillbaka till mitten, glassen, in under parasollet
+            sg(s("32") + 0.4, s("32") + 1.6, [CHO, CZ], FRAMFOR, Typ::Tripp),
+            sg(s("32") + 1.6, s("32") + 3.2, FRAMFOR, [C0, CZ], Typ::Tripp),
+            sg(s("12") + 2.45, grab[0] - 0.05, [C0, CZ], [gx, 0.225], Typ::Tripp),
+            sg(s("13") + 1.3, s("13") + 2.3, [gx, 0.225], [C0, CZ], Typ::Tripp),
+            sg(s("34c") + 1.5, sitte[0] - 0.1, [C0, CZ], SKC, Typ::Tripp),
         ];
         // munnen öppnas på varje trut och pip (radernas ljud)
         let rj: serde_json::Value = serde_json::from_str(rjson).unwrap();
@@ -131,17 +139,17 @@ impl Tider {
         let ranna = mal["ranna"].as_array().unwrap().iter().map(|p| [0, 1, 2, 3].map(|i| p[i].as_f64().unwrap())).collect();
         let gone = bett[2] + 0.15;
         let gone2 = ebett[2] + 0.15;
-        let er = vec![(s("04") + 1.3, "oron", 1.), (ms("05") + 0.1, "tilt", -1.), (ms("07") + 0.05, "oj", 1.), (solf[1] + 0.05, "studs", 1.), (ms("10") + 1.0, "tilt", -1.),
+        let er = vec![(s("04") + 1.3, "oron", 1.), (ms("05") + 0.1, "tilt", -1.), (ms("10") + 1.0, "tilt", -1.),
             (glf[1] + 0.05, "studs", 1.), (ms("13") + 0.2, "nick", 1.), (ms("14") + 0.05, "oj", 1.), (ms("17") + 0.1, "studs", 1.), (ms("18b") + 1.9, "tilt", 1.),
             (f2[1] + 0.05, "studs", 1.), (gone2 + 0.3, "oron", 1.), (aken[0].ack[0] + 0.4, "skratt", 1.), (ms("23") + 0.3, "tilt", -1.), (ms("24") + 0.1, "studs", 1.), (ryck[1] - 0.2, "tilt", -1.),
-            (me("33") + 0.3, "nick", 1.), (ms("35") + 0.1, "tilt", -1.)];
-        let cr = vec![(ms("05") + 0.2, "tilt", 1.), (ms("07") + 0.05, "oj", 1.), (solf[1] + 0.1, "hopp", 1.), (glf[1] + 0.1, "hopp", 1.), (ms("16") + 0.4, "tilt", 1.), (me("16") + 1.3, "rys", 1.),
+            (me("33") + 0.3, "nick", 1.), (pf[1] + 0.05, "studs", 1.), (ms("35") + 0.1, "tilt", -1.)];
+        let cr = vec![(ms("05") + 0.2, "tilt", 1.), (glf[1] + 0.1, "hopp", 1.), (ms("16") + 0.4, "tilt", 1.), (me("16") + 1.3, "rys", 1.),
             (f2[1] + 0.1, "hopp", 1.), (ms("18") + 1.6, "tilt", 1.), (gone + 0.3, "hopp", 1.), (ms("23") + 0.3, "tilt", 1.), (me("23") + 1.4, "studs", 1.), (ms("26") + 0.9, "tilt", 1.),
-            (ms("27") + 0.05, "oj", 1.), (ms("28") + 0.7, "hopp", 1.), (ms("35") + 0.1, "tilt", 1.), (ms("38") + 0.3, "studs", 1.)];
+            (ms("27") + 0.05, "oj", 1.), (ms("28") + 0.7, "hopp", 1.), (pf[1] + 0.1, "hopp", 1.), (ms("35") + 0.1, "tilt", 1.), (ms("38") + 0.3, "studs", 1.)];
         Tider {
             oppna: s("02"), stang: s("39"), grab, bett, gone, f2, ebett, gone2,
             studs_stor: [ms("18d") + 0.13, ms("20") + 1.88], studs_liten: [ms("18d") + 1.1, ms("20") + 1.88],
-            solf, glf, egrab, aken, stege, topp, rz, huvud, nersn, nerav, sitte, eseg, cseg, trut, pip, ranna, kyc_e, er, cr, r,
+            glf, pf, egrab, aken, stege, topp, rz, huvud, nersn, nerav, sitte, eseg, cseg, trut, pip, ranna, kyc_e, er, cr, r,
         }
     }
     pub fn s(&self, id: &str) -> f64 { self.r.s(id) }
@@ -223,8 +231,7 @@ impl Tider {
             let u = (t - self.nerav[0]) / (self.nerav[1] - self.nerav[0]);
             return Plats { sitt: 1. - mjuk(u / 0.6), hopp: Some(u), ..p(mix(sn[0] + 0.012, CHO, mjuk(u)), mix(sn[1] - SIDA - 0.01, 0., u) + 0.05 * (PI * u).sin(), mix(EZ + 0.016, CZ, mjuk(u))) };
         }
-        if t >= self.nerav[1] && t < self.s("34") { return p(CHO, 0., CZ); }
-        let (seg, start): (&[Seg], [f64; 2]) = if t >= self.s("34") { (&self.cseg[6..], [CHO, CZ]) } else if t >= a1.av[1] { (&self.cseg[5..6], SANDP) } else if t >= a0.av[1] { (&self.cseg[4..5], SANDP) } else { (&self.cseg[0..4], [-0.25, CZ]) };
+        let (seg, start): (&[Seg], [f64; 2]) = if t >= self.nerav[1] { (&self.cseg[4..], [CHO, CZ]) } else if t >= a1.av[1] { (&self.cseg[3..4], SANDP) } else if t >= a0.av[1] { (&self.cseg[2..3], SANDP) } else { (&self.cseg[0..2], [-0.25, CZ]) };
         let (q, g) = Self::vag(seg, t, start);
         Plats { g, ..p(q[0], q[1], q[2]) }
     }

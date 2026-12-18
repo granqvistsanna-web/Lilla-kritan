@@ -1,7 +1,8 @@
 //! 097 Motsatser i boken 2 i fframes: boken.js (three.js) överförd. Uppslaget ur data/bok.glb (exportera.mjs: 091:s lekplats med BONDGARD-ljuset),
 //! raderna ur data/rader.json, ljudet ur data/ljud.json och kritans teckningar ur data/mal.json (facit097.mjs, ur three.js-scenen en gång).
 //! Elefanten (kritan::elsa) och kycklingen (kritan::pip) är var sitt figurkort; glassen i vingen och i tassen ligger i riggarnas SVG,
-//! glassarna på gräset är egna kort. Tiderna och platserna i tider.rs, uttrycken i figurer.rs.
+//! glassarna på gräset och parasollet är egna kort. Tiderna och platserna i tider.rs, uttrycken i figurer.rs.
+//! v3 (feedback 18/12 kväll): raderna i ny ordning ur rader-v3.py, ingen himmelscen (solen sitter där från början), parasollet i slutet.
 use crate::figurer::{elefanten, kycklingen};
 use crate::tider::*;
 use fframes::three_d::*;
@@ -56,11 +57,14 @@ fn kskugga_tex() -> Arc<Texture> {
 fn bild_tex(fil: &str) -> Arc<Texture> { Arc::new(Texture::decode(&std::fs::read(format!("{}/media/{fil}", env!("CARGO_MANIFEST_DIR"))).expect(fil)).expect(fil)) }
 /// ett glasskort: urklippt, dubbelsidigt, origo i foten
 fn glasskort(s: &mut Scene, h: f64, tex: &Arc<Texture>, namn: &str) -> NodeId {
-    let w = h * 226. / 401.;
+    kortnod(s, h * 226. / 401., h, tex, namn, true)
+}
+/// ett urklippt kort w × h, origo i foten
+fn kortnod(s: &mut Scene, w: f64, h: f64, tex: &Arc<Texture>, namn: &str, skugga: bool) -> NodeId {
     let mut m = Material::standard(Rgb::linear(1., 1., 1.)).roughness(1.).map(tex.clone()).transparent().double_sided();
     m.depth_write = true;
     let mut n = Node::mesh(Geometry::plane(w as f32, h as f32).translate(0., (h / 2.) as f32, 0.), m).named(namn);
-    if let Some(me) = n.mesh_mut() { me.cast_shadow = true; me.receive_shadow = true; }
+    if let Some(me) = n.mesh_mut() { me.cast_shadow = skugga; me.receive_shadow = true; }
     n.visible = false; s.add(n)
 }
 /// bettet: glassens överkant i nivån y (427-skalan) med tre runda tandmärken
@@ -93,6 +97,7 @@ pub struct Boken {
     rutsch: NodeId,
     tradskugga: NodeId,
     glas: NodeId, glasskugga: NodeId, stor: NodeId, sskugga: NodeId,
+    parasoll: NodeId, pskugga: NodeId,
     eskugga: NodeId, cskugga: NodeId,
     ele: FigurKort, kyc: FigurKort,
     elsa: Rigg, pip: Rigg,
@@ -142,6 +147,10 @@ impl Boken {
         let gt = bild_tex("glass-trim.png");
         let glas = glasskort(&mut scen, GH0, &gt, "glassen");
         let stor = glasskort(&mut scen, GBH, &gt, "stora glassen");
+        // parasollet (rad 34b–39) och skuggan under det
+        let pskugga = plan_nod(&mut scen, 0.66, 0.32, 1.0, &mt);
+        scen[pskugga].position = v3(PARASOLL[0] + 0.01, SIDA + 0.0012, 0.12);
+        let parasoll = kortnod(&mut scen, PARASOLL[2] * 931. / 1197., PARASOLL[2], &bild_tex("parasoll-trim.png"), "parasollet", false);
         let kt = kskugga_tex();
         let eskugga = { let k = EH / 0.335; plan_nod(&mut scen, 0.21 * k, 0.075 * k, 1., &kt) };
         let cskugga = { let k = CH / 0.335; plan_nod(&mut scen, 0.21 * k, 0.075 * k, 1., &kt) };
@@ -161,18 +170,18 @@ impl Boken {
             k.lagg("hog", move |g| ([gx(g), 0.5, 1.6], [gx(g), 0.32, 0.1], 28.));
             k.lagg("spring", move |g| ([gx(g), 0.36, 1.4], [gx(g), 0.2, 0.18], 28.));
             k.lagg("rutsch", |_| ([-0.12, 0.42, 1.45], [-0.12, 0.24, 0.08], 30.));
-            k.lagg("skugga", |_| ([0.06, 0.38, 1.3], [0.06, 0.18, 0.1], 29.));
+            k.lagg("skugga", |_| ([PARASOLL[0], 0.5, 1.62], [PARASOLL[0], 0.34, 0.08], 30.));
             k.lagg("ut", |_| ([0.0, 0.58, 2.3], [0.0, 0.38, 0.], 33.));
             k.lagg("himmel", move |_| ([sp[0] - 0.1, sp[1] - 0.1, sp[2] + 1.3], sp, 30.));
             k.lagg("rita", move |g| ([gx(g), 0.3, 1.15], [gx(g), 0.13, 0.26], 26.));
             k.lagg("glassnara", move |g| ([gx(g), 0.2, 0.6], [gx(g), 0.15, 0.24], 22.));
             k.lagg("kyc", move |g| ([gx(g), 0.24, 0.78], [gx(g), 0.145, 0.24], 25.));
             let kv: &[(&str, &str, Option<f64>, f64, f64)] = &[
-                ("03", "halv", Some(0.38), 0., 0.), ("07", "himmel", None, 1.6, 0.4), ("09", "halv", Some(0.38), 0., 0.), ("10", "halv", Some(0.28), 1.0, 0.0), ("11", "rita", Some(0.17), 0., 0.),
+                ("03", "halv", Some(0.38), 0., 0.), ("09", "halv", Some(0.38), 0., 0.), ("10", "halv", Some(0.28), 1.0, 0.0), ("11", "rita", Some(0.17), 0., 0.),
                 ("14", "kyc", Some(0.25), 0., 0.), ("16", "glassnara", Some(0.26), 1.2, 0.0), ("18", "halv", Some(0.38), 0., 0.), ("18d", "halv", Some(0.32), 0.8, 0.0), ("20", "himmel", None, 0., 0.),
                 ("21", "halv", Some(0.28), 0., 0.), ("22b", "rutsch", None, 0.7, 0.0), ("23", "kyc", Some(SANDP[0] + 0.05), 0., 0.), ("24b", "rutsch", None, 0., 0.), ("25", "spring", Some(0.36), 0., 0.),
                 ("26", "rutsch", None, 0., 0.), ("28", "halv", Some(0.08), 0., 0.), ("29", "hog", Some(EVR), 0., 0.), ("31", "halv", Some(0.27), 0., 0.), ("32", "hel", None, 0., 0.),
-                ("33", "halv", Some(0.27), 0., 0.), ("34", "skugga", None, 0., 0.), ("35", "ut", None, 1.4, 0.0), ("36", "hel", None, 0., 0.), ("37", "skugga", None, 0., 0.)];
+                ("33", "halv", Some(0.35), 0., 0.), ("34b", "skugga", None, 1.0, 0.0), ("35", "ut", None, 1.4, 0.0), ("36", "hel", None, 0., 0.), ("37", "skugga", None, 0., 0.)];
             let g3 = |g: Option<f64>| g.map(|x| [x, 0., 0.]);
             for r in &td.r.rad {
                 if r.id == "01" { k.oppning(r.s, s("02") + 0.6, "hel"); continue; }
@@ -189,7 +198,7 @@ impl Boken {
         let kritan = kritan_097(&mal, &kam);
         let namn = env!("CARGO_PKG_NAME").to_string();
         Self { td, ljud, namn, scen, renderer: bild::renderer(), fall, kort, kam, skarpa, iris, parmen, sol, solpos, molnskugga, rutsch, tradskugga,
-            glas, glasskugga, stor, sskugga, eskugga, cskugga, ele, kyc, elsa: Rigg::elsa(), pip: Rigg::pip(), kritan }
+            glas, glasskugga, stor, sskugga, parasoll, pskugga, eskugga, cskugga, ele, kyc, elsa: Rigg::elsa(), pip: Rigg::pip(), kritan }
     }
 
     pub fn ljudmapp(&self) -> std::path::PathBuf { ljud::ljudmapp(&self.ljud, ROT, &self.namn) }
@@ -210,8 +219,8 @@ impl Boken {
             let skriv = e > 0.3;
             for id in std::iter::once(nod.id).chain(s.descendants(nod.id)) { if let Some(m) = s[id].material_mut() { m.depth_write = skriv; } }
         }
-        // solen: syns när kritan fyllt den, studsar på "varma solen" och "Solen är varm"
-        s[self.sol].visible = t >= td.solf[1];
+        // solen: i himlen från början (v3), studsar på "varma solen" och "Solen är varm"
+        s[self.sol].visible = true;
         s[self.sol].scale = Vec3::splat(((1. + 0.08 * (PI * k01((t - hej - 0.75) / 0.45)).sin()) * (1. + 0.08 * (PI * k01((t - td.ms("20") - 0.55) / 0.45)).sin())) as f32);
         if let Some(m) = self.molnskugga { s[m].position = v3(0.5 * (2. * PI * t / 70. + 0.6).sin(), SIDA + 0.0006, 0.05 + 0.25 * (2. * PI * t / 110.).sin()); }
         s[self.tradskugga].visible = t > td.oppna + 1.4 && t < td.stang + 0.4;
@@ -284,6 +293,15 @@ impl Boken {
                 s[self.stor].scale = Vec3::splat(mix(1., EGS / GBH, u) as f32);
             }
         }
+        // parasollet: poppar upp när kritan fyllt det, skuggan tonar in under, fälls ner med figurerna när boken stängs
+        if t >= td.pf[1] && t < td.stang + 0.5 {
+            s[self.parasoll].visible = true;
+            s[self.parasoll].position = v3(PARASOLL[0], SIDA, PARASOLL[1]);
+            s[self.parasoll].rotation = euler(fall_fig(t) as f32, 0., 0.);
+            s[self.parasoll].scale = Vec3::splat((1. + 0.08 * (PI * k01((t - td.pf[1] - 0.05) / 0.35)).sin()) as f32);
+            s[self.pskugga].visible = fall_fig(t) < 0.3;
+            if let Some(m) = s[self.pskugga].material_mut() { m.opacity = (0.75 * mjuk((t - td.pf[1]) / 0.6)) as f32; }
+        }
         // kontaktskuggorna under fötterna (figurKort): krymper och tonar när figuren är uppe
         for (id, p, syns, fid) in [(self.eskugga, epos, e_syns, fid), (self.cskugga, cpos, c_syns, kid)] {
             let h = p[1] - SIDA; let k = if h < -0.01 { 0. } else { 1. - k01((h - 0.002) / 0.08) };
@@ -294,12 +312,12 @@ impl Boken {
 
         // #ov: kritan, värmen, rysningen, glimtarna, kritirisen
         let mut ov: Vec<Svgr<'a>> = vec![self.kritan.rita(ctx, t)];
-        let kv = bump(s_("09"), s_("11") - 0.3, t, 0.5).max(bump(s_("32"), s_("33") + 1.0, t, 0.5));
+        let kv = bump(s_("32"), s_("11") - 0.3, t, 0.5);
         if kv > 0.01 { ov.extend(varme(t, skarm(&kamera, v3((epos[0] + cpos[0]) / 2., SIDA + 0.33, EZ)), 260., kv)); }
         let kr_ = bump(s_("15"), s_("15") + 1.6, t, 0.15);
         if kr_ > 0.01 { ov.extend(rys(t, skarm(&kamera, v3(pl.x, SIDA + CH * 0.55, pl.z)), 70., kr_)); }
         let sp = self.solpos;
-        for (t0, p) in [(hej + 0.75, sp), (hej + 2.2, v3(RK[0], SIDA + 0.2, RK[1] + 0.02)), (td.ms("20") + 0.6, sp), (td.solf[1] + 0.05, sp),
+        for (t0, p) in [(hej + 0.75, sp), (hej + 2.2, v3(RK[0], SIDA + 0.2, RK[1] + 0.02)), (td.ms("20") + 0.6, sp), (td.pf[1] + 0.05, v3(PARASOLL[0], SIDA + PARASOLL[2] * 0.75, PARASOLL[1] + 0.02)),
             (td.glf[1] + 0.05, v3(GX, SIDA + 0.05, GZ)), (td.f2[1] + 0.05, v3(EBR + 0.24, SIDA + GBH * 0.6, EZ + 0.02))] {
             ov.push(glimt(t, t0, skarm(&kamera, p), 70., 4, 30.));
         }
@@ -330,13 +348,13 @@ fn rys<'a>(t: f64, [cx, cy]: [f64; 2], r: f64, k: f64) -> Vec<Svgr<'a>> {
     }).collect()
 }
 
-/// kritans teckningar (sol, glass, storglass) ur mal.json: ytans matris och mått i three.js, kameran för varje bildruta
+/// kritans teckningar (glass, storglass, parasoll) ur mal.json: ytans matris och mått i three.js, kameran för varje bildruta
 fn kritan_097(m: &serde_json::Value, kam: &[Kam]) -> Kritan<'static> {
     let kams: Vec<Camera> = kam.iter().map(kamera_av).collect();
     let mut k = Kritan::new();
     for d in m["RIT"].as_array().unwrap() {
         let namn = d["namn"].as_str().unwrap();
-        let bild = if namn == "sol" { "sol-ansikte.png" } else { "glass-rosa.png" };
+        let bild = match namn { "sol" => "sol-ansikte.png", "parasoll" => "parasoll.png", _ => "glass-rosa.png" };
         let g = |k: &str| d["r"][k].as_f64().unwrap();
         let r = Ruta { ox: g("ox"), oy: g("oy"), w: g("w"), h: g("h"), W: g("W"), H: g("H") };
         let mm: Vec<f32> = d["matris"].as_array().unwrap().iter().map(|x| x.as_f64().unwrap() as f32).collect();

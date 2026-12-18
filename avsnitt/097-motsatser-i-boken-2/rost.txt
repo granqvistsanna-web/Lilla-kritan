@@ -35,6 +35,8 @@
 32-varm-dag  [warm] Åh, vilken varm dag!
 33-skuggan  [curious] Vad sa du, kycklingen? Ska ni vila i skuggan nu?
 34-bra-ide  [happy] Ja, bra idé!
+34b-kritan-ritar-nagot  [curious] Kritan ritar något. Vad blir det?
+34c-ett-parasoll  [happy] Ett parasoll! Nu blir det skugga.
 35-da-sager-vi-hej-da  [warm] Då säger vi hej då.
 36-hej-da-sakerna  [warm] Hej då, varma solen! Hej då, snabba rutschkanan!
 37-hej-da-kycklingen  [happy] Hej då, kycklingen!

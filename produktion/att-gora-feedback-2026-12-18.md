@@ -16,6 +16,14 @@ Förhandsvisning 3 (091-1218-1601), byggd om i fframes (Rust) på Sannas begära
 - [x] 1:22 `cd0rvrztd7mxspzmyc` inget fågelpip (backpipet är gjort, inte inlagt i filmen än)
 - [x] 1:34 `cffj0kwvkgmxspzudn` bättre animation
 
+## 097 Motsatser i boken 2: feedback 18/12 kväll (klar, uppladdad 18/12 17:20, 097-1218-1720)
+v3 i Rust: raderna flyttade med `fframes/rader-v3.py`. Två nya repliker från Malin (34b, 34c), nytt tut `elefant-trut-4`, parasollet är bokens paraply med rakt skaft.
+
+- [x] 0:32 `fyzsn0lom3mxt621r6` himmelscenen borta, solen finns från början
+- [x] 0:55 `qbxlokolnqmxt61v5x` glassen efter leken (rutschkanan och snabeln först)
+- [x] 1:31 `j4izbv49udmxt62xua` mjukare elefanttut (trut-3 → trut-4)
+- [x] 3:06 `97qva2nvswmxt64njk` kritan ritar ett parasoll, de sitter i skuggan under det
+
 ## 097 Motsatser i boken 2 (klar, uppladdad 18/12 16:01)
 Ombyggd i Rust (fframes, `fframes/`) på Sannas begäran ("rebuild video in rust"), med fixarna ur `scener/boken/boken.js`. Jämförd mot three.js vid 20 tider (medelfel 2,4–4,7 av 255).
 
