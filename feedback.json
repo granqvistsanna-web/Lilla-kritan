@@ -24787,9 +24787,10 @@
   "sec": 17,
   "tags": [],
   "note": "lower music",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609777828,
-  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))"
+  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))",
+  "fixedAt": 1797611397719
  },
  "h7yf50l80imxt6gpp1": {
   "ep": "092",
@@ -24797,9 +24798,10 @@
   "sec": 37,
   "tags": [],
   "note": "better drawing",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609803796,
-  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))"
+  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))",
+  "fixedAt": 1797611397719
  },
  "cphmk8r18umxt6h0kz": {
   "ep": "092",
@@ -24807,9 +24809,10 @@
   "sec": 46,
   "tags": [],
   "note": "remove clock ticking",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609817907,
-  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))"
+  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))",
+  "fixedAt": 1797611397719
  },
  "6b3jw4vvvemxt6hgie": {
   "ep": "092",
@@ -24817,9 +24820,10 @@
   "sec": 52,
   "tags": [],
   "note": "make the red color big first and then small in the row",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609838550,
-  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))"
+  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))",
+  "fixedAt": 1797611397719
  },
  "07ienjvwismxt6hznq": {
   "ep": "092",
@@ -24827,8 +24831,9 @@
   "sec": 54,
   "tags": [],
   "note": "make basket much larger, and maybe things can go inside basket so we dont have to see them",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609863366,
-  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))"
+  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))",
+  "fixedAt": 1797611397719
  }
 }
