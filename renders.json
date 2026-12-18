@@ -1,14 +1,6 @@
 {
- "at": 1797599019,
+ "at": 1797599837,
  "jobb": [
-  {
-   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
-   "vad": "render",
-   "koad": 1797595903,
-   "start": 1797595903,
-   "slut": 1797595959,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "förhandsvisning",
    "koad": 1797598954,
-   "start": 1797598954
+   "start": 1797598954,
+   "slut": 1797599836,
+   "kod": 0
   }
  ]
 }
