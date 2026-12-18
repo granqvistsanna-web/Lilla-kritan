@@ -338,6 +338,24 @@ impl Boken {
         let mut ov: Vec<Svgr<'a>> = vec![self.kritan.rita(ctx, t)];
         let kv = bump(s_("32"), s_("11") - 0.3, t, 0.5);
         if kv > 0.01 { ov.extend(varme(t, skarm(&kamera, v3((epos[0] + cpos[0]) / 2., SIDA + 0.33, EZ)), 260., kv)); }
+        // svetten (Sanna 18/12 2:19 "add a bit of sweat to highlight heat"): droppar på pannan, samma tid som värmen
+        let rigg_px = |p: [f64; 3], e: f64, fot: f64, x: f64, y: f64| { let w = fig2varld(p, e, fot, x, y); (skarm(&kamera, v3(w[0], w[1], w[2])), px(v3(w[0], w[1], w[2]), e)) };
+        if kv > 0.01 {
+            for (fig, x, y, fas, syns) in [(0, 318., 250., 0.0, e_syns), (0, 712., 240., 0.45, e_syns), (1, 330., 300., 0.2, c_syns), (1, 700., 290., 0.7, c_syns)] {
+                if !syns { continue; }
+                let (p, e, fot, r) = if fig == 0 { (epos, EE, elsa::FOTTER, 22.) } else { (cpos, CE, pip::FOTTER, 34.) };
+                let (q, s1) = rigg_px(p, e, fot, x, y);
+                ov.push(svett(t, q, r * s1, 2.2 * r * s1, fas, kv));
+            }
+        }
+        // vinden från öronen (Sanna 18/12 2:22 "show wind animation"): en pust ut från varje öra per öronslag (figurer.rs 09: 2 Hz)
+        let kw = bump(s_("09") - 0.1, s_("10") + 0.3, t, 0.3);
+        if kw > 0.01 && e_syns {
+            for (x, y, rikt, fas, styrka) in [(95., 330., -1., 0., 1.), (929., 330., 1., -0.6 / (4. * PI), 0.75)] {
+                let (q, s1) = rigg_px(epos, EE, elsa::FOTTER, x, y);
+                ov.extend(vind(t, q, s1, rikt, fas, kw * styrka));
+            }
+        }
         let kr_ = bump(s_("15"), s_("15") + 1.6, t, 0.15);
         if kr_ > 0.01 { ov.extend(rys(t, skarm(&kamera, v3(pl.x, SIDA + CH * 0.55, pl.z)), 70., kr_)); }
         let sp = self.solpos;
@@ -364,6 +382,44 @@ fn varme<'a>(t: f64, [cx, cy]: [f64; 2], w: f64, k: f64) -> Vec<Svgr<'a>> {
         let d = format!("M{x:.1} {y:.1} q10 -12 0 -24 q-10 -12 0 -24");
         fframes::svgr!(<path d={d} fill="none" stroke="#F4A64A" stroke-width="5" stroke-linecap="round" opacity={format!("{op:.3}")} />)
     }).collect()
+}
+/// en svettdroppe: växer fram, glider ner en bit och tonar bort, var 1,8 s; r är droppens radie och fall glidningen i px
+fn svett<'a>(t: f64, [x, y]: [f64; 2], r: f64, fall: f64, fas: f64, k: f64) -> Svgr<'a> {
+    let u = (t / 1.8 + fas).rem_euclid(1.);
+    let sk = mjuk(u / 0.18);
+    let y = y + fall * mjuk((u - 0.25) / 0.6).powf(1.6);
+    let op = k * (1. - mjuk((u - 0.8) / 0.2));
+    let r = r * (0.4 + 0.6 * sk);
+    let d = format!("M0 {:.1} C{:.1} {:.1} {r:.1} {:.1} {r:.1} {:.1} A{r:.1} {r:.1} 0 0 1 {:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} 0 {:.1} Z",
+        -1.8 * r, 0.45 * r, -0.9 * r, -0.2 * r, 0.3 * r, -r, 0.3 * r, -r, -0.2 * r, -0.45 * r, -0.9 * r, -1.8 * r);
+    fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1})")} opacity={format!("{op:.3}")}>
+        <path d={d.clone()} fill="#FFFFFF" stroke="#FFFFFF" stroke-width={format!("{:.1}", 0.7 * r)} stroke-linejoin="round" />
+        <path d={d} fill="#8ED3F5" />
+        <circle cx={format!("{:.1}", -0.35 * r)} cy={format!("{:.1}", 0.05 * r)} r={format!("{:.1}", 0.28 * r)} fill="#FFFFFF" opacity="0.85" />
+    </g>)
+}
+/// vinden (rad 09): tre vågiga streck som blåser ut från örat vid varje öronslag (2 Hz) och tonar bort; s är px per riggenhet
+fn vind<'a>(t: f64, [x0, y0]: [f64; 2], s: f64, rikt: f64, fas: f64, k: f64) -> Vec<Svgr<'a>> {
+    let n = ((t - fas) / 0.5).floor();
+    let mut ut = vec![];
+    for g in [n - 1., n] {
+        let alder = t - fas - g * 0.5;
+        if !(0. ..0.85).contains(&alder) { continue; }
+        let u = alder / 0.85;
+        let op = k * mjuk(u / 0.15) * (1. - mjuk((u - 0.55) / 0.45));
+        for (i, (dy, l, ut0)) in [(-70., 150., 0.), (0., 210., 20.), (70., 130., 10.)].iter().enumerate() {
+            let fram = ut0 - 30. + 170. * (1. - (1. - u).powi(2));
+            let (xa, ya) = (x0 + rikt * fram * s, y0 + (dy + 18. * (i as f64 - 1.) * u) * s);
+            let (l, a) = (l * s * (0.5 + 0.5 * mjuk(u / 0.4)), 22. * s);
+            let d = format!("M{xa:.1} {ya:.1} c{:.1} {:.1} {:.1} {:.1} {:.1} 0", rikt * l / 3., -a, rikt * 2. * l / 3., a, rikt * l);
+            let w = format!("{:.1}", (9. * s).max(3.));
+            ut.push(fframes::svgr!(<g opacity={format!("{op:.3}")}>
+                <path d={d.clone()} fill="none" stroke="#9ED8F2" stroke-width={format!("{:.1}", (17. * s).max(5.))} stroke-linecap="round" opacity="0.7" />
+                <path d={d} fill="none" stroke="#FFFFFF" stroke-width={w} stroke-linecap="round" />
+            </g>));
+        }
+    }
+    ut
 }
 /// rysningen (rad 15): två sicksack på sidorna
 fn rys<'a>(t: f64, [cx, cy]: [f64; 2], r: f64, k: f64) -> Vec<Svgr<'a>> {

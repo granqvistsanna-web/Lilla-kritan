@@ -163,7 +163,9 @@ pub fn kycklingen(r: &Rigg, td: &Tider, t: f64, rad: &Rad, pl: &Plats) -> (Ansik
             h.p.armar[1] += bump(s("04") + 1.3, s("04") + 3.6, t, 0.35) * (60. + 14. * (2. * PI * 1.4 * t).sin()); }
         "05" => { h.titt(0., 0., 1.); h.nick(t - forsta_efter(&td.pip, rad.s)); }
         "06" => { h.min("jatteglad", 1.); h.posen("hurra", i_(rad.s, re + 0.2, t), &[]); }
-        "09" => { h.min("glad", 0.8); h.titt(10., -4., 1.); }
+        // 09: vinden från elefantens öron fladdrar i tofsen (Sanna 18/12 2:22 "show wind animation")
+        "09" => { h.min("glad", 0.8); h.titt(10., -4., 1.); let k = bump(rad.s + 0.2, re + 0.4, t, 0.3); let v = (2. * PI * 4. * t).sin();
+            h.p.oron = [h.p.oron[0] + k * (14. + 10. * v), h.p.oron[1] - k * (14. + 10. * v)]; h.min("jatteglad", 0.5 * k); }
         "10" => { let k = bump(rad.s - 0.2, ms("10") + 0.6, t, 0.3); h.min("skrattar", 0.6 * k); h.posen("neutral", 1., &[]); h.p.armar = h.p.armar.map(|a| mix(a, 40., k));
             h.f.mun[1] *= 0.55 + 0.45 * (2. * PI * 3. * t).sin();   // flämtar
             let svar = andra_efter(&td.pip, rad.s).unwrap_or(forsta_efter(&td.pip, rad.s)); h.nick(t - svar); }

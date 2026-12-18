@@ -70,3 +70,8 @@ Animatiken (01:46). Gjort i `manus.md`, `scener/hagen/hagen.js` och `storyboard/
 - [x] 27f "Var det kul, elefanten?", kycklingen klappar händerna
 - [x] gungorna borta, lilla rutschkanan 3/4, rutschkanorna i mitten
 - [x] kycklingens gång (vaggar) och spring (lutar, studsar, flaxar)
+
+## 097 Motsatser i boken 2, v7 (klar, uppladdad 18/12 21:23, 097-1218-2123)
+- [x] 0:29 `60jerqpab3mxte71p2` `htehds6ejtmxte7lfm` `4uynfjfjjcmxte7vod` (v5-notiser): redan lösta i v6, stor/liten i hejet
+- [x] 2:19 `rvygd71xxjmxtf2tqe` svettdroppar på båda under värmen (32 → 10)
+- [x] 2:22 `qm6ghynglemxtf30zp` vindstreck från öronen vid varje öronslag (09), kycklingens tofs fladdrar

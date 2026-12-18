@@ -4,6 +4,14 @@ Del 2 av **Motsatser i boken**, efter [096](../096-motsatser-i-boken/manus.md). 
 
 Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bokfilmer"*, och sa *"Ja, börja"*. Raderna är Claudes förslag.
 
+## v7 (feedback Sanna 2026-12-18 på v6, bara bilden)
+
+Samma repliker och tider som v6. Ändrat i `fframes/src/video.rs` (`svett`, `vind`) och `figurer.rs` (09).
+
+- **2:19 svett:** svettdroppar på pannan på båda (två var), från *"Åh, solen är varm!"* (32) tills kritan ritar glassen. De växer fram, glider ner och tonar bort, var 1,8 s.
+- **2:22 vind:** när elefanten fläktar med öronen (09) blåser tre vita vindstreck ut från varje öra vid varje öronslag; kycklingens tofs fladdrar i vinden och den ler.
+- 0:29-notiserna (stor/liten i hejet) gällde v5 och är lösta i v6.
+
 ## Manus v6 (feedback Sanna 2026-12-18 sent på v5)
 
 Gäller över v5. Byggt med [`fframes/rader-v6.py`](fframes/rader-v6.py) (v5:s skript, omdöpt).
