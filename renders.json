@@ -1,5 +1,5 @@
 {
- "at": 1797582214,
+ "at": 1797582216,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
@@ -120,6 +120,12 @@
    "start": 1797581952,
    "slut": 1797582214,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797582214,
+   "start": 1797582214
   }
  ]
 }
