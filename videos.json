@@ -18746,5 +18746,13 @@
   "file": "avsnitt/084-ett-tva-tre/shorts/01-rakningen-staende.mp4",
   "status": "granska",
   "name": "Ett, två, tre: räkningen (stående)"
+ },
+ "JP-short-089-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-089-1-staende-1218-0834.mp4",
+  "duration": 26.2,
+  "rendered": "2026-12-18 08:34",
+  "file": "avsnitt/089-baten-guppar/shorts/01-refrangen-staende.mp4",
+  "status": "granska",
+  "name": "Båten guppar: refrängen (stående)"
  }
 }
