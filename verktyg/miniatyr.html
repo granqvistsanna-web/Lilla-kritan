@@ -206,6 +206,8 @@ const MINIATYRER = [
     pl:{ tid:'5:07', titel:['Króliczek','u dentysty'], yt:'Króliczek u dentysty' },   // polska 2026-12-17: titel ur pl/youtube.md (Mała Kredka), tid ur film/avsnitt-049-pl.mp4
     sv:{ tid:'4:38', titel:['Till','tand-','läkaren'], yt:'Kaninen går till tandläkaren 🐰🦷 | Besöket – stolen, spegeln och tandborsten | Lilla Kritan' },   // tid ur förhandsvisning 3 + logotypen, yt preliminär (ingen youtube.md än)
     en:{ tid:'5:33', titel:['Dentist','Visit'], yt:'Dentist Visit with the Bunny 🐰🦷 | Little Animal Stories – getting ready for the dentist | Tiny Crayon TV' } },   // engelska (5/12), som 046: tid ur slutfilmen, yt ur en/youtube.md
+  { id:'tittut-gris-jul', ut:'produktion/youtube/tittut/julskogen/grisen-greta/thumbnail', bild:'produktion/youtube/shorts/jul/12-tittut-grisen/thumbnail/miniatyr-utan-text.png', farg:'#C8332B', hjalte:[1.4, 640, 693],   // 2026-12-19: egen video (T-grisen), lucka 12:s hjälte utan luckmärket
+    sv:{ tid:'1:57', titel:['Tittut!','i julskogen'], yt:'Tittut i julskogen 🐷🎄 | Lek tittut med grisen i snön | Lilla Kritan' } },
   { id:'tittut-kanin', bild:'produktion/youtube/tittut/skogen/kaninen-kanel/thumbnail/miniatyr-utan-text.png', farg:'#5FB34A',
     sv:{ tid:'2:19', titel:['Tittut!','bakom busken'], yt:'Tittut! 🐰 | Lek tittut med kaninen i skogen | lilla kritan' },
     en:{ tid:'2:19', titel:['Peekaboo!','in the bush'], yt:'Peekaboo! 🐰 | Play peekaboo with the bunny | Tiny Crayon TV' } },
@@ -534,6 +536,25 @@ const MINIATYRER = [
   { id:'gissa-agg', bild:'produktion/youtube/shorts/gissa/frukost/agg/thumbnail/miniatyr-utan-text.png', farg:'#F2C230',
     sv:{ tid:'0:24', cirkel:[], titel:['Gissa!','frukost'], yt:'Vad ritar kritan? 🥚 | Gissa teckningen | lilla kritan' },
     en:{ tid:'0:24', cirkel:[], titel:['Guess!','breakfast'], yt:'Can you guess? 🥚 | Guess the Drawing | Tiny Crayon TV' } },
+  // Gissa 16:9 för LK 28/12–10/1 (2026-12-19): filmbilden ca 5 s före slutet, förstorad 1,3× och flyttad åt höger så saken står fri från strimman.
+  { id:'gissa-lok', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/lok/thumbnail/miniatyr-utan-text.png', farg:'#B07A3E',
+    sv:{ tid:'0:22', cirkel:[], titel:['Gissa!','grönsaker'], yt:'Vad ritar kritan? 🧅 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-pumpa', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/pumpa/thumbnail/miniatyr-utan-text.png', farg:'#F0891E',
+    sv:{ tid:'0:24', cirkel:[], titel:['Gissa!','grönsaker'], yt:'Vad ritar kritan? | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-rodbeta', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/rodbeta/thumbnail/miniatyr-utan-text.png', farg:'#9E2A4F',
+    sv:{ tid:'0:24', cirkel:[], titel:['Gissa!','grönsaker'], yt:'Vad ritar kritan? | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-aubergine', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/aubergine/thumbnail/miniatyr-utan-text.png', farg:'#7E4FA8',
+    sv:{ tid:'0:25', cirkel:[], titel:['Gissa!','grönsaker'], yt:'Vad ritar kritan? 🍆 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-pizza', bild:'produktion/youtube/shorts/gissa/mat/pizza/thumbnail/miniatyr-utan-text.png', farg:'#E8A82E',
+    sv:{ tid:'0:32', cirkel:[], titel:['Gissa!','mat'], yt:'Vad ritar kritan? 🍕 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-spagetti', bild:'produktion/youtube/shorts/gissa/mat/spagetti/thumbnail/miniatyr-utan-text.png', farg:'#2FA8B5',
+    sv:{ tid:'0:32', cirkel:[], titel:['Gissa!','mat'], yt:'Vad ritar kritan? 🍝 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-hamburgare', bild:'produktion/youtube/shorts/gissa/mat/hamburgare/thumbnail/miniatyr-utan-text.png', farg:'#C27A35',
+    sv:{ tid:'0:31', cirkel:[], titel:['Gissa!','mat'], yt:'Vad ritar kritan? 🍔 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-sol', bild:'produktion/youtube/shorts/gissa/arstider/sol/thumbnail/miniatyr-utan-text.png', farg:'#F2B530',
+    sv:{ tid:'0:22', cirkel:[], titel:['Gissa!','sommaren'], yt:'Vad ritar kritan? ☀️ | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-blomma', bild:'produktion/youtube/shorts/gissa/arstider/blomma/thumbnail/miniatyr-utan-text.png', farg:'#D93448',
+    sv:{ tid:'0:22', cirkel:[], titel:['Gissa!','våren'], yt:'Vad ritar kritan? 🌷 | Gissa teckningen | lilla kritan' } },
   // Gissa teckningen på engelska (Guess the Drawing, 2026-12-05): bara engelska rader, svenska miniatyrer finns inte för de här.
   { id:'gissa-paron', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/paron/thumbnail/miniatyr-utan-text.png', farg:'#9DBF3A',
     en:{ tid:'0:23', cirkel:[], titel:['Guess!','fruit'], yt:'Can you guess? 🍐 | Guess the Drawing | Tiny Crayon TV' } },
