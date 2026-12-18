@@ -1,14 +1,6 @@
 {
- "at": 1797553683,
+ "at": 1797553714,
  "jobb": [
-  {
-   "text": "avsnitt/094-frukten-dansar/scener/frukten",
-   "vad": "förhandsvisning",
-   "koad": 1797547099,
-   "start": 1797550385,
-   "slut": 1797550585,
-   "kod": 0
-  },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "render",
@@ -42,7 +34,9 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
    "vad": "render",
    "koad": 1797548160,
-   "start": 1797553681
+   "start": 1797553681,
+   "slut": 1797553713,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
