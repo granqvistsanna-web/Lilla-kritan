@@ -24380,9 +24380,10 @@
   "sec": 72,
   "tags": [],
   "note": "raise camera . polish holding camera",
-  "fixed": false,
+  "fixed": true,
   "at": 1797574931907,
-  "render": "2026-12-18 02:25 (förhandsvisning 7: stor och liten glass, långsam rutschtur, 6b-feedbacken)"
+  "render": "2026-12-18 02:25 (förhandsvisning 7: stor och liten glass, långsam rutschtur, 6b-feedbacken)",
+  "fixedAt": 1797606146886
  },
  "u4hbej42ivmxslqhh2": {
   "ep": "097",
