@@ -24780,5 +24780,55 @@
   "at": 1797609241136,
   "render": "2026-12-18 16:01 (Ombyggd i Rust (fframes) med feedbacken 18/12: fler uttryck och reaktioner, svag andning, kameran högre och lugnare vid 1:12 och 2:00, elefanten håller glassen vid 1:39)",
   "fixedAt": 1797610818871
+ },
+ "ktwqgt2219mxt6g5np": {
+  "ep": "092",
+  "time": "0:17",
+  "sec": 17,
+  "tags": [],
+  "note": "lower music",
+  "fixed": false,
+  "at": 1797609777828,
+  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))"
+ },
+ "h7yf50l80imxt6gpp1": {
+  "ep": "092",
+  "time": "0:37",
+  "sec": 37,
+  "tags": [],
+  "note": "better drawing",
+  "fixed": false,
+  "at": 1797609803796,
+  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))"
+ },
+ "cphmk8r18umxt6h0kz": {
+  "ep": "092",
+  "time": "0:46",
+  "sec": 46,
+  "tags": [],
+  "note": "remove clock ticking",
+  "fixed": false,
+  "at": 1797609817907,
+  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))"
+ },
+ "6b3jw4vvvemxt6hgie": {
+  "ep": "092",
+  "time": "0:52",
+  "sec": 52,
+  "tags": [],
+  "note": "make the red color big first and then small in the row",
+  "fixed": false,
+  "at": 1797609838550,
+  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))"
+ },
+ "07ienjvwismxt6hznq": {
+  "ep": "092",
+  "time": "0:54",
+  "sec": 54,
+  "tags": [],
+  "note": "make basket much larger, and maybe things can go inside basket so we dont have to see them",
+  "fixed": false,
+  "at": 1797609863366,
+  "render": "2026-12-18 00:51 (v2 picknickkorgen: ny röst, korg, fel färg, filt, picknick, regnbåge (snabb))"
  }
 }
