@@ -18528,17 +18528,12 @@
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen/hagen.mp4"
  },
  "099": {
-  "name": "Mamma putsad: 22–243 s",
+  "name": "099 v2: mamma putsad, större lila dinon",
   "status": "granska",
   "duration": 255.4,
-  "rendered": "2026-12-18 13:31",
+  "rendered": "2026-12-18 13:35 (Mamma i kod med krita, smalare ben med vit kant, mjuk hals, ny liggande pose; lila dinon 15 % större)",
   "file": "avsnitt/099-dinon-och-agget-i-boken/film/forhand-099-v2.mp4",
-  "stills": [
-   {
-    "label": "pol2",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1218-1331-1.png"
-   }
-  ]
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1218-1335.mp4"
  },
  "088": {
   "name": "Rulla snögubbe (parkerad)",
