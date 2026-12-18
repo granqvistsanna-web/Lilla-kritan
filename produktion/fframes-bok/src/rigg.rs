@@ -18,7 +18,9 @@ pub fn mix2(a: [f64; 2], b: [f64; 2], k: f64) -> [f64; 2] { [mix(a[0], b[0], k),
 pub struct Ansikte {
     pub ogon_s: [f64; 2], pub titt: [f64; 2], pub ogon_y: f64, pub glad: [f64; 2], pub lock: [f64; 2], pub bryn: f64,
     pub bryn_y: [f64; 2], pub bryn_v: f64, pub kind: f64, pub le: f64, pub le_bred: f64, pub le_x: f64, pub streck: f64,
-    pub mun: [f64; 4], pub oron: [f64; 2], pub armar: [f64; 2], pub luta: f64, pub strack: f64, pub sov: f64, pub kawaii: f64,
+    pub mun: [f64; 4], pub oron: [f64; 2], pub armar: [f64; 2], pub luta: f64, pub strack: f64, pub sov: f64,
+    /// kawaii saknas hos Pip; glans (större glans i ögonen) och tungan [k, x, vinkel] bara hos Pip (kansloRita: tungan, inte tårarna)
+    #[serde(default)] pub kawaii: f64, #[serde(default)] pub glans: f64, #[serde(default)] pub tungan: [f64; 3],
 }
 
 /// Posen (POSE0). Saker i handen, borsten, kläderna, ligga och golv finns inte här (används inte i bokavsnitten).
@@ -77,6 +79,9 @@ impl Blinka {
     }
 }
 
+/// RORELSE-talen som steg() läser (stegLuta, boj)
+pub struct StegTal { pub luta: f64, pub boj: bool }
+
 /// En figurs rigg: dess tal (figurer/<figur>.json), blinkningen (figurKort: skapaBlinka(62)) och blickarna (RORELSE.blick).
 pub struct Rigg {
     pub d: Value,
@@ -109,6 +114,8 @@ impl Rigg {
     pub fn kanel() -> Self { Self::ny(include_str!("../figurer/kaninen-kanel.json"), 62) }
     /// Lila dinon (099: figurKort utan eget blink-frö, alltså 62 som Kanel). Disas blandaPose är rak (ingen gömning, se blanda_rak).
     pub fn disa() -> Self { Self::ny(include_str!("../figurer/dinon-disa.json"), 62) }
+    /// Elefanten (Elsa; 097: figurKort blink 41, blickarna ur RORELSE.blick 17)
+    pub fn elsa() -> Self { Self::ny(include_str!("../figurer/elefanten-elsa.json"), 41) }
     /// Hunden Hugo (091: figurKort utan eget blink-frö, alltså 62). Hugos blandaPose är rak (ingen gömning): använd blanda_rak.
     pub fn hugo() -> Self { Self::ny(include_str!("../figurer/hunden-hugo.json"), 62) }
 
@@ -135,6 +142,27 @@ impl Rigg {
             ut.gom[i] = ut.gom[i].max((PI * kk).sin() * ((skillnad - 20.) / 30.).min(1.));
         }
         ut
+    }
+
+    /// Kycklingen Pip: 097 ger figurKort blink 29 (vilans blickar kommer ur RORELSE.blick i JSON)
+    pub fn pip() -> Self { Self::ny(include_str!("../figurer/kycklingen-pip.json"), 29) }
+
+    /// steg(t, amp, rikt, fl) i rigg-motor.js: ett steg i gången (riktningsposen, armarna pendlar via gang/sving, benen och lyftet).
+    /// o = figurens RORELSE (stegLuta, boj). Pip: stegLuta 4, boj true.
+    pub fn steg(&self, t: f64, amp: f64, rikt: f64, fl: f64, o: &StegTal) -> (Ansikte, Pose) {
+        let fi = t * 2.4 * PI;
+        let f = fi.sin() * amp;
+        let vy = fi.cos() * (3. * fi.sin()).tanh() * 12. * amp;
+        let ora = kl(-8., 8., vy * 0.3);
+        let mut ans = self.blanda(&self.uttryck("neutral"), &self.uttryck("glad"), 0.6);
+        ans.titt = [5. * (if rikt > 0. { 1. } else if rikt < 0. { -1. } else { 0. }) * amp, 0.];
+        let mut p = self.pose0();
+        p.rikt = rikt; p.luta = o.luta * f; p.lyft = -f.abs() * 12.;
+        p.ben = [16. * f, 16. * f]; p.ben_y = [-40. * (-f).max(0.), -40. * f.max(0.)];
+        p.gang = rikt.abs(); p.sving = f;
+        p.oron = [ora + fl, ora - fl];
+        if o.boj { p.boj = 3.5 * rikt; }
+        (ans, p)
     }
 
     /// ARMROR.geo: armens vilovinkel i bild (grader) ur axeln och tassen
