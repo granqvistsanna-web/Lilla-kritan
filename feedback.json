@@ -25029,9 +25029,10 @@
   "sec": 14,
   "tags": [],
   "note": "need to make better hat in flow, generate dog with hat and use with rig",
-  "fixed": false,
+  "fixed": true,
   "at": 1797619462655,
-  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)"
+  "render": "2026-12-18 19:30 (drömscen, telefonen, nya repliker)",
+  "fixedAt": 1797623909122
  },
  "22ybrsqmqkmxtc8qh3": {
   "ep": "091",
