@@ -1,14 +1,6 @@
 {
- "at": 1797594926,
+ "at": 1797594934,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797592436,
-   "start": 1797592436,
-   "slut": 1797592716,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kontroll",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/bondgarden/far/far-liggande-mix-ljud.mp4",
    "vad": "render",
    "koad": 1797594926,
-   "start": 1797594926
+   "start": 1797594926,
+   "slut": 1797594933,
+   "kod": 0
   }
  ]
 }
