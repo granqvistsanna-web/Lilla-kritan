@@ -24569,9 +24569,10 @@
   "sec": 15,
   "tags": [],
   "note": "we should have another building animal not farmer. maybe a dog with building hat?",
-  "fixed": false,
+  "fixed": true,
   "at": 1797582230593,
-  "render": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)"
+  "render": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)",
+  "fixedAt": 1797606108934
  },
  "k2hg7j3dbcmxsu7n78": {
   "ep": "093",
