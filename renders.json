@@ -1,14 +1,6 @@
 {
- "at": 1797576478,
+ "at": 1797576485,
  "jobb": [
-  {
-   "text": "avsnitt/068-musen-och-moroten-i-boken/film/satt-ihop.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1797559742,
-   "start": 1797559742,
-   "slut": 1797559860,
-   "kod": 0
-  },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797575860,
-   "start": 1797575860
+   "start": 1797575860,
+   "slut": 1797576485,
+   "kod": 0
   },
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
