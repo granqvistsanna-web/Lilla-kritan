@@ -1,5 +1,5 @@
 {
- "at": 1797615230,
+ "at": 1797615241,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -126,6 +126,11 @@
    "start": 1797615211,
    "slut": 1797615229,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797615241
   }
  ]
 }
