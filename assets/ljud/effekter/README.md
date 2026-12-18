@@ -39,6 +39,7 @@ Lägger du till ett ljud: ny mapp med filerna numrerade från 1, en rad i tabell
 | `rull` | 2 | 2–4 s | 1: en liten ärta rullar över trägolv, loopas (014) (ElevenLabs 2026-11-06). 2: en lätt plastboll rullar på golvet (060, Sanna 28/11: rull-1 lät som ett tungt klot), ur [Plastic ball rolling 2](https://freesound.org/people/giddster/sounds/460174), giddster, **CC BY: skriv "Plastic ball rolling 2 by giddster (freesound.org), CC BY" i YouTube-texten när nr 2 används** (Openverse 2026-11-28) |
 | `zipp` | 1 | 0,8 s | ett kort dragkedjedrag (Lova drar upp jackan i 014) (ElevenLabs 2026-11-06) |
 | `pip` | 1 | 0,5 s | ett mjukt kycklingpip (Pip i 014) (ElevenLabs 2026-11-06) |
+| `backpip` | 1 | 0,24 s | lastbilen backar: ett kort rent leksakspip (1050 Hz, ingen fågel). Gjord i ffmpeg 2026-12-18 för 091, när kycklingpipet lät som en fågel (Sanna 1:22 *"should not be bird peep here"*) |
 | `prassel-ho` | 1 | 1,3 s | höstacken skakar, några strån faller (Tittut, bondgården) (ElevenLabs 2026-11-06) |
 | `prassel-buske` | 1 | 1,1 s | busken skakar (Tittut, skogen och lekplatsen). [The Rustle of a Bush](https://freesound.org/people/Montacue/sounds/178615), Montacue, CC0 (Openverse 2026-11-06) |
 | `prassel-gras` | 2 | 1,2–2 s | någon liten dyker in i gräset på kullen (Lova i Tittut på lekplatsen, `PRASSEL.kulle`). ElevenLabs SFX 2026-11-08, prompten i `produktion/youtube/tittut/lekplatsen/leoparden-lova/plan.md`; tystnaden bortklippt, toppen på −14 dBFS (lite mjukare än `prassel-buske`), originalen i `produktion/ljud-original/effekter/prassel-gras/` |

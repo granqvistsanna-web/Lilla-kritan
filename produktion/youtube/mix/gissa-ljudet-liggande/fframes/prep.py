@@ -45,6 +45,10 @@ SAKER = {
     # bussens hjul är målade: de rullar som en cirkel ur bilden (klipp), mätta 2026-12-18
     'buss': dict(delar=[{'fil': 'buss-rod/cut/buss-rod-v3.png', 'roll': 'kropp'}], hjulklipp=[[368, 691, 142], [1075, 691, 142]], riktning=1),
     # cykeln: bakhjulet i egen bild, framhjulet samma bild flyttad till främre navet; hjulen under ramen
+    # Sannas Flow-bilder 2026-12-18 (Nano Banana 2.1): ögon i kod, mätta i bilden; tågets målade hjul rullar som cirklar ur bilden
+    'anka': dict(delar=[{'fil': 'anka-v2/cut/anka-v2.png', 'roll': 'kropp'}], ogon=[[590, 140, 13]], riktning=1),
+    'bi': dict(delar=[{'fil': 'bi-v2/cut/bi-v2.png', 'roll': 'kropp'}], ogon=[[585, 420, 15]], ogonvita=True, riktning=1),
+    'tag': dict(delar=[{'fil': 'tag-v2/cut/tag-v2.png', 'roll': 'kropp'}], hjulklipp=[[227, 493, 112], [479, 492, 112], [722, 492, 110]], riktning=1),
     'cykel': dict(delar=[{'fil': 'cykel-v2/cut/cykel-v2-hjul.png', 'roll': 'hjul', 'vrid': [237, 675], 'r': 168},
                          {'fil': 'cykel-v2/cut/cykel-v2-hjul.png', 'roll': 'hjul', 'vrid': [785, 675], 'dx': 548, 'r': 168},
                          {'fil': 'cykel-v2/cut/cykel-v2.png', 'roll': 'kropp'}], riktning=1),
@@ -158,7 +162,7 @@ def gor(namn, s):
                            farg='#2A2421', bredd=B * 0.8, vikt=60, klipp=None))
     ut = dict(storlek=[W, H], bbox=bbox, streck=streck,
               delar=[{**{k: v for k, v in d.items() if k != 'dx'}, 'fil': f'assets/rekvisita/{d["fil"]}', 'dx': d.get('dx', 0)} for d in s['delar']],
-              **{k: s[k] for k in ['ogon', 'mun', 'kinder', 'kind_farg', 'riktning', 'hjulklipp', 'propeller'] if s.get(k) is not None})
+              **{k: s[k] for k in ['ogon', 'ogonvita', 'mun', 'kinder', 'kind_farg', 'riktning', 'hjulklipp', 'propeller'] if s.get(k) is not None})
     json.dump(ut, open(UT / f'{namn}.json', 'w'), ensure_ascii=False)
     print(f'{namn}: {len(streck)} streck, duk {W}×{H}, höjd {hojd}')
 

@@ -86,7 +86,7 @@ export const RADER = [
   { id: '21', d: 0.8 + L('21') + GLES, plats: 'Hästen, närbild', malin: [M('21', 0.8)], ljud: [[FX('hast-ater'), 0.1, 0.45, { langd: 3, fade: 0.6 }]], ljudtext: 'hast-ater-1 (3 s)',
     bild: 'Hästen knaprar på äpplet **först**', s: { vy: 'hastnara', g: AT + 0.12, k: [vagn('vagn-rep-4', FRAM), hast('h-mums', AT, SZ), trak('tr-lera-fniss', FRAM)] } },
   { id: '22', d: 0.6 + L('22') + GLES, plats: 'Alla tre', malin: [M('22', 0.6)], ljud: [[FX('hast-mhm'), 0.6 + 1.1, 0.4], [FX('kanin-gullig', 2), 0.6 + L('22') + 0.1, 0.4]], ljudtext: 'hast-mhm-1, kanin-gullig-2',
-    bild: 'Hästen nickar mot traktorn, kaninen vinkar', s: { vy: 'alla', g: 0.0, k: [vagn('vagn-rep-4', FRAM), hast('h-nick', AT, SZ), trak('tr-lera-hej', FRAM)] } },
+    bild: 'Hästen backar ett steg från vagnen och nickar mot traktorn, kaninen vinkar', s: { vy: 'alla', g: 0.0, k: [vagn('vagn-rep-4', FRAM), hast('h-nick', SX + FRAM, SZ), trak('tr-lera-hej', FRAM)] } },
   { id: '23', flytt: 5.2, glid: 4.6, d: 1.4 + L('23') + GLES + 0.6, plats: 'Vägen hem, kameran följer', malin: [M('23', 1.4)], ljud: [MOTOR(0, 5.4, 0.35), [FX('trav', 2), 0.4, 0.35, { langd: 4.6, fade: 0.8 }]], ljudtext: 'traktor-nara-1, trav-2',
     bild: 'Traktorn drar vagnen längs vägen, hästen travar bredvid. Stallet skymtar till höger', s: { vy: 'hem', g: HEM + 0.15, k: [vagn('vagn-rep-4', HEM), hast('h-trav', SX + HEM, SZ), trak('tr-hem', HEM)] } },
   { id: '24', d: 0.6 + L('24') + GLES, plats: 'Helbild', malin: [M('24', 0.6)], ljudtext: 'gårdsljud',

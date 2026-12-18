@@ -53,6 +53,14 @@ FORDON = {
         hjul=3, ordning=["kaross", "bom", "rep", "krok", "hjul"], kaross_utan_gult="bom",
         rep=dict(fran=(1550, 395), till=(1550, 660)),
     ),
+    # gaffeltrucken (091, 2026-12-18): gafflarna (vagnen framför masten och de två pinnarna) åker upp och ner längs masten
+    "gaffeltruck": dict(
+        delar=[
+            dict(namn="gafflar", poly=[(1280, 929), (1321, 929), (1321, 1245), (1736, 1245), (1736, 1326), (1280, 1326)],
+                 vrid=(1265, 1320), farg="gra"),
+        ],
+        hjul=2, ordning=["kaross", "gafflar", "hjul"],
+    ),
 }
 
 

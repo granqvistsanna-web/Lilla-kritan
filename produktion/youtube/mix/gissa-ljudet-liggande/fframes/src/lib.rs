@@ -46,7 +46,7 @@ struct DelData { fil: String, roll: String, vrid: Option<[f32; 2]>, #[serde(defa
 #[derive(Deserialize)]
 struct SakData {
     storlek: [f32; 2], bbox: [f32; 4], streck: Vec<StreckData>, delar: Vec<DelData>,
-    #[serde(default)] ogon: Vec<[f32; 3]>, mun: Option<[f32; 3]>, #[serde(default)] kinder: Vec<[f32; 3]>, kind_farg: Option<String>,
+    #[serde(default)] ogon: Vec<[f32; 3]>, #[serde(default)] ogonvita: bool, mun: Option<[f32; 3]>, #[serde(default)] kinder: Vec<[f32; 3]>, kind_farg: Option<String>,
     riktning: f32, #[serde(default)] hjulklipp: Vec<[f32; 3]>, propeller: Option<[f32; 3]>,
 }
 
@@ -442,7 +442,9 @@ impl GissaLjud {
         let ogon: Vec<Svgr<'a>> = self.sak.ogon.iter().map(|&[x, y, r]| {
             let ry = r * blink.max(0.12);
             let gl = if blink > 0.6 { fframes::svgr!(<circle cx={x + r * 0.3} cy={y - r * 0.35} r={r * 0.32} fill="#fff" />) } else { Svgr::empty() };
-            fframes::svgr!(<g><ellipse cx={x} cy={y} rx={r} ry={ry} fill="#2B2523" />{gl}</g>)
+            // ögonvita: på ett mörkt huvud (biet) ett vitt öga runt pupillen, annars syns den inte
+            let vita = if self.sak.ogonvita { fframes::svgr!(<ellipse cx={x - r * 0.25} cy={y} rx={r * 1.7} ry={r * 1.7 * blink.max(0.12)} fill="#FFFDF7" />) } else { Svgr::empty() };
+            fframes::svgr!(<g>{vita}<ellipse cx={x} cy={y} rx={r} ry={ry} fill="#2B2523" />{gl}</g>)
         }).collect();
         let kind_farg = self.sak.kind_farg.clone().unwrap_or("#EFA3A8".into());
         let kinder: Vec<Svgr<'a>> = self.sak.kinder.iter().map(|&[x, y, r]| fframes::svgr!(<circle cx={x} cy={y} r={r} fill={kind_farg.clone()} opacity="0.75" />)).collect();

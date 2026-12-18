@@ -65,12 +65,12 @@ const THJUL = []; for (const [n, cx, cy, r] of [['hjul-bak', 290.9, 690.5, 186.5
   THJUL.push({ m: del(TRAKG, tex(c), c.width * PXT, c.height * PXT, tx(cx), ty(cy), 0.017), lera: del(TRAKG, tex(d), c.width * PXT, c.height * PXT, tx(cx), ty(cy), 0.0185), r: r * PXT }); }
 // tutet (Sanna 2026-12-18: "polish sound animation and make it a bit in style lilla kritan"): tre handritade krit-bågar ur tutan, gula med
 // krit-korn och vit klistermärkeskant (vita-kanter), en i taget utåt på vart och ett av leksakstutens två tut; poppar ut med en liten studs och tonar bort
-const TUTMITT = [905, 545], TUTB = (() => { const gul = krit(256, 256, ['#F2C94C', '#F8DA78', '#E0A92E'], 0.8);
-  return [0, 1, 2].map(i => { const R = 64 + 46 * i, A = 0.62 - 0.07 * i, c = duk(2 * R + 60, 2 * R + 60), x = c.getContext('2d'), m0 = c.width / 2;
+const TUTMITT = [875, 525], TUTB = (() => { const gul = krit(256, 256, ['#F2C94C', '#F8DA78', '#E0A92E'], 0.8);
+  return [0, 1, 2].map(i => { const R = 70 + 72 * i, A = 0.5 - 0.07 * i, c = duk(2 * R + 90, 2 * R + 90), x = c.getContext('2d'), m0 = c.width / 2;
     const bage = (e, d) => { x.beginPath(); for (let j = 0; j <= 24; j++) { const v = -A + 2 * A * j / 24, q = R + d * Math.sin(5 * v + 2 * i) + 1.5 * Math.sin(11 * v + i); x.lineTo(m0 + q * Math.cos(v), m0 + q * Math.sin(v)); } x.lineWidth = e; x.stroke(); };
-    x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#FFFDF6'; bage(31, 2.4); x.strokeStyle = x.createPattern(gul, 'repeat'); bage(17, 2); x.globalAlpha = 0.35; x.strokeStyle = '#FFF4C8'; x.lineWidth = 4;
-    x.beginPath(); for (let j = 3; j <= 12; j++) { const v = -A + 2 * A * j / 24; x.lineTo(m0 + (R - 3) * Math.cos(v), m0 + (R - 3) * Math.sin(v)); } x.stroke();   // ljust krit-drag i bågen
-    const m = del(TRAKG, tex(c), c.width * PXT, c.height * PXT, tx(TUTMITT[0]), ty(TUTMITT[1]), 0.02 + 0.001 * i); m.material.transparent = true; m.rotation.z = (2 - 3 * i) * GR; m.name = 'tutet'; return m; }); })();
+    x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#FFFDF6'; bage(44, 2.4); x.strokeStyle = x.createPattern(gul, 'repeat'); bage(27, 2); x.globalAlpha = 0.4; x.strokeStyle = '#FFF4C8'; x.lineWidth = 7;
+    x.beginPath(); for (let j = 3; j <= 12; j++) { const v = -A + 2 * A * j / 24; x.lineTo(m0 + (R - 5) * Math.cos(v), m0 + (R - 5) * Math.sin(v)); } x.stroke();   // ljust krit-drag i bågen
+    const m = del(TRAKG, tex(c), c.width * PXT, c.height * PXT, tx(TUTMITT[0]), ty(TUTMITT[1]), 0.02 + 0.001 * i); m.material.transparent = true; m.rotation.z = (8 - 3 * i) * GR; m.name = 'tutet'; return m; }); })();
 const tutBage = (t, i) => {   // [synlig 0–1, skala] för båge i: vart tut i leksakstuten (0 s och 0,26 s) skickar ut bågarna en i taget
   let o = 0, sk = 1; for (const a of TUTAR) for (const p of [a, a + 0.26]) { const u = (t - p - 0.055 * i) / 0.4; if (u <= 0 || u >= 1) continue;
     const k = 1 - mjuk(k01((u - 0.45) / 0.55)); if (k > o) { o = k; const v = k01(u / 0.28); sk = (0.55 + 0.45 * v + 0.16 * Math.sin(PI * v)) * (1 + 0.08 * u); } }
@@ -107,7 +107,7 @@ const R12 = S('12'), LOSS = R12 + 0.55, BACK = [R12 + 0.75, R12 + 3.05], RYCK = 
 function hastPos(t) { const p = plats('hast', t) ?? [SX, SZ], o = t - R12;
   if (o >= 0 && t < S('13')) { const u = k01((t - BACK[0]) / (BACK[1] - BACK[0])); p[0] = lerp(HASTP[0], SX, platå(k01((u - 0.12) / 0.88))); p[1] = lerp(HZ, SZ, mjuk(k01(u / 0.4))); }
   return p; }
-const bakat = t => t > BACK[0] - 0.05 && t < BACK[1] + 0.05 ? -1 : 1;
+const bakat = t => (t > BACK[0] - 0.05 && t < BACK[1] + 0.05) || (t > S('22') - 0.05 && t < S('22') + 1.35) ? -1 : 1;   // rad 22: backar ett steg från vagnen efter äpplet
 const FASDT = 1 / 60, FAS = [0]; for (let i = 1; i * FASDT < DURATION + 1; i++) { const t = i * FASDT, f = fart(hastPos, t); FAS.push(FAS[i - 1] + FASDT * HAST.takt(f) * bakat(t)); }
 const hastFas = t => { const i = Math.max(0, Math.min(FAS.length - 2, t / FASDT)), j = Math.floor(i); return lerp(FAS[j], FAS[j + 1], i - j); };
 const nick = (t, a, n = 2, A = 1) => A * Math.sin(2 * PI * (t - a) / 0.5) * bump(a, a + 0.5 * n, t, 0.12);   // n nickar på 0,5 s

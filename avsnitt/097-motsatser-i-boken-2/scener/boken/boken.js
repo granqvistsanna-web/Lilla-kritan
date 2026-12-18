@@ -50,7 +50,14 @@ const KYC = await ny('kycklingen-pip', 72, CH, 29, 'kycklingen', async (L, G) =>
   GI = document.createElementNS(NS, 'g'); GI.setAttribute('class', 'glass-i'); GI.style.display = 'none';
   GI.innerHTML = `<defs><clipPath id="bett097"><path/></clipPath></defs><image href="${await dataUrl(R_ + 'glass-rosa/cut/glass-rosa.png')}" width="252" height="427" clip-path="url(#bett097)"/>`;
   arm.parentNode.insertBefore(GI, arm); });
-const ELE = await ny('elefanten-elsa', 125, EH, 41, 'elefanten');
+// den stora glassen i elefantens tass (Sanna 18/12 1:39 "can elephant hold icecream"): som kycklingens, struten under högra armens framkopia
+// (elsa-arm-r-fram.png), och den följer armen: varje bildruta får den armens transform + tassens mitt (831, 646) i armbilden
+let GE = null, GEARM = null;
+const ELE = await ny('elefanten-elsa', 125, EH, 41, 'elefanten', async (L, G) => {
+  const arm = GEARM = [...G.querySelectorAll('.arm-r')].find(e => (e.getAttribute('href') || '').includes('arm-r-fram'));
+  GE = document.createElementNS(NS, 'g'); GE.setAttribute('class', 'glass-e'); GE.style.display = 'none';
+  GE.innerHTML = `<defs><clipPath id="bett097e"><path/></clipPath></defs><image href="${await dataUrl(R_ + 'glass-rosa/cut/glass-rosa.png')}" width="252" height="427" clip-path="url(#bett097e)"/>`;
+  arm.parentNode.insertBefore(GE, arm); });
 const GREPP = { rikt: 0.3, bada: 0, armar: [10, -85], fram: [0, 1], klapp: 40 }, GAT = [760, 560], GS = 0.9;   // kort.html: haller(), GAT, GS
 const GVIS = (414 - 14) * GS * KYC.E;   // glassens höjd i vingen i världen (ca 0,049)
 
@@ -70,6 +77,9 @@ const studs = (t, t0) => 1 + 0.14 * Math.sin(PI * k01((t - t0) / 0.4));
 const STUDS_STOR = [MS('18d') + 0.13, MS('20') + 1.88], STUDS_LITEN = [MS('18d') + 1.1, MS('20') + 1.88];
 const ST = t => STUDS_STOR.reduce((a, b) => a * studs(t, b), 1), LT = t => STUDS_LITEN.reduce((a, b) => a * studs(t, b), 1);
 const SOLF = [MS('08') - 1.05, MS('08') - 0.45], GLF = [MS('12') - 1.05, MS('12') - 0.45];   // fyllningarna klara 0,45 s före namnet
+// elefanten tar den stora glassen (Sanna 18/12 1:39): två kliv fram till den i "…till den stora elefanten", tassen tar den (glassen glider upp i
+// tassen, som kycklingens i rad 12), trutar tack på sitt ljud (18c + 4,24) och håller den tills den är uppäten. EHX: där den står med glassen
+const EHX = EBR + 0.05, EGRAB = [ME('18c') - 1.15, ME('18c') - 0.65], EGS = 0.155;   // EGS: glassens höjd i tassen (den lilla i vingen 0,049)
 
 // ---- rutschkanan: rännans ovansida i bildens px (rutschkana-rod-v2.png 1863 × 1158), stegen och plattformen ----
 const RKS = RK[2] / 1158, rx = u => RK[0] + (u - 931.5) * RKS, ry = v => (1158 - v) * RKS;
@@ -92,7 +102,8 @@ const SITTE = [S('34') + 1.0, S('34') + 1.4];
 const ESEG = [
   [S('03') - 0.3, S('03') + 1.0, [1.1, EZ], [E0, EZ], 'ga'],
   [S('18') + 0.1, S('18') + 0.9, [E0, EZ], [EBR, EZ], 'ga'],
-  [S('25') + 0.1, S('25') + 6.5, [EBR, EZ], [EVR, EZ], 'kliv'],   // fyra stora långsamma kliv, ett per steg-ljud (rad 25: 0,2, 1,8, 3,4, 5,0)
+  [EGRAB[0] - 1.0, EGRAB[0] - 0.1, [EBR, EZ], [EHX, EZ], 'ga'],   // fram till den stora glassen
+  [S('25') + 0.1, S('25') + 6.5, [EHX, EZ], [EVR, EZ], 'kliv'],   // fyra stora långsamma kliv, ett per steg-ljud (rad 25: 0,2, 1,8, 3,4, 5,0)
   [S('34') + 0.1, SITTE[0], [EVR, EZ], SKE, 'ga'],
 ];
 const CSEG = [
@@ -141,9 +152,27 @@ function hjalp(L, t, andetag = 3.6) {
 }
 const i_ = (a, b, t, r = 0.25) => bump(a, b, t, r);
 
+// ---- reaktionerna (Sanna 18/12 "more expressions from animals and reactions overall"): korta slag ovanpå radens uttryck och pose ----
+// [t0, typ, sida]: studs (glad, sträcker på sig), hopp (kycklingen, litet skutt), tilt (nyfiken, lutar huvudet mot sida −1/1), oj (förvånad),
+// oron (elefanten viftar med öronen), skratt, nick, rys (huttrar). Små och lugna, ett i taget.
+const RT = { studs: 0.55, hopp: 0.5, tilt: 1.6, oj: 1.0, oron: 1.0, skratt: 1.2, nick: 1.6, rys: 0.9 };
+function reagera(H, t, lista, FIG) {
+  for (const [t0, typ, s = 1] of lista) { const u = (t - t0) / RT[typ]; if (u <= 0 || u >= 1) continue;
+    const k = Math.sin(PI * u), m = bump(0, 1, u, 0.25);   // k: upp och ner, m: in, håll, ut
+    if (typ === 'studs') { H.p.strack += 0.03 * k; H.p.bred -= 0.012 * k; H.min('jatteglad', m); }
+    else if (typ === 'hopp') { H.p.lyft = (H.p.lyft || 0) - 45 * k; H.p.armar = H.p.armar.map(a => a + 30 * k); H.min('jatteglad', m); }
+    else if (typ === 'tilt') { H.p.luta = (H.p.luta || 0) + 3 * s * m; H.p.boj = (H.p.boj || 0) + 4 * s * m; H.min('nyfiken', 0.8 * m); }
+    else if (typ === 'oj') { H.min('forvanad', m); H.p.strack += 0.015 * m; }
+    else if (typ === 'oron') { const v = 16 * Math.sin(2 * PI * 2 * u) * k; H.p.oron = H.p.oron.map(o => o + v); H.min('jatteglad', m); }
+    else if (typ === 'skratt') { H.min('skrattar', m); H.p.strack += 0.012 * Math.sin(2 * PI * 5 * u) * m; }
+    else if (typ === 'nick') [H.f, H.p] = FIG.nick(H.f, H.p, t - t0);
+    else if (typ === 'rys') { H.p.luta = (H.p.luta || 0) + 2 * Math.sin(2 * PI * 9 * t) * m; H.min('forvanad', 0.6 * m); }
+  }
+}
+
 // ---- elefanten ----
 function elefanten(t, r, g, FIG) {
-  const L = ELE.L, H = hjalp(L, t), id = r.id, tl = t - r.s;
+  const L = ELE.L, H = hjalp(L, t, 4.2), id = r.id, tl = t - r.s;
   if (t < S('04')) { H.min('jatteglad', i_(S('03') + 0.9, S('04'), t)); H.titt(-4, 0, 1); [H.f, H.p] = vink(H.f, H.p, t - S('03') - 1.15, 2.6); }
   else if (id === '04') { H.titt(-14, 4, mjuk(tl / 0.4)); H.min('glad', 1); }
   else if (id === '05') { H.titt(0, 0, 1); const svar = TRUT.find(a => a > r.s); [H.f, H.p] = FIG.nick(H.f, H.p, t - svar); }
@@ -156,9 +185,9 @@ function elefanten(t, r, g, FIG) {
   else if (id === '14' || id === '15' || id === '16' || id === '17') { H.min(id === '15' ? 'forvanad' : 'nyfiken', 0.7); H.titt(-12, 4, 1); }
   else if (id === '18') { H.min('nyfiken', 1); H.titt(-14, 6, 1); const svar = TRUT.find(a => a > r.s); [H.f, H.p] = FIG.nick(H.f, H.p, t - svar); }
   else if (id === '18b') { H.min('nyfiken', 1); H.titt(12, 8, 1); }
-  else if (id === '18c') { H.min('jatteglad', 1); H.titt(12, 8, 1); H.posen('upp', i_(r.s, r.e, t) * 0.5); }
-  else if (id === '18d') { H.min('glad', 1); H.titt(lerp(12, -14, mjuk((t - MS('18d') - 0.9) / 0.3)), 8, 1); }
-  else if (id === '19' || id === '20') { const b = ebettK(t); H.titt(12, 8, 1); H.min('glad', 1); H.min('mums', b); H.p.rikt = (H.p.rikt || 0) + 0.4 * b; H.p.luta = (H.p.luta || 0) + 4 * b; if (id === '20') H.min('jatteglad', mjuk((t - GONE2 - 0.1) / 0.3)); }   // lutar sig mot glassen vid varje tugga
+  else if (id === '18c') { H.min('jatteglad', 1); H.titt(12, lerp(8, 2, mjuk((t - EGRAB[1]) / 0.4)), 1); H.posen('upp', i_(r.s, EGRAB[0], t) * 0.5); }   // ser på teckningen, sedan på glassen i tassen
+  else if (id === '18d') { H.min('glad', 1); H.titt(lerp(10, -14, mjuk((t - MS('18d') - 0.9) / 0.3)), lerp(2, 8, mjuk((t - MS('18d') - 0.9) / 0.3)), 1); }
+  else if (id === '19' || id === '20') { const b = ebettK(t); H.titt(10, 0, 1); H.min('glad', 1); H.min('mums', b); H.p.rikt = (H.p.rikt || 0) + 0.6 * b; H.p.luta = (H.p.luta || 0) + 2 * b; H.p.boj = (H.p.boj || 0) + 5 * b; if (id === '20') H.min('jatteglad', mjuk((t - GONE2 - 0.1) / 0.3)); }   // lutar huvudet mot glassen i tassen vid varje tugga
   else if (id === '21') { H.min('glad', 1); H.titt(-12, 2, 1); }
   else if (id === '22' || id === '22b' || id === '23' || id === '24' || id === '24b') { H.min(id === '24' ? 'jatteglad' : 'glad', 1); H.titt(-14, -2, 1); }
   else if (id === '25') { H.min('glad', 0.8); H.titt(-10, 2, 1); }
@@ -172,6 +201,9 @@ function elefanten(t, r, g, FIG) {
   else if (id === '33') { H.min('nyfiken', 1); H.titt(12, 2, 1); H.titt(-6, -4, mjuk((tl - 1.0) / 0.4)); }
   else if (id === '34' || id === '35' || id === '36' || id === '37') { H.min('glad', 1); H.posen('sitter', id === '34' ? mjuk((t - SITTE[0]) / (SITTE[1] - SITTE[0])) : 1); if (id === '37') H.titt(10, 4, 1); }
   else if (id === '38' || id === '39') { H.posen('sitter', 1); H.min('jatteglad', 1); [H.f, H.p] = vink(H.f, H.p, t - S('38') - 0.3, r.id === '38' ? r.d - 0.4 : 0, true); }
+  // den stora glassen i tassen: högra armen fram och upp (framkopian, så att tassen ligger på struten), lite in mot kroppen; varje tugga lyfter den mot munnen
+  { const k = ehall(t); if (k > 0.001) { H.p.fram[1] = lerp(H.p.fram[1], 1, k); H.p.armar[1] = lerp(H.p.armar[1], EARM[0] + EARM[1] * ebettK(t), k); H.p.klapp = lerp(H.p.klapp || 0, EARM[2] + EARM[3] * ebettK(t), k); } }
+  reagera(H, t, ER, ELE.F);
   if (munVid(TRUT, t) > 0.01) H.min('jatteglad', munVid(TRUT, t));
   H.gang(g);
   return [renaOgon(ELE.BL, H.f, t), H.p];
@@ -207,8 +239,19 @@ function kycklingPlats(t) {   // → { x, y, z, g, sitt, rot }
 }
 const ebettK = t => Math.max(0, ...EBETT.map(b => bump(b - 0.3, b + 0.35, t, 0.2)));   // elefanten sänker snabeln mot den stora glassen
 const bettK = t => Math.max(0, ...BETT.map(b => bump(b - 0.25, b + 0.3, t, 0.2)));   // huvudet ner mot glassen vid varje tugga
+const EARM = [32, 35, 20, 40];   // elefantens högra arm med glassen: grader upp (utöver uttryckets), extra grader i tuggan, klapp (px in mot kroppen), extra klapp i tuggan
+const ehall = t => mjuk((t - EGRAB[0] + 0.25) / 0.5) * (1 - mjuk((t - GONE2 - 0.1) / 0.4));   // armen ut mot glassen, håller, ner när den är uppäten
+
+// reaktionsslagen per figur (se reagera): efter en fråga lutar de huvudet, när något dyker upp studsar eller skuttar de, "Oj!" ger förvånad
+const ER = [[S('04') + 1.3, 'oron'], [MS('05') + 0.1, 'tilt', -1], [MS('07') + 0.05, 'oj'], [SOLF[1] + 0.05, 'studs'], [MS('10') + 1.0, 'tilt', -1],
+  [GLF[1] + 0.05, 'studs'], [MS('13') + 0.2, 'nick'], [MS('14') + 0.05, 'oj'], [MS('17') + 0.1, 'studs'], [MS('18b') + 1.9, 'tilt', 1],
+  [F2[1] + 0.05, 'studs'], [GONE2 + 0.3, 'oron'], [AKEN[0].ACK[0] + 0.4, 'skratt'], [MS('23') + 0.3, 'tilt', -1], [MS('24') + 0.1, 'studs'], [RYCK[1] - 0.2, 'tilt', -1],
+  [ME('33') + 0.3, 'nick'], [MS('35') + 0.1, 'tilt', -1]];
+const CR = [[MS('05') + 0.2, 'tilt', 1], [MS('07') + 0.05, 'oj'], [SOLF[1] + 0.1, 'hopp'], [GLF[1] + 0.1, 'hopp'], [MS('16') + 0.4, 'tilt', 1], [ME('16') + 1.3, 'rys'],
+  [F2[1] + 0.1, 'hopp'], [MS('18') + 1.6, 'tilt', 1], [GONE + 0.3, 'hopp'], [MS('23') + 0.3, 'tilt', 1], [ME('23') + 1.4, 'studs'], [MS('26') + 0.9, 'tilt', 1],
+  [MS('27') + 0.05, 'oj'], [MS('28') + 0.7, 'hopp'], [MS('35') + 0.1, 'tilt', 1], [MS('38') + 0.3, 'studs']];
 function kycklingen(t, r, pl, FIG) {
-  const L = KYC.L, H = hjalp(L, t), id = r.id, tl = t - r.s, haller = t >= GRAB[1] - 0.05 && t < GONE + 0.3;
+  const L = KYC.L, H = hjalp(L, t, 3.0), id = r.id, tl = t - r.s, haller = t >= GRAB[1] - 0.05 && t < GONE + 0.3;
   if (t < S('04') + 1.1) { H.min('glad', 1); H.titt(10, 0, 1); }
   else if (id === '04') { H.min('jatteglad', i_(S('04') + 1.1, r.e, t)); H.p.armar[1] += i_(S('04') + 1.3, S('04') + 3.6, t, 0.35) * (60 + 14 * Math.sin(2 * PI * 1.4 * t)); }
   else if (id === '05') { H.titt(0, 0, 1); const svar = PIP.find(a => a > r.s); [H.f, H.p] = FIG.nick(H.f, H.p, t - svar); }
@@ -252,6 +295,7 @@ function kycklingen(t, r, pl, FIG) {
   if (pl.hopp != null && pl.hopp < 0.9) H.p.armar = H.p.armar.map(a => Math.max(a, 50 + 20 * Math.sin(2 * PI * 4 * t)));
   if (haller) { const k = mjuk((t - GRAB[1] + 0.05) / 0.2) * (1 - mjuk((t - GONE) / 0.3)); H.posen('haller', k, GREPP); }
   { const b = bettK(t); if (b > 0.01) H.p.upp = (H.p.upp || 0) - 0.3 * b; }   // tuggan: som smaken i rad 14
+  reagera(H, t, CR, KYC.F);
   if (munVid(PIP, t) > 0.01) H.min('jatteglad', munVid(PIP, t));
   H.gang(pl.g);
   return [renaOgon(KYC.BL, H.f, t), H.p];
@@ -293,11 +337,25 @@ const STOR = (() => { const g = new THREE.PlaneGeometry(GBW, GBH); g.translate(0
   const m = skugga(new THREE.Mesh(g, urklipp(GTEX))); m.customDepthMaterial = djup(GTEX); m.material.side = m.customDepthMaterial.side = THREE.DoubleSide; m.name = 'stora glassen';
   m.position.set(GSX, SIDA, EZ + 0.02); m.visible = false; scen.add(m); return m; })();
 const SSKUGGA = flack(GBW * 0.9, 0.035, 0.8); SSKUGGA.position.set(STOR.position.x, SIDA + 0.0009, STOR.position.z + 0.004);
+// i tassen från EGRAB[1] (elefantensGlass); i EGRAB glider kortet upp i tassen och krymper till EGS, som kycklingens i rad 12
+let EHAND = null;   // tassens mitt i elefantens rigg, räknad i den här bildrutans ritning (elefantensGlass)
 function storaGlassen(t) {
-  STOR.visible = SSKUGGA.visible = t >= F2[1] && t < GONE2; if (!STOR.visible) return;
-  let y = -20; EBETT.forEach((b, i) => { y = lerp(y, BNIV[i], mjuk((t - b) / 0.12)); }); storNiva(y);
-  STOR.scale.setScalar((1 + 0.08 * Math.sin(PI * k01((t - F2[1] - 0.05) / 0.35))) * ST(t));   // poppar till när fyllningen är klar, studsar på sina ord
+  STOR.visible = t >= F2[1] && t < EGRAB[1]; SSKUGGA.visible = STOR.visible && t < EGRAB[0] + 0.1; if (!STOR.visible) return;
+  if (t < EGRAB[0]) { STOR.position.set(GSX, SIDA, EZ + 0.02); STOR.scale.setScalar(1 + 0.08 * Math.sin(PI * k01((t - F2[1] - 0.05) / 0.35))); return; }   // poppar till när fyllningen är klar
+  const u = mjuk((t - EGRAB[0]) / (EGRAB[1] - EGRAB[0])), w = ELE.F.fig2varld([EHAND.x, EHAND.y]);
+  STOR.position.copy(v3(GSX, SIDA, EZ + 0.02).lerp(v3(w.x, w.y - 114 * EGS / 400, w.z + 0.004), u)); STOR.scale.setScalar(lerp(1, EGS / GBH, u));
 }
+// glassen i elefantens tass: armens transform + tassen, rak i bild (vrids tillbaka lika mycket som armen), studsar på "stor" och "kall", tuggorna klipper överkanten
+const mat = e => { const m = e.transform.baseVal.consolidate()?.matrix; return m ? new DOMMatrix([m.a, m.b, m.c, m.d, m.e, m.f]) : new DOMMatrix(); };
+ELE.efter = (t, f, p) => {
+  EHAND = new DOMPoint(831, 646).matrixTransform(mat(ELE.G.querySelector('.figuren')).multiply(mat(GEARM)));
+  const vis = t >= EGRAB[1] && t < GONE2; GE.style.display = vis ? '' : 'none'; if (!vis) return;
+  const A = f.armar[1] + p.armar[1], sk = EGS / (400 * ELE.E) * ST(t);
+  GE.setAttribute('transform', `${GEARM.getAttribute('transform')} translate(831 646) rotate(${(A - 6).toFixed(2)}) scale(${sk.toFixed(4)}) translate(-126 -300)`);
+  let y = -20; EBETT.forEach((b, i) => { y = lerp(y, BNIV[i], mjuk((t - b) / 0.12)); });
+  const bag = (x0, x1) => `L${x0} ${y.toFixed(1)} A${(x1 - x0) / 2} 26 0 0 0 ${x1} ${y.toFixed(1)}`;
+  GE.querySelector('#bett097e path').setAttribute('d', `M-20 460 L-20 ${y.toFixed(1)} ${bag(20, 100)} ${bag(100, 170)} ${bag(170, 240)} L272 ${y.toFixed(1)} L272 460 Z`);
+};
 
 // ================= kritan ritar solen (07) och glassen (11) =================
 const KR = kritan(cam), { skarm } = KR;
@@ -325,7 +383,7 @@ const LJ = ljuset(scen, BONDGARD), DOF = djupskarpa(SC);
 const LJUS = [LJ?.ljus, LJ?.hemi].filter(Boolean), BAS = LJUS.map(l => l.color.clone()), VARM = new THREE.Color('#FFE8CC');   // en aning varmare när solen kommer
 
 // ================= en bildruta =================
-async function figur(X, t, f, p) { $('figurer').append(X.G); X.L.rita(X.G, f, p); scen.updateMatrixWorld(true); await X.F.textur(t); X.G.remove(); }
+async function figur(X, t, f, p) { $('figurer').append(X.G); X.L.rita(X.G, f, p); X.efter?.(t, f, p); scen.updateMatrixWorld(true); await X.F.textur(t); X.G.remove(); }
 const fallFig = (m, t) => { m.rotation.x = t >= STANG + 0.15 ? PI / 2 * mjuk((t - STANG - 0.15) / 0.3) : 0; m.visible = m.visible && t < STANG + 0.5; };   // figurerna ner först
 async function bildruta(t) {
   const r = RD.rad(t); r.e = r.s + r.d;
@@ -363,13 +421,17 @@ const solpos = () => U.SOL.getWorldPosition(v3());
 const VY = { ...U.VY,
   himmel: () => { const s = solpos(); return [v3(s.x - 0.1, s.y - 0.1, s.z + 1.3), s, 30]; },
   rita: g => [v3(g, 0.3, 1.15), v3(g, 0.13, 0.26), 26],   // kritan ritar glassen: teckningen ≥ 15 % av bildens höjd (kritan-ritar regel 4)
+  // kameran högre (Sanna 18/12 1:12 "raise camera", 2:00 "raise camera a bit"): närbilden på glassen i vingen har hela huvudet och tofsen med
+  // luft ovanför (förut klipptes huvudet), kycklingens närbild en bit högre så att det tomma gräset nedtill blir mindre
+  glassnara: g => [v3(g, 0.2, 0.6), v3(g, 0.15, 0.24), 22],
+  kyc: g => [v3(g, 0.24, 0.78), v3(g, 0.145, 0.24), 25],
 };
 const BLUR = { himmel: 0.002, hel: 0.003, ut: 0.003, halv: 0.006, hog: 0.006, spring: 0.005, rutsch: 0.005, skugga: 0.005, kyc: 0.008, glassnara: 0.008, rita: 0.007 };
 const KAM = kamera(cam, VY, { fovGlid: true, blur: n => BLUR[n] ?? 0.005 }), { vy, glid } = KAM;
 // per rad: [vy, g, glid (0 = klipp), förskjutning in i raden]. Rader som saknas behåller förra vyn
 const KV = {
-  '03': ['halv', 0.38], '07': ['himmel', null, 1.6, 0.4], '09': ['halv', 0.38], '10': ['halv', 0.28, 1.0, 0.0], '11': ['rita', 0.17], '14': ['kyc', 0.25], '16': ['glassnara', 0.26],
-  '17': ['kyc', 0.25], '18': ['halv', 0.38], '18d': ['halv', 0.32, 0.8, 0.0], '20': ['himmel'], '21': ['halv', 0.28], '22b': ['rutsch', null, 0.7, 0.0], '23': ['kyc', SANDP[0] + 0.05], '24b': ['rutsch'],
+  '03': ['halv', 0.38], '07': ['himmel', null, 1.6, 0.4], '09': ['halv', 0.38], '10': ['halv', 0.28, 1.0, 0.0], '11': ['rita', 0.17], '14': ['kyc', 0.25], '16': ['glassnara', 0.26, 1.2, 0.0],
+  '18': ['halv', 0.38], '18d': ['halv', 0.32, 0.8, 0.0], '20': ['himmel'], '21': ['halv', 0.28], '22b': ['rutsch', null, 0.7, 0.0], '23': ['kyc', SANDP[0] + 0.05], '24b': ['rutsch'],
   '25': ['spring', 0.36], '26': ['rutsch'], '28': ['halv', 0.08], '29': ['hog', EVR], '31': ['halv', 0.27], '32': ['hel'], '33': ['halv', 0.27], '34': ['skugga'], '35': ['ut', null, 1.4, 0.0],
   '36': ['hel'], '37': ['skugga'],
 };

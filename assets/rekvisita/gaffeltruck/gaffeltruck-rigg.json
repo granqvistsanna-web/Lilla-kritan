@@ -1,0 +1,37 @@
+{
+  "_anm": "Klippt ur gaffeltruck-v3.jpeg (2048x2048) med verktyg/klipp_fordon.py. Fordonet vetter at hoger.",
+  "canvas": {
+    "w": 2048,
+    "h": 2048
+  },
+  "kant_px": 22,
+  "ordning": [
+    "kaross",
+    "gafflar",
+    "hjul"
+  ],
+  "delar": {
+    "gafflar": {
+      "fil": "cut/gafflar.png",
+      "vrid": [
+        1341.0,
+        1399.3
+      ]
+    }
+  },
+  "hjul": [
+    {
+      "fil": "cut/hjul-1.png",
+      "cx": 464.4,
+      "cy": 1365.5,
+      "r": 154.7
+    },
+    {
+      "fil": "cut/hjul-2.png",
+      "cx": 1111.4,
+      "cy": 1360.7,
+      "r": 171.0
+    }
+  ],
+  "fil_kaross": "cut/kaross.png"
+}

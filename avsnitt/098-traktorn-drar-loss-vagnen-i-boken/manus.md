@@ -3,6 +3,8 @@
 > **Utan bok (Sanna 2026-12-17):** *"no book same as kritans bok, polish scene make it more stunning"*, *"seamless scene no book"*, *"add fia somewhere for visual interest, maybe at the start"*. Filmen är nu en hel värld i Kritans boks papper och krita, som 093:s gård: äppelträden till vänster, vägen förbi hagen, stallet till höger. Den börjar med titeln i himlen och **Fia fjäril** som leder kameran ner. *"En bok!"* (rad 01) sägs inte längre, och slutet är kritringen i stället för att boken stängs. Det som står om bok, pärm och uppslag längre ner gäller inte.
 
 > **Feedback på grind 6 (Sanna 2026-12-17):** Fia bara i öppningen (flyger iväg på rad 03), inga puffar bakom kullen, hästen lossar själv från vagnen och backar undan (inget klipp på rad 12), traktorn 1,3 × större och närmare vagnen (kortare rep), mer lera på traktorn efter *"loss!"*, ny replik på rad 25, kaninens hej då-ljud på rad 29.
+>
+> **Feedback på scenen (Sanna 2026-12-18):** traktorn lite mindre (1,15 ×) så att kaninen passar i den, mindre lera på traktorn (mest baktill), hästen äter ur vagnen i stället för att äpplet flyger genom luften, tutet visas med tre krit-bågar i Lilla Kritans stil och låter som en leksakstuta (`leksakstut-1`).
 
 Piloten för **Fordon med ett uppdrag**, en gren av **Kritans fordon** ([`format/kritans-fordon.md`](../../format/kritans-fordon.md)) i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)). Ett fordon, ett uppdrag, ett verb (*drar*). Ingen sång.
 
@@ -68,7 +70,7 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 | Knyta repet | Kaninen hoppar ner från sitsen och knyter repet från traktorns bakdel till vagnens stång, hoppar upp igen |
 | **Dra, dra …** | Traktorn puffar, repet sträcks, vagnen rubbas och gungar tillbaka. Andra gången kommer hjulet halvvägs upp. Tredje gången: *plopp*, hjulet lossnar och vagnen rullar upp på vägen |
 | Leran stänker | En lerklick flyger upp och landar på kaninens nos. Stora ögon, paus 1 s, sedan fniss |
-| Äpplet | Ett äpple rullar av vagnen, hästen fångar det med mulen och knaprar |
+| Äpplet | Hästen går fram till vagnen, sticker ner mulen bland äpplena, tar ett och knaprar |
 | Hem | Traktorn drar vagnen längs vägen, hästen travar bredvid, kameran följer en bit |
 
 **Prov i grind 2 (stillbilder):** P1 vagnen i lerpölen med hästen som drar · P2 traktorn med repet sträckt till vagnen · P3 kaninen med lera på nosen.
@@ -88,25 +90,25 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 | 07 | Vagnen står kvar. Hästen tittar bak, öronen ner | Vagnen sitter fast. | `hast-mhm` |
 | 08 | Stilla. Bakom kullen hörs motorn och tuff-tuff **först**, hästen spetsar öronen | Hör du? | `brum`, `tuff-tuff` |
 | 09 | Bara ljudet: tuff-tuff och puffar bakom kullen, ingen puff syns förrän traktorn är i bild (Sanna 2026-12-17). **Gisspaus 4 s** | Vem puffar så? | `tuff-tuff`, `puff` |
-| 10 | Traktorn backar in från höger, stannar mjukt, tutar. Still 0,4 s **först** | En traktor! | `tuta-tut` |
+| 10 | Traktorn backar in från höger, stannar mjukt, tutar. Still 0,4 s **först** | En traktor! | `leksakstut` |
 | 11 | Kaninen vinkar från sitsen | Och kaninen! Hej, kaninen! | `kanin-gullig` |
-| 12 | Hästen rycker i selen, draglinan lossnar (*plopp*) och faller, hästen backar bakom vagnen till gräset och pekar med mulen på vagnen (inget klipp, Sanna 2026-12-17). **Efter** frågan backar traktorn närmare vagnen, kaninen nickar och traktorn tutar | Traktorn, kan du dra loss vagnen? | `hast-mhm`, `tuta-tut` |
+| 12 | Hästen rycker i selen, draglinan lossnar (*plopp*) och faller, hästen backar bakom vagnen till gräset och pekar med mulen på vagnen (inget klipp, Sanna 2026-12-17). **Efter** frågan backar traktorn närmare vagnen, kaninen nickar och traktorn tutar | Traktorn, kan du dra loss vagnen? | `hast-mhm`, `leksakstut` |
 | 13 | Kaninen hoppar ner och knyter repet | Fram med repet! | `prassel` |
 | 14 | Repet sträcks, traktorn puffar, vagnen rubbas lite | Traktorn drar. Dra, dra … | `brum`, `tuff-tuff` |
 | 15 | Vagnen gungar tillbaka. Kaninen tittar på hästen | Lite till? | – |
 | 16 | Andra gången, hjulet kommer halvvägs upp | Dra, dra … | `brum`, `tuff-tuff` |
 | 17 | Tredje gången: *plopp*, vagnen rullar upp på vägen | Dra, dra … loss! | `plopp` |
 | 18 | **Utan ord först:** lerklicken på kaninens nos, stora ögon, paus 1 s, fniss | Oj! Kaninen fick lera på nosen! | `plask`, `kanin-gullig` |
-| 19 | Traktorn tutar | Bra, traktorn! | `tuta-tut` |
-| 20 | Ett äpple rullar av vagnen, hästen fångar det | Titta! Ett äpple till hästen. | `plopp` |
+| 19 | Traktorn tutar | Bra, traktorn! | `leksakstut` |
+| 20 | Hästen går fram till vagnen och tar ett äpple med mulen (*plopp*) | Titta! Ett äpple till hästen. | `trav`, `plopp` |
 | 21 | Hästen knaprar | Mums, mums! | `hast-ater` |
-| 22 | Hästen nickar, kaninen vinkar | Tack, traktorn! Tack, kaninen! | – |
+| 22 | Hästen backar ett steg från vagnen och nickar, kaninen vinkar | Tack, traktorn! Tack, kaninen! | – |
 | 23 | Traktorn drar vagnen längs vägen, hästen travar bredvid | Brum, brum … hem till stallet! | `brum`, `trav` |
 | 24 | Allt i solen | Åh, vilken rolig dag vid hagen! | – |
 | 25 | Kaninen sitter stolt med lera på nosen; efter repliken ett glatt pip och en nick | Vad bra att du kunde hjälpa till, kaninen! Tack! (Sanna 2026-12-17, i stället för tvätta nosen) | `kanin-gullig` |
 | 26 | Kaninen skuttar glatt i sätet | – | `hopp-mjuk`, `kanin-gullig` |
 | 27 | Hela uppslaget | Då säger vi hej då. | – |
-| 28 | Traktorn tutar, hästen nickar och gnäggar mjukt | Hej då, traktorn! Hej då, hästen! | `tuta-tut`, `hast-mhm` |
+| 28 | Traktorn tutar, hästen nickar och gnäggar mjukt | Hej då, traktorn! Hej då, hästen! | `leksakstut`, `hast-mhm` |
 | 29 | Kaninen vinkar (armen bakom kroppen, högt) | Och hej då, kaninen! Vi ses! | `kanin-hejda-2` (kaninens hej då, Sanna 2026-12-17) |
 | 30 | Kritringen sluter sig mjukt runt kaninen | – | `glimt` |
 
@@ -134,7 +136,7 @@ Valda 2026-12-17 (Sanna: *"Välj du"*):
 | Traktorn bakom kullen (08–09) | `tuff-tuff`, svagt och långt bort |
 | Avgaspuffarna (09, 14–17) | `puff` |
 | Traktorn i bild, drar (10–17, 23) | `traktor-nara-1` i loop, lågt under Malin |
-| Tutet (10, 19, 28) | `tuta-tut` |
+| Tutet (10, 19, 28) | `leksakstut` |
 | Vagnen lossnar (17) | `lera-2` + `plopp-1` |
 | Lerklicken på nosen (18) | `lera-3` |
 | Äpplet rullar (20) | `plopp-1` |
@@ -158,10 +160,10 @@ Inga sjungna eller sagda ljud. `brum` (bussens motor) används inte: Malins *"Br
 - [x] Inte *"du"* i berättelsen (*"Traktorn drar"*), frågor till kaninen och traktorn går bra
 - [x] Hej då i receptets ordning: sakerna först, **figuren (kaninen) sist** (`kritans-bok.md`)
 - [x] Inget läskigt: ingen fara, ingen fart, leran är en lek
-- [x] Inget går genom något: hjulet sjunker i lerpölen och inte genom vägen, repet knyts runt stången och inte genom den, äpplet rullar över vagnens kant
+- [x] Inget går genom något: hjulet sjunker i lerpölen och inte genom vägen, repet knyts runt stången och inte genom den, hästens mule går ner bakom vagnens kant, inte genom den
 
 ## Öppet (förslag i parentes)
 
-1. **Hästen som statist eller figur:** hästen gör mer än en rörelse (drar, fångar äpplet, äter). Hon pratar inte, bara läten, som i 082. (Statist, som i 082; annars är det två figurer, vilket också går.)
+1. **Hästen som statist eller figur:** hästen gör mer än en rörelse (drar, tar ett äpple ur vagnen, äter). Hon pratar inte, bara läten, som i 082. (Statist, som i 082; annars är det två figurer, vilket också går.)
 2. **Fordonen utan ansikte:** `kritans-fordon.md` säger ögon och mun i kod. Här har traktorn en förare och inget ansikte, som i 014 och 082. (Inget ansikte i den här grenen.)
 3. **Stallet i bild:** *"hem till stallet"* kan sluta med att kameran följer en bit och stallet (082) skymtar. (Bara skymtar, ingen ny plats.)

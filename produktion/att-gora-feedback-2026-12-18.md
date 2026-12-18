@@ -1,0 +1,41 @@
+# Att göra: feedbackomgången 18/12
+
+Sannas feedback från 18/12. Det som redan var klart är avbockat på feedbacksidan: alla 14 punkter för 099, plus fyra gamla KOLLA-påminnelser. Fyra sessioner började på resten. Tre av dem stoppades mitt i arbetet, och deras ändringar är committade som de var, så de är inte färdiga. Öppna punkter: `python3 verktyg/feedback.py lista`. Bocka av med `feedback.py fixad <id>`.
+
+Gäller för alla: en session per avsnitt. Rendera förhandsvisningar med `--snabb` genom `bash verktyg/rendera-plats.sh`. Kör sedan `bash verktyg/qa-film.sh`, ladda upp med `python3 verktyg/feedback.py video <EP> <mp4> --not "…"` och avsluta med länken `https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#<EP>`.
+
+## 091 Leoparden bygger en lekplats (påbörjad)
+Förhandsvisning 2, utan bok (09:20). Påbörjat: `storyboard/uppslaget.js` har sandlådan längre från rutschkanan och en gaffeltruck vid staketet (`assets/rekvisita/gaffeltruck/`, rigg i `verktyg/klipp_fordon.py`). Där finns också ramen `assets/rekvisita/sandlada/cut/sandlada-ram.png`, som sanden fylls i med `RAM.fyll(f)`, och jord i grävskopan med smulor. Backpipet är `assets/ljud/effekter/backpip` och ersätter fågelpipet. Nya röster ligger i `assets/ljud/roster/hunden-bygger-en-lekplats/` ("Hej, hunden!"). Byggdjuret är hunden (`karaktarer/hunden-hugo.md`). **Kolla med Sanna att hunden är rätt figur och att avsnittet ska heta "hunden bygger en lekplats" innan scenerna byggs vidare.** Ingen ny förhandsvisning är gjord.
+
+- [ ] 0:12 `hw1blonsy0mxspw7ut` djuret går in i bild
+- [ ] 0:15 `cpikg0m25pmxsq1q2p` ett byggdjur i stället för bonden (hund med bygghjälm?)
+- [ ] 0:30 `gn538nnorxmxspxei8` mer plats mellan sandlådan och rutschkanan, djuret står inte i vägen (avståndet är påbörjat)
+- [ ] 0:41 `2br29lo9famxspxyoe` hackiga klipp, putsa
+- [ ] 0:54 `wkgvrjpqktmxsq0tb2` gaffeltrucken bär in sandlådans ram, lastbilen tippar sand i den (påbörjad)
+- [ ] 1:04 `6df8oijml5mxspyzfj` tydligare varför grävskopan gräver i sandlådan, bättre animation (jorden i skopan är påbörjad)
+- [ ] 1:22 `cd0rvrztd7mxspzmyc` inget fågelpip (backpipet är gjort, inte inlagt i filmen än)
+- [ ] 1:34 `cffj0kwvkgmxspzudn` bättre animation
+
+## 097 Motsatser i boken 2 (påbörjad)
+Förhandsvisning 7 (02:25). Påbörjat i `scener/boken/boken.js`: elefanten tar den stora glassen och håller den i tassen, och tuggorna når munnen. Det som återstod när sessionen stoppades: 3D-kontrollen (`--snabb --kontroll`) och förhandsvisningen.
+
+- [ ] hela `szgvyagpfjmxsls57t` fler uttryck och reaktioner hos djuren, svag andning
+- [ ] 1:12 `rpxm3ok46hmxslpadf` höj kameran, putsa kameran när den står still
+- [ ] 1:39 `u4hbej42ivmxslqhh2` elefanten håller glassen (påbörjad)
+- [ ] 2:00 `w7uwkip94omxslsfwi` höj kameran lite
+
+## 098 Traktorn drar loss vagnen (nästan klar)
+Animatiken (01:46). Gjort i `manus.md`, `scener/hagen/hagen.js` och `storyboard/rader.mjs`: traktorn 1,15 × så att kaninen passar, mindre lera baktill, hästen går fram till vagnen och tar ett äpple med mulen, leksakstut i stället för tuta-tut. Sessionen "098 traktorn: feedback 18/12" väntade på renderingen. Kolla om filmen finns, annars rendera om, och gör sedan QA och uppladdning.
+
+- [ ] 0:46 `dv3b49y449mxslw1mh` traktorn lite mindre, kaninen passar
+- [ ] 1:21 `db9b8lj372mxslx63u` mindre lera, mest baktill
+- [ ] 1:22 `2dzjnarmj1mxslxsfa` hästen äter ur vagnen i stället för att sväva
+- [ ] 1:52 `7sypt3z6lbmxslyub4` putsa ljudanimationen i Lilla Kritans stil
+
+## 093 God natt bondgården (klar)
+Klicket vid ladan och ljuset vid 2:07 är fixade och avbockade (commit 13:52, "kritan släcker lampan"). En ny förhandsvisning till Sanna är inte uppladdad än.
+
+## Shorts (påbörjade)
+- [ ] **JP-short-083-1-staende** 0:22 `hzig1aoqkgmxsun95x` "låter som i en burk". Hittat: sången ligger två gånger, 4,9 ms isär (kamfilter). Felet finns i 083:s förhandsvisningsljud, och därför också i **083-filmen och den liggande shorten**. Scenfilmen `spar.mp4` har sången bara en gång. Bygg ljudet ur `spar.mp4` för den stående shorten, den liggande och filmen. De andra stående sångshortsen 081–089 är kollade och har sången bara en gång.
+- [ ] **JP-short-080-1** 0:21 `fyx0crmsilmxs5uop5` tätare stående utsnitt (mer inzoomat). Kolla de andra shortsen ur 075–089 (bondgårdsböckerna) på samma sätt.
+- [ ] **JP-short-085-1-staende** 0:16 `m7aqswtgqymxsuop1a` det som syns vid 0:16 passar inte i den stående bilden.
