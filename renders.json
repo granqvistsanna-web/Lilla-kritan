@@ -1,5 +1,5 @@
 {
- "at": 1797609676,
+ "at": 1797609797,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797604946,
    "start": 1797604946,
    "slut": 1797605441,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797605108,
-   "start": 1797605108,
-   "slut": 1797605304,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797609674,
-   "start": 1797609674
+   "start": 1797609674,
+   "slut": 1797609797,
+   "kod": 0
   }
  ]
 }
