@@ -24743,9 +24743,10 @@
   "sec": 55,
   "tags": [],
   "note": "maybe they get icecream after they played for a whike",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609111045,
-  "render": "2026-12-18 16:01 (Ombyggd i Rust (fframes) med feedbacken 18/12: fler uttryck och reaktioner, svag andning, kameran högre och lugnare vid 1:12 och 2:00, elefanten håller glassen vid 1:39)"
+  "render": "2026-12-18 16:01 (Ombyggd i Rust (fframes) med feedbacken 18/12: fler uttryck och reaktioner, svag andning, kameran högre och lugnare vid 1:12 och 2:00, elefanten håller glassen vid 1:39)",
+  "fixedAt": 1797610818871
  },
  "fyzsn0lom3mxt621r6": {
   "ep": "097",
@@ -24753,9 +24754,10 @@
   "sec": 32,
   "tags": [],
   "note": "skip this sceen",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609119586,
-  "render": "2026-12-18 16:01 (Ombyggd i Rust (fframes) med feedbacken 18/12: fler uttryck och reaktioner, svag andning, kameran högre och lugnare vid 1:12 och 2:00, elefanten håller glassen vid 1:39)"
+  "render": "2026-12-18 16:01 (Ombyggd i Rust (fframes) med feedbacken 18/12: fler uttryck och reaktioner, svag andning, kameran högre och lugnare vid 1:12 och 2:00, elefanten håller glassen vid 1:39)",
+  "fixedAt": 1797610818871
  },
  "j4izbv49udmxt62xua": {
   "ep": "097",
@@ -24763,9 +24765,10 @@
   "sec": 91,
   "tags": [],
   "note": "polish elefant soiund effect",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609161170,
-  "render": "2026-12-18 16:01 (Ombyggd i Rust (fframes) med feedbacken 18/12: fler uttryck och reaktioner, svag andning, kameran högre och lugnare vid 1:12 och 2:00, elefanten håller glassen vid 1:39)"
+  "render": "2026-12-18 16:01 (Ombyggd i Rust (fframes) med feedbacken 18/12: fler uttryck och reaktioner, svag andning, kameran högre och lugnare vid 1:12 och 2:00, elefanten håller glassen vid 1:39)",
+  "fixedAt": 1797610818871
  },
  "97qva2nvswmxt64njk": {
   "ep": "097",
@@ -24773,8 +24776,9 @@
   "sec": 186,
   "tags": [],
   "note": "maybe kritan kan rita en parasoll så kan de sitta i skugga",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609241136,
-  "render": "2026-12-18 16:01 (Ombyggd i Rust (fframes) med feedbacken 18/12: fler uttryck och reaktioner, svag andning, kameran högre och lugnare vid 1:12 och 2:00, elefanten håller glassen vid 1:39)"
+  "render": "2026-12-18 16:01 (Ombyggd i Rust (fframes) med feedbacken 18/12: fler uttryck och reaktioner, svag andning, kameran högre och lugnare vid 1:12 och 2:00, elefanten håller glassen vid 1:39)",
+  "fixedAt": 1797610818871
  }
 }
