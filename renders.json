@@ -1,5 +1,5 @@
 {
- "at": 1797577164,
+ "at": 1797577176,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -108,7 +108,8 @@
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "kort bit",
-   "koad": 1797576634
+   "koad": 1797576634,
+   "start": 1797577175
   },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
