@@ -172,7 +172,7 @@ const K = await v2rigg('kaninen-kanel'), FOT = K.FOTTER, G = K.figur(512, FOT, 1
   const n = G.querySelector('.nos').closest('.drag') || G, g = el('g', { class: 'lera', display: 'none' }, n);
   el('path', { d: 'M474 412C470 392 492 380 510 386C524 374 552 380 554 398C568 404 562 428 546 430C536 442 516 436 508 432C494 440 474 430 474 412Z', fill: LERA, stroke: '#FFFDF6', 'stroke-width': 5 }, g);
   el('path', { d: 'M492 402Q506 392 522 398', fill: 'none', stroke: '#B58C62', 'stroke-width': 6, 'stroke-linecap': 'round' }, g); for (const [x, y, r] of [[578, 392, 8], [456, 394, 6]]) el('circle', { cx: x, cy: y, r, fill: LERA }, g); }
-VB.h = 1500; const FIG = await figurKort(scen, cam, K, G, { fot: FOT, topp: 31, hojd: 505 * PX, blink: 31, kontakt: false }), KAN = FIG.m, { BL } = FIG; KAN.name = 'kaninen';
+VB.h = 1500; const FIG = await figurKort(scen, cam, K, G, { fot: FOT, topp: 31, hojd: 565 * PX,   /* 1,12 × (Sanna 2026-12-18: "make bunny a bit larger") */ blink: 31, kontakt: false }), KAN = FIG.m, { BL } = FIG; KAN.name = 'kaninen';
 const KSKK = KSK(0.2);
 const ans = (n = 'glad', k = 0.6, titt) => { const f = K.blanda('neutral', K.UTTRYCK[n] ? n : 'glad', k); return titt ? { ...f, titt } : f; };
 const SITS = () => TRAKG.localToWorld(v3(tx(488), ty(740), 0.006));

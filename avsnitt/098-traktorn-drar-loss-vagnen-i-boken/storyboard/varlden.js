@@ -86,7 +86,7 @@ export async function byggVarlden({ scen, cam, R }) {
     for (const { m, x, f } of MOLN) m.position.x = x + f * 0.004 * t;
     SOL.rotation.z = 0.04 * Math.sin(2 * PI * t / 9);
     for (const k of SAKER) if (k.vajar) k.m.rotation.z = k.vajar * Math.sin(2 * PI * t / 4.6 + k.fas);
-    TITEL.forEach(({ G, lista }, r) => { G.visible = t < 6; for (const { o, i } of lista) { const e = reser((t - 0.25 - r * 0.6 - i * 0.05) / 0.4); o.visible = e > 0.01; o.scale.setScalar(Math.max(0.01, e)); } }); }
+    TITEL.forEach(({ G, lista }, r) => { G.visible = t < 6; for (const { o, i } of lista) { const e = Math.min(reser((t - 0.25 - r * 0.6 - i * 0.05) / 0.4), 1 - mjuk((t - 3.3 - r * 0.2 - i * 0.035) / 0.45)); o.visible = e > 0.01; o.scale.setScalar(Math.max(0.01, e)); } }); }   // in bokstav för bokstav, ut samma väg innan kameran glider ner (Sanna 2026-12-18: "polish text fade out")
 
   // ---- kamerans vyer, g = mitten i x ----
   const VY = {
