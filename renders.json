@@ -1,5 +1,5 @@
 {
- "at": 1797594893,
+ "at": 1797594895,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -120,6 +120,12 @@
    "start": 1797594884,
    "slut": 1797594893,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/bondgarden/ko/ko-liggande-mix-ljud-en.mp4",
+   "vad": "render",
+   "koad": 1797594894,
+   "start": 1797594894
   }
  ]
 }
