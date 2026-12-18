@@ -17683,7 +17683,7 @@
  },
  "069-de": {
   "name": "069 Räven och äpplena i boken (tyska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-titta-en-bok",
@@ -17926,7 +17926,11 @@
     "[warm] War das ein schöner Herbsttag! Jetzt sagen wir Tschüss."
    ]
   ],
-  "manusAt": "2026-12-15 15:18"
+  "manusAt": "2026-12-15 15:18",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/069-de-1218-0325.mp4",
+  "duration": 263.6,
+  "rendered": "2026-12-18 03:26 (Tyska, Mama (v4). Ljudkoll: 0 röda; 16 och 42 omtagna. −14,1 LUFS)",
+  "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-de.mp4"
  },
  "christmas-stories-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/christmas-stories-en-1215-1526.mp4",
