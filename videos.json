@@ -16249,7 +16249,7 @@
   "duration": 291.3,
   "rendered": "2026-12-17 15:50 (slutrendering)",
   "file": "avsnitt/065-varen-i-boken/film/avsnitt-065-pl.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "065 Wiosna w książeczce (polska)",
   "stills": [
    {
@@ -16258,13 +16258,13 @@
    }
   ],
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/065-pl-1217-1549.mp4",
-  "approved": 1797311774794
+  "approved": 1797520431205
  },
  "077-pl": {
   "duration": 278.3,
   "rendered": "2026-12-17 09:31 (slutrendering)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-pl.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "077 Doimy krówkę (polska)",
   "stills": [
    {
@@ -16273,7 +16273,7 @@
    }
   ],
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/077-pl-1217-0931.mp4",
-  "approved": 1797429015832
+  "approved": 1797498551720
  },
  "084": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/084-1217-1558.mp4",
@@ -16662,7 +16662,7 @@
  },
  "072-de": {
   "name": "072 Kaninen och isen i boken (tyska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-titta-en-bok",
@@ -16884,11 +16884,12 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/072-de-1218-0136.mp4",
   "duration": 234.3,
   "rendered": "2026-12-18 01:37 (förhandsvisning, tyska (Mama), 4 repliker omtagna efter ljudkollen)",
-  "file": "avsnitt/072-kaninen-och-isen-i-boken/film/forhandsvisning-072-de.mp4"
+  "file": "avsnitt/072-kaninen-och-isen-i-boken/film/forhandsvisning-072-de.mp4",
+  "approved": 1797575391821
  },
  "073-de": {
   "name": "073 Kaninen och stjärnorna i boken (tyska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-titta-en-bok",
@@ -17125,7 +17126,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/073-de-1218-0438.mp4",
   "duration": 279.8,
   "rendered": "2026-12-18 04:38 (Färdig film på tyska (4:40), slutrenderad i molnet. Fyra repliker omtagna efter ljudkollen (15b, 19, 31, 32).)",
-  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073-de.mp4"
+  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073-de.mp4",
+  "approved": 1797574857678
  },
  "MIX-jahreszeiten-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-jahreszeiten-de-1215-1503.mp4",
@@ -17139,7 +17141,7 @@
  },
  "067-de": {
   "name": "067 Grodan och badbollen i boken (tyska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-titta-en-bok",
@@ -17411,11 +17413,12 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/067-de-1218-0342.mp4",
   "duration": 285.0,
   "rendered": "2026-12-18 03:42 (Tyska, full kvalitet: Mamas röst, rad 05 och 49–53 omtagna, −14,4 LUFS)",
-  "file": "avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-de.mp4"
+  "file": "avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-de.mp4",
+  "approved": 1797574860003
  },
  "068-de": {
   "name": "068 Musen och moroten i boken (tyska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-titta-en-bok",
@@ -17687,11 +17690,12 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/068-de-1218-0317.mp4",
   "duration": 322.4,
   "rendered": "2026-12-18 03:17 (Tysk film klar: QA ren, ljudkoll 0 fel (9 gula att lyssna på i de/granskning.html), −14,3 LUFS, topp −2,0 dBFS)",
-  "file": "avsnitt/068-musen-och-moroten-i-boken/film/avsnitt-068-de.mp4"
+  "file": "avsnitt/068-musen-och-moroten-i-boken/film/avsnitt-068-de.mp4",
+  "approved": 1797574864653
  },
  "069-de": {
   "name": "069 Räven och äpplena i boken (tyska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-titta-en-bok",
@@ -17938,7 +17942,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/069-de-1218-0325.mp4",
   "duration": 263.6,
   "rendered": "2026-12-18 03:26 (Tyska, Mama (v4). Ljudkoll: 0 röda; 16 och 42 omtagna. −14,1 LUFS)",
-  "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-de.mp4"
+  "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-de.mp4",
+  "approved": 1797574861686
  },
  "christmas-stories-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/christmas-stories-en-1215-1526.mp4",
@@ -18002,18 +18007,18 @@
   "duration": 100.4,
   "rendered": "2026-12-17 15:50 (slutrendering)",
   "file": "avsnitt/082-traktorn-kor-i-boken/film/avsnitt-082-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "082 Tractor Song (English)",
-  "approved": 1797457066584
+  "approved": 1797520432294
  },
  "081-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/081-en-1217-1558.mp4",
   "duration": 128.3,
   "rendered": "2026-12-17 15:58 (slutrendering)",
   "file": "avsnitt/081-lilla-morot-i-boken/film/avsnitt-081-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "081 Little Carrot (EN)",
-  "approved": 1797450740989
+  "approved": 1797520423858
  },
  "073-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/073-pl-1217-1557.mp4",
@@ -18062,33 +18067,33 @@
   "duration": 259.8,
   "rendered": "2026-12-17 15:51 (slutrendering)",
   "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-pl.mp4",
-  "status": "granska",
-  "approved": 1797429068873
+  "status": "klar",
+  "approved": 1797520430138
  },
  "049-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/049-pl-1217-1549.mp4",
   "duration": 307.4,
   "rendered": "2026-12-17 15:49 (slutrendering)",
   "file": "avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049-pl.mp4",
-  "status": "granska",
-  "approved": 1797429063007
+  "status": "klar",
+  "approved": 1797520433657
  },
  "021-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/021-pl-1217-1538.mp4",
   "duration": 219.9,
   "rendered": "2026-12-17 15:39 (slutrendering)",
   "file": "avsnitt/021-hunden-leker/film/avsnitt-021-pl.mp4",
-  "status": "granska",
-  "approved": 1797410043522
+  "status": "klar",
+  "approved": 1797520434824
  },
  "024-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/024-pl-1217-1539.mp4",
   "duration": 177.6,
   "rendered": "2026-12-17 15:39 (slutrendering)",
   "file": "avsnitt/024-lammet-klar-pa-sig/film/avsnitt-024-pl.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "024 Baranek się ubiera (PL)",
-  "approved": 1797429052599
+  "approved": 1797520436150
  },
  "020-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/020-pl-1217-1538.mp4",
@@ -18112,34 +18117,34 @@
   "duration": 246.5,
   "rendered": "2026-12-17 16:14 (slutrendering)",
   "file": "avsnitt/028-leoparden-bygger-i-sanden/film/avsnitt-028-pl.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "028 Lamparcik buduje w piasku (polska)",
-  "approved": 1797450695414
+  "approved": 1797523217008
  },
  "026-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/026-pl-1217-1613.mp4",
   "duration": 261.5,
   "rendered": "2026-12-17 16:13 (slutrendering)",
   "file": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-pl.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "Zebran går och lägger sig (polska)",
-  "approved": 1797450691506
+  "approved": 1797523218424
  },
  "056-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/056-de-1217-0632.mp4",
   "duration": 230.4,
   "rendered": "2026-12-17 06:32 (slutrendering)",
   "file": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-de.mp4",
-  "status": "granska",
-  "approved": 1797450688989
+  "status": "klar",
+  "approved": 1797494151379
  },
  "060-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/060-de-1217-0632.mp4",
   "duration": 281.4,
   "rendered": "2026-12-17 06:32 (slutrendering)",
   "file": "avsnitt/060-kaninen-gar-pa-pottan/film/avsnitt-060-de.mp4",
-  "status": "granska",
-  "approved": 1797450687714
+  "status": "klar",
+  "approved": 1797494152807
  },
  "020-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/020-de-1218-0032.mp4",
@@ -18154,34 +18159,34 @@
   "duration": 232.2,
   "rendered": "2026-12-17 06:31 (slutrendering)",
   "file": "avsnitt/021-hunden-leker/film/avsnitt-021-de.mp4",
-  "status": "granska",
-  "approved": 1797450686757
+  "status": "klar",
+  "approved": 1797494155049
  },
  "027-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/027-pl-1217-1613.mp4",
   "duration": 263.9,
   "rendered": "2026-12-17 16:13 (slutrendering)",
   "file": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-pl.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "027 Zebran plockar undan (PL)",
-  "approved": 1797450682875
+  "approved": 1797523219474
  },
  "058-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/058-pl-1217-1614.mp4",
   "duration": 338.4,
   "rendered": "2026-12-17 16:15 (slutrendering)",
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-pl.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "058 Pandan leker ute (polska)",
-  "approved": 1797451048403
+  "approved": 1797523214948
  },
  "024-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/024-de-1217-0631.mp4",
   "duration": 188.3,
   "rendered": "2026-12-17 06:31 (slutrendering)",
   "file": "avsnitt/024-lammet-klar-pa-sig/film/avsnitt-024-de.mp4",
-  "status": "granska",
-  "approved": 1797451044287
+  "status": "klar",
+  "approved": 1797494156023
  },
  "049-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/049-de-1217-2311.mp4",
@@ -18216,8 +18221,9 @@
   "duration": 382.5,
   "rendered": "2026-12-16 21:29 (slutrenderad, tysk-ljudkoll gjord)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-de.mp4",
-  "status": "granska",
-  "name": "076 Der Leopard besucht die Tiere (tyska)"
+  "status": "klar",
+  "name": "076 Der Leopard besucht die Tiere (tyska)",
+  "approved": 1797458725185
  },
  "080-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/080-de-1216-2129.mp4",
@@ -18244,17 +18250,19 @@
   "duration": 1223.6,
   "rendered": "2026-12-17 06:27 (064, Zgadnij sanki, pussel śnieżynka, 072, Zgadnij bałwanek, 073, pussel rękawiczka, 066; 20:24)",
   "file": "produktion/youtube/mix/zima-mix-pl/zima-mix-pl.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "Zimowe bajki w książeczce (polska vintermixen)",
-  "final": true
+  "final": true,
+  "approved": 1797494164090
  },
  "kedja-prov": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/kedja-prov-1217-2034.mp4",
   "duration": 15.0,
   "rendered": "2026-12-17 20:34 (utan bokkanter: en hel sömlös scen, kullarna korsar inte varandra längre (blinket vid 0:02))",
   "file": "produktion/three-rum/popupbok/kedja-prov/kedja-prov.mp4",
-  "status": "arkiv",
-  "name": "Kedjereaktion i boken (prov)"
+  "status": "klar",
+  "name": "Kedjereaktion i boken (prov)",
+  "approved": 1797538849277
  },
  "090": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/090-1218-0225.mp4",
@@ -18294,8 +18302,9 @@
   "duration": 120.3,
   "rendered": "2026-12-17 22:10 (inget gult sken på rutschkanan när kulan rullar över bron (--snabb))",
   "file": "avsnitt/100-kulan-rullar-i-boken/film/avsnitt-100.mp4",
-  "status": "granska",
-  "name": "animatik"
+  "status": "klar",
+  "name": "animatik",
+  "approved": 1797542363211
  },
  "086": {
   "stills": [
@@ -18720,16 +18729,18 @@
   "duration": 26.2,
   "rendered": "2026-12-18 07:58",
   "file": "avsnitt/087-flygplanet/shorts/01-refrangen-staende.mp4",
-  "status": "granska",
-  "name": "Flygplanet: refrängen (stående)"
+  "status": "klar",
+  "name": "Flygplanet: refrängen (stående)",
+  "approved": 1797590051056
  },
  "JP-short-082-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-082-1-staende-1218-0759.mp4",
   "duration": 26.7,
   "rendered": "2026-12-18 07:59",
   "file": "avsnitt/082-traktorn-kor-i-boken/shorts/01-refrangen-staende.mp4",
-  "status": "granska",
-  "name": "Traktorn kör i boken: refrängen (stående)"
+  "status": "klar",
+  "name": "Traktorn kör i boken: refrängen (stående)",
+  "approved": 1797590029906
  },
  "JP-short-085-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-085-1-staende-1218-0808.mp4",
@@ -18744,16 +18755,18 @@
   "duration": 26.9,
   "rendered": "2026-12-18 08:11",
   "file": "avsnitt/084-ett-tva-tre/shorts/01-rakningen-staende.mp4",
-  "status": "granska",
-  "name": "Ett, två, tre: räkningen (stående)"
+  "status": "klar",
+  "name": "Ett, två, tre: räkningen (stående)",
+  "approved": 1797589994231
  },
  "JP-short-089-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-089-1-staende-1218-0834.mp4",
   "duration": 26.2,
   "rendered": "2026-12-18 08:34",
   "file": "avsnitt/089-baten-guppar/shorts/01-refrangen-staende.mp4",
-  "status": "granska",
-  "name": "Båten guppar: refrängen (stående)"
+  "status": "klar",
+  "name": "Båten guppar: refrängen (stående)",
+  "approved": 1797589962257
  },
  "JP-short-083-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-083-1-staende-1218-0841.mp4",
@@ -18768,8 +18781,9 @@
   "duration": 196.7,
   "rendered": "2026-12-18 10:36 (2026-12-18: kaninen skarp och i three.js-färgerna (three.js till vänster, fframes till höger, 2 min))",
   "file": "avsnitt/072-kaninen-och-isen-i-boken/fframes/film/jamforelse-threejs-fframes.mp4",
-  "status": "granska",
-  "name": "072 Kaninen och isen i boken, three.js mot fframes"
+  "status": "klar",
+  "name": "072 Kaninen och isen i boken, three.js mot fframes",
+  "approved": 1797593530261
  },
  "tittut-fordon": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/tittut-fordon-1218-1339.mp4",
