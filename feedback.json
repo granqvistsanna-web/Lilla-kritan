@@ -24688,8 +24688,9 @@
   "sec": 6,
   "tags": [],
   "note": "polish intro and video, match swedush",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609758970,
-  "render": "2026-12-18 07:35 (Engelska mixen klar (11:15))"
+  "render": "2026-12-18 07:35 (Engelska mixen klar (11:15))",
+  "fixedAt": 1797609868424
  }
 }
