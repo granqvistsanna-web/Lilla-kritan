@@ -1,5 +1,5 @@
 {
- "at": 1797575967,
+ "at": 1797575970,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
@@ -142,6 +142,16 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "render",
    "koad": 1797575966
+  },
+  {
+   "text": "avsnitt/083-taget-gar/scener/spar",
+   "vad": "render",
+   "koad": 1797575968
+  },
+  {
+   "text": "avsnitt/087-flygplanet/scener/himlen",
+   "vad": "render",
+   "koad": 1797575969
   }
  ]
 }
