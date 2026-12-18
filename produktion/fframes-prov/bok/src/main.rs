@@ -9,19 +9,21 @@ use fframes_skia_renderer::{
     SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig,
     metal::SkiaMetalCtx,
 };
-use bok::{BokVideo, HEIGHT, WIDTH};
+use bok::{BokMedia, BokVideo, HEIGHT, WIDTH};
 use std::process::ExitCode;
 
 /// Flags of this video next to the standard ones of `fframes::cli` (render, frame, strip,
 /// inspect, audio, ...). Run `cargo run --release -- --help`.
 
 fn main() -> ExitCode {
+    let media = BokMedia::new().expect("media");
     let video = BokVideo::new();
     let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT).expect("GPU context");
 
     cli::new(
         &video,
         RenderOptions {
+            media: Some(&media),
             video_encoder_options: EncoderOptions {
                 preferred_encoder: Some("libx264"),
                 codec_params: Some(&[("crf", "20"), ("preset", "medium"), ("tune", "animation")]),

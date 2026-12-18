@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Kritans bok i fframes – three.js-förlagan</title>
-<!-- fframes-provet (2026-12-18): mallens uppslag (avsnitt/_mall-kritans-bok) öppnas, 9 s. Sidan gör två saker:
+<!-- fframes-provet (2026-12-18): mallens uppslag (avsnitt/_mall-kritans-bok) öppnas och kaninen vinkar, 10,5 s. Sidan gör två saker:
      1. förlagan i three.js: node produktion/three-rum/render.mjs produktion/fframes-prov/bok/three --snabb
      2. exporten till fframes: node produktion/fframes-prov/bok/exportera.mjs (bok.glb och kort.json i ../media) -->
 <style>
   html, body { margin: 0; background: #111; overflow: hidden; }
   canvas#bild { display: block; width: 100vw; height: 100vh; }
+  #kort { position: absolute; left: -99999px; top: 0; visibility: hidden; }
   #vinjett { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(60, 35, 20, 0.12) 100%); }
 </style>
 <script type="importmap">{ "imports": {
@@ -16,8 +17,20 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 </head>
 <body>
+<svg id="kort" xmlns="http://www.w3.org/2000/svg" viewBox="-150 -200 1324 1200" width="1324" height="1200">
+  <defs id="defs">
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800">
+      <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
+      <feDisplacementMap id="boilStyrka" in="SourceGraphic" scale="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#boil)"><g id="figurer"></g></g>
+</svg>
 <canvas id="bild"></canvas>
 <div id="vinjett"></div>
+<script src="/verktyg/blinka.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module" src="scen.js"></script>
 </body>
 </html>

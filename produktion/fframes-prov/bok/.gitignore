@@ -8,6 +8,6 @@ onion.png
 *.wav
 !media/*.wav
 test_render/
-media/bok.glb
+data/bok.glb
 pops/
 jamfor/*.png

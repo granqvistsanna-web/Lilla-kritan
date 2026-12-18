@@ -1,4 +1,4 @@
-// fframes-provet: bygger mallens bok i three.js (three/index.html) och sparar den som media/bok.glb och media/kort.json till rust-versionen.
+// fframes-provet: bygger mallens bok i three.js (three/index.html) och sparar den som data/bok.glb och data/kort.json till rust-versionen.
 //   node produktion/fframes-prov/bok/exportera.mjs
 import { createServer } from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -18,7 +18,7 @@ p.on('pageerror', e => console.error('sidfel:', e.message));
 await p.goto(`http://localhost:${server.address().port}/produktion/fframes-prov/bok/three/index.html`, { waitUntil: 'networkidle' });
 await p.waitForFunction(() => window.ready);
 const { glb, json } = await p.evaluate(() => window.exportera());
-await writeFile(join(HAR, 'media/bok.glb'), Buffer.from(glb, 'base64'));
-await writeFile(join(HAR, 'media/kort.json'), json);
+await writeFile(join(HAR, 'data/bok.glb'), Buffer.from(glb, 'base64'));
+await writeFile(join(HAR, 'data/kort.json'), json);
 console.log('bok.glb', Math.round(Buffer.from(glb, 'base64').length / 1024), 'kB, kort.json');
 await b.close(); server.close();
