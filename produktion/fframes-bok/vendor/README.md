@@ -14,6 +14,10 @@ BokehPass-talen till bildpunkter (tapparna sprids till 0,4 · bildbredden) och `
 `src/gpu/mod.rs` (förut fast 1,6 · blur, högst 40 px). Avsnittet ger samma tal som uppslag.js djupskarpa (072:
 aperture · 1,8, maxblur · 1,5 och fokus på figuren). CPU-vägen bryr sig inte om taket.
 
-Fallgrop utan lapp: en geometri utan UV bredvid urklipp med UV gav fel bild på ett annat kort (072: fågelns kontaktskugga
+Lapp 4 (18/12): urklippen (blandade, skriver djup, alfagräns 0,5) skriver också djupnyckeln som skärpedjupet läser
+(`scene_targets` i `src/gpu/mod.rs`). Förut skrev bara ogenomskinliga material nyckeln, så ett urklipp fick oskärpan från
+det som låg bakom: 072:s kanin blev suddig och blek framför den suddiga granen (Sanna 2026-12-18, 0:40). three.js gör
+samma sak med `customDepthMaterial`.
+ en geometri utan UV bredvid urklipp med UV gav fel bild på ett annat kort (072: fågelns kontaktskugga
 visade drivan). Ge alltid UV, även nollor.
 Används med `[patch.crates-io]` i avsnittens Cargo.toml.

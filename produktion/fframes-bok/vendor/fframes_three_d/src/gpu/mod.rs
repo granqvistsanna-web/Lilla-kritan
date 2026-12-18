@@ -821,7 +821,7 @@ impl Gpu {
                     module: &scene_module,
                     entry_point: Some("fs_background"),
                     compilation_options: wgpu::PipelineCompilationOptions::default(),
-                    targets: &scene_targets(None),
+                    targets: &scene_targets(None, true),
                 }),
                 multiview_mask: None,
                 cache: None,
@@ -848,7 +848,7 @@ impl Gpu {
                     module: &scene_module,
                     entry_point: Some(entry),
                     compilation_options: wgpu::PipelineCompilationOptions::default(),
-                    targets: &scene_targets(Some(blend)),
+                    targets: &scene_targets(Some(blend), false),
                 }),
                 multiview_mask: None,
                 cache: None,
@@ -1055,7 +1055,10 @@ impl Gpu {
                         constants: &constants,
                         ..Default::default()
                     },
-                    targets: &scene_targets(blend),
+                    // Lilla Kritan: a cut out (blended, writes depth, alpha cutoff 0,5) also writes the depth key, so the
+                    // depth of field sees the card as three.js BokehPass does through customDepthMaterial. Without it the
+                    // card took the blur of what lay behind it (072: the bunny was soft in front of the blurred tree).
+                    targets: &scene_targets(blend, blend.is_none() || (matches!(key.blend, Blend::Normal) && key.depth_write)),
                 }),
                 multiview_mask: None,
                 cache: None,
@@ -2259,9 +2262,9 @@ fn depth_test(write: bool, compare: wgpu::CompareFunction) -> wgpu::DepthStencil
 }
 
 /// The color targets of the scene pipelines: the HDR color with `blend`, and the depth key.
-/// Only the pipelines without blending write the key.
-fn scene_targets(blend: Option<wgpu::BlendState>) -> [Option<wgpu::ColorTargetState>; 2] {
-    let key_writes = if blend.is_none() {
+/// Only the pipelines without blending, and cut outs (Lilla Kritan), write the key.
+fn scene_targets(blend: Option<wgpu::BlendState>, write_key: bool) -> [Option<wgpu::ColorTargetState>; 2] {
+    let key_writes = if write_key {
         wgpu::ColorWrites::ALL
     } else {
         wgpu::ColorWrites::empty()

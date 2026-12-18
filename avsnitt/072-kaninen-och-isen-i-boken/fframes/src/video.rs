@@ -24,6 +24,8 @@ pub const FPS: usize = 30;
 /// färgmatrisen (PBR-glansen bort): fframes-prov/bok:s matris passades om mot 072:s vinterljus i three.js,
 /// 9 715 jämna rutor vid elva tider (passa.py, de 20 % sämsta bort), medelfel 5 → 1–2,7 av 255 (18/12)
 const GRADERING: &str = "0.904 0.345 -0.184 0 -0.0190  -0.006 1.148 -0.041 0 -0.0454  -0.125 0.322 0.904 0 -0.0441  0 0 0 1 0";
+/// kaninens färg som i three.js: passad på kaninens bildpunkter vid 24, 40 och 100 s (verktyg i commit 2026-12-18; fel 4,5 → 1,6)
+const KANIN_TON: &str = "1.1912 -0.2701 0.0960 0.0000 -0.0262  0.0120 0.9077 0.0529 0.0000 0.0083  0.1593 -0.3668 1.1460 0.0000 0.0129  0 0 0 1 0";
 fn hex(s: &str) -> Rgb { Rgb::hex(u32::from_str_radix(s.trim_start_matches('#'), 16).unwrap_or(0)) }
 fn v(a: [f64; 3]) -> Vec3 { vec3(a[0] as f32, a[1] as f32, a[2] as f32) }
 
@@ -244,7 +246,7 @@ impl Video072 {
         { let a = al(m31); rakna.push(Rakna { t0: m31 + o("fag31b"), t1: slut_rad("31b"), i: 1, d: 0.09, q: vec3(a.x as f32, sida + bh + 0.09, a.z as f32) }); }
 
         let fx = Effekter::ny(&mut scen, &tider);
-        let renderer = Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).exposure(1.0);
+        let renderer = Renderer::new(WIDTH as u32, HEIGHT as u32).scaled(SKALA).tone_mapping(ToneMapping::Linear).exposure(1.0);
         Self { ljud, scen, renderer, tider, korten, rigg: Rigg::kanel(), kam, skarpa, iris, parmen, noder, moln, figur, figur_bak, teck, halvor, anka, kritan, rakna, fx }
     }
 
@@ -345,6 +347,10 @@ impl Video072 {
                 _ => Svgr::empty(),
             } };
             let svg = kanel::rita(ctx, &f, &p, px as f64, t, &Tillagg { lagg: &lagg, byt_ben: [skl, skr] });
+            let svg = fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width={kanel::VB.2} height={kanel::VB.3}>
+                <defs><filter id="kaninTon" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={KANIN_TON} /></filter></defs>
+                <g filter="url(#kaninTon)">{svg}</g>
+            </svg>);
             if let Some(im) = ctx.render_svgr(svg, kanel::VB.2 as u32, kanel::VB.3 as u32) {
                 let tex = Arc::new(Texture::from_image(&im));
                 if let Some(m) = s[self.figur_bak].material_mut() { m.map = Some(tex.clone()); }
@@ -434,6 +440,8 @@ impl Video072 {
         (self.renderer.render(&s, &kamera), fframes::svgr!(<g>{ov}</g>))
     }
 }
+/// three.js ritar i 1,5 × storleken (PR 1,5) och skalar ner: kaninens kort och kritkornet blir skarpa (Sanna 2026-12-18)
+const SKALA: f32 = 1.5;
 fn en() -> f32 { E as f32 }
 fn e_(t: f64, a: f64, b: f64) -> f64 { e(t, a, b) }
 
