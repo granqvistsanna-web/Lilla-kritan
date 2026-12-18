@@ -1,5 +1,5 @@
 {
- "at": 1797601070,
+ "at": 1797601081,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/far/far-liggande-mix-ljud-en.mp4",
@@ -132,6 +132,11 @@
    "vad": "kort bit",
    "koad": 1797601068,
    "start": 1797601069
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797601081
   }
  ]
 }
