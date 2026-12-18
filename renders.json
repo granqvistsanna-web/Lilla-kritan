@@ -1,5 +1,5 @@
 {
- "at": 1797584715,
+ "at": 1797585218,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
@@ -120,6 +120,11 @@
    "start": 1797584600,
    "slut": 1797584715,
    "kod": 0
+  },
+  {
+   "text": "produktion/fframes-bok/target/release/bok072",
+   "vad": "render",
+   "koad": 1797585218
   }
  ]
 }
