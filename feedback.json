@@ -24542,9 +24542,10 @@
   "sec": 82,
   "tags": [],
   "note": "should not be bird peep here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797582133236,
-  "render": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)"
+  "render": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)",
+  "fixedAt": 1797606124090
  },
  "cffj0kwvkgmxspzudn": {
   "ep": "091",
