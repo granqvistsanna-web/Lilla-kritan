@@ -1,5 +1,5 @@
 {
- "at": 1797559744,
+ "at": 1797559860,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
@@ -31,14 +31,6 @@
    "koad": 1797551175,
    "start": 1797552273,
    "slut": 1797554852,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "kort bit",
-   "koad": 1797554207,
-   "start": 1797554207,
-   "slut": 1797554231,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/068-musen-och-moroten-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1797559742,
-   "start": 1797559742
+   "start": 1797559742,
+   "slut": 1797559860,
+   "kod": 0
   }
  ]
 }
