@@ -24193,5 +24193,45 @@
   "at": 1797593404263,
   "render": "2026-12-18 12:23 (första tittut i fframes, samma film som HTML-versionen)",
   "fixedAt": 1797594777679
+ },
+ "53vqvtc6z3mxsxufnn": {
+  "ep": "094",
+  "time": "0:05",
+  "sec": 5,
+  "tags": [],
+  "note": "text should show quicker, better text contrast",
+  "fixed": false,
+  "at": 1797595327427,
+  "render": "2026-12-18 12:57 (gul vägg och rutig duk, vit kant på skålen, fler kamerarörelser)"
+ },
+ "hl0qlvfluvmxsxunwn": {
+  "ep": "094",
+  "time": "0:05",
+  "sec": 5,
+  "tags": [],
+  "note": "faster intro",
+  "fixed": false,
+  "at": 1797595338119,
+  "render": "2026-12-18 12:57 (gul vägg och rutig duk, vit kant på skålen, fler kamerarörelser)"
+ },
+ "vbe1haxu39mxsxvkbv": {
+  "ep": "094",
+  "time": "0:37",
+  "sec": 37,
+  "tags": [],
+  "note": "need much more fun dancing",
+  "fixed": false,
+  "at": 1797595380138,
+  "render": "2026-12-18 12:57 (gul vägg och rutig duk, vit kant på skålen, fler kamerarörelser)"
+ },
+ "v8kk8bilnmmxsxvvlb": {
+  "ep": "094",
+  "time": "0:14",
+  "sec": 14,
+  "tags": [],
+  "note": "remove the twitching of bowl",
+  "fixed": false,
+  "at": 1797595394735,
+  "render": "2026-12-18 12:57 (gul vägg och rutig duk, vit kant på skålen, fler kamerarörelser)"
  }
 }
