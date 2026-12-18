@@ -24692,5 +24692,45 @@
   "at": 1797609758970,
   "render": "2026-12-18 07:35 (Engelska mixen klar (11:15))",
   "fixedAt": 1797609868424
+ },
+ "9is0ej7wgumxt69km4": {
+  "ep": "tittut-fordon",
+  "time": "0:26",
+  "sec": 26,
+  "tags": [],
+  "note": "a bit more teasing, malin shouldnt say bakom klossarna so early. let child guess first",
+  "fixed": false,
+  "at": 1797609470620,
+  "render": "2026-12-18 13:39"
+ },
+ "q61xci324jmxt69uzh": {
+  "ep": "tittut-fordon",
+  "time": "0:33",
+  "sec": 33,
+  "tags": [],
+  "note": "flashing vut here",
+  "fixed": false,
+  "at": 1797609484061,
+  "render": "2026-12-18 13:39"
+ },
+ "8xzvnw36wamxt6b3w5": {
+  "ep": "tittut-fordon",
+  "time": "1:16",
+  "sec": 76,
+  "tags": [],
+  "note": "give fordon unique their own sounds, create eleven labs fodon toy sounds to use",
+  "fixed": false,
+  "at": 1797609542261,
+  "render": "2026-12-18 13:39"
+ },
+ "wl793mjb3emxt6bd06": {
+  "ep": "tittut-fordon",
+  "time": "1:27",
+  "sec": 87,
+  "tags": [],
+  "note": "more teasing",
+  "fixed": false,
+  "at": 1797609554070,
+  "render": "2026-12-18 13:39"
  }
 }
