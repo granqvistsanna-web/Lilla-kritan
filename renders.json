@@ -1,14 +1,6 @@
 {
- "at": 1797581954,
+ "at": 1797582214,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "render",
-   "koad": 1797577251,
-   "start": 1797578771,
-   "slut": 1797578784,
-   "kod": 0
-  },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "förhandsvisning",
    "koad": 1797581952,
-   "start": 1797581952
+   "start": 1797581952,
+   "slut": 1797582214,
+   "kod": 0
   }
  ]
 }
