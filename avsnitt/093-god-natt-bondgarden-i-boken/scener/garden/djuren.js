@@ -18,7 +18,7 @@ export async function djuret(scen, n, h, KSKUGGA) {
   const sk = new THREE.Mesh(new THREE.PlaneGeometry(h * 1.25, h * 0.36), KSKUGGA); sk.rotation.x = -Math.PI / 2; sk.renderOrder = 1; scen.add(sk);
   const vrid = (p, a) => { q.translate(p[0], p[1]); q.rotate(a * GR); q.translate(-p[0], -p[1]); };
   let HM = new DOMMatrix(), KM = new DOMMatrix();
-  function satt({ x, z, y = 0, hoger = false, k = 0, huvud = 0, oron = [0, 0], svans = 0, blund = false, ett = false, gap = 0, tugg = 0, andas = 0, steg = null, luta = 0, vinge = 0, under = null }) {
+  function satt({ x, z, y = 0, hoger = false, k = 0, huvud = 0, oron = [0, 0], svans = 0, blund = false, ett = false, gap = 0, tugg = 0, andas = 0, steg = null, luta = 0, vinge = 0, vingeSkala = 1, under = null }) {
     m.position.set(x, SIDA + y, z); m.scale.x = hoger ? -1 : 1; sk.position.set(x, SIDA + 0.0012, z + 0.01);
     q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, W, H); q.setTransform(1, 0, 0, 1, OX, OY);
     const D = DY * k, hp = P.huvud.vridpunkt;
@@ -32,7 +32,7 @@ export async function djuret(scen, n, h, KSKUGGA) {
         const px = P[d].vridpunkt[0], f = 1 - (1 - KNA[n]) * k; q.translate(0, D); vrid([px, MAGE], 90 * k);
         if (steg != null) { const fas = 2 * Math.PI * (steg + (d === 'ben-1' || d === 'ben-4' ? 0 : 0.5)); q.translate(0, -16 * Math.max(0, Math.cos(fas))); vrid([px, MAGE], 13 * Math.sin(fas)); }
         q.translate(0, MAGE); q.scale(1, f); q.translate(0, -MAGE);
-      } else { kropp(); if (d === 'svans') vrid(P.svans.vridpunkt, svans); if (d === 'vinge') { if (under) { q.save(); under(q); q.restore(); } vrid(P.vinge.vridpunkt, vinge); } }
+      } else { kropp(); if (d === 'svans') vrid(P.svans.vridpunkt, svans); if (d === 'vinge') { if (under) { q.save(); const T = q.getTransform(); q.setTransform(1, 0, 0, 1, OX, OY); q.beginPath(); q.rect(-OX, -OY, W, MARK + 2 + OY); q.clip(); q.setTransform(T); under(q); q.restore(); } vrid(P.vinge.vridpunkt, vinge); if (vingeSkala !== 1) { const [px, py] = P.vinge.vridpunkt; q.translate(px, py); q.scale(vingeSkala, vingeSkala); q.translate(-px, -py); } } }   // under(): kycklingarna, klippta vid marken; vingeSkala: vingen breder ut sig över dem
       q.drawImage(IM[d], 0, 0); q.restore();
     }
     q.save(); kropp(); KM = q.getTransform(); q.restore();
