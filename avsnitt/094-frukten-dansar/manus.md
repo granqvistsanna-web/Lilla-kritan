@@ -12,7 +12,7 @@ Syskon: [095 Fruktsallad](../095-fruktsallad/manus.md) (räkna 1–10) och den l
 | Bädden | ✅ uppmätt 2026-12-17, se *Bädden* |
 | 1 · Stillbilder | ✅ Sanna 2026-12-17 (*"Ja, kör vidare"*): [`scener/stillbilder.jpg`](scener/stillbilder.jpg), en bild per fras och titeln. Scenen i `scener/frukten/`, stillbilder med `bash scener/stills.sh [tider]` |
 | 2 · Förhandsvisning | ⏳ **väntar på Sanna** (2026-12-18 eftermiddag): **fframes-versionen med sången** på feedbacksidan (#094). Koden i `fframes/` (se `src/video.rs`), världen exporterad ur `scener/frukten/frukten.js`. Hela filmen renderas på 1:18. QA utan fel; ljudet −23 LUFS, höjs till −14 i slutmixen. Färgerna ögonmätta mot three.js (ingen passad matris än) |
-| **Putsning** | ⏳ **påbörjad 2026-12-18, inte renderad**: koden är omskriven och bygger, filmen på feedbacksidan är den gamla. Se *Att göra: putsningen* nedan |
+| **Putsning** | ⏳ **renderad 2026-12-18 kl. 15.43, väntar på Sanna**: hela filmen med putsningen och den nya blå Sculta-skålen ligger på feedbacksidan (#094, status granska). QA utan fel (svart bara i kritringen sista 0,5 s). Den gamla filmen ligger i `scener/frukten/aldre/frukten-fore-skal.mp4`. Granskningspunkterna 1–4 i *Att göra* är bara sedda i kontaktark och i landningen hem i skålen (6 bilder/s) |
 | 3 · Slutrendering | – |
 | **Ny sång + fframes** | Sanna 2026-12-18: sång i stället för bädden, och 094 görs om i **fframes** (Rust) och det är den versionen som publiceras (utrullningsplanen steg 7, `produktion/fframes-utrullning-plan.md`). three.js-scenen i `scener/frukten/` är nu bara förlaga. Sången ligger i `sang.m4a`, se *Sången* |
 
@@ -37,6 +37,8 @@ Sanna 2026-12-18: *"polish and improve this video. some cuts and motion looks ja
 - **Övrigt:** dammpuffar vid landningarna (`puffar()`, inga gnistor), mjuka dunsar (`landa-mjuk`), rader med lika mellanrum (`rad()`), en enda mjuk åkning in till *hej då*, svagt eget ljus i bottnen så att väggen inte blir grå.
 - Ordtiderna för färgorden ligger i `data/takt.json` (`ord.farg`, `ord.ar`, whisper large-v3-turbo). Bananens `ar` (25,75) är en uppskattning: whisper hörde inte raden.
 
+**Ny skål (Sanna 2026-12-18, *"use for 094"*):** kodskålen är bytt mot Sculta-skålen `produktion/sculta/fruktskal/` (koboltblå buk på vit fot, vit insida och kant, vita prickar, krämvit klistermärkskant bakom). Den är 0,10 högre, så frukterna ligger 0,10 högre (`LYFT` i `frukten.js`) och skålvyerna `KORG`, `KORGN`, `KORGH`, närbilden på *hej då* och kritiringens punkt i `video.rs` är 0,10 upp. Världen är exporterad om; provbilder i `fframes/prov/skal/ark.jpg`. Hela filmen renderad och uppladdad 2026-12-18 kl. 15.43.
+
 **Kvar att göra, i ordning:**
 1. Granska i bild (`../../../target-rust/release/frukten094 frame <tider> -o prov`): refrängerna (66–76, 120–130, 141–152 s) och raden (130–141 s), särskilt den sneda bilden längs de fyra (27°) och att ingen frukt skärs av i stillastående bild. Verserna och introt är sedda i stillbild.
 2. Granska kompisverserna (päronet 87–96 s, ananasen 98–106 s, jordgubben 109–118 s): kompisen kommer in utanför bild, landar på slag 5, och båda ryms.
@@ -45,7 +47,7 @@ Sanna 2026-12-18: *"polish and improve this video. some cuts and motion looks ja
 5. Rendera hela filmen (flytta först den gamla `frukten.mp4` till `aldre/`): `bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../scener/frukten/frukten.mp4` och `cargo run --release -- audio render -o ../scener/frukten/frukten-effekter.wav`.
 6. QA: `bash verktyg/qa-film.sh avsnitt/094-frukten-dansar/scener/frukten/frukten.mp4`.
 7. Lägg upp: `python3 verktyg/feedback.py video 094 … --status granska`, och uppdatera grind 2 i tabellen ovan.
-8. Skriv ett sångförslag v2 till Sanna (bara text, ingen musik genereras): två rader om skålen i stället för fyra, varje färg upprepad mer, samma form i övrigt. Stil och text i var sin kodruta.
+8. ~~Sångförslag v2~~ skrivet (se *Sångförslag v2*), väntar på Sannas svar och ny tagning i Suno.
 
 **Att fråga Sanna om när hon ser filmen:** prickarna (kvar hela versen eller bara första raden), samma botten för frukter med samma färg (förut hade varje frukt sin egen ton), och om kompisarna på *"också"* ska vara kvar.
 
@@ -106,6 +108,22 @@ Alla frukter här på rad, / ett stort hopp, ja, hurra! / Stora, små, / upp på
 Refräng
 
 Nu är festen slut, / alla hoppar hem och vilar ut. / Den sista kikar upp och ser: / hej då, i morgon dansar vi mer!
+```
+
+### Sångförslag v2 (förslag 2026-12-18, inte godkänt)
+
+Nytt intro: samma form som verserna (färgen tre gånger), alla färger i en rad och en klapp-uppmaning. Resten av texten är oförändrad. Instrumentala introt kortas från 11 s till ca 4 takter. Efter en ny tagning mäts slag och ordtider om (`storyboard/sang-slag.txt`, `fframes/data/takt.json`).
+
+```
+Blå, blå, blå,
+skålen är blå.
+Vem gömmer sig där?
+Frukten är här!
+
+Gul och röd och grön och lila,
+ingen frukt vill sitta stilla!
+Klappa händerna, ett, två, tre,
+frukten dansar, kom och se!
 ```
 
 ## Kort

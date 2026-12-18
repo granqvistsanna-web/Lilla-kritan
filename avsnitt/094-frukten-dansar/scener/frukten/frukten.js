@@ -3,6 +3,8 @@
 // fyra till, alla åtta, och tillbaka i korgen. Ängen och tonbottnarna är 085:s, dansen följer 081/085: tyngden landar på slaget, tyngre på basen.
 // s = bäddens tid = filmens tid (FORE 0). Allt ligger på slagen i storyboard/takt.mjs.
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { k01, mjuk, v3, scenen, lad, urklipp, djup, skugga, kortmotor, ljuset, DAGSLJUS, djupskarpa, kamera, lage, starta } from '/produktion/three-rum/popupbok/uppslag.js';
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
@@ -56,13 +58,17 @@ function ansikte(img, [ax, ay, ab, vrid], blunda) {   // samma ansikte som 085: 
 
 // ---- skålen på ängen i 3D (Sanna 2026-12-17: "3d bowl instead of basket"), som 077:s skal3d.js men hel runt om. Frukterna är kort som står
 // inne i skålen, så framkanten döljer dem nedtill av sig själv (inget klipps). KORG.m är skålen, origo i bottnens mitt.
-const KORG = (() => { const r = 0.19, rk = 0.36, h = 0.22, ri = 0.93 * rk, buk = (a, b, n = 12) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [a + (rk - a) * (1 - (1 - t) ** 2.2), b + (h - b) * t]; }), b = 0.009, G = new THREE.Group(), lam = o => new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, ...o });
-  const L = (p, mat, sk = true) => { const m = new THREE.Mesh(new THREE.LatheGeometry(p.map(([x, y]) => new THREE.Vector2(x, y)), 96), mat); m.castShadow = sk; m.receiveShadow = true; G.add(m); return m; };
-  const yta = tex(krit(2048, 192, ['#6FB3E8', '#86C2EE', '#5DA6DE'], 0.5));
-  L([[0, 0], ...buk(r, 0)], lam({ map: yta }));   // rund buk                                                       // utsidan
-  L([[rk + b, h], [(rk + ri) / 2, h + 0.006], [ri - 0.004, h]], lam({ color: '#FBF7EC', emissive: '#FBF7EC', emissiveIntensity: 0.25 }));   // kanten vit som ett klistermärke (Sanna 2026-12-18: "more lilla kritan style, white rim")
-  L([...buk(r - 0.02, 0.06 * h).map(([x, y]) => [x * ri / rk, y]).reverse(), [0, 0.06 * h]], lam({ color: '#A3D0F2' }));                 // insidan
-  L([[0, 0.0006], ...buk(r, 0).map(([x, y]) => [x + b, y + 0.0006]), [rk, h + b]], new THREE.MeshBasicMaterial({ color: '#FBF7EC', side: THREE.BackSide }), false);   // vita kanten: ett skal bakom
+// Sedan 2026-12-18 (Sanna: "use for 094") Sculta-skålen produktion/sculta/fruktskal: koboltblå buk på vit fot, vit insida och kant, vita prickar.
+// Bakad i världen (GLB-dedup, se skillen sculta), platta färger i Lambert och samma krämvita klistermärkskant bakom (ett ut-och-invänt skal) som förut.
+// 0,10 högre än den gamla (foten), därför LYFT på frukterna. KORG.m är skålen, origo i fotens botten.
+const LYFT = 0.10;
+const KORG = await (async () => { const rk = 0.36, h = 0.32, G = new THREE.Group(), KANT = new THREE.MeshBasicMaterial({ color: '#FBF7EC', side: THREE.BackSide });
+  const glb = (await new GLTFLoader().loadAsync('/produktion/sculta/fruktskal/fruktskal.glb')).scene; glb.updateMatrixWorld(true);
+  glb.traverse(o => { if (!o.isMesh) return; const g0 = o.geometry.clone().applyMatrix4(o.matrixWorld); for (const n of Object.keys(g0.attributes)) if (n !== 'position') g0.deleteAttribute(n); const g = mergeVertices(g0, 1e-4); g.computeVertexNormals();   // mjuka normaler, inga ränder
+    const c = o.material.color.clone(), m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: c, emissive: c, emissiveIntensity: 0.12 })); m.castShadow = true; m.receiveShadow = !/^(skal|prickar|smaprickar)/.test(o.name); m.name = 'skålen ' + o.name; G.add(m);   // buken tar ingen skugga: annars ränder
+    if (/^(skal|fot|fotband)/.test(o.name)) { const sk = g.clone(); for (const n of Object.keys(sk.attributes)) if (n !== 'position') sk.deleteAttribute(n); const y = mergeVertices(sk, 1e-4); y.computeVertexNormals();
+      const q = y.attributes.position, n = y.attributes.normal; for (let i = 0; i < q.count; i++) q.setXYZ(i, q.getX(i) + 0.009 * n.getX(i), q.getY(i) + 0.009 * n.getY(i), q.getZ(i) + 0.009 * n.getZ(i));
+      const k = new THREE.Mesh(y, KANT); k.name = 'skålen kant ' + o.name; G.add(k); } });   // vita kanten: ett skal bakom
   G.name = 'skålen'; G.position.set(0, SIDA, 0.1); scen.add(G); return { m: G, w: 2 * rk, z: 0.1, h }; })(), KW = KORG.w;
 // storlekar som i verkligheten (Sanna 2026-12-18: "big melon, small strawberry x3"): melonen stor bak i mitten, jordgubbarna små fram till höger, tre stycken
 const KSTOR = [1.1, 0.9, 0.9, 1.14, 0.97, 1.0, 1.3, 0.69];   // melonen och jordgubben har egen h (0,72 och 0,4) sedan granskningen 2026-12-18   // full skål (Sanna 2026-12-18)
@@ -71,11 +77,11 @@ const KSTOR = [1.1, 0.9, 0.9, 1.14, 0.97, 1.0, 1.3, 0.69];   // melonen och jord
 const KORGPLATS = [[0.0, 0.65, 0.13], [-0.32, 0, 0.07], [-0.17, 0, 0.05], [-0.28, 0.85, 0.14], [-0.01, 1, 0.1], [-0.25, 0.5, 0.12], [0.3, 0.35, 0.08], [0.17, 0, 0.1]];   // [x, bak 0–1, höjd]
 const IKORG = FRUKT.map((f, i) => { const img = BILD[i].image, h = f.h * 0.38 * KSTOR[i], w = h * img.width / img.height, g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2, 0);
   const ans = ansikte(img, f.ans, false), m = new THREE.Mesh(g, urklipp(ans)); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: ans, emissiveIntensity: 0.1 });   // ansikten i skålen också (Sanna 2026-12-18)
-  const [px, bak, dy] = KORGPLATS[i], x0 = 0.9 * px * KW, y0 = SIDA + dy; m.position.set(x0, y0, KORG.z + 0.05 - 0.15 * bak + 0.002 * i); m.rotation.z = 0.12 * Math.sin(i * 2.1); m.name = `i skålen ${i}`; scen.add(m); return { m, x0, y0, h }; });
+  const [px, bak, dy] = KORGPLATS[i], x0 = 0.9 * px * KW, y0 = SIDA + LYFT + dy; m.position.set(x0, y0, KORG.z + 0.05 - 0.15 * bak + 0.002 * i); m.rotation.z = 0.12 * Math.sin(i * 2.1); m.name = `i skålen ${i}`; scen.add(m); return { m, x0, y0, h }; });
 // fler frukter som alltid ligger kvar, så att skålen är full: två jordgubbar fram, ett äpple och en apelsin bak [frukt, x, bak, höjd, vrid, storlek]
 [[7, 0.38, 0, 0.1, 0.4, 0.66], [7, 0.04, 0, 0.11, -0.5, 0.66], [1, -0.17, 0.85, 0.15, 0.3, 0.85], [2, 0.2, 0.85, 0.14, -0.2, 0.85]].forEach(([fi, px, bak, dy, r, st], k) => { const f = FRUKT[fi], img = BILD[fi].image, h = f.h * 0.38 * st, g = new THREE.PlaneGeometry(h * img.width / img.height, h); g.translate(0, h / 2, 0);
   const ans = ansikte(img, f.ans, false), m = new THREE.Mesh(g, urklipp(ans)); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: ans, emissiveIntensity: 0.1 });
-  m.position.set(0.9 * px * KW, SIDA + dy, KORG.z + 0.06 - 0.15 * bak + 0.002 * k); m.rotation.z = r; m.name = `extra i skålen ${k}`; scen.add(m); });
+  m.position.set(0.9 * px * KW, SIDA + LYFT + dy, KORG.z + 0.06 - 0.15 * bak + 0.002 * k); m.rotation.z = r; m.name = `extra i skålen ${k}`; scen.add(m); });
 
 // ---- tonbottnarna (085): en ateljé högt upp, golv som rundar av upp i en vägg, färgen i fruktens egen ton ----
 const DGY = 5, DANSG = new THREE.Group(); DANSG.name = 'dansgrupp'; DANSG.position.y = DGY; scen.add(DANSG);
@@ -153,7 +159,7 @@ for (let k = 1; k <= 12; k++) { const b0 = FRASSLAG(k);
 KAMERA.push([T(FRASSLAG(HEM)), 'korg', 'klipp', { v: 5, in: 0.9 }], [T(FRASSLAG(14)) + 2, 'korgN', 3]);
 for (const [t, n, d, r] of KAMERA) { if (typeof d === 'number') KAM.glid(narmast(t + d) - d + FORE, d, n); else KAM.vy(t + FORE, n);
   if (r) { const h = KAM.VYER.at(-1), [v, a, hj, tx, ty] = h.fran, k = r.in ?? 0.965; h.till = r.till ? lage(...VY[r.till]().slice(0, 2), KAM.platser[h.mot]) : [v + (r.v ?? 1.2), a * k, ty + (r.y ?? 0) + (hj - ty) * k, tx + (r.x ?? 0), ty + (r.y ?? 0)]; } }
-KAM.irisVid(SANG - 1.2 + FORE, v3(0, SIDA + 0.16, KORG.z), 420, { iris: [0, 1.0, 1.5, 2.2], len: true });
+KAM.irisVid(SANG - 1.2 + FORE, v3(0, SIDA + LYFT + 0.16, KORG.z), 420, { iris: [0, 1.0, 1.5, 2.2], len: true });
 const PLAN = KAM.plan(DURATION);
 window.FRASER = Array.from({ length: 15 }, (_, k) => FRAS(k));   // för stills.sh
 starta({ RAD: [{ id: 'badd', s: 0, d: DURATION }], ROST: [], DURATION }, PLAN, bildruta, { rost: '', vol: () => 1, matta: ['fagelkvitter/fagelkvitter-1-stark', 0.04], RIT: [],

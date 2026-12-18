@@ -69,10 +69,11 @@ struct V { x: f32, y: f32, d: f32, v: f32, dy: f32 }
 const fn vy(x: f32, y: f32, d: f32, v: f32, dy: f32) -> V { V { x, y, d, v, dy } }
 const HIMMEL: V = vy(0., 2.25, 1.75, 0., -0.05);
 // högre vinkel mot skålen (Sanna 2026-12-18, 0:17: "can angle be a bit higher")
-const KORG: V = vy(0., 0.2, 1.5, -3., 0.4);
-const KORGN: V = vy(0., 0.32, 1.4, 3., 0.26);
+// skålen från Sculta står på fot och är 0,10 högre (2026-12-18): alla skålvyer 0,10 upp
+const KORG: V = vy(0., 0.3, 1.5, -3., 0.4);
+const KORGN: V = vy(0., 0.42, 1.4, 3., 0.26);
 // högt, ner i skålen: alla frukterna gungar i takt på "Hör musiken? Är du med?"
-const KORGH: V = vy(0., 0.27, 1.4, 0., 0.5);
+const KORGH: V = vy(0., 0.37, 1.4, 0., 0.5);
 /// uppropet i introt: frukt j hoppar till på slag UPPROP + j (slag 7–14, före sången på slag 15)
 const UPPROP: f32 = 7.;
 // tonbottnarna: dansgruppen flyttas ner till y = 0 när den syns (frukten.js hade den 5 upp)
@@ -212,9 +213,9 @@ impl Frukten {
         bilder.push(ny(t(takt.d(HEM)), KORG, KORG.mot(5., 0.9, 0.), Vad::Angen));
         bilder.push(Bild { glid: 1, ..ny(takt.o("kikar") - 1.6, KORG.mot(5., 0.9, 0.), KORGN, Vad::Angen) });
         // en enda lång, mjuk åkning in till närbilden på "hej då" (ögonen sluts), i stället för ett klipp mellan två nästan lika utsnitt
-        let hej = takt.o("hej_da"); let nara = vy(0., 0.3, 1.1, -2., 0.18);
+        let hej = takt.o("hej_da"); let nara = vy(0., 0.4, 1.1, -2., 0.18);
         bilder.push(Bild { glid: 1, ..ny(takt.o("kikar") + 0.4, KORGN, nara, Vad::Angen) });
-        bilder.push(ny(hej + 1., nara, vy(0., 0.3, 0.98, 3., 0.16), Vad::Angen));
+        bilder.push(ny(hej + 1., nara, vy(0., 0.4, 0.98, 3., 0.16), Vad::Angen));
         bilder.sort_by(|a, b| a.t0.total_cmp(&b.t0));
 
         // ljudet: sången hel och starkast. Svaga effekter på handlingen: popp i uppropet och när en frukt hoppar ur skålen, en mjuk duns när den
@@ -419,7 +420,7 @@ impl Frukten {
         let kamera = kamera.bokeh((pos - mal).length(), 0.002 * 1.8, 0.0015 * 1.5);
         let mut ov: Vec<Svgr<'a>> = vec![];
         for (t0, x, bredd, styrka) in land { puffar(&mut ov, &kamera, t, t0, x, bredd, styrka); }
-        ov.extend(kritiris(t as f64, self.iris as f64, skarm(&kamera, s[self.skalen].position + vec3(0., 0.16, 0.))));
+        ov.extend(kritiris(t as f64, self.iris as f64, skarm(&kamera, s[self.skalen].position + vec3(0., 0.26, 0.))));
         (self.renderer.render(&s, &kamera), fframes::svgr!(<g>{ov}</g>))
     }
 }
