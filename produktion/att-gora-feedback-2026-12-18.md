@@ -33,7 +33,7 @@ Animatiken (01:46). Gjort i `manus.md`, `scener/hagen/hagen.js` och `storyboard/
 - [x] 1:52 `7sypt3z6lbmxslyub4` putsa ljudanimationen i Lilla Kritans stil
 
 ## 093 God natt bondgården (klar)
-Klicket vid ladan och ljuset vid 2:07 är fixade och avbockade (commit 13:52, "kritan släcker lampan"). En ny förhandsvisning till Sanna är inte uppladdad än.
+- [x] Klicket vid ladan och ljuset vid 2:07 fixade (commit 13:52, "kritan släcker lampan"). Ny förhandsvisning uppladdad 18/12 kl. 14:37 (093-1218-1437), QA ren.
 
 ## Shorts (påbörjade)
 - [ ] **JP-short-083-1-staende** 0:22 `hzig1aoqkgmxsun95x` "låter som i en burk". Hittat: sången ligger två gånger, 4,9 ms isär (kamfilter). Felet finns i 083:s förhandsvisningsljud, och därför också i **083-filmen och den liggande shorten**. Scenfilmen `spar.mp4` har sången bara en gång. Bygg ljudet ur `spar.mp4` för den stående shorten, den liggande och filmen. De andra stående sångshortsen 081–089 är kollade och har sången bara en gång.
