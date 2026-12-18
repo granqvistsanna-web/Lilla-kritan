@@ -18562,48 +18562,54 @@
   "duration": 23.5,
   "rendered": "2026-12-17 23:49",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/01-en-rod-lada.mp4",
-  "status": "granska",
-  "name": "Leoparden matar djuren i boken: Men var är ladan?"
+  "status": "klar",
+  "name": "Leoparden matar djuren i boken: Men var är ladan?",
+  "approved": 1797625493533
  },
  "JP-short-075-3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-075-3-1217-2349.mp4",
   "duration": 21.7,
   "rendered": "2026-12-17 23:49",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/03-vem-sager-noff.mp4",
-  "status": "granska",
-  "name": "Leoparden matar djuren i boken: Vem säger nöff?"
+  "status": "klar",
+  "name": "Leoparden matar djuren i boken: Vem säger nöff?",
+  "approved": 1797625493533
  },
  "JP-short-076-2": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-076-2-1217-2349.mp4",
   "duration": 26.5,
   "rendered": "2026-12-17 23:49",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/02-vad-ska-hunden-leka-med.mp4",
-  "status": "granska",
-  "name": "Leoparden hälsar på djuren i boken: Vad ska hunden leka med?"
+  "status": "klar",
+  "name": "Leoparden hälsar på djuren i boken: Vad ska hunden leka med?",
+  "approved": 1797625493533
  },
  "JP-short-077-2": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-077-2-1217-2349.mp4",
   "duration": 37.1,
   "rendered": "2026-12-17 23:50",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/02-kon-vill-ata-forst.mp4",
-  "status": "granska",
-  "name": "Leoparden mjölkar kon i boken: Kon vill äta först"
+  "status": "klar",
+  "name": "Leoparden mjölkar kon i boken: Kon vill äta först",
+  "approved": 1797625493533
  },
  "JP-short-078-2": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-078-2-1217-2350.mp4",
   "duration": 33.8,
   "rendered": "2026-12-17 23:50",
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/02-ett-lov-som-gar.mp4",
-  "status": "granska",
-  "name": "Räven och paraplyet i boken: Ett löv som går!"
+  "status": "klar",
+  "name": "Räven och paraplyet i boken: Ett löv som går!",
+  "approved": 1797625493533
  },
  "JP-short-080-2": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-080-2-1218-1542.mp4",
   "duration": 37.7,
   "rendered": "2026-12-18 15:42 (stående över hela skärmen ur boken (?short), som 080-1)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/02-en-bla-och-en-rod-fagel-staende.mp4",
-  "status": "granska",
-  "name": "Leoparden odlar morötter i boken: En blå och en röd fågel"
+  "status": "klar",
+  "name": "Leoparden odlar morötter i boken: En blå och en röd fågel",
+  "approved": 1797625493533
  },
  "JP-short-082-1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-082-1-1217-2351.mp4",
@@ -18634,40 +18640,45 @@
   "duration": 21.6,
   "rendered": "2026-12-17 23:52",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/02-vem-sager-mu.mp4",
-  "status": "granska",
-  "name": "Leoparden matar djuren i boken: Vem säger mu?"
+  "status": "klar",
+  "name": "Leoparden matar djuren i boken: Vem säger mu?",
+  "approved": 1797625493533
  },
  "JP-short-076-1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-076-1-1217-2352.mp4",
   "duration": 35.1,
   "rendered": "2026-12-17 23:52",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/01-tre-kattungar.mp4",
-  "status": "granska",
-  "name": "Leoparden hälsar på djuren i boken: Tre kattungar"
+  "status": "klar",
+  "name": "Leoparden hälsar på djuren i boken: Tre kattungar",
+  "approved": 1797625493533
  },
  "JP-short-077-1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-077-1-1217-2352.mp4",
   "duration": 37.7,
   "rendered": "2026-12-17 23:52",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/01-skalen-ar-tom.mp4",
-  "status": "granska",
-  "name": "Leoparden mjölkar kon i boken: Skålen är tom!"
+  "status": "klar",
+  "name": "Leoparden mjölkar kon i boken: Skålen är tom!",
+  "approved": 1797625493533
  },
  "JP-short-078-1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-078-1-1217-2352.mp4",
   "duration": 38.1,
   "rendered": "2026-12-17 23:53",
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/01-dropp-dropp.mp4",
-  "status": "granska",
-  "name": "Räven och paraplyet i boken: Dropp, dropp"
+  "status": "klar",
+  "name": "Räven och paraplyet i boken: Dropp, dropp",
+  "approved": 1797625493533
  },
  "JP-short-080-1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-080-1-1218-1556.mp4",
   "duration": 38.6,
   "rendered": "2026-12-18 15:56 (stående över hela skärmen ur boken (?short): tätare, kärran med kannan och leoparden ihop)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/01-vattna-vattna-staende.mp4",
-  "status": "granska",
-  "name": "Leoparden odlar morötter i boken: Vattna, vattna!"
+  "status": "klar",
+  "name": "Leoparden odlar morötter i boken: Vattna, vattna!",
+  "approved": 1797625493533
  },
  "JP-short-081-1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-081-1-1217-2353.mp4",
@@ -18706,8 +18717,9 @@
   "duration": 38.6,
   "rendered": "2026-12-18 07:48",
   "file": "avsnitt/081-lilla-morot-i-boken/shorts/01-refrangen-staende.mp4",
-  "status": "granska",
-  "name": "Lilla morot i boken: refrängen (stående)"
+  "status": "klar",
+  "name": "Lilla morot i boken: refrängen (stående)",
+  "approved": 1797625493533
  },
  "MIX-gissa-ljudet": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-1218-1856.mp4",
@@ -18748,8 +18760,9 @@
   "duration": 26.0,
   "rendered": "2026-12-18 15:30 (alla tre formerna i bild i raden (0:03 och 0:13–0:17))",
   "file": "avsnitt/085-fyrkant-trekant-cirkel/shorts/01-formerna-staende.mp4",
-  "status": "granska",
-  "name": "Fyrkant, trekant, cirkel: formerna (stående)"
+  "status": "klar",
+  "name": "Fyrkant, trekant, cirkel: formerna (stående)",
+  "approved": 1797625493533
  },
  "JP-short-084-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-084-1-staende-1218-0811.mp4",
@@ -18774,8 +18787,9 @@
   "duration": 28.6,
   "rendered": "2026-12-18 15:23 (ljudet ur scenfilmen, sången bara en gång (inget burkljud))",
   "file": "avsnitt/083-taget-gar/shorts/01-refrangen-staende.mp4",
-  "status": "granska",
-  "name": "Tåget går: refrängen (stående)"
+  "status": "klar",
+  "name": "Tåget går: refrängen (stående)",
+  "approved": 1797625493533
  },
  "072-fframes": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/072-fframes-1218-1036.mp4",
