@@ -1,14 +1,6 @@
 {
- "at": 1797574863,
+ "at": 1797575340,
  "jobb": [
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797548614,
-   "start": 1797554843,
-   "slut": 1797554884,
-   "kod": 0
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797574861,
-   "start": 1797574861
+   "start": 1797574861,
+   "slut": 1797575339,
+   "kod": 0
   }
  ]
 }
