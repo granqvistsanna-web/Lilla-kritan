@@ -15608,9 +15608,11 @@
   "duration": 31.7,
   "rendered": "2026-12-13 15:19",
   "file": "produktion/youtube/shorts/gissa/mat/pizza/pizza-liggande.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Gissa Pizza 16:9",
-  "approved": 1797201032269
+  "approved": 1797201032269,
+  "publish": "2026-12-28",
+  "youtube": "https://youtu.be/SDtgxa3C_wY"
  },
  "069": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/069-1213-2005.mp4",
