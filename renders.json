@@ -1,14 +1,6 @@
 {
- "at": 1797624302,
+ "at": 1797624319,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/skogen/bi/bi-liggande-mix-ljud-en.mp4",
-   "vad": "render",
-   "koad": 1797615183,
-   "start": 1797615183,
-   "slut": 1797615193,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797624300,
-   "start": 1797624300
+   "start": 1797624300,
+   "slut": 1797624318,
+   "kod": 0
   }
  ]
 }
