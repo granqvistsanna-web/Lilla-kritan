@@ -1,14 +1,6 @@
 {
- "at": 1797595046,
+ "at": 1797595054,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797594751,
-   "start": 1797594751,
-   "slut": 1797594815,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/ko/ko-liggande-mix-ljud.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/skogen/groda/groda-liggande-mix-ljud.mp4",
    "vad": "render",
    "koad": 1797595046,
-   "start": 1797595046
+   "start": 1797595046,
+   "slut": 1797595053,
+   "kod": 0
   }
  ]
 }
