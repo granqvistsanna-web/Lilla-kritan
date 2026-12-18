@@ -129,7 +129,7 @@ impl Effekter {
             let i_ = i as f64;
             let mut n = Node::mesh(Geometry::sphere(0.005, 8, 6), basic(Rgb::linear(1., 1., 1.), 0.85));
             n.scale = Vec3::splat(f(0.6 + 0.8 * ((i_ * 0.618) % 1.))); n.visible = false;
-            (s.add(n), -1.6 + (i_ * 0.7317) % 3.2, -0.55 + (i_ * 0.4179) % 1.45, (i_ * 0.931) % 14., 11. + 5. * ((i_ * 0.377) % 1.))
+            (s.add(n), -1.6 + (i_ * 0.7317) % 3.2, -0.55 + (i_ * 0.4179) % 1.45, (i_ * 0.931) % 20., 16. + 7. * ((i_ * 0.377) % 1.))   // mjukare än boken.js (11–16 s): långsammare fall (Sanna 2026-12-18 "snow can fall a bit softer")
         }).collect();
         let bitar = (0..48).map(|_| { let mut n = Node::mesh(Geometry::sphere(0.0048, 8, 6), basic(Rgb::linear(1., 1., 1.), 1.)); n.visible = false; s.add(n) }).collect();
         let pt = puff_tex();
@@ -218,10 +218,10 @@ impl Effekter {
         if al.syns { figs.push((al.x, al.z, 0.10, 0.20)); }
         for &(fl, x, z, fas, fart) in &self.flingor {
             let u = ((t + fas) % fart) / fart;
-            let p = v(x + 0.04 * (t * 0.45 + fas * 2.1).sin(), SIDA + (1. - u) * 1.15, z + 0.015 * (t * 0.37 + fas).cos());
+            let p = v(x + 0.055 * (t * 0.32 + fas * 2.1).sin(), SIDA + (1. - u) * 1.15, z + 0.02 * (t * 0.27 + fas).cos());   // vidare, lugnare sväng
             let mut fri: f64 = 1.;
             for &(fx, fz, w, hh) in &figs { if p.z as f64 > fz - 0.06 && (p.y as f64) < SIDA + hh + 0.12 { fri = fri.min(k01(((p.x as f64 - fx).abs() - w) / 0.08)); } }
-            let o = 0.85 * in_ * fri * (u * 10.).min(1.).min((1. - u) * 14.);
+            let o = 0.75 * in_ * fri * (u * 8.).min(1.).min((1. - u) * 6.);   // tonas mjukt in och ut mot marken
             s[fl].visible = in_ > 0.01 && o > 0.01;
             s[fl].position = p;
             if let Some(m) = s[fl].material_mut() { m.opacity = f(o); }

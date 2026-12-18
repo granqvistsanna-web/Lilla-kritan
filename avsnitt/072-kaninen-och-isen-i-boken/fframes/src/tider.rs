@@ -75,7 +75,7 @@ impl Kurva {
     pub fn vid(&self, u: f64) -> V3 {
         let al = &self.langder;
         let il = al.len();
-        let mal = u * al[il - 1];
+        let mal = u.clamp(0., 1.) * al[il - 1];   // u strax över 1 läste förbi tabellen
         let (mut lo, mut hi) = (0i64, il as i64 - 1);
         while lo <= hi {
             let i = lo + (hi - lo) / 2;
@@ -202,11 +202,11 @@ impl Tider {
         let (pa_l, pa_r) = (m("15b") + o("en15b") - 0.05, m("15b") + o("tva15b") - 0.05);
         let apa = [m("29e") + o("en29e") - 0.05, m("29e") + o("tva29e") - 0.05];
         let agl = vec![AGlid { a: s("31") + 0.15, b: s("31") + 3.2, t0: 30., t1: 110., inn: true }];
-        let inflyg = [s("02") + 2.2, s("02") + 4.7];
+        let inflyg = [s("02") + 1.6, s("02") + 4.7];   // 0,6 s tidigare än boken.js: fågeln flyger in utanför bild i stället för att dyka upp i kanten (Sanna 2026-12-18)
         let utflyg = [s("26") + 4.7, s("27") + 0.7];
         let c3 = |p: &[[f64; 3]]| Kurva::ny(p.iter().map(|&[x, y, z]| [x, SIDA + y, z]).collect());
         let pr = [PERCH[0], PERCH[1] - SIDA, PERCH[2]];
-        let bana_in = c3(&[[-1.75, 0.80, -0.40], [-0.60, 0.74, -0.36], [0.55, 0.66, -0.32], pr]);
+        let bana_in = c3(&[[-3.10, 0.95, -0.44], [-1.75, 0.80, -0.40], [-0.60, 0.74, -0.36], [0.55, 0.66, -0.32], pr]);
         let bana_ut = c3(&[pr, [1.08, 0.50, -0.14], [0.90, 0.30, 0.04], [0.76, 0.10, 0.13], [ALAND[0], 0., ALAND[1]]]);
         let aupp = [s("29") + 0.3, s("29") + 1.4];
         let pick = [s("35") + 1.35, s("36") + 2.5, s("38") + 0.15, s("41") + 0.45];
