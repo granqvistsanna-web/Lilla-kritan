@@ -24050,5 +24050,65 @@
   "at": 1797548166679,
   "render": "2026-12-17 23:50 (Förhandsvisning (snabb), hela avsnittet med intro, prenumerera och outro)",
   "fixedAt": 1797551465545
+ },
+ "57nznxstb9mxsn1dy3": {
+  "ep": "091",
+  "time": "1:17",
+  "sec": 77,
+  "tags": [],
+  "note": "truck is clipped",
+  "fixed": false,
+  "at": 1797577176027,
+  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))"
+ },
+ "79bjak8z5hmxsn1qgg": {
+  "ep": "091",
+  "time": "0:06",
+  "sec": 6,
+  "tags": [],
+  "note": "can we do this without book, semaless scene like kritans musik",
+  "fixed": false,
+  "at": 1797577192240,
+  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))"
+ },
+ "t6q2ll9yb2mxsn21u2": {
+  "ep": "091",
+  "time": "0:14",
+  "sec": 14,
+  "tags": [],
+  "note": "all same white flower + grass fg assets",
+  "fixed": false,
+  "at": 1797577206986,
+  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))"
+ },
+ "5v62v9f6iemxsn2f89": {
+  "ep": "091",
+  "time": "0:30",
+  "sec": 30,
+  "tags": [],
+  "note": "more space between the sandlåda + rutchkana",
+  "fixed": false,
+  "at": 1797577224345,
+  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))"
+ },
+ "g8uom13dpmmxsn2nx8": {
+  "ep": "091",
+  "time": "1:06",
+  "sec": 66,
+  "tags": [],
+  "note": "make fordon a bit larger",
+  "fixed": false,
+  "at": 1797577235612,
+  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))"
+ },
+ "9tsknay1zvmxsn3p6s": {
+  "ep": "091",
+  "time": "2:33",
+  "sec": 153,
+  "tags": [],
+  "note": "make rutchkana bigger",
+  "fixed": false,
+  "at": 1797577283908,
+  "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))"
  }
 }
