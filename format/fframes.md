@@ -1,0 +1,74 @@
+# fframes: nya videor i Rust
+
+Sedan 2026-12-18 görs nya videor i fframes (Rust, GPU) i stället för three.js i Playwright (Sanna: *"this rust workflow is great, lets implement it in the future for all videos"*). En hel bokfilm (072, 3:17) renderas på ca 2 min lokalt; three.js tog 50–60 min. Planen för hur det rullas ut står i `produktion/fframes-utrullning-plan.md`. Den allmänna skillen är `fframes-video` (i `~/.claude/skills/`), utan Lilla Kritan-regler.
+
+**Vad som gäller:**
+- Det som är publicerat, schemalagt eller godkänt renderas inte om. Avsnitt som är påbörjade i three.js görs klart i three.js, språkversionerna också.
+- Nya Kritans bok-avsnitt börjar från mallen `avsnitt/_mall-kritans-bok/fframes/`. Boken byggs fortfarande i three.js (`storyboard/uppslaget.js`) och sparas som GLB; allt som rör sig skrivs i Rust.
+- Kan fframes inte göra något: stanna och säg vad som saknas, gör den scenen i three.js och skriv felet under *Fallgropar* här.
+
+## Delat: crate `kritan` (`produktion/fframes-bok/`)
+
+| Modul | Vad |
+|---|---|
+| `rader` | radernas tider ur `data/rader.json`: `s`, `m`, `ln`, `sv`, `ord`, `duration`, `rad_vid`; mjukstegen `e`, `e5`, `bump`, `gate`, `gatek` |
+| `uppslag` | `bok.glb` + `uppslag.json` in i scenen: korten, pärmen, molnen, matt papper, skuggfläckarna, `skugga` per kort, urklippens skuggor; `DOLJ=namn,namn` döljer noder vid felsökning |
+| `ljus` | ljuset som förinställning med sin `gradering`-matris (`vinter`). Ett nytt ljus får en ny matris, passad med `passa.py` |
+| `bild` | `WIDTH`, `HEIGHT`, `FPS`, `SKALA` 1,5, `renderer()`, `ram()` (papperet, graderingen, vinjetten 0,12, överlägget), `fokus()` (skärpedjupet), `kritiris()`, `skarm()` |
+| `figur` | `FigurKort`: en figur på ett kort, origo i fötterna, baksidan av papper, tonmatrisen per figur, skuggan när kortet fallit |
+| `ljud` | ljudlistan ur raderna (`ur_rader`, som `uppslag.js starta()`, med de engelska, tyska och polska djurljuden), `las` (nivåerna som render.mjs), `ljudmapp`, `audio_map` |
+| `kamera` | vyerna, glid, push, hold, öppningen, slutet, skärpan per bildruta |
+| `bok` | pärmen och fallningen (korten upp och ner) |
+| `rigg`, `kanel` | riggmotorn och kaninen som SVG |
+| `kritan_ritar`, `klistermarke`, `fagel` | kritan ritar, siffrorna 1–3, fågeln |
+
+En effekt flyttas till `kritan` när ett andra avsnitt använder den likadant. Byggen delar `target-rust/` i repots rot (`.cargo/config.toml`).
+
+## Ett nytt bokavsnitt
+
+1. Kopiera `avsnitt/_mall-kritans-bok/` (med `fframes/`) till `avsnitt/NNN-namn-i-boken/` och gör storyboarden som förut (`format/kritans-bok.md`, grind 1–5).
+2. `storyboard/uppslaget.js` returnerar `KORT` (korten med namn, de namn Rust hittar i GLB:n) och `MARK` (marken). Exportera boken:
+   ```bash
+   node produktion/fframes-bok/exportera.mjs avsnitt/NNN-namn-i-boken
+   node produktion/fframes-bok/exportera.mjs avsnitt/NNN-namn-i-boken --sprak en   # när avsnittet är godkänt och ska översättas
+   ```
+   `data/bok.glb` (stor, inte i git) skrivs om på en ny dator med samma kommando.
+3. `fframes/src/video.rs`: allt med `BYT` – korten som inte fälls upp, vyerna och kamerans plan per rad, figurens plats och rörelser, ljuset, volymerna, kritans teckningar, överlägget. 072 (`avsnitt/072-…/fframes/`) visar en hel bok: rörelser i `kanin.rs`, vägar i `tider.rs`, effekter i `effekter.rs`, kameran i `kamera072.rs`.
+4. Figurens delar i `fframes/media/` (kaninens finns). En ny figur görs med skillen `lk-figur` och får riggprovet i Rust (16 poser, medelfel under 0,5 av 255) innan den används.
+
+## Rendera
+
+Från `avsnitt/NNN-namn/fframes/` (`cargo` ligger i `~/.cargo/bin`):
+
+```bash
+cargo run --release -- frame 12s,40s -o prov                      # stillbilder
+cargo run --release -- strip -n 12 -o prov/strip.png              # kontaktark
+cargo run --release -- preview                                     # spelare med ljud
+bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../scener/boken/boken.mp4
+cargo run --release -- audio render -o ../scener/boken/boken-effekter.wav
+cargo run --release -- --sprak en render -o ../scener/boken/boken-en.mp4   # och boken-en-effekter.wav
+```
+
+Samma filnamn som three.js-scenen ger, så `satt-ihop.sh`, `qa-film.sh` och feedbacksidan fungerar som förut. Renderingen går genom `rendera-plats.sh` (den tar GPU:n). Molnet behövs inte (GitHub-maskinerna har ingen GPU, och det går fortare lokalt). En ändring renderas om hela på ca 2 min.
+
+## Flytta en delad del från JS
+
+Facit först: `produktion/fframes-bok/facit.mjs` sparar three.js-scenens kamera, kort, figurens (f, p), kritans `#ov` och ljudlistan var 0,5 s. En `kontroll`-binär jämför talen och ett pixelprov bilderna (medelfel under 0,5 av 255). När 072:s delar lyftes till `kritan` (2026-12-18) gav 072 samma 394 bilder (var 0,5 s) och samma effektljud bit för bit före och efter.
+
+## Fallgropar
+
+| Fallgrop | Lösning |
+|---|---|
+| Urklipp (glTF MASK) skrev djup med den genomskinliga delen | vendor-lapp 1: alfa under 0,5 kastas, som three.js `alphaTest` |
+| Urklipp kastade ingen skugga | vendor-lapp 2: skuggpass med alfa. FrontSide-kort (figurerna) kastar inte, DoubleSide (fågeln) gör |
+| Skärpedjupet såg annorlunda ut än BokehPass | vendor-lapp 3: `Camera::bokeh` med three.js-talen (aperture · 1,8, maxblur · 1,5) |
+| Figuren blev suddig framför en suddig bakgrund | vendor-lapp 4: urklippen skriver djupnyckeln |
+| fframes har bara PBR: svag glans på matt papper | `ljus::*().gradering`, en matris per ljus |
+| Figuren fick fel färg efter graderingen | tonmatris per figur, passad på figurens bildpunkter |
+| Figurer och kritkorn blev mjuka | `SKALA` 1,5 |
+| En geometri utan UV gav fel bild på ett annat kort | ge alltid UV |
+| glTF tappar receiveShadow, BackSide, `KHR_texture_transform`, `emissiveIntensity`, Lambert | exporten och `kritan::uppslag` lagar dem |
+| Kritans streck blev 0,6 px korta | kurvorna mäts som Chrome i `kritan_ritar.rs` |
+| `render_frame` körs på flera trådar | inga filläsningar eller panik där; allt läses i `new()` |
+| fframes är låst till `=1.5.0` med en lappad `fframes_three_d` | en uppgradering kräver att lapparna läggs på igen (`produktion/fframes-bok/vendor/README.md`) |
+| `cargo` hittas inte i ett nytt skal | `export PATH="$HOME/.cargo/bin:$PATH"` |

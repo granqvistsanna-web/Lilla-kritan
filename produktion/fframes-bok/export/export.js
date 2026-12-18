@@ -11,8 +11,8 @@ const { scen } = scenen();
 const U = await byggUppslaget(scen);
 const { hemi, ljus } = ljuset(scen, { himmel: ['#F4F8FF', '#C8D2DC', 2.3], sol: ['#FFF6EA', 2.0], hojd: 4.4 });   // som boken.js (ändrar de bortre kullarnas material)
 const lista = a => a.map((k, i) => [k, i]);
-// kort med namn: [namn, kort]
-const KORT = [...lista(U.BAK).map(([k, i]) => [`bak-${i}`, k]), ...lista(U.GRANAR).map(([k, i]) => [`gran-${i}`, k]), ...lista(U.SAKER).map(([k, i]) => [`sak-${i}`, k]),
+// kort med namn: [namn, kort]. Nya avsnitt ger listan själva (U.KORT i storyboard/uppslaget.js); utan den 072:s kort
+const KORT = U.KORT ?? [...lista(U.BAK).map(([k, i]) => [`bak-${i}`, k]), ...lista(U.GRANAR).map(([k, i]) => [`gran-${i}`, k]), ...lista(U.SAKER).map(([k, i]) => [`sak-${i}`, k]),
   ['trad', U.TRAD], ['ek', U.EK], ['sten', U.STEN], ['driva-liten', U.DRIVA_LITEN], ['driva-bak', U.DRIVA_BAK], ['driva-fram', U.DRIVA_FRAM],
   ['skrkort', U.SKRKORT], ['ankskrkort', U.ANKSKRKORT]];
 
@@ -24,7 +24,7 @@ window.exportera = async () => {
     parm.rotation.x = 0; parm.updateMatrixWorld(true); const C = fram.localToWorld(new THREE.Vector3(0, 0.02, SLUTET.medaljong * DJ)).toArray(); parm.rotation.x = r; parm.updateMatrixWorld(true); return { C, DJ }; })();
   U.satt(PARM[1]);   // boken helt öppen
   for (const [n, k] of KORT) { k.m.name = n; if (k.flik) k.flik.name = n + '-flik'; stall(k, 1); }
-  U.ISEN.name = 'isen'; U.SOLEN.name = 'solen'; U.MOLNEN.forEach(k => k.m.name = `moln-${k.i}`);
+  if (U.ISEN) U.ISEN.name = 'isen'; if (U.SOLEN) U.SOLEN.name = 'solen'; U.MOLNEN.forEach(k => k.m.name = `moln-${k.i}`);
   let kant = null; scen.traverse(o => { if (o.isMesh && o.geometry.type === 'ExtrudeGeometry' && Array.isArray(o.material) && o.parent === scen) { o.name = 'iskant'; kant = o; } });
   // glTF har ingen BackSide: baksidorna vänds till riktiga framsidor åt andra hållet
   scen.traverse(o => { if (o.isMesh && o.material.side === THREE.BackSide) {
@@ -38,7 +38,7 @@ window.exportera = async () => {
     o.material = new THREE.MeshLambertMaterial({ map: t }); };
   let stor = null; parmen.traverse(o => { if (o.isMesh && o.geometry.parameters?.height > 1.5 && (!stor || o.geometry.parameters.height > stor.geometry.parameters.height)) stor = o; });
   botten(stor, '#FBF6EA'); stor.name = 'himlen';
-  let mark = null; scen.traverse(o => { const p = o.isMesh && o.geometry.parameters; if (p && o.geometry.type === 'PlaneGeometry' && Math.abs(p.width - 3.9) < 0.01 && Math.abs(p.height - 2.26) < 0.01) mark = o; });
+  let mark = U.MARK ?? null; if (!mark) scen.traverse(o => { const p = o.isMesh && o.geometry.parameters; if (p && o.geometry.type === 'PlaneGeometry' && Math.abs(p.width - 3.9) < 0.01 && Math.abs(p.height - 2.26) < 0.01) mark = o; });
   botten(mark, '#FBF6EA'); mark.name = 'marken';
   // skuggkroppar: urklippets form som ogenomskinliga rutor strax bakom kortet (fframes kastar ingen skugga genom alfa).
   // Formen läses genom texturens upprepning och förskjutning (072:s kullar visar en del av bilden), annars syns kroppen där kortet är genomskinligt
@@ -77,7 +77,8 @@ window.exportera = async () => {
   const uppslag = { parm: PARM, sida: SIDA, slutet,
     kort: KORT.map(([namn, k]) => ({ namn, flik: k.flik ? namn + '-flik' : null, x: k.x, y: k.y, z: k.z, h: k.h, w: k.w, hog: k.hog, skugga: k.m.receiveShadow !== false })),   // skugga: glTF har ingen receiveShadow (072:s kullar, granar, buskar tar ingen)
     moln: U.MOLNEN.map(k => ({ namn: `moln-${k.i}`, x: k.x, i: k.i })),
-    vyer: Object.fromEntries(['in', 'damm', 'uppslag', 'drivan', 'is', 'anka', 'ring', 'ankhej', 'skr'].map(n => [n, v(U.VY[n]()).map(x => Array.isArray(x) ? x.map(r4) : x)])) };
+    vyer: Object.fromEntries((U.KORT ? Object.keys(U.VY) : ['in', 'damm', 'uppslag', 'drivan', 'is', 'anka', 'ring', 'ankhej', 'skr'])
+      .flatMap(n => { try { return [[n, v(U.VY[n]()).map(x => Array.isArray(x) ? x.map(r4) : x)]]; } catch { return []; } })) };   // vyer som behöver figurens plats (g) räknas i Rust
   const RD = rader(await import(`/${AV}/storyboard/rader.mjs`));
   const rj = JSON.parse(JSON.stringify({ RAD: RD.RAD, ROST: RD.ROST, ORD: RD.ORD, ROSTMAPP: RD.ROSTMAPP, MATTA: RD.MATTA, DURATION: RD.DURATION }));
   return { glb: btoa(s), uppslag: JSON.stringify(uppslag, null, 1), rader: JSON.stringify(rj, null, 1), omatt };

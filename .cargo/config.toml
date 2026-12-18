@@ -1,0 +1,4 @@
+# En gemensam byggmapp för alla fframes-crates i repot (avsnitt/*/fframes, produktion/fframes-*),
+# så att beroendena byggs en gång i stället för 2–6 GB per crate. Se produktion/fframes-utrullning-plan.md steg 0.
+[build]
+target-dir = "target-rust"

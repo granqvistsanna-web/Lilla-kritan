@@ -3,8 +3,7 @@
 //! CatmullRomCurve3.getPointAt). Allt i f64 som i JS; kontrolleras mot facit/facit.json med `cargo run --release --bin kontroll`.
 use kritan::kamera::{V3, lerp3};
 use kritan::rigg::{kl, mix, mjuk};
-use serde_json::Value;
-use std::collections::HashMap;
+use kritan::rader::Rader;
 use std::f64::consts::PI;
 
 pub const SIDA: f64 = 0.075;
@@ -17,11 +16,7 @@ pub const BH: f64 = 0.125;
 pub const BE: f64 = BH / 689.;
 pub const ALYFT: f64 = 59. * BE;
 
-pub fn e5(u: f64) -> f64 { let u = kl(0., 1., u); u * u * u * (u * (u * 6. - 15.) + 10.) }
-pub fn e(t: f64, a: f64, b: f64) -> f64 { e5((t - a) / (b - a)) }
-pub fn bump(a: f64, b: f64, t: f64, r: f64) -> f64 { mjuk((t - a) / r) * mjuk((b - t) / r) }
-pub fn gate(t: f64, a: f64, b: f64) -> f64 { bump(a, b, t, 0.28) }
-pub fn gatek(t: f64, a: f64, b: f64, k: f64) -> f64 { bump(a, b, t, k) }
+pub use kritan::rader::{Rad, bump, e, e5, gate, gatek};
 pub fn k01(u: f64) -> f64 { kl(0., 1., u) }
 
 // ---- ringen: spåren i isen ligger på en ellips ----
@@ -30,7 +25,6 @@ pub const RA: f64 = 0.70;
 pub const RB: f64 = 0.30;
 pub fn pa(th: f64) -> [f64; 2] { let a = th * PI / 180.; [RC[0] + RA * a.cos(), RC[1] + RB * a.sin()] }
 
-pub struct Rad { pub id: String, pub s: f64, pub d: f64, pub malin: Vec<(usize, f64)> }
 
 /// en glidtur: start, stopp, vinklarna på ellipsen, skären och farttabellen
 pub struct Glid { pub a: f64, pub b: f64, pub t0: f64, pub t1: f64, pub drivan: bool, pub fr: f64, pub lut: Option<(f64, f64)>, pub push: Vec<f64>, pub tab: Vec<f64> }
@@ -99,12 +93,9 @@ pub struct Fagel { pub t: f64, pub flax: f64, pub oppen: f64, pub blink: f64, pu
 #[derive(Clone, Copy, Debug)]
 pub struct AnkLage { pub x: f64, pub y: f64, pub z: f64, pub rot: f64, pub sx: f64, pub sy: f64, pub p: Fagel, pub syns: bool, pub mark: bool }
 
+/// 072:s tider; raderna (s, m, ln, sv, ord, duration) når man genom Deref till kritan::rader::Rader
 pub struct Tider {
-    pub rad: Vec<Rad>,
-    rr: HashMap<String, usize>,
-    rost: Vec<f64>,
-    pub ord: HashMap<String, f64>,
-    pub duration: f64,
+    r: Rader,
     pub hopp4: [f64; 3],
     pub res_gl: f64,
     pub res_duns: f64,
@@ -159,20 +150,12 @@ fn pick_vinkel(u: f64) -> f64 {
     mix(va, vb, if vb > 60. && va < 60. { k * k } else { mjuk(k) })
 }
 
+impl std::ops::Deref for Tider { type Target = Rader; fn deref(&self) -> &Rader { &self.r } }
+
 impl Tider {
     pub fn las(json: &str) -> Self {
-        let v: Value = serde_json::from_str(json).expect("rader.json");
-        let rad: Vec<Rad> = v["RAD"].as_array().unwrap().iter().map(|r| Rad {
-            id: r["id"].as_str().unwrap().into(),
-            s: r["s"].as_f64().unwrap(),
-            d: r["d"].as_f64().unwrap(),
-            malin: r["malin"].as_array().unwrap().iter().map(|m| (m[0].as_u64().unwrap() as usize, m[1].as_f64().unwrap())).collect(),
-        }).collect();
-        let rr = rad.iter().enumerate().map(|(i, r)| (r.id.clone(), i)).collect();
-        let rost = v["ROST"].as_array().unwrap().iter().map(|r| r[1].as_f64().unwrap()).collect();
-        let ord = v["ORD"].as_object().unwrap().iter().map(|(k, x)| (k.clone(), x.as_f64().unwrap())).collect();
         let mut t = Tider {
-            rad, rr, rost, ord, duration: v["DURATION"].as_f64().unwrap(),
+            r: Rader::las(json),
             hopp4: [0.; 3], res_gl: 0., res_duns: 0., upp: 0., gl: vec![], stopp: vec![], drivtid: [0.; 2], ur: [0.; 2], ut: [0.; 2],
             steg24: [0.; 2], vingel: 0., h34: 0., land34: 0., duns34: 0., upp34: [0.; 2], fkom: [0.; 2], oraupp: 0., duck: 0., pa_l: 0., pa_r: 0., apa: [0.; 2],
             agl: vec![], perch: PERCH, inflyg: [0.; 2], utflyg: [0.; 2], land: 0., bana_in: Kurva::ny(vec![[0.; 3], [1.; 3]]), bana_ut: Kurva::ny(vec![[0.; 3], [1.; 3]]),
@@ -217,15 +200,6 @@ impl Tider {
         t.aupp = aupp; t.pick = pick;
         t
     }
-
-    pub fn rr(&self, id: &str) -> &Rad { &self.rad[*self.rr.get(id).unwrap_or_else(|| panic!("okänd rad {id}"))] }
-    pub fn s(&self, id: &str) -> f64 { if id == "slut" { self.rr("slut").s } else { self.rr(id).s } }
-    /// när Malin börjar (tysta rader: 0,25 s in)
-    pub fn m(&self, id: &str) -> f64 { let r = self.rr(id); r.s + r.malin.first().map_or(0.25, |m| m.1) }
-    pub fn ln(&self, id: &str) -> f64 { self.rr(id).malin.first().map_or(0., |m| self.rost[m.0 - 1]) }
-    /// svaret: 0,2 s efter repliken
-    pub fn sv(&self, id: &str) -> f64 { self.m(id) + self.ln(id) + 0.2 }
-    pub fn rad_vid(&self, t: f64) -> &Rad { &self.rad[self.rad.iter().rposition(|r| r.s <= t).unwrap_or(0)] }
 
     pub fn glid_u(g: &Glid, t: f64) -> f64 {
         let tb = &g.tab;

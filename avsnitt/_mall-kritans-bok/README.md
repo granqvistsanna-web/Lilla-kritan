@@ -10,6 +10,10 @@ Ett litet, körbart bokavsnitt (kaninen, solen, en glass, två blommor) att bör
 4. Grind 5: `storyboard/scen.js` (lägena per rad, figuren som platt kort) och `node avsnitt/NNN-namn/storyboard/bygg.mjs [--animatik]`.
 5. Grind 6: `scener/boken/boken.js` (riggen, tiderna, rörelserna per rad, bildrutan, vyerna per rad, volymerna).
 
+## I fframes (nya avsnitt från 2026-12-18)
+
+Nya avsnitt renderas i fframes, inte i three.js: `fframes/` här är mallen (boken, korten, kameran, kaninen, ljudet ur raderna, `--sprak`). Storyboarden (grind 1–5) görs som förut; sedan `node produktion/fframes-bok/exportera.mjs avsnitt/NNN-namn` och grind 6 i `fframes/src/video.rs` i stället för `scener/boken/boken.js`. Receptet står i [`format/fframes.md`](../../format/fframes.md).
+
 ## Filerna
 
 | Fil | Vad | Byts |

@@ -27,7 +27,7 @@ export async function byggUppslaget(scen) {
   const SOLEN = pa(tex(trim(SOL_I)), 0.5, 0.12, 0.9), SOL_R = ruta(SOL_I);
   const MOLNEN = [[MOLN1, 0.22, -0.66, 0.9], [MOLN2, 0.16, -0.26, 1.05], [MOLN3, 0.13, 0.62, 1.0]].map(([m, h, x, y], i) => ({ m: pa(m, h, x, y), x, i }));
   const SKOG = [[-0.98, -0.36, 0.5], [-0.72, -0.4, 0.62], [0.38, -0.38, 0.56], [0.94, -0.4, 0.6], [-1.24, -0.42, 0.56], [1.22, -0.36, 0.52]].map(([x, z, h]) => kort(GRAN, h, x, z));
-  platt(tex(mark('#6CC04A', '#8ED46A', '#56A83A')), 2.26 * BOK, 0, 0.0, 1.5 * BOK, SIDA + 0.0004);   // marken: [färg, ljus, mörk]
+  const MARK = platt(tex(mark('#6CC04A', '#8ED46A', '#56A83A')), 2.26 * BOK, 0, 0.0, 1.5 * BOK, SIDA + 0.0004);   // marken: [färg, ljus, mörk]
   // sakerna barnet hittar: synliga hela tiden, utspridda
   const BLOMMOR = [[BLOM1, 0.18, 0.5, 0.47], [BLOM2, 0.17, 0.78, 0.2]].map(([m, h, x, z]) => kort(m, h, x, z));
   // hjälpsaken: kortet ligger platt (bildsidan upp) där kritan ritar det och reser sig sedan
@@ -42,5 +42,7 @@ export async function byggUppslaget(scen) {
     uppslag: () => [v3(0.12, 0.84, 1.62), v3(0.12, 0.18, -0.02), 32],
     hejda: g => [g.clone().add(v3(-0.1, 0.36, 0.82)), g.clone().add(v3(0.02, 0.2, -0.2)), 32],
   };
-  return { satt, kort, platt, BAK, SOLEN, SOL_R, MOLNEN, SKOG, BLOMMOR, SAKKORT, SAK_R, VY };
+  // korten med namn för fframes (produktion/fframes-bok/exportera.mjs): namnen är de som Rust hittar i bok.glb
+  const KORT = [...BAK.map((k, i) => [`bak-${i}`, k]), ...SKOG.map((k, i) => [`gran-${i}`, k]), ...BLOMMOR.map((k, i) => [`blomma-${i}`, k]), ['sakkort', SAKKORT]];
+  return { satt, insida, kort, platt, BAK, SOLEN, SOL_R, MOLNEN, SKOG, BLOMMOR, SAKKORT, SAK_R, VY, KORT, MARK };
 }

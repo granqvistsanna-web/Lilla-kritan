@@ -6,63 +6,42 @@ use crate::kamera072;
 use crate::korten::{FAST, Korten};
 use crate::tider::*;
 use fframes::three_d::*;
-use fframes::{AudioMap, AudioTrack, AudioTimestamp::{Eof, Second}, Color, Duration, FFramesContext, Frame, Svgr, Video, include_media_dir};
+use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video, include_media_dir};
 use kritan::bok::{flik_syns, vik};
 use kritan::kamera::{Kam, Skarpa, V3};
 use kritan::fagel::{self, Anka};
 use kritan::kanel::{self, Plats, Tillagg};
 use kritan::klistermarke::{Marke, klistermarke};
 use kritan::kritan_ritar::{self as kr, Kritan, Ruta, glimt};
+use kritan::bild::{self, kritiris, skarm, v};
+use kritan::figur::FigurKort;
+use kritan::ljud::{self, Ljud};
+use kritan::ljus;
 use kritan::rigg::Rigg;
+use kritan::uppslag::{self, Uppslag};
 use std::sync::Arc;
 
 include_media_dir!(pub struct Media072, "media");
 
-pub const WIDTH: usize = 1920;
-pub const HEIGHT: usize = 1080;
-pub const FPS: usize = 30;
-/// färgmatrisen (PBR-glansen bort): fframes-prov/bok:s matris passades om mot 072:s vinterljus i three.js,
-/// 9 715 jämna rutor vid elva tider (passa.py, de 20 % sämsta bort), medelfel 5 → 1–2,7 av 255 (18/12)
-const GRADERING: &str = "0.904 0.345 -0.184 0 -0.0190  -0.006 1.148 -0.041 0 -0.0454  -0.125 0.322 0.904 0 -0.0441  0 0 0 1 0";
+pub use kritan::bild::{FPS, HEIGHT, WIDTH};
 /// kaninens färg som i three.js: passad på kaninens bildpunkter vid 24, 40 och 100 s (verktyg i commit 2026-12-18; fel 4,5 → 1,6)
 const KANIN_TON: &str = "1.1912 -0.2701 0.0960 0.0000 -0.0262  0.0120 0.9077 0.0529 0.0000 0.0083  0.1593 -0.3668 1.1460 0.0000 0.0129  0 0 0 1 0";
-fn hex(s: &str) -> Rgb { Rgb::hex(u32::from_str_radix(s.trim_start_matches('#'), 16).unwrap_or(0)) }
-fn v(a: [f64; 3]) -> Vec3 { vec3(a[0] as f32, a[1] as f32, a[2] as f32) }
-
-struct Nod { id: NodeId, flik: Option<NodeId> }
 /// ett klistermärke (boken.js RAKNA): tider, siffra (i + 1), storlek d i m och punkten q i världen
 struct Rakna { t0: f64, t1: f64, i: u8, d: f64, q: Vec3 }
 /// skridskoparets ruta och linjefärg, mätta av ruta() och linjeFarg() i JS (prov/kritan/fall.json, samma bilder)
 const SKR_R: Ruta = Ruta { ox: 260., oy: 792., w: 523., h: 205., W: 1024., H: 1024. };
 const SKR_FARG: &str = "hsl(4 55% 30%)";
-/// boken-effekter.wav (render.mjs) ligger 5,0 ms (240 samples vid 48 kHz) efter fframes mix i hela filmen, mätt med korskorrelation 2026-12-18
-const LJUD_SENT: f32 = 0.005;
-/// ljudfilens längd i s och antal kanaler (ffprobe; bara i konstruktorn)
-fn probe(fil: &str) -> (f64, u32) {
-    let o = std::process::Command::new("ffprobe").args(["-v", "error", "-select_streams", "a:0", "-show_entries", "stream=channels:format=duration", "-of", "default=nw=1:nk=1", fil]).output().expect("ffprobe");
-    let s = String::from_utf8_lossy(&o.stdout); let mut r = s.split_whitespace();
-    let k = r.next().and_then(|v| v.parse().ok()).unwrap_or_else(|| panic!("kanalerna i {fil}"));
-    (r.next().and_then(|v| v.parse().ok()).unwrap_or_else(|| panic!("längden på {fil}")), k)
-}
-/// ljudmappen: en länk per ljudfil (fframes MediaDirectory läser en platt mapp), i target
-pub fn ljudmapp(ljud: &[Ljud]) -> std::path::PathBuf {
-    let rot = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
-    let mapp = std::env::temp_dir().join("bok072-ljud");
-    let _ = std::fs::remove_dir_all(&mapp);
-    std::fs::create_dir_all(&mapp).expect("ljudmappen");
-    for l in ljud { let _ = std::os::unix::fs::symlink(format!("{rot}/{}", l.fil), mapp.join(&l.namn)); }
-    mapp
-}
 fn kamera_av(c: &Kam) -> Camera { Camera::perspective(c.fov as f32).position(v(c.pos)).look_at(v(c.mal)).clip(0.25, 40.) }
-fn skarm(cam: &Camera, p: Vec3) -> [f64; 2] { cam.project(p, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]) }
 
-/// En bit ljud ur sidans window.LJUD (data/ljud.json): fil (bara namnet, ljudmappen har länkar), start, slut, volym, toningar
-pub struct Ljud { pub namn: String, pub fil: String, pub t0: f32, pub t1: Option<f32>, pub vol: f32, pub fin: f32, pub fut: f32 }
+/// ljudmappen för main.rs (en länk per fil)
+pub fn ljudmapp(l: &[Ljud]) -> std::path::PathBuf { ljud::ljudmapp(l, ROT, "bok072") }
+const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
 
 pub struct Video072 {
     pub ljud: Vec<Ljud>,
     scen: Scene,
     renderer: Renderer,
+    gradering: &'static str,
     tider: Tider,
     korten: Korten,
     rigg: Rigg,
@@ -73,10 +52,9 @@ pub struct Video072 {
     /// kritirisen: (start, medaljongens mitt)
     iris: Option<(f64, V3)>,
     parmen: NodeId,
-    noder: Vec<(String, Nod)>,
+    noder: Vec<(String, uppslag::Nod)>,
     moln: Vec<(NodeId, f64, f64)>,
-    figur: NodeId,
-    figur_bak: NodeId,
+    figur: FigurKort,
     teck: [(NodeId, Option<NodeId>, f64, f64); 2],
     /// de färdiga skridskorna som två kort per par (boken.js halvor), som poppar på fötterna en i taget
     halvor: [[NodeId; 2]; 2],
@@ -91,34 +69,10 @@ impl Video072 {
         let dir = env!("CARGO_MANIFEST_DIR");
         let las = |f: &str| std::fs::read_to_string(format!("{dir}/data/{f}")).unwrap_or_else(|_| panic!("data/{f}"));
         let tider = Tider::las(&las("rader.json"));
-        let u: serde_json::Value = serde_json::from_str(&las("uppslag.json")).unwrap();
-        let korten = Korten::ny(&tider, &u);
-        // ljudet som render.mjs effektWav: varje fil på sin tid, vol × 0,4, tonas in 0,02 s (fadeIn); med langd klipps den och tonas ut (fade),
-        // med loop läggs den om och om igen (filens längd mäts med ffprobe)
-        let ljud = {
-            let l: serde_json::Value = serde_json::from_str(&las("ljud.json")).unwrap();
-            let mut ut = vec![];
-            for x in l.as_array().unwrap() {
-                let fil = x["fil"].as_str().unwrap().to_string();
-                let namn = fil.rsplit('/').next().unwrap().to_string();
-                let (fl, kanaler) = probe(&format!("{dir}/../../../{fil}"));
-                // / 0,95: render.mjs alimiter=limit=0.95 höjer utgången med 1/limit (level=1)
-                // ffmpeg aformat sprider en monofil på två kanaler med -3 dB i var (swresample, center_mix_level); fframes kopierar den rakt
-                let (t, vol, langd) = (x["t"].as_f64().unwrap(), x["vol"].as_f64().unwrap() * 0.4 / 0.95 * if kanaler == 1 { std::f64::consts::FRAC_1_SQRT_2 } else { 1. }, x["langd"].as_f64());
-                let (fin, fut) = (x["fadeIn"].as_f64().unwrap_or(0.02), x["fade"].as_f64().unwrap_or(0.3));
-                let bit = |t0: f64, t1: Option<f64>, fin: f64, fut: f64| Ljud { namn: namn.clone(), fil: fil.clone(), t0: t0 as f32, t1: t1.map(|v| v as f32), vol: vol as f32, fin: fin as f32, fut: fut as f32 };
-                match (langd, x["loop"].as_bool() == Some(true)) {
-                    (None, _) => ut.push(bit(t, None, fin, 0.)),
-                    (Some(n), false) => ut.push(bit(t, Some(t + n), fin, fut)),
-                    (Some(n), true) => {
-                        let d = fl;
-                        let mut a = t;
-                        while a < t + n - 1e-3 { let b = (a + d).min(t + n); ut.push(bit(a, Some(b), if a == t { fin } else { 0. }, if b >= t + n - 1e-6 { fut } else { 0. })); a += d; }
-                    }
-                }
-            }
-            ut
-        };
+        let upp = Uppslag::las(&format!("{dir}/data"));
+        let u = &upp.json;
+        let korten = Korten::ny(&tider, u);
+        let ljud = ljud::las(&las("ljud.json"), ROT);
         let sl = &u["slutet"];
         let c = [0, 1, 2].map(|i| sl["C"][i].as_f64().unwrap());
         let (kam, skarpa, iris): (Vec<Kam>, Vec<Skarpa>, _) = {
@@ -127,53 +81,11 @@ impl Video072 {
             ((0..=n).map(|i| k.vid(i as f64 / FPS as f64)).collect(), (0..=n).map(|i| k.aktiv(i as f64 / FPS as f64)).collect(), k.iris)
         };
 
-        let glb = std::fs::read(format!("{dir}/data/bok.glb")).expect("data/bok.glb (node produktion/fframes-bok/exportera.mjs avsnitt/072-…)");
-        let modell = Model::from_gltf(&glb).expect("bok.glb");
-        let mut scen = Scene::new();
-        let bok = modell.add_to(&mut scen, None);
+        let Uppslag { mut scen, bok, noder, moln, parmen, .. } = upp;
         let hitta = |scen: &Scene, n: &str| bok.find(scen, n).unwrap_or_else(|| panic!("saknas i bok.glb: {n}"));
-        let noder = u["kort"].as_array().unwrap().iter().map(|k| { let n = k["namn"].as_str().unwrap();
-            (n.to_string(), Nod { id: hitta(&scen, n), flik: k["flik"].as_str().map(|f| hitta(&scen, f)) }) }).collect();
-        let moln = u["moln"].as_array().unwrap().iter().map(|m| (hitta(&scen, m["namn"].as_str().unwrap()), m["x"].as_f64().unwrap(), m["i"].as_f64().unwrap())).collect();
-        let parmen = hitta(&scen, "parmen");
-        if let Ok(dolj) = std::env::var("DOLJ") {   // felsökning: DOLJ=namn,namn döljer noder
-            let mut ids: Vec<NodeId> = scen.nodes().filter(|(_, n)| n.name.as_deref().is_some_and(|x| dolj.split(',').any(|d| d == x))).map(|(id, _)| id).collect();
-            for d in dolj.split(',').filter_map(|d| d.split_once('/')) {   // förälder/barn: bara barnet
-                if let Some(f) = bok.find(&scen, d.0) { for b in scen.descendants(f) { if scen[b].name.as_deref() == Some(d.1) { ids.push(b); } } }
-            }
-            for id in ids { scen[id].visible = false; }
-        }
-        // kort som inte tar skugga i three.js (uppslaget.js receiveShadow = false: kullarna, träden, granarna, buskarna)
-        for k in u["kort"].as_array().unwrap().iter().filter(|k| k["skugga"] == false) {
-            let id = hitta(&scen, k["namn"].as_str().unwrap());
-            let ids: Vec<NodeId> = std::iter::once(id).chain(scen.descendants(id)).collect();
-            for i in ids { if let Some(m) = scen[i].mesh_mut() { m.receive_shadow = false; } }
-        }
-        // som fframes-prov/bok: skuggfläckarna skriver inget djup, allt papper är matt (GLTFExporter skriver Lambert som metall 0,5)
-        let flackar: Vec<NodeId> = scen.nodes().filter(|(_, n)| n.as_mesh().is_some_and(|m| m.material.transparent && m.material.shading == Shading::Unlit)).map(|(id, _)| id).collect();
-        for id in flackar { if let Some(m) = scen[id].material_mut() { m.depth_write = false; } }
-        let alla: Vec<NodeId> = scen.nodes().filter(|(_, n)| n.as_mesh().is_some_and(|m| m.material.shading == Shading::Standard)).map(|(id, _)| id).collect();
-        for id in alla { if let Some(m) = scen[id].material_mut() { m.metalness = 0.; m.roughness = 1.; } }
-        // urklippta kort kastar skugga genom sina skuggkroppar (export.js); bara fågeln (DoubleSide) kastar genom alfa (vendor-lappen, skuggpasset)
-        let urklipp: Vec<NodeId> = scen.nodes().filter(|(_, n)| n.as_mesh().is_some_and(|m| m.material.transparent)).map(|(id, _)| id).collect();
-        for id in urklipp { if let Some(m) = scen[id].mesh_mut() { m.cast_shadow = false; } }
-        // vinterljuset (boken.js: ljuset(scen, { himmel: ['#F4F8FF', '#C8D2DC', 2.3], sol: ['#FFF6EA', 2.0], hojd: 4.4 })): ingen molnskugga
-        scen.add(Node::light(Light::hemisphere(hex("#F4F8FF"), hex("#C8D2DC"), 2.3)));
-        scen.add(Node::light(Light::directional(hex("#FFF6EA"), 2.0, vec3(-2.2, 4.4, 3.0)).with_shadow(Shadow {
-            map_size: 4096, softness: 8.0, bias: 1.5,
-            bounds: Some(Aabb::from_points([vec3(-2.6, -0.1, -2.6), vec3(2.6, 2.0, 2.6)])), ..Default::default() })));
+        let ljuset = ljus::vinter(&mut scen);
         // kaninens kort (figurKort): origo i fötterna, ny textur ur riggen varje bildruta
-        const TON: Rgb = Rgb::linear(0.908, 0.967, 1.0);
-        let (bx, by, bw, bh) = (kanel::VB.0 as f32, kanel::VB.1 as f32, kanel::VB.2 as f32, kanel::VB.3 as f32);
-        let en = E as f32;
-        let geo = Geometry::plane(bw * en, bh * en).translate((bx + bw / 2. - 512.) * en, (kanel::FOTTER as f32 - (by + bh / 2.)) * en, 0.);
-        let figur = scen.add(Node::mesh(geo.clone(), Material::standard(TON).roughness(1.).emissive(TON, 0.3).transparent()).named("figur"));
-        // baksidan: vitt papper (figurKort: färg svart, emissive #F4ECDD, alphaTest 0,5, BackSide); syns när kortet fallit vid stängningen
-        let mut bmat = Material::standard(Rgb::linear(0., 0., 0.)).roughness(1.).emissive(hex("#F4ECDD"), 1.).transparent();
-        bmat.side = Side::Back; bmat.depth_write = true;
-        let figur_bak = scen.add_to(figur, Node::mesh(geo, bmat).named("figur-bak"));
-        // ingen kastad skugga: figurKort är FrontSide, och three.js ritar då skuggan med baksidan (shadowSide), som solen framifrån aldrig ser
-        if let Some(m) = scen[figur].mesh_mut() { m.cast_shadow = false; }
+        let figur = FigurKort::ny(&mut scen, "figur", kanel::VB, kanel::FOTTER, E, Rgb::linear(0.908, 0.967, 1.0));
         // kritans skridskopar (skrkort, ankskrkort): syns bara kring fyllningen
         let teck = [("skrkort", "13"), ("ankskrkort", "29c")].map(|(n, b)| { let k = hitta(&scen, n); let f0 = tider.m(b) - 1.05; (k, bok.find(&scen, &format!("{n}-flik")), f0, f0 + 0.65) });
         // flikarna ligger 0,1 mm under isen (SIDA + 0,0009); three.js ritar dem ändå (renderOrder, inget djup), fframes djuptestar: lyft över isen
@@ -246,11 +158,10 @@ impl Video072 {
         { let a = al(m31); rakna.push(Rakna { t0: m31 + o("fag31b"), t1: slut_rad("31b"), i: 1, d: 0.09, q: vec3(a.x as f32, sida + bh + 0.09, a.z as f32) }); }
 
         let fx = Effekter::ny(&mut scen, &tider);
-        let renderer = Renderer::new(WIDTH as u32, HEIGHT as u32).scaled(SKALA).tone_mapping(ToneMapping::Linear).exposure(1.0);
-        Self { ljud, scen, renderer, tider, korten, rigg: Rigg::kanel(), kam, skarpa, iris, parmen, noder, moln, figur, figur_bak, teck, halvor, anka, kritan, rakna, fx }
+        Self { ljud, scen, renderer: bild::renderer(), gradering: ljuset.gradering, tider, korten, rigg: Rigg::kanel(), kam, skarpa, iris, parmen, noder, moln, figur, teck, halvor, anka, kritan, rakna, fx }
     }
 
-    fn nod(&self, n: &str) -> &Nod { &self.noder.iter().find(|(m, _)| m == n).unwrap().1 }
+    fn nod(&self, n: &str) -> &uppslag::Nod { &self.noder.iter().find(|(m, _)| m == n).unwrap().1 }
 
     fn bild<'a>(&'a self, t: f64, ctx: &FFramesContext<'a, '_>) -> (fframes::media::ImageData<'static>, Svgr<'a>) {
         let (td, kt) = (&self.tider, &self.korten);
@@ -266,7 +177,7 @@ impl Video072 {
             let skriv = e > 0.3;   // nedfällda kort skär inte hål i varandra
             for id in std::iter::once(nod.id).chain(s.descendants(nod.id)) { if let Some(m) = s[id].material_mut() { m.depth_write = skriv; } }
         }
-        for &(id, x, i) in &self.moln { s[id].position.x = (x + 0.025 * (t * 0.06 + i * 2.).sin()) as f32; }
+        uppslag::moln(&mut s, &self.moln, t);
         // drivan gungar till när kaninen åker in, skälver när öronen poppar upp, duckar och när kaninen reser sig
         {
             let puff = td.s("18") + 0.42;
@@ -322,12 +233,12 @@ impl Video072 {
             0.4 * bump(dt[1] - 0.3, dt[1] + 0.12, t, 0.14) + 0.16 * (e_(t, dt[1], dt[1] + 0.2) - e_(t, ou + 0.22, ou + 0.5))
                 + 0.05 * (2. * std::f64::consts::PI * 0.55 * (t - ou - 0.75)).sin() * gatek(t, ou + 0.75, du + 0.1, 0.3)
         };
-        s[self.figur].visible = t >= kt.fig.upp.unwrap();
-        s[self.figur].position = vec3(kp[0] as f32, y as f32, kp[2] as f32);
-        s[self.figur].rotation = euler(rx as f32, 0., -dyk as f32);
-        // kastad skugga bara när kortet fallit bakåt: three.js ritar FrontSide-kortets skugga med baksidan, som vetter mot solen först då
-        if let Some(m) = s[self.figur_bak].mesh_mut() { m.cast_shadow = e < 0.5; }
-        if s[self.figur].visible {
+        let fid = self.figur.fram;
+        s[fid].visible = t >= kt.fig.upp.unwrap();
+        s[fid].position = vec3(kp[0] as f32, y as f32, kp[2] as f32);
+        s[fid].rotation = euler(rx as f32, 0., -dyk as f32);
+        self.figur.skugga(&mut s, e);
+        if s[fid].visible {
             let dir = (mal - pos).normalize();
             let d = (vec3(kp[0] as f32, kp[1] as f32 + FH as f32 / 2., kp[2] as f32) - pos).dot(dir).max(0.1);
             let px = HEIGHT as f32 / 2. / (d * ((c.fov as f32).to_radians() / 2.).tan()) * en();
@@ -347,24 +258,16 @@ impl Video072 {
                 _ => Svgr::empty(),
             } };
             let svg = kanel::rita(ctx, &f, &p, px as f64, t, &Tillagg { lagg: &lagg, byt_ben: [skl, skr] });
-            let svg = fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width={kanel::VB.2} height={kanel::VB.3}>
-                <defs><filter id="kaninTon" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={KANIN_TON} /></filter></defs>
-                <g filter="url(#kaninTon)">{svg}</g>
-            </svg>);
-            if let Some(im) = ctx.render_svgr(svg, kanel::VB.2 as u32, kanel::VB.3 as u32) {
-                let tex = Arc::new(Texture::from_image(&im));
-                if let Some(m) = s[self.figur_bak].material_mut() { m.map = Some(tex.clone()); }
-                if let Some(m) = s[self.figur].material_mut() { m.map = Some(tex.clone()); m.emissive_map = Some(tex); m.depth_write = e > 0.3; }
-            }
+            self.figur.satt(&mut s, ctx, svg, KANIN_TON, e);
         }
         // kaninens kort i världen (fig2varld): bildens px → världen
-        let fig_m = Mat4::from_rotation_translation(s[self.figur].rotation, s[self.figur].position);
+        let fig_m = Mat4::from_rotation_translation(s[fid].rotation, s[fid].position);
         let fig2varld = |x: f64, y: f64| fig_m.transform_point3(vec3(((x - 512.) * E) as f32, ((FOT - y) * E) as f32, 0.01));
         if let Ok(d) = std::env::var("DOLJ") {   // DOLJ når också figuren och fågeln, som läggs till efter glTF-noderna
-            for (namn, id) in [("figur", self.figur), ("anka", self.anka)] { if d.split(',').any(|x| x == namn) { s[id].visible = false; } }
+            for (namn, id) in [("figur", fid), ("anka", self.anka)] { if d.split(',').any(|x| x == namn) { s[id].visible = false; } }
         }
         let kam_rot = Quat::from_mat4(&kamera.view_matrix().inverse());
-        let kanin_syns = s[self.figur].visible;
+        let kanin_syns = s[fid].visible;
         self.fx.stall(&mut s, td, t, kp, &al, kanin_syns, &fig2varld, kam_rot);
 
         // #ov: kritan, klistermärkena och gnistorna
@@ -401,47 +304,16 @@ impl Video072 {
             let sist = i == 12;
             ov.push(glimt(t, ringin + i as f64 * varv / 12., skarm(&kamera, vec3(x as f32, (SIDA + 0.01) as f32, z as f32)), if sist { 80. } else { 50. }, if sist { 5 } else { 3 }, 44.));
         }
-        // kritirisen (uppslag.js kritiris, SLUTET.iris): svart utanför, krämvit vinglig ring med boil 2,5 px, ny brusbild 6 gånger/s
-        if let Some((t0, cc)) = self.iris {
-            let (e_, [i0, i1, i2, i3], r0, ring0) = (t - t0, [2.0, 2.5, 2.7, 2.95], 1400., 300.);
-            let r = if e_ < i0 { r0 } else if e_ < i2 { r0 + (ring0 - r0) * kritan::rigg::mjuk((e_ - i0) / (i1 - i0)) } else { ring0 * (1. - kritan::rigg::mjuk((e_ - i2) / (i3 - i2))) };
-            if r < r0 {
-                let [cx, cy] = skarm(&kamera, v(cc));
-                let ring = (0..=144).map(|j| { let a = j as f64 / 144. * 2. * PI; let rr = r * (1. + 0.07 * (9. * a + t * 0.8).sin()); format!("{:.1} {:.1}", cx + rr * a.cos(), cy + rr * a.sin()) }).collect::<Vec<_>>().join("L");
-                let ring = format!("M{ring}Z");
-                let svart = if r > 1. { format!("M-50 -50H1970V1130H-50Z {ring}") } else { "M-50 -50H1970V1130H-50Z".to_string() };
-                let seed = (t * 6.).floor() as i64 % 50 + 1;
-                let bredd = format!("{:.1}", (r / 4.).min(14.));
-                ov.push(fframes::svgr!(<g>
-                    <defs><filter id="slutBoil" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280">
-                        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed={seed} />
-                        <feDisplacementMap in="SourceGraphic" scale="2.5" />
-                    </filter></defs>
-                    <path d={svart} fill="#101010" fill-rule="evenodd" />
-                    {if r > 1. { fframes::svgr!(<path d={ring} fill="none" stroke="#fff8e0" stroke-width={bredd} stroke-linejoin="round" filter="url(#slutBoil)" />) } else { Svgr::empty() }}
-                </g>));
-            }
-        }
+        // kritirisen (uppslag.js kritiris, SLUTET.iris)
+        if let Some((t0, cc)) = self.iris { ov.extend(kritiris(t, t0, skarm(&kamera, v(cc)))); }
         // skärpedjupet (djupskarpa, NYLJUS): fokus på vyns mål; kaninen är skarp när den syns i bild och står närmare än målet, tonat vid bildkanten
         let sk = self.skarpa[((t * FPS as f64).round() as usize).min(self.skarpa.len() - 1)];
-        let fokus = {
-            let dm = (pos - v(sk.mal)).length() as f64;
-            let p = s[self.figur].position + vec3(0., (FH / 2.) as f32, 0.);
-            let d = p - pos;
-            if !s[self.figur].visible || d.dot((mal - pos).normalize()) <= 0. { dm } else {
-                let dl = d.length() as f64;
-                let [px, py] = skarm(&kamera, p);
-                let q = (px / 960. - 1.).abs().max((1. - py / 540.).abs());
-                let k = kritan::rigg::mjuk((0.98 - q) / 0.2) * kritan::rigg::mjuk((dm - dl) / 0.12 + 0.25);
-                dm + (dl - dm) * k
-            }
-        };
+        let fig = s[fid].visible.then(|| s[fid].position + vec3(0., (FH / 2.) as f32, 0.));
+        let fokus = bild::fokus(&kamera, pos, mal, v(sk.mal), fig);
         let kamera = kamera.bokeh(fokus as f32, (sk.ap * 1.8) as f32, (sk.blur * 1.5) as f32);
         (self.renderer.render(&s, &kamera), fframes::svgr!(<g>{ov}</g>))
     }
 }
-/// three.js ritar i 1,5 × storleken (PR 1,5) och skalar ner: kaninens kort och kritkornet blir skarpa (Sanna 2026-12-18)
-const SKALA: f32 = 1.5;
 fn en() -> f32 { E as f32 }
 fn e_(t: f64, a: f64, b: f64) -> f64 { e(t, a, b) }
 
@@ -454,29 +326,9 @@ impl Video for Video072 {
     const HEIGHT: usize = HEIGHT;
     const BACKGROUND_COLOR: Color = Color::WHITE;
     fn duration(&self) -> Duration<'_> { Duration::Seconds(self.tider.duration as f32) }
-    fn audio(&self) -> AudioMap<'_> {
-        AudioMap::from(self.ljud.iter().map(|l| {
-            let (t0, t1) = (l.t0 + LJUD_SENT, l.t1.map(|e| e + LJUD_SENT));
-            let r = match t1 { Some(e) => Second(t0)..Second(e), None => Second(t0)..Eof };
-            AudioTrack::new(&l.namn, r).volume(l.vol).fade_in(l.fin).fade_out(l.fut)
-        }).collect::<Vec<_>>())
-    }
+    fn audio(&self) -> AudioMap<'_> { ljud::audio_map(&self.ljud) }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (bild, ov) = self.bild(frame.seconds() as f64, ctx);
-        fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
-            <defs>
-                <radialGradient id="vinjett" cx="50%" cy="45%" r="70.7%">
-                    <stop offset="55%" stop-color="#3C2314" stop-opacity="0" />
-                    <stop offset="100%" stop-color="#3C2314" stop-opacity="0.12" />
-                </radialGradient>
-                <filter id="gradering" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
-                    <feColorMatrix type="matrix" values={GRADERING} />
-                </filter>
-            </defs>
-            <rect width="1920" height="1080" fill="#E9D9C2" />
-            <image href={bild.href()} x="0" y="0" width="1920" height="1080" filter="url(#gradering)" />
-            <rect width="1920" height="1080" fill="url(#vinjett)" />
-            {ov}
-        </svg>)
+        bild::ram(&bild, self.gradering, ov)
     }
 }
