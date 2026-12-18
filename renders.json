@@ -1,5 +1,5 @@
 {
- "at": 1797615190,
+ "at": 1797615193,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -7,14 +7,6 @@
    "koad": 1797610048,
    "start": 1797610048,
    "slut": 1797611117,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/bilderbok-outro",
-   "vad": "sätter ihop",
-   "koad": 1797610954,
-   "start": 1797610954,
-   "slut": 1797611059,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/skogen/bi/bi-liggande-mix-ljud-en.mp4",
    "vad": "render",
    "koad": 1797615183,
-   "start": 1797615183
+   "start": 1797615183,
+   "slut": 1797615193,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
