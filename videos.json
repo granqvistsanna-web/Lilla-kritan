@@ -18528,18 +18528,17 @@
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen/hagen.mp4"
  },
  "099": {
-  "name": "099 v2 med mamma i kod (förhandsvisning)",
+  "name": "Mamma i kod: 150, 192.9, 194, 198.5, 200, 206, 219, 230, 243 s",
   "status": "granska",
   "duration": 255.4,
-  "rendered": "2026-12-18 13:21 (Mamma byggd helt i kod som första försök (ingen skarv), den turkosa lilla vänd åt andra hållet. Inget korn på mamma än.)",
+  "rendered": "2026-12-18 13:21",
   "file": "avsnitt/099-dinon-och-agget-i-boken/film/forhand-099-v2.mp4",
   "stills": [
    {
-    "label": "jamforelse",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1218-1236-1.jpg"
+    "label": "mamma-kod",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1218-1321-1.png"
    }
-  ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1218-1321.mp4"
+  ]
  },
  "088": {
   "name": "Rulla snögubbe (parkerad)",
