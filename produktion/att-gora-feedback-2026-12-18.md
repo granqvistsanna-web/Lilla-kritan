@@ -16,13 +16,13 @@ Förhandsvisning 3 (091-1218-1601), byggd om i fframes (Rust) på Sannas begära
 - [x] 1:22 `cd0rvrztd7mxspzmyc` inget fågelpip (backpipet är gjort, inte inlagt i filmen än)
 - [x] 1:34 `cffj0kwvkgmxspzudn` bättre animation
 
-## 097 Motsatser i boken 2 (påbörjad)
-Förhandsvisning 7 (02:25). Påbörjat i `scener/boken/boken.js`: elefanten tar den stora glassen och håller den i tassen, och tuggorna når munnen. Det som återstod när sessionen stoppades: 3D-kontrollen (`--snabb --kontroll`) och förhandsvisningen.
+## 097 Motsatser i boken 2 (klar, uppladdad 18/12 16:01)
+Ombyggd i Rust (fframes, `fframes/`) på Sannas begäran ("rebuild video in rust"), med fixarna ur `scener/boken/boken.js`. Jämförd mot three.js vid 20 tider (medelfel 2,4–4,7 av 255).
 
-- [ ] hela `szgvyagpfjmxsls57t` fler uttryck och reaktioner hos djuren, svag andning
-- [ ] 1:12 `rpxm3ok46hmxslpadf` höj kameran, putsa kameran när den står still
-- [ ] 1:39 `u4hbej42ivmxslqhh2` elefanten håller glassen (påbörjad)
-- [ ] 2:00 `w7uwkip94omxslsfwi` höj kameran lite
+- [x] hela `szgvyagpfjmxsls57t` fler uttryck och reaktioner hos djuren, svag andning
+- [x] 1:12 `rpxm3ok46hmxslpadf` höj kameran, putsa kameran när den står still
+- [x] 1:39 `u4hbej42ivmxslqhh2` elefanten håller glassen
+- [x] 2:00 `w7uwkip94omxslsfwi` höj kameran lite
 
 ## 098 Traktorn drar loss vagnen (klar, uppladdad 18/12 14:35)
 Animatiken (01:46). Gjort i `manus.md`, `scener/hagen/hagen.js` och `storyboard/rader.mjs`: traktorn 1,15 × så att kaninen passar, mindre lera baktill, hästen går fram till vagnen och tar ett äpple med mulen, leksakstut i stället för tuta-tut. Sessionen "098 traktorn: feedback 18/12" väntade på renderingen. Kolla om filmen finns, annars rendera om, och gör sedan QA och uppladdning.
