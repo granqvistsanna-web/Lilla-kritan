@@ -1,5 +1,5 @@
 {
- "at": 1797628932,
+ "at": 1797628934,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -7,14 +7,6 @@
    "koad": 1797627098,
    "start": 1797627098,
    "slut": 1797627864,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797627571,
-   "start": 1797627571,
-   "slut": 1797627844,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797628931,
-   "start": 1797628931
+   "start": 1797628931,
+   "slut": 1797628932,
+   "kod": 0
   }
  ]
 }
