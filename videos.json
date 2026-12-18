@@ -18714,5 +18714,13 @@
   "file": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4",
   "status": "granska",
   "name": "Guess the Animal Sound (engelska)"
+ },
+ "JP-short-087-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-087-1-staende-1218-0758.mp4",
+  "duration": 26.2,
+  "rendered": "2026-12-18 07:58",
+  "file": "avsnitt/087-flygplanet/shorts/01-refrangen-staende.mp4",
+  "status": "granska",
+  "name": "Flygplanet: refrängen (stående)"
  }
 }
