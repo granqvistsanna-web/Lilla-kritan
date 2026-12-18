@@ -23938,9 +23938,10 @@
   "sec": 151,
   "tags": [],
   "note": "polish horse neck looks a bit odd. maybe set hay higher to horse reach",
-  "fixed": false,
+  "fixed": true,
   "at": 1797545865128,
-  "render": "2026-12-17 22:09 (förhandsvisning 3: åsnan riggad (kliver ut till gaffeln, skakar nej), hästen längre åt vänster och böjer benen när den äter, större hög, blinket 2:00 borta)"
+  "render": "2026-12-17 22:09 (förhandsvisning 3: åsnan riggad (kliver ut till gaffeln, skakar nej), hästen längre åt vänster och böjer benen när den äter, större hög, blinket 2:00 borta)",
+  "fixedAt": 1797557137097
  },
  "k80no1kxbwmxs4elg3": {
   "ep": "090",
