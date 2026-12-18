@@ -1,14 +1,6 @@
 {
- "at": 1797598566,
+ "at": 1797598572,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797595279,
-   "start": 1797595279,
-   "slut": 1797595610,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/forhand-099-v2.mp4",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/prenumerera. --en",
    "vad": "sätter ihop",
    "koad": 1797598405,
-   "start": 1797598405
+   "start": 1797598405,
+   "slut": 1797598572,
+   "kod": 0
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
