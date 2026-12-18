@@ -24116,5 +24116,25 @@
   "at": 1797577283908,
   "render": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))",
   "fixedAt": 1797580863493
+ },
+ "k66kle9l2wmxss3b1c": {
+  "ep": "072-fframes",
+  "time": "0:40",
+  "sec": 40,
+  "tags": [],
+  "note": "please polish fframes bunny color and sharpness. looks a bit blurry and a buit dull color of bunny in fframes versuib",
+  "fixed": false,
+  "at": 1797585663648,
+  "render": "2026-12-18 10:15"
+ },
+ "og7ljnvpitmxss3xsr": {
+  "ep": "072-fframes",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "please polish fframes bunny color and sharpness. looks a bit blurry and a buit dull color of bunny in fframes versuib",
+  "fixed": false,
+  "at": 1797585693147,
+  "render": "2026-12-18 10:15"
  }
 }
