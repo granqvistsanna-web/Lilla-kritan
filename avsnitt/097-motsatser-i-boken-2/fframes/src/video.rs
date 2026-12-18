@@ -98,6 +98,7 @@ pub struct Boken {
     tradskugga: NodeId,
     glas: NodeId, glasskugga: NodeId, stor: NodeId, sskugga: NodeId,
     parasoll: NodeId, pskugga: NodeId,
+    stor_rutsch: NodeId,
     eskugga: NodeId, cskugga: NodeId,
     ele: FigurKort, kyc: FigurKort,
     elsa: Rigg, pip: Rigg,
@@ -132,6 +133,12 @@ impl Boken {
             (nod, Kort { z: k["z"].as_f64().unwrap(), y: k["y"].as_f64().unwrap(), hog: k["hog"].as_f64().unwrap(), upp: None, ner: None })
         }).collect();
         { let mut upp: Vec<&mut Kort> = kort.iter_mut().map(|k| &mut k.1).collect(); fall.upp(&mut upp); fall.ner(&mut upp); }
+        // sandlådan med bollen och spaden till vänster (v5)
+        for (k, (nod, _)) in u["kort"].as_array().unwrap().iter().zip(&kort) {
+            if !matches!(k["namn"].as_str().unwrap(), "sand" | "gard-4" | "gard-6") { continue; }
+            scen[nod.id].position.x += SAND_DX as f32;
+            if let Some(f) = nod.flik { if !scen.descendants(nod.id).contains(&f) { scen[f].position.x += SAND_DX as f32; } }
+        }
 
         // solens plats med boken öppen (himmel-vyn och glimtarna)
         let solpos = { let mut s2 = scen.clone(); s2[parmen].rotation = euler(fall.parm(td.oppna + 5.) as f32, 0., 0.); s2.world_matrix(sol).transform_point3(Vec3::ZERO) };
@@ -151,6 +158,8 @@ impl Boken {
         let pskugga = plan_nod(&mut scen, 0.66, 0.32, 1.0, &mt);
         scen[pskugga].position = v3(PARASOLL[0] + 0.01, SIDA + 0.0012, 0.12);
         let parasoll = kortnod(&mut scen, PARASOLL[2] * 931. / 1197., PARASOLL[2], &bild_tex("parasoll-trim.png"), "parasollet", false);
+        // den stora rutschkanan (v5): samma bild som den lilla, 1,6 gånger så stor, poppar upp när kritan fyllt den
+        let stor_rutsch = { let h = RK[2] * STOR[2]; kortnod(&mut scen, h * 1863. / 1158., h, &bild_tex("rutschkana-rod-v2.png"), "stora rutschkanan", true) };
         let kt = kskugga_tex();
         let eskugga = { let k = EH / 0.335; plan_nod(&mut scen, 0.21 * k, 0.075 * k, 1., &kt) };
         let cskugga = { let k = CH / 0.335; plan_nod(&mut scen, 0.21 * k, 0.075 * k, 1., &kt) };
@@ -162,7 +171,7 @@ impl Boken {
         let (c, dj) = ([0, 1, 2].map(|i| u["slutet"]["C"][i].as_f64().unwrap()), u["slutet"]["DJ"].as_f64().unwrap());
         let sp = [solpos.x as f64, solpos.y as f64, solpos.z as f64];
         let (kam, skarpa, iris) = {
-            let blur = |n: &str| match n { "himmel" | "solen" => 0.002, "hel" | "ut" => 0.003, "halv" | "hog" => 0.006, "spring" | "rutsch" | "skugga" => 0.005, "kyc" | "glassnara" => 0.008, "rita" => 0.007, _ => 0.005 };
+            let blur = |n: &str| match n { "himmel" | "solen" => 0.002, "stor" | "tva" => 0.004, "hel" | "ut" => 0.003, "halv" | "hog" => 0.006, "spring" | "rutsch" | "skugga" => 0.005, "kyc" | "glassnara" => 0.008, "rita" => 0.007, _ => 0.005 };
             let mut k = Kamera::ny(blur, |_, _| 0., true);
             let gx = |g: Option<V3>| g.map_or(0., |g| g[0]);
             k.lagg("hel", |_| ([0.0, 0.52, 2.15], [0.0, 0.34, -0.05], 33.));
@@ -170,6 +179,8 @@ impl Boken {
             k.lagg("hog", move |g| ([gx(g), 0.5, 1.6], [gx(g), 0.32, 0.1], 28.));
             k.lagg("spring", move |g| ([gx(g), 0.36, 1.4], [gx(g), 0.2, 0.18], 28.));
             k.lagg("rutsch", |_| ([-0.12, 0.42, 1.45], [-0.12, 0.24, 0.08], 30.));
+            k.lagg("stor", |_| ([STOR[0] - 0.05, 0.5, 1.8], [STOR[0] - 0.05, 0.28, -0.05], 30.));
+            k.lagg("tva", |_| ([0.18, 0.54, 2.1], [0.18, 0.3, -0.02], 32.));
             k.lagg("skugga", |_| ([PARASOLL[0], 0.5, 1.62], [PARASOLL[0], 0.34, 0.08], 30.));
             k.lagg("ut", |_| ([0.0, 0.58, 2.3], [0.0, 0.38, 0.], 33.));
             k.lagg("himmel", move |_| ([sp[0] - 0.1, sp[1] - 0.1, sp[2] + 1.3], sp, 30.));
@@ -182,8 +193,9 @@ impl Boken {
             let kv: &[(&str, &str, Option<f64>, f64, f64)] = &[
                 ("03", "halv", Some(0.38), 0., 0.), ("09", "halv", Some(0.38), 0., 0.), ("10", "halv", Some(0.28), 1.0, 0.0), ("11", "rita", Some(0.17), 0., 0.),
                 ("14", "kyc", Some(0.25), 0., 0.), ("16", "glassnara", Some(0.26), 1.2, 0.0), ("18", "halv", Some(0.38), 0., 0.), ("18d", "halv", Some(0.32), 0.8, 0.0), ("20", "solen", None, 1.0, -0.1),
-                ("21", "halv", Some(0.28), 0., 0.), ("22b", "rutsch", None, 0.7, 0.0), ("23", "kyc", Some(SANDP[0] + 0.05), 0., 0.), ("24b", "rutsch", None, 0., 0.), ("24c", "spring", Some(0.1), 1.0, 0.0), ("25", "spring", Some(0.16), 5.0, 1.0),
-                ("26", "rutsch", None, 0., 0.), ("28", "halv", Some(0.08), 0., 0.), ("29", "hog", Some(EVR), 0., 0.), ("31", "halv", Some(0.27), 0., 0.), ("32", "hel", None, 0., 0.),
+                ("21", "halv", Some(0.28), 0., 0.), ("22b", "rutsch", None, 0.7, 0.0), ("23", "kyc", Some(SANDP[0] + 0.05), 0., 0.), ("24b", "rutsch", None, 0., 0.), ("24c", "spring", Some(0.1), 1.0, 0.0),
+                ("26", "spring", Some(0.1), 1.6, 0.2), ("27", "rutsch", None, 0., 0.), ("27b", "stor", None, 1.2, 0.0), ("27t", "halv", Some(0.2), 0., 0.), ("27d", "tva", None, 0.9, 0.0),
+                ("27e", "stor", None, 1.4, 0.3), ("27f", "halv", Some(0.12), 0., 0.), ("27g", "tva", None, 0., 0.), ("31", "halv", Some(0.2), 0., 0.), ("32", "hel", None, 0., 0.),
                 ("33", "halv", Some(0.35), 0., 0.), ("34b", "skugga", None, 1.0, 0.0), ("35", "ut", None, 1.4, 0.0), ("36", "hel", None, 0., 0.), ("37", "skugga", None, 0., 0.)];
             let g3 = |g: Option<f64>| g.map(|x| [x, 0., 0.]);
             for r in &td.r.rad {
@@ -200,7 +212,7 @@ impl Boken {
         let kritan = kritan_097(&mal, &kam);
         let namn = env!("CARGO_PKG_NAME").to_string();
         Self { td, ljud, namn, scen, renderer: bild::renderer(), fall, kort, kam, skarpa, iris, parmen, sol, solpos, molnskugga, rutsch, tradskugga,
-            glas, glasskugga, stor, sskugga, parasoll, pskugga, eskugga, cskugga, ele, kyc, elsa: Rigg::elsa(), pip: Rigg::pip(), kritan }
+            glas, glasskugga, stor, sskugga, parasoll, pskugga, stor_rutsch, eskugga, cskugga, ele, kyc, elsa: Rigg::elsa(), pip: Rigg::pip(), kritan }
     }
 
     pub fn ljudmapp(&self) -> std::path::PathBuf { ljud::ljudmapp(&self.ljud, ROT, &self.namn) }
@@ -211,7 +223,8 @@ impl Boken {
         let mut s = self.scen.clone();
         s[self.parmen].rotation = euler(self.fall.parm(t) as f32, 0., 0.);
         let hej = s_("36");
-        let rz = 0.02 * (2. * PI * 2.2 * (t - hej - 2.2)).sin() * bump(hej + 2.2, hej + 3.2, t, 0.25);
+        // den lilla rutschkanan vickar på "liten" (27d) och "lilla" (36)
+        let rz: f64 = td.liten_vick.iter().map(|&a| 0.02 * (2. * PI * 2.2 * (t - a)).sin() * bump(a, a + 1.0, t, 0.25)).sum();
         for (nod, k) in &self.kort {
             let e = self.fall.e(k, t, None);
             let (rx, y) = vik(k, e);
@@ -223,7 +236,7 @@ impl Boken {
         }
         // solen: i himlen från början (v3), studsar på "varma solen" och "Solen är varm"
         s[self.sol].visible = true;
-        s[self.sol].scale = Vec3::splat(((1. + 0.08 * (PI * k01((t - hej - 0.75) / 0.45)).sin()) * (1. + 0.08 * (PI * k01((t - td.ms("20") - 0.55) / 0.45)).sin())) as f32);
+        s[self.sol].scale = Vec3::splat(((1. + 0.08 * (PI * k01((t - td.sol_studs + 0.2) / 0.45)).sin()) * (1. + 0.08 * (PI * k01((t - td.ms("20") - 0.55) / 0.45)).sin())) as f32);
         if let Some(m) = self.molnskugga { s[m].position = v3(0.5 * (2. * PI * t / 70. + 0.6).sin(), SIDA + 0.0006, 0.05 + 0.25 * (2. * PI * t / 110.).sin()); }
         s[self.tradskugga].visible = t > td.oppna + 1.4 && t < td.stang + 0.4;
 
@@ -235,16 +248,15 @@ impl Boken {
         let rad = td.r.rad_vid(t);
 
         // elefanten
-        let (ep, eg) = Tider::vag(&td.eseg, t, [1.1, EZ]);
+        let epl = td.elefant_plats(t);
+        let ep = epl.p;
         let epos = [ep[0], SIDA + 0.004 + ep[1], ep[2]];
         let e_syns = t >= s_("03") - 0.3 && t < td.stang + 0.5;
         let fid = self.ele.fram;
-        s[fid].visible = e_syns; s[fid].position = v3(epos[0], epos[1], epos[2]); s[fid].rotation = euler(fall_fig(t) as f32, 0., 0.);
+        s[fid].visible = e_syns; s[fid].position = v3(epos[0], epos[1], epos[2]); s[fid].rotation = euler(fall_fig(t) as f32, 0., epl.rot as f32);
         let fig2varld = |p: [f64; 3], e: f64, fot: f64, x: f64, y: f64| [p[0] + (x - 512.) * e, p[1] + (fot - y) * e, p[2] + 0.01];
-        let (ef, epose) = elefanten(&self.elsa, td, t, rad, eg);
+        let (ef, epose) = elefanten(&self.elsa, td, t, rad, &epl);
         let ehand = elsa::arm_fram_punkt(&ef, &epose, 1, (831., 646.));
-        let hjassa = [epos[0], epos[1] + (elsa::FOTTER - KRONA) * EE, epos[2]];
-        let snabel = [epos[0] + (SNABEL[0] - 512.) * EE, epos[1] + (elsa::FOTTER - SNABEL[1]) * EE, epos[2]];
         if e_syns {
             let vis = t >= td.egrab[1] && t < td.gone2;
             let a = ef.armar[1] + epose.armar[1];
@@ -257,7 +269,7 @@ impl Boken {
         }
 
         // kycklingen
-        let pl = td.kyckling_plats(t, hjassa, snabel);
+        let pl = td.kyckling_plats(t);
         let cpos = [pl.x, SIDA + 0.003 + pl.y, pl.z];
         let c_syns = t >= s_("04") - 0.2 && t < td.stang + 0.5;
         let kid = self.kyc.fram;
@@ -304,6 +316,12 @@ impl Boken {
             s[self.pskugga].visible = fall_fig(t) < 0.3;
             if let Some(m) = s[self.pskugga].material_mut() { m.opacity = (0.75 * mjuk((t - td.pf[1]) / 0.6)) as f32; }
         }
+        // den stora rutschkanan: poppar upp när kritan fyllt den, studsar på "stor" (27d) och "stora" (36), fälls ner när boken stängs
+        if t >= td.sf[1] && t < td.stang + 0.5 {
+            let n = self.stor_rutsch;
+            let studs = td.stor_studs.iter().fold(1. + 0.08 * (PI * k01((t - td.sf[1] - 0.05) / 0.35)).sin(), |a, &b| a * (1. + 0.08 * (PI * k01((t - b) / 0.4)).sin()));
+            s[n].visible = true; s[n].position = v3(STOR[0], SIDA, STOR[1]); s[n].rotation = euler(fall_fig(t) as f32, 0., 0.); s[n].scale = Vec3::splat(studs as f32);
+        }
         // kontaktskuggorna under fötterna (figurKort): krymper och tonar när figuren är uppe
         for (id, p, syns, fid) in [(self.eskugga, epos, e_syns, fid), (self.cskugga, cpos, c_syns, kid)] {
             let h = p[1] - SIDA; let k = if h < -0.01 { 0. } else { 1. - k01((h - 0.002) / 0.08) };
@@ -319,7 +337,9 @@ impl Boken {
         let kr_ = bump(s_("15"), s_("15") + 1.6, t, 0.15);
         if kr_ > 0.01 { ov.extend(rys(t, skarm(&kamera, v3(pl.x, SIDA + CH * 0.55, pl.z)), 70., kr_)); }
         let sp = self.solpos;
-        for (t0, p) in [(hej + 0.75, sp), (hej + 2.2, v3(RK[0], SIDA + 0.2, RK[1] + 0.02)), (td.ms("20") + 0.6, sp), (td.pf[1] + 0.05, v3(PARASOLL[0], SIDA + PARASOLL[2] * 0.75, PARASOLL[1] + 0.02)),
+        let (sm, lm) = (v3(STOR[0], SIDA + RK[2] * STOR[2] * 0.6, STOR[1] + 0.02), v3(RK[0], SIDA + 0.2, RK[1] + 0.02));
+        let _ = hej;
+        for (t0, p) in [(td.sol_studs - 0.2, sp), (td.liten_vick[0] + 0.03, lm), (td.liten_vick[1] + 0.03, lm), (td.stor_studs[0] + 0.05, sm), (td.stor_studs[1] + 0.05, sm), (td.sf[1] + 0.05, sm), (td.ms("20") + 0.6, sp), (td.pf[1] + 0.05, v3(PARASOLL[0], SIDA + PARASOLL[2] * 0.75, PARASOLL[1] + 0.02)),
             (td.glf[1] + 0.05, v3(GX, SIDA + 0.05, GZ)), (td.f2[1] + 0.05, v3(EBR + 0.24, SIDA + GBH * 0.6, EZ + 0.02))] {
             ov.push(glimt(t, t0, skarm(&kamera, p), 70., 4, 30.));
         }
@@ -356,7 +376,7 @@ fn kritan_097(m: &serde_json::Value, kam: &[Kam]) -> Kritan<'static> {
     let mut k = Kritan::new();
     for d in m["RIT"].as_array().unwrap() {
         let namn = d["namn"].as_str().unwrap();
-        let bild = match namn { "sol" => "sol-ansikte.png", "parasoll" => "parasoll.png", _ => "glass-rosa.png" };
+        let bild = match namn { "sol" => "sol-ansikte.png", "parasoll" => "parasoll.png", "rutsch" => "rutschkana-rod-v2.png", _ => "glass-rosa.png" };
         let g = |k: &str| d["r"][k].as_f64().unwrap();
         let r = Ruta { ox: g("ox"), oy: g("oy"), w: g("w"), h: g("h"), W: g("W"), H: g("H") };
         let mm: Vec<f32> = d["matris"].as_array().unwrap().iter().map(|x| x.as_f64().unwrap() as f32).collect();

@@ -4,6 +4,31 @@ Del 2 av **Motsatser i boken**, efter [096](../096-motsatser-i-boken/manus.md). 
 
 Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bokfilmer"*, och sa *"Ja, börja"*. Raderna är Claudes förslag.
 
+## Manus v5 (Sanna 2026-12-18 kväll, *"A: big slide"*, *"Yes, record v5"*)
+
+Gäller över allt nedan. [`rost.txt`](rost.txt) står nu i spelordning. Byggt med [`fframes/rader-v5.py`](fframes/rader-v5.py) ovanpå v4.
+
+- **Elefanten åker också rutschkana (alternativ A):** rutschkanan är för liten, så kritan ritar en **stor rutschkana** bredvid, samma bild uppskalad (som den stora glassen). Frågan är en motsats: *"Blir den stor eller liten?"* Elefanten får den, säger tack (13 återanvänd), åker långsamt och fnissar. Sedan åker de **tillsammans**, kycklingen snabbt på den lilla och elefanten långsamt på den stora, i samma bild. Snabeln (28–30) och 25 är borta.
+- **Tydligare motsatser:** varje par slutar med en rad som säger båda halvorna med båda i bild: 27d (stor/liten rutschkana), 27g (snabbt/långsamt), 18d (stor/liten glass), 20 (varm/kall). Rad 32 knyter *varm* till solen. Hej då säger tre motsatsord.
+- **Mer fniss:** nytt ljud `elefant-fniss` (ElevenLabs SFX 18/12). Elefanten fnissar vid hej (03), i glassen (19), efter åket (27e–f), på *två kompisar* (31) och när den vinkar hej då (38). Malin säger *fnissar* bara en gång (27f).
+- **Rad 02 borta** (*"Titta, lekplatsen igen!"*): boken öppnas till lekplatsljudet utan replik.
+- **Sandlådan** flyttad till vänster.
+- Inspelat 18/12 med `verktyg/eleven-repliker.py` (Eleven v4, Malin, grannarna 26, 27, 31, 09, 35, 37 som sammanhang). Whisper hör alla rätt (*rutschkarna* i 27c–d, som *snabben* förut). Gamla 32 och 36 ligger i `produktion/ljud-original/roster/motsatser-i-boken-2/aldre/`.
+
+```
+27b-stor-eller-liten-rutschkana  [curious] Kritan ritar en rutschkana till. Blir den stor eller liten?
+27c-en-stor-rutschkana  [happy] Stor! En stor rutschkana till den stora elefanten. Varsågod, elefanten.
+(13-tack-kritan återanvänd)  [happy] Tack, kritan!
+27d-stor-och-liten-rutschkana  [warm] En stor rutschkana och en liten rutschkana.
+27e-elefanten-aker  [playful] Elefanten åker långsamt.
+27f-elefanten-fnissar  [happy] Elefanten fnissar! En gång till?
+27g-tillsammans  [happy] Nu åker de tillsammans! Kycklingen åker snabbt. Elefanten åker långsamt.
+32-varm-dag  [warm] Åh, solen är varm! Vilken varm dag!
+36-hej-da-sakerna  [warm] Hej då, varma solen! Hej då, stora rutschkanan! Hej då, lilla rutschkanan!
+```
+
+Flödet: bok → hej → leka → kycklingen åker snabbt, sedan långsamt → springer och går → elefanten vill åka, för stor → kritan ritar en stor rutschkana → elefanten åker långsamt och fnissar → de åker tillsammans → två kompisar → varmt → glassarna (liten och stor, kall) → skuggan och parasollet → hej då.
+
 ## Manus v3 (feedback Sanna 2026-12-18 kväll, bara i fframes)
 
 Gäller över raderna nedan. Byggt med [`fframes/rader-v3.py`](fframes/rader-v3.py) ur v2:s data (`fframes/data/v2/`); three.js-scenen och storyboarden är kvar som v2.

@@ -16,6 +16,15 @@ Förhandsvisning 3 (091-1218-1601), byggd om i fframes (Rust) på Sannas begära
 - [x] 1:22 `cd0rvrztd7mxspzmyc` inget fågelpip (backpipet är gjort, inte inlagt i filmen än)
 - [x] 1:34 `cffj0kwvkgmxspzudn` bättre animation
 
+## 097 Motsatser i boken 2: manus v5 18/12 kväll (klar, uppladdad 18/12 20:06, 097-1218-2006)
+v5 i Rust: `fframes/rader-v5.py`, den stora rutschkanan och elefantens åk i `tider.rs`/`video.rs`. Nya repliker 27b–27g, 32, 36 (Malin, Eleven v4), nytt ljud `elefant-fniss`. QA ren.
+
+- [x] elefanten åker också rutschkana: kritan ritar en stor rutschkana ("stor eller liten?"), elefanten åker långsamt, sedan åker de tillsammans
+- [x] tydligare motsatser: en rad per par med båda i bild (27d, 27g, 18d, 20), hej då med stora och lilla rutschkanan
+- [x] mer fniss från elefanten (03, 19, 27e, 27f, 27g, 31, 38)
+- [x] inget "Titta, lekplatsen igen!" i början
+- [x] sandlådan, bollen och spaden till vänster
+
 ## 097 Motsatser i boken 2: feedback 18/12 sent (klar, uppladdad 18/12 17:36, 097-1218-1736)
 v4 i Rust: ny rad 24c i `fframes/rader-v3.py` med ny replik (Malin, Eleven v4), vyn `solen` i `video.rs`. QA ren.
 

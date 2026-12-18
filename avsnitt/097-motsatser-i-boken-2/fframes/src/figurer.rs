@@ -75,7 +75,7 @@ fn forsta_efter(l: &[f64], s: f64) -> f64 { l.iter().copied().find(|&a| a > s).u
 fn andra_efter(l: &[f64], s: f64) -> Option<f64> { l.iter().copied().filter(|&a| a > s).nth(1) }
 
 /// elefanten(t, r, g): uttrycket och posen
-pub fn elefanten(r: &Rigg, td: &Tider, t: f64, rad: &Rad, g: Option<Gang>) -> (Ansikte, Pose) {
+pub fn elefanten(r: &Rigg, td: &Tider, t: f64, rad: &Rad, ep: &EPlats) -> (Ansikte, Pose) {
     let mut h = H::ny(r, t, 4.2);
     let (id, tl, re) = (rad.id.as_str(), t - rad.s, rad.s + rad.d);
     let (s, ms) = (|i: &str| td.s(i), |i: &str| td.ms(i));
@@ -101,13 +101,18 @@ pub fn elefanten(r: &Rigg, td: &Tider, t: f64, rad: &Rad, g: Option<Gang>) -> (A
         "21" => { h.min("glad", 1.); h.titt(-12., 2., 1.); }
         "22" | "22b" | "23" | "24" | "24b" => { h.min(if id == "24" { "jatteglad" } else { "glad" }, 1.); h.titt(-14., -2., 1.); }
         "24c" => { h.min("glad", 1.); let k = mjuk((tl - DASH[3] - 0.7) / 0.4); h.titt(mix(-14., -10., k), mix(4., 2., k), 1.); }
-        "25" => { h.min("glad", 0.8); h.titt(-10., 2., 1.); }
-        "26" => { h.posen("upp", mjuk(tl / 0.5) * 0.8, &[]); h.titt(-10., -12., 1.); h.min("nyfiken", 1.); h.nick(t - forsta_efter(&td.trut, rad.s)); }
+        "26" => { h.posen("upp", mjuk((tl - 2.3) / 0.5) * 0.8, &[]); h.titt(-10., -12., 1.); h.min("nyfiken", 1.); h.nick(t - forsta_efter(&td.trut, rad.s)); }
         "27" => { h.min("forvanad", mjuk((tl - 0.3) / 0.3)); h.titt(-10., mix(-10., 6., mjuk((tl - 2.2) / 0.5)), 1.); h.posen("upp", 1. - mjuk((tl - 2.2) / 0.5), &[]); }
-        "28" => { h.min("jatteglad", mjuk(tl / 0.3)); h.posen("pekar", i_(rad.s + 0.1, re - 0.2, t), &[("armar", serde_json::json!([0, 70]))]); h.titt(-10., -4., 1.); }
-        "29" => { h.min("glad", 1.); h.titt(0., -12., 1.); h.posen("upp", 0.4, &[]); }
-        "30" => { h.min("skrattar", i_(td.nersn[0] + 0.3, re, t)); h.titt(4., 6., 1.); }
-        "31" => { h.min("jatteglad", 1.); h.vink(tl - 0.3, rad.d - 0.6, false); h.titt(10., 2., 1.); }
+        // v5: den stora rutschkanan (bakom till höger), elefanten åker långsamt och fnissar
+        "27b" => { h.min("nyfiken", 1.); h.titt(12., -8., 1.); }
+        "27c" => { h.min("jatteglad", 1.); h.titt(12., -6., 1.); }
+        "27t" => { h.min("jatteglad", 1.); h.titt(-6., 2., 1.); h.nick(t - forsta_efter(&td.trut, rad.s)); }
+        "27d" => { h.min("glad", 1.); let k = mjuk((t - td.ms("27d") - 1.3) / 0.3); h.titt(mix(12., -12., k), mix(-6., 4., k), 1.); }
+        "27e" => { h.min("glad", 1.); h.titt(-8., 4., 1.); if t > td.eaken[0].ack[0] && t < td.eaken[0].av[0] { h.min("jatteglad", 1.); } }
+        "27f" => { h.min("jatteglad", 1.); h.titt(-10., 4., 1.); h.nick(t - forsta_efter(&td.trut, rad.s)); }
+        "27g" => { h.min("glad", 1.); let a = td.aken[2]; h.titt(-14., 4., bump(a.ack[0] - 0.3, a.av[1] + 0.5, t, 0.3));
+            if t > td.eaken[1].ack[0] && t < td.eaken[1].av[0] { h.min("jatteglad", 1.); } }
+        "31" => { h.min("jatteglad", 1.); h.vink(tl - 1.6, rad.d - 1.9, false); h.titt(-10., 2., 1.); }
         "32" => { h.min("glad", 1.); let v = (2. * PI * 1.6 * t).sin(); h.p.oron = [22. + 14. * v, 22. + 14. * (2. * PI * 1.6 * t + 0.6).sin()]; }
         "33" => { h.min("nyfiken", 1.); h.titt(12., 2., 1.); h.titt(-6., -4., mjuk((tl - 1.0) / 0.4)); }
         "34" => { h.min("glad", 1.); h.titt(-12., 4., 1.); h.nick(tl - 0.6); }
@@ -120,9 +125,11 @@ pub fn elefanten(r: &Rigg, td: &Tider, t: f64, rad: &Rad, g: Option<Gang>) -> (A
     // den stora glassen i tassen: högra armen fram och upp, varje tugga lyfter den mot munnen
     let k = td.ehall(t);
     if k > 0.001 { let b = td.ebett_k(t); h.p.fram[1] = mix(h.p.fram[1], 1., k); h.p.armar[1] = mix(h.p.armar[1], EARM[0] + EARM[1] * b, k); h.p.klapp = mix(h.p.klapp, EARM[2] + EARM[3] * b, k); }
+    if ep.sitt > 0. { h.posen("sitter", ep.sitt, &[]); }
+    if let Some(u) = ep.klatt { let s4 = (4. * PI * u).sin(); h.p.armar = [70. + 20. * s4, 70. - 20. * s4]; h.p.ben_y = [-20. * s4.max(0.), -20. * (-s4).max(0.)]; }
     h.reagera(t, &td.er);
     let mv = Tider::mun_vid(&td.trut, t); if mv > 0.01 { h.min("jatteglad", mv); }
-    h.gang(g);
+    h.gang(ep.g);
     (r.rena_ogon(&h.f, t), h.p)
 }
 
@@ -157,12 +164,13 @@ pub fn kycklingen(r: &Rigg, td: &Tider, t: f64, rad: &Rad, pl: &Plats) -> (Ansik
         "23" => { h.min("glad", 0.7); h.titt(0., 6., 1.); }
         "24" => { h.min("jatteglad", 1.); let k = i_(rad.s, re, t); h.p.armar = h.p.armar.map(|a| mix(a, 80., k)); }
         "24c" => { let k = mjuk((tl - DASH[3] - 0.75) / 0.4); h.min("skrattar", 1. - k); h.min("glad", k); h.titt(14., 0., k); }
-        "25" | "26" => { h.min("glad", 1.); h.titt(14., 0., 1.); }
+        "26" => { h.min("glad", 1.); h.titt(14., 0., 1.); }
         "27" => { h.min("nyfiken", 1.); h.titt(12., -6., 1.); }
-        "28" => { h.min("nyfiken", 1.); h.titt(12., -10., 1.); }
-        "29" => h.min("jatteglad", 1.),
-        "30" => { h.min("skrattar", 1.); if t < td.nerav[0] { h.p.armar = [90., 90.]; } }
-        "31" => { h.min("jatteglad", 1.); h.posen("hurra", i_(rad.s + 0.2, re, t), &[]); h.titt(-10., -4., 1.); }
+        "27b" | "27c" | "27t" | "27d" => { h.min(if id == "27c" { "jatteglad" } else { "glad" }, 1.); h.titt(14., -6., 1.); }
+        "27e" | "27f" => { h.min("glad", 1.); h.titt(14., -4., 1.); }
+        "27g" => { let a = td.aken[2]; h.min(if t > a.ack[0] { "skrattar" } else { "jatteglad" }, 1.); if t > a.ack[0] && t < a.av[0] { h.p.armar = [100., 100.]; }
+            if t > a.av[1] { h.titt(14., -4., 1.); } }
+        "31" => { h.min("jatteglad", 1.); h.posen("hurra", i_(rad.s + 1.7, re, t), &[]); h.titt(14., -4., 1.); }
         "32" => { h.min("glad", 1.); h.f.mun[1] = h.f.mun[1].max(8. * (0.5 + 0.5 * (2. * PI * 3. * t).sin())); }
         "33" => { h.min("nyfiken", 1.); h.titt(-14., -4., 1.); let k = i_(rad.s + 0.1, ms("33") + 2.2, t); h.p.armar[0] = mix(h.p.armar[0], 32., k); h.p.rikt -= 0.3 * k;
             if let Some(svar) = andra_efter(&td.pip, rad.s) { h.nick(t - svar); } }
