@@ -1,5 +1,5 @@
 {
- "at": 1797592443,
+ "at": 1797592470,
  "jobb": [
   {
    "text": "produktion/fframes-bok/target/release/bok072",
@@ -126,6 +126,11 @@
    "vad": "kontroll",
    "koad": 1797592436,
    "start": 1797592436
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/fframes/facit099.mjs",
+   "vad": "render",
+   "koad": 1797592470
   }
  ]
 }
