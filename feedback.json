@@ -25187,5 +25187,45 @@
   "at": 1797624410878,
   "render": "2026-12-18 20:58 (hjälmen ur Flow, kranen bär in rutschkanan, telefonen bakom ryggen, klistermärken 1–4, hjulen snurrar)",
   "fixedAt": 1797625064289
+ },
+ "vwlin14owtmxt6f3nv": {
+  "ep": "099",
+  "time": "0:22",
+  "sec": 22,
+  "tags": [],
+  "note": "some flshing by edge of water, flciekry layer",
+  "fixed": false,
+  "at": 1797609728587,
+  "render": "2026-12-18 13:35 (Mamma i kod med krita, smalare ben med vit kant, mjuk hals, ny liggande pose; lila dinon 15 % större)"
+ },
+ "an2y7kh1vqmxtfgy3i": {
+  "ep": "099",
+  "time": "1:40",
+  "sec": 100,
+  "tags": [],
+  "note": "fix so yellow dino in nest is in egg too",
+  "fixed": false,
+  "at": 1797624931230,
+  "render": "2026-12-18 21:04 (v3: tydligare manus – Malin frågar lila dinon, hon nickar och skakar på huvudet (simma, hoppa, nå bladen). Förhandsvisning --draft, utan prenumerera-kortet.)"
+ },
+ "mzqnhfvhswmxtfi3ls": {
+  "ep": "099",
+  "time": "3:13",
+  "sec": 193,
+  "tags": [],
+  "note": "make it more clear that dom små är hungriga show it somehow",
+  "fixed": false,
+  "at": 1797624985024,
+  "render": "2026-12-18 21:04 (v3: tydligare manus – Malin frågar lila dinon, hon nickar och skakar på huvudet (simma, hoppa, nå bladen). Förhandsvisning --draft, utan prenumerera-kortet.)"
+ },
+ "lmqi2b48bsmxtfiu28": {
+  "ep": "099",
+  "time": "3:53",
+  "sec": 233,
+  "tags": [],
+  "note": "imporve entrance",
+  "fixed": false,
+  "at": 1797625019312,
+  "render": "2026-12-18 21:04 (v3: tydligare manus – Malin frågar lila dinon, hon nickar och skakar på huvudet (simma, hoppa, nå bladen). Förhandsvisning --draft, utan prenumerera-kortet.)"
  }
 }
