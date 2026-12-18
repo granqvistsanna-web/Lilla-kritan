@@ -18538,12 +18538,12 @@
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen/hagen.mp4"
  },
  "099": {
-  "name": "099 v3b",
+  "name": "099 slutversion v3b",
   "status": "granska",
-  "duration": 301.0,
-  "rendered": "2026-12-18 21:35 (v3b: nya riggen (gång, nick, skak, hoppa till, sats och hopp, tån, sträcka sig, kram, sätta sig, vinka), mammas nya uttryck; fixat flimret vid vattnet, gula ungen i sitt ägg, de små tydligt hungriga, mammas entré. --draft, utan prenumerera-kortet.)",
-  "file": "avsnitt/099-dinon-och-agget-i-boken/film/forhand-099-v3b.mp4",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1218-2134.mp4"
+  "duration": 307.7,
+  "rendered": "2026-12-18 21:50 (Slutrendering 1080p av v3b (lokalt, fframes kan inte köras i molnet), med prenumerera-kortet och bokens musik, −14 LUFS.)",
+  "file": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1218-2150.mp4"
  },
  "088": {
   "name": "Rulla snögubbe (parkerad)",
