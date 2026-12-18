@@ -1,14 +1,6 @@
 {
- "at": 1797627573,
+ "at": 1797627845,
  "jobb": [
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
-   "vad": "render",
-   "koad": 1797625052,
-   "start": 1797625052,
-   "slut": 1797625059,
-   "kod": 0
-  },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797627571,
-   "start": 1797627571
+   "start": 1797627571,
+   "slut": 1797627844,
+   "kod": 0
   }
  ]
 }
