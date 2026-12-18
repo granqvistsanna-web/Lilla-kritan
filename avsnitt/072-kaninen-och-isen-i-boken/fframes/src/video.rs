@@ -1,5 +1,5 @@
 //! 072 i fframes: boken ur data/bok.glb (exportera.mjs), och allt som rör sig ur Rust (tider, korten, kameran, kaninen).
-//! Ännu inte med: kaninens skådespel (kanin.rs), snön, spåren och ringen, glansen, kontaktskuggorna, halvorna som poppar på
+//! Ännu inte med: snön, spåren och ringen, glansen, kontaktskuggorna, halvorna som poppar på
 //! fötterna, fartstrecken, skärpedjupet, ljudet och irisen (se PLAN.md).
 use crate::kamera072;
 use crate::korten::{FAST, Korten};
@@ -230,8 +230,8 @@ impl Video072 {
             let d = (vec3(kp[0] as f32, kp[1] as f32 + FH as f32 / 2., kp[2] as f32) - pos).dot(dir).max(0.1);
             let px = HEIGHT as f32 / 2. / (d * ((c.fov as f32).to_radians() / 2.).tan()) * en();
             let r = &self.rigg;
-            // ponytail: viloposen tills kanin.rs (rawPose) är klar
-            let (f, p) = (r.rena_ogon(&r.neutral(), t), r.pose0());
+            let (f, p) = crate::kanin::pose(td, r, t);
+            let vk = crate::kanin::vantar(r, &f, &p);   // vridVantar: vantens bredd följer armens vridning
             let (skl, skr) = td.skr(t);
             let sno = t >= td.ur[0] && t < td.sv("19") - 0.15 + 0.45;
             let bild = |namn: &'static str, tr: String| match ctx.get_image(namn) { Some(i) => fframes::svgr!(<image href={i.href()} width="1024" height="1024" transform={tr} />), None => Svgr::empty() };
@@ -241,7 +241,7 @@ impl Video072 {
                 Plats::Ora(i) if sno => bild("snotuss.png", format!("translate({} 14) scale(0.11)", if i == 0 { 296 } else { 628 })),
                 Plats::Ben(i) if [skl, skr][i] => bild(if i == 0 { "skridsko-l.png" } else { "skridsko-r.png" }, String::new()),
                 Plats::Arm(i) => { let (h, rot, n) = if i == 0 { ([135., 643.], -135., "vante-l.png") } else { ([875., 642.], 135., "vante-r.png") };
-                    match ctx.get_image(n) { Some(im) => fframes::svgr!(<image href={im.href()} width="448" height="685" transform={format!("translate({} {}) rotate({rot}) scale(.26) translate(-224 -500)", h[0], h[1])} />), None => Svgr::empty() } }
+                    match ctx.get_image(n) { Some(im) => fframes::svgr!(<image href={im.href()} width="448" height="685" transform={format!("translate({} {}) rotate({rot}) scale({:.4} .26) translate(-224 -500)", h[0], h[1], 0.26 * vk[i])} />), None => Svgr::empty() } }
                 _ => Svgr::empty(),
             } };
             let svg = kanel::rita(ctx, &f, &p, px as f64, t, &Tillagg { lagg: &lagg, byt_ben: [skl, skr] });
