@@ -1,5 +1,5 @@
 {
- "at": 1797624621,
+ "at": 1797624622,
  "jobb": [
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
@@ -7,14 +7,6 @@
    "koad": 1797615188,
    "start": 1797615188,
    "slut": 1797615268,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/tag/tag-liggande-mix-ljud-en.mp4",
-   "vad": "render",
-   "koad": 1797615211,
-   "start": 1797615211,
-   "slut": 1797615229,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
    "vad": "render",
    "koad": 1797624595,
-   "start": 1797624610
+   "start": 1797624610,
+   "slut": 1797624620,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
