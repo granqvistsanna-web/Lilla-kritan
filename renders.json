@@ -1,14 +1,6 @@
 {
- "at": 1797594999,
+ "at": 1797595007,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797593611,
-   "start": 1797593611,
-   "slut": 1797593730,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/bondgarden/katt/katt-liggande-mix-ljud.mp4",
    "vad": "render",
    "koad": 1797594997,
-   "start": 1797594997
+   "start": 1797594997,
+   "slut": 1797595007,
+   "kod": 0
   }
  ]
 }
