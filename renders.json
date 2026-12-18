@@ -1,5 +1,5 @@
 {
- "at": 1797636152,
+ "at": 1797636240,
  "jobb": [
   {
    "text": "produktion/three-rum/skogen-prov",
@@ -8,14 +8,6 @@
    "start": 1797628574,
    "slut": 1797628789,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797628674,
-   "start": 1797628674,
-   "slut": 1797628677,
-   "kod": 2
   },
   {
    "text": "okänt jobb",
@@ -125,7 +117,9 @@
    "text": "film.mjs",
    "vad": "render",
    "koad": 1797636150,
-   "start": 1797636150
+   "start": 1797636150,
+   "slut": 1797636240,
+   "kod": 0
   }
  ]
 }
