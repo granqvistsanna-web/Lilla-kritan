@@ -25348,9 +25348,10 @@
   "sec": -1,
   "tags": [],
   "note": "remove sun and only one flying dino",
-  "fixed": false,
+  "fixed": true,
   "at": 1797634717434,
-  "render": "2026-12-18 22:38 (v5: busken prasslar och lila dinon kikar fram och skuttar ut (ny replik 05a), kameran högre i början, längre sats före hoppet, ägget faller inte genom bron, mammas huvud klipps inte vid palmerna)"
+  "render": "2026-12-18 22:38 (v5: busken prasslar och lila dinon kikar fram och skuttar ut (ny replik 05a), kameran högre i början, längre sats före hoppet, ägget faller inte genom bron, mammas huvud klipps inte vid palmerna)",
+  "fixedAt": 1797636366941
  },
  "e44fbflt50mxtlebe3": {
   "ep": "099",
@@ -25358,9 +25359,10 @@
   "sec": 245,
   "tags": [],
   "note": "improve appear effect of mom",
-  "fixed": false,
+  "fixed": true,
   "at": 1797634886187,
-  "render": "2026-12-18 22:38 (v5: busken prasslar och lila dinon kikar fram och skuttar ut (ny replik 05a), kameran högre i början, längre sats före hoppet, ägget faller inte genom bron, mammas huvud klipps inte vid palmerna)"
+  "render": "2026-12-18 22:38 (v5: busken prasslar och lila dinon kikar fram och skuttar ut (ny replik 05a), kameran högre i början, längre sats före hoppet, ägget faller inte genom bron, mammas huvud klipps inte vid palmerna)",
+  "fixedAt": 1797636366941
  },
  "6u7mfkbfqhmxtleudf": {
   "ep": "099",
@@ -25368,9 +25370,10 @@
   "sec": 254,
   "tags": [],
   "note": "mom reply arroo",
-  "fixed": false,
+  "fixed": true,
   "at": 1797634910787,
-  "render": "2026-12-18 22:38 (v5: busken prasslar och lila dinon kikar fram och skuttar ut (ny replik 05a), kameran högre i början, längre sats före hoppet, ägget faller inte genom bron, mammas huvud klipps inte vid palmerna)"
+  "render": "2026-12-18 22:38 (v5: busken prasslar och lila dinon kikar fram och skuttar ut (ny replik 05a), kameran högre i början, längre sats före hoppet, ägget faller inte genom bron, mammas huvud klipps inte vid palmerna)",
+  "fixedAt": 1797636366941
  },
  "y3qa0dw6fhmxtlf29f": {
   "ep": "099",
@@ -25378,8 +25381,9 @@
   "sec": 257,
   "tags": [],
   "note": "head gets clipped",
-  "fixed": false,
+  "fixed": true,
   "at": 1797634921011,
-  "render": "2026-12-18 22:38 (v5: busken prasslar och lila dinon kikar fram och skuttar ut (ny replik 05a), kameran högre i början, längre sats före hoppet, ägget faller inte genom bron, mammas huvud klipps inte vid palmerna)"
+  "render": "2026-12-18 22:38 (v5: busken prasslar och lila dinon kikar fram och skuttar ut (ny replik 05a), kameran högre i början, längre sats före hoppet, ägget faller inte genom bron, mammas huvud klipps inte vid palmerna)",
+  "fixedAt": 1797636366941
  }
 }
