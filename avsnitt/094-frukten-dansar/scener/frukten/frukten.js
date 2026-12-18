@@ -18,23 +18,23 @@ const krit = (w, h, f, n = 0.7) => { const c = duk(w, h); kritYta(c.getContext('
 const del = (map, w, h, x, y, z, G = scen) => { const m = skugga(new THREE.Mesh(new THREE.PlaneGeometry(w, h), urklipp(map))); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: map, emissiveIntensity: 0.1, side: THREE.DoubleSide }); m.customDepthMaterial = djup(map); m.castShadow = m.receiveShadow = false; m.position.set(x, y, z); G.add(m); return m; };
 
 // ---- köket (Sanna 2026-12-18: "bowl on a table inside ... light blue wall and dark blue floor, simple table and maybe a window in bg"):
-// ljusblå vägg, mörkblått golv, ett enkelt träbord (skivan i SIDA, där skålen står) och ett fönster med himmel och ett moln ----
+// ljusblå vägg, mörkblått golv och ett enkelt träbord (skivan i SIDA, där skålen står). Fönstret togs bort 2026-12-18 ----
 const BRED = 9, HIM = 0.25, BORD = 0.62, VAGG = -0.75;   // bordets höjd (golvet ligger BORD under skivan), väggens z
 const lam = f => new THREE.MeshLambertMaterial({ color: f[0] });   // jämna färger, inget kritkorn (Sanna 2026-12-18: "use more flat bg please")
 const lada = (w, h, d, mat, x, y, z, namn) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; m.name = namn; scen.add(m); return m; };
-{ const v = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 4.2), lam(['#C4E4F7'])); v.position.set(0, SIDA - BORD + 2.1, VAGG); v.receiveShadow = true; v.name = 'väggen'; scen.add(v); }
-{ const g = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 4), lam(['#2F5E9E'])); g.rotation.x = -PI / 2; g.position.set(0, SIDA - BORD, VAGG + 2); g.receiveShadow = true; g.name = 'golvet'; scen.add(g); }
-{ const tra = lam(['#F2D3A2']), ben = lam(['#E2B87E']), [bw, bd, BZ] = [1.5, 0.78, 0.04];
+// rumsförslag (Sanna 2026-12-18: "suggest some different styles for room bg and table"), valt: b. a klarblå/mörkblått, b gul/trä + rutig duk, c mint/rosa leksaksbord, d tvåfärgad vägg/vitt bord
+const RUM = 'b', R = { a: { vagg: '#8CD2F8', golv: '#2F5E9E', skiva: '#F2D3A2', ben: '#E2B87E' }, b: { vagg: '#FBDF8C', golv: '#E9CFA4', skiva: '#F2D3A2', ben: '#D9A86C', duk: ['#E8574A', '#FBF7EC'] },
+  c: { vagg: '#A8E6CF', golv: '#F4EFE6', skiva: '#F7B8C8', ben: '#F29CB2' }, d: { vagg: '#BFE6FA', nere: '#5FA8DE', golv: '#F4EFE6', skiva: '#FBF7EC', ben: '#EDE6D8' } }[RUM];
+{ const v = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 4.2), new THREE.MeshLambertMaterial({ color: R.vagg, emissive: R.vagg, emissiveIntensity: 0.12 })); v.position.set(0, SIDA - BORD + 2.1, VAGG); v.receiveShadow = true; v.name = 'väggen'; scen.add(v);
+  if (R.nere) { const n = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 0.62), new THREE.MeshLambertMaterial({ color: R.nere })); n.position.set(0, SIDA - BORD + 0.31, VAGG + 0.002); n.receiveShadow = true; n.name = 'väggen nere'; scen.add(n);
+    lada(BRED, 0.03, 0.025, new THREE.MeshLambertMaterial({ color: '#FBF7EC' }), 0, SIDA - BORD + 0.62, VAGG + 0.012, 'listen'); } }
+{ const g = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 4), lam([R.golv])); g.rotation.x = -PI / 2; g.position.set(0, SIDA - BORD, VAGG + 2); g.receiveShadow = true; g.name = 'golvet'; scen.add(g); }
+{ const tra = lam([R.skiva]), ben = lam([R.ben]), [bw, bd, BZ] = [1.5, 0.78, 0.04];
   lada(bw, 0.05, bd, tra, 0, SIDA - 0.025, BZ, 'bordsskivan');
-  for (const [i, [sx, sz]] of [[-1, -1], [1, -1], [-1, 1], [1, 1]].entries()) lada(0.06, BORD - 0.05, 0.06, ben, sx * (bw / 2 - 0.08), SIDA - 0.05 - (BORD - 0.05) / 2, BZ + sz * (bd / 2 - 0.08), `bordsben ${i}`); }
-const [MOLN1] = await Promise.all([P + 'moln-mellan.png'].map(lad));
-{ const [fx, fy, fw, fh, z] = [-0.42, SIDA + 0.52, 0.62, 0.46, VAGG + 0.004], vit = new THREE.MeshLambertMaterial({ color: '#FBF7EC' });
-  const him = new THREE.Mesh(new THREE.PlaneGeometry(fw, fh), new THREE.MeshLambertMaterial({ color: '#5BBBF3', emissive: '#5BBBF3', emissiveIntensity: 0.15 })); him.position.set(fx, fy, z); him.name = 'fönsterhimmel'; scen.add(him);
-  del(MOLN1, 0.2 * MOLN1.image.width / MOLN1.image.height, 0.2, fx + 0.12, fy + 0.08, z + 0.003).name = 'fönstermoln';
-  const k = 0.035; for (const [w, h, x, y, n] of [[fw + k, k, fx, fy + fh / 2, 'uppe'], [fw + k, k, fx, fy - fh / 2, 'nere'], [k, fh + k, fx - fw / 2, fy, 'vänster'], [k, fh + k, fx + fw / 2, fy, 'höger'], [0.022, fh, fx, fy, 'mitt'], [fw, 0.022, fx, fy, 'tvärs']])
-    lada(w, h, 0.025, vit, x, y, z + 0.012, `fönsterkarm ${n}`);
-  lada(fw + 0.12, 0.03, 0.07, vit, fx, fy - fh / 2 - 0.03, z + 0.035, 'fönsterbräda');
-  scen.traverse(o => { if (o.name.startsWith('fönster')) o.castShadow = false; }); }
+  for (const [i, [sx, sz]] of [[-1, -1], [1, -1], [-1, 1], [1, 1]].entries()) lada(0.06, BORD - 0.05, 0.06, ben, sx * (bw / 2 - 0.08), SIDA - 0.05 - (BORD - 0.05) / 2, BZ + sz * (bd / 2 - 0.08), `bordsben ${i}`);
+  if (R.duk) { const c = duk(512, 512), x = c.getContext('2d'); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { x.fillStyle = (i + j) % 2 ? R.duk[0] : R.duk[1]; x.fillRect(i * 64, j * 64, 64, 64); }
+    const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1.6);
+    lada(bw + 0.08, 0.012, bd + 0.08, new THREE.MeshLambertMaterial({ map: t }), 0, SIDA - 0.004, BZ, 'duken'); } }
 
 // ---- frukterna: urklippen ur assets/rekvisita, ansiktet ritas i kod (som formerna i 085). ans: ansiktets mitt (andel av bilden) och bredd (andel av bildens bredd) ----
 const FRUKT = [
@@ -56,11 +56,11 @@ function ansikte(img, [ax, ay, ab, vrid], blunda) {   // samma ansikte som 085: 
 
 // ---- skålen på ängen i 3D (Sanna 2026-12-17: "3d bowl instead of basket"), som 077:s skal3d.js men hel runt om. Frukterna är kort som står
 // inne i skålen, så framkanten döljer dem nedtill av sig själv (inget klipps). KORG.m är skålen, origo i bottnens mitt.
-const KORG = (() => { const r = 0.19, rk = 0.36, h = 0.22, ri = 0.93 * rk, buk = (a, b, n = 12) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [a + (rk - a) * (1 - (1 - t) ** 2.2), b + (h - b) * t]; }), b = 0.003, G = new THREE.Group(), lam = o => new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, ...o });
+const KORG = (() => { const r = 0.19, rk = 0.36, h = 0.22, ri = 0.93 * rk, buk = (a, b, n = 12) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [a + (rk - a) * (1 - (1 - t) ** 2.2), b + (h - b) * t]; }), b = 0.009, G = new THREE.Group(), lam = o => new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, ...o });
   const L = (p, mat, sk = true) => { const m = new THREE.Mesh(new THREE.LatheGeometry(p.map(([x, y]) => new THREE.Vector2(x, y)), 96), mat); m.castShadow = sk; m.receiveShadow = true; G.add(m); return m; };
   const yta = tex(krit(2048, 192, ['#6FB3E8', '#86C2EE', '#5DA6DE'], 0.5));
   L([[0, 0], ...buk(r, 0)], lam({ map: yta }));   // rund buk                                                       // utsidan
-  L([[rk, h], [(rk + ri) / 2, h + 0.004], [ri, h]], lam({ color: '#C4E3F8' }));                  // kanten
+  L([[rk + b, h], [(rk + ri) / 2, h + 0.006], [ri - 0.004, h]], lam({ color: '#FBF7EC', emissive: '#FBF7EC', emissiveIntensity: 0.25 }));   // kanten vit som ett klistermärke (Sanna 2026-12-18: "more lilla kritan style, white rim")
   L([...buk(r - 0.02, 0.06 * h).map(([x, y]) => [x * ri / rk, y]).reverse(), [0, 0.06 * h]], lam({ color: '#A3D0F2' }));                 // insidan
   L([[0, 0.0006], ...buk(r, 0).map(([x, y]) => [x + b, y + 0.0006]), [rk, h + b]], new THREE.MeshBasicMaterial({ color: '#FBF7EC', side: THREE.BackSide }), false);   // vita kanten: ett skal bakom
   G.name = 'skålen'; G.position.set(0, SIDA, 0.1); scen.add(G); return { m: G, w: 2 * rk, z: 0.1, h }; })(), KW = KORG.w;

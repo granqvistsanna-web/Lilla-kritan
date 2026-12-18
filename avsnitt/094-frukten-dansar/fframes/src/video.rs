@@ -54,7 +54,6 @@ const HIMMEL: V = vy(0., 2.25, 1.75, 0., -0.05);
 const KORG: V = vy(0., 0.2, 1.55, -3., 0.5);
 const KORGN: V = vy(0., 0.32, 1.4, 3., 0.26);
 // tonbottnarna: dansgruppen flyttas ner till y = 0 när den syns (frukten.js hade den 5 upp)
-const SOLO_V: V = vy(0., 0.3, 1.8, -6., 0.17);
 const GRUPP: V = vy(0., 0.24, 2.35, -5., 0.18);
 const RAD: V = vy(0., 0.18, 3.15, 4., 0.2);
 const RADN: V = vy(-0.35, 0.18, 2.0, -6., 0.15);
@@ -118,13 +117,24 @@ impl Frukten {
             Bild { t0: t(takt.d(0)), fran: KORG, till: KORG.mot(6., 0.85, 0.), vad: Vad::Angen }];
         for (i, &k) in SOLO.iter().enumerate() {
             let d = takt.d(k);
-            { bilder.push(Bild { t0: t(d - 3.), fran: KORGN, till: KORGN.mot(-6., 0.95, 0.), vad: Vad::Angen }); }
-            let s = if k % 2 == 1 { SOLO_V } else { vy(0., 0.3, 1.8, 6., 0.17) };
-            bilder.push(Bild { t0: t(d), fran: s, till: s.mot(if k % 2 == 1 { 10. } else { -10. }, 0.9, 0.), vad: Vad::Solo(i) });
+            { bilder.push(Bild { t0: t(d - 3.), fran: KORGN, till: KORGN.mot(-10., 0.9, 0.), vad: Vad::Angen }); }
+            // fler kamerarörelser (Sanna 2026-12-18): tre bilder per frukt, klipp på slaget: båge, låg närbild som åker in, högre båge över det stora hoppet
+            let r = if k % 2 == 1 { 1. } else { -1. };
+            let s = vy(0., 0.3, 1.8, -6. * r, 0.17);
+            bilder.push(Bild { t0: t(d), fran: s, till: s.mot(14. * r, 0.88, 0.), vad: Vad::Solo(i) });
+            let n = vy(0., 0.3, 1.45, 10. * r, 0.02);
+            bilder.push(Bild { t0: t(d + 6.), fran: n, till: n.mot(-8. * r, 0.82, 0.), vad: Vad::Solo(i) });
+            let h = vy(0., 0.32, 2.1, -16. * r, 0.42);
+            bilder.push(Bild { t0: t(d + 11.), fran: h, till: h.mot(26. * r, 0.92, 0.), vad: Vad::Solo(i) });
         }
-        for (k, g) in [(5, 0), (10, 1)] { bilder.push(Bild { t0: t(takt.d(k) - 2.), fran: GRUPP, till: GRUPP.mot(if g == 0 { 10. } else { -10. }, 0.9, 0.), vad: Vad::Grupp(g) }); }
-        bilder.push(Bild { t0: t(takt.d(11) - 1.), fran: RAD, till: RAD.mot(-6., 0.93, 0.), vad: Vad::Rad });
+        for (k, g) in [(5, 0), (10, 1)] { let r = if g == 0 { 1. } else { -1. };
+            bilder.push(Bild { t0: t(takt.d(k) - 2.), fran: GRUPP, till: GRUPP.mot(14. * r, 0.88, 0.), vad: Vad::Grupp(g) });
+            let a = vy(-0.55 * r, 0.24, 1.5, 12. * r, 0.06);   // låg åkning längs de fyra
+            bilder.push(Bild { t0: t(takt.d(k) + 8.), fran: a, till: vy(0.55 * r, 0.24, 1.5, -12. * r, 0.06), vad: Vad::Grupp(g) }); }
+        bilder.push(Bild { t0: t(takt.d(11) - 1.), fran: RAD, till: RAD.mot(-12., 0.9, 0.), vad: Vad::Rad });
+        bilder.push(Bild { t0: t(takt.d(11) + 9.), fran: vy(0., 0.2, 2.7, 0., 0.6), till: vy(0., 0.2, 2.5, 10., 0.25), vad: Vad::Rad });   // uppifrån och ner mot raden
         bilder.push(Bild { t0: t(takt.d(12) - 2.), fran: RADN, till: RADN.mot(8., 1., 0.45), vad: Vad::Alla });
+        bilder.push(Bild { t0: t(takt.d(12) + 8.), fran: vy(0.6, 0.18, 2.0, 8., 0.12), till: vy(-0.2, 0.18, 2.6, -10., 0.32), vad: Vad::Alla });
         bilder.push(Bild { t0: t(takt.d(HEM)), fran: KORG, till: KORG.mot(5., 0.9, 0.), vad: Vad::Angen });
         bilder.push(Bild { t0: takt.o("kikar") - 1.6, fran: KORG.mot(5., 0.9, 0.), till: KORGN, vad: Vad::Angen });
         bilder.push(Bild { t0: takt.o("kikar") + 0.4, fran: KORGN, till: KORGN.mot(4., 1.05, 0.), vad: Vad::Angen });
