@@ -1,5 +1,5 @@
 {
- "at": 1797577132,
+ "at": 1797577133,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -146,6 +146,12 @@
    "text": "produktion/fframes-prov/bok/three",
    "vad": "render",
    "koad": 1797576834
+  },
+  {
+   "text": "avsnitt/030-borsta-borsta-gulliga-djur/scener/render.mjs --en",
+   "vad": "render",
+   "koad": 1797577130,
+   "start": 1797577130
   }
  ]
 }
