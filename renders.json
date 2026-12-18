@@ -1,5 +1,5 @@
 {
- "at": 1797557946,
+ "at": 1797557952,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
@@ -31,14 +31,6 @@
    "koad": 1797551175,
    "start": 1797552273,
    "slut": 1797554852,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "kort bit",
-   "koad": 1797554169,
-   "start": 1797554169,
-   "slut": 1797554205,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797557944,
-   "start": 1797557944
+   "start": 1797557944,
+   "slut": 1797557951,
+   "kod": 0
   }
  ]
 }
