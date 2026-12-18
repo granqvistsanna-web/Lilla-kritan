@@ -25242,5 +25242,35 @@
   "at": 1797625440803,
   "render": "2026-12-18 21:17 (hunden gräver: tassarna skyfflar växelvis, sand kastas över kanten, tittar ner i sanden, strålar på fnisset)",
   "fixedAt": 1797626105920
+ },
+ "0nzcid4cjamxthg1pv": {
+  "ep": "099",
+  "time": "0:23",
+  "sec": 23,
+  "tags": [],
+  "note": "raise camera and add more anticipation of lila dino showing up. maybe rustle in bushes, vem kommer? oj titta",
+  "fixed": false,
+  "at": 1797628248499,
+  "render": "2026-12-18 22:09 (v4: boet står i marken, damm och bäck ovanför fallet, flygödlor i himlen)"
+ },
+ "krh7anysk4mxthhfd9": {
+  "ep": "099",
+  "time": "1:22",
+  "sec": 82,
+  "tags": [],
+  "note": "more anticipation to jump",
+  "fixed": false,
+  "at": 1797628312845,
+  "render": "2026-12-18 22:09 (v4: boet står i marken, damm och bäck ovanför fallet, flygödlor i himlen)"
+ },
+ "baecnmbj4zmxthi77g": {
+  "ep": "099",
+  "time": "1:54",
+  "sec": 114,
+  "tags": [],
+  "note": "the falling down looks odd, remove it",
+  "fixed": false,
+  "at": 1797628348924,
+  "render": "2026-12-18 22:09 (v4: boet står i marken, damm och bäck ovanför fallet, flygödlor i himlen)"
  }
 }
