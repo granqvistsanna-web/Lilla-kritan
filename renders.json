@@ -1,5 +1,5 @@
 {
- "at": 1797603740,
+ "at": 1797603818,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -132,6 +132,11 @@
    "vad": "kort bit",
    "koad": 1797603738,
    "start": 1797603738
+  },
+  {
+   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
+   "vad": "förhandsvisning",
+   "koad": 1797603818
   }
  ]
 }
