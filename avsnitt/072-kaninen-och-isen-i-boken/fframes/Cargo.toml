@@ -22,6 +22,10 @@ default = ["dynamic-linking"]
 dynamic-linking = ["dep:fframes-dylib"]
 
 
+[patch.crates-io]
+# alfagräns för urklippta kort, se produktion/fframes-bok/vendor/README.md
+fframes_three_d = { path = "../../../produktion/fframes-bok/vendor/fframes_three_d" }
+
 [workspace]
 
 [profile.dev]

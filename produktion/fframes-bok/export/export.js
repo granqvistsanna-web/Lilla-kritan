@@ -40,11 +40,14 @@ window.exportera = async () => {
   botten(stor, '#FBF6EA'); stor.name = 'himlen';
   let mark = null; scen.traverse(o => { const p = o.isMesh && o.geometry.parameters; if (p && o.geometry.type === 'PlaneGeometry' && Math.abs(p.width - 3.9) < 0.01 && Math.abs(p.height - 2.26) < 0.01) mark = o; });
   botten(mark, '#FBF6EA'); mark.name = 'marken';
-  // skuggkroppar: urklippets form som ogenomskinliga rutor strax bakom kortet (fframes kastar ingen skugga genom alfa)
+  // skuggkroppar: urklippets form som ogenomskinliga rutor strax bakom kortet (fframes kastar ingen skugga genom alfa).
+  // Formen läses genom texturens upprepning och förskjutning (072:s kullar visar en del av bilden), annars syns kroppen där kortet är genomskinligt
   const kastare = []; scen.traverse(o => { if (o.isMesh && o.castShadow && o.material?.map?.image && (o.material.alphaTest > 0 || o.material.transparent) && !o.userData.bak) kastare.push(o); });
   for (const o of kastare) {
     const im = o.material.map.image, W = im.width, H = im.height, c = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = c.getContext('2d');
-    x.drawImage(im, 0, 0); const a = x.getImageData(0, 0, W, H).data, alfa = (u, v) => a[(Math.min(H - 1, Math.floor((1 - v) * H)) * W + Math.min(W - 1, Math.floor(u * W))) * 4 + 3] > 128;
+    x.drawImage(im, 0, 0); const a = x.getImageData(0, 0, W, H).data, fy = o.material.map.flipY !== false, R = o.material.map.repeat, O = o.material.map.offset;
+    const alfa = (u, v) => { u = u * R.x + O.x; v = v * R.y + O.y; u -= Math.floor(u); v -= Math.floor(v);   // texturens upprepning och förskjutning (kullarna visar en del av bilden)
+      return a[(Math.min(H - 1, Math.floor((fy ? 1 - v : v) * H)) * W + Math.min(W - 1, Math.floor(u * W))) * 4 + 3] > 128; };
     o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox, NX = 64, NY = Math.max(8, Math.round(NX * (b.max.y - b.min.y) / (b.max.x - b.min.x))), pos = [];
     for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
       const [u0, u1, v0, v1] = [i / NX, (i + 1) / NX, j / NY, (j + 1) / NY];
@@ -72,7 +75,7 @@ window.exportera = async () => {
   const b = new Uint8Array(glb); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
   const v = a => a.map(x => x.isVector3 ? x.toArray() : x), r4 = x => +x.toFixed(5);
   const uppslag = { parm: PARM, sida: SIDA, slutet,
-    kort: KORT.map(([namn, k]) => ({ namn, flik: k.flik ? namn + '-flik' : null, x: k.x, y: k.y, z: k.z, h: k.h, w: k.w, hog: k.hog })),
+    kort: KORT.map(([namn, k]) => ({ namn, flik: k.flik ? namn + '-flik' : null, x: k.x, y: k.y, z: k.z, h: k.h, w: k.w, hog: k.hog, skugga: k.m.receiveShadow !== false })),   // skugga: glTF har ingen receiveShadow (072:s kullar, granar, buskar tar ingen)
     moln: U.MOLNEN.map(k => ({ namn: `moln-${k.i}`, x: k.x, i: k.i })),
     vyer: Object.fromEntries(['in', 'damm', 'uppslag', 'drivan', 'is', 'anka', 'ring', 'ankhej', 'skr'].map(n => [n, v(U.VY[n]()).map(x => Array.isArray(x) ? x.map(r4) : x)])) };
   const RD = rader(await import(`/${AV}/storyboard/rader.mjs`));

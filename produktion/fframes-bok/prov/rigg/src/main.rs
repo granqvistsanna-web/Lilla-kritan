@@ -21,7 +21,7 @@ impl Video for Prov {
     fn audio(&self) -> AudioMap<'_> { AudioMap::none() }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let Some((f, p)) = self.fall.get(frame.index) else { return Svgr::empty() };
-        kanel::rita(ctx, f, p, self.s, 0., &|_| Svgr::empty())
+        kanel::rita(ctx, f, p, self.s, 0., &kanel::Tillagg { lagg: &|_| Svgr::empty(), byt_ben: [false; 2] })
     }
 }
 

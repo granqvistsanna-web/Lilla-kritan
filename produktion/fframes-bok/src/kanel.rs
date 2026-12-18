@@ -30,11 +30,15 @@ const NEUTRAL_ARMAR: [f64; 2] = [8., 8.];
 #[derive(Clone, Copy)]
 pub enum Plats { EfterMage, Ora(usize), Ben(usize), Arm(usize) }
 
+/// Avsnittets saker på figuren: `lagg` ger det som läggs på en plats, `byt_ben[i]` döljer benets bild (skridskon ersätter den, som .del-bild i 072)
+pub struct Tillagg<'t, 'a> { pub lagg: &'t dyn Fn(Plats) -> Svgr<'a>, pub byt_ben: [bool; 2] }
+
 fn f1(x: f64) -> String { format!("{:.3}", x) }
 
 /// Figurens SVG i #kort:s viewBox. s: px i bild per riggpixel (vita kanten 3 px och boilen 2,5 px i bild räknas mot den, som
 /// figurKort.textur), t: sekunder (brusbilden byts 6 gånger/s).
-pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tillagg: &dyn Fn(Plats) -> Svgr<'a>) -> Svgr<'a> {
+pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>) -> Svgr<'a> {
+    let tillagg = tl.lagg;
     let bild = |namn: &str, transform: String, opacity: f64| -> Svgr<'a> {
         match ctx.get_image(&format!("kanel-{namn}.png")) {
             Some(im) => fframes::svgr!(<image href={im.href()} width="1024" height="1024" transform={transform} opacity={opacity} />),
@@ -103,7 +107,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         else { del(RIGG_BEN[1], -p.ben[1], 0., sank + p.ben_y[1], [1., 1. + p.ben_s[1]]) };
     let ben = |i: usize, fram: bool| -> Svgr<'a> {
         if (p.ben_fram > 0.5) != fram { return Svgr::empty(); }
-        let im = bild(if i == 1 { "leg-r" } else { "leg-l" }, String::new(), 1.);
+        let im = if tl.byt_ben[i] { Svgr::empty() } else { bild(if i == 1 { "leg-r" } else { "leg-l" }, String::new(), 1.) };
         fframes::svgr!(<g transform={ben_tr(i)}>{im}{tillagg(Plats::Ben(i))}</g>)
     };
 

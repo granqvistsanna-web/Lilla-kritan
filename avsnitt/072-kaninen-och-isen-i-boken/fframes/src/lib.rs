@@ -3,3 +3,4 @@ pub mod kamera072;
 pub mod kanin;
 pub mod korten;
 pub mod tider;
+pub mod video;
