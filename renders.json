@@ -1,14 +1,6 @@
 {
- "at": 1797595520,
+ "at": 1797595611,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/skogen/groda/groda-liggande-mix-ljud.mp4",
-   "vad": "render",
-   "koad": 1797595046,
-   "start": 1797595046,
-   "slut": 1797595053,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/skogen/groda/groda-liggande-mix-ljud-en.mp4",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797595279,
-   "start": 1797595279
+   "start": 1797595279,
+   "slut": 1797595610,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
