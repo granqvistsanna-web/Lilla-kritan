@@ -24369,9 +24369,10 @@
   "sec": 21,
   "tags": [],
   "note": "can crop of shorts be more vertical, like zoomed in",
-  "fixed": false,
+  "fixed": true,
   "at": 1797548309897,
-  "render": "2026-12-17 23:53"
+  "render": "2026-12-17 23:53",
+  "fixedAt": 1797605820256
  },
  "rpxm3ok46hmxslpadf": {
   "ep": "097",
