@@ -24430,9 +24430,10 @@
   "sec": 81,
   "tags": [],
   "note": "a bit less splatter on tractor, mainly back part",
-  "fixed": false,
+  "fixed": true,
   "at": 1797575299626,
-  "render": "2026-12-18 01:46 (Fia bara i början, inga puffar före traktorn, hästen lossar själv och backar undan, kortare rep och 1,3 × större traktor, lera på traktorn, ny replik på 1:40 (rad 26 struken), kaninens hej då-ljud)"
+  "render": "2026-12-18 01:46 (Fia bara i början, inga puffar före traktorn, hästen lossar själv och backar undan, kortare rep och 1,3 × större traktor, lera på traktorn, ny replik på 1:40 (rad 26 struken), kaninens hej då-ljud)",
+  "fixedAt": 1797600928286
  },
  "2dzjnarmj1mxslxsfa": {
   "ep": "098",
