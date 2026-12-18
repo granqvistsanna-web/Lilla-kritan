@@ -1,5 +1,5 @@
 {
- "at": 1797585220,
+ "at": 1797585308,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
@@ -8,14 +8,6 @@
    "start": 1797578773,
    "slut": 1797578954,
    "kod": 1
-  },
-  {
-   "text": "produktion/fframes-bok/exportera.mjs",
-   "vad": "render",
-   "koad": 1797578773,
-   "start": 1797578803,
-   "slut": 1797578813,
-   "kod": 0
   },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -125,7 +117,9 @@
    "text": "produktion/fframes-bok/target/release/bok072",
    "vad": "render",
    "koad": 1797585218,
-   "start": 1797585218
+   "start": 1797585218,
+   "slut": 1797585307,
+   "kod": 0
   }
  ]
 }
