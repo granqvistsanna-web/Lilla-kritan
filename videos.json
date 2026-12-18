@@ -16888,7 +16888,7 @@
  },
  "073-de": {
   "name": "073 Kaninen och stjärnorna i boken (tyska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-titta-en-bok",
@@ -17121,7 +17121,11 @@
     "[warm] Gute Nacht, kleiner Hase! Bis bald!"
    ]
   ],
-  "manusAt": "2026-12-15 14:48"
+  "manusAt": "2026-12-15 14:48",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/073-de-1218-0438.mp4",
+  "duration": 279.8,
+  "rendered": "2026-12-18 04:38 (Färdig film på tyska (4:40), slutrenderad i molnet. Fyra repliker omtagna efter ljudkollen (15b, 19, 31, 32).)",
+  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073-de.mp4"
  },
  "MIX-jahreszeiten-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-jahreszeiten-de-1215-1503.mp4",
