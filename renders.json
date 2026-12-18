@@ -1,5 +1,5 @@
 {
- "at": 1797578786,
+ "at": 1797578791,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -23,14 +23,6 @@
    "koad": 1797577252,
    "start": 1797577793,
    "slut": 1797577809,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-prov/bok/three",
-   "vad": "render",
-   "koad": 1797577255,
-   "start": 1797577540,
-   "slut": 1797577793,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "render",
    "koad": 1797578785,
-   "start": 1797578785
+   "start": 1797578785,
+   "slut": 1797578791,
+   "kod": 0
   }
  ]
 }
