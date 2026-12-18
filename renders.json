@@ -1,5 +1,5 @@
 {
- "at": 1797631039,
+ "at": 1797631116,
  "jobb": [
   {
    "text": "produktion/three-rum/skogen-prov",
@@ -7,14 +7,6 @@
    "koad": 1797628503,
    "start": 1797628503,
    "slut": 1797628574,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797628510,
-   "start": 1797628510,
-   "slut": 1797628513,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
    "vad": "render",
    "koad": 1797631036,
-   "start": 1797631037
+   "start": 1797631037,
+   "slut": 1797631115,
+   "kod": 0
   }
  ]
 }
