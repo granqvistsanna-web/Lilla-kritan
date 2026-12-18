@@ -18762,5 +18762,13 @@
   "file": "avsnitt/083-taget-gar/shorts/01-refrangen-staende.mp4",
   "status": "granska",
   "name": "Tåget går: refrängen (stående)"
+ },
+ "072-fframes": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/072-fframes-1218-1011.mp4",
+  "duration": 196.7,
+  "rendered": "2026-12-18 10:11 (three.js till vänster (ca 50–60 min lokalt, 1–4 h i molnet), fframes till höger (1 min 49 s))",
+  "file": "avsnitt/072-kaninen-och-isen-i-boken/fframes/film/jamforelse-threejs-fframes.mp4",
+  "status": "granska",
+  "name": "072 Kaninen och isen i boken, three.js mot fframes"
  }
 }
