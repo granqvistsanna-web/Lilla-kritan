@@ -11,8 +11,10 @@ Kapitlen är Malins repliker i den färdiga filmen (whisper på `film/avsnitt-02
 ## Titel
 
 ```
-Zebran plockar undan 🦓🧸 | Bilderbok – hjälp zebran att hitta bollen | Lilla Kritan
+Zebran plockar undan 🦓🧸 | Städa med barn – tecknat på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Zebran plockar undan 🦓🧸 | Bilderbok – hjälp zebran att hitta bollen | Lilla Kritan`
 
 (82 tecken, 84 som YouTube räknar med emojierna.)
 

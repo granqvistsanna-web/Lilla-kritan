@@ -11,8 +11,10 @@ Kapitlen är Malins repliker i den färdiga filmen (whisper på `film/avsnitt-05
 ## Titel
 
 ```
-Leoparden städar 🐆🔺 | Bilderbok för de minsta – hjälp leoparden att hitta trekanten | Lilla Kritan
+Leoparden städar 🐆🔺 | Städa med barn – barnprogram på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Leoparden städar 🐆🔺 | Bilderbok för de minsta – hjälp leoparden att hitta trekanten | Lilla Kritan`
 
 ## Beskrivning
 

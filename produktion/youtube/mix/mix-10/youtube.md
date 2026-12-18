@@ -3,6 +3,8 @@
 **Uppladdad 2026-12-17: https://youtu.be/u9iVuheMvVs (filen mix-10-utkast-2.mp4), schemalagd 19 dec 2026 kl. 12:00. Fordonstaggarna, "barnprogram" och "vad blir det" togs bort för YouTubes gräns på 500 tecken.**
 Kanal: **lilla kritan**. Fil: `mix-10.mp4` (36:27; än så länge bara utkasten `mix-10-utkast.mp4` och `mix-10-utkast-2.mp4`, slutbygget görs med `scenmix.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (tio färgklistermärken, räven, apan och katten).
 
+**Miniatyr bytt 2026-12-18** i YouTube Studio på https://youtu.be/u9iVuheMvVs: `thumbnail/flow/miniatyr-strimma.png` (Flow-hjälten).
+
 Tio färgsånger, hela och oklippta, med en Gissa teckningen före varje (tomaten, hinken, bananen, auberginen, apelsinen, gurkan, grisen, raketen, kanelbullen, påfågeln: en sak i sångens färg, och svaret säger färgen). Kritövergång i varje skarv, prenumerera-kortet sist.
 
 Kapitlen kommer ur `kapitel.txt` (utkast 2), med ändringar för YouTube: introt (9 s) ingår i första kapitlet och prenumerera-kortet (6 s) i det sista, eftersom kapitel måste vara minst 10 s. **Kontrollera tiderna mot slutbygget:** de är räknade ur utkastets skarvar (`skarvar.txt`).

@@ -13,8 +13,10 @@ Kapitlen är Malins repliker i den färdiga filmen (radernas tider + introt 3,31
 ## Titel
 
 ```
-Kaninen äter frukost 🐰🍌 | Saga för barn om frukost – banan, smörgås och mjölk | Lilla Kritan
+Kaninen äter frukost 🐰🍌 | Saga för barn på svenska – banan, smörgås och mjölk | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Kaninen äter frukost 🐰🍌 | Saga för barn om frukost – banan, smörgås och mjölk | Lilla Kritan`
 
 ## Beskrivning
 

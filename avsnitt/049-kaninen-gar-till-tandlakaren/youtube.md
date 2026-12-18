@@ -11,8 +11,10 @@ Kapitlen är Malins repliker i den färdiga filmen (whisper large-v3-turbo på `
 ## Titel
 
 ```
-Kaninen går till tandläkaren 🐰🦷 | Bilderbok för de minsta – hitta tandborsten | Lilla Kritan
+Kaninen går till tandläkaren 🐰🦷 | Inför tandläkarbesöket – tecknat för barn | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Kaninen går till tandläkaren 🐰🦷 | Bilderbok för de minsta – hitta tandborsten | Lilla Kritan`
 
 ## Beskrivning
 

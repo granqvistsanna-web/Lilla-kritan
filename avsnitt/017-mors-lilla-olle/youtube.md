@@ -2,6 +2,8 @@
 
 **Live 15 nov 2026: https://youtu.be/rKKJeOT4a8k** (offentlig, gjord för barn, spellistor: lilla kritan – alla avsnitt, Barnsånger för de minsta).
 
+**Miniatyr bytt 2026-12-18** i YouTube Studio på https://youtu.be/rKKJeOT4a8k: `thumbnail/flow/miniatyr-strimma.png` (Flow-hjälten).
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-017.mp4` (2:24, introt 9 s + sången 2:15 oklippt). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, blåbärsblå, "2 min"; hjälten är filmens bild 0:57,5 flyttad 200 px åt höger: Olle skrattar och björnen ler framför blåbärsbusken; utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 
 En traditionell barnvisa (fri från upphovsrätt, text och melodi), sjungen hela vägen, med tre instrumentala delar: tittut bakom stenen och blåbären i mellanspel 1, mor som kommer i mellanspel 2 och björnen som kommer tillbaka i svansen.

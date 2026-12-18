@@ -11,8 +11,10 @@ Kapitlen är Malins repliker i den färdiga filmen (whisper på `film/avsnitt-05
 ## Titel
 
 ```
-Räven går och lägger sig 🦊🧸 | Bilderbok för de minsta – hjälp räven att hitta nallen | Lilla Kritan
+Räven går och lägger sig 🦊🧸 | Godnattsaga för barn på svenska – hitta nallen | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Räven går och lägger sig 🦊🧸 | Bilderbok för de minsta – hjälp räven att hitta nallen | Lilla Kritan`
 
 ## Beskrivning
 

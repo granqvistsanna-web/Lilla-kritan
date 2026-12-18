@@ -4,6 +4,8 @@ Förslag, inte godkänt.
 
 **Läge 2026-12-06:** de fyra testtitlarna (020 3x3jkDgNNTs, 021 b526lG6ptUA, 028 Frmw_b7umAg, 058 5rRZAtm72b0) är **bytta på YouTube 2026-12-06** (kontrollerat i Studio). De övriga 24 väntar på testet.
 
+**Läge 2026-12-18:** Sanna valde att byta resten nu i stället för att vänta på testet. **22 bilderböcker bytta på YouTube 2026-12-18** (022, 023, 024, 026, 027, 029, 046, 049, 052–057, 059–066), kontrollerat i Studio, och införda i varje `youtube.md`. Alla hade exakt "Nu"-titeln + " | Lilla Kritan" före bytet. 034 och 035 finns inte som egna videor (035 är lucka 6). Jämförelsen i testet nedan blir därmed före/efter för alla, inte test mot kontroll.
+
 ## Mönster
 
 `Figurens titel + emoji | Sökord – vad barnet letar efter | Lilla Kritan`

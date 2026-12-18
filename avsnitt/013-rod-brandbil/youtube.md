@@ -3,6 +3,8 @@
 
 **Inte uppladdad än.**
 
+**Miniatyr bytt 2026-12-18** i YouTube Studio på https://youtu.be/EFhrcqzz7-Q: `thumbnail/flow/miniatyr-strimma.png` (Flow-hjälten).
+
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/EFhrcqzz7-Q: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-013-final.mp4` (2:43, 9 nov). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, röd, "3 min"; utan text `thumbnail/miniatyr-utan-text.png`, hjälten i `thumbnail/hjalte/`). Ställ in **Ja, det är gjort för barn**.

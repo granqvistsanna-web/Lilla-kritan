@@ -10,8 +10,10 @@ Kanal: **lilla kritan**. Film: `film/avsnitt-062.mp4` (4:30, 1920×1080, 30 bild
 ## Titel
 
 ```text
-Lär dig årstiderna: sommar ☀️🐸 | Kritans bok för de minsta | Lilla Kritan
+Lär dig årstiderna: sommar ☀️🐸 | Barnprogram på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Lär dig årstiderna: sommar ☀️🐸 | Kritans bok för de minsta | Lilla Kritan`
 
 ## Beskrivning
 

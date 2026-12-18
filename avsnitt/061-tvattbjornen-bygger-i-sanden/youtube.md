@@ -13,8 +13,10 @@ Kapitlen och undertexterna är Malins repliker i filmen (scenens radtider, som r
 ## Titel
 
 ```
-Tvättbjörnen bygger i sanden 🦝🏖️ | Bilderbok för de minsta – hitta hinken | Lilla Kritan
+Tvättbjörnen bygger i sanden 🦝🏖️ | Barnprogram på svenska – hitta hinken | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Tvättbjörnen bygger i sanden 🦝🏖️ | Bilderbok för de minsta – hitta hinken | Lilla Kritan`
 
 ## Beskrivning
 

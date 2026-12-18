@@ -16,8 +16,10 @@ Kapitlen är Malins repliker i filmen (scenens radtider), avrundat nedåt, minst
 ## Titel
 
 ```
-Kaninen och vanten i boken 🧤🐰 | Bilderbok för de minsta – kritan ritar en pulka | Lilla Kritan
+Kaninen och vanten i boken 🧤🐰 | Vintersaga för barn på svenska – pulkan | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Kaninen och vanten i boken 🧤🐰 | Bilderbok för de minsta – kritan ritar en pulka | Lilla Kritan`
 
 ## Beskrivning
 

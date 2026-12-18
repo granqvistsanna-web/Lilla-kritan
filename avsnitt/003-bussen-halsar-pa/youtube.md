@@ -2,6 +2,8 @@
 
 **Live: https://youtu.be/KxgodIq7AIQ.** Titel och beskrivning uppdaterade för sökning 15 nov 2026 (`produktion/youtube/sokord-forslag-2026-11-15.md`).
 
+**Miniatyr bytt 2026-12-18** i YouTube Studio på https://youtu.be/KxgodIq7AIQ: `thumbnail/flow/miniatyr-strimma.png` (Flow-hjälten).
+
 Fil: `film/avsnitt-003-youtube.mp4` (3:04). Ställ in **Ja, det är gjort för barn**.
 
 ## Titel

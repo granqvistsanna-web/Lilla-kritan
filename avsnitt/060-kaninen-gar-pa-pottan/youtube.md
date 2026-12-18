@@ -13,8 +13,10 @@ Kapitlen och undertexterna är Malins repliker ur `scener/badrummet/rader.json` 
 ## Titel
 
 ```
-Kaninen går på pottan 🐰🚽 | Bilderbok för de minsta – hitta toarullen | Lilla Kritan
+Kaninen går på pottan 🐰🚽 | Pottträning – tecknat för barn på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Kaninen går på pottan 🐰🚽 | Bilderbok för de minsta – hitta toarullen | Lilla Kritan`
 
 ## Beskrivning
 

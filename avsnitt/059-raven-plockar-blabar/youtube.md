@@ -13,8 +13,10 @@ Inga CC BY-krediter behövs: rösten och effekterna är ElevenLabs, egna eller C
 ## Titel
 
 ```
-Räven plockar blåbär 🦊🫐 | Bilderbok för de minsta – hjälp räven att hitta fler blåbär | Lilla Kritan
+Räven plockar blåbär 🦊🫐 | Barnprogram på svenska – blåbär i skogen | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Räven plockar blåbär 🦊🫐 | Bilderbok för de minsta – hjälp räven att hitta fler blåbär | Lilla Kritan`
 
 ## Beskrivning
 

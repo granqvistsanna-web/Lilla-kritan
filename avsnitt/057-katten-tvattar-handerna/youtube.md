@@ -13,8 +13,10 @@ Kapitlen är Malins repliker i den färdiga filmen (whisper på `film/avsnitt-05
 ## Titel
 
 ```
-Katten tvättar händerna 🐱🧼 | Bilderbok för de minsta – hitta den blå fläcken | Lilla Kritan
+Katten tvättar händerna 🐱🧼 | Tvätta händerna – barnprogram på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Katten tvättar händerna 🐱🧼 | Bilderbok för de minsta – hitta den blå fläcken | Lilla Kritan`
 
 ## Beskrivning
 

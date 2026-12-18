@@ -2,6 +2,8 @@
 
 **Ombyggda versionen (5 dec) uppladdad och offentlig 2026-12-07: https://youtu.be/Y6i-b6AXD5A** (Sanna godkände ombygget och bytet 7/12; miniatyr `thumbnail/miniatyr-strimma-b.png`, titel, beskrivning, taggar, gjord för barn och spellistorna enligt nedan). Den förra K-5VlE5LoKI är satt till Privat.
 
+**Miniatyr bytt 2026-12-18** i YouTube Studio på https://youtu.be/Y6i-b6AXD5A: `thumbnail/flow/miniatyr-strimma.png` (Flow-hjälten).
+
 
 **Ny version uppladdad 2026-12-03: https://youtu.be/K-5VlE5LoKI** (ny 052: blå i rad 39, öronen, uttrycken, halsduksteckningen; Offentlig vald i uppladdningen, publiceras när bearbetningen är klar; miniatyr `thumbnail/miniatyr-strimma-b.png`, titel, beskrivning med kapitel (34:28), taggar, gjord för barn och spellistorna enligt nedan). Den gamla bvUTqKDKgHY (uppladdad 2026-12-02) är satt till Privat.
 **Ombyggd 2026-12-05 (44:51), inte uppladdad till YouTube:** ny halsduksteckning i 052:s ritintro, ny Gissa kanelbulle ("Mums, vad gott!", 2 s längre) och 063 med ny vinkning och rävöron. Bytt på YouTube 2026-12-07 (se överst).

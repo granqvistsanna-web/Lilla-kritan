@@ -2,6 +2,8 @@
 
 **Offentlig, uppladdad 2026-12-03 (ny version: blå i rad 39, öronen, uttrycken, halsduksteckningen; 4:02):** https://youtu.be/9yqc5y063wQ. Förra versionen https://youtu.be/v6Y2bV8Q9Us (offentlig 2026-11-27) är satt till Privat. Kanal: **lilla kritan**. Fil: `film/avsnitt-052.mp4` (4:02, ombyggd 2026-12-03, `film/satt-ihop.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i mössans gula, "4 min"; utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 
+**Miniatyr bytt 2026-12-18** i YouTube Studio på https://youtu.be/9yqc5y063wQ: `thumbnail/flow/miniatyr-strimma.png` (Flow-hjälten).
+
 En bilderbok utan sång, som 020 Grisen badar: Malin berättar och zebran svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
 Kapitlen är Malins repliker i den färdiga filmen (whisper på `film/avsnitt-052.mp4`, 2026-11-26), avrundat nedåt, minst 10 s per kapitel. Tiderna i `rader.json` ligger fel mot ljudet, så använd dem inte. Ändras filmen: mät om.
@@ -11,8 +13,10 @@ Inga CC BY-krediter behövs: rösten och effekterna är ElevenLabs eller CC0 (`t
 ## Titel
 
 ```
-Zebran klär på sig 🦓🧣 | Bilderbok för de minsta – hjälp zebran att hitta strumpan | Lilla Kritan
+Zebran klär på sig 🦓🧣 | Klä på sig – tecknat för barn på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Zebran klär på sig 🦓🧣 | Bilderbok för de minsta – hjälp zebran att hitta strumpan | Lilla Kritan`
 
 ## Beskrivning
 

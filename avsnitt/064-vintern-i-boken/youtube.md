@@ -13,8 +13,10 @@ Kapitlen är Malins repliker i filmen (scenens radtider), avrundat nedåt, minst
 ## Titel
 
 ```
-Lär dig årstiderna: vinter ❄️🐰 | Kritans bok för de minsta | Lilla Kritan
+Lär dig årstiderna: vinter ❄️🐰 | Barnprogram på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Lär dig årstiderna: vinter ❄️🐰 | Kritans bok för de minsta | Lilla Kritan`
 
 ## Beskrivning
 

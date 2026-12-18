@@ -11,8 +11,10 @@ Kapitlen är Malins repliker i den färdiga filmen (whisper på `film/avsnitt-02
 ## Titel
 
 ```
-Zebran går och lägger sig 🦓🌙 | Bilderbok – hjälp zebran att hitta nallen | Lilla Kritan
+Zebran går och lägger sig 🦓🌙 | Godnattsaga för barn på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Zebran går och lägger sig 🦓🌙 | Bilderbok – hjälp zebran att hitta nallen | Lilla Kritan`
 
 ## Beskrivning
 

@@ -11,8 +11,10 @@ Kapitlen är Malins repliker, tagna ur radernas tider i `scener/mottagningen/rad
 ## Titel
 
 ```
-Kaninen går till doktorn 🐰🩺 | Inför läkarbesöket för de minsta | Lilla Kritan
+Kaninen går till doktorn 🐰🩺 | Inför läkarbesöket – barnprogram på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Kaninen går till doktorn 🐰🩺 | Inför läkarbesöket för de minsta | Lilla Kritan`
 
 ## Beskrivning
 

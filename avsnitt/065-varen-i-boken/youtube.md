@@ -14,8 +14,10 @@ Kapitlen är scenens radtider, avrundat nedåt, minst 10 s per kapitel och det f
 ## Titel
 
 ```
-Lär dig årstiderna: vår 🌷🐭 | Kritans bok för de minsta | Lilla Kritan
+Lär dig årstiderna: vår 🌷🐭 | Barnprogram på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Lär dig årstiderna: vår 🌷🐭 | Kritans bok för de minsta | Lilla Kritan`
 
 ## Beskrivning
 

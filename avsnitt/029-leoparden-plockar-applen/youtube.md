@@ -11,8 +11,10 @@ Kapitlen är Malins repliker i den färdiga filmen (whisper large-v3-turbo på `
 ## Titel
 
 ```
-Leoparden plockar äpplen 🐆🍎 | Djuren hittar på! – hjälp leoparden att hitta äpplet | Lilla Kritan
+Leoparden plockar äpplen 🐆🍎 | Tecknat för barn på svenska – hitta äpplet | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Leoparden plockar äpplen 🐆🍎 | Djuren hittar på! – hjälp leoparden att hitta äpplet | Lilla Kritan`
 
 ## Beskrivning
 

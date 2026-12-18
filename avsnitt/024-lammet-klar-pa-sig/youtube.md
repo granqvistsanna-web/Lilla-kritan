@@ -11,8 +11,10 @@ Kapitlen är Malins repliker i den färdiga filmen (radernas tider + introt 3,31
 ## Titel
 
 ```
-Lammet klär på sig 🐑🧦 | Bilderbok för de minsta – hjälp lammet att hitta stövlarna | Lilla Kritan
+Lammet klär på sig 🐑🧦 | Klä på sig – barnprogram på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Lammet klär på sig 🐑🧦 | Bilderbok för de minsta – hjälp lammet att hitta stövlarna | Lilla Kritan`
 
 ## Beskrivning
 

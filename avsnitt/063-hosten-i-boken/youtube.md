@@ -16,8 +16,10 @@ Ingen ljudkredit behövs: inga ljud i filmen är märkta CC BY i `assets/ljud/ef
 ## Titel
 
 ```
-Lär dig årstiderna: höst 🍂🦊 | Kritans bok för de minsta | Lilla Kritan
+Lär dig årstiderna: höst 🍂🦊 | Barnprogram på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Lär dig årstiderna: höst 🍂🦊 | Kritans bok för de minsta | Lilla Kritan`
 
 ## Beskrivning
 

@@ -11,8 +11,10 @@ Kapitlen är Malins repliker i den färdiga filmen (whisper på `film/avsnitt-05
 ## Titel
 
 ```
-Lammet badar 🐑🛁 | Bilderbok för de minsta – hjälp lammet att hitta borsten | Lilla Kritan
+Lammet badar 🐑🛁 | Badsaga för barn på svenska – hitta borsten | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Lammet badar 🐑🛁 | Bilderbok för de minsta – hjälp lammet att hitta borsten | Lilla Kritan`
 
 ## Beskrivning
 

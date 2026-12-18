@@ -13,8 +13,10 @@ Ingen kredit behövs: alla ljud är CC0 (badrumsljud, prassel-tyg, tass: Openver
 ## Titel
 
 ```
-Björnen tvättar händerna 🐻🧼 | Djuren hittar på! – hjälp björnen att hitta honungen | Lilla Kritan
+Björnen tvättar händerna 🐻🧼 | Tvätta händerna – tecknat för barn på svenska | Lilla Kritan
 ```
+
+Bytt på YouTube 2026-12-18 (sökordstitel). Förut: `Björnen tvättar händerna 🐻🧼 | Djuren hittar på! – hjälp björnen att hitta honungen | Lilla Kritan`
 
 ## Beskrivning
 

@@ -2,6 +2,8 @@
 
 **Offentlig sedan 2026-11-20:** https://youtu.be/CQJ6o1uZojE. Kanal: **lilla kritan**. Fil: `film/avsnitt-031.mp4` (ca 2:47 med den sjungna tagningen: sången 2:38,2 + 8,6 s intro). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, grön, "3 min", `node verktyg/miniatyr-render.mjs 031`). Ställ in **Ja, det är gjort för barn**.
 
+**Miniatyr bytt 2026-12-18** i YouTube Studio på https://youtu.be/CQJ6o1uZojE: `thumbnail/flow/miniatyr-strimma.png` (Flow-hjälten).
+
 Andra temat i borstasången (förlagan är 030). En sång, så titeln och beskrivningen kallar det en barnsång. Inga djurnamn: grisen, kon och lammet.
 
 **Före uppladdning:** kontrollera att `film/avsnitt-031.mp4` är renderad efter feedbackrunda 2 (15 nov kväll: tuben, armarna i hoppen och tandglimten) och med den sjungna tagningen, inte den instrumentala på 3:55.
