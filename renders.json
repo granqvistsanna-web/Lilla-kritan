@@ -1,5 +1,5 @@
 {
- "at": 1797577158,
+ "at": 1797577164,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -23,14 +23,6 @@
    "koad": 1797575973,
    "start": 1797576530,
    "slut": 1797576540,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/084-ett-tva-tre/scener/angen",
-   "vad": "render",
-   "koad": 1797576011,
-   "start": 1797576508,
-   "slut": 1797576520,
    "kod": 0
   },
   {
@@ -61,7 +53,9 @@
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "render",
    "koad": 1797576526,
-   "start": 1797577157
+   "start": 1797577157,
+   "slut": 1797577164,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
