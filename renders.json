@@ -1,5 +1,5 @@
 {
- "at": 1797552790,
+ "at": 1797552792,
  "jobb": [
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
@@ -152,6 +152,11 @@
    "vad": "kontroll",
    "koad": 1797552353,
    "start": 1797552789
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
+   "vad": "render",
+   "koad": 1797552792
   }
  ]
 }
