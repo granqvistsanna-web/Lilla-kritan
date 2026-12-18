@@ -95,6 +95,9 @@ fn kritring<'a>(t: f64, t0: f64, [cx, cy]: [f64; 2]) -> Option<Svgr<'a>> {
 }
 
 /// ett kort ur GLB:n med ny yta: samma mått, men bilden läses rakt (Texture ur Rust), för noden och dess baksida
+/// träden (x, z, höjd) ur storyboard/uppslaget.js: TRAD på sidan och TRAD utanför sidan
+const TRAD: [(f64, f64, f64); 9] = [(-1.02, -0.44, 0.8), (1.08, -0.46, 0.74), (0.78, -0.56, 0.56), (-1.55, -0.5, 0.74), (-2.0, -0.62, 0.82), (-2.45, -0.48, 0.6), (1.5, -0.56, 0.62), (1.95, -0.5, 0.8), (2.45, -0.6, 0.7)];
+
 fn ny_yta(s: &mut Scene, id: NodeId) {
     let mut ids = vec![id]; ids.extend(s[id].children().iter().copied());
     for i in ids { if let Some(m) = s[i].mesh_mut() { let b = m.geometry.bounds();
@@ -127,6 +130,7 @@ pub struct Boken {
     sand: NodeId, rutsch: NodeId, sandk: NodeId, rutschk: NodeId, lyft: NodeId, klump: NodeId,
     grop: Vec<NodeId>, hog: Vec<NodeId>, siffror: Vec<NodeId>,
     tussar: Vec<NodeId>,
+    glitter: Vec<NodeId>,
     strale: NodeId,
     kritan: Kritan<'static>,
 }
@@ -159,6 +163,13 @@ impl Boken {
         let kontakt = h(&v, "hundens skugga");
         // dammtussarna (24 plattor) och sandstrålen: egna plattor med bilden rak
         let tuss = las_tex(&format!("{dir}/media/tuss.png"));
+        // glittret i trädkronorna (Sanna 2026-12-18 "Real sparkles"): en plåt per träd, gnistan som bild (gul med vit kant, som kritans gnistor)
+        let stjarna = { const N: u32 = 128; let px: Vec<u8> = (0..N * N).flat_map(|i| { let (x, y) = (((i % N) as f32 + 0.5) / N as f32 * 2. - 1., ((i / N) as f32 + 0.5) / N as f32 * 2. - 1.);
+                let a = x.abs().powf(2. / 3.) + y.abs().powf(2. / 3.); let kant = |r: f32| ((r - a) / 0.06).clamp(0., 1.); let (ut, inn) = (kant(1.0), kant(0.72));
+                let f = [0xff as f32 * (1. - inn) + 0xff as f32 * inn, 0xff as f32 * (1. - inn) + 0xd2 as f32 * inn, 0xff as f32 * (1. - inn) + 0x3f as f32 * inn];
+                [f[0] as u8, f[1] as u8, f[2] as u8, (255. * ut) as u8] }).collect(); std::sync::Arc::new(Texture::from_rgba8(N, N, &px, true)) };
+        let glitter = TRAD.iter().enumerate().map(|(i, _)| { let mut m = Material::unlit(Rgb::WHITE).transparent(); m.map = Some(stjarna.clone()); m.depth_write = false;
+            let mut n = Node::mesh(Geometry::plane(1., 1.), m).named(&format!("glitter fframes {i}")); n.visible = false; v.scen.add(n) }).collect();
         let tussar = (0..24).map(|i| { let mut m = Material::unlit(Rgb::WHITE).transparent(); m.map = Some(tuss.clone()); m.depth_write = false;
             let mut n = Node::mesh(Geometry::plane(1., 1.), m).named(&format!("tuss fframes {i}")); n.visible = false; v.scen.add(n) }).collect();
         let strale = { let mut m = Material::unlit(Rgb::WHITE).transparent(); m.depth_write = false;
@@ -171,7 +182,7 @@ impl Boken {
         let skarpa = (0..=n).map(|i| k.aktiv(i as f64 / FPS as f64)).collect();
         let kritan = kritan_091(&v, &mal, &kam);
         Self { ljud, scen: v.scen.clone(), renderer: bild::renderer(), rigg: Rigg::hugo(), kam, skarpa, figur, kontakt, titel, titel_g, moln, sol, molnskugga, fordon,
-            ram, ram_flik, sand_flik, rutsch_flik, sand, rutsch, sandk, rutschk, lyft, klump, grop, hog, siffror, tussar, strale, kritan, td }
+            ram, ram_flik, sand_flik, rutsch_flik, sand, rutsch, sandk, rutschk, lyft, klump, grop, hog, siffror, tussar, glitter, strale, kritan, td }
     }
 
     fn bild<'a>(&'a self, t: f64, ctx: &FFramesContext<'a, '_>) -> (fframes::media::ImageData<'static>, Svgr<'a>) {
@@ -255,6 +266,14 @@ impl Boken {
             s[m].rotation = Quat::from_rotation_z((0.6 * u + tu.x * 10.) as f32);
             if let Some(mm) = s[m].material_mut() { mm.color = hex(match tu.farg { "jord" => "#A97E58", "sand" => "#F0D896", _ => "#EADFC6" });
                 mm.opacity = (0.85 * (PI * (u * 3.).min(1.)).sin() * (1. - mjuk((u - 0.45) / 0.55))) as f32; } } }
+        // glittret: varje träd blinkar till lugnt var 5–7:e sekund, på ett nytt ställe i kronan varje gång
+        for (i, (&id, &(x, z, h))) in self.glitter.iter().zip(TRAD.iter()).enumerate() {
+            let per = 5.0 + 0.37 * i as f64 * 1.9 % 2.0; let fas = t / per + 0.29 * i as f64; let (n, u) = (fas.floor(), (fas.fract() * per) / 0.9);
+            if !(0. ..1.).contains(&u) { s[id].visible = false; continue; }
+            let r = |k: f64| ((n * 12.9898 + i as f64 * 78.233 + k * 37.719).sin() * 43758.5453).fract().abs();
+            let st = 0.075 * (PI * u).sin() * (0.8 + 0.4 * r(3.));
+            s[id].visible = true; s[id].position = v3(x + (r(1.) - 0.5) * 0.44 * h, SIDA + h * (0.58 + 0.24 * r(2.)), z + 0.015);
+            s[id].scale = Vec3::splat(st as f32); s[id].rotation = Quat::from_rotation_z((0.5 * u + r(4.)) as f32); }
         // överlägget: kritan, glimtarna och kritringen
         let mut ov: Vec<Svgr<'a>> = vec![self.kritan.rita(ctx, t)];
         for (t0, p, rr, n) in [(s_("06") + 0.1, v3(RK[0] - 0.15, SIDA + 0.15, RK[1]), 140., 5), (td.sandlada, v3(SL[0], SIDA + 0.08, SL[1]), 90., 4),
