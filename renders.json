@@ -1,14 +1,6 @@
 {
- "at": 1797576508,
+ "at": 1797576521,
  "jobb": [
-  {
-   "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1797564617,
-   "start": 1797564617,
-   "slut": 1797564724,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kontroll",
@@ -140,7 +132,9 @@
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "render",
    "koad": 1797576011,
-   "start": 1797576508
+   "start": 1797576508,
+   "slut": 1797576520,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-prov/bok/three",
