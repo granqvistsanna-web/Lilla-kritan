@@ -24497,9 +24497,10 @@
   "sec": 12,
   "tags": [],
   "note": "have leo walk in",
-  "fixed": false,
+  "fixed": true,
   "at": 1797581973701,
-  "render": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)"
+  "render": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)",
+  "fixedAt": 1797606102782
  },
  "gn538nnorxmxspxei8": {
   "ep": "091",
