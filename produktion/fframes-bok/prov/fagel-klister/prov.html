@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Fågel- och klistermärkesprov: JS-facit</title>
+<!-- Fågeln (043:s fagel.js med 072:s ritaAnka runt den, ordagrant ur boken.js) och klistermärket (verktyg/klistermarke.js som 072:s siffror()).
+     facit.mjs ritar fallen här och sparar js/*.png och fall.json; Rust ritar samma fall (src/main.rs), jamfor.py jämför. -->
+</head>
+<body>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script src="/avsnitt/043-grisen-matar-faglarna/fagel.js"></script>
+<script type="module">
+const dataUrl = async src => { const b = await (await fetch(src)).blob(); return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); };
+const SKRIDSKOR = '/assets/rekvisita/skridskor/cut/skridsko-';
+
+// ---- ur 072 boken.js (ritaAnka), oförändrat utom att duken returneras som PNG ----
+const FB = { x: -150, y: -330, w: 1100, h: 1100 }, FPX = 660;
+const fc = document.createElement('canvas'); fc.width = fc.height = FPX;
+const FURL = await dataUrl('/assets/rekvisita/smafaglar/cut/fagel-kropp-rod-kod.png');
+const FSKR = await dataUrl(SKRIDSKOR + 'r.png'), SKS = 0.62;
+const liten = (x, i) => `<image href="${FSKR}" width="1024" height="1024" transform="translate(${(x - (481 + 95) * SKS).toFixed(1)} ${(739 - (790 + 197) * SKS).toFixed(1)}) scale(${SKS})"${i ? '' : ' style="filter:brightness(0.9)"'}/>`;
+const fimg = new Image();
+async function ritaAnka(p) {
+  const q = { t: p.flax > 0.01 ? +p.t.toFixed(3) : 0, flax: +p.flax.toFixed(2), oppen: +p.oppen.toFixed(2), blink: p.blink, ben: +p.ben.toFixed(2), skr: p.skr, pick: +(p.pick || 0).toFixed(1) };
+  const sk = [412, 506].slice(0, q.skr).map(liten).join('');
+  const kropp = window.fagelSvg('rod', { ...q, href: FURL }).replace('<image', `<g transform="translate(${(-0.9 * Math.max(0, q.pick)).toFixed(1)} 0) rotate(${q.pick} 459 548)"><image`).replace(/<\/g>$/, '</g></g>');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FB.x} ${FB.y} ${FB.w} ${FB.h}" width="${FPX}" height="${FPX}"><defs><filter id="k" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="10" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="v"/><feMerge><feMergeNode in="v"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${kropp}<g filter="url(#k)">${sk}</g></svg>`;
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); fimg.src = url; await fimg.decode(); URL.revokeObjectURL(url);
+  const x = fc.getContext('2d'); x.clearRect(0, 0, FPX, FPX); x.drawImage(fimg, 0, 0, FPX, FPX);
+  return fc.toDataURL('image/png');
+}
+
+// ---- fallen ----
+const A = (o, n) => ({ n, t: 0, flax: 0, oppen: 0, blink: 0, ben: 0, skr: 0, pick: 0, ...o });
+const FAGEL = [
+  A({}, 'vila'), A({ flax: 0.5, t: 0.1 }, 'flax05'), A({ flax: 1, t: 0.05 }, 'flax1-upp'), A({ flax: 1, t: 0.2 }, 'flax1-ned'),
+  A({ oppen: 0.5 }, 'oppen05'), A({ oppen: 1 }, 'oppen1'), A({ blink: 0.5 }, 'blink05'), A({ blink: 1 }, 'blink1'),
+  A({ ben: 1, flax: 1, t: 0.13 }, 'flyger'), A({ skr: 1 }, 'skr1'), A({ skr: 2 }, 'skr2'), A({ skr: 2, pick: 12 }, 'pick12'),
+  A({ skr: 2, pick: -8, oppen: 1 }, 'pick-8'), A({ flax: 0.7, t: 0.37, ben: 0.4, blink: 0.3, skr: 2, oppen: 0.3 }, 'blandat'),
+];
+// 072 siffror(): klistermarke(t, { x, y, d, t0, t1, siffra, tilt: i ? 4 : -5, ritFran: -0.12 }) i #ov (1920 × 1080)
+const M1 = { x: 700, y: 520, d: 120, t0: 1, t1: 3, siffra: '1', tilt: -5, ritFran: -0.12 };
+const M2 = { x: 1200, y: 600, d: 80, t0: 1, t1: 3, siffra: '2', tilt: 4, ritFran: -0.12 };
+const KLISTER = [
+  [0.86, M1, 'fall'], [0.95, M1, 'fall2'], [1.0, M1, 'landar'], [1.06, M1, 'studs'], [1.15, M2, 'ritar2'], [1.25, M1, 'ritar'],
+  [1.45, M2, 'gnistor2'], [2.0, M1, 'sitter'], [2.0, M2, 'sitter2'], [2.6, M1, 'gung'], [2.85, M1, 'ut'], [2.95, M2, 'ut2'],
+  [1.1, { ...M1, d: 300 }, 'stor'],
+].map(([t, o, n]) => ({ n, t, ...o }));
+window.fall = { fagel: FAGEL, klister: KLISTER };
+window.fagel = i => ritaAnka(FAGEL[i]);
+window.klister = async i => {
+  const { n, t, ...o } = KLISTER[i];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">${klistermarke(t, o)}</svg>`;
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })), im = new Image(); im.src = url; await im.decode(); URL.revokeObjectURL(url);
+  const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; c.getContext('2d').drawImage(im, 0, 0);
+  return c.toDataURL('image/png');
+};
+window.ready = true;
+</script>
+</body></html>
