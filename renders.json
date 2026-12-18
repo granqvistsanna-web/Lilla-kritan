@@ -1,5 +1,5 @@
 {
- "at": 1797553681,
+ "at": 1797553683,
  "jobb": [
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
@@ -41,7 +41,8 @@
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
    "vad": "render",
-   "koad": 1797548160
+   "koad": 1797548160,
+   "start": 1797553681
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
