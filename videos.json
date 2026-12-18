@@ -18702,5 +18702,13 @@
   "file": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande.mp4",
   "status": "granska",
   "name": "Gissa ljudet: djur och fordon"
+ },
+ "MIX-gissa-ljudet-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-en-1218-0734.mp4",
+  "duration": 675.2,
+  "rendered": "2026-12-18 07:35 (Engelska mixen klar (11:15))",
+  "file": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4",
+  "status": "granska",
+  "name": "Guess the Animal Sound (engelska)"
  }
 }
