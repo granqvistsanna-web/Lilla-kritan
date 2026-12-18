@@ -1,5 +1,5 @@
 {
- "at": 1797635904,
+ "at": 1797636058,
  "jobb": [
   {
    "text": "produktion/three-rum/skogen-prov",
@@ -7,14 +7,6 @@
    "koad": 1797628574,
    "start": 1797628574,
    "slut": 1797628789,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797628654,
-   "start": 1797628654,
-   "slut": 1797628657,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797635902,
-   "start": 1797635902
+   "start": 1797635902,
+   "slut": 1797636057,
+   "kod": 0
   }
  ]
 }
