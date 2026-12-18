@@ -324,6 +324,11 @@ impl Frukten {
         // (slag 20–24 och 28–32 i del 0), och stilla när de somnar
         let mer = |a: f32, b: f32| mjuk((sl - d0 - a) / 0.5) * mjuk((d0 + b - sl) / 0.5);
         let gung = (0.02 + 0.05 * (mer(20., 24.) + mer(28., 32.))) * mjuk((t - 4.4) / 1.) * (1. - mjuk((t - hej) / 2.));
+        // outrot (2:51, "polish outro"): musiken spelar för fullt till ca 2:52 efter "hej då", så de stod helt stilla i 12 s.
+        // Nu gungar de sömnigt på vartannat slag och andas, alla i samma fas, och lugnar sig när kritringen kommer
+        let somn = mjuk((t - hej - 2.) / 1.5) * (1. - mjuk((t - self.iris - 1.) / 1.2));
+        let vagga = 0.045 * somn * (PI * sl / 2.).sin();
+        let andas = 1. + 0.018 * somn * (PI * sl / 2.).cos().abs();
         for (j, (id, p0, dn)) in self.i_skalen.iter().enumerate() { let (id, p0) = (*id, *p0);
             let d = tk.d(SOLO[j]); let (a, b1, b2, z) = (tk.t(d - 2.5), tk.t(d - 2.), tk.t(d - 0.75), tk.t(d)); let (ha, hz) = (tk.t(dh + 1. + 0.5 * j as f32), tk.t(dh + 2. + 0.5 * j as f32));
             let mut p = p0 + vec3(0., 0.004 * gung / 0.02 * (PI * u).sin(), 0.);
@@ -353,7 +358,7 @@ impl Frukten {
             let hq = (t - hej - 0.09 * j as f32) / 0.45; if (0. ..1.).contains(&hq) { p.y += 0.05 * (PI * hq).sin(); }
             let blunda = t > tk.t(tk.slag(hej) + 3. + j as f32) || (t + 1.3 * j as f32).rem_euclid(4.1) < 0.13;
             if let Some(m) = s[id].material_mut() { let b = if blunda { &dn.blund } else { &dn.oppen }; m.map = Some(b.clone()); m.emissive_map = Some(b.clone()); }
-            let vrid = Quat::from_rotation_z(-gung * vikt(sl));
+            let vrid = Quat::from_rotation_z(-gung * vikt(sl) - vagga); sy *= andas;
             s[id].visible = synlig && !pa_botten; s[id].position = p; s[id].scale = vec3(sx, sy, 1.); s[id].rotation = s[id].rotation * vrid;
             for &(eid, e0, tv) in &self.extra { if tv == j { s[eid].visible = synlig && !pa_botten; s[eid].position = e0 + (p - p0); s[eid].rotation = s[eid].rotation * vrid; } }
         }
