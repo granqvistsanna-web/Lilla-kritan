@@ -106,7 +106,7 @@ Filmerna ligger i `frukost/<ord>/<ord>-liggande.mp4` (1920×1080, liggande som F
 
 ## Maten · Food
 
-Filmerna ligger i `mat/<ord>/<ord>-liggande.mp4` (1920×1080, liggande som Frukosten, 2026-12-13). Spellista `Gissa teckningen – Maten` (engelska `Guess the Drawing – Food`). Pumpa, lök, rödbeta, blomkål och aubergine från samma omgång ligger under Frukt och grönsaker. Engelska texter skrivs när filmerna är godkända på svenska.
+Filmerna ligger i `mat/<ord>/<ord>-liggande.mp4` (1920×1080, liggande som Frukosten, 2026-12-13). Spellista `Gissa teckningen – Maten` (engelska `Guess the Drawing – Food`; skapad på LK 2026-12-19 och har också frukt och grönsaker, eftersom LK inte har någon egen spellista för dem). 16:9-filmerna på LK slutar med prenumerera-raden och `#gissateckningen #barnsång #lillakritan` (inte #shorts, de är liggande). Pumpa, lök, rödbeta, blomkål och aubergine från samma omgång ligger under Frukt och grönsaker. Engelska texter skrivs när filmerna är godkända på svenska.
 
 | Short | Emoji | Svenska | English |
 |---|---|---|---|
@@ -194,3 +194,17 @@ Stående Shorts (`arstider/<ord>/<ord>-staende.mp4`, engelska `-staende-en.mp4`)
 | glass (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/0ngVRGeIdIc | 23 dec 2026 12:00 (utan flaggan, uppladdad 13 dec, spellista Korta klipp; de förra `cAYLmVTm66A` och `MkwvWkvJdrk` är privata) |
 | blomma (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/kXF6SJDE5Xk | 25 dec 2026 12:00 (utan flaggan, uppladdad 13 dec, spellista Korta klipp; de förra `m10iICkHsW8` och `l4e5wzODy3g` är privata) |
 | lov (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/5IQEGX333oM | 26 dec 2026 12:00 (utan flaggan, uppladdad 13 dec, spellista Korta klipp; de förra `y2DK8P9XJEw` och `maV9eOFXoMw` är privata) |
+| pizza | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/SDtgxa3C_wY | 28 dec 2026, 09:00 (schemalagd, uppladdad 19 dec; spellista Gissa teckningen – Maten) |
+| apelsin | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/d2PpicDEhi4 | 29 dec 2026, 09:00 (schemalagd, uppladdad 19 dec; spellista Gissa teckningen – Maten) |
+| spagetti | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/L0ii4kt3AxA | 30 dec 2026, 09:00 (schemalagd, uppladdad 19 dec; spellista Gissa teckningen – Maten) |
+| banan | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/lxeNbVEBJMo | 31 dec 2026, 09:00 (schemalagd, uppladdad 19 dec; spellista Gissa teckningen – Maten) |
+| hamburgare | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/1S9tliI15YA | 1 jan 2027, 09:00 (schemalagd, uppladdad 19 dec; spellista Gissa teckningen – Maten) |
+| melon | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/aUodWLMHRdM | 2 jan 2027, 09:00 (schemalagd, uppladdad 19 dec; spellista Gissa teckningen – Maten) |
+| pumpa | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/bjaSgvGV5To | 3 jan 2027, 09:00 (schemalagd, uppladdad 19 dec; spellista Gissa teckningen – Maten) |
+| potatis | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/nJ82SYo5jYI | 4 jan 2027, 09:00 (schemalagd, uppladdad 19 dec; spellista Gissa teckningen – Maten) |
+| lok | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/7nmhLXkdTpU | 5 jan 2027, 09:00 (schemalagd, uppladdad 19 dec; spellista Gissa teckningen – Maten) |
+| artskida | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/i_mFgSSz-nA | 6 jan 2027, 09:00 (schemalagd, uppladdad 19 dec; spellista Gissa teckningen – Maten) |
+| aubergine | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/FvZpYQAib3Y | 7 jan 2027, 09:00 (schemalagd, uppladdad 19 dec; spellista Gissa teckningen – Maten) |
+| rodbeta | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/Vbrzq10YpBs | 8 jan 2027, 09:00 (schemalagd, uppladdad 19 dec; spellista Gissa teckningen – Maten) |
+| sol (16:9) | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/f70OCXvMrUo | 9 jan 2027, 09:00 (schemalagd, uppladdad 19 dec; spellista Korta klipp) |
+| blomma (16:9) | svenska (Lilla Kritan), liggande 16:9 | https://youtu.be/K_gcWbdbTKg | 10 jan 2027, 09:00 (schemalagd, uppladdad 19 dec; spellista Korta klipp) |

@@ -4,7 +4,7 @@ Sanna 18/12: byt fler titlar med sökord, lägg in de nya miniatyrerna, ladda up
 
 ## Regler för alla fyra
 
-- **En kanal åt gången, i kö: DE → EN → LK → PL → EN igen (miniatyren på Color Songs-mixen Q-CUuaC9X6s).** Studio har en aktiv kanal för hela Chrome, och en annan kanals sidor ger "Hoppsan! Ett fel uppstod" eller "du har inte behörighet", också via `/channel/<id>/`. Sessionen vars tur det är byter kanal i kontomenyn. När den är klar i Studio skickar den "Studio ledigt" till nästa session och rör sedan inte Studio igen. Den som väntar förbereder texter och miniatyrer under tiden.
+- **En kanal åt gången, i kö.** Läge 19/12: DE klar, LK titlar/miniatyrer klara, PL första tur klar. Nu EN (Color Songs) → LK (Jultittut grisen + 14 Gissa Maten, Sanna ja 19/12) → PL → EN (5 mixminiatyrer när Flow-bilderna är klara). Studio har en aktiv kanal för hela Chrome, och en annan kanals sidor ger "Hoppsan! Ett fel uppstod" eller "du har inte behörighet", också via `/channel/<id>/`. Sessionen vars tur det är byter kanal i kontomenyn. När den är klar i Studio skickar den "Studio ledigt" till nästa session och rör sedan inte Studio igen. Den som väntar förbereder texter och miniatyrer under tiden.
 - Följ `memory/youtube-studio-automation.md` (spellistornas sena kryssrutor, en batch per video, schemaläggning med riktiga tangenttryck, daglig gräns ca 15 uppladdningar per kanal).
 - Live-videor byts inte ut, bara titel, beskrivning och miniatyr får ändras.
 - Inga djurnamn, aldrig "bebisar", aldrig "lugn" om sångerna, ingen "·".
@@ -50,6 +50,7 @@ Sanna 18/12: byt fler titlar med sökord, lägg in de nya miniatyrerna, ladda up
 - a. Klart: alla 22 titlar bytta och kontrollerade i Studio; alla hade "Nu"-titeln före bytet.
 - b. Klart: Flow-miniatyren på 003, 007, 013, 017, 019, 030, 031, 033, 052, 055 och mix-3–10 samt jul-mix. Tittut-mixens Flow-bild såg konstig ut (Sanna), den har nu Sannas egen bild (lammet bakom trädet) i strimman. Mix-1 och leka-mix finns inte på kanalen. Flow-miniatyrer finns också för 004, 012, 014, 023 och 024, men de stod inte i listan och väntar på Sannas ja.
 - c. Hela LK-delen av planen 17/12 låg redan uppe (081–085, 078, 087, 089, mix-9 och mix-10 schemalagda; 081 schemalagd 18/12). Klara utan länk: Jultittut grisen (planen: 21 dec 09:00, saknar `youtube.md`), 14 Gissa Maten 16:9 (planen: 28 dec–10 jan 09:00; sol saknar svensk text, fem av filerna ligger under frukt-och-gronsaker) och januari-shortsen (`shorts-plan-januari.md`, inte beslutad). Väntar på Sanna.
+- c, 19/12 (Sanna "Ja, båda"): **Klart, 15 uppladdningar.** Jultittut grisen https://youtu.be/zRUt2O7ytgU (21 dec 09:00, Tittut + alla avsnitt). 14 Gissa 16:9 kl. 09:00: pizza 28/12, apelsin 29/12, spagetti 30/12, banan 31/12, hamburgare 1/1, melon 2/1, pumpa 3/1, potatis 4/1, lök 5/1, ärtskida 6/1, aubergine 7/1, rödbeta 8/1 (ny spellista `Gissa teckningen – Maten`), sol 9/1 och blomma 10/1 (Korta klipp). Länkar i `shorts/gissa/youtube-text.md`, status schemalagd i videos.json. Nio nya Gissa-miniatyrer (raderna gissa-lok … gissa-blomma i `verktyg/miniatyr.html`). Januari-shortsen är inte med. Studio lämnat till PL.
 
 ## 2. Tiny Crayon TV (engelska) – session "EN"
 

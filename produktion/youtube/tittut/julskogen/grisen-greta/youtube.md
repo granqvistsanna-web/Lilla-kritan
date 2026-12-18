@@ -1,6 +1,6 @@
 # YouTube – Tittut i julskogen med grisen (T-grisen)
 
-Kanal: **lilla kritan**. Inte uppladdad än. Godkänd på feedbacksidan (`T-grisen`, Klar); Sanna 2026-12-19: ladda upp, schemalägg **21 dec 2026 kl. 09:00**. Fil: `grisen-greta.mp4` (1:57, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png` (raden `tittut-gris-jul` i `verktyg/miniatyr.html`: röd strimma, "Tittut! i julskogen", "2 min", lucka 12:s hjälte utan luckmärket). Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. **Uppladdad 2026-12-19: https://youtu.be/zRUt2O7ytgU**, schemalagd 21 dec 2026 09:00, miniatyr, gjord för barn, spellistorna Tittut och alla avsnitt. Godkänd på feedbacksidan (`T-grisen`, Klar); Sanna 2026-12-19: ladda upp, schemalägg **21 dec 2026 kl. 09:00**. Fil: `grisen-greta.mp4` (1:57, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png` (raden `tittut-gris-jul` i `verktyg/miniatyr.html`: röd strimma, "Tittut! i julskogen", "2 min", lucka 12:s hjälte utan luckmärket). Ställ in **Ja, det är gjort för barn**.
 
 Samma lek som lucka 12 (https://youtu.be/L4kWxeWetlA), men som egen tittut-video utan julkalenderns ram. Gömställena: pepparkakshuset, granen (snö på huvudet) och säcken. Inga kapitel: filmen är under två minuter.
 
