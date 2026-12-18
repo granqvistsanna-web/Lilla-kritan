@@ -24572,9 +24572,10 @@
   "sec": 34,
   "tags": [],
   "note": "remove klick",
-  "fixed": false,
+  "fixed": true,
   "at": 1797589225268,
-  "render": "2026-12-18 09:27 (förhandsvisning: klick-repliken vid ladan borta, bara klicket; plus QA-fixarna)"
+  "render": "2026-12-18 09:27 (förhandsvisning: klick-repliken vid ladan borta, bara klicket; plus QA-fixarna)",
+  "fixedAt": 1797598848235
  },
  "cfs71m742mmxsu85rz": {
   "ep": "093",
@@ -24582,9 +24583,10 @@
   "sec": 127,
   "tags": [],
   "note": "this part is a bit dark, the light should ligth up more",
-  "fixed": false,
+  "fixed": true,
   "at": 1797589249343,
-  "render": "2026-12-18 09:27 (förhandsvisning: klick-repliken vid ladan borta, bara klicket; plus QA-fixarna)"
+  "render": "2026-12-18 09:27 (förhandsvisning: klick-repliken vid ladan borta, bara klicket; plus QA-fixarna)",
+  "fixedAt": 1797598848235
  },
  "hzig1aoqkgmxsun95x": {
   "ep": "JP-short-083-1-staende",
