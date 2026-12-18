@@ -16,6 +16,12 @@ Förhandsvisning 3 (091-1218-1601), byggd om i fframes (Rust) på Sannas begära
 - [x] 1:22 `cd0rvrztd7mxspzmyc` inget fågelpip (backpipet är gjort, inte inlagt i filmen än)
 - [x] 1:34 `cffj0kwvkgmxspzudn` bättre animation
 
+## 097 Motsatser i boken 2: feedback 18/12 sent (klar, uppladdad 18/12 17:36, 097-1218-1736)
+v4 i Rust: ny rad 24c i `fframes/rader-v3.py` med ny replik (Malin, Eleven v4), vyn `solen` i `video.rs`. QA ren.
+
+- [x] 0:46 `dvpm7aogu6mxt771bo` ny scen: kycklingen springer snabbt (fyra rusningar), elefanten går långsamt (fyra kliv)
+- [x] 2:33 `s0etyix55omxt764v5` övergången till solen: inget klipp, kameran tittar upp mot solen och ner igen (nu 2:41)
+
 ## 097 Motsatser i boken 2: feedback 18/12 kväll (klar, uppladdad 18/12 17:20, 097-1218-1720)
 v3 i Rust: raderna flyttade med `fframes/rader-v3.py`. Två nya repliker från Malin (34b, 34c), nytt tut `elefant-trut-4`, parasollet är bokens paraply med rakt skaft.
 

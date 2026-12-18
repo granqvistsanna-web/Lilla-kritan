@@ -6,6 +6,7 @@
 - 0:32 "skip this scene": himmelscenen (07, 08) borta, solen sitter i himlen från början.
 - 0:55 glassen efter leken: 01–06, rutschkanan och snabeln (21–31), "Åh, vilken varm dag!" (32, de går tillbaka), värmen och glassarna (09–20).
 - 1:31 elefantljudet: elefant-trut-3 → elefant-trut-4 (ny, mjukare, ElevenLabs SFX 18/12).
+- 0:46 (feedback 18/12 sent) ny rad 24c: kycklingen springer snabbt fram och tillbaka, elefanten går långsamt, fyra stora kliv (ny replik).
 - 3:06 parasollet: 33 skuggan, 34 "Ja, bra idé!", 34b kritan ritar parasollet (ny replik), 34c "Ett parasoll! Nu blir det skugga." (ny), de sätter sig under det.
 Varje händelse i v2 flyttas med sin rad (samma tid in i raden). Rad 34:s gamla gång och de nya raderna läggs till här.
 """
@@ -28,15 +29,18 @@ def topp(f):
 jamn = lambda f, v: v * 2.5 * 10 ** ((-6 - topp(f)) / 20)   # som v2:s ljud.json: vol × 2,5, filen till −6 dBFS topp
 
 ROST = rj['ROST'] + [['34b-kritan-ritar-nagot', langd(RM + '34b-kritan-ritar-nagot.m4a'), 'Kritan ritar något. Vad blir det?'],
-                     ['34c-ett-parasoll', langd(RM + '34c-ett-parasoll.m4a'), 'Ett parasoll! Nu blir det skugga.']]
+                     ['34c-ett-parasoll', langd(RM + '34c-ett-parasoll.m4a'), 'Ett parasoll! Nu blir det skugga.'],
+                     ['24c-springer-snabbt', langd(RM + '24c-springer-snabbt.m4a'), 'Titta! Kycklingen springer snabbt, snabbt, snabbt! Och elefanten går långsamt … långsamt.']]
 N = {r[0].split('-')[0]: i + 1 for i, r in enumerate(ROST)}
 L = lambda nr: ROST[N[nr] - 1][1]
 GLES, GISS = 1.1, 3.0
 gamla = {r['id']: r for r in rj['RAD']}
 
-ORDNING = ['01', '02', '03', '04', '05', '06', '21', '22b', '23', '24', '24b', '25', '26', '27', '28', '29', '30', '31', '32',
+ORDNING = ['01', '02', '03', '04', '05', '06', '21', '22b', '23', '24', '24b', '24c', '25', '26', '27', '28', '29', '30', '31', '32',
            '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '18b', '18c', '18d', '19', '20', '33', '34', '34b', '34c', '35', '36', '37', '38', '39']
 NYA = {
+    '24c': dict(d=0.4 + L('24c') + 0.9, malin=[[N['24c'], 0.4]], ljud=[], plats='Helbild',
+                bild='Kycklingen springer snabbt fram och tillbaka (fyra rusningar), elefanten går långsamt, fyra stora kliv (Sanna 18/12 0:46)'),
     '32': dict(d=5.0, bild='Helbild: de går tillbaka till mitten, kycklingen tultar framför elefanten. Värmen flimrar'),
     '34': dict(d=0.5 + L('34') + GLES, malin=[[N['34'], 0.5]], ljud=[], plats='Elefanten och kycklingen', bild='De nickar'),
     '34b': dict(d=0.8 + L('34b') + GISS, malin=[[N['34b'], 0.8]], ljud=[['krita-ritar/krita-ritar-4', 0, 0.45]], plats='Gräset bakom dem, kritan ritar',
@@ -69,10 +73,15 @@ for e in LJ:
     ljud.append(e)
 vol = lambda namn: next(e['vol'] for e in LJ if e['fil'].endswith(namn))
 mal = lambda id, d: {'t': round(S[id] + d, 3), 'fil': RM + ROST[N[id] - 1][0] + '.m4a', 'vol': 2.5}
-ljud += [mal('34', 0.5), mal('34b', 0.8), mal('34c', 0.6),
+ljud += [mal('24c', 0.4), mal('34', 0.5), mal('34b', 0.8), mal('34c', 0.6),
          {'t': round(S['34b'] + 0.75, 3), 'fil': FX('krita-ritar', 2), 'vol': 1.2, 'langd': 3.25, 'loop': True, 'fade': 0.4},
          {'t': round(S['34c'] + 0.1, 3), 'fil': FX('pop', 2), 'vol': vol('pop-2.m4a')},
          {'t': round(S['34c'] + 0.2, 3), 'fil': FX('glitter'), 'vol': vol('glitter-1.m4a')}]
+# 24c: kycklingens fötter i rusningarna (tider.rs DASH), elefantens fyra kliv (EKLIV)
+DASH, EKLIV = [0.9, 1.7, 2.5, 3.3], [0.5, 7.7]
+for a in DASH:
+    for i, t0 in enumerate([0.08, 0.24, 0.40, 0.56]): ljud.append({'t': round(S['24c'] + a + t0, 3), 'fil': FX('smasteg', 1 + i % 2), 'vol': vol('smasteg-1.m4a') if i % 2 == 0 else vol('smasteg-2.m4a')})
+for j in range(4): ljud.append({'t': round(S['24c'] + EKLIV[0] + (EKLIV[1] - EKLIV[0]) * (j + 0.85) / 4, 3), 'fil': FX('steg', 1 + j % 2), 'vol': 15.0})
 # stegen: 32 (elefanten EVR → E0, kycklingen runt framför) och 34c (in under parasollet)
 for t0, n in [(0.55, 1), (1.35, 2), (2.15, 1), (2.95, 2)]: ljud.append({'t': round(S['32'] + t0, 3), 'fil': FX('steg', n), 'vol': 15.0})
 for t0, n in [(0.45, 1), (0.85, 2), (1.6, 1), (2.0, 2), (2.6, 1)]: ljud.append({'t': round(S['32'] + t0, 3), 'fil': FX('smasteg', n), 'vol': vol('smasteg-1.m4a') if n == 1 else vol('smasteg-2.m4a')})

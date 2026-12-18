@@ -100,6 +100,7 @@ pub fn elefanten(r: &Rigg, td: &Tider, t: f64, rad: &Rad, g: Option<Gang>) -> (A
             if id == "20" { h.min("jatteglad", mjuk((t - td.gone2 - 0.1) / 0.3)); } }
         "21" => { h.min("glad", 1.); h.titt(-12., 2., 1.); }
         "22" | "22b" | "23" | "24" | "24b" => { h.min(if id == "24" { "jatteglad" } else { "glad" }, 1.); h.titt(-14., -2., 1.); }
+        "24c" => { h.min("glad", 1.); let k = mjuk((tl - DASH[3] - 0.7) / 0.4); h.titt(mix(-14., -10., k), mix(4., 2., k), 1.); }
         "25" => { h.min("glad", 0.8); h.titt(-10., 2., 1.); }
         "26" => { h.posen("upp", mjuk(tl / 0.5) * 0.8, &[]); h.titt(-10., -12., 1.); h.min("nyfiken", 1.); h.nick(t - forsta_efter(&td.trut, rad.s)); }
         "27" => { h.min("forvanad", mjuk((tl - 0.3) / 0.3)); h.titt(-10., mix(-10., 6., mjuk((tl - 2.2) / 0.5)), 1.); h.posen("upp", 1. - mjuk((tl - 2.2) / 0.5), &[]); }
@@ -155,6 +156,7 @@ pub fn kycklingen(r: &Rigg, td: &Tider, t: f64, rad: &Rad, pl: &Plats) -> (Ansik
         "24b" => { let a = td.aken[1]; h.min("glad", 1.); if t > a.satt[1] && t < a.av[0] { h.p.armar = [30., 30.]; h.titt(-6., 6., 1.); } }
         "23" => { h.min("glad", 0.7); h.titt(0., 6., 1.); }
         "24" => { h.min("jatteglad", 1.); let k = i_(rad.s, re, t); h.p.armar = h.p.armar.map(|a| mix(a, 80., k)); }
+        "24c" => { let k = mjuk((tl - DASH[3] - 0.75) / 0.4); h.min("skrattar", 1. - k); h.min("glad", k); h.titt(14., 0., k); }
         "25" | "26" => { h.min("glad", 1.); h.titt(14., 0., 1.); }
         "27" => { h.min("nyfiken", 1.); h.titt(12., -6., 1.); }
         "28" => { h.min("nyfiken", 1.); h.titt(12., -10., 1.); }

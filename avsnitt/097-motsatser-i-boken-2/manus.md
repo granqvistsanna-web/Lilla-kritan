@@ -11,6 +11,8 @@ Gäller över raderna nedan. Byggt med [`fframes/rader-v3.py`](fframes/rader-v3.
 - **0:32 "skip this scene":** himmelscenen (07 *Var är solen?*, 08 *Solen! Nu blir det varmt.*) är borta. Solen sitter i himlen från början.
 - **0:55 glassen efter leken:** 01–06 → rutschkanan och snabeln (21–31) → 32 *Åh, vilken varm dag!* (de går tillbaka till mitten, kycklingen tultar framför elefanten) → värmen och glassarna (09–20) → 33 skuggan → 34 *Ja, bra idé!*
 - **3:06 parasollet:** 34b *Kritan ritar något. Vad blir det?* (kritan ritar ett parasoll bakom dem, gisspaus) → 34c *Ett parasoll! Nu blir det skugga.* (det poppar upp, de går in under det och sätter sig) → hej då. Parasollet är bokens paraply från 078 (`assets/rekvisita/paraply/cut/paraply-bok.png`) med rakt skaft i stället för kroken (`fframes/media/parasoll.png`).
+- **0:46 snabbt och långsamt (v4, feedback 18/12 sent):** ny rad 24c efter den långsamma åkturen: *"Titta! Kycklingen springer snabbt, snabbt, snabbt! Och elefanten går långsamt … långsamt."* Kycklingen rusar fyra gånger fram och tillbaka framför rutschkanan medan elefanten tar fyra stora, långsamma kliv mot den (E0 → 0,36; rad 25 går vidare till rutschkanan). Repliken är ny (Eleven v4, Malin, `eleven-repliker.py` med 24b och 25 som grannar), whisper hör den rätt.
+- **2:33 solen (v4):** rad 20 klipper inte längre till himmel-vyn. Kameran står kvar framför dem och tittar upp mot solen (vyn `solen`, 1 s), solen pulserar på *varm*, och kameran tittar ner igen till dem på *kall*. Himmel-vyns vridpunkt låg på bakre sidan, så glidningen tillbaka svängde ut över bokens kant.
 - **1:31 elefantljudet:** `elefant-trut-3` → `elefant-trut-4` (ny, mjukare, ElevenLabs SFX 18/12; `-5` och `-6` är fler tagningar).
 
 ```

@@ -162,7 +162,7 @@ impl Boken {
         let (c, dj) = ([0, 1, 2].map(|i| u["slutet"]["C"][i].as_f64().unwrap()), u["slutet"]["DJ"].as_f64().unwrap());
         let sp = [solpos.x as f64, solpos.y as f64, solpos.z as f64];
         let (kam, skarpa, iris) = {
-            let blur = |n: &str| match n { "himmel" => 0.002, "hel" | "ut" => 0.003, "halv" | "hog" => 0.006, "spring" | "rutsch" | "skugga" => 0.005, "kyc" | "glassnara" => 0.008, "rita" => 0.007, _ => 0.005 };
+            let blur = |n: &str| match n { "himmel" | "solen" => 0.002, "hel" | "ut" => 0.003, "halv" | "hog" => 0.006, "spring" | "rutsch" | "skugga" => 0.005, "kyc" | "glassnara" => 0.008, "rita" => 0.007, _ => 0.005 };
             let mut k = Kamera::ny(blur, |_, _| 0., true);
             let gx = |g: Option<V3>| g.map_or(0., |g| g[0]);
             k.lagg("hel", |_| ([0.0, 0.52, 2.15], [0.0, 0.34, -0.05], 33.));
@@ -173,13 +173,16 @@ impl Boken {
             k.lagg("skugga", |_| ([PARASOLL[0], 0.5, 1.62], [PARASOLL[0], 0.34, 0.08], 30.));
             k.lagg("ut", |_| ([0.0, 0.58, 2.3], [0.0, 0.38, 0.], 33.));
             k.lagg("himmel", move |_| ([sp[0] - 0.1, sp[1] - 0.1, sp[2] + 1.3], sp, 30.));
+            // rad 20 (feedback 18/12 2:33): kameran står kvar framför dem och tittar upp mot solen, målet på strålen vid z 0,1 så att vridpunkten
+            // stannar vid figurerna (himmel-vyns vridpunkt på bakre sidan svängde kameran ut över bokens kant i glidningen)
+            k.lagg("solen", move |_| { let (p, m) = ([0.3, 0.5, 1.75], [sp[0] - 0.5, sp[1] - 0.16, sp[2]]); let k = (0.1 - p[2]) / (m[2] - p[2]); (p, [p[0] + k * (m[0] - p[0]), p[1] + k * (m[1] - p[1]), 0.1], 26.) });
             k.lagg("rita", move |g| ([gx(g), 0.3, 1.15], [gx(g), 0.13, 0.26], 26.));
             k.lagg("glassnara", move |g| ([gx(g), 0.2, 0.6], [gx(g), 0.15, 0.24], 22.));
             k.lagg("kyc", move |g| ([gx(g), 0.24, 0.78], [gx(g), 0.145, 0.24], 25.));
             let kv: &[(&str, &str, Option<f64>, f64, f64)] = &[
                 ("03", "halv", Some(0.38), 0., 0.), ("09", "halv", Some(0.38), 0., 0.), ("10", "halv", Some(0.28), 1.0, 0.0), ("11", "rita", Some(0.17), 0., 0.),
-                ("14", "kyc", Some(0.25), 0., 0.), ("16", "glassnara", Some(0.26), 1.2, 0.0), ("18", "halv", Some(0.38), 0., 0.), ("18d", "halv", Some(0.32), 0.8, 0.0), ("20", "himmel", None, 0., 0.),
-                ("21", "halv", Some(0.28), 0., 0.), ("22b", "rutsch", None, 0.7, 0.0), ("23", "kyc", Some(SANDP[0] + 0.05), 0., 0.), ("24b", "rutsch", None, 0., 0.), ("25", "spring", Some(0.36), 0., 0.),
+                ("14", "kyc", Some(0.25), 0., 0.), ("16", "glassnara", Some(0.26), 1.2, 0.0), ("18", "halv", Some(0.38), 0., 0.), ("18d", "halv", Some(0.32), 0.8, 0.0), ("20", "solen", None, 1.0, -0.1),
+                ("21", "halv", Some(0.28), 0., 0.), ("22b", "rutsch", None, 0.7, 0.0), ("23", "kyc", Some(SANDP[0] + 0.05), 0., 0.), ("24b", "rutsch", None, 0., 0.), ("24c", "spring", Some(0.1), 1.0, 0.0), ("25", "spring", Some(0.16), 5.0, 1.0),
                 ("26", "rutsch", None, 0., 0.), ("28", "halv", Some(0.08), 0., 0.), ("29", "hog", Some(EVR), 0., 0.), ("31", "halv", Some(0.27), 0., 0.), ("32", "hel", None, 0., 0.),
                 ("33", "halv", Some(0.35), 0., 0.), ("34b", "skugga", None, 1.0, 0.0), ("35", "ut", None, 1.4, 0.0), ("36", "hel", None, 0., 0.), ("37", "skugga", None, 0., 0.)];
             let g3 = |g: Option<f64>| g.map(|x| [x, 0., 0.]);
@@ -188,8 +191,7 @@ impl Boken {
                 if r.id == "39" { k.slutet(r.s, c, dj); continue; }
                 let Some(&(_, namn, g, d, o)) = kv.iter().find(|x| x.0 == r.id) else { continue };
                 if d > 0. { k.glid(r.s + o, d, namn, g3(g)); } else { k.vy(r.s + o, namn, g3(g), VyVal::default()); }
-                if r.id == "25" { k.glid(r.s + 1.0, 5.0, "spring", g3(Some(0.16))); }
-                if r.id == "20" { k.glid(td.ms("20") + 1.1, 1.0, "halv", g3(Some(0.32))); }
+                if r.id == "20" { k.glid(td.ms("20") + 0.95, 1.0, "halv", g3(Some(0.32))); }
             }
             k.plan(td.r.duration);
             let n = (td.r.duration * FPS as f64) as usize;

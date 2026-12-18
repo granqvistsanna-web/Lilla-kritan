@@ -25,6 +25,7 @@
 23-snabbt-eller-langsamt  [curious] Åkte kycklingen snabbt eller långsamt?
 24-snabbt  [happy] Snabbt! Vad kul!
 24b-en-gang-till  [playful] En gång till! Nu åker kycklingen långsamt. Långsamt … långsamt.
+24c-springer-snabbt  [happy] Titta! Kycklingen springer snabbt, snabbt, snabbt! Och elefanten går långsamt … långsamt.
 25-elefanten-kommer  [playful] Och här kommer elefanten. Långsamt … långsamt.
 26-vill-du-aka  [curious] Vad sa du, elefanten? Vill du också åka?
 27-for-liten  [surprised] Oj! Elefanten är stor. Rutschkanan är liten.

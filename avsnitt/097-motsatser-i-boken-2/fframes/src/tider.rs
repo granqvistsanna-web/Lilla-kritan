@@ -25,6 +25,11 @@ pub const SKC: [f64; 2] = [0.09, 0.16];
 pub const PARASOLL: [f64; 3] = [0.20, 0.03, 0.62];
 pub const FRAMFOR: [f64; 2] = [0.28, 0.34];
 pub const SANDP: [f64; 2] = [-0.30, 0.18];
+/// rad 24c (feedback 18/12 0:46): kycklingens rusningar (start i raden, 0,7 s var) till RUSA och tillbaka, elefantens fyra kliv E0 → EMID
+pub const DASH: [f64; 4] = [0.9, 1.7, 2.5, 3.3];
+pub const RUSA: [f64; 2] = [0.16, 0.30];
+pub const EKLIV: [f64; 2] = [0.5, 7.7];
+pub const EMID: f64 = 0.36;
 pub const EHX: f64 = EBR + 0.05;
 pub const EGS: f64 = 0.155;
 pub const GH0: f64 = 0.075;
@@ -49,7 +54,7 @@ pub struct Ak { pub klatt: [f64; 2], pub satt: [f64; 2], pub ack: [f64; 2], pub 
 fn aket(a: f64) -> Ak { Ak { klatt: [a, a + 0.55], satt: [a + 0.55, a + 0.8], ack: [a + 0.8, a + 1.9], av: [a + 1.9, a + 2.2], ryck: None } }
 
 #[derive(Clone, Copy, PartialEq)]
-pub enum Typ { Ga, Kliv, Tripp }
+pub enum Typ { Ga, Kliv, Tripp, Rusa }
 #[derive(Clone, Copy)]
 pub struct Seg { pub a: f64, pub b: f64, pub f: [f64; 2], pub g: [f64; 2], pub typ: Typ }
 #[derive(Clone, Copy)]
@@ -106,7 +111,8 @@ impl Tider {
         let sg = |a: f64, b: f64, f: [f64; 2], g: [f64; 2], typ: Typ| Seg { a, b, f, g, typ };
         let eseg = vec![
             sg(s("03") - 0.3, s("03") + 1.0, [1.1, EZ], [E0, EZ], Typ::Ga),
-            sg(s("25") + 0.1, s("25") + 6.5, [E0, EZ], [EVR, EZ], Typ::Kliv),
+            sg(s("24c") + EKLIV[0], s("24c") + EKLIV[1], [E0, EZ], [EMID, EZ], Typ::Kliv),
+            sg(s("25") + 0.1, s("25") + 6.5, [EMID, EZ], [EVR, EZ], Typ::Kliv),
             sg(s("32") + 0.5, s("32") + 3.7, [EVR, EZ], [E0, EZ], Typ::Ga),
             sg(s("18") + 0.1, s("18") + 0.9, [E0, EZ], [EBR, EZ], Typ::Ga),
             sg(egrab[0] - 1.0, egrab[0] - 0.1, [EBR, EZ], [EHX, EZ], Typ::Ga),
@@ -117,6 +123,10 @@ impl Tider {
             sg(s("04") - 0.2, s("04") + 1.1, [-0.25, CZ], [C0, CZ], Typ::Tripp),
             sg(s("21") + 2.3, s("22b") - 0.05, [C0, CZ], [stege[0], rz + 0.01], Typ::Tripp),
             sg(s("24b") + 0.25, aken[1].klatt[0] - 0.05, SANDP, [stege[0], rz + 0.01], Typ::Tripp),
+            sg(s("24c") + DASH[0], s("24c") + DASH[0] + 0.7, SANDP, RUSA, Typ::Rusa),
+            sg(s("24c") + DASH[1], s("24c") + DASH[1] + 0.7, RUSA, SANDP, Typ::Rusa),
+            sg(s("24c") + DASH[2], s("24c") + DASH[2] + 0.7, SANDP, RUSA, Typ::Rusa),
+            sg(s("24c") + DASH[3], s("24c") + DASH[3] + 0.7, RUSA, SANDP, Typ::Rusa),
             sg(s("27") + 0.3, s("27") + 1.6, SANDP, [CVR, CZ], Typ::Tripp),
             // efter snabeln (CHO): runt framför elefanten tillbaka till mitten, glassen, in under parasollet
             sg(s("32") + 0.4, s("32") + 1.6, [CHO, CZ], FRAMFOR, Typ::Tripp),
@@ -187,7 +197,7 @@ impl Tider {
             let n = 4.; let q = u * n; let j = (n - 1.).min(q.floor()); let w = mjuk(q - j); let e = (j + w) / n;
             return ([mix(s.f[0], s.g[0], e), 0.006 * (PI * w).sin(), mix(s.f[1], s.g[1], e)], Some(Gang { k: bump(s.a, s.b, t, 0.3), rikt, fas: (j + w) * 0.4167, amp: 1.2 }));
         }
-        let stegl = match s.typ { Typ::Ga => 0.17 * EH / 0.26, _ => 0.075 };
+        let stegl = match s.typ { Typ::Ga => 0.17 * EH / 0.26, Typ::Rusa => 0.11, _ => 0.075 };
         let e = ease(u);
         ([mix(s.f[0], s.g[0], e), 0., mix(s.f[1], s.g[1], e)], Some(Gang { k: bump(s.a, s.b, t, 0.2), rikt, fas: d * e / stegl * 0.4167 * 2., amp: 1. }))
     }
@@ -214,7 +224,7 @@ impl Tider {
         }
         let (a0, a1) = (self.aken[0], self.aken[1]);
         if t >= a0.av[1] && t < self.s("24b") + 0.25 { return Plats { sitt: 1. - mjuk((t - self.s("24b")) / 0.25), ..p(SANDP[0], 0., SANDP[1]) }; }
-        if t >= a1.av[1] && t < self.s("25") + 0.4 { return Plats { sitt: 1. - mjuk((t - self.s("25")) / 0.4), ..p(SANDP[0], 0., SANDP[1]) }; }
+        if t >= a1.av[1] && t < self.s("24c") + 0.4 { return Plats { sitt: 1. - mjuk((t - self.s("24c")) / 0.4), ..p(SANDP[0], 0., SANDP[1]) }; }
         if t >= self.huvud[0] && t < self.nerav[1] {
             let (h, sn) = (hjassa, sn);
             if t < self.huvud[1] { let u = (t - self.huvud[0]) / (self.huvud[1] - self.huvud[0]); let e = mjuk(u);
@@ -231,7 +241,7 @@ impl Tider {
             let u = (t - self.nerav[0]) / (self.nerav[1] - self.nerav[0]);
             return Plats { sitt: 1. - mjuk(u / 0.6), hopp: Some(u), ..p(mix(sn[0] + 0.012, CHO, mjuk(u)), mix(sn[1] - SIDA - 0.01, 0., u) + 0.05 * (PI * u).sin(), mix(EZ + 0.016, CZ, mjuk(u))) };
         }
-        let (seg, start): (&[Seg], [f64; 2]) = if t >= self.nerav[1] { (&self.cseg[4..], [CHO, CZ]) } else if t >= a1.av[1] { (&self.cseg[3..4], SANDP) } else if t >= a0.av[1] { (&self.cseg[2..3], SANDP) } else { (&self.cseg[0..2], [-0.25, CZ]) };
+        let (seg, start): (&[Seg], [f64; 2]) = if t >= self.nerav[1] { (&self.cseg[8..], [CHO, CZ]) } else if t >= a1.av[1] { (&self.cseg[3..8], SANDP) } else if t >= a0.av[1] { (&self.cseg[2..3], SANDP) } else { (&self.cseg[0..2], [-0.25, CZ]) };
         let (q, g) = Self::vag(seg, t, start);
         Plats { g, ..p(q[0], q[1], q[2]) }
     }
