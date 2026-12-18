@@ -1,5 +1,5 @@
 {
- "at": 1797623599,
+ "at": 1797623680,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1797615073,
    "start": 1797615073,
    "slut": 1797615182,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/bondgarden/anka/anka-liggande-mix-ljud-en.mp4",
-   "vad": "render",
-   "koad": 1797615151,
-   "start": 1797615151,
-   "slut": 1797615172,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/fframes",
    "vad": "render",
    "koad": 1797623371,
-   "start": 1797623416
+   "start": 1797623416,
+   "slut": 1797623679,
+   "kod": 0
   }
  ]
 }
