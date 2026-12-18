@@ -1,5 +1,5 @@
 {
- "at": 1797592319,
+ "at": 1797592338,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
@@ -120,6 +120,11 @@
    "start": 1797591841,
    "slut": 1797592318,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/fframes/facit099.mjs",
+   "vad": "render",
+   "koad": 1797592337
   }
  ]
 }
