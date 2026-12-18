@@ -1,5 +1,5 @@
 {
- "at": 1797575860,
+ "at": 1797575862,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
@@ -126,6 +126,12 @@
    "vad": "kort bit",
    "koad": 1797575858,
    "start": 1797575858
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
+   "vad": "förhandsvisning",
+   "koad": 1797575860,
+   "start": 1797575860
   }
  ]
 }
