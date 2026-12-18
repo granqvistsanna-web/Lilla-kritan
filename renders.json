@@ -1,14 +1,6 @@
 {
- "at": 1797595028,
+ "at": 1797595035,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797593932,
-   "start": 1797593932,
-   "slut": 1797593998,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/bondgarden/hund/hund-liggande-mix-ljud.mp4",
    "vad": "render",
    "koad": 1797595026,
-   "start": 1797595026
+   "start": 1797595026,
+   "slut": 1797595034,
+   "kod": 0
   }
  ]
 }
