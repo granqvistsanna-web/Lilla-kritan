@@ -1,19 +1,13 @@
 {
- "at": 1797554753,
+ "at": 1797554840,
  "jobb": [
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
-   "vad": "render",
-   "koad": 1797547603,
-   "start": 1797551122,
-   "slut": 1797551165,
-   "kod": 0
-  },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797547625,
-   "start": 1797554753
+   "start": 1797554753,
+   "slut": 1797554839,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
