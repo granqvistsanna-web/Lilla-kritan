@@ -1,5 +1,5 @@
 {
- "at": 1797594753,
+ "at": 1797594815,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797592436,
    "start": 1797592436,
    "slut": 1797592716,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797592516,
-   "start": 1797592516,
-   "slut": 1797592527,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797594751,
-   "start": 1797594751
+   "start": 1797594751,
+   "slut": 1797594815,
+   "kod": 0
   }
  ]
 }
