@@ -16662,7 +16662,7 @@
  },
  "072-de": {
   "name": "072 Kaninen och isen i boken (tyska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-titta-en-bok",
@@ -16880,7 +16880,11 @@
     "[warm] Tschüss, kleiner Hase! Bis bald!"
    ]
   ],
-  "manusAt": "2026-12-15 14:48"
+  "manusAt": "2026-12-15 14:48",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/072-de-1218-0136.mp4",
+  "duration": 234.3,
+  "rendered": "2026-12-18 01:37 (förhandsvisning, tyska (Mama), 4 repliker omtagna efter ljudkollen)",
+  "file": "avsnitt/072-kaninen-och-isen-i-boken/film/forhandsvisning-072-de.mp4"
  },
  "073-de": {
   "name": "073 Kaninen och stjärnorna i boken (tyska)",
