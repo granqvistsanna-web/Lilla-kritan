@@ -1,0 +1,46 @@
+# Kritans bok i fframes (Rust) – plan
+
+Sanna 2026-12-18: *"i want to try it for future videos"*, första riktiga avsnittet är **072 Kaninen och isen i boken** (gjort om, samma manus, röst och ljud), och valet var **"Rewrite in Rust"**: avsnittet och de delade verktygen skrivs om i Rust, inte inspelade ur JS. Provet som visade att det går: `produktion/fframes-prov/bok/` (boken som GLB, kaninen som SVG-textur, matta material, färgmatris, skuggkroppar).
+
+## Princip
+
+- **JS är facit.** Varje del jämförs mot det JS-koden ger för samma t (`facit/`): kameran, korten, poserna, figurens SVG, kritans overlay, ljudlistan. En del är klar när Rust stämmer med facit, inte när den "ser rätt ut".
+- **Boken (geometri och bilder) byggs fortfarande i three.js** och exporteras som GLB + JSON (namn, lägen, rader), som en modell. Allt som rör sig per bildruta är Rust.
+- Den delade koden blir biblioteket `produktion/fframes-bok/` (crate `kritan`), avsnittet en egen crate i `avsnitt/NNN-namn/fframes/`.
+- Det som bara 072 använder porteras inte till biblioteket i förväg (ponytail): bara det 072 anropar.
+
+## Vad 072 använder (inventering 2026-12-18)
+
+| JS | rader | vad 072 behöver | Rust |
+|---|---|---|---|
+| `avsnitt/072…/scener/boken/boken.js` | 590 | allt: kaninens väg, pose per rad, fågeln, spår och ring, glans, snö, drivan, kamera-vyerna, siffror, fartstreck, glimtar | `avsnitt/072…/fframes/src/` |
+| `avsnitt/072…/storyboard/rader.mjs` (+ rostdata) | 150 | raderna, tider, ord (ORD), ljud per rad | exporteras som JSON |
+| `avsnitt/072…/storyboard/uppslaget.js` | 133 | uppslaget (bygger geometrin) | stannar i JS → GLB |
+| `produktion/three-rum/popupbok/uppslag.js` | 471 | rader, fallning (upp/ner/parm slag), vik/stall, figurKort (textur, boil, kant, BL, nick), vink, renaOgon, kritan (skarm, teckning, rita, glimt, RIT), ljuset, djupskarpa (fokus, aktiv), kamera (vy, glid, oppning, slutet, stangning, plan, fovJustera, kritiris), starta (ljudlistan) | `kritan::{rader, bok, figur, kamera, ljud, kritan}` |
+| `produktion/three-rum/popupbok/bok-parm.js` | 245 | satt (pärmens vinkel), SIDA | `kritan::bok` |
+| `verktyg/kamera3d.mjs` | 157 | kameraplan (glid/push/hold mellan vyer) | `kritan::kamera` |
+| `verktyg/rigg-motor.js` | 1097 | blanda, blandaPose, POSER.sitter, ARMROR.satt, ROR.klappa, nicka (nick), vila (blickar), liv | `kritan::rigg` |
+| `assets/karaktarer/kaninen-kanel/premium/uttryck.html` 35–361 | 327 | kaninens rigg: RIGG, uttryck (glad, kawaii, nyfiken, forvanad, tanker, ledsen, ivrig, fnissig, somnig), rita() med riktningspose, mun, sov, skak, benY, ben, sank, strack, bred | `kritan::rigg` + `figurer/kanin.json` |
+| `verktyg/kritan-ritar.js` | 181 | teckningen (kontur → drag, fyllning, kritan in/ut, gnistor) | `kritan::kritan` |
+| `verktyg/klistermarke.js` | 120 | siffrorna 1 och 2 | `kritan::klistermarke` |
+| `verktyg/blinka.js`, `kant.js` | 126 | blinkningen, vita kanten | finns i provet (`fframes-prov/bok/src/kanin.rs`), flyttas |
+| `avsnitt/043-…/fagel.js` | 67 | fågeln (kropp, vinge, näbb, ben, öga) | `avsnitt/072…/fframes` |
+| `avsnitt/064-…/prov/trad/trad.js` | 68 | sittplats (fågelns gren) | ett tal i JSON |
+| `produktion/three-rum/render.mjs` | 121 | ljudmixen (LJUD → wav) | fframes `AudioMap` |
+
+## Faser
+
+1. ✅ Inventering och plan (den här filen).
+2. Crate-skelett, exporten av 072:s bok (GLB + uppslag.json + rader.json) och facit-dumpen ur JS.
+3. Boken, korten och kameran i Rust, jämförda med facit (kameran per bildruta).
+4. Riggmotorn i Rust: kaninens SVG för en pose ska ge samma bild som JS (pixeljämförelse).
+5. 072:s egna rörelser: kaninens väg och poser, fågeln, spår, ring, glans, snö, drivan.
+6. Kritan, klistermärkena, glimtarna, fartstrecken, slutets iris och ljudet.
+7. Hela filmen, QA (`qa-film.sh`), jämförelse med den publicerade `film/avsnitt-072.mp4` och tiden.
+
+Varje fas avslutas med en commit och en rad här.
+
+## Logg
+
+- 2026-12-18: fas 1, inventering.
+- 2026-12-18: biblioteket `kritan` påbörjat: `src/rigg.rs` (blanda, blandaPose, ARMROR.satt, nicka, vila, klappa, blinkningen, renaOgon; talen ur `figurer/kaninen-kanel.json` som `figurer/hamta.mjs` läser ur uttryck.html), `src/kanel.rs` (kaninens rita() som SVG, med platser för avsnittets saker), `src/kamera.rs` (vy, glid, oppning, stangning, slutet, aktiv, fovJustera, kamera3d:s stall), `src/bok.rs` (pärmen och fallning). Riggprovet i `prov/rigg/`: samma 16 poser i JS (`facit.mjs`) och Rust (`cargo run --release -- frame …`), jämförda med `jamfor.py`.

@@ -1,0 +1,227 @@
+//! Rörelsemotorn för v2-riggarna, det 072 använder ur verktyg/rigg-motor.js och verktyg/blinka.js: blanda och blandaPose,
+//! ARMROR.satt, nicka, vila (blickarna), klappa (klappNy), skapaBlinka och renaOgon (uppslag.js). Figurens egna tal
+//! (uttryck, poser, mått) läses ur figurer/<figur>.json (figurer/hamta.mjs ur uttryck.html), så att samma tal gäller i JS och Rust.
+//! Allt räknas i f64 som i JS, så att talen blir desamma som i facit.
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::f64::consts::PI;
+
+pub fn kl(a: f64, b: f64, x: f64) -> f64 { x.clamp(a, b) }
+pub fn mjuk(k: f64) -> f64 { let k = kl(0., 1., k); k * k * (3. - 2. * k) }
+pub fn mix(a: f64, b: f64, k: f64) -> f64 { a + (b - a) * k }
+pub fn mix2(a: [f64; 2], b: [f64; 2], k: f64) -> [f64; 2] { [mix(a[0], b[0], k), mix(a[1], b[1], k)] }
+
+/// Ansiktet (uttryckets parametrar, NEUTRAL i uttryck.html). Bara det som Kanels rita() läser; tänderna, tungan och tårarna
+/// är alltid av i bokavsnitten och finns inte här.
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Ansikte {
+    pub ogon_s: [f64; 2], pub titt: [f64; 2], pub ogon_y: f64, pub glad: [f64; 2], pub lock: [f64; 2], pub bryn: f64,
+    pub bryn_y: [f64; 2], pub bryn_v: f64, pub kind: f64, pub le: f64, pub le_bred: f64, pub le_x: f64, pub streck: f64,
+    pub mun: [f64; 4], pub oron: [f64; 2], pub armar: [f64; 2], pub luta: f64, pub strack: f64, pub sov: f64, pub kawaii: f64,
+}
+
+/// Posen (POSE0). Saker i handen, borsten, kläderna, ligga och golv finns inte här (används inte i bokavsnitten).
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Pose {
+    pub luta: f64, pub rikt: f64, pub upp: f64, pub bred: f64, pub strack: f64, pub sank: f64, pub armar: [f64; 2], pub fram: [f64; 2],
+    pub oron: [f64; 2], pub ben_fram: f64, pub ben: [f64; 2], pub ben_y: [f64; 2], pub ben_s: [f64; 2], pub lyft: f64, pub svans: f64,
+    pub x: f64, pub klapp: f64, pub gang: f64, pub sving: f64, pub arm_y: f64, pub hand: f64, pub gnista: f64, pub gom: [f64; 2],
+    pub skak: [f64; 2], pub nick: [f64; 2], pub boj: f64, pub bada: f64,
+}
+
+fn mixv(a: &Value, b: &Value, k: f64) -> Value {
+    match (a, b) {
+        (Value::Number(x), Value::Number(y)) => Value::from(mix(x.as_f64().unwrap_or(0.), y.as_f64().unwrap_or(0.), k)),
+        (Value::Array(x), Value::Array(y)) => Value::Array(x.iter().zip(y).map(|(p, q)| mixv(p, q, k)).collect()),
+        _ => a.clone(),
+    }
+}
+fn till<T: Serialize>(v: &T) -> Value { serde_json::to_value(v).expect("serialiseras alltid") }
+fn fran<T: for<'d> Deserialize<'d>>(v: Value) -> T { serde_json::from_value(v).expect("figurens JSON har alla fält") }
+/// fyll(N, T, u) med u ett namn: { ...N, ...T[u] }
+fn fyll(n: &Value, t: &Value, namn: &str) -> Value {
+    let mut ut = n.clone();
+    if let (Some(o), Some(d)) = (ut.as_object_mut(), t[namn].as_object()) { for (k, v) in d { if o.contains_key(k) { o.insert(k.clone(), v.clone()); } } }
+    ut
+}
+fn par(v: &Value) -> [f64; 2] { [v[0].as_f64().unwrap_or(0.), v[1].as_f64().unwrap_or(0.)] }
+
+/// skapaBlinka(fro) i verktyg/blinka.js
+pub struct Blinka(Vec<f64>);
+impl Blinka {
+    pub fn new(fro: u32) -> Self {
+        let mut s = (fro as f64 * 7919.) % 233280.;
+        let mut slump = || { s = (s * 9301. + 49297.) % 233280.; s / 233280. };
+        let (mut tider, mut t) = (vec![], 0.6 + 1.8 * slump());
+        while t < 900. {
+            tider.push(t);
+            if slump() < 0.15 { t += 0.3; tider.push(t); }
+            t += 2.4 + 2.6 * slump();
+        }
+        Self(tider)
+    }
+    pub fn bl(&self, f: &Ansikte, t: f64) -> Ansikte {
+        let av = f.sov.max(f.glad[0]).max(f.glad[1]);
+        let pa = ((0.55 - av) / 0.1).clamp(0., 1.);
+        let d = self.0.iter().take_while(|&&b| b <= t).last().map_or(-1., |b| t - b);
+        let kurva = if !(0. ..=0.25).contains(&d) { 0. } else if d < 0.067 { (d / 0.067).powi(2) } else if d < 0.1 { 1. } else { (1. - (d - 0.1) / 0.15).powi(2) };
+        let k = kurva * pa;
+        if k == 0. { return f.clone(); }
+        Ansikte { lock: f.lock.map(|l| l + (1. - l) * k), ogon_s: [f.ogon_s[0] * (1. + 0.03 * k), f.ogon_s[1] * (1. - 0.06 * k)], ..f.clone() }
+    }
+}
+
+/// En figurs rigg: dess tal (figurer/<figur>.json), blinkningen (figurKort: skapaBlinka(62)) och blickarna (RORELSE.blick).
+pub struct Rigg {
+    pub d: Value,
+    pub fotter: f64,
+    blink: Blinka,
+    blickar: Vec<(f64, f64, f64, f64, bool)>,
+}
+
+impl Rigg {
+    pub fn ny(json: &str, blink: u32) -> Self {
+        let d: Value = serde_json::from_str(json).expect("figurens JSON");
+        let fotter = d["FOTTER"].as_f64().unwrap_or(947.);
+        let blickar = d["blick"].as_u64().map_or(vec![], |fro| {   // blickLista(fro)
+            let mut s = (fro as f64 * 7919. + 101.) % 233280.;
+            let mut sl = || { s = (s * 9301. + 49297.) % 233280.; s / 233280. };
+            let (mut ut, mut t) = (vec![], 0.8);
+            t += sl();
+            while t < 900. {
+                let h = 0.7 + 0.9 * sl();
+                let dx = (if sl() < 0.5 { -1. } else { 1. }) * (6. + 3. * sl());
+                let dy = -2. + 3. * sl();
+                let ora = sl() < 0.4;
+                ut.push((t, dx, dy, h, ora));
+                t += h + 1.8 + 2.2 * sl();
+            }
+            ut
+        });
+        Self { d, fotter, blink: Blinka::new(blink), blickar }
+    }
+    pub fn kanel() -> Self { Self::ny(include_str!("../figurer/kaninen-kanel.json"), 62) }
+
+    pub fn neutral(&self) -> Ansikte { fran(self.d["NEUTRAL"].clone()) }
+    pub fn pose0(&self) -> Pose { fran(self.d["POSE0"].clone()) }
+    /// param(namn): uttrycket helt
+    pub fn uttryck(&self, namn: &str) -> Ansikte { fran(fyll(&self.d["NEUTRAL"], &self.d["UTTRYCK"], namn)) }
+    pub fn pose(&self, namn: &str) -> Pose { fran(fyll(&self.d["POSE0"], &self.d["POSER"], namn)) }
+    /// POSER[namn] lagt ovanpå p ({ ...p, ...POSER[namn] })
+    pub fn pa(&self, p: &Pose, namn: &str) -> Pose { fran(fyll(&till(p), &self.d["POSER"], namn)) }
+
+    pub fn blanda(&self, a: &Ansikte, b: &Ansikte, k: f64) -> Ansikte { fran(mixv(&till(a), &till(b), k.clamp(0., 1.))) }
+    pub fn blanda_rak(&self, a: &Pose, b: &Pose, k: f64) -> Pose { fran(mixv(&till(a), &till(b), k.clamp(0., 1.))) }
+    /// blandaPose: en arm som ändras mer än 20° glider in bakom kroppen (gom) och byter vinkel medan den är gömd
+    pub fn blanda_pose(&self, a: &Pose, b: &Pose, k: f64) -> Pose {
+        let mut ut = self.blanda_rak(a, b, k);
+        let kk = k.max(0.).min(1.);
+        if [a.fram[0], a.fram[1], b.fram[0], b.fram[1], a.gang, b.gang].iter().cloned().fold(f64::MIN, f64::max) > 0. { return ut; }
+        for i in 0..2 {
+            let skillnad = (b.armar[i] - a.armar[i]).abs();
+            if skillnad <= 20. { continue; }
+            let v = if kk < 0.3 { 0. } else if kk > 0.7 { 1. } else { mjuk((kk - 0.3) / 0.4) };
+            ut.armar[i] = a.armar[i] + (b.armar[i] - a.armar[i]) * v;
+            ut.gom[i] = ut.gom[i].max((PI * kk).sin() * ((skillnad - 20.) / 30.).min(1.));
+        }
+        ut
+    }
+
+    /// ARMROR.geo: armens vilovinkel i bild (grader) ur axeln och tassen
+    fn vila_vinkel(&self, i: usize) -> f64 {
+        let n = if i == 1 { "r" } else { "l" };
+        let (p, h) = (par(&self.d["RIGG"][format!("arm-{n}")]), par(&self.d["HAND"][n]));
+        (-(h[1] - p[1])).atan2((h[0] - p[0]).abs()).to_degrees()
+    }
+    /// ARMROR.satt(f, p, i, h, k): armen i till höjden h i bild (grader över vågrätt), blandat med k, bakom kroppen
+    pub fn satt(&self, f: &Ansikte, p: &Pose, i: usize, h: f64, k: f64) -> (Ansikte, Pose) {
+        let nn = self.neutral().armar[i];
+        let (mut f, mut p) = (f.clone(), p.clone());
+        let nu = f.armar[i] + p.armar[i];
+        f.armar[i] = mix(f.armar[i], nn, k);
+        p.armar[i] = mix(nu, h - self.vila_vinkel(i), k) - f.armar[i];
+        p.fram[i] *= 1. - k;
+        (f, p)
+    }
+    /// nicka(f, p, tl, d, ggr)
+    pub fn nicka(&self, f: &Ansikte, p: &Pose, tl: f64, d: f64, ggr: f64) -> (Ansikte, Pose) {
+        let ut = kl(0., 1., tl / d);
+        let dipp = |u: f64| (1. - (2. * PI * ggr * u).cos()) / 2.;
+        let (n, nl) = (dipp(ut), dipp(kl(0., 1., (ut - 0.1) / 0.9)));
+        let mut f = f.clone(); f.titt[1] += 5. * n;
+        let mut p = p.clone();
+        p.nick = [n, nl]; p.strack -= 0.012 * n; p.bred += 0.006 * n; p.oron = [p.oron[0] + 8. * nl, p.oron[1] + 8. * nl];
+        (f, p)
+    }
+    /// figurKort().nick: nicka 2 s från tl 0
+    pub fn nick(&self, f: &Ansikte, p: &Pose, tl: f64) -> (Ansikte, Pose) {
+        if (0. ..2.).contains(&tl) { self.nicka(f, p, tl, 1.6, 2.) } else { (f.clone(), p.clone()) }
+    }
+    /// vila(f, p, t): blicken åt sidan var 3–5:e s, ansiktet och tyngden följer, ibland vippar ett öra (RORELSE.boj: Kanel har boj)
+    pub fn vila(&self, f: &Ansikte, p: &Pose, t: f64) -> (Ansikte, Pose) {
+        if self.blickar.is_empty() { return (f.clone(), p.clone()); }
+        let w = (1. - (f.titt[0].hypot(f.titt[1]) / 10.).min(1.)) * (1. - f.sov.max(f.glad[0]).max(f.glad[1]));
+        let puls = |t0: f64, h: f64, in_: f64, ut: f64| mjuk(kl(0., 1., (t - t0) / in_)) * mjuk(kl(0., 1., (t0 + h + ut - t) / ut));
+        let (mut tx, mut ty, mut hv, mut or, mut tyngd, mut vipp) = (0., 0., 0., 0., 0., [0., 0.]);
+        for &(t0, dx, dy, h, ora) in &self.blickar {
+            if t0 - 0.5 > t { break; }
+            if t > t0 + h + 1. { continue; }
+            let (k, s, u) = (w * puls(t0, h, 0.18, 0.25), w * dx.signum(), (t - t0 + 0.35) / 0.3);
+            tx += dx * k; ty += dy * k;
+            hv += s * puls(t0 + 0.12, h, 0.3, 0.35); or += s * puls(t0 + 0.2, h, 0.3, 0.4); tyngd += s * puls(t0 + 0.1, h, 0.6, 0.6);
+            if ora && u > 0. && u < 1. { vipp[if dx < 0. { 0 } else { 1 }] -= 8. * w * (PI * u).sin(); }
+        }
+        let mut f = f.clone(); f.titt = [f.titt[0] + tx, f.titt[1] + ty];
+        let mut p = p.clone();
+        p.skak = [p.skak[0] + 0.16 * hv, p.skak[1] + 0.12 * or];
+        p.oron = [p.oron[0] + vipp[0], p.oron[1] + vipp[1]];
+        p.boj += 1.2 * tyngd;
+        (f, p)
+    }
+    /// ROR.klappa(t) (klappNy) som pose: armarna fram och händerna möts tre gånger på 3 s
+    pub fn klappa(&self, t: f64) -> Pose {
+        let (k, kn) = (&self.d["KLAPP"], &self.d["KLAPPNY"]);
+        let g = |v: &Value| v.as_f64().unwrap_or(0.);
+        let tt = t % 3.;
+        let in_ = mjuk(kl(0., 1., tt / 0.4)) * mjuk(kl(0., 1., (3. - tt) / 0.4));
+        let mot = mjuk(kl(0., 1., (tt - 0.4) / 0.35)) * mjuk(kl(0., 1., (2.6 - tt) / 0.35));
+        let c = if tt > 0.75 && tt < 2.25 { (PI * (tt - 0.75) / 0.5).cos().abs() } else { 1. };
+        let tc = 1. + 0.5 * ((tt - 1.) / 0.5).floor();
+        let gl = (tt - tc) / 0.25;
+        let gnista = if tt >= 1. && tc <= 2. && gl < 1. { gl } else { 0. };
+        let a = mix2(par(&kn["kontakt"]), par(&kn["oppen"]), c);
+        let v = mix(g(&k["v"]), a[0], mot);
+        let smack = in_ * mot * (1. - c).powi(4);
+        let mut p = self.pose0();
+        p.fram = [in_, in_]; p.hand = 1.; p.armar = [v * in_, v * in_];
+        p.klapp = in_ * mix(g(&k["in"]), a[1], mot); p.arm_y = in_ * mix(g(&k["ner"]), g(&kn["y"]), mot); p.gnista = gnista;
+        p.strack = -0.025 * smack; p.bred = 0.02 * smack; p.lyft = 6. * smack; p.oron = [4. * smack, 4. * smack];
+        p.svans = (t * 3.).sin() * 3.;   // RORELSE0.svans
+        p
+    }
+    /// renaOgon(BL, f, t) i uppslag.js: ögonen byter direkt mellan öppna och slutna, blinkningen blir u-bågen
+    pub fn rena_ogon(&self, f: &Ansikte, t: f64) -> Ansikte {
+        let mut f = f.clone();
+        f.sov = if f.sov > 0.5 { 1. } else { 0. };
+        let g = self.blink.bl(&f, t);
+        let blink = (0..2).any(|i| g.lock[i] > f.lock[i] + 0.05 && g.lock[i] > 0.3);
+        Ansikte { lock: f.lock, sov: if blink { 1. } else { f.sov }, ..g }
+    }
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    #[test]
+    fn tal_som_i_js() {
+        let r = Rigg::kanel();
+        assert!((r.vila_vinkel(0) - (-44.625523113277175)).abs() < 1e-12, "{}", r.vila_vinkel(0));
+        let p = r.klappa(1.0);
+        assert_eq!((p.armar[0].round(), p.klapp.round(), p.arm_y.round()), (-149., 163., -30.));
+        let s = r.pa(&r.pose0(), "sitter");
+        assert_eq!((s.sank, s.ben[0], s.armar[0]), (48., 40., 6.));
+        assert!((r.blink.0[0] - (0.6 + 1.8 * ((((62. * 7919.) % 233280.) * 9301. + 49297.) % 233280.) / 233280.)).abs() < 1e-12);
+    }
+}

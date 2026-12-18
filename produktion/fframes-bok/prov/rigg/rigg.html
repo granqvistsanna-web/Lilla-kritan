@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Riggprov: JS-facit</title>
+<!-- Kaninens rigg i JS, samma #kort som uppslag.js figurKort. fall.mjs ritar fallen här och i Rust och jämför bilderna. -->
+<style>#kort { position: absolute; left: -99999px; top: 0; visibility: hidden; }</style></head>
+<body>
+<svg id="kort" xmlns="http://www.w3.org/2000/svg" viewBox="-150 -200 1324 1200" width="1324" height="1200">
+  <defs id="defs">
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800">
+      <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
+      <feDisplacementMap id="boilStyrka" in="SourceGraphic" scale="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#boil)"><g id="figurer"></g></g>
+</svg>
+<script src="/verktyg/blinka.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script type="module">
+const $ = id => document.getElementById(id);
+const L = await v2rigg('kaninen-kanel'), G = L.figur(512, 947, 1, $('figurer'));
+G.querySelector('.skugga')?.setAttribute('display', 'none');
+const dataUrl = async src => { const b = await (await fetch(src)).blob(); return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); };
+await Promise.all([...$('kort').querySelectorAll('image')].map(async im => im.setAttribute('href', await dataUrl(im.getAttribute('href')))));
+window.kant.lagg(G); const kantF = $('defs').lastElementChild;
+const N = () => L.blanda('neutral', 'neutral', 1), P = o => ({ ...L.POSE0, ...o }), A = L.ARMROR;
+// fallen: [namn, f, p]; täcker det 072 använder
+const FALL = [
+  ['neutral', N(), P()], ['glad', L.param('glad'), P()], ['ivrig', L.param('ivrig'), P()], ['forvanad', L.param('forvanad'), P()],
+  ['kawaii', L.param('kawaii'), P()], ['nyfiken', L.param('nyfiken'), P()], ['sover', { ...L.param('sover'), sov: 1 }, P()],
+  ['lock', { ...L.param('glad'), lock: [0.7, 0.4] }, P()], ['jatteglad', L.param('jatteglad'), P()],
+  ['vanster', L.param('glad'), L.blandaPose('neutral', 'vanster', 1)], ['hoger', L.param('nyfiken'), L.blandaPose('neutral', 'hoger', 0.6)],
+  ['sitter', L.param('glad'), L.blandaPose('neutral', 'sitter', 1)], ['klappa', L.param('glad'), L.ROR.klappa(1.0)[1]],
+  ['armar', ...A.satt(L.param('forvanad'), P({ armar: [-25, -25] }), 0, 62, 1)],
+  ['nick', ...L.nicka(L.param('glad'), P({ skak: [0.5, 0.3], boj: 4, luta: 3, upp: 0.4 }), 0.4)],
+  ['blanda', L.blanda('glad', 'ivrig', 0.5), L.blandaPose('neutral', 'sitter', 0.45)],
+];
+window.fall = FALL.map(([n, f, p]) => ({ n, f, p }));
+window.rita = async (i, s) => {
+  const { f, p } = window.fall[i]; L.rita(G, f, p);
+  $('brus').setAttribute('seed', 1); $('boilStyrka').setAttribute('scale', (2.5 / s).toFixed(3));
+  const ru = 3 / s;
+  kantF.querySelector('feMorphology[result="d"]').setAttribute('radius', ru.toFixed(3));
+  kantF.querySelector('feDisplacementMap').setAttribute('scale', (0.35 * ru).toFixed(3));
+  const tu = kantF.querySelectorAll('feTurbulence'); tu[0].setAttribute('baseFrequency', (0.05 * s).toFixed(5)); tu[1].setAttribute('baseFrequency', (0.35 * s).toFixed(5));
+  kantF.setAttribute('filterUnits', 'userSpaceOnUse'); for (const [k, v] of [['x', -400], ['y', -400], ['width', 2000], ['height', 1800]]) kantF.setAttribute(k, v);
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString($('kort'))], { type: 'image/svg+xml' }));
+  const im = new Image(); im.src = url; await im.decode(); URL.revokeObjectURL(url);
+  const c = document.createElement('canvas'); c.width = 1324; c.height = 1200; c.getContext('2d').drawImage(im, 0, 0, 1324, 1200);
+  return c.toDataURL('image/png');
+};
+window.ready = true;
+</script>
+</body></html>

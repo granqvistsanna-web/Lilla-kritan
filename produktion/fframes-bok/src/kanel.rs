@@ -1,0 +1,236 @@
+//! Kaninen (Kanel) ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/kaninen-kanel/premium/uttryck.html,
+//! med huvud() (skak, nick, boj) ur verktyg/rigg-motor.js. DOM:en i JS är tillståndsfull (rita() sätter attribut på befintliga
+//! element); här byggs hela figuren varje bildruta ur [ansikte, pose]. Det som aldrig syns i bokavsnitten är utelämnat:
+//! skuggan (figurKort döljer den), gången (gang), tänderna och tungan (tand 0), tårarna, borsten, sakerna och kläderna i motorn.
+//! Avsnittets egna saker på figuren (pannband, skridskor, vantar, snö) läggs in genom `tillagg` på samma platser som i boken.js.
+use crate::rigg::{Ansikte, Pose, kl, mix, mix2, mjuk};
+use fframes::{FFramesContext, Svgr};
+
+/// #kort:s viewBox i uppslag.js (VB)
+pub const VB: (f64, f64, f64, f64) = (-150., -200., 1324., 1200.);
+pub const FOTTER: f64 = 947.;
+pub const TOPP: f64 = 31.;
+const RIGG_ARM: [(f64, f64); 2] = [(212., 567.), (799., 566.)];
+const RIGG_ORA: [(f64, f64); 2] = [(350., 300.), (675., 305.)];
+const RIGG_BEN: [(f64, f64); 2] = [(435., 839.), (601., 835.)];
+const RIGG_SVANS: (f64, f64) = (739., 741.);
+const OGON: [[f64; 2]; 2] = [[419., 401.], [600., 400.]];
+const KINDER: [[f64; 2]; 2] = [[383., 452.], [636., 451.]];
+const KAWAII_OGON: [[f64; 2]; 2] = [[408., 418.], [613., 417.]];
+const KAWAII_SKALA: [f64; 2] = [1.4, 1.5];
+const KAWAII_KINDER: [[f64; 2]; 2] = [[375., 462.], [644., 461.]];
+const LINJE: &str = "#2a1d1a";
+const MUNLINJE: &str = "#3a2a22";
+const MUNFARG: &str = "#7a2a1c";
+const KIND: &str = "#ec8f96";
+const NEUTRAL_ARMAR: [f64; 2] = [8., 8.];
+
+/// Platserna där avsnittet lägger sina egna saker (boken.js: pannbandet och snötussen efter magen, skridskon i benets grupp,
+/// snötussen i örats grupp, vanten i armens grupp). i: 0 vänster, 1 höger. Arm: alla fyra armkopiorna får samma sak.
+#[derive(Clone, Copy)]
+pub enum Plats { EfterMage, Ora(usize), Ben(usize), Arm(usize) }
+
+fn f1(x: f64) -> String { format!("{:.3}", x) }
+
+/// Figurens SVG i #kort:s viewBox. s: px i bild per riggpixel (vita kanten 3 px och boilen 2,5 px i bild räknas mot den, som
+/// figurKort.textur), t: sekunder (brusbilden byts 6 gånger/s).
+pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tillagg: &dyn Fn(Plats) -> Svgr<'a>) -> Svgr<'a> {
+    let bild = |namn: &str, transform: String, opacity: f64| -> Svgr<'a> {
+        match ctx.get_image(&format!("kanel-{namn}.png")) {
+            Some(im) => fframes::svgr!(<image href={im.href()} width="1024" height="1024" transform={transform} opacity={opacity} />),
+            None => Svgr::empty(),
+        }
+    };
+    let r = p.rikt.clamp(-1., 1.);
+    let (a, sida) = (r.abs(), if r > 0. { 1. } else if r < 0. { -1. } else { 0. });
+    let (u, sx, sy, sank) = (p.upp, 1. + p.bred, f.strack + p.strack, p.sank);
+    let lyft = |y: f64| -(sy - 1.) * (FOTTER - y) + sank;
+    // del(n, grader, dx, dy, skala) i rita()
+    let del = |(x, y): (f64, f64), grader: f64, dx: f64, dy: f64, skala: [f64; 2]| format!(
+        "translate({} {}) rotate({} {x} {y}) translate({x} {y}) scale({} {}) translate({} {})",
+        f1((sx - 1.) * (x - 512.) + dx), f1(dy), f1(grader), f1(skala[0]), f1(skala[1]), -x, -y);
+    // huvud(): skak och nick lägger förskjutningen framför ansiktet och öronen, boj skjuvar hela figuren från fötterna
+    let (sk, skl, ni, nil) = (p.skak[0], p.skak[1], p.nick[0], p.nick[1]);
+    let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
+    let huvud_ora = if skl != 0. || nil != 0. { format!("translate({} {}) ", f1(10. * skl), f1(8. * nil)) } else { String::new() };
+    let boj = if p.boj != 0. { format!(" translate(512 {FOTTER}) skewX({}) translate(-512 {})", f1(-p.boj), -FOTTER) } else { String::new() };
+    let kanel = format!("translate({} {}) rotate({} 512 {FOTTER}){boj}", f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
+
+    // öronen: lutar med riktningen; ett öra som hänger utåt skjuts in mot huvudet
+    let nara = |i: usize| (i == 0) == (sida < 0.);
+    let aa = a * p.bada;   // armSida: riktning() används inte i böckerna
+    let ora = |i: usize| -> Svgr<'a> {
+        let rot = (if i == 1 { 1. } else { -1. }) * (f.oron[i] + p.oron[i]) + sida * a * (if nara(i) { 10. } else { 3. });
+        let ut = (if i == 1 { rot } else { -rot }).max(0.);
+        let tr = format!("{huvud_ora}{}", del(RIGG_ORA[i], rot, (if i == 1 { -0.9 } else { 0.9 }) * ut, lyft(RIGG_ORA[i].1) + a * (if nara(i) { -14. } else { 2. }) + 0.7 * ut, [1., 1.]));
+        let im = ctx.get_image(if i == 1 { "kanel-ear-r.png" } else { "kanel-ear-l.png" });
+        let im = match im { Some(im) => fframes::svgr!(<image href={im.href()} width="1024" height="1024" clip-path="url(#orrot)" />), None => Svgr::empty() };
+        fframes::svgr!(<g transform={tr}>{im}{tillagg(Plats::Ora(i))}</g>)
+    };
+
+    // armarna: vila 8, uttryckets arm tonar bort när posens arm lyfts; bakom kroppen (0), framför (1) eller bara handen (2, klappen)
+    let mut arm_tr = [String::new(), String::new()];
+    let mut arm2_tr = [String::new(), String::new()];
+    let (mut arm_op, mut arm2_op) = ([[0.; 3]; 2], [0.; 2]);
+    for i in 0..2 {
+        let sg = if i == 1 { -1. } else { 1. };
+        let fa = NEUTRAL_ARMAR[i] + (f.armar[i] - NEUTRAL_ARMAR[i]) * (1. - p.armar[i].abs() / 30.).max(0.);
+        let vinkel = sg * (fa + p.armar[i]);
+        let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y;
+        let klapp = if p.klapp != 0. { p.klapp } else { 70. * p.fram[i] };
+        let dx = sg * (klapp + 200. * p.gom[i]);
+        const IN: f64 = 200.;
+        if nara(i) {
+            arm_tr[i] = del(RIGG_ARM[i], vinkel, dx, y0 - 45. * aa, [1., 1.]);
+            arm2_tr[i] = del(RIGG_ARM[i], vinkel - sg * 16. * aa, dx + sg * (10. * aa + IN * (1. - aa)), y0 + 40. * aa, [1., 1.]);
+        } else {
+            arm_tr[i] = del(RIGG_ARM[i], vinkel, dx + sg * IN * aa, y0, [1., 1.]);
+        }
+        let syns = if nara(i) || aa < 0.98 { 1. } else { 0. };
+        let vis = if p.hand > 0.5 { if p.fram[i] > 0.85 { 2 } else { 0 } } else if p.fram[i] > 0.5 { 1 } else { 0 };
+        for j in 0..3 { arm_op[i][j] = if vis == j { syns } else { 0. }; }
+        arm2_op[i] = if nara(i) && aa > 0. { 1. } else { 0. };
+    }
+    let arm = |i: usize, fil: &str, tr: &String, op: f64| -> Svgr<'a> {
+        if op == 0. { return Svgr::empty(); }
+        let im = bild(fil, String::new(), 1.);
+        fframes::svgr!(<g transform={tr.clone()}>{im}{tillagg(Plats::Arm(i))}</g>)
+    };
+    let al = |i: usize| if i == 1 { "arm-r" } else { "arm-l" };
+
+    // benen: bakom kroppen, eller framför (benFram)
+    let ben_tr = |i: usize| if i == 0 { del(RIGG_BEN[0], p.ben[0], 0., sank + p.ben_y[0], [1., 1. + p.ben_s[0]]) }
+        else { del(RIGG_BEN[1], -p.ben[1], 0., sank + p.ben_y[1], [1., 1. + p.ben_s[1]]) };
+    let ben = |i: usize, fram: bool| -> Svgr<'a> {
+        if (p.ben_fram > 0.5) != fram { return Svgr::empty(); }
+        let im = bild(if i == 1 { "leg-r" } else { "leg-l" }, String::new(), 1.);
+        fframes::svgr!(<g transform={ben_tr(i)}>{im}{tillagg(Plats::Ben(i))}</g>)
+    };
+
+    // ansiktet glider med riktningen och blicken, magen följer 40 %
+    let (fx, fy) = (36. * r, 4. * a - 10. * u);
+    let drag_tr = format!("{huvud_drag}translate({} {}) rotate({} 512 430) translate(512 430) scale({} 1) translate(-512 -430)", f1(fx), f1(fy), f1(5. * r), f1(1. - 0.08 * a));
+    let kropp_tr = format!("translate(0 {}) translate(512 {FOTTER}) scale({} {}) translate(-512 {})", f1(sank), f1(sx), f1(sy), -FOTTER);
+
+    // ögonen: kawaii blandar mot de stora ögonen; glada ögon plattas till ett streck och bågen växer ur det
+    let kw = f.kawaii;
+    let stora = kw > 0.5;
+    let os = mix2([1., 1.], KAWAII_SKALA, kw);
+    let ogon: Vec<Svgr<'a>> = (0..2).map(|i| {
+        let [x, y] = mix2(OGON[i], KAWAII_OGON[i], kw);
+        let dy = f.ogon_y - 4. * u;
+        let gl = f.glad[i];
+        let pl = if gl < 0.5 { 1. - 0.88 * mjuk(gl / 0.5) } else { 0.12 };
+        let bage = if gl < 0.5 { 0. } else { 0.15 + 0.85 * mjuk((gl - 0.5) / 0.5) };
+        let ly = -26. + f.lock[i] * 40.;
+        let w = 17. * (1. - (ly / 25.).powi(2)).max(0.).sqrt();
+        let klipp = format!("M-40 {} H{} Q0 {} {} {} H40 V60 H-40Z", f1(ly), f1(-w), f1(ly + 8.), f1(w), f1(ly));
+        let lock = format!("M{} {} Q0 {} {} {}", f1(-w), f1(ly), f1(ly + 8.), f1(w), f1(ly));
+        let oga_tr = format!("translate({} {}) scale({} {})", f1(x + f.titt[0]), f1(y + dy + f.titt[1]), f1(f.ogon_s[0] * os[0]), f1(f.ogon_s[1] * pl * os[1]));
+        let oga_op = (if gl < 0.5 { 1. } else { 0. }) * (1. - f.sov);
+        let sov_tr = format!("translate({} {}) scale({})", f1(x), f1(y + dy), if stora { "1.3 1.15" } else { "1" });
+        let glad_tr = format!("translate({} {}) scale({} {})", f1(x), f1(y + dy), if stora { 1.25 } else { 1. }, f1(bage));
+        let sg = if i == 1 { 1. } else { -1. };
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - (52. + 14. * kw) + f.bryn_y[i] + dy), f1(sg * f.bryn_v));
+        let id = format!("lock-{i}");
+        let url = format!("url(#lock-{i})");
+        fframes::svgr!(<g>
+            <g transform={oga_tr} opacity={oga_op}>
+                <clipPath id={id}><path d={klipp} /></clipPath>
+                <g clip-path={url}><ellipse rx="17" ry="25" fill={LINJE} /><circle cx="-6" cy="-10" r="6" fill="#fff" opacity={1. - kw} />
+                    <g opacity={kw}><circle cx="-5.3" cy="-9.9" r="7" fill="#fff" /><circle cx="5.6" cy="9.4" r="2.5" fill="#fff" /></g></g>
+                <path d={lock} fill="none" stroke={LINJE} stroke-width="6" stroke-linecap="round" opacity={(f.lock[i] * 8.).min(1.)} />
+            </g>
+            <path d="M-20 6 Q0 -18 20 6" transform={glad_tr} opacity={if gl < 0.5 { 0. } else { 1. }} fill="none" stroke={LINJE} stroke-width="7" stroke-linecap="round" />
+            <path d="M-19 -2 Q0 14 19 -2" transform={sov_tr} opacity={f.sov} fill="none" stroke={LINJE} stroke-width="6" stroke-linecap="round" />
+            <path d="M-16 3 Q0 -6 16 3" transform={bryn_tr} opacity={f.bryn} fill="none" stroke={LINJE} stroke-width="6" stroke-linecap="round" />
+        </g>)
+    }).collect();
+    let kinder: Vec<Svgr<'a>> = (0..2).map(|i| { let [x, y] = mix2(KINDER[i], KAWAII_KINDER[i], kw);
+        fframes::svgr!(<ellipse cx={x} cy={y} rx="30" ry="18" fill={KIND} opacity={f.kind} />) }).collect();
+
+    // munnen: strecket mellan nosen och munnen, leendet och den öppna munnen; nosfläcken växer med gapet
+    let (cx, b, le) = (512. + f.le_x, f.le_bred, f.le);
+    let ey = 456. - 4. * le;
+    let [rx, ry, d, my] = f.mun;
+    let oppen = kl(0., 1., rx / 30.);
+    let mun_topp = my - ry * (1. - d);
+    let nos_d = format!("M512 {} L{} {}", f1(mix(440., 447., oppen)), f1(cx), f1(mix(446. + 8. * f.streck, (mun_topp - 3.).max(448.), oppen)));
+    let le_d = format!("M{} {} Q{} {} {} 454 Q{} {} {} {}", f1(cx - 28. * b), f1(ey), f1(cx - 14. * b), f1(454. + 14. * le), f1(cx), f1(cx + 14. * b), f1(454. + 14. * le), f1(cx + 28. * b), f1(ey));
+    let le_op = f.streck * (1. - kl(0., 1., (rx - 4.) / 10.));   // tandmunRita: leendet försvinner när munnen öppnas
+    let h = ry * 4. / 3.;
+    let topp = h * (1. - d);
+    let mun_d = format!("M{} {my} C{} {} {} {} {} {my} C{} {} {} {} {} {my}Z", f1(cx - rx), f1(cx - rx), f1(my - topp), f1(cx + rx), f1(my - topp), f1(cx + rx),
+        f1(cx + rx), f1(my + h), f1(cx - rx), f1(my + h), f1(cx - rx));
+    let vaxt = kl(0., 1., (my + ry - 495.) / 30.);
+    let nosvaxt = format!("translate(512 393) scale({} {}) translate(-512 -393)", f1(1. + 0.2 * vaxt), f1(1. + 0.34 * vaxt));
+
+    // klappgnistan: fyra kritstreck ut från händerna i 0,25 s efter varje klapp
+    let gn = p.gnista;
+    let gnistor: Vec<Svgr<'a>> = if gn > 0. && gn < 1. {
+        let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - 36.);
+        [-172f64, -142., -38., -8.].iter().flat_map(|v| {
+            let v = v.to_radians();
+            let r0 = 52. + 22. * gn;
+            let r1 = r0 + 22. * (0.5 + 0.5 * (std::f64::consts::PI * (2. * gn).min(1.)).sin());
+            let dd = format!("M{} {} L{} {}", f1(gx + r0 * v.cos()), f1(gy + r0 * v.sin()), f1(gx + r1 * v.cos()), f1(gy + r1 * v.sin()));
+            let op = (3. * (std::f64::consts::PI * gn).sin()).min(1.);
+            [fframes::svgr!(<path d={dd.clone()} fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity={op} />),
+             fframes::svgr!(<path d={dd} fill="none" stroke="#7a4a32" stroke-width="9" stroke-linecap="round" opacity={op} />)]
+        }).collect()
+    } else { vec![] };
+
+    // vita kanten (verktyg/kant.js, grundkanten 3 px i bild) och line boil (2,5 px i bild, ny brusbild 6 gånger/s), som figurKort.textur
+    let ru = 3. / s;
+    let seed = (t * 6.).floor() as i64 % 50 + 1;
+    let mage_tr = format!("translate({} {})", f1(0.4 * fx), f1(0.4 * fy));
+    fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" viewBox={format!("{} {} {} {}", VB.0, VB.1, VB.2, VB.3)} width={VB.2} height={VB.3}>
+        <defs>
+            <clipPath id="orrot"><rect width="1024" height="308" /></clipPath>
+            <filter id="boil" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800">
+                <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed={seed} />
+                <feDisplacementMap in="SourceGraphic" scale={f1(2.5 / s)} />
+            </filter>
+            <filter id="kant" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800" color-interpolation-filters="sRGB">
+                <feMorphology in="SourceAlpha" operator="dilate" radius={f1(ru)} result="d" />
+                <feTurbulence type="fractalNoise" baseFrequency={format!("{:.5}", 0.05 * s)} numOctaves="2" seed="8" result="b" />
+                <feDisplacementMap in="d" in2="b" scale={f1(0.35 * ru)} xChannelSelector="R" yChannelSelector="G" result="dd" />
+                <feTurbulence type="fractalNoise" baseFrequency={format!("{:.5}", 0.35 * s)} numOctaves="1" seed="2" result="k" />
+                <feColorMatrix in="k" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.9 1.45" result="kk" />
+                <feComposite in="kk" in2="dd" operator="in" result="vit" />
+                <feMerge><feMergeNode in="vit" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+            <clipPath id="nosinre"><rect x="470" y="412" width="84" height="68" /></clipPath>
+            <clipPath id="nosyttre"><path d="M0 0H1024V1024H0Z M480 412h58v40h-58Z" clip-rule="evenodd" /></clipPath>
+        </defs>
+        <g filter="url(#boil)"><g filter="url(#kant)"><g transform={kanel}>
+            {ora(0)}{ora(1)}
+            {bild("tail", del(RIGG_SVANS, p.svans, 0., lyft(741.), [1., 1.]), 1.)}
+            {ben(0, false)}{ben(1, false)}
+            {arm(0, "arm-l", &arm2_tr[0], arm2_op[0])}{arm(1, "arm-r", &arm2_tr[1], arm2_op[1])}
+            {arm(0, al(0), &arm_tr[0], arm_op[0][0])}{arm(1, al(1), &arm_tr[1], arm_op[1][0])}
+            <g transform={kropp_tr}>
+                {bild("body-tom", String::new(), 1.)}
+                {bild("mage", mage_tr, 1.)}
+                {tillagg(Plats::EfterMage)}
+                <g transform={drag_tr}>
+                    <g clip-path="url(#nosinre)">{bild("nos", String::new(), 1.)}</g>
+                    <g clip-path="url(#nosyttre)">{bild("nos", nosvaxt, 1.)}</g>
+                    <path d="M492.8 425.3 Q486.0 416.0 499.5 416.0 L517.5 416.0 Q531.0 416.0 524.2 425.3 L515.2 437.7 Q508.5 447.0 501.8 437.7 Z"
+                        fill="#f98ca7" stroke="#b47377" stroke-width="2.5" stroke-linejoin="round" />
+                    {kinder}
+                    {ogon}
+                    <path d={mun_d} fill={MUNFARG} />
+                    <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round">
+                        <path d={nos_d} stroke-width={mix(5., 4., oppen)} opacity={mix(1., 0.55, oppen)} />
+                        <path d={le_d} opacity={le_op} />
+                    </g>
+                </g>
+            </g>
+            {ben(0, true)}{ben(1, true)}
+            {arm(0, al(0), &arm_tr[0], arm_op[0][1])}{arm(1, al(1), &arm_tr[1], arm_op[1][1])}
+            {arm(0, "arm-l-klapp", &arm_tr[0], arm_op[0][2])}{arm(1, "arm-r-klapp", &arm_tr[1], arm_op[1][2])}
+            {gnistor}
+        </g></g></g>
+    </svg>)
+}
