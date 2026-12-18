@@ -1,5 +1,5 @@
 {
- "at": 1797577563,
+ "at": 1797577794,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1797575968,
    "start": 1797577095,
    "slut": 1797577109,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "render",
-   "koad": 1797575969,
-   "start": 1797576540,
-   "slut": 1797576551,
    "kod": 0
   },
   {
@@ -135,13 +127,16 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "render",
-   "koad": 1797577252
+   "koad": 1797577252,
+   "start": 1797577793
   },
   {
    "text": "produktion/fframes-prov/bok/three",
    "vad": "render",
    "koad": 1797577255,
-   "start": 1797577540
+   "start": 1797577540,
+   "slut": 1797577793,
+   "kod": 0
   },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
