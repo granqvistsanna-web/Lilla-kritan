@@ -25304,9 +25304,10 @@
   "sec": 21,
   "tags": [],
   "note": "i dont like the white lines, emove them",
-  "fixed": false,
+  "fixed": true,
   "at": 1797630123662,
-  "render": "2026-12-18 22:37 (0:48 Oj! Nu gömmer sig lastbilen! och Kan du se var lastbilen tog vägen? 1:26 Malin letar i hinken och bakom sandhögen innan klossarna. En grön kulle utan moln, tunna vita kanter på fordonen)"
+  "render": "2026-12-18 22:37 (0:48 Oj! Nu gömmer sig lastbilen! och Kan du se var lastbilen tog vägen? 1:26 Malin letar i hinken och bakom sandhögen innan klossarna. En grön kulle utan moln, tunna vita kanter på fordonen)",
+  "fixedAt": 1797630964633
  },
  "hkmk2u785nmxtilbis": {
   "ep": "tittut-fordon",
@@ -25314,9 +25315,10 @@
   "sec": 39,
   "tags": [],
   "note": "try make green hill bg a bit more teal green and add another darker layer, maybe sky a bit more white pale",
-  "fixed": false,
+  "fixed": true,
   "at": 1797630174100,
-  "render": "2026-12-18 22:37 (0:48 Oj! Nu gömmer sig lastbilen! och Kan du se var lastbilen tog vägen? 1:26 Malin letar i hinken och bakom sandhögen innan klossarna. En grön kulle utan moln, tunna vita kanter på fordonen)"
+  "render": "2026-12-18 22:37 (0:48 Oj! Nu gömmer sig lastbilen! och Kan du se var lastbilen tog vägen? 1:26 Malin letar i hinken och bakom sandhögen innan klossarna. En grön kulle utan moln, tunna vita kanter på fordonen)",
+  "fixedAt": 1797630964633
  },
  "8gebg8tbe2mxtim8on": {
   "ep": "tittut-fordon",
@@ -25324,9 +25326,10 @@
   "sec": 60,
   "tags": [],
   "note": "make sure all obejcts have a bit more space arund so zoom out a bit more",
-  "fixed": false,
+  "fixed": true,
   "at": 1797630217079,
-  "render": "2026-12-18 22:37 (0:48 Oj! Nu gömmer sig lastbilen! och Kan du se var lastbilen tog vägen? 1:26 Malin letar i hinken och bakom sandhögen innan klossarna. En grön kulle utan moln, tunna vita kanter på fordonen)"
+  "render": "2026-12-18 22:37 (0:48 Oj! Nu gömmer sig lastbilen! och Kan du se var lastbilen tog vägen? 1:26 Malin letar i hinken och bakom sandhögen innan klossarna. En grön kulle utan moln, tunna vita kanter på fordonen)",
+  "fixedAt": 1797630964633
  },
  "hrubih19eqmxtimjx9": {
   "ep": "tittut-fordon",
@@ -25334,8 +25337,9 @@
   "sec": 96,
   "tags": [],
   "note": "make sandhög a bit more real looking",
-  "fixed": false,
+  "fixed": true,
   "at": 1797630231645,
-  "render": "2026-12-18 22:37 (0:48 Oj! Nu gömmer sig lastbilen! och Kan du se var lastbilen tog vägen? 1:26 Malin letar i hinken och bakom sandhögen innan klossarna. En grön kulle utan moln, tunna vita kanter på fordonen)"
+  "render": "2026-12-18 22:37 (0:48 Oj! Nu gömmer sig lastbilen! och Kan du se var lastbilen tog vägen? 1:26 Malin letar i hinken och bakom sandhögen innan klossarna. En grön kulle utan moln, tunna vita kanter på fordonen)",
+  "fixedAt": 1797630964633
  }
 }
