@@ -1,14 +1,6 @@
 {
- "at": 1797636579,
+ "at": 1797636589,
  "jobb": [
-  {
-   "text": "avsnitt/101-var-ar-mamma/storyboard/bygg.mjs",
-   "vad": "render",
-   "koad": 1797634582,
-   "start": 1797634582,
-   "slut": 1797634620,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/scen-099-v6.mp4",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "film.mjs",
    "vad": "render",
    "koad": 1797636566,
-   "start": 1797636566
+   "start": 1797636566,
+   "slut": 1797636589,
+   "kod": 0
   },
   {
    "text": "avsnitt/101-var-ar-mamma/storyboard/bygg.mjs",
