@@ -18484,11 +18484,11 @@
   "status": "pagar"
  },
  "091": {
-  "name": "Leoparden bygger en lekplats i boken",
+  "name": "Förhandsvisning 2: utan bok (3:12)",
   "status": "granska",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/091-1218-0735.mp4",
-  "duration": 195.5,
-  "rendered": "2026-12-18 07:35 (Förhandsvisning 1: scenen i boken (3:16))",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/091-1218-0900.mp4",
+  "duration": 192.6,
+  "rendered": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)",
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/boken.mp4"
  },
  "092": {
