@@ -2,6 +2,8 @@
 
 > **Utan bok (Sanna 2026-12-17):** *"no book same as kritans bok, polish scene make it more stunning"*, *"seamless scene no book"*, *"add fia somewhere for visual interest, maybe at the start"*. Filmen är nu en hel värld i Kritans boks papper och krita, som 093:s gård: äppelträden till vänster, vägen förbi hagen, stallet till höger. Den börjar med titeln i himlen och **Fia fjäril** som leder kameran ner. *"En bok!"* (rad 01) sägs inte längre, och slutet är kritringen i stället för att boken stängs. Det som står om bok, pärm och uppslag längre ner gäller inte.
 
+> **Feedback på grind 6 (Sanna 2026-12-17):** Fia bara i öppningen (flyger iväg på rad 03), inga puffar bakom kullen, hästen lossar själv från vagnen och backar undan (inget klipp på rad 12), traktorn 1,3 × större och närmare vagnen (kortare rep), mer lera på traktorn efter *"loss!"*, ny replik på rad 25, kaninens hej då-ljud på rad 29.
+
 Piloten för **Fordon med ett uppdrag**, en gren av **Kritans fordon** ([`format/kritans-fordon.md`](../../format/kritans-fordon.md)) i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)). Ett fordon, ett uppdrag, ett verb (*drar*). Ingen sång.
 
 Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-research-2026-12-17.md`](../../produktion/youtube/kanal-en/usa-research-2026-12-17.md)), formatet "fordon med uppdrag" utan andras figurer eller ansikten. Sanna 2026-12-17: *"traktor först"*, *"Ja, nästa lediga nr"*. Raderna är Claudes förslag.
@@ -85,10 +87,10 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 | 06 | Hästen lutar sig fram och drar, hovarna glider lite | Hästen drar och drar … | `trav` |
 | 07 | Vagnen står kvar. Hästen tittar bak, öronen ner | Vagnen sitter fast. | `hast-mhm` |
 | 08 | Stilla. Bakom kullen hörs motorn och tuff-tuff **först**, hästen spetsar öronen | Hör du? | `brum`, `tuff-tuff` |
-| 09 | En vit puff stiger upp bakom kullen, sedan en till. **Gisspaus 4 s** | Vem puffar så? | `tuff-tuff`, `puff` |
+| 09 | Bara ljudet: tuff-tuff och puffar bakom kullen, ingen puff syns förrän traktorn är i bild (Sanna 2026-12-17). **Gisspaus 4 s** | Vem puffar så? | `tuff-tuff`, `puff` |
 | 10 | Traktorn backar in från höger, stannar mjukt, tutar. Still 0,4 s **först** | En traktor! | `tuta-tut` |
 | 11 | Kaninen vinkar från sitsen | Och kaninen! Hej, kaninen! | `kanin-gullig` |
-| 12 | Hästen pekar med mulen på vagnen. Kaninen nickar och traktorn tutar **efter** frågan | Traktorn, kan du dra loss vagnen? | `hast-mhm`, `tuta-tut` |
+| 12 | Hästen rycker i selen, draglinan lossnar (*plopp*) och faller, hästen backar bakom vagnen till gräset och pekar med mulen på vagnen (inget klipp, Sanna 2026-12-17). **Efter** frågan backar traktorn närmare vagnen, kaninen nickar och traktorn tutar | Traktorn, kan du dra loss vagnen? | `hast-mhm`, `tuta-tut` |
 | 13 | Kaninen hoppar ner och knyter repet | Fram med repet! | `prassel` |
 | 14 | Repet sträcks, traktorn puffar, vagnen rubbas lite | Traktorn drar. Dra, dra … | `brum`, `tuff-tuff` |
 | 15 | Vagnen gungar tillbaka. Kaninen tittar på hästen | Lite till? | – |
@@ -101,11 +103,11 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 | 22 | Hästen nickar, kaninen vinkar | Tack, traktorn! Tack, kaninen! | – |
 | 23 | Traktorn drar vagnen längs vägen, hästen travar bredvid | Brum, brum … hem till stallet! | `brum`, `trav` |
 | 24 | Allt i solen | Åh, vilken rolig dag vid hagen! | – |
-| 25 | ✱ Kaninen pratar **först** och pekar på nosen | Vad sa du, kaninen? Ska du tvätta nosen? | `kanin-gullig` |
-| 26 | Kaninen skuttar | Ja, bra idé! | – |
+| 25 | Kaninen sitter stolt med lera på nosen; efter repliken ett glatt pip och en nick | Vad bra att du kunde hjälpa till, kaninen! Tack! (Sanna 2026-12-17, i stället för tvätta nosen) | `kanin-gullig` |
+| 26 | Kaninen skuttar glatt i sätet | – | `hopp-mjuk`, `kanin-gullig` |
 | 27 | Hela uppslaget | Då säger vi hej då. | – |
 | 28 | Traktorn tutar, hästen nickar och gnäggar mjukt | Hej då, traktorn! Hej då, hästen! | `tuta-tut`, `hast-mhm` |
-| 29 | Kaninen vinkar (armen bakom kroppen, högt) | Och hej då, kaninen! Vi ses! | `kanin-gullig` |
+| 29 | Kaninen vinkar (armen bakom kroppen, högt) | Och hej då, kaninen! Vi ses! | `kanin-hejda-2` (kaninens hej då, Sanna 2026-12-17) |
 | 30 | Kritringen sluter sig mjukt runt kaninen | – | `glimt` |
 
 ## Gissa, lära, lugnt

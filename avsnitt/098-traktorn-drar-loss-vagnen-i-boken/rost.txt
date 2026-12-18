@@ -22,8 +22,7 @@
 22-tack  [happy] Tack, traktorn! Tack, kaninen!
 23-hem-till-stallet  [playful] Brum, brum … hem till stallet!
 24-rolig-dag  [warm] Åh, vilken rolig dag vid hagen!
-25-tvatta-nosen  [curious] Vad sa du, kaninen? Ska du tvätta nosen?
-26-bra-ide  [happy] Ja, bra idé!
+25-bra-att-du-hjalpte  [warm] Vad bra att du kunde hjälpa till, kaninen! Tack!
 27-da-sager-vi-hej-da  [warm] Då säger vi hej då.
 28-hej-da-traktorn  [warm] Hej då, traktorn! Hej då, hästen!
 29-hej-da-kaninen  [happy] Och hej då, kaninen! Vi ses!
