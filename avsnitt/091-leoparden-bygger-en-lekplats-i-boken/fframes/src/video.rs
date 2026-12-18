@@ -112,6 +112,9 @@ fn satt_bild(s: &mut Scene, id: NodeId, tex: &Arc<Texture>) {
     let mut ids = vec![id]; ids.extend(s[id].children().iter().copied());
     for i in ids { if let Some(m) = s[i].material_mut() { m.map = Some(tex.clone()); if m.emissive_map.is_some() { m.emissive_map = Some(tex.clone()); } } }
 }
+/// sandlådans framkant: raderna under sandytan i sand-full.png (sandytan slutar vid 161, uppslaget.js), och hur långt framför kortet den står
+const FRAM_Y: u32 = 158;
+const FRAM_DZ: f64 = 0.022;
 fn las_tex(fil: &str) -> Arc<Texture> { Arc::new(Texture::decode(&std::fs::read(fil).unwrap_or_else(|_| panic!("{fil}"))).expect("bilden")) }
 
 pub struct Boken {
@@ -131,7 +134,7 @@ pub struct Boken {
     molnskugga: Option<NodeId>,
     fordon: Vec<NodeId>,
     ram: NodeId, ram_flik: Option<NodeId>, sand_flik: Option<NodeId>, rutsch_flik: Option<NodeId>,
-    sand: NodeId, rutsch: NodeId, sandk: NodeId, rutschk: NodeId, lyft: NodeId, klump: NodeId,
+    sand: NodeId, sand_fram: NodeId, rutsch: NodeId, sandk: NodeId, rutschk: NodeId, lyft: NodeId, klump: NodeId,
     grop: Vec<NodeId>, hog: Vec<NodeId>, siffror: Vec<NodeId>,
     tussar: Vec<NodeId>,
     glitter: Vec<NodeId>,
@@ -164,6 +167,17 @@ impl Boken {
         let ram = h(&v, "ramen");   // GLB:ns yta och bild (f = 0); fylld ritas den vänd (ram_fyll), som GLB:n läser bilden
         let (ram_flik, sand_flik, rutsch_flik) = (v.finns("ramen flik"), v.finns("sandlådan flik"), v.finns("rutschkanan flik"));
         let (sand, rutsch, sandk, rutschk, lyft, klump) = (h(&v, "sandlådan"), h(&v, "rutschkanan"), h(&v, "ritning sandlåda"), h(&v, "ritning rutschkana"), h(&v, "rutschkanan i kroken"), h(&v, "jordklumpen"));
+        // sandlådans framkant (Sanna 2026-12-18 091-sandlada 0:01 "dog is behind the sandlåda, should be inside it"): samma kort och bild, men bara
+        // framsidan (sanden ovanför FRAM_Y genomskinlig), en bit framför kortet. Hunden står mellan kortet och framkanten, i lådan.
+        let sand_fram = { let mut im = image::open(format!("{dir}/media/sand-full.png")).expect("sand-full.png").to_rgba8();
+            for (_, y, p) in im.enumerate_pixels_mut() { if y < FRAM_Y { p[3] = 0; } }
+            let tex = Arc::new(Texture::from_rgba8(im.width(), im.height(), im.as_raw(), true));
+            let m = v.scen[sand].mesh_mut().expect("sandlådan är en yta"); let b = m.geometry.bounds();
+            let mut mat = m.material.clone(); mat.map = Some(tex.clone()); if mat.emissive_map.is_some() { mat.emissive_map = Some(tex); }
+            let geo = Geometry::plane(b.max.x - b.min.x, b.max.y - b.min.y).translate((b.min.x + b.max.x) / 2., (b.min.y + b.max.y) / 2., 0.);
+            let sk = v.scen[sand].scale.z.max(1e-3);
+            let mut n = Node::mesh(geo, mat).named("sandlådan fram fframes").with_position(vec3(0., 0., (FRAM_DZ / sk as f64) as f32)); n.visible = false;
+            v.scen.add_to(sand, n) };
         let grop = (1..=3).map(|i| h(&v, &format!("grop {i}"))).collect();
         let hog = (1..=3).map(|i| h(&v, &format!("jordhög {i}"))).collect();
         let siffror = (1..=4).map(|i| h(&v, &format!("siffra {i}"))).collect();
@@ -191,7 +205,7 @@ impl Boken {
         let kritan = kritan_091(&kam, tt, fyll);
         let drom = Drom::ny(&td);
         Self { ljud, scen: v.scen.clone(), renderer: bild::renderer(), rigg: Rigg::hugo(), kam, skarpa, figur, kontakt, titel, titel_g, moln, sol, molnskugga, fordon,
-            ram, ram_flik, sand_flik, rutsch_flik, sand, rutsch, sandk, rutschk, lyft, klump, grop, hog, siffror, tussar, glitter, strale, kritan, drom, tel_klar: fyll[1], td }
+            ram, ram_flik, sand_flik, rutsch_flik, sand, sand_fram, rutsch, sandk, rutschk, lyft, klump, grop, hog, siffror, tussar, glitter, strale, kritan, drom, tel_klar: fyll[1], td }
     }
 
     fn bild<'a>(&'a self, t: f64, ctx: &FFramesContext<'a, '_>) -> (fframes::media::ImageData<'static>, Svgr<'a>) {
@@ -243,6 +257,7 @@ impl Boken {
         s[self.sandk].visible = false; s[self.rutschk].visible = false;
         for id in [self.rutsch, self.lyft] { s[id].scale = self.scen[id].scale * RKS as f32; }
         for (id, fl, on) in [(self.sand, self.sand_flik, t >= td.sandlada), (self.rutsch, self.rutsch_flik, t >= s_("31"))] { s[id].visible = on; if let Some(f) = fl { s[f].visible = on; } }
+        s[self.sand_fram].visible = s[self.sand].visible;
         { let kp = fo[3].map(|g| td.rigg[3].krok(g.x, &g.pose)); let p = td.rutsch_plats(t, kp); s[self.lyft].visible = p.is_some();
           if let Some(p) = p { s[self.lyft].position = v3(p[0], p[1], p[2]); } }
         // siffrorna över fordonen (rad 36)

@@ -22,6 +22,7 @@ const BYT = { 'buss/buss-brum-2': F('gravskopa-motor'), 'brum/brum-4': F('gaffel
   'grav/grav-1': F('gravskopa-grav'), 'kran/kran-1': F('kran-vinsch'), 'klonk/klonk-1': F('gaffeltruck-lyft'), 'vov-babbel/vov-babbel-1': 'vov-hej/vov-hej-4', 'vov-babbel/vov-babbel-4': 'vov-babbel/vov-babbel-3' };
 const byt = l => l.map(x => BYT[x[0]] && existsSync(`${ROT}assets/ljud/effekter/${BYT[x[0]]}.m4a`) ? [BYT[x[0]], ...x.slice(1)] : x);
 // en rad ur v1: replikerna pekas om till v2:s lista; `o` byter d, malin, ljud eller lägger till i st
+const SANDPLATS = [-0.5, 0.111, 0.02];   // samma som tider.rs
 const v1 = (id, o = {}) => { const r = V1.find(r => r.id === id);
   return { id, d: o.d ?? r.d, malin: o.malin ?? (r.malin || []).map(([n, s]) => [ROST.findIndex(q => q[0] === V1ROST[n - 1][0]) + 1, s]), ljud: byt(o.ljud ?? r.ljud ?? []), st: { ...r.s, ritning: 0, sand: null, ...o.st } }; };
 // en tyst v1-rad (stödrepliken borta) med ny längd och nya ljud
@@ -79,10 +80,12 @@ const RADER = [
   // slutet (Sanna 2026-12-18 3:07 "need much improvement"): hunden åker en gång till, som Malin frågade i rad 38, och landar i sanden.
   // Kritringen stängs om honom där (förut stod han kvar uppe på rutschkanan)
   v1('43', { d: 5.2, ljud: [['wiii/wiii-1', 0.7, 0.5], ['sand/sand-3', 1.85, 0.55], [FX('duns', 1), 1.85, 0.3], ['vov-fniss/vov-fniss-3', 2.3, 0.6], [FX('glimt', 1), 2.9, 0.25]],
-    st: { vy: 'rutsch', leo: ['glad', -0.42, 0.095, 0.04] } }),
+    st: { vy: 'rutsch', leo: ['glad', ...SANDPLATS] } }),
 ];
 // hundens platser (v2): vid lastbilen 0,42 (förut 0,52, halva hunden utanför bilden i tippvyn) och vid rutschkanan på gräset 0,30, i luckan mellan lastbilen och rutschkanan
 // (förut 0,42: den större rutschkanan stod bakom honom)
+// i sandlådan: mitt i lådan och framför kortet, framkanten (video.rs) skymmer fötterna (Sanna 2026-12-18 091-sandlada "dog is behind the sandlåda, should be inside it")
+for (const r of RADER) { const l = r.st.leo; if (l && l[1] === -0.42 && l[2] === 0.095) r.st = { ...r.st, leo: [l[0], ...SANDPLATS] }; }
 for (const r of RADER) { const l = r.st.leo; if (l && l[1] === 0.52) r.st = { ...r.st, leo: [l[0], 0.42, ...l.slice(2)] }; else if (l && l[1] === 0.42 && r.id > '22') r.st = { ...r.st, leo: [l[0], 0.3, ...l.slice(2)] }; }
 let acc = 0; const RAD = RADER.map(r => { const s = acc; acc += r.d; return { id: r.id, s, d: r.d, malin: r.malin, ljud: r.ljud, vy: r.st.vy ?? null, st: r.st }; });
 const DURATION = acc;

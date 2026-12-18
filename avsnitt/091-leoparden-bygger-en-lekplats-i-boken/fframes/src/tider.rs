@@ -29,7 +29,7 @@ pub const NAMN: [&str; 4] = ["gravskopa", "gaffeltruck", "tippbil", "kran"];
 /// STAKETPLATS
 pub const STAKET: [[f64; 2]; 4] = [[-1.2, -0.22], [-0.74, -0.25], [-0.04, -0.21], [0.82, -0.2]];
 /// hundens plats i sandlådan, jordklumpens höjd på hjälmen
-pub const SANDPLATS: [f64; 3] = [-0.42, 0.095, 0.04];
+pub const SANDPLATS: [f64; 3] = [-0.5, 0.111, 0.02];   // i sandlådan: mitt i lådan (SL), mellan kortet (z 0,1) och framkanten (video.rs FRAM_DZ) (Sanna 2026-12-18 091-sandlada "should be inside it")
 pub const HJALM: f64 = 0.30;
 /// där fordonen kikar in vid sidans kant, och var de börjar utanför bilden
 pub const KIK: [f64; 4] = [-MWH + 0.04, -MWH + 0.11, MWH - 0.1, MWH + 0.06];
@@ -306,9 +306,9 @@ impl Tider {
         for d in [0., 0.5, 1.0] { tuss(self.sand_in[0] + d, SL[0] + 0.1 - 0.07 * d, SIDA + 0.13, SL[1] - 0.01, 0.06, 1.1, "sand", -0.02); }
         for dx in [-0.2, 0.2] { tuss(self.land, SL[0] + dx, SIDA + 0.01, SL[1] + 0.02, 0.05, 1.0, "damm", dx * 0.15); }
         let m30 = self.m("30") + 0.9; tuss(m30, RK[0] - 0.1, SIDA + 0.01, RK[1] + 0.02, 0.06, 1.1, "damm", -0.03); tuss(m30, RK[0] + 0.12, SIDA + 0.01, RK[1] + 0.02, 0.06, 1.1, "damm", 0.03);
-        for l in [self.ak[1], self.ak2[1]] { for (i, dx) in [(0., -0.1), (1., 0.09), (2., -0.04), (3., 0.04), (4., 0.)] { tuss(l + 0.03 * i, SANDPLATS[0] + dx, SIDA + 0.03, SANDPLATS[1] + 0.012, 0.075, 1.1, "sand", 1.4 * dx); } }
+        for l in [self.ak[1], self.ak2[1]] { for (i, dx) in [(0., -0.1), (1., 0.09), (2., -0.04), (3., 0.04), (4., 0.)] { tuss(l + 0.03 * i, SANDPLATS[0] + dx, SIDA + 0.08, SANDPLATS[1] + 0.004, 0.075, 1.1, "sand", 1.4 * dx); } }
         // leken i sanden (rad 35): sand yr vid tassarna i takt med armarna
-        for i in 0..5 { let sd = if i % 2 == 0 { -1. } else { 1. }; tuss(self.s("35") + 0.5 + 0.4 * i as f64, SANDPLATS[0] + 0.085 * sd, SIDA + 0.06, SANDPLATS[1] + 0.014, 0.05, 0.8, "sand", 0.05 * sd); }
+        for i in 0..5 { let sd = if i % 2 == 0 { -1. } else { 1. }; tuss(self.s("35") + 0.5 + 0.4 * i as f64, SANDPLATS[0] + 0.085 * sd, SIDA + 0.06, SANDPLATS[1] + 0.006, 0.05, 0.8, "sand", 0.05 * sd); }
         ut
     }
 }
