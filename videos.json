@@ -2702,9 +2702,11 @@
   "duration": 21.8,
   "rendered": "2026-12-02 14:31",
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/banan/banan-liggande.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Gissa Banan 16:9",
-  "approved": 1797271859037
+  "approved": 1797271859037,
+  "publish": "2026-12-31",
+  "youtube": "https://youtu.be/lxeNbVEBJMo"
  },
  "gissa-citron": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-citron-1202-1431.mp4",
