@@ -24531,9 +24531,10 @@
   "sec": 64,
   "tags": [],
   "note": "needs to be more clear why grävskopan ska gräva i sandlådan here. also the animations need work",
-  "fixed": false,
+  "fixed": true,
   "at": 1797582102751,
-  "render": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)"
+  "render": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)",
+  "fixedAt": 1797606120734
  },
  "cd0rvrztd7mxspzmyc": {
   "ep": "091",
