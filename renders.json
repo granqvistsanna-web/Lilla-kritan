@@ -1,14 +1,6 @@
 {
- "at": 1797598624,
+ "at": 1797598641,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/film/forhand-099-v2.mp4",
-   "vad": "render",
-   "koad": 1797595486,
-   "start": 1797595486,
-   "slut": 1797595779,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "render",
    "koad": 1797598622,
-   "start": 1797598622
+   "start": 1797598622,
+   "slut": 1797598641,
+   "kod": 0
   }
  ]
 }
