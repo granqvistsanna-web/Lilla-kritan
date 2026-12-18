@@ -1,5 +1,5 @@
 {
- "at": 1797606068,
+ "at": 1797606546,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -120,6 +120,11 @@
    "start": 1797606057,
    "slut": 1797606068,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797606545
   }
  ]
 }
