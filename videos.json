@@ -18528,12 +18528,12 @@
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen/hagen.mp4"
  },
  "099": {
-  "name": "Dinon och ägget i boken",
+  "name": "099 i fframes (förhandsvisning)",
   "status": "granska",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1218-0828.mp4",
-  "duration": 187.2,
-  "rendered": "2026-12-18 08:28 (ungarna: förskjutna, egna poser (sitter, ligger, nosar), blekare; bättre ätande (2:20))",
-  "file": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1218-1236.mp4",
+  "duration": 180.5,
+  "rendered": "2026-12-18 12:36 (Första versionen i fframes/Rust. Små dinon går inte genom marken längre, bladet landar framför dem. Mamma 26e–26k saknas än.)",
+  "file": "avsnitt/099-dinon-och-agget-i-boken/fframes/film/forhand-099.mp4"
  },
  "088": {
   "name": "Rulla snögubbe (parkerad)",
