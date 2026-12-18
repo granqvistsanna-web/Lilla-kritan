@@ -1,5 +1,5 @@
 {
- "at": 1797578791,
+ "at": 1797578794,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -108,7 +108,8 @@
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "render",
-   "koad": 1797578598
+   "koad": 1797578598,
+   "start": 1797578793
   },
   {
    "text": "produktion/fframes-bok/exportera.mjs",
