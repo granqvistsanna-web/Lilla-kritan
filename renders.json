@@ -1,5 +1,5 @@
 {
- "at": 1797598407,
+ "at": 1797598534,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
@@ -126,6 +126,11 @@
    "vad": "sätter ihop",
    "koad": 1797598405,
    "start": 1797598405
+  },
+  {
+   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
+   "vad": "render",
+   "koad": 1797598533
   }
  ]
 }
