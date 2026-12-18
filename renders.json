@@ -1,14 +1,6 @@
 {
- "at": 1797577151,
+ "at": 1797577157,
  "jobb": [
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "render",
-   "koad": 1797575966,
-   "start": 1797576492,
-   "slut": 1797576503,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "render",
@@ -127,7 +119,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "render",
    "koad": 1797576714,
-   "start": 1797577150
+   "start": 1797577150,
+   "slut": 1797577156,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-prov/bok/three",
