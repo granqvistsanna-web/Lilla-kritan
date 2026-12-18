@@ -1,14 +1,6 @@
 {
- "at": 1797601550,
+ "at": 1797601570,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/film/forhand-099-v2.mp4",
-   "vad": "render",
-   "koad": 1797596806,
-   "start": 1797596806,
-   "slut": 1797597050,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797601081,
-   "start": 1797601306
+   "start": 1797601306,
+   "slut": 1797601570,
+   "kod": 0
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
