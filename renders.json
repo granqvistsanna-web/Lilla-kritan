@@ -1,5 +1,5 @@
 {
- "at": 1797624896,
+ "at": 1797624898,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1797623199,
    "start": 1797623199,
    "slut": 1797623598,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797623238,
-   "start": 1797623238,
-   "slut": 1797623409,
    "kod": 0
   },
   {
@@ -85,7 +77,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797624620,
-   "start": 1797624680
+   "start": 1797624680,
+   "slut": 1797624896,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -136,7 +130,8 @@
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
    "vad": "render",
-   "koad": 1797624895
+   "koad": 1797624895,
+   "start": 1797624896
   }
  ]
 }
