@@ -1,5 +1,5 @@
 {
- "at": 1797615175,
+ "at": 1797615183,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -7,14 +7,6 @@
    "koad": 1797610048,
    "start": 1797610048,
    "slut": 1797611117,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
-   "vad": "render",
-   "koad": 1797610125,
-   "start": 1797610125,
-   "slut": 1797610285,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797615073,
-   "start": 1797615073
+   "start": 1797615073,
+   "slut": 1797615182,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/anka/anka-liggande-mix-ljud.mp4",
