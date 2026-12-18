@@ -1,5 +1,5 @@
 {
- "at": 1797576599,
+ "at": 1797576609,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797575772,
    "start": 1797575802,
    "slut": 1797575810,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/089-baten-guppar/scener/havet",
-   "vad": "render",
-   "koad": 1797575794,
-   "start": 1797575794,
-   "slut": 1797575800,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "render",
    "koad": 1797576567,
-   "start": 1797576597
+   "start": 1797576597,
+   "slut": 1797576608,
+   "kod": 0
   },
   {
    "text": "avsnitt/030-borsta-borsta-gulliga-djur/scener/render.mjs",
