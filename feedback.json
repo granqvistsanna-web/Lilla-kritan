@@ -25234,8 +25234,9 @@
   "sec": 1,
   "tags": [],
   "note": "dog is behind the sandlåda, should be inside it",
-  "fixed": false,
+  "fixed": true,
   "at": 1797625440803,
-  "render": "2026-12-18 21:17 (hunden gräver: tassarna skyfflar växelvis, sand kastas över kanten, tittar ner i sanden, strålar på fnisset)"
+  "render": "2026-12-18 21:17 (hunden gräver: tassarna skyfflar växelvis, sand kastas över kanten, tittar ner i sanden, strålar på fnisset)",
+  "fixedAt": 1797626105920
  }
 }
