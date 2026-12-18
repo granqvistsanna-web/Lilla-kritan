@@ -1,5 +1,5 @@
 {
- "at": 1797552741,
+ "at": 1797552780,
  "jobb": [
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
@@ -21,14 +21,6 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797547625
-  },
-  {
-   "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken --de",
-   "vad": "förhandsvisning",
-   "koad": 1797547640,
-   "start": 1797547671,
-   "slut": 1797549860,
-   "kod": 0
   },
   {
    "text": "avsnitt/095-fruktsallad/scener/stills.sh",
@@ -151,7 +143,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797551250,
-   "start": 1797552739
+   "start": 1797552739,
+   "slut": 1797552779,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
