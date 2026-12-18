@@ -1,5 +1,5 @@
 {
- "at": 1797598536,
+ "at": 1797598566,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
@@ -7,14 +7,6 @@
    "koad": 1797595279,
    "start": 1797595279,
    "slut": 1797595610,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797595319,
-   "start": 1797595319,
-   "slut": 1797595407,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "render",
    "koad": 1797598533,
-   "start": 1797598533
+   "start": 1797598533,
+   "slut": 1797598566,
+   "kod": 0
   }
  ]
 }
