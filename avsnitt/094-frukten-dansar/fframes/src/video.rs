@@ -1,7 +1,7 @@
 //! 094 Frukten dansar i fframes (Kritans musik, ingen bok). Världen ur data/scen.glb (exportera-scen.mjs ur scener/frukten,
 //! som förlaga), allt som rör sig här, på sångens slag och ord (data/takt.json). Förlagan för rörelserna: scener/frukten/frukten.js.
-//! Sången (sang.m4a, 2:57) är 14 delar à 16 slag från slag 15: 0 skålen, 1–4 en frukt var, 5 refräng (de fyra), 6–9 en frukt var,
-//! 10 refräng (de fyra nya), 11 alla på rad, 12 refräng (alla), 13 hem i skålen.
+//! Sången (sang.m4a, tagning 2, 2:55) är 14 delar som börjar på slagen i takt.json `delar`: 0 skålen (32 slag), 1–4 en frukt var
+//! (druvorna bara 8 slag), 5 refräng (de fyra), 6–9 en frukt var, 10 refräng (de fyra nya), 11 alla på rad, 12 refräng (alla), 13 hem i skålen.
 //! Världen exporteras om (data/scen.glb och data/bilder/, inte i git) när scener/frukten/frukten.js ändras:
 //!   node produktion/fframes-bok/exportera-scen.mjs avsnitt/094-frukten-dansar/scener/frukten avsnitt/094-frukten-dansar/fframes/data --t 0
 //! Rendera (härifrån): bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../scener/frukten/frukten.mp4
@@ -35,6 +35,8 @@ fn kompx(i: usize, p: usize) -> f32 { (BREDD[i] + BREDD[p]) / 2. + 0.08 }
 /// delen där frukt i dansar ensam
 const SOLO: [usize; 8] = [1, 2, 3, 4, 6, 7, 8, 9];
 const HEM: usize = 13;
+/// uppropet i introt: frukt j hoppar till på slag UPPROP + 0,5 + 0,5 j i del 0 ("Frukten är här!")
+const UPPROP: f32 = 12.;
 
 fn mjuk(k: f32) -> f32 { let k = k.clamp(0., 1.); k * k * (3. - 2. * k) }
 fn vikt(x: f32) -> f32 { (PI / 2. * (PI * x).cos()).sin() }
@@ -48,19 +50,26 @@ fn rad(lista: &[usize], k: f32, glipa: f32) -> Vec<f32> {
 fn studs(k: f32) -> f32 { if k <= 0. { 0. } else if k >= 1. { 1. } else { 1. + 2.2 * (k - 1.).powi(3) + 1.2 * (k - 1.).powi(2) } }
 
 /// sångens slag (librosa) och orden som bilden träffar
-struct Takt { b: Vec<f32>, d0: f32, ord: serde_json::Value }
+struct Takt { b: Vec<f32>, delar: Vec<f32>, ord: serde_json::Value }
 impl Takt {
     /// slag nr n (med bråkdel) i sekunder
     fn t(&self, n: f32) -> f32 { let i = (n.floor() as isize).clamp(0, self.b.len() as isize - 2) as usize; self.b[i] + (n - i as f32) * (self.b[i + 1] - self.b[i]) }
     /// vilket slag vi är på vid s
     fn slag(&self, s: f32) -> f32 { let i = self.b.iter().rposition(|&a| a <= s).unwrap_or(0).min(self.b.len() - 2); i as f32 + (s - self.b[i]) / (self.b[i + 1] - self.b[i]) }
     /// första slaget i del k
-    fn d(&self, k: usize) -> f32 { self.d0 + 16. * k as f32 }
+    fn d(&self, k: usize) -> f32 { self.delar[k] }
+    /// slag x av 16 i del k: delarna är skrivna för 16 slag, och druvornas vers (8 slag) går dubbelt så fort
+    fn ds(&self, k: usize, x: f32) -> f32 { self.d(k) + x * self.langd(k) / 16. }
+    fn langd(&self, k: usize) -> f32 { self.delar.get(k + 1).map_or(16., |n| n - self.delar[k]) }
+    /// var i sin del (0–16) slag xb ligger
+    fn idel(&self, xb: f32) -> f32 { match self.delar.iter().rposition(|&a| a <= xb) { Some(k) => (xb - self.d(k)) * 16. / self.langd(k), None => (xb - self.d(0)).rem_euclid(16.) } }
     fn o(&self, n: &str) -> f32 { self.ord[n].as_f64().unwrap_or_else(|| panic!("takt.json ord.{n}")) as f32 }
     fn refr(&self, j: usize, n: &str) -> f32 { self.ord["refr"][j][n].as_f64().unwrap() as f32 }
     /// färgord n (0–2) i frukt j:s vers, och det fjärde ("bananen är gul")
     fn farg(&self, j: usize, n: usize) -> f32 { self.ord["farg"][j][n].as_f64().unwrap() as f32 }
     fn ar(&self, j: usize) -> f32 { self.ord["ar"][j].as_f64().unwrap() as f32 }
+    /// slaget där frukt j landar efter sitt stora hopp: slag 12 i versen (11 i druvornas korta vers, innan refrängens bild), jordgubben på "jättehopp"
+    fn solohopp(&self, j: usize) -> f32 { let k = SOLO[j]; if j == 7 { self.slag(self.o("jattehopp")) + 0.5 } else { self.ds(k, if self.langd(k) < 16. { 11. } else { 12. }) } }
 }
 
 /// en vy som frukten.js V(): kameran d bort, vinkeln v°, dy över målet (x, y, 0)
@@ -74,8 +83,6 @@ const KORG: V = vy(0., 0.3, 1.5, -3., 0.4);
 const KORGN: V = vy(0., 0.42, 1.4, 3., 0.26);
 // högt, ner i skålen: alla frukterna gungar i takt på "Hör musiken? Är du med?"
 const KORGH: V = vy(0., 0.37, 1.4, 0., 0.5);
-/// uppropet i introt: frukt j hoppar till på slag UPPROP + j (slag 7–14, före sången på slag 15)
-const UPPROP: f32 = 7.;
 // tonbottnarna: dansgruppen flyttas ner till y = 0 när den syns (frukten.js hade den 5 upp)
 const GRUPP: V = vy(0., 0.24, 2.35, -5., 0.18);
 // raden: k 0,48 och 5 cm mellan, så att hela raden (2,42 m) ryms i helbilden; grupperna om fyra k 0,62
@@ -143,7 +150,7 @@ impl Frukten {
         let dir = env!("CARGO_MANIFEST_DIR");
         let data = format!("{dir}/data");
         let tj: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(format!("{data}/takt.json")).expect("data/takt.json")).unwrap();
-        let takt = Takt { b: tj["slag"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap() as f32).collect(), d0: tj["d0"].as_f64().unwrap() as f32, ord: tj["ord"].clone() };
+        let takt = Takt { b: tj["slag"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap() as f32).collect(), delar: tj["delar"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap() as f32).collect(), ord: tj["ord"].clone() };
         let sang = tj["sang"].as_f64().unwrap() as f32;
         let mut v = Varld::las(&data);
         let alla = |v: &Varld, n: &str| -> Vec<NodeId> { (0..).map_while(|i| v.finns(&format!("{n} {i}"))).collect() };
@@ -173,14 +180,16 @@ impl Frukten {
         let t = |n: f32| takt.t(n);
         let ny = |t0: f32, fran: V, till: V, vad: Vad| Bild { t0, fran, till, vad, glid: 0 };
         let d0 = takt.d(0);
-        // introt: titeln, ner till skålen efter 2,4 s, uppropet (en frukt per slag), nära på första sångraden, högre vinkel ner i skålen på "Hör musiken?"
+        // introt (32 slag, en bild per två rader): titeln, ner till skålen, nära på "Blå, blå, blå", högt ner i skålen på "Vem gömmer sig där?
+        // Frukten är här!" (uppropet), framifrån på "Gul och röd och grön och lila" (färgerna hoppar), högt igen på "Klappa händerna, ett, två, tre"
         let mut bilder = vec![ny(0., HIMMEL, HIMMEL.mot(0., 0.97, 0.), Vad::Angen),
             Bild { glid: 2, ..ny(2.4, HIMMEL.mot(0., 0.97, 0.), KORG, Vad::Angen) },
-            Bild { glid: 1, ..ny(4.4, KORG, KORG.mot(-8., 0.94, 0.), Vad::Angen) },
             ny(t(d0), KORGN.mot(9., 1., 0.), KORGN.mot(-3., 0.9, 0.), Vad::Angen),
-            ny(t(d0 + 8.), KORGH.mot(-7., 1., 0.), KORGH.mot(6., 0.96, 0.), Vad::Angen)];
+            ny(t(d0 + 8.), KORGH.mot(-7., 1., 0.), KORGH.mot(6., 0.96, 0.), Vad::Angen),
+            ny(t(d0 + 16.), KORG.mot(-10., 1., 0.), KORG.mot(8., 0.92, 0.), Vad::Angen),
+            ny(t(d0 + 24.), KORGH.mot(10., 0.9, 0.), KORGH.mot(-4., 0.84, 0.), Vad::Angen)];
         for (i, &k) in SOLO.iter().enumerate() {
-            let d = takt.d(k);
+            let (d, ds) = (takt.d(k), |x: f32| takt.ds(k, x));
             bilder.push(ny(t(d - 3.), KORGN, KORGN.mot(-10., 0.9, 0.), Vad::Angen));
             // tre bilder per frukt, klipp på radens början (slag 0, 4, 8): helbild där den landar och prickarna kommer, nära på "bananen är gul"
             // (två frukter i bild när kompisen kommer på "också"), vid båge över det texten säger och det stora hoppet (landar på slag 12)
@@ -193,9 +202,9 @@ impl Frukten {
                 Some(p) => { let (xp, hm) = (kompx(i, p), H[i].max(H[p])); let w = BREDD[i] / 2. + xp + BREDD[p] / 2.;
                     let n = vy((xp + (BREDD[p] - BREDD[i]) / 2.) / 2., 0.5 * hm + 0.03, 1.22 * (w * 1.3 / 0.953).max(hm * 1.35 / 0.536), 10. * r, 0.03); (n, n.mot(-8. * r, 0.94, 0.)) }
             };
-            bilder.push(ny(t(d + 4.), n, n2, Vad::Solo(i)));
+            bilder.push(ny(t(ds(4.)), n, n2, Vad::Solo(i)));
             let h = sk(vy(0., 0.36, 2.35, -14. * r, 0.4));
-            bilder.push(ny(t(d + 8.), h, h.mot(22. * r, 0.92, 0.), Vad::Solo(i)));
+            bilder.push(ny(t(ds(8.)), h, h.mot(22. * r, 0.92, 0.), Vad::Solo(i)));
         }
         // refrängen med fyra: helbild rakt framifrån över färgorden, sedan lågt och snett längs raden (annan vinkel, inte samma utsnitt en gång till)
         for (k, g) in [(5, 0), (10, 1)] { let r = if g == 0 { 1. } else { -1. };
@@ -222,11 +231,11 @@ impl Frukten {
         // landar på tonbottnen och efter det stora hoppet, plopp när de landar hemma. Inget fågelkvitter inomhus (granskningen)
         let f = |fil: &str| format!("assets/ljud/effekter/{fil}.m4a");
         let mut lj = vec![serde_json::json!({ "t": 0, "fil": "avsnitt/094-frukten-dansar/sang.m4a", "vol": 1.0 })];
-        for j in 0..8 { lj.push(serde_json::json!({ "t": t(UPPROP + j as f32), "fil": f(&format!("pop/pop-{}", 3 + j % 2)), "vol": 0.1 })); }
+        for j in 0..8 { lj.push(serde_json::json!({ "t": t(d0 + UPPROP + 0.5 * j as f32), "fil": f(&format!("pop/pop-{}", 3 + j % 2)), "vol": 0.1 })); }
         for (i, &k) in SOLO.iter().enumerate() { let d = takt.d(k);
             lj.push(serde_json::json!({ "t": t(d - 2.5), "fil": f("pop/pop-1"), "vol": 0.2 }));
-            lj.push(serde_json::json!({ "t": t(d + 1.), "fil": f(&format!("landa-mjuk/landa-mjuk-{}", 1 + i % 4)), "vol": 0.22 }));
-            let hopp = if i == 7 { takt.slag(takt.o("jattehopp")) + 0.5 } else { d + 12. };
+            lj.push(serde_json::json!({ "t": t(takt.ds(k, 1.)), "fil": f(&format!("landa-mjuk/landa-mjuk-{}", 1 + i % 4)), "vol": 0.22 }));
+            let hopp = takt.solohopp(i);
             lj.push(serde_json::json!({ "t": t(hopp), "fil": f(&format!("landa-mjuk/landa-mjuk-{}", 5 + i % 4)), "vol": 0.3 })); }
         for b in [takt.slag(takt.o("stort_hopp")) + 0.5, takt.d(12) + 12.] { lj.push(serde_json::json!({ "t": t(b), "fil": f("landa-mjuk/landa-mjuk-8"), "vol": 0.35 })); }
         for i in 0..8 { lj.push(serde_json::json!({ "t": t(takt.d(HEM) + 2. + 0.5 * i as f32), "fil": f("pop/pop-2"), "vol": 0.18 })); }
@@ -257,7 +266,7 @@ impl Frukten {
             ut = ut.max(full * mjuk((q + 0.6) / 0.5) * mjuk((1.5 - q) / 0.5));
         }
         let sv = vikt(xb) * (1. - ut) * (1. - strack.min(1.));
-        let p = (xb - tk.d0).rem_euclid(16.); let fas = |a: f32, b: f32| mjuk((p - a) / 0.5) * mjuk((b - p) / 0.5) * fest * (1. - ut);
+        let p = tk.idel(xb); let fas = |a: f32, b: f32| mjuk((p - a) / 0.5) * mjuk((b - p) / 0.5) * fest * (1. - ut);
         let f4 = |k: usize| STIL[stil][k].iter().filter(|(a, b)| b > a).map(|&(a, b)| fas(a, b)).fold(0f32, f32::max) * FEST[i];
         let (steg, studsa, vicka, upp) = (f4(0), f4(1), f4(2), f4(3));
         let dx = 0.34 * h * k * steg * (PI * xb / 2.).sin();
@@ -311,8 +320,10 @@ impl Frukten {
         // frukterna i skålen: hoppar upp ur skålen 2,5 slag före sin del, stannar i luften och flyger sedan upp ur bild (0:18: "more clear one fruit goes up"); faller hem en i taget på halvslagen i del 13, den sista kikar upp
         let (d0, dh) = (tk.d(0), tk.d(HEM));
         let hej = tk.o("hej_da");
-        // alla gungar lite i takt i skålen (skålen själv står still), mer på "Hör musiken? Är du med?" (slag 8–13 i del 0), och stilla när de somnar
-        let gung = (0.02 + 0.05 * mjuk((sl - d0 - 8.) / 0.5) * mjuk((d0 + 13. - sl) / 0.5)) * mjuk((t - 4.4) / 1.) * (1. - mjuk((t - hej) / 2.));
+        // alla gungar lite i takt i skålen (skålen själv står still), mer på "ingen frukt vill sitta stilla" och "frukten dansar, kom och se"
+        // (slag 20–24 och 28–32 i del 0), och stilla när de somnar
+        let mer = |a: f32, b: f32| mjuk((sl - d0 - a) / 0.5) * mjuk((d0 + b - sl) / 0.5);
+        let gung = (0.02 + 0.05 * (mer(20., 24.) + mer(28., 32.))) * mjuk((t - 4.4) / 1.) * (1. - mjuk((t - hej) / 2.));
         for (j, (id, p0, dn)) in self.i_skalen.iter().enumerate() { let (id, p0) = (*id, *p0);
             let d = tk.d(SOLO[j]); let (a, b1, b2, z) = (tk.t(d - 2.5), tk.t(d - 2.), tk.t(d - 0.75), tk.t(d)); let (ha, hz) = (tk.t(dh + 1. + 0.5 * j as f32), tk.t(dh + 2. + 0.5 * j as f32));
             let mut p = p0 + vec3(0., 0.004 * gung / 0.02 * (PI * u).sin(), 0.);
@@ -329,9 +340,13 @@ impl Frukten {
                 else if t >= ha { let q = (t - ha) / (hz - ha); p.y += 0.8 * (1. - q * q); true } else { false };
             if j == 7 { let k = tk.o("kikar"); p.y += 0.06 * mjuk((t - k) / 0.35) * mjuk((k + 2.2 - t) / 0.4); }
             if t < a {
-                // introt: uppropet, en frukt per slag i sångens ordning (gul, röd, orange, lila, grön …), sedan "vem hoppar upp om en sekund?": tre kikar upp fort
-                if sl < d0 { lagg(hopp(UPPROP + 1. + j as f32, 0.075, 1.), &mut p, &mut sx, &mut sy); }
-                else if let Some(n) = [3usize, 6, 1].iter().position(|&v| v == j) { lagg(hopp(d0 + 5. + n as f32, 0.05, 0.6), &mut p, &mut sx, &mut sy); }
+                // introt: "Vem gömmer sig där?" tre kikar upp fort, "Frukten är här!" uppropet (en frukt per halvslag i sångens ordning),
+                // "Gul och röd och grön och lila" frukterna i den färgen, "ett, två, tre" alla tre gånger
+                if let Some(n) = [3usize, 6, 1].iter().position(|&v| v == j) { lagg(hopp(d0 + 9. + n as f32, 0.05, 0.6), &mut p, &mut sx, &mut sy); }
+                lagg(hopp(d0 + UPPROP + 0.5 + 0.5 * j as f32, 0.075, 0.9), &mut p, &mut sx, &mut sy);
+                for (n, vem) in [&[0usize, 6][..], &[1, 7], &[4, 5], &[3]].iter().enumerate() {
+                    if vem.contains(&j) { lagg(hopp(tk.slag(tk.ord["intro_farg"][n].as_f64().unwrap() as f32) + 0.5, 0.07, 0.7), &mut p, &mut sx, &mut sy); } }
+                for n in 0..3 { lagg(hopp(tk.slag(tk.ord["klapp"][n].as_f64().unwrap() as f32) + 0.4, 0.04, 0.45), &mut p, &mut sx, &mut sy); }
             }
             if t >= hz { lagg(hopp(dh + 2. + 0.5 * j as f32, 0., 1.), &mut p, &mut sx, &mut sy); }   // landar hemma: platt en kort stund
             // hej då: alla hoppar till en i taget, sedan blundar de en i taget på slagen och vilar
@@ -349,15 +364,15 @@ impl Frukten {
         // landningar som får dammpuffar: (tid, x, bredd, styrka)
         let mut land: Vec<(f32, f32, f32, f32)> = vec![];
         match b.vad {
-            Vad::Solo(j) => { farg = ton(j); let d = tk.d(SOLO[j]); let q = sl - d;
-                let hopp = if j == 7 { tk.slag(tk.o("jattehopp")) + 0.5 } else { d + 12. };
+            Vad::Solo(j) => { farg = ton(j); let k = SOLO[j]; let q = tk.idel(sl);
+                let hopp = tk.solohopp(j);
                 let ar = tk.slag(tk.ar(j)) + 0.5;   // ett glatt skutt med toppen på färgordet i "bananen är gul"
                 self.dansa(&mut s, j, j, t, 0., 1., &[hopp], &[ar], 0., 1.);
                 // faller in uppifrån och landar på slag 2 (andra färgordet): sträckt i fallet, platt i landningen
                 { let n = &mut s[self.dans[j].id];
                     if q < 1. { n.position.y = 1.1 * (1. - q * q); n.scale = vec3(1. - 0.05 * q, 1. + 0.08 * q, 1.); }
                     else if q < 2. { let v = stot(q - 1., 0.08); n.scale.x *= 1. + 0.1 * v; n.scale.y *= 1. - 0.13 * v; } }
-                land.push((tk.t(d + 1.), 0., BREDD[j], H[j] / 0.57)); land.push((tk.t(hopp), 0., BREDD[j], 1.2 * H[j] / 0.57));
+                land.push((tk.t(tk.ds(k, 1.)), 0., BREDD[j], H[j] / 0.57)); land.push((tk.t(hopp), 0., BREDD[j], 1.2 * H[j] / 0.57));
                 // prickarna: en per färgord ("gul, gul, gul" = en, två, tre), i en båge över frukten. De pulserar ihop på "bananen är gul" och lite på varje slag
                 let (pf, y0) = (hex(PRICK[FARG[j]]), 0.3 + 0.7 * H[j]);   // lågt nog, men över ananasens blad att hela prickarna syns i helbilden
                 for (n, &id) in self.prickar.iter().enumerate() {
@@ -371,7 +386,7 @@ impl Frukten {
                     let (qi, qu) = ((q - 4.).min(1.), ((q - 7.2) / 0.8).clamp(0., 1.)); let n = &mut s[self.dans[k].id];
                     n.position.x += 1.6 * (1. - qi) + 1.8 * qu * qu; n.position.y += 0.3 * (PI * qi).sin() + 0.3 * (PI * qu).sin();
                     let v = stot(q - 5., 0.08); n.scale.x *= 1. + 0.1 * v; n.scale.y *= 1. - 0.13 * v;
-                    land.push((tk.t(d + 5.), kompx(j, k), BREDD[k], 0.8 * H[k] / 0.57));
+                    land.push((tk.t(tk.ds(SOLO[j], 5.)), kompx(j, k), BREDD[k], 0.8 * H[k] / 0.57));
                 }
             }
             Vad::Grupp(_) | Vad::Alla => {

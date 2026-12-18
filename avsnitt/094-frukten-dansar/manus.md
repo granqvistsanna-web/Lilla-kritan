@@ -59,6 +59,9 @@ Sanna 2026-12-18: *"polish and improve this video. some cuts and motion looks ja
 
 ## Sången
 
+**Tagning 2 (2026-12-18 kl. 15.20, Sångförslag v2):** `sang.m4a`, 2:55. Den gamla tagningen ligger i `aldre/sang-v1.m4a`. Samma takt (89 slag/min, slagen på samma tider), men delarna har flyttats: instrumentala introt är 7 slag, introt sjungs på slag 7–39 (32 slag, två strofer), bananen, äpplet och apelsinen börjar 8 slag senare (slag 39, 55, 71), och **druvornas vers är bara 8 slag** (87–95, sjungs dubbelt så fort). Från refrängen (slag 95, 1:05) ligger allt som i tagning 1. Delarnas början står i `fframes/data/takt.json` (`delar`), och `video.rs` räknar varje vers som 16 slag (`ds()`), så druvornas vers går dubbelt så fort. Introt i bild: *Blå, blå, blå* nära skålen, *Vem gömmer sig där?* tre kikar upp, *Frukten är här!* uppropet, *Gul och röd och grön och lila* hoppar frukterna i den färgen, *Klappa händerna, ett, två, tre* hoppar alla tre gånger.
+
+
 Suno 2026-12-18: R&B, 88 slag/min i prompten (librosa mäter ca 86: halvslag 0,34 s, `storyboard/sang-slag.txt`, 516 halvslag, första 0,53 s). Instrumentalt intro 0–11 s. Radernas tider följer med i filens textspår (`ffmpeg -i sang.m4a -map 0:s:0 rader.srt`), och whisper hör samma tider.
 
 Stil: *Swedish children's song, gentle R&B groove, warm soulful female vocal with a playful smile, smooth Rhodes piano, soft finger snaps, round mellow bass, laid-back swing, 88 BPM, major key, catchy repetitive hook, clear diction, fun toddler sing-along*
