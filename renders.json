@@ -1,5 +1,5 @@
 {
- "at": 1797604509,
+ "at": 1797604708,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797601972,
    "start": 1797602303,
    "slut": 1797602336,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797602012,
-   "start": 1797602012,
-   "slut": 1797602292,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797604156,
-   "start": 1797604156
+   "start": 1797604156,
+   "slut": 1797604707,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
