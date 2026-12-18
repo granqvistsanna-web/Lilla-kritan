@@ -2160,9 +2160,11 @@
   "duration": 21.8,
   "rendered": "2026-12-13 20:19 (utan flaggan)",
   "file": "produktion/youtube/shorts/gissa/arstider/sol/sol-liggande.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Gissa sol 16:9",
-  "approved": 1797194465829
+  "approved": 1797194465829,
+  "publish": "2027-01-09",
+  "youtube": "https://youtu.be/f70OCXvMrUo"
  },
  "GA-lov-16x9": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/GA-lov-16x9-1213-2020.mp4",
