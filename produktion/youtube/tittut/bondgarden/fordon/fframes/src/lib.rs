@@ -1,0 +1,435 @@
+//! Tittut med fordonen i sandlådan, i fframes (2026-12-18). Sandlådan är Kritans musik-uppställningen (085:s), byggd i three.js
+//! (../sandladan/sandladan.js) och exporterad till data/ med produktion/fframes-bok/exportera-scen.mjs; ängen används aldrig mer
+//! (Sanna 2026-12-18: "never use this bg. use the set up of kritans musik rather. maybe sand låda").
+//! Leken (Sanna 2026-12-18: "show one fordon and then it will hide. but we wont see where it drives so its more suprising"):
+//! ett fordon i taget kör in och tutar, kör ut ur bild ("Borta!"), sedan står alla tre gömställena i bild och barnet letar:
+//! traktorn bakom klosstornet, grävskopan bakom sandhögen (en kik i hinken först), lastbilen i hinken. Finalen "Så nära!", namnen, hej då.
+//! Fordonen är riggar i 3D (varje del ett urklipp, hjulen vrids, armen och flaket har sina vridpunkter) som Rust flyttar efter namn.
+//! Repliker: ../rost.txt (assets/ljud/roster/tittut/fordon-sand). Inget går genom något: vägarna går runt klossarna, högen och hinken.
+use fframes::three_d::*;
+use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video, svgr};
+use kritan::bild::{self, v};
+use kritan::kamera::{Kam, Kamera, V3, VyVal};
+use kritan::ljud::{self, Ljud};
+use kritan::ljus::hex;
+use kritan::varld::Varld;
+use serde_json::{Value, json};
+use std::collections::HashMap;
+use std::f64::consts::PI;
+
+pub const WIDTH: usize = 1920;
+pub const HEIGHT: usize = 1080;
+const FPS: usize = 30;
+
+const RM: &str = "assets/ljud/roster/tittut/fordon-sand";
+/// sandlådans mark (bok-parm.js SIDA) och gömställena (sandladan.js GOM), vägen där fordonen kör (z)
+const Y0: f64 = 0.075;
+const HOG: [f64; 2] = [0.02, -0.02];
+/// grävskopans gömställe: bakom sandhögen (högen når z −0,26)
+const BAKOM: f64 = -0.36;
+const VAG: f64 = 0.3;
+/// canvasens filter i index.html (saturate(1.14) contrast(1.06)) som en färgmatris
+const GRADERING: &str = "1.1768 -0.1061 -0.0107 0 -0.03  -0.0316 1.1023 -0.0107 0 -0.03  -0.0316 -0.1061 1.1977 0 -0.03  0 0 0 1 0";
+
+// ---------- hjälpare ----------
+fn clamp(k: f64) -> f64 { k.clamp(0., 1.) }
+fn lerp(a: f64, b: f64, k: f64) -> f64 { a + (b - a) * k }
+fn mjuk(k: f64) -> f64 { let k = clamp(k); k * k * (3. - 2. * k) }
+fn del(a: f64, b: f64, t: f64) -> f64 { clamp((t - a) / (b - a)) }
+/// poppar upp med en liten översväng (0 → 1,1 → 1)
+fn studs(k: f64) -> f64 { if k <= 0. { 0. } else if k >= 1. { 1. } else { let k = k - 1.; 1. + 2.7 * k * k * k + 1.7 * k * k } }
+/// vinkel till (−π, π]
+fn varv(a: f64) -> f64 { (a + PI).rem_euclid(2. * PI) - PI }
+/// titeln börjar poppa (s)
+const TITEL_T: f64 = 0.3;
+/// nyckelbilder [(t, v)]: mjukt mellan två, stilla före första och efter sista
+fn spar(k: &[(f64, f64)], t: f64) -> f64 {
+    if k.is_empty() { return 0.; }
+    if t <= k[0].0 { return k[0].1; }
+    // korta steg (kurvornas täta punkter) rakt, längre mjukt in och ut
+    for i in 1..k.len() { if t < k[i].0 { let u = del(k[i - 1].0, k[i].0, t); return lerp(k[i - 1].1, k[i].1, if k[i].0 - k[i - 1].0 < 0.15 { u } else { mjuk(u) }); } }
+    k[k.len() - 1].1
+}
+/// en dämpad svängning som börjar vid t0
+fn svang(t: f64, t0: f64, f: f64, d: f64) -> f64 { if t < t0 { 0. } else { (2. * PI * f * (t - t0)).sin() * (-d * (t - t0)).exp() } }
+fn v3(x: f64, y: f64, z: f64) -> Vec3 { vec3(x as f32, y as f32, z as f32) }
+
+
+// ---------- fordonen: riggarna i scen.glb (sandladan.js RIGG). Spåren är nyckelbilder i meter och grader ----------
+struct Fordon {
+    g: NodeId, sk: NodeId, hjul: Vec<(NodeId, f64)>, arm: Option<NodeId>, skopa: Option<NodeId>,
+    x: Vec<(f64, f64)>, z: Vec<(f64, f64)>, y: Vec<(f64, f64)>, armv: Vec<(f64, f64)>, vand: Vec<(f64, bool)>,
+    gung: Vec<f64>, tut: Vec<f64>,
+    /// när den backar (fronten pekar bort från färdriktningen)
+    backa: Vec<(f64, f64)>,
+    /// räknat i forbered(): riktning (rad runt y) och körd sträcka per bildruta
+    rikt: Vec<f64>, odo: Vec<f64>,
+    sk_rot: Quat,
+}
+impl Fordon {
+    /// r: hjulens radie i px (riggen) och meter per px (höjden / (mark − topp))
+    fn new(v: &Varld, namn: &str, hjul_r: &[f64], e: f64) -> Self {
+        let n = |d: &str| v.finns(&format!("{namn} {d}"));
+        Fordon {
+            g: v.hitta(namn), sk: v.hitta(&format!("{namn} skugga")),
+            hjul: hjul_r.iter().enumerate().map(|(i, r)| (v.hitta(&format!("{namn} hjul {i}")), r * e)).collect(),
+            arm: n("arm"), skopa: n("skopa"),
+            x: vec![(0., -3.)], z: vec![(0., VAG)], y: vec![(0., 0.)], armv: vec![(0., 0.)], vand: vec![(0., false)], gung: vec![], tut: vec![],
+            backa: vec![], rikt: vec![], odo: vec![], sk_rot: v.scen[v.hitta(&format!("{namn} skugga"))].rotation,
+        }
+    }
+    fn pos(&self, t: f64) -> (f64, f64) { (spar(&self.x, t), spar(&self.z, t)) }
+    /// flyttar fordonet direkt (utom bild): x, z, lyft och vändning
+    fn hopp(&mut self, t: f64, x: f64, z: f64, y: f64, vand: bool) {
+        let (a, b) = self.pos(t - 0.001); let c = spar(&self.y, t - 0.001);
+        self.x.extend([(t - 0.001, a), (t, x)]); self.z.extend([(t - 0.001, b), (t, z)]); self.y.extend([(t - 0.001, c), (t, y)]); self.vand.push((t, vand));
+    }
+    /// kör till (x1, z1) med farten v (m/s); ger tiden då den är framme
+    fn kor(&mut self, t0: f64, x1: f64, z1: f64, v: f64) -> f64 {
+        let (x0, z0) = self.pos(t0);
+        let t1 = t0 + (0.5f64).max((x1 - x0).hypot(z1 - z0) / v);
+        self.x.extend([(t0, x0), (t1, x1)]); self.z.extend([(t0, z0), (t1, z1)]);
+        t1
+    }
+    /// kör en mjuk kurva (Catmull-Rom) genom punkterna med farten v, långsamt i början och slutet; ger tiden då den är framme
+    fn kurva(&mut self, t0: f64, pts: &[(f64, f64)], v: f64) -> f64 {
+        let mut p = vec![self.pos(t0)]; p.extend_from_slice(pts);
+        let mut q = vec![p[0]];
+        for i in 0..p.len() - 1 {
+            let (a, b, c, d) = (p[i.saturating_sub(1)], p[i], p[i + 1], p[(i + 2).min(p.len() - 1)]);
+            for k in 1..=24 { let u = k as f64 / 24.;
+                let cr = |a: f64, b: f64, c: f64, d: f64| 0.5 * (2. * b + (c - a) * u + (2. * a - 5. * b + 4. * c - d) * u * u + (3. * b - a - 3. * c + d) * u * u * u);
+                q.push((cr(a.0, b.0, c.0, d.0), cr(a.1, b.1, c.1, d.1))); }
+        }
+        let mut l = vec![0.]; for w in q.windows(2) { l.push(l.last().unwrap() + (w[1].0 - w[0].0).hypot(w[1].1 - w[0].1)); }
+        let (tot, dur) = (*l.last().unwrap(), (*l.last().unwrap() / v).max(0.5));
+        for (pt, li) in q.iter().zip(&l) { let tt = t0 + 0.002 + dur * (1. - 2. * li / tot).clamp(-1., 1.).acos() / PI; self.x.push((tt, pt.0)); self.z.push((tt, pt.1)); }
+        t0 + dur
+    }
+    /// tar bort fordonet ur världen vid t (spåret efter t stryks)
+    fn bort(&mut self, t: f64) {
+        let (x, z) = self.pos(t);
+        self.x.retain(|k| k.0 < t); self.z.retain(|k| k.0 < t);
+        self.x.extend([(t, x), (t + 0.001, -3.)]); self.z.extend([(t, z), (t + 0.001, VAG)]);
+    }
+    /// första tiden mellan t0 och t1 då fordonet är utanför |x| > grans
+    fn nar_ut(&self, t0: f64, t1: f64, grans: f64) -> f64 { let mut t = t0; while t < t1 { if self.pos(t).0.abs() > grans { return t; } t += 0.02; } t1 }
+    /// riktningen följer färdriktningen (vänder i kurvorna, backar baklänges) och sträckan driver hjulen
+    fn forbered(&mut self, langd: f64) {
+        let dt = 1. / FPS as f64;
+        let mut vand = self.vand.clone(); vand.sort_by(|a, b| a.0.total_cmp(&b.0));
+        let (mut h, mut s, mut vi) = (0., 0., 0);
+        for i in 0..=((langd * FPS as f64) as usize + 2) {
+            let t = i as f64 * dt;
+            while vi < vand.len() && vand[vi].0 <= t { h = if vand[vi].1 { PI } else { 0. }; vi += 1; }
+            let ((x0, z0), (x1, z1)) = (self.pos(t - dt / 2.), self.pos(t + dt / 2.));
+            let d = (x1 - x0).hypot(z1 - z0);
+            if d / dt > 0.03 && d / dt < 4. {
+                let back = self.backa.iter().any(|&(a, b)| t >= a && t <= b);
+                let m = (-(z1 - z0)).atan2(x1 - x0) + if back { PI } else { 0. };
+                h += varv(m - h) * (dt * 9.).min(1.);
+                s += if back { -d } else { d };
+            }
+            self.rikt.push(h); self.odo.push(s);
+        }
+    }
+    fn lyft(&mut self, t0: f64, t1: f64, y: f64) { let a = spar(&self.y, t0); self.y.extend([(t0, a), (t1, y)]); }
+    fn arm(&mut self, t0: f64, t1: f64, grader: f64) { let a = spar(&self.armv, t0); self.armv.extend([(t0, a), (t1, grader)]); }
+
+    fn satt(&self, s: &mut Scene, t: f64) {
+        let (x, z) = self.pos(t);
+        let syns = x > -2.5 && x < 2.5;
+        s[self.g].visible = syns; s[self.sk].visible = false;
+        if !syns { return; }
+        let y = spar(&self.y, t);
+        let i = ((t * FPS as f64).round() as usize).min(self.rikt.len() - 1);
+        let (h, od) = (self.rikt[i], self.odo[i]);
+        let fart = ((self.pos(t + 0.02).0 - self.pos(t - 0.02).0).hypot(self.pos(t + 0.02).1 - self.pos(t - 0.02).1) / 0.04 / 0.3).min(1.);
+        let mut dy = fart * 0.0012 * (t * 38.).sin();
+        let mut rot = 0.;
+        for &t0 in &self.gung { if t >= t0 && t < t0 + 1.4 { rot += 2.6 * (-3. * (t - t0)).exp() * ((t - t0) * 9.).sin(); } }
+        for &t0 in &self.tut { if t >= t0 && t < t0 + 0.5 { dy += 0.01 * (PI * (t - t0) / 0.5).sin(); } }
+        s[self.g].position = v3(x, Y0 + y + dy, z);
+        // riktningen runt y (3D-leksakerna svänger och vänder), lite gung runt sin egen längdaxel
+        s[self.g].rotation = Quat::from_rotation_y(h as f32) * Quat::from_rotation_z((rot.to_radians() * 0.4) as f32);
+        for &(id, r) in &self.hjul { s[id].rotation = Quat::from_rotation_z((-od / r) as f32); }
+        if let Some(a) = self.arm { s[a].rotation = Quat::from_rotation_z(spar(&self.armv, t).to_radians() as f32); }
+        // skuggan på marken: tonar bort när fordonet är under sanden
+        s[self.sk].visible = y > -0.04;
+        s[self.sk].position = v3(x, Y0 + 0.0009, z + 0.006);
+        s[self.sk].rotation = Quat::from_rotation_y(h as f32) * self.sk_rot;
+        let k = clamp(1. + y / 0.04) as f32; s[self.sk].scale = vec3(k, 1., k);
+    }
+}
+
+
+/// tidslinjen medan den byggs: ljuden (window.LJUD-formen) och replikernas längder
+struct Bygg { ljud: Vec<Value>, langd: HashMap<String, f64>, tur: HashMap<String, u32> }
+impl Bygg {
+    fn sag(&mut self, t: f64, n: &str) -> f64 { self.ljud.push(json!({ "t": t, "fil": format!("{RM}/{n}.m4a"), "vol": 2.5 })); t + self.langd[n] }
+    fn fx(&mut self, t: f64, n: &str, vol: f64, extra: Value) {
+        let antal = match n { "tuta-tut" => 5, "brum" => 7, "hopp-mjuk" => 6, "tuff-tuff" | "sand" | "studs" | "pop" | "glitter" | "swoosh" | "skrrrrt-lang" | "duns" => 4, "skrammel" | "glimt" | "rull" => 2, _ => 1 };
+        let k = self.tur.entry(n.into()).or_insert(0);
+        *k = *k % antal + 1;
+        let mut c = json!({ "t": t, "fil": format!("assets/ljud/effekter/{n}/{n}-{k}.m4a"), "vol": vol });
+        if let Value::Object(m) = extra { for (a, b) in m { c[a.as_str()] = b; } }
+        self.ljud.push(c);
+    }
+    /// leksakstutan, en ton per fordon (Sanna 2026-12-18: den förra lät som en fågel)
+    fn tut(&mut self, t: f64, nr: usize, vol: f64) { self.ljud.push(json!({ "t": t, "fil": format!("assets/ljud/effekter/leksakstut/leksakstut-{}.m4a", nr + 1), "vol": vol })); }
+    fn motor(&mut self, t0: f64, t1: f64, n: &str, vol: f64) { self.fx(t0, n, vol, json!({ "loop": true, "langd": t1 - t0, "fade": 0.4 })); }
+}
+
+const ANDAS: f64 = 0.45;
+/// när "ut" börjar i tittut-tagningarna (energin, 2026-12-18)
+const UT: [f64; 4] = [0.2, 0.22, 0.22, 0.24];
+
+pub struct Tittut {
+    rot: String,
+    ljud: Vec<Ljud>,
+    duration: f64,
+    scen: Scene,
+    renderer: Renderer,
+    kam: Vec<Kam>,
+    f: [Fordon; 3],
+    hog: NodeId, hink: NodeId, cirkel: NodeId, klump: NodeId, skopa: NodeId,
+    hink_rot: Quat, cirkel_rot: Quat, hog_skala: Vec3,
+    bukt: Vec<f64>, vicka: Vec<f64>, rulla: Vec<f64>,
+    klump_t: [f64; 2], skaka: [f64; 2],
+    /// titeln i himlen: bokstävernas noder och höjd
+    bokstaver: Vec<(NodeId, f32)>,
+    /// när kritringen börjar
+    iris: f64,
+}
+impl std::fmt::Debug for Tittut { fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { f.write_str("Tittut") } }
+
+/// en vy runt målet (x, y, z): avstånd d, vinkel v grader, kameran dy över målet (085:s V())
+fn vy(x: f64, y: f64, d: f64, v: f64, dy: f64, z: f64) -> impl Fn(Option<V3>) -> ([f64; 3], [f64; 3], f64) {
+    move |_| { let a = v.to_radians(); ([x + d * a.sin(), y + dy, z + d * a.cos()], [x, y, z], 30.) }
+}
+
+impl Tittut {
+    pub fn new() -> Self {
+        let dir = env!("CARGO_MANIFEST_DIR");
+        let rot = std::fs::canonicalize(format!("{dir}/../../../../../..")).unwrap().to_string_lossy().into_owned();
+        let data = format!("{dir}/data");
+        let mut b = Bygg { ljud: vec![], langd: HashMap::new(), tur: HashMap::new() };
+        for l in std::fs::read_to_string(format!("{dir}/../rost.txt")).unwrap().lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
+            let n = l.split_whitespace().next().unwrap();
+            b.langd.insert(n.into(), ljud::probe(&format!("{rot}/{RM}/{n}.m4a")).0);
+        }
+
+        // världen: sandlådan och riggarna
+        let mut vl = Varld::las(&data);
+        if let Some(bg) = vl.json["bakgrund"].as_str() { vl.scen.background = Background::Color(hex(bg)); }
+        let traktor = Fordon::new(&vl, "traktor", &[0.068, 0.068, 0.046, 0.046], 1.);   // trä-leksakerna (produktion/sculta/fordon-tra/rigg.json), radie i m
+        let mut grav = Fordon::new(&vl, "gravskopa", &[0.05; 4], 1.);
+        let tipp = Fordon::new(&vl, "lastbil", &[0.045; 6], 1.);
+        grav.armv = vec![(0., 0.)];
+        let (hog, hink, cirkel, klump) = (vl.hitta("sandhögen"), vl.hitta("hinken"), vl.hitta("cirkel"), vl.hitta("sandklump"));
+        let skopa = grav.skopa.unwrap();
+        let (hink_rot, cirkel_rot, hog_skala) = (vl.scen[hink].rotation, vl.scen[cirkel].rotation, vl.scen[hog].scale);
+        let mut f = [traktor, grav, tipp];
+
+        // kameran: vyerna (meter), klipp och glid
+        let mut k = Kamera::ny(|_| 0., |_, _| 0., false);
+        k.lagg("himmel", vy(0.0, 1.22, 1.5, 0., 0., -0.55));   // titeln (sandladan.js TITEL)
+        k.lagg("hel", vy(0.05, 0.27, 2.3, -3., -0.02, 0.));
+        k.lagg("vag", vy(0.0, 0.16, 0.95, 4., 0.01, VAG));
+        k.lagg("torn", vy(-0.9, 0.2, 1.15, 6., 0., 0.));
+        k.lagg("hog", vy(0.3, 0.18, 1.1, -4., 0., 0.05));   // högen och luckan till höger där grävskopan kikar fram
+        k.lagg("hink", vy(0.87, 0.19, 1.1, -6., 0., 0.));
+        k.lagg("nara", vy(-0.1, 0.12, 0.75, 8., 0., VAG));
+        k.lagg("rad", vy(0.0, 0.19, 1.35, 3., 0., VAG));
+        let klipp = |k: &mut Kamera, t: f64, n: &str| k.vy(t, n, None, VyVal::default());
+
+        // introt som i Kritans musik (Sanna 2026-12-18: tittut-kortet arkiverat): titeln i himlen bokstav för bokstav, sedan åker kameran ner i sandlådan
+        let bokstaver: Vec<(NodeId, f32)> = (0..40).map_while(|i| vl.finns(&format!("bokstav {i}"))).map(|id| (id, vl.scen[id].position.y)).collect();
+        for j in 0..bokstaver.len() { if j % 2 == 0 { b.fx(TITEL_T + 0.06 * j as f64 + 0.05, "pop", 0.14, json!({})); } }
+        klipp(&mut k, 0., "himmel");
+        k.glid(2.7, 2.4, "hel", None); b.fx(2.75, "swoosh", 0.45, json!({}));
+        let mut t = b.sag(5.3, "hej-1") + 0.7;
+
+        let (mut bukt, mut vicka, mut rulla) = (vec![], vec![], vec![]);
+        let (mut klump_t, mut skaka) = ([f64::MAX, f64::MAX], [0., 0.]);
+        let ljud_sort = ["tuff-tuff", "skrammel", "brum"];
+        let plats = ["torn", "hog", "hink"];
+        for nr in 0..3 {
+            let n = nr + 1;
+            let ls = ljud_sort[nr];
+            // 1. fordonet kör in på vägen och stannar mitt i bild, tutar. "Där är traktorn!"
+            klipp(&mut k, t, "vag");
+            f[nr].hopp(t - 0.05, -1.3, 0.22, 0., false);
+            let a = f[nr].kurva(t + 0.2, &[(-0.55, 0.45), (-0.15, VAG + 0.02), (0.0, VAG)], 0.5); b.motor(t + 0.2, a, ls, 0.35); f[nr].gung.push(a);
+            f[nr].tut.push(a + 0.35); b.tut(a + 0.35, nr, 0.8);
+            let e = b.sag(a + 1.0, &format!("dar-{n}")) + 0.35;
+            // 2. den svänger och kör ut ur bild, kameran står kvar, vi ser inte vart. "Borta!" först när den är ute (Sanna 2026-12-18)
+            let ut: &[(f64, f64)] = if nr == 1 { &[(0.3, 0.42), (0.38, 0.6), (0.1, 0.68), (-0.35, 0.52), (-1.5, 0.35)] } else { &[(0.45, 0.4), (1.0, 0.27), (1.6, 0.15)] };
+            let d1 = f[nr].kurva(e, ut, 0.55); b.motor(e, d1 + 0.3, ls, 0.32);
+            let be = b.sag(f[nr].nar_ut(e, d1, 0.8) + 0.3, &format!("borta-{n}"));
+            let hel = be + 0.6;
+            // 3. helbild: alla tre gömställena. Fordonet står redan gömt; efter en stund en ledtråd därifrån
+            klipp(&mut k, hel, "hel");
+            let c0 = hel + 1.1;
+            match nr {
+                0 => { f[0].hopp(hel - 0.02, -0.7, -0.3, 0., false);                                  // bakom tornet
+                       f[0].x.extend([(c0, -0.7), (c0 + 0.5, -0.94), (c0 + 1.1, -0.94), (c0 + 1.5, -0.7)]); f[0].backa.push((c0, c0 + 0.5)); vicka.push(c0 + 0.3);
+                       b.fx(c0, "tuff-tuff", 0.45, json!({ "langd": 1.4, "fade": 0.4 })); }
+                1 => { f[1].hopp(hel - 0.02, HOG[0] + 0.02, BAKOM, 0., false);   // bakom sandhögen (Sanna: "inte under sanden, bakom en sandhög")
+                       f[1].arm(c0, c0 + 0.4, 45.); f[1].arm(c0 + 0.9, c0 + 1.3, 0.); b.fx(c0, "grav", 0.5, json!({})); }
+                _ => { f[2].hopp(hel - 0.02, 0.87, -0.09, 0.03, true);   // hytten innanför hinkens botten (x 0,68)                                     // i hinken, backat in
+                       f[2].x.extend([(c0, 0.87), (c0 + 0.5, 1.0), (c0 + 1.1, 1.0), (c0 + 1.5, 0.87)]); f[2].backa.push((c0, c0 + 0.5)); b.fx(c0, "pip", 0.4, json!({})); b.fx(c0 + 1.1, "pip", 0.35, json!({})); }
+            }
+            let mut q = b.sag(c0 + 1.8, &format!("var-{n}")) + 0.3;
+            // runda 2: en kik i hinken först. "I hinken?" Hinken vickar, inget där. "Nej, inte där!" Sedan rör sig sanden
+            if nr == 1 {
+                k.glid(q, 1.3, "hink", None);
+                rulla.push(q + 1.4);   // hinken vickar när Malin tittar i den
+                let fe = b.sag(q + 1.4, "fraga-2a"); b.fx(q + 1.5, "studs", 0.3, json!({}));
+                q = b.sag(fe + 0.9, "nej-1") + 0.2;
+                f[1].arm(q, q + 0.4, 45.); f[1].arm(q + 0.9, q + 1.3, 0.); b.fx(q, "grav", 0.5, json!({}));   // armen sticker upp bakom högen
+                q += 1.3;
+            }
+            // 4. kameran glider till gömstället, frågan, en liten ledtråd i pausen
+            k.glid(q, 1.3, plats[nr], None);
+            let fe = b.sag(q + 1.4, &format!("fraga-{n}"));
+            let l0 = fe + 0.15;
+            match nr {
+                0 => { f[0].x.extend([(l0, -0.7), (l0 + 0.4, -0.86), (l0 + 0.8, -0.7)]); f[0].backa.push((l0, l0 + 0.4)); vicka.push(l0 + 0.2); b.fx(l0, "tuff-tuff", 0.4, json!({ "langd": 0.9, "fade": 0.3 })); }
+                1 => { f[1].arm(l0, l0 + 0.3, 30.); f[1].arm(l0 + 0.6, l0 + 0.9, 0.); b.fx(l0, "sand", 0.5, json!({})); }
+                _ => { rulla.push(l0 + 0.1); b.fx(l0, "brum", 0.35, json!({ "langd": 0.9, "fade": 0.3 })); }
+            }
+            // 5. "Tittut!": fordonet kommer fram på "ut"
+            let t_ut = l0 + 1.4;
+            let tittut = format!("tittut-{n}");
+            let f0 = t_ut - UT[nr];
+            b.sag(f0, &tittut);
+            let fram = match nr {
+                // vänster om tornet bakom trekanten (inget i vägen), fram mot vägen, in framför tornet
+                0 => { let a = f[0].kurva(t_ut - 0.4, &[(-1.0, -0.33), (-1.27, -0.12), (-1.24, 0.17), (-0.98, 0.3), (-0.7, 0.3)], 0.8);   // vänder bakom tornet och kör runt trekanten fram
+                       f[0].gung.push(a); b.fx(t_ut - 0.4, "tuff-tuff", 0.55, json!({ "langd": a - t_ut + 0.4, "fade": 0.3 })); (a - 0.7).max(t_ut + 0.4) }
+                // backar fram bakom högen till höger (mellan högen och hinken, bakom båda) med armen uppe och sand på skopan
+                1 => { f[1].x.extend([(t_ut - 0.3, HOG[0] + 0.02), (t_ut + 0.35, 0.44)]); f[1].arm(t_ut - 0.3, t_ut + 0.1, 35.); klump_t = [t_ut - 0.3, f64::MAX];
+                       b.fx(t_ut - 0.25, "sand", 0.8, json!({})); b.fx(t_ut - 0.1, "grav", 0.6, json!({})); f[1].gung.push(t_ut + 0.35); t_ut + 0.4 }
+                // backar ut ur hinken, flaket först
+                _ => { f[2].x.extend([(t_ut - 0.3, 0.87), (t_ut + 0.3, 1.38)]); f[2].lyft(t_ut - 0.1, t_ut + 0.2, 0.); f[2].backa.push((t_ut - 0.3, t_ut + 0.3)); f[2].gung.push(t_ut + 0.3); b.fx(t_ut - 0.3, "brum", 0.5, json!({ "langd": 0.8 })); rulla.push(t_ut - 0.2); t_ut + 0.35 }   // ner på sanden när den kommit ut
+            };
+            let mut s = b.sag(fram.max(f0 + b.langd[&tittut]) + 0.25, &format!("dar-ar-du-{n}"));
+            f[nr].tut.push(s + 0.2); b.tut(s + 0.2, nr, 0.8);
+            s += 0.8;
+            if nr == 1 {   // "Sand på skopan!": skopan skakar, sanden faller, armen ner
+                s = b.sag(s, "busig-1") + 0.2;
+                skaka = [s, s + 1.0]; klump_t[1] = s + 0.35; b.fx(s + 0.3, "sand", 0.7, json!({}));
+                f[1].arm(s + 1.0, s + 1.6, 0.);
+                s += 1.7;
+            }
+            // 6. den kör ut ur bild, kameran står kvar
+            let ut1 = match nr {
+                0 => f[0].kurva(s, &[(0.0, 0.45), (0.8, 0.38), (1.7, 0.2)], 0.6),
+                1 => f[1].kor(s, 1.9, BAKOM, 0.6),   // bakom hinken ut till höger
+                _ => f[2].kurva(s, &[(1.2, 0.22), (0.7, 0.44), (0.0, 0.44), (-0.8, 0.34), (-1.9, 0.2)], 0.65),   // vänder framför hinken och kör ut åt vänster
+            };
+            b.motor(s, ut1.min(s + 3.), ls, 0.3);
+            t = (s + 2.2).min(ut1);
+            f[nr].bort(t);   // vid klippet är den borta, så den inte kör genom nästa bild
+        }
+
+        // finalen: på vägen kör traktorn ända fram till kameran ("Så nära!"), backar ut, och på "ut" tittar nosen in igen
+        klipp(&mut k, t, "nara");
+        f[0].hopp(t - 0.05, -1.2, VAG, 0., false);
+        let a2 = f[0].kurva(t + 0.2, &[(-0.6, VAG), (-0.3, 0.4), (-0.1, 0.62)], 0.45); b.motor(t + 0.2, a2, "tuff-tuff", 0.35);   // svänger fram mot kameran
+        let nf = b.sag(a2 + 0.3, "nara-1") + 0.2;
+        let bak = f[0].kurva(nf, &[(-0.3, 0.4), (-0.6, VAG), (-1.2, VAG)], 0.55); f[0].backa.push((nf, bak)); b.motor(nf, bak, "tuff-tuff", 0.3); b.fx(nf, "pip", 0.35, json!({}));
+        let t_ut4 = bak + 1.0;
+        b.sag(t_ut4 - UT[3], "tittut-4");
+        f[0].x.extend([(t_ut4 - 0.3, -1.2), (t_ut4 + 0.25, -0.62)]); f[0].gung.push(t_ut4 + 0.25);
+        f[0].tut.push(t_ut4 + 0.4); b.tut(t_ut4 + 0.4, 0, 0.8);
+        t = t_ut4 + 1.6;
+
+        // tutet: alla tre kör in i en rad på vägen och tutar ett i taget medan Malin säger namnen
+        klipp(&mut k, t, "rad");
+        let rad = [-0.42, 0.0, 0.42];
+        for (i, ff) in f.iter_mut().enumerate() { ff.hopp(t - 0.05, -1.4 - (2 - i) as f64 * 0.45, VAG, 0., false); ff.arm(t - 0.05, t - 0.04, -8.); }
+        let framme = (0..3).map(|i| { let x = f[i].kor(t + 0.2 + (2 - i) as f64 * 0.35, rad[i], VAG, 0.75); f[i].gung.push(x); x }).fold(0., f64::max);
+        b.motor(t + 0.2, framme + 0.3, "brum", 0.3);
+        t = framme + 0.5;
+        for (i, n) in ["namn-1", "namn-2", "namn-3"].iter().enumerate() { f[i].tut.push(t); b.tut(t, i, 0.8); t = b.sag(t + 0.45, n) + 0.35; }
+        t = b.sag(t + 0.2, "slut-1") + ANDAS;
+        t = b.sag(t, "hej-da-1") + 0.2;
+        // slutet som i Kritans musik: alla tutar och gungar, sedan sluter sig kritringen runt grävskopan i mitten till svart
+        for i in 0..3 { let ti = t + 0.2 + i as f64 * 0.35; f[i].tut.push(ti); f[i].gung.push(ti); b.tut(ti, i, 0.6); }
+        let iris = t + 1.0;
+        let duration = iris + 3.35;
+        b.ljud.insert(0, json!({ "t": 0, "fil": "assets/ljud/effekter/fagelkvitter/fagelkvitter-1-stark.m4a", "vol": 0.05, "loop": true, "langd": duration, "fade": 1.5 }));
+        b.ljud.insert(0, json!({ "t": 0, "fil": "assets/ljud/musik/abc-bad-lang.m4a", "vol": 0.18, "loop": true, "langd": duration, "fade": 2.5, "fadeIn": 1.2 }));   // introt är aldrig tyst
+
+        k.plan(duration);
+        let n = (duration * FPS as f64) as usize;
+        let kam: Vec<Kam> = (0..=n).map(|i| k.vid(i as f64 / FPS as f64)).collect();
+        for ff in f.iter_mut() { ff.forbered(duration); }
+        let ljud = ljud::las(&Value::Array(b.ljud).to_string(), &rot);
+        Tittut {
+            rot, ljud, duration, scen: vl.scen, renderer: bild::renderer(), kam, f, hog, hink, cirkel, klump, skopa, hink_rot, cirkel_rot, hog_skala,
+            bukt, vicka, rulla, klump_t, skaka, bokstaver, iris,
+        }
+    }
+
+    /// en platt mapp med länkar till ljuden (MediaDirectory läser bara en mapp)
+    pub fn mediamapp(&self) -> std::path::PathBuf { ljud::ljudmapp(&self.ljud, &self.rot, "tittut-fordon") }
+
+    /// 3D-bilden vid t
+    fn bild3d(&self, t: f64) -> fframes::media::ImageData<'static> {
+        let mut s = self.scen.clone();
+        for f in &self.f { f.satt(&mut s, t); }
+        // sandhögen buktar, hinken vickar och rullar lite, cirkeln på tornet vickar
+        let bk: f64 = self.bukt.iter().map(|&t0| if t >= t0 && t < t0 + 1.3 { let u = (t - t0) / 1.3; (u * PI * 3.).sin() * (1. - u) } else { 0. }).sum();
+        let hs = self.hog_skala; s[self.hog].scale = vec3(hs.x * (1. - 0.03 * bk) as f32, hs.y * (1. + 0.09 * bk) as f32, hs.z * (1. - 0.03 * bk) as f32);
+        let vk: f64 = self.vicka.iter().map(|&t0| 0.12 * svang(t, t0, 2.2, 3.)).sum();
+        s[self.cirkel].rotation = self.cirkel_rot * Quat::from_rotation_z(vk as f32);
+        let rl: f64 = self.rulla.iter().map(|&t0| 0.06 * svang(t, t0, 2.4, 3.5)).sum();
+        s[self.hink].rotation = self.hink_rot * Quat::from_rotation_x(rl as f32);
+        // sanden på skopan: syns från "ut", skakas av (skopan skakar) och faller
+        let [a0, a1] = self.klump_t;
+        let fall = if t > a1 { (t - a1) / 0.5 } else { 0. };
+        s[self.klump].visible = t >= a0 && fall < 1.;
+        s[self.klump].scale = Vec3::splat((1. - mjuk(fall)).max(0.01) as f32);
+        let sk = if t > self.skaka[0] && t < self.skaka[1] { 0.09 * ((t - self.skaka[0]) * 30.).sin() * (1. - del(self.skaka[0], self.skaka[1], t)) } else { 0. };
+        s[self.skopa].rotation = Quat::from_rotation_z(sk as f32);
+        // titeln: bokstäverna poppar upp en i taget och gungar lite
+        for (j, &(id, y0)) in self.bokstaver.iter().enumerate() {
+            let e = studs((t - TITEL_T - 0.06 * j as f64) / 0.35);
+            s[id].visible = e > 0.01 && t < 6.;
+            s[id].scale = Vec3::splat(e.max(0.01) as f32);
+            s[id].position.y = y0 + (0.006 * (2. * t - 0.4 * j as f64).sin()) as f32;
+            s[id].rotation = Quat::from_rotation_z((0.03 * (1.6 * t - 0.5 * j as f64).sin()) as f32);
+        }
+        self.renderer.render(&s, &self.kamera(t))
+    }
+
+    fn kamera(&self, t: f64) -> Camera {
+        let c = self.kam[((t * FPS as f64).round() as usize).min(self.kam.len() - 1)];
+        Camera::perspective(c.fov as f32).position(v(c.pos)).look_at(v(c.mal)).clip(0.05, 60.)
+    }
+
+}
+
+impl Default for Tittut { fn default() -> Self { Self::new() } }
+
+impl Video for Tittut {
+    const FPS: usize = FPS;
+    const WIDTH: usize = WIDTH;
+    const HEIGHT: usize = HEIGHT;
+    const BACKGROUND_COLOR: Color = Color::WHITE;
+
+    fn duration(&self) -> Duration<'_> { Duration::Seconds(self.duration as f32) }
+    fn audio(&self) -> AudioMap<'_> { ljud::audio_map(&self.ljud) }
+
+    fn render_frame<'a>(&'a self, frame: Frame, _ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let t = frame.seconds() as f64;
+        let b = self.bild3d(t);
+        // kritringen sluter sig runt grävskopan i mitten (Kritans musik-receptet: kritring till svart)
+        let (x, z) = self.f[1].pos(t);
+        let ov: Vec<Svgr<'a>> = bild::kritiris(t, self.iris, bild::skarm(&self.kamera(t), v3(x, Y0 + 0.12, z))).into_iter().collect();
+        bild::ram(&b, GRADERING, svgr!(<g>{ov}</g>))
+    }
+}

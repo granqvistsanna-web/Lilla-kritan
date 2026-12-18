@@ -1,0 +1,24 @@
+# Tittut med fordonen (v3). En tagning, delas vid pauserna till assets/ljud/roster/tittut/fordon-gard/
+# Malin säger aldrig fordonsljuden; de riktiga ljuden läggs i klippet.
+hej-1            [happy] Hej, fordonen!
+lek-1            [playful] Ska vi leka tittut på gården?
+borta-1          [playful] Borta!
+fraga-1          [curious] Hör du? Bakom ladan?
+tittut-1         [happy] Tittut!
+dar-ar-du-1      [happy] Traktorn! Bakom ladan!
+borta-2          [playful] Borta igen!
+fraga-2          [curious] Under höet?
+tittut-2         [happy] Tittut!
+dar-ar-du-2      [happy] Grävskopan! Under höet!
+busig-1          [laughs] Hö på skopan!
+borta-3          [playful] Borta!
+fraga-3          [curious] I tunneln?
+tittut-3         [happy] Tittut!
+dar-ar-du-3      [happy] Tippbilen! Den var i tunneln!
+nara-1           [laughs] Så nära!
+tittut-4         [happy] Tittut!
+namn-1           [happy] Traktorn!
+namn-2           [happy] Grävskopan!
+namn-3           [happy] Tippbilen!
+slut-1           [warm] Nu är leken slut.
+hej-da-1         [warm] Hej då, fordonen!

@@ -2,6 +2,8 @@
 
 **Status:** elva filmer byggda i v2 (2:16–3:12). **Från 2026-11-28 gäller recept v3 nedan** för nya filmer: kortare, ett lägesord per runda, bus och närbilder. v2-filmerna var för långa och lika varje runda (Sanna 2026-11-28). Beslut längre ner gäller fortfarande där v3 inte säger något annat (röstfiler, rörelser, klipplinjer, gången, inget genom något).
 
+**Intro och slut sedan 2026-12-18: Kritans musik-receptet** (Sanna: *"lets not use the tittut intro and outro lets archive it"*, *"instead use the lilla kritan musik recept style of intro + outro"*). Titeln i himlen bokstav för bokstav i en färg, mitt i bild, sedan åker kameran ner till platsen; slutet är en sista tutning eller vinkning och kritringen runt figuren till svart ([kritans-musik.md](kritans-musik.md), Introt och Slutet). Kortet *"tittut!"*, jingeln, röst B:s *"Titut!"* och slutkortet nedan är **arkiverade**: använd dem inte i nya tittut-filmer. Först gjort i `produktion/youtube/tittut/bondgarden/fordon/fframes/`.
+
 **Målgrupp: ettåringar.** Tydligt och mycket upprepning, men inte segt.
 
 ## Recept v3 (2026-11-28): ca 1:20

@@ -1,0 +1,29 @@
+hej-1            [happy] Hej! Ska vi leka tittut i sandlådan?
+dar-1            [happy] Där är traktorn!
+borta-1          [playful] Borta!
+var-1            [curious] Var är traktorn?
+fraga-1          [curious] Bakom klossarna?
+tittut-1         [happy] Tittut!
+dar-ar-du-1      [happy] Traktorn! Bakom klossarna!
+dar-2            [happy] Där är grävskopan!
+borta-2          [playful] Borta igen!
+var-2            [curious] Var är grävskopan?
+fraga-2a         [curious] I hinken?
+nej-1            [laughs] Nej, inte där!
+fraga-2          [curious] Under sanden?
+tittut-2         [happy] Tittut!
+dar-ar-du-2      [happy] Grävskopan! Under sanden!
+busig-1          [laughs] Sand på skopan!
+dar-3            [happy] Där är tippbilen!
+borta-3          [playful] Borta!
+var-3            [curious] Var är tippbilen?
+fraga-3          [curious] I hinken?
+tittut-3         [happy] Tittut!
+dar-ar-du-3      [happy] Tippbilen! Den var i hinken!
+nara-1           [laughs] Så nära!
+tittut-4         [happy] Tittut!
+namn-1           [happy] Traktorn!
+namn-2           [happy] Grävskopan!
+namn-3           [happy] Tippbilen!
+slut-1           [warm] Nu är leken slut.
+hej-da-1         [warm] Hej då, fordonen!
