@@ -1,14 +1,6 @@
 {
- "at": 1797594969,
+ "at": 1797594979,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797592832,
-   "start": 1797592832,
-   "slut": 1797592971,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kontroll",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/bondgarden/hona/hona-liggande-mix-ljud.mp4",
    "vad": "render",
    "koad": 1797594967,
-   "start": 1797594967
+   "start": 1797594967,
+   "slut": 1797594979,
+   "kod": 0
   }
  ]
 }
