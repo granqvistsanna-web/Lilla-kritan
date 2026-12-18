@@ -1,5 +1,5 @@
 {
- "at": 1797553014,
+ "at": 1797553169,
  "jobb": [
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
@@ -152,6 +152,11 @@
    "vad": "kort bit",
    "koad": 1797552999,
    "start": 1797553014
+  },
+  {
+   "text": "avsnitt/072-kaninen-och-isen-i-boken/film/satt-ihop.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1797553168
   }
  ]
 }
