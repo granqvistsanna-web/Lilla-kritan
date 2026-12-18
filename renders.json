@@ -1,14 +1,6 @@
 {
- "at": 1797608090,
+ "at": 1797608095,
  "jobb": [
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797604881,
-   "start": 1797604881,
-   "slut": 1797604940,
-   "kod": 0
-  },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "render",
    "koad": 1797608088,
-   "start": 1797608088
+   "start": 1797608088,
+   "slut": 1797608095,
+   "kod": 0
   }
  ]
 }
