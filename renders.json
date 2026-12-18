@@ -1,5 +1,5 @@
 {
- "at": 1797564619,
+ "at": 1797564726,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797550414,
    "start": 1797554858,
    "slut": 1797554903,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797551175,
-   "start": 1797552273,
-   "slut": 1797554852,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1797564617,
-   "start": 1797564617
+   "start": 1797564617,
+   "slut": 1797564724,
+   "kod": 0
   }
  ]
 }
