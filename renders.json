@@ -1,5 +1,5 @@
 {
- "at": 1797615132,
+ "at": 1797615134,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/anka/anka-liggande-mix-ljud.mp4",
    "vad": "render",
-   "koad": 1797615131
+   "koad": 1797615131,
+   "start": 1797615131
   }
  ]
 }
