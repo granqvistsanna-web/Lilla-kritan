@@ -1,5 +1,5 @@
 {
- "at": 1797554171,
+ "at": 1797554205,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -63,14 +63,6 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797550414
-  },
-  {
-   "text": "produktion/youtube/bilderbok-outro",
-   "vad": "sätter ihop",
-   "koad": 1797550859,
-   "start": 1797550860,
-   "slut": 1797551041,
-   "kod": 0
   },
   {
    "text": "avsnitt/095-fruktsallad/scener/salladen",
@@ -146,7 +138,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kort bit",
    "koad": 1797554169,
-   "start": 1797554169
+   "start": 1797554169,
+   "slut": 1797554205,
+   "kod": 0
   }
  ]
 }
