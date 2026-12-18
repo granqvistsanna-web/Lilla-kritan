@@ -2765,9 +2765,11 @@
   "duration": 23.9,
   "rendered": "2026-12-02 15:29",
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/melon/melon-liggande.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Gissa Melon 16:9",
-  "approved": 1797271855814
+  "approved": 1797271855814,
+  "publish": "2027-01-02",
+  "youtube": "https://youtu.be/aUodWLMHRdM"
  },
  "gissa-svamp": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-svamp-1202-1529.mp4",
