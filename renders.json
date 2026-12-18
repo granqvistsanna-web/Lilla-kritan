@@ -1,5 +1,5 @@
 {
- "at": 1797576485,
+ "at": 1797576487,
  "jobb": [
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh --de",
@@ -156,6 +156,12 @@
    "text": "produktion/fframes-prov/bok/three",
    "vad": "render",
    "koad": 1797576094
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797576485,
+   "start": 1797576485
   }
  ]
 }
