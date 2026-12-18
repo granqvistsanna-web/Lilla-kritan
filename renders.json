@@ -1,5 +1,5 @@
 {
- "at": 1797578775,
+ "at": 1797578784,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -10,18 +10,12 @@
    "kod": 0
   },
   {
-   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
-   "vad": "kort bit",
-   "koad": 1797577179,
-   "start": 1797577209,
-   "slut": 1797577540,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "render",
    "koad": 1797577251,
-   "start": 1797578771
+   "start": 1797578771,
+   "slut": 1797578784,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
