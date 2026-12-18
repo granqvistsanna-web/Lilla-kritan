@@ -1,14 +1,6 @@
 {
- "at": 1797636544,
+ "at": 1797636556,
  "jobb": [
-  {
-   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
-   "vad": "render",
-   "koad": 1797632011,
-   "start": 1797632011,
-   "slut": 1797632068,
-   "kod": 0
-  },
   {
    "text": "avsnitt/101-var-ar-mamma/storyboard/bygg.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797636542,
-   "start": 1797636543
+   "start": 1797636543,
+   "slut": 1797636556,
+   "kod": 0
   }
  ]
 }
