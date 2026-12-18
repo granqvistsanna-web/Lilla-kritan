@@ -1,0 +1,101 @@
+{
+ "upp": "z (i glb: y)",
+ "fram": "-y",
+ "vridpunkter": {
+  "kropp": [
+   0,
+   0,
+   0.22
+  ],
+  "ora_v": [
+   -0.4,
+   0.0,
+   1.2
+  ],
+  "ora_h": [
+   0.4,
+   0.0,
+   1.2
+  ],
+  "arm_v": [
+   -0.5,
+   -0.02,
+   0.62
+  ],
+  "arm_h": [
+   0.5,
+   -0.02,
+   0.62
+  ],
+  "ben_v": [
+   -0.17,
+   0.0,
+   0.32
+  ],
+  "ben_h": [
+   0.17,
+   0.0,
+   0.32
+  ],
+  "svans": [
+   0.3,
+   0.38,
+   0.4
+  ]
+ },
+ "foralder": {
+  "ora_v": "kropp",
+  "ora_h": "kropp",
+  "arm_v": "kropp",
+  "arm_h": "kropp",
+  "ben_v": "kropp",
+  "ben_h": "kropp",
+  "svans": "kropp"
+ },
+ "delar": {
+  "kropp": [
+   "kropp",
+   "ull",
+   "krus0",
+   "krus1",
+   "krus2",
+   "krus3",
+   "krus4",
+   "krus5",
+   "krus6",
+   "krus7",
+   "ogon",
+   "glans",
+   "nos",
+   "kinder",
+   "mun"
+  ],
+  "ora_v": [
+   "ora_v",
+   "inre_v"
+  ],
+  "ora_h": [
+   "ora_h",
+   "inre_h"
+  ],
+  "arm_v": [
+   "arm_v",
+   "klov_arm_v"
+  ],
+  "arm_h": [
+   "arm_h",
+   "klov_arm_h"
+  ],
+  "ben_v": [
+   "ben_v",
+   "klov_v"
+  ],
+  "ben_h": [
+   "ben_h",
+   "klov_h"
+  ],
+  "svans": [
+   "svans"
+  ]
+ }
+}

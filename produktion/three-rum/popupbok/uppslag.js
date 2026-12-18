@@ -167,16 +167,35 @@ export function renaOgon(BL, f, t, gladTonas = false) {   // gladTonas: riggar s
 // Avsnittet skapar riggen (L = await v2rigg(…), G = L.figur(512, fot, 1, $('figurer'))), lägger in sitt eget i G (saker i handen,
 // kläder, masker) och anropar sedan figurKort. hojd: figurens höjd i världen från topp till fot (riggens px). Efteråt: L.rita(G, …).
 export const VB = { x: -150, y: -200, w: 1324, h: 1200 };   // #kort:s viewBox
-export async function figurKort(scen, cam, L, G, { fot, topp, hojd, blink = 62, hog = 0.001, mitt = hojd / 2, kontakt = true, kant = 3 }) {   // kant: vita grundkanten i px i bild (081 har 1, den inbakade räcker nästan) · kontakt: false när avsnittet ritar sin egen kontaktskugga under figuren
+export async function figurKort(scen, cam, L, G, { fot, topp, hojd, blink = 62, hog = 0.001, mitt = hojd / 2, kontakt = true, kant = 3, tjock = 0, korn = 0, bojd = 0 }) {   // tjock: kortets papperstjocklek i världen (0 = platt som förut; prov 0,012 × hojd) · korn: svag papperskornighet som ljuset fångar (bumpScale, prov 0,6) · bojd: kortet böjs svagt bakåt mot sidorna, kanterna så långt bak i världen (prov 0,04 × hojd)   // kant: vita grundkanten i px i bild (081 har 1, den inbakade räcker nästan) · kontakt: false när avsnittet ritar sin egen kontaktskugga under figuren
   G.querySelector('.skugga')?.setAttribute('display', 'none');
   await Promise.all([...$('kort').querySelectorAll('image')].map(async im => { const h = im.getAttribute('href'); if (!h.startsWith('data:')) im.setAttribute('href', await dataUrl(h)); }));
   window.kant.lagg(G); const kantF = $('defs').lastElementChild;
   const BL = skapaBlinka(blink), ENHET = hojd / (fot - topp);
   const kortCanvas = duk(VB.w, VB.h), kortCtx = kortCanvas.getContext('2d'), kortTex = tex(kortCanvas);
-  const gg = new THREE.PlaneGeometry(VB.w * ENHET, VB.h * ENHET);
+  const gg = new THREE.PlaneGeometry(VB.w * ENHET, VB.h * ENHET, bojd ? 32 : 1, 1);
   gg.translate((VB.x + VB.w / 2 - 512) * ENHET, (fot - (VB.y + VB.h / 2)) * ENHET, 0);   // origo i fötterna
+  if (bojd) {   // papperet är inte helt platt: en svag båge över kortet, så att ljuset faller lite olika på sidorna
+    const P = gg.attributes.position, hb = 360 * ENHET;   // hb: ungefär halva figurens bredd
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i) / hb; P.setZ(i, -bojd * x * x); }
+    gg.computeVertexNormals();
+  }
   const m = new THREE.Mesh(gg, new THREE.MeshLambertMaterial({ map: kortTex, emissiveMap: kortTex, emissive: new THREE.Color(0.3, 0.3, 0.3), alphaTest: 0.5, side: THREE.FrontSide }));
-  m.add(new THREE.Mesh(gg, new THREE.MeshLambertMaterial({ map: kortTex, color: 0x000000, emissive: '#F4ECDD', alphaTest: 0.5, side: THREE.BackSide })));   // baksidan: vitt papper
+  const bak = new THREE.Mesh(gg, new THREE.MeshLambertMaterial({ map: kortTex, color: 0x000000, emissive: '#F4ECDD', alphaTest: 0.5, side: THREE.BackSide }));   // baksidan: vitt papper
+  bak.position.z = -tjock; m.add(bak);
+  if (tjock) {   // kanten: lager i figurens form mellan fram- och baksidan, lite mörkare papper, syns bara när kameran ser kortet snett
+    const kantM = new THREE.MeshLambertMaterial({ map: kortTex, color: 0x000000, emissive: '#E4D8C6', alphaTest: 0.5, side: THREE.DoubleSide });
+    const n = Math.max(4, Math.ceil(tjock / 0.0006));
+    for (let i = 1; i < n; i++) { const l = new THREE.Mesh(gg, kantM); l.position.z = -tjock * i / n; m.add(l); }
+  }
+  if (korn) {   // papperskorn: mjukt brus som bumpMap, upprepat så att kornet är lika fint oavsett figurens storlek
+    const c = duk(256, 256), x = c.getContext('2d'), d = x.createImageData(256, 256);
+    let r = 7; const slump = () => (r = (r * 16807) % 2147483647) / 2147483647;   // samma korn i varje renderbit
+    for (let i = 0; i < d.data.length; i += 4) d.data[i] = d.data[i + 1] = d.data[i + 2] = 110 + slump() * 40, d.data[i + 3] = 255;
+    x.putImageData(d, 0, 0); x.filter = 'blur(0.8px)'; x.drawImage(c, 0, 0);
+    const b = new THREE.CanvasTexture(c); b.wrapS = b.wrapT = THREE.RepeatWrapping; b.repeat.set(5, 5 * VB.h / VB.w);
+    m.material.bumpMap = b; m.material.bumpScale = korn; m.material.needsUpdate = true;
+  }
   m.castShadow = m.receiveShadow = true;
   m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: kortTex, alphaTest: 0.5 });
   scen.add(m);
