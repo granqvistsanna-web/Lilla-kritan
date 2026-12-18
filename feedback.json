@@ -25272,5 +25272,25 @@
   "fixed": false,
   "at": 1797628348924,
   "render": "2026-12-18 22:09 (v4: boet står i marken, damm och bäck ovanför fallet, flygödlor i himlen)"
+ },
+ "5l7wtt0bajmxt78wj5": {
+  "ep": "tittut-fordon",
+  "time": "0:46",
+  "sec": 46,
+  "tags": [],
+  "note": "maybe say oj nu gömmer sig lastbilen istället för borta igen. and then kan du se var lastbilen tog vägen",
+  "fixed": false,
+  "at": 1797611119025,
+  "render": "2026-12-18 17:17 (Ny ordning med mer retning: grävskopan bakom sandhögen, lastbilen plötsligt ur hinken, traktorn in från kanten. Egna leksaksljud, lila hink, alla kör ut i slutet)"
+ },
+ "lbm3975x9ymxt7a0qd": {
+  "ep": "tittut-fordon",
+  "time": "1:26",
+  "sec": 86,
+  "tags": [],
+  "note": "maybe är den i hinken? nej är den bakom sand? nej bakom klossar ja",
+  "fixed": false,
+  "at": 1797611171125,
+  "render": "2026-12-18 17:17 (Ny ordning med mer retning: grävskopan bakom sandhögen, lastbilen plötsligt ur hinken, traktorn in från kanten. Egna leksaksljud, lila hink, alla kör ut i slutet)"
  }
 }
