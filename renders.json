@@ -1,5 +1,5 @@
 {
- "at": 1797593014,
+ "at": 1797593016,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kontroll",
-   "koad": 1797593014
+   "koad": 1797593014,
+   "start": 1797593014
   }
  ]
 }
