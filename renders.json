@@ -1,5 +1,5 @@
 {
- "at": 1797624972,
+ "at": 1797624988,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -15,14 +15,6 @@
    "koad": 1797624620,
    "start": 1797624680,
    "slut": 1797624896,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797624624,
-   "start": 1797624624,
-   "slut": 1797624675,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797624939,
-   "start": 1797624939
+   "start": 1797624939,
+   "slut": 1797624988,
+   "kod": 0
   },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
