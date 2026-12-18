@@ -1,5 +1,5 @@
 {
- "at": 1797554210,
+ "at": 1797554231,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -13,14 +13,6 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797547625
-  },
-  {
-   "text": "avsnitt/095-fruktsallad/scener/stills.sh",
-   "vad": "render",
-   "koad": 1797547645,
-   "start": 1797551046,
-   "slut": 1797551107,
-   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -146,7 +138,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kort bit",
    "koad": 1797554207,
-   "start": 1797554207
+   "start": 1797554207,
+   "slut": 1797554231,
+   "kod": 0
   }
  ]
 }
