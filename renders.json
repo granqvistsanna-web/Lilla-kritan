@@ -1,5 +1,5 @@
 {
- "at": 1797624259,
+ "at": 1797624260,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/skogen/bi/bi-liggande-mix-ljud-en.mp4",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
-   "koad": 1797624258
+   "koad": 1797624258,
+   "start": 1797624258
   }
  ]
 }
