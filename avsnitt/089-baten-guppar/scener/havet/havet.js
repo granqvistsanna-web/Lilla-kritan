@@ -6,7 +6,7 @@
 // s = sångens tid, t = filmens tid = s + FORE.
 import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, skugga, figurKort, renaOgon, ljuset, djupskarpa, kamera, starta, VB, DAGSLJUS } from '/produktion/three-rum/popupbok/uppslag.js';
+import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, skugga, figurKort, renaOgon, ljuset, djupskarpa, kamera, starta, VB, DAGSLJUS, SHORT } from '/produktion/three-rum/popupbok/uppslag.js';
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
 import { valenSida } from '../../storyboard/valen-sida.js';
 import { FORE, SANG, ORD, SLAG } from '../../storyboard/takt.mjs';
@@ -390,7 +390,9 @@ const [R1, R2, R3] = REF, SK = [
   [100.5, 1.2, s => [m3(-0.42, 0.36), lerp(-6, 6, u(s, 100.5, 105)), 5, lerp(2.2, 2.0, u(s, 101, 105))]],
   [104.95, 1.3, s => [m3(-0.35, 0.36), lerp(14, -10, u(s, 105, 112)), lerp(10, 5, u(s, 105, 112)), lerp(2.7, 2.4, u(s, 105, 112))]],   // sista dansen
   [112.2, 1.3, s => [m3(PX - 0.06, 0.32), lerp(-8, 3, u(s, 112.2, 117)), 4, 1.2], 0.004]];   // så nära att bryggans hörn inte sticker in i kanten
-const vyn = (i, s) => { const [m, a, e, d] = SK[i][2](s); return [m.x, m.y, m.z, a * LUGN, e, Math.log(d), SK[i][3] ?? 0.0018]; };
+// stående short (refrängen 11–37 s): det smala utsnittet skar pandans ansikte i båtbilderna. Vyns starttid → s → [dx, bak, dy]: målet flyttas i sidled (och ner) och kameran backar, så att ansiktet, seglet och båten syns
+const KORT = { 8.5: () => [-0.1, 1.1], 11.3: s => [lerp(-0.15, 0.06, u(s, 12.6, 13.5)), 1.1], 14.15: s => [-0.12, lerp(1.2, 1.35, mjuk((s - 14.5) / 1.6)), -0.18 * mjuk((s - 14.5) / 1.6)], 16.55: () => [0.12, 1.25], 27.21: () => [-0.12, 1.15], 32.95: s => [lerp(-0.14, -0.04, u(s, 33, 37.3)), 1.15] };
+const vyn = (i, s) => { const [m, a, e, d] = SK[i][2](s), [dx, bak, dy = 0] = (SHORT && KORT[+SK[i][0].toFixed(2)]?.(s)) || [0, 1]; return [m.x + dx, m.y + dy, m.z, a * LUGN, e, Math.log(d * bak), SK[i][3] ?? 0.0018]; };
 function kameran(s) {
   const i = Math.max(0, SK.findLastIndex(a => a[0] <= s + 1e-6)), d = SK[i][1], k = d ? mjuk((s - SK[i][0]) / d) : 1, B = vyn(i, s), A = k < 1 ? vyn(i - 1, s) : B;
   const [x, y, z, a, e, ld, blur] = B.map((b, j) => lerp(A[j], b, k)), r = Math.exp(ld), M = v3(x, y, z);

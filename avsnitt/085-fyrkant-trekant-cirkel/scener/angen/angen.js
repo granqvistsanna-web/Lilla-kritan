@@ -3,7 +3,7 @@
 // s = sångens tid, t = filmens tid = s + FORE. Allt ligger på orden och slagen i storyboard/takt.mjs.
 import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, v3, scenen, lad, urklipp, djup, skugga, kortmotor, figurKort, renaOgon, ljuset, djupskarpa, kamera, lage, kritan, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
+import { $, k01, lerp, mjuk, bump, v3, scenen, lad, urklipp, djup, skugga, kortmotor, figurKort, renaOgon, ljuset, djupskarpa, kamera, lage, kritan, starta, VB, SHORT } from '/produktion/three-rum/popupbok/uppslag.js';
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
 import { FORE, SANG, ORD, SLAG, KOR, SKUTT, narmast } from '../../storyboard/takt.mjs';   // den nya tagningen 2026-12-15
 import { djur } from '/avsnitt/078-raven-och-paraplyet-i-boken/storyboard/djur.js';   // musen på fyra ben (?kulle)
@@ -294,6 +294,8 @@ const VY = { himmel: V(0, 2.0 + HIM, 1.75, { v: 0, dy: -0.05 }), start: V(-0.22,
   rita2: V(-0.08, 0.61, 2.3, { v: 5 }), topp: V(0.06, 0.5, 1.85, { v: -2 }), refr2: V(0.0, 0.4, 1.6, { v: -3 }), rita3: V(-0.7, 0.34, 1.5, { v: 5 }), rulla: V(-0.3, 0.44, 2.35, { v: -4 }), sol: V(0.5, 0.66, 2.3, { v: 2 }),
   knack: V(0.1, 0.31, 1.3, { v: -3 }), glipa: V(0.12, 0.3, 1.18, { v: 4 }), hus: V(0.15, 0.42, 1.6, { v: -2 }), solo: V(0, DGY + 0.3, 1.8, { v: -6, dy: 0.17 }), solo2: V(0, DGY + 0.3, 1.8, { v: 6, dy: 0.17 }),
   former: V(0, DGY + 0.25, 1.75, { v: -6, dy: 0.17 }), former2: V(0, DGY + 0.25, 1.75, { v: 6, dy: 0.17 }), par: V(-0.12, 0.33, 1.4, { v: 4 }), allt: V(0.3, 0.56, 2.25, { v: 5 }), tva: V(-0.1, 0.32, 1.3, { v: -4 }), grisN: V(GX + 0.05, 0.31, 1.1) };
+// Stående short (01-formerna, 103.2–129.2): grisen hel i 'par', musen ovanför nedersta femtedelen i 'hel' och 'allt' (Sanna 2026-12-18)
+if (SHORT) Object.assign(VY, { par: V(-0.33, 0.3, 1.95, { v: 4 }), hel: V(0.18, 0.36, 2.0, { v: -4 }), allt: V(0.22, 0.42, 2.4, { v: 5 }) });
 const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /glipa|grisN|knack/.test(n) ? 0.003 : 0.0015 });
 // Raka klipp på slaget mellan sandlådan och tonbottnarna (Sanna 2026-12-15: "dont use circle transitions, just more simple cuts"). Bara slutet har kritringen
 const KAMERA = [[0, 'himmel'], [4.4, 'start', 3.3, { v: 5, in: 0.95 }], [9.7, 'rita1', 1.3, { v: 10, in: 0.9 }], [20.67, 'solo', 'klipp', { v: 12, in: 0.9 }], [28.54, 'hel', 'klipp', { till: 'dorren' }],

@@ -40,6 +40,7 @@ export function rader({ RADER, ROST, EN = false, ...ovrigt }) {
 
 // ---- renderaren, scenen och kameran ----
 export function scenen() {
+  if (SHORT) document.getElementById('ov')?.setAttribute('viewBox', `0 0 ${BW} ${BH}`);   // #ov följer skarm() (084, 2026-12-18: annars blir siffrorna fel och hoptryckta)
   const SNABB = location.search.includes('snabb'), W = SHORT ? BW : SNABB ? 960 : 1920, H = SHORT ? BH : SNABB ? 540 : 1080, PR = SNABB ? 1 : 1.5;
   const R = new THREE.WebGLRenderer({ canvas: $('bild'), antialias: true, preserveDrawingBuffer: true });
   R.setPixelRatio(PR); R.setSize(W, H, false);
@@ -358,8 +359,10 @@ export const iFov = ([pos, mal, fov], ny) => !ny || ny === fov ? [pos, mal, fov]
 export const BOKVYER = { bord: () => [v3(-0.3, 2.55, 4.1), v3(0, 0.25, -0.1), 32], slut: () => [v3(-0.15, 1.45, 2.45), v3(0, 0.2, -0.1), 32] };   // den stängda boken; boken stängs
 // fovGlid: en glidning går mjukt över till nästa vys egen fov (dolly-zoom: kameran flyttas längs blicken så att målet behåller sin storlek,
 // inget zoomhopp i första rutan). Utan den behåller nästa vy förra vyns fov hela vyn (063:s trädvy fov 21 blev 32).
-export function kamera(cam, vyerna, { blur, lyft = () => 0, fovGlid = false }) {
+export function kamera(cam, vyerna, { blur, lyft = () => 0, fovGlid = false, kort = {} }) {
   const VY = { ...BOKVYER, ...vyerna };
+  // kort: { vy: [dx, bak] } bara i ?short (stående): målet och kameran i sidled dx, och kameran bak × längre från målet, så att figuren och saken ryms (081, Sanna 2026-12-18)
+  if (SHORT) for (const [n, [dx = 0, bak = 1]] of Object.entries(kort)) { const f = VY[n]; VY[n] = g => { const v = f(g); v[0].sub(v[1]).multiplyScalar(bak).add(v[1]); v[0].x += dx; v[1].x += dx; return v; }; }
   let LANGD = Infinity, IRIS = null; const platser = {}, VYER = [], P0 = [0, 0, -0.2], bordL = lage(...VY.bord().slice(0, 2), P0);
   function vy(t, namn, g, o = {}) {   // klipp till en vy; o: P (punkten kameran går runt), fran, till, mal, fov (behåll förra fov)
     const [pos, mal, fov] = iFov(VY[namn](g), o.fov), P = o.P || [mal.x, 0, mal.z], key = 'p' + VYER.length; platser[key] = P;

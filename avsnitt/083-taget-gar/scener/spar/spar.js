@@ -3,7 +3,7 @@
 // s = sångens tid, t = filmens tid = s + FORE.
 import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, skugga, kortmotor, figurKort, renaOgon, ljuset, djupskarpa, kamera, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
+import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, skugga, kortmotor, figurKort, renaOgon, ljuset, djupskarpa, kamera, starta, VB, SHORT } from '/produktion/three-rum/popupbok/uppslag.js';
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
 import { FORE, SANG, ORD, SLAG, REFR } from '../../storyboard/takt.mjs';
 
@@ -220,7 +220,9 @@ const VY = { hel: V(-0.06, 0.38, 2.1, { dy: 0.22 }), kor: V(0.0, 0.33, 1.75), hj
   himmel: V(0, 2.12, 1.35, { dx: 0, dy: -0.05 }), start: V(0.5, 0.4, 1.85), vagn: V(-0.17, 0.35, 1.05, { dy: 0.08 }), bada: V(0.03, 0.36, 1.45), station: V(0.88, 0.36, 1.95), stationN: V(1.32, 0.38, 1.65), lammN: V(1.27, 0.375, 1.2, { dy: 0.06 }), musN: V(0.86, 0.37, 1.18, { dy: 0.06 }), dans: V(1.06, 0.37, 1.55), musHej: V(0.9, 0.235, 0.84, { dx: 0.03, dy: 0.05 }), dansN: V(1.065, 0.385, 1.1, { dy: 0.06 }), hela: V(0.42, 0.38, 2.15),
   backe: V(0.02, 0.47, 2.15), tupp: V(0.56, 0.58, 1.25), tuppN: V(0.8, 0.5, 0.72, { dy: 0.05 }), ner: V(0.12, 0.45, 2.15), solros: V(0.16, 0.4, 1.75), vidd: V(0.5, 0.5, 2.6, { dy: 0.3 }) };
 const SLUT = SANG - 1.5, RINGEN = v3(0, 0, SCENM[1]);
-const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /forare|hjul|vagn/.test(n) ? 0.004 : 0.002 });
+if (SHORT) VY.hjul = V(0.27, 0.27, 1.2, { dy: 0.05 });   // stående: hjulen med musen och loket ovanför, inte bara den blå sidan (Sanna 2026-12-18)
+const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /forare|hjul|vagn/.test(n) ? 0.004 : 0.002,
+  kort: { start: [0.05, 1.25], hel: [0.3, 1.05], kor: [0.22, 1.1], forare: [-0.05, 1.25], station: [-0.25, 1.3], stationN: [0.33, 1.35] } });   // stående: musen och loket i bild, lammet när det kikar fram
 const rad = (i, k, d = 0.25) => REFR[i][k] - d;
 for (const [t, n, d] of [[0, 'himmel'], [3.9, 'start', 2.6], [6.6, 'musHej', 1.2], [9.75, 'start', 1.1], [12.38, 'hel', 1.8], [ORD.vinka[0] - 0.15, 'forare'], [ORD.hjulen - 0.3, 'hjul'], [rad(0, 0, 0.3), 'kor'], [rad(0, 1), 'hjul'], [SL(REFR[0][1], 2) - 0.2, 'forare', 1.2], [rad(0, 3), 'hel'],
   [30.37, 'station', 2.2], [35.04, 'stationN', 1.2], [37.35, 'lammN', 0.9], [38.76, 'station', 1.2], [41.07, 'dansN', 1.76], [44.58, 'hela', 1.3],

@@ -322,7 +322,7 @@ async function bildruta(t) {
 
 // ---- kameran: klippen ligger på sångens rader ----
 satt(PARM[1]); scen.updateMatrixWorld(true);
-const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /rot|mor/.test(n) ? 0 : /nara|fro|tugg/.test(n) ? 0.004 : /dans|hel|titel|luft|ut|regn|sol/.test(n) ? 0.0015 : 0.003 });
+const KAM = kamera(cam, VY, { fovGlid: true, kort: { grav: [-0.02, 1.15], fro: [0, 1.2], froN: [-0.01, 1.2], vatt: [0.03, 1.25] }, blur: n => /rot|mor/.test(n) ? 0 : /nara|fro|tugg/.test(n) ? 0.004 : /dans|hel|titel|luft|ut|regn|sol/.test(n) ? 0.0015 : 0.003 });
 KAM.vy(0, 'titel');   // titeln i himlen, sedan ner till ängen
 for (const [s, vy, hur, d] of VYT) if (hur === 'glid') KAM.glid(s + FORE, d, vy); else { KAM.vy(s + FORE, vy); if (hur === 'iris') KAM.VYER.at(-1).in = 'iris'; }
 KAM.irisVid((ENG ? tillEn(IRIS) : IRIS) + FORE, v3(0.08, YTA + 0.19, -0.06));   // kritringen runt den vinkande kaninen, till svart (prenumerera-kortet öppnar sig ur svart)

@@ -3,7 +3,8 @@
 // s = sångens tid, t = filmens tid = s + FORE. Allt ligger på orden och slagen i storyboard/takt.mjs.
 import * as THREE from 'three';
 import { duk, kritYta, tex, trim, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, skugga, kortmotor, figurKort, renaOgon, ljuset, djupskarpa, kamera, kritan, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
+import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, skugga, kortmotor, figurKort, renaOgon, ljuset, djupskarpa, kamera, kritan, starta, VB, SHORT } from '/produktion/three-rum/popupbok/uppslag.js';
+if (SHORT) $('ov').setAttribute('viewBox', '0 0 1080 1920');   // stående short: siffrorna i samma mått som bilden
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
 import { FORE, SANG, ORD, SLAG, REFR } from '../../storyboard/takt.mjs';
 
@@ -267,7 +268,8 @@ async function bildruta(t) { const s = NU = t - FORE;
 const V = (x, y, d, o = {}) => () => [v3(x + (o.dx ?? 0.03), y + (o.dy ?? 0.12), d), v3(x, y, 0), 30];
 const VY = { himmel: V(0, 2.04, 1.65, { dx: 0, dy: -0.05 }), start: V(GX0 + 0.12, 0.31, 1.35), smyg: V(-0.64, 0.32, 1.55), boH: V(NX + 0.02, 0.28, 1.2), bo: V(NX + 0.26, 0.33, 1.5), agg: V(NX - 0.02, 0.28, 0.95, { dx: 0, dy: 0.07 }), refr: V(0.37, 0.36, 1.9), refrN: V(0.1, 0.34, 1.6), refrK: V(0.12, 0.33, 1.6), hel: V(0.38, 0.36, 2.05),
   sitt: V(0.15, 0.37, 1.65, { dx: 0 }), honor: V(REDX, 0.7, 0.92, { dx: 0, dy: 0.02 }), balar: V(-0.66, 0.37, 1.62), vicka: V(NX, 0.22, 0.72, { dy: 0.06 }), dansagg: V(0, DY + 0.27, 1.35, { dx: 0, dy: 0 }), klack: V(NX - 0.03, 0.25, 0.92, { dx: 0, dy: 0.07 }), klackV: V(NX - 0.05, 0.27, 0.86, { dx: -0.06, dy: 0.07 }), klack3: V(NX, 0.28, 0.8, { dx: 0.04, dy: 0.06 }), fest: V(0.38, 0.33, 1.95), kyckN: V(NX - 0.02, 0.205, 0.98, { dx: 0, dy: 0.08 }), hem: V(NX - 0.02, 0.22, 1.02, { dx: 0 }), grodN: V(-0.4, 0.35, 1.4, { dy: 0.06 }), slut: V(0.36, 0.38, 2.0), avsked: V(0.36, 0.42, 1.98), avskedN: V(-0.16, 0.34, 1.6) };
-const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /agg|vicka|klack|kyckN/.test(n) ? 0.003 : 0.002 });
+if (SHORT) VY.honor = V(REDX, 0.62, 2.5, { dx: 0, dy: 0.02 });   // stående short: alla tre hönorna i bild när de räknas
+const KAM = kamera(cam, VY, { fovGlid: true, kort: { start: [-0.12, 1.15], smyg: [-0.1, 1.15], boH: [0, 1.15], bo: [-0.28, 1.15], agg: [0.03, 1.75], refr: [0.12, 1.4], refrN: [0.3, 1.35] }, blur: n => /agg|vicka|klack|kyckN/.test(n) ? 0.003 : 0.002 });
 for (const [t, n, d] of [[0, 'himmel'], [5.4, 'start', 3.2], [14.0, 'smyg', 1.6], [17.3, 'boH', 1.9], [21.3, 'bo', 1.1], [23.9, 'agg', 1.2], [29.6, 'refr', 1.15], [33.2, 'honor', 1.05], [36.8, 'refrN', 1.2], [40.8, 'sitt', 1.3], [47.0, 'vicka', 1.1], [54.6, 'agg', 0.8], [57.2, 'refr', 1.15], [60.9, 'balar', 1.05], [64.4, 'refr', 1.1],
   [75.4, 'hel'], [79.2, 'fest', 1.6], [81.9, 'klack', 1.1], [85.7, 'klackV', 0.9], [88.9, 'klack3', 0.9], [91.9, 'fest', 1.1], [95.6, 'kyckN', 1.1], [99.0, 'refrK', 1.1], [102.3, 'honor', 1.05], [105.7, 'refr', 1.1], [109.5, 'kyckN', 1.0], [113.2, 'hem', 1.0], [117.0, 'grodN', 1.2], [120.6, 'slut', 1.6], [126.4, 'avsked', 1.6], [128.9, 'avskedN', 1.9]]) d ? KAM.glid(t + FORE, d, n) : KAM.vy(t + FORE, n);
 KAM.vy(SLAG[79] + FORE, 'dansagg'); for (const v of KAM.VYER) if (v.t === SLAG[79] + FORE || v.t === 75.4 + FORE) Object.assign(v, { in: 'iris', len: true });

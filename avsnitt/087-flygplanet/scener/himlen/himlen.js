@@ -6,7 +6,7 @@
 // s = sångens tid, t = filmens tid = s + FORE.
 import * as THREE from 'three';
 import { duk, tex, trim, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, kortmotor, figurKort, renaOgon, DAGSLJUS, djupskarpa, kamera, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
+import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, kortmotor, figurKort, renaOgon, DAGSLJUS, djupskarpa, kamera, starta, VB, SHORT } from '/produktion/three-rum/popupbok/uppslag.js';
 import { FORE, SANG, ORD, SLAG, REFR, narmast } from '../../storyboard/takt.mjs';
 import { VARV as RUNT, R, punkt, himmel, jorden, saker, kullar, moln, molnhav, molnbank, rok, fallskarm, regnbage } from '../../storyboard/varlden.js';
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
@@ -303,7 +303,9 @@ const SK = [
 ];
 const vyn = (i, s) => { const [m, a, e, d] = SK[i][2](s); return [m.x, m.y, m.z, a, e, Math.log(d), SK[i][3] ?? 0.0018]; };
 function kamLage(s) {
-  const i = SK.findLastIndex(a => a[0] <= s + 1e-6), d = SK[i][1], k = d ? mjuk((s - SK[i][0]) / d) : 1, B = vyn(i, s), A = k < 1 ? vyn(i - 1, s) : B, [x, y, z, a, e, ld, blur] = B.map((b, j) => lerp(A[j], b, k)), r = Math.exp(ld), ar = a * G2, er = e * G2;
+  const i = SK.findLastIndex(a => a[0] <= s + 1e-6), d = SK[i][1], k = d ? mjuk((s - SK[i][0]) / d) : 1, B = vyn(i, s), A = k < 1 ? vyn(i - 1, s) : B;
+  let [x, y, z, a, e, ld, blur] = B.map((b, j) => lerp(A[j], b, k)); let r = Math.exp(ld); const ar = a * G2, er = e * G2;
+  if (SHORT) { const w = 1 - g01(s, 7.7, 8.7), n = s >= rad(0, 1) - 0.25 && s < rad(0, 2) - 0.25 ? 0.75 : 1; x = lerp(x, HM(s).x, 0.85 * w); r *= n; }   // stående short: hunden i bild i starten, närmare på "skyn/stan"
   return [v3(x, y, z), v3(x + r * Math.sin(ar) * Math.cos(er), y + r * Math.sin(er), z + r * Math.cos(ar) * Math.cos(er)), blur];
 }
 KAMKLAR = true;
