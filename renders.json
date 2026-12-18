@@ -1,5 +1,5 @@
 {
- "at": 1797595093,
+ "at": 1797595095,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/far/far-liggande-mix-ljud.mp4",
@@ -120,6 +120,12 @@
    "start": 1797595083,
    "slut": 1797595093,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/bondgarden/traktor/traktor-liggande-mix-ljud-en.mp4",
+   "vad": "render",
+   "koad": 1797595094,
+   "start": 1797595094
   }
  ]
 }
