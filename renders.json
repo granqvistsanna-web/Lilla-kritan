@@ -1,5 +1,5 @@
 {
- "at": 1797578843,
+ "at": 1797578955,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -15,14 +15,6 @@
    "koad": 1797577261,
    "start": 1797577817,
    "slut": 1797578247,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
-   "vad": "render",
-   "koad": 1797577562,
-   "start": 1797577833,
-   "slut": 1797577858,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "render",
    "koad": 1797578772,
-   "start": 1797578773
+   "start": 1797578773,
+   "slut": 1797578954,
+   "kod": 1
   },
   {
    "text": "produktion/fframes-bok/exportera.mjs",
@@ -141,7 +135,8 @@
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "render",
-   "koad": 1797578834
+   "koad": 1797578834,
+   "start": 1797578954
   },
   {
    "text": "produktion/fframes-bok/facit.mjs",
