@@ -35,8 +35,9 @@ fn kompx(i: usize, p: usize) -> f32 { (BREDD[i] + BREDD[p]) / 2. + 0.08 }
 /// delen där frukt i dansar ensam
 const SOLO: [usize; 8] = [1, 2, 3, 4, 6, 7, 8, 9];
 const HEM: usize = 13;
-/// uppropet i introt: frukt j hoppar till på slag UPPROP + 0,5 + 0,5 j i del 0 ("Frukten är här!")
-const UPPROP: f32 = 12.;
+/// introt: skålen är tom på "Blå, blå, blå, skålen är blå", och frukt j faller ner i den och landar på slag FALL + j i del 0
+/// ("Vem gömmer sig där? Frukten är här!", Sanna 2026-12-18: "can bowl be empty at start and maybe fruit fall and fill it")
+const FALL: f32 = 9.;
 
 fn mjuk(k: f32) -> f32 { let k = k.clamp(0., 1.); k * k * (3. - 2. * k) }
 fn vikt(x: f32) -> f32 { (PI / 2. * (PI * x).cos()).sin() }
@@ -140,6 +141,8 @@ pub struct Frukten {
     bokstaver: Vec<(NodeId, f32)>,
     /// tre prickar i fruktens färg på väggen, en per färgord ("gul, gul, gul")
     prickar: Vec<NodeId>,
+    /// vit klistermärkskant bakom varje prick: gult på gul botten syntes inte (Sanna 2026-12-18: "yellow dots dont show")
+    kanter: Vec<NodeId>,
     radx: Vec<f32>,
     gruppx: [Vec<f32>; 2],
     iris: f32,
@@ -172,6 +175,8 @@ impl Frukten {
         // prickarna: platta skivor strax framför tonbottnens vägg (z −0,95), utan ljus och skugga
         let skiva = Arc::new(Geometry::circle(0.13, 64));
         let prickar = (0..3).map(|_| v.scen.add_to(dansgrupp, Node::mesh(skiva.clone(), Material::unlit(Rgb::WHITE)).shadows(false, false))).collect();
+        let kant = Arc::new(Geometry::circle(0.13 * 1.16, 64));
+        let kanter = (0..3).map(|_| v.scen.add_to(dansgrupp, Node::mesh(kant.clone(), Material::unlit(hex("#FFFDF4"))).shadows(false, false))).collect();
         let radx = rad(&[0, 1, 2, 3, 4, 5, 6, 7], RADK, 0.05);
         let gruppx = [rad(&[0, 1, 2, 3], GRUPPK, 0.1), rad(&[4, 5, 6, 7], GRUPPK, 0.1)];
 
@@ -231,7 +236,7 @@ impl Frukten {
         // landar på tonbottnen och efter det stora hoppet, plopp när de landar hemma. Inget fågelkvitter inomhus (granskningen)
         let f = |fil: &str| format!("assets/ljud/effekter/{fil}.m4a");
         let mut lj = vec![serde_json::json!({ "t": 0, "fil": "avsnitt/094-frukten-dansar/sang.m4a", "vol": 1.0 })];
-        for j in 0..8 { lj.push(serde_json::json!({ "t": t(d0 + UPPROP + 0.5 * j as f32), "fil": f(&format!("pop/pop-{}", 3 + j % 2)), "vol": 0.1 })); }
+        for j in 0..8 { lj.push(serde_json::json!({ "t": t(d0 + FALL + j as f32), "fil": f("pop/pop-2"), "vol": 0.18 })); }   // plopp när de landar i skålen, som hemma
         for (i, &k) in SOLO.iter().enumerate() { let d = takt.d(k);
             lj.push(serde_json::json!({ "t": t(d - 2.5), "fil": f("pop/pop-1"), "vol": 0.2 }));
             lj.push(serde_json::json!({ "t": t(takt.ds(k, 1.)), "fil": f(&format!("landa-mjuk/landa-mjuk-{}", 1 + i % 4)), "vol": 0.22 }));
@@ -242,7 +247,7 @@ impl Frukten {
         let ljud = ljud::las(&serde_json::Value::Array(lj).to_string(), ROT);
 
         Frukten { iris: sang - 3.35, ljud, renderer: bild::renderer(), bilder, dansgrupp, botten: v.hitta("botten"), angen, dans, i_skalen, extra, skalen: v.hitta("skålen"), moln,
-            blommor, bokstaver, prickar, radx, gruppx, scen: v.scen, takt }
+            blommor, bokstaver, prickar, kanter, radx, gruppx, scen: v.scen, takt }
     }
 
     pub fn ljudmapp(&self) -> std::path::PathBuf { ljud::ljudmapp(&self.ljud, ROT, "frukten094") }
@@ -299,7 +304,7 @@ impl Frukten {
         for &id in &self.angen { s[id].visible = !pa_botten; }
         s[self.dansgrupp].visible = pa_botten; s[self.dansgrupp].position.y = 0.;
         for d in &self.dans { s[d.id].visible = false; }
-        for &id in &self.prickar { s[id].visible = false; }
+        for &id in self.prickar.iter().chain(&self.kanter) { s[id].visible = false; }
 
         // ängen: molnen står nästan still i bild, blommorna vajar, skålen gungar på slaget, titeln ett ord i taget
         if !pa_botten {
@@ -339,16 +344,16 @@ impl Frukten {
                 if (0. ..1.).contains(&q) { let v = (PI * q).sin(); (hojd * v, -0.05 * v, 0.08 * v) }
                 else if q >= 1. { let v = stot((q - 1.) * langd, 0.09); (0., 0.06 * v, -0.08 * v) } else { (0., 0., 0.) } };
             let lagg = |(dy, dx, dyy): (f32, f32, f32), p: &mut Vec3, sx: &mut f32, sy: &mut f32| { p.y += dy; *sx += dx; *sy += dyy; };
-            let synlig = if t < a || t >= hz { true } else if t < z {
+            let (fa, fz) = (tk.t(d0 + FALL - 1. + j as f32), tk.t(d0 + FALL + j as f32));
+            let synlig = if t < fa { false } else if t < fz { let q = (t - fa) / (fz - fa); p.y += 0.8 * (1. - q * q); true }   // faller ner i den tomma skålen
+                else if t < a || t >= hz { true } else if t < z {
                 let upp = 0.17 * studs((t - a) / (b1 - a)); let st = 1. + 0.15 * mjuk((t - a) / (b1 - a)); sx *= st; sy *= st;   // upp över de andra (inte fram: då går den genom skålens kant), lite större
                 p.y += upp + if t < b2 { 0.02 * (PI * (sl - d)).sin().abs() } else { 1.3 * ((t - b2) / (z - b2)).powi(2) }; true }
                 else if t >= ha { let q = (t - ha) / (hz - ha); p.y += 0.8 * (1. - q * q); true } else { false };
             if j == 7 { let k = tk.o("kikar"); p.y += 0.06 * mjuk((t - k) / 0.35) * mjuk((k + 2.2 - t) / 0.4); }
             if t < a {
-                // introt: "Vem gömmer sig där?" tre kikar upp fort, "Frukten är här!" uppropet (en frukt per halvslag i sångens ordning),
-                // "Gul och röd och grön och lila" frukterna i den färgen, "ett, två, tre" alla tre gånger
-                if let Some(n) = [3usize, 6, 1].iter().position(|&v| v == j) { lagg(hopp(d0 + 9. + n as f32, 0.05, 0.6), &mut p, &mut sx, &mut sy); }
-                lagg(hopp(d0 + UPPROP + 0.5 + 0.5 * j as f32, 0.075, 0.9), &mut p, &mut sx, &mut sy);
+                // introt: landar i skålen (platt en kort stund), "Gul och röd och grön och lila" frukterna i den färgen, "ett, två, tre" alla tre gånger
+                lagg(hopp(d0 + FALL + j as f32, 0., 1.), &mut p, &mut sx, &mut sy);
                 for (n, vem) in [&[0usize, 6][..], &[1, 7], &[4, 5], &[3]].iter().enumerate() {
                     if vem.contains(&j) { lagg(hopp(tk.slag(tk.ord["intro_farg"][n].as_f64().unwrap() as f32) + 0.5, 0.07, 0.7), &mut p, &mut sx, &mut sy); } }
                 for n in 0..3 { lagg(hopp(tk.slag(tk.ord["klapp"][n].as_f64().unwrap() as f32) + 0.4, 0.04, 0.45), &mut p, &mut sx, &mut sy); }
@@ -380,10 +385,11 @@ impl Frukten {
                 land.push((tk.t(tk.ds(k, 1.)), 0., BREDD[j], H[j] / 0.57)); land.push((tk.t(hopp), 0., BREDD[j], 1.2 * H[j] / 0.57));
                 // prickarna: en per färgord ("gul, gul, gul" = en, två, tre), i en båge över frukten. De pulserar ihop på "bananen är gul" och lite på varje slag
                 let (pf, y0) = (hex(PRICK[FARG[j]]), 0.3 + 0.7 * H[j]);   // lågt nog, men över ananasens blad att hela prickarna syns i helbilden
-                for (n, &id) in self.prickar.iter().enumerate() {
+                for (n, (&id, &kid)) in self.prickar.iter().zip(&self.kanter).enumerate() {
                     let e = studs((t - tk.farg(j, n)) / 0.3) * (1. + 0.16 * stot(t - tk.ar(j), 0.08) + 0.025 * stot(u, 0.1));
                     s[id].visible = e > 0.01; s[id].position = vec3(0.72 * (n as f32 - 1.), y0 + if n == 1 { 0.12 } else { 0. }, -0.93); s[id].scale = Vec3::splat(0.85 * e.max(0.01));
                     if let Some(m) = s[id].material_mut() { m.color = pf; }
+                    s[kid].visible = s[id].visible; s[kid].position = s[id].position - vec3(0., 0., 0.004); s[kid].scale = s[id].scale;
                 }
                 // kompisen med samma färg: hoppar in från höger och landar på slag 5 ("också"), dansar samma steg bredvid och hoppar ut före klippet på slag 8
                 if let (Some(k), true) = (KOMPIS[j], q > 4. && q < 8.) {
