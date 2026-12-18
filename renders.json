@@ -1,14 +1,6 @@
 {
- "at": 1797576526,
+ "at": 1797576528,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797574861,
-   "start": 1797574861,
-   "slut": 1797575339,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kontroll",
@@ -151,7 +143,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "render",
    "koad": 1797576521,
-   "start": 1797576521
+   "start": 1797576521,
+   "slut": 1797576527,
+   "kod": 0
   },
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
