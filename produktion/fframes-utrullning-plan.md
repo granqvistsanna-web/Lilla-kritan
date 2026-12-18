@@ -1,6 +1,6 @@
 # fframes för alla framtida videor – utrullningsplan
 
-Sanna 2026-12-18: *"this rust workflow is great, lets implement it in the future for all videos"*. Det här är planen för hur det görs. **Läge 2026-12-18:** steg 0–2 är gjorda (se loggen i `produktion/fframes-bok/PLAN.md` och receptet i `format/fframes.md`); nästa är steg 3–4 med första nya bokavsnittet.
+Sanna 2026-12-18: *"this rust workflow is great, lets implement it in the future for all videos"*. Det här är planen för hur det görs. **Läge 2026-12-18:** steg 0–2 är gjorda (se loggen i `produktion/fframes-bok/PLAN.md` och receptet i `format/fframes.md`); nästa är steg 3–4 med första nya bokavsnittet. **Sanna 2026-12-18:** första fframes-videon blir **094 Frukten dansar** (Kritans musik, steg 7 före steg 3–6), med en ny sång, och fframes-versionen publiceras (avsteg från princip 2, 094 var bara förhandsvisad).
 
 **Läget:** 072 Kaninen och isen i boken finns i fframes (Rust, GPU, `avsnitt/072-…/fframes/`) med det delade biblioteket `kritan` (`produktion/fframes-bok/`). Hela filmen (3:17) renderas på ca 2 min lokalt. three.js tar 50–60 min lokalt eller 1–4 h i molnet. Sanna godkände utseendet efter skärpefixen (e018a9e9f). Jämförelsen ligger i `avsnitt/072-…/fframes/film/jamforelse-threejs-fframes.mp4`.
 
@@ -164,7 +164,7 @@ Steg 0–2 och 4–6 behövs innan fframes är standard för Kritans bok, allts�
 
 ## Öppna frågor till Sanna
 
-1. Vilket avsnitt blir det första nya i fframes (steg 4)?
+1. ~~Vilket avsnitt blir det första nya i fframes?~~ 094 Frukten dansar (Sanna 2026-12-18).
 2. Ska storyboarden (grind 5) göras i fframes från andra avsnittet, eller stanna i three.js?
 3. Vill du prova fframes förhandsvisning med kommentarer direkt i bilden som komplement till feedbacksidan?
 4. Får vendor-lapparna föreslås för fframes, så att framtida uppgraderingar blir enklare? Det betyder att skicka kod till ett externt projekt.
