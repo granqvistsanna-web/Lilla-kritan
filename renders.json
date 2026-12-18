@@ -1,14 +1,6 @@
 {
- "at": 1797600911,
+ "at": 1797600936,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/film/forhand-099-v2.mp4",
-   "vad": "render",
-   "koad": 1797596264,
-   "start": 1797596265,
-   "slut": 1797596466,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/far/far-liggande-mix-ljud.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "render",
    "koad": 1797600909,
-   "start": 1797600909
+   "start": 1797600909,
+   "slut": 1797600936,
+   "kod": 0
   }
  ]
 }
