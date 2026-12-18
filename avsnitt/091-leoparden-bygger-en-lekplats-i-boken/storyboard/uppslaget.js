@@ -6,22 +6,22 @@
 // träden bakom staketet, skuggträdet, blommor och en grästuva i förgrunden och solen med ansikte. Gungställningen och leksakerna är inte med (fordonen står vid staketet).
 import * as THREE from 'three';
 import { duk, tex, trim, SIDA, kritYta } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { v3, bild, lad, stall, kontur } from '/produktion/three-rum/popupbok/uppslag.js';
+import { v3, bild, lad, stall, kontur, urklipp, djup, mat } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ, MW, fotSank, byggUppslaget } from '/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppslaget.js';
 import { solAnsikte } from '/avsnitt/097-motsatser-i-boken-2/storyboard/uppslaget.js';
 const P = '/produktion/three-rum/popupbok/bilder/', RV2 = RQ + 'rutschkana-gul-v2/cut/rutschkana-gul-v2';
 
 // ---- platserna [x, z, höjd] ----
 export const SL = [-0.3, 0.1, 0.15];          // sandlådan (och gropen)
-export const RK = [0.04, 0.08, 0.26];         // rutschkanan v2 på ritningen: stegen till höger, kanan slutar i sandlådans högra del
+export const RK = [0.14, 0.08, 0.31];         // rutschkanan v2 på ritningen: stegen till höger; större och längre från sandlådan (Sanna 2026-12-18 "make rutchkana bigger", "more space between")
 // rutschkanans punkter (x från kortets mitt, y över sidan): räckets topp där kroken håller, plattformen, stegens fot och kanan uppifrån och ner (v2-bildens px)
 const RPX = ([px, py]) => [(px / 1863 - 0.5) * RK[2] * 1863 / 1158, (1 - py / 1158) * RK[2]];
 export const RACKE = RPX([1570, 60]), PLATTFORM = RPX([1590, 250]), STEGE = RPX([1590, 1158]), KANAN = [[1300, 230], [1100, 320], [900, 560], [700, 860], [450, 1010], [120, 1040]].map(RPX);
 export const RV = [0.62, 0.2];                // rutschkanan väntar på gräset till höger
 export const HOGX = -0.3, HOGZ = -0.08;       // jordhögen bakom gropen
 export const LX = 0.34, LZ = 0.22;            // leopardens plats
-export const PX = 0.3 / 1130;                 // världsenheter per px i fordonens 2048-filer
-export const STAKETPLATS = { gravskopa: [-0.9, -0.2], tippbil: [-0.3, -0.22], kran: [0.86, -0.2] };
+export const PX = 0.345 / 1130;               // världsenheter per px i fordonens 2048-filer (15 % större, Sanna 2026-12-18 "make fordon a bit larger")
+export const STAKETPLATS = { gravskopa: [-1.0, -0.2], tippbil: [-0.3, -0.22], kran: [0.86, -0.2] };
 export const POSE0 = { gravskopa: { arm: 0, skopa: 0 }, tippbil: { flak: 0 }, kran: { bom: 0, ned: 0 } };
 // fönstret (krämvitt bakom karossen), ögonen och munnen, i 2048-filens px
 const ANSIKTE = {
@@ -33,7 +33,7 @@ const PAD = 900, DW = 2048 + 2 * PAD, DH = 2048 + PAD;
 const vridP = (p, c, a) => { const r = -a * Math.PI / 180, dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * Math.cos(r) - dy * Math.sin(r), c[1] + dx * Math.sin(r) + dy * Math.cos(r)]; };
 
 export async function byggLekplatsen(SC) {
-  const { scen } = SC, U = await byggUppslaget(scen, { farg: '#E3A92B', figur: (await bild(RV2 + '.png')) }), { kort, platt } = U;
+  const { scen } = SC, n0 = scen.children.length, U = await byggUppslaget(scen, { farg: '#E3A92B', figur: (await bild(RV2 + '.png')) }), { kort, platt } = U;
   for (const r of [SC.R, SC.renderer]) if (r) r.localClippingEnabled = true;
   const K = (m, h, x, z, o = {}) => { const k = kort(m, h, x, z, { ...o, y: (o.y ?? SIDA) - (o.sank ?? fotSank(m.image)) * h }); stall(k, 1); return k; };
   const av = k => { k.m.visible = false; if (k.flik) k.flik.visible = false; };
@@ -51,8 +51,9 @@ export async function byggLekplatsen(SC) {
   const STAKET = [K(STV, 0.14, 0.05, -0.31)];
   const TRAD = [trad(TV1, 0.8, -1.02, -0.44), trad(TV3, 0.62, -0.68, -0.52), trad(TV2, 0.74, 1.08, -0.46), trad(TV3, 0.56, 0.78, -0.56), trad(TV2, 0.7, 0.52, -0.14)];
   const LEK = [];
-  for (const [f, h, x, z] of [['lag-gul', 0.1, -0.72, 0.5], ['flack-rosa', 0.07, -0.3, 0.66], ['flack-vit', 0.07, 0.72, 0.52]]) LEK.push(K(await lad(RQ + 'blomgrupper/cut/' + f + '.png'), h, x, z));
-  LEK.push(K(await lad(RQ + 'grastuvor/cut/tuva-bred.png'), 0.06, 0.6, 0.58));
+  // förgrunden: samma vita blomma och samma grästuva överallt (Sanna 2026-12-18 "all same white flower + grass fg assets")
+  const VITB = await lad(RQ + 'blomgrupper/cut/flack-vit.png'), TUVA = await lad(RQ + 'grastuvor/cut/tuva-bred.png');
+  for (const [m, h, x, z] of [[VITB, 0.07, -0.78, 0.5], [TUVA, 0.055, -0.62, 0.56], [VITB, 0.06, -0.34, 0.66], [VITB, 0.07, 0.74, 0.52], [TUVA, 0.06, 0.6, 0.58], [VITB, 0.06, 1.05, 0.44], [TUVA, 0.05, -1.08, 0.42]]) LEK.push(K(m, h, x, z));
   const SOL = U.SOLMOLN.at(-1); SOL.material.map = tex(trim(solAnsikte(await bild(P + 'sol-bok.png')))); SOL.material.needsUpdate = true;
   const GARD = [...TRAD, ...LEK, ...STAKET];   // det som syns på uppslaget
 
@@ -138,17 +139,66 @@ export async function byggLekplatsen(SC) {
     nara: g => [v3(g, 0.34, 1.0), v3(g, 0.27, 0.15), 25],
     ritar: () => [v3(-0.06, 0.42, 1.5), v3(-0.06, 0.22, 0.05), 31],
     ritning: () => [v3(0.0, 0.44, 1.7), v3(0.0, 0.24, 0.05), 31],
-    vanster: () => [v3(-0.95, 0.4, 1.45), v3(-0.95, 0.27, 0.0), 31],      // grävskopan kikar in från vänster kant (P1a)
-    hoger: () => [v3(0.95, 0.4, 1.45), v3(0.95, 0.27, 0.0), 31],         // tippbilen (P1b)
-    hogerhog: () => [v3(0.92, 0.44, 1.55), v3(0.92, 0.3, 0.0), 31],      // kranen (P1c)
+    // utan bok (2026-12-18) kikar fordonen in från bildens kant: vyerna flyttade inåt så att bildkanten ligger där sidans kant låg
+    vanster: () => [v3(-0.74, 0.4, 1.45), v3(-0.74, 0.27, 0.0), 31],      // grävskopan kikar in från vänster kant (P1a)
+    hoger: () => [v3(0.74, 0.4, 1.45), v3(0.74, 0.27, 0.0), 31],         // tippbilen (P1b)
+    hogerhog: () => [v3(0.69, 0.44, 1.55), v3(0.69, 0.3, 0.0), 31],      // kranen (P1c)
+    titel: () => [v3(0.0, 1.78, 2.1), v3(0.0, 1.92, 0.0), 32],           // himlen med titeln (utan bok)
     grav: () => [v3(-0.38, 0.42, 1.45), v3(-0.38, 0.24, 0.0), 30],
     gropen: () => [v3(-0.3, 0.32, 0.95), v3(-0.3, 0.14, 0.05), 29],
     tipp: () => [v3(-0.1, 0.42, 1.5), v3(-0.1, 0.24, 0.0), 30],
     kran: () => [v3(0.5, 0.5, 1.75), v3(0.5, 0.3, 0.0), 30],
     kranlyft: () => [v3(0.35, 0.5, 1.7), v3(0.35, 0.3, 0.0), 30],
-    rutsch: () => [v3(-0.12, 0.36, 1.2), v3(-0.12, 0.2, 0.08), 29],
+    rutsch: () => [v3(-0.04, 0.44, 1.5), v3(-0.04, 0.27, 0.08), 30],   // vidare och högre: den större rutschkanan och leoparden på toppen får plats (2026-12-18)
     staket: () => [v3(0.0, 0.44, 1.95), v3(0.0, 0.3, -0.2), 33],
     ut: () => [v3(0.0, 0.58, 2.3), v3(0.0, 0.38, 0), 33],
   };
-  return { ...U, K, GARD, FORDON, SAND, RUTSCH, LYFT, SANDK, RUTSCHK, GROP, HOG, KLUMP, VY };
+  // skrivbordet, kritorna och boken (skrivbord() och skapaBok() i byggUppslaget): letas upp efter innehåll
+  const BOKEN = scen.children.slice(n0).filter(o => o.getObjectByName?.('parmen') || o.geometry?.parameters?.width === 14 || (o.isGroup && o.children.some(c => c.geometry?.type === 'CylinderGeometry')));
+  console.log('091 utan bok: gömmer', BOKEN.length, 'av', scen.children.length - n0);
+  return { ...U, BOKEN, K, GARD, FORDON, SAND, RUTSCH, LYFT, SANDK, RUTSCHK, GROP, HOG, KLUMP, VY };
+}
+
+// ---- utan bok (Sanna 2026-12-18 "can we do this without book, seamless scene like kritans musik"): boken, bordet, kritorna och bokens kullar och himmel
+// göms; i stället marken, tre långa kullar (082), en ren himmel med solens sken (098), solen med ansikte, några moln och fler träd utanför sidan ----
+export async function utanBok(SC, O) {
+  const { scen } = SC, PI = Math.PI, C3 = h => new THREE.Color(h);
+  if (!O.BOKEN.some(o => o.getObjectByName?.('parmen'))) throw new Error('091 utan bok: hittar inte boken');
+  const gom = () => { for (const o of O.BOKEN) o.traverse(c => { c.visible = false; }); }; gom();   // satt() kan visa sidorna igen: göms varje bildruta (liv)
+  for (const k of O.BAK) { k.m.visible = false; k.av = true; if (k.flik) k.flik.visible = false; }
+  const krit = (w, h, f, n = 0.7) => { const c = duk(w, h); kritYta(c.getContext('2d'), w, h, ...f, n); return c; };
+  // sidans gräs (med vägen och papperskanten) göms; vägen ritas om, samma form som 075:s vagen() men vidare åt båda hållen
+  scen.getObjectByName('sidan').visible = false;
+  { const X0 = -4, X1 = 4, Z0 = -0.4, Z1 = 0.6, k = 512, W = (X1 - X0) * k, D = (Z1 - Z0) * k, px = v => (v - X0) * k, pz = v => (v - Z0) * k;
+    const v = duk(W, D), q = v.getContext('2d'); q.lineCap = q.lineJoin = 'round'; q.strokeStyle = '#000'; q.lineWidth = 0.16 * k;
+    q.beginPath(); q.moveTo(px(-4.2), pz(0.12)); q.bezierCurveTo(px(-2.8), pz(0.2), px(-2.2), pz(0.24), px(-1.6), pz(0.18)); q.bezierCurveTo(px(-0.8), pz(0.04), px(-0.3), pz(0.2), px(0.2), pz(0.12));
+    q.bezierCurveTo(px(0.7), pz(0.04), px(1.1), pz(0.18), px(1.6), pz(0.1)); q.bezierCurveTo(px(2.3), pz(0.0), px(3.0), pz(0.06), px(4.2), pz(0.14)); q.stroke();
+    q.globalCompositeOperation = 'source-in'; q.drawImage(krit(W, D, ['#D8B47C', '#E6C898', '#C49C64']), 0, 0);
+    let f = 11; const r = () => (f = (f * 9301 + 49297) % 233280) / 233280; q.globalCompositeOperation = 'source-atop';
+    for (let i = 0; i < 100; i++) { q.fillStyle = r() < 0.5 ? '#B98F5C' : '#EBD3A6'; q.beginPath(); q.ellipse(r() * W, r() * D, 4 + r() * 4, 3 + r() * 3, r() * 3, 0, 7); q.fill(); }
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(X1 - X0, Z1 - Z0), mat(tex(v), { transparent: true, opacity: 0.9, depthWrite: false })); m.rotation.x = -PI / 2; m.position.set(0, SIDA + 0.0004, (Z0 + Z1) / 2); m.receiveShadow = true; scen.add(m); }
+  { const t = tex(krit(2048, 1600, ['#7CCB4E', '#A2DE72', '#5DB040'])); t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.repeat.set(16 / 3.2, 8 / 2.5);
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(16, 8), mat(t)); g.rotation.x = -PI / 2; g.position.set(0, SIDA - 0.0004, 1.6); g.receiveShadow = true; scen.add(g); }
+  for (const [farg, z, hojd, rutaB, a, b, dis] of [[['#A9CFA0', '#BBDCB2', '#98C18E'], -1.9, 1.0, 3.4, 0.17, 0.05, 0.08], [['#8FC07C', '#A3CF91', '#7DB16A'], -1.5, 0.74, 2.6, -0.12, 0.06, 0.04], [['#6FB556', '#85C76C', '#5CA245'], -1.1, 0.44, 2.1, 0.07, -0.04, 0]]) {
+    const W = 1536, H = Math.round(W * hojd / rutaB), q = duk(W, H), x = q.getContext('2d'), px = W / rutaB, y = i => (0.02 + Math.abs(a) + Math.abs(b) + a * Math.cos(PI * i / W) + b * Math.cos(3 * PI * i / W)) * px;
+    const form = e => { x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W; i += 8) x.lineTo(i, y(i) + e); x.lineTo(W, H); x.closePath(); };
+    x.fillStyle = '#FFFDF6'; form(0); x.fill(); x.save(); form(0.016 * px); x.clip(); x.drawImage(krit(W, H, farg), 0, 0); x.restore();
+    const t = tex(q); t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.x = 16 / rutaB; const m = new THREE.Mesh(new THREE.PlaneGeometry(16, hojd), urklipp(t)); m.customDepthMaterial = djup(t);
+    m.material.emissive.set('#B4E3F8'); m.material.emissiveIntensity = dis; m.position.set(0, SIDA + hojd / 2 - 0.02, z); m.receiveShadow = false; scen.add(m); }
+  const SOLP = v3(0.95, 1.35, -2.4);
+  const HM = new THREE.ShaderMaterial({ depthWrite: false, uniforms: { a: { value: C3('#1E93DE') }, b: { value: C3('#5DBEF2') }, c: { value: C3('#B4E3F8') }, sol: { value: SOLP }, sken: { value: C3('#FFF6D2') } },
+    vertexShader: 'varying vec3 p; void main() { vec4 w = modelMatrix * vec4(position, 1.0); p = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: `uniform vec3 a, b, c, sol, sken; varying vec3 p; void main() { float h = (p.y - 0.45) / 2.2; vec3 f = mix(c, b, smoothstep(0.0, 0.38, h)); f = mix(f, a, smoothstep(0.28, 1.0, h));
+      float d = length(p.xy - sol.xy); f = mix(f, sken, 0.5 * exp(-d * d * 4.0) + 0.14 * exp(-d * 1.6)); gl_FragColor = vec4(f, 1.0); }` });
+  const HIM = new THREE.Mesh(new THREE.PlaneGeometry(20, 9), HM); HIM.position.set(0, 3, -2.5); scen.add(HIM);
+  const platta = (map, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(h * map.image.width / map.image.height, h), new THREE.MeshBasicMaterial({ map, alphaTest: 0.5, alphaToCoverage: true })); m.customDepthMaterial = djup(map); m.position.set(x, y, z); scen.add(m); return m; };
+  const [M1, M2, M3] = await Promise.all(['moln-stor', 'moln-mellan', 'moln-liten'].map(n => lad(P + n + '.png')));
+  const SOL = platta(tex(trim(solAnsikte(await bild(P + 'sol-bok.png')))), 0.42, ...SOLP.toArray());
+  // de höga molnen ligger utanför titeln
+  const MOLN = [[M1, 0.26, -1.05, 1.18], [M2, 0.19, -0.2, 1.32], [M3, 0.13, 1.6, 1.12], [M1, 0.3, -1.85, 2.95], [M2, 0.24, 1.7, 3.0], [M3, 0.16, 0.25, 3.1]].map(([b, h, x, y], i) => ({ m: platta(b, h, x, y, -2.3 - 0.01 * i), x, f: i % 2 ? 1 : -1 }));
+  // fler träd utanför sidans kant, så att världen fortsätter åt båda hållen
+  const [TV1, TV2, TV3] = await Promise.all(['trad-var-1', 'trad-var-2', 'trad-var-3'].map(n => lad(P + n + '.png')));
+  const TRAD = [[TV2, 0.74, -1.55, -0.5], [TV1, 0.82, -2.0, -0.62], [TV3, 0.6, -2.45, -0.48], [TV3, 0.62, 1.5, -0.56], [TV1, 0.8, 1.95, -0.5], [TV2, 0.7, 2.45, -0.6]].map(([m, h, x, z]) => O.K(m, h, x, z, { sank: fotSank(m.image) + 0.05 }));
+  function liv(t) { gom(); for (const { m, x, f } of MOLN) m.position.x = x + f * 0.004 * t; SOL.rotation.z = 0.04 * Math.sin(2 * PI * t / 9); }
+  return { liv, TRAD };
 }

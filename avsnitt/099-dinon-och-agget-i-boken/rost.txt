@@ -5,32 +5,44 @@
 05-hej-lila-dinon  [happy] Titta, där är lila dinon! Hej, lila dinon!
 06-hittat-ett-agg  [curious] Har du hittat ett ägg, lila dinon?
 07-agget-rullar  [surprised] Oj! Ägget rullar!
-08-ser-du-ett-bo  [curious] Var bor ägget? Ser du ett bo?
+07b-puh  [happy] Puh! Lila dinon fångade ägget.
+08-var-hor-agget-hemma  [curious] Var hör ägget hemma? Ser du ett bo?
 09-dar-ar-boet  [happy] Där! Ett bo, på andra sidan vattnet.
 10-over-vattnet  [curious] Men hur ska lila dinon komma över vattnet?
 11-ritar-nagot-langt  [curious] Kritan ritar något långt. Vad blir det?
 12-en-bro  [happy] En bro! Varsågod, lila dinon.
 13-tack-kritan  [happy] Tack, kritan!
 14-rulla-rulla  [playful] Rulla, rulla … försiktigt …
+14b-nastan  [surprised] Oj! Nästan!
 15-framme  [happy] Framme! Nu är ägget hemma i boet.
 16-sa-manga-agg  [surprised] Oj! Så många ägg!
 17-agget-ror-sig  [surprised] Titta! Ägget rör sig!
 18-hor-du  [curious] Hör du? Vem är det där inne?
-19-en-liten-dino  [happy] En liten dino! Hej, lilla dino!
+18b-ett-litet-oga  [curious] Titta! Ett litet öga!
+19-en-dinosaurieunge  [happy] En dinosaurieunge! Hej, du!
 20-en-till  [surprised] Oj! En till!
 21-alla-ror-sig  [surprised] Titta! Alla äggen rör sig!
 22-dinosaurieungar  [warm] Åh, så många dinosaurieungar! Vad söta!
 23-hur-manga  [curious] Hur många är de?
 24-fem-sma  [happy] Ett, två, tre, fyra, fem! Fem små dinosaurier!
 25-foljer-lila-dinon  [playful] Alla följer lila dinon. Hopp, hopp, hopp!
-26-mysig-dinodag  [warm] Åh, vilken mysig dinodag!
-26a-hungriga  [curious] Är de små hungriga, lila dinon?
-26b-hamtar-blad  [happy] Lila dinon hämtar ett stort, grönt blad.
-26c-mums  [playful] Mums, mums! De små äter bladet.
-26d-matta  [warm] Nu är alla mätta och glada!
-27-ska-ni-sova  [curious] Vad sa du, lila dinon? Ska ni sova nu?
+25b-tror-de-mamma  [playful] Tror de små att lila dinon är mamma?
+25c-en-kompis  [warm] Nej! Lila dinon är en kompis.
+26a-vad-ater-de  [curious] De små är hungriga. Vad äter små dinosaurier?
+26b-en-sten  [playful] En sten? Nej, inte en sten!
+26c-hogt-upp  [happy] Titta! Gröna blad, högt upp i trädet.
+26d-for-hogt  [warm] Det är för högt.
+26e-var-ar-mamma  [curious] Var är mamma?
+26f-vem-kommer  [curious] Hör du? Vem kommer där?
+26g-en-stor-fot  [surprised] Oj! En stor fot!
+26h-det-ar-mamma  [warm] Det är mamma! Hej, mamma!
+26i-mamma-nar  [happy] Mamma når de gröna bladen.
+26j-mums-bladen  [playful] Mums, mums! De små äter bladen.
+26k-mamma-ar-glad  [warm] Mamma är glad. Lila dinon bar hem ägget.
+27-ar-de-trotta  [curious] Är de små trötta? Ska ni sova nu?
 28-bra-ide  [warm] Ja, bra idé!
 29-da-sager-vi-hej-da  [warm] Då säger vi hej då.
 30-hej-da-bron-boet  [warm] Hej då, bron! Hej då, boet!
 31-hej-da-sma-dinosaurier  [warm] Hej då, små dinosaurier!
+31b-hej-da-mamma  [warm] Hej då, mamma!
 32-hej-da-lila-dinon  [happy] Och hej då, lila dinon! Vi ses!

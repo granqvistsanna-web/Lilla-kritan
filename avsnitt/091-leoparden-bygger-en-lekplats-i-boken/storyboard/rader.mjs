@@ -68,12 +68,14 @@ const MWH = 2.26 * 1.3 / 2;
 const G = (pose = {}) => ({ x: -0.62, z: 0.03, pose }), GKANT = { x: -MWH + 0.04, z: 0.05, kant: 'v', pose: { arm: -8, skopa: 10 } };
 const T = (pose = {}) => ({ x: -0.03, z: -0.02, pose }), TKANT = { x: MWH - 0.1, z: 0.05, kant: 'h' };
 const KR = (mal, pose = {}) => ({ mal, z: -0.05, pose: { bom: 95, ...pose } }), KKANT = { x: MWH + 0.06, z: 0.0, kant: 'h', pose: { bom: 100, ned: 120 } };
+// rad 38: spinnet 0,3 s efter klippet, inte på det (qa-film.sh 2026-12-18: första spinnet slutar tvärt i filen och lästes som röst som klipps)
 const GRAVTAG = s0 => [['grav/grav-1', s0 + GRAV[0], 0.5], ['grav/grav-1', s0 + GRAV[1], 0.45], ['duns/duns-2', s0 + GRAV[2] + 0.1, 0.4]];
 export const RADER = [
-  { id: '01', d: 2.0, plats: 'Skrivbordet, helbild', malin: [M('01', 0.5)], ljud: [['glimt/glimt-1', 0.1, 0.4]], ljudtext: 'glimt, musik E',
-    bild: 'Den stängda gula boken med rutschkanan i siluett på pärmen', s: { vy: 'bord', parm: 0, kort: 0, leo: null, gravskopa: null, tippbil: null, kran: null, rutsch: null, sand: null, ritning: 0, grop: 0, hog: 0 } },
-  { id: '02', d: 1.7 + L('02') + GLES, plats: 'Uppslaget, kameran glider in', malin: [M('02', 1.7)], ljud: [['prassel-tyg/prassel-tyg-1', 0, 0.5], ['pop/pop-1', 1.2, 0.4]], ljudtext: 'prassel-tyg, pop',
-    bild: 'Pärmen slås upp, korten fälls upp: kullarna, staketet, den tomma gräsplätten', s: { vy: 'hel', parm: 1, kort: 1 } },
+  // utan bok (Sanna 2026-12-18 "can we do this without book, semaless scene like kritans musik"): titeln i himlen, inget "En bok!" (som 098)
+  { id: '01', d: 3.4, plats: 'Himlen, titeln', ljud: [['glimt/glimt-1', 0.2, 0.35], ['fagelkvitter/fagelkvitter-1', 0.2, 0.25, { langd: 8, fade: 3 }]], ljudtext: 'glimt, fagelkvitter, musik E',
+    bild: 'Titeln kommer bokstav för bokstav i himlen över kullarna', s: { vy: 'titel', parm: 0, kort: 0, leo: null, gravskopa: null, tippbil: null, kran: null, rutsch: null, sand: null, ritning: 0, grop: 0, hog: 0 } },
+  { id: '02', d: 2.5 + L('02') + GLES, plats: 'Kameran åker ner till gräset', malin: [M('02', 2.5)], ljud: [['swoosh/swoosh-1', 0.2, 0.3]], ljudtext: 'swoosh',
+    bild: 'Kameran åker ner från himlen till gräsmattan: kullarna, staketet, den tomma gräsplätten', s: { vy: 'hel', parm: 1, kort: 1 } },
   { id: '03', d: 0.8 + L('03') + GLES, plats: 'Leoparden, halvbild', malin: [M('03', 0.8)], ljud: [['hopp-mjuk/hopp-mjuk-1', 0.1, 0.4], [S + '2', 0.5, 0.8]], ljudtext: 'hopp-mjuk, spinn-gullig-2',
     bild: 'Leoparden skuttar upp på sitt kort mitt på gräset och vinkar **först**', s: { vy: 'halv', leo: leo('hej', 0.0) } },
   { id: '04', d: 1.4 + L('04') + 1.8, plats: 'Leoparden, halvbild', malin: [M('04', 1.4)], ljud: [[S + '7', 0.0, 0.8], LEO('glad', 1.4 + L('04') + 0.2)], ljudtext: 'spinn-gullig-7, leo-glad',
@@ -147,7 +149,7 @@ export const RADER = [
   { id: '36', d: 0.4 + L('36') + GLES, plats: 'Staketet, kameran åker förbi', malin: [M('36', 0.4)], ljud: [[TUT.grav, 0.4 + TAL[0], 0.45], [TUT.tipp, 0.4 + TAL[1] + 0.2, 0.45], [TUT.kran, 0.4 + TAL[2] + 0.35, 0.45]], ljudtext: 'tuta-tut-1, -2, -3',
     bild: 'Fordonen vid staketet tutar en gång var. Varje fordon studsar på sitt tal, siffrorna 1–3', s: { vy: 'staket', leo: null, siffror: 3 } },
   { id: '37', d: 0.6 + L('37') + GLES, plats: 'Helbild', malin: [M('37', 0.6)], ljudtext: '–', bild: 'Allt i solen', s: { vy: 'hel', leo: leo('glad', -0.2, 0.12, 0.02), siffror: 0 } },
-  { id: '38', d: 1.6 + L('38') + 1.9, plats: 'Leoparden, halvbild', malin: [M('38', 1.6)], ljud: [[S + '7', 0.0, 0.8], LEO('glad', 1.6 + L('38') + 0.2)], ljudtext: 'spinn-gullig-7, leo-glad',
+  { id: '38', d: 1.6 + L('38') + 1.9, plats: 'Leoparden, halvbild', malin: [M('38', 1.6)], ljud: [[S + '7', 0.3, 0.8], LEO('glad', 1.6 + L('38') + 0.2)], ljudtext: 'spinn-gullig-7, leo-glad',
     bild: '✱ Leoparden pratar **först** och pekar på stegen. *Pausen:* nick och spinn', s: { vy: 'halv', leo: leo('hej', LX, LZ) } },
   { id: '39', d: 0.3 + L('39') + 1.4, plats: 'Leoparden skuttar', malin: [M('39', 0.3)], ljud: [LEO('glad', 0.3 + L('39') + 0.1), ['hopp-mjuk/hopp-mjuk-2', 0.3 + L('39') + 0.5, 0.4]], ljudtext: 'leo-glad, hopp-mjuk',
     bild: 'Leoparden skuttar mot stegen', s: { leo: leo('ga', 0.26) } },
@@ -156,8 +158,7 @@ export const RADER = [
     bild: 'Grävskopan nickar med skopan, tippbilen lyfter flaket lite, kranen svänger kroken. Ett fordon i taget', s: { vy: 'staket' } },
   { id: '42', d: 0.6 + L('42') + 2.4, plats: 'Leoparden på rutschkanan', malin: [M('42', 0.6)], ljud: [[S + '8c', 0.6 + L('42') + 0.2, 0.8]], ljudtext: 'spinn-gullig-8c (hej då)',
     bild: 'Leoparden vinkar från toppen av rutschkanan', s: { vy: 'ritning', leo: leo('hej', 0.15, 0.07, 0.12) } },
-  { id: '43', d: 7.75, plats: 'Boken stängs', ljud: [['prassel-tyg/prassel-tyg-1', 0.8, 0.5], ['landa-mjuk/landa-mjuk-1', 1.3, 0.35], ...[1, 2, 3].map(i => [`hopp-mjuk/hopp-mjuk-${i}`, 1.8 + 0.45 * i, 0.35]), [S + '7', 3.7, 0.8]],
-    ljudtext: 'prassel-tyg, landa-mjuk, hopp-mjuk × 3, spinn-gullig-7, musik E', bild: 'Som 080: korten ner, pärmen stängs, leoparden skuttar in framför boken och vinkar, kritirisen', s: { vy: 'bord', parm: 0, kort: 0, leo: null } },
+  { id: '43', d: 2.6, plats: 'Kritringen', ljud: [['glimt/glimt-1', 0.2, 0.25]], ljudtext: 'glimt, musik E', bild: 'Leoparden vinkar kvar på rutschkanan, kritringen sluter sig mjukt runt henne, till svart' },
 ];
 // arv: varje rad tar det förra lägets värden och ändrar bara sina egna
 for (let i = 0, f = {}; i < RADER.length; i++) { RADER[i].s = f = { ...f, ...RADER[i].s }; }

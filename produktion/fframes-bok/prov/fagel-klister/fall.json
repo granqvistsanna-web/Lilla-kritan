@@ -1,0 +1,302 @@
+{
+ "fagel": [
+  {
+   "n": "vila",
+   "t": 0,
+   "flax": 0,
+   "oppen": 0,
+   "blink": 0,
+   "ben": 0,
+   "skr": 0,
+   "pick": 0
+  },
+  {
+   "n": "flax05",
+   "t": 0.1,
+   "flax": 0.5,
+   "oppen": 0,
+   "blink": 0,
+   "ben": 0,
+   "skr": 0,
+   "pick": 0
+  },
+  {
+   "n": "flax1-upp",
+   "t": 0.05,
+   "flax": 1,
+   "oppen": 0,
+   "blink": 0,
+   "ben": 0,
+   "skr": 0,
+   "pick": 0
+  },
+  {
+   "n": "flax1-ned",
+   "t": 0.2,
+   "flax": 1,
+   "oppen": 0,
+   "blink": 0,
+   "ben": 0,
+   "skr": 0,
+   "pick": 0
+  },
+  {
+   "n": "oppen05",
+   "t": 0,
+   "flax": 0,
+   "oppen": 0.5,
+   "blink": 0,
+   "ben": 0,
+   "skr": 0,
+   "pick": 0
+  },
+  {
+   "n": "oppen1",
+   "t": 0,
+   "flax": 0,
+   "oppen": 1,
+   "blink": 0,
+   "ben": 0,
+   "skr": 0,
+   "pick": 0
+  },
+  {
+   "n": "blink05",
+   "t": 0,
+   "flax": 0,
+   "oppen": 0,
+   "blink": 0.5,
+   "ben": 0,
+   "skr": 0,
+   "pick": 0
+  },
+  {
+   "n": "blink1",
+   "t": 0,
+   "flax": 0,
+   "oppen": 0,
+   "blink": 1,
+   "ben": 0,
+   "skr": 0,
+   "pick": 0
+  },
+  {
+   "n": "flyger",
+   "t": 0.13,
+   "flax": 1,
+   "oppen": 0,
+   "blink": 0,
+   "ben": 1,
+   "skr": 0,
+   "pick": 0
+  },
+  {
+   "n": "skr1",
+   "t": 0,
+   "flax": 0,
+   "oppen": 0,
+   "blink": 0,
+   "ben": 0,
+   "skr": 1,
+   "pick": 0
+  },
+  {
+   "n": "skr2",
+   "t": 0,
+   "flax": 0,
+   "oppen": 0,
+   "blink": 0,
+   "ben": 0,
+   "skr": 2,
+   "pick": 0
+  },
+  {
+   "n": "pick12",
+   "t": 0,
+   "flax": 0,
+   "oppen": 0,
+   "blink": 0,
+   "ben": 0,
+   "skr": 2,
+   "pick": 12
+  },
+  {
+   "n": "pick-8",
+   "t": 0,
+   "flax": 0,
+   "oppen": 1,
+   "blink": 0,
+   "ben": 0,
+   "skr": 2,
+   "pick": -8
+  },
+  {
+   "n": "blandat",
+   "t": 0.37,
+   "flax": 0.7,
+   "oppen": 0.3,
+   "blink": 0.3,
+   "ben": 0.4,
+   "skr": 2,
+   "pick": 0
+  }
+ ],
+ "klister": [
+  {
+   "n": "fall",
+   "t": 0.86,
+   "x": 700,
+   "y": 520,
+   "d": 120,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "1",
+   "tilt": -5,
+   "ritFran": -0.12
+  },
+  {
+   "n": "fall2",
+   "t": 0.95,
+   "x": 700,
+   "y": 520,
+   "d": 120,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "1",
+   "tilt": -5,
+   "ritFran": -0.12
+  },
+  {
+   "n": "landar",
+   "t": 1,
+   "x": 700,
+   "y": 520,
+   "d": 120,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "1",
+   "tilt": -5,
+   "ritFran": -0.12
+  },
+  {
+   "n": "studs",
+   "t": 1.06,
+   "x": 700,
+   "y": 520,
+   "d": 120,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "1",
+   "tilt": -5,
+   "ritFran": -0.12
+  },
+  {
+   "n": "ritar2",
+   "t": 1.15,
+   "x": 1200,
+   "y": 600,
+   "d": 80,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "2",
+   "tilt": 4,
+   "ritFran": -0.12
+  },
+  {
+   "n": "ritar",
+   "t": 1.25,
+   "x": 700,
+   "y": 520,
+   "d": 120,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "1",
+   "tilt": -5,
+   "ritFran": -0.12
+  },
+  {
+   "n": "gnistor2",
+   "t": 1.45,
+   "x": 1200,
+   "y": 600,
+   "d": 80,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "2",
+   "tilt": 4,
+   "ritFran": -0.12
+  },
+  {
+   "n": "sitter",
+   "t": 2,
+   "x": 700,
+   "y": 520,
+   "d": 120,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "1",
+   "tilt": -5,
+   "ritFran": -0.12
+  },
+  {
+   "n": "sitter2",
+   "t": 2,
+   "x": 1200,
+   "y": 600,
+   "d": 80,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "2",
+   "tilt": 4,
+   "ritFran": -0.12
+  },
+  {
+   "n": "gung",
+   "t": 2.6,
+   "x": 700,
+   "y": 520,
+   "d": 120,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "1",
+   "tilt": -5,
+   "ritFran": -0.12
+  },
+  {
+   "n": "ut",
+   "t": 2.85,
+   "x": 700,
+   "y": 520,
+   "d": 120,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "1",
+   "tilt": -5,
+   "ritFran": -0.12
+  },
+  {
+   "n": "ut2",
+   "t": 2.95,
+   "x": 1200,
+   "y": 600,
+   "d": 80,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "2",
+   "tilt": 4,
+   "ritFran": -0.12
+  },
+  {
+   "n": "stor",
+   "t": 1.1,
+   "x": 700,
+   "y": 520,
+   "d": 300,
+   "t0": 1,
+   "t1": 3,
+   "siffra": "1",
+   "tilt": -5,
+   "ritFran": -0.12
+  }
+ ]
+}

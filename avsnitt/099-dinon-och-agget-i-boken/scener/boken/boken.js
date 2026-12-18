@@ -105,7 +105,9 @@ const AGGSKUGGA = fotskugga(2 * EA);
 // ---- de små: på fyra ben (smadjur.js, mus-fyra-riggen ur verktyg/djur_rund.py), en bild i ANTAL färger. Riggen: dino-fyra när huvudsessionens
 // konst finns (assets/rekvisita/dino-fyra/dino-rigg.json), annars mus-fyra som platshållare. Vända åt vänster, mot lila dinon; speglas aldrig
 const SMN = (await fetch('/assets/rekvisita/dino-fyra/dino-rigg.json', { method: 'HEAD' })).ok ? 'dino' : 'mus';
-const SMA = await Promise.all(FARG.map(farg => smadjur(scen, SMN, SH, KSKUGGA, { farg, kind: farg === '#F28DB2' ? '#E0607A' : undefined })));
+// Sanna 2026-12-18 (1:57): "a bit paler colors": ungarna 30 % mot vitt (äggen och siffrorna behåller FARG)
+const blek = (h, k = 0.3) => '#' + [1, 3, 5].map(j => Math.round(parseInt(h.slice(j, j + 2), 16) * (1 - k) + 255 * k).toString(16).padStart(2, '0')).join('');
+const SMA = await Promise.all(FARG.map(farg => smadjur(scen, SMN, SH, KSKUGGA, { farg: blek(farg), kind: farg === '#F28DB2' ? '#E0607A' : undefined })));
 SMA.forEach((D, i) => { D.m.name = 'lilla dinon ' + (i + 1); });
 const SB = Math.max(...SMA.map(D => D.bredd));   // de smås bredd: raden och ledet räknas ur den (de är bredare än höga)
 const slotAv = i => FARGI.indexOf(i);   // den lilla dinon i (färg i) kläcks på platsen slotAv(i)
@@ -147,7 +149,9 @@ const TAL = [0.06, 0.57, 1.17, 1.88, 2.54].slice(0, ANTAL).map(o => MS('24a') + 
 // de små framför boet: tio i två rader (kort.html RADER2, 1–5 bak, 6–10 fram), fem i en rad. Avståndet ur SH
 // fem: en rad framför boet bredvid lila dinon (storyboarden 17/12: x = BO.x + 0,02 + (i − 2) · 0,142 + 0,06, z = BO.z + 0,26)
 const RANG = i => i;   // raden och räkningen i färgordning från vänster: turkos, gul, rosa, orange, blå (Sanna 17/12)
-const RAD2 = i => ANTAL === 10 ? [BO.x + 0.02 + (i % 5 - 2) * SB * 1.1 + (i < 5 ? -0.03 : 0.03), i < 5 ? BO.z + 0.2 : BO.z + 0.46] : [BO.x + 0.08 + (RANG(i) - 2) * RADAV, BO.z + 0.26];
+// Sanna 2026-12-18 (1:57): "positioned a bit more like offset": inte en rak rad, var och en lite fram eller bak och åt sidan
+const RADX = [0.0, 0.012, -0.008, 0.014, 0.0], RADZ = [0.03, -0.035, 0.012, -0.02, 0.035];
+const RAD2 = i => ANTAL === 10 ? [BO.x + 0.02 + (i % 5 - 2) * SB * 1.1 + (i < 5 ? -0.03 : 0.03), i < 5 ? BO.z + 0.2 : BO.z + 0.46] : [BO.x + 0.08 + (RANG(i) - 2) * RADAV + RADX[i], BO.z + 0.26 + RADZ[i]];
 const UT = i => S('22') + 0.05 + i * (ANTAL === 10 ? 0.13 : 0.22);   // hoppar ur boet (rad 22)
 // promenaden (rad 25–26): banan börjar längs raden, så att alla fem står i ledet bakom lila dinon från första steget (den turkosa närmast henne).
 // Hon går fram mot kameran, åt höger framför raden, runt och tillbaka bakom den till DV, där de små kliver av på sina platser.
@@ -297,6 +301,15 @@ function boAgg(s, t) {   // sätter äggkortet, skalen. Ger den lilla dinons pla
     A.topp.position.set(x + (s % 2 ? 0.02 : -0.02) * ut, Y0 + dy + AK * EB + 0.045 * Math.sin(PI / 2 * ut) - 0.06 * ner - sjunk, z - 0.0014); A.topp.rotation.z = (s % 2 ? -1 : 1) * (0.5 * ut + 0.7 * ner); }
   return { x, y: dy + 0.028 - 0.05 * (1 - rest), z: z - 0.0007, stracka: bump(k1 + 0.1, k1 + 0.7, t, 0.2) };
 }
+// Sanna 2026-12-18 (1:57): "different positions? like sitting, laying down, sniffing ground, slight motion". När de står i raden har var och en sitt
+// sätt: turkos nosar i marken, gul sitter och tittar runt, rosa ligger, orange nosar och tittar upp, blå sitter. ligg 0,45 = sitter, 1 = ligger
+const VILA = [
+  t => ({ ligg: 0, ned: 42 * (0.5 - 0.5 * Math.cos(2 * PI * 0.32 * t)), hg: 3 * Math.sin(2 * PI * 0.9 * t) }),
+  t => ({ ligg: 0.45, ned: 0, hg: 9 * Math.sin(2 * PI * 0.22 * t) }),
+  t => ({ ligg: 1, ned: 6 + 6 * Math.sin(2 * PI * 0.25 * t), hg: 2 * Math.sin(2 * PI * 0.3 * t) }),
+  t => ({ ligg: 0, ned: 38 * Math.max(0, Math.sin(2 * PI * 0.27 * t + 1.5)), hg: -8 * Math.max(0, -Math.sin(2 * PI * 0.27 * t + 1.5)) }),
+  t => ({ ligg: 0.4, ned: 0, hg: -6 + 5 * Math.sin(2 * PI * 0.18 * t + 2) })];
+const vila = (o, i, t, w) => { if (w < 0.001) return o; const v = VILA[i % 5](t); return { ...o, ligg: Math.max(o.ligg || 0, w * v.ligg), ned: (o.ned || 0) + w * v.ned, hg: (o.hg || 0) + w * v.hg }; };
 const blinkar = (i, t) => ((t * 0.37 + i * 0.61) % 3.1) < 0.13;
 // den lilla dinon i vid t: { x, y (fötterna), z, oga, mun, str (sträcker på sig ur ägget), gar (i ledet), hoger, ligg (0–1), hopp, inne, sover } eller null
 function lilla(i, t, inne) {
@@ -307,17 +320,30 @@ function lilla(i, t, inne) {
   // räkningen: ett litet skutt på sitt ord
   const ord = TAL[RANG(i)], hopp = 0.035 * Math.max(0, Math.sin(PI * (t - ord + 0.12) / 0.42)) * (t > ord - 0.12 && t < ord + 0.3 ? 1 : 0);
   const j = LED.indexOf(i), hoger = s_ => tang(s_).x > 0;
-  if (t < BANT[0]) return P({ x: rx, y: hopp, z: rz, oga: hopp > 0.005 ? 'glad' : oga, hopp: hopp > 0.004 });
+  if (t < BANT[0]) { const w = mjuk((t - ut - 1.2) / 0.6) * (1 - mjuk((t - BANT[0] + 0.7) / 0.45)) * (1 - bump(ord - 0.5, ord + 0.45, t, 0.25));   // reser sig på sitt ord och före ledet
+    return P(vila({ x: rx, y: hopp, z: rz, oga: hopp > 0.005 ? 'glad' : oga, hopp: hopp > 0.004 }, i, t, w)); }
   // i ledet från första steget: små lugna hopp, ett per LUCKA; vänder sig i svängarna
   if (t < BANT[1]) { const sn = sJ(j, t), p = bana(sn); return P({ x: p.x, y: 0.02 * Math.abs(Math.sin(PI * (sn - S0 + BAK_[j]) / LUCKA)), z: p.z, oga, gar: true, hoger: hoger(sn) }); }
   // tillbaka på sin plats i raden (ett litet skutt), gäspar i rad 27
   const sv = SOV(i), p1 = bana(sJ(j, BANT[1]));
   if (t < BANT[1] + 0.4) { const u = (t - BANT[1]) / 0.4; return P({ x: lerp(p1.x, rx, mjuk(u)), y: 0.03 * Math.sin(PI * u), z: lerp(p1.z, rz, mjuk(u)), hopp: true }); }
   if (t < sv) { const gap = t > S('27') + 0.1 + 0.2 * j && t < S('27') + 1.0 + 0.2 * j, A = S('26a') + 0.15 + 0.25 * i, D = S('26d') + 0.1 + 0.12 * i;
+    // i raden mellan ledet och maten, och efter maten tills de går och lägger sig: sina egna poser
+    const w = mjuk((t - BANT[1] - 0.7) / 0.6) * (1 - mjuk((t - S('26a') + 0.2) / 0.35)) + mjuk((t - S('26d') - 1.0) / 0.6) * (1 - mjuk((t - sv + 0.45) / 0.3));
     let o = { x: rx, y: 0, z: rz, oga, mun: 'le' };
     if (t > A && t < A + 0.6) o = { ...o, mun: 'o', oga: 'stor' };   // piper och gapar: hungriga (rad 26a)
-    if (t > ATIT[0] && t < ATIT[1]) o = { ...o, ned: 60 * mjuk((t - ATIT[0]) / 0.3) * (1 - mjuk((t - ATIT[1] + 0.3) / 0.3)), mun: Math.sin(2 * PI * 3 * t + i * 1.3) > 0 ? 'o' : 'le', oga: 'glad' };   // äter bladet
+    // Sanna 2026-12-18 (2:24): "improve eating animation and more motion". De tassar fram till bladet, pickar i det i egen takt (huvudet ner, napp,
+    // upp och tuggar med glada ögon), svansen viftar, och tassar tillbaka efteråt
+    const fram = mjuk((t - ATIT[0] + 0.35) / 0.5) * (1 - mjuk((t - ATIT[1] - 0.05) / 0.5));
+    if (fram > 0.001) { const tx = lerp(rx, BLADP[0] + (rx - BLADP[0]) * 0.92, fram), tz = lerp(rz, BLADP[1] - 0.035 + 0.3 * (rz - BO.z - 0.26), fram);
+      const gar = (t > ATIT[0] - 0.35 && t < ATIT[0] + 0.15) || (t > ATIT[1] + 0.05 && t < ATIT[1] + 0.55);
+      o = { ...o, x: tx, z: tz, gar, svans: 1.8 };
+      if (t > ATIT[0] + 0.1 && t < ATIT[1]) { const f = (t - ATIT[0]) * (1.25 + 0.12 * i) + i * 0.29, ph = f % 1;   // ett napp per varv, var och en i sin takt
+        const ner = ph < 0.35 ? mjuk(ph / 0.35) : ph < 0.5 ? 1 : 1 - mjuk((ph - 0.5) / 0.3), slut = 1 - mjuk((t - ATIT[1] + 0.3) / 0.3);
+        o = { ...o, ned: 62 * ner * slut, hg: (ph < 0.5 ? -4 : 3 * Math.sin(2 * PI * 4 * t)) * slut, mun: ph > 0.3 && ph < 0.45 ? 'o' : ph > 0.5 && Math.sin(2 * PI * 4.5 * t + i) > 0 ? 'o' : 'le', oga: ph > 0.5 ? 'glad' : oga,
+          y: ph > 0.55 && ph < 0.8 ? 0.008 * Math.sin(PI * (ph - 0.55) / 0.25) : 0 }; } }
     if (t > D && t < D + 0.4) { const y = 0.035 * Math.sin(PI * (t - D) / 0.4); o = { ...o, y, oga: 'glad', hopp: y > 0.004 }; }   // mätta: ett skutt
+    o = vila(o, i, t, w);
     return P({ ...o, oga: gap ? 'blund' : o.oga, mun: gap ? 'gap' : o.mun }); }
   // in i boet: en hög båge över kanten (z går nästan hela vägen före landningen), sedan sovbilden (cut/dino-sover.png)
   const [cx, cy, cz] = SOVPL(i);
@@ -404,8 +430,8 @@ async function bildruta(t) {
     const fi = i * 1.7, steg = st.gar ? Math.sin(2 * PI * 2.2 * t + fi) : 0;
     // benen i diagonala par (gång), in i hoppen, huvudet nickar högst 5°, svansen viftar (lugnt när den lägger sig)
     D.satt([st.x, st.z, st.y], { hoger: st.hoger, oga: st.oga, mun: st.mun, ned: st.ned || 0, ben: st.hopp ? [0.5, 0.5] : [0.7 * Math.max(0, steg), 0.7 * Math.max(0, -steg)],
-      hg: st.gar ? 4 * Math.sin(2 * PI * 2.2 * t + fi) : st.ligg ? 3 : 2 * Math.sin(2 * PI * 0.4 * t + fi) - 5 * st.str,
-      svans: st.ligg ? 2 * Math.sin(2 * PI * 0.3 * t + fi) : 8 * Math.sin(2 * PI * 1.6 * t + fi), ligg: st.ligg });
+      hg: (st.gar ? 4 * Math.sin(2 * PI * 2.2 * t + fi) : st.ligg > 0.7 ? 3 : 2 * Math.sin(2 * PI * 0.4 * t + fi) - 5 * st.str) + (st.hg || 0),
+      svans: st.ligg > 0.7 ? 2 * Math.sin(2 * PI * 0.3 * t + fi) : 8 * (st.svans || 1) * Math.sin(2 * PI * 1.6 * (st.svans || 1) * t + fi), ligg: st.ligg });
     const andas = 1 + (st.ligg ? 0.025 : 0.012) * Math.sin(2 * PI * (t / (st.ligg ? 3 : 2.2) + i * 0.37)), vaxt = lerp(0.8, 1, mjuk((t - UT(i)) / 0.6));   // 0,8 i skalet (storyboarden), hel storlek när den hoppat ur
     D.m.scale.set((D.m.scale.x < 0 ? -1 : 1) * vaxt * (1 - 0.05 * st.str), vaxt * (andas + 0.1 * st.str), 1);
     D.sk.visible = !st.inne && st.z > 0.1 && st.y < 0.03; D.sk.position.y = 0.0012 - st.y; SMPL[i] = st; });

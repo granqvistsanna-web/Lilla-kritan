@@ -9,12 +9,13 @@ import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kontur, vik, SLUTET, fallning, figurKort, renaOgon, kritan, ljuset, BONDGARD, djupskarpa,
   kamera, starta, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ, MW } from '/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppslaget.js';
-import { byggLekplatsen, STAKETPLATS, SL, RK, RV, HOGX, HOGZ, RACKE, PLATTFORM, STEGE, KANAN } from '../../storyboard/uppslaget.js';
+import { byggLekplatsen, utanBok, STAKETPLATS, SL, RK, RV, HOGX, HOGZ, RACKE, PLATTFORM, STEGE, KANAN, PX } from '../../storyboard/uppslaget.js';
+import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
 
 const RM = await import('../../storyboard/rader.mjs'), NIV = await (await fetch(new URL('./nivaer.json', import.meta.url))).json();
 const RD = rader(RM), { RAD, RR, S, MAL, DURATION, rad, MATTA, ROSTMAPP } = RD, N = RM.N, L_ = RM.L, { UT_T, GRAV, TAL, SANDEN, HEJDA } = RM;
 const M = (id, nr = id) => MAL(id, N(nr)), slut = id => S(id) + RR[id].d;
-const PI = Math.PI, SC = scenen(), { scen, cam } = SC, O = await byggLekplatsen(SC), U = O, { K } = O;
+const PI = Math.PI, SC = scenen(), { scen, cam } = SC, O = await byggLekplatsen(SC), U = O, { K } = O, VARLD = await utanBok(SC, O);   // utan bok (Sanna 2026-12-18)
 const DOF = djupskarpa(SC), KR = kritan(cam), { skarm } = KR;
 ljuset(scen, BONDGARD);
 const syns = (k, v) => { k.m.visible = !!v; if (k.flik) k.flik.visible = !!v && k.m.rotation.x < 0.6; };
@@ -38,8 +39,9 @@ async function ritning(fil, spegel) {
 const RITNING_KLAR = S('06') - 0.25;
 
 // ---- boken: korten fälls upp när pärmen slås upp och ner när den stängs ----
-const OPPNA = S('02'), STANG = S('43'), FALL = fallning(U.satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });
-const BOKKORT = [...U.BAK, ...O.GARD];
+// utan bok: allt står uppe från första bilden och fälls aldrig ner (OPPNA före filmen, STANG efter den)
+const OPPNA = -10, STANG = 1e5, FALL = fallning(U.satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });
+const BOKKORT = [...O.GARD, ...VARLD.TRAD];
 // sanden som rinner ner i gropen (rad 20): en sandfläck som växer över jorden
 const SANDFYLL = (() => { const w = 600, h = 260, c = duk(w, h), q = c.getContext('2d'); q.fillStyle = '#E8C77E'; q.beginPath(); q.ellipse(w / 2, h / 2, w / 2 - 6, h / 2 - 6, 0, 0, 7); q.fill();
   q.fillStyle = '#F2D69A'; for (let i = 0; i < 40; i++) { q.beginPath(); q.arc(60 + ((i * 137) % 480), 40 + ((i * 71) % 180), 6, 0, 7); q.fill(); } return O.platt(tex(c), 0.36, SL[0], SL[1] - 0.02, 0.155, SIDA + 0.0022); })();
@@ -47,6 +49,9 @@ const SANDFYLL = (() => { const w = 600, h = 260, c = duk(w, h), q = c.getContex
 function siffra(n) { const c = duk(220, 260), x = c.getContext('2d'); x.font = 'bold 220px "Fredoka", "Comic Sans MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
   x.lineJoin = 'round'; x.strokeStyle = '#FFF'; x.lineWidth = 26; x.strokeText(n, 110, 140); x.fillStyle = '#3a2a20'; x.fillText(n, 110, 140); return tex(c); }
 const NAMN = ['gravskopa', 'tippbil', 'kran'], F = O.FORDON;
+// titeln i himlen, bokstav för bokstav (Kritans musik, 098), en färg: rutschkanans gula
+const TITEL = await Promise.all([['Leoparden bygger', 2.0], ['en lekplats', 1.84]].map(async ([s, y]) => { const T = await titeln(scen, s, 0.11, '#E3A92B', 3); T.G.position.set(0, y, 0); return T; }));
+const ritaTitel = t => TITEL.forEach(({ G, lista }, r) => { G.visible = t < S('02') + 2.6; for (const { o, i } of lista) { const e = reser((t - 0.3 - r * 0.6 - i * 0.05) / 0.4); o.visible = e > 0.01; o.scale.setScalar(Math.max(0.01, e)); } });
 const SIFFROR = [1, 2, 3].map(i => O.kort(siffra(String(i)), 0.1, 0, 0, { flik: false }));
 const SAKER = [O.SAND, O.RUTSCH, O.SANDK, O.RUTSCHK, O.LYFT, O.KLUMP, ...O.HOG, ...NAMN.map(n => F[n].k), ...SIFFROR];
 FALL.upp(BOKKORT);
@@ -142,7 +147,7 @@ const grop = t => TAGEN.filter(T => t >= T.g[1] - 0.15).length, hogN = t => TAGE
 const TIPP = M('20') + 0.05, SAND_IN = [TIPP + 0.45, TIPP + 2.2], SANDLADA = S('21') + 0.3;
 // kranens x så att kroken hänger över mal (som storyboardens KR)
 const kranX = (mal, pose) => mal - F.kran.krok(0, { bom: 0, ned: 0, ...pose })[0];
-const NER = (pose) => (F.kran.krok(0, { bom: 0, ...pose, ned: 0 })[1] - SIDA - RACKE[1]) / (0.3 / 1130);   // kroken ner till räckets topp
+const NER = (pose) => (F.kran.krok(0, { bom: 0, ...pose, ned: 0 })[1] - SIDA - RACKE[1]) / PX;   // kroken ner till räckets topp
 const K27 = { bom: 95 }, X27 = kranX(RV[0] + RACKE[0], K27), N27 = NER(K27), K28 = { bom: 78 };
 const X29a = kranX(-0.12 + RACKE[0], K28), X29b = kranX(RK[0] + RACKE[0], K28), N30 = NER(K28);
 const ST = n => ({ x: STAKETPLATS[n][0], z: STAKETPLATS[n][1] });
@@ -150,16 +155,16 @@ function fordon(t, r) {   // { namn: { x, z, pose, kant, dy } | null }
   const id = r.id, s = r.st, o = {}, tl = t - r.s, iRad = (...ids) => ids.includes(id);
   // grävskopan
   { let g = null;
-    if (iRad('09')) g = { x: -MWH + 0.04, z: 0.05, kant: 'v', pose: { arm: -8 + 4 * Math.sin(t * 3), skopa: 10 + 12 * Math.max(0, Math.sin(t * 4.2)) } };
-    else if (iRad('10')) { const u = kor(t, r.s + 0.2, r.s + 2.3); g = { x: lerp(-MWH - 0.25, -0.62, u), z: lerp(0.05, 0.03, u), kant: 'v', pose: {}, dy: gung(t, r.s + 2.3) }; }
+    if (iRad('09')) g = { x: -MWH + 0.04, z: 0.05, pose: { arm: -8 + 4 * Math.sin(t * 3), skopa: 10 + 12 * Math.max(0, Math.sin(t * 4.2)) } };
+    else if (iRad('10')) { const u = kor(t, r.s + 0.2, r.s + 2.3); g = { x: lerp(-MWH - 0.75, -0.62, u), z: lerp(0.05, 0.03, u), pose: {}, dy: gung(t, r.s + 2.3) }; }
     else if (iRad('11', '12', '13', '13b', '14')) g = { x: -0.62, z: 0.03, pose: iRad('12') ? { skopa: 18 * bump(r.s + 0.2, r.s + 1.4, t, 0.3) } : gravPose(t) };
     else if (iRad('15')) { const u = backa(t, r.s + 0.8, r.s + 3.0); g = { x: lerp(-0.62, ST('gravskopa').x, u), z: lerp(0.03, ST('gravskopa').z, u), pose: {} }; }
     else if (s.gravskopa === 'staket') g = { ...ST('gravskopa'), pose: {} };
     o.gravskopa = g; }
   // tippbilen
   { let g = null;
-    if (iRad('17')) g = { x: MWH - 0.1, z: 0.05, kant: 'h', pose: { flak: 3 + 3 * Math.sin(t * 3.4) } };
-    else if (iRad('18')) { const u = kor(t, r.s + 0.2, r.s + 2.3); g = { x: lerp(MWH + 0.3, 0.14, u), z: lerp(0.05, -0.02, u), kant: 'h', pose: {}, dy: gung(t, r.s + 2.3) }; }
+    if (iRad('17')) g = { x: MWH - 0.1, z: 0.05, pose: { flak: 3 + 3 * Math.sin(t * 3.4) } };
+    else if (iRad('18')) { const u = kor(t, r.s + 0.2, r.s + 2.3); g = { x: lerp(MWH + 0.8, 0.14, u), z: lerp(0.05, -0.02, u), pose: {}, dy: gung(t, r.s + 2.3) }; }
     else if (iRad('19')) g = { x: lerp(0.14, -0.03, backa(t, r.s + 0.3, r.s + 2.1)), z: -0.02, pose: {} };
     else if (iRad('20')) g = { x: -0.03, z: -0.02, pose: { flak: 40 * mjuk((t - TIPP) / 0.7), sand: t > SAND_IN[0] - 0.2 && t < SAND_IN[1] + 0.2 } };
     else if (iRad('21')) g = { x: -0.03, z: -0.02, pose: { flak: 40 * (1 - mjuk((tl - 0.6) / 1.2)) } };
@@ -168,8 +173,8 @@ function fordon(t, r) {   // { namn: { x, z, pose, kant, dy } | null }
     o.tippbil = g; }
   // kranen
   { let g = null;
-    if (iRad('25')) g = { x: MWH + 0.06, z: 0, kant: 'h', pose: { bom: 100 + 5 * Math.sin(t * 1.3), ned: 120 + 25 * Math.sin(t * 2.1) } };
-    else if (iRad('26')) { const u = kor(t, r.s + 0.2, r.s + 2.3); g = { x: lerp(MWH + 0.45, 0.93, u), z: lerp(0, -0.05, u), kant: 'h', pose: { bom: 0 }, dy: gung(t, r.s + 2.3) }; }
+    if (iRad('25')) g = { x: MWH + 0.06, z: 0, pose: { bom: 100 + 5 * Math.sin(t * 1.3), ned: 120 + 25 * Math.sin(t * 2.1) } };
+    else if (iRad('26')) { const u = kor(t, r.s + 0.2, r.s + 2.3); g = { x: lerp(MWH + 0.95, 0.93, u), z: lerp(0, -0.05, u), pose: { bom: 0 }, dy: gung(t, r.s + 2.3) }; }
     else if (iRad('27')) { const u = mjuk((tl - 0.1) / 1.6); g = { x: lerp(0.93, X27, u), z: -0.05, pose: { bom: 95 * u, ned: N27 * mjuk((tl - 1.7) / 1.0) } }; }
     else if (iRad('28')) { const u = mjuk((tl - 0.4) / 1.8); g = { x: X27, z: -0.05, pose: { bom: lerp(95, 78, u), ned: lerp(N27, 0, u) } }; }
     else if (iRad('29')) { const x = tl < 1.6 ? lerp(X27, X29a, mjuk((tl - 0.2) / 1.4)) : lerp(X29a, X29b, mjuk((tl - 1.9) / 1.1)); g = { x, z: -0.05, pose: { bom: 78, ned: 6 * Math.sin(t * 3) } }; }
@@ -200,7 +205,7 @@ const TUSS = (() => { const c = duk(256, 256), x = c.getContext('2d'); x.fillSty
 const POOL = Array.from({ length: 24 }, () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: TUSS, transparent: true, depthWrite: false })); m.visible = false; m.name = 'tuss'; scen.add(m); return m; });
 const FARG = { damm: '#EADFC6', jord: '#A97E58', sand: '#F0D896' };
 const TUSSAR = [];   // [t0, x, y, z, storlek, liv, färg, dx]
-const tuss = (t0, x, y, z, st, liv, farg, dx = 0) => { if (Math.abs(x) < MWH - 0.05) TUSSAR.push([t0, x, y, z, st, liv, farg, dx]); };
+const tuss = (t0, x, y, z, st, liv, farg, dx = 0) => TUSSAR.push([t0, x, y, z, st, liv, farg, dx]);
 const KORNING = [['gravskopa', '10', 0.2, 2.3], ['gravskopa', '15', 0.8, 3.0], ['tippbil', '18', 0.2, 2.3], ['tippbil', '19', 0.3, 2.1], ['tippbil', '22', 0.8, 3.0],
   ['kran', '26', 0.2, 2.3], ['kran', '27', 0.1, 1.7], ['kran', '29', 0.2, 1.6], ['kran', '29', 1.9, 3.0], ['kran', '31', 0.9, 3.0]];
 for (const [n, id, a0, b0] of KORNING) { const a = S(id) + a0, b = S(id) + b0, pos = t => fordon(t, rad(t))[n];
@@ -222,7 +227,7 @@ function tussarna(t) { let j = 0;
 FALL.ner([...BOKKORT, ...SAKER, FIG]);
 const Y0 = Object.fromEntries(NAMN.map(n => [n, F[n].k.y]));
 async function bildruta(t) {
-  FALL.parm(t);
+  FALL.parm(t); ritaTitel(t); VARLD.liv(t);
   const r = rad(t), s = r.st, u = t > OPPNA && t < STANG + 3;
   for (const k of [...BOKKORT, ...SAKER]) { const e = FALL.e(k, t); vik(k, e); if (k.flik) k.flik.visible = e > 0.6; }
   // fordonen
@@ -272,14 +277,10 @@ const GLID = { '32': [0, 1.4], '40': [0, 1.2], '07': [0, 1.0] };
 let forra = '';
 for (const r of RAD) {
   const namn = r.st.vy, g = Array.isArray(r.st.leo) ? r.st.leo[1] : 0, key = namn + (/halv|nara/.test(namn) ? g : '');
-  if (r.id === '01') { KAM.oppning(r.s, S('02') + 0.6, 'hel'); forra = 'hel'; continue; }
-  if (r.id === '02') continue;
-  if (r.id === '43') {   // 080:s och 090:s slut: pärmen slår igen, kameran sänks till bordet framför boken, leoparden skuttar in och vinkar, kritirisen
-    KAM.stangning(r.s); const V = KAM.VYER, f = V.at(-1), P_ = [0, 0, UTZ], mal = v3(0, 0.19, UTZ), L1 = lage(v3(0, 0.245, UTZ + 0.95), mal, P_), [p0, m0] = fran3(f.till, KAM.platser[f.mot]);
-    V.push({ ...f, t: r.s + SLUTET.ut, fran: f.till, till: f.till, rorelse: 'hold' }); KAM.platser.pUt = P_;
-    V.push({ t: r.s + UT_T.ner, mot: 'pUt', fran: lage(p0, paZ(p0, m0, UTZ), P_), till: L1, fov: f.fov, mal, blur: 0.006, rorelse: 'glid' });
-    V.push({ t: r.s + UT_T.landa, mot: 'pUt', fran: L1, till: skjut(L1), fov: f.fov, mal, blur: 0.006, rorelse: 'push' });
-    KAM.irisVid(r.s + UT_T.iris, mal); continue; }
+  if (r.id === '01') { vy(r.s, 'titel'); continue; }   // utan bok: titeln i himlen, kameran åker ner till gräset på rad 02
+  if (r.id === '02') { glid(r.s + 0.1, 2.3, 'hel'); forra = 'hel'; continue; }
+  if (r.id === '43') {   // utan bok: leoparden vinkar kvar på rutschkanan och kritringen sluter sig mjukt runt hennes ansikte (Kritans musik, 098)
+    KAM.irisVid(r.s + 0.2, v3(RK[0] + PLATTFORM[0], SIDA + PLATTFORM[1] + 0.27, RK[1] - 0.012), 300, { iris: [0, 1.1, 1.45, 2.2], len: true }); continue; }
   if (key === forra) continue; forra = key;
   if (GLID[r.id]) glid(r.s + GLID[r.id][0], GLID[r.id][1], namn, g); else vy(r.s, namn, g);
 }

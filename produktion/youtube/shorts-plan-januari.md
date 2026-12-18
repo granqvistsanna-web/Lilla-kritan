@@ -37,21 +37,17 @@ Samma recept som 064–073: `python3 avsnitt/gor-shorts-ur-srt.py NNN`, 20–40 
 
 En refräng per sång, 30–45 s, börjar på en hel fras och slutar så att den går runt (`format/kritans-musik.md`). Sången klipps aldrig inuti en fras.
 
-| Sång (publik) | Short |
-|---|---|
-| 081 Lilla morot (18 dec) | refrängen 🥕 |
-| 082 Traktorn kör (19 dec) | refrängen 🚜 |
-| 083 Tåget går (20 dec) | refrängen 🚂 |
-| 084 Ett, två, tre (23 dec) | räkningen 🔢 |
-| 085 Fyrkant, trekant, cirkel (31 dec) | formerna 🔺 |
-| 087 Flygplanet (4 jan) | refrängen ✈️ |
-| 089 Båten guppar (6 jan) | refrängen ⛵ |
+| Sång (publik) | Short | Fil |
+|---|---|---|
+| 081 Lilla morot (18 dec) | refrängen 🥕 | `081-…/shorts/01-refrangen-staende.mp4` |
+| 082 Traktorn kör (19 dec) | refrängen 🚜 | `082-…/shorts/01-refrangen-staende.mp4` |
+| 083 Tåget går (20 dec) | refrängen 🚂 | `083-…/shorts/01-refrangen-staende.mp4` |
+| 084 Ett, två, tre (23 dec) | räkningen 🔢 | `084-…/shorts/01-rakningen-staende.mp4` |
+| 085 Fyrkant, trekant, cirkel (31 dec) | formerna 🔺 | `085-…/shorts/01-formerna-staende.mp4` |
+| 087 Flygplanet (4 jan) | refrängen ✈️ | `087-…/shorts/01-refrangen-staende.mp4` |
+| 089 Båten guppar (6 jan) | refrängen ⛵ | `089-…/shorts/01-refrangen-staende.mp4` |
 
-**Stående bild:** de här är three.js-scener. Två vägar:
-1. *Suddig ruta* (gor-shorts-ur-srt.py, som 064–073): snabbt, inget renderas om.
-2. *Rendera om stående* med en närmare kamera (`kamera3d.mjs`): ser bättre ut i telefonen, men kostar en molnrendering per short.
-
-Mitt förslag: suddig ruta för B, och **rendera om stående för C**, där musikvideornas få saker och glidande kamera passar 9:16 bra. Prova på 081 först.
+**Stående bild (beslut, Sanna 2026-12-18):** C renderas om stående (1080×1920) med närmare kamera, inte suddig ruta. Scenen renderas med `--fraga short` och utsnittet rättas bara i `?short` (`kamera(…, { kort })` i uppslag.js, egna fixar i 085, 087, 089). Ljudet tas oförändrat ur suddiga `01-<namn>.mp4`, som ligger kvar men inte används. På feedbacksidan heter de `JP-short-0NN-1-staende`. B (075–080) är kvar med suddig ruta.
 
 ## Omgång 2: de nya formaten (när avsnitten är godkända)
 
@@ -93,5 +89,5 @@ Som i `shorts-plan.md`: ingen text i bild, SRT bredvid, figurerna ovanför neder
 ## Öppet
 
 1. Vilken av serierna har gått bäst hittills? Gissa (52 live sedan nov) eller avsnittsklippen? Titta i Studio före vecka 2 och flytta upp den som vinner.
-2. Stående omrendering för musikvideorna, eller suddig ruta för allt?
+2. ~~Stående omrendering för musikvideorna, eller suddig ruta för allt?~~ Stående för C (18 dec).
 3. En om dagen, eller färre?

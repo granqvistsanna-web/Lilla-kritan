@@ -31,6 +31,8 @@ Lägger du till ett ljud: ny mapp med filerna numrerade från 1, en rad i tabell
 | `dunk` | 4 | 0,5–0,8 s | ett stamp (dinon stampar i 005) |
 | `boing` | 4 | 2 s | ett hopp |
 | `duns` | 4 | 1 s | landningen efter hoppet |
+| `steg-stor` | 1 | 1,0 s | ett stort, snällt steg, djupt och kuddigt (099: mamma-långhalsen kommer, *duns … duns*). `duns-4` + `landa-mjuk-1`, 0,7 i fart och ton, lågpass 900 Hz, topp −6 dBFS. Sanna 2026-12-18 (*"Step D"*) |
+| `sten-gras` | 1 | 0,5 s | en sten läggs ner i gräset (099: lila dinon visar stenen för de små). `klonk-1` + `landa-mjuk-1`, 0,75, lågpass 2500 Hz, topp −6 dBFS. Ur `klonk`, **CC BY 4.0: skriv "Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0" i YouTube-texten**. Sanna 2026-12-18 (*"stone C"*) |
 | `plopp` | 1 | 0,5 s | en mjuk tecknad plopp, något sticker upp (groddarna i 014:s refräng) (ElevenLabs 2026-11-06) |
 | `puff` | 3 | 0,3–0,4 s | en mjuk, luddig puff, mjukare än `pop` och `plopp`: en ulltuss landar i säcken och ullen växer ut igen (015). Ur [Cotton Thud 6](https://freesound.org/people/rainial.co/sounds/571697), [5](https://freesound.org/people/rainial.co/sounds/571721) och [4](https://freesound.org/people/rainial.co/sounds/571722), rainial.co, dämpade i diskanten, **CC BY 4.0: skriv "Cotton Thud by rainial.co (freesound.org), CC BY 4.0" i YouTube-texten** (Openverse 2026-11-07) |
 | `strumpa` | 4 | 0,6 s | en strumpa dras på: ett kort tygdrag och ett litet mjukt knäpp (015, räknas ett, två, tre, fyra). Tygdragen ur [Jacket/Cloth Rustle 2, 10, 4 och 1](https://freesound.org/people/brandondelehoy/sounds/494790), brandondelehoy, CC0; knäppet ur [Dull snap - rubber glove in palm of hand](https://freesound.org/people/Duisterwho/sounds/645240), Duisterwho, CC0 (Openverse 2026-11-07) |
