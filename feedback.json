@@ -24842,9 +24842,10 @@
   "sec": 153,
   "tags": [],
   "note": "polish transition here looks bad",
-  "fixed": false,
+  "fixed": true,
   "at": 1797610989857,
-  "render": "2026-12-18 17:20 (v3 i Rust (feedback 18/12 kväll): solscenen borta (solen finns från början), glassen efter leken, nytt mjukare elefanttut, kritan ritar ett parasoll och de sitter i skuggan)"
+  "render": "2026-12-18 17:20 (v3 i Rust (feedback 18/12 kväll): solscenen borta (solen finns från början), glassen efter leken, nytt mjukare elefanttut, kritan ritar ett parasoll och de sitter i skuggan)",
+  "fixedAt": 1797611789900
  },
  "dvpm7aogu6mxt771bo": {
   "ep": "097",
@@ -24852,8 +24853,9 @@
   "sec": 46,
   "tags": [],
   "note": "add a scene where chick runs fast and elephant walks slow",
-  "fixed": false,
+  "fixed": true,
   "at": 1797611031924,
-  "render": "2026-12-18 17:20 (v3 i Rust (feedback 18/12 kväll): solscenen borta (solen finns från början), glassen efter leken, nytt mjukare elefanttut, kritan ritar ett parasoll och de sitter i skuggan)"
+  "render": "2026-12-18 17:20 (v3 i Rust (feedback 18/12 kväll): solscenen borta (solen finns från början), glassen efter leken, nytt mjukare elefanttut, kritan ritar ett parasoll och de sitter i skuggan)",
+  "fixedAt": 1797611789900
  }
 }
