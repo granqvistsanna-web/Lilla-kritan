@@ -1,5 +1,5 @@
 {
- "at": 1797578784,
+ "at": 1797578786,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -136,6 +136,12 @@
    "text": "produktion/fframes-bok/exportera.mjs",
    "vad": "render",
    "koad": 1797578773
+  },
+  {
+   "text": "avsnitt/089-baten-guppar/scener/havet",
+   "vad": "render",
+   "koad": 1797578785,
+   "start": 1797578785
   }
  ]
 }
