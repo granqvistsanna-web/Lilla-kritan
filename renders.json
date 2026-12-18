@@ -1,5 +1,5 @@
 {
- "at": 1797603694,
+ "at": 1797603695,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "kort bit",
-   "koad": 1797603693
+   "koad": 1797603693,
+   "start": 1797603693
   }
  ]
 }
