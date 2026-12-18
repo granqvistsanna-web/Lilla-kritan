@@ -1,14 +1,6 @@
 {
- "at": 1797623939,
+ "at": 1797623965,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797615073,
-   "start": 1797615073,
-   "slut": 1797615182,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/leka-mix/intro",
    "vad": "render",
    "koad": 1797623938,
-   "start": 1797623938
+   "start": 1797623938,
+   "slut": 1797623964,
+   "kod": 0
   }
  ]
 }
