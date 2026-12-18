@@ -18524,9 +18524,9 @@
  "097": {
   "name": "097 Motsatser i boken 2 – animatik",
   "status": "granska",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/097-1218-0225.mp4",
-  "duration": 198.4,
-  "rendered": "2026-12-18 02:25 (förhandsvisning 7: stor och liten glass, långsam rutschtur, 6b-feedbacken)",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/097-1218-1601.mp4",
+  "duration": 198.3,
+  "rendered": "2026-12-18 16:01 (Ombyggd i Rust (fframes) med feedbacken 18/12: fler uttryck och reaktioner, svag andning, kameran högre och lugnare vid 1:12 och 2:00, elefanten håller glassen vid 1:39)",
   "file": "avsnitt/097-motsatser-i-boken-2/scener/boken/boken.mp4"
  },
  "098": {
