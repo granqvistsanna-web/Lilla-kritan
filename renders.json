@@ -1,5 +1,5 @@
 {
- "at": 1797576503,
+ "at": 1797576508,
  "jobb": [
   {
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh --de",
@@ -139,7 +139,8 @@
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "render",
-   "koad": 1797576011
+   "koad": 1797576011,
+   "start": 1797576508
   },
   {
    "text": "produktion/fframes-prov/bok/three",
