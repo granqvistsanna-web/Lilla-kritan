@@ -1,14 +1,6 @@
 {
- "at": 1797603261,
+ "at": 1797603628,
  "jobb": [
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "förhandsvisning",
-   "koad": 1797598954,
-   "start": 1797598954,
-   "slut": 1797599836,
-   "kod": 0
-  },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797602681,
-   "start": 1797602952
+   "start": 1797602952,
+   "slut": 1797603628,
+   "kod": 0
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
