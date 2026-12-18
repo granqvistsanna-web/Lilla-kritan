@@ -63,7 +63,7 @@ const RADER = [
   // 26f: duns … duns, ringar på sjön, de små lyfter huvudet och piper glatt. Gisspaus (en tredje duns, närmare)
   rad('26f', 2.0 + L('26f') + GISS, 2.0, [[FX('steg-stor'), 0.3, 0.35], [FX('steg-stor'), 1.3, 0.42], [FX('pip-dino'), 1.6, 0.4], [FX('pip-dino', 3), 1.8, 0.4], [FX('steg-stor'), 2.0 + L('26f') + 1.4, 0.5]]),
   // 26g: en stor rund fot kliver in bredvid boet
-  rad('26g', 1.3 + L('26g') + GLES, 1.3, [[FX('steg-stor'), 0.55, 0.55], [FX('pip-dino', 2), 0.9, 0.4]], 'foten'),
+  rad('26g', 1.3 + L('26g') + GLES, 1.3, [[FX('steg-stor'), 0.6, 0.55], [FX('pip-dino', 2), 0.9, 0.4]], 'foten'),
   // 26h: kameran glider sakta upp längs benet och halsen till ansiktet
   rad('26h', 3.2 + L('26h') + GLES + 0.4, 3.2, [], 'ansikte'),
   // 26i: de små skuttar mot henne, hon sträcker halsen upp i palmen, plockar ett blad och sänker det

@@ -1,8 +1,10 @@
 //! 099 Dinon och ägget i fframes: dinodalen ur data/scen.glb (exportera-scen.mjs, dal.rs får den att leva) och allt som rör sig
 //! ur Rust, rad för rad efter scener/boken/boken.js bildruta(t): titeln, bron, ringarna, ägget vi bär, äggen i boet och skalen,
 //! de fem små (fyrben), lila dinon (disa på sitt kort), bladet, skenen, kritan, siffrorna, kameran och kritringen. Ljudet ur raderna (ljud099).
+//! v2 (manus-v2-forslag.md, bara här): raderna ur rader-v2.mjs, stenen, ögat i ägget (18b), mamma (mamma.rs) och långhalsen som går ut ur bild.
 use crate::dal::Dal;
 use crate::lila::disa_fp;
+use crate::mamma::{Lage, MX, MZ, Mamma};
 use crate::tider::*;
 use fframes::three_d::*;
 use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video, include_media_dir};
@@ -29,7 +31,7 @@ const GRADERING: &str = "1.0281 0.0212 -0.0326 0 -0.0079  -0.0340 1.0882 -0.0303
 /// lila dinons ton (kortets färg): som three.js utan egen matris
 const DISA_TON: &str = "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0";
 /// figurKort { fot: 921, topp: 161, hojd: 0.26 }
-const HOJD: f64 = 0.26;
+const HOJD: f64 = 0.26 * STOR;
 const ENHET: f64 = HOJD / (disa::FOTTER - disa::TOPP);
 const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
 const GSTYRKA: [f64; 3] = [0.6, 0.38, 0.5];
@@ -47,7 +49,7 @@ fn bild_tex(data: &str, fil: &str) -> Arc<Texture> {   // GLB:ns kort läser bil
 /// boken.js VY (storyboardens vyer) och kameran (kamera() med fovGlid, GLIDER, irisVid)
 fn kameran(td: &Tider) -> Kamera<'static> {
     let blur = |n: &str| match n { "himmel" => 0.001, "hel" | "hel26" | "ut" => 0.002, "glid" | "bo" => 0.003, "rader" => 0.0015,
-        "agg" | "dino" | "bonara" | "sovnara" | "vatten" | "slut" => 0.006, "bron" => 0.005, _ => 0.004 };
+        "agg" | "dino" | "bonara" | "sovnara" | "vatten" | "slut" => 0.006, "bron" => 0.005, "tradet" | "tradut" | "mammahel" | "mammabo" => 0.002, _ => 0.004 };
     let mut k = Kamera::ny(blur, |_, _| 0., true);
     fn vy(x: f64, y: f64, avst: f64, mx: f64, my: f64, z: f64) -> impl Fn(Option<V3>) -> (V3, V3, f64) { move |_| ([x, Y0 + y, z + avst], [mx, Y0 + my, z], 30.) }
     let bc = td.bc;
@@ -55,25 +57,36 @@ fn kameran(td: &Tider) -> Kamera<'static> {
     k.lagg("hel", |_| ([0.1, Y0 + 0.62, 3.0], [0.1, Y0 + 0.5, -0.6], 34.));
     k.lagg("hel26", |_| ([0.45, Y0 + 0.62, 3.0], [0.45, Y0 + 0.5, -0.6], 34.));
     k.lagg("ut", |_| ([0.1, Y0 + 0.75, 3.35], [0.1, Y0 + 0.55, -0.6], 34.));
-    k.lagg("agg", vy(DINO.0 + 0.16, 0.17, 0.66, DINO.0 + 0.16, 0.085, DINO.1));
-    k.lagg("dino", vy(DINO.0 + 0.1, 0.24, 1.0, DINO.0 + 0.1, 0.16, DINO.1));
+    // vyerna nära lila dinon följer hennes storlek (STOR)
+    k.lagg("agg", vy(DINO.0 + 0.14, 0.17 * STOR, 0.66 * STOR, DINO.0 + 0.14, 0.085 * STOR, DINO.1));
+    k.lagg("dino", vy(DINO.0 + 0.1, 0.24 * STOR, 1.0 * STOR, DINO.0 + 0.1, 0.16 * STOR, DINO.1));
     k.lagg("glid", vy(0.35, 0.42, 2.0, 0.35, 0.28, 0.1));
     k.lagg("bo", vy(BO.0 - 0.1, 0.32, 1.3, BO.0 - 0.1, 0.17, BO.1 + 0.2));
     k.lagg("bonara", vy(BO.0 - 0.1, 0.36, 0.95, BO.0 - 0.1, 0.155, BO.1));
     k.lagg("sovnara", vy(BO.0 + bc + 0.05, 0.34, 0.85, BO.0 + bc + 0.05, 0.155, BO.1));
-    k.lagg("vatten", vy(0.05, 0.3, 1.05, 0.05, 0.14, DINO.1));
+    k.lagg("vatten", vy(0.05, 0.3 * STOR, 1.05 * STOR, 0.05, 0.14 * STOR, DINO.1));
     k.lagg("bron", vy(BL.0, 0.36, 1.45, BL.0, 0.18, BL.1));
     k.lagg("rader", vy(BO.0 - 0.14, 0.62, 1.15, BO.0 - 0.14, 0.1, BO.1 + 0.27));
     k.lagg("tag", vy(1.32, 0.38, 1.7, 1.32, 0.2, 0.45));
     k.lagg("saker", vy(0.72, 0.4, 1.75, 0.72, 0.2, 0.05));
-    k.lagg("slut", vy(DV[0], 0.24, 1.05, DV[0], 0.15, DV[1]));
+    k.lagg("slut", vy(DV[0], 0.24 * STOR, 1.05 * STOR, DV[0], 0.15 * STOR, DV[1]));
+    // v2: palmen (växt 5) med bladen högt upp, mamma
+    k.lagg("tradet", |_| ([1.3, Y0 + 0.42, 1.25], [1.78, Y0 + 0.95, -0.55], 30.));
+    k.lagg("tradut", |_| ([1.15, Y0 + 0.55, 2.2], [1.25, Y0 + 0.52, -0.1], 34.));
+    k.lagg("foten", vy(1.75, 0.3, 1.3, 1.82, 0.22, MZ));
+    k.lagg("ansikte", |_| ([MX - 0.4, Y0 + 1.08, MZ + 1.1], [MX - 0.3, Y0 + 1.18, MZ], 30.));
+    k.lagg("mammahel", |_| ([1.5, Y0 + 0.9, 3.1], [1.55, Y0 + 0.66, 0.], 36.));
+    k.lagg("puff", |_| ([1.0, Y0 + 0.45, 1.6], [1.05, Y0 + 0.25, 0.15], 30.));
+    k.lagg("mammabo", |_| ([1.4, Y0 + 0.62, 1.95], [1.4, Y0 + 0.38, 0.], 32.));
+    k.lagg("mammasover", |_| ([1.45, Y0 + 0.38, 1.0], [1.55, Y0 + 0.28, MZ], 30.));
     let glider = |id: &str| match id { "02" => (0.1, 3.2), "03" => (-0.7, 1.4), "05" => (-0.4, 1.4), "08" => (0.9, 2.6), "09" => (0., 1.4), "10" => (-0.5, 1.4), "11" => (-0.1, 1.4),
         "15" => (-0.3, 1.7), "16" => (0., 1.5), "21" => (0.2, 1.6), "23" => (0., 1.4), "25" => (-0.1, 1.8), "26" => (0.2, 1.8), "27" => (-0.3, 1.8), "29" => (0., 1.6),
-        "30" => (0., 1.5), "31" => (0., 1.4), "32" => (0., 1.5), "33" => (0., 1.4), _ => (0., 1.5) };
+        "30" => (0., 1.5), "31" => (0., 1.4), "32" => (0., 1.5), "33" => (0., 1.4),
+        "25b" | "26d" | "26e" => (0., 1.4), "26c" => (0.35, 1.6), "26g" => (-1.2, 1.2), "26h" => (0.2, 2.8), "26i" | "26j" => (0.1, 1.6), "26k" => (0., 1.3), "31b" => (0., 1.2), _ => (0., 1.5) };
     let mut forra = "himmel".to_string();
     for r in &td.rad {
         if r.id == "01" { k.vy(0., "himmel", None, VyVal::default()); continue; }
-        let namn = match r.id.as_str() { "31" => Some("sovnara".to_string()), "26" => Some("hel26".to_string()), _ => td.vy.get(&r.id).cloned() };
+        let namn = match r.id.as_str() { "31" => Some("sovnara".to_string()), _ => td.vy.get(&r.id).cloned() };
         let Some(namn) = namn else { continue }; if namn == forra { continue; } forra = namn.clone();
         let (o, d) = glider(&r.id); k.glid(r.s + o, d, &namn, None);
     }
@@ -146,6 +159,10 @@ pub struct Boken {
     boet: NodeId,
     kant: NodeId,
     kritan: Kritan<'static>,
+    // v2
+    sten: NodeId,
+    mamma: Mamma,
+    ring0: Vec3,
 }
 
 impl Boken {
@@ -195,8 +212,13 @@ impl Boken {
         let kam: Vec<Kam> = (0..=n).map(|i| k.vid(i as f64 / FPS as f64)).collect();
         let skarpa = (0..=n).map(|i| k.aktiv(i as f64 / FPS as f64)).collect();
         let kritan = kritan_099(&td, &v, &mal, &kam);
+        // v2: stenen (26b) är dalens lilla sten (växt 17), en kopia som lila dinon kan bära
+        let sten = { let m = v.scen[v.hitta("växt 17")].as_mesh().expect("stenen"); let mut n = Node::mesh((*m.geometry).clone(), m.material.clone()).named("stenen fframes");
+            n.position = v3(STEN[0], Y0, STEN[1]); n.scale = Vec3::splat(STENK as f32); v.scen.add(n) };
+        let mamma = Mamma::ny(&mut v.scen, ROT, kontakt);
+        let ring0 = v.scen[ringar[0]].position;
         Self { ljud, scen: v.scen, dal, renderer: bild::renderer(), rigg: Rigg::disa(), kam, skarpa, figur, kontakt, titel, bokstaver, bron, bron_flik, ringar, agg, aggskugga,
-            sma, sma_kort, blad, sken, molnskugga, boet, kant, kritan, td }
+            sma, sma_kort, blad, sken, molnskugga, boet, kant, kritan, sten, mamma, ring0, td }
     }
 
     fn bild<'a>(&'a self, t: f64, ctx: &FFramesContext<'a, '_>) -> (fframes::media::ImageData<'static>, Svgr<'a>) {
@@ -205,6 +227,9 @@ impl Boken {
         let mut s = self.scen.clone();
         let r = td.rad_vid(t);
         self.dal.lev(&mut s, t as f32);
+        // v2: långhalsen långt borta går ut ur bild åt höger under räkningen (20–25) och är borta sedan; nära är hon mamma
+        { let (a, b) = (s_("20"), s_("25b")); let u = k01((t - a) / (b - a));
+          self.dal.ga(&mut s, 6.5 * ease(u), 0.012 * (2. * PI * 0.55 * t).sin().abs() * bump(a, b, t, 0.8), t < b); }
         let c = self.kam[((t * FPS as f64).round() as usize).min(self.kam.len() - 1)];
         let (pos, mal) = (v(c.pos), v(c.mal));
         let kamera = kamera_av(&c);
@@ -219,9 +244,14 @@ impl Boken {
         let rz = (if pa_bron { gang.map_or(0., |g| 0.004 * (PI * g.fas * 2.).sin() * g.k) } else { 0. }) + 0.008 * (2. * PI * 1.6 * (t - s_("30") - 0.3)).sin() * bump(s_("30") + 0.3, s_("30") + 1.6, t, 0.3);
         s[self.bron].rotation = Quat::from_rotation_z(rz as f32);
         // ringarna
-        let plask = s_("10") + 0.3;
-        for (j, &m) in self.ringar.iter().enumerate() { let u = (t - plask - [0., 0.35][j]) / 1.6; s[m].visible = u > 0. && u < 1.;
-            if s[m].visible { s[m].scale = Vec3::splat((0.015 + 0.07 * u) as f32); if let Some(mm) = s[m].material_mut() { mm.opacity = (0.8 * (1. - u)) as f32; } } }
+        // ringarna: tån i 10, och v2: mammas steg i 26f (på sjön bakom boet)
+        let sjo = v3(SJO[0], self.ring0.y as f64, SJO[1]);
+        let plask = [(s_("10") + 0.3, self.ring0, 1.), (s_("26f") + 0.3, sjo, 1.3), (s_("26f") + 1.3, sjo, 1.6), (td.me("26f") + 1.4, sjo, 1.9)];
+        for (j, &m) in self.ringar.iter().enumerate() {
+            let akt = plask.iter().rev().find(|p| { let u = (t - p.0 - [0., 0.35][j]) / 1.6; u > 0. && u < 1. });
+            s[m].visible = akt.is_some();
+            if let Some(&(t0, pos, k)) = akt { let u = (t - t0 - [0., 0.35][j]) / 1.6; s[m].position = pos;
+                s[m].scale = Vec3::splat(((0.015 + 0.07 * u) * k) as f32); if let Some(mm) = s[m].material_mut() { mm.opacity = (0.8 * (1. - u)) as f32; } } }
         // ägget vi bär
         let b = td.burna(t);
         let byt = |s: &mut Scene, id: NodeId, tex: &Arc<Texture>| if let Some(m) = s[id].material_mut() { m.map = Some(tex.clone()); };
@@ -232,6 +262,14 @@ impl Boken {
             let golv = if z < 0.2 && x > td.bro0 && x < td.bro1 { td.yta(x) } else { 0. };
             let syns = s[burna.egg].visible && golv == 0.; skugga_vid(&mut s, self.aggskugga, syns, x, z, y - stod(th));
         } else { s[self.aggskugga].visible = false; }
+        // v2: stenen
+        { let (u, n2) = (td.sten_upp, td.sten_ner);
+          let hand = |t: f64| { let (x, y, z, _) = td.disa_plats(t); [x + 0.03 + 0.05 * bump(s_("26b") + 2.2, n2[0] + 0.1, t, 0.3), y + 0.07 * STOR, z + 0.03] };
+          let mark = { let h = hand(n2[0]); [h[0] + 0.03, 0., h[2] + 0.04] };
+          let p = if t < u[0] { [STEN[0], 0., STEN[1]] } else if t < u[1] { let k = mjuk((t - u[0]) / (u[1] - u[0])); let h = hand(t); [0, 1, 2].map(|i| lerp([STEN[0], 0., STEN[1]][i], h[i], k)) }
+              else if t < n2[0] { hand(t) } else if t < n2[1] { let k = k01((t - n2[0]) / (n2[1] - n2[0])); let h = hand(n2[0]); [lerp(h[0], mark[0], k), h[1] * (1. - k * k), lerp(h[2], mark[2], k)] } else { mark };
+          s[self.sten].position = v3(p[0], Y0 + p[1], p[2]);
+          if b.is_none() { skugga_vid(&mut s, self.aggskugga, true, p[0], p[2], p[1] * 0.6); s[self.aggskugga].scale *= 0.6; } }
         // äggen i boet, skalen och de små
         let mut inne = [None; ANTAL];
         for (sl, a) in self.agg.iter().enumerate() {
@@ -250,12 +288,15 @@ impl Boken {
             let sover = st.is_some_and(|o| o.sover) && d.har_sov();
             s[zz].visible = sover;
             if sover { let o = st.unwrap(); let a = 1. + 0.025 * (2. * PI * (t / 3. + i as f64 * 0.37)).sin();
-                s[zz].position = v3(o.x, SIDA_ + o.y, o.z); s[zz].scale = v3(1. + (a - 1.) * 0.4, a, 1.);
+                s[zz].position = v3(o.x, SIDA_ + o.y, o.z); s[zz].scale = v3(if i == VAND { -1. } else { 1. } * (1. + (a - 1.) * 0.4), a, 1.);
                 if let Some(im) = d.sov_bild(ctx) { byt(&mut s, zz, &Arc::new(Texture::from_image(&im))); } }
             let Some(o) = st.filter(|o| !o.sover) else { continue };
             let fi = i as f64 * 1.7;
             let steg = if o.gar { (2. * PI * 2.2 * t + fi).sin() } else { 0. };
             let sv = o.svans.unwrap_or(1.);
+            // v2: den första ungen (längst till vänster i raden) står vänd åt höger, mot syskonen (Sanna 2026-12-18)
+            // går den, vänder den sig dit den går (bytet sker på ett steg, inget vridande); står den still tittar den åt höger
+            let o = Liten { hoger: if i == VAND && !o.gar { true } else { o.hoger }, ..o };
             let stall = Stall { hoger: o.hoger, oga: oga(o.oga), mun: mun(o.mun), ned: o.ned, ben: if o.hopp { [0.5, 0.5] } else { [0.7 * steg.max(0.), 0.7 * (-steg).max(0.)] },
                 hg: (if o.gar { 4. * (2. * PI * 2.2 * t + fi).sin() } else if o.ligg > 0.7 { 3. } else { 2. * (2. * PI * 0.4 * t + fi).sin() - 5. * o.str }) + o.hg,
                 svans: if o.ligg > 0.7 { 2. * (2. * PI * 0.3 * t + fi).sin() } else { 8. * sv * (2. * PI * 1.6 * sv * t + fi).sin() }, ligg: o.ligg, oron: [0., 0.] };
@@ -273,7 +314,9 @@ impl Boken {
         let fid = self.figur.fram;
         let syns = t >= td.seg[0].0;
         s[fid].visible = syns;
-        self.bladet(&mut s, t, dx, dy, dz);
+        let ml = Mamma::lage(td, t);
+        self.mamma.satt(&mut s, ctx, ml);
+        self.bladet(&mut s, t, ml);
         let dpos = v3(dx, Y0 + 0.004 + if pa_bron { td.yta(dx) } else { 0. } + dy, dz);
         s[fid].position = dpos;
         if syns {
@@ -313,6 +356,7 @@ impl Boken {
         // överlägget: kritan, gnistorna och siffrorna
         let mut ov: Vec<Svgr<'a>> = vec![self.kritan.rita(ctx, t)];
         for (n, t0) in glimtar(td) { ov.push(glimt(t, t0, skarm(&kamera, gplats(td, n)), 70., 4, 30.)); }
+        if let Some(o) = ogat(td, t, &kamera) { ov.push(o); }
         for sl in 0..ANTAL { let k1 = td.klack[sl][1]; ov.push(glimt(t, k1, skarm(&kamera, v3(BO.0 + td.ibo[sl][0], Y0 + td.ibo[sl][1] + 0.06, zs(sl) + 0.05)), 40., 3, 20.)); }
         if t > td.tal[0] - 0.3 && t < s_("25") + 0.2 {
             for (i, o) in smpl.iter().enumerate() { let Some(o) = o else { continue };
@@ -329,19 +373,45 @@ impl Boken {
         (self.renderer.render(&s, &kamera), fframes::svgr!(<g>{ov}</g>))
     }
 
-    /// bladet: i lila dinons tassar, sedan platt på marken, äts i fyra tuggor
-    fn bladet(&self, s: &mut Scene, t: f64, dx: f64, dy: f64, dz: f64) {
+    /// v2: bladet i mammas mun (plockat i palmen), sedan sänkt och lagt platt framför de små, äts i fyra tuggor
+    fn bladet(&self, s: &mut Scene, t: f64, ml: Option<Lage>) {
         let td = &self.td; let b = self.blad;
-        s[b].visible = t >= td.plock && t < td.atit[1] + 0.1; if !s[b].visible { return; }
+        s[b].visible = t >= td.plock && t < td.atit[1] + 0.1 && ml.is_some(); if !s[b].visible { return; }
+        let mun = Mamma::mun(&ml.unwrap());
         let u = mjuk((t - td.lagg[0]) / (td.lagg[1] - td.lagg[0])); let vv = mjuk((u * 1.8).min(1.));
-        // när bladet fälls platt flyttas det fram (bakre halvan inte in i hennes kort) och växer till sin längd först när det ligger platt
-        let hand = [dx + 0.035, Y0 + dy + 0.1, dz + 0.05 + 0.5 * BLADH * vv]; let mark = [BLADP[0], Y0 + 0.003, BLADP[1] + 0.05];   // landar 5 cm framför där de små äter
+        let hand = [mun.x as f64, mun.y as f64 - 0.05, mun.z as f64 + 0.004]; let mark = [BLADP[0], Y0 + 0.003, BLADP[1] + 0.05];
         let tugg = td.bitar.iter().fold(1., |k, &bb| k - 0.2 * mjuk((t - bb) / 0.15)) * (1. - mjuk((t - td.atit[1] + 0.35) / 0.3));
         let p = [0, 1, 2].map(|k| lerp(hand[k], mark[k], u));
-        s[b].position = v3(p[0], p[1] + 0.2 * (PI * u).sin(), p[2] + 0.08 * (PI * u).sin());   // högt nog att gå över de små
-        s[b].rotation = euler((-PI / 2. * vv) as f32, 0., (PI / 2. * vv + 0.06 * (2. * PI * 0.8 * t).sin() * (1. - vv)) as f32);
-        s[b].scale = Vec3::splat((lerp(mjuk((t - td.plock) / 0.2), BLADM, mjuk((t - td.lagg[1] + 0.05) / 0.25)) * if t > td.lagg[1] { tugg.max(0.001) } else { 1. }) as f32);
+        s[b].position = v3(p[0], p[1] + 0.12 * (PI * u).sin(), p[2]);   // en båge över de små
+        s[b].rotation = euler((-PI / 2. * vv) as f32, 0., (PI / 2. * vv + 0.08 * (2. * PI * 0.8 * t).sin() * (1. - vv)) as f32);
+        s[b].scale = Vec3::splat((lerp(mjuk((t - td.plock) / 0.25), BLADM, mjuk((t - td.lagg[1] + 0.05) / 0.25)) * if t > td.lagg[1] { tugg.max(0.001) } else { 1. }) as f32);
     }
+}
+
+/// v2: stenen i 0,6 × dalens sten (växt 17: 0,13 × 0,09 m); sjön bakom boet, där mammas steg ger ringar (26f)
+const STENK: f64 = 0.6;
+/// v2: ungen som är vänd åt andra hållet (spegelvänt kort hela filmen)
+const VAND: usize = 0;
+const SJO: [f64; 2] = [0.45, -0.35];
+
+/// v2 (18b): ett litet hål i det burna ägget och ett öga som tittar ut och blinkar, ritat ovanpå bilden på äggets plats
+fn ogat<'a>(td: &Tider, t: f64, kam: &Camera) -> Option<Svgr<'a>> {
+    let (a, b) = (td.s("18b") + 0.9, td.klack[CS][1] - 0.05);
+    if t < a || t > b { return None; }
+    let [dx, dy] = td.ibo[CS];
+    let c = v3(BO.0 + dx + 0.004, Y0 + dy + AK * EB + 0.014, zs(CS) + 0.03);
+    let [x, y] = skarm(kam, c); let [x2, _] = skarm(kam, c + vec3(0.011, 0., 0.)); let r = (x2 - x).abs();
+    let hal = mjuk((t - a) / 0.25) * (1. - mjuk((t - b + 0.12) / 0.12));
+    let blink = |c: f64| bump(c - 0.08, c + 0.08, t, 0.05);
+    let oppen = mjuk((t - a - 0.25) / 0.2) * (1. - blink(a + 1.5) - blink(a + 2.7)).max(0.) * hal;
+    let titt = 0.25 * r * (2. * PI * 0.35 * (t - a)).sin();
+    let f = |v: f64| format!("{v:.1}");
+    Some(fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1})")}>
+        <ellipse cx="0" cy="0" rx={f(1.25 * r * hal)} ry={f(r * hal)} fill="#3B2A22" />
+        <ellipse cx="0" cy="0" rx={f(0.78 * r * hal)} ry={f(0.62 * r * oppen)} fill="#FFFDF6" />
+        <circle cx={f(titt)} cy="0" r={f(0.36 * r * oppen.min(hal))} fill="#2A1E1A" />
+        <circle cx={f(titt + 0.12 * r)} cy={f(-0.12 * r)} r={f(0.1 * r * oppen)} fill="#FFFFFF" />
+    </g>))
 }
 
 const SIDA_: f64 = Y0;
@@ -407,7 +477,7 @@ fn kritan_099(td: &Tider, v: &Varld, mal: &str, kam: &[Kam]) -> Kritan<'static> 
 /// ljudet (boken.js): raderna utan de ljud som följer rörelsen här (BORT), ritljudet per teckning och EXTRA (hopp, rull, knarr, duns, pip, pop, mattan)
 fn ljud_lista(td: &Tider, rader: &str, mal: &str) -> String {
     use serde_json::json;
-    let niv: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../scener/boken/nivaer.json")).expect("nivaer.json")).unwrap();
+    let niv: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/data/nivaer.json")).expect("data/nivaer.json (rader-v2.mjs)")).unwrap();
     let vol = |f: &str| 0.7 * niv[f].as_f64().unwrap_or(1.) / 0.4;
     let bort = |id: &str, f: &str| { let p: &[&str] = match id { "05" => &["hopp-mjuk/", "rar-hej/"], "07" => &["rull/"], "14" => &["rull/", "tra-knarr/"], "15" => &["duns/"],
         "21b" => &["pip-dino/"], "24a" | "24b" => &["pop/"], "33" => &["hopp-mjuk/"], _ => &[] }; p.iter().any(|x| f.starts_with(x)) };
@@ -426,9 +496,11 @@ fn ljud_lista(td: &Tider, rader: &str, mal: &str) -> String {
     let pabro = pa(td.bro0 + 0.04, td.putt[0], td.putt[1], &|t| td.x_putt(t) + GRIPP);
     let mittbro = pa(BL.0, td.putt[0], td.putt[1], &|t| td.x_putt(t));
     let mut extra: Vec<serde_json::Value> = td.hoppland.iter().enumerate().map(|(i, &l)| e_(l, &format!("hopp-mjuk/hopp-mjuk-{}", i % 3 + 1), 0.3)).collect();
-    extra.push(e_(s("05") + 0.75, "rar-hej/rar-hej-1", 0.55));
+    extra.push(e_(s("05") + 1.3, "rar-hej/rar-hej-1", 0.55));
     extra.push(med(e_(td.rull[0], "rull/rull-1", 0.45), json!({ "langd": td.rull[1] - td.rull[0] + 0.1, "fade": 0.4 })));
-    extra.push(med(e_(td.putt[0], "rull/rull-2", 0.3), json!({ "langd": td.putt[1] - td.putt[0], "loop": true, "fadeIn": 0.3, "fade": 0.5 })));
+    // v2: rullandet tystnar när ägget stannar mitt på bron (14b)
+    extra.push(med(e_(td.putt[0], "rull/rull-2", 0.3), json!({ "langd": td.paus[0] - td.putt[0], "loop": true, "fadeIn": 0.3, "fade": 0.5 })));
+    extra.push(med(e_(td.paus[1], "rull/rull-2", 0.3), json!({ "langd": td.putt[1] - td.paus[1], "loop": true, "fadeIn": 0.3, "fade": 0.5 })));
     extra.push(e_(pabro, "tra-knarr/tra-knarr-1", 0.3)); extra.push(e_(mittbro, "tra-knarr/tra-knarr-2", 0.22));
     extra.push(e_(td.lyft[1] - 0.05, "duns/duns-1", 0.3));
     extra.extend(td.pip[2..].iter().enumerate().map(|(i, &t)| e_(t, &format!("pip-dino/pip-dino-{}", i % 3 + 1), 0.4)));

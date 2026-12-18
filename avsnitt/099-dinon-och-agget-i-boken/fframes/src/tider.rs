@@ -1,4 +1,4 @@
-//! 099:s tider och vägar, rad för rad efter scener/boken/boken.js (samma namn): ägget vi bär (burna), äggen i boet (vick, bo_agg),
+//! 099:s tider och vägar, rad för rad efter scener/boken/boken.js (samma namn) och v2 (manus-v2-forslag.md, bara i fframes): ägget vi bär (burna), äggen i boet (vick, bo_agg),
 //! lila dinons väg (SEG, disa_plats), de små (lilla) och promenaden (BANA, THREE.CatmullRomCurve3 porterad). Allt räknas ur t i f64,
 //! som i JS. Mätta tal som Rust inte räknar själv (bildernas mått efter trim) står i data/mal.json (facit099.mjs data).
 use kritan::rader::{Rader, bump};
@@ -47,7 +47,9 @@ pub const XN: f64 = -0.32;
 pub const XST: f64 = -0.14;
 pub const XP0: f64 = XN - 0.17;
 pub const XP1: f64 = 0.74;
-pub const GRIPP: f64 = 0.17;
+/// v2: lila dinon 15 % större (Sanna 2026-12-18: "make lila dino a bit larger"); hennes mått i tider och video skalas med STOR
+pub const STOR: f64 = 1.15;
+pub const GRIPP: f64 = 0.17 * STOR;
 pub const DV: [f64; 2] = [BO.0 - 0.42, BO.1 + 0.32];
 pub const FERN: [f64; 2] = [0.8, 0.07];
 pub const HALL: [f64; 2] = [0.74, 0.3];
@@ -59,6 +61,19 @@ pub const RADAV: f64 = 0.142;
 pub const LUCKA: f64 = RADAV;
 pub fn rad2(i: usize) -> [f64; 2] { [BO.0 + 0.08 + (i as f64 - 2.) * RADAV + RADX[i], BO.1 + 0.26 + RADZ[i]] }
 pub const BLADH: f64 = 0.16;
+/// v2: hur länge en liten kryper in i boet, och huvudets vridning när de vänder bort det från stenen
+pub const KRYP: f64 = 0.85;
+pub const BORT: f64 = -14.;
+/// v2: putten stannar när ägget står mitt på bron (14b), lila dinon står då i XM
+pub const XM: f64 = BL.0 - GRIPP;
+/// v2: hon står vid ägget och lyssnar (18)
+pub const XO: f64 = 0.95;
+/// v2: stenen ligger på gräset framför, hon hämtar den och visar den för de små (26b)
+pub const STEN: [f64; 2] = [0.8, 0.52];
+pub const STEN_V: [f64; 2] = [0.76, 0.44];
+pub const VISA: [f64; 2] = [0.76, 0.3];
+/// v2: hon provar bron med en fot (13)
+pub const XPROV: f64 = -0.09;
 pub const BLADM: f64 = 0.46 / BLADH;
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -140,6 +155,8 @@ pub struct Tider {
     pub sovp: [[f64; 2]; 5],
     pub rull: [f64; 2], pub ta: [f64; 2], pub ned: [f64; 2], pub putt: [f64; 2], pub lyft: [f64; 2],
     pub plock: f64, pub lagg: [f64; 2], pub bitar: [f64; 4], pub atit: [f64; 2],
+    /// v2: putten stannar [från, till] (14b); stenen: plockas upp [från, till], släpps [från, landar]
+    pub paus: [f64; 2], pub sten_upp: [f64; 2], pub sten_ner: [f64; 2],
     pub klack: [[f64; 2]; 5], pub vag: Vec<usize>, pub pip: Vec<f64>, pub tal: [f64; 5],
     pub bana: Kurva, pub bl_: f64, pub bant: [f64; 2], pub s0: f64, pub bak_: [f64; 5],
     pub seg: Vec<(f64, f64, [f64; 2], [f64; 2], Typ)>,
@@ -164,17 +181,21 @@ impl Tider {
         let ibo = [[bc - 0.123, byc - 0.5 * bry], [bc - 0.041, byc - 0.38 * bry], [bc + 0.041, byc - 0.38 * bry], [bc + 0.123, byc - 0.5 * bry], [bc, byc - 1.27 * bry]];
         let sovp = [[bc - 0.095, byc - 0.42 * bry], [bc + 0.004, byc - 0.34 * bry], [bc + 0.102, byc - 0.42 * bry], [bc - 0.052, byc - 1.08 * bry], [bc + 0.059, byc - 1.08 * bry]];
         let rull = [s("07") + 0.6, s("07") + 1.75];
-        let ta = [s("08") + 1.0, s("08") + 1.5];
+        let ta = [s("07b") + 0.45, s("07b") + 0.95];   // v2: hon tar upp ägget och kramar det i 07b
         let ned = [s("09") + 2.0, s("09") + 2.5];
         let putt = [s("14") + 0.5, s("15") + 1.0];
         let lyft = [s("15") + 1.25, s("15") + 2.15];
-        let (mb, mc) = (s("26b"), s("26c"));
-        let (plock, lagg) = (mb + 1.35, [mc + 0.95, mc + 1.6]);
-        let bitar = [2.0, 2.8, 3.6, 4.4].map(|o| mc + o);
-        let atit = [mc + 1.8, mc + 5.1];
+        let paus = [s("14b"), s("14b") + 1.3];
+        // v2 maten: stenen (26b), mamma plockar bladet i palmen och lägger det framför de små (26i), de äter (26j)
+        let sten_upp = [s("26b") + 0.95, s("26b") + 1.4];
+        let sten_ner = [ms("26b") + r.ln("26b") + 0.3, ms("26b") + r.ln("26b") + 0.75];
+        let (mi, mj) = (s("26i"), s("26j"));
+        let (plock, lagg) = (mi + 1.9, [mi + 4.4, mi + 5.0]);
+        let bitar = [0.8, 1.6, 2.4, 3.2].map(|o| mj + o);
+        let atit = [mj + 0.3, mj + 4.3];
         // kläckningen: [sprickan, skalet av] per plats. 19: det burna, 20: nummer två, 21b: de andra i en våg från vänster
         let mut klack = [[0.; 2]; 5];
-        klack[CS] = [s("19"), s("19") + 0.6]; klack[TVA] = [s("20"), s("20") + 0.4];
+        klack[CS] = [s("18b") + 0.2, s("19") + 0.4];   // v2: sprickan i 18b, hålet och ögat, skalet av i 19 klack[TVA] = [s("20"), s("20") + 0.4];
         let mut vag: Vec<usize> = (0..ANTAL).filter(|&q| q != CS && q != TVA).collect();
         vag.sort_by(|a, b| ibo[*a][0].total_cmp(&ibo[*b][0]));
         for (j, &q) in vag.iter().enumerate() { let h = s("21b") + 0.5 + j as f64 * 0.75; klack[q] = [h, h + 0.2]; }
@@ -186,7 +207,7 @@ impl Tider {
         pk.extend([DV, [0.92, 0.44], [1.35, 0.5], [1.62, 0.43], [1.7, 0.3], [1.55, 0.21], [1.2, 0.205], [DV[0] + 0.03, DV[1] - 0.03], DV]);
         let bana = Kurva::ny(pk);
         let bl_ = bana.langd();
-        let bant = [s("25") + 0.2, s("26") + 3.0];
+        let bant = [s("25") + 0.2, s("25b") + 0.1];
         let narmast = |[x, z]: [f64; 2], s0: f64, s1: f64| { let (mut best, mut bd, mut q) = (s0, 9., s0);
             while q < s1 { let p = bana.at(k01(q / bl_)); let d = (p[0] - x).hypot(p[1] - z); if d < bd { bd = d; best = q; } q += 0.002; } best };
         let s0 = narmast(DV, 0., bl_ * 0.5);
@@ -196,25 +217,30 @@ impl Tider {
         use Typ::*;
         let seg = vec![
             (s("05") - 0.3, s("05") + 0.12, [-0.86, dz], [-0.64, dz], Hopp), (s("05") + 0.2, s("05") + 0.62, [-0.64, dz], [DINO.0, dz], Hopp),
-            (rull[0] + 0.3, rull[1], [DINO.0, dz], [XL - 0.21, dz], Ga),
-            (rull[1] + 1.1, rull[1] + 1.6, [XL - 0.21, dz], [XL - 0.18, dz], Ga),   // ett litet steg fram mot ägget
-            (s("08") + 0.15, ta[0] - 0.05, [XL - 0.18, dz], [XT, dz], Ga),
+            (s("05") + 0.7, s("05") + 0.98, [DINO.0, dz], [DINO.0 - 0.025, dz], Hopp),   // v2: hon hoppar till lite av ägget
+            (rull[0] + 0.3, rull[1], [DINO.0 - 0.025, dz], [XL - 0.21, dz], Ga),
+            (rull[1] + 0.45, rull[1] + 0.85, [XL - 0.21, dz], [XL - 0.18, dz], Ga),   // v2: hon skyndar fram och fångar ägget vid kanten
+            (s("07b") + 0.05, ta[0] - 0.05, [XL - 0.18, dz], [XT, dz], Ga),
             (s("09") + 1.4, ned[0] - 0.05, [XT, dz], [XN, dz], Ga), (ned[1] + 0.2, ned[1] + 1.2, [XN, dz], [XST, dz], Ga),
             (s("13"), s("13") + 0.4, [XST, dz], [XST, dz], Hopp), (s("13") + 0.45, s("13") + 0.85, [XST, dz], [XST, dz], Hopp),
-            (s("13") + 1.15, s("13") + 2.2, [XST, dz], [XN, 0.14], Ga), (s("13") + 2.2, putt[0] - 0.1, [XN, 0.14], [XP0, dz], Ga),   // bakom ägget, aldrig genom det
-            (putt[0], putt[1], [XP0, dz], [XP1, 0.], Putt),
+            (s("13") + 1.0, s("13") + 1.45, [XST, dz], [XPROV, dz], Ga),   // v2: fram till bron, provar den med foten
+            (s("13") + 3.0, s("13") + 3.9, [XPROV, dz], [XN, 0.14], Ga), (s("13") + 3.9, putt[0] - 0.1, [XN, 0.14], [XP0, dz], Ga),   // bakom ägget, aldrig genom det
+            (putt[0], paus[0], [XP0, dz], [XM, 0.18], Putt), (paus[1], putt[1], [XM, 0.18], [XP1, 0.], Putt),
+            (s("18") + 0.5, s("18") + 1.2, [XP1, 0.], [XO, 0.02], Ga),   // v2: fram till ägget, örat mot det
+            (s("19") + 1.0, s("19") + 1.4, [XO, 0.02], [XP1, 0.], Hopp),   // och studsar bakåt när ungen piper
             (s("21b") + 3.0, s("21b") + 3.4, [XP1, 0.], [XP1, 0.], Hopp),   // ett hopp av glädje när alla har kläckts
             (s("21b") + 3.6, s("22") + 0.4, [XP1, 0.], DV, Ga),
             (bant[0], bant[1], DV, DV, Bana),
-            (mb + 0.1, mb + 1.0, DV, FERN, Ga), (mb + 1.75, mb + 2.6, FERN, HALL, Ga),   // till ormbunken och tillbaka med bladet
-            (mc, mc + 0.9, HALL, FRAM, Ga), (mc + 1.75, mc + 2.7, FRAM, DV, Ga),     // fram framför raden, lägger bladet, tillbaka
-            (s("26d") + 0.9, s("26d") + 1.3, DV, DV, Hopp),
+            (s("26b") + 0.1, s("26b") + 0.9, DV, STEN_V, Ga), (s("26b") + 1.5, s("26b") + 2.2, STEN_V, VISA, Ga),   // hämtar stenen och visar den
+            (sten_ner[1] + 0.15, sten_ner[1] + 0.75, VISA, DV, Ga),
+            (s("26d") + 0.75, s("26d") + 1.15, DV, DV, Hopp), (s("26d") + 1.35, s("26d") + 1.75, DV, DV, Hopp),   // når inte bladen
+            (s("26k") + 1.05, s("26k") + 1.45, DV, DV, Hopp),   // mamma puffar henne
             (s("33") + 0.35, s("33") + 0.8, DV, DV, Hopp),
         ];
         let hoppland = seg.iter().filter(|q| q.4 == Hopp).map(|q| q.1).collect();
         let aggfyll = [s("04") - 0.65, s("04") - 0.05];
         let brofyll = [s("12") - 0.65, s("12") - 0.05];
-        Tider { bro0: BL.0 - brow / 2., bro1: BL.0 + brow / 2., brow, bh, dack, bc, byc, bry, ibo, sovp, rull, ta, ned, putt, lyft, plock, lagg, bitar, atit,
+        Tider { bro0: BL.0 - brow / 2., bro1: BL.0 + brow / 2., brow, bh, dack, bc, byc, bry, ibo, sovp, rull, ta, ned, putt, lyft, plock, lagg, bitar, atit, paus, sten_upp, sten_ner,
             klack, vag, pip, tal, bana, bl_, bant, s0, bak_, seg, hoppland, aggfyll, brofyll, vy, r }
     }
 
@@ -228,10 +254,12 @@ impl Tider {
     pub fn yta(&self, x: f64) -> f64 { let px = (x - self.bro0) / self.brow * 1673.; if px <= 1. || px >= 1673. { 0. } else { ((753. - Self::dack_px(px)) * self.bh / 751.).max(0.) * (1. - 0.032 / self.dack) } }
 
     pub fn z_putt(&self, x: f64) -> f64 { if x < XP0 { ZE - 0.01 } else if x < -0.2 { lerp(DINO.1, 0.18, mjuk((x - XP0) / (-0.2 - XP0))) } else if x < 0.7 { 0.18 } else { lerp(0.18, 0., mjuk((x - 0.7) / (XP1 - 0.7))) } }
-    pub fn x_putt(&self, t: f64) -> f64 { lerp(XP0, XP1, ease((t - self.putt[0]) / (self.putt[1] - self.putt[0]))) }
+    /// v2: till mitten av bron, stannar (14b), sedan resten
+    pub fn x_putt(&self, t: f64) -> f64 { let (p, q) = (self.putt, self.paus);
+        if t < q[0] { lerp(XP0, XM, ease((t - p[0]) / (q[0] - p[0]))) } else if t < q[1] { XM } else { lerp(XM, XP1, ease((t - q[1]) / (p[1] - q[1]))) } }
 
     pub fn ut(&self, i: usize) -> f64 { self.s("22") + 0.05 + i as f64 * 0.22 }
-    pub fn sov(&self, i: usize) -> f64 { self.s("28") + 0.05 + i as f64 * 0.3 }
+    pub fn sov(&self, i: usize) -> f64 { self.s("28") + 1.2 + i as f64 * 0.35 }   // v2: efter att mamma lagt sig
     pub fn sovpl(&self, i: usize) -> [f64; 3] { [BO.0 + self.sovp[i][0], self.sovp[i][1], BO.1 + if i < 3 { 0.026 } else { 0.038 } + 0.0008 * i as f64] }
     pub fn bana_p(&self, s: f64) -> [f64; 2] { self.bana.at(k01(s / self.bl_)) }
     pub fn tang(&self, s: f64) -> [f64; 2] { self.bana.tangent_at(k01(s / self.bl_)) }
@@ -264,13 +292,17 @@ impl Tider {
         let (rull, ta, ned, putt, lyft) = (self.rull, self.ta, self.ned, self.putt, self.lyft);
         if t < rull[0] { let th = w(s("07"), s("07") + 0.6, 0.17); return Some([XE0 - EB * th.sin(), EB * th.cos(), ZE, th, 1.]); }   // gungar runt botten
         if t < rull[1] { let ss = RULLS * mjuk((t - rull[0]) / (rull[1] - rull[0])); let th = -ss / RULLR; return Some([XE0 + ss, stod(th) + 0.005, ZE, th, 1.]); }   // + 5 mm: äggbilden är inte en exakt ellips
-        if t < ta[0] { return Some([XL, stod(-1.5 * PI), ZE, -1.5 * PI, 1.]); }
+        if t < ta[0] { let th = -1.5 * PI + w(rull[1], rull[1] + 0.95, 0.15);   // v2: vickar vid kanten tills hon fångar det
+            return Some([XL, stod(th), ZE, th, 1.]); }
         let (hx, hy, hz, _) = self.disa_plats(t);
-        if t < ta[1] { let u = mjuk((t - ta[0]) / (ta[1] - ta[0])); return Some([lerp(XL, hx, u), lerp(stod(-1.5 * PI), hy + 0.1, u), lerp(ZE, hz + 0.012, u), lerp(-1.5 * PI, -2. * PI, u), 1.]); }
-        if t < ned[0] { return Some([hx, hy + 0.1, hz + 0.012, -2. * PI, 1.]); }
-        if t < ned[1] { let u = mjuk((t - ned[0]) / (ned[1] - ned[0])); return Some([XN, lerp(0.1, EB, u), lerp(hz + 0.012, ZE, u), 0., 1.]); }
+        if t < ta[1] { let u = mjuk((t - ta[0]) / (ta[1] - ta[0])); return Some([lerp(XL, hx, u), lerp(stod(-1.5 * PI), hy + 0.1 * STOR, u), lerp(ZE, hz + 0.012, u), lerp(-1.5 * PI, -2. * PI, u), 1.]); }
+        if t < ned[0] { return Some([hx, hy + 0.1 * STOR, hz + 0.012, -2. * PI, 1.]); }
+        if t < ned[1] { let u = mjuk((t - ned[0]) / (ned[1] - ned[0])); return Some([XN, lerp(0.1 * STOR, EB, u), lerp(hz + 0.012, ZE, u), 0., 1.]); }
         if t < putt[0] { return Some([XN, EB, ZE, 0., 1.]); }
-        if t < putt[1] + 0.2 { let xd = self.x_putt(t.min(putt[1])); let x = xd + GRIPP; let z = self.z_putt(xd) + 0.01; let th = -(x - XN) / ((EA + EB) / 2.);
+        if t < putt[1] + 0.2 { let xd = self.x_putt(t.min(putt[1])); let x = xd + GRIPP; let q = self.paus;
+            // v2 (14b): mitt på bron vickar ägget och glider mot kanten, hon fångar det
+            let ut = 0.025 * mjuk((t - q[0] - 0.1) / 0.5) * (1. - mjuk((t - q[0] - 0.85) / 0.3));
+            let z = self.z_putt(xd) + 0.01 + ut; let th = -(x - XN) / ((EA + EB) / 2.) + 0.2 * (2. * PI * 2.4 * (t - q[0])).sin() * bump(q[0] + 0.1, q[0] + 1.05, t, 0.15);
             return Some([x, if z < 0.2 { self.yta(x) } else { 0. } + stod(th) + 0.005, z, th, 1.]); }
         let x1 = XP1 + GRIPP; let th1 = -(x1 - XN) / ((EA + EB) / 2.); let th2 = (th1 / (2. * PI) + 0.5).floor() * 2. * PI;   // Math.round
         let [sx, sy] = self.ibo[CS]; let mal = [BO.0 + sx, sy + BAH / 2., zs(CS)];
@@ -331,34 +363,60 @@ impl Tider {
         let sv = self.sov(i); let p1 = self.bana_p(self.s_j(j, bant[1]));
         if t < bant[1] + 0.4 { let u = (t - bant[1]) / 0.4; return Some(Liten { x: lerp(p1[0], rx, mjuk(u)), y: 0.03 * (PI * u).sin(), z: lerp(p1[1], rz, mjuk(u)), hopp: true, ..d }); }
         if t < sv {
-            let s27 = self.s("27"); let jf = j as f64; let fi = i as f64;
-            let gap = t > s27 + 0.1 + 0.2 * jf && t < s27 + 1.0 + 0.2 * jf;
-            let (a, dd) = (self.s("26a") + 0.15 + 0.25 * fi, self.s("26d") + 0.1 + 0.12 * fi);
-            let w = mjuk((t - bant[1] - 0.7) / 0.6) * (1. - mjuk((t - self.s("26a") + 0.2) / 0.35)) + mjuk((t - self.s("26d") - 1.0) / 0.6) * (1. - mjuk((t - sv + 0.45) / 0.3));
-            let mut o = Liten { x: rx, y: 0., z: rz, oga, mun: Mun::Le, ..d };
-            if t > a && t < a + 0.6 { o.mun = Mun::O; o.oga = Oga::Stor; }   // piper och gapar: hungriga (rad 26a)
-            // de tassar fram till bladet, pickar i det i egen takt, svansen viftar, och tassar tillbaka efteråt
+            let fi = i as f64;
+            let (sb, sc, sa, sbb, sf, sg, si) = (self.s("25b"), self.s("25c"), self.s("26a"), self.s("26b"), self.s("26f"), self.s("26g"), self.s("26i"));
+            // v2: grundplatsen i raden. De trycker sig mot lila dinon (25b–26a) och skuttar mot mamma (26i)
+            let tryck = mjuk((t - sb - 0.5) / 0.5) * (1. - mjuk((t - sa - 0.1) / 0.5));
+            let mot = mjuk((t - si - 0.35 - 0.08 * fi) / 0.45);
+            let bx = rx - (0.06 + if i == 0 { 0.012 } else { 0. }) * tryck + 0.05 * mot;
+            let skutt = |a: f64, h: f64| h * (PI * k01((t - a) / 0.4)).sin();
+            let mut o = Liten { x: bx, y: 0., z: rz, oga, mun: Mun::Le, ..d };
+            o.y = skutt(sb + 0.5 + 0.05 * fi, 0.02) + skutt(si + 0.35 + 0.08 * fi, 0.03);
+            // vila: var och en på sitt sätt, men inte när något händer
+            let mut w = mjuk((t - bant[1] - 0.7) / 0.6) * (1. - mjuk((t - sb - 0.2) / 0.3))
+                + mjuk((t - sa - 0.8) / 0.6) * (1. - mjuk((t - sf - 0.2) / 0.3))
+                + mjuk((t - self.atit[1] - 0.6) / 0.6) * (1. - mjuk((t - sv + 0.45) / 0.3));
+            // 25b: de piper "mamma" åt lila dinon
+            if i < 3 { let a = sb + 0.7 + 0.25 * fi; if t > a && t < a + 0.3 { o.mun = Mun::O; o.oga = Oga::Glad; } }
+            if t > sb + 0.6 && t < sc + 0.1 { o.str = 0.3 * tryck; }
+            // 25c: den turkosa blir klappad
+            if i == 0 && t > sc + 0.2 && t < sc + 1.7 { o.oga = Oga::Glad; o.hg = 4. * (2. * PI * 1.2 * (t - sc)).sin(); }
+            // 26a: piper och gapar, hungriga
+            let a = sa + 0.15 + 0.25 * fi;
+            if t > a && t < a + 0.6 { o.mun = Mun::O; o.oga = Oga::Stor; }
+            // 26b: de tre närmaste nosar på stenen och vänder bort huvudet
+            if i < 3 { let n0 = sbb + 2.4 + 0.25 * fi; w *= 1. - bump(n0 - 0.3, n0 + 2.0, t, 0.3);
+                let nos = bump(n0, n0 + 0.6, t, 0.15); let bort = bump(n0 + 0.6, n0 + 1.9, t, 0.2);
+                o.ned += 28. * nos; o.hg += BORT * bort; if bort > 0.5 { o.oga = Oga::Blund; } }
+            // 26f: de lyfter huvudet vid första dunsen och piper glatt; 26g: ett glatt skutt när foten landar
+            if t > sf + 0.4 && t < sf + 1.5 { o.oga = Oga::Stor; }
+            if t > sf + 1.5 && t < sg { o.oga = Oga::Glad; o.hg += -6. * mjuk((t - sf - 1.5) / 0.3); if (t - sf - 1.6 - 0.1 * fi).abs() < 0.15 { o.mun = Mun::O; } }
+            o.y += skutt(sf + 1.6 + 0.1 * fi, 0.025) + skutt(sg + 0.8 + 0.08 * fi, 0.03);
+            if t > sg + 0.6 && t < sg + 1.5 { o.oga = Oga::Glad; }
+            // 26j: de tassar fram till bladet, pickar i det i egen takt och tassar tillbaka efteråt
             let atit = self.atit;
             let fram = mjuk((t - atit[0] + 0.35) / 0.5) * (1. - mjuk((t - atit[1] - 0.05) / 0.5));
             if fram > 0.001 {
-                let tx = lerp(rx, BLADP[0] + (rx - BLADP[0]) * 0.92, fram); let tz = lerp(rz, BLADP[1] - 0.035 + 0.3 * (rz - BO.1 - 0.26), fram);
+                let tx = lerp(bx, BLADP[0] + (bx - BLADP[0]) * 0.92, fram); let tz = lerp(rz, BLADP[1] - 0.035 + 0.3 * (rz - BO.1 - 0.26), fram);
                 let gar = (t > atit[0] - 0.35 && t < atit[0] + 0.15) || (t > atit[1] + 0.05 && t < atit[1] + 0.55);
                 o.x = tx; o.z = tz; o.gar = gar; o.svans = Some(1.8);
-                if t > atit[0] + 0.1 && t < atit[1] { let f = (t - atit[0]) * (1.25 + 0.12 * fi) + fi * 0.29; let ph = f % 1.;   // ett napp per varv, var och en i sin takt
+                if t > atit[0] + 0.1 && t < atit[1] { let f = (t - atit[0]) * (1.25 + 0.12 * fi) + fi * 0.29; let ph = f % 1.;
                     let ner = if ph < 0.35 { mjuk(ph / 0.35) } else if ph < 0.5 { 1. } else { 1. - mjuk((ph - 0.5) / 0.3) }; let slut = 1. - mjuk((t - atit[1] + 0.3) / 0.3);
                     o.ned = 62. * ner * slut; o.hg = (if ph < 0.5 { -4. } else { 3. * (2. * PI * 4. * t).sin() }) * slut;
                     o.mun = if ph > 0.3 && ph < 0.45 { Mun::O } else if ph > 0.5 && (2. * PI * 4.5 * t + fi).sin() > 0. { Mun::O } else { Mun::Le };
                     o.oga = if ph > 0.5 { Oga::Glad } else { oga };
                     o.y = if ph > 0.55 && ph < 0.8 { 0.008 * (PI * (ph - 0.55) / 0.25).sin() } else { 0. }; } }
-            if t > dd && t < dd + 0.4 { let y = 0.035 * (PI * (t - dd) / 0.4).sin(); o.y = y; o.oga = Oga::Glad; o.hopp = y > 0.004; }   // mätta: ett skutt
-            let mut o = vila(o, i, t, w);
+            // 27: de gäspar
+            let s27 = self.s("27");
+            let gap = t > s27 + 0.1 + 0.2 * fi && t < s27 + 1.0 + 0.2 * fi;
+            let mut o = vila(o, i, t, w.min(1.));
             if gap { o.oga = Oga::Blund; o.mun = Mun::Gap; }
             return Some(o);
         }
-        // in i boet: en hög båge över kanten, sedan sovbilden
+        // in i boet: kryper (en låg båge över kanten), sedan sovbilden
         let [cx, cy, cz] = self.sovpl(i);
-        if t < sv + 0.6 { let u = (t - sv) / 0.6; return Some(Liten { x: lerp(rx, cx, mjuk(u)), y: lerp(0., cy, u) + 0.45 * u * (1. - u), z: lerp(rz, cz, mjuk(u / 0.8)), hopp: true, ..d }); }
-        if t < sv + 0.8 { return Some(Liten { x: cx, y: cy, z: cz, oga: Oga::Blund, ligg: mjuk((t - sv - 0.6) / 0.2), ..d }); }
+        if t < sv + KRYP { let u = (t - sv) / KRYP; return Some(Liten { x: lerp(rx, cx, mjuk(u)), y: lerp(0., cy, u) + 0.45 * u * (1. - u), z: lerp(rz, cz, mjuk(u / 0.8)), hopp: true, ..d }); }
+        if t < sv + KRYP + 0.3 { return Some(Liten { x: cx, y: cy, z: cz, oga: Oga::Blund, ligg: mjuk((t - sv - KRYP) / 0.3), ..d }); }
         Some(Liten { x: cx, y: cy, z: cz, sover: true, ..d })
     }
 }

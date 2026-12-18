@@ -21,6 +21,7 @@ pub struct Dal {
     strimma: Vec<NodeId>,
     vaxt: Vec<(NodeId, f32)>,
     lang: NodeId,
+    lang_pos: Vec3,
     lang_p0: Vec<Vec3>,
     lang_bild: [Arc<Texture>; 2],
     sida: f32,
@@ -53,7 +54,12 @@ impl Dal {
         let b = image::imageops::flip_vertical(&Varld::bild(data, v.json["extra"]["långhalsen blund"].as_str().unwrap()));
         let blund = Arc::new(Texture::from_rgba8(b.width(), b.height(), b.as_raw(), true));
         Dal { an: v.maskad(data, "ån"), strimmor: v.maskad(data, "fallet strimmor"), skum_fall: v.maskad(data, "fallet skum"), sjon: v.hitta("sjön"),
-            moln, puff, skum, stank: alla(v, "stank"), ring: alla(v, "ring"), dimma, strimma: alla(v, "strimma"), vaxt, lang, lang_p0, lang_bild: [oppen, blund], sida }
+            moln, puff, skum, stank: alla(v, "stank"), ring: alla(v, "ring"), dimma, strimma: alla(v, "strimma"), vaxt, lang, lang_pos: v.scen[lang].position, lang_p0, lang_bild: [oppen, blund], sida }
+    }
+
+    /// v2: långhalsen går (dx åt höger, dy gungar), och syns inte när hon gått ut ur dalen
+    pub fn ga(&self, s: &mut Scene, dx: f64, dy: f64, syns: bool) {
+        s[self.lang].position = self.lang_pos + vec3(dx as f32, dy as f32, 0.); s[self.lang].visible = syns;
     }
 
     pub fn lev(&self, s: &mut Scene, t: f32) {
