@@ -24864,9 +24864,10 @@
   "sec": 9,
   "tags": [],
   "note": "flashing dog in center here right before dog enter",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608651514,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "iz8d5eucl1mxt5sn1f": {
   "ep": "091",
@@ -24874,9 +24875,10 @@
   "sec": 12,
   "tags": [],
   "note": "improve hat on dog head, generate a flow image with dog + hat",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608680611,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "4v7v2ftxc9mxt5sv2x": {
   "ep": "091",
@@ -24884,9 +24886,10 @@
   "sec": 16,
   "tags": [],
   "note": "hej istället för hello",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608691033,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "culwqiqvywmxt5tljx": {
   "ep": "091",
@@ -24894,9 +24897,10 @@
   "sec": 41,
   "tags": [],
   "note": "better entrance of grävskopa",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608725341,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "y96i5xt04jmxt5uiss": {
   "ep": "091",
@@ -24904,9 +24908,10 @@
   "sec": 63,
   "tags": [],
   "note": "polish animation of digging in ground and remove all malin supporting lines such as gräv gräv they are just annoying, remmeber this",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608768428,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "bx8671qjnimxt5uwlt": {
   "ep": "091",
@@ -24914,9 +24919,10 @@
   "sec": 73,
   "tags": [],
   "note": "make grävskopan larger",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608786321,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "edz8qftplkmxt5vbar": {
   "ep": "091",
@@ -24924,9 +24930,10 @@
   "sec": 79,
   "tags": [],
   "note": "create betetr sounds for all fordon, custom sounds",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608805363,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "400dv465e3mxt5vmgm": {
   "ep": "091",
@@ -24934,9 +24941,10 @@
   "sec": 86,
   "tags": [],
   "note": "imporve entrance",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608819830,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "rg3ubojtfxmxt5vt3g": {
   "ep": "091",
@@ -24944,9 +24952,10 @@
   "sec": 87,
   "tags": [],
   "note": "a bit flashing with the lines",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608828428,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "p2puybgyuhmxt5wlgi": {
   "ep": "091",
@@ -24954,9 +24963,10 @@
   "sec": 112,
   "tags": [],
   "note": "improve entrance of all forodn they just show up",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608865186,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "yor4ezwpjnmxt5wxpy": {
   "ep": "091",
@@ -24964,9 +24974,10 @@
   "sec": 119,
   "tags": [],
   "note": "make sand visabke on the truck",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608881078,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "4zdxvs3gchmxt5y5ew": {
   "ep": "091",
@@ -24974,9 +24985,10 @@
   "sec": 26,
   "tags": [],
   "note": "maybe not kritan ritar, instead a bubble of dog dreaming and then calls fordon on telefon",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608937704,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "i2vn3txgmimxt5yg2p": {
   "ep": "091",
@@ -24984,9 +24996,10 @@
   "sec": 27,
   "tags": [],
   "note": "maybe kritan ritar en telefon till hunden",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608951520,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "0z2p3znn4kmxt5z4i2": {
   "ep": "091",
@@ -24994,9 +25007,10 @@
   "sec": 173,
   "tags": [],
   "note": "flshaing dog standing on rutchkana around here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797608983178,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  },
  "1tg3eu4nttmxt5zl3a": {
   "ep": "091",
@@ -25004,8 +25018,9 @@
   "sec": 187,
   "tags": [],
   "note": "need much improvement",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609004678,
-  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)"
+  "render": "2026-12-18 16:31 (Hunden bygger en lekplats, förhandsvisning 4: samma som förhandsvisning 3 men med glitter i trädkronorna (en liten gnista blinkar till lugnt i varje träd var 5–7:e sekund). De rosa prickarna i three.js-träden var fordonens kinder på fel ställe; de sitter nu i ansiktena.)",
+  "fixedAt": 1797613335348
  }
 }
