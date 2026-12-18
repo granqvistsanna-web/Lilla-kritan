@@ -1,14 +1,6 @@
 {
- "at": 1797575839,
+ "at": 1797575846,
  "jobb": [
-  {
-   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797556554,
-   "start": 1797556900,
-   "slut": 1797557887,
-   "kod": 0
-  },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797575837,
-   "start": 1797575837
+   "start": 1797575837,
+   "slut": 1797575846,
+   "kod": 0
   }
  ]
 }
