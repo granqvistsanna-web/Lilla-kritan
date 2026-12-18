@@ -41,3 +41,5 @@ Sound effects (freesound.org, CC BY 4.0): Soft hit wooden block by jorickhoofd, 
 ```
 color songs for kids, learn colors, colors for toddlers, color song, pink song, yellow song, blue song, orange song, green song, brown song, songs for toddlers, kids songs, nursery rhymes, sing along, vehicles for kids, car song, boat song, tractor song, train song, helicopter song, cartoons for kids, preschool, 1 year old, 2 year old, 3 year old, crayon, tiny crayon tv
 ```
+
+**Miniatyr bytt 2026-12-19** i YouTube Studio: `thumbnail/flow/miniatyr-strimma-en.png` (Flow-hjälten ur mix 4, 24 min, "Learn Colors"); kontrollerad i Studio.
