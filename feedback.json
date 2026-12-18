@@ -24699,9 +24699,10 @@
   "sec": 26,
   "tags": [],
   "note": "a bit more teasing, malin shouldnt say bakom klossarna so early. let child guess first",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609470620,
-  "render": "2026-12-18 13:39"
+  "render": "2026-12-18 13:39",
+  "fixedAt": 1797610648301
  },
  "q61xci324jmxt69uzh": {
   "ep": "tittut-fordon",
@@ -24709,9 +24710,10 @@
   "sec": 33,
   "tags": [],
   "note": "flashing vut here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609484061,
-  "render": "2026-12-18 13:39"
+  "render": "2026-12-18 13:39",
+  "fixedAt": 1797610648301
  },
  "8xzvnw36wamxt6b3w5": {
   "ep": "tittut-fordon",
@@ -24719,9 +24721,10 @@
   "sec": 76,
   "tags": [],
   "note": "give fordon unique their own sounds, create eleven labs fodon toy sounds to use",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609542261,
-  "render": "2026-12-18 13:39"
+  "render": "2026-12-18 13:39",
+  "fixedAt": 1797610648301
  },
  "wl793mjb3emxt6bd06": {
   "ep": "tittut-fordon",
@@ -24729,9 +24732,10 @@
   "sec": 87,
   "tags": [],
   "note": "more teasing",
-  "fixed": false,
+  "fixed": true,
   "at": 1797609554070,
-  "render": "2026-12-18 13:39"
+  "render": "2026-12-18 13:39",
+  "fixedAt": 1797610648301
  },
  "qbxlokolnqmxt61v5x": {
   "ep": "097",
