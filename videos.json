@@ -1259,9 +1259,11 @@
   "file": "produktion/youtube/tittut/julskogen/grisen-greta/grisen-greta.mp4",
   "name": "Jultittut grisen",
   "rendered": "2026-11-28 11:25 (v3 efter granskning: utan 'Okej vad roligt', kortare promenader, svar medan ansiktet syns, snölinjen i närbild, flingor, upp ur säcken, närmare final, 1:43 + julskogen-plattan)",
-  "status": "klar",
+  "status": "schemalagd",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/T-grisen-1128-1125.mp4",
-  "approved": 1797191082412
+  "approved": 1797191082412,
+  "publish": "2026-12-21",
+  "youtube": "https://youtu.be/zRUt2O7ytgU"
  },
  "T-kaninen-kanel": {
   "duration": 148.9,
