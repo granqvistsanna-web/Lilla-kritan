@@ -1,14 +1,6 @@
 {
- "at": 1797589118,
+ "at": 1797589139,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "kort bit",
-   "koad": 1797578794,
-   "start": 1797578975,
-   "slut": 1797579683,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/facit.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797589116,
-   "start": 1797589116
+   "start": 1797589116,
+   "slut": 1797589138,
+   "kod": 0
   }
  ]
 }
