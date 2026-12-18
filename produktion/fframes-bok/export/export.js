@@ -2,7 +2,7 @@
 // Samma lösningar för glTF som provet (produktion/fframes-prov/bok/three/scen.js). Avsnittet väljs med ?avsnitt=avsnitt/NNN-namn.
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-import { stall, rader, scenen, ljuset, PARM } from '/produktion/three-rum/popupbok/uppslag.js';
+import { stall, rader, scenen, ljuset, PARM, SLUTET } from '/produktion/three-rum/popupbok/uppslag.js';
 import { SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 
 const AV = new URLSearchParams(location.search).get('avsnitt');
@@ -19,6 +19,9 @@ const KORT = [...lista(U.BAK).map(([k, i]) => [`bak-${i}`, k]), ...lista(U.GRANA
 window.exportera = async () => {
   const parmen = scen.getObjectByName('parmen');
   if (!parmen) throw new Error('ingen parmen');
+  // slutet: medaljongens mitt C och pärmens djup DJ med pärmen stängd (uppslag.js kamera().slutet)
+  const slutet = (() => { const parm = U.insida.parent, fram = parm.children[0], DJ = 2 * fram.position.z, r = parm.rotation.x;
+    parm.rotation.x = 0; parm.updateMatrixWorld(true); const C = fram.localToWorld(new THREE.Vector3(0, 0.02, SLUTET.medaljong * DJ)).toArray(); parm.rotation.x = r; parm.updateMatrixWorld(true); return { C, DJ }; })();
   U.satt(PARM[1]);   // boken helt öppen
   for (const [n, k] of KORT) { k.m.name = n; if (k.flik) k.flik.name = n + '-flik'; stall(k, 1); }
   U.ISEN.name = 'isen'; U.SOLEN.name = 'solen'; U.MOLNEN.forEach(k => k.m.name = `moln-${k.i}`);
@@ -68,7 +71,7 @@ window.exportera = async () => {
   const glb = await new GLTFExporter().parseAsync(scen, { binary: true, onlyVisible: false });
   const b = new Uint8Array(glb); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
   const v = a => a.map(x => x.isVector3 ? x.toArray() : x), r4 = x => +x.toFixed(5);
-  const uppslag = { parm: PARM, sida: SIDA,
+  const uppslag = { parm: PARM, sida: SIDA, slutet,
     kort: KORT.map(([namn, k]) => ({ namn, flik: k.flik ? namn + '-flik' : null, x: k.x, y: k.y, z: k.z, h: k.h, w: k.w, hog: k.hog })),
     moln: U.MOLNEN.map(k => ({ namn: `moln-${k.i}`, x: k.x, i: k.i })),
     vyer: Object.fromEntries(['in', 'damm', 'uppslag', 'drivan', 'is', 'anka', 'ring', 'ankhej', 'skr'].map(n => [n, v(U.VY[n]()).map(x => Array.isArray(x) ? x.map(r4) : x)])) };
