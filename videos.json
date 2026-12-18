@@ -18738,5 +18738,13 @@
   "file": "avsnitt/085-fyrkant-trekant-cirkel/shorts/01-formerna-staende.mp4",
   "status": "granska",
   "name": "Fyrkant, trekant, cirkel: formerna (stående)"
+ },
+ "JP-short-084-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-084-1-staende-1218-0811.mp4",
+  "duration": 26.9,
+  "rendered": "2026-12-18 08:11",
+  "file": "avsnitt/084-ett-tva-tre/shorts/01-rakningen-staende.mp4",
+  "status": "granska",
+  "name": "Ett, två, tre: räkningen (stående)"
  }
 }
