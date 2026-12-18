@@ -24561,9 +24561,10 @@
   "sec": 54,
   "tags": [],
   "note": "maybe a forklift should come with the frame of the sanlåda instead and then the lastbil will tipp sand inside it",
-  "fixed": false,
+  "fixed": true,
   "at": 1797582188126,
-  "render": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)"
+  "render": "2026-12-18 09:01 (Utan bok: titeln i himlen, sömlös värld, kritring på slutet. Större fordon och rutschkana, mer plats till sandlådan, samma vita blomma och grästuva)",
+  "fixedAt": 1797606117383
  },
  "cpikg0m25pmxsq1q2p": {
   "ep": "091",
