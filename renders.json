@@ -1,5 +1,5 @@
 {
- "at": 1797580811,
+ "at": 1797581953,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -120,6 +120,11 @@
    "start": 1797580346,
    "slut": 1797580432,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
+   "vad": "förhandsvisning",
+   "koad": 1797581952
   }
  ]
 }
