@@ -1,5 +1,5 @@
 {
- "at": 1797601307,
+ "at": 1797601362,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/forhand-099-v2.mp4",
@@ -132,6 +132,11 @@
    "vad": "sätter ihop",
    "koad": 1797601081,
    "start": 1797601306
+  },
+  {
+   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1797601361
   }
  ]
 }
