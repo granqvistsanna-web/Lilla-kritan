@@ -181,6 +181,8 @@ impl Boken {
         let mut v = Varld::las(&data);
         let dal = Dal::ny(&mut v, &data);
         if let Some(b) = v.json["bakgrund"].as_str() { v.scen.background = Background::Color(hex(b)); }
+        // v6 (Sanna: "remove sun"): solen och dess strimmor är borta hela filmen
+        for n in ["solen", "strimma 0", "strimma 1", "strimma 2"] { if let Some(id) = v.finns(n) { v.scen[id].visible = false; } }
         let h = |n: &str| v.hitta(n);
         let (titel, bron, aggskugga, kontakt, blad, molnskugga, boet, kant) =
             (h("titel"), h("bron"), h("äggets skugga"), h("lila dinons skugga"), h("bladet"), h("molnskuggan"), h("boet"), h("boets kant"));
@@ -401,7 +403,7 @@ impl Boken {
         for (n, t0) in glimtar(td) { ov.push(glimt(t, t0, skarm(&kamera, gplats(td, n)), 70., 4, 30.)); }
         if let Some(o) = ogat(td, t, &kamera) { ov.push(o); }
         // v2: dammolnet när mammas fot landar i 26g
-        { let t0 = s_("26g") + FOT_LAND; if t > t0 - 0.02 && t < t0 + 1.4 { if let Some(l) = Mamma::lage(td, t) {
+        { let t0 = s_("26g") + FOT_LAND; if t > t0 - 0.02 && t < t0 + 1.3 { if let Some(l) = Mamma::lage(td, t) {
             let fot = v3(MX + l.fx - 0.03, Y0 + 0.01, MZ + 0.03); let p = skarm(&kamera, fot); let p2 = skarm(&kamera, fot + vec3(0.1, 0., 0.));
             ov.push(dammoln(t - t0, p, (p2[0] - p[0]).abs())); } } }
         for sl in 0..ANTAL { let k1 = td.klack[sl][1]; ov.push(glimt(t, k1, skarm(&kamera, v3(BO.0 + td.ibo[sl][0], Y0 + td.ibo[sl][1] + 0.06, zs(sl) + 0.05)), 40., 3, 20.)); }
@@ -545,6 +547,7 @@ fn ljud_lista(td: &Tider, rader: &str, mal: &str) -> String {
     let mittbro = pa(BL.0, td.putt[0], td.putt[1], &|t| td.x_putt(t));
     let mut extra: Vec<serde_json::Value> = td.hoppland.iter().enumerate().map(|(i, &l)| e_(l, &format!("hopp-mjuk/hopp-mjuk-{}", i % 3 + 1), 0.3)).collect();
     extra.push(e_(s("05") + 2.1, "rar-hej/rar-hej-1", 0.55));   // v5: när hon har skuttat ut ur busken
+    extra.push(e_(rop(td), "langhals-svar/langhals-svar-1", 0.9));   // v6 (Sanna 4:14, "mom reply"): mamma svarar "Hej, mamma!"
     extra.push(med(e_(td.rull[0], "rull/rull-1", 0.45), json!({ "langd": td.rull[1] - td.rull[0] + 0.1, "fade": 0.4 })));
     // v2: rullandet tystnar när ägget stannar mitt på bron (14b)
     extra.push(med(e_(td.putt[0], "rull/rull-2", 0.3), json!({ "langd": td.paus[0] - td.putt[0], "loop": true, "fadeIn": 0.3, "fade": 0.5 })));
@@ -602,18 +605,33 @@ fn agg_i_famnen<'a>(ctx: &FFramesContext<'a, '_>, td: &Tider, t: f64) -> Svgr<'a
     }
 }
 
-/// v2: ett mjukt dammoln där mammas fot landar: kritiga beige tussar som puffar ut åt sidorna, stiger lite och tonas bort (u: s efter landningen,
-/// p: foten i bild, m: px per 0,1 m)
+/// v6 (Sanna 4:05, "improve appear effect of mom"): dammolnet när mammas fot landar, i samma klistermärkesstil som molnen: runda gräddvita
+/// tussar med vit kant och en tunn varm kontur, utan oskärpa. De poppar ut åt båda sidor längs marken (lite överslag), glider ut och upp
+/// och krymper bort. u: s efter landningen, p: foten i bild, m: px per 0,1 m.
 fn dammoln<'a>(u: f64, p: [f64; 2], m: f64) -> Svgr<'a> {
-    if u < 0. { return Svgr::empty(); }
-    let k = 1. - (-u * 3.5).exp(); let op = (1. - k01((u - 0.3) / 1.0)) * 0.75 * k01(u / 0.08);
-    let tussar: Vec<Svgr<'a>> = (0..14).map(|i| { let fi = i as f64; let sid = if i % 2 == 0 { -1. } else { 1. }; let d = 0.4 + 0.6 * (fi * 1.7).sin().abs();
-        let x = p[0] + sid * m * (1.7 + 1.9 * d * k); let y = p[1] - m * (0.05 + 0.55 * k * (0.2 + 0.8 * (fi * 2.3).cos().abs()));
-        let r = m * (0.22 + 0.32 * k) * (0.8 + 0.4 * (fi * 1.3).sin().abs());
-        let fill = if i % 3 == 0 { "#EEE2C8" } else { "#DECBA8" };
-        fframes::svgr!(<circle cx={format!("{x:.1}")} cy={format!("{y:.1}")} r={format!("{:.1}", r.max(1.))} fill={fill} />) }).collect();
-    fframes::svgr!(<g opacity={format!("{op:.3}")} filter="url(#damm-mjuk)">
-        <defs><filter id="damm-mjuk" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter></defs>
-        {tussar}
+    if !(0. ..1.3).contains(&u) { return Svgr::empty(); }
+    let f = |v: f64| format!("{v:.1}");
+    // (sida, avstånd ut, höjd, storlek, fördröjning)
+    const T: [(f64, f64, f64, f64, f64); 10] = [(-1., 1.6, 0.05, 0.62, 0.), (-1., 2.5, 0.18, 0.5, 0.03), (-1., 3.3, 0.06, 0.4, 0.06), (-1., 2.1, 0.42, 0.34, 0.08), (-1., 3.9, 0.3, 0.26, 0.1),
+        (1., 1.4, 0.05, 0.58, 0.), (1., 2.3, 0.2, 0.48, 0.03), (1., 3.1, 0.06, 0.38, 0.06), (1., 1.9, 0.45, 0.32, 0.08), (1., 3.6, 0.28, 0.24, 0.1)];
+    let tuss: Vec<(f64, f64, f64)> = T.iter().filter_map(|&(sid, ut, upp, st, d)| { let e = u - d; if e <= 0. { return None; }
+        let pop = if e < 0.18 { let k = e / 0.18; k * (1. + 0.25 * (PI * k).sin()) } else { 1. };   // poppar ut med litet överslag
+        let krymp = 1. - mjuk((e - 0.45) / 0.6);
+        let g = 1. - (-e * 5.).exp();   // glider ut fort och saktar in
+        let r = 0.7 * m * st * pop * krymp; if r < 0.5 { return None; }
+        // börjar utanför foten (tårna åt vänster når 0,19 m, hälen åt höger 0,14 m), så att tårna syns
+        let x0 = if sid < 0. { 2.2 } else { 1.7 };
+        let ut = if sid < 0. { 0.55 * (ut - 1.25) } else { ut - 1.25 };   // åt vänster står de små: dammet stannar framför dem
+        Some((p[0] + sid * m * (x0 + ut * g), p[1] - m * (0.1 + upp * g + 0.25 * e), r)) }).collect();
+    let lager = |extra: f64, farg: &'static str| tuss.iter().map(|&(x, y, r)| fframes::svgr!(<circle cx={f(x)} cy={f(y)} r={f(r + extra)} fill={farg} />)).collect::<Vec<_>>();
+    let (vit, kontur) = (0.09 * m, 0.035 * m);
+    let op = 1. - mjuk((u - 0.55) / 0.5);   // tonas bort medan de krymper, så att inga små prickar blir kvar
+    fframes::svgr!(<g opacity={format!("{op:.3}")}>
+        {lager(vit + kontur, "#FFFFFF")}
+        {lager(kontur, "#D8C3A0")}
+        {lager(0., "#F4EAD6")}
+        {tuss.iter().map(|&(x, y, r)| fframes::svgr!(<circle cx={f(x - 0.3 * r)} cy={f(y - 0.3 * r)} r={f(0.32 * r)} fill="#FFFDF7" opacity="0.8" />)).collect::<Vec<_>>()}
     </g>)
 }
+/// v6: när mamma svarar Malins "Hej, mamma!" (26h): strax efter repliken
+pub fn rop(td: &Tider) -> f64 { td.me("26h") + 0.25 }

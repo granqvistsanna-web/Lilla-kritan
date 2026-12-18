@@ -30,10 +30,12 @@ const VK: f64 = 0.014;
 const BENB: f64 = 0.20;   // smalare ben (Sanna 2026-12-18: "legs look too wide")
 const FOTB: f64 = 0.42;
 const FOTH: f64 = 0.16;
-/// kortet: x −1,35…1,55, y −0,03…1,5 m, 800 px/m
+/// kortet: x −1,35…1,55, y −0,03…1,8 m, 800 px/m
+/// v6 (Sanna 4:17, "head gets clipped"): kortet räckte till 1,5 m, men huvudet når ca 1,56 m när hon sträcker sig upp i palmen (26i),
+/// så toppen klipptes rakt av. Nu 1,8 m.
 const P: f64 = 800.;
 const KX: [f64; 2] = [-1.35, 1.55];
-const KY: [f64; 2] = [-0.03, 1.5];
+const KY: [f64; 2] = [-0.03, 1.8];
 
 /// mammas läge vid t: framfotens lyft och x, halsens slut J (där huvudet sitter) och huvudets vridning (grader, moturs), hur mycket hon ligger, om hon blundar
 #[derive(Clone, Copy, Debug)]
@@ -115,6 +117,7 @@ impl Mamma {
         j[1] += 0.008 * (t * 1.1).sin() - 0.015 * bump(si + 1.85, si + 2.3, t, 0.12);
         let nt = t - td.me("27") - 0.2;
         if (0. ..1.6).contains(&nt) { let n = (1. - (2. * PI * 2. * nt / 1.6).cos()) / 2.; j[1] -= 0.045 * n; j[2] += 6. * n; }
+        { let r = crate::video::rop(td); let k = bump(r - 0.1, r + 1.1, t, 0.3); j[1] += 0.03 * k; j[2] -= 7. * k; }   // v6: lyfter nosen när hon ropar
         // blinkar var fjärde sekund; sömnig i 31b och sover sedan
         let b = s("31b");
         // ansiktet: glad; förvånad och sedan nyfiken när hon ser lila dinon (26h), tittar upp mot bladen (26i), varm ner mot de små (26j),
@@ -132,6 +135,8 @@ impl Mamma {
         ans = ans.mot(&Min::ny("somnig"), mjuk((t - b + 0.3) / 0.6));
         // 31b: gäspar lite (ingen tand), blinkar långsamt och somnar
         ans.mun = ans.mun.max(0.9 * bump(b - 0.2, b + 0.3, t, 0.2));
+        // v6: hon svarar "Hej, mamma!" med ett rop (langhals-svar-1, 1,1 s): munnen öppen och rund
+        { let r = crate::video::rop(td); ans.mun = ans.mun.max(1.5 * bump(r - 0.05, r + 1.0, t, 0.15)); }
         let blink = (t + 1.3) % 4.2 < 0.13 && !ans.glad;
         let blund = blink || (t > b + 0.35 && t < b + 0.95) || t > b + 1.5;
         if t > b + 1.5 { ans = ans.mot(&Min::ny("sover"), 1.); }

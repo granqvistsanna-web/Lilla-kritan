@@ -86,8 +86,10 @@ impl Dal {
     pub fn prassla(&self, s: &mut Scene, a: f32) {
         let n = &mut s[self.buske]; n.rotation = n.rotation * Quat::from_rotation_z(a); n.scale = vec3(1. + 0.5 * a.abs(), 1. - 0.25 * a.abs(), 1.);
     }
+    /// v6 (Sanna: "only one flying dino"): bara flygödla ETT syns, de andra två är borta hela filmen
     pub fn flyg(&self, s: &mut Scene, t: f32, pass: Option<(f32, [f32; 3])>) {
-        for (n, &(id, p)) in self.flyg.iter().enumerate() { let i = n / 3; s[id].visible = pass.is_some(); let Some((e, x)) = pass else { continue };
+        const ETT: usize = 0;
+        for (n, &(id, p)) in self.flyg.iter().enumerate() { let i = n / 3; s[id].visible = pass.is_some() && i == ETT; let Some((e, x)) = pass else { continue };
             s[id].position = vec3(x[i] + [0.10, 0.07, 0.06][i] * e, p.y + 0.03 * (t * 0.5 + 2. * i as f32).sin(), p.z);
             if n % 3 > 0 { s[id].scale = vec3(1., 0.72 + 0.28 * (t * 2.4 + 1.7 * i as f32).sin(), 1.); } }
     }
