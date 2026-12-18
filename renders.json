@@ -1,14 +1,6 @@
 {
- "at": 1797628678,
+ "at": 1797628790,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797627043,
-   "start": 1797627043,
-   "slut": 1797627560,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
@@ -93,7 +85,9 @@
    "text": "produktion/three-rum/skogen-prov",
    "vad": "förhandsvisning",
    "koad": 1797628574,
-   "start": 1797628574
+   "start": 1797628574,
+   "slut": 1797628789,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
