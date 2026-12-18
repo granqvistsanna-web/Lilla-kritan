@@ -23916,9 +23916,10 @@
   "sec": 86,
   "tags": [],
   "note": "more distressed look",
-  "fixed": false,
+  "fixed": true,
   "at": 1797545787337,
-  "render": "2026-12-17 22:09 (förhandsvisning 3: åsnan riggad (kliver ut till gaffeln, skakar nej), hästen längre åt vänster och böjer benen när den äter, större hög, blinket 2:00 borta)"
+  "render": "2026-12-17 22:09 (förhandsvisning 3: åsnan riggad (kliver ut till gaffeln, skakar nej), hästen längre åt vänster och böjer benen när den äter, större hög, blinket 2:00 borta)",
+  "fixedAt": 1797557130909
  },
  "nxmwkmymm0mxs4dbro": {
   "ep": "090",
