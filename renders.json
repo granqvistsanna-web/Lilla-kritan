@@ -1,5 +1,5 @@
 {
- "at": 1797577866,
+ "at": 1797577874,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -31,14 +31,6 @@
    "koad": 1797576566,
    "start": 1797576611,
    "slut": 1797576618,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/084-ett-tva-tre/scener/angen",
-   "vad": "render",
-   "koad": 1797576567,
-   "start": 1797576597,
-   "slut": 1797576608,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797577821,
-   "start": 1797577866
+   "start": 1797577866,
+   "slut": 1797577874,
+   "kod": 0
   }
  ]
 }
