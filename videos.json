@@ -18670,5 +18670,13 @@
   "file": "avsnitt/087-flygplanet/shorts/01-refrangen.mp4",
   "status": "granska",
   "name": "Flygplanet: refrängen"
+ },
+ "JP-short-081-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-081-1-staende-1218-0159.mp4",
+  "duration": 38.6,
+  "rendered": "2026-12-18 01:59",
+  "file": "avsnitt/081-lilla-morot-i-boken/shorts/01-refrangen-staende.mp4",
+  "status": "granska",
+  "name": "Lilla morot i boken: refrängen (stående prov, närmare kamera)"
  }
 }
