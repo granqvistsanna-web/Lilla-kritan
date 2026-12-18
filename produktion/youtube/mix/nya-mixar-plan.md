@@ -1,5 +1,7 @@
 # Nya mixar – plan 2026-12-17 (utkast)
 
+> **18/12:** C (Lär dig) och F (Leka) är omgjorda i [`lara-och-leka-plan.md`](lara-och-leka-plan.md).
+
 **Önskemål (Sanna 17/12):** fler mixar: alla färgsånger, fordon, lärande för små barn, borsta tänderna, godnatt, leka och räkna. Allt nedan är Claudes förslag tills Sanna har sagt ja.
 
 Motorn är `scenmix.sh` (som Mix 6–9): ett intro, en kritövergång i varje skarv, prenumerera-kortet sist. Sångerna klipps aldrig. Böckerna tappar sin stängning och sitt "Vi ses snart!" utom i den sista boken. Gissa teckningen ligger aldrig efter en video där samma sak syns (då är gissningen redan avslöjad). Statusen kommer från `videos.json` 17/12. Längderna är räknade ur filerna och ska mätas om när mixen byggs.

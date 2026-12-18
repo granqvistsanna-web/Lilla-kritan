@@ -1,0 +1,12 @@
+leka-mix-utkast längd 2857.433333   I: -14.4 LUFS  Peak: -1.9 dBFS 
+ svart: black_start:2856.733333 black_end:2857.4;
+ fryst >3s: 
+ tyst >3s: 
+ färgomfång: 
+[vost#0:0/rawvideo @ 0x808434000] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/rawvideo @ 0x806c183c0] Error muxing a packet
+[out#0/rawvideo @ 0x806c183c0] Task finished with error: Broken pipe
+[out#0/rawvideo @ 0x806c183c0] Terminating thread with error: Broken pipe
+[out#0/rawvideo @ 0x806c183c0] Error writing trailer: Broken pipe
+[out#0/rawvideo @ 0x806c183c0] Error closing file: Broken pipe

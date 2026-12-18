@@ -205,7 +205,7 @@ async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = nul
     text(titel[1], 222, 622, 104, 340, fg, t);
   } else {
     text(titel[0], 222, 394, 172, 370, fg, t);
-    text(titel[1], 222, 512, 110, 333, fg, t);
+    if (titel[1]) text(titel[1], 222, 512, 110, 333, fg, t);   // en rad: "Julmix"
   }
   if (kanal) text(kanal, 196, 664, 40, 300, fg, g, { opacity: 0.95, transform: 'rotate(-7 196 664)' });
   if (jul) julpynt(g, jul.lucka);
