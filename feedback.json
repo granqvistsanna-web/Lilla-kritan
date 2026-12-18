@@ -24390,9 +24390,10 @@
   "sec": 99,
   "tags": [],
   "note": "can elephant hold icecream",
-  "fixed": false,
+  "fixed": true,
   "at": 1797574987766,
-  "render": "2026-12-18 02:25 (förhandsvisning 7: stor och liten glass, långsam rutschtur, 6b-feedbacken)"
+  "render": "2026-12-18 02:25 (förhandsvisning 7: stor och liten glass, långsam rutschtur, 6b-feedbacken)",
+  "fixedAt": 1797606126674
  },
  "szgvyagpfjmxsls57t": {
   "ep": "097",
