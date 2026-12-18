@@ -24,13 +24,13 @@ Förhandsvisning 7 (02:25). Påbörjat i `scener/boken/boken.js`: elefanten tar 
 - [ ] 1:39 `u4hbej42ivmxslqhh2` elefanten håller glassen (påbörjad)
 - [ ] 2:00 `w7uwkip94omxslsfwi` höj kameran lite
 
-## 098 Traktorn drar loss vagnen (nästan klar)
+## 098 Traktorn drar loss vagnen (klar, uppladdad 18/12 14:35)
 Animatiken (01:46). Gjort i `manus.md`, `scener/hagen/hagen.js` och `storyboard/rader.mjs`: traktorn 1,15 × så att kaninen passar, mindre lera baktill, hästen går fram till vagnen och tar ett äpple med mulen, leksakstut i stället för tuta-tut. Sessionen "098 traktorn: feedback 18/12" väntade på renderingen. Kolla om filmen finns, annars rendera om, och gör sedan QA och uppladdning.
 
-- [ ] 0:46 `dv3b49y449mxslw1mh` traktorn lite mindre, kaninen passar
-- [ ] 1:21 `db9b8lj372mxslx63u` mindre lera, mest baktill
-- [ ] 1:22 `2dzjnarmj1mxslxsfa` hästen äter ur vagnen i stället för att sväva
-- [ ] 1:52 `7sypt3z6lbmxslyub4` putsa ljudanimationen i Lilla Kritans stil
+- [x] 0:46 `dv3b49y449mxslw1mh` traktorn lite mindre, kaninen passar
+- [x] 1:21 `db9b8lj372mxslx63u` mindre lera, mest baktill
+- [x] 1:22 `2dzjnarmj1mxslxsfa` hästen äter ur vagnen i stället för att sväva
+- [x] 1:52 `7sypt3z6lbmxslyub4` putsa ljudanimationen i Lilla Kritans stil
 
 ## 093 God natt bondgården (klar)
 Klicket vid ladan och ljuset vid 2:07 är fixade och avbockade (commit 13:52, "kritan släcker lampan"). En ny förhandsvisning till Sanna är inte uppladdad än.
