@@ -106,8 +106,7 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 | 19c | Hästen tittar sig omkring, först åt fel håll. Äpplet skymtar röd bland blommorna. **Letpaus 3 s** | Var är äpplet? | `hast-mhm` |
 | 19d | Äpplet gungar till bland blommorna **först**, hästen tittar dit | Där! Bland blommorna. | `glimt` |
 | 19e | Hästen backar dit, knuffar upp äpplet i mulen (*plopp*), går fram bakom vagnen och lägger ner det (*plopp*), nickar. Repliken när det landar | Hästen lägger tillbaka äpplet. | `trav`, `plopp`, `hast-mhm` |
-| 20 | Hästen går fram till vagnen och tar ett äpple med mulen (*plopp*) | Titta! Ett äpple till hästen. | `trav`, `plopp` |
-| 21 | Hästen knaprar | Mums, mums! | `hast-ater` |
+| ~~20–21~~ | *Strukna 2026-12-18 (Sanna: "skip this scene of horse eating"): hästen har redan fått tillbaka sitt äpple i 19b–19e* | | |
 | 22 | Hästen backar ett steg från vagnen och nickar, kaninen vinkar | Tack, traktorn! Tack, kaninen! | – |
 | 23 | Traktorn drar vagnen längs vägen, hästen travar bredvid | Brum, brum … hem till stallet! | `brum`, `trav` |
 | 24 | Allt i solen, 2 s | – (borttagen 2026-12-18) | – |

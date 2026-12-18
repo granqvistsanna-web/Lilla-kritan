@@ -104,14 +104,14 @@ const HAST = await hastRigg(scen, 0.32); HAST.mesh.scale.x = -1;
 // hästen backar dit, tar det med mulen nere i gräset (GRIP), går fram bakom vagnen och lägger ner det (SLAPP)
 const B19 = S('19b'), C19 = S('19c'), D19 = S('19d'), E19 = S('19e'), APP = RM.APP, TRILL0 = B19 + 0.3, LAND = B19 + 0.75, STOPP = B19 + 1.9, GRIP = E19 + 1.8, SLAPP = E19 + 4.5;
 const HG_MARK = -28, NED_MARK = 78, AT = HASTSIDA[0] + 0.3;   // mulen nere i gräset; AT = hästens plats bakom vagnen (rader.mjs)
-const MUNDX = HAST.punkt(HAST.HR.mun, { trav: { dy: 0, lut: 0 }, hg: HG_MARK, ned: NED_MARK }, true)[0] - HAST.mesh.position.x, GP = [APP[0] - MUNDX, APP[1] - 0.03];
+const MUNDX = HAST.punkt(HAST.HR.mun, { trav: { dy: 0, lut: 0 }, hg: HG_MARK, ned: NED_MARK }, true)[0] - HAST.mesh.position.x, GP = [APP[0] - MUNDX, 0.22];   // hästen stannar bakom hela blomgruppen (z 0,28–0,35), annars hoppar blommorna fram och bak om benen (Sanna 2026-12-18: "a bit flashy by horse and flower overlap")
 const fart = (f, t) => { const a = f(t - 0.01), b = f(t + 0.01), d = Math.hypot(b[0] - a[0], b[1] - a[1]); return d > 0.02 ? 0 : d / 0.02; };   // ett klipp (rad 12) är ingen fart
 // rad 12 (Sanna 2026-12-17: "better animation showing horse loose itself from cart"): hästen rycker i selen, draglinan lossnar (LOSS) och faller,
 // hästen backar ut (benen baklänges, figuren vänds aldrig), först in bakom vagnen och sedan till gräset, och pekar med mulen
 const R12 = S('12'), LOSS = R12 + 0.55, BACK = [R12 + 0.75, R12 + 3.05], RYCK = [R12 + 0.05, LOSS + 0.1];
 function hastPos(t) { const p = plats('hast', t) ?? [SX, SZ], o = t - R12;
   if (o >= 0 && t < S('13')) { const u = k01((t - BACK[0]) / (BACK[1] - BACK[0])); p[0] = lerp(HASTP[0], SX, platå(k01((u - 0.12) / 0.88))); p[1] = lerp(HZ, SZ, mjuk(k01(u / 0.4))); }
-  if (t >= E19 && t < S('20')) { if (t < E19 + 2.3) { const u = k01((t - E19 - 0.1) / 1.3); return [lerp(SX, GP[0], platå(u)), lerp(SZ, GP[1], mjuk(u))]; }   // backar till blommorna
+  if (t >= E19 && t < S('22')) { if (t < E19 + 2.3) { const u = k01((t - E19 - 0.1) / 1.3); return [lerp(SX, GP[0], platå(u)), lerp(SZ, GP[1], mjuk(u))]; }   // backar till blommorna
     const u = k01((t - E19 - 2.3) / 1.7); return [lerp(GP[0], AT, platå(u)), lerp(GP[1], SZ, mjuk(k01(u / 0.4)))]; }   // går fram bakom vagnen, bakom vägen innan den når vagnen
   return p; }
 const bakat = t => (t > BACK[0] - 0.05 && t < BACK[1] + 0.05) || (t > E19 + 0.05 && t < E19 + 1.45) || (t > S('22') - 0.05 && t < S('22') + 1.35) ? -1 : 1;   // rad 22: backar ett steg från vagnen efter äpplet
@@ -120,15 +120,15 @@ const hastFas = t => { const i = Math.max(0, Math.min(FAS.length - 2, t / FASDT)
 const nick = (t, a, n = 2, A = 1) => A * Math.sin(2 * PI * (t - a) / 0.5) * bump(a, a + 0.5 * n, t, 0.12);   // n nickar på 0,5 s
 const blink = (t, f = 0) => ((t + f) % 3.7) < 0.13 || ((t + f) % 9.1) > 8.97;
 // huvudets grundläge (riggens hg: + = mulen upp, ned px nedåt), blicken (riggens titt: + = bakåt), glad mun, stora ögon
-const D12 = S('12') + 1.6 + L('12'), FANG = S('20') + 1.35, NER = [S('20') + 0.95, FANG - 0.05];   // rad 20: hästen går fram till vagnen, mulen ner bland äpplena (NER), tar ett (FANG) och lyfter huvudet
+const D12 = S('12') + 1.6 + L('12');   // rad 20–21 (hästen tar ett äpple och äter) strukna (Sanna 2026-12-18: "skip this scene of horse eating")
 const HG_AT = 12, NED_AT = 34;   // så långt ner mulen går i vagnen
 const HK = {
-  hg: [[0, -4], [S('05') + 0.9, -2], [S('06') + 0.1, -2], [S('06') + 0.5, -14], [S('07'), -14], [S('07') + 0.4, 4], [S('08') + 0.2, 4], [S('08') + 0.6, 12], [R12, 8], [R12 + 0.3, 2], [LOSS + 0.1, 2], [LOSS + 0.4, 6], [BACK[1] - 0.2, 6], [BACK[1] + 0.25, -20], [D12 + 0.1, -20], [D12 + 0.6, 0], [C19 + 0.1, 0], [C19 + 0.5, 6], [D19, 6], [D19 + 0.3, -2], [E19 + 1.35, -2], [E19 + 1.75, HG_MARK], [GRIP + 0.1, HG_MARK], [GRIP + 0.5, -4], [SLAPP - 0.45, -4], [SLAPP - 0.05, -HG_AT], [SLAPP + 0.1, -HG_AT], [SLAPP + 0.5, -3], [NER[0], 0], [NER[1], -HG_AT], [FANG + 0.1, -HG_AT], [FANG + 0.5, -4], [S('21') + 0.2, -6], [S('22'), -3]],
-  ned: [[0, 0], [S('06') + 0.1, 0], [S('06') + 0.5, 30], [S('07'), 30], [S('07') + 0.4, 0], [BACK[1] - 0.2, 0], [BACK[1] + 0.25, 20], [D12 + 0.1, 20], [D12 + 0.6, 0], [E19 + 1.35, 0], [E19 + 1.75, NED_MARK], [GRIP + 0.1, NED_MARK], [GRIP + 0.5, 6], [SLAPP - 0.45, 6], [SLAPP - 0.05, NED_AT], [SLAPP + 0.1, NED_AT], [SLAPP + 0.5, 0], [NER[0], 0], [NER[1], NED_AT], [FANG + 0.1, NED_AT], [FANG + 0.5, 6], [S('21') + 0.2, 8], [S('22'), 0]],
-  titt: [[0, 0], [S('07'), 0], [S('07') + 0.35, 1], [S('08'), 1], [S('08') + 0.4, -1], [LOSS + 0.2, -1], [LOSS + 0.5, 1], [BACK[1] - 0.3, 1], [BACK[1], -1], [TRILL0, -1], [TRILL0 + 0.3, 0.6], [STOPP, 0.6], [C19, -1], [C19 + 1.2, -1], [C19 + 1.6, 0.6], [C19 + 2.6, 0.6], [C19 + 3.0, -1], [D19, -1], [D19 + 0.3, 1], [GRIP, 1], [GRIP + 0.4, 0], [SLAPP + 0.6, 0], [SLAPP + 0.9, -1], [S('21'), -1], [S('21') + 0.3, 0], [S('22'), -1], [S('23'), 0]],
+  hg: [[0, -4], [S('05') + 0.9, -2], [S('06') + 0.1, -2], [S('06') + 0.5, -14], [S('07'), -14], [S('07') + 0.4, 4], [S('08') + 0.2, 4], [S('08') + 0.6, 12], [R12, 8], [R12 + 0.3, 2], [LOSS + 0.1, 2], [LOSS + 0.4, 6], [BACK[1] - 0.2, 6], [BACK[1] + 0.25, -20], [D12 + 0.1, -20], [D12 + 0.6, 0], [C19 + 0.1, 0], [C19 + 0.5, 6], [D19, 6], [D19 + 0.3, -2], [E19 + 1.35, -2], [E19 + 1.75, HG_MARK], [GRIP + 0.1, HG_MARK], [GRIP + 0.5, -4], [SLAPP - 0.45, -4], [SLAPP - 0.05, -HG_AT], [SLAPP + 0.1, -HG_AT], [SLAPP + 0.5, -3], [S('22'), -3]],
+  ned: [[0, 0], [S('06') + 0.1, 0], [S('06') + 0.5, 30], [S('07'), 30], [S('07') + 0.4, 0], [BACK[1] - 0.2, 0], [BACK[1] + 0.25, 20], [D12 + 0.1, 20], [D12 + 0.6, 0], [E19 + 1.35, 0], [E19 + 1.75, NED_MARK], [GRIP + 0.1, NED_MARK], [GRIP + 0.5, 6], [SLAPP - 0.45, 6], [SLAPP - 0.05, NED_AT], [SLAPP + 0.1, NED_AT], [SLAPP + 0.5, 0], [S('22'), 0]],
+  titt: [[0, 0], [S('07'), 0], [S('07') + 0.35, 1], [S('08'), 1], [S('08') + 0.4, -1], [LOSS + 0.2, -1], [LOSS + 0.5, 1], [BACK[1] - 0.3, 1], [BACK[1], -1], [TRILL0, -1], [TRILL0 + 0.3, 0.6], [STOPP, 0.6], [C19, -1], [C19 + 1.2, -1], [C19 + 1.6, 0.6], [C19 + 2.6, 0.6], [C19 + 3.0, -1], [D19, -1], [D19 + 0.3, 1], [GRIP, 1], [GRIP + 0.4, 0], [SLAPP + 0.6, 0], [SLAPP + 0.9, -1], [S('22'), -1], [S('23'), 0]],
   gl: [[0, 1], [S('05') + 0.9, 1], [S('05') + 1.2, 0.2], [S('07'), 0.2], [S('07') + 0.3, -0.3], [S('08'), -0.3], [S('08') + 0.4, 0.5], [S('10') + 1.4, 1]],
 };
-const stora = t => Math.max(bump(LOSS - 0.05, LOSS + 0.6, t, 0.12), bump(S('05') + 0.85, S('06') + 0.2, t, 0.2), bump(S('08') + 0.15, S('10') + 2.4, t, 0.25), bump(TL - 0.05, TL + 1.2, t, 0.15), bump(FANG - 0.5, FANG + 0.4, t, 0.15), bump(TRILL0, LAND + 0.5, t, 0.12), bump(D19, D19 + 0.8, t, 0.12));
+const stora = t => Math.max(bump(LOSS - 0.05, LOSS + 0.6, t, 0.12), bump(S('05') + 0.85, S('06') + 0.2, t, 0.2), bump(S('08') + 0.15, S('10') + 2.4, t, 0.25), bump(TL - 0.05, TL + 1.2, t, 0.15), bump(TRILL0, LAND + 0.5, t, 0.12), bump(D19, D19 + 0.8, t, 0.12));
 const dra = t => bump(S('06') + 0.2, S('07') + 0.2, t, 0.45);
 const sele = () => true;   // bukgjorden sitter kvar; draglinan hänger från ringen när den har lossnat
 function hastLage(t) {   // { x, z, pose till rita() }
@@ -141,14 +141,14 @@ function hastLage(t) {   // { x, z, pose till rita() }
   }
   { const k = bump(...RYCK, t, 0.12); if (k > 0.01) tr = { ...tr, lut: tr.lut - 4 * k + 3 * k * Math.sin(2 * PI * 4.5 * (t - RYCK[0])), dy: tr.dy - 4 * k }; }   // rycker i selen
   const hej = S('03') + 0.35, mhm = [E19 + 5.0, C19 + 0.2, S('07') + 0.6 + L('07') + 0.2, S('12') + 0.1, S('22') + 0.6 + 1.1, S('28') + 0.3 + L('28') - 0.3];
-  const tugg = bump(S('21') + 0.1, S('21') + 3.0, t, 0.2), tu = Math.abs(Math.sin(2 * PI * 1.6 * (t - S('21'))));
+  const tugg = 0, tu = 0;
   let hg = nyckel(HK.hg, t) + 7 * bump(...RYCK, t, 0.12) * Math.sin(2 * PI * 4.5 * (t - RYCK[0])) + 1.2 * Math.sin(2 * PI * t / 2.6) * (1 - gar) * (1 - e) + 3 * gar * Math.sin(2 * tr.v - 0.9) + 6 * e * (Math.sin(2 * PI * t / 1.1) - 0.5);
   let ned = nyckel(HK.ned, t) + 7 * gar * Math.cos(2 * tr.v - 0.7) + 4 * tugg * tu;
   for (const a of [hej, SLAPP + 0.5, S('22') + 0.6 + 0.9, S('24') + 0.6, S('28') + 0.3 + L('28') - 0.5]) { const n = nick(t, a); hg -= 7 * n; ned += 6 * Math.max(0, n); }
   const glad = bump(S('22'), S('23'), t, 0.3) + bump(S('24'), DURATION, t, 0.4);
-  const mu = Math.max(0.3 * e, ...mhm.map(a => 0.45 * bump(a, a + 0.7, t, 0.12)), 0.55 * bump(FANG - 0.45, FANG + 0.05, t, 0.1), 0.15 * bump(FANG, S('21') + 2.4, t, 0.1), tugg * (0.15 + 0.4 * tu));
+  const mu = Math.max(0.3 * e, ...mhm.map(a => 0.45 * bump(a, a + 0.7, t, 0.12)), tugg * (0.15 + 0.4 * tu));
   const svans = (1 - gar) * (6 * Math.sin(2 * PI * t / 2.6) + 10 * (bump(TL, TL + 1.0, t, 0.2) + bump(...RYCK, t, 0.1)) * Math.sin(2 * PI * 2.2 * t)) + gar * (-16 + 9 * Math.sin(tr.v - 0.6));
-  const bl = blink(t) ? 0.08 : tugg > 0.5 && t > S('21') + 0.6 ? 0.15 : 1;
+  const bl = blink(t) ? 0.08 : 1;
   return { x, z, pose: { trav: tr, hg, ned, mu, gl: nyckel(HK.gl, t) + 0.3 * glad, bl, titt: nyckel(HK.titt, t), stora: stora(t), svans, sele: sele(t) } };
 }
 
@@ -199,7 +199,7 @@ function kaninPlats(t) {   // [plats, i luften 0–1, 0 i sätet … 1 på marke
 // uttrycken per stund: [från, uttryck, styrka, blick]
 const ANS = [[0, 'glad', 0.6, [-12, 2]], [S('10') + 1.3, 'glad', 1, [0, 2]], [S('11'), 'jatteglad', 1, [4, 0]], [S('12'), 'glad', 0.6, [-10, 2]], [K13, 'nyfiken', 1, [-12, 6]], [K14 + 0.9, 'glad', 1, [6, 0]],
   [S('15'), 'nyfiken', 1, [-12, 2]], [S('16'), 'glad', 1, [6, 0]], [TL, 'jatteglad', 1, [4, 0]], [S('18') + 0.28, 'forvanad', 1, [0, 6]], [S('18') + 2.0 + L('18') + 0.2, 'fnissig', 1, [0, 2]], [S('19'), 'glad', 1, [2, 0]], [B19 + 0.35, 'forvanad', 1, [-12, 4]], [C19, 'nyfiken', 1, [-12, 2]], [SLAPP + 0.2, 'jatteglad', 1, [-12, 0]],
-  [S('20'), 'fnissig', 1, [-12, 2]], [S('22'), 'jatteglad', 1, [-8, 0]], [S('23'), 'glad', 1, [8, 0]], [S('25'), 'glad', 1, [0, 4]], [S('25') + 0.6 + L('25') + 0.2, 'jatteglad', 1, [0, 0]], [S('27'), 'glad', 1, [0, 0]],
+  [S('22'), 'jatteglad', 1, [-8, 0]], [S('23'), 'glad', 1, [8, 0]], [S('25'), 'glad', 1, [0, 4]], [S('25') + 0.6 + L('25') + 0.2, 'jatteglad', 1, [0, 0]], [S('27'), 'glad', 1, [0, 0]],
   [S('28') + 1.2, 'glad', 1, [-10, 0]], [S('29'), 'jatteglad', 1, [0, 0]]];
 const VINK = [[S('11') + 0.15, S('12') - 0.15, false], [S('22') + 1.5, S('23') + 0.4, false], [S('29') + 0.4, DURATION, true]];   // vinkar i sätet (HEJ, armen bakom kroppen men högt)
 const SKUTTSATE = [S('26') + 0.2, S('26') + 0.75];
@@ -263,7 +263,7 @@ async function bildruta(t) {
   const vp = plats('vagn', t), sj = nyckel(sjunkK, t); VAGNG.visible = VSK.visible = !!vp;
   if (vp) { VAGNG.position.set(vp[0], SIDA, vp[1]); VLUT.rotation.z = Math.asin(sj / 749) + lutaK(t) * GR;
     for (const h of VHJUL) { h.m.rotation.z = -vp[0] / h.r; if (h.lerig) { h.lerig.rotation.z = h.m.rotation.z; h.lerig.visible = t > S('05') + 0.8; } }
-    APPLEN[TAGET].visible = t < FANG; APPLEN[TRILLN].visible = !(t >= TRILL0 && t < SLAPP + 0.15); VSK.position.set(vp[0], SIDA + 0.0015, vp[1] + 0.004);
+    APPLEN[TAGET].visible = true; APPLEN[TRILLN].visible = !(t >= TRILL0 && t < SLAPP + 0.15); VSK.position.set(vp[0], SIDA + 0.0015, vp[1] + 0.004);
     VALL.visible = sj > 4 && t < TL + 0.5; VALL.position.set(vp[0] + sx(380), SIDA - 0.004, vp[1] + 0.012); VALL.scale.set(1, (0.25 + sj / 70) * mjuk(sj / 30), 1); }
   // traktorn
   const tp = plats('trak', t); TRAKG.visible = TSK.visible = !!tp;
@@ -304,10 +304,7 @@ async function bildruta(t) {
     const k = k01((t - lk.t0) / 0.12); lk.m.visible = !!tp && k > 0; lk.m.scale.set(1.25 - 0.25 * k, 0.7 + 0.3 * k, 1); }
   for (const h of THJUL) h.lera.visible = t > TL + 0.2;
   // äpplet: rullar över kanten bakåt och ner i mulen, knapras upp
-  // äpplet: hästen tar det ur vagnen med mulen (Sanna 2026-12-18: "horse can maybe eat from the cart"), knaprar upp det
-  RUND.visible = !!vp && t >= FANG && t < S('21') + 2.2;
-  if (RUND.visible) { const m = HAST.punkt(HAST.HR.mun, hl.pose, true); RUND.position.set(m[0], m[1] + 0.004, hl.z + 0.014); RUND.rotation.z = -12 * GR;
-    const bett = [0.6, 1.4, 2.2].filter(b => t > S('21') + b).length; RUND.scale.setScalar(0.85 * [1, 0.72, 0.45, 0][bett]); }
+  RUND.visible = false;   // rad 20–21 strukna: hästen äter inget äpple ur vagnen
   // äpplet som trillar av: studsar ur vagnen över kanten, landar på vägen, rullar till blommorna, gungar till (19d), i mulen, ner i vagnen
   TRILL.visible = !!vp && t >= TRILL0 && t < SLAPP + 0.15; ASK.visible = TRILL.visible && t >= LAND && t < GRIP; let arz = 0;
   if (TRILL.visible) { const A = vagnPunkt(430, -18), L1 = [A.x - 0.14, 0.24];
