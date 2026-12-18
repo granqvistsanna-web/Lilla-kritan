@@ -1,5 +1,5 @@
 {
- "at": 1797580017,
+ "at": 1797580024,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -16,14 +16,6 @@
    "start": 1797578274,
    "slut": 1797578753,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797578311,
-   "start": 1797578582,
-   "slut": 1797578588,
-   "kod": 1
   },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -117,7 +109,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "render",
    "koad": 1797578964,
-   "start": 1797580017
+   "start": 1797580017,
+   "slut": 1797580023,
+   "kod": 0
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
