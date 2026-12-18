@@ -18694,5 +18694,13 @@
   "file": "avsnitt/081-lilla-morot-i-boken/shorts/01-refrangen-staende.mp4",
   "status": "granska",
   "name": "Lilla morot i boken: refrängen (stående prov, närmare kamera)"
+ },
+ "MIX-gissa-ljudet": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-1218-0733.mp4",
+  "duration": 611.5,
+  "rendered": "2026-12-18 07:34 (Mixen klar: 19 Gissa teckningen med ljudet först, intro och outro (10:11))",
+  "file": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa ljudet: djur och fordon"
  }
 }
