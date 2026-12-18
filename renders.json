@@ -1,14 +1,6 @@
 {
- "at": 1797594958,
+ "at": 1797594966,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797592799,
-   "start": 1797592799,
-   "slut": 1797592903,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kontroll",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/bondgarden/hast/hast-liggande-mix-ljud-en.mp4",
    "vad": "render",
    "koad": 1797594956,
-   "start": 1797594956
+   "start": 1797594956,
+   "slut": 1797594965,
+   "kod": 0
   }
  ]
 }
