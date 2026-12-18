@@ -1,5 +1,5 @@
 {
- "at": 1797589093,
+ "at": 1797589098,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -23,14 +23,6 @@
    "koad": 1797578964,
    "start": 1797580017,
    "slut": 1797580023,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797578987,
-   "start": 1797579258,
-   "slut": 1797579268,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797589091,
-   "start": 1797589091
+   "start": 1797589091,
+   "slut": 1797589098,
+   "kod": 1
   }
  ]
 }
