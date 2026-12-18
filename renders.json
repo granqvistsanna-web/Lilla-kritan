@@ -1,5 +1,5 @@
 {
- "at": 1797553169,
+ "at": 1797553494,
  "jobb": [
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
@@ -55,14 +55,6 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797548614
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "förhandsvisning",
-   "koad": 1797549763,
-   "start": 1797550155,
-   "slut": 1797550197,
-   "kod": 0
   },
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken --de",
@@ -151,7 +143,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kort bit",
    "koad": 1797552999,
-   "start": 1797553014
+   "start": 1797553014,
+   "slut": 1797553494,
+   "kod": 0
   },
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/film/satt-ihop.sh --de",
