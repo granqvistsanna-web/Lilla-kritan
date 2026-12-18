@@ -1,5 +1,5 @@
 {
- "at": 1797576561,
+ "at": 1797576564,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -142,6 +142,11 @@
    "start": 1797576551,
    "slut": 1797576556,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
+   "vad": "kort bit",
+   "koad": 1797576564
   }
  ]
 }
