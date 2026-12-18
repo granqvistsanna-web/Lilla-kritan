@@ -1,14 +1,6 @@
 {
- "at": 1797592509,
+ "at": 1797592516,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797586232,
-   "start": 1797586232,
-   "slut": 1797586356,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/fframes/facit099.mjs",
    "vad": "render",
    "koad": 1797592507,
-   "start": 1797592507
+   "start": 1797592507,
+   "slut": 1797592516,
+   "kod": 0
   }
  ]
 }
