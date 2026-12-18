@@ -381,7 +381,10 @@ O.satt(PARM[1]); scen.updateMatrixWorld(true);
 // justerat mot storyboarden efter grind 6a:s första ark: helbilden trängre, så att bokens kanter och rummet inte syns (Bokkollen 1; öppningen och rad 38 behåller
 // den vida), leoparden hel bredvid kärran (04, 08, 33–34) i stället för halv i kanten
 const FALT = { falt: () => [v3(0.045, 0.46, 1.86), v3(0.045, 0.37, 0), 29.4], karra: () => [v3(-0.53, 0.36, 1.0), v3(-0.53, 0.205, KZ), 31], lass: () => [v3(LASSX + 0.13, 0.37, 1.0), v3(LASSX + 0.13, 0.215, KZ), 29], rad: () => [v3(X0 + 0.07, 0.36, 1.05), v3(X0 + 0.07, 0.15, MZ), 34] };
-const KAM = kamera(cam, { ...O.VY, ...FALT }, { fovGlid: true, lyft: () => 0, blur: n => /nara|ansikte|nafs|raden|stora|fagelpar|^bla|^rod|skylt|gren|pase/.test(n) ? 0.006 : /halv|karra|sakerna|hamta|lass|leorad|skramma|tre$/.test(n) ? 0.005 : 0.003 }), { vy, glid } = KAM;
+// kort: bara i ?short (de stående Shortsen, Sanna 2026-12-18): kärran med kannan och leoparden ihop, fågeln i jakten, leoparden när den vänder
+// jaga åt två håll: fågeln till höger i jakten (leoparden till vänster, g < 0), leoparden när den vattnar (g > 0)
+const JAGA = /[?&]short\b/.test(location.search) && { jaga: g => { const v = O.VY.jaga(g), [dx, bak] = g > 0 ? [-0.05, 1] : [0.1, 0.8]; v[0].sub(v[1]).multiplyScalar(bak).add(v[1]); v[0].x += dx; v[1].x += dx; return v; } };
+const KAM = kamera(cam, { ...O.VY, ...FALT, ...JAGA }, { fovGlid: true, lyft: () => 0, kort: { karra: [0.03, 1.85], leorad: [-0.07, 1.15], vand: [-0.29, 1.15] }, blur: n => /nara|ansikte|nafs|raden|stora|fagelpar|^bla|^rod|skylt|gren|pase/.test(n) ? 0.006 : /halv|karra|sakerna|hamta|lass|leorad|skramma|tre$/.test(n) ? 0.005 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '06': [0, 1.2], '09': [0, 0.9], '10': [0, 1.1], '10b': [0, 1.1], '15b': [0, 1.0], '21': [0.9, 1.1], '25': [0, 0.8], '28b': [0.2, 1.8], '29': [0, 1.8], '32c1': [0, 0.6], '38': [0, 1.8] };
 let forra = '';
 for (const r of RAD) {

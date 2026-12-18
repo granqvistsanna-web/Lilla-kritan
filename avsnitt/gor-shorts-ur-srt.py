@@ -2,6 +2,8 @@
 # ovanför och under, 0,3 s toning in och ut, −14 LUFS (tvåpass). Undertexterna (SRT) tas ur filmens egen film/avsnitt-NNN.sv.srt,
 # så klippen börjar och slutar mellan Malins repliker. Tiderna är filmtid i sekunder.
 # Kör (från repots rot): python3 avsnitt/gor-shorts-ur-srt.py 022 [nr …]   → avsnitt/022-*/shorts/NN-namn.mp4 + .srt
+# --staende <scen>: bilden i stället renderad stående ur three.js-scenen (?short, 1080×1920, kameran justeras med kamera({ kort }) i scenen),
+# ljudet ur filmen som förut → NN-namn-staende.mp4. Bara när filmen börjar med scenen (bilderböckerna, 080, Sanna 2026-12-18: "more vertical, like zoomed in").
 import json, re, subprocess, sys, pathlib
 AVS = pathlib.Path(__file__).resolve().parent
 # avsnitt: [(nr, namn, start, slut)]
@@ -46,6 +48,8 @@ def lufs(fil, a, d):
                          'loudnorm=I=-14:TP=-1.5:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     return json.loads(re.search(r'\{[^{}]*"input_i"[^{}]*\}', ut).group())
 
+STAENDE = sys.argv.pop(sys.argv.index('--staende') + 1) if '--staende' in sys.argv else None
+if STAENDE: sys.argv.remove('--staende')
 avs = sys.argv[1]
 mapp = next(AVS.glob(f'{avs}-*'))
 film = mapp / f'film/avsnitt-{avs}.mp4'
@@ -63,6 +67,16 @@ for nr, namn, a, b in SHORTS[avs]:
     fk = (f'[0:v]split[v][b];[b]scale=-2:1920,crop=1080:1920,gblur=sigma=40,eq=brightness=0.04[bg];'
           f'[v]scale=1080:608[fg];[bg][fg]overlay=0:656,fade=in:d=0.3,fade=out:st={d - 0.3:.2f}:d=0.3,format=yuv420p[ut];'
           f'[0:a]{an},afade=in:d=0.3,afade=out:st={d - 0.3:.2f}:d=0.3[a]')
+    if STAENDE:
+        bild = mapp / 'shorts' / f'.{nr:02}-bild.mp4'
+        subprocess.run(['bash', 'verktyg/rendera-plats.sh', 'node', mapp / 'scener/render.mjs', mapp / 'scener' / STAENDE, '--fraga', 'short',
+                        '--fran', f'{a}', '--till', f'{b}', '--ut', bild], check=True, stdout=subprocess.DEVNULL)
+        fk = (f'[0:v]fade=in:d=0.3,fade=out:st={d - 0.3:.2f}:d=0.3,format=yuv420p[ut];'
+              f'[1:a]{an},afade=in:d=0.3,afade=out:st={d - 0.3:.2f}:d=0.3[a]')
+        subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', bild, '-ss', f'{a:.2f}', '-t', f'{d:.2f}', '-i', film,
+                        '-filter_complex', fk, '-map', '[ut]', '-map', '[a]', '-t', f'{d:.2f}', '-c:v', 'libx264', '-crf', '18', '-r', '30',
+                        '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ut.parent / f'{ut.name}-staende.mp4'], check=True)
+        bild.unlink(); print(ut.name + '-staende.mp4', f'{d:.1f} s'); continue
     subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', f'{a:.2f}', '-t', f'{d:.2f}', '-i', film,
                     '-filter_complex', fk, '-map', '[ut]', '-map', '[a]', '-c:v', 'libx264', '-crf', '18', '-r', '30',
                     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ut.with_suffix('.mp4')], check=True)

@@ -8,7 +8,8 @@ set -e
 cd "$(git rev-parse --show-toplevel)"
 A=${1:?avsnittsmapp}; S=${2:?scenmapp, t.ex. spar}; A=${A%/}; SUF=${3:+-$3}
 NR=$(basename "$A" | cut -c1-3)
-BILD=$A/scener/$S/$S$SUF.mp4; LJUD=$A/film/forhandsvisning-$NR$SUF.mp4; UT=$A/film/avsnitt-$NR$SUF.mp4
+BILD=$A/scener/$S/$S$SUF.mp4; LJUD=${LJUD:-$A/film/forhandsvisning-$NR$SUF.mp4};   # LJUD=<fil>: annat ljud, t.ex. scenfilmen när förhandsvisningen har sången två gånger (083, 2026-12-18)
+UT=$A/film/avsnitt-$NR$SUF.mp4
 PREN=produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 T=$(mktemp -d); trap 'rm -rf $T' EXIT
