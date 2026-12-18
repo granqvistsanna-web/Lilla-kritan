@@ -1,5 +1,5 @@
 {
- "at": 1797554929,
+ "at": 1797555557,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
@@ -31,14 +31,6 @@
    "koad": 1797550414,
    "start": 1797554858,
    "slut": 1797554903,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/095-fruktsallad/scener/salladen",
-   "vad": "render",
-   "koad": 1797551139,
-   "start": 1797552703,
-   "slut": 1797552738,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797554909,
-   "start": 1797554909
+   "start": 1797554909,
+   "slut": 1797555557,
+   "kod": 0
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
