@@ -1,5 +1,5 @@
 {
- "at": 1797578988,
+ "at": 1797579255,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1797577251,
    "start": 1797578771,
    "slut": 1797578784,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/089-baten-guppar/scener/havet",
-   "vad": "kort bit",
-   "koad": 1797577261,
-   "start": 1797577817,
-   "slut": 1797578247,
    "kod": 0
   },
   {
@@ -123,7 +115,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kort bit",
    "koad": 1797578807,
-   "start": 1797578823
+   "start": 1797578823,
+   "slut": 1797579255,
+   "kod": 0
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
