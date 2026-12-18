@@ -1,5 +1,5 @@
 {
- "at": 1797553716,
+ "at": 1797554169,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -63,14 +63,6 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797550414
-  },
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
-   "vad": "förhandsvisning",
-   "koad": 1797550548,
-   "start": 1797550593,
-   "slut": 1797550856,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-outro",
@@ -146,7 +138,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kort bit",
    "koad": 1797553564,
-   "start": 1797553715
+   "start": 1797553715,
+   "slut": 1797554168,
+   "kod": 0
   }
  ]
 }
