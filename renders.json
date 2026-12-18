@@ -1,14 +1,6 @@
 {
- "at": 1797578393,
+ "at": 1797578510,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "render",
-   "koad": 1797575968,
-   "start": 1797577095,
-   "slut": 1797577109,
-   "kod": 0
-  },
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "render",
@@ -122,7 +114,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797577880,
-   "start": 1797577880
+   "start": 1797577880,
+   "slut": 1797578509,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
