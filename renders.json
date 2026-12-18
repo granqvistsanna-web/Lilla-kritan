@@ -1,5 +1,5 @@
 {
- "at": 1797579684,
+ "at": 1797579686,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -116,7 +116,8 @@
   {
    "text": "produktion/fframes-bok/facit.mjs",
    "vad": "render",
-   "koad": 1797578843
+   "koad": 1797578843,
+   "start": 1797579685
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
