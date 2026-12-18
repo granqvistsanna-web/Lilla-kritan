@@ -1,5 +1,5 @@
 {
- "at": 1797595222,
+ "at": 1797595279,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/hund/hund-liggande-mix-ljud-en.mp4",
@@ -120,6 +120,11 @@
    "start": 1797595202,
    "slut": 1797595221,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797595279
   }
  ]
 }
