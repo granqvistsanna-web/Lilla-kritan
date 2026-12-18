@@ -1,14 +1,6 @@
 {
- "at": 1797598956,
+ "at": 1797599019,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797595520,
-   "start": 1797595625,
-   "slut": 1797595790,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "kontroll",
    "koad": 1797598653,
-   "start": 1797598653
+   "start": 1797598653,
+   "slut": 1797599017,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
