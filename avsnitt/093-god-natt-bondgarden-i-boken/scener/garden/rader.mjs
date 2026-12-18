@@ -44,8 +44,8 @@ export const RADER = [
   rad('43', 2.0, 0.7, [['prassel-ho/prassel-ho-1', 0.2, 0.2], ['smasteg/smasteg-1', 1.0, 0.15, { langd: 1.8, fade: 0.4 }]]),
   ...slack('44a', '44b', '44', '44', false).map((r, i) => i < 2 ? r : { ...r, d: r.d + 0.3, ljud: [...r.ljud, ...[0.55, 0.85, 1.15].map(o => ['tindra/tindra-1', o, 0.16])] }),
   tyst('44v', 3.6, [['fagelunge-pip/fagelunge-pip-2', 1.2, 0.14], ['kluck/kluck-5', 2.4, 0.16]]),
-  // ladan: ingen stjärna, månen lyser upp i stället
-  rad('21', 2.7, 0.5), tyst('22', 1.4, [['glimt/glimt-2', 0, 0.25]]), rad('22b', 0.4, 0.5, [KLICK], '22'), rad('23', 1.3, 0.9, [['tindra/tindra-1', 0.1, 0.3]]),
+  // ladan: ingen stjärna, månen lyser upp i stället. Bara klicket, Malin säger inte "Kritan släcker den sista lampan. Klick." (Sanna 2026-12-18: "remove the klick line at the barn")
+  rad('21', 2.7, 0.5), tyst('22', 1.4, [['glimt/glimt-2', 0, 0.25]]), tyst('22b', 1.7, [KLICK]), rad('23', 1.3, 0.9, [['tindra/tindra-1', 0.1, 0.3]]),
   // stjärnorna
   rad('24', 2.0, 0.5),
   { id: '25a', d: 0.3 + L('25') + 0.8, malin: [[N('25'), 0.3]], ljud: TAL.map(t => ['pop/pop-2', 0.3 + t, 0.3]) },
