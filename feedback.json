@@ -23949,9 +23949,10 @@
   "sec": 157,
   "tags": [],
   "note": "place hay in front of animals",
-  "fixed": false,
+  "fixed": true,
   "at": 1797545879571,
-  "render": "2026-12-17 22:09 (förhandsvisning 3: åsnan riggad (kliver ut till gaffeln, skakar nej), hästen längre åt vänster och böjer benen när den äter, större hög, blinket 2:00 borta)"
+  "render": "2026-12-17 22:09 (förhandsvisning 3: åsnan riggad (kliver ut till gaffeln, skakar nej), hästen längre åt vänster och böjer benen när den äter, större hög, blinket 2:00 borta)",
+  "fixedAt": 1797557140231
  },
  "aavpn7umvimxs5ozce": {
   "ep": "092",
