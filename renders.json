@@ -1,14 +1,6 @@
 {
- "at": 1797602642,
+ "at": 1797602659,
  "jobb": [
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
-   "vad": "render",
-   "koad": 1797598622,
-   "start": 1797598622,
-   "slut": 1797598641,
-   "kod": 0
-  },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797602475,
-   "start": 1797602640
+   "start": 1797602640,
+   "slut": 1797602659,
+   "kod": 0
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
