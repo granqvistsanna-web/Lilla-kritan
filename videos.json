@@ -15586,9 +15586,11 @@
   "duration": 24.7,
   "rendered": "2026-12-13 15:19",
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/aubergine/aubergine-liggande.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Gissa Aubergine 16:9",
-  "approved": 1797312431841
+  "approved": 1797312431841,
+  "publish": "2027-01-07",
+  "youtube": "https://youtu.be/FvZpYQAib3Y"
  },
  "gissa-korv": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-korv-1213-1519.mp4",
