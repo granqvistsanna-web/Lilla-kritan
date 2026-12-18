@@ -1,14 +1,6 @@
 {
- "at": 1797636423,
+ "at": 1797636430,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797629200,
-   "start": 1797629200,
-   "slut": 1797629549,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797636421,
-   "start": 1797636421
+   "start": 1797636421,
+   "slut": 1797636430,
+   "kod": 0
   }
  ]
 }
