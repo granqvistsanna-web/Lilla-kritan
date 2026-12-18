@@ -1,14 +1,6 @@
 {
- "at": 1797615269,
+ "at": 1797615509,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797611443,
-   "start": 1797611443,
-   "slut": 1797611589,
-   "kod": 0
-  },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797615241,
-   "start": 1797615241
+   "start": 1797615241,
+   "slut": 1797615509,
+   "kod": 0
   }
  ]
 }
