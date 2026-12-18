@@ -18770,5 +18770,13 @@
   "file": "avsnitt/072-kaninen-och-isen-i-boken/fframes/film/jamforelse-threejs-fframes.mp4",
   "status": "granska",
   "name": "072 Kaninen och isen i boken, three.js mot fframes"
+ },
+ "tittut-fordon": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/tittut-fordon-1218-1223.mp4",
+  "duration": 118.1,
+  "rendered": "2026-12-18 12:23 (första tittut i fframes, samma film som HTML-versionen)",
+  "file": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
+  "status": "granska",
+  "name": "Tittut med fordonen (fframes)"
  }
 }
