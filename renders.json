@@ -1,14 +1,6 @@
 {
- "at": 1797596266,
+ "at": 1797596466,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/bondgarden/traktor/traktor-liggande-mix-ljud-en.mp4",
-   "vad": "render",
-   "koad": 1797595094,
-   "start": 1797595094,
-   "slut": 1797595103,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/bil/bil-liggande-mix-ljud.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/forhand-099-v2.mp4",
    "vad": "render",
    "koad": 1797596264,
-   "start": 1797596265
+   "start": 1797596265,
+   "slut": 1797596466,
+   "kod": 0
   }
  ]
 }
