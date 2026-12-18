@@ -24200,9 +24200,10 @@
   "sec": 5,
   "tags": [],
   "note": "text should show quicker, better text contrast",
-  "fixed": false,
+  "fixed": true,
   "at": 1797595327427,
-  "render": "2026-12-18 12:57 (gul vägg och rutig duk, vit kant på skålen, fler kamerarörelser)"
+  "render": "2026-12-18 12:57 (gul vägg och rutig duk, vit kant på skålen, fler kamerarörelser)",
+  "fixedAt": 1797596012180
  },
  "hl0qlvfluvmxsxunwn": {
   "ep": "094",
@@ -24210,9 +24211,10 @@
   "sec": 5,
   "tags": [],
   "note": "faster intro",
-  "fixed": false,
+  "fixed": true,
   "at": 1797595338119,
-  "render": "2026-12-18 12:57 (gul vägg och rutig duk, vit kant på skålen, fler kamerarörelser)"
+  "render": "2026-12-18 12:57 (gul vägg och rutig duk, vit kant på skålen, fler kamerarörelser)",
+  "fixedAt": 1797596012180
  },
  "vbe1haxu39mxsxvkbv": {
   "ep": "094",
@@ -24220,9 +24222,10 @@
   "sec": 37,
   "tags": [],
   "note": "need much more fun dancing",
-  "fixed": false,
+  "fixed": true,
   "at": 1797595380138,
-  "render": "2026-12-18 12:57 (gul vägg och rutig duk, vit kant på skålen, fler kamerarörelser)"
+  "render": "2026-12-18 12:57 (gul vägg och rutig duk, vit kant på skålen, fler kamerarörelser)",
+  "fixedAt": 1797596012180
  },
  "v8kk8bilnmmxsxvvlb": {
   "ep": "094",
@@ -24230,8 +24233,9 @@
   "sec": 14,
   "tags": [],
   "note": "remove the twitching of bowl",
-  "fixed": false,
+  "fixed": true,
   "at": 1797595394735,
-  "render": "2026-12-18 12:57 (gul vägg och rutig duk, vit kant på skålen, fler kamerarörelser)"
+  "render": "2026-12-18 12:57 (gul vägg och rutig duk, vit kant på skålen, fler kamerarörelser)",
+  "fixedAt": 1797596012180
  }
 }
