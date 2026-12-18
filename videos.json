@@ -18528,12 +18528,17 @@
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen/hagen.mp4"
  },
  "099": {
-  "name": "099 i fframes (förhandsvisning)",
+  "name": "Mamma: fot 1–4 och huvud 1–4",
   "status": "granska",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1218-1236.mp4",
   "duration": 180.5,
-  "rendered": "2026-12-18 12:36 (Första versionen i fframes/Rust. Små dinon går inte genom marken längre, bladet landar framför dem. Mamma 26e–26k saknas än.)",
-  "file": "avsnitt/099-dinon-och-agget-i-boken/fframes/film/forhand-099.mp4"
+  "rendered": "2026-12-18 12:36",
+  "file": "avsnitt/099-dinon-och-agget-i-boken/fframes/film/forhand-099.mp4",
+  "stills": [
+   {
+    "label": "jamforelse",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1218-1236-1.jpg"
+   }
+  ]
  },
  "088": {
   "name": "Rulla snögubbe (parkerad)",
