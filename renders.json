@@ -1,14 +1,6 @@
 {
- "at": 1797623965,
+ "at": 1797624226,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797615182,
-   "start": 1797615182,
-   "slut": 1797615186,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/skogen/bi/bi-liggande-mix-ljud-en.mp4",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/fframes",
    "vad": "render",
    "koad": 1797623889,
-   "start": 1797623889
+   "start": 1797623889,
+   "slut": 1797624225,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
