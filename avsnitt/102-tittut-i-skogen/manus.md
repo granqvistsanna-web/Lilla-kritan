@@ -1,6 +1,6 @@
 # Avsnitt 102 – Tittut i skogen
 
-Grind 1 föreslagen 2026-12-18, inte godkänd. Byggt på skogsprovet `produktion/three-rum/skogen-prov/skogen.js` (Sanna: *"love this"*): kameran åker ner ur trädtopparna och in mellan stammarna, och lammet tittar fram bakom det stora trädet. Berättelsen gör provets början till filmens början och bygger vidare i samma skog.
+Grind 1 godkänd 2026-12-18. Byggt på skogsprovet `produktion/three-rum/skogen-prov/skogen.js` (Sanna: *"love this"*): kameran åker ner ur trädtopparna och in mellan stammarna, och lammet tittar fram bakom det stora trädet. Berättelsen gör provets början till filmens början och bygger vidare i samma skog.
 
 **Sort:** samma form som 101 Var är mamma, alltså ingen bok och ingen sång. Malin (BERÄTTAREN) pratar med lammet, som svarar med läten, öron och ansikte. Världen och kameran är Kritans musiks papperskort (`format/kritans-musik.md`), färgerna utgångsläget i `stil/art-direction-v2.md`.
 
@@ -8,9 +8,9 @@ Grind 1 föreslagen 2026-12-18, inte godkänd. Byggt på skogsprovet `produktion
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | ⏳ föreslaget 2026-12-18 (Sanna: *"Gör avsnitt 102"*) | den här filen, [`rost.txt`](rost.txt) |
+| 1 · Manus | ✅ Sanna 2026-12-18 (*"Godkänn, spela in"*) | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | – Paraplyet finns (`rekvisita/paraply.md`, bokens version ur 078). Fågeln saknas (öppen fråga 1). Regnet och regnbågen görs i kod | [`bildlista.md`](bildlista.md) |
-| 3 · Röst | – | |
+| 3 · Röst | ⏳ Inspelad 2026-12-18: Eleven v4, Malin, hela manuset i **en** tagning (`tagning-1.mp3`, 54,6 s), delad i 29 filer. Whisper hör alla rader, inga filer börjar eller slutar mitt i ett ord. Att lyssna på: rad 12 hörs som *"Titta ut"*, rad 18 som *"parapriet"* (kan vara whisper). Väntar på Sanna | `produktion/ljud-original/roster/tittut-i-skogen/tagning-1.mp3`, `assets/ljud/roster/tittut-i-skogen/`, [`ljud/provlyssna-102-rost.m4a`](ljud/provlyssna-102-rost.m4a) |
 | 4 · Ljud | – Allt finns i banken (se *Rader*) | |
 | 5 · Animatik | – | |
 | 6 · Scenen | – Byggs vidare ur skogsprovet | |
