@@ -1,14 +1,6 @@
 {
- "at": 1797611344,
+ "at": 1797611395,
  "jobb": [
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797606545,
-   "start": 1797606545,
-   "slut": 1797606616,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
    "vad": "render",
    "koad": 1797611342,
-   "start": 1797611342
+   "start": 1797611342,
+   "slut": 1797611394,
+   "kod": 0
   }
  ]
 }
