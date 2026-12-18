@@ -24441,9 +24441,10 @@
   "sec": 82,
   "tags": [],
   "note": "horse can maybe eat from the cart, looks odd when it fly in the air",
-  "fixed": false,
+  "fixed": true,
   "at": 1797575328550,
-  "render": "2026-12-18 01:46 (Fia bara i början, inga puffar före traktorn, hästen lossar själv och backar undan, kortare rep och 1,3 × större traktor, lera på traktorn, ny replik på 1:40 (rad 26 struken), kaninens hej då-ljud)"
+  "render": "2026-12-18 01:46 (Fia bara i början, inga puffar före traktorn, hästen lossar själv och backar undan, kortare rep och 1,3 × större traktor, lera på traktorn, ny replik på 1:40 (rad 26 struken), kaninens hej då-ljud)",
+  "fixedAt": 1797600931366
  },
  "7sypt3z6lbmxslyub4": {
   "ep": "098",
