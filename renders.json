@@ -1,14 +1,6 @@
 {
- "at": 1797615212,
+ "at": 1797615230,
  "jobb": [
-  {
-   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
-   "vad": "render",
-   "koad": 1797611342,
-   "start": 1797611342,
-   "slut": 1797611394,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/shorts/gissa/fordon/tag/tag-liggande-mix-ljud-en.mp4",
    "vad": "render",
    "koad": 1797615211,
-   "start": 1797615211
+   "start": 1797615211,
+   "slut": 1797615229,
+   "kod": 0
   }
  ]
 }
