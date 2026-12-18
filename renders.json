@@ -1,5 +1,5 @@
 {
- "at": 1797578770,
+ "at": 1797578771,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -7,14 +7,6 @@
    "koad": 1797576634,
    "start": 1797577175,
    "slut": 1797577825,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-prov/bok/three",
-   "vad": "render",
-   "koad": 1797576834,
-   "start": 1797577135,
-   "slut": 1797577196,
    "kod": 0
   },
   {
@@ -28,7 +20,8 @@
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "render",
-   "koad": 1797577251
+   "koad": 1797577251,
+   "start": 1797578771
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -106,7 +99,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "render",
    "koad": 1797578329,
-   "start": 1797578765
+   "start": 1797578765,
+   "slut": 1797578770,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
