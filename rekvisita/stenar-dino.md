@@ -6,7 +6,7 @@ Två släta grå stenar från sidan i en platt varmgrå (`#A39E96`) med svagt kr
 
 **Urklippen:** `cut/sten-liten.png` (320 × 283) och `cut/sten-stor.png` (827 × 470), klippta ur samma ark med `egen_kant.py --ark`, kanten tunnad till 6 px (`tunn_kant.py 6`, ritad kant var 19 px). Lika skala i båda, så de kan stå i samma scen utan att kanterna skiljer. Konturer för kritan: `cut/sten-liten-kontur.json`, `cut/sten-stor-kontur.json` (`kontur.py --krymp 6`). Den ritade kanten är kvar i `original/*-klipp.png`.
 
-**Obs:** stenarna har en svag ljusare fläck uppe till vänster, alltså lite skuggning. Det syns knappt i scenstorlek.
+Stenarna har en svag ljusare fläck uppe till vänster, ett mjukt kritdjup som passar serien (inte helt platt).
 
 Bild: Sannas egen, Google Flow 2026-12-18 (1376 × 768), lagd i Hämtade filer och vald av Sanna. Prompten nedan är den Claude föreslog i [`101 bildlista`](../avsnitt/101-var-ar-mamma/bildlista.md); Sanna kan ha ändrat den i Flow.
 

@@ -65,6 +65,8 @@ struct Fordon {
     /// räknat i forbered(): riktning (rad runt y) och körd sträcka per bildruta
     rikt: Vec<f64>, odo: Vec<f64>,
     sk_rot: Quat,
+    /// riktningen låst (en knuff i sidled bakom tornet: fordonet vrider sig inte)
+    las: Vec<(f64, f64)>,
 }
 impl Fordon {
     /// r: hjulens radie i px (riggen) och meter per px (höjden / (mark − topp))
@@ -75,7 +77,7 @@ impl Fordon {
             hjul: hjul_r.iter().enumerate().map(|(i, r)| (v.hitta(&format!("{namn} hjul {i}")), r * e)).collect(),
             arm: n("arm"), skopa: n("skopa"),
             x: vec![(0., -3.)], z: vec![(0., VAG)], y: vec![(0., 0.)], armv: vec![(0., 0.)], vand: vec![(0., false)], gung: vec![], tut: vec![],
-            backa: vec![], rikt: vec![], odo: vec![], sk_rot: v.scen[v.hitta(&format!("{namn} skugga"))].rotation,
+            backa: vec![], rikt: vec![], odo: vec![], las: vec![], sk_rot: v.scen[v.hitta(&format!("{namn} skugga"))].rotation,
         }
     }
     fn pos(&self, t: f64) -> (f64, f64) { (spar(&self.x, t), spar(&self.z, t)) }
@@ -124,7 +126,7 @@ impl Fordon {
             while vi < vand.len() && vand[vi].0 <= t { h = if vand[vi].1 { PI } else { 0. }; vi += 1; }
             let ((x0, z0), (x1, z1)) = (self.pos(t - dt / 2.), self.pos(t + dt / 2.));
             let d = (x1 - x0).hypot(z1 - z0);
-            if d / dt > 0.03 && d / dt < 4. {
+            if d / dt > 0.03 && d / dt < 4. && !self.las.iter().any(|&(a, b)| t >= a && t <= b) {
                 let back = self.backa.iter().any(|&(a, b)| t >= a && t <= b);
                 let m = (-(z1 - z0)).atan2(x1 - x0) + if back { PI } else { 0. };
                 h += varv(m - h) * (dt * 9.).min(1.);
@@ -194,6 +196,8 @@ pub struct Tittut {
     f: [Fordon; 3],
     hog: NodeId, hink: NodeId, cirkel: NodeId, klump: NodeId, skopa: NodeId,
     hink_rot: Quat, cirkel_rot: Quat, hog_skala: Vec3,
+    /// traktorn knuffar fyrkanten bakom tornet och den gula cirkeln rullar ner och iväg (Sanna 2026-12-18: "maybe a fordon drive on a kloss and the yellow circle roll away")
+    fyrkant: NodeId, fyrkant_rot: Quat, cirkel_pos: Vec3, knuff: f64, trill: f64,
     bukt: Vec<f64>, vicka: Vec<f64>, rulla: Vec<f64>,
     klump_t: [f64; 2], skaka: [f64; 2],
     /// titeln i himlen: bokstävernas noder och höjd
@@ -206,6 +210,42 @@ impl std::fmt::Debug for Tittut { fn fmt(&self, f: &mut std::fmt::Formatter<'_>)
 /// en vy runt målet (x, y, z): avstånd d, vinkel v grader, kameran dy över målet (085:s V())
 fn vy(x: f64, y: f64, d: f64, v: f64, dy: f64, z: f64) -> impl Fn(Option<V3>) -> ([f64; 3], [f64; 3], f64) {
     move |_| { let a = v.to_radians(); ([x + d * a.sin(), y + dy, z + d * a.cos()], [x, y, z], 30.) }
+}
+
+/// cirkelklossen (radie 0,1, tjocklek 0,14, i tornets koordinater; fyrkanten är ±0,18 bred och 0,36 hög): när den trillar
+const CIRKEL_R: f64 = 0.1;
+const KLOSS_TJ: f32 = 0.14;
+/// rullar till kanten 0,35 s, över hörnet 0,25 s, faller 0,25 s (landar), ett litet studs, rullar iväg mot kameran och står still vid TRILL_SLUT
+const TRILL_LAND: f64 = 0.85;
+const TRILL_SLUT: f64 = 2.9;
+/// cirkelns mitt (tornets koordinater), vridning runt y och rullvinkel, u sekunder efter att den börjat trilla.
+/// Mitten ligger alltid utanför fyrkanten (över toppen, på bågen runt hörnet, sedan utanför sidan) och landar på sanden till vänster om sandhögen
+fn trilla(p0: Vec3, u: f64) -> (Vec3, f64, f64) {
+    let (x0, y0, z0) = (p0.x as f64, p0.y as f64, p0.z as f64 - KLOSS_TJ as f64 / 2.);
+    let (hx, hy, r) = (0.18, 0.36, CIRKEL_R);
+    let phi0 = 0.2;
+    let c = |x: f64, y: f64, z: f64| vec3(x as f32, y as f32, z as f32);
+    // vägen på sanden: en båge från landningen fram mot kameran och tillbaka åt vänster, där den stannar med framsidan mot oss framför fyrkanten
+    // (världen x −0,40 → −0,60, z −0,15 → 0,13). Bakkanten håller sig framför fyrkantens framsida (z −0,06), framkanten bakom vägen (traktorn i finalen, z ≥ 0,245)
+    let (p_0, p_1, p_2) = ((0.30, z0), (0.36, z0 + 0.31), (0.10, z0 + 0.28));
+    let bez = |v: f64| { let w = 1. - v; (w * w * p_0.0 + 2. * v * w * p_1.0 + v * v * p_2.0, w * w * p_0.1 + 2. * v * w * p_1.1 + v * v * p_2.1) };
+    let psi_e = |v: f64| { let w = 1. - v; let (dx, dz) = (2. * w * (p_1.0 - p_0.0) + 2. * v * (p_2.0 - p_1.0), 2. * w * (p_1.1 - p_0.1) + 2. * v * (p_2.1 - p_1.1)); (-dz).atan2(dx) + PI };   // baklänges: närmast vridningen den har
+    let rull_a = (hx - x0) / r;
+    if u < 0.35 { let k = u / 0.35; let k = k * k; return (c(lerp(x0, hx, k), y0, z0), 0., phi0 - rull_a * k); }
+    if u < 0.6 { let k = (u - 0.35) / 0.25; let k = k * k; let th = PI / 2. * (1. - k);
+        return (c(hx + r * th.cos(), (hy + r * th.sin()).max(y0.min(hy + r)), z0), 0., phi0 - rull_a - PI / 2. * k); }
+    let phi1 = phi0 - rull_a - PI / 2.;
+    let psi0 = psi_e(0.);
+    if u < TRILL_LAND { let k = (u - 0.6) / (TRILL_LAND - 0.6);
+        return (c(lerp(hx + r, p_0.0, k), hy - (hy - r) * k * k, z0), psi0 * mjuk(k), phi1 - 1.2 * k); }
+    let phi2 = phi1 - 1.2;
+    // längs bågen: sträckan avtar mjukt (rullar ut), rullvinkeln följer sträckan (baklänges i bågens riktning)
+    let n = 80; let mut l = vec![0.]; for i in 1..=n { let (a, b) = (bez((i - 1) as f64 / n as f64), bez(i as f64 / n as f64)); l.push(l[i - 1] + (b.0 - a.0).hypot(b.1 - a.1)); }
+    let tot = l[n]; let k = clamp((u - TRILL_LAND) / (TRILL_SLUT - TRILL_LAND)); let sd = tot * (1. - (1. - k) * (1. - k));
+    let i = l.iter().position(|&x| x >= sd).unwrap_or(n).max(1); let v = ((i - 1) as f64 + clamp((sd - l[i - 1]) / (l[i] - l[i - 1]).max(1e-9))) / n as f64;
+    let (x, z) = bez(v);
+    let hopp = if u < TRILL_LAND + 0.25 { 0.012 * (PI * (u - TRILL_LAND) / 0.25).sin() } else { 0. };
+    (c(x, r + hopp, z), psi_e(v), phi2 + sd / r)
 }
 
 impl Tittut {
@@ -227,6 +267,9 @@ impl Tittut {
         let tipp = Fordon::new(&vl, "lastbil", &[0.045; 6], 1.);
         grav.armv = vec![(0., 0.)];
         let (hog, hink, cirkel, klump) = (vl.hitta("sandhögen"), vl.hitta("hinken"), vl.hitta("cirkel"), vl.hitta("sandklump"));
+        let fyrkant = vl.hitta("fyrkant");
+        let (fyrkant_rot, cirkel_pos) = (vl.scen[fyrkant].rotation, vl.scen[cirkel].position);
+        let (mut knuff, mut trill) = (f64::MAX, f64::MAX);
         let skopa = grav.skopa.unwrap();
         let (hink_rot, cirkel_rot, hog_skala) = (vl.scen[hink].rotation, vl.scen[cirkel].rotation, vl.scen[hog].scale);
         let mut f = [traktor, grav, tipp];
@@ -282,7 +325,12 @@ impl Tittut {
             }
             let mut q = b.sag(hel + 0.8, &format!("var-{n}")) + 0.4;
             // retningen: en liten kik och fordonets eget ljud. Malin säger inget, barnet gissar (Sanna 0:26: "let child guess first")
-            let retas = |f: &mut [Fordon; 3], b: &mut Bygg, vicka: &mut Vec<f64>, rulla: &mut Vec<f64>, l0: f64, gang: u8| match nr {
+            let retas = |f: &mut [Fordon; 3], b: &mut Bygg, vicka: &mut Vec<f64>, rulla: &mut Vec<f64>, kt: &mut (f64, f64), l0: f64, gang: u8| match nr {
+                // andra kiken: traktorn knuffar fyrkanten bakifrån (i sidled, gömd, sidan når fyrkantens baksida z −0,20), cirkeln vickar, trillar ner till höger och rullar iväg
+                0 if gang == 1 => { f[0].z.extend([(l0, -0.3), (l0 + 0.16, -0.256), (l0 + 0.5, -0.3)]); f[0].las.push((l0 - 0.05, l0 + 0.6));
+                       *kt = (l0 + 0.16, l0 + 0.4); vicka.push(l0 + 0.17);
+                       b.fx(l0 + 0.14, "duns", 0.55, json!({})); b.fx(l0 + 0.16, "knack", 0.35, json!({}));
+                       b.fx(l0 + 0.4 + TRILL_LAND, "klonk", 0.55, json!({})); b.fx(l0 + 0.4 + TRILL_LAND + 0.15, "rull", 0.4, json!({})); }
                 0 => { let ut = if gang == 0 { -0.94 } else { -0.86 };
                        f[0].x.extend([(l0, -0.7), (l0 + 0.45, ut), (l0 + 0.95, ut), (l0 + 1.35, -0.7)]); f[0].backa.push((l0, l0 + 0.45)); vicka.push(l0 + 0.3);
                        b.fx(l0, kik_ljud[0], 0.5, json!({})); }
@@ -290,7 +338,8 @@ impl Tittut {
                 _ => { if gang == 0 { f[2].x.extend([(l0, 0.87), (l0 + 0.45, 1.0), (l0 + 0.95, 1.0), (l0 + 1.35, 0.87)]); f[2].backa.push((l0, l0 + 0.45)); }
                        rulla.push(l0 + 0.15); b.fx(l0 + 0.1, kik_ljud[2], 0.55, json!({})); }
             };
-            retas(&mut f, &mut b, &mut vicka, &mut rulla, q, 0);
+            let mut kt = (knuff, trill);
+            retas(&mut f, &mut b, &mut vicka, &mut rulla, &mut kt, q, 0);
             q += 2.2;
             // runda 3: Malin letar på två fel ställen först (Sanna 1:26: "är den i hinken? nej är den bakom sand? nej bakom klossar ja").
             // "Är den i hinken?" Hinken vickar, tom. "Nej, inte där!" "Är den bakom sandhögen?" Lite sand rasar, inget där. "Nej!"
@@ -305,8 +354,10 @@ impl Tittut {
             }
             // 4. kameran glider till gömstället. En kik till, en lång paus där barnet gissar, sedan frågan
             k.glid(q, 1.3, plats[nr], None);
-            retas(&mut f, &mut b, &mut vicka, &mut rulla, q + 1.5, 1);
-            let fe = b.sag(q + 1.5 + 2.6, &format!("fraga-{n}"));
+            retas(&mut f, &mut b, &mut vicka, &mut rulla, &mut kt, q + 1.5, 1);
+            (knuff, trill) = kt;
+            // Malin frågar när cirkeln har rullat färdigt (rörelsen först)
+            let fe = b.sag(q + 1.5 + if nr == 0 { 0.4 + TRILL_SLUT + 0.5 } else { 2.6 }, &format!("fraga-{n}"));
             // 5. "Tittut!": fordonet kommer fram på "ut"
             let tittut = format!("tittut-{rn}");
             let fram;
@@ -387,6 +438,7 @@ impl Tittut {
         let ljud = ljud::las(&Value::Array(b.ljud).to_string(), &rot);
         Tittut {
             rot, ljud, duration, scen: vl.scen, renderer: bild::renderer(), kam, f, hog, hink, cirkel, klump, skopa, hink_rot, cirkel_rot, hog_skala,
+            fyrkant, fyrkant_rot, cirkel_pos, knuff, trill,
             bukt, vicka, rulla, klump_t, skaka, bokstaver, iris,
         }
     }
@@ -403,6 +455,10 @@ impl Tittut {
         let hs = self.hog_skala; s[self.hog].scale = vec3(hs.x * (1. - 0.03 * bk) as f32, hs.y * (1. + 0.09 * bk) as f32, hs.z * (1. - 0.03 * bk) as f32);
         let vk: f64 = self.vicka.iter().map(|&t0| 0.12 * svang(t, t0, 2.2, 3.)).sum();
         s[self.cirkel].rotation = self.cirkel_rot * Quat::from_rotation_z(vk as f32);
+        s[self.fyrkant].rotation = self.fyrkant_rot * Quat::from_rotation_x((0.025 * svang(t, self.knuff, 3., 6.)) as f32);
+        if t >= self.trill { let (c, psi, phi) = trilla(self.cirkel_pos, t - self.trill);
+            let q = Quat::from_rotation_y(psi as f32) * Quat::from_rotation_z(phi as f32);
+            s[self.cirkel].rotation = q; s[self.cirkel].position = c + q * vec3(0., 0., KLOSS_TJ / 2.); }
         let rl: f64 = self.rulla.iter().map(|&t0| 0.06 * svang(t, t0, 2.4, 3.5)).sum();
         s[self.hink].rotation = self.hink_rot * Quat::from_rotation_x(rl as f32);
         // sanden på skopan: syns från "ut", skakas av (skopan skakar) och faller

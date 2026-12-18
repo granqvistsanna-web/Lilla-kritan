@@ -1,6 +1,6 @@
 # 101 – bildlista (grind 2)
 
-Förslag 2026-12-18. **Stenarna, fotspåret och kartan gjorde Sanna själv i Flow samma kväll** och la dem i Hämtade filer; de är urklippta och inlagda. Trollsländan görs av Claude i Flow (fyra tagningar, 0 krediter). Urklippen på ormbunksgrönt: [`grind2/urklipp.jpg`](grind2/urklipp.jpg). Sanna 18/12 om seriens Flow-bilder: *"overall a bit intricate and not minimal as lilla kritan often is with the subtle crayon feel"*. Därför: få stora former, en platt färg per form med svagt kritkorn, ingen skuggning, inga högdagrar eller toningar, inga små detaljer, vit kant bara runt ytterkonturen.
+Förslag 2026-12-18. **Stenarna, fotspåret och kartan gjorde Sanna själv i Flow samma kväll** och la dem i Hämtade filer; de är urklippta och inlagda. Trollsländan görs av Claude i Flow (fyra tagningar, 0 krediter). Urklippen på ormbunksgrönt: [`grind2/urklipp.jpg`](grind2/urklipp.jpg). Sanna 18/12 om seriens Flow-bilder: *"overall a bit intricate and not minimal as lilla kritan often is with the subtle crayon feel"*. Därför: få stora former och få detaljer, men med det mjuka kritdjupet lila dinon har, inte helt platt (Sanna om fyrbenta figurerna: *"no flat"*), vit kant bara runt ytterkonturen.
 
 **Hur:** Google Flow, Nano Banana 2.1, 1:1, fyra tagningar per prompt. Bild 1 = `assets/rekvisita/bro-tra/cut/bro-tra.png` (099:s bro, godkänd och platt) som **stilreferens**, inget annat. Urklipp med `verktyg/egen_kant.py` (arken med `--ark`), kanten ca 1 % av höjden med `tunn_kant.py`. Kritans teckningar (stenarna, fotspåret) får en kontur med `verktyg/kontur.py`.
 
@@ -10,7 +10,7 @@ Förslag 2026-12-18. **Stenarna, fotspåret och kartan gjorde Sanna själv i Flo
 |---|---|---|---|
 | **Stenarna**, liten och lagom (kritans teckning 2) | 27–32 | ett ark med två stenar | ✅ Sannas bild, `assets/rekvisita/stenar-dino/cut/sten-liten.png`, `sten-stor.png`, konturer, sakfil [`stenar-dino`](../../rekvisita/stenar-dino.md) |
 | **Fotspåret** (märket, kritans teckning 3) | 36 | en bild | ✅ Sannas bild, `assets/rekvisita/fotspar-dino/cut/fotspar-dino.png`, kontur, sakfil [`fotspar-dino`](../../rekvisita/fotspar-dino.md) |
-| **Trollsländan** (statist) | 07–09, 41 | ett ark: kroppen och en vinge (vingen speglas och dupliceras i kod) | ⏳ i kö i Flow (projekt `dino101-saker`) |
+| **Trollsländan** (statist) | 07–09, 41 | ett ark: kroppen och en vinge (vingen speglas och dupliceras i kod) | ⏳ fyra tagningar 2026-12-18 (Flow, Nano Banana 2.1, 0 krediter, bild 1 = `bro-tra.png`) i `assets/rekvisita/trollslanda/original/`, sida vid sida i `jamforelse.jpg`. Claude föreslår tagning 1. Alla har en mörkblå kontur, och vingen är nästan vit mot sin kant. Väntar på Sannas val |
 | **Kartan** (kritans teckning 1) | 14, 36 | **behövs troligen inte**: i världsprovet fälls landskapets kort ner och blir kartan, och den prickade vägen ritas i kod. Prompten finns om Sanna vill ha ett eget papper | Sanna gjorde den ändå: `assets/rekvisita/karta-dino/original/karta-original.jpg`, sakfil [`karta-dino`](../../rekvisita/karta-dino.md). Scenen väljer mellan den och de nerfällda korten |
 | Ormbunkarna, kottepalmerna, kullarna, berget | alla | från världsprovet `produktion/fframes-prov/dino-varld/`, inga nya | finns |
 | Stigen med stora och små fotspår i ängen | 33–35 | kod: nedtrampade ormbunkar och fotspåret i två storlekar | kod |

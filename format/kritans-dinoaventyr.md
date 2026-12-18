@@ -102,11 +102,13 @@ Samma papper, vita kanter, djup och neutrala dagsljus som `kritans-musik.md`. In
 - **En färg per plats**, stark och mättad (`kraftiga-bakgrunder`): ängen ormbunksgrön, lerstranden varm ockra, floden turkos, stenporten korall, bärbuskarna hallonrosa, stora bladen djupgrön, berget lila, dalen 099:s grön och turkos. Barnet känner igen platsen på färgen, som i `bakgrunder/README.md`.
 - **Ljus:** `DAGSLJUS`. Vitt är vitt, himlen blå. Varmt kvällsljus bara i avsnitt 6.
 - **Enkelt och minimalt, med svag krita** (Sanna 2026-12-18 om de första Flow-bilderna: *"a bit intricate and not minimal as lilla kritan often is with the subtle crayon feel"*). Det här är tolkningen, inte hennes ord:
-  - **Figurer:** en platt färg per del med fin, svag kritstruktur. Ingen skuggning, inga glansdagrar, inga toningar, ingen konturlinje (`stil/art-direction-v2.md`, *Figurer*). Högst tre färger per figur, och **ett** kännetecken som en enkel form: kammen en slät tub, triceratopsens krage en slät rund form utan prickar och uddar. Inga näsborrar, veck eller munlinjer i konsten. Ansiktet i kod har lila dinons ögonstorlek. Högst tre små ryggbullar.
+  - **Inte platt** (Sanna 2026-12-18 om platta prov av triceratopsen och mamma: *"no flat"*). Figurerna behåller det mjuka kritdjupet som lila dinon har. Det som ska bort är detaljerna, inte djupet.
+  - **Figurer:** få detaljer. Högst tre färger per figur, och **ett** kännetecken som en enkel form: kammen en slät tub. Inga näsborrar, veck eller plottriga mönster i konsten, ingen hård glans. Ansiktet i kod har lila dinons ögonstorlek. Högst tre små ryggbullar.
   - **Växter och saker:** några få stora former. En ormbunke är tre–fem breda blad med släta kanter, inte småblad. En stam har en färg. Den vita kanten går bara runt hela siluetten, aldrig runt bladen inuti.
   - **Kullarna** är hela färger, inga genomskinliga lager.
   - **Förgrunden** och *Genom bladen* är två–tre stora enkla blad, inte ett snår.
-  - **I Flow-prompten:** *flat wax crayon fill, one even colour, fine paper grain, no shading, no highlights, no gradients, no 3D look, very simple shapes, minimal details*. En platt v2-figur som stilreferens, inte en skuggad tagning.
+  - **I Flow-prompten:** *very simple shapes, minimal details, soft subtle wax crayon with gentle depth*, och lila dinon som stilreferens. Be inte om *flat* eller *no shading*.
+  - Om växterna ska ha samma mjuka djup eller vara plattare är inte avgjort: Sanna har inte sett dem än.
 
 ### 3D-effekterna
 

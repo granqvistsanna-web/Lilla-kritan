@@ -10,6 +10,8 @@
 
 **2026-12-18 (kväll), feedback 22:37:** de ljusa vågstrecken i sanden borta (0:21: *"i dont like the white lines, remove them"*), och de vita kanterna runt fordonen också (*"remove them too"*, `VITA_KANTER = false`). Kullen tealgrön och en lägre, mörkare tealkulle framför med toppen åt vänster, blekare himmel (0:39). Kameran längre bort i alla närbilder och helbilden, så att sakerna får luft (1:00). Sandhögen gjord om till en riktig hög: bred rund topp, ojämn fot, knölar, sandkorn, fuktigare mot foten, i stället för kupolen med veck och streck (1:36); fortfarande bred nog att gömma grävskopan.
 
+**2026-12-18 (sen kväll):** i runda 3 knuffar den gömda traktorn fyrkanten bakifrån (*"maybe a fordon drive on a kloss and the yellow circle roll away"*): duns, tornet rycker till, den gula cirkeln trillar ner till höger (klonk), rullar fram och stannar med framsidan mot oss framför fyrkanten, och ligger kvar där resten av filmen. Ledtråden före *"Bakom klossarna?"*, som nu kommer när cirkeln har rullat klart (`trilla()` i `lib.rs`). Ca 2:26.
+
 Recept v3 i [`format/tittut.md`](../../../../../format/tittut.md): bakom, under, i, ett bus per runda, klipp till närbilder, finalen. Ca 1:25 + 10 s slutkort. Short: runda 1 + finalen (`kort: [0, 'final']`), ca 30 s.
 
 **Skillnad mot de andra tittut-filmerna:** tre fordon gömmer sig, ett per runda, i stället för ett djur. Varje runda börjar med ljudet och en del som sticker fram, som i [`format/kritans-fordon.md`](../../../../../format/kritans-fordon.md), så barnet lär sig namnet. Fordonen är statister (inget ansikte, pratar inte), så regeln om högst 3 figurer håller. Motorn (`tittut.js`) behöver en ny väg för en ny gömmare per runda och för retning med ljud + del i stället för öron.
