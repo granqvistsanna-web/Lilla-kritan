@@ -1,14 +1,6 @@
 {
- "at": 1797577112,
+ "at": 1797577132,
  "jobb": [
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797575858,
-   "start": 1797575858,
-   "slut": 1797576476,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -128,7 +120,9 @@
    "text": "avsnitt/030-borsta-borsta-gulliga-djur/scener/render.mjs",
    "vad": "render",
    "koad": 1797576570,
-   "start": 1797577111
+   "start": 1797577111,
+   "slut": 1797577130,
+   "kod": 0
   },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
