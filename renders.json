@@ -1,5 +1,5 @@
 {
- "at": 1797600939,
+ "at": 1797600944,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/far/far-liggande-mix-ljud.mp4",
@@ -126,6 +126,11 @@
    "vad": "sätter ihop",
    "koad": 1797600938,
    "start": 1797600938
+  },
+  {
+   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
+   "vad": "kontroll",
+   "koad": 1797600943
   }
  ]
 }
