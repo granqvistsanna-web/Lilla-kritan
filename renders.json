@@ -1,5 +1,5 @@
 {
- "at": 1797605326,
+ "at": 1797605442,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797602970,
    "start": 1797603633,
    "slut": 1797604098,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
-   "vad": "kort bit",
-   "koad": 1797602993,
-   "start": 1797603641,
-   "slut": 1797603677,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797604946,
-   "start": 1797604946
+   "start": 1797604946,
+   "slut": 1797605441,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
