@@ -1,0 +1,290 @@
+// 091 Leoparden bygger en lekplats i boken, grind 6: hela scenen. Motorn i produktion/three-rum/popupbok/uppslag.js, uppslaget och fordonen i
+// ../../storyboard/uppslaget.js (samma som storyboarden) och raderna i ../../storyboard/rader.mjs. Ett uppslag, inga sidvändningar.
+// Leoparden och slutet är 090:s (080:s): v2-riggen i bondgårdskläderna, hon skuttar in framför den stängda boken och vinkar.
+// Fordonen är statister: kör in, gör sitt jobb på Malins ord (GRAV, "tipp", "upp, upp … och ner") och kör till staketet.
+// Läget i varje rad är radens s (rader.mjs); rörelserna putsas i grind 6b. Scenens t = 0 är rad 01.
+//   node avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/render.mjs avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken 3 12 40
+import * as THREE from 'three';
+import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
+import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kontur, vik, SLUTET, fallning, figurKort, renaOgon, kritan, ljuset, BONDGARD, djupskarpa,
+  kamera, starta, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
+import { RQ, MW } from '/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppslaget.js';
+import { byggLekplatsen, STAKETPLATS, SL, RK, RV, HOGX, HOGZ, RACKE, PLATTFORM, STEGE, KANAN } from '../../storyboard/uppslaget.js';
+
+const RM = await import('../../storyboard/rader.mjs'), NIV = await (await fetch(new URL('./nivaer.json', import.meta.url))).json();
+const RD = rader(RM), { RAD, RR, S, MAL, DURATION, rad, MATTA, ROSTMAPP } = RD, N = RM.N, L_ = RM.L, { UT_T, GRAV, TAL, SANDEN, HEJDA } = RM;
+const M = (id, nr = id) => MAL(id, N(nr)), slut = id => S(id) + RR[id].d;
+const PI = Math.PI, SC = scenen(), { scen, cam } = SC, O = await byggLekplatsen(SC), U = O, { K } = O;
+const DOF = djupskarpa(SC), KR = kritan(cam), { skarm } = KR;
+ljuset(scen, BONDGARD);
+const syns = (k, v) => { k.m.visible = !!v; if (k.flik) k.flik.visible = !!v && k.m.rotation.x < 0.6; };
+const nyckel = (ks, t) => { if (t <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (t < ks[i][0]) { const [t0, v0] = ks[i - 1], [t1, v1] = ks[i]; return lerp(v0, v1, mjuk((t - t0) / (t1 - t0))); } return ks.at(-1)[1]; };
+const MWH = MW / 2;
+
+// ---- kritans ritning (rad 05): sandlådans fyrkant och rutschkanan (speglad), kvar som kontur på gräset tills fordonen gjort sitt jobb ----
+// "Fyllningen" är konturen själv (sanden och rutschkanan kommer när fordonen jobbat), så teckningen blir kvar som de ljusa korten SANDK och RUTSCHK
+const spegelD = (d, W) => d.replace(/(-?[\d.]+)[ ,](-?[\d.]+)/g, (_, x, y) => `${(W - +x).toFixed(1)} ${y}`);
+async function ritning(fil, spegel) {
+  const i = await bild(fil + '.png'), W = i.width, d = (await kontur(fil + '-kontur.json')).map(s => spegel ? spegelD(s, W) : s);
+  const c = duk(W, i.height), q = c.getContext('2d'); q.strokeStyle = '#3a2a20'; q.lineWidth = i.height / 62; q.lineCap = q.lineJoin = 'round'; for (const s of d) q.stroke(new Path2D(s));
+  const r = ruta(i); if (spegel) r.ox = W - r.ox - r.w;
+  return { href: c.toDataURL(), d, r };
+}
+{ const s5 = S('05'), m5 = M('05'), sl = s5 + 0.5, r1 = m5 + 1.75, r2 = m5 + L_('05') + 0.2, f0 = S('06') - 0.25, f1 = S('06') + 0.3;
+  const A = await ritning(RQ + 'sandlada/cut/sandlada'), B = await ritning(RQ + 'rutschkana-gul-v2/cut/rutschkana-gul-v2');
+  KR.teckning('sandlada', A.href, A.d, A.r, O.SANDK.m, { in: [s5 + 0.05, sl], rit: [sl, r1], vanta: [r1 + 0.01, r1 + 0.02], ut: [r1 + 0.02, r1 + 0.03] }, [f0, f1], [0, 0]);
+  KR.teckning('rutsch', B.href, B.d, B.r, O.RUTSCHK.m, { in: [r1 + 0.03, r1 + 0.3], rit: [r1 + 0.3, r2], vanta: [r2 + 0.1, r2 + 0.8], ut: [f1 + 0.5, f1 + 1.2] }, [f0, f1], [260, -60],
+    { fran: () => KR.RIT[0].spets }); }
+const RITNING_KLAR = S('06') - 0.25;
+
+// ---- boken: korten fälls upp när pärmen slås upp och ner när den stängs ----
+const OPPNA = S('02'), STANG = S('43'), FALL = fallning(U.satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });
+const BOKKORT = [...U.BAK, ...O.GARD];
+// sanden som rinner ner i gropen (rad 20): en sandfläck som växer över jorden
+const SANDFYLL = (() => { const w = 600, h = 260, c = duk(w, h), q = c.getContext('2d'); q.fillStyle = '#E8C77E'; q.beginPath(); q.ellipse(w / 2, h / 2, w / 2 - 6, h / 2 - 6, 0, 0, 7); q.fill();
+  q.fillStyle = '#F2D69A'; for (let i = 0; i < 40; i++) { q.beginPath(); q.arc(60 + ((i * 137) % 480), 40 + ((i * 71) % 180), 6, 0, 7); q.fill(); } return O.platt(tex(c), 0.36, SL[0], SL[1] - 0.02, 0.155, SIDA + 0.0022); })();
+// siffrorna 1–3 över fordonen vid staketet (rad 36)
+function siffra(n) { const c = duk(220, 260), x = c.getContext('2d'); x.font = 'bold 220px "Fredoka", "Comic Sans MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.lineJoin = 'round'; x.strokeStyle = '#FFF'; x.lineWidth = 26; x.strokeText(n, 110, 140); x.fillStyle = '#3a2a20'; x.fillText(n, 110, 140); return tex(c); }
+const NAMN = ['gravskopa', 'tippbil', 'kran'], F = O.FORDON;
+const SIFFROR = [1, 2, 3].map(i => O.kort(siffra(String(i)), 0.1, 0, 0, { flik: false }));
+const SAKER = [O.SAND, O.RUTSCH, O.SANDK, O.RUTSCHK, O.LYFT, O.KLUMP, ...O.HOG, ...NAMN.map(n => F[n].k), ...SIFFROR];
+FALL.upp(BOKKORT);
+for (const k of SAKER) { k.upp ??= OPPNA + 1.4; k.hog ??= 0.004; }
+
+// ---- leoparden: v2-riggen i bondgårdskläderna (080, 090) ----
+const L = await v2rigg('leoparden-lova'), FOT = L.FOTTER || 922, G = L.figur(512, FOT, 1, $('figurer'));
+{ const KL = '/assets/karaktarer/leoparden-lova/klader/lova-klader-lager.png', RO = { l: [380, 486], r: [555, 656] }, BX = 834;
+  const hal = ['l', 'r'].map(n => `M${RO[n][0]} ${BX} H${RO[n][1]} V1024 H${RO[n][0]} Z`).join(' ');
+  G.querySelector('.mage').insertAdjacentHTML('afterend', `<g class="klader"><clipPath id="kl-topp" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="M0 0 H1024 V1024 H0 Z ${hal}"/></clipPath>
+    <image href="${KL}" width="1024" height="1024" clip-path="url(#kl-topp)"/></g>`);
+  G.querySelector('.kropp').insertAdjacentHTML('beforebegin', ['l', 'r'].map(n => `<g class="byxben-${n}"><clipPath id="bx-${n}" clipPathUnits="userSpaceOnUse">
+    <rect x="${RO[n][0]}" y="790" width="${RO[n][1] - RO[n][0]}" height="234"/></clipPath><image href="${KL}" width="1024" height="1024" clip-path="url(#bx-${n})"/></g>`).join('')); }
+const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: 104, hojd: 0.335 }), { m: leo, BL, nick } = FIG;
+leo.name = 'leoparden';
+const B = n => L.blanda('neutral', n, 1), POSE = () => ({ ...L.POSE0, armar: [0, 0], fram: [0, 0], oron: [0, 0] });
+function ritaLeo(f, p) { L.rita(G, f, p); for (const n of ['l', 'r']) G.querySelector('.byxben-' + n).setAttribute('transform', G.querySelector('.leg-' + n).getAttribute('transform') || ''); }
+// vinkar: armen bakom kroppen men högt (080)
+function armUpp(f, p, i, k, grad) { const armar = [...p.armar]; armar[i] = lerp(armar[i], grad - (f.armar?.[i] || 0), k); return [f, { ...p, armar, fram: p.fram.map((v, j) => j === i ? v * (1 - k) : v) }]; }
+function vinkar(f, p, tl, d, i = 0, grad = 86) { if (tl < 0 || tl > d) return [f, p]; const k = mjuk(Math.min(tl / 0.5, (d - tl) / 0.5)), s = Math.sin(2 * PI * 1.3 * Math.max(0, tl - 0.25)); [f, p] = armUpp(f, p, i, k, grad + 13 * s); return [f, { ...p, luta: (p.luta || 0) + (i ? -1 : 1) * k * (2 + 2 * s) }]; }
+// pekar (visar fordonen var de ska jobba): en arm rakt ut åt sidan, bakom kroppen
+const pekar = (f, p, k, i) => armUpp(f, p, i, k, 92);
+
+// ---- leopardens plats: radernas [namn, x, z, y]; hon går mellan dem, klättrar upp på stegen (33, 40) och åker ner (34) ----
+const TOPP = [RK[0] + PLATTFORM[0], RK[1] - 0.012, PLATTFORM[1]], SANDPLATS = [-0.2, 0.12, 0.02], FOTEN = [RK[0] + STEGE[0], 0.13];
+const platsen = l => (l[3] || 0) > 0.05 ? TOPP : [l[1], l[2], l[3] || 0];   // storyboardens 'på stegen' (y 0,12) blir plattformen på v2
+const VAG = [];   // [start, slut, från [x, z, y], till [x, z, y], typ]
+{ let fore = null; for (const r of RAD) { const l = r.st.leo; if (!Array.isArray(l) || r.id === '43') continue; const till = platsen(l);
+    if (fore && Math.hypot(till[0] - fore[0], till[1] - fore[1]) + Math.abs(till[2] - fore[2]) > 0.02) {
+      if (r.id === '33' || r.id === '40') { const a = r.s + 0.2, b = a + 1.1; VAG.push([a, b, fore, [...FOTEN, 0], 'ga'], [b, b + 1.3, [...FOTEN, 0], till, 'klattra']); }
+      else if (r.id === '34') { const a = r.s + 0.1, b = M('34') + SANDEN; VAG.push([a, b, fore, till, 'aka']); }
+      else { const d = Math.hypot(till[0] - fore[0], till[1] - fore[1]); VAG.push([r.s + 0.05, r.s + 0.05 + Math.min(1.4, 0.35 + 2.2 * d), fore, till, fore[2] > 0.03 ? 'hopp' : 'ga']); } }
+    fore = till; } }
+function leoPlats(t) {   // [x, y, z, gång { k, dir, fas } | null]
+  for (const [a, b, f, g, typ] of VAG) { if (t < a || t > b) continue; const u = k01((t - a) / (b - a));
+    if (typ === 'ga') { const e = 0.6 * u + 0.4 * mjuk(u), d = Math.hypot(g[0] - f[0], g[1] - f[1]);
+      return [lerp(f[0], g[0], e), FIG.y + lerp(f[2], g[2], e), lerp(f[1], g[1], e), { k: bump(a, b, t, 0.18), dir: Math.sign(g[0] - f[0]) || 1, fas: 2 * Math.max(1, Math.round(d / 0.22)) * e / 2.4 }]; }
+    if (typ === 'klattra') { const steg = Math.floor(u * 4), w = u * 4 - steg, y = lerp(f[2], g[2], (steg + mjuk(w)) / 4);   // fyra steg upp, ett i taget
+      return [lerp(f[0], g[0], mjuk(u)), FIG.y + y, lerp(f[1], g[1], mjuk(u)), null]; }
+    if (typ === 'aka') { const e = u * u, KP = [[f[0], f[2]], ...KANAN.map(([x, y]) => [RK[0] + x, y - 0.01]), [g[0], g[2]]], i = Math.min(KP.length - 2, Math.floor(e * (KP.length - 1))), w = e * (KP.length - 1) - i;   // åker allt fortare ner längs kanan, landar i sanden
+      return [lerp(KP[i][0], KP[i + 1][0], w), FIG.y + lerp(KP[i][1], KP[i + 1][1], w), lerp(f[1], g[1], mjuk(e)), null]; }
+    if (typ === 'hopp') { const e = mjuk(u); return [lerp(f[0], g[0], e), FIG.y + lerp(f[2], g[2], e) + 0.06 * Math.sin(PI * u), lerp(f[1], g[1], e), null]; } }
+  let l = null; for (const r of RAD) { if (r.s > t) break; if (Array.isArray(r.st.leo)) l = r.st.leo; }
+  if (!l) return null; const q = platsen(l); return [q[0], FIG.y + q[2], q[1], null];
+}
+let GANG = null;
+const UTZ = 1.1, UTX = [1.7, 1.1, 0.5, 0];   // slutet framför boken (077, 080, 090)
+function utPos(t) { const e = t - STANG, i = UT_T.hopp.findLastIndex(a => e >= a), u = i < 0 ? 0 : k01((e - UT_T.hopp[i]) / 0.45); return [i < 0 ? UTX[0] : lerp(UTX[i], UTX[i + 1], mjuk(u)), i < 0 ? 0 : 0.06 * Math.sin(PI * u), UTZ]; }
+
+// jordklumpen (rad 14): faller på hatten på "duns" (0,9 s), ligger kvar, skakas av efter fnisset (2,6 s)
+const KLUMP_T = [S('14') + 0.55, S('14') + 0.9, S('14') + 3.0, S('14') + 3.4];
+function leoparden(t, r) {
+  const id = r.id, tl = t - r.s, n = Array.isArray(r.st.leo) ? r.st.leo[0] : 'glad', m0 = r.malin ? r.malin[0][1] : 0.3;
+  let f = B('glad'), p = POSE(); [f, p] = L.vila(f, p, t);
+  p = { ...p, armar: (p.armar || [0, 0]).map(v => v - 22), fram: p.fram || [0, 0], oron: p.oron || [0, 0], luta: (p.luta || 0) + 1.2 * Math.sin(t * 2 * PI / 2.6) };
+  const blick = (x, y, k = 1) => { f = { ...f, titt: [lerp(f.titt?.[0] || 0, x, k), lerp(f.titt?.[1] || 0, y, k)] }; };
+  const min = (m, k) => { f = L.blanda(f, m, /jatteglad|sover/.test(m) ? mjuk(k * 2 - 0.5) : k); };
+  if (GANG && GANG.k > 0.01) { const [, ps] = L.steg(GANG.fas, 1.1 * GANG.k, GANG.dir * GANG.k); p = { ...p, ben: ps.ben, benY: ps.benY, lyft: ps.lyft, luta: (p.luta || 0) + (ps.luta || 0) * 0.5, rikt: 0.35 * GANG.dir * GANG.k };
+    p.armar = p.armar.map((v, i) => lerp(v, ps.armar?.[i] ?? v, GANG.k * 0.7)); }
+  switch (n) {
+    case 'hej':
+      if (id === '11' || id === '19' || id === '29') { const k = bump(r.s + 0.2, slut(id) - 0.2, t, 0.3); [f, p] = pekar(f, p, k, 1); min('jatteglad', 0.5 * k); blick(-10, 3, k); }   // visar fordonet var det ska jobba (åt vänster)
+      else [f, p] = vinkar(f, p, tl - m0, id === '42' ? 3.0 : 2.6, 0, id === '42' ? 110 : 86);
+      if (id === '35') { const s = Math.sin(t * 2 * PI * 2.2) * bump(r.s + 0.5, slut(id) - 0.1, t, 0.2); p.armar = p.armar.map((v, i) => v + (i ? -1 : 1) * 14 * s); min('jatteglad', 0.8); }
+      break;
+    case 'glad': min('jatteglad', bump(r.s + 0.2, slut(id), t, 0.2)); if (id === '04' || id === '38') [f, p] = nick(f, p, t - M(id) - L_(id) - 0.1); break;
+    case 'star': break;
+    case 'oj': { const k = mjuk((t - KLUMP_T[1]) / 0.15), fn = bump(KLUMP_T[1] + 1.6, KLUMP_T[3], t, 0.2); min('forvanad', k * (1 - fn)); min('jatteglad', fn); blick(0, -8, k * (1 - fn));
+      p.luta += 8 * Math.sin((t - KLUMP_T[2]) * 2 * PI * 3) * bump(KLUMP_T[2], KLUMP_T[3], t, 0.08); break; }   // skakar av klumpen
+    case 'undrar': min('nyfiken', 1); p.luta += 5; if (id === '23') blick(-9, 4); break;
+    case 'vand': { const k = mjuk((tl - 0.4) / 0.4); p.rikt = -0.35 * k; blick(-12, 0, k); min('nyfiken', k); p.oron = p.oron.map(v => v + 0.4 * k); break; }   // lyssnar åt vänster
+    case 'ga': { const k = mjuk((tl - 0.4) / 0.4); p.rikt = 0.35 * k; blick(12, 0, k); min('nyfiken', k); p.oron = p.oron.map(v => v + 0.4 * k); break; }    // lyssnar åt höger
+  }
+  if (/^(09|17|25)$/.test(id)) { min('nyfiken', 0.6); blick(id === '09' ? -12 : 12, -2); }   // gisspausen: hon tittar mot delen vid kanten
+  const sk = v => +(v > 0.5); if (f.glad != null) f = { ...f, glad: Array.isArray(f.glad) ? f.glad.map(sk) : sk(f.glad) };
+  return [renaOgon(BL, f, t), p];
+}
+
+// ---- fordonen ----
+// kör: mjuk start, lugn fart, stannar mjukt med en liten gungning; dx från/till
+const kor = (t, a, b) => 1 - (1 - k01((t - a) / (b - a))) ** 2.2;
+const backa = (t, a, b) => mjuk(k01((t - a) / (b - a)));
+const gung = (t, b) => 0.006 * Math.sin(PI * k01((t - b) / 0.35)) * (t > b ? 1 : 0);
+// grävtagen: g = [ner, upp full, töm] i scenens tid. Skopan går ner, fylls, lyfts och tömmer på högen bakom gropen
+const TAGEN = [['13', M('13'), GRAV], ['13b', M('13b', '13'), GRAV], ['14', S('14') - 0.05, [0.0, 0.3, 0.55]]].map(([id, a, g]) => ({ id, g: g.map(x => a + x) }));
+function gravPose(t) {
+  for (const { g: [g0, g1, g2] } of TAGEN) { if (t < g0 - 0.5 || t > g2 + 1.1) continue;
+    return { arm: nyckel([[g0 - 0.5, 0], [g0 + 0.05, -12], [g1 - 0.15, -12], [g1 + 0.35, 10], [g2, 10], [g2 + 1.1, 0]], t),
+      skopa: nyckel([[g0 - 0.5, 0], [g0 + 0.05, -6], [g1 - 0.15, 24], [g2, 24], [g2 + 0.3, -30], [g2 + 1.1, 0]], t) }; }
+  return { arm: 0, skopa: 0 };
+}
+const grop = t => TAGEN.filter(T => t >= T.g[1] - 0.15).length, hogN = t => TAGEN.filter(T => t >= T.g[2] + 0.3).length;
+const TIPP = M('20') + 0.05, SAND_IN = [TIPP + 0.45, TIPP + 2.2], SANDLADA = S('21') + 0.3;
+// kranens x så att kroken hänger över mal (som storyboardens KR)
+const kranX = (mal, pose) => mal - F.kran.krok(0, { bom: 0, ned: 0, ...pose })[0];
+const NER = (pose) => (F.kran.krok(0, { bom: 0, ...pose, ned: 0 })[1] - SIDA - RACKE[1]) / (0.3 / 1130);   // kroken ner till räckets topp
+const K27 = { bom: 95 }, X27 = kranX(RV[0] + RACKE[0], K27), N27 = NER(K27), K28 = { bom: 78 };
+const X29a = kranX(-0.12 + RACKE[0], K28), X29b = kranX(RK[0] + RACKE[0], K28), N30 = NER(K28);
+const ST = n => ({ x: STAKETPLATS[n][0], z: STAKETPLATS[n][1] });
+function fordon(t, r) {   // { namn: { x, z, pose, kant, dy } | null }
+  const id = r.id, s = r.st, o = {}, tl = t - r.s, iRad = (...ids) => ids.includes(id);
+  // grävskopan
+  { let g = null;
+    if (iRad('09')) g = { x: -MWH + 0.04, z: 0.05, kant: 'v', pose: { arm: -8 + 4 * Math.sin(t * 3), skopa: 10 + 12 * Math.max(0, Math.sin(t * 4.2)) } };
+    else if (iRad('10')) { const u = kor(t, r.s + 0.2, r.s + 2.3); g = { x: lerp(-MWH - 0.25, -0.62, u), z: lerp(0.05, 0.03, u), kant: 'v', pose: {}, dy: gung(t, r.s + 2.3) }; }
+    else if (iRad('11', '12', '13', '13b', '14')) g = { x: -0.62, z: 0.03, pose: iRad('12') ? { skopa: 18 * bump(r.s + 0.2, r.s + 1.4, t, 0.3) } : gravPose(t) };
+    else if (iRad('15')) { const u = backa(t, r.s + 0.8, r.s + 3.0); g = { x: lerp(-0.62, ST('gravskopa').x, u), z: lerp(0.03, ST('gravskopa').z, u), pose: {} }; }
+    else if (s.gravskopa === 'staket') g = { ...ST('gravskopa'), pose: {} };
+    o.gravskopa = g; }
+  // tippbilen
+  { let g = null;
+    if (iRad('17')) g = { x: MWH - 0.1, z: 0.05, kant: 'h', pose: { flak: 3 + 3 * Math.sin(t * 3.4) } };
+    else if (iRad('18')) { const u = kor(t, r.s + 0.2, r.s + 2.3); g = { x: lerp(MWH + 0.3, 0.14, u), z: lerp(0.05, -0.02, u), kant: 'h', pose: {}, dy: gung(t, r.s + 2.3) }; }
+    else if (iRad('19')) g = { x: lerp(0.14, -0.03, backa(t, r.s + 0.3, r.s + 2.1)), z: -0.02, pose: {} };
+    else if (iRad('20')) g = { x: -0.03, z: -0.02, pose: { flak: 40 * mjuk((t - TIPP) / 0.7), sand: t > SAND_IN[0] - 0.2 && t < SAND_IN[1] + 0.2 } };
+    else if (iRad('21')) g = { x: -0.03, z: -0.02, pose: { flak: 40 * (1 - mjuk((tl - 0.6) / 1.2)) } };
+    else if (iRad('22')) { const u = kor(t, r.s + 0.8, r.s + 3.0); g = { x: lerp(-0.03, ST('tippbil').x, u), z: lerp(-0.02, ST('tippbil').z, u), pose: {} }; }
+    else if (s.tippbil === 'staket') g = { ...ST('tippbil'), pose: {} };
+    o.tippbil = g; }
+  // kranen
+  { let g = null;
+    if (iRad('25')) g = { x: MWH + 0.06, z: 0, kant: 'h', pose: { bom: 100 + 5 * Math.sin(t * 1.3), ned: 120 + 25 * Math.sin(t * 2.1) } };
+    else if (iRad('26')) { const u = kor(t, r.s + 0.2, r.s + 2.3); g = { x: lerp(MWH + 0.45, 0.93, u), z: lerp(0, -0.05, u), kant: 'h', pose: { bom: 0 }, dy: gung(t, r.s + 2.3) }; }
+    else if (iRad('27')) { const u = mjuk((tl - 0.1) / 1.6); g = { x: lerp(0.93, X27, u), z: -0.05, pose: { bom: 95 * u, ned: N27 * mjuk((tl - 1.7) / 1.0) } }; }
+    else if (iRad('28')) { const u = mjuk((tl - 0.4) / 1.8); g = { x: X27, z: -0.05, pose: { bom: lerp(95, 78, u), ned: lerp(N27, 0, u) } }; }
+    else if (iRad('29')) { const x = tl < 1.6 ? lerp(X27, X29a, mjuk((tl - 0.2) / 1.4)) : lerp(X29a, X29b, mjuk((tl - 1.9) / 1.1)); g = { x, z: -0.05, pose: { bom: 78, ned: 6 * Math.sin(t * 3) } }; }
+    else if (iRad('30')) g = { x: X29b, z: -0.05, pose: { bom: 78, ned: N30 * mjuk((t - M('30') - 0.0) / 0.9) } };
+    else if (iRad('31')) { const u = kor(t, r.s + 0.9, r.s + 3.0), up = mjuk((tl - 0.05) / 0.6); g = { x: lerp(X29b, ST('kran').x, u), z: lerp(-0.05, ST('kran').z, u), pose: { bom: 78 * (1 - u), ned: N30 * (1 - up) } }; }
+    else if (s.kran === 'staket') g = { ...ST('kran'), pose: {} };
+    o.kran = g; }
+  // tutet och hej då vid staketet: fordonet hoppar till på sitt ord och rör sin del
+  const ord = iRad('36') ? TAL.map(x => M('36') + x) : iRad('41') ? HEJDA.map(x => M('41') + x) : null;
+  if (ord) NAMN.forEach((n, i) => { const g = o[n]; if (!g) return; const k = bump(ord[i], ord[i] + 0.9, t, 0.2), h = Math.sin(PI * k01((t - ord[i]) / 0.3));
+    g.dy = (g.dy || 0) + 0.012 * h; g.pose = n === 'gravskopa' ? { skopa: 22 * k } : n === 'tippbil' ? { flak: 12 * k } : { bom: 12 * k }; });
+  return o;
+}
+// rutschkanan: på gräset (23–27), i kroken (27–30), på ritningen (31–)
+function rutschPlats(t) {   // [x, y, z] för LYFT, eller null
+  const kp = F.kran.k.m.visible ? F.kran.krok(F.kran.k.x, F.kran.nu || {}) : null;
+  if (t < S('23') || t >= S('31')) return null;
+  const fast = t >= S('27') + 2.7;
+  if (!fast || !kp) return [RV[0], SIDA, RV[1]];
+  const z = lerp(RV[1], RK[1], mjuk((t - S('29') - 0.2) / 2.6));
+  return [kp[0] - RACKE[0], Math.max(SIDA, kp[1] - RACKE[1]), z];
+}
+
+// ---- dammtussar (Sanna 2026-12-17 "make it more visually stunning"): damm vid hjulen när fordonen kör och stannar, jord när skopan gräver och
+// tömmer, sand när flaket tippar och när leoparden landar i sandlådan. Varje tuss står kvar där den föddes, växer och tonas bort ----
+const TUSS = (() => { const c = duk(256, 256), x = c.getContext('2d'); x.fillStyle = '#fff'; for (const [cx, cy, r] of [[100, 150, 70], [160, 140, 66], [128, 100, 64], [130, 160, 68]]) { x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); }
+  const g = x.createRadialGradient(128, 128, 30, 128, 128, 128); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.45)'); x.globalCompositeOperation = 'destination-out'; x.fillStyle = g; x.fillRect(0, 0, 256, 256); return tex(c); })();
+const POOL = Array.from({ length: 24 }, () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: TUSS, transparent: true, depthWrite: false })); m.visible = false; m.name = 'tuss'; scen.add(m); return m; });
+const FARG = { damm: '#EADFC6', jord: '#A97E58', sand: '#F0D896' };
+const TUSSAR = [];   // [t0, x, y, z, storlek, liv, färg, dx]
+const tuss = (t0, x, y, z, st, liv, farg, dx = 0) => { if (Math.abs(x) < MWH - 0.05) TUSSAR.push([t0, x, y, z, st, liv, farg, dx]); };
+const KORNING = [['gravskopa', '10', 0.2, 2.3], ['gravskopa', '15', 0.8, 3.0], ['tippbil', '18', 0.2, 2.3], ['tippbil', '19', 0.3, 2.1], ['tippbil', '22', 0.8, 3.0],
+  ['kran', '26', 0.2, 2.3], ['kran', '27', 0.1, 1.7], ['kran', '29', 0.2, 1.6], ['kran', '29', 1.9, 3.0], ['kran', '31', 0.9, 3.0]];
+for (const [n, id, a0, b0] of KORNING) { const a = S(id) + a0, b = S(id) + b0, pos = t => fordon(t, rad(t))[n];
+  const hjul = (t, i) => { const g = pos(t), w = F[n].rigg.hjul.at(i), [x, y] = F[n].varld(g.x, [w.cx, w.cy + w.r]); return [x, y, g.z + 0.02]; };
+  for (let t = a + 0.15; t < b - 0.1; t += 0.28) { const g0 = pos(t - 0.05), g1 = pos(t + 0.05), bak = g1.x > g0.x ? 0 : -1; const [x, , z] = hjul(t, bak); tuss(t, x, SIDA + 0.01, z, 0.035, 0.9, 'damm', (g1.x > g0.x ? -1 : 1) * 0.03); }
+  for (const i of [0, -1]) { const [x, , z] = hjul(b, i); tuss(b - 0.05, x, SIDA + 0.012, z, 0.05, 1.1, 'damm', i ? 0.03 : -0.03); } }
+for (const T of TAGEN) { tuss(T.g[0] + 0.1, SL[0] - 0.02, SIDA + 0.015, SL[1] - 0.01, 0.05, 0.9, 'jord', -0.02); tuss(T.g[0] + 0.2, SL[0] + 0.04, SIDA + 0.012, SL[1] - 0.005, 0.04, 0.8, 'jord', 0.02);
+  tuss(T.g[2] + 0.3, HOGX, SIDA + 0.03, HOGZ + 0.01, 0.06, 1.0, 'jord'); }
+for (const d of [0, 0.5, 1.0]) tuss(SAND_IN[0] + d, SL[0] + 0.05 - 0.05 * d, SIDA + 0.02, SL[1], 0.06, 1.1, 'sand', -0.02);
+tuss(M('30') + 0.85, RK[0] - 0.1, SIDA + 0.01, RK[1] + 0.02, 0.06, 1.1, 'damm', -0.03); tuss(M('30') + 0.85, RK[0] + 0.12, SIDA + 0.01, RK[1] + 0.02, 0.06, 1.1, 'damm', 0.03);
+for (const [i, dx] of [[0, -0.04], [1, 0.03], [2, 0]]) tuss(M('34') + SANDEN + 0.03 * i, SANDPLATS[0] + dx, SIDA + 0.03, SANDPLATS[1] + 0.01, 0.07, 1.0, 'sand', dx);
+function tussarna(t) { let j = 0;
+  for (const [t0, x, y, z, st, liv, farg, dx] of TUSSAR) { const u = (t - t0) / liv; if (u < 0 || u > 1 || j >= POOL.length) continue; const m = POOL[j++];
+    m.visible = true; m.material.color.set(FARG[farg]); m.material.opacity = 0.85 * Math.sin(PI * Math.min(1, u * 3)) * (1 - mjuk((u - 0.45) / 0.55));
+    m.position.set(x + dx * mjuk(u), y + 0.05 * st / 0.05 * (1 - (1 - u) ** 2), z); m.scale.setScalar(st * (0.5 + 0.9 * (1 - (1 - u) ** 2))); m.rotation.z = 0.6 * u + x * 10; }
+  for (; j < POOL.length; j++) POOL[j].visible = false; }
+
+// ---- en bildruta ----
+FALL.ner([...BOKKORT, ...SAKER, FIG]);
+const Y0 = Object.fromEntries(NAMN.map(n => [n, F[n].k.y]));
+async function bildruta(t) {
+  FALL.parm(t);
+  const r = rad(t), s = r.st, u = t > OPPNA && t < STANG + 3;
+  for (const k of [...BOKKORT, ...SAKER]) { const e = FALL.e(k, t); vik(k, e); if (k.flik) k.flik.visible = e > 0.6; }
+  // fordonen
+  const FO = u ? fordon(t, r) : {};
+  for (const n of NAMN) { const g = FO[n], e = FALL.e(F[n].k, t); if (g) { const i = NAMN.indexOf(n), b = ((t + 1.7 * i) % (3.4 + 0.9 * i)) < 0.15 || ((t + 1.7 * i + 0.4) % (7.9 + i)) < 0.13;   // fordonen lever när de står: blinkar och andas svagt
+    g.pose = { ...g.pose, hjul: g.x / F[n].R, blunda: b }; g.dy = (g.dy || 0) + 0.0025 * Math.sin(2 * PI * (t / (2.6 + 0.3 * i) + 0.3 * i)); } F[n].satt(g && e > 0.01 ? g : null); if (g) { F[n].nu = { ...g.pose }; vik(F[n].k, e); F[n].k.m.position.y += g.dy || 0; } }
+  // gropen, jordhögen och sanden
+  const ng = u && t < SANDLADA + 0.5 ? grop(t) : 0, nh = u ? hogN(t) : 0;
+  O.GROP.forEach((m, i) => { m.visible = ng === i + 1; });
+  O.HOG.forEach((k, i) => { syns(k, nh === i + 1); if (nh === i + 1) { const a = TAGEN[i].g[2] + 0.3, q = Math.exp(-6 * (t - a)) * Math.sin(PI * k01((t - a) / 0.45)); k.m.scale.set(1 + 0.1 * q, 1 - 0.2 * q, 1); } });
+  { const f = k01((t - SAND_IN[0]) / (SAND_IN[1] - SAND_IN[0])); SANDFYLL.visible = u && f > 0 && t < SANDLADA + 0.5; SANDFYLL.scale.set(0.3 + 0.7 * mjuk(f), 0.3 + 0.7 * mjuk(f), 1); }
+  // ritningen och lekplatsen
+  const ritn = t >= RITNING_KLAR && t < STANG + 3;
+  syns(O.SANDK, ritn && t < SANDLADA + 0.2); syns(O.RUTSCHK, ritn && t < S('31') + 0.1);
+  syns(O.SAND, t >= SANDLADA && t < STANG + 3); if (t >= SANDLADA && t < STANG) vik(O.SAND, reser((t - SANDLADA) / 0.45));
+  syns(O.RUTSCH, t >= S('31') && t < STANG + 3);
+  { const p = rutschPlats(t); O.LYFT.m.visible = !!p; if (p) O.LYFT.m.position.set(...p); }
+  // siffrorna över fordonen (rad 36)
+  SIFFROR.forEach((k, i) => { const a = M('36') + TAL[i], on = r.id === '36' && t >= a; syns(k, on); if (!on) return; const [x, z] = STAKETPLATS[NAMN[i]];
+    const q = reser((t - a) / 0.35); k.m.position.set(x + (i === 0 ? 0.12 : 0), SIDA + 0.42, z + 0.12); k.m.scale.setScalar(Math.max(0.01, q)); });
+  // leoparden
+  const utanfor = t >= STANG + UT_T.hopp[0] - 0.02;
+  leo.scale.setScalar(1); GANG = null;
+  if (utanfor) { vik(FIG, 1); const [x, y, z] = utPos(t); leo.position.set(x, 0.002 + y, z); leo.visible = true; }
+  else { const lp = u && t >= S('03') ? leoPlats(t) : null; leo.visible = !!lp;
+    if (lp) { const [x, y, z, g] = lp, upp = t < S('03') + 0.5 ? reser((t - S('03')) / 0.45) : 1; vik(FIG, FALL.e(FIG, t, upp)); leo.position.set(x, leo.position.y - FIG.y + y, z); GANG = g; } }
+  // klumpen på hatten
+  { const [a, b, c, d] = KLUMP_T, on = t >= a && t < d && leo.visible; O.KLUMP.m.visible = on;
+    if (on) { const hx = leo.position.x + 0.01, hy = leo.position.y + 0.335, hz = leo.position.z + 0.004, w = k01((t - a) / (b - a)), ut = k01((t - c) / (d - c));
+      O.KLUMP.m.position.set(hx + 0.12 * ut, hy + 0.3 * (1 - w * w) - 0.3 * ut * ut, hz); O.KLUMP.m.rotation.z = 2 * ut; } }
+  if (leo.visible) {
+    let [f, p] = utanfor ? [B('glad'), POSE()] : leoparden(t, r);
+    if (utanfor && t >= STANG + UT_T.vink) { const d = UT_T.vinkD, tl2 = t - STANG - UT_T.vink; f = L.blanda(f, 'jatteglad', bump(0, d, tl2, 0.3)); [f, p] = vinkar(f, p, tl2, d); }
+    ritaLeo(f, p); await FIG.textur(t);
+  }
+  tussarna(u ? t : -9);
+  scen.updateMatrixWorld(true);
+  $('ov').innerHTML = KR.rita(t) + KR.glimt(t, S('06') + 0.1, v3(RK[0] - 0.15, SIDA + 0.15, RK[1]), 140, 5) + KR.glimt(t, SANDLADA, v3(SL[0], SIDA + 0.08, SL[1]), 90, 4)
+    + KR.glimt(t, M('30') + L_('30') + 0.2, v3(RK[0], SIDA + 0.18, RK[1]), 110, 4) + KR.glimt(t, S('32') + 0.1, v3(-0.1, SIDA + 0.15, 0.1), 160, 5);
+  DOF.fokus(KAM.aktiv(t)); DOF.komp.render();
+}
+
+// ---- kameran: storyboardens vyer, glid mellan närliggande vyer, klipp när platsen byts ----
+U.satt(2); scen.updateMatrixWorld(true);
+const KAM = kamera(cam, O.VY, { fovGlid: true, lyft: () => 0, blur: n => /nara|gropen/.test(n) ? 0.006 : /halv|rutsch|ritar/.test(n) ? 0.005 : 0.003 }), { vy, glid } = KAM;
+const GLID = { '32': [0, 1.4], '40': [0, 1.2], '07': [0, 1.0] };
+let forra = '';
+for (const r of RAD) {
+  const namn = r.st.vy, g = Array.isArray(r.st.leo) ? r.st.leo[1] : 0, key = namn + (/halv|nara/.test(namn) ? g : '');
+  if (r.id === '01') { KAM.oppning(r.s, S('02') + 0.6, 'hel'); forra = 'hel'; continue; }
+  if (r.id === '02') continue;
+  if (r.id === '43') {   // 080:s och 090:s slut: pärmen slår igen, kameran sänks till bordet framför boken, leoparden skuttar in och vinkar, kritirisen
+    KAM.stangning(r.s); const V = KAM.VYER, f = V.at(-1), P_ = [0, 0, UTZ], mal = v3(0, 0.19, UTZ), L1 = lage(v3(0, 0.245, UTZ + 0.95), mal, P_), [p0, m0] = fran3(f.till, KAM.platser[f.mot]);
+    V.push({ ...f, t: r.s + SLUTET.ut, fran: f.till, till: f.till, rorelse: 'hold' }); KAM.platser.pUt = P_;
+    V.push({ t: r.s + UT_T.ner, mot: 'pUt', fran: lage(p0, paZ(p0, m0, UTZ), P_), till: L1, fov: f.fov, mal, blur: 0.006, rorelse: 'glid' });
+    V.push({ t: r.s + UT_T.landa, mot: 'pUt', fran: L1, till: skjut(L1), fov: f.fov, mal, blur: 0.006, rorelse: 'push' });
+    KAM.irisVid(r.s + UT_T.iris, mal); continue; }
+  if (key === forra) continue; forra = key;
+  if (GLID[r.id]) glid(r.s + GLID[r.id][0], GLID[r.id][1], namn, g); else vy(r.s, namn, g);
+}
+
+// ---- ljudet: filerna jämnade som i animatiken (nivaer.json); radljud med ett fjärde fält { langd, fade } (motorerna) tonas ut ----
+const VOL = f => 0.7 * (NIV[f] ?? 1) / 0.4;
+const TONADE = RAD.flatMap(r => (r.ljud || []).filter(l => l[3]).map(([f, o, v, x]) => ({ t: r.s + o, fil: `assets/ljud/effekter/${f}.m4a`, vol: VOL(f) * v / 0.7, ...x })));
+starta({ ...RD, RAD: RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => !l[3]) })) }, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: VOL, matta: MATTA, RIT: KR.RIT, extra: TONADE });

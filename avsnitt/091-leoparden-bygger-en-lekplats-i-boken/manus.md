@@ -1,4 +1,4 @@
-# Avsnitt 091 – Leoparden bygger en lekplats i boken (plan)
+# Avsnitt 091 – Leoparden bygger en lekplats i boken
 
 Piloten för **Kritans fordon** ([`format/kritans-fordon.md`](../../format/kritans-fordon.md)), en bok i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)). Ett uppslag, leoparden och tre fordon som statister. Ingen sång.
 
@@ -8,12 +8,12 @@ Idé: Sanna 2026-12-17 (*"kan man komma på ett nytt recept som är typ om fordo
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | ⏳ föreslaget 2026-12-17 | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | fordonen valda (tagning 3) och riggade 2026-12-17, stillbilderna P1–P3 väntar på Sanna | [bildlista.md](bildlista.md), `grind2/rorelseprov.mp4`, `grind2/stillbilder.jpg` |
-| 3 · Röst | ⏳ 2026-12-17: hela manuset i en tagning (Eleven v4, 80 s), delad i 37 filer, väntar på Sanna | [`ljud/provlyssna-091-rost.m4a`](ljud/provlyssna-091-rost.m4a), `assets/ljud/roster/leoparden-bygger-en-lekplats-i-boken/`, tagningen i `produktion/ljud-original/roster/leoparden-bygger-en-lekplats-i-boken/` |
-| 4 · Ljud | ⏳ 2026-12-17: inga nya ljud, allt ur ljudbanken; motorerna föreslagna ur bussen, brandbilen och brum, väntar på Sanna | [`ljud/provlyssna-091-ljud.m4a`](ljud/provlyssna-091-ljud.m4a) + `.txt` |
-| 5 · Animatik | ⏳ 2026-12-17: 44 bilder, 3:15.5, med rösten och ljuden från grind 3–4; fordonen riggade i sina poser med ögon och mun; rutschkanan speglad, väntar på Sanna | [storyboard/animatik.mp4](storyboard/animatik.mp4), [kontaktark](storyboard/kontaktark.jpg) |
-| 6 · Scenen | inte börjad | – |
+| 1 · Manus | ✅ godkänt 2026-12-17 (*"Godkänn, bygg scenen"*) | den här filen, [`rost.txt`](rost.txt) |
+| 2 · Rekvisita | ✅ godkänt 2026-12-17: fordonen (tagning 3), riggade, stillbilderna P1–P3 | [bildlista.md](bildlista.md), `grind2/rorelseprov.mp4`, `grind2/stillbilder.jpg` |
+| 3 · Röst | ✅ godkänt 2026-12-17: hela manuset i en tagning (Eleven v4, 80 s), delad i 37 filer | [`ljud/provlyssna-091-rost.m4a`](ljud/provlyssna-091-rost.m4a), `assets/ljud/roster/leoparden-bygger-en-lekplats-i-boken/`, tagningen i `produktion/ljud-original/roster/leoparden-bygger-en-lekplats-i-boken/` |
+| 4 · Ljud | ✅ godkänt 2026-12-17: inga nya ljud, allt ur ljudbanken; motorerna ur bussen, brandbilen och brum | [`ljud/provlyssna-091-ljud.m4a`](ljud/provlyssna-091-ljud.m4a) + `.txt` |
+| 5 · Animatik | ✅ godkänd 2026-12-17: 44 bilder, 3:15.5, med rösten och ljuden från grind 3–4 | [storyboard/animatik.mp4](storyboard/animatik.mp4), [kontaktark](storyboard/kontaktark.jpg) |
+| 6 · Scenen | 6a påbörjad 2026-12-17: `scener/boken/`, en stillbild per rad | [stillbilder-6a.jpg](stillbilder-6a.jpg) |
 
 ## Kort
 

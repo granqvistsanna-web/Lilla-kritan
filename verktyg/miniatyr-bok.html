@@ -21,6 +21,8 @@
   .titel { position: absolute; left: 44px; bottom: 168px; color: #fff; z-index: 2; }
   .titel b { display: block; font-weight: 700; font-size: 186px; line-height: .95; }
   .lar { position: absolute; left: 40px; top: 32px; font-size: 68px; font-weight: 700; line-height: 1; padding: 12px 32px 18px; border-radius: 60px; background: #FFD43B; color: #3A2414; border: 7px solid #fff; box-shadow: 0 8px 14px rgba(0,0,0,.2); white-space: nowrap; z-index: 3; }
+  .ak { position: relative; display: inline-block; } .ak::after { content: ''; position: absolute; left: 50%; top: var(--ay); background: #fff; filter: drop-shadow(0 6px 0 var(--sk)); }
+  .ak.a::after { width: .075em; height: .17em; margin-left: -.03em; border-radius: .05em; transform: rotate(32deg); } .ak.d::after { width: .105em; height: .105em; margin-left: -.052em; border-radius: 50%; }
   .svans { position: relative; } .svans svg { position: absolute; right: .1em; bottom: -.03em; width: .24em; height: .3em; overflow: visible; filter: drop-shadow(0 6px 0 var(--sk)); }
 </style>
 <body>
@@ -65,6 +67,7 @@
       lar: 'Lär dig om vintern', ord: 'Hitta<br>vanten', stor: 165,
       sak: [{ bild: '/avsnitt/066-kaninen-och-vanten-i-boken/thumbnail/gren.png', h: 240, x: 1125, y: 380 },
             { bild: '/assets/rekvisita/tumvantar-rosa/cut/tumvante-rosa-1.png', h: 235, x: 1135, y: 420, vrid: 172, fram: 1 }],
+      pl: { lar: 'Poznaj zimę', ord: 'Szukamy<br>rękawiczki', stor: 98 },   // polska 2026-12-17 (Mała Kredka)
       en: { lar: 'Learn About Winter', ord: 'Find the<br>Mitten', stor: 150 } },   // engelska 5/12
     // 068: samma mus och årstid som 065, så titeln och märket är moroten (som 066) och musen står bredvid den stora moroten (engelska 5/12).
     { id: '068', arstid: 'var', ut: 'avsnitt/068-musen-och-moroten-i-boken/thumbnail', hjalte: '/avsnitt/065-varen-i-boken/thumbnail/hjalte-klipp.png', hojd: 610, x: 1010, y: 692,
@@ -80,27 +83,32 @@
     { id: '069', arstid: 'host', ut: 'avsnitt/069-raven-och-applena-i-boken/thumbnail', hojd: 620, x: 1000, y: 700,
       lar: 'Lär dig om hösten', ord: 'Äpplena', marke: '/assets/rekvisita/applet-rott/cut/applet-rott-v3.png', vrid: -12,
       sak: [{ bild: '/assets/rekvisita/applet-rott/cut/applet-rott-v3.png', h: 130, x: 730, y: 705, vrid: -10, fram: 1 }, { bild: '/assets/rekvisita/applet-rott/cut/applet-rott-v3.png', h: 115, x: 830, y: 708, vrid: 14, fram: 1 }],
+      pl: { lar: 'Pory roku', ord: 'Jabłka' },   // polska 2026-12-17 (Mała Kredka)
       en: { lar: 'Learn About Fall', ord: 'Apples' } },
     // 072 (ny 13/12, Sanna "more clear"): som 066, titeln säger vad som händer och bilden visar det: kaninen åker skridskor på isen (thumbnail/hjalte-skridskor.mjs). Inget märke. is: isfläcken under skridskorna.
     { id: '072', arstid: 'vinter', ut: 'avsnitt/072-kaninen-och-isen-i-boken/thumbnail', hjalte: '/avsnitt/072-kaninen-och-isen-i-boken/thumbnail/hjalte-skridskor.png', hojd: 640, x: 985, y: 702, utanSno: [1, 2, 10], is: 1,
       lar: 'Lär dig om vintern', ord: 'Åka<br>skridskor', stor: 142,
+      pl: { lar: 'Poznaj zimę', ord: 'Jazda<br>na łyżwach', stor: 120 },   // polska 2026-12-17 (Mała Kredka)
       en: { lar: 'Learn About Winter', ord: 'Ice<br>Skating', stor: 165 } },   // engelska 12/12
     // 073: samma kanin och årstid som 064/066/072, kvällsboken, så titeln och märket är stjärnorna (2026-12-08); 064:s kanin bredvid den glada månen.
     { id: '073', arstid: 'vinter', ut: 'avsnitt/073-kaninen-och-stjarnorna-i-boken/thumbnail', hjalte: '/avsnitt/064-vintern-i-boken/thumbnail/hjalte-klipp.png', hojd: 580, x: 1040, y: 700,
       lar: 'Lär dig om vintern', ord: 'Stjärnorna', stor: 140, marke: '/assets/rekvisita/stjarna-gul/cut/stjarna-gul.png', vrid: -10,
       sak: { bild: '/assets/rekvisita/manen/cut/manen-ansikte-glad.png', h: 200, x: 830, y: 260 },
+      pl: { lar: 'Poznaj zimę', ord: 'Gwiazdki' },   // polska 2026-12-17 (Mała Kredka)
       en: { lar: 'Learn About Winter', ord: 'Stars', stor: 170 } },   // engelska 12/12
     // Bondgårdsböckerna 075–077 och 080 (omgjorda 2026-12-13, Sanna: "mix up thumbnails so they feel a bit more farm themed"; alla fyra godkända samma dag): gård, leoparden i hatt och snickarbyxor, och bilden visar det titeln säger.
     { id: '075', arstid: 'sommar', gard: 1, ut: 'avsnitt/075-leoparden-matar-djuren-i-boken/thumbnail', hjalte: '/avsnitt/075-leoparden-matar-djuren-i-boken/thumbnail/hjalte-gard.png', hojd: 510, x: 925, y: 690,
       lar: 'Lär dig vad djuren säger', ord: 'Mata<br>djuren', stor: 150,
       sak: [{ bild: RK + 'ladugard/cut/ladugard.png', h: 400, x: 1130, y: 530 }, { bild: PB + 'staket.png', h: 92, x: 95, y: 690 }, { bild: PB + 'staket.png', h: 92, x: 245, y: 687 },
             { bild: GD + 'gris.png', h: 190, x: 625, y: 704, fram: 1 }, { bild: RK + 'hotuss/cut/hotuss.png', h: 150, x: 1165, y: 712, fram: 1 }],
+      pl: { lar: 'Na wsi', ord: 'Karmimy<br>zwierzątka', stor: 100 },   // polska 2026-12-17 (Mała Kredka)
       en: { lar: 'Learn Animal Sounds', ord: 'Feed the<br>Animals', stor: 132 },
       de: { lar: 'Auf dem Bauernhof', ord: 'Tiere<br>füttern', stor: 140 } },
     { id: '076', arstid: 'sommar', gard: 1, ut: 'avsnitt/076-leoparden-halsar-pa-djuren-i-boken/thumbnail', hjalte: '/avsnitt/076-leoparden-halsar-pa-djuren-i-boken/thumbnail/hjalte-gard.png', hojd: 460, x: 830, y: 700,
       lar: 'Lär dig om bondgården', ord: 'Djuren<br>på gården', stor: 124,
       sak: [{ bild: K76 + 'hast.png', h: 530, x: 1135, y: 655 }, { bild: PB + 'staket.png', h: 92, x: 95, y: 690 }, { bild: PB + 'staket.png', h: 92, x: 245, y: 687 },
             { bild: K76 + 'kattunge-orange.png', h: 150, x: 500, y: 704, fram: 1 }],
+      pl: { lar: 'Na wsi', ord: 'Zwierzątka<br>na wsi', stor: 104 },   // polska 2026-12-17 (Mała Kredka)
       en: { lar: 'Learn About the Farm', ord: 'Farm<br>Animals', stor: 145 },
       de: { lar: 'Auf dem Bauernhof', ord: 'Tiere<br>besuchen', stor: 124 } },
     { id: '077', arstid: 'sommar', gard: 1, ut: 'avsnitt/077-leoparden-mjolkar-kon-i-boken/thumbnail', hjalte: '/avsnitt/077-leoparden-mjolkar-kon-i-boken/thumbnail/hjalte-gard.png', hojd: 430, x: 1080, y: 704,
@@ -115,6 +123,7 @@
       sak: [{ bild: GD + 'fagelskramma.png', h: 390, x: 712, y: 590 }, { bild: PB + 'staket.png', h: 92, x: 95, y: 690 }, { bild: PB + 'staket.png', h: 92, x: 245, y: 687 },
             { bild: RK + 'morot/cut/morot-staende-1.png', h: 300, x: 1185, y: 560, vrid: 14, fram: 1 },
             { bild: RK + 'vattenkanna/cut/vattenkanna.png', h: 135, x: 600, y: 702, fram: 1 }],
+      pl: { lar: 'Na wsi', ord: 'Sadzimy<br>marchewki', stor: 124 },   // polska 2026-12-17 (Mała Kredka)
       en: { lar: 'Learn About the Farm', ord: 'Grow<br>Carrots', stor: 145 },
       de: { lar: 'Auf dem Bauernhof', ord: 'Möhren<br>pflanzen', stor: 124 } },
     // 090 Leoparden städar stallet (2026-12-17): leoparden med högaffeln, hästen och åsnan bredvid
@@ -146,7 +155,8 @@
   ];
   const EN = new URLSearchParams(location.search).has('en'), DE = new URLSearchParams(location.search).has('de'), PL = new URLSearchParams(location.search).has('pl');
   // Fredoka saknar ę och ą (bara ł, Ł och ó finns av de polska): svansen ritas på Fredokas eget e och a. ponytail: ń ś ć ź ż saknas också, rita accenten på samma sätt när en titel behöver dem (Jesień)
-  const pol = t => t.replace(/[ęą]/g, c => `<span class="svans">${c === 'ę' ? 'e' : 'a'}<svg viewBox="0 0 24 30"><path d="M15 4 C5 11 5 24 19 22" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round"/></svg></span>`);
+  const AK = { ś: ['s', 'a'], ć: ['c', 'a'], ź: ['z', 'a'], ń: ['n', 'a'], ż: ['z', 'd'], Ś: ['S', 'a'], Ć: ['C', 'a'], Ź: ['Z', 'a'], Ń: ['N', 'a'], Ż: ['Z', 'd'] };   // accenten ritas över grundbokstaven (Fredoka har inte ś ć ź ń ż)
+  const pol = t => t.replace(/[śćźńżŚĆŹŃŻ]/g, c => `<span class="ak ${AK[c][1]}" style="--ay:${AK[c][0] === AK[c][0].toUpperCase() ? '.06em' : '.19em'}">${AK[c][0]}</span>`).replace(/[ęą]/g, c => `<span class="svans">${c === 'ę' ? 'e' : 'a'}<svg viewBox="0 0 24 30"><path d="M15 4 C5 11 5 24 19 22" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round"/></svg></span>`);
   const ny = r0 => { const r = EN ? { ...r0, lar: 'Learn the Seasons', ...r0.en, ord: r0.en?.ord } : DE ? { ...r0, lar: 'Die Jahreszeiten', ...r0.de, ord: r0.de?.ord } : PL ? { ...r0, lar: 'Pory roku', ...r0.pl, ord: r0.pl?.ord } : r0,
     a = { ...ARSTID[r.arstid], ...(EN && { ord: ARSTID[r.arstid].en }), ...(DE && { ord: ARSTID[r.arstid].de }), ...(PL && { ord: ARSTID[r.arstid].pl }), ...(r.ord && { ord: r.ord, marke: r0.marke, vrid: r0.vrid }) }, m = document.createElement('div'); m.className = 'm';
     m.style.background = `radial-gradient(circle at 75% 25%, ${a.himmel[0]}, ${a.himmel[1]} 70%)`;

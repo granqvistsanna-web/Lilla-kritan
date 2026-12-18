@@ -2,6 +2,8 @@
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-082.mp4` (slutrenderad 16 dec 2026, `satt-ihop-musik.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (godkänd 2026-12-13). Uppladdad som privat 16 dec 2026: https://youtu.be/yOiRTo81umQ (titel, beskrivning, taggar, spellistor, gjord för barn, miniatyr). Inget datum än.
 
+**Ny uppladdning 2026-12-17 (Sanna: ersätt med nya filer):** schemalagd https://youtu.be/unBwH3WJA5o, publiceras 19 dec 2026 17:00, med titel, beskrivning, taggar, spellistor, gjord för barn och miniatyren `thumbnail/miniatyr-strimma.png`. Den gamla privata videon yOiRTo81umQ är raderad (0 visningar). Länkarna ovan till yOiRTo81umQ gäller inte längre.
+
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/yOiRTo81umQ: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.
 
 **Godkänd av Sanna 2026-12-13.** En musikvideo med Sannas egen sång, utan berättare.

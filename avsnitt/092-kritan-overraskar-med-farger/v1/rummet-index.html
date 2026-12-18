@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Kritan överraskar med färger</title>
+<style>html, body { margin:0; background:#000; overflow:hidden } svg { width:100vw; height:100vh; display:block; }</style>
+</head>
+<body>
+<!-- 092 Kritan överraskar med färger: hela kodscenen (grind 6). Mått och utsnitt som storyboarden (../../storyboard/scen.html):
+     ett enkelt rum i kod (ljusblå vägg, vitt golv; Sanna 2026-12-17), ritpapperet tejpat på väggen, stor kanin till vänster.
+     Tiderna och ljuden ur storyboard/rader.mjs (en rad = ett skott, hårda klipp). Ramverket som 060: varm ton, vinjett 0,14,
+     line boil 2,5 px delat med zoomen och ny brusbild 6 gånger/s, kant.js. Kritan genom verktyg/kritan-ritar.js med NEUTRAL linje
+     (#3a2c28, aldrig sakens färg: linjen får inte avslöja färgen, godkänt avsteg). Färgordet slås upp som klistermärke (klistermarke.js).
+     Rendera: node avsnitt/092-kritan-overraskar-med-farger/scener/render.mjs avsnitt/092-kritan-overraskar-med-farger/scener/rummet [--snabb] -->
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="5000">
+      <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+    </filter>
+    <filter id="mjukskugga" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="skugga" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="4" dy="6" stdDeviation="5" flood-color="#46301a" flood-opacity="0.2"/></filter>
+    <radialGradient id="vinjett" cx="50%" cy="50%" r="75%"><stop offset="0.55" stop-color="#3a2410" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity="0.14"/></radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#FAF8F2"/>
+  <g id="kamera">
+    <g id="platta"></g>
+    <g id="papper"></g>
+    <g filter="url(#boil)"><g id="golv"></g></g>
+    <g filter="url(#boil)"><g id="figurer"></g></g>
+    <g filter="url(#boil)"><g id="saker"></g></g>
+    <g id="krita"></g>
+  </g>
+  <g id="ram"></g>
+  <g id="gomda" opacity="0"></g>
+</svg>
+<script src="/verktyg/blinka.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script type="module">
+import { RADER as RADER0, ROST, FARGER } from '/avsnitt/092-kritan-overraskar-med-farger/storyboard/rader.mjs';
+const $ = id => document.getElementById(id);
+const A = '/assets/', R_ = A + 'rekvisita/';
+const lagg = (id, h) => $(id).insertAdjacentHTML('beforeend', h);
+const f1 = v => (+v).toFixed(1);
+const kl = (k, a = 0, b = 1) => Math.max(a, Math.min(b, k)), lerp = (a, b, k) => a + (b - a) * k;
+const mjuk = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => mjuk((t - a) / (b - a));
+const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
+const lerp2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+
+// --- Sakerna -------------------------------------------------------------------------------------------------------------------
+const SAK = {   // [bild, [w, h], kontur]
+  applet:   [R_ + 'applet-rott/cut/applet-rott-v3-tunn.png', [729, 836], 'applet-rott/cut/applet-rott-v3-kontur.json'],
+  banan:    [R_ + 'banan/cut/banan-v2-tunn.png', [1659, 1535], 'banan/cut/banan-v2-kontur.json'],
+  groda:    [R_ + 'groda-abc/cut/groda-abc.png', [785, 682], 'groda-abc/cut/groda-abc-kontur.json'],
+  morot:    [R_ + 'morot/cut/morot.png', [1024, 572], 'morot/cut/morot-kontur.json'],
+  hink:     [R_ + 'hink-bla/cut/hink-bla.png', [1024, 1024], 'hink-bla/cut/hink-bla-kontur.json'],
+  glass:    [R_ + 'glass-rosa/cut/glass-rosa.png', [252, 427], 'glass-rosa/cut/glass-rosa-kontur.json'],
+  druvor:   [R_ + 'druvor/cut/druvor-tunn.png', [752, 900], 'druvor/cut/druvor-tunn-kontur.json'],
+  nalle:    [R_ + 'nalle/cut/nalle-v2-ljus-tunn.png', [848, 856], 'nalle/cut/nalle-v2-ljus-tunn-kontur.json'],
+  agg:      [R_ + 'agg-abc/cut/agg-abc.png', [620, 834], 'agg-abc/cut/agg-abc-kontur.json'],
+};
+const KONTUR = {};
+// ansikten i kod (bildens pixlar), blinkar lugnt: grodan som ABC G, nallen som 026
+const oga = (x, y, rx, ry, b, s = 1) => `<g transform="translate(${x} ${y}) scale(${s} ${(1 - 0.9 * b).toFixed(2)})"><ellipse rx="${rx}" ry="${ry}" fill="#140c08" stroke="#f3e6d6" stroke-width="${rx / 5}"/>${b < 0.5 ? `<circle cx="${-rx / 3}" cy="${-ry / 2.6}" r="${rx / 2.8}" fill="#fff"/>` : ''}</g>`;
+const ANSIKTE = {
+  groda: b => oga(281, 88, 24, 28, b) + '<path d="M24 197 Q72 190 118 202 Q150 210 166 188" fill="none" stroke="#3E6B2E" stroke-width="8" stroke-linecap="round"/>',
+  nalle: b => '<ellipse cx="425" cy="314" rx="70" ry="52" fill="#F1DFC1"/><ellipse cx="425" cy="300" rx="20" ry="14" fill="#3a1d12"/><path d="M425 312 L425 326" stroke="#3a2a22" stroke-width="5" stroke-linecap="round"/>'
+    + '<ellipse cx="306" cy="304" rx="28" ry="17" fill="#ec8f96" opacity=".8"/><ellipse cx="544" cy="304" rx="28" ry="17" fill="#ec8f96" opacity=".8"/>'
+    + oga(352, 246, 19, 26, b) + oga(498, 246, 19, 26, b, 0.92)
+    + '<path d="M403 332 Q414 344 425 334 Q436 344 447 332" fill="none" stroke="#3a2a22" stroke-width="5" stroke-linecap="round"/>',
+};
+const blinkSak = (t, fro) => { const d = (t + fro) % 3.7; return d < 0.07 ? d / 0.07 : d < 0.1 ? 1 : d < 0.25 ? 1 - (d - 0.1) / 0.15 : 0; };
+
+// --- Mått (1920 × 1080, som storyboarden) -------------------------------------------------------------------------------------
+const DS = 0.72, GOLV = 1010, KAN = [470, GOLV], SVART = 0.6;
+const PAP = { x: 880, y: 95, w: 980, h: 690 }, PAP_MITT = [PAP.x + PAP.w / 2, PAP.y + PAP.h * 0.53];
+const SAK_STOR = 560, VANT = [PAP.x + PAP.w - 70, PAP.y + 90];
+const RAD_Y = 50, RAD_D = 66, radX = i => PAP.x + 90 + i * 100;
+const GOLV_SAK = i => [1030 + i * 100, GOLV + 8], GOLV_H = 150;
+const KLICK = [PAP.x + 130, PAP.y + 130], KLICK_D = 150;
+const REAKT_X = KAN[0] + 290;   // där en sak som hoppar ner står i reaktionen
+const BAGE = ['#D9412B', '#EE8A2B', '#F2C230', '#5E9E3A', '#3C86D0', '#8A55B5'], BAGE_C = [PAP_MITT[0], PAP.y + PAP.h - 150], BAGE_R = 300, BAGE_B = 30;
+
+let L, G, BLINKA, TT = 0, ZOOM = 1, RAD = [], RR = {}, DURATION = 0, T_KRITA = {};
+const s_ = id => RR[id].s, LN = n => ROST[n - 1][1];
+const iFig = ([x, fot], [px, py], s = DS) => [x + (px - 512) * s, fot + (py - L.FOTTER) * s];
+
+function kamera([zoom, cx, cy]) {
+  ZOOM = zoom;
+  const tx = Math.max(1920 - 1920 * zoom, Math.min(0, 960 - cx * zoom)), ty = Math.max(1080 - 1080 * zoom, Math.min(0, 540 - cy * zoom));
+  $('kamera').setAttribute('transform', `translate(${f1(tx)} ${f1(ty)}) scale(${zoom})`);
+  $('brus').nextElementSibling.setAttribute('scale', (2.5 / zoom).toFixed(2));
+}
+const K_HEL = [1, 960, 540], K_DETALJ = (z = 1.3) => [z, PAP_MITT[0], PAP.y + PAP.h / 2];
+const K_HALV = (dx = 150) => [1.4, KAN[0] + dx, GOLV - 330], K_NARA = [2.0, KAN[0], GOLV - 410], K_RAD = [1.6, PAP_MITT[0], 300];
+
+// --- Rummet och papperet --------------------------------------------------------------------------------------------------------
+function rum() {
+  $('platta').innerHTML = '<rect x="-100" y="-100" width="2120" height="920" fill="#A3CDEE"/><rect x="-100" y="820" width="2120" height="360" fill="#F1D7A6"/>'
+    + '<rect x="-100" y="812" width="2120" height="10" fill="#fff"/><rect x="-100" y="821" width="2120" height="3" fill="#7fb0d8" opacity=".6"/>';
+}
+const tejp = (tx, ty, v) => `<rect x="${tx - 46}" y="${ty - 15}" width="92" height="30" rx="3" fill="#F3E3B5" opacity=".88" transform="rotate(${v} ${tx} ${ty})"/>`;
+const arkFarg = sak => sak === 'agg' ? '#CBE2F4' : '#FBF7EE';
+// bladet som syns (under) och bladet som rivs av (ovan, rivs 0–1: lyfts i hörnet och glider ner åt höger)
+function papper(under, ovan = null, riv = 0) {
+  const { x, y, w, h } = PAP, ark = (fg, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fg}" ${extra}/>`;
+  let s = `<g filter="url(#skugga)">${ark(under)}</g>`;
+  if (ovan && riv < 1) { const m = mjuk(riv), cx = x + w, cy = y;
+    s += `<g transform="translate(${f1(260 * m)} ${f1(520 * m * m)}) rotate(${f1(14 * m)} ${cx} ${cy})" opacity="${f1(1 - del(0.6, 1, riv))}" filter="url(#skugga)">${ark(ovan)}</g>`; }
+  s += tejp(x + 8, y + 8, -38) + tejp(x + w - 8, y + 8, 38) + tejp(x + 8, y + h - 8, 38) + tejp(x + w - 8, y + h - 8, -38);
+  $('papper').innerHTML = s;
+}
+
+// en sak med mitten (cx, cy) och längsta sida stor: { k, f } = hur långt konturen ritats och hur mycket bilden fyllts
+function sakT(namn, cx, cy, stor, rot = 0) {
+  const [x0, y0, x1, y1] = KONTUR[namn].bbox, s = stor / Math.max(x1 - x0, y1 - y0), mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  const r = rot * Math.PI / 180, c = Math.cos(r), si = Math.sin(r);
+  return { s, t: `translate(${f1(cx)} ${f1(cy)}) rotate(${f1(rot)}) scale(${s.toFixed(4)}) translate(${f1(-mx)} ${f1(-my)})`,
+    i: ([px, py]) => [cx + s * ((px - mx) * c - (py - my) * si), cy + s * ((px - mx) * si + (py - my) * c)] };
+}
+function sak(lager, namn, cx, cy, stor, { k = 1, f = 1, rot = 0, sx = 1, sy = 1, op = 1 } = {}) {
+  const [fil, [w, h]] = SAK[namn], T = sakT(namn, cx, cy, stor, rot), [x0, y0, x1, y1] = KONTUR[namn].bbox;
+  const ans = ANSIKTE[namn] ? ANSIKTE[namn](blinkSak(TT, namn.length)) : '';
+  const tt = sx !== 1 || sy !== 1 ? `translate(${f1(cx)} ${f1(cy + stor / 2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(${f1(-cx)} ${f1(-cy - stor / 2)}) ` : '';
+  if (f > 0) lagg(lager, `<g transform="${tt}${T.t}" opacity="${op}">${f < 1 ? fyllMask('fy' + namn, (x0 + x1) / 2, (y0 + y1) / 2, Math.hypot(x1 - x0, y1 - y0) / 2, f) : ''}<g${f < 1 ? ` clip-path="url(#fy${namn})"` : ''}><image href="${fil}" width="${w}" height="${h}"/>${ans}</g></g>`);
+  if (k <= 0 || f >= 1) return null;
+  const Rb = ritBana([KONTUR[namn].d], ritfart(kl(k)), { t: TT, attr: `fill="none" stroke="${KRITAN.LINJE}" stroke-width="${f1(KRITAN.BRED / T.s / Math.sqrt(ZOOM))}" stroke-linecap="round" stroke-linejoin="round" opacity="${linjeOpacitet(f).toFixed(2)}"` });
+  lagg('krita', `<g transform="${T.t}">${Rb.html}</g>`);
+  return { spets: T.i(Rb.spets), start: T.i(Rb.start), slut: T.i(Rb.slut) };
+}
+const paPapper = (namn, o) => sak('saker', namn, ...PAP_MITT, SAK_STOR, o);
+const skugga = (x, fot, rx, op = 0.1) => lagg('golv', `<ellipse cx="${f1(x)}" cy="${f1(fot - 2)}" rx="${f1(rx)}" ry="${f1(rx * 0.14)}" fill="#3a2a1a" opacity="${op}" filter="url(#mjukskugga)"/>`);
+const paGolv = (namn, x, fot, h = GOLV_H, o = {}) => { skugga(x, fot, h * 0.38); sak('golv', namn, x, fot - h / 2, h, o); };
+// en sak som hoppar i en båge från a till b (mitt och storlek) under u 0–1
+const bage = (a, b, u, h = 160) => { const m = 0.75 * u + 0.25 * mjuk(u); return [lerp(a[0], b[0], m), lerp(a[1], b[1], m) - h * Math.sin(Math.PI * kl(u)), lerp(a[2], b[2], m)]; };
+
+// --- Kaninen ----------------------------------------------------------------------------------------------------------------------
+const P = o => ({ ...L.POSE0, ...o });
+const GLADA = ['glad', 'jatteglad', 'fnissig', 'stolt', 'kawaii'];
+const F = (n, o = {}) => ({ ...L.blanda('neutral', n, 1), ...(GLADA.includes(n) ? { glad: [0, 0] } : {}), ...o });
+const MOT = { rikt: 0.45 };
+const liv = (p, t) => { const a = (1 - Math.cos(2 * Math.PI * t / 3.6)) / 2;
+  return { ...p, strack: (p.strack || 0) + 0.012 * a, oron: (p.oron || [0, 0]).map((o, i) => o - 1.5 * a + (i ? -1 : 1) * 1.2 * Math.sin(t * 1.3 + 2 * i)) }; };
+const vink = (tl, o = {}) => P({ luta: -3, ...o, armar: [o.armar?.[0] ?? 0, 86 + 14 * Math.sin(2 * Math.PI * 1.1 * tl)] });   // högra armen bakom kroppen, högt
+const nick = (f, p, tl, d = 1.2, n = 2) => tl > 0 && tl < d ? L.nicka(f, p, tl, d, n) : [f, p];
+function skutt(a, b, tl, t1, d = 0.45, h = 60) {
+  const u = kl((tl - (t1 - d)) / d), x = 0.75 * u + 0.25 * mjuk(u), luft = u > 0 && u < 1;
+  return { pos: [lerp(a[0], b[0], x), lerp(a[1], b[1], x) - h * Math.sin(Math.PI * u)], luft, u,
+    strack: -0.06 * bump(t1 - d - 0.2, t1 - d + 0.02, tl) + (luft ? 0.04 * Math.sin(Math.PI * u) : 0) - 0.05 * bump(t1 - 0.02, t1 + 0.28, tl) };
+}
+function hoppa(tl, pts, lands, d = 0.45, h = 50) {
+  let i = 0; lands.forEach((t1, k) => { if (k && tl >= Math.max(lands[k - 1], t1 - d - 0.2)) i = k; });
+  const s = skutt(pts[i], pts[i + 1], tl, lands[i], d, h);
+  if (i > 0) s.strack -= 0.05 * bump(lands[i - 1] - 0.02, lands[i - 1] + 0.28, tl);
+  return s;
+}
+const luftPose = (p, u) => { const k = mjuk(kl(u / 0.15)) * mjuk(kl((1 - u) / 0.15)), s = Math.sin(Math.PI * u);
+  return { ...p, armar: (p.armar || [0, 0]).map(a => a + 12 * s * k), benY: (p.benY || [0, 0]).map(b => b - 22 * k), oron: (p.oron || [0, 0]).map(o => o - 12 * (1 - 2 * u) * k) }; };
+// ett skutt på stället (glädje), landar vid t1
+const hippa = (tl, t1, h = 55) => skutt(KAN, KAN, tl, t1, 0.42, h);
+function kanin(pos, f, p, { luft = false } = {}) {
+  $('figurer').appendChild(G);
+  G.setAttribute('transform', `translate(${f1(pos[0])} ${f1(pos[1])}) scale(${DS}) translate(-512 ${-L.FOTTER})`);
+  L.rita(G, BLINKA(f, TT), p);
+  const sk = G.querySelector('.skugga');
+  if (sk) { sk.setAttribute('fill', '#3a2a1a'); sk.setAttribute('filter', 'url(#mjukskugga)'); sk.setAttribute('opacity', luft ? 0 : (2.2 * +sk.getAttribute('opacity')).toFixed(3)); }
+}
+const HAND = () => iFig(KAN, [800, 560]);   // där kaninen håller en sak framför sig
+
+// --- Klistermärkena -----------------------------------------------------------------------------------------------------------------
+const marke = (x, y, d, hex, t0, o = {}) => lagg('krita', klistermarke(TT, { x, y, d, t0, skiva: hex, tilt: o.tilt ?? -5, gnistor: o.gnistor ?? true, gung: true }));
+// raden ovanför papperet: n märken sitter; det i:te lyser (Minns du)
+function raden(n, glod = -1, tg = 0) {
+  FARGER.slice(0, n).forEach((f, i) => { const g = i === glod ? mjuk(kl(tg / 0.3)) : 0;
+    if (g) lagg('krita', `<circle cx="${radX(i)}" cy="${RAD_Y}" r="${f1(RAD_D * 0.75 * (1 + 0.06 * Math.sin(TT * 5)))}" fill="#fff6c8" opacity="${f1(0.8 * g)}"/>`);
+    marke(radX(i), RAD_Y, RAD_D * (1 + 0.25 * g), f.hex, -10, { tilt: [-5, 4, -4, 5][i % 4], gnistor: false }); });
+}
+
+// --- Regnbågen (kritan ritar bågens kontur, banden fylls ett i taget) -------------------------------------------------------------
+const [BX, BY] = BAGE_C, BR = BAGE_R, BI = BAGE_R - 6 * BAGE_B;
+const BAGE_D = `M${BX - BR} ${BY} A${BR} ${BR} 0 0 1 ${BX + BR} ${BY} L${BX + BI} ${BY} A${BI} ${BI} 0 0 0 ${BX - BI} ${BY} Z`;
+function regnbage(k, fyll) {
+  BAGE.forEach((c, i) => { const u = kl(fyll * 6 - i * 0.8, 0, 1); if (u <= 0) return; const r = BR - BAGE_B / 2 - i * BAGE_B;
+    lagg('saker', `<path d="M${BX - r} ${BY} A${r} ${r} 0 0 1 ${BX + r} ${BY}" pathLength="1" stroke-dasharray="${mjuk(u).toFixed(3)} 2" fill="none" stroke="${c}" stroke-width="${BAGE_B + 1}"/>`); });
+  if (fyll >= 1) lagg('saker', `<path d="M${BX - BR - 5} ${BY} A${BR + 5} ${BR + 5} 0 0 1 ${BX + BR + 5} ${BY} M${BX - BI + 5} ${BY} A${BI - 5} ${BI - 5} 0 0 1 ${BX + BI - 5} ${BY}" fill="none" stroke="#fff" stroke-width="9"/>`);
+  if (k <= 0 || fyll >= 1) return null;
+  const Rb = ritBana([BAGE_D], ritfart(kl(k)), { t: TT, attr: `fill="none" stroke="${KRITAN.LINJE}" stroke-width="${f1(KRITAN.BRED / Math.sqrt(ZOOM))}" stroke-linecap="round" stroke-linejoin="round" opacity="${linjeOpacitet(fyll).toFixed(2)}"` });
+  lagg('krita', Rb.html);
+  return Rb;
+}
+const kritaRita = kr => { if (kr) lagg('krita', kritaBild(kr.x, kr.y, kr)); };
+
+// --- Var allt är vid tiden t ------------------------------------------------------------------------------------------------------
+const nrAv = id => FARGER.findIndex(f => f.id === id);
+// vilken färg som pågår (index) och hur långt: före raden 'h' i färg i är saken inte på golvet än
+function fargLage(t) {
+  let klara = 0;
+  FARGER.forEach((f, i) => { if (t >= s_(f.id + '-h') + RR[f.id + '-h'].d) klara = i + 1; });
+  return klara;
+}
+// reaktionens sak: var den är (mitt, storlek, rot, skala) vid tl in i raden g; null = den är kvar på papperet
+function reaktSak(namn, tl, r) {
+  const fran = [...PAP_MITT, SAK_STOR], hand = HAND(), golv = (h, x = REAKT_X) => [x, GOLV - h / 2, h], flyg = (mal, d = 0.7, h = 180) => bage(fran, mal, del(0, d, tl), h);
+  const m = r.malin, efter = n => { const x = m.find(q => q[0] === n); return x[1] + LN(n); };
+  switch (namn) {
+    case 'applet': { const tb = efter(10) + 0.1, p = flyg([hand[0] + 20, hand[1], 150]); return { p, sx: 1 - 0.08 * bump(tb, tb + 0.35, tl), sy: 1 + 0.06 * bump(tb, tb + 0.35, tl) }; }
+    case 'banan': return { p: fran, rot: 8 * Math.sin(2 * Math.PI * (tl - 0.2) / 0.7) * bump(0.2, 1.6, tl) };
+    case 'groda': { const a = [REAKT_X + 120, GOLV - 120, 240], p = tl < 0.45 ? bage(fran, a, del(0, 0.45, tl), 120) : bage(a, golv(240), del(0.45, 0.85, tl), 70);
+      return { p, sx: 1 + 0.08 * bump(0.83, 1.05, tl), sy: 1 - 0.1 * bump(0.83, 1.05, tl) }; }
+    case 'morot': { const a = m[0][1], p = tl < a ? fran : bage(fran, [hand[0] + 40, hand[1], 230], del(a, a + LN(29), tl), 120), tk = efter(30) + 0.1;
+      return { p, rot: tl < a ? 0 : lerp(0, -28, del(a, a + LN(29), tl)) + 5 * Math.sin(tl * 22) * bump(tk, tk + 0.8, tl) }; }
+    case 'hink': { const p = flyg(golv(230), 0.5, 140), d1 = 0.55, d2 = 0.95;
+      return { p, sx: 1 + 0.05 * (bump(d1, d1 + 0.16, tl) + bump(d2, d2 + 0.16, tl)), sy: 1 - 0.07 * (bump(d1, d1 + 0.16, tl) + bump(d2, d2 + 0.16, tl)) }; }
+    case 'glass': return { p: flyg([hand[0] + 10, hand[1] - 30, 200], 0.6) };
+    case 'druvor': return { p: flyg(golv(250), 0.6, 150) };
+    case 'nalle': return { p: flyg([KAN[0] + 15, GOLV - 185, 250], 0.7, 120) };   // under nosen, så att ansiktet syns i kramen
+    case 'agg': { const k = [0.5, 1.0]; return { p: flyg(golv(230, REAKT_X + 10), 0.6, 120), sx: 1 + 0.03 * (bump(k[0], k[0] + 0.2, tl) + bump(k[1], k[1] + 0.2, tl)), sy: 1 - 0.04 * (bump(k[0], k[0] + 0.2, tl) + bump(k[1], k[1] + 0.2, tl)) }; }
+  }
+}
+// kaninen i reaktionen
+function reaktKanin(namn, tl, r) {
+  const m = r.malin, efter = n => { const x = m.find(q => q[0] === n); return x[1] + LN(n); };
+  const H = { armar: [6, 60], rikt: 0.3 };
+  switch (namn) {
+    case 'applet': return { f: F('jatteglad'), p: P(H) };
+    case 'banan': return { f: F('fnissig', { titt: [14, -8] }), p: P({ ...MOT, luta: 4 * Math.sin(tl * 6) * bump(1.5, 3, tl) }) };
+    case 'groda': { const s = hippa(tl, efter(23) + 0.5); return { f: F('jatteglad'), p: s.luft ? luftPose(P({ strack: s.strack }), s.u) : P({ strack: s.strack }), pos: s.pos, luft: s.luft }; }
+    case 'morot': return { f: tl > efter(30) ? F('jatteglad') : F('glad', { titt: [14, -6] }), p: P(tl > m[0][1] ? H : MOT) };
+    case 'hink': return { f: F('fnissig'), p: P({ armar: [6, 70 + 25 * (bump(0.4, 0.62, tl) + bump(0.8, 1.02, tl))], rikt: 0.3 }) };
+    case 'glass': return { f: tl > 0.7 ? F('somnig', { le: 1, lock: [0.5, 0.5] }) : F('jatteglad'), p: P(H) };
+    case 'druvor': return { f: F('glad', { titt: [14, 6] }), p: P(MOT) };
+    case 'nalle': return { f: tl > 0.7 ? F('somnig', { le: 1, lock: [0.6, 0.6] }) : F('jatteglad'), p: P({ armar: [80, 80] }) };
+    case 'agg': return { f: F('glad', { titt: [14, 6] }), p: P({ armar: [6, 66 + 12 * (bump(0.38, 0.6, tl) + bump(0.88, 1.1, tl))], rikt: 0.3 }) };
+  }
+}
+
+function rita(t) {
+  ['platta', 'papper', 'golv', 'figurer', 'saker', 'krita', 'ram'].forEach(n => $(n).innerHTML = '');
+  $('gomda').appendChild(G);
+  TT = t;
+  const r = RAD.findLast(x => t >= x.s) || RAD[0], tl = t - r.s, fi = r.f ? nrAv(r.f) : -1, FF = FARGER[fi];
+  let klara = fargLage(t);
+  rum();
+  // kamera (hej-papper: långsam push mot papperet, annars står bilden still 3 s)
+  const kam = ({ 'hej-papper': [lerp(1, 1.08, del(0, r.d, tl)), 1180, 460], 'hej-kanin': K_HEL, 'hej-nara': K_NARA, in: K_HEL, ritar: K_DETALJ(), vanta: K_DETALJ(lerp(1.3, 1.42, del(0, r.d, tl))),
+    namn: K_NARA, fraga: K_DETALJ(1.42), fyll: K_DETALJ(), reakt: K_HALV(), blad: K_HEL, minns: K_RAD, 'minns-sak': K_RAD,
+    'regn-ritar': K_DETALJ(), 'regn-vanta': K_DETALJ(1.36), 'regn-fyll': K_HEL, 'regn-tack': K_HALV(220), alla: K_HEL, 'hejda-nara': K_NARA, hejda: K_HEL })[r.vy];
+  kamera(kam);
+  // papperet: ett nytt blad under det som rivs; äggets blad är blått
+  const ark = fi >= 0 ? arkFarg(FF.sak) : arkFarg(null);
+  if (r.vy === 'blad') { const nasta = FARGER[fi + 1]; papper(arkFarg(nasta?.sak), ark, del(0.55, 1.35, tl)); } else papper(ark);
+  // sakerna på golvet (de som är klara; under bladraden flyttar den nya dit)
+  FARGER.slice(0, klara).forEach((f, j) => paGolv(f.sak, ...GOLV_SAK(j)));
+  // färgklickarna i raden
+  const glod = r.vy === 'minns-sak' ? fi : -1, tGlod = r.vy === 'minns-sak' ? tl : 0;
+  if (r.vy !== 'blad') raden(klara, glod, tGlod);
+
+  // kritan och saken på papperet under ritandet
+  if (fi >= 0 && ['in', 'ritar', 'vanta', 'namn', 'fraga', 'fyll'].includes(r.vy)) {
+    const T = T_KRITA[FF.id], k = (t - T.rit[0]) / (T.rit[1] - T.rit[0]);
+    const f = r.vy === 'fyll' ? del(0.1, 0.9, tl) : 0;
+    const pts = paPapper(FF.sak, { k: Math.max(0, k), f });
+    if (pts) kritaRita(kritaFas(t, T, { ...pts, vanta: VANT, s: kritaSkala(ZOOM), fran: FF.id === 'rod' ? VANT : [2100, 60] }));
+    else kritaRita(kritaFas(t, T, { start: VANT, spets: VANT, slut: VANT, vanta: VANT, s: kritaSkala(ZOOM) }));
+    if (r.vy === 'fyll') { lagg('krita', gnistor(...PAP_MITT, SAK_STOR * 0.55, tl - 0.9)); marke(...KLICK, KLICK_D, FF.hex, r.s + 0.9); }
+  }
+  // kritan väntar på papperet i början (rad 01–03) och kommer in i rad 01
+  if (['hej-papper', 'hej-kanin', 'hej-nara'].includes(r.vy)) kritaRita(kritaFas(t, { in: [s_('01') + 0.2, s_('01') + 1.0], rit: [s_('01') + 1.0, s_('01') + 1.0], vanta: [s_('01') + 1.0, s_('01') + 1.01], ut: [1e9, 1e9] },
+    { start: VANT, spets: VANT, slut: VANT, vanta: VANT, s: kritaSkala(ZOOM) }));
+
+  // kaninen
+  let kp = { pos: KAN, f: F('glad', { titt: [14, -6] }), p: P(MOT) };
+  switch (r.vy) {
+    case 'hej-papper': kp = null; break;
+    case 'hej-kanin': { const pts = [[-260, GOLV], [-20, GOLV], [230, GOLV], KAN], lands = [0.5, 0.95, 1.4], s = hoppa(tl, pts, lands, 0.42, 55);
+      kp = { pos: tl > 1.4 ? KAN : s.pos, luft: s.luft, f: F('jatteglad'), p: tl > 1.7 ? vink(tl - 1.7) : s.luft ? luftPose(P({ strack: s.strack, rikt: 0.6 }), s.u) : P({ strack: s.strack, rikt: 0.6 }) }; break; }
+    case 'hej-nara': { const [f, p] = nick(F('glad', { titt: [10, 0] }), P({}), tl - (0.4 + LN(3)), 1.0, 2); kp = { pos: KAN, f, p: tl > 0.4 + LN(3) + 1.1 ? P(MOT) : p }; break; }
+    case 'in': kp = { pos: KAN, f: F('nyfiken', { titt: [14, -6] }), p: P(MOT) }; break;
+    case 'ritar': case 'vanta': case 'fraga': kp = { pos: KAN, f: F('nyfiken', { titt: [14, -6] }), p: P(MOT) }; break;
+    case 'namn': { const s = hippa(tl, 0.2 + LN(FF.namn) + 0.55, 40); kp = { pos: s.pos, luft: s.luft, f: F(fi % 2 ? 'kawaii' : 'jatteglad', { titt: [14, -4] }), p: s.luft ? luftPose(P({ rikt: 0.35, strack: s.strack }), s.u) : P({ rikt: 0.35, strack: s.strack }) }; break; }
+    case 'fyll': kp = { pos: KAN, f: F(tl > 0.9 ? 'jatteglad' : 'nyfiken', { titt: [14, -6] }), p: P(MOT) }; break;
+    case 'reakt': { const k = reaktKanin(FF.sak, tl, r); kp = { pos: k.pos || KAN, luft: k.luft, f: k.f, p: k.p }; break; }
+    case 'blad': kp = { pos: KAN, f: F('glad', { titt: [14, -10] }), p: P(MOT) }; break;
+    case 'minns': case 'minns-sak': kp = { pos: KAN, f: F('glad'), p: P(MOT) }; break;
+    case 'regn-ritar': case 'regn-vanta': kp = { pos: KAN, f: F('nyfiken', { titt: [14, -6] }), p: P(MOT) }; break;
+    case 'regn-fyll': { const t1 = 1.1 + LN(72) + LN(73), s = hoppa(tl, [KAN, KAN, KAN], [t1 - 0.1, t1 + 0.4], 0.42, 70);
+      kp = { pos: s.pos, luft: s.luft, f: F(tl > 0.8 ? 'jatteglad' : 'nyfiken'), p: s.luft ? luftPose(P({ strack: s.strack }), s.u) : P({ strack: s.strack, rikt: 0.3 }) }; break; }
+    case 'regn-tack': kp = { pos: KAN, f: F('glad', { titt: [14, -12] }), p: vink(tl, { rikt: 0.3 }) }; break;
+    case 'alla': kp = { pos: KAN, f: F('jatteglad'), p: P({}) }; break;
+    case 'hejda-nara': { const n0 = 0.4 + LN(76), [f, p] = nick(F('glad'), P({}), tl - n0, 1.0, 2); kp = { pos: KAN, f, p }; break; }
+    case 'hejda': kp = { pos: KAN, f: F('jatteglad'), p: tl > 0.3 ? vink(tl - 0.3) : P({}) }; break;
+  }
+  if (kp) kanin(kp.pos, kp.f, kp.luft ? kp.p : liv(kp.p, t), { luft: kp.luft });
+
+  // reaktionen: saken
+  if (r.vy === 'reakt') {
+    const q = reaktSak(FF.sak, tl, r), [cx, cy, st] = q.p;
+    if (q.p === undefined || (cx === PAP_MITT[0] && st === SAK_STOR)) sak('saker', FF.sak, cx, cy, st, { rot: q.rot || 0 });
+    else { if (cy + st / 2 >= GOLV - 2) skugga(cx, GOLV, st * 0.38); sak('saker', FF.sak, cx, cy, st, { rot: q.rot || 0, sx: q.sx || 1, sy: q.sy || 1 }); }
+    if (FF.sak === 'druvor') [0.85, 1.35, 1.85].forEach((a, j) => { if (tl > a - 0.18) lagg('krita', klistermarke(t, { x: REAKT_X - 110 + j * 110, y: GOLV - 330, d: 86, t0: r.s + a, siffra: String(j + 1), tilt: [-5, 4, -4][j] })); });
+    if (tl < 1.0) marke(...KLICK, KLICK_D, FF.hex, -10);
+    else { const u = del(1.0, 1.6, tl), x = lerp(KLICK[0], radX(fi), u), y = lerp(KLICK[1], RAD_Y, u) - 80 * Math.sin(Math.PI * u); marke(x, y, lerp(KLICK_D, RAD_D, u), FF.hex, -10, { gnistor: false }); }
+  }
+  // bladraden: saken hoppar till sin plats på golvet, klicken sitter redan i raden, bladet rivs av
+  if (r.vy === 'blad') {
+    const g = RR[FF.id + '-g'], q = reaktSak(FF.sak, g.d, g), [gx, gy] = GOLV_SAK(fi), p = bage(q.p, [gx, gy - GOLV_H / 2, GOLV_H], del(0.1, 0.9, tl), 140);
+    if (tl < 0.9) { sak('saker', FF.sak, ...p); } else paGolv(FF.sak, gx, gy);
+    raden(fi + 1);
+  }
+  // Minns du: saken visas stort på papperet efter pausen
+  if (r.vy === 'minns-sak') { const a = LN(61 + fi) + 3.0, u = del(a, a + 0.35, tl); if (u > 0) sak('saker', FF.sak, PAP_MITT[0], PAP.y + 330, 360 * (0.6 + 0.4 * u + 0.08 * bump(a + 0.3, a + 0.6, tl))); }
+  // regnbågen
+  const R1 = RR.r1, R3 = RR.r3;
+  if (t >= R1.s) {
+    const k = (t - (R1.s + 0.3)) / (R1.d - 0.5), fyll = del(R3.s + 0.8, R3.s + 0.8 + LN(72) + 0.6, t);
+    const Rb = regnbage(Math.max(0, k), fyll);
+    const T = { in: [R1.s, R1.s + 0.3], rit: [R1.s + 0.3, R1.s + R1.d - 0.2], vanta: [R1.s + R1.d - 0.1, R1.s + R1.d + 0.5], ut: [RR.r4.s + 0.3, RR.r4.s + 1.3] };
+    if (t < T.ut[1]) kritaRita(kritaFas(t, T, { start: Rb?.start || [BX - BR, BY], spets: Rb?.spets || [BX - BR, BY], slut: Rb?.slut || [BX - BR, BY], vanta: VANT, s: kritaSkala(ZOOM) }));
+    if (fyll > 0 && t < R3.s + R3.d) lagg('krita', gnistor(BX, BY - 150, 360, t - R3.s - 0.8));
+  }
+  // kritirisen runt kaninen sist
+  if (r.vy === 'hejda') { const a = r.d - 2.5, u = tl - a, cx = KAN[0] + 40, cy = GOLV - 300;
+    if (u > 0) { const rr0 = u < 1.5 ? lerp(1500, 430, mjuk(u / 1.5)) : u < 1.9 ? 430 : lerp(430, 0, mjuk((u - 1.9) / 0.6));
+      const ring = 'M' + Array.from({ length: 145 }, (_, j) => { const v = j / 144 * 2 * Math.PI, rr = rr0 * (1 + 0.07 * Math.sin(9 * v + t * 0.8)); return `${f1(cx + rr * Math.cos(v))} ${f1(cy + rr * Math.sin(v))}`; }).join('L') + 'Z';
+      lagg('krita', `<path d="M-50 -50H1970V1130H-50Z ${rr0 > 1 ? ring : ''}" fill="#101010" fill-rule="evenodd"/>${rr0 > 1 ? `<path d="${ring}" fill="none" stroke="#fff8e0" stroke-width="${Math.min(14, rr0 / 4).toFixed(1)}" filter="url(#boil)"/>` : ''}`); } }
+
+  lagg('ram', '<rect x="-50" y="-50" width="2020" height="1180" fill="#FFB46A" opacity="0.07" style="mix-blend-mode:soft-light"/><rect width="1920" height="1080" fill="url(#vinjett)"/>');
+  if (t > DURATION - SVART) lagg('ram', '<rect x="-50" y="-50" width="2020" height="1180" fill="#101010"/>');
+  $('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1);
+  window.kant?.uppdatera();
+}
+
+// --- Ljudet -------------------------------------------------------------------------------------------------------------------------
+const E = 'assets/ljud/effekter/', ROSTMAPP = 'assets/ljud/roster/kritan-overraskar-med-farger';
+const VOL = f => /^kanin-/.test(f) ? 0.85 : /^(glitter|pling)/.test(f) ? 0.85 : 1.0;
+function ljud() {
+  const ut = [];
+  for (const r of RAD) {
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: n > 79 ? `assets/ljud/roster/${ROST[n - 1][0].replace('../', '')}.m4a` : `${ROSTMAPP}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [f, o, v, langd] of r.ljud || []) {
+      if (/musik\/abc-bad-lang|hemmaljud/.test(f)) continue;
+      ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f.split('/').pop()) * (v != null ? v / 0.7 : 1), ...(langd ? { langd, fade: 0.4, loop: /krita-ritar/.test(f) } : {}) });
+    }
+  }
+  ut.push({ t: 0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.22 / 0.7, loop: true, langd: DURATION - SVART, fade: 2.0 });
+  ut.push({ t: 0, fil: E + 'hemmaljud/hemmaljud-1.m4a', vol: 0.12 / 0.7, loop: true, langd: DURATION - SVART, fade: 1.0 });
+  return ut.filter(c => c.t < DURATION);
+}
+
+window.seek = t => { window.stilla = true; rita(t); };
+window.ready = (async () => {
+  let acc = 0;
+  RAD = RADER0.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; });
+  RR = Object.fromEntries(RAD.map(r => [r.id, r]));
+  DURATION = acc + SVART; window.DURATION = DURATION;
+  for (const f of FARGER) { const a = RR[f.id + '-a'], b = RR[f.id + '-b'], fy = RR[f.id + '-f'];
+    T_KRITA[f.id] = { in: a ? [a.s + a.d - 0.6, b.s + 0.25] : [b.s, b.s + 0.25], rit: [b.s + 0.3, b.s + b.d - 0.3], vanta: [b.s + b.d - 0.2, b.s + b.d + 0.5], ut: [fy.s + 0.9, fy.s + 1.7] }; }
+  L = await v2rigg('kaninen-kanel');
+  G = L.figur(512, L.FOTTER, 1, $('gomda'));
+  for (const [n, a] of Object.entries(SAK)) { const j = await (await fetch(R_ + a[2])).json(), [x, y, w, h] = j.bbox; KONTUR[n] = { ...j, bbox: [x, y, x + w, y + h] }; }   // kontur.py: bbox = [x, y, b, h]
+  BLINKA = skapaBlinka(92);
+  window.kant?.lagg(G); window.kant?.lagg($('saker'), { andel: 0.01 }); window.kant?.lagg($('golv'), { andel: 0.01 });
+  await Promise.all([KRITAN.BILD, ...Object.values(SAK).map(s => s[0])].map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+  window.LJUD = ljud();
+  rita(Number(new URLSearchParams(location.search).get('t') || 0));
+  return true;
+})();
+const start = performance.now();
+(function loop() { if (!window.stilla && window.LJUD) rita(((performance.now() - start) / 1000) % DURATION); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>

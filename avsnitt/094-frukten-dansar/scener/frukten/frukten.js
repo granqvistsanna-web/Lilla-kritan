@@ -26,7 +26,7 @@ for (const [farg, z, hojd, rutaB, a, b, dx] of [[['#93CB7E', '#A6D892', '#80BC6B
   const t = tex(q); t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.x = BRED / rutaB; t.offset.x = dx; const m = new THREE.Mesh(new THREE.PlaneGeometry(BRED, hojd), urklipp(t)); m.position.set(0, SIDA + hojd / 2 - 0.02, z); scen.add(m); }
 { const h = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.MeshLambertMaterial({ map: tex(krit(2048, 878, ['#2FA3EC', '#4BB5F4', '#1E90DE'], 0.5)), emissive: '#2FA3EC', emissiveIntensity: 0.12 })); h.position.set(0, 2.4, -2.35); scen.add(h); }   // ren, slät himmel
 const { kort } = kortmotor(scen, null, { kskugga: ['38,58,30', 0.34, 0.2], mjuk: true });
-const [MOLN1, MOLN2, KORGB, ...BLOM] = await Promise.all([P + 'moln-mellan.png', P + 'moln-liten.png', RQ + 'korg/cut/korg-v3-hal.png', RQ + 'blomgrupper/cut/lag-gul.png', RQ + 'blomgrupper/cut/hog-rosa.png'].map(lad));
+const [MOLN1, MOLN2, ...BLOM] = await Promise.all([P + 'moln-mellan.png', P + 'moln-liten.png', RQ + 'blomgrupper/cut/lag-gul.png', RQ + 'blomgrupper/cut/hog-rosa.png'].map(lad));
 const SAKER = [[BLOM[0], 0.13, -0.95, -0.5], [BLOM[1], 0.13, 1.05, -0.55]].map(([m, h, x, z]) => kort(m, h, x, z)); for (const k of SAKER) k.m.castShadow = false;
 const MOLNEN = [[MOLN1, 0.22, -1.15, 1.05], [MOLN2, 0.16, 1.2, 1.25], [MOLN1, 0.26, -1.6, 2.75], [MOLN2, 0.19, 1.55, 2.05]].map(([m, h, x, y], i) => ({ o: del(m, h * m.image.width / m.image.height, h, x, y, -2.28 - 0.004 * i), x }));
 
@@ -48,12 +48,20 @@ function ansikte(img, [ax, ay, ab, vrid], blunda) {   // samma ansikte som 085: 
   const f = '#2A1A14'; for (const d of [-1, 1]) { const u = d * 100; x.fillStyle = x.strokeStyle = f; if (blunda) { x.lineWidth = 18; x.beginPath(); x.arc(u, -15, 34, 1.12 * PI, 1.88 * PI); x.stroke(); continue; } x.beginPath(); x.ellipse(u, -35, 29, 37, 0, 0, 7); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(u + 9, -49, 11, 0, 7); x.fill(); }
   x.strokeStyle = f; x.lineWidth = 18; x.beginPath(); x.arc(0, 25, 80, 0.17 * PI, 0.83 * PI); x.stroke(); return tex(c); }
 
-// ---- korgen på ängen. Frukterna ligger framför korgens kort men klipps vid korgens framkant (rad 552 av 1024 i bilden), så att de ligger i korgen ----
-const KORG = kort(KORGB, 0.46, 0, 0.1), KW = KORG.w; SC.R.localClippingEnabled = true; const KANT = [new THREE.Plane(new THREE.Vector3(0, 1, 0), -(SIDA + 0.46 * (1 - 552 / 1024)))];
+// ---- skålen på ängen i 3D (Sanna 2026-12-17: "3d bowl instead of basket"), som 077:s skal3d.js men hel runt om. Frukterna är kort som står
+// inne i skålen, så framkanten döljer dem nedtill av sig själv (inget klipps). KORG.m är skålen, origo i bottnens mitt.
+const KORG = (() => { const r = 0.19, rk = 0.36, h = 0.22, ri = 0.93 * rk, buk = (a, b, n = 12) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [a + (rk - a) * (1 - (1 - t) ** 2.2), b + (h - b) * t]; }), b = 0.003, G = new THREE.Group(), lam = o => new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, ...o });
+  const L = (p, mat, sk = true) => { const m = new THREE.Mesh(new THREE.LatheGeometry(p.map(([x, y]) => new THREE.Vector2(x, y)), 96), mat); m.castShadow = sk; m.receiveShadow = true; G.add(m); return m; };
+  const yta = tex(krit(2048, 192, ['#6FB3E8', '#86C2EE', '#5DA6DE'], 0.5));
+  L([[0, 0], ...buk(r, 0)], lam({ map: yta }));   // rund buk                                                       // utsidan
+  L([[rk, h], [(rk + ri) / 2, h + 0.004], [ri, h]], lam({ color: '#C4E3F8' }));                  // kanten
+  L([...buk(r - 0.02, 0.06 * h).map(([x, y]) => [x * ri / rk, y]).reverse(), [0, 0.06 * h]], lam({ color: '#A3D0F2' }));                 // insidan
+  L([[0, 0.0006], ...buk(r, 0).map(([x, y]) => [x + b, y + 0.0006]), [rk, h + b]], new THREE.MeshBasicMaterial({ color: '#FBF7EC', side: THREE.BackSide }), false);   // vita kanten: ett skal bakom
+  G.position.set(0, SIDA, 0.1); scen.add(G); return { m: G, w: 2 * rk, z: 0.1, h }; })(), KW = KORG.w;
 const KORGPLATS = [[0.09, 1], [-0.26, 0], [-0.1, 0], [-0.21, 1], [0.07, 0], [-0.06, 1], [0.25, 1], [0.25, 0]];   // två rader: bakre (ananas, päron, druvor, banan) lite högre
 const IKORG = FRUKT.map((f, i) => { const img = BILD[i].image, h = f.h * 0.38, w = h * img.width / img.height, g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2, 0);
-  const m = new THREE.Mesh(g, urklipp(BILD[i])); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: BILD[i], emissiveIntensity: 0.1, clippingPlanes: KANT });
-  const [px, bak] = KORGPLATS[i], x0 = px * KW, y0 = SIDA + (bak ? (i ? 0.165 : 0.2) : 0.09); m.position.set(x0, y0, KORG.z + (bak ? 0.006 : 0.014) + 0.001 * i); m.rotation.z = 0.12 * Math.sin(i * 2.1); scen.add(m); return { m, x0, y0, h }; });
+  const m = new THREE.Mesh(g, urklipp(BILD[i])); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: BILD[i], emissiveIntensity: 0.1 });
+  const [px, bak] = KORGPLATS[i], x0 = 0.9 * px * KW, y0 = SIDA + (bak ? 0.15 : 0.06); m.position.set(x0, y0, KORG.z + (bak ? -0.1 : 0.05) + 0.002 * i); m.rotation.z = 0.12 * Math.sin(i * 2.1); scen.add(m); return { m, x0, y0, h }; });
 
 // ---- tonbottnarna (085): en ateljé högt upp, golv som rundar av upp i en vägg, färgen i fruktens egen ton ----
 const DGY = 5, DANSG = new THREE.Group(); DANSG.position.y = DGY; scen.add(DANSG);
@@ -121,7 +129,7 @@ async function bildruta(t) { const s = t - FORE;
 
 // ---- kameran: raka klipp på slaget mellan ängen och tonbottnarna, en lugn åkning i varje bild (högst ca 10°), kritringen bara i slutet ----
 const V = (x, y, d, o = {}) => () => { const a = (o.v ?? 1.2) * PI / 180; return [v3(x + d * Math.sin(a), y + (o.dy ?? 0.1), d * Math.cos(a)), v3(x, y, 0), 30]; };
-const VY = { himmel: V(0, 2.0 + HIM, 1.75, { v: 0, dy: -0.05 }), korg: V(0, 0.3, 1.55, { v: -3 }), korgN: V(0, 0.33, 1.05, { v: 3 }),
+const VY = { himmel: V(0, 2.0 + HIM, 1.75, { v: 0, dy: -0.05 }), korg: V(0, 0.2, 1.55, { v: -3, dy: 0.25 }), korgN: V(0, 0.2, 1.05, { v: 3, dy: 0.2 }),
   solo: V(0, DGY + 0.3, 1.8, { v: -6, dy: 0.17 }), solo2: V(0, DGY + 0.3, 1.8, { v: 6, dy: 0.17 }), grupp: V(0, DGY + 0.24, 2.35, { v: -5, dy: 0.18 }),
   rad: V(0, DGY + 0.18, 3.15, { v: 4, dy: 0.2 }), radN: V(-0.35, DGY + 0.18, 2.0, { v: -6, dy: 0.15 }) };
 const KAM = kamera(cam, VY, { fovGlid: true, blur: () => 0.0015 });
@@ -133,7 +141,7 @@ for (let k = 1; k <= 12; k++) { const b0 = FRASSLAG(k);
 KAMERA.push([T(FRASSLAG(HEM)), 'korg', 'klipp', { v: 5, in: 0.9 }], [T(FRASSLAG(14)) + 2, 'korgN', 3]);
 for (const [t, n, d, r] of KAMERA) { if (typeof d === 'number') KAM.glid(narmast(t + d) - d + FORE, d, n); else KAM.vy(t + FORE, n);
   if (r) { const h = KAM.VYER.at(-1), [v, a, hj, tx, ty] = h.fran, k = r.in ?? 0.965; h.till = r.till ? lage(...VY[r.till]().slice(0, 2), KAM.platser[h.mot]) : [v + (r.v ?? 1.2), a * k, ty + (r.y ?? 0) + (hj - ty) * k, tx + (r.x ?? 0), ty + (r.y ?? 0)]; } }
-KAM.irisVid(SANG - 1.2 + FORE, v3(0, SIDA + 0.24, KORG.z), 420, { iris: [0, 1.0, 1.5, 2.2], len: true });
+KAM.irisVid(SANG - 1.2 + FORE, v3(0, SIDA + 0.16, KORG.z), 420, { iris: [0, 1.0, 1.5, 2.2], len: true });
 const PLAN = KAM.plan(DURATION);
 window.FRASER = Array.from({ length: 15 }, (_, k) => FRAS(k));   // för stills.sh
 starta({ RAD: [{ id: 'badd', s: 0, d: DURATION }], ROST: [], DURATION }, PLAN, bildruta, { rost: '', vol: () => 1, matta: ['fagelkvitter/fagelkvitter-1-stark', 0.04], RIT: [],

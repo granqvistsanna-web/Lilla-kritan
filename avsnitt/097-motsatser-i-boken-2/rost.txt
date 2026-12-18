@@ -9,30 +9,33 @@
 09-flaktar  [playful] Elefanten fläktar med öronen. Fläkt, fläkt!
 10-ar-du-varm  [curious] Vad sa du, kycklingen? Är du varm?
 11-ritar-till-kycklingen  [curious] Kritan ritar något till kycklingen. Vad blir det?
-12-en-glass  [happy] En glass! Varsågod, kycklingen.
+12-en-liten-glass  [happy] En liten glass! Varsågod, kycklingen.
 13-tack-kritan  [happy] Tack, kritan!
 14-glassen-ar-kall  [surprised] Oj! Glassen är kall!
 15-brr  [playful] Brr!
 16-varm-eller-kall  [curious] Är glassen varm eller kall?
 17-kall  [happy] Kall!
-18-delar  [warm] Kycklingen delar med elefanten.
+18-vill-du-ocksa  [curious] Vad sa du, elefanten? Vill du också ha glass?
+18b-stor-eller-liten  [curious] Kritan ritar en till. Blir den stor eller liten?
+18c-en-stor-glass  [happy] Stor! En stor glass till den stora elefanten.
+18d-stor-och-liten-glass  [warm] En stor glass och en liten glass.
 19-mums  [happy] Mums! Kall och god.
 20-solen-varm  [warm] Solen är varm. Glassen är kall.
 21-aka-rutschkana  [happy] Nu vill kycklingen åka rutschkana!
-22-springer-snabbt  [playful] Kycklingen springer snabbt. Tipp, tipp, tipp!
 23-snabbt-eller-langsamt  [curious] Åkte kycklingen snabbt eller långsamt?
 24-snabbt  [happy] Snabbt! Vad kul!
+24b-en-gang-till  [playful] En gång till! Nu åker kycklingen långsamt. Långsamt … långsamt.
 25-elefanten-kommer  [playful] Och här kommer elefanten. Långsamt … långsamt.
 26-vill-du-aka  [curious] Vad sa du, elefanten? Vill du också åka?
 27-for-liten  [surprised] Oj! Elefanten är stor. Rutschkanan är liten.
 28-en-ide  [happy] Elefanten har en idé!
 29-upp-pa-huvudet  [warm] Kycklingen är liten. Upp på huvudet!
-30-ner-for-snabeln  [happy] Och ner för snabeln. Vad kul!
+30-ner-for-snabeln  [happy] Och ner för snabeln. Snabbt! Vad kul!
 31-tva-kompisar  [warm] Stor och liten. Två kompisar!
 32-varm-dag  [warm] Åh, vilken varm dag!
 33-skuggan  [curious] Vad sa du, kycklingen? Ska ni vila i skuggan nu?
 34-bra-ide  [happy] Ja, bra idé!
 35-da-sager-vi-hej-da  [warm] Då säger vi hej då.
-36-hej-da-sakerna  [warm] Hej då, solen! Hej då, glassen! Hej då, rutschkanan!
+36-hej-da-sakerna  [warm] Hej då, varma solen! Hej då, snabba rutschkanan!
 37-hej-da-kycklingen  [happy] Hej då, kycklingen!
 38-hej-da-elefanten  [happy] Och hej då, elefanten! Vi ses!

@@ -1,46 +1,109 @@
-# Uppladdningsplan 2026-12-17 (förslag)
+# Uppladdningsplan 17 dec 2026
 
-**Inget är uppladdat än.** Läget är hämtat ur `videos.json` (grenen `data`) och `youtube.md`-filerna, inte kollat i YouTube Studio. Planen väntar på Sannas godkännande.
+De 46 som är godkända på feedbacksidan (fliken Publicera). Tider som tidigare: Lilla Kritan 12:00 för avsnitt och 17:00 för sånger och mixar (05:00 är julkalendern till 24/12), Tiny Crayon TV 09:00 och 17:00, Kleine Kreide 09:00 för avsnitt (17:00 är Rate mal!), Mała Kredka 17:00.
 
-## 1. Redan schemalagt – ingen åtgärd
+**Förslag, inte beslutat.** Inget laddas upp och ingen status ändras förrän Sanna säger ja.
 
-| Kanal | Fullt till | Tider |
-|---|---|---|
-| lilla kritan | 2 jan | 05:00 julkalendern till 24/12; 12:00 varje dag till 2/1 (ABC H–P, 076, 077, 075, 080, 069); 17:00 bara 21, 22 och 24/12 |
-| Tiny Crayon TV | 8 jan | 09:00 och 17:00 varje dag |
-| Kleine Kreide | – | bara 023-de 27/12 och 065-de 28/2; resten är redan offentligt |
-| Mała Kredka | – | inget uppladdat |
+## Redan på YouTube (8), bara status
 
-## 2. Kontrollera före 29/12
+De har länk och datum i `videos.json` men står som Klar. Sätt **Schemalagd** (eller Live för 077-de, 13/12).
 
-075, 076, 077, 080 och 075/076/077-en laddades upp 13/12, men filmerna i `film/` är skrivna 16/12 05:00. Längderna stämmer med `youtube.md` (075: 6:33), så det är troligen samma film, men jämför innan de går live 29/12–8/1. Är den nya annorlunda: ladda upp den, "Återanvänd detaljer", sätt den gamla privat (den är inte live, så det går bra).
+| Video | Publiceras |
+|---|---|
+| 076 | 29 dec 12:00 |
+| 077 | 30 dec 12:00 |
+| 075 | 31 dec 12:00 |
+| 080 | 1 jan 12:00 |
+| 077-en | 7 jan 09:00 |
+| 075-en | 7 jan 17:00 |
+| 076-en | 8 jan 09:00 |
+| 077-de | 13 dec (live?) |
 
-## 3. Klart men inte uppladdat
+**Fråga:** filmerna gjordes om 16/12 med det nya ljuset för bondgården (BONDGARD). Laddades de upp före eller efter det? Var det före ligger den gamla versionen på YouTube, och den kan bytas ut medan videon är schemalagd (inte live).
 
-| Video | Kanal | Saknas | Förslag |
+## Lilla Kritan (svenska)
+
+| Datum | Tid | Video | Saknas före uppladdning |
 |---|---|---|---|
-| **T-grisen** Jultittut grisen (1:53) | lilla kritan | `youtube.md` och miniatyr | **Bråttom, jul.** Text + miniatyr nu, publicera 19/12 17:00 |
-| JP-short-064-2 Rulla, rulla … snöboll! | lilla kritan (short) | text i `064…/shorts/texter.md` | 25/12 17:00 |
-| JP-short-066-1 En röd pulka! | lilla kritan (short) | text i `066…/shorts/` | 26/12 17:00 |
-| GA-pulka (stående) | lilla kritan (short) | text i `gissa/youtube-text.md` | 27/12 17:00 |
-| JP-short-073-3 Vems spår är det? | lilla kritan (short) | text i `073…/shorts/` | 28/12 17:00 |
-| ABC-SH-l2 Busiga kritan! | lilla kritan (short) | `youtube.md` finns | 29/12 17:00 |
-| ABC-SH-n1 Vem är det? | lilla kritan (short) | `youtube.md` finns | 30/12 17:00 |
-| 12 Gissa 16:9 (apelsin, banan, ärtskida, potatis, melon, pumpa, rödbeta, aubergine, lök, pizza, spagetti, hamburgare) + GA-sol/-blomma 16:9 | lilla kritan | – | **Fråga Sanna:** var för sig, eller en lång mix "Gissa teckningen: maten" (~6 min)? Liggande filmer blir inte shorts |
-| 064-pl Zima w książeczce | Mała Kredka | `pl/youtube.md` finns | Kanalens första video, direkt; i Chrome |
-| PUSSEL-mix-9-pl, -9b-pl | Mała Kredka | text | dag 2 och 3 efter 064-pl |
+| 18 dec | 17:00 | 081 Lilla morot | – |
+| 19 dec | 17:00 | 082 Traktorn kör | – |
+| 20 dec | 17:00 | 083 Tåget går | – |
+| 23 dec | 17:00 | 084 Ett, två, tre | – |
+| 31 dec | 17:00 | 085 Fyrkant, trekant, cirkel | `youtube.md` |
+| 2 jan | 17:00 | Mix 9 På bondgården (efter 075–080) | – |
+| 3 jan | 12:00 | 078 Räven och paraplyet i boken | `youtube.md` |
+| 3 jan | 17:00 | Mix 10 Alla färgsångerna | `youtube.md`; döp om filen `mix-10-utkast-2.mp4` → `mix-10.mp4` och flytta till `Mixar/` |
+| 4 jan | 17:00 | 087 Flygplanet | slutrendering (molnet går nu), `youtube.md`, miniatyr |
+| 6 jan | 17:00 | 089 Båten guppar | slutrendering (molnet går nu), `youtube.md`, miniatyr |
 
-## 4. Väntar på Sannas granskning (Att granska, 39 st)
+## Tiny Crayon TV (engelska)
 
-Inget av detta laddas upp förrän det är godkänt. När det blir klart går det in här:
+Fullt till 8 jan.
 
-- **lilla kritan:** 081, 082, 083, 084 (redan uppladdade som **privata** 16/12, bara schemalägga), 085, 087, 089, 090, 093, MIX-9, MIX-10, kedja-prov. Förslag: 12:00 från 3/1, en om dagen, Kritans musik (081–089) varannan dag med bokavsnitten emellan.
-- **Tiny Crayon TV:** 081-en, 082-en → från 9/1 09:00.
-- **Kleine Kreide:** 020, 021, 024, 049, 056, 060, 076-de → schemat är tomt, en om dagen 09:00 från dagen efter godkännandet.
-- **Mała Kredka:** 065, 077, 073, 080, 066, 072, 075, 069, 049, 021, 024, 020, 076, 028, 026, 027, 058-pl, MIX-zima-pl → en om dagen efter 064-pl och pusslen.
+| Datum | Tid | Video | Saknas |
+|---|---|---|---|
+| 9 jan | 09:00 | 081-en Little Carrot | `en/youtube.md` |
+| 9 jan | 17:00 | 082-en Tractor Song | `en/youtube.md` |
 
-## 5. Efter varje uppladdning
+## Kleine Kreide (tyska)
 
-- `python3 verktyg/feedback.py status schemalagd <ep>` och länken på feedbacksidan.
-- Länken överst i varje `youtube.md` (och i `kanal-de/kanal.md`, `kanal-pl/kanal.md`, `kanal-en/publicera-en.md`).
-- Uppladdningen följer minnet *youtube-studio-automation* (10 MB-gränsen via lokal server, spellisterutan laddar sent, en batch per video). Mała Kredka görs i Chrome.
+2–3 i veckan (`kanal-de/plan.md`). 023-de ligger redan 27/12 09:00.
+
+| Datum | Tid | Video | Saknas |
+|---|---|---|---|
+| 20 dec | 09:00 | 076-de Der Leopard besucht die Tiere | – |
+| 22 dec | 09:00 | 020-de | `de/youtube.md` (tysk-putsning), miniatyr-strimma-de |
+| 29 dec | 09:00 | 024-de | samma |
+| 31 dec | 09:00 | 021-de | samma |
+| 3 jan | 09:00 | 056-de | samma |
+| 5 jan | 09:00 | 060-de | samma |
+| 7 jan | 09:00 | 049-de | samma |
+
+## Mała Kredka (polska)
+
+Varannan dag från 22 dec, vintern först och vintermixen efter vinterböckerna. Alla har `pl/youtube.md`. **Miniatyr saknas för alla utom 065 och 077.**
+
+| Datum | Video |
+|---|---|
+| 22 dec | 077-pl Doimy krówkę |
+| 24 dec | 072-pl Lód w książeczce |
+| 26 dec | 073-pl Gwiazdki w książeczce |
+| 28 dec | 066-pl |
+| 30 dec | 075-pl |
+| 1 jan | 076-pl |
+| 3 jan | Zima-mixen (polska vintermixen) |
+| 5 jan | 080-pl |
+| 7 jan | 020-pl |
+| 9 jan | 021-pl |
+| 11 jan | 024-pl |
+| 13 jan | 026-pl |
+| 15 jan | 027-pl |
+| 17 jan | 028-pl |
+| 19 jan | 049-pl |
+| 21 jan | 058-pl |
+| 23 jan | 069-pl |
+| 28 feb | 065-pl Wiosna w książeczce (våren, enligt `kanal-pl/plan.md`) |
+
+## Inte till YouTube
+
+- **kedja-prov**: ett prov på 15 s, godkänt som idé.
+
+## Att göra före uppladdningen
+
+1. Svenska texter: 078, 085, 087, 089 och Mix 10.
+2. Engelska texter: 081-en och 082-en.
+3. Tyska: sex texter med tysk-putsning och sex miniatyrer (020, 021, 024, 049, 056, 060). Kör tysk-ljudkoll på 077-de om den inte redan är körd.
+4. Polska: 15 miniatyrer (skillen miniatyrer, mallen `miniatyr-bok-pl`/`strimma-pl`).
+5. Miniatyrer för 087 och 089.
+6. Ladda upp i Chrome (YouTube Studio, 10 MB-gränsen för miniatyrer, vänta på spellisterutan), en kanal per session, och sätt sedan Schemalagd med `feedback.py status schemalagd …`.
+
+## Shorts och Gissa (godkända, inte uppladdade), tillagt 17 dec kväll
+
+42 godkända i feedbackdatan som inte har någon länk. **Förslag, inte beslutat.**
+
+**Lilla Kritan**
+- **T-grisen Jultittut grisen** (`produktion/youtube/tittut/julskogen/grisen-greta/grisen-greta.mp4`, 1:43): julmotiv, så före julafton, **21 dec 09:00**.
+- **Gissa teckningen – Maten**, 14 liggande 16:9-filmer (spellistan `Gissa teckningen – Maten`, `produktion/youtube/shorts/gissa/mat/README.md`): pizza, lök, spagetti, potatis, melon, ärtskida, apelsin, banan, pumpa, rödbeta, aubergine och hamburgare, plus sol och blomma (`GA-sol-16x9` och `GA-blomma-16x9`, som hör till årstiderna). En om dagen kl. 09:00 från **28 dec till 10 jan**, sol och blomma sist. Text ur `produktion/youtube/shorts/gissa/youtube-text.md`.
+
+**Kleine Kreide: Rate mal!**, 27 shorts (bondgården, fordon, lekplatsen, skogen och blomma/glass/löv)
+- De schemalagda går varannan dag kl. 17 till 31 dec. Fortsätt varannan dag kl. 17 från **2 jan** (2/1–23/2), en spellista i taget: bondgården först (Kuh, Schwein, Pferd, Huhn, Schaf, Katze, sist Wo ist die Kuh?), sedan Fahrzeuge, Spielplatz, Wald och Jahreszeiten (Blume, Eis, Blatt). Spellistorna finns redan (`kanal-de/kanal.md`).

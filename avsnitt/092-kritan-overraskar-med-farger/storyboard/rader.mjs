@@ -1,186 +1,207 @@
-// Storyboardens rader för 092 Kritan överraskar med färger (förlaga för filerna: 060). En stillbild per rad; bygg.mjs räknar
-// starttiderna (summan av d), ritar stillbilderna ur scen.html, skriver storyboard.md, index.html och animatiken.
-// d = radens längd i s. malin = [[replikens nr i ROST, s in i raden]]. ljud = [[fil under assets/ljud/effekter/ utan .m4a,
-// s in i raden, volym (valfri, 0,7), längd (valfri)]]. vy = vad scen.html ska rita (se RAD där).
-// Malins tagning 1 2026-12-17 (v4, grind 3 godkänd), längderna mätta ur filerna. 80–86 är de delade hmm-1…7 i roster/.
+// 092 v2 "Picknickkorgen" (Sanna 2026-12-18: "Ja, kör v2"; förslaget i ../forslag-v2.md). Version 1 ligger i ../v1/rader.mjs.
+// En rad = ett skott (hårda klipp). d = längd i s. malin = [[replikens nr i ROST, s in i raden]]. ljud = [[fil under
+// assets/ljud/effekter/ utan .m4a, s in i raden, volym (valfri, 0,7), längd (valfri)]]. vy = kamera och kaninens läge (scenen).
+// ev = vad sakerna gör, s in i raden: ['rit', sak, t0, t1, sista streck (-1 = alla)] · ['fyll', sak, t0, fel färg|null]
+// · ['flytt', sak, t0, d, dit, båge] · ['vanta', sak, t0] · ['ut', sak, t0] · ['nick', t0] (kritan nickar) · ['rulla', t0] (papperet rullas upp).
+// Malins tagning v2 2026-12-18 (v4), fixtagning 1 för 10, 23, 32, 50, 75. 76–82 är de delade hmm-1…7 i roster/.
 export const UPPSKATTAD = false;
+export const ROSTMAPP = 'kritan-overraskar-med-farger-v2';
 export const ROST = [
-  ['01-hej-titta', 2.94, 'Hej! Titta, kritan ritar.'],
-  ['02-hej-kaninen', 2.66, 'Och där är kaninen! Hej, kaninen!'],
-  ['03-vill-du-se', 2.04, 'Vill du också se vad kritan ritar?'],
-  ['04-vi-tittar', 2.25, 'Ja! Vi tittar tillsammans.'],
-  ['05-vad-blir-det', 1.00, 'Vad blir det?'],
-  ['06-ett-apple', 1.22, 'Ett äpple!'],
-  ['07-farg-applet', 1.67, 'Vilken färg blir äpplet?'],
-  ['08-rod', 0.86, 'Röd!'],
-  ['09-rott-apple', 1.43, 'Ett rött äpple!'],
-  ['10-smaka', 1.35, 'Vill du smaka, kaninen?'],
-  ['11-mums', 1.21, 'Mums!'],
-  ['12-kritan-ritar-igen', 1.82, 'Kritan ritar igen.'],
-  ['13-en-banan', 1.19, 'En banan!'],
-  ['14-farg-bananen', 1.57, 'Vilken färg blir bananen?'],
-  ['15-gul', 1.01, 'Gul!'],
-  ['16-gul-banan', 1.48, 'En gul banan!'],
-  ['17-bananen-vickar', 2.12, 'Oj! Bananen vickar!'],
-  ['18-nagot-nytt', 2.16, 'Nu ritar kritan något nytt.'],
-  ['19-en-groda', 1.54, 'En groda!'],
-  ['20-farg-grodan', 1.66, 'Vilken färg blir grodan?'],
-  ['21-gron', 0.94, 'Grön!'],
-  ['22-gron-groda', 1.53, 'En grön groda!'],
-  ['23-hopp-hopp', 2.44, 'Hopp, hopp! Och kaninen hoppar också!'],
-  ['24-titta-igen', 1.97, 'Titta! Kritan ritar.'],
-  ['25-en-morot', 0.82, 'En morot!'],
-  ['26-farg-moroten', 2.20, 'Vilken färg blir moroten?'],
-  ['27-orange', 0.90, 'Orange!'],
-  ['28-orange-morot', 1.41, 'En orange morot!'],
-  ['29-varsagod', 1.60, 'Varsågod, kaninen!'],
-  ['30-tack-kritan', 0.91, 'Tack, kritan!'],
-  ['31-knapra', 1.87, 'Knapra, knapra!'],
-  ['32-kritan-ritar', 1.43, 'Kritan ritar …'],
-  ['33-en-hink', 0.60, 'En hink!'],
-  ['34-farg-hinken', 2.03, 'Vilken färg blir hinken?'],
-  ['35-bla', 0.81, 'Blå!'],
-  ['36-bla-hink', 1.26, 'En blå hink!'],
-  ['37-dunk-dunk', 2.88, 'Dunk, dunk! Kaninen trummar på hinken.'],
-  ['38-vad-nu', 1.52, 'Vad ritar kritan nu?'],
-  ['39-en-glass', 0.89, 'En glass!'],
-  ['40-farg-glassen', 1.83, 'Vilken färg blir glassen?'],
-  ['41-rosa', 0.89, 'Rosa!'],
-  ['42-rosa-glass', 1.48, 'En rosa glass!'],
-  ['43-kall-och-god', 2.23, 'Mmm … kall och god.'],
-  ['44-druvor', 1.05, 'Druvor!'],
-  ['45-farg-druvorna', 1.72, 'Vilken färg blir druvorna?'],
-  ['46-lila', 0.86, 'Lila!'],
-  ['47-lila-druvor', 1.39, 'Lila druvor!'],
-  ['48-en-tva-tre', 1.93, 'En, två, tre druvor!'],
-  ['49-en-nalle', 1.08, 'En nalle!'],
-  ['50-farg-nallen', 1.62, 'Vilken färg blir nallen?'],
-  ['51-brun', 0.89, 'Brun!'],
-  ['52-brun-nalle', 1.52, 'En brun nalle!'],
-  ['53-som-kaninen', 2.59, 'Oj! Brun, precis som kaninen!'],
-  ['54-kram', 1.61, 'En stor kram.'],
-  ['55-ett-agg', 1.07, 'Ett ägg!'],
-  ['56-farg-agget', 1.70, 'Vilken färg blir ägget?'],
-  ['57-vit', 0.80, 'Vit!'],
-  ['58-vitt-agg', 1.55, 'Ett vitt ägg!'],
-  ['59-forsiktigt', 2.16, 'Försiktigt, försiktigt!'],
-  ['60-minns-du', 2.81, 'Titta, så många färger! Minns du?'],
-  ['61-vad-var-rott', 1.10, 'Vad var rött?'],
-  ['62-vad-var-gult', 1.11, 'Vad var gult?'],
-  ['63-vad-var-gront', 1.13, 'Vad var grönt?'],
-  ['64-vad-var-orange', 1.26, 'Vad var orange?'],
-  ['65-vad-var-blatt', 1.08, 'Vad var blått?'],
-  ['66-vad-var-rosa', 1.07, 'Vad var rosa?'],
-  ['67-vad-var-lila', 1.05, 'Vad var lila?'],
-  ['68-vad-var-brunt', 1.20, 'Vad var brunt?'],
-  ['69-vad-var-vitt', 1.04, 'Vad var vitt?'],
-  ['70-en-sista-sak', 3.90, 'Nu ritar kritan en sista sak. En stor båge …'],
-  ['71-vilken-farg', 1.51, 'Vilken färg blir den?'],
-  ['72-alla-farger', 1.30, 'Alla färger!'],
-  ['73-en-regnbage', 1.47, 'En regnbåge!'],
-  ['74-tack-kritan-2', 2.16, 'Tack, kritan! Vad fint.'],
-  ['75-manga-farger', 2.21, 'Åh, vad många fina färger!'],
-  ['76-ska-du-rita', 2.42, 'Vad sa du, kaninen? Ska du rita också?'],
-  ['77-bra-ide', 1.48, 'Ja, bra idé!'],
-  ['78-hej-da', 1.26, 'Då säger vi hej då.'],
-  ['79-hej-da-kaninen', 3.19, 'Hej då, kritan! Och hej då, kaninen! Vi ses!'],
-  ['../hmm-1', 0.70, 'Hmm …'],
-  ['../hmm-2', 1.88, 'Hmm …'],
-  ['../hmm-3', 1.46, 'Hmm …'],
-  ['../hmm-4', 1.96, 'Hmm …'],
-  ['../hmm-5', 2.24, 'Hmm …'],
-  ['../hmm-6', 0.95, 'Hmm …'],
-  ['../hmm-7', 0.60, 'Hmm …'],];
+  ['01-hej-kaninen', 4.00, 'Hej! Titta, där är kaninen. Hej, kaninen!'],
+  ['02-en-korg', 2.53, 'Vad har du där, kaninen? En korg!'],
+  ['03-picknick', 3.29, 'Kaninen ska ha picknick. Men korgen är tom.'],
+  ['04-hjalpa-till', 1.71, 'Kritan, kan du hjälpa till?'],
+  ['05-kritan-ritar', 2.00, 'Ja! Kritan ritar.'],
+  ['06-vad-blir-det', 0.76, 'Vad blir det?'],
+  ['07-ett-apple', 1.00, 'Ett äpple!'],
+  ['08-farg-applet', 1.63, 'Vilken färg blir äpplet?'],
+  ['09-rod', 0.72, 'Röd!'],
+  ['10-rott-apple', 1.52, 'Ett rött äpple.'],
+  ['11-ner-i-korgen', 1.10, 'Ner i korgen!'],
+  ['12-ritar-igen', 1.35, 'Kritan ritar igen.'],
+  ['13-en-banan', 1.04, 'En banan!'],
+  ['14-farg-bananen', 1.68, 'Vilken färg blir bananen?'],
+  ['15-bla-banan', 2.21, 'Oj! En blå banan?'],
+  ['16-inte-bla', 5.03, 'Kaninen skakar på huvudet. Nej, bananer är inte blå!'],
+  ['17-vilken-ska', 1.70, 'Vilken färg ska bananen ha?'],
+  ['18-gul', 0.79, 'Gul!'],
+  ['19-mycket-battre', 2.41, 'En gul banan. Mycket bättre!'],
+  ['20-nagot-runt', 2.00, 'Nu ritar kritan något runt.'],
+  ['21-en-boll', 2.81, 'Kaninen tror att det är en boll. Är det en boll?'],
+  ['22-ogon-och-ben', 2.95, 'Nej! Den har ögon. Och ben!'],
+  ['23-en-groda', 1.23, 'Det är en groda!'],
+  ['24-farg-grodan', 1.72, 'Vilken färg blir grodan?'],
+  ['25-gron', 0.79, 'Grön!'],
+  ['26-grodan-picknick', 3.34, 'Hopp! Grodan vill också vara med på picknick.'],
+  ['27-vet-redan', 3.88, 'Titta, kaninen vet redan! Vet du också?'],
+  ['28-en-morot', 1.15, 'En morot!'],
+  ['29-farg-moroten', 1.78, 'Vilken färg blir moroten?'],
+  ['30-orange', 0.82, 'Orange!'],
+  ['31-varsagod', 1.26, 'Varsågod, kaninen!'],
+  ['32-knapra', 3.36, 'Knapra, knapra! Den åt kaninen upp.'],
+  ['33-pa-golvet', 2.44, 'Oj! Nu ritar kritan på golvet!'],
+  ['34-en-filt', 1.05, 'En filt!'],
+  ['35-farg-filten', 1.61, 'Vilken färg blir filten?'],
+  ['36-bla', 0.74, 'Blå!'],
+  ['37-upp-pa-filten', 3.16, 'En blå filt. Kaninen hoppar upp på filten.'],
+  ['38-strut-och-kula', 3.94, 'Kritan ritar en strut … och en kula … och en kula till!'],
+  ['39-en-glass', 0.96, 'En glass!'],
+  ['40-farg-glassen', 1.59, 'Vilken färg blir glassen?'],
+  ['41-rosa', 0.80, 'Rosa!'],
+  ['42-kall-och-god', 2.83, 'Mmm … en rosa glass.'],
+  ['43-en-tva-tre', 2.27, 'En ring. Två. Tre!'],
+  ['44-druvor', 1.00, 'Druvor!'],
+  ['45-farg-druvorna', 1.61, 'Vilken färg blir druvorna?'],
+  ['46-lila', 0.77, 'Lila!'],
+  ['47-en-nalle', 0.92, 'En nalle!'],
+  ['48-farg-nallen', 1.63, 'Vilken färg blir nallen?'],
+  ['49-gron-nalle', 2.02, 'Oj! En grön nalle?'],
+  ['50-kaninen-pekar', 4.74, 'Kaninen pekar på sin mage. Vilken färg ska nallen ha?'],
+  ['51-brun', 2.12, 'Brun! Precis som kaninen.'],
+  ['52-kram', 1.46, 'En stor kram.'],
+  ['53-ett-agg', 0.88, 'Ett ägg!'],
+  ['54-farg-agget', 1.58, 'Vilken färg blir ägget?'],
+  ['55-vit', 0.80, 'Vit!'],
+  ['56-forsiktigt', 2.90, 'Försiktigt, försiktigt … ner i korgen.'],
+  ['57-korgen-full', 2.73, 'Korgen är full! Nu är det picknick.'],
+  ['58-nagot-rott', 2.44, 'Vad tar kaninen upp? Något rött!'],
+  ['59-det-roda', 1.44, 'Det röda äpplet!'],
+  ['60-nagot-gult', 1.14, 'Och något gult …'],
+  ['61-den-gula', 1.53, 'Den gula bananen!'],
+  ['62-kvack', 3.68, 'Och vem säger kvack? Den gröna grodan!'],
+  ['63-nagot-lila', 1.10, 'Något lila …'],
+  ['64-de-lila', 1.32, 'De lila druvorna!'],
+  ['65-nagot-rosa', 1.12, 'Något rosa …'],
+  ['66-den-rosa', 2.39, 'Den rosa glassen! Mums.'],
+  ['67-sista-sak', 5.25, 'Titta, kritan ritar en sista sak. En stor båge, över hela väggen!'],
+  ['68-vilken-farg', 1.40, 'Vilken färg blir den?'],
+  ['69-alla-farger', 1.12, 'Alla färger!'],
+  ['70-en-regnbage', 1.35, 'En regnbåge!'],
+  ['71-tack-kritan', 2.14, 'Tack, kritan! Vad fint.'],
+  ['72-ska-kritan', 3.23, 'Vad sa du, kaninen? Ska kritan också vara med på picknick?'],
+  ['73-bra-ide', 1.50, 'Ja, bra idé!'],
+  ['74-hej-da', 1.13, 'Då säger vi hej då.'],
+  ['75-hej-da-kaninen', 3.21, 'Hej då, kritan! Och hej då, kaninen! Vi ses!'],
+  ['../hmm-1', 0.70, 'Hmm …'], ['../hmm-2', 1.88, 'Hmm …'], ['../hmm-3', 1.46, 'Hmm …'], ['../hmm-4', 1.96, 'Hmm …'],
+  ['../hmm-5', 2.24, 'Hmm …'], ['../hmm-6', 0.95, 'Hmm …'], ['../hmm-7', 0.60, 'Hmm …'],
+];
 export const L = n => ROST[n - 1][1];
-export const ORD = {};
-const GLES = 0.6;      // extra luft efter varje replik (format/bilderbok.md: glest tempo)
-const SVAR = 1.4;      // kaninens svar i pausen efter Malin
-const VAD = 3.0, FARG = 4.0;   // gisspauserna: vad det blir, vilken färg
+const GLES = 0.6, SVAR = 1.4, VAD = 3.0, FARG = 4.0;   // luft efter replik, kaninens svar, gisspauserna (vad, färg)
 const NY = (n, o, v = 0.8) => ['kanin-ny/kanin-ny-' + n, o, v];
-const BADD = Array.from({ length: 12 }, (_, i) => ['../musik/abc-bad-lang', i * 62.39, 0.22]);   // bädden lågt under allt (läggs i första raden)
+const RIT = (n, o, d) => ['krita-ritar/krita-ritar-' + n, o, 1.0, d];
 
-// Färgerna i ordning. in = inledningens replik (null = ingen), namn/fraga/ord/sak = replikerna, reakt = reaktionens repliker,
-// ljud = sakens ljud i reaktionen, kanin = kaninens svar efter namnet, hmm = vilken hmm (80–86).
+// Färgerna i ordning (klickarna överst på väggen, i den ordning de fylls)
 export const FARGER = [
-  { id: 'rod', farg: 'röd', hex: '#D9412B', sak: 'applet', in: null, namn: 6, fraga: 7, ord: 8, sakord: 9, reakt: [10, 11], hmm: 80,
-    ljud: [['nom/nom-1', 'efter:10'], NY('mmm-1', 'efter:11')], kanin: 'fortjust-1', text: 'kaninen tar en tugga ur äpplet' },
-  { id: 'gul', farg: 'gul', hex: '#F2C230', sak: 'banan', in: 12, namn: 13, fraga: 14, ord: 15, sakord: 16, reakt: [17], hmm: 81,
-    ljud: [['vick/vick-1', 0.2], NY('fniss-1', 1.6)], kanin: 'fortjust-2', text: 'bananen vickar på papperet' },
-  { id: 'gron', farg: 'grön', hex: '#5E9E3A', sak: 'groda', in: 18, namn: 19, fraga: 20, ord: 21, sakord: 22, reakt: [23], hmm: 82,
-    ljud: [['kvak/kvak-1', 0.1], ['hopp-mjuk/hopp-mjuk-1', 0.45, 0.5], ['hopp-mjuk/hopp-mjuk-2', 0.85, 0.5], NY('jippi-1', 'efter:23')], kanin: 'fortjust-1', text: 'grodan hoppar ner på golvet, kaninen hoppar efter' },
-  { id: 'orange', farg: 'orange', hex: '#EE8A2B', sak: 'morot', in: 24, namn: 25, fraga: 26, ord: 27, sakord: 28, reakt: [29, 30, 31], hmm: 83,
-    ljud: [['kanin-tack/kanin-tack-1', 'efter:29'], ['knaper-morot/knaper-morot-1', 'efter:30']], kanin: 'fortjust-2', text: 'moroten glider till kaninens tass: varsågod, tack, knapra' },
-  { id: 'bla', farg: 'blå', hex: '#3C86D0', sak: 'hink', in: 32, namn: 33, fraga: 34, ord: 35, sakord: 36, reakt: [37], hmm: 84,
-    ljud: [['hink-dunk/hink-dunk-1', 0.55], ['hink-dunk/hink-dunk-1', 0.95], NY('fniss-3', 'efter:37')], kanin: 'fortjust-1', text: 'kaninen trummar två gånger på hinken' },
-  { id: 'rosa', farg: 'rosa', hex: '#EE7FA6', sak: 'glass', in: 38, namn: 39, fraga: 40, ord: 41, sakord: 42, reakt: [43], hmm: 85,
-    ljud: [['slick/slick-1', 0.7], NY('mmm-2', 'efter:43')], kanin: 'fortjust-2', text: 'kaninen smakar på glassen, blundar av njutning' },
-  { id: 'lila', farg: 'lila', hex: '#8A55B5', sak: 'druvor', in: 12, namn: 44, fraga: 45, ord: 46, sakord: 47, reakt: [48], hmm: 86,
-    ljud: [['plopp/plopp-1', 0.85], ['plopp/plopp-1', 1.35], ['plopp/plopp-1', 1.85]], kanin: 'fortjust-1', text: 'tre druvor lyser upp en i taget, klistermärken 1–2–3' },
-  { id: 'brun', farg: 'brun', hex: '#9A6237', sak: 'nalle', in: 24, namn: 49, fraga: 50, ord: 51, sakord: 52, reakt: [53, 54], hmm: 80,
-    ljud: [NY('fniss-2', 'efter:53'), ['kanin-gullig/kanin-gullig-4', 'efter:54']], kanin: 'fortjust-2', text: 'kaninen kramar nallen (nya posen)' },
-  { id: 'vit', farg: 'vit', hex: '#FFFFFF', sak: 'agg', in: 18, namn: 55, fraga: 56, ord: 57, sakord: 58, reakt: [59], hmm: 81,
-    ljud: [['tass-klapp/tass-klapp-1', 0.5, 0.5], ['tass-klapp/tass-klapp-2', 1.0, 0.5], NY('fniss-1', 'efter:59')], kanin: 'fortjust-1', text: 'kaninen klappar ägget försiktigt' },
+  { id: 'rod', sak: 'applet', hex: '#D9412B' }, { id: 'gul', sak: 'banan', hex: '#F2C230' }, { id: 'gron', sak: 'groda', hex: '#5E9E3A' },
+  { id: 'orange', sak: 'morot', hex: '#EE8A2B' }, { id: 'bla', sak: 'filt', hex: '#3C86D0' }, { id: 'rosa', sak: 'glass', hex: '#EE7FA6' },
+  { id: 'lila', sak: 'druvor', hex: '#8A55B5' }, { id: 'brun', sak: 'nalle', hex: '#9A6237' }, { id: 'vit', sak: 'agg', hex: '#FFFFFF' },
 ];
+const FEL = { banan: '#3C86D0', nalle: '#5E9E3A' };   // kritan skojar: blå banan, grön nalle
 
-// reaktionsraden: rörelsen först (0,8 s), sedan replikerna med luft emellan; 'efter:N' = ljudet direkt efter replik N
-function reaktion(f) {
-  let s = 0.8; const malin = [], at = {};
-  for (const n of f.reakt) { malin.push([n, s]); at[n] = s + L(n); s += L(n) + GLES + 0.4; }
-  const ljud = f.ljud.map(([fil, o, v]) => [fil, typeof o === 'string' ? (o.startsWith('efter:') ? at[+o.slice(6)] + 0.1 : null) : o, v]).filter(l => l[1] !== null);
-  return { malin, ljud, d: s + 0.4 };
-}
+export const RADER = [{ id: '00', vy: 'titel', d: 8.7, bild: 'Sångintrot och titelkortet' }];
+const rad = (id, vy, d, o = {}) => RADER.push({ id, vy, d, ...o });
 
-export const RADER = [
-  { id: '00', vy: 'titel', d: 8.7, plats: 'Sångintrot och titelkortet', bild: 'Sångintrot (8,7 s, hela jingeln) och titelkortet *Kritan överraskar med färger*', ljudtext: 'jingeln (inte med i animatiken)', ansikte: '–' },
-  { id: '01', vy: 'hej-papper', d: 0.5 + L(1) + GLES, plats: 'Vardagsrummet, helbild', malin: [[1, 0.5]], ljud: [...BADD, ['hemmaljud/hemmaljud-1', 0, 0.12, 600]],
-    bild: 'Vardagsrummet: det stora ritpapperet tejpat på den blå väggen, kritan kommer in uppe till höger', ljudtext: 'bädden, rummet', ansikte: '–' },
-  { id: '02', vy: 'hej-kanin', d: 1.4 + L(2) + SVAR, plats: 'Helbild', malin: [[2, 1.4]], ljud: [['hopp-mjuk/hopp-mjuk-3', 0.3, 0.5], ['hopp-mjuk/hopp-mjuk-4', 0.8, 0.5], NY('hej-1', 1.5 + L(2))],
-    bild: 'Kaninen skuttar in från vänster och ställer sig framför papperet, vinkar till oss', ljudtext: '`kanin-ny-hej-1`', ansikte: 'jätteglad' },
-  { id: '03', vy: 'hej-nara', d: 0.3 + L(3) + SVAR + L(4) + GLES, plats: 'Närbild', malin: [[3, 0.3], [4, 0.3 + L(3) + SVAR]], ljud: [NY('ja-1', 0.4 + L(3))],
-    bild: 'Kaninen nickar: ja! och vänder sig mot papperet', ljudtext: '`kanin-ny-ja-1`', ansikte: 'glad' },
-];
+// --- Hej: kaninen kommer med en tom korg, kritan hjälper till -----------------------------------------------------------------
+rad('i1', 'hej', 0.4 + L(1) + 1.2, { malin: [[1, 0.4]], ljud: [['hopp-mjuk/hopp-mjuk-3', 0.5, 0.5], ['hopp-mjuk/hopp-mjuk-4', 1.0, 0.5], NY('hej-1', 0.5 + L(1))],
+  bild: 'Helbild: kaninen skuttar in från vänster med korgen och vinkar' });
+rad('i2', 'korg', 0.3 + L(2) + 1.6, { malin: [[2, 0.3]], ljud: [['korg/korg-1', 0.5 + L(2), 0.7]], bild: 'Halvnära: kaninen visar korgen och ställer ner den' });
+rad('i3', 'tom', 0.3 + L(3) + 1.3, { malin: [[3, 0.3]], ljud: [NY('trumpen-1', 0.4 + L(3))], bild: 'Kaninen tittar ner i korgen: tom' });
+rad('i4', 'kritan-kommer', 0.3 + L(4) + 1.4 + L(5) + GLES, { malin: [[4, 0.3], [5, 0.3 + L(4) + 1.4]], ev: [['nick', 0.3 + L(4) + 0.5]],
+  ljud: [['swoosh/swoosh-1', 0.3 + L(4) - 0.4, 0.5], NY('jippi-2', 0.5 + L(4) + 1.4 + L(5))], bild: 'Kritan kommer in och nickar: ja! Kaninen jublar' });
 
-for (const f of FARGER) {
-  const r = reaktion(f), P = `${f.farg}: `;
-  if (f.in) RADER.push({ id: f.id + '-a', vy: 'in', f: f.id, d: 0.4 + L(f.in) + GLES, plats: 'Helbild', malin: [[f.in, 0.4]],
-    bild: P + 'kaninen tittar mot papperet, kritan kommer in', ljudtext: '–', ansikte: 'nyfiken' });
-  RADER.push(
-    { id: f.id + '-b', vy: 'ritar', f: f.id, d: 4.6, plats: 'Detalj: papperet', malin: [[f.hmm, 1.6]], ljud: [['krita-ritar/krita-ritar-' + (1 + FARGER.indexOf(f) % 8), 0.1, 1.0, 4.3]],
-      bild: P + 'kritan ritar konturen i ett drag och sedan detaljstrecken (neutral linje)', ljudtext: 'kritan ritar', ansikte: '–' },
-    { id: f.id + '-c', vy: 'vanta', f: f.id, d: L(5) + VAD, plats: 'Detalj, kryper in', malin: [[5, 0]],
-      bild: P + 'konturen klar, kritan svajar på väntplatsen. **Gisspaus 3 s**', ljudtext: 'bara bädden', ansikte: '–' },
-    { id: f.id + '-d', vy: 'namn', f: f.id, d: 0.2 + L(f.namn) + SVAR, plats: 'Närbild kaninen', malin: [[f.namn, 0.2]], ljud: [NY(f.kanin, 0.3 + L(f.namn))],
-      bild: P + 'kaninen ser vad det är och blir glad (reaktionsslag)', ljudtext: '`kanin-ny-' + f.kanin + '`', ansikte: 'förtjust' },
-    { id: f.id + '-e', vy: 'fraga', f: f.id, d: L(f.fraga) + FARG, plats: 'Detalj: papperet', malin: [[f.fraga, 0]],
-      bild: P + 'konturen, kritan svajar. **Gisspaus 4 s**', ljudtext: 'bara bädden', ansikte: '–' },
-    { id: f.id + '-f', vy: 'fyll', f: f.id, d: 0.9 + L(f.ord) + 0.3 + L(f.sakord) + GLES, plats: 'Detalj', malin: [[f.ord, 0.9], [f.sakord, 1.2 + L(f.ord)]],
-      ljud: [['pling/pling-1', 0.1, 1.0], ['klistra/klistra-1', 0.9]],
-      bild: P + 'bilden fylls i inifrån, gnistor; färgklicken slås upp som klistermärke på färgordet', ljudtext: '`pling`, `klistra`', ansikte: '–' },
-    { id: f.id + '-g', vy: 'reakt', f: f.id, d: r.d, plats: 'Halvnära kaninen och saken', malin: r.malin, ljud: r.ljud,
-      bild: P + f.text, ljudtext: f.ljud.map(l => '`' + l[0].split('/')[1] + '`').join(', '), ansikte: 'glad' },
-    { id: f.id + '-h', vy: 'blad', f: f.id, d: 1.6, plats: 'Helbild', ljud: [['ritsch/ritsch-1', 0.6]],
-      bild: P + 'klicken flyger upp i raden, bladet rivs av och ett nytt blad är under', ljudtext: '`ritsch`', ansikte: 'glad' });
-}
+// --- Byggstenar ---------------------------------------------------------------------------------------------------------------
+let rn = 0;
+const ritar = (s, d, o = {}) => { const t0 = o.t0 ?? 0.3, t1 = o.t1 ?? d - 0.3;
+  rad(s + '-rit' + (rn++), o.vy || 'ritar', d, { sak: s, ...o, ev: [['rit', s, t0, t1, o.till ?? -1], ...(o.ev || [])], ljud: [RIT(1 + rn % 8, t0 - 0.1, t1 - t0 + 0.2), ...(o.ljud || [])] }); };
+const vad = s => rad(s + '-vad', 'vanta', L(6) + VAD, { sak: s, malin: [[6, 0]], ev: [['vanta', s, 0]] });
+const namn = (s, n, kanin) => rad(s + '-namn', 'namn', 0.2 + L(n) + SVAR, { sak: s, malin: [[n, 0.2]], ljud: [NY(kanin, 0.35 + L(n))] });
+const fraga = (s, n, id = '-farg') => rad(s + id, 'fraga', L(n) + FARG, { sak: s, malin: [[n, 0]], ev: id === '-farg' ? [] : [['vanta', s, 0]] });
+const fyll = (s, nn, o = {}) => { let x = 0.9; const malin = nn.map(n => { const m = [n, x]; x += L(n) + 0.3; return m; });
+  rad(s + (o.id || '-fyll'), 'fyll', x + (o.efter ?? 0.6), { sak: s, malin, ev: [['fyll', s, 0.1, o.fel || null], ...(o.fel ? [] : [['ut', s, 0.9]])],
+    ljud: [['pling/pling-1', 0.1, 1.0], ['klistra/klistra-1', 0.9]] }); };
+const tillKorg = (s, n = 11, d = 0.75) => rad(s + '-korg', 'tillkorg', Math.max(2.4, 0.3 + L(n) + 1.0), { sak: s, malin: [[n, 0.3]], ev: [['flytt', s, 0.35, d, 'korg', 170]],
+  ljud: [['swoosh/swoosh-2', 0.35, 0.45], ['landa-mjuk/landa-mjuk-2', 0.35 + d, 0.5], NY('fniss-' + (1 + RADER.length % 4), 0.55 + d)] });
 
-// Minns du?
-RADER.push({ id: 'm0', vy: 'minns', d: 0.4 + L(60) + GLES, plats: 'Klistermärkesraden', malin: [[60, 0.4]], bild: 'Kameran går upp till raden med nio färgklickar', ljudtext: '–', ansikte: '–' });
-FARGER.forEach((f, i) => RADER.push({ id: 'm-' + f.id, vy: 'minns-sak', f: f.id, d: L(61 + i) + VAD + L(f.sakord) + 0.5, plats: 'Klicken → saken',
-  malin: [[61 + i, 0], [f.sakord, L(61 + i) + VAD]], ljud: [['pling/pling-2', L(61 + i) + VAD - 0.1, 0.6]],
-  bild: `${f.farg}: klicken lyser i raden, paus 3 s, sedan saken i närbild`, ljudtext: '`pling`', ansikte: '–' }));
+// --- 1 Äpplet: leken en gång, rakt -------------------------------------------------------------------------------------------
+ritar('applet', 4.6, { malin: [[76, 1.8]] });
+vad('applet'); namn('applet', 7, 'fortjust-1'); fraga('applet', 8); fyll('applet', [9, 10]); tillKorg('applet');
 
-// Regnbågen
-RADER.push(
-  { id: 'r1', vy: 'regn-ritar', d: 0.3 + L(70) + 1.4, plats: 'Detalj: papperet', malin: [[70, 0.3]], ljud: [['krita-ritar/krita-ritar-3', 0.2, 1.0, L(70) + 1.2]],
-    bild: 'Kritan ritar en stor båge, fem band', ljudtext: 'kritan ritar', ansikte: '–' },
-  { id: 'r2', vy: 'regn-vanta', d: L(71) + FARG, plats: 'Detalj', malin: [[71, 0]], bild: 'Bågen klar, kritan svajar. **Gisspaus 4 s**', ljudtext: 'bädden', ansikte: '–' },
-  { id: 'r3', vy: 'regn-fyll', d: 0.8 + L(72) + 0.2 + L(73) + SVAR, plats: 'Detalj → helbild', malin: [[72, 0.8], [73, 1.0 + L(72)]],
-    ljud: [['glitter/glitter-1', 0.1, 0.9], NY('jippi-2', 1.1 + L(72) + L(73))], bild: 'Bandet fylls ett i taget från vänster, glitter; kaninen hoppar jätteglad', ljudtext: '`glitter`, `kanin-ny-jippi-2`', ansikte: 'jätteglad' },
-  { id: 'r4', vy: 'regn-tack', d: 0.3 + L(74) + GLES, plats: 'Halvnära', malin: [[74, 0.3]], bild: 'Kaninen vinkar till kritan som flyger ut', ljudtext: '–', ansikte: 'glad' });
+// --- 2 Bananen: fel färg! ----------------------------------------------------------------------------------------------------
+rad('banan-in', 'in', 0.4 + L(12) + GLES, { sak: 'banan', malin: [[12, 0.4]] });
+ritar('banan', 4.4); vad('banan'); namn('banan', 13, 'fortjust-2'); fraga('banan', 14);
+rad('banan-fel', 'fel', 1.0 + L(15) + 0.3, { sak: 'banan', malin: [[15, 1.0]], ev: [['fyll', 'banan', 0.1, FEL.banan]], ljud: [['pling/pling-2', 0.1, 0.9]] });
+rad('banan-nej', 'nej', 0.9 + L(16) + 0.5, { sak: 'banan', malin: [[16, 0.9]], ljud: [NY('trumpen-2', 0.3)] });
+fraga('banan', 17, '-ska');
+fyll('banan', [18, 19]); tillKorg('banan');
 
-// Hej då
-RADER.push(
-  { id: 'h1', vy: 'alla', d: 0.4 + L(75) + GLES, plats: 'Helbild, alla saker', malin: [[75, 0.4]], bild: 'Alla nio saker runt kaninen, regnbågen på papperet', ljudtext: '–', ansikte: 'glad' },
-  { id: 'h2', vy: 'hejda-nara', d: 0.3 + L(76) + SVAR + L(77) + GLES, plats: 'Närbild', malin: [[76, 0.3], [77, 0.3 + L(76) + SVAR]], ljud: [NY('ja-2', 0.4 + L(76))],
-    bild: 'Kaninen nickar: ja, rita också!', ljudtext: '`kanin-ny-ja-2`', ansikte: 'glad' },
-  { id: 'h3', vy: 'hejda', d: 0.3 + L(78) + 0.3 + L(79) + SVAR + 1.2, plats: 'Helbild → kritirisen', malin: [[78, 0.3], [79, 0.6 + L(78)]], ljud: [['kanin-gullig/kanin-hejda-1', 0.7 + L(78) + L(79)]],
-    bild: 'Kaninen vinkar hej då, kritirisen sluts runt kaninen', ljudtext: '`kanin-hejda-1`', ansikte: 'jätteglad' });
+// --- 3 Grodan: kaninen gissar fel (en boll?) ---------------------------------------------------------------------------------
+ritar('groda', 3.6, { till: 0, malin: [[20, 0.3]] });
+rad('groda-boll', 'boll', 1.2 + L(21) + 2.2, { sak: 'groda', malin: [[21, 1.2]], ljud: [NY('fragande-1', 0.2)] });
+ritar('groda', 4.6, { vy: 'ritar-nara', t0: 0.2, malin: [[22, 1.0]] });
+namn('groda', 23, 'fortjust-2'); fraga('groda', 24, '-farg2');
+fyll('groda', [25], { efter: 0.4 });
+rad('groda-hopp', 'groda-hopp', 1.8 + L(26) + 1.0, { sak: 'groda', malin: [[26, 1.8]], ev: [['flytt', 'groda', 0.3, 1.3, 'kant', 120]],
+  ljud: [['kvak/kvak-1', 0.1], ['hopp-mjuk/hopp-mjuk-1', 0.9, 0.5], ['landa-mjuk/landa-mjuk-3', 1.6, 0.5], NY('fniss-2', 1.9 + L(26))] });
+
+// --- 4 Moroten: kaninen vet redan ---------------------------------------------------------------------------------------------
+ritar('morot', 2.4 + L(27) + 2.0, { vy: 'vet-redan', till: 2, t1: 1.9, malin: [[27, 2.4]], ljud: [NY('sniff-1', 1.7, 0.7), NY('jippi-1', 2.2, 0.6)] });
+ritar('morot', 3.0, { t0: 0.2 });
+namn('morot', 28, 'fortjust-1'); fraga('morot', 29, '-farg2'); fyll('morot', [30], { efter: 0.4 });
+rad('morot-ge', 'ge', 0.4 + L(31) + 1.2 + L(32) + 0.8, { sak: 'morot', malin: [[31, 0.4], [32, 0.4 + L(31) + 1.2]], ev: [['flytt', 'morot', 0.2, 0.8, 'hand', 120]],
+  ljud: [['kanin-tack/kanin-tack-1', 0.5 + L(31)], ['knaper-morot/knaper-morot-1', 0.4 + L(31) + 1.2], ['knaper-morot/knaper-morot-1', 0.4 + L(31) + 2.4]] });
+
+// --- 5 Filten: stor, blå, ner på golvet ---------------------------------------------------------------------------------------
+rad('filt-in', 'in', 0.4 + L(12) + GLES, { sak: 'filt', malin: [[12, 0.4]] });
+ritar('filt', 4.6, { malin: [[78, 1.6]] });
+vad('filt'); namn('filt', 34, 'fortjust-2'); fraga('filt', 35); fyll('filt', [36], { efter: 0.4 });
+rad('filt-ner', 'filt-ner', 1.0 + L(37) + 1.2, { sak: 'filt', malin: [[37, 1.0]], ev: [['flytt', 'filt', 0.2, 1.2, 'golv', 120]],
+  ljud: [['swoosh/swoosh-3', 0.2, 0.5], ['prassel-tyg/prassel-tyg-1', 1.2, 0.6], ['hopp-mjuk/hopp-mjuk-2', 2.4, 0.5], ['landa-mjuk/landa-mjuk-1', 2.85, 0.5], NY('jippi-2', 3.2, 0.6)] });
+
+// --- 6 Glassen: strut, kula, kula till ---------------------------------------------------------------------------------------
+rad('glass-rit', 'ritar-nara', 0.3 + L(38) + 2.0, { sak: 'glass', malin: [[38, 0.3]],
+  ev: [['rit', 'glass', 0.5, 1.6, 2], ['rit', 'glass', 2.0, 2.9, 3], ['rit', 'glass', 3.2, 4.2, -1]], ljud: [RIT(4, 0.4, 3.8)] });
+namn('glass', 39, 'fortjust-2'); fraga('glass', 40, '-farg2'); fyll('glass', [41], { efter: 0.4 });
+rad('glass-mmm', 'mmm', 0.3 + L(42) + 0.7, { sak: 'glass', malin: [[42, 0.3]], ljud: [['slick/slick-1', 0.4 + L(42)], NY('mmm-2', 0.9 + L(42), 0.7)] });
+tillKorg('glass');
+
+// --- 7 Druvorna: en ring, två, tre -------------------------------------------------------------------------------------------
+rad('druvor-rit', 'ritar-nara', 0.4 + L(43) + 3.6, { sak: 'druvor', malin: [[43, 0.4]],
+  ev: [['rit', 'druvor', 0.4, 1.0, 0], ['rit', 'druvor', 1.15, 1.75, 1], ['rit', 'druvor', 1.9, 2.5, 2], ['rit', 'druvor', 3.0, 6.0, -1]], ljud: [RIT(6, 0.3, 5.8)] });
+vad('druvor'); namn('druvor', 44, 'fortjust-1'); fraga('druvor', 45); fyll('druvor', [46], { efter: 0.4 }); tillKorg('druvor');
+
+// --- 8 Nallen: grön? Nej, brun som kaninen -------------------------------------------------------------------------------------
+ritar('nalle', 5.0, { malin: [[78, 1.8]] });
+vad('nalle'); namn('nalle', 47, 'fortjust-2'); fraga('nalle', 48);
+rad('nalle-fel', 'fel', 1.0 + L(49) + 0.3, { sak: 'nalle', malin: [[49, 1.0]], ev: [['fyll', 'nalle', 0.1, FEL.nalle]], ljud: [['pling/pling-2', 0.1, 0.9]] });
+rad('nalle-pekar', 'pekar', 0.6 + L(50) + 3.0, { sak: 'nalle', malin: [[50, 0.6]], ljud: [NY('trumpen-3', 0.2)] });
+fyll('nalle', [51]);
+rad('nalle-kram', 'kram', 0.8 + L(52) + 2.0, { sak: 'nalle', malin: [[52, 0.8]], ev: [['flytt', 'nalle', 0.2, 0.7, 'famn', 110], ['flytt', 'nalle', 0.8 + L(52) + 0.8, 0.8, 'filt', 90]],
+  ljud: [['kanin-gullig/kanin-gullig-4', 0.9 + L(52)], ['landa-mjuk/landa-mjuk-4', 0.8 + L(52) + 1.6, 0.5]] });
+
+// --- 9 Ägget: försiktigt, försiktigt --------------------------------------------------------------------------------------------
+ritar('agg', 4.2, { malin: [[80, 1.6]] });
+vad('agg'); namn('agg', 53, 'fortjust-1'); fraga('agg', 54); fyll('agg', [55], { efter: 0.4 });
+tillKorg('agg', 56, 2.0);
+
+// --- Picknick: kaninen plockar upp sakerna en i taget ------------------------------------------------------------------------
+rad('p0', 'picknick', 0.4 + L(57) + 1.4, { malin: [[57, 0.4]], ev: [['rulla', 0.3]], ljud: [['ritsch/ritsch-1', 0.3], NY('jippi-1', 0.6 + L(57))] });
+const plocka = (id, s, fr, sv, o = {}) => { const t1 = 0.3 + L(fr) + (o.paus ?? 2.5), tb = t1 + 0.7 + L(sv) + 0.4;
+  rad(id, 'plocka', tb + 1.0, { sak: s, malin: [[fr, 0.3], [sv, t1 + 0.7]], ev: [['flytt', s, t1, 0.6, 'visa', 120], ['flytt', s, tb, 0.6, 'korg', 120]],
+    ljud: [['swoosh/swoosh-4', t1, 0.4], ...(o.ljud ? o.ljud(t1 + 0.7 + L(sv)) : []), ['landa-mjuk/landa-mjuk-5', tb + 0.6, 0.45]] }); };
+plocka('p-rod', 'applet', 58, 59, { ljud: t => [['nom/nom-1', t + 0.05]] });
+plocka('p-gul', 'banan', 60, 61);
+rad('p-gron', 'plocka-groda', 0.8 + L(62) + 1.0, { sak: 'groda', malin: [[62, 0.8]], ljud: [['kvak/kvak-2', 0.15], ['kvak/kvak-1', 0.8 + L(62) + 0.1]] });
+plocka('p-lila', 'druvor', 63, 64);
+plocka('p-rosa', 'glass', 65, 66, { ljud: t => [['slick/slick-1', t - 0.6]] });
+
+// --- Regnbågen över hela väggen -----------------------------------------------------------------------------------------------
+rad('r1', 'regn-ritar', 0.3 + L(67) + 1.6, { malin: [[67, 0.3]], ev: [['rit', 'regn', 0.6, 0.3 + L(67) + 1.3, -1]], ljud: [RIT(3, 0.5, L(67) + 1.2)] });
+rad('r2', 'regn-vanta', L(68) + FARG, { malin: [[68, 0]], ev: [['vanta', 'regn', 0]] });
+rad('r3', 'regn-fyll', 0.8 + L(69) + 0.2 + L(70) + SVAR, { malin: [[69, 0.8], [70, 1.0 + L(69)]], ev: [['fyll', 'regn', 0.8, null], ['ut', 'regn', 1.6 + L(69) + L(70)]],
+  ljud: [['glitter/glitter-1', 0.8, 0.9], NY('jippi-2', 1.1 + L(69) + L(70))] });
+rad('r4', 'regn-tack', 0.3 + L(71) + GLES, { malin: [[71, 0.3]] });
+
+// --- Hej då: kritan får vara med på picknicken ------------------------------------------------------------------------------------
+rad('h1', 'hejda-nara', 0.3 + L(72) + SVAR + L(73) + GLES, { malin: [[72, 0.3], [73, 0.3 + L(72) + SVAR]], ljud: [NY('ja-2', 0.4 + L(72))] });
+rad('h2', 'hejda', 0.3 + L(74) + 0.3 + L(75) + SVAR + 1.4, { malin: [[74, 0.3], [75, 0.6 + L(74)]], ev: [['krita-filt', 0.2]],
+  ljud: [['kanin-gullig/kanin-hejda-1', 0.7 + L(74) + L(75)]] });

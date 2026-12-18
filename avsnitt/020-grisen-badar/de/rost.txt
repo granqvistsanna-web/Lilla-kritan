@@ -11,7 +11,7 @@
 11-vad-sager-man  [curious] Ooh… gefällt sie dir?
 12-tack  [happy] Danke, lieber Malstift!
 13-hoppar-i  [surprised] Hui! Rein in die Wanne… platsch!
-14-inte-dumt  [laughs] Haha! Baden ist ja doch schön!
+14-inte-dumt  [laughs] Baden ist ja doch schön!
 15-pratar  [chuckles] Grunz… quietsch! Grunz… quietsch!
 16-skont  [happy sigh] Mmm… schön warm.
 17-ankan-sitter  [laughs] Huch! Die Ente sitzt ja auf deinem Kopf!

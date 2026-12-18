@@ -1,6 +1,8 @@
 # YouTube (polska) – Avsnitt 076 Lamparcik odwiedza zwierzątka
 
 Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+**Uppladdad 17 dec 2026 och schemalagd 1 jan 2027 kl. 17:00 (Europe/Stockholm): https://youtu.be/7pchcycbgXE.** Utan egen miniatyr (kanalen är inte telefonverifierad) och utan kapitel: kapitelraderna (`[rad NN]`, saknade tider) och 0:00-raden togs bort ur beskrivningen på YouTube; lägg in kapitel med riktiga tider när de är räknade. Ingen spellista (finns inga på kanalen).
+
 
 Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 

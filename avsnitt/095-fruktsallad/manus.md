@@ -9,7 +9,7 @@ Syskon till [094 Frukten dansar](../094-frukten-dansar/manus.md): samma värld, 
 | 0 · Plan | ✅ Sanna 2026-12-17: *"1 och 2, sedan 3"* (094 först, sedan den här) |
 | Repliker | ✅ inspelade 2026-12-17 i en hel tagning (ElevenLabs v4, Malin, 530 tecken) och delade: `assets/ljud/roster/fruktsallad/01–19-*.m4a`, tagningen i `tagningar/tagning-1.mp3`. Whisper hör alla repliker rätt, inga klippta ord. ⏳ Sanna lyssnar |
 | Bädden | ✅ uppmätt 2026-12-17, se *Bädden* |
-| 1 · Stillbilder | – jordgubben och päronet klara 17/12 |
+| 1 · Stillbilder | ⏳ **väntar på Sanna** (2026-12-18): [`scener/stillbilder.jpg`](scener/stillbilder.jpg), 21 bilder från titeln till hej då. Scenen i `scener/salladen/`, stillbilder med `bash scener/stills.sh [tider]` |
 | 2 · Förhandsvisning | – |
 | 3 · Slutrendering | – |
 
@@ -25,8 +25,8 @@ Syskon till [094 Frukten dansar](../094-frukten-dansar/manus.md): samma värld, 
 | **Bädd** | `assets/ljud/musik/playtime-groove.m4a`, 4:00, ca 99 slag/min (nästan som 081, så 081:s dans och `BAS` passar) |
 | **Figurer (3)** | kaninen ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md)), sedan musen ([`musen-mille`](../../karaktarer/musen-mille.md), rigg från 083) och grodan ([`grodan-gurra`](../../karaktarer/grodan-gurra.md), rigg från 084) |
 | **Platser (2)** | A: ängen med bordet och skålen (094:s värld). B: tonbottnarna |
-| **Saker** | stora skålen ([`skal-stor`](../../rekvisita/skal-stor.md)), tio frukter, en sked i kod |
-| **Nytt att göra** | 1. jordgubben (samma som i 094). 2. päronet |
+| **Saker** | bordet, den stora skålen och tre små skålar i 3D-kod (Sanna 2026-12-17: skal-stor är djurskålen med fisken), tio frukter, en sked i kod |
+| **Nytt att göra** | 1. jordgubben (samma som i 094). 2. päronet. 3. blåbären ([`blabar-klunga`](../../rekvisita/blabar-klunga.md), Flow 17/12: det fanns bara busken) |
 | **Kärna** | kaninen gör fruktsallad till kompisarna, och vi räknar frukterna som hoppar ner i skålen |
 | **Barnet övar på** | räkna till tio, fruktnamn |
 | **Titel i himlen** | **Fruktsallad**, en färg: jordgubbsröd `#EE4B3B` med vit kant |
@@ -46,7 +46,7 @@ Syskon till [094 Frukten dansar](../094-frukten-dansar/manus.md): samma värld, 
 | 3 | apelsin | ljusorange | ✅ |
 | 4 | jordgubbe | ljuskorall | ✅ ny 17/12 ([`jordgubbe`](../../rekvisita/jordgubbe.md)) |
 | 5 | druvor | ljuslila | ✅ |
-| 6 | blåbär | ljusblå | ✅ (012) |
+| 6 | blåbär | ljusblå | ✅ ny 17/12 ([`blabar-klunga`](../../rekvisita/blabar-klunga.md)) |
 | 7 | citron | ljus citrongul | ✅ |
 | 8 | päron | ljusgrön | ✅ ny 17/12 ([`paron`](../../rekvisita/paron.md)) |
 | 9 | ananas | ljust guld | ✅ |
@@ -125,3 +125,14 @@ Plopp på varje landning (svagt, 0,3), ett större plopp på tian, en sked som k
 
 - Titel: *Fruit Salad Counting 1 to 10 🍓 Learn Numbers with Fruit for Toddlers*.
 - Shanny läser, omskrivet till naturlig amerikansk engelska: *"One! Banana."* … *"Ten fruits. Fruit salad!"*. Görs först när den svenska versionen är godkänd.
+
+## Grind 1 (2026-12-17/18): så är det byggt
+
+- `storyboard/takt.mjs`: alla 381 slag, `BAS`, taktettan på slag 1, `B` (filmens delar i slag), `TAL(n)`, `KLIPP(n)`, `LAND(n)`. Ett tal = 16 slag (ca 9,7 s), landningen på taktettan (slag 8).
+- `scener/salladen/salladen.js`: 094:s äng och tonbottnar, titeln ur 081. **Bordet och skålarna i 3D-kod** (en färg: trä, himmelsblå skål med vit kant). Kaninen står **bredvid** bordet (bakom det syntes bara huvudet). Frukterna utan ansikte faller ner i skålen och ligger kvar, staplade bakifrån och uppåt.
+- Siffrorna: ett stort klistermärke till höger om skålen när frukten landar, sedan en rad 1–10 i överkant till omröringen. **8, 9 och 10 är nya** i `verktyg/klistermarke.js` (inte godkända än).
+- Kaninen 0,44 (öronen räknas med), musen 0,35, grodan 0,33, så att kropparna blir lika stora. Citronen: kaninen rynkar nosen (`usch`), sedan fniss.
+- **Äter på gräset**, var och en ur sin lilla skål (högst två vid samma skål), inte vid bordet. Dansen på samma plats, samma rörelse på samma slag.
+- Ljudet: bädden 0,8, Malin 2,5 efter handlingen, plopp 0,3 på varje landning, större på tian. **Bädden sänks inte under Malin än** (starta saknar det), görs till grind 2.
+- Ej gjort än: rörelsen bedömd i film, `--kontroll`, att kaninen rör om med tassen på skeden (skeden snurrar själv), förhandsvisning.
+- *(att titta på)* Raden med siffror ligger över kaninens öron i närbilderna.

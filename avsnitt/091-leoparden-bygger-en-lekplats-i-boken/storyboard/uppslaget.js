@@ -1,15 +1,22 @@
 // 091: uppslaget, byggt en gång för storyboarden (grind 5) och scenen (grind 6). Bondgårdens uppslag 1 ur 075 utan ladugård och traktor,
 // staketet längs hela baksidan (som grind2/boken.js, stillbilderna Sanna godkände 2026-12-17). byggLekplatsen(SC) → korten, fordonen och vyerna.
 // Fordonen läggs ihop ur sina delar (assets/rekvisita/<f>/<f>-rigg.json, verktyg/klipp_fordon.py) i radens pose, på en fast duk per fordon,
-// med ögon och glad mun i kod (format/regler.md) i fönstret. Rutschkanan är speglad: stegen till höger, kanan ner till vänster i sandlådan.
+// med ögon och glad mun i kod (format/regler.md) i fönstret. Rutschkanan är v2 (097, tagning 3): stegen till höger, kanan ner till vänster i sandlådan.
+// Grind 6 (Sanna 2026-12-17 "look at lekplats scene with mouse and elephant", "make it more visually stunning"): 097:s lekplats – vita staketet v2,
+// träden bakom staketet, skuggträdet, blommor och en grästuva i förgrunden och solen med ansikte. Gungställningen och leksakerna är inte med (fordonen står vid staketet).
 import * as THREE from 'three';
 import { duk, tex, trim, SIDA, kritYta } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { v3, bild, lad, stall, kontur } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ, MW, fotSank, byggUppslaget } from '/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppslaget.js';
+import { solAnsikte } from '/avsnitt/097-motsatser-i-boken-2/storyboard/uppslaget.js';
+const P = '/produktion/three-rum/popupbok/bilder/', RV2 = RQ + 'rutschkana-gul-v2/cut/rutschkana-gul-v2';
 
 // ---- platserna [x, z, höjd] ----
 export const SL = [-0.3, 0.1, 0.15];          // sandlådan (och gropen)
-export const RK = [0.04, 0.08, 0.28];         // rutschkanan på ritningen: stegen till höger, kanan slutar i sandlådans högra del
+export const RK = [0.04, 0.08, 0.26];         // rutschkanan v2 på ritningen: stegen till höger, kanan slutar i sandlådans högra del
+// rutschkanans punkter (x från kortets mitt, y över sidan): räckets topp där kroken håller, plattformen, stegens fot och kanan uppifrån och ner (v2-bildens px)
+const RPX = ([px, py]) => [(px / 1863 - 0.5) * RK[2] * 1863 / 1158, (1 - py / 1158) * RK[2]];
+export const RACKE = RPX([1570, 60]), PLATTFORM = RPX([1590, 250]), STEGE = RPX([1590, 1158]), KANAN = [[1300, 230], [1100, 320], [900, 560], [700, 860], [450, 1010], [120, 1040]].map(RPX);
 export const RV = [0.62, 0.2];                // rutschkanan väntar på gräset till höger
 export const HOGX = -0.3, HOGZ = -0.08;       // jordhögen bakom gropen
 export const LX = 0.34, LZ = 0.22;            // leopardens plats
@@ -26,7 +33,7 @@ const PAD = 900, DW = 2048 + 2 * PAD, DH = 2048 + PAD;
 const vridP = (p, c, a) => { const r = -a * Math.PI / 180, dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * Math.cos(r) - dy * Math.sin(r), c[1] + dx * Math.sin(r) + dy * Math.cos(r)]; };
 
 export async function byggLekplatsen(SC) {
-  const { scen } = SC, U = await byggUppslaget(scen, { farg: '#E3A92B', figur: (await bild(RQ + 'rutschkana-gul/cut/rutschkana-gul.png')) }), { kort, platt } = U;
+  const { scen } = SC, U = await byggUppslaget(scen, { farg: '#E3A92B', figur: (await bild(RV2 + '.png')) }), { kort, platt } = U;
   for (const r of [SC.R, SC.renderer]) if (r) r.localClippingEnabled = true;
   const K = (m, h, x, z, o = {}) => { const k = kort(m, h, x, z, { ...o, y: (o.y ?? SIDA) - (o.sank ?? fotSank(m.image)) * h }); stall(k, 1); return k; };
   const av = k => { k.m.visible = false; if (k.flik) k.flik.visible = false; };
@@ -36,8 +43,18 @@ export async function byggLekplatsen(SC) {
   const [LADA, FALT, ST1, ST2, TRAD1, TRAD2, TRAKTOR, HALMBAL, HINK] = U.UPP[1];
   for (const k of [LADA, TRAD2, TRAKTOR, HALMBAL, HINK, U.UPP[1][9]]) av(k);
   U.UPP[1].slice(10).forEach(av);
-  const STAKET = [ST1, ST2]; for (let x = -0.32; x < 1.05; x += 0.231) STAKET.push(K(ST1.m.material.map, 0.14, x, -0.31));
-  const GARD = [FALT, TRAD1, ...STAKET];   // det som syns på uppslaget
+  av(ST1); av(ST2); av(FALT); av(TRAD1);
+  // 097:s lekplats: det vita staketet v2 i ett kort, träden bakom staketet (rötterna i gräset), skuggträdet till höger bakom rutschkanan,
+  // blommor och en grästuva i förgrunden långt från figurerna
+  const [TV1, TV2, TV3, STV] = await Promise.all([P + 'trad-var-1.png', P + 'trad-var-2.png', P + 'trad-var-3.png', RQ + 'staket-v2/cut/staket-v2-vit.png'].map(lad));
+  const trad = (m, h, x, z) => K(m, h, x, z, { sank: fotSank(m.image) + 0.05 });
+  const STAKET = [K(STV, 0.14, 0.05, -0.31)];
+  const TRAD = [trad(TV1, 0.8, -1.02, -0.44), trad(TV3, 0.62, -0.68, -0.52), trad(TV2, 0.74, 1.08, -0.46), trad(TV3, 0.56, 0.78, -0.56), trad(TV2, 0.7, 0.52, -0.14)];
+  const LEK = [];
+  for (const [f, h, x, z] of [['lag-gul', 0.1, -0.72, 0.5], ['flack-rosa', 0.07, -0.3, 0.66], ['flack-vit', 0.07, 0.72, 0.52]]) LEK.push(K(await lad(RQ + 'blomgrupper/cut/' + f + '.png'), h, x, z));
+  LEK.push(K(await lad(RQ + 'grastuvor/cut/tuva-bred.png'), 0.06, 0.6, 0.58));
+  const SOL = U.SOLMOLN.at(-1); SOL.material.map = tex(trim(solAnsikte(await bild(P + 'sol-bok.png')))); SOL.material.needsUpdate = true;
+  const GARD = [...TRAD, ...LEK, ...STAKET];   // det som syns på uppslaget
 
   // ---- fordonen: en fast duk per fordon, ritas om i radens pose ----
   const FORDON = {};
@@ -57,7 +74,8 @@ export async function byggLekplatsen(SC) {
       q.drawImage(I[rigg.fil_kaross], PAD, PAD);
       // ansiktet: ögon med glans, rosa kinder, glad mun
       q.fillStyle = 'rgba(246,128,160,0.55)'; for (const s of [-1, 1]) { q.beginPath(); q.ellipse(A.mun[0] + s * 92, A.mun[1] - 28, 30, 16, 0, 0, 7); q.fill(); }
-      for (const [x, y] of A.ogon) { q.fillStyle = '#2a1d1a'; q.beginPath(); q.ellipse(x + PAD, y + PAD, 24, 30, 0, 0, 7); q.fill(); q.fillStyle = '#fff'; q.beginPath(); q.arc(x + PAD - 8, y + PAD - 13, 8, 0, 7); q.fill(); }
+      for (const [x, y] of A.ogon) { if (pose.blunda) { q.strokeStyle = '#2a1d1a'; q.lineWidth = 11; q.lineCap = 'round'; q.beginPath(); q.arc(x + PAD, y + PAD - 12, 22, 0.2 * Math.PI, 0.8 * Math.PI); q.stroke(); continue; }   // blink
+        q.fillStyle = '#2a1d1a'; q.beginPath(); q.ellipse(x + PAD, y + PAD, 24, 30, 0, 0, 7); q.fill(); q.fillStyle = '#fff'; q.beginPath(); q.arc(x + PAD - 8, y + PAD - 13, 8, 0, 7); q.fill(); }
       q.strokeStyle = '#3A2414'; q.lineWidth = 13; q.lineCap = 'round'; q.beginPath(); q.arc(A.mun[0] + PAD, A.mun[1] + PAD - 26, 42, 0.22 * Math.PI, 0.78 * Math.PI); q.stroke();
       if (namn === 'gravskopa') { const a = pose.arm, s = pose.skopa; lagg(I[D.arm.fil], D.arm.vrid, a); lagg(I[D.skopa.fil], D.skopa.vrid, a + s, vridP(D.skopa.vrid, D.arm.vrid, a)); }
       if (namn === 'tippbil') {
@@ -74,7 +92,7 @@ export async function byggLekplatsen(SC) {
         q.strokeStyle = rigg.rep.farg; q.lineWidth = rigg.rep.bredd; q.lineCap = 'round'; q.beginPath(); q.moveTo(topp[0] + PAD, topp[1] + PAD); q.lineTo(krok[0] + PAD, krok[1] + PAD + 12); q.stroke();
         lagg(I[D.krok.fil], D.krok.vrid, 0, krok);
       }
-      for (const w of rigg.hjul) q.drawImage(I[w.fil], PAD, PAD);
+      for (const w of rigg.hjul) { q.save(); q.translate(w.cx + PAD, w.cy + PAD); q.rotate(pose.hjul || 0); q.drawImage(I[w.fil], -w.cx, -w.cy); q.restore(); }   // hjulen rullar: pose.hjul = sträckan / radien
       map.needsUpdate = true;
     }
     // världens punkt för en px i filen, när fordonet står i x
@@ -87,20 +105,19 @@ export async function byggLekplatsen(SC) {
       if (o.kant) { plan.normal.set(o.kant === 'v' ? 1 : -1, 0, 0); plan.constant = MW / 2 - 0.02; k.m.material.clippingPlanes = [plan]; } else k.m.material.clippingPlanes = [];
       k.m.material.needsUpdate = true;
     }
-    FORDON[namn] = { k, satt, varld, krok, rigg };
+    FORDON[namn] = { k, satt, varld, krok, rigg, R: rigg.hjul[0].r * PX };
   }
 
   // ---- sandlådan, gropen, jordhögen, rutschkanan och ritningen ----
-  const spegla = t => { const i = t.image, c = duk(i.width, i.height), q = c.getContext('2d'); q.translate(i.width, 0); q.scale(-1, 1); q.drawImage(i, 0, 0); return tex(c); };
   async function teckning(fil, spegel) { const d = await kontur(fil + '-kontur.json'), i = await bild(fil + '.png'), c = duk(i.width, i.height), q = c.getContext('2d');
     if (spegel) { q.translate(i.width, 0); q.scale(-1, 1); }
     q.strokeStyle = '#3a2a20'; q.lineWidth = i.height / 62; q.lineCap = q.lineJoin = 'round'; for (const s of d) q.stroke(new Path2D(s)); return tex(trim(c)); }
   const SAND = K(await lad(RQ + 'sandlada/cut/sandlada.png'), SL[2], SL[0], SL[1]);
-  const RUTSCH_B = spegla(await lad(RQ + 'rutschkana-gul/cut/rutschkana-gul.png'));
+  const RUTSCH_B = await lad(RV2 + '.png');
   const RUTSCH = K(RUTSCH_B, RK[2], RK[0], RK[1]);
   const LYFT = kort(RUTSCH_B, RK[2], RV[0], RV[1], { flik: false, y: SIDA });   // rutschkanan i kroken (och på gräset innan)
   const SANDK = K(await teckning(RQ + 'sandlada/cut/sandlada'), SL[2], SL[0], SL[1], { flik: false });
-  const RUTSCHK = K(await teckning(RQ + 'rutschkana-gul/cut/rutschkana-gul', true), RK[2], RK[0], RK[1] - 0.004, { flik: false });
+  const RUTSCHK = K(await teckning(RV2), RK[2], RK[0], RK[1] - 0.004, { flik: false });
   // gropen: en mörk jordfläck på sidan, större för varje grävtag
   function jordfalt(m) { const w = 600, h = 260, c = duk(w, h), q = c.getContext('2d'), t = duk(w, h); kritYta(t.getContext('2d'), w, h, ...m, 0.8);
     q.fillStyle = '#fff'; q.beginPath(); q.ellipse(w / 2, h / 2, w / 2 - 6, h / 2 - 6, 0, 0, 7); q.fill(); q.globalCompositeOperation = 'source-in'; q.drawImage(t, 0, 0); return tex(c); }

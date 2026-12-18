@@ -132,7 +132,7 @@ const LYFT = [S('15') + 1.25, S('15') + 2.15];          // hon lyfter ägget öv
 const DV = [BO.x - 0.42, BO.z + 0.32];   // lila dinon vid de små (rad 22–33, storyboardens DV)
 // matscenen (rad 26a–26d): hon plockar ett palmblad vid boets ormbunke (FERN, framför boet, bakom den turkosa), visar det (HALL), går fram framför
 // raden (FRAM) och lägger det platt på marken framför de små (BLADP), som äter det i fyra tuggor (BITAR, samma tider som mums-ljuden i rad 26c)
-const FERN = [0.8, 0.07], HALL = [0.74, 0.3], FRAM = [0.9, 0.47], BLADP = [1.21, 0.36];
+const FERN = [0.8, 0.07], HALL = [0.74, 0.3], FRAM = [0.9, 0.47], BLADP = [1.22, 0.27];
 const MB = () => S('26b'), MC = () => S('26c'), PLOCK = S('26b') + 1.35, LAGG = [S('26c') + 0.95, S('26c') + 1.6], BITAR = [2.0, 2.8, 3.6, 4.4].map(o => S('26c') + o), ATIT = [S('26c') + 1.8, S('26c') + 5.1];
 const zPutt = x => x < XP0 ? ZE - 0.01 : x < -0.2 ? lerp(DINO.z, 0.18, mjuk((x - XP0) / (-0.2 - XP0))) : x < 0.7 ? 0.18 : lerp(0.18, 0, mjuk((x - 0.7) / (XP1 - 0.7)));
 const xPutt = t => lerp(XP0, XP1, ease((t - PUTT[0]) / (PUTT[1] - PUTT[0])));
@@ -316,7 +316,7 @@ function lilla(i, t, inne) {
   if (t < sv) { const gap = t > S('27') + 0.1 + 0.2 * j && t < S('27') + 1.0 + 0.2 * j, A = S('26a') + 0.15 + 0.25 * i, D = S('26d') + 0.1 + 0.12 * i;
     let o = { x: rx, y: 0, z: rz, oga, mun: 'le' };
     if (t > A && t < A + 0.6) o = { ...o, mun: 'o', oga: 'stor' };   // piper och gapar: hungriga (rad 26a)
-    if (t > ATIT[0] && t < ATIT[1]) o = { ...o, ned: 28 * mjuk((t - ATIT[0]) / 0.3) * (1 - mjuk((t - ATIT[1] + 0.3) / 0.3)), mun: Math.sin(2 * PI * 3 * t + i * 1.3) > 0 ? 'o' : 'le', oga: 'glad' };   // äter bladet
+    if (t > ATIT[0] && t < ATIT[1]) o = { ...o, ned: 60 * mjuk((t - ATIT[0]) / 0.3) * (1 - mjuk((t - ATIT[1] + 0.3) / 0.3)), mun: Math.sin(2 * PI * 3 * t + i * 1.3) > 0 ? 'o' : 'le', oga: 'glad' };   // äter bladet
     if (t > D && t < D + 0.4) { const y = 0.035 * Math.sin(PI * (t - D) / 0.4); o = { ...o, y, oga: 'glad', hopp: y > 0.004 }; }   // mätta: ett skutt
     return P({ ...o, oga: gap ? 'blund' : o.oga, mun: gap ? 'gap' : o.mun }); }
   // in i boet: en hög båge över kanten (z går nästan hela vägen före landningen), sedan sovbilden (cut/dino-sover.png)
@@ -357,14 +357,17 @@ const GSTYRKA = { agg: 0.6, bo: 0.38, bro: 0.5 };   // Sanna 17/12: "a bit more 
 const GPLATS = { agg: () => v3(XE0, Y0 + EB, ZE + 0.02), bo: () => v3(BO.x, Y0 + 0.17, BO.z + 0.06), bro: () => v3(BL.x, Y0 + DACK * 0.6, BL.z + 0.02) };
 
 // ---- bladet (matscenen): palmblad-abc i lila dinons tassar, sedan platt på marken, äts i fyra tuggor ----
-const BLADT = tex(await bild(R_ + 'palmblad-abc/cut/palmblad-abc.png')), BLADH = 0.16, BLADM = 0.38 / BLADH;   // 0,16 högt i tassarna, 0,38 långt på marken
+// tre palmblad i en solfjäder (ett ensamt blad var för glest för att läsas som mat)
+const BLADT = await (async () => { const i = await bild(R_ + 'palmblad-abc/cut/palmblad-abc.png'), c = duk(1400, 1225), x = c.getContext('2d');
+  for (const v of [-0.45, 0.45, 0]) { x.save(); x.translate(700, 1180); x.rotate(v); x.drawImage(i, -520, -1180); x.restore(); } return tex(c); })(), BLADH = 0.16, BLADM = 0.46 / BLADH;   // 0,16 högt i tassarna, 0,46 långt på marken, tvärs framför raden
 const BLAD = plan(BLADT, BLADH, 0, 'bladet');
 function bladet(t, dx, dy, dz) {
   BLAD.visible = t >= PLOCK && t < ATIT[1] + 0.1; if (!BLAD.visible) return;
   const hand = [dx + 0.035, Y0 + dy + 0.1, dz + 0.03], mark = [BLADP[0], Y0 + 0.003, BLADP[1]], u = mjuk((t - LAGG[0]) / (LAGG[1] - LAGG[0]));
   const tugg = BITAR.reduce((k, b) => k - 0.2 * mjuk((t - b) / 0.15), 1) * (1 - mjuk((t - ATIT[1] + 0.35) / 0.3));   // 1 → 0,2 i fyra tuggor, sedan borta
-  BLAD.position.set(...hand.map((h, k) => lerp(h, mark[k], u))); BLAD.position.y += 0.06 * Math.sin(PI * u);
-  BLAD.rotation.set(-PI / 2 * u, 0, PI / 2 * u + 0.06 * Math.sin(2 * PI * 0.8 * t) * (1 - u));
+  const v = mjuk(Math.min(1, u * 1.8));   // bladet läggs platt tidigt, framför henne, och sänks sedan ner platt
+  BLAD.position.set(...hand.map((h, k) => lerp(h, mark[k], u))); BLAD.position.y += 0.1 * Math.sin(PI * u); BLAD.position.z += 0.08 * Math.sin(PI * u);
+  BLAD.rotation.set(-PI / 2 * v, 0, PI / 2 * v + 0.06 * Math.sin(2 * PI * 0.8 * t) * (1 - v));
   BLAD.scale.setScalar(lerp(mjuk((t - PLOCK) / 0.2), BLADM, u) * (t > LAGG[1] ? Math.max(0.001, tugg) : 1)); BLAD.renderOrder = u > 0.99 ? 2 : 0;
 }
 

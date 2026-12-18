@@ -135,7 +135,8 @@ export const RADER = [
     bild: 'Tandborsten över framtänderna, tre lugna drag, sedan glitter på *"blankt!"*', ljudtext: '`borsta`, `tindra`, jippi', ansikte: 'glad' },
 
   // --- Godis och tandborstning ---
-  { id: '25b', d: 0.4 + L(34) + G, plats: 'Tandläkaren och kaninen', malin: [[34, 0.4]], ljud: [[DOK('hmm'), 0.2]],
+  // DE: Mamas "Hm… isst du Bonbons" efter tandläkarens hmm (1,48 s från 0,2), annars täcker hmm början av repliken (tysk-ljudkoll 2026-12-17)
+  { id: '25b', d: (DE ? 1.75 : 0.4) + L(34) + G, plats: 'Tandläkaren och kaninen', malin: [[34, DE ? 1.75 : 0.4]], ljud: [[DOK('hmm'), 0.2]],
     bild: 'Tandläkaren lutar huvudet. En liten tankebubbla med en godisbit bredvid kaninen', ljudtext: '`doktor-hmm`', ansikte: 'nyfiken' },
   { id: '25c', d: 0.4 + L(35) + G + 0.6, plats: 'Närbild: kaninen', malin: [[35, 0.4]], ljud: [[KN('ja', 3), 0.1], [DOK('bra', 3), 0.6 + L(35)]],
     bild: 'Kaninen nickar lite, en tass lyfts lite. Bubblan krymper', ljudtext: 'ja, `doktor-bra`', ansikte: 'glad' },

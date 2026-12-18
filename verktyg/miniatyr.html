@@ -33,7 +33,7 @@
 <body>
 <!-- Miniatyrerna med färgstrimman (skill `miniatyrer`). Öppna från repots rot (python3 -m http.server) på /verktyg/miniatyr.html.
      Granskning: alla stort och i mobilstorlek med tidsbrickan. Tangenter: e språk, d mörkt flöde, k kanalnamn.
-     En enda bild för render: ?id=014&en eller &de  (verktyg/miniatyr-render.mjs) -->
+     En enda bild för render: ?id=014&en, &de eller &pl  (verktyg/miniatyr-render.mjs) -->
 <div class="bar" id="bar"></div>
 <main id="ut"></main>
 <script src="miniatyr.js"></script>
@@ -168,6 +168,7 @@ const MINIATYRER = [
     de:{ tid:'4:03', titel:['Zähne','putzen!'], yt:'Der Fuchs putzt sich die Zähne 🦊🪥 | Bilderbuch für Kleinkinder: Zähne putzen | Kleine Kreide' },   // tyska 2026-12-13 (Kleine Kreide)
     en:{ tid:'4:17', titel:['Brushing','Teeth'], yt:'Brushing Teeth with the Fox 🦊🪥 | Little Animal Stories – help the fox find the toothpaste | Tiny Crayon TV' } },   // engelska: tid ur slutfilmen (4/12)
   { id:'056', bild:'avsnitt/056-raven-gar-och-lagger-sig/thumbnail/miniatyr-utan-text.png', farg:'#F6C453',   // scenen 1:50 (109,7 s), oflyttad: räven ler med öppna ögon i sängen med nallen, nattlampan till vänster under strimman; lampans gula mot den turkosa väggen
+    de:{ tid:'3:50', titel:['Gute','Nacht!'], yt:'Gute Nacht, kleiner Fuchs' },   // tyska 2026-12-17: titel ur plan.md (Kleine Kreide), tid ur film/avsnitt-056-de.mp4
     sv:{ tid:'3:22', titel:['Räven','lägger sig'], yt:'Räven går och lägger sig 🦊🧸 | Bilderbok för de minsta – hjälp räven att hitta nallen | Lilla Kritan' } ,
     en:{ tid:'4:10', titel:['Good', 'Night!'], yt:'Good Night with the Fox 🦊🧸 | Little Animal Stories – help the fox find the teddy | Tiny Crayon TV' } },   // engelska: tid ur slutfilmen (med stjärnorna), yt ur en/youtube.md (4/12)
   { id:'057', bild:'avsnitt/057-katten-tvattar-handerna/thumbnail/miniatyr-utan-text.png', farg:'#EE5FA4',   // scenen 1:57, flyttad 240 px åt höger: katten skrattar med skumskägg vid handfatet; rosa (tvålen och handduken) mot den turkosa väggen
@@ -178,6 +179,7 @@ const MINIATYRER = [
     sv:{ tid:'3:17', titel:['Räven','plockar','blåbär'], yt:'Räven plockar blåbär 🦊🫐 | Bilderbok för de minsta – hjälp räven att hitta fler blåbär | Lilla Kritan' } ,
     en:{ tid:'4:23', titel:['Blueberry', 'Picking'], yt:'Blueberry Picking with the Fox 🦊🫐 | Little Animal Stories – help the fox find more blueberries | Tiny Crayon TV' } },   // engelska: tid ur slutfilmen, yt ur en/youtube.md (4/12)
   { id:'060', bild:'avsnitt/060-kaninen-gar-pa-pottan/thumbnail/miniatyr-utan-text.png', farg:'#2F6FD6',   // egen bild ur scenen (rad 17 poserad, zoom 2,25): kaninen skrattar på den röda pottan; bollens blå (pottan är röd, väggen turkos)
+    de:{ tid:'4:41', titel:['Hase','aufs Töpfchen'], yt:'Der Hase geht aufs Töpfchen' },   // tyska 2026-12-17: titel ur plan.md (Kleine Kreide), tid ur film/avsnitt-060-de.mp4
     sv:{ tid:'4:04', titel:['Kaninen','på pottan'], yt:'Kaninen går på pottan 🐰🚽 | Bilderbok för de minsta – hitta toarullen | Lilla Kritan' } ,
     en:{ tid:'4:47', titel:['Potty','Time!'], yt:'Potty Time with the Bunny 🐰🚽 | Little Animal Stories – find the toilet paper | Tiny Crayon TV' } },   // engelska: tid ur slutfilmen (4/12)
   { id:'061', bild:'avsnitt/061-tvattbjornen-bygger-i-sanden/thumbnail/miniatyr-utan-text.png', farg:'#F2C12E', hjalte:[1.3, 840, 555],   // scenen 167,5 s, flyttad 250 px åt höger, ×1,3 så att ansiktet syns i 168 px: tvättbjörnen ler på stranden med röda spaden och gula hinken; hinkens gula mot havets blå
@@ -185,6 +187,7 @@ const MINIATYRER = [
     en:{ tid:'4:36', titel:['Beach','Day!'], yt:'Beach Day with the Raccoon 🦝🏖️ | Little Animal Stories – find the bucket | Tiny Crayon TV' },
     de:{ tid:'4:16', titel:['Buddeln','im Sand!'], yt:'Der Waschbär buddelt im Sand 🦝🏖️ | Bilderbuch für Kleinkinder: Wo ist der Eimer? | Kleine Kreide' } },   // engelska 5/12: tid ur slutfilmen, yt ur en/youtube.md. Svenska: 3:38 i förhandsvisningen och slutfilmen (intro + scen + prenumerera är samma längd)
   { id:'058', bild:'avsnitt/058-pandan-leker-ute/thumbnail/miniatyr-utan-text.png', farg:'#E0453A',   // filmen 1:20,5 (rad 6, varsågod, närbild): pandan ler bredvid den röda bollen, flyttad 230 px åt höger (vänsterkanten speglad under strimman); bollens röda mot den blå himlen
+    pl:{ tid:'5:38', titel:['Panda','bawi się','na dworze'], yt:'Panda bawi się na dworze' },   // polska 2026-12-17: titel ur pl/youtube.md (Mała Kredka), tid ur film/avsnitt-058-pl.mp4
     sv:{ tid:'6:09', titel:['Pandan','leker ute'], yt:'Pandan leker ute 🐼⚽ | Bilderbok för de minsta – hitta bollen | Lilla Kritan' },
     en:{ tid:'6:29', titel:['Play','Outside!'], yt:'Play Outside with the Panda 🐼⚽ | Little Animal Stories – where did the ball go? | Tiny Crayon TV' },   // engelska: tid ur förhandsvisningen 5/12 (6:29,7; slutfilmen får samma längd, kolla med ffprobe)
     b:{ hjalte:[1.2, 870, 560], test:'ansiktet närmare' } },
@@ -199,6 +202,8 @@ const MINIATYRER = [
   { id:'037', bild:'avsnitt/037-kaninen-stadar/thumbnail/miniatyr-utan-text.png', farg:'#F4BE33',   // filmen 5:07 (×1,1, flyttad 196 px åt höger, filmbilden fyller under): kaninen står klar och ler med den fulla korgen; tidigare 0:40 (utfallssteg, såg konstig ut); korgens gula mot den gröna väggen
     sv:{ tid:'5:16', titel:['Städa,','städa!'], yt:'Städa, städa! 🐰🧺 | Städsång för barn – plocka undan i 5 minuter | Lilla Kritan' } },   // bara svenska
   { id:'049', bild:'avsnitt/049-kaninen-gar-till-tandlakaren/thumbnail/miniatyr-utan-text.png', farg:'#E1644C',   // egen kamera ur scenen (thumbnail/hjalte.mjs, 213 s, 25e): kaninen skrattar i stolen med elefanten, tandläkaren skrattar bredvid med tandborsten i fickan; stolens korallröda
+    de:{ tid:'5:22', titel:['Hase','zur Zahnärztin'], yt:'Der Hase geht zur Zahnärztin' },   // tyska 2026-12-17: titel ur plan.md (Kleine Kreide), tid ur film/avsnitt-049-de.mp4
+    pl:{ tid:'5:07', titel:['Króliczek','u dentysty'], yt:'Króliczek u dentysty' },   // polska 2026-12-17: titel ur pl/youtube.md (Mała Kredka), tid ur film/avsnitt-049-pl.mp4
     sv:{ tid:'4:38', titel:['Till','tand-','läkaren'], yt:'Kaninen går till tandläkaren 🐰🦷 | Besöket – stolen, spegeln och tandborsten | Lilla Kritan' },   // tid ur förhandsvisning 3 + logotypen, yt preliminär (ingen youtube.md än)
     en:{ tid:'5:33', titel:['Dentist','Visit'], yt:'Dentist Visit with the Bunny 🐰🦷 | Little Animal Stories – getting ready for the dentist | Tiny Crayon TV' } },   // engelska (5/12), som 046: tid ur slutfilmen, yt ur en/youtube.md
   { id:'tittut-kanin', bild:'produktion/youtube/tittut/skogen/kaninen-kanel/thumbnail/miniatyr-utan-text.png', farg:'#5FB34A',
@@ -259,6 +264,7 @@ const MINIATYRER = [
   { id:'014-v2', ut:'avsnitt/014-grona-traktorn/thumbnail/v2', bild:'avsnitt/014-grona-traktorn/thumbnail/v2/miniatyr-utan-text.png', farg:'#3E9B35', hjalte:[1.1, 640, 560],   // v2-filmen vid 0:34, leoparden ler i traktorn (2026-12-08)
     sv:{ lar:'Lär dig färgerna', tid:'3:40', titel:['Gröna','sången'], yt:'Gröna sången 🚜💚 | Färgsång för barn – leoparden kör grön traktor | Lilla Kritan' } },
   { id:'028', bild:'avsnitt/028-leoparden-bygger-i-sanden/thumbnail/miniatyr-utan-text.png', farg:'#F2C12E',   // filmen 2:18,5 spegelvänd, ×1,08 ("Klapp, klapp … sandkaka!"): leoparden ler med handen på gula hinken bredvid två sandkakor; hinkens gula
+    pl:{ tid:'4:07', titel:['Lamparcik','buduje','w piasku'], yt:'Lamparcik buduje w piasku' },   // polska 2026-12-17: titel ur pl/youtube.md (Mała Kredka), tid ur film/avsnitt-028-pl.mp4
     sv:{ tid:'3:59', titel:['Leoparden','bygger','i sanden'], yt:'Leoparden bygger i sanden 🐆🏖️ | Djuren hittar på! – hjälp leoparden att hitta spaden | Lilla Kritan' } ,
     en:{ tid:'4:26', titel:['Sandcastle', 'Time!'], yt:'Sandcastle Time with the Leopard 🐆🏖️ | Little Animal Stories – help the leopard find the shovel | Tiny Crayon TV' } },   // engelska: tid ur slutfilmen 4:25,9 (QA 5/12)
   { id:'029', bild:'avsnitt/029-leoparden-plockar-applen/thumbnail/miniatyr-utan-text.png', farg:'#CF3B2E',   // filmen 1:21,9, spegelvänd ("Oj! Ett äpple på huvudet"): leoparden skrattar med blundande ögon och äpplet på huvudet, korgen bredvid; äpplets röda
@@ -304,21 +310,29 @@ const MINIATYRER = [
     sv:{ tid:'2:56', titel:['Kaninen','äter frukost'], yt:'Kaninen äter frukost 🐰🍌 | Bilderbok för de minsta – hjälp kaninen att hitta glaset | Lilla Kritan' } ,
     en:{ tid:'3:30', titel:['Breakfast', 'Time!'], yt:'Breakfast Time with the Bunny 🐰🍌 | Little Animal Stories – help the bunny find the milk | Tiny Crayon TV' } },   // engelska: tid och yt ur slutfilmen och en/youtube.md (4/12)
   { id:'027', bild:'avsnitt/027-zebran-plockar-undan/thumbnail/miniatyr-utan-text.png', farg:'#E0453A',   // filmen 1:50,0 ("Ha ha! Nallen vill också hjälpa till."), flyttad 220 px åt höger (väggen fyller under strimman): zebran skrattar framför sängen bland leksakerna; bollens röda mot den blå väggen
+    pl:{ tid:'4:24', titel:['Zebra','sprząta','zabawki'], yt:'Zebra sprząta zabawki' },   // polska 2026-12-17: titel ur pl/youtube.md (Mała Kredka), tid ur film/avsnitt-027-pl.mp4
     sv:{ tid:'4:21', titel:['Zebran','plockar','undan'], yt:'Zebran plockar undan 🦓🧸 | Bilderbok – hjälp zebran att hitta bollen | Lilla Kritan' },
     en:{ tid:'4:43', titel:['Clean','Up!'], yt:'Tidy Up with the Zebra 🦓🧸 | Little Animal Stories – help the zebra find the ball | Tiny Crayon TV' } },   // engelska 5/12: tid ur .tmp-bygget (slutfilmen måste byggas om), yt ur en/youtube.md; titeln inte "Tidy Up!" som 053
   { id:'026', bild:'avsnitt/026-zebran-gar-och-lagger-sig/thumbnail/miniatyr-utan-text.png', farg:'#FFD84A',   // filmen 1:50,0, beskuren (crop 1300×731 vid 47,30): zebran skrattar efter tittut bakom kudden; månens och lampans gula mot den blå kvällsväggen
+    pl:{ tid:'4:22', titel:['Zebra','idzie spać'], yt:'Zebra idzie spać' },   // polska 2026-12-17: titel ur pl/youtube.md (Mała Kredka), tid ur film/avsnitt-026-pl.mp4
     sv:{ tid:'4:07', titel:['Zebran','går och','lägger sig'], yt:'Zebran går och lägger sig 🦓🌙 | Bilderbok – hjälp zebran att hitta nallen | Lilla Kritan' },
     en:{ tid:'4:47', titel:['Bed','Time!'], yt:'Bedtime with the Zebra 🦓🌙 | Little Animal Stories – help the zebra find the teddy | Tiny Crayon TV' } },   // engelska 5/12: tid ur slutfilmen, yt ur en/youtube.md
   { id:'024', bild:'avsnitt/024-lammet-klar-pa-sig/thumbnail/miniatyr-utan-text.png', farg:'#EE7451',   // scenens bild 151,0 (filmen 2:34), spegelvänd: lammet vinkar glatt med mössan och stövlarna; hallens korallröda vägg
     b:{ hjalte:[1.25, 787, 622], test:'ansiktet närmare' },
+    de:{ tid:'3:08', titel:['Lamm','zieht sich an'], yt:'Das Lamm zieht sich an' },   // tyska 2026-12-17: titel ur plan.md (Kleine Kreide), tid ur film/avsnitt-024-de.mp4
+    pl:{ tid:'2:58', titel:['Baranek','się ubiera'], yt:'Baranek się ubiera' },   // polska 2026-12-17: titel ur pl/youtube.md (Mała Kredka), tid ur film/avsnitt-024-pl.mp4
     sv:{ tid:'2:46', titel:['Lammet','klär på sig'], yt:'Lammet klär på sig 🐑🧦 | Bilderbok för de minsta – hjälp lammet att hitta stövlarna | Lilla Kritan' } ,
     en:{ tid:'3:14', titel:['Boots','On!'], yt:'Boots On with the Lamb 🐑🧦 | Little Animal Stories – help the lamb find the boots | Tiny Crayon TV' } },   // engelska: tid ur slutfilmen, yt ur en/youtube.md (5/12)
   { id:'021', bild:'avsnitt/021-hunden-leker/thumbnail/miniatyr-utan-text.png', farg:'#E0453A', hjalte:[1.12, 640, 630],   // filmen 2:15 ("Nu är hunden glad"): hunden ler bredvid bollen; bollens röda
     b:{ farg:'#2FB3B5', test:'turkos strimma (hinkens färg), skiljer sig från tittut-hunds röda' },
+    de:{ tid:'3:52', titel:['Hund','spielt'], yt:'Der Hund spielt' },   // tyska 2026-12-17: titel ur plan.md (Kleine Kreide), tid ur film/avsnitt-021-de.mp4
+    pl:{ tid:'3:40', titel:['Piesek','się bawi'], yt:'Piesek się bawi' },   // polska 2026-12-17: titel ur pl/youtube.md (Mała Kredka), tid ur film/avsnitt-021-pl.mp4
     sv:{ tid:'3:34', titel:['Hunden','leker'], yt:'Hunden leker 🐶⚽ | Djuren hittar på! – hjälp hunden att hitta bollen | Lilla Kritan' } ,
     en:{ tid:'4:02', titel:['Play', 'Time!'], yt:'Play Time with the Puppy 🐶⚽ | Little Animal Stories – help the puppy find the ball | Tiny Crayon TV' } },   // engelska: tid och yt ur slutfilmen och en/youtube.md (4/12)
   { id:'020', bild:'avsnitt/020-grisen-badar/thumbnail/miniatyr-utan-text.png', farg:'#E8789A', hjalte:[1.15, 700, 600],   // filmen 2:44,5, spegelvänd (grisen skrattar med ankan på huvudet); grisrosa som introts svep
     b:{ farg:'#FFD84A', test:'gul strimma (badankans gula)' },
+    de:{ tid:'4:30', titel:['Schwein','badet'], yt:'Das Schwein badet' },   // tyska 2026-12-17: titel ur plan.md (Kleine Kreide), tid ur film/avsnitt-020-de.mp4
+    pl:{ tid:'4:25', titel:['Świnka','się kąpie'], yt:'Świnka się kąpie' },   // polska 2026-12-17: titel ur pl/youtube.md (Mała Kredka), tid ur film/avsnitt-020-pl.mp4
     sv:{ tid:'4:18', titel:['Grisen','badar'], yt:'Grisen badar 🐷🛁 | Bilderbok för de minsta – hjälp grisen att tvätta bort leran | Lilla Kritan' } ,
     en:{ tid:'4:38', titel:['Muddy', 'Bath'], yt:'Muddy Bath with the Piggy 🐷🛁 | Little Animal Stories – help the piggy find the mud | Tiny Crayon TV' } },   // engelska: tid ur slutfilmen (badrumsljudet borta), yt ur en/youtube.md (4/12)
   { id:'019', bild:'avsnitt/019-rosa-favoritfarg/thumbnail/miniatyr-utan-text.png', farg:'#F06EAA', hjalte:[1.08, 860, 650],   // filmen 0:55, spegelvänd (musen jublar i rosa bilen)
@@ -544,9 +558,9 @@ for (let i = MINIATYRER.length - 1; i >= 0; i--) {
   if (a.b) MINIATYRER.splice(i + 1, 0, { ...a, ...a.b, id: `${a.id}-b`, variant: 'b', b: undefined });
 }
 const SPRAK = () => MINIATYRER.filter(m => m[lang]);   // mix-1 finns bara på svenska
-const KANAL = { sv:'lilla kritan', en:'tiny crayon tv', de:'kleine kreide' }, KANAL_UNDER = { sv:'Lilla Kritan · 1,2 tn visningar', en:'Tiny Crayon TV · 1.2K views', de:'Kleine Kreide · 1200 Aufrufe' };
+const KANAL = { sv:'lilla kritan', en:'tiny crayon tv', de:'kleine kreide', pl:'mała kredka' }, KANAL_UNDER = { sv:'Lilla Kritan · 1,2 tn visningar', en:'Tiny Crayon TV · 1.2K views', de:'Kleine Kreide · 1200 Aufrufe', pl:'Mała Kredka · 1,2 tys. wyświetleń' };
 const q = new URLSearchParams(location.search);
-let lang = q.has('en') ? 'en' : q.has('de') ? 'de' : 'sv', medKanal = q.has('kanal');
+let lang = q.has('en') ? 'en' : q.has('de') ? 'de' : q.has('pl') ? 'pl' : 'sv', medKanal = q.has('kanal');
 const ROT = '../';
 
 function hjalteBild(m) {
@@ -570,7 +584,7 @@ async function rita() {
       <p class="lbl">Mobil, nästa video (168 px)</p><div class="rad">${SPRAK().map(m => kort(m, 168)).join('')}</div>
       <p class="lbl">Startsida, dator (320 px)</p><div class="rad">${SPRAK().slice(0, 3).map(m => kort(m, 320)).join('')}</div>`;
     document.getElementById('bar').innerHTML = [
-      `<button data-k="e" class="${lang !== 'sv' ? 'on' : ''}">e ${{ sv:'svenska', en:'english', de:'deutsch' }[lang]}</button>`,
+      `<button data-k="e" class="${lang !== 'sv' ? 'on' : ''}">e ${{ sv:'svenska', en:'english', de:'deutsch', pl:'polski' }[lang]}</button>`,
       `<button data-k="k" class="${medKanal ? 'on' : ''}">k kanalnamn ${medKanal ? 'på' : 'av'}</button>`,
       `<button data-k="d">d mörkt flöde</button>`].join('');
   }
@@ -581,7 +595,7 @@ async function rita() {
   document.body.dataset.klar = '1';
 }
 function gor(k) {
-  if (k === 'e') lang = { sv:'en', en:'de', de:'sv' }[lang];
+  if (k === 'e') lang = { sv:'en', en:'de', de:'pl', pl:'sv' }[lang];
   else if (k === 'k') medKanal = !medKanal;
   else if (k === 'd') { document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; return; }
   else return;

@@ -1,6 +1,6 @@
 # YouTube (polska) – Zimowe bajki w książeczce, mixen
 
-**Inte uppladdad.** Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `zima-mix-pl.mp4` (20:24, 1080p, −14,8 LUFS). Ingen miniatyr än (egna miniatyrer kräver telefonverifiering av kanalen).
+**Uppladdad 17 dec 2026 som schemalagd 3 jan 2027 kl. 17:00, men YouTube avbröt bearbetningen: "Videon är för lång" (20:24; en overifierad kanal får bara 15 min). Videon står kvar i Studio som misslyckad, ingen länk som fungerar. Ladda upp igen efter telefonverifieringen och radera den misslyckade.** Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `zima-mix-pl.mp4` (20:24, 1080p, −14,8 LUFS). Ingen miniatyr än (egna miniatyrer kräver telefonverifiering av kanalen).
 
 Byggd 17 dec 2026 med `satt-ihop.sh` (ordningen i `delar.sh`): de fyra polska vinterböckerna 064, 072, 073 och 066 (slutrenderade), klippta efter kaninens sista *Pa, pa!*, med *Zgadnij: sanki*, pusslet *śnieżynka*, *Zgadnij: bałwanek* och pusslet *rękawiczka* emellan (nya repliker med Julia 16/12), 066 hel med bokens slutmusik, sedan Subskrybuj-kortet. Skarvarna avlyssnade med whisper: varje hej då hörs helt. Ingen polsktalande har lyssnat.
 

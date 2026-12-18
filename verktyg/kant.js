@@ -62,7 +62,8 @@ function uppdatera() {
     try { bb = k.g.getBBox(); } catch { continue; }
     if (!bb.width || !bb.height) continue;
     const r = k.bas + k.andel * bb.height * s + (k.tonUt ? 0 : k.tonPx);   // linjen innanför äter annars av det vita
-    if (Math.abs(r - k.r) < 0.05 && Math.abs(s - k.s) < 0.01 * s && k.bw === bb.width && k.bh === bb.height) continue;
+    const inne = k.ruta && bb.x >= k.ruta[0] && bb.y >= k.ruta[1] && bb.x + bb.width <= k.ruta[2] && bb.y + bb.height <= k.ruta[3];   // en sak som flyttar sig utan att ändra storlek (092:s korg) måste också få rutan större
+    if (inne && Math.abs(r - k.r) < 0.05 && Math.abs(s - k.s) < 0.01 * s && k.bw === bb.width && k.bh === bb.height) continue;
     Object.assign(k, { r, s, bw: bb.width, bh: bb.height });
     const ru = r / s;
     k.m.setAttribute('radius', ru.toFixed(3));

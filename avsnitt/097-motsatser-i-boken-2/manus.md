@@ -13,7 +13,7 @@ Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bo
 | 3 · Röst | ✅ godkänt av Sanna 2026-12-17: hela manuset i en tagning (Eleven v4, 74 s), delad i 35 filer, whisper hör alla rätt | [`ljud/provlyssna-097-rost.m4a`](ljud/provlyssna-097-rost.m4a), `assets/ljud/roster/motsatser-i-boken-2/`, tagningen i `produktion/ljud-original/roster/motsatser-i-boken-2/` |
 | 4 · Ljud | ✅ godkänd av Sanna 2026-12-17 (*"Approve 097's sound test and continue with the animatic"*): allt ur ljudbanken, fyra byten (`slurp-3`, `mums-5`, `smasteg-2`, och `tass-1` när kycklingen går långsamt), `flakt-1` de första 3 s | [`ljud/provlyssna-097-ljud.m4a`](ljud/provlyssna-097-ljud.m4a) + `.txt` |
 | 5 · Animatik | ✅ godkänd av Sanna 2026-12-17 (*"Ja, bygg scenen"*). 2026-12-17, omgjord efter feedbacken samma kväll (ny rutschkana v2, tagning 3 vald av Sanna, fältet borta, mer luft, fler träd, boll, hink, spade och gunga): 37 stillbilder i three.js-boken (091:s lekplats som den står, rosa pärm), 2:40.5 utan intro och outro, med Malins röst, ljuden och lekplatsljudet. Elefanten 0,36, kycklingen 0,12 (3 gånger, förslag; 096 har 2 gånger). Solen saknas tills kritan ritar den. De sitter i rutschkanans skugga bredvid den, inte under. Väntar på Sanna | [`storyboard/storyboard.md`](storyboard/storyboard.md), [kontaktark](storyboard/kontaktark.jpg), `storyboard/animatik.mp4`, feedbacksidan #097 |
-| 6 · Scenen | ⏳ 6a 2026-12-17: scenen byggd i three.js (`scener/boken/boken.js`, två v2-riggar, kritan ritar solen och glassen, glassen i vingen, rutschkanan, upp på huvudet och ner för snabeln, boken stängs). 6a godkänd av Sanna 2026-12-17 (*"Ja, gör 6b"*), ljuset neutralt (BONDGARD). 6b förhandsvisning `scener/boken/boken.mp4` (2:55, `--snabb`) väntar på Sanna | [stillbilder-6a.jpg](stillbilder-6a.jpg), `scener/boken/stillbilder.mjs` |
+| 6 · Scenen | ⏳ manus v3 valt av Sanna 2026-12-17 (*"Big and small ice cream"*), nya repliker inspelade (tagning 4: 12, 18–18d, 24b, 30, 36). Feedbacken på 6b åtgärdad (se *Feedback 6b*). 6a godkänd av Sanna 2026-12-17 (*"Ja, gör 6b"*), ljuset neutralt (BONDGARD). Ny förhandsvisning väntar | [stillbilder-6a.jpg](stillbilder-6a.jpg), `scener/boken/stillbilder.mjs` |
 
 ## Kort
 
@@ -148,6 +148,45 @@ Ny tablå: kycklingen åker ner för elefantens snabel (snabeln sänkt som en r�
 ```
 
 Bilder i den nya ordningen: 12 kycklingen smakar, stora ögon, paus 1 s **före** repliken · 16–17 kycklingen räcker fram glassen, elefanten smakar med snabeln (rör den inte) · 20 kycklingen springer till stegen · åket utan replik före 21 · 23 elefanten kliver långsamt fram, ett kliv per *långsamt* · 24 ✱ trut och nick · 25 elefanten bredvid den lilla rutschkanan · 26 elefanten sänker snabeln som en ränna · 27 kycklingen hoppar upp på huvudet (086) · 28 kycklingen glider ner för snabeln och landar i gräset · 31 ✱ pip och nick.
+
+## Manus v3 – valt av Sanna 2026-12-17 sent (*"Big and small ice cream"*), inspelat (v4, tagning 4)
+
+Feedbacken på 6b (*"how can we show motsatser more clear … maybe more repeating"*, *"show small icecream and big icecream and have elephant eat ice cream too"*): motsatserna upprepas i **bild och handling**, inte i fler ord. Varje par visas med **samma sak i två varianter** eller **båda halvorna i samma bild**:
+
+- **Stor och liten** kommer tidigt: kritan ritar en **liten glass** till kycklingen och en **stor glass** till elefanten (samma `glass-rosa`, uppskalad, ingen ny bild). Elefantens glass ritas och **växer** under gisspausen (*"Blir den stor eller liten?"*). Sedan står glassarna bredvid varandra i en bild, var och en studsar på sitt ord. Elefanten håller sin i snabelns krok (runt struten, inte genom). Det ersätter drickan med sugrör (feedback 1:21).
+- **De äter upp glassarna** (feedback 1:24): glassen krymper i tre tuggor under rad 19–20, ingen glass ställs ner. Därför säger hej då-raden inte glassen.
+- **Snabb och långsam med samma sak:** springet med *"Tipp, tipp, tipp"* är borta (feedback 1:33). Kycklingen åker rutschkanan **två gånger** (feedback 1:43): först snabbt (*wiii*), sedan långsamt, hon håller i kanterna och glider i små ryck. Direkt efter kommer elefanten långsamt, så *långsamt* hörs fyra gånger i rad. Snabeln blir det snabba igen (*"Snabbt!"* på rad 30).
+- **Ett tecken per ord, varje gång ordet sägs:** *varm* = solen pulserar och ljuset blir en aning varmare, *kall* = rysningen och `brr`, *snabb* = `wiii`, *långsam* = stora kliv med `steg` på varje kliv. Frostlinjerna från glassen är borta (feedback 1:02); rysningen på kycklingen blir kvar.
+- **Hej då med motsatserna:** *"Hej då, varma solen! Hej då, snabba rutschkanan!"*
+
+Nya och ändrade repliker (12, 18–18d, 24b, 30, 36; 22 borta). Inspelade i en tagning (v4, tagning 4, `produktion/ljud-original/roster/motsatser-i-boken-2/malin-tagning-4.mp3`), whisper hör alla rätt (30 hörs som *snabben*, som i tagning 3):
+
+```
+12-en-liten-glass  [happy] En liten glass! Varsågod, kycklingen.
+18-vill-du-ocksa  [curious] Vad sa du, elefanten? Vill du också ha glass?
+18b-stor-eller-liten  [curious] Kritan ritar en till. Blir den stor eller liten?
+18c-en-stor-glass  [happy] Stor! En stor glass till den stora elefanten.
+18d-stor-och-liten-glass  [warm] En stor glass och en liten glass.
+24b-en-gang-till  [playful] En gång till! Nu åker kycklingen långsamt. Långsamt … långsamt.
+30-ner-for-snabeln  [happy] Och ner för snabeln. Snabbt! Vad kul!
+36-hej-da-sakerna  [warm] Hej då, varma solen! Hej då, snabba rutschkanan!
+```
+
+Bilderna: 18 ✱ elefanten tittar på kycklingens glass, *pausen:* trut och nick · 18b kritan ritar, teckningen växer, **gisspaus 3 s** · 18c den stora glassen poppar upp, elefanten tar den med snabeln · 18d båda glassarna i bild, liten och stor studsar på sina ord · 19 båda äter, glassarna krymper · 20 solen och glassresterna, kameran från solen till dem, sista tuggan · 21 kycklingen tittar på rutschkanan, tultar ut ur bild (klipp) · 22b första åket, snabbt · 23–24 frågan och *"Snabbt!"* · 24b klättrar upp igen, åker långsamt i små ryck · 25 elefanten kommer långsamt.
+
+## Feedback 6b (2026-12-17, förhandsvisningen 22:57), åtgärdad
+
+Sannas punkter, i bild utan ny röst (`scener/boken/boken.js`, `storyboard/rader.mjs`):
+
+- **0:24** tom himmel först: Malins *"Oj, himlen är tom"* kommer 3,0 s in i rad 07 (förut 1,4 s), kameran är uppe vid himlen 1 s innan, kritan ritar solen efter repliken.
+- **0:39** nytt öronljud: `oronflax-1`, `-2` (nytt i ljudbanken, ur CC0-ljudet vingflax-3 kapat till ett flax och sänkt i tonhöjd), ett per öronslag. Openverse var spärrat (429) 17/12 kväll.
+- **1:02** frostlinjerna från glassen borta; rysningen på kycklingen blir kvar.
+- **1:21** i stället för drickan med sugrör (manus v3, Sanna valde *"Big and small ice cream"*): kritan ritar en **stor glass** framför elefanten (rad 18b, samma `glass-rosa` uppskalad, glasskulans topp strax under snabelns spets), elefanten äter den med snabeln i tre tuggor (19–20). De två glassarna studsar på *stor*/*liten* (18d) och på *kall* (20).
+- **1:24** kycklingen äter upp glassen: tre tuggor (rad 19 och 20, `mums-6`–`8`), glassens överkant sjunker med tandmärken, efter den sista är den borta, samtidigt som elefantens. Rad 20: solen pulserar på *varm*, kameran glider till båda på *kall*. Rad 36 är nu *"Hej då, varma solen! Hej då, snabba rutschkanan!"* (tagning 4).
+- **1:24** blommorna: en blomgrupp är vita blommor (`flack-vit`) och en grästuva (`tuva-bred`).
+- **1:33** *"Kycklingen springer snabbt. Tipp, tipp, tipp!"* borta; kycklingen tultar till stegen i slutet av rad 21.
+- **1:43** ett andra åk, nu **långsamt** (rad 24b, *"En gång till! Nu åker kycklingen långsamt. Långsamt … långsamt."*): tre ryck, ett på varje *långsamt*, med `glid-1`.
+- **2:46** skuggan större och tydligare, mitt under dem.
 
 ## Gissa, lära, lugnt
 

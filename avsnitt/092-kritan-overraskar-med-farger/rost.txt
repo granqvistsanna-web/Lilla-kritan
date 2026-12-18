@@ -1,79 +1,75 @@
-01-hej-titta  [warm] Hej! Titta, kritan ritar.
-02-hej-kaninen  [happy] Och där är kaninen! Hej, kaninen!
-03-vill-du-se  [curious] Vill du också se vad kritan ritar?
-04-vi-tittar  [happy] Ja! Vi tittar tillsammans.
-05-vad-blir-det  [curious] Vad blir det?
-06-ett-apple  [happy] Ett äpple!
-07-farg-applet  [curious] Vilken färg blir äpplet?
-08-rod  [happy] Röd!
-09-rott-apple  [warm] Ett rött äpple!
-10-smaka  [playfully] Vill du smaka, kaninen?
-11-mums  [laughs] Mums!
-12-kritan-ritar-igen  [warm] Kritan ritar igen.
+01-hej-kaninen  [warm] Hej! Titta, där är kaninen. Hej, kaninen!
+02-en-korg  [curious] Vad har du där, kaninen? En korg!
+03-picknick  [happy] Kaninen ska ha picknick. Men korgen är tom.
+04-hjalpa-till  [curious] Kritan, kan du hjälpa till?
+05-kritan-ritar  [happy] Ja! Kritan ritar.
+06-vad-blir-det  [curious] Vad blir det?
+07-ett-apple  [happy] Ett äpple!
+08-farg-applet  [curious] Vilken färg blir äpplet?
+09-rod  [happy] Röd!
+10-rott-apple  [warm] Ett rött äpple.
+11-ner-i-korgen  [playfully] Ner i korgen!
+12-ritar-igen  [curious] Kritan ritar igen.
 13-en-banan  [happy] En banan!
 14-farg-bananen  [curious] Vilken färg blir bananen?
-15-gul  [happy] Gul!
-16-gul-banan  [warm] En gul banan!
-17-bananen-vickar  [surprised] Oj! Bananen vickar! [chuckles]
-18-nagot-nytt  [curious] Nu ritar kritan något nytt.
-19-en-groda  [happy] En groda!
-20-farg-grodan  [curious] Vilken färg blir grodan?
-21-gron  [happy] Grön!
-22-gron-groda  [warm] En grön groda!
-23-hopp-hopp  [playfully] Hopp, hopp! Och kaninen hoppar också!
-24-titta-igen  [warm] Titta! Kritan ritar.
-25-en-morot  [happy] En morot!
-26-farg-moroten  [curious] Vilken färg blir moroten?
-27-orange  [happy] Orange!
-28-orange-morot  [warm] En orange morot!
-29-varsagod  [warm] Varsågod, kaninen!
-30-tack-kritan  [happy] Tack, kritan!
-31-knapra  [laughs] Knapra, knapra!
-32-kritan-ritar  [curious] Kritan ritar …
-33-en-hink  [happy] En hink!
-34-farg-hinken  [curious] Vilken färg blir hinken?
-35-bla  [happy] Blå!
-36-bla-hink  [warm] En blå hink!
-37-dunk-dunk  [playfully] Dunk, dunk! Kaninen trummar på hinken.
-38-vad-nu  [curious] Vad ritar kritan nu?
+15-bla-banan  [surprised] Oj! En blå banan?
+16-inte-bla  [laughs] Kaninen skakar på huvudet. Nej, bananer är inte blå!
+17-vilken-ska  [curious] Vilken färg ska bananen ha?
+18-gul  [happy] Gul!
+19-mycket-battre  [warm] En gul banan. Mycket bättre!
+20-nagot-runt  [curious] Nu ritar kritan något runt.
+21-en-boll  [curious] Kaninen tror att det är en boll. Är det en boll?
+22-ogon-och-ben  [surprised] Nej! Den har ögon. Och ben!
+23-en-groda  [happy] Det är en groda!
+24-farg-grodan  [curious] Vilken färg blir grodan?
+25-gron  [happy] Grön!
+26-grodan-picknick  [laughs] Hopp! Grodan vill också vara med på picknick.
+27-vet-redan  [laughs] Titta, kaninen vet redan! Vet du också?
+28-en-morot  [happy] En morot!
+29-farg-moroten  [curious] Vilken färg blir moroten?
+30-orange  [happy] Orange!
+31-varsagod  [warm] Varsågod, kaninen!
+32-knapra  [laughs] Knapra, knapra! Den åt kaninen upp.
+33-pa-golvet  [surprised] Oj! Nu ritar kritan på golvet!
+34-en-filt  [happy] En filt!
+35-farg-filten  [curious] Vilken färg blir filten?
+36-bla  [happy] Blå!
+37-upp-pa-filten  [warm] En blå filt. Kaninen hoppar upp på filten.
+38-strut-och-kula  [curious] Kritan ritar en strut … och en kula … och en kula till!
 39-en-glass  [happy] En glass!
 40-farg-glassen  [curious] Vilken färg blir glassen?
 41-rosa  [happy] Rosa!
-42-rosa-glass  [warm] En rosa glass!
-43-kall-och-god  [happy sigh] Mmm … kall och god.
+42-kall-och-god  [happy sigh] Mmm … en rosa glass.
+43-en-tva-tre  [playfully] En ring. Två. Tre!
 44-druvor  [happy] Druvor!
 45-farg-druvorna  [curious] Vilken färg blir druvorna?
 46-lila  [happy] Lila!
-47-lila-druvor  [warm] Lila druvor!
-48-en-tva-tre  [playfully] En, två, tre druvor!
-49-en-nalle  [happy] En nalle!
-50-farg-nallen  [curious] Vilken färg blir nallen?
-51-brun  [happy] Brun!
-52-brun-nalle  [warm] En brun nalle!
-53-som-kaninen  [surprised] Oj! Brun, precis som kaninen!
-54-kram  [warm] En stor kram.
-55-ett-agg  [happy] Ett ägg!
-56-farg-agget  [curious] Vilken färg blir ägget?
-57-vit  [happy] Vit!
-58-vitt-agg  [warm] Ett vitt ägg!
-59-forsiktigt  [warm] Försiktigt, försiktigt!
-60-minns-du  [curious] Titta, så många färger! Minns du?
-61-vad-var-rott  [curious] Vad var rött?
-62-vad-var-gult  [curious] Vad var gult?
-63-vad-var-gront  [curious] Vad var grönt?
-64-vad-var-orange  [curious] Vad var orange?
-65-vad-var-blatt  [curious] Vad var blått?
-66-vad-var-rosa  [curious] Vad var rosa?
-67-vad-var-lila  [curious] Vad var lila?
-68-vad-var-brunt  [curious] Vad var brunt?
-69-vad-var-vitt  [curious] Vad var vitt?
-70-en-sista-sak  [curious] Nu ritar kritan en sista sak. En stor båge …
-71-vilken-farg  [curious] Vilken färg blir den?
-72-alla-farger  [surprised] Alla färger!
-73-en-regnbage  [happy] En regnbåge!
-74-tack-kritan-2  [warm] Tack, kritan! Vad fint.
-75-manga-farger  [warm] Åh, vad många fina färger!
-76-ska-du-rita  [curious] Vad sa du, kaninen? Ska du rita också?
-77-bra-ide  [happy] Ja, bra idé!
-78-hej-da  [warm] Då säger vi hej då.
-79-hej-da-kaninen  [happy] Hej då, kritan! Och hej då, kaninen! Vi ses!
+47-en-nalle  [happy] En nalle!
+48-farg-nallen  [curious] Vilken färg blir nallen?
+49-gron-nalle  [surprised] Oj! En grön nalle?
+50-kaninen-pekar  [laughs] Kaninen pekar på sin mage. Vilken färg ska nallen ha?
+51-brun  [happy] Brun! Precis som kaninen.
+52-kram  [warm] En stor kram.
+53-ett-agg  [happy] Ett ägg!
+54-farg-agget  [curious] Vilken färg blir ägget?
+55-vit  [happy] Vit!
+56-forsiktigt  [warm] Försiktigt, försiktigt … ner i korgen.
+57-korgen-full  [happy] Korgen är full! Nu är det picknick.
+58-nagot-rott  [curious] Vad tar kaninen upp? Något rött!
+59-det-roda  [happy] Det röda äpplet!
+60-nagot-gult  [curious] Och något gult …
+61-den-gula  [happy] Den gula bananen!
+62-kvack  [laughs] Och vem säger kvack? Den gröna grodan!
+63-nagot-lila  [curious] Något lila …
+64-de-lila  [happy] De lila druvorna!
+65-nagot-rosa  [curious] Något rosa …
+66-den-rosa  [happy] Den rosa glassen! Mums.
+67-sista-sak  [curious] Titta, kritan ritar en sista sak. En stor båge, över hela väggen!
+68-vilken-farg  [curious] Vilken färg blir den?
+69-alla-farger  [surprised] Alla färger!
+70-en-regnbage  [happy] En regnbåge!
+71-tack-kritan  [warm] Tack, kritan! Vad fint.
+72-ska-kritan  [curious] Vad sa du, kaninen? Ska kritan också vara med på picknick?
+73-bra-ide  [happy] Ja, bra idé!
+74-hej-da  [warm] Då säger vi hej då.
+75-hej-da-kaninen  [happy] Hej då, kritan! Och hej då, kaninen! Vi ses!

@@ -357,5 +357,6 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Lampan på stolpen | [lampa-stolpe.md](lampa-stolpe.md) | 093 |
 | Jordgubben | [jordgubbe.md](jordgubbe.md) | 094, 095, Tittut med frukterna |
 | Päronet | [paron.md](paron.md) | 095 |
+| Blåbärsklungan | [blabar-klunga.md](blabar-klunga.md) | 095 |
 | Dinoboet | [dinobo.md](dinobo.md) | 099 |
 | Träbron | [bro-tra.md](bro-tra.md) | 099, 100 |

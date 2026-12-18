@@ -10,8 +10,8 @@ Syskon: [095 Fruktsallad](../095-fruktsallad/manus.md) (räkna 1–10) och den l
 |---|---|
 | 0 · Plan | ✅ Sanna 2026-12-17: *"1 och 2, sedan 3"* (den här, sedan 095, sedan den långa mixen) |
 | Bädden | ✅ uppmätt 2026-12-17, se *Bädden* |
-| 1 · Stillbilder | ⏳ **väntar på Sanna** (2026-12-17): [`scener/stillbilder.jpg`](scener/stillbilder.jpg), en bild per fras och titeln. Scenen i `scener/frukten/`, stillbilder med `bash scener/stills.sh [tider]` |
-| 2 · Förhandsvisning | – |
+| 1 · Stillbilder | ✅ Sanna 2026-12-17 (*"Ja, kör vidare"*): [`scener/stillbilder.jpg`](scener/stillbilder.jpg), en bild per fras och titeln. Scenen i `scener/frukten/`, stillbilder med `bash scener/stills.sh [tider]` |
+| 2 · Förhandsvisning | ⏳ **väntar på Sanna** (2026-12-18): på feedbacksidan (#094), med skålen i 3D. QA utan fel; ljudet −20,6 LUFS, höjs till −14 i slutrenderingen |
 | 3 · Slutrendering | – |
 
 ## Avsteg från receptet
@@ -48,7 +48,7 @@ Varje frukt dansar på en botten i sin egen ton, ljusare men mättad (inte näst
 | 7 | ananas | `ananas/cut` | ljust guld |
 | 8 | jordgubbe | [`jordgubbe`](../../rekvisita/jordgubbe.md) (ny 17/12) | ljusrosa |
 
-- **Fruktkorgen** på ängen: [`korg`](../../rekvisita/korg.md) (`korg-v3-hal.png`). `skal-stor` är en djurskål med fisk och passar inte. Frukterna ligger framför korgen men klipps vid framkanten, i två rader.
+- **Fruktskålen** på ängen (Sanna 2026-12-17: *"3d bowl instead of basket"*): en ljusblå skål i 3D i koden, rund buk och vit kant, hel runt om (som 077:s `skal3d.js`). Frukterna står som kort i två rader i skålen, framkanten döljer dem nedtill. Prov: [`scener/skalen.jpg`](scener/skalen.jpg).
 - **Blåbären är utbytta mot päronet** (2026-12-17): det finns ingen bild på lösa blåbär, och päronet gjordes ändå till 095.
 - *(förslag)* Frukterna får ansikte när de dansar (ögon, kinder, leende i kod), som formerna i 085. I skålen har de inget.
 - Moroten i 3D (`produktion/sculta/morot/morot.glb`) kan titta in i slutet som en bonus, och som en bro till 081 i den långa mixen. *(förslag)*
@@ -75,10 +75,10 @@ En fras är 8 takter, ca 16 s.
 | 0:44 | 3 | Apelsinen, ljusorange |
 | 1:00 | 4 | Druvorna, ljuslila. Varje druva gungar lite efter klasen |
 | 1:16 | 5 | **De fyra ihop** på en bred botten. Samma rörelse på samma slag. Tonen byts till den som skuttar |
-| 1:32 | 6 | Vattenmelonen, ljusrosa |
-| 1:48 | 7 | Blåbären, tre bär på ljusblå, exakt samma hopp (högst 0,05 slag isär) |
+| 1:32 | 6 | Vattenmelonen, ljusmint |
+| 1:48 | 7 | Päronet, ljusgrönt |
 | 2:04 | 8 | Ananasen, ljust guld. Bladen fjädrar efter landningen |
-| 2:20 | 9 | Jordgubben, ljuskorall |
+| 2:20 | 9 | Jordgubben, ljusrosa |
 | 2:36 | 10 | **De fyra nya ihop** |
 | 2:52 | 11–12 | **Alla åtta i en rad.** Samma dans, kameran glider lugnt längs raden och in nära. Det stora hoppet på basen före nästa klipp |
 | 3:24 | 13 | Tillbaka på ängen: frukterna hoppar in i skålen en i taget på slaget, i samma ordning som de kom |

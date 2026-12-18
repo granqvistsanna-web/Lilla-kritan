@@ -41,7 +41,8 @@ export async function byggLekplatsen(SC) {
   const SPADEN = K(SPADE, 0.11, SL[0] + 0.08, SL[1] + 0.012, { sank: fotSank(SPADE.image) - 0.62 }); SPADEN.m.rotation.z = -0.42;   // i sanden, framför sandlådans kort men med foten på sandytan
   const LEK = [K(BOLL, 0.085, SL[0] + 0.12, SL[1] + 0.14), K(HINKG, 0.09, SL[0] - 0.28, SL[1] + 0.08), SPADEN];   // Sanna "improve the toys": badbollen framför sandlådan, blå hinken bredvid
   // blommor i förgrunden (Sanna 17/12 kväll "add 2-3 flower assets fg"), blomgrupperna ur rekvisitan, långt från figurerna
-  for (const [f, h, x, z] of [['lag-gul', 0.1, -0.72, 0.5], ['flack-rosa', 0.07, -0.3, 0.66], ['lag-blandad', 0.1, 0.72, 0.52]]) LEK.push(K(await lad(RQ + 'blomgrupper/cut/' + f + '.png'), h, x, z));
+  for (const [f, h, x, z] of [['lag-gul', 0.1, -0.72, 0.5], ['flack-rosa', 0.07, -0.3, 0.66], ['flack-vit', 0.07, 0.72, 0.52]]) LEK.push(K(await lad(RQ + 'blomgrupper/cut/' + f + '.png'), h, x, z));
+  LEK.push(K(await lad(RQ + 'grastuvor/cut/tuva-bred.png'), 0.06, 0.6, 0.58));   // Sanna 17/12 (1:24): en blomgrupp blir vita blommor och en grästuva
   // trädet som ger skugga (Sanna 17/12 kväll "need to add something that creates shade"): ett stort träd på gräset bakom platsen där de vilar
   LEK.push(trad(TV2, 0.78, SKUGGTRAD[0], SKUGGTRAD[1]));
   const GX = 0.9, GZ = -0.22;   // Sanna 17/12 (0:12) "set gunga flat on the ground": gungstallning-plan.png har alla fyra benen på samma marklinje (varianter.py)

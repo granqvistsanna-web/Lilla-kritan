@@ -232,12 +232,13 @@ function putt(t, n0) {
 const GLOD = (() => { const c = duk(256, 256), q = c.getContext('2d'), g = q.createRadialGradient(128, 128, 0, 128, 128, 128);
   g.addColorStop(0, 'rgba(255,246,200,0.95)'); g.addColorStop(0.35, 'rgba(255,232,150,0.45)'); g.addColorStop(1, 'rgba(255,230,150,0)'); q.fillStyle = g; q.fillRect(0, 0, 256, 256); return tex(c); })();
 const B5 = ['b0', 'b1', 'b2', 'b3', 'b4'], LYS = FARGER.map(f => new THREE.Color(f));   // brickan lyser i sin egen färg (vitt gjorde den röda rosa)
+// inget gult sken på rutschkanan när kulan rullar ut på bron (Sanna 2026-12-17 om 1:27: "remove gula kanan to över bron")
 const GLIMT = [['kula', S('04') + 0.1, false], ['bro', S('11') + 0.1, false], ...B5.map((b, i) => [b, S('18a') + TAL[i]]), ...B5.map(b => [b, S('19') + 0.05]),
-  ['kula', S('25') + 0.7], ['rutsch', R3.nar(RXE) + 0.05], ...B5.map((b, i) => [b, S('27a') + FARG[i]]), ['boll', S('28') + 0.85],
+  ['kula', S('25') + 0.7], ...B5.map((b, i) => [b, S('27a') + FARG[i]]), ['boll', S('28') + 0.85],
   ...B5.map(b => [b, S('31') + 0.25]), ['boll', S('32') + 0.25], ['kula', S('33') + 0.25]];
 const arBricka = n => n[0] === 'b' && n !== 'boll';
 const SKEN = Object.fromEntries([...new Set(GLIMT.map(g => g[0]))].filter(n => !arBricka(n)).map(n => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOD, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-  const r = n === 'bro' ? 0.26 : n === 'rutsch' ? 0.3 : 0.13; s.scale.set(r, r, 1); scen.add(s); return [n, s]; }));
+  const r = n === 'bro' ? 0.26 : 0.13; s.scale.set(r, r, 1); scen.add(s); return [n, s]; }));
 
 ljuset(scen, DAGSLJUS);
 const DOF = djupskarpa(SC);

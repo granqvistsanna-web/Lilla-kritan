@@ -1,4 +1,28 @@
-# Avsnitt 092 – Kritan överraskar med färger
+# Avsnitt 092 – Kritan överraskar med färger (v2: picknickkorgen)
+
+**v2 2026-12-18** efter Sannas feedback på förhandsvisningen 17/12 (*"polish script and make new lines, more engaging"*, *"det blir lite repetitivt"*, *"make bunny larger"*, *"put drawn items in a basket"*, *"draw code basket"*, *"improve paper transition"*, *"better drawings"*, *"more visually stunning"*). Förslaget: [`forslag-v2.md`](forslag-v2.md), Sanna: *"Ja, kör v2"*. Version 1 (manus, rader, scen) ligger i [`v1/`](v1/), rösten v1 i `assets/ljud/roster/kritan-overraskar-med-farger/`.
+
+## v2 i korthet
+
+- **Berättelsen:** kaninen ska ha picknick men korgen är tom. Kritan ritar det som ska i korgen.
+- **Övergången:** den färdiga teckningen lossnar som ett klistermärke och flyger i en båge ner i korgen (korg i kod). Inget blad rivs.
+- **Fem sorters block:** vanlig (äpplet), fel färg (blå banan, grön nalle), kaninen gissar fel (en boll? → grodan, delarna avslöjar), kaninen vet redan (morotsblasten, moroten äts upp), stort (filten), bit för bit (glassen, druvorna).
+- **Picknicken** ersätter *Minns du?*: papperet rullas upp, kaninen plockar upp sakerna (*Något rött!*), sist en regnbåge över hela väggen och kritan står med på filten.
+- **Bilden:** kaninen 1,25 × v1 (DS 0,9) och synlig medan kritan ritar, teckningar med 2–6 detaljstreck, färgsken på väggen när färgen kommer, solfläck på golvet.
+- **Avsteg:** kritan ritar filten på papperet och lägger den sedan på golvet (kritan ritar aldrig på en liggande yta, `kritan-ritar`), så replik 33 *"Oj! Nu ritar kritan på golvet!"* används inte; i stället 12 *"Kritan ritar igen."*.
+- **Rösten:** `assets/ljud/roster/kritan-overraskar-med-farger-v2/`, v4-tagning `produktion/ljud-original/roster/092/malin-v2-tagning-1.mp3`, rad 10, 23, 32, 50 och 75 ur `malin-v2-fix-1.mp3` (whisper hörde "äckle", "gyråvuda" i tagning 1). Alla ljud fanns redan (`korg`, `swoosh`, `landa-mjuk`, `prassel-tyg`, `kanin-ny-trumpen/-sniff/-fragande`).
+- **Tider:** `storyboard/rader.mjs` (v2, 79 rader, 6:05 scen). Animatiken i `storyboard/` är v1:s och inte omgjord.
+
+| Grind v2 | Datum | Sanna |
+|---|---|---|
+| Förslag och manus | 2026-12-18 | ✅ *"Ja, kör v2"* |
+| Rösten | 2026-12-18 | ⏳ |
+| Förhandsvisning | 2026-12-18 | ⏳ |
+
+---
+
+# Version 1 (17/12)
+
 
 Nytt slags avsnitt: **en gissningslek med färger**. Kritan ritar konturen av en sak, barnet gissar först vad det blir och sedan vilken färg, och kritan fyller i. Idén kommer från USA-researchen 17/12 (`produktion/youtube/kanal-en/usa-research-2026-12-17.md`, del 2), där färger som avslöjas med en överraskning är nischens största tema. Vi lånar bara formatet. Kaninen tittar på med barnet och reagerar. Längre fram kommer en engelsk version för Tiny Crayon TV, "Learn Colors with Crayon Surprises for Toddlers".
 

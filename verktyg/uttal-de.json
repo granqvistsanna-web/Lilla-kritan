@@ -2002,6 +2002,12 @@
 "ipa": [],
 "ljud": ""
 },
+"Pst": {
+"ipa": [
+"ps̩t"
+],
+"ljud": "De-pst.ogg"
+},
 "Punkten": {
 "ipa": [
 "ˈpʊŋktn̩"
@@ -3314,6 +3320,10 @@
 ],
 "ljud": "De-abwischen.ogg"
 },
+"ak": {
+"ipa": [],
+"ljud": ""
+},
 "alle": {
 "ipa": [
 "ˈalə"
@@ -3343,6 +3353,10 @@
 "ˈandəʁə"
 ],
 "ljud": "De-andere.ogg"
+},
+"anga": {
+"ipa": [],
+"ljud": ""
 },
 "angezogen": {
 "ipa": [
@@ -3416,6 +3430,14 @@
 "ˈaʊ̯sɡəˌʁʊt͡ʃt"
 ],
 "ljud": "De-ausgerutscht.ogg"
+},
+"b": {
+"ipa": [
+"beː",
+"beːs",
+"b"
+],
+"ljud": ""
 },
 "baden": {
 "ipa": [
@@ -3598,6 +3620,18 @@
 "ˈbʏʁstn̩"
 ],
 "ljud": "De-bürsten.ogg"
+},
+"cheerful": {
+"ipa": [],
+"ljud": ""
+},
+"choklad": {
+"ipa": [],
+"ljud": ""
+},
+"curious": {
+"ipa": [],
+"ljud": ""
 },
 "da": {
 "ipa": [
@@ -3900,6 +3934,10 @@
 ],
 "ljud": "De-fallen.ogg"
 },
+"fardiga": {
+"ipa": [],
+"ljud": ""
+},
 "fertig": {
 "ipa": [
 "ˈfɛʁtɪç",
@@ -3930,6 +3968,10 @@
 "ˈfɪndət"
 ],
 "ljud": "De-findet.ogg"
+},
+"fint": {
+"ipa": [],
+"ljud": ""
 },
 "flauschig": {
 "ipa": [
@@ -4222,6 +4264,10 @@
 ],
 "ljud": "De-glänzt.ogg"
 },
+"gott": {
+"ipa": [],
+"ljud": ""
+},
 "grab": {
 "ipa": [
 "ɡʁaːp"
@@ -4351,6 +4397,12 @@
 ],
 "ljud": "De-haben.ogg"
 },
+"happy": {
+"ipa": [
+"ˈhɛpi"
+],
+"ljud": "De-happy.ogg"
+},
 "hart": {
 "ipa": [
 "haʁt"
@@ -4454,6 +4506,10 @@
 "hɔp"
 ],
 "ljud": "De-hopp.ogg"
+},
+"hoppar": {
+"ipa": [],
+"ljud": ""
 },
 "huch": {
 "ipa": [
@@ -4648,6 +4704,10 @@
 "klaːɐ̯"
 ],
 "ljud": "De-klar.ogg"
+},
+"klara": {
+"ipa": [],
+"ljud": ""
 },
 "klatsch": {
 "ipa": [
@@ -4891,6 +4951,10 @@
 ],
 "ljud": "De-lila.ogg"
 },
+"lite": {
+"ipa": [],
+"ljud": ""
+},
 "los": {
 "ipa": [
 "loːs"
@@ -4980,6 +5044,10 @@
 "ˈmançmaːl"
 ],
 "ljud": "De-manchmal.ogg"
+},
+"med": {
+"ipa": [],
+"ljud": ""
 },
 "mehr": {
 "ipa": [
@@ -5144,6 +5212,10 @@
 "ipa": [],
 "ljud": ""
 },
+"om": {
+"ipa": [],
+"ljud": ""
+},
 "passiert": {
 "ipa": [
 "paˈsiːɐ̯t"
@@ -5210,6 +5282,10 @@
 "plat"
 ],
 "ljud": "De-platt.ogg"
+},
+"playful": {
+"ipa": [],
+"ljud": ""
 },
 "pling": {
 "ipa": [],
@@ -5763,6 +5839,10 @@
 ],
 "ljud": "De-sitzt.ogg"
 },
+"skont": {
+"ipa": [],
+"ljud": ""
+},
 "so": {
 "ipa": [
 "zoː"
@@ -5890,6 +5970,12 @@
 ],
 "ljud": "De-süß.ogg"
 },
+"tacket": {
+"ipa": [
+"ˈtakət"
+],
+"ljud": "De-tacket.ogg"
+},
 "tanzt": {
 "ipa": [
 "tant͡st"
@@ -5984,6 +6070,10 @@
 ],
 "ljud": "De-und.ogg"
 },
+"under": {
+"ipa": [],
+"ljud": ""
+},
 "uns": {
 "ipa": [
 "ʊns"
@@ -6001,6 +6091,10 @@
 "ˈʊntɐ"
 ],
 "ljud": "De-unter.ogg"
+},
+"vad": {
+"ipa": [],
+"ljud": ""
 },
 "verstehen": {
 "ipa": [

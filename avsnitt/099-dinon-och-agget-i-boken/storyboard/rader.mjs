@@ -17,12 +17,12 @@ export const ROST = [
   ['11-ritar-nagot-langt', 2.84, 'Kritan ritar något långt. Vad blir det?'], ['12-en-bro', 2.45, 'En bro! Varsågod, lila dinon.'], ['13-tack-kritan', 1.10, 'Tack, kritan!'],
   ['14-rulla-rulla', 2.69, 'Rulla, rulla … försiktigt …'], ['15-framme', 2.72, 'Framme! Nu är ägget hemma i boet.'], ['16-sa-manga-agg', 2.00, 'Oj! Så många ägg!'],
   ['17-agget-ror-sig', 2.00, 'Titta! Ägget rör sig!'], ['18-hor-du', 1.91, 'Hör du? Vem är det där inne?'], ['19-en-liten-dino', 2.52, 'En liten dino! Hej, lilla dino!'],
-  ['20-en-till', 1.42, 'Oj! En till!'], ['21-alla-ror-sig', 2.37, 'Titta! Alla äggen rör sig!'], ['22-dinosaurieungar', 3.0, 'Åh, så många dinosaurieungar! Vad söta!'],
+  ['20-en-till', 1.42, 'Oj! En till!'], ['21-alla-ror-sig', 2.37, 'Titta! Alla äggen rör sig!'], ['22-dinosaurieungar', 4.32, 'Åh, så många dinosaurieungar! Vad söta!'],
   ['23-hur-manga', 1.07, 'Hur många är de?'], ['24-fem-sma', 4.80, 'Ett, två, tre, fyra, fem! Fem små dinosaurier!'],
   ['25-foljer-lila-dinon', 2.78, 'Alla följer lila dinon. Hopp, hopp, hopp!'], ['26-mysig-dinodag', 2.34, 'Åh, vilken mysig dinodag!'],
   // matscenen (Sanna 2026-12-17: "lets add a scene where lila dino feed them"); längderna uppskattade tills tagningen finns
-  ['26a-hungriga', 2.3, 'Är de små hungriga, lila dinon?'], ['26b-hamtar-blad', 2.6, 'Lila dinon hämtar ett stort, grönt blad.'],
-  ['26c-mums', 2.3, 'Mums, mums! De små äter bladet.'], ['26d-matta', 2.0, 'Nu är alla mätta och glada!'],
+  ['26a-hungriga', 2.43, 'Är de små hungriga, lila dinon?'], ['26b-hamtar-blad', 3.23, 'Lila dinon hämtar ett stort, grönt blad.'],
+  ['26c-mums', 3.59, 'Mums, mums! De små äter bladet.'], ['26d-matta', 2.74, 'Nu är alla mätta och glada!'],
   ['27-ska-ni-sova', 2.53, 'Vad sa du, lila dinon? Ska ni sova nu?'], ['28-bra-ide', 1.49, 'Ja, bra idé!'], ['29-da-sager-vi-hej-da', 1.11, 'Då säger vi hej då.'],
   ['30-hej-da-bron-boet', 2.16, 'Hej då, bron! Hej då, boet!'], ['31-hej-da-sma-dinosaurier', 1.70, 'Hej då, små dinosaurier!'], ['32-hej-da-lila-dinon', 2.51, 'Och hej då, lila dinon! Vi ses!'],
 ];
