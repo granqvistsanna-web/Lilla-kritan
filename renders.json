@@ -1,5 +1,5 @@
 {
- "at": 1797576531,
+ "at": 1797576537,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -152,6 +152,11 @@
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "render",
    "koad": 1797576526
+  },
+  {
+   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
+   "vad": "render",
+   "koad": 1797576536
   }
  ]
 }
