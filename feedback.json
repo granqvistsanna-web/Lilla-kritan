@@ -24618,9 +24618,10 @@
   "sec": 4,
   "tags": [],
   "note": "polish text fade out",
-  "fixed": false,
+  "fixed": true,
   "at": 1797603010969,
-  "render": "2026-12-18 14:35"
+  "render": "2026-12-18 14:35",
+  "fixedAt": 1797604925671
  },
  "z11wm7q9cimxt2fuie": {
   "ep": "098",
@@ -24628,9 +24629,10 @@
   "sec": 46,
   "tags": [],
   "note": "add noise hej instead of helo",
-  "fixed": false,
+  "fixed": true,
   "at": 1797603044918,
-  "render": "2026-12-18 14:35"
+  "render": "2026-12-18 14:35",
+  "fixedAt": 1797604925671
  },
  "ua1xjj1v5nmxt2fyu7": {
   "ep": "098",
@@ -24638,9 +24640,10 @@
   "sec": 46,
   "tags": [],
   "note": "make bunny a bit larger",
-  "fixed": false,
+  "fixed": true,
   "at": 1797603050527,
-  "render": "2026-12-18 14:35"
+  "render": "2026-12-18 14:35",
+  "fixedAt": 1797604925671
  },
  "cv4cwedpbamxt2hm1o": {
   "ep": "098",
@@ -24648,9 +24651,10 @@
   "sec": 96,
   "tags": [],
   "note": "remove vilken rolig dag vid hagen",
-  "fixed": false,
+  "fixed": true,
   "at": 1797603127260,
-  "render": "2026-12-18 14:35"
+  "render": "2026-12-18 14:35",
+  "fixedAt": 1797604925671
  },
  "cutz4mr6q6mxt2ia97": {
   "ep": "098",
