@@ -24400,9 +24400,10 @@
   "sec": -1,
   "tags": [],
   "note": "more expressios from animatals and reactions overall. subtle breathng",
-  "fixed": false,
+  "fixed": true,
   "at": 1797575065193,
-  "render": "2026-12-18 02:25 (förhandsvisning 7: stor och liten glass, långsam rutschtur, 6b-feedbacken)"
+  "render": "2026-12-18 02:25 (förhandsvisning 7: stor och liten glass, långsam rutschtur, 6b-feedbacken)",
+  "fixedAt": 1797606106114
  },
  "w7uwkip94omxslsfwi": {
   "ep": "097",
