@@ -1,5 +1,5 @@
 {
- "at": 1797576488,
+ "at": 1797576492,
  "jobb": [
   {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken/film/satt-ihop.sh --de",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "render",
-   "koad": 1797575966
+   "koad": 1797575966,
+   "start": 1797576492
   },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
