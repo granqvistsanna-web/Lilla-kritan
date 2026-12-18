@@ -1,5 +1,5 @@
 {
- "at": 1797620421,
+ "at": 1797620600,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -7,14 +7,6 @@
    "koad": 1797611630,
    "start": 1797611630,
    "slut": 1797612635,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/bilderbok-outro",
-   "vad": "sätter ihop",
-   "koad": 1797612284,
-   "start": 1797612284,
-   "slut": 1797612403,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/fframes",
    "vad": "render",
    "koad": 1797620420,
-   "start": 1797620420
+   "start": 1797620420,
+   "slut": 1797620600,
+   "kod": 0
   }
  ]
 }
