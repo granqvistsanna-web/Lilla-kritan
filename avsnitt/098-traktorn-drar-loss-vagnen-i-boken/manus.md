@@ -6,7 +6,7 @@
 >
 > **Feedback på scenen (Sanna 2026-12-18):** traktorn lite mindre (1,15 ×) så att kaninen passar i den, mindre lera på traktorn (mest baktill), hästen äter ur vagnen i stället för att äpplet flyger genom luften, tutet visas med tre krit-bågar i Lilla Kritans stil och låter som en leksakstuta (`leksakstut-1`).
 >
-> **Feedback på scenen, omgång 2 (Sanna 2026-12-18):** titeln krymper bort bokstav för bokstav innan kameran glider ner (förut klipptes den av i bildkanten), kaninen 1,12 × större, kaninens hej på rad 11 är `kanin-hej-4` (inte "hello"), *"Åh, vilken rolig dag vid hagen!"* (rad 24) borttagen. Sanna undrar också om en handlingspunkt som gör filmen lite längre (förslag i chatten, inte valt än).
+> **Feedback på scenen, omgång 2 (Sanna 2026-12-18):** titeln krymper bort bokstav för bokstav innan kameran glider ner (förut klipptes den av i bildkanten), kaninen 1,12 × större, kaninens hej på rad 11 är `kanin-hej-4` (inte "hello"), *"Åh, vilken rolig dag vid hagen!"* (rad 24) borttagen. Sanna vill göra filmen lite längre och valde *äpplet trillar av* (*"Ja, spela in"*): rad 19b–19e, ett äpple studsar ur vagnen, barnet letar, hästen lägger tillbaka det, ca 20 s till (filmen 2:22). Raderna ligger **efter** *"Bra, traktorn!"* och inte vid 0:11 som först föreslogs: där sitter hästen i selen och kan inte nå vagnen bakom sig. Repliker `04b`–`04e` (filnamnen), inspelade 2026-12-18 i en egen tagning (`tagning-2-applet.mp3`), whisper hör alla rätt. Hästens mule når inte ner i gräset, så den knuffar upp äpplet i en liten båge.
 
 Piloten för **Fordon med ett uppdrag**, en gren av **Kritans fordon** ([`format/kritans-fordon.md`](../../format/kritans-fordon.md)) i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)). Ett fordon, ett uppdrag, ett verb (*drar*). Ingen sång.
 
@@ -102,6 +102,10 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 | 17 | Tredje gången: *plopp*, vagnen rullar upp på vägen | Dra, dra … loss! | `plopp` |
 | 18 | **Utan ord först:** lerklicken på kaninens nos, stora ögon, paus 1 s, fniss | Oj! Kaninen fick lera på nosen! | `plask`, `kanin-gullig` |
 | 19 | Traktorn tutar | Bra, traktorn! | `leksakstut` |
+| 19b | Traktorn rycker till, vagnen skumpar **först**, ett äpple studsar ur vagnen, rullar över vägen och stannar bland blommorna vid vägkanten | Hoppsan! Ett äpple trillade av. | `plopp`, `rull` |
+| 19c | Hästen tittar sig omkring, först åt fel håll. Äpplet skymtar röd bland blommorna. **Letpaus 3 s** | Var är äpplet? | `hast-mhm` |
+| 19d | Äpplet gungar till bland blommorna **först**, hästen tittar dit | Där! Bland blommorna. | `glimt` |
+| 19e | Hästen backar dit, knuffar upp äpplet i mulen (*plopp*), går fram bakom vagnen och lägger ner det (*plopp*), nickar. Repliken när det landar | Hästen lägger tillbaka äpplet. | `trav`, `plopp`, `hast-mhm` |
 | 20 | Hästen går fram till vagnen och tar ett äpple med mulen (*plopp*) | Titta! Ett äpple till hästen. | `trav`, `plopp` |
 | 21 | Hästen knaprar | Mums, mums! | `hast-ater` |
 | 22 | Hästen backar ett steg från vagnen och nickar, kaninen vinkar | Tack, traktorn! Tack, kaninen! | – |

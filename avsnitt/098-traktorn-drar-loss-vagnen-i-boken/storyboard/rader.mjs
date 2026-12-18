@@ -13,7 +13,8 @@ export const EN = false;
 // Malins repliker: [fil, längd i s, text], uppmätta med ffprobe (v4, en tagning 2026-12-17)
 export const ROST = [
   ['01-en-bok', 1.11, 'En bok!'], ['02-vag-vid-hagen', 2.28, 'Titta, en väg vid hagen!'], ['03-hej-hasten', 1.31, 'Hej, hästen!'],
-  ['04-vagn-med-applen', 2.18, 'Hästen drar en vagn med äpplen.'], ['05-fastnade-i-leran', 2.65, 'Oj! Hjulet fastnade i leran.'],
+  ['04-vagn-med-applen', 2.18, 'Hästen drar en vagn med äpplen.'], ['04b-applet-trillade', 2.65, 'Hoppsan! Ett äpple trillade av.'], ['04c-var-ar-applet', 1.14, 'Var är äpplet?'],
+  ['04d-bland-blommorna', 1.72, 'Där! Bland blommorna.'], ['04e-lagger-tillbaka', 1.89, 'Hästen lägger tillbaka äpplet.'], ['05-fastnade-i-leran', 2.65, 'Oj! Hjulet fastnade i leran.'],
   ['06-drar-och-drar', 2.31, 'Hästen drar och drar …'], ['07-sitter-fast', 1.56, 'Vagnen sitter fast.'], ['08-hor-du', 0.68, 'Hör du?'],
   ['09-vem-puffar', 1.19, 'Vem puffar så?'], ['10-en-traktor', 1.07, 'En traktor!'], ['11-hej-kaninen', 2.02, 'Och kaninen! Hej, kaninen!'],
   ['12-kan-du-dra-loss', 2.15, 'Traktorn, kan du dra loss vagnen?'], ['13-fram-med-repet', 1.30, 'Fram med repet!'],
@@ -32,6 +33,7 @@ const FX = (n, i = 1) => `${n}/${n}-${i}`;
 const TUT = FX('leksakstut');   // traktorns tuta: leksakstut-1 (traktorns ton, som tittut med fordonen), inte tuta-tut som låter som en fågel (Sanna 2026-12-18)
 // platserna. Efter "loss!" (rad 17) har vagnen och traktorn rullat 0,1 fram. Hemvägen (rad 23–24): ekipaget HEM längre till höger
 const V = VAGN[0], VZ = VAGN[1], H = HAST[0], HZ = HAST[1] + 0.01, T = TRAK[0], TZ = TRAK[1], SX = HASTSIDA[0], SZ = HASTSIDA[1];
+export const APP = [-1.13, 0.31];   // äpplet som trillar av (rad 19b–19e) stannar bland blommorna vid vägkanten (varlden.js)
 const FRAM = 0.1, KX = V + 0.25, KZ = VZ + 0.06;
 const AT = SX + FRAM + 0.2;   // hästen går fram bakom vagnen och äter ur den, mulen över äpplena (Sanna 2026-12-18: "horse can maybe eat from the cart")
 const SATE = -0.0203;   // kaninen i sätet: (488 − 525) traktor-px från traktorns mitt (traktorn 1,15 × större, Sanna 2026-12-18: "make tractor a bit smaller")
@@ -81,6 +83,15 @@ export const RADER = [
     bild: '**Utan ord först:** lerklicken landar på kaninens nos, stora ögon, paus 1 s. Efter repliken fnissar kaninen', s: { vy: 'kanin', g: T + FRAM + SATE, k: [vagn('vagn-rep-4', FRAM), hast('h-titt-vagn', SX, SZ), trak('tr-drar2', FRAM)] } },
   { id: '19', d: 0.6 + L('19') + GLES, plats: 'Alla tre', malin: [M('19', 0.6)], ljud: [[TUT, 0.1, 0.45]], ljudtext: 'leksakstut-1',
     bild: 'Traktorn tutar **först**, kaninen fnissar med lera på nosen', s: { vy: 'alla', g: 0.0, k: [vagn('vagn-rep-4', FRAM), hast('h-titt-vagn', SX, SZ), trak('tr-lera-tut', FRAM)] } },
+  // äpplet trillar av (Sanna 2026-12-18: "any ideas what we can add to make video a bit longer"; valde "Äpplet trillar av"). Efter "loss!" är hästen lös och kan hämta det
+  { id: '19b', d: 1.0 + L('04b') + GLES, plats: 'Alla tre, vägkanten', malin: [M('04b', 1.0)], ljud: [[FX('plopp'), 0.12, 0.35], [FX('apple-studs'), 0.72, 0.45], [FX('rull', 2), 0.8, 0.25, { langd: 1.1, fade: 0.4 }]], ljudtext: 'plopp-1, apple-studs-1, rull-2',
+    bild: 'Vagnen skumpar till **först**, ett äpple studsar ur vagnen, rullar ut över vägen och stannar bland blommorna vid vägkanten', s: { vy: 'alla', g: -0.35, k: [vagn('vagn-rep-4', FRAM), hast('h-titt-vagn', SX, SZ), trak('tr-lera-fniss', FRAM)] } },
+  { id: '19c', d: 0.8 + L('04c') + 3.0, plats: 'Hästen och blommorna', malin: [M('04c', 0.8)], ljud: [[FX('hast-mhm'), 0.2, 0.4]], ljudtext: 'hast-mhm-1',
+    bild: 'Hästen tittar sig omkring, först åt fel håll. Äpplet skymtar bland blommorna. **Letpaus 3 s**', s: { vy: 'vagn', g: -0.95 } },
+  { id: '19d', d: 0.5 + L('04d') + 0.8, plats: 'Hästen och blommorna', malin: [M('04d', 0.5)], ljud: [[FX('glimt'), 0.1, 0.3]], ljudtext: 'glimt-1',
+    bild: 'Äpplet gungar till bland blommorna **först**, hästen tittar dit', s: {} },
+  { id: '19e', d: 4.2 + L('04e') + GLES, plats: 'Hästen, blommorna och vagnen', malin: [M('04e', 4.2)], ljud: [[FX('trav', 3), 0.1, 0.3, { langd: 1.3, fade: 0.4 }], [FX('plopp'), 1.8, 0.35], [FX('trav', 3), 2.3, 0.3, { langd: 1.8, fade: 0.4 }], [FX('plopp'), 4.5, 0.35], [FX('hast-mhm'), 5.0, 0.4]], ljudtext: 'trav-3, plopp-1, trav-3, plopp-1, hast-mhm-1',
+    bild: 'Hästen backar till blommorna, tar äpplet med mulen (*plopp*), går fram bakom vagnen och lägger ner det (*plopp*), nickar. Repliken när det landar', s: { vy: 'alla', g: -0.6, k: [vagn('vagn-rep-4', FRAM), hast('h-apple', AT, SZ), trak('tr-lera-fniss', FRAM)] } },
   { id: '20', flytt: 1.1, d: 1.8 + L('20') + GLES, plats: 'Hästen och vagnen', malin: [M('20', 1.8)], ljud: [[FX('trav', 3), 0, 0.3, { langd: 1.1, fade: 0.4 }], [FX('plopp'), 1.35, 0.35]], ljudtext: 'trav-3, plopp-1',
     bild: 'Hästen går fram till vagnen, sticker ner mulen bland äpplena och tar ett (*plopp*), lyfter huvudet med äpplet **före** repliken', s: { vy: 'vagn', g: V + FRAM - 0.1, k: [vagn('vagn-rep-4', FRAM), hast('h-apple', AT, SZ), trak('tr-lera-fniss', FRAM)] } },
   { id: '21', d: 0.8 + L('21') + GLES, plats: 'Hästen, närbild', malin: [M('21', 0.8)], ljud: [[FX('hast-ater'), 0.1, 0.45, { langd: 3, fade: 0.6 }]], ljudtext: 'hast-ater-1 (3 s)',

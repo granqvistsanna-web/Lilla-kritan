@@ -100,14 +100,21 @@ const vagnPunkt = (x, y) => VIN.localToWorld(v3(sx(x), sy(y), 0));
 
 // ---- hästen (hasten.js): riggen tittar åt vänster, här alltid åt höger (flip −1) ----
 const HAST = await hastRigg(scen, 0.32); HAST.mesh.scale.x = -1;
+// äpplet som trillar av (rad 19b–19e): vagnen skumpar (B19), äpplet studsar ut (TRILL0), landar (LAND) och rullar till blommorna (APP, STOPP);
+// hästen backar dit, tar det med mulen nere i gräset (GRIP), går fram bakom vagnen och lägger ner det (SLAPP)
+const B19 = S('19b'), C19 = S('19c'), D19 = S('19d'), E19 = S('19e'), APP = RM.APP, TRILL0 = B19 + 0.3, LAND = B19 + 0.75, STOPP = B19 + 1.9, GRIP = E19 + 1.8, SLAPP = E19 + 4.5;
+const HG_MARK = -28, NED_MARK = 78, AT = HASTSIDA[0] + 0.3;   // mulen nere i gräset; AT = hästens plats bakom vagnen (rader.mjs)
+const MUNDX = HAST.punkt(HAST.HR.mun, { trav: { dy: 0, lut: 0 }, hg: HG_MARK, ned: NED_MARK }, true)[0] - HAST.mesh.position.x, GP = [APP[0] - MUNDX, APP[1] - 0.03];
 const fart = (f, t) => { const a = f(t - 0.01), b = f(t + 0.01), d = Math.hypot(b[0] - a[0], b[1] - a[1]); return d > 0.02 ? 0 : d / 0.02; };   // ett klipp (rad 12) är ingen fart
 // rad 12 (Sanna 2026-12-17: "better animation showing horse loose itself from cart"): hästen rycker i selen, draglinan lossnar (LOSS) och faller,
 // hästen backar ut (benen baklänges, figuren vänds aldrig), först in bakom vagnen och sedan till gräset, och pekar med mulen
 const R12 = S('12'), LOSS = R12 + 0.55, BACK = [R12 + 0.75, R12 + 3.05], RYCK = [R12 + 0.05, LOSS + 0.1];
 function hastPos(t) { const p = plats('hast', t) ?? [SX, SZ], o = t - R12;
   if (o >= 0 && t < S('13')) { const u = k01((t - BACK[0]) / (BACK[1] - BACK[0])); p[0] = lerp(HASTP[0], SX, platå(k01((u - 0.12) / 0.88))); p[1] = lerp(HZ, SZ, mjuk(k01(u / 0.4))); }
+  if (t >= E19 && t < S('20')) { if (t < E19 + 2.3) { const u = k01((t - E19 - 0.1) / 1.3); return [lerp(SX, GP[0], platå(u)), lerp(SZ, GP[1], mjuk(u))]; }   // backar till blommorna
+    const u = k01((t - E19 - 2.3) / 1.7); return [lerp(GP[0], AT, platå(u)), lerp(GP[1], SZ, mjuk(k01(u / 0.4)))]; }   // går fram bakom vagnen, bakom vägen innan den når vagnen
   return p; }
-const bakat = t => (t > BACK[0] - 0.05 && t < BACK[1] + 0.05) || (t > S('22') - 0.05 && t < S('22') + 1.35) ? -1 : 1;   // rad 22: backar ett steg från vagnen efter äpplet
+const bakat = t => (t > BACK[0] - 0.05 && t < BACK[1] + 0.05) || (t > E19 + 0.05 && t < E19 + 1.45) || (t > S('22') - 0.05 && t < S('22') + 1.35) ? -1 : 1;   // rad 22: backar ett steg från vagnen efter äpplet
 const FASDT = 1 / 60, FAS = [0]; for (let i = 1; i * FASDT < DURATION + 1; i++) { const t = i * FASDT, f = fart(hastPos, t); FAS.push(FAS[i - 1] + FASDT * HAST.takt(f) * bakat(t)); }
 const hastFas = t => { const i = Math.max(0, Math.min(FAS.length - 2, t / FASDT)), j = Math.floor(i); return lerp(FAS[j], FAS[j + 1], i - j); };
 const nick = (t, a, n = 2, A = 1) => A * Math.sin(2 * PI * (t - a) / 0.5) * bump(a, a + 0.5 * n, t, 0.12);   // n nickar på 0,5 s
@@ -116,12 +123,12 @@ const blink = (t, f = 0) => ((t + f) % 3.7) < 0.13 || ((t + f) % 9.1) > 8.97;
 const D12 = S('12') + 1.6 + L('12'), FANG = S('20') + 1.35, NER = [S('20') + 0.95, FANG - 0.05];   // rad 20: hästen går fram till vagnen, mulen ner bland äpplena (NER), tar ett (FANG) och lyfter huvudet
 const HG_AT = 12, NED_AT = 34;   // så långt ner mulen går i vagnen
 const HK = {
-  hg: [[0, -4], [S('05') + 0.9, -2], [S('06') + 0.1, -2], [S('06') + 0.5, -14], [S('07'), -14], [S('07') + 0.4, 4], [S('08') + 0.2, 4], [S('08') + 0.6, 12], [R12, 8], [R12 + 0.3, 2], [LOSS + 0.1, 2], [LOSS + 0.4, 6], [BACK[1] - 0.2, 6], [BACK[1] + 0.25, -20], [D12 + 0.1, -20], [D12 + 0.6, 0], [NER[0], 0], [NER[1], -HG_AT], [FANG + 0.1, -HG_AT], [FANG + 0.5, -4], [S('21') + 0.2, -6], [S('22'), -3]],
-  ned: [[0, 0], [S('06') + 0.1, 0], [S('06') + 0.5, 30], [S('07'), 30], [S('07') + 0.4, 0], [BACK[1] - 0.2, 0], [BACK[1] + 0.25, 20], [D12 + 0.1, 20], [D12 + 0.6, 0], [NER[0], 0], [NER[1], NED_AT], [FANG + 0.1, NED_AT], [FANG + 0.5, 6], [S('21') + 0.2, 8], [S('22'), 0]],
-  titt: [[0, 0], [S('07'), 0], [S('07') + 0.35, 1], [S('08'), 1], [S('08') + 0.4, -1], [LOSS + 0.2, -1], [LOSS + 0.5, 1], [BACK[1] - 0.3, 1], [BACK[1], -1], [S('21'), -1], [S('21') + 0.3, 0], [S('22'), -1], [S('23'), 0]],
+  hg: [[0, -4], [S('05') + 0.9, -2], [S('06') + 0.1, -2], [S('06') + 0.5, -14], [S('07'), -14], [S('07') + 0.4, 4], [S('08') + 0.2, 4], [S('08') + 0.6, 12], [R12, 8], [R12 + 0.3, 2], [LOSS + 0.1, 2], [LOSS + 0.4, 6], [BACK[1] - 0.2, 6], [BACK[1] + 0.25, -20], [D12 + 0.1, -20], [D12 + 0.6, 0], [C19 + 0.1, 0], [C19 + 0.5, 6], [D19, 6], [D19 + 0.3, -2], [E19 + 1.35, -2], [E19 + 1.75, HG_MARK], [GRIP + 0.1, HG_MARK], [GRIP + 0.5, -4], [SLAPP - 0.45, -4], [SLAPP - 0.05, -HG_AT], [SLAPP + 0.1, -HG_AT], [SLAPP + 0.5, -3], [NER[0], 0], [NER[1], -HG_AT], [FANG + 0.1, -HG_AT], [FANG + 0.5, -4], [S('21') + 0.2, -6], [S('22'), -3]],
+  ned: [[0, 0], [S('06') + 0.1, 0], [S('06') + 0.5, 30], [S('07'), 30], [S('07') + 0.4, 0], [BACK[1] - 0.2, 0], [BACK[1] + 0.25, 20], [D12 + 0.1, 20], [D12 + 0.6, 0], [E19 + 1.35, 0], [E19 + 1.75, NED_MARK], [GRIP + 0.1, NED_MARK], [GRIP + 0.5, 6], [SLAPP - 0.45, 6], [SLAPP - 0.05, NED_AT], [SLAPP + 0.1, NED_AT], [SLAPP + 0.5, 0], [NER[0], 0], [NER[1], NED_AT], [FANG + 0.1, NED_AT], [FANG + 0.5, 6], [S('21') + 0.2, 8], [S('22'), 0]],
+  titt: [[0, 0], [S('07'), 0], [S('07') + 0.35, 1], [S('08'), 1], [S('08') + 0.4, -1], [LOSS + 0.2, -1], [LOSS + 0.5, 1], [BACK[1] - 0.3, 1], [BACK[1], -1], [TRILL0, -1], [TRILL0 + 0.3, 0.6], [STOPP, 0.6], [C19, -1], [C19 + 1.2, -1], [C19 + 1.6, 0.6], [C19 + 2.6, 0.6], [C19 + 3.0, -1], [D19, -1], [D19 + 0.3, 1], [GRIP, 1], [GRIP + 0.4, 0], [SLAPP + 0.6, 0], [SLAPP + 0.9, -1], [S('21'), -1], [S('21') + 0.3, 0], [S('22'), -1], [S('23'), 0]],
   gl: [[0, 1], [S('05') + 0.9, 1], [S('05') + 1.2, 0.2], [S('07'), 0.2], [S('07') + 0.3, -0.3], [S('08'), -0.3], [S('08') + 0.4, 0.5], [S('10') + 1.4, 1]],
 };
-const stora = t => Math.max(bump(LOSS - 0.05, LOSS + 0.6, t, 0.12), bump(S('05') + 0.85, S('06') + 0.2, t, 0.2), bump(S('08') + 0.15, S('10') + 2.4, t, 0.25), bump(TL - 0.05, TL + 1.2, t, 0.15), bump(FANG - 0.5, FANG + 0.4, t, 0.15));
+const stora = t => Math.max(bump(LOSS - 0.05, LOSS + 0.6, t, 0.12), bump(S('05') + 0.85, S('06') + 0.2, t, 0.2), bump(S('08') + 0.15, S('10') + 2.4, t, 0.25), bump(TL - 0.05, TL + 1.2, t, 0.15), bump(FANG - 0.5, FANG + 0.4, t, 0.15), bump(TRILL0, LAND + 0.5, t, 0.12), bump(D19, D19 + 0.8, t, 0.12));
 const dra = t => bump(S('06') + 0.2, S('07') + 0.2, t, 0.45);
 const sele = () => true;   // bukgjorden sitter kvar; draglinan hänger från ringen när den har lossnat
 function hastLage(t) {   // { x, z, pose till rita() }
@@ -133,11 +140,11 @@ function hastLage(t) {   // { x, z, pose till rita() }
       return { x: e * ((fr ? 8 : 34) + 18 * ph * (1 - om)), lyft: 22 * om * e, vrid: -10 * om * e }; } };
   }
   { const k = bump(...RYCK, t, 0.12); if (k > 0.01) tr = { ...tr, lut: tr.lut - 4 * k + 3 * k * Math.sin(2 * PI * 4.5 * (t - RYCK[0])), dy: tr.dy - 4 * k }; }   // rycker i selen
-  const hej = S('03') + 0.35, mhm = [S('07') + 0.6 + L('07') + 0.2, S('12') + 0.1, S('22') + 0.6 + 1.1, S('28') + 0.3 + L('28') - 0.3];
+  const hej = S('03') + 0.35, mhm = [E19 + 5.0, C19 + 0.2, S('07') + 0.6 + L('07') + 0.2, S('12') + 0.1, S('22') + 0.6 + 1.1, S('28') + 0.3 + L('28') - 0.3];
   const tugg = bump(S('21') + 0.1, S('21') + 3.0, t, 0.2), tu = Math.abs(Math.sin(2 * PI * 1.6 * (t - S('21'))));
   let hg = nyckel(HK.hg, t) + 7 * bump(...RYCK, t, 0.12) * Math.sin(2 * PI * 4.5 * (t - RYCK[0])) + 1.2 * Math.sin(2 * PI * t / 2.6) * (1 - gar) * (1 - e) + 3 * gar * Math.sin(2 * tr.v - 0.9) + 6 * e * (Math.sin(2 * PI * t / 1.1) - 0.5);
   let ned = nyckel(HK.ned, t) + 7 * gar * Math.cos(2 * tr.v - 0.7) + 4 * tugg * tu;
-  for (const a of [hej, S('22') + 0.6 + 0.9, S('24') + 0.6, S('28') + 0.3 + L('28') - 0.5]) { const n = nick(t, a); hg -= 7 * n; ned += 6 * Math.max(0, n); }
+  for (const a of [hej, SLAPP + 0.5, S('22') + 0.6 + 0.9, S('24') + 0.6, S('28') + 0.3 + L('28') - 0.5]) { const n = nick(t, a); hg -= 7 * n; ned += 6 * Math.max(0, n); }
   const glad = bump(S('22'), S('23'), t, 0.3) + bump(S('24'), DURATION, t, 0.4);
   const mu = Math.max(0.3 * e, ...mhm.map(a => 0.45 * bump(a, a + 0.7, t, 0.12)), 0.55 * bump(FANG - 0.45, FANG + 0.05, t, 0.1), 0.15 * bump(FANG, S('21') + 2.4, t, 0.1), tugg * (0.15 + 0.4 * tu));
   const svans = (1 - gar) * (6 * Math.sin(2 * PI * t / 2.6) + 10 * (bump(TL, TL + 1.0, t, 0.2) + bump(...RYCK, t, 0.1)) * Math.sin(2 * PI * 2.2 * t)) + gar * (-16 + 9 * Math.sin(tr.v - 0.6));
@@ -191,7 +198,7 @@ function kaninPlats(t) {   // [plats, i luften 0–1, 0 i sätet … 1 på marke
 }
 // uttrycken per stund: [från, uttryck, styrka, blick]
 const ANS = [[0, 'glad', 0.6, [-12, 2]], [S('10') + 1.3, 'glad', 1, [0, 2]], [S('11'), 'jatteglad', 1, [4, 0]], [S('12'), 'glad', 0.6, [-10, 2]], [K13, 'nyfiken', 1, [-12, 6]], [K14 + 0.9, 'glad', 1, [6, 0]],
-  [S('15'), 'nyfiken', 1, [-12, 2]], [S('16'), 'glad', 1, [6, 0]], [TL, 'jatteglad', 1, [4, 0]], [S('18') + 0.28, 'forvanad', 1, [0, 6]], [S('18') + 2.0 + L('18') + 0.2, 'fnissig', 1, [0, 2]], [S('19'), 'glad', 1, [2, 0]],
+  [S('15'), 'nyfiken', 1, [-12, 2]], [S('16'), 'glad', 1, [6, 0]], [TL, 'jatteglad', 1, [4, 0]], [S('18') + 0.28, 'forvanad', 1, [0, 6]], [S('18') + 2.0 + L('18') + 0.2, 'fnissig', 1, [0, 2]], [S('19'), 'glad', 1, [2, 0]], [B19 + 0.35, 'forvanad', 1, [-12, 4]], [C19, 'nyfiken', 1, [-12, 2]], [SLAPP + 0.2, 'jatteglad', 1, [-12, 0]],
   [S('20'), 'fnissig', 1, [-12, 2]], [S('22'), 'jatteglad', 1, [-8, 0]], [S('23'), 'glad', 1, [8, 0]], [S('25'), 'glad', 1, [0, 4]], [S('25') + 0.6 + L('25') + 0.2, 'jatteglad', 1, [0, 0]], [S('27'), 'glad', 1, [0, 0]],
   [S('28') + 1.2, 'glad', 1, [-10, 0]], [S('29'), 'jatteglad', 1, [0, 0]]];
 const VINK = [[S('11') + 0.15, S('12') - 0.15, false], [S('22') + 1.5, S('23') + 0.4, false], [S('29') + 0.4, DURATION, true]];   // vinkar i sätet (HEJ, armen bakom kroppen men högt)
@@ -220,7 +227,7 @@ const klump = (w, h, s = 1) => { const c = duk(w, h), x = c.getContext('2d'), fo
   x.fillStyle = '#FFFDF6'; form(0); x.fill(); x.fillStyle = LERA; form(w * 0.08); x.fill(); x.fillStyle = '#B58C62'; x.beginPath(); x.ellipse(w * 0.4, h * 0.36, w * 0.1, h * 0.07, -0.4, 0, 7); x.fill(); return tex(c); };
 const STANK = Array.from({ length: 8 }, (_, i) => ({ m: fri(klump(64, 48), 0.016 - 0.003 * (i % 3), 0.012), vx: -0.32 + 0.09 * i, vy: 0.5 + 0.18 * ((i * 0.618) % 1), z: 0.03 + 0.02 * (i % 2) }));
 const KLICK = fri(klump(96, 80, 1.6), 0.03, 0.025), KLICK0 = TL + 0.08, KLICK1 = S('18') + 0.3;
-const RUND = fri(APT, 190 * SP, 218 * SP), TAGET = 0;   // äpplet hästen tar ur vagnen (APPLEN[TAGET], bakre raden längst till vänster)
+const RUND = fri(APT, 190 * SP, 218 * SP), TAGET = 0, TRILL = fri(APT, 190 * SP, 218 * SP), TRILLN = 4, AR = 0.5 * 218 * SP * 0.85, ASK = KSK(0.03);   // TRILL: äpplet som trillar av (APPLEN[4], främre raden längst bak)   // äpplet hästen tar ur vagnen (APPLEN[TAGET], bakre raden längst till vänster)
 // lera på traktorn (Sanna 2026-12-17: "add more splatter of mud to the tractor"): klickar flyger från vagnens hjul och fastnar på traktorns bakdel och sida
 const TLERA = [[300, 600, 0.03], [430, 545, 0.024], [650, 640, 0.034], [700, 515, 0.028], [830, 630, 0.03]]   // på den gröna karossen (px i traktor-gron-v2); hälften så många, baktill bara två små (Sanna 2026-12-18: "a bit less splatter on tractor, mainly back part")
   .map(([x, y, w], i) => { const m = del(TRAKG, klump(96, 80, 1.6), w * TSKALA, w * TSKALA * 0.83, tx(x), ty(y), 0.0125); m.rotation.z = i * 1.7; m.name = 'leran-traktorn'; return { m, x, y, t0: TL + 0.5 + 0.05 * i, f: fri(klump(96, 80, 1.6), 0.016, 0.013) }; });
@@ -232,7 +239,7 @@ const FODD = [], TBACK = R12 + 3.0;   // FODD: när en puff kommer ur röret, TB
 for (let a = S('10') + 0.7; a < S('10') + 1.7; a += 0.5) FODD.push(a);   // först när traktorn syns (Sanna 2026-12-17: "remove puffs before we see tractor")
 for (let a = TBACK; a < TBACK + 1.3; a += 0.45) FODD.push(a);
 for (const [a, b] of [[K14 + 1.3, S('15') + 0.2], [S('16') + 0.4, S('17') - 0.1], [S('17') + 0.4, TL + 0.3], [S('23') + 0.2, S('23') + 5.6]]) for (let s = a; s < b; s += 0.55) FODD.push(s);
-FODD.push(K14 + 0.4, S('16') + 0.4, S('19') + 0.15, S('28') + 0.95);
+FODD.push(B19, K14 + 0.4, S('16') + 0.4, S('19') + 0.15, S('28') + 0.95);
 const PIPA = [842, 330], KULLPUFF = [];   // inga puffar bakom kullen: bara ljudet
 const TUTAR = RADER.flatMap(r => (r.ljud || []).filter(l => l[0].startsWith('leksakstut')).map(l => r.t + l[1]));   // när tutan låter (rader.mjs)
 
@@ -249,19 +256,19 @@ function fiaVid(t) { for (const b of BANA) if (t >= b[0][0] && t < b.at(-1)[0]) 
 
 // ---- en bildruta ----
 const sjunkK = [[0, 0], [S('05') + 0.45, 0], [S('05') + 1.15, 90], [K14 + 1.5, 90], [K14 + 2.3, 66], [K14 + 3.1, 72], [S('15') + 0.1, 72], [S('15') + 0.75, 90], [S('16') + 0.6, 90], [S('16') + 1.9, 35], [S('17') + 0.6, 35], [S('17') + 1.4, 24], [TL - 0.1, 30], [TL + 0.3, 0]];
-const lutaK = t => 1.2 * drar(t) * Math.sin(2 * PI * 2.3 * t) + 2.5 * Math.sin(2 * PI * (t - S('15')) / 0.9) * bump(S('15'), S('15') + 1.3, t, 0.15) - 2 * Math.abs(Math.sin(2 * PI * (t - TL) / 1.4)) * bump(TL + 0.2, TL + 1.4, t, 0.15);   // rubbas, gungar tillbaka, studsar upp (bakänden lyfter bara, aldrig ner genom marken)
+const lutaK = t => -2.2 * Math.abs(Math.sin(2 * PI * (t - B19 - 0.05) / 0.5)) * bump(B19, B19 + 0.55, t, 0.08) + 1.2 * drar(t) * Math.sin(2 * PI * 2.3 * t) + 2.5 * Math.sin(2 * PI * (t - S('15')) / 0.9) * bump(S('15'), S('15') + 1.3, t, 0.15) - 2 * Math.abs(Math.sin(2 * PI * (t - TL) / 1.4)) * bump(TL + 0.2, TL + 1.4, t, 0.15);   // rubbas, gungar tillbaka, studsar upp (bakänden lyfter bara, aldrig ner genom marken)
 async function bildruta(t) {
   const i = Math.max(0, RADER.findLastIndex(r => r.t <= t + 1e-6)), r = RADER[i], o = t - r.t; O.liv(t);
   // vagnen
   const vp = plats('vagn', t), sj = nyckel(sjunkK, t); VAGNG.visible = VSK.visible = !!vp;
   if (vp) { VAGNG.position.set(vp[0], SIDA, vp[1]); VLUT.rotation.z = Math.asin(sj / 749) + lutaK(t) * GR;
     for (const h of VHJUL) { h.m.rotation.z = -vp[0] / h.r; if (h.lerig) { h.lerig.rotation.z = h.m.rotation.z; h.lerig.visible = t > S('05') + 0.8; } }
-    APPLEN[TAGET].visible = t < FANG; VSK.position.set(vp[0], SIDA + 0.0015, vp[1] + 0.004);
+    APPLEN[TAGET].visible = t < FANG; APPLEN[TRILLN].visible = !(t >= TRILL0 && t < SLAPP + 0.15); VSK.position.set(vp[0], SIDA + 0.0015, vp[1] + 0.004);
     VALL.visible = sj > 4 && t < TL + 0.5; VALL.position.set(vp[0] + sx(380), SIDA - 0.004, vp[1] + 0.012); VALL.scale.set(1, (0.25 + sj / 70) * mjuk(sj / 30), 1); }
   // traktorn
   const tp = plats('trak', t); TRAKG.visible = TSK.visible = !!tp;
   if (tp && t >= R12 && t < S('13')) tp[0] = TRAK[0] + TRAKIN * (1 - platå(k01((t - TBACK) / 1.3)));
-  if (tp) { const x = tp[0] + 0.012 * drar(t), stopp = S('10') + 1.6, gung = 1.4 * Math.sin(2 * PI * (t - stopp) / 0.6) * Math.exp(-Math.max(0, t - stopp) * 3) * (t > stopp - 0.05 ? 1 : 0) - 0.8 * drar(t);
+  if (tp) { const x = tp[0] + 0.012 * drar(t) + 0.01 * bump(B19 - 0.05, B19 + 0.35, t, 0.12), stopp = S('10') + 1.6, gung = 1.4 * Math.sin(2 * PI * (t - stopp) / 0.6) * Math.exp(-Math.max(0, t - stopp) * 3) * (t > stopp - 0.05 ? 1 : 0) - 0.8 * drar(t);
     const y = 0.0012 * Math.sin(2 * PI * 9 * t) * (t > S('10') ? 1 : 0) + 0.004 * Math.max(...TUTAR.flatMap(a => [a, a + 0.26].map(p => bump(p, p + 0.2, t, 0.07))));   // en liten studs på varje tut
     TRAKG.position.set(x, SIDA + Math.max(0, y), tp[1]); TRAKG.rotation.z = gung * GR; for (const h of THJUL) h.lera.rotation.z = h.m.rotation.z = -x / h.r;
     TUTB.forEach((m, i) => { const [o, sk] = tutBage(t, i); m.visible = o > 0.02; m.material.opacity = o; m.scale.setScalar(sk); }); TSK.position.set(x, SIDA + 0.0015, tp[1] + 0.004); }
@@ -301,6 +308,18 @@ async function bildruta(t) {
   RUND.visible = !!vp && t >= FANG && t < S('21') + 2.2;
   if (RUND.visible) { const m = HAST.punkt(HAST.HR.mun, hl.pose, true); RUND.position.set(m[0], m[1] + 0.004, hl.z + 0.014); RUND.rotation.z = -12 * GR;
     const bett = [0.6, 1.4, 2.2].filter(b => t > S('21') + b).length; RUND.scale.setScalar(0.85 * [1, 0.72, 0.45, 0][bett]); }
+  // äpplet som trillar av: studsar ur vagnen över kanten, landar på vägen, rullar till blommorna, gungar till (19d), i mulen, ner i vagnen
+  TRILL.visible = !!vp && t >= TRILL0 && t < SLAPP + 0.15; ASK.visible = TRILL.visible && t >= LAND && t < GRIP; let arz = 0;
+  if (TRILL.visible) { const A = vagnPunkt(430, -18), L1 = [A.x - 0.14, 0.24];
+    if (t < LAND) { const u = (t - TRILL0) / (LAND - TRILL0); TRILL.position.set(lerp(A.x, L1[0], u), lerp(A.y, SIDA + AR, u) + 0.07 * 4 * u * (1 - u), lerp(A.z - 0.003, L1[1], k01((u - 0.5) / 0.5))); arz = 4 * u; }   // ovanför kanten först, sedan fram mot vägkanten
+    else if (t < GRIP) { const e = 1 - (1 - k01((t - LAND) / (STOPP - LAND))) ** 2, x = lerp(L1[0], APP[0], e), w = bump(D19 + 0.05, D19 + 0.75, t, 0.1);
+      TRILL.position.set(x, SIDA + AR + 0.01 * Math.abs(Math.sin(2 * PI * 2 * (t - D19))) * w + 0.012 * Math.max(0, Math.sin(PI * (t - LAND) / 0.25)) * (t < LAND + 0.25 ? 1 : 0), lerp(L1[1], APP[1], e));
+      arz = 4 + (L1[0] - x) / AR + 0.3 * Math.sin(2 * PI * 3 * (t - D19)) * w; ASK.position.set(x, SIDA + 0.0016, TRILL.position.z + 0.004); }
+    else { const m = HAST.punkt(HAST.HR.mun, hl.pose, true), u = mjuk(k01((t - SLAPP) / 0.15)), d = vagnPunkt(430, -18), g = mjuk(k01((t - GRIP) / 0.35)), gb = k01((t - GRIP) / 0.35);   // mulen når inte ner i gräset: hästen knuffar till, äpplet poppar upp i en liten båge till mulen (plopp)
+      const mx = lerp(APP[0], m[0], g), my = lerp(SIDA + AR, m[1] + 0.004, g) + 0.035 * 4 * gb * (1 - gb), mz = lerp(APP[1], hl.z + 0.014, g);
+      TRILL.position.set(lerp(mx, d.x, u), lerp(my, d.y, u), lerp(mz, d.z - 0.003, u)); arz = -12 * GR * g; }
+    TRILL.scale.setScalar(0.85); }
+  TRILL.userData.rz = arz;
   // puffarna
   let n = 0; for (const a of FODD) { const u = (t - a) / 1.5; if (u < 0 || u > 1 || !tp || n >= PUFFAR.length) continue; const m = PUFFAR[n++], x0 = plats('trak', a)?.[0] ?? tp[0];
     m.visible = true; m.position.set(x0 + tx(PIPA[0]) - 0.05 * u, SIDA + ty(PIPA[1]) + 0.24 * mjuk(u), tp[1] - 0.02); m.scale.setScalar(0.4 + 0.9 * u); m.material.opacity = Math.sin(PI * Math.min(1, u + 0.12)) ** 0.7; }
@@ -309,7 +328,8 @@ async function bildruta(t) {
   // Fia, kameran, kaninens bild, skärpan, kritringen
   const fa = fiaVid(t), fb = fa && (fiaVid(t + 0.08) || fa); O.fia(t, fa && v3(...fa), fb && v3(...fb), fa?.[3], fa?.[4]);
   const k = kameran(i, o); cam.position.copy(k.p); cam.fov = k.f; cam.updateProjectionMatrix(); cam.lookAt(k.m); scen.updateMatrixWorld(true);
-  for (const m of [...PUFFAR, ...STANK.map(s => s.m), ...TLERA.map(l => l.f), KLICK, RUND]) m.quaternion.copy(cam.quaternion);
+  for (const m of [...PUFFAR, ...STANK.map(s => s.m), ...TLERA.map(l => l.f), KLICK, RUND, TRILL]) m.quaternion.copy(cam.quaternion);
+  TRILL.rotateZ(TRILL.userData.rz);
   if (KAN.visible) await FIG.textur(t);
   DOF.fokus({ mal: r.s.vy === 'titel' || (r.id === '02' && o < 1) ? k.m : v3(k.m.x, k.m.y, 0.13), blur: 0.0028 }); DOF.komp.render();
   const iris = $('iris'); let h = ''; if (r.iris) { const e = o - r.iris[0], w = e < 1.1 ? lerp(1300, 400, mjuk(e / 1.1)) : lerp(400, 0, mjuk((e - 1.5) / 0.7)), p = KAN.position.clone().add(v3(0, 0.12, 0)).project(cam), x = (p.x + 1) * 960, y = (1 - p.y) * 540;

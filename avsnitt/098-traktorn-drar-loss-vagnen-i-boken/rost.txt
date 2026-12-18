@@ -17,6 +17,10 @@
 17-dra-dra-loss  [playful] Dra, dra … loss!
 18-lera-pa-nosen  [surprised] Oj! Kaninen fick lera på nosen!
 19-bra-traktorn  [happy] Bra, traktorn!
+04b-applet-trillade  [surprised] Hoppsan! Ett äpple trillade av.
+04c-var-ar-applet  [curious] Var är äpplet?
+04d-bland-blommorna  [happy] Där! Bland blommorna.
+04e-lagger-tillbaka  [warm] Hästen lägger tillbaka äpplet.
 20-ett-apple  [happy] Titta! Ett äpple till hästen.
 21-mums-mums  [happy] Mums, mums!
 22-tack  [happy] Tack, traktorn! Tack, kaninen!
