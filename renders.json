@@ -1,5 +1,5 @@
 {
- "at": 1797592355,
+ "at": 1797592395,
  "jobb": [
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797579275,
    "start": 1797579275,
    "slut": 1797580811,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797580345,
-   "start": 1797580346,
-   "slut": 1797580432,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/fframes/facit099.mjs",
    "vad": "render",
    "koad": 1797592337,
-   "start": 1797592338
+   "start": 1797592338,
+   "slut": 1797592394,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
