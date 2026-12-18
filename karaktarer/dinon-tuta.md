@@ -1,10 +1,17 @@
 # Dinon Tuta
 
-**Art:** dinosaurie (parasaurolophus, unge) · **Favoritsak:** dinosaurie 🦕 · **Status:** ⏳ Förslag 2026-12-18, inget referensark ännu. Arten och färgen väntar på Sanna
+**Art:** dinosaurie (parasaurolophus, unge) · **Favoritsak:** dinosaurie 🦕 · **Status:** ⏳ Bild vald av Sanna 2026-12-18, riggen pågår
 
 > Hjälten i serien **Kritans dinoäventyr** ([`format/kritans-dinoaventyr.md`](../format/kritans-dinoaventyr.md)): en liten dinosaurie på två ben som kommit bort från mamma och syskonen och ska hitta hem. *Tuta* är bara filnamnet. I det som sägs heter figuren **dinon** (*lilla dinon* bredvid någon stor), aldrig ett namn.
 >
 > **Byggd på lila dinon** ([`dinon-disa`](dinon-disa.md)): samma päronformade klump, samma ryggbullar och ljusa mage, och ögon, kinder och mun på samma ställen (Disas mått: ögon (418, 403) och (603, 402), kinder (383, 455) och (639, 454), munnen `M477 459 Q514 484 551 459`), så att uttryckssidan och riggen går att ärva. Görs i Flow med `assets/karaktarer/dinon-disa/premium/original/disa-djup.jpg` som referens och riggas med skillen `lk-figur`.
+>
+> **Konsten** (Google Flow, Nano Banana 2.1, 0 krediter, 2026-12-18) i [`assets/karaktarer/dinon-tuta/premium/original/`](../assets/karaktarer/dinon-tuta/premium/original/):
+> - Tagning 1–4 (`jamforelse.jpg`): lila dinons syskon i gult med kam, `disa-djup.jpg` som referens. Sanna: gul är bra, men lite annorlunda och lite längre.
+> - Tagning 5–8 (`jamforelse-2.jpg`): en riktig parasaurolophus med hals och lång svans. Sanna: för annorlunda, svår att rigga.
+> - Tagning 9–11 (v3) längre och smalare, men med nos och glans; tagning 12–13 (v4, `jamforelse-3.jpg`) platt kritfärg med ansiktet i kod. Platt avvisades ("no flat", i gästsessionen).
+> - Tagning 14–17 (`jamforelse-4.jpg`): blandningar av 3 och 11, som Sanna bad om.
+> - **Vald:** `tuta-vald.jpg` (1024, original `tuta-vald-2000.jpg`), bilden Sanna klistrade in i gästsessionen med *"use for dino hero"*: en högre äggform i varmt gult med gräddvit mage, ockra prickar på sidorna, en böjd orange tubkam och orange ryggbullar, mjuk skuggad kritstil som lila dinon.
 >
 > **Det nya är kammen:** en egen del med vridpunkt vid hjässan, som öronen på de andra figurerna. Rakt upp när dinon är glad, hänger när den är ledsen, darrar när den tutar. Lång rot i egen färg (`langre_rot.py`).
 
