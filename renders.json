@@ -1,14 +1,6 @@
 {
- "at": 1797612634,
+ "at": 1797612635,
  "jobb": [
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "förhandsvisning",
-   "koad": 1797608118,
-   "start": 1797608118,
-   "slut": 1797609137,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "förhandsvisning",
    "koad": 1797611630,
-   "start": 1797611630
+   "start": 1797611630,
+   "slut": 1797612635,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
