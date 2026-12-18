@@ -12,8 +12,42 @@ Syskon: [095 Fruktsallad](../095-fruktsallad/manus.md) (räkna 1–10) och den l
 | Bädden | ✅ uppmätt 2026-12-17, se *Bädden* |
 | 1 · Stillbilder | ✅ Sanna 2026-12-17 (*"Ja, kör vidare"*): [`scener/stillbilder.jpg`](scener/stillbilder.jpg), en bild per fras och titeln. Scenen i `scener/frukten/`, stillbilder med `bash scener/stills.sh [tider]` |
 | 2 · Förhandsvisning | ⏳ **väntar på Sanna** (2026-12-18 eftermiddag): **fframes-versionen med sången** på feedbacksidan (#094). Koden i `fframes/` (se `src/video.rs`), världen exporterad ur `scener/frukten/frukten.js`. Hela filmen renderas på 1:18. QA utan fel; ljudet −23 LUFS, höjs till −14 i slutmixen. Färgerna ögonmätta mot three.js (ingen passad matris än) |
+| **Putsning** | ⏳ **påbörjad 2026-12-18, inte renderad**: koden är omskriven och bygger, filmen på feedbacksidan är den gamla. Se *Att göra: putsningen* nedan |
 | 3 · Slutrendering | – |
 | **Ny sång + fframes** | Sanna 2026-12-18: sång i stället för bädden, och 094 görs om i **fframes** (Rust) och det är den versionen som publiceras (utrullningsplanen steg 7, `produktion/fframes-utrullning-plan.md`). three.js-scenen i `scener/frukten/` är nu bara förlaga. Sången ligger i `sang.m4a`, se *Sången* |
+
+## Att göra: putsningen (påbörjad 2026-12-18, inte klar)
+
+Sanna 2026-12-18: *"polish and improve this video. some cuts and motion looks jagged. aim for fun and visually stunning"*, *"with subtle learning elements"*, och *"i can change up song if needed, maybe the blue bowl intro is a bit slow and need more repetition of colors"*.
+
+**Läget:** koden i `fframes/src/video.rs` är omskriven och bygger (`cargo build --release`). Filmen är **inte** renderad om: `scener/frukten/frukten.mp4` (13:42) och den på feedbacksidan är den gamla versionen. Världen är exporterad om (`data/scen.glb`, äpplet flyttat in i skålen i `frukten.js`). Provbilder ur den nya koden ligger i `fframes/prov/` (`vers*.png`, `banan.png`, `korgh*.png`, `refr*.png`, `rad.png`).
+
+**Det som hackade i den gamla filmen** (mätt i täta bildrutor):
+- vickningen snäppte ca 18° tillbaka i en bildruta på varje slag, och landningens tryck kom på en bildruta;
+- sidosteg och lutning nollades tvärt när ett hopp började;
+- kameran bromsade in till stillastående före varje klipp;
+- bilderna på slag 0–6 och 6–10 i varje vers var nästan samma utsnitt, så klippet såg ut som ett hack (samma sak vid klippet in på *hej då*);
+- skålen stod nästan stilla i 16 s i introt, och grupperna om fyra hade ojämna mellanrum.
+
+**Det som är skrivet** (i koden, delvis granskat i stillbild, inte i rörelse):
+- **Dansen** (`dansa()`): mjuk i varje bildruta. `stot()` ger tryck som växer på två bildrutor, vickningen följer `vikt()` och är framme på slaget, ett hopp tar över dansen gradvis (`ut`), sträck i luften (`luft`), djupare sats. `STIL` rad 8 (`IHOP`) är gemensamma steg i refrängerna.
+- **Bilderna:** `Bild.glid` (0 jämnt genom klippet, 1 mjukt, 2 mjukare, 3 fort först). Tre bilder per vers med klipp på radens början (slag 0, 4, 8): helbild där frukten landar, nära på *"bananen är gul"*, vid båge över det stora hoppet (landar på slag 12). Skålbilden ligger kvar tre slag före versen.
+- **Introt:** uppropet (frukt j hoppar till på slag 7 + j, svagt popp), hög bild `KORGH` på *"Hör musiken?"* där alla gungar i takt, tre frukter kikar upp på *"vem hoppar upp"*. Skålen själv står still.
+- **Lärande inslag:** tre prickar i fruktens färg på väggen, en per färgord (*gul, gul, gul*), som pulserar ihop på det fjärde. Bottnen och prickarna går per färgord (`FARG`, `TON`, `PRICK`): ananasen får bananens gula, jordgubben äpplets röda, päronet melonens gröna. Kompisen med samma färg (`KOMPIS`) hoppar in på slag 5 (*"också"*) i päronets, ananasens och jordgubbens vers och ut före slag 8.
+- **Övrigt:** dammpuffar vid landningarna (`puffar()`, inga gnistor), mjuka dunsar (`landa-mjuk`), rader med lika mellanrum (`rad()`), en enda mjuk åkning in till *hej då*, svagt eget ljus i bottnen så att väggen inte blir grå.
+- Ordtiderna för färgorden ligger i `data/takt.json` (`ord.farg`, `ord.ar`, whisper large-v3-turbo). Bananens `ar` (25,75) är en uppskattning: whisper hörde inte raden.
+
+**Kvar att göra, i ordning:**
+1. Granska i bild (`../../../target-rust/release/frukten094 frame <tider> -o prov`): refrängerna (66–76, 120–130, 141–152 s) och raden (130–141 s), särskilt den sneda bilden längs de fyra (27°) och att ingen frukt skärs av i stillastående bild. Verserna och introt är sedda i stillbild.
+2. Granska kompisverserna (päronet 87–96 s, ananasen 98–106 s, jordgubben 109–118 s): kompisen kommer in utanför bild, landar på slag 5, och båda ryms.
+3. Granska slutet (152–177 s): åkningen in till *hej då* och kritringen.
+4. Granska rörelsen: rendera `--draft` av 21–33 s och 97–108 s, ta ut varje bildruta runt slagen och se att inget hoppar i läge, vinkel eller storlek mellan två rutor annat än vid klipp. Kör `inspect --pops`.
+5. Rendera hela filmen (flytta först den gamla `frukten.mp4` till `aldre/`): `bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../scener/frukten/frukten.mp4` och `cargo run --release -- audio render -o ../scener/frukten/frukten-effekter.wav`.
+6. QA: `bash verktyg/qa-film.sh avsnitt/094-frukten-dansar/scener/frukten/frukten.mp4`.
+7. Lägg upp: `python3 verktyg/feedback.py video 094 … --status granska`, och uppdatera grind 2 i tabellen ovan.
+8. Skriv ett sångförslag v2 till Sanna (bara text, ingen musik genereras): två rader om skålen i stället för fyra, varje färg upprepad mer, samma form i övrigt. Stil och text i var sin kodruta.
+
+**Att fråga Sanna om när hon ser filmen:** prickarna (kvar hela versen eller bara första raden), samma botten för frukter med samma färg (förut hade varje frukt sin egen ton), och om kompisarna på *"också"* ska vara kvar.
 
 ## Avsteg från receptet
 

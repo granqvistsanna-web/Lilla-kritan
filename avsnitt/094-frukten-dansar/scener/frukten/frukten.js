@@ -68,7 +68,7 @@ const KORG = (() => { const r = 0.19, rk = 0.36, h = 0.22, ri = 0.93 * rk, buk =
 const KSTOR = [1.1, 0.9, 0.9, 1.14, 0.97, 1.0, 1.3, 0.69];   // melonen och jordgubben har egen h (0,72 och 0,4) sedan granskningen 2026-12-18   // full skål (Sanna 2026-12-18)
 // tre rader så att alla syns (Sanna 2026-12-18: "more balanced so as many as possible show"): bak druvor, melon, ananas; mitten päron, banan; fram äpple, apelsin, jordgubbarna
 // bakre raden inte för långt ut: där är skålen smalare, och ananasen gick genom kanten (Sanna 2026-12-18)
-const KORGPLATS = [[0.0, 0.65, 0.13], [-0.4, 0, 0.07], [-0.17, 0, 0.05], [-0.28, 0.85, 0.14], [-0.01, 1, 0.1], [-0.25, 0.5, 0.12], [0.3, 0.35, 0.08], [0.17, 0, 0.1]];   // [x, bak 0–1, höjd]
+const KORGPLATS = [[0.0, 0.65, 0.13], [-0.32, 0, 0.07], [-0.17, 0, 0.05], [-0.28, 0.85, 0.14], [-0.01, 1, 0.1], [-0.25, 0.5, 0.12], [0.3, 0.35, 0.08], [0.17, 0, 0.1]];   // [x, bak 0–1, höjd]
 const IKORG = FRUKT.map((f, i) => { const img = BILD[i].image, h = f.h * 0.38 * KSTOR[i], w = h * img.width / img.height, g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2, 0);
   const ans = ansikte(img, f.ans, false), m = new THREE.Mesh(g, urklipp(ans)); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: ans, emissiveIntensity: 0.1 });   // ansikten i skålen också (Sanna 2026-12-18)
   const [px, bak, dy] = KORGPLATS[i], x0 = 0.9 * px * KW, y0 = SIDA + dy; m.position.set(x0, y0, KORG.z + 0.05 - 0.15 * bak + 0.002 * i); m.rotation.z = 0.12 * Math.sin(i * 2.1); m.name = `i skålen ${i}`; scen.add(m); return { m, x0, y0, h }; });
