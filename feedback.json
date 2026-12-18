@@ -12993,9 +12993,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): v3, 28/11.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1797598015944
  },
  "attgora-T-bjornen-1": {
   "ep": "T-bjornen",
@@ -13003,9 +13004,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): v3, 28/11.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1797598015944
  },
  "attgora-061-1": {
   "ep": "061",
@@ -13200,9 +13202,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): alla åtta Gissa årstider (stående och liggande).",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1797598015944
  },
  "attgora-GB-a-1": {
   "ep": "GB-a",
@@ -13221,9 +13224,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): alla fem liggande A–E (utan flagga). GB-…-16x9 är äldre kopior.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1797598015944
  },
  "06dtyfz7eimx0sjot5": {
   "ep": "006",
@@ -24244,9 +24248,10 @@
   "sec": 56,
   "tags": [],
   "note": "improve drawing of bridge, more look like bridge",
-  "fixed": false,
+  "fixed": true,
   "at": 1797546801536,
-  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)"
+  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)",
+  "fixedAt": 1797598015944
  },
  "e7zk06vzqzmxs4yxok": {
   "ep": "099",
@@ -24254,9 +24259,10 @@
   "sec": 17,
   "tags": [],
   "note": "improve glow, gets clippted at bottom",
-  "fixed": false,
+  "fixed": true,
   "at": 1797546828548,
-  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)"
+  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)",
+  "fixedAt": 1797598015944
  },
  "zcxlmh4mbbmxs4zj5d": {
   "ep": "099",
@@ -24264,9 +24270,10 @@
   "sec": 74,
   "tags": [],
   "note": "a bit moe subtle glow",
-  "fixed": false,
+  "fixed": true,
   "at": 1797546856369,
-  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)"
+  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)",
+  "fixedAt": 1797598015944
  },
  "jy4l6opmcfmxs4zyt1": {
   "ep": "099",
@@ -24274,9 +24281,10 @@
   "sec": 79,
   "tags": [],
   "note": "add some brown ground around the nest",
-  "fixed": false,
+  "fixed": true,
   "at": 1797546876661,
-  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)"
+  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)",
+  "fixedAt": 1797598015944
  },
  "qxn9cgwtsmmxs506h7": {
   "ep": "099",
@@ -24284,9 +24292,10 @@
   "sec": 87,
   "tags": [],
   "note": "set nest flat to ground",
-  "fixed": false,
+  "fixed": true,
   "at": 1797546886603,
-  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)"
+  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)",
+  "fixedAt": 1797598015944
  },
  "apcnf8tg4cmxs50pjr": {
   "ep": "099",
@@ -24294,9 +24303,10 @@
   "sec": 99,
   "tags": [],
   "note": "kalla dom dinosarie ungar, vad söta",
-  "fixed": false,
+  "fixed": true,
   "at": 1797546911319,
-  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)"
+  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)",
+  "fixedAt": 1797598015944
  },
  "zh1e916vtsmxs511pq": {
   "ep": "099",
@@ -24304,9 +24314,10 @@
   "sec": 107,
   "tags": [],
   "note": "better contrast with egg and dinos",
-  "fixed": false,
+  "fixed": true,
   "at": 1797546927086,
-  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)"
+  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)",
+  "fixedAt": 1797598015944
  },
  "wqpq2bzij9mxs51j4x": {
   "ep": "099",
@@ -24314,9 +24325,10 @@
   "sec": 101,
   "tags": [],
   "note": "more anticipation and reactions from lila dino",
-  "fixed": false,
+  "fixed": true,
   "at": 1797546949665,
-  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)"
+  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)",
+  "fixedAt": 1797598015944
  },
  "rvcblvd06jmxs51x6y": {
   "ep": "099",
@@ -24324,9 +24336,10 @@
   "sec": 121,
   "tags": [],
   "note": "add white outline to babies",
-  "fixed": false,
+  "fixed": true,
   "at": 1797546967881,
-  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)"
+  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)",
+  "fixedAt": 1797598015944
  },
  "f0j0jcn1tmmxs528ks": {
   "ep": "099",
@@ -24334,9 +24347,10 @@
   "sec": 125,
   "tags": [],
   "note": "a bit less white rim to the lila dino",
-  "fixed": false,
+  "fixed": true,
   "at": 1797546982636,
-  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)"
+  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)",
+  "fixedAt": 1797598015944
  },
  "lznuxsee85mxs537jx": {
   "ep": "099",
@@ -24344,9 +24358,10 @@
   "sec": 152,
   "tags": [],
   "note": "lets add a scene where lila dino feed them to make this a bit longer",
-  "fixed": false,
+  "fixed": true,
   "at": 1797547027965,
-  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)"
+  "render": "2026-12-17 23:25 (jordboet (dinobo-4) i stället för fågelboet)",
+  "fixedAt": 1797598015944
  },
  "fyx0crmsilmxs5uop5": {
   "ep": "JP-short-080-1",
@@ -24444,9 +24459,10 @@
   "sec": 117,
   "tags": [],
   "note": "can they be positioned a bit more like offset?",
-  "fixed": false,
+  "fixed": true,
   "at": 1797577070152,
-  "render": "2026-12-18 07:52 (feedbacken fixad: glöd, bro, jordbo, ungar med vit kant, reaktioner, ny matscen (2:09))"
+  "render": "2026-12-18 07:52 (feedbacken fixad: glöd, bro, jordbo, ungar med vit kant, reaktioner, ny matscen (2:09))",
+  "fixedAt": 1797598015944
  },
  "kex8qdwkzamxsn00cw": {
   "ep": "099",
@@ -24454,9 +24470,10 @@
   "sec": 117,
   "tags": [],
   "note": "and maybe a bit diffrent positions? like sitting laying down , sniffing ground, slight motion also a bit paler colors",
-  "fixed": false,
+  "fixed": true,
   "at": 1797577111760,
-  "render": "2026-12-18 07:52 (feedbacken fixad: glöd, bro, jordbo, ungar med vit kant, reaktioner, ny matscen (2:09))"
+  "render": "2026-12-18 07:52 (feedbacken fixad: glöd, bro, jordbo, ungar med vit kant, reaktioner, ny matscen (2:09))",
+  "fixedAt": 1797598015944
  },
  "c6denro3zfmxsn0u62": {
   "ep": "099",
@@ -24464,9 +24481,10 @@
   "sec": 144,
   "tags": [],
   "note": "improve eating animation and more motion to tthe small dinos",
-  "fixed": false,
+  "fixed": true,
   "at": 1797577150394,
-  "render": "2026-12-18 07:52 (feedbacken fixad: glöd, bro, jordbo, ungar med vit kant, reaktioner, ny matscen (2:09))"
+  "render": "2026-12-18 07:52 (feedbacken fixad: glöd, bro, jordbo, ungar med vit kant, reaktioner, ny matscen (2:09))",
+  "fixedAt": 1797598015944
  },
  "hw1blonsy0mxspw7ut": {
   "ep": "091",
