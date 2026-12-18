@@ -1,5 +1,5 @@
 {
- "at": 1797577179,
+ "at": 1797577196,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -39,14 +39,6 @@
    "koad": 1797576485,
    "start": 1797576485,
    "slut": 1797576597,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "render",
-   "koad": 1797576521,
-   "start": 1797576521,
-   "slut": 1797576527,
    "kod": 0
   },
   {
@@ -123,7 +115,9 @@
    "text": "produktion/fframes-prov/bok/three",
    "vad": "render",
    "koad": 1797576834,
-   "start": 1797577135
+   "start": 1797577135,
+   "slut": 1797577196,
+   "kod": 0
   },
   {
    "text": "avsnitt/030-borsta-borsta-gulliga-djur/scener/render.mjs --en",
