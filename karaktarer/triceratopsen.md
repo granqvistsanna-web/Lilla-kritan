@@ -2,6 +2,8 @@
 
 **Art:** dinosaurie (triceratops), på fyra ben · **Favoritsak:** dinosaurie 🦕 · **Status:** ⏳ Dockarket valt (Sanna 2026-12-18: *"Tri 2"*), riggen klar, väntar på godkännande
 
+> **Färgen står kvar (Sanna 2026-12-19):** hjälten dinon blev rosa 2026-12-18, så båda är rosa. Sanna: *"Behåll rosa"*. Triceratopsen är den mörkare, rödare rosan; dinon den ljusa med lila kam.
+
 > Första gästen i **Kritans dinoäventyr** ([`format/kritans-dinoaventyr.md`](../format/kritans-dinoaventyr.md)), avsnitt 1 *Var är mamma?* på Ormbunksängen. Kallas alltid **triceratopsen** i det som sägs, aldrig ett namn. Hjälper dinon att räkna till tre (hornen) och bär.
 >
 > Görs efter receptet för djur på fyra ben: ett dockark i Flow, `rund-spec.json` och `python3 verktyg/djur_rund.py assets/karaktarer/triceratopsen triceratops`. Ben, svans, ögon, kinder och mun i kod. Förlagan för arket är [`rekvisita/dino-fyra.md`](../rekvisita/dino-fyra.md).

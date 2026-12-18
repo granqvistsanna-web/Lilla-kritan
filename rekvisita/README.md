@@ -364,3 +364,4 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Stenarna (dino) | [stenar-dino.md](stenar-dino.md) | 101 |
 | Fotspåret (dino) | [fotspar-dino.md](fotspar-dino.md) | 101 |
 | Kritans karta (dino) | [karta-dino.md](karta-dino.md) | 101 |
+| Trollsländan | [trollslanda.md](trollslanda.md) | 101 |

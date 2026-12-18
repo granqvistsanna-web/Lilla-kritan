@@ -13,11 +13,13 @@
 > - Tagning 14–17 (`jamforelse-4.jpg`): blandningar av 3 och 11, som Sanna bad om.
 > - **Vald:** `tuta-vald.jpg` (1024, original `tuta-vald-2000.jpg`), bilden Sanna klistrade in i gästsessionen med *"use for dino hero"*: en högre äggform i varmt gult med gräddvit mage, ockra prickar på sidorna, en böjd orange tubkam och orange ryggbullar, mjuk skuggad kritstil som lila dinon.
 >
+> - **Ny huvudfigur 2026-12-18 kväll: den rosa** (Sanna: *"gör rosa till main character"*): `tuta-rosa.jpg` (1024, original `tuta-rosa-2000.jpg`), urklipp `premium/cut/tuta-rosa-hel.png`. Samma form som den gula: rosa äggform med ljusrosa mage, böjd lila tubkam, lila ryggbullar och lila prickar på sidorna, benen och svansen. Den gula (`tuta-vald`) är inte längre hjälten; om den blir ett syskon avgör Sanna.
+>
 > **Det nya är kammen:** en egen del med vridpunkt vid hjässan, som öronen på de andra figurerna. Rakt upp när dinon är glad, hänger när den är ledsen, darrar när den tutar. Lång rot i egen färg (`langre_rot.py`).
 
 ## Utseende
 - Form: en rund, lite sned päronformad klump där huvud och kropp är en form, en kort tjock svans, små armar och korta ben med stora platta fötter. En kort, mjuk, rundad tub till kam som böjer sig bakåt från hjässan, och en lite bredare nos än lila dinons.
-- Färger: solgul (`#F6C544`) med gräddvit mage (`#FFF1C9`), kam och tre runda ryggbullar i varm orange (`#F29A3A`).
+- Färger (sedan 2026-12-18 kväll, mätta ur `tuta-rosa`): rosa (`#F5C5C1`) med ljusrosa mage (`#F8DEE1`), kam, ryggbullar och prickar i lila (`#B389C9`). Förut solgul (`#F6C544`) med orange kam.
 - Kännetecken: kammen, som tutar. Står alltid på två ben med nosen i vädret.
 
 ## Personlighet

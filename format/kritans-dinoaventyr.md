@@ -29,7 +29,7 @@ Figurfil: [`karaktarer/dinon-tuta.md`](../karaktarer/dinon-tuta.md).
 **Byggd på lila dinon** ([`dinon-disa`](../karaktarer/dinon-disa.md)): samma päronformade klump där huvud och kropp är en form, samma runda bullar längs ryggen, samma ljusa mage, ögon, kinder och mun på samma ställen (så att uttryckssidan och riggen i `produktion/fframes-bok/src/disa.rs` kan återanvändas, som `dinon-liten` gjorde). Det nya:
 
 - **Kammen**: en kort, mjuk, rundad tub som böjer sig bakåt från hjässan. En egen del med vridpunkt, som öronen på de andra figurerna. Den visar känslan: rakt upp när dinon är glad, hänger när den är ledsen, darrar när den tutar.
-- **Färgen**: solgul `#F6C544` med gräddvit mage `#FFF1C9`, kam och ryggbullar i varm orange `#F29A3A`. Gult lyser mot dalens gröna och blå och är ledigt bland dinosaurierna (lila, blå, röd och långhalsens havsgröna finns redan).
+- **Färgen**: rosa `#F5C5C1` med ljusrosa mage `#F8DEE1`, kam, ryggbullar och prickar i lila `#B389C9` (Sanna 2026-12-18 kväll: *"gör rosa till main character"*). Förut solgul med orange kam. Triceratopsen (gästen i 101) är också rosa men mörkare och rödare; den får vara det (Sanna 2026-12-19: *"Behåll rosa"*).
 - **Lite bredare nos**, en antydan om näbben. Inga tänder, inga klor, inget vasst.
 - **Ryggbullarna är stil, inte fakta.** De kommer från lila dinon. Hudavtryck av parasaurolophus visar bara små knottriga fjäll, så bullarna nämns aldrig som något arten hade.
 - **Alltid på två ben, nosen i vädret.** Det är därför den kom bort: syskonen går på alla fyra med nosen i marken bakom mamma, och dinon tittar på allt annat.
@@ -40,7 +40,7 @@ Figurfil: [`karaktarer/dinon-tuta.md`](../karaktarer/dinon-tuta.md).
 
 ### Familjen
 
-- **Mamma**: samma art, går på fyra ben, ca 1,6 gånger så hög som dinon, med en lång kam. Samma gula. Visas som 099:s mamma: foten eller kammen först, sedan ett glatt ansikte, aldrig hela den stora kroppen nära kameran på en gång.
+- **Mamma**: samma art, ~~går på fyra ben~~ upprätt på två ben (mamma-sessionen 2026-12-18), och syskonen också på två ben, *"kanske se lite annorlunda ut"* (Sanna 2026-12-18). ca 1,6 gånger så hög som dinon, med en lång kam. Samma färger som dinon (rosa och lila sedan 2026-12-18, mamma-sessionen frågar Sanna). Visas som 099:s mamma: foten eller kammen först, sedan ett glatt ansikte, aldrig hela den stora kroppen nära kameran på en gång.
 - **Syskonen**: tre stycken, lite mindre än dinon, på fyra ben i en rad bakom mamma (riggen `dino-fyra` med en kamknopp). De är statister.
 - Familjen syns i avsnitt 1 och 8. Däremellan hörs bara mammas svar.
 
@@ -292,7 +292,7 @@ Varje sak som sägs om en dinosaurie ska stå här med källa innan manuset godk
 | # | Fråga | Förslag |
 |---|---|---|
 | 1 | **Arten** | parasaurolophus |
-| 2 | **Färgen och vad den kallas** | solgul, *dinon*. *Lilla dinon* låter nästan som *lila dinon*, så färgnamnet *gula dinon* är ett alternativ som följer blå och röda dinon |
+| 2 | **Färgen och vad den kallas** | ~~solgul~~ **rosa** (Sanna 2026-12-18), *dinon*. *Lilla dinon* låter nästan som *lila dinon*, så färgnamnet *rosa dinon* är ett alternativ som följer blå och röda dinon |
 | 3 | **Gästerna** | de kända favoriterna, fast ingen av dem levde samtidigt som parasaurolophus. Alternativet är djuren från dess egen tid (centrosaurus, chasmosaurus, euoplocephalus, edmontonia), men de är okända för barn och föräldrar, och då finns varken triceratops, stegosaurus eller en långhals |
 | 4 | **Seriens namn** | *Kritans dinoäventyr* som format, *Dinon hittar hem* i titlarna |
 | 5 | **Musik** | en kort egen vinjett till introt vore värd en ny låt, annars lånas takter ur en befintlig |
