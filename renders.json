@@ -1,5 +1,5 @@
 {
- "at": 1797604457,
+ "at": 1797604509,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -137,6 +137,16 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797604457
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797604509
+  },
+  {
+   "text": "avsnitt/097-motsatser-i-boken-2/fframes/facit097.mjs",
+   "vad": "render",
+   "koad": 1797604509
   }
  ]
 }
