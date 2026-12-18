@@ -2,7 +2,8 @@
 02-stora-blad  [happy] Titta! Stora blad och en blå sjö.
 03-ritar-nagot-runt  [curious] Kritan ritar något runt. Vad blir det?
 04-ett-agg  [happy] Ett ägg! Ett stort, prickigt ägg.
-05-har-kommer-lila-dinon  [happy] Här kommer lila dinon! Hej, hej, lila dinon!
+05a-vem-kommer  [curious] Det prasslar i busken. Vem kommer?
+05-oj-titta-lila-dinon  [happy] Oj, titta! Här kommer lila dinon! Hej, hej, lila dinon!
 05b-ser-forvanad-ut  [surprised] Lila dinon ser förvånad ut. Det har dykt upp ett ägg!
 07-agget-rullar  [surprised] Oj! Ägget rullar!
 07b-puh  [happy] Puh! Lila dinon fångade ägget.

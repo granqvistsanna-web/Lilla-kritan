@@ -43,7 +43,10 @@ Alla figurer följer stilguiden: mjuka runda former framifrån, prickögon i vit
 | Blå dinon | [dinon-bla.md](dinon-bla.md) (v2-rigg i `assets/karaktarer/dinon-bla/premium/`; inget eget namn, heter "blå dinon") |
 | Röda dinon | [dinon-rod.md](dinon-rod.md) (v2-rigg i `assets/karaktarer/dinon-rod/premium/`; inget eget namn, heter "röda dinon") |
 | Den lilla dinon | [dinon-liten.md](dinon-liten.md) (statist, v2-delar i `assets/karaktarer/dinon-liten/premium/`, tio färger i kod; heter "den lilla dinon") |
+| Dinon Tuta | [dinon-tuta.md](dinon-tuta.md) (förslag 2026-12-18, hjälten i Kritans dinoäventyr: gul parasaurolophus-unge på två ben, byggd på lila dinon; heter "dinon") |
 | Mamma långhals | [mamma-langhals.md](mamma-langhals.md) (099: foten och huvudet nära i `assets/karaktarer/mamma-langhals/cut/`; långt borta ritas hon i kod; heter "mamma") |
+| Triceratopsen | [triceratopsen.md](triceratopsen.md) (Kritans dinoäventyr, gästen i avsnitt 1: rosa triceratops på fyra ben, rund rigg i `assets/karaktarer/triceratopsen/`; heter "triceratopsen"; tagningar väntar på val) |
+| Mamma (dinons mamma) | [mamma-tuta.md](mamma-tuta.md) (Kritans dinoäventyr: gul parasaurolophus på fyra ben med lång kam, rund rigg och nära bilder i `assets/karaktarer/mamma-tuta/`; heter "mamma"; tagningar väntar på val) |
 
 ## Människor
 

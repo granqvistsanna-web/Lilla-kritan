@@ -24,6 +24,10 @@ const rad = (id, d, s, ljud = [], vy) => ({ id, d, malin: s == null ? [] : [M(id
 const RADER = [
   v1('01'), v1('02'), v1('03'), v1('04'),
   // v3 (Sanna 2026-12-18, manus-v3-forslag.md): 05 hon skuttar in och vinkar medan Malin hälsar
+  // v5 (Sanna 2026-12-18 0:23, "more anticipation of lila dino showing up … rustle in bushes, vem kommer? oj titta"): busken prasslar,
+  // Malin frågar vem som kommer, det prasslar igen och lila dinon kikar fram (video.rs, tider.rs)
+  rad('05a', 0.7 + L('05a') + 1.9, 0.7, [[FX('prassel-buske'), 0.15, 0.35], [FX('prassel-buske'), 0.7 + L('05a') + 0.35, 0.45]]),
+  // 05: hon skuttar ut ur busken fram till ägget (fyra skutt); Malin "Oj, titta!" när hon är på väg
   rad('05', 0.7 + L('05') + GLES, 0.7),
   // 05b: hon ser ägget, hoppar till (rar-oj), stora ögon, kikar; Malin efter. 06 stryks
   rad('05b', 1.2 + L('05b') + GLES, 1.2, [[FX('rar-oj', 2), 0.2, 0.4]]),
@@ -41,7 +45,8 @@ const RADER = [
   // 10b: hon tittar ner i vattnet
   rad('10b', 0.3 + L('10b') + GLES, 0.3),
   // 10c ✱: Malin frågar; i pausen backar hon, tar sats och hoppar, landar vid kanten (hoppljudet i video.rs)
-  rad('10c', 0.3 + L('10c') + 2.4, 0.3),
+  // v5 (Sanna 1:22, "more anticipation to jump"): hon samlar sig längre före hoppet (rorelser::SATS_T0), pausen 0,65 s längre
+  rad('10c', 0.3 + L('10c') + 3.05, 0.3),
   // 10d: hon tittar ner på tårna, sedan på boet långt borta
   rad('10d', 1.0 + L('10d') + GLES, 1.0),
   // 10e: hon sätter sig och tittar på oss. Gisspaus

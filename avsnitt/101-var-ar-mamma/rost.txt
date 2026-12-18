@@ -1,0 +1,40 @@
+02-stora-grona-ormbunkar  [happy] Titta! Stora, gröna ormbunkar.
+03-dar-ar-mamma  [warm] Där är mamma. Och de små syskonen.
+04-hej-dinon  [happy] Och där är dinon! Hej, dinon!
+05-dinon-tutar  [warm] Dinon tutar med kammen. Och mamma svarar!
+06-parasaurolophus  [happy] Dinon är en parasaurolophus!
+07-ser-du-trollslandan  [curious] Ser du trollsländan?
+08-vill-leka  [playful] Dinon vill leka med trollsländan.
+09-hej-da-trollslandan  [warm] Hej då, trollsländan!
+11-mamma-svarar  [happy] Hör du? Mamma svarar!
+12-vid-vattenfallet  [warm] Mamma är där borta. Vid vattenfallet.
+13-ska-du-ga-till-mamma  [curious] Ska du gå till mamma, dinon?
+13b-kritan-visar-vagen  [happy] Ja! Kritan visar vägen.
+14-har-ar-dinon  [warm] Här är dinon. Och där är mamma!
+15-kan-du-se-vattenfallet  [curious] Kan du se vattenfallet, dinon?
+16-for-hoga  [warm] Nej. Ormbunkarna är för höga.
+17-hor-du  [curious] Hör du?
+18-vem-kommer-dar  [curious] Titta! Vem kommer där?
+19-en-triceratops  [happy] En triceratops! Hej, triceratopsen!
+20-hur-manga-horn  [curious] Hur många horn har triceratopsen?
+21-tre-horn  [happy] Ett. Två. Tre. Tre horn!
+22-ater-vaxter  [warm] Triceratopsen äter växter. Precis som dinon.
+23-kan-triceratopsen-se  [curious] Kan du se vattenfallet, triceratopsen?
+24-inte-heller  [warm] Nej. Inte triceratopsen heller.
+25-lite-ledsen  [warm] Åh. Dinon blir lite ledsen.
+26-trostar  [warm] Triceratopsen tröstar dinon.
+27-ritar-nagot-runt  [curious] Kritan ritar något runt. Vad blir det?
+28-en-sten  [happy] En sten!
+29-for-liten  [playful] Oj! För liten!
+30-en-stor-sten  [happy] En stor sten! Varsågod, dinon.
+31-tack-kritan  [happy] Tack, kritan!
+32-lagom  [happy] Lagom! Nu ser dinon över ormbunkarna.
+33-ser-du-fotspar  [curious] Ser du mammas fotspår?
+34-mammas-fotspar  [happy] Där! Mammas fotspår!
+35-hela-vagen  [warm] De går hela vägen till vattenfallet.
+36-tre-tar  [happy] Ett fotspår med tre tår. På kartan!
+37-foljer-med  [warm] Triceratopsen följer med en bit.
+38-ska-du-stanna  [curious] Ska du stanna här, triceratopsen?
+39-gott-att-ata  [happy] Ja, här finns mycket gott att äta!
+40-hej-da-triceratopsen  [warm] Hej då, triceratopsen! Tack för hjälpen!
+41-lite-narmare  [warm] Lite närmare mamma. Vi ses, dinon!

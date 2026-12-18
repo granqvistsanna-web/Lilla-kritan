@@ -110,14 +110,23 @@ pub fn hoppa_till(l: &Rigg, f: &Ansikte, p: &Pose, tl: f64) -> (Ansikte, Pose) {
     (f, p)
 }
 
-/// Tar sats och hoppar: hukar och gungar bakåt (0–0,6 s), hoppar 170 px högt och `langd` px åt höger (0,75 s), landar mjukt.
-/// Ger [ansikte, pose] med p.x flyttad. 2,2 s.
+/// när sats_hopp lämnar marken (s in)
+pub const SATS_T0: f64 = 1.25;
+/// Tar sats och hoppar: hukar och gungar bakåt (0–0,5 s), gungar två gånger i knäna, samlar sig och siktar (0,5–1,2 s),
+/// hoppar 170 px högt och `langd` px åt höger (0,75 s), landar mjukt. Ger [ansikte, pose] med p.x flyttad. 2,85 s.
+/// v5 (Sanna 1:22, "more anticipation to jump"): förr gick hon iväg efter 0,62 s med en kort huk.
 pub fn sats_hopp(l: &Rigg, f: &Ansikte, p: &Pose, tl: f64, langd: f64) -> (Ansikte, Pose) {
-    const T0: f64 = 0.62; const LUFT: f64 = 0.75;
+    const T0: f64 = SATS_T0; const LUFT: f64 = 0.75;
     let mut f = f.clone();
-    let huka = mjuk(tl / 0.45) * (1. - mjuk((tl - T0 + 0.05) / 0.1));
+    let huka = mjuk(tl / 0.5) * (1. - mjuk((tl - T0 + 0.06) / 0.1));
     let mut p = l.blanda_rak(p, &l.pa(p, "huka"), huka);
     p.boj -= 2.5 * huka * (1. - mjuk((tl - 0.3) / 0.3) * 0.5); p.x -= 10. * huka;
+    // två gungningar i knäna, den andra djupare, och sist en stilla stund där hon samlar sig: svansen upp, blicken mot målet
+    let gung = 0.7 * bage(0.5, 0.78, tl) + bage(0.78, 1.1, tl);
+    p.lyft += 9. * gung; p.strack -= 0.03 * gung; p.bred += 0.022 * gung; p.x -= 5. * gung;
+    let samla = mjuk((tl - 0.45) / 0.3) * (1. - mjuk((tl - T0 + 0.04) / 0.08));
+    p.svans += 9. * samla; p.lyft += 3. * samla;
+    f.lock = f.lock.map(|x| x.max(0.22 * samla)); f.le = f.le.min(1. - 0.5 * samla);
     p.rikt += 0.25 * mjuk(tl / 0.4) * (1. - mjuk((tl - 1.6) / 0.4));
     f.titt[0] += 8. * mjuk(tl / 0.3) * (1. - mjuk((tl - 1.6) / 0.4));
     let u = kl(0., 1., (tl - T0) / LUFT);

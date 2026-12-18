@@ -1,21 +1,21 @@
 9.000 Gissa teckningen: bollen
 30.033 Hunden leker
-239.066 Gissa teckningen: hinken
-261.666 Leoparden bygger i sanden
-494.600 Gissa teckningen: cykeln
-514.900 Lila sången
-739.900 Gissa teckningen: gungan
-761.566 Grodan och badbollen i boken
-1020.066 Fyrkant, trekant, cirkel
-1173.066 Gissa teckningen: gungbrädan
-1195.900 Kulan rullar i boken
-1306.700 Gissa teckningen: sandlådan
-1325.466 Tittut med fordonen i sandlådan
-1468.566 Pandan leker ute
-1809.166 Frukten dansar
-1982.966 Hunden bygger en lekplats
-2240.966 Gissa teckningen: båten
-2263.533 Tvättbjörnen bygger i sanden
-2470.033 Båten guppar
-2588.333 Sommaren i boken
-2850.733 Prenumerera
+227.033 Gissa teckningen: hinken
+249.633 Leoparden bygger i sanden
+482.566 Gissa teckningen: tåget
+504.000 Lila sången
+729.000 Gissa teckningen: gungan
+750.666 Grodan och badbollen i boken
+1009.166 Fyrkant, trekant, cirkel
+1162.166 Gissa teckningen: gungbrädan
+1185.000 Kulan rullar i boken
+1295.800 Gissa teckningen: sandlådan
+1314.566 Tittut med fordonen i sandlådan
+1457.666 Pandan leker ute
+1798.266 Frukten dansar
+1972.066 Hunden bygger en lekplats
+2230.066 Gissa teckningen: båten
+2252.633 Tvättbjörnen bygger i sanden
+2459.133 Båten guppar
+2577.433 Sommaren i boken
+2839.833 Prenumerera

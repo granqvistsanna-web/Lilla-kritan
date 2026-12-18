@@ -231,16 +231,16 @@ impl Tittut {
         let (hink_rot, cirkel_rot, hog_skala) = (vl.scen[hink].rotation, vl.scen[cirkel].rotation, vl.scen[hog].scale);
         let mut f = [traktor, grav, tipp];
 
-        // kameran: vyerna (meter), klipp och glid
+        // kameran: vyerna (meter), klipp och glid. Lite längre bort än förut, så att sakerna får luft runt sig (Sanna 2026-12-18 1:00: "zoom out a bit more")
         let mut k = Kamera::ny(|_| 0., |_, _| 0., false);
         k.lagg("himmel", vy(0.0, 1.22, 1.5, 0., 0., -0.55));   // titeln (sandladan.js TITEL)
-        k.lagg("hel", vy(0.05, 0.27, 2.3, -3., -0.02, 0.));
-        k.lagg("vag", vy(0.0, 0.16, 0.95, 4., 0.01, VAG));
-        k.lagg("torn", vy(-0.9, 0.2, 1.15, 6., 0., 0.));
-        k.lagg("hog", vy(0.3, 0.18, 1.1, -4., 0., 0.05));   // högen och luckan till höger där grävskopan kikar fram
-        k.lagg("hink", vy(0.87, 0.19, 1.1, -6., 0., 0.));
-        k.lagg("nara", vy(-0.1, 0.12, 0.75, 8., 0., VAG));
-        k.lagg("rad", vy(0.0, 0.19, 1.35, 3., 0., VAG));
+        k.lagg("hel", vy(0.05, 0.27, 2.55, -3., -0.02, 0.));
+        k.lagg("vag", vy(0.0, 0.17, 1.15, 4., 0.01, VAG));
+        k.lagg("torn", vy(-0.85, 0.2, 1.4, 6., 0., 0.));
+        k.lagg("hog", vy(0.28, 0.19, 1.35, -4., 0., 0.05));   // högen och luckan till höger där grävskopan kikar fram
+        k.lagg("hink", vy(0.85, 0.19, 1.35, -6., 0., 0.));
+        k.lagg("nara", vy(-0.1, 0.12, 0.82, 8., 0., VAG));
+        k.lagg("rad", vy(0.0, 0.2, 1.55, 3., 0., VAG));
         let klipp = |k: &mut Kamera, t: f64, n: &str| k.vy(t, n, None, VyVal::default());
 
         // introt som i Kritans musik (Sanna 2026-12-18: tittut-kortet arkiverat): titeln i himlen bokstav för bokstav, sedan åker kameran ner i sandlådan
@@ -271,7 +271,7 @@ impl Tittut {
             // 2. den svänger och kör ut ur bild, kameran står kvar, vi ser inte vart. "Borta!" först när den är ute (runda 2: "Oj! Nu gömmer sig lastbilen!", sedan "Kan du se var lastbilen tog vägen?", Sanna 0:46)
             let ut: &[(f64, f64)] = if nr == 1 { &[(0.3, 0.42), (0.38, 0.6), (0.1, 0.68), (-0.35, 0.52), (-1.5, 0.35)] } else { &[(0.45, 0.4), (1.0, 0.27), (1.6, 0.15)] };
             let d1 = f[nr].kurva(e, ut, 0.55); b.motor(e, d1 + 0.3, ls, 0.36);
-            let be = b.sag(f[nr].nar_ut(e, d1, 0.8) + 0.3, &format!("borta-{rn}"));
+            let be = b.sag(f[nr].nar_ut(e, d1, 0.95) + 0.3, &format!("borta-{rn}"));
             let hel = be + 0.6;
             // 3. helbild: alla tre gömställena, fordonet står redan gömt. "Var är …?" och barnet får titta en stund
             klipp(&mut k, hel, "hel");

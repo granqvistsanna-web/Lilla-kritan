@@ -95,10 +95,15 @@ impl Mamma {
         let (si, sk, s28) = (s("26i"), s("26k"), s("28"));
         const STA: [f64; 3] = [-0.12, 1.12, 0.];
         const VAKT: [f64; 3] = [-0.3, 0.74, 8.];
-        let nyck: [(f64, [f64; 3]); 13] = [
+        // v5 (Sanna: "mama head get clipped at top at trees"): efter puffen stannar huvudet kvar nere i bild (KVAR) så att hon syns tacksam medan
+        // Malin pratar, och reser sig först när bilden byts till 27; förr for det upp ut ur bilden
+        const KVAR: [f64; 3] = [-0.6, 0.42, 16.];
+        let s27 = s("27");
+        let nyck: [(f64, [f64; 3]); 15] = [
             (si + 0.5, STA), (si + 1.8, [-0.02, 1.3, -14.]), (si + 2.3, [-0.02, 1.3, -14.]),   // upp i palmen, plockar
             (si + 4.4, LAGG_J), (si + 5.0, LAGG_J), (si + 6.2, VAKT),                              // sänker bladet framför de små
-            (sk + 0.1, VAKT), (sk + 0.85, PUFF_J), (sk + 1.25, PUFF_J), (sk + 2.6, VAKT),          // puffar lila dinon
+            (sk + 0.1, VAKT), (sk + 0.85, PUFF_J), (sk + 1.25, PUFF_J), (sk + 2.1, KVAR),          // puffar lila dinon
+            (s27 + 0.1, KVAR), (s27 + 1.3, VAKT),
             (s28 + 0.1, VAKT), (s28 + 1.5, LIGG_J), (s28 + 99., LIGG_J),                           // lägger sig vid boet
         ];
         let mut j = STA;
@@ -114,7 +119,7 @@ impl Mamma {
         let b = s("31b");
         // ansiktet: glad; förvånad och sedan nyfiken när hon ser lila dinon (26h), tittar upp mot bladen (26i), varm ner mot de små (26j),
         // tacksam efter puffen (26k), ler när hon nickar (27), varm när hon lägger sig (28), sömnig i 31b och sover sedan
-        let (sh, sj, s27) = (s("26h"), s("26j"), td.s("27"));
+        let (sh, sj) = (s("26h"), s("26j"));
         let syns = s("26g") + FOT_LAND;
         let mut ans = Min::ny("glad");
         ans = ans.mot(&Min::ny("forvanad"), bump(syns + 0.3, sh + 0.7, t, 0.15));

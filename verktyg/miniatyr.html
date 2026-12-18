@@ -390,6 +390,8 @@ const MINIATYRER = [
     sv:{ tid:'79:59', titel:['Julmix'], yt:'Julmix! 🎄 Alla avsnitt från julkalendern | lilla kritan' },
     b:{ bild:'produktion/youtube/mix/jul-mix/thumbnail/miniatyr-utan-text-b.png', sv:{ tid:'79:59', titel:['Julmix','alla luckorna'], yt:'Julmix! 🎄 Alla avsnitt från julkalendern | lilla kritan' },
         test:'grisen och hunden vid en stor julgran, stjärnor i kod, snö, blå himmel, undertitel (Sanna godkände 10/12; thumbnail/hjalte/index-b.html)' } },   // Sanna 9/12 valde A (vid julgranen) före B (grisen och lammet närmare) och C (fyra djur i julskogen)
+  { id:'leka-mix', ut:'produktion/youtube/mix/leka-mix/thumbnail', bild:'avsnitt/021-hunden-leker/thumbnail/miniatyr-utan-text.png', farg:'#F6B81F', cirkelHoger:true, hjalte:[1.25, 690, 690],   // Leka med djuren (Sanna 18/12: "gul strimma, hunden med bollen, 48 min"); hjälten ur 021, närmare än 021:s egen miniatyr. tid ur utkast 2, mät om i slutbygget
+    sv:{ tid:'47:27', titel:['Leka med','djuren'], yt:'Leka med djuren ⚽ Bollen, sandlådan och lekplatsen – barnprogram för små barn | Lilla Kritan' } },
   { id:'mix-10', ut:'produktion/youtube/mix/mix-10/thumbnail', bild:'produktion/youtube/mix/mix-10/thumbnail/miniatyr-utan-text.png', farg:'#DE4B2B', cirkelHoger:true,   // Alla färgsångerna (17/12): röd strimma (introt och första sången); hjälten: thumbnail/hjalte/ (räven, apan och katten, de som inte står på mix 4 och 8, under en båge av de tio färgklistermärkena ur mixens Gissa). tid ur utkast 2, mät om i slutbygget; en: ingen engelsk film än, samma längd
     sv:{ lar:'Lär dig färgerna', tid:'36:27', titel:['Alla färg-','sånger'], yt:'Alla färgsångerna! 🎨 Lär dig färgerna med sång och gissa teckningen | Lilla Kritan' },
     en:{ lar:'Learn Colors', tid:'36:27', titel:['All Color','Songs'], yt:'All the Color Songs! 🎨 Learn Colors with Songs and Guess the Drawing | Tiny Crayon TV' } },
@@ -561,7 +563,7 @@ for (let i = MINIATYRER.length - 1; i >= 0; i--) {
 // v2-konst, sparad i thumbnail/flow/. Raden NNN-flow är A-raden med bara hjältebilden bytt och renderas till
 // thumbnail/flow/miniatyr-strimma*.png, så att A- och B-bilderna ligger kvar.
 const FLOW = ['023', '024', '004', '012', '014', '031', '007', '033', '003', '019', '030', '013', '052', '017', '055',
-  'mix-1', 'mix-2', 'mix-3', 'mix-4', 'mix-5', 'mix-6', 'mix-7', 'mix-8', 'mix-9', 'mix-10', 'jul-mix', 'tittut-mix'];   // mixarna 18/12 kväll (Nano Banana 2.1), sparade i mixens egen thumbnail/flow/
+  'mix-1', 'mix-3', 'mix-4', 'mix-5', 'mix-6', 'mix-7', 'mix-8', 'mix-9', 'mix-10', 'jul-mix', 'tittut-mix', 'leka-mix'];   // mixarna 18/12 kväll (Nano Banana 2.1), sparade i mixens egen thumbnail/flow/
 for (const id of FLOW) {
   const i = MINIATYRER.findIndex(m => m.id === id), a = MINIATYRER[i], ut = (a.ut || a.bild.split('/').slice(0, -1).join('/')) + '/flow';
   MINIATYRER.splice(i + 1, 0, { ...a, id: `${id}-flow`, bild: `${ut}/miniatyr-utan-text.png`, ut, hjalte: undefined, b: undefined, test: 'Flow-hjälte' });

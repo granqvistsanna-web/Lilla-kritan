@@ -45,8 +45,11 @@ pub fn disa_fp(td: &Tider, l: &Rigg, t: f64, r: &Rad, gang: Option<Gang>) -> (An
     let n = Value::Null;
     let (rull, ta, ned, putt, lyft, klack) = (td.rull, td.ta, td.ned, td.putt, td.lyft, td.klack);
     let s5 = s("05");
-    // 05 (v3): hon skuttar in, ler och vinkar medan Malin hälsar
-    if t < s("05b") { x.min("jatteglad", x.i(s5 + 0.5, s("05b") + 0.2, 0.25)); x.titt(0., 0., 0.7); let d = (s("05b") - s5 - 0.9).min(3.2); x.ror(|_, f, p| ror::vinka(f, p, t - s5 - 0.8, d)); }
+    // 05a (v5, Sanna 0:23): busken prasslar; hon kikar fram nyfiket bakom den, tittar på ägget och på oss
+    if id == "05a" { x.min("nyfiken", 1.); let k = mjuk((t - td.seg[0].1 - 0.2) / 0.4); x.titt(lerp(14., 0., k), lerp(6., 0., k), 1.); x.p.luta += 2.5 * mjuk((t - td.seg[0].0) / 0.5); }
+    // 05 (v3, v5): hon skuttar ut ur busken fram till ägget (tre skutt, tider.rs), ler och vinkar medan Malin hälsar
+    else if t < s("05b") { x.min("nyfiken", 1. - mjuk(tl / 0.3)); x.min("jatteglad", x.i(s5 + 1.8, s("05b") + 0.2, 0.25)); x.titt(0., 0., 0.7);
+        let d = (s("05b") - s5 - 2.1).min(3.2); x.ror(|_, f, p| ror::vinka(f, p, t - s5 - 2.0, d)); }
     // 05b (v3): hon ser ägget, hoppar till (seg), stora ögon medan Malin säger att hon ser förvånad ut; sedan kikar hon nyfiket fram
     else if id == "05b" { let sett = mjuk((tl - 0.05) / 0.12); x.titt(14., 8., sett); x.min("forvanad", sett * (1. - mjuk((t - me("05b") - 0.1) / 0.4)));
         if tl < 1.3 { x.ror(|l, f, p| ror::hoppa_till(l, f, p, tl - 0.1)); }
@@ -75,8 +78,8 @@ pub fn disa_fp(td: &Tider, l: &Rigg, t: f64, r: &Rad, gang: Option<Gang>) -> (An
     // 10c ✱ (v3): hon lyssnar på frågan; i pausen ett litet skutt bakåt (seg), huka och ta sats, hopp fram till kanten igen
     else if id == "10c" { let e = me("10c"); x.min("nyfiken", 1. - mjuk((t - e) / 0.3)); x.titt(0., 0., 1. - mjuk((t - e - 0.6) / 0.3));
         x.min("glad", x.i(e, e + 1.2, 0.2)); x.titt(14., 2., mjuk((t - e - 0.6) / 0.3));
-        let tl2 = t - e - SATS; if (0. ..2.2).contains(&tl2) { x.ror(|l, f, p| ror::sats_hopp(l, f, p, tl2, 0.)); }   // riggprovet: hukar, tar sats och hoppar (vägen: Glid i tider.rs)
-        x.min("forvanad", x.i(e + SATS + 1.45, e + SATS + 2.2, 0.15)); }
+        let tl2 = t - e - SATS; if (0. ..ror::SATS_T0 + 1.6).contains(&tl2) { x.ror(|l, f, p| ror::sats_hopp(l, f, p, tl2, 0.)); }   // riggprovet: hukar, tar sats och hoppar (vägen: Glid i tider.rs)
+        x.min("forvanad", x.i(e + SATS + ror::SATS_T0 + 0.83, e + SATS + ror::SATS_T0 + 1.58, 0.15)); }
     // 10d (v3): hon tittar ner på tårna vid kanten, sedan på boet långt borta, och tänker
     else if id == "10d" { x.ror(|l, f, p| ror::undrar(l, f, p, tl)); x.titt(6., 14., 1. - mjuk((tl - 0.7) / 0.3)); x.titt(16., -4., mjuk((tl - 0.7) / 0.3)); }
     // 10e (v3): hon sätter sig och tittar på oss; gisspaus

@@ -1,0 +1,103 @@
+{
+ "storlek": 1024,
+ "kropp": "cut/mamma-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "ben-2",
+  "ben-4",
+  "body",
+  "ora-1",
+  "ora-2",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/mamma-huvud.png",
+   "vridpunkt": [
+    386,
+    587
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/mamma-ora-1.png",
+   "vridpunkt": [
+    377,
+    309
+   ]
+  },
+  "ora-2": {
+   "fil": "cut/mamma-ora-2.png",
+   "vridpunkt": [
+    331,
+    484
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/mamma-ben-3.png",
+   "vridpunkt": [
+    397,
+    946
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/mamma-ben-4.png",
+   "vridpunkt": [
+    463,
+    960
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/mamma-ben-1.png",
+   "vridpunkt": [
+    619,
+    946
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/mamma-ben-2.png",
+   "vridpunkt": [
+    685,
+    960
+   ]
+  },
+  "svans": {
+   "fil": "cut/mamma-svans.png",
+   "vridpunkt": [
+    807,
+    667
+   ]
+  }
+ },
+ "oga": [
+  [
+   249,
+   452,
+   28
+  ],
+  [
+   413,
+   452,
+   28
+  ]
+ ],
+ "mun": [
+  331,
+  523,
+  73
+ ],
+ "kinder": [
+  [
+   189,
+   519,
+   37
+  ],
+  [
+   473,
+   519,
+   37
+  ]
+ ],
+ "kind_farg": "#F296A0"
+}

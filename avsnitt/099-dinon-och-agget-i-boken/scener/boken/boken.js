@@ -47,12 +47,49 @@ const yta = x => { const px = (x - BRO0) / BROK.w * 1673; return px <= 1 || px >
 // dinobo-4, jordboet (Sanna 2026-12-17: "i like this dinobo-4-scene-01-v1", "Yes, swap it in"; förut dinobo-2): hela bilden 0,62 bred i dalen (sovarna 0,175),
 // gropens öppning ellipsen (BEX, BEY) rx BERX ry BERY i bilden. trim() flyttar bilden BM px (bilden går ut till kanten, så −1).
 // BC, BYC, BRY: skålens mitt (från BO.x), höjd över marken och halva höjd i världen.
-const BEX = 1160, BEY = 345, BERX = 690, BERY = 190;
-// den vita kanten bort längs botten (Sanna 2026-12-17: "set nest flat to ground"): jorden möter marken, och jordfläcken (JORD) tar emot den
-const utanVitBotten = c => { const x = c.getContext('2d'), y0 = Math.round(c.height * 0.9), d = x.getImageData(0, y0, c.width, c.height - y0), a = d.data;
-  for (let i = 0; i < a.length; i += 4) { const mx = Math.max(a[i], a[i + 1], a[i + 2]), mn = Math.min(a[i], a[i + 1], a[i + 2]); if (mn > 200 && mx - mn < 40) a[i + 3] = 0; }
-  x.putImageData(d, 0, y0); return c; };
-const BOIMG = await bild(R_ + 'dinobo/cut/dinobo-4.png'), BOTC = utanVitBotten(trim(BOIMG)), BOT = tex(BOTC), BOPX = 0.62 / BOIMG.width, BOH = BOTC.height * BOPX, BM = -1;
+const BF = 190, BEX = 1160 + BF, BEY = 345, BERX = 690, BERY = 190;   // BF: duken är breddad åt båda håll för kullens fot
+// boet står i marken (Sanna 2026-12-18: "placement of nest ... looks lifted from ground"): bilden är en jordkulle sedd snett uppifrån, och under dess
+// sidor syntes gräset, så att den svävade som en skiva. Jorden fylls ut under sidorna ner till marken (en kulle med fot), den vita kanten följer
+// kullens sidor men inte foten, och grästuvor står framför foten. Förut togs bara den vita kanten bort längs botten (utanVitBotten).
+const iMarken = c0 => { const w = c0.width, H = c0.height, W = w + 2 * BF, YT = 470, h = H - YT, c = duk(W, H), x = c.getContext('2d');
+  // bilden utan sin vita kant nedanför sidornas spetsar, där jorden tar vid: vitt intill bildens kant, och 2 px till (den ljusa randen)
+  const b = duk(w, H), bx = b.getContext('2d'); bx.drawImage(c0, 0, 0); const d = bx.getImageData(0, YT, w, h), a = d.data, bort = new Uint8Array(w * h);
+  const ute = (u, v) => u < 0 || u >= w || v >= h || a[(v * w + u) * 4 + 3] < 128;
+  for (let v = 0; v < h; v++) for (let u = 0; u < w; u++) { const i = (v * w + u) * 4, mn = Math.min(a[i], a[i + 1], a[i + 2]), mx = Math.max(a[i], a[i + 1], a[i + 2]);
+    if (mn > 195 && mx - mn < 45 && (ute(u, v + 40) || ute(u, v + 85) || ute(u - 40, v) || ute(u + 40, v) || ute(u - 28, v + 28) || ute(u + 28, v + 28))) bort[v * w + u] = 1; }
+  for (let v = 0; v < h; v++) for (let u = 0; u < w; u++) { let r = 0; for (let q = -2; q <= 2 && !r; q++) for (let p = -2; p <= 2 && !r; p++) r = bort[Math.min(h - 1, Math.max(0, v + q)) * w + Math.min(w - 1, Math.max(0, u + p))]; if (r) a[(v * w + u) * 4 + 3] = 0; }
+  bx.putImageData(d, 0, YT);
+  // fotens färg är kullens egen (Sanna 2026-12-18: "match the nest's new foot to the painted mound so there is no tone step"): det bruna strax ovanför
+  // bildens nedre kant, kolumn för kolumn och utjämnat åt sidorna. Bildens nedersta bit, med den mörka konturen, tonas ut över foten
+  const D = bx.getImageData(0, 0, w, H), p = D.data, TON = 34, kol = [];
+  for (let u = 0; u < w; u++) { let e = H - 1; while (e > YT && p[(e * w + u) * 4 + 3] < 128) e--; const f = Math.min(TON, 0.6 * (e - YT)), s = [0, 0, 0]; let n = 0;
+    for (let v = Math.max(0, e - TON - 40); v < e - TON; v++) { const i = (v * w + u) * 4; if (p[i + 3] > 200 && p[i] > p[i + 1] + 18 && p[i + 1] > p[i + 2] + 8) { n++; for (let k = 0; k < 3; k++) s[k] += p[i + k]; } }
+    kol[u] = n > 6 ? s.map(q => q / n) : null;
+    if (f > 1) for (let v = Math.ceil(e - f); v < H; v++) { const k = Math.max(0, (e - v) / f); p[(v * w + u) * 4 + 3] *= k * k * (3 - 2 * k); } }
+  bx.putImageData(D, 0, 0);
+  for (let u = 1; u < w; u++) kol[u] ||= kol[u - 1]; for (let u = w - 2; u >= 0; u--) kol[u] ||= kol[u + 1];
+  const jamn = u => { const s = [0, 0, 0]; let n = 0; for (let q = Math.max(0, u - 60); q <= Math.min(w - 1, u + 60); q += 4) { n++; for (let k = 0; k < 3; k++) s[k] += kol[q][k]; } return `rgb(${s.map(q => Math.round(q / n))})`; };
+  // kullens fot: från sidornas spetsar ut och ner till marken
+  const fot = ut => { x.beginPath(); x.moveTo(BF + 30, 470); x.bezierCurveTo(BF - 40 - ut, 500 - ut, BF - 118 - ut, 640, BF - 150 - ut, H); x.lineTo(W - BF + 162 + ut, H); x.bezierCurveTo(W - BF + 126 + ut, 650, W - BF + 44 + ut, 508 - ut, W - BF - 30, 470); x.closePath(); };
+  x.fillStyle = '#FFFFFF'; fot(16); x.fill();
+  x.save(); fot(0); x.clip(); for (let X = 0; X < W; X += 4) { x.fillStyle = jamn(Math.min(w - 1, Math.max(0, X - BF))); x.fillRect(X, 0, 5, H); }
+  // målade drag och korn som i bilden, så att foten inte blir slät
+  let r2 = 5; const s2 = () => (r2 = (r2 * 16807) % 2147483647) / 2147483647; x.lineCap = 'round';
+  for (let i = 0; i < 70; i++) { const u = s2() * W, v = YT + 20 + s2() * h, l = 70 + 170 * s2(); x.strokeStyle = i % 2 ? 'rgba(226,182,134,0.13)' : 'rgba(96,58,32,0.12)'; x.lineWidth = 8 + 16 * s2();
+    x.beginPath(); x.moveTo(u - l / 2, v); x.quadraticCurveTo(u, v + 14 * (s2() - 0.5), u + l / 2, v + 10 * (s2() - 0.5)); x.stroke(); }
+  const kn = duk(128, 128), kx = kn.getContext('2d'), kd = kx.createImageData(128, 128); for (let i = 0; i < kd.data.length; i += 4) { const n = s2(); kd.data[i] = kd.data[i + 1] = kd.data[i + 2] = n > 0.5 ? 255 : 0; kd.data[i + 3] = 44 * Math.abs(n - 0.5); }
+  kx.putImageData(kd, 0, 0); x.save(); x.scale(4, 4); x.fillStyle = x.createPattern(kn, 'repeat'); x.fillRect(0, 0, W / 4, H / 4); x.restore();
+  const g = x.createLinearGradient(0, 560, 0, H); g.addColorStop(0, 'rgba(92,56,30,0)'); g.addColorStop(1, 'rgba(92,56,30,0.16)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(120,76,46,0.5)'; x.lineWidth = 7; for (const [u, v, l] of [[60, 640, 46], [120, 730, 60], [36, 760, 40], [W - 70, 650, 50], [W - 150, 740, 64], [W - 40, 770, 40]]) { x.beginPath(); x.moveTo(u - l / 2, v); x.quadraticCurveTo(u, v + 9, u + l / 2, v - 3); x.stroke(); }
+  x.restore();
+  x.drawImage(b, BF, 0);
+  // grästuvor framför foten, i markens gröna
+  let r = 11; const sl = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 10; i++) { const u = BF - 130 + (w + 270) * (i + 0.2 + 0.6 * sl()) / 10, n = 3 + i % 3;
+    for (let j = 0; j < n; j++) { const v = (j - (n - 1) / 2) * 0.3 + (sl() - 0.5) * 0.2, l = (i % 9 < 2 ? 95 : 60) + 60 * sl(); x.fillStyle = ['#62BE55', '#4FAC48', '#7FD06C', '#3F9440'][(i + j) % 4];
+      x.save(); x.translate(u + j * 18 - n * 9, H + 4); x.rotate(v); x.beginPath(); x.moveTo(-15, 0); x.quadraticCurveTo(-5, -l * 0.6, 0, -l); x.quadraticCurveTo(8, -l * 0.6, 15, 0); x.closePath(); x.fill(); x.restore(); } }
+  return c; };
+const BOIMG = await bild(R_ + 'dinobo/cut/dinobo-4.png'), BOTC = iMarken(trim(BOIMG)), BOT = tex(BOTC), BOPX = 0.62 / BOIMG.width, BOH = BOTC.height * BOPX, BM = -1;
 const BC = (BEX - BM - BOTC.width / 2) * BOPX, BYC = (BOTC.height - (BEY - BM)) * BOPX, BRY = BERY * BOPX;
 const BOK = kort(BOT, BOH, BO.x, BO.z); BOK.m.name = 'boet';
 // jordfläcken runt boet (Sanna 2026-12-17: "add some brown ground around the nest"): brun krita i mjuka fläckar med ojämn kant, platt på marken,

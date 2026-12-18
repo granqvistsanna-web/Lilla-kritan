@@ -346,6 +346,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Musen i boken | [mus-bok.md](mus-bok.md) | – (ersatt av den runda i 078, sparad) |
 | Musen (fyra ben, rund) | [mus-fyra.md](mus-fyra.md) | 078 |
 | Den lilla dinon (fyra ben, rund) | [dino-fyra.md](dino-fyra.md) | 099 |
+| Syskonen (fyra ben, rund, Kritans dinoäventyr) | [dino-syskon.md](dino-syskon.md) | 101 |
 | Igelkotten (fyra ben, rund) | [igelkott-fyra.md](igelkott-fyra.md) | 078 |
 | Fågelskrämman | [fagelskramma.md](fagelskramma.md) | 080 |
 | Lyktan | [lyktan.md](lyktan.md) | 079 |
@@ -360,3 +361,6 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Blåbärsklungan | [blabar-klunga.md](blabar-klunga.md) | 095 |
 | Dinoboet | [dinobo.md](dinobo.md) | 099 |
 | Träbron | [bro-tra.md](bro-tra.md) | 099, 100 |
+| Stenarna (dino) | [stenar-dino.md](stenar-dino.md) | 101 |
+| Fotspåret (dino) | [fotspar-dino.md](fotspar-dino.md) | 101 |
+| Kritans karta (dino) | [karta-dino.md](karta-dino.md) | 101 |

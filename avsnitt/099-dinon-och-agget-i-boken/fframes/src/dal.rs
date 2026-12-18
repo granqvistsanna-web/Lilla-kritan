@@ -20,6 +20,9 @@ pub struct Dal {
     dimma: Vec<NodeId>,
     strimma: Vec<NodeId>,
     vaxt: Vec<(NodeId, f32)>,
+    /// v5: busken som prasslar innan lila dinon kikar fram (växten närmast tider::BUSKE, så att en ny export inte byter den)
+    buske: NodeId,
+    flyg: Vec<(NodeId, Vec3)>,
     lang: NodeId,
     lang_pos: Vec3,
     lang_p0: Vec<Vec3>,
@@ -38,6 +41,7 @@ impl Dal {
         let skum = alla(v, "skum").into_iter().enumerate().map(|(i, id)| (id, v.scen[id].position.y - 0.006 * (i as f32 * 2.3).sin())).collect();
         let mut vaxt = vec![];
         for i in 0.. { if let Some(id) = v.finns(&format!("växt {i} gungar")) { vaxt.push((id, i as f32)); } else if v.finns(&format!("växt {i}")).is_none() { break; } }
+        let buske = vaxt.iter().map(|&(id, _)| id).min_by(|&a, &b| { let d = |id: NodeId| { let p = v.scen[id].position; (p.x - crate::tider::BUSKE[0] as f32).hypot(p.z - crate::tider::BUSKE[1] as f32) }; d(a).total_cmp(&d(b)) }).expect("växterna");
         // dimman: sprites i three.js (glTF tar inte med dem): mjuka vita fläckar, plattor mot kameran
         let prick = Arc::new(Texture::from_fn_data(256, 256, true, |u, w| { let r = ((u - 0.5).hypot(w - 0.5) * 2.).min(1.);
             let a = if r < 0.5 { 0.9 - 0.55 * r / 0.5 } else { 0.35 * (1. - (r - 0.5) / 0.5) }; [255, 255, 255, (a * 255.) as u8] }));
@@ -63,7 +67,7 @@ impl Dal {
           let tex = std::sync::Arc::new(Texture::from_rgba8(w, h, &px, true));
           for &id in &strimma { v.scen[id].position.z -= 0.6; if let Some(m) = v.scen[id].material_mut() { m.map = Some(tex.clone()); } } }
         Dal { an: An::ny(v, data), strimmor: v.maskad(data, "fallet strimmor"), skum_fall: v.maskad(data, "fallet skum"), sjon: v.hitta("sjön"),
-            moln, puff, skum, stank: alla(v, "stank"), ring: alla(v, "ring"), dimma, strimma, vaxt, lang, lang_pos: v.scen[lang].position, lang_p0, lang_bild: [oppen, blund], sida }
+            flyg: alla(v, "flyg").into_iter().map(|id| (id, v.scen[id].position)).collect(), moln, puff, skum, stank: alla(v, "stank"), ring: alla(v, "ring"), dimma, strimma, vaxt, buske, lang, lang_pos: v.scen[lang].position, lang_p0, lang_bild: [oppen, blund], sida }
     }
 
     /// v2: långhalsen går (dx åt höger, dy gungar), och syns inte när hon gått ut ur dalen
@@ -74,6 +78,18 @@ impl Dal {
     /// v2: växterna darrar till när mammas steg dunsar (d: stöten, -1–1), ovanpå sitt vanliga gungande
     pub fn darra(&self, s: &mut Scene, t: f32, d: f32) {
         for &(id, i) in &self.vaxt { s[id].rotation = Quat::from_rotation_z(0.014 * (t * 0.9 + i * 1.3).sin() + 0.03 * d * (1. + 0.3 * (i * 2.1).sin())); }
+    }
+
+    /// Flygödlorna (flyg 3i kroppen, 3i + 1 och 3i + 2 vingarna): pass = (tid in i passet, var de tre är när det börjar). De glider sakta åt höger
+    /// och vingarna slår långsamt (höjden skalas kring vridpunkten). Utan pass syns de inte.
+    /// v5: busken prasslar (a = vinkeln ur tider::prassel): vickar snabbt runt foten och darrar lite i bredd
+    pub fn prassla(&self, s: &mut Scene, a: f32) {
+        let n = &mut s[self.buske]; n.rotation = n.rotation * Quat::from_rotation_z(a); n.scale = vec3(1. + 0.5 * a.abs(), 1. - 0.25 * a.abs(), 1.);
+    }
+    pub fn flyg(&self, s: &mut Scene, t: f32, pass: Option<(f32, [f32; 3])>) {
+        for (n, &(id, p)) in self.flyg.iter().enumerate() { let i = n / 3; s[id].visible = pass.is_some(); let Some((e, x)) = pass else { continue };
+            s[id].position = vec3(x[i] + [0.10, 0.07, 0.06][i] * e, p.y + 0.03 * (t * 0.5 + 2. * i as f32).sin(), p.z);
+            if n % 3 > 0 { s[id].scale = vec3(1., 0.72 + 0.28 * (t * 2.4 + 1.7 * i as f32).sin(), 1.); } }
     }
 
     pub fn lev(&self, s: &mut Scene, t: f32) {
@@ -143,7 +159,7 @@ impl An {
             let v = (y - y0) as f32 / (y1 - y0).max(1) as f32;   // 0 bak, 1 vid fallets kant
             let (xf, yf) = (x as f32, y as f32);
             // grundfärgen: sjöns turkos, ljusare mot kanten
-            let mut c = [lerp_f(64., 112., v), lerp_f(174., 210., v), lerp_f(200., 226., v)];
+            let mut c = [lerp_f(58., 92., v), lerp_f(176., 200., v), lerp_f(202., 218., v)];   // landskap: sjöns turkos hela vägen (förut ljusblå mot kanten)
             // strimmor som glider ner mot fallet (fart ökar mot kanten)
             let fy = yf - t * (14. + 22. * v);
             let st = ((xf * 0.33 + 1.6 * (fy * 0.045).sin()).sin() * 0.5 + 0.5).powf(6.) * (0.5 + 0.5 * (fy * 0.11 + xf * 0.05).sin());

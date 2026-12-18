@@ -1,0 +1,103 @@
+{
+ "storlek": 1024,
+ "kropp": "cut/syskon-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "ben-2",
+  "ben-4",
+  "body",
+  "ora-1",
+  "ora-2",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/syskon-huvud.png",
+   "vridpunkt": [
+    509,
+    664
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/syskon-ora-1.png",
+   "vridpunkt": [
+    522,
+    288
+   ]
+  },
+  "ora-2": {
+   "fil": "cut/syskon-ora-2.png",
+   "vridpunkt": [
+    394,
+    553
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/syskon-ben-3.png",
+   "vridpunkt": [
+    424,
+    946
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/syskon-ben-4.png",
+   "vridpunkt": [
+    490,
+    960
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/syskon-ben-1.png",
+   "vridpunkt": [
+    646,
+    946
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/syskon-ben-2.png",
+   "vridpunkt": [
+    712,
+    960
+   ]
+  },
+  "svans": {
+   "fil": "cut/syskon-svans.png",
+   "vridpunkt": [
+    834,
+    692
+   ]
+  }
+ },
+ "oga": [
+  [
+   266,
+   531,
+   51
+  ],
+  [
+   522,
+   531,
+   51
+  ]
+ ],
+ "mun": [
+  394,
+  603,
+  96
+ ],
+ "kinder": [
+  [
+   203,
+   625,
+   54
+  ],
+  [
+   586,
+   625,
+   54
+  ]
+ ],
+ "kind_farg": "#F296A0"
+}

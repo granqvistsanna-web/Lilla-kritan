@@ -1,4 +1,4 @@
-# Leka-mixen, "Leka med djuren" (2026-12-18, UTKAST 1): ordningen i ../lara-och-leka-plan.md, plus lekssånger (Sanna 18/12: "also some play songs?",
+# Leka-mixen, "Leka med djuren" (2026-12-18, UTKAST 2: Sanna "Klipp bort de 10 stilla sekunderna i slutet av Hunden leker och byt Gissa cykeln mot en annan Gissa"): ordningen i ../lara-och-leka-plan.md, plus lekssånger (Sanna 18/12: "also some play songs?",
 # "former och fordon är väl också lite leka?"): Lila sången (008), Frukten dansar (094), Fyrkant, trekant, cirkel (085) och Båten guppar (089).
 # typ | scen (utan .mp4) eller film | övergång in i delen | bilden slutar (s) | ljudet slutar (s) | uttoning (s) | kapitel | delens början i filmen (s)
 # Varje Gissa ligger före den första video där saken syns. Sluttiderna (18/12): verktyg/iris-start.py och bilder var 0,2 s.
@@ -11,10 +11,10 @@ KA=kallor; TT=$R/produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon
 DELAR=(
   "intro|$INTROMAPP/intro.mp4|||||Intro"
   "gissa|$G/lekplatsen/boll/boll-liggande-mix.mp4|a-de4b2b||||Gissa teckningen: bollen"
-  "sang|$A/021-hunden-leker/film/avsnitt-021.mp4|a-8e44c9|209.03|209.03|0.5|Hunden leker|3.3"
+  "sang|$A/021-hunden-leker/film/avsnitt-021.mp4|a-8e44c9|197.0|197.0|0.5|Hunden leker|3.3"   # utkast 2: slutar 200,3 i filmen, före närbilden där hunden står still i 10 s
   "gissa|$G/lekplatsen/hink/hink-liggande-mix.mp4|a-3b8fe0||||Gissa teckningen: hinken"
   "sang|$A/028-leoparden-bygger-i-sanden/film/avsnitt-028.mp4|a-f2c230-h|232.93|232.93|0.5|Leoparden bygger i sanden|3.3"
-  "gissa|$G/fordon/cykel/cykel-liggande-mix.mp4|a-8e44c9||||Gissa teckningen: cykeln"
+  "gissa|$G/fordon/tag/tag-liggande-mix.mp4|a-2fb5a8||||Gissa teckningen: tåget"   # utkast 2: i stället för cykeln (008 ritar själv en cykel direkt efter); tåget syns ingen annanstans i mixen
   "sang|$A/008-lila-cykeln/film/avsnitt-008-final.mp4|a-8e44c9-h|225.0|225.0|0.3|Lila sången|9.0"
   "gissa|$G/lekplatsen/gunga/gunga-liggande-mix.mp4|a-f28d3c||||Gissa teckningen: gungan"
   "bok|$A/067-grodan-och-badbollen-i-boken/scener/boken/boken|b-4fae4a|258.50|258.50|0.4|Grodan och badbollen i boken"

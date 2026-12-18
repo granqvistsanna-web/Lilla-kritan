@@ -47,6 +47,22 @@ export async function dalen(scen, kort) {
     platta(tex(c), 2.0, 1.55, -0.05, -4.9); }
   const PUFF = [[M3, 0.18, 1.52, 1.92], [M2, 0.27, 1.68, 2.12]].map(([b, h, x, y], i) => platta(b, h, x, y, -4.86 + 0.01 * i));
 
+  // ---- flygödlor långt borta på himlen (Sanna 2026-12-18: "maybe some dino flying in sky"): rund kropp, rund näbb och kam, inget vasst, sedda uppifrån
+  // med en vinge åt var sida. Tre noder var: flyg 3i (kroppen), 3i + 1 (övre vingen, vridpunkt i nederkanten), 3i + 2 (nedre, i överkanten).
+  // De glider åt höger och börjar om, och vingarna slår (höjden skalas): dal.rs lev().
+  { const kropp = f => tex(form(600, 400, f, x => { for (const [u, v, a, b, r] of [[290, 238, 138, 74, -0.08], [425, 180, 62, 62, 0], [505, 188, 78, 30, 0.08], [368, 116, 78, 24, 0.5], [130, 232, 70, 16, 0.1]]) { x.beginPath(); x.ellipse(u, v, a, b, r, 0, 7); x.fill(); } },
+      x => { x.fillStyle = 'rgba(255,255,255,0.35)'; x.beginPath(); x.ellipse(290, 262, 95, 26, -0.08, 0, 7); x.fill();
+        x.fillStyle = '#3A2F3A'; x.beginPath(); x.ellipse(440, 172, 9, 12, 0, 0, 7); x.fill(); x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(443, 168, 3.5, 0, 7); x.fill();
+        x.fillStyle = 'rgba(244,130,130,0.55)'; x.beginPath(); x.arc(420, 202, 14, 0, 7); x.fill();
+        x.strokeStyle = '#3A2F3A'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.arc(476, 192, 18, PI * 0.2, PI * 0.75); x.stroke(); }, 9));
+    const vinge = f => { const c = form(520, 400, f, x => { x.beginPath(); x.moveTo(380, 400); x.bezierCurveTo(370, 250, 290, 90, 150, 30); x.quadraticCurveTo(185, 170, 140, 215); x.quadraticCurveTo(190, 300, 170, 400); x.closePath(); x.fill(); },
+        x => { x.strokeStyle = 'rgba(255,255,255,0.3)'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.moveTo(330, 390); x.quadraticCurveTo(290, 270, 150, 215); x.stroke(); }, 9), n = duk(520, 400), q = n.getContext('2d'); q.translate(0, 400); q.scale(1, -1); q.drawImage(c, 0, 0); return [tex(c), tex(n)]; };
+    [[['#F2907E', '#F7A896', '#E57B69'], ['#F7B3A4', '#FBC6BA', '#EE9F8F'], 0.32, -0.9, 2.2, -4.5], [['#F4B24E', '#F8C672', '#E79E36'], ['#F9CF86', '#FBDCA4', '#F0BC66'], 0.24, 0.32, 2.35, -4.6],
+      [['#B49AE0', '#C5B0EA', '#A084D2'], ['#CDBBEE', '#DACCF3', '#BBA6E4'], 0.2, -3.24, 1.8, -4.7]].forEach(([fk, fv, hb, x0, y, z], i) => {
+      const [vu, vn] = vinge(fv), hw = 1.35 * hb, g = new THREE.PlaneGeometry(hw * 520 / 400, hw); g.translate(0, -hw / 2, 0);
+      platta(kropp(fk), hb, x0, y, z).name = `flyg ${3 * i}`; platta(vu, hw, x0, y + 0.4 * hb, z - 0.002).name = `flyg ${3 * i + 1}`;
+      const n = new THREE.Mesh(g, basic(vn)); n.customDepthMaterial = djup(vn); n.position.set(x0, SIDA + y + 0.48 * hb, z - 0.003); n.name = `flyg ${3 * i + 2}`; scen.add(n); }); }
+
   // ---- långhalsen: en stor snäll dinosaurie långt borta i diset. Ett mjukt böjt ark: halsen vajar, svansen gungar, han blinkar (Sanna 2026-12-17: "add subtle motion to big dino in the back") ----
   const LANG = (() => { const W = 1200, H = 1000;
     const rita = blund => form(W, H, ['#7CC7BC', '#93D5CB', '#69B5AB'], x => { x.beginPath(); x.moveTo(20, 800);
@@ -76,12 +92,22 @@ export async function dalen(scen, kort) {
   { const W = 2400, H = 560, pw = W / 5.2, mitt = W / 2 + (FX - 0.3) * pw, f = FB / 2 * pw;
     // ån uppe på kullen (Sanna 2026-12-17: "doesnt make sense that water fall from grass hill, should be water on top too"): smal vid krönet, bred vid fallets kant
     // mittlinjen slingrar sig från svackan i krönet (smal, långt bort) ner till fallets kant (bred, nära)
-    const al = [...Array(41).keys()].map(i => { const k = i / 40; return [mitt + 22 * Math.sin(k * PI * 1.7) * (1 - k), 112 + k * 106, 8 + (f - 14) * k ** 1.5]; });
-    const an = x => { x.beginPath(); al.forEach(([u, v, b]) => x.lineTo(u - b, v)); [...al].reverse().forEach(([u, v, b]) => x.lineTo(u + b, v)); x.closePath(); };
-    const c = form(W, H, ['#3F9A6B', '#52AE7D', '#33875B'], x => { x.beginPath(); x.moveTo(12, H); x.bezierCurveTo(300, 500, 420, 420, 600, 380); x.bezierCurveTo(780, 330, 800, 172, 960, 158); x.bezierCurveTo(1060, 140, 1120, 92, 1172, 96); x.quadraticCurveTo(mitt, 108, 1228, 96); x.bezierCurveTo(1280, 92, 1340, 140, 1440, 158); x.bezierCurveTo(1600, 172, 1640, 340, 1820, 385); x.bezierCurveTo(1990, 425, 2110, 500, W - 12, H); x.closePath(); x.fill(); },
-      x => { x.fillStyle = '#B58E74'; x.beginPath(); x.moveTo(mitt - f - 95, 250); x.quadraticCurveTo(mitt - f - 130, 400, mitt - f - 210, H); x.lineTo(mitt + f + 210, H); x.quadraticCurveTo(mitt + f + 130, 400, mitt + f + 95, 250); x.quadraticCurveTo(mitt, 205, mitt - f - 95, 250); x.fill();
-        x.strokeStyle = 'rgba(134,94,72,0.6)'; x.lineWidth = 9; x.lineCap = 'round'; for (const s of [-1, 1]) for (const [u, v, l] of [[26, 310, 60], [45, 385, 70], [30, 455, 70], [110, 490, 70]]) { x.beginPath(); x.moveTo(mitt + s * (f + u), v); x.quadraticCurveTo(mitt + s * (f + u + l / 2), v + 18, mitt + s * (f + u + l), v - 4); x.stroke(); }
-        x.lineJoin = 'round'; an(x); x.fillStyle = x.strokeStyle = '#F6DDA8'; x.lineWidth = 34; x.fill(); x.stroke(); x.fillStyle = x.strokeStyle = KRAM; x.lineWidth = 12; x.fill(); x.stroke(); }, 10);
+    // landskap (Sanna 2026-12-18: "also the water above water fall on top of hill"): kullen har en platå med en damm vid fallets kant, och en bäck som
+    // slingrar sig dit från en svacka i krönet (förut en kil upp till toppen med sandgul kant). Kanten är gräs och papper, klippan berg med lager, mossa och rankor.
+    const SV = 1292, bk = [[0, SV - mitt, 7], [0.22, 58, 11], [0.48, -52, 17], [0.74, -34, 24], [1, 6, 30]];   // svackan; bäcken [k, från mitten, halv bredd]
+    const mj = k => k * k * (3 - 2 * k), vid = k => { let i = 1; while (bk[i][0] < k) i++; const [k0, u0, b0] = bk[i - 1], [k1, u1, b1] = bk[i], q = mj((k - k0) / (k1 - k0)); return [mitt + u0 + (u1 - u0) * q, 126 + 52 * k, b0 + (b1 - b0) * q]; };
+    const al = [...Array(41).keys()].map(i => vid(i / 40));
+    const an = x => { x.beginPath(); al.forEach(([u, v, b]) => x.lineTo(u - b, v)); [...al].reverse().forEach(([u, v, b]) => x.lineTo(u + b, v)); x.closePath(); x.moveTo(mitt + f + 34, 198); x.ellipse(mitt, 198, f + 34, 28, 0, 0, 2 * PI, true); };
+    const klipp = x => { x.beginPath(); x.moveTo(mitt - f - 95, 250); x.quadraticCurveTo(mitt - f - 130, 400, mitt - f - 210, H); x.lineTo(mitt + f + 210, H); x.quadraticCurveTo(mitt + f + 130, 400, mitt + f + 95, 250); x.quadraticCurveTo(mitt, 205, mitt - f - 95, 250); };
+    const c = form(W, H, ['#3F9A6B', '#52AE7D', '#33875B'], x => { x.beginPath(); x.moveTo(12, H); x.bezierCurveTo(300, 500, 420, 420, 600, 380); x.bezierCurveTo(770, 335, 800, 196, 930, 166); x.bezierCurveTo(1000, 150, 1050, 130, 1120, 126); x.lineTo(SV - 34, 122); x.quadraticCurveTo(SV, 136, SV + 34, 122); x.bezierCurveTo(1400, 124, 1430, 150, 1480, 166); x.bezierCurveTo(1610, 196, 1640, 340, 1820, 385); x.bezierCurveTo(1990, 425, 2110, 500, W - 12, H); x.closePath(); x.fill(); },
+      x => { x.fillStyle = '#B58E74'; klipp(x); x.fill(); x.save(); klipp(x); x.clip(); x.lineCap = 'round';
+        for (const [v, t] of [[318, 30], [396, 34], [478, 38]]) { x.fillStyle = 'rgba(134,94,72,0.3)'; x.beginPath(); x.moveTo(mitt - 420, v); for (let u = mitt - 420; u < mitt + 420; u += 60) x.quadraticCurveTo(u + 30, v + t + 10 * Math.sin(u * 0.05 + v), u + 60, v + t * 0.5 + 6 * Math.sin(u * 0.03)); x.lineTo(mitt + 420, v); x.closePath(); x.fill(); }
+        x.strokeStyle = 'rgba(134,94,72,0.6)'; x.lineWidth = 9; for (const s of [-1, 1]) for (const [u, v, l] of [[45, 372, 70], [110, 452, 70]]) { x.beginPath(); x.moveTo(mitt + s * (f + u), v); x.quadraticCurveTo(mitt + s * (f + u + l / 2), v + 18, mitt + s * (f + u + l), v - 4); x.stroke(); }
+        for (const [u0, l, s] of [[mitt - f - 64, 120, 1], [mitt + f + 70, 96, -1]]) { const U = q => u0 + s * 9 * Math.sin(q * 0.045); x.strokeStyle = '#3DA06A'; x.lineWidth = 4; x.beginPath(); for (let q = 0; q <= l; q += 6) x.lineTo(U(q), 240 + q); x.stroke();
+          for (let q = 14, i = 0; q <= l; q += 22, i++) { x.fillStyle = i % 2 ? '#52AE7D' : '#3DA06A'; x.beginPath(); x.ellipse(U(q) + (i % 2 ? 9 : -9), 240 + q, 9, 5, i % 2 ? 0.5 : -0.5, 0, 7); x.fill(); } }
+        x.restore();
+        x.fillStyle = '#3F9A6B'; for (let i = 0; i <= 22; i++) { const k = i / 22; x.beginPath(); x.arc(mitt - f - 100 + (2 * f + 200) * k, 252 - 90 * k * (1 - k), 15 + 5 * (i % 2), 0, 7); x.fill(); }
+        x.lineJoin = 'round'; an(x); x.fillStyle = x.strokeStyle = 'rgba(38,112,74,0.6)'; x.lineWidth = 26; x.fill(); x.stroke(); x.fillStyle = x.strokeStyle = KRAM; x.lineWidth = 9; x.fill(); x.stroke(); }, 10);
     const t = tex(c), h = 5.2 * H / W; platta(t, h, FX, -0.06, -2.66, urklipp(t));
     // vattnet i ån: egen platta framför klippan, formen i alfa, vågorna glider fram mot fallet
     const ut = duk(W, H), ux = ut.getContext('2d'); ux.fillStyle = '#FFFFFF'; an(ux); ux.fill();
@@ -185,6 +211,15 @@ export async function dalen(scen, kort) {
     [O1, 0.3, -0.9, -0.5, 1], [O2, 0.2, -1.3, -0.12, 1], [O1, 0.3, 1.72, -0.22, 1], [O2, 0.2, 0.86, -0.72, 1], [O1, 0.22, 1.3, -1.0, 1],
     [S1, 0.15, -0.68, -0.36, 0], [S2, 0.09, -0.52, -0.31, 0], [S1, 0.17, 1.5, -0.38, 0], 
   ].map(([b, h, x, z, g], i) => Object.assign(kort(b, h, x, z), { gung: g, i }));
+  // landskap: stenar och ormbunkar vid fallets kant, framför vattnet (vattnet rinner fram mellan stenarna)
+  // stenarna vid kanten är runda bumlingar, bredast på mitten och med rundad botten, inte halva kupoler (Sanna 2026-12-18: "make the rocks at the waterfall
+  // lip rounder so they don't look like half-domes"): skugga nertill och en ljus fläck upptill ger rundningen. v: spegelvänd
+  { const rund = (f, v) => tex(form(700, 480, f, x => { x.save(); if (v) { x.translate(700, 0); x.scale(-1, 1); } x.beginPath(); x.moveTo(190, 458); x.bezierCurveTo(84, 458, 26, 410, 30, 322); x.bezierCurveTo(36, 196, 164, 46, 338, 40);
+        x.bezierCurveTo(522, 34, 668, 150, 672, 296); x.bezierCurveTo(676, 400, 624, 458, 528, 458); x.quadraticCurveTo(358, 474, 190, 458); x.closePath(); x.fill(); x.restore(); },
+      x => { x.fillStyle = 'rgba(74,54,78,0.2)'; x.beginPath(); x.ellipse(372, 452, 310, 120, 0, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,0.26)'; x.beginPath(); x.ellipse(250, 138, 128, 50, -0.4, 0, 7); x.fill();
+        x.strokeStyle = 'rgba(74,54,78,0.3)'; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.moveTo(430, 232); x.quadraticCurveTo(486, 250, 508, 306); x.stroke(); }, 10));
+    const R1 = rund(['#B7A6B8', '#C8B9C9', '#A593A7']), R2 = rund(['#C7B2A4', '#D8C6BA', '#B49E90'], true);
+    for (const [b, h, dx, y, dz] of [[O2, 0.15, -0.44, 0.63, 0], [O1, 0.14, 0.45, 0.63, 0], [R1, 0.1, -0.325, 0.612, 0.002], [R2, 0.085, 0.33, 0.617, 0.002], [R2, 0.05, -0.225, 0.668, 0.003]]) platta(b, h, FX + dx, y, -2.59 + dz); }
 
   // ---- solstrimmor snett ner från solen, mycket svaga ----
   const STRIMMA = (() => { const c = duk(256, 512), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 256, 0); g.addColorStop(0, 'rgba(255,244,205,0)'); g.addColorStop(0.5, 'rgba(255,244,205,1)'); g.addColorStop(1, 'rgba(255,244,205,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 512);

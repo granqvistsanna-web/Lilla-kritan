@@ -12,6 +12,13 @@ pub const Y0: f64 = 0.075;   // SIDA
 pub const BL: (f64, f64, f64) = (0.3, 0.15, 0.7);   // BRO: x, z, w
 pub const BO: (f64, f64) = (1.14, -0.06);
 pub const DINO: (f64, f64) = (-0.42, 0.24);
+/// v5 (Sanna 0:23, "more anticipation of lila dino showing up … rustle in bushes"): ormbunksbusken bakom stenarna till vänster (dalens växt 11),
+/// där lila dinon gömmer sig (GOMD), kikar fram (KIK) och skuttar ut mot ägget i 05
+pub const BUSKE: [f64; 2] = [-0.9, -0.5];
+pub const GOMD: [f64; 2] = [-0.93, -0.56];
+pub const KIK: [f64; 2] = [-0.8, -0.53];
+/// skutten ut ur busken: bakom de två stenarna (växt 16 och 17, z −0,36 och −0,31) och fram på deras högra sida, aldrig genom dem
+pub const UT: [[f64; 2]; 3] = [[-0.58, -0.5], [-0.26, -0.48], [-0.4, -0.1]];
 
 pub fn k01(x: f64) -> f64 { x.clamp(0., 1.) }
 pub fn lerp(a: f64, b: f64, k: f64) -> f64 { a + (b - a) * k }
@@ -224,16 +231,19 @@ impl Tider {
         let dz = DINO.1;
         let (me10c, me26d) = (ms("10c") + r.ln("10c"), ms("26d") + r.ln("26d"));
         use Typ::*;
+        // v5: hon kikar fram ur busken i pausen efter "Vem kommer?" (05a) och skuttar ut till ägget i tre skutt (05)
+        let (kik, s5) = (ms("05a") + r.ln("05a") + 0.9, s("05"));
         let seg = vec![
-            (s("05") - 0.3, s("05") + 0.12, [-0.86, dz], [-0.64, dz], Hopp), (s("05") + 0.2, s("05") + 0.62, [-0.64, dz], [DINO.0, dz], Hopp),
+            (kik, kik + 0.55, GOMD, KIK, Glid),
+            (s5, s5 + 0.42, KIK, UT[0], Hopp), (s5 + 0.48, s5 + 0.9, UT[0], UT[1], Hopp), (s5 + 0.96, s5 + 1.38, UT[1], UT[2], Hopp), (s5 + 1.44, s5 + 1.86, UT[2], [DINO.0, dz], Hopp),
             // 05b: hon hoppar till på stället (rorelser::hoppa_till i lila.rs), ingen väg
             (rull[0] + 0.3, rull[1], [DINO.0, dz], [XL - 0.21, dz], Ga),
             (rull[1] + 0.45, rull[1] + 0.85, [XL - 0.21, dz], [XL - 0.18, dz], Ga),   // v2: hon skyndar fram och fångar ägget vid kanten
             (s("07b") + 0.05, ta[0] - 0.05, [XL - 0.18, dz], [XT, dz], Ga),
             (s("09") + 1.4, ned[0] - 0.05, [XT, dz], [XN, dz], Ga), (ned[1] + 0.2, ned[1] + 1.2, [XN, dz], [XST, dz], Ga),
             // v3 (10c): ett litet skutt bakåt, sats, och ett hopp fram som landar vid kanten igen (inte långt)
-            // hoppet fram görs av rorelser::sats_hopp (start me10c + SATS, i luften 0,62–1,37 s in); vägen glider bara i sidled under tiden
-            (me10c + 0.15, me10c + 0.5, [XST, dz], [XST - 0.07, dz], Hopp), (me10c + SATS + 0.62, me10c + SATS + 1.37, [XST - 0.07, dz], [XST, dz], Glid),
+            // hoppet fram görs av rorelser::sats_hopp (start me10c + SATS, i luften SATS_T0 till SATS_T0 + 0,75 s in); vägen glider bara i sidled under tiden
+            (me10c + 0.15, me10c + 0.5, [XST, dz], [XST - 0.07, dz], Hopp), (me10c + SATS + crate::rorelser::SATS_T0, me10c + SATS + crate::rorelser::SATS_T0 + 0.75, [XST - 0.07, dz], [XST, dz], Glid),
             (s("13"), s("13") + 0.4, [XST, dz], [XST, dz], Hopp), (s("13") + 0.45, s("13") + 0.85, [XST, dz], [XST, dz], Hopp),
             (s("13") + 1.0, s("13") + 1.45, [XST, dz], [XPROV, dz], Ga),   // v2: fram till bron, provar den med foten
             (s("13") + 3.0, s("13") + 3.9, [XPROV, dz], [XN, 0.14], Ga), (s("13") + 3.9, putt[0] - 0.1, [XN, 0.14], [XP0, dz], Ga),   // bakom ägget, aldrig genom det
@@ -249,7 +259,7 @@ impl Tider {
             (s("26k") + 1.05, s("26k") + 1.45, DV, DV, Hopp),   // mamma puffar henne
             (s("33") + 0.35, s("33") + 0.8, DV, DV, Hopp),
         ];
-        let mut hoppland: Vec<f64> = seg.iter().filter(|q| q.4 == Hopp || q.4 == Glid).map(|q| q.1).collect();
+        let mut hoppland: Vec<f64> = seg.iter().filter(|q| (q.4 == Hopp || q.4 == Glid) && q.0 != kik).map(|q| q.1).collect();   // kikandet (v5) är tyst
         hoppland.extend([1.0, 1.7].map(|o| me26d + STRACK + o + 0.42));   // stracka_skutta landar
         let aggfyll = [s("04") - 0.65, s("04") - 0.05];
         let brofyll = [s("12") - 0.65, s("12") - 0.05];
@@ -266,6 +276,13 @@ impl Tider {
     /// hur mycket marken darrar vid t (0–1): en kort, mjuk stöt efter varje steg
     pub fn darr(&self, t: f64) -> f64 {
         self.mammas_steg().iter().map(|&(t0, k)| { let u = t - t0; if u < 0. || u > 0.6 { 0. } else { k * (-u * 7.).exp() * (2. * PI * 9. * u).sin() } }).sum()
+    }
+
+    /// v5: busken prasslar (05a): två gånger, den andra starkare, precis före och medan hon kikar fram. Vinkel i radianer.
+    pub fn prassel(&self, t: f64) -> f64 {
+        let e = self.me("05a");
+        [(self.s("05a") + 0.15, 0.7, 0.08), (e + 0.35, 0.9, 0.14), (self.s("05") - 0.1, 0.5, 0.09)].iter()
+            .map(|&(a, d, amp)| amp * bump(a, a + d, t, 0.15) * (2. * PI * 7.5 * (t - a)).sin()).sum()
     }
 
     /// radens replik: början, slut
@@ -293,7 +310,7 @@ impl Tider {
     // ================= lila dinon =================
     /// [x, y över marken, z, gång]
     pub fn disa_plats(&self, t: f64) -> (f64, f64, f64, Option<Gang>) {
-        if t < self.seg[0].0 { return (-0.86, 0., DINO.1, None); }
+        if t < self.seg[0].0 { return (GOMD[0], 0., GOMD[1], None); }
         let i = self.seg.iter().rposition(|q| q.0 <= t).unwrap();
         let (a, b, f, g, typ) = self.seg[i];
         let u = k01((t - a) / (b - a));
@@ -325,8 +342,9 @@ impl Tider {
         if t < ned[1] { let u = mjuk((t - ned[0]) / (ned[1] - ned[0])); return Some([XN, lerp(0.1 * STOR, EB, u), lerp(hz + 0.012, ZE, u), 0., 1.]); }
         if t < putt[0] { return Some([XN, EB, ZE, 0., 1.]); }
         if t < putt[1] + 0.2 { let xd = self.x_putt(t.min(putt[1])); let x = xd + GRIPP; let q = self.paus;
-            // v2 (14b): mitt på bron vickar ägget och glider mot kanten, hon fångar det
-            let ut = 0.025 * mjuk((t - q[0] - 0.1) / 0.5) * (1. - mjuk((t - q[0] - 0.85) / 0.3));
+            // v2 (14b): mitt på bron vickar ägget och glider mot kanten, hon fångar det. v5 (Sanna 1:54, "the falling down looks odd, remove it"):
+            // det glider bara lite och stannar på bron (z under 0,2), förr föll det ner genom bron till marken
+            let ut = 0.008 * mjuk((t - q[0] - 0.1) / 0.5) * (1. - mjuk((t - q[0] - 0.85) / 0.3));
             let z = self.z_putt(xd) + 0.01 + ut; let th = -(x - XN) / ((EA + EB) / 2.) + 0.2 * (2. * PI * 2.4 * (t - q[0])).sin() * bump(q[0] + 0.1, q[0] + 1.05, t, 0.15);
             return Some([x, if z < 0.2 { self.yta(x) } else { 0. } + stod(th) + 0.005, z, th, 1.]); }
         let x1 = XP1 + GRIPP; let th1 = -(x1 - XN) / ((EA + EB) / 2.); let th2 = (th1 / (2. * PI) + 0.5).floor() * 2. * PI;   // Math.round

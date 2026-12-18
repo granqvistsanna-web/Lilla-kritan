@@ -1,0 +1,103 @@
+{
+ "storlek": 1024,
+ "kropp": "cut/triceratops-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "ben-2",
+  "ben-4",
+  "body",
+  "ora-1",
+  "ora-2",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/triceratops-huvud.png",
+   "vridpunkt": [
+    481,
+    676
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/triceratops-ora-1.png",
+   "vridpunkt": [
+    403,
+    464
+   ]
+  },
+  "ora-2": {
+   "fil": "cut/triceratops-ora-2.png",
+   "vridpunkt": [
+    392,
+    378
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/triceratops-ben-3.png",
+   "vridpunkt": [
+    386,
+    946
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/triceratops-ben-4.png",
+   "vridpunkt": [
+    452,
+    960
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/triceratops-ben-1.png",
+   "vridpunkt": [
+    608,
+    946
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/triceratops-ben-2.png",
+   "vridpunkt": [
+    674,
+    960
+   ]
+  },
+  "svans": {
+   "fil": "cut/triceratops-svans.png",
+   "vridpunkt": [
+    795,
+    685
+   ]
+  }
+ },
+ "oga": [
+  [
+   275,
+   498,
+   42
+  ],
+  [
+   508,
+   498,
+   42
+  ]
+ ],
+ "mun": [
+  392,
+  656,
+  78
+ ],
+ "kinder": [
+  [
+   208,
+   589,
+   47
+  ],
+  [
+   575,
+   589,
+   47
+  ]
+ ],
+ "kind_farg": "#D9567A"
+}

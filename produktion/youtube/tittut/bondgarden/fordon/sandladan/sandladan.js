@@ -14,9 +14,8 @@ const V2 = (x, y) => new THREE.Vector2(x, y);
 const LADA = { x0: -1.55, x1: 1.5, z: -0.62 };
 function sanden() { const W = 4096, H = Math.round(W * 3.4 / BRED), c = krit(W, H, ['#F1C680', '#F9DBA2', '#E2B168'], 0.75), x = c.getContext('2d'), k = W / BRED; x.lineCap = 'round';
   for (let i = 0; i < 2600; i++) { const r = 2 + (i * 7) % 5, u = (i * 1597) % W, v = (i * 2741 + (i * i) % 977) % H;   // sandkorn: små ljusa och mörka prickar över hela ytan (Sanna 2026-12-18: "a bit more texture")
-    x.fillStyle = i % 3 ? 'rgba(196,138,70,.32)' : 'rgba(255,246,222,.6)'; x.beginPath(); x.ellipse(u, v, r * 1.6, r, 0, 0, 2 * PI); x.fill(); }
-  for (let i = 0; i < 90; i++) { const y = 30 + (i % 30) * 51 + 16 * Math.sin(i * 2.3), u = (i * 733) % (W / 3) + Math.floor(i / 30) * W / 3 - 100, l = 180 + (i * 197) % 260;   // mjuka vågor i sanden, ljusa och mörka om vartannat
-    x.strokeStyle = i % 2 ? 'rgba(255,243,212,.55)' : 'rgba(190,128,58,.2)'; x.lineWidth = 9 + (i % 3) * 4; x.beginPath(); x.moveTo(u, y); x.bezierCurveTo(u + l / 3, y - 15, u + 2 * l / 3, y + 15, u + l, y); x.stroke(); }
+    x.fillStyle = i % 3 ? 'rgba(196,138,70,.32)' : 'rgba(255,240,210,.35)'; x.beginPath(); x.ellipse(u, v, r * 1.6, r, 0, 0, 2 * PI); x.fill(); }
+  // inga ljusa vågstreck i sanden (Sanna 2026-12-18 0:21: "i dont like the white lines, remove them")
   const P = new THREE.SplineCurve([[-4.6, -0.75], [-2.6, -0.55], [-1.6, -0.1], [-1.0, 0.12], [0.0, 0.14], [0.8, 0.12], [1.5, 0.35], [2.3, 1.0], [3.2, 2.4]].map(([a, b]) => V2((a + 4.5) * k, (b + 1.15) * k))).getSpacedPoints(300),
     nor = i => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], d = b.clone().sub(a).normalize(); return V2(-d.y, d.x); },
     sida = (e, d) => P.map((p, i) => p.clone().addScaledVector(nor(i), e * (0.2 * k + d * (6 * Math.sin(i * 0.9) + 4 * Math.sin(i * 2.7 + 1)))));   // ojämn kant
@@ -30,16 +29,17 @@ function sanden() { const W = 4096, H = Math.round(W * 3.4 / BRED), c = krit(W, 
   x.save(); x.beginPath(); x.rect(a, v, o - a, H); x.clip(); x.filter = 'blur(14px)'; x.strokeStyle = 'rgba(120,70,24,.5)'; x.lineWidth = 0.09 * k; x.beginPath(); x.moveTo(a, H + 50); x.lineTo(a, v); x.lineTo(o, v); x.lineTo(o, H + 50); x.stroke(); x.restore();
   x.beginPath(); x.rect(0, 0, W, H); x.rect(a, v, o - a, H); x.clip('evenodd'); x.drawImage(krit(W, H, ['#86CB58', '#A0DA74', '#6FBA44'], 0.7), 0, 0); return c; }
 { const g = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 3.4), new THREE.MeshLambertMaterial({ map: tex(sanden()) })); g.rotation.x = -PI / 2; g.position.set(0, SIDA, 0.55); g.receiveShadow = true; g.name = 'sanden'; scen.add(g); }
-const EN_KULLE = true;   // Sanna 2026-12-18: först "remove the green from bg", sedan "maybe add a green hill": en enda mjuk kulle bakom sandlådan
-for (const [farg, z, hojd, rutaB, a, b, dx, en] of RUM ? [] : EN_KULLE ? [[['#9AD27F', '#ADDD95', '#88C56C'], -1.7, 0.74, 6.5, 0, 0, 0.5 - 0.5 * BRED / 6.5, true]] : SAND ? [[['#A8DB92', '#B9E5A5', '#98CF80'], -1.75, 0.74, 3.4, 0.17, 0.05, 0.3], [['#8CCF6C', '#A0DB83', '#7BC15B'], -1.12, 0.6, 2.6, -0.1, 0.05, 0.1]] : KULLE ? [[['#79BE5C', '#8ECC72', '#68AE4C'], -1.1, 0.5, BRED, 0, 0, 0, true]] : [[['#93CB7E', '#A6D892', '#80BC6B'], -1.75, 0.95, 3.4, 0.17, 0.05, 0.3], [['#79BE5C', '#8ECC72', '#68AE4C'], -1.4, 0.72, 2.6, -0.12, 0.06, 0], [['#58AD3C', '#6FC052', '#479A2E'], -1.02, 0.42, 2.1, 0.07, -0.04, 0.6]]) {
+const EN_KULLE = true;   // Sanna 2026-12-18: först "remove the green from bg", sedan "maybe add a green hill": en mjuk kulle bakom sandlådan
+// 0:39: "a bit more teal green and add another darker layer": tealgrön kulle längst bak och en lägre, mörkare framför med toppen åt vänster
+for (const [farg, z, hojd, rutaB, a, b, dx, en] of RUM ? [] : EN_KULLE ? [[['#8ED3A8', '#A2DDB9', '#7CC898'], -1.7, 0.74, 6.5, 0, 0, 0.5 - 0.5 * BRED / 6.5, true], [['#52B48A', '#64C09A', '#44A67C'], -1.35, 0.5, 5, 0, 0, -0.16, true]] : SAND ? [[['#A8DB92', '#B9E5A5', '#98CF80'], -1.75, 0.74, 3.4, 0.17, 0.05, 0.3], [['#8CCF6C', '#A0DB83', '#7BC15B'], -1.12, 0.6, 2.6, -0.1, 0.05, 0.1]] : KULLE ? [[['#79BE5C', '#8ECC72', '#68AE4C'], -1.1, 0.5, BRED, 0, 0, 0, true]] : [[['#93CB7E', '#A6D892', '#80BC6B'], -1.75, 0.95, 3.4, 0.17, 0.05, 0.3], [['#79BE5C', '#8ECC72', '#68AE4C'], -1.4, 0.72, 2.6, -0.12, 0.06, 0], [['#58AD3C', '#6FC052', '#479A2E'], -1.02, 0.42, 2.1, 0.07, -0.04, 0.6]]) {
   const W = 1536, H = Math.round(W * hojd / rutaB), q = duk(W, H), x = q.getContext('2d'), px = W / rutaB, y = en ? i => (0.03 + 0.3 * (1 - Math.sin(PI * i / W) ** 1.4)) * px : i => (0.02 + Math.abs(a) + Math.abs(b) + a * Math.cos(PI * i / W) + b * Math.cos(3 * PI * i / W)) * px;
   const form = e => { x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W; i += 8) x.lineTo(i, y(i) + e); x.lineTo(W, H); x.closePath(); };
   x.fillStyle = '#FFFDF6'; form(0); x.fill(); x.save(); form(0.016 * px); x.clip(); x.drawImage(krit(W, H, farg), 0, 0); x.restore();
   const rep = BRED / rutaB, BW = Math.min(16384, Math.round(W * rep)), bred = duk(BW, H), bx = bred.getContext('2d');   // speglad upprepning bakad i en bred bild (fframes har ingen MirroredRepeat)
   for (let X = 0; X < BW; X++) { const u = (X + 0.5) / BW * rep + dx, i = Math.floor(u), f = u - i, sx = Math.min(W - 1, Math.floor((i % 2 ? 1 - f : f) * W)); bx.drawImage(q, sx, 0, 1, H, X, 0, 1, H); }
   const t = tex(bred); const m = new THREE.Mesh(new THREE.PlaneGeometry(BRED, hojd), urklipp(t)); m.position.set(0, SIDA + hojd / 2 - 0.02, z); scen.add(m); }
-{ const c = krit(2048, 878, ['#86C6EE', '#9BD1F2', '#76BCE8'], 0.5); if (SAND) { const x = c.getContext('2d'), g = x.createLinearGradient(0, 878 * (5.4 - 2.3) / 6, 0, 878 * (5.4 - 0.3) / 6); g.addColorStop(0, 'rgba(190,232,255,0)'); g.addColorStop(1, 'rgba(190,232,255,.62)'); x.fillStyle = g; x.fillRect(0, 0, 2048, 878); }   // ljusare ner mot sanden, djup blå högst upp
-  const h = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.MeshLambertMaterial({ map: tex(c), emissive: '#2FA3EC', emissiveIntensity: 0.12 })); h.position.set(0, 2.4, -2.35); scen.add(h); }
+{ const c = krit(2048, 878, ['#ACDAF5', '#BEE3F8', '#9ED2F2'], 0.5);   // blekare, nästan vit himmel (Sanna 2026-12-18 0:39: "sky a bit more white pale") if (SAND) { const x = c.getContext('2d'), g = x.createLinearGradient(0, 878 * (5.4 - 2.3) / 6, 0, 878 * (5.4 - 0.3) / 6); g.addColorStop(0, 'rgba(190,232,255,0)'); g.addColorStop(1, 'rgba(242,250,255,.75)'); x.fillStyle = g; x.fillRect(0, 0, 2048, 878); }   // ljusare ner mot sanden, djup blå högst upp
+  const h = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.MeshLambertMaterial({ map: tex(c), emissive: '#8CCBF2', emissiveIntensity: 0.08 })); h.position.set(0, 2.4, -2.35); scen.add(h); }
 const { kort, KSKUGGA } = kortmotor(scen, null, { kskugga: [SAND ? '104,62,22' : '38,58,30', 0.34, 0.2], mjuk: true });
 const [MOLN1, MOLN2] = await Promise.all(['moln-mellan', 'moln-liten'].map(n => lad(P + n + '.png')));
 const UTAN_MOLN = true;   // Sanna 2026-12-18: "no clouds visable"
@@ -84,12 +84,22 @@ const GOM = { torn: { x: -0.7, z: -0.06 }, hog: { x: 0.02, z: -0.02 }, hink: { x
 const TORN = new THREE.Group(); TORN.name = 'tornet'; TORN.position.set(GOM.torn.x, SIDA, GOM.torn.z); scen.add(TORN);
 { const f = kloss('fyrkant', 0.36, TORN), c = kloss('cirkel', 0.2, TORN), t = kloss('trekant', 0.2, TORN);
   f.position.set(0, f.h / 2, 0); c.position.set(0.03, f.h + c.h / 2 - 0.004, -0.02); c.rotation.z = 0.2; t.position.set(-0.27, t.h / 2, 0.06); t.rotation.y = 0.25; }
-// sandhögen: en låg kulle av blöt, mörkare sand (så att den gula grävskopan syns mot den), grävskopan gömmer sig bakom den
-const HOG = (() => { const g = new THREE.SphereGeometry(1, 64, 24, 0, 2 * PI, 0, PI / 2), p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)), r = 1 + 0.05 * Math.sin(3 * a + 1) + 0.03 * Math.sin(7 * a); p.setXYZ(i, p.getX(i) * r, p.getY(i) * (1 + 0.06 * Math.sin(5 * a)), p.getZ(i) * r); }
-  g.computeVertexNormals(); const c = krit(1024, 512, ['#D8AE74', '#E4C28F', '#C89C62'], 0.7), q = c.getContext('2d'); q.lineCap = 'round';
-  for (let i = 0; i < 26; i++) { const y = 40 + (i * 61) % 440, u = (i * 211) % 900; q.strokeStyle = i % 2 ? 'rgba(255,243,212,.5)' : 'rgba(190,128,58,.22)'; q.lineWidth = 6 + (i % 3) * 3; q.beginPath(); q.moveTo(u, y); q.bezierCurveTo(u + 40, y - 8, u + 80, y + 8, u + 120, y); q.stroke(); }
-  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(c) })); m.scale.set(0.28, 0.27, 0.24); m.position.set(GOM.hog.x, SIDA - 0.01, GOM.hog.z); m.castShadow = m.receiveShadow = true; m.name = 'sandhögen'; scen.add(m); return m; })();   // högre än grävskopan, som gömmer sig bakom (Sanna 2026-12-18)
+// sandhögen (Sanna 2026-12-18 1:36: "make sandhög a bit more real looking"): en riktig hög som när man öser sand, raka sidor som planar ut mot marken,
+// en rund mjuk topp, lite knölig och ojämn runt om, sandkorn i stället för ljusa streck. Fuktigare och mörkare mot foten. Grävskopan gömmer sig bakom
+const HOG = (() => { const N = 48, pr = [];   // bred nog att gömma grävskopan: mjuk rund topp, sidor som sluttar ut mot en utplanad fot
+  for (let i = 0; i <= N; i++) { const r = i / N; pr.push(V2(r, (1 - r ** 1.6) ** 0.9 * (1 - 0.12 * Math.exp(-(((1 - r) / 0.12) ** 2))))); } pr.push(V2(1.04, -0.03)); pr.reverse();   // från foten upp, så att ytan vänds utåt
+  const g = new THREE.LatheGeometry(pr, 96), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z);
+    const ojamn = 1 + 0.045 * Math.sin(3 * a + 1) + 0.025 * Math.sin(7 * a + 2) + 0.015 * Math.sin(13 * a);   // ojämn fot
+    const knol = (0.03 * Math.sin(5 * a + 4 * r) + 0.018 * Math.sin(11 * a - 6 * r)) * Math.sin(PI * r) * Math.min(1, r * 2.5);   // inga knölar i toppen (veck)   // små knölar på sidorna
+    p.setXYZ(i, x * ojamn, Math.max(-0.03, y * (1 + 0.04 * Math.sin(2 * a + 0.5) * r) + knol), z * ojamn); }
+  g.computeVertexNormals();
+  const W = 1024, H = 512, t = krit(W, H, ['#D9B077', '#E3BF89', '#CDA068'], 0.8), q = t.getContext('2d');
+  const fot = q.createLinearGradient(0, H * 0.55, 0, H); fot.addColorStop(0, 'rgba(150,96,44,0)'); fot.addColorStop(1, 'rgba(150,96,44,.38)'); q.fillStyle = fot; q.fillRect(0, 0, W, H);   // bildens nederkant = foten
+  let r0 = 11; const R = () => (r0 = (r0 * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 5200; i++) { const u = R() * W, v = R() * H, rr = 0.8 + 1.8 * R(); q.fillStyle = R() < 0.62 ? `rgba(150,98,48,${0.25 + 0.3 * R()})` : `rgba(250,232,196,${0.25 + 0.3 * R()})`; q.beginPath(); q.arc(u, v, rr, 0, 7); q.fill(); }   // sandkorn
+  for (let i = 0; i < 40; i++) { const u = R() * W, v = H * (0.2 + 0.75 * R()); q.fillStyle = `rgba(140,90,42,${0.12 + 0.12 * R()})`; q.beginPath(); q.ellipse(u, v, 10 + 20 * R(), 3 + 5 * R(), 0, 0, 7); q.fill(); }   // små skuggor där sanden rasat
+  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(t) })); m.scale.set(0.33, 0.28, 0.24); m.position.set(GOM.hog.x, SIDA - 0.01, GOM.hog.z); m.rotation.y = PI;   /* sömmen bakåt */ m.castShadow = m.receiveShadow = true; m.name = 'sandhögen'; scen.add(m); return m; })();   // högre än grävskopan, som gömmer sig bakom (Sanna 2026-12-18)
 // småhögar utspridda i sanden (Sanna 2026-12-18: "piles scattered in sand"), utanför vägen och fordonens spår
 [[-1.05, 0.62, 0.1], [0.55, 0.6, 0.08], [1.2, 0.68, 0.065], [-0.22, -0.5, 0.075], [1.3, -0.54, 0.09]].forEach(([x, z, r], i) => {
   const m = HOG.clone(); m.name = `liten hög ${i}`; m.scale.set(r, r * 0.5, r * 0.8); m.position.set(x, SIDA - 0.004, z); m.rotation.y = i * 1.7; scen.add(m); });
@@ -115,6 +125,7 @@ const TRAFARG = {}, tra = (farg, geo) => { const h = '#' + farg.getHexString(); 
     const k = krit(1024, 1024, ['#' + c.getHexString(), '#' + lj.getHexString(), '#' + mo.getHexString()], 0.45); adra(k.getContext('2d'), 1024, 1024, 0.07); TRAFARG[h] = tex(k); }   // svag ådring (Sanna: "a bit more subtle")
   const p = geo.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[2 * i] = p.getX(i) / 0.34 + 0.5; uv[2 * i + 1] = p.getY(i) / 0.34 + 0.15 + 0.4 * p.getZ(i); }
   geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return new THREE.MeshLambertMaterial({ map: TRAFARG[h] }); };
+const VITA_KANTER = false;   // borttagna (Sanna 2026-12-18 kväll: "remove them too")
 const FORDON = {};
 for (const [namn, r] of Object.entries(RIGG)) {
   const rot = (await new GLTFLoader().loadAsync(`${TRA}${namn}.glb`)).scene, G = new THREE.Group(); G.name = namn; scen.add(G);
@@ -132,7 +143,7 @@ for (const [namn, r] of Object.entries(RIGG)) {
   // vit kant runt fordonet (Sanna 2026-12-18: "add slight white rims to fordon"): ett vitt skal, lite uppblåst längs de utjämnade normalerna, bara baksidan,
   // som syns som en tunn vit kant runt silhuetten. Skalet sitter i samma grupp som delen, så det följer hjulen och armen
   const KANT = new THREE.MeshLambertMaterial({ color: '#FFFFFF', emissive: '#FFFFFF', emissiveIntensity: 0.85, side: THREE.BackSide });
-  G.traverse(o => { if (!o.isMesh || o.userData.kant) return; const g = mergeVertices(o.geometry.clone().deleteAttribute('normal').deleteAttribute('uv'), 1e-4); g.computeVertexNormals();
+  if (VITA_KANTER) G.traverse(o => { if (!o.isMesh || o.userData.kant) return; const g = mergeVertices(o.geometry.clone().deleteAttribute('normal').deleteAttribute('uv'), 1e-4); g.computeVertexNormals();
     const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * 0.0035, p.getY(i) + n.getY(i) * 0.0035, p.getZ(i) + n.getZ(i) * 0.0035);
     const k = new THREE.Mesh(g, KANT); k.name = `${o.name} kant`; k.userData.kant = true; k.castShadow = k.receiveShadow = false; o.add(k); });
   const b = new THREE.Box3().setFromObject(G), sk = new THREE.Mesh(new THREE.PlaneGeometry((b.max.x - b.min.x) * 1.05, 0.13), KSKUGGA); sk.rotation.x = -PI / 2; sk.name = `${namn} skugga`; sk.renderOrder = 1; scen.add(sk);

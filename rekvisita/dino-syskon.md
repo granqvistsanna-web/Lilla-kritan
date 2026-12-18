@@ -1,0 +1,18 @@
+# Syskonen (fyra ben, rund)
+
+Dinons tre syskon i **Kritans dinoäventyr** ([`format/kritans-dinoaventyr.md`](../format/kritans-dinoaventyr.md)): små parasaurolophus-ungar på fyra ben, lite mindre än dinon, med bara en liten knopp till kam. De går i en rad bakom mamma med nosen i marken. Statister: de säger inget och pratar inte med Malin. I det som sägs heter de **syskonen**, aldrig namn. Syns i avsnitt 1 och 8.
+
+⏳ Dockarket valt (Sanna 2026-12-18: *"sibs 4"*), riggen klar, väntar på godkännande.
+
+**Riggen** görs som [`dino-fyra`](dino-fyra.md) (allt i `assets/rekvisita/dino-syskon/`): `dockark.jpeg` är tagning 4 av 4 i `original/` (`jamforelse.jpg`, Google Flow, Nano Banana 2.1, 0 krediter), med kropp, huvud, kamknopp (`ora-1`, bak på hjässan, lutar bakåt) och en liten bulle (`ora-2`, gömd bakom huvudet, kan användas som en andra knopp). `rund-spec.json` och `python3 verktyg/djur_rund.py assets/rekvisita/dino-syskon syskon` ger `cut/`, `syskon-rigg.json` och `prov.jpg`. En rigg för alla tre, i familjens gula (`#F6C544`, mage `#FFF1C9`, knopp och ryggbullar `#F29A3A`). Små skillnader mellan syskonen (storlek, knoppens vinkel, lite ljusare eller mörkare gult) görs i kod. Ben, svans, ögon, kinder och mun i kod. Vända åt vänster.
+
+- `cut/syskon-hel.png`: hela figuren med ansikte, för stillbilder. Ögonen (266, 531) och (522, 531), r 51, stora som `dino-fyra`s (ungar).
+- **Svansen** är `dino-fyra`s målade svans, omfärgad till familjens gula.
+- **Storlek:** 0,8 gånger dinons höjd är **0,386 gånger riggen** (dinon och lila dinon på SKALA 0,5). I storlekskollen är de tre 0,94, 1 och 1,04 av det och lite ljusare eller mörkare (`assets/karaktarer/mamma-tuta/storlek-rollen.jpg`).
+- **Vit kant:** 10 px i riggen, 1,2 % av figurens höjd (846 px), som `dino-fyra`. Visas de på 0,386 blir kanten tunn i bild, men scenernas grundkant (`kant.js`, 3 px i bild) läggs ovanpå.
+
+Används i: 101 (piloten, *Var är mamma?*).
+
+```prompt
+Character parts sheet for a cute BABY duck-billed dinosaur puppet that stands on all fours. Image 1 shows the drawing technique only: copy its soft wax-crayon and oil-pastel fill with fine paper grain, only a faint slightly darker crayon edge, no dark outline, and the thick clean even white sticker border around every part; do NOT copy its purple colour or its shape. Image 2 is an example of the sheet LAYOUT and of the chubby baby proportions: separate parts, well apart. Plain pure white background, parts spaced well apart and not touching. Colours: warm sunny yellow (#F6C544) body and head, a pale cream belly patch (#FFF1C9), crest bud and back bumps in warm orange (#F29A3A). Exactly four parts: 1) top left, large: the body as one chubby, almost perfectly round ball seen from the side, sunny yellow with a pale cream belly patch at the lower left, and three small soft round orange bumps in a row along the upper right edge of the back like little buns, NO legs, NO tail, NO head, nothing else sticking out. 2) top right: the head alone, seen straight from the front: a very big, wide, soft, round baby head with chubby cheeks, a little wider at the bottom with a softly broad rounded snout, sunny yellow, NO crest, NO eyes, NO nose, NO mouth, NO cheek colour, completely plain empty face. 3) bottom left: a small, low, soft rounded crest bud in warm orange, like a short thick thumb leaning gently backwards to the right, with a round blunt end and a short plain stalk at the bottom for attaching. 4) bottom right: one small soft round orange bump like a little dome, with a short plain stalk at the bottom. Nothing pointy, nothing sharp, no teeth, no spikes, no text, no shadow, no 3D.
+```

@@ -60,7 +60,8 @@ fn kameran(td: &Tider) -> Kamera<'static> {
     k.lagg("hel26", |_| ([0.45, Y0 + 0.62, 3.0], [0.45, Y0 + 0.5, -0.6], 34.));
     k.lagg("ut", |_| ([0.1, Y0 + 0.75, 3.35], [0.1, Y0 + 0.55, -0.6], 34.));
     // vyerna nära lila dinon följer hennes storlek (STOR)
-    k.lagg("agg", vy(DINO.0 + 0.14, 0.17 * STOR, 0.66 * STOR, DINO.0 + 0.14, 0.085 * STOR, DINO.1));
+    // v5 (Sanna 0:23, "raise camera"): högre, så att hon har luft över huvudet och busken bakom stenarna syns
+    k.lagg("agg", vy(DINO.0 + 0.14, 0.27 * STOR, 0.68 * STOR, DINO.0 + 0.14, 0.135 * STOR, DINO.1));
     k.lagg("dino", vy(DINO.0 + 0.1, 0.24 * STOR, 1.0 * STOR, DINO.0 + 0.1, 0.16 * STOR, DINO.1));
     k.lagg("glid", vy(0.35, 0.42, 2.0, 0.35, 0.28, 0.1));
     k.lagg("bo", vy(BO.0 - 0.1, 0.32, 1.3, BO.0 - 0.1, 0.17, BO.1 + 0.2));
@@ -77,9 +78,11 @@ fn kameran(td: &Tider) -> Kamera<'static> {
     k.lagg("tradut", |_| ([1.15, Y0 + 0.55, 2.2], [1.25, Y0 + 0.52, -0.1], 34.));
     k.lagg("foten", vy(1.75, 0.3, 1.3, 1.82, 0.22, MZ));
     k.lagg("ansikte", |_| ([MX - 0.4, Y0 + 1.08, MZ + 1.1], [MX - 0.3, Y0 + 1.18, MZ], 30.));
-    k.lagg("mammahel", |_| ([1.5, Y0 + 0.9, 3.1], [1.55, Y0 + 0.66, 0.], 36.));
+    // v5 (Sanna: "mama head get clipped at top at trees"): högre, så att huvudet får plats när hon sträcker sig upp i palmen (26i)
+    k.lagg("mammahel", |_| ([1.5, Y0 + 1.0, 3.1], [1.55, Y0 + 0.78, 0.], 36.));
     k.lagg("puff", |_| ([1.0, Y0 + 0.45, 1.6], [1.05, Y0 + 0.25, 0.15], 30.));
-    k.lagg("mammabo", |_| ([1.4, Y0 + 0.62, 1.95], [1.4, Y0 + 0.38, 0.], 32.));
+    // v5 (Sanna: "mama head get clipped at top at trees"): längre bort och högre, så att hela huvudet syns framför palmerna (27–28)
+    k.lagg("mammabo", |_| ([1.4, Y0 + 0.72, 2.25], [1.4, Y0 + 0.45, 0.], 32.));
     k.lagg("mammasover", |_| ([1.45, Y0 + 0.38, 1.0], [1.55, Y0 + 0.28, MZ], 30.));
     let glider = |id: &str| match id { "02" => (0.1, 3.2), "03" => (-0.7, 1.4), "05" => (-0.4, 1.4), "08" => (0.9, 2.6), "09" => (0., 1.4), "10" => (-0.5, 1.4), "11" => (-0.1, 1.4),
         "15" => (-0.3, 1.7), "16" => (0., 1.5), "21" => (0.2, 1.6), "23" => (0., 1.4), "25" => (-0.1, 1.8), "26" => (0.2, 1.8), "27" => (-0.3, 1.8), "29" => (0., 1.6),
@@ -227,17 +230,17 @@ impl Boken {
               let vin = q.atan2(u);
               let kant = 0.86 + 0.06 * (3. * vin + 0.7).sin() + 0.04 * (7. * vin + 2.).sin() + 0.025 * (13. * vin).sin();
               let r = (u * u + q * q).sqrt() / kant;
-              let a = (1. - ((r - 0.62) / 0.38).clamp(0., 1.)).powf(1.2);
+              let a = 1. - ((r - 0.9) / 0.07).clamp(0., 1.);   // landskap: skarp kritkant som sanden vid sjön, inte en mjuk fläck (den såg ut som en skugga under ett svävande bo)
               // kritstreck: korta vågräta drag och korn
               let streck = 0.5 + 0.5 * ((y as f32 * 0.9 + 3. * (x as f32 * 0.02).sin()).sin());
               let korn = hash(x as f32, y as f32);
-              let mork = (1. - r * 1.1).clamp(0., 1.);   // mörkare in mot mitten, där boet står
+              let mork = 0.;   // landskap: jämn jord, kullen står på den
               let ljus = 0.9 + 0.1 * streck - 0.08 * korn - 0.12 * mork;
-              let c = [178. * ljus, 128. * ljus, 80. * ljus];
-              let al = 0.85 * a * (0.8 + 0.2 * streck) * (0.9 + 0.1 * korn);
+              let c = [192. * ljus, 142. * ljus, 94. * ljus];
+              let al = a * (0.86 + 0.14 * streck) * (0.92 + 0.08 * korn);
               px.extend_from_slice(&[c[0] as u8, c[1] as u8, c[2] as u8, (al.min(1.) * 255.) as u8]); } }
           let tex = Arc::new(Texture::from_rgba8(w, h, &px, true));
-          v.scen[id].position = v3(BO.0, Y0 + 0.0012, BO.1 + 0.045); v.scen[id].scale = Vec3::new(0.98, 0.95, 1.);
+          v.scen[id].position = v3(BO.0, Y0 + 0.0012, BO.1 + 0.03); v.scen[id].scale = Vec3::new(0.9, 0.42, 1.);
           if let Some(m) = v.scen[id].material_mut() { m.map = Some(tex); m.opacity = 1.; m.depth_write = false; } }
         let sten = { let m = v.scen[v.hitta("växt 17")].as_mesh().expect("stenen"); let mut n = Node::mesh((*m.geometry).clone(), m.material.clone()).named("stenen fframes");
             n.position = v3(STEN[0], Y0, STEN[1]); n.scale = Vec3::splat(STENK as f32); v.scen.add(n) };
@@ -254,9 +257,13 @@ impl Boken {
         let mut s = self.scen.clone();
         let r = td.rad_vid(t);
         self.dal.lev(&mut s, t as f32);
+        // flygödlorna syns bara i de vida bilderna där inget ska gissas: öppningen, palmen (26c–26d2) och hej då. Passen byts när himlen inte är i bild.
+        self.dal.flyg(&mut s, t as f32, [(0., s_("04"), [-0.9, 0.32, -3.24]), (s_("26c"), s_("26e") + 1.5, [-2.1, 1.6, -1.76]), (s_("28"), f64::MAX, [-1.6, 0.9, -3.0])]
+            .into_iter().find(|p| t >= p.0 && t < p.1).map(|p| ((t - p.0) as f32, p.2)));
         // v2: mammas steg (26e–26g): växterna darrar till, och bilden skakar lite, mer ju närmare hon kommer
         let darr = td.darr(t);
         if darr != 0. { self.dal.darra(&mut s, t as f32, darr as f32); }
+        self.dal.prassla(&mut s, td.prassel(t) as f32);
         // v2: långhalsen långt borta går ut ur bild åt höger under räkningen (20–25) och är borta sedan; nära är hon mamma
         { let (a, b) = (s_("20"), s_("25b")); let u = k01((t - a) / (b - a));
           self.dal.ga(&mut s, 6.5 * ease(u), 0.012 * (2. * PI * 0.55 * t).sin().abs() * bump(a, b, t, 0.8), t < b); }
@@ -537,7 +544,7 @@ fn ljud_lista(td: &Tider, rader: &str, mal: &str) -> String {
     let pabro = pa(td.bro0 + 0.04, td.putt[0], td.putt[1], &|t| td.x_putt(t) + GRIPP);
     let mittbro = pa(BL.0, td.putt[0], td.putt[1], &|t| td.x_putt(t));
     let mut extra: Vec<serde_json::Value> = td.hoppland.iter().enumerate().map(|(i, &l)| e_(l, &format!("hopp-mjuk/hopp-mjuk-{}", i % 3 + 1), 0.3)).collect();
-    extra.push(e_(s("05") + 1.3, "rar-hej/rar-hej-1", 0.55));
+    extra.push(e_(s("05") + 2.1, "rar-hej/rar-hej-1", 0.55));   // v5: när hon har skuttat ut ur busken
     extra.push(med(e_(td.rull[0], "rull/rull-1", 0.45), json!({ "langd": td.rull[1] - td.rull[0] + 0.1, "fade": 0.4 })));
     // v2: rullandet tystnar när ägget stannar mitt på bron (14b)
     extra.push(med(e_(td.putt[0], "rull/rull-2", 0.3), json!({ "langd": td.paus[0] - td.putt[0], "loop": true, "fadeIn": 0.3, "fade": 0.5 })));
