@@ -1,14 +1,6 @@
 {
- "at": 1797600869,
+ "at": 1797600892,
  "jobb": [
-  {
-   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
-   "vad": "render",
-   "koad": 1797596181,
-   "start": 1797596181,
-   "slut": 1797596244,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/forhand-099-v2.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
    "vad": "render",
    "koad": 1797600867,
-   "start": 1797600867
+   "start": 1797600867,
+   "slut": 1797600892,
+   "kod": 0
   }
  ]
 }
