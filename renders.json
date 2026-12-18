@@ -1,5 +1,5 @@
 {
- "at": 1797635902,
+ "at": 1797635904,
  "jobb": [
   {
    "text": "produktion/three-rum/skogen-prov",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797635902
+   "koad": 1797635902,
+   "start": 1797635902
   }
  ]
 }
