@@ -1,14 +1,6 @@
 {
- "at": 1797628481,
+ "at": 1797628487,
  "jobb": [
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
-   "vad": "render",
-   "koad": 1797625151,
-   "start": 1797625151,
-   "slut": 1797625159,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/fframes",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/three-rum/skogen-prov",
    "vad": "förhandsvisning",
    "koad": 1797628478,
-   "start": 1797628478
+   "start": 1797628478,
+   "slut": 1797628487,
+   "kod": 0
   }
  ]
 }
