@@ -1,5 +1,5 @@
 {
- "at": 1797577110,
+ "at": 1797577112,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -127,7 +127,8 @@
   {
    "text": "avsnitt/030-borsta-borsta-gulliga-djur/scener/render.mjs",
    "vad": "render",
-   "koad": 1797576570
+   "koad": 1797576570,
+   "start": 1797577111
   },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
