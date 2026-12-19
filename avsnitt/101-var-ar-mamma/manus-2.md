@@ -4,6 +4,8 @@ Nytt manus 2026-12-19 efter Sanna: *"need new script. no tuta med kammen more fa
 
 **Manus ✅ Sanna 2026-12-19** (*"Godkänt, spela in"*). **Röst inspelad 2026-12-19:** Eleven v4, Malin, hela manus 2 i **en** tagning (`produktion/ljud-original/roster/var-ar-mamma-2/tagning-1.mp3`, 106,6 s), delad i 43 filer i `assets/ljud/roster/var-ar-mamma-2/` (manus 1:s röst ligger orörd i `var-ar-mamma/`). Whisper hör alla rader, inga filer klipps mitt i ett ord. Whisper-flaggor (rad 03, 06b, 16) lyssnade: OK. Whisper hörde rad 03 som *"Det här är mamma"*), 06b (*åsködla*, *åska*: whisper hör *"oss-"*/*"oska"*) och 16 (*kort än*, hörs ihop som *"korten"*), i [`ljud/provlyssna-101-rost-2-kolla.m4a`](ljud/provlyssna-101-rost-2-kolla.m4a). Hela rösten: [`ljud/provlyssna-101-rost-2.m4a`](ljud/provlyssna-101-rost-2.m4a). **Röst ✅ Sanna 2026-12-19** (*"Rösten OK"*).
 
+**Utkast 3 (scenen) 2026-12-19:** manus 2 i utkast 2:s bild, [`utkast-3/`](utkast-3/) med tiderna i [`storyboard/rader-2.mjs`](storyboard/rader-2.mjs) (utkast-2 och `rader.mjs` orörda). Nya rader 03b (mamma sträcker halsen, svansen sveper), 06b (tunga steg, kameran skakar lite, syskonen skuttar), 06c (mamma når högt och tuggar). Mammas märke på kartan är en lila långhals, fotspåret är runt med fyra trubbiga tår (ritat i koden tills en riktig sak görs). **Ropen är platshållare:** dinon `pip-dino-1`, mamma `tuuut-mamma*` (låter som tut), byts på ett ställe i `rader-2.mjs` när nya läten är gjorda. Film: `utkast-3/film/utkast-3.mp4` (snabb, 4:30), QA ren.
+
 ## Vad som ändrats mot manus 1
 
 - **Arten:** *"Dinon är en brontosaurus!"* (rad 06), inte parasaurolophus.
