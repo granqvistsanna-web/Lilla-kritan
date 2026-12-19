@@ -35,6 +35,7 @@ const FART: f64 = 4. * 0.48 * 0.257 / STEG;
 fn mjuk(x: f64) -> f64 { let x = x.clamp(0., 1.); x * x * (3. - 2. * x) }
 /// 0 → 1 mellan a och a + d, 1 → 0 mellan b och b + d
 fn fonster(t: f64, a: f64, b: f64, d: f64) -> f64 { mjuk((t - a) / d) - mjuk((t - b) / d) }
+fn self_skala(a: &Value) -> f32 { (a["skala"].as_f64().unwrap_or(1.9) / 1.9) as f32 }
 fn v3(a: &Value) -> Vec3 { vec3(a[0].as_f64().unwrap() as f32, a[1].as_f64().unwrap() as f32, a[2].as_f64().unwrap() as f32) }
 
 struct Punkt { ben: NodeId, p: Vec3, n: Vec3, r: f64 }
@@ -55,6 +56,7 @@ pub struct Dino {
     /// tårna och deras höjd i vila (fötterna på marken)
     tar: Vec<(NodeId, f32)>,
     kinder: Vec<Punkt>,
+    #[allow(dead_code)]
     prickar: Vec<Punkt>,
     mun: Vec<Vec3>,
     huvud: NodeId,
@@ -93,12 +95,28 @@ impl Dino {
             .iter().filter_map(|n| inst.find(&farg, n).map(|id| (n.to_string(), id))).collect();
         let a: Value = serde_json::from_str(include_str!("../../ansikte.json")).expect("ansikte.json");
         let las = |k: &str| -> Vec<Punkt> { a[k].as_array().unwrap().iter().filter_map(|p| Some(Punkt {
-            ben: inst.find(&farg, p["ben"].as_str()?)?, p: v3(&p["p"]), n: v3(&p["n"]), r: p["r"].as_f64().unwrap_or(1.) })).collect() };
+            ben: { let n = p["ben"].as_str()?; inst.find(&farg, n).or_else(|| inst.find(&farg, &n.replace("LegR_", "Leg.R_").replace("LegL_", "Leg.L_")))? }, p: v3(&p["p"]), n: v3(&p["n"]), r: p["r"].as_f64().unwrap_or(1.) })).collect() };
         let (ogon, kinder, prickar) = (las("ogon"), las("kinder"), las("prickar"));
         // näsborrarna: punkterna i ansikte.json ligger nästan på mittlinjen; flytta isär åt sidorna (huvudets x) så de blir två
         let mut nos = las("nos");
         if nos.len() == 2 { let c = (nos[0].p + nos[1].p) * 0.5; for (i, n) in nos.iter_mut().enumerate() { n.p = c + vec3(if i == 0 { -0.03 } else { 0.03 }, 0., 0.); } }
         let tar: Vec<(NodeId, f32)> = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().filter_map(|n| inst.find(&farg, n)).map(|id| (id, farg.world_matrix(id).w_axis.y)).collect();
+        // prickarna: små skivor i 3D på benen (inte SVG), så att halsen och kroppen skymmer dem rätt
+        if let Ok(tex) = Texture::decode(include_bytes!("../media/prick.png")) {
+            let tex = std::sync::Arc::new(tex);
+            let skiva = std::sync::Arc::new(Geometry::circle(1., 28));
+            for pk in &prickar {
+                let mut mat = Material::unlit(Rgb::WHITE).transparent(); mat.map = Some(tex.clone()); mat.depth_write = true;
+                let mut nod = Node::mesh(skiva.clone(), mat).named("prick");
+                if let Some(m) = nod.mesh_mut() { m.cast_shadow = false; m.receive_shadow = false; }
+                let n = pk.n.normalize();
+                nod.position = pk.p + n * 0.006;
+                nod.rotation = Quat::from_rotation_arc(Vec3::Z, n);
+                let sk = self_skala(&a) * pk.r as f32;
+                nod.scale = vec3(0.05 * sk, 0.05 * sk, 1.);
+                farg.add_to(pk.ben, nod);
+            }
+        }
         let mun = a["mun"].as_array().unwrap().iter().map(v3).collect();
         let huvud = ben["head"];
         let s = a["skala"].as_f64().unwrap() / 1.9;
@@ -226,11 +244,7 @@ impl Dino {
         let mut ut: Vec<Svgr<'a>> = vec![];
         let varld = |b: NodeId, p: Vec3, n: Vec3| { let m = sc.world_matrix(b); (m.transform_point3(p), m.transform_vector3(n)) };
         let s = self.s;
-        // prickar med kritkorn, kinder mjuka
-        for pk in &self.prickar {
-            let (p, n) = varld(pk.ben, pk.p, pk.n); let y = Yta::ny(cam, p, n, 0.045 * s * pk.r, 0.038 * s * pk.r);
-            if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill="#D63E6E" filter="url(#krita)" />)); }
-        }
+        // prickarna är 3D-skivor (se new), kinderna mjuka här
         for k in &self.kinder {
             let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.07 * s, 0.05 * s);
             if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill="#FF6E87" opacity={0.42 + 0.25 * min.glad} filter="url(#mjuk)" />)); }
