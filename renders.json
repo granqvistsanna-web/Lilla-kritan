@@ -1,14 +1,6 @@
 {
- "at": 1797719193,
+ "at": 1797719195,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797718093,
-   "start": 1797718108,
-   "slut": 1797718131,
-   "kod": 0
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden/aldre/garden-godkand-1812.mp4",
    "vad": "render",
@@ -124,7 +116,10 @@
   {
    "text": "produktion/meshy-prov/da1-triceratops",
    "vad": "render",
-   "koad": 1797719193
+   "koad": 1797719193,
+   "start": 1797719193,
+   "slut": 1797719194,
+   "kod": 0
   }
  ]
 }
