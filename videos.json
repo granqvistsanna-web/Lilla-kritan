@@ -18854,39 +18854,6 @@
   "status": "granska",
   "name": "Mix: Leka med djuren (utkast 2)"
  },
- "101": {
-  "duration": 248.9,
-  "rendered": "2026-12-19 01:50",
-  "file": "avsnitt/101-var-ar-mamma/utkast-1/film/utkast-1.mp4",
-  "status": "granska",
-  "name": "101 Var är mamma? (ny äng ur Sannas två gräsband)",
-  "stills": [
-   {
-    "label": "Referens 5",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-1.jpg"
-   },
-   {
-    "label": "Ny äng: helbild",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-2.jpg"
-   },
-   {
-    "label": "Dinon i gräset",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-3.jpg"
-   },
-   {
-    "label": "Triceratopsen går in",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-4.jpg"
-   },
-   {
-    "label": "Utsikten: berget, vattenfallet, dammen",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-5.jpg"
-   },
-   {
-    "label": "Referens 4",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-6.jpg"
-   }
-  ]
- },
  "102": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/102-1219-0954.mp4",
   "duration": 144.2,
@@ -18894,31 +18861,5 @@
   "file": "avsnitt/102-tittut-i-skogen/storyboard/animatik.mp4",
   "status": "granska",
   "name": "102 Tittut i skogen – animatik"
- },
- "101-familj": {
-  "stills": [
-   {
-    "label": "I rad",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-familj-1219-1024-1.png"
-   },
-   {
-    "label": "Sitter",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-familj-1219-1024-2.png"
-   },
-   {
-    "label": "Sover",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-familj-1219-1024-3.png"
-   },
-   {
-    "label": "På två ben",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-familj-1219-1024-4.png"
-   }
-  ],
-  "rendered": "2026-12-19 10:25 (kodvarianter, Flow-lagren kommer)",
-  "status": "granska",
-  "name": "DA-1 familjen: mamma och två syskon",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-familj-1219-1025.mp4",
-  "duration": 8.5,
-  "file": "assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/familj.mp4"
  }
 }
