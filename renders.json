@@ -1,14 +1,6 @@
 {
- "at": 1797720057,
+ "at": 1797720062,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797718486,
-   "start": 1797718486,
-   "slut": 1797718632,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-outro",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/meshy-prov/da1-triceratops",
    "vad": "förhandsvisning",
    "koad": 1797720055,
-   "start": 1797720055
+   "start": 1797720055,
+   "slut": 1797720062,
+   "kod": 0
   }
  ]
 }
