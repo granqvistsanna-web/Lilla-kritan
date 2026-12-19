@@ -99,5 +99,32 @@ export const RADER = [
   { id: '31', d: 3.0, plats: 'Kritringen', ljud: [[FX('lamm-hihi'), 0.4, 0.5]], ljudtext: 'lamm-hihi',
     bild: '**Kritringen** sluter sig runt lammets ansikte. Sedan prenumerera-kortet och outrot', s: { ring: 1 } },
 ];
+// kamerarörelserna i 3D (kameraprovet, Sanna 19/12: "alla åtta"). Rörelsen går start → slut under raden; stillbilden visar slutet.
+// vy = [x, y, d, { v, dy, mz, fov }] som V() i scen.js: kameran d framför (x, y, mz) i vinkeln v (+ = till höger), dy över målet.
+// [namn, rad, start, slut, vad]. v: + = kameran till höger, dy: höjd över målet, d: avstånd
+export const KAMERA = [
+  ['Kranen ner', '02', [0.3, 1.5, 3.2, { v: -28, dy: 0.55, fov: 36 }], [0.12, 0.38, 1.8, { v: -6, dy: -0.1 }],
+    'Rad 01→02: kameran sjunker ner från kronorna i en båge (−28° → −6°) och landar framför det stora trädet. Mer djup än rakt ner.'],
+  ['Båge runt stammen', '04', [0.42, 0.38, 1.6, { v: -24, dy: -0.08 }], [0.55, 0.38, 1.6, { v: 24, dy: -0.08 }],
+    'Rad 03b→04: när öronen syns till vänster glider kameran runt stammen (−24° → +24°), och lammet dyker upp på andra sidan. Stammen sveper förbi i förgrunden.'],
+  ['Grodperspektiv', '06', [-0.2, 0.26, 1.15, { v: 12, dy: -0.2, fov: 44 }], [-0.2, 0.5, 1.15, { v: 6, dy: -0.32, fov: 44 }],
+    'Rad 06: kameran nere i mossan och tittar upp förbi lammet mot kronan när det piper, och tiltar upp.'],
+  ['Uppför stammen', '07', [0.45, 0.7, 1.4, { v: -14, dy: -0.32 }], [-0.05, 1.82, 1.5, { v: -22, dy: -0.45, mz: 0.2 }],
+    'Rad 07: kameran åker uppför stammen och svänger in mot kronan där fågeln sitter.'],
+  ['Sidled med fågeln', '09', [-0.65, 0.6, 1.7, { v: -16, dy: 0.05, mz: 0.1, fov: 40 }], [0.45, 0.6, 1.7, { v: 16, dy: 0.05, mz: 0.1, fov: 40 }],
+    'Rad 09: kameran åker i sidled med fågeln förbi de tre träden, och de nära träden glider förbi snabbare (parallax).'],
+  ['Genom träden', '10', [-0.3, 0.42, 3.4, { v: 4, dy: 0.02, mz: 0.5, fov: 34 }], [-0.3, 0.42, 1.5, { v: -4, dy: 0.02, mz: 0.5, fov: 34 }],
+    'Rad 10: kameran smyger in mellan de nära stammarna mot lammet som letar, som om vi letar med.'],
+  ['Från sidan', '13', [0.74, 0.35, 1.5, { v: 12, dy: -0.05 }], [0.74, 0.35, 1.3, { v: 38, dy: -0.06 }],
+    'Rad 13: kameran glider åt sidan runt det stora trädet tills svansen och örat syns tydligt.'],
+  ['Lyft till regnbågen', '21', [-0.3, 0.4, 1.5, { v: -14, dy: -0.06, mz: 0.08 }], [-0.4, 1.1, 3.0, { v: 4, dy: -0.5, fov: 38 }],
+    'Rad 21→22: från paraplyet lyfter kameran bakåt och uppåt och svänger in (−14° → +4°) tills regnbågen står över kronorna.'],
+];
+// kamLerp(start, slut, k): vyn en bit k (0–1) in i rörelsen, mjuk i början och slutet (animatiken, grind 6)
+export const kamLerp = (a, b, k) => { const o = {}; for (const n of new Set([...Object.keys(a[3]), ...Object.keys(b[3])])) { const x = a[3][n] ?? (n === 'fov' ? 30 : n === 'dy' ? 0.08 : 0), y = b[3][n] ?? (n === 'fov' ? 30 : n === 'dy' ? 0.08 : 0); o[n] = x + (y - x) * k; }
+  return [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * k).concat([o]); };
+export const STEG = 10, KAMTID = d => Math.min(2.2, 0.6 * d);   // animatiken: rörelsen i 10 steg under radens första 0,6 · d s (högst 2,2 s), sedan slutbilden
+for (const [namn, id, start, slut, vad] of KAMERA) { const r = RADER.find(r => r.id === id); r.kam = { namn, start, slut }; r.s.vy = slut;
+  r.plats += `, kamera: ${namn.toLowerCase()}`; r.bild += `. **Kameran:** ${vad.replace(/^Rad [^:]+: /, '')}`; }
 // arv: varje rad tar det förra lägets värden och ändrar bara sina egna
 for (let i = 0, f = {}; i < RADER.length; i++) { RADER[i].s = f = { ...f, ...RADER[i].s }; }

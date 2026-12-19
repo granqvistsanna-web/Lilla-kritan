@@ -23,7 +23,7 @@ async function lammet(l, t, s = {}) {
   if (nu !== SAKNU) { L.sakIn(G, s.kontur != null ? konturSak(s.kontur) : s.para ? PARASAK : null); SAKNU = nu; }
   let f = L.blanda(l.f || 'glad', l.f || 'glad', 0), p = { ...L.POSE0, ...(l.pose ? L.POSER[l.pose] : {}), ...(l.p || {}) };
   if (l.vink) [f, p] = vink(f, p, 0.6, 1.5, l.vink === 'stor');
-  if (nu) p = { ...p, hall: [0, 1], armar: [p.armar[0], p.armar[1] + 72] };   // paraplyet i högra tassen, armen upp
+  if (nu) p = { ...p, hall: [0, 1], armar: [p.armar[0], p.armar[1] + 95] };   // paraplyet i högra tassen, armen upp
   F.m.position.set(l.x, F.y + (l.y || 0), l.z ?? 0); F.m.rotation.z = l.rot || 0;
   L.rita(G, renaOgon(F.BL, f, t, false), p); scen.updateMatrixWorld(true); await F.textur(t);
 }
@@ -52,7 +52,7 @@ function fageln(f) {
 
 // ---- paraplyet (svampparaplyet, Sanna 2026-12-19 nr 1): en sak i lammets högra tass (riggens sakIn, verktyg/rigg-motor.js), så att det följer armen och står upprätt (folj 0).
 // s.para: 1 = i tassen. s.kontur: k 0–1, konturen som kritan ritar, som en sak på samma plats. PARA: bild, greppet om skaftet och foten (bildens px)
-const PARA = { fil: RQ + 'paraply-skog/cut/paraply-skog', grepp: [350, 575], fot: [350, 663], skala: 1.6, v: -14, duk: [[25, 30], [680, 360]] };   // svampparaplyet (rekvisita/paraply-skog.md)   // v: lutar in över lammets huvud
+const PARA = { fil: RQ + 'paraply-skog/cut/paraply-skog', grepp: [350, 650], fot: [350, 663], skala: 1.6, v: -13, duk: [[25, 30], [680, 360]] };   // svampparaplyet (rekvisita/paraply-skog.md)   // v: lutar in över lammets huvud
 const [PIM, PJ, PHREF] = await Promise.all([bild(PARA.fil + '.png'), fetch(PARA.fil + '-kontur.json').then(r => r.json()), dataUrl(PARA.fil + '.png')]);
 const SVGP = document.createElementNS('http://www.w3.org/2000/svg', 'path'); SVGP.setAttribute('d', PJ.d); $('defs').appendChild(SVGP);   // bara för att mäta konturen, ritas aldrig
 const PLANG = SVGP.getTotalLength();
