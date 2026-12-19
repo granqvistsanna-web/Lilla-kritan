@@ -1,5 +1,5 @@
 {
- "at": 1797680690,
+ "at": 1797680695,
  "jobb": [
   {
    "text": "avsnitt/102-tittut-i-skogen/storyboard/bygg.mjs",
@@ -7,14 +7,6 @@
    "koad": 1797679825,
    "start": 1797679825,
    "slut": 1797679837,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
-   "vad": "render",
-   "koad": 1797679827,
-   "start": 1797679827,
-   "slut": 1797679829,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/fframes-bok/exportera-scen.mjs",
    "vad": "render",
    "koad": 1797680688,
-   "start": 1797680688
+   "start": 1797680688,
+   "slut": 1797680694,
+   "kod": 0
   }
  ]
 }
