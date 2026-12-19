@@ -15491,7 +15491,9 @@
   "file": "produktion/youtube/shorts/gissa/skogen/bi/bi-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Eine Biene (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "publish": "2027-02-15_17:00",
+  "youtube": "https://youtube.com/shorts/UaKjAZzR-Xg"
  },
  "gissa-ekorre-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-ekorre-de-1213-1522.mp4",
