@@ -1,14 +1,6 @@
 {
- "at": 1797718062,
+ "at": 1797718065,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/da1-mamma",
-   "vad": "render",
-   "koad": 1797716593,
-   "start": 1797716593,
-   "slut": 1797716606,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/da1-mamma",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "render",
    "koad": 1797718060,
-   "start": 1797718060
+   "start": 1797718060,
+   "slut": 1797718065,
+   "kod": 0
   }
  ]
 }
