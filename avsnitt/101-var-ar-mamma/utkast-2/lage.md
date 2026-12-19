@@ -10,7 +10,8 @@ Stilen heter **Dis och motljus** och står i [`format/dinoaventyr-bildstil.md`](
 - **Träden** är mycket högre (Sanna: *"make trees much higher"*): lång stam, kronan ryms i helbilden.
 - **Vattenfallet** är putsat (Sanna: *"polish waterfall"*): två steg med klipphylla, tre vita band, strimmor som faller, skum, ringar i dammen, glitter, en glänta framför fallet och en bäck ner mot ängen.
 - **Figurerna** `scen.js` (`RITARE`, `iBild`): alla figurer går samma väg. Tunn pappersvit kant med kritkorn (Sanna: *"reduce the sticker effect"*), ljuskant mot solen, svalare skuggsida, svagt sken bakom och svag line boil (2,5 px, ny brusbild 6 gånger/s).
-- **Hjälten** ritas ur den delade riggen, som i utkast 1 sedan 19/12 (sitter i rad 25–27, framvy när den vänder sig). Familjen och triceratopsen är kvar i den färgade kopian `../utkast-1/dino-docka.js`.
+- **Hjälten** ritas ur den delade riggen, som i utkast 1 sedan 19/12 (sitter i rad 25–27, framvy när den vänder sig). Familjen är kvar i den färgade kopian `../utkast-1/dino-docka.js`.
+- **Triceratopsen** ritas ur sin egen rigg sedan 19/12: `assets/karaktarer/triceratopsen/tri-docka.js` är `gang.html`:s rigg i canvas (samma delar, ansikte och gång). Gången räknas ur sträckan hon gått (`pose.wx`), så fötterna som bär står still på marken även när farten ändras; hon går baklänges i rad 27. Radernas pose-fält: `huvud` (minus = huvudet ner mot marken som i ätandet, −14 = hela vägen), `nick`, `skaka`, `skutt`, `lut`, `svans`, `blick`, `mun`, `tugg`, `blad` (ett blad hänger ur munnen) och `horn` (rad 21: pannhornen vickar för 1 och 2, nosen lyfts för 3). Rad 21:s glimtar ligger på hornen (`Tri.HORN`) och räknas om med kamerans läge när bilden ritas (`glimtVarld`; förut räknades de med förra bildrutans kamera). Höjden `H.tri` 430 är kvar (huvudets topp till fötterna, 1,3 gånger hjälten). Ansiktet putsat 19/12 som hjältens: lite mindre varmt mörkbruna ögon med två glansprickar, en mun som smalnar mot mungiporna och en liten öppen mun med tunga när hon är glad (`mun: 'glad'`). Kontaktark rad 18–40: `kontaktark-tri.jpg`. Snabbfilmen 19/12: QA ren. Täta bilder (6/s) i rad 18, 19, 22, 27, 37 och 38: inget går genom något. **Att titta på:** i rad 37 går hjälten tätt framför triceratopsens bröst (hon är bredare än den gamla dockan), och hon har samma blå som syskonet s3 i den gamla dockan (hue 208).
 - **Stildokumentet** `format/dinoaventyr-bildstil.md` (158 rader), länkat från `format/README.md` och `format/kritans-dinoaventyr.md`.
 - **Rad 41–42** (ropet vid vattenfallet) har en långsam inåkning mot berget (`KAM41`).
 
@@ -27,6 +28,8 @@ Stilen heter **Dis och motljus** och står i [`format/dinoaventyr-bildstil.md`](
 - **Kartans dino** (`DINO_DATA`) ritas med den gamla dockan, inte hjälteriggen.
 - **Närbilder** förstorar grästuvorna 3–4 gånger. Kontrollera att de inte ser suddiga ut.
 - **Öppningen** har mamma på 48 % av bildhöjden vid zoom 1 (regeln säger 40 % ± 5). Familjen är olika stor, så en av dem hamnar alltid utanför.
+- **Triceratopsen i rad 20–21:** detaljbilden (zoom 2,7) skär av pannhornens spetsar, så glimtarna för 1 och 2 sitter på hornens nedre del. Vill Sanna se hela hornen när de räknas behöver kameran i rad 20–21 gå lite längre ut eller högre upp.
+- **Triceratopsen är himmelsblå** sedan 19/12 (Sanna valde blå bland fyra förslag). Delarna i `cut/` är omfärgade och har 4 px vit kant i riggen (förut 10), ungefär lika tunn som hjältens.
 - **Hjälten och syskonen** har olika ögon (hjälteriggen har blanka ögon, kopian enkla). Det är samma i utkast 1.
 
 ## Kameraplanen (inlagd 19/12)

@@ -5,6 +5,7 @@
 import { ladda, figur, rita, huvudPos, HOJD, FOT } from '../utkast-1/dino-docka.js';
 import { RADER } from '../storyboard/rader.mjs';
 import { byggVarld, kam, lag, G, duk } from './varld.js';
+import * as Tri from '../../../assets/karaktarer/triceratopsen/tri-docka.js';
 
 const ARG = new URLSearchParams(location.search), Q = +(ARG.get('q') || 1);
 const CV = document.getElementById('bild'); CV.width = 1920 * Q; CV.height = 1080 * Q; CV.style.width = CV.width + 'px';
@@ -31,11 +32,10 @@ const FIG = {
   s1: figur({ hue: 46, matt: 1.05, ljus: 0.1, fro: 0.6 }),
   s2: figur({ hue: 176, matt: 0.62, ljus: 0.05, fro: 2.1 }),
   s3: figur({ hue: 208, matt: 0.75, ljus: 0.08, fro: 2.9 }),
-  tri: figur({ hue: 24, matt: 0.95, ljus: 0.02, horn: true, fro: 1.7 }),
 };
 const H = { dinon: 330, mamma: 520, s1: 225, s2: 215, s3: 220, tri: 430 };
 // Hjälten ur den delade riggen (dino-docka.js: sitta, uttryck, gång; framvyn dino-fram.js när huvudet vrids mot oss).
-// Familjen och triceratopsen är kvar i den färgade kopian (./dino-docka.js). Radernas pose-fält översätts här.
+// Familjen är kvar i den färgade kopian (./dino-docka.js). Triceratopsen ur sin egen rigg (tri-docka.js). Radernas pose-fält översätts här.
 const RIGG = '/assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/';
 const [DOCKA, FRAMVY] = await Promise.all([DinoDocka.ladda(RIGG), DinoFram.ladda(RIGG + 'framvy/')]);
 const { blanda: bl, pose: dp, POSER, ss: dss } = DinoDocka, STEG = 34 / (0.6 * 0.95);
@@ -60,6 +60,11 @@ function hjalte(ctx, p, T, x, y, h, spegel) {
   ctx.restore();
 }
 const FOTTER = [-133, -48, 56, 122].map(v => v / HOJD);   // fötternas x från figurens mitt, delat med höjden (dockan tittar åt vänster)
+// Triceratopsen ur sin egen rigg (karaktarer/triceratopsen.md, 19/12): gången räknas ur sträckan hon gått (pose.wx), hornen räknas i rad 21.
+const TRI = await Tri.ladda(), FOTTER_TRI = [386, 452, 608, 674].map(v => (v - Tri.FOT[0]) / Tri.HOJD);
+function triceratops(c, p, T, x, y, h, spegel) {
+  const k = h / Tri.HOJD; c.save(); c.translate(x, y - (p.skutt || 0)); c.rotate((p.lut || 0) * PI / 180); c.scale(spegel ? -k : k, k); c.translate(-Tri.FOT[0], -Tri.FOT[1]);
+  TRI.rita(c, { ...p, k: h / lag(1).z / Tri.HOJD, spegel }, T); c.restore(); }
 
 // ---- sakerna ----
 const BLD = {};
@@ -84,7 +89,7 @@ const TOM = duk(4, 4).getContext('2d');
 const docka = n => (c, pose, T, x, y, h, spegel) => { const f = FIG[n], k = h / HOJD, pad = Math.ceil(Math.max(2, 8 * k) + 4), W = Math.ceil(820 * k) + 2 * pad, Hh = Math.ceil(740 * k) + 2 * pad;
   rita(TOM, f, pose, T, 0, 0, h, spegel);   // dockan ritar sig i sin egen buffert (buf.F, utan kant)
   c.save(); c.translate(x, y - (pose.skutt || 0)); c.rotate((pose.lut || 0) * PI / 180); if (spegel) c.scale(-1, 1); c.drawImage(f.buf.F, 0, 0, W, Hh, -(FOT[0] - 280) * k - pad, -FOT[1] * k - pad, W, Hh); c.restore(); };
-const RITARE = { dinon: hjalte, mamma: docka('mamma'), s1: docka('s1'), s2: docka('s2'), s3: docka('s3'), tri: docka('tri') };
+const RITARE = { dinon: hjalte, mamma: docka('mamma'), s1: docka('s1'), s2: docka('s2'), s3: docka('s3'), tri: triceratops };
 const [FB, RB, EB, MB] = [0, 1, 2, 3].map(() => duk(CV.width, CV.height)), [fb, rb, eb, mb] = [FB, RB, EB, MB].map(c => c.getContext('2d'));
 const KORN = (() => { const c = duk(256, 256), x = c.getContext('2d'); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;   // kritkorn: korta sneda streck, samma varje gång
   x.lineCap = 'round'; for (let i = 0; i < 2600; i++) { const a = r() * 256, b = r() * 256, l = 1 + 5 * r() * r(); x.strokeStyle = `rgba(0,0,0,${0.25 + 0.75 * r()})`; x.lineWidth = 0.7 + 1.1 * r(); x.beginPath(); x.moveTo(a, b); x.lineTo(a + l, b - l * 0.7); x.stroke(); }
@@ -113,10 +118,10 @@ function iBild(rita_, x, y, h) {   // x, y = fötterna och h = höjden i bild (1
   X.globalAlpha = 1; X.filter = 'url(#boil)'; X.drawImage(RB, ...R, ...R); X.restore();
 }
 const paMark = f => (f.y ?? G) >= G - 1 && !f.ingenSkugga;
-const skuggaFig = f => { const h = f.h || H[f.f]; if (paMark(f)) V.skugga(f.x, h, { lyft: f.pose?.skutt || 0, fotter: FOTTER.map(v => v * h * (f.spegel ? -1 : 1)) }); };
+const skuggaFig = f => { const h = f.h || H[f.f]; if (paMark(f)) V.skugga(f.x, h, { lyft: f.pose?.skutt || 0, fotter: (f.f === 'tri' ? FOTTER_TRI : FOTTER).map(v => v * h * (f.spegel ? -1 : 1)) }); };
 function ritaFig(f, T) {
   const l = lag(1), h = (f.h || H[f.f]) * l.z, x = l.X(f.x), y = l.Y(f.y ?? G), pose = f.pose || {};
-  iBild(c => RITARE[f.f](c, pose, T, x, y, h, !!f.spegel), x, y, h);
+  iBild(c => RITARE[f.f](c, { ...pose, wx: f.x }, T, x, y, h, !!f.spegel), x, y, h);
 }
 function ritaSten(n, s, T) {   // s = { x, f (fyllnad 0–1), d } – fylls inifrån när kritan ritat konturen
   const l = lag(1), b = BLD[n], h = STEN[n].h * l.z * (b.height / (b.height - 30)), w = h * b.width / b.height, x = l.X(s.x), y = l.Y(G + 6);
@@ -132,8 +137,8 @@ function trollslanda(x, y, s, T, spegel) {   // kroppen och två vingar som slå
   V.glimt(sx + (spegel ? -1 : 1) * w * 0.02, sy - w * 0.26, w * 0.3, Math.max(0, Math.sin(T * 2.6)) ** 6);
 }
 const glimt = V.glimt;
-// en punkt i en figurs lager (lagrets px) i världen
-const lagerPos = (f, lx, ly) => { const k = (f.h || H[f.f]) / HOJD; return [f.x + (lx - FOT[0]) * k * (f.spegel ? -1 : 1), (f.y ?? G) + (ly - FOT[1]) * k - (f.pose?.skutt || 0)]; };
+// en punkt i triceratopsens rigg (riggens px) i världen
+const triPos = (f, [rx, ry]) => { const k = (f.h || H.tri) / Tri.HOJD; return [f.x + (rx - Tri.FOT[0]) * k * (f.spegel ? -1 : 1), (f.y ?? G) + (ry - Tri.FOT[1]) * k - (f.pose?.skutt || 0)]; };
 const varld = ([wx, wy]) => { const l = lag(1); return [l.X(wx), l.Y(wy)]; };
 
 // ---- titeln i himlen (rad 01) ----
@@ -268,7 +273,7 @@ const ROW = {
   '21': u => { const h = [0.3, 1.2, 2.0].map(t => bump(u, t, 0.4) + bump(u, 2.8, 0.45));
     const T_ = tri(TX, { huvud: 3, horn: h, mun: 'glad' }); return { cam: TRI_D, orm: 'hog', fig: [dino(440, { huvud: 10, stora: 1 }), T_],
       raknare: u < 0.3 ? 0 : u < 1.2 ? 1 : u < 2.0 ? 2 : 3, raknStuds: bump(u, 0.3, 0.3) + bump(u, 1.2, 0.3) + bump(u, 2.0, 0.3) + bump(u, 2.8, 0.4),
-      glimtar: [[418, 50, 0.3], [488, 62, 1.2], [330, 140, 2.0]].map(([lx, ly, t]) => [...lagerPos(T_, lx, ly), 80, hall(u, t, t + 0.5, 0.1) + hall(u, 2.8, 3.5, 0.15)]) }; },
+      glimtVarld: [[Tri.HORN[0], 0.3], [Tri.HORN[1], 1.2], [Tri.HORN[2], 2.0]].map(([p, t]) => [...triPos(T_, p), 80, hall(u, t, t + 0.5, 0.1) + hall(u, 2.8, 3.5, 0.15)]) }; },
   '22': u => ({ cam: { x: 740, y: 600, z: 1.25 }, orm: 'hog', fig: [
     dino(440, { huvud: kf(u, [[0.9, 10], [1.3, -8], [1.6, 2]]), tugg: u > 1.5 ? 1 : 0, blad: u > 1.4 }),
     tri(TX, { huvud: kf(u, [[0.1, 3], [0.5, -14], [0.9, 2]]), tugg: u > 0.8 ? 1 : 0, blad: u > 0.6 })] }),
@@ -348,6 +353,7 @@ window.bild = async T => {
   if (r.t < START['09']) stor(1640, 660, 1);
   V.rad('fram', T); V.fron(T); if (s.fg !== false) V.forgrund(T, { dx: FGDX[r.id], ...s.fg });
   for (const g of s.glimtar || []) glimt(g[0], g[1], g[2] * kam.z, g[3]);
+  for (const g of s.glimtVarld || []) glimt(...varld(g), g[2] * kam.z, g[3]);   // i världen: räknas om när kameran är satt
   if (s.blad !== undefined) V.blad(s.blad);
   if (s.titel !== undefined) titel(s.titel);
   return yta(s, T, r, u);
