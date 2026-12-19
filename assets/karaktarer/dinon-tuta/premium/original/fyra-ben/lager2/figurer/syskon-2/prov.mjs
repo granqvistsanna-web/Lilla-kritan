@@ -7,7 +7,7 @@ const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/s
 const dir = new URL('.', import.meta.url).pathname, FPS = 30, [lage = 'ark', a1, a2] = process.argv.slice(2);
 const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage({ viewport: { width: 1600, height: 900 } });
 p.on('pageerror', e => console.error(e)); p.on('console', m => { if (!m.text().includes('ERR_FILE_NOT_FOUND')) console.log(m.text()); });
-await p.goto('file://' + dir + 'prov.html?render' + (process.env.KOD ? '&kod' : '') + (lage === 'ark' ? '&ark' : lage === 'stor' ? '&stor=' + a1 + '&t=' + a2 : '')); await p.waitForFunction(() => window.klar);
+await p.goto('file://' + dir + 'prov.html?render' + (process.env.KOD ? '&kod' : '') + (lage === 'ark' ? '&ark' : lage === 'stor' ? '&stor=' + a1 + '&t=' + a2 + (process.env.EXTRA ? '&extra=' + encodeURIComponent(process.env.EXTRA) : '') : '')); await p.waitForFunction(() => window.klar);
 const c = await p.$('#c');
 if (lage === 'stor') { await p.evaluate(() => rita(0)); await c.screenshot({ path: dir + 'stor-' + a1 + '.png' }); }
 else if (lage === 'ark') { await p.evaluate(() => rita(0)); await c.screenshot({ path: dir + (a1 || 'ark') + '.png' }); }

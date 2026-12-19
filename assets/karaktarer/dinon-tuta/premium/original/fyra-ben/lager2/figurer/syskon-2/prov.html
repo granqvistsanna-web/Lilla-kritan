@@ -17,7 +17,7 @@ function rita(t) {
   c.fillStyle = '#dfe9d3'; c.fillRect(0, 0, 1600, 900);
   if (q.has('stor')) {   // en pose stor: ?stor=sitta&t=2.6
     const tt = +(q.get('t') || 0); c.fillStyle = '#a9c79a'; c.fillRect(0, MARK, 1600, 100);
-    c.save(); c.translate(860, MARK); c.scale(1.25, 1.25); c.translate(-660, -676); d.rita(c, D.pose(q.get('stor'), tt), { t: tt }); c.restore(); return; }
+    c.save(); c.translate(860, MARK); c.scale(1.25, 1.25); c.translate(-660, -676); d.rita(c, { ...D.pose(q.get('stor'), tt), ...JSON.parse(q.get('extra') || '{}') }, { t: tt }); c.restore(); return; }   // &extra={...} provar lägen
   if (q.has('ark')) {   // 4 × 3 rutor
     for (let i = 0; i < POSER.length; i++) { const [n, tt] = POSER[i], cx = (i % 4) * 400, cy = Math.floor(i / 4) * 300, k = 0.36;
       c.save(); c.beginPath(); c.rect(cx, cy, 400, 300); c.clip(); c.fillStyle = '#a9c79a'; c.fillRect(cx, cy + 262, 400, 40);
@@ -29,8 +29,8 @@ function rita(t) {
   const st = { ...D.pose('sta', t), gang: g, tempo, stegL: F.stegL, fas: gatt(t) * tempo };
   st.svans += 3 * g * Math.sin(2 * PI * st.fas);
   c.fillStyle = '#a9c79a'; c.fillRect(0, MARK, 1600, 100); c.fillStyle = '#93b886';
-  const sx = (gatt(t) * V * 2 * k) % 180;   // marken rullar förbi
-  for (let x = -180; x < 1800; x += 180) { c.beginPath(); c.ellipse(x - sx, 850, 14, 4, 0, 0, 2 * PI); c.fill(); c.beginPath(); c.ellipse(x + 90 - sx, 885, 12, 4, 0, 0, 2 * PI); c.fill(); }
+  const sx = (gatt(t) * V * 2 * k) % 180;   // marken rullar bakåt (åt höger, mot svansen), lika fort som fötterna
+  for (let x = -180; x < 1800; x += 180) { c.beginPath(); c.ellipse(x + sx, 850, 14, 4, 0, 0, 2 * PI); c.fill(); c.beginPath(); c.ellipse(x + 90 + sx, 885, 12, 4, 0, 0, 2 * PI); c.fill(); }
   c.save(); c.translate(820, MARK); c.scale(k, k); c.translate(-660, -676); d.rita(c, st, { t }); c.restore();
 }
 (async () => {
