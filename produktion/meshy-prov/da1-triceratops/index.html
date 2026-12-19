@@ -166,7 +166,7 @@ if (q.get('mun')) {
   const mitt = mh ? [ut(mh.point, mh.face.normal.clone().transformDirection(mh.object.matrixWorld))] : [];
   const kurva = new THREE.CatmullRomCurve3([...sida, ...mitt, ...spegel]);
   if (BEN.head) EXPORT.mun = kurva.getPoints(24).map(v => lokal(BEN.head, v, new THREE.Vector3(0, 1, 0)).p);
-  const mun = new THREE.Mesh(new THREE.TubeGeometry(kurva, 120, 0.0075 * st.y / 1.9, 8), new THREE.MeshBasicMaterial({ color: 0x4a2660 }));
+  const mun = new THREE.Mesh(new THREE.TubeGeometry(kurva, 120, 0.0075 * st.y / 1.9, 8), new THREE.MeshBasicMaterial({ color: q.has("munfarg") ? +("0x" + q.get("munfarg")) : 0x4a2660 }));
   scen.add(mun); if (BEN.head) BEN.head.attach(mun);
 }
 // platta dekaler (kinder, prickar): en skiva på ytan, speglad till andra sidan, fäst på det ben som styr punkten mest

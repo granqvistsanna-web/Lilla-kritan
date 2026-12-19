@@ -11,6 +11,8 @@ Gästen i 101 Var är mamma, gjord efter `format/3d-dinor.md` som den rosa dinon
 - `index.html`: three.js-provet, kopierat från mammans, med mörkblå kontur `#2c5a86`. `?rigg` visar `triceratops3-rigg.glb`. `?benprov` känner igen triceratopsens bennamn.
 - `stills/` (inte i git): `rigg-vila.jpg`, `benprov.jpg` (lagad rigg), `benprov-meshyrigg.jpg`, `narbild.jpg`. Benen svingas och magen står still i båda riggarna.
 
-Kvar: 2D-ansiktet (ögon, kinder, mun i texturens bildpunkter), konturens färg och tjocklek mot ängen, gången (Meshys Dog-Walk eller den egna IK-gången), storleken mot dinon (1,35 gånger dinons höjd).
+- **2D-ansiktet** (19/12, väntar på Sannas godkännande): `?rigg&ogonstorlek=1.15&ogon=[[0.2917,0.095]]&mun=[[1255,655],[1290,668],[1325,664]]&kinder=[[1195,595,1.35]]&munfarg=243a5a`. Ögonen nära noshornet och nära varandra, en rosa kind, leende under noshornet i mörkblått (`?munfarg`, ny i provet; mamman har lila `4a2660`). Inga näsborrar, som 2D-figuren. `stills/ansikte.jpg`: trekvart till vänster, profil till höger. **I ren profil syns varken ögon eller mun** (de sitter fram på ansiktet), och kragen är en tunn skiva från sidan. Visa henne i trekvart eller vrid huvudet mot kameran, som dinon.
+
+Kvar: `?export` till `ansikte.json` för fframes, konturens färg och tjocklek mot ängen, gången (Meshys Dog-Walk eller den egna IK-gången), storleken mot dinon (1,35 gånger dinons höjd).
 
 Krediter: 30 (modell) + 5 (ommesh) + 1 (koll) + 5 (rigg) = 41, plus 30 för den kasserade modellen med långa ben = 71.
