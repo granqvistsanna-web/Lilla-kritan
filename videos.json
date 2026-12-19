@@ -17727,7 +17727,8 @@
   "duration": 322.4,
   "rendered": "2026-12-18 03:17 (Tysk film klar: QA ren, ljudkoll 0 fel (9 gula att lyssna på i de/granskning.html), −14,3 LUFS, topp −2,0 dBFS)",
   "file": "avsnitt/068-musen-och-moroten-i-boken/film/avsnitt-068-de.mp4",
-  "approved": 1797574864653
+  "approved": 1797574864653,
+  "final": true
  },
  "069-de": {
   "name": "069 Räven och äpplena i boken (tyska)",
@@ -17979,7 +17980,8 @@
   "duration": 263.6,
   "rendered": "2026-12-18 03:26 (Tyska, Mama (v4). Ljudkoll: 0 röda; 16 och 42 omtagna. −14,1 LUFS)",
   "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-de.mp4",
-  "approved": 1797574861686
+  "approved": 1797574861686,
+  "final": true
  },
  "christmas-stories-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/christmas-stories-en-1215-1526.mp4",
@@ -18310,7 +18312,7 @@
   "duration": 15.0,
   "rendered": "2026-12-17 20:34 (utan bokkanter: en hel sömlös scen, kullarna korsar inte varandra längre (blinket vid 0:02))",
   "file": "produktion/three-rum/popupbok/kedja-prov/kedja-prov.mp4",
-  "status": "klar",
+  "status": "arkiv",
   "name": "Kedjereaktion i boken (prov)",
   "approved": 1797538849277
  },
@@ -18776,16 +18778,20 @@
   "duration": 613.6,
   "rendered": "2026-12-18 18:56 (anka, bi och tåg ombyggda i Rust med v2-bilder (biet orange med bruna ränder, tåget i fyra färger))",
   "file": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande.mp4",
-  "status": "granska",
-  "name": "Gissa ljudet: djur och fordon"
+  "status": "klar",
+  "name": "Gissa ljudet: djur och fordon",
+  "final": true,
+  "approved": 1797719265191
  },
  "MIX-gissa-ljudet-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-en-1218-1856.mp4",
   "duration": 683.6,
   "rendered": "2026-12-18 18:56 (duck, bee and train rebuilt in Rust with v2 images)",
   "file": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4",
-  "status": "granska",
-  "name": "Guess the Animal Sound (engelska)"
+  "status": "klar",
+  "name": "Guess the Animal Sound (engelska)",
+  "final": true,
+  "approved": 1797719265191
  },
  "JP-short-087-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-087-1-staende-1218-0758.mp4",
@@ -18846,7 +18852,7 @@
   "duration": 196.7,
   "rendered": "2026-12-18 10:36 (2026-12-18: kaninen skarp och i three.js-färgerna (three.js till vänster, fframes till höger, 2 min))",
   "file": "avsnitt/072-kaninen-och-isen-i-boken/fframes/film/jamforelse-threejs-fframes.mp4",
-  "status": "klar",
+  "status": "arkiv",
   "name": "072 Kaninen och isen i boken, three.js mot fframes",
   "approved": 1797593530261
  },
@@ -18863,7 +18869,7 @@
   "duration": 7.0,
   "rendered": "2026-12-19 11:38 (mättare färger och lite mörkare i hela filmen (som 097))",
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/fframes/prov/sandlada-3-35.mp4",
-  "status": "granska",
+  "status": "arkiv",
   "name": "091 Sandlådan 3:35–3:42"
  },
  "MIX-leka": {
@@ -18879,8 +18885,10 @@
   "duration": 144.2,
   "rendered": "2026-12-19 09:54 (Svampparaplyet i lammets tass, regnbågsbilderna med mindre träd till vänster (19/12))",
   "file": "avsnitt/102-tittut-i-skogen/storyboard/animatik.mp4",
-  "status": "granska",
-  "name": "102 Tittut i skogen – animatik"
+  "status": "klar",
+  "name": "102 Tittut i skogen – animatik",
+  "final": false,
+  "approved": 1797719265191
  },
  "101-mat-i-tradet": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-mat-i-tradet-1219-2325.mp4",
