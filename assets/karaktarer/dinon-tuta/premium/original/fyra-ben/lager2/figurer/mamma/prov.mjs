@@ -7,6 +7,7 @@ p.on('pageerror', e => console.error(e)); p.on('console', m => { if (!m.text().i
 await p.goto('file://' + dir + 'prov.html' + (lage === 'ark' ? '?ark' : '')); await p.waitForFunction(() => window.klar);
 const c = await p.$('#c');
 if (lage === 'nara') { await p.goto('file://' + dir + 'prov.html?nara&' + process.argv[3]); await p.waitForFunction(() => window.klar); await (await p.$('#c')).screenshot({ path: dir + 'prov-rigg/nara-' + process.argv[3].replace(/[^a-z0-9.]+/g, '-') + '.png' }); }
+else if (lage === 'uttryck') { await p.goto('file://' + dir + 'prov.html?uttryck'); await p.waitForFunction(() => window.klar); await (await p.$('#c')).screenshot({ path: dir + 'prov-rigg/uttryck.png' }); }
 else if (lage === 'ark') await c.screenshot({ path: dir + 'prov-rigg/ark.png' });
 else { const L = await p.evaluate(() => LANGD), ut = dir + 'prov-rigg/gang.mp4';
   const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-loglevel', 'error', ut], { stdio: ['pipe', 'ignore', 'inherit'] });

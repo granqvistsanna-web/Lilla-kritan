@@ -7,10 +7,13 @@ from PIL import Image
 from scipy import ndimage
 sys.path.insert(0, '..'); from klipp import rgba, lagg, kontur
 FIL, S, FRAN, TILL = 'original/kropp-utan-hals-sanna.jpg', 0.72, (219, 892), (460, 614)
+TON = np.array([190 / 177, 148 / 133, 204 / 196])   # kroppens lila mot huvudets och svansens medel
 a = np.asarray(Image.open(FIL).convert('RGB')); ai = a.astype(int)
 m = ndimage.binary_fill_holes(ai.min(2) < 238); m = ndimage.binary_opening(m, iterations=2)
 l, n = ndimage.label(m); m = l == (np.argmax(ndimage.sum(m, l, range(1, n + 1))) + 1)
-kropp = lagg(rgba(a, m), S, FRAN, TILL); Image.fromarray(kropp).save('kropp.png')
+lyft_ = rgba(a, m).astype(float); fa = lyft_[..., :3]; mat = (fa.max(2) - fa.min(2)) > 40
+fa[mat] = np.clip(fa[mat] * TON, 0, 255); lyft_[..., :3] = fa   # samma lila som huvudet och svansen (Sanna 19/12: "more seamless")
+kropp = lagg(lyft_.astype(np.uint8), S, FRAN, TILL); Image.fromarray(kropp).save('kropp.png')
 km = kropp[..., 3] > 128; xs = np.nonzero(km.any(0))[0]
 mage = [[int(x), int(np.nonzero(km[:, x])[0].max()) - 6] for x in range(xs.min(), xs.max(), 8)]
 xr = int(xs.max()); yr = int(np.mean(np.nonzero(km[:, xr - 2])[0]))
