@@ -13,6 +13,12 @@ const CV = document.getElementById('bild'); CV.width = 1920; CV.height = 1080; C
 const X = CV.getContext('2d');
 const PI = Math.PI;
 const img = s => new Promise((r, e) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => e(new Error(s)); i.src = s; });
+// Sannas Flow-bilder (19/12): grottans vägg och insida, äggen; boet är jordboet ur 099 (rekvisita/dinobo.md, dinobo-4 utan vit kant). saker/klipp.py
+const SAK = '/produktion/da1-scenskiss/saker/';
+const [VAGG, OPPN, INSIDA, BO, ...AGG] = await Promise.all([SAK + 'grotta-vagg.png', SAK + 'grotta-oppning.png', SAK + 'original/insida-sanna-1.jpg',
+  '/assets/rekvisita/dinobo/original/dinobo-4-klipp.png', SAK + 'agg-1.png', SAK + 'agg-2.png', SAK + 'agg-3.png'].map(img));
+const BOFRAM = (() => { const c = duk(BO.width, BO.height), x = c.getContext('2d'); x.drawImage(BO, 0, 0); x.globalCompositeOperation = 'destination-out';   // boets främre kant: allt utanför gropen och under dess mitt
+  x.fillRect(0, 0, BO.width, 345); x.beginPath(); x.ellipse(1160, 345, 690, 190, 0, 0, 2 * Math.PI); x.fill(); return c; })();
 const hash = (i, k = 0) => { let h = Math.imul(Math.round(i) ^ Math.imul(k + 1, 0x9E3779B1), 0x85EBCA6B); h ^= h >>> 15; h = Math.imul(h, 0xC2B2AE35); h ^= h >>> 13; h = Math.imul(h, 0x27D4EB2F); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
 const brus = (x, k = 0) => { const i = Math.floor(x); return lerp(hash(i, k), hash(i + 1, k), mjuk(x - i)); };
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -259,27 +265,25 @@ const SCENER = {
   } },
   // 4 Grottan: en rund öppning i en lila klippa, varmt ljus inifrån där solen faller genom ett hål i taket. Inte mörk: ljusare inne än i dörren
   4: { namn: 'Grottan med ljus inifrån', bild(T) {
-    const s = { kam: { x: 760, y: 540, z: 1 }, orm: 'lag', hal: halI(0.9, 930, 1580), fig: [{ f: 'dinon', x: 610, spegel: true, pose: { huvud: 4, blick: [1, 0], stora: 1, mun: 'le' } }] };
-    const MUN = [1250, 908, 300, 450];   // öppningen: mitt x, golv y, halv bredd, höjd
+    const s = { kam: { x: 760, y: 540, z: 1 }, orm: 'lag', hal: halI(0.9, 1130, 1600), fig: [{ f: 'dinon', x: 610, spegel: true, pose: { huvud: 4, blick: [1, 0], stora: 1, mun: 'le' } }] };
+    // klippväggen (saker/grotta-vagg.png) med fötterna i (GX, GY), insidan syns bara genom öppningen; ljuset inne ritas i kod
+    const k = 0.9, GX = 1360, GY = 935, x0 = GX - 574 * k, y0 = GY - 848 * k, [o0, o1, o2, o3] = [376, 422, 782, 823].map((v, i) => (i % 2 ? y0 : x0) + v * k);
     ang(T, s, { fore: () => {
-      const berg = new Path2D(); berg.moveTo(720, 1100); berg.bezierCurveTo(700, 820, 760, 560, 940, 400); berg.bezierCurveTo(1100, 250, 1300, 150, 1560, 140); berg.bezierCurveTo(1760, 132, 1900, 180, 1960, 220); berg.lineTo(1960, 1100); berg.closePath();
-      X.save(); X.filter = 'blur(40px)'; X.fillStyle = ha(P.dis, 0.9); X.fill(berg); X.restore();
-      klippa(berg, ['#E9D8DA', '#BFA8C6'], { bx0: 800, bx1: 1900 });
-      X.save(); X.clip(berg); X.filter = 'blur(30px)'; X.fillStyle = ha('#9C86B8', 0.35); X.beginPath(); X.ellipse(1760, 600, 260, 520, 0.2, 0, 2 * PI); X.fill();
-      X.fillStyle = ha('#FFFFFF', 0.28); X.beginPath(); X.ellipse(980, 520, 200, 260, 0.5, 0, 2 * PI); X.fill(); X.restore();
-      for (const [x, y, rx, ry] of [[860, 905, 120, 70], [1580, 915, 160, 85]]) { const p = new Path2D(); p.ellipse(x, y, rx, ry, 0, PI, 2 * PI); p.closePath(); klippa(p, ['#E6D4D6', '#C2ADC6'], { bx0: x - rx, bx1: x + rx }); }
-      const [mx, my, mw, mh] = MUN, mun = new Path2D(); mun.moveTo(mx - mw, my); mun.bezierCurveTo(mx - mw, my - mh * 0.8, mx - mw * 0.55, my - mh, mx, my - mh); mun.bezierCurveTo(mx + mw * 0.55, my - mh, mx + mw, my - mh * 0.8, mx + mw, my); mun.closePath();
-      X.save(); X.filter = 'blur(14px)'; X.strokeStyle = ha('#8E78A6', 0.45); X.lineWidth = 46; X.stroke(mun); X.restore();
-      const ig = X.createRadialGradient(mx + 30, my - mh * 0.35, 20, mx, my - mh * 0.4, mw * 1.25); ig.addColorStop(0, '#FFF3CC'); ig.addColorStop(0.4, '#F9D69A'); ig.addColorStop(0.8, '#E2AE88'); ig.addColorStop(1, '#C99A94'); X.fillStyle = ig; X.fill(mun);
-      X.save(); X.clip(mun);
-      X.fillStyle = ha('#E3B48C', 0.7); X.beginPath(); X.ellipse(mx + 90, my - mh * 0.62, mw * 0.55, mh * 0.42, 0, 0, 2 * PI); X.fill();   // bakväggen, mjukt rundad
-      const sh = X.createLinearGradient(mx + 170, my - mh, mx - 60, my); sh.addColorStop(0, 'rgba(255,250,225,0.95)'); sh.addColorStop(1, 'rgba(255,240,190,0.15)');
-      X.fillStyle = sh; X.beginPath(); X.moveTo(mx + 110, my - mh); X.lineTo(mx + 230, my - mh); X.lineTo(mx + 40, my); X.lineTo(mx - 150, my); X.closePath(); X.save(); X.filter = 'blur(14px)'; X.globalCompositeOperation = 'screen'; X.fill(); X.restore();
-      rund(mx - 40, my - 6, 220, '#FFF6D2', 1, 0.2);
-      [[mx - 60, my - 180], [mx + 140, my - 300], [mx - 160, my - 280], [mx + 30, my - 120]].forEach(([x, y], i) => stjarna(x, y, 9 + 4 * (i % 2), 0.55 + 0.4 * Math.max(0, Math.sin(T * 2.2 + i * 1.8))));
-      X.restore();
-      X.save(); X.globalCompositeOperation = 'screen'; rund(mx - 140, my + 20, 380, '#FFE1A0', 0.55, 0.25); X.restore();   // ljuset som rinner ut på marken
-      for (const [dx, h, i] of [[-200, 110, 0], [-90, 80, 1], [150, 100, 2]]) { X.save(); X.translate(mx + dx, my - mh * (1 - 0.75 * (Math.abs(dx) / mw) ** 2) - 34); X.scale(1, -1); X.rotate(0.05 * Math.sin(T + i)); tuvaVid('mitt', i, 0, 0, h); X.restore(); }   // gröna blad hänger över öppningen
+      X.save(); X.filter = 'blur(40px)'; X.fillStyle = ha(P.dis, 0.6); X.beginPath(); X.ellipse(GX, GY - 380, 560, 420, 0, 0, 2 * PI); X.fill(); X.restore();
+      const ib = duk(1920, 1080), ix = ib.getContext('2d'), iw = 1.25 * (o2 - o0), ih = iw * INSIDA.height / INSIDA.width, icx = (o0 + o2) / 2, iy = o3 + 30 - ih;
+      ix.drawImage(INSIDA, icx - iw / 2, iy, iw, ih);
+      const hx = icx, hy = iy + ih * 0.1;   // hålet i taket
+      ix.globalCompositeOperation = 'soft-light'; ix.fillStyle = 'rgba(255,200,120,0.55)'; ix.fillRect(0, 0, 1920, 1080);   // varmt inne
+      ix.globalCompositeOperation = 'screen'; ix.filter = 'blur(16px)';
+      const sh = ix.createLinearGradient(hx, hy, hx - 60, o3); sh.addColorStop(0, 'rgba(255,248,220,0.85)'); sh.addColorStop(1, 'rgba(255,232,180,0.2)');
+      ix.fillStyle = sh; ix.beginPath(); ix.moveTo(hx - 50, hy); ix.lineTo(hx + 50, hy); ix.lineTo(hx + 40, o3 - 20); ix.lineTo(hx - 150, o3 - 20); ix.closePath(); ix.fill(); ix.filter = 'none';
+      const pool = ix.createRadialGradient(hx - 50, o3 - 40, 0, hx - 50, o3 - 40, 170); pool.addColorStop(0, 'rgba(255,240,200,0.8)'); pool.addColorStop(1, 'rgba(255,240,200,0)');
+      ix.save(); ix.translate(0, (o3 - 40) * 0.65); ix.scale(1, 0.35); ix.fillStyle = pool; ix.fillRect(0, 0, 1920, 3200); ix.restore();
+      ix.globalCompositeOperation = 'destination-in'; ix.drawImage(OPPN, x0, y0, OPPN.width * k, OPPN.height * k);
+      X.drawImage(ib, 0, 0);
+      [[hx - 70, hy + 120], [hx + 40, hy + 200], [hx - 20, hy + 70]].forEach(([x, y], i) => stjarna(x, y, 8 + 3 * (i % 2), 0.5 + 0.4 * Math.max(0, Math.sin(T * 2.2 + i * 1.8))));   // dammkorn i strålen
+      iBild(c => c.drawImage(VAGG, x0, y0, VAGG.width * k, VAGG.height * k), GX, GY, 848 * k, 0.7);
+      X.save(); X.globalCompositeOperation = 'screen'; rund(icx - 60, o3 + 20, 360, '#FFE1A0', 0.5, 0.25); X.restore();   // ljuset som rinner ut på marken
     } });
     void s;
   } },
@@ -315,19 +319,14 @@ const SCENER = {
     const s = { kam: { x: 760, y: 650, z: 1.35 }, orm: 'lag', glanta: 0.4,
       fig: [{ f: 'dinon', x: 590, spegel: true, pose: { huvud: -14, blick: [1, 0.8], stora: 1, mun: 'glad' } }] };
     ang(T, s, { mellan: () => { const l = lag(1), x = l.X(900), y = l.Y(G + NARA + 30), z = l.z * 1.4, rx = 175 * z, ry = 58 * z;
-      V.skugga(900, 270, { y: G + NARA + 24, bred: 1.2 });
+      V.skugga(900, 270, { y: G + NARA + 24, bred: 1.6 });
+      const kb = 0.42 * z / 1.89, bx = x - 1160 * kb, by = y + 20 - 797 * kb, kantY = d => by + (345 + 190 * Math.sqrt(Math.max(0, 1 - (d / (690 * kb)) ** 2))) * kb;   // jordboet ur 099; kantY: gropens främre kant vid dx
       iBild(c => {
-        const pinne = (a, r, f, lw) => { const px = x + Math.cos(a) * rx * r, py = y - ry * 0.7 + Math.sin(a) * ry * r; c.save(); c.translate(px, py); c.rotate(a + PI / 2 + 0.25 * Math.sin(a * 3)); c.fillStyle = f; c.beginPath(); c.ellipse(0, 0, 46 * z, lw * z, 0, 0, 2 * PI); c.fill(); c.restore(); };
-        const F = ['#A98A66', '#C2A57C', '#8E7457', '#7FA078', '#93B385'];
-        for (let i = 0; i < 18; i++) pinne(PI + PI * i / 17, 1, F[i % 5], 15);   // bakre kanten
-        c.fillStyle = '#7E654C'; c.beginPath(); c.ellipse(x, y - ry * 0.7, rx * 0.9, ry * 0.8, 0, 0, 2 * PI); c.fill();
-        [[-62, 0, '#FFF7EA', '#C9B6DE'], [62, 6, '#FBEFCF', '#E8C98A'], [0, 18, '#FBE7E6', '#E6A9B4']].forEach(([dx, dy, f, p], i) => {   // äggen
-          const ex = x + dx * z, ey = y - ry * 0.55 + dy * z, ew = 46 * z, eh = 62 * z, lu = i === 1 ? 0.09 * Math.sin(T * 5) : 0;
-          c.save(); c.translate(ex, ey); c.rotate(lu); const eg = new Path2D(); eg.ellipse(0, -eh * 0.5, ew, eh, 0, 0, 2 * PI); c.fillStyle = f; c.fill(eg); c.save(); c.clip(eg);
-          c.fillStyle = ha(p, 0.55); for (let k = 0; k < 6; k++) { c.beginPath(); c.ellipse((hash(k, i) - 0.5) * ew * 1.4, -eh * (0.15 + 0.8 * hash(k, i + 9)), (5 + 7 * hash(k, i + 4)) * z, (4 + 5 * hash(k, i + 5)) * z, 0, 0, 2 * PI); c.fill(); }
-          const lg = c.createLinearGradient(-ew, -eh * 1.4, ew, 0); lg.addColorStop(0, 'rgba(255,255,255,0.55)'); lg.addColorStop(0.5, 'rgba(255,255,255,0)'); lg.addColorStop(0.6, ha(P.skugga, 0)); lg.addColorStop(1, ha(P.skugga, 0.2)); c.fillStyle = lg; c.fillRect(-ew, -eh * 2, 2 * ew, 2.2 * eh); c.restore(); c.restore(); });
-        for (let i = 0; i < 20; i++) pinne(PI * i / 19, 1.02, F[(i + 2) % 5], 17);   // främre kanten
-      }, x, y, 150 * z, 1.7);
+        c.drawImage(BO, bx, by, BO.width * kb, BO.height * kb);
+        [[-150, 0], [0, 1], [150, 2]].forEach(([dx, i]) => { const e = AGG[i], ek = (i === 1 ? 185 : 160) * z / 1.89 / e.height, ex = x + dx * z / 1.89, ey = kantY(dx * z / 1.89) + 52 * z / 1.89;   // äggen, nedre tredjedelen bakom kanten
+          c.save(); c.translate(ex, ey); c.rotate(i === 1 ? 0.09 * Math.sin(T * 5) : 0); c.drawImage(e, -e.width * ek / 2, -e.height * ek, e.width * ek, e.height * ek); c.restore(); });
+        c.drawImage(BOFRAM, bx, by, BO.width * kb, BO.height * kb);
+      }, x, y + 20, 797 * kb, 1.8);
       stjarna(x - 70 * z, y - 128 * z, 11, 0.8); V.glimt(x + 60 * z, y - 120 * z, 70 * z, 0.35);
       for (let i = 0; i < 7; i++) stjarna(120 + 1650 * hash(i, 50), 860 + 200 * hash(i, 51), 7 + 4 * hash(i, 52), 0.5 + 0.4 * Math.max(0, Math.sin(T * 1.3 + i * 2.4)));   // dagg
     } });
