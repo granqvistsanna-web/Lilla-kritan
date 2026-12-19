@@ -28,9 +28,9 @@ const MUN_STORLEK: f32 = 0.72;
 /// gångens takt: ett helt steg (båda benparen) på 0,9 s, 0,42 m per sekund
 /// ett helt steg (båda benparen) på 1,1 s, benen svingar ±0,26 rad. Farten följer steget: en fot i stödfasen
 /// går bakåt 2·L·sin(SVING) på ett halvt steg (L ≈ 0,48, höft/axel till tå), så kroppen flyttas lika mycket framåt
-const STEG: f64 = 1.1;
-const SVING: f64 = 0.26;
-const FART: f64 = 4. * 0.48 * 0.257 / STEG;
+const STEG: f64 = 0.8;
+/// gångfart (enheter/s); ett steg per fot och STEG, så steglängden blir FART·STEG
+const FART: f64 = 0.4486;
 
 fn mjuk(x: f64) -> f64 { let x = x.clamp(0., 1.); x * x * (3. - 2. * x) }
 /// 0 → 1 mellan a och a + d, 1 → 0 mellan b och b + d
@@ -118,18 +118,17 @@ impl Dino {
             // gång: diagonala par (vänster fram + höger bak, sedan tvärtom), övre benet svingar, nedre böjs när foten förs fram
             let fas = std::f64::consts::TAU * t / STEG;
             let ut = mjuk(t / 0.6) * (1. - mjuk((t - (GANG - 0.8)) / 0.6));   // börjar och slutar mjukt
-            for (ovre, nedre, f) in [("frontLeg.L_01", "frontLwr.L", 0.), ("rearLwr.R", "rearHorselink.R", 0.), ("frontLeg.R_01", "frontLwr.R", 0.5), ("rearLeg.L_01", "rearHorselink.L", 0.5)] {
-                let ph = fas + f * std::f64::consts::TAU;
-                vrid(ovre, -SVING * ut * ph.sin(), 0., 0.);
-                vrid(nedre, 0.36 * ut * ph.cos().max(0.), 0., 0.);
-            }
             let gaende = (t - 0.3).max(0.) * FART;
             pos.z = (-1.45 + gaende.min(FART * (GANG - 0.9))) as f32;
-            pos.y += (0.005 * ut * (2. * fas).cos()) as f32;
+            pos.y += (-0.03 * ut + 0.004 * ut * (4. * fas).cos()) as f32;   // lite nedsjunken i gången så benen når, en liten svikt per fotisättning
             vrid("hips", 0., 0.02 * ut * fas.sin(), 0.01 * ut * fas.sin());
             vrid("chest", 0., -0.015 * ut * fas.sin(), 0.);
-            vrid("neck1", 0.012 * ut * (2. * fas).sin(), 0.025 * ut * fas.sin(), 0.);
-            vrid("head", -0.01 * ut * (2. * fas).sin(), 0., 0.);
+            // mitt i gången tittar dinon mot kameran och nickar två gånger
+            let titt = fonster(t, 3.4, 5.4, 0.45);
+            let nick = 0.11 * fonster(t, 3.85, 5.05, 0.15) * (0.5 - 0.5 * (std::f64::consts::TAU * (t - 3.85) / 0.6).cos());
+            vrid("neck1", 0.012 * ut * (2. * fas).sin(), 0.025 * ut * fas.sin() - 0.55 * titt, 0.);
+            vrid("head", -0.01 * ut * (2. * fas).sin() + nick, -0.85 * titt, 0.);
+            min.glad = 0.7 * titt;
             for (i, n) in ["tail_01", "tail3", "tail4", "tail_04"].iter().enumerate() { vrid(n, 0., 0.08 * (fas - 0.7 * i as f64).sin(), 0.); }
             min.oppen = blink(t, &[2.2, 5.4]);
             min.mun = 0.15;
@@ -165,10 +164,51 @@ impl Dino {
         if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.016 * andas) as f32); }
         if let Some(&n) = self.ben.get("neck1") { sc[n].scale = Vec3::splat((1. / (1. + 0.016 * andas)) as f32); }
         sc[self.rot].position = pos;
+        if t < GANG { self.fotter(sc, t, pos); }
         // fötterna på marken: den lägsta tån (mot vilan) ska stå på marken, så kroppen sänks eller lyfts lika mycket
         let lagst = self.tar.iter().map(|(id, y0)| sc.world_matrix(*id).w_axis.y - y0).fold(f32::MAX, f32::min);
         if lagst.is_finite() { pos.y -= lagst; sc[self.rot].position = pos; }
         (pos, min)
+    }
+
+    /// gången med fötter som står kvar: varje fot sätts ned på ett ställe och står där medan kroppen går över den,
+    /// lyfts sedan i en låg båge till nästa ställe. Benens vinklar räknas ur var foten ska vara (IK med två leder i benets plan, YZ).
+    /// Ordningen är en vanlig fyrbent skrittgång: vänster bak, vänster fram, höger bak, höger fram.
+    fn fotter(&self, sc: &mut Scene, t: f64, pos: Vec3) {
+        const STA: f64 = 0.65; // del av steget foten står på marken
+        const LYFT: f32 = 0.05;
+        let kropp_z = |t: f64| -1.45 + ((t - 0.3).max(0.) * FART).min(FART * (GANG - 0.9));
+        // vinkel i benets plan, 0 = rakt ned; en vridning kring X med θ minskar den med θ
+        let vinkel = |v: Vec3| v.z.atan2(-v.y);
+        let yz = |v: Vec3| vec3(0., v.y, v.z);
+        for (ovre, nedre, ta, p) in [("rearLeg.L_01", "rearHorselink.L", "rearToe.L", 0.), ("frontLeg.L_01", "frontLwr.L", "frontToe.L", 0.25), ("rearLwr.R", "rearHorselink.R", "rearToe.R", 0.5), ("frontLeg.R_01", "frontLwr.R", "frontToe.R", 0.75)] {
+            let (Some(&o), Some(&n), Some(&f)) = (self.ben.get(ovre), self.ben.get(nedre), self.ben.get(ta)) else { continue };
+            for id in [o, n, f] { sc[id].rotation = Quat::IDENTITY; }
+            let (h, k0, t0) = (sc.world_matrix(o).w_axis.truncate(), sc.world_matrix(n).w_axis.truncate(), sc.world_matrix(f).w_axis.truncate());
+            let y0 = self.tar.iter().find(|(i, _)| *i == f).map_or(t0.y, |x| x.1);
+            let off = t0.z - pos.z;
+            let x = t / STEG + p;
+            let (varv, del) = (x.floor(), x.fract());
+            let plant = |c: f64| kropp_z((c - p + STA / 2.) * STEG) as f32 + off;
+            let (z, lyft) = if del < STA { (plant(varv), 0.) } else {
+                let s = (del - STA) / (1. - STA);
+                let (a, b) = (plant(varv), plant(varv + 1.));
+                (a + (b - a) * mjuk(s) as f32, LYFT * (std::f64::consts::PI * s).sin() as f32 * ((b - a).abs() / (FART * STEG) as f32).min(1.))
+            };
+            let mal = vec3(t0.x, y0 + lyft, z);
+            let (l1, l2) = (yz(k0 - h).length(), yz(t0 - k0).length());
+            let d = yz(mal - h);
+            let dist = d.length().clamp((l1 - l2).abs() + 1e-3, (l1 + l2) * 0.999);
+            let alfa = ((l1 * l1 + dist * dist - l2 * l2) / (2. * l1 * dist)).clamp(-1., 1.).acos();
+            let sida = (vinkel(k0 - h) - vinkel(t0 - h)).signum();   // knät böjs åt samma håll som i vila
+            let kv = vinkel(d) + sida * alfa;
+            let knae = h + vec3(0., -kv.cos(), kv.sin()) * l1;
+            let th1 = -(kv - vinkel(k0 - h));
+            let th2 = -(vinkel(mal - knae) - vinkel(t0 - k0)) - th1;
+            sc[o].rotation = Quat::from_rotation_x(th1);
+            sc[n].rotation = Quat::from_rotation_x(th2);
+            sc[f].rotation = Quat::from_rotation_x(-(th1 + th2));   // foten platt mot marken
+        }
     }
 
     fn kamera(&self, t: f64, pos: Vec3) -> Camera {

@@ -303,3 +303,5 @@ Varje sak som sägs om en dinosaurie ska stå här med källa innan manuset godk
 | 4 | **Seriens namn** | *Kritans dinoäventyr* som format, *Dinon hittar hem* i titlarna |
 | 5 | **Musik** | en kort egen vinjett till introt vore värd en ny låt, annars lånas takter ur en befintlig |
 | 6 | **Omfånget** | piloten först (avsnitt 1), sedan 2–3 innan resten planeras |
+
+3D-versionen av dinorna (Meshy, toonljus, 2D-ansikte, gång med fötter som står kvar) görs enligt [3d-dinor.md](3d-dinor.md).
