@@ -15,7 +15,7 @@ const PI = Math.PI;
 const img = s => new Promise((r, e) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => e(new Error(s)); i.src = s; });
 // Sannas Flow-bilder (19/12): grottans vägg och insida, äggen; boet är jordboet ur 099 (rekvisita/dinobo.md, dinobo-4 utan vit kant). saker/klipp.py
 const SAK = '/produktion/da1-scenskiss/saker/';
-const [VAGG, OPPN, INSIDA, BO, ...AGG] = await Promise.all([SAK + 'grotta-vagg.png', SAK + 'grotta-oppning.png', SAK + 'original/insida-sanna-1.jpg',
+const [BERGV, VAGG, OPPN, INSIDA, BO, ...AGG] = await Promise.all([SAK + 'bergvagg.png', SAK + 'grotta-vagg.png', SAK + 'grotta-oppning.png', SAK + 'original/insida-sanna-1.jpg',
   '/assets/rekvisita/dinobo/original/dinobo-4-klipp.png', SAK + 'agg-1.png', SAK + 'agg-2.png', SAK + 'agg-3.png'].map(img));
 const BOFRAM = (() => { const c = duk(BO.width, BO.height), x = c.getContext('2d'); x.drawImage(BO, 0, 0); x.globalCompositeOperation = 'destination-out';   // boets främre kant: allt utanför gropen och under dess mitt
   x.fillRect(0, 0, BO.width, 345); x.beginPath(); x.ellipse(1160, 345, 690, 190, 0, 0, 2 * Math.PI); x.fill(); return c; })();
@@ -269,19 +269,11 @@ const SCENER = {
     // klippväggen (saker/grotta-vagg.png) med fötterna i (GX, GY), insidan syns bara genom öppningen; ljuset inne ritas i kod
     const k = 0.9, GX = 1360, GY = 935, x0 = GX - 574 * k, y0 = GY - 848 * k, [o0, o1, o2, o3] = [376, 422, 782, 823].map((v, i) => (i % 2 ? y0 : x0) + v * k);
     ang(T, s, { fore: () => {
-      // bergväggen bakom grottan (Sanna 19/12: "cave should have wall berg behind it"): samma lila som klippan men ljusare och disigare, går ut ur bilden uppe till höger
-      const vagg = new Path2D(); vagg.moveTo(680, 905); vagg.bezierCurveTo(670, 800, 720, 700, 830, 690); vagg.bezierCurveTo(850, 600, 930, 540, 1030, 540);   // runda block i trappsteg upp åt höger, slutar vid marken
-      vagg.bezierCurveTo(1040, 420, 1130, 330, 1260, 320); vagg.bezierCurveTo(1290, 200, 1400, 120, 1540, 110); vagg.bezierCurveTo(1580, 20, 1660, -20, 1760, -40);
-      vagg.lineTo(1960, -40); vagg.lineTo(1960, 905); vagg.closePath();
-      X.save(); X.filter = 'blur(40px)'; X.fillStyle = ha(P.dis, 0.9); X.fill(vagg); X.restore();
-      klippa(vagg, ['#DCD3EA', '#B9AED6'], { bx0: 700, bx1: 1900 });
-      X.save(); X.clip(vagg); X.filter = 'blur(34px)';
-      X.fillStyle = ha('#8F82B6', 0.3); X.beginPath(); X.ellipse(1840, 420, 220, 620, 0.15, 0, 2 * PI); X.fill();   // skuggsidan
-      X.fillStyle = ha('#FFFFFF', 0.3); X.beginPath(); X.ellipse(1020, 470, 170, 280, 0.6, 0, 2 * PI); X.fill();   // solsidan
-      X.filter = 'blur(1.2px)'; X.strokeStyle = ha('#8F82B6', 0.45); X.lineWidth = 4; X.lineCap = 'round';   // några mjuka sprickor och avsatser
-      for (const [x, y, dx, dy] of [[1330, 360, 90, 60], [1580, 190, 110, 40], [1770, 300, -70, 110], [1010, 640, 60, 50], [840, 760, 50, 40]]) { X.beginPath(); X.moveTo(x, y); X.quadraticCurveTo(x + dx * 0.6, y + dy * 0.2, x + dx, y + dy); X.stroke(); }
-      X.filter = 'none'; for (const [x, y, i] of [[845, 696, 0], [1045, 546, 1], [1275, 326, 2]]) { X.save(); X.translate(x, y + 8); tuvaVid('mitt', i, 0, 0, 46); X.restore(); }   // små tuvor på avsatserna
-      X.restore();
+      // bergväggen bakom grottan (Sanna 19/12: "cave should have wall berg behind it"): Flow-bilden saker/bergvagg.png (tagning 1), större än bilden uppe
+      // och till höger, foten vid marken bakom grottan; lite dis över så grottan står framför
+      const kv = 1.45, bw = duk(1920, 1080), bx_ = bw.getContext('2d'); bx_.drawImage(BERGV, 470, 905 - BERGV.height * kv, BERGV.width * kv, BERGV.height * kv);
+      bx_.globalCompositeOperation = 'source-atop'; bx_.fillStyle = ha(P.dis, 0.22); bx_.fillRect(0, 0, 1920, 1080);
+      X.save(); X.filter = 'blur(30px)'; X.globalAlpha = 0.5; X.drawImage(bw, 0, 0); X.restore(); X.drawImage(bw, 0, 0);
       X.save(); X.filter = 'blur(40px)'; X.fillStyle = ha(P.dis, 0.55); X.fillRect(600, 830, 1400, 100); X.restore();   // dis vid foten
       const ib = duk(1920, 1080), ix = ib.getContext('2d'), iw = 1.25 * (o2 - o0), ih = iw * INSIDA.height / INSIDA.width, icx = (o0 + o2) / 2, iy = o3 + 30 - ih;
       ix.drawImage(INSIDA, icx - iw / 2, iy, iw, ih);

@@ -42,3 +42,9 @@ for i in sorted(ids, key=lambda i: np.where(l == i)[1].mean()):
     lista.append({'fil': f, 'storlek': [int(x1 - x0), int(y1 - y0)]})
 info['agg'] = lista
 json.dump(info, open('saker.json', 'w'), indent=1); print(json.dumps(info))
+
+# bergväggen bakom grottan (Flow, Nano Banana 2.1, 19/12, tagning 1): allt som inte är vitt; den går ut ur bilden uppe, till höger och nere
+A = las('original/bergvagg-flow-v1.jpeg')
+sak = (255 - A.min(2)) > 15
+l, n = ndimage.label(sak); stor = ndimage.sum(sak, l, range(1, n + 1)); sak = np.isin(l, 1 + np.where(stor > 150)[0])
+spara(urklipp(A, ndimage.binary_dilation(sak, iterations=1)), 'bergvagg.png')
