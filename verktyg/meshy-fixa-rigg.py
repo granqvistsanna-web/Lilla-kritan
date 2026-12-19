@@ -20,8 +20,15 @@ pr=j['meshes'][0]['primitives'][0]
 P=view(pr['attributes']['POSITION']); J=view(pr['attributes']['JOINTS_0']); W=view(pr['attributes']['WEIGHTS_0'])
 assert W.dtype==np.float32
 # benet: (övre led, knäled, förälder, uttagets höjd som andel från knät upp mot gamla leden)
-ben=[('frontLeg.L_01','frontLwr.L','chest',0.55),('frontLeg.R_01','frontLwr.R','chest',0.55),
-     ('rearLeg.L_01','rearHorselink.L','hips',0.82),('rearLwr.R','rearHorselink.R','hips',0.82)]
+# Meshy namnger benen olika från modell till modell: dinon (19/12) har frontLeg/rearHorselink, mamman clavicle/rearLeg/rearLwr
+if 'frontLeg.L_01' in idx:
+    ben=[('frontLeg.L_01','frontLwr.L','chest',0.55),('frontLeg.R_01','frontLwr.R','chest',0.55),
+         ('rearLeg.L_01','rearHorselink.L','hips',0.82),('rearLwr.R','rearHorselink.R','hips',0.82)]
+else:
+    ben=[('clavicle.L','frontLwr.L','chest',0.55),('clavicle.R','frontLwr.R','chest',0.55),
+         ('rearLeg.L_01','rearLwr.L','hips',0.82),('rearLeg.R_01','rearLwr.R','hips',0.82)]
+# kroppens mittlinje: mitt emellan knäna (mamman står på x ≈ −0,25, inte på 0)
+MITT=float(np.mean([wpos(idx[k])[0] for _,k,_,_ in ben])); print('mittlinje x',round(MITT,3))
 for ovre,knae,foralder,andel in ben:
     o,k=idx[ovre],idx[knae]; P0=wpos(o); K=wpos(k)
     ny=np.array([K[0], K[1]+andel*(P0[1]-K[1]), K[2]])   # rakt ovanför knät, en bit upp
@@ -31,9 +38,9 @@ for ovre,knae,foralder,andel in ben:
     ji=joints.index(o); assert np.allclose(IBM[ji,12:15],-P0,atol=1e-4), (ovre,IBM[ji,12:15],P0)
     IBM[ji,12:15]=-ny
     # vikterna: bara benets sida och nedanför uttaget (mjuk övergång 0,06), resten går till föräldern
-    pj=joints.index(idx[foralder]); sida=np.sign(K[0])
+    pj=joints.index(idx[foralder]); sida=np.sign(K[0]-MITT)
     hojd=np.clip((ny[1]+0.1-P[:,1])/0.2,0,1); hojd=hojd*hojd*(3-2*hojd)   # mjuk övergång över 0,2
-    rattsida=np.clip((P[:,0]*sida)/0.12+0.5,0,1); rattsida=rattsida*rattsida*(3-2*rattsida)
+    rattsida=np.clip(((P[:,0]-MITT)*sida)/0.12+0.5,0,1); rattsida=rattsida*rattsida*(3-2*rattsida)
     behall=hojd*rattsida
     for s in range(4):
         m=J[:,s]==ji

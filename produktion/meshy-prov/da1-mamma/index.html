@@ -231,7 +231,14 @@ function animera(t) {
 }
 if (q.has('export')) console.error('EXPORT ' + JSON.stringify({ ...EXPORT, skala: st.y }));
 window.DURATION = ANIM ? 6 : 2;
-window.seek = async t => { if (ANIM) { animera(t); satt(1); } else { posa(q.has('posa') && t >= 1); satt(t < 1 ? 0 : 1); } r.render(scen, kam); };
+// ?benprov=0.5: benen svingas i skritt (vänster fram och höger bak framåt, de andra bakåt), för att se om magen följer med (lagad rigg mamma3-rigg.glb, 19/12)
+function benprov(v) {
+  for (const n in BEN) BEN[n].quaternion.copy(VILA[n]);
+  const hitta = (...namn) => namn.find(n => BEN[n]);
+  for (const [namn, tecken] of [[['clavicleL', 'frontLegL_01'], 1], [['clavicleR', 'frontLegR_01'], -1], [['rearLegL_01'], -1], [['rearLegR_01', 'rearLwrR'], 1]]) { const n = hitta(...namn); if (n) vrid(n, tecken * v, 0, 0); }
+}
+window.seek = async t => { if (q.get('benprov')) { benprov(+q.get('benprov')); satt(t < 1 ? 0 : 1); r.render(scen, kam); return; }
+ if (ANIM) { animera(t); satt(1); } else { posa(q.has('posa') && t >= 1); satt(t < 1 ? 0 : 1); } r.render(scen, kam); };
 window.ready = Promise.resolve();
 window.seek(+(q.get('t') || 1));
 </script>
