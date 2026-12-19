@@ -1,5 +1,5 @@
 {
- "at": 1797676291,
+ "at": 1797676304,
  "jobb": [
   {
    "text": "poser-render.mjs",
@@ -120,6 +120,11 @@
    "start": 1797676275,
    "slut": 1797676290,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/102-tittut-i-skogen/storyboard/bygg.mjs",
+   "vad": "render",
+   "koad": 1797676303
   }
  ]
 }
