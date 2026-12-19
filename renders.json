@@ -1,14 +1,6 @@
 {
- "at": 1797676276,
+ "at": 1797676291,
  "jobb": [
-  {
-   "text": "poser-render.mjs",
-   "vad": "render",
-   "koad": 1797669140,
-   "start": 1797669140,
-   "slut": 1797669141,
-   "kod": 0
-  },
   {
    "text": "poser-render.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/102-tittut-i-skogen/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797676275,
-   "start": 1797676275
+   "start": 1797676275,
+   "slut": 1797676290,
+   "kod": 0
   }
  ]
 }
