@@ -20,7 +20,10 @@ const img = s => new Promise((r, e) => { const i = new Image(); i.onload = () =>
 export async function ladda() {
   const R = await (await fetch(DIR + 'triceratops-rigg.json')).json(), P = R.delar, B = {};
   await Promise.all(R.lager.map(async n => { B[n] = await img(DIR + (n === 'body' ? R.kropp : P[n].fil)); }));
-  return { R, rita: (c, p, T) => rita(c, p, T, R, P, B) };
+  // huvudet i fler vinklar (huvuden/bygg.py ur Sannas Flow-ark 19/12): p.vy = 'tre' | 'profil' | 'ner', egen krage, pannhorn och ansiktets mått
+  const V = await (await fetch(DIR + 'vyer.json')).json();
+  await Promise.all(Object.values(V).map(async v => { for (const k of ['huvud', 'krage', 'pannhorn']) v[k + 'B'] = await img(DIR + v[k]); }));
+  return { R, V, rita: (c, p, T) => rita(c, p, T, R, P, B, V[p.vy]) };
 }
 
 // ett benpar i gången: fas 0 = foten landar en halv ståfas framför höften, BETA = lyfter en halv ståfas bakom
@@ -31,7 +34,7 @@ function fot(fas) {
 }
 const landat = fas => fas < 0.25 ? Math.sin(PI * fas / 0.25) ** 2 : 0;   // kroppen sjunker strax efter landningen
 
-function rita(c, p, T, R, P, B) {
+function rita(c, p, T, R, P, B, vy) {
   const k = p.k || 1, amp = kl(Math.abs(p.v || 0) / 40), d = (p.spegel ? 1 : -1) * (p.wx || 0) / k;   // sträckan framåt i riggens px
   const ben = {}; let sjunk = 0, sjunkH = 0;
   PAR.forEach((par, i) => { const fas = ((d / L + i / 2) % 1 + 1) % 1, f = fot(fas);
@@ -53,6 +56,8 @@ function rita(c, p, T, R, P, B) {
   const vrid = (n, a) => { const [x, y] = P[n].vridpunkt; c.translate(x, y); c.rotate(a * PI / 180); c.translate(-x, -y); };
   // svansen
   c.save(); kropp(); vrid('svans', svans); c.drawImage(B.svans, 0, 0); c.restore();
+  // en vinkels krage sitter bakom kroppen (ändarna hänger ner bakom axlarna)
+  if (vy) { c.save(); kropp(); c.translate(0, ned); vrid('huvud', hg); vrid('ora-1', 1.5 * sjunkH + 1.2 * Math.sin(tf) * tugg * 0.5); c.drawImage(vy.krageB, 0, 0); c.restore(); }
   // benen, skevade från klöven upp till höften
   for (const b of ['ben-1', 'ben-3', 'ben-2', 'ben-4']) { const { dx, lyft } = ben[b], [px, py] = P[b].vridpunkt;
     c.save(); c.translate(dx, -lyft); c.translate(px, py); c.transform(1, 0, dx / (py - HOFT), 1, 0, 0); c.translate(-px, -py); c.drawImage(B[b], 0, 0); c.restore(); }
@@ -60,16 +65,19 @@ function rita(c, p, T, R, P, B) {
   c.save(); kropp(); c.drawImage(B.body, 0, 0);
   c.translate(0, ned); vrid('huvud', hg);
   const M = c.getTransform();
+  if (vy) { c.drawImage(vy.huvudB, 0, 0); c.save(); c.translate(0, -8 * Math.max(horn[0], horn[1])); c.drawImage(vy.pannhornB, 0, 0); c.restore(); }
+  else {
   c.save(); vrid('ora-1', 1.5 * sjunkH + 1.2 * Math.sin(tf) * tugg * 0.5); c.drawImage(B['ora-1'], 0, 0); c.restore();
   c.save(); vrid('ora-2', -1.0 * sjunkH + 6 * (horn[0] - horn[1])); c.translate(0, -8 * Math.max(horn[0], horn[1])); c.drawImage(B['ora-2'], 0, 0); c.restore();
-  c.drawImage(B.huvud, 0, 0);
-  R.kinder.forEach(([x, y, r]) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, R.kind_farg + 'AA'); g.addColorStop(0.6, R.kind_farg + '66'); g.addColorStop(1, R.kind_farg + '00');
+  c.drawImage(B.huvud, 0, 0); }
+  const A = vy || R;   // ansiktets mått: vinkelns eller framhuvudets
+  A.kinder.forEach(([x, y, r]) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, R.kind_farg + 'AA'); g.addColorStop(0.6, R.kind_farg + '66'); g.addColorStop(1, R.kind_farg + '00');
     c.save(); c.translate(x, y - 10 * kl(p.lycklig || 0)); c.scale(1, 0.78); c.translate(-x, -y); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 2 * PI); c.fill(); c.restore(); });
   // ögonen: blick, blinkar ungefär var fjärde sekund
   const bl = p.blick || [0, 0], fasB = ((T + 0.7) % 3.9) / 0.17, ly = kl(p.lycklig || 0);
   const sl = Math.min(fasB < 1 ? 1 - 0.95 * Math.sin(PI * fasB) : 1, 1 - 0.9 * kl(ly / 0.5)), glada = ly > 0.5;
   // ögonen (putsade 19/12, som hjältens målade ögon): lite mindre, varmt mörkbruna med en mjuk ljusare botten, en stor och en liten glans
-  for (const [x, y, r0] of R.oga) { const r = r0 * 0.86, ex = x + bl[0] * r * 0.3, ey = y + 4 + bl[1] * r * 0.28;
+  for (const [x, y, r0] of A.oga) { const r = r0 * 0.86, ex = x + bl[0] * r * 0.3, ey = y + 4 + bl[1] * r * 0.28;
     if (sl > 0.12) { const ry = Math.max(2, r * 1.12 * sl), g = c.createRadialGradient(ex, ey + ry * 0.45, r * 0.1, ex, ey, r * 1.1);
       g.addColorStop(0, '#5A3F33'); g.addColorStop(0.55, '#2E211D'); g.addColorStop(1, '#1C1513');
       c.fillStyle = g; c.beginPath(); c.ellipse(ex, ey, r, ry, 0, 0, 2 * PI); c.fill();
@@ -78,7 +86,7 @@ function rita(c, p, T, R, P, B) {
     else if (glada) { c.strokeStyle = '#2B2523'; c.lineWidth = r * 0.4; c.lineCap = 'round'; c.beginPath(); c.arc(ex, ey + r * 0.45, r * 0.9, 1.15 * PI, 1.85 * PI); c.stroke(); }   // glada ögon ^^
     else { c.strokeStyle = '#2B2523'; c.lineWidth = r * 0.42; c.lineCap = 'round'; c.beginPath(); c.arc(ex, ey - r * 0.4, r, 0.12 * PI, 0.88 * PI); c.stroke(); } }
   // munnen: le (ett mjukt streck som smalnar mot mungiporna), glad (liten öppen mun med tunga, som hjältens), tugg (stängd, rör sig)
-  const [mx, my, w] = R.mun, glad = p.mun === 'glad' && tugg < 0.5 ? 1 : 0;
+  const [mx, my, w] = A.mun, glad = p.mun === 'glad' && tugg < 0.5 ? 1 : 0;
   const a = mx + 6 * Math.sin(tf) * tugg, b = my + 4 * (1 - Math.cos(tf)) / 2 * tugg, ww = w * (1 + 0.15 * glad) * (1 - 0.25 * tugg);
   if (glad) { const d = 44, mun = new Path2D();
     mun.moveTo(a - ww / 2, b - 6); mun.quadraticCurveTo(a, b + 2, a + ww / 2, b - 6); mun.bezierCurveTo(a + ww * 0.42, b + d * 0.8, a - ww * 0.42, b + d * 0.8, a - ww / 2, b - 6); mun.closePath();

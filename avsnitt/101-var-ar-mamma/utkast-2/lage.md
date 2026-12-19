@@ -80,3 +80,9 @@ node avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs --stillbilder 02+3.4,41+3.7,34+1
 ```
 
 `41+3.7` betyder 3,7 s in i rad 41. `--r a|b|c` väljer riktning (c är standard). Bilderna hamnar i `stillbilder/`.
+
+## Triceratopsens huvudvinklar (19/12)
+- Sannas Flow-ark `assets/karaktarer/triceratopsen/huvuden/ark.jpg` klipps med `huvuden/bygg.py` (mått i `huvuden/vyer-spec.json`) till `cut/vy-{tre,profil,ner}-{huvud,krage,horn}.png` och `vyer.json` (ögon, mun, kinder per vinkel). Kragen i kragens mörkare blå, sitter bakom kroppen; pannhornen eget lager ovanpå huvudet.
+- `pose.vy` väljer vinkel, byts bara vid klipp (ingen övertoning): rad 22 och 38–39 `ner` (äter), rad 37 `profil` (går). Övriga rader har framhuvudet.
+- Arket har också framifrån-vinklar (bit 8–11) som inte används.
+- Hjältens framvy är avstängd (Sanna 19/12: övergången till framifrån såg inte bra ut).

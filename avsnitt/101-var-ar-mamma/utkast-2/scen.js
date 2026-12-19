@@ -48,7 +48,7 @@ function hjalte(ctx, p, T, x, y, h, spegel, dok = DOCKA) {   // dok: hjälten el
   if (p.blick) { st.titt = 4 * p.blick[0]; st.tittY = 5 * p.blick[1]; }
   st.uttryck = p.mun === 'ledsen' ? 'ledsen' : (p.stora || 0) > 0.5 ? 'kawaii' : 'lugn';
   if (p.mun === 'glad') { st.skratt = 0.45; st.kind = 0.5; }
-  const fram = dok === DOCKA ? kl(((p.vrid || 0) - 0.35) / 0.3) : 0;                                   // vrid 0–1: tonar över till framvyn
+  const fram = 0;   // framvyn avstängd (Sanna 19/12: "transition dino from the front dont look good lets not use it yet"); förut tonade vrid 0–1 över till den
   ctx.save(); ctx.translate(x, y - (p.skutt || 0)); ctx.rotate((p.lut || 0) * PI / 180);
   if (fram < 1) { ctx.save(); ctx.globalAlpha = 1 - fram; ctx.scale(spegel ? -k : k, k); ctx.translate(-FOT[0], -FOT[1]);
     const info = dok.rita(ctx, st, { markskugga: false, t: T });
@@ -275,7 +275,7 @@ const ROW = {
       glimtVarld: [[Tri.HORN[0], 0.3], [Tri.HORN[1], 1.2], [Tri.HORN[2], 2.0]].map(([p, t]) => [...triPos(T_, p), 80, hall(u, t, t + 0.5, 0.1) + hall(u, 2.8, 3.5, 0.15)]) }; },
   '22': u => ({ cam: { x: 740, y: 600, z: 1.25 }, orm: 'hog', fig: [
     dino(440, { huvud: kf(u, [[0.9, 10], [1.3, -8], [1.6, 2]]), tugg: u > 1.5 ? 1 : 0, blad: u > 1.4 }),
-    tri(TX, { huvud: kf(u, [[0.1, 3], [0.5, -14], [0.9, 2]]), tugg: u > 0.8 ? 1 : 0, blad: u > 0.6 })] }),
+    tri(TX, { vy: 'ner', huvud: kf(u, [[0.1, 3], [0.5, -14], [0.9, 2]]), tugg: u > 0.8 ? 1 : 0, blad: u > 0.6 })] }),
   '23': u => { const p = 0.6 + 2.27; return { cam: { x: 756, y: 606, z: 1.22 }, orm: 'hog', fig: [dino(440, { huvud: 8, blick: [1, -0.6] }),
     tri(TX, { huvud: kf(u, [[p, 3], [p + 0.6, 24], [p + 1.3, 14]]), skaka: hall(u, p + 1.4, p + 2.3, 0.1), skutt: 14 * hall(u, p, p + 1.4, 0.4), blick: [0, -1] })] }; },
   '24': u => ({ cam: { x: 756, y: 606, z: 1.22 }, orm: 'hog', fig: [dino(440, { huvud: 8 }), tri(TX, { huvud: kf(u, [[0, 24], [0.6, -4]]), skutt: kf(u, [[0, 14], [0.6, 0]]) })] }),
@@ -310,10 +310,10 @@ const ROW = {
   '37': u => { const ner = mjuk(u / 0.6), x = kf(u, [[0, STEN.stor.x], [0.6, 1000], [0.9, 1000], [D('37'), 1380]]);
     return { cam: { x: kf(u, [[0, 1000], [D('37'), 1300]]), y: 640, z: 1.15 }, orm: 'hog', sten: { liten: { x: STEN.liten.x }, stor: { x: STEN.stor.x } },
       fig: [dino(x, { huvud: 6, sank: 0.3 * bump(u, 0.55, 0.3), skutt: 40 * Math.sin(PI * kl(u / 0.6)) }, { y: lerp(STENTOPP('stor'), G, ner), ingenSkugga: u < 0.55 }),
-        { id: 'tri', f: 'tri', x: kf(u, [[0.3, 1440], [D('37'), 1800]]), spegel: true, d: 0.5, pose: { huvud: 2 } }] }; },
+        { id: 'tri', f: 'tri', x: kf(u, [[0.3, 1440], [D('37'), 1800]]), spegel: true, d: 0.5, pose: { vy: 'profil', huvud: 2 } }] }; },
   '38': u => { const p = 0.6 + 2.01; return { cam: { x: 2120, y: 620, z: 1.15 }, orm: 'gles', stor: [2500, 520],
-    fig: [dino(1730, { huvud: 6, blick: [1, 0] }), { id: 'tri', f: 'tri', x: 2190, spegel: true, d: 0.5, pose: { huvud: kf(u, [[0, 2], [0.6, -8]]), nick: 0.5 * hall(u, p + 0.2, p + 0.9, 0.1), tugg: u > p + 1.6 ? 1 : 0, blad: u > p + 1.5 } }] }; },
-  '39': u => ({ cam: { x: 2120, y: 620, z: 1.15 }, orm: 'gles', stor: [2500, 520], fig: [dino(1730, { huvud: 6 }), { id: 'tri', f: 'tri', x: 2190, spegel: true, d: 0.5, pose: { huvud: -6, tugg: u < D('39') - 0.4 ? 1 : 0, blad: u < D('39') - 0.6, mun: 'glad' } }] }),
+    fig: [dino(1730, { huvud: 6, blick: [1, 0] }), { id: 'tri', f: 'tri', x: 2190, spegel: true, d: 0.5, pose: { vy: 'ner', huvud: kf(u, [[0, 2], [0.6, -8]]), nick: 0.5 * hall(u, p + 0.2, p + 0.9, 0.1), tugg: u > p + 1.6 ? 1 : 0, blad: u > p + 1.5 } }] }; },
+  '39': u => ({ cam: { x: 2120, y: 620, z: 1.15 }, orm: 'gles', stor: [2500, 520], fig: [dino(1730, { huvud: 6 }), { id: 'tri', f: 'tri', x: 2190, spegel: true, d: 0.5, pose: { vy: 'ner', huvud: -6, tugg: u < D('39') - 0.4 ? 1 : 0, blad: u < D('39') - 0.6, mun: 'glad' } }] }),
   '40': u => ({ cam: { x: 2120, y: 620, z: 1.15 }, orm: 'gles', stor: [2500, 520],
     fig: [dino(1730, { huvud: 10, mun: 'glad', nick: 0.6 * hall(u, 0, 1.0, 0.1), svans: 14 * Math.sin(u * 9) * hall(u, 0, 1.4), skutt: 16 * bump(u, 0.1, 0.4) }),
       { id: 'tri', f: 'tri', x: 2190, spegel: true, d: 0.5, pose: { huvud: 2, nick: 0.5 * hall(u, 3.4, 4.3, 0.1), lycklig: hall(u, 3.35, 4.5, 0.1), svans: 14 * Math.sin(u * 8) * hall(u, 3.4, 4.6), mun: 'glad' } }] }),

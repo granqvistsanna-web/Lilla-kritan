@@ -1,0 +1,106 @@
+{
+ "tre": {
+  "huvud": "cut/vy-tre-huvud.png",
+  "krage": "cut/vy-tre-krage.png",
+  "pannhorn": "cut/vy-tre-horn.png",
+  "oga": [
+   [
+    280,
+    480,
+    30
+   ],
+   [
+    455,
+    480,
+    41
+   ]
+  ],
+  "mun": [
+   297,
+   640,
+   71
+  ],
+  "kinder": [
+   [
+    280,
+    610,
+    36
+   ],
+   [
+    543,
+    585,
+    44
+   ]
+  ],
+  "horn": [
+   160,
+   595
+  ]
+ },
+ "profil": {
+  "huvud": "cut/vy-profil-huvud.png",
+  "krage": "cut/vy-profil-krage.png",
+  "pannhorn": "cut/vy-profil-horn.png",
+  "oga": [
+   [
+    342,
+    480,
+    42
+   ]
+  ],
+  "mun": [
+   187,
+   670,
+   65
+  ],
+  "kinder": [
+   [
+    378,
+    580,
+    48
+   ]
+  ],
+  "horn": [
+   122,
+   520
+  ]
+ },
+ "ner": {
+  "huvud": "cut/vy-ner-huvud.png",
+  "krage": "cut/vy-ner-krage.png",
+  "pannhorn": "cut/vy-ner-horn.png",
+  "oga": [
+   [
+    312,
+    535,
+    27
+   ],
+   [
+    448,
+    525,
+    35
+   ]
+  ],
+  "mun": [
+   253,
+   695,
+   58
+  ],
+  "kinder": [
+   [
+    312,
+    640,
+    32
+   ],
+   [
+    506,
+    625,
+    39
+   ]
+  ],
+  "horn": [
+   195,
+   660
+  ]
+ }
+}
