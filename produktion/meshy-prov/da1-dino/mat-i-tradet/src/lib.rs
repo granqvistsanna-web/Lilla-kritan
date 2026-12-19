@@ -53,6 +53,8 @@ const STEN_FARG: u32 = 0xBDB1D4;
 const STEN_KONTUR: u32 = 0x6C5A8C;
 const STEN_LINJE: &str = "#4F416A";
 const FRUKT_R: f64 = 0.11;
+/// i halvbilden vänder dinon huvudet lite mot kameran, så att båda ögonen syns (VANT i ../fframes)
+const VANT: f64 = 0.12;
 
 // ---- tiderna (s) ----
 const GANG1: (f64, f64) = (0.3, 5.6);
@@ -255,6 +257,11 @@ impl Dino {
         d
     }
 
+    /// stenens högsta punkt under en fot (tåleden i x, z; foten från hälen till tåspetsen), 0 utanför stenen
+    fn sten_under(&self, x: f32, z: f32) -> f32 {
+        (0..=6).map(|j| sten_hojd(self.sten_c, self.sten_ry, x, z + FOT.0 + (FOT.1 - FOT.0) * j as f32 / 6.)).fold(0., f32::max)
+    }
+
     /// munnens mitt i världen och huvudets framåtriktning
     fn mun_varld(&self, sc: &Scene) -> (Vec3, Vec3) {
         let m = sc.world_matrix(self.huvud);
@@ -311,7 +318,7 @@ impl Dino {
         let langd = (0.6 * str1 + str2 + strack).min(1.);   // halsen sträcks
         let hx = -0.12 * upp - 0.14 * str1 - 0.22 * str2 + 0.12 * ledsen + 0.14 * sten - 0.1 * forv + 0.1 * ner - 0.08 * titta - 0.12 * strack
             + 0.06 * tugga * (TAU * 2.3 * (t - TUGGA.0)).sin() - 0.06 * glad2;
-        let hy = -0.14 * ledsen - 0.12 * sten - 0.1 * glad1 - 0.28 * glad2 + 0.02 * (TAU * t / 5.1).sin() * (1. - upp);
+        let hy = -0.14 * ledsen - 0.12 * sten - 0.1 * glad1 - 0.28 * glad2 + 0.02 * (TAU * t / 5.1).sin() * (1. - upp) - VANT * mjuk((t - 21.0) / 3.2);
         let hz = 0.06 * glad1 + 0.07 * glad2 * (TAU * 0.35 * (t - 27.5)).sin() - 0.05 * ledsen;
         vrid("neck1", 0.5 * hx, 0.4 * hy, 0.4 * hz);
         vrid("head", 0.6 * hx - 0.05 * a, 0.6 * hy, 0.6 * hz);
@@ -332,6 +339,10 @@ impl Dino {
         let bas = vec3(0., self.vila_y + (0.005 * ut_bak * (2. * fas).cos()) as f32, z as f32);
         sc[self.rot].rotation = q;
         sc[self.rot].position = bas + self.bakta - q * self.bakta;
+        // fötterna i marken eller på stenen: lägsta tån (över marken eller stenens topp under foten) sätts på ytan
+        let lagst = self.tar.iter().map(|(id, y0)| { let w = sc.world_matrix(*id).w_axis;
+            w.y - y0 - self.sten_under(w.x, w.z) }).fold(f32::MAX, f32::min);
+        if lagst.is_finite() { let p = sc[self.rot].position; sc[self.rot].position = p - vec3(0., lagst, 0.); }
 
         let blinka = blink(t, &[2.4, 4.6, 12.9, 14.8, 16.1, 19.9, 21.9, 31.2]);
         let mun = 0.1 + 0.3 * ser + 0.35 * str1 + 0.45 * str2 + 0.6 * glad1 + 0.9 * forv + 0.2 * titta
@@ -352,8 +363,8 @@ impl Dino {
     fn kamera(&self, t: f64) -> Camera {
         let u = mjuk((t - 21.0) / 3.2);
         let zc = P as f32 - 0.1;
-        let pos = vec3(-6.6, 1.3, zc).lerp(vec3(-4.9, 1.25, P as f32 + 0.3), u as f32);
-        let mot = vec3(0., 1.15, zc).lerp(vec3(0., 1.08, P as f32 + 0.3), u as f32);
+        let pos = vec3(-6.6, 1.3, zc).lerp(vec3(-4.6, 1.3, P as f32 + 1.45), u as f32);
+        let mot = vec3(0., 1.15, zc).lerp(vec3(0., 1.08, P as f32 + 0.35), u as f32);
         Camera::perspective(30.).position(pos).look_at(mot).clip(0.05, 60.)
     }
 }
@@ -687,12 +698,19 @@ impl Video for Dino {
         let sk = pr(vec3(pos.x, 0., pos.z));
         let skr = cam.pixel_size(vec3(pos.x, 0., pos.z), 1.0, HEIGHT as f32) as f64;
         // kontaktskuggor: mörkare och mindre ju närmare marken tån är (som ../fframes)
-        let fotskugga: Vec<Svgr<'a>> = self.tar.iter().filter_map(|(id, y0)| {
-            let w = f.world_matrix(*id).w_axis; let hojd = (w.y - y0).max(0.) as f64;
-            let q = cam.project(vec3(w.x, 0., w.z + 0.02), WIDTH as f32, HEIGHT as f32)?; let r = cam.pixel_size(vec3(w.x, 0., w.z), 1., HEIGHT as f32) as f64;
+        let mut fotskugga: Vec<Svgr<'a>> = vec![];
+        let mut stenskugga: Vec<Svgr<'a>> = vec![];
+        for (id, y0) in &self.tar {
+            let w = f.world_matrix(*id).w_axis;
+            let yta = if sten_syns { self.sten_under(w.x, w.z) } else { 0. };
+            let hojd = (w.y - y0 - yta).max(0.) as f64;
             let o = 0.32 * (1. - hojd / 0.08).clamp(0., 1.);
-            Some(fframes::svgr!(<ellipse cx={q.x as f64} cy={q.y as f64} rx={0.11 * r} ry={0.03 * r} fill="#3E2A30" opacity={o} filter="url(#mjuk)" />))
-        }).collect();
+            if o <= 0.005 { continue; }
+            let Some(q) = cam.project(vec3(w.x, yta, w.z + 0.02), WIDTH as f32, HEIGHT as f32) else { continue };
+            let r = cam.pixel_size(vec3(w.x, yta, w.z), 1., HEIGHT as f32) as f64;
+            let e = fframes::svgr!(<ellipse cx={q.x as f64} cy={q.y as f64} rx={0.11 * r} ry={0.03 * r} fill="#3E2A30" opacity={o} filter="url(#mjuk)" />);
+            if yta > 0.01 { stenskugga.push(e) } else { fotskugga.push(e) }
+        }
         let ss = pr(self.sten_c);
         let ssr = cam.pixel_size(self.sten_c, 1.0, HEIGHT as f32) as f64;
         let sten_skugga = if sten_syns { fframes::svgr!(<ellipse cx={ss[0]} cy={ss[1] + 0.03 * ssr} rx={0.62 * ssr} ry={0.12 * ssr} fill="url(#skugga)" />) } else { Svgr::empty() };
@@ -715,6 +733,7 @@ impl Video for Dino {
             <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
             <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
             {sprickor}
+            <g mask="url(#stenfyll)">{stenskugga}</g>
         </g>);
         let lager3d = if fyll > 0. && fyll < 1. { fframes::svgr!(<g mask="url(#stenfyll)">{lager3d}</g>) } else { lager3d };
         // kritan ritar stenen
@@ -731,10 +750,11 @@ impl Video for Dino {
             <defs>
                 <filter id="toon" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
                     <feComponentTransfer>
-                        <feFuncR type="discrete" tableValues="0.72 0.88 1 1" />
-                        <feFuncG type="discrete" tableValues="0.68 0.84 0.985 0.985" />
-                        <feFuncB type="discrete" tableValues="0.8 0.89 0.95 0.95" />
+                        <feFuncR type="discrete" tableValues="0.8 0.9 1 1" />
+                        <feFuncG type="discrete" tableValues="0.76 0.865 0.985 0.985" />
+                        <feFuncB type="discrete" tableValues="0.86 0.91 0.95 0.95" />
                     </feComponentTransfer>
+                    <feGaussianBlur stdDeviation="3.2" />
                 </filter>
                 <filter id="krita" x="-0.2" y="-0.2" width="1.4" height="1.4">
                     <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="korn" />
