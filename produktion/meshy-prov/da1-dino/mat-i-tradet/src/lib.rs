@@ -24,7 +24,7 @@ const PAPPER: &str = "#F6EFE4";
 const KONTUR: u32 = 0xB23A62;
 const KONTUR_TJOCK: f32 = 0.011;
 /// munnens bredd mot leendet i ansikte.json (Sanna 19/12: mindre mun)
-const MUN_STORLEK: f32 = 0.58;
+const MUN_STORLEK: f32 = 0.46;
 /// Meshys färdiga hundgång (som ../fframes, format/3d-dinor.md): en cykel tar PRESET_TID s, och kroppen går PRESET_FART enheter/s
 /// när gången är helt inblandad (mätt så fötterna står still)
 const PRESET_TID: f64 = 1.3;
