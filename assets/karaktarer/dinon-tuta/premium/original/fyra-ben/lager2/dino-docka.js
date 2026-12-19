@@ -70,7 +70,7 @@ const FAMILJ = {
     svansFlytt: [-8, -34], svansVrid: -7, svansLang: [1.6, 0.92],   // lång, smal svans som en diplodocus (Sanna 19/12)   // svansen högre upp på den rundade bakdelen och lite uppåt (Sanna 19/12: "tail should go up a bit")
     // svansen i kod som en diplodocus (Sanna 19/12: "create new longer tail in code", "study species dino tail and mimic"): bred rot som fortsätter höften,
     // ryggens linje rakt bakåt, nästan vågrät (släpar inte), smalnar långsamt till en tunn piskspets, en rad små taggar som krymper bakåt
-    svansKod: { rot: [935, 526], L: 640, bred: 72, spets: 4, form: 1.6, vinkel: [12, -1, -24], mage: 0.3, skarv: 34, mjukKant: 10,
+    svansKod: { rot: [935, 526], L: 640, bred: 72, spets: 4, form: 1.6, vinkel: [12, -1, -24], mage: 0, skarv: 34, mjukKant: 10,
       tagg: { fran: 30, till: 0.62, steg: 30, bas: 26, hojd: 15 } },
     gangFram: true,   // gången framåt (Sanna 19/12: "look like walking backwards")
     tanderOppen: true,   // tänder bara i öppen mun, större då (Sanna 19/12)
@@ -470,7 +470,7 @@ async function ladda(mapp = '', form = {}) {
     f.fillStyle = H2.fyll; f.fill(kontur); sk(false);
     f.save(); f.clip(kontur);
     const mage = new Path2D(); ner.forEach(q => mage.lineTo(...q)); for (let i = r.length - 1; i >= 0; i--) { const p = r[i], [nx, ny] = N(p), d = p.w * (1 - 2 * K.mage * (1 - 0.3 * p.u)); mage.lineTo(p.x + nx * d, p.y + ny * d); }
-    f.fillStyle = H2.mage; f.fill(mage);   // ljus undersida som kroppens mage
+    if (K.mage) { f.fillStyle = H2.mage; f.fill(mage); }   // ljus undersida (mage: 0 = ingen, Sanna 19/12: "no white part in tail")
     f.fillStyle = f.createPattern(korn(), 'repeat'); f.fillRect(-W, -H, 3 * W, 3 * H + TAK);
     { let z = 13; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647; f.fillStyle = 'rgba(120,70,145,0.75)';   // prickband under ryggen, glesnar mot spetsen
       for (let rad2 = 0; rad2 < 2; rad2++) for (let i = 3 + rnd() * 3; i < 60; i += (4.5 + rad2 * 1.5) * (0.8 + rnd() * 0.45)) { const p = r[Math.round(i)], [nx, ny] = N(p), d = -p.w + 15 + rad2 * 13 * (p.w / K.bred) + rnd() * 3, rr = (3.4 - rad2 * 0.8) * (0.45 + 0.55 * p.w / K.bred) * (0.8 + rnd() * 0.4);
