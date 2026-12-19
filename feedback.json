@@ -25392,8 +25392,9 @@
   "sec": -1,
   "tags": [],
   "note": "looks a bit too pale, review light",
-  "fixed": false,
+  "fixed": true,
   "at": 1797629495580,
-  "render": "2026-12-18 21:35 (hunden står i sandlådan: framkanten framför honom, mitt i lådan, sandstänket bakom kanten)"
+  "render": "2026-12-18 21:35 (hunden står i sandlådan: framkanten framför honom, mitt i lådan, sandstänket bakom kanten)",
+  "fixedAt": 1797676695737
  }
 }
