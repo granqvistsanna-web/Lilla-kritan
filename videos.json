@@ -18881,5 +18881,13 @@
   "file": "avsnitt/102-tittut-i-skogen/storyboard/animatik.mp4",
   "status": "granska",
   "name": "102 Tittut i skogen – animatik"
+ },
+ "101-mat-i-tradet": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-mat-i-tradet-1219-2325.mp4",
+  "duration": 34.0,
+  "rendered": "2026-12-19 23:25 (3D-dinor i ängen, mamman står på marken, Malins 16 repliker (v4), ljud: tassteg, kritan ritar, tuggan)",
+  "file": "produktion/meshy-prov/da1-dino/mat-i-tradet.mp4",
+  "status": "granska",
+  "name": "DA-1 Mat i trädet"
  }
 }
