@@ -12,7 +12,7 @@ await p.goto(`http://localhost:${srv.address().port}/rigg/rigg.html?render`); aw
 const res = await p.evaluate(() => {
   const ryck = [], mark = [], lugnt = [], N = LANGD * 60, rows = [];
   for (let i = 0; i <= N; i++) { const t = i / 60, st = lage(t), r = {}; for (const k in st) if (typeof st[k] === 'number' && k !== 't' && k !== 's') r[k] = st[k]; rows.push(r);
-    const y0 = 790 - FlygodlaDocka.lagst({ ...st, x: 0, y: 0 }), pos = { ...st, x: 0, y: y0 - st.h }, low = FlygodlaDocka.lagst(pos);
+    const y0 = 790 - FlygodlaDocka.lagst({ ...st, x: 0, y: 0, sta: 1, fall: Math.max(st.fall, 0.6) }), pos = { ...st, x: 0, y: y0 - st.h }, low = FlygodlaDocka.lagst(pos);
     if (low > 790.5) mark.push(`${t.toFixed(2)}s del ${(low - 790).toFixed(1)} px under marken`);
     if (t > 8.0 && t < 11.0) { const f = Math.max(...FlygodlaDocka.fotter(pos).map(p => p[1])); if (790 - f > 1.5) mark.push(`${t.toFixed(2)}s fötterna ${(790 - f).toFixed(1)} px över marken`); }
     if (Math.abs(st.rot) > 15 || Math.abs(st.huvud) > 15) lugnt.push(`${t.toFixed(2)}s rot ${st.rot.toFixed(1)} huvud ${st.huvud.toFixed(1)}`);

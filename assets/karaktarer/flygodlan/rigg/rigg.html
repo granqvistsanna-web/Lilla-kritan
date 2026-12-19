@@ -59,38 +59,51 @@ function lage(t) {
   }
   // blink (inte mitt i glad)
   for (const b of [1.6, 4.9, 8.2, 9.1, 12.6]) blund = Math.max(blund, 1 - Math.min(1, Math.abs(t - b) / 0.07));
-  return { t, h, rot, sy, vinge, bortVinge: bort, fall, vingeS, huvud, kake, glad, blund, titt, tittY, kind, s: stracka(t) };
+  // svansen: lugnt gung i vila, följer gungningen efter i flykten, viftar lite när hon är glad (+ = spetsen ner)
+  const svans = 3 * Math.sin(2 * PI * t / 2.3) + 3 * luft * Math.sin(2 * PI * t / 1.2 - 1.9) * (1 - fall) + 4 * Math.sin(PI * ss(7.55, 8.0, t)) + 5 * glad * Math.sin(2 * PI * t / 0.55);
+  const sta = ss(7.45, 7.5, t) * (1 - ss(11.72, 11.77, t));   // de stående benen sträcks ner precis när hon når marken, och dras upp när hon lyfter
+  return { t, h, rot, sy, sta, vinge, bortVinge: bort, fall, vingeS, svans, huvud, kake, glad, blund, titt, tittY, kind, s: stracka(t) };
 }
 
 let D; const c = document.getElementById('c').getContext('2d');
-function bakgrund(s, vit) {
+function bakgrund(s, vit, gy) {   // gy = markens överkant i bild
   if (vit) { c.fillStyle = '#7aa486'; c.fillRect(0, 0, 1600, 900); return; }
   const g = c.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, '#BEDDE3'); g.addColorStop(0.55, '#F2E9D4'); g.addColorStop(0.75, '#FCE5C2'); c.fillStyle = g; c.fillRect(0, 0, 1600, 900);
   c.fillStyle = '#FFFBF2'; for (const [x, y, r] of [[300, 160, 60], [1100, 120, 48], [1500, 220, 40]]) { const xx = ((x + s * 0.06) % 1900) - 150; c.beginPath(); c.ellipse(xx, y, r * 2, r, 0, 0, 2 * PI); c.fill(); }
-  c.fillStyle = '#AFD3AE'; c.beginPath(); c.moveTo(0, 700); for (let x = 0; x <= 1600; x += 40) c.lineTo(x, 690 + 18 * Math.sin((x + s * 0.3) / 120)); c.lineTo(1600, 900); c.lineTo(0, 900); c.fill();
-  const gy = 690 + (MARK - 600) * SK; c.fillStyle = '#8FC49A'; c.fillRect(0, gy, 1600, 900 - gy);
+  c.fillStyle = '#AFD3AE'; c.beginPath(); c.moveTo(0, gy - 108); for (let x = 0; x <= 1600; x += 40) c.lineTo(x, gy - 118 + 18 * Math.sin((x + s * 0.3) / 120)); c.lineTo(1600, 900); c.lineTo(0, 900); c.fill();
+  c.fillStyle = '#8FC49A'; c.fillRect(0, gy, 1600, 900 - gy);
   c.fillStyle = '#3E9B80'; for (let x = -((s * SK) % 140); x < 1600; x += 140) for (const [ox, oy] of [[0, 18], [70, 50]]) { c.beginPath(); c.ellipse(x + ox, gy + oy, 14, 5, 0, 0, 2 * PI); c.fill(); }
   return gy;
 }
+// ?uttryck: hon står och visar uttrycken ett i taget (1,8 s var, 0,35 s blandning), andas och blinkar
+const UNAMN = Object.keys(UTTRYCK), UL = 1.8;
+function lageUttryck(t) {
+  const i = Math.floor(t / UL) % UNAMN.length, lok = t % UL, fore = UTTRYCK[UNAMN[(i + UNAMN.length - 1) % UNAMN.length]], nu = UTTRYCK[UNAMN[i]];
+  const a = Math.sin(2 * PI * t / 2.4), bas = { t, h: 0, rot: 4, sy: 1 + 0.012 * a, sta: 1, fall: 1, s: 0, svans: 3 * Math.sin(2 * PI * t / 2.3), huvud: 1.2 * a };
+  const f = FlygodlaDocka.blanda({ ...bas, ...fore }, { ...bas, ...nu }, ss(0, 0.35, lok));
+  f.blund = Math.max(0, 1 - Math.abs(lok - 1.2) / 0.07) * (nu.glad ? 0 : 1); f.namn = UNAMN[i]; return { ...bas, ...f };
+}
 function rita(t) {
-  const st = lage(t), vit = q.has('vit') || q.has('ark');
+  const st = q.has('uttryck') ? lageUttryck(t) : lage(t), vit = q.has('vit') || q.has('ark');
   document.getElementById('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1);
-  const s = st.s * V, gy = bakgrund(s, vit);
-  const y0 = MARK - FlygodlaDocka.lagst({ ...st, x: 0, y: 0, h: 0 });   // fötterna på marken när h = 0
-  const ox = FX - 560 * SK, oy = q.has('nara') ? 470 - (y0 - st.h + 520) * SK : (gy ?? 690 + (MARK - 600) * SK) - MARK * SK;   // vid ?vit ritas ingen mark, men samma höjd
+  const y0 = MARK - FlygodlaDocka.lagst({ ...st, x: 0, y: 0, sta: 1, fall: Math.max(st.fall, 0.6) });   // de STÅENDE benen på marken när h = 0 (flygfötterna hänger ovanför)
+  const G = 690 + (MARK - 600) * SK, ox = FX - 560 * SK;
+  const oy = q.has('nara') ? 470 - (y0 - st.h + 520) * SK : G - MARK * SK;   // närbild: kameran följer figuren, marken följer med
+  const gy = oy + MARK * SK; bakgrund(st.s * V, vit, gy);
   if (!vit) {   // kontaktskugga, mindre och svagare högre upp
     const k = 1 - Math.min(1, st.h / 420); c.fillStyle = `rgba(21,71,63,${0.18 + 0.25 * k})`;
-    c.beginPath(); c.ellipse(ox + 640 * SK, oy + MARK * SK + 4, 190 * SK * (0.5 + 0.5 * k), 14 * SK, 0, 0, 2 * PI); c.fill(); }
+    c.beginPath(); c.ellipse(ox + 600 * SK, oy + MARK * SK + 4, 190 * SK * (0.5 + 0.5 * k), 14 * SK, 0, 0, 2 * PI); c.fill(); }
   c.save(); c.translate(ox, oy); c.scale(SK, SK); D.rita(c, { ...st, x: 0, y: y0 - st.h }, { kant: KANT }); c.restore();
   window.senast = { st, y0, ox, oy };
 }
-function ark(t) {   // alla uttryck, på marken
+function ark(t) {   // alla uttryck, nära huvudet (5 × 2)
   const namn = Object.keys(UTTRYCK); c.fillStyle = '#7aa486'; c.fillRect(0, 0, 1600, 900);
-  namn.forEach((n, i) => { const s2 = 0.36, x = 40 + (i % 3) * 520, y = 40 + Math.floor(i / 3) * 430;
-    const st = { ...L({ fall: 1, rot: 4 }), ...UTTRYCK[n] }; c.save(); c.translate(x, y); c.scale(s2, s2); D.rita(c, st, { kant: KANT }); c.restore();
-    c.fillStyle = '#123'; c.font = '28px sans-serif'; c.fillText(n, x + 20, y + 380); });
+  namn.forEach((n, i) => { const s2 = 0.78, x = (i % 5) * 320, y = Math.floor(i / 5) * 450;
+    const st = { ...L({ fall: 1 }), ...UTTRYCK[n], t }; c.save(); c.beginPath(); c.rect(x, y, 320, 450); c.clip();
+    c.translate(x + 160 - 390 * s2, y + 230 - 440 * s2); c.scale(s2, s2); D.rita(c, st, { kant: KANT }); c.restore();
+    c.fillStyle = '#fff'; c.fillRect(x + 10, y + 400, 150, 38); c.fillStyle = '#123'; c.font = '26px sans-serif'; c.fillText(n, x + 18, y + 428); });
 }
-window.lage = lage; window.LANGD = LANGD; window.SK = SK; window.KANT = KANT; window.HOJD = HOJD;
+window.lage = lage; window.lageUttryck = lageUttryck; window.LANGD = LANGD; window.SK = SK; window.KANT = KANT; window.HOJD = HOJD;
 (async () => {
   D = await FlygodlaDocka.ladda('../'); window.D = D;
   const R = q.has('ark') ? ark : rita; window.rita = R; window.klar = true;

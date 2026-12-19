@@ -4,7 +4,7 @@ import numpy as np, json
 from PIL import Image
 from scipy import ndimage
 ut = {}
-for n in ['kropp', 'huvud', 'kake', 'vinge']:
+for n in ['kropp', 'svans', 'huvud', 'kake', 'vinge', 'vinge-vikt', 'ben-sta', 'fotter']:
     a = np.asarray(Image.open(n + '.png'))[..., 3] > 128
     kant = a & ~ndimage.binary_erosion(a)
     ys, xs = np.nonzero(kant); o = np.lexsort((xs, ys))[::3]
