@@ -1,5 +1,5 @@
 {
- "at": 1797678569,
+ "at": 1797678579,
  "jobb": [
   {
    "text": "avsnitt/102-tittut-i-skogen/storyboard/bygg.mjs",
@@ -122,7 +122,8 @@
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
    "vad": "förhandsvisning",
-   "koad": 1797678473
+   "koad": 1797678473,
+   "start": 1797678578
   },
   {
    "text": "avsnitt/102-tittut-i-skogen/storyboard/kamera-prov.mjs",
