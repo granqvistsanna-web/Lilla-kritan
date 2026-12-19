@@ -18253,7 +18253,9 @@
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-de.mp4",
   "status": "schemalagd",
   "name": "076 Der Leopard besucht die Tiere (tyska)",
-  "approved": 1797458725185
+  "approved": 1797458725185,
+  "publish": "2026-12-20_09:00",
+  "youtube": "https://youtu.be/fpB1FmayxaE"
  },
  "080-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/080-de-1216-2129.mp4",
