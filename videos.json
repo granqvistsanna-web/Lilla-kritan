@@ -18855,11 +18855,11 @@
   "name": "Mix: Leka med djuren (utkast 2)"
  },
  "101": {
-  "duration": 10.0,
-  "rendered": "2026-12-19 01:43",
-  "file": "assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/familj.mp4",
+  "duration": 248.9,
+  "rendered": "2026-12-19 01:49 (Alla dinor är Sannas rosa långhals i olika färger: dinon rosa, mamma lila, syskonen gul, turkos och blå, triceratopsen orange med tre horn i kod. Enkel grön värld på krämpapper, storyboardens tider och Malins röst.)",
+  "file": "avsnitt/101-var-ar-mamma/utkast-1/film/utkast-1.mp4",
   "status": "granska",
-  "name": "101 Var är mamma? (ny äng, Sannas gräsband)",
+  "name": "Utkast 1: pappersdockan",
   "stills": [
    {
     "label": "Referens 5 (huvudriktning)",
@@ -18885,6 +18885,7 @@
     "label": "Utsikten",
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0142-6.jpg"
    }
-  ]
+  ],
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0149.mp4"
  }
 }
