@@ -307,7 +307,11 @@ impl Dino {
         d.ljud = d.ljudet();
         // tuvorna: närmare kameran (−x) än tårna. Barnet: vid starten, framför bak- och framfötterna där det stannar och framför stenen;
         // mamman: framför framfötterna (mätta i hennes pose)
-        let mut tuvor = vec![(vec3(-0.4, 0., -0.15), 0.2, 1), (vec3(-0.34, 0., 0.48), 0.18, 2), (vec3(-0.33, 0., 1.0), 0.19, 3), (vec3(-0.55, 0., 1.45), 0.21, 4)];
+        let mut tuvor = vec![(vec3(-0.4, 0., -0.15), 0.2, 1), (vec3(-0.34, 0., 0.48), 0.18, 2), (vec3(-0.33, 0., 1.0), 0.19, 3)];
+        // två tuvor mot stenens fot, på kamerasidan
+        let c = d.sten_c;
+        tuvor.push((vec3(-STEN_RX - 0.06, 0., c.z - 0.2), 0.2, 4));
+        tuvor.push((vec3(-STEN_RX * 0.8, 0., c.z + STEN_RZ * 0.75), 0.17, 8));
         let mut ms = d.mamma.farg.clone();
         d.mamma.posera(&mut ms, 8.);
         for (i, (id, _)) in d.mamma.tar.iter().take(2).enumerate() {
@@ -589,7 +593,7 @@ fn holje(mut p: Vec<[f64; 2]>) -> Vec<[f64; 2]> {
 const MAMMA_S: f32 = 2.57;
 /// var mamman står: x (djupet, bakom trädet) och z (till höger om stammen)
 /// i trädets djup (x), så att fötterna står på samma mark som stammen; till höger om stammen (z)
-const MAMMA_POS: [f32; 2] = [0.75, 5.7];
+const MAMMA_POS: [f32; 2] = [0.75, 6.05];
 /// vridning kring y: vänd mot trädet (−z) och lite mot kameran
 const MAMMA_VRID: f32 = -2.55;
 const MAMMA_KONTUR: u32 = 0x5E3A86;
@@ -1074,10 +1078,15 @@ impl Video for Dino {
         let frukt = self.frukten(&f, &cam, t);
         let (trad, gren, blad) = self.tradet(&cam, t);
         let Some(ang) = ctx.get_image("ang.jpg") else { return Svgr::empty() };
+        // den långa helbilden står inte still: hela bilden glider sakta 3,5 % närmare (som en zoom, så inget glider mot ängen);
+        // när kameran åker in mot närbilden går zoomen tillbaka
+        let zf = 1. + 0.035 * mjuk(t / 20.) * (1. - mjuk((t - 21.) / 3.2));
+        let skjut = format!("translate(960 560) scale({zf:.5}) translate(-960 -560)");
         // när kameran går närmare: ängen förstoras och blir mjukare
         let u = mjuk((t - 21.0) / 3.2);
         let (bs, bblur) = (1. + 0.32 * u, 2.2 * u);
-        let btr = format!("translate(960 700) scale({bs}) translate(-960 -700)");
+        // ängen ligger 9 % större och 110 px åt vänster, så att det vita vattenfallet står bakom stammen och inte vid mammans haka
+        let btr = format!("translate(960 700) scale({bs}) translate(-960 -700) translate(-110 0) translate(960 700) scale(1.12) translate(-960 -700)");
         let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
         // mammans skugga mitt under fötterna
         let mfot = self.mamma.tar.iter().map(|(id, _)| { let w = mf.world_matrix(*id).w_axis; vec3(w.x, 0., w.z) }).sum::<Vec3>() / self.mamma.tar.len().max(1) as f32;
@@ -1113,7 +1122,19 @@ impl Video for Dino {
         }
         let ss = pr(self.sten_c);
         let ssr = cam.pixel_size(self.sten_c, 1.0, HEIGHT as f32) as f64;
-        let sten_skugga = if sten_syns { fframes::svgr!(<ellipse cx={ss[0]} cy={ss[1] + 0.03 * ssr} rx={0.62 * ssr} ry={0.12 * ssr} fill="url(#skugga)" />) } else { Svgr::empty() };
+        // stenens skugga: violett kontaktskugga som fötternas, i markens perspektiv, och en mjuk pöl runt
+        let sten_skugga = if sten_syns {
+            let c = vec3(self.sten_c.x, 0., self.sten_c.z);
+            // lite mot kameran, så att skuggan syns under stenens framkant och inte bara bakom den
+            let kontakt = match markoval(&cam, c - vec3(STEN_RX * 0.45, 0., 0.), STEN_RZ * 1.08) {
+                Some((x, y, rx, ry)) => fframes::svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry * 0.7} fill={SKUGGA} opacity="0.34" filter="url(#mjuk)" />),
+                None => Svgr::empty() };
+            let pol = match markoval(&cam, c, STEN_RZ * 1.5) {
+                Some((x, y, rx, ry)) => fframes::svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill="url(#pol)" />),
+                None => Svgr::empty() };
+            fframes::svgr!(<g style="mix-blend-mode:multiply">{pol}{kontakt}</g>)
+        } else { Svgr::empty() };
+        let _ = (ss, ssr);
         let sprickor = if sten_syns { self.sprickor(&cam) } else { Svgr::empty() };
         // fyllningen: den riktiga stenen syns i en cirkel som växer från teckningens mitt (bara stenen; dinon står utanför)
         let fyllmask = if fyll > 0. && fyll < 1. {
@@ -1128,10 +1149,22 @@ impl Video for Dino {
             </mask>)
         } else { Svgr::empty() };
 
+        // ljuset: solen uppe till vänster ger en svag varm kant upptill/till vänster, gräset en svag grön ton på magen (multiply)
+        let grön = |p: Vec3, id: &'static str| -> (f64, f64) {
+            let g = pr(p);
+            let k = cam.pixel_size(p, 1., HEIGHT as f32) as f64;
+            let _ = id;
+            (g[1] - 0.45 * k, g[1])
+        };
+        let (bg0, bg1) = grön(vec3(pos.x, 0., pos.z), "barn");
+        let (mg0, mg1) = grön(mfot, "mamma");
+        let kant_px = 4. + 3. * u;
         let lager3d = fframes::svgr!(<g>
             {sten_skugga}
             <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
             <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+            <g style="mix-blend-mode:screen" opacity="0.5"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#kantljus)" /></g>
+            <g style="mix-blend-mode:multiply" opacity="0.22" mask="url(#dinoform)"><rect width="1920" height="1080" fill="url(#gronbarn)" /></g>
             {sprickor}
             <g mask="url(#stenfyll)">{stenskugga}</g>
         </g>);
@@ -1193,7 +1226,17 @@ impl Video for Dino {
                 <mask id="tuvmask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#tuvbas)" /></mask>
                 <filter id="kantmjuk" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="2.2" /></filter>
                 <radialGradient id="frukt" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#FF9A62" /><stop offset="1" stop-color="#E8553A" /></radialGradient>
+                <filter id="kantljus" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                    <feOffset in="SourceAlpha" dx={kant_px} dy={kant_px * 1.2} result="o" />
+                    <feComposite in="SourceAlpha" in2="o" operator="out" result="kant" />
+                    <feGaussianBlur in="kant" stdDeviation="1.6" result="kb" />
+                    <feFlood flood-color="#FFE3AE" />
+                    <feComposite in2="kb" operator="in" />
+                </filter>
+                <linearGradient id="gronbarn" gradientUnits="userSpaceOnUse" x1="0" y1={bg0} x2="0" y2={bg1}><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#8CC79A" /></linearGradient>
+                <linearGradient id="gronmamma" gradientUnits="userSpaceOnUse" x1="0" y1={mg0 - (mg1 - mg0) * 1.2} x2="0" y2={mg1}><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#8CC79A" /></linearGradient>
             </defs>
+            <g transform={skjut}>
             <rect width="1920" height="1080" fill={PAPPER} />
             <g filter="url(#suddig)"><image href={ang.href()} x="0" y="0" width="1920" height="1080" transform={btr} /></g>
             {trad}
@@ -1202,6 +1245,8 @@ impl Video for Dino {
             {mfotskugga}
             <image href={mbf.href()} x="0" y="0" width="1920" height="1080" />
             <g style="mix-blend-mode:multiply"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+            <g style="mix-blend-mode:screen" opacity="0.5"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" filter="url(#kantljus)" /></g>
+            <g style="mix-blend-mode:multiply" opacity="0.22" mask="url(#mammaform)"><rect width="1920" height="1080" fill="url(#gronmamma)" /></g>
             <g mask="url(#mammaform)">{mansikte}</g>
             {blad}
             <g style="mix-blend-mode:multiply">{bpol}</g>
@@ -1211,6 +1256,7 @@ impl Video for Dino {
             <g mask="url(#dinoform)">{ansikte}</g>
             <g filter="url(#korn)">{tuvor}</g>
             {krita}
+            </g>
         </svg>)
     }
 }
