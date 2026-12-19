@@ -1,14 +1,6 @@
 {
- "at": 1797676852,
+ "at": 1797676913,
  "jobb": [
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
-   "vad": "render",
-   "koad": 1797673764,
-   "start": 1797673764,
-   "slut": 1797673767,
-   "kod": 0
-  },
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
    "vad": "förhandsvisning",
    "koad": 1797676734,
-   "start": 1797676735
+   "start": 1797676735,
+   "slut": 1797676912,
+   "kod": 0
   },
   {
    "text": "avsnitt/102-tittut-i-skogen/storyboard/bygg.mjs",
