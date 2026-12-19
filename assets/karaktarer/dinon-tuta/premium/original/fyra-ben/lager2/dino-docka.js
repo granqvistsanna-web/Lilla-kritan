@@ -66,6 +66,13 @@ const FAMILJ = {
   // mamma: 1,6 gånger hjälten, litet avlångt huvud på lång hals, långa ben, lång svans, ögonfransar
   mamma:  { k: 0.80, stegL: 40, huvud: [0.8, 0.74], hals: 1.32, kropp: 0.95, ben: 26, svans: [1.25, 0.95], oga: 1.1, fransar: 1, utanKind: true,   // inga rosa kinder på mamma, inte heller när hon skrattar (Sanna 19/12)
     lar: { x: 866, y: 552, rx: 84, ry: 64 },   // sittande lår på hennes bakhöft (benfästet NB 861), inte hjältens (800, 518) mitt på magen
+    tanderOppen: true,   // tänder bara i öppen mun, större då (Sanna 19/12)
+    halsMjuk: { k: 1.3, form: 1.05, bias: 30, svaj: 4 },   // "make neck more bendy" (Sanna 19/12); bias: halsen snett framåt-uppåt som en apatosaurus
+    halsLang: { y: 322, P: 55, n: 4 },   // mycket lång hals som en diplodocus (Sanna 19/12): halsbågen 4 × 55 px längre
+    // halsen i kod, en egen del skild från kroppen (Sanna 19/12: "can neck be code … separated from body"); klipp = kroppsbildens hals bort, axeltaggen (350–396) ligger kvar på kroppen
+    halsKod: { F: 448, S: [455, 491], Bk: 558, R: 0.8, bred: { fram: 34, bak: 16, langd: 170 }, klipp: [],   // kroppen saknar hals (kropp-utan-hals.py), inget att klippa bort
+      fyll: 'rgb(176,132,197)', mage: 'rgb(241,221,220)', skugga: 'rgba(110,62,140,0.22)', dx: 48, dy: 14,   // färger ur kropp-utan-hals-sanna.jpg
+      rand: 'rgb(98,58,114)', taggFarg: 'rgb(124,79,148)', tagg: { forst: 70, steg: 31, bas: 14, hojd: 17 } },
     farg: { hue: 276, hue2: 268, matt: 0.6, matt2: 0.75, ljus: 0.02, ljus2: -0.04 } } };
 const vinkel = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0;
@@ -203,13 +210,17 @@ function gangBen(b, st) {   // fotens framsteg (px, + bakåt) och lyft i gången
 // fm (figurens form): remsorna följer kroppens tjocklek upp till axeln (y 375, där ryggen möter halsen, så att konturen går ihop)
 // och halsens längd ovanför (mjuk övergång till y 325). k = remsans höjdskala.
 function halsBage(hals, form = 1.5, kort = 0, fm = FORM0, hs = HALS) {
-  const HALS = hs, B = rad(hals), Ls = HALS.bas - HALS.bojTopp - kort, n = Math.ceil((HALS.bas - HALS.topp) / HALS.steg), ut = [];
-  let x = HALS.sx, y = HOFT + (HALS.bas - HOFT) * fm.kropp;
-  for (let i = 0; i <= n; i++) { const s = i * HALS.steg, y0 = HALS.bas - s, u = Math.min(1, s / Ls), th = B * Math.pow(u, form), k = fm.kropp + (fm.hals - fm.kropp) * ss(375, 325, y0);
+  // fm.halsLang { y, P, n } (mamma): halsen förlängs genom att raderna y-P..y (en tagg, sömmar i dalarna) upprepas n gånger, i stället för att sträckas
+  const HL = fm.halsLang, Lx = HL ? HL.n * HL.P : 0;
+  const HALS = hs, B = rad(hals), Ls = HALS.bas - HALS.bojTopp - kort + Lx, n = Math.ceil((HALS.bas - HALS.topp + Lx) / HALS.steg), ut = [];
+  let x = HALS.sx + (fm.halsKod?.dx || 0), y = HOFT + (HALS.bas - HOFT) * fm.kropp + (fm.halsKod?.dy || 0);   // halsKod.dx/dy: kodhalsens fäste på kroppen (huvudet följer med)
+  for (let i = 0; i <= n; i++) { const s = i * HALS.steg, v0 = HALS.bas - s, y0 = !Lx || v0 > HL.y ? v0 : v0 > HL.y - Lx ? HL.y - ((HL.y - v0) % HL.P) : v0 + Lx;
+    const u = Math.min(1, s / Ls), th = B * Math.pow(u, form), k = fm.kropp + (fm.hals - fm.kropp) * ss(375, 325, y0);
     ut.push({ y0, x, y, th, k }); x += -Math.sin(th) * HALS.steg * k; y += -Math.cos(th) * HALS.steg * k; }
-  return ut;
+  ut.Lx = Lx; ut.A = HL ? HL.y : 0; return ut;
 }
-const halsM = (bage, y0, HALS = HALS0) => { const i = Math.max(0, Math.min(bage.length - 1, Math.round((HALS.bas - y0) / HALS.steg))), r = bage[i];
+const halsI = (bage, y0, HALS = HALS0) => Math.max(0, Math.min(bage.length - 1, Math.round((HALS.bas - y0 + (bage.Lx && y0 <= bage.A ? bage.Lx : 0)) / HALS.steg)));   // rader ovanför en förlängning (halsLang) ligger Lx längre upp längs halsen
+const halsM = (bage, y0, HALS = HALS0) => { const r = bage[halsI(bage, y0, HALS)];   // rader ovanför en förlängning (halsLang) ligger Lx längre upp längs halsen
   return M().translate(r.x, r.y).rotate(-r.th * 180 / PI).translate(-HALS.sx, -r.y0); };
 
 // Figurens egna mått (figurer/<id>/matt.json, skrivs av figurer/klipp.py): huvudets fäste, halsen, svansfästet, benfästena, ögon, mun,
@@ -250,7 +261,11 @@ async function ladda(mapp = '', form = {}) {
   const PM = new DOMMatrix([1, 0, 0, 1, 0, TAK]), T = m => PM.multiply(m);
   // geometri: alla matriser, benens glidning och lyftet ur marken
   function geometri(st) {
-    const bage = halsBage(st.hals, st.halsForm, st.halsKort, fm, HALS);
+    // fm.halsMjuk (mamma): böjligare hals – böjen sprids över hela halsen (form), förstärks (k), en liten framåtböj i vila (bias) och ett mjukt svaj (svaj, grader)
+    // bara små böjar (vila, gång, prat) blir mjukare; stora poser (plocka, huka, sova, > 50°) ritas som förut så att halsen inte viks ihop
+    const hm = fm.halsMjuk, stor = hm ? ss(20, 50, Math.abs(st.hals)) : 1;
+    const hv = hm ? st.hals * (1 + (hm.k - 1) * (1 - stor)) + (hm.bias + hm.svaj * Math.sin(2 * PI * (st.t || 0) / 2.8)) * (1 - stor) : st.hals;
+    const bage = halsBage(hv, hm ? hm.form + (st.halsForm - hm.form) * stor : st.halsForm, st.halsKort, fm, HALS);
     const benLyft = fm.ben * (1 - kl(st.y / 70)) * (1 - kl(Math.abs(st.rot) / 34));   // längre ben: kroppen högre när figuren står (benen glider ut ur magen), inte när den sitter, ligger eller reser sig på bakbenen (benen räcker inte då)
     const bas = lyftY => M().translate(st.x, st.y + lyftY - st.lyft - benLyft).translate(st.pivX, st.pivY).rotate(st.rot).translate(-st.pivX, -st.pivY);
     const delar = lyftY => {
@@ -264,7 +279,9 @@ async function ladda(mapp = '', form = {}) {
         ben[k] = { m, k: kk, ly };
       }
       const Ms = M0.translate(SVANS[0], HOFT + (SVANS[1] - HOFT) * fm.kropp).rotate(st.svans).scale(fm.svans[0], fm.svans[1]).translate(-SVANSBILD[0], -SVANSBILD[1]).translate(SVIN[0], SVIN[1] + st.sjunk);
-      const Mh = Mb.multiply(halsM(bage, HUVUD[1] + st.halsKort, HALS)).translate(HUVUD[0], HUVUD[1] + st.halsKort).rotate(st.huvud).scale(st.hsk * fm.huvud[0], st.hsk * fm.huvud[1]).translate(-HUVUD[0], -HUVUD[1]);
+      // lång hals (halsLang): huvudet sitter halsKort px ner längs den förlängda halsen (räknat i bågens index, inte i bildrader)
+      const rH = bage.Lx ? bage[Math.max(0, halsI(bage, HUVUD[1], HALS) - Math.round(st.halsKort / HALS.steg))] : null;
+      const Mh = (rH ? Mb.multiply(M().translate(rH.x, rH.y).rotate(-rH.th * 180 / PI).translate(-HALS.sx, -rH.y0)).translate(HUVUD[0], rH.y0) : Mb.multiply(halsM(bage, HUVUD[1] + st.halsKort, HALS)).translate(HUVUD[0], HUVUD[1] + st.halsKort)).rotate(st.huvud).scale(st.hsk * fm.huvud[0], st.hsk * fm.huvud[1]).translate(-HUVUD[0], -HUVUD[1]);
       const halsPkt = HALSKANT.filter(([y]) => y < HALS.bas && y >= HALS.topp + st.halsKort).flatMap(([y, a, b]) => { const m = Mb.multiply(halsM(bage, y, HALS)); return [pt(m, a, y), pt(m, b, y)]; });
       return { M0, Mb, Mk, Ms, Mh, ben, halsPkt };
     };
@@ -311,18 +328,22 @@ async function ladda(mapp = '', form = {}) {
     const tand = (x, y, w, h) => { c.save(); c.fillStyle = '#FFF8EC'; c.strokeStyle = C.linje; c.lineWidth = 1.3; c.beginPath(); c.moveTo(x - w / 2, y);
       c.lineTo(x - w / 2, y + h - w / 2); c.quadraticCurveTo(x - w / 2, y + h, x, y + h); c.quadraticCurveTo(x + w / 2, y + h, x + w / 2, y + h - w / 2); c.lineTo(x + w / 2, y); c.fill(); c.stroke(); c.restore(); };
     if (mun === 'smil') { const q = t => [0, 1].map(i => (1 - t) ** 2 * MUN[0][i] + 2 * (1 - t) * t * MUN[1][i] + t * t * MUN[2][i]);
-      for (const tt of [0.36, 0.6]) { const [x, y] = q(tt); tand(x, y - 0.5, 7 * ansS + 1.5, 7.5 * ansS + 1.5); }
+      if (!fm.tanderOppen) for (const tt of [0.36, 0.6]) { const [x, y] = q(tt); tand(x, y - 0.5, 7 * ansS + 1.5, 7.5 * ansS + 1.5); }   // fm.tanderOppen (mamma): inga tänder när munnen är stängd
       c.beginPath(); c.moveTo(...MUN[0]); c.quadraticCurveTo(...MUN[1], ...MUN[2]); c.stroke(); return; }
     c.save(); c.translate(mx, my); c.scale(ansS, ansS); c.translate(-mx, -my);   // munnens former i hjältens storlek, skalade efter figurens ögon
     if (mun === 'rop') { c.fillStyle = MUNFARG; c.beginPath(); c.ellipse(mx, my + 2, 6 + 4 * st.rop, 4 + 8 * st.rop, 0, 0, 2 * PI); c.fill(); }
-    else if (mun === 'tugga') { const s = st.mun; c.fillStyle = MUNFARG; c.beginPath(); c.ellipse(mx + 1, my - 1, 11, 2 + 7 * s, 0, 0, 2 * PI); c.fill();
-      c.beginPath(); c.moveTo(mx - 27, my - 6); c.quadraticCurveTo(mx - 9, my - 2 - 3 * s, mx + 5, my - 6 - 2 * s); c.stroke(); }
+    else if (mun === 'tugga') { const s = st.mun, tw = fm.tanderOppen ? 21 : 11, th = fm.tanderOppen ? 15 : 7; c.fillStyle = MUNFARG; c.beginPath(); c.ellipse(mx + 1, my - 1, tw, 2 + th * s, 0, 0, 2 * PI); c.fill();
+      if (fm.tanderOppen && s > 0.15) { const p = new Path2D(); p.ellipse(mx + 1, my - 1, tw, 2 + th * s, 0, 0, 2 * PI); c.save(); c.clip(p);   // äter: tänderna syns i överkanten när munnen öppnas (mamma)
+        for (const dx of [-8, 8]) tand(mx + dx, my - 2 - th * s, 12, 6 + 9 * s); c.restore(); }
+      if (!fm.tanderOppen || s <= 0.15) { c.beginPath(); c.moveTo(mx - 27, my - 6); c.quadraticCurveTo(mx - 9, my - 2 - 3 * s, mx + 5, my - 6 - 2 * s); c.stroke(); }   // mamma: tuggstrecket bara när munnen är nästan stängd (annars korsar det tänderna)
+      else { c.lineWidth *= 0.7; c.beginPath(); c.ellipse(mx + 1, my - 1, tw, 2 + th * s, 0, 0, 2 * PI); c.stroke(); } }
     else if (mun === 'litet-smil') { c.beginPath(); c.moveTo(mx - 12, my - 2); c.quadraticCurveTo(mx - 6, my + 6, mx, my); c.quadraticCurveTo(mx + 6, my + 6, mx + 12, my - 2); c.stroke(); }
     else if (mun === 'skratt' || mun === 'wow') {   // öppen mun med tunga; st.skratt skalar höjden
       const k = mun === 'skratt' && st.skratt > 0.05 ? Math.min(1, st.skratt / 0.8) : 1, w = mun === 'wow' ? 15 : 24, h = (mun === 'wow' ? 20 : 17) * k;
       const p = new Path2D(); if (mun === 'wow') p.ellipse(mx, my + 4, w, h, 0, 0, 2 * PI); else { p.moveTo(mx - w, my - 4); p.quadraticCurveTo(mx, my - 8, mx + w, my - 4); p.quadraticCurveTo(mx + w * 0.8, my + h * 1.4, mx, my + h * 1.3); p.quadraticCurveTo(mx - w * 0.8, my + h * 1.4, mx - w, my - 4); }
       c.fillStyle = MUNFARG; c.fill(p); c.save(); c.clip(p); c.fillStyle = TUNGA; c.beginPath(); c.ellipse(mx + 2, my + h * (mun === 'wow' ? 1.0 : 1.25), w * 0.7, h * 0.55, 0, 0, 2 * PI); c.fill();
-      if (mun === 'skratt') for (const dx of [-9, 5]) tand(mx + dx, my - 9, 8.5, 8 + 2 * k); c.restore(); c.stroke(p); }
+      if (fm.tanderOppen) { const tw = mun === 'wow' ? 9 : 11; for (const dx of mun === 'wow' ? [-6, 6] : [-11, 6]) tand(mx + dx, my - (mun === 'wow' ? h * 0.72 : 9), tw, 11 + 4 * k); }   // större tänder i öppen mun (mamma)
+      else if (mun === 'skratt') for (const dx of [-9, 5]) tand(mx + dx, my - 9, 8.5, 8 + 2 * k); c.restore(); c.stroke(p); }
     else if (mun === 'ledsen') { c.beginPath(); c.moveTo(mx - 16, my + 8); c.quadraticCurveTo(mx, my - 6, mx + 16, my + 8); c.stroke(); }
     else if (mun === 'vagig') { c.beginPath(); c.moveTo(mx - 16, my + 4); for (let i = 1; i <= 8; i++) c.lineTo(mx - 16 + i * 4, my + 4 + (i % 2 ? -3.2 : 3.2) + Math.sin(t * 30) * 0.6); c.stroke(); }
     else if (mun === 'o') { c.fillStyle = MUNFARG; c.beginPath(); c.ellipse(mx, my + 4, 9, 13, 0, 0, 2 * PI); c.fill(); c.stroke(); }
@@ -339,6 +360,42 @@ async function ladda(mapp = '', form = {}) {
     p.lineTo(xMax, H + 900); p.lineTo(440, H + 900); p.closePath(); return p; };
   const BAKOM = new Path2D(); BAKOM.rect(BAKX, -600, W, H + 1500);
   const SKUGGA = C.skugga;
+  // Kodhals (fm.halsKod, mamma, Sanna 19/12: "can neck be code … separated from body"): halsen är en egen del ritad i kod längs halsbågen
+  // (g.bage, med halsLang blir den lång som en diplodocus): rund bas som ligger på bröstet med egen kontur och skugga (som huvudet på halsen),
+  // ljus magrand, mörkare ryggsida, rundade taggar längs ryggen, fylld med kroppsbildens målade yta (mönster), så att kornet följer med.
+  let HMON = null;
+  function kodHals(f, g, iMax, sk) {
+    const K = fm.halsKod, b = g.bage, ram = i => { const r = b[Math.max(0, Math.min(b.length - 1, Math.round(i)))]; return [g.Mb.multiply(M().translate(r.x, r.y).rotate(-r.th * 180 / PI).translate(-HALS.sx, -r.y0)), r.y0]; };
+    const P = (i, X, dy = 0) => { const [m, y0] = ram(i); return pt(m, X, y0 + dy); };
+    if (!HMON) { const c = document.createElement('canvas'); c.width = c.height = 160; const x = c.getContext('2d'); let z = 7;   // fast slumpkorn (samma varje bild), som kritkornet i målningen
+      const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 2600; i++) { x.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,0.10)' : 'rgba(90,50,120,0.08)'; x.beginPath(); x.ellipse(rnd() * 160, rnd() * 160, 0.6 + rnd() * 1.6, 0.5 + rnd(), rnd() * 3, 0, 2 * PI); x.fill(); }
+      HMON = c; }
+    // halsen smalnar av uppåt (K.bred: så mycket bredare vid basen, fram och bak, över langd px längs halsen)
+    const tb = i => 1 - ss(0, K.bred.langd / HALS.steg, i), Fi = i => K.F - K.bred.fram * tb(i), Bi = i => K.Bk + K.bred.bak * tb(i), Si = (i, j) => K.S[j] - K.bred.fram * (j ? 0.55 : 1) * tb(i), R = K.R;
+    const kontur = new Path2D(); for (let i = iMax; i >= 0; i--) kontur.lineTo(...P(i, Fi(i)));
+    const mid = (Fi(0) + Bi(0)) / 2, rad0 = (Bi(0) - Fi(0)) / 2;
+    for (let a = 0; a <= 16; a++) { const v = PI * a / 16; kontur.lineTo(...P(0, mid - rad0 * Math.cos(v), rad0 * R * Math.sin(v))); }   // rund bas nedåt
+    for (let i = 0; i <= iMax; i++) kontur.lineTo(...P(i, Bi(i)));
+    { const m2 = (Fi(iMax) + Bi(iMax)) / 2, r2 = (Bi(iMax) - Fi(iMax)) / 2; for (let a = 0; a <= 16; a++) { const v = PI * a / 16; kontur.lineTo(...P(iMax, m2 + r2 * Math.cos(v), -r2 * 0.7 * Math.sin(v))); } }   // rund topp (gömd under huvudet)
+    kontur.closePath();
+    f.save(); f.setTransform(PM); f.lineJoin = 'round'; f.lineCap = 'round';
+    // taggar längs ryggen (bakom halsen): rundade, lutar lite mot huvudet, mindre upptill
+    const st2 = Math.round(K.tagg.steg / HALS.steg), h = Math.round(K.tagg.bas / HALS.steg);
+    sk(true);
+    for (let c = Math.round(K.tagg.forst / HALS.steg), n = 0; c < iMax - h; c += st2, n++) { const H = K.tagg.hojd * (1 - 0.18 * c / iMax), t = new Path2D();
+      const Bk = Bi(c); t.moveTo(...P(c - h, Bk - 6)); t.bezierCurveTo(...P(c - h * 1.05, Bk + H * 1.25), ...P(c + h * 1.05, Bk + H * 1.25), ...P(c + h, Bk - 6)); t.closePath();   // rund båge som kroppens taggar
+      f.fillStyle = K.taggFarg; f.fill(t); f.strokeStyle = K.rand; f.lineWidth = 4.5; f.stroke(t); }
+    f.fillStyle = K.fyll; f.fill(kontur); sk(false);
+    f.save(); f.clip(kontur);
+    const rand = new Path2D(); for (let i = iMax; i >= -120 / HALS.steg; i--) rand.lineTo(...P(Math.max(i, 0), Si(Math.max(i, 0), 0), Math.max(0, -i * HALS.steg)));   // magranden går ner i basen
+    for (let i = -120 / HALS.steg; i <= iMax; i++) rand.lineTo(...P(Math.max(i, 0), Si(Math.max(i, 0), 1), Math.max(0, -i * HALS.steg))); rand.closePath();
+    f.fillStyle = K.mage; f.fill(rand);
+    f.fillStyle = f.createPattern(HMON, "repeat"); f.fillRect(-W, -H, 3 * W, 3 * H + TAK);   // kornet över hela halsen
+    const rygg = new Path2D(); for (let i = 0; i <= iMax; i++) rygg.lineTo(...P(i, Bi(i))); f.strokeStyle = K.skugga; f.lineWidth = 26; f.stroke(rygg);   // mörkare ryggsida
+    f.restore();
+    f.strokeStyle = K.rand; f.lineWidth = 4.5; f.stroke(kontur);
+    f.restore(); }
   function lagg(f, st, g, skugga) {   // alla lager bakifrån; skugga = mjuk skugga från varje lager på lagren under
     const sk = on => { f.shadowColor = on && skugga ? SKUGGA : 'transparent'; f.shadowBlur = 9; f.shadowOffsetX = -2; f.shadowOffsetY = 3; };
     const med = (m, fn, klipp) => { f.save(); if (klipp) { f.setTransform(T(g.Mb)); f.clip(klipp); } f.setTransform(T(m)); fn(); f.restore(); };
@@ -349,10 +406,12 @@ async function ladda(mapp = '', form = {}) {
       f.clip(benKlipp(g.ben.BB.k / k.s, k)); f.filter = 'brightness(0.86) saturate(1.05)'; f.drawImage(B[k.bild], 0, 0); f.filter = 'none'; });
     sk(true); benR('NF', 'ben-nara-fram'); benR('NB', 'ben-nara-bak');
     // kroppen utan halsen ovanför basen
-    med(g.Mk, () => { const p = new Path2D(); p.rect(-W, -H - TAK, 3 * W, 3 * H + TAK); p.rect(HALS.x0, 0, HALS.kx - HALS.x0, HALS.klipp); f.clip(p, 'evenodd'); f.drawImage(B.kropp, 0, 0); });
+    med(g.Mk, () => { const p = new Path2D(); p.rect(-W, -H - TAK, 3 * W, 3 * H + TAK); if (fm.halsKod) for (const [y0, y1, x1] of fm.halsKod.klipp) p.rect(HALS.x0, y0, x1 - HALS.x0, y1 - y0); else p.rect(HALS.x0, 0, HALS.kx - HALS.x0, HALS.klipp); f.clip(p, 'evenodd'); f.drawImage(B.kropp, 0, 0); });
     // halsens remsor (överlappar 3 px så att inga glipor syns i böjen), ingen skugga mellan remsorna
     sk(false);
-    for (const r of g.bage) { if (r.y0 < HALS.topp + st.halsKort) break; 
+    const iMax = g.bage.Lx ? halsI(g.bage, HALS.topp, HALS) - Math.round(st.halsKort / HALS.steg) : halsI(g.bage, HALS.topp + st.halsKort, HALS);
+    if (fm.halsKod) { kodHals(f, g, Math.min(iMax, halsI(g.bage, HUVUD[1], HALS) - Math.round(st.halsKort / HALS.steg) + 6), sk); sk(false); }   // kodhalsen slutar strax ovanför huvudets fäste
+    else for (const [i, r] of g.bage.entries()) { if (i > iMax) break; 
       med(g.Mb.multiply(M().translate(r.x, r.y).rotate(-r.th * 180 / PI).scale(1, r.k).translate(-HALS.sx, -r.y0)), () =>
         f.drawImage(B.kropp, HALS.x0, r.y0 - HALS.steg - 1.5, HALS.x1 - HALS.x0, HALS.steg + 5 + (r.y0 === HALS.bas ? 3 : 0), HALS.x0, r.y0 - HALS.steg - 1.5, HALS.x1 - HALS.x0, HALS.steg + 5 + (r.y0 === HALS.bas ? 3 : 0))); }
     // vikt bakben (st.vik 0–1): närmre bakbenet läggs ovanpå kroppen utan magklippning, benets runda topp blir låret
