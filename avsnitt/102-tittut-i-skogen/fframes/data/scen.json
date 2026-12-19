@@ -1,5 +1,5 @@
 {
- "bakgrund": "#cde7f4",
+ "bakgrund": null,
  "ljus": [
   {
    "typ": "HemisphereLight",
