@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>DA-1 ängen som bakgrund till 3D-dinon</title>
+<!-- 101:s äng (utkast 3, varld.js, riktning c Dis och motljus) utan figurer, för fframes-provet. ?kam=x,y,z -->
+<style>html,body{margin:0;background:#111}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { byggVarld, kam, duk } from '/avsnitt/101-var-ar-mamma/utkast-3/varld.js';
+const q = new URLSearchParams(location.search), X = document.getElementById('c').getContext('2d');
+const V = await byggVarld(X, 'c', { spar: duk(536, 602) });
+const [kx, ky, kz] = (q.get('kam') || '760,540,1').split(',').map(Number);
+window.DURATION = 1;
+window.seek = async t => { Object.assign(kam, { x: kx, y: ky, z: kz }); const T = 2 + t; V.bakgrund(T, {}); V.rad('bak', T, { h: 300 }); V.yta(); };
+window.ready = true;
+</script></body></html>

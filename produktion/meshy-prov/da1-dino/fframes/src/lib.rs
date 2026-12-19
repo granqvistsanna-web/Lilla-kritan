@@ -5,6 +5,7 @@
 //! Konturen är ett inverterat skal (baksidan, mörkrosa) på samma skelett. Ansiktet (ögon, mun, kinder) och prickarna
 //! ritas i 2D ovanpå, ur punkterna i ../ansikte.json (benens eget rum, exporterade ur three.js-provet ?export).
 use fframes::three_d::*;
+fframes::include_media_dir!(pub struct Bilder, "media");
 use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video};
 use serde_json::Value;
 use std::collections::HashMap;
@@ -14,10 +15,14 @@ pub const HEIGHT: usize = 1080;
 const FPS: usize = 30;
 /// gången 0–7 s, uttrycken 7–15 s
 const GANG: f64 = 7.0;
-const LANGD: f64 = 15.0;
+/// uttrycken efter gången, var och en UTTR sekunder
+const UTTR: f64 = 1.8;
+const LANGD: f64 = GANG + 8. * UTTR + 0.6;
 const PAPPER: &str = "#F6EFE4";
 const KONTUR: u32 = 0xB23A62;
 const KONTUR_TJOCK: f32 = 0.011;
+/// munnens bredd mot leendet i ansikte.json (Sanna 19/12: mindre mun)
+const MUN_STORLEK: f32 = 0.72;
 /// gångens takt: ett helt steg (båda benparen) på 0,9 s, 0,42 m per sekund
 const STEG: f64 = 0.9;
 const FART: f64 = 0.42;
@@ -31,8 +36,8 @@ struct Punkt { ben: NodeId, p: Vec3, n: Vec3, r: f64 }
 
 /// ansiktets läge i en bildruta
 #[derive(Clone, Copy)]
-struct Min { oppen: f64, stor: f64, glad: f64, mun: f64, smal: f64 }
-const LUGN: Min = Min { oppen: 1., stor: 1., glad: 0., mun: 0., smal: 0. };
+struct Min { oppen: f64, stor: f64, glad: f64, mun: f64, smal: f64, ledsen: f64 }
+const LUGN: Min = Min { oppen: 1., stor: 1., glad: 0., mun: 0., smal: 0., ledsen: 0. };
 
 pub struct Dino {
     farg: Scene,
@@ -96,38 +101,45 @@ impl Dino {
             let ut = mjuk(t / 0.6) * (1. - mjuk((t - (GANG - 0.8)) / 0.6));   // börjar och slutar mjukt
             for (ovre, nedre, f) in [("frontLeg.L_01", "frontLwr.L", 0.), ("rearLwr.R", "rearHorselink.R", 0.), ("frontLeg.R_01", "frontLwr.R", 0.5), ("rearLeg.L_01", "rearHorselink.L", 0.5)] {
                 let ph = fas + f * std::f64::consts::TAU;
-                vrid(ovre, -0.42 * ut * ph.sin(), 0., 0.);
-                vrid(nedre, 0.55 * ut * ph.cos().max(0.), 0., 0.);
+                vrid(ovre, -0.34 * ut * ph.sin(), 0., 0.);
+                vrid(nedre, 0.4 * ut * ph.cos().max(0.), 0., 0.);
             }
             let gaende = (t - 0.3).max(0.) * FART;
             pos.z = (-1.45 + gaende.min(FART * (GANG - 0.9))) as f32;
-            pos.y += (0.018 * ut * (2. * fas).cos().abs()) as f32;
-            vrid("hips", 0., 0.05 * ut * fas.sin(), 0.03 * ut * fas.sin());
-            vrid("chest", 0., -0.04 * ut * fas.sin(), 0.);
-            vrid("neck1", 0.04 * ut * (2. * fas).sin(), 0.06 * ut * fas.sin(), 0.);
-            vrid("head", -0.03 * ut * (2. * fas).sin(), 0., 0.);
-            for (i, n) in ["tail_01", "tail3", "tail4", "tail_04"].iter().enumerate() { vrid(n, 0., 0.16 * (fas - 0.7 * i as f64).sin(), 0.); }
+            pos.y += (0.005 * ut * (2. * fas).cos()) as f32;
+            vrid("hips", 0., 0.02 * ut * fas.sin(), 0.01 * ut * fas.sin());
+            vrid("chest", 0., -0.015 * ut * fas.sin(), 0.);
+            vrid("neck1", 0.012 * ut * (2. * fas).sin(), 0.025 * ut * fas.sin(), 0.);
+            vrid("head", -0.01 * ut * (2. * fas).sin(), 0., 0.);
+            for (i, n) in ["tail_01", "tail3", "tail4", "tail_04"].iter().enumerate() { vrid(n, 0., 0.08 * (fas - 0.7 * i as f64).sin(), 0.); }
             min.oppen = blink(t, &[2.2, 5.4]);
             min.mun = 0.15;
         } else {
+            // åtta uttryck i följd: glad, skrattar, förvånad, nyfiken, ledsen, pratar, gäspar, sömnig
             let u = t - GANG;
-            let glad = fonster(u, 1.0, 2.4, 0.25);
-            let forv = fonster(u, 2.4, 3.8, 0.18);
-            let prat = fonster(u, 3.8, 5.6, 0.2);
-            let somn = fonster(u, 5.6, 7.0, 0.5);
-            let stavelse = 0.5 + 0.5 * (std::f64::consts::TAU * 3.6 * u).sin() * (0.7 + 0.3 * (std::f64::consts::TAU * 1.1 * u).sin());
-            min.glad = glad;
-            min.stor = 1. + 0.32 * forv;
-            min.oppen = (1. - 0.62 * somn) * blink(u, &[0.6, 7.25]);
-            min.mun = 0.65 * glad + 1.0 * forv + 0.75 * prat * stavelse + 0.05;
-            min.smal = forv;
-            // huvudet: lyfts när den blir glad, rycker bakåt när den blir förvånad, nickar när den pratar, sjunker när den blir sömnig
-            let x = -0.16 * glad - 0.12 * forv + 0.06 * prat * (std::f64::consts::TAU * 1.8 * u).sin() + 0.3 * somn;
-            let y = -0.22 * (glad + forv + prat).min(1.) - 0.1 * somn;
-            vrid("neck1", 0.5 * x, 0.4 * y, 0.08 * glad);
-            vrid("head", 0.5 * x, 0.6 * y, 0.12 * glad - 0.08 * somn);
+            let tau = std::f64::consts::TAU;
+            let w = |i: f64| fonster(u, 0.3 + i * UTTR, 0.3 + (i + 1.) * UTTR, 0.22);
+            let (glad, skratt, forv, nyf, ledsen, prat, gasp, somn) = (w(0.), w(1.), w(2.), w(3.), w(4.), w(5.), w(6.), w(7.));
+            let stavelse = 0.5 + 0.5 * (tau * 3.6 * u).sin() * (0.7 + 0.3 * (tau * 1.1 * u).sin());
+            let hihi = 0.5 + 0.5 * (tau * 4.5 * u).sin();
+            // gäspningen: munnen öppnas långsamt, stort, och stängs
+            let gap = (std::f64::consts::PI * ((u - 0.3 - 6. * UTTR) / UTTR).clamp(0., 1.)).sin().powf(0.7);
+            min.glad = (glad + skratt).min(1.);
+            min.stor = 1. + 0.32 * forv + 0.12 * nyf;
+            min.oppen = (1. - 0.92 * gasp * gap - 0.62 * somn) * blink(u, &[0.15, 3. * UTTR + 1.0, 4. * UTTR + 1.2, 5. * UTTR + 0.9]);
+            min.ledsen = ledsen;
+            min.mun = 0.55 * glad + skratt * (0.7 + 0.35 * hihi) + 0.9 * forv + 0.4 * nyf + 0.7 * prat * stavelse + 1.25 * gasp * gap + 0.05;
+            min.smal = forv + nyf + 0.75 * gasp;
+            // huvudet: lyfts (glad), skakar av skratt, rycker bakåt (förvånad), lutar på sned (nyfiken), sjunker (ledsen, sömnig), nickar (pratar), lyfts i gäspningen
+            let x = -0.14 * glad - 0.1 * skratt + 0.05 * skratt * (tau * 4.5 * u).sin() - 0.12 * forv + 0.06 * nyf + 0.26 * ledsen
+                + 0.06 * prat * (tau * 1.8 * u).sin() - 0.18 * gasp * gap + 0.3 * somn;
+            let y = -0.22 * (glad + skratt + forv + nyf + prat + gasp).min(1.) - 0.12 * (ledsen + somn);
+            let z = 0.1 * glad + 0.06 * skratt - 0.3 * nyf - 0.06 * ledsen - 0.08 * somn;
+            vrid("neck1", 0.5 * x, 0.4 * y, 0.4 * z);
+            vrid("head", 0.5 * x, 0.6 * y, 0.6 * z);
+            let vift = (glad + skratt).min(1.);
             for (i, n) in ["tail_01", "tail3", "tail4", "tail_04"].iter().enumerate() {
-                vrid(n, 0., (0.06 + 0.2 * glad) * (std::f64::consts::TAU * (0.4 + 1.6 * glad) * u - 0.7 * i as f64).sin(), 0.);
+                vrid(n, 0., (0.05 + 0.2 * vift - 0.03 * ledsen) * (tau * (0.4 + 1.6 * vift) * u - 0.7 * i as f64).sin(), 0.);
             }
         }
         // andningen: bröstet sväller lite, halsen tar tillbaka det så att huvudet inte växer
@@ -140,7 +152,7 @@ impl Dino {
     fn kamera(&self, t: f64, pos: Vec3) -> Camera {
         if t < GANG {
             let z = pos.z * 0.6;
-            Camera::perspective(30.).position(vec3(-5.4, 1.25, z + 0.9)).look_at(vec3(0., 0.78, z + 0.15)).clip(0.05, 60.)
+            Camera::perspective(30.).position(vec3(-5.4, 1.25, z + 0.9)).look_at(vec3(0., 1.0, z + 0.15)).clip(0.05, 60.)
         } else {
             Camera::perspective(28.).position(vec3(-2.3, 1.55, pos.z + 2.6)).look_at(vec3(0., 1.08, pos.z + 0.35)).clip(0.05, 60.)
         }
@@ -220,6 +232,13 @@ impl Dino {
                 ut.push(fframes::svgr!(<path d={d} fill="#1D1416" />));
                 if h > 0.45 { let g = y.ellips(0.3, 0.38 - (1. - h), 0.33, 0.27); ut.push(fframes::svgr!(<path d={g} fill="#FFFFFF" />)); }
             }
+            // ledsen: ett ögonbryn som lutar nedåt mot sidan, inre änden högre
+            if min.ledsen > 0.05 {
+                let (a, b) = (y.pt(-0.9, 1.3 - 0.1 * min.ledsen), y.pt(0.9, 1.3 + 0.4 * min.ledsen));
+                let w = ((y.v[0].powi(2) + y.v[1].powi(2)).sqrt() * 0.3).max(2.);
+                let d = format!("M{:.1},{:.1} L{:.1},{:.1}", a[0], a[1], b[0], b[1]);
+                ut.push(fframes::svgr!(<path d={d} fill="none" stroke="#1D1416" stroke-width={w} stroke-linecap="round" opacity={min.ledsen.min(1.)} />));
+            }
         }
         ut.push(self.munnen(sc, cam, min));
         fframes::svgr!(<g>{ut}</g>)
@@ -233,7 +252,8 @@ impl Dino {
         let (mitt, sida) = ((o0 + o1) * 0.5, (o0 - o1).normalize());
         let mot = cam.position - mitt;
         let c = sida.dot(mot) as f64 / mot.length() as f64;
-        let pts: Vec<(f64, [f64; 2])> = self.mun.iter().map(|p| { let w = m.transform_point3(*p);
+        let mc = self.mun[self.mun.len() / 2];
+        let pts: Vec<(f64, [f64; 2])> = self.mun.iter().map(|p| { let w = m.transform_point3(mc + (*p - mc) * MUN_STORLEK);
             let q = cam.project(w, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]); ((w - mitt).dot(sida) as f64, q) }).collect();
         let l = pts.iter().map(|(x, _)| x.abs()).fold(0., f64::max).max(1e-6);
         // synlig om punkten ligger på kamerans sida, eller hela munnen när huvudet syns framifrån
@@ -241,19 +261,22 @@ impl Dino {
         if syn.len() < 3 { return Svgr::empty(); }
         let px = cam.pixel_size(mitt, 1., HEIGHT as f32) as f64;
         let w = (0.012 * self.s * px).max(2.);
+        let mut syn = jamna(&syn);
+        // ledsen: mitten lyfts så att leendet vänds till en liten nedåtböj
+        let nn = syn.len() as f64 - 1.;
+        let bojd = 0.045 * self.s * cam.pixel_size(mitt, 1., HEIGHT as f32) as f64 * min.ledsen;
+        for (i, q) in syn.iter_mut().enumerate() { q[1] -= bojd * (std::f64::consts::PI * i as f64 / nn).sin(); }
         let n = syn.len() as f64;
-        let mut ovre = String::new();
-        for (i, q) in syn.iter().enumerate() { ovre += &format!("{}{:.1},{:.1}", if i == 0 { "M" } else { "L" }, q[0], q[1]); }
+        let ovre = mjuk_vag(&syn, true);
         if min.mun < 0.12 { return fframes::svgr!(<path d={ovre} fill="none" stroke="#7A2440" stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />); }
         // underläppen: smal mun (förvånad) öppnar bara på mitten, bred (glad) längs nästan hela leendet
-        let djup = 0.09 * self.s * px * min.mun;
-        let mut d = ovre.clone();
-        for (i, q) in syn.iter().enumerate().rev() {
+        let djup = 0.055 * self.s * px * min.mun;
+        let under: Vec<[f64; 2]> = syn.iter().enumerate().rev().map(|(i, q)| {
             let t = i as f64 / (n - 1.);
             let form = (std::f64::consts::PI * t).sin().powf(1. + 3. * min.smal);
-            d += &format!("L{:.1},{:.1}", q[0], q[1] + djup * form);
-        }
-        d += "Z";
+            [q[0], q[1] + djup * form]
+        }).collect();
+        let d = format!("{}{}Z", ovre, mjuk_vag(&under, false));
         let mi = syn[syn.len() / 2];
         let (tx, ty, trx, tr_y) = (mi[0], mi[1] + djup * 0.62, (0.25 + 0.2 * (1. - min.smal)) * (syn[0][0] - syn[syn.len() - 1][0]).abs() * 0.5, djup * 0.32);
         fframes::svgr!(<g>
@@ -261,6 +284,7 @@ impl Dino {
             <path d={d.clone()} fill="#7A2440" />
             <ellipse cx={tx} cy={ty} rx={trx} ry={tr_y} fill="#E0607F" clip-path="url(#munhal)" />
             <path d={d} fill="none" stroke="#7A2440" stroke-width={w} stroke-linejoin="round" />
+            <path d={ovre} fill="none" stroke="#7A2440" stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />
         </g>)
     }
 }
@@ -272,7 +296,7 @@ impl Video for Dino {
     const BACKGROUND_COLOR: Color = Color::WHITE;
     fn duration(&self) -> Duration<'_> { Duration::Seconds(LANGD as f32) }
     fn audio(&self) -> AudioMap<'_> { AudioMap::none() }
-    fn render_frame<'a>(&'a self, frame: Frame, _ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.seconds() as f64;
         let mut f = self.farg.clone();
         let mut m = self.mask.clone();
@@ -281,6 +305,10 @@ impl Video for Dino {
         let cam = self.kamera(t, pos);
         let (bf, bm) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam));
         let ansikte = self.ansikte(&f, &cam, min);
+        let (Some(ang), Some(papper)) = (ctx.get_image("ang.jpg"), ctx.get_image("papper.png")) else { return Svgr::empty() };
+        // närbilden: ängen förstorad och mjukare, som om kameran gått nära
+        let (bs, bblur) = if t < GANG { (1., 0.) } else { (1.45, 2.5) };
+        let btr = format!("translate(960 640) scale({bs}) translate(-960 -640)");
         // golvskuggan under dinon
         let sk = cam.project(vec3(pos.x, 0., pos.z), WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
         let skr = cam.pixel_size(vec3(pos.x, 0., pos.z), 1.0, HEIGHT as f32) as f64;
@@ -298,14 +326,57 @@ impl Video for Dino {
                     <feColorMatrix in="korn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.15" result="halor" />
                     <feComposite in="SourceGraphic" in2="halor" operator="in" />
                 </filter>
+                <filter id="suddig"><feGaussianBlur stdDeviation={bblur} /></filter>
+                <filter id="dinokorn" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="fint" />
+                    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.32" numOctaves="2" seed="5" result="drag" />
+                    <feColorMatrix in="fint" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.4  0 0 0 0 0.42  0.9 0 0 0 -0.32" result="fintA" />
+                    <feColorMatrix in="drag" type="matrix" values="0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.96  1.6 0 0 0 -0.9" result="dragA" />
+                    <feComposite in="fintA" in2="SourceAlpha" operator="in" result="f2" />
+                    <feComposite in="dragA" in2="SourceAlpha" operator="in" result="d2" />
+                    <feBlend in="f2" in2="SourceGraphic" mode="overlay" result="b1" />
+                    <feBlend in="d2" in2="b1" mode="soft-light" />
+                </filter>
+                <mask id="dinoform" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" /></mask>
                 <filter id="mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="5" /></filter>
                 <radialGradient id="skugga"><stop offset="0" stop-color="#5E2A35" stop-opacity="0.2" /><stop offset="1" stop-color="#5E2A35" stop-opacity="0" /></radialGradient>
             </defs>
             <rect width="1920" height="1080" fill={PAPPER} />
+            <g filter="url(#suddig)"><image href={ang.href()} x="0" y="0" width="1920" height="1080" transform={btr} /></g>
             <ellipse cx={sk[0]} cy={sk[1]} rx={0.95 * skr} ry={0.16 * skr} fill="url(#skugga)" />
-            <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
+            <image href={bf.href()} x="0" y="0" width="1920" height="1080" filter="url(#dinokorn)" />
             <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+            <g mask="url(#dinoform)" style="mix-blend-mode:overlay" opacity="0.4"><image href={papper.href()} x="0" y="-420" width="1920" height="1920" /></g>
             {ansikte}
         </svg>)
     }
+}
+
+/// munlinjen i bild: utjämnad (tre pass [1 2 1], ändarna kvar) och omsamplad till jämna steg längs linjen,
+/// så att projektionen inte ger knyckar eller tätare punkter på den bortre sidan
+fn jamna(p: &[[f64; 2]]) -> Vec<[f64; 2]> {
+    let mut a = p.to_vec();
+    for _ in 0..3 {
+        let b = a.clone();
+        for i in 1..a.len() - 1 { for k in 0..2 { a[i][k] = (b[i - 1][k] + 2. * b[i][k] + b[i + 1][k]) / 4.; } }
+    }
+    let mut s = vec![0.];
+    for i in 1..a.len() { s.push(s[i - 1] + ((a[i][0] - a[i - 1][0]).powi(2) + (a[i][1] - a[i - 1][1]).powi(2)).sqrt()); }
+    let (l, n) = (*s.last().unwrap(), 20);
+    (0..=n).map(|j| {
+        let m = l * j as f64 / n as f64;
+        let i = s.iter().position(|&x| x >= m).unwrap_or(a.len() - 1).max(1);
+        let f = ((m - s[i - 1]) / (s[i] - s[i - 1]).max(1e-9)).clamp(0., 1.);
+        [a[i - 1][0] + (a[i][0] - a[i - 1][0]) * f, a[i - 1][1] + (a[i][1] - a[i - 1][1]) * f]
+    }).collect()
+}
+
+/// en mjuk väg genom punkterna: kvadratiska kurvor mellan mittpunkterna. `borja` = börja med M, annars L till första punkten.
+fn mjuk_vag(p: &[[f64; 2]], borja: bool) -> String {
+    let mut d = format!("{}{:.1},{:.1}", if borja { "M" } else { "L" }, p[0][0], p[0][1]);
+    for i in 1..p.len() - 1 {
+        let m = [(p[i][0] + p[i + 1][0]) / 2., (p[i][1] + p[i + 1][1]) / 2.];
+        d += &format!(" Q{:.1},{:.1} {:.1},{:.1}", p[i][0], p[i][1], if i == p.len() - 2 { p[i + 1][0] } else { m[0] }, if i == p.len() - 2 { p[i + 1][1] } else { m[1] });
+    }
+    d
 }
