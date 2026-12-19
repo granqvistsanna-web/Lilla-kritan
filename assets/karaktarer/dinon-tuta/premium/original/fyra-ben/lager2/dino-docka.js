@@ -65,7 +65,7 @@ const FAMILJ = {
     farg: { hue: 190, hue2: 205, matt: 0.72, matt2: 0.9, ljus: -0.04, ljus2: 0, mage: { hue: 48, matt: 0.6, ljus: 0.05 } } },
   // mamma: 1,6 gånger hjälten, litet avlångt huvud på lång hals, långa ben, lång svans, ögonfransar
   mamma:  { k: 0.80, stegL: 40, huvud: [0.8, 0.74], hals: 1.32, kropp: 0.95, ben: 26, svans: [1.25, 0.95], oga: 1.1, fransar: 1, utanKind: true,   // inga rosa kinder på mamma, inte heller när hon skrattar (Sanna 19/12)
-   
+    lar: { x: 866, y: 552, rx: 84, ry: 64 },   // sittande lår på hennes bakhöft (benfästet NB 861), inte hjältens (800, 518) mitt på magen
     farg: { hue: 276, hue2: 268, matt: 0.6, matt2: 0.75, ljus: 0.02, ljus2: -0.04 } } };
 const vinkel = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0;
@@ -242,6 +242,7 @@ async function ladda(mapp = '', form = {}) {
   const MATT = fm.lager ? await json(fm.lager + 'matt.json') : null;
   const { HUVUD, HALS, HALSKANT, SVANS, SVANSBILD, MAGE, OGA, NOS, MUN, MUNP, HULL, BEN, SVANSSYNS, BAKX, MUNM, ansS, xMax, SVIN } = geo(MATT, (fm.egnaLager || []).includes('svans'));
   const VRID = B['huvud-vriden'] && MATT && MATT.VRID ? { ...MATT.VRID, MUNM: [MATT.VRID.MUNP[0] + 1, MATT.VRID.MUNP[1] - 2], ansS } : null;
+  const LARF = fm.lar ? { ...LAR0, ...fm.lar } : LAR0;   // figurens sittande lår (fm.lar, mamma); hjälten och syskonen har LAR0
   const C = { linje: rgbTxt(ton, 110, 40, 55), bryn: rgbTxt(ton, 150, 55, 75), nos: rgbTxt(ton, 150, 50, 70, 0.75), skugga: rgbTxt(ton, 120, 35, 55, 0.32),
     kontur: rgbTxt(ton, 155, 63, 84), lar: rgbTxt(ton, 240, 134, 150), larSkugga: rgbTxt(ton, 150, 50, 75, 0.18) };
   const F = document.createElement('canvas'), R = document.createElement('canvas'), Mk = document.createElement('canvas');
@@ -358,7 +359,7 @@ async function ladda(mapp = '', form = {}) {
     // sittande bakben (st.vik 0–1), helt i kod: låret (rund ellips på baken, följer kroppens vinkel) och foten (avlång, platt på marken
     // framför låret, tårna framåt) blir en form med en ytterkontur, fylld med benlagrets målade yta, och kräm-tånaglar som på de målade fötterna.
     if (st.vik > 0.01) { f.save(); f.globalAlpha = Math.min(1, st.vik * 5); f.setTransform(PM);   // låret växer fram ur baken och foten glider fram, i stället för att tonas in
-      const vk = st.vik, LAR = { ...LAR0, rx: LAR0.rx * (0.5 + 0.5 * vk), ry: LAR0.ry * (0.5 + 0.5 * vk), fot: { ...LAR0.fot, fram: LAR0.fot.fram * (0.35 + 0.65 * vk), h: LAR0.fot.h * (0.6 + 0.4 * vk) } };
+      const vk = st.vik, LAR = { ...LARF, rx: LARF.rx * (0.5 + 0.5 * vk), ry: LARF.ry * (0.5 + 0.5 * vk), fot: { ...LARF.fot, fram: LARF.fot.fram * (0.35 + 0.65 * vk), h: LARF.fot.h * (0.6 + 0.4 * vk) } };
       const [lx, ly] = pt(g.Mk, LAR.x, LAR.y), [ax, ay] = pt(g.Mb, 0, 0), [bx, by] = pt(g.Mb, 1, 0), kv = Math.atan2(by - ay, bx - ax) + rad(LAR.v);
       const mark = BEN.NB.mark, F = LAR.fot, fx0 = lx - F.fram, fx1 = lx + F.bak, fy0 = mark - F.h;
       const lar = new Path2D(); lar.ellipse(lx, ly, LAR.rx, LAR.ry, kv, 0, 2 * PI);

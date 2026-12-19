@@ -26,6 +26,7 @@ VAL = {
     huvud=dict(fil='huvud-sanna-1.jpg', s=0.41, fran=(916, 498), till=245, stump=524, ton=18),
     svans=dict(fil='kropp-svans-sanna-1.jpg', s=0.90, fran=(495, 557), till=(462, 614), rot=1045),
     ben=dict(BF=18, NF=20, BB=56, NB=74),
+    halsX1=600,   # halsremsorna når över nackens taggar och knölen mot ryggen (axeln hittas vid en tagg, så x1 blev 571 och taggarna låg kvar i luften när halsen böjdes, 19/12)
     oga=[(640, 270, 20, 29), (840, 300, 24, 34)], mun=[(480, 425), (560, 455), (660, 430)], munform=(0.66, 8),
     vriden=dict(fil='huvud-vriden-sanna.jpg', oga=[(0.30, 0.37), (0.55, 0.40)], mun=[(0.12, 0.70), (0.21, 0.75), (0.31, 0.70)], nos=[(0.06, 0.55), (0.13, 0.52)])),
 }
@@ -84,7 +85,7 @@ def klipp(fid):
     rad = [(y, np.nonzero(km[y])[0]) for y in range(H) if km[y].any()]
     topp = rad[0][0]; bredd = {y: (int(x.min()), int(x.max())) for y, x in rad}
     axel = next(y for y in range(topp + 40, H) if bredd[y][1] - bredd[y - 6][1] > 30) - 6
-    x1 = max(bredd[y][1] for y in range(topp, axel)) + 1; x0 = min(bredd[y][0] for y in range(topp, axel + 80)) - 28
+    x1 = v.get('halsX1') or max(bredd[y][1] for y in range(topp, axel)) + 1; x0 = min(bredd[y][0] for y in range(topp, axel + 80)) - 28
     hy = h['till'][1]
     hals = dict(bas=axel + 140, klipp=axel + 80, topp=hy - 52, bojTopp=hy, x0=int(x0), x1=int(x1), sx=int(x1), kx=int(x1) - 4, steg=2, axel=int(axel), stump=int(topp))
     halskant = [[y, bredd[y][0], min(bredd[y][1], x1)] for y in range(hy - 50, axel + 70, 10)]
