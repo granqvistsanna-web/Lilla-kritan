@@ -1,5 +1,5 @@
 {
- "at": 1797649304,
+ "at": 1797668670,
  "jobb": [
   {
    "text": "poser-render.mjs",
@@ -120,6 +120,11 @@
    "start": 1797649300,
    "slut": 1797649303,
    "kod": 0
+  },
+  {
+   "text": "poser-render.mjs",
+   "vad": "render",
+   "koad": 1797668669
   }
  ]
 }
