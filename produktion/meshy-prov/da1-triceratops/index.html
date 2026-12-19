@@ -313,13 +313,13 @@ function gang(t) {
 // ?hund: samma hundgång bakad med bake-gang.py (hundens medelhållning borttagen, som dinon, Sanna 19/12). En cykel tar HUND_TID s,
 // kroppen går KFART/s (mätt med ?hund&fotkoll&fart=0 så att de stående fötterna inte glider), samma sträcka som den egna gången,
 // sedan står hon still och tittar och nickar. Ingen line boil.
-const HUND = q.has('hund'), HUND_TID = +(q.get('tid') || 1.3), HUND_FART = 0.5;   // framtårna trycker bakåt 0,40/s, baktårna 0,59/s vid 1,3 s per cykel (19/12)
+const HUND = q.has('hund'), HUND_TID = +(q.get('tid') || 1.6), HUND_FART = 0.47;   // triceratopsen: Cat-Walk (Sanna 19/12), baktårna trycker bakåt 0,41–0,51/s, framtårna 0,50–0,65/s vid 1,6 s per cykel   // framtårna trycker bakåt 0,40/s, baktårna 0,59/s vid 1,3 s per cykel (19/12)
 const KLIPP = q.get('klipp') || HUND, TAKT = +(q.get('takt') || 0.6), KL = 7.0;
 const KFART = q.has('fart') ? +q.get('fart') : HUND ? HUND_FART : 0;
 const HUND_FRAMME = 0.3 + FART * (GL - 0.9) / Math.max(KFART, 1e-6);
 let mixer = null, BAKAD = null;
 if (HUND) {
-  const g = await (await fetch(q.get('gangfil') || 'dog-walk.json')).json()   // ?gangfil=cow-walk.json: en annan bakad gång (19/12);
+  const g = await (await fetch(q.get('gangfil') || 'cat-walk.json')).json()   // ?gangfil=cow-walk.json: en annan bakad gång (19/12);
   BAKAD = { n: g.ben.root_y.length, y: g.ben.root_y, spar: Object.entries(g.ben).filter(([k]) => k !== 'root_y' && BEN[k.replace(/\./g, '')]).map(([k, v]) => [BEN[k.replace(/\./g, '')], v.map(a => new THREE.Quaternion(...a))]) };
 } else if (KLIPP) {
   const klipp = (await new GLTFLoader().loadAsync(KLIPP)).animations[0];

@@ -18,6 +18,8 @@ Gästen i 101 Var är mamma, gjord efter `format/3d-dinor.md` som den rosa dinon
 
 - **Fler gångar provade** (19/12, 3 krediter var): Cow-Walk (1063, task `01a29078-f730-779e-be9c-309ca76cac9e`, 1,25 s), Horse-Walk (1174, `01a29078-fad0-7326-b4f3-1a2d6c4b0659`, 1,2 s), Cat-Walk (1061, `01a29078-fe17-7227-b3e3-88fa99f83c18`, 1,13 s), Sea Turtle-Swim02 (1244, `01a29079-01cf-766d-82ce-c870e1881ccb`, 4 s, krypgång). Riggens egen gratis Walking är samma som Dog-Walk (0,67 s). `python3 bake-gang.py triceratops-cow-walk.glb cow-walk.json` osv; `?gangfil=cow-walk.json` spelar en annan bakad gång. Provat med `tid` 1,6 (sköldpaddan 4,0) och `fart` cow 0,3, horse 0,25, cat 0,5, turtle 0,1 på ögonmått; `gangar-jamfor.mp4` (inte i git) visar alla fem. Hästen håller benen under kroppen och fötterna i marken bäst; katten går hukad och fort; sköldpaddan flyttar knappt benen.
 
+- **Gången är Cat-Walk** (Sanna 19/12, vald bland fem): `?hund` spelar nu `cat-walk.json` som standard, 1,6 s per cykel (`?tid`), kroppen 0,47/s (`?fart`). Baktårna, som står längst (28–40 % av cykeln), trycker bakåt 0,41–0,51/s, så de står still; framtårna står bara 6–11 % och trycker 0,50–0,65/s, så de glider lite i den korta kontakten. Låga, smygande steg. Dog-Walk finns kvar med `?gangfil=dog-walk.json&tid=1.3&fart=0.22&hoft=0.7`. Film: `da1-triceratops-gang-katt-snabb.mp4` (`--snabb`, inte i git).
+
 Kvar: `?export` till `ansikte.json` för fframes, konturens färg och tjocklek mot ängen, storleken mot dinon (1,35 gånger dinons höjd).
 
 Krediter: 30 (modell) + 5 (ommesh) + 1 (koll) + 5 (rigg) = 41, plus 30 för den kasserade modellen med långa ben = 71, plus 3 för Dog-Walk = 74, plus 12 för fyra gångar = 86.
