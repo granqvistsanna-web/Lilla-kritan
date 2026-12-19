@@ -319,7 +319,7 @@ const KFART = q.has('fart') ? +q.get('fart') : HUND ? HUND_FART : 0;
 const HUND_FRAMME = 0.3 + FART * (GL - 0.9) / Math.max(KFART, 1e-6);
 let mixer = null, BAKAD = null;
 if (HUND) {
-  const g = await (await fetch('dog-walk.json')).json();
+  const g = await (await fetch(q.get('gangfil') || 'dog-walk.json')).json()   // ?gangfil=cow-walk.json: en annan bakad gång (19/12);
   BAKAD = { n: g.ben.root_y.length, y: g.ben.root_y, spar: Object.entries(g.ben).filter(([k]) => k !== 'root_y' && BEN[k.replace(/\./g, '')]).map(([k, v]) => [BEN[k.replace(/\./g, '')], v.map(a => new THREE.Quaternion(...a))]) };
 } else if (KLIPP) {
   const klipp = (await new GLTFLoader().loadAsync(KLIPP)).animations[0];

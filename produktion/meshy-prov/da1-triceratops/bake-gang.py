@@ -1,6 +1,7 @@
 # Triceratopsens kopia (19/12) av mammans kopia av da1-dino/meshy-gang/bake.py. Bakar Meshys hundgång till bild-för-bild-rotationer per ben (dinons egen hållning kvar) och mäter steglängden.
 import json,struct,sys,numpy as np
-b=open('triceratops-dog-walk.glb','rb').read(); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); B=20+n+8
+IN=sys.argv[1] if len(sys.argv)>1 else 'triceratops-dog-walk.glb'; UT=sys.argv[2] if len(sys.argv)>2 else 'dog-walk.json'   # python3 bake-gang.py <klipp.glb> <ut.json>
+b=open(IN,'rb').read(); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); B=20+n+8
 def acc(i):
     a=j['accessors'][i]; bv=j['bufferViews'][a['bufferView']]; o=B+bv.get('byteOffset',0)+a.get('byteOffset',0)
     k={'SCALAR':1,'VEC3':3,'VEC4':4}[a['type']]; r=np.frombuffer(b,dtype='f4',count=a['count']*k,offset=o); return r.reshape(a['count'],k) if k>1 else r
@@ -56,5 +57,5 @@ rotq=[qmul(qinv(borttag['root']),q) for q in raw['root']]
 ut['root']=[[round(float(x),5) for x in q] for q in rotq]
 ty=[sample('root','translation',t)[1] for t in tider]; m=np.mean(ty)
 ut['root_y']=[round(float(y-m),5) for y in ty]
-json.dump({'langd':T,'fps':FPS,'ben':ut},open('dog-walk.json','w'))
+json.dump({'langd':T,'fps':FPS,'ben':ut},open(UT,'w'))
 print('cykel',T,'s, bildrutor',nf,'kropp',len(KROPP),'ben',len(ben)); print('root_y ±',round(float(np.ptp(ty))/2,4), 'hips_y ±', round(float(np.ptp([sample('hips','translation',t)[1] for t in tider]))/2,4))
