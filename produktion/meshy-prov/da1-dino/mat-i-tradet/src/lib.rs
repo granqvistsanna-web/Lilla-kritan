@@ -89,6 +89,7 @@ fn bak_steg_u(i: usize, t: f64) -> Option<f64> {
 }
 fn rot(x: f64, y: f64, z: f64) -> Quat { Quat::from_rotation_y(y as f32) * Quat::from_rotation_x(x as f32) * Quat::from_rotation_z(z as f32) }
 
+#[derive(Clone)]
 struct Punkt { ben: NodeId, p: Vec3, n: Vec3, r: f64 }
 
 /// ansiktets läge i en bildruta
@@ -144,6 +145,9 @@ pub struct Dino {
     sten_radie: f64,
     // frukten
     frukt: Vec3,
+    /// dinons 2D-ansikte
+    ans: Ansikte,
+    mamma: Mamma,
     renderer: Renderer,
 }
 
@@ -175,15 +179,17 @@ impl Dino {
         let mut nos = las("nos");
         if nos.len() == 2 { let c = (nos[0].p + nos[1].p) * 0.5; for (i, n) in nos.iter_mut().enumerate() { n.p = c + vec3(if i == 0 { -0.03 } else { 0.03 }, 0., 0.); } }
         let tar: Vec<(NodeId, f32)> = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().filter_map(|n| inst.find(&farg, n)).map(|id| (id, farg.world_matrix(id).w_axis.y)).collect();
-        let mun = a["mun"].as_array().unwrap().iter().map(v3).collect();
+        let mun: Vec<Vec3> = a["mun"].as_array().unwrap().iter().map(v3).collect();
         let huvud = ben["head"];
         let s = a["skala"].as_f64().unwrap() / 1.9;
         let huvud_vila = farg[huvud].position;
+        let ans = Ansikte { ogon: ogon.clone(), nos: nos.clone(), kinder: kinder.clone(), mun: mun.clone(), huvud, s,
+            mun_storlek: MUN_STORLEK, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "munhal", fransar: false };
         let vm = |sc: &Scene, n: &str| sc.world_matrix(ben[n]).transform_point3(Vec3::ZERO);
         let bakta = (vm(&farg, "rearToe.L") + vm(&farg, "rearToe.R")) * 0.5 - vec3(0., vila_y, 0.);
         let mut d = Self { farg, mask: Scene::new(), rot: inst.root, vila_y, ben, huvud_vila, bakta, ogon, nos, tar, bak_plant: [[f32::NAN; 3]; 2], kinder, prickar, mun, huvud, s,
             sten: vec![], sten_c: Vec3::ZERO, sten_ry: 0., sten_spricka: vec![], sten_drag: vec![], sten_ruta: [0.; 4], sten_skal: vec![],
-            sten_mitt: [0.; 2], sten_radie: 0., frukt: Vec3::ZERO, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) };
+            sten_mitt: [0.; 2], sten_radie: 0., frukt: Vec3::ZERO, ans, mamma: Mamma::ny(), renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) };
 
         // bakfötternas platser: där vilobenen står vid de tiderna
         let mut plant = [[0f32; 3]; 2];
@@ -528,9 +534,125 @@ fn holje(mut p: Vec<[f64; 2]>) -> Vec<[f64; 2]> {
     h
 }
 
+
+// ---------------- mamman: står bakom trädet och äter löv ur kronan ----------------
+
+/// mammans storlek mot modellen (modellen är lika stor som barnets)
+const MAMMA_S: f32 = 1.9;
+/// var mamman står: x (djupet, bakom trädet) och z (till höger om stammen)
+const MAMMA_POS: [f32; 2] = [3.1, 4.65];
+/// vridning kring y: vänd mot trädet (−z) och lite mot kameran
+const MAMMA_VRID: f32 = -2.25;
+const MAMMA_KONTUR: u32 = 0x5E3A86;
+/// halsens ben nerifrån och upp
+const MAMMA_HALS: [&str; 5] = ["neck_01", "neck_02", "neck1", "neck2", "neck_05"];
+
+struct Mamma {
+    farg: Scene,
+    mask: Scene,
+    rot: NodeId,
+    ben: HashMap<String, NodeId>,
+    ans: Ansikte,
+    /// löven hon äter: en kvist som hänger ner ur kronan precis framför munnen när hon sträcker sig
+    lov: Vec3,
+}
+
+impl Mamma {
+    fn ny() -> Self {
+        let model = Model::from_gltf(include_bytes!("../../../da1-mamma/mamma-rigg.glb")).expect("mamma-rigg.glb");
+        let mut farg = Scene::new();
+        let inst = model.add_to(&mut farg, None);
+        let b = model.bounds();
+        farg[inst.root].scale = Vec3::splat(MAMMA_S);
+        farg[inst.root].rotation = Quat::from_rotation_y(MAMMA_VRID);
+        farg[inst.root].position = vec3(MAMMA_POS[0], -b.min.y * MAMMA_S, MAMMA_POS[1]);
+        let (mid, parent) = farg.nodes().find(|(_, n)| matches!(&n.object, Object::Mesh(m) if m.skin.is_some())).map(|(id, n)| (id, n.parent())).expect("riggad mesh");
+        let (geo, skin, map) = { let m = farg[mid].mesh_mut().unwrap(); (m.geometry.clone(), m.skin.clone(), m.material.map.clone()) };
+        { let m = farg[mid].mesh_mut().unwrap(); let mut mat = Material::unlit(Rgb::WHITE); mat.map = map; m.material = mat; m.cast_shadow = false; }
+        let mut skal = Node::mesh(skal_tjock(&geo, KONTUR_TJOCK / MAMMA_S), Material::unlit(Rgb::hex(MAMMA_KONTUR)).side(Side::Back)).named("skal");
+        if let Some(m) = skal.mesh_mut() { m.skin = skin; m.cast_shadow = false; m.receive_shadow = false; }
+        let sid = match parent { Some(p) => farg.add_to(p, skal), None => farg.add(skal) };
+        let ben: HashMap<String, NodeId> = MAMMA_HALS.iter().chain(&["head", "hips", "chest", "tail_01", "tail2", "tail3", "tail4", "tail_05", "tail_06"])
+            .filter_map(|n| inst.find(&farg, n).map(|id| (n.to_string(), id))).collect();
+        let a: Value = serde_json::from_str(include_str!("../mamma-ansikte.json")).expect("mamma-ansikte.json");
+        let las = |k: &str| -> Vec<Punkt> { a[k].as_array().unwrap().iter().filter_map(|p| Some(Punkt {
+            ben: inst.find(&farg, p["ben"].as_str()?)?, p: v3(&p["p"]), n: v3(&p["n"]), r: p["r"].as_f64().unwrap_or(1.) })).collect() };
+        let ans = Ansikte {
+            ogon: las("ogon"), nos: las("nos"), kinder: las("kinder"),
+            mun: a["mun"].as_array().unwrap().iter().map(v3).collect(),
+            huvud: ben["head"],
+            s: a["skala"].as_f64().unwrap() / 1.9 * MAMMA_S as f64 * MAMMA_ANSIKTE,
+            mun_storlek: 1.0, mun_farg: "#4A2660", kind_farg: "#F07BB0", tunga: "#C25A8E", mun_id: "mammamun", fransar: true,
+        };
+        let mut mask = farg.clone();
+        mask[sid].visible = false;
+        { let m = mask[mid].mesh_mut().unwrap(); m.material = Material::standard(Rgb::WHITE).roughness(1.).metalness(0.); }
+        mask.add(Node::light(Light::directional(Rgb::WHITE, 2.4, vec3(-3.2, 2.6, -1.5))));
+        mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
+        let mut d = Mamma { farg, mask, rot: inst.root, ben, ans, lov: Vec3::ZERO };
+        let mut sc = d.farg.clone();
+        d.posera(&mut sc, 0.18 * MAMMA_NAPP - 1.3 + MAMMA_NAPP);
+        let fram = vec3(MAMMA_VRID.sin(), 0., MAMMA_VRID.cos());
+        d.lov = d.mun_varld(&sc) + fram * 0.07 + vec3(0., 0.03, 0.);
+        d
+    }
+
+    /// munnens mitt i världen
+    fn mun_varld(&self, sc: &Scene) -> Vec3 {
+        sc.world_matrix(self.ans.huvud).transform_point3(self.ans.mun[self.ans.mun.len() / 2])
+    }
+
+    /// var mamman står på marken (skuggan)
+    fn fot(&self) -> Vec3 { vec3(MAMMA_POS[0], 0., MAMMA_POS[1]) }
+
+    /// mamman äter: sträcker huvudet in i kronan, nappar ett löv, tuggar; i slutet tittar hon ner på barnet och ler
+    fn posera(&self, sc: &mut Scene, t: f64) -> Min {
+        let mut r: HashMap<&str, [f64; 3]> = HashMap::new();
+        let mut vrid = |n: &'static str, x: f64, y: f64, z: f64| { let e = r.entry(n).or_insert([0.; 3]); e[0] += x; e[1] += y; e[2] += z; };
+        // ett napp var 4,6 s: sträck (0–0,18), bit (0,18–0,26), tugga (0,3–0,85), vila
+        let titta = mjuk((t - 27.4) / 1.0);                 // tittar ner på barnet som äter
+        let ater = 1. - titta;
+        let u = ((t + 1.3) / MAMMA_NAPP).fract();
+        let strack = if u < 0.18 { mjuk(u / 0.18) } else { 1. - mjuk((u - 0.18) / 0.25) };
+        let gap = fonster(u, 0.05, 0.2, 0.05);
+        let tugg = fonster(u, 0.3, 0.85, 0.06);
+        let tuggu = 0.5 - 0.5 * (TAU * 2.1 * (t + 1.3)).cos();
+        // halsen upp mot kronan; huvudet nappar framåt
+        for (i, n) in MAMMA_HALS.iter().enumerate() {
+            let w = [0.3, 0.25, 0.2, 0.15, 0.1][i];
+            vrid(n, -MAMMA_UPP * w - 0.05 * strack * ater * w + 0.2 * titta * w, 0.03 * (TAU * t / 6.1).sin() * ater + MAMMA_NER_Y * titta * w, 0.);
+        }
+        vrid("head", (0.12 * strack - 0.05 * tugg * tuggu) * ater + 0.25 * titta, 0., 0.);
+        let andas = (TAU * t / 3.2).sin();
+        if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.012 * andas) as f32); }
+        for (i, n) in ["tail_01", "tail2", "tail3", "tail4", "tail_05", "tail_06"].iter().enumerate() {
+            vrid(n, 0., 0.06 * (TAU * t / 5.3 - 0.6 * i as f64).sin(), 0.);
+        }
+        for (n, [x, y, zz]) in r { if let Some(&id) = self.ben.get(n) { sc[id].rotation = rot(x, y, zz); } }
+        Min {
+            oppen: blink(t, &[1.1, 5.9, 9.4, 13.7, 17.2, 22.8, 26.1, 30.4]),
+            stor: 1.,
+            glad: 0.25 * ater + titta,
+            mun: ((0.7 * gap + 0.3 * tugg * tuggu) * ater + 0.15 * titta).min(1.),
+            smal: 0.3 * gap,
+            ledsen: 0.,
+        }
+    }
+}
+
+/// mammans ansiktsstorlek mot modellen (mäts i bild)
+const MAMMA_ANSIKTE: f64 = 1.0;
+/// hur mycket halsen lyfts mot kronan (radianer totalt)
+const MAMMA_UPP: f64 = -0.4;
+/// halsen vrids mot barnet i slutet
+const MAMMA_NER_Y: f64 = 0.0;
+/// ett napp i kronan var MAMMA_NAPP s
+const MAMMA_NAPP: f64 = 4.6;
 /// skalet för konturen: varje punkt flyttad utåt längs en mjuk normal (sömmarna sammanslagna, annars spricker konturen),
 /// lite ojämnt som en kritlinje
-fn skal_geometri(g: &Geometry) -> Geometry {
+fn skal_geometri(g: &Geometry) -> Geometry { skal_tjock(g, KONTUR_TJOCK) }
+/// samma med egen tjocklek (i modellens enheter: en uppskalad figur får en tunnare)
+fn skal_tjock(g: &Geometry, tjock: f32) -> Geometry {
     let mut summa: HashMap<[i32; 3], Vec3> = HashMap::new();
     let nyckel = |p: Vec3| [(p.x * 1e4).round() as i32, (p.y * 1e4).round() as i32, (p.z * 1e4).round() as i32];
     for (p, n) in g.positions.iter().zip(&g.normals) { *summa.entry(nyckel(*p)).or_insert(Vec3::ZERO) += *n; }
@@ -539,7 +661,7 @@ fn skal_geometri(g: &Geometry) -> Geometry {
     for p in h.positions.iter_mut() {
         let n = summa[&nyckel(*p)].normalize_or_zero();
         let k = 0.75 + 0.25 * (p.x * 37. + p.y * 23.).sin() * (p.z * 31. - p.y * 17.).sin();
-        *p += n * KONTUR_TJOCK * k;
+        *p += n * tjock * k;
     }
     h.update_bounds();
     h
@@ -568,19 +690,38 @@ impl Yta {
     }
 }
 
-impl Dino {
-    fn ansikte<'a>(&self, sc: &Scene, cam: &Camera, min: Min) -> Svgr<'a> {
+/// ett 2D-ansikte på en figur: punkterna i huvudets rum (ur ansikte.json), färgerna per figur
+#[derive(Clone)]
+struct Ansikte {
+    ogon: Vec<Punkt>,
+    nos: Vec<Punkt>,
+    kinder: Vec<Punkt>,
+    mun: Vec<Vec3>,
+    huvud: NodeId,
+    s: f64,
+    mun_storlek: f32,
+    mun_farg: &'static str,
+    kind_farg: &'static str,
+    tunga: &'static str,
+    /// klipp-id för munhålan (unikt per figur)
+    mun_id: &'static str,
+    /// tre ögonfransar vid ögats övre bakre kant (mamman)
+    fransar: bool,
+}
+
+impl Ansikte {
+    fn rita<'a>(&self, sc: &Scene, cam: &Camera, min: Min) -> Svgr<'a> {
         let mut ut: Vec<Svgr<'a>> = vec![];
         let varld = |b: NodeId, p: Vec3, n: Vec3| { let m = sc.world_matrix(b); (m.transform_point3(p), m.transform_vector3(n)) };
         let s = self.s;
         for k in &self.kinder {
             let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.07 * s, 0.05 * s);
-            if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill="#FF6E87" opacity={0.42 + 0.25 * min.glad} filter="url(#mjuk)" />)); }
+            if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill={self.kind_farg} opacity={0.42 + 0.25 * min.glad} filter="url(#mjuk)" />)); }
         }
         // ögonen: svart oval med glans; glad = uppåtvänd båge; blink och sömnig trycker ihop ovalen nerifrån och upp
         for k in &self.nos {
             let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.017 * s, 0.011 * s);
-            if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill="#7A2440" opacity="0.85" />)); }
+            if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill={self.mun_farg} opacity="0.85" />)); }
         }
         // ögonen: det bortre ögat (som vänder sig bort) flyttas lite in mot det andra, så att det inte klipps av huvudets kant
         let mut ytor: Vec<(Yta, f64)> = self.ogon.iter().map(|o| { let (p, n) = varld(o.ben, o.p, o.n);
@@ -623,6 +764,20 @@ impl Dino {
                 let d = format!("M{:.1},{:.1} L{:.1},{:.1}", a[0], a[1], b[0], b[1]);
                 oga.push(fframes::svgr!(<path d={d} fill="none" stroke="#1D1416" stroke-width={w} stroke-linecap="round" opacity={min.ledsen.min(1.)} />));
             }
+            if self.fransar {
+                // bakre sidan = bort från nosen i bild
+                let nos = self.nos.first().map(|k| { let (p, _) = varld(k.ben, k.p, k.n); cam.project(p, WIDTH as f32, HEIGHT as f32).map_or([0.; 2], |q| [q.x as f64, q.y as f64]) }).unwrap_or(y.c);
+                let bak = if (y.pt(1., 0.)[0] - nos[0]).abs() > (y.pt(-1., 0.)[0] - nos[0]).abs() { 1. } else { -1. };
+                let h = if min.glad > 0.5 { 1. } else { min.oppen.max(0.06) };
+                let w = ((y.v[0].powi(2) + y.v[1].powi(2)).sqrt() * 0.22).max(1.6);
+                for (a, l) in [(0.35f64, 0.42), (0.75, 0.5), (1.15, 0.4)] {
+                    let (ca, sa) = (bak * a.cos(), a.sin());
+                    let p0 = y.pt(ca * 0.95, (sa * 0.95) * h - (1. - h) + if min.glad > 0.5 { 0. } else { 0. });
+                    let p1 = y.pt(ca * (0.95 + l), (sa * (0.95 + l)) * h - (1. - h));
+                    let d = format!("M{:.1},{:.1} L{:.1},{:.1}", p0[0], p0[1], p1[0], p1[1]);
+                    oga.push(fframes::svgr!(<path d={d} fill="none" stroke="#1D1416" stroke-width={w} stroke-linecap="round" />));
+                }
+            }
             ut.push(fframes::svgr!(<g opacity={tona}>{oga}</g>));
         }
         ut.push(self.munnen(sc, cam, min));
@@ -638,7 +793,7 @@ impl Dino {
         let mot = cam.position - mitt;
         let c = sida.dot(mot) as f64 / mot.length() as f64;
         let mc = self.mun[self.mun.len() / 2];
-        let pts: Vec<(f64, [f64; 2])> = self.mun.iter().map(|p| { let w = m.transform_point3(mc + (*p - mc) * MUN_STORLEK);
+        let pts: Vec<(f64, [f64; 2])> = self.mun.iter().map(|p| { let w = m.transform_point3(mc + (*p - mc) * self.mun_storlek);
             let q = cam.project(w, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]); ((w - mitt).dot(sida) as f64, q) }).collect();
         let l = pts.iter().map(|(x, _)| x.abs()).fold(0., f64::max).max(1e-6);
         // synlig om punkten ligger på kamerans sida, eller hela munnen när huvudet syns framifrån
@@ -653,7 +808,7 @@ impl Dino {
         for (i, q) in syn.iter_mut().enumerate() { q[1] -= bojd * (std::f64::consts::PI * i as f64 / nn).sin(); }
         let n = syn.len() as f64;
         let ovre = mjuk_vag(&syn, true);
-        if min.mun < 0.12 { let gropar = self.gropar(&syn, w, min); return fframes::svgr!(<g><path d={ovre} fill="none" stroke="#7A2440" stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />{gropar}</g>); }
+        if min.mun < 0.12 { let gropar = self.gropar(&syn, w, min); return fframes::svgr!(<g><path d={ovre} fill="none" stroke={self.mun_farg} stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />{gropar}</g>); }
         // underläppen: smal mun (förvånad) öppnar bara på mitten, bred (glad) längs nästan hela leendet
         let djup = 0.055 * self.s * px * min.mun;
         let under: Vec<[f64; 2]> = syn.iter().enumerate().rev().map(|(i, q)| {
@@ -665,18 +820,19 @@ impl Dino {
         let gropar = self.gropar(&syn, w, min);
         let mi = syn[syn.len() / 2];
         let (tx, ty, trx, tr_y) = (mi[0], mi[1] + djup * 0.62, (0.25 + 0.2 * (1. - min.smal)) * (syn[0][0] - syn[syn.len() - 1][0]).abs() * 0.5, djup * 0.32);
+        let klipp = format!("url(#{})", self.mun_id);
         fframes::svgr!(<g>
-            <clipPath id="munhal"><path d={d.clone()} /></clipPath>
-            <path d={d.clone()} fill="#7A2440" />
-            <ellipse cx={tx} cy={ty} rx={trx} ry={tr_y} fill="#E0607F" clip-path="url(#munhal)" />
-            <path d={d} fill="none" stroke="#7A2440" stroke-width={w} stroke-linejoin="round" />
-            <path d={ovre} fill="none" stroke="#7A2440" stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />
+            <clipPath id={self.mun_id}><path d={d.clone()} /></clipPath>
+            <path d={d.clone()} fill={self.mun_farg} />
+            <ellipse cx={tx} cy={ty} rx={trx} ry={tr_y} fill={self.tunga} clip-path={klipp} />
+            <path d={d} fill="none" stroke={self.mun_farg} stroke-width={w} stroke-linejoin="round" />
+            <path d={ovre} fill="none" stroke={self.mun_farg} stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />
             {gropar}
         </g>)
     }
 }
 
-impl Dino {
+impl Ansikte {
     /// smilgropar: små böjda streck i mungiporna när dinon är glad
     fn gropar<'a>(&self, syn: &[[f64; 2]], w: f64, min: Min) -> Svgr<'a> {
         if min.glad < 0.2 || syn.len() < 3 { return Svgr::empty(); }
@@ -686,7 +842,7 @@ impl Dino {
             let k = 4.2 * w;   // längd
             let (p0, p1, p2) = ([a[0] + tx * 0.3 * w - ty * 0.6 * k * 0.5, a[1] + ty * 0.3 * w + tx * 0.6 * k * 0.5], [a[0] + tx * 1.2 * w, a[1] + ty * 1.2 * w], [a[0] + tx * 0.3 * w + ty * 0.6 * k * 0.5, a[1] + ty * 0.3 * w - tx * 0.6 * k * 0.5]);
             let d = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", p0[0], p0[1], p1[0], p1[1], p2[0], p2[1]);
-            fframes::svgr!(<path d={d} fill="none" stroke="#7A2440" stroke-width={0.8 * w} stroke-linecap="round" opacity={min.glad.min(1.)} />)
+            fframes::svgr!(<path d={d} fill="none" stroke={self.mun_farg} stroke-width={0.8 * w} stroke-linecap="round" opacity={min.glad.min(1.)} />)
         }).collect();
         fframes::svgr!(<g>{streck}</g>)
     }
@@ -716,10 +872,25 @@ impl Dino {
             let d = format!("M{} Q{} {}", pt(a), pt(m), pt(e));
             krona.push(fframes::svgr!(<path d={d} fill="none" stroke="#9AD3B6" stroke-width={0.035 * k} stroke-linecap="round" opacity="0.55" />));
         }
+        // mammans kvist: hänger ner ur kronan till löven framför hennes mun; rycks lite när hon nappar och fjädrar tillbaka
+        let lu = ((t + 1.3) / MAMMA_NAPP).fract();
+        let ryck = if lu > 0.18 { let s = (lu - 0.18) * MAMMA_NAPP; -0.04 * (TAU * 1.4 * s).cos() * (-2.2 * s).exp() } else { 0. };
+        let lov = self.mamma.lov + vec3(0., ryck as f32, 0.);
+        let (q0, q1) = (pr(lov + vec3(0.05, 0.55, 0.12)), pr(lov));
+        let kl = cam.pixel_size(lov, 1., HEIGHT as f32) as f64;
+        let kvist = format!("M{} Q{} {}", pt(q0), pt([(q0[0] + q1[0]) / 2. + 0.06 * kl, (q0[1] + q1[1]) / 2.]), pt(q1));
+        let mut blad: Vec<Svgr<'a>> = vec![fframes::svgr!(<path d={kvist} fill="none" stroke="#8E6A4F" stroke-width={0.03 * kl} stroke-linecap="round" />)];
+        for (du, dv, vr, st) in [(-0.07, 0.02, -35., 1.0), (0.06, 0.05, 30., 0.9), (0.0, -0.05, 5., 1.1), (-0.03, 0.13, -60., 0.8), (0.05, 0.16, 55., 0.75)] {
+            let c = [q1[0] + du * kl, q1[1] - dv * kl];
+            let tr = format!("rotate({vr} {:.1} {:.1})", c[0], c[1]);
+            let (rx, ry) = (0.045 * kl * st, 0.085 * kl * st);
+            blad.push(fframes::svgr!(<ellipse cx={c[0]} cy={c[1]} rx={rx} ry={ry} fill="url(#lov)" transform={tr} />));
+        }
         let trad = fframes::svgr!(<g filter="url(#korn)">
             <path d={rot} fill="#A27A5B" />
             <path d={stam} fill="url(#stam)" />
             {krona}
+            {blad}
         </g>);
 
         // grenen från stammen till frukten; när frukten släpper fjädrar den upp
@@ -799,7 +970,14 @@ impl Video for Dino {
         m[self.sten[0]].visible = sten_syns;
         let cam = self.kamera(t);
         let (bf, bm) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam));
-        let ansikte = self.ansikte(&f, &cam, min);
+        let ansikte = self.ans.rita(&f, &cam, min);
+        // mamman: egen bild bakom trädet
+        let mut mf = self.mamma.farg.clone();
+        let mut mm = self.mamma.mask.clone();
+        let mmin = self.mamma.posera(&mut mf, t);
+        self.mamma.posera(&mut mm, t);
+        let (mbf, mbm) = (self.renderer.render(&mf, &cam), self.renderer.render(&mm, &cam));
+        let mansikte = self.mamma.ans.rita(&mf, &cam, mmin);
         let frukt = self.frukten(&f, &cam, t);
         let (trad, gren) = self.tradet(&cam, t);
         let Some(ang) = ctx.get_image("ang.jpg") else { return Svgr::empty() };
@@ -809,6 +987,8 @@ impl Video for Dino {
         let btr = format!("translate(960 700) scale({bs}) translate(-960 -700)");
         let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
         let sk = pr(vec3(pos.x, 0., pos.z));
+        let msk = pr(self.mamma.fot());
+        let mskr = cam.pixel_size(self.mamma.fot(), 1.0, HEIGHT as f32) as f64;
         let skr = cam.pixel_size(vec3(pos.x, 0., pos.z), 1.0, HEIGHT as f32) as f64;
         // kontaktskuggor: mörkare och mindre ju närmare marken tån är (som ../fframes)
         let mut fotskugga: Vec<Svgr<'a>> = vec![];
@@ -881,6 +1061,7 @@ impl Video for Dino {
                     <feComposite in="fintA" in2="SourceAlpha" operator="in" result="f2" />
                     <feBlend in="f2" in2="SourceGraphic" mode="overlay" />
                 </filter>
+                <mask id="mammaform" mask-type="alpha"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" /></mask>
                 <mask id="dinoform" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" /></mask>
                 {fyllmask}
                 <filter id="mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="5" /></filter>
@@ -893,6 +1074,10 @@ impl Video for Dino {
             </defs>
             <rect width="1920" height="1080" fill={PAPPER} />
             <g filter="url(#suddig)"><image href={ang.href()} x="0" y="0" width="1920" height="1080" transform={btr} /></g>
+            <ellipse cx={msk[0]} cy={msk[1]} rx={1.1 * mskr} ry={0.2 * mskr} fill="url(#skugga)" />
+            <image href={mbf.href()} x="0" y="0" width="1920" height="1080" />
+            <g style="mix-blend-mode:multiply"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+            <g mask="url(#mammaform)">{mansikte}</g>
             {trad}
             {gren}
             <ellipse cx={sk[0]} cy={sk[1]} rx={0.95 * skr} ry={0.16 * skr} fill="url(#skugga)" />
