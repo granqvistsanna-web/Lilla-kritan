@@ -17,7 +17,36 @@ use std::f64::consts::{PI, TAU};
 pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
 const FPS: usize = 30;
-const LANGD: f64 = 34.0;
+/// 34 s berättelse + pauserna i HALL (30,9 s)
+const LANGD: f64 = 64.9;
+
+/// Malins berättarröst (Sanna 19/12): berättelsen står still i pauserna (berättelsens tid s, längd i s) medan Malin pratar och dinorna
+/// pratar med varandra; andning, blinkningar, svansen, mammans ätande och de nya rörelserna (nicken, titta på mamma, mamma svarar, tröstar)
+/// går i verklig tid (tv()). Pauserna ligger där inget rör sig (inte i gångerna, sträckningarna, tuggan eller kritans ritande)
+const HALL: [(f64, f64); 7] = [(3.45, 12.1), (7.0, 1.55), (8.6, 1.65), (10.4, 2.1), (11.5, 6.7), (17.95, 1.4), (30.0, 5.4)];
+/// verklig tid → berättelsens tid
+fn berattelse(t: f64) -> f64 {
+    let mut off = 0.;
+    for &(a, d) in &HALL { if t < a + off { return t - off; } if t < a + off + d { return a; } off += d; }
+    t - off
+}
+/// berättelsens tid → verklig tid (när den nås första gången)
+fn verklig(s: f64) -> f64 {
+    let mut off = 0.;
+    for &(a, d) in &HALL { if s <= a { return s + off; } off += d; }
+    s + off
+}
+thread_local! { static TV: std::cell::Cell<f64> = const { std::cell::Cell::new(0.) }; }
+/// bildrutans verkliga tid (sätts i render_frame)
+fn tv() -> f64 { TV.with(|c| c.get()) }
+/// Malins repliker: fil och verklig starttid
+/// Malins repliker: fil, verklig starttid och volym (ljud.json vol), så att varje replik ligger kring −15,5 LUFS i filmen (tagningen varierar −15 till −28)
+const ROST: [(&str, f64, f64); 16] = [("01-hej-dinon", 1.0, 2.94), ("02-dar-ar-mamma", 5.0, 3.41), ("03-pratar", 11.6, 2.36), ("04-titta-frukt", 15.3, 4.15), ("05-en-frukt", 19.4, 3.33), ("06-for-hogt", 22.55, 8.40), ("07-nar-inte", 25.6, 4.60), ("08-lite-ledsen", 29.6, 9.84), ("09-mamma-trostar", 34.6, 4.66), ("10-ritar-nagot", 37.1, 4.6), ("11-en-sten", 42.3, 3.49), ("12-tack-kritan", 45.1, 2.5), ("13-nu-nar-dinon", 48.3, 2.44), ("14-mums", 50.8, 2.81), ("15-ater-tillsammans", 58.4, 4.25), ("16-hej-da", 61.3, 3.30)];
+/// pratet mellan dinorna (verklig tid): barnet hej, mamman svarar och vänder huvudet, tröstar, och i slutet glad – svar – fniss
+const NICK: f64 = 3.7;
+const TITTA_MAMMA: (f64, f64) = (8.0, 11.6);
+const MAMMA_VAND: (f64, f64) = (9.3, 12.0);
+const TROST: (f64, f64) = (32.3, 34.3);
 /// repots rot (ljudfilerna står relativt den)
 pub const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../..");
 const PAPPER: &str = "#F6EFE4";
@@ -381,20 +410,35 @@ impl Dino {
         let steg = self.fotsteg();
         if std::env::var_os("DINO_MATT").is_some() { eprintln!("gången slutar i z {:.3} (Z0 {Z0:.3}) och {:.3} (Z1 {Z1:.3})", dino_z(GANG1.1), dino_z(GANG2.1)); }
         if std::env::var_os("DINO_MATT").is_some() { eprintln!("fotsteg: {}", steg.iter().map(|(t, s)| format!("{t:.2}({s:.1})")).collect::<Vec<_>>().join(" ")); }
+        let v = verklig;
         for (i, (t, s)) in steg.into_iter().enumerate() {
-            l.push(json!({ "t": t, "fil": ef(&format!("tass/tass-{}", i % 6 + 1)), "vol": 1.2 * s }));
+            l.push(json!({ "t": v(t), "fil": ef(&format!("tass/tass-{}", i % 6 + 1)), "vol": 1.2 * s }));
         }
         // klättringen: framfötterna landar på stenen (båda, nästan samtidigt, marginalen når 0 vid 22,5 s), bakfötternas fyra steg (BAK_STEG)
-        for (t, v) in [(22.42, 1.3), (22.5, 1.1)] { l.push(json!({ "t": t, "fil": ef("tass/tass-2"), "vol": v })); }
-        for (i, t) in BAK_STEG.iter().flatten().map(|s| s.1).enumerate() { l.push(json!({ "t": t, "fil": ef(&format!("tass/tass-{}", i + 3)), "vol": 0.9 })); }
+        for (t, vol) in [(22.42, 1.3), (22.5, 1.1)] { l.push(json!({ "t": v(t), "fil": ef("tass/tass-2"), "vol": vol })); }
+        for (i, t) in BAK_STEG.iter().flatten().map(|s| s.1).enumerate() { l.push(json!({ "t": v(t), "fil": ef(&format!("tass/tass-{}", i + 3)), "vol": 0.9 })); }
         // kritan ritar stenen: krita-ritar i slinga medan den ritar (som Kritans bok), sedan blir stenen riktig: tindra och en mjuk duns i gräset
-        l.push(json!({ "t": KR_T.rit[0], "fil": ef("krita-ritar/krita-ritar-1"), "vol": 2.6, "langd": KR_T.rit[1] - KR_T.rit[0] + 0.3, "loop": true, "fade": 0.4 }));
-        l.push(json!({ "t": FYLL[0], "fil": ef("tindra/tindra-3"), "vol": 1.0 }));
-        l.push(json!({ "t": FYLL[1] - 0.1, "fil": ef("sten-gras/sten-gras-1"), "vol": 1.3 }));
+        l.push(json!({ "t": v(KR_T.rit[0]), "fil": ef("krita-ritar/krita-ritar-1"), "vol": 2.6, "langd": KR_T.rit[1] - KR_T.rit[0] + 0.3, "loop": true, "fade": 0.4 }));
+        l.push(json!({ "t": v(FYLL[0]), "fil": ef("tindra/tindra-3"), "vol": 1.0 }));
+        l.push(json!({ "t": v(FYLL[1] - 0.1), "fil": ef("sten-gras/sten-gras-1"), "vol": 1.3 }));
         // tuggan i frukten och tuggandet, sedan glad
-        l.push(json!({ "t": BETT.0, "fil": ef("knaper-morot/knaper-morot-1"), "vol": 3.0 }));
-        l.push(json!({ "t": TUGGA.0, "fil": ef("triceratops-tugg/triceratops-tugg-1"), "vol": 3.5, "langd": TUGGA.1 - TUGGA.0, "fade": 0.3 }));
-        l.push(json!({ "t": 27.55, "fil": ef("dinon-glad/dinon-glad-1"), "vol": 2.4 }));
+        l.push(json!({ "t": v(BETT.0), "fil": ef("knaper-morot/knaper-morot-1"), "vol": 3.0 }));
+        l.push(json!({ "t": v(TUGGA.0), "fil": ef("triceratops-tugg/triceratops-tugg-1"), "vol": 3.5, "langd": TUGGA.1 - TUGGA.0, "fade": 0.3 }));
+        // dinornas prat (verklig tid): aldrig under en replik, minst 0,3 s ifrån; mammans svar är lågt och mjukt (hon pratar, ropar inte)
+        for (t, f, vol) in [(3.75, "dinon-hej/dinon-hej-1", 2.2), (8.3, "dinon-hej/dinon-hej-2", 2.0), (9.5, "mamma-svar/mamma-svar-2", 1.1),
+            (21.5, "dinon-oj/dinon-oj-1", 2.0), (28.3, "dinon-ledsen/dinon-ledsen-2", 1.9), (32.6, "mamma-svar/mamma-svar-2", 0.8),
+            (43.75, "dinon-glad/dinon-glad-1", 2.2), (53.7, "dinon-glad/dinon-glad-2", 2.2), (55.0, "mamma-svar/mamma-svar-2", 1.0), (56.95, "dinon-fniss/dinon-fniss-1", 2.0)] {
+            l.push(json!({ "t": t, "fil": ef(f), "vol": vol }));
+        }
+        // effekterna duckar lite under Malin
+        let langd = |f: &str| kritan::ljud::probe(&format!("{ROT}/{f}")).0;
+        let repl: Vec<(f64, f64)> = ROST.iter().map(|(f, t, _)| (*t, t + langd(&format!("assets/ljud/roster/mat-i-tradet/{f}.m4a")))).collect();
+        for x in l.iter_mut() {
+            let t0 = x["t"].as_f64().unwrap();
+            let t1 = t0 + x["langd"].as_f64().unwrap_or_else(|| langd(x["fil"].as_str().unwrap()));
+            if repl.iter().any(|&(a, b)| t0 < b + 0.1 && t1 > a - 0.1) { x["vol"] = json!(x["vol"].as_f64().unwrap() * 0.7); }
+        }
+        for (f, t, vol) in ROST { l.push(json!({ "t": t, "fil": format!("assets/ljud/roster/mat-i-tradet/{f}.m4a"), "vol": vol })); }
         kritan::ljud::las(&serde_json::to_string(&l).unwrap(), ROT)
     }
 
@@ -413,7 +457,8 @@ impl Dino {
     fn posera(&self, sc: &mut Scene, t: f64) -> (Vec3, Min) {
         let mut r: HashMap<&str, [f64; 3]> = HashMap::new();
         let mut vrid = |n: &'static str, x: f64, y: f64, z: f64| { let e = r.entry(n).or_insert([0.; 3]); e[0] += x; e[1] += y; e[2] += z; };
-        let andas = (TAU * t / 2.6).sin();
+        let tv = tv();
+        let andas = (TAU * tv / 2.6).sin();
 
         // ---- gången: Meshys hundgång (läggs på efter vriden nedan), kroppen följer dino_z ----
         let z = dino_z(t);
@@ -447,22 +492,24 @@ impl Dino {
         let tugga = fonster(t, TUGGA.0, TUGGA.1, 0.2);
         let glad2 = mjuk((t - 27.5) / 0.4);
         // på väg in tittar dinon mot kameran och nickar två gånger (som ../fframes)
-        let titt = fonster(t, 1.7, 3.7, 0.45);
-        let nick = 0.11 * fonster(t, 2.15, 3.35, 0.15) * (0.5 - 0.5 * (TAU * (t - 2.15) / 0.6).cos());
+        // i första pausen: hej (nick), sedan tittar dinon upp på mamma medan hon svarar
+        let mm = fonster(tv, TITTA_MAMMA.0, TITTA_MAMMA.1, 0.4);
+        let titt = fonster(t, 1.7, 4.2, 0.45) * (1. - mm);
+        let nick = 0.11 * fonster(tv, NICK, NICK + 1.2, 0.15) * (0.5 - 0.5 * (TAU * (tv - NICK) / 0.6).cos());
         vrid("neck1", 0., -0.55 * titt, 0.);
         vrid("head", nick, -0.85 * titt, 0.);
         let langd = (0.6 * str1 + str2 + strack).min(1.);   // halsen sträcks
-        let hx = -0.12 * upp - 0.14 * str1 - 0.22 * str2 + 0.12 * ledsen + 0.14 * sten - 0.1 * forv + 0.1 * ner - 0.08 * titta - 0.12 * strack
+        let hx = -0.3 * mm - 0.12 * upp - 0.14 * str1 - 0.22 * str2 + 0.12 * ledsen + 0.14 * sten - 0.1 * forv + 0.1 * ner - 0.08 * titta - 0.12 * strack
             + 0.06 * tugga * (TAU * 2.3 * (t - TUGGA.0)).sin() - 0.06 * glad2;
-        let hy = -0.14 * ledsen - 0.12 * sten - 0.1 * glad1 - 0.28 * glad2 + 0.02 * (TAU * t / 5.1).sin() * (1. - upp) - VANT * mjuk((t - 21.0) / 3.2);
-        let hz = 0.06 * glad1 + 0.07 * glad2 * (TAU * 0.35 * (t - 27.5)).sin() - 0.05 * ledsen;
+        let hy = -0.14 * ledsen - 0.12 * sten - 0.1 * glad1 - 0.28 * glad2 + 0.02 * (TAU * tv / 5.1).sin() * (1. - upp) - VANT * mjuk((t - 21.0) / 3.2);
+        let hz = 0.06 * glad1 + 0.07 * glad2 * (TAU * 0.35 * (tv - verklig(27.5))).sin() - 0.05 * ledsen;
         vrid("neck1", 0.5 * hx, 0.4 * hy, 0.4 * hz);
         vrid("head", 0.6 * hx - 0.05 * a, 0.6 * hy, 0.6 * hz);
         // svansen: lyfts när dinon reser sig (annars i marken), viftar när dinon är glad
         let vift = (glad1 + 0.7 * tugga + glad2).min(1.);
         vrid("tail_01", 0.9 * a, 0., 0.);
         for (i, n) in ["tail_01", "tail3", "tail4", "tail_04"].iter().enumerate() {
-            vrid(n, 0., (0.05 + 0.22 * vift - 0.03 * ledsen) * (TAU * (0.4 + 1.5 * vift) * t - 0.7 * i as f64).sin() * (1. - ut_bak), 0.);
+            vrid(n, 0., (0.05 + 0.22 * vift - 0.03 * ledsen) * (TAU * (0.4 + 1.5 * vift) * tv - 0.7 * i as f64).sin() * (1. - ut_bak), 0.);
         }
         for (n, [x, y, zz]) in r { if let Some(&id) = self.ben.get(n) { sc[id].rotation = rot(x, y, zz); } }
         if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.016 * andas) as f32); }
@@ -508,14 +555,14 @@ impl Dino {
             self.plantera(sc);
         }
 
-        let blinka = blink(t, &[2.4, 4.6, 12.9, 14.8, 16.1, 19.9, 21.9, 31.2]);
+        let blinka = blink(tv, &[2.4, 5.6, 10.3, 13.2, 16.4, 23.4, 27.1, 31.0, 35.0, 38.4, 40.7, 45.6, 47.5, 56.3, 59.6, 62.6]);
         let mun = 0.1 + 0.3 * ser + 0.35 * str1 + 0.45 * str2 + 0.6 * glad1 + 0.9 * forv + 0.2 * titta
             + 0.95 * strack * (1. - mjuk((t - BETT.0 - 0.15) / 0.2))
             + tugga * 0.62 * (0.5 - 0.5 * (TAU * 2.3 * (t - TUGGA.0)).cos()) + 0.55 * glad2;
         let min = Min {
             oppen: blinka * (1. - 0.25 * ledsen),
             stor: 1. + 0.25 * ser + 0.1 * sten + 0.3 * forv + 0.18 * titta,
-            glad: (glad1 + tugga + glad2 + 0.7 * titt).min(1.),
+            glad: (glad1 + tugga + glad2 + 0.7 * titt + 0.6 * mm).min(1.),
             mun: mun.min(1.2),
             smal: (ser + forv + 0.6 * str1 + 0.6 * str2 + 0.4 * strack).min(1.),
             ledsen,
@@ -669,32 +716,36 @@ impl Mamma {
         let mut r: HashMap<&str, [f64; 3]> = HashMap::new();
         let mut vrid = |n: &'static str, x: f64, y: f64, z: f64| { let e = r.entry(n).or_insert([0.; 3]); e[0] += x; e[1] += y; e[2] += z; };
         // ett napp var 4,6 s: sträck (0–0,18), bit (0,18–0,26), tugga (0,3–0,85), vila
+        let tv = tv();
         let titta = mjuk((t - 27.4) / 1.0);                 // tittar ner på barnet som äter
-        let ater = 1. - titta;
-        let u = ((t + 1.3) / MAMMA_NAPP).fract();
+        // tröstar: sänker huvudet en bit mot barnet i ca 1,5 s och går sedan tillbaka till löven; svarar: vänder huvudet lite mot barnet
+        let trost = fonster(tv, TROST.0, TROST.1, 0.5);
+        let vand = fonster(tv, MAMMA_VAND.0, MAMMA_VAND.1, 0.4);
+        let ater = (1. - titta) * (1. - trost);
+        let u = ((tv + 1.3) / MAMMA_NAPP).fract();
         let strack = if u < 0.18 { mjuk(u / 0.18) } else { 1. - mjuk((u - 0.18) / 0.25) };
         let gap = fonster(u, 0.05, 0.2, 0.05);
         let tugg = fonster(u, 0.3, 0.85, 0.06);
-        let tuggu = 0.5 - 0.5 * (TAU * 2.1 * (t + 1.3)).cos();
+        let tuggu = 0.5 - 0.5 * (TAU * 2.1 * (tv + 1.3)).cos();
         // halsen upp mot kronan; huvudet nappar framåt
         for (i, n) in MAMMA_HALS.iter().enumerate() {
             let w = [0.3, 0.25, 0.2, 0.15, 0.1][i];
-            vrid(n, -MAMMA_UPP * w - 0.05 * strack * ater * w + 0.45 * titta * w, 0.03 * (TAU * t / 6.1).sin() * ater + MAMMA_NER_Y * titta * w, 0.);
+            vrid(n, -MAMMA_UPP * w - 0.05 * strack * ater * w + 0.45 * titta * w + 0.45 * trost * w, 0.03 * (TAU * tv / 6.1).sin() * ater + MAMMA_NER_Y * titta * w + MAMMA_VAND_Y * vand * w, 0.);
         }
         vrid("head", (0.12 * strack - 0.05 * tugg * tuggu) * ater + 0.25 * titta, 0., 0.);
-        let andas = (TAU * t / 3.2).sin();
+        let andas = (TAU * tv / 3.2).sin();
         if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.012 * andas) as f32); }
         for (i, n) in ["tail_01", "tail2", "tail3", "tail4", "tail_05", "tail_06"].iter().enumerate() {
-            vrid(n, 0., 0.06 * (TAU * t / 5.3 - 0.6 * i as f64).sin(), 0.);
+            vrid(n, 0., 0.06 * (TAU * tv / 5.3 - 0.6 * i as f64).sin(), 0.);
         }
         for (n, [x, y, zz]) in r { if let Some(&id) = self.ben.get(n) { sc[id].rotation = rot(x, y, zz); } }
         // fötterna på marken: den lägsta tån (mot vilan) står på marken
         let lagst = self.tar.iter().map(|(id, y0)| sc.world_matrix(*id).w_axis.y - y0).fold(f32::MAX, f32::min);
         if lagst.is_finite() { let p = sc[self.rot].position; sc[self.rot].position = p - vec3(0., lagst, 0.); }
         Min {
-            oppen: blink(t, &[1.1, 5.9, 9.4, 13.7, 17.2, 22.8, 26.1, 30.4]),
+            oppen: blink(tv, &[1.1, 5.9, 12.6, 17.8, 22.0, 27.3, 31.6, 36.4, 40.2, 44.9, 49.6, 54.2, 58.8, 63.1]),
             stor: 1.,
-            glad: 0.25 * ater + titta,
+            glad: (0.25 * ater + titta + 0.6 * trost + 0.4 * vand).min(1.),
             mun: ((0.7 * gap + 0.3 * tugg * tuggu) * ater + 0.15 * titta).min(1.),
             smal: 0.3 * gap,
             ledsen: 0.,
@@ -708,6 +759,9 @@ const MAMMA_ANSIKTE: f64 = 1.0;
 const MAMMA_UPP: f64 = -0.7;
 /// halsen vrids mot barnet i slutet
 const MAMMA_NER_Y: f64 = 0.0;
+/// halsen vrids lite mot barnet när hon svarar (radianer totalt)
+const MAMMA_VAND_Y: f64 = 0.25;
+
 /// ett napp i kronan var MAMMA_NAPP s
 const MAMMA_NAPP: f64 = 4.6;
 /// skalet för konturen: varje punkt flyttad utåt längs en mjuk normal (sömmarna sammanslagna, annars spricker konturen),
@@ -959,11 +1013,13 @@ impl Dino {
             krona.push(fframes::svgr!(<path d={klunga(u, v, r, i)} fill={fill} />));
         }
         // mammans kvist: hänger ner ur kronan till löven framför hennes mun; rycks lite när hon nappar och fjädrar tillbaka
-        let lu = ((t + 1.3) / MAMMA_NAPP).fract();
+        let lu = ((tv() + 1.3) / MAMMA_NAPP).fract();
         let ryck = if lu > 0.18 { let s = (lu - 0.18) * MAMMA_NAPP; -0.04 * (TAU * 1.4 * s).cos() * (-2.2 * s).exp() } else { 0. };
+        // när hon tröstar släpper hon kvisten, som dras upp in i kronan (som när hon äter upp den) och inte hamnar över hennes ansikte
+        let upp = fonster(tv(), TROST.0 - 0.1, TROST.1 + 0.1, 0.45);
         let lov = self.mamma.lov + vec3(0., ryck as f32, 0.);
         // hon äter upp kvisten i slutet: löven krymper bort och skaftet dras upp i kronan, innan hon tittar ner på barnet
-        let kvar = 1. - mjuk((t - 26.6) / 0.6);
+        let kvar = (1. - mjuk((t - 26.6) / 0.6)) * (1. - upp);
         let (q0, q1) = (pr(lov + vec3(0.1, 0.4, -0.3)), pr(lov));   // in i kronan åt stammen, inte över hennes ansikte
         let q1 = [q0[0] + (q1[0] - q0[0]) * kvar, q0[1] + (q1[1] - q0[1]) * kvar];
         let kl = cam.pixel_size(lov, 1., HEIGHT as f32) as f64;
@@ -980,6 +1036,30 @@ impl Dino {
         // stammen platt med en mörkare högersida (solen uppe till vänster)
         let stam_h = format!("M{} C{} {} {} L{} C{} {} {} Z", pt(s(0.03, -0.02)), pt(s(0.02, 0.7)), pt(s(0.02, 1.6)), pt(s(0.0, 2.35)),
             pt(s(0.12, 2.35)), pt(s(0.1, 1.6)), pt(s(0.15, 0.7)), pt(s(0.21, -0.02)));
+        // grenen till frukten: växer ut ur kronans nederkant, går ut åt vänster och böjer ner mot frukten, smalnar av;
+        // den ritas före kronan så att den kommer ut under kronans kant. När frukten släpper fjädrar den upp
+        let tips = self.frukt + frukt_svaj(t) + vec3(0.0, FRUKT_R as f32 + 0.14, 0.03);
+        let snapp = t - (BETT.0 + 0.04);
+        let fjader = if snapp > 0. { 0.05 * (TAU * 1.3 * snapp).sin() * (-2.4 * snapp).exp() } else { -0.012 * mjuk((t - BETT.0 + 0.3) / 0.3) };
+        let tips = tips + vec3(0., fjader as f32, 0.);
+        let (g0, g1) = (pr(vec3(TRAD[0], 2.05, TRAD[1] - 0.4)), pr(tips));
+        let kg = cam.pixel_size(tips, 1., HEIGHT as f32) as f64;
+        let ktrl = [g0[0] + (g1[0] - g0[0]) * 0.6, g0[1] + (g1[1] - g0[1]) * 0.15];
+        let (mut sida_a, mut sida_b) = (vec![], vec![]);
+        for i in 0..=14 {
+            let s = i as f64 / 14.;
+            let b = |a: usize| (1. - s) * (1. - s) * g0[a] + 2. * (1. - s) * s * ktrl[a] + s * s * g1[a];
+            let d = |a: usize| 2. * (1. - s) * (ktrl[a] - g0[a]) + 2. * s * (g1[a] - ktrl[a]);
+            let (dx, dy) = (d(0), d(1));
+            let l = (dx * dx + dy * dy).sqrt().max(1e-6);
+            let w = kg * (0.06 - 0.042 * s) / 2.;
+            sida_a.push([b(0) - dy / l * w, b(1) + dx / l * w]);
+            sida_b.push([b(0) + dy / l * w, b(1) - dx / l * w]);
+        }
+        let mut grenv = format!("M{}", pt(sida_a[0]));
+        for p in sida_a.iter().skip(1) { grenv += &format!(" L{}", pt(*p)); }
+        for p in sida_b.iter().rev() { grenv += &format!(" L{}", pt(*p)); }
+        grenv += " Z";
         let trad = fframes::svgr!(<g filter="url(#korn)">
             <path d={rot} fill="#9E7758" />
             <path d={stam} fill="#B28C6B" />
@@ -989,26 +1069,30 @@ impl Dino {
         // mammans kvist ritas framför henne (hon står framför trädet)
         let blad = if blad.is_empty() { Svgr::empty() } else { fframes::svgr!(<g filter="url(#korn)">{blad}</g>) };
 
-        // grenen från stammen till frukten; när frukten släpper fjädrar den upp
-        let tips = self.frukt + vec3(0.02, FRUKT_R as f32 + 0.17, 0.05);
-        let snapp = t - (BETT.0 + 0.04);
-        let fjader = if snapp > 0. { 0.05 * (TAU * 1.3 * snapp).sin() * (-2.4 * snapp).exp() } else { -0.012 * mjuk((t - BETT.0 + 0.3) / 0.3) };
-        let tips = tips + vec3(0., fjader as f32, 0.);
-        let (g0, g1) = (pr(vec3(TRAD[0], 2.0, TRAD[1])), pr(tips));
-        let kg = cam.pixel_size(tips, 1., HEIGHT as f32) as f64;
-        let mitt = [(g0[0] + g1[0]) / 2., (g0[1] + g1[1]) / 2. - 0.12 * kg];
-        let gren = format!("M{} Q{} {}", pt(g0), pt(mitt), pt(g1));
-        let mut gr: Vec<Svgr<'a>> = vec![fframes::svgr!(<path d={gren} fill="none" stroke="#9C7356" stroke-width={0.07 * kg} stroke-linecap="round" />)];
-        for (du, dv, vr) in [(-0.1, 0.06, -30.), (0.02, 0.1, 15.), (0.12, 0.03, 50.)] {
-            let c = [g1[0] + du * kg, g1[1] - dv * kg];
-            let tr = format!("rotate({vr} {:.1} {:.1})", c[0], c[1]);
-            gr.push(fframes::svgr!(<ellipse cx={c[0]} cy={c[1]} rx={0.13 * kg} ry={0.06 * kg} fill="url(#lov)" transform={tr} />));
+        // några spetsiga blad i kronans toner vid grenens spets, och skaftet som frukten hänger i tills den slits loss
+        // grenen ovanpå kronan; roten göms under en lövklump i kronans kant, så att grenen växer ut ur lövverket
+        let mut gr: Vec<Svgr<'a>> = vec![fframes::svgr!(<path d={grenv} fill="#93705A" />)];
+        for (vr, la, fill) in [(-170., 0.2, "#2D7A66"), (-60., 0.19, "#2D7A66"), (-115., 0.22, "#3F917A"), (160., 0.17, "#3F917A"), (20., 0.16, "#2D7A66"), (-90., 0.15, "#55A58B")] {
+            let (a, l): (f64, f64) = ((vr as f64).to_radians(), la * kg);
+            let c0 = [g0[0] - 0.02 * kg, g0[1] - 0.02 * kg];
+            let spets = [c0[0] + l * a.cos(), c0[1] + l * a.sin()];
+            let (nx, ny) = (-a.sin() * l * 0.38, a.cos() * l * 0.38);
+            let m = [c0[0] + l * 0.5 * a.cos(), c0[1] + l * 0.5 * a.sin()];
+            let d = format!("M{} Q{:.1},{:.1} {} Q{:.1},{:.1} {} Z", pt(c0), m[0] + nx, m[1] + ny, pt(spets), m[0] - nx, m[1] - ny, pt(c0));
+            gr.push(fframes::svgr!(<path d={d} fill={fill} />));
         }
-        // skaftet hänger med frukten tills den slits loss
         if t < BETT.0 + 0.04 {
-            let f = pr(self.frukt + vec3(0., FRUKT_R as f32 * 0.9, 0.));
-            let d = format!("M{} L{}", pt(g1), pt(f));
-            gr.push(fframes::svgr!(<path d={d} fill="none" stroke="#7E5B43" stroke-width={0.018 * kg} stroke-linecap="round" />));
+            let f = pr(self.frukt + frukt_svaj(t) + vec3(0., FRUKT_R as f32 * 0.85, 0.));
+            let d = format!("M{} Q{:.1},{:.1} {}", pt(g1), g1[0] - 0.01 * kg, (g1[1] + f[1]) / 2., pt(f));
+            gr.push(fframes::svgr!(<path d={d} fill="none" stroke="#6E5240" stroke-width={0.016 * kg} stroke-linecap="round" />));
+        }
+        for (vr, la, fill) in [(-150., 0.16, "#2D7A66"), (-35., 0.15, "#3F917A"), (-95., 0.13, "#55A58B"), (200., 0.11, "#3F917A")] {
+            let (a, l): (f64, f64) = ((vr as f64).to_radians(), la * kg);
+            let spets = [g1[0] + l * a.cos(), g1[1] + l * a.sin()];
+            let (nx, ny) = (-a.sin() * l * 0.32, a.cos() * l * 0.32);
+            let m = [g1[0] + l * 0.5 * a.cos(), g1[1] + l * 0.5 * a.sin()];
+            let d = format!("M{} Q{:.1},{:.1} {} Q{:.1},{:.1} {} Z", pt(g1), m[0] + nx, m[1] + ny, pt(spets), m[0] - nx, m[1] - ny, pt(g1));
+            gr.push(fframes::svgr!(<path d={d} fill={fill} />));
         }
         (trad, fframes::svgr!(<g filter="url(#korn)">{gr}</g>), blad)
     }
@@ -1021,17 +1105,27 @@ impl Dino {
         let m = sc.world_matrix(self.huvud);
         let mc = self.mun[self.mun.len() / 2];
         let mun = m.transform_point3(mc + (self.mun[self.mun.len() / 4] - mc) * MUN_STORLEK * 0.8);
-        let c = self.frukt.lerp(mun, u as f32);
+        let c = (self.frukt + frukt_svaj(t)).lerp(mun, u as f32);
         let r = FRUKT_R * (1. - 0.85 * u);
         let p = cam.project(c, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
         let k = cam.pixel_size(c, 1., HEIGHT as f32) as f64;
         let rr = r * k;
-        let blad = format!("M{:.1},{:.1} q{:.1},{:.1} {:.1},{:.1} q{:.1},{:.1} {:.1},{:.1}Z", p[0] + 0.1 * rr, p[1] - 0.92 * rr,
-            0.5 * rr, -0.45 * rr, 0.95 * rr, -0.25 * rr, -0.35 * rr, 0.42 * rr, -0.95 * rr, 0.25 * rr);
+        let (x, y) = (p[0], p[1]);
+        let q = |dx: f64, dy: f64| format!("{:.1},{:.1}", x + dx * rr, y + dy * rr);
+        // äppelform: bred upptill med en liten grop vid skaftet, rundad botten
+        let form = format!("M{} C{} {} {} C{} {} {} C{} {} {} C{} {} {} Z", q(0., -0.78),
+            q(0.35, -1.02), q(1.02, -0.9), q(1.0, -0.15), q(0.98, 0.55), q(0.5, 0.98), q(0., 0.95),
+            q(-0.5, 0.98), q(-0.98, 0.55), q(-1.0, -0.15), q(-1.02, -0.9), q(-0.35, -1.02), q(0., -0.78));
+        let skugga = format!("M{} C{} {} {} C{} {} {} C{} {} {} Z", q(0.62, -0.62), q(1.0, -0.2), q(0.95, 0.6), q(0.05, 0.93),
+            q(0.5, 0.92), q(0.98, 0.55), q(1.0, -0.15), q(1.0, -0.4), q(0.85, -0.55), q(0.62, -0.62));
+        let blad = format!("M{} Q{} {} Q{} {} Z", q(0.04, -0.82), q(0.42, -1.32), q(0.98, -1.1), q(0.5, -0.82), q(0.04, -0.82));
+        let nerv = format!("M{} Q{} {}", q(0.1, -0.86), q(0.5, -1.02), q(0.88, -1.08));
         fframes::svgr!(<g filter="url(#korn)">
-            <circle cx={p[0]} cy={p[1]} r={rr} fill="url(#frukt)" stroke="#C44A2C" stroke-width={(0.08 * rr).max(1.5)} />
-            <ellipse cx={p[0] - 0.35 * rr} cy={p[1] - 0.4 * rr} rx={0.22 * rr} ry={0.14 * rr} fill="#FFD3A8" opacity="0.8" />
-            <path d={blad} fill="#5DAF7E" />
+            <path d={form} fill="#EE6B45" stroke="#B9452C" stroke-width={(0.07 * rr).max(1.2)} stroke-linejoin="round" />
+            <path d={skugga} fill="#D0502F" />
+            <ellipse cx={x - 0.4 * rr} cy={y - 0.38 * rr} rx={0.2 * rr} ry={0.13 * rr} fill="#FFC9A0" opacity="0.75" transform={format!("rotate(-30 {:.1} {:.1})", x - 0.4 * rr, y - 0.38 * rr)} />
+            <path d={blad} fill="#4E9A76" />
+            <path d={nerv} fill="none" stroke="#3B7A5D" stroke-width={(0.04 * rr).max(0.8)} stroke-linecap="round" />
         </g>)
     }
 
@@ -1055,6 +1149,8 @@ impl Video for Dino {
     fn audio(&self) -> AudioMap<'_> { kritan::ljud::audio_map(&self.ljud) }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.seconds() as f64;
+        TV.with(|c| c.set(t));
+        let t = berattelse(t);
         let mut f = self.farg.clone();
         let mut m = self.mask.clone();
         let (pos, min) = self.posera(&mut f, t);
@@ -1104,6 +1200,31 @@ impl Video for Dino {
         let tradskugga = pol(vec3(TRAD[0] + 0.2, 0., TRAD[1] + 0.3), 1.9, "tradskugga");   // når ut till barnet vid stenen
         let mpol = pol(mfot, 0.62 * MAMMA_S, "pol");
         let bpol = pol(vec3(pos.x, 0., pos.z - 0.02), 0.5, "pol");
+        let flugor = eldflugor(tv());
+        // drama (verklig tid): kameran trycker sakta in på stunderna – mot frukten vid frågan, in på barnet när det blir ledset,
+        // mot stenen när den blir riktig – och går tillbaka; vinjetten mörknar lite i det ledsna (högst 0,14)
+        let tv_ = tv();
+        let tryck = [(15.2, 20.6, 0.07, [900., 600.]), (28.0, 36.3, 0.13, [790., 660.]), (40.9, 44.6, 0.06, [1040., 900.])];
+        let (mut dz, mut cx, mut cy, mut vikt) = (0., 0., 0., 0.);
+        for (a, b, z, c) in tryck {
+            let w = mjuk((tv_ - a) / 2.2) * (1. - mjuk((tv_ - b) / 1.4));
+            dz += z * w; cx += c[0] * w; cy += c[1] * w; vikt += w;
+        }
+        let (cx, cy) = if vikt > 1e-6 { (cx / vikt, cy / vikt) } else { (960., 540.) };
+        let drama = format!("translate({cx:.1} {cy:.1}) scale({:.5}) translate({:.1} {:.1})", 1. + dz, -cx, -cy);
+        let ledsen_ljus = mjuk((tv_ - 28.0) / 1.5) * (1. - mjuk((tv_ - 35.8) / 1.5));
+        let vinj = 0.08 + 0.06 * ledsen_ljus;
+        // solstrålar från solen uppe till vänster, andas sakta; svagare i det ledsna
+        let stral_o = (0.55 + 0.15 * (TAU * tv_ / 9.).sin()) * (1. - 0.6 * ledsen_ljus);
+        let stralar: Vec<Svgr<'a>> = [(-8., 0.16, 240.), (4., 0.12, 160.), (14., 0.1, 300.), (24., 0.08, 200.)].iter().enumerate().map(|(i, &(vinkel, o, bredd))| {
+            let a = (25. + vinkel + 1.5 * (TAU * tv_ / (13. + 2. * i as f64)).sin()).to_radians();
+            let (sx, sy) = (150., 260.);
+            let l = 2400.;
+            let (dx, dy) = (a.cos(), a.sin());
+            let (nx, ny) = (-dy * bredd, dx * bredd);
+            let d = format!("M{sx},{sy} L{:.1},{:.1} L{:.1},{:.1} Z", sx + dx * l + nx, sy + dy * l + ny, sx + dx * l - nx, sy + dy * l - ny);
+            fframes::svgr!(<path d={d} fill="url(#stral)" opacity={o} />)
+        }).collect();
         let tuvor: Vec<Svgr<'a>> = self.tuvor.iter().map(|&(p, h, fro)| tuva(&cam, p, h, fro)).collect();
         // kontaktskuggor: mörkare och mindre ju närmare marken tån är (som ../fframes)
         let mut fotskugga: Vec<Svgr<'a>> = vec![];
@@ -1188,7 +1309,7 @@ impl Video for Dino {
                 }
                 krita.push(kr::krita_bild(ctx, kf.x, kf.y, kf.v, KRITA_S));
             }
-            if fyll > 0. { krita.push(kr::gnistor(self.sten_mitt[0], self.sten_mitt[1], self.sten_radie * 1.1, t - FYLL[0], 5, 44.)); }
+            if fyll > 0. { krita.push(kr::gnistor(self.sten_mitt[0], self.sten_mitt[1], self.sten_radie * 1.1, tv() - verklig(FYLL[0]), 5, 44.)); }
         }
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
             <defs>
@@ -1224,6 +1345,11 @@ impl Video for Dino {
                 <linearGradient id="tuva2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F917A" /><stop offset="1" stop-color="#236350" /></linearGradient>
                 <linearGradient id="tuvbas" x1="0" y1="0" x2="0" y2="1"><stop offset="0.78" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
                 <mask id="tuvmask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#tuvbas)" /></mask>
+                <radialGradient id="stral" gradientUnits="userSpaceOnUse" cx="150" cy="260" r="1700"><stop offset="0" stop-color="#FFE6B0" /><stop offset="0.5" stop-color="#FFE6B0" stop-opacity="0.5" /><stop offset="1" stop-color="#FFE6B0" stop-opacity="0" /></radialGradient>
+                <radialGradient id="vinjett" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stop-color="#fff" /><stop offset="1" stop-color="#3A2E4A" /></radialGradient>
+                <filter id="stralmjuk" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="18" /></filter>
+                <filter id="glod" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="5" /></filter>
+                <filter id="bokeh" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="7" /></filter>
                 <filter id="kantmjuk" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="2.2" /></filter>
                 <radialGradient id="frukt" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#FF9A62" /><stop offset="1" stop-color="#E8553A" /></radialGradient>
                 <filter id="kantljus" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
@@ -1236,6 +1362,7 @@ impl Video for Dino {
                 <linearGradient id="gronbarn" gradientUnits="userSpaceOnUse" x1="0" y1={bg0} x2="0" y2={bg1}><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#8CC79A" /></linearGradient>
                 <linearGradient id="gronmamma" gradientUnits="userSpaceOnUse" x1="0" y1={mg0 - (mg1 - mg0) * 1.2} x2="0" y2={mg1}><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#8CC79A" /></linearGradient>
             </defs>
+            <g transform={drama}>
             <g transform={skjut}>
             <rect width="1920" height="1080" fill={PAPPER} />
             <g filter="url(#suddig)"><image href={ang.href()} x="0" y="0" width="1920" height="1080" transform={btr} /></g>
@@ -1255,8 +1382,12 @@ impl Video for Dino {
             {frukt}
             <g mask="url(#dinoform)">{ansikte}</g>
             <g filter="url(#korn)">{tuvor}</g>
+            {flugor}
             {krita}
             </g>
+            </g>
+            <g style="mix-blend-mode:screen" filter="url(#stralmjuk)" opacity={stral_o}>{stralar}</g>
+            <rect width="1920" height="1080" fill="url(#vinjett)" opacity={vinj} style="mix-blend-mode:multiply" />
         </svg>)
     }
 }
@@ -1299,6 +1430,44 @@ fn tuva<'a>(cam: &Camera, p: Vec3, h: f32, fro: u32) -> Svgr<'a> {
         blad.push(fframes::svgr!(<path d={d} fill={fill} />));
     }
     fframes::svgr!(<g mask="url(#tuvmask)">{blad}</g>)
+}
+
+/// frukten gungar sakta på sitt skaft (verklig tid, så den gungar också i pauserna)
+fn frukt_svaj(t: f64) -> Vec3 {
+    let tv = tv();
+    let g = 1. - mjuk((t - BETT.0 + 0.6) / 0.5);   // stilla när dinon tar den
+    vec3(0., 0.004 * (TAU * tv / 2.7 + 1.).sin() as f32, 0.018 * (TAU * tv / 3.4).sin() as f32) * g as f32
+}
+
+/// eldflugor: små varma ljus som svävar långsamt och tindrar, i himlen och ängen vid kanterna (aldrig över ansiktena),
+/// några stora och oskarpa nära kameran
+fn eldflugor<'a>(tv: f64) -> Svgr<'a> {
+    // (x, y, svep x, svep y, period, fas, storlek)
+    let f: [(f64, f64, f64, f64, f64, f64, f64); 12] = [
+        (180., 300., 70., 40., 11., 0.1, 1.), (420., 210., 55., 35., 13., 1.7, 0.8), (300., 430., 60., 30., 9.5, 3.1, 0.9),
+        (120., 700., 50., 45., 12., 4.4, 1.1), (360., 800., 70., 35., 10.5, 2.2, 0.8), (560., 260., 45., 40., 14., 5.3, 0.7),
+        (1600., 150., 60., 35., 12.5, 0.8, 0.9), (1790., 260., 50., 45., 10., 2.9, 0.8), (1450., 90., 60., 25., 15., 4.0, 0.7),
+        (980., 150., 50., 30., 13.5, 3.6, 0.6), (240., 560., 45., 40., 11.5, 5.9, 1.0), (1850., 520., 40., 50., 12., 1.3, 0.9)];
+    let mut sma = vec![];
+    for (i, &(x, y, ax, ay, per, fas, st)) in f.iter().enumerate() {
+        let w = TAU * tv / per + fas;
+        let (px, py) = (x + ax * w.sin() + 0.3 * ax * (2.3 * w).cos(), y + ay * (1.4 * w + 0.7).sin());
+        let tindra = 0.3 + 0.7 * (0.5 + 0.5 * (TAU * tv / (2.1 + 0.37 * i as f64) + fas * 3.).sin()).powi(2);
+        let o = tindra * mjuk(tv / 1.5);
+        sma.push(fframes::svgr!(<g opacity={o}>
+            <circle cx={px} cy={py} r={13. * st} fill="#FFCF5E" filter="url(#glod)" />
+            <circle cx={px} cy={py} r={6. * st} fill="#FFE9A0" filter="url(#glod)" />
+            <circle cx={px} cy={py} r={3.4 * st} fill="#FFFBE6" />
+        </g>));
+    }
+    // stora oskarpa ljus i förgrunden, i hörnen
+    let mut stora = vec![];
+    for (i, &(x, y, r, per)) in [(90., 960., 22., 17.), (1830., 990., 18., 19.), (60., 120., 16., 21.)].iter().enumerate() {
+        let w = TAU * tv / per + i as f64 * 2.;
+        let o = (0.14 + 0.1 * (1.3 * w).sin()) * mjuk(tv / 2.);
+        stora.push(fframes::svgr!(<circle cx={x + 30. * w.sin()} cy={y + 18. * w.cos()} r={r} fill="#FFE29A" filter="url(#bokeh)" opacity={o} />));
+    }
+    fframes::svgr!(<g style="mix-blend-mode:screen">{stora}{sma}</g>)
 }
 /// munlinjen i bild: utjämnad (tre pass [1 2 1], ändarna kvar) och omsamplad till jämna steg längs linjen,
 /// så att projektionen inte ger knyckar eller tätare punkter på den bortre sidan
