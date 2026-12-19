@@ -1,5 +1,5 @@
 {
- "at": 1797678879,
+ "at": 1797678880,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da1-scenskiss/rendera.mjs",
    "vad": "render",
-   "koad": 1797678879
+   "koad": 1797678879,
+   "start": 1797678879
   }
  ]
 }
