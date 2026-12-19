@@ -41,3 +41,5 @@ Sound effects (freesound.org, CC BY 4.0): Dentist Chair Hydraulics by JasonElrod
 ```
 stories for kids, bedtime stories, toddler stories, picture book, little animal stories, everyday routines, dentist visit, sandcastles, getting dressed, boots, play outside, tidy up, beach day, apple picking, bath time, bedtime, bunny, leopard, lamb, panda, zebra, raccoon, cartoons for kids, preschool, 1 year old, 2 year old, 3 year old, crayon, tiny crayon tv
 ```
+
+**Miniatyr bytt 2026-12-19** i YouTube Studio: `thumbnail/flow/miniatyr-strimma-en.png` (Flow-hjälten, Nano Banana 2.1); kontrollerad i Studio.

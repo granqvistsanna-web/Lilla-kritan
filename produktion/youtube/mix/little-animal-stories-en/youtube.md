@@ -46,3 +46,5 @@ Sound effects (freesound.org, CC BY 4.0): Cotton Thud by rainial.co, Toothbrush 
 ```
 stories for kids, bedtime stories, toddler stories, picture book, little animal stories, everyday routines, bath time, breakfast, brushing teeth, getting dressed, washing hands, tidy up, doctor visit, potty training, bedtime, puzzle, guess what it is, puppy, bunny, fox, piggy, zebra, bear, leopard, kitty, cartoons for kids, preschool, 1 year old, 2 year old, 3 year old, crayon, tiny crayon tv
 ```
+
+**Miniatyr bytt 2026-12-19** i YouTube Studio: `thumbnail/flow/miniatyr-strimma-en.png` (Flow-hjälten, Nano Banana 2.1); kontrollerad i Studio.

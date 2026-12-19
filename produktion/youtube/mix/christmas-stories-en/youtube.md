@@ -47,3 +47,5 @@ Sound effects (freesound.org, CC BY 4.0): Cotton Thud by rainial.co, pineforest 
 ```
 christmas stories for kids, christmas for toddlers, christmas cartoon for kids, christmas tree, christmas cookies, gingerbread, sledding, snowman, christmas eve, bedtime story, toddler stories, picture book, little animal stories, everyday routines, bath time, potty training, feed the birds, bus ride, cozy christmas, long video for kids, 1 year old, 2 year old, 3 year old, preschool, crayon, tiny crayon tv
 ```
+
+**Miniatyr bytt 2026-12-19** i YouTube Studio: `thumbnail/flow/miniatyr-strimma-en.png` (Flow-hjälten, Nano Banana 2.1); kontrollerad i Studio.

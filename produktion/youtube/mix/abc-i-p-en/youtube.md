@@ -42,3 +42,5 @@ Sound: Cotton Thud by rainial.co (freesound.org), CC BY 4.0.
 ```
 abc for toddlers, learn the alphabet, alphabet for kids, letters i to p, abc song, learn letters, phonics for toddlers, toddler learning, preschool, kindergarten, cartoons for kids, 1 year old, 2 year old, 3 year old, crayon, tiny crayon tv
 ```
+
+**Miniatyr bytt 2026-12-19** i YouTube Studio: `thumbnail/flow/miniatyr-strimma-en.png` (Flow-hjälten, Nano Banana 2.1); kontrollerad i Studio.
