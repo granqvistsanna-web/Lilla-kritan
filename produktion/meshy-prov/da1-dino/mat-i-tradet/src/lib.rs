@@ -336,7 +336,7 @@ impl Dino {
         d.ljud = d.ljudet();
         // tuvorna: närmare kameran (−x) än tårna. Barnet: vid starten, framför bak- och framfötterna där det stannar och framför stenen;
         // mamman: framför framfötterna (mätta i hennes pose)
-        let mut tuvor = vec![(vec3(-0.4, 0., -0.15), 0.2, 1), (vec3(-0.34, 0., 0.48), 0.18, 2), (vec3(-0.33, 0., 1.0), 0.19, 3)];
+        let mut tuvor = vec![(vec3(-0.5, 0., -0.15), 0.22, 1), (vec3(-0.5, 0., 0.48), 0.21, 2), (vec3(-0.48, 0., 1.0), 0.22, 3)];
         // två tuvor mot stenens fot, på kamerasidan
         let c = d.sten_c;
         tuvor.push((vec3(-STEN_RX - 0.06, 0., c.z - 0.2), 0.2, 4));
@@ -345,7 +345,7 @@ impl Dino {
         d.mamma.posera(&mut ms, 8.);
         for (i, (id, _)) in d.mamma.tar.iter().take(2).enumerate() {
             let w = ms.world_matrix(*id).w_axis;
-            tuvor.push((vec3(w.x - 0.35, 0., w.z + 0.05 - 0.1 * i as f32), 0.3, 5 + i as u32));
+            tuvor.push((vec3(w.x - 0.5, 0., w.z + 0.05 - 0.1 * i as f32), 0.34, 5 + i as u32));
         }
         d.tuvor = tuvor;
 
@@ -1208,6 +1208,14 @@ impl Video for Dino {
         let mpol = pol(mfot, 0.62 * MAMMA_S, "pol");
         let bpol = pol(vec3(pos.x, 0., pos.z - 0.02), 0.5, "pol");
         let flugor = eldflugor(tv());
+        // förgrunden: stora oskarpa grästuvor längst fram i de nedre hörnen (nära kameran), som gungar lite; aldrig över barnet
+        let tvf = tv();
+        let forgr: Vec<Svgr<'a>> = [(-70., 1125., 300., 21u32), (1960., 1135., 300., 24)]
+            .iter().enumerate().map(|(i, &(x, y, h, fro))| {
+                let sv = 1.2 * (TAU * tvf / (5.5 + i as f64) + i as f64).sin();
+                let tr = format!("rotate({sv:.2} {x} {y})");
+                fframes::svgr!(<g transform={tr}>{tuva_bild(x, y, h, fro, "none")}</g>)
+            }).collect();
         // drama (verklig tid): kameran trycker sakta in på stunderna – mot frukten vid frågan, in på barnet när det blir ledset,
         // mot stenen när den blir riktig – och går tillbaka; vinjetten mörknar lite i det ledsna (högst 0,14)
         let tv_ = tv();
@@ -1350,11 +1358,12 @@ impl Video for Dino {
                 <radialGradient id="lov" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#4B9A84" /><stop offset="1" stop-color="#3F917A" /></radialGradient>
                 <linearGradient id="tuva1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B9A84" /><stop offset="1" stop-color="#2D7A66" /></linearGradient>
                 <linearGradient id="tuva2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F917A" /><stop offset="1" stop-color="#236350" /></linearGradient>
-                <linearGradient id="tuvbas" x1="0" y1="0" x2="0" y2="1"><stop offset="0.78" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+                <linearGradient id="tuvbas" x1="0" y1="0" x2="0" y2="1"><stop offset="0.9" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0.15" /></linearGradient>
                 <mask id="tuvmask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#tuvbas)" /></mask>
                 <radialGradient id="stral" gradientUnits="userSpaceOnUse" cx="150" cy="260" r="1700"><stop offset="0" stop-color="#FFE6B0" /><stop offset="0.5" stop-color="#FFE6B0" stop-opacity="0.5" /><stop offset="1" stop-color="#FFE6B0" stop-opacity="0" /></radialGradient>
                 <radialGradient id="vinjett" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stop-color="#fff" /><stop offset="1" stop-color="#3A2E4A" /></radialGradient>
                 <filter id="stralmjuk" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="18" /></filter>
+                <filter id="forgrund" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="6" /><feColorMatrix type="matrix" values="0.85 0 0 0 0  0 0.85 0 0 0.02  0 0 0.85 0 0.02  0 0 0 1 0" /></filter>
                 <filter id="glod" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="5" /></filter>
                 <filter id="bokeh" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="7" /></filter>
                 <filter id="kantmjuk" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="2.2" /></filter>
@@ -1390,6 +1399,7 @@ impl Video for Dino {
             <g mask="url(#dinoform)">{ansikte}</g>
             <g filter="url(#korn)">{tuvor}</g>
             {flugor}
+            <g filter="url(#forgrund)">{forgr}</g>
             {krita}
             </g>
             </g>
@@ -1414,7 +1424,11 @@ fn markoval(cam: &Camera, p: Vec3, r: f32) -> Option<(f64, f64, f64, f64)> {
 fn tuva<'a>(cam: &Camera, p: Vec3, h: f32, fro: u32) -> Svgr<'a> {
     let Some(b) = cam.project(p, WIDTH as f32, HEIGHT as f32) else { return Svgr::empty() };
     let k = cam.pixel_size(p, 1., HEIGHT as f32) as f64;
-    let (hh, bx, by) = (h as f64 * k, b.x as f64, b.y as f64);
+    tuva_bild(b.x as f64, b.y as f64, h as f64 * k, fro, "url(#tuvmask)")
+}
+
+/// en tuva i bildens koordinater (fot bx, by, höjd hh px)
+fn tuva_bild<'a>(bx: f64, by: f64, hh: f64, fro: u32, mask: &'static str) -> Svgr<'a> {
     let slump = |i: u32, m: u32| (((fro * 31 + i * 17) * 2654435761u32) >> 16) % m;
     let n = 5 + slump(0, 2);
     let mut blad: Vec<Svgr<'a>> = vec![];
@@ -1436,7 +1450,7 @@ fn tuva<'a>(cam: &Camera, p: Vec3, h: f32, fro: u32) -> Svgr<'a> {
         let fill = if (i + fro) % 2 == 0 { "url(#tuva1)" } else { "url(#tuva2)" };
         blad.push(fframes::svgr!(<path d={d} fill={fill} />));
     }
-    fframes::svgr!(<g mask="url(#tuvmask)">{blad}</g>)
+    fframes::svgr!(<g mask={mask}>{blad}</g>)
 }
 
 /// frukten gungar sakta på sitt skaft (verklig tid, så den gungar också i pauserna)
