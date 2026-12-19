@@ -18,7 +18,7 @@ const GANG: f64 = 7.0;
 /// uttrycken efter gången, var och en UTTR sekunder
 const UTTR: f64 = 1.8;
 /// i närbilden vänder dinon huvudet mot kameran, så att båda ögonen syns
-const VANT: f64 = 0.22;
+const VANT: f64 = 0.12;
 const LANGD: f64 = GANG + 8. * UTTR + 0.6;
 const PAPPER: &str = "#F6EFE4";
 const KONTUR: u32 = 0xB23A62;
