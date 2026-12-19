@@ -26,13 +26,15 @@ const MUN_STORLEK: f32 = 0.72;
 /// gångens takt som i ../fframes: ett helt steg på 1,1 s, benen svingar ±0,26 rad, farten följer steget
 /// (fasen räknas här ur sträckan, så fötterna följer marken även när dinon går långsammare)
 /// en hel gångcykel (s): varje fot tar ett steg per STEG (som ../fframes)
-const STEG: f64 = 0.8;
-const FART: f64 = 0.4486;
+const STEG: f64 = 0.78;
+/// gångfart (enheter/s): högst ca 0,3, fortare ser ut som snubbel på de korta benen (format/3d-dinor.md)
+const FART: f64 = 0.3;
 
 // ---- platserna (m). Dinons z är rotens z; framtårna sitter 0,28 före, baktårna 0,22 bakom ----
 /// dinons z när den står med framfötterna på stenen
 const P: f64 = 1.5;
-const Z_START: f64 = -1.7;
+/// startar i bild, så att gången in håller sig kring 0,3/s
+const Z_START: f64 = -0.6;
 /// första stoppet under frukten
 const Z0: f64 = P - 0.8;
 /// framför stenen, innan klättringen
@@ -59,7 +61,7 @@ const VANT: f64 = 0.12;
 // ---- tiderna (s) ----
 const GANG1: (f64, f64) = (0.3, 5.6);
 /// slutar 0,8 s före klättringen, så att fötterna hinner ställa sig i vila
-const GANG2: (f64, f64) = (18.9, 19.9);
+const GANG2: (f64, f64) = (18.8, 19.9);
 const KLATTRA: f64 = 20.7;
 const LYFT: (f64, f64) = (21.35, 22.6);
 /// bakfötternas steg när dinon glider upp på stenen (vänster, höger): två steg var, en fot i taget
@@ -153,7 +155,7 @@ pub struct Dino {
 
 impl Dino {
     pub fn new() -> Self {
-        let model = Model::from_gltf(include_bytes!("../../dino2-rigg.glb")).expect("dino2-rigg.glb");
+        let model = Model::from_gltf(include_bytes!("../../dino3-rigg.glb")).expect("dino3-rigg.glb");
         let mut farg = Scene::new();
         let inst = model.add_to(&mut farg, None);
         let b = model.bounds();
@@ -300,8 +302,8 @@ impl Dino {
     /// går över den, lyfts sedan i en låg båge till nästa ställe. Benens vinklar ur var foten ska vara (IK, två leder i benets plan, YZ).
     /// Ordningen: vänster bak, vänster fram, höger bak, höger fram. Platserna följer filmens egen väg (dino_z).
     fn fotter(&self, sc: &mut Scene, t: f64) {
-        const STA: f64 = 0.65; // del av steget foten står på marken
-        const LYFT: f32 = 0.05;
+        const STA: f64 = 0.55; // del av steget foten står på marken
+        const LYFT: f32 = 0.035;
         let pz = sc[self.rot].position.z;
         let vinkel = |v: Vec3| v.z.atan2(-v.y);
         let yz = |v: Vec3| vec3(0., v.y, v.z);
@@ -435,7 +437,7 @@ impl Dino {
         // roten: reser sig kring baktårna
         let q = Quat::from_rotation_x(-a as f32);
         // lite nedsjunken i gången så benen når, en liten svikt per fotisättning
-        let bas = vec3(0., self.vila_y + (-0.03 * ut_bak + 0.004 * ut_bak * (4. * fas).cos()) as f32, z as f32);
+        let bas = vec3(0., self.vila_y + (-0.006 * ut_bak + 0.003 * ut_bak * (4. * fas).cos()) as f32, z as f32);
         sc[self.rot].rotation = q;
         sc[self.rot].position = bas + self.bakta - q * self.bakta;
         if t < KLATTRA { self.fotter(sc, t); }
@@ -971,6 +973,8 @@ impl Video for Dino {
         let cam = self.kamera(t);
         let (bf, bm) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam));
         let ansikte = self.ans.rita(&f, &cam, min);
+        // line boil som i resten av Lilla Kritan: 2,5 px i bild, ny brusbild 6 gånger/s (figurerna renderas i skärmens pixlar, så ingen zoomdelning)
+        let boil_fro = (t * 6.).floor() as i64 % 97 + 1;
         // mamman: egen bild bakom trädet
         let mut mf = self.mamma.farg.clone();
         let mut mm = self.mamma.mask.clone();
@@ -1061,6 +1065,10 @@ impl Video for Dino {
                     <feComposite in="fintA" in2="SourceAlpha" operator="in" result="f2" />
                     <feBlend in="f2" in2="SourceGraphic" mode="overlay" />
                 </filter>
+                <filter id="boil" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={boil_fro} result="brus" />
+                    <feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
                 <mask id="mammaform" mask-type="alpha"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" /></mask>
                 <mask id="dinoform" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" /></mask>
                 {fyllmask}
@@ -1075,16 +1083,18 @@ impl Video for Dino {
             <rect width="1920" height="1080" fill={PAPPER} />
             <g filter="url(#suddig)"><image href={ang.href()} x="0" y="0" width="1920" height="1080" transform={btr} /></g>
             <ellipse cx={msk[0]} cy={msk[1]} rx={1.1 * mskr} ry={0.2 * mskr} fill="url(#skugga)" />
-            <image href={mbf.href()} x="0" y="0" width="1920" height="1080" />
-            <g style="mix-blend-mode:multiply"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
-            <g mask="url(#mammaform)">{mansikte}</g>
+            <g filter="url(#boil)">
+                <image href={mbf.href()} x="0" y="0" width="1920" height="1080" />
+                <g style="mix-blend-mode:multiply"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+                <g mask="url(#mammaform)">{mansikte}</g>
+            </g>
             {trad}
             {gren}
             <ellipse cx={sk[0]} cy={sk[1]} rx={0.95 * skr} ry={0.16 * skr} fill="url(#skugga)" />
             {fotskugga}
-            {lager3d}
+            <g filter="url(#boil)">{lager3d}</g>
             {frukt}
-            <g mask="url(#dinoform)">{ansikte}</g>
+            <g filter="url(#boil)"><g mask="url(#dinoform)">{ansikte}</g></g>
             {krita}
         </svg>)
     }
