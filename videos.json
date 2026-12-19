@@ -18894,5 +18894,28 @@
   "file": "avsnitt/102-tittut-i-skogen/storyboard/animatik.mp4",
   "status": "granska",
   "name": "102 Tittut i skogen – animatik"
+ },
+ "101-familj": {
+  "stills": [
+   {
+    "label": "I rad",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-familj-1219-1024-1.png"
+   },
+   {
+    "label": "Sitter",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-familj-1219-1024-2.png"
+   },
+   {
+    "label": "Sover",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-familj-1219-1024-3.png"
+   },
+   {
+    "label": "På två ben",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-familj-1219-1024-4.png"
+   }
+  ],
+  "rendered": "2026-12-19 10:25",
+  "status": "granska",
+  "name": "DA-1 familjen: mamma och två syskon"
  }
 }
