@@ -1,14 +1,6 @@
 {
- "at": 1797640819,
+ "at": 1797640847,
  "jobb": [
-  {
-   "text": "rendera.mjs",
-   "vad": "render",
-   "koad": 1797638298,
-   "start": 1797638298,
-   "slut": 1797638324,
-   "kod": 0
-  },
   {
    "text": "rendera.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "rendera-familj.mjs",
    "vad": "render",
    "koad": 1797640794,
-   "start": 1797640809
+   "start": 1797640809,
+   "slut": 1797640846,
+   "kod": 0
   },
   {
    "text": "prov.mjs",
