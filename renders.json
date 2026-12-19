@@ -1,5 +1,5 @@
 {
- "at": 1797720171,
+ "at": 1797720231,
  "jobb": [
   {
    "text": "produktion/meshy-prov/da1-mamma",
@@ -7,14 +7,6 @@
    "koad": 1797719177,
    "start": 1797719177,
    "slut": 1797719189,
-   "kod": 0
-  },
-  {
-   "text": "produktion/meshy-prov/da1-triceratops",
-   "vad": "render",
-   "koad": 1797719186,
-   "start": 1797719186,
-   "slut": 1797719187,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797720169,
-   "start": 1797720169
+   "start": 1797720169,
+   "slut": 1797720230,
+   "kod": 0
   }
  ]
 }
