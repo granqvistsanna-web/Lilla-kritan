@@ -1,14 +1,6 @@
 {
- "at": 1797722686,
+ "at": 1797722688,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/da1-langhals",
-   "vad": "render",
-   "koad": 1797722580,
-   "start": 1797722580,
-   "slut": 1797722581,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/da1-flygodla",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/meshy-prov/da1-langhals",
    "vad": "förhandsvisning",
    "koad": 1797722675,
-   "start": 1797722675
+   "start": 1797722675,
+   "slut": 1797722687,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
