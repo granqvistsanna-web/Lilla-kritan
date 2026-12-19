@@ -1,5 +1,5 @@
 {
- "at": 1797713039,
+ "at": 1797713382,
  "jobb": [
   {
    "text": "produktion/da1-scenskiss/rendera.mjs",
@@ -120,6 +120,12 @@
    "start": 1797713029,
    "slut": 1797713039,
    "kod": 0
+  },
+  {
+   "text": "produktion/meshy-prov/da1-dino/fframes",
+   "vad": "render",
+   "koad": 1797713382,
+   "start": 1797713382
   }
  ]
 }
