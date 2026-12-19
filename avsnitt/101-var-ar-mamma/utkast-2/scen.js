@@ -58,6 +58,7 @@ function hjalte(ctx, p, T, x, y, h, spegel) {
     ctx.restore(); }
   if (fram > 0) { const kf_ = h / 650; ctx.globalAlpha = fram; ctx.scale(kf_, kf_); ctx.translate(-DinoFram.FOT[0], -DinoFram.FOT[1]); FRAMVY.rita(ctx, T, { ga: 0, markskugga: false }); }
   ctx.restore();
+}
 const FOTTER = [-133, -48, 56, 122].map(v => v / HOJD);   // fötternas x från figurens mitt, delat med höjden (dockan tittar åt vänster)
 
 // ---- sakerna ----
@@ -84,7 +85,7 @@ const docka = n => (c, pose, T, x, y, h, spegel) => { const f = FIG[n], k = h / 
   rita(TOM, f, pose, T, 0, 0, h, spegel);   // dockan ritar sig i sin egen buffert (buf.F, utan kant)
   c.save(); c.translate(x, y - (pose.skutt || 0)); c.rotate((pose.lut || 0) * PI / 180); if (spegel) c.scale(-1, 1); c.drawImage(f.buf.F, 0, 0, W, Hh, -(FOT[0] - 280) * k - pad, -FOT[1] * k - pad, W, Hh); c.restore(); };
 const RITARE = { dinon: hjalte, mamma: docka('mamma'), s1: docka('s1'), s2: docka('s2'), s3: docka('s3'), tri: docka('tri') };
-const [FB, RB, EB] = [0, 1, 2].map(() => duk(CV.width, CV.height)), [fb, rb, eb] = [FB, RB, EB].map(c => c.getContext('2d'));
+const [FB, RB, EB, MB] = [0, 1, 2, 3].map(() => duk(CV.width, CV.height)), [fb, rb, eb, mb] = [FB, RB, EB, MB].map(c => c.getContext('2d'));
 const KORN = (() => { const c = duk(256, 256), x = c.getContext('2d'); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;   // kritkorn: korta sneda streck, samma varje gång
   x.lineCap = 'round'; for (let i = 0; i < 2600; i++) { const a = r() * 256, b = r() * 256, l = 1 + 5 * r() * r(); x.strokeStyle = `rgba(0,0,0,${0.25 + 0.75 * r()})`; x.lineWidth = 0.7 + 1.1 * r(); x.beginPath(); x.moveTo(a, b); x.lineTo(a + l, b - l * 0.7); x.stroke(); }
   return X.createPattern(c, 'repeat'); })();
@@ -92,21 +93,23 @@ const BOIL = { brus: document.querySelector('#boil feTurbulence'), flytt: docume
 function iBild(rita_, x, y, h) {   // x, y = fötterna och h = höjden i bild (1920 × 1080)
   const bx = Math.max(0, Math.floor((x - 1.15 * h) * Q)), by = Math.max(0, Math.floor((y - 1.7 * h) * Q)), bw = Math.min(CV.width, Math.ceil((x + 1.15 * h) * Q)) - bx, bh = Math.min(CV.height, Math.ceil((y + 0.3 * h) * Q)) - by;
   if (bw <= 0 || bh <= 0) return; const R = [bx, by, bw, bh], kant = (1.2 + 0.005 * h) * Q, d = Math.max(2, 0.02 * h) * Q, P = V.P;
-  for (const c of [fb, rb, eb]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.filter = 'none'; c.clearRect(0, 0, CV.width, CV.height); }
+  for (const c of [fb, rb, eb, mb]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.filter = 'none'; c.clearRect(0, 0, CV.width, CV.height); }
   fb.save(); fb.setTransform(Q, 0, 0, Q, 0, 0); rita_(fb); fb.restore(); fb.setTransform(1, 0, 0, 1, 0, 0);
+  mb.filter = 'url(#hard)'; mb.drawImage(FB, ...R, ...R); mb.filter = 'none';   // figurens skarpa form: mjuka skuggor som sticker ut utanför dockan ska inte ge kant
+  fb.globalCompositeOperation = 'destination-in'; fb.drawImage(MB, ...R, ...R);
   const sol = c => c.createLinearGradient((x - 0.5 * h) * Q, (y - 1.0 * h) * Q, (x + 0.55 * h) * Q, (y - 0.05 * h) * Q);
   // skuggsidan: figuren blir en aning mörkare och svalare bort från solen
-  let g = sol(fb); g.addColorStop(0.4, 'rgba(60,70,110,0)'); g.addColorStop(1, 'rgba(60,70,110,0.17)'); fb.globalCompositeOperation = 'source-atop'; fb.fillStyle = g; fb.fillRect(...R);
+  let g = sol(fb); g.addColorStop(0.4, 'rgba(70,62,96,0)'); g.addColorStop(1, 'rgba(70,62,96,0.13)'); fb.globalCompositeOperation = 'source-atop'; fb.fillStyle = g; fb.fillRect(...R);
   // ljuskanten: den smala rand av figuren som vetter mot solen
-  eb.drawImage(FB, ...R, ...R); eb.globalCompositeOperation = 'destination-out'; eb.drawImage(FB, ...R, bx + 0.85 * d, by + 0.5 * d, bw, bh); eb.globalCompositeOperation = 'source-in'; eb.fillStyle = '#FFF1C4'; eb.fillRect(...R);
-  fb.globalAlpha = 0.6 * P.motljus; fb.filter = `blur(${(d * 0.22).toFixed(1)}px)`; fb.drawImage(EB, ...R, ...R); fb.filter = 'none'; fb.globalAlpha = 1;
+  eb.drawImage(MB, ...R, ...R); eb.globalCompositeOperation = 'destination-out'; eb.drawImage(MB, ...R, bx + 0.85 * d, by + 0.5 * d, bw, bh); eb.globalCompositeOperation = 'source-in'; eb.fillStyle = '#FFF1C4'; eb.fillRect(...R);
+  fb.globalCompositeOperation = 'source-atop'; fb.globalAlpha = 0.6 * P.motljus; fb.filter = `blur(${(d * 0.22).toFixed(1)}px)`; fb.drawImage(EB, ...R, ...R); fb.filter = 'none'; fb.globalAlpha = 1;
   // kanten: tunn och pappersvit, varm mot solen och sval i skuggan, med kritkorn som följer figuren
-  for (let a = 0; a < 16; a++) rb.drawImage(FB, ...R, bx + kant * Math.cos(a * PI / 8), by + kant * Math.sin(a * PI / 8), bw, bh);
+  for (let a = 0; a < 16; a++) rb.drawImage(MB, ...R, bx + kant * Math.cos(a * PI / 8), by + kant * Math.sin(a * PI / 8), bw, bh);
   g = sol(rb); g.addColorStop(0, '#FFF2D2'); g.addColorStop(0.5, '#FAF6EC'); g.addColorStop(1, '#DCDDE4'); rb.globalCompositeOperation = 'source-in'; rb.fillStyle = g; rb.fillRect(...R);
   KORN.setTransform(new DOMMatrix().translate(x * Q, y * Q).scale(Q * 1.6)); rb.globalCompositeOperation = 'destination-out'; rb.globalAlpha = 0.55; rb.fillStyle = KORN; rb.fillRect(...R); rb.globalAlpha = 1;
   rb.globalCompositeOperation = 'source-over'; rb.drawImage(FB, ...R, ...R);
   X.save(); X.setTransform(1, 0, 0, 1, 0, 0);
-  X.globalAlpha = 0.9 * P.motljus; X.filter = `blur(${(0.035 * h * Q).toFixed(1)}px)`; X.drawImage(EB, ...R, bx - 0.9 * d, by - 0.5 * d, bw, bh);   // skenet bakom, på solsidan
+  X.globalAlpha = 0.7 * P.motljus; X.filter = `blur(${(0.03 * h * Q).toFixed(1)}px)`; X.drawImage(EB, ...R, bx - 0.9 * d, by - 0.5 * d, bw, bh);   // skenet bakom, på solsidan
   X.globalAlpha = 1; X.filter = 'url(#boil)'; X.drawImage(RB, ...R, ...R); X.restore();
 }
 const paMark = f => (f.y ?? G) >= G - 1 && !f.ingenSkugga;
@@ -324,7 +327,7 @@ const FGDX = {}; for (const r of RADER) { const c = ROW[r.id](r.d / 2).cam; if (
 window.bild = async T => {
   const { r, u, s } = lage(T), s2 = ROW[r.id](u + 0.04);
   X.setTransform(Q, 0, 0, Q, 0, 0);
-  BOIL.brus.setAttribute('seed', 1 + Math.floor(T * 6) % 89); BOIL.brus.setAttribute('baseFrequency', 0.022 / Q); BOIL.flytt.setAttribute('scale', 2.5 / 1 * Q);
+  BOIL.brus.setAttribute('seed', 1 + Math.floor(T * 6) % 89); BOIL.brus.setAttribute('baseFrequency', 0.014 / Q); BOIL.flytt.setAttribute('scale', 2.5 / 1 * Q);
   if (s.utsikt) { V.utsikt(s.utsikt, T);
     if (s.utsikt.dino) { const p = s.utsikt.dino; iBild(c => hjalte(c, p.pose || {}, T, p.x, p.y, p.h, true), p.x, p.y, p.h); }
     V.fron(T); return yta(s, T, r, u); }
