@@ -77,7 +77,7 @@ const FAMILJ = {
     halsMjuk: { k: 1.3, form: 1.05, bias: 30, svaj: 4 },   // "make neck more bendy" (Sanna 19/12); bias: halsen snett framåt-uppåt som en apatosaurus
     halsLang: { y: 322, P: 55, n: 4 },   // mycket lång hals som en diplodocus (Sanna 19/12): halsbågen 4 × 55 px längre
     // halsen i kod, en egen del skild från kroppen (Sanna 19/12: "can neck be code … separated from body"); klipp = kroppsbildens hals bort, axeltaggen (350–396) ligger kvar på kroppen
-    halsKod: { F: 448, S: [455, 491], Bk: 558, R: 0.8, bred: { fram: 60, bak: 74, langd: 230 }, mjukKant: 12, magSvep: [115, 210], magTona: [[0, 1], [0.4, 1], [0.75, 0.45], [1, 0.12]], magMjuk: 8, prickFran: 120,   // magranden tonas ut uppåt, mjuk kant, prickarna börjar högre upp (Sanna 19/12)   // magranden böjer bakåt nertill och går över i kroppens ljusa mage (Sanna 19/12)
+    halsKod: { F: 448, S: [455, 491], Bk: 558, R: 0.8, bred: { fram: 60, bak: 74, langd: 230 }, mjukKant: 12, magSvep: [115, 210], magTona: [[0, 1], [0.4, 1], [0.75, 0.45], [1, 0.12]], magMjuk: 8, prickFran: 120, magBro: [[505, 380], [548, 445], [612, 506], [690, 548], [760, 570], [760, 592], [640, 582], [540, 548], [480, 484], [468, 400]],   // ljus bro över bröstet från halsens magrand ner i kroppens ljusa mage (Sanna 19/12: "connect white part from neck with belly")   // magranden tonas ut uppåt, mjuk kant, prickarna börjar högre upp (Sanna 19/12)   // magranden böjer bakåt nertill och går över i kroppens ljusa mage (Sanna 19/12)
       klipp: [],   // kroppen saknar hals (kropp-utan-hals.py), inget att klippa bort
       fyll: 'rgb(189,147,205)', mage: 'rgb(242,222,221)', skugga: 'rgba(110,62,140,0.22)', dx: 58, dy: 14, huvudDx: 22, skarv: null,   // ingen bred toning; basen vidgas i ett mjukt S in i bröstet och ryggen (bred) och får en smal mjuk kant (mjukKant) (Sanna 19/12: "smoother, less blurry")   // huvudet lite bakåt på halsen så att huvudets taggar fortsätter halsens rad (Sanna 19/12)
         // färger ur kropp-utan-hals-sanna.jpg
@@ -487,7 +487,7 @@ async function ladda(mapp = '', form = {}) {
     for (let a = 0; a <= 12; a++) { const v = -PI / 2 - PI * a / 12; mask.lineTo(e0.x + e0.w * Math.cos(e0.a + v), e0.y + e0.w * Math.sin(e0.a + v)); }
     for (let i = j; i < r.length; i++) { const p = r[i], [nx, ny] = N(p); mask.lineTo(p.x + nx * (p.w + 60), p.y + ny * (p.w + 60)); }
     mask.closePath(); return mask; }
-  let SSKARV = null;
+  let SSKARV = null, MBRO = null;
   function lagg(f, st, g, skugga) {   // alla lager bakifrån; skugga = mjuk skugga från varje lager på lagren under
     const sk = on => { f.shadowColor = on && skugga ? SKUGGA : 'transparent'; f.shadowBlur = 9; f.shadowOffsetX = -2; f.shadowOffsetY = 3; };
     const med = (m, fn, klipp) => { f.save(); if (klipp) { f.setTransform(T(g.Mb)); f.clip(klipp); } f.setTransform(T(m)); fn(); f.restore(); };
@@ -519,6 +519,12 @@ async function ladda(mapp = '', form = {}) {
       const gr = o.createLinearGradient(a[0], a[1], b[0], b[1]); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); o.fillStyle = gr; o.fillRect(-W, -H - TAK, 3 * W, 3 * H + TAK); o.globalCompositeOperation = 'source-over'; }   // utan skarv: halsens runda bas syns skarp
       f.save(); f.setTransform(1, 0, 0, 1, 0, 0); f.drawImage(cv, 0, 0); f.restore();
       f.save(); f.setTransform(PM); f.lineCap = 'round'; f.strokeStyle = fm.halsKod.rand; f.lineWidth = 4.5; f.stroke(mitt.fram); f.restore(); }
+    if (fm.halsKod?.magBro) { const cv = (MBRO ||= document.createElement('canvas')); if (cv.width !== f.canvas.width || cv.height !== f.canvas.height) { cv.width = f.canvas.width; cv.height = f.canvas.height; }
+      const o = cv.getContext('2d'), K = fm.halsKod, p = new Path2D(); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, cv.width, cv.height);
+      K.magBro.forEach(q => p.lineTo(...q)); p.closePath(); o.setTransform(T(g.Mk)); o.filter = `blur(${(K.magMjuk || 6) * PM.a}px)`; o.fillStyle = K.mage; o.fill(p); o.filter = 'none';
+      o.globalCompositeOperation = 'source-atop'; o.fillStyle = o.createPattern(korn(), 'repeat'); o.fillRect(-W, -H, 3 * W, 3 * H + TAK);
+      o.globalCompositeOperation = 'destination-in'; o.drawImage(B.kropp, 0, 0); o.globalCompositeOperation = 'source-over';   // bara inne i kroppen
+      f.save(); f.setTransform(1, 0, 0, 1, 0, 0); f.drawImage(cv, 0, 0); f.restore(); }
     // halsens remsor (överlappar 3 px så att inga glipor syns i böjen), ingen skugga mellan remsorna
     sk(false);
     if (!fm.halsKod) for (const [i, r] of g.bage.entries()) { if (i > iMax) break; 
