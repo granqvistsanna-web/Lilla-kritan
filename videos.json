@@ -18182,7 +18182,9 @@
   "rendered": "2026-12-18 00:32 (slutfilm: repliker 14, 15 och 17 omtagna (Haha struket, quietsch, Huch), tysk-ljudkoll 18/12)",
   "file": "avsnitt/020-grisen-badar/film/avsnitt-020-de.mp4",
   "status": "schemalagd",
-  "approved": 1797450685612
+  "approved": 1797450685612,
+  "publish": "2026-12-22_09:00",
+  "youtube": "https://youtu.be/5SymOTRdLVg"
  },
  "021-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/021-de-1217-0631.mp4",
