@@ -54,10 +54,12 @@ export async function angen(scen, kort, { falt = 'ormbunke' } = {}) {
   const MOLN = [[M1, 0.34, -2.9, 2.2], [M2, 0.26, 0.2, 2.45], [M3, 0.2, 2.9, 1.7]].filter(() => !SALV).map(([b, h, x, y], i) => platta(b, h, x, y, -5.1 - 0.004 * i));
 
   // ---- Vattenfallsberget: en lila, rund topp med ett vitt vattenfall, långt borta ----
-  { const W = 1400, H = 1000, berg = x => { x.beginPath(); x.moveTo(20, H); x.bezierCurveTo(360, 900, 520, 330, 640, 140); x.quadraticCurveTo(700, 80, 760, 140); x.bezierCurveTo(880, 330, 1040, 900, W - 20, H); x.closePath(); x.fill(); };
-    const c = form(W, H, SALV ? ['#86B39B', '#90BBA4', '#7AA98F'] : ['#A58BD0', '#B59EDB', '#9478C4'], berg, x => {
+  { const W = 1400, H = 1000, berg = LAGER   // bandläget: ett lugnt, rundat berg som i referens 5
+      ? x => { x.beginPath(); x.moveTo(0, H); x.bezierCurveTo(250, 760, 470, 300, 640, 210); x.quadraticCurveTo(700, 175, 760, 210); x.bezierCurveTo(930, 300, 1150, 760, W, H); x.closePath(); x.fill(); }
+      : x => { x.beginPath(); x.moveTo(20, H); x.bezierCurveTo(360, 900, 520, 330, 640, 140); x.quadraticCurveTo(700, 80, 760, 140); x.bezierCurveTo(880, 330, 1040, 900, W - 20, H); x.closePath(); x.fill(); };
+    const c = form(W, H, LAGER ? ['#6FA58C', '#79AD95', '#679D84'] : SALV ? ['#86B39B', '#90BBA4', '#7AA98F'] : ['#A58BD0', '#B59EDB', '#9478C4'], berg, x => {
       x.fillStyle = SALV ? 'rgba(70,125,100,0.4)' : 'rgba(132,106,186,0.5)'; x.beginPath(); x.moveTo(760, 140); x.bezierCurveTo(880, 330, 1040, 900, W, H); x.lineTo(900, H); x.bezierCurveTo(840, 600, 760, 380, 730, 160); x.fill();
-      x.strokeStyle = SALV ? '#E4F4F4' : '#FFFFFF'; x.lineCap = 'round'; x.lineWidth = 46; x.beginPath(); x.moveTo(690, 190); x.bezierCurveTo(700, 420, 660, 640, 680, H); x.stroke();
+      x.strokeStyle = SALV ? '#E4F4F4' : '#FFFFFF'; x.lineCap = 'round'; x.lineWidth = LAGER ? 60 : 46; x.beginPath(); x.moveTo(690, LAGER ? 260 : 190); x.bezierCurveTo(700, 420, 660, 640, 680, H); x.stroke();
       const g = x.createLinearGradient(0, 500, 0, H); g.addColorStop(0, 'rgba(236,246,220,0)'); g.addColorStop(1, 'rgba(236,246,220,0.6)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }, 11);
     platta(tex(c), 1.35, BERG.x, -0.05, BERG.z); }
 
@@ -65,10 +67,11 @@ export async function angen(scen, kort, { falt = 'ormbunke' } = {}) {
   if (NY) { const W = 1600, H = 360, c = duk(W, H), x = c.getContext('2d'); x.fillStyle = SALV ? '#A9DCE6' : '#8FCFE6'; x.beginPath(); x.ellipse(W / 2, H * 0.62, W * 0.46, H * 0.3, 0, 0, 7); x.fill();
     x.fillStyle = '#B8E2F0'; x.beginPath(); x.ellipse(W / 2 - 120, H * 0.56, W * 0.22, H * 0.08, 0, 0, 7); x.fill();
     x.fillStyle = '#FFFFFF'; for (const [u, v, r0] of [[-40, 0.38, 46], [20, 0.36, 54], [70, 0.4, 40], [-90, 0.42, 34]]) { x.beginPath(); x.arc(W / 2 + u, H * v, r0, 0, 7); x.fill(); }
-    platta(tex(kanta(c, 9)), 0.16, BERG.x - 0.02, -0.03, -3.85); }
+    platta(tex(kanta(c, 9)), LAGER ? 0.32 : 0.16, BERG.x - 0.02, -0.03, LAGER ? -3.3 : -3.85); }   // bandläget: framför den närmaste kullen, så att dammen syns
   // ---- kullarna: två rader, sänkan där berget syns ----
-  const kullar = (farg, h, z, sank, fas) => { const W = 2600, H = 420, c = form(W, H, farg, x => { x.beginPath(); x.moveTo(0, H);
-      for (let u = 0; u <= W; u += 20) { const k = u / W, d = Math.exp(-(((k - sank) / 0.07) ** 2)); x.lineTo(u, 120 + 50 * Math.sin(k * 7 + fas) ** 2 + 230 * d); } x.lineTo(W, H); x.closePath(); x.fill(); }, null, 8);
+  const kullar = (farg, h, z, sank, fas) => { const N = LAGER ? 2 : 1, W = 2600 * N, H = 420; sank = 0.5 + (sank - 0.5) / N;   // bandläget: dubbelt så breda, ändarna syns aldrig
+    const c = form(W, H, farg, x => { x.beginPath(); x.moveTo(0, H);
+      for (let u = 0; u <= W; u += 20) { const k = u / W, d = Math.exp(-(((k - sank) / (0.07 / N)) ** 2)); x.lineTo(u, 120 + 50 * Math.sin(k * 7 * N + fas) ** 2 + 230 * d); } x.lineTo(W, H); x.closePath(); x.fill(); }, null, 8);
     platta(tex(c), h, 0, -0.02, z); };
   kullar(SALV ? ['#A9CCB1', '#B2D2B9', '#A0C4A8'] : ['#9CCB86', '#AAD593', '#8DBE78'], 0.9, -4.1, 0.5 + BERG.x / 18 * 2.2, 0.6);
   kullar(SALV ? ['#8DBA9C', '#97C2A5', '#82B092'] : ['#6FB26A', '#7FBE78', '#62A45E'], 0.72, -3.5, 0.5 + BERG.x / 18 * 2.6, 2.0);
@@ -110,17 +113,19 @@ export async function angen(scen, kort, { falt = 'ormbunke' } = {}) {
     x.fillStyle = KRAM; for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.57; x.beginPath(); x.ellipse(bx + Math.cos(a) * r * 0.62, by + Math.sin(a) * r * 0.62, r * 0.5, r * 0.36, a, 0, 7); x.fill(); }
     x.fillStyle = '#F2C25A'; x.beginPath(); x.arc(bx, by, r * 0.32, 0, 7); x.fill(); }
   async function band(FRI) {
-    const BAND = await bild('/avsnitt/101-var-ar-mamma/storyboard/bilder/gras-band.png');   // Sannas Flow-rad (bilder/original/gras-sanna-2.jpg), lila bakgrund bortklippt
-    const BRED = 2.2, B = ['saturate(1.35) brightness(0.8) hue-rotate(8deg)', 'saturate(1.15) brightness(0.9)', 'saturate(1.05) brightness(0.97)'].map(f => { const c = duk(Math.round(BAND.width * BRED), BAND.height), x = c.getContext('2d'); x.filter = f; x.drawImage(BAND, 0, 0, c.width, c.height); return c; });   // utdraget på bredden: breda blad som i referens 5   // ljusare längre bort
+    // Sannas två Flow-band (19/12, bilder/original/): breda blad nära och vid sidorna, kort gräs i mitten och långt bort. Lila bakgrund bortklippt
+    const [BAND, KORT] = await Promise.all(['gras-breda', 'gras-kort'].map(n => bild(`/avsnitt/101-var-ar-mamma/storyboard/bilder/${n}.png`)));
+    const B = ['saturate(1.75) hue-rotate(-6deg) brightness(0.93)', 'saturate(1.5) hue-rotate(-6deg) brightness(1)'].map(f => { const c = duk(BAND.width, BAND.height), x = c.getContext('2d'); x.filter = f; x.drawImage(BAND, 0, 0); return c; });
     const stigX = z => { let best = null, bd = 9; for (let i = 1; i < STIG.length; i++) { const [a, b] = STIG[i - 1], [c, d] = STIG[i]; if ((z - b) * (z - d) <= 0 && b !== d) { const x = a + (c - a) * (z - b) / (d - b); return x; } } return null; };
     let q = 3; const g = () => (q = (q * 16807) % 2147483647) / 2147483647;
-    FRAMBAND = [0, 1, 2, 3].map(v => { const W = 300 + v * 50, H = BAND.height, c = duk(W, H), cx = c.getContext('2d'); cx.drawImage(B[0], -(300 + v * 560), 0);   // blad framför figurerna: bitar ur samma band
-      cx.globalCompositeOperation = 'destination-in'; cx.beginPath(); cx.moveTo(0, H); cx.quadraticCurveTo(W * 0.05, H * 0.2, W * 0.35, 0); cx.lineTo(W * 0.65, 0); cx.quadraticCurveTo(W * 0.95, H * 0.2, W, H); cx.closePath(); cx.fill(); return tex(c); });
+    FRAMBAND = [0, 1, 2, 3].map(v => { const W = 300 + v * 50, H = BAND.height, c = duk(W, H), cx = c.getContext('2d'); cx.drawImage(B[0], -(120 + v * 300), 0);   // blad framför figurerna: bitar ur de breda bladen
+      cx.globalCompositeOperation = 'destination-in'; cx.beginPath(); cx.moveTo(0, H); cx.quadraticCurveTo(W * 0.05, H * 0.2, W * 0.35, 0); cx.lineTo(W * 0.65, 0); cx.quadraticCurveTo(W * 0.95, H * 0.2, W, H); cx.closePath(); cx.fill(); return tex(kanta(c, 8)); });   // krämvit kant även där biten är klippt
     BLADEN = FRAMBAND;
-    // referens 5: öppen äng i mitten, stora mörka blad som ramar in närmast kameran, lägre och ljusare längre bort
-    for (let z = -1.5; z <= 0.55; z += 0.26) {
-      const k = (z + 1.5) / 2.05, d = k > 0.6 ? 0 : k > 0.3 ? 1 : 2, img = B[d], h = (0.3 + k * k * 0.7) * (0.9 + g() * 0.2), ppm = img.height / h;
-      const ute = [], sx = stigX(z) ?? STIG[0][0], o = 0.3 + k * 0.4; ute.push([sx - o, sx + o]);   // gläntan runt stigen växer mot kameran
+    // referens 5: kort gräs i rader långt bort och i mitten, öppen glänta runt figurerna, breda blad som ramar in närmast kameran
+    const RADER = [[-3.0, 'k'], [-2.6, 'k'], [-2.2, 'k'], [-1.8, 'k'], [-1.4, 'k'], [-1.0, 'b'], [-0.65, 'b'], [-0.3, 'b'], [0.05, 'b'], [0.3, 'b'], [0.55, 'b']];
+    for (const [z, typ] of RADER) {
+      const k = (z + 1.0) / 1.55, kort_ = typ === 'k', d = kort_ ? 2 : k > 0.5 ? 0 : 1, img = kort_ ? KORT : B[d], h = (kort_ ? 0.13 + (z + 3) * 0.03 : 0.38 + k * k * 0.5) * (0.9 + g() * 0.2), ppm = img.height / h;
+      const ute = [], sx = stigX(z) ?? STIG[0][0], o = kort_ ? 0.12 : 0.32 + k * 0.4; ute.push([sx - o, sx + o]);   // stigen genom det korta gräset, gläntan växer mot kameran
       for (const [a, b, r0] of FRI) { if (Math.abs(z - b) < r0) { const w = Math.sqrt(r0 * r0 - (z - b) ** 2); ute.push([a - w, a + w]); } if (z > b && z < b + 0.8) ute.push([a - r0 - 0.06, a + r0 + 0.06]); }
       if (z > 0.42) ute.push([0.3 - 1.3, 0.3 + 1.3]);
       ute.sort((p, o) => p[0] - o[0]); let x = -3.3; const bitar = [];
@@ -131,8 +136,8 @@ export async function angen(scen, kort, { falt = 'ormbunke' } = {}) {
         cx.globalCompositeOperation = 'destination-in'; const E = Math.min(W * 0.3, 0.22 * ppm), H = img.height; cx.beginPath(); cx.moveTo(0, H);   // ändarna sänks mjukt
         cx.quadraticCurveTo(E * 0.3, H * 0.35, E, 0); cx.lineTo(W - E, 0); cx.quadraticCurveTo(W - E * 0.3, H * 0.35, W, H); cx.closePath(); cx.fill();
         cx.globalCompositeOperation = 'source-over';
-        if (d < 2) for (let n = Math.floor(W / H * (d ? 0.5 : 0.8) * g()); n > 0; n--) blomma(cx, g() * W, H * (0.42 + g() * 0.3), H * (d ? 0.045 : 0.06), H);   // några små vita blommor (referens 5)
-        VAXT.push(kort(tex(c), h, (x0 + x1) / 2, z, { flik: false }));
+        if (!kort_) for (let n = Math.floor(W / H * 0.5 * g()); n > 0; n--) blomma(cx, g() * W, H * (0.4 + g() * 0.25), H * 0.07, H);   // några små vita blommor (referens 5)
+        VAXT.push(kort(tex(kort_ ? c : kanta(c, 8)), h, (x0 + x1) / 2, z, { flik: false }));
       }
     }
   }
@@ -186,10 +191,18 @@ export async function angen(scen, kort, { falt = 'ormbunke' } = {}) {
       if (s0.kotte) { const [px, py] = P(1); x.fillStyle = '#C9A66B'; x.beginPath(); x.ellipse(px, py - 22, 17, 36, 0, 0, 7); x.fill(); x.fillStyle = 'rgba(120,80,40,0.35)'; for (let k = 0; k < 4; k++) x.fillRect(px - 14, py - 44 + k * 13, 28, 3); } });
     x.globalCompositeOperation = 'source-atop'; const gr = x.createLinearGradient(0, H, 0, 0); gr.addColorStop(0, 'rgba(18,70,58,0.4)'); gr.addColorStop(0.45, 'rgba(18,70,58,0)'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
     x.globalCompositeOperation = 'source-over'; return tex(kanta(c, 9)); }
-  const KP = SALV ? [kottepalm('saturate(0.5) hue-rotate(28deg)'), kottepalm('saturate(0.45) hue-rotate(40deg) brightness(1.05)')] : [kottepalm('hue-rotate(0deg)'), kottepalm('hue-rotate(28deg) saturate(0.85)')];
+  // bandläget: palm som i referens 5, en lätt böjd stam och fem breda, platta blad med krämvit kant
+  function palm(f, fro) { const W = 1300, H = 1500, c = duk(W, H), x = c.getContext('2d'); let q = fro; const g = () => (q = (q * 16807) % 2147483647) / 2147483647;
+    const lut = (g() - 0.5) * 160, tx = W / 2 + lut, ty = 760;
+    x.strokeStyle = '#8C7A5B'; x.lineWidth = 90; x.lineCap = 'round'; x.beginPath(); x.moveTo(W / 2, H - 10); x.quadraticCurveTo(W / 2 + lut * 0.2, (H + ty) / 2, tx, ty); x.stroke();
+    for (const [a, l, k] of [[-150, 520, 0], [-30, 520, 0], [-115, 470, 1], [-65, 480, 1], [-90, 360, 2]]) { const r = a * PI / 180, ex = tx + Math.cos(r) * l, ey = ty + Math.sin(r) * l * 0.8 + (Math.abs(Math.cos(r)) * 200);
+      const nx = -Math.sin(r), ny = Math.cos(r), w = 170; x.fillStyle = f[k]; x.beginPath(); x.moveTo(tx, ty);
+      x.quadraticCurveTo((tx + ex) / 2 + nx * w * 1.4, (ty + ey) / 2 + ny * w * 1.4 - 60, ex, ey); x.quadraticCurveTo((tx + ex) / 2 - nx * w * 0.6, (ty + ey) / 2 - ny * w * 0.6 - 20, tx, ty); x.fill(); }
+    return tex(kanta(c, 14)); }
+  const KP = LAGER ? [palm(['#2E7A5E', '#3D8A68', '#4E9874'], 7), palm(['#3D8A68', '#4E9874', '#5E9F80'], 19)] : SALV ? [kottepalm('saturate(0.5) hue-rotate(28deg)'), kottepalm('saturate(0.45) hue-rotate(40deg) brightness(1.05)')] : [kottepalm('hue-rotate(0deg)'), kottepalm('hue-rotate(28deg) saturate(0.85)')];
   const O = [ormbunke(['#2E9E78', '#3DB187', '#278A68']), ormbunke(['#4FA84A', '#62B85A', '#43963F'], 8), ormbunke(['#3A9A5C', '#4BAD6C', '#2F8A50'], 6)];
   const VAXT = []; let BLADEN = null, FRAMBAND = null;
-  for (const [x, z, h, i] of [[-2.6, -2.7, 1.0, 0], [-1.6, -2.9, 0.85, 1], [-0.6, -3.0, 0.9, 0], [2.4, -2.6, 1.05, 1], [3.2, -2.9, 0.9, 0], [-3.2, -2.2, 0.95, 1]]) VAXT.push(kort(KP[i], h, x, z));
+  for (const [x, z, h, i] of LAGER ? [[-2.5, -2.4, 1.5, 0], [2.7, -2.3, 1.6, 1], [-0.9, -3.0, 1.15, 1]] : [[-2.6, -2.7, 1.0, 0], [-1.6, -2.9, 0.85, 1], [-0.6, -3.0, 0.9, 0], [2.4, -2.6, 1.05, 1], [3.2, -2.9, 0.9, 0], [-3.2, -2.2, 0.95, 1]]) VAXT.push(kort(KP[i], h, x, z));
   // ormbunksfältet: rader bakifrån och fram, lite slump, högre än dinon (0,24). Inte på stigen och inte där figurerna står (FRI)
   let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const FRI = [[0.12, 0.32, 0.15], [0.48, 0.3, 0.17], [-0.3, 0.34, 0.17]];   // [x, z, radie]: dinon, triceratopsen, stenen (LAGE i rader.mjs)
@@ -221,7 +234,7 @@ export async function angen(scen, kort, { falt = 'ormbunke' } = {}) {
     // förgrunden: låga tuvor ute i kanterna, så att bilden får en ram men figurerna syns
     if (!LAGER) for (let z = 0.4; z <= 0.8; z += 0.13) for (let xx0 = -2.4; xx0 <= 2.8; xx0 += 0.3) { if (r() < 0.35) continue; const xx = xx0 + (r() - 0.5) * 0.1, zz = z + (r() - 0.5) * 0.05;   // lågt gräs i förgrunden (under dinons midja, så att figurerna syns)
       if (FRI.some(([a, b]) => Math.hypot(xx - a, zz - b) < 0.1)) continue; VAXT.push(kort(LAGER ? FRAMBAND[Math.floor(r() * 4)] : LAG[Math.floor(r() * 3)], (LAGER ? 0.09 : 0.06) + r() * 0.03, xx, zz, { flik: false })); }
-    for (let i = 0; i < 26; i++) { const sid = i % 2 ? 1 : -1, xx = sid > 0 ? 1.55 + r() * 1.6 : -0.95 - r() * 1.8, zz = 0.62 + r() * 0.5;
+    if (!LAGER) for (let i = 0; i < 26; i++) { const sid = i % 2 ? 1 : -1, xx = sid > 0 ? 1.55 + r() * 1.6 : -0.95 - r() * 1.8, zz = 0.62 + r() * 0.5;
       VAXT.push(kort(LAGER ? FRAMBAND[Math.floor(r() * 4)] : T[0][Math.floor(r() * 3)], LAGER ? 0.4 + r() * 0.25 : 0.2 + r() * 0.12, xx, zz, { flik: false })); }   // bandläget: stora mörka blad som ramar in (referens 5)
   }
   // gungar lite i stillbilderna (t ändras per bild)

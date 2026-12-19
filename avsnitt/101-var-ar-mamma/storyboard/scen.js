@@ -13,6 +13,12 @@ const { D, T, S } = LAGE;
 const { kort } = kortmotor(scen, null, { kskugga: ['16,62,44', 0.42, 0.16], mjuk: true });
 const FALT = new URLSearchParams(location.search).get('falt') || 'ormbunke';   // fältets riktning (prov 2026-12-19): ormbunke, gras, vippor, fraken
 const ANG = await angen(scen, kort, { falt: FALT });
+if (FALT === 'lager') {   // papperskornet som i referens 5: ett jämnt korn över hela bilden, inte per sak
+  const c = document.createElement('canvas'); c.width = c.height = 384; const x = c.getContext('2d'), d = x.createImageData(384, 384);
+  let q = 9; for (let i = 0; i < d.data.length; i += 4) { q = (q * 16807) % 2147483647; const v = 150 + (q % 106); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  x.putImageData(d, 0, 0); const k = document.createElement('div');
+  k.style.cssText = `position:absolute;inset:0;pointer-events:none;background:url(${c.toDataURL()});mix-blend-mode:multiply;opacity:0.3`;
+  document.getElementById('ram').appendChild(k); }
 const TITEL = await titeln(scen, 'Var är mamma?', 0.5, '#4E9A4A', 3); TITEL.G.position.set(0, Y0 + 3.0, -3.0);
 
 // ---- figurerna: [bild, höjd]. spegel: mamma och syskonen tittar åt vänster i bilden ----
