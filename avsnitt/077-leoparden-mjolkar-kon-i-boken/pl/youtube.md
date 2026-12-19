@@ -1,5 +1,7 @@
 # YouTube (polska) – Avsnitt 077 Doimy krówkę
 
+**Offentlig sedan 19 dec 2026 kl. 23.45** (Sanna: *"gör fler polska videor offentliga"*, alla schemalagda), i stället för det schemalagda datumet.
+
 Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-077-pl.mp4` (slutrenderad och godkänd av Sanna 14 dec 2026). Miniatyr: `thumbnail/miniatyr-bok-pl.png` (godkänd av Sanna 14 dec 2026). Uppladdad som privat 14 dec 2026: https://youtu.be/DVmPaqTh9S0. **Schemalagd 22 dec 2026 kl. 17:00** (19 dec 2026, Sanna: *"Ja, med pusslen"*), med titel, beskrivning och taggar nedan och miniatyren `miniatyr-bok-pl.png` inlagd. Spellista *Bajki w książeczce*.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.

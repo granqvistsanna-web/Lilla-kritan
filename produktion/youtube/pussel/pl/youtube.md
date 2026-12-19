@@ -74,7 +74,7 @@ puzzle dla dzieci, układanie puzzli, zgadywanki dla dzieci, co to jest, zgadnij
 |---|---|---|
 | 18 dec 2026 17:00 | 064 Zima w książeczce (uppladdad som privat 14 dec, schemaläggs) | https://youtu.be/3LxxOI6BfHs |
 | 19 dec 2026 17:00 | pussel-mix-9-pl | https://youtu.be/qSM7hlfQc6g |
-| 20 dec 2026 17:00 | pussel-mix-9b-pl | https://youtu.be/mPRtxO1cluI |
+| 20 dec 2026 (offentlig direkt 19 dec kl. 23.45, Sanna) | pussel-mix-9b-pl | https://youtu.be/mPRtxO1cluI |
 
 # Vinterpusslen, pussel-zima-1-pl och pussel-zima-2-pl
 

@@ -1,5 +1,7 @@
 # YouTube (polska) – Avsnitt 065 Wiosna w książeczce
 
+**Offentlig sedan 19 dec 2026 kl. 23.45** (Sanna: *"gör fler polska videor offentliga"*, alla schemalagda), i stället för det schemalagda datumet.
+
 **Schemalagd 28 feb 2027 kl. 17:00** (19 dec 2026): https://youtu.be/2IKc_YigaZk, med titel, beskrivning och taggar nedan och miniatyren `miniatyr-bok-pl.png` inlagd. Spellista *Bajki w książeczce*.
 
 Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-065-pl.mp4` (slutrenderad 14 dec 2026). Miniatyr: `thumbnail/miniatyr-bok-pl.png` (godkänd av Sanna 14 dec 2026). Uppladdad som privat 15 dec 2026: https://youtu.be/2IKc_YigaZk (titel, beskrivning, 23 taggar, polska, gjord för barn). Miniatyren är inte inlagd än (kanalen saknar telefonverifiering), inget datum.
