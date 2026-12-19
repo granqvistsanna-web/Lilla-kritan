@@ -6,6 +6,8 @@ En berättande serie i dinosauriernas värld. En liten dinosaurie på två ben k
 
 **Så läses det:** allt här är *(förslag)* från 2026-12-18 tills Sanna har bestämt. Besluten som väntar står sist, under *Att bestämma*. Reglerna i `regler.md`, `berattelse.md`, `kritans-bok.md` (Malins regler, visa–vänta–säg) och `kritans-musik.md` (världen, ljuset, kameran) gäller där inget annat står. Avstegen från `regler.md` står under *Avsteg*.
 
+**Bildstilen** (*Dis och motljus*: ljus, djup, äng, palmer, vattenfallsberg och figurernas tunna kant) står i [`dinoaventyr-bildstil.md`](dinoaventyr-bildstil.md) och gäller alla scener.
+
 ## Serien i korthet
 
 1. **En hjälte, ett mål.** Dinon vill hem till mamma. Det är samma vilja i alla avsnitt, så barnet vet alltid vad vi hoppas på.
