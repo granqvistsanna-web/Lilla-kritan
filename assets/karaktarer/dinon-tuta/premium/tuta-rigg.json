@@ -1,0 +1,48 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/tuta-body.png",
+  "delar": {
+    "arm-l": {
+      "fil": "cut/tuta-arm-l.png",
+      "vridpunkt": [
+        266,
+        540
+      ]
+    },
+    "leg-l": {
+      "fil": "cut/tuta-leg-l.png",
+      "vridpunkt": [
+        420,
+        812
+      ]
+    },
+    "leg-r": {
+      "fil": "cut/tuta-leg-r.png",
+      "vridpunkt": [
+        605,
+        805
+      ]
+    },
+    "arm-r": {
+      "fil": "cut/tuta-arm-r.png",
+      "vridpunkt": [
+        760,
+        548
+      ]
+    },
+    "kam": {
+      "fil": "cut/tuta-kam.png",
+      "vridpunkt": [
+        515,
+        250
+      ]
+    },
+    "tail": {
+      "fil": "cut/tuta-tail.png",
+      "vridpunkt": [
+        705,
+        745
+      ]
+    }
+  }
+}

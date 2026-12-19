@@ -1,0 +1,81 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#dfe9d3"><canvas id="c" width="1600" height="900"></canvas><script>
+// Pappersdockan ur Sannas lagrade bild (lager-sanna-1.png), bitarna klippta av klipp.py. Koordinater i bildens px (2000×1125), ritas i 0,8.
+const S = 0.8, PI = Math.PI, LANGD = 10;
+const BEN = {   // vridpunkt = mitten av den runda toppen, len = till fotsulan, fas i gången
+  'bort-fram': { v: [806, 835], len: 130, fas: 0.5 }, 'bort-bak': { v: [1078, 880], len: 85, fas: 0.0 },
+  'ben-fram':  { v: [934, 813], len: 187, fas: 0.0 }, 'ben-bak':  { v: [1169, 792], len: 200, fas: 0.5 } };
+const SVANS = [1250, 760], HALS = { bas: 600, topp: 440, xmax: 905 }, HUVUD = [790, 450];
+const OGA = [[620, 301, 17, 24], [767, 321, 19, 26]], NOS = [[636, 356], [676, 362]], MUN = [[628, 398], [658, 418], [692, 404]];
+const T = 0.95, BETA = 0.6, L = 54, LYFT = 14, G0 = 1.6, G1 = 5.0;
+const ss = (a, b, t) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
+const img = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
+const B = {};
+function lage(t) {
+  const amp = ss(G0, G0 + 0.4, t) * (1 - ss(G1 - 0.4, G1, t));
+  const upp = ss(5.6, 6.1, t) * (1 - ss(7.0, 7.4, t)), rop = ss(6.0, 6.2, t) * (1 - ss(6.9, 7.1, t));
+  const nick = ss(7.8, 8.0, t) * (1 - ss(8.8, 9.0, t)) * Math.sin((t - 7.8) * 2 * PI / 0.6);
+  const blink = [1.0, 4.2, 8.4].some(b => Math.abs(t - b) < 0.07);
+  return { amp, upp, rop, nick, blink, andas: Math.sin(t * 2 * PI / 2.6),
+    bog: 34 * upp, huvud: 14 * upp + 6 * nick, svans: 3 * Math.sin(t * 2 * PI / 1.9) + 5 * amp * Math.sin(t * 2 * PI / T) };
+}
+function fot(b, t, amp) {   // fotens x-förskjutning och lyft i gången
+  let p = ((t / T + b.fas) % 1 + 1) % 1, dx, lyft = 0;
+  if (p < BETA) dx = L * (0.5 - p / BETA);
+  else { const q = (p - BETA) / (1 - BETA), e = q * q * (3 - 2 * q); dx = L * (-0.5 + e); lyft = LYFT * Math.sin(PI * q); }
+  return [dx * amp, lyft * amp];
+}
+function ben(c, namn, t, st) {
+  const b = BEN[namn], [dx, ly] = fot(b, t, st.amp);
+  c.save(); c.translate(b.v[0], b.v[1] - ly); c.rotate(-Math.atan2(dx, b.len)); c.translate(-b.v[0], -b.v[1]); c.drawImage(B[namn], 0, 0); c.restore();
+}
+// halsen böjs: remsor ovanför HALS.bas flyttas i x med en mjuk kurva, toppen lutar huvudet
+const bojX = (y, bog) => { const u = Math.max(0, (HALS.bas - y) / (HALS.bas - HALS.topp)); return bog * u * u; };
+function kropp(c, st) {
+  c.drawImage(B.kropp, 0, HALS.bas, 2000, 1125 - HALS.bas, 0, HALS.bas, 2000, 1125 - HALS.bas);
+  c.drawImage(B.kropp, HALS.xmax, 0, 2000 - HALS.xmax, HALS.bas, HALS.xmax, 0, 2000 - HALS.xmax, HALS.bas);
+  for (let y = 300; y < HALS.bas; y += 2) c.drawImage(B.kropp, 0, y, HALS.xmax, 2, bojX(y, st.bog), y, HALS.xmax, 2);
+}
+function ansikte(c, st) {
+  for (const [x, y, rx, ry] of OGA) {
+    if (st.blink) { c.strokeStyle = 'rgb(70,35,40)'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - rx, y + 4); c.quadraticCurveTo(x, y + 14, x + rx, y + 4); c.stroke(); continue; }
+    c.fillStyle = 'rgb(62,34,36)'; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 2 * PI); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.ellipse(x + rx * 0.3, y - ry * 0.4, rx * 0.32, ry * 0.26, 0, 0, 2 * PI); c.fill();
+    c.beginPath(); c.arc(x - rx * 0.25, y + ry * 0.3, rx * 0.13, 0, 2 * PI); c.fill();
+  }
+  c.fillStyle = 'rgba(150,50,70,0.75)'; for (const [x, y] of NOS) { c.beginPath(); c.ellipse(x, y, 6, 4.5, 0.2, 0, 2 * PI); c.fill(); }
+  c.strokeStyle = 'rgb(110,40,55)'; c.lineWidth = 5; c.lineCap = 'round';
+  if (st.rop > 0.05) { c.fillStyle = 'rgb(120,40,58)'; c.beginPath(); c.ellipse(660, 408, 10 + 6 * st.rop, 6 + 12 * st.rop, 0, 0, 2 * PI); c.fill(); }
+  else { c.beginPath(); c.moveTo(...MUN[0]); c.quadraticCurveTo(...MUN[1], ...MUN[2]); c.stroke(); }
+}
+const F = document.createElement('canvas'); F.width = 2000; F.height = 1125;
+const R = document.createElement('canvas'); R.width = 2000; R.height = 1125;
+function rita(t) {
+  const st = lage(t), f = F.getContext('2d'); f.clearRect(0, 0, 2000, 1125);
+  const sjunk = 3 * st.andas;
+  f.save(); f.translate(...SVANS); f.rotate(st.svans * PI / 180); f.translate(-SVANS[0], -SVANS[1]); f.translate(0, sjunk * 0.6); f.drawImage(B.svans, 0, 0); f.restore();
+  ben(f, 'bort-fram', t, st); ben(f, 'bort-bak', t, st);
+  f.save(); f.translate(0, sjunk); kropp(f, st);
+  // huvudet på halsens topp: följer böjen och lutar med halsens tangent
+  const tx = bojX(HUVUD[1], st.bog), lut = Math.atan2(2 * st.bog / (HALS.bas - HALS.topp), 1) * 0.9;
+  f.save(); f.translate(HUVUD[0] + tx, HUVUD[1]); f.rotate(lut + st.huvud * PI / 180); f.translate(-HUVUD[0], -HUVUD[1]);
+  f.drawImage(B.huvud, 0, 0); ansikte(f, st); f.restore(); f.restore();
+  ben(f, 'ben-fram', t, st); ben(f, 'ben-bak', t, st);
+  // vit klistermärkeskant runt hela figuren
+  const r = R.getContext('2d'); r.clearRect(0, 0, 2000, 1125); r.globalCompositeOperation = 'source-over';
+  for (let a = 0; a < 360; a += 15) r.drawImage(F, 20 * Math.cos(a * PI / 180), 20 * Math.sin(a * PI / 180));
+  r.globalCompositeOperation = 'source-in'; r.fillStyle = '#fcfbf7'; r.fillRect(0, 0, 2000, 1125);
+  const c = document.getElementById('c').getContext('2d');
+  c.fillStyle = '#dfe9d3'; c.fillRect(0, 0, 1600, 900);
+  const g = (t < G0 ? 0 : Math.min(t, G1) - G0) * L / (BETA * T) * S;
+  c.fillStyle = '#a9c79a'; c.fillRect(0, 808, 1600, 92); c.fillStyle = '#93b886';
+  for (let x = -((g) % 90); x < 1600; x += 90) for (const [ox, oy] of [[0, 830], [45, 860], [20, 885]]) { c.beginPath(); c.ellipse(x + ox, oy, 9, 3, 0, 0, 2 * PI); c.fill(); }
+  c.save(); c.scale(S, S);
+  c.fillStyle = 'rgba(60,90,50,0.18)'; c.beginPath(); c.ellipse(980, 1012, 360, 18, 0, 0, 2 * PI); c.fill();
+  c.shadowColor = 'rgba(40,60,30,0.22)'; c.shadowBlur = 14; c.shadowOffsetY = 6; c.drawImage(R, 0, 0); c.shadowColor = 'transparent';
+  c.drawImage(F, 0, 0); c.restore();
+}
+(async () => {
+  for (const n of ['kropp', 'huvud', 'svans', 'ben-fram', 'ben-bak', 'bort-fram', 'bort-bak']) B[n] = await img(n + '.png');
+  window.rita = rita; window.klar = true; if (!location.search.includes('render')) { const s = performance.now(); (function f() { rita(((performance.now() - s) / 1000) % LANGD); requestAnimationFrame(f); })(); }
+})();
+</script>

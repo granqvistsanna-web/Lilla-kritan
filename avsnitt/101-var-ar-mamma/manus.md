@@ -49,7 +49,7 @@ Allt i bibeln är förslag från 2026-12-18. Manuset bygger på bibelns förslag
 | **Himlen** | | | | |
 | 01 | 9,0 | Titeln *Var är mamma?* kommer bokstav för bokstav i himlen, i ormbunksgrönt. Kameran åker ner ur himlen (**Ner ur himlen**) förbi Vattenfallsberget, en liten spets vid horisonten, och ner till ängen | – | vind, ormbunkar som prasslar |
 | **Ängen och familjen** | | | | |
-| 02 | 4,3 | **Genom bladen:** kameran glider mellan två stora ormbunksblad i förgrunden, som viker undan. Helbild över ormbunksängen. Mamma går lugnt genom ormbunkarna, huvudet och kammen syns över topparna. Bakom henne tre syskon på fyra ben i en rad, nosen i marken. Sist dinon på två ben, nosen i vädret. 1,5 s innan repliken | [happy] Titta! Stora, gröna ormbunkar. | prassel |
+| 02 | 4,3 | **Genom bladen:** kameran glider mellan två stora ormbunksblad i förgrunden, som viker undan. Helbild över ormbunksängen. Mamma går lugnt genom ormbunkarna, huvudet och kammen syns över topparna. Bakom henne tre syskon på fyra ben i en rad, nosen i marken. Sist dinon på två ben, nosen i vädret. 1,5 s innan repliken | [happy] Titta! Högt, grönt gräs. | prassel |
 | 03 | 5,4 | Kameran glider till mamma. Hon vänder huvudet, glatt ansikte. Syskonen tittar upp ett i taget mellan bladen | [warm] Där är mamma. Och de små syskonen. | små pip |
 | 04 | 4,8 | Halvnära: dinon längst bak ser oss, ler och vinkar **först** | [happy] Och där är dinon! Hej, dinon! | dinon *hej* |
 | 05 | 7,0 | Dinon stannar och lyfter huvudet, kammen darrar: ett kort, ljust *tut*. Mamma vänder sig och svarar nära, mjukt och mörkt: *tuuut*. Dinon skuttar till. Allt det **före** repliken | [warm] Dinon tutar med kammen. Och mamma svarar! | `tut-dinon`, `tuuut-mamma` (nära) |
@@ -68,7 +68,7 @@ Allt i bibeln är förslag från 2026-12-18. Manuset bygger på bibelns förslag
 | 14 | 13,7 | **Kartan:** kameran lyfter rakt upp tills ängen ligger platt som kritans karta. Kritan ritar en prickig väg från ängen över kullarna till vattenfallet, 4 s. På *"dinon"* glimtar ett litet rosa märke i ängen, på *"mamma"* ritar kritan ett litet orange kammärke vid vattenfallet. Kameran sänker sig tillbaka ner i ängen | [warm] Här är dinon. Och där är mamma! | `krita-ritar-2`, `krita-ritar-3`, `glimt-1` |
 | **Ormbunkarna** | | | | |
 | 15 | 9,4 | ✱ **Följet:** dinon går några steg mot berget, ormbunkarna rullar förbi. Den stannar: ormbunkar åt alla håll. Frågan när dinon står still. *Pausen:* dinon ställer sig på tå och sträcker på halsen, ser bara bladtoppar. Två små hopp, ett blad i ansiktet. Skakar på huvudet | [curious] Kan du se vattenfallet, dinon? | `hopp-mjuk-1`, `hopp-mjuk-3`, prassel, dinon *undrar* |
-| 16 | 3,1 | Dinon tittar upp på de höga bladen | [warm] Nej. Ormbunkarna är för höga. | – |
+| 16 | 3,1 | Dinon tittar upp på de höga bladen | [warm] Nej. Gräset är för högt. | – |
 | **Vem kommer?** | | | | |
 | 17 | 5,6 | Ljudet **först**: tunga, lugna steg, prassel och tugg till höger. Dinon spetsar kammen och tittar dit, ormbunkarna där gungar. Efter repliken: ljudet igen | [curious] Hör du? | `steg-stor-1`, prassel, tugg |
 | 18 | 7,0 | De två pannhornen sticker upp över ormbunkstopparna och vickar, glider en bit, vickar igen. Frågan när hornen syns. **Gisspaus 3,5 s**, hornen vickar i pausen | [curious] Titta! Vem kommer där? | prassel |
@@ -89,7 +89,7 @@ Allt i bibeln är förslag från 2026-12-18. Manuset bygger på bibelns förslag
 | 29 | 2,5 | Dinon kliver ner. Triceratopsen fnissar | [playful] Oj! För liten! | triceratopsen fniss |
 | 30 | 6,8 | Kritan ritar en mycket större rund form bredvid den lilla. Den fylls i: en stor, rund sten. Repliken när den glimtat | [happy] En stor sten! Varsågod, dinon. | `krita-ritar-3`, `glitter-1` |
 | 31 | 2,1 | Dinon skuttar till av glädje | [happy] Tack, kritan! | dinon *glad* |
-| 32 | 7,3 | Dinon tittar upp på stenen, tar sats (gungar i knäna två gånger) och hoppar upp. Landar, sträcker på halsen: nu är huvudet över ormbunkstopparna. Repliken när den står stadigt | [happy] Lagom! Nu ser dinon över ormbunkarna. | `hopp-mjuk-1`, `landa-mjuk-1` |
+| 32 | 7,3 | Dinon tittar upp på stenen, tar sats (gungar i knäna två gånger) och hoppar upp. Landar, sträcker på halsen: nu är huvudet över ormbunkstopparna. Repliken när den står stadigt | [happy] Lagom! Nu ser dinon över gräset. | `hopp-mjuk-1`, `landa-mjuk-1` |
 | **Barnet hittar** | | | | |
 | 33 | 7,0 | **Utsikten:** kameran går en lugn båge (högst 10°) bakom dinon och visar ängen uppifrån: en trampad stig genom ormbunkarna med stora fotspår och små fotspår, som går hela vägen mot vattenfallet. Spåren syns hela tiden och står stilla. Frågan först. **Paus 4,5 s** | [curious] Ser du mammas fotspår? | – |
 | 34 | 4,1 | Fotspåren glimtar ett i taget längs stigen, mot vattenfallet. Dinon pekar och skuttar till på stenen | [happy] Där! Mammas fotspår! | `glimt-1` i en rad |

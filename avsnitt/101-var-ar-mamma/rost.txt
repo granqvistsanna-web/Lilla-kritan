@@ -1,4 +1,4 @@
-02-stora-grona-ormbunkar  [happy] Titta! Stora, gröna ormbunkar.
+02-hogt-gront-gras  [happy] Titta! Högt, grönt gräs.
 03-dar-ar-mamma  [warm] Där är mamma. Och de små syskonen.
 04-hej-dinon  [happy] Och där är dinon! Hej, dinon!
 05-dinon-tutar  [warm] Dinon tutar med kammen. Och mamma svarar!
@@ -12,7 +12,7 @@
 13b-kritan-visar-vagen  [happy] Ja! Kritan visar vägen.
 14-har-ar-dinon  [warm] Här är dinon. Och där är mamma!
 15-kan-du-se-vattenfallet  [curious] Kan du se vattenfallet, dinon?
-16-for-hoga  [warm] Nej. Ormbunkarna är för höga.
+16-for-hogt  [warm] Nej. Gräset är för högt.
 17-hor-du  [curious] Hör du?
 18-vem-kommer-dar  [curious] Titta! Vem kommer där?
 19-en-triceratops  [happy] En triceratops! Hej, triceratopsen!
@@ -28,7 +28,7 @@
 29-for-liten  [playful] Oj! För liten!
 30-en-stor-sten  [happy] En stor sten! Varsågod, dinon.
 31-tack-kritan  [happy] Tack, kritan!
-32-lagom  [happy] Lagom! Nu ser dinon över ormbunkarna.
+32-lagom-gras  [happy] Lagom! Nu ser dinon över gräset.
 33-ser-du-fotspar  [curious] Ser du mammas fotspår?
 34-mammas-fotspar  [happy] Där! Mammas fotspår!
 35-hela-vagen  [warm] De går hela vägen till vattenfallet.

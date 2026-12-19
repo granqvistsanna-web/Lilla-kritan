@@ -11,7 +11,8 @@ import { LAGE } from './rader.mjs';
 const SC = scenen(), { scen, cam } = SC, Y0 = SIDA, K_ = '/assets/karaktarer/', R_ = '/assets/rekvisita/';
 const { D, T, S } = LAGE;
 const { kort } = kortmotor(scen, null, { kskugga: ['16,62,44', 0.42, 0.16], mjuk: true });
-const ANG = await angen(scen, kort);
+const FALT = new URLSearchParams(location.search).get('falt') || 'ormbunke';   // fältets riktning (prov 2026-12-19): ormbunke, gras, vippor, fraken
+const ANG = await angen(scen, kort, { falt: FALT });
 const TITEL = await titeln(scen, 'Var är mamma?', 0.5, '#4E9A4A', 3); TITEL.G.position.set(0, Y0 + 3.0, -3.0);
 
 // ---- figurerna: [bild, höjd]. spegel: mamma och syskonen tittar åt vänster i bilden ----
@@ -25,6 +26,8 @@ const TROLL = await (async () => { const [kr, vi] = await Promise.all(['trollsla
   for (const a of [-62, -32]) { x.save(); x.translate(470, 420); x.rotate(a * Math.PI / 180); x.globalAlpha = 0.92; x.drawImage(vi, -30, -176, 560, 240); x.restore(); }
   x.drawImage(kr, 0, 330); return kort(tex(c), 0.09, 0, -20, { flik: false }); })();
 TROLL.m.visible = false;
+// gräs framför figurerna (s.gras = [[x, z, h, nr]]): egna blad närmare kameran än figuren, så att den står i gräset utan att något går igenom den
+const FRAM = ANG.BLAD ? Array.from({ length: 14 }, (_, i) => { const k = kort(ANG.BLAD[i % ANG.BLAD.length], 0.2, 0, -20, { flik: false }); k.m.visible = false; return k; }) : [];
 // stenarnas konturer (kritan ritar dem)
 const KONTUR = {};
 for (const n of ['liten', 'stor']) { const j = await (await fetch(R_ + `stenar-dino/cut/sten-${n}-kontur.json`)).json(), i = KORT[n][0].m.geometry.parameters, im = await new THREE.ImageLoader().loadAsync(BILD[n][0]);
@@ -65,22 +68,50 @@ const VY = {
   slut: vy(1.15, 0.22, 0.6, 1.15, 0.16, 0.5),
 };
 const POS = { dinon: () => v3(D.x, Y0 + 0.2, D.z), sten: () => v3(S.x, Y0 + 0.06, S.z + 0.02), horn: () => v3(T.x - 0.06, Y0 + 0.26, T.z + 0.02), spar: () => v3(0.55, Y0 + 0.01, -0.75), berg: () => v3(BERG.x, Y0 + 0.9, BERG.z) };
-// kartan: Sannas papper (1376 × 768) som hela bilden; ängen, kullarna och berget i dess px gånger 1920/1376
-const KS = 1920 / 1376, ANGP = [360, 795], BERGP = [1596, 200];
-const vag = (n = 1) => { const p = [[ANGP[0] + 120, ANGP[1] - 120], [830, 640], [1180, 520], [1420, 360], [BERGP[0] - 20, BERGP[1] + 120]];
-  const k = new THREE.CatmullRomCurve3(p.map(([x, y]) => v3(x, y, 0))), d = k.getPoints(90).slice(0, Math.round(90 * n) + 1);
-  return `<path d="M${d.map(q => `${q.x.toFixed(0)} ${q.y.toFixed(0)}`).join(' L')}" fill="none" stroke="#C0631F" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 30"/>`; };
-const karta = s => `<image href="${R_}karta-dino/original/karta-original.jpg" width="1920" height="1080" preserveAspectRatio="none"/>` + vag(s.karta.vag ?? 1)
-  + `<circle cx="${ANGP[0]}" cy="${ANGP[1]}" r="34" fill="#F5C5C1" stroke="#fff" stroke-width="8"/>`
-  + (s.karta.mamma ? `<path d="M${BERGP[0] - 30} ${BERGP[1] + 150} q-6 -70 50 -78 q40 -4 44 30 q-24 -20 -50 0 q-14 18 -6 48z" fill="#F29A3A" stroke="#fff" stroke-width="7"/>` : '')
-  + (s.karta.spar ? `<image href="${R_}fotspar-dino/cut/fotspar-dino.png" x="${ANGP[0] + 70}" y="${ANGP[1] - 260}" width="120" height="135" ${s.karta.spar === 'stor' ? `transform="translate(${ANGP[0] + 130} ${ANGP[1] - 190}) scale(2.2) translate(${-(ANGP[0] + 130)} ${-(ANGP[1] - 190)})"` : ''}/>` : '');
-const KRITPOS = { karta: () => [BERGP[0] - 120, BERGP[1] + 230], sten: () => [S.x + 0.06, Y0 + 0.04, S.z + 0.03], spar: () => [ANGP[0] + 200, ANGP[1] - 200] };
+// kartan (2026-12-19): ritad i kod på papper, i kritfärger. Ängen nere till vänster, två rader kullar, Vattenfallsberget uppe till höger.
+// Vägen är prickar under en mask som kritan ritar med ritBana (verktyg/kritan-ritar.js), så att den växer fram där kritans spets är.
+const VAGEN = 'M430 860 C560 840 640 790 720 760 S880 690 980 680 S1180 640 1270 590 S1380 500 1440 478';
+const DINOP = [430, 870], MAMMAP = [1440, 448], SPARP = [600, 800];
+// kritfyllning: en lätt vågig kant och ljusa kritstrimmor, inga hål (kritKorn är för linjer)
+const kritfyll = (id, w = 34) => `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="${w}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/>`
+  + `<feTurbulence type="fractalNoise" baseFrequency="0.05 0.32" numOctaves="2" seed="${w + 7}" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 0.94  2.4 0 0 0 -1.35" result="w"/><feComposite in="w" in2="d" operator="in" result="w2"/><feMerge><feMergeNode in="d"/><feMergeNode in="w2"/></feMerge></filter>`;
+const tuva = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${[[-38, 0.9], [0, 1.15], [34, 0.85]].map(([a, l]) => `<path d="M-6 0 C-12 ${-30 * l} -6 ${-58 * l} 4 ${-70 * l} C10 ${-54 * l} 12 ${-28 * l} 6 0Z" transform="rotate(${a})"/>`).join('')}</g>`;
+const palm = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-58" width="18" height="60" rx="8" fill="#B98552"/>${[-150, -115, -90, -65, -30].map(a => `<ellipse cx="0" cy="-28" rx="34" ry="11" fill="#5FAE58" transform="translate(0 -58) rotate(${a}) translate(30 28)"/>`).join('')}</g>`;
+const KARTA_BAS = (() => { let k = '';
+  k += `<defs>${kritfyll('kk')}${kritfyll('kf', 20)}<radialGradient id="papp" cx="50%" cy="45%" r="75%"><stop offset="0.6" stop-color="#FBF4E3"/><stop offset="1" stop-color="#EFE2C4"/></radialGradient>
+    <clipPath id="dinoc"><circle cx="${DINOP[0]}" cy="${DINOP[1]}" r="66"/></clipPath><mask id="vagm" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">{MASK}</mask></defs>`;
+  k += '<rect width="1920" height="1080" fill="url(#papp)"/>';
+  k += `<g filter="url(#kk)">`
+    + `<circle cx="210" cy="170" r="62" fill="#F6D570"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * Math.PI / 4; return `<path d="M${210 + 82 * Math.cos(a)} ${170 + 82 * Math.sin(a)} L${210 + 108 * Math.cos(a)} ${170 + 108 * Math.sin(a)}" stroke="#F2C24E" stroke-width="12" stroke-linecap="round"/>`; }).join('')
+    + `<path d="M0 470 C300 380 520 430 760 400 S1250 330 1500 380 S1800 420 1920 390 L1920 640 L0 650Z" fill="#CFE4A6"/>`
+    + `<path d="M0 600 C260 540 520 600 800 560 S1300 520 1600 560 S1850 590 1920 570 L1920 1080 L0 1080Z" fill="#B7DA96"/>`
+    + `<path d="M1370 482 C1440 380 1500 210 1560 150 C1590 118 1630 118 1660 150 C1720 210 1780 380 1850 482Z" fill="#B49CDC"/><path d="M1660 150 C1720 210 1780 380 1850 482 L1700 482 C1680 360 1660 230 1630 140Z" fill="#9C84CE"/>`
+    + `<path d="M1560 492 C1470 525 1505 565 1420 592 C1340 618 1385 655 1295 690" fill="none" stroke="#97D6E8" stroke-width="18" stroke-linecap="round"/>`
+    + `<ellipse cx="1600" cy="482" rx="78" ry="20" fill="#97D6E8"/>`
+    + `<path d="M40 1080 C30 880 170 720 430 705 C720 690 990 730 1190 830 C1330 900 1330 1050 1290 1080Z" fill="#7DBF4E"/>`
+    + `</g>`;
+  k += `<path d="M1606 190 C1612 280 1598 380 1604 472" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>`;
+  k += `<g filter="url(#kf)" fill="#3F8E3E">${[[150, 940], [250, 830], [330, 1010], [560, 960], [700, 880], [820, 1010], [930, 900], [1080, 980], [1150, 880], [480, 760], [640, 1040], [240, 1040]].map(([x, y], i) => tuva(x, y, 0.9 + (i % 3) * 0.15)).join('')}</g>`;
+  k += `<g filter="url(#kf)">${[[300, 520, 1], [880, 470, 0.85], [1190, 520, 0.9], [1860, 640, 1.1], [90, 640, 0.9]].map(([x, y, s]) => palm(x, y, s)).join('')}</g>`;
+  k += `<g filter="url(#kf)">${[[1020, 150], [1260, 210]].map(([x, y]) => `<path d="M${x} ${y} c-40 0 -44 -46 -6 -48 c6 -30 56 -30 64 -2 c34 -4 40 46 4 50z" fill="#FFFFFF" stroke="#A9CFE6" stroke-width="7"/>`).join('')}</g>`;
+  return k; })();
+const karta = s => { const v = ritBana([VAGEN], s.karta.vag ?? 1, { attr: 'fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"', t: 0 });
+  KARTA_SPETS = s.karta.mamma ? [MAMMAP[0] + 58, MAMMAP[1] - 32] : v.spets;
+  return KARTA_BAS.replace('{MASK}', v.html)
+    + `<path d="${VAGEN}" fill="none" stroke="#C0631F" stroke-width="15" stroke-linecap="round" stroke-dasharray="0.1 30" mask="url(#vagm)" filter="url(#kf)"/>`
+    + `<circle cx="${DINOP[0]}" cy="${DINOP[1]}" r="74" fill="#FFFFFF"/><circle cx="${DINOP[0]}" cy="${DINOP[1]}" r="66" fill="#F8D2CC"/>`
+    + `<image href="${K_}dinon-tuta/premium/cut/tuta-rosa-hel.png" x="${DINOP[0] - 70}" y="${DINOP[1] - 66}" width="140" height="190" preserveAspectRatio="xMidYMin slice" clip-path="url(#dinoc)"/>`
+    + (s.karta.mamma ? `<g transform="translate(${MAMMAP[0]} ${MAMMAP[1]})"><path d="M-30 18 C-34 -30 0 -62 44 -60 C70 -58 74 -36 58 -30 C28 -40 4 -20 4 18Z" fill="#F29A3A" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></g>` : '')
+    + (s.karta.spar ? `<image href="${R_}fotspar-dino/cut/fotspar-dino.png" x="${SPARP[0] - 60}" y="${SPARP[1] - 68}" width="120" height="135" ${s.karta.spar === 'stor' ? `transform="translate(${SPARP[0]} ${SPARP[1]}) scale(1.6) translate(${-SPARP[0]} ${-SPARP[1]})"` : ''}/>` : ''); };
+let KARTA_SPETS = MAMMAP;   // kritans spets: vägens ände, eller kammärkets högra spets när mamma är ritad
+const KRITPOS = { karta: () => KARTA_SPETS, sten: () => [S.x + 0.06, Y0 + 0.04, S.z + 0.03], spar: () => [SPARP[0] + 70, SPARP[1] - 60] };
 
 let nr = 0;
 window.rad = (s, t = 1.7 * nr++) => {
   ANG.lev(t); TITEL.G.visible = !!s.titel;
   for (const l of Object.values(KORT)) for (const k of l) { k.m.visible = false; if (k.flik) k.flik.visible = false; }
   TROLL.m.visible = false; for (const m of Object.values(KONTUR)) m.visible = false;
+  FRAM.forEach((k, i) => { const g = (s.gras || [])[i]; k.m.visible = !!g; if (g) { const [x, z, h] = g; k.m.position.set(x, Y0, z); k.m.scale.set(h / 0.2, h / 0.2, 1); } });
   // s.k = [[namn, x, z, { y, spegel, vrid, sank }]]: sank sänker kortet (dinon sitter, hornen över ormbunkarna)
   const anv = {};
   for (const [n, x, z, o = {}] of s.k || []) {

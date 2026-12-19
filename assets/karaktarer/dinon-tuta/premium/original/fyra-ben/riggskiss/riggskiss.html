@@ -1,0 +1,161 @@
+<!doctype html><meta charset="utf-8">
+<style>html,body{margin:0;background:#E7EEDC}canvas{display:block}</style>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+// Riggskiss, fyrbensdinon som pappersdocka (2026-12-19, prov). Delar ur Sannas dockark (enkel-dockark-sanna-1.jpg):
+// kropp, hals (bakom kroppen, vrids vid roten), huvud (ovanpå halsen, vrids vid halsens topp), svans (bakom, lång rot),
+// ett ben gånger fyra (bakom magen, vrids vid den runda toppen, de bortre mörkade). Ansiktet i kod.
+const C = document.getElementById('c'), X = C.getContext('2d'), PI = Math.PI, Q = new URLSearchParams(location.search);
+const kl = k => Math.min(1, Math.max(0, k)), mjuk = k => (k = kl(k), k * k * (3 - 2 * k));
+const bump = (a, b, t, r) => mjuk((t - a) / r) * mjuk((b - t) / r);
+const S = 0.82, MARK = 790, LANGD = 10;
+// delarna i riggens rum: plats (övre vänstra hörnet) och vridpunkt
+const D = {
+  svans: { p: [690, 482], v: [722, 585] },
+  hals:  { bas: [392, 480], topp: [345, 290], bog: [408, 372], w: 122 },
+  kropp: { p: [300, 300] },
+  huvud: { p: [165, 84],  v: [335, 232] },
+  ben:   { len: 124, w: 100 },
+};
+const BEN = [   // x = vridpunktens x i riggen, y = vridpunktens y, fas, bortre
+  { x: 692, y: 640, fas: 0.0, bort: true },
+  { x: 470, y: 640, fas: 0.5, bort: true },
+  { x: 628, y: 662, fas: 0.5, bort: false },
+  { x: 402, y: 662, fas: 0.0, bort: false },
+];
+// ansiktet (i riggen, följer huvudet)
+const OGA = [[239, 188, 16, 21], [333, 194, 16, 21]], MUN = [275, 266, 28], NOS = [[192, 236], [214, 240]];
+
+// ---- tidslinje: vila 0–1,6, gå 1,6–5,0, stå, titta upp och ropa 5,6–7,4, nicka 7,8–9,0
+const T = 0.95, BETA = 0.6, L = 64, V = L / T, LYFT = 16, G0 = 1.6, G1 = 5.0;
+const fart = t => V * mjuk((t - G0) / 0.4) * (1 - mjuk((t - (G1 - 0.4)) / 0.4));
+const DT = 1 / 240, N = Math.ceil(LANGD / DT) + 2, DIST = new Float64Array(N);
+for (let i = 1; i < N; i++) DIST[i] = DIST[i - 1] + fart(i * DT) * DT;
+const gatt = t => DIST[Math.max(0, Math.min(N - 1, Math.round(t / DT)))];
+function fot(b, t) {   // fotens förskjutning mot höften (riggens px, framåt = vänster) och lyft
+  const tt = t - G0 + b.fas * T, k = Math.floor(tt / T), u = tt / T - k;
+  const ner = mjuk((t - G0) / 0.4) * (1 - mjuk((t - (G1 - 0.15)) / 0.5));   // stegen tonas in och ut
+  if (ner <= 0) return { dx: 0, lyft: 0 };
+  let dx, lyft = 0;
+  if (u < BETA) dx = L / 2 - L * (u / BETA);                       // bär: foten glider bakåt mot kroppen = står still mot marken
+  else { const s = (u - BETA) / (1 - BETA); dx = -L / 2 + L * mjuk(s); lyft = LYFT * Math.sin(PI * s); }
+  return { dx: dx * ner, lyft: lyft * ner };
+}
+function stall(t) {
+  const and = Math.sin(t * 2 * PI / 2.6);
+  const upp = bump(5.6, 7.4, t, 0.45), rop = bump(6.15, 7.0, t, 0.12);
+  const nick = t > 7.8 && t < 9.0 ? Math.sin((t - 7.8) / 1.2 * 2 * PI * 2) * mjuk((t - 7.8) / 0.15) * mjuk((9.0 - t) / 0.2) : 0;
+  const ga = mjuk((t - G0) / 0.4) * (1 - mjuk((t - G1 + 0.2) / 0.4));
+  const steg = Math.sin((t - G0) / (T / 2) * PI) ;
+  return {
+    and, sjunk: ga * 3 * Math.abs(steg) + 1.5 * and,
+    hals: 13 * upp + 1.5 * and + ga * 2 * steg + 4 * nick,          // negativt = bakåt/uppåt
+    huvud: 12 * upp + 8 * nick + ga * 1.5 * steg,
+    svans: 6 * Math.sin(t * 2 * PI / 1.7) + ga * 6 * steg,
+    rop, blink: [0.9, 3.7, 8.2, 9.6].reduce((m, b) => Math.min(m, 1 - 0.95 * Math.sin(PI * kl((t - b) / 0.18))), 1),
+    blick: -upp,
+  };
+}
+
+const img = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
+const B = {}; let KORN;
+const rot = (c, [x, y], g) => { c.translate(x, y); c.rotate(g * PI / 180); c.translate(-x, -y); };
+
+// halsen: basen står still i kroppen, toppen vrids runt basen (st.hals, grader, + = bakåt/uppåt) och böjen följer efter till 60 %
+const vrid = ([x, y], [cx, cy], g) => { const a = g * PI / 180, dx = x - cx, dy = y - cy; return [cx + dx * Math.cos(a) - dy * Math.sin(a), cy + dx * Math.sin(a) + dy * Math.cos(a)]; };
+const hals = st => ({ T: vrid(D.hals.topp, D.hals.bas, st.hals), K: vrid(D.hals.bog, D.hals.bas, st.hals * 0.6) });
+function kodhals(c, N) {
+  const H = document.createElement('canvas'); H.width = 1100; H.height = 900; const h = H.getContext('2d');
+  const linje = () => { h.beginPath(); h.moveTo(...D.hals.bas); h.quadraticCurveTo(...N.K, ...N.T); };
+  h.lineCap = 'round';
+  h.lineWidth = D.hals.w + 6; h.strokeStyle = 'rgb(196,88,104)'; linje(); h.stroke();
+  h.lineWidth = D.hals.w; h.strokeStyle = 'rgb(233,117,128)'; linje(); h.stroke();
+  h.globalCompositeOperation = 'source-atop';
+  h.lineWidth = D.hals.w * 0.35; h.strokeStyle = 'rgba(255,255,255,0.08)'; h.save(); h.translate(-14, 0); linje(); h.stroke(); h.restore();
+  h.lineWidth = D.hals.w * 0.4; h.strokeStyle = 'rgba(130,30,55,0.12)'; h.save(); h.translate(26, 4); linje(); h.stroke(); h.restore();
+  h.globalAlpha = 0.28; for (let y = 150; y < 520; y += 250) for (let x = 250; x < 520; x += 120) h.drawImage(KORN, x, y);
+  c.drawImage(H, 0, 0);
+}
+// taggarna bakom huvudet (samma som på ryggen): plats i riggen, vinkel (0 = rakt upp), skala
+const TAGG = [[413, 114, 40, 0.75], [443, 170, 75, 0.75], [445, 230, 105, 0.7]];
+function kodben(c, b) {
+  const w = D.ben.w, r = w / 2, x = b.x, y = b.y, bot = y + D.ben.len, tr = 16;
+  const P = new Path2D();
+  P.moveTo(x - r, y); P.arc(x, y, r, PI, 0);                       // rund topp
+  P.lineTo(x + r, bot - tr); P.quadraticCurveTo(x + r, bot, x + r - tr, bot);
+  P.lineTo(x - r - 6 + tr, bot); P.quadraticCurveTo(x - r - 6, bot, x - r - 5, bot - tr * 1.3);   // tån lite framåt
+  P.lineTo(x - r, y); P.closePath();
+  c.save(); c.fillStyle = b.bort ? 'rgb(204,100,110)' : 'rgb(233,117,128)'; c.fill(P); c.clip(P);
+  const g = c.createLinearGradient(x - r, 0, x + r, 0);             // mjuk skugga på bortre sidan, ljus mitt
+  g.addColorStop(0, 'rgba(255,255,255,0.05)'); g.addColorStop(0.45, 'rgba(255,255,255,0.10)'); g.addColorStop(1, 'rgba(130,30,55,0.18)');
+  c.fillStyle = g; c.fillRect(x - r - 10, y - r, w + 20, bot - y + r + 10);
+  const g2 = c.createLinearGradient(0, bot - 30, 0, bot);           // lite mörkare mot foten
+  g2.addColorStop(0, 'rgba(130,30,55,0)'); g2.addColorStop(1, 'rgba(130,30,55,0.12)'); c.fillStyle = g2; c.fillRect(x - r - 10, bot - 30, w + 20, 32);
+  c.globalAlpha = 0.28; c.drawImage(KORN, x - r - 10, y - r - 10); c.restore();
+  c.save(); c.lineWidth = 3; c.strokeStyle = b.bort ? 'rgba(150,50,72,0.55)' : 'rgba(176,64,88,0.6)'; c.stroke(P); c.restore();
+}
+function figur(t) {
+  const F = figur.F || (figur.F = document.createElement('canvas')); F.width = 1100; F.height = 900;
+  const c = F.getContext('2d'); c.clearRect(0, 0, F.width, F.height);
+  const st = stall(t);
+  const ben = bort => BEN.filter(b => b.bort === bort).forEach(b => {
+    const { dx, lyft } = fot(b, t), g = Math.atan2(dx, D.ben.len) * 180 / PI;
+    c.save(); c.translate(0, -lyft); rot(c, [b.x, b.y], g);
+    kodben(c, b); c.restore();
+  });
+  c.save(); c.translate(0, st.sjunk);
+  c.save(); rot(c, D.svans.v, st.svans); c.translate(...D.svans.v); c.scale(0.72, 0.8); c.translate(-D.svans.v[0], -D.svans.v[1]); c.drawImage(B.svans, ...D.svans.p); c.restore();
+  c.restore();
+  ben(true); ben(false);
+  c.save(); c.translate(0, st.sjunk);
+  // halsen bakom kroppen, huvudet ovanpå halsen
+  const N = hals(st); kodhals(c, N);
+  c.save(); c.translate(D.kropp.p[0] + 225, D.kropp.p[1] + 418); c.scale(1 - 0.006 * st.and, 1 + 0.01 * st.and); c.translate(-(D.kropp.p[0] + 225), -(D.kropp.p[1] + 418));
+  c.drawImage(B.kropp, ...D.kropp.p); c.restore();
+
+  c.save(); c.translate(N.T[0] - D.hals.topp[0], N.T[1] - D.hals.topp[1]); rot(c, D.hals.topp, st.huvud);
+  for (const [x, y, g, sk] of TAGG) { c.save(); c.translate(x, y); c.rotate(g * PI / 180); c.scale(sk, sk); c.drawImage(B.tagg, -40, -50); c.restore(); }
+  c.drawImage(B.huvud, ...D.huvud.p);
+  // ansiktet
+  for (const [x, y, rx, ry] of OGA) {
+    const yy = y + st.blick * 4;
+    c.fillStyle = '#2A1E1E'; c.beginPath(); c.ellipse(x, yy, rx, Math.max(1.5, ry * st.blink), 0, 0, 2 * PI); c.fill();
+    if (st.blink > 0.4) { c.fillStyle = '#fff'; c.beginPath(); c.ellipse(x - rx * 0.3, yy - ry * 0.4, rx * 0.32, rx * 0.32, 0, 0, 2 * PI); c.fill(); }
+  }
+  c.fillStyle = 'rgba(140,34,58,0.85)'; for (const [x, y] of NOS) { c.beginPath(); c.ellipse(x, y, 7, 5, 0.3, 0, 2 * PI); c.fill(); }
+  c.strokeStyle = '#3A2226'; c.lineWidth = 4; c.lineCap = 'round';
+  if (st.rop > 0.05) { c.fillStyle = '#7A2F3C'; c.beginPath(); c.ellipse(MUN[0], MUN[1] + 2, 9 * st.rop + 2, 12 * st.rop + 2, 0, 0, 2 * PI); c.fill(); }
+  else { c.beginPath(); c.moveTo(MUN[0] - MUN[2] / 2, MUN[1] - 3); c.quadraticCurveTo(MUN[0], MUN[1] + 9, MUN[0] + MUN[2] / 2, MUN[1] - 3); c.stroke(); }
+  c.restore();
+  c.restore();
+  // vit kant runt hela figuren
+  const K = figur.K || (figur.K = document.createElement('canvas')); K.width = F.width; K.height = F.height;
+  const k = K.getContext('2d'); k.clearRect(0, 0, K.width, K.height);
+  for (const [rad, farg] of [[17, '#D8D8D0'], [15, '#FFFFFF']]) {
+    const M = document.createElement('canvas'); M.width = F.width; M.height = F.height; const m = M.getContext('2d');
+    for (let a = 0; a < 32; a++) m.drawImage(F, rad * Math.cos(a / 32 * 2 * PI), rad * Math.sin(a / 32 * 2 * PI));
+    m.globalCompositeOperation = 'source-in'; m.fillStyle = farg; m.fillRect(0, 0, M.width, M.height); k.drawImage(M, 0, 0);
+  }
+  k.drawImage(F, 0, 0);
+  return K;
+}
+function rita(t) {
+  X.fillStyle = '#E3ECD6'; X.fillRect(0, 0, C.width, C.height);
+  X.fillStyle = '#A9C89A'; X.fillRect(0, MARK, C.width, C.height - MARK);
+  const g = gatt(t) * S;
+  for (let i = -2; i < 30; i++) { const x = ((i * 70 + g) % 2100) - 100, y = MARK + 18 + (i % 3) * 22;
+    X.fillStyle = '#86AE78'; X.beginPath(); X.ellipse(x, y, 16, 5, 0, 0, 2 * PI); X.fill(); }
+  X.fillStyle = 'rgba(60,90,50,0.16)'; X.beginPath(); X.ellipse(800, MARK + 2, 210, 14, 0, 0, 2 * PI); X.fill();
+  const F = figur(t);
+  X.drawImage(F, 800 - 540 * S, MARK - 786 * S, F.width * S, F.height * S);
+}
+(async () => {
+  for (const n of ['kropp', 'huvud', 'svans', 'tagg']) B[n] = await img('cut/' + n + '.png');
+  KORN = document.createElement('canvas'); KORN.width = 130; KORN.height = 260; const k = KORN.getContext('2d');
+  let sl = 7; const rn = () => (sl = sl * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 2600; i++) { k.fillStyle = rn() < 0.5 ? 'rgba(255,255,255,0.4)' : 'rgba(140,40,60,0.3)'; k.fillRect(rn() * 130, rn() * 260, 1.5, 1.5); }
+  window.rita = rita; window.klar = true;
+  if (Q.has('t')) rita(+Q.get('t'));
+  else if (!Q.has('render')) { const t0 = performance.now(); const loop = () => { rita(((performance.now() - t0) / 1000) % LANGD); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>Triceratopsen – gångprov</title>
+<!-- Triceratopsens gång på fyra ben (Sanna 2026-12-19: "polish walking rigs", "rigga och putsa triceratopsens gång").
+     Riggen är djur_rund.py:s (triceratops-rigg.json, cut/), ritad i SVG som 077:s rörelseprov, men gången räknas som riktiga steg:
+     - diagonala par (ben-1 + ben-4, ben-2 + ben-3); en fot som bär står still i världen, den flyttas bara i luften
+       (mjuk start och landning, ingen fart i marken), och benet skevas från foten upp till höften så att klöven står platt;
+     - nästa steg tas när foten hamnat ett halvt steg bakom, målet är där kroppen är mitt i nästa ståfas, så att hon stannar
+       med benen under sig; ett ben som blev kvar bakom tar ett litet rättningssteg när kroppen stått still en stund;
+     - kroppen sjunker när ett par landar (aldrig benen), huvud, krage och pannhorn följer efter i fas, utan fjädrar;
+     - svansen pendlar i stegets takt, ögonen leder 0,2 s, andning när hon står och äter.
+     window.render(t), LANGD, LJUD (stegen och tugget). ?nara=1: närbild på fötterna som följer henne.
+     Serveras från repots rot: /assets/karaktarer/triceratopsen/gang.html -->
+<style>html,body{margin:0;background:#000}svg{display:block;width:1920px;height:1080px}</style>
+</head><body>
+<svg id="s" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F2"/><stop offset="1" stop-color="#E6F4F4"/></linearGradient></defs>
+  <rect x="-4000" y="-2000" width="12000" height="2780" fill="url(#himmel)"/>
+  <rect x="-4000" y="780" width="12000" height="2000" fill="#B3D98A"/>
+  <g id="bak"></g><g id="ormbunke"></g><g id="skuggor"></g><g id="fig"></g><g id="fram"></g>
+</svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg', PI = Math.PI, $ = id => document.getElementById(id);
+const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+const kl = k => Math.min(1, Math.max(0, k)), mjuk = k => (k = kl(k), k * k * (3 - 2 * k)), mjukare = k => (k = kl(k), k * k * k * (k * (6 * k - 15) + 10));
+const bump = (a, b, t, r = 0.3) => mjuk((t - a) / r) * mjuk((b - t) / r);
+const f = x => x.toFixed(2), Q = new URLSearchParams(location.search), NARA = Q.has('nara');
+
+// ---------- mått ----------
+const MARK = 930, S = 0.55, AX = 512, FOT = 960;   // marken i bild, riggens skala i bild, riggens mitt och fotlinje
+const LANGD = 18, DT = 1 / 600;
+const V = 136, T = 1.4, BETA = 0.6, L = V * T;     // fart (riggens px/s), ett helt stegvarv, andel av varvet en fot bär, steglängd
+const SVING = (1 - BETA) * T, BAR = BETA * T;       // tid i luften, tid på marken
+const LYFT = 24, SANK = 6;                          // fotens lyft och kroppens sjunk när ett par landar (riggens px)
+const HOFT = 790;                                   // höften: där benen sitter under kroppen (benets rot går in hit och längre)
+const PAR = [['ben-1', 'ben-4'], ['ben-2', 'ben-3']];   // diagonala par: bortre bak + närmre fram, bortre fram + närmre bak
+const BITAR = [6.85, 8.75];                         // bett i ormbunken
+const AT = [5.75, 10.25];                           // huvudet ner (start), upp (start)
+
+// ---------- kroppens väg: farten går ner till stopp och upp igen ----------
+const fart = t => V * ((1 - mjuk((t - 3.2) / 1.4)) + mjuk((t - 11.5) / 1.3));
+const N = Math.round((LANGD + 4) / DT), T0 = -3;     // allt räknas från t = -3, så att gången redan går jämnt vid t = 0
+const D = new Float64Array(N + 1);
+for (let i = 1; i <= N; i++) D[i] = D[i - 1] + fart(T0 + (i - 0.5) * DT) * DT;
+const ix = t => Math.max(0, Math.min(N, Math.round((t - T0) / DT)));
+const d = t => D[ix(t)];
+const dStopp = d(8);
+
+// ---------- stegen: räknas en gång, framåt i tiden ----------
+// par[p] = { W (där foten står, världens px), sv: null | { t0, dur, W0, W1, h } }, sparas per tidssteg
+const FW = [new Float64Array(N + 1), new Float64Array(N + 1)], FL = [new Float64Array(N + 1), new Float64Array(N + 1)];
+const LAND = [];   // [{ t, p, k }]  k = stegets storlek 0–1
+(() => {
+  const st = [{ W: d(T0) - L * BETA / 4, sv: null, ner: T0 }, { W: d(T0) + L * BETA / 4, sv: null, ner: T0 - T / 2 }];
+  for (let i = 0; i <= N; i++) {
+    const t = T0 + i * DT;
+    for (let p = 0; p < 2; p++) {
+      const a = st[p], o = st[1 - p];
+      if (a.sv) { const u = (t - a.sv.t0) / a.sv.dur;
+        if (u >= 1) { a.W = a.sv.W1; LAND.push({ t, p, k: a.sv.k }); a.sv = null; a.ner = t; } }
+      else if (!o.sv && t - o.ner > 0.08) {
+        const ligger = a.W - d(t + SVING / 2), still = fart(t) < 0.02 * V && fart(t + 1) < 0.02 * V;
+        const startar = fart(t) < 0.7 * V && fart(t + 0.4) > fart(t) + 0.05 * V && ligger < -14;   // första steget när hon sätter fart: tidigt, inte när benet redan lutar
+        if (ligger <= -L * BETA / 2 || startar) a.sv = { t0: t, dur: SVING, W0: a.W, W1: d(t + SVING + BAR / 2), h: LYFT, k: 1 };
+        else if (still && Math.abs(a.W - d(t)) > 6 && t - o.ner > 0.15 && t - a.ner > 0.3) {   // rättningssteget: in under kroppen
+          const k = Math.min(1, Math.abs(d(t + 1) - a.W) / (L * BETA / 2));
+          a.sv = { t0: t, dur: 0.42, W0: a.W, W1: d(t + 1), h: 6 + 10 * k, k: 0.4 * k }; }
+      }
+      if (a.sv) { const u = kl((t - a.sv.t0) / a.sv.dur);
+        FW[p][i] = a.sv.W0 + (a.sv.W1 - a.sv.W0) * mjukare(u); FL[p][i] = a.sv.h * Math.sin(PI * Math.pow(u, 0.8)) ** 1.2; }
+      else { FW[p][i] = a.W; FL[p][i] = 0; }
+    }
+  }
+})();
+window.LAND = LAND.filter(l => l.t >= 0 && l.t <= LANGD).map(l => +l.t.toFixed(3));
+
+// sjunket när ett par landar: mjukt ner, mjukt upp (ingen studs). Ger 0–1 per landning gånger stegets storlek
+const kurva = tau => tau < -0.04 || tau > 0.4 ? 0 : Math.sin(PI * (tau + 0.04) / 0.44) ** 2;
+const sjunk = t => LAND.reduce((s, l) => s + l.k * kurva(t - l.t), 0);
+
+// ---------- ätandet ----------
+const ner = t => mjuk((t - AT[0]) / 0.8) * (1 - mjuk((t - AT[1]) / 0.75));     // huvudet ner mot ormbunken 0–1
+const tuggar = t => bump(BITAR[0] + 0.15, AT[1] + 0.35, t, 0.2);              // tuggandet pågår 0–1
+const bett = t => BITAR.reduce((m, b) => Math.max(m, bump(b - 0.12, b + 0.12, t, 0.1)), 0);   // munnen öppen i bettet
+
+// ---------- ställningen vid t ----------
+function stall(t) {
+  const v = fart(t) / V, s = sjunk(t), e = ner(t);
+  const fas = 2 * PI * d(t) / L;
+  const ben = {};
+  for (const [p, par] of PAR.entries()) for (const b of par) ben[b] = { dx: -(FW[p][ix(t)] - d(t)), lyft: FL[p][ix(t)] };
+  const andas = 0.011 * Math.sin(2 * PI * t / 3.1) * (1 - v);
+  // ögonen leder 0,2 s: blicken är den som hör till stunden 0,2 s senare
+  const t2 = t + 0.2, v2 = fart(t2) / V, e2 = ner(t2);
+  const blick = [-0.5 * v2 * (1 - e2) - 0.25 * e2 + 0.15 * bump(10.6, 11.3, t2, 0.2), 0.08 * v2 + 0.6 * e2];
+  const blink = [2.1, 5.35, 9.6, 12.0, 15.6].reduce((m, b) => Math.min(m, 1 - 0.95 * Math.sin(PI * kl((t - b) / 0.17))), 1);
+  return {
+    v, ben, andas,
+    sjunk: SANK * s,
+    luta: 0.5 * Math.sin(fas) * v - 0.8 * (fart(t + 0.05) - fart(t - 0.05)) / (0.1 * V) * 0.3,
+    hg: -1.4 * sjunk(t - 0.1) - 7 * e - 1.5 * BITAR.reduce((m, b) => m + bump(b, b + 0.3, t, 0.12), 0) + 0.8 * Math.sin(2 * PI * t / 3.1 + 0.6) * (1 - v) * (1 - e),
+    ned: 0.6 * SANK * sjunk(t - 0.08) + 78 * e,
+    krage: 1.5 * sjunk(t - 0.18) + 1.2 * Math.sin(2 * PI * 2.4 * t) * tuggar(t) * 0.5,
+    horn: -1.0 * sjunk(t - 0.24),
+    svans: 6 * Math.sin(fas - 1.1) * v + 2.5 * Math.sin(2 * PI * t / 3.7) * (1 - v),
+    blick, blink, glad: bump(10.7, 11.35, t, 0.15),
+    tugg: 2 * PI * 2.3 * t, tuggar: tuggar(t), bett: bett(t),
+  };
+}
+
+// ---------- bilderna ----------
+const DIR = '/assets/karaktarer/triceratopsen/';
+let R, P, G = {};
+async function bygg() {
+  R = await (await fetch(DIR + 'triceratops-rigg.json')).json(); P = R.delar;
+  const url = n => DIR + (n === 'body' ? R.kropp : P[n].fil), im = (n, p) => el('image', { href: url(n), width: 1024, height: 1024 }, p);
+  await Promise.all(R.lager.map(n => new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = url(n); })));
+  const fig = $('fig');
+  G.fig = el('g', {}, fig);
+  G.svans = el('g', {}, G.fig); G.svansV = el('g', {}, G.svans); im('svans', G.svansV);
+  for (const b of ['ben-1', 'ben-3', 'ben-2', 'ben-4']) { G[b] = el('g', {}, G.fig); im(b, G[b]); }
+  G.kropp = el('g', {}, G.fig); im('body', G.kropp);
+  G.huvud = el('g', {}, G.kropp);
+  G.krage = el('g', {}, G.huvud); im('ora-1', G.krage);
+  G.horn = el('g', {}, G.huvud); im('ora-2', G.horn);
+  im('huvud', G.huvud);
+  const defs = el('defs', {}, $('s'));
+  R.kinder.forEach(([x, y, r], i) => {
+    const gr = el('radialGradient', { id: 'kind' + i, gradientUnits: 'userSpaceOnUse', cx: x, cy: y, r }, defs);
+    [[0, 0xAA], [0.6, 0x66], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': R.kind_farg, 'stop-opacity': a / 255 }, gr));
+    el('ellipse', { cx: x, cy: y, rx: r, ry: r * 0.78, fill: `url(#kind${i})` }, G.huvud); });
+  G.ogon = R.oga.map(([x, y, r]) => ({ x, y, r, e: el('ellipse', { fill: '#2B2523' }, G.huvud), h: el('ellipse', { fill: '#fff', 'fill-opacity': 0.9 }, G.huvud),
+    b: el('path', { fill: 'none', stroke: '#2B2523', 'stroke-width': r * 0.5, 'stroke-linecap': 'round' }, G.huvud) }));
+  G.mun = el('path', { stroke: '#2B1D1D', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, G.huvud);
+  // skuggorna: under kroppen och under varje fot (bleknar när foten lyfts)
+  G.skugga = el('ellipse', { fill: '#2F4A1E', opacity: 0.13 }, $('skuggor'));
+  G.fotskugga = Object.fromEntries(['ben-1', 'ben-3', 'ben-2', 'ben-4'].map(b => [b, el('ellipse', { fill: '#2F4A1E' }, $('skuggor'))]));
+  // marken: tuvor och stenar på fasta platser i världen, så att det syns att fötterna står still
+  let slump = 7; const rnd = () => (slump = (slump * 16807) % 2147483647) / 2147483647;
+  const tuva = (p, W, y, k) => { const g = el('g', { 'data-w': W, 'data-y': y, 'data-k': k }, p), c = ['#6FB24E', '#83C25C', '#5DA143'];
+    if (rnd() < 0.3) { el('ellipse', { cx: 0, cy: -6, rx: 22, ry: 12, fill: '#C9BFA6', stroke: '#fff', 'stroke-width': 5 }, g); return g; }
+    for (let j = -2; j <= 2; j++) el('path', { d: `M${j * 9} 0 Q${j * 14} -${30 + 8 * (2 - Math.abs(j))} ${j * 22} -${44 + 12 * (2 - Math.abs(j))}`, stroke: c[(j + 2) % 3], 'stroke-width': 9, 'stroke-linecap': 'round', fill: 'none' }, g);
+    return g; };
+  G.tuvor = [];
+  for (let W = d(-1) - 2600; W < d(LANGD) + 3000; W += 210 + 140 * rnd()) {
+    G.tuvor.push(tuva($('bak'), W + 60 * rnd(), MARK - 38 - 14 * rnd(), 0.75));
+    G.tuvor.push(tuva($('fram'), W + 90 + 60 * rnd(), MARK + 62 + 30 * rnd(), 1.15)); }
+  // ormbunken hon äter av (101:s ormbunke() i angen.js, i SVG med vit kant), bakom henne, toppen bakom hakan när huvudet är nere
+  const o = $('ormbunke'), kant = el('g', {}, o), farg = el('g', {}, o); G.blad = [];
+  const n = 6, ordn = [...Array(n).keys()].sort((p, q) => Math.abs(q - (n - 1) / 2) - Math.abs(p - (n - 1) / 2)), F = ['#3A9A5C', '#4BAD6C', '#2F8A50'];
+  for (const i of ordn) { const k = (i / (n - 1) - 0.5) * 2, X = t => k * 560 * t, Y = t => -12 - (820 - 250 * Math.abs(k)) * t + (90 + 420 * Math.abs(k)) * t * t * 0.95;
+    const blad = [kant, farg].map((p, j) => { const g = el('g', {}, p), c = j ? F[i % 3] : '#FFFDF6', w = j ? 0 : 20;
+      el('path', { d: 'M' + [...Array(21).keys()].map(q => `${f(X(q / 20))} ${f(Y(q / 20))}`).join(' L'), stroke: c, 'stroke-width': 15 + w, fill: 'none', 'stroke-linecap': 'round' }, g);
+      for (let jj = 3; jj <= 17; jj++) { const t = jj / 17, a = Math.atan2(Y(t) - Y(t - 0.03), X(t) - X(t - 0.03)) * 180 / PI, l = 88 * Math.sin(PI * (0.16 + 0.8 * t)) + 14;
+        for (const sg of [-1, 1]) el('ellipse', { cx: l * 0.55, cy: 0, rx: l * 0.6, ry: 17, fill: c, stroke: c, 'stroke-width': w, transform: `translate(${f(X(t))} ${f(Y(t))}) rotate(${f(a + sg * 60)})` }, g); }
+      if (j) el('path', { d: 'M' + [...Array(18).keys()].map(q => `${f(X(0.1 + q / 20))} ${f(Y(0.1 + q / 20))}`).join(' L'), stroke: 'rgba(255,255,255,0.28)', 'stroke-width': 5, fill: 'none' }, g);
+      return g; });
+    G.blad.push({ blad, k }); }
+  window.KLAR = true;
+}
+
+// riggens punkt → bild vid ställningen (utan huvudets egen rörelse om inte huvud = true)
+let FIGX = 0;
+const iBild = ([x, y], fx = FIGX) => [fx + S * (x - AX), MARK + S * (y - FOT)];
+
+// kameran: står still medan hon går in, följer mjukt när hon går vidare
+const smax = (a, b, k) => (a + b + Math.sqrt((a - b) ** 2 + k * k)) / 2;
+const C0 = dStopp + 160;
+const kamW = t => smax(C0, d(t - 0.5) + 160 - 700 * mjuk((t - 12) / 6), 80);
+const bildX = (W, t) => 960 + S * (kamW(t) - W);
+
+function rita(t) {
+  const st = stall(t), W = d(t), fx = bildX(W, t); FIGX = fx;
+  G.fig.setAttribute('transform', `translate(${f(fx)} ${MARK}) scale(${S}) translate(${-AX} ${-FOT})`);
+  // kroppen (med svansen): sjunker, gungar, andas, allt kring fötternas mitt
+  const kt = `translate(0 ${f(st.sjunk)}) rotate(${f(st.luta)} ${AX} ${FOT}) translate(${AX} ${FOT}) scale(${f(1 - 0.3 * st.andas)} ${f(1 + st.andas)}) translate(${-AX} ${-FOT})`;
+  G.kropp.setAttribute('transform', kt);
+  G.svans.setAttribute('transform', kt);
+  G.svansV.setAttribute('transform', `rotate(${f(st.svans)} ${P.svans.vridpunkt[0]} ${P.svans.vridpunkt[1]})`);
+  const hv = P.huvud.vridpunkt;
+  G.huvud.setAttribute('transform', `translate(0 ${f(st.ned)}) rotate(${f(st.hg)} ${hv[0]} ${hv[1]})`);
+  G.krage.setAttribute('transform', `rotate(${f(st.krage)} ${P['ora-1'].vridpunkt[0]} ${P['ora-1'].vridpunkt[1]})`);
+  G.horn.setAttribute('transform', `rotate(${f(st.horn)} ${P['ora-2'].vridpunkt[0]} ${P['ora-2'].vridpunkt[1]})`);
+  // benen: foten där stegen säger, benet skevas så att höften stannar under kroppen och klöven står platt
+  for (const b of ['ben-1', 'ben-3', 'ben-2', 'ben-4']) {
+    const { dx, lyft } = st.ben[b], [px, py] = P[b].vridpunkt, len = py - HOFT;
+    G[b].setAttribute('transform', `translate(${f(dx)} ${f(-lyft)}) translate(${px} ${py}) skewX(${f(Math.atan2(dx, len) * 180 / PI)}) translate(${-px} ${-py})`);
+    const [sx] = iBild([px + dx, py]); G.fotskugga[b].setAttribute('cx', f(sx)); G.fotskugga[b].setAttribute('cy', MARK - (py < FOT ? 8 : 0));
+    G.fotskugga[b].setAttribute('rx', f(S * 70 * (1 - 0.25 * lyft / LYFT))); G.fotskugga[b].setAttribute('ry', 9); G.fotskugga[b].setAttribute('opacity', f(0.16 * (1 - 0.7 * lyft / LYFT)));
+  }
+  G.skugga.setAttribute('cx', f(fx + S * 10)); G.skugga.setAttribute('cy', MARK - 4); G.skugga.setAttribute('rx', f(S * 330)); G.skugga.setAttribute('ry', 18);
+  // ansiktet
+  for (const o of G.ogon) { const ex = o.x + st.blick[0] * o.r * 0.3, ey = o.y + st.blick[1] * o.r * 0.28, sl = st.blink, gl = st.glad > 0.5;
+    o.e.setAttribute('cx', f(ex)); o.e.setAttribute('cy', f(ey)); o.e.setAttribute('rx', o.r); o.e.setAttribute('ry', f(Math.max(2, o.r * 1.12 * sl)));
+    o.h.setAttribute('cx', f(ex - o.r * 0.35)); o.h.setAttribute('cy', f(ey - o.r * 0.4 * sl)); o.h.setAttribute('rx', f(o.r * 0.32)); o.h.setAttribute('ry', f(o.r * 0.32 * sl));
+    const syns = !gl && sl > 0.12; o.e.style.display = o.h.style.display = syns ? '' : 'none';
+    o.b.style.display = syns ? 'none' : '';
+    const cy = gl ? ey + o.r * 0.5 : ey - o.r * 0.4, [a0, a1] = gl ? [1.12, 1.88] : [0.12, 0.88], pt = a => [ex + o.r * Math.cos(a * PI), cy + o.r * Math.sin(a * PI)];
+    o.b.setAttribute('d', `M${pt(a0).map(f).join(' ')} A${o.r} ${o.r} 0 0 1 ${pt(a1).map(f).join(' ')}`); }
+  const [mx, my, w] = R.mun, tg = st.tuggar, bt = st.bett;
+  if (bt > 0.05) { G.mun.setAttribute('d', `M${f(mx - w * 0.38)} ${my - 2} Q${mx} ${f(my + 6 + w * 0.42 * bt)} ${f(mx + w * 0.38)} ${my - 2} Q${mx} ${f(my + 4)} ${f(mx - w * 0.38)} ${my - 2}Z`);
+    G.mun.setAttribute('fill', '#2B1D1D'); G.mun.setAttribute('stroke-width', 4); }
+  else { const a = mx + 6 * Math.sin(st.tugg) * tg, b = my + 4 * (1 - Math.cos(st.tugg)) / 2 * tg, ww = w * (1 - 0.25 * tg);
+    G.mun.setAttribute('d', `M${f(a - ww / 2)} ${f(b - 4)} Q${f(a)} ${f(b + 18 - 8 * tg)} ${f(a + ww / 2)} ${f(b - 4)}`);
+    G.mun.setAttribute('fill', 'none'); G.mun.setAttribute('stroke-width', f(w * 0.085)); }
+  // marken och ormbunken
+  for (const g of G.tuvor) { const k = +g.dataset.k; g.setAttribute('transform', `translate(${f(bildX(+g.dataset.w, t))} ${g.dataset.y}) scale(${S * k * 1.6})`); }
+  const [, munY] = iBild([mx, my + 78 + 20]);   // munnen när huvudet är nere
+  const ox = bildX(ORMW, t), oh = (MARK - 22 - munY + 30) / 760;
+  $('ormbunke').setAttribute('transform', `translate(${f(ox)} ${MARK - 22}) scale(${f(oh * 1.3)} ${f(oh)})`);
+  const skak = st.tuggar * Math.sin(st.tugg) + 2.2 * st.bett;
+  for (const { blad, k } of G.blad) blad.forEach(g => g.setAttribute('transform', `rotate(${f((1 - Math.abs(k)) * 1.6 * skak)})`));
+  // närbild på fötterna
+  if (NARA) { $('s').setAttribute('viewBox', `${f(fx - 290)} ${MARK - 175} 440 248`);
+    const lt = $('_t'); if (lt) { lt.setAttribute('x', f(fx - 282)); lt.setAttribute('y', MARK - 150); lt.style.fontSize = '18px'; lt.style.strokeWidth = '3px'; } }   // stills.mjs tidsetikett
+}
+const ORMW = dStopp + 512 - 190;   // ormbunkens plats i världen: vid hakans vänstra kant när hon stannat, halva ormbunken syns till vänster
+
+// ---------- ljudet: ett dovt steg när ett par landar, tugg när hon äter (101:s val: triceratops-steg 1, 2, triceratops-tugg) ----------
+const STEG = [[0, 0.24], [0.76, 1.28], [2.1, 2.5]];
+window.LJUD = [
+  ...LAND.filter(l => l.t >= 0 && l.t < LANGD - 0.2).map((l, i) => ({ fil: 'assets/ljud/effekter/triceratops-steg/triceratops-steg-' + (1 + (i >> 1) % 2) + '.m4a',
+    t: +l.t.toFixed(3) - 0.02, fran: STEG[i % 3][0], till: STEG[i % 3][1], vol: +(0.35 + 0.55 * l.k).toFixed(2) })),
+  { fil: 'assets/ljud/effekter/triceratops-tugg/triceratops-tugg-1.m4a', t: BITAR[0] - 0.05, fran: 0, till: 1.95, vol: 0.8 },
+  { fil: 'assets/ljud/effekter/triceratops-tugg/triceratops-tugg-2.m4a', t: BITAR[1] - 0.05, fran: 0, till: 1.6, vol: 0.8 },
+];
+window.LANGD = LANGD;
+window.render = t => rita(t); window.STALL = stall;
+bygg().then(() => rita(0));
+</script>
+</body></html>

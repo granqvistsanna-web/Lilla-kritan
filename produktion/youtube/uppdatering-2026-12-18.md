@@ -4,7 +4,7 @@ Sanna 18/12: byt fler titlar med sökord, lägg in de nya miniatyrerna, ladda up
 
 ## Regler för alla fyra
 
-- **En kanal åt gången, i kö.** Läge 19/12: DE klar, LK titlar/miniatyrer klara, PL första tur klar. Nu EN (Color Songs) → LK (Jultittut grisen + 14 Gissa Maten, Sanna ja 19/12) → PL → EN (5 mixminiatyrer när Flow-bilderna är klara). Studio har en aktiv kanal för hela Chrome, och en annan kanals sidor ger "Hoppsan! Ett fel uppstod" eller "du har inte behörighet", också via `/channel/<id>/`. Sessionen vars tur det är byter kanal i kontomenyn. När den är klar i Studio skickar den "Studio ledigt" till nästa session och rör sedan inte Studio igen. Den som väntar förbereder texter och miniatyrer under tiden.
+- **En kanal åt gången, i kö.** Läge 19/12: DE klar, LK titlar/miniatyrer klara, PL första tur klar. Nu PL → LK (Jultittut grisen + 14 Gissa Maten, Sanna ja 19/12) → EN (Color Songs + 5 mixminiatyrer). Studio har en aktiv kanal för hela Chrome, och en annan kanals sidor ger "Hoppsan! Ett fel uppstod" eller "du har inte behörighet", också via `/channel/<id>/`. Sessionen vars tur det är byter kanal i kontomenyn. När den är klar i Studio skickar den "Studio ledigt" till nästa session och rör sedan inte Studio igen. Den som väntar förbereder texter och miniatyrer under tiden.
 - Följ `memory/youtube-studio-automation.md` (spellistornas sena kryssrutor, en batch per video, schemaläggning med riktiga tangenttryck, daglig gräns ca 15 uppladdningar per kanal).
 - Live-videor byts inte ut, bara titel, beskrivning och miniatyr får ändras.
 - Inga djurnamn, aldrig "bebisar", aldrig "lugn" om sångerna, ingen "·".

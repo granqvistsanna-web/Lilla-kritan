@@ -6,19 +6,19 @@ export const ROSTMAPP = 'var-ar-mamma';
 export const UPPSKATTAD = false;
 export const MATTA = ['skog-lugn/skog-lugn-1-sus.m4a', 0.12];
 export const KORTEN = [];
-// Malins repliker: [fil, längd i s, text], uppmätta med ffprobe (v4, en tagning 2026-12-18, godkänd)
+// Malins repliker: [fil, längd i s, text], uppmätta med ffprobe (v4, en tagning 2026-12-18, godkänd; 02, 16 och 32 omgjorda för högt gräs i tagning-2-gras 2026-12-19, Sanna: "Re-record högt gräs")
 export const ROST = [
-  ['02-stora-grona-ormbunkar', 3.11, 'Titta! Stora, gröna ormbunkar.'], ['03-dar-ar-mamma', 2.31, 'Där är mamma. Och de små syskonen.'], ['04-hej-dinon', 2.21, 'Och där är dinon! Hej, dinon!'],
+  ['02-hogt-gront-gras', 2.84, 'Titta! Högt, grönt gräs.'], ['03-dar-ar-mamma', 2.31, 'Där är mamma. Och de små syskonen.'], ['04-hej-dinon', 2.21, 'Och där är dinon! Hej, dinon!'],
   ['05-dinon-tutar', 3.01, 'Dinon tutar med kammen. Och mamma svarar!'], ['06-parasaurolophus', 2.15, 'Dinon är en parasaurolophus!'], ['07-ser-du-trollslandan', 1.39, 'Ser du trollsländan?'],
   ['08-vill-leka', 2.17, 'Dinon vill leka med trollsländan.'], ['09-hej-da-trollslandan', 1.40, 'Hej då, trollsländan!'], ['11-mamma-svarar', 1.80, 'Hör du? Mamma svarar!'],
   ['12-vid-vattenfallet', 2.45, 'Mamma är där borta. Vid vattenfallet.'], ['13-ska-du-ga-till-mamma', 1.54, 'Ska du gå till mamma, dinon?'], ['13b-kritan-visar-vagen', 2.08, 'Ja! Kritan visar vägen.'],
-  ['14-har-ar-dinon', 2.21, 'Här är dinon. Och där är mamma!'], ['15-kan-du-se-vattenfallet', 1.79, 'Kan du se vattenfallet, dinon?'], ['16-for-hoga', 2.43, 'Nej. Ormbunkarna är för höga.'],
+  ['14-har-ar-dinon', 2.21, 'Här är dinon. Och där är mamma!'], ['15-kan-du-se-vattenfallet', 1.79, 'Kan du se vattenfallet, dinon?'], ['16-for-hogt', 2.45, 'Nej. Gräset är för högt.'],
   ['17-hor-du', 0.59, 'Hör du?'], ['18-vem-kommer-dar', 1.67, 'Titta! Vem kommer där?'], ['19-en-triceratops', 2.69, 'En triceratops! Hej, triceratopsen!'],
   ['20-hur-manga-horn', 2.03, 'Hur många horn har triceratopsen?'], ['21-tre-horn', 3.31, 'Ett. Två. Tre. Tre horn!'], ['22-ater-vaxter', 3.11, 'Triceratopsen äter växter. Precis som dinon.'],
   ['23-kan-triceratopsen-se', 2.27, 'Kan du se vattenfallet, triceratopsen?'], ['24-inte-heller', 2.60, 'Nej. Inte triceratopsen heller.'], ['25-lite-ledsen', 2.34, 'Åh. Dinon blir lite ledsen.'],
   ['26-trostar', 1.98, 'Triceratopsen tröstar dinon.'], ['27-ritar-nagot-runt', 2.69, 'Kritan ritar något runt. Vad blir det?'], ['28-en-sten', 0.98, 'En sten!'],
   ['29-for-liten', 1.51, 'Oj! För liten!'], ['30-en-stor-sten', 2.47, 'En stor sten! Varsågod, dinon.'], ['31-tack-kritan', 0.96, 'Tack, kritan!'],
-  ['32-lagom', 2.91, 'Lagom! Nu ser dinon över ormbunkarna.'], ['33-ser-du-fotspar', 1.56, 'Ser du mammas fotspår?'], ['34-mammas-fotspar', 1.89, 'Där! Mammas fotspår!'],
+  ['32-lagom-gras', 2.97, 'Lagom! Nu ser dinon över gräset.'], ['33-ser-du-fotspar', 1.56, 'Ser du mammas fotspår?'], ['34-mammas-fotspar', 1.89, 'Där! Mammas fotspår!'],
   ['35-hela-vagen', 2.49, 'De går hela vägen till vattenfallet.'], ['36-tre-tar', 2.85, 'Ett fotspår med tre tår. På kartan!'], ['37-foljer-med', 1.95, 'Triceratopsen följer med en bit.'],
   ['38-ska-du-stanna', 2.01, 'Ska du stanna här, triceratopsen?'], ['39-gott-att-ata', 2.52, 'Ja, här finns mycket gott att äta!'], ['40-hej-da-triceratopsen', 2.55, 'Hej då, triceratopsen! Tack för hjälpen!'],
   ['41-lite-narmare', 2.52, 'Lite närmare mamma. Vi ses, dinon!'],

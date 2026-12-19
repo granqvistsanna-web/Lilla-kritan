@@ -16,6 +16,8 @@ const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/' +
 // scenens tider (grind 6, fframes): storyboard/rader.json
 await writeFile(HÄR + 'rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST }));
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
+const ARG = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
+const FALT = ARG('--falt'), BARA = ARG('--rader')?.split(','), UT = ARG('--ut');   // prov: bara några rader i en egen mapp, utan tabell och animatik
 const LANGD = t, tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 
 // --- stillbilderna ---------------------------------------------------------------------------------------------------------
@@ -25,15 +27,18 @@ const srv = createServer(async (q, r) => { try { const f = join(ROT, decodeURICo
 const b = await chromium.launch(), bas = `http://localhost:${srv.address().port}/${HÄR.slice(ROT.length)}`;
 const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
 p.on('pageerror', e => console.error('sidfel:', e.message));
-await p.goto(`http://localhost:${srv.address().port}/${HÄR.slice(ROT.length)}scen.html`);
+await p.goto(`http://localhost:${srv.address().port}/${HÄR.slice(ROT.length)}scen.html${FALT ? '?falt=' + FALT : ''}`);
 await p.waitForFunction(() => window.klar, null, { timeout: 120000 });
 await p.evaluate(() => new Promise(r => { const i = new Image(); i.onload = r; i.src = KRITAN.BILD; }));
-await mkdir(HÄR + 'frames', { recursive: true });
+const MAPP = UT || HÄR + 'frames';
+await mkdir(MAPP, { recursive: true });
 for (const r of RADER) {
+  if (BARA && !BARA.includes(r.id)) continue;
   await p.evaluate(s => window.rad(s), r.s); await p.waitForTimeout(80);
-  await (await p.$('#ram')).screenshot({ path: `${HÄR}frames/${r.id}.jpg`, type: 'jpeg', quality: 86 });
+  await (await p.$('#ram')).screenshot({ path: `${MAPP}/${r.id}.jpg`, type: 'jpeg', quality: 86 });
 }
 await b.close(); srv.close();
+if (UT) process.exit(0);
 
 // --- tabellen i storyboard.md och index.html -------------------------------------------------------------------------------
 const repl = r => (r.malin || []).map(([n, o]) => `*"${ROST[n - 1][2]}"* (${tid(r.t + o)})`).join(' … ') || '–';
