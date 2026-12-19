@@ -56,8 +56,6 @@ function rita(c, p, T, R, P, B, vy) {
   const vrid = (n, a) => { const [x, y] = P[n].vridpunkt; c.translate(x, y); c.rotate(a * PI / 180); c.translate(-x, -y); };
   // svansen
   c.save(); kropp(); vrid('svans', svans); c.drawImage(B.svans, 0, 0); c.restore();
-  // en vinkels krage sitter bakom kroppen (ändarna hänger ner bakom axlarna)
-  if (vy) { c.save(); kropp(); c.translate(0, ned); vrid('huvud', hg); vrid('ora-1', 1.5 * sjunkH + 1.2 * Math.sin(tf) * tugg * 0.5); c.drawImage(vy.krageB, 0, 0); c.restore(); }
   // benen, skevade från klöven upp till höften
   for (const b of ['ben-1', 'ben-3', 'ben-2', 'ben-4']) { const { dx, lyft } = ben[b], [px, py] = P[b].vridpunkt;
     c.save(); c.translate(dx, -lyft); c.translate(px, py); c.transform(1, 0, dx / (py - HOFT), 1, 0, 0); c.translate(-px, -py); c.drawImage(B[b], 0, 0); c.restore(); }
@@ -65,7 +63,8 @@ function rita(c, p, T, R, P, B, vy) {
   c.save(); kropp(); c.drawImage(B.body, 0, 0);
   c.translate(0, ned); vrid('huvud', hg);
   const M = c.getTransform();
-  if (vy) { c.drawImage(vy.huvudB, 0, 0); c.save(); c.translate(0, -8 * Math.max(horn[0], horn[1])); c.drawImage(vy.pannhornB, 0, 0); c.restore(); }
+  if (vy) { c.save(); vrid('ora-1', 1.5 * sjunkH + 1.2 * Math.sin(tf) * tugg * 0.5); c.drawImage(vy.krageB, 0, 0); c.restore();   // kragen framför kroppen, bakom huvudet (Sanna 19/12)
+    c.drawImage(vy.huvudB, 0, 0); c.save(); c.translate(0, -8 * Math.max(horn[0], horn[1])); c.drawImage(vy.pannhornB, 0, 0); c.restore(); }
   else {
   c.save(); vrid('ora-1', 1.5 * sjunkH + 1.2 * Math.sin(tf) * tugg * 0.5); c.drawImage(B['ora-1'], 0, 0); c.restore();
   c.save(); vrid('ora-2', -1.0 * sjunkH + 6 * (horn[0] - horn[1])); c.translate(0, -8 * Math.max(horn[0], horn[1])); c.drawImage(B['ora-2'], 0, 0); c.restore();
