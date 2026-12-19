@@ -1,5 +1,5 @@
 {
- "at": 1797707534,
+ "at": 1797707547,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-3/bygg.mjs",
@@ -120,6 +120,11 @@
    "start": 1797707531,
    "slut": 1797707533,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/101-var-ar-mamma/utkast-3/bygg.mjs",
+   "vad": "förhandsvisning",
+   "koad": 1797707547
   }
  ]
 }
