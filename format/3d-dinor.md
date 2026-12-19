@@ -55,16 +55,26 @@ SVG ovanpå 3D-bilden, ritat inuti dinons siluett (`<mask>` med maskbilden), pun
 - Ledsen: mitten av munnen lyfts och ögonbrynets inre ände (närmast näsborren) lyfts.
 - Åtta uttryck finns i `posera()`: glad, skrattar, förvånad, nyfiken, ledsen, pratar, gäspar, sömnig.
 
+### Laga Meshys benrigg först
+
+Meshys fyrbenta rigg har två fel på benen (granskat 19/12):
+- **Benens övre leder sitter mitt i kroppen** (x ≈ 0), inte där benen börjar, så benen svänger från kroppens mittlinje.
+- **Vikterna läcker:** varje övre benben drar hud långt upp i kroppen och på andra sidan, så magen gungar när benet rör sig.
+
+Kör `python3 verktyg/meshy-fixa-rigg.py x-rigg.glb x3-rigg.glb`. Skriptet flyttar de fyra lederna rakt upp ovanför knät (framben 55 %, bakben 82 % av vägen upp mot den gamla leden). Det låter bara benets egen sida och delen nedanför leden följa benet, med en mjuk övergång över 0,2 och 0,12 åt sidan, och lägger resten på bröstet eller höften. En kort övergång ger veck där konturen syns.
+
 ### Gången
 
-- **Fötterna står kvar** (`fotter()`): varje fot sätts ned på ett ställe och står där medan kroppen går över den, och lyfts sedan i en låg båge (0,025) till nästa ställe. Benvinklarna räknas ur var foten ska vara, med IK för två leder i benets plan. Foten hålls platt.
-- Fyrbent skritt i ordningen vänster bak, vänster fram, höger bak, höger fram. Varje fot står 60 % av steget.
-- `STEG 0.62`, `FART 0.4486`: korta, lugna leksakssteg. Steglängden blir FART·STEG, så fötterna glider aldrig.
-- **Magen får inte gunga:** de övre benbenen börjar djupt inne i kroppen och drar magens hud med sig. Därför får övre benet vridas högst ±0,35 (±0,3 i luften), knät gör resten, och knät begränsas till −0,45…0,6 så framfoten inte sparkar bakåt. Sänk inte kroppen mer än 0,006: Meshys ben är nästan raka i vila, och en sänkning på 3 cm vek knäna 60° (19/12).
+- **Fötterna står kvar** (`fotter()`): varje fot sätts ned på ett ställe och står där medan kroppen går över den, och lyfts sedan i en låg båge (0,035) till nästa ställe. Benvinklarna räknas ur var foten ska vara, med IK för två leder i benets plan. Foten hålls platt.
+- Fyrbent skritt i ordningen vänster bak, vänster fram, höger bak, höger fram. Varje fot står 55 % av steget.
+- `STEG 0.78`, `FART 0.3`, står 55 %, lyft 0,035: lugna leksakssteg. Snabbare gång på så korta ben ser ut som tripp. Steglängden blir FART·STEG, så fötterna glider aldrig.
+- Med lagad rigg behövs inga gränser i IK:n. Sänk inte kroppen mer än 0,006: benen är nästan raka i vila, och en sänkning på 3 cm vek knäna 60°.
 - En liten svikt för varje fot som sätts ned (0,003).
 - Sist lyfts eller sänks kroppen så att den lägsta tån står på marken (eller på en sten, som i Mat i trädet).
 - **Titta och nicka:** mitt i gången vrids hals och huvud mot kameran (−0,55 och −0,85), dinon blir glad och nickar två gånger.
 - Huvudet vrids 0,12 mot kameran i närbilder.
+- **Kameran står still i gången** när bakgrunden är en stillbild. En kamera som följer dinon får fötterna att glida över gräset.
+- **Line boil** på hela dinolagret (färg, toonmask, ansikte): `feTurbulence` + `feDisplacementMap` 2,5 px, ny brusbild 6 gånger/s, som i resten av serien. Den döljer också små veck.
 
 ## 5. Kontroll
 

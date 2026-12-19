@@ -1,5 +1,5 @@
 //! DA-1-dinon i fframes: prov på gång och uttryck (2026-12-19).
-//! Modellen är Meshys ansiktslösa dino, riggad som fyrbent (../dino2-rigg.glb). Ingen ben har vila-rotation, så varje ben
+//! Modellen är Meshys ansiktslösa dino, riggad som fyrbent (../dino3-rigg.glb). Ingen ben har vila-rotation, så varje ben
 //! vrids kring världens axlar: X nickar och svingar benen, Y vrider, Z rullar. Dinon går mot +Z.
 //! Toon: två renderingar per bildruta, texturen olyst och en vit ljusmask som SVG delar i tre steg och multiplicerar på.
 //! Konturen är ett inverterat skal (baksidan, mörkrosa) på samma skelett. Ansiktet (ögon, mun, kinder) och prickarna
@@ -28,9 +28,9 @@ const MUN_STORLEK: f32 = 0.72;
 /// gångens takt: ett helt steg (båda benparen) på 0,9 s, 0,42 m per sekund
 /// ett helt steg (båda benparen) på 1,1 s, benen svingar ±0,26 rad. Farten följer steget: en fot i stödfasen
 /// går bakåt 2·L·sin(SVING) på ett halvt steg (L ≈ 0,48, höft/axel till tå), så kroppen flyttas lika mycket framåt
-const STEG: f64 = 0.62;
+const STEG: f64 = 0.78;
 /// gångfart (enheter/s); ett steg per fot och STEG, så steglängden blir FART·STEG
-const FART: f64 = 0.4486;
+const FART: f64 = 0.3;
 
 fn mjuk(x: f64) -> f64 { let x = x.clamp(0., 1.); x * x * (3. - 2. * x) }
 /// 0 → 1 mellan a och a + d, 1 → 0 mellan b och b + d
@@ -65,7 +65,7 @@ pub struct Dino {
 
 impl Dino {
     pub fn new() -> Self {
-        let model = Model::from_gltf(include_bytes!("../../dino2-rigg.glb")).expect("dino2-rigg.glb");
+        let model = Model::from_gltf(include_bytes!("../../dino3-rigg.glb")).expect("dino3-rigg.glb");
         let mut farg = Scene::new();
         let inst = model.add_to(&mut farg, None);
         // fötterna på golvet
@@ -175,8 +175,8 @@ impl Dino {
     /// lyfts sedan i en låg båge till nästa ställe. Benens vinklar räknas ur var foten ska vara (IK med två leder i benets plan, YZ).
     /// Ordningen är en vanlig fyrbent skrittgång: vänster bak, vänster fram, höger bak, höger fram.
     fn fotter(&self, sc: &mut Scene, t: f64, pos: Vec3) {
-        const STA: f64 = 0.6; // del av steget foten står på marken
-        const LYFT: f32 = 0.025;
+        const STA: f64 = 0.55; // del av steget foten står på marken
+        const LYFT: f32 = 0.035;
         let kropp_z = |t: f64| -1.45 + ((t - 0.3).max(0.) * FART).min(FART * (GANG - 0.9));
         // vinkel i benets plan, 0 = rakt ned; en vridning kring X med θ minskar den med θ
         let vinkel = |v: Vec3| v.z.atan2(-v.y);
@@ -201,12 +201,10 @@ impl Dino {
             let dist = d.length().clamp((l1 - l2).abs() + 1e-3, (l1 + l2) * 0.999);
             let alfa = ((l1 * l1 + dist * dist - l2 * l2) / (2. * l1 * dist)).clamp(-1., 1.).acos();
             let sida = (vinkel(k0 - h) - vinkel(t0 - h)).signum();   // knät böjs åt samma håll som i vila
-            // övre benet sitter djupt i kroppen och drar magen med sig, så det får vridas lite; knät gör resten
-            let grans = if del < STA { 0.35 } else { 0.3 };
-            let th1 = (-(vinkel(d) + sida * alfa - vinkel(k0 - h))).clamp(-grans, grans);
-            let kv = vinkel(k0 - h) - th1;
+            let kv = vinkel(d) + sida * alfa;
             let knae = h + vec3(0., -kv.cos(), kv.sin()) * l1;
-            let th2 = (-(vinkel(mal - knae) - vinkel(t0 - k0)) - th1).clamp(-0.45, 0.6);   // framfoten sparkar inte bakåt
+            let th1 = -(kv - vinkel(k0 - h));
+            let th2 = -(vinkel(mal - knae) - vinkel(t0 - k0)) - th1;
             sc[o].rotation = Quat::from_rotation_x(th1);
             sc[n].rotation = Quat::from_rotation_x(th2);
             sc[f].rotation = Quat::from_rotation_x(-(th1 + th2));   // foten platt mot marken
@@ -215,7 +213,8 @@ impl Dino {
 
     fn kamera(&self, t: f64, pos: Vec3) -> Camera {
         if t < GANG {
-            let z = pos.z * 0.6;
+            // kameran står still i gången: ängen är en stillbild, så en kamera som följer får fötterna att glida över gräset
+            let z = (-1.45 + 0.5 * FART * (GANG - 0.9)) as f32;   // mitt på sträckan
             Camera::perspective(30.).position(vec3(-5.4, 1.25, z + 0.9)).look_at(vec3(0., 1.0, z + 0.15)).clip(0.05, 60.)
         } else {
             Camera::perspective(28.).position(vec3(-1.7, 1.55, pos.z + 3.0)).look_at(vec3(0., 1.08, pos.z + 0.35)).clip(0.05, 60.)
@@ -407,6 +406,8 @@ impl Video for Dino {
         let (bf, bm) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam));
         let ansikte = self.ansikte(&f, &cam, min);
         let Some(ang) = ctx.get_image("ang.jpg") else { return Svgr::empty() };
+        // line boil som i resten av Lilla Kritan: 2,5 px i bild, ny brusbild 6 gånger/s (dinon renderas i skärmens pixlar, så ingen zoomdelning)
+        let boil_fro = (t * 6.).floor() as i64 % 97 + 1;
         // närbilden: ängen förstorad och mjukare, som om kameran gått nära
         let (bs, bblur) = if t < GANG { (1., 0.) } else { (1.45, 2.5) };
         let btr = format!("translate(960 640) scale({bs}) translate(-960 -640)");
@@ -439,14 +440,20 @@ impl Video for Dino {
                 <mask id="dinoform" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" /></mask>
                 <filter id="mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="5" /></filter>
                 <radialGradient id="skugga"><stop offset="0" stop-color="#5E2A35" stop-opacity="0.28" /><stop offset="1" stop-color="#5E2A35" stop-opacity="0" /></radialGradient>
+                <filter id="boil" x="-0.02" y="-0.02" width="1.04" height="1.04">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={boil_fro} result="brus" />
+                    <feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
             </defs>
             <rect width="1920" height="1080" fill={PAPPER} />
             <g filter="url(#suddig)"><image href={ang.href()} x="0" y="0" width="1920" height="1080" transform={btr} /></g>
             <ellipse cx={sk[0]} cy={sk[1]} rx={0.95 * skr} ry={0.16 * skr} fill="url(#skugga)" />
             {fotskugga}
-            <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
-            <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
-            <g mask="url(#dinoform)">{ansikte}</g>
+            <g filter="url(#boil)">
+                <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
+                <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+                <g mask="url(#dinoform)">{ansikte}</g>
+            </g>
         </svg>)
     }
 }

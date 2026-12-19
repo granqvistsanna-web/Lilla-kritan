@@ -1,0 +1,57 @@
+# Användning: python3 verktyg/meshy-fixa-rigg.py in-rigg.glb ut-rigg.glb  (Meshys fyrbenta rigg, se format/3d-dinor.md)
+# Flyttar benens övre leder från kroppens mittlinje till benens topp och begränsar deras vikter till benet.
+import json,struct,sys,numpy as np
+src,dst=sys.argv[1],sys.argv[2]
+b=bytearray(open(src,'rb').read()); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); B=20+n+8
+def view(i):
+    a=j['accessors'][i]; bv=j['bufferViews'][a['bufferView']]; o=B+bv.get('byteOffset',0)+a.get('byteOffset',0)
+    comp={5126:np.float32,5125:np.uint32,5123:np.uint16,5121:np.uint8}[a['componentType']]; k={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']]
+    assert bv.get('byteStride',0) in (0, k*np.dtype(comp).itemsize), 'interleaved'
+    return np.frombuffer(memoryview(b)[o:o+a['count']*k*np.dtype(comp).itemsize],dtype=comp).reshape(a['count'],k)
+N=j['nodes']; par={c:i for i,nd in enumerate(N) for c in nd.get('children',[])}
+def wpos(i):
+    t=np.zeros(3)
+    while i is not None:
+        assert abs(N[i].get('rotation',[0,0,0,1])[3])>0.99999; t+=N[i].get('translation',[0,0,0]); i=par.get(i)
+    return t
+idx={nd.get('name'):i for i,nd in enumerate(N)}
+sk=j['skins'][0]; joints=sk['joints']; IBM=view(sk['inverseBindMatrices'])
+pr=j['meshes'][0]['primitives'][0]
+P=view(pr['attributes']['POSITION']); J=view(pr['attributes']['JOINTS_0']); W=view(pr['attributes']['WEIGHTS_0'])
+assert W.dtype==np.float32
+# benet: (övre led, knäled, förälder, uttagets höjd som andel från knät upp mot gamla leden)
+ben=[('frontLeg.L_01','frontLwr.L','chest',0.55),('frontLeg.R_01','frontLwr.R','chest',0.55),
+     ('rearLeg.L_01','rearHorselink.L','hips',0.82),('rearLwr.R','rearHorselink.R','hips',0.82)]
+for ovre,knae,foralder,andel in ben:
+    o,k=idx[ovre],idx[knae]; P0=wpos(o); K=wpos(k)
+    ny=np.array([K[0], K[1]+andel*(P0[1]-K[1]), K[2]])   # rakt ovanför knät, en bit upp
+    d=ny-P0
+    N[o]['translation']=list(np.array(N[o].get('translation',[0,0,0]))+d)
+    for c in N[o].get('children',[]): N[c]['translation']=list(np.array(N[c].get('translation',[0,0,0]))-d)
+    ji=joints.index(o); assert np.allclose(IBM[ji,12:15],-P0,atol=1e-4), (ovre,IBM[ji,12:15],P0)
+    IBM[ji,12:15]=-ny
+    # vikterna: bara benets sida och nedanför uttaget (mjuk övergång 0,06), resten går till föräldern
+    pj=joints.index(idx[foralder]); sida=np.sign(K[0])
+    hojd=np.clip((ny[1]+0.1-P[:,1])/0.2,0,1); hojd=hojd*hojd*(3-2*hojd)   # mjuk övergång över 0,2
+    rattsida=np.clip((P[:,0]*sida)/0.12+0.5,0,1); rattsida=rattsida*rattsida*(3-2*rattsida)
+    behall=hojd*rattsida
+    for s in range(4):
+        m=J[:,s]==ji
+        flytt=W[m,s]*(1-behall[m]); W[m,s]-=flytt
+        # lägg den flyttade vikten på förälderns plats om den finns, annars på denna plats som förälder
+        rows=np.where(m)[0]
+        for r,f in zip(rows,flytt):
+            if f<=0: continue
+            hit=np.where(J[r]==pj)[0]
+            if len(hit): W[r,hit[0]]+=f
+            elif W[r,s]<1e-6: J[r,s]=pj; W[r,s]+=f
+            else:
+                z=np.argmin(W[r]); 
+                if W[r,z]<1e-6: J[r,z]=pj; W[r,z]=f
+                else: W[r,s]+=f   # ingen plats: behåll
+    print(ovre,'led',P0.round(3),'->',ny.round(3))
+W/=W.sum(1,keepdims=True)
+js=json.dumps(j,separators=(',',':')).encode(); js+=b' '*((4-len(js)%4)%4)
+binchunk=bytes(b[20+n:])
+out=struct.pack('<III',0x46546C67,2,12+8+len(js)+len(binchunk))+struct.pack('<II',len(js),0x4E4F534A)+js+binchunk
+open(dst,'wb').write(out)
