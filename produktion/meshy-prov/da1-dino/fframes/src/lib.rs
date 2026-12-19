@@ -35,7 +35,6 @@ const FART: f64 = 4. * 0.48 * 0.257 / STEG;
 fn mjuk(x: f64) -> f64 { let x = x.clamp(0., 1.); x * x * (3. - 2. * x) }
 /// 0 → 1 mellan a och a + d, 1 → 0 mellan b och b + d
 fn fonster(t: f64, a: f64, b: f64, d: f64) -> f64 { mjuk((t - a) / d) - mjuk((t - b) / d) }
-fn self_skala(a: &Value) -> f32 { (a["skala"].as_f64().unwrap_or(1.9) / 1.9) as f32 }
 fn v3(a: &Value) -> Vec3 { vec3(a[0].as_f64().unwrap() as f32, a[1].as_f64().unwrap() as f32, a[2].as_f64().unwrap() as f32) }
 
 struct Punkt { ben: NodeId, p: Vec3, n: Vec3, r: f64 }
@@ -88,7 +87,8 @@ impl Dino {
         let mut mask = farg.clone();
         mask[sid].visible = false;
         { let m = mask[mid].mesh_mut().unwrap(); m.material = Material::standard(Rgb::WHITE).roughness(1.).metalness(0.); }
-        mask.add(Node::light(Light::directional(Rgb::WHITE, 2.4, vec3(-2., 4., 3.))));
+        // solen som i ängen: lågt till vänster i bild (−Z, dinon går mot +Z), lite mot kameran (−X)
+        mask.add(Node::light(Light::directional(Rgb::WHITE, 2.4, vec3(-3.2, 2.6, -1.5))));
         mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
         let ben: HashMap<String, NodeId> = ["root", "hips", "chest", "neck1", "head", "frontLeg.L_01", "frontLwr.L", "frontLeg.R_01", "frontLwr.R",
             "rearLeg.L_01", "rearHorselink.L", "rearLwr.R", "rearHorselink.R", "frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R", "tail_01", "tail3", "tail4", "tail_04"]
@@ -101,22 +101,7 @@ impl Dino {
         let mut nos = las("nos");
         if nos.len() == 2 { let c = (nos[0].p + nos[1].p) * 0.5; for (i, n) in nos.iter_mut().enumerate() { n.p = c + vec3(if i == 0 { -0.03 } else { 0.03 }, 0., 0.); } }
         let tar: Vec<(NodeId, f32)> = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().filter_map(|n| inst.find(&farg, n)).map(|id| (id, farg.world_matrix(id).w_axis.y)).collect();
-        // prickarna: små skivor i 3D på benen (inte SVG), så att halsen och kroppen skymmer dem rätt
-        if let Ok(tex) = Texture::decode(include_bytes!("../media/prick.png")) {
-            let tex = std::sync::Arc::new(tex);
-            let skiva = std::sync::Arc::new(Geometry::circle(1., 28));
-            for pk in &prickar {
-                let mut mat = Material::unlit(Rgb::WHITE).transparent(); mat.map = Some(tex.clone()); mat.depth_write = true;
-                let mut nod = Node::mesh(skiva.clone(), mat).named("prick");
-                if let Some(m) = nod.mesh_mut() { m.cast_shadow = false; m.receive_shadow = false; }
-                let n = pk.n.normalize();
-                nod.position = pk.p + n * 0.006;
-                nod.rotation = Quat::from_rotation_arc(Vec3::Z, n);
-                let sk = self_skala(&a) * pk.r as f32;
-                nod.scale = vec3(0.05 * sk, 0.05 * sk, 1.);
-                farg.add_to(pk.ben, nod);
-            }
-        }
+        // prickarna är målade i texturen (media/dino-tex-krita.png, ur ansikte.json:s prickar via UV), så de böjs med huden
         let mun = a["mun"].as_array().unwrap().iter().map(v3).collect();
         let huvud = ben["head"];
         let s = a["skala"].as_f64().unwrap() / 1.9;
@@ -244,7 +229,6 @@ impl Dino {
         let mut ut: Vec<Svgr<'a>> = vec![];
         let varld = |b: NodeId, p: Vec3, n: Vec3| { let m = sc.world_matrix(b); (m.transform_point3(p), m.transform_vector3(n)) };
         let s = self.s;
-        // prickarna är 3D-skivor (se new), kinderna mjuka här
         for k in &self.kinder {
             let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.07 * s, 0.05 * s);
             if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill="#FF6E87" opacity={0.42 + 0.25 * min.glad} filter="url(#mjuk)" />)); }
@@ -394,9 +378,9 @@ impl Video for Dino {
             <defs>
                 <filter id="toon" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
                     <feComponentTransfer>
-                        <feFuncR type="discrete" tableValues="0.62 0.8 1 1" />
-                        <feFuncG type="discrete" tableValues="0.62 0.8 1 1" />
-                        <feFuncB type="discrete" tableValues="0.62 0.8 1 1" />
+                        <feFuncR type="discrete" tableValues="0.72 0.88 1 1" />
+                        <feFuncG type="discrete" tableValues="0.68 0.84 0.985 0.985" />
+                        <feFuncB type="discrete" tableValues="0.8 0.89 0.95 0.95" />
                     </feComponentTransfer>
                 </filter>
                 <filter id="krita" x="-0.2" y="-0.2" width="1.4" height="1.4">
