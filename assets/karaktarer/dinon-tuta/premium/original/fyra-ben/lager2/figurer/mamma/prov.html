@@ -14,7 +14,7 @@ function ark() { const c = document.getElementById('c'); c.width = KOL * CW; c.h
   const x = c.getContext('2d'); x.fillStyle = '#dfe9d3'; x.fillRect(0, 0, c.width, c.height);
   POSER.forEach(([namn, p, t], i) => { const cx = (i % KOL) * CW, cy = Math.floor(i / KOL) * CH;
     x.fillStyle = '#a9c79a'; x.fillRect(cx, cy + CH - 50, CW, 50);
-    figur(x, { ...D.pose(p, t), t }, cx + CW / 2 + 20, cy + CH - 50, 0.52, t);
+    figur(x, { ...D.pose(p, t), t }, cx + CW / 2 - 50, cy + CH - 50, 0.45, t);
     x.font = '600 24px system-ui'; x.fillStyle = 'rgba(50,60,45,0.85)'; x.fillText(namn, cx + 14, cy + 32); }); }
 // gångfilm: står 0–1,2, går 1,2–5,2 (in och ut mjukt), står och ler 5,2–7
 const G0 = 1.2, G1 = 5.2, LANGD = 7, FIG = q.get('fig') || 'mamma', F = D.FAMILJ[FIG], V = 34 / 0.6 / 0.95 * 0.5, K = 0.62, MARK = 660;
@@ -27,7 +27,7 @@ function rita(t) { const c = document.getElementById('c').getContext('2d'); docu
   const tempo = V * 0.6 / (F.stegL * F.k), g = gang(t), st = { ...D.pose('sta', t), gang: g, tempo, stegL: F.stegL, fas: gatt(t) * tempo };
   st.svans += 3 * g * Math.sin(2 * PI * st.fas); const u = t - G1; st.huvud = 6 * D.puls(u, 0.3, 1.8, 0.5, 0.4); st.glad = D.puls(u, 0.5, 1.8, 0.2, 0.3); st.skratt = 0.6 * st.glad;
   figur(c, st, 640, MARK + 4, K, t); }
-function nara() { const c = document.getElementById('c'); c.width = 1344; c.height = 800; c.style.filter = 'none'; const x = c.getContext('2d'); x.fillStyle = '#dfe9d3'; x.fillRect(0, 0, 1344, 800);
+function nara() { const c = document.getElementById('c'); c.width = 1800; c.height = 800; c.style.filter = 'none'; const x = c.getContext('2d'); x.fillStyle = '#dfe9d3'; x.fillRect(0, 0, 1800, 800);
   const t = +(q.get('t') || 0), st = { ...D.pose(q.get('pose') || 'sta', t), t }; for (const k of ['glad', 'skratt', 'blund', 'mun']) if (q.has(k)) st[k] = +q.get(k); if (q.has('uttryck')) st.uttryck = q.get('uttryck'); figur(x, st, 660, 720, 1, t); }
 function uttryck() { const L = ['lugn', 'varm', 'glad', 'blinka', 'pussa', 'kawaii', 'stolt', 'forvanad', 'imponerad', 'orolig', 'ledsen', 'radd', 'somnig'], c = document.getElementById('c'), CW2 = 420, CH2 = 360;
   c.width = 5 * CW2; c.height = Math.ceil(L.length / 5) * CH2; c.style.filter = 'none'; const x = c.getContext('2d'); x.fillStyle = '#dfe9d3'; x.fillRect(0, 0, c.width, c.height);
