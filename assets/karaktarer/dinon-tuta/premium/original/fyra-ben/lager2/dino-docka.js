@@ -71,7 +71,8 @@ const oga = function(c, x, y, rx, ry, u, inre, t) {
 const NOLL = { x: 0, y: 0, rot: 0, pivX: 787, pivY: 560, lyft: 0, hals: 0, huvud: 0, svans: 0, sjunk: 0,
   gang: 0, tempo: 1 / T0, fas: 0, stegL: 34, stegH: 9,
   aNF: 0, aNB: 0, aBF: 0, aBB: 0, kNF: 0, kNB: 0, kBF: 0, kBB: 0, pNF: 1, pNB: 1, pBF: 1, pBB: 1,
-  halsForm: 1.5, halsKort: 0, hsk: 1, blund: 0, glad: 0, rop: 0, mun: 0, skratt: 0, titt: 0, tittY: 0, kind: 0 };
+  halsForm: 1.5, halsKort: 0, hsk: 1, blund: 0, glad: 0, rop: 0, mun: 0, skratt: 0, titt: 0, tittY: 0, kind: 0,
+  ansX: 0, ansSk: 1, huvSpeg: 0 };   // vrid-prov: ansiktet glider (px) och trycks ihop i x; huvSpeg > 0,5 = huvudet spegelvänt kring x 500 (tittar bakåt)
 const L = s => ({ ...NOLL, ...s });
 const blanda = (a, b, k) => { const o = {}; for (const n in NOLL) o[n] = (a[n] ?? NOLL[n]) * (1 - k) + (b[n] ?? NOLL[n]) * k;
   o.uttryck = k < 0.5 ? a.uttryck : b.uttryck; o.t = b.t ?? a.t; return o; };   // uttrycket (text) byts mitt i blandningen
@@ -241,7 +242,10 @@ async function ladda(mapp = '') {
     for (const r of g.bage) { if (r.y0 < HALS.topp + st.halsKort) break; 
       med(g.Mb.multiply(M().translate(r.x, r.y).rotate(-r.th * 180 / PI).translate(-HALS.sx, -r.y0)), () =>
         f.drawImage(B.kropp, HALS.x0, r.y0 - HALS.steg - 1.5, HALS.x1 - HALS.x0, HALS.steg + 5 + (r.y0 === HALS.bas ? 3 : 0), HALS.x0, r.y0 - HALS.steg - 1.5, HALS.x1 - HALS.x0, HALS.steg + 5 + (r.y0 === HALS.bas ? 3 : 0))); }
-    sk(true); med(g.Mh, () => { f.drawImage(B.huvud, 0, 0); sk(false); ansikte(f, st); });
+    sk(true); med(g.Mh, () => { if (st.huvSpeg > 0.5) { f.translate(1000, 0); f.scale(-1, 1); }   // vrid-prov: huvudet vänt bakåt
+      f.drawImage(B.huvud, 0, 0); sk(false);
+      if (st.ansX || st.ansSk !== 1) { f.translate(450 + st.ansX, 0); f.scale(st.ansSk, 1); f.translate(-450, 0); }   // vrid-prov: ansiktet vrids mot kameran
+      ansikte(f, st); });
     sk(false);
   }
   function rita(ctx, st, opt = {}) {
