@@ -4,7 +4,7 @@ Nytt manus 2026-12-19 efter Sanna: *"need new script. no tuta med kammen more fa
 
 **Manus ✅ Sanna 2026-12-19** (*"Godkänt, spela in"*). **Röst inspelad 2026-12-19:** Eleven v4, Malin, hela manus 2 i **en** tagning (`produktion/ljud-original/roster/var-ar-mamma-2/tagning-1.mp3`, 106,6 s), delad i 43 filer i `assets/ljud/roster/var-ar-mamma-2/` (manus 1:s röst ligger orörd i `var-ar-mamma/`). Whisper hör alla rader, inga filer klipps mitt i ett ord. Whisper-flaggor (rad 03, 06b, 16) lyssnade: OK. Whisper hörde rad 03 som *"Det här är mamma"*), 06b (*åsködla*, *åska*: whisper hör *"oss-"*/*"oska"*) och 16 (*kort än*, hörs ihop som *"korten"*), i [`ljud/provlyssna-101-rost-2-kolla.m4a`](ljud/provlyssna-101-rost-2-kolla.m4a). Hela rösten: [`ljud/provlyssna-101-rost-2.m4a`](ljud/provlyssna-101-rost-2.m4a). **Röst ✅ Sanna 2026-12-19** (*"Rösten OK"*).
 
-**Utkast 3 (scenen) 2026-12-19:** manus 2 i utkast 2:s bild, [`utkast-3/`](utkast-3/) med tiderna i [`storyboard/rader-2.mjs`](storyboard/rader-2.mjs) (utkast-2 och `rader.mjs` orörda). Nya rader 03b (mamma sträcker halsen, svansen sveper), 06b (tunga steg, kameran skakar lite, syskonen skuttar), 06c (mamma når högt och tuggar). Mammas märke på kartan är en lila långhals, fotspåret är runt med fyra trubbiga tår (ritat i koden tills en riktig sak görs). **Ropen är platshållare:** dinon `pip-dino-1`, mamma `tuuut-mamma*` (låter som tut), byts på ett ställe i `rader-2.mjs` när nya läten är gjorda. Film: `utkast-3/film/utkast-3.mp4` (snabb, 4:30), QA ren.
+**Utkast 3 (scenen) 2026-12-19:** manus 2 i utkast 2:s bild, [`utkast-3/`](utkast-3/) med tiderna i [`storyboard/rader-2.mjs`](storyboard/rader-2.mjs) (utkast-2 och `rader.mjs` orörda). Nya rader 03b (mamma sträcker halsen, svansen sveper), 06b (tunga steg, kameran skakar lite, syskonen skuttar), 06c (mamma når högt och tuggar). Mammas märke på kartan är en lila långhals, fotspåret är runt med fyra trubbiga tår (ritat i koden tills en riktig sak görs). **Ropen** (2026-12-19, Sanna: *"Yes, make calls"*): nya läten i ElevenLabs, `dinon-rop` (ljust, litet) och `mamma-svar` (lågt, mjukt; `-langt` rad 11, `-narmare` rad 41), 4 tagningar var, valda på mätning, whisper hör inga ord. Lyssna: [`ljud/provlyssna-101-rop.m4a`](ljud/provlyssna-101-rop.m4a). Film: `utkast-3/film/utkast-3.mp4` (snabb, 4:30), QA ren.
 
 ## Vad som ändrats mot manus 1
 
@@ -104,7 +104,7 @@ Nytt manus 2026-12-19 efter Sanna: *"need new script. no tuta med kammen more fa
 ## Öppna frågor
 
 1. ✅ **Triceratopsen är kvar** (Sanna 19/12: *"Behåll triceratopsen"*). Brontosaurusen (jura, ca 150 miljoner år sedan) och triceratopsen (krita, ca 67 miljoner år sedan) levde inte samtidigt; de träffas ändå i berättelsen och inget sägs om det. Ingen replik säger att de levde samtidigt.
-2. **Ropet:** ljuden `tut-dinon` och `tuuut-mamma` låter som tut. Behöver de göras om som djurläten (ett ljust litet *mm-o* och ett lågt, mjukt mummel)? Jag frågar innan jag använder krediter.
+2. **Ropet:** ✅ gjort 2026-12-19, `dinon-rop` och `mamma-svar` (se ovan).
 3. **Rösten:** de ändrade raderna (03b, 05, 06, 06b, 06c, 16, 36) spelas in igen. Enligt regeln om hela tagningar blir det en ny tagning av hela manuset.
 4. **Fotspåret med tre tår** (`rekvisita/fotspar-dino.md`) byts mot ett runt fotspår, och kartans märke för mamma mot en lila långhals. Båda är nya bilder, så de görs först efter ditt ja.
 5. **Längden** ca 4:53. Är det för långt, kan rad 06c och 09 tas bort.

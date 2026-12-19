@@ -36,9 +36,9 @@ const FX = (n, i = 1) => `${n}/${n}-${i}`;
 const KRITA = (i, t, l) => [FX('krita-ritar', i), t, 0.4, { langd: l, fade: 0.4 }];
 const dino = (o = {}, x = D.x, z = D.z) => ['dinon', x, z, o], tri = (o = {}, x = T.x, z = T.z) => ['tri', x, z, o];
 const FAMILJ = [['mamma', -0.6, 0.52, { spegel: 1 }], ['syskon', -0.24, 0.56, { spegel: 1 }], ['syskon', -0.02, 0.58, { spegel: 1 }], ['syskon', 0.2, 0.56, { spegel: 1 }]];
-// Ropen (manus 2: inget tut). PLATSHÅLLARE tills nya läten gjorts: dinon = pip-dino-1 (ljust pip), mamma = tuuut-mamma* (byt filerna här)
-const ROP = (t, v = 0.55) => [FX('pip-dino', 1), t, v];
-const SVAR = 'tuuut-mamma', SVAR_LANGT = 'tuuut-mamma-langt', SVAR_NARMARE = 'tuuut-mamma-narmare';
+// Ropen (manus 2: inget tut): dinon-rop och mamma-svar, ElevenLabs 2026-12-19 (Sanna: "Yes, make calls"). Långt borta och närmare ur samma tagning, lägre i mixen
+const ROP = (t, v = 0.55, i = 1) => [FX('dinon-rop', i), t, v];
+const SVAR = 'mamma-svar', SVAR_LANGT = 'mamma-svar-langt', SVAR_NARMARE = 'mamma-svar-narmare';
 export const RADER = [
   { id: '01', d: 9.0, plats: 'Himlen, kameran åker ner', ljud: [[FX('glimt'), 0.2, 0.4], [FX('pop'), 0.7, 0.3], [FX('pop', 2), 1.2, 0.3], [FX('prassel-buske'), 6.5, 0.25]], ljudtext: 'glimt, pop på bokstäverna, vind och prassel',
     bild: 'Titeln *Var är mamma?* kommer bokstav för bokstav i himlen i ormbunksgrönt. Kameran åker ner förbi Vattenfallsberget till ängen', s: { vy: 'himmel', titel: 1, k: [] } },
@@ -67,11 +67,11 @@ export const RADER = [
     bild: 'Trollsländan flyger högt bort mot himlen. Dinon vinkar efter den **först**', s: { vy: 'dino', k: [dino({ pose: 'vanster' }), ['troll', D.x - 0.12, D.z - 0.1, { y: 0.4 }]] } },
   { id: '10', d: 3.0, plats: 'Trycket in, halvnära', ljud: [[FX('prassel-buske'), 0.6, 0.2]], ljudtext: 'vind',
     bild: 'Dinon vänder sig om. Bara höga ormbunkar. Kameran glider in. Dinon lutar huvudet. Inga ord', s: { vy: 'runt', k: [dino({ vrid: 6 })] } },
-  { id: '11', d: 4.6 + L('11') + GLES, plats: 'Dinon, halvnära', malin: [M('11', 4.6)], ljud: [ROP(0.3), [FX(SVAR_LANGT), 2.0, 0.6], [FX('hopp-mjuk', 3), 4.2, 0.35]], ljudtext: 'dinon *rop*, mamma *svar* (långt borta, eko)',
+  { id: '11', d: 4.6 + L('11') + GLES, plats: 'Dinon, halvnära', malin: [M('11', 4.6)], ljud: [ROP(0.3), [FX(SVAR_LANGT), 2.0, 0.4], [FX('hopp-mjuk', 3), 4.2, 0.35]], ljudtext: 'dinon *rop*, mamma *svar* (långt borta, eko)',
     bild: 'Dinon lyfter nosen och ropar. Tyst 1,2 s, dinon lyssnar. Långt borta: mammas låga svar. Dinon lyfter huvudet, ett glatt litet skutt. Sedan repliken', s: { vy: 'dino', k: [dino({ y: 0.02 })] } },
   { id: '12', d: 1.0 + L('12') + GLES, plats: 'Utsikten mot berget', malin: [M('12', 1.0)], ljud: [[FX('glimt'), 0.6, 0.4]], ljudtext: '`glimt-1`',
     bild: '**Utsikten:** kameran glider över ormbunkstopparna till Vattenfallsberget, vattenfallet glimtar', s: { vy: 'utsikt', k: [dino()], glimt: ['berg'] } },
-  { id: '13', d: 0.5 + L('13') + 2.4, plats: 'Dinon', malin: [M('13', 0.5)], ljud: [ROP(0.5 + L('13') + 0.8, 0.4)], ljudtext: 'dinon *rop* (litet) i pausen',
+  { id: '13', d: 0.5 + L('13') + 2.4, plats: 'Dinon', malin: [M('13', 0.5)], ljud: [ROP(0.5 + L('13') + 0.8, 0.4, 2)], ljudtext: 'dinon *rop* (litet) i pausen',
     bild: '✱ Dinon tittar mot berget. *Pausen:* dinon nickar och ropar ett litet läte', s: { vy: 'dino', glimt: [] } },
   { id: '13b', d: 0.6 + L('13b') + 0.6, plats: 'Dinon, kritan kommer', malin: [M('13b', 0.6)], ljud: [[FX('glimt', 2), 0.4, 0.35]], ljudtext: 'kritan kommer',
     bild: 'Dinon nickar igen. Kritan kommer in uppe till höger och svajar på sin väntplats', s: { kritan: 'vanta' } },
@@ -127,7 +127,7 @@ export const RADER = [
   { id: '39', d: 0.3 + L('39') + 1.2, plats: 'Triceratopsen tuggar', malin: [M('39', 0.3)], ljud: [[FX('mums', 6), 0.6, 0.35]], ljudtext: '`mums-6`', bild: 'Triceratopsen tuggar nöjt', s: {} },
   { id: '40', d: 0.6 + L('40') + 1.3, plats: 'Hej då', malin: [M('40', 0.6)], ljud: [[FX('triceratops-hej', 2), 0.6 + L('40') + 0.3, 0.55]], ljudtext: 'triceratopsen *hej*',
     bild: 'Dinon vinkar **först** (armen bakom kroppen men högt). Triceratopsen nickar och viftar med svansen', s: { k: [dino({ vrid: -4 }, 0.88, 0.5), tri({ vrid: 3 }, 1.2, 0.46)] } },
-  { id: '41', d: 6.8 + L('41') + 1.5, plats: 'Ropet, dinon mot berget', malin: [M('41', 6.8)], ljud: [ROP(1.6), [FX(SVAR_NARMARE), 3.2, 0.6], [FX('hopp-mjuk', 2), 5.6, 0.35], [FX('trollslanda-surr'), 5.4, 0.35, { langd: 2.0, fade: 0.6 }]],
+  { id: '41', d: 6.8 + L('41') + 1.5, plats: 'Ropet, dinon mot berget', malin: [M('41', 6.8)], ljud: [ROP(1.6), [FX(SVAR_NARMARE), 3.2, 0.5], [FX('hopp-mjuk', 2), 5.6, 0.35], [FX('trollslanda-surr'), 5.4, 0.35, { langd: 2.0, fade: 0.6 }]],
     ljudtext: 'dinon *rop*, mamma *svar* (närmare), surr', bild: 'Dinon går några steg mot berget, stannar och ropar. Tyst 1 s. Mammas svar, lite närmare och starkare än på rad 11. Ett glatt skutt. Trollsländan surrar förbi runt huvudet. Sedan repliken',
     s: { vy: 'slut', k: [dino({ y: 0.02 }, 1.15, 0.5), ['troll', 1.03, 0.52, { y: 0.27 }]], glimt: ['berg'] } },
   { id: '42', d: 3.0, plats: 'Kritringen', ljud: [[FX('dinon-glad', 2), 0.4, 0.5]], ljudtext: 'dinon *glad*',
