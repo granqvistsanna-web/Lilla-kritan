@@ -38,10 +38,16 @@ const RIGG = '/assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/';
 const [DOCKA, FRAMVY] = await Promise.all([DinoDocka.ladda(RIGG), DinoFram.ladda(RIGG + 'framvy/')]);
 const egen = (f, m) => DinoDocka.ladda(RIGG, { ...DinoDocka.FAMILJ[f], lager: RIGG + 'figurer/' + m + '/' });
 const FAM = { mamma: await egen('mamma', 'mamma'), s1: await egen('syskon1', 'syskon-1'), s3: await egen('syskon2', 'syskon-2') };
-const { blanda: bl, pose: dp, POSER, ss: dss } = DinoDocka, STEG = 34 / (0.6 * 0.95);
+const { blanda: bl, pose: dp, POSER, ss: dss } = DinoDocka;
+// stegets längd L och lyft H i riggens px per figur: ca en fjärdedel av kroppen (förut 34 och 9 för alla)
+const GANG = new Map([[DOCKA, { L: 80, H: 14 }], [FAM.mamma, { L: 100, H: 16 }], [FAM.s1, { L: 74, H: 13 }], [FAM.s3, { L: 80, H: 14 }]]);
 function hjalte(ctx, p, T, x, y, h, spegel, dok = DOCKA) {   // dok: hjälten eller en figur i familjen (framvyn finns bara för hjälten)
-  const k = h / HOJD, amp = Math.min(1, Math.abs(p.v || 0) / (STEG * k));
-  let st = amp > 0.02 ? bl(dp('sta', T), dp('ga', T * Math.max(1, Math.abs(p.v || 0) / (STEG * k))), amp) : dp('sta', T);
+  // gången (Sanna 19/12: "why does walk look so tiny and fast"): riggens steg är 34 px för alla, ca en tiondel av kroppen, och scenen snabbade upp
+  // stegcykeln för att hinna med (rad 37 fyra steg i sekunden). Nu: figurens eget, längre steg (GANG) och cykeln ur det. Går figuren långsammare än
+  // ett lugnt steg (60 % av stegets fart) blir stegen kortare i stället för långsammare, så fötterna står still på marken.
+  const k = h / HOJD, G_ = GANG.get(dok) || GANG.get(DOCKA), fart = G_.L / (0.6 * 0.95) * k, v = Math.abs(p.v || 0);
+  const amp = Math.min(1, v / (0.6 * fart)), takt = Math.max(0.6, v / fart), steg = q => Object.assign(q, { stegL: G_.L, stegH: G_.H });
+  let st = amp > 0.02 ? bl(steg(dp('sta', T)), steg(dp('ga', T * takt)), amp) : dp('sta', T);
   if (p.sank) st = bl(st, POSER.hukaHopp, Math.min(1, p.sank / 0.3));            // gunga i knäna inför ett hopp
   if (p.sitta) { st = bl(st, POSER.sitta, p.sitta); st.vik = dss(0.35, 0.9, p.sitta); }
   st.huvud += (p.huvud || 0) + (p.nick ? 7 * p.nick * Math.sin(T * 2 * PI / 0.6) : 0) + (p.skaka ? 5 * p.skaka * Math.sin(T * 2 * PI / 0.36) : 0);
@@ -329,7 +335,7 @@ const ROW = {
   '35': u => ({ utsikt: { z: kf(u, [[0, 1.06], [D('35'), 1.9]]), fx: kf(u, [[0, 900], [D('35'), 1340]]), fy: kf(u, [[0, 700], [D('35'), 610]]), stig: 1, glimtSpar: 1.2 + 0.0 * u, glimtBerg: hall(u, 1.2, 9) } }),
   '36': u => ({ cam: { x: 840, y: 600, z: 1.3 }, orm: 'hog', sten: { liten: { x: STEN.liten.x }, stor: { x: STEN.stor.x } }, fig: [tri(TXS, { huvud: 0 }), dino(STEN.stor.x, { huvud: 12 }, { y: STENTOPP('stor'), ingenSkugga: true })],
     spar: u, karta: { a: hall(u, 4.8, 10.6, 0.5), vag: 1, kam: { k: 1, f: 1 }, spar: u > 6.4 ? { x: SPARP[0], y: SPARP[1], s: 0.3 * (1 + 0.15 * bump(u, 6.4, 0.4) + 0.04 * Math.sin((u - 6.4) * 2.2)) } : null, glimtSpar: hall(u, 7.4, 10.2, 0.6) * (0.6 + 0.4 * Math.sin(u * 3)) } }),
-  '37': u => { const ner = mjuk(u / 0.6), x = kf(u, [[0, STEN.stor.x], [0.6, 1000], [0.9, 1000], [D('37'), 1380]]);
+  '37': u => { const ner = mjuk(u / 0.6), x = kf(u, [[0, STEN.stor.x], [0.6, 1000], [0.9, 1000], [D('37'), 1300]]);
     return { cam: { x: kf(u, [[0, 1000], [D('37'), 1300]]), y: 640, z: 1.15 }, orm: 'hog', sten: { liten: { x: STEN.liten.x }, stor: { x: STEN.stor.x } },
       fig: [dino(x, { huvud: 6, sank: 0.3 * bump(u, 0.55, 0.3), skutt: 40 * Math.sin(PI * kl(u / 0.6)) }, { y: lerp(STENTOPP('stor'), G, ner), ingenSkugga: u < 0.55 }),
         { id: 'tri', f: 'tri', x: kf(u, [[0.3, 1440], [D('37'), 1800]]), spegel: true, d: 0.5, pose: { vy: 'profil', huvud: 2 } }] }; },
