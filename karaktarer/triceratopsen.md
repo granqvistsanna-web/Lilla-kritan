@@ -2,7 +2,7 @@
 
 **Art:** dinosaurie (triceratops), på fyra ben · **Favoritsak:** dinosaurie 🦕 · **Status:** ⏳ Dockarket valt (Sanna 2026-12-18: *"Tri 2"*), riggen klar, gången putsad (2026-12-19), väntar på godkännande
 
-> **Färgen står kvar (Sanna 2026-12-19):** hjälten dinon blev rosa 2026-12-18, så båda är rosa. Sanna: *"Behåll rosa"*. Triceratopsen är den mörkare, rödare rosan; dinon den ljusa med lila kam.
+> **Himmelsblå (Sanna 2026-12-19):** först rosa som hjälten (*"Behåll rosa"*), sedan bytt samma dag: *"change color of triceratopsens and reduce white rims"*, och Sanna valde himmelsblå. Delarna i `cut/` är omfärgade (rosa nyanser till blå, grädde och vitt orörda) och kanten gjordes om till 4 px med `verktyg/tunn_kant.py 4`. Kinderna är kvar i rosa (`kind_farg`). `hel.png` är byggd om med `hel.py`. `dockark.jpeg`, `original/` och `prov.jpg` är fortfarande rosa.
 
 > Första gästen i **Kritans dinoäventyr** ([`format/kritans-dinoaventyr.md`](../format/kritans-dinoaventyr.md)), avsnitt 1 *Var är mamma?* på Ormbunksängen. Kallas alltid **triceratopsen** i det som sägs, aldrig ett namn. Hjälper dinon att räkna till tre (hornen) och bär.
 >
@@ -15,7 +15,8 @@
 - **Svansen** är `dino-fyra`s målade svans, omfärgad till kroppens rosa (`assets/karaktarer/mamma-tuta/skript/omfarga.py`).
 - `cut/triceratops-hel.png`: hela figuren med ansikte, för stillbilder (`assets/karaktarer/mamma-tuta/skript/hel.py`).
 - **Storlek:** 1,35 gånger dinons höjd (huvudets topp till fötterna, horn och krage oräknade) är **0,709 gånger riggen**, när dinon och lila dinon visas på SKALA 0,5. Kontroll: `assets/karaktarer/mamma-tuta/storlek-rollen.jpg`.
-- **Vit kant:** 10 px i riggen, 1,1 % av figurens höjd (919 px), som `dino-fyra`. Svansen 8 px.
+- **Vit kant:** 4 px i riggen sedan 19/12 (förut 10 px som `dino-fyra`). Scenen lägger sin egen tunna kant utanpå (`iBild`).
+- **I scener:** `tri-docka.js` ritar riggen i canvas med samma gång som `gang.html` (101 utkast 2).
 
 **Gången** (2026-12-19, väntar på godkännande): `gang.html` (SVG, `window.render(t)`, 18 s: går in, stannar, äter av en ormbunke, går vidare; `?nara=1` följer fötterna). Provfilmen är `prov/triceratopsen-gang.mp4` (`bash verktyg/rendera-plats.sh bash assets/karaktarer/triceratopsen/prov/rendera.sh`, stegljud `triceratops-steg` och `triceratops-tugg`), och kontaktarken ligger i `prov/kontaktark*.jpg`. Det här ska följa med när gången flyttas till 101:s scen (fframes, `produktion/fframes-bok/src/fyrben.rs` lyfter i dag bara benen):
 - **Stegen räknas som steg:** diagonala par (ben-1 + ben-4, ben-2 + ben-3). En fot som bär står still i världen och flyttas bara i luften, med mjuk start och landning (smootherstep). Benet skevas (`skewX`) från klöven upp till höften (y 790), så att klöven står platt och roten stannar under magen. Lutningen blir högst ca 20°.
@@ -26,9 +27,9 @@
 
 ## Utseende
 - Form: rund och mjuk. Klotrund kropp, ett stort runt huvud framifrån, en stor rundad krage bakom huvudet och tre runda horn: två i pannan och ett litet på nosen. Korta tjocka ben, en kort svans. Ca 1,2–1,5 gånger så hög som dinon.
-- Färger *(förslag)*: rosa (`#EF86A8`) med gräddvit mage (`#FFF1C9`), kragen i djupare hallonrosa (`#D45C88`) med ljusrosa prickar längs kanten, hornen gräddvita (`#FFF1C9`).
+- Färger: himmelsblå kropp med gräddvit mage (`#FFF1C9`), kragen i djupare blått med ljusblå prickar längs kanten, hornen gräddvita (`#FFF1C9`), rosa kinder. (Rosa fram till 19/12.)
 - Kännetecken: de tre hornen och kragen. Siluetten ska gå att känna igen när bara hornen och kragens överkant sticker upp över ormbunkarna, så pannhornen är en egen del som kan vicka och sticka fram först.
-- **Varför rosa:** rosa är komplementfärgen till ormbunksgrönt, så den lyser mest på ängen, och hornen och kragen syns också mot den blå himlen. Gult (dinon och familjen), lila (lila dinon) och havsgrönt (099:s långhals) är upptagna, och korallrött med gräddvita horn är redan röda dinon i 033, en tvåbent trehornad dinosaurie, så gästen får en egen färg.
+- **Varför blå (19/12):** hjälten är rosa, så två rosa dinor i samma bild gick inte att skilja åt. Blått skiljer sig från hjälten, familjens gult, lila dinons lila och 099:s havsgröna långhals, och mot den varma disen och ormbunkarna syns hon tydligt. (Rosa valdes först för att det är komplementfärgen till ormbunksgrönt.)
 - Inget vasst: alla hornspetsar är runda som en fingertopp, inga tänder, inga klor.
 
 ## Personlighet
