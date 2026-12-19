@@ -1,14 +1,6 @@
 {
- "at": 1797716595,
+ "at": 1797716607,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/da1-dino/fframes",
-   "vad": "render",
-   "koad": 1797714731,
-   "start": 1797714731,
-   "slut": 1797714739,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/meshy-prov/da1-mamma",
    "vad": "render",
    "koad": 1797716593,
-   "start": 1797716593
+   "start": 1797716593,
+   "slut": 1797716606,
+   "kod": 0
   }
  ]
 }
