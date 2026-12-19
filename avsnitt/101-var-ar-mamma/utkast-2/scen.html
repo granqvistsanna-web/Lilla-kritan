@@ -2,15 +2,19 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<title>101 Var är mamma? – utkast 2, pappersdockan</title>
-<!-- Utkast 1 (2026-12-19): hela 101 med Sannas pappersdocka-dino i olika färger, i en enkel grön värld på krämpapper. window.bild(t) ritar en bildruta.
-     Serveras från repots rot (bygg.mjs). ?q=0.5 = halv upplösning (förhandsvisning). -->
+<title>101 Var är mamma? – utkast 2, Dis och motljus</title>
+<!-- Utkast 2 (2026-12-19): samma berättelse, repliker, tider och ljud som utkast 1, ny bild (varld.js, riktning c Dis och motljus). window.bild(t) ritar en bildruta.
+     Serveras från repots rot (bygg.mjs). ?q=0.5 = halv upplösning (förhandsvisning), ?r=a|b|c riktning. -->
 <style>html, body { margin:0; background:#111; } canvas { display:block; }</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=block">
 <script src="/verktyg/kritan-ritar.js"></script>
+<script src="/assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/dino-docka.js"></script>
+<script src="/assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/framvy/dino-fram.js"></script>
 </head>
 <body>
 <canvas id="bild"></canvas>
+<!-- line boil: figurernas kanter darrar svagt. Brusbilden byts 6 gånger/s och skalan sätts varje bildruta i scen.js (2,5 px i bild) -->
+<svg width="0" height="0" style="position:absolute"><filter id="boil" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="1" seed="1" result="brus"/><feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <script type="module" src="scen.js"></script>
 </body>
 </html>

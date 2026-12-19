@@ -20,19 +20,19 @@ const PAL = {
     berg: ['#CFD1EA', '#B5B8DB', '#9DA1CC'], vatten: '#C4E4EC', kulle: [['#CFE2CE', '#C2DBC8'], ['#B4D3BA', '#A6CBB0']], band: { fjarr: ['#BFDABF', '#B0D1B5'], mitt: ['#A8CDAC', '#9AC4A3'] },
     gras: { fjarr: ['#97C6A8', '#A6D0B3', '#8ABC9C'], mitt: ['#6CAB8B', '#7DB898', '#5F9F7F'], bak: ['#52987A', '#62A686', '#458B6D', '#72B091'], fram: ['#327E62', '#408D6C', '#519A78'], sudd: ['#2A6C57', '#357A61'] },
     mark: ['#B9D8B0', '#9DC8A0'], ljus: '#F2F4CC', stig: '#D6E6C4', kant: '#F7F3E6', kanter: 2, skugga: '#22503F', dis: '#F7F7F1', disA: 1,
-    stam: '#9C8C70', blomma: ['#FFFDF4', '#F2C25A'], orm: 0, tat: 0.85, hojd: 0.9, ram: 0.85, stral: 0.8 },
+    stam: '#9C8C70', blomma: ['#FFFDF4', '#F2C25A'], orm: 0, tat: 0.85, hojd: 0.9, ram: 0.85, stral: 0.8, motljus: 0.6 },
   b: { namn: 'Sommaräng',   // gulgrönt nära, teal längre bort, blå himmel med stora moln, ormbunkar bland gräset
     himmel: ['#A6D6E8', '#D4ECEC', '#F6F2DE'], sol: '#FFF0C4', solA: 0.85, moln: ['#FFFFFF', '#E6EEF0'], fjall: ['#C3D9EA', '#DDEBEA'],
     berg: ['#CDBEEE', '#B5A1E0', '#9B84D0'], vatten: '#BFE6F2', kulle: [['#BFE3CF', '#ACD9C6'], ['#9FD3B4', '#8AC6A6']], band: { fjarr: ['#A9DBB8', '#98D0AC'], mitt: ['#8CCB8E', '#7CBF84'] },
     gras: { fjarr: ['#86CBAC', '#98D5B8', '#78BFA0'], mitt: ['#4FAE84', '#62BB90', '#429F77'], bak: ['#57A548', '#6DB54E', '#489640', '#84C25A'], fram: ['#3E8E3C', '#55A340', '#6FB548'], sudd: ['#2F7D3A', '#3F8E40'] },
     mark: ['#C6E292', '#A6D07C'], ljus: '#F6F6B4', stig: '#DDEBA8', kant: '#FBF8EC', kanter: 2, skugga: '#1F5A30', dis: '#F0F8F4', disA: 0.8,
-    stam: '#B98552', blomma: ['#FFFDF4', '#F4C542'], orm: 0.28, tat: 1, hojd: 1, ram: 1, stral: 1 },
+    stam: '#B98552', blomma: ['#FFFDF4', '#F4C542'], orm: 0.28, tat: 1, hojd: 1, ram: 1, stral: 1, motljus: 0.8 },
   c: { namn: 'Dis och motljus',   // djup teal nära, persikovarm dis och ett lysande berg långt bort, inga vita kanter på gräset
     himmel: ['#BEDDE3', '#F2E9D4', '#FCE5C2'], sol: '#FFE9BC', solA: 1, moln: ['#FFFBF2', '#F4DFC8'], fjall: ['#E4DDE2', '#F4E8DA'],
     berg: ['#D8CDEC', '#BDB0DE', '#A394CB'], vatten: '#CDEAEE', kulle: [['#DDE7CC', '#D0E0C6'], ['#BCD9B8', '#A8CCAB']], band: { fjarr: ['#B9D8B2', '#A8CDA8'], mitt: ['#8DC29E', '#7CB692'] },
     gras: { fjarr: ['#AFD3AE', '#BEDCB8', '#A2C9A4'], mitt: ['#68AD8C', '#7ABA98', '#5AA080'], bak: ['#2F8C74', '#3E9B80', '#267E68', '#52A98C'], fram: ['#1F6F62', '#2B7F6E', '#3A8E7A'], sudd: ['#185C54', '#226B60'] },
     mark: ['#C2DEA6', '#8FC49A'], ljus: '#FFF2B8', stig: '#E2E8B8', kant: '#F7F3E6', kanter: 0, skugga: '#15473F', dis: '#FBF3E4', disA: 1.5,
-    stam: '#8E7B66', blomma: ['#FFFDF4', '#F6CF6A'], orm: 0, tat: 1.1, hojd: 1.15, ram: 1.25, stral: 1.5 },
+    stam: '#8E7B66', blomma: ['#FFFDF4', '#F6CF6A'], orm: 0, tat: 1.1, hojd: 1.15, ram: 1.25, stral: 1.5, motljus: 1 },
 };
 
 // kameran (scen.js sätter den) och lagren: p = parallax (0 = himlen står still, 1 = figurernas lager)
@@ -86,8 +86,8 @@ export async function byggVarld(X, R, { spar }) {
     const x = u.getContext('2d'), g = x.createLinearGradient(0, bas - H * 0.07, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.8, 'rgba(0,0,0,1)');
     x.globalCompositeOperation = 'destination-out'; x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; return u; }
   // palmen: en lätt böjd stam och fem breda, platta blad (som i ängens referens 5)
-  function palmbild(fro, f, stam) { const W = 800, H = 1000, c = duk(W, H), x = c.getContext('2d'), g = slump(fro), lut = (g() - 0.5) * 120, tx = W / 2 + lut, ty = 430;
-    x.strokeStyle = stam; x.lineWidth = 38; x.lineCap = 'round'; x.beginPath(); x.moveTo(W / 2 - lut * 0.6, H + 20); x.quadraticCurveTo(W / 2 - lut * 0.7, (H + ty) / 2, tx, ty); x.stroke();
+  function palmbild(fro, f, stam) { const W = 800, H = 1900, c = duk(W, H), x = c.getContext('2d'), g = slump(fro), lut = (g() - 0.5) * 120, tx = W / 2 + lut, ty = 430;
+    x.strokeStyle = stam; x.lineWidth = 44; x.lineCap = 'round'; x.beginPath(); x.moveTo(W / 2 - lut * 0.6, H + 20); x.quadraticCurveTo(W / 2 - lut * 0.7, (H + ty) / 2, tx, ty); x.stroke();
     for (const [a, l, k] of [[-172, 330, 0], [-8, 330, 0], [-148, 350, 1], [-32, 350, 1], [-120, 330, 2], [-60, 330, 2], [-90, 280, 0]]) { const r = a * PI / 180, c = Math.cos(r), ex = tx + c * l, ey = ty + Math.sin(r) * l * 0.7 + Math.abs(c) * l * 0.62, mx = tx + c * l * 0.5, my = ty + Math.sin(r) * l * 0.62 - 40 - 50 * Math.abs(c), w = 46;
       x.fillStyle = f[k % f.length]; x.beginPath(); x.moveTo(tx, ty); x.quadraticCurveTo(mx, my - w, ex, ey); x.quadraticCurveTo(mx, my + w * 1.3, tx, ty); x.fill(); }
     x.globalCompositeOperation = 'source-atop'; const gr = x.createLinearGradient(tx - 330, 0, tx + 330, 0); gr.addColorStop(0, ha(P.ljus, 0.3)); gr.addColorStop(0.5, ha(P.ljus, 0)); gr.addColorStop(0.55, ha(P.skugga, 0)); gr.addColorStop(1, ha(P.skugga, 0.22)); x.fillStyle = gr; x.fillRect(0, 0, W, H);
@@ -130,7 +130,7 @@ export async function byggVarld(X, R, { spar }) {
   const disband = (y, h, a) => { const g = X.createLinearGradient(0, y - h, 0, y + h * 0.7); g.addColorStop(0, ha(P.dis, 0)); g.addColorStop(0.6, ha(P.dis, kl(a * P.disA))); g.addColorStop(1, ha(P.dis, 0)); X.fillStyle = g; X.fillRect(-10, y - h, 1940, h * 1.7); };
 
   // ---- Vattenfallsberget: tre runda kupoler, vattenfallet som mjuka vita band som rör sig, dis och glitter vid foten ----
-  const BERG = { x: 700, y: 648, b: 600 }, BW = 1400, BH = 900, BBAS = 860, FALL = [690, 322, 790];
+  const BERG = { x: 318, y: 648, b: 680, p: 0.05 }, BW = 1400, BH = 900, BBAS = 860, FALL = [690, 322, 790];
   const kupol = (x, cx, topp, hw) => { x.moveTo(cx - hw, BBAS); x.bezierCurveTo(cx - hw * 0.55, BBAS, cx - hw * 0.6, topp, cx, topp); x.bezierCurveTo(cx + hw * 0.6, topp, cx + hw * 0.55, BBAS, cx + hw, BBAS); x.closePath(); };
   const BERGB = (() => { const c = duk(BW, BH), x = c.getContext('2d');
     const en = (cx, topp, hw, bort) => { const p = new Path2D(); kupol(p, cx, topp, hw); const f = P.berg.map(v => bland(v, P.dis, bort));
@@ -138,23 +138,38 @@ export async function byggVarld(X, R, { spar }) {
       x.save(); x.clip(p); x.filter = 'blur(16px)'; x.fillStyle = ha(f[2], 0.85); x.beginPath(); kupol(x, cx + hw * 0.5, topp + (BBAS - topp) * 0.1, hw * 0.95); x.fill();   // skuggsidan: en mjuk skära åt höger
       x.fillStyle = ha('#FFFFFF', 0.28); x.beginPath(); kupol(x, cx - hw * 0.62, topp + (BBAS - topp) * 0.16, hw * 0.7); x.fill(); x.filter = 'none'; x.restore(); };   // solsidan
     en(1020, 390, 400, 0.32); en(330, 500, 350, 0.2); en(690, 110, 440, 0);
+    { const [fx, ft, fb] = FALL, yl = ft + 0.42 * (fb - ft); x.save(); x.globalCompositeOperation = 'source-atop'; x.filter = 'blur(9px)'; x.fillStyle = ha(P.berg[2], 0.75);   // klyftan bakom vattnet
+      x.beginPath(); x.moveTo(fx - 44, ft - 6); x.bezierCurveTo(fx - 40, ft - 60, fx + 40, ft - 60, fx + 44, ft - 6); x.bezierCurveTo(fx + 70, yl - 60, fx + 150, yl + 60, fx + 190, fb); x.lineTo(fx - 190, fb); x.bezierCurveTo(fx - 150, yl + 60, fx - 70, yl - 60, fx - 44, ft - 6); x.fill();
+      x.filter = 'blur(3px)'; x.fillStyle = ha(P.berg[2], 0.95); for (const [dx, dy, rx] of [[-78, 26, 40], [82, 38, 36]]) { x.beginPath(); x.ellipse(fx + dx, yl + dy, rx, 26, 0, PI, 2 * PI); x.fill(); }   // klipphyllan: två runda klippor
+      x.restore(); }
     x.globalCompositeOperation = 'source-atop'; const d = x.createLinearGradient(0, 540, 0, BBAS); d.addColorStop(0, ha(P.dis, 0)); d.addColorStop(1, ha(P.dis, 0.92)); x.fillStyle = d; x.fillRect(0, 0, BW, BH); return c; })();
   const stjarna = (x, y, r, a) => { if (a <= 0.02) return; X.fillStyle = `rgba(255,255,255,${a})`; X.beginPath(); X.moveTo(x, y - r); X.quadraticCurveTo(x + r * 0.16, y - r * 0.16, x + r, y); X.quadraticCurveTo(x + r * 0.16, y + r * 0.16, x, y + r); X.quadraticCurveTo(x - r * 0.16, y + r * 0.16, x - r, y); X.quadraticCurveTo(x - r * 0.16, y - r * 0.16, x, y - r); X.fill(); };
-  function vattenfall(T, glimt) { const [fx, ft, fb] = FALL; X.lineCap = 'round';
-    X.fillStyle = P.vatten; X.beginPath(); X.ellipse(fx, fb + 24, 190, 26, 0, 0, 2 * PI); X.fill();   // dammen
-    const fp = (dx, t0, t) => { const u = 1 - t, p0 = [fx + dx * 0.3, ft + t0], p1 = [fx + dx * 0.6 + 8, ft + t0 + 130], p2 = [fx + dx - 14, fb - 170], p3 = [fx + dx, fb]; return [0, 1].map(i => u ** 3 * p0[i] + 3 * u * u * t * p1[i] + 3 * u * t * t * p2[i] + t ** 3 * p3[i]); };
-    for (const [dx, t0, w, a] of [[0, 0, 50, 1], [-42, 76, 18, 0.92], [38, 118, 15, 0.88]]) { const V = [], H = [];   // tre mjuka vita band som smalnar uppåt
-      for (let i = 0; i <= 16; i++) { const [x, y] = fp(dx, t0, i / 16), b = w * (0.22 + 0.78 * Math.sqrt(i / 16)) / 2; V.push([x - b, y]); H.push([x + b, y]); } X.fillStyle = `rgba(255,255,255,${a})`; X.fill(bana([...V, ...H.reverse()])); }
-    const fall = (dx, t0) => { X.beginPath(); for (let i = 2; i <= 16; i++) X.lineTo(...fp(dx, t0, i / 16)); X.stroke(); };
-    X.setLineDash([60, 96]); for (const [dx, t0, w, fa] of [[-9, 14, 6, 0], [11, 34, 5, 70], [-41, 84, 3.5, 30], [37, 126, 3.5, 110]]) { X.lineDashOffset = -(T * 105 + fa); X.strokeStyle = ha(P.vatten, 0.65); X.lineWidth = w; fall(dx, t0); }   // vattnet faller
-    X.setLineDash([]);
-    for (let i = 0; i < 5; i++) rund(fx + (i - 2) * 66 + 14 * Math.sin(T * 0.5 + i * 1.7), fb + 8 - 18 * (i % 2) - 6 * Math.sin(T * 0.4 + i), 86 + 22 * Math.sin(T * 0.35 + i * 2.1), '#FFFFFF', 0.85);   // skum och dis
-    [[-6, 0.22], [12, 0.46], [-14, 0.7], [-120, 1.04], [96, 1.03], [4, 0.93]].forEach(([dx, v], i) => stjarna(fx + dx, lerp(ft, fb, v), 13 + 5 * (i % 2), kl(Math.max(0, Math.sin(T * 2.1 + i * 1.9)) ** 3 + glimt * 0.6 * (0.6 + 0.4 * Math.sin(T * 5 + i)))));
+  const HYLLA = FALL[1] + 0.42 * (FALL[2] - FALL[1]);
+  // ett band: mittlinjen [x, y] och bredden vid t (0 uppe, 1 nere). Faller rakt först och böjer utåt
+  const BAND = [[0, 0, 0, FALL[1], HYLLA + 8, 30, 46], [0, 0, 1, HYLLA, FALL[2], 60, 100], [-34, -116, 1, HYLLA + 2, FALL[2], 16, 42], [32, 108, 1, HYLLA + 6, FALL[2], 14, 36]]
+    .map(([x0, x1, , y0, y1, w0, w1]) => t => [FALL[0] + lerp(x0, x1, t ** 1.4), lerp(y0, y1, t), lerp(w0, w1, Math.sqrt(t))]);
+  function vattenfall(T, glimt) { const [fx, , fb] = FALL; X.lineCap = 'round';
+    // dammen med ringar som sakta växer
+    X.fillStyle = bland(P.vatten, '#FFFFFF', 0.25); X.beginPath(); X.ellipse(fx, fb + 26, 250, 30, 0, 0, 2 * PI); X.fill();
+    for (let i = 0; i < 3; i++) { const u = (T * 0.16 + i / 3) % 1; X.strokeStyle = `rgba(255,255,255,${0.75 * Math.sin(PI * u)})`; X.lineWidth = 4; X.beginPath(); X.ellipse(fx, fb + 26, 90 + 150 * u, 9 + 19 * u, 0, 0, 2 * PI); X.stroke(); }
+    // banden: vitt, med en svag blå skugga längs högra kanten (solen kommer från vänster) och en ljus rygg
+    BAND.forEach((f, bi) => { const V = [], H = [], M = [];
+      for (let i = 0; i <= 14; i++) { const [x, y, w] = f(i / 14); V.push([x - w / 2, y]); H.push([x + w / 2, y]); M.push([x, y, w]); }
+      X.fillStyle = '#FFFFFF'; X.fill(bana([...V, ...[...H].reverse()])); X.beginPath(); X.arc(M[0][0], M[0][1], M[0][2] / 2, 0, 2 * PI); X.fill();
+      X.strokeStyle = ha(P.vatten, 0.75); X.lineWidth = M[7][2] * 0.2; X.beginPath(); M.forEach(([x, y, w], i) => i > 0 && X.lineTo(x + w * 0.36, y)); X.stroke();
+      // vattnet faller: långa mjuka strimmor som glider nedåt
+      X.setLineDash([54, 82]); [[-0.2, 0], [0.12, 61]].forEach(([s, fa], k) => { if (bi > 1 && k) return; X.lineDashOffset = -(T * (bi ? 120 : 96) + fa + bi * 37); X.strokeStyle = ha(P.vatten, 0.6); X.lineWidth = Math.max(3, M[7][2] * 0.09); X.beginPath(); M.forEach(([x, y, w], i) => i > 0 && X.lineTo(x + w * s, y)); X.stroke(); }); X.setLineDash([]); });
+    // skummet på hyllan och vid foten, och diset som stiger
+    for (let i = 0; i < 4; i++) rund(fx + (i - 1.5) * 30, HYLLA + 8 - 4 * Math.sin(T * 1.1 + i * 2), 44 + 5 * Math.sin(T * 0.9 + i), '#FFFFFF', 0.95);
+    for (let i = 0; i < 7; i++) rund(fx + (i - 3) * 56 + 10 * Math.sin(T * 0.5 + i * 1.7), fb + 2 - 16 * (i % 2) - 5 * Math.sin(T * 0.4 + i), 66 + 14 * Math.sin(T * 0.35 + i * 2.1), '#FFFFFF', 0.95);
+    rund(fx, fb - 40, 330, '#FFFFFF', 0.4 + 0.2 * glimt, 0.5);
+    // glittret: små stjärnor som tänds och släcks i fallet och i dammen
+    [[-4, 0.2], [8, 0.38], [-20, 0.62], [22, 0.78], [-96, 0.86], [92, 0.9], [-150, 1.06], [130, 1.05], [10, 1.07]].forEach(([dx, v], i) => stjarna(fx + dx, lerp(FALL[1], fb, v), 12 + 5 * (i % 2), kl(Math.max(0, Math.sin(T * 2.1 + i * 1.9)) ** 3 + glimt * 0.7 * (0.6 + 0.4 * Math.sin(T * 5 + i)))));
   }
-  // o: { x, y, s } i bild (utsikten) eller lagret p = 0,12. Ger [fallets x, fallets mitt y, bredden, dammens x, dammens y] i bild
+  // o: { x, y, s } i bild (utsikten) eller lagret BERG.p. Ger [fallets x, fallets mitt y, bredden, dammens x, dammens y] i bild
   function berg(T, glimt = 0, sk = 1, o = null) {
-    const l = lag(0.12), s = o ? o.s : BERG.b / BW * l.z * sk, x0 = (o ? o.x : l.X(BERG.x)) - BW / 2 * s, y0 = (o ? o.y : l.Y(BERG.y)) - BBAS * s;
-    rund(x0 + 690 * s, y0 + 430 * s, 1000 * s, bland(P.dis, '#FFFFFF', 0.5), 0.85 + 0.15 * glimt);   // ljuset bakom berget: den ljusaste punkten långt bort
+    const l = lag(BERG.p), s = o ? o.s : BERG.b / BW * l.z * sk, x0 = (o ? o.x : l.X(BERG.x)) - BW / 2 * s, y0 = (o ? o.y : l.Y(BERG.y)) - BBAS * s;
+    rund(x0 + 690 * s, y0 + 430 * s, 1000 * s, bland(P.dis, '#FFFFFF', 0.6), 0.9 + 0.1 * glimt); rund(x0 + 690 * s, y0 + 300 * s, 560 * s, '#FFFFFF', 0.7 + 0.2 * glimt);   // ljuset bakom berget: den ljusaste punkten långt bort
     X.drawImage(BERGB, x0, y0, BW * s, BH * s);
     X.save(); X.translate(x0, y0); X.scale(s, s); vattenfall(T, glimt); X.restore();
     return [x0 + FALL[0] * s, y0 + 560 * s, BW * s, x0 + FALL[0] * s, y0 + (FALL[2] + 24) * s];
@@ -195,17 +210,17 @@ export async function byggVarld(X, R, { spar }) {
       if (n === 'fram' && r2 > 0.62) { const b = SPR.blomma[Math.floor(r1 * 3)], bh = (70 + 60 * r3) * l.z; X.save(); X.translate(x + sw * 0.42, y); X.rotate(v * 1.6); X.drawImage(b, -bh * 0.2, -bh, bh * 0.4, bh); X.restore(); }   // några få blommor längst fram
     }
   }
-  function palmer(n, p, y0, h, steg, T) { const l = lag(p), cx = kam.x * p;
-    for (let i = Math.floor((cx - 960 / l.z - 500) / steg); i * steg < cx + 960 / l.z + 500; i++) { if (hash(i, 61 + h) < 0.42) continue;
-      const wx = i * steg + (hash(i, 62) - 0.5) * steg * 0.5, sp = SPR.palm[n][i & 1], hh = h * (0.8 + 0.45 * hash(i, 63)) * l.z;
-      X.save(); X.translate(l.X(wx), l.Y(y0)); X.rotate(0.012 * Math.sin(T * 0.7 + i)); X.drawImage(sp, -hh * 0.4, -hh, hh * 0.8, hh); X.restore(); } }
+  function palmer(n, p, y0, h, steg, T, fri) { const l = lag(p), cx = kam.x * p;
+    for (let i = Math.floor((cx - 960 / l.z - 500) / steg); i * steg < cx + 960 / l.z + 500; i++) { if (hash(i, 61 + h) < 0.3) continue;
+      const wx = i * steg + (hash(i, 62) - 0.5) * steg * 0.5; if (fri && Math.abs(l.X(wx) - fri) < 330 * l.z) continue; const sp = SPR.palm[n][i & 1], hh = h * (0.85 + 0.25 * hash(i, 63)) * l.z;
+      X.save(); X.translate(l.X(wx), l.Y(y0)); X.rotate(0.012 * Math.sin(T * 0.7 + i)); X.drawImage(sp, -hh * 0.21, -hh, hh * 0.42, hh); X.restore(); } }
 
   // ---- ljuset: solstrålar snett in från vänster, ljusfläckar på marken, frön i ljuset ----
   const STRALE = (() => { const c = duk(1300, 200), x = c.getContext('2d'); let g = x.createLinearGradient(0, 0, 0, 200); g.addColorStop(0, ha(P.sol, 0)); g.addColorStop(0.5, ha(P.sol, 1)); g.addColorStop(1, ha(P.sol, 0)); x.fillStyle = g; x.fillRect(0, 0, 1300, 200);
     g = x.createLinearGradient(0, 0, 1300, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.3, 'rgba(0,0,0,1)'); g.addColorStop(0.7, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalCompositeOperation = 'destination-in'; x.fillStyle = g; x.fillRect(0, 0, 1300, 200); return c; })();
   function stralar(T, styrka = 1) { const l = lag(0.6); X.save(); X.globalCompositeOperation = 'screen';
     for (let i = Math.floor((kam.x * 0.6 - 1700) / 620); i * 620 < kam.x * 0.6 + 1700; i++) { if (hash(i, 71) < 0.3) continue; const wx = i * 620 + 240 * hash(i, 72), w = (90 + 110 * hash(i, 73)) * l.z;
-      X.save(); X.translate(l.X(wx), l.Y(820)); X.rotate(0.5); X.globalAlpha = 0.16 * styrka * P.stral * (0.75 + 0.25 * Math.sin(T * 0.45 + i * 2.3)); X.drawImage(STRALE, -1300 * l.z, -w / 2, 1300 * l.z, w); X.restore(); }
+      X.save(); X.translate(l.X(wx), l.Y(820)); X.rotate(0.5); X.globalAlpha = 0.27 * styrka * P.stral * (0.75 + 0.25 * Math.sin(T * 0.45 + i * 2.3)); X.drawImage(STRALE, -1300 * l.z, -w / 2, 1300 * l.z, w); X.restore(); }
     X.restore(); }
   function mark(T) { const l = lag(1), y = l.Y(G - 70), g = X.createLinearGradient(0, y, 0, y + 340 * l.z); g.addColorStop(0, P.mark[0]); g.addColorStop(1, P.mark[1]); X.fillStyle = g;
     X.beginPath(); X.moveTo(-20, 1100); for (let sx = -20; sx <= 1948; sx += 28) X.lineTo(sx, l.Y(G - 46 - 26 * brus(((sx - 960) / l.z + kam.x) / 620, 74))); X.lineTo(1948, 1100); X.closePath(); X.fill();
@@ -217,9 +232,9 @@ export async function byggVarld(X, R, { spar }) {
 
   // ---- skuggor: en lång mjuk slagskugga åt höger (låg sol från vänster), en kontaktskugga under kroppen och en under varje fot ----
   function skugga(x, h, { lyft = 0, y = G, fotter = [], bred = 1 } = {}) { const l = lag(1), k = 1 - 0.4 * kl(lyft / 70), sx = l.X(x), sy = l.Y(y + 6), hz = h * l.z;
-    rund(sx + 0.36 * hz * bred, sy + 0.012 * hz, 0.85 * hz * k * bred, P.skugga, 0.36 * k, 0.085);
-    rund(sx, sy, 0.42 * hz * k * bred, P.skugga, 0.42 * k, 0.12);
-    if (lyft < 4) for (const fx of fotter) rund(l.X(x + fx), sy - 0.004 * hz, 0.09 * hz, P.skugga, 0.62, 0.3); }
+    rund(sx + 0.36 * hz * bred, sy + 0.012 * hz, 0.85 * hz * k * bred, P.skugga, 0.5 * k, 0.085);
+    rund(sx, sy, 0.42 * hz * k * bred, P.skugga, 0.55 * k, 0.12);
+    if (lyft < 4) for (const fx of fotter) rund(l.X(x + fx), sy - 0.012 * hz, 0.095 * hz, P.skugga, 0.8, 0.3); }
   // förgrunden: stora oskarpa blad nära kameran. Rotade under bildkanten, rör sig 1,5 gånger kameran i sidled. o.dx flyttar dem (per rad), o.h höjden
   function forgrund(T, o = {}) { const zp = Math.sqrt(kam.z), S = 1840, cx = kam.x * 1.5 + (o.dx || 0);
     for (let i = Math.floor((cx - 960 / zp - 800) / S); i * S < cx + 960 / zp + 800; i++) { const sp = SPR.sudd[((i % 3) + 3) % 3], h = (o.h || 1) * (420 + 200 * hash(i, 92)) * P.ram * zp, w = h * sp.width / sp.height;
@@ -234,13 +249,15 @@ export async function byggVarld(X, R, { spar }) {
   function bakgrund(T, s = {}) {
     const hog = s.orm === 'hog', gles = s.orm === 'gles';
     himmel(T); kulle(0.09, 668, 170, 560, P.fjall, 3);
-    const B = berg(T, s.glimtBerg || 0, gles ? 1.25 : 1); disband(B[4] + 6, 120, 0.75);
+    const B = berg(T, s.glimtBerg || 0, gles ? 1.25 : 1); disband(B[4] + 6, 110, 0.5);
     kulle(0.16, 706, 96, 780, P.kulle[0], 11); kulle(0.24, 748, 74, 560, P.kulle[1], 13);
-    { const l = lag(0.24); back(B, B[3] - 330 * l.z, l.Y(800)); }
-    palmer('fjarr', 0.34, 770, 300, 900, T);
-    const t1 = band('fjarr'); rad('fjarr', T, { h: hog ? 280 : undefined }); disband(t1 + 26, 110, 0.26);
-    palmer('mitt', 0.56, 838, 520, 1250, T);
-    const t2 = band('mitt'); rad('mitt', T, { h: hog ? 420 : gles ? 210 : undefined, glanta: hog ? 0.12 : gles ? 0.5 : undefined }); disband(t2 + 30, 90, 0.1);
+    // gläntan framför fallet: inget gräs skymmer foten, och bäcken rinner genom den ner mot ängen (vägen ögat följer)
+    const hal = (n, a, b) => { const L = LAGER[n], l = lag(L.p); return hog ? null : [[(B[3] + a * l.z - 960) / l.z + kam.x * L.p, (B[3] + b * l.z - 960) / l.z + kam.x * L.p]]; };
+    palmer('fjarr', 0.34, 770, 500, 620, T, B[3]);
+    const t1 = band('fjarr'); if (!hog) back(B, B[3] - 150 * kam.z ** 0.5, lag(0.68).Y(826), 60 * kam.z ** 0.5);
+    rad('fjarr', T, { h: hog ? 280 : undefined, hal: hal('fjarr', -250, 190) }); disband(t1 + 26, 110, 0.26);
+    palmer('mitt', 0.56, 838, 720, 800, T, B[3] - 120);
+    const t2 = band('mitt'); rad('mitt', T, { h: hog ? 420 : gles ? 230 : undefined, glanta: hog ? 0.12 : gles ? 0.42 : undefined, hal: hal('mitt', -430, 150) }); disband(t2 + 30, 90, 0.1);
     stralar(T, hog ? 1.2 : 1); mark(T); return B;
   }
 
@@ -269,7 +286,7 @@ export async function byggVarld(X, R, { spar }) {
         const orm = SPR.orm[n], sp = orm && hash(i, 140 + ri) < P.orm ? orm[i & 1] : SPR[n][Math.floor(hash(i, 150 + ri) * SPR[n].length)], h = hb * (0.6 + 0.75 * n1);
         X.save(); X.translate(x, y + 10 * s); X.rotate(0.028 * Math.sin(T * 0.9 + x / 240 + ri)); X.drawImage(sp, -h * 0.45, -h, h * 0.9, h); X.restore(); }
       if (ri === 2 || ri === 4) disband(y + 30, 70, ri === 2 ? 0.34 : 0.16);
-      if (ri === 3) for (const [px, ph] of [[430, 250], [1700, 300]]) X.drawImage(SPR.palm.mitt[px > 1000 ? 1 : 0], px - ph * 0.4, y - ph, ph * 0.8, ph);   // två stora palmer
+      if (ri === 3) for (const [px, ph] of [[430, 560], [1700, 680]]) X.drawImage(SPR.palm.mitt[px > 1000 ? 1 : 0], px - ph * 0.21, y - ph, ph * 0.42, ph);   // två stora palmer
       if (ri === 5 && o.stig) { for (const sp of SPAR) { const w = spar.width * sp.s * (sp.stor ? 1 : 0.65), h = w * spar.height / spar.width; X.globalAlpha = 0.9; X.drawImage(spar, sp.x - w / 2, sp.y - h / 2, w, h); X.globalAlpha = 1;
         if (o.glimtSpar !== undefined) glimt(sp.x, sp.y, 120 * sp.s / 0.1, (1 - mjuk((o.glimtSpar - sp.u * 1.1 - 0.35) / 0.12)) * mjuk((o.glimtSpar - sp.u * 1.1) / 0.12)); } }
     });

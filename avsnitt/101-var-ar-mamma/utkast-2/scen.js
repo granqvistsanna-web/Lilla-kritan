@@ -1,7 +1,7 @@
 // 101 Var är mamma? – utkast 2 (2026-12-19): samma berättelse, repliker, tider och ljud som utkast 1 (../storyboard/rader.mjs, läses bara).
 // Bara bilden är ny: världen ritas av varld.js (ljus, djup, berg, himmel, gräs i lager). Här ligger figurerna, sakerna, kritan, kartan, kameran och raderna.
 // Varje rad har en funktion ROW[id](u) som ger läget u sekunder in i raden; bild(T) ritar det. ?r=a|b|c väljer riktning, ?q=0.5 halv storlek.
-// Figurerna byts på ett ställe: blocket "figurerna" (ladda, FIG, H, FOTTER) och ritaFig/motljus. Resten av scenen vet bara namn, plats och pose.
+// Figurerna byts på ett ställe: blocket "figurerna" (ladda, FIG, H, FOTTER, hjalte) och RITARE/iBild. Resten av scenen vet bara namn, plats och pose.
 import { ladda, figur, rita, huvudPos, HOJD, FOT } from '../utkast-1/dino-docka.js';
 import { RADER } from '../storyboard/rader.mjs';
 import { byggVarld, kam, lag, G, duk } from './varld.js';
@@ -34,6 +34,30 @@ const FIG = {
   tri: figur({ hue: 24, matt: 0.95, ljus: 0.02, horn: true, fro: 1.7 }),
 };
 const H = { dinon: 330, mamma: 520, s1: 225, s2: 215, s3: 220, tri: 430 };
+// Hjälten ur den delade riggen (dino-docka.js: sitta, uttryck, gång; framvyn dino-fram.js när huvudet vrids mot oss).
+// Familjen och triceratopsen är kvar i den färgade kopian (./dino-docka.js). Radernas pose-fält översätts här.
+const RIGG = '/assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/';
+const [DOCKA, FRAMVY] = await Promise.all([DinoDocka.ladda(RIGG), DinoFram.ladda(RIGG + 'framvy/')]);
+const { blanda: bl, pose: dp, POSER, ss: dss } = DinoDocka, STEG = 34 / (0.6 * 0.95);
+function hjalte(ctx, p, T, x, y, h, spegel) {
+  const k = h / HOJD, amp = Math.min(1, Math.abs(p.v || 0) / (STEG * k));
+  let st = amp > 0.02 ? bl(dp('sta', T), dp('ga', T * Math.max(1, Math.abs(p.v || 0) / (STEG * k))), amp) : dp('sta', T);
+  if (p.sank) st = bl(st, POSER.hukaHopp, Math.min(1, p.sank / 0.3));            // gunga i knäna inför ett hopp
+  if (p.sitta) { st = bl(st, POSER.sitta, p.sitta); st.vik = dss(0.35, 0.9, p.sitta); }
+  st.huvud += (p.huvud || 0) + (p.nick ? 7 * p.nick * Math.sin(T * 2 * PI / 0.6) : 0) + (p.skaka ? 5 * p.skaka * Math.sin(T * 2 * PI / 0.36) : 0);
+  st.svans += p.svans || 0; st.rop = p.rop || 0; st.mun = p.tugg ? p.tugg * Math.max(0, Math.sin(T * 2 * PI / 0.5)) : 0;
+  if (p.blick) { st.titt = 4 * p.blick[0]; st.tittY = 5 * p.blick[1]; }
+  st.uttryck = p.mun === 'ledsen' ? 'ledsen' : (p.stora || 0) > 0.5 ? 'kawaii' : 'lugn';
+  if (p.mun === 'glad') { st.skratt = 0.45; st.kind = 0.5; }
+  const fram = kl(((p.vrid || 0) - 0.35) / 0.3);                                   // vrid 0–1: tonar över till framvyn
+  ctx.save(); ctx.translate(x, y - (p.skutt || 0)); ctx.rotate((p.lut || 0) * PI / 180);
+  if (fram < 1) { ctx.save(); ctx.globalAlpha = 1 - fram; ctx.scale(spegel ? -k : k, k); ctx.translate(-FOT[0], -FOT[1]);
+    const info = DOCKA.rita(ctx, st, { markskugga: false, t: T });
+    if (p.blad) { const [mx, my] = info.mun; ctx.translate(mx, my); ctx.rotate(info.munVinkel - 0.5); ctx.fillStyle = '#5BA64E'; ctx.strokeStyle = '#3A7A38'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-40, -22, -86, -6); ctx.quadraticCurveTo(-42, 10, 0, 0); ctx.fill(); ctx.stroke(); }
+    ctx.restore(); }
+  if (fram > 0) { const kf_ = h / 650; ctx.globalAlpha = fram; ctx.scale(kf_, kf_); ctx.translate(-DinoFram.FOT[0], -DinoFram.FOT[1]); FRAMVY.rita(ctx, T, { ga: 0, markskugga: false }); }
+  ctx.restore();
 const FOTTER = [-133, -48, 56, 122].map(v => v / HOJD);   // fötternas x från figurens mitt, delat med höjden (dockan tittar åt vänster)
 
 // ---- sakerna ----
@@ -48,25 +72,48 @@ const KRITA_DATA = await dataURL(KRITAN.BILD), BLD_DATA = { 'sten-liten': await 
 await document.fonts.load('700 100px Fredoka');
 
 // ---- världen (varld.js) ----
-const V = await byggVarld(X, ARG.get('r') || 'a', { spar: BLD.spar });
+const V = await byggVarld(X, ARG.get('r') || 'c', { spar: BLD.spar });   // c = Dis och motljus (Sanna valde 3, 19/12)
 
 // ---- figurer, saker och skuggor i huvudlagret ----
-// motljuset: en smal varm ljuskant på den sida av figuren som vetter mot solen (uppe till vänster), innanför den vita kanten. Läser dockans mask (buf.M) efter rita()
-const RIM = duk(8, 8);
-function motljus(fig, pose, x, y, h, spegel) {
-  const k = h / HOJD, pad = Math.ceil(Math.max(2, 8 * k) + 4), W = Math.ceil(820 * k) + 2 * pad, Hh = Math.ceil(740 * k) + 2 * pad, d = Math.max(2, 0.016 * h);
-  if (RIM.width < W || RIM.height < Hh) { RIM.width = Math.max(RIM.width, W); RIM.height = Math.max(RIM.height, Hh); }
-  const r = RIM.getContext('2d'); r.globalCompositeOperation = 'source-over'; r.clearRect(0, 0, RIM.width, RIM.height); r.drawImage(fig.buf.M, 0, 0);
-  r.globalCompositeOperation = 'destination-out'; r.drawImage(fig.buf.M, (spegel ? -0.85 : 0.85) * d, 0.52 * d);
-  r.globalCompositeOperation = 'source-in'; r.fillStyle = '#FFF4D2'; r.fillRect(0, 0, RIM.width, RIM.height);
-  X.save(); X.translate(x, y - (pose.skutt || 0)); X.rotate((pose.lut || 0) * PI / 180); if (spegel) X.scale(-1, 1);
-  X.globalAlpha = 0.5; X.filter = `blur(${(d * 0.2 * Q).toFixed(1)}px)`; X.drawImage(RIM, 0, 0, W, Hh, -(FOT[0] - 280) * k - pad, -FOT[1] * k - pad, W, Hh); X.restore();
+// Varje figur ritas först ensam och utan kant i en buffert. Sedan får alla samma sak, vilken docka de än kommer ur:
+// en tunn pappersvit kant med kritkorn (1,2 px + 0,5 % av höjden i bild; Sanna 19/12: mindre klistermärke), ljus från solen uppe till vänster
+// (varm ljuskant och varm kant mot solen, svalare på andra sidan, ett svagt sken bakom) och svag line boil (2,5 px i bild).
+// Byta figur = byta rad i RITARE: en funktion (c, pose, T, x, y, h, spegel) som ritar figuren i c med fötterna i (x, y) och höjden h.
+const TOM = duk(4, 4).getContext('2d');
+const docka = n => (c, pose, T, x, y, h, spegel) => { const f = FIG[n], k = h / HOJD, pad = Math.ceil(Math.max(2, 8 * k) + 4), W = Math.ceil(820 * k) + 2 * pad, Hh = Math.ceil(740 * k) + 2 * pad;
+  rita(TOM, f, pose, T, 0, 0, h, spegel);   // dockan ritar sig i sin egen buffert (buf.F, utan kant)
+  c.save(); c.translate(x, y - (pose.skutt || 0)); c.rotate((pose.lut || 0) * PI / 180); if (spegel) c.scale(-1, 1); c.drawImage(f.buf.F, 0, 0, W, Hh, -(FOT[0] - 280) * k - pad, -FOT[1] * k - pad, W, Hh); c.restore(); };
+const RITARE = { dinon: hjalte, mamma: docka('mamma'), s1: docka('s1'), s2: docka('s2'), s3: docka('s3'), tri: docka('tri') };
+const [FB, RB, EB] = [0, 1, 2].map(() => duk(CV.width, CV.height)), [fb, rb, eb] = [FB, RB, EB].map(c => c.getContext('2d'));
+const KORN = (() => { const c = duk(256, 256), x = c.getContext('2d'); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;   // kritkorn: korta sneda streck, samma varje gång
+  x.lineCap = 'round'; for (let i = 0; i < 2600; i++) { const a = r() * 256, b = r() * 256, l = 1 + 5 * r() * r(); x.strokeStyle = `rgba(0,0,0,${0.25 + 0.75 * r()})`; x.lineWidth = 0.7 + 1.1 * r(); x.beginPath(); x.moveTo(a, b); x.lineTo(a + l, b - l * 0.7); x.stroke(); }
+  return X.createPattern(c, 'repeat'); })();
+const BOIL = { brus: document.querySelector('#boil feTurbulence'), flytt: document.querySelector('#boil feDisplacementMap') };
+function iBild(rita_, x, y, h) {   // x, y = fötterna och h = höjden i bild (1920 × 1080)
+  const bx = Math.max(0, Math.floor((x - 1.15 * h) * Q)), by = Math.max(0, Math.floor((y - 1.7 * h) * Q)), bw = Math.min(CV.width, Math.ceil((x + 1.15 * h) * Q)) - bx, bh = Math.min(CV.height, Math.ceil((y + 0.3 * h) * Q)) - by;
+  if (bw <= 0 || bh <= 0) return; const R = [bx, by, bw, bh], kant = (1.2 + 0.005 * h) * Q, d = Math.max(2, 0.02 * h) * Q, P = V.P;
+  for (const c of [fb, rb, eb]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.filter = 'none'; c.clearRect(0, 0, CV.width, CV.height); }
+  fb.save(); fb.setTransform(Q, 0, 0, Q, 0, 0); rita_(fb); fb.restore(); fb.setTransform(1, 0, 0, 1, 0, 0);
+  const sol = c => c.createLinearGradient((x - 0.5 * h) * Q, (y - 1.0 * h) * Q, (x + 0.55 * h) * Q, (y - 0.05 * h) * Q);
+  // skuggsidan: figuren blir en aning mörkare och svalare bort från solen
+  let g = sol(fb); g.addColorStop(0.4, 'rgba(60,70,110,0)'); g.addColorStop(1, 'rgba(60,70,110,0.17)'); fb.globalCompositeOperation = 'source-atop'; fb.fillStyle = g; fb.fillRect(...R);
+  // ljuskanten: den smala rand av figuren som vetter mot solen
+  eb.drawImage(FB, ...R, ...R); eb.globalCompositeOperation = 'destination-out'; eb.drawImage(FB, ...R, bx + 0.85 * d, by + 0.5 * d, bw, bh); eb.globalCompositeOperation = 'source-in'; eb.fillStyle = '#FFF1C4'; eb.fillRect(...R);
+  fb.globalAlpha = 0.6 * P.motljus; fb.filter = `blur(${(d * 0.22).toFixed(1)}px)`; fb.drawImage(EB, ...R, ...R); fb.filter = 'none'; fb.globalAlpha = 1;
+  // kanten: tunn och pappersvit, varm mot solen och sval i skuggan, med kritkorn som följer figuren
+  for (let a = 0; a < 16; a++) rb.drawImage(FB, ...R, bx + kant * Math.cos(a * PI / 8), by + kant * Math.sin(a * PI / 8), bw, bh);
+  g = sol(rb); g.addColorStop(0, '#FFF2D2'); g.addColorStop(0.5, '#FAF6EC'); g.addColorStop(1, '#DCDDE4'); rb.globalCompositeOperation = 'source-in'; rb.fillStyle = g; rb.fillRect(...R);
+  KORN.setTransform(new DOMMatrix().translate(x * Q, y * Q).scale(Q * 1.6)); rb.globalCompositeOperation = 'destination-out'; rb.globalAlpha = 0.55; rb.fillStyle = KORN; rb.fillRect(...R); rb.globalAlpha = 1;
+  rb.globalCompositeOperation = 'source-over'; rb.drawImage(FB, ...R, ...R);
+  X.save(); X.setTransform(1, 0, 0, 1, 0, 0);
+  X.globalAlpha = 0.9 * P.motljus; X.filter = `blur(${(0.035 * h * Q).toFixed(1)}px)`; X.drawImage(EB, ...R, bx - 0.9 * d, by - 0.5 * d, bw, bh);   // skenet bakom, på solsidan
+  X.globalAlpha = 1; X.filter = 'url(#boil)'; X.drawImage(RB, ...R, ...R); X.restore();
 }
 const paMark = f => (f.y ?? G) >= G - 1 && !f.ingenSkugga;
 const skuggaFig = f => { const h = f.h || H[f.f]; if (paMark(f)) V.skugga(f.x, h, { lyft: f.pose?.skutt || 0, fotter: FOTTER.map(v => v * h * (f.spegel ? -1 : 1)) }); };
 function ritaFig(f, T) {
   const l = lag(1), h = (f.h || H[f.f]) * l.z, x = l.X(f.x), y = l.Y(f.y ?? G), pose = f.pose || {};
-  rita(X, FIG[f.f], pose, T, x, y, h, !!f.spegel); motljus(FIG[f.f], pose, x, y, h, !!f.spegel);
+  iBild(c => RITARE[f.f](c, pose, T, x, y, h, !!f.spegel), x, y, h);
 }
 function ritaSten(n, s, T) {   // s = { x, f (fyllnad 0–1), d } – fylls inifrån när kritan ritat konturen
   const l = lag(1), b = BLD[n], h = STEN[n].h * l.z * (b.height / (b.height - 30)), w = h * b.width / b.height, x = l.X(s.x), y = l.Y(G + 6);
@@ -169,7 +216,7 @@ const dino = (x, pose = {}, o = {}) => ({ id: 'dinon', f: 'dinon', x, spegel: tr
 const tri = (x, pose = {}, o = {}) => ({ id: 'tri', f: 'tri', x, spegel: false, d: 0, pose, ...o });
 const DX = 360, DX2 = 520, TX = 1000, TXS = 1300;   // dinons och triceratopsens platser i ängen
 const STENTOPP = n => G - 0.86 * STEN[n].h;
-const KAM41 = u => ({ x: kf(u, [[1.4, 2960], [7.5, 3040]]), y: 620, z: kf(u, [[1.4, 1.27], [7.5, 1.36]]) });
+const KAM41 = u => ({ x: kf(u, [[1.4, 3030], [7.5, 3100]]), y: 620, z: kf(u, [[1.4, 1.27], [7.5, 1.36]]) });
 const ROW = {
   '01': u => ({ cam: { x: 760, y: kf(u, [[3.2, -1150], [8.7, 540]]), z: 1 }, titel: u, orm: 'lag', fig: familj(START['01'] + u) }),
   '02': u => ({ cam: { x: 760, y: 540, z: 1 }, blad: kf(u, [[0, 0], [1.4, 1]]), orm: 'lag', fig: familj(START['02'] + u) }),
@@ -224,12 +271,12 @@ const ROW = {
     tri(TX, { huvud: kf(u, [[p, 3], [p + 0.6, 24], [p + 1.3, 14]]), skaka: hall(u, p + 1.4, p + 2.3, 0.1), skutt: 14 * hall(u, p, p + 1.4, 0.4), blick: [0, -1] })] }; },
   '24': u => ({ cam: { x: 760, y: 610, z: 1.22 }, orm: 'hog', fig: [dino(440, { huvud: 8 }), tri(TX, { huvud: kf(u, [[0, 24], [0.6, -4]]), skutt: kf(u, [[0, 14], [0.6, 0]]) })] }),
   '25': u => ({ cam: { x: kf(u, [[1.0, 740], [2.8, 560]]), y: kf(u, [[1.0, 640], [2.8, 760]]), z: kf(u, [[1.0, 1.22], [2.8, 2.1]]) }, orm: 'hog',
-    fig: [dino(440, { huvud: kf(u, [[0.3, 8], [1.0, -10]]), sank: kf(u, [[0.6, 0], [1.6, 1]]), mun: u > 0.2 ? 'ledsen' : 'le', blick: [0.3, 1] }), tri(TX, { huvud: -4 })] }),
+    fig: [dino(440, { huvud: kf(u, [[0.3, 8], [1.0, -10]]), sitta: kf(u, [[0.6, 0], [1.6, 1]]), mun: u > 0.2 ? 'ledsen' : 'le', blick: [0.3, 1] }), tri(TX, { huvud: -4 })] }),
   '26': u => ({ cam: { x: 740, y: 680, z: 1.4 }, orm: 'hog',
-    fig: [dino(440, { huvud: kf(u, [[0.9, -10], [1.5, 8]]), sank: kf(u, [[0.9, 1], [1.6, 0.7]]), mun: u > 1.2 ? 'le' : 'ledsen', blick: [0.6, -0.5] }),
+    fig: [dino(440, { huvud: kf(u, [[0.9, -10], [1.5, 8]]), sitta: kf(u, [[0.9, 1], [1.6, 0.85]]), mun: u > 1.2 ? 'le' : 'ledsen', blick: [0.6, -0.5] }),
       tri(kf(u, [[0, TX], [0.7, 950]]) - 18 * bump(u, 0.8, 0.6), { huvud: kf(u, [[0.5, 0], [0.8, -12], [1.6, -12], [2.1, 0]]), mun: 'glad' }, { d: 0 })] }),
   '27': u => { const K = teckningsTid(u, 0.2, 3.4, 7.1); return { cam: { x: 660, y: 720, z: 1.4 }, orm: 'hog',
-    fig: [dino(440, { sank: kf(u, [[0.2, 0.7], [1.0, 0]]), huvud: 4, blick: [1, 0.6], stora: hall(u, 5.5, 9) }), tri(kf(u, [[0.2, 950], [1.8, TXS]]), { huvud: 0, blick: [-1, 0.5] })],
+    fig: [dino(440, { sitta: kf(u, [[0.2, 0.85], [1.0, 0]]), huvud: 4, blick: [1, 0.6], stora: hall(u, 5.5, 9) }), tri(kf(u, [[0.2, 950], [1.8, TXS]]), { huvud: 0, blick: [-1, 0.5] })],
     sten: { liten: { x: STEN.liten.x, f: K.f, k: K.k } }, kritanSten: { n: 'liten', ...K, u } }; },
   '28': u => ({ cam: { x: 660, y: 720, z: 1.4 }, orm: 'hog', sten: { liten: { x: STEN.liten.x } }, glimtar: [[...varld([STEN.liten.x, G - 30]), 90, hall(u, 0, 0.8, 0.15)]],
     fig: [tri(TXS, { huvud: 0 }), dino(kf(u, [[1.0, 440], [1.8, STEN.liten.x]]), { huvud: kf(u, [[1.8, 4], [2.3, 14]]), stora: hall(u, 2.6, 9), lut: 4 * Math.sin((u - 1.8) * 9) * hall(u, 1.8, 3.6, 0.2), mun: u > 2.7 ? 'le' : 'le' },
@@ -277,8 +324,9 @@ const FGDX = {}; for (const r of RADER) { const c = ROW[r.id](r.d / 2).cam; if (
 window.bild = async T => {
   const { r, u, s } = lage(T), s2 = ROW[r.id](u + 0.04);
   X.setTransform(Q, 0, 0, Q, 0, 0);
+  BOIL.brus.setAttribute('seed', 1 + Math.floor(T * 6) % 89); BOIL.brus.setAttribute('baseFrequency', 0.022 / Q); BOIL.flytt.setAttribute('scale', 2.5 / 1 * Q);
   if (s.utsikt) { V.utsikt(s.utsikt, T);
-    if (s.utsikt.dino) { const p = s.utsikt.dino; rita(X, FIG.dinon, p.pose || {}, T, p.x, p.y, p.h, true); motljus(FIG.dinon, p.pose || {}, p.x, p.y, p.h, true); }
+    if (s.utsikt.dino) { const p = s.utsikt.dino; iBild(c => hjalte(c, p.pose || {}, T, p.x, p.y, p.h, true), p.x, p.y, p.h); }
     V.fron(T); return yta(s, T, r, u); }
   Object.assign(kam, s.cam);
   V.bakgrund(T, s);
