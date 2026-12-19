@@ -160,6 +160,8 @@ pub struct Dino {
     mamma: Mamma,
     /// effektljuden på tidslinjen (fotsteg, kritan, stenen, tuggan, glädjen)
     pub ljud: Vec<kritan::ljud::Ljud>,
+    /// grästuvor i förgrunden (punkt på marken, höjd i m, frö): framför fötterna, så dinorna står i ängen och inte på den
+    tuvor: Vec<(Vec3, f32, u32)>,
     renderer: Renderer,
 }
 
@@ -208,7 +210,7 @@ impl Dino {
         let bakta = (vm(&farg, "rearToe.L") + vm(&farg, "rearToe.R")) * 0.5 - vec3(0., vila_y, 0.);
         let mut d = Self { farg, mask: Scene::new(), rot: inst.root, vila_y, ben, huvud_vila, gang, bakta, ogon, nos, tar, bak_plant: [[f32::NAN; 3]; 2], kinder, prickar, mun, huvud, s,
             sten: vec![], sten_c: Vec3::ZERO, sten_ry: 0., sten_spricka: vec![], sten_drag: vec![], sten_ruta: [0.; 4], sten_skal: vec![],
-            sten_mitt: [0.; 2], sten_radie: 0., frukt: Vec3::ZERO, ans, mamma: Mamma::ny(), ljud: vec![], renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) };
+            sten_mitt: [0.; 2], sten_radie: 0., frukt: Vec3::ZERO, ans, mamma: Mamma::ny(), ljud: vec![], tuvor: vec![], renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) };
 
         // bakfötternas platser: där vilobenen står vid de tiderna
         let mut plant = [[0f32; 3]; 2];
@@ -303,6 +305,16 @@ impl Dino {
         }
 
         d.ljud = d.ljudet();
+        // tuvorna: närmare kameran (−x) än tårna. Barnet: vid starten, framför bak- och framfötterna där det stannar och framför stenen;
+        // mamman: framför framfötterna (mätta i hennes pose)
+        let mut tuvor = vec![(vec3(-0.4, 0., -0.15), 0.2, 1), (vec3(-0.34, 0., 0.48), 0.18, 2), (vec3(-0.33, 0., 1.0), 0.19, 3), (vec3(-0.55, 0., 1.45), 0.21, 4)];
+        let mut ms = d.mamma.farg.clone();
+        d.mamma.posera(&mut ms, 8.);
+        for (i, (id, _)) in d.mamma.tar.iter().take(2).enumerate() {
+            let w = ms.world_matrix(*id).w_axis;
+            tuvor.push((vec3(w.x - 0.35, 0., w.z + 0.05 - 0.1 * i as f32), 0.3, 5 + i as u32));
+        }
+        d.tuvor = tuvor;
 
         // ljusmasken: samma scen, vit matt yta, inget skal, ett huvudljus snett uppifrån framifrån och lite fyllnadsljus
         let mut mask = d.farg.clone();
@@ -513,7 +525,8 @@ impl Dino {
         let zc = P as f32 - 0.1;
         // vidare än förut, så att den stora mamman får plats; närbilden i slutet rymmer båda huvudena
         let pos = vec3(-7.9, 1.6, zc + 0.55).lerp(vec3(-5.6, 1.45, P as f32 + 1.5), u as f32);
-        let mot = vec3(0., 1.48, zc + 0.55).lerp(vec3(0., 1.35, P as f32 + 0.68), u as f32);
+        // siktar högre än figurerna, så att fötterna och stammen hamnar på den ljusa marken framför ängens buskrad (buskarnas fot y ≈ 895)
+        let mot = vec3(0., 1.74, zc + 0.55).lerp(vec3(0., 1.5, P as f32 + 0.68), u as f32);
         Camera::perspective(30.).position(pos).look_at(mot).clip(0.05, 60.)
     }
 }
@@ -578,7 +591,7 @@ const MAMMA_S: f32 = 2.57;
 /// i trädets djup (x), så att fötterna står på samma mark som stammen; till höger om stammen (z)
 const MAMMA_POS: [f32; 2] = [0.75, 5.7];
 /// vridning kring y: vänd mot trädet (−z) och lite mot kameran
-const MAMMA_VRID: f32 = -2.4;
+const MAMMA_VRID: f32 = -2.55;
 const MAMMA_KONTUR: u32 = 0x5E3A86;
 /// halsens ben nerifrån och upp
 const MAMMA_HALS: [&str; 5] = ["neck_01", "neck_02", "neck1", "neck2", "neck_05"];
@@ -916,17 +929,30 @@ impl Dino {
         let stam = format!("M{} C{} {} {} L{} C{} {} {} Z", pt(s(-0.2, -0.02)), pt(s(-0.13, 0.7)), pt(s(-0.08, 1.6)), pt(s(-0.12, 2.35)),
             pt(s(0.12, 2.35)), pt(s(0.1, 1.6)), pt(s(0.15, 0.7)), pt(s(0.21, -0.02)));
         let rot = format!("M{} Q{} {} Q{} {} Z", pt(s(-0.2, -0.02)), pt(s(-0.32, -0.06)), pt(s(-0.36, -0.04)), pt(s(0.0, 0.08)), pt(s(0.36, -0.04)));
-        // kronan: mjuka klot, mörkast nederst
+        // kronan i ängens stil: platta lövklungor med bucklig kant i tre av ängens teal-toner (mörkast nederst), ingen glans;
+        // en mjuk mörkare teal-kant runt hela kronan (klungorna ritas först breda i kantfärgen, sedan fyllda ovanpå), kornet som ängen
         let klot = [(-0.75, 2.45, 0.62, 0), (0.7, 2.5, 0.6, 0), (-0.25, 2.3, 0.55, 0), (0.25, 2.35, 0.55, 0), (-0.5, 3.0, 0.68, 1), (0.45, 3.05, 0.7, 1), (0.0, 3.45, 0.72, 2)];
-        let mut krona: Vec<Svgr<'a>> = vec![];
-        for (u, v, r, lager) in klot {
+        let klunga = |u: f64, v: f64, r: f64, fro: usize| {
+            let n = 9;
             let c = s(u, v);
-            let fill = ["url(#lovmork)", "url(#lov)", "url(#lovljus)"][lager];
-            krona.push(fframes::svgr!(<circle cx={c[0]} cy={c[1]} r={r * k} fill={fill} />));
-            // ett ljusare blad-drag i varje klot
-            let (a, m, e) = (s(u - 0.35 * r, v + 0.1 * r), s(u, v + 0.45 * r), s(u + 0.35 * r, v + 0.15 * r));
-            let d = format!("M{} Q{} {}", pt(a), pt(m), pt(e));
-            krona.push(fframes::svgr!(<path d={d} fill="none" stroke="#9AD3B6" stroke-width={0.035 * k} stroke-linecap="round" opacity="0.55" />));
+            let mut d = String::new();
+            for i in 0..=n {
+                let a = TAU * i as f64 / n as f64 + 0.4 * fro as f64;
+                let rr = r * k * (0.9 + 0.04 * ((fro * 7 + i * 3) % 5) as f64 / 4.);
+                let p = [c[0] + rr * a.cos(), c[1] + rr * a.sin()];
+                if i == 0 { d += &format!("M{}", pt(p)); } else {
+                    let am = a - 0.5 * TAU / n as f64;
+                    let q = [c[0] + 1.16 * rr * am.cos(), c[1] + 1.16 * rr * am.sin()];
+                    d += &format!(" Q{} {}", pt(q), pt(p));
+                }
+            }
+            d + " Z"
+        };
+        let kant: Vec<Svgr<'a>> = klot.iter().enumerate().map(|(i, &(u, v, r, _))| fframes::svgr!(<path d={klunga(u, v, r, i)} fill="#22604F" stroke="#22604F" stroke-width={0.09 * k} stroke-linejoin="round" />)).collect();
+        let mut krona: Vec<Svgr<'a>> = vec![fframes::svgr!(<g filter="url(#kantmjuk)" opacity="0.85">{kant}</g>)];
+        for (i, &(u, v, r, lager)) in klot.iter().enumerate() {
+            let fill = ["#2D7A66", "#3F917A", "#55A58B"][lager];
+            krona.push(fframes::svgr!(<path d={klunga(u, v, r, i)} fill={fill} />));
         }
         // mammans kvist: hänger ner ur kronan till löven framför hennes mun; rycks lite när hon nappar och fjädrar tillbaka
         let lu = ((t + 1.3) / MAMMA_NAPP).fract();
@@ -947,9 +973,13 @@ impl Dino {
             let (rx, ry) = (0.045 * kl * st, 0.085 * kl * st);
             blad.push(fframes::svgr!(<ellipse cx={c[0]} cy={c[1]} rx={rx} ry={ry} fill="url(#lov)" transform={tr} />));
         }
+        // stammen platt med en mörkare högersida (solen uppe till vänster)
+        let stam_h = format!("M{} C{} {} {} L{} C{} {} {} Z", pt(s(0.03, -0.02)), pt(s(0.02, 0.7)), pt(s(0.02, 1.6)), pt(s(0.0, 2.35)),
+            pt(s(0.12, 2.35)), pt(s(0.1, 1.6)), pt(s(0.15, 0.7)), pt(s(0.21, -0.02)));
         let trad = fframes::svgr!(<g filter="url(#korn)">
-            <path d={rot} fill="#A27A5B" />
-            <path d={stam} fill="url(#stam)" />
+            <path d={rot} fill="#9E7758" />
+            <path d={stam} fill="#B28C6B" />
+            <path d={stam_h} fill="#93705A" />
             {krona}
         </g>);
         // mammans kvist ritas framför henne (hon står framför trädet)
@@ -1049,21 +1079,28 @@ impl Video for Dino {
         let (bs, bblur) = (1. + 0.32 * u, 2.2 * u);
         let btr = format!("translate(960 700) scale({bs}) translate(-960 -700)");
         let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
-        let sk = pr(vec3(pos.x, 0., pos.z));
         // mammans skugga mitt under fötterna
         let mfot = self.mamma.tar.iter().map(|(id, _)| { let w = mf.world_matrix(*id).w_axis; vec3(w.x, 0., w.z) }).sum::<Vec3>() / self.mamma.tar.len().max(1) as f32;
-        let msk = pr(mfot);
-        let mskr = cam.pixel_size(mfot, 1.0, HEIGHT as f32) as f64;
         // mammans kontaktskuggor under tårna (som barnets, större)
-        let mfotskugga: Vec<Svgr<'a>> = self.mamma.tar.iter().filter_map(|(id, _)| {
+        let mfotskugga: Vec<Svgr<'a>> = self.mamma.tar.iter().map(|(id, _)| {
             let w = mf.world_matrix(*id).w_axis;
-            let q = cam.project(vec3(w.x, 0., w.z + 0.03), WIDTH as f32, HEIGHT as f32)?;
-            let r = cam.pixel_size(vec3(w.x, 0., w.z), 1., HEIGHT as f32) as f64 * MAMMA_S as f64 / 1.6;
-            Some(fframes::svgr!(<ellipse cx={q.x as f64} cy={q.y as f64} rx={0.11 * r} ry={0.03 * r} fill="#3E2A30" opacity="0.4" filter="url(#mjuk)" />))
+            match markoval(&cam, vec3(w.x, 0., w.z + 0.03), 0.1 * MAMMA_S / 1.6) {
+                Some((x, y, rx, ry)) => fframes::svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill={SKUGGA} opacity="0.32" filter="url(#mjuk)" />),
+                None => Svgr::empty() }
         }).collect();
-        let skr = cam.pixel_size(vec3(pos.x, 0., pos.z), 1.0, HEIGHT as f32) as f64;
+        // mjuka skuggpölar under kropparna och trädets skugga till höger om kronan (solen uppe till vänster), i markens perspektiv
+        let pol = |p: Vec3, r: f32, id: &'static str| -> Svgr<'a> { match markoval(&cam, p, r) {
+            Some((x, y, rx, ry)) => { let f = format!("url(#{id})"); fframes::svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill={f} />) }
+            None => Svgr::empty() } };
+        let tradskugga = pol(vec3(TRAD[0] + 0.2, 0., TRAD[1] + 0.3), 1.9, "tradskugga");   // når ut till barnet vid stenen
+        let mpol = pol(mfot, 0.62 * MAMMA_S, "pol");
+        let bpol = pol(vec3(pos.x, 0., pos.z - 0.02), 0.5, "pol");
+        let tuvor: Vec<Svgr<'a>> = self.tuvor.iter().map(|&(p, h, fro)| tuva(&cam, p, h, fro)).collect();
         // kontaktskuggor: mörkare och mindre ju närmare marken tån är (som ../fframes)
         let mut fotskugga: Vec<Svgr<'a>> = vec![];
+        let skugg = |p: Vec3, r: f32, o: f64| -> Svgr<'a> { match markoval(&cam, p, r) {
+            Some((x, y, rx, ry)) => fframes::svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill={SKUGGA} opacity={o} filter="url(#mjuk)" />),
+            None => Svgr::empty() } };
         let mut stenskugga: Vec<Svgr<'a>> = vec![];
         for (id, y0) in &self.tar {
             let w = f.world_matrix(*id).w_axis;
@@ -1071,9 +1108,7 @@ impl Video for Dino {
             let hojd = (w.y - y0 - yta).max(0.) as f64;
             let o = 0.32 * (1. - hojd / 0.08).clamp(0., 1.);
             if o <= 0.005 { continue; }
-            let Some(q) = cam.project(vec3(w.x, yta, w.z + 0.02), WIDTH as f32, HEIGHT as f32) else { continue };
-            let r = cam.pixel_size(vec3(w.x, yta, w.z), 1., HEIGHT as f32) as f64;
-            let e = fframes::svgr!(<ellipse cx={q.x as f64} cy={q.y as f64} rx={0.11 * r} ry={0.03 * r} fill="#3E2A30" opacity={o} filter="url(#mjuk)" />);
+            let e = skugg(vec3(w.x, yta, w.z + 0.02), 0.1, o / 0.32 * 0.3);
             if yta > 0.01 { stenskugga.push(e) } else { fotskugga.push(e) }
         }
         let ss = pr(self.sten_c);
@@ -1148,34 +1183,77 @@ impl Video for Dino {
                 <mask id="dinoform" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" /></mask>
                 {fyllmask}
                 <filter id="mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="5" /></filter>
-                <radialGradient id="skugga"><stop offset="0" stop-color="#5E2A35" stop-opacity="0.28" /><stop offset="1" stop-color="#5E2A35" stop-opacity="0" /></radialGradient>
-                <linearGradient id="stam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9A383" /><stop offset="0.55" stop-color="#B48C6B" /><stop offset="1" stop-color="#977055" /></linearGradient>
-                <radialGradient id="lov" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#6DBB9C" /><stop offset="1" stop-color="#3F937A" /></radialGradient>
-                <radialGradient id="lovljus" cx="0.38" cy="0.3" r="0.75"><stop offset="0" stop-color="#86CDAE" /><stop offset="1" stop-color="#4FA387" /></radialGradient>
-                <radialGradient id="lovmork" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#55A68A" /><stop offset="1" stop-color="#2F7C66" /></radialGradient>
+                <radialGradient id="skugga"><stop offset="0" stop-color="#5A4A7A" stop-opacity="0.3" /><stop offset="1" stop-color="#5A4A7A" stop-opacity="0" /></radialGradient>
+                <radialGradient id="pol"><stop offset="0" stop-color="#5A4A7A" stop-opacity="0.3" /><stop offset="0.6" stop-color="#5A4A7A" stop-opacity="0.16" /><stop offset="1" stop-color="#5A4A7A" stop-opacity="0" /></radialGradient>
+                <radialGradient id="tradskugga"><stop offset="0" stop-color="#5A4A7A" stop-opacity="0.18" /><stop offset="0.65" stop-color="#5A4A7A" stop-opacity="0.13" /><stop offset="1" stop-color="#5A4A7A" stop-opacity="0" /></radialGradient>
+                <radialGradient id="lov" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#4B9A84" /><stop offset="1" stop-color="#3F917A" /></radialGradient>
+                <linearGradient id="tuva1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B9A84" /><stop offset="1" stop-color="#2D7A66" /></linearGradient>
+                <linearGradient id="tuva2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F917A" /><stop offset="1" stop-color="#236350" /></linearGradient>
+                <linearGradient id="tuvbas" x1="0" y1="0" x2="0" y2="1"><stop offset="0.78" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+                <mask id="tuvmask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#tuvbas)" /></mask>
+                <filter id="kantmjuk" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="2.2" /></filter>
                 <radialGradient id="frukt" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#FF9A62" /><stop offset="1" stop-color="#E8553A" /></radialGradient>
             </defs>
             <rect width="1920" height="1080" fill={PAPPER} />
             <g filter="url(#suddig)"><image href={ang.href()} x="0" y="0" width="1920" height="1080" transform={btr} /></g>
             {trad}
             {gren}
-            <ellipse cx={msk[0]} cy={msk[1]} rx={1.1 * mskr} ry={0.2 * mskr} fill="url(#skugga)" />
-            <ellipse cx={msk[0]} cy={msk[1]} rx={0.7 * mskr} ry={0.12 * mskr} fill="url(#skugga)" />
+            <g style="mix-blend-mode:multiply">{tradskugga}{mpol}</g>
             {mfotskugga}
             <image href={mbf.href()} x="0" y="0" width="1920" height="1080" />
             <g style="mix-blend-mode:multiply"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
             <g mask="url(#mammaform)">{mansikte}</g>
             {blad}
-            <ellipse cx={sk[0]} cy={sk[1]} rx={0.95 * skr} ry={0.16 * skr} fill="url(#skugga)" />
+            <g style="mix-blend-mode:multiply">{bpol}</g>
             {fotskugga}
             {lager3d}
             {frukt}
             <g mask="url(#dinoform)">{ansikte}</g>
+            <g filter="url(#korn)">{tuvor}</g>
             {krita}
         </svg>)
     }
 }
 
+
+/// skuggfärgen: sval violett, som ängens skuggor
+const SKUGGA: &str = "#5A4A7A";
+
+/// en cirkel med radie r på marken kring p, som oval i bild (markens perspektiv): bredd längs z, höjd ur djupet x
+fn markoval(cam: &Camera, p: Vec3, r: f32) -> Option<(f64, f64, f64, f64)> {
+    let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32);
+    let (c, a, b, n, f) = (pr(p)?, pr(p + vec3(0., 0., r))?, pr(p - vec3(0., 0., r))?, pr(p - vec3(r, 0., 0.))?, pr(p + vec3(r, 0., 0.))?);
+    Some((c.x as f64, ((n.y + f.y) / 2.) as f64, ((a - b).length() / 2.) as f64, ((n.y - f.y).abs() / 2.).max(0.5) as f64))
+}
+
+/// en grästuva i förgrunden som ängens buskar: 5–6 breda spetsiga blad ur en punkt på marken, mörk teal nedtill, foten tonar mjukt in i marken
+fn tuva<'a>(cam: &Camera, p: Vec3, h: f32, fro: u32) -> Svgr<'a> {
+    let Some(b) = cam.project(p, WIDTH as f32, HEIGHT as f32) else { return Svgr::empty() };
+    let k = cam.pixel_size(p, 1., HEIGHT as f32) as f64;
+    let (hh, bx, by) = (h as f64 * k, b.x as f64, b.y as f64);
+    let slump = |i: u32, m: u32| (((fro * 31 + i * 17) * 2654435761u32) >> 16) % m;
+    let n = 5 + slump(0, 2);
+    let mut blad: Vec<Svgr<'a>> = vec![];
+    // ytterbladen först, mittbladen (högst) sist, som ängens klungor
+    let mut ordning: Vec<u32> = (0..n).collect();
+    ordning.sort_by(|a, b| { let m = (n - 1) as f64 / 2.; ((*b as f64 - m).abs()).partial_cmp(&(*a as f64 - m).abs()).unwrap() });
+    for i in ordning {
+        let u = i as f64 / (n - 1) as f64 - 0.5;                       // −0,5 … 0,5 över tuvan
+        let x0 = bx + u * 0.75 * hh;
+        let lut = u * 1.3 + (slump(i + 1, 7) as f64 - 3.) * 0.05;       // lutar utåt
+        let hi = hh * (0.55 + 0.45 * (1. - 2. * u.abs())) * (0.88 + 0.06 * slump(i + 9, 4) as f64);
+        let (tx, ty) = (x0 + lut * hi * 0.5, by - hi);
+        let w = 0.2 * hh;
+        // ett blad: buktar ut på båda sidor och smalnar till en spets
+        let d = format!("M{:.1},{:.1} C{:.1},{:.1} {:.1},{:.1} {:.1},{:.1} C{:.1},{:.1} {:.1},{:.1} {:.1},{:.1} Z",
+            x0 - w * 0.5, by,
+            x0 - w * 1.1 + lut * hi * 0.12, by - hi * 0.45, tx - w * 0.25, ty + hi * 0.25, tx, ty,
+            tx + w * 0.35, ty + hi * 0.3, x0 + w * 1.1 + lut * hi * 0.2, by - hi * 0.4, x0 + w * 0.5, by);
+        let fill = if (i + fro) % 2 == 0 { "url(#tuva1)" } else { "url(#tuva2)" };
+        blad.push(fframes::svgr!(<path d={d} fill={fill} />));
+    }
+    fframes::svgr!(<g mask="url(#tuvmask)">{blad}</g>)
+}
 /// munlinjen i bild: utjämnad (tre pass [1 2 1], ändarna kvar) och omsamplad till jämna steg längs linjen,
 /// så att projektionen inte ger knyckar eller tätare punkter på den bortre sidan
 fn jamna(p: &[[f64; 2]]) -> Vec<[f64; 2]> {
