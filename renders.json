@@ -1,14 +1,6 @@
 {
- "at": 1797641112,
+ "at": 1797641219,
  "jobb": [
-  {
-   "text": "prov.mjs",
-   "vad": "render",
-   "koad": 1797640575,
-   "start": 1797640575,
-   "slut": 1797640584,
-   "kod": 0
-  },
   {
    "text": "prov.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-1/bygg.mjs",
    "vad": "förhandsvisning",
    "koad": 1797641110,
-   "start": 1797641110
+   "start": 1797641110,
+   "slut": 1797641219,
+   "kod": 0
   }
  ]
 }
