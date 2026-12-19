@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 068 Die Maus und die Möhre
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-068-de.mp4` (5:22). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png` (Flow-bilden, Nano Banana 2.1, 19 dec 2026: musen kramar moroten bredvid odlingslådan och spaden; "Die Jahreszeiten", "Möhren pflanzen"). Reserv utan Flow: `thumbnail/miniatyr-bok-de.png`. Inte uppladdad än (förberedd 19 dec 2026); förslag: schemalagd 9 jan 2027 09:00.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-068-de.mp4` (5:22). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png` (Flow-bilden, Nano Banana 2.1, 19 dec 2026: musen kramar moroten bredvid odlingslådan och spaden; "Die Jahreszeiten", "Möhren pflanzen"). Reserv utan Flow: `thumbnail/miniatyr-bok-de.png`. Uppladdad 20 dec 2026, schemalagd 9 jan 2027 09:00: https://youtu.be/R9yYpg0Q5nI.
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och musen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Kommer också i mixen *Geschichten im Buch* (`produktion/youtube/kanal-de/plan.md`, omgång 6).
 
@@ -56,5 +56,5 @@ bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschich
 
 - Målgrupp: Ja, det är gjort för barn
 - Språk: Tyska
-- Synlighet: schemalagd (förslag 9 jan 2027 09:00)
+- Synlighet: schemalagd 9 jan 2027 09:00
 - Spellistor: Alle Folgen, Geschichten aus dem Pop-up-Buch

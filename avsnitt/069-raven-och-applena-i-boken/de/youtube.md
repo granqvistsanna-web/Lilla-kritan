@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 069 Der Fuchs und die Äpfel
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-069-de.mp4` (4:24). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png` (Flow-bilden, "Die Jahreszeiten", "Äpfel pflücken", räven med äpplena). Inte uppladdad än (förberedd 19 dec 2026); förslag: schemalagd 11 jan 2027 09:00.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-069-de.mp4` (4:24). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png` (Flow-bilden, "Die Jahreszeiten", "Äpfel pflücken", räven med äpplena). Uppladdad 20 dec 2026, schemalagd 11 jan 2027 09:00: https://youtu.be/v__hHRR-MCo.
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och räven svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Kommer också i mixen *Geschichten im Buch* (`produktion/youtube/kanal-de/plan.md`, omgång 6).
 
@@ -57,5 +57,5 @@ bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschich
 
 - Målgrupp: Ja, det är gjort för barn
 - Språk: Tyska
-- Synlighet: schemalagd (förslag 11 jan 2027 09:00)
+- Synlighet: schemalagd 11 jan 2027 09:00
 - Spellistor: Alle Folgen, Geschichten aus dem Pop-up-Buch
