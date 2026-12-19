@@ -287,7 +287,7 @@ const SCENER = {
       ix.globalCompositeOperation = 'destination-in'; ix.drawImage(OPPN, x0, y0, OPPN.width * k, OPPN.height * k);
       X.drawImage(ib, 0, 0);
       [[hx - 70, hy + 120], [hx + 40, hy + 200], [hx - 20, hy + 70]].forEach(([x, y], i) => stjarna(x, y, 8 + 3 * (i % 2), 0.5 + 0.4 * Math.max(0, Math.sin(T * 2.2 + i * 1.8))));   // dammkorn i strålen
-      iBild(c => c.drawImage(VAGG, x0, y0, VAGG.width * k, VAGG.height * k), GX, GY, 848 * k, 0.7);
+      X.drawImage(VAGG, x0, y0, VAGG.width * k, VAGG.height * k);   // utan vit kant (Sanna 19/12: "no white outline for cave")
       X.save(); X.globalCompositeOperation = 'screen'; rund(icx - 60, o3 + 20, 360, '#FFE1A0', 0.5, 0.25); X.restore();   // ljuset som rinner ut på marken
     } });
     void s;
