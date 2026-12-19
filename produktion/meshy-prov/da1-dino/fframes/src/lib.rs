@@ -24,7 +24,7 @@ const PAPPER: &str = "#F6EFE4";
 const KONTUR: u32 = 0xB23A62;
 const KONTUR_TJOCK: f32 = 0.011;
 /// munnens bredd mot leendet i ansikte.json (Sanna 19/12: mindre mun)
-const MUN_STORLEK: f32 = 0.72;
+const MUN_STORLEK: f32 = 0.58;
 /// gångens takt: ett helt steg (båda benparen) på 0,9 s, 0,42 m per sekund
 /// ett helt steg (båda benparen) på 1,1 s, benen svingar ±0,26 rad. Farten följer steget: en fot i stödfasen
 /// går bakåt 2·L·sin(SVING) på ett halvt steg (L ≈ 0,48, höft/axel till tå), så kroppen flyttas lika mycket framåt
@@ -393,7 +393,7 @@ impl Dino {
         let ovre = mjuk_vag(&syn, true);
         if min.mun < 0.12 { let gropar = self.gropar(&syn, w, min); return fframes::svgr!(<g><path d={ovre} fill="none" stroke="#7A2440" stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />{gropar}</g>); }
         // underläppen: smal mun (förvånad) öppnar bara på mitten, bred (glad) längs nästan hela leendet
-        let djup = 0.055 * self.s * px * min.mun;
+        let djup = 0.055 * (MUN_STORLEK / 0.72) as f64 * self.s * px * min.mun;   // öppningen krymper med munnen
         let under: Vec<[f64; 2]> = syn.iter().enumerate().rev().map(|(i, q)| {
             let t = i as f64 / (n - 1.);
             let form = (std::f64::consts::PI * t).sin().powf(1. + 3. * min.smal);
