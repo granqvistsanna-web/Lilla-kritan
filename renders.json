@@ -1,5 +1,5 @@
 {
- "at": 1797722462,
+ "at": 1797722464,
  "jobb": [
   {
    "text": "produktion/meshy-prov/da1-langhals",
@@ -8,14 +8,6 @@
    "start": 1797722218,
    "slut": 1797722399,
    "kod": 1
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797722252,
-   "start": 1797722343,
-   "slut": 1797722349,
-   "kod": 0
   },
   {
    "text": "produktion/meshy-prov/da1-stegosaurus/da1-stegosaurus-gang-katt-snabb.mp4",
@@ -124,7 +116,10 @@
   {
    "text": "produktion/meshy-prov/da1-langhals",
    "vad": "render",
-   "koad": 1797722462
+   "koad": 1797722462,
+   "start": 1797722462,
+   "slut": 1797722463,
+   "kod": 0
   }
  ]
 }
