@@ -1,6 +1,6 @@
 # Stegosaurusen
 
-**Art:** dinosaurie (stegosaurus), på fyra ben · **Favoritsak:** dinosaurie 🦕 · **Status:** ⏳ Riggen och gångprovet klara (2026-12-19), väntar på Sannas granskning
+**Art:** dinosaurie (stegosaurus), på fyra ben · **Favoritsak:** dinosaurie 🦕 · **Status:** ✅ Riggen och gångprovet godkända (Sanna 2026-12-19)
 
 > Gäst i **Kritans dinoäventyr** ([`format/kritans-dinoaventyr.md`](../format/kritans-dinoaventyr.md)), tänkt för avsnitt 5 *Bären* (glad, dela). Inte med i 101. Kallas alltid **stegosaurusen** i det som sägs, aldrig ett namn. Det som sägs om den är sant för stegosaurus: *"Stegosaurusen har plattor på ryggen."* Inga taggar på svansen (faktakollen: de ritas runda eller inte alls).
 
@@ -21,7 +21,7 @@
 - **Fart:** när fötterna ska stå still i marken går kroppen `StegoDocka.FART` = 93 px/s i riggen (gånger `h / 487` i bild).
 - **Storlek:** `HOJD` = 487 px (plattornas topp till sulan). Prompten sa *"about as big as the baby"*, så ungefär hjältens höjd i scenen (101: `H.dinon` 330) är en början, inte bestämt.
 
-**Gångprovet** (väntar på granskning): `prov/gang.html`, 18 s: går in, stannar, blir glad, betar av en buske (två bett, tugg), nickar, går vidare. Stegen räknas som i triceratopsens gångprov: en fot som bär står still i världen och flyttas bara i luften, nästa steg när foten hamnat ett halvt steg bakom, ett ben som blev kvar tar ett litet rättningssteg. Kanten och line boil som i DA-1 (2,5 px, ny brusbild 6 gånger/s). Filmen `prov/stegosaurusen-gang.mp4` (stum) och arken `prov/kontaktark.jpg`, `prov/kontaktark-fotter.jpg` (närbild på fötterna) och `prov/poser.jpg` (poser och uttryck) görs med `node assets/karaktarer/stegosaurusen/prov/rendera.mjs film|ark …` (filmen genom `bash verktyg/rendera-plats.sh`).
+**Gångprovet** (godkänt av Sanna 2026-12-19): `prov/gang.html`, 18 s: går in, stannar, blir glad, betar av en buske (två bett, tugg), nickar, går vidare. Stegen räknas som i triceratopsens gångprov: en fot som bär står still i världen och flyttas bara i luften, nästa steg när foten hamnat ett halvt steg bakom, ett ben som blev kvar tar ett litet rättningssteg. Kanten och line boil som i DA-1 (2,5 px, ny brusbild 6 gånger/s). Filmen `prov/stegosaurusen-gang.mp4` (stum) och arken `prov/kontaktark.jpg`, `prov/kontaktark-fotter.jpg` (närbild på fötterna) och `prov/poser.jpg` (poser och uttryck) görs med `node assets/karaktarer/stegosaurusen/prov/rendera.mjs film|ark …` (filmen genom `bash verktyg/rendera-plats.sh`).
 
 **Kontroll:** `node assets/karaktarer/stegosaurusen/kontroll.mjs` går igenom alla rörelser och gångprovet: ryck (60 fps), fötter som glider, och i bild var 0,1 s glipor ovanför magen, något under marken och rötter vars ände syns (ben mer än 40 px upp, plattor mer än 14 px in). Ren 2026-12-19. En smal springa mellan två ben som passerar varandra under magen räknas inte: där ska marken synas.
 
