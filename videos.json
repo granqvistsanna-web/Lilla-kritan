@@ -16285,7 +16285,7 @@
   "duration": 291.3,
   "rendered": "2026-12-17 15:50 (slutrendering)",
   "file": "avsnitt/065-varen-i-boken/film/avsnitt-065-pl.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "065 Wiosna w książeczce (polska)",
   "stills": [
    {
@@ -16300,7 +16300,7 @@
   "duration": 278.3,
   "rendered": "2026-12-17 09:31 (slutrendering)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-pl.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "077 Doimy krówkę (polska)",
   "stills": [
    {
@@ -18063,7 +18063,7 @@
   "duration": 273.4,
   "rendered": "2026-12-17 15:58 (slutrendering)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073-pl.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "073 Gwiazdki w książeczce (polska)",
   "approved": 1797406618033
  },
@@ -18072,7 +18072,7 @@
   "duration": 297.2,
   "rendered": "2026-12-17 10:26 (slutrendering)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-pl.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "approved": 1797429072625
  },
  "066-pl": {
@@ -18080,7 +18080,7 @@
   "duration": 314.2,
   "rendered": "2026-12-17 15:51 (slutrendering)",
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-pl.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "approved": 1797406615503
  },
  "072-pl": {
@@ -18088,7 +18088,7 @@
   "duration": 225.2,
   "rendered": "2026-12-17 15:57 (slutrendering)",
   "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-pl.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "072 Lód w książeczce (polska)",
   "approved": 1797406607380
  },
@@ -18097,7 +18097,7 @@
   "duration": 412.3,
   "rendered": "2026-12-17 11:20 (slutrendering)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/avsnitt-075-pl.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "approved": 1797406611995
  },
  "069-pl": {
@@ -18147,7 +18147,7 @@
   "duration": 370.4,
   "rendered": "2026-12-17 09:13 (slutrendering)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-pl.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "approved": 1797429042049
  },
  "028-pl": {
