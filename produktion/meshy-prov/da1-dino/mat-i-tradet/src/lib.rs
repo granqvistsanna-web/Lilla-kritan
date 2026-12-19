@@ -539,11 +539,13 @@ fn holje(mut p: Vec<[f64; 2]>) -> Vec<[f64; 2]> {
 // ---------------- mamman: står bakom trädet och äter löv ur kronan ----------------
 
 /// mammans storlek mot modellen (modellen är lika stor som barnets)
-const MAMMA_S: f32 = 1.9;
+/// 2,15 gånger modellen: ca 1,7 gånger barnets höjd
+const MAMMA_S: f32 = 2.15;
 /// var mamman står: x (djupet, bakom trädet) och z (till höger om stammen)
-const MAMMA_POS: [f32; 2] = [3.1, 4.65];
+/// i trädets djup (x), så att fötterna står på samma mark som stammen; till höger om stammen (z)
+const MAMMA_POS: [f32; 2] = [0.75, 4.75];
 /// vridning kring y: vänd mot trädet (−z) och lite mot kameran
-const MAMMA_VRID: f32 = -2.25;
+const MAMMA_VRID: f32 = -2.4;
 const MAMMA_KONTUR: u32 = 0x5E3A86;
 /// halsens ben nerifrån och upp
 const MAMMA_HALS: [&str; 5] = ["neck_01", "neck_02", "neck1", "neck2", "neck_05"];
@@ -554,6 +556,8 @@ struct Mamma {
     rot: NodeId,
     ben: HashMap<String, NodeId>,
     ans: Ansikte,
+    /// tårna och deras höjd över marken i vila (fötterna planteras mot den lägsta)
+    tar: Vec<(NodeId, f32)>,
     /// löven hon äter: en kvist som hänger ner ur kronan precis framför munnen när hon sträcker sig
     lov: Vec3,
 }
@@ -590,7 +594,8 @@ impl Mamma {
         { let m = mask[mid].mesh_mut().unwrap(); m.material = Material::standard(Rgb::WHITE).roughness(1.).metalness(0.); }
         mask.add(Node::light(Light::directional(Rgb::WHITE, 2.4, vec3(-3.2, 2.6, -1.5))));
         mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
-        let mut d = Mamma { farg, mask, rot: inst.root, ben, ans, lov: Vec3::ZERO };
+        let tar: Vec<(NodeId, f32)> = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().filter_map(|n| inst.find(&farg, n)).map(|id| (id, farg.world_matrix(id).w_axis.y)).collect();
+        let mut d = Mamma { farg, mask, rot: inst.root, ben, ans, tar, lov: Vec3::ZERO };
         if std::env::var_os("DINO_MATT").is_some() {
             let ty: Vec<f32> = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().filter_map(|n| inst.find(&d.farg, n)).map(|id| d.farg.world_matrix(id).w_axis.y).collect();
             let hy = d.farg.world_matrix(d.ans.huvud).w_axis.y;
@@ -608,8 +613,6 @@ impl Mamma {
         sc.world_matrix(self.ans.huvud).transform_point3(self.ans.mun[self.ans.mun.len() / 2])
     }
 
-    /// var mamman står på marken (skuggan)
-    fn fot(&self) -> Vec3 { vec3(MAMMA_POS[0], 0., MAMMA_POS[1]) }
 
     /// mamman äter: sträcker huvudet in i kronan, nappar ett löv, tuggar; i slutet tittar hon ner på barnet och ler
     fn posera(&self, sc: &mut Scene, t: f64) -> Min {
@@ -635,6 +638,9 @@ impl Mamma {
             vrid(n, 0., 0.06 * (TAU * t / 5.3 - 0.6 * i as f64).sin(), 0.);
         }
         for (n, [x, y, zz]) in r { if let Some(&id) = self.ben.get(n) { sc[id].rotation = rot(x, y, zz); } }
+        // fötterna på marken: den lägsta tån (mot vilan) står på marken
+        let lagst = self.tar.iter().map(|(id, y0)| sc.world_matrix(*id).w_axis.y - y0).fold(f32::MAX, f32::min);
+        if lagst.is_finite() { let p = sc[self.rot].position; sc[self.rot].position = p - vec3(0., lagst, 0.); }
         Min {
             oppen: blink(t, &[1.1, 5.9, 9.4, 13.7, 17.2, 22.8, 26.1, 30.4]),
             stor: 1.,
@@ -856,7 +862,7 @@ impl Ansikte {
 
 impl Dino {
     /// trädet bakom dinon (2D i bild, stammens fot projicerad ur 3D): stam, krona, grenen ut mot frukten
-    fn tradet<'a>(&self, cam: &Camera, t: f64) -> (Svgr<'a>, Svgr<'a>) {
+    fn tradet<'a>(&self, cam: &Camera, t: f64) -> (Svgr<'a>, Svgr<'a>, Svgr<'a>) {
         let bas = vec3(TRAD[0], 0., TRAD[1]);
         let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
         let b = pr(bas);
@@ -882,11 +888,15 @@ impl Dino {
         let lu = ((t + 1.3) / MAMMA_NAPP).fract();
         let ryck = if lu > 0.18 { let s = (lu - 0.18) * MAMMA_NAPP; -0.04 * (TAU * 1.4 * s).cos() * (-2.2 * s).exp() } else { 0. };
         let lov = self.mamma.lov + vec3(0., ryck as f32, 0.);
-        let (q0, q1) = (pr(lov + vec3(0.05, 0.55, 0.12)), pr(lov));
+        let (q0, q1) = (pr(lov + vec3(0.1, 0.4, -0.3)), pr(lov));   // in i kronan åt stammen, inte över hennes ansikte
         let kl = cam.pixel_size(lov, 1., HEIGHT as f32) as f64;
-        let kvist = format!("M{} Q{} {}", pt(q0), pt([(q0[0] + q1[0]) / 2. + 0.06 * kl, (q0[1] + q1[1]) / 2.]), pt(q1));
+        let kvist = format!("M{} Q{} {}", pt(q0), pt([(q0[0] + q1[0]) / 2. - 0.04 * kl, (q0[1] + q1[1]) / 2.]), pt(q1));
         let mut blad: Vec<Svgr<'a>> = vec![fframes::svgr!(<path d={kvist} fill="none" stroke="#8E6A4F" stroke-width={0.03 * kl} stroke-linecap="round" />)];
-        for (du, dv, vr, st) in [(-0.07, 0.02, -35., 1.0), (0.06, 0.05, 30., 0.9), (0.0, -0.05, 5., 1.1), (-0.03, 0.13, -60., 0.8), (0.05, 0.16, 55., 0.75)] {
+        // hon äter upp kvisten: löven krymper bort när sista tuggan tar slut, innan hon tittar på barnet
+        let kvar = 1. - mjuk((t - 26.6) / 0.6);
+        if kvar <= 0.01 { blad.truncate(1); }
+        for (du, dv, vr, st) in if kvar > 0.01 { vec![(-0.07, 0.02, -35., 1.0), (0.06, 0.05, 30., 0.9), (0.0, -0.05, 5., 1.1), (-0.03, 0.13, -60., 0.8), (0.05, 0.16, 55., 0.75)] } else { vec![] } {
+            let st = st * kvar;
             let c = [q1[0] + du * kl, q1[1] - dv * kl];
             let tr = format!("rotate({vr} {:.1} {:.1})", c[0], c[1]);
             let (rx, ry) = (0.045 * kl * st, 0.085 * kl * st);
@@ -896,8 +906,9 @@ impl Dino {
             <path d={rot} fill="#A27A5B" />
             <path d={stam} fill="url(#stam)" />
             {krona}
-            {blad}
         </g>);
+        // mammans kvist ritas framför henne (hon står framför trädet)
+        let blad = fframes::svgr!(<g filter="url(#korn)">{blad}</g>);
 
         // grenen från stammen till frukten; när frukten släpper fjädrar den upp
         let tips = self.frukt + vec3(0.02, FRUKT_R as f32 + 0.17, 0.05);
@@ -920,7 +931,7 @@ impl Dino {
             let d = format!("M{} L{}", pt(g1), pt(f));
             gr.push(fframes::svgr!(<path d={d} fill="none" stroke="#7E5B43" stroke-width={0.018 * kg} stroke-linecap="round" />));
         }
-        (trad, fframes::svgr!(<g filter="url(#korn)">{gr}</g>))
+        (trad, fframes::svgr!(<g filter="url(#korn)">{gr}</g>), blad)
     }
 
     /// frukten: rund och röd-orange med ett litet blad; i bettet glider den in i munnen och krymper
@@ -987,7 +998,7 @@ impl Video for Dino {
         let (mbf, mbm) = (self.renderer.render(&mf, &cam), self.renderer.render(&mm, &cam));
         let mansikte = self.mamma.ans.rita(&mf, &cam, mmin);
         let frukt = self.frukten(&f, &cam, t);
-        let (trad, gren) = self.tradet(&cam, t);
+        let (trad, gren, blad) = self.tradet(&cam, t);
         let Some(ang) = ctx.get_image("ang.jpg") else { return Svgr::empty() };
         // när kameran går närmare: ängen förstoras och blir mjukare
         let u = mjuk((t - 21.0) / 3.2);
@@ -995,8 +1006,17 @@ impl Video for Dino {
         let btr = format!("translate(960 700) scale({bs}) translate(-960 -700)");
         let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
         let sk = pr(vec3(pos.x, 0., pos.z));
-        let msk = pr(self.mamma.fot());
-        let mskr = cam.pixel_size(self.mamma.fot(), 1.0, HEIGHT as f32) as f64;
+        // mammans skugga mitt under fötterna
+        let mfot = self.mamma.tar.iter().map(|(id, _)| { let w = mf.world_matrix(*id).w_axis; vec3(w.x, 0., w.z) }).sum::<Vec3>() / self.mamma.tar.len().max(1) as f32;
+        let msk = pr(mfot);
+        let mskr = cam.pixel_size(mfot, 1.0, HEIGHT as f32) as f64;
+        // mammans kontaktskuggor under tårna (som barnets, större)
+        let mfotskugga: Vec<Svgr<'a>> = self.mamma.tar.iter().filter_map(|(id, _)| {
+            let w = mf.world_matrix(*id).w_axis;
+            let q = cam.project(vec3(w.x, 0., w.z + 0.03), WIDTH as f32, HEIGHT as f32)?;
+            let r = cam.pixel_size(vec3(w.x, 0., w.z), 1., HEIGHT as f32) as f64 * MAMMA_S as f64 / 1.6;
+            Some(fframes::svgr!(<ellipse cx={q.x as f64} cy={q.y as f64} rx={0.11 * r} ry={0.03 * r} fill="#3E2A30" opacity="0.4" filter="url(#mjuk)" />))
+        }).collect();
         let skr = cam.pixel_size(vec3(pos.x, 0., pos.z), 1.0, HEIGHT as f32) as f64;
         // kontaktskuggor: mörkare och mindre ju närmare marken tån är (som ../fframes)
         let mut fotskugga: Vec<Svgr<'a>> = vec![];
@@ -1086,14 +1106,17 @@ impl Video for Dino {
             </defs>
             <rect width="1920" height="1080" fill={PAPPER} />
             <g filter="url(#suddig)"><image href={ang.href()} x="0" y="0" width="1920" height="1080" transform={btr} /></g>
+            {trad}
+            {gren}
             <ellipse cx={msk[0]} cy={msk[1]} rx={1.1 * mskr} ry={0.2 * mskr} fill="url(#skugga)" />
+            <ellipse cx={msk[0]} cy={msk[1]} rx={0.7 * mskr} ry={0.12 * mskr} fill="url(#skugga)" />
+            {mfotskugga}
             <g filter="url(#boil)">
                 <image href={mbf.href()} x="0" y="0" width="1920" height="1080" />
                 <g style="mix-blend-mode:multiply"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
                 <g mask="url(#mammaform)">{mansikte}</g>
             </g>
-            {trad}
-            {gren}
+            {blad}
             <ellipse cx={sk[0]} cy={sk[1]} rx={0.95 * skr} ry={0.16 * skr} fill="url(#skugga)" />
             {fotskugga}
             <g filter="url(#boil)">{lager3d}</g>
