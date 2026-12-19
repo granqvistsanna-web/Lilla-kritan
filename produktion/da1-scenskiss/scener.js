@@ -269,7 +269,20 @@ const SCENER = {
     // klippväggen (saker/grotta-vagg.png) med fötterna i (GX, GY), insidan syns bara genom öppningen; ljuset inne ritas i kod
     const k = 0.9, GX = 1360, GY = 935, x0 = GX - 574 * k, y0 = GY - 848 * k, [o0, o1, o2, o3] = [376, 422, 782, 823].map((v, i) => (i % 2 ? y0 : x0) + v * k);
     ang(T, s, { fore: () => {
-      X.save(); X.filter = 'blur(40px)'; X.fillStyle = ha(P.dis, 0.6); X.beginPath(); X.ellipse(GX, GY - 380, 560, 420, 0, 0, 2 * PI); X.fill(); X.restore();
+      // bergväggen bakom grottan (Sanna 19/12: "cave should have wall berg behind it"): samma lila som klippan men ljusare och disigare, går ut ur bilden uppe till höger
+      const vagg = new Path2D(); vagg.moveTo(680, 905); vagg.bezierCurveTo(670, 800, 720, 700, 830, 690); vagg.bezierCurveTo(850, 600, 930, 540, 1030, 540);   // runda block i trappsteg upp åt höger, slutar vid marken
+      vagg.bezierCurveTo(1040, 420, 1130, 330, 1260, 320); vagg.bezierCurveTo(1290, 200, 1400, 120, 1540, 110); vagg.bezierCurveTo(1580, 20, 1660, -20, 1760, -40);
+      vagg.lineTo(1960, -40); vagg.lineTo(1960, 905); vagg.closePath();
+      X.save(); X.filter = 'blur(40px)'; X.fillStyle = ha(P.dis, 0.9); X.fill(vagg); X.restore();
+      klippa(vagg, ['#DCD3EA', '#B9AED6'], { bx0: 700, bx1: 1900 });
+      X.save(); X.clip(vagg); X.filter = 'blur(34px)';
+      X.fillStyle = ha('#8F82B6', 0.3); X.beginPath(); X.ellipse(1840, 420, 220, 620, 0.15, 0, 2 * PI); X.fill();   // skuggsidan
+      X.fillStyle = ha('#FFFFFF', 0.3); X.beginPath(); X.ellipse(1020, 470, 170, 280, 0.6, 0, 2 * PI); X.fill();   // solsidan
+      X.filter = 'blur(1.2px)'; X.strokeStyle = ha('#8F82B6', 0.45); X.lineWidth = 4; X.lineCap = 'round';   // några mjuka sprickor och avsatser
+      for (const [x, y, dx, dy] of [[1330, 360, 90, 60], [1580, 190, 110, 40], [1770, 300, -70, 110], [1010, 640, 60, 50], [840, 760, 50, 40]]) { X.beginPath(); X.moveTo(x, y); X.quadraticCurveTo(x + dx * 0.6, y + dy * 0.2, x + dx, y + dy); X.stroke(); }
+      X.filter = 'none'; for (const [x, y, i] of [[845, 696, 0], [1045, 546, 1], [1275, 326, 2]]) { X.save(); X.translate(x, y + 8); tuvaVid('mitt', i, 0, 0, 46); X.restore(); }   // små tuvor på avsatserna
+      X.restore();
+      X.save(); X.filter = 'blur(40px)'; X.fillStyle = ha(P.dis, 0.55); X.fillRect(600, 830, 1400, 100); X.restore();   // dis vid foten
       const ib = duk(1920, 1080), ix = ib.getContext('2d'), iw = 1.25 * (o2 - o0), ih = iw * INSIDA.height / INSIDA.width, icx = (o0 + o2) / 2, iy = o3 + 30 - ih;
       ix.drawImage(INSIDA, icx - iw / 2, iy, iw, ih);
       const hx = icx, hy = iy + ih * 0.1;   // hålet i taket
