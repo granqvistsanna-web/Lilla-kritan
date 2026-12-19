@@ -512,8 +512,8 @@ impl Dino {
         let u = mjuk((t - 21.0) / 3.2);
         let zc = P as f32 - 0.1;
         // vidare än förut, så att den stora mamman får plats; närbilden i slutet rymmer båda huvudena
-        let pos = vec3(-8.8, 1.75, zc + 0.6).lerp(vec3(-6.2, 1.55, P as f32 + 1.55), u as f32);
-        let mot = vec3(0., 1.6, zc + 0.6).lerp(vec3(0., 1.45, P as f32 + 0.75), u as f32);
+        let pos = vec3(-7.9, 1.6, zc + 0.55).lerp(vec3(-5.6, 1.45, P as f32 + 1.5), u as f32);
+        let mot = vec3(0., 1.48, zc + 0.55).lerp(vec3(0., 1.35, P as f32 + 0.68), u as f32);
         Camera::perspective(30.).position(pos).look_at(mot).clip(0.05, 60.)
     }
 }
@@ -572,8 +572,8 @@ fn holje(mut p: Vec<[f64; 2]>) -> Vec<[f64; 2]> {
 // ---------------- mamman: står bakom trädet och äter löv ur kronan ----------------
 
 /// mammans storlek mot modellen (modellen är lika stor som barnets)
-/// 2,95 gånger modellen: ca 2,35 gånger barnets höjd (Sanna 19/12: mamman mycket större)
-const MAMMA_S: f32 = 2.95;
+/// 2,57 gånger modellen: ca 2,05 gånger barnets höjd (Sanna 19/12: stor, men lite mindre än 2,35)
+const MAMMA_S: f32 = 2.57;
 /// var mamman står: x (djupet, bakom trädet) och z (till höger om stammen)
 /// i trädets djup (x), så att fötterna står på samma mark som stammen; till höger om stammen (z)
 const MAMMA_POS: [f32; 2] = [0.75, 5.7];
