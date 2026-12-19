@@ -187,6 +187,11 @@
     const i = BOK.findIndex(r => r.id === id), a = BOK[i];
     BOK.splice(i + 1, 0, { ...a, id: `${id}-flow`, ut: `${a.ut}/flow`, flow: `/${a.ut}/flow/miniatyr-utan-text.png`, en: undefined, de: undefined });
   }
+  // Flow-hjältar på tyska (2026-12-19, Kleine Kreide): de publicerade tyska böckerna, samma sätt. Renderas till <ut>/flow/miniatyr-bok-de.png.
+  for (const id of ['062', '063', '064', '077', '075', '080']) {
+    const i = BOK.findIndex(r => r.id === id), a = BOK[i];
+    BOK.splice(i + 1, 0, { ...a, id: `${id}-flow-de`, ut: `${a.ut}/flow`, flow: `/${a.ut}/flow/miniatyr-utan-text.png`, en: undefined, pl: undefined });
+  }
   window.BOK = BOK;
   const q = new URLSearchParams(location.search), id = q.get('id'), ut = document.getElementById('ut');
   const lista = q.has('exempel') ? [BOK[0], ...EXEMPEL] : BOK;
