@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 049 Der Hase geht zum Zahnarzt
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-049-de.mp4` (5:21). Miniatyr: **saknas**, ingen `thumbnail/miniatyr-strimma-de.png` än.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-049-de.mp4` (5:21). Miniatyr: `thumbnail/miniatyr-strimma-de.png`. Uppladdad 19 dec 2026, schemalagd till 7 jan 2027 kl. 09:00: https://youtu.be/3KQJ_ZeMNRk (spellistor Alle Folgen + Kleine Tiergeschichten). **Miniatyren är en automatisk bild ur filmen:** Studio krävde engångsverifiering för fler egna miniatyrer 19/12; byt till filen när gränsen släppt (videons ⋮-meny/Ändra). Taggarna kortades 19/12 (utan *ab 3 jahren* och *deutsch für kinder*): Studio tar högst 500 tecken.
 
 En bilderbok utan sång (Kleine Tiergeschichten): Mama (ElevenLabs) berättar och kaninen och tandläkaren svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -57,7 +57,7 @@ Abonniere Kleine Kreide und entdecke neue kleine Geschichten für die Kleinsten.
 ## Taggar
 
 ```
-bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesegeschichten, tiergeschichten, kleine tiergeschichten, zahnarzt, zahnarzt für kinder, zahnarztbesuch, erster zahnarztbesuch, zahnärztin, keine angst vor dem zahnarzt, zähne putzen, zähne putzen für kinder, zahnbürste, hase, kleiner hase, kuschelelefant, zähne zählen, aufkleber, danke sagen, alltag für kinder, erste wörter, kleinkinder, kindergarten, kita, ab 2 jahren, ab 3 jahren, deutsch für kinder, kleine kreide
+bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesegeschichten, tiergeschichten, kleine tiergeschichten, zahnarzt, zahnarzt für kinder, zahnarztbesuch, erster zahnarztbesuch, zahnärztin, keine angst vor dem zahnarzt, zähne putzen, zähne putzen für kinder, zahnbürste, hase, kleiner hase, kuschelelefant, zähne zählen, aufkleber, danke sagen, alltag für kinder, erste wörter, kleinkinder, kindergarten, kita, ab 2 jahren, kleine kreide
 ```
 
 ## Inställningar

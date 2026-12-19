@@ -1,0 +1,38 @@
+{
+ "bakgrund": "#cde7f4",
+ "ljus": [
+  {
+   "typ": "HemisphereLight",
+   "farg": "#ffffff",
+   "styrka": 1.9,
+   "mark": "#c3c8cc"
+  },
+  {
+   "typ": "DirectionalLight",
+   "farg": "#fff8f0",
+   "styrka": 2.45,
+   "fran": [
+    -2.2,
+    3.4,
+    3
+   ],
+   "mal": [
+    0,
+    0,
+    0
+   ],
+   "skugga": true
+  }
+ ],
+ "dolda": [
+  "molnskugga",
+  "fågeln",
+  "lammets kort"
+ ],
+ "forskjutning": {},
+ "maskade": {},
+ "extra": {},
+ "omatt": [
+  "mesh-0"
+ ]
+}

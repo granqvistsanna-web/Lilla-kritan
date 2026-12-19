@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { duk, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, v3, scenen, bild, dataUrl, urklipp, djup, kortmotor, figurKort, renaOgon, vink, ljuset, DAGSLJUS, djupskarpa, VB } from '/produktion/three-rum/popupbok/uppslag.js';
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
-import { skogen, TRADPOS, GRON } from './skog.js';
+import { skogen, byggFagel, TRADPOS, GRON } from './skog.js';
 
 const SC = scenen(), { scen, cam } = SC, RQ = '/assets/rekvisita/', PI = Math.PI, Y0 = SIDA;
 const { kort } = kortmotor(scen, null, { kskugga: ['38,58,30', 0.34, 0.2], mjuk: true });
@@ -23,27 +23,13 @@ async function lammet(l, t, s = {}) {
   if (nu !== SAKNU) { L.sakIn(G, s.kontur != null ? konturSak(s.kontur) : s.para ? PARASAK : null); SAKNU = nu; }
   let f = L.blanda(l.f || 'glad', l.f || 'glad', 0), p = { ...L.POSE0, ...(l.pose ? L.POSER[l.pose] : {}), ...(l.p || {}) };
   if (l.vink) [f, p] = vink(f, p, 0.6, 1.5, l.vink === 'stor');
-  if (nu) p = { ...p, hall: [0, 1], armar: [p.armar[0], p.armar[1] + 72] };   // paraplyet i högra tassen, armen upp
+  if (nu) p = { ...p, hall: [0, 1], armar: [p.armar[0], p.armar[1] + 95] };   // paraplyet i högra tassen, armen upp
   F.m.position.set(l.x, F.y + (l.y || 0), l.z ?? 0); F.m.rotation.z = l.rot || 0;
   L.rita(G, renaOgon(F.BL, f, t, false), p); scen.updateMatrixWorld(true); await F.textur(t);
 }
 
 // ---- fågeln: gula fågeln ur 087 (kropp, öga, främre och bakre vinge, två ben). Origo i fötterna. s.f = { x, y, z, spegel, flax: 0–1 (vingen ner) } ----
-const FAGEL = await (async () => { const D = RQ + 'fagel-gul/delar/', [kb, vb] = await Promise.all([bild(D + 'fagel-kropp.png'), bild(D + 'fagel-vinge.png')]), S = 0.17;
-  const G = new THREE.Group(), B = new THREE.Group(); G.add(B); B.position.y = (928 - 512) / 1024 * S; scen.add(G);
-  const ben = img => { const c = duk(1024, 1024), q = c.getContext('2d'); q.lineCap = q.lineJoin = 'round'; q.strokeStyle = '#E07A1F';
-    for (const x of [575, 650]) { q.lineWidth = 15; q.beginPath(); q.moveTo(x, 800); q.lineTo(x - 4, 905); q.stroke(); q.lineWidth = 11; for (const d of [-26, 0, 26]) { q.beginPath(); q.moveTo(x - 4, 905); q.lineTo(x - 4 + d + 12, 928); q.stroke(); } }
-    q.drawImage(img, 0, 0); return c; };
-  const kantad = (img, ton) => { const c = duk(1024, 1024), q = c.getContext('2d'), R = 13; for (let a = 0; a < 24; a++) q.drawImage(img, R * Math.cos(a * PI / 12), R * Math.sin(a * PI / 12));
-    q.globalCompositeOperation = 'source-in'; q.fillStyle = '#FFFDF6'; q.fillRect(0, 0, 1024, 1024); q.globalCompositeOperation = 'source-over';
-    const t = duk(1024, 1024), w = t.getContext('2d'); w.drawImage(img, 0, 0); if (ton) { w.globalCompositeOperation = 'multiply'; w.fillStyle = ton; w.fillRect(0, 0, 1024, 1024); w.globalCompositeOperation = 'destination-in'; w.drawImage(img, 0, 0); }
-    q.drawImage(t, 0, 0); return tex(c); };
-  const yta = (map, px, py, z) => { const g = new THREE.PlaneGeometry(S, S); g.translate((512 - px) / 1024 * S, (py - 512) / 1024 * S, 0); const m = new THREE.Mesh(g, urklipp(map));
-    Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: map, emissiveIntensity: 0.12 }); m.customDepthMaterial = djup(map); m.position.set((px - 512) / 1024 * S, (512 - py) / 1024 * S, z); B.add(m); return m; };
-  const BAK = yta(kantad(vb, '#E8A04A'), 560, 470, -0.006), VINGE = yta(kantad(vb), 528, 512, 0.004); yta(kantad(ben(kb)), 512, 512, 0);
-  const e = duk(1024, 1024), q = e.getContext('2d'); q.fillStyle = '#2a1d1a'; q.beginPath(); q.ellipse(717, 370, 23, 27, 0, 0, 7); q.fill(); q.fillStyle = '#fff'; q.beginPath(); q.arc(709, 359, 8, 0, 7); q.fill();
-  yta(tex(e), 717, 370, 0.002);
-  return { G, VINGE, BAK, S }; })();
+const FAGEL = await byggFagel(scen);
 function fageln(f) {
   FAGEL.G.visible = !!f; if (!f) return;
   FAGEL.G.position.set(f.x, Y0 + (f.y || 0), f.z); FAGEL.G.scale.set(f.spegel ? -1 : 1, 1, 1); FAGEL.G.rotation.z = (f.vrid || 0) * PI / 180;
@@ -52,7 +38,7 @@ function fageln(f) {
 
 // ---- paraplyet (svampparaplyet, Sanna 2026-12-19 nr 1): en sak i lammets högra tass (riggens sakIn, verktyg/rigg-motor.js), så att det följer armen och står upprätt (folj 0).
 // s.para: 1 = i tassen. s.kontur: k 0–1, konturen som kritan ritar, som en sak på samma plats. PARA: bild, greppet om skaftet och foten (bildens px)
-const PARA = { fil: RQ + 'paraply-skog/cut/paraply-skog', grepp: [350, 575], fot: [350, 663], skala: 1.6, v: -14, duk: [[25, 30], [680, 360]] };   // svampparaplyet (rekvisita/paraply-skog.md)   // v: lutar in över lammets huvud
+const PARA = { fil: RQ + 'paraply-skog/cut/paraply-skog', grepp: [350, 650], fot: [350, 663], skala: 1.6, v: -13, duk: [[25, 30], [680, 360]] };   // svampparaplyet (rekvisita/paraply-skog.md)   // v: lutar in över lammets huvud
 const [PIM, PJ, PHREF] = await Promise.all([bild(PARA.fil + '.png'), fetch(PARA.fil + '-kontur.json').then(r => r.json()), dataUrl(PARA.fil + '.png')]);
 const SVGP = document.createElementNS('http://www.w3.org/2000/svg', 'path'); SVGP.setAttribute('d', PJ.d); $('defs').appendChild(SVGP);   // bara för att mäta konturen, ritas aldrig
 const PLANG = SVGP.getTotalLength();
@@ -116,7 +102,7 @@ let nr = 0;
 window.rad = async (s, t = 1.7 * nr++) => {
   SKOG.lev(t, (s.vick || []).map(n => [n, 1])); TITEL.G.visible = !!s.titel;
   await lammet(s.l, t, s); fageln(s.f); bagen(s.bage || 0, s.kritan === 'bage');
-  const [pos, mal, fov, blur] = VY[s.vy]; cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(mal); cam.updateMatrixWorld(true);
+  const [pos, mal, fov, blur] = Array.isArray(s.vy) ? V(...s.vy) : VY[s.vy]; cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(mal); cam.updateMatrixWorld(true);   // vy: ett namn i VY eller [x, y, d, { v, dy, mz, fov }] (kameraprovet)
   const gl = (s.glimt || []).map(g => g === 'bage' ? v3(BAGE.x, Y0 + BAGE.y + BAGE.r, BAGE.z + 0.1) : (([, , h, x, z]) => v3(x, Y0 + h * 0.8, z + 0.05))(TRADPOS[g]));
   GLIMTAR.forEach((g, i) => { g.visible = i < gl.length; if (g.visible) { g.position.copy(gl[i]); const r = s.glimt[i] === 'bage' ? 1.8 : 0.6; g.scale.set(r, r, 1); g.material.opacity = 0.5; } });
   if (s.l) await F.textur(t);   // kortets kant och boil räknas mot kamerans avstånd

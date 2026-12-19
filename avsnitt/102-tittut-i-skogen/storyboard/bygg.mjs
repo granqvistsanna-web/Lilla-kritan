@@ -8,14 +8,17 @@ import { existsSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { join, extname } from 'node:path';
 import { homedir, tmpdir } from 'node:os';
-import { RADER, ROST, UPPSKATTAD, TITEL, ROSTMAPP, MATTA } from './rader.mjs';
+import { RADER, ROST, UPPSKATTAD, TITEL, ROSTMAPP, MATTA, kamLerp, STEG, KAMTID } from './rader.mjs';
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 
 const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname;
 const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/' + ROSTMAPP + '/';
 // scenens tider (grind 6, fframes): storyboard/rader.json
-await writeFile(HÄR + 'rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST }));
+await writeFile(HÄR + 'rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud, kam }) => ({ id, d, malin, ljud, kam })), ROST }));
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
+// grind 6 (fframes): raderna med start (s), läget (lage = radens s i rader.mjs, ärvt) och kamerarörelsen, i kritan::rader-formatet
+await mkdir(HÄR + '../fframes/data', { recursive: true });
+await writeFile(HÄR + '../fframes/data/rader.json', JSON.stringify({ RAD: RADER.map(({ id, d, malin, ljud, kam, t, s }) => ({ id, d, malin: malin || [], ljud: ljud || [], kam, s: t, lage: s })), ROST, ORD: {}, DURATION: t }));
 const ARG = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const FALT = ARG('--falt'), BARA = ARG('--rader')?.split(','), UT = ARG('--ut');   // prov: bara några rader i en egen mapp, utan tabell och animatik
 const LANGD = t, tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
@@ -36,6 +39,10 @@ for (const r of RADER) {
   if (BARA && !BARA.includes(r.id)) continue;
   await p.evaluate(s => window.rad(s), r.s); await p.waitForTimeout(80);
   await (await p.$('#ram')).screenshot({ path: `${MAPP}/${r.id}.jpg`, type: 'jpeg', quality: 86 });
+  if (r.kam && !UT) { await mkdir(MAPP + '/rorelse', { recursive: true });   // kamerarörelsen i steg till animatiken (frames/rorelse/<id>-<n>.jpg)
+    for (let n = 0; n < STEG; n++) { const k = n / STEG, e = k * k * (3 - 2 * k);
+      await p.evaluate(s => window.rad(s), { ...r.s, vy: kamLerp(r.kam.start, r.kam.slut, e) }); await p.waitForTimeout(40);
+      await (await p.$('#ram')).screenshot({ path: `${MAPP}/rorelse/${r.id}-${n}.jpg`, type: 'jpeg', quality: 80 }); } }
 }
 await b.close(); srv.close();
 if (UT) process.exit(0);
@@ -82,7 +89,8 @@ console.log(`${RADER.length} bilder, ${tid(LANGD)}`);
 
 // --- animatiken (valfri) ---------------------------------------------------------------------------------------------------
 if (process.argv.includes('--animatik')) {
-  const lista = RADER.map(r => `file '${HÄR}frames/${r.id}.jpg'\nduration ${r.d}`).join('\n') + `\nfile '${HÄR}frames/${RADER.at(-1).id}.jpg'\n`;
+  const lista = RADER.map(r => (r.kam ? Array.from({ length: STEG }, (_, n) => `file '${HÄR}frames/rorelse/${r.id}-${n}.jpg'\nduration ${(KAMTID(r.d) / STEG).toFixed(3)}\n`).join('') : '')
+    + `file '${HÄR}frames/${r.id}.jpg'\nduration ${(r.kam ? r.d - KAMTID(r.d) : r.d).toFixed(3)}`).join('\n') + `\nfile '${HÄR}frames/${RADER.at(-1).id}.jpg'\n`;
   await writeFile(join(tmpdir(), ROSTMAPP + '-lista.txt'), lista);
   const ljud = [], saknas = new Set();
   const med = (f, s, v, x) => existsSync(f) ? ljud.push([f, s, v, x]) : saknas.add(f.replace(ROT, ''));

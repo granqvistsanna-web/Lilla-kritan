@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 076 Der Leopard besucht die Tiere
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-076-de.mp4` (6:22, med det tyska prenumerera-kortet *Abonnieren*). Miniatyr: `thumbnail/miniatyr-bok-de.png`. Ej uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-076-de.mp4` (6:22, med det tyska prenumerera-kortet *Abonnieren*). Miniatyr: `thumbnail/miniatyr-bok-de.png`. Uppladdad 19 dec 2026, schemalagd till 20 dec 2026 kl. 09:00: https://youtu.be/fpB1FmayxaE (spellistor Alle Folgen + Geschichten aus dem Pop-up-Buch). **Miniatyren är en automatisk bild ur filmen:** Studio krävde engångsverifiering för fler egna miniatyrer 19/12; byt till filen när gränsen släppt (videons ⋮-meny/Ändra).
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och djuren svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Kommer också i mixen *Auf dem Bauernhof* (`produktion/youtube/mix/bauernhof-mix-de/`).
 

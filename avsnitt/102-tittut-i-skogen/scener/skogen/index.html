@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>102 Tittut i skogen – skogen till fframes</title>
+<!-- Bara skogen (storyboard/skog.js) och ljuset, för produktion/fframes-bok/exportera-scen.mjs. Lammet, fågeln, regnet och kameran görs i Rust (fframes/). -->
+<style>
+  html, body { margin: 0; background: #111; }
+  #ram { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  canvas#bild { display: block; width: 1920px; height: 1080px; filter: saturate(1.08) contrast(1.04); }
+  #kort { position: absolute; left: -99999px; top: 0; visibility: hidden; }
+  #ov { position: absolute; inset: 0; }
+  #vinjett { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(70, 80, 70, 0.07) 100%); }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=block">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<svg id="kort" xmlns="http://www.w3.org/2000/svg" viewBox="-420 -560 1864 1860" width="1864" height="1860">
+  <defs id="defs">
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-700" y="-760" width="2500" height="2200">
+      <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
+      <feDisplacementMap id="boilStyrka" in="SourceGraphic" scale="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#boil)"><g id="figurer"></g></g>
+</svg>
+<div id="ram"><canvas id="bild"></canvas><div id="vinjett"></div><svg id="ov" viewBox="0 0 1920 1080"></svg></div>
+<script src="/verktyg/blinka.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script type="module">
+import { $, scenen, kortmotor, ljuset, DAGSLJUS, figurKort, VB } from '/produktion/three-rum/popupbok/uppslag.js';
+import { skogen, byggFagel } from '/avsnitt/102-tittut-i-skogen/storyboard/skog.js';
+const { scen, cam } = scenen(), { kort } = kortmotor(scen, null, { kskugga: ['38,58,30', 0.34, 0.2], mjuk: true });
+ljuset(scen, DAGSLJUS); const moln = scen.getObjectByName('molnskugga'); if (moln) moln.visible = false;
+const SKOG = await skogen(scen, kort);
+const FAGEL = await byggFagel(scen); FAGEL.G.visible = false;   // Rust visar och flyttar den
+// lammets kort som i storyboarden (scen.js), bara för kontaktskuggan: Rust ritar lammet på ett eget kort (kritan::ludde)
+VB.x = -420; VB.w = 1864; VB.y = -560; VB.h = 1860;
+const L = await v2rigg('lammet-ludde'), G = L.figur(512, L.FOTTER, 1, $('figurer'));
+const F = await figurKort(scen, cam, L, G, { fot: L.FOTTER, topp: 104, hojd: 0.42, blink: 37 }); F.m.name = 'lammets kort'; F.m.visible = false;
+if (scen.children.at(-1) !== F.m) scen.children.at(-1).name = 'lammets skugga';
+window.SCEN = scen; window.seek = t => SKOG.lev(t); window.ready = Promise.resolve(true);
+</script>
+</body>
+</html>

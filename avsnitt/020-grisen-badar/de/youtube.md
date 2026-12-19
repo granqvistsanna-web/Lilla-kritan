@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 020 Das Schwein badet
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-020-de.mp4` (4:30). Miniatyr: **saknas**, ingen `thumbnail/miniatyr-strimma-de.png` än.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-020-de.mp4` (4:30). Miniatyr: `thumbnail/miniatyr-strimma-de.png`. Uppladdad 19 dec 2026, schemalagd till 22 dec 2026 kl. 09:00: https://youtu.be/5SymOTRdLVg (spellistor Alle Folgen + Kleine Tiergeschichten). **Miniatyren är en automatisk bild ur filmen:** Studio krävde engångsverifiering för fler egna miniatyrer 19/12; byt till filen när gränsen släppt (videons ⋮-meny/Ändra).
 
 En bilderbok utan sång (Kleine Tiergeschichten): Mama (ElevenLabs) berättar och grisen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 

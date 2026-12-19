@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 024 Das Lamm zieht sich an
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-024-de.mp4` (3:08). Miniatyr: **saknas**, ingen `thumbnail/miniatyr-strimma-de.png` än. Miniatyrtexten bör inte vara *Anziehen*, som redan hör till zebran i 052 (samma som på engelska: "Boots On!"); förslag *Stiefel an!*
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-024-de.mp4` (3:08). Miniatyr: `thumbnail/miniatyr-strimma-de.png`. Uppladdad 19 dec 2026, schemalagd till 29 dec 2026 kl. 09:00: https://youtu.be/Yl62Ao8upLQ (spellistor Alle Folgen + Kleine Tiergeschichten). **Miniatyren är en automatisk bild ur filmen:** Studio krävde engångsverifiering för fler egna miniatyrer 19/12; byt till filen när gränsen släppt (videons ⋮-meny/Ändra).
 
 En bilderbok utan sång (Kleine Tiergeschichten): Mama (ElevenLabs) berättar och lammet svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
