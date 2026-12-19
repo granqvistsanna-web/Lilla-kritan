@@ -6,6 +6,9 @@
 >
 > Visas som 099:s mamma ([`mamma-langhals`](mamma-langhals.md)): foten eller kammen först, sedan ett glatt ansikte, aldrig hela den stora kroppen nära kameran på en gång. Därför finns hon i två former: **riggen** (hela kroppen på avstånd, `djur_rund.py`) och **två nära bilder** (foten med nedre delen av benet, huvudet med kammen och övre halsen).
 
+## Beslut 2026-12-19: vuxnare, samma rigg som dinon
+Sanna: *"mom should look more grown up but basically same rig"*. Mamma är nu pappersdockan på fyra ben (`dino-docka.js`, `DinoDocka.FAMILJ.mamma`) i lila: 1,6 gånger dinon, litet avlångt huvud på lång hals, långa ben, lång svans och ögonfransar. Det är en platshållare i kod tills hennes egna Flow-lager (huvud, kropp med små prickar) ligger i `assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/figurer/mamma/`. Prov: `familj.html` i samma mapp. Besluten nedan (två ben, rosa) gäller den äldre upprätta mamman.
+
 ## Beslut 2026-12-18 (kväll): på två ben
 Sanna visade en bild på en lila parasaurolophus som står upprätt (stockbild, bara som smakprov, används aldrig som referens). Svar på frågorna:
 - **Hur ska mamma stå?** *"Två ben, som bilden"*. Mamma står upprätt som dinon, inte på fyra ben. Riggas med `lk-figur` som dinon, inte `djur_rund.py`. Fyrbensarket (`dockark.jpeg`, `ark-*`, `sida-*`) läggs åt sidan.

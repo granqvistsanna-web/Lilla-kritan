@@ -35,6 +35,31 @@ const FIG = {
   tri: figur({ hue: 24, matt: 0.95, ljus: 0.02, horn: true, fro: 1.7 }),
 };
 const H = { dinon: 330, mamma: 520, s1: 225, s2: 215, s3: 220, tri: 430 };
+// Hjälten ur den delade riggen (dino-docka.js: sitta, uttryck, gång; framvyn dino-fram.js när huvudet vrids mot oss).
+// Familjen och triceratopsen är kvar i den färgade kopian (./dino-docka.js). Radernas pose-fält översätts här.
+const RIGG = '/assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/';
+const [DOCKA, FRAMVY] = await Promise.all([DinoDocka.ladda(RIGG), DinoFram.ladda(RIGG + 'framvy/')]);
+const { blanda: bl, pose: dp, POSER, ss: dss } = DinoDocka, STEG = 34 / (0.6 * 0.95);
+function hjalte(ctx, p, T, x, y, h, spegel) {
+  const k = h / HOJD, amp = Math.min(1, Math.abs(p.v || 0) / (STEG * k));
+  let st = amp > 0.02 ? bl(dp('sta', T), dp('ga', T * Math.max(1, Math.abs(p.v || 0) / (STEG * k))), amp) : dp('sta', T);
+  if (p.sank) st = bl(st, POSER.hukaHopp, Math.min(1, p.sank / 0.3));            // gunga i knäna inför ett hopp
+  if (p.sitta) { st = bl(st, POSER.sitta, p.sitta); st.vik = dss(0.35, 0.9, p.sitta); }
+  st.huvud += (p.huvud || 0) + (p.nick ? 7 * p.nick * Math.sin(T * 2 * PI / 0.6) : 0) + (p.skaka ? 5 * p.skaka * Math.sin(T * 2 * PI / 0.36) : 0);
+  st.svans += p.svans || 0; st.rop = p.rop || 0; st.mun = p.tugg ? p.tugg * Math.max(0, Math.sin(T * 2 * PI / 0.5)) : 0;
+  if (p.blick) { st.titt = 4 * p.blick[0]; st.tittY = 5 * p.blick[1]; }
+  st.uttryck = p.mun === 'ledsen' ? 'ledsen' : (p.stora || 0) > 0.5 ? 'kawaii' : 'lugn';
+  if (p.mun === 'glad') { st.skratt = 0.45; st.kind = 0.5; }
+  const fram = kl(((p.vrid || 0) - 0.35) / 0.3);                                   // vrid 0–1: tonar över till framvyn
+  ctx.save(); ctx.translate(x, y - (p.skutt || 0)); ctx.rotate((p.lut || 0) * PI / 180);
+  if (fram < 1) { ctx.save(); ctx.globalAlpha = 1 - fram; ctx.scale(spegel ? -k : k, k); ctx.translate(-FOT[0], -FOT[1]);
+    const info = DOCKA.rita(ctx, st, { markskugga: false, t: T });
+    if (p.blad) { const [mx, my] = info.mun; ctx.translate(mx, my); ctx.rotate(info.munVinkel - 0.5); ctx.fillStyle = '#5BA64E'; ctx.strokeStyle = '#3A7A38'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-40, -22, -86, -6); ctx.quadraticCurveTo(-42, 10, 0, 0); ctx.fill(); ctx.stroke(); }
+    ctx.restore(); }
+  if (fram > 0) { const kf_ = h / 650; ctx.globalAlpha = fram; ctx.scale(kf_, kf_); ctx.translate(-DinoFram.FOT[0], -DinoFram.FOT[1]); FRAMVY.rita(ctx, T, { ga: 0, markskugga: false }); }
+  ctx.restore();
+}
 
 // ---- sakerna ----
 const BLD = {};
@@ -122,7 +147,7 @@ function skugga(x, w) { const l = lag(1); X.fillStyle = 'rgba(60,90,50,0.16)'; X
 function ritaFig(f, T) {
   const l = lag(1), h = (f.h || H[f.f]), x = l.X(f.x), y = l.Y(f.y ?? G);
   if ((f.y ?? G) >= G - 1 && !f.ingenSkugga) skugga(f.x, h * 0.62 * (1 - 0.3 * kl((f.pose?.skutt || 0) / 60)));
-  rita(X, FIG[f.f], f.pose || {}, T, x, y, h * l.z, !!f.spegel);
+  (f.f === 'dinon' ? hjalte : (c, p, ...r) => rita(c, FIG[f.f], p, ...r))(X, f.pose || {}, T, x, y, h * l.z, !!f.spegel);
 }
 function ritaSten(n, s, T) {   // s = { x, f (fyllnad 0–1), d } – fylls inifrån när kritan ritat konturen
   const l = lag(1), b = BLD[n], h = STEN[n].h * l.z * (b.height / (b.height - 30)), w = h * b.width / b.height, x = l.X(s.x), y = l.Y(G + 6);
@@ -231,7 +256,7 @@ function utsikt(o, T) {
   }
   if (o.glimtBerg) glimt(bx, by, bb * 0.3, o.glimtBerg);
   X.restore();
-  if (o.dino) { const p = o.dino; rita(X, FIG.dinon, p.pose || {}, T, p.x, p.y, p.h, true); }
+  if (o.dino) { const p = o.dino; hjalte(X, p.pose || {}, T, p.x, p.y, p.h, true); }
 }
 
 // =============================================================================================================================
@@ -308,12 +333,12 @@ const ROW = {
     tri(TX, { huvud: kf(u, [[p, 3], [p + 0.6, 24], [p + 1.3, 14]]), skaka: hall(u, p + 1.4, p + 2.3, 0.1), skutt: 14 * hall(u, p, p + 1.4, 0.4), blick: [0, -1] })] }; },
   '24': u => ({ cam: { x: 760, y: 610, z: 1.22 }, orm: 'hog', fig: [dino(440, { huvud: 8 }), tri(TX, { huvud: kf(u, [[0, 24], [0.6, -4]]), skutt: kf(u, [[0, 14], [0.6, 0]]) })] }),
   '25': u => ({ cam: { x: kf(u, [[1.0, 740], [2.8, 560]]), y: kf(u, [[1.0, 640], [2.8, 760]]), z: kf(u, [[1.0, 1.22], [2.8, 2.1]]) }, orm: 'hog',
-    fig: [dino(440, { huvud: kf(u, [[0.3, 8], [1.0, -10]]), sank: kf(u, [[0.6, 0], [1.6, 1]]), mun: u > 0.2 ? 'ledsen' : 'le', blick: [0.3, 1] }), tri(TX, { huvud: -4 })] }),
+    fig: [dino(440, { huvud: kf(u, [[0.3, 8], [1.0, -10]]), sitta: kf(u, [[0.6, 0], [1.6, 1]]), mun: u > 0.2 ? 'ledsen' : 'le', blick: [0.3, 1] }), tri(TX, { huvud: -4 })] }),
   '26': u => ({ cam: { x: 740, y: 680, z: 1.4 }, orm: 'hog',
-    fig: [dino(440, { huvud: kf(u, [[0.9, -10], [1.5, 8]]), sank: kf(u, [[0.9, 1], [1.6, 0.7]]), mun: u > 1.2 ? 'le' : 'ledsen', blick: [0.6, -0.5] }),
+    fig: [dino(440, { huvud: kf(u, [[0.9, -10], [1.5, 8]]), sitta: kf(u, [[0.9, 1], [1.6, 0.85]]), mun: u > 1.2 ? 'le' : 'ledsen', blick: [0.6, -0.5] }),
       tri(kf(u, [[0, TX], [0.7, 950]]) - 18 * bump(u, 0.8, 0.6), { huvud: kf(u, [[0.5, 0], [0.8, -12], [1.6, -12], [2.1, 0]]), mun: 'glad' }, { d: 0 })] }),
   '27': u => { const K = teckningsTid(u, 0.2, 3.4, 7.1); return { cam: { x: 660, y: 720, z: 1.4 }, orm: 'hog',
-    fig: [dino(440, { sank: kf(u, [[0.2, 0.7], [1.0, 0]]), huvud: 4, blick: [1, 0.6], stora: hall(u, 5.5, 9) }), tri(kf(u, [[0.2, 950], [1.8, TXS]]), { huvud: 0, blick: [-1, 0.5] })],
+    fig: [dino(440, { sitta: kf(u, [[0.2, 0.85], [1.0, 0]]), huvud: 4, blick: [1, 0.6], stora: hall(u, 5.5, 9) }), tri(kf(u, [[0.2, 950], [1.8, TXS]]), { huvud: 0, blick: [-1, 0.5] })],
     sten: { liten: { x: STEN.liten.x, f: K.f, k: K.k } }, kritanSten: { n: 'liten', ...K, u } }; },
   '28': u => ({ cam: { x: 660, y: 720, z: 1.4 }, orm: 'hog', sten: { liten: { x: STEN.liten.x } }, glimtar: [[...varld([STEN.liten.x, G - 30]), 90, hall(u, 0, 0.8, 0.15)]],
     fig: [tri(TXS, { huvud: 0 }), dino(kf(u, [[1.0, 440], [1.8, STEN.liten.x]]), { huvud: kf(u, [[1.8, 4], [2.3, 14]]), stora: hall(u, 2.6, 9), lut: 4 * Math.sin((u - 1.8) * 9) * hall(u, 1.8, 3.6, 0.2), mun: u > 2.7 ? 'le' : 'le' },

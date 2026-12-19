@@ -24,7 +24,21 @@ const TITEL = await titeln(scen, 'Var är mamma?', 0.5, '#4E9A4A', 3); TITEL.G.p
 // ---- figurerna: [bild, höjd]. spegel: mamma och syskonen tittar åt vänster i bilden ----
 const BILD = { dinon: [K_ + 'dinon-tuta/premium/cut/tuta-rosa-hel.png', 0.24], mamma: [K_ + 'mamma-tuta/cut/mamma-hel.png', 0.44], syskon: [R_ + 'dino-syskon/cut/syskon-hel.png', 0.13],
   tri: [K_ + 'triceratopsen/cut/triceratops-hel.png', 0.3], liten: [R_ + 'stenar-dino/cut/sten-liten.png', 0.045], stor: [R_ + 'stenar-dino/cut/sten-stor.png', 0.11] };
+// dinon ur riggen (DA-1, dino-docka.js och framvyn dino-fram.js): en stillbild per pose, beskuren till figuren. Höjden följer posen
+// (sittande blir lägre), framvyn lika hög som profilen. s.k: dino({ pose: 'sta' | 'vanster' | 'sitta' | 'fram' }), sta tittar åt höger.
+const RIGG = '/assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/';
+const [DOCKA, FRAMVY] = await Promise.all([DinoDocka.ladda(RIGG), DinoFram.ladda(RIGG + 'framvy/')]);
+const beskur = c => { const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < c.height; y++) for (let i = 0; i < c.width; i++) if (d[(y * c.width + i) * 4 + 3] > 8) { x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const u = duk(x1 - x0 + 1, y1 - y0 + 1); u.getContext('2d').drawImage(c, -x0, -y0); return u; };
+const dinoBild = (pose, spegel) => { const c = duk(1400, 1200), x = c.getContext('2d'); x.translate(spegel ? 1372 : 28, 400); if (spegel) x.scale(-1, 1);
+  pose === 'fram' ? FRAMVY.rita(x, 0.3, { ga: 0, markskugga: false }) : DOCKA.rita(x, { ...DinoDocka.pose(pose === 'vanster' ? 'sta' : pose, pose === 'sitta' ? 3 : 0.3) }, { markskugga: false });
+  return beskur(c); };
+const DINO = { sta: dinoBild('sta', true), vanster: dinoBild('sta', false), sitta: dinoBild('sitta', true), fram: dinoBild('fram', false) };
+delete BILD.dinon;
 const KORT = {};
+for (const [n, c] of Object.entries(DINO)) { const h = 0.22 * (n === 'fram' ? 1 : c.height / DINO.sta.height), t = tex(c);
+  KORT['dinon-' + n] = [0, 1].map(() => { const k = kort(t, h, 0, -20); k.m.visible = false; if (k.flik) k.flik.visible = false; return k; }); }
 for (const [n, [f, h]] of Object.entries(BILD)) { const t = await lad(f); KORT[n] = [0, 1, 2].map(() => { const k = kort(t, h, 0, -20); k.m.visible = false; if (k.flik) k.flik.visible = false; return k; }); }
 // trollsländan: kroppen och två vingar på ett kort
 const TROLL = await (async () => { const [kr, vi] = await Promise.all(['trollslanda-kropp', 'trollslanda-vinge'].map(n => new THREE.ImageLoader().loadAsync(R_ + 'trollslanda/cut/' + n + '.png')));
@@ -120,9 +134,10 @@ window.rad = (s, t = 1.7 * nr++) => {
   FRAM.forEach((k, i) => { const g = (s.gras || [])[i]; k.m.visible = !!g; if (g) { const [x, z, h] = g; k.m.position.set(x, Y0, z); k.m.scale.set(h / 0.2, h / 0.2, 1); } });
   // s.k = [[namn, x, z, { y, spegel, vrid, sank }]]: sank sänker kortet (dinon sitter, hornen över ormbunkarna)
   const anv = {};
-  for (const [n, x, z, o = {}] of s.k || []) {
+  for (let [n, x, z, o = {}] of s.k || []) {
     if (n === 'troll') { Object.assign(TROLL.m.position, { x, y: Y0 + (o.y ?? 0.22), z }); TROLL.m.scale.x = o.spegel ? -1 : 1; TROLL.m.visible = true; continue; }
     if (n.startsWith('kontur-')) { const m = KONTUR[n.slice(7)]; m.position.set(x, Y0 + 0.002, z + 0.004); m.visible = true; continue; }
+    if (n === 'dinon') { n = 'dinon-' + (o.pose || 'sta'); o = { ...o, spegel: 0 }; }   // riggens dino: riktningen ligger i posen
     const k = KORT[n][anv[n] = (anv[n] ?? -1) + 1]; k.m.visible = true; k.m.position.set(x, Y0 + 0.002 + (o.y ?? 0) - (o.sank ?? 0), z);
     k.m.scale.set(o.spegel ? -1 : 1, 1, 1); k.m.rotation.z = (o.vrid ?? 0) * Math.PI / 180;
     if (k.flik) { k.flik.visible = !o.y && !o.sank; k.flik.position.set(x, Y0 + 0.0009, z + 0.004); }

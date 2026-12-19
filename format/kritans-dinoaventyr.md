@@ -45,6 +45,8 @@ Figurfil: [`karaktarer/dinon-tuta.md`](../karaktarer/dinon-tuta.md).
 - **Mamma**: samma art, ~~går på fyra ben~~ upprätt på två ben (mamma-sessionen 2026-12-18), och syskonen också på två ben, *"kanske se lite annorlunda ut"* (Sanna 2026-12-18). ca 1,6 gånger så hög som dinon, med en lång kam. Samma färger som dinon (rosa och lila sedan 2026-12-18, mamma-sessionen frågar Sanna). Visas som 099:s mamma: foten eller kammen först, sedan ett glatt ansikte, aldrig hela den stora kroppen nära kameran på en gång.
 - **Syskonen**: tre stycken, lite mindre än dinon, på fyra ben i en rad bakom mamma (riggen `dino-fyra` med en kamknopp). De är statister.
 - Familjen syns i avsnitt 1 och 8. Däremellan hörs bara mammas svar.
+- **Ny familj 2026-12-19** (Sanna: figurerna ska se mer olika ut): **två syskon**, lika stora som dinon, i **olika färger** (ett gult, ett turkosblått) och med lite olika form på huvud och kropp (ett runt och tjockt, ett långt och smalt). **Mamma** är lila, 1,6 gånger dinon, och ser vuxnare ut (litet avlångt huvud på lång hals, långa ben, lång svans, ögonfransar) men har samma rigg. Alla är pappersdockan `dino-docka.js` (`DinoDocka.FAMILJ`, prov i `familj.html` i `assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/`). Kodvarianterna är platshållare: nya huvuden, kroppar och mönster görs i Flow och läggs i `lager2/figurer/<id>/`.
+- **Fötterna ligger plant** (Sanna 2026-12-19): ett ben som står skjuvas i stället för att vridas, så sulan alltid är vågrät. `node familj-render.mjs kontroll` mäter sulans lutning och glappet mot marken för varje figur i varje rörelse.
 
 ## Gästerna: alla på fyra ben
 
