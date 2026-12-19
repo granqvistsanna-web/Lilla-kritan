@@ -116,7 +116,7 @@ let nr = 0;
 window.rad = async (s, t = 1.7 * nr++) => {
   SKOG.lev(t, (s.vick || []).map(n => [n, 1])); TITEL.G.visible = !!s.titel;
   await lammet(s.l, t, s); fageln(s.f); bagen(s.bage || 0, s.kritan === 'bage');
-  const [pos, mal, fov, blur] = VY[s.vy]; cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(mal); cam.updateMatrixWorld(true);
+  const [pos, mal, fov, blur] = Array.isArray(s.vy) ? V(...s.vy) : VY[s.vy]; cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(mal); cam.updateMatrixWorld(true);   // vy: ett namn i VY eller [x, y, d, { v, dy, mz, fov }] (kameraprovet)
   const gl = (s.glimt || []).map(g => g === 'bage' ? v3(BAGE.x, Y0 + BAGE.y + BAGE.r, BAGE.z + 0.1) : (([, , h, x, z]) => v3(x, Y0 + h * 0.8, z + 0.05))(TRADPOS[g]));
   GLIMTAR.forEach((g, i) => { g.visible = i < gl.length; if (g.visible) { g.position.copy(gl[i]); const r = s.glimt[i] === 'bage' ? 1.8 : 0.6; g.scale.set(r, r, 1); g.material.opacity = 0.5; } });
   if (s.l) await F.textur(t);   // kortets kant och boil räknas mot kamerans avstånd
