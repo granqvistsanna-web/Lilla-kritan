@@ -121,8 +121,7 @@ impl Dino {
             let gaende = (t - 0.3).max(0.) * FART;
             pos.z = (-1.45 + gaende.min(FART * (GANG - 0.9))) as f32;
             pos.y += (-0.006 * ut + 0.003 * ut * (4. * fas).cos()) as f32;   // lite nedsjunken i gången så benen når, en liten svikt per fotisättning
-            vrid("hips", 0., 0.02 * ut * fas.sin(), 0.01 * ut * fas.sin());
-            vrid("chest", 0., -0.015 * ut * fas.sin(), 0.);
+            // höften och bröstet vrids inte i gången: benen svänger bara framåt-bakåt, så en vridning flyttar de stående fötterna i sidled
             // mitt i gången tittar dinon mot kameran och nickar två gånger
             let titt = fonster(t, 3.4, 5.4, 0.45);
             let nick = 0.11 * fonster(t, 3.85, 5.05, 0.15) * (0.5 - 0.5 * (std::f64::consts::TAU * (t - 3.85) / 0.6).cos());

@@ -384,8 +384,7 @@ impl Dino {
             if let Some(u) = bak_steg_u(i, t) { vrid(nedre, 0.5 * (PI * u).sin(), 0., 0.); }
         }
         let _ = ut_bakben;
-        vrid("hips", 0., 0.02 * ut_bak * fas.sin(), 0.01 * ut_bak * fas.sin());
-        vrid("chest", 0., -0.015 * ut_bak * fas.sin(), 0.);
+        // höften och bröstet vrids inte i gången: benen svänger bara framåt-bakåt, så en vridning flyttar de stående fötterna i sidled
         vrid("neck1", 0.012 * ut_bak * (2. * fas).sin(), 0.025 * ut_bak * fas.sin(), 0.);
 
         // ---- klättringen: dinon reser sig kring baktårna, framfötterna lyfts upp på stenen, tårna hålls plana ----
