@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#dfe9d3">
+<svg width="0" height="0" style="position:absolute"><filter id="boil"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1"/><feDisplacementMap id="disp" in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<canvas id="c" width="1000" height="760" style="filter:url(#boil)"></canvas>
+<script src="../../dino-docka.js"></script><script>
+// Provsida för gula syskonet (syskon-1) ensamt och stort: prov-render.mjs styr rita(pose, t, zoom).
+// ?pose=ga|sta|hoppa|fnissa|sitta|plocka|ata|huka (pose eller rörelse ur DinoDocka), ga = går en bit och stannar.
+const D = DinoDocka, PI = Math.PI;
+let DOK;
+const gangK = t => D.ss(0.3, 0.7, t) * (1 - D.ss(2.6, 3.0, t));
+function lage(pose, t) {
+  if (pose !== 'ga') return D.pose(pose, t);
+  let s = 0; for (let u = 0; u < t; u += 1 / 120) s += gangK(u) / 120;
+  const F = D.FAMILJ.syskon1, tempo = 1 / 0.95;
+  const st = { ...D.pose('sta', t), gang: gangK(t), tempo, stegL: F.stegL, fas: s * tempo };
+  st.svans += 3 * gangK(t) * Math.sin(2 * PI * st.fas); return st;
+}
+function rita(pose, t, z = 1) {
+  const c = document.getElementById('c').getContext('2d');
+  document.getElementById('brus').setAttribute('seed', 1 + Math.floor(t * 6));
+  document.getElementById('disp').setAttribute('scale', 2.5);
+  c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#dfe9d3'; c.fillRect(0, 0, 1000, 760);
+  c.fillStyle = '#a9c79a'; c.fillRect(0, 690, 1000, 70);
+  let gatt = 0; if (pose === 'ga') for (let u = 0; u < t; u += 1 / 120) gatt += gangK(u) / 120;
+  const dx = pose === 'ga' ? 150 - gatt * D.FAMILJ.syskon1.stegL / (0.6 * 0.95) * z : 0;   // går åt vänster i sin egen fart (stegL per stödfas) och stannar
+  c.save(); c.translate(500 + dx, 690); c.scale(z, z); c.translate(-650, -676); DOK.rita(c, lage(pose, t), { t }); c.restore();
+  c.font = '600 34px system-ui'; c.fillStyle = 'rgba(60,70,55,0.8)'; c.fillText(pose, 24, 48);
+}
+(async () => { DOK = await D.ladda('../../', { ...D.FAMILJ.syskon1, lager: './' }); window.rita = rita; window.klar = true; })();
+</script>
