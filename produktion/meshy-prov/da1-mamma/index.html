@@ -114,6 +114,10 @@ const VYER = [
 ];
 function satt(v) { kam.position.set(...VYER[v].pos); kam.lookAt(...VYER[v].mal); kam.updateMatrixWorld(); }
 
+// spegelplan för ansiktet: halsbenets x (mammans hals sitter 0,25 m åt sidan om kroppens mitt; huvudet är symmetriskt kring den, uppmätt 19/12)
+hel.updateMatrixWorld(true);
+const MITTX = q.has('mittx') ? +q.get('mittx') : BEN.neck1 ? new THREE.Vector3().setFromMatrixPosition(BEN.neck1.matrixWorld).x : 0;
+const spegla = (p, n, sp) => { p.x = MITTX + (p.x - MITTX) * sp; n.x *= sp; };
 window.OGON = JSON.parse(q.get('ogon') || 'null');
 if (window.OGON && !q.has('utanogon')) {
   satt(1); hel.updateMatrixWorld(true);
@@ -124,8 +128,8 @@ if (window.OGON && !q.has('utanogon')) {
     if (!hit) { console.error('inget öga vid', x, y); continue; }
     const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
     for (const sp of [1, -1]) {                       // andra ögat: speglat över mittplanet (dinon är lång längs z)
-      const p = hit.point.clone(), nn = n.clone(); p.x *= sp; nn.x *= sp;
-      const d = ogonDekal(sp); OGONEN.push(d); d.position.copy(p).addScaledVector(nn, 0.006);
+      const p = hit.point.clone(), nn = n.clone(); spegla(p, nn, sp);
+      const d = ogonDekal(sp); OGONEN.push(d); d.position.copy(p).addScaledVector(nn, 0.012);
       d.lookAt(p.clone().add(nn)); d.scale.setScalar(st.y / 1.9); scen.add(d);
       if (BEN.head) { EXPORT.ogon.push(lokal(BEN.head, p, nn)); BEN.head.attach(d); }   // ögonen sitter på huvudbenet och följer med
     }
@@ -148,9 +152,9 @@ if (q.get('mun')) {
   }
   // en hel linje: ena sidan, mittpunkten på nosspetsen (stråle rakt bakifrån nosen i mittplanet), andra sidan speglad
   const [sist, sistN] = pts[pts.length - 1], tecken = Math.sign(sist.z);
-  const mh = new THREE.Raycaster(new THREE.Vector3(0, sist.y - 0.01 * st.y, tecken * 10), new THREE.Vector3(0, 0, -tecken)).intersectObjects(mesher, false)[0];
+  const mh = new THREE.Raycaster(new THREE.Vector3(MITTX, sist.y - 0.01 * st.y, tecken * 10), new THREE.Vector3(0, 0, -tecken)).intersectObjects(mesher, false)[0];
   const ut = (p, n) => p.clone().addScaledVector(n, 0.004);
-  const sida = pts.map(([p, n]) => ut(p, n)), spegel = sida.map(v => new THREE.Vector3(-v.x, v.y, v.z)).reverse();
+  const sida = pts.map(([p, n]) => ut(p, n)), spegel = sida.map(v => new THREE.Vector3(2 * MITTX - v.x, v.y, v.z)).reverse();
   const mitt = mh ? [ut(mh.point, mh.face.normal.clone().transformDirection(mh.object.matrixWorld))] : [];
   const kurva = new THREE.CatmullRomCurve3([...sida, ...mitt, ...spegel]);
   if (BEN.head) EXPORT.mun = kurva.getPoints(24).map(v => lokal(BEN.head, v, new THREE.Vector3(0, 1, 0)).p);
@@ -191,7 +195,7 @@ function dekaler(lista, tex, storlek) {
     const h = ray.intersectObjects(mesher, false)[0]; if (!h) { console.error('ingen yta vid', x, y); continue; }
     const n = h.face.normal.clone().transformDirection(h.object.matrixWorld), ben = styrben(h);
     for (const sp of [1, -1]) {
-      const p = h.point.clone(), nn = n.clone(); p.x *= sp; nn.x *= sp;
+      const p = h.point.clone(), nn = n.clone(); spegla(p, nn, sp);
       const d = new THREE.Mesh(new THREE.CircleGeometry(1, 40), mat);
       d.scale.set(storlek[0] * r * st.y / 1.9, storlek[1] * r * st.y / 1.9, 1);
       d.position.copy(p).addScaledVector(nn, 0.005); d.lookAt(p.clone().add(nn)); scen.add(d);
