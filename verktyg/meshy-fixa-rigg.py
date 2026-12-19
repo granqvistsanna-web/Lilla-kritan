@@ -28,6 +28,10 @@ assert W.dtype==np.float32
 if 'frontUpr.L' in idx:
     ben=[('frontUpr.L','frontLwr.L','chest',1.0),('clavicle.R','frontLwr.R','chest',1.0),
          ('rearLwr.L','rearHorselink.L','hips',1.0),('rearLwr.R','rearHorselink.R','hips',1.0)]
+elif 'rearUpr.R' in idx and 'rearLeg.L_01' in idx:
+    # stegosaurusen (20/12): clavicle.L/R fram, rearLeg.L_01 bak vänster men rearUpr.R bak höger; lederna sitter redan vid benen (x ±0,19)
+    ben=[('clavicle.L','frontLwr.L','chest',1.0),('clavicle.R','frontLwr.R','chest',1.0),
+         ('rearLeg.L_01','rearLwr.L','hips',1.0),('rearUpr.R','rearLwr.R','hips',1.0)]
 elif 'frontLeg.L_01' in idx:
     ben=[('frontLeg.L_01','frontLwr.L','chest',0.55),('frontLeg.R_01','frontLwr.R','chest',0.55),
          ('rearLeg.L_01','rearHorselink.L','hips',0.82),('rearLwr.R','rearHorselink.R','hips',0.82)]
