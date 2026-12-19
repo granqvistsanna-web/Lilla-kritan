@@ -1,0 +1,99 @@
+<!doctype html><meta charset="utf-8"><title>Flygödlan – rigg</title>
+<body style="margin:0;background:#BEDDE3">
+<svg width="0" height="0" style="position:absolute"><filter id="boil" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1800" height="1100"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap id="boilk" in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<canvas id="c" width="1600" height="900" style="filter:url(#boil)"></canvas>
+<script src="skrog.js"></script><script src="flygodla-docka.js"></script><script>
+// Flygödlans provsida: flyga (lugna vingslag), glida, landa, stå (andas, tittar, ropar, blir glad), lyfta och flyga vidare. 14 s i en loop.
+// ?render = styrs utifrån med window.rita(t) (rendera.mjs, kontroll.mjs). ?ark=uttryck = alla uttryck. ?nara = närbild.
+// Allt räknas ur t, inget minns mellan rutorna. Kanten: 3 px + 1 % av figurens höjd i bild (vita-kanter), räknad i riggens px.
+const { L, blanda, UTTRYCK } = FlygodlaDocka, PI = Math.PI, q = new URLSearchParams(location.search);
+const LANGD = 14, SK = q.has('nara') ? 1.0 : 0.62, MARK = 790, FX = 800, H0 = 330, HOJD = 560;   // HOJD = figurens höjd i riggen (kammen → fötterna)
+const mjuk = k => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); };
+const ss = (a, b, t) => mjuk((t - a) / (b - a));
+const KANT = (3 + 0.01 * HOJD * SK) / SK;   // vit kant, riggens px
+// fart (0–1) och sträcka (integrerad ur t, så att allt är deterministiskt)
+const fart = t => (t < 5.6 ? 1 : t < 7.6 ? 1 - ss(5.6, 7.6, t) : t < 11.7 ? 0 : ss(11.7, 14, t));
+const stracka = t => { let s = 0; const n = Math.ceil(t * 40); for (let i = 0; i < n; i++) s += fart((i + 0.5) * t / n) * t / n; return s; };
+const V = 230;   // riggens px/s i full fart
+
+// slag(t, t0, P, A): vingslag från t0 med perioden P och amplituden A (+ = ner). Bortre vingen följer 0,06 s efter.
+const slag = (t, t0, P, A) => A * Math.sin(2 * PI * (t - t0) / P);
+function vingslag(t) {
+  // flyga 0–2,4 (två slag), glida 2,4–4,4 (vingarna lite uppe), flyga 4,4–5,6 (ett slag)
+  if (t < 2.4) return slag(t, 0, 1.2, 22);
+  if (t < 4.4) { const g = ss(2.4, 2.8, t) * (1 - ss(4.0, 4.4, t)); return -7 * g + 1.5 * Math.sin((t - 2.4) * 2.2) * g; }
+  if (t < 5.6) return slag(t, 4.4, 1.2, 22 * ss(4.4, 4.7, t));
+  // landa 5,6–7,6: två lugna bromsslag, sedan stilla (viks 7,6–8,2)
+  if (t < 7.6) return slag(t, 5.6, 1.0, 20) * (1 - ss(7.3, 7.6, t));
+  // lyfta: slag från 11,5 (två slag på 2,5 s, så att loopen går ihop)
+  if (t >= 11.5) return slag(t, 11.5, 1.25, 22 * ss(11.5, 11.9, t));
+  return 0;
+}
+function lage(t) {
+  t = ((t % LANGD) + LANGD) % LANGD;
+  let vinge = 0, bort = 0, h = H0, rot = 0, huvud = 0, sy = 1, fall = 0, vingeS = 0, titt = 0, tittY = 0, kake = 0, glad = 0, blund = 0, kind = 0.55;
+  const amp = (a, b, A) => A * ss(a, a + 0.3, t) * (1 - ss(b - 0.3, b, t));
+  vinge = vingslag(t); bort = vingslag(((t - 0.06) % LANGD + LANGD) % LANGD) - vinge;   // bortre vingen följer 0,06 s efter
+  vingeS = 0.3 * ss(2.4, 2.8, t) * (1 - ss(4.0, 4.4, t));
+  // höjden: sjunker lite i glidet, ner till marken vid 7,6, upp igen från 11,7
+  h = H0 - 30 * ss(2.4, 4.4, t) + 30 * ss(4.4, 5.6, t) - H0 * ss(5.6, 7.6, t) + H0 * ss(11.7, 14, t);
+  // gungar med slagen (lyfts på nedslaget), bara i luften
+  const luft = Math.min(1, h / 60);
+  h += luft * 7 * Math.sin(2 * PI * t / 1.2 - 0.9) * (t < 2.4 || (t > 4.4 && t < 5.6) ? 1 : 0.4 * (1 - ss(6.8, 7.6, t)) * (t >= 5.6 && t < 7.6 ? 1 : 0) + 0.6 * ss(11.9, 12.4, t));
+  rot = -2 + 2 * ss(2.4, 2.9, t) * (1 - ss(4.0, 4.4, t)) + 12 * ss(5.6, 6.8, t) - 8 * ss(7.2, 7.8, t) - 4 * ss(11.3, 11.8, t) + 2 * ss(12.5, 14, t);
+  // fötterna sätts ner: hopsjunkning 7,55–7,95; satt fart 11,45–11,7
+  sy = 1 - 0.06 * Math.sin(PI * ss(7.55, 7.95, t)) - 0.06 * Math.sin(PI * ss(11.4, 11.75, t)) * (t < 11.75 ? 1 : 0);
+  fall = ss(7.6, 8.2, t) * (1 - ss(11.0, 11.5, t));
+  // huvudet följer kroppen 0,1 s efter och nickar lite med slagen
+  huvud = 2 * Math.sin(2 * PI * (t - 0.1) / 1.2) * (1 - fall) * luft - 3 * ss(5.2, 5.6, t) * (1 - ss(7.6, 8.0, t));
+  // ögonen leder: ner mot marken före landningen, upp före lyftet
+  tittY = 4 * ss(5.0, 5.3, t) * (1 - ss(7.6, 7.9, t)) - 4 * ss(11.0, 11.2, t) * (1 - ss(12.0, 12.4, t));
+  titt = -5 * ss(5.0, 5.3, t) * (1 - ss(7.6, 7.9, t));
+  // stå 8–11: andas, tittar fram mot oss (8,4–9,2), ropar (9,4–9,9), blir glad (10,0–10,9)
+  if (t >= 7.9 && t < 11.2) {
+    const a = Math.sin(2 * PI * (t - 7.9) / 2.4);
+    sy *= 1 + 0.012 * a; huvud += 1.2 * a;
+    const kik = ss(8.3, 8.5, t) * (1 - ss(9.1, 9.3, t)); titt += 5 * kik; tittY += -2 * kik; huvud += -3 * ss(8.4, 8.7, t) * (1 - ss(9.1, 9.4, t));
+    const rop = Math.sin(PI * ss(9.4, 9.95, t)); kake = 0.7 * rop; huvud += 6 * rop;
+    glad = ss(10.0, 10.15, t) * (1 - ss(10.85, 11.0, t)); kind = 0.55 + 0.45 * glad; huvud += 3 * Math.sin(PI * ss(10.0, 10.9, t));
+  }
+  // blink (inte mitt i glad)
+  for (const b of [1.6, 4.9, 8.2, 9.1, 12.6]) blund = Math.max(blund, 1 - Math.min(1, Math.abs(t - b) / 0.07));
+  return { t, h, rot, sy, vinge, bortVinge: bort, fall, vingeS, huvud, kake, glad, blund, titt, tittY, kind, s: stracka(t) };
+}
+
+let D; const c = document.getElementById('c').getContext('2d');
+function bakgrund(s, vit) {
+  if (vit) { c.fillStyle = '#7aa486'; c.fillRect(0, 0, 1600, 900); return; }
+  const g = c.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, '#BEDDE3'); g.addColorStop(0.55, '#F2E9D4'); g.addColorStop(0.75, '#FCE5C2'); c.fillStyle = g; c.fillRect(0, 0, 1600, 900);
+  c.fillStyle = '#FFFBF2'; for (const [x, y, r] of [[300, 160, 60], [1100, 120, 48], [1500, 220, 40]]) { const xx = ((x + s * 0.06) % 1900) - 150; c.beginPath(); c.ellipse(xx, y, r * 2, r, 0, 0, 2 * PI); c.fill(); }
+  c.fillStyle = '#AFD3AE'; c.beginPath(); c.moveTo(0, 700); for (let x = 0; x <= 1600; x += 40) c.lineTo(x, 690 + 18 * Math.sin((x + s * 0.3) / 120)); c.lineTo(1600, 900); c.lineTo(0, 900); c.fill();
+  const gy = 690 + (MARK - 600) * SK; c.fillStyle = '#8FC49A'; c.fillRect(0, gy, 1600, 900 - gy);
+  c.fillStyle = '#3E9B80'; for (let x = -((s * SK) % 140); x < 1600; x += 140) for (const [ox, oy] of [[0, 18], [70, 50]]) { c.beginPath(); c.ellipse(x + ox, gy + oy, 14, 5, 0, 0, 2 * PI); c.fill(); }
+  return gy;
+}
+function rita(t) {
+  const st = lage(t), vit = q.has('vit') || q.has('ark');
+  document.getElementById('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1);
+  const s = st.s * V, gy = bakgrund(s, vit);
+  const y0 = MARK - FlygodlaDocka.lagst({ ...st, x: 0, y: 0, h: 0 });   // fötterna på marken när h = 0
+  const ox = FX - 560 * SK, oy = q.has('nara') ? 470 - (y0 - st.h + 520) * SK : (gy ?? 690 + (MARK - 600) * SK) - MARK * SK;   // vid ?vit ritas ingen mark, men samma höjd
+  if (!vit) {   // kontaktskugga, mindre och svagare högre upp
+    const k = 1 - Math.min(1, st.h / 420); c.fillStyle = `rgba(21,71,63,${0.18 + 0.25 * k})`;
+    c.beginPath(); c.ellipse(ox + 640 * SK, oy + MARK * SK + 4, 190 * SK * (0.5 + 0.5 * k), 14 * SK, 0, 0, 2 * PI); c.fill(); }
+  c.save(); c.translate(ox, oy); c.scale(SK, SK); D.rita(c, { ...st, x: 0, y: y0 - st.h }, { kant: KANT }); c.restore();
+  window.senast = { st, y0, ox, oy };
+}
+function ark(t) {   // alla uttryck, på marken
+  const namn = Object.keys(UTTRYCK); c.fillStyle = '#7aa486'; c.fillRect(0, 0, 1600, 900);
+  namn.forEach((n, i) => { const s2 = 0.36, x = 40 + (i % 3) * 520, y = 40 + Math.floor(i / 3) * 430;
+    const st = { ...L({ fall: 1, rot: 4 }), ...UTTRYCK[n] }; c.save(); c.translate(x, y); c.scale(s2, s2); D.rita(c, st, { kant: KANT }); c.restore();
+    c.fillStyle = '#123'; c.font = '28px sans-serif'; c.fillText(n, x + 20, y + 380); });
+}
+window.lage = lage; window.LANGD = LANGD; window.SK = SK; window.KANT = KANT; window.HOJD = HOJD;
+(async () => {
+  D = await FlygodlaDocka.ladda('../'); window.D = D;
+  const R = q.has('ark') ? ark : rita; window.rita = R; window.klar = true;
+  if (!q.has('render')) { const s0 = performance.now(); (function f() { R(((performance.now() - s0) / 1000) % LANGD); requestAnimationFrame(f); })(); }
+})();
+</script>

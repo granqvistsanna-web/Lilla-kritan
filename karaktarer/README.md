@@ -47,6 +47,7 @@ Alla figurer följer stilguiden: mjuka runda former framifrån, prickögon i vit
 | Mamma långhals | [mamma-langhals.md](mamma-langhals.md) (099: foten och huvudet nära i `assets/karaktarer/mamma-langhals/cut/`; långt borta ritas hon i kod; heter "mamma") |
 | Triceratopsen | [triceratopsen.md](triceratopsen.md) (Kritans dinoäventyr, gästen i avsnitt 1: rosa triceratops på fyra ben, rund rigg i `assets/karaktarer/triceratopsen/`; heter "triceratopsen"; tagningar väntar på val) |
 | Mamma (dinons mamma) | [mamma-tuta.md](mamma-tuta.md) (Kritans dinoäventyr: gul parasaurolophus på fyra ben med lång kam, rund rigg och nära bilder i `assets/karaktarer/mamma-tuta/`; heter "mamma"; tagningar väntar på val) |
+| Flygödlan | [flygodlan.md](flygodlan.md) (Kritans dinoäventyr, gäst: persikoorange pteranodon som flyger, pappersdocka i `assets/karaktarer/flygodlan/rigg/`; heter "flygödlan"; flygprovet väntar på granskning) |
 
 ## Människor
 
