@@ -67,21 +67,12 @@ const FAMILJ = {
   // mamma: 1,6 gånger hjälten, litet avlångt huvud på lång hals, långa ben, lång svans, ögonfransar
   mamma:  { k: 0.80, stegL: 40, huvud: [0.8, 0.74], hals: 1.32, kropp: 0.95, ben: 26, svans: [1.25, 0.95], oga: 1.1, fransar: 1, utanKind: true,   // inga rosa kinder på mamma, inte heller när hon skrattar (Sanna 19/12)
     lar: { x: 866, y: 526, rx: 84, ry: 64 },   // sittande lår på hennes bakhöft (benfästet NB 861), inte hjältens (800, 518) mitt på magen; y 552 låg under magen som ett ägg på marken (19/12)
-    svansFlytt: [-8, -34], svansVrid: -7, svansLang: [1.6, 0.92],   // lång, smal svans som en diplodocus (Sanna 19/12)   // svansen högre upp på den rundade bakdelen och lite uppåt (Sanna 19/12: "tail should go up a bit")
-    // svansen i kod som en diplodocus (Sanna 19/12: "create new longer tail in code", "study species dino tail and mimic"): bred rot som fortsätter höften,
-    // ryggens linje rakt bakåt, nästan vågrät (släpar inte), smalnar långsamt till en tunn piskspets, en rad små taggar som krymper bakåt
-    svansKod: { rot: [935, 526], L: 640, bred: 72, spets: 4, form: 1.6, vinkel: [12, -1, -24], mage: 0, skarv: 34, mjukKant: 10,
-      tagg: { fran: 30, till: 0.62, steg: 30, bas: 26, hojd: 15 } },
+    svansFri: true,   // svansen räknas inte när kroppen lyfts från marken (annars lyfter den långa svansen henne när hon sitter)
+    // ny kropp och svans ur Flow (Sanna 19/12: "create new mom in flow with longer neck and tail", ingen vit mage): kodsvansen, kodhalsen och magbron är borta
     gangFram: true,   // gången framåt (Sanna 19/12: "look like walking backwards")
     tanderOppen: true,   // tänder bara i öppen mun, större då (Sanna 19/12)
     halsMjuk: { k: 1.3, form: 1.05, bias: 30, svaj: 4 },   // "make neck more bendy" (Sanna 19/12); bias: halsen snett framåt-uppåt som en apatosaurus
     halsLang: { y: 322, P: 55, n: 4 },   // mycket lång hals som en diplodocus (Sanna 19/12): halsbågen 4 × 55 px längre
-    // halsen i kod, en egen del skild från kroppen (Sanna 19/12: "can neck be code … separated from body"); klipp = kroppsbildens hals bort, axeltaggen (350–396) ligger kvar på kroppen
-    halsKod: { F: 448, S: [455, 491], Bk: 558, R: 0.8, bred: { fram: 60, bak: 74, langd: 230 }, mjukKant: 12, magSvep: [115, 210], magTona: [[0, 1], [0.4, 1], [0.75, 0.45], [1, 0.12]], magMjuk: 8, prickFran: 120, magBro: [[505, 380], [548, 445], [612, 506], [690, 548], [760, 570], [760, 592], [640, 582], [540, 548], [480, 484], [468, 400]],   // ljus bro över bröstet från halsens magrand ner i kroppens ljusa mage (Sanna 19/12: "connect white part from neck with belly")   // magranden tonas ut uppåt, mjuk kant, prickarna börjar högre upp (Sanna 19/12)   // magranden böjer bakåt nertill och går över i kroppens ljusa mage (Sanna 19/12)
-      klipp: [],   // kroppen saknar hals (kropp-utan-hals.py), inget att klippa bort
-      fyll: 'rgb(189,147,205)', mage: 'rgb(242,222,221)', skugga: 'rgba(110,62,140,0.22)', dx: 58, dy: 14, huvudDx: 22, skarv: null,   // ingen bred toning; basen vidgas i ett mjukt S in i bröstet och ryggen (bred) och får en smal mjuk kant (mjukKant) (Sanna 19/12: "smoother, less blurry")   // huvudet lite bakåt på halsen så att huvudets taggar fortsätter halsens rad (Sanna 19/12)
-        // färger ur kropp-utan-hals-sanna.jpg
-      rand: 'rgb(104,64,118)', taggFarg: 'rgb(133,88,154)', tagg: { forst: 70, steg: 31, bas: 14, hojd: 17 } },
     farg: { hue: 276, hue2: 268, matt: 0.6, matt2: 0.75, ljus: 0.02, ljus2: -0.04 } } };
 const vinkel = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0;
@@ -310,7 +301,10 @@ async function ladda(mapp = '', form = {}) {
         const m = M0.translate(...b.v).rotate((rr - rad(st.rot)) * 180 / PI).skewX(-rs * 180 / PI).translate(0, -kk).translate(-b.v[0], -b.v[1]);
         ben[k] = { m, k: kk, ly };
       }
-      const Ms = M0.translate(SVANS[0], HOFT + (SVANS[1] - HOFT) * fm.kropp).rotate(st.svans + (fm.svansVrid || 0)).scale(fm.svans[0] * (fm.svansLang?.[0] || 1), fm.svans[1] * (fm.svansLang?.[1] || 1)).translate(-SVANSBILD[0], -SVANSBILD[1]).translate(SVIN[0] + (fm.svansFlytt?.[0] || 0), SVIN[1] + st.sjunk + (fm.svansFlytt?.[1] || 0));   // fm.svansFlytt (mamma): svansens fäste [dx, dy]
+      const svM = upp => M0.translate(SVANS[0], HOFT + (SVANS[1] - HOFT) * fm.kropp).rotate(st.svans + (fm.svansVrid || 0) - upp).scale(fm.svans[0] * (fm.svansLang?.[0] || 1), fm.svans[1] * (fm.svansLang?.[1] || 1)).translate(-SVANSBILD[0], -SVANSBILD[1]).translate(SVIN[0] + (fm.svansFlytt?.[0] || 0), SVIN[1] + st.sjunk + (fm.svansFlytt?.[1] || 0));
+      // fm.svansFri (mamma): svansen lyfter inte kroppen; når den ner i marken vrids den upp kring roten tills den vilar på marken (sitter, på bakbenen)
+      let upp = 0, Ms = svM(0);
+      if (fm.svansFri) while (upp < 60 && lagst(Ms, SVANSSYNS) - MARK.svans > 0) Ms = svM(upp += 1);   // fm.svansFlytt (mamma): svansens fäste [dx, dy]
       // lång hals (halsLang): huvudet sitter halsKort px ner längs den förlängda halsen (räknat i bågens index, inte i bildrader)
       const rH = bage.Lx ? bage[Math.max(0, halsI(bage, HUVUD[1], HALS) - Math.round(st.halsKort / HALS.steg))] : null;
       const Mh = (rH ? Mb.multiply(M().translate(rH.x, rH.y).rotate(-rH.th * 180 / PI).translate(-HALS.sx, -rH.y0)).translate(HUVUD[0] + (fm.halsKod?.huvudDx || 0), rH.y0) : Mb.multiply(halsM(bage, HUVUD[1] + st.halsKort, HALS)).translate(HUVUD[0] + (fm.huvudFlytt?.[0] || 0), HUVUD[1] + st.halsKort + (fm.huvudFlytt?.[1] || 0))).rotate(st.huvud).scale(st.hsk * fm.huvud[0], st.hsk * fm.huvud[1]).translate(-HUVUD[0], -HUVUD[1]);
@@ -320,7 +314,7 @@ async function ladda(mapp = '', form = {}) {
     let d = delar(0), dyp = -Infinity;
     for (const k in BEN) dyp = Math.max(dyp, lagst(d.ben[k].m, BEN[k].hull) - BEN[k].mark);
     dyp = Math.max(dyp, lagst(d.Mk, HULL.kropp.filter(([x, y]) => !(x < HALS.x1 && y < HALS.klipp))) - MARK.kropp,
-      fm.svansKod ? -Infinity : lagst(d.Ms, SVANSSYNS) - MARK.svans, lagst(d.Mh, HULL.huvud) - MARK.huvud, Math.max(...d.halsPkt.map(p => p[1])) - MARK.hals);
+      fm.svansKod || fm.svansFri ? -Infinity : lagst(d.Ms, SVANSSYNS) - MARK.svans, lagst(d.Mh, HULL.huvud) - MARK.huvud, Math.max(...d.halsPkt.map(p => p[1])) - MARK.hals);
     if (dyp > 0.01) d = delar(-dyp);   // lyft ur marken; benen som står räknas om (de når ner igen om de kan)
     return { ...d, bage };
   }

@@ -23,11 +23,11 @@ VAL = {
     oga=[(590, 265, 18, 26), (780, 290, 22, 31)], mun=[(520, 400), (580, 425), (650, 405)], munform=(0.76, 9),
     vriden=dict(fil='huvud-vriden-sanna-1.jpg', oga=[(0.29, 0.38), (0.48, 0.38)], mun=[(0.09, 0.69), (0.18, 0.74), (0.28, 0.69)], nos=[(0.04, 0.55), (0.11, 0.52)])),   # -1: längre nos, som sidohuvudet
  'mamma': dict(mork=(138, 92, 176),
-    kropp=dict(fil='kropp-svans-sanna-1.jpg', s=0.90, fran=(495, 557), till=(462, 614), skarv=1045),
+    kropp=dict(fil='kropp-hals-sanna-2.jpg', s=0.70, fran=(329, 696), till=(455, 616)),   # ny kropp med rak hals, ingen vit mage (Sanna 19/12)
     huvud=dict(fil='huvud-sanna-1.jpg', s=0.41, fran=(916, 498), till=245, stump=524, ton=18),
-    svans=dict(fil='kropp-svans-sanna-1.jpg', s=0.90, fran=(495, 557), till=(462, 614), rot=1045),
+    svans=dict(fil='svans-sanna-2.jpg', s=0.50, fran=(470, 190), till=(885, 428), rot=520),   # lång svans ur Flow; den stora roten ligger gömd bakom kroppen
     ben=dict(BF=18, NF=20, BB=56, NB=74),
-    halsX1=600,   # halsremsorna når över nackens taggar och knölen mot ryggen (axeln hittas vid en tagg, så x1 blev 571 och taggarna låg kvar i luften när halsen böjdes, 19/12)
+    # halsX1=600 gällde den gamla kroppen; halsremsorna når över nackens taggar och knölen mot ryggen (axeln hittas vid en tagg, så x1 blev 571 och taggarna låg kvar i luften när halsen böjdes, 19/12)
     oga=[(640, 270, 20, 29), (840, 300, 24, 34)], mun=[(480, 425), (560, 455), (660, 430)], munform=(0.66, 8),
     vriden=dict(fil='huvud-vriden-sanna.jpg', oga=[(0.30, 0.37), (0.55, 0.40)], mun=[(0.12, 0.70), (0.21, 0.75), (0.31, 0.70)], nos=[(0.06, 0.55), (0.13, 0.52)])),
 }
