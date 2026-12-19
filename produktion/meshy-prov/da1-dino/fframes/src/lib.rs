@@ -378,10 +378,11 @@ impl Video for Dino {
             <defs>
                 <filter id="toon" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
                     <feComponentTransfer>
-                        <feFuncR type="discrete" tableValues="0.72 0.88 1 1" />
-                        <feFuncG type="discrete" tableValues="0.68 0.84 0.985 0.985" />
-                        <feFuncB type="discrete" tableValues="0.8 0.89 0.95 0.95" />
+                        <feFuncR type="discrete" tableValues="0.8 0.9 1 1" />
+                        <feFuncG type="discrete" tableValues="0.76 0.865 0.985 0.985" />
+                        <feFuncB type="discrete" tableValues="0.86 0.91 0.95 0.95" />
                     </feComponentTransfer>
+                    <feGaussianBlur stdDeviation="3.2" />
                 </filter>
                 <filter id="krita" x="-0.2" y="-0.2" width="1.4" height="1.4">
                     <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="korn" />
