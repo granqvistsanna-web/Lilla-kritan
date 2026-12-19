@@ -18166,7 +18166,9 @@
   "rendered": "2026-12-17 06:32 (slutrendering)",
   "file": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-de.mp4",
   "status": "schemalagd",
-  "approved": 1797494151379
+  "approved": 1797494151379,
+  "publish": "2027-01-03_09:00",
+  "youtube": "https://youtu.be/I-N6ND0-Ozc"
  },
  "060-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/060-de-1217-0632.mp4",
