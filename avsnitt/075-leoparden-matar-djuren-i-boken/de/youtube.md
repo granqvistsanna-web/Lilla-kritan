@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 075 Der Leopard füttert die Tiere
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-075-de.mp4` (6:56, med det tyska prenumerera-kortet *Abonnieren*). Miniatyr: `thumbnail/miniatyr-bok-de.png`. Uppladdad och offentlig 16 dec 2026: https://youtu.be/ZGnrwQUojic (spellistor Alle Folgen och Geschichten aus dem Pop-up-Buch).
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-075-de.mp4` (6:56, med det tyska prenumerera-kortet *Abonnieren*). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png` (Flow-bilden), uppe på YouTube sedan 19 dec 2026; den förra var `thumbnail/miniatyr-bok-de.png`. Uppladdad och offentlig 16 dec 2026: https://youtu.be/ZGnrwQUojic (spellistor Alle Folgen och Geschichten aus dem Pop-up-Buch).
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och djuren svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Kommer också i mixen *Auf dem Bauernhof* (`produktion/youtube/mix/bauernhof-mix-de/`).
 

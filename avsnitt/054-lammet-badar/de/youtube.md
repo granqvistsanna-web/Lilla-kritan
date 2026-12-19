@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 054 Das Lamm badet
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-054-de.mp4` (4:33). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (färgstrimman, "Ab in die Wanne!", "5 min"). Uppladdad och offentlig 13 dec 2026: https://youtu.be/ZeqA_OsLOtQ. **Miniatyren är en automatisk bild ur filmen** tills kanalen är telefonverifierad, byt sedan till filen.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-054-de.mp4` (4:33). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png` (Flow-bilden), uppe på YouTube sedan 19 dec 2026; den förra var `thumbnail/miniatyr-strimma-de.png` (färgstrimman, "Ab in die Wanne!", "5 min"). Uppladdad och offentlig 13 dec 2026: https://youtu.be/ZeqA_OsLOtQ.
 
 En bilderbok utan sång (Kleine Tiergeschichten): Mama (ElevenLabs) berättar och lammet svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 

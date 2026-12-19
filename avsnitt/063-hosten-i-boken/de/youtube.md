@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 063 Herbst im Buch
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-063-de.mp4` (5:47). Miniatyr: `thumbnail/miniatyr-bok-de.png` (Kritans bok, "Die Jahreszeiten", "Herbst", räven, löven och ekollonet, ingen längd). Uppladdad och offentlig 15 dec 2026: https://youtu.be/agAOYNkG5ZI (miniatyren inlagd, spellistor Alle Folgen och Geschichten aus dem Pop-up-Buch).
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-063-de.mp4` (5:47). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png` (Flow-bilden), uppe på YouTube sedan 19 dec 2026; den förra var `thumbnail/miniatyr-bok-de.png` (Kritans bok, "Die Jahreszeiten", "Herbst", räven, löven och ekollonet, ingen längd). Uppladdad och offentlig 15 dec 2026: https://youtu.be/agAOYNkG5ZI (miniatyren inlagd, spellistor Alle Folgen och Geschichten aus dem Pop-up-Buch).
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och djuret svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 

@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 061 Der Waschbär buddelt im Sand
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-061-de.mp4` (4:16). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (färgstrimman, "Buddeln im Sand!", "4 min"). Uppladdad och offentlig 13 dec 2026: https://youtu.be/7cVnawWVTeI. **Miniatyren är en automatisk bild ur filmen** tills kanalen är telefonverifierad, byt sedan till filen.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-061-de.mp4` (4:16). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png` (Flow-bilden), uppe på YouTube sedan 19 dec 2026; den förra var `thumbnail/miniatyr-strimma-de.png` (färgstrimman, "Buddeln im Sand!", "4 min"). Uppladdad och offentlig 13 dec 2026: https://youtu.be/7cVnawWVTeI.
 
 En bilderbok utan sång (Kleine Tiergeschichten): Mama (ElevenLabs) berättar och tvättbjörnen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 

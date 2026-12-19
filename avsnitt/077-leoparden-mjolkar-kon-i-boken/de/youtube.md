@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 077 Wir melken die Kuh
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-077-de.mp4` (4:46, med det tyska prenumerera-kortet *Abonnieren*). Uppladdad och offentlig 13 dec 2026: https://youtu.be/33viLaITRjw. Miniatyr: `thumbnail/miniatyr-bok-de.png`. **Miniatyren är en automatisk bild ur filmen** tills kanalen är telefonverifierad, byt sedan till filen.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-077-de.mp4` (4:46, med det tyska prenumerera-kortet *Abonnieren*). Uppladdad och offentlig 13 dec 2026: https://youtu.be/33viLaITRjw. Miniatyr: `thumbnail/flow/miniatyr-bok-de.png` (Flow-bilden), uppe på YouTube sedan 19 dec 2026; den förra var `thumbnail/miniatyr-bok-de.png`.
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och djuren svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
