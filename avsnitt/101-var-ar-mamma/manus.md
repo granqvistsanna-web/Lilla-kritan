@@ -1,6 +1,6 @@
 # Avsnitt 101 – Var är mamma?
 
-Pilot och avsnitt 1 av **Kritans dinoäventyr** (*Dinon hittar hem*), seriebibeln [`format/kritans-dinoaventyr.md`](../../format/kritans-dinoaventyr.md). Ingen bok och ingen sång: Malin (BERÄTTAREN) pratar med dinon, som svarar med läten, nickar och kammen. Scenen byggs senare i fframes av en annan session, från 099:s `fframes/` (`dal.rs`, `rorelser.rs`, `mamma.rs`). Därför är kodmallen `avsnitt/_mall-kritans-bok/` inte kopierad hit; mappen har bara manus och röst tills grind 2.
+Pilot och avsnitt 1 av **Kritans dinoäventyr** (internt **DA-1**) (*Dinon hittar hem*), seriebibeln [`format/kritans-dinoaventyr.md`](../../format/kritans-dinoaventyr.md). Ingen bok och ingen sång: Malin (BERÄTTAREN) pratar med dinon, som svarar med läten, nickar och kammen. Scenen byggs senare i fframes av en annan session, från 099:s `fframes/` (`dal.rs`, `rorelser.rs`, `mamma.rs`). Därför är kodmallen `avsnitt/_mall-kritans-bok/` inte kopierad hit; mappen har bara manus och röst tills grind 2.
 
 Allt i bibeln är förslag från 2026-12-18. Manuset bygger på bibelns förslag: hjälten är en ung parasaurolophus, rosa (sedan 2026-12-18 kväll, förut gul), som kallas *dinon*; gästen är triceratopsen (rosa enligt [`karaktarer/triceratopsen.md`](../../karaktarer/triceratopsen.md), pannhornen en egen del som kan sticka upp, noshornet målat på huvudet).
 

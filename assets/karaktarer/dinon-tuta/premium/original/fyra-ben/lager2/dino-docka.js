@@ -28,10 +28,14 @@ const BEN = {
   NF: { lager: 'ben-nara-fram', v: [617, 560], len: 115, fas: 0.0, mark: 676 },
   NB: { lager: 'ben-nara-bak', v: [787, 560], len: 108, fas: 0.5, mark: 669 } };
 const KMIN = -60, KMAX = 100;   // KMAX: helt gömt (klippningen under magen tar det som skulle sticka upp över ryggen)   // hur långt ett ben kan glida ner (toppen syns aldrig under magen) och upp (helt gömt)
+// svansens synliga del (bakom BAKOM-linjen); den gömda roten under magen får inte lyfta figuren ur marken
+// svansen skjuts in lite under kroppens bakkant: lagrets underkant tonar ut precis vid magen, så annars syns en glipa utan kontur
+const SVANSIN = [-6, -10];
+const SVANSSYNS = HULL.svans.filter(([x]) => x >= 836);
 for (const k in BEN) if (BEN[k].lager) BEN[k].hull = HULL[BEN[k].lager];
 { const k = BEN.BB.kopia; BEN.BB.hull = HULL[k.bild].map(([x, y]) => [BEN.BB.v[0] + (x - k.fran[0]) * k.s, BEN.BB.v[1] + (y - k.fran[1]) * k.s]); }
 const MARK = { kropp: 670, hals: 672, huvud: 674, svans: 668 };
-const SVANS = [850, 530], HUVUD = [505, 300], HALS = { bas: 480, klipp: 420, topp: 248, bojTopp: 300, x0: 430, x1: 606, sx: 606, kx: 602, steg: 2 };
+const SVANS = [846, 572], HUVUD = [505, 300], HALS = { bas: 480, klipp: 420, topp: 248, bojTopp: 300, x0: 430, x1: 606, sx: 606, kx: 602, steg: 2 };
 const OGA = [[401, 175, 10, 14.5], [497, 198, 13, 18]], NOS = [[366, 214], [384, 218]], MUN = [[378, 256], [404, 270], [432, 258]], MUNP = [404, 266];
 const T0 = 0.95, BETA = 0.6;
 // Uttryck (samma som rigg.html): st.uttryck = lugn kawaii glad ledsen radd forvanad imponerad; ögon, bryn och mun i kod.
@@ -81,7 +85,7 @@ const POSER = {
   // reser sig på bakbenen: kroppen vrids bakåt kring bakhöften, bakbenen står lodrätt, frambenen hänger fritt, svansen stöder
   tvaBen: L({ rot: 34, pivX: 790, pivY: 575, svans: -8, hals: -12, huvud: -4, pNF: 0, pBF: 0, aNF: 40, aBF: 48, kNF: -45, kBF: -40 }),
   // sitter: baken ner (benen vikta under, gömda), frambenen raka på marken, svansen längs marken
-  sitta: L({ rot: 21, pivX: 800, pivY: 600, y: 90, svans: -15, hals: -4, huvud: 2, pNB: 0, pBB: 0, kNB: KMAX, kBB: KMAX, aNB: -10, aBB: -10 }),
+  sitta: L({ rot: 21, pivX: 800, pivY: 600, y: 90, svans: -6, hals: -4, huvud: 2, pNB: 0, pBB: 0, kNB: KMAX, kBB: KMAX, aNB: -10, aBB: -10 }),
   // hukar: kroppen ner, alla ben vikta, halsen framåt och ner, ögonen kikar åt sidan
   huka: L({ y: 48, rot: -3, hals: 38, huvud: -4, titt: -4, tittY: -3 }),
   // ligger och sover: magen på marken, bakbenen och det bortre frambenet gömda under, det närmre frambenet utsträckt framåt på marken
@@ -173,7 +177,7 @@ async function ladda(mapp = '') {
         const m = M0.translate(...b.v).rotate((r - rad(st.rot)) * 180 / PI).translate(0, -kk).translate(-b.v[0], -b.v[1]);
         ben[k] = { m, k: kk };
       }
-      const Ms = M0.translate(...SVANS).rotate(st.svans).translate(-SVANS[0], -SVANS[1]).translate(0, st.sjunk);
+      const Ms = M0.translate(...SVANS).rotate(st.svans).translate(-SVANS[0], -SVANS[1]).translate(SVANSIN[0], SVANSIN[1] + st.sjunk);
       const Mh = Mb.multiply(halsM(bage, HUVUD[1] + st.halsKort)).translate(HUVUD[0], HUVUD[1] + st.halsKort).rotate(st.huvud).scale(st.hsk, st.hsk).translate(-HUVUD[0], -HUVUD[1]);
       const halsPkt = HALSKANT.filter(([y]) => y < HALS.bas && y >= HALS.topp + st.halsKort).flatMap(([y, a, b]) => { const m = Mb.multiply(halsM(bage, y)); return [pt(m, a, y), pt(m, b, y)]; });
       return { M0, Mb, Ms, Mh, ben, halsPkt };
@@ -181,7 +185,7 @@ async function ladda(mapp = '') {
     let d = delar(0), dyp = -Infinity;
     for (const k in BEN) dyp = Math.max(dyp, lagst(d.ben[k].m, BEN[k].hull) - BEN[k].mark);
     dyp = Math.max(dyp, lagst(d.Mb, HULL.kropp.filter(([x, y]) => !(x < HALS.x1 && y < HALS.klipp))) - MARK.kropp,
-      lagst(d.Ms, HULL.svans) - MARK.svans, lagst(d.Mh, HULL.huvud) - MARK.huvud, Math.max(...d.halsPkt.map(p => p[1])) - MARK.hals);
+      lagst(d.Ms, SVANSSYNS) - MARK.svans, lagst(d.Mh, HULL.huvud) - MARK.huvud, Math.max(...d.halsPkt.map(p => p[1])) - MARK.hals);
     if (dyp > 0.01) d = delar(-dyp);   // lyft ur marken; benen som står räknas om (de når ner igen om de kan)
     return { ...d, bage };
   }

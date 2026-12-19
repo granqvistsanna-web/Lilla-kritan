@@ -1,5 +1,7 @@
 # Kritans dinoäventyr – seriebibeln (utkast)
 
+**Internt namn: DA-1** (*Dino Adventure 1*, Sanna 2026-12-19). Använd DA-1 i anteckningar, filer och sessioner när serien menas; det syns aldrig i titlar eller YouTube-texter.
+
 En berättande serie i dinosauriernas värld. En liten dinosaurie på två ben kommer bort från sin mamma och sina syskon och ska hitta hem. I varje avsnitt kommer den en bit närmare: ett hinder, en ny vän på fyra ben, en ledtråd. Kritan hjälper till genom det den ritar. På vägen lär vi oss former, räkning, lite matte, känslor och en sann sak om dinosaurier per avsnitt.
 
 **Så läses det:** allt här är *(förslag)* från 2026-12-18 tills Sanna har bestämt. Besluten som väntar står sist, under *Att bestämma*. Reglerna i `regler.md`, `berattelse.md`, `kritans-bok.md` (Malins regler, visa–vänta–säg) och `kritans-musik.md` (världen, ljuset, kameran) gäller där inget annat står. Avstegen från `regler.md` står under *Avsteg*.
