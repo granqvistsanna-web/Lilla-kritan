@@ -1,14 +1,6 @@
 {
- "at": 1797718141,
+ "at": 1797718226,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/da1-dino/fframes",
-   "vad": "render",
-   "koad": 1797717093,
-   "start": 1797717093,
-   "slut": 1797717106,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/da1-dino/fframes",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden/aldre/garden-godkand-1812.mp4",
    "vad": "render",
    "koad": 1797718139,
-   "start": 1797718140
+   "start": 1797718140,
+   "slut": 1797718226,
+   "kod": 0
   }
  ]
 }
