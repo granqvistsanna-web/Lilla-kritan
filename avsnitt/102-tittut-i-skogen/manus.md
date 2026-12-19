@@ -32,7 +32,7 @@ Grind 1 godkänd 2026-12-18. Byggt på skogsprovet `produktion/three-rum/skogen-
 
 ## Så hänger berättelsen ihop
 
-- **Provet är öppningen:** trädtopparna mot den pappersvita himlen, åkningen in mellan stammarna, och sedan öronen bakom det stora trädet. Lammet tittar fram, gömmer sig, tittar fram igen och kliver ut, precis som i provet (`T.fram1` … `T.hopp`).
+- **Provet är öppningen:** trädtopparna mot den ljusblå himlen, åkningen in mellan stammarna, och sedan öronen bakom det stora trädet. Lammet tittar fram, gömmer sig, tittar fram igen och kliver ut, precis som i provet (`T.fram1` … `T.hopp`).
 - **Leken lärs först:** lammet visar tittut för barnet innan fågeln kommer. Sedan gör de samma lek med varandra, så att barnet känner igen den.
 - **Barnet hittar, inte Malin:** fågeln gömmer sig bakom ett av tre träd och piper. Malin frågar, barnet tittar 3 s, och först då hoppar fågeln fram. När det är lammets tur syns svansen, och barnet ser det innan Malin säger det.
 - **Problemet är litet och snällt:** några droppar, lammet blir blött i ullen. Inget åska, inget mörkt.
@@ -46,7 +46,7 @@ Grind 1 godkänd 2026-12-18. Byggt på skogsprovet `produktion/three-rum/skogen-
 | # | Bild (handlingen först) | Malin säger | Ljud |
 |---|---|---|---|
 | **Himlen och in i skogen** | | | |
-| 01 | Titeln *Tittut i skogen* kommer bokstav för bokstav i den pappersvita himlen, i lövgrönt (`#3FA65A`). Kameran står bland trädtopparna och åker sedan ner och in mellan stammarna (provets `topp` → `inne`) | – | skog-lugn, fågelkvitter långt bort |
+| 01 | Titeln *Tittut i skogen* kommer bokstav för bokstav i den ljusblå himlen, i lövgrönt (`#3FA65A`). Kameran står bland trädtopparna och åker sedan ner och in mellan stammarna (provets `topp` → `inne`) | – | skog-lugn, fågelkvitter långt bort |
 | **Lammet tittar fram** | | | |
 | 02 | Kameran landar framför det stora trädet. Två vita öron sticker ut bakom stammen och vickar. Frågan när öronen står stilla, sedan 3 s | [curious] Vem gömmer sig bakom trädet? | prassel-lov |
 | 03 | Lammet lutar sig ut från stammen (provets `fram1`), jätteglad, vinkar | [happy] Tittut! Det är lammet! | pop, lamm-hihi |

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { lad, djup } from '/produktion/three-rum/popupbok/uppslag.js';
 const PI = Math.PI, P = '/produktion/three-rum/popupbok/bilder/', RQ = '/assets/rekvisita/';
-const PAPPER = '#FAF8F2', KANT = '#FFFDF6';
+const PAPPER = '#FAF8F2', KANT = '#FFFDF6', HIMMEL = '#CDE7F4';   // himlen ljusblå (Sanna 19/12: "make sky light blue")
 const ton = (hex, k) => '#' + [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16); return Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)).toString(16).padStart(2, '0'); }).join('');
 const krit = (w, h, f, n = 0.7) => { const c = duk(w, h); kritYta(c.getContext('2d'), w, h, f, ton(f, 0.1), ton(f, -0.1), n); return c; };   // en färg → krita med ljusa och mörka streck ton i ton
 
@@ -42,7 +42,7 @@ export const RAKNA = [6, 8, 9];   // det vänstra mitt-trädet, det låga, det h
 export { PAPPER, GRON };
 
 export async function skogen(scen, kort) {
-  scen.background = new THREE.Color(PAPPER);   // himlen: rent papper, ingen krita och inga moln
+  scen.background = new THREE.Color(HIMMEL);   // himlen: ljusblå, ingen krita och inga moln
   { const c = krit(2048, 1536, MARK, 0.5);   // inga långa streck: i kamerans låga vinkel blev de tunna vita repor
     const t = tex(c); t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.repeat.set(5, 5);
     const g = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), new THREE.MeshLambertMaterial({ map: t })); g.rotation.x = -PI / 2; g.position.set(0, SIDA, 1.5); scen.add(g); }

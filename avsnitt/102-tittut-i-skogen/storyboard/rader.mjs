@@ -31,7 +31,7 @@ const GOMD = 0.5, FRAM = 0.12, HOGER = 0.78, UTE = -0.2;
 const SVAMP = { x: -0.47, y: 0.115, z: 0.2 };
 export const RADER = [
   { id: '01', d: 8.0, plats: 'Trädtopparna, kameran åker ner och in', ljud: [[FX('pop'), 0.7, 0.3], [FX('pop', 2), 1.3, 0.3], [FX('fagelkvitter', 2), 3.0, 0.25], [FX('prassel-lov'), 5.8, 0.25]], ljudtext: 'pop på bokstäverna, fågelkvitter långt bort, prassel',
-    bild: 'Titeln *Tittut i skogen* kommer bokstav för bokstav i den pappersvita himlen, i lövgrönt. Kameran står bland trädtopparna och åker sedan ner och in mellan stammarna (provets `topp` → `inne`)', s: { vy: 'topp', titel: 1 } },
+    bild: 'Titeln *Tittut i skogen* kommer bokstav för bokstav i den ljusblå himlen, i lövgrönt. Kameran står bland trädtopparna och åker sedan ner och in mellan stammarna (provets `topp` → `inne`)', s: { vy: 'topp', titel: 1 } },
   { id: '02', d: 1.2 + L('02') + GISS, plats: 'Framför det stora trädet', malin: [M('02', 1.2)], ljud: [[FX('prassel-lov'), 0.2, 0.35]], ljudtext: 'prassel-lov',
     bild: 'Kameran landar framför det stora trädet. Två vita öron sticker ut bakom stammen och vickar. Frågan när öronen står stilla. **Gisspaus 3 s**', s: { vy: 'inne', titel: 0, l: lamm(GOMD - 0.06, { rot: 0.08, f: 'nyfiken' }) } },
   { id: '03', d: 0.6 + L('03') + GLES, plats: 'Lammet tittar fram', malin: [M('03', 0.6)], ljud: [[FX('pop'), 0.0, 0.3], [FX('lamm-hihi'), 0.3, 0.6]], ljudtext: 'pop, lamm-hihi',
