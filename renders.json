@@ -1,5 +1,5 @@
 {
- "at": 1797672316,
+ "at": 1797673671,
  "jobb": [
   {
    "text": "vrid-render.mjs",
@@ -120,6 +120,11 @@
    "start": 1797672153,
    "slut": 1797672214,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
+   "vad": "render",
+   "koad": 1797673671
   }
  ]
 }
