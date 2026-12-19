@@ -58,7 +58,8 @@ const FORM0 = { huvud: [1, 1], hals: 1, kropp: 1, ben: 0, svans: [1, 1], oga: 1,
 const FAMILJ = {
   dinon:  { k: 0.50, stegL: 34 },
   // syskon 1, den runda gula: stort runt huvud, kort hals, tjock kropp, kort svans, rosiga kinder
-  syskon1: { k: 0.50, stegL: 30, halsBoj: 0.4, utanTander: true, gangFram: true, lar: { x: 792, y: 512, rx: 70, ry: 56, bage: [165, 305], kontur: 'rgb(196,128,52)', glans: '255,244,200', skugga: '175,105,35' }, huvud: [1.1, 1.1], hals: 0.72, kropp: 1.2, ben: -6, svans: [0.84, 1.1], oga: 1.08, kind: 0.8,
+  syskon1: { k: 0.50, stegL: 30, halsBoj: 0.4, utanTander: true, utanKind: true,   // inga tänder och inga kinder (Sanna 19/12)
+    lar: { x: 792, y: 512, rx: 70, ry: 56, bage: [165, 305], kontur: 'rgb(196,128,52)', glans: '255,244,200', skugga: '175,105,35' }, huvud: [1.1, 1.1], hals: 0.72, kropp: 1.2, ben: -6, svans: [0.84, 1.1], oga: 1.08, kind: 0.8,
     farg: { hue: 44, hue2: 24, matt: 1.1, matt2: 1.25, ljus: -0.1, ljus2: 0.12, mage: { hue: 46, matt: 0.8, ljus: 0.05 } } },
   // syskon 2, den långa blå: avlångt lägre huvud, lång hals, smal kropp, längre ben och lång smal svans
   syskon2: { k: 0.50, stegL: 38, huvud: [1.08, 0.87], hals: 1.28, kropp: 0.8, ben: 16, svans: [1.3, 0.8], oga: 0.94, kind: 0.5,
@@ -192,14 +193,14 @@ const M = () => new DOMMatrix();
 const json = u => new Promise(r => { const x = new XMLHttpRequest(); x.open('GET', u); x.onload = () => { try { r(JSON.parse(x.responseText)); } catch { r(null); } }; x.onerror = () => r(null); x.send(); });   // XHR: fungerar också med file://
 const pt = (m, x, y) => { const p = m.transformPoint(new DOMPoint(x, y)); return [p.x, p.y]; };
 const lagst = (m, hull) => Math.max(...hull.map(([x, y]) => pt(m, x, y)[1]));
-// fram = -1 (fm.gangFram, syskon-1): steget åt rätt håll för en figur som går åt vänster: foten flyttas fram i luften och glider bakåt på marken
-// (med 1 går cykeln baklänges: foten glider framåt på marken, Sanna 19/12 "feet look like they move backwards")
-function gangBen(b, st, fram = 1) {   // fotens framsteg (px, + bakåt) och lyft i gången
+// Figurerna går åt vänster: foten flyttas fram i luften och står still på marken medan kroppen går förbi (dx byter tecken; förut gick
+// stegcykeln baklänges och foten gled framåt på marken, Sanna 19/12 "feet look like they move backwards" / "fix the walk for the others too")
+function gangBen(b, st) {   // fotens framsteg (px, + bakåt) och lyft i gången
   if (!st.gang) return [0, 0];
   const p = ((st.fas + b.fas) % 1 + 1) % 1; let dx, ly = 0;
   if (p < BETA) dx = st.stegL * (0.5 - p / BETA);
   else { const q = (p - BETA) / (1 - BETA), e = q * q * (3 - 2 * q); dx = st.stegL * (-0.5 + e); ly = st.stegH * Math.sin(PI * q); }
-  return [dx * st.gang * fram, ly * st.gang];
+  return [-dx * st.gang, ly * st.gang];
 }
 // halsens remsor: vinkel och läge längs bågen. u = 0 vid basen, 1 vid huvudet (bojTopp, ovanför går halsen rakt); böjen samlas uppåt (u^1.5) så att skarven mot kroppen syns minst.
 // fm (figurens form): remsorna följer kroppens tjocklek upp till axeln (y 375, där ryggen möter halsen, så att konturen går ihop)
@@ -259,7 +260,7 @@ async function ladda(mapp = '', form = {}) {
     const delar = lyftY => {
       const M0 = bas(lyftY), Mb = M0.translate(0, st.sjunk), Mk = Mb.translate(0, HOFT).scale(1, fm.kropp).translate(0, -HOFT), ben = {};   // Mk: kroppens tjocklek kring höftlinjen
       for (const k in BEN) {
-        const b = BEN[k], [dx, ly] = gangBen(b, st, fm.gangFram ? -1 : 1), r = rad(st['a' + k]) - Math.atan2(dx, b.len), p = st['p' + k];
+        const b = BEN[k], [dx, ly] = gangBen(b, st), r = rad(st['a' + k]) - Math.atan2(dx, b.len), p = st['p' + k];
         const rs = r * p, rr = r - rs;   // stående ben skjuvas (rs: sulan ligger plant på marken), fria ben vrids (rr)
         const [hx, hy] = pt(M0, ...b.v), kPl = b.sula - (b.mark - hy) / Math.cos(rr);
         const kk = kl(st['k' + k] * (1 - p) + kPl * p, KMIN, KMAX) + ly;
