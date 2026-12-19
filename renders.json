@@ -1,5 +1,5 @@
 {
- "at": 1797678092,
+ "at": 1797678099,
  "jobb": [
   {
    "text": "rendera.mjs",
@@ -145,7 +145,8 @@
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
    "vad": "render",
-   "koad": 1797677874
+   "koad": 1797677874,
+   "start": 1797678099
   },
   {
    "text": "rendera.mjs",
