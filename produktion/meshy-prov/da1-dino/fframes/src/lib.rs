@@ -76,7 +76,9 @@ impl Dino {
         let (geo, skin, map) = { let m = farg[mid].mesh_mut().unwrap(); (m.geometry.clone(), m.skin.clone(), m.material.map.clone()) };
         { let m = farg[mid].mesh_mut().unwrap(); let mut mat = Material::unlit(Rgb::WHITE);
             // kritkorn, kritdrag och papperets tand inbakade i dinons egen textur (UV), så de följer kroppen
-            mat.map = Texture::decode(include_bytes!("../media/dino-tex-krita.png")).ok().map(std::sync::Arc::new).or(map); m.material = mat; m.cast_shadow = false; }
+            mat.map = Texture::decode(include_bytes!("../media/dino-tex-krita.png")).ok().map(std::sync::Arc::new).or(map);
+            // felsökning: DINO_UV=1 målar u i rött och v i grönt, för att hitta en plats i texturen ur en bildruta
+            if std::env::var("DINO_UV").is_ok() { mat.map = Some(std::sync::Arc::new(Texture::from_fn_data(1024, 1024, false, |u, v| [(u * 255.) as u8, (v * 255.) as u8, 0, 255]))); } m.material = mat; m.cast_shadow = false; }
         let mut skal = Node::mesh(skal_geometri(&geo), Material::unlit(Rgb::hex(KONTUR)).side(Side::Back)).named("skal");
         if let Some(m) = skal.mesh_mut() { m.skin = skin; m.cast_shadow = false; m.receive_shadow = false; }
         let sid = match parent { Some(p) => farg.add_to(p, skal), None => farg.add(skal) };
@@ -235,12 +237,20 @@ impl Dino {
         }
         // ögonen: svart oval med glans; glad = uppåtvänd båge; blink och sömnig trycker ihop ovalen nerifrån och upp
         for k in &self.nos {
-            let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.014 * s, 0.009 * s);
+            let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.017 * s, 0.011 * s);
             if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill="#7A2440" opacity="0.85" />)); }
         }
-        for o in &self.ogon {
-            let (p, n) = varld(o.ben, o.p, o.n);
-            let y = Yta::ny(cam, p, n, 0.055 * s * min.stor, 0.068 * s * min.stor);
+        // ögonen: det bortre ögat (som vänder sig bort) flyttas lite in mot det andra, så att det inte klipps av huvudets kant
+        let mut ytor: Vec<(Yta, f64)> = self.ogon.iter().map(|o| { let (p, n) = varld(o.ben, o.p, o.n);
+            (Yta::ny(cam, p, n, 0.055 * s * min.stor, 0.068 * s * min.stor), n.normalize().dot((cam.position - p).normalize()) as f64) }).collect();
+        if ytor.len() == 2 {
+            let (c0, c1) = (ytor[0].0.c, ytor[1].0.c);
+            for (i, (y, f)) in ytor.iter_mut().enumerate() {
+                let k = ((0.4 - *f) * 0.45).clamp(0., 0.22); let o = if i == 0 { c1 } else { c0 };
+                y.c = [y.c[0] + (o[0] - y.c[0]) * k, y.c[1] + (o[1] - y.c[1]) * k];
+            }
+        }
+        for (y, _) in &ytor {
             if !y.synlig { continue; }
             if min.glad > 0.5 {
                 let (a, b, c) = (y.pt(-1.0, -0.15), y.pt(0., 1.0), y.pt(1.0, -0.15));
@@ -250,8 +260,12 @@ impl Dino {
             } else {
                 let h = min.oppen.max(0.06);
                 let d = y.ellips(0., -(1. - h), 1., h);
-                ut.push(fframes::svgr!(<path d={d} fill="#1D1416" />));
-                if h > 0.45 { let g = y.ellips(0.3, 0.38 - (1. - h), 0.33, 0.27); ut.push(fframes::svgr!(<path d={g} fill="#FFFFFF" />)); }
+                ut.push(fframes::svgr!(<path d={d} fill="#24141A" />));
+                // två glansprickar: en stor uppe mot ljuset, en liten nere på andra sidan
+                if h > 0.45 {
+                    let g = y.ellips(0.3, 0.38 - (1. - h), 0.33, 0.27); ut.push(fframes::svgr!(<path d={g} fill="#FFFFFF" />));
+                    let g2 = y.ellips(-0.32, -0.42 - (1. - h) * 0.5, 0.13, 0.11); ut.push(fframes::svgr!(<path d={g2} fill="#FFFFFF" opacity="0.8" />));
+                }
             }
             // ledsen: ett ögonbryn som lutar nedåt mot sidan, inre änden högre
             if min.ledsen > 0.05 {
@@ -293,7 +307,7 @@ impl Dino {
         for (i, q) in syn.iter_mut().enumerate() { q[1] -= bojd * (std::f64::consts::PI * i as f64 / nn).sin(); }
         let n = syn.len() as f64;
         let ovre = mjuk_vag(&syn, true);
-        if min.mun < 0.12 { return fframes::svgr!(<path d={ovre} fill="none" stroke="#7A2440" stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />); }
+        if min.mun < 0.12 { let gropar = self.gropar(&syn, w, min); return fframes::svgr!(<g><path d={ovre} fill="none" stroke="#7A2440" stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />{gropar}</g>); }
         // underläppen: smal mun (förvånad) öppnar bara på mitten, bred (glad) längs nästan hela leendet
         let djup = 0.055 * self.s * px * min.mun;
         let under: Vec<[f64; 2]> = syn.iter().enumerate().rev().map(|(i, q)| {
@@ -302,6 +316,7 @@ impl Dino {
             [q[0], q[1] + djup * form]
         }).collect();
         let d = format!("{}{}Z", ovre, mjuk_vag(&under, false));
+        let gropar = self.gropar(&syn, w, min);
         let mi = syn[syn.len() / 2];
         let (tx, ty, trx, tr_y) = (mi[0], mi[1] + djup * 0.62, (0.25 + 0.2 * (1. - min.smal)) * (syn[0][0] - syn[syn.len() - 1][0]).abs() * 0.5, djup * 0.32);
         fframes::svgr!(<g>
@@ -310,7 +325,24 @@ impl Dino {
             <ellipse cx={tx} cy={ty} rx={trx} ry={tr_y} fill="#E0607F" clip-path="url(#munhal)" />
             <path d={d} fill="none" stroke="#7A2440" stroke-width={w} stroke-linejoin="round" />
             <path d={ovre} fill="none" stroke="#7A2440" stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />
+            {gropar}
         </g>)
+    }
+}
+
+impl Dino {
+    /// smilgropar: små böjda streck i mungiporna när dinon är glad
+    fn gropar<'a>(&self, syn: &[[f64; 2]], w: f64, min: Min) -> Svgr<'a> {
+        if min.glad < 0.2 || syn.len() < 3 { return Svgr::empty(); }
+        let n = syn.len();
+        let streck: Vec<Svgr<'a>> = [(syn[0], syn[1]), (syn[n - 1], syn[n - 2])].iter().map(|(a, b)| {
+            let (dx, dy) = (a[0] - b[0], a[1] - b[1]); let l = (dx * dx + dy * dy).sqrt().max(1e-6); let (tx, ty) = (dx / l, dy / l);
+            let k = 4.2 * w;   // längd
+            let (p0, p1, p2) = ([a[0] + tx * 0.3 * w - ty * 0.6 * k * 0.5, a[1] + ty * 0.3 * w + tx * 0.6 * k * 0.5], [a[0] + tx * 1.2 * w, a[1] + ty * 1.2 * w], [a[0] + tx * 0.3 * w + ty * 0.6 * k * 0.5, a[1] + ty * 0.3 * w - tx * 0.6 * k * 0.5]);
+            let d = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", p0[0], p0[1], p1[0], p1[1], p2[0], p2[1]);
+            fframes::svgr!(<path d={d} fill="none" stroke="#7A2440" stroke-width={0.8 * w} stroke-linecap="round" opacity={min.glad.min(1.)} />)
+        }).collect();
+        fframes::svgr!(<g>{streck}</g>)
     }
 }
 
