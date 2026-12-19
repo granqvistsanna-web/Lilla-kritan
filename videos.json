@@ -18192,7 +18192,9 @@
   "rendered": "2026-12-17 06:31 (slutrendering)",
   "file": "avsnitt/021-hunden-leker/film/avsnitt-021-de.mp4",
   "status": "schemalagd",
-  "approved": 1797494155049
+  "approved": 1797494155049,
+  "publish": "2026-12-31_09:00",
+  "youtube": "https://youtu.be/GeSUvohI3lY"
  },
  "027-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/027-pl-1217-1613.mp4",
