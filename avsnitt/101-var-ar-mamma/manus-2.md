@@ -2,7 +2,7 @@
 
 Nytt manus 2026-12-19 efter Sanna: *"need new script. no tuta med kammen more facts about bronotosaurus"*. Dinon, mamma och syskonen är långhalsar på fyra ben, **brontosaurusar**, som i utkast 2. Ingen kam, alltså inget tutande med kammen: dinon *ropar* och mamma *svarar*. Fler sanna fakta om brontosaurusen, en i taget, medan bilden visar dem. Triceratopsen, trollsländan, kartan, stenen och räkningen är kvar som i manus 1 ([`manus.md`](manus.md), godkänt 18/12, orört tills det här är godkänt).
 
-**Väntar på Sannas granskning.** Rösten är inte inspelad.
+**Manus ✅ Sanna 2026-12-19** (*"Godkänt, spela in"*). **Röst inspelad 2026-12-19:** Eleven v4, Malin, hela manus 2 i **en** tagning (`produktion/ljud-original/roster/var-ar-mamma-2/tagning-1.mp3`, 106,6 s), delad i 43 filer i `assets/ljud/roster/var-ar-mamma-2/` (manus 1:s röst ligger orörd i `var-ar-mamma/`). Whisper hör alla rader, inga filer klipps mitt i ett ord. Att lyssna på: rad 03 (whisper hör *"Det här är mamma"*), 06b (*åsködla*, *åska*: whisper hör *"oss-"*/*"oska"*) och 16 (*kort än*, hörs ihop som *"korten"*), i [`ljud/provlyssna-101-rost-2-kolla.m4a`](ljud/provlyssna-101-rost-2-kolla.m4a). Hela rösten: [`ljud/provlyssna-101-rost-2.m4a`](ljud/provlyssna-101-rost-2.m4a). **Väntar på Sannas lyssning.**
 
 ## Vad som ändrats mot manus 1
 
