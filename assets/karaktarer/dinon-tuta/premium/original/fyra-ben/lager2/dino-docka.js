@@ -76,7 +76,7 @@ const FAMILJ = {
     halsMjuk: { k: 1.3, form: 1.05, bias: 30, svaj: 4 },   // "make neck more bendy" (Sanna 19/12); bias: halsen snett framåt-uppåt som en apatosaurus
     halsLang: { y: 322, P: 55, n: 4 },   // mycket lång hals som en diplodocus (Sanna 19/12): halsbågen 4 × 55 px längre
     // halsen i kod, en egen del skild från kroppen (Sanna 19/12: "can neck be code … separated from body"); klipp = kroppsbildens hals bort, axeltaggen (350–396) ligger kvar på kroppen
-    halsKod: { F: 448, S: [455, 491], Bk: 558, R: 0.8, bred: { fram: 60, bak: 74, langd: 230 }, mjukKant: 12, magSvep: [80, 170],   // magranden böjer bakåt nertill och går över i kroppens ljusa mage (Sanna 19/12)
+    halsKod: { F: 448, S: [455, 491], Bk: 558, R: 0.8, bred: { fram: 60, bak: 74, langd: 230 }, mjukKant: 12, magSvep: [115, 210], magTona: [[0, 1], [0.4, 1], [0.75, 0.45], [1, 0.12]], magMjuk: 8, prickFran: 120,   // magranden tonas ut uppåt, mjuk kant, prickarna börjar högre upp (Sanna 19/12)   // magranden böjer bakåt nertill och går över i kroppens ljusa mage (Sanna 19/12)
       klipp: [],   // kroppen saknar hals (kropp-utan-hals.py), inget att klippa bort
       fyll: 'rgb(189,147,205)', mage: 'rgb(242,222,221)', skugga: 'rgba(110,62,140,0.22)', dx: 58, dy: 14, huvudDx: 22, skarv: null,   // ingen bred toning; basen vidgas i ett mjukt S in i bröstet och ryggen (bred) och får en smal mjuk kant (mjukKant) (Sanna 19/12: "smoother, less blurry")   // huvudet lite bakåt på halsen så att huvudets taggar fortsätter halsens rad (Sanna 19/12)
         // färger ur kropp-utan-hals-sanna.jpg
@@ -413,11 +413,13 @@ async function ladda(mapp = '', form = {}) {
     f.save(); f.clip(kontur);
     const rand = new Path2D(); for (let i = iMax; i >= -120 / HALS.steg; i--) rand.lineTo(...P(Math.max(i, 0), Si(Math.max(i, 0), 0), Math.max(0, -i * HALS.steg)));   // magranden går ner i basen
     for (let i = -120 / HALS.steg; i <= iMax; i++) { const dj = Math.max(0, -i * HALS.steg); rand.lineTo(...P(Math.max(i, 0), Si(Math.max(i, 0), 1) + (K.magSvep ? dj * dj / 70 : 0), dj)); }   // med magSvep böjer randen vidare bakåt under basen rand.closePath();
-    f.fillStyle = K.mage; f.fill(rand);
+    { const a = P(0, (K.S[0] + K.S[1]) / 2), b = P(iMax, (K.S[0] + K.S[1]) / 2), gr = f.createLinearGradient(...a, ...b), [r0, g0, b0] = K.mage.match(/\d+/g);   // magranden tonas ut uppåt halsen (Sanna 19/12: "dont make white all the way")
+      for (const [u, al] of K.magTona || [[0, 1], [1, 1]]) gr.addColorStop(u, `rgba(${r0},${g0},${b0},${al})`);
+      f.fillStyle = gr; if (K.magMjuk) f.filter = `blur(${K.magMjuk * PM.a}px)`; f.fill(rand); f.filter = 'none'; }   // magMjuk: mjuk kant mot kroppens ljusa mage
     f.fillStyle = f.createPattern(korn(), "repeat"); f.fillRect(-W, -H, 3 * W, 3 * H + TAK);   // kornet över hela halsen
     { let z = 11; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647; f.fillStyle = K.prick || 'rgba(120,70,145,0.75)';   // prickar som på kroppen (Sanna 19/12), tätast mot ryggen, samma varje bild
       for (let rad = 0; rad < 3; rad++) { const steg = (19 + rad * 5) / HALS.steg;   // ett band längs ryggen som på kroppen: tre rader, jämnt glest, mindre och glesare längre in
-        for (let l = 3 + rad * 0.6 + rnd() * steg; l < iMax - 2; l += steg * (0.8 + rnd() * 0.45)) { if (rad === 2 && rnd() < 0.45) continue;
+        for (let l = (K.prickFran || 0) / HALS.steg + rad * 0.6 + rnd() * steg; l < iMax - 2; l += steg * (0.8 + rnd() * 0.45)) { if (rad === 2 && rnd() < 0.45) continue;
           const X = Bi(l) - 26 - rad * 15 - rnd() * 6, r = (3.6 - rad * 0.7) * (1 - 0.3 * l / iMax) * (0.8 + rnd() * 0.4); const [x, y] = P(l, X); f.beginPath(); f.ellipse(x, y, r, r * 0.9, rnd() * 3, 0, 2 * PI); f.fill(); } } }
     const rygg = new Path2D(); for (let i = 0; i <= iMax; i++) rygg.lineTo(...P(i, Bi(i))); f.strokeStyle = K.skugga; f.lineWidth = 26; if (!over) f.stroke(rygg);   // mörkare ryggsida
     f.restore();
