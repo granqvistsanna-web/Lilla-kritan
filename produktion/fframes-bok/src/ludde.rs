@@ -132,10 +132,7 @@ pub fn rita_vb<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, 
     let (sak_bak, sak_fram) = match tl.sak {
         Some(sak) if p.hall[hi] > 0. => {
             let (g, dx, dy) = arm_p[hi];
-            let (x, y) = RIGG_ARM[hi];
-            let (sn, cs) = g.to_radians().sin_cos();
-            let (qx, qy) = (HAND[hi].0 - x, HAND[hi].1 - y);   // handen mot vridpunkten (skala 1)
-            let hand = (x + cs * qx - sn * qy + (sx - 1.) * (x - 512.) + dx, y + sn * qx + cs * qy + dy);
+            let hand = hand_plats(hi, g, dx, dy, sx);
             let lager = if arm_op[hi].iter().position(|&o| o != 0.).is_some_and(|j| j > 0) { Lager::Fram } else { Lager::Bak };
             let svg = sak.svg(ctx, sak.transform(hand, g, 0.));
             if lager == Lager::Fram { (Svgr::empty(), svg) } else { (svg, Svgr::empty()) }
@@ -263,4 +260,37 @@ pub fn rita_vb<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, 
             {gnistor}
         </g></g></g>
     </svg>)
+}
+
+/// handens plats i figurens px: armens vridpunkt, vinkeln g och förskjutningen (dx, dy) som del() fick, sx = 1 + bred
+fn hand_plats(hi: usize, g: f64, dx: f64, dy: f64, sx: f64) -> (f64, f64) {
+    let (x, y) = RIGG_ARM[hi];
+    let (sn, cs) = g.to_radians().sin_cos();
+    let (qx, qy) = (HAND[hi].0 - x, HAND[hi].1 - y);   // handen mot vridpunkten (skala 1)
+    (x + cs * qx - sn * qy + (sx - 1.) * (x - 512.) + dx, y + sn * qx + cs * qy + dy)
+}
+
+/// En punkt i sakens egna px → figurens px (sakPunkt i 102:s scen.js): genom handen, sakens transform och hela figurens
+/// (p.x, p.lyft, lutningen och boj). För kritans spets i konturens ände och paraplyets duk (regnet). Bara armen bakom kroppen
+/// (ingen nära-arm vid rikt), som paraplyet i 102. None om saken inte hålls.
+pub fn sak_punkt(f: &Ansikte, p: &Pose, sak: &Sak, pt: [f64; 2]) -> Option<[f64; 2]> {
+    let hi = if p.hall[1] > p.hall[0] { 1 } else { 0 };
+    if p.hall[hi] <= 0. { return None; }
+    let r = p.rikt.clamp(-1., 1.);
+    let (sx, sy) = (1. + p.bred, f.strack + p.strack);
+    let lyft = |y: f64| -(sy - 1.) * (FOTTER - y) + p.sank;
+    let sg = if hi == 1 { -1. } else { 1. };
+    let g = sg * (f.armar[hi] + p.armar[hi]);
+    let dx = sg * if p.klapp != 0. { p.klapp } else { 70. * p.fram[hi] };
+    let dy = lyft(RIGG_ARM[hi].1) + 20. * p.fram[hi] + p.arm_y;
+    let (hx, hy) = hand_plats(hi, g, dx, dy, sx);
+    // sakens transform: translate(hand) rotate(v) scale(s) translate(-grepp)
+    let (sn, cs) = sak.v.to_radians().sin_cos();
+    let (qx, qy) = ((pt[0] - sak.grepp[0]) * sak.skala, (pt[1] - sak.grepp[1]) * sak.skala);
+    let (mut x, y) = (hx + cs * qx - sn * qy, hy + sn * qx + cs * qy);
+    // figuren: translate(p.x, p.lyft) rotate(luta, 512, FOTTER) skewX(−boj) kring (512, FOTTER)
+    x += -(p.boj.to_radians().tan()) * (y - FOTTER);
+    let (sn, cs) = (f.luta + p.luta + 2. * r).to_radians().sin_cos();
+    let (qx, qy) = (x - 512., y - FOTTER);
+    Some([512. + cs * qx - sn * qy + p.x, FOTTER + sn * qx + cs * qy + p.lyft])
 }

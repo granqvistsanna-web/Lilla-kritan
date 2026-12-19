@@ -65,9 +65,9 @@ fn halv(a: P, b: P) -> P { [(a[0] + b[0]) / 2., (a[1] + b[1]) / 2.] }
 fn avst(a: P, b: P) -> f64 { (a[0] - b[0]).hypot(a[1] - b[1]) }
 
 /// En bana: segmenten och en tabell (sträcka vid slutet, segment, t vid slutet) som getPointAtLength läser.
-struct Bana { seg: Vec<Seg>, tab: Vec<(f64, usize, f64)>, l: f64 }
+pub struct Bana { seg: Vec<Seg>, tab: Vec<(f64, usize, f64)>, pub l: f64 }
 impl Bana {
-    fn ny(d: &str) -> Bana {
+    pub fn ny(d: &str) -> Bana {
         let seg = tolka(d);
         let mut b = Bana { seg, tab: vec![], l: 0. };
         for i in 0..b.seg.len() {
@@ -97,7 +97,7 @@ impl Bana {
         } else { self.leg(p[0], p[3], t1, i) }
     }
     /// getPointAtLength
-    fn punkt(&self, d: f64) -> P {
+    pub fn punkt(&self, d: f64) -> P {
         let d = d.clamp(0., self.l);
         let j = self.tab.partition_point(|x| x.0 < d).min(self.tab.len() - 1);
         let (d1, i, t1) = self.tab[j];

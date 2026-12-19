@@ -23,6 +23,9 @@ pub enum Innehall {
     Bild { fil: String, w: f64, h: f64 },
     /// konturen kritan ritar (sakKod med en path): k 0–1 av längden ritad, langd = path:ens längd (getTotalLength i JS)
     Kontur { d: String, langd: f64, k: f64 },
+    /// konturen fylls inifrån (kritan-ritar fyllning): bilden visas i en cirkel som växer från bildens mitt (k 0–1),
+    /// konturlinjen ovanpå tonas bort (linje_opacitet)
+    Fyll { fil: String, w: f64, h: f64, d: String, k: f64 },
 }
 
 pub struct Sak {
@@ -45,6 +48,10 @@ impl Sak {
         Self { innehall: Innehall::Kontur { d: d.to_string(), langd, k }, grepp, skala, folj: 0., v }
     }
 
+    pub fn fyll(fil: &str, w: f64, h: f64, d: &str, k: f64, grepp: [f64; 2], skala: f64, v: f64) -> Self {
+        Self { innehall: Innehall::Fyll { fil: fil.to_string(), w, h, d: d.to_string(), k }, grepp, skala, folj: 0., v }
+    }
+
     /// sakens transform i figurens ruta: handens plats (x, y) och armens vridning (grader), `sak_v` = posens sakV
     pub fn transform(&self, (x, y): (f64, f64), arm_grader: f64, sak_v: f64) -> String {
         let (s, b) = arm_grader.to_radians().sin_cos();
@@ -64,6 +71,18 @@ impl Sak {
                 let streck = format!("{:.1} {:.1}", langd * k, langd);
                 fframes::svgr!(<g transform={tr}><path d={d.clone()} fill="none" stroke="#3a3330" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray={streck} /></g>)
             }
+            Innehall::Fyll { fil, w, h, d, k } => match ctx.get_image(fil) {
+                Some(im) => {
+                    let r = crate::rigg::mjuk(*k) * 0.5 * w.hypot(*h) + 0.5;
+                    let linje = crate::kritan_ritar::linje_opacitet(*k);
+                    fframes::svgr!(<g transform={tr}>
+                        <defs><clipPath id="sakfyll"><circle cx={w / 2.} cy={h / 2.} r={r} /></clipPath></defs>
+                        <g clip-path="url(#sakfyll)"><image href={im.href()} width={*w} height={*h} /></g>
+                        <path d={d.clone()} fill="none" stroke="#3a3330" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity={linje} />
+                    </g>)
+                }
+                None => Svgr::empty(),
+            },
         }
     }
 }

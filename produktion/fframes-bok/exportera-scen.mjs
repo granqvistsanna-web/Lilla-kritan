@@ -15,7 +15,7 @@ const arg = (n, d) => process.argv.includes(n) ? process.argv[process.argv.index
 const T = +arg('--t', 0), BORT = arg('--bort', '').split(',').filter(Boolean);
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const server = createServer(async (req, res) => {
-  try { const fil = join(ROT, decodeURIComponent(new URL(req.url, 'http://x').pathname)); res.writeHead(200, { 'Content-Type': TYP[extname(fil)] || 'application/octet-stream' }); res.end(await readFile(fil)); }
+  try { const fil = join(ROT, decodeURIComponent(new URL(req.url, 'http://x').pathname)), b = await readFile(fil); res.writeHead(200, { 'Content-Type': TYP[extname(fil)] || 'application/octet-stream' }); res.end(b); }   // läs först: en fil som saknas ger 404 i stället för att krascha servern
   catch { res.writeHead(404); res.end(); }
 }).listen(0);
 const b = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
