@@ -79,6 +79,7 @@ skugga.rotation.x = -Math.PI / 2; skugga.position.y = 0.002; scen.add(skugga);
 // riggen (Meshy, fyrbent): ben efter namn
 const BEN = {}; dino.traverse(o => o.isBone && (BEN[o.name] = o));
 const VILA = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, b.quaternion.clone()]));
+const BENPOS = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, b.position.clone()]));
 function vrid(namn, x, y, z) { const b = BEN[namn]; if (!b) return; b.quaternion.copy(VILA[namn]).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z))); }
 // provpose: huvudet lutar och vrids mot kameran, halsen böjs, svansen svänger, ena framfoten lyfts
 const OGONEN = [], EXPORT = { ogon: [], kinder: [], prickar: [], mun: [], nos: [] };
@@ -225,6 +226,7 @@ function animera(t) {
   const andas = Math.sin(2 * Math.PI * t / 2.6);                        // ett andetag på 2,6 s
   if (BEN.chest) BEN.chest.scale.setScalar(1 + 0.018 * andas);
   if (BEN.neck_01) BEN.neck_01.scale.setScalar(1 / (1 + 0.018 * andas));   // huvudet växer inte med bröstet
+  for (const n of ['clavicleL', 'clavicleR', 'frontLegL_01', 'frontLegR_01']) if (BEN[n]) BEN[n].scale.setScalar(1 / (1 + 0.018 * andas));   // inte framfötterna heller (Sanna 19/12: "breathing make feet grow and shrink")
   const luta = mjuk((t - 1.4) / 0.9) - mjuk((t - 4.0) / 1.0);            // in 1,4–2,3 s, håll, ut 4,0–5,0 s
   const HX = +(q.get('hx') ?? 0.18), HY = +(q.get('hy') ?? -0.22);
   vrid(VRIDBEN, HX * luta, HY * luta, 0); vrid('neck2', 0.04 * luta, -0.1 * luta, 0); vrid('neck1', 0.04 * luta, -0.1 * luta, 0);   // − mot kameran (kameran står åt −x; uppmätt 19/12 utan ansikte)
@@ -273,6 +275,7 @@ function gang(t) {
   const andas = Math.sin(2 * Math.PI * t / 2.6);
   if (BEN.chest) BEN.chest.scale.setScalar(1 + 0.016 * andas);
   if (BEN.neck_01) BEN.neck_01.scale.setScalar(1 / (1 + 0.016 * andas));
+  for (const n of ['clavicleL', 'clavicleR', 'frontLegL_01', 'frontLegR_01']) if (BEN[n]) BEN[n].scale.setScalar(1 / (1 + 0.016 * andas));   // framfötterna växer inte med bröstet
   vrid('hips', 0, 0, 0.01 * ut * Math.sin(fas));   // bara en liten rullning: dinons sidogir fick framfötterna att glida 3 cm i sidled (IK:n arbetar i YZ)
   const titt = fonster(t, 3.4, 5.4, 0.45), nick = 0.11 * fonster(t, 3.85, 5.05, 0.15) * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t - 3.85) / 0.6));
   vrid('neck1', 0.012 * ut * Math.sin(2 * fas), 0.025 * ut * Math.sin(fas) - 0.55 * titt, 0);
@@ -288,10 +291,45 @@ function gang(t) {
   } skugga.position.set(hel.position.x, 0.002, hel.position.z);
   kam.position.set(...kamGang.pos); kam.lookAt(...kamGang.mal); kam.updateMatrixWorld();
 }
+// ?klipp=mamma-dog-walk.glb: Meshys Dog-Walk (action 1107) på den lagade riggen. Bara klippets rotationer och höftens gungning tas med:
+// klippet är gjort för Meshys rigg med lederna mitt i kroppen, och dess skal-spår kan få fötterna att växa. ?takt=0.6 saktar ned det (0,67 s per varv),
+// kroppen flyttas framåt lika fort som den stående foten går bakåt (?fart, mätt med ?fotkoll), kameran står still, line boil.
+const KLIPP = q.get('klipp'), TAKT = +(q.get('takt') || 0.6), KFART = +(q.get('fart') || 0), KL = 7.0;
+let mixer = null;
+if (KLIPP) {
+  const klipp = (await new GLTFLoader().loadAsync(KLIPP)).animations[0];
+  klipp.tracks = klipp.tracks.filter(t => q.has('hela') ? !t.name.endsWith('.scale') : t.name.endsWith('.quaternion') || t.name === 'hips.position');   // ?hela: klippets egen rigg (fil=mamma-dog-walk.glb), alla spår utom skalan
+  mixer = new THREE.AnimationMixer(dino); mixer.clipAction(klipp).play();
+}
+const TAR = ['frontToeL', 'frontToeR', 'rearToeL', 'rearToeR'].filter(n => BEN[n]);
+const TA_VILA = Object.fromEntries(TAR.map(n => [n, VARLD(BEN[n]).y]));
+function klippGang(t) {
+  for (const n in BEN) { BEN[n].quaternion.copy(VILA[n]); BEN[n].scale.set(1, 1, 1); BEN[n].position.copy(BENPOS[n]); }
+  mixer.setTime(t * TAKT);
+  const andas = Math.sin(2 * Math.PI * t / 2.6);
+  if (BEN.chest) BEN.chest.scale.setScalar(1 + 0.016 * andas);
+  for (const n of ['neck_01', 'clavicleL', 'clavicleR']) if (BEN[n]) BEN[n].scale.setScalar(1 / (1 + 0.016 * andas));   // huvudet och framfötterna växer inte med bröstet
+  // mitt i gången tittar hon mot kameran och nickar två gånger (ovanpå klippet)
+  const titt = fonster(t, 3.4, 5.4, 0.45), nick = 0.11 * fonster(t, 3.85, 5.05, 0.15) * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t - 3.85) / 0.6));
+  const pa = (n, x, y) => BEN[n] && BEN[n].quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, 0)));
+  pa('neck1', 0, -0.55 * titt); pa(VRIDBEN, nick, -0.85 * titt);
+  const blink = [2.2, 5.4].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.08 ? 0.08 : Math.abs(t - b) < 0.15 ? 0.5 : 1), 1);
+  OGONEN.forEach(d => blinka(d, blink));
+  hel.position.set(0, 0, Z0 + KFART * t);
+  hel.updateMatrixWorld(true);
+  hel.position.y -= Math.min(...TAR.map(n => VARLD(BEN[n]).y - TA_VILA[n]));   // den lägsta tån står på marken
+  skugga.position.set(hel.position.x, 0.002, hel.position.z);
+  kam.position.set(...kamGang.pos); kam.lookAt(...kamGang.mal); kam.updateMatrixWorld();
+}
+if (KLIPP && q.has('fotkoll')) {   // tårnas z och höjd i stället, utan att kroppen flyttas: lutningen hos den stående tån ger farten
+  const rader = [];
+  for (let t = 0; t < 2.5; t += 1 / 60) { klippGang(t); hel.position.z = Z0; hel.updateMatrixWorld(true); rader.push([+t.toFixed(3), ...TAR.map(n => { const v = VARLD(BEN[n]); return [+v.z.toFixed(4), +(v.y - TA_VILA[n]).toFixed(4)]; })]); }
+  console.error('TAR ' + JSON.stringify({ tar: TAR, rader }));
+}
 // line boil som i resten av serien: 2,5 px, ny brusbild 6 gånger/s (bara i gången)
-const BOIL = GANG && document.getElementById('boilbrus');
-if (GANG) r.domElement.style.filter = 'url(#boil)';
-window.DURATION = GANG ? GL : ANIM ? 6 : 2;
+const BOIL = (GANG || KLIPP) && document.getElementById('boilbrus');
+if (GANG || KLIPP) r.domElement.style.filter = 'url(#boil)';
+window.DURATION = KLIPP ? KL : GANG ? GL : ANIM ? 6 : 2;
 // ?benprov=0.5: benen svingas i skritt (vänster fram och höger bak framåt, de andra bakåt), för att se om magen följer med (lagad rigg mamma3-rigg.glb, 19/12)
 function benprov(v) {
   for (const n in BEN) BEN[n].quaternion.copy(VILA[n]);
@@ -308,7 +346,7 @@ if (GANG && q.has('fotkoll')) {
   }
   for (const g of Object.values(glid)) console.error('FOT', g.ta, 'glid x', (g.max[0] - g.min[0]).toFixed(4), 'z', (g.max[1] - g.min[1]).toFixed(4), 'över marken', g.ymax.toFixed(4));
 }
-window.seek = async t => { if (GANG) { gang(t); BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (q.get('benprov')) { benprov(+q.get('benprov')); satt(t < 1 ? 0 : 1); r.render(scen, kam); return; }
+window.seek = async t => { if (KLIPP) { klippGang(t); BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (GANG) { gang(t); BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (q.get('benprov')) { benprov(+q.get('benprov')); satt(t < 1 ? 0 : 1); r.render(scen, kam); return; }
  if (ANIM) { animera(t); satt(1); } else { posa(q.has('posa') && t >= 1); satt(t < 1 ? 0 : 1); } r.render(scen, kam); };
 window.ready = Promise.resolve();
 window.seek(+(q.get('t') || 1));
