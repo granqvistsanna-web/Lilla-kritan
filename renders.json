@@ -1,5 +1,5 @@
 {
- "at": 1797707999,
+ "at": 1797708001,
  "jobb": [
   {
    "text": "prov.mjs",
@@ -7,14 +7,6 @@
    "koad": 1797706589,
    "start": 1797706589,
    "slut": 1797706632,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da1-scenskiss/rendera.mjs",
-   "vad": "render",
-   "koad": 1797706598,
-   "start": 1797706598,
-   "slut": 1797706600,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
    "vad": "förhandsvisning",
    "koad": 1797707607,
-   "start": 1797707607
+   "start": 1797707607,
+   "slut": 1797708001,
+   "kod": 0
   }
  ]
 }
