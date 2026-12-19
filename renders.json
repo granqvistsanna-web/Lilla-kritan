@@ -1,5 +1,5 @@
 {
- "at": 1797641596,
+ "at": 1797641638,
  "jobb": [
   {
    "text": "prov.mjs",
@@ -7,14 +7,6 @@
    "koad": 1797640815,
    "start": 1797640905,
    "slut": 1797640911,
-   "kod": 0
-  },
-  {
-   "text": "rendera-familj.mjs",
-   "vad": "render",
-   "koad": 1797640859,
-   "start": 1797640859,
-   "slut": 1797640895,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "poser-render.mjs",
    "vad": "render",
    "koad": 1797641594,
-   "start": 1797641594
+   "start": 1797641594,
+   "slut": 1797641637,
+   "kod": 0
   }
  ]
 }
