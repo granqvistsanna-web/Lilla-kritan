@@ -55,11 +55,16 @@ function konturMaterial() {
 const UTAN_OGON = false ? await new THREE.TextureLoader().loadAsync('dino-tex-utan-ogon.jpg') : null;
 if (UTAN_OGON) { UTAN_OGON.flipY = false; UTAN_OGON.colorSpace = THREE.SRGBColorSpace; }
 const gltf = await new GLTFLoader().loadAsync(q.get('fil') || (q.has('rigg') ? 'mamma-rigg.glb' : 'mamma.glb'));
+// standard är mamma-lila.png, utan den ljusa buken (Sanna 19/12); ?tex=0 ger modellens egen textur
+const TEX = q.get('tex') !== '0' ? await new THREE.TextureLoader().loadAsync(q.get('tex') || 'mamma-lila.png') : null;
 const dino = gltf.scene, mesher = [];
 dino.traverse(o => o.isMesh && mesher.push(o));
 for (const o of mesher) {
   const gammal = o.material;
-    o.material = new THREE.MeshToonMaterial({ map: UTAN_OGON || gammal.map, color: 0xffffff, gradientMap: steg });
+    // ?tex=fil.png: en annan bild i stället för modellens textur (samma UV); mamma-lila.png görs av lila-buk.py
+    let karta = gammal.map;
+    if (TEX) { karta = TEX.clone(); karta.flipY = gammal.map.flipY; karta.colorSpace = gammal.map.colorSpace; karta.needsUpdate = true; }
+    o.material = new THREE.MeshToonMaterial({ map: UTAN_OGON || karta, color: 0xffffff, gradientMap: steg });
   // skalet behöver mjuka normaler utan sömmar, annars spricker konturen vid UV-sömmarna
   const g = new THREE.BufferGeometry(); g.setAttribute('position', o.geometry.attributes.position); g.setIndex(o.geometry.index);
   if (o.isSkinnedMesh) for (const a of ['skinIndex', 'skinWeight']) g.setAttribute(a, o.geometry.attributes[a]);
