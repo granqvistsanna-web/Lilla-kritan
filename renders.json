@@ -1,14 +1,6 @@
 {
- "at": 1797719396,
+ "at": 1797719406,
  "jobb": [
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden/aldre/garden-godkand-1812.mp4",
-   "vad": "render",
-   "koad": 1797718139,
-   "start": 1797718140,
-   "slut": 1797718226,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/prenumerera. --en",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/meshy-prov/da1-mamma",
    "vad": "render",
    "koad": 1797719394,
-   "start": 1797719394
+   "start": 1797719394,
+   "slut": 1797719406,
+   "kod": 0
   }
  ]
 }
