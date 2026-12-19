@@ -1,6 +1,6 @@
 # Gör mammans ljusa buk, bröst och halsens framsida lila i texturen (Sanna 19/12: "can we remove the white belly?").
 # Skuggningen behålls: varje ljus pixel får kroppens lila gånger sin egen ljushet. Klorna (trianglar med vikt på tår och fötter) behålls ljusa.
-# Användning: python3 lila-buk.py mamma3-rigg.glb mamma-lila.png
+# Användning: python3 lila-buk.py mamma3-rigg.glb mamma-lila.png [buk-färg r,g,b]
 import json,struct,io,sys,numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 src,ut=sys.argv[1],sys.argv[2]
@@ -25,7 +25,8 @@ lum=t.mean(2)
 # hur ljus (krämig) pixeln är: 0 vid kroppens lila, 1 vid buken; mjuk övergång i kanterna
 lila=np.array([164,135,200.]); kram=np.array([250,226,220.])
 s=np.clip((lum-lila.mean())/(kram.mean()-lila.mean()),0,1); s[skydd]=0
-ny=lila[None,None,:]*(lum/kram.mean())[...,None]*(kram.mean()/lila.mean())*0.92   # buken: samma lila, något mörkare i skuggan
-ny=np.clip(ny,0,255)
-ut_=t*(1-s[...,None])+np.minimum(ny,lila*1.06)*s[...,None]
+# buken: ett ljusare lila än kroppen (Sanna 19/12: "make belly paler lilac"), skuggningen följer med; 4:e argumentet ger en annan färg, t.ex. 210,192,232
+BUK=np.array([float(x) for x in (sys.argv[3] if len(sys.argv)>3 else '206,186,232').split(',')])
+ny=np.clip(BUK[None,None,:]*(lum/kram.mean())[...,None],0,255)
+ut_=t*(1-s[...,None])+ny*s[...,None]
 Image.fromarray(ut_.astype('u1')).save(ut); print('ändrade pixlar',int((s>0.05).sum()),'klor skyddade',int(skydd.sum()))
