@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 060 Der Hase geht aufs Töpfchen
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-060-de.mp4` (4:41). Miniatyr: **saknas**, ingen `thumbnail/miniatyr-strimma-de.png` än.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-060-de.mp4` (4:41). Miniatyr: `thumbnail/miniatyr-strimma-de.png`. Uppladdad 19 dec 2026, schemalagd till 5 jan 2027 kl. 09:00: https://youtu.be/DALRAsr26ao (spellistor Alle Folgen + Kleine Tiergeschichten). **Miniatyren är en automatisk bild ur filmen:** Studio krävde engångsverifiering för fler egna miniatyrer 19/12; byt till filen när gränsen släppt (videons ⋮-meny/Ändra).
 
 En bilderbok utan sång (Kleine Tiergeschichten): Mama (ElevenLabs) berättar och kaninen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
