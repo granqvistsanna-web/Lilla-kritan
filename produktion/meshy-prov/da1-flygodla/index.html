@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>DA-1 flygödlan i 3D – toon-prov</title>
+<style>html, body { margin: 0; background: #f6efe4; overflow: hidden; } canvas { display: block; width: 100vw; height: 100vh; }</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<!-- Prov 2026-12-20: Meshy-flygödlan (flygodla.glb, ommeshad 60k) med toon i 3 steg, kritkontur och 2D-ansikte.
+     Meshy riggar inte flygödlor (check_rigging: unsupported_body_type), så riggen byggs här: kropp, huvud, axel + hand per vinge, två ben, svans,
+     med mjuka vikter efter var punkterna sitter. Modellen står upprätt i filen (huvudet +y, magen +z, vingarna ±x).
+     t < 1: vy 0 (upprätt, framifrån i trekvart, för ansiktspunkterna). t >= 1: flygvy. ?flyg: 8 s flygloop (två vingslag, glid med krängning, ett slag).
+     ?export: ansiktspunkter + riggen i konsolen (EXPORT …). -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const q = new URLSearchParams(location.search);
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace;
+r.setClearColor(q.has('himmel') ? 0xcfe6f2 : 0xf6efe4);
+document.body.append(r.domElement);
+const scen = new THREE.Scene(), kam = new THREE.PerspectiveCamera(28, W / H, 0.1, 50);
+const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.set(-2, 4, 3); scen.add(sol);
+scen.add(new THREE.AmbientLight(0xffffff, 1.1));
+const steg = new THREE.DataTexture(new Uint8Array([110, 110, 110, 255, 185, 185, 185, 255, 255, 255, 255, 255]), 3, 1);
+steg.minFilter = steg.magFilter = THREE.NearestFilter; steg.needsUpdate = true;
+
+// kontur: mörk ton av figurens egen färg (persika → rostbrun, som klistermärkets linje)
+const KONTUR = new THREE.Color('#' + (q.get('konturfarg') || '9a4a2a')), TJOCK = +(q.get('tjock') || 0.009);
+function konturMaterial() {
+  const KD = +(q.get('konturdjup') ?? 0.03);
+  const m = new THREE.MeshBasicMaterial({ color: KONTUR, side: THREE.BackSide });
+  if (q.has('utankontur')) m.visible = false;
+  m.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `
+      vec3 transformed = position;
+      float k = 0.75 + 0.25 * sin(position.x * 37.0 + position.y * 23.0) * sin(position.z * 31.0 - position.y * 17.0);
+      transformed += normal * ${TJOCK.toFixed(4)} * k;`);
+    s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      mvPosition.xyz *= 1.0 + ${KD.toFixed(4)} / length(mvPosition.xyz); gl_Position = projectionMatrix * mvPosition;`);
+  };
+  return m;
+}
+
+// ---- modellen: geometrin i världens mått, huvudet rätat framåt ----
+const gltf = await new GLTFLoader().loadAsync(q.get('fil') || 'flygodla.glb');
+let kalla; gltf.scene.updateMatrixWorld(true); gltf.scene.traverse(o => o.isMesh && (kalla ??= o));
+const geo = kalla.geometry.clone(); geo.applyMatrix4(kalla.matrixWorld);
+const P = geo.attributes.position, N = geo.attributes.normal, NV = P.count;
+const ss = (x, a, b) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+// riggen (uppmätt i flygodla.glb 20/12): leder i modellens rum
+const RIGG = {
+  kropp: [0, 0, 0],
+  huvud: [-0.01, 0.06, 0.06],                       // halsen är smalast vid y 0,08
+  axelV: [-0.22, -0.04, 0], handV: [-0.48, 0.0, 0],  // vingen börjar vid |x| 0,2, handen (klorna) vid |x| 0,48
+  axelH: [0.22, -0.04, 0], handH: [0.48, 0.0, 0],
+  benV: [-0.09, -0.42, -0.1], benH: [0.09, -0.42, -0.1],
+  svans: [0, -0.33, -0.22],
+};
+const NAMN = Object.keys(RIGG), IDX = Object.fromEntries(NAMN.map((n, i) => [n, i]));
+function vikter(x, y, z) {
+  const ax = Math.abs(x), w = {};
+  const vinge = ss(ax, 0.18, 0.28) * Math.max(1 - ss(y, 0.03, 0.09), ss(ax, 0.26, 0.3));
+  const hand = ss(ax, 0.42, 0.55), s = x < 0 ? 'V' : 'H';
+  w['axel' + s] = vinge * (1 - hand); w['hand' + s] = vinge * hand;
+  const rest = 1 - vinge;
+  const huvud = rest * ss(y, 0.05, 0.13); w.huvud = huvud;
+  const svans = (rest - huvud) * ss(-z, 0.2, 0.3) * (1 - ss(y, -0.25, -0.15)); w.svans = svans;
+  w['ben' + s] = (rest - huvud - svans) * ss(-y, 0.4, 0.48);
+  w.kropp = Math.max(0, 1 - Object.values(w).reduce((a, b) => a + b, 0));
+  return w;
+}
+const HUVUD_V = new Float32Array(NV);
+{ // rätar huvudet: Meshy vred det ca 20° åt −x (näbbspetsen vid x −0,17). Vrids runt halsen med huvudvikten, så halsen böjs mjukt
+  const RAK = +(q.get('rak') ?? 0.36), piv = new THREE.Vector3(...RIGG.huvud), v = new THREE.Vector3(), n = new THREE.Vector3(), qq = new THREE.Quaternion(), yax = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i < NV; i++) {
+    v.fromBufferAttribute(P, i); const h = vikter(v.x, v.y, v.z).huvud; HUVUD_V[i] = h; if (!h) continue;
+    qq.setFromAxisAngle(yax, RAK * h);
+    v.sub(piv).applyQuaternion(qq).add(piv); P.setXYZ(i, v.x, v.y, v.z);
+    n.fromBufferAttribute(N, i).applyQuaternion(qq); N.setXYZ(i, n.x, n.y, n.z);
+  }
+}
+// vikter till skinIndex/skinWeight (de fyra största)
+const si = new Uint16Array(NV * 4), sw = new Float32Array(NV * 4), v3 = new THREE.Vector3();
+for (let i = 0; i < NV; i++) {
+  v3.fromBufferAttribute(P, i);
+  const lista = Object.entries(vikter(v3.x, v3.y, v3.z)).filter(([, a]) => a > 1e-4).sort((a, b) => b[1] - a[1]).slice(0, 4), sum = lista.reduce((a, [, b]) => a + b, 0);
+  lista.forEach(([n, a], k) => { si[i * 4 + k] = IDX[n]; sw[i * 4 + k] = a / sum; });
+}
+geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
+
+// benen: kropp är roten, handen sitter på axeln
+const BEN = {};
+for (const n of NAMN) { BEN[n] = new THREE.Bone(); BEN[n].name = n; }
+const FORALDER = { huvud: 'kropp', axelV: 'kropp', handV: 'axelV', axelH: 'kropp', handH: 'axelH', benV: 'kropp', benH: 'kropp', svans: 'kropp' };
+for (const n of NAMN) {
+  const p = new THREE.Vector3(...RIGG[n]);
+  if (FORALDER[n]) { p.sub(new THREE.Vector3(...RIGG[FORALDER[n]])); BEN[FORALDER[n]].add(BEN[n]); }
+  BEN[n].position.copy(p);
+}
+const skelett = new THREE.Skeleton(NAMN.map(n => BEN[n]));
+// Meshy målade ett öga på näbbens vänstra sida trots ansiktslös bild: bortmålat i flygodla-tex.png (20/12)
+const TEX = q.has('meshytex') ? kalla.material.map : await new THREE.TextureLoader().loadAsync('flygodla-tex.png');
+TEX.flipY = false; TEX.colorSpace = THREE.SRGBColorSpace;
+const mat = new THREE.MeshToonMaterial({ map: TEX, color: 0xffffff, gradientMap: steg });
+const kropp = new THREE.SkinnedMesh(geo, mat);
+kropp.add(BEN.kropp); kropp.bind(skelett);
+{ // konturskalet: mjuka normaler utan sömmar, samma skelett
+  const g = new THREE.BufferGeometry(); for (const a of ['position', 'skinIndex', 'skinWeight']) g.setAttribute(a, geo.attributes[a]); g.setIndex(geo.index);
+  const slat = mergeVertices(g, 1e-4); slat.computeVertexNormals();
+  const skal = new THREE.SkinnedMesh(slat, konturMaterial()); skal.bind(skelett, kropp.bindMatrix); kropp.add(skal);
+}
+const hel = new THREE.Group(); hel.add(kropp); scen.add(hel);
+hel.updateMatrixWorld(true);
+const st = new THREE.Box3().setFromObject(kropp, true).getSize(new THREE.Vector3());
+const vrid = (n, x, y, z) => BEN[n].quaternion.setFromEuler(new THREE.Euler(x, y, z));
+const nollst = () => { for (const n of NAMN) BEN[n].quaternion.identity(); hel.position.set(0, 0, 0); hel.rotation.set(0, 0, 0); };
+
+// ---- vyer ----
+const VYER = [
+  { pos: [-2.7, 0.7, 2.7], mal: [0, 0.05, 0] },      // vy 0: upprätt, huvudet i trekvart (näbben pekar +z; rakt framifrån syns den bara som en rund klump) (ansiktspunkterna i pixlar 1920×1080)
+  { pos: [0, -1.4, 4.0], mal: [0, 0.1, 0] },        // vy 1: flygvy lite underifrån, som dinon ser henne (ovanifrån skymmer det stora huvudet kroppen)
+];
+function satt(v) { if (q.get('kam')) { kam.position.set(...q.get('kam').split(',').map(Number)); kam.lookAt(0, 0.1, 0); kam.updateMatrixWorld(); return; } kam.position.set(...VYER[v].pos); kam.lookAt(...VYER[v].mal); kam.updateMatrixWorld(); }
+
+// ---- 2D-ansiktet (som triceratopsen): punkter med strålar i vy 0, speglade i huvudets mittplan, fästa på huvudbenet ----
+const MITTX = +(q.get('mittx') ?? RIGG.huvud[0]);
+const spegla = (p, n, sp) => { p.x = MITTX + (p.x - MITTX) * sp; n.x *= sp; };
+const EXPORT = { ogon: [], kinder: [], mun: [] };
+const lokal = (p, n) => { const lp = BEN.huvud.worldToLocal(p.clone()), ln = n.clone().transformDirection(BEN.huvud.matrixWorld.clone().invert()); return { ben: 'huvud', p: lp.toArray().map(v => +v.toFixed(5)), n: ln.toArray().map(v => +v.toFixed(4)) }; };
+const ray = new THREE.Raycaster();
+function trff(x, y) { ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), kam); const h = ray.intersectObject(kropp, false)[0]; if (!h) return null;
+  return [h.point, h.face.normal.clone().transformDirection(kropp.matrixWorld).normalize()]; }
+const OGONEN = [];
+function ogonDekal() {
+  const g = new THREE.Group();
+  const svart = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x1d1416 })); svart.scale.set(0.055, 0.068, 1);
+  const glans = new THREE.Mesh(new THREE.CircleGeometry(0.018, 24), new THREE.MeshBasicMaterial({ color: 0xffffff })); glans.position.set(0.016, 0.024, 0.002);
+  const glans2 = new THREE.Mesh(new THREE.CircleGeometry(0.008, 16), new THREE.MeshBasicMaterial({ color: 0xffffff })); glans2.position.set(-0.014, -0.022, 0.002);
+  g.add(svart, glans, glans2); g.userData = { svart, glans, glans2 }; return g;
+}
+function blinka(d, b) { const { svart, glans, glans2 } = d.userData; svart.scale.y = 0.068 * b; glans.position.y = 0.024 * b; glans.visible = glans2.visible = b > 0.4; }
+satt(0); hel.updateMatrixWorld(true);
+const SK = +(q.get('ogonstorlek') || 1) * 0.62;   // flygödlans huvud är litet mot dinons (modellen 1,17 hög, vingarna 1,9)
+for (const [x, y] of JSON.parse(q.get('ogon') || '[]')) {
+  const h = trff(x, y); if (!h) { console.error('inget öga vid', x, y); continue; }
+  for (const sp of [1, -1]) {
+    const p = h[0].clone(), n = h[1].clone(); spegla(p, n, sp);
+    const d = ogonDekal(); d.position.copy(p).addScaledVector(n, 0.006); d.lookAt(p.clone().add(n)); d.scale.setScalar(SK);
+    scen.add(d); EXPORT.ogon.push(lokal(p, n)); BEN.huvud.attach(d); OGONEN.push(d);
+  }
+}
+if (q.get('mun')) {   // ett leende på var sida av näbben (näbben är för smal för en båge runt spetsen): punkterna på den nära sidan, den bortre speglad
+  const pts = JSON.parse(q.get('mun')).map(([x, y]) => trff(x, y)).filter(Boolean).map(([p, n]) => p.clone().addScaledVector(n, 0.003));
+  const farg = new THREE.MeshBasicMaterial({ color: +('0x' + (q.get('munfarg') || '5a2a1a')) });
+  for (const [nyckel, lista] of [['mun', pts], ['mun_speglad', pts.map(v => new THREE.Vector3(2 * MITTX - v.x, v.y, v.z))]]) {
+    const kurva = new THREE.CatmullRomCurve3(lista);
+    EXPORT[nyckel] = kurva.getPoints(24).map(v => lokal(v, new THREE.Vector3(0, 1, 0)).p);
+    const mun = new THREE.Mesh(new THREE.TubeGeometry(kurva, 80, 0.0045 * +(q.get('muntjock') || 1), 8), farg);
+    scen.add(mun); BEN.huvud.attach(mun);
+  }
+}
+if (q.get('kinder')) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const gr = x.createRadialGradient(64, 64, 0, 64, 64, 62); gr.addColorStop(0, 'rgba(255,110,120,0.5)'); gr.addColorStop(0.15, 'rgba(255,110,120,0.5)'); gr.addColorStop(1, 'rgba(255,110,120,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const km = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
+  for (const [x0, y0, rr = 1] of JSON.parse(q.get('kinder'))) {
+    const h = trff(x0, y0); if (!h) { console.error('ingen kind vid', x0, y0); continue; }
+    for (const sp of [1, -1]) {
+      const p = h[0].clone(), n = h[1].clone(); spegla(p, n, sp);
+      const d = new THREE.Mesh(new THREE.CircleGeometry(1, 40), km); d.scale.set(0.045 * rr, 0.033 * rr, 1);
+      d.position.copy(p).addScaledVector(n, 0.004); d.lookAt(p.clone().add(n)); scen.add(d); EXPORT.kinder.push({ ...lokal(p, n), r: rr }); BEN.huvud.attach(d);
+    }
+  }
+}
+if (q.get('uv')) {   // ?uv=[[x,y],…] i vy 0: världspunkter, för att hitta ansiktet
+  console.error('PUNKTER ' + JSON.stringify(JSON.parse(q.get('uv')).map(([x, y]) => { const h = trff(x, y); return h && h[0].toArray().map(v => +v.toFixed(3)); })));
+}
+if (q.has('export')) console.error('EXPORT ' + JSON.stringify({ ...EXPORT, rigg: RIGG, foralder: FORALDER, rak: +(q.get('rak') ?? 0.36), skala: +st.y.toFixed(4) }));
+
+// ---- flygningen ----
+// Hållning: kroppen lutas framåt (LUTA runt x: huvudet framåt, ryggen upp), huvudet böjs tillbaka (NICK) så näbben pekar framåt,
+// hela figuren vrids VRID runt y så att den flyger snett förbi kameran. Vingarna slår runt kroppens längdaxel (y i modellen):
+// upp = mot ryggen (−z). Handen släpar efter axeln, benen och svansen följer med lite efter.
+const LUTA = +(q.get('luta') ?? 0.9), NICK = +(q.get('nick') ?? -0.6), VRID = +(q.get('vrid') ?? -0.6);   // vald 20/12 bland fyra vinklar
+const SLAG = +(q.get('slag') ?? 2.0), AMP = +(q.get('amp') ?? 0.42);
+const mjuk = x => ss(x, 0, 1);
+function hallning() { hel.rotation.order = 'YXZ'; hel.rotation.set(LUTA, VRID, 0); vrid('huvud', NICK, 0, 0); vrid('benV', 0.5, 0, 0); vrid('benH', 0.5, 0, 0); }
+function vingar(vinkel, hand) {   // vinkel > 0 lyfter vingen, hand böjer handen ytterligare
+  vrid('axelV', 0, -vinkel, 0); vrid('axelH', 0, vinkel, 0);
+  vrid('handV', 0, -hand, 0); vrid('handH', 0, hand, 0);
+}
+function flyg(t) {
+  nollst(); hallning();
+  // 0–4 s två vingslag, 4–7 s glid med krängning och en titt nedåt, 7–8 s ett slag till (loopar)
+  const slagStyrka = 1 - mjuk((t - 3.7) / 0.5) + mjuk((t - 6.6) / 0.4);
+  const fas = 2 * Math.PI * t / SLAG;
+  const glid = 0.1 * (1 - slagStyrka);   // vingarna hålls lite uppe i glidet
+  vingar(AMP * slagStyrka * Math.sin(fas) + glid + 0.04, 0.22 * slagStyrka * Math.sin(fas - 0.8) + 0.03);
+  const bank = 0.14 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 4) / 3)));
+  hel.rotation.z = bank;
+  hel.position.y = -0.05 * slagStyrka * Math.sin(fas - 0.5) + 0.03 * Math.sin(2 * Math.PI * t / 8);
+  const titt = mjuk((t - 4.4) / 0.5) - mjuk((t - 6.4) / 0.5);   // tittar ned (mot den som går där nere)
+  vrid('huvud', NICK + 0.35 * titt + 0.04 * slagStyrka * Math.sin(fas - 1.2), 0.25 * titt, 0);
+  for (const s of ['benV', 'benH']) vrid(s, 0.5 + 0.08 * Math.sin(fas - 1.6), 0, 0);
+  vrid('svans', 0.12 * Math.sin(fas - 1.4), 0, 0);
+  const blink = [1.3, 5.6].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.08 ? 0.08 : Math.abs(t - b) < 0.15 ? 0.5 : 1), 1);
+  OGONEN.forEach(d => blinka(d, blink));
+}
+
+const FLYG = q.has('flyg');
+window.DURATION = FLYG ? 8 : 2;
+window.seek = async t => {
+  if (FLYG) { flyg(t); satt(1); }
+  else if (t < 1) { nollst(); satt(0); }
+  else { nollst(); hallning(); vingar(+(q.get('vinge') ?? 0.1), 0.05); satt(1); }
+  r.render(scen, kam);
+};
+window.ready = Promise.resolve();
+window.seek(+(q.get('t') ?? 0));
+</script>
+</body>
+</html>
