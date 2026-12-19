@@ -1,14 +1,6 @@
 {
- "at": 1797707264,
+ "at": 1797707312,
  "jobb": [
-  {
-   "text": "produktion/da1-scenskiss/rendera.mjs",
-   "vad": "render",
-   "koad": 1797706395,
-   "start": 1797706395,
-   "slut": 1797706397,
-   "kod": 0
-  },
   {
    "text": "produktion/da1-scenskiss/rendera.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797707157,
-   "start": 1797707187
+   "start": 1797707187,
+   "slut": 1797707311,
+   "kod": 0
   }
  ]
 }
