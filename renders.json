@@ -1,14 +1,6 @@
 {
- "at": 1797706025,
+ "at": 1797706058,
  "jobb": [
-  {
-   "text": "produktion/fframes-bok/prov/ludde/facit.mjs",
-   "vad": "render",
-   "koad": 1797680847,
-   "start": 1797680847,
-   "slut": 1797680851,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797706024,
-   "start": 1797706024
+   "start": 1797706024,
+   "slut": 1797706057,
+   "kod": 0
   }
  ]
 }
