@@ -18855,15 +18855,35 @@
   "name": "Mix: Leka med djuren (utkast 2)"
  },
  "101": {
-  "duration": 8.5,
-  "rendered": "2026-12-19 10:24",
-  "file": "assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/familj.mp4",
+  "duration": 248.9,
+  "rendered": "2026-12-19 01:50",
+  "file": "avsnitt/101-var-ar-mamma/utkast-1/film/utkast-1.mp4",
   "status": "granska",
-  "name": "DA-1 familjen: stillbilder",
+  "name": "101 Var är mamma? (ny äng ur Sannas två gräsband)",
   "stills": [
    {
-    "label": "på två ben",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-1024-1.png"
+    "label": "Referens 5",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-1.jpg"
+   },
+   {
+    "label": "Ny äng: helbild",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-2.jpg"
+   },
+   {
+    "label": "Dinon i gräset",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-3.jpg"
+   },
+   {
+    "label": "Triceratopsen går in",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-4.jpg"
+   },
+   {
+    "label": "Utsikten: berget, vattenfallet, dammen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-5.jpg"
+   },
+   {
+    "label": "Referens 4",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-6.jpg"
    }
   ]
  },
