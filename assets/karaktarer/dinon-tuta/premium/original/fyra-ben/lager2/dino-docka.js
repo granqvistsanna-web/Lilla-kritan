@@ -64,7 +64,8 @@ const FAMILJ = {
   syskon2: { k: 0.50, stegL: 38, huvud: [1.08, 0.87], hals: 1.28, kropp: 0.8, ben: 16, svans: [1.3, 0.8], oga: 0.94, kind: 0.5,
     farg: { hue: 190, hue2: 205, matt: 0.72, matt2: 0.9, ljus: -0.04, ljus2: 0, mage: { hue: 48, matt: 0.6, ljus: 0.05 } } },
   // mamma: 1,6 gånger hjälten, litet avlångt huvud på lång hals, långa ben, lång svans, ögonfransar
-  mamma:  { k: 0.80, stegL: 40, huvud: [0.8, 0.74], hals: 1.32, kropp: 0.95, ben: 26, svans: [1.25, 0.95], oga: 1.1, fransar: 1, kind: 0.4,
+  mamma:  { k: 0.80, stegL: 40, huvud: [0.8, 0.74], hals: 1.32, kropp: 0.95, ben: 26, svans: [1.25, 0.95], oga: 1.1, fransar: 1, utanKind: true,   // inga rosa kinder på mamma, inte heller när hon skrattar (Sanna 19/12)
+   
     farg: { hue: 276, hue2: 268, matt: 0.6, matt2: 0.75, ljus: 0.02, ljus2: -0.04 } } };
 const vinkel = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0;
@@ -124,7 +125,7 @@ const oga = function(c, x, y, rx, ry, u, inre, t) {
 const NOLL = { x: 0, y: 0, rot: 0, pivX: 787, pivY: 560, lyft: 0, hals: 0, huvud: 0, svans: 0, sjunk: 0,
   gang: 0, tempo: 1 / T0, fas: 0, stegL: 34, stegH: 9,
   aNF: 0, aNB: 0, aBF: 0, aBB: 0, kNF: 0, kNB: 0, kBF: 0, kBB: 0, pNF: 1, pNB: 1, pBF: 1, pBB: 1,
-  halsForm: 1.5, halsKort: 0, vik: 0, hsk: 1, blund: 0, glad: 0, rop: 0, mun: 0, skratt: 0, titt: 0, tittY: 0, kind: 0 };
+  halsForm: 1.5, halsKort: 0, vik: 0, hsk: 1, blund: 0, glad: 0, rop: 0, mun: 0, skratt: 0, titt: 0, tittY: 0, kind: 0, vrid: 0 };
 const L = s => ({ ...NOLL, ...s });
 const blanda = (a, b, k) => { const o = {}; for (const n in NOLL) o[n] = (a[n] ?? NOLL[n]) * (1 - k) + (b[n] ?? NOLL[n]) * k;
   o.uttryck = k < 0.5 ? a.uttryck : b.uttryck; o.t = b.t ?? a.t; return o; };   // uttrycket (text) byts mitt i blandningen
@@ -169,7 +170,7 @@ const RORELSER = {
   plocka: t => { const k = ss(0.1, 1.1, t) * (1 - ss(1.45, 2.5, t)); const s = blanda(POSER.sta, POSER.plocka, k);
     s.mun = puls(t, 0.8, 1.35, 0.2, 0.15); s.sak = t > 1.3 ? 1 : 0; s.titt = -3 * k; s.tittY = 4 * k; s.glad = puls(t, 2.3, 3.2, 0.3, 0.3); return s; },
   // äta (3 s): tuggar (munnen öppnas och stängs 2,4 gånger/s) med små nickar, saken krymper (info.sakKvar)
-  ata: t => { const c = Math.max(0, Math.sin(t * 2 * PI * 1.2)); const s = L({ hals: 12 + 3 * c, huvud: -3 * c, mun: 0.75 * c, sjunk: 1.5 * andas(t),
+  ata: t => { const c = Math.max(0, Math.sin(t * 2 * PI * 1.2)); const s = L({ vrid: 1, hals: 12 + 3 * c, huvud: -3 * c, mun: 0.75 * c, sjunk: 1.5 * andas(t),
     glad: 0.35, kind: 0.6, sak: t < 2.7 ? 1 : 0, sakKvar: 1 - kl(t / 2.6), svans: svansVift(t) }); return s; },
   // fnissa (2,5 s): glada blundande ögon ^^, öppet leende, små snabba skakningar i huvud och kropp
   fnissa: t => { const k = puls(t, 0, 2.4, 0.25, 0.4), sk = Math.sin(t * 2 * PI * 5.5);
@@ -236,8 +237,11 @@ async function ladda(mapp = '', form = {}) {
     // ett eget lager bär formen själv: kodens formtal för den delen nollas (fm.egen = { … } i FAMILJ lägger tillbaka det som ändå behövs)
     if (egen) Object.assign(fm, n === 'kropp' ? { kropp: 1, hals: 1 } : n === 'huvud' ? { huvud: [1, 1] } : n === 'svans' ? { svans: [1, 1] } : {}, { egnaLager: [...(fm.egnaLager || []), n] }); }
   if (fm.egnaLager && fm.egen) Object.assign(fm, fm.egen);
+  // vridet huvud (familjen, Sanna 19/12): tre kvart åt vänster, en sluten form skild från halsen som hjältens; används alltid när det finns
+  if (fm.lager) B['huvud-vriden'] = await img(fm.lager + 'huvud-vriden.png').catch(() => null);
   const MATT = fm.lager ? await json(fm.lager + 'matt.json') : null;
   const { HUVUD, HALS, HALSKANT, SVANS, SVANSBILD, MAGE, OGA, NOS, MUN, MUNP, HULL, BEN, SVANSSYNS, BAKX, MUNM, ansS, xMax, SVIN } = geo(MATT, (fm.egnaLager || []).includes('svans'));
+  const VRID = B['huvud-vriden'] && MATT && MATT.VRID ? { ...MATT.VRID, MUNM: [MATT.VRID.MUNP[0] + 1, MATT.VRID.MUNP[1] - 2], ansS } : null;
   const C = { linje: rgbTxt(ton, 110, 40, 55), bryn: rgbTxt(ton, 150, 55, 75), nos: rgbTxt(ton, 150, 50, 70, 0.75), skugga: rgbTxt(ton, 120, 35, 55, 0.32),
     kontur: rgbTxt(ton, 155, 63, 84), lar: rgbTxt(ton, 240, 134, 150), larSkugga: rgbTxt(ton, 150, 50, 75, 0.18) };
   const F = document.createElement('canvas'), R = document.createElement('canvas'), Mk = document.createElement('canvas');
@@ -275,8 +279,12 @@ async function ladda(mapp = '', form = {}) {
     for (const k in BEN) { if (st['p' + k] < 0.99) continue; const m = g.ben[k].m, [ax, ay] = pt(m, 0, 0), [bx, by] = pt(m, 1, 0);
       ut.push({ ben: k, lutning: Math.atan2(by - ay, bx - ax) * 180 / PI, glapp: BEN[k].mark - lagst(m, BEN[k].hull) - g.ben[k].ly }); }
     return ut; }
-  function ansikte(c, st) {   // uttrycket ger ögon, bryn och mun; blund, glad (^^), rop, skratt, mun (tugga), kind och titt läggs ovanpå
-    const u0 = UTTRYCK[st.uttryck || 'lugn'] || UTTRYCK.lugn, u = { ...u0, sk: u0.sk * fm.oga }, t = st.t || 0, stang = Math.max(st.blund, st.glad), kind = Math.max(st.kind, fm.kind);
+  function ansikte(c, st, A = null) {   // uttrycket ger ögon, bryn och mun; blund, glad (^^), rop, skratt, mun (tugga), kind och titt läggs ovanpå
+    const { OGA: OGA_, NOS: NOS_, MUN: MUN_, MUNM: MUNM_ } = A || { OGA, NOS, MUN, MUNM };   // A = det vridna huvudets ansiktsmått
+    return ansikte2(c, st, OGA_, NOS_, MUN_, MUNM_);
+  }
+  function ansikte2(c, st, OGA, NOS, MUN, MUNM) {
+    const u0 = UTTRYCK[st.uttryck || 'lugn'] || UTTRYCK.lugn, u = { ...u0, sk: u0.sk * fm.oga }, t = st.t || 0, stang = Math.max(st.blund, st.glad), kind = fm.utanKind ? 0 : Math.max(st.kind, fm.kind);
     OGA.forEach(([x0, y0, rx, ry], i) => {
       const inre = i === 0 ? 1 : -1, x = x0 + st.titt, y = y0 + st.tittY;
       if (stang > 0.6) { c.strokeStyle = MORK; c.lineWidth = 3.6; c.lineCap = 'round'; c.beginPath();
@@ -371,7 +379,14 @@ async function ladda(mapp = '', form = {}) {
       f.fillStyle = gr; f.fill(lar); f.restore();
       f.lineWidth = 4; f.beginPath(); f.ellipse(lx, ly, LAR.rx, LAR.ry, kv, rad(LAR.bage[0]), rad(LAR.bage[1])); f.stroke();
       f.restore(); }
-    sk(true); med(g.Mh, () => { f.drawImage(B.huvud, 0, 0); sk(false); ansikte(f, st); });
+    const vr = VRID ? 1 : 0;   // familjen har alltid det vridna huvudet (Sanna 19/12: "use the turned heads as the default heads … all the time"); sidohuvudet ligger kvar som reserv
+    sk(true); med(g.Mh, () => {
+      if (vr < 1) { f.globalAlpha = kl(2 - 2 * vr); f.drawImage(B.huvud, 0, 0); }
+      if (vr > 0) { f.globalAlpha = kl(2 * vr); f.drawImage(B['huvud-vriden'], 0, 0); }
+      sk(false);
+      if (vr < 1) { f.globalAlpha = kl(2 - 2 * vr); ansikte(f, st); }
+      if (vr > 0) { f.globalAlpha = kl(2 * vr); ansikte(f, st, VRID); }
+      f.globalAlpha = 1; });
     sk(false);
   }
   function rita(ctx, st, opt = {}) {

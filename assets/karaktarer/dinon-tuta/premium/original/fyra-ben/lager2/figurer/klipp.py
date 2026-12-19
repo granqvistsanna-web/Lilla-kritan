@@ -13,18 +13,21 @@ VAL = {
     kropp=dict(fil='kropp-sanna-2.jpg', s=0.67, fran=(218, 850), till=(462, 614)),   # nr 2: rund stängd bakdel (nr 1 slutar i en svansstump)
     huvud=dict(fil='huvud-sanna-1.jpg', s=0.59, fran=(796, 498), till=318, stump=515, ton=14), fyll=70,   # fyll: dalen under nackstumpen fylls (se klipp)
     svans=dict(hj=(0.86, 0.96)), ben=dict(BF=6, NF=2, BB=0, NB=0),
-    oga=[(590, 300, 17, 25), (760, 320, 21, 30)], mun=[(560, 415), (610, 440), (670, 420)]),
+    oga=[(590, 300, 17, 25), (760, 320, 21, 30)], mun=[(560, 415), (610, 440), (670, 420)],
+    vriden=dict(fil='huvud-vriden-sanna.jpg', ned=0.04, dx=0, oga=[(0.30, 0.40), (0.55, 0.42)], mun=[(0.13, 0.69), (0.22, 0.74), (0.32, 0.69)], nos=[(0.06, 0.52), (0.13, 0.50)])),
  'syskon-2': dict(mork=(62, 143, 176),
     kropp=dict(fil='kropp-sanna-2.jpg', s=0.84, fran=(519, 554), till=(462, 614)),   # nr 2: rund stängd bakdel (nr 1 slutar i en svansstump)
     huvud=dict(fil='huvud-sanna-2.jpg', s=0.52, fran=(862, 488), till=288, stump=514, ton=18),
     svans=dict(hj=(1.06, 0.94)), ben=dict(BF=0, NF=2, BB=-6, NB=-6),
-    oga=[(590, 265, 18, 26), (780, 290, 22, 31)], mun=[(520, 400), (580, 425), (650, 405)], munform=(0.76, 9)),
+    oga=[(590, 265, 18, 26), (780, 290, 22, 31)], mun=[(520, 400), (580, 425), (650, 405)], munform=(0.76, 9),
+    vriden=dict(fil='huvud-vriden-sanna-1.jpg', oga=[(0.25, 0.38), (0.48, 0.38)], mun=[(0.09, 0.69), (0.18, 0.74), (0.28, 0.69)], nos=[(0.04, 0.55), (0.11, 0.52)])),   # -1: längre nos, som sidohuvudet
  'mamma': dict(mork=(138, 92, 176),
     kropp=dict(fil='kropp-svans-sanna-1.jpg', s=0.90, fran=(495, 557), till=(462, 614), skarv=1045),
     huvud=dict(fil='huvud-sanna-1.jpg', s=0.41, fran=(916, 498), till=245, stump=524, ton=18),
     svans=dict(fil='kropp-svans-sanna-1.jpg', s=0.90, fran=(495, 557), till=(462, 614), rot=1045),
     ben=dict(BF=18, NF=20, BB=56, NB=74),
-    oga=[(640, 270, 20, 29), (840, 300, 24, 34)], mun=[(480, 425), (560, 455), (660, 430)], munform=(0.66, 8)),
+    oga=[(640, 270, 20, 29), (840, 300, 24, 34)], mun=[(480, 425), (560, 455), (660, 430)], munform=(0.66, 8),
+    vriden=dict(fil='huvud-vriden-sanna.jpg', oga=[(0.30, 0.37), (0.55, 0.40)], mun=[(0.12, 0.70), (0.21, 0.75), (0.31, 0.70)], nos=[(0.06, 0.55), (0.13, 0.52)])),
 }
 
 def lyft(fil):
@@ -99,20 +102,19 @@ def klipp(fid):
         xx = np.arange(sb.shape[1])[None, :]; sb[..., 3] = (sb[..., 3] * np.clip((xx - s['rot'] + 90) / 60.0, 0, 1)).astype(np.uint8)
         lager['svans'] = lagg(sb, s['s'], s['fran'], s['till'])   # roten ligger gömd under kroppens skarv
     if v.get('fyll'):
-        # kroppsbildens hals är smalare bakåt än huvudbildens nackstump: nackens bakre del dras ner bakom kroppen, kolumn för kolumn,
-        # med huvudets egen sista hela rad (färg, korn och bakre konturen följer med), under kroppen så att ryggtaggarna ligger över (19/12)
+        # kroppsbildens hals är smalare bakåt än huvudbildens nackstump: nackens bakre del dras ner till kroppen, kolumn för kolumn,
+        # med huvudets egen sista hela rad (färg, korn och bakre konturen följer med), bara där kroppen är genomskinlig (19/12)
         hah = huvud[..., 3]
         for x in range(hals['x1'] - 12, W):
             hr = np.nonzero(hah[hy - 40:hy + 60, x] > 250)[0]
             if not len(hr): break
             yb = hy - 40 + hr.max()
             if yb < hy - 4: break   # huvudets runda bakkant: där slutar nacken
-            px = huvud[yb - 2, x].astype(float)
-            for y in range(yb - 2, yb + v['fyll']):
-                k = kropp[y, x].astype(float); ka = k[3] / 255
+            px = huvud[yb - 2, x].copy()
+            for y in range(yb - 2, yb + v['fyll']):   # i huvudlagret (inte kroppen), så att inget syns när det vridna huvudet visas
+                ka = kropp[y, x, 3] / 255
                 if ka > 0.98: break
-                a_ = ka + (1 - ka)
-                kropp[y, x, :3] = (k[:3] * ka + px[:3] * (1 - ka)).astype(np.uint8); kropp[y, x, 3] = 255
+                huvud[y, x, :3] = px[:3]; huvud[y, x, 3] = max(huvud[y, x, 3], round(255 * (1 - ka)))
     for n, b in lager.items(): Image.fromarray(b).save(D + n + '.png')
     v = dict(v, huvud=h)
     S = lambda p: [round(h['till'][0] + (p[0] - h['fran'][0]) * h['s'], 1), round(h['till'][1] + (p[1] - h['fran'][1]) * h['s'], 1)]
@@ -126,8 +128,20 @@ def klipp(fid):
     matt = dict(figur=fid, ruta=[W, H], HUVUD=list(h['till']), HALS=hals, SVANS=svf, BEN=ben, OGA=oga, MUN=mun, MUNP=mun[1], NOS=nos,
                 bakkant=[xr, yr], skarv=('kroppen tonas ut och svansen ligger under, ur samma bild: rita svansen före benen och låt den ligga still mot kroppen i vila' if 'skarv' in v['kropp'] else None), MAGE=mage, HALSKANT=halskant, HULL={n: kontur(b[..., 3] > 128) for n, b in lager.items()},
                 kalla={n: v[n]['fil'] for n in ('kropp', 'huvud', 'svans') if v[n] and 'fil' in v[n]}, skala={n: v[n]['s'] for n in ('kropp', 'huvud', 'svans') if v[n] and 'fil' in v[n]})
+    if v.get('vriden'): matt['VRID'] = vriden(v['vriden'], huvud, oga, mun, D)
     json.dump(matt, open(D + 'matt.json', 'w'), ensure_ascii=False, indent=None, separators=(',', ':'))
     prov(fid, lager, matt).save(D + 'prov.png'); return matt
+
+def vriden(vv, huvud, oga, mun, D):
+    # huvudet vridet tre kvart åt vänster (Sanna 19/12, tomt, med vit kant i tagningen som lyft tar bort): lika brett som sidohuvudet,
+    # mitt över det och lite lägre (huvudet sänks). Riggen tonar över till det när huvudet sänks; ansiktet har egna mått (VRID i matt.json).
+    a, m = lyft(D + vv['fil']); ys, xs = np.nonzero(m); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    sy, sx = np.nonzero(huvud[..., 3] > 200); hx0, hx1, hy0, hy1 = sx.min(), sx.max(), sy.min(), sy.max()
+    s = (hx1 - hx0) / (x1 - x0) * 0.98; tx = (hx0 + hx1) / 2 + vv.get('dx', 0); ty = hy0 + vv.get('ned', 0.06) * (hy1 - hy0)
+    fran = ((x0 + x1) / 2, y0); lag = lagg(rgba(a, m), s, fran, (tx, ty)); Image.fromarray(lag).save(D + 'huvud-vriden.png')
+    P = lambda f: [round(tx + ((x0 + f[0] * (x1 - x0)) - fran[0]) * s, 1), round(ty + ((y0 + f[1] * (y1 - y0)) - fran[1]) * s, 1)]
+    O = [P(f) + oga[i][2:] for i, f in enumerate(vv['oga'])]; M = [P(f) for f in vv['mun']]; N = [P(f) for f in vv['nos']]
+    return dict(OGA=O, MUN=M, MUNP=M[1], NOS=N)
 
 def prov(fid, lager, matt, ansikte=True):
     """stillbild: figurens lager + hjältens ben (och svans om egen saknas), omfärgade, på genomskinlig botten"""
