@@ -18,6 +18,8 @@ pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
 const FPS: usize = 30;
 const LANGD: f64 = 34.0;
+/// repots rot (ljudfilerna står relativt den)
+pub const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../..");
 const PAPPER: &str = "#F6EFE4";
 const KONTUR: u32 = 0xB23A62;
 const KONTUR_TJOCK: f32 = 0.011;
@@ -150,6 +152,8 @@ pub struct Dino {
     /// dinons 2D-ansikte
     ans: Ansikte,
     mamma: Mamma,
+    /// effektljuden på tidslinjen (fotsteg, kritan, stenen, tuggan, glädjen)
+    pub ljud: Vec<kritan::ljud::Ljud>,
     renderer: Renderer,
 }
 
@@ -191,7 +195,7 @@ impl Dino {
         let bakta = (vm(&farg, "rearToe.L") + vm(&farg, "rearToe.R")) * 0.5 - vec3(0., vila_y, 0.);
         let mut d = Self { farg, mask: Scene::new(), rot: inst.root, vila_y, ben, huvud_vila, bakta, ogon, nos, tar, bak_plant: [[f32::NAN; 3]; 2], kinder, prickar, mun, huvud, s,
             sten: vec![], sten_c: Vec3::ZERO, sten_ry: 0., sten_spricka: vec![], sten_drag: vec![], sten_ruta: [0.; 4], sten_skal: vec![],
-            sten_mitt: [0.; 2], sten_radie: 0., frukt: Vec3::ZERO, ans, mamma: Mamma::ny(), renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) };
+            sten_mitt: [0.; 2], sten_radie: 0., frukt: Vec3::ZERO, ans, mamma: Mamma::ny(), ljud: vec![], renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) };
 
         // bakfötternas platser: där vilobenen står vid de tiderna
         let mut plant = [[0f32; 3]; 2];
@@ -285,6 +289,8 @@ impl Dino {
             }
         }
 
+        d.ljud = d.ljudet();
+
         // ljusmasken: samma scen, vit matt yta, inget skal, ett huvudljus snett uppifrån framifrån och lite fyllnadsljus
         let mut mask = d.farg.clone();
         mask[sid].visible = false;
@@ -354,6 +360,54 @@ impl Dino {
     }
 
     /// stenens högsta punkt under en fot (tåleden i x, z; foten från hälen till tåspetsen), 0 utanför stenen
+    /// Fotstegen i gångerna: varje gång en tå som lyfts minst 1 cm sätts ned igen (mätt med posera var 1/60 s), ett litet tassteg
+    /// i gräset, starkare ju högre foten lyftes. Frambenen lite starkare än bakbenen. Klättringen har bestämda tider (se ljudet).
+    fn fotsteg(&self) -> Vec<(f64, f64)> {
+        let mut ut = vec![];
+        let mut topp = [0f32; 4];
+        let mut sc = self.farg.clone();
+        for k in 0..((KLATTRA * 60.) as usize) {
+            let t = k as f64 / 60.;
+            self.posera(&mut sc, t);
+            for (j, (id, y0)) in self.tar.iter().enumerate() {
+                let w = sc.world_matrix(*id).w_axis;
+                let h = w.y - y0 - self.sten_under(w.x, w.z);
+                if h > topp[j] { topp[j] = h; }
+                if h < 0.004 && topp[j] > 0.01 {
+                    ut.push((t, (topp[j] as f64 / 0.035).clamp(0.5, 1.) * if j < 2 { 1. } else { 0.8 }));
+                    topp[j] = 0.;
+                }
+                if h < 0.004 { topp[j] = topp[j].min(0.); }
+            }
+        }
+        ut
+    }
+
+    /// Ljudet: bara effekter ur assets/ljud/effekter (inga röster, ingen musik). Volymerna ger toppar kring −10 till −16 dBFS i filmen
+    /// (las räknar vol × 0,4, mätt med volumedetect per avsnitt).
+    fn ljudet(&self) -> Vec<kritan::ljud::Ljud> {
+        use serde_json::json;
+        let ef = |f: &str| format!("assets/ljud/effekter/{f}.m4a");
+        let mut l = vec![];
+        let steg = self.fotsteg();
+        if std::env::var_os("DINO_MATT").is_some() { eprintln!("fotsteg: {}", steg.iter().map(|(t, s)| format!("{t:.2}({s:.1})")).collect::<Vec<_>>().join(" ")); }
+        for (i, (t, s)) in steg.into_iter().enumerate() {
+            l.push(json!({ "t": t, "fil": ef(&format!("tass/tass-{}", i % 6 + 1)), "vol": 1.2 * s }));
+        }
+        // klättringen: framfötterna landar på stenen (båda, nästan samtidigt, marginalen når 0 vid 22,5 s), bakfötternas fyra steg (BAK_STEG)
+        for (t, v) in [(22.42, 1.3), (22.5, 1.1)] { l.push(json!({ "t": t, "fil": ef("tass/tass-2"), "vol": v })); }
+        for (i, t) in BAK_STEG.iter().flatten().map(|s| s.1).enumerate() { l.push(json!({ "t": t, "fil": ef(&format!("tass/tass-{}", i + 3)), "vol": 0.9 })); }
+        // kritan ritar stenen: krita-ritar i slinga medan den ritar (som Kritans bok), sedan blir stenen riktig: tindra och en mjuk duns i gräset
+        l.push(json!({ "t": KR_T.rit[0], "fil": ef("krita-ritar/krita-ritar-1"), "vol": 2.6, "langd": KR_T.rit[1] - KR_T.rit[0] + 0.3, "loop": true, "fade": 0.4 }));
+        l.push(json!({ "t": FYLL[0], "fil": ef("tindra/tindra-3"), "vol": 1.0 }));
+        l.push(json!({ "t": FYLL[1] - 0.1, "fil": ef("sten-gras/sten-gras-1"), "vol": 1.3 }));
+        // tuggan i frukten och tuggandet, sedan glad
+        l.push(json!({ "t": BETT.0, "fil": ef("knaper-morot/knaper-morot-1"), "vol": 3.0 }));
+        l.push(json!({ "t": TUGGA.0, "fil": ef("triceratops-tugg/triceratops-tugg-1"), "vol": 3.5, "langd": TUGGA.1 - TUGGA.0, "fade": 0.3 }));
+        l.push(json!({ "t": 27.55, "fil": ef("dinon-glad/dinon-glad-1"), "vol": 2.4 }));
+        kritan::ljud::las(&serde_json::to_string(&l).unwrap(), ROT)
+    }
+
     fn sten_under(&self, x: f32, z: f32) -> f32 {
         (0..=6).map(|j| sten_hojd(self.sten_c, self.sten_ry, x, z + FOT.0 + (FOT.1 - FOT.0) * j as f32 / 6.)).fold(0., f32::max)
     }
@@ -973,7 +1027,7 @@ impl Video for Dino {
     const HEIGHT: usize = HEIGHT;
     const BACKGROUND_COLOR: Color = Color::WHITE;
     fn duration(&self) -> Duration<'_> { Duration::Seconds(LANGD as f32) }
-    fn audio(&self) -> AudioMap<'_> { AudioMap::none() }
+    fn audio(&self) -> AudioMap<'_> { kritan::ljud::audio_map(&self.ljud) }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.seconds() as f64;
         let mut f = self.farg.clone();
