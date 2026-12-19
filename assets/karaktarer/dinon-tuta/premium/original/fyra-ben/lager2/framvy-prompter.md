@@ -44,3 +44,6 @@ Character parts sheet of the pink dinosaur in image 1, in exactly the same view 
 - 1a gav bara profilen igen (`framvy/profil-flow-1.jpg`), även med starkare ord.
 - **Det som fungerade:** båda ändarna som referens, bild 1 = `hel-sanna.jpg` (profil), bild 2 = `framvy/hel-sanna-1.jpg` (Sannas framvy), och "draw it exactly HALFWAY between these two views". `framvy/snett-flow-1.jpg` är en riktig snett-framifrån-bild (kroppen förkortad, magen på bröstet, båda frambenen); huvudet är fortfarande nästan i profil. `snett-flow-2.jpg` blev nästan profil.
 - Lagerark från Flow passar inte ihop med helbilden. Bättre: klipp delarna ur helbilden och ta de gömda bitarna (rötterna) ur lagerarket.
+
+## Framriggen (19/12)
+Sannas framvy är klippt i lager med `framvy/klipp-fram.py` (huvud, hals, kropp, två framben, två bakfötter, svansspets, i bildens egen 1344-ruta, `lager.json`). Mjuka skarvar: halsen tonas ut över bröstet, kroppens rosa underkant tonas ut över benens toppar, magen ligger alltid hel framför benen. Provet `framvy/rigg-fram.html` (`node rigg-fram-render.mjs film`) går mot kameran på stället med ansiktet i kod.
