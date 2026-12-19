@@ -3,6 +3,7 @@
 //   node avsnitt/101-var-ar-mamma/utkast-3/bygg.mjs --snabb                  hela filmen, 960×540, 25 bilder/s → film/utkast-3.mp4
 //   node avsnitt/101-var-ar-mamma/utkast-3/bygg.mjs --stillbilder 10,41+3.6 --r b   stillbilder (full storlek, riktning b) i stillbilder/; 41+3.6 = 3,6 s in i rad 41
 //   node avsnitt/101-var-ar-mamma/utkast-3/bygg.mjs --snabb --fran 30 --till 50   en bit (utan ljud), film/bit-30-50.mp4
+//   node avsnitt/101-var-ar-mamma/utkast-3/bygg.mjs --snabb --bara-ljud            bara ljudet om, på förra hela bilden (tiderna oförändrade)
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -41,8 +42,10 @@ const FRAN = +(ARG('--fran') || 0), TILL = Math.min(LANGD, +(ARG('--till') || LA
 await mkdir(HÄR + 'film', { recursive: true });
 const UTV = HEL ? join(tmpdir(), 'lk101-utkast3-bild.mp4') : HÄR + `film/bit-${FRAN}-${TILL}.mp4`;
 // bildrutorna i två flikar samtidigt (halva filmen var), sedan ihop
+const BARA_LJUD = process.argv.includes('--bara-ljud') && HEL && existsSync(UTV);
 const N = Math.round((TILL - FRAN) * FPS), DELAR = 2, delar = [];
 const t0 = Date.now();
+if (!BARA_LJUD) {
 await Promise.all(Array.from({ length: DELAR }, async (_, di) => {
   const a = Math.floor(N * di / DELAR), e = Math.floor(N * (di + 1) / DELAR), fil = join(tmpdir(), `lk101-utkast3-del${di}.mp4`); delar[di] = fil;
   const p = await sida(Q);
@@ -54,6 +57,7 @@ await Promise.all(Array.from({ length: DELAR }, async (_, di) => {
 await b.close(); srv.close();
 const lista = join(tmpdir(), 'lk101-utkast3-lista.txt'); await writeFile(lista, delar.map(f => `file '${f}'`).join('\n'));
 execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lista, '-c', 'copy', UTV]);
+} else { await b.close(); srv.close(); }
 const n = +execFileSync('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', UTV]);
 console.log(`bildrutor: ${n} av ${N}`);
 if (!HEL) { console.log(UTV); process.exit(0); }
