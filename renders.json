@@ -1,5 +1,5 @@
 {
- "at": 1797679817,
+ "at": 1797679826,
  "jobb": [
   {
    "text": "avsnitt/102-tittut-i-skogen/storyboard/bygg.mjs",
@@ -120,6 +120,11 @@
    "start": 1797679805,
    "slut": 1797679817,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/102-tittut-i-skogen/storyboard/bygg.mjs",
+   "vad": "render",
+   "koad": 1797679825
   }
  ]
 }
