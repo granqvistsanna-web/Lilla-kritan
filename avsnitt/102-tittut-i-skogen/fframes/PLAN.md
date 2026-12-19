@@ -20,5 +20,7 @@ Animatiken (grind 5) är godkänd (Sanna 2026-12-19) och stannar i three.js (`st
    paraplyet fylls inifrån (`Sak::fyll`, rad 17), kritan ritar regnbågen band för band (under 3D-bilden, så den syns bara i himlen),
    siffrorna 1–3 som klistermärken och glimtar på de räknade träden (rad 09), titeln (exporterad med skogen, bokstäverna växer fram),
    kritringen runt lammets ansikte (rad 31, `bild::kritiris`).
-6. Ljudet ur raderna (Malin, effekter, skogsljud), gradering passad mot storyboarden (`prov/passa.py`).
+6. ✅ Ljudet (`ljud_lista` i video.rs) som i den godkända animatiken: Malin 1,0, effekterna jämnade till topp −6 dBFS gånger radens
+   volym (`data/nivaer.json`, mäts en gång), skogen i slinga från 2 s. Scenfilmen ligger på ca −18 LUFS; den färdiga filmen
+   lyfts till −14,4 med `verktyg/jamna-ljud.sh` (som 099). Graderingen passades i steg 1 (`passa.py`).
 7. QA: `--kontroll`-motsvarigheten, täta bilder runt varje kontakt, molnrender.

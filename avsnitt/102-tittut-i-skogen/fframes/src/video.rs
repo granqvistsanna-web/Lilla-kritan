@@ -83,7 +83,8 @@ impl Tittut {
         let kort = FigurKort::ny(&mut v.scen, "lammet", ludde::VB, ludde::FOTTER, ENHET, Rgb::WHITE);
         kort.skugga(&mut v.scen, 1.);
         let para = Sak::bild("paraply-skog.png", PARA.0, PARA.1, PARA.2, PARA.3, PARA.4);
-        Self { ljud: Vec::new(), scen: v.scen, skog, renderer: bild::renderer(), rader, kam, ror, fnod, ovan, titel, bokstaver, rigg: Rigg::ludde(), kort, skugga, para,
+        let ljud = ljud_lista(&rj);
+        Self { ljud, scen: v.scen, skog, renderer: bild::renderer(), rader, kam, ror, fnod, ovan, titel, bokstaver, rigg: Rigg::ludde(), kort, skugga, para,
             kontur_d: kj["d"].as_str().unwrap().into(), kontur: Bana::ny(kj["d"].as_str().unwrap()) }
     }
 
@@ -193,4 +194,64 @@ fn ram<'a>(bild: &fframes::media::ImageData<'static>, under: Svgr<'a>, ovan: Svg
         <rect width="1920" height="1080" fill="url(#vinjett)" />
         {ovan}
     </svg>)
+}
+
+/// Ljudet som i den godkända animatiken (storyboard/bygg.mjs --animatik): Malins repliker på 1,0, radernas effekter jämnade till
+/// topp −6 dBFS (jamn) gånger radens volym, klippta och uttonade med { langd, fade }, och mattan (skogen lågt, MATTA) i slinga
+/// från 2 s, här med mjuk in- och uttoning. Filer som saknas hoppas över (tysta i animatiken också).
+fn ljud_lista(rj: &Value) -> Vec<Ljud> {
+    let ef = |f: &str| format!("assets/ljud/effekter/{f}.m4a");
+    let mut topp = Nivaer::las();
+    let mut ut = vec![];
+    let bit = |fil: String, t0: f64, t1: Option<f64>, vol: f64, fin: f64, fut: f64| Ljud {
+        namn: fil.replace('/', "_"), fil, t0: t0 as f32, t1: t1.map(|v| v as f32), vol: vol as f32, fin: fin as f32, fut: fut as f32 };
+    let finns = |f: &str| { let ok = std::path::Path::new(&format!("{ROT}/{f}")).exists(); if !ok { eprintln!("ljudet saknas, hoppas över: {f}"); } ok };
+    let (rost, mapp) = (rj["ROST"].as_array().unwrap(), rj["ROSTMAPP"].as_str().expect("ROSTMAPP i rader.json"));
+    for r in rj["RAD"].as_array().unwrap() {
+        let s = r["s"].as_f64().unwrap();
+        for m in r["malin"].as_array().into_iter().flatten() {
+            let (n, o) = (m[0].as_u64().unwrap() as usize, m[1].as_f64().unwrap());
+            let f = format!("assets/ljud/roster/{mapp}/{}.m4a", rost[n - 1][0].as_str().unwrap());
+            if finns(&f) { ut.push(bit(f, s + o, None, 1.0, 0.01, 0.)); }
+        }
+        for l in r["ljud"].as_array().into_iter().flatten() {
+            let f = ef(l[0].as_str().unwrap());
+            if !finns(&f) { continue; }
+            let (o, v) = (l[1].as_f64().unwrap(), l.get(2).and_then(|x| x.as_f64()).unwrap_or(0.6));
+            let x = l.get(3);
+            let langd = x.and_then(|x| x["langd"].as_f64());
+            let fade = x.and_then(|x| x["fade"].as_f64()).unwrap_or(0.);
+            ut.push(bit(f.clone(), s + o, langd.map(|d| s + o + d), v * topp.jamn(&f), 0.01, fade));
+        }
+    }
+    // mattan: från 2 s, filen om och om igen till slutet
+    let (m, mv) = (ef(rj["MATTA"][0].as_str().unwrap()), rj["MATTA"][1].as_f64().unwrap());
+    if finns(&m) {
+        let (l, _) = ljud::probe(&format!("{ROT}/{m}"));
+        let slut = rj["DURATION"].as_f64().unwrap() - 0.2;
+        let (g, mut a) = (mv * topp.jamn(&m), 2.);
+        while a < slut - 0.5 {
+            let b = (a + l).min(slut);
+            ut.push(bit(m.clone(), a, Some(b), g, if a == 2. { 1.5 } else { 0.03 }, if b >= slut - 1e-6 { 2.5 } else { 0.03 }));
+            a = b - 0.03;
+        }
+    }
+    topp.spara();
+    ut
+}
+
+/// jamn i bygg.mjs: förstärkningen som ger filen topp −6 dBFS (ffmpeg volumedetect), sparad i data/nivaer.json så att den mäts en gång
+struct Nivaer { m: serde_json::Map<String, Value>, ny: bool }
+impl Nivaer {
+    fn fil() -> String { format!("{}/data/nivaer.json", env!("CARGO_MANIFEST_DIR")) }
+    fn las() -> Self { Nivaer { m: std::fs::read_to_string(Self::fil()).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), ny: false } }
+    fn jamn(&mut self, f: &str) -> f64 {
+        if let Some(v) = self.m.get(f).and_then(|v| v.as_f64()) { return 10f64.powf((-6. - v) / 20.); }
+        let o = std::process::Command::new("ffmpeg").args(["-hide_banner", "-i", &format!("{ROT}/{f}"), "-af", "volumedetect", "-f", "null", "-"]).output().expect("ffmpeg");
+        let e = String::from_utf8_lossy(&o.stderr);
+        let max: f64 = e.split("max_volume: ").nth(1).and_then(|x| x.split_whitespace().next()).and_then(|x| x.parse().ok()).unwrap_or(-6.);
+        self.m.insert(f.to_string(), Value::from(max)); self.ny = true;
+        10f64.powf((-6. - max) / 20.)
+    }
+    fn spara(&self) { if self.ny { let _ = std::fs::write(Self::fil(), serde_json::to_string_pretty(&self.m).unwrap()); } }
 }
