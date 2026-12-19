@@ -1,5 +1,5 @@
 {
- "at": 1797680906,
+ "at": 1797681002,
  "jobb": [
   {
    "text": "produktion/fframes-bok/exportera-scen.mjs",
@@ -120,6 +120,12 @@
    "start": 1797680903,
    "slut": 1797680906,
    "kod": 0
+  },
+  {
+   "text": "produktion/fframes-bok/exportera-scen.mjs",
+   "vad": "render",
+   "koad": 1797681001,
+   "start": 1797681001
   }
  ]
 }
