@@ -15507,7 +15507,9 @@
   "file": "produktion/youtube/shorts/gissa/skogen/groda/groda-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Frosch (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "publish": "2027-02-11_17:00",
+  "youtube": "https://youtube.com/shorts/yUzf1eY2l6w"
  },
  "gissa-igelkott-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-igelkott-de-1213-1633.mp4",
