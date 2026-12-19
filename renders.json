@@ -1,5 +1,5 @@
 {
- "at": 1797648987,
+ "at": 1797648988,
  "jobb": [
   {
    "text": "prov.mjs",
@@ -120,6 +120,12 @@
    "start": 1797648982,
    "slut": 1797648986,
    "kod": 0
+  },
+  {
+   "text": "miniatyr-render.mjs",
+   "vad": "render",
+   "koad": 1797648986,
+   "start": 1797648986
   }
  ]
 }
