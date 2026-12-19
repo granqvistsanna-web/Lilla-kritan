@@ -85,9 +85,10 @@ const KORG_TOPP: f64 = KORG[1] - KORG_H;
 const FILT_GOLV: [P; 4] = [[200., 928.], [1360., 928.], [1430., 1074.], [130., 1074.]];
 const FILT_PAP: [P; 4] = [[PAP_MITT[0] - 300., PAP_MITT[1] - 180.], [PAP_MITT[0] + 300., PAP_MITT[1] - 180.], [PAP_MITT[0] + 300., PAP_MITT[1] + 180.], [PAP_MITT[0] - 300., PAP_MITT[1] + 180.]];
 const BAGE: [&str; 6] = ["#D9412B", "#EE8A2B", "#F2C230", "#5E9E3A", "#3C86D0", "#8A55B5"];
-const BX: f64 = 960.;
+/// regnbågen till höger om kaninen (feedback 1:53 i v3: förut 960/700, då gick vänstra foten, linjen och kritan över kaninens ansikte)
+const BX: f64 = 1270.;
 const BY: f64 = 822.;
-const BR: f64 = 700.;
+const BR: f64 = 580.;
 const BB: f64 = 34.;
 const BI: f64 = BR - 6. * BB;
 const LINJE: &str = "#3a2c28";   // neutral kritlinje (godkänt avsteg: linjen får inte avslöja färgen)
@@ -257,10 +258,14 @@ impl Rummet {
         let filt_rit = {
             let [a, b, c, d] = FILT_PAP;
             let p = |q: P| format!("{} {}", f1(q[0]), f1(q[1]));
-            Ritning::ny(&[format!("M{} L{} L{} L{} Z", p(a), p(b), p(c), p(d)), format!("M{} L{}", p(lerp2(a, b, 1. / 3.)), p(lerp2(d, c, 1. / 3.))),
-                format!("M{} L{}", p(lerp2(a, b, 2. / 3.)), p(lerp2(d, c, 2. / 3.))), format!("M{} L{}", p(lerp2(a, d, 0.4)), p(lerp2(b, c, 0.4))), format!("M{} L{}", p(lerp2(a, d, 0.7)), p(lerp2(b, c, 0.7)))])
+            // feedback 1:53 i v3: rutorna ritas på filtens egna randkanter (åttondelar och femtedelar i filt()), inte på tredjedelar
+            let lod = |u: f64| format!("M{} L{}", p(lerp2(a, b, u)), p(lerp2(d, c, u)));
+            let vag = |v: f64| format!("M{} L{}", p(lerp2(a, d, v)), p(lerp2(b, c, v)));
+            Ritning::ny(&[format!("M{} L{} L{} L{} Z", p(a), p(b), p(c), p(d)), lod(0.25), lod(0.5), lod(0.75), vag(0.4), vag(0.6)])
         };
-        let regn_rit = Ritning::ny(&[format!("M{} {BY} {} L{} {BY} {} Z", BX - BR, halv(BX, BY, BR, true), BX + BI, halv(BX, BY, BI, false))]);
+        // regnbågen: ytterbågen och innerbågen i ett drag, sedan två randkanter (feedback 1:53 i v3) så att bågens band syns i teckningen
+        let regn_rit = Ritning::ny(&[format!("M{} {BY} {} L{} {BY} {} Z", BX - BR, halv(BX, BY, BR, true), BX + BI, halv(BX, BY, BI, false)),
+            format!("M{} {BY} {}", BX - (BR - 2. * BB), halv(BX, BY, BR - 2. * BB, true)), format!("M{} {BY} {}", BX + (BR - 4. * BB), halv(BX, BY, BR - 4. * BB, false))]);
         let farger = j["FARGER"].as_array().unwrap().iter().map(|f| (f["sak"].as_str().unwrap().to_string(), f["hex"].as_str().unwrap().to_string())).collect();
         let mut v = Rummet { rader, rost, rostmapp: j["ROSTMAPP"].as_str().unwrap().into(), farger, saker, filt_rit, regn_rit, ev, t_nick, t_rulla, t_krita_filt, t_filt_hopp,
             duration, rigg: Rigg::kanel(), blink: Blinka::new(92), ljud: vec![] };
@@ -392,7 +397,7 @@ impl Rummet {
             "groda-hopp" => [1.04, 1000., 560.],
             "tillkorg" => [1.04, 990., 560.],
             "plocka-groda" => [1.6, KORG[0] + 0.3 * KORG_W, KORG_TOPP - 40.],
-            "regn-tack" => [1.2, 900., 560.],
+            "regn-tack" => [1.12, 1010., 560.],   // regnbågen flyttad åt höger (1:53 i v3): hela bågen och kaninen i bild
             _ => hel,
         };
         let zoom: f64 = kam[0];
@@ -442,7 +447,7 @@ impl Rummet {
             } else if fyll >= 1. || k >= 1. {
                 self.krita(ctx, &mut l, t, &tt, mid, mid, mid, [1640., 240.], None, ks, 0.);
             }
-            if fyll > 0. { l.krita.push(kr::gnistor(BX, BY - 520., 640., t - e.fyll[0].0, 7, 54.)); }
+            if fyll > 0. { l.krita.push(kr::gnistor(BX, BY - 0.75 * BR, 0.9 * BR, t - e.fyll[0].0, 7, 54.)); }
         } }
 
         // filten: på papperet, i luften, sedan platt på golvet

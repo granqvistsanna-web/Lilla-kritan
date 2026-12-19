@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>DA-1 triceratopsen i 3D – toon-prov</title>
+<style>html, body { margin: 0; background: #f6efe4; overflow: hidden; } canvas { display: block; width: 100vw; height: 100vh; }</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="boil" x="-0.02" y="-0.02" width="1.04" height="1.04"><feTurbulence id="boilbrus" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="brus" /><feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+<!-- Prov 2026-12-19: Meshy-dinon (tagning 4, dino.glb) med toon shading i 3 steg, kritkontur (inverterat skal) och 2D-ögon ovanpå.
+     t = 0: profil åt vänster som i DA-1, t = 1: tre fjärdedels framifrån. ?utanogon visar modellens egna ögon. -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const q = new URLSearchParams(location.search);
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace;
+r.setClearColor(0xf6efe4);
+document.body.append(r.domElement);
+const scen = new THREE.Scene(), kam = new THREE.PerspectiveCamera(28, W / H, 0.1, 50);
+
+// ett huvudljus snett uppifrån framifrån + svagt fyllnadsljus: lugna, grafiska skuggformer
+const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.set(-2, 4, 3); scen.add(sol);
+scen.add(new THREE.AmbientLight(0xffffff, 1.1));
+
+// toon: tre platta steg
+const steg = new THREE.DataTexture(new Uint8Array([110, 110, 110, 255, 185, 185, 185, 255, 255, 255, 255, 255]), 3, 1);
+steg.minFilter = steg.magFilter = THREE.NearestFilter; steg.needsUpdate = true;
+
+const KONTUR = new THREE.Color('#2c5a86'), TJOCK = 0.011;
+function konturMaterial() {
+  // ?konturdjup (m, standard 0,03): skalet skjuts bort från kameran längs synlinjen. Bilden av det blir densamma, bara djupet ökar,
+  // så veck där skalet sticker igenom huden (höften och axeln i gången) hamnar bakom kroppen, medan konturen runt siluetten blir kvar
+  const KD = +(q.get('konturdjup') ?? 0.03);
+  const m = new THREE.MeshBasicMaterial({ color: KONTUR, side: THREE.BackSide });
+  if (q.has('utankontur')) m.visible = false;
+  m.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `
+      vec3 transformed = position;
+      float k = 0.75 + 0.25 * sin(position.x * 37.0 + position.y * 23.0) * sin(position.z * 31.0 - position.y * 17.0);   // lite ojämn kritlinje
+      transformed += normal * ${TJOCK.toFixed(4)} * k;`);
+    s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      mvPosition.xyz *= 1.0 + ${KD.toFixed(4)} / length(mvPosition.xyz); gl_Position = projectionMatrix * mvPosition;`);
+  };
+  return m;
+}
+
+// riggade dinon: Meshys målade ögon bortmålade i texturen (dino-tex-utan-ogon.jpg), så att bara 2D-ögonen syns
+const UTAN_OGON = false ? await new THREE.TextureLoader().loadAsync('dino-tex-utan-ogon.jpg') : null;
+if (UTAN_OGON) { UTAN_OGON.flipY = false; UTAN_OGON.colorSpace = THREE.SRGBColorSpace; }
+const gltf = await new GLTFLoader().loadAsync(q.get('fil') || (q.has('rigg') ? 'triceratops3-rigg.glb' : 'triceratops.glb'));
+const dino = gltf.scene, mesher = [];
+dino.traverse(o => o.isMesh && mesher.push(o));
+for (const o of mesher) {
+  const gammal = o.material;
+    o.material = new THREE.MeshToonMaterial({ map: UTAN_OGON || gammal.map, color: 0xffffff, gradientMap: steg });
+  // skalet behöver mjuka normaler utan sömmar, annars spricker konturen vid UV-sömmarna
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', o.geometry.attributes.position); g.setIndex(o.geometry.index);
+  if (o.isSkinnedMesh) for (const a of ['skinIndex', 'skinWeight']) g.setAttribute(a, o.geometry.attributes[a]);
+  const slat = mergeVertices(g, 1e-4); slat.computeVertexNormals();
+  let skal;
+  if (o.isSkinnedMesh) { skal = new THREE.SkinnedMesh(slat, konturMaterial()); skal.bind(o.skeleton, o.bindMatrix); }   // konturen följer skelettet
+  else skal = new THREE.Mesh(slat, konturMaterial());
+  o.add(skal);
+}
+// skala till 1,9 m hög, fötterna på golvet, mitt i origo
+dino.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(dino, true), st = box.getSize(new THREE.Vector3()), mitt = box.getCenter(new THREE.Vector3());
+dino.position.set(-mitt.x, -box.min.y, -mitt.z);
+const hel = new THREE.Group(); hel.add(dino); scen.add(hel);
+window.STORLEK = st.toArray();
+
+// golvskugga: mjuk platt fläck
+const sk = document.createElement('canvas'); sk.width = sk.height = 128; const c = sk.getContext('2d');
+const gr = c.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(94,42,53,0.22)'); gr.addColorStop(1, 'rgba(94,42,53,0)');
+c.fillStyle = gr; c.fillRect(0, 0, 128, 128);
+const skugga = new THREE.Mesh(new THREE.PlaneGeometry(st.x * 1.3, st.z * 1.3), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sk), transparent: true, depthWrite: false }));
+skugga.rotation.x = -Math.PI / 2; skugga.position.y = 0.002; scen.add(skugga);
+
+// riggen (Meshy, fyrbent): ben efter namn
+const BEN = {}; dino.traverse(o => o.isBone && (BEN[o.name] = o));
+const VILA = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, b.quaternion.clone()]));
+const BENPOS = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, b.position.clone()]));
+function vrid(namn, x, y, z) { const b = BEN[namn]; if (!b) return; b.quaternion.copy(VILA[namn]).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z))); }
+// provpose: huvudet lutar och vrids mot kameran, halsen böjs, svansen svänger, ena framfoten lyfts
+const OGONEN = [], EXPORT = { ogon: [], kinder: [], prickar: [], mun: [], nos: [] };
+// punkt + normal i benets eget rum (samma som i glb:n, för fframes)
+function lokal(ben, p, n) { const lp = ben.worldToLocal(p.clone()), ln = n.clone().transformDirection(ben.matrixWorld.clone().invert()); return { ben: ben.name, p: lp.toArray().map(v => +v.toFixed(5)), n: ln.toArray().map(v => +v.toFixed(4)) }; }
+function posa(on) {
+  for (const n in BEN) BEN[n].quaternion.copy(VILA[n]);
+  if (!on) return;
+  const a = q.get('axel') || 'x', v = (x) => a === 'x' ? [x, 0, 0] : a === 'y' ? [0, x, 0] : [0, 0, x];
+  vrid('head', ...v(0.35)); vrid('neck1', ...v(0.2));
+  for (const n of ['tail_01', 'tail3', 'tail4', 'tail_04']) vrid(n, ...(a === 'y' ? [0.25, 0, 0] : [0, 0.25, 0]));
+  vrid('frontUpr.L', ...v(-0.5));
+}
+// 2D-ögon: platta skivor på huvudets yta, hittade med en stråle från kameran (punkterna i window.OGON, NDC i vy 1)
+function ogonDekal(sida = 1) {
+  const g = new THREE.Group();
+  // mammans ögonfransar: tre korta streck vid ögats övre bakre kant (?fransar=-1 vänder sidan)
+  const fs = sida * (+(q.get('fransar') || 1)); g.userData.fransar = [];
+  if (q.get('fransar')) for (const [a, l] of [[0.35, 0.03], [0.75, 0.034], [1.15, 0.028]]) {
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(l, 0.009), new THREE.MeshBasicMaterial({ color: 0x1d1416 }));
+    const v = Math.PI / 2 - a * fs;                       // vinkel runt ögat, från toppen och bakåt
+    f.position.set(Math.cos(v) * 0.06 + Math.cos(v) * l / 2, Math.sin(v) * 0.072 + Math.sin(v) * l / 2, 0.001);
+    f.rotation.z = v; f.userData.y0 = f.position.y; g.add(f); g.userData.fransar.push(f);
+  }
+  const svart = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x1d1416 }));
+  svart.scale.set(0.055, 0.068, 1);
+  const glans = new THREE.Mesh(new THREE.CircleGeometry(0.018, 24), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  glans.position.set(0.016, 0.024, 0.002);
+  g.add(svart, glans); g.userData.svart = svart; g.userData.glans = glans; return g;
+}
+const VYER = [
+  { pos: [-3.3 * st.y, 0.55 * st.y, 0], mal: [0, 0.5 * st.y, 0] },               // profil (vy 0)
+  { pos: [-2.2 * st.y, 0.8 * st.y, 2.4 * st.y], mal: [0, 0.5 * st.y, 0] },       // tre fjärdedels framifrån (vy 1)
+];
+function satt(v) { kam.position.set(...VYER[v].pos); kam.lookAt(...VYER[v].mal); kam.updateMatrixWorld(); }
+
+// spegelplan för ansiktet: halsbenets x (mammans hals sitter 0,25 m åt sidan om kroppens mitt; huvudet är symmetriskt kring den, uppmätt 19/12)
+hel.updateMatrixWorld(true);
+const MITTX = q.has('mittx') ? +q.get('mittx') : BEN.neck1 ? new THREE.Vector3().setFromMatrixPosition(BEN.neck1.matrixWorld).x : 0;
+const spegla = (p, n, sp) => { p.x = MITTX + (p.x - MITTX) * sp; n.x *= sp; };
+window.OGON = JSON.parse(q.get('ogon') || 'null');
+if (window.OGON && !q.has('utanogon')) {
+  satt(1); hel.updateMatrixWorld(true);
+  const ray = new THREE.Raycaster();
+  for (const [x, y] of window.OGON) {
+    ray.setFromCamera(new THREE.Vector2(x, y), kam);
+    const hit = ray.intersectObjects(mesher, false)[0];
+    if (!hit) { console.error('inget öga vid', x, y); continue; }
+    const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+    for (const sp of [1, -1]) {                       // andra ögat: speglat över mittplanet (dinon är lång längs z)
+      const p = hit.point.clone(), nn = n.clone(); spegla(p, nn, sp);
+      const d = ogonDekal(sp); OGONEN.push(d); d.position.copy(p).addScaledVector(nn, 0.012);
+      d.lookAt(p.clone().add(nn)); d.scale.setScalar(st.y / 1.9 * +(q.get('ogonstorlek') || 1)); scen.add(d);   // ?ogonstorlek: mamman 0,75
+      if (BEN.head) { EXPORT.ogon.push(lokal(BEN.head, p, nn)); BEN.head.attach(d); }   // ögonen sitter på huvudbenet och följer med
+    }
+  }
+}
+
+// ?uv=[[x,y],...] (pixlar i vy 1, 1920×1080): skriver texturens uv-punkter i konsolen, för att hitta ansiktet i texturen
+if (q.get('uv')) {
+  satt(1); hel.updateMatrixWorld(true); const ray = new THREE.Raycaster();
+  const ut = JSON.parse(q.get('uv')).map(([x, y]) => { ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), kam); const h = ray.intersectObjects(mesher, false)[0]; return h && [+h.uv.x.toFixed(4), +h.uv.y.toFixed(4)]; });
+  console.error('UV ' + JSON.stringify(ut));
+}
+// 2D-mun: ett leende som en mjuk linje längs nosen, punkterna hittade med strålar (?mun=[[x,y],...] i pixlar i vy 1), speglad, på huvudbenet
+if (q.get('mun')) {
+  satt(1); hel.updateMatrixWorld(true); const ray = new THREE.Raycaster(), pts = [];
+  for (const [x, y] of JSON.parse(q.get('mun'))) {
+    ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), kam);
+    const h = ray.intersectObjects(mesher, false)[0]; if (!h) { console.error('ingen mun vid', x, y); continue; }
+    pts.push([h.point, h.face.normal.clone().transformDirection(h.object.matrixWorld)]);
+  }
+  // en hel linje: ena sidan, mittpunkten på nosspetsen (stråle rakt bakifrån nosen i mittplanet), andra sidan speglad
+  const [sist, sistN] = pts[pts.length - 1], tecken = Math.sign(sist.z);
+  const mh = new THREE.Raycaster(new THREE.Vector3(MITTX, sist.y - 0.01 * st.y, tecken * 10), new THREE.Vector3(0, 0, -tecken)).intersectObjects(mesher, false)[0];
+  const ut = (p, n) => p.clone().addScaledVector(n, 0.004);
+  const sida = pts.map(([p, n]) => ut(p, n)), spegel = sida.map(v => new THREE.Vector3(2 * MITTX - v.x, v.y, v.z)).reverse();
+  const mitt = mh ? [ut(mh.point, mh.face.normal.clone().transformDirection(mh.object.matrixWorld))] : [];
+  const kurva = new THREE.CatmullRomCurve3([...sida, ...mitt, ...spegel]);
+  if (BEN.head) EXPORT.mun = kurva.getPoints(24).map(v => lokal(BEN.head, v, new THREE.Vector3(0, 1, 0)).p);
+  const mun = new THREE.Mesh(new THREE.TubeGeometry(kurva, 120, 0.0075 * st.y / 1.9, 8), new THREE.MeshBasicMaterial({ color: 0x4a2660 }));
+  scen.add(mun); if (BEN.head) BEN.head.attach(mun);
+}
+// platta dekaler (kinder, prickar): en skiva på ytan, speglad till andra sidan, fäst på det ben som styr punkten mest
+function rund(farg, mjuk) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 62); g.addColorStop(0, farg); g.addColorStop(mjuk, farg); g.addColorStop(1, farg.replace(/[\d.]+\)$/, '0)'));
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+// krit-prick: lite ojämn kant, tätt kritkorn där pappret lyser igenom, några svaga drag snett över (fast slumpfrö, samma varje gång)
+function kritPrick(farg) {
+  const N = 128, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d');
+  let frö = 7; const rnd = () => (frö = (frö * 16807) % 2147483647) / 2147483647;
+  x.beginPath();
+  for (let i = 0; i <= 64; i++) { const a = i / 64 * 2 * Math.PI, rr = N * 0.46 * (1 + 0.035 * Math.sin(a * 5 + 1) + 0.02 * Math.sin(a * 11)); x.lineTo(N / 2 + rr * Math.cos(a), N / 2 + rr * Math.sin(a)); }
+  x.fillStyle = farg; x.fill();
+  x.save(); x.clip(); x.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 420; i++) { x.globalAlpha = 0.35 + 0.5 * rnd(); x.fillRect(rnd() * N, rnd() * N, 2 + rnd() * 4, 1.5 + rnd() * 2.5); }   // korn
+  x.globalAlpha = 0.3; x.lineWidth = 4;
+  for (let i = 0; i < 9; i++) { const y0 = rnd() * N; x.beginPath(); x.moveTo(0, y0); x.lineTo(N, y0 - N * 0.45); x.stroke(); }   // svaga kritdrag
+  x.restore();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function styrben(h) {
+  const o = h.object; if (!o.isSkinnedMesh) return null;
+  const si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight; let bast = 0, ben = null;
+  for (const v of [h.face.a, h.face.b, h.face.c]) for (let k = 0; k < 4; k++) if (sw.getComponent(v, k) > bast) { bast = sw.getComponent(v, k); ben = o.skeleton.bones[si.getComponent(v, k)]; }
+  return ben;
+}
+function dekaler(lista, tex, storlek) {
+  satt(1); hel.updateMatrixWorld(true); const ray = new THREE.Raycaster();
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
+  for (const [x, y, r = 1] of lista) {
+    ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), kam);
+    const h = ray.intersectObjects(mesher, false)[0]; if (!h) { console.error('ingen yta vid', x, y); continue; }
+    const n = h.face.normal.clone().transformDirection(h.object.matrixWorld), ben = styrben(h);
+    for (const sp of [1, -1]) {
+      const p = h.point.clone(), nn = n.clone(); spegla(p, nn, sp);
+      const d = new THREE.Mesh(new THREE.CircleGeometry(1, 40), mat);
+      d.scale.set(storlek[0] * r * st.y / 1.9, storlek[1] * r * st.y / 1.9, 1);
+      d.position.copy(p).addScaledVector(nn, 0.005); d.lookAt(p.clone().add(nn)); scen.add(d);
+      if (ben) { (tex === KIND_TEX ? EXPORT.kinder : tex === NOS_TEX ? EXPORT.nos : EXPORT.prickar).push({ ...lokal(ben, p, nn), r }); ben.attach(d); }
+    }
+  }
+}
+const KIND_TEX = rund('rgba(255,110,135,0.55)', 0.15);
+const NOS_TEX = rund('rgba(74,38,96,0.9)', 0.6);
+if (q.get('nos')) dekaler(JSON.parse(q.get('nos')), NOS_TEX, [0.016, 0.011]);
+if (q.get('kinder')) dekaler(JSON.parse(q.get('kinder')), KIND_TEX, [0.07, 0.05]);
+if (q.get('prickar')) dekaler(JSON.parse(q.get('prickar')), kritPrick('rgba(214,62,110,0.95)'), [0.045, 0.038]);
+// huvudvridningar görs med neck_05 hos mamman: huden runt ögat följer neck_05 (vikt 0,77) mer än head (0,15), så head-benet står still
+// och ansiktet (på head-benet) följer då huden exakt (uppmätt 19/12)
+const VRIDBEN = BEN.neck_05 ? 'neck_05' : 'head';
+// ?anim: 6 s prov i vy 1. Andning (bröstet), två blinkningar, huvudet lutar och vrids mot kameran och tillbaka, svansen svänger lugnt.
+const ANIM = q.has('anim');
+const mjuk = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+function blinka(d, b) {
+  const { svart, glans, fransar } = d.userData;
+  svart.scale.y = 0.068 * b; glans.position.y = 0.024 * b; glans.visible = b > 0.4;
+  for (const f of fransar) f.position.y = f.userData.y0 - 0.068 * (1 - b);   // ögats överkant sjunker 0,068 × (1 − b)
+}
+function animera(t) {
+  for (const n in BEN) { BEN[n].quaternion.copy(VILA[n]); BEN[n].scale.set(1, 1, 1); }
+  const andas = Math.sin(2 * Math.PI * t / 2.6);                        // ett andetag på 2,6 s
+  if (BEN.chest) BEN.chest.scale.setScalar(1 + 0.018 * andas);
+  if (BEN.neck_01) BEN.neck_01.scale.setScalar(1 / (1 + 0.018 * andas));   // huvudet växer inte med bröstet
+  for (const n of ['clavicleL', 'clavicleR', 'frontLegL_01', 'frontLegR_01']) if (BEN[n]) BEN[n].scale.setScalar(1 / (1 + 0.018 * andas));   // inte framfötterna heller (Sanna 19/12: "breathing make feet grow and shrink")
+  const luta = mjuk((t - 1.4) / 0.9) - mjuk((t - 4.0) / 1.0);            // in 1,4–2,3 s, håll, ut 4,0–5,0 s
+  const HX = +(q.get('hx') ?? 0.18), HY = +(q.get('hy') ?? -0.22);
+  vrid(VRIDBEN, HX * luta, HY * luta, 0); vrid('neck2', 0.04 * luta, -0.1 * luta, 0); vrid('neck1', 0.04 * luta, -0.1 * luta, 0);   // − mot kameran (kameran står åt −x; uppmätt 19/12 utan ansikte)
+  const sv = Math.sin(2 * Math.PI * t / 3.0);
+  ['tail_01', 'tail2', 'tail3', 'tail4', 'tail_05', 'tail_06'].forEach((n, i) => vrid(n, 0, 0.05 * Math.sin(2 * Math.PI * t / 3.0 - i * 0.45), 0));   // mammans långa svans: sex ben, lite mindre per ben
+  const blink = [0.9, 4.6].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.09 ? 0.12 : Math.abs(t - b) < 0.16 ? 0.5 : 1), 1);
+  OGONEN.forEach(d => blinka(d, blink));
+}
+if (q.has('export')) console.error('EXPORT ' + JSON.stringify({ ...EXPORT, skala: st.y }));
+// ?gang: 7 s skritt som dinons i fframes (format/3d-dinor.md): fötterna står kvar, IK med två leder i benets plan (YZ),
+// vänster bak, vänster fram, höger bak, höger fram, still kamera från sidan, line boil. Mitt i gången tittar hon mot kameran och nickar två gånger.
+const GANG = q.has('gang'), GL = 7.0, STEG = 0.78, FART = 0.3, STA = 0.55, LYFT = 0.035, Z0 = -0.95;
+const fonster = (t, a, b, d) => mjuk((t - a) / d) - mjuk((t - b) / d);
+const kroppZ = t => Z0 + Math.min(Math.max(t - 0.3, 0) * FART, FART * (GL - 0.9));
+// benen: övre led, knä, fotled (änden IK:n når), tå, fas i steget
+const BENEN = [['rearLegL_01', 'rearLwrL', 'rearFootL', 'rearToeL', 0], ['clavicleL', 'frontLwrL', 'frontHorselinkL', 'frontToeL', 0.25],
+               ['rearLegR_01', 'rearLwrR', 'rearFootR', 'rearToeR', 0.5], ['clavicleR', 'frontLwrR', 'frontHorselinkR', 'frontToeR', 0.75]].filter(b => b.slice(0, 4).every(n => BEN[n]));
+hel.updateMatrixWorld(true);
+const VARLD = b => new THREE.Vector3().setFromMatrixPosition(b.matrixWorld);
+const VILA_Y = Object.fromEntries(BENEN.flatMap(([, , f, ta]) => [[f, VARLD(BEN[f]).y], [ta, VARLD(BEN[ta]).y]]));
+const vinkel = v => Math.atan2(v.z, -v.y), yz = v => new THREE.Vector2(v.y, v.z);
+function fotter(t) {
+  for (const [o, n, f, , p] of BENEN) {
+    for (const b of [o, n, f]) BEN[b].quaternion.copy(VILA[b]);
+    hel.updateMatrixWorld(true);
+    const h = VARLD(BEN[o]), k0 = VARLD(BEN[n]), t0 = VARLD(BEN[f]);
+    const off = t0.z - hel.position.z, x = t / STEG + p, varv = Math.floor(x), del = x - varv;
+    const plant = c => kroppZ((c - p + STA / 2) * STEG) + off;
+    let z, lyft = 0;
+    if (del < STA) z = plant(varv);
+    else { const s = (del - STA) / (1 - STA), a = plant(varv), b = plant(varv + 1); z = a + (b - a) * mjuk(s); lyft = LYFT * Math.sin(Math.PI * s) * Math.min(1, Math.abs(b - a) / (FART * STEG)); }
+    const mal = new THREE.Vector3(t0.x, VILA_Y[f] + lyft, z);
+    const l1 = yz(k0.clone().sub(h)).length(), l2 = yz(t0.clone().sub(k0)).length(), d = mal.clone().sub(h); d.x = 0;
+    const dist = Math.min(Math.max(d.length(), Math.abs(l1 - l2) + 1e-3), (l1 + l2) * 0.999);
+    const alfa = Math.acos(Math.min(1, Math.max(-1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist))));
+    const sida = Math.sign(vinkel(k0.clone().sub(h)) - vinkel(t0.clone().sub(h))) || 1;   // knät böjs åt samma håll som i vila
+    const kv = vinkel(d) + sida * alfa, knae = h.clone().add(new THREE.Vector3(0, -Math.cos(kv), Math.sin(kv)).multiplyScalar(l1));
+    const th1 = -(kv - vinkel(k0.clone().sub(h))), th2 = -(vinkel(mal.clone().sub(knae)) - vinkel(t0.clone().sub(k0))) - th1;
+    vrid(o, th1, 0, 0); vrid(n, th2, 0, 0); vrid(f, -(th1 + th2), 0, 0);   // foten platt mot marken
+  }
+}
+const kamGang = (() => { const zc = Z0 + 0.5 * FART * (GL - 0.9); return { pos: [-5.6, 1.15, zc + 1.0], mal: [0, 0.55, zc + 0.2] }; })();
+// en mjuk skugga under varje fot i gången, svagare ju högre foten lyfts (som dinons fframes)
+const FOTSKUGGOR = GANG ? BENEN.map(() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.16), new THREE.MeshBasicMaterial({ map: skugga.material.map, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; scen.add(m); return m; }) : [];
+function gang(t) {
+  for (const n in BEN) { BEN[n].quaternion.copy(VILA[n]); BEN[n].scale.set(1, 1, 1); }
+  const fas = 2 * Math.PI * t / STEG, ut = mjuk(t / 0.6) * (1 - mjuk((t - (GL - 0.8)) / 0.6));
+  const andas = Math.sin(2 * Math.PI * t / 2.6);
+  if (BEN.chest) BEN.chest.scale.setScalar(1 + 0.016 * andas);
+  if (BEN.neck_01) BEN.neck_01.scale.setScalar(1 / (1 + 0.016 * andas));
+  for (const n of ['clavicleL', 'clavicleR', 'frontLegL_01', 'frontLegR_01']) if (BEN[n]) BEN[n].scale.setScalar(1 / (1 + 0.016 * andas));   // framfötterna växer inte med bröstet
+  vrid('hips', 0, 0, 0.01 * ut * Math.sin(fas));   // bara en liten rullning: dinons sidogir fick framfötterna att glida 3 cm i sidled (IK:n arbetar i YZ)
+  const T0 = HUND ? HUND_FRAMME + 0.4 - 3.4 : 0;   // i hundgången tittar och nickar hon stående, när hon är framme
+  const titt = fonster(t - T0, 3.4, 5.4, 0.45), nick = 0.11 * fonster(t - T0, 3.85, 5.05, 0.15) * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t - T0 - 3.85) / 0.6));
+  vrid('neck1', 0.012 * ut * Math.sin(2 * fas), 0.025 * ut * Math.sin(fas) - 0.55 * titt, 0);
+  vrid(VRIDBEN, -0.01 * ut * Math.sin(2 * fas) + nick, -0.85 * titt, 0);
+  // svansen: en våg som går bakåt längs de sex benen, en gång per steg. Uppåt (bara lyft, spetsen vilar nära marken) syns från sidan,
+  // sidosvajet syns snett framifrån. ?svans skalar (Sanna 19/12: "add motion to the tail on walking")
+  const SV = +(q.get('svans') || 1);
+  ['tail_01', 'tail2', 'tail3', 'tail4', 'tail_05', 'tail_06'].forEach((n, i) => vrid(n, -SV * ut * 0.07 * (0.5 - 0.5 * Math.cos(fas - 0.7 * i))   /* minus lyfter (plus sänkte spetsen 8 mm under marken) */, SV * 0.08 * Math.sin(fas - 0.6 * i), 0));
+  const blink = [2.2, 5.4].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.08 ? 0.08 : Math.abs(t - b) < 0.15 ? 0.5 : 1), 1);
+  OGONEN.forEach(d => blinka(d, blink));
+  hel.position.set(0, -0.014 * ut - 0.002 * ut * (0.5 + 0.5 * Math.cos(4 * fas)), kroppZ(t));   // nedsjunken 14 mm så benen når (mammans ben är helt raka i vila efter riggfixen; dinons 0,006 gav fötter 1,5 cm över marken), svikten nedåt
+  // två varv: IK, sänk kroppen så den lägsta tån står på marken, IK igen så att alla stående fötter når marken
+  for (let varv = 0; varv < 2; varv++) {
+    fotter(t); hel.updateMatrixWorld(true);
+    hel.position.y -= Math.min(...BENEN.map(([, , , ta]) => VARLD(BEN[ta]).y - VILA_Y[ta]));
+  }
+  hel.updateMatrixWorld(true);
+  BENEN.forEach(([, , , ta], i) => { const v = VARLD(BEN[ta]), lyft = Math.max(0, v.y - VILA_Y[ta]);
+    FOTSKUGGOR[i].position.set(v.x, 0.003, v.z - 0.02); FOTSKUGGOR[i].material.opacity = 0.9 * Math.max(0, 1 - lyft / 0.05); }); skugga.position.set(hel.position.x, 0.002, hel.position.z);
+  kam.position.set(...kamGang.pos); kam.lookAt(...kamGang.mal); kam.updateMatrixWorld();
+}
+// ?klipp=mamma-dog-walk.glb: Meshys Dog-Walk (action 1107) på den lagade riggen. Bara klippets rotationer och höftens gungning tas med:
+// klippet är gjort för Meshys rigg med lederna mitt i kroppen, och dess skal-spår kan få fötterna att växa. ?takt=0.6 saktar ned det (0,67 s per varv),
+// kroppen flyttas framåt lika fort som den stående foten går bakåt (?fart, mätt med ?fotkoll), kameran står still, line boil.
+// ?hund: samma hundgång bakad med bake-gang.py (hundens medelhållning borttagen, som dinon, Sanna 19/12). En cykel tar HUND_TID s,
+// kroppen går KFART/s (mätt med ?hund&fotkoll&fart=0 så att de stående fötterna inte glider), samma sträcka som den egna gången,
+// sedan står hon still och tittar och nickar. Ingen line boil.
+const HUND = q.has('hund'), HUND_TID = +(q.get('tid') || 1.3), HUND_FART = 0.5;   // framtårna trycker bakåt 0,40/s, baktårna 0,59/s vid 1,3 s per cykel (19/12)
+const KLIPP = q.get('klipp') || HUND, TAKT = +(q.get('takt') || 0.6), KL = 7.0;
+const KFART = q.has('fart') ? +q.get('fart') : HUND ? HUND_FART : 0;
+const HUND_FRAMME = 0.3 + FART * (GL - 0.9) / Math.max(KFART, 1e-6);
+let mixer = null, BAKAD = null;
+if (HUND) {
+  const g = await (await fetch('dog-walk.json')).json();
+  BAKAD = { n: g.ben.root_y.length, y: g.ben.root_y, spar: Object.entries(g.ben).filter(([k]) => k !== 'root_y' && BEN[k.replace(/\./g, '')]).map(([k, v]) => [BEN[k.replace(/\./g, '')], v.map(a => new THREE.Quaternion(...a))]) };
+} else if (KLIPP) {
+  const klipp = (await new GLTFLoader().loadAsync(KLIPP)).animations[0];
+  klipp.tracks = klipp.tracks.filter(t => q.has('hela') ? !t.name.endsWith('.scale') : t.name.endsWith('.quaternion') || t.name === 'hips.position');   // ?hela: klippets egen rigg (fil=mamma-dog-walk.glb), alla spår utom skalan
+  mixer = new THREE.AnimationMixer(dino); mixer.clipAction(klipp).play();
+}
+const TAR = ['frontToeL', 'frontToeR', 'rearToeL', 'rearToeR'].filter(n => BEN[n]);
+const TA_VILA = Object.fromEntries(TAR.map(n => [n, VARLD(BEN[n]).y]));
+function klippGang(t) {
+  for (const n in BEN) { BEN[n].quaternion.copy(VILA[n]); BEN[n].scale.set(1, 1, 1); BEN[n].position.copy(BENPOS[n]); }
+  let hundY = 0;
+  if (BAKAD) {   // bildrutorna blandas mjukt; gången tonas in i början och ut när hon är framme
+    const x = Math.max(t, 0) / HUND_TID * BAKAD.n, i = Math.floor(x) % BAKAD.n, k = (i + 1) % BAKAD.n, u = x % 1;
+    const ut = q.has('fotkoll') ? 1 : mjuk(t / 0.6) * (1 - mjuk((t - (HUND_FRAMME - 0.2)) / 0.6));
+    // svansen svänger halvt så mycket som hundens (?svans skalar): hel styrka slog ut den mot kameran
+    const SV = +(q.get('svans') ?? 0.5), SKULDRA = +(q.get('skuldra') ?? 1), STILLA = q.get('stilla') && new RegExp(q.get('stilla'));   // ?stilla=regex: de benen följer inte gången (felsökning)
+    for (const [b, qs] of BAKAD.spar) b.quaternion.copy(new THREE.Quaternion().slerp(qs[i].clone().slerp(qs[k], u), ut * (b.name.startsWith('tail') ? SV : b.name.startsWith('clavicle') ? SKULDRA : 1) * (STILLA && STILLA.test(b.name) ? 0 : 1)));
+    hundY = (BAKAD.y[i] + (BAKAD.y[k] - BAKAD.y[i]) * u) * ut;
+  } else mixer.setTime(t * TAKT);
+  const andas = Math.sin(2 * Math.PI * t / 2.6);
+  if (BEN.chest) BEN.chest.scale.setScalar(1 + 0.016 * andas);
+  for (const n of ['neck_01', 'clavicleL', 'clavicleR']) if (BEN[n]) BEN[n].scale.setScalar(1 / (1 + 0.016 * andas));   // huvudet och framfötterna växer inte med bröstet
+  // mitt i gången tittar hon mot kameran och nickar två gånger (ovanpå klippet)
+  const T0 = HUND ? HUND_FRAMME + 0.4 - 3.4 : 0;   // i hundgången tittar och nickar hon stående, när hon är framme
+  const titt = fonster(t - T0, 3.4, 5.4, 0.45), nick = 0.11 * fonster(t - T0, 3.85, 5.05, 0.15) * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t - T0 - 3.85) / 0.6));
+  const pa = (n, x, y) => BEN[n] && BEN[n].quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, 0)));
+  pa('neck1', 0, -0.55 * titt); pa(VRIDBEN, nick, -0.85 * titt);
+  const blink = [2.2, 5.4].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.08 ? 0.08 : Math.abs(t - b) < 0.15 ? 0.5 : 1), 1);
+  OGONEN.forEach(d => blinka(d, blink));
+  hel.position.set(0, hundY, BAKAD ? Z0 + Math.min(Math.max(t - 0.3, 0) * KFART, FART * (GL - 0.9)) : Z0 + KFART * t);
+  hel.updateMatrixWorld(true);
+  hel.position.y -= Math.min(...TAR.map(n => VARLD(BEN[n]).y - TA_VILA[n]));   // den lägsta tån står på marken
+  skugga.position.set(hel.position.x, 0.002, hel.position.z);
+  kam.position.set(...kamGang.pos); kam.lookAt(...kamGang.mal); kam.updateMatrixWorld();
+}
+if (KLIPP && q.has('fotkoll')) {   // tårnas z och höjd i stället, utan att kroppen flyttas: lutningen hos den stående tån ger farten
+  const rader = [];
+  for (let t = 0; t < 2.5; t += 1 / 60) { klippGang(t); hel.position.z = Z0; hel.updateMatrixWorld(true); rader.push([+t.toFixed(3), ...TAR.map(n => { const v = VARLD(BEN[n]); return [+v.z.toFixed(4), +(v.y - TA_VILA[n]).toFixed(4)]; })]); }
+  console.error('TAR ' + JSON.stringify({ tar: TAR, rader }));
+}
+// line boil som i resten av serien: 2,5 px, ny brusbild 6 gånger/s (bara i gången)
+const BOIL = (GANG || KLIPP) && !HUND && document.getElementById('boilbrus');
+if (BOIL) r.domElement.style.filter = 'url(#boil)';
+window.DURATION = KLIPP ? KL : GANG ? GL : ANIM ? 6 : 2;
+// ?benprov=0.5: benen svingas i skritt (vänster fram och höger bak framåt, de andra bakåt), för att se om magen följer med (lagad rigg mamma3-rigg.glb, 19/12)
+function benprov(v) {
+  for (const n in BEN) BEN[n].quaternion.copy(VILA[n]);
+  const hitta = (...namn) => namn.find(n => BEN[n]);
+  for (const [namn, tecken] of [[['clavicleL', 'frontLegL_01', 'frontUprL'], 1], [['clavicleR', 'frontLegR_01'], -1], [['rearLegL_01', 'rearLwrL'], -1], [['rearLegR_01', 'rearLwrR'], 1]]) { const n = hitta(...namn); if (n) vrid(n, tecken * v, 0, 0); }
+}
+// ?svanskoll: svansspetsens höjd över marken och sidled under gången
+if (GANG && q.has('svanskoll')) { const sp = BEN.tail_06 || BEN.tail_05; let ymin = 9, ymax = -9, xmin = 9, xmax = -9; const lagst = [];
+  for (let t = 0; t < GL; t += 1 / 30) { gang(t); hel.updateMatrixWorld(true); const v = VARLD(sp); ymin = Math.min(ymin, v.y); ymax = Math.max(ymax, v.y); xmin = Math.min(xmin, v.x); xmax = Math.max(xmax, v.x); }
+  // lägsta punkt på svansens yta: strålar nedåt längs svansen
+  console.error('SVANS spetsled y', ymin.toFixed(3), '…', ymax.toFixed(3), 'x', xmin.toFixed(3), '…', xmax.toFixed(3)); }
+// ?fotkoll: tårnas läge medan foten står på marken (ska inte glida), skrivs i konsolen
+if (GANG && q.has('fotkoll')) {
+  const glid = {};
+  for (let t = 0.6; t < GL - 0.6; t += 1 / 30) {
+    gang(t); hel.updateMatrixWorld(true);
+    for (const [, , , ta, p] of BENEN) { const x = t / STEG + p, del = x - Math.floor(x), v = VARLD(BEN[ta]), k = ta + Math.floor(x);
+      if (del < STA) { const g = glid[k] ??= { ta, min: [v.x, v.z], max: [v.x, v.z], ymax: v.y - VILA_Y[ta] }; g.min = [Math.min(g.min[0], v.x), Math.min(g.min[1], v.z)]; g.max = [Math.max(g.max[0], v.x), Math.max(g.max[1], v.z)]; g.ymax = Math.max(g.ymax, v.y - VILA_Y[ta]); } }
+  }
+  for (const g of Object.values(glid)) console.error('FOT', g.ta, 'glid x', (g.max[0] - g.min[0]).toFixed(4), 'z', (g.max[1] - g.min[1]).toFixed(4), 'över marken', g.ymax.toFixed(4));
+}
+window.seek = async t => { if (KLIPP) { klippGang(t); if (BOIL) BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (GANG) { gang(t); BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (q.get('benprov')) { benprov(+q.get('benprov')); satt(t < 1 ? 0 : 1); r.render(scen, kam); return; }
+ if (ANIM) { animera(t); satt(1); } else { posa(q.has('posa') && t >= 1); satt(t < 1 ? 0 : 1); } r.render(scen, kam); };
+window.ready = Promise.resolve();
+window.seek(+(q.get('t') || 1));
+</script>
+</body>
+</html>

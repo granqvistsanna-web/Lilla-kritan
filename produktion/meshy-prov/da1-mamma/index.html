@@ -59,7 +59,7 @@ const dino = gltf.scene, mesher = [];
 dino.traverse(o => o.isMesh && mesher.push(o));
 for (const o of mesher) {
   const gammal = o.material;
-  o.material = new THREE.MeshToonMaterial({ map: UTAN_OGON || gammal.map, color: 0xffffff, gradientMap: steg });
+    o.material = new THREE.MeshToonMaterial({ map: UTAN_OGON || gammal.map, color: 0xffffff, gradientMap: steg });
   // skalet behöver mjuka normaler utan sömmar, annars spricker konturen vid UV-sömmarna
   const g = new THREE.BufferGeometry(); g.setAttribute('position', o.geometry.attributes.position); g.setIndex(o.geometry.index);
   if (o.isSkinnedMesh) for (const a of ['skinIndex', 'skinWeight']) g.setAttribute(a, o.geometry.attributes[a]);
@@ -335,8 +335,11 @@ function klippGang(t) {
     const x = Math.max(t, 0) / HUND_TID * BAKAD.n, i = Math.floor(x) % BAKAD.n, k = (i + 1) % BAKAD.n, u = x % 1;
     const ut = q.has('fotkoll') ? 1 : mjuk(t / 0.6) * (1 - mjuk((t - (HUND_FRAMME - 0.2)) / 0.6));
     // svansen svänger halvt så mycket som hundens (?svans skalar): hel styrka slog ut den mot kameran
-    const SV = +(q.get('svans') ?? 0.5);
-    for (const [b, qs] of BAKAD.spar) b.quaternion.copy(new THREE.Quaternion().slerp(qs[i].clone().slerp(qs[k], u), ut * (b.name.startsWith('tail') ? SV : 1)));
+    const SV = +(q.get('svans') ?? 0.5), SKULDRA = +(q.get('skuldra') ?? 1), STILLA = q.get('stilla') && new RegExp(q.get('stilla'));   // ?stilla=regex: de benen följer inte gången (felsökning)
+    // ?barax=regex: de benen svingar bara framåt och bakåt (vridningen runt x), ingen rullning eller sidvridning
+    const BX = q.get('barax') && new RegExp(q.get('barax'));
+    const baraX = (b, qq) => { if (!BX || !BX.test(b.name)) return qq; const r = new THREE.Quaternion(qq.x, 0, 0, qq.w); return r.normalize(); };
+    for (const [b, qs] of BAKAD.spar) b.quaternion.copy(new THREE.Quaternion().slerp(baraX(b, qs[i].clone().slerp(qs[k], u)), ut * (b.name.startsWith('tail') ? SV : b.name.startsWith('clavicle') ? SKULDRA : 1) * (STILLA && STILLA.test(b.name) ? 0 : 1)));
     hundY = (BAKAD.y[i] + (BAKAD.y[k] - BAKAD.y[i]) * u) * ut;
   } else mixer.setTime(t * TAKT);
   const andas = Math.sin(2 * Math.PI * t / 2.6);
@@ -385,9 +388,20 @@ if (GANG && q.has('fotkoll')) {
   }
   for (const g of Object.values(glid)) console.error('FOT', g.ta, 'glid x', (g.max[0] - g.min[0]).toFixed(4), 'z', (g.max[1] - g.min[1]).toFixed(4), 'över marken', g.ymax.toFixed(4));
 }
-window.seek = async t => { if (KLIPP) { klippGang(t); if (BOIL) BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (GANG) { gang(t); BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (q.get('benprov')) { benprov(+q.get('benprov')); satt(t < 1 ? 0 : 1); r.render(scen, kam); return; }
+window.seek = async t => { if (KLIPP) { klippGang(t); if (BOIL) BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); if (q.get('strale')) strale(); return; } if (GANG) { gang(t); BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (q.get('benprov')) { benprov(+q.get('benprov')); satt(t < 1 ? 0 : 1); r.render(scen, kam); return; }
  if (ANIM) { animera(t); satt(1); } else { posa(q.has('posa') && t >= 1); satt(t < 1 ? 0 : 1); } r.render(scen, kam); };
 window.ready = Promise.resolve();
+// ?strale=x,y;x,y: felsökning, vilket ben och vilken textur huden har i de bildpunkterna (1920×1080)
+function strale() {
+  const rc = new THREE.Raycaster(), sk = mesher[0].skeleton;
+  for (const pt of q.get('strale').split(';')) { const [x, y] = pt.split(',').map(Number);
+    rc.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), kam);
+    const h = rc.intersectObjects(mesher, false).slice(0, 3);
+    for (const hit of h) { const g = hit.object.geometry, ut = [];
+      for (const v of [hit.face.a, hit.face.b, hit.face.c]) { const bi = [0, 1, 2, 3].map(k => g.attributes.skinIndex.getComponent(v, k)), bw = [0, 1, 2, 3].map(k => g.attributes.skinWeight.getComponent(v, k));
+        ut.push(bi.map((b, k) => bw[k] > 0.05 ? sk.bones[b].name + ':' + bw[k].toFixed(2) : '').filter(Boolean).join(' ')); }
+      console.error('STRALE', pt, 'avst', hit.distance.toFixed(3), 'normal', hit.face.normal.toArray().map(n => n.toFixed(2)).join(','), 'uv', hit.uv.toArray().map(n => n.toFixed(3)).join(','), '|', ut.join(' / ')); } }
+}
 window.seek(+(q.get('t') || 1));
 </script>
 </body>

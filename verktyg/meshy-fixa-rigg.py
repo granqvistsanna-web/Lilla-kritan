@@ -23,7 +23,12 @@ P=view(pr['attributes']['POSITION']); J=view(pr['attributes']['JOINTS_0']); W=vi
 assert W.dtype==np.float32
 # benet: (övre led, knäled, förälder, uttagets höjd som andel från knät upp mot gamla leden)
 # Meshy namnger benen olika från modell till modell: dinon (19/12) har frontLeg/rearHorselink, mamman clavicle/rearLeg/rearLwr
-if 'frontLeg.L_01' in idx:
+# triceratopsen (19/12): clavicle.R/frontUpr.L fram, inga övre bakben (rearLwr direkt under hips); lederna sitter redan
+# ovanför benen, så andel 1.0 låter dem stå kvar på sin höjd och bara vikterna begränsas
+if 'frontUpr.L' in idx:
+    ben=[('frontUpr.L','frontLwr.L','chest',1.0),('clavicle.R','frontLwr.R','chest',1.0),
+         ('rearLwr.L','rearHorselink.L','hips',1.0),('rearLwr.R','rearHorselink.R','hips',1.0)]
+elif 'frontLeg.L_01' in idx:
     ben=[('frontLeg.L_01','frontLwr.L','chest',0.55),('frontLeg.R_01','frontLwr.R','chest',0.55),
          ('rearLeg.L_01','rearHorselink.L','hips',0.82),('rearLwr.R','rearHorselink.R','hips',0.82)]
 else:
