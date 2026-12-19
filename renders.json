@@ -1,5 +1,5 @@
 {
- "at": 1797716846,
+ "at": 1797717093,
  "jobb": [
   {
    "text": "produktion/meshy-prov/da1-dino/fframes",
@@ -120,6 +120,11 @@
    "start": 1797716821,
    "slut": 1797716845,
    "kod": 0
+  },
+  {
+   "text": "produktion/meshy-prov/da1-dino/fframes",
+   "vad": "render",
+   "koad": 1797717093
   }
  ]
 }
