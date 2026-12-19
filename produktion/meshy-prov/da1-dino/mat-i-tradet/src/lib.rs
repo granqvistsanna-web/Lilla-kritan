@@ -450,13 +450,13 @@ impl Dino {
         }
         // effekterna duckar lite under Malin
         let langd = |f: &str| kritan::ljud::probe(&format!("{ROT}/{f}")).0;
-        let repl: Vec<(f64, f64)> = ROST.iter().map(|(f, t, _)| (*t, t + langd(&format!("assets/ljud/roster/mat-i-tradet/{f}.m4a")))).collect();
+        let repl: Vec<(f64, f64)> = ROST.iter().map(|(f, t, _)| (*t, t + langd(&format!("assets/ljud/roster/mat-i-tradet/aldre-1/{f}.m4a")))).collect();
         for x in l.iter_mut() {
             let t0 = x["t"].as_f64().unwrap();
             let t1 = t0 + x["langd"].as_f64().unwrap_or_else(|| langd(x["fil"].as_str().unwrap()));
             if repl.iter().any(|&(a, b)| t0 < b + 0.1 && t1 > a - 0.1) { x["vol"] = json!(x["vol"].as_f64().unwrap() * 0.7); }
         }
-        for (f, t, vol) in ROST { l.push(json!({ "t": t, "fil": format!("assets/ljud/roster/mat-i-tradet/{f}.m4a"), "vol": vol })); }
+        for (f, t, vol) in ROST { l.push(json!({ "t": t, "fil": format!("assets/ljud/roster/mat-i-tradet/aldre-1/{f}.m4a"), "vol": vol })); }
         kritan::ljud::las(&serde_json::to_string(&l).unwrap(), ROT)
     }
 
