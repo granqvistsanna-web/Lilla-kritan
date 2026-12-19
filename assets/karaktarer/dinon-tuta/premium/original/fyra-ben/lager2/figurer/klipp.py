@@ -11,20 +11,20 @@ HJ = {'BF': [532, 560], 'BB': [721, 566], 'NF': [617, 560], 'NB': [787, 560]}   
 VAL = {
  'syskon-1': dict(mork=(242, 154, 58),
     kropp=dict(fil='kropp-sanna-2.jpg', s=0.67, fran=(218, 850), till=(462, 614)),   # nr 2: rund stängd bakdel (nr 1 slutar i en svansstump)
-    huvud=dict(fil='huvud-sanna-1.jpg', s=0.59, fran=(796, 498), till=318, stump=515, ton=14),
+    huvud=dict(fil='huvud-sanna-1.jpg', s=0.59, fran=(796, 498), till=318, stump=515, ton=14), fyll=70,   # fyll: dalen under nackstumpen fylls (se klipp)
     svans=dict(hj=(0.86, 0.96)), ben=dict(BF=6, NF=2, BB=0, NB=0),
     oga=[(590, 300, 17, 25), (760, 320, 21, 30)], mun=[(560, 415), (610, 440), (670, 420)]),
  'syskon-2': dict(mork=(62, 143, 176),
     kropp=dict(fil='kropp-sanna-2.jpg', s=0.84, fran=(519, 554), till=(462, 614)),   # nr 2: rund stängd bakdel (nr 1 slutar i en svansstump)
     huvud=dict(fil='huvud-sanna-2.jpg', s=0.52, fran=(862, 488), till=288, stump=514, ton=18),
     svans=dict(hj=(1.06, 0.94)), ben=dict(BF=0, NF=2, BB=-6, NB=-6),
-    oga=[(590, 265, 18, 26), (780, 290, 22, 31)], mun=[(520, 400), (580, 425), (650, 405)]),
+    oga=[(590, 265, 18, 26), (780, 290, 22, 31)], mun=[(520, 400), (580, 425), (650, 405)], munform=(0.76, 9)),
  'mamma': dict(mork=(138, 92, 176),
     kropp=dict(fil='kropp-svans-sanna-1.jpg', s=0.90, fran=(495, 557), till=(462, 614), skarv=1045),
     huvud=dict(fil='huvud-sanna-1.jpg', s=0.41, fran=(916, 498), till=245, stump=524, ton=18),
     svans=dict(fil='kropp-svans-sanna-1.jpg', s=0.90, fran=(495, 557), till=(462, 614), rot=1045),
     ben=dict(BF=18, NF=20, BB=56, NB=74),
-    oga=[(640, 270, 20, 29), (840, 300, 24, 34)], mun=[(480, 425), (560, 455), (660, 430)]),
+    oga=[(640, 270, 20, 29), (840, 300, 24, 34)], mun=[(480, 425), (560, 455), (660, 430)], munform=(0.66, 8)),
 }
 
 def lyft(fil):
@@ -98,11 +98,32 @@ def klipp(fid):
         s = v['svans']; a, m = lyft(D + 'original/' + s['fil']); sb = rgba(a, m)
         xx = np.arange(sb.shape[1])[None, :]; sb[..., 3] = (sb[..., 3] * np.clip((xx - s['rot'] + 90) / 60.0, 0, 1)).astype(np.uint8)
         lager['svans'] = lagg(sb, s['s'], s['fran'], s['till'])   # roten ligger gömd under kroppens skarv
+    if v.get('fyll'):
+        # kroppsbildens hals är smalare bakåt än huvudbildens nackstump: nackens bakre del dras ner bakom kroppen, kolumn för kolumn,
+        # med huvudets egen sista hela rad (färg, korn och bakre konturen följer med), under kroppen så att ryggtaggarna ligger över (19/12)
+        hah = huvud[..., 3]
+        for x in range(hals['x1'] - 12, W):
+            hr = np.nonzero(hah[hy - 40:hy + 60, x] > 250)[0]
+            if not len(hr): break
+            yb = hy - 40 + hr.max()
+            if yb < hy - 4: break   # huvudets runda bakkant: där slutar nacken
+            px = huvud[yb - 2, x].astype(float)
+            for y in range(yb - 2, yb + v['fyll']):
+                k = kropp[y, x].astype(float); ka = k[3] / 255
+                if ka > 0.98: break
+                a_ = ka + (1 - ka)
+                kropp[y, x, :3] = (k[:3] * ka + px[:3] * (1 - ka)).astype(np.uint8); kropp[y, x, 3] = 255
     for n, b in lager.items(): Image.fromarray(b).save(D + n + '.png')
     v = dict(v, huvud=h)
     S = lambda p: [round(h['till'][0] + (p[0] - h['fran'][0]) * h['s'], 1), round(h['till'][1] + (p[1] - h['fran'][1]) * h['s'], 1)]
     h = v['huvud']; oga = [S(o) + [round(o[2] * h['s'], 1), round(o[3] * h['s'], 1)] for o in v['oga']]; mun = [S(p) for p in v['mun']]
-    matt = dict(figur=fid, ruta=[W, H], HUVUD=list(h['till']), HALS=hals, SVANS=svf, BEN=ben, OGA=oga, MUN=mun, MUNP=mun[1],
+    # munform (bredd, lyft px): munnen kortas kring mitten och lyfts från käklinjen, så att den blir lika stor som hjältens (ca 4,5 ögon bred)
+    fb, ly = v.get('munform', (1, 0)); mun = [[round(mun[1][0] + (p[0] - mun[1][0]) * fb, 1), round(p[1] - ly, 1)] for p in mun]
+    # näsborrar som hjältens: två prickar strax innanför nosens spets (spetsen = huvudets vänstraste punkt mellan ögat och munnen)
+    e = oga[1][2]; ys = range(int(oga[0][1]), int(mun[1][1])); xs = [np.nonzero(huvud[y, :, 3] > 128)[0] for y in ys]
+    yt = min((x.min(), y) for x, y in zip(xs, ys) if len(x))[1]; xt = min(x.min() for x in xs if len(x))
+    nos = [[round(xt + 1.1 * e, 1), round(yt - 0.3 * e, 1)], [round(xt + 2.5 * e, 1), round(yt + 0.05 * e, 1)]]
+    matt = dict(figur=fid, ruta=[W, H], HUVUD=list(h['till']), HALS=hals, SVANS=svf, BEN=ben, OGA=oga, MUN=mun, MUNP=mun[1], NOS=nos,
                 bakkant=[xr, yr], skarv=('kroppen tonas ut och svansen ligger under, ur samma bild: rita svansen före benen och låt den ligga still mot kroppen i vila' if 'skarv' in v['kropp'] else None), MAGE=mage, HALSKANT=halskant, HULL={n: kontur(b[..., 3] > 128) for n, b in lager.items()},
                 kalla={n: v[n]['fil'] for n in ('kropp', 'huvud', 'svans') if v[n] and 'fil' in v[n]}, skala={n: v[n]['s'] for n in ('kropp', 'huvud', 'svans') if v[n] and 'fil' in v[n]})
     json.dump(matt, open(D + 'matt.json', 'w'), ensure_ascii=False, indent=None, separators=(',', ':'))

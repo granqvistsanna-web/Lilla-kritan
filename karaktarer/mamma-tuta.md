@@ -1,13 +1,13 @@
 # Mamma (dinons mamma)
 
-**Art:** dinosaurie (parasaurolophus, vuxen), på fyra ben · **Favoritsak:** dinosaurie 🦕 · **Status:** ⏳ Ny riktning 2026-12-18: på två ben, nya tagningar väntar på Sannas val
+**Art:** dinosaurie (parasaurolophus, vuxen), på fyra ben · **Favoritsak:** dinosaurie 🦕 · **Status:** ⏳ Egna lager i riggen 2026-12-19 (lila, på fyra ben, `lager2/figurer/mamma/`), i 101 utkast 2, väntar på Sannas granskning
 
 > Dinons mamma i **Kritans dinoäventyr** ([`format/kritans-dinoaventyr.md`](../format/kritans-dinoaventyr.md)). Syns i avsnitt 1 och 8, däremellan hörs bara hennes svar (ett långt, mörkt *tuuut*). Kallas alltid **mamma** i det som sägs, aldrig ett namn. *Tuta* i filnamnet kommer från hjälten [`dinon-tuta`](dinon-tuta.md).
 >
 > Visas som 099:s mamma ([`mamma-langhals`](mamma-langhals.md)): foten eller kammen först, sedan ett glatt ansikte, aldrig hela den stora kroppen nära kameran på en gång. Därför finns hon i två former: **riggen** (hela kroppen på avstånd, `djur_rund.py`) och **två nära bilder** (foten med nedre delen av benet, huvudet med kammen och övre halsen).
 
 ## Beslut 2026-12-19: vuxnare, samma rigg som dinon
-Sanna: *"mom should look more grown up but basically same rig"*. Mamma är nu pappersdockan på fyra ben (`dino-docka.js`, `DinoDocka.FAMILJ.mamma`) i lila: 1,6 gånger dinon, litet avlångt huvud på lång hals, långa ben, lång svans och ögonfransar. Det är en platshållare i kod tills hennes egna Flow-lager (huvud, kropp med små prickar) ligger i `assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/figurer/mamma/`. Prov: `familj.html` i samma mapp. Besluten nedan (två ben, rosa) gäller den äldre upprätta mamman.
+Sanna: *"mom should look more grown up but basically same rig"*. Mamma är nu pappersdockan på fyra ben (`dino-docka.js`, `DinoDocka.FAMILJ.mamma`) i lila: 1,6 gånger dinon, litet avlångt huvud på lång hals, långa ben, lång svans och ögonfransar. Hennes egna Flow-lager (huvud, kropp och svans ur samma bild, små prickar) ligger i `assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/figurer/mamma/`, med måtten i `matt.json` (`figurer/klipp.py`). Riggen läser måtten sedan 2026-12-19: ansiktet, halsen, svans- och benfästena följer hennes egen bild, benen är dinons i lila. Prov: `familj.html?flow` i `lager2/`. 101 utkast 2 ritar henne så. Besluten nedan (två ben, rosa) gäller den äldre upprätta mamman och gäller inte längre.
 
 ## Beslut 2026-12-18 (kväll): på två ben
 Sanna visade en bild på en lila parasaurolophus som står upprätt (stockbild, bara som smakprov, används aldrig som referens). Svar på frågorna:

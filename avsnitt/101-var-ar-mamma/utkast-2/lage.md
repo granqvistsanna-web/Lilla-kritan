@@ -10,7 +10,7 @@ Stilen heter **Dis och motljus** och står i [`format/dinoaventyr-bildstil.md`](
 - **Träden** är mycket högre (Sanna: *"make trees much higher"*): lång stam, kronan ryms i helbilden.
 - **Vattenfallet** är putsat (Sanna: *"polish waterfall"*): två steg med klipphylla, tre vita band, strimmor som faller, skum, ringar i dammen, glitter, en glänta framför fallet och en bäck ner mot ängen.
 - **Figurerna** `scen.js` (`RITARE`, `iBild`): alla figurer går samma väg. Tunn pappersvit kant med kritkorn (Sanna: *"reduce the sticker effect"*), ljuskant mot solen, svalare skuggsida, svagt sken bakom och svag line boil (2,5 px, ny brusbild 6 gånger/s).
-- **Hjälten** ritas ur den delade riggen, som i utkast 1 sedan 19/12 (sitter i rad 25–27, framvy när den vänder sig). Familjen och triceratopsen är kvar i den färgade kopian `../utkast-1/dino-docka.js`.
+- **Hjälten** ritas ur den delade riggen, som i utkast 1 sedan 19/12 (sitter i rad 25–27, framvy när den vänder sig). **Familjen** går sedan 19/12 genom samma rigg med egna lager och mått (`lager2/figurer/<id>/matt.json`): mamma, s1 = syskon-1 (gul, rund), s3 = syskon-2 (blå, smal). Två syskon, lika stora som hjälten (Sanna 19/12: *"lets just keep 2 siblings"*, *"same size as pink dino"*); det tredje syskonet (s2) är borttaget. Alla får samma ögon, mun, näsborrar och kinder ur riggen (munnen kortad och lyft till hjältens storlek, `munform` i `figurer/klipp.py`). Den gula har nacken nerdragen bakom kroppen (`fyll`), annars syntes en glipa. Familjen står på x 330/620/900/1230, och närbilderna i rad 04–07 är omräknade så att hjälten är kvar i bild. Kontaktark: `kontaktark-familj.jpg`. Triceratopsen är kvar i den färgade kopian `../utkast-1/dino-docka.js`.
 - **Stildokumentet** `format/dinoaventyr-bildstil.md` (158 rader), länkat från `format/README.md` och `format/kritans-dinoaventyr.md`.
 - **Rad 41–42** (ropet vid vattenfallet) har en långsam inåkning mot berget (`KAM41`).
 
@@ -27,7 +27,9 @@ Stilen heter **Dis och motljus** och står i [`format/dinoaventyr-bildstil.md`](
 - **Kartans dino** (`DINO_DATA`) ritas med den gamla dockan, inte hjälteriggen.
 - **Närbilder** förstorar grästuvorna 3–4 gånger. Kontrollera att de inte ser suddiga ut.
 - **Öppningen** har mamma på 48 % av bildhöjden vid zoom 1 (regeln säger 40 % ± 5). Familjen är olika stor, så en av dem hamnar alltid utanför.
-- **Hjälten och syskonen** har olika ögon (hjälteriggen har blanka ögon, kopian enkla). Det är samma i utkast 1.
+- ~~Hjälten och syskonen har olika ögon~~ löst 19/12: hela familjen ritas ur riggen. Utkast 1 har kvar de gamla.
+- **Familjen sitter inte** i någon rad. Riggens sittande lår (`LAR0`) har hjältens mått: på familjen syns låret som en boll (provarket). Rättas när en rad behöver det.
+- **Den blå** har en liten ljus skarv där hjältens lånade svans möter kroppen.
 
 ## Kameraplanen (inlagd 19/12)
 

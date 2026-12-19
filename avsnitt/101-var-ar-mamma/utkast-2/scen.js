@@ -27,19 +27,18 @@ const LANGD = T0, D = id => RADER.find(r => r.id === id).d;
 await ladda('/assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/');
 const FIG = {
   dinon: figur({ hue: 353, fro: 0 }),
-  mamma: figur({ hue: 272, matt: 0.62, ljus: 0.06, fro: 1.3 }),
-  s1: figur({ hue: 46, matt: 1.05, ljus: 0.1, fro: 0.6 }),
-  s2: figur({ hue: 176, matt: 0.62, ljus: 0.05, fro: 2.1 }),
-  s3: figur({ hue: 208, matt: 0.75, ljus: 0.08, fro: 2.9 }),
   tri: figur({ hue: 24, matt: 0.95, ljus: 0.02, horn: true, fro: 1.7 }),
 };
-const H = { dinon: 330, mamma: 520, s1: 225, s2: 215, s3: 220, tri: 430 };
+const H = { dinon: 330, mamma: 520, s1: 330, s3: 330, tri: 430 };   // syskonen lika stora som hjälten (Sanna 19/12)
 // Hjälten ur den delade riggen (dino-docka.js: sitta, uttryck, gång; framvyn dino-fram.js när huvudet vrids mot oss).
-// Familjen och triceratopsen är kvar i den färgade kopian (./dino-docka.js). Radernas pose-fält översätts här.
+// Familjen går genom samma rigg med egna lager och mått (figurer/<id>/, Sanna 19/12): mamma, s1 = syskon-1 (gul, rund), s3 = syskon-2 (blå, smal).
+// Två syskon (Sanna 19/12: *"lets just keep 2 siblings"*, lika stora som hjälten). Triceratopsen är kvar i den färgade kopian (../utkast-1/dino-docka.js). Radernas pose-fält översätts här.
 const RIGG = '/assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/';
 const [DOCKA, FRAMVY] = await Promise.all([DinoDocka.ladda(RIGG), DinoFram.ladda(RIGG + 'framvy/')]);
+const egen = (f, m) => DinoDocka.ladda(RIGG, { ...DinoDocka.FAMILJ[f], lager: RIGG + 'figurer/' + m + '/' });
+const FAM = { mamma: await egen('mamma', 'mamma'), s1: await egen('syskon1', 'syskon-1'), s3: await egen('syskon2', 'syskon-2') };
 const { blanda: bl, pose: dp, POSER, ss: dss } = DinoDocka, STEG = 34 / (0.6 * 0.95);
-function hjalte(ctx, p, T, x, y, h, spegel) {
+function hjalte(ctx, p, T, x, y, h, spegel, dok = DOCKA) {   // dok: hjälten eller en figur i familjen (framvyn finns bara för hjälten)
   const k = h / HOJD, amp = Math.min(1, Math.abs(p.v || 0) / (STEG * k));
   let st = amp > 0.02 ? bl(dp('sta', T), dp('ga', T * Math.max(1, Math.abs(p.v || 0) / (STEG * k))), amp) : dp('sta', T);
   if (p.sank) st = bl(st, POSER.hukaHopp, Math.min(1, p.sank / 0.3));            // gunga i knäna inför ett hopp
@@ -49,10 +48,10 @@ function hjalte(ctx, p, T, x, y, h, spegel) {
   if (p.blick) { st.titt = 4 * p.blick[0]; st.tittY = 5 * p.blick[1]; }
   st.uttryck = p.mun === 'ledsen' ? 'ledsen' : (p.stora || 0) > 0.5 ? 'kawaii' : 'lugn';
   if (p.mun === 'glad') { st.skratt = 0.45; st.kind = 0.5; }
-  const fram = kl(((p.vrid || 0) - 0.35) / 0.3);                                   // vrid 0–1: tonar över till framvyn
+  const fram = dok === DOCKA ? kl(((p.vrid || 0) - 0.35) / 0.3) : 0;                                   // vrid 0–1: tonar över till framvyn
   ctx.save(); ctx.translate(x, y - (p.skutt || 0)); ctx.rotate((p.lut || 0) * PI / 180);
   if (fram < 1) { ctx.save(); ctx.globalAlpha = 1 - fram; ctx.scale(spegel ? -k : k, k); ctx.translate(-FOT[0], -FOT[1]);
-    const info = DOCKA.rita(ctx, st, { markskugga: false, t: T });
+    const info = dok.rita(ctx, st, { markskugga: false, t: T });
     if (p.blad) { const [mx, my] = info.mun; ctx.translate(mx, my); ctx.rotate(info.munVinkel - 0.5); ctx.fillStyle = '#5BA64E'; ctx.strokeStyle = '#3A7A38'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-40, -22, -86, -6); ctx.quadraticCurveTo(-42, 10, 0, 0); ctx.fill(); ctx.stroke(); }
     ctx.restore(); }
@@ -84,7 +83,8 @@ const TOM = duk(4, 4).getContext('2d');
 const docka = n => (c, pose, T, x, y, h, spegel) => { const f = FIG[n], k = h / HOJD, pad = Math.ceil(Math.max(2, 8 * k) + 4), W = Math.ceil(820 * k) + 2 * pad, Hh = Math.ceil(740 * k) + 2 * pad;
   rita(TOM, f, pose, T, 0, 0, h, spegel);   // dockan ritar sig i sin egen buffert (buf.F, utan kant)
   c.save(); c.translate(x, y - (pose.skutt || 0)); c.rotate((pose.lut || 0) * PI / 180); if (spegel) c.scale(-1, 1); c.drawImage(f.buf.F, 0, 0, W, Hh, -(FOT[0] - 280) * k - pad, -FOT[1] * k - pad, W, Hh); c.restore(); };
-const RITARE = { dinon: hjalte, mamma: docka('mamma'), s1: docka('s1'), s2: docka('s2'), s3: docka('s3'), tri: docka('tri') };
+const fam = n => (c, ...a) => hjalte(c, ...a, FAM[n]);
+const RITARE = { dinon: hjalte, mamma: fam('mamma'), s1: fam('s1'), s3: fam('s3'), tri: docka('tri') };
 const [FB, RB, EB, MB] = [0, 1, 2, 3].map(() => duk(CV.width, CV.height)), [fb, rb, eb, mb] = [FB, RB, EB, MB].map(c => c.getContext('2d'));
 const KORN = (() => { const c = duk(256, 256), x = c.getContext('2d'); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;   // kritkorn: korta sneda streck, samma varje gång
   x.lineCap = 'round'; for (let i = 0; i < 2600; i++) { const a = r() * 256, b = r() * 256, l = 1 + 5 * r() * r(); x.strokeStyle = `rgba(0,0,0,${0.25 + 0.75 * r()})`; x.lineWidth = 0.7 + 1.1 * r(); x.beginPath(); x.moveTo(a, b); x.lineTo(a + l, b - l * 0.7); x.stroke(); }
@@ -202,7 +202,7 @@ function karta(o, T) {
 // =============================================================================================================================
 // RADERNA. Varje funktion ger { cam, fig: [{ id, f, x, y, h, spegel, d, pose }], … } u sekunder in i raden.
 // =============================================================================================================================
-const F0 = { mamma: 1250, s1: 940, s2: 765, s3: 590, dinon: 330 };   // där familjen stannar (rad 03–07)
+const F0 = { mamma: 1230, s1: 900, s3: 620, dinon: 330 };   // där familjen stannar (rad 03–07)
 const E02 = START['02'] + D('02');
 const glid = a => a > 1 ? a - 0.5 : a * a / 2;   // gången saktar in mjukt innan de stannar
 function familj(Tg, o = {}) {   // familjen på väg (rad 01–02) eller stilla (rad 03–07)
@@ -210,7 +210,6 @@ function familj(Tg, o = {}) {   // familjen på väg (rad 01–02) eller stilla 
   return [
     { id: 'mamma', f: 'mamma', x: F0.mamma - back, spegel: true, d: -0.3, pose: { huvud: 4, ...(o.mamma || {}) } },
     { id: 's1', f: 's1', x: F0.s1 - back, spegel: true, d: -0.2, pose: { huvud: -14, ...(o.s1 || {}) } },
-    { id: 's2', f: 's2', x: F0.s2 - back, spegel: true, d: -0.1, pose: { huvud: -14, ...(o.s2 || {}) } },
     { id: 's3', f: 's3', x: F0.s3 - back, spegel: true, d: 0, pose: { huvud: -14, ...(o.s3 || {}) } },
     { id: 'dinon', f: 'dinon', x: F0.dinon - back, spegel: true, d: 0.1, pose: { huvud: 12, ...(o.dinon || {}) } },
   ];
@@ -221,25 +220,25 @@ const DX = 360, DX2 = 520, TX = 1000, TXS = 1300;   // dinons och triceratopsens
 const STENTOPP = n => G - 0.86 * STEN[n].h;
 const KAM41 = u => ({ x: kf(u, [[1.4, 3030], [7.5, 3100]]), y: 620, z: kf(u, [[1.4, 1.27], [7.5, 1.36]]) });
 // kameran (kameraplanen i lage.md): närbild på hjälten, halvnära i rad 13–14, detalj på triceratopsen, tvåbild med stenarna
-const NARA_D = { x: 290, y: 650, z: 3.76 }, HALV13 = { x: 378, y: 652, z: 1.96 }, TRI_D = { x: 1010, y: 640, z: 2.7 }, STEN_K = { x: 800, y: 660, z: 1.2 };
+const NARA_D = { x: 290, y: 600, z: 3.76 }, HALV13 = { x: 378, y: 652, z: 1.96 }, TRI_D = { x: 1010, y: 640, z: 2.7 }, STEN_K = { x: 800, y: 660, z: 1.2 };
 const ROW = {
   '01': u => ({ cam: { x: 760, y: kf(u, [[3.2, -1150], [8.7, 540]]), z: 1 }, titel: u, orm: 'lag', fig: familj(START['01'] + u) }),
   '02': u => ({ cam: { x: 760, y: 540, z: kf(u, [[0, 1], [D('02'), 1.05]]) }, blad: kf(u, [[0, 0], [1.4, 1]]), orm: 'lag', fig: familj(START['02'] + u) }),
-  '03': u => ({ cam: { x: kf(u, [[0, 760], [3.0, 850]]), y: kf(u, [[0, 560], [3.0, 589]]), z: kf(u, [[0, 1.05], [3.0, 1.22]]) }, orm: 'lag',
-    fig: familj(E02, { mamma: { huvud: kf(u, [[0.2, 4], [0.8, 12]]), mun: u > 0.5 ? 'glad' : 'le' }, s1: { huvud: kf(u, [[0.6, -14], [0.9, 6]]) }, s2: { huvud: kf(u, [[1.0, -14], [1.3, 6]]) }, s3: { huvud: kf(u, [[1.4, -14], [1.7, 6]]) } }) }),
-  '04': u => ({ cam: NARA_D, orm: 'lag', fig: familj(E02, { s1: { huvud: 4 }, s2: { huvud: 4 }, s3: { huvud: 4 },
+  '03': u => ({ cam: { x: kf(u, [[0, 760], [3.0, 880]]), y: kf(u, [[0, 560], [3.0, 600]]), z: kf(u, [[0, 1.05], [3.0, 1.12]]) }, orm: 'lag',
+    fig: familj(E02, { mamma: { huvud: kf(u, [[0.2, 4], [0.8, 12]]), mun: u > 0.5 ? 'glad' : 'le' }, s1: { huvud: kf(u, [[0.6, -14], [0.9, 6]]) }, s3: { huvud: kf(u, [[1.1, -14], [1.4, 6]]) } }) }),
+  '04': u => ({ cam: NARA_D, orm: 'lag', fig: familj(E02, { s1: { huvud: 4 }, s3: { huvud: 4 },
     dinon: { huvud: 6, mun: 'glad', vrid: hall(u, 0, 2.6, 0.3), nick: 0.5 * hall(u, 0, 0.9, 0.15), skutt: 18 * bump(u, 0.05, 0.4), svans: 10 * Math.sin(u * 9) * hall(u, 0, 1.2) } }) }),
-  '05': u => ({ cam: { x: 852, y: 589, z: kf(u, [[0, 1.14], [D('05'), 1.22]]) }, orm: 'lag', fig: familj(E02, { s1: { huvud: 4 }, s2: { huvud: 4 }, s3: { huvud: 4 },
+  '05': u => ({ cam: { x: 880, y: 600, z: kf(u, [[0, 1.1], [D('05'), 1.16]]) }, orm: 'lag', fig: familj(E02, { s1: { huvud: 4 }, s3: { huvud: 4 },
     dinon: { huvud: kf(u, [[0, 6], [0.15, 18], [0.9, 18], [1.2, 6]]), rop: hall(u, 0.22, 0.6, 0.08), stora: hall(u, 1.0, 2.6), skutt: 26 * bump(u, 2.6, 0.42), mun: u > 2.6 ? 'glad' : 'le' },
     mamma: { huvud: kf(u, [[0.8, 4], [1.0, 14], [2.4, 14], [2.7, 6]]), rop: hall(u, 1.05, 2.1, 0.1), mun: 'glad' } }) }),
   '06': u => ({ cam: NARA_D, orm: 'lag', fig: familj(E02, { dinon: { huvud: 10, mun: 'glad', nick: 0.45 * hall(u, 0.5, 2.2, 0.2) } }) }),
-  '07': u => ({ cam: { x: 852, y: 589, z: 1.22 }, orm: 'lag', troll: { x: kf(u, [[0, 1130], [1.1, 610]]), y: kf(u, [[0, 500], [1.1, 600]]) + 8 * Math.sin(u * 5), s: 1 },
+  '07': u => ({ cam: { x: 880, y: 600, z: 1.12 }, orm: 'lag', troll: { x: kf(u, [[0, 1130], [1.1, 610]]), y: kf(u, [[0, 500], [1.1, 600]]) + 8 * Math.sin(u * 5), s: 1 },
     fig: familj(E02, { dinon: { huvud: kf(u, [[0.6, 6], [1.0, 12]]), blick: [1, -0.3], stora: hall(u, 0.9, 9) } }) }),
   '08': u => { const fa = kf(u, [[0.3, 0], [D('08'), 940]]);
     return { cam: { x: kf(u, [[0, 760], [6, 640]]), y: 540, z: 1 }, orm: 'lag', troll: { x: kf(u, [[0, 330], [3.0, 120], [D('08'), 40]]), y: 560 + 30 * Math.sin(u * 2.4), s: 0.6, spegel: false },
       fig: [
         { id: 'mamma', f: 'mamma', x: F0.mamma + fa, spegel: true, d: -0.3, pose: { huvud: 4 } },
-        { id: 's1', f: 's1', x: F0.s1 + fa, spegel: true, d: -0.2, pose: { huvud: -14 } }, { id: 's2', f: 's2', x: F0.s2 + fa, spegel: true, d: -0.1, pose: { huvud: -14 } },
+        { id: 's1', f: 's1', x: F0.s1 + fa, spegel: true, d: -0.2, pose: { huvud: -14 } },
         { id: 's3', f: 's3', x: F0.s3 + fa, spegel: true, d: 0, pose: { huvud: -14 } },
         { id: 'dinon', f: 'dinon', x: kf(u, [[0.6, 330], [1.0, 305], [1.4, 305], [1.8, 280]]), spegel: false, d: 1,
           pose: { huvud: 14, skutt: 30 * bump(u, 0.6, 0.42) + 30 * bump(u, 1.4, 0.42), blick: [1, -0.6], mun: u > 3.1 ? 'glad' : 'le' } }] }; },
