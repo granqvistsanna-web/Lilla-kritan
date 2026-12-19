@@ -61,7 +61,7 @@ const FAMILJ = {
   syskon1: { k: 0.50, stegL: 30, huvud: [1.1, 1.1], hals: 0.72, kropp: 1.2, ben: -6, svans: [0.84, 1.1], oga: 1.08, kind: 0.8,
     farg: { hue: 44, hue2: 24, matt: 1.1, matt2: 1.25, ljus: -0.1, ljus2: 0.12, mage: { hue: 46, matt: 0.8, ljus: 0.05 } } },
   // syskon 2, den långa blå: avlångt lägre huvud, lång hals, smal kropp, längre ben och lång smal svans
-  syskon2: { k: 0.50, stegL: 38, huvud: [1.08, 0.87], hals: 1.28, kropp: 0.8, ben: 16, svans: [1.3, 0.8], oga: 0.94, kind: 0.5,
+  syskon2: { k: 0.50, stegL: 38, huvud: [1.08, 0.87], hals: 1.28, kropp: 0.8, ben: 16, svans: [1.3, 0.8], oga: 0.94, kind: 0.5, tand: 1.7, kindFarg: [255, 128, 118, 0.8], lar: { x: 760, y: 534, rx: 58, ry: 40, v: -14, ton: true, fot: { fram: 135, bak: 14, h: 46, r: [0.55, 0.5, 0.2, 0.5] } },
     farg: { hue: 190, hue2: 205, matt: 0.72, matt2: 0.9, ljus: -0.04, ljus2: 0, mage: { hue: 48, matt: 0.6, ljus: 0.05 } } },
   // mamma: 1,6 gånger hjälten, litet avlångt huvud på lång hals, långa ben, lång svans, ögonfransar
   mamma:  { k: 0.80, stegL: 40, huvud: [0.8, 0.74], hals: 1.32, kropp: 0.95, ben: 26, svans: [1.25, 0.95], oga: 1.1, fransar: 1, utanKind: true,   // inga rosa kinder på mamma, inte heller när hon skrattar (Sanna 19/12)
@@ -302,12 +302,14 @@ async function ladda(mapp = '', form = {}) {
           c.beginPath(); c.moveTo(sx - nx * w, sy - ny * w); c.quadraticCurveTo(sx + dx * L * 0.55 - nx * w * 0.6, sy + dy * L * 0.55 - ny * w * 0.6 - L * 0.12, ex2, ey2);
           c.quadraticCurveTo(sx + dx * L * 0.5 + nx * w * 0.6, sy + dy * L * 0.5 + ny * w * 0.6 - L * 0.04, sx + nx * w, sy + ny * w); c.closePath(); c.fill(); } }
     });
-    if (kind > 0.02) { c.fillStyle = `rgba(232,110,130,${0.35 * kind})`; for (const [x, y, r] of [[OGA[1][0] - 45 * ansS, OGA[1][1] + 40 * ansS, 15 * ansS], [OGA[0][0] - 41 * ansS, OGA[0][1] + 57 * ansS, 9 * ansS]]) { c.beginPath(); c.ellipse(x, y, r, r * 0.6, 0, 0, 2 * PI); c.fill(); } }
+    // fm.kindFarg [r,g,b,a]: egen kindfärg (den blå: varmare, annars grå på blått, 19/12), annars som förut
+    if (kind > 0.02) { c.fillStyle = fm.kindFarg ? `rgba(${fm.kindFarg[0]},${fm.kindFarg[1]},${fm.kindFarg[2]},${fm.kindFarg[3] * kind})` : `rgba(232,110,130,${0.35 * kind})`; for (const [x, y, r] of [[OGA[1][0] - 45 * ansS, OGA[1][1] + 40 * ansS, 15 * ansS], [OGA[0][0] - 41 * ansS, OGA[0][1] + 57 * ansS, 9 * ansS]]) { c.beginPath(); c.ellipse(x, y, r, r * 0.6, 0, 0, 2 * PI); c.fill(); } }
     c.fillStyle = C.nos; for (const [x, y] of NOS) { c.beginPath(); c.ellipse(x, y, 3.6, 2.8, 0.2, 0, 2 * PI); c.fill(); }
     c.strokeStyle = C.linje; c.lineWidth = 3.4 * Math.min(1, 0.4 + 0.6 * ansS); c.lineCap = 'round'; c.lineJoin = 'round';
     const [mx, my] = MUNM, mun = st.rop > 0.05 ? 'rop' : st.skratt > 0.05 ? 'skratt' : st.mun > 0.05 ? 'tugga' : u.mun;
     // tänder (Sanna 19/12: "add some visable teeth"): två små runda krämvita tänder som hänger under leendet / i överkanten av en öppen mun
-    const tand = (x, y, w, h) => { c.save(); c.fillStyle = '#FFF8EC'; c.strokeStyle = C.linje; c.lineWidth = 1.3; c.beginPath(); c.moveTo(x - w / 2, y);
+    // fm.tand: tändernas storlek (den blå 1,7, Sanna 19/12: "make teeth more visable"), annars som förut
+    const tand = (x, y, w, h) => { const tk = fm.tand || 1; w *= tk; h *= tk; c.save(); c.fillStyle = '#FFF8EC'; c.strokeStyle = C.linje; c.lineWidth = 1.3; c.beginPath(); c.moveTo(x - w / 2, y);
       c.lineTo(x - w / 2, y + h - w / 2); c.quadraticCurveTo(x - w / 2, y + h, x, y + h); c.quadraticCurveTo(x + w / 2, y + h, x + w / 2, y + h - w / 2); c.lineTo(x + w / 2, y); c.fill(); c.stroke(); c.restore(); };
     if (mun === 'smil') { const q = t => [0, 1].map(i => (1 - t) ** 2 * MUN[0][i] + 2 * (1 - t) * t * MUN[1][i] + t * t * MUN[2][i]);
       for (const tt of [0.36, 0.6]) { const [x, y] = q(tt); tand(x, y - 0.5, 7 * ansS + 1.5, 7.5 * ansS + 1.5); }
@@ -358,11 +360,11 @@ async function ladda(mapp = '', form = {}) {
     // sittande bakben (st.vik 0–1), helt i kod: låret (rund ellips på baken, följer kroppens vinkel) och foten (avlång, platt på marken
     // framför låret, tårna framåt) blir en form med en ytterkontur, fylld med benlagrets målade yta, och kräm-tånaglar som på de målade fötterna.
     if (st.vik > 0.01) { f.save(); f.globalAlpha = Math.min(1, st.vik * 5); f.setTransform(PM);   // låret växer fram ur baken och foten glider fram, i stället för att tonas in
-      const vk = st.vik, LAR = { ...LAR0, rx: LAR0.rx * (0.5 + 0.5 * vk), ry: LAR0.ry * (0.5 + 0.5 * vk), fot: { ...LAR0.fot, fram: LAR0.fot.fram * (0.35 + 0.65 * vk), h: LAR0.fot.h * (0.6 + 0.4 * vk) } };
+      const L0 = fm.lar ? { ...LAR0, ...fm.lar } : LAR0, vk = st.vik, LAR = { ...L0, rx: L0.rx * (0.5 + 0.5 * vk), ry: L0.ry * (0.5 + 0.5 * vk), fot: { ...L0.fot, fram: L0.fot.fram * (0.35 + 0.65 * vk), h: L0.fot.h * (0.6 + 0.4 * vk) } };   // fm.lar: figurens eget lår (läge, storlek, ton = glansen i figurens färg), annars hjältens
       const [lx, ly] = pt(g.Mk, LAR.x, LAR.y), [ax, ay] = pt(g.Mb, 0, 0), [bx, by] = pt(g.Mb, 1, 0), kv = Math.atan2(by - ay, bx - ax) + rad(LAR.v);
       const mark = BEN.NB.mark, F = LAR.fot, fx0 = lx - F.fram, fx1 = lx + F.bak, fy0 = mark - F.h;
       const lar = new Path2D(); lar.ellipse(lx, ly, LAR.rx, LAR.ry, kv, 0, 2 * PI);
-      const fot = new Path2D(); fot.roundRect(fx0, fy0, fx1 - fx0, F.h, [F.h * 0.55, 8, 4, F.h * 0.5]);
+      const fot = new Path2D(); fot.roundRect(fx0, fy0, fx1 - fx0, F.h, F.r ? F.r.map(r => r * F.h) : [F.h * 0.55, 8, 4, F.h * 0.5]);   // F.r: hörnen i fothöjder (fm.lar.fot)
       const ytt = new Path2D(); ytt.addPath(fot); ytt.addPath(lar);
       sk(true); f.fillStyle = C.lar; f.fill(fot); f.fill(lar); sk(false);
       f.strokeStyle = C.kontur; f.lineJoin = 'round'; f.lineCap = 'round'; f.lineWidth = 8; f.stroke(fot); f.stroke(lar);   // ytterkontur 4 px
@@ -375,7 +377,8 @@ async function ladda(mapp = '', form = {}) {
       // låret ovanpå foten: fyll igen och rita lårets kontur (bara framkant och ovansida syns mot foten och kroppen)
       f.save(); f.clip(lar); f.drawImage(B['ben-nara-bak'], ...LAR.yta, lx - LAR.rx, ly - LAR.ry, 2 * LAR.rx, 2 * LAR.ry);
       const gr = f.createRadialGradient(lx - LAR.rx * 0.3, ly - LAR.ry * 0.4, 6, lx, ly, LAR.rx * 1.1);
-      gr.addColorStop(0, 'rgba(255,190,200,0.35)'); gr.addColorStop(0.6, 'rgba(255,190,200,0)'); gr.addColorStop(0.85, 'rgba(150,50,75,0)'); gr.addColorStop(1, 'rgba(150,50,75,0.22)');
+      const gt = (r, g, b, a) => L0.ton ? rgbTxt(ton, r, g, b, a) : `rgba(${r},${g},${b},${a})`;
+      gr.addColorStop(0, gt(255, 190, 200, 0.35)); gr.addColorStop(0.6, gt(255, 190, 200, 0)); gr.addColorStop(0.85, gt(150, 50, 75, 0)); gr.addColorStop(1, gt(150, 50, 75, 0.22));
       f.fillStyle = gr; f.fill(lar); f.restore();
       f.lineWidth = 4; f.beginPath(); f.ellipse(lx, ly, LAR.rx, LAR.ry, kv, rad(LAR.bage[0]), rad(LAR.bage[1])); f.stroke();
       f.restore(); }

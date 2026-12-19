@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#dfe9d3">
+<svg width="0" height="0" style="position:absolute"><filter id="boil"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1"/><feDisplacementMap id="disp" in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<canvas id="c" width="1600" height="900" style="filter:url(#boil)"></canvas>
+<script src="../../dino-docka.js"></script><script>
+// Provsida för den blå (syskon-2) ensam, stor: ?ark = alla poser i ett rutnät, annars gångfilmen (står, går, stannar, står).
+// node prov.mjs ark | film | still <t …>
+const D = DinoDocka, PI = Math.PI, q = new URLSearchParams(location.search), MARK = 820;
+const POSER = [['sta', 1.4], ['ga', 0.3], ['ga', 0.75], ['springa', 0.4], ['hoppa', 1.0], ['fnissa', 0.9], ['sitta', 2.6], ['plocka', 1.2], ['ata', 0.6], ['gomma', 1.5], ['sova', 5], ['tvaBen', 2.0]];
+const G0 = 1.2, G1 = 4.6, LANGD = 6.5, V = 34 / 0.6 / 0.95 * 0.5, F = D.FAMILJ.syskon2;
+const gang = t => D.ss(G0, G0 + 0.4, t) * (1 - D.ss(G1 - 0.4, G1, t));
+const gatt = t => { let s = 0; for (let u = 0; u < t; u += 1 / 120) s += gang(u) / 120; return s; };
+var d;
+function mark(c, y0, w) { c.fillStyle = '#a9c79a'; c.fillRect(0, y0, w, 1000); }
+function rita(t) {
+  const c = document.getElementById('c').getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0);
+  document.getElementById('brus').setAttribute('seed', 1 + Math.floor(t * 6));
+  c.fillStyle = '#dfe9d3'; c.fillRect(0, 0, 1600, 900);
+  if (q.has('stor')) {   // en pose stor: ?stor=sitta&t=2.6
+    const tt = +(q.get('t') || 0); c.fillStyle = '#a9c79a'; c.fillRect(0, MARK, 1600, 100);
+    c.save(); c.translate(860, MARK); c.scale(1.25, 1.25); c.translate(-660, -676); d.rita(c, D.pose(q.get('stor'), tt), { t: tt }); c.restore(); return; }
+  if (q.has('ark')) {   // 4 × 3 rutor
+    for (let i = 0; i < POSER.length; i++) { const [n, tt] = POSER[i], cx = (i % 4) * 400, cy = Math.floor(i / 4) * 300, k = 0.36;
+      c.save(); c.beginPath(); c.rect(cx, cy, 400, 300); c.clip(); c.fillStyle = '#a9c79a'; c.fillRect(cx, cy + 262, 400, 40);
+      c.translate(cx + 200, cy + 262); c.scale(k, k); c.translate(-660, -676); d.rita(c, D.pose(n, tt), { t: tt }); c.restore();
+      c.font = '600 20px system-ui'; c.fillStyle = 'rgba(60,70,55,0.85)'; c.fillText(n + ' ' + tt, cx + 10, cy + 26); }
+    return; }
+  // gångfilmen: kameran följer, figuren stor
+  const tempo = V * 0.6 / (F.stegL * F.k), g = gang(t), k = 1.05, x0 = gatt(t) * V * 2 * k * 0;
+  const st = { ...D.pose('sta', t), gang: g, tempo, stegL: F.stegL, fas: gatt(t) * tempo };
+  st.svans += 3 * g * Math.sin(2 * PI * st.fas);
+  c.fillStyle = '#a9c79a'; c.fillRect(0, MARK, 1600, 100); c.fillStyle = '#93b886';
+  const sx = (gatt(t) * V * 2 * k) % 180;   // marken rullar förbi
+  for (let x = -180; x < 1800; x += 180) { c.beginPath(); c.ellipse(x - sx, 850, 14, 4, 0, 0, 2 * PI); c.fill(); c.beginPath(); c.ellipse(x + 90 - sx, 885, 12, 4, 0, 0, 2 * PI); c.fill(); }
+  c.save(); c.translate(820, MARK); c.scale(k, k); c.translate(-660, -676); d.rita(c, st, { t }); c.restore();
+}
+(async () => {
+  d = await D.ladda('../../', q.has('kod') ? F : { ...F, lager: './' });
+  window.rita = rita; window.LANGD = LANGD; window.klar = true;
+  if (!q.has('render')) { if (q.has('ark')) return rita(0); const s = performance.now(); (function f() { rita(((performance.now() - s) / 1000) % LANGD); requestAnimationFrame(f); })(); }
+})();
+</script>
