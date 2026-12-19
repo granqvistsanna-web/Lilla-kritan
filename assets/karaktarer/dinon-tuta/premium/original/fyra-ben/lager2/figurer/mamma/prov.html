@@ -17,7 +17,7 @@ function ark() { const c = document.getElementById('c'); c.width = KOL * CW; c.h
     figur(x, { ...D.pose(p, t), t }, cx + CW / 2 - 50, cy + CH - 50, 0.45, t);
     x.font = '600 24px system-ui'; x.fillStyle = 'rgba(50,60,45,0.85)'; x.fillText(namn, cx + 14, cy + 32); }); }
 // gångfilm: står 0–1,2, går 1,2–5,2 (in och ut mjukt), står och ler 5,2–7
-const G0 = 1.2, G1 = 5.2, LANGD = 7, F = D.FAMILJ.mamma, V = 34 / 0.6 / 0.95 * 0.5, K = 0.62, MARK = 660;
+const G0 = 1.2, G1 = 5.2, LANGD = 7, FIG = q.get('fig') || 'mamma', F = D.FAMILJ[FIG], V = 34 / 0.6 / 0.95 * 0.5, K = 0.62, MARK = 660;
 const gang = t => D.ss(G0, G0 + 0.4, t) * (1 - D.ss(G1 - 0.4, G1, t));
 const gatt = t => { let s = 0; for (let u = 0; u < t; u += 1 / 120) s += gang(u) / 120; return s; };
 function rita(t) { const c = document.getElementById('c').getContext('2d'); document.getElementById('brus').setAttribute('seed', 1 + Math.floor(t * 6));
@@ -32,7 +32,9 @@ function nara() { const c = document.getElementById('c'); c.width = 1800; c.heig
 function uttryck() { const L = ['lugn', 'varm', 'glad', 'blinka', 'pussa', 'kawaii', 'stolt', 'forvanad', 'imponerad', 'orolig', 'ledsen', 'radd', 'somnig'], c = document.getElementById('c'), CW2 = 420, CH2 = 360;
   c.width = 5 * CW2; c.height = Math.ceil(L.length / 5) * CH2; c.style.filter = 'none'; const x = c.getContext('2d'); x.fillStyle = '#dfe9d3'; x.fillRect(0, 0, c.width, c.height);
   L.forEach((u, i) => { const cx = (i % 5) * CW2, cy = Math.floor(i / 5) * CH2; x.save(); x.beginPath(); x.rect(cx, cy, CW2, CH2); x.clip();
-    x.translate(cx - 120, cy + 60); d.rita(x, { ...D.pose('sta', 1.4), t: 1, uttryck: u, blund: 0 }, { t: 1, markskugga: false }); x.restore();
+    const st = { ...D.pose('sta', 1.4), t: 1, uttryck: u, blund: 0 }, [mx, my] = d.rita(document.createElement('canvas').getContext('2d'), st, { t: 1 }).mun;   // munnen på samma ställe i varje ruta, för alla figurer
+    x.translate(cx + 150 - mx, cy + 250 - my); d.rita(x, st, { t: 1, markskugga: false }); x.restore();
     x.font = '600 24px system-ui'; x.fillStyle = 'rgba(50,60,45,0.85)'; x.fillText(u, cx + 12, cy + 30); }); }
-(async () => { d = q.has('hjalte') ? await D.ladda('../../') : await D.ladda('../../', { ...F, lager: './' }); window.rita = rita; window.LANGD = LANGD; window.klar = true; if (q.has('ark')) ark(); if (q.has('nara')) nara(); if (q.has('uttryck')) uttryck(); })();
+(async () => { if (q.has('hf')) D.FAMILJ[FIG].huvudFlytt = q.get('hf').split(',').map(Number);   // prova huvudets läge: ?hf=-60,0
+  d = q.has('hjalte') ? await D.ladda('../../') : await D.ladda('../../', { ...F, lager: FIG === 'mamma' ? './' : '../' + FIG.replace(/(\d)$/, '-$1') + '/' }); window.rita = rita; window.LANGD = LANGD; window.klar = true; if (q.has('ark')) ark(); if (q.has('nara')) nara(); if (q.has('uttryck')) uttryck(); })();
 </script>

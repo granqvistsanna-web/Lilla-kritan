@@ -33,11 +33,14 @@
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
 import { $, scenen, kortmotor, ljuset, DAGSLJUS, figurKort, VB } from '/produktion/three-rum/popupbok/uppslag.js';
-import { skogen, byggFagel } from '/avsnitt/102-tittut-i-skogen/storyboard/skog.js';
+import { skogen, byggFagel, GRON } from '/avsnitt/102-tittut-i-skogen/storyboard/skog.js';
+import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
+import { SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 const { scen, cam } = scenen(), { kort } = kortmotor(scen, null, { kskugga: ['38,58,30', 0.34, 0.2], mjuk: true });
 ljuset(scen, DAGSLJUS); const moln = scen.getObjectByName('molnskugga'); if (moln) moln.visible = false;
 const SKOG = await skogen(scen, kort);
 const FAGEL = await byggFagel(scen); FAGEL.G.visible = false;   // Rust visar och flyttar den
+const TITEL = await titeln(scen, 'Tittut i skogen', 0.3, GRON.stor, 3); TITEL.G.position.set(0.1, SIDA + 2.68, 1.6);   // som scen.js; noden heter titel, bokstäverna är dess barn (Rust låter dem växa fram)
 // lammets kort som i storyboarden (scen.js), bara för kontaktskuggan: Rust ritar lammet på ett eget kort (kritan::ludde)
 VB.x = -420; VB.w = 1864; VB.y = -560; VB.h = 1860;
 const L = await v2rigg('lammet-ludde'), G = L.figur(512, L.FOTTER, 1, $('figurer'));

@@ -15,6 +15,10 @@ Animatiken (grind 5) är godkänd (Sanna 2026-12-19) och stannar i three.js (`st
 4. ✅ Rörelserna mellan raderna (`rorelser.rs`): lammet glider, skuttar, går och smyger från förra radens slut, fågeln flyger och hoppar,
    träden vickar på pop och pip, ljuden styr fniss och nickar, rad 01 åker ner i rad 02:s kranåkning utan att stanna.
    Himlen har en svag lodrät övergång (Sanna 19/12), skog.js HIMMEL_GRAD och `ram` i video.rs.
-5. Regnet, paraplyet, regnbågen (kritan ritar bågen), titeln, räknesiffrorna, glimtarna, kritringen i slutet.
+5. ✅ Regnet, paraplyet, regnbågen, titeln, siffrorna, glimtarna och kritringen (`ovan.rs`): regnet faller och är torrt under
+   paraplyets duk (`ludde::sak_punkt`), droppen landar på nosen i rad 14, kritan ritar konturen med spetsen i linjens ände (rad 16),
+   paraplyet fylls inifrån (`Sak::fyll`, rad 17), kritan ritar regnbågen band för band (under 3D-bilden, så den syns bara i himlen),
+   siffrorna 1–3 som klistermärken och glimtar på de räknade träden (rad 09), titeln (exporterad med skogen, bokstäverna växer fram),
+   kritringen runt lammets ansikte (rad 31, `bild::kritiris`).
 6. Ljudet ur raderna (Malin, effekter, skogsljud), gradering passad mot storyboarden (`prov/passa.py`).
 7. QA: `--kontroll`-motsvarigheten, täta bilder runt varje kontakt, molnrender.
