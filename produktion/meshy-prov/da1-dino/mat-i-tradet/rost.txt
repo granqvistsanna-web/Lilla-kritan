@@ -1,16 +1,24 @@
 01-hej-dinon  [happy] Där är dinon! Hej, dinon!
-02-dar-ar-mamma  [warm] Och där är mamma. Mamma äter blad.
-03-pratar  [warm] Dinon säger hej till mamma. Och mamma svarar!
-04-titta-frukt  [curious] Titta! Vad hänger i trädet?
-05-en-frukt  [happy] En frukt!
-06-for-hogt  [warm] Oj. För högt.
-07-nar-inte  [warm] Nej. Dinon når inte.
-08-lite-ledsen  [warm] Åh. Dinon blir lite ledsen.
-09-mamma-trostar  [warm] Mamma tröstar dinon.
-10-ritar-nagot  [curious] Kritan ritar något runt. Vad blir det?
-11-en-sten  [happy] En sten!
-12-tack-kritan  [happy] Tack, kritan!
-13-nu-nar-dinon  [happy] Nu når dinon!
-14-mums  [happy] Mums! Dinon äter frukten.
-15-ater-tillsammans  [warm] Mamma och dinon äter tillsammans.
-16-hej-da  [warm] Hej då, dinon! Hej då, mamma!
+02-ater-blad  [happy] Dinon äter gröna blad.
+03-brontosaurus  [happy] Dinon är en brontosaurus!
+04-bara-vaxter  [warm] En brontosaurus äter bara växter.
+05-var-ar-mamma  [curious] Var är mamma?
+06-mamma-svarar  [happy] Hör du? Mamma svarar!
+07-dar-ar-mamma  [warm] Där är mamma. Mamma äter blad.
+08-titta-frukt  [curious] Titta! Vad hänger i trädet?
+09-en-frukt  [happy] En frukt!
+10-mamma-nar-hogt  [happy] Mamma når högt upp. Hon har en lång, lång hals!
+11-stor-och-liten  [warm] Mamma är stor. Dinon är liten.
+12-kan-dinon-ocksa  [curious] Kan dinon också nå?
+13-for-hogt  [warm] Oj. För högt.
+14-nar-inte  [warm] Nej. Dinon når inte.
+15-lite-ledsen  [warm] Åh. Dinon blir lite ledsen.
+16-mamma-trostar  [warm] Mamma tröstar dinon.
+17-ritar-nagot  [curious] Kritan ritar något runt. Vad blir det?
+18-en-sten  [happy] En sten!
+19-tack-kritan  [happy] Tack, kritan!
+20-nu-nar-dinon  [happy] Nu når dinon!
+21-mums  [happy] Mums! Dinon äter frukten.
+22-ater-tillsammans  [warm] Mamma och dinon äter tillsammans.
+23-en-dag  [warm] En dag blir dinon lika stor som mamma. Då äter dinon också från träden!
+24-hej-da  [warm] Hej då, dinon! Hej då, mamma!
