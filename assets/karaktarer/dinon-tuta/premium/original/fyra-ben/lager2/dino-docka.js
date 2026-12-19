@@ -56,13 +56,13 @@ const FORM0 = { huvud: [1, 1], hals: 1, kropp: 1, ben: 0, svans: [1, 1], oga: 1,
 // Familjen i DA-1 (Sanna 2026-12-19: två syskon lika stora som hjälten, olika färg och form; mamma vuxnare, samma rigg).
 // k = storlek i scenen mot lagren (hjälten 0,5), stegL/tempo = gången (alla går lika fort, mamma med långa lugna steg).
 const FAMILJ = {
-  dinon:  { k: 0.50, stegL: 34 },
+  dinon:  { k: 0.50, stegL: 34, mjukSvans: 40 },
   // syskon 1, den runda gula: stort runt huvud, kort hals, tjock kropp, kort svans, rosiga kinder
   syskon1: { k: 0.50, stegL: 30, halsBoj: 0.4, utanTander: true, utanKind: true,   // inga tänder och inga kinder (Sanna 19/12)
     lar: { x: 792, y: 512, rx: 70, ry: 56, bage: [165, 305], kontur: 'rgb(196,128,52)', glans: '255,244,200', skugga: '175,105,35' }, huvud: [1.1, 1.1], hals: 0.72, kropp: 1.2, ben: -6, svans: [0.84, 1.1], oga: 1.08, kind: 0.8,
     farg: { hue: 44, hue2: 24, matt: 1.1, matt2: 1.25, ljus: -0.1, ljus2: 0.12, mage: { hue: 46, matt: 0.8, ljus: 0.05 } } },
   // syskon 2, den långa blå: avlångt lägre huvud, lång hals, smal kropp, längre ben och lång smal svans
-  syskon2: { k: 0.50, stegL: 38, huvud: [1.08, 0.87], hals: 1.28, kropp: 0.8, ben: 16, svans: [1.3, 0.8], oga: 0.94, kind: 0.5,
+  syskon2: { k: 0.50, stegL: 38, mjukSvans: 40, huvud: [1.08, 0.87], hals: 1.28, kropp: 0.8, ben: 16, svans: [1.3, 0.8], oga: 0.94, kind: 0.5,
     farg: { hue: 190, hue2: 205, matt: 0.72, matt2: 0.9, ljus: -0.04, ljus2: 0, mage: { hue: 48, matt: 0.6, ljus: 0.05 } } },
   // mamma: 1,6 gånger hjälten, litet avlångt huvud på lång hals, långa ben, lång svans, ögonfransar
   mamma:  { k: 0.80, stegL: 40, huvud: [0.8, 0.74], hals: 1.32, kropp: 0.95, ben: 26, svans: [1.25, 0.95], oga: 1.1, fransar: 1, utanKind: true,   // inga rosa kinder på mamma, inte heller när hon skrattar (Sanna 19/12)
@@ -247,8 +247,8 @@ async function ladda(mapp = '', form = {}) {
   const VRID = B['huvud-vriden'] && MATT && MATT.VRID ? { ...MATT.VRID, MUNM: [MATT.VRID.MUNP[0] + 1, MATT.VRID.MUNP[1] - 2], ansS } : null;
   const C = { linje: rgbTxt(ton, 110, 40, 55), bryn: rgbTxt(ton, 150, 55, 75), nos: rgbTxt(ton, 150, 50, 70, 0.75), skugga: rgbTxt(ton, 120, 35, 55, 0.32),
     kontur: rgbTxt(ton, 155, 63, 84), lar: rgbTxt(ton, 240, 134, 150), larSkugga: rgbTxt(ton, 150, 50, 75, 0.18) };
-  const F = document.createElement('canvas'), R = document.createElement('canvas'), Mk = document.createElement('canvas');
-  for (const c of [F, R, Mk]) { c.width = W; c.height = H + TAK; }   // TAK px luft ovanför bilden: ett hopp klipps inte i buffertarna
+  const F = document.createElement('canvas'), R = document.createElement('canvas'), Mk = document.createElement('canvas'), O = document.createElement('canvas'), Q = document.createElement('canvas');
+  for (const c of [F, R, Mk, O, Q]) { c.width = W; c.height = H + TAK; }   // TAK px luft ovanför bilden: ett hopp klipps inte i buffertarna
   const PM = new DOMMatrix([1, 0, 0, 1, 0, TAK]), T = m => PM.multiply(m);
   // geometri: alla matriser, benens glidning och lyftet ur marken
   function geometri(st) {
@@ -355,6 +355,17 @@ async function ladda(mapp = '', form = {}) {
     sk(true); benR('NF', 'ben-nara-fram'); benR('NB', 'ben-nara-bak');
     // kroppen utan halsen ovanför basen; HALS.kxTopp (bara figurer med det i matt.json, syskon-1): kx-remsan bort ovanför ryggen, där den annars syns som streck
     med(g.Mk, () => { const p = new Path2D(); p.rect(-W, -H - TAK, 3 * W, 3 * H + TAK); p.rect(HALS.x0, 0, HALS.kx - HALS.x0, HALS.klipp); if (HALS.kxTopp) p.rect(HALS.kx, 0, HALS.x1 + 4 - HALS.kx, HALS.kxTopp); f.clip(p, 'evenodd'); f.drawImage(B.kropp, 0, 0); });
+    // mjuk svansrot (fm.mjukSvans = bredd px; hjälten och den blå, Sanna 19/12 "soften edge against tail"): svansen läggs en gång till över kroppens
+    // bakkant, tonad från genomskinlig (bredden in i kroppen) till hel halvvägs till kanten, så att kroppens kontur bleknar in mot svansen i stället för att skära
+    if (fm.mjukSvans) { sk(false); const o = O.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H + TAK);
+      o.setTransform(T(g.Ms)); o.drawImage(B.svans, 0, 0);
+      // krymp kopian 7 px (svansens egen kontur och taggar följer inte med in i kroppen, bara ytan)
+      const q = Q.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, W, H + TAK); q.drawImage(O, 0, 0); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'destination-in';
+      for (let a = 0; a < 360; a += 30) o.drawImage(Q, 7 * Math.cos(rad(a)), 7 * Math.sin(rad(a)));
+      o.setTransform(T(g.Mk));
+      const kant = BAKX + 39, gr = o.createLinearGradient(kant - fm.mjukSvans, 0, kant - fm.mjukSvans / 2, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)');
+      o.fillStyle = gr; o.fillRect(-W, -H - TAK, 3 * W, 3 * H + 2 * TAK); o.globalCompositeOperation = 'source-over';
+      f.save(); f.setTransform(1, 0, 0, 1, 0, 0); f.drawImage(O, 0, 0); f.restore(); }
     // halsens remsor (överlappar 3 px så att inga glipor syns i böjen), ingen skugga mellan remsorna
     sk(false);
     // nacken (bara figurer med HALS.kxTopp, syskon-1): ryggen börjar högt uppe på halsen, så när halsen böjs framåt öppnar sig en glipa mellan
