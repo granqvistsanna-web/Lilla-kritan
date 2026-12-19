@@ -1,14 +1,6 @@
 {
- "at": 1797715336,
+ "at": 1797715342,
  "jobb": [
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1797707607,
-   "start": 1797707607,
-   "slut": 1797708001,
-   "kod": 0
-  },
   {
    "text": "prov.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/meshy-prov/da1-dino/fframes",
    "vad": "render",
    "koad": 1797715334,
-   "start": 1797715334
+   "start": 1797715334,
+   "slut": 1797715341,
+   "kod": 0
   }
  ]
 }
