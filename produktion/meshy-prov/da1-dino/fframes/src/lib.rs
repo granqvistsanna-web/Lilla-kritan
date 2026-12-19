@@ -28,7 +28,7 @@ const MUN_STORLEK: f32 = 0.72;
 /// gångens takt: ett helt steg (båda benparen) på 0,9 s, 0,42 m per sekund
 /// ett helt steg (båda benparen) på 1,1 s, benen svingar ±0,26 rad. Farten följer steget: en fot i stödfasen
 /// går bakåt 2·L·sin(SVING) på ett halvt steg (L ≈ 0,48, höft/axel till tå), så kroppen flyttas lika mycket framåt
-const STEG: f64 = 0.8;
+const STEG: f64 = 0.62;
 /// gångfart (enheter/s); ett steg per fot och STEG, så steglängden blir FART·STEG
 const FART: f64 = 0.4486;
 
@@ -120,7 +120,7 @@ impl Dino {
             let ut = mjuk(t / 0.6) * (1. - mjuk((t - (GANG - 0.8)) / 0.6));   // börjar och slutar mjukt
             let gaende = (t - 0.3).max(0.) * FART;
             pos.z = (-1.45 + gaende.min(FART * (GANG - 0.9))) as f32;
-            pos.y += (-0.03 * ut + 0.004 * ut * (4. * fas).cos()) as f32;   // lite nedsjunken i gången så benen når, en liten svikt per fotisättning
+            pos.y += (-0.006 * ut + 0.003 * ut * (4. * fas).cos()) as f32;   // lite nedsjunken i gången så benen når, en liten svikt per fotisättning
             vrid("hips", 0., 0.02 * ut * fas.sin(), 0.01 * ut * fas.sin());
             vrid("chest", 0., -0.015 * ut * fas.sin(), 0.);
             // mitt i gången tittar dinon mot kameran och nickar två gånger
@@ -175,8 +175,8 @@ impl Dino {
     /// lyfts sedan i en låg båge till nästa ställe. Benens vinklar räknas ur var foten ska vara (IK med två leder i benets plan, YZ).
     /// Ordningen är en vanlig fyrbent skrittgång: vänster bak, vänster fram, höger bak, höger fram.
     fn fotter(&self, sc: &mut Scene, t: f64, pos: Vec3) {
-        const STA: f64 = 0.65; // del av steget foten står på marken
-        const LYFT: f32 = 0.05;
+        const STA: f64 = 0.6; // del av steget foten står på marken
+        const LYFT: f32 = 0.025;
         let kropp_z = |t: f64| -1.45 + ((t - 0.3).max(0.) * FART).min(FART * (GANG - 0.9));
         // vinkel i benets plan, 0 = rakt ned; en vridning kring X med θ minskar den med θ
         let vinkel = |v: Vec3| v.z.atan2(-v.y);
@@ -201,10 +201,12 @@ impl Dino {
             let dist = d.length().clamp((l1 - l2).abs() + 1e-3, (l1 + l2) * 0.999);
             let alfa = ((l1 * l1 + dist * dist - l2 * l2) / (2. * l1 * dist)).clamp(-1., 1.).acos();
             let sida = (vinkel(k0 - h) - vinkel(t0 - h)).signum();   // knät böjs åt samma håll som i vila
-            let kv = vinkel(d) + sida * alfa;
+            // övre benet sitter djupt i kroppen och drar magen med sig, så det får vridas lite; knät gör resten
+            let grans = if del < STA { 0.35 } else { 0.3 };
+            let th1 = (-(vinkel(d) + sida * alfa - vinkel(k0 - h))).clamp(-grans, grans);
+            let kv = vinkel(k0 - h) - th1;
             let knae = h + vec3(0., -kv.cos(), kv.sin()) * l1;
-            let th1 = -(kv - vinkel(k0 - h));
-            let th2 = -(vinkel(mal - knae) - vinkel(t0 - k0)) - th1;
+            let th2 = (-(vinkel(mal - knae) - vinkel(t0 - k0)) - th1).clamp(-0.45, 0.6);   // framfoten sparkar inte bakåt
             sc[o].rotation = Quat::from_rotation_x(th1);
             sc[n].rotation = Quat::from_rotation_x(th2);
             sc[f].rotation = Quat::from_rotation_x(-(th1 + th2));   // foten platt mot marken

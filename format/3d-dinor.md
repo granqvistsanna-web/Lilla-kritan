@@ -57,10 +57,11 @@ SVG ovanpå 3D-bilden, ritat inuti dinons siluett (`<mask>` med maskbilden), pun
 
 ### Gången
 
-- **Fötterna står kvar** (`fotter()`): varje fot sätts ned på ett ställe och står där medan kroppen går över den, och lyfts sedan i en låg båge (0,05) till nästa ställe. Benvinklarna räknas ur var foten ska vara, med IK för två leder i benets plan. Foten hålls platt.
-- Fyrbent skritt i ordningen vänster bak, vänster fram, höger bak, höger fram. Varje fot står 65 % av steget.
-- `STEG 0.8`, `FART 0.4486`. Steglängden blir FART·STEG, så fötterna glider aldrig.
-- Kroppen sänks 0,03 under gången så att benen når, och får en liten svikt för varje fot som sätts ned.
+- **Fötterna står kvar** (`fotter()`): varje fot sätts ned på ett ställe och står där medan kroppen går över den, och lyfts sedan i en låg båge (0,025) till nästa ställe. Benvinklarna räknas ur var foten ska vara, med IK för två leder i benets plan. Foten hålls platt.
+- Fyrbent skritt i ordningen vänster bak, vänster fram, höger bak, höger fram. Varje fot står 60 % av steget.
+- `STEG 0.62`, `FART 0.4486`: korta, lugna leksakssteg. Steglängden blir FART·STEG, så fötterna glider aldrig.
+- **Magen får inte gunga:** de övre benbenen börjar djupt inne i kroppen och drar magens hud med sig. Därför får övre benet vridas högst ±0,35 (±0,3 i luften), knät gör resten, och knät begränsas till −0,45…0,6 så framfoten inte sparkar bakåt. Sänk inte kroppen mer än 0,006: Meshys ben är nästan raka i vila, och en sänkning på 3 cm vek knäna 60° (19/12).
+- En liten svikt för varje fot som sätts ned (0,003).
 - Sist lyfts eller sänks kroppen så att den lägsta tån står på marken (eller på en sten, som i Mat i trädet).
 - **Titta och nicka:** mitt i gången vrids hals och huvud mot kameran (−0,55 och −0,85), dinon blir glad och nickar två gånger.
 - Huvudet vrids 0,12 mot kameran i närbilder.
