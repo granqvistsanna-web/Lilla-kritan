@@ -1,5 +1,5 @@
 {
- "at": 1797677298,
+ "at": 1797677464,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1797676528,
    "start": 1797676528,
    "slut": 1797676650,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
-   "vad": "render",
-   "koad": 1797676543,
-   "start": 1797676544,
-   "slut": 1797676560,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
    "vad": "render",
    "koad": 1797677154,
-   "start": 1797677245
+   "start": 1797677245,
+   "slut": 1797677462,
+   "kod": 0
   },
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
@@ -146,7 +140,8 @@
   {
    "text": "produktion/da1-scenskiss/rendera.mjs",
    "vad": "render",
-   "koad": 1797677250
+   "koad": 1797677250,
+   "start": 1797677462
   },
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
