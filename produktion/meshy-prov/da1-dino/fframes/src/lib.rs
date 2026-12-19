@@ -288,21 +288,24 @@ impl Dino {
                 y.c = [y.c[0] + (o[0] - y.c[0]) * k, y.c[1] + (o[1] - y.c[1]) * k];
             }
         }
-        for (y, _) in &ytor {
-            if !y.synlig { continue; }
+        for (y, f) in &ytor {
+            // ögat tonas bort mjukt när det vänds bort, i stället för att poppa (bortre ögat på nosen när huvudet lyfts)
+            let tona = mjuk((*f + 0.22) / 0.3);
+            let mut oga: Vec<Svgr<'a>> = vec![];
+            if !y.synlig || tona < 0.02 { continue; }
             if min.glad > 0.5 {
                 let (a, b, c) = (y.pt(-1.0, -0.15), y.pt(0., 1.0), y.pt(1.0, -0.15));
                 let w = ((y.v[0].powi(2) + y.v[1].powi(2)).sqrt() * 0.42).max(2.);
                 let d = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", a[0], a[1], b[0], b[1], c[0], c[1]);
-                ut.push(fframes::svgr!(<path d={d} fill="none" stroke="#1D1416" stroke-width={w} stroke-linecap="round" />));
+                oga.push(fframes::svgr!(<path d={d} fill="none" stroke="#1D1416" stroke-width={w} stroke-linecap="round" />));
             } else {
                 let h = min.oppen.max(0.06);
                 let d = y.ellips(0., -(1. - h), 1., h);
-                ut.push(fframes::svgr!(<path d={d} fill="#24141A" />));
+                oga.push(fframes::svgr!(<path d={d} fill="#24141A" />));
                 // två glansprickar: en stor uppe mot ljuset, en liten nere på andra sidan
                 if h > 0.45 {
-                    let g = y.ellips(0.3, 0.38 - (1. - h), 0.33, 0.27); ut.push(fframes::svgr!(<path d={g} fill="#FFFFFF" />));
-                    let g2 = y.ellips(-0.32, -0.42 - (1. - h) * 0.5, 0.13, 0.11); ut.push(fframes::svgr!(<path d={g2} fill="#FFFFFF" opacity="0.8" />));
+                    let g = y.ellips(0.3, 0.38 - (1. - h), 0.33, 0.27); oga.push(fframes::svgr!(<path d={g} fill="#FFFFFF" />));
+                    let g2 = y.ellips(-0.32, -0.42 - (1. - h) * 0.5, 0.13, 0.11); oga.push(fframes::svgr!(<path d={g2} fill="#FFFFFF" opacity="0.8" />));
                 }
             }
             // ledsen: ett ögonbryn som lutar nedåt mot sidan, inre änden högre
@@ -314,8 +317,9 @@ impl Dino {
                 let (a, b) = (y.pt(-inre, 1.05 - 0.05 * min.ledsen), y.pt(inre, 1.05 + 0.55 * min.ledsen));
                 let w = ((y.v[0].powi(2) + y.v[1].powi(2)).sqrt() * 0.3).max(2.);
                 let d = format!("M{:.1},{:.1} L{:.1},{:.1}", a[0], a[1], b[0], b[1]);
-                ut.push(fframes::svgr!(<path d={d} fill="none" stroke="#1D1416" stroke-width={w} stroke-linecap="round" opacity={min.ledsen.min(1.)} />));
+                oga.push(fframes::svgr!(<path d={d} fill="none" stroke="#1D1416" stroke-width={w} stroke-linecap="round" opacity={min.ledsen.min(1.)} />));
             }
+            ut.push(fframes::svgr!(<g opacity={tona}>{oga}</g>));
         }
         ut.push(self.munnen(sc, cam, min));
         fframes::svgr!(<g>{ut}</g>)
