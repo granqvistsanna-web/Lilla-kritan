@@ -1,14 +1,6 @@
 {
- "at": 1797669368,
+ "at": 1797669409,
  "jobb": [
-  {
-   "text": "miniatyr-render.mjs",
-   "vad": "render",
-   "koad": 1797648977,
-   "start": 1797648977,
-   "slut": 1797648982,
-   "kod": 0
-  },
   {
    "text": "miniatyr-render.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "poser-render.mjs",
    "vad": "render",
    "koad": 1797669367,
-   "start": 1797669367
+   "start": 1797669367,
+   "slut": 1797669409,
+   "kod": 0
   }
  ]
 }
