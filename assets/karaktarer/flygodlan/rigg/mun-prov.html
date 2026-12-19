@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#7aa486"><canvas id="c" width="1600" height="900"></canvas>
+<script src="skrog.js"></script><script src="flygodla-docka.js"></script><script>
+// Munprov: näbben nära, munnen öppen 0, 0,25, 0,5, 0,75, 1 (överst) och uttrycken med öppen mun (nederst). ?render, window.rita(t).
+const { L, UTTRYCK } = FlygodlaDocka; let D; const c = document.getElementById('c').getContext('2d');
+function rita(t) { c.fillStyle = '#7aa486'; c.fillRect(0, 0, 1600, 900);
+  const rad1 = [0, 0.25, 0.5, 0.75, 1].map(k => L({ fall: 1, sta: 1, kake: k })), rad2 = ['jatteglad', 'forvanad', 'glad', 'lugn', 'kawaii'].map(n => ({ ...L({ fall: 1, sta: 1 }), ...UTTRYCK[n] }));
+  [rad1, rad2].forEach((rad, j) => rad.forEach((st, i) => { const s = 1.25, x = i * 320, y = j * 450;
+    c.save(); c.beginPath(); c.rect(x, y, 318, 448); c.clip(); c.translate(x + 160 - 330 * s, y + 225 - 490 * s); c.scale(s, s); D.rita(c, { ...st, t }, { kant: 10 }); c.restore(); })); }
+(async () => { D = await FlygodlaDocka.ladda('../'); window.rita = rita; window.klar = true; rita(0); })();
+</script>
