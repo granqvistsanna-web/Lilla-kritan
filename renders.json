@@ -1,14 +1,6 @@
 {
- "at": 1797722079,
+ "at": 1797722085,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/da1-triceratops",
-   "vad": "render",
-   "koad": 1797720247,
-   "start": 1797720247,
-   "slut": 1797720248,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/da1-triceratops",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797722077,
-   "start": 1797722077
+   "start": 1797722077,
+   "slut": 1797722085,
+   "kod": 0
   }
  ]
 }
