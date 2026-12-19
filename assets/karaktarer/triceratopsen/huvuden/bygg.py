@@ -67,7 +67,21 @@ for namn, v in VY.items():
             gradde = ndimage.binary_opening(gradde, iterations=2); lab, n = ndimage.label(gradde)
             if n: gradde = np.isin(lab, [i + 1 for i, s_ in enumerate(ndimage.sum(gradde, lab, range(1, n + 1))) if s_ > 400])
             hm = ndimage.binary_dilation(hullar(gradde) & ndimage.binary_dilation(gradde, iterations=4), iterations=1)   # hornets hölje men bara nära hornet, ingen krage mellan två horn & (a[..., 3] > 0)   # hela hornet med sin kontur, inte kritkornens fläckar
-            ho = a.copy(); ho[~hm] = [255, 255, 255, 0]; fh = R / f'cut/vy-{namn}-horn.png'; Image.fromarray(ho).save(fh)
+            # varje pannhorn flyttas så att foten sitter strax ovanför sitt öga (som framhuvudets), lutat mot nosen; bortre hornet lite mindre
+            lab, n = ndimage.label(hm); delar = sorted([lab == i + 1 for i in range(n) if (lab == i + 1).sum() > 600], key=lambda m: np.nonzero(m)[1].mean())
+            ogon = sorted(v['oga'], key=lambda o: o[0]); hp = v.get('horn_plats') or [[o[0], o[1] - 0.2] for o in ogon]
+            if len(hp) < len(delar): hp = hp + [[hp[-1][0] + 0.16, hp[-1][1] - 0.04]]
+            ho = np.zeros_like(a); ho[..., :3] = 255
+            for j, m in sorted(enumerate(delar), key=lambda t: -t[0] if v.get('bortre_forst') else t[0]):
+                ys, xs = np.nonzero(m); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+                bit_ = a[y0:y1, x0:x1].copy(); bit_[~m[y0:y1, x0:x1]] = [255, 255, 255, 0]
+                sk = 0.9 if j == (len(delar) - 1 if not v.get('spegel') else 0) and len(delar) > 1 else 1.0
+                im_ = Image.fromarray(bit_); im_ = im_.resize((round(im_.width * sk * v.get('hskala', 0.9)), round(im_.height * sk * v.get('hskala', 0.9))), Image.LANCZOS)
+                im_ = im_.rotate(v.get('hlut', 12), resample=Image.BICUBIC, expand=True)   # + = toppen mot nosen (vänster)
+                fx, fy = hx + hp[min(j, len(hp) - 1)][0] * hb.width, hy + hp[min(j, len(hp) - 1)][1] * hb.height
+                t = Image.fromarray(ho); t.alpha_composite(im_, (int(fx - im_.width / 2), int(fy - im_.height * 0.85))); ho = np.asarray(t).copy()
+            a = a.copy(); hm = ndimage.binary_dilation(hm, iterations=3) & (a[..., 3] > 0); a[hm] = [255, 255, 255, 0]   # hornen tas ur kragen (de sitter nu på huvudet)
+            fh = R / f'cut/vy-{namn}-horn.png'; Image.fromarray(ho).save(fh)
             subprocess.run([sys.executable, str(R.parent.parent.parent / 'verktyg/tunn_kant.py'), '4', str(fh)], check=True, capture_output=True)
         f = R / f'cut/vy-{namn}-{del_}.png'; Image.fromarray(a).save(f)
         subprocess.run([sys.executable, str(R.parent.parent.parent / 'verktyg/tunn_kant.py'), '4', str(f)], check=True, capture_output=True)
