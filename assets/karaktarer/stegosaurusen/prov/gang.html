@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>Stegosaurusen – gångprov</title>
+<!-- Stegosaurusens gångprov (2026-12-19), 18 s: går in, stannar, blir glad, betar av en buske (två bett, tugg), nickar, går vidare.
+     Dockan är ../stego-docka.js. Stegen räknas som i triceratopsens gang.html: diagonala par (NF + BB, BF + NB), en fot som bär står
+     still i världen och flyttas bara i luften, nästa steg tas när foten hamnat ett halvt steg bakom, ett ben som blev kvar bakom tar ett
+     litet rättningssteg när kroppen stått still. Kroppen sjunker när ett par landar (aldrig benen), huvudet följer efter 0,1 s.
+     Kanten och boilen som i DA-1:s iBild: tunn pappersvit kant 1,2 px + 0,5 % av höjden, line boil 2,5 px, ny brusbild 6 gånger/s.
+     window.render(t), LANGD, STALL(t) (läget, för kontroll.mjs), LAND (landningarna). ?nara=1: närbild på fötterna.
+     Serveras från repots rot: /assets/karaktarer/stegosaurusen/prov/gang.html -->
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="boil" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280">
+  <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../stego-docka.js"></script>
+<script>
+const PI = Math.PI, Q = new URLSearchParams(location.search), NARA = Q.has('nara');
+const kl = k => Math.min(1, Math.max(0, k)), mjuk = k => (k = kl(k), k * k * (3 - 2 * k)), mjukare = k => (k = kl(k), k * k * k * (k * (6 * k - 15) + 10));
+const { pose, blanda, POSER, FOT, HOJD, puls } = StegoDocka;
+const CV = document.getElementById('c'), X = CV.getContext('2d');
+const duk = () => { const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; return c; };
+const [FB, RB] = [duk(), duk()], fb = FB.getContext('2d'), rb = RB.getContext('2d');
+
+// ---------- mått ----------
+const MARKY = 900, H_ = 430, S = H_ / HOJD;            // marken i bild, figurens höjd i bild, skala
+const LANGD = 18, DT = 1 / 600;
+const V = 80, T = 1.15, BETA = 0.6, L = V * T;           // fart (riggens px/s), stegvarv, andel på marken, steglängd
+const SVING = (1 - BETA) * T, BAR = BETA * T, LYFT = 12, SANK = 3;
+const PAR = [['NF', 'BB'], ['BF', 'NB']];
+const GLAD = 4.4, BETA0 = 7.0, NICK = 12.2;               // rörelsernas start (glad 2,4 s, beta 5 s, nicka 1,8 s)
+
+// ---------- kroppens väg ----------
+const fart = t => V * ((1 - mjuk((t - 2.6) / 1.4)) + mjuk((t - 14.0) / 1.3));
+const N = Math.round((LANGD + 4) / DT), T0 = -3;
+const D = new Float64Array(N + 1), PF = new Float64Array(N + 1);   // sträckan och plattornas vågfas (frekvensen följer farten)
+for (let i = 1; i <= N; i++) { const t = T0 + (i - 0.5) * DT, v = fart(t) / V;
+  D[i] = D[i - 1] + fart(t) * DT; PF[i] = PF[i - 1] + (2 * PI / 3.2 * (1 - v) + 4 * PI / T * v) * DT; }
+const ix = t => Math.max(0, Math.min(N, Math.round((t - T0) / DT)));
+const d = t => D[ix(t)];
+const dStopp = d(9);
+
+// ---------- stegen (samma planerare som triceratopsen) ----------
+const FW = [new Float64Array(N + 1), new Float64Array(N + 1)], FL = [new Float64Array(N + 1), new Float64Array(N + 1)];
+const LAND = [];
+(() => {
+  const st = [{ W: d(T0) - L * BETA / 4, sv: null, ner: T0 }, { W: d(T0) + L * BETA / 4, sv: null, ner: T0 - T / 2 }];
+  for (let i = 0; i <= N; i++) {
+    const t = T0 + i * DT;
+    for (let p = 0; p < 2; p++) {
+      const a = st[p], o = st[1 - p];
+      if (a.sv) { if ((t - a.sv.t0) / a.sv.dur >= 1) { a.W = a.sv.W1; LAND.push({ t, p, k: a.sv.k }); a.sv = null; a.ner = t; } }
+      else if (!o.sv && t - o.ner > 0.08) {
+        const ligger = a.W - d(t + SVING / 2), still = fart(t) < 0.02 * V && fart(t + 1) < 0.02 * V;
+        const startar = fart(t) < 0.7 * V && fart(t + 0.4) > fart(t) + 0.05 * V && ligger < -8;
+        if (ligger <= -L * BETA / 2 || startar) a.sv = { t0: t, dur: SVING, W0: a.W, W1: d(t + SVING + BAR / 2), h: LYFT, k: 1 };
+        else if (still && Math.abs(a.W - d(t)) > 4 && t - o.ner > 0.15 && t - a.ner > 0.3) {   // rättningssteget: in under kroppen
+          const k = Math.min(1, Math.abs(d(t + 1) - a.W) / (L * BETA / 2));
+          a.sv = { t0: t, dur: 0.42, W0: a.W, W1: d(t + 1), h: 4 + 6 * k, k: 0.4 * k }; }
+      }
+      if (a.sv) { const u = kl((t - a.sv.t0) / a.sv.dur);
+        FW[p][i] = a.sv.W0 + (a.sv.W1 - a.sv.W0) * mjukare(u); FL[p][i] = a.sv.h * Math.sin(PI * Math.pow(u, 0.8)) ** 1.2; }
+      else { FW[p][i] = a.W; FL[p][i] = 0; }
+    }
+  }
+})();
+const kurva = tau => tau < -0.04 || tau > 0.4 ? 0 : Math.sin(PI * (tau + 0.04) / 0.44) ** 2;
+const sjunk = t => LAND.reduce((s, l) => s + l.k * kurva(t - l.t), 0);
+
+// ---------- läget vid t: rörelsen i stunden + gången ovanpå ----------
+const blinka = t => [1.6, 5.9, 9.9, 13.3, 16.4].reduce((m, b) => Math.max(m, puls(t, b - 0.08, b + 0.08, 0.06, 0.06)), 0);
+function stall(t) {
+  // rörelsen läggs på som skillnad mot vila i sin egen tid, så att andning och svans inte hoppar när den börjar eller slutar
+  let st = pose('sta', t);
+  const lagg = (namn, t0, dur) => { const u = t - t0; if (u <= 0 || u >= dur) return; const r = pose(namn, u), v = pose('sta', u);
+    for (const k in r) if (typeof r[k] === 'number' && !/Fas$/.test(k)) st[k] += r[k] - v[k]; };
+  lagg('glad', GLAD, 2.4); lagg('beta', BETA0, 5.0); lagg('nicka', NICK, 1.8);
+  const v = fart(t) / V, fas = d(t) / L;
+  st.fot = {}; for (const [p, par] of PAR.entries()) for (const b of par) st.fot[b] = [-(FW[p][ix(t)] - d(t)), FL[p][ix(t)]];
+  st.sjunk += SANK * sjunk(t);
+  st.rot += 0.5 * Math.sin(2 * PI * fas) * v;
+  st.huvud += -1.2 * sjunk(t - 0.1) + 0.6 * Math.sin(2 * PI * fas - 0.6) * v;
+  st.svans += 4 * Math.sin(2 * PI * fas - 1.1) * v;
+  st.plattVag = 0.8 + 0.6 * v; st.plattFas = PF[ix(t)];
+  // ögonen leder 0,2 s: framåt (åt vänster) innan den går
+  st.titt += -3 * fart(t + 0.2) / V;
+  st.blund = Math.max(st.blund - pose('sta', t).blund, blinka(t));   // provets egna blinkar i stället för vilans
+  return st;
+}
+
+// ---------- scenen ----------
+let DOCKA, MUN;
+const busk = [];   // busken som betas: fem breda blad, står bakom figuren
+async function bygg() {
+  DOCKA = await StegoDocka.ladda('../');
+  const g = DOCKA.geometri(POSER.beta), p = g.Mh.transformPoint(new DOMPoint(140, 588)); MUN = [p.x, p.y];   // munnen när huvudet är nere
+  for (let i = 0; i < 5; i++) { const k = (i / 4 - 0.5) * 2; busk.push({ k, a: k * 0.62, l: (1 - 0.22 * Math.abs(k)) / Math.cos(k * 0.62), b: 17, f: ['#3A9A5C', '#4BAD6C', '#2F8A50'][i % 3] }); }
+  window.KLAR = true;
+}
+const smax = (a, b, k) => (a + b + Math.sqrt((a - b) ** 2 + k * k)) / 2;
+const C0 = dStopp + 60;
+const kamW = t => smax(C0, d(t - 0.5) + 60 - 600 * mjuk((t - 14) / 5), 80);
+const bildX = (W, t) => 960 + S * (kamW(t) - W);
+const BUSKW = () => dStopp + (FOT[0] - MUN[0]);   // buskens plats i världen: under munnen när den betar
+
+function rita(t) {
+  const st = stall(t), W = d(t), fx = bildX(W, t), h = H_;
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  if (NARA) { X.setTransform(3, 0, 0, 3, -3 * (fx - 420), -3 * (MARKY - 300)); }
+  const sky = X.createLinearGradient(0, 0, 0, MARKY); sky.addColorStop(0, '#BFE3F2'); sky.addColorStop(1, '#E6F4F4');
+  X.fillStyle = sky; X.fillRect(-2000, -2000, 6000, MARKY + 2000); X.fillStyle = '#B3D98A'; X.fillRect(-2000, MARKY, 6000, 2000);
+  // stenar på marken på fasta platser i världen, så att det syns att fötterna står still
+  X.fillStyle = '#C9BFA6'; for (let w = -3000; w < 4000; w += 260) { const x = bildX(w, t); X.beginPath(); X.ellipse(x, MARKY + 40 + (w % 3) * 18, 14, 7, 0, 0, 2 * PI); X.fill(); }
+  // busken bakom figuren, skakar när den bits i
+  const bett = Math.max(puls(t - BETA0, 1.25, 1.6, 0.1, 0.15), puls(t - BETA0, 2.45, 2.8, 0.1, 0.15)), bx = bildX(BUSKW(), t), by = MARKY - 4;
+  const topp = MARKY - S * (FOT[1] - MUN[1]) + 4;   // bladens topp precis under munnen
+  X.save(); X.translate(bx, by); const hh = by - topp;
+  for (const pass of [0, 1]) for (const b of busk) {   // först en vit kant runt hela busken, sedan bladen (kanten bara runt siluetten)
+    X.save(); X.rotate(b.a + 0.06 * bett * (1 - Math.abs(b.k))); const ll = hh * b.l, w = pass ? 0 : 5;
+    X.fillStyle = pass ? b.f : '#FFFDF6'; X.beginPath(); X.ellipse(0, -ll / 2, b.b + w, ll / 2 + w, 0, 0, 2 * PI); X.fill();
+    if (pass) { X.strokeStyle = 'rgba(255,255,255,0.3)'; X.lineWidth = 3; X.beginPath(); X.moveTo(0, -6); X.lineTo(0, -ll * 0.88); X.stroke(); }
+    X.restore(); }
+  X.restore();
+  // skuggan under kroppen och under varje fot
+  X.fillStyle = 'rgba(47,74,30,0.13)'; X.beginPath(); X.ellipse(fx + S * 10, MARKY - 2, S * 300, 14, 0, 0, 2 * PI); X.fill();
+  // figuren: ensam i en buffert, tunn pappersvit kant runt, sedan in i bilden med boil
+  for (const c of [fb, rb]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, 1920, 1080); }
+  fb.save(); fb.translate(fx, MARKY); fb.scale(S, S); fb.translate(-FOT[0], -FOT[1]); DOCKA.rita(fb, st, { t }); fb.restore();
+  const kant = 1.2 + 0.005 * h;
+  for (let a = 0; a < 16; a++) rb.drawImage(FB, kant * Math.cos(a * PI / 8), kant * Math.sin(a * PI / 8));
+  rb.globalCompositeOperation = 'source-in'; rb.fillStyle = '#FAF6EC'; rb.fillRect(0, 0, 1920, 1080); rb.globalCompositeOperation = 'source-over'; rb.drawImage(FB, 0, 0);
+  const bo = document.querySelector('#boil'); bo.querySelector('feTurbulence').setAttribute('seed', Math.floor(t * 6) % 50 + 1);
+  bo.querySelector('feDisplacementMap').setAttribute('scale', NARA ? 2.5 / 3 : 2.5);
+  X.filter = 'url(#boil)'; X.drawImage(RB, 0, 0); X.filter = 'none';
+}
+window.LANGD = LANGD; window.STALL = stall; window.LAND = LAND.filter(l => l.t >= 0 && l.t <= LANGD).map(l => +l.t.toFixed(3));
+window.FOTW = t => PAR.flatMap((par, p) => par.map(b => [b, FW[p][ix(t)], FL[p][ix(t)]]));   // fötterna i världen (kontrollen: står de still?)
+window.render = t => rita(t);
+bygg().then(() => rita(0));
+</script>
+</body></html>

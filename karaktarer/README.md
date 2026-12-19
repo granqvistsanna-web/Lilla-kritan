@@ -48,6 +48,7 @@ Alla figurer följer stilguiden: mjuka runda former framifrån, prickögon i vit
 | Triceratopsen | [triceratopsen.md](triceratopsen.md) (Kritans dinoäventyr, gästen i avsnitt 1: rosa triceratops på fyra ben, rund rigg i `assets/karaktarer/triceratopsen/`; heter "triceratopsen"; tagningar väntar på val) |
 | Mamma (dinons mamma) | [mamma-tuta.md](mamma-tuta.md) (Kritans dinoäventyr: gul parasaurolophus på fyra ben med lång kam, rund rigg och nära bilder i `assets/karaktarer/mamma-tuta/`; heter "mamma"; tagningar väntar på val) |
 | Flygödlan | [flygodlan.md](flygodlan.md) (Kritans dinoäventyr, gäst: persikoorange pteranodon som flyger, pappersdocka i `assets/karaktarer/flygodlan/rigg/`; heter "flygödlan"; flygprovet väntar på granskning) |
+| Stegosaurusen | [stegosaurusen.md](stegosaurusen.md) (Kritans dinoäventyr, gäst i avsnitt 5 *Bären*: korallröd stegosaurus på fyra ben, pappersdocka `stego-docka.js` i `assets/karaktarer/stegosaurusen/`; heter "stegosaurusen"; ✅ låst, riggen godkänd 2026-12-19) |
 
 ## Människor
 
