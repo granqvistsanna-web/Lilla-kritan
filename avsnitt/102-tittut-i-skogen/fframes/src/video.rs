@@ -16,8 +16,8 @@ pub use kritan::bild::{FPS, HEIGHT, WIDTH};
 
 /// bok-parm.js SIDA: markens höjd
 pub const Y0: f64 = 0.075;
-/// DAGSLJUS (ljuset(scen, DAGSLJUS)): ingen passad matris än (BYT efter passa.py mot storyboardens bilder)
-const GRADERING: &str = "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0";
+/// DAGSLJUS (ljuset(scen, DAGSLJUS)) i skogen: passad med passa.py mot storyboardens bilder, tio rader (2026-12-19, fel 6,7–8,2 → 1,6–2,2 av 255)
+const GRADERING: &str = "1.2304 0.0326 -0.1154 0 -0.0855  0.0302 1.2533 -0.1453 0 -0.0848  -0.0125 0.0788 1.0665 0 -0.0880  0 0 0 1 0";
 const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
 
 pub fn ljudmapp(l: &[Ljud]) -> std::path::PathBuf { ljud::ljudmapp(l, ROT, "tittut102") }
