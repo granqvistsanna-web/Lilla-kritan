@@ -1,14 +1,6 @@
 {
- "at": 1797719175,
+ "at": 1797719176,
  "jobb": [
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
-   "vad": "render",
-   "koad": 1797718060,
-   "start": 1797718060,
-   "slut": 1797718065,
-   "kod": 0
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "kort bit",
@@ -124,7 +116,10 @@
   {
    "text": "produktion/meshy-prov/da1-triceratops",
    "vad": "render",
-   "koad": 1797719174
+   "koad": 1797719174,
+   "start": 1797719174,
+   "slut": 1797719175,
+   "kod": 0
   }
  ]
 }
