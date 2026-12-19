@@ -18176,7 +18176,9 @@
   "rendered": "2026-12-17 06:32 (slutrendering)",
   "file": "avsnitt/060-kaninen-gar-pa-pottan/film/avsnitt-060-de.mp4",
   "status": "schemalagd",
-  "approved": 1797494152807
+  "approved": 1797494152807,
+  "publish": "2027-01-05_09:00",
+  "youtube": "https://youtu.be/DALRAsr26ao"
  },
  "020-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/020-de-1218-0032.mp4",
