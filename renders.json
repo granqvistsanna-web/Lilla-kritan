@@ -1,5 +1,5 @@
 {
- "at": 1797705366,
+ "at": 1797705367,
  "jobb": [
   {
    "text": "produktion/fframes-bok/exportera-scen.mjs",
@@ -124,7 +124,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1797705365
+   "koad": 1797705365,
+   "start": 1797705365
   }
  ]
 }
