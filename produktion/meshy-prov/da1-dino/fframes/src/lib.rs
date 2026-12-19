@@ -24,7 +24,7 @@ const PAPPER: &str = "#F6EFE4";
 const KONTUR: u32 = 0xB23A62;
 const KONTUR_TJOCK: f32 = 0.011;
 /// munnens bredd mot leendet i ansikte.json (Sanna 19/12: mindre mun)
-const MUN_STORLEK: f32 = 0.58;
+const MUN_STORLEK: f32 = 0.46;
 /// gångens takt: ett helt steg (båda benparen) på 0,9 s, 0,42 m per sekund
 /// ett helt steg (båda benparen) på 1,1 s, benen svingar ±0,26 rad. Farten följer steget: en fot i stödfasen
 /// går bakåt 2·L·sin(SVING) på ett halvt steg (L ≈ 0,48, höft/axel till tå), så kroppen flyttas lika mycket framåt
