@@ -591,6 +591,11 @@ impl Mamma {
         mask.add(Node::light(Light::directional(Rgb::WHITE, 2.4, vec3(-3.2, 2.6, -1.5))));
         mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
         let mut d = Mamma { farg, mask, rot: inst.root, ben, ans, lov: Vec3::ZERO };
+        if std::env::var_os("DINO_MATT").is_some() {
+            let ty: Vec<f32> = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().filter_map(|n| inst.find(&d.farg, n)).map(|id| d.farg.world_matrix(id).w_axis.y).collect();
+            let hy = d.farg.world_matrix(d.ans.huvud).w_axis.y;
+            eprintln!("mamma: bounds {:?}..{:?}, tår y {ty:?}, huvud y {hy:.3}, rot y {:.3}", b.min, b.max, d.farg[d.rot].position.y);
+        }
         let mut sc = d.farg.clone();
         d.posera(&mut sc, 0.18 * MAMMA_NAPP - 1.3 + MAMMA_NAPP);
         let fram = vec3(MAMMA_VRID.sin(), 0., MAMMA_VRID.cos());
