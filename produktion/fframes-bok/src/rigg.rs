@@ -33,6 +33,8 @@ pub struct Pose {
     pub x: f64, pub klapp: f64, pub gang: f64, pub sving: f64, pub arm_y: f64, pub hand: f64, pub gnista: f64, #[serde(default)] pub gom: [f64; 2],
     pub skak: [f64; 2], pub nick: [f64; 2], pub boj: f64, pub bada: f64,
     #[serde(default)] pub vink: f64, #[serde(default)] pub vink_ut: f64,
+    /// saken i handen [vänster, höger] 0–1 (bara Luddes rigg har den; ludde.rs/sak.rs läser den)
+    #[serde(default)] pub hall: [f64; 2],
 }
 
 fn mixv(a: &Value, b: &Value, k: f64) -> Value {
@@ -143,6 +145,9 @@ impl Rigg {
         }
         ut
     }
+
+    /// Lammet Ludde (102: figurKort blink 37, blickarna ur RORELSE.blick 9). Luddes blandaPose är rak (ingen gömning): använd blanda_rak.
+    pub fn ludde() -> Self { Self::ny(include_str!("../figurer/lammet-ludde.json"), 37) }
 
     /// Kycklingen Pip: 097 ger figurKort blink 29 (vilans blickar kommer ur RORELSE.blick i JSON)
     pub fn pip() -> Self { Self::ny(include_str!("../figurer/kycklingen-pip.json"), 29) }
@@ -271,6 +276,20 @@ impl Rigg {
         let blink = (0..2).any(|i| g.lock[i] > f.lock[i] + 0.05 && g.lock[i] > 0.3);
         Ansikte { lock: f.lock, sov: if blink { 1. } else { f.sov }, ..g }
     }
+}
+
+/// vink(f, p, tl, d, stor) i uppslag.js: armen bakom kroppen men högt (86–133°, så att tassen och underarmen syns utanför kanten),
+/// stor = hej då (högre, 1,5 varv/s). Före tl 0 och efter d är den av.
+pub fn vink(f: &Ansikte, p: &Pose, tl: f64, d: f64, stor: bool) -> (Ansikte, Pose) {
+    if tl < 0. || tl > d { return (f.clone(), p.clone()); }
+    let upp = mjuk((tl / 0.4).min((d - tl) / 0.4));
+    let s = (2. * PI * if stor { 1.5 } else { 1.3 } * tl).sin();
+    let (a, b) = if stor { (115., 18.) } else { (100., 14.) };
+    let mut p = p.clone();
+    p.armar[0] += upp * (a + b * s);
+    p.fram[0] = 0.;
+    p.luta += upp * (1.5 + 1.2 * s);
+    (f.clone(), p)
 }
 
 #[cfg(test)]
