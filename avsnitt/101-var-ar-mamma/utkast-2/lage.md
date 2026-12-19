@@ -1,4 +1,4 @@
-# 101 Var är mamma? – utkast 2: läget (pausat 2026-12-19)
+# 101 Var är mamma? – utkast 2: läget (uppdaterat 2026-12-19, kameran inlagd)
 
 Utkast 2 är samma berättelse, repliker, tider och ljud som utkast 1 (`../storyboard/rader.mjs`, läses bara). Bara bilden är ny.
 Stilen heter **Dis och motljus** och står i [`format/dinoaventyr-bildstil.md`](../../../format/dinoaventyr-bildstil.md).
@@ -16,12 +16,10 @@ Stilen heter **Dis och motljus** och står i [`format/dinoaventyr-bildstil.md`](
 
 ## Det som inte är gjort
 
-1. **Kamerapasset.** Alla rader utom 41–42 har utkast 1:s kamera. Planen står nedan.
-2. **Filmen.** Ingen film är renderad, bara stillbilder (`stillbilder/`).
-3. **QA.** `qa-film.sh` är inte körd. Ingen kontroll av att inget går genom något (täta bilder, 6 per sekund, runt varje beröring).
-4. **Kontaktark** bredvid utkast 1.
+1. ~~Kamerapasset~~ **inlagt 19/12** (planen nedan; avvikelserna står under rubriken). Inga figurer står längre halvt i bild i mittbilderna.
+2. **Filmen** renderas med `--snabb` (`film/utkast-2.mp4`), inte granskad av Sanna.
+3. **QA** körd 19/12 på `--snabb`-filmen: inga fel (line boil mäts bara i 30 fps). Täta bilder (6/s) i rad 22, 28, 29, 32 och 37: inget går genom något. **Att titta på:** i rad 28 är den lilla stenen så liten att hjältens fötter ser ut att sväva ovanför den när den står på den. Kontaktark mitt i varje rad: `kontaktark-mitt.jpg`.
 5. **Små saker:** några stenar i ängen saknas. Trollsländans vingglimt finns men är inte granskad i rörelse. Line boilen är bara sedd i stillbilder.
-6. **Inget är committat.** `utkast-2/`, `format/dinoaventyr-bildstil.md` och de två länkraderna ligger ocommittade.
 
 ## Kända frågor
 
@@ -31,7 +29,9 @@ Stilen heter **Dis och motljus** och står i [`format/dinoaventyr-bildstil.md`](
 - **Öppningen** har mamma på 48 % av bildhöjden vid zoom 1 (regeln säger 40 % ± 5). Familjen är olika stor, så en av dem hamnar alltid utanför.
 - **Hjälten och syskonen** har olika ögon (hjälteriggen har blanka ögon, kopian enkla). Det är samma i utkast 1.
 
-## Kameraplanen (inte inlagd i koden)
+## Kameraplanen (inlagd 19/12)
+
+Avvikelser från planen: rad 04 och 06 närbild på x 290, y 650 (annars syns ett syskons svans i hörnet). Rad 07 är hela familjen som rad 05 (x 852, y 589, zoom 1,22), trollsländan flyger in till hjälten. Rad 18 detalj på x 1010, y 520 (vid x 1040/500 syntes hjältens halva huvud). Rad 25 åker in långsamt till 1,42 mellan 1,0 och 3,4 s, rad 26 står kvar där. Rad 27 åker ut till tvåbilden med stenarna (x 800, y 660, zoom 1,2) medan triceratopsen går undan, rad 28–31 står där, rad 32 lyfter till x 840, y 600, zoom 1,3 i hoppet, rad 36 fortsätter därifrån. Rad 37–40 är oförändrade (såg bra ut).
 
 Mått för hjälten (höjd 330): helbild zoom 1,31 och kamera-y 620, halvnära 1,96 och 652, närbild 3,76 och 696. Räkna med `verktyg/utsnitt.js`.
 Ingen figur får stå halvt i bild. Syskonen står så tätt att en bild antingen har bara hjälten (närbild) eller hela familjen (zoom högst 1,25).
@@ -62,8 +62,7 @@ Ingen figur får stå halvt i bild. Syskonen står så tätt att en bild antinge
 
 ## Nästa steg, i ordning
 
-1. Lägg in kameraplanen i `ROW` i `scen.js` och planera rad 27–32 och 36–40.
-2. Rendera en stillbild mitt i varje rad och titta på alla 43 i ett ark. Rätta de som är fel.
+1. ~~Kameraplanen~~ klar. ~~Stillbild mitt i varje rad~~ klar.
 3. Rendera hela filmen: `bash verktyg/rendera-plats.sh node avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs --snabb`
 4. Kör `bash verktyg/qa-film.sh avsnitt/101-var-ar-mamma/utkast-2/film/utkast-2.mp4` och titta på täta bilder runt varje beröring (stenarna, bladet, hoppet upp på stenen).
 5. Visa filmen och kontaktarket bredvid utkast 1 för Sanna.
