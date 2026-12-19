@@ -11,10 +11,10 @@ HJ = {'BF': [532, 560], 'BB': [721, 566], 'NF': [617, 560], 'NB': [787, 560]}   
 VAL = {
  'syskon-1': dict(mork=(242, 154, 58),
     kropp=dict(fil='kropp-sanna-2.jpg', s=0.67, fran=(218, 850), till=(462, 614)),   # nr 2: rund stängd bakdel (nr 1 slutar i en svansstump)
-    huvud=dict(fil='huvud-sanna-1.jpg', s=0.59, fran=(796, 498), till=318, stump=515, ton=14), fyll=70,   # fyll: dalen under nackstumpen fylls (se klipp)
-    svans=dict(hj=(0.86, 0.96)), ben=dict(BF=6, NF=2, BB=0, NB=0),
+    huvud=dict(fil='huvud-sanna-1.jpg', s=0.59, fran=(796, 498), till=318, stump=515, ton=14, pivot='hals'), fyll=70, klipp=120, kxTopp=10, topp=110,   # fyll: dalen under nackstumpen fylls (se klipp)
+    svans=dict(fil='svans-sanna-1.jpg', s=0.25, fran=(110, 521), till=(818, 505), rot=196), ben=dict(BF=6, NF=2, BB=0, NB=0),   # egen svans (gul, ränder, kräm undertill; den lånade var blekgrön under)
     oga=[(590, 300, 17, 25), (760, 320, 21, 30)], mun=[(560, 415), (610, 440), (670, 420)],
-    vriden=dict(fil='huvud-vriden-sanna.jpg', ned=0.04, dx=0, oga=[(0.30, 0.40), (0.55, 0.42)], mun=[(0.13, 0.69), (0.22, 0.74), (0.32, 0.69)], nos=[(0.06, 0.52), (0.13, 0.50)])),
+    vriden=dict(fil='huvud-vriden-sanna.jpg', ned=0.0, dx=-100, oga=[(0.30, 0.40), (0.55, 0.42)], mun=[(0.13, 0.69), (0.22, 0.74), (0.32, 0.69)], nos=[(0.12, 0.60), (0.20, 0.585)])),
  'syskon-2': dict(mork=(62, 143, 176),
     kropp=dict(fil='kropp-sanna-2.jpg', s=0.84, fran=(519, 554), till=(462, 614)),   # nr 2: rund stängd bakdel (nr 1 slutar i en svansstump)
     huvud=dict(fil='huvud-sanna-2.jpg', s=0.52, fran=(862, 488), till=288, stump=514, ton=18),
@@ -87,7 +87,13 @@ def klipp(fid):
     axel = next(y for y in range(topp + 40, H) if bredd[y][1] - bredd[y - 6][1] > 30) - 6
     x1 = v.get('halsX1') or max(bredd[y][1] for y in range(topp, axel)) + 1; x0 = min(bredd[y][0] for y in range(topp, axel + 80)) - 28
     hy = h['till'][1]
-    hals = dict(bas=axel + 140, klipp=axel + 80, topp=hy - 52, bojTopp=hy, x0=int(x0), x1=int(x1), sx=int(x1), kx=int(x1) - 4, steg=2, axel=int(axel), stump=int(topp))
+    # topp (px ovanför huvudets fäste): så mycket hals ligger kvar under huvudet (syskon-1: halsens taggar fortsätter upp till huvudets)
+    # klipp (px under axeln): där kroppen slutar under remsorna; längre ner = kroppens raka klippkant sticker inte fram vid bröstet när halsen böjs mycket.
+    # kxTopp (px under axeln): kroppens 4 px under remsornas bakkant (kx) behålls bara nedanför, där ryggen tar vid; ovanför står annars en smal halsbit kvar
+    # och syns som streck när halsen böjs (dino-docka.js klipper bort den när HALS.kxTopp finns)
+    hals = dict(bas=axel + 140, klipp=axel + v.get('klipp', 80), topp=hy - v.get('topp', 52), bojTopp=hy, x0=int(x0), x1=int(x1), sx=int(x1), kx=int(x1) - 4, steg=2, axel=int(axel), stump=int(topp))
+    if 'kxTopp' in v: hals['kxTopp'] = int(axel) + v['kxTopp']
+    if 'topp' in v: hals['toppHuvud'] = 1   # halsen ovanför fästet följer huvudets vinkel (dino-docka.js), så den lång dolda biten aldrig sticker fram bakom huvudet
     halskant = [[y, bredd[y][0], min(bredd[y][1], x1)] for y in range(hy - 50, axel + 70, 10)]
     # gömd halstopp bort (den ligger under huvudet och sticker annars fram när huvudet vrids)
     kropp[..., 3][(Y < hals['topp']) & (X < x1 + 40)] = 0; km = kropp[..., 3] > 128
@@ -126,7 +132,10 @@ def klipp(fid):
     e = oga[1][2]; ys = range(int(oga[0][1]), int(mun[1][1])); xs = [np.nonzero(huvud[y, :, 3] > 128)[0] for y in ys]
     yt = min((x.min(), y) for x, y in zip(xs, ys) if len(x))[1]; xt = min(x.min() for x in xs if len(x))
     nos = [[round(xt + 1.1 * e, 1), round(yt - 0.3 * e, 1)], [round(xt + 2.5 * e, 1), round(yt + 0.05 * e, 1)]]
-    matt = dict(figur=fid, ruta=[W, H], HUVUD=list(h['till']), HALS=hals, SVANS=svf, BEN=ben, OGA=oga, MUN=mun, MUNP=mun[1], NOS=nos,
+    # vridpunkten: pivot='hals' mäter mitten av halsen på fästraden (utan ryggtaggarna som når fram dit), men huvudbilderna ligger kvar där de lades
+    piv = list(h['till'])
+    if h.get('pivot') == 'hals': r = np.nonzero(km[h['till'][1], :hals['x1'] + 1])[0]; piv = [int(r.min() + r.max()) // 2, h['till'][1]]
+    matt = dict(figur=fid, ruta=[W, H], HUVUD=piv, HALS=hals, SVANS=svf, BEN=ben, OGA=oga, MUN=mun, MUNP=mun[1], NOS=nos,
                 bakkant=[xr, yr], skarv=('kroppen tonas ut och svansen ligger under, ur samma bild: rita svansen före benen och låt den ligga still mot kroppen i vila' if 'skarv' in v['kropp'] else None), MAGE=mage, HALSKANT=halskant, HULL={n: kontur(b[..., 3] > 128) for n, b in lager.items()},
                 kalla={n: v[n]['fil'] for n in ('kropp', 'huvud', 'svans') if v[n] and 'fil' in v[n]}, skala={n: v[n]['s'] for n in ('kropp', 'huvud', 'svans') if v[n] and 'fil' in v[n]})
     if v.get('vriden'): matt['VRID'] = vriden(v['vriden'], huvud, oga, mun, D)
