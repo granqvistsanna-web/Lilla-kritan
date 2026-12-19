@@ -24,8 +24,8 @@ use std::sync::Arc;
 include_media_dir!(pub struct Bilder, "media");
 pub use kritan::bild::{FPS, HEIGHT, WIDTH};
 
-/// ljuset(scen, BONDGARD): gradering mot three.js (passas med prov/passa.py)
-const GRADERING: &str = "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0";
+/// ljuset(scen, BONDGARD) plus mättnad 1,3 och 0,93 i ljus (Sanna 19/12 "looks a bit too pale, review light"): mättnad 104 → 129, ljushet 171 → 157, som 097
+const GRADERING: &str = "1.1497 -0.1995 -0.0201 0 0  -0.0593 1.0095 -0.0201 0 0  -0.0593 -0.1995 1.1889 0 0  0 0 0 1 0";
 const TON: &str = "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0";
 const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
 /// BONDGARD.fotskugga
