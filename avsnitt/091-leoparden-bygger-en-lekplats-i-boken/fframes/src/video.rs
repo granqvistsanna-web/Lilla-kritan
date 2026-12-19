@@ -24,8 +24,9 @@ use std::sync::Arc;
 include_media_dir!(pub struct Bilder, "media");
 pub use kritan::bild::{FPS, HEIGHT, WIDTH};
 
-/// ljuset(scen, BONDGARD) plus mättnad 1,3 och 0,93 i ljus (Sanna 19/12 "looks a bit too pale, review light"): mättnad 104 → 129, ljushet 171 → 157, som 097
-const GRADERING: &str = "1.1497 -0.1995 -0.0201 0 0  -0.0593 1.0095 -0.0201 0 0  -0.0593 -0.1995 1.1889 0 0  0 0 0 1 0";
+/// ljuset(scen, BONDGARD) plus mättnad 1,15 och 0,97 i ljus: v4 var för blek (Sanna 19/12 "too pale"), v5 med 1,3 och 0,93 för färgstark
+/// (Sanna 19/12 0:40 "too bright and lively colors, match other videos"). Gräsets mättnad 110 (v4) → 137 (v5) → 125, som 090/093/097/098 (119–139)
+const GRADERING: &str = "1.0846 -0.1041 -0.0105 0 0  -0.0309 1.0114 -0.0105 0 0  -0.0309 -0.1041 1.1050 0 0  0 0 0 1 0";
 const TON: &str = "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0";
 const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
 /// BONDGARD.fotskugga

@@ -194,6 +194,12 @@
     const i = BOK.findIndex(r => r.id === id), a = BOK[i];
     BOK.splice(i + 1, 0, { ...a, id: `${id}-flow-de`, ut: `${a.ut}/flow`, flow: `/${a.ut}/flow/miniatyr-utan-text.png`, en: undefined, pl: undefined });
   }
+  // Flow-hjältar på alla språk avsnittet har (2026-12-19, bokavsnitten utan Flow-bild): NNN-flow-alla renderas till <ut>/flow/miniatyr-bok(-en/-de/-pl).png.
+  for (const id of ['065', '067', '078', '090', '099', '068']) {
+    const i = BOK.findIndex(r => r.id === id), a = BOK[i];
+    BOK.splice(i + 1, 0, { ...a, id: `${id}-flow-alla`, ut: `${a.ut}/flow`, flow: `/${a.ut}/flow/miniatyr-utan-text.png` });
+  }
+  Object.assign(BOK.find(r => r.id === '067-flow-alla'), { stor: 128, en: { ...BOK.find(r => r.id === '067').en, stor: 128 } });   // Flow-grodan står längre till vänster: titeln får inte gå in i armen
   window.BOK = BOK;
   const q = new URLSearchParams(location.search), id = q.get('id'), ut = document.getElementById('ut');
   const lista = q.has('exempel') ? [BOK[0], ...EXEMPEL] : BOK;
