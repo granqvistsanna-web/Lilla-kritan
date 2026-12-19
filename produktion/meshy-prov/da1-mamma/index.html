@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>DA-1 mamma i 3D – toon-prov</title>
+<style>html, body { margin: 0; background: #f6efe4; overflow: hidden; } canvas { display: block; width: 100vw; height: 100vh; }</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<!-- Prov 2026-12-19: Meshy-dinon (tagning 4, dino.glb) med toon shading i 3 steg, kritkontur (inverterat skal) och 2D-ögon ovanpå.
+     t = 0: profil åt vänster som i DA-1, t = 1: tre fjärdedels framifrån. ?utanogon visar modellens egna ögon. -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const q = new URLSearchParams(location.search);
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace;
+r.setClearColor(0xf6efe4);
+document.body.append(r.domElement);
+const scen = new THREE.Scene(), kam = new THREE.PerspectiveCamera(28, W / H, 0.1, 50);
+
+// ett huvudljus snett uppifrån framifrån + svagt fyllnadsljus: lugna, grafiska skuggformer
+const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.set(-2, 4, 3); scen.add(sol);
+scen.add(new THREE.AmbientLight(0xffffff, 1.1));
+
+// toon: tre platta steg
+const steg = new THREE.DataTexture(new Uint8Array([110, 110, 110, 255, 185, 185, 185, 255, 255, 255, 255, 255]), 3, 1);
+steg.minFilter = steg.magFilter = THREE.NearestFilter; steg.needsUpdate = true;
+
+const KONTUR = new THREE.Color('#5e3a86'), TJOCK = 0.011;
+function konturMaterial() {
+  const m = new THREE.MeshBasicMaterial({ color: KONTUR, side: THREE.BackSide });
+  m.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `
+      vec3 transformed = position;
+      float k = 0.75 + 0.25 * sin(position.x * 37.0 + position.y * 23.0) * sin(position.z * 31.0 - position.y * 17.0);   // lite ojämn kritlinje
+      transformed += normal * ${TJOCK.toFixed(4)} * k;`);
+  };
+  return m;
+}
+
+// riggade dinon: Meshys målade ögon bortmålade i texturen (dino-tex-utan-ogon.jpg), så att bara 2D-ögonen syns
+const UTAN_OGON = false ? await new THREE.TextureLoader().loadAsync('dino-tex-utan-ogon.jpg') : null;
+if (UTAN_OGON) { UTAN_OGON.flipY = false; UTAN_OGON.colorSpace = THREE.SRGBColorSpace; }
+const gltf = await new GLTFLoader().loadAsync(q.get('fil') || (q.has('rigg') ? 'mamma-rigg.glb' : 'mamma.glb'));
+const dino = gltf.scene, mesher = [];
+dino.traverse(o => o.isMesh && mesher.push(o));
+for (const o of mesher) {
+  const gammal = o.material;
+  o.material = new THREE.MeshToonMaterial({ map: UTAN_OGON || gammal.map, color: 0xffffff, gradientMap: steg });
+  // skalet behöver mjuka normaler utan sömmar, annars spricker konturen vid UV-sömmarna
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', o.geometry.attributes.position); g.setIndex(o.geometry.index);
+  if (o.isSkinnedMesh) for (const a of ['skinIndex', 'skinWeight']) g.setAttribute(a, o.geometry.attributes[a]);
+  const slat = mergeVertices(g, 1e-4); slat.computeVertexNormals();
+  let skal;
+  if (o.isSkinnedMesh) { skal = new THREE.SkinnedMesh(slat, konturMaterial()); skal.bind(o.skeleton, o.bindMatrix); }   // konturen följer skelettet
+  else skal = new THREE.Mesh(slat, konturMaterial());
+  o.add(skal);
+}
+// skala till 1,9 m hög, fötterna på golvet, mitt i origo
+dino.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(dino, true), st = box.getSize(new THREE.Vector3()), mitt = box.getCenter(new THREE.Vector3());
+dino.position.set(-mitt.x, -box.min.y, -mitt.z);
+const hel = new THREE.Group(); hel.add(dino); scen.add(hel);
+window.STORLEK = st.toArray();
+
+// golvskugga: mjuk platt fläck
+const sk = document.createElement('canvas'); sk.width = sk.height = 128; const c = sk.getContext('2d');
+const gr = c.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(94,42,53,0.22)'); gr.addColorStop(1, 'rgba(94,42,53,0)');
+c.fillStyle = gr; c.fillRect(0, 0, 128, 128);
+const skugga = new THREE.Mesh(new THREE.PlaneGeometry(st.x * 1.3, st.z * 1.3), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sk), transparent: true, depthWrite: false }));
+skugga.rotation.x = -Math.PI / 2; skugga.position.y = 0.002; scen.add(skugga);
+
+// riggen (Meshy, fyrbent): ben efter namn
+const BEN = {}; dino.traverse(o => o.isBone && (BEN[o.name] = o));
+const VILA = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, b.quaternion.clone()]));
+function vrid(namn, x, y, z) { const b = BEN[namn]; if (!b) return; b.quaternion.copy(VILA[namn]).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z))); }
+// provpose: huvudet lutar och vrids mot kameran, halsen böjs, svansen svänger, ena framfoten lyfts
+const OGONEN = [], EXPORT = { ogon: [], kinder: [], prickar: [], mun: [], nos: [] };
+// punkt + normal i benets eget rum (samma som i glb:n, för fframes)
+function lokal(ben, p, n) { const lp = ben.worldToLocal(p.clone()), ln = n.clone().transformDirection(ben.matrixWorld.clone().invert()); return { ben: ben.name, p: lp.toArray().map(v => +v.toFixed(5)), n: ln.toArray().map(v => +v.toFixed(4)) }; }
+function posa(on) {
+  for (const n in BEN) BEN[n].quaternion.copy(VILA[n]);
+  if (!on) return;
+  const a = q.get('axel') || 'x', v = (x) => a === 'x' ? [x, 0, 0] : a === 'y' ? [0, x, 0] : [0, 0, x];
+  vrid('head', ...v(0.35)); vrid('neck1', ...v(0.2));
+  for (const n of ['tail_01', 'tail3', 'tail4', 'tail_04']) vrid(n, ...(a === 'y' ? [0.25, 0, 0] : [0, 0.25, 0]));
+  vrid('frontUpr.L', ...v(-0.5));
+}
+// 2D-ögon: platta skivor på huvudets yta, hittade med en stråle från kameran (punkterna i window.OGON, NDC i vy 1)
+function ogonDekal() {
+  const g = new THREE.Group();
+  const svart = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x1d1416 }));
+  svart.scale.set(0.055, 0.068, 1);
+  const glans = new THREE.Mesh(new THREE.CircleGeometry(0.018, 24), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  glans.position.set(0.016, 0.024, 0.002);
+  g.add(svart, glans); return g;
+}
+const VYER = [
+  { pos: [-3.3 * st.y, 0.55 * st.y, 0], mal: [0, 0.5 * st.y, 0] },               // profil (vy 0)
+  { pos: [-2.2 * st.y, 0.8 * st.y, 2.4 * st.y], mal: [0, 0.5 * st.y, 0] },       // tre fjärdedels framifrån (vy 1)
+];
+function satt(v) { kam.position.set(...VYER[v].pos); kam.lookAt(...VYER[v].mal); kam.updateMatrixWorld(); }
+
+window.OGON = JSON.parse(q.get('ogon') || 'null');
+if (window.OGON && !q.has('utanogon')) {
+  satt(1); hel.updateMatrixWorld(true);
+  const ray = new THREE.Raycaster();
+  for (const [x, y] of window.OGON) {
+    ray.setFromCamera(new THREE.Vector2(x, y), kam);
+    const hit = ray.intersectObjects(mesher, false)[0];
+    if (!hit) { console.error('inget öga vid', x, y); continue; }
+    const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+    for (const sp of [1, -1]) {                       // andra ögat: speglat över mittplanet (dinon är lång längs z)
+      const p = hit.point.clone(), nn = n.clone(); p.x *= sp; nn.x *= sp;
+      const d = ogonDekal(); OGONEN.push(d); d.position.copy(p).addScaledVector(nn, 0.006);
+      d.lookAt(p.clone().add(nn)); d.scale.setScalar(st.y / 1.9); scen.add(d);
+      if (BEN.head) { EXPORT.ogon.push(lokal(BEN.head, p, nn)); BEN.head.attach(d); }   // ögonen sitter på huvudbenet och följer med
+    }
+  }
+}
+
+// ?uv=[[x,y],...] (pixlar i vy 1, 1920×1080): skriver texturens uv-punkter i konsolen, för att hitta ansiktet i texturen
+if (q.get('uv')) {
+  satt(1); hel.updateMatrixWorld(true); const ray = new THREE.Raycaster();
+  const ut = JSON.parse(q.get('uv')).map(([x, y]) => { ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), kam); const h = ray.intersectObjects(mesher, false)[0]; return h && [+h.uv.x.toFixed(4), +h.uv.y.toFixed(4)]; });
+  console.error('UV ' + JSON.stringify(ut));
+}
+// 2D-mun: ett leende som en mjuk linje längs nosen, punkterna hittade med strålar (?mun=[[x,y],...] i pixlar i vy 1), speglad, på huvudbenet
+if (q.get('mun')) {
+  satt(1); hel.updateMatrixWorld(true); const ray = new THREE.Raycaster(), pts = [];
+  for (const [x, y] of JSON.parse(q.get('mun'))) {
+    ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), kam);
+    const h = ray.intersectObjects(mesher, false)[0]; if (!h) { console.error('ingen mun vid', x, y); continue; }
+    pts.push([h.point, h.face.normal.clone().transformDirection(h.object.matrixWorld)]);
+  }
+  // en hel linje: ena sidan, mittpunkten på nosspetsen (stråle rakt bakifrån nosen i mittplanet), andra sidan speglad
+  const [sist, sistN] = pts[pts.length - 1], tecken = Math.sign(sist.z);
+  const mh = new THREE.Raycaster(new THREE.Vector3(0, sist.y - 0.01 * st.y, tecken * 10), new THREE.Vector3(0, 0, -tecken)).intersectObjects(mesher, false)[0];
+  const ut = (p, n) => p.clone().addScaledVector(n, 0.004);
+  const sida = pts.map(([p, n]) => ut(p, n)), spegel = sida.map(v => new THREE.Vector3(-v.x, v.y, v.z)).reverse();
+  const mitt = mh ? [ut(mh.point, mh.face.normal.clone().transformDirection(mh.object.matrixWorld))] : [];
+  const kurva = new THREE.CatmullRomCurve3([...sida, ...mitt, ...spegel]);
+  if (BEN.head) EXPORT.mun = kurva.getPoints(24).map(v => lokal(BEN.head, v, new THREE.Vector3(0, 1, 0)).p);
+  const mun = new THREE.Mesh(new THREE.TubeGeometry(kurva, 120, 0.0075 * st.y / 1.9, 8), new THREE.MeshBasicMaterial({ color: 0x7a2440 }));
+  scen.add(mun); if (BEN.head) BEN.head.attach(mun);
+}
+// platta dekaler (kinder, prickar): en skiva på ytan, speglad till andra sidan, fäst på det ben som styr punkten mest
+function rund(farg, mjuk) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 62); g.addColorStop(0, farg); g.addColorStop(mjuk, farg); g.addColorStop(1, farg.replace(/[\d.]+\)$/, '0)'));
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+// krit-prick: lite ojämn kant, tätt kritkorn där pappret lyser igenom, några svaga drag snett över (fast slumpfrö, samma varje gång)
+function kritPrick(farg) {
+  const N = 128, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d');
+  let frö = 7; const rnd = () => (frö = (frö * 16807) % 2147483647) / 2147483647;
+  x.beginPath();
+  for (let i = 0; i <= 64; i++) { const a = i / 64 * 2 * Math.PI, rr = N * 0.46 * (1 + 0.035 * Math.sin(a * 5 + 1) + 0.02 * Math.sin(a * 11)); x.lineTo(N / 2 + rr * Math.cos(a), N / 2 + rr * Math.sin(a)); }
+  x.fillStyle = farg; x.fill();
+  x.save(); x.clip(); x.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 420; i++) { x.globalAlpha = 0.35 + 0.5 * rnd(); x.fillRect(rnd() * N, rnd() * N, 2 + rnd() * 4, 1.5 + rnd() * 2.5); }   // korn
+  x.globalAlpha = 0.3; x.lineWidth = 4;
+  for (let i = 0; i < 9; i++) { const y0 = rnd() * N; x.beginPath(); x.moveTo(0, y0); x.lineTo(N, y0 - N * 0.45); x.stroke(); }   // svaga kritdrag
+  x.restore();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function styrben(h) {
+  const o = h.object; if (!o.isSkinnedMesh) return null;
+  const si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight; let bast = 0, ben = null;
+  for (const v of [h.face.a, h.face.b, h.face.c]) for (let k = 0; k < 4; k++) if (sw.getComponent(v, k) > bast) { bast = sw.getComponent(v, k); ben = o.skeleton.bones[si.getComponent(v, k)]; }
+  return ben;
+}
+function dekaler(lista, tex, storlek) {
+  satt(1); hel.updateMatrixWorld(true); const ray = new THREE.Raycaster();
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
+  for (const [x, y, r = 1] of lista) {
+    ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), kam);
+    const h = ray.intersectObjects(mesher, false)[0]; if (!h) { console.error('ingen yta vid', x, y); continue; }
+    const n = h.face.normal.clone().transformDirection(h.object.matrixWorld), ben = styrben(h);
+    for (const sp of [1, -1]) {
+      const p = h.point.clone(), nn = n.clone(); p.x *= sp; nn.x *= sp;
+      const d = new THREE.Mesh(new THREE.CircleGeometry(1, 40), mat);
+      d.scale.set(storlek[0] * r * st.y / 1.9, storlek[1] * r * st.y / 1.9, 1);
+      d.position.copy(p).addScaledVector(nn, 0.005); d.lookAt(p.clone().add(nn)); scen.add(d);
+      if (ben) { (tex === KIND_TEX ? EXPORT.kinder : tex === NOS_TEX ? EXPORT.nos : EXPORT.prickar).push({ ...lokal(ben, p, nn), r }); ben.attach(d); }
+    }
+  }
+}
+const KIND_TEX = rund('rgba(255,110,135,0.55)', 0.15);
+const NOS_TEX = rund('rgba(122,36,64,0.9)', 0.6);
+if (q.get('nos')) dekaler(JSON.parse(q.get('nos')), NOS_TEX, [0.016, 0.011]);
+if (q.get('kinder')) dekaler(JSON.parse(q.get('kinder')), KIND_TEX, [0.07, 0.05]);
+if (q.get('prickar')) dekaler(JSON.parse(q.get('prickar')), kritPrick('rgba(214,62,110,0.95)'), [0.045, 0.038]);
+// ?anim: 6 s prov i vy 1. Andning (bröstet), två blinkningar, huvudet lutar och vrids mot kameran och tillbaka, svansen svänger lugnt.
+const ANIM = q.has('anim');
+const mjuk = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+const OGON_SKALA = () => OGONEN.map(d => d.scale.clone());
+let ogonVila = null;
+function animera(t) {
+  for (const n in BEN) { BEN[n].quaternion.copy(VILA[n]); BEN[n].scale.set(1, 1, 1); }
+  const andas = Math.sin(2 * Math.PI * t / 2.6);                        // ett andetag på 2,6 s
+  if (BEN.chest) BEN.chest.scale.setScalar(1 + 0.018 * andas);
+  if (BEN.neck_01) BEN.neck_01.scale.setScalar(1 / (1 + 0.018 * andas));   // huvudet växer inte med bröstet
+  const luta = mjuk((t - 1.4) / 0.9) - mjuk((t - 4.0) / 1.0);            // in 1,4–2,3 s, håll, ut 4,0–5,0 s
+  vrid('head', 0.22 * luta, -0.28 * luta, 0); vrid('neck1', 0.08 * luta, -0.12 * luta, 0);
+  const sv = Math.sin(2 * Math.PI * t / 3.0);
+  ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, 0, 0.07 * Math.sin(2 * Math.PI * t / 3.0 - i * 0.5), 0));
+  ogonVila ??= OGON_SKALA();
+  const blink = [0.9, 4.6].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.09 ? 0.12 : Math.abs(t - b) < 0.16 ? 0.5 : 1), 1);
+  OGONEN.forEach((d, i) => d.scale.set(ogonVila[i].x, ogonVila[i].y * blink, ogonVila[i].z));
+}
+if (q.has('export')) console.error('EXPORT ' + JSON.stringify({ ...EXPORT, skala: st.y }));
+window.DURATION = ANIM ? 6 : 2;
+window.seek = async t => { if (ANIM) { animera(t); satt(1); } else { posa(q.has('posa') && t >= 1); satt(t < 1 ? 0 : 1); } r.render(scen, kam); };
+window.ready = Promise.resolve();
+window.seek(+(q.get('t') || 1));
+</script>
+</body>
+</html>
