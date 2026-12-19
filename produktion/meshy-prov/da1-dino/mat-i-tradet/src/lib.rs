@@ -699,7 +699,10 @@ impl Mamma {
             eprintln!("mamma: bounds {:?}..{:?}, tår y {ty:?}, huvud y {hy:.3}, rot y {:.3}", b.min, b.max, d.farg[d.rot].position.y);
         }
         let mut sc = d.farg.clone();
+        // munnen när hon nappar (ätandet går i verklig tid)
+        TV.with(|c| c.set(0.18 * MAMMA_NAPP - 1.3 + MAMMA_NAPP));
         d.posera(&mut sc, 0.18 * MAMMA_NAPP - 1.3 + MAMMA_NAPP);
+        TV.with(|c| c.set(0.));
         let fram = vec3(MAMMA_VRID.sin(), 0., MAMMA_VRID.cos());
         d.lov = d.mun_varld(&sc) + fram * 0.07 + vec3(0., 0.03, 0.);
         d
@@ -756,7 +759,7 @@ impl Mamma {
 /// mammans ansiktsstorlek mot modellen (mäts i bild)
 const MAMMA_ANSIKTE: f64 = 1.0;
 /// hur mycket halsen lyfts mot kronan (radianer totalt)
-const MAMMA_UPP: f64 = -0.7;
+const MAMMA_UPP: f64 = -0.3;
 /// halsen vrids mot barnet i slutet
 const MAMMA_NER_Y: f64 = 0.0;
 /// halsen vrids lite mot barnet när hon svarar (radianer totalt)
@@ -1006,33 +1009,37 @@ impl Dino {
             }
             d + " Z"
         };
-        let kant: Vec<Svgr<'a>> = klot.iter().enumerate().map(|(i, &(u, v, r, _))| fframes::svgr!(<path d={klunga(u, v, r, i)} fill="#22604F" stroke="#22604F" stroke-width={0.09 * k} stroke-linejoin="round" />)).collect();
+        // mamman äter löv högt uppe i kronans kant (ingen kvist, Sanna 19/12): en lövklunga i kronans stil runt hennes mun,
+        // som rycker till när hon nappar och fjädrar tillbaka. Den ritas med kronan, bakom henne
+        let lu = ((tv() + 1.3) / MAMMA_NAPP).fract();
+        let ryck = if lu > 0.18 { let s = (lu - 0.18) * MAMMA_NAPP; -0.03 * (TAU * 1.4 * s).cos() * (-2.2 * s).exp() } else { 0. };
+        let lov = self.mamma.lov;
+        let kl = cam.pixel_size(lov, 1., HEIGHT as f32) as f64;
+        let skal = |c: [f64; 2], r: f64, fro: usize| {
+            let n = 8;
+            let mut d = String::new();
+            for i in 0..=n {
+                let a = TAU * i as f64 / n as f64 + 0.5 * fro as f64;
+                let p = [c[0] + r * a.cos(), c[1] + r * a.sin()];
+                if i == 0 { d += &format!("M{}", pt(p)); } else {
+                    let am = a - 0.5 * TAU / n as f64;
+                    d += &format!(" Q{} {}", pt([c[0] + 1.16 * r * am.cos(), c[1] + 1.16 * r * am.sin()]), pt(p));
+                }
+            }
+            d + " Z"
+        };
+        // två klungor: en som binder ihop med kronan (in mot stammen) och en runt munnen som rycker
+        let klungor = [(lov + vec3(0.12, 0.22, -0.25), 0.36, 0, "#3F917A"), (lov + vec3(0.04, 0.02 + ryck as f32, -0.02), 0.24, 3, "#3F917A")];
+        let mut kant: Vec<Svgr<'a>> = klot.iter().enumerate().map(|(i, &(u, v, r, _))| fframes::svgr!(<path d={klunga(u, v, r, i)} fill="#22604F" stroke="#22604F" stroke-width={0.09 * k} stroke-linejoin="round" />)).collect();
+        // klungornas kant hör till kronans gemensamma kant, så att bara ytterkonturen blir mörk
+        for &(p, r, f, _) in &klungor { kant.push(fframes::svgr!(<path d={skal(pr(p), r * kl, f)} fill="#22604F" stroke="#22604F" stroke-width={0.09 * k} stroke-linejoin="round" />)); }
         let mut krona: Vec<Svgr<'a>> = vec![fframes::svgr!(<g filter="url(#kantmjuk)" opacity="0.85">{kant}</g>)];
         for (i, &(u, v, r, lager)) in klot.iter().enumerate() {
             let fill = ["#2D7A66", "#3F917A", "#55A58B"][lager];
             krona.push(fframes::svgr!(<path d={klunga(u, v, r, i)} fill={fill} />));
         }
-        // mammans kvist: hänger ner ur kronan till löven framför hennes mun; rycks lite när hon nappar och fjädrar tillbaka
-        let lu = ((tv() + 1.3) / MAMMA_NAPP).fract();
-        let ryck = if lu > 0.18 { let s = (lu - 0.18) * MAMMA_NAPP; -0.04 * (TAU * 1.4 * s).cos() * (-2.2 * s).exp() } else { 0. };
-        // när hon tröstar släpper hon kvisten, som dras upp in i kronan (som när hon äter upp den) och inte hamnar över hennes ansikte
-        let upp = fonster(tv(), TROST.0 - 0.1, TROST.1 + 0.1, 0.45);
-        let lov = self.mamma.lov + vec3(0., ryck as f32, 0.);
-        // hon äter upp kvisten i slutet: löven krymper bort och skaftet dras upp i kronan, innan hon tittar ner på barnet
-        let kvar = (1. - mjuk((t - 26.6) / 0.6)) * (1. - upp);
-        let (q0, q1) = (pr(lov + vec3(0.1, 0.4, -0.3)), pr(lov));   // in i kronan åt stammen, inte över hennes ansikte
-        let q1 = [q0[0] + (q1[0] - q0[0]) * kvar, q0[1] + (q1[1] - q0[1]) * kvar];
-        let kl = cam.pixel_size(lov, 1., HEIGHT as f32) as f64;
-        let kvist = format!("M{} Q{} {}", pt(q0), pt([(q0[0] + q1[0]) / 2. - 0.04 * kl, (q0[1] + q1[1]) / 2.]), pt(q1));
-        let mut blad: Vec<Svgr<'a>> = vec![fframes::svgr!(<path d={kvist} fill="none" stroke="#8E6A4F" stroke-width={0.03 * kl} stroke-linecap="round" />)];
-        if kvar <= 0.01 { blad.clear(); }
-        for (du, dv, vr, st) in if kvar > 0.01 { vec![(-0.07, 0.02, -35., 1.0), (0.06, 0.05, 30., 0.9), (0.0, -0.05, 5., 1.1), (-0.03, 0.13, -60., 0.8), (0.05, 0.16, 55., 0.75)] } else { vec![] } {
-            let st = st * kvar;
-            let c = [q1[0] + du * kl, q1[1] - dv * kl];
-            let tr = format!("rotate({vr} {:.1} {:.1})", c[0], c[1]);
-            let (rx, ry) = (0.045 * kl * st, 0.085 * kl * st);
-            blad.push(fframes::svgr!(<ellipse cx={c[0]} cy={c[1]} rx={rx} ry={ry} fill="url(#lov)" transform={tr} />));
-        }
+        for &(p, r, f, fill) in &klungor { krona.push(fframes::svgr!(<path d={skal(pr(p), r * kl, f)} fill={fill} />)); }
+        let blad: Vec<Svgr<'a>> = vec![];
         // stammen platt med en mörkare högersida (solen uppe till vänster)
         let stam_h = format!("M{} C{} {} {} L{} C{} {} {} Z", pt(s(0.03, -0.02)), pt(s(0.02, 0.7)), pt(s(0.02, 1.6)), pt(s(0.0, 2.35)),
             pt(s(0.12, 2.35)), pt(s(0.1, 1.6)), pt(s(0.15, 0.7)), pt(s(0.21, -0.02)));
