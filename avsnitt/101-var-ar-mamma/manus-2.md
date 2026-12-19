@@ -101,11 +101,7 @@ Nytt manus 2026-12-19 efter Sanna: *"need new script. no tuta med kammen more fa
 
 ## Öppna frågor
 
-1. **Brontosaurusen och triceratopsen levde inte samtidigt.** Brontosaurus levde för ca 150 miljoner år sedan (jura), triceratops för ca 67 miljoner år sedan (krita). Manus 1 var noga med att allt i bilden levde samtidigt. Ska vi
-   - (a) låta dem träffas ändå och inte säga något om det,
-   - (b) byta gästen mot en art från jura (stegosaurus, som det redan finns en rigg-session för, levde samtidigt och på samma plats som brontosaurus), eller
-   - (c) behålla triceratopsen till ett senare avsnitt?
-   Ormbunkarna, kottepalmerna och trollsländan passar jura.
+1. ✅ **Triceratopsen är kvar** (Sanna 19/12: *"Behåll triceratopsen"*). Brontosaurusen (jura, ca 150 miljoner år sedan) och triceratopsen (krita, ca 67 miljoner år sedan) levde inte samtidigt; de träffas ändå i berättelsen och inget sägs om det. Ingen replik säger att de levde samtidigt.
 2. **Ropet:** ljuden `tut-dinon` och `tuuut-mamma` låter som tut. Behöver de göras om som djurläten (ett ljust litet *mm-o* och ett lågt, mjukt mummel)? Jag frågar innan jag använder krediter.
 3. **Rösten:** de ändrade raderna (03b, 05, 06, 06b, 06c, 16, 36) spelas in igen. Enligt regeln om hela tagningar blir det en ny tagning av hela manuset.
 4. **Fotspåret med tre tår** (`rekvisita/fotspar-dino.md`) byts mot ett runt fotspår, och kartans märke för mamma mot en lila långhals. Båda är nya bilder, så de görs först efter ditt ja.
