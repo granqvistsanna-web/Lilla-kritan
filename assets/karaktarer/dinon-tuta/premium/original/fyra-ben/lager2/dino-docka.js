@@ -62,7 +62,7 @@ const FAMILJ = {
     lar: { x: 792, y: 512, rx: 70, ry: 56, bage: [165, 305], kontur: 'rgb(196,128,52)', glans: '255,244,200', skugga: '175,105,35' }, huvud: [1.1, 1.1], hals: 0.72, kropp: 1.2, ben: -6, svans: [0.84, 1.1], oga: 1.08, kind: 0.8,
     farg: { hue: 44, hue2: 24, matt: 1.1, matt2: 1.25, ljus: -0.1, ljus2: 0.12, mage: { hue: 46, matt: 0.8, ljus: 0.05 } } },
   // syskon 2, den långa blå: avlångt lägre huvud, lång hals, smal kropp, längre ben och lång smal svans
-  syskon2: { k: 0.50, stegL: 38, mjukSvans: 40, huvud: [1.08, 0.87], hals: 1.28, kropp: 0.8, ben: 16, svans: [1.3, 0.8], oga: 0.94, kind: 0.5,
+  syskon2: { k: 0.50, stegL: 38, mjukSvans: 40, mjukMage: [852, 558, 24], huvud: [1.08, 0.87], hals: 1.28, kropp: 0.8, ben: 16, svans: [1.3, 0.8], oga: 0.94, kind: 0.5,
     farg: { hue: 190, hue2: 205, matt: 0.72, matt2: 0.9, ljus: -0.04, ljus2: 0, mage: { hue: 48, matt: 0.6, ljus: 0.05 } } },
   // mamma: 1,6 gånger hjälten, litet avlångt huvud på lång hals, långa ben, lång svans, ögonfransar
   mamma:  { k: 0.80, stegL: 40, huvud: [0.8, 0.74], hals: 1.32, kropp: 0.95, ben: 26, svans: [1.25, 0.95], oga: 1.1, fransar: 1, utanKind: true,   // inga rosa kinder på mamma, inte heller när hon skrattar (Sanna 19/12)
@@ -366,6 +366,13 @@ async function ladda(mapp = '', form = {}) {
       const kant = BAKX + 39, gr = o.createLinearGradient(kant - fm.mjukSvans, 0, kant - fm.mjukSvans / 2, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)');
       o.fillStyle = gr; o.fillRect(-W, -H - TAK, 3 * W, 3 * H + 2 * TAK); o.globalCompositeOperation = 'source-over';
       f.save(); f.setTransform(1, 0, 0, 1, 0, 0); f.drawImage(O, 0, 0); f.restore(); }
+    // mjuk mage mot svansen (fm.mjukMage = [x, y, radie] i kroppsbilden; den blå, Sanna 19/12): kroppens tjocka krämband slutar tvärt där den
+    // smalare svansen tar vid, så en suddig kopia av figuren läggs över fogen, tonad i en cirkel, bara där figuren redan finns (source-atop)
+    if (fm.mjukMage) { const [mx, my, mr] = fm.mjukMage, o = O.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over';
+      o.clearRect(0, 0, W, H + TAK); o.filter = 'blur(3px)'; o.drawImage(f.canvas, 0, 0); o.filter = 'none';
+      o.setTransform(T(g.Mk)); o.globalCompositeOperation = 'destination-in'; const gr = o.createRadialGradient(mx, my, 0, mx, my, mr);
+      gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.5, 'rgba(0,0,0,0.9)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); o.fillStyle = gr; o.fillRect(mx - mr, my - mr, 2 * mr, 2 * mr);
+      o.globalCompositeOperation = 'source-over'; f.save(); f.setTransform(1, 0, 0, 1, 0, 0); f.globalCompositeOperation = 'source-atop'; f.drawImage(O, 0, 0); f.restore(); }
     // halsens remsor (överlappar 3 px så att inga glipor syns i böjen), ingen skugga mellan remsorna
     sk(false);
     // nacken (bara figurer med HALS.kxTopp, syskon-1): ryggen börjar högt uppe på halsen, så när halsen böjs framåt öppnar sig en glipa mellan
