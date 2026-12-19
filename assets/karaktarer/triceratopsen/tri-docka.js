@@ -6,7 +6,7 @@
 //   import * as Tri from '…/tri-docka.js'; const tri = await Tri.ladda();
 //   tri.rita(ctx, pose, T)   ritar i riggens px (1024-rutan, fötterna i FOT). Vänd åt vänster; spegla själv.
 // pose: v (fart i världens px/s), wx (världens x), k (världens px per rigg-px), spegel, huvud (grader, + = upp, − = ner mot marken),
-//   nick, skaka, svans, blick [x, y] (−x = framåt), mun 'glad' | 'le', tugg 0–1, blad (ett blad i munnen), horn [h1, h2, h3] (räkna hornen).
+//   nick (0–1: huvudet dippar ner och upp, 0,7 s per nick), lycklig (0–1: glada ögon ^^ och kinderna upp), skaka, svans, blick [x, y] (−x = framåt), mun 'glad' | 'le', tugg 0–1, blad (ett blad i munnen), horn [h1, h2, h3] (räkna hornen).
 // info tillbaka: { mun, horn: [[x, y] × 3] } i riggens px efter posen.
 const DIR = new URL('./', import.meta.url).href;
 const PI = Math.PI, kl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -40,11 +40,12 @@ function rita(c, p, T, R, P, B) {
   const andas = 0.011 * Math.sin(2 * PI * T / 3.1) * (1 - amp);
   const fasS = 2 * PI * d / L;
   // huvudet: + = nosen upp; nedåt sänks huvudet mot marken som när hon äter i gang.html (78 px, 7°)
-  let hg = (p.huvud || 0) + (p.nick ? 7 * p.nick * Math.sin(T * 2 * PI / 0.6) : 0) + (p.skaka ? 5 * p.skaka * Math.sin(T * 2 * PI / 0.36) : 0);
+  const nick = (p.nick || 0) * (1 - Math.cos(2 * PI * T / 0.7)) / 2;   // ett riktigt nick: ner och tillbaka, aldrig uppåt
+  let hg = (p.huvud || 0) - 14 * nick + (p.skaka ? 5 * p.skaka * Math.sin(T * 2 * PI / 0.36) : 0);
   const ner = kl(-hg / 14), horn = p.horn || [0, 0, 0];
   hg = hg > 0 ? hg : -7 * ner + (hg + 14 * ner);
   hg += -1.4 * sjunkH + 2.5 * horn[2];
-  const ned = 0.6 * SANK * sjunkH + 78 * ner;
+  const ned = 0.6 * SANK * sjunkH + 78 * ner + 30 * nick;
   const svans = (p.svans || 0) + 6 * Math.sin(fasS - 1.1) * amp + 2.5 * Math.sin(2 * PI * T / 3.7) * (1 - amp);
   const tugg = p.tugg || 0, tf = 2 * PI * 2.3 * T;
   const kropp = () => { c.translate(0, SANK * sjunk); c.rotate((0.5 * Math.sin(fasS) * amp) * PI / 180);
@@ -63,9 +64,10 @@ function rita(c, p, T, R, P, B) {
   c.save(); vrid('ora-2', -1.0 * sjunkH + 6 * (horn[0] - horn[1])); c.translate(0, -8 * Math.max(horn[0], horn[1])); c.drawImage(B['ora-2'], 0, 0); c.restore();
   c.drawImage(B.huvud, 0, 0);
   R.kinder.forEach(([x, y, r]) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, R.kind_farg + 'AA'); g.addColorStop(0.6, R.kind_farg + '66'); g.addColorStop(1, R.kind_farg + '00');
-    c.save(); c.translate(x, y); c.scale(1, 0.78); c.translate(-x, -y); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 2 * PI); c.fill(); c.restore(); });
+    c.save(); c.translate(x, y - 10 * kl(p.lycklig || 0)); c.scale(1, 0.78); c.translate(-x, -y); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 2 * PI); c.fill(); c.restore(); });
   // ögonen: blick, blinkar ungefär var fjärde sekund
-  const bl = p.blick || [0, 0], fasB = ((T + 0.7) % 3.9) / 0.17, sl = fasB < 1 ? 1 - 0.95 * Math.sin(PI * fasB) : 1;
+  const bl = p.blick || [0, 0], fasB = ((T + 0.7) % 3.9) / 0.17, ly = kl(p.lycklig || 0);
+  const sl = Math.min(fasB < 1 ? 1 - 0.95 * Math.sin(PI * fasB) : 1, 1 - 0.9 * kl(ly / 0.5)), glada = ly > 0.5;
   // ögonen (putsade 19/12, som hjältens målade ögon): lite mindre, varmt mörkbruna med en mjuk ljusare botten, en stor och en liten glans
   for (const [x, y, r0] of R.oga) { const r = r0 * 0.86, ex = x + bl[0] * r * 0.3, ey = y + 4 + bl[1] * r * 0.28;
     if (sl > 0.12) { const ry = Math.max(2, r * 1.12 * sl), g = c.createRadialGradient(ex, ey + ry * 0.45, r * 0.1, ex, ey, r * 1.1);
@@ -73,6 +75,7 @@ function rita(c, p, T, R, P, B) {
       c.fillStyle = g; c.beginPath(); c.ellipse(ex, ey, r, ry, 0, 0, 2 * PI); c.fill();
       c.fillStyle = 'rgba(255,255,255,0.95)'; c.beginPath(); c.ellipse(ex - r * 0.32, ey - ry * 0.36, r * 0.3, r * 0.3 * sl, 0, 0, 2 * PI); c.fill();
       c.fillStyle = 'rgba(255,255,255,0.75)'; c.beginPath(); c.ellipse(ex + r * 0.3, ey + ry * 0.34, r * 0.12, r * 0.12 * sl, 0, 0, 2 * PI); c.fill(); }
+    else if (glada) { c.strokeStyle = '#2B2523'; c.lineWidth = r * 0.4; c.lineCap = 'round'; c.beginPath(); c.arc(ex, ey + r * 0.45, r * 0.9, 1.15 * PI, 1.85 * PI); c.stroke(); }   // glada ögon ^^
     else { c.strokeStyle = '#2B2523'; c.lineWidth = r * 0.42; c.lineCap = 'round'; c.beginPath(); c.arc(ex, ey - r * 0.4, r, 0.12 * PI, 0.88 * PI); c.stroke(); } }
   // munnen: le (ett mjukt streck som smalnar mot mungiporna), glad (liten öppen mun med tunga, som hjältens), tugg (stängd, rör sig)
   const [mx, my, w] = R.mun, glad = p.mun === 'glad' && tugg < 0.5 ? 1 : 0;
