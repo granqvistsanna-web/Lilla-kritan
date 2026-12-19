@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sv" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DA-1 – åtta nya scener i Dis och motljus</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #FBF6EC; --ink: #2C2A28; --mute: #7B766E; --bar: rgba(251, 246, 236, .86); --line: rgba(44, 42, 40, .12); --on: #2C2A28; --onink: #FBF6EC; }
+  [data-theme=dark] { --bg: #1B1C1F; --ink: #F1ECE2; --mute: #9A958C; --bar: rgba(27, 28, 31, .86); --line: rgba(241, 236, 226, .14); --on: #F1ECE2; --onink: #1B1C1F; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.45 Fredoka, system-ui, sans-serif; }
+  nav { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 20px; background: var(--bar); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  nav b { font-weight: 600; margin-right: 10px; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  button kbd { font: inherit; color: var(--mute); margin-right: 6px; }
+  button[aria-pressed=true] { background: var(--on); color: var(--onink); border-color: var(--on); }
+  button[aria-pressed=true] kbd { color: inherit; opacity: .6; }
+  .sp { flex: 1; }
+  main { padding: 20px; display: grid; gap: 22px 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+  section h2 { font: 600 19px/1.2 Fredoka, sans-serif; margin: 8px 0 2px; }
+  section p { margin: 0; color: var(--mute); font-size: 14px; }
+  section p b { color: var(--ink); font-weight: 500; }
+  img { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; outline: 1px solid var(--line); cursor: zoom-in; }
+  body:not([data-v="0"]) main { grid-template-columns: 1fr; max-width: 1500px; margin: 0 auto; }
+  body:not([data-v="0"]) section:not(.vald) { display: none; }
+  body:not([data-v="0"]) img { cursor: zoom-out; }
+  body:not([data-v="0"]) section p { font-size: 17px; }
+</style>
+<body data-v="0">
+<nav>
+  <b>DA-1 nya scener</b>
+  <button data-k="0"><kbd>0</kbd>Alla</button>
+  <span id="knappar" style="display:contents"></span>
+  <span class="sp"></span>
+  <button data-k="c"><kbd>c</kbd>Utan collage</button>
+  <button data-k="d"><kbd>d</kbd>Mörkt</button>
+</nav>
+<main></main>
+<script>
+  // [nummer, namn, ljuset, berättelsen den kan bära]
+  const S = [
+    ['1', 'Vattenhålet', 'Mitt på dagen, svalt blått vatten som speglar himlen.', 'Triceratopsen dricker, dinon ser sig själv i vattnet. Spegelbild, ringar på vattnet, dricka.'],
+    ['2', 'Ormbunksskogen', 'Grön skugga med solkatter, ljusstrålar snett uppifrån.', 'En rad plattor sticker upp över buskarna: vem är det? Stegosaurusen. Gisspausen som i formatet.'],
+    ['3', 'Stranden', 'Ljus förmiddag, turkost hav, varm sand, berget på andra sidan viken.', 'Spår i sanden, vågor som kommer och går, flygödlan visar vägen över vattnet.'],
+    ['4', 'Grottan med ljus inifrån', 'Dagsljus ute, varmt guldljus inne där solen faller genom ett hål i taket.', 'Vad lyser där inne? Dinon tutar och grottan svarar: ekot. Inte mörk, inte läskig.'],
+    ['5', 'Kvällen', 'Solnedgång: persika och rosa himmel, lila berg, långa blå skuggor, första stjärnan.', 'Dinon och triceratopsen sitter och tittar på solen. Godnatt, vila, hemåt i morgon.'],
+    ['6', 'Regn och regnbåge', 'Svalt grått som ljusnar, sista dropparna, regnbåge över Vattenfallsberget.', 'Regnet går förbi, pölar att plaska i, regnbågens färger. Stegosaurusen är med.'],
+    ['7', 'Boet med äggen', 'Tidig morgon, klar och ljus, dagg som glittrar.', 'Tre ägg i ett bo: räkna till tre. Ett ägg gungar. Vems bo är det?'],
+    ['8', 'Utsikten från berget', 'Högt och luftigt, molnen under oss, hela landet långt ner.', 'Dinon ser långt: floden, ängen, vattenfallet. Flygödlan flyger förbi. Högt och lågt.'],
+  ];
+  document.getElementById('knappar').innerHTML = S.map(([n, namn]) => `<button data-k="${n}"><kbd>${n}</kbd>${namn}</button>`).join('');
+  document.querySelector('main').innerHTML = S.map(([n, namn, ljus, ber]) => `<section data-v="${n}"><img data-n="0${n}" src="stillbilder-collage/0${n}.jpg" alt="${namn}"><h2>${n} ${namn}</h2><p><b>Ljus:</b> ${ljus}</p><p><b>Berättelse:</b> ${ber}</p></section>`).join('');
+  const B = document.body, H = document.documentElement;
+  function tryck(k) {
+    if (k === 'c') { B.classList.toggle('utan'); for (const i of document.querySelectorAll('img')) i.src = `${B.classList.contains('utan') ? 'stillbilder' : 'stillbilder-collage'}/${i.dataset.n}.jpg`; }
+    else if (k === 'd') H.dataset.theme = H.dataset.theme === 'dark' ? 'light' : 'dark';
+    else if ('012345678'.includes(k)) { B.dataset.v = k; for (const s of document.querySelectorAll('section')) s.classList.toggle('vald', s.dataset.v === k); }
+    else if (k === 'ArrowRight' || k === 'ArrowLeft') { const v = +B.dataset.v || 0; return tryck(String(v ? (v + (k === 'ArrowRight' ? 0 : -2) + 8) % 8 + 1 : 1)); }
+    for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed', b.dataset.k === B.dataset.v || (b.dataset.k === 'd' && H.dataset.theme === 'dark') || (b.dataset.k === 'c' && B.classList.contains('utan')));
+  }
+  addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey) tryck(e.key); });
+  document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tryck(b.dataset.k); });
+  document.querySelector('main').addEventListener('click', e => { const s = e.target.closest('section'); if (e.target.tagName === 'IMG') tryck(B.dataset.v === '0' ? s.dataset.v : '0'); });
+  tryck('0');
+</script>
