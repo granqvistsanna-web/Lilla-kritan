@@ -61,6 +61,10 @@ const GANG1: (f64, f64) = (0.3, 5.6);
 const GANG2: (f64, f64) = (19.5, 20.7);
 const KLATTRA: f64 = 20.7;
 const LYFT: (f64, f64) = (21.35, 22.6);
+/// bakfötternas steg när dinon glider upp på stenen (vänster, höger): två steg var, en fot i taget
+const BAK_STEG: [[(f64, f64); 2]; 2] = [[(21.4, 21.7), (22.0, 22.3)], [(21.7, 22.0), (22.3, 22.6)]];
+/// när bakfoten sätts ner: där vilobenet står mitt i nästa stödfas (sist där den står när dinon står still)
+const BAK_PLANT: [[f64; 3]; 2] = [[21.15, 21.85, 23.0], [21.15, 22.15, 23.0]];
 const BETT: (f64, f64) = (24.7, 25.05);
 const TUGGA: (f64, f64) = (25.1, 27.7);
 const KR_T: kr::Tider = kr::Tider { inn: [12.4, 12.8], rit: [13.0, 16.2], vanta: [16.4, 17.2], ut: [18.0, 18.8] };
@@ -78,6 +82,10 @@ fn ramp(u: f64, r: f64) -> f64 {
     if u < r { v * u * u / (2. * r) } else if u > 1. - r { 1. - v * (1. - u) * (1. - u) / (2. * r) } else { v * (u - r / 2.) }
 }
 fn v3(a: &Value) -> Vec3 { vec3(a[0].as_f64().unwrap() as f32, a[1].as_f64().unwrap() as f32, a[2].as_f64().unwrap() as f32) }
+/// hur långt bakfot i har kommit i sitt steg (0..1), None mellan stegen
+fn bak_steg_u(i: usize, t: f64) -> Option<f64> {
+    BAK_STEG[i].iter().find(|s| t > s.0 && t < s.1).map(|s| (t - s.0) / (s.1 - s.0))
+}
 fn rot(x: f64, y: f64, z: f64) -> Quat { Quat::from_rotation_y(y as f32) * Quat::from_rotation_x(x as f32) * Quat::from_rotation_z(z as f32) }
 
 struct Punkt { ben: NodeId, p: Vec3, n: Vec3, r: f64 }
@@ -115,6 +123,8 @@ pub struct Dino {
     nos: Vec<Punkt>,
     /// tårna och deras höjd i vila (kontaktskuggorna)
     tar: Vec<(NodeId, f32)>,
+    /// bakfötternas z där de sätts ner under glidningen upp på stenen (NAN: benen i vila)
+    bak_plant: [[f32; 3]; 2],
     kinder: Vec<Punkt>,
     #[allow(dead_code)]
     prickar: Vec<Punkt>,
@@ -170,9 +180,17 @@ impl Dino {
         let huvud_vila = farg[huvud].position;
         let vm = |sc: &Scene, n: &str| sc.world_matrix(ben[n]).transform_point3(Vec3::ZERO);
         let bakta = (vm(&farg, "rearToe.L") + vm(&farg, "rearToe.R")) * 0.5 - vec3(0., vila_y, 0.);
-        let mut d = Self { farg, mask: Scene::new(), rot: inst.root, vila_y, ben, huvud_vila, bakta, ogon, nos, tar, kinder, prickar, mun, huvud, s,
+        let mut d = Self { farg, mask: Scene::new(), rot: inst.root, vila_y, ben, huvud_vila, bakta, ogon, nos, tar, bak_plant: [[f32::NAN; 3]; 2], kinder, prickar, mun, huvud, s,
             sten: vec![], sten_c: Vec3::ZERO, sten_ry: 0., sten_spricka: vec![], sten_drag: vec![], sten_ruta: [0.; 4], sten_skal: vec![],
             sten_mitt: [0.; 2], sten_radie: 0., frukt: Vec3::ZERO, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) };
+
+        // bakfötternas platser: där vilobenen står vid de tiderna
+        let mut plant = [[0f32; 3]; 2];
+        for i in 0..2 { for k in 0..3 {
+            let mut sc = d.farg.clone(); d.posera(&mut sc, BAK_PLANT[i][k]);
+            plant[i][k] = sc.world_matrix(d.ben[["rearToe.L", "rearToe.R"][i]]).w_axis.z;
+        } }
+        d.bak_plant = plant;
 
         // stenen: framfötternas sulor i slutläget avgör var den ligger och hur hög den är
         let mut sc = d.farg.clone();
@@ -233,14 +251,16 @@ impl Dino {
             for t in [8.3, 9.9] { let mut sc = d.farg.clone(); d.posera(&mut sc, t); let (m, _) = d.mun_varld(&sc);
                 eprintln!("munnen vid {t} s: {m:?}, frukten {:?}, avstånd {:.2}", d.frukt, (d.frukt - m).length()); }
             eprintln!("sten c {c:?} ry {ry:.3}, sulor {:?} {:?} → {sula:.3}", fl, fr);
-            for i in 0..=24 {
-                let t = KLATTRA - 0.2 + i as f64 * 0.1; let mut sc = d.farg.clone(); d.posera(&mut sc, t);
+            for i in 0..=50 {
+                let t = KLATTRA - 0.2 + i as f64 * 0.05; let mut sc = d.farg.clone(); d.posera(&mut sc, t);
                 let mut v = String::new();
                 for n in ["frontToe.L", "frontToe.R"] { let q = fot(&sc, n);
                     // tåspetsen ca 0,1 m före tåleden; minsta marginal längs foten
                     let marg = (0..=10).map(|j| { let z = q.z + FOT.0 + (FOT.1 - FOT.0) * j as f32 / 10.; q.y - SULA - sten_hojd(c, ry, q.x, z) }).fold(f32::MAX, f32::min);
                     v += &format!(" {n}: z {:.2} sula {:.3} marginal {:.3} |", q.z, q.y - SULA, marg); }
-                eprintln!("{t:.1}{v}");
+                for (id, y0) in &d.tar[2..] { let w = sc.world_matrix(*id).w_axis; v += &format!(" bak {:.3} z {:.3}", w.y - y0, w.z); }
+                v += &format!(" rot y {:.3}", sc[d.rot].position.y);
+                eprintln!("{t:.2}{v}");
             }
         }
 
@@ -255,6 +275,21 @@ impl Dino {
         mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
         d.mask = mask;
         d
+    }
+
+    /// fötterna i marken eller på stenen: lägsta tån (över marken eller stenens topp under foten) sätts på ytan
+    fn plantera(&self, sc: &mut Scene) {
+        let lagst = self.tar.iter().map(|(id, y0)| { let w = sc.world_matrix(*id).w_axis;
+            w.y - y0 - self.sten_under(w.x, w.z) }).fold(f32::MAX, f32::min);
+        if lagst.is_finite() { let p = sc[self.rot].position; sc[self.rot].position = p - vec3(0., lagst, 0.); }
+    }
+
+    /// var bakfot i (0 vänster, 1 höger) ska stå i z: stilla mellan stegen, mjukt fram under steget
+    fn bak_mal(&self, i: usize, t: f64) -> f32 {
+        let p = self.bak_plant[i];
+        let s = BAK_STEG[i];
+        if t < s[0].0 { p[0] } else if t < s[0].1 { p[0] + (p[1] - p[0]) * mjuk((t - s[0].0) / (s[0].1 - s[0].0)) as f32 }
+        else if t < s[1].0 { p[1] } else { p[1] + (p[2] - p[1]) * mjuk((t - s[1].0) / (s[1].1 - s[1].0)) as f32 }
     }
 
     /// stenens högsta punkt under en fot (tåleden i x, z; foten från hälen till tåspetsen), 0 utanför stenen
@@ -281,10 +316,16 @@ impl Dino {
         let fas = TAU * (z - Z_START) / (FART * STEG);
         // bakbenen tar korta steg när dinon glider upp på stenen
         let ut_bak = (fart / FART).min(1.) * if t > LYFT.0 - 0.2 { 0.55 } else { 1. };
+        // bakbenen går inte heller med gången där: de tar egna steg med fötterna stilla i marken (bak_ik)
+        let glid = t > LYFT.0 - 0.2;
+        let ut_bakben = if glid { 0. } else { ut_bak };
+        for (i, nedre) in ["rearHorselink.L", "rearHorselink.R"].iter().enumerate() {
+            if let Some(u) = bak_steg_u(i, t) { vrid(nedre, 0.5 * (PI * u).sin(), 0., 0.); }
+        }
         // framfötterna går inte när dinon glider upp på stenen (de lyfts för sig)
         let ut_fram = if t > LYFT.0 - 0.2 { 0. } else { ut_bak };
-        for (ovre, nedre, f, ut) in [("frontLeg.L_01", "frontLwr.L", 0., ut_fram), ("rearLwr.R", "rearHorselink.R", 0., ut_bak),
-            ("frontLeg.R_01", "frontLwr.R", 0.5, ut_fram), ("rearLeg.L_01", "rearHorselink.L", 0.5, ut_bak)] {
+        for (ovre, nedre, f, ut) in [("frontLeg.L_01", "frontLwr.L", 0., ut_fram), ("rearLwr.R", "rearHorselink.R", 0., ut_bakben),
+            ("frontLeg.R_01", "frontLwr.R", 0.5, ut_fram), ("rearLeg.L_01", "rearHorselink.L", 0.5, ut_bakben)] {
             let ph = fas + f * TAU;
             vrid(ovre, -SVING * ut * ph.sin(), 0., 0.);
             vrid(nedre, 0.36 * ut * ph.cos().max(0.), 0., 0.);
@@ -339,10 +380,25 @@ impl Dino {
         let bas = vec3(0., self.vila_y + (0.005 * ut_bak * (2. * fas).cos()) as f32, z as f32);
         sc[self.rot].rotation = q;
         sc[self.rot].position = bas + self.bakta - q * self.bakta;
-        // fötterna i marken eller på stenen: lägsta tån (över marken eller stenens topp under foten) sätts på ytan
-        let lagst = self.tar.iter().map(|(id, y0)| { let w = sc.world_matrix(*id).w_axis;
-            w.y - y0 - self.sten_under(w.x, w.z) }).fold(f32::MAX, f32::min);
-        if lagst.is_finite() { let p = sc[self.rot].position; sc[self.rot].position = p - vec3(0., lagst, 0.); }
+        self.plantera(sc);
+        // bakfötterna står still i marken medan dinon glider fram: lårets vinkel sätts så att foten hamnar där den ska
+        if glid && !self.bak_plant[0][0].is_nan() {
+            for (i, (ovre, ta)) in [("rearLeg.L_01", "rearToe.L"), ("rearLwr.R", "rearToe.R")].iter().enumerate() {
+                let (Some(&ob), Some(&tb)) = (self.ben.get(*ovre), self.ben.get(*ta)) else { continue };
+                let mal = self.bak_mal(i, t);
+                let bas = sc[ob].rotation;
+                let mut zav = |d: f32| { sc[ob].rotation = bas * Quat::from_rotation_x(d); sc.world_matrix(tb).w_axis.z };
+                let (mut d0, mut z0, mut d1) = (0f32, zav(0.), 0.05f32);
+                let mut z1 = zav(d1);
+                for _ in 0..5 {
+                    if (z1 - z0).abs() < 1e-6 || (z1 - mal).abs() < 1e-4 { break; }
+                    let d2 = (d1 + (mal - z1) * (d1 - d0) / (z1 - z0)).clamp(-0.9, 0.9);
+                    (d0, z0, d1) = (d1, z1, d2);
+                    z1 = zav(d1);
+                }
+            }
+            self.plantera(sc);
+        }
 
         let blinka = blink(t, &[2.4, 4.6, 12.9, 14.8, 16.1, 19.9, 21.9, 31.2]);
         let mun = 0.1 + 0.3 * ser + 0.35 * str1 + 0.45 * str2 + 0.6 * glad1 + 0.9 * forv + 0.2 * titta
