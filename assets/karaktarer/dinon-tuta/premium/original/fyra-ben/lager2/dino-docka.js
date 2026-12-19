@@ -66,19 +66,22 @@ const FAMILJ = {
     farg: { hue: 190, hue2: 205, matt: 0.72, matt2: 0.9, ljus: -0.04, ljus2: 0, mage: { hue: 48, matt: 0.6, ljus: 0.05 } } },
   // mamma: 1,6 gånger hjälten, litet avlångt huvud på lång hals, långa ben, lång svans, ögonfransar
   mamma:  { k: 0.80, stegL: 40, huvud: [0.8, 0.74], hals: 1.32, kropp: 0.95, ben: 26, svans: [1.25, 0.95], oga: 1.1, fransar: 1, utanKind: true,   // inga rosa kinder på mamma, inte heller när hon skrattar (Sanna 19/12)
-    lar: { x: 866, y: 526, rx: 84, ry: 64 },   // sittande lår på hennes bakhöft (benfästet NB 861), inte hjältens (800, 518) mitt på magen; y 552 låg under magen som ett ägg på marken (19/12)
+    lar: { x: 866, y: 526, rx: 84, ry: 64, fot: { fram: 128, bak: -40, h: 44 } },   // sittande lår på hennes bakhöft (benfästet NB 861), inte hjältens (800, 518) mitt på magen; y 552 låg under magen som ett ägg på marken (19/12)
     svansFlytt: [-8, -34], svansVrid: -7, svansLang: [1.6, 0.92],   // lång, smal svans som en diplodocus (Sanna 19/12)   // svansen högre upp på den rundade bakdelen och lite uppåt (Sanna 19/12: "tail should go up a bit")
     // svansen i kod som en diplodocus (Sanna 19/12: "create new longer tail in code", "study species dino tail and mimic"): bred rot som fortsätter höften,
     // ryggens linje rakt bakåt, nästan vågrät (släpar inte), smalnar långsamt till en tunn piskspets, en rad små taggar som krymper bakåt
     svansKod: { rot: [935, 526], L: 640, bred: 72, spets: 4, form: 1.6, vinkel: [12, -1, -24], mage: 0, skarv: 34, mjukKant: 10,
       tagg: { fran: 30, till: 0.62, steg: 30, bas: 26, hojd: 15 } },
+    tassarFram: { a: 0, k: 65 },
+    bojUtanKropp: { k: 0.6, hals: 30, huvud: 12, form: 1.0 },
     gangFram: true,   // gången framåt (Sanna 19/12: "look like walking backwards")
     tanderOppen: true,   // tänder bara i öppen mun, större då (Sanna 19/12)
     halsMjuk: { k: 1.3, form: 1.05, bias: 30, svaj: 4 },   // "make neck more bendy" (Sanna 19/12); bias: halsen snett framåt-uppåt som en apatosaurus
     halsLang: { y: 322, P: 55, n: 4 },   // mycket lång hals som en diplodocus (Sanna 19/12): halsbågen 4 × 55 px längre
     // halsen i kod, en egen del skild från kroppen (Sanna 19/12: "can neck be code … separated from body"); klipp = kroppsbildens hals bort, axeltaggen (350–396) ligger kvar på kroppen
-    halsKod: { F: 448, S: [455, 491], Bk: 558, R: 0.8, bred: { fram: 60, bak: 74, langd: 230 }, mjukKant: 12, magSvep: [115, 210], magTona: [[0, 1], [0.4, 1], [0.75, 0.45], [1, 0.12]], magMjuk: 8, prickFran: 120, magBro: [[505, 380], [548, 445], [612, 506], [690, 548], [760, 570], [760, 592], [640, 582], [540, 548], [480, 484], [468, 400]],   // ljus bro över bröstet från halsens magrand ner i kroppens ljusa mage (Sanna 19/12: "connect white part from neck with belly")   // magranden tonas ut uppåt, mjuk kant, prickarna börjar högre upp (Sanna 19/12)   // magranden böjer bakåt nertill och går över i kroppens ljusa mage (Sanna 19/12)
-      klipp: [],   // kroppen saknar hals (kropp-utan-hals.py), inget att klippa bort
+    halsKod: { F: 448, S: [455, 491], Bk: 558, R: 0.8, bred: { fram: 70, bak: 74, langd: 230 }, mjukKant: 12, rensa: true, magSvep: [115, 210], magTona: [[0, 1], [0.4, 1], [0.75, 0.45], [1, 0.12]], magMjuk: 8, prickFran: 120, magBro: [[505, 380], [548, 445], [612, 506], [690, 548], [760, 570], [760, 592], [640, 582], [540, 548], [480, 484], [468, 400]],   // ljus bro över bröstet från halsens magrand ner i kroppens ljusa mage (Sanna 19/12: "connect white part from neck with belly")   // magranden tonas ut uppåt, mjuk kant, prickarna börjar högre upp (Sanna 19/12)   // magranden böjer bakåt nertill och går över i kroppens ljusa mage (Sanna 19/12)
+      klipp: [], klippForm: [[300, 322], [516, 322], [520, 326], [509, 330], [494, 340], [484, 350], [479, 360], [475, 370], [471, 380], [469, 390], [466, 400], [463, 410], [461, 420], [458, 430], [300, 430]],   // klippForm: bröstets kant (y 300–430) skalas av upp till 11 px, mjukt i ändarna, där den stack ut framför halsen (dubbel kontur, Sanna 19/12 "polish mom chest")
+        // kroppen saknar hals (kropp-utan-hals.py), inga rektanglar; halsbasen 10 px bredare fram (bred.fram 70) täcker bröstets kant nertill
       fyll: 'rgb(189,147,205)', mage: 'rgb(242,222,221)', skugga: 'rgba(110,62,140,0.22)', dx: 58, dy: 14, huvudDx: 22, skarv: null,   // ingen bred toning; basen vidgas i ett mjukt S in i bröstet och ryggen (bred) och får en smal mjuk kant (mjukKant) (Sanna 19/12: "smoother, less blurry")   // huvudet lite bakåt på halsen så att huvudets taggar fortsätter halsens rad (Sanna 19/12)
         // färger ur kropp-utan-hals-sanna.jpg
       rand: 'rgb(104,64,118)', taggFarg: 'rgb(133,88,154)', tagg: { forst: 70, steg: 31, bas: 14, hojd: 17 } },
@@ -307,6 +310,12 @@ async function ladda(mapp = '', form = {}) {
     // fm.halsMax (syskon 1, kort tjock hals): halsen böjs högst så många grader, resten läggs på huvudet. Remsorna vrids kring halsens bakkant,
     // så en kort, tjock hals som böjs över ca 40° viker framsidan in under kroppen och huvudet lossnar (plocka, 19/12)
     if (fm.halsMax != null && Math.abs(st.hals) > fm.halsMax) { const ext = st.hals - Math.sign(st.hals) * fm.halsMax; st = { ...st, hals: st.hals - ext, huvud: st.huvud - ext, rot: st.rot - (st.rot < 0 ? ext * 0.25 : 0) }; }   // huvudet behåller sin vinkel (nosen ner), kroppen lutar lite mer framåt
+    // fm.bojUtanKropp (mamma): med sin långa hals når hon marken utan att sänka kroppen; när halsen böjs långt ner (plocka) och frambenen står
+    // tas kroppens sänkning och framåtlutning bort till den delen, så att frambenen inte glider upp i magen (Sanna 19/12: "no broken parts")
+    // fm.tassarFram (mamma): när hon lägger sig och sträcker fram den närmre framtassen följer den bortre med och lägger sig bakom den (k: indragen längs benet), i stället för att
+    // tryckas upp i magen, där tårna stack upp bakom den närmre tassen vid bröstet (Sanna 19/12: "avoid leg behind chest stick up behind body")
+    if (fm.tassarFram) { const k = ss(30, 70, st.aNF) * (1 - st.pNF) * (1 - st.pBF); if (k > 0) st = { ...st, aBF: st.aBF + (st.aNF + fm.tassarFram.a - st.aBF) * k, kBF: st.kBF + (st.kNF + fm.tassarFram.k - st.kBF) * k }; }
+    if (fm.bojUtanKropp) { const B = fm.bojUtanKropp, k = ss(40, 90, st.hals) * Math.min(st.pNF, st.pBF); if (k > 0) st = { ...st, y: st.y * (1 - B.k * k), rot: st.rot * (1 - B.k * k), hals: st.hals + B.hals * k, huvud: st.huvud + B.huvud * k, halsForm: st.halsForm + (B.form - st.halsForm) * k }; }   // hals/huvud: halsen böjs i stället längre ner så att munnen ändå når marken
     // fm.halsMjuk (mamma): böjligare hals – böjen sprids över hela halsen (form), förstärks (k), en liten framåtböj i vila (bias) och ett mjukt svaj (svaj, grader)
     // bara små böjar (vila, gång, prat) blir mjukare; stora poser (plocka, huka, sova, > 50°) ritas som förut så att halsen inte viks ihop
     const hm = fm.halsMjuk, stor = hm ? ss(20, 50, Math.abs(st.hals)) : 1;
@@ -427,7 +436,11 @@ async function ladda(mapp = '', form = {}) {
     korn();
     // halsen smalnar av uppåt (K.bred: så mycket bredare vid basen, fram och bak, över langd px längs halsen)
     const tb = i => 1 - ss(0, K.bred.langd / HALS.steg, i), Fi = i => K.F - K.bred.fram * tb(i), Bi = i => K.Bk + K.bred.bak * tb(i), Si = (i, j) => K.S[j] - K.bred.fram * (j ? 0.55 : 1) * tb(i) + (j && K.magSvep ? K.magSvep[0] * (1 - ss(0, K.magSvep[1] / HALS.steg, i)) ** 2 : 0), R = K.R;
-    const kontur = new Path2D(); for (let i = iMax; i >= 0; i--) kontur.lineTo(...P(i, Fi(i)));
+    // framkanten ligger ~200 px från vridkanten (ryggen): i en skarp böj framåt viker den sig över sig själv och blir en ögla/krok vid bröstet.
+    // K.rensa: punkter som går bakåt längs halsen (mot ryggens riktning) hoppas över, så framkanten blir en jämn innerböj
+    const FR = []; for (let i = 0; i <= iMax; i++) { const q = P(i, Fi(i)); if (K.rensa && FR.length) { const a = P(Math.max(0, i - 1), Bi(i - 1)), b = P(i, Bi(i)), l = FR[FR.length - 1];
+        if ((q[0] - l[0]) * (b[0] - a[0]) + (q[1] - l[1]) * (b[1] - a[1]) <= 0) continue; } FR.push(q); }
+    const kontur = new Path2D(); for (let i = FR.length - 1; i >= 0; i--) kontur.lineTo(...FR[i]);
     const mid = (Fi(0) + Bi(0)) / 2, rad0 = (Bi(0) - Fi(0)) / 2;
     for (let a = 0; a <= 16; a++) { const v = PI * a / 16; kontur.lineTo(...P(0, mid - rad0 * Math.cos(v), rad0 * R * Math.sin(v))); }   // rund bas nedåt
     for (let i = 0; i <= iMax; i++) kontur.lineTo(...P(i, Bi(i)));
@@ -455,7 +468,7 @@ async function ladda(mapp = '', form = {}) {
     const rygg = new Path2D(); for (let i = 0; i <= iMax; i++) rygg.lineTo(...P(i, Bi(i))); f.strokeStyle = K.skugga; f.lineWidth = 26; if (!over) f.stroke(rygg);   // mörkare ryggsida
     f.restore();
     f.strokeStyle = K.rand; f.lineWidth = 4.5; if (!over) f.stroke(kontur);
-    const fram = new Path2D(); for (let i = 0; i <= iMax; i++) fram.lineTo(...P(i, Fi(i)));   // framkanten (skarven ritar den skarpt efter den mjuka kanten)
+    const fram = new Path2D(); for (const q of FR) fram.lineTo(...q);   // framkanten (skarven ritar den skarpt efter den mjuka kanten)
     f.restore();
     const kant = new Path2D(); for (let i = iMax; i >= 0; i--) kant.lineTo(...P(i, Fi(i) - 60));
     for (let a = 0; a <= 16; a++) { const v = PI * a / 16; kant.lineTo(...P(0, mid - rad0 * Math.cos(v), rad0 * R * Math.sin(v))); }
@@ -527,7 +540,7 @@ async function ladda(mapp = '', form = {}) {
     // kroppen behåller 4 px (kx) under remsornas bakkant så att ryggen inte glipar i små böjar; i stora böjar (huka, plocka, sova) står den remsan
     // annars kvar rak och blir lösa bitar med vit kant bakom halsen (syskonen, 19/12), så den tas bort när halsens topp lutar mer än 6°, utom närmast axeln (30 px), där den täcker glipan i ryggen
     const bojd = Math.abs(g.bage[Math.min(iMax, g.bage.length - 1)].th) > rad(6);
-    med(g.Mk, () => { const p = new Path2D(); p.rect(-W, -H - TAK, 3 * W, 3 * H + TAK); if (fm.halsKod) for (const [y0, y1, x1] of fm.halsKod.klipp) p.rect(HALS.x0, y0, x1 - HALS.x0, y1 - y0); else { p.rect(HALS.x0, 0, HALS.kx - HALS.x0, HALS.klipp); if (HALS.kxTopp) p.rect(HALS.kx, 0, HALS.x1 + 4 - HALS.kx, HALS.kxTopp); else if (bojd) p.rect(HALS.kx, 0, HALS.x1 + 2 - HALS.kx, HALS.klipp - 30); } f.clip(p, 'evenodd'); f.drawImage(B.kropp, 0, 0); });
+    med(g.Mk, () => { const p = new Path2D(); p.rect(-W, -H - TAK, 3 * W, 3 * H + TAK); if (fm.halsKod) { for (const [y0, y1, x1] of fm.halsKod.klipp) p.rect(HALS.x0, y0, x1 - HALS.x0, y1 - y0); if (fm.halsKod.klippForm) { fm.halsKod.klippForm.forEach(([x, y], i) => i ? p.lineTo(x, y) : p.moveTo(x, y)); p.closePath(); } } else { p.rect(HALS.x0, 0, HALS.kx - HALS.x0, HALS.klipp); if (HALS.kxTopp) p.rect(HALS.kx, 0, HALS.x1 + 4 - HALS.kx, HALS.kxTopp); else if (bojd) p.rect(HALS.kx, 0, HALS.x1 + 2 - HALS.kx, HALS.klipp - 30); } f.clip(p, 'evenodd'); f.drawImage(B.kropp, 0, 0); });
     // skarven hals–kropp (Sanna 19/12: "better join long neck and body"): halsens nedre del ritas en gång till över kroppen och tonas ut mot basen,
     // så att kroppens kontur inte skär av halsen och halsen växer ut ur axeln utan kant
     if (fm.svansKod) { sk(false); const cv = (SSKARV ||= document.createElement('canvas')); if (cv.width !== f.canvas.width || cv.height !== f.canvas.height) { cv.width = f.canvas.width; cv.height = f.canvas.height; }   // skarven svans–kropp: svansen över kroppens bakdel, mjuk rund ände inne i kroppen
