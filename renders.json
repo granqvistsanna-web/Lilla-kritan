@@ -1,5 +1,5 @@
 {
- "at": 1797681103,
+ "at": 1797681136,
  "jobb": [
   {
    "text": "familj-render.mjs",
@@ -7,14 +7,6 @@
    "koad": 1797680634,
    "start": 1797680634,
    "slut": 1797680673,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797680635,
-   "start": 1797680635,
-   "slut": 1797680639,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797681103,
-   "start": 1797681103
+   "start": 1797681103,
+   "slut": 1797681135,
+   "kod": 0
   }
  ]
 }
