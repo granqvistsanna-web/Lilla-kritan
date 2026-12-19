@@ -1,0 +1,802 @@
+//! Mat i trädet: första berättelseprovet med DA-1-dinon i 3D (2026-12-19). Ett prov, inget avsnitt.
+//! Dinon går fram till ett träd med en frukt på en gren, sträcker på halsen men når inte. Kritan ritar en sten,
+//! stenen blir riktig, dinon klättrar upp med framfötterna, äter frukten (tuggar) och blir glad.
+//!
+//! Dinon, toonen, konturen, ansiktet och kornet kommer från ../fframes (gång- och uttrycksprovet), oförändrade.
+//! Modellen är Meshys fyrbenta rigg (../dino2-rigg.glb): benen har ingen vila-rotation, så X nickar och svingar benen,
+//! Y vrider och dinon går mot +Z (åt höger i bild). Stenen är 3D (samma toon och kontur, så att fötterna står PÅ den);
+//! trädet, grenen och frukten är 2D, projicerade ur 3D-punkter. Kritan ritar med 102:s port av kritan-ritar.js.
+use fframes::three_d::*;
+fframes::include_media_dir!(pub struct Bilder, "media");
+use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video};
+use kritan::kritan_ritar as kr;
+use serde_json::Value;
+use std::collections::HashMap;
+use std::f64::consts::{PI, TAU};
+
+pub const WIDTH: usize = 1920;
+pub const HEIGHT: usize = 1080;
+const FPS: usize = 30;
+const LANGD: f64 = 34.0;
+const PAPPER: &str = "#F6EFE4";
+const KONTUR: u32 = 0xB23A62;
+const KONTUR_TJOCK: f32 = 0.011;
+/// munnens bredd mot leendet i ansikte.json (Sanna 19/12: mindre mun)
+const MUN_STORLEK: f32 = 0.72;
+/// gångens takt som i ../fframes: ett helt steg på 1,1 s, benen svingar ±0,26 rad, farten följer steget
+/// (fasen räknas här ur sträckan, så fötterna följer marken även när dinon går långsammare)
+const STEG: f64 = 1.1;
+const SVING: f64 = 0.26;
+const FART: f64 = 4. * 0.48 * 0.257 / STEG;
+
+// ---- platserna (m). Dinons z är rotens z; framtårna sitter 0,28 före, baktårna 0,22 bakom ----
+/// dinons z när den står med framfötterna på stenen
+const P: f64 = 1.5;
+const Z_START: f64 = -1.7;
+/// första stoppet under frukten
+const Z0: f64 = P - 0.8;
+/// framför stenen, innan klättringen
+const Z1: f64 = P - 0.58;
+/// hur mycket dinon reser sig (kring baktårna)
+const RES: f64 = 0.56;
+/// trädets stam (bakom dinon)
+const TRAD: [f32; 2] = [1.0, (P + 1.2) as f32];
+/// stenens form: superellips (plattare topp, brantare sidor), halvaxlar x och z; höjden räknas ur fötterna
+const STEN_RX: f32 = 0.5;
+const STEN_RZ: f32 = 0.42;
+const STEN_E: f32 = 0.7;
+/// sulan under tåleden (modellens fot är 0,07 under tåbenet)
+const SULA: f32 = 0.07;
+/// foten från hälen till tåspetsen, räknat från tåleden längs z
+const FOT: (f32, f32) = (-0.05, 0.08);
+const STEN_FARG: u32 = 0xBDB1D4;
+const STEN_KONTUR: u32 = 0x6C5A8C;
+const STEN_LINJE: &str = "#4F416A";
+const FRUKT_R: f64 = 0.11;
+
+// ---- tiderna (s) ----
+const GANG1: (f64, f64) = (0.3, 5.6);
+const GANG2: (f64, f64) = (19.5, 20.7);
+const KLATTRA: f64 = 20.7;
+const LYFT: (f64, f64) = (21.35, 22.6);
+const BETT: (f64, f64) = (24.7, 25.05);
+const TUGGA: (f64, f64) = (25.1, 27.7);
+const KR_T: kr::Tider = kr::Tider { inn: [12.4, 12.8], rit: [13.0, 16.2], vanta: [16.4, 17.2], ut: [18.0, 18.8] };
+const FYLL: [f64; 2] = [17.2, 17.9];
+/// kritan i en scen: samma storlek som i Kritans bok (kritan_ritar.rs KS = 0,33 · 1,25)
+const KRITA_S: f64 = 0.33 * 1.25;
+
+fn kl(x: f64) -> f64 { x.clamp(0., 1.) }
+fn mjuk(x: f64) -> f64 { let x = kl(x); x * x * (3. - 2. * x) }
+/// 0 → 1 mellan a och a + d, 1 → 0 mellan b och b + d
+fn fonster(t: f64, a: f64, b: f64, d: f64) -> f64 { mjuk((t - a) / d) - mjuk((t - b) / d) }
+/// jämn fart med mjuk start och mjukt slut (r = andelen som accelererar)
+fn ramp(u: f64, r: f64) -> f64 {
+    let u = kl(u); let v = 1. / (1. - r);
+    if u < r { v * u * u / (2. * r) } else if u > 1. - r { 1. - v * (1. - u) * (1. - u) / (2. * r) } else { v * (u - r / 2.) }
+}
+fn v3(a: &Value) -> Vec3 { vec3(a[0].as_f64().unwrap() as f32, a[1].as_f64().unwrap() as f32, a[2].as_f64().unwrap() as f32) }
+fn rot(x: f64, y: f64, z: f64) -> Quat { Quat::from_rotation_y(y as f32) * Quat::from_rotation_x(x as f32) * Quat::from_rotation_z(z as f32) }
+
+struct Punkt { ben: NodeId, p: Vec3, n: Vec3, r: f64 }
+
+/// ansiktets läge i en bildruta
+#[derive(Clone, Copy)]
+struct Min { oppen: f64, stor: f64, glad: f64, mun: f64, smal: f64, ledsen: f64 }
+
+/// dinons z: gången till trädet, steget fram till stenen och glidningen upp på den
+fn dino_z(t: f64) -> f64 {
+    Z_START + (Z0 - Z_START) * ramp((t - GANG1.0) / (GANG1.1 - GANG1.0), 0.18)
+        + (Z1 - Z0) * ramp((t - GANG2.0) / (GANG2.1 - GANG2.0), 0.3)
+        + (P - Z1) * mjuk((t - LYFT.0) / (LYFT.1 - LYFT.0))
+}
+/// hur mycket dinon har rest sig (radianer)
+fn resning(t: f64) -> f64 { RES * mjuk((t - KLATTRA) / 1.5) }
+
+/// stenens yta: höjden över marken i (x, z), 0 utanför
+fn sten_hojd(c: Vec3, ry: f32, x: f32, z: f32) -> f32 {
+    let p = 2. / STEN_E;
+    let s = 1. - ((x - c.x) / STEN_RX).abs().powf(p) - ((z - c.z) / STEN_RZ).abs().powf(p);
+    if s <= 0. { 0. } else { ry * s.powf(1. / p) }
+}
+
+pub struct Dino {
+    farg: Scene,
+    mask: Scene,
+    rot: NodeId,
+    vila_y: f32,
+    ben: HashMap<String, NodeId>,
+    huvud_vila: Vec3,
+    /// baktåns led i modellens rum (vridpunkten när dinon reser sig)
+    bakta: Vec3,
+    ogon: Vec<Punkt>,
+    nos: Vec<Punkt>,
+    /// tårna och deras höjd i vila (kontaktskuggorna)
+    tar: Vec<(NodeId, f32)>,
+    kinder: Vec<Punkt>,
+    #[allow(dead_code)]
+    prickar: Vec<Punkt>,
+    mun: Vec<Vec3>,
+    huvud: NodeId,
+    s: f64,
+    // stenen
+    sten: Vec<NodeId>,
+    sten_c: Vec3,
+    sten_ry: f32,
+    sten_spricka: Vec<Vec<Vec3>>,
+    sten_drag: Vec<kr::Drag>,
+    sten_ruta: [f64; 4],
+    sten_skal: Vec<[f64; 2]>,
+    sten_mitt: [f64; 2],
+    sten_radie: f64,
+    // frukten
+    frukt: Vec3,
+    renderer: Renderer,
+}
+
+impl Dino {
+    pub fn new() -> Self {
+        let model = Model::from_gltf(include_bytes!("../../dino2-rigg.glb")).expect("dino2-rigg.glb");
+        let mut farg = Scene::new();
+        let inst = model.add_to(&mut farg, None);
+        let b = model.bounds();
+        let vila_y = -b.min.y;
+        farg[inst.root].position = vec3(0., vila_y, 0.);
+        let (mid, parent) = farg.nodes().find(|(_, n)| matches!(&n.object, Object::Mesh(m) if m.skin.is_some())).map(|(id, n)| (id, n.parent())).expect("riggad mesh");
+        let (geo, skin, map) = { let m = farg[mid].mesh_mut().unwrap(); (m.geometry.clone(), m.skin.clone(), m.material.map.clone()) };
+        { let m = farg[mid].mesh_mut().unwrap(); let mut mat = Material::unlit(Rgb::WHITE);
+            // kritkorn, kritdrag och papperets tand inbakade i dinons textur (som ../fframes)
+            mat.map = Texture::decode(include_bytes!("../media/dino-tex-krita.png")).ok().map(std::sync::Arc::new).or(map); m.material = mat; m.cast_shadow = false; }
+        let mut skal = Node::mesh(skal_geometri(&geo), Material::unlit(Rgb::hex(KONTUR)).side(Side::Back)).named("skal");
+        if let Some(m) = skal.mesh_mut() { m.skin = skin; m.cast_shadow = false; m.receive_shadow = false; }
+        let sid = match parent { Some(p) => farg.add_to(p, skal), None => farg.add(skal) };
+        let ben: HashMap<String, NodeId> = ["root", "hips", "chest", "neck1", "head", "frontLeg.L_01", "frontLwr.L", "frontLeg.R_01", "frontLwr.R",
+            "rearLeg.L_01", "rearHorselink.L", "rearLwr.R", "rearHorselink.R", "tail_01", "tail3", "tail4", "tail_04",
+            "frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"]
+            .iter().filter_map(|n| inst.find(&farg, n).map(|id| (n.to_string(), id))).collect();
+        let a: Value = serde_json::from_str(include_str!("../../ansikte.json")).expect("ansikte.json");
+        let las = |k: &str| -> Vec<Punkt> { a[k].as_array().unwrap().iter().filter_map(|p| Some(Punkt {
+            ben: { let n = p["ben"].as_str()?; inst.find(&farg, n).or_else(|| inst.find(&farg, &n.replace("LegR_", "Leg.R_").replace("LegL_", "Leg.L_")))? }, p: v3(&p["p"]), n: v3(&p["n"]), r: p["r"].as_f64().unwrap_or(1.) })).collect() };
+        let (ogon, kinder, prickar) = (las("ogon"), las("kinder"), las("prickar"));
+        // näsborrarna isär åt sidorna (som ../fframes)
+        let mut nos = las("nos");
+        if nos.len() == 2 { let c = (nos[0].p + nos[1].p) * 0.5; for (i, n) in nos.iter_mut().enumerate() { n.p = c + vec3(if i == 0 { -0.03 } else { 0.03 }, 0., 0.); } }
+        let tar: Vec<(NodeId, f32)> = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().filter_map(|n| inst.find(&farg, n)).map(|id| (id, farg.world_matrix(id).w_axis.y)).collect();
+        let mun = a["mun"].as_array().unwrap().iter().map(v3).collect();
+        let huvud = ben["head"];
+        let s = a["skala"].as_f64().unwrap() / 1.9;
+        let huvud_vila = farg[huvud].position;
+        let vm = |sc: &Scene, n: &str| sc.world_matrix(ben[n]).transform_point3(Vec3::ZERO);
+        let bakta = (vm(&farg, "rearToe.L") + vm(&farg, "rearToe.R")) * 0.5 - vec3(0., vila_y, 0.);
+        let mut d = Self { farg, mask: Scene::new(), rot: inst.root, vila_y, ben, huvud_vila, bakta, ogon, nos, tar, kinder, prickar, mun, huvud, s,
+            sten: vec![], sten_c: Vec3::ZERO, sten_ry: 0., sten_spricka: vec![], sten_drag: vec![], sten_ruta: [0.; 4], sten_skal: vec![],
+            sten_mitt: [0.; 2], sten_radie: 0., frukt: Vec3::ZERO, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) };
+
+        // stenen: framfötternas sulor i slutläget avgör var den ligger och hur hög den är
+        let mut sc = d.farg.clone();
+        d.posera(&mut sc, LYFT.1 + 0.3);
+        let fot = |sc: &Scene, n: &str| sc.world_matrix(d.ben[n]).transform_point3(Vec3::ZERO);
+        let (fl, fr) = (fot(&sc, "frontToe.L"), fot(&sc, "frontToe.R"));
+        let sula = (fl.y + fr.y) * 0.5 - SULA;
+        let c = vec3(0., 0., (fl.z + fr.z) * 0.5 + 0.1);
+        let p = 2. / STEN_E;
+        // höjden så att stenen precis bär hela foten (från hälen till tåspetsen, där kupolen är högst)
+        let under = (0..=10).map(|j| { let z = fl.z + FOT.0 + (FOT.1 - FOT.0) * j as f32 / 10.;
+            (1. - (fl.x.abs() / STEN_RX).powf(p) - ((z - c.z).abs() / STEN_RZ).powf(p)).max(0.).powf(1. / p) }).fold(0., f32::max);
+        let ry = (sula - 0.004) / under;
+        d.sten_c = c; d.sten_ry = ry;
+        let sten_geo = sten_geometri(c, ry);
+        let mut sten_mat = Material::unlit(Rgb::WHITE);
+        sten_mat.map = Some(std::sync::Arc::new(sten_textur()));
+        let n1 = d.farg.add(Node::mesh(sten_geo.clone(), sten_mat).named("sten"));
+        let n2 = d.farg.add(Node::mesh(skal_geometri(&sten_geo), Material::unlit(Rgb::hex(STEN_KONTUR)).side(Side::Back)).named("stenskal"));
+        d.sten = vec![n1, n2];
+        // inga skuggkartor från stenen
+        for n in [n1, n2] { if let Some(m) = d.farg[n].mesh_mut() { m.cast_shadow = false; m.receive_shadow = false; } }
+        // sprickorna på framsidan (mot kameran, x < 0), samma i teckningen och på den riktiga stenen
+        let pa_ytan = |y: f32, dz: f32| { let z = c.z + dz; let q = (1. - (y / ry).powf(p) - (dz / STEN_RZ).abs().powf(p)).max(0.); vec3(-STEN_RX * q.powf(1. / p) - 0.004, y, z) };
+        d.sten_spricka = vec![
+            [(0.82, -0.05), (0.62, 0.0), (0.48, -0.04), (0.34, 0.03)].iter().map(|&(y, dz)| pa_ytan(y * ry, dz * STEN_RZ * 2.2)).collect(),
+            [(0.55, 0.30), (0.42, 0.40), (0.30, 0.36)].iter().map(|&(y, dz)| pa_ytan(y * ry, dz * STEN_RZ * 2.2)).collect(),
+        ];
+        // teckningen: stenens kontur i bild (konvexa höljet av den projicerade stenen) och sprickorna, i kamerans px när kritan ritar
+        let cam = d.kamera(KR_T.rit[0]);
+        let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
+        let hull = holje(sten_geo.positions.iter().map(|q| pr(*q)).collect());
+        // börja uppe till höger (kritan kommer därifrån)
+        let i0 = (0..hull.len()).max_by(|&i, &j| (hull[i][0] - hull[i][1]).total_cmp(&(hull[j][0] - hull[j][1]))).unwrap();
+        let ring: Vec<[f64; 2]> = (0..hull.len()).map(|k| hull[(i0 + k) % hull.len()]).collect();
+        let mut dd = format!("M{:.1} {:.1}", ring[0][0], ring[0][1]);
+        for q in &ring[1..] { dd += &format!(" L{:.1} {:.1}", q[0], q[1]); }
+        dd += "Z";
+        let mut drag = vec![dd];
+        for sp in &d.sten_spricka {
+            let q: Vec<[f64; 2]> = sp.iter().map(|x| pr(*x)).collect();
+            let mut s = format!("M{:.1} {:.1}", q[0][0], q[0][1]);
+            for x in &q[1..] { s += &format!(" L{:.1} {:.1}", x[0], x[1]); }
+            drag.push(s);
+        }
+        let (m, r) = kr::mat(&drag);
+        d.sten_drag = m; d.sten_ruta = r;
+        d.sten_mitt = [(r[0] + r[2]) / 2., (r[1] + r[3]) / 2.];
+        d.sten_radie = ((r[2] - r[0]).hypot(r[3] - r[1])) / 2.;
+        d.sten_skal = hull;
+
+        // frukten: precis framför munnen när dinon sträcker sig från stenen
+        let mut sc = d.farg.clone();
+        d.posera(&mut sc, BETT.0);
+        let (mitt, _) = d.mun_varld(&sc);
+        d.frukt = mitt + vec3(-0.02, -0.03, FRUKT_R as f32 * 0.85);
+        if std::env::var_os("DINO_MATT").is_some() {
+            for t in [8.3, 9.9] { let mut sc = d.farg.clone(); d.posera(&mut sc, t); let (m, _) = d.mun_varld(&sc);
+                eprintln!("munnen vid {t} s: {m:?}, frukten {:?}, avstånd {:.2}", d.frukt, (d.frukt - m).length()); }
+            eprintln!("sten c {c:?} ry {ry:.3}, sulor {:?} {:?} → {sula:.3}", fl, fr);
+            for i in 0..=24 {
+                let t = KLATTRA - 0.2 + i as f64 * 0.1; let mut sc = d.farg.clone(); d.posera(&mut sc, t);
+                let mut v = String::new();
+                for n in ["frontToe.L", "frontToe.R"] { let q = fot(&sc, n);
+                    // tåspetsen ca 0,1 m före tåleden; minsta marginal längs foten
+                    let marg = (0..=10).map(|j| { let z = q.z + FOT.0 + (FOT.1 - FOT.0) * j as f32 / 10.; q.y - SULA - sten_hojd(c, ry, q.x, z) }).fold(f32::MAX, f32::min);
+                    v += &format!(" {n}: z {:.2} sula {:.3} marginal {:.3} |", q.z, q.y - SULA, marg); }
+                eprintln!("{t:.1}{v}");
+            }
+        }
+
+        // ljusmasken: samma scen, vit matt yta, inget skal, ett huvudljus snett uppifrån framifrån och lite fyllnadsljus
+        let mut mask = d.farg.clone();
+        mask[sid].visible = false;
+        mask[n2].visible = false;
+        { let m = mask[mid].mesh_mut().unwrap(); m.material = Material::standard(Rgb::WHITE).roughness(1.).metalness(0.); }
+        { let m = mask[n1].mesh_mut().unwrap(); m.material = Material::standard(Rgb::WHITE).roughness(1.).metalness(0.); }
+        // solen som i ängen: lågt till vänster i bild (−Z), lite mot kameran (−X) (som ../fframes)
+        mask.add(Node::light(Light::directional(Rgb::WHITE, 2.4, vec3(-3.2, 2.6, -1.5))));
+        mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
+        d.mask = mask;
+        d
+    }
+
+    /// munnens mitt i världen och huvudets framåtriktning
+    fn mun_varld(&self, sc: &Scene) -> (Vec3, Vec3) {
+        let m = sc.world_matrix(self.huvud);
+        let mc = self.mun[self.mun.len() / 2];
+        (m.transform_point3(mc), m.transform_vector3(Vec3::Z).normalize())
+    }
+
+    /// benens rotation i bildrutan (samma i färg- och maskscenen)
+    fn posera(&self, sc: &mut Scene, t: f64) -> (Vec3, Min) {
+        let mut r: HashMap<&str, [f64; 3]> = HashMap::new();
+        let mut vrid = |n: &'static str, x: f64, y: f64, z: f64| { let e = r.entry(n).or_insert([0.; 3]); e[0] += x; e[1] += y; e[2] += z; };
+        let andas = (TAU * t / 2.6).sin();
+
+        // ---- gången: fasen ur sträckan, steglängden ur farten ----
+        let z = dino_z(t);
+        let fart = (dino_z(t + 0.02) - dino_z(t - 0.02)) / 0.04;
+        let fas = TAU * (z - Z_START) / (FART * STEG);
+        // bakbenen tar korta steg när dinon glider upp på stenen
+        let ut_bak = (fart / FART).min(1.) * if t > LYFT.0 - 0.2 { 0.55 } else { 1. };
+        // framfötterna går inte när dinon glider upp på stenen (de lyfts för sig)
+        let ut_fram = if t > LYFT.0 - 0.2 { 0. } else { ut_bak };
+        for (ovre, nedre, f, ut) in [("frontLeg.L_01", "frontLwr.L", 0., ut_fram), ("rearLwr.R", "rearHorselink.R", 0., ut_bak),
+            ("frontLeg.R_01", "frontLwr.R", 0.5, ut_fram), ("rearLeg.L_01", "rearHorselink.L", 0.5, ut_bak)] {
+            let ph = fas + f * TAU;
+            vrid(ovre, -SVING * ut * ph.sin(), 0., 0.);
+            vrid(nedre, 0.36 * ut * ph.cos().max(0.), 0., 0.);
+        }
+        vrid("hips", 0., 0.02 * ut_bak * fas.sin(), 0.01 * ut_bak * fas.sin());
+        vrid("chest", 0., -0.015 * ut_bak * fas.sin(), 0.);
+        vrid("neck1", 0.012 * ut_bak * (2. * fas).sin(), 0.025 * ut_bak * fas.sin(), 0.);
+
+        // ---- klättringen: dinon reser sig kring baktårna, framfötterna lyfts upp på stenen, tårna hålls plana ----
+        let a = resning(t);
+        // lyftet: snabbt upp (knät böjs) innan dinon glider fram, långsamt ner på stenen
+        let lu = kl((t - KLATTRA) / 2.0);
+        let lyft = if lu < 0.35 { mjuk(lu / 0.35) } else { 1. - mjuk((lu - 0.35) / 0.65) };
+        for (ovre, nedre) in [("frontLeg.L_01", "frontLwr.L"), ("frontLeg.R_01", "frontLwr.R")] { vrid(ovre, -0.5 * lyft, 0., 0.); vrid(nedre, 1.0 * lyft, 0., 0.); }
+        for n in ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"] { vrid(n, a, 0., 0.); }
+
+        // ---- huvudet och ansiktet ----
+        let upp = fonster(t, 5.4, 10.6, 0.6);              // tittar upp på frukten
+        let ser = fonster(t, 5.6, 6.9, 0.3);               // får syn på den
+        let str1 = fonster(t, 7.2, 8.3, 0.6);              // sträcker sig, når inte
+        let str2 = fonster(t, 9.1, 10.2, 0.6);             // en gång till, högre
+        let ledsen = fonster(t, 10.6, 12.5, 0.45);
+        let sten = fonster(t, 12.5, 17.2, 0.6);            // tittar på när kritan ritar
+        let forv = fonster(t, 17.2, 18.2, 0.25);           // stenen blir riktig
+        let glad1 = fonster(t, 18.2, 19.4, 0.3);
+        let ner = fonster(t, 19.5, 21.6, 0.5);             // tittar på stenen när den kliver fram
+        let titta = fonster(t, 22.3, 23.4, 0.3);           // uppe: tittar på frukten
+        let strack = fonster(t, 23.1, BETT.1 + 0.1, 0.8);  // sträcker sig fram till frukten
+        let tugga = fonster(t, TUGGA.0, TUGGA.1, 0.2);
+        let glad2 = mjuk((t - 27.5) / 0.4);
+        let langd = (0.6 * str1 + str2 + strack).min(1.);   // halsen sträcks
+        let hx = -0.12 * upp - 0.14 * str1 - 0.22 * str2 + 0.12 * ledsen + 0.14 * sten - 0.1 * forv + 0.1 * ner - 0.08 * titta - 0.12 * strack
+            + 0.06 * tugga * (TAU * 2.3 * (t - TUGGA.0)).sin() - 0.06 * glad2;
+        let hy = -0.14 * ledsen - 0.12 * sten - 0.1 * glad1 - 0.28 * glad2 + 0.02 * (TAU * t / 5.1).sin() * (1. - upp);
+        let hz = 0.06 * glad1 + 0.07 * glad2 * (TAU * 0.35 * (t - 27.5)).sin() - 0.05 * ledsen;
+        vrid("neck1", 0.5 * hx, 0.4 * hy, 0.4 * hz);
+        vrid("head", 0.6 * hx - 0.05 * a, 0.6 * hy, 0.6 * hz);
+        // svansen: lyfts när dinon reser sig (annars i marken), viftar när dinon är glad
+        let vift = (glad1 + 0.7 * tugga + glad2).min(1.);
+        vrid("tail_01", 0.9 * a, 0., 0.);
+        for (i, n) in ["tail_01", "tail3", "tail4", "tail_04"].iter().enumerate() {
+            let gang = 0.08 * ut_bak * (fas - 0.7 * i as f64).sin();
+            vrid(n, 0., gang + (0.05 + 0.22 * vift - 0.03 * ledsen) * (TAU * (0.4 + 1.5 * vift) * t - 0.7 * i as f64).sin() * (1. - ut_bak), 0.);
+        }
+        for (n, [x, y, zz]) in r { if let Some(&id) = self.ben.get(n) { sc[id].rotation = rot(x, y, zz); } }
+        if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.016 * andas) as f32); }
+        if let Some(&n) = self.ben.get("neck1") { sc[n].scale = Vec3::splat((1. / (1. + 0.016 * andas)) as f32); }
+        sc[self.huvud].position = self.huvud_vila + vec3(0., 0.12, 0.08) * langd as f32;
+
+        // roten: reser sig kring baktårna
+        let q = Quat::from_rotation_x(-a as f32);
+        let bas = vec3(0., self.vila_y + (0.005 * ut_bak * (2. * fas).cos()) as f32, z as f32);
+        sc[self.rot].rotation = q;
+        sc[self.rot].position = bas + self.bakta - q * self.bakta;
+
+        let blinka = blink(t, &[2.4, 4.6, 12.9, 14.8, 16.1, 19.9, 21.9, 31.2]);
+        let mun = 0.1 + 0.3 * ser + 0.35 * str1 + 0.45 * str2 + 0.6 * glad1 + 0.9 * forv + 0.2 * titta
+            + 0.95 * strack * (1. - mjuk((t - BETT.0 - 0.15) / 0.2))
+            + tugga * 0.62 * (0.5 - 0.5 * (TAU * 2.3 * (t - TUGGA.0)).cos()) + 0.55 * glad2;
+        let min = Min {
+            oppen: blinka * (1. - 0.25 * ledsen),
+            stor: 1. + 0.25 * ser + 0.1 * sten + 0.3 * forv + 0.18 * titta,
+            glad: (glad1 + tugga + glad2).min(1.),
+            mun: mun.min(1.2),
+            smal: (ser + forv + 0.6 * str1 + 0.6 * str2 + 0.4 * strack).min(1.),
+            ledsen,
+        };
+        (bas, min)
+    }
+
+    /// helbild till och med klättringen, sedan glider kameran in till en halvbild med stenen, dinon och frukten
+    fn kamera(&self, t: f64) -> Camera {
+        let u = mjuk((t - 21.0) / 3.2);
+        let zc = P as f32 - 0.1;
+        let pos = vec3(-6.6, 1.3, zc).lerp(vec3(-4.9, 1.25, P as f32 + 0.3), u as f32);
+        let mot = vec3(0., 1.15, zc).lerp(vec3(0., 1.08, P as f32 + 0.3), u as f32);
+        Camera::perspective(30.).position(pos).look_at(mot).clip(0.05, 60.)
+    }
+}
+
+/// blinkning: ögat stängs 0,08 s, halvt 0,05 s på var sida
+fn blink(t: f64, nar: &[f64]) -> f64 { nar.iter().fold(1., |m: f64, &b| { let d = (t - b).abs(); m.min(if d < 0.08 { 0.08 } else if d < 0.15 { 0.5 } else { 1. }) }) }
+
+/// stenen: en kupol som superellips (plattare topp), lite ojämn på sidorna men slät upptill där fötterna står
+fn sten_geometri(c: Vec3, ry: f32) -> Geometry {
+    let mut g = Geometry::sphere_partial(1., 48, 20, 0., std::f32::consts::FRAC_PI_2);
+    let e = STEN_E;
+    let sp = |v: f32| v.signum() * v.abs().powf(e);
+    for p in g.positions.iter_mut() {
+        let n = *p;
+        let brus = 1. + 0.05 * (1. - n.y * n.y) * ((n.x * 3.1 + n.z * 2.3).sin() * (n.z * 4.7 - n.x * 1.3 + 0.8).sin());
+        *p = vec3(sp(n.x) * STEN_RX * brus, sp(n.y) * ry, sp(n.z) * STEN_RZ * brus) + c;
+    }
+    g.compute_vertex_normals();
+    g.update_bounds();
+    g
+}
+
+/// stenens textur: lila med kritkorn och några mjuka fläckar (texturen följer stenen, som dinons inbakade korn)
+fn sten_textur() -> Texture {
+    let h = |x: i32, y: i32| { let mut n = (x.wrapping_mul(374761393) ^ y.wrapping_mul(668265263)) as u32; n = (n ^ (n >> 13)).wrapping_mul(1274126177); ((n ^ (n >> 16)) & 0xffff) as f32 / 65535. };
+    let bas = [(STEN_FARG >> 16) as f32, ((STEN_FARG >> 8) & 255) as f32, (STEN_FARG & 255) as f32];
+    Texture::from_fn_data(512, 512, true, move |u, v| {
+        let (x, y) = ((u * 512.) as i32, (v * 512.) as i32);
+        let korn = h(x, y) * 0.6 + h(x / 2, y / 2) * 0.4;
+        let flack = 0.5 + 0.5 * ((u * 19.).sin() * (v * 23. + u * 7.).sin());
+        let k = 0.9 + 0.07 * flack + 0.06 * (korn - 0.5) - if korn > 0.93 { 0.07 } else { 0. };
+        let c = |x: f32| (x * k).clamp(0., 255.) as u8;
+        [c(bas[0]), c(bas[1]), c(bas[2]), 255]
+    })
+}
+
+/// konvexa höljet (monoton kedja), punkterna i ordning runt om
+fn holje(mut p: Vec<[f64; 2]>) -> Vec<[f64; 2]> {
+    p.retain(|q| q[0] > -9000.);
+    p.sort_by(|a, b| a[0].total_cmp(&b[0]).then(a[1].total_cmp(&b[1])));
+    let kors = |o: [f64; 2], a: [f64; 2], b: [f64; 2]| (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    let mut h: Vec<[f64; 2]> = vec![];
+    for pass in 0..2 {
+        let start = h.len();
+        let it: Box<dyn Iterator<Item = &[f64; 2]>> = if pass == 0 { Box::new(p.iter()) } else { Box::new(p.iter().rev()) };
+        for q in it {
+            while h.len() >= start + 2 && kors(h[h.len() - 2], h[h.len() - 1], *q) <= 0. { h.pop(); }
+            h.push(*q);
+        }
+        h.pop();
+    }
+    h
+}
+
+/// skalet för konturen: varje punkt flyttad utåt längs en mjuk normal (sömmarna sammanslagna, annars spricker konturen),
+/// lite ojämnt som en kritlinje
+fn skal_geometri(g: &Geometry) -> Geometry {
+    let mut summa: HashMap<[i32; 3], Vec3> = HashMap::new();
+    let nyckel = |p: Vec3| [(p.x * 1e4).round() as i32, (p.y * 1e4).round() as i32, (p.z * 1e4).round() as i32];
+    for (p, n) in g.positions.iter().zip(&g.normals) { *summa.entry(nyckel(*p)).or_insert(Vec3::ZERO) += *n; }
+    let mut h = g.clone();
+    h.uvs = vec![Vec2::ZERO; g.positions.len()];
+    for p in h.positions.iter_mut() {
+        let n = summa[&nyckel(*p)].normalize_or_zero();
+        let k = 0.75 + 0.25 * (p.x * 37. + p.y * 23.).sin() * (p.z * 31. - p.y * 17.).sin();
+        *p += n * KONTUR_TJOCK * k;
+    }
+    h.update_bounds();
+    h
+}
+
+/// en platt form på ytan: (x, y) i ytans eget plan → bildpunkt. u åt sidan, v uppåt längs ytan.
+struct Yta { c: [f64; 2], u: [f64; 2], v: [f64; 2], synlig: bool }
+impl Yta {
+    fn ny(cam: &Camera, p: Vec3, n: Vec3, rx: f64, ry: f64) -> Self {
+        let n = n.normalize();
+        let u = if n.y.abs() < 0.95 { Vec3::Y.cross(n).normalize() } else { Vec3::X };
+        let v = n.cross(u).normalize();
+        let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
+        let c = pr(p);
+        let (a, b) = (pr(p + u * rx as f32), pr(p + v * ry as f32));
+        let synlig = n.dot((cam.position - p).normalize()) > -0.22;   // lite bakom kanten syns också; ritas inom dinons form (mask)
+        Yta { c, u: [a[0] - c[0], a[1] - c[1]], v: [b[0] - c[0], b[1] - c[1]], synlig }
+    }
+    fn pt(&self, x: f64, y: f64) -> [f64; 2] { [self.c[0] + x * self.u[0] + y * self.v[0], self.c[1] + x * self.u[1] + y * self.v[1]] }
+    /// en ellips med halvaxlarna sx, sy kring (x, y)
+    fn ellips(&self, x: f64, y: f64, sx: f64, sy: f64) -> String {
+        let mut d = String::new();
+        for i in 0..=28 { let a = i as f64 / 28. * std::f64::consts::TAU; let q = self.pt(x + sx * a.cos(), y + sy * a.sin());
+            d += &format!("{}{:.1},{:.1}", if i == 0 { "M" } else { "L" }, q[0], q[1]); }
+        d + "Z"
+    }
+}
+
+impl Dino {
+    fn ansikte<'a>(&self, sc: &Scene, cam: &Camera, min: Min) -> Svgr<'a> {
+        let mut ut: Vec<Svgr<'a>> = vec![];
+        let varld = |b: NodeId, p: Vec3, n: Vec3| { let m = sc.world_matrix(b); (m.transform_point3(p), m.transform_vector3(n)) };
+        let s = self.s;
+        for k in &self.kinder {
+            let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.07 * s, 0.05 * s);
+            if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill="#FF6E87" opacity={0.42 + 0.25 * min.glad} filter="url(#mjuk)" />)); }
+        }
+        // ögonen: svart oval med glans; glad = uppåtvänd båge; blink och sömnig trycker ihop ovalen nerifrån och upp
+        for k in &self.nos {
+            let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.017 * s, 0.011 * s);
+            if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill="#7A2440" opacity="0.85" />)); }
+        }
+        // ögonen: det bortre ögat (som vänder sig bort) flyttas lite in mot det andra, så att det inte klipps av huvudets kant
+        let mut ytor: Vec<(Yta, f64)> = self.ogon.iter().map(|o| { let (p, n) = varld(o.ben, o.p, o.n);
+            (Yta::ny(cam, p, n, 0.055 * s * min.stor, 0.068 * s * min.stor), n.normalize().dot((cam.position - p).normalize()) as f64) }).collect();
+        if ytor.len() == 2 {
+            let (c0, c1) = (ytor[0].0.c, ytor[1].0.c);
+            for (i, (y, f)) in ytor.iter_mut().enumerate() {
+                let k = ((0.4 - *f) * 0.45).clamp(0., 0.22); let o = if i == 0 { c1 } else { c0 };
+                y.c = [y.c[0] + (o[0] - y.c[0]) * k, y.c[1] + (o[1] - y.c[1]) * k];
+            }
+        }
+        for (y, _) in &ytor {
+            if !y.synlig { continue; }
+            if min.glad > 0.5 {
+                let (a, b, c) = (y.pt(-1.0, -0.15), y.pt(0., 1.0), y.pt(1.0, -0.15));
+                let w = ((y.v[0].powi(2) + y.v[1].powi(2)).sqrt() * 0.42).max(2.);
+                let d = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", a[0], a[1], b[0], b[1], c[0], c[1]);
+                ut.push(fframes::svgr!(<path d={d} fill="none" stroke="#1D1416" stroke-width={w} stroke-linecap="round" />));
+            } else {
+                let h = min.oppen.max(0.06);
+                let d = y.ellips(0., -(1. - h), 1., h);
+                ut.push(fframes::svgr!(<path d={d} fill="#24141A" />));
+                // två glansprickar: en stor uppe mot ljuset, en liten nere på andra sidan
+                if h > 0.45 {
+                    let g = y.ellips(0.3, 0.38 - (1. - h), 0.33, 0.27); ut.push(fframes::svgr!(<path d={g} fill="#FFFFFF" />));
+                    let g2 = y.ellips(-0.32, -0.42 - (1. - h) * 0.5, 0.13, 0.11); ut.push(fframes::svgr!(<path d={g2} fill="#FFFFFF" opacity="0.8" />));
+                }
+            }
+            // ledsen: ett ögonbryn som lutar nedåt mot sidan, inre änden högre
+            if min.ledsen > 0.05 {
+                // inre änden = den som ligger närmast nosen i bild; den lyfts
+                let nos = self.nos.first().map(|k| { let (p, _) = varld(k.ben, k.p, k.n); cam.project(p, WIDTH as f32, HEIGHT as f32).map_or([0.; 2], |q| [q.x as f64, q.y as f64]) }).unwrap_or(y.c);
+                let (e1, e2) = (y.pt(-0.9, 1.05), y.pt(0.9, 1.05));
+                let inre = if (e1[0] - nos[0]).abs() < (e2[0] - nos[0]).abs() { -0.9 } else { 0.9 };
+                let (a, b) = (y.pt(-inre, 1.05 - 0.05 * min.ledsen), y.pt(inre, 1.05 + 0.55 * min.ledsen));
+                let w = ((y.v[0].powi(2) + y.v[1].powi(2)).sqrt() * 0.3).max(2.);
+                let d = format!("M{:.1},{:.1} L{:.1},{:.1}", a[0], a[1], b[0], b[1]);
+                ut.push(fframes::svgr!(<path d={d} fill="none" stroke="#1D1416" stroke-width={w} stroke-linecap="round" opacity={min.ledsen.min(1.)} />));
+            }
+        }
+        ut.push(self.munnen(sc, cam, min));
+        fframes::svgr!(<g>{ut}</g>)
+    }
+
+    /// munnen: leendet ur ansikte.json (huvudets rum). Den bortre halvan döljs när huvudet syns från sidan.
+    /// Öppen mun = en underläpp som sjunker nedåt i bild mitt på, fylld mörk med en ljusare tunga.
+    fn munnen<'a>(&self, sc: &Scene, cam: &Camera, min: Min) -> Svgr<'a> {
+        let m = sc.world_matrix(self.huvud);
+        let (o0, o1) = (m.transform_point3(self.ogon[0].p), m.transform_point3(self.ogon[1].p));
+        let (mitt, sida) = ((o0 + o1) * 0.5, (o0 - o1).normalize());
+        let mot = cam.position - mitt;
+        let c = sida.dot(mot) as f64 / mot.length() as f64;
+        let mc = self.mun[self.mun.len() / 2];
+        let pts: Vec<(f64, [f64; 2])> = self.mun.iter().map(|p| { let w = m.transform_point3(mc + (*p - mc) * MUN_STORLEK);
+            let q = cam.project(w, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]); ((w - mitt).dot(sida) as f64, q) }).collect();
+        let l = pts.iter().map(|(x, _)| x.abs()).fold(0., f64::max).max(1e-6);
+        // synlig om punkten ligger på kamerans sida, eller hela munnen när huvudet syns framifrån
+        let syn: Vec<[f64; 2]> = pts.iter().filter(|(x, _)| x * c.signum() > -l * (1. - c.abs()) * 0.9).map(|(_, q)| *q).collect();
+        if syn.len() < 3 { return Svgr::empty(); }
+        let px = cam.pixel_size(mitt, 1., HEIGHT as f32) as f64;
+        let w = (0.012 * self.s * px).max(2.);
+        let mut syn = jamna(&syn);
+        // ledsen: mitten lyfts så att leendet vänds till en liten nedåtböj
+        let nn = syn.len() as f64 - 1.;
+        let bojd = 0.075 * self.s * cam.pixel_size(mitt, 1., HEIGHT as f32) as f64 * min.ledsen;
+        for (i, q) in syn.iter_mut().enumerate() { q[1] -= bojd * (std::f64::consts::PI * i as f64 / nn).sin(); }
+        let n = syn.len() as f64;
+        let ovre = mjuk_vag(&syn, true);
+        if min.mun < 0.12 { let gropar = self.gropar(&syn, w, min); return fframes::svgr!(<g><path d={ovre} fill="none" stroke="#7A2440" stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />{gropar}</g>); }
+        // underläppen: smal mun (förvånad) öppnar bara på mitten, bred (glad) längs nästan hela leendet
+        let djup = 0.055 * self.s * px * min.mun;
+        let under: Vec<[f64; 2]> = syn.iter().enumerate().rev().map(|(i, q)| {
+            let t = i as f64 / (n - 1.);
+            let form = (std::f64::consts::PI * t).sin().powf(1. + 3. * min.smal);
+            [q[0], q[1] + djup * form]
+        }).collect();
+        let d = format!("{}{}Z", ovre, mjuk_vag(&under, false));
+        let gropar = self.gropar(&syn, w, min);
+        let mi = syn[syn.len() / 2];
+        let (tx, ty, trx, tr_y) = (mi[0], mi[1] + djup * 0.62, (0.25 + 0.2 * (1. - min.smal)) * (syn[0][0] - syn[syn.len() - 1][0]).abs() * 0.5, djup * 0.32);
+        fframes::svgr!(<g>
+            <clipPath id="munhal"><path d={d.clone()} /></clipPath>
+            <path d={d.clone()} fill="#7A2440" />
+            <ellipse cx={tx} cy={ty} rx={trx} ry={tr_y} fill="#E0607F" clip-path="url(#munhal)" />
+            <path d={d} fill="none" stroke="#7A2440" stroke-width={w} stroke-linejoin="round" />
+            <path d={ovre} fill="none" stroke="#7A2440" stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />
+            {gropar}
+        </g>)
+    }
+}
+
+impl Dino {
+    /// smilgropar: små böjda streck i mungiporna när dinon är glad
+    fn gropar<'a>(&self, syn: &[[f64; 2]], w: f64, min: Min) -> Svgr<'a> {
+        if min.glad < 0.2 || syn.len() < 3 { return Svgr::empty(); }
+        let n = syn.len();
+        let streck: Vec<Svgr<'a>> = [(syn[0], syn[1]), (syn[n - 1], syn[n - 2])].iter().map(|(a, b)| {
+            let (dx, dy) = (a[0] - b[0], a[1] - b[1]); let l = (dx * dx + dy * dy).sqrt().max(1e-6); let (tx, ty) = (dx / l, dy / l);
+            let k = 4.2 * w;   // längd
+            let (p0, p1, p2) = ([a[0] + tx * 0.3 * w - ty * 0.6 * k * 0.5, a[1] + ty * 0.3 * w + tx * 0.6 * k * 0.5], [a[0] + tx * 1.2 * w, a[1] + ty * 1.2 * w], [a[0] + tx * 0.3 * w + ty * 0.6 * k * 0.5, a[1] + ty * 0.3 * w - tx * 0.6 * k * 0.5]);
+            let d = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", p0[0], p0[1], p1[0], p1[1], p2[0], p2[1]);
+            fframes::svgr!(<path d={d} fill="none" stroke="#7A2440" stroke-width={0.8 * w} stroke-linecap="round" opacity={min.glad.min(1.)} />)
+        }).collect();
+        fframes::svgr!(<g>{streck}</g>)
+    }
+}
+
+impl Dino {
+    /// trädet bakom dinon (2D i bild, stammens fot projicerad ur 3D): stam, krona, grenen ut mot frukten
+    fn tradet<'a>(&self, cam: &Camera, t: f64) -> (Svgr<'a>, Svgr<'a>) {
+        let bas = vec3(TRAD[0], 0., TRAD[1]);
+        let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
+        let b = pr(bas);
+        let k = cam.pixel_size(bas, 1., HEIGHT as f32) as f64;
+        let s = |u: f64, v: f64| [b[0] + k * u, b[1] - k * v];
+        let pt = |p: [f64; 2]| format!("{:.1},{:.1}", p[0], p[1]);
+        let stam = format!("M{} C{} {} {} L{} C{} {} {} Z", pt(s(-0.2, -0.02)), pt(s(-0.13, 0.7)), pt(s(-0.08, 1.6)), pt(s(-0.12, 2.35)),
+            pt(s(0.12, 2.35)), pt(s(0.1, 1.6)), pt(s(0.15, 0.7)), pt(s(0.21, -0.02)));
+        let rot = format!("M{} Q{} {} Q{} {} Z", pt(s(-0.2, -0.02)), pt(s(-0.32, -0.06)), pt(s(-0.36, -0.04)), pt(s(0.0, 0.08)), pt(s(0.36, -0.04)));
+        // kronan: mjuka klot, mörkast nederst
+        let klot = [(-0.75, 2.45, 0.62, 0), (0.7, 2.5, 0.6, 0), (-0.25, 2.3, 0.55, 0), (0.25, 2.35, 0.55, 0), (-0.5, 3.0, 0.68, 1), (0.45, 3.05, 0.7, 1), (0.0, 3.45, 0.72, 2)];
+        let mut krona: Vec<Svgr<'a>> = vec![];
+        for (u, v, r, lager) in klot {
+            let c = s(u, v);
+            let fill = ["url(#lovmork)", "url(#lov)", "url(#lovljus)"][lager];
+            krona.push(fframes::svgr!(<circle cx={c[0]} cy={c[1]} r={r * k} fill={fill} />));
+            // ett ljusare blad-drag i varje klot
+            let (a, m, e) = (s(u - 0.35 * r, v + 0.1 * r), s(u, v + 0.45 * r), s(u + 0.35 * r, v + 0.15 * r));
+            let d = format!("M{} Q{} {}", pt(a), pt(m), pt(e));
+            krona.push(fframes::svgr!(<path d={d} fill="none" stroke="#9AD3B6" stroke-width={0.035 * k} stroke-linecap="round" opacity="0.55" />));
+        }
+        let trad = fframes::svgr!(<g filter="url(#korn)">
+            <path d={rot} fill="#A27A5B" />
+            <path d={stam} fill="url(#stam)" />
+            {krona}
+        </g>);
+
+        // grenen från stammen till frukten; när frukten släpper fjädrar den upp
+        let tips = self.frukt + vec3(0.02, FRUKT_R as f32 + 0.17, 0.05);
+        let snapp = t - (BETT.0 + 0.04);
+        let fjader = if snapp > 0. { 0.05 * (TAU * 1.3 * snapp).sin() * (-2.4 * snapp).exp() } else { -0.012 * mjuk((t - BETT.0 + 0.3) / 0.3) };
+        let tips = tips + vec3(0., fjader as f32, 0.);
+        let (g0, g1) = (pr(vec3(TRAD[0], 2.0, TRAD[1])), pr(tips));
+        let kg = cam.pixel_size(tips, 1., HEIGHT as f32) as f64;
+        let mitt = [(g0[0] + g1[0]) / 2., (g0[1] + g1[1]) / 2. - 0.12 * kg];
+        let gren = format!("M{} Q{} {}", pt(g0), pt(mitt), pt(g1));
+        let mut gr: Vec<Svgr<'a>> = vec![fframes::svgr!(<path d={gren} fill="none" stroke="#9C7356" stroke-width={0.07 * kg} stroke-linecap="round" />)];
+        for (du, dv, vr) in [(-0.1, 0.06, -30.), (0.02, 0.1, 15.), (0.12, 0.03, 50.)] {
+            let c = [g1[0] + du * kg, g1[1] - dv * kg];
+            let tr = format!("rotate({vr} {:.1} {:.1})", c[0], c[1]);
+            gr.push(fframes::svgr!(<ellipse cx={c[0]} cy={c[1]} rx={0.13 * kg} ry={0.06 * kg} fill="url(#lov)" transform={tr} />));
+        }
+        // skaftet hänger med frukten tills den slits loss
+        if t < BETT.0 + 0.04 {
+            let f = pr(self.frukt + vec3(0., FRUKT_R as f32 * 0.9, 0.));
+            let d = format!("M{} L{}", pt(g1), pt(f));
+            gr.push(fframes::svgr!(<path d={d} fill="none" stroke="#7E5B43" stroke-width={0.018 * kg} stroke-linecap="round" />));
+        }
+        (trad, fframes::svgr!(<g filter="url(#korn)">{gr}</g>))
+    }
+
+    /// frukten: rund och röd-orange med ett litet blad; i bettet glider den in i munnen och krymper
+    fn frukten<'a>(&self, sc: &Scene, cam: &Camera, t: f64) -> Svgr<'a> {
+        if t > BETT.1 { return Svgr::empty(); }
+        let u = mjuk((t - BETT.0) / (BETT.1 - BETT.0));
+        // målet: munnen på kamerans sida (leendets mitt ligger längst fram på nosen och syns i profil som nostippen)
+        let m = sc.world_matrix(self.huvud);
+        let mc = self.mun[self.mun.len() / 2];
+        let mun = m.transform_point3(mc + (self.mun[self.mun.len() / 4] - mc) * MUN_STORLEK * 0.8);
+        let c = self.frukt.lerp(mun, u as f32);
+        let r = FRUKT_R * (1. - 0.85 * u);
+        let p = cam.project(c, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
+        let k = cam.pixel_size(c, 1., HEIGHT as f32) as f64;
+        let rr = r * k;
+        let blad = format!("M{:.1},{:.1} q{:.1},{:.1} {:.1},{:.1} q{:.1},{:.1} {:.1},{:.1}Z", p[0] + 0.1 * rr, p[1] - 0.92 * rr,
+            0.5 * rr, -0.45 * rr, 0.95 * rr, -0.25 * rr, -0.35 * rr, 0.42 * rr, -0.95 * rr, 0.25 * rr);
+        fframes::svgr!(<g filter="url(#korn)">
+            <circle cx={p[0]} cy={p[1]} r={rr} fill="url(#frukt)" stroke="#C44A2C" stroke-width={(0.08 * rr).max(1.5)} />
+            <ellipse cx={p[0] - 0.35 * rr} cy={p[1] - 0.4 * rr} rx={0.22 * rr} ry={0.14 * rr} fill="#FFD3A8" opacity="0.8" />
+            <path d={blad} fill="#5DAF7E" />
+        </g>)
+    }
+
+    /// stenens sprickor på den riktiga stenen (samma som detaljstrecken i teckningen)
+    fn sprickor<'a>(&self, cam: &Camera) -> Svgr<'a> {
+        let v: Vec<Svgr<'a>> = self.sten_spricka.iter().map(|sp| {
+            let q: Vec<[f64; 2]> = sp.iter().map(|x| cam.project(*x, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64])).collect();
+            let k = cam.pixel_size(sp[0], 1., HEIGHT as f32) as f64;
+            fframes::svgr!(<path d={mjuk_vag(&q, true)} fill="none" stroke={STEN_LINJE} stroke-width={(0.012 * k).max(2.)} stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />)
+        }).collect();
+        fframes::svgr!(<g>{v}</g>)
+    }
+}
+
+impl Video for Dino {
+    const FPS: usize = FPS;
+    const WIDTH: usize = WIDTH;
+    const HEIGHT: usize = HEIGHT;
+    const BACKGROUND_COLOR: Color = Color::WHITE;
+    fn duration(&self) -> Duration<'_> { Duration::Seconds(LANGD as f32) }
+    fn audio(&self) -> AudioMap<'_> { AudioMap::none() }
+    fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let t = frame.seconds() as f64;
+        let mut f = self.farg.clone();
+        let mut m = self.mask.clone();
+        let (pos, min) = self.posera(&mut f, t);
+        self.posera(&mut m, t);
+        // stenen finns från att kritans fyllning börjar
+        let fyll = kl((t - FYLL[0]) / (FYLL[1] - FYLL[0]));
+        let sten_syns = t >= FYLL[0];
+        for &n in &self.sten { f[n].visible = sten_syns; }
+        m[self.sten[0]].visible = sten_syns;
+        let cam = self.kamera(t);
+        let (bf, bm) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam));
+        let ansikte = self.ansikte(&f, &cam, min);
+        let frukt = self.frukten(&f, &cam, t);
+        let (trad, gren) = self.tradet(&cam, t);
+        let Some(ang) = ctx.get_image("ang.jpg") else { return Svgr::empty() };
+        // när kameran går närmare: ängen förstoras och blir mjukare
+        let u = mjuk((t - 21.0) / 3.2);
+        let (bs, bblur) = (1. + 0.32 * u, 2.2 * u);
+        let btr = format!("translate(960 700) scale({bs}) translate(-960 -700)");
+        let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
+        let sk = pr(vec3(pos.x, 0., pos.z));
+        let skr = cam.pixel_size(vec3(pos.x, 0., pos.z), 1.0, HEIGHT as f32) as f64;
+        // kontaktskuggor: mörkare och mindre ju närmare marken tån är (som ../fframes)
+        let fotskugga: Vec<Svgr<'a>> = self.tar.iter().filter_map(|(id, y0)| {
+            let w = f.world_matrix(*id).w_axis; let hojd = (w.y - y0).max(0.) as f64;
+            let q = cam.project(vec3(w.x, 0., w.z + 0.02), WIDTH as f32, HEIGHT as f32)?; let r = cam.pixel_size(vec3(w.x, 0., w.z), 1., HEIGHT as f32) as f64;
+            let o = 0.32 * (1. - hojd / 0.08).clamp(0., 1.);
+            Some(fframes::svgr!(<ellipse cx={q.x as f64} cy={q.y as f64} rx={0.11 * r} ry={0.03 * r} fill="#3E2A30" opacity={o} filter="url(#mjuk)" />))
+        }).collect();
+        let ss = pr(self.sten_c);
+        let ssr = cam.pixel_size(self.sten_c, 1.0, HEIGHT as f32) as f64;
+        let sten_skugga = if sten_syns { fframes::svgr!(<ellipse cx={ss[0]} cy={ss[1] + 0.03 * ssr} rx={0.62 * ssr} ry={0.12 * ssr} fill="url(#skugga)" />) } else { Svgr::empty() };
+        let sprickor = if sten_syns { self.sprickor(&cam) } else { Svgr::empty() };
+        // fyllningen: den riktiga stenen syns i en cirkel som växer från teckningens mitt (bara stenen; dinon står utanför)
+        let fyllmask = if fyll > 0. && fyll < 1. {
+            let mut d = String::new();
+            for (i, q) in self.sten_skal.iter().enumerate() { d += &format!("{}{:.1},{:.1}", if i == 0 { "M" } else { "L" }, q[0], q[1]); }
+            d += "Z";
+            let rr = self.sten_radie * 1.15 * mjuk(fyll).powf(1.2);
+            fframes::svgr!(<mask id="stenfyll" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+                <rect width="1920" height="1080" fill="#fff" />
+                <path d={d} fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round" />
+                <circle cx={self.sten_mitt[0]} cy={self.sten_mitt[1]} r={rr} fill="#fff" />
+            </mask>)
+        } else { Svgr::empty() };
+
+        let lager3d = fframes::svgr!(<g>
+            {sten_skugga}
+            <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
+            <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+            {sprickor}
+        </g>);
+        let lager3d = if fyll > 0. && fyll < 1. { fframes::svgr!(<g mask="url(#stenfyll)">{lager3d}</g>) } else { lager3d };
+        // kritan ritar stenen
+        let mut krita: Vec<Svgr<'a>> = vec![];
+        if t >= KR_T.inn[0] && t <= KR_T.ut[1] + 0.1 {
+            let k = kr::ritfart((t - KR_T.rit[0]) / (KR_T.rit[1] - KR_T.rit[0]));
+            let rb = kr::bana("sten", &self.sten_drag, self.sten_ruta, STEN_LINJE, k, t, 14.);
+            if k > 0. && fyll < 1. { if let Some(h) = rb.html { krita.push(fframes::svgr!(<g opacity={kr::linje_opacitet(fyll)}>{h}</g>)); } }
+            let vanta = [self.sten_mitt[0] + 300., self.sten_mitt[1] - 330.];
+            if let Some(kf) = kr::krita_fas(t, &KR_T, rb.start, rb.spets, rb.slut, vanta) { krita.push(kr::krita_bild(ctx, kf.x, kf.y, kf.v, KRITA_S)); }
+            if fyll > 0. { krita.push(kr::gnistor(self.sten_mitt[0], self.sten_mitt[1], self.sten_radie * 1.1, t - FYLL[0], 5, 44.)); }
+        }
+        fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
+            <defs>
+                <filter id="toon" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                    <feComponentTransfer>
+                        <feFuncR type="discrete" tableValues="0.72 0.88 1 1" />
+                        <feFuncG type="discrete" tableValues="0.68 0.84 0.985 0.985" />
+                        <feFuncB type="discrete" tableValues="0.8 0.89 0.95 0.95" />
+                    </feComponentTransfer>
+                </filter>
+                <filter id="krita" x="-0.2" y="-0.2" width="1.4" height="1.4">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="korn" />
+                    <feColorMatrix in="korn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.15" result="halor" />
+                    <feComposite in="SourceGraphic" in2="halor" operator="in" />
+                </filter>
+                <filter id="suddig"><feGaussianBlur stdDeviation={bblur} /></filter>
+                <filter id="korn" x="-0.1" y="-0.1" width="1.2" height="1.2" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" result="fint" />
+                    <feColorMatrix in="fint" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0.9 0 0 0 -0.3" result="fintA" />
+                    <feComposite in="fintA" in2="SourceAlpha" operator="in" result="f2" />
+                    <feBlend in="f2" in2="SourceGraphic" mode="overlay" />
+                </filter>
+                <mask id="dinoform" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" /></mask>
+                {fyllmask}
+                <filter id="mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="5" /></filter>
+                <radialGradient id="skugga"><stop offset="0" stop-color="#5E2A35" stop-opacity="0.28" /><stop offset="1" stop-color="#5E2A35" stop-opacity="0" /></radialGradient>
+                <linearGradient id="stam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9A383" /><stop offset="0.55" stop-color="#B48C6B" /><stop offset="1" stop-color="#977055" /></linearGradient>
+                <radialGradient id="lov" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#6DBB9C" /><stop offset="1" stop-color="#3F937A" /></radialGradient>
+                <radialGradient id="lovljus" cx="0.38" cy="0.3" r="0.75"><stop offset="0" stop-color="#86CDAE" /><stop offset="1" stop-color="#4FA387" /></radialGradient>
+                <radialGradient id="lovmork" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#55A68A" /><stop offset="1" stop-color="#2F7C66" /></radialGradient>
+                <radialGradient id="frukt" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#FF9A62" /><stop offset="1" stop-color="#E8553A" /></radialGradient>
+            </defs>
+            <rect width="1920" height="1080" fill={PAPPER} />
+            <g filter="url(#suddig)"><image href={ang.href()} x="0" y="0" width="1920" height="1080" transform={btr} /></g>
+            {trad}
+            {gren}
+            <ellipse cx={sk[0]} cy={sk[1]} rx={0.95 * skr} ry={0.16 * skr} fill="url(#skugga)" />
+            {fotskugga}
+            {lager3d}
+            {frukt}
+            <g mask="url(#dinoform)">{ansikte}</g>
+            {krita}
+        </svg>)
+    }
+}
+
+/// munlinjen i bild: utjämnad (tre pass [1 2 1], ändarna kvar) och omsamplad till jämna steg längs linjen,
+/// så att projektionen inte ger knyckar eller tätare punkter på den bortre sidan
+fn jamna(p: &[[f64; 2]]) -> Vec<[f64; 2]> {
+    let mut a = p.to_vec();
+    for _ in 0..3 {
+        let b = a.clone();
+        for i in 1..a.len() - 1 { for k in 0..2 { a[i][k] = (b[i - 1][k] + 2. * b[i][k] + b[i + 1][k]) / 4.; } }
+    }
+    let mut s = vec![0.];
+    for i in 1..a.len() { s.push(s[i - 1] + ((a[i][0] - a[i - 1][0]).powi(2) + (a[i][1] - a[i - 1][1]).powi(2)).sqrt()); }
+    let (l, n) = (*s.last().unwrap(), 20);
+    (0..=n).map(|j| {
+        let m = l * j as f64 / n as f64;
+        let i = s.iter().position(|&x| x >= m).unwrap_or(a.len() - 1).max(1);
+        let f = ((m - s[i - 1]) / (s[i] - s[i - 1]).max(1e-9)).clamp(0., 1.);
+        [a[i - 1][0] + (a[i][0] - a[i - 1][0]) * f, a[i - 1][1] + (a[i][1] - a[i - 1][1]) * f]
+    }).collect()
+}
+
+/// en mjuk väg genom punkterna: kvadratiska kurvor mellan mittpunkterna. `borja` = börja med M, annars L till första punkten.
+fn mjuk_vag(p: &[[f64; 2]], borja: bool) -> String {
+    let mut d = format!("{}{:.1},{:.1}", if borja { "M" } else { "L" }, p[0][0], p[0][1]);
+    for i in 1..p.len() - 1 {
+        let m = [(p[i][0] + p[i + 1][0]) / 2., (p[i][1] + p[i + 1][1]) / 2.];
+        d += &format!(" Q{:.1},{:.1} {:.1},{:.1}", p[i][0], p[i][1], if i == p.len() - 2 { p[i + 1][0] } else { m[0] }, if i == p.len() - 2 { p[i + 1][1] } else { m[1] });
+    }
+    d
+}
