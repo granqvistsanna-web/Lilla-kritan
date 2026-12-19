@@ -1,5 +1,5 @@
 {
- "at": 1797680079,
+ "at": 1797680222,
  "jobb": [
   {
    "text": "rendera.mjs",
@@ -7,14 +7,6 @@
    "koad": 1797679124,
    "start": 1797679124,
    "slut": 1797679180,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
-   "vad": "render",
-   "koad": 1797679172,
-   "start": 1797679172,
-   "slut": 1797679174,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
    "vad": "förhandsvisning",
    "koad": 1797680053,
-   "start": 1797680053
+   "start": 1797680053,
+   "slut": 1797680221,
+   "kod": 0
   }
  ]
 }
