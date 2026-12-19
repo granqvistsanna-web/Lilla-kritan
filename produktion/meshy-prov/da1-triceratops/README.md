@@ -20,6 +20,8 @@ Gästen i 101 Var är mamma, gjord efter `format/3d-dinor.md` som den rosa dinon
 
 - **Gången är Cat-Walk** (Sanna 19/12, vald bland fem): `?hund` spelar nu `cat-walk.json` som standard, 1,6 s per cykel (`?tid`), kroppen 0,47/s (`?fart`). Baktårna, som står längst (28–40 % av cykeln), trycker bakåt 0,41–0,51/s, så de står still; framtårna står bara 6–11 % och trycker 0,50–0,65/s, så de glider lite i den korta kontakten. Låga, smygande steg. Dog-Walk finns kvar med `?gangfil=dog-walk.json&tid=1.3&fart=0.22&hoft=0.7`. Film: `da1-triceratops-gang-katt-snabb.mp4` (`--snabb`, inte i git).
 
-Kvar: `?export` till `ansikte.json` för fframes, konturens färg och tjocklek mot ängen, storleken mot dinon (1,35 gånger dinons höjd).
+- `ansikte.json`: ansiktspunkterna för fframes, som dinons (19/12): `?export` + frågan för det godkända ansiktet ovan, raden `EXPORT …` ur konsolen. Två ögon och två kinder (punkt och normal i `head`-benets rum, kinderna med `r` 1,35), 25 munpunkter, `skala` 1,283 (modellens höjd). Inga näsborrar eller prickar. Speglingen sitter kring halsens mittlinje (x 0,004 i riggen).
+
+Kvar: konturens färg och tjocklek mot ängen, storleken mot dinon (1,35 gånger dinons höjd).
 
 Krediter: 30 (modell) + 5 (ommesh) + 1 (koll) + 5 (rigg) = 41, plus 30 för den kasserade modellen med långa ben = 71, plus 3 för Dog-Walk = 74, plus 12 för fyra gångar = 86.
