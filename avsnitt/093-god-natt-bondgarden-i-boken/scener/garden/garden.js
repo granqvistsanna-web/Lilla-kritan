@@ -199,6 +199,7 @@ const BUBBLA = (() => { const c = duk(256, 256), q = c.getContext('2d'), g = q.c
 function bubblan(t) { const u = t - S('16v') - 0.3; BUBBLA.visible = u > 0 && u < 3.2; if (!BUBBLA.visible) return; const r = 0.03 + 0.065 * mjuk(u / 3.2) + 0.022 * Math.sin(2 * PI * u / 1.6 - PI / 2); BUBBLA.scale.setScalar(Math.max(0.01, r * mjuk(u / 0.5))); BUBBLA.position.copy(GRIS.punkt([345, 615])); }
 
 // ---- himlen vid t ----
+const studs = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2;   // Kritans musiks inkomst (087)
 const TITEL = await Promise.all([['God natt,', 3.15], ['bondgården', 2.6]].map(async ([s, y]) => { const T = await titeln(scen, s, 0.44, '#4B4BB0', 3); T.G.position.set(-0.2, y, -3); return T; }));
 const BAS = C3('#fff');
 function natten(t) { const s = steg(t);
@@ -215,7 +216,8 @@ function natten(t) { const s = steg(t);
     m.visible = e > 0.01; m.scale.setScalar(Math.max(0.01, e) * (1 + 0.35 * rakna + 0.25 * var_ + 0.2 * bump(STJTID[i] + 0.4, STJTID[i] + 1, t, 0.2) + 0.05 * Math.sin(t * 0.9 + i * 2))); m.rotation.z = 0.06 * Math.sin(t * 0.7 + i); gl.material.opacity = e * (0.45 + 0.5 * Math.max(rakna, var_) + 0.12 * Math.sin(t * 1.3 + i * 2)); });
   for (const { m, a, f, w, d } of SMA) { const e = k01((s - 2.2 - 2 * d) / 1.2); m.visible = e > 0.01; m.material.opacity = e * a * (0.65 + 0.35 * Math.sin(t * w + f)); }
   const fu = (t - S('28') - 0.3) / 1.1, fs = fu > 0 && fu < 1; FALL.visible = SVANS.visible = fs; if (fs) { FALL.position.set(lerp(0.85, 1.95, fu), lerp(2.6, 1.95, fu), -3.8); FALL.material.opacity = Math.sin(PI * fu); SVANS.position.copy(FALL.position); SVANS.rotation.z = Math.atan2(-0.65, 1.1); SVANS.scale.x = 1.1 * Math.sin(PI * fu); SVANS.material.opacity = Math.sin(PI * fu); }
-  TITEL.forEach(({ G, lista }, r) => { G.visible = t < S('02') + 2.5; for (const { o, i } of lista) { const e = reser((t - 0.25 - r * 0.45 - i * 0.05) / 0.4); o.visible = e > 0.01; o.scale.setScalar(Math.max(0.01, e)); } });
+  const UT = S('02') - 0.35;   // titeln som i Kritans musik (087): studsar in bokstav för bokstav, vaggar lugnt och krymper bort bokstav för bokstav när kameran börjar glida ner (Sanna 2026-12-19: "polish how text fade out")
+  TITEL.forEach(({ G, lista }, r) => { G.visible = t < UT + 1; if (G.visible) for (const { o, i } of lista) { const e = studs((t - 0.25 - r * 0.5 - 0.07 * i) / 0.4) * (1 - mjuk((t - UT - r * 0.12 - 0.035 * i) / 0.22)); o.visible = e > 0.01; o.position.y = 0.025 * Math.sin(PI * (0.6 * t - 0.18 * i)); o.rotation.z = 0.035 * Math.sin(PI * (0.3 * t - 0.2 * i)); o.scale.setScalar(Math.max(0.01, e)); } });
   for (const k of SAKER) if (k.vajar) k.m.rotation.z = k.vajar * Math.sin(2 * PI * t / 4.6 + k.fas);
 }
 // rad 26: skenet från stjärnan når den som sover, en i taget

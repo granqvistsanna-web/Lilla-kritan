@@ -13,8 +13,9 @@
 //!        ner i den så att de inte syns (de åker över kanten och ner, inte genom sidan). Grodan sitter kvar på kanten.
 //!
 //! Feedback 2026-12-18 på v3 (renderad 17:30):
-//!   1:29 "lower music": ABC-bädden 0,11 → 0,06 (−5 dB till), i hela scenen.
-//!   1:53 "polish all drawings": banan, groda, glass, druvor och nalle ritade om efter bilderna (se drag()).
+//!   1:29 "lower music": ABC-bädden 0,11 → 0,05 (−7 dB till), i hela scenen (bädden är lika stark hela tiden, inget ställe sticker ut).
+//!   1:53 "polish all drawings": banan, groda, glass, druvor och nalle ritade om efter bilderna (se drag()); alla åtta lagda ovanpå
+//!        sina bilder och kontrollerade, nallens kontur ritad för hand (den spårade hade hack) och öronens ringar flyttade till öronen.
 //!
 //! Rendera (härifrån): bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../scener/rummet/rummet.mp4
 //!   och cargo run --release -- audio render -o ../scener/rummet/rummet-effekter.wav   (samma filnamn som Playwright-scenen)
@@ -94,8 +95,9 @@ const BRED: f64 = 12.;
 /// nallen på filten och kritan på picknicken: till höger om den större korgen
 const NALLE_FILT: P = [1262., GOLV - 104.];
 const KRITA_FILT: P = [1432., 902.];
-/// ABC-bädden (feedback 0:17: lägre, 0,22 → 0,11; feedback 1:29 i v3: ännu lägre, 0,11 → 0,06, −5 dB)
-const BADD_VOL: f64 = 0.06;
+/// ABC-bädden (feedback 0:17: lägre, 0,22 → 0,11; feedback 1:29 i v3: ännu lägre, 0,11 → 0,05, −7 dB; bädden är jämn,
+/// så hela scenen sänks, inte bara 1:29)
+const BADD_VOL: f64 = 0.05;
 
 // ---- sakerna ----
 /// [namn, bild i media/, w, h]
@@ -129,8 +131,9 @@ fn drag(n: &str, k: &str) -> Vec<String> {
             "M32 150 Q30 70 80 35 Q125 10 170 35 Q220 70 216 150"]),
         // druvorna bit för bit (rader.mjs: en ring, två, tre): de tre översta druvorna, sedan klasens ytterkant som bågar runt de nio yttre druvorna (mätta på bilden), stjälken, bladet med nerven och två skiljelinjer
         "druvor" => s(&["M209 295 C209 348.0208 251.9792 391 305 391 C358.0208 391 401 348.0208 401 295 C401 241.9792 358.0208 199 305 199 C251.9792 199 209 241.9792 209 295", "M388 294 C388 344.8116 429.1884 386 480 386 C530.8116 386 572 344.8116 572 294 C572 243.1884 530.8116 202 480 202 C429.1884 202 388 243.1884 388 294", "M288 464 C288 516.4685 330.5315 559 383 559 C435.4685 559 478 516.4685 478 464 C478 411.5315 435.4685 369 383 369 C330.5315 369 288 411.5315 288 464", "M141 388 C91 399 41 367 29 317 C17 267 47 216 97 203 C147 190 199 220 212 269 C224 230 259 201 300 199 C341 197 379 222 394 260 C408 227 440 204 476 202 C512 200 546 220 562 252 C586 215 635 201 675 221 C715 241 734 287 719 329 C704 371 660 396 617 386 C648 414 657 460 638 497 C618 535 576 554 535 544 C570 572 580 622 558 662 C536 702 488 719 446 703 C482 740 484 799 448 838 C413 876 354 881 314 848 C274 815 266 756 297 714 C256 720 217 697 202 659 C186 621 198 578 231 553 C186 569 137 551 114 509 C92 468 103 416 141 388", "M378 228 C372 170 360 120 340 82 Q358 62 385 70 C395 120 400 170 402 220", "M405 195 C430 100 540 35 648 42 C655 110 590 200 405 195", "M425 182 Q520 120 625 62", "M398 663 C380 632 382 594 403 564", "M307 703 C345 664 407 664 445 703"]),
-        // nallen: konturen, öronen, nosen, ögonen, magen, armarnas innerkant och trampdynorna (lägen mätta på bilden)
-        "nalle" => vec![k.to_string(), ring(255., 135., 34., 38.), ring(595., 132., 34., 38.), ring(425., 314., 70., 52.), ring(352., 246., 15., 20.), ring(498., 246., 15., 20.),
+        // nallen (feedback 1:53 i v3): konturen ritad för hand på rutnätet i stället för den spårade (som hade hack vid halsen, armarna och
+        // fötterna), sedan öronen, nosen, ögonen, magen, armarnas innerkant och trampdynorna (lägen mätta på bilden)
+        "nalle" => vec!["M418 70 C438.7 70 461 69.7 480 74 C499 78.3 519 97.3 532 96 C545 94.7 546.7 72.8 558 66 C569.3 59.2 586.3 54 600 55 C613.7 56 630.5 62.3 640 72 C649.5 81.7 656.2 100 657 113 C657.8 126 650.3 140.2 645 150 C639.7 159.8 626.2 161.7 625 172 C623.8 182.3 635.5 197 638 212 C640.5 227 641.3 244 640 262 C638.7 280 634.7 303.3 630 320 C625.3 336.7 617 351.3 612 362 C607 372.7 596.7 376.3 600 384 C603.3 391.7 620.7 399 632 408 C643.3 417 654.7 425 668 438 C681.3 451 700 469 712 486 C724 503 735 524.3 740 540 C745 555.7 744 569.3 742 580 C740 590.7 735.7 598 728 604 C720.3 610 704.7 611.3 696 616 C687.3 620.7 670.7 628.7 676 632 C681.3 635.3 711 633 728 636 C745 639 766 639.7 778 650 C790 660.3 798 681 800 698 C802 715 796.7 736.7 790 752 C783.3 767.3 774 782.3 760 790 C746 797.7 729.3 798.7 706 798 C682.7 797.3 651 789 620 786 C589 783 553.7 780.7 520 780 C486.3 779.3 452 782 418 782 C384 782 349.7 779.3 316 780 C282.3 780.7 245.3 782.7 216 786 C186.7 789.3 161.3 799.3 140 800 C118.7 800.7 101.7 798 88 790 C74.3 782 64 767.3 58 752 C52 736.7 50 714.7 52 698 C54 681.3 60.7 662.3 70 652 C79.3 641.7 93 638.7 108 636 C123 633.3 154 639.3 160 636 C166 632.7 152.3 622.3 144 616 C135.7 609.7 116.7 605.7 110 598 C103.3 590.3 104.7 579.7 104 570 C103.3 560.3 101 554 106 540 C111 526 122 503 134 486 C146 469 164.7 451 178 438 C191.3 425 203.7 417 214 408 C224.3 399 238 391.7 240 384 C242 376.3 231.3 372.7 226 362 C220.7 351.3 212.7 336.7 208 320 C203.3 303.3 199.3 280 198 262 C196.7 244 197.3 227 200 212 C202.7 197 215 182.3 214 172 C213 161.7 199 159.8 194 150 C189 140.2 183 126 184 113 C185 100 190.7 81.7 200 72 C209.3 62.3 226.3 56 240 55 C253.7 54 271 59.2 282 66 C293 72.8 293.7 94.7 306 96 C318.3 97.3 337.3 78.3 356 74 C374.7 69.7 397.3 70 418 70".into(), ring(254., 120., 32., 36.), ring(598., 118., 32., 36.), ring(425., 314., 70., 52.), ring(352., 246., 15., 20.), ring(498., 246., 15., 20.),
             ring(427., 590., 144., 140.), "M262 410 C225 470 215 540 222 610".into(), "M592 410 C630 470 640 540 634 610".into(), ring(120., 732., 34., 54.), ring(734., 734., 32., 42.)],
         "agg" => vec![k.to_string(), "M150 330 Q160 220 230 150".into()],
         _ => vec![],
