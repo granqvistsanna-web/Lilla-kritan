@@ -24,13 +24,11 @@ const PAPPER: &str = "#F6EFE4";
 const KONTUR: u32 = 0xB23A62;
 const KONTUR_TJOCK: f32 = 0.011;
 /// munnens bredd mot leendet i ansikte.json (Sanna 19/12: mindre mun)
-const MUN_STORLEK: f32 = 0.72;
-/// gångens takt som i ../fframes: ett helt steg på 1,1 s, benen svingar ±0,26 rad, farten följer steget
-/// (fasen räknas här ur sträckan, så fötterna följer marken även när dinon går långsammare)
-/// en hel gångcykel (s): varje fot tar ett steg per STEG (som ../fframes)
-const STEG: f64 = 0.78;
-/// gångfart (enheter/s): högst ca 0,3, fortare ser ut som snubbel på de korta benen (format/3d-dinor.md)
-const FART: f64 = 0.3;
+const MUN_STORLEK: f32 = 0.58;
+/// Meshys färdiga hundgång (som ../fframes, format/3d-dinor.md): en cykel tar PRESET_TID s, och kroppen går PRESET_FART enheter/s
+/// när gången är helt inblandad (mätt så fötterna står still)
+const PRESET_TID: f64 = 1.3;
+const PRESET_FART: f64 = 0.8 * 0.85 / PRESET_TID;
 
 // ---- platserna (m). Dinons z är rotens z; framtårna sitter 0,28 före, baktårna 0,22 bakom ----
 /// dinons z när den står med framfötterna på stenen
@@ -61,9 +59,11 @@ const FRUKT_R: f64 = 0.11;
 const VANT: f64 = 0.12;
 
 // ---- tiderna (s) ----
-const GANG1: (f64, f64) = (0.3, 5.6);
-/// slutar 0,8 s före klättringen, så att fötterna hinner ställa sig i vila
-const GANG2: (f64, f64) = (18.8, 19.9);
+/// gångerna: hundgången blandas in och ut på 0,6 s (eller halva gången) och kroppen följer med i PRESET_FART gånger inblandningen,
+/// så längden ur sträckan: Z0 − Z_START = 1,3 → 2,485 s i full fart + 0,6 = 3,085 s
+const GANG1: (f64, f64) = (0.3, 3.385);
+/// Z1 − Z0 = 0,22 → 0,42 s i full fart; kortare än två inblandningar, så 2 · 0,42; slutar 0,8 s före klättringen
+const GANG2: (f64, f64) = (19.059, 19.9);
 const KLATTRA: f64 = 20.7;
 const LYFT: (f64, f64) = (21.35, 22.6);
 /// bakfötternas steg när dinon glider upp på stenen (vänster, höger): två steg var, en fot i taget
@@ -81,11 +81,6 @@ fn kl(x: f64) -> f64 { x.clamp(0., 1.) }
 fn mjuk(x: f64) -> f64 { let x = kl(x); x * x * (3. - 2. * x) }
 /// 0 → 1 mellan a och a + d, 1 → 0 mellan b och b + d
 fn fonster(t: f64, a: f64, b: f64, d: f64) -> f64 { mjuk((t - a) / d) - mjuk((t - b) / d) }
-/// jämn fart med mjuk start och mjukt slut (r = andelen som accelererar)
-fn ramp(u: f64, r: f64) -> f64 {
-    let u = kl(u); let v = 1. / (1. - r);
-    if u < r { v * u * u / (2. * r) } else if u > 1. - r { 1. - v * (1. - u) * (1. - u) / (2. * r) } else { v * (u - r / 2.) }
-}
 fn v3(a: &Value) -> Vec3 { vec3(a[0].as_f64().unwrap() as f32, a[1].as_f64().unwrap() as f32, a[2].as_f64().unwrap() as f32) }
 /// hur långt bakfot i har kommit i sitt steg (0..1), None mellan stegen
 fn bak_steg_u(i: usize, t: f64) -> Option<f64> {
@@ -100,11 +95,20 @@ struct Punkt { ben: NodeId, p: Vec3, n: Vec3, r: f64 }
 #[derive(Clone, Copy)]
 struct Min { oppen: f64, stor: f64, glad: f64, mun: f64, smal: f64, ledsen: f64 }
 
+/// hundgångens inblandning i en gång (s, e): mjukt in och ut på R = min(0,6, halva gången)
+fn gang_ut(t: f64) -> f64 {
+    [GANG1, GANG2].iter().map(|&(s, e)| { let r = (0.6f64).min((e - s) / 2.); mjuk((t - s) / r) * (1. - mjuk((t - (e - r)) / r)) }).sum()
+}
+/// sträckan kroppen gått i en gång fram till t: PRESET_FART gånger integralen av inblandningen (∫mjuk = u³ − u⁴/2)
+fn gang_strack(t: f64, (s, e): (f64, f64)) -> f64 {
+    let r = (0.6f64).min((e - s) / 2.);
+    let m = |u: f64| { let u = kl(u); u * u * u - u * u * u * u / 2. };
+    let w = kl((t - (e - r)) / r);
+    PRESET_FART * (r * m((t - s) / r) + (t - (s + r)).clamp(0., (e - s - 2. * r).max(0.)) + r * (w - m(w)))
+}
 /// dinons z: gången till trädet, steget fram till stenen och glidningen upp på den
 fn dino_z(t: f64) -> f64 {
-    Z_START + (Z0 - Z_START) * ramp((t - GANG1.0) / (GANG1.1 - GANG1.0), 0.18)
-        + (Z1 - Z0) * ramp((t - GANG2.0) / (GANG2.1 - GANG2.0), 0.3)
-        + (P - Z1) * mjuk((t - LYFT.0) / (LYFT.1 - LYFT.0))
+    Z_START + gang_strack(t, GANG1) + gang_strack(t, GANG2) + (P - Z1) * mjuk((t - LYFT.0) / (LYFT.1 - LYFT.0))
 }
 /// hur mycket dinon har rest sig (radianer)
 fn resning(t: f64) -> f64 { RES * mjuk((t - KLATTRA) / 1.5) }
@@ -123,6 +127,8 @@ pub struct Dino {
     vila_y: f32,
     ben: HashMap<String, NodeId>,
     huvud_vila: Vec3,
+    /// Meshys hundgång: per ben en kvaternion per bildruta, och rotens höjd per bildruta
+    gang: (Vec<(NodeId, Vec<Quat>)>, Vec<f32>),
     /// baktåns led i modellens rum (vridpunkten när dinon reser sig)
     bakta: Vec3,
     ogon: Vec<Punkt>,
@@ -189,11 +195,18 @@ impl Dino {
         let huvud = ben["head"];
         let s = a["skala"].as_f64().unwrap() / 1.9;
         let huvud_vila = farg[huvud].position;
+        let gang = {
+            let g: Value = serde_json::from_str(include_str!("../../meshy-gang/dog-walk.json")).expect("dog-walk.json");
+            let q = |v: &Value| Quat::from_xyzw(v[0].as_f64().unwrap() as f32, v[1].as_f64().unwrap() as f32, v[2].as_f64().unwrap() as f32, v[3].as_f64().unwrap() as f32);
+            let spar = g["ben"].as_object().unwrap().iter().filter_map(|(k, v)| Some((*ben.get(k.as_str())?, v.as_array()?.iter().map(q).collect::<Vec<_>>()))).collect();
+            let hojd = g["ben"]["root_y"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap() as f32).collect();
+            (spar, hojd)
+        };
         let ans = Ansikte { ogon: ogon.clone(), nos: nos.clone(), kinder: kinder.clone(), mun: mun.clone(), huvud, s,
             mun_storlek: MUN_STORLEK, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "munhal", fransar: false };
         let vm = |sc: &Scene, n: &str| sc.world_matrix(ben[n]).transform_point3(Vec3::ZERO);
         let bakta = (vm(&farg, "rearToe.L") + vm(&farg, "rearToe.R")) * 0.5 - vec3(0., vila_y, 0.);
-        let mut d = Self { farg, mask: Scene::new(), rot: inst.root, vila_y, ben, huvud_vila, bakta, ogon, nos, tar, bak_plant: [[f32::NAN; 3]; 2], kinder, prickar, mun, huvud, s,
+        let mut d = Self { farg, mask: Scene::new(), rot: inst.root, vila_y, ben, huvud_vila, gang, bakta, ogon, nos, tar, bak_plant: [[f32::NAN; 3]; 2], kinder, prickar, mun, huvud, s,
             sten: vec![], sten_c: Vec3::ZERO, sten_ry: 0., sten_spricka: vec![], sten_drag: vec![], sten_ruta: [0.; 4], sten_skal: vec![],
             sten_mitt: [0.; 2], sten_radie: 0., frukt: Vec3::ZERO, ans, mamma: Mamma::ny(), ljud: vec![], renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) };
 
@@ -304,46 +317,6 @@ impl Dino {
         d
     }
 
-    /// gången med fötter som står kvar (som fotter i ../fframes): varje fot sätts ned på ett ställe och står där medan kroppen
-    /// går över den, lyfts sedan i en låg båge till nästa ställe. Benens vinklar ur var foten ska vara (IK, två leder i benets plan, YZ).
-    /// Ordningen: vänster bak, vänster fram, höger bak, höger fram. Platserna följer filmens egen väg (dino_z).
-    fn fotter(&self, sc: &mut Scene, t: f64) {
-        const STA: f64 = 0.55; // del av steget foten står på marken
-        const LYFT: f32 = 0.035;
-        let pz = sc[self.rot].position.z;
-        let vinkel = |v: Vec3| v.z.atan2(-v.y);
-        let yz = |v: Vec3| vec3(0., v.y, v.z);
-        for (ovre, nedre, ta, p) in [("rearLeg.L_01", "rearHorselink.L", "rearToe.L", 0.), ("frontLeg.L_01", "frontLwr.L", "frontToe.L", 0.25), ("rearLwr.R", "rearHorselink.R", "rearToe.R", 0.5), ("frontLeg.R_01", "frontLwr.R", "frontToe.R", 0.75)] {
-            let (Some(&o), Some(&n), Some(&f)) = (self.ben.get(ovre), self.ben.get(nedre), self.ben.get(ta)) else { continue };
-            for id in [o, n, f] { sc[id].rotation = Quat::IDENTITY; }
-            let (h, k0, t0) = (sc.world_matrix(o).w_axis.truncate(), sc.world_matrix(n).w_axis.truncate(), sc.world_matrix(f).w_axis.truncate());
-            let y0 = self.tar.iter().find(|(i, _)| *i == f).map_or(t0.y, |x| x.1);
-            let off = t0.z - pz;
-            let x = t / STEG + p;
-            let (varv, del) = (x.floor(), x.fract());
-            let plant = |c: f64| dino_z((c - p + STA / 2.) * STEG) as f32 + off;
-            let (z, lyft) = if del < STA { (plant(varv), 0.) } else {
-                let s = (del - STA) / (1. - STA);
-                let (a, b) = (plant(varv), plant(varv + 1.));
-                (a + (b - a) * mjuk(s) as f32, LYFT * (PI * s).sin() as f32 * ((b - a).abs() / (FART * STEG) as f32).min(1.))
-            };
-            // på stenen sätts foten på stenens topp
-            let mal = vec3(t0.x, y0 + self.sten_under(t0.x, z) + lyft, z);
-            let (l1, l2) = (yz(k0 - h).length(), yz(t0 - k0).length());
-            let d = yz(mal - h);
-            let dist = d.length().clamp((l1 - l2).abs() + 1e-3, (l1 + l2) * 0.999);
-            let alfa = ((l1 * l1 + dist * dist - l2 * l2) / (2. * l1 * dist)).clamp(-1., 1.).acos();
-            let sida = (vinkel(k0 - h) - vinkel(t0 - h)).signum();   // knät böjs åt samma håll som i vila
-            let kv = vinkel(d) + sida * alfa;
-            let knae = h + vec3(0., -kv.cos(), kv.sin()) * l1;
-            let th1 = -(kv - vinkel(k0 - h));
-            let th2 = -(vinkel(mal - knae) - vinkel(t0 - k0)) - th1;
-            sc[o].rotation = Quat::from_rotation_x(th1);
-            sc[n].rotation = Quat::from_rotation_x(th2);
-            sc[f].rotation = Quat::from_rotation_x(-(th1 + th2));   // foten platt mot marken
-        }
-    }
-
     /// fötterna i marken eller på stenen: lägsta tån (över marken eller stenens topp under foten) sätts på ytan
     fn plantera(&self, sc: &mut Scene) {
         let lagst = self.tar.iter().map(|(id, y0)| { let w = sc.world_matrix(*id).w_axis;
@@ -365,9 +338,9 @@ impl Dino {
     fn fotsteg(&self) -> Vec<(f64, f64)> {
         let mut ut = vec![];
         let mut topp = [0f32; 4];
-        let mut sc = self.farg.clone();
         for k in 0..((KLATTRA * 60.) as usize) {
             let t = k as f64 / 60.;
+            let mut sc = self.farg.clone();
             self.posera(&mut sc, t);
             for (j, (id, y0)) in self.tar.iter().enumerate() {
                 let w = sc.world_matrix(*id).w_axis;
@@ -390,6 +363,7 @@ impl Dino {
         let ef = |f: &str| format!("assets/ljud/effekter/{f}.m4a");
         let mut l = vec![];
         let steg = self.fotsteg();
+        if std::env::var_os("DINO_MATT").is_some() { eprintln!("gången slutar i z {:.3} (Z0 {Z0:.3}) och {:.3} (Z1 {Z1:.3})", dino_z(GANG1.1), dino_z(GANG2.1)); }
         if std::env::var_os("DINO_MATT").is_some() { eprintln!("fotsteg: {}", steg.iter().map(|(t, s)| format!("{t:.2}({s:.1})")).collect::<Vec<_>>().join(" ")); }
         for (i, (t, s)) in steg.into_iter().enumerate() {
             l.push(json!({ "t": t, "fil": ef(&format!("tass/tass-{}", i % 6 + 1)), "vol": 1.2 * s }));
@@ -425,21 +399,14 @@ impl Dino {
         let mut vrid = |n: &'static str, x: f64, y: f64, z: f64| { let e = r.entry(n).or_insert([0.; 3]); e[0] += x; e[1] += y; e[2] += z; };
         let andas = (TAU * t / 2.6).sin();
 
-        // ---- gången: fasen ur sträckan, steglängden ur farten ----
+        // ---- gången: Meshys hundgång (läggs på efter vriden nedan), kroppen följer dino_z ----
         let z = dino_z(t);
-        let fart = (dino_z(t + 0.02) - dino_z(t - 0.02)) / 0.04;
-        let fas = TAU * t / STEG;   // i takt med fötterna (fotter)
-        // bakbenen tar korta steg när dinon glider upp på stenen
-        let ut_bak = (fart / FART).min(1.) * if t > LYFT.0 - 0.2 { 0.55 } else { 1. };
-        // bakbenen går inte heller med gången där: de tar egna steg med fötterna stilla i marken (bak_ik)
+        let ut_bak = gang_ut(t);
+        // bakbenen tar egna korta steg med fötterna stilla i marken när dinon glider upp på stenen (bak_ik)
         let glid = t > LYFT.0 - 0.2;
-        let ut_bakben = if glid { 0. } else { ut_bak };
         for (i, nedre) in ["rearHorselink.L", "rearHorselink.R"].iter().enumerate() {
             if let Some(u) = bak_steg_u(i, t) { vrid(nedre, 0.5 * (PI * u).sin(), 0., 0.); }
         }
-        let _ = ut_bakben;
-        // höften och bröstet vrids inte i gången: benen svänger bara framåt-bakåt, så en vridning flyttar de stående fötterna i sidled
-        vrid("neck1", 0.012 * ut_bak * (2. * fas).sin(), 0.025 * ut_bak * fas.sin(), 0.);
 
         // ---- klättringen: dinon reser sig kring baktårna, framfötterna lyfts upp på stenen, tårna hålls plana ----
         let a = resning(t);
@@ -479,8 +446,7 @@ impl Dino {
         let vift = (glad1 + 0.7 * tugga + glad2).min(1.);
         vrid("tail_01", 0.9 * a, 0., 0.);
         for (i, n) in ["tail_01", "tail3", "tail4", "tail_04"].iter().enumerate() {
-            let gang = 0.08 * ut_bak * (fas - 0.7 * i as f64).sin();
-            vrid(n, 0., gang + (0.05 + 0.22 * vift - 0.03 * ledsen) * (TAU * (0.4 + 1.5 * vift) * t - 0.7 * i as f64).sin() * (1. - ut_bak), 0.);
+            vrid(n, 0., (0.05 + 0.22 * vift - 0.03 * ledsen) * (TAU * (0.4 + 1.5 * vift) * t - 0.7 * i as f64).sin() * (1. - ut_bak), 0.);
         }
         for (n, [x, y, zz]) in r { if let Some(&id) = self.ben.get(n) { sc[id].rotation = rot(x, y, zz); } }
         if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.016 * andas) as f32); }
@@ -489,11 +455,23 @@ impl Dino {
 
         // roten: reser sig kring baktårna
         let q = Quat::from_rotation_x(-a as f32);
-        // lite nedsjunken i gången så benen når, en liten svikt per fotisättning
-        let bas = vec3(0., self.vila_y + (-0.006 * ut_bak + 0.003 * ut_bak * (4. * fas).cos()) as f32, z as f32);
+        let mut bas = vec3(0., self.vila_y, z as f32);
+        // hundgången: bildrutorna blandas mjukt in (ut_bak); halsens och huvudets titt och nick (satta ovan) läggs ovanpå
+        if ut_bak > 1e-4 {
+            let (spar, hojd) = &self.gang;
+            let n = hojd.len();
+            let x = t.max(0.) / PRESET_TID * n as f64;
+            let (i, u) = (x.floor() as usize % n, x.fract() as f32);
+            let k = (i + 1) % n;
+            let nacke = self.ben.get("neck1").copied();
+            for (id, qs) in spar {
+                let g = Quat::IDENTITY.slerp(qs[i].slerp(qs[k], u), ut_bak as f32);
+                sc[*id].rotation = if Some(*id) == nacke || *id == self.huvud { g * sc[*id].rotation } else { g };
+            }
+            bas.y += (hojd[i] + (hojd[k] - hojd[i]) * u) * ut_bak as f32;
+        }
         sc[self.rot].rotation = q;
         sc[self.rot].position = bas + self.bakta - q * self.bakta;
-        if t < KLATTRA { self.fotter(sc, t); }
         self.plantera(sc);
         // bakfötterna står still i marken medan dinon glider fram: lårets vinkel sätts så att foten hamnar där den ska
         if glid && !self.bak_plant[0][0].is_nan() {
@@ -533,8 +511,9 @@ impl Dino {
     fn kamera(&self, t: f64) -> Camera {
         let u = mjuk((t - 21.0) / 3.2);
         let zc = P as f32 - 0.1;
-        let pos = vec3(-6.6, 1.3, zc).lerp(vec3(-4.6, 1.3, P as f32 + 1.45), u as f32);
-        let mot = vec3(0., 1.15, zc).lerp(vec3(0., 1.08, P as f32 + 0.35), u as f32);
+        // vidare än förut, så att den stora mamman får plats; närbilden i slutet rymmer båda huvudena
+        let pos = vec3(-8.8, 1.75, zc + 0.6).lerp(vec3(-6.2, 1.55, P as f32 + 1.55), u as f32);
+        let mot = vec3(0., 1.6, zc + 0.6).lerp(vec3(0., 1.45, P as f32 + 0.75), u as f32);
         Camera::perspective(30.).position(pos).look_at(mot).clip(0.05, 60.)
     }
 }
@@ -593,8 +572,8 @@ fn holje(mut p: Vec<[f64; 2]>) -> Vec<[f64; 2]> {
 // ---------------- mamman: står bakom trädet och äter löv ur kronan ----------------
 
 /// mammans storlek mot modellen (modellen är lika stor som barnets)
-/// 2,15 gånger modellen: ca 1,7 gånger barnets höjd
-const MAMMA_S: f32 = 2.15;
+/// 2,95 gånger modellen: ca 2,35 gånger barnets höjd (Sanna 19/12: mamman mycket större)
+const MAMMA_S: f32 = 2.95;
 /// var mamman står: x (djupet, bakom trädet) och z (till höger om stammen)
 /// i trädets djup (x), så att fötterna står på samma mark som stammen; till höger om stammen (z)
 const MAMMA_POS: [f32; 2] = [0.75, 4.75];
@@ -683,7 +662,7 @@ impl Mamma {
         // halsen upp mot kronan; huvudet nappar framåt
         for (i, n) in MAMMA_HALS.iter().enumerate() {
             let w = [0.3, 0.25, 0.2, 0.15, 0.1][i];
-            vrid(n, -MAMMA_UPP * w - 0.05 * strack * ater * w + 0.2 * titta * w, 0.03 * (TAU * t / 6.1).sin() * ater + MAMMA_NER_Y * titta * w, 0.);
+            vrid(n, -MAMMA_UPP * w - 0.05 * strack * ater * w + 0.45 * titta * w, 0.03 * (TAU * t / 6.1).sin() * ater + MAMMA_NER_Y * titta * w, 0.);
         }
         vrid("head", (0.12 * strack - 0.05 * tugg * tuggu) * ater + 0.25 * titta, 0., 0.);
         let andas = (TAU * t / 3.2).sin();
@@ -709,7 +688,7 @@ impl Mamma {
 /// mammans ansiktsstorlek mot modellen (mäts i bild)
 const MAMMA_ANSIKTE: f64 = 1.0;
 /// hur mycket halsen lyfts mot kronan (radianer totalt)
-const MAMMA_UPP: f64 = -0.4;
+const MAMMA_UPP: f64 = -0.7;
 /// halsen vrids mot barnet i slutet
 const MAMMA_NER_Y: f64 = 0.0;
 /// ett napp i kronan var MAMMA_NAPP s
@@ -863,7 +842,18 @@ impl Ansikte {
             let q = cam.project(w, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]); ((w - mitt).dot(sida) as f64, q) }).collect();
         let l = pts.iter().map(|(x, _)| x.abs()).fold(0., f64::max).max(1e-6);
         // synlig om punkten ligger på kamerans sida, eller hela munnen när huvudet syns framifrån
-        let syn: Vec<[f64; 2]> = pts.iter().filter(|(x, _)| x * c.signum() > -l * (1. - c.abs()) * 0.9).map(|(_, q)| *q).collect();
+        // bortre änden kortas mjukt: där gränsen går mellan två punkter läggs en mellanpunkt, så munnen inte hoppar en punkt i taget när huvudet vrids
+        let grans = -l * (1. - c.abs()) * 0.9;
+        let sv = |x: f64| x * c.signum() - grans;
+        let mut syn: Vec<[f64; 2]> = Vec::new();
+        for (i, (x, q)) in pts.iter().enumerate() {
+            if i > 0 {
+                let (px_, pq) = pts[i - 1];
+                let (a, b) = (sv(px_), sv(*x));
+                if (a > 0.) != (b > 0.) { let u = a / (a - b); syn.push([pq[0] + (q[0] - pq[0]) * u, pq[1] + (q[1] - pq[1]) * u]); }
+            }
+            if sv(*x) > 0. { syn.push(*q); }
+        }
         if syn.len() < 3 { return Svgr::empty(); }
         let px = cam.pixel_size(mitt, 1., HEIGHT as f32) as f64;
         let w = (0.012 * self.s * px).max(2.);
@@ -876,7 +866,7 @@ impl Ansikte {
         let ovre = mjuk_vag(&syn, true);
         if min.mun < 0.12 { let gropar = self.gropar(&syn, w, min); return fframes::svgr!(<g><path d={ovre} fill="none" stroke={self.mun_farg} stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />{gropar}</g>); }
         // underläppen: smal mun (förvånad) öppnar bara på mitten, bred (glad) längs nästan hela leendet
-        let djup = 0.055 * self.s * px * min.mun;
+        let djup = 0.055 * (self.mun_storlek / 0.72).min(1.) as f64 * self.s * px * min.mun;   // öppningen krymper med en mindre mun (barnet 0,58)
         let under: Vec<[f64; 2]> = syn.iter().enumerate().rev().map(|(i, q)| {
             let t = i as f64 / (n - 1.);
             let form = (std::f64::consts::PI * t).sin().powf(1. + 3. * min.smal);
@@ -1042,8 +1032,7 @@ impl Video for Dino {
         let cam = self.kamera(t);
         let (bf, bm) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam));
         let ansikte = self.ans.rita(&f, &cam, min);
-        // line boil som i resten av Lilla Kritan: 2,5 px i bild, ny brusbild 6 gånger/s (figurerna renderas i skärmens pixlar, så ingen zoomdelning)
-        let boil_fro = (t * 6.).floor() as i64 % 97 + 1;
+        // ingen line boil på 3D-dinorna (Sanna 19/12): den fick munnen och konturen att darra
         // mamman: egen bild bakom trädet
         let mut mf = self.mamma.farg.clone();
         let mut mm = self.mamma.mask.clone();
@@ -1143,10 +1132,6 @@ impl Video for Dino {
                     <feComposite in="fintA" in2="SourceAlpha" operator="in" result="f2" />
                     <feBlend in="f2" in2="SourceGraphic" mode="overlay" />
                 </filter>
-                <filter id="boil" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={boil_fro} result="brus" />
-                    <feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
-                </filter>
                 <mask id="mammaform" mask-type="alpha"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" /></mask>
                 <mask id="dinoform" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" /></mask>
                 {fyllmask}
@@ -1165,17 +1150,15 @@ impl Video for Dino {
             <ellipse cx={msk[0]} cy={msk[1]} rx={1.1 * mskr} ry={0.2 * mskr} fill="url(#skugga)" />
             <ellipse cx={msk[0]} cy={msk[1]} rx={0.7 * mskr} ry={0.12 * mskr} fill="url(#skugga)" />
             {mfotskugga}
-            <g filter="url(#boil)">
-                <image href={mbf.href()} x="0" y="0" width="1920" height="1080" />
-                <g style="mix-blend-mode:multiply"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
-                <g mask="url(#mammaform)">{mansikte}</g>
-            </g>
+            <image href={mbf.href()} x="0" y="0" width="1920" height="1080" />
+            <g style="mix-blend-mode:multiply"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+            <g mask="url(#mammaform)">{mansikte}</g>
             {blad}
             <ellipse cx={sk[0]} cy={sk[1]} rx={0.95 * skr} ry={0.16 * skr} fill="url(#skugga)" />
             {fotskugga}
-            <g filter="url(#boil)">{lager3d}</g>
+            {lager3d}
             {frukt}
-            <g filter="url(#boil)"><g mask="url(#dinoform)">{ansikte}</g></g>
+            <g mask="url(#dinoform)">{ansikte}</g>
             {krita}
         </svg>)
     }
@@ -1192,11 +1175,32 @@ fn jamna(p: &[[f64; 2]]) -> Vec<[f64; 2]> {
     let mut s = vec![0.];
     for i in 1..a.len() { s.push(s[i - 1] + ((a[i][0] - a[i - 1][0]).powi(2) + (a[i][1] - a[i - 1][1]).powi(2)).sqrt()); }
     let (l, n) = (*s.last().unwrap(), 20);
-    (0..=n).map(|j| {
+    let r = (0..=n).map(|j| {
         let m = l * j as f64 / n as f64;
         let i = s.iter().position(|&x| x >= m).unwrap_or(a.len() - 1).max(1);
         let f = ((m - s[i - 1]) / (s[i] - s[i - 1]).max(1e-9)).clamp(0., 1.);
         [a[i - 1][0] + (a[i][0] - a[i - 1][0]) * f, a[i - 1][1] + (a[i][1] - a[i - 1][1]) * f]
+    }).collect::<Vec<_>>();
+    // en ren båge: avståndet från linjen mellan mungiporna anpassas till u(1-u) plus en sned del u(1-u)(2u-1) (minsta kvadrat),
+    // så att nätets ojämna punkter inte ger bulor i munnen
+    let (p0, p1) = (r[0], r[n]);
+    let (dx, dy) = (p1[0] - p0[0], p1[1] - p0[1]);
+    let ll = (dx * dx + dy * dy).max(1e-9);
+    let nv = [-dy / ll.sqrt(), dx / ll.sqrt()];
+    let (mut saa, mut sab, mut sbb, mut sav, mut sbv) = (0., 0., 0., 0., 0.);
+    for q in &r {
+        let (x, y) = (q[0] - p0[0], q[1] - p0[1]);
+        let u = (x * dx + y * dy) / ll;
+        let v = x * nv[0] + y * nv[1];
+        let (fa, fb) = (u * (1. - u), u * (1. - u) * (2. * u - 1.));
+        saa += fa * fa; sab += fa * fb; sbb += fb * fb; sav += fa * v; sbv += fb * v;
+    }
+    let det = (saa * sbb - sab * sab).max(1e-12);
+    let (ka, kb) = ((sav * sbb - sbv * sab) / det, (sbv * saa - sav * sab) / det);
+    (0..=n).map(|j| {
+        let u = j as f64 / n as f64;
+        let v = ka * u * (1. - u) + kb * u * (1. - u) * (2. * u - 1.);
+        [p0[0] + dx * u + nv[0] * v, p0[1] + dy * u + nv[1] * v]
     }).collect()
 }
 

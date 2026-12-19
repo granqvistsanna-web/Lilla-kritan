@@ -280,7 +280,10 @@ function gang(t) {
   const titt = fonster(t, 3.4, 5.4, 0.45), nick = 0.11 * fonster(t, 3.85, 5.05, 0.15) * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t - 3.85) / 0.6));
   vrid('neck1', 0.012 * ut * Math.sin(2 * fas), 0.025 * ut * Math.sin(fas) - 0.55 * titt, 0);
   vrid(VRIDBEN, -0.01 * ut * Math.sin(2 * fas) + nick, -0.85 * titt, 0);
-  ['tail_01', 'tail2', 'tail3', 'tail4', 'tail_05', 'tail_06'].forEach((n, i) => vrid(n, 0, 0.06 * Math.sin(fas - 0.6 * i), 0));
+  // svansen: en våg som går bakåt längs de sex benen, en gång per steg. Uppåt (bara lyft, spetsen vilar nära marken) syns från sidan,
+  // sidosvajet syns snett framifrån. ?svans skalar (Sanna 19/12: "add motion to the tail on walking")
+  const SV = +(q.get('svans') || 1);
+  ['tail_01', 'tail2', 'tail3', 'tail4', 'tail_05', 'tail_06'].forEach((n, i) => vrid(n, -SV * ut * 0.07 * (0.5 - 0.5 * Math.cos(fas - 0.7 * i))   /* minus lyfter (plus sänkte spetsen 8 mm under marken) */, SV * 0.08 * Math.sin(fas - 0.6 * i), 0));
   const blink = [2.2, 5.4].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.08 ? 0.08 : Math.abs(t - b) < 0.15 ? 0.5 : 1), 1);
   OGONEN.forEach(d => blinka(d, blink));
   hel.position.set(0, -0.014 * ut - 0.002 * ut * (0.5 + 0.5 * Math.cos(4 * fas)), kroppZ(t));   // nedsjunken 14 mm så benen når (mammans ben är helt raka i vila efter riggfixen; dinons 0,006 gav fötter 1,5 cm över marken), svikten nedåt
@@ -336,6 +339,11 @@ function benprov(v) {
   const hitta = (...namn) => namn.find(n => BEN[n]);
   for (const [namn, tecken] of [[['clavicleL', 'frontLegL_01'], 1], [['clavicleR', 'frontLegR_01'], -1], [['rearLegL_01'], -1], [['rearLegR_01', 'rearLwrR'], 1]]) { const n = hitta(...namn); if (n) vrid(n, tecken * v, 0, 0); }
 }
+// ?svanskoll: svansspetsens höjd över marken och sidled under gången
+if (GANG && q.has('svanskoll')) { const sp = BEN.tail_06 || BEN.tail_05; let ymin = 9, ymax = -9, xmin = 9, xmax = -9; const lagst = [];
+  for (let t = 0; t < GL; t += 1 / 30) { gang(t); hel.updateMatrixWorld(true); const v = VARLD(sp); ymin = Math.min(ymin, v.y); ymax = Math.max(ymax, v.y); xmin = Math.min(xmin, v.x); xmax = Math.max(xmax, v.x); }
+  // lägsta punkt på svansens yta: strålar nedåt längs svansen
+  console.error('SVANS spetsled y', ymin.toFixed(3), '…', ymax.toFixed(3), 'x', xmin.toFixed(3), '…', xmax.toFixed(3)); }
 // ?fotkoll: tårnas läge medan foten står på marken (ska inte glida), skrivs i konsolen
 if (GANG && q.has('fotkoll')) {
   const glid = {};
