@@ -1,5 +1,5 @@
 {
- "at": 1797678884,
+ "at": 1797678904,
  "jobb": [
   {
    "text": "avsnitt/102-tittut-i-skogen/storyboard/kamera-prov.mjs",
@@ -7,14 +7,6 @@
    "koad": 1797677591,
    "start": 1797677773,
    "slut": 1797678301,
-   "kod": 0
-  },
-  {
-   "text": "rendera.mjs",
-   "vad": "render",
-   "koad": 1797677980,
-   "start": 1797678130,
-   "slut": 1797678186,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/102-tittut-i-skogen/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797678617,
-   "start": 1797678828
+   "start": 1797678828,
+   "slut": 1797678904,
+   "kod": 0
   },
   {
    "text": "produktion/da1-scenskiss/rendera.mjs",
