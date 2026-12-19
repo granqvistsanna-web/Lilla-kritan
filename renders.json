@@ -1,14 +1,6 @@
 {
- "at": 1797680904,
+ "at": 1797680906,
  "jobb": [
-  {
-   "text": "familj-render.mjs",
-   "vad": "render",
-   "koad": 1797680421,
-   "start": 1797680421,
-   "slut": 1797680463,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/exportera-scen.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797680903,
-   "start": 1797680903
+   "start": 1797680903,
+   "slut": 1797680906,
+   "kod": 0
   }
  ]
 }
