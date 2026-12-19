@@ -29,6 +29,18 @@ pub struct Tittut {
     renderer: Renderer,
     rader: Rader,
     kam: Vec<RadKam>,
+    /// fågeln per rad (lage.f: x, y, z, spegel, vrid, flax) och dess noder (fågeln, vingen, vingen bak ur byggFagel i skog.js)
+    fagel: Vec<Option<Fagel>>,
+    fnod: [NodeId; 3],
+}
+
+#[derive(Clone, Copy)]
+struct Fagel { x: f64, y: f64, z: f64, spegel: bool, vrid: f64, flax: f64 }
+
+fn fagel_las(f: &Value) -> Option<Fagel> {
+    if !f.is_object() { return None; }
+    let g = |n: &str| f[n].as_f64().unwrap_or(0.);
+    Some(Fagel { x: g("x"), y: g("y"), z: g("z"), spegel: f["spegel"].as_bool().unwrap_or(false), vrid: g("vrid"), flax: g("flax") })
 }
 
 impl Tittut {
@@ -38,10 +50,12 @@ impl Tittut {
         let rader = Rader::las(&json);
         let rj: Value = serde_json::from_str(&json).unwrap();
         let kam = rj["RAD"].as_array().unwrap().iter().map(RadKam::las).collect();
+        let fagel = rj["RAD"].as_array().unwrap().iter().map(|r| fagel_las(&r["lage"]["f"])).collect();
         let mut v = Varld::las(&data);
         if let Some(b) = v.json["bakgrund"].as_str() { v.scen.background = Background::Color(hex(b)); }
         let skog = Skog::ny(&v);
-        Self { ljud: Vec::new(), scen: v.scen, skog, renderer: bild::renderer(), rader, kam }
+        let fnod = [v.hitta("fågeln"), v.hitta("vingen"), v.hitta("vingen bak")];
+        Self { ljud: Vec::new(), scen: v.scen, skog, renderer: bild::renderer(), rader, kam, fagel, fnod }
     }
 
     fn bild(&self, t: f64) -> fframes::media::ImageData<'static> {
@@ -49,6 +63,16 @@ impl Tittut {
         let i = self.rader.rad.iter().rposition(|r| r.s <= t).unwrap_or(0);
         let r = &self.rader.rad[i];
         self.skog.lev(&mut s, t, &[]);
+        // scen.js fageln(f): origo i fötterna, spegel vänder x, vrid i grader, flax trycker ihop vingarna (1 − 0,7 · flax)
+        if let Some(f) = self.fagel[i] {
+            let [g, vi, bak] = self.fnod;
+            s[g].visible = true;
+            s[g].position = vec3(f.x as f32, (Y0 + f.y) as f32, f.z as f32);
+            s[g].scale = vec3(if f.spegel { -1. } else { 1. }, 1., 1.);
+            s[g].rotation = Quat::from_rotation_z(f.vrid.to_radians() as f32);
+            let k = (1. - 0.7 * f.flax) as f32;
+            for n in [vi, bak] { s[n].scale = vec3(1., k, 1.); }
+        }
         let vy = self.kam[i].vid(t - r.s, r.d);
         let kamera = Camera::perspective(vy.fov as f32).position(v(vy.pos)).look_at(v(vy.mal)).clip(0.05, 60.);
         if let Ok(d) = std::env::var("DOLJ") { for n in d.split(',') { if let Some(id) = s.find(n) { s[id].visible = false; } } }

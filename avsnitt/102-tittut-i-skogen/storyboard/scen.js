@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { duk, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, v3, scenen, bild, dataUrl, urklipp, djup, kortmotor, figurKort, renaOgon, vink, ljuset, DAGSLJUS, djupskarpa, VB } from '/produktion/three-rum/popupbok/uppslag.js';
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
-import { skogen, TRADPOS, GRON } from './skog.js';
+import { skogen, byggFagel, TRADPOS, GRON } from './skog.js';
 
 const SC = scenen(), { scen, cam } = SC, RQ = '/assets/rekvisita/', PI = Math.PI, Y0 = SIDA;
 const { kort } = kortmotor(scen, null, { kskugga: ['38,58,30', 0.34, 0.2], mjuk: true });
@@ -29,21 +29,7 @@ async function lammet(l, t, s = {}) {
 }
 
 // ---- fågeln: gula fågeln ur 087 (kropp, öga, främre och bakre vinge, två ben). Origo i fötterna. s.f = { x, y, z, spegel, flax: 0–1 (vingen ner) } ----
-const FAGEL = await (async () => { const D = RQ + 'fagel-gul/delar/', [kb, vb] = await Promise.all([bild(D + 'fagel-kropp.png'), bild(D + 'fagel-vinge.png')]), S = 0.17;
-  const G = new THREE.Group(), B = new THREE.Group(); G.add(B); B.position.y = (928 - 512) / 1024 * S; scen.add(G);
-  const ben = img => { const c = duk(1024, 1024), q = c.getContext('2d'); q.lineCap = q.lineJoin = 'round'; q.strokeStyle = '#E07A1F';
-    for (const x of [575, 650]) { q.lineWidth = 15; q.beginPath(); q.moveTo(x, 800); q.lineTo(x - 4, 905); q.stroke(); q.lineWidth = 11; for (const d of [-26, 0, 26]) { q.beginPath(); q.moveTo(x - 4, 905); q.lineTo(x - 4 + d + 12, 928); q.stroke(); } }
-    q.drawImage(img, 0, 0); return c; };
-  const kantad = (img, ton) => { const c = duk(1024, 1024), q = c.getContext('2d'), R = 13; for (let a = 0; a < 24; a++) q.drawImage(img, R * Math.cos(a * PI / 12), R * Math.sin(a * PI / 12));
-    q.globalCompositeOperation = 'source-in'; q.fillStyle = '#FFFDF6'; q.fillRect(0, 0, 1024, 1024); q.globalCompositeOperation = 'source-over';
-    const t = duk(1024, 1024), w = t.getContext('2d'); w.drawImage(img, 0, 0); if (ton) { w.globalCompositeOperation = 'multiply'; w.fillStyle = ton; w.fillRect(0, 0, 1024, 1024); w.globalCompositeOperation = 'destination-in'; w.drawImage(img, 0, 0); }
-    q.drawImage(t, 0, 0); return tex(c); };
-  const yta = (map, px, py, z) => { const g = new THREE.PlaneGeometry(S, S); g.translate((512 - px) / 1024 * S, (py - 512) / 1024 * S, 0); const m = new THREE.Mesh(g, urklipp(map));
-    Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: map, emissiveIntensity: 0.12 }); m.customDepthMaterial = djup(map); m.position.set((px - 512) / 1024 * S, (512 - py) / 1024 * S, z); B.add(m); return m; };
-  const BAK = yta(kantad(vb, '#E8A04A'), 560, 470, -0.006), VINGE = yta(kantad(vb), 528, 512, 0.004); yta(kantad(ben(kb)), 512, 512, 0);
-  const e = duk(1024, 1024), q = e.getContext('2d'); q.fillStyle = '#2a1d1a'; q.beginPath(); q.ellipse(717, 370, 23, 27, 0, 0, 7); q.fill(); q.fillStyle = '#fff'; q.beginPath(); q.arc(709, 359, 8, 0, 7); q.fill();
-  yta(tex(e), 717, 370, 0.002);
-  return { G, VINGE, BAK, S }; })();
+const FAGEL = await byggFagel(scen);
 function fageln(f) {
   FAGEL.G.visible = !!f; if (!f) return;
   FAGEL.G.position.set(f.x, Y0 + (f.y || 0), f.z); FAGEL.G.scale.set(f.spegel ? -1 : 1, 1, 1); FAGEL.G.rotation.z = (f.vrid || 0) * PI / 180;

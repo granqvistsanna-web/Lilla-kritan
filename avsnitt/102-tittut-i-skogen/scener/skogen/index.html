@@ -30,10 +30,11 @@
 <div id="ram"><canvas id="bild"></canvas><div id="vinjett"></div><svg id="ov" viewBox="0 0 1920 1080"></svg></div>
 <script type="module">
 import { scenen, kortmotor, ljuset, DAGSLJUS } from '/produktion/three-rum/popupbok/uppslag.js';
-import { skogen } from '/avsnitt/102-tittut-i-skogen/storyboard/skog.js';
+import { skogen, byggFagel } from '/avsnitt/102-tittut-i-skogen/storyboard/skog.js';
 const { scen } = scenen(), { kort } = kortmotor(scen, null, { kskugga: ['38,58,30', 0.34, 0.2], mjuk: true });
 ljuset(scen, DAGSLJUS); const moln = scen.getObjectByName('molnskugga'); if (moln) moln.visible = false;
 const SKOG = await skogen(scen, kort);
+const FAGEL = await byggFagel(scen); FAGEL.G.visible = false;   // Rust visar och flyttar den
 window.SCEN = scen; window.seek = t => SKOG.lev(t); window.ready = Promise.resolve(true);
 </script>
 </body>
