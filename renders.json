@@ -1,5 +1,5 @@
 {
- "at": 1797714399,
+ "at": 1797714410,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1797706840,
    "start": 1797706871,
    "slut": 1797707263,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da1-scenskiss/rendera.mjs",
-   "vad": "render",
-   "koad": 1797706855,
-   "start": 1797706856,
-   "slut": 1797706868,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/meshy-prov/da1-dino/fframes",
    "vad": "render",
    "koad": 1797714397,
-   "start": 1797714397
+   "start": 1797714397,
+   "slut": 1797714410,
+   "kod": 0
   }
  ]
 }
