@@ -28,7 +28,7 @@ const b = await chromium.launch(), bas = `http://localhost:${srv.address().port}
 const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
 p.on('pageerror', e => console.error('sidfel:', e.message));
 await p.goto(`http://localhost:${srv.address().port}/${HÄR.slice(ROT.length)}scen.html${FALT ? '?falt=' + FALT : ''}`);
-await p.waitForFunction(() => window.klar, null, { timeout: 120000 });
+await p.waitForFunction(() => window.klar, null, { timeout: 600000 });
 await p.evaluate(() => new Promise(r => { const i = new Image(); i.onload = r; i.src = KRITAN.BILD; }));
 const MAPP = UT || HÄR + 'frames';
 await mkdir(MAPP, { recursive: true });
