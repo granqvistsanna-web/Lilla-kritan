@@ -72,7 +72,7 @@ const NOLL = { x: 0, y: 0, rot: 0, pivX: 787, pivY: 560, lyft: 0, hals: 0, huvud
   gang: 0, tempo: 1 / T0, fas: 0, stegL: 34, stegH: 9,
   aNF: 0, aNB: 0, aBF: 0, aBB: 0, kNF: 0, kNB: 0, kBF: 0, kBB: 0, pNF: 1, pNB: 1, pBF: 1, pBB: 1,
   halsForm: 1.5, halsKort: 0, hsk: 1, blund: 0, glad: 0, rop: 0, mun: 0, skratt: 0, titt: 0, tittY: 0, kind: 0,
-  ansX: 0, ansSk: 1, huvSpeg: 0 };   // vrid-prov: ansiktet glider (px) och trycks ihop i x; huvSpeg > 0,5 = huvudet spegelvänt kring x 500 (tittar bakåt)
+  ansX: 0, ansSk: 1, huvSpeg: 0 };   // huvudvridning (tittaKamera, tittaBakat): ansiktet glider (px) och trycks ihop i x; huvSpeg > 0,5 = huvudet spegelvänt kring x 500 (tittar bakåt)
 const L = s => ({ ...NOLL, ...s });
 const blanda = (a, b, k) => { const o = {}; for (const n in NOLL) o[n] = (a[n] ?? NOLL[n]) * (1 - k) + (b[n] ?? NOLL[n]) * k;
   o.uttryck = k < 0.5 ? a.uttryck : b.uttryck; o.t = b.t ?? a.t; return o; };   // uttrycket (text) byts mitt i blandningen
@@ -93,6 +93,9 @@ const POSER = {
   // böjer sig ner: nosen når marken, munnen (som sitter mitt i ansiktet) ca 65 px över marken, t.ex. en tuva eller en sten.
   plocka: L({ y: 40, rot: -16, pivX: 787, pivY: 560, hals: 95, huvud: 55, svans: 4 }),
   hukaHopp: L({ y: 26, rot: -3, hals: 6, huvud: -3 }),
+  // tittar på kameran (huvudet vridet mot tittaren) och bakåt över axeln (huvudet spegelvänt); som rörelser: tittaKamera, tittaBakat
+  kamera: L({ ansX: 44, ansSk: 0.88, huvud: -6, hals: -7, hsk: 1.02, titt: -3, kind: 0.6 }),
+  bakat: L({ hals: -22, huvud: 8, huvSpeg: 1 }),
   luft: L({ lyft: 74, rot: 4, hals: -6, huvud: 4, pNF: 0, pNB: 0, pBF: 0, pBB: 0, aNF: 14, aBF: 14, aNB: -16, aBB: -16, kNF: 6, kBF: 6, kNB: 6, kBB: 6 }) };
 const blink = (t, tider) => tider.some(b => Math.abs(t - b) < 0.07) ? 1 : 0;
 const andas = t => Math.sin(t * 2 * PI / 2.6);
@@ -130,7 +133,17 @@ const RORELSER = {
     s.blund = blink(t, [2.3]); s.uttryck = 'kawaii'; return s; },
   // sova: lägger sig (0–1,6), blundar (1,2–1,8), andas lugnt (ett andetag var 4:e s). Sovande figurer ligger alltid (LK).
   sova: t => { const k = ss(0, 1.6, t), and = (1 - Math.cos(2 * PI * Math.max(0, t - 1.6) / 4)) / 2;
-    const s = blanda(POSER.sitta, POSER.ligga, k); s.blund = ss(1.0, 1.7, t); s.sjunk = 3 * and; s.huvud += 2 * and; return s; } };
+    const s = blanda(POSER.sitta, POSER.ligga, k); s.blund = ss(1.0, 1.7, t); s.sjunk = 3 * and; s.huvud += 2 * and; return s; },
+  // titta på kameran (4,5 s, vrid-prov h2): ögonen först (0,3–0,6), sedan glider ansiktet mot huvudets mitt och trycks ihop lite (0,45–1,05),
+  // så att huvudet (som redan är målat snett framifrån) ser ut att vrida sig mot tittaren. Håller (kinderna rodnar) och vrider tillbaka 3,3–3,9.
+  tittaKamera: t => { const e = ss(0.3, 0.6, t) * (1 - ss(3.3, 3.6, t)), k = ss(0.45, 1.05, t) * (1 - ss(3.3, 3.9, t));
+    return L({ ansX: 44 * k, ansSk: 1 - 0.12 * k, huvud: -6 * k, hals: -7 * k, hsk: 1 + 0.02 * k, titt: 6 * e - 3 * k,
+      kind: 0.6 * k, blund: blink(t, [1.3]), sjunk: 2 * andas(t), svans: svansVift(t) }); },
+  // titta bakåt över axeln (5 s, vrid-prov h3): halsen böjs bakåt (0,2–1,0) och i ett blink (0,6) byts huvudet till spegelvänt –
+  // ingen snurr i bild. Tillbaka i nästa blink (3,7), halsen rätas 3,3–4,1.
+  tittaBakat: t => { const k = ss(0.2, 1.0, t) * (1 - ss(3.3, 4.1, t)), bak = t > 0.6 && t < 3.7;
+    return L({ hals: -22 * k, huvud: 8 * k, huvSpeg: bak ? 1 : 0, titt: bak ? 0 : -3 * k, blund: blink(t, [0.6, 3.7]),
+      kind: 0.5 * puls(t, 1.5, 2.9, 0.3, 0.3), sjunk: 2 * andas(t), svans: svansVift(t) }); } };
 const pose = (namn, t = 0) => RORELSER[namn] ? RORELSER[namn](t) : POSER[namn];
 
 // ---- ritning ----
@@ -242,9 +255,9 @@ async function ladda(mapp = '') {
     for (const r of g.bage) { if (r.y0 < HALS.topp + st.halsKort) break; 
       med(g.Mb.multiply(M().translate(r.x, r.y).rotate(-r.th * 180 / PI).translate(-HALS.sx, -r.y0)), () =>
         f.drawImage(B.kropp, HALS.x0, r.y0 - HALS.steg - 1.5, HALS.x1 - HALS.x0, HALS.steg + 5 + (r.y0 === HALS.bas ? 3 : 0), HALS.x0, r.y0 - HALS.steg - 1.5, HALS.x1 - HALS.x0, HALS.steg + 5 + (r.y0 === HALS.bas ? 3 : 0))); }
-    sk(true); med(g.Mh, () => { if (st.huvSpeg > 0.5) { f.translate(1000, 0); f.scale(-1, 1); }   // vrid-prov: huvudet vänt bakåt
+    sk(true); med(g.Mh, () => { if (st.huvSpeg > 0.5) { f.translate(1000, 0); f.scale(-1, 1); }   // huvudet vänt bakåt (tittaBakat)
       f.drawImage(B.huvud, 0, 0); sk(false);
-      if (st.ansX || st.ansSk !== 1) { f.translate(450 + st.ansX, 0); f.scale(st.ansSk, 1); f.translate(-450, 0); }   // vrid-prov: ansiktet vrids mot kameran
+      if (st.ansX || st.ansSk !== 1) { f.translate(450 + st.ansX, 0); f.scale(st.ansSk, 1); f.translate(-450, 0); }   // ansiktet vrids mot kameran (tittaKamera)
       ansikte(f, st); });
     sk(false);
   }

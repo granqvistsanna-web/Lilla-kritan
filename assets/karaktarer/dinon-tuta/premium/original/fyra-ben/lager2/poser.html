@@ -6,7 +6,7 @@
 // ?pose=namn&t=1.2 visar en rörelse vid en tid (stillbild).
 const D = DinoDocka, S = 1600 / 1344, PI = Math.PI;
 const SEKV = [['sta', 1.4, 'stå'], ['ga', 2.6, 'gå'], ['springa', 2.6, 'springa'], ['sta', 1.0, 'stå'], ['hoppa', 2.6, 'hoppa'], ['tvaBen', 3.0, 'stå på två ben'],
-  ['sta', 1.0, 'stå'], ['plocka', 3.0, 'plocka upp med munnen'], ['ata', 3.0, 'äta'], ['fnissa', 2.6, 'fnissa'], ['gomma', 3.0, 'gömma sig'],
+  ['sta', 1.0, 'stå'], ['tittaKamera', 4.5, 'tittar på kameran'], ['tittaBakat', 5.0, 'tittar bakåt'], ['sta', 1.0, 'stå'], ['plocka', 3.0, 'plocka upp med munnen'], ['ata', 3.0, 'äta'], ['fnissa', 2.6, 'fnissa'], ['gomma', 3.0, 'gömma sig'],
   ['sta', 1.0, 'stå'], ['sitta', 3.0, 'sitta'], ['sova', 5.5, 'sova']];
 const TPL = SEKV.slice(0, SEKV.findIndex(x => x[0] === 'plocka')).reduce((a, s) => a + s[1], 0);
 if (new URLSearchParams(location.search).get('sekv') === 'sova') SEKV.splice(0, SEKV.length, ['sta', 1.2, 'stå'], ['sitta', 1.6, 'sitta'], ['sova', 7.5, 'sova']);

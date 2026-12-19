@@ -1,7 +1,7 @@
 # Vrida huvudet, vända sig och gå mot kameran – prov 19/12
 
 Utforskning, inte riggen. Sidan `vrid-prov.html` (`?prov=namn`), rendering `node vrid-render.mjs [prov …]` → `prov/vrid/<prov>.mp4` och `<prov>-kontakt.jpg` (2,5 bilder/s). Filmerna är inte i git (*.mp4), kontaktarken är det.
-Krok i `dino-docka.js` (bara tillägg): `ansX` (ansiktet glider, px), `ansSk` (ansiktet trycks ihop i x), `huvSpeg` (> 0,5 = huvudlagret spegelvänt, tittar bakåt).
+**I riggen sedan 19/12:** h2 = `tittaKamera` (4,5 s) och POSER.kamera, h3 = `tittaBakat` (5 s) och POSER.bakat, båda i poser.html. Krok i `dino-docka.js` (bara tillägg): `ansX` (ansiktet glider, px), `ansSk` (ansiktet trycks ihop i x), `huvSpeg` (> 0,5 = huvudlagret spegelvänt, tittar bakåt).
 
 | Prov | Vad | Bedömning |
 |---|---|---|
