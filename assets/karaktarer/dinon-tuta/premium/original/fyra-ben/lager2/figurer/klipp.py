@@ -14,7 +14,7 @@ VAL = {
     huvud=dict(fil='huvud-sanna-1.jpg', s=0.59, fran=(796, 498), till=318, stump=515, ton=14, pivot='hals'), fyll=70, klipp=120, kxTopp=10, topp=110,   # fyll: dalen under nackstumpen fylls (se klipp)
     svans=dict(fil='svans-sanna-1.jpg', s=0.25, fran=(110, 521), till=(818, 505), rot=196), ben=dict(BF=6, NF=2, BB=0, NB=0),   # egen svans (gul, ränder, kräm undertill; den lånade var blekgrön under)
     oga=[(590, 300, 17, 25), (760, 320, 21, 30)], mun=[(560, 415), (610, 440), (670, 420)],
-    vriden=dict(fil='huvud-vriden-sanna.jpg', ned=0.0, dx=-100, oga=[(0.30, 0.40), (0.55, 0.42)], mun=[(0.13, 0.69), (0.22, 0.74), (0.32, 0.69)], nos=[(0.12, 0.60), (0.20, 0.585)])),
+    vriden=dict(fil='huvud-vriden-sanna.jpg', ned=0.0, dx=-125, oga=[(0.30, 0.40), (0.55, 0.42)], mun=[(0.13, 0.69), (0.22, 0.74), (0.32, 0.69)], nos=[(0.12, 0.60), (0.20, 0.585)])),
  'syskon-2': dict(mork=(62, 143, 176),
     kropp=dict(fil='kropp-sanna-2.jpg', s=0.84, fran=(519, 554), till=(462, 614)),   # nr 2: rund stängd bakdel (nr 1 slutar i en svansstump)
     huvud=dict(fil='huvud-sanna-2.jpg', s=0.52, fran=(862, 488), till=288, stump=514, ton=18),
