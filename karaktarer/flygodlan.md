@@ -7,7 +7,7 @@
 **Lagren** (`assets/karaktarer/flygodlan/`, alla i samma 1024-ruta med runda leder, `lager.json`):
 - **Ur Sannas helbild** `original/hel-sanna-2.jpg` (Flow, 2026-12-19), klippt av `klipp.py`: `kropp.png`, `huvud.png` (kam och övernäbb, ögat bortmålat), `kake.png` (undernäbben) och `vinge.png` (den närmre).
 - **Svansen:** `klipp-svans.py` klipper ut `svans.png` ur kroppen, med rund led vid (683, 650), så att den kan vicka.
-- **Munvrån:** `klipp-mun.py` målar bort leendets uppåtböj ur huvud och käke. Vrån ritas i kod från (347, 507), där näbbens linje slutar.
+- **Munvrån och munnen:** `klipp-mun.py` målar bort leendets uppåtböj ur huvud och käke; vrån ritas i kod från (347, 507), där näbbens linje slutar. Skriptet tar också bort undernäbbens gamla kontur ur huvudlagret och fyller käkens urtag bakom mungipan med hud, så att munnen öppnar sig som ett rent V framför mungipan. Provsida: `rigg/mun-prov.html`.
 - **Stående lager** ur en egen Flow-tagning, `original/hopvikt-flow-1.jpg` (Nano Banana 2.1, 0 krediter, 2026-12-19, prompten i `klipp-sta.py`). `klipp-sta.py` lägger dem i riggens ruta med ögat som fästpunkt (skala 0,964):
   - `vinge-vikt.png`: den hopvikta vingen med arm och hand.
   - `ben-sta.png`: två stående ben med platta fötter och långa rötter uppåt bakom magen.

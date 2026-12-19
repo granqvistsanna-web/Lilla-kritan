@@ -123,8 +123,9 @@ async function ladda(mapp = '../') {
   }
   function munnen(c, st) {   // mörk kil mellan övernäbben och käken (syns bara där käken lämnat plats), tunga nertill
     if (st.kake < 0.01) return; const a = rad(-20 * st.kake), tip = [201, 552], dx = tip[0] - KAKLED[0], dy = tip[1] - KAKLED[1];
-    const ned = [KAKLED[0] + dx * Math.cos(a) - dy * Math.sin(a), KAKLED[1] + dx * Math.sin(a) + dy * Math.cos(a)];
-    const p = new Path2D(); p.moveTo(KAKLED[0] + 8, KAKLED[1] - 6); p.lineTo(tip[0] + 6, tip[1] - 6); p.lineTo(ned[0] + 6, ned[1]); p.closePath();
+    const vr = ([x, y]) => [KAKLED[0] + (x - KAKLED[0]) * Math.cos(a) - (y - KAKLED[1]) * Math.sin(a), KAKLED[1] + (x - KAKLED[0]) * Math.sin(a) + (y - KAKLED[1]) * Math.cos(a)];
+    const ned = vr(tip), vra = vr([MUNVRA[0] - 4, MUNVRA[1] + 6]);   // kilen går in bakom mungipan och ner till käkens vridna överkant, så att ingen glipa syns
+    const p = new Path2D(); p.moveTo(KAKLED[0], KAKLED[1] + 18); p.lineTo(MUNVRA[0], MUNVRA[1] - 3); p.lineTo(tip[0] + 6, tip[1] - 6); p.lineTo(ned[0] + 6, ned[1]); p.lineTo(vra[0], vra[1]); p.closePath();
     c.fillStyle = MUNFARG; c.fill(p); c.save(); c.clip(p); c.fillStyle = TUNGA;
     c.beginPath(); c.ellipse(KAKLED[0] - 70, KAKLED[1] + 34 * st.kake + 14, 60, 16, a * 0.6, 0, 2 * PI); c.fill(); c.restore();
   }

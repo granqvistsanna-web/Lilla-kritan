@@ -12,4 +12,18 @@ for n in ['huvud', 'kake']:
     lag = cv2.inpaint(rgb.astype(np.uint8), bort, 6, cv2.INPAINT_TELEA).astype(float)
     korn = ndimage.gaussian_filter(np.random.RandomState(2).randn(H, W), 0.8) * 5.0
     rgb = np.where(bort[..., None] > 0, np.clip(lag + korn[..., None], 0, 255), rgb)
+    if n == 'huvud':   # huvudlagret har kvar undernäbbens nedre kontur (under en genomskinlig glipa): den hängde kvar mitt i den öppna munnen
+        for x in range(185, 431):
+            sett = False
+            for y in range(500, 580):
+                if a[y, x] > 200: sett = True
+                elif sett and a[y, x] < 60: a[y:580, x] = 0; break
+        a[538:566, 300:403] = 0   # en bit av samma kontur under käkens urtag
+        # Urtaget för käkens bakre trekant fylls med huvudets hud ovanför linjen mungipan (347, 507) → strupen (405, 548),
+        # så att käken vrids in under kinden och munnen bara öppnar sig framför mungipan (förut syntes kilen genom hålet).
+        hal = (a < 128) & (X >= 347) & (X <= 440) & (Y >= 470) & (Y <= 550) & (Y < 507 + (X - 347) * 41 / 58)
+        hal = ndimage.binary_dilation(hal, iterations=2) & (X >= 347) & (Y < 509 + (X - 347) * 41 / 58)
+        m = (hal * 255).astype(np.uint8)
+        lag = cv2.inpaint(rgb.astype(np.uint8), m, 9, cv2.INPAINT_TELEA).astype(float)
+        rgb = np.where(hal[..., None], np.clip(lag + korn[..., None], 0, 255), rgb); a = np.where(hal, 255, a)
     Image.fromarray(np.dstack([rgb, a]).astype(np.uint8)).save(n + '.png'); print(n, int(mork.sum()), 'px bort')
