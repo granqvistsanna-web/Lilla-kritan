@@ -126,14 +126,14 @@ impl Dino {
             let gap = (std::f64::consts::PI * ((u - 0.3 - 6. * UTTR) / UTTR).clamp(0., 1.)).sin().powf(0.7);
             min.glad = (glad + skratt).min(1.);
             min.stor = 1. + 0.32 * forv + 0.12 * nyf;
-            min.oppen = (1. - 0.92 * gasp * gap - 0.62 * somn) * blink(u, &[0.15, 3. * UTTR + 1.0, 4. * UTTR + 1.2, 5. * UTTR + 0.9]);
+            min.oppen = (1. - 0.92 * gasp * gap - 0.62 * somn - 0.22 * ledsen) * blink(u, &[0.15, 3. * UTTR + 1.0, 4. * UTTR + 1.2, 5. * UTTR + 0.9]);
             min.ledsen = ledsen;
             min.mun = 0.55 * glad + skratt * (0.7 + 0.35 * hihi) + 0.9 * forv + 0.4 * nyf + 0.7 * prat * stavelse + 1.25 * gasp * gap + 0.05;
             min.smal = forv + nyf + 0.75 * gasp;
             // huvudet: lyfts (glad), skakar av skratt, rycker bakåt (förvånad), lutar på sned (nyfiken), sjunker (ledsen, sömnig), nickar (pratar), lyfts i gäspningen
-            let x = -0.14 * glad - 0.1 * skratt + 0.05 * skratt * (tau * 4.5 * u).sin() - 0.12 * forv + 0.06 * nyf + 0.26 * ledsen
+            let x = -0.14 * glad - 0.1 * skratt + 0.05 * skratt * (tau * 4.5 * u).sin() - 0.12 * forv + 0.06 * nyf + 0.07 * ledsen
                 + 0.06 * prat * (tau * 1.8 * u).sin() - 0.18 * gasp * gap + 0.3 * somn;
-            let y = -0.22 * (glad + skratt + forv + nyf + prat + gasp).min(1.) - 0.12 * (ledsen + somn);
+            let y = -0.22 * (glad + skratt + forv + nyf + prat + gasp + ledsen).min(1.) - 0.12 * somn;
             let z = 0.1 * glad + 0.06 * skratt - 0.3 * nyf - 0.06 * ledsen - 0.08 * somn;
             vrid("neck1", 0.5 * x, 0.4 * y, 0.4 * z);
             vrid("head", 0.5 * x, 0.6 * y, 0.6 * z);
@@ -234,7 +234,7 @@ impl Dino {
             }
             // ledsen: ett ögonbryn som lutar nedåt mot sidan, inre änden högre
             if min.ledsen > 0.05 {
-                let (a, b) = (y.pt(-0.9, 1.3 - 0.1 * min.ledsen), y.pt(0.9, 1.3 + 0.4 * min.ledsen));
+                let (a, b) = (y.pt(-0.95, 1.05 - 0.05 * min.ledsen), y.pt(0.85, 1.05 + 0.55 * min.ledsen));
                 let w = ((y.v[0].powi(2) + y.v[1].powi(2)).sqrt() * 0.3).max(2.);
                 let d = format!("M{:.1},{:.1} L{:.1},{:.1}", a[0], a[1], b[0], b[1]);
                 ut.push(fframes::svgr!(<path d={d} fill="none" stroke="#1D1416" stroke-width={w} stroke-linecap="round" opacity={min.ledsen.min(1.)} />));
@@ -264,7 +264,7 @@ impl Dino {
         let mut syn = jamna(&syn);
         // ledsen: mitten lyfts så att leendet vänds till en liten nedåtböj
         let nn = syn.len() as f64 - 1.;
-        let bojd = 0.045 * self.s * cam.pixel_size(mitt, 1., HEIGHT as f32) as f64 * min.ledsen;
+        let bojd = 0.075 * self.s * cam.pixel_size(mitt, 1., HEIGHT as f32) as f64 * min.ledsen;
         for (i, q) in syn.iter_mut().enumerate() { q[1] -= bojd * (std::f64::consts::PI * i as f64 / nn).sin(); }
         let n = syn.len() as f64;
         let ovre = mjuk_vag(&syn, true);
