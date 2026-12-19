@@ -16,6 +16,9 @@ const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/' +
 // scenens tider (grind 6, fframes): storyboard/rader.json
 await writeFile(HÄR + 'rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud, kam }) => ({ id, d, malin, ljud, kam })), ROST }));
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
+// grind 6 (fframes): raderna med start (s), läget (lage = radens s i rader.mjs, ärvt) och kamerarörelsen, i kritan::rader-formatet
+await mkdir(HÄR + '../fframes/data', { recursive: true });
+await writeFile(HÄR + '../fframes/data/rader.json', JSON.stringify({ RAD: RADER.map(({ id, d, malin, ljud, kam, t, s }) => ({ id, d, malin: malin || [], ljud: ljud || [], kam, s: t, lage: s })), ROST, ORD: {}, DURATION: t }));
 const ARG = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const FALT = ARG('--falt'), BARA = ARG('--rader')?.split(','), UT = ARG('--ut');   // prov: bara några rader i en egen mapp, utan tabell och animatik
 const LANGD = t, tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
