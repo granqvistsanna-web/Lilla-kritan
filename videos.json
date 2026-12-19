@@ -18856,37 +18856,16 @@
  },
  "101": {
   "duration": 8.5,
-  "rendered": "2026-12-19 10:24 (Lila mamma (vuxnare), rosa dinon, gult runt syskon, blått långt syskon. Plana fötter. Flow-lagren kommer.)",
+  "rendered": "2026-12-19 10:24",
   "file": "assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/familj.mp4",
   "status": "granska",
-  "name": "DA-1 familjen: mamma och två syskon (kodvarianter)",
+  "name": "DA-1 familjen: stillbilder",
   "stills": [
    {
-    "label": "Referens 5",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-1.jpg"
-   },
-   {
-    "label": "Ny äng: helbild",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-2.jpg"
-   },
-   {
-    "label": "Dinon i gräset",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-3.jpg"
-   },
-   {
-    "label": "Triceratopsen går in",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-4.jpg"
-   },
-   {
-    "label": "Utsikten: berget, vattenfallet, dammen",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-5.jpg"
-   },
-   {
-    "label": "Referens 4",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-0150-6.jpg"
+    "label": "på två ben",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-1024-1.png"
    }
-  ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1219-1024.mp4"
+  ]
  },
  "102": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/102-1219-0954.mp4",
