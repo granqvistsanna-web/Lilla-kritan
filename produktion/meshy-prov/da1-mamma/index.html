@@ -92,8 +92,16 @@ function posa(on) {
   vrid('frontUpr.L', ...v(-0.5));
 }
 // 2D-ögon: platta skivor på huvudets yta, hittade med en stråle från kameran (punkterna i window.OGON, NDC i vy 1)
-function ogonDekal() {
+function ogonDekal(sida = 1) {
   const g = new THREE.Group();
+  // mammans ögonfransar: tre korta streck vid ögats övre bakre kant (?fransar=-1 vänder sidan)
+  const fs = sida * (+(q.get('fransar') || 1));
+  if (q.get('fransar')) for (const [a, l] of [[0.35, 0.03], [0.75, 0.034], [1.15, 0.028]]) {
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(l, 0.009), new THREE.MeshBasicMaterial({ color: 0x1d1416 }));
+    const v = Math.PI / 2 - a * fs;                       // vinkel runt ögat, från toppen och bakåt
+    f.position.set(Math.cos(v) * 0.06 + Math.cos(v) * l / 2, Math.sin(v) * 0.072 + Math.sin(v) * l / 2, 0.001);
+    f.rotation.z = v; g.add(f);
+  }
   const svart = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x1d1416 }));
   svart.scale.set(0.055, 0.068, 1);
   const glans = new THREE.Mesh(new THREE.CircleGeometry(0.018, 24), new THREE.MeshBasicMaterial({ color: 0xffffff }));
@@ -117,7 +125,7 @@ if (window.OGON && !q.has('utanogon')) {
     const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
     for (const sp of [1, -1]) {                       // andra ögat: speglat över mittplanet (dinon är lång längs z)
       const p = hit.point.clone(), nn = n.clone(); p.x *= sp; nn.x *= sp;
-      const d = ogonDekal(); OGONEN.push(d); d.position.copy(p).addScaledVector(nn, 0.006);
+      const d = ogonDekal(sp); OGONEN.push(d); d.position.copy(p).addScaledVector(nn, 0.006);
       d.lookAt(p.clone().add(nn)); d.scale.setScalar(st.y / 1.9); scen.add(d);
       if (BEN.head) { EXPORT.ogon.push(lokal(BEN.head, p, nn)); BEN.head.attach(d); }   // ögonen sitter på huvudbenet och följer med
     }
@@ -146,7 +154,7 @@ if (q.get('mun')) {
   const mitt = mh ? [ut(mh.point, mh.face.normal.clone().transformDirection(mh.object.matrixWorld))] : [];
   const kurva = new THREE.CatmullRomCurve3([...sida, ...mitt, ...spegel]);
   if (BEN.head) EXPORT.mun = kurva.getPoints(24).map(v => lokal(BEN.head, v, new THREE.Vector3(0, 1, 0)).p);
-  const mun = new THREE.Mesh(new THREE.TubeGeometry(kurva, 120, 0.0075 * st.y / 1.9, 8), new THREE.MeshBasicMaterial({ color: 0x7a2440 }));
+  const mun = new THREE.Mesh(new THREE.TubeGeometry(kurva, 120, 0.0075 * st.y / 1.9, 8), new THREE.MeshBasicMaterial({ color: 0x4a2660 }));
   scen.add(mun); if (BEN.head) BEN.head.attach(mun);
 }
 // platta dekaler (kinder, prickar): en skiva på ytan, speglad till andra sidan, fäst på det ben som styr punkten mest
@@ -192,7 +200,7 @@ function dekaler(lista, tex, storlek) {
   }
 }
 const KIND_TEX = rund('rgba(255,110,135,0.55)', 0.15);
-const NOS_TEX = rund('rgba(122,36,64,0.9)', 0.6);
+const NOS_TEX = rund('rgba(74,38,96,0.9)', 0.6);
 if (q.get('nos')) dekaler(JSON.parse(q.get('nos')), NOS_TEX, [0.016, 0.011]);
 if (q.get('kinder')) dekaler(JSON.parse(q.get('kinder')), KIND_TEX, [0.07, 0.05]);
 if (q.get('prickar')) dekaler(JSON.parse(q.get('prickar')), kritPrick('rgba(214,62,110,0.95)'), [0.045, 0.038]);
