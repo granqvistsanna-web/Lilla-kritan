@@ -1,14 +1,6 @@
 {
- "at": 1797676527,
+ "at": 1797676528,
  "jobb": [
-  {
-   "text": "poser-render.mjs",
-   "vad": "render",
-   "koad": 1797669367,
-   "start": 1797669367,
-   "slut": 1797669409,
-   "kod": 0
-  },
   {
    "text": "poser-render.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
    "vad": "render",
    "koad": 1797676525,
-   "start": 1797676525
+   "start": 1797676525,
+   "slut": 1797676527,
+   "kod": 0
   }
  ]
 }
