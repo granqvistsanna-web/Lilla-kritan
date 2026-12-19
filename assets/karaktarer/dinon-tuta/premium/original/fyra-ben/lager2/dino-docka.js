@@ -75,7 +75,7 @@ const oga = function(c, x, y, rx, ry, u, inre, t) {
 const NOLL = { x: 0, y: 0, rot: 0, pivX: 787, pivY: 560, lyft: 0, hals: 0, huvud: 0, svans: 0, sjunk: 0,
   gang: 0, tempo: 1 / T0, fas: 0, stegL: 34, stegH: 9,
   aNF: 0, aNB: 0, aBF: 0, aBB: 0, kNF: 0, kNB: 0, kBF: 0, kBB: 0, pNF: 1, pNB: 1, pBF: 1, pBB: 1,
-  halsForm: 1.5, halsKort: 0, hsk: 1, blund: 0, glad: 0, rop: 0, mun: 0, skratt: 0, titt: 0, tittY: 0, kind: 0 };
+  halsForm: 1.5, halsKort: 0, vik: 0, hsk: 1, blund: 0, glad: 0, rop: 0, mun: 0, skratt: 0, titt: 0, tittY: 0, kind: 0 };
 const L = s => ({ ...NOLL, ...s });
 const blanda = (a, b, k) => { const o = {}; for (const n in NOLL) o[n] = (a[n] ?? NOLL[n]) * (1 - k) + (b[n] ?? NOLL[n]) * k;
   o.uttryck = k < 0.5 ? a.uttryck : b.uttryck; o.t = b.t ?? a.t; return o; };   // uttrycket (text) byts mitt i blandningen
@@ -84,8 +84,8 @@ const POSER = {
   sta: L({}),
   // reser sig på bakbenen: kroppen vrids bakåt kring bakhöften, bakbenen står lodrätt, frambenen hänger fritt, svansen stöder
   tvaBen: L({ rot: 34, pivX: 790, pivY: 575, svans: -8, hals: -12, huvud: -4, pNF: 0, pBF: 0, aNF: 40, aBF: 48, kNF: -45, kBF: -40 }),
-  // sitter: baken ner (benen vikta under, gömda), frambenen raka på marken, svansen längs marken
-  sitta: L({ rot: 21, pivX: 800, pivY: 600, y: 90, svans: -6, hals: -4, huvud: 2, pNB: 0, pBB: 0, kNB: KMAX, kBB: KMAX, aNB: -10, aBB: -10 }),
+  // sitter: baken på marken, närmre bakbenet vikt framåt ovanpå kroppen (låret på sidan, tårna fram under magen), frambenen raka, svansen längs marken
+  sitta: L({ rot: 21, pivX: 800, pivY: 600, y: 90, svans: -6, hals: -4, huvud: 2, pNB: 0, pBB: 0, kNB: 60, kBB: KMAX, aNB: 75, aBB: -10, vik: 1 }),
   // hukar: kroppen ner, alla ben vikta, halsen framåt och ner, ögonen kikar åt sidan
   huka: L({ y: 48, rot: -3, hals: 38, huvud: -4, titt: -4, tittY: -3 }),
   // ligger och sover: magen på marken, bakbenen och det bortre frambenet gömda under, det närmre frambenet utsträckt framåt på marken
@@ -129,11 +129,11 @@ const RORELSER = {
   gomma: t => { const k = ss(0, 0.8, t), s = blanda(POSER.sta, POSER.huka, k); 
     s.titt = k * (t < 1.3 ? -5 : t < 2.1 ? -5 + 10 * ss(1.3, 1.6, t) : 5 - 10 * ss(2.1, 2.4, t)); s.tittY = -3 * k; s.sjunk = andas(t);
     s.blund = blink(t, [1.0, 2.7]); s.uttryck = 'radd'; return s; },
-  sitta: t => { const k = ss(0, 1.2, t); const s = blanda(POSER.sta, POSER.sitta, k); s.sjunk = 1.5 * andas(t); s.svans += svansVift(t);
+  sitta: t => { const k = ss(0, 1.2, t); const s = blanda(POSER.sta, POSER.sitta, k); s.vik = ss(0.33, 0.41, k); s.sjunk = 1.5 * andas(t); s.svans += svansVift(t);
     s.blund = blink(t, [2.3]); s.uttryck = 'kawaii'; return s; },
   // sova: lägger sig (0–1,6), blundar (1,2–1,8), andas lugnt (ett andetag var 4:e s). Sovande figurer ligger alltid (LK).
   sova: t => { const k = ss(0, 1.6, t), and = (1 - Math.cos(2 * PI * Math.max(0, t - 1.6) / 4)) / 2;
-    const s = blanda(POSER.sitta, POSER.ligga, k); s.blund = ss(1.0, 1.7, t); s.sjunk = 3 * and; s.huvud += 2 * and; return s; } };
+    const s = blanda(POSER.sitta, POSER.ligga, k); s.vik = 1 - ss(0.5, 0.54, k); s.blund = ss(1.0, 1.7, t); s.sjunk = 3 * and; s.huvud += 2 * and; return s; } };
 const pose = (namn, t = 0) => RORELSER[namn] ? RORELSER[namn](t) : POSER[namn];
 
 // ---- ritning ----
@@ -245,6 +245,8 @@ async function ladda(mapp = '') {
     for (const r of g.bage) { if (r.y0 < HALS.topp + st.halsKort) break; 
       med(g.Mb.multiply(M().translate(r.x, r.y).rotate(-r.th * 180 / PI).translate(-HALS.sx, -r.y0)), () =>
         f.drawImage(B.kropp, HALS.x0, r.y0 - HALS.steg - 1.5, HALS.x1 - HALS.x0, HALS.steg + 5 + (r.y0 === HALS.bas ? 3 : 0), HALS.x0, r.y0 - HALS.steg - 1.5, HALS.x1 - HALS.x0, HALS.steg + 5 + (r.y0 === HALS.bas ? 3 : 0))); }
+    // vikt bakben (st.vik 0–1): närmre bakbenet läggs ovanpå kroppen utan magklippning, benets runda topp blir låret
+    if (st.vik > 0.01) { sk(true); f.save(); f.globalAlpha = Math.min(1, st.vik); f.setTransform(g.ben.NB.m); f.drawImage(B['ben-nara-bak'], 0, 0); f.restore(); }
     sk(true); med(g.Mh, () => { f.drawImage(B.huvud, 0, 0); sk(false); ansikte(f, st); });
     sk(false);
   }
