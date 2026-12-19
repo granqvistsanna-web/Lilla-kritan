@@ -18218,7 +18218,9 @@
   "rendered": "2026-12-17 06:31 (slutrendering)",
   "file": "avsnitt/024-lammet-klar-pa-sig/film/avsnitt-024-de.mp4",
   "status": "schemalagd",
-  "approved": 1797494156023
+  "approved": 1797494156023,
+  "publish": "2026-12-29_09:00",
+  "youtube": "https://youtu.be/Yl62Ao8upLQ"
  },
  "049-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/049-de-1217-2311.mp4",
