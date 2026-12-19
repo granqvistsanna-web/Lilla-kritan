@@ -27,9 +27,8 @@ const FX = (n, i = 1) => `${n}/${n}-${i}`;
 const KRITA = (i, t, l) => [FX('krita-ritar', i), t, 0.4, { langd: l, fade: 0.4 }];
 // lammet: gömt bakom det stora trädet, tittar fram till vänster, till höger, ute. Fågeln på svampklasen
 const lamm = (x, o = {}) => ({ x, z: 0, f: 'glad', ...o });
-const GOMD = 0.5, FRAM = 0.12, HOGER = 0.78, UTE = -0.2, PX = UTE + 0.15;   // PX: paraplyet i lammets högra tass (bildens höger)
+const GOMD = 0.5, FRAM = 0.12, HOGER = 0.78, UTE = -0.2;
 const SVAMP = { x: -0.47, y: 0.115, z: 0.2 };
-const PARA = { x: -0.24, y: 0.26, z: 0.05 };   // paraplyet i lammets tass, över lammet och fågeln (rad 19–20)
 export const RADER = [
   { id: '01', d: 8.0, plats: 'Trädtopparna, kameran åker ner och in', ljud: [[FX('pop'), 0.7, 0.3], [FX('pop', 2), 1.3, 0.3], [FX('fagelkvitter', 2), 3.0, 0.25], [FX('prassel-lov'), 5.8, 0.25]], ljudtext: 'pop på bokstäverna, fågelkvitter långt bort, prassel',
     bild: 'Titeln *Tittut i skogen* kommer bokstav för bokstav i den pappersvita himlen, i lövgrönt. Kameran står bland trädtopparna och åker sedan ner och in mellan stammarna (provets `topp` → `inne`)', s: { vy: 'topp', titel: 1 } },
@@ -64,17 +63,17 @@ export const RADER = [
   { id: '15', d: 0.8 + L('15') + 1.6, plats: 'Lammet, lite blött', malin: [M('15', 0.8)], ljud: [[FX('regn-droppar'), 0.0, 0.35, { langd: 4.0, fade: 0.6 }], [FX('lamm-ooo'), 0.8 + L('15') + 0.3, 0.5]], ljudtext: 'regn-droppar, lamm-ooo (som ett ja)',
     bild: 'Lammet tittar upp mot regnet och sedan på oss, lite blött. Fågeln kurar på svampen', s: { vy: 'svamp', l: lamm(UTE, { f: 'ledsen' }), nos: 0, regn: 0.6 } },
   { id: '16', d: 1.6 + L('16') + GISS, plats: 'Kritan ritar ovanför lammet', malin: [M('16', 1.6)], ljud: [KRITA(2, 0.2, 5.0), [FX('regn-droppar', 2), 0.0, 0.3, { langd: 6.0, fade: 0.6 }]], ljudtext: 'krita-ritar-2, regn-droppar',
-    bild: 'Kritan kommer in uppe till höger och ritar en kupol med uddar ovanför lammet. Frågan när konturen är halvklar, sedan **gisspaus 3 s** medan kritan ritar klart', s: { vy: 'paraply', l: lamm(UTE, { f: 'nyfiken', pose: 'upp' }), kontur: { x: PX, y: 0.12, z: 0.03, k: 0.55 }, kritan: 'kontur' } },
+    bild: 'Kritan kommer in uppe till höger och ritar en kupol med uddar ovanför lammet. Frågan när konturen är halvklar, sedan **gisspaus 3 s** medan kritan ritar klart', s: { vy: 'paraply', l: lamm(UTE, { f: 'nyfiken', pose: 'upp' }), kontur: 0.55, kritan: 'kontur' } },
   { id: '17', d: 1.0 + L('17') + GLES, plats: 'Paraplyet i lammets tass', malin: [M('17', 1.0)], ljud: [[FX('pop'), 0.1, 0.4], [FX('regn-paraply'), 0.5, 0.4, { langd: 4.0, fade: 0.6 }]], ljudtext: 'pop, regn-paraply',
-    bild: 'Bilden fylls inifrån, paraplyet landar i lammets tass. Dropparna rinner av duken', s: { kontur: null, kritan: null, l: lamm(UTE, { f: 'jatteglad', p: { armar: [40, 0] } }), para: { x: PX, y: 0.12, z: 0.03 } } },
+    bild: 'Bilden fylls inifrån, paraplyet landar i lammets tass. Dropparna rinner av duken', s: { kontur: null, kritan: null, l: lamm(UTE, { f: 'jatteglad' }), para: 1 } },
   { id: '18', d: 1.6 + L('18') + 2.0, plats: 'Fågeln i regnet', malin: [M('18', 1.6)], ljud: [[FX('regn-droppar', 3), 0.0, 0.35, { langd: 6.0, fade: 0.6 }]], ljudtext: 'regn-droppar',
-    bild: 'Fågeln sitter kvar i regnet på svampen och skakar sig. Lammet ser den och tittar på oss. Frågan, sedan 2 s', s: { l: lamm(UTE, { f: 'nyfiken', pose: 'lutaV', p: { armar: [40, 0] } }) } },
+    bild: 'Fågeln sitter kvar i regnet på svampen och skakar sig. Lammet ser den och tittar på oss. Frågan, sedan 2 s', s: { l: lamm(UTE, { f: 'nyfiken', pose: 'lutaV' }) } },
   { id: '19', d: 2.0 + L('19') + GLES, plats: 'Lammet delar', malin: [M('19', 2.0)], ljud: [[FX('hopp-mjuk', 3), 0.6, 0.3], [FX('fagelkvitter', 3), 1.2, 0.35], [FX('regn-paraply', 2), 0.0, 0.35, { langd: 5.0, fade: 0.6 }]], ljudtext: 'hopp-mjuk, fagelkvitter, regn-paraply',
-    bild: 'Lammet tar två steg och håller paraplyet över fågeln också. Fågeln hoppar upp på lammets huvud mellan öronen och piper', s: { l: lamm(-0.38, { f: 'jatteglad', p: { armar: [40, 0] } }), para: PARA, f: { x: -0.4, y: 0.4, z: 0.08 } } },
+    bild: 'Lammet tar två steg och håller paraplyet över fågeln också. Fågeln hoppar upp på lammets huvud mellan öronen och piper', s: { l: lamm(-0.38, { f: 'jatteglad' }), para: 1, f: { x: -0.4, y: 0.4, z: 0.08 } } },
   { id: '20', d: 3.0, plats: 'Halvnära under paraplyet', ljud: [[FX('regn-paraply'), 0.0, 0.4, { langd: 3.0, fade: 0.6 }]], ljudtext: 'regn-paraply',
-    bild: 'De två under paraplyet, regnet trummar på duken. Lammet och fågeln tittar på varandra. 2 s tyst', s: { l: lamm(-0.38, { f: 'glad', pose: 'upp', p: { armar: [40, 0] } }) } },
+    bild: 'De två under paraplyet, regnet trummar på duken. Lammet och fågeln tittar på varandra. 2 s tyst', s: { l: lamm(-0.38, { f: 'glad', pose: 'upp' }) } },
   { id: '21', d: 1.6 + L('21') + 2.0, plats: 'Regnbågen ritas', malin: [M('21', 1.6)], ljud: [KRITA(3, 1.6 + L('21') - 0.6, 2.8)], ljudtext: 'krita-ritar-3',
-    bild: 'Regnet glesnar och slutar. Ljuset blir lite ljusare. Kritan ritar en båge över skogen, **färg för färg**', s: { vy: 'bage', regn: 0, para: PARA, bage: 3, kritan: 'bage' } },
+    bild: 'Regnet glesnar och slutar. Ljuset blir lite ljusare. Kritan ritar en båge över skogen, **färg för färg**', s: { vy: 'bage', regn: 0, bage: 3, kritan: 'bage' } },
   { id: '22', d: 0.4 + L('22') + GLES, plats: 'Regnbågen klar', malin: [M('22', 0.4)], ljud: [[FX('pop', 2), 0.1, 0.4], [FX('glitter'), 0.2, 0.35], [FX('lamm-jippi', 2), 0.4 + L('22') + 0.1, 0.55]], ljudtext: 'pop, glitter, lamm-jippi',
     bild: 'Regnbågen klar över trädtopparna. Lammet fäller ihop paraplyet, fågeln lyfter', s: { bage: 6, kritan: null, para: null, l: lamm(-0.38, { f: 'jatteglad', pose: 'hurra' }), f: { x: -0.2, y: 0.6, z: 0.05, flax: 0.6 } } },
   { id: '23', d: 0.4 + L('23') + GLES, plats: 'Helbild över skogen', malin: [M('23', 0.4)], ljudtext: 'skog-lugn',

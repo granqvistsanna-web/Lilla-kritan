@@ -1,12 +1,14 @@
 # Storyboard – Avsnitt 102 Tittut i skogen (grind 5)
 
-En stillbild per rad i [`manus.md`](../manus.md) (13b egen bild, 31 är kritringen). Skogen ur skogsprovet i [`skog.js`](skog.js) (samma träd, färger och mark som `produktion/three-rum/skogen-prov/skogen.js`). Lammet är sin v2-rigg på ett kort som i provet, med uttryck och pose per bild. Fågeln är gula fågeln ur 087 (kropp, två vingar, öga, ben). Paraplyet är bokens (078). Regnet och regnbågen ritas i kod.
+En stillbild per rad i [`manus.md`](../manus.md) (13b egen bild, 31 är kritringen). Skogen ur skogsprovet i [`skog.js`](skog.js) (samma träd, färger och mark som `produktion/three-rum/skogen-prov/skogen.js`). Lammet är sin v2-rigg på ett kort som i provet, med uttryck och pose per bild. Fågeln är gula fågeln ur 087 (kropp, två vingar, öga, ben). Paraplyet är svampparaplyet (`rekvisita/paraply-skog.md`). Regnet och regnbågen ritas i kod.
 
 **Längd:** 2:24.2 utan outro (ingen logga) (räknat av bygg.mjs ur raderna).
 
 **Avvikelser från manus:** rad 09: lammets armar når inte ögonen, så lammet blundar glatt i stället för att hålla för ögonen. Rad 13: lammet gömmer sig bakom det stora trädet, inte det låga (det lågas stam är smalare än lammet och kronan börjar i lammets höjd), med en bit av lammet utanför stammen. Rad 27: regnbågen är dold i närbilden på kronan, där den annars ser ut att ligga på marken.
 
-**Att se över i scenen:** regnbågsbilderna (21, 22, 28) har ett stort träd till vänster, och regnbågen blir liten. Filmen är kortare än manusets uppskattning (3–3,5 min), men reaktioner och ansatser i grind 6 brukar lägga till 15–30 s.
+**Ändrat 2026-12-19 (Sanna):** regnbågsbilderna (21, 22, 28) har en kamera längre bak, så att trädet till vänster blir litet (*"mindre träd till vänster"*). Paraplyet är det nya **svampparaplyet** (`rekvisita/paraply-skog.md`, nr 1), och lammet håller det i högra tassen som en sak i riggen (`sakIn`), lutat in över huvudet (*"hold paraply better"*). Lammets kort har en större ruta, så att paraplyet får plats.
+
+**Längden:** filmen är kortare än manusets uppskattning (3–3,5 min), men reaktioner och ansatser i grind 6 brukar lägga till 15–30 s.
 
 **Tider:** `GLES` 1,1 s, gisspauser 3 s (02, 06, 10, 16) och 3,5 s (13). Handlingen först, repliken sedan, som i manuset. Rösten är Malins tagning (2026-12-18, godkänd 2026-12-19), ljuden ur banken, mattan `skog-lugn-1-sus` på 0,12.
 
