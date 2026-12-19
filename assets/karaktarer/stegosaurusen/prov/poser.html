@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>Stegosaurusen – poser och uttryck</title>
+<!-- Poser och uttryck i ett ark (4 × 2), med DA-1:s tunna kant. render(t) ritar alla vid tiden t (andning, blink).
+     ?ruta=namn visar en ruta stor, ?rorelse=ga&t=0.9 en rörelse vid tiden t. ?huvud=-12 lägger till en vinkel på huvudet i alla rutor (för att pröva ledens gränser).
+     node assets/karaktarer/stegosaurusen/prov/rendera.mjs ark ut.jpg prov/poser.html 0.5 -->
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../stego-docka.js"></script>
+<script>
+const PI = Math.PI, Q = new URLSearchParams(location.search), { pose, blanda, POSER, UTTRYCK, FOT, HOJD } = StegoDocka;
+const CV = document.getElementById('c'), X = CV.getContext('2d');
+const duk = () => { const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; return c; };
+const [FB, RB] = [duk(), duk()], fb = FB.getContext('2d'), rb = RB.getContext('2d');
+const med = (st, u) => ({ ...st, ...UTTRYCK[u] });
+const RUTOR = [
+  ['lugn', t => pose('sta', t)], ['glad', t => pose('glad', 1.2)], ['ledsen', t => med(pose('sta', t), 'ledsen')], ['förvånad', t => med(pose('sta', t), 'forvanad')],
+  ['sömnig', t => med(pose('sta', t), 'somnig')], ['betar (bett)', t => pose('beta', 1.42)], ['tittar upp', t => blanda(pose('sta', t), POSER.titta, 1)], ['sover (ligger)', t => pose('sova', 3 + t)]];
+let D;
+async function bygg() { D = await StegoDocka.ladda('../'); window.KLAR = true; }
+function rita(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#DCEFE6'; X.fillRect(0, 0, 1920, 1080);
+  if (Q.get('rorelse')) RUTOR.splice(0, 9, [Q.get('rorelse'), () => pose(Q.get('rorelse'), +Q.get('t'))]);
+  const en = Q.get('rorelse') ? 0 : RUTOR.findIndex(r => r[0] === Q.get('ruta')), lista = en >= 0 ? [RUTOR[en]] : RUTOR, extra = +(Q.get('huvud') || 0);
+  for (const c of [fb, rb]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, 1920, 1080); }
+  lista.forEach(([namn, f], i) => {
+    const h = en >= 0 ? 760 : 240, cx = en >= 0 ? 1000 : 260 + (i % 4) * 470, cy = en >= 0 ? 1000 : 470 + Math.floor(i / 4) * 520, k = h / HOJD;
+    X.fillStyle = '#B3D98A'; X.fillRect(cx - (en >= 0 ? 1000 : 230), cy, en >= 0 ? 1920 : 460, en >= 0 ? 80 : 40);
+    const st = f(t); st.huvud += extra;
+    fb.save(); fb.translate(cx, cy); fb.scale(k, k); fb.translate(-FOT[0], -FOT[1]); D.rita(fb, st, { t }); fb.restore();
+    X.fillStyle = '#234'; X.font = '600 30px system-ui'; X.textAlign = 'center'; X.fillText(namn, cx, cy + (en >= 0 ? 60 : 34) + 0);
+  });
+  const kant = 1.2 + 0.005 * (en >= 0 ? 760 : 240);
+  for (let a = 0; a < 16; a++) rb.drawImage(FB, kant * Math.cos(a * PI / 8), kant * Math.sin(a * PI / 8));
+  rb.globalCompositeOperation = 'source-in'; rb.fillStyle = '#FAF6EC'; rb.fillRect(0, 0, 1920, 1080); rb.globalCompositeOperation = 'source-over'; rb.drawImage(FB, 0, 0);
+  X.drawImage(RB, 0, 0);
+}
+window.render = t => rita(t); window.LANGD = 4;
+bygg().then(() => rita(0));
+</script>
+</body></html>

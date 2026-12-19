@@ -1,6 +1,7 @@
 # Första dockan: klipper stegosaurusen ur Sannas helbild (original/hel-sanna-1.jpg, 1024²) i lager för docka.js,
 # i samma ruta som bilden. Byts mot egna Flow-lager per del när de finns (prompter.md).
 #   python3 klipp.py      (numpy, scipy, PIL, cv2)
+# Kör sedan ben-rot.py: benens långa rötter i egen färg och de bortre benen (riggen stego-docka.js läser dem).
 # Delar: kropp (utan plattor, huvud, svans och ben; magen lagad där de närmre benen låg), huvud (ögat och munnen bortmålade,
 # de ritas i kod), svans, ben-nara-fram, ben-nara-bak (med rot upp bakom magen), platta-1 … platta-6 (rot ner bakom ryggen).
 # Delarna delas längs bildens egna konturer (mörka linjer). Huvud och svans sitter med RUND LED: delen och kroppen delar en
