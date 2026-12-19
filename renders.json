@@ -1,5 +1,5 @@
 {
- "at": 1797677980,
+ "at": 1797678092,
  "jobb": [
   {
    "text": "rendera.mjs",
@@ -7,14 +7,6 @@
    "koad": 1797676781,
    "start": 1797676917,
    "slut": 1797676980,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
-   "vad": "render",
-   "koad": 1797676825,
-   "start": 1797676915,
-   "slut": 1797676919,
    "kod": 0
   },
   {
@@ -61,7 +53,9 @@
    "text": "avsnitt/102-tittut-i-skogen/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797677050,
-   "start": 1797677489
+   "start": 1797677489,
+   "slut": 1797678091,
+   "kod": 1
   },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
