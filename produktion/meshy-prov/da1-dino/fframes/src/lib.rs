@@ -31,6 +31,11 @@ const MUN_STORLEK: f32 = 0.72;
 const STEG: f64 = 0.78;
 /// gångfart (enheter/s); ett steg per fot och STEG, så steglängden blir FART·STEG
 const FART: f64 = 0.3;
+/// Meshys färdiga hundgång (DINO_PRESET=1): en cykel tar PRESET_TID s, och kroppen går PRESET_FART enheter/s (mätt så fötterna står still)
+const PRESET_TID: f64 = 1.3;
+fn preset() -> bool { std::env::var("DINO_PRESET").is_ok() }
+fn fart() -> f64 { if preset() { PRESET_FART } else { FART } }
+const PRESET_FART: f64 = 0.8 * 0.85 / PRESET_TID;   // fötterna trycker bakåt 0,8/s vid 0,85 s per cykel
 
 fn mjuk(x: f64) -> f64 { let x = x.clamp(0., 1.); x * x * (3. - 2. * x) }
 /// 0 → 1 mellan a och a + d, 1 → 0 mellan b och b + d
@@ -59,13 +64,15 @@ pub struct Dino {
     prickar: Vec<Punkt>,
     mun: Vec<Vec3>,
     huvud: NodeId,
+    /// hundgången: ben → bildrutor av lokala rotationer, och rotens höjd
+    gang: Option<(Vec<(NodeId, Vec<Quat>)>, Vec<f32>)>,
     s: f64,
     renderer: Renderer,
 }
 
 impl Dino {
     pub fn new() -> Self {
-        let model = Model::from_gltf(include_bytes!("../../dino3-rigg.glb")).expect("dino3-rigg.glb");
+        let model = Model::from_gltf(if preset() { &include_bytes!("../../dino2-rigg.glb")[..] } else { &include_bytes!("../../dino3-rigg.glb")[..] }).expect("rigg");
         let mut farg = Scene::new();
         let inst = model.add_to(&mut farg, None);
         // fötterna på golvet
@@ -105,7 +112,14 @@ impl Dino {
         let mun = a["mun"].as_array().unwrap().iter().map(v3).collect();
         let huvud = ben["head"];
         let s = a["skala"].as_f64().unwrap() / 1.9;
-        Self { farg, mask, rot: inst.root, vila_y, ben, ogon, nos, tar, kinder, prickar, mun, huvud, s, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) }
+        let gang = preset().then(|| {
+            let g: Value = serde_json::from_str(include_str!("../../meshy-gang/dog-walk.json")).expect("dog-walk.json");
+            let q = |v: &Value| Quat::from_xyzw(v[0].as_f64().unwrap() as f32, v[1].as_f64().unwrap() as f32, v[2].as_f64().unwrap() as f32, v[3].as_f64().unwrap() as f32);
+            let spar = g["ben"].as_object().unwrap().iter().filter_map(|(k, v)| Some((*ben.get(k.as_str())?, v.as_array()?.iter().map(q).collect::<Vec<_>>()))).collect();
+            let hojd = g["ben"]["root_y"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap() as f32).collect();
+            (spar, hojd)
+        });
+        Self { farg, mask, rot: inst.root, vila_y, ben, ogon, nos, tar, kinder, prickar, mun, huvud, s, gang, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) }
     }
 
     /// benens rotation i bildrutan (samma i färg- och maskscenen)
@@ -118,8 +132,8 @@ impl Dino {
             // gång: diagonala par (vänster fram + höger bak, sedan tvärtom), övre benet svingar, nedre böjs när foten förs fram
             let fas = std::f64::consts::TAU * t / STEG;
             let ut = mjuk(t / 0.6) * (1. - mjuk((t - (GANG - 0.8)) / 0.6));   // börjar och slutar mjukt
-            let gaende = (t - 0.3).max(0.) * FART;
-            pos.z = (-1.45 + gaende.min(FART * (GANG - 0.9))) as f32;
+            let gaende = (t - 0.3).max(0.) * fart();
+            pos.z = (-1.45 + gaende.min(fart() * (GANG - 0.9))) as f32;
             pos.y += (-0.006 * ut + 0.003 * ut * (4. * fas).cos()) as f32;   // lite nedsjunken i gången så benen når, en liten svikt per fotisättning
             // höften och bröstet vrids inte i gången: benen svänger bara framåt-bakåt, så en vridning flyttar de stående fötterna i sidled
             // mitt i gången tittar dinon mot kameran och nickar två gånger
@@ -163,7 +177,22 @@ impl Dino {
         if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.016 * andas) as f32); }
         if let Some(&n) = self.ben.get("neck1") { sc[n].scale = Vec3::splat((1. / (1. + 0.016 * andas)) as f32); }
         sc[self.rot].position = pos;
-        if t < GANG { self.fotter(sc, t, pos); }
+        if t < GANG {
+            if let Some((spar, hojd)) = &self.gang {
+                // hundgången: bildrutorna blandas mjukt, huvudets titt och nick (satta ovan) läggs ovanpå
+                let n = hojd.len();
+                let x = t.max(0.) / PRESET_TID * n as f64;
+                let (i, u) = (x.floor() as usize % n, x.fract() as f32);
+                let k = (i + 1) % n;
+                let ut = mjuk(t / 0.6) * (1. - mjuk((t - (GANG - 0.8)) / 0.6));
+                for (id, qs) in spar {
+                    let q = Quat::IDENTITY.slerp(qs[i].slerp(qs[k], u), ut as f32);
+                    sc[*id].rotation = if Some(id) == self.ben.get("neck1") || *id == self.huvud { q * sc[*id].rotation } else { q };
+                }
+                pos.y += (hojd[i] + (hojd[k] - hojd[i]) * u) * ut as f32;
+                sc[self.rot].position = pos;
+            } else { self.fotter(sc, t, pos); }
+        }
         // fötterna på marken: den lägsta tån (mot vilan) ska stå på marken, så kroppen sänks eller lyfts lika mycket
         let lagst = self.tar.iter().map(|(id, y0)| sc.world_matrix(*id).w_axis.y - y0).fold(f32::MAX, f32::min);
         if lagst.is_finite() { pos.y -= lagst; sc[self.rot].position = pos; }
@@ -213,7 +242,7 @@ impl Dino {
     fn kamera(&self, t: f64, pos: Vec3) -> Camera {
         if t < GANG {
             // kameran står still i gången: ängen är en stillbild, så en kamera som följer får fötterna att glida över gräset
-            let z = (-1.45 + 0.5 * FART * (GANG - 0.9)) as f32;   // mitt på sträckan
+            let z = (-1.45 + 0.5 * fart() * (GANG - 0.9)) as f32;   // mitt på sträckan
             Camera::perspective(30.).position(vec3(-5.4, 1.25, z + 0.9)).look_at(vec3(0., 1.0, z + 0.15)).clip(0.05, 60.)
         } else {
             Camera::perspective(28.).position(vec3(-1.7, 1.55, pos.z + 3.0)).look_at(vec3(0., 1.08, pos.z + 0.35)).clip(0.05, 60.)
