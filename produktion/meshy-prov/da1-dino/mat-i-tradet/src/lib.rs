@@ -23,7 +23,7 @@ const LANGD: f64 = 64.9;
 /// Malins berättarröst (Sanna 19/12): berättelsen står still i pauserna (berättelsens tid s, längd i s) medan Malin pratar och dinorna
 /// pratar med varandra; andning, blinkningar, svansen, mammans ätande och de nya rörelserna (nicken, titta på mamma, mamma svarar, tröstar)
 /// går i verklig tid (tv()). Pauserna ligger där inget rör sig (inte i gångerna, sträckningarna, tuggan eller kritans ritande)
-const HALL: [(f64, f64); 7] = [(3.45, 12.1), (7.0, 1.55), (8.6, 1.65), (10.4, 2.1), (11.5, 6.7), (17.95, 1.4), (30.0, 5.4)];
+const HALL: [(f64, f64); 7] = [(3.45, 12.1), (7.0, 1.55), (8.6, 1.65), (10.4, 2.4), (11.5, 6.4), (17.95, 1.4), (30.0, 5.4)];
 /// verklig tid → berättelsens tid
 fn berattelse(t: f64) -> f64 {
     let mut off = 0.;
@@ -41,12 +41,28 @@ thread_local! { static TV: std::cell::Cell<f64> = const { std::cell::Cell::new(0
 fn tv() -> f64 { TV.with(|c| c.get()) }
 /// Malins repliker: fil och verklig starttid
 /// Malins repliker: fil, verklig starttid och volym (ljud.json vol), så att varje replik ligger kring −15,5 LUFS i filmen (tagningen varierar −15 till −28)
-const ROST: [(&str, f64, f64); 16] = [("01-hej-dinon", 1.0, 2.94), ("02-dar-ar-mamma", 5.0, 3.41), ("03-pratar", 11.6, 2.36), ("04-titta-frukt", 15.3, 4.15), ("05-en-frukt", 19.4, 3.33), ("06-for-hogt", 22.55, 8.40), ("07-nar-inte", 25.6, 4.60), ("08-lite-ledsen", 29.6, 9.84), ("09-mamma-trostar", 34.6, 4.66), ("10-ritar-nagot", 37.1, 4.6), ("11-en-sten", 42.3, 3.49), ("12-tack-kritan", 45.1, 2.5), ("13-nu-nar-dinon", 48.3, 2.44), ("14-mums", 50.8, 2.81), ("15-ater-tillsammans", 58.4, 4.25), ("16-hej-da", 61.3, 3.30)];
+const ROST: [(&str, f64, f64); 16] = [("01-hej-dinon", 1.0, 2.94), ("02-dar-ar-mamma", 5.0, 3.41), ("03-pratar", 11.6, 2.36), ("04-titta-frukt", 15.3, 4.15), ("05-en-frukt", 19.4, 3.33), ("06-for-hogt", 22.55, 8.40), ("07-nar-inte", 25.85, 4.60), ("08-lite-ledsen", 29.9, 9.84), ("09-mamma-trostar", 34.9, 4.66), ("10-ritar-nagot", 37.1, 4.6), ("11-en-sten", 42.3, 3.49), ("12-tack-kritan", 45.1, 2.5), ("13-nu-nar-dinon", 48.3, 2.44), ("14-mums", 50.8, 2.81), ("15-ater-tillsammans", 58.4, 4.25), ("16-hej-da", 61.3, 3.30)];
 /// pratet mellan dinorna (verklig tid): barnet hej, mamman svarar och vänder huvudet, tröstar, och i slutet glad – svar – fniss
 const NICK: f64 = 3.7;
 const TITTA_MAMMA: (f64, f64) = (8.0, 11.6);
 const MAMMA_VAND: (f64, f64) = (9.3, 12.0);
-const TROST: (f64, f64) = (32.3, 34.3);
+const TROST: (f64, f64) = (32.6, 34.6);
+
+/// andra försöket är ett hopp (Sanna 19/12), lugnt som en leksak: sats (ihoptryckt 0,2 s), luften (0,65 s), landning med en liten
+/// ihoptryckning och tillbaka. Fötterna står kvar på samma ställen (bara kroppen trycks ihop, benen dras in i luften)
+const HOPP: (f64, f64, f64) = (9.1, 9.3, 9.95);   // satsen börjar, frånskjutet, landningen
+const HOPP_H: f64 = 0.2;
+/// hur långt huvudet sträcks fram i luften
+const HOPP_FRAM: f32 = 0.08;
+/// hoppet i berättelsens tid: (höjd i luften m, ihoptryckning 0–1, benen indragna 0–1)
+fn hopp(s: f64) -> (f64, f64, f64) {
+    let sats = mjuk((s - HOPP.0) / 0.18) * (1. - mjuk((s - (HOPP.1 - 0.05)) / 0.07));
+    let u = ((s - HOPP.1) / (HOPP.2 - HOPP.1)).clamp(0., 1.);
+    let luft = if s > HOPP.1 && s < HOPP.2 { 4. * HOPP_H * u * (1. - u) } else { 0. };
+    let in_luft = if s > HOPP.1 && s < HOPP.2 { (PI * u).sin() } else { 0. };
+    let land = if s > HOPP.2 { (PI * ((s - HOPP.2) / 0.4).clamp(0., 1.)).sin() } else { 0. };
+    (luft, (sats + 0.8 * land).min(1.), in_luft)
+}
 /// repots rot (ljudfilerna står relativt den)
 pub const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../..");
 const PAPPER: &str = "#F6EFE4";
@@ -305,7 +321,7 @@ impl Dino {
         let (mitt, _) = d.mun_varld(&sc);
         d.frukt = mitt + vec3(-0.02, -0.03, FRUKT_R as f32 * 0.85);
         if std::env::var_os("DINO_MATT").is_some() {
-            for t in [8.3, 9.9] { let mut sc = d.farg.clone(); d.posera(&mut sc, t); let (m, _) = d.mun_varld(&sc);
+            for t in [8.3, HOPP.1 + 0.5 * (HOPP.2 - HOPP.1)] { let mut sc = d.farg.clone(); d.posera(&mut sc, t); let (m, _) = d.mun_varld(&sc);
                 eprintln!("munnen vid {t} s: {m:?}, frukten {:?}, avstånd {:.2}", d.frukt, (d.frukt - m).length()); }
             eprintln!("sten c {c:?} ry {ry:.3}, sulor {:?} {:?} → {sula:.3}", fl, fr);
             // glidning: en tå som står på marken (båda bildrutorna) ska inte röra sig; hopp: största förflyttning per bildruta
@@ -385,6 +401,7 @@ impl Dino {
         let mut topp = [0f32; 4];
         for k in 0..((KLATTRA * 60.) as usize) {
             let t = k as f64 / 60.;
+            if t > HOPP.0 - 0.1 && t < HOPP.2 + 0.6 { continue; }
             let mut sc = self.farg.clone();
             self.posera(&mut sc, t);
             for (j, (id, y0)) in self.tar.iter().enumerate() {
@@ -426,7 +443,8 @@ impl Dino {
         l.push(json!({ "t": v(TUGGA.0), "fil": ef("triceratops-tugg/triceratops-tugg-1"), "vol": 3.5, "langd": TUGGA.1 - TUGGA.0, "fade": 0.3 }));
         // dinornas prat (verklig tid): aldrig under en replik, minst 0,3 s ifrån; mammans svar är lågt och mjukt (hon pratar, ropar inte)
         for (t, f, vol) in [(3.75, "dinon-hej/dinon-hej-1", 2.2), (8.3, "dinon-hej/dinon-hej-2", 2.0), (9.5, "mamma-svar/mamma-svar-2", 1.1),
-            (21.5, "dinon-oj/dinon-oj-1", 2.0), (28.3, "dinon-ledsen/dinon-ledsen-2", 1.9), (32.6, "mamma-svar/mamma-svar-2", 0.8),
+            (21.5, "dinon-oj/dinon-oj-1", 2.0), (verklig(HOPP.1 - 0.03), "hopp-mjuk/hopp-mjuk-2", 0.6),
+            (verklig(HOPP.2), "tass/tass-3", 1.9), (verklig(HOPP.2) + 0.04, "tass/tass-5", 1.4), (28.6, "dinon-ledsen/dinon-ledsen-2", 1.9), (32.9, "mamma-svar/mamma-svar-2", 0.8),
             (43.75, "dinon-glad/dinon-glad-1", 2.2), (53.7, "dinon-glad/dinon-glad-2", 2.2), (55.0, "mamma-svar/mamma-svar-2", 1.0), (56.95, "dinon-fniss/dinon-fniss-1", 2.0)] {
             l.push(json!({ "t": t, "fil": ef(f), "vol": vol }));
         }
@@ -476,12 +494,16 @@ impl Dino {
         let lyft = if lu < 0.35 { mjuk(lu / 0.35) } else { 1. - mjuk((lu - 0.35) / 0.65) };
         for (ovre, nedre) in [("frontLeg.L_01", "frontLwr.L"), ("frontLeg.R_01", "frontLwr.R")] { vrid(ovre, -0.5 * lyft, 0., 0.); vrid(nedre, 1.0 * lyft, 0., 0.); }
         for n in ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"] { vrid(n, a, 0., 0.); }
+        let indrag0 = hopp(t).2;
+        for (ovre, nedre) in [("frontLeg.L_01", "frontLwr.L"), ("frontLeg.R_01", "frontLwr.R")] { vrid(ovre, -0.3 * indrag0, 0., 0.); vrid(nedre, 0.6 * indrag0, 0., 0.); }
+        for n in ["rearHorselink.L", "rearHorselink.R"] { vrid(n, 0.35 * indrag0, 0., 0.); }
 
         // ---- huvudet och ansiktet ----
         let upp = fonster(t, 5.4, 10.6, 0.6);              // tittar upp på frukten
         let ser = fonster(t, 5.6, 6.9, 0.3);               // får syn på den
         let str1 = fonster(t, 7.2, 8.3, 0.6);              // sträcker sig, når inte
-        let str2 = fonster(t, 9.1, 10.2, 0.6);             // en gång till, högre
+        let str2 = fonster(t, 9.05, 10.15, 0.3);           // hoppet: tittar på frukten, sträcker halsen mot den i luften
+        let (luft, tryck, indrag) = hopp(t);
         let ledsen = fonster(t, 10.6, 12.5, 0.45);
         let sten = fonster(t, 12.5, 17.2, 0.6);            // tittar på när kritan ritar
         let forv = fonster(t, 17.2, 18.2, 0.25);           // stenen blir riktig
@@ -514,7 +536,8 @@ impl Dino {
         for (n, [x, y, zz]) in r { if let Some(&id) = self.ben.get(n) { sc[id].rotation = rot(x, y, zz); } }
         if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.016 * andas) as f32); }
         if let Some(&n) = self.ben.get("neck1") { sc[n].scale = Vec3::splat((1. / (1. + 0.016 * andas)) as f32); }
-        sc[self.huvud].position = self.huvud_vila + vec3(0., 0.12, 0.08) * langd as f32;
+        // i luften sträcker den nosen fram mot frukten (stannar 5–10 cm från den)
+        sc[self.huvud].position = self.huvud_vila + vec3(0., 0.12, 0.08) * langd as f32 + vec3(0., 0.02, HOPP_FRAM) * indrag as f32;
 
         // roten: reser sig kring baktårna
         let q = Quat::from_rotation_x(-a as f32);
@@ -535,7 +558,10 @@ impl Dino {
         }
         sc[self.rot].rotation = q;
         sc[self.rot].position = bas + self.bakta - q * self.bakta;
+        let sy = 1. - 0.07 * tryck + 0.04 * indrag;
+        sc[self.rot].scale *= vec3((1. + 0.025 * tryck) as f32, sy as f32, (1. + 0.025 * tryck) as f32);
         self.plantera(sc);
+        if luft > 0. { sc[self.rot].position.y += luft as f32; }
         // bakfötterna står still i marken medan dinon glider fram: lårets vinkel sätts så att foten hamnar där den ska
         if glid && !self.bak_plant[0][0].is_nan() {
             for (i, (ovre, ta)) in [("rearLeg.L_01", "rearToe.L"), ("rearLwr.R", "rearToe.R")].iter().enumerate() {
@@ -661,7 +687,7 @@ struct Mamma {
 
 impl Mamma {
     fn ny() -> Self {
-        let model = Model::from_gltf(include_bytes!("../../../da1-mamma/mamma-rigg.glb")).expect("mamma-rigg.glb");
+        let model = Model::from_gltf(include_bytes!("../../../da1-mamma/mamma-lila-rigg.glb")).expect("mamma-lila-rigg.glb");
         let mut farg = Scene::new();
         let inst = model.add_to(&mut farg, None);
         let b = model.bounds();
@@ -1206,7 +1232,9 @@ impl Video for Dino {
             None => Svgr::empty() } };
         let tradskugga = pol(vec3(TRAD[0] + 0.2, 0., TRAD[1] + 0.3), 1.9, "tradskugga");   // når ut till barnet vid stenen
         let mpol = pol(mfot, 0.62 * MAMMA_S, "pol");
-        let bpol = pol(vec3(pos.x, 0., pos.z - 0.02), 0.5, "pol");
+        // i hoppet krymper och bleknar skuggpölen (tårnas skuggor bleknar av sig själva med höjden)
+        let luft = hopp(t).0 / HOPP_H;
+        let bpol = if luft > 0.02 { let r = 0.5 * (1. - 0.35 * luft) as f32; fframes::svgr!(<g opacity={1. - 0.5 * luft}>{pol(vec3(pos.x, 0., pos.z - 0.02), r, "pol")}</g>) } else { pol(vec3(pos.x, 0., pos.z - 0.02), 0.5, "pol") };
         let flugor = eldflugor(tv());
         // förgrunden: stora oskarpa grästuvor längst fram i de nedre hörnen (nära kameran), som gungar lite; aldrig över barnet
         let tvf = tv();
@@ -1457,7 +1485,10 @@ fn tuva_bild<'a>(bx: f64, by: f64, hh: f64, fro: u32, mask: &'static str) -> Svg
 fn frukt_svaj(t: f64) -> Vec3 {
     let tv = tv();
     let g = 1. - mjuk((t - BETT.0 + 0.6) / 0.5);   // stilla när dinon tar den
-    vec3(0., 0.004 * (TAU * tv / 2.7 + 1.).sin() as f32, 0.018 * (TAU * tv / 3.4).sin() as f32) * g as f32
+    // luftdraget från hoppet: frukten gungar till lite efter att dinon nått som högst
+    let d = t - (HOPP.1 + HOPP.2) / 2.;
+    let drag = if d > 0. { 0.022 * (TAU * 1.6 * d).sin() * (-2.5 * d).exp() } else { 0. };
+    vec3(0., 0.004 * (TAU * tv / 2.7 + 1.).sin() as f32, (0.018 * (TAU * tv / 3.4).sin() + drag) as f32) * g as f32
 }
 
 /// eldflugor: små varma ljus som svävar långsamt och tindrar, i himlen och ängen vid kanterna (aldrig över ansiktena),
