@@ -1,0 +1,44 @@
+# DA-1 scenskiss – Flow-prompter för boet, äggen och grottan (19/12)
+
+Sanna genererar själv i Flow (Nano Banana 2.1, högst två referenser). Ingen bild görs utan att hon ber om det.
+
+**Referens 1 i alla prompter:** mammans kroppslager `assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/figurer/mamma/kropp.png` (tekniken: krita och oljepastell, mjukt djup, tunn mörkare kritkant, få detaljer).
+
+**Ordning (som för figurerna: helbilden först, lagren ur den):**
+1. Hela boet med tre ägg. Det är bilden lagren ska passa.
+2. Det tomma boet (ref 2 = bild 1). Bakre och främre kanten klipps isär i kod längs en linje.
+3. De tre äggen hela och lösa (ref 2 = bild 1). Den nedre delen, som boet döljer, behövs när ägget vickar.
+4. Grottans klippvägg med tom öppning.
+5. Grottans insida (ref 2 = bild 4), större än öppningen så den räcker när kameran glider.
+
+**Gemensamt:** ljuset kommer uppifrån vänster. Ingen vit klistermärkeskant: `iBild` lägger på den tunna pappersvita kanten och line boil. Ren vit botten, så att `klipp.py` kan klippa (även vita fält som är helt omslutna, som grottöppningen). Det varma ljuset, ljusstrålen och glöden i grottan ritas i kod.
+
+## 1. Hela boet med tre ägg
+
+```prompt
+Image 1 is one paper-doll layer of a cute baby dinosaur from our picture book. Copy ONLY its drawing technique: soft wax-crayon and oil-pastel fill with fine paper grain, soft gentle shading that gives a little depth (not flat), a thin slightly darker crayon edge all the way around, few large shapes and few details. Draw a cosy dinosaur nest with three eggs in it, seen from the side and a little from above, as one object in the middle of the picture with plenty of white space around it. The nest is a wide, low, round bowl of soft dry grass and a few broad leaves, woven loosely, warm straw colours (#E2B877 light, #C48E55 middle, #9A6A43 in the shadow), with a few short soft grass ends sticking out of the rim, all rounded, nothing spiky. Three big round eggs sit in the nest, side by side and slightly overlapping, the middle one a little bigger and a little higher: the left egg pale pink (#F6C9D2), the middle egg pale butter yellow (#F8E3A0), the right egg pale turquoise (#BFE3E6). Each egg has a few soft darker speckles in its own colour and a soft light patch on its upper left side. The front rim of the nest hides the lower third of the eggs. Light comes from the upper left: the right side of the nest and of each egg is a little darker and cooler. Plain pure white background. No white sticker border, no cast shadow on the ground, no ground, no scenery, no cracks in the eggs, nothing sharp, no shiny 3D, no realistic texture, no text, no labels.
+```
+
+## 2. Boet tomt
+
+```prompt
+Image 1 is one paper-doll layer of a cute baby dinosaur: copy its drawing technique (soft wax-crayon and oil-pastel fill with fine paper grain, soft gentle shading that gives a little depth, not flat, a thin slightly darker crayon edge, few large shapes). Image 2 is a nest with three eggs. Draw EXACTLY the same nest as in image 2, same size, same shape, same place in the picture, same colours and the same grass ends on the rim, but EMPTY: no eggs at all. Where the eggs were we now see the inside of the bowl: a soft hollow of darker woven grass (#9A6A43 to #7E5638) with a few lighter straws, deepest in the middle, so the back rim and the front rim are clearly two separate curved bands of grass. Light from the upper left as in image 2. Plain pure white background. No eggs, no white sticker border, no cast shadow, no ground, no scenery, nothing sharp, no shiny 3D, no text, no labels.
+```
+
+## 3. De tre äggen, hela och lösa
+
+```prompt
+Image 1 is one paper-doll layer of a cute baby dinosaur: copy its drawing technique (soft wax-crayon and oil-pastel fill with fine paper grain, soft gentle shading that gives a little depth, not flat, a thin slightly darker crayon edge all the way around, few large shapes). Image 2 is a nest with three eggs. Draw ONLY the three eggs from image 2, whole and complete, each one standing upright on its own, in a row from left to right with clear white space between them, not touching. Same order, same sizes relative to each other, same colours and same soft speckles as in image 2: left egg pale pink (#F6C9D2), middle egg pale butter yellow (#F8E3A0) and a little bigger, right egg pale turquoise (#BFE3E6). Show the WHOLE egg, also the round lower part that the nest hides in image 2, with an evenly rounded bottom. Light from the upper left: a soft light patch on the upper left of each egg, the right side a little darker and cooler. Plain pure white background. No nest, no grass, no white sticker border, no cast shadow, no ground, no cracks, no faces, no shiny 3D, no text, no labels.
+```
+
+## 4. Grottan: klippväggen med tom öppning
+
+```prompt
+Image 1 is one paper-doll layer of a cute lilac baby dinosaur: copy its drawing technique (soft wax-crayon and oil-pastel fill with fine paper grain, soft gentle shading that gives a little depth, not flat, a thin slightly darker crayon edge all the way around, few large shapes and few details) and its soft lilac colour family. Draw a friendly cave entrance in a big rounded rock, seen straight from the front, as one object that fills most of the picture but stays fully inside it with white space around it. The rock is a soft, lumpy, rounded hill shape made of three or four big round boulders melted together, wider than it is tall, flat along the bottom. Colours: soft lilac grey (#C9BEDF light, #AFA2CF middle, #8F82B6 in the shadow), with a few softly rounded darker cracks and two or three small tufts of teal grass (#3E9B80) and one small fern on the top and along the bottom edge. In the lower middle of the rock is a big, wide, rounded arch-shaped opening, about half the width of the rock and two thirds of its height, its bottom on the bottom edge of the rock. The opening is EMPTY: fill it completely with plain pure white, the same white as the background, with nothing inside it. The rim of the opening is drawn as a soft rounded edge of rock, a little darker on the inner side. Light from the upper left: the right side of each boulder is darker and cooler. Calm and cosy, not scary: no dark hole, no teeth-like rocks, no hanging spikes, nothing sharp. Plain pure white background. No white sticker border, no cast shadow, no ground, no sky, no scenery, no shiny 3D, no realistic rock texture, no text, no labels.
+```
+
+## 5. Grottan: insidan
+
+```prompt
+Image 1 is one paper-doll layer of a cute lilac baby dinosaur: copy its drawing technique (soft wax-crayon and oil-pastel fill with fine paper grain, soft gentle shading that gives a little depth, not flat, few large shapes and few details). Image 2 is a cave entrance in a rounded lilac rock with an empty white opening. Draw what we see INSIDE that cave, filling the whole picture edge to edge, as the background seen through the opening in image 2. A small, round, cosy cave room: a curved back wall of smooth rounded rock in soft lilac blue (#B7AED8 light, #9C92C6 middle, #7D74AA in the shadows), a few big soft rounded bumps on the wall, a flat sandy floor in pale warm sand (#EBD9B4) with two or three small round pebbles, and high up in the middle of the ceiling a small round hole where pale sky (#E9F2F1) shows. The room is softly and evenly lit, calm and friendly, NOT dark: the floor in the middle is the lightest part, the corners only a little darker. Keep the middle of the picture fairly plain and open (a dinosaur will walk in there). Copy the colour family and crayon style of image 2 so the inside matches the rock. No light beams, no glow, no sun rays (we add the light later). No teeth-like rocks, no hanging spikes, no bats, nothing sharp, nothing scary. No white sticker border, no shiny 3D, no realistic rock texture, no text, no labels.
+```
