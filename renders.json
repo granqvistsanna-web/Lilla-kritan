@@ -1,5 +1,5 @@
 {
- "at": 1797680849,
+ "at": 1797680852,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-2/bygg.mjs",
@@ -7,14 +7,6 @@
    "koad": 1797680280,
    "start": 1797680280,
    "slut": 1797680447,
-   "kod": 0
-  },
-  {
-   "text": "familj-render.mjs",
-   "vad": "render",
-   "koad": 1797680419,
-   "start": 1797680419,
-   "slut": 1797680421,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/fframes-bok/prov/ludde/facit.mjs",
    "vad": "render",
    "koad": 1797680847,
-   "start": 1797680847
+   "start": 1797680847,
+   "slut": 1797680851,
+   "kod": 0
   }
  ]
 }
