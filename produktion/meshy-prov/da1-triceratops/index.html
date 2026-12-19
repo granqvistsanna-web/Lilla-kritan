@@ -335,8 +335,9 @@ function klippGang(t) {
     const x = Math.max(t, 0) / HUND_TID * BAKAD.n, i = Math.floor(x) % BAKAD.n, k = (i + 1) % BAKAD.n, u = x % 1;
     const ut = q.has('fotkoll') ? 1 : mjuk(t / 0.6) * (1 - mjuk((t - (HUND_FRAMME - 0.2)) / 0.6));
     // svansen svänger halvt så mycket som hundens (?svans skalar): hel styrka slog ut den mot kameran
+    const LAR = ['frontUprL', 'clavicleR', 'rearLwrL', 'rearLwrR'], HOFT = +(q.get('hoft') ?? 1);   // triceratopsens lår: ?hoft skalar svingen (mamman 0,7)
     const SV = +(q.get('svans') ?? 0.5), SKULDRA = +(q.get('skuldra') ?? 1), STILLA = q.get('stilla') && new RegExp(q.get('stilla'));   // ?stilla=regex: de benen följer inte gången (felsökning)
-    for (const [b, qs] of BAKAD.spar) b.quaternion.copy(new THREE.Quaternion().slerp(qs[i].clone().slerp(qs[k], u), ut * (b.name.startsWith('tail') ? SV : b.name.startsWith('clavicle') ? SKULDRA : 1) * (STILLA && STILLA.test(b.name) ? 0 : 1)));
+    for (const [b, qs] of BAKAD.spar) b.quaternion.copy(new THREE.Quaternion().slerp(qs[i].clone().slerp(qs[k], u), ut * (b.name.startsWith('tail') ? SV : LAR.includes(b.name) ? HOFT : 1) * (STILLA && STILLA.test(b.name) ? 0 : 1)));
     hundY = (BAKAD.y[i] + (BAKAD.y[k] - BAKAD.y[i]) * u) * ut;
   } else mixer.setTime(t * TAKT);
   const andas = Math.sin(2 * Math.PI * t / 2.6);
