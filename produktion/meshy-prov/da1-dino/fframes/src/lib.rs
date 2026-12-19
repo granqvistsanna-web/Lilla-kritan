@@ -17,6 +17,8 @@ const FPS: usize = 30;
 const GANG: f64 = 7.0;
 /// uttrycken efter gången, var och en UTTR sekunder
 const UTTR: f64 = 1.8;
+/// i närbilden vänder dinon huvudet mot kameran, så att båda ögonen syns
+const VANT: f64 = 0.22;
 const LANGD: f64 = GANG + 8. * UTTR + 0.6;
 const PAPPER: &str = "#F6EFE4";
 const KONTUR: u32 = 0xB23A62;
@@ -24,8 +26,11 @@ const KONTUR_TJOCK: f32 = 0.011;
 /// munnens bredd mot leendet i ansikte.json (Sanna 19/12: mindre mun)
 const MUN_STORLEK: f32 = 0.72;
 /// gångens takt: ett helt steg (båda benparen) på 0,9 s, 0,42 m per sekund
-const STEG: f64 = 0.9;
-const FART: f64 = 0.42;
+/// ett helt steg (båda benparen) på 1,1 s, benen svingar ±0,26 rad. Farten följer steget: en fot i stödfasen
+/// går bakåt 2·L·sin(SVING) på ett halvt steg (L ≈ 0,48, höft/axel till tå), så kroppen flyttas lika mycket framåt
+const STEG: f64 = 1.1;
+const SVING: f64 = 0.26;
+const FART: f64 = 4. * 0.48 * 0.257 / STEG;
 
 fn mjuk(x: f64) -> f64 { let x = x.clamp(0., 1.); x * x * (3. - 2. * x) }
 /// 0 → 1 mellan a och a + d, 1 → 0 mellan b och b + d
@@ -46,6 +51,9 @@ pub struct Dino {
     vila_y: f32,
     ben: HashMap<String, NodeId>,
     ogon: Vec<Punkt>,
+    nos: Vec<Punkt>,
+    /// tårna och deras höjd i vila (fötterna på marken)
+    tar: Vec<(NodeId, f32)>,
     kinder: Vec<Punkt>,
     prickar: Vec<Punkt>,
     mun: Vec<Vec3>,
@@ -66,7 +74,9 @@ impl Dino {
         // den riggade meshen: texturen olyst; skalet bredvid med samma skelett
         let (mid, parent) = farg.nodes().find(|(_, n)| matches!(&n.object, Object::Mesh(m) if m.skin.is_some())).map(|(id, n)| (id, n.parent())).expect("riggad mesh");
         let (geo, skin, map) = { let m = farg[mid].mesh_mut().unwrap(); (m.geometry.clone(), m.skin.clone(), m.material.map.clone()) };
-        { let m = farg[mid].mesh_mut().unwrap(); let mut mat = Material::unlit(Rgb::WHITE); mat.map = map; m.material = mat; m.cast_shadow = false; }
+        { let m = farg[mid].mesh_mut().unwrap(); let mut mat = Material::unlit(Rgb::WHITE);
+            // kritkorn, kritdrag och papperets tand inbakade i dinons egen textur (UV), så de följer kroppen
+            mat.map = Texture::decode(include_bytes!("../media/dino-tex-krita.png")).ok().map(std::sync::Arc::new).or(map); m.material = mat; m.cast_shadow = false; }
         let mut skal = Node::mesh(skal_geometri(&geo), Material::unlit(Rgb::hex(KONTUR)).side(Side::Back)).named("skal");
         if let Some(m) = skal.mesh_mut() { m.skin = skin; m.cast_shadow = false; m.receive_shadow = false; }
         let sid = match parent { Some(p) => farg.add_to(p, skal), None => farg.add(skal) };
@@ -77,16 +87,20 @@ impl Dino {
         mask.add(Node::light(Light::directional(Rgb::WHITE, 2.4, vec3(-2., 4., 3.))));
         mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
         let ben: HashMap<String, NodeId> = ["root", "hips", "chest", "neck1", "head", "frontLeg.L_01", "frontLwr.L", "frontLeg.R_01", "frontLwr.R",
-            "rearLeg.L_01", "rearHorselink.L", "rearLwr.R", "rearHorselink.R", "tail_01", "tail3", "tail4", "tail_04"]
+            "rearLeg.L_01", "rearHorselink.L", "rearLwr.R", "rearHorselink.R", "frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R", "tail_01", "tail3", "tail4", "tail_04"]
             .iter().filter_map(|n| inst.find(&farg, n).map(|id| (n.to_string(), id))).collect();
         let a: Value = serde_json::from_str(include_str!("../../ansikte.json")).expect("ansikte.json");
         let las = |k: &str| -> Vec<Punkt> { a[k].as_array().unwrap().iter().filter_map(|p| Some(Punkt {
             ben: inst.find(&farg, p["ben"].as_str()?)?, p: v3(&p["p"]), n: v3(&p["n"]), r: p["r"].as_f64().unwrap_or(1.) })).collect() };
         let (ogon, kinder, prickar) = (las("ogon"), las("kinder"), las("prickar"));
+        // näsborrarna: punkterna i ansikte.json ligger nästan på mittlinjen; flytta isär åt sidorna (huvudets x) så de blir två
+        let mut nos = las("nos");
+        if nos.len() == 2 { let c = (nos[0].p + nos[1].p) * 0.5; for (i, n) in nos.iter_mut().enumerate() { n.p = c + vec3(if i == 0 { -0.03 } else { 0.03 }, 0., 0.); } }
+        let tar: Vec<(NodeId, f32)> = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().filter_map(|n| inst.find(&farg, n)).map(|id| (id, farg.world_matrix(id).w_axis.y)).collect();
         let mun = a["mun"].as_array().unwrap().iter().map(v3).collect();
         let huvud = ben["head"];
         let s = a["skala"].as_f64().unwrap() / 1.9;
-        Self { farg, mask, rot: inst.root, vila_y, ben, ogon, kinder, prickar, mun, huvud, s, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) }
+        Self { farg, mask, rot: inst.root, vila_y, ben, ogon, nos, tar, kinder, prickar, mun, huvud, s, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) }
     }
 
     /// benens rotation i bildrutan (samma i färg- och maskscenen)
@@ -101,8 +115,8 @@ impl Dino {
             let ut = mjuk(t / 0.6) * (1. - mjuk((t - (GANG - 0.8)) / 0.6));   // börjar och slutar mjukt
             for (ovre, nedre, f) in [("frontLeg.L_01", "frontLwr.L", 0.), ("rearLwr.R", "rearHorselink.R", 0.), ("frontLeg.R_01", "frontLwr.R", 0.5), ("rearLeg.L_01", "rearHorselink.L", 0.5)] {
                 let ph = fas + f * std::f64::consts::TAU;
-                vrid(ovre, -0.34 * ut * ph.sin(), 0., 0.);
-                vrid(nedre, 0.4 * ut * ph.cos().max(0.), 0., 0.);
+                vrid(ovre, -SVING * ut * ph.sin(), 0., 0.);
+                vrid(nedre, 0.36 * ut * ph.cos().max(0.), 0., 0.);
             }
             let gaende = (t - 0.3).max(0.) * FART;
             pos.z = (-1.45 + gaende.min(FART * (GANG - 0.9))) as f32;
@@ -133,7 +147,7 @@ impl Dino {
             // huvudet: lyfts (glad), skakar av skratt, rycker bakåt (förvånad), lutar på sned (nyfiken), sjunker (ledsen, sömnig), nickar (pratar), lyfts i gäspningen
             let x = -0.14 * glad - 0.1 * skratt + 0.05 * skratt * (tau * 4.5 * u).sin() - 0.12 * forv + 0.06 * nyf + 0.07 * ledsen
                 + 0.06 * prat * (tau * 1.8 * u).sin() - 0.18 * gasp * gap + 0.3 * somn;
-            let y = -0.22 * (glad + skratt + forv + nyf + prat + gasp + ledsen).min(1.) - 0.12 * somn;
+            let y = -0.22 * (glad + skratt + forv + nyf + prat + gasp + ledsen).min(1.) - 0.12 * somn - VANT * mjuk(u / 0.6);
             let z = 0.1 * glad + 0.06 * skratt - 0.3 * nyf - 0.06 * ledsen - 0.08 * somn;
             vrid("neck1", 0.5 * x, 0.4 * y, 0.4 * z);
             vrid("head", 0.5 * x, 0.6 * y, 0.6 * z);
@@ -146,6 +160,9 @@ impl Dino {
         if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.016 * andas) as f32); }
         if let Some(&n) = self.ben.get("neck1") { sc[n].scale = Vec3::splat((1. / (1. + 0.016 * andas)) as f32); }
         sc[self.rot].position = pos;
+        // fötterna på marken: den lägsta tån (mot vilan) ska stå på marken, så kroppen sänks eller lyfts lika mycket
+        let lagst = self.tar.iter().map(|(id, y0)| sc.world_matrix(*id).w_axis.y - y0).fold(f32::MAX, f32::min);
+        if lagst.is_finite() { pos.y -= lagst; sc[self.rot].position = pos; }
         (pos, min)
     }
 
@@ -154,7 +171,7 @@ impl Dino {
             let z = pos.z * 0.6;
             Camera::perspective(30.).position(vec3(-5.4, 1.25, z + 0.9)).look_at(vec3(0., 1.0, z + 0.15)).clip(0.05, 60.)
         } else {
-            Camera::perspective(28.).position(vec3(-2.3, 1.55, pos.z + 2.6)).look_at(vec3(0., 1.08, pos.z + 0.35)).clip(0.05, 60.)
+            Camera::perspective(28.).position(vec3(-1.7, 1.55, pos.z + 3.0)).look_at(vec3(0., 1.08, pos.z + 0.35)).clip(0.05, 60.)
         }
     }
 }
@@ -189,7 +206,7 @@ impl Yta {
         let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
         let c = pr(p);
         let (a, b) = (pr(p + u * rx as f32), pr(p + v * ry as f32));
-        let synlig = n.dot(cam.position - p) > 0.;
+        let synlig = n.dot((cam.position - p).normalize()) > -0.22;   // lite bakom kanten syns också; ritas inom dinons form (mask)
         Yta { c, u: [a[0] - c[0], a[1] - c[1]], v: [b[0] - c[0], b[1] - c[1]], synlig }
     }
     fn pt(&self, x: f64, y: f64) -> [f64; 2] { [self.c[0] + x * self.u[0] + y * self.v[0], self.c[1] + x * self.u[1] + y * self.v[1]] }
@@ -217,6 +234,10 @@ impl Dino {
             if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill="#FF6E87" opacity={0.42 + 0.25 * min.glad} filter="url(#mjuk)" />)); }
         }
         // ögonen: svart oval med glans; glad = uppåtvänd båge; blink och sömnig trycker ihop ovalen nerifrån och upp
+        for k in &self.nos {
+            let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.014 * s, 0.009 * s);
+            if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill="#7A2440" opacity="0.85" />)); }
+        }
         for o in &self.ogon {
             let (p, n) = varld(o.ben, o.p, o.n);
             let y = Yta::ny(cam, p, n, 0.055 * s * min.stor, 0.068 * s * min.stor);
@@ -234,7 +255,11 @@ impl Dino {
             }
             // ledsen: ett ögonbryn som lutar nedåt mot sidan, inre änden högre
             if min.ledsen > 0.05 {
-                let (a, b) = (y.pt(-0.95, 1.05 - 0.05 * min.ledsen), y.pt(0.85, 1.05 + 0.55 * min.ledsen));
+                // inre änden = den som ligger närmast nosen i bild; den lyfts
+                let nos = self.nos.first().map(|k| { let (p, _) = varld(k.ben, k.p, k.n); cam.project(p, WIDTH as f32, HEIGHT as f32).map_or([0.; 2], |q| [q.x as f64, q.y as f64]) }).unwrap_or(y.c);
+                let (e1, e2) = (y.pt(-0.9, 1.05), y.pt(0.9, 1.05));
+                let inre = if (e1[0] - nos[0]).abs() < (e2[0] - nos[0]).abs() { -0.9 } else { 0.9 };
+                let (a, b) = (y.pt(-inre, 1.05 - 0.05 * min.ledsen), y.pt(inre, 1.05 + 0.55 * min.ledsen));
                 let w = ((y.v[0].powi(2) + y.v[1].powi(2)).sqrt() * 0.3).max(2.);
                 let d = format!("M{:.1},{:.1} L{:.1},{:.1}", a[0], a[1], b[0], b[1]);
                 ut.push(fframes::svgr!(<path d={d} fill="none" stroke="#1D1416" stroke-width={w} stroke-linecap="round" opacity={min.ledsen.min(1.)} />));
@@ -305,13 +330,20 @@ impl Video for Dino {
         let cam = self.kamera(t, pos);
         let (bf, bm) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam));
         let ansikte = self.ansikte(&f, &cam, min);
-        let (Some(ang), Some(papper)) = (ctx.get_image("ang.jpg"), ctx.get_image("papper.png")) else { return Svgr::empty() };
+        let Some(ang) = ctx.get_image("ang.jpg") else { return Svgr::empty() };
         // närbilden: ängen förstorad och mjukare, som om kameran gått nära
         let (bs, bblur) = if t < GANG { (1., 0.) } else { (1.45, 2.5) };
         let btr = format!("translate(960 640) scale({bs}) translate(-960 -640)");
         // golvskuggan under dinon
         let sk = cam.project(vec3(pos.x, 0., pos.z), WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
         let skr = cam.pixel_size(vec3(pos.x, 0., pos.z), 1.0, HEIGHT as f32) as f64;
+        // kontaktskuggor: mörkare och mindre ju närmare marken tån är
+        let fotskugga: Vec<Svgr<'a>> = self.tar.iter().filter_map(|(id, y0)| {
+            let w = f.world_matrix(*id).w_axis; let hojd = (w.y - y0).max(0.) as f64;
+            let q = cam.project(vec3(w.x, 0., w.z + 0.02), WIDTH as f32, HEIGHT as f32)?; let r = cam.pixel_size(vec3(w.x, 0., w.z), 1., HEIGHT as f32) as f64;
+            let o = 0.32 * (1. - hojd / 0.08).clamp(0., 1.);
+            Some(fframes::svgr!(<ellipse cx={q.x as f64} cy={q.y as f64} rx={0.11 * r} ry={0.03 * r} fill="#3E2A30" opacity={o} filter="url(#mjuk)" />))
+        }).collect();
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
             <defs>
                 <filter id="toon" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
@@ -327,27 +359,17 @@ impl Video for Dino {
                     <feComposite in="SourceGraphic" in2="halor" operator="in" />
                 </filter>
                 <filter id="suddig"><feGaussianBlur stdDeviation={bblur} /></filter>
-                <filter id="dinokorn" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="fint" />
-                    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.32" numOctaves="2" seed="5" result="drag" />
-                    <feColorMatrix in="fint" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.4  0 0 0 0 0.42  0.9 0 0 0 -0.32" result="fintA" />
-                    <feColorMatrix in="drag" type="matrix" values="0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.96  1.6 0 0 0 -0.9" result="dragA" />
-                    <feComposite in="fintA" in2="SourceAlpha" operator="in" result="f2" />
-                    <feComposite in="dragA" in2="SourceAlpha" operator="in" result="d2" />
-                    <feBlend in="f2" in2="SourceGraphic" mode="overlay" result="b1" />
-                    <feBlend in="d2" in2="b1" mode="soft-light" />
-                </filter>
                 <mask id="dinoform" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" /></mask>
                 <filter id="mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="5" /></filter>
-                <radialGradient id="skugga"><stop offset="0" stop-color="#5E2A35" stop-opacity="0.2" /><stop offset="1" stop-color="#5E2A35" stop-opacity="0" /></radialGradient>
+                <radialGradient id="skugga"><stop offset="0" stop-color="#5E2A35" stop-opacity="0.28" /><stop offset="1" stop-color="#5E2A35" stop-opacity="0" /></radialGradient>
             </defs>
             <rect width="1920" height="1080" fill={PAPPER} />
             <g filter="url(#suddig)"><image href={ang.href()} x="0" y="0" width="1920" height="1080" transform={btr} /></g>
             <ellipse cx={sk[0]} cy={sk[1]} rx={0.95 * skr} ry={0.16 * skr} fill="url(#skugga)" />
-            <image href={bf.href()} x="0" y="0" width="1920" height="1080" filter="url(#dinokorn)" />
+            {fotskugga}
+            <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
             <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
-            <g mask="url(#dinoform)" style="mix-blend-mode:overlay" opacity="0.4"><image href={papper.href()} x="0" y="-420" width="1920" height="1920" /></g>
-            {ansikte}
+            <g mask="url(#dinoform)">{ansikte}</g>
         </svg>)
     }
 }

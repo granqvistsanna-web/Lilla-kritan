@@ -80,7 +80,7 @@ const BEN = {}; dino.traverse(o => o.isBone && (BEN[o.name] = o));
 const VILA = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, b.quaternion.clone()]));
 function vrid(namn, x, y, z) { const b = BEN[namn]; if (!b) return; b.quaternion.copy(VILA[namn]).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z))); }
 // provpose: huvudet lutar och vrids mot kameran, halsen böjs, svansen svänger, ena framfoten lyfts
-const OGONEN = [], EXPORT = { ogon: [], kinder: [], prickar: [], mun: [] };
+const OGONEN = [], EXPORT = { ogon: [], kinder: [], prickar: [], mun: [], nos: [] };
 // punkt + normal i benets eget rum (samma som i glb:n, för fframes)
 function lokal(ben, p, n) { const lp = ben.worldToLocal(p.clone()), ln = n.clone().transformDirection(ben.matrixWorld.clone().invert()); return { ben: ben.name, p: lp.toArray().map(v => +v.toFixed(5)), n: ln.toArray().map(v => +v.toFixed(4)) }; }
 function posa(on) {
@@ -187,11 +187,13 @@ function dekaler(lista, tex, storlek) {
       const d = new THREE.Mesh(new THREE.CircleGeometry(1, 40), mat);
       d.scale.set(storlek[0] * r * st.y / 1.9, storlek[1] * r * st.y / 1.9, 1);
       d.position.copy(p).addScaledVector(nn, 0.005); d.lookAt(p.clone().add(nn)); scen.add(d);
-      if (ben) { (tex === KIND_TEX ? EXPORT.kinder : EXPORT.prickar).push({ ...lokal(ben, p, nn), r }); ben.attach(d); }
+      if (ben) { (tex === KIND_TEX ? EXPORT.kinder : tex === NOS_TEX ? EXPORT.nos : EXPORT.prickar).push({ ...lokal(ben, p, nn), r }); ben.attach(d); }
     }
   }
 }
 const KIND_TEX = rund('rgba(255,110,135,0.55)', 0.15);
+const NOS_TEX = rund('rgba(122,36,64,0.9)', 0.6);
+if (q.get('nos')) dekaler(JSON.parse(q.get('nos')), NOS_TEX, [0.016, 0.011]);
 if (q.get('kinder')) dekaler(JSON.parse(q.get('kinder')), KIND_TEX, [0.07, 0.05]);
 if (q.get('prickar')) dekaler(JSON.parse(q.get('prickar')), kritPrick('rgba(214,62,110,0.95)'), [0.045, 0.038]);
 // ?anim: 6 s prov i vy 1. Andning (bröstet), två blinkningar, huvudet lutar och vrids mot kameran och tillbaka, svansen svänger lugnt.
