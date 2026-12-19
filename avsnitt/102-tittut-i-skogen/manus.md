@@ -9,10 +9,10 @@ Grind 1 godkänd 2026-12-18. Byggt på skogsprovet `produktion/three-rum/skogen-
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ Sanna 2026-12-18 (*"Godkänn, spela in"*) | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | – Paraplyet finns (`rekvisita/paraply.md`, bokens version ur 078). Fågeln saknas (öppen fråga 1). Regnet och regnbågen görs i kod | [`bildlista.md`](bildlista.md) |
+| 2 · Rekvisita | ✅ Sanna 2026-12-19: fågeln är **gula fågeln** ur 087 (`rekvisita/fagel-gul.md`, *"Ja, gula fågeln"*). Paraplyet finns (`rekvisita/paraply.md`, bokens version ur 078). Regnet och regnbågen görs i kod | [`bildlista.md`](bildlista.md) |
 | 3 · Röst | ✅ Sanna 2026-12-19 (*"Rösten OK"*), också rad 12 och 18 som de är. Inspelad 2026-12-18: Eleven v4, Malin, hela manuset i **en** tagning (`tagning-1.mp3`, 54,6 s), delad i 29 filer. Whisper hör alla rader, inga filer börjar eller slutar mitt i ett ord. Att lyssna på: rad 12 hörs som *"Titta ut"*, rad 18 som *"parapriet"* (kan vara whisper) | `produktion/ljud-original/roster/tittut-i-skogen/tagning-1.mp3`, `assets/ljud/roster/tittut-i-skogen/`, [`ljud/provlyssna-102-rost.m4a`](ljud/provlyssna-102-rost.m4a) |
-| 4 · Ljud | – Allt finns i banken (se *Rader*) | |
-| 5 · Animatik | – | |
+| 4 · Ljud | ✅ 2026-12-19: alla effekter i *Rader* finns i banken, inget nytt behövs | |
+| 5 · Animatik | ⏳ 2026-12-19: 32 stillbilder i three.js i skogen ur skogsprovet (`storyboard/skog.js`), 2:24 utan prenumerera och outro, med Malins tagning, ljuden ur banken och skogssus. Lammet är v2-riggen med uttryck och pose per bild, fågeln är gula fågeln ur 087. Rad 13: lammet gömmer sig bakom det **stora** trädet (bara dess stam är bredare än lammet). **Väntar på Sannas granskning** | [`storyboard/storyboard.md`](storyboard/storyboard.md), [kontaktark](storyboard/kontaktark.jpg), `storyboard/animatik.mp4`, feedbacksidan #102 |
 | 6 · Scenen | – Byggs vidare ur skogsprovet | |
 
 ## Kort
@@ -20,7 +20,7 @@ Grind 1 godkänd 2026-12-18. Byggt på skogsprovet `produktion/three-rum/skogen-
 | | |
 |---|---|
 | **Titel** | Tittut i skogen |
-| **Figurer** | **lammet** (`lammet-ludde`, riggen i provet), **fågeln** (statist, liten, ett pip och en rörelse). Inga fler |
+| **Figurer** | **lammet** (`lammet-ludde`, riggen i provet), **fågeln** (statist, gula fågeln ur 087, liten, ett pip och en rörelse). Inga fler |
 | **Plats (1)** | **Skogen** ur provet: klubbträden, det stora trädet, det låga trädet, mossan, de röda svamparna |
 | **Kritan ritar (2)** | 1. **paraplyet** (finns: `rekvisita/paraply.md`, bokens version ur 078). 2. **regnbågen** över skogen |
 | **Kärna** | Lammet leker tittut bakom träden. En liten fågel vill vara med, och de turas om att gömma sig. Det börjar regna. Lammet har inget att vara under, så kritan ritar ett paraply. Lammet delar paraplyet med fågeln. Regnet slutar och kritan ritar en regnbåge. |
@@ -125,7 +125,7 @@ Sedan prenumerera-kortet och outrot.
 
 ## Öppna frågor
 
-1. **Fågeln:** det finns ingen skogsfågel än. `rekvisita/fagel-orange-v2.md` är en mås och `fagel-gul.md` finns. En liten orange-röd skogsfågel vore en varm klick mot det gröna (utgångsläget), men ny rekvisita gör vi tillsammans.
+1. ~~**Fågeln**~~ Löst 2026-12-19: gula fågeln ur 087.
 2. **Svamparna:** fågeln sitter på provets röda svamp. Ingen äter av dem och ingen säger vad de heter.
 3. **Längd:** ca 30 repliker med pauser, räknat som 101 ungefär 3–3,5 min. Det kan bli en Kritans bok-längd (4 min) med fler reaktionsslag.
 4. **Regnet i provets värld:** droppar och regnbåge finns inte i skogsscenen än. Regnet glest och långsamt (som 064:s snö), regnbågen kan låna färgerna från `kritovergang` regnbåge.
