@@ -17,7 +17,7 @@
 const HULL = {"kropp":[[457,429],[592,250],[769,354],[856,437],[875,498],[874,523],[868,540],[846,564],[824,580],[813,587],[780,600],[753,607],[734,611],[708,614],[651,615],[627,613],[592,607],[555,595],[540,587],[518,573],[497,553],[477,525],[469,507],[464,490],[458,456]],"huvud":[[591,131],[610,198],[611,211],[589,287],[531,308],[501,315],[477,316],[441,314],[421,311],[391,301],[373,291],[363,282],[350,265],[345,254],[341,234],[342,218],[346,205],[390,145],[405,127],[410,123],[426,112],[443,105],[524,79],[539,86]],"svans":[[476,523],[578,393],[579,392],[627,362],[693,343],[699,344],[767,360],[994,441],[1002,448],[1002,459],[998,470],[992,480],[987,488],[977,501],[962,516],[943,533],[938,537],[913,553],[899,560],[873,570],[859,575],[856,576],[754,603],[726,610],[721,611],[710,613],[701,614],[685,615],[656,615],[638,614],[626,613],[607,610],[601,609],[597,608],[579,603],[564,598],[543,589],[537,586],[531,582],[512,568],[500,556],[494,549],[487,540]],"ben-bort-fram":[[487,634],[492,529],[496,514],[497,512],[500,507],[507,498],[512,495],[522,490],[527,488],[534,488],[539,489],[548,491],[554,495],[559,499],[564,504],[572,519],[574,523],[576,531],[577,537],[577,563],[568,622],[565,639],[562,645],[559,650],[557,651],[550,654],[544,656],[533,657],[519,657],[509,656],[501,654],[493,649],[492,648],[490,644],[488,639]],"ben-nara-fram":[[572,652],[573,546],[574,535],[578,523],[582,515],[591,506],[603,500],[611,498],[618,498],[631,500],[634,501],[639,504],[652,517],[657,527],[660,537],[662,554],[663,570],[663,612],[662,623],[661,631],[659,645],[656,655],[652,662],[649,667],[644,670],[636,673],[621,676],[600,676],[587,673],[581,670],[576,666],[575,665],[573,660],[572,655]],"ben-nara-bak":[[735,579],[735,558],[737,541],[738,537],[741,529],[745,519],[761,498],[763,496],[775,488],[779,486],[792,483],[799,483],[805,484],[821,493],[828,500],[831,504],[834,510],[836,515],[838,521],[839,529],[840,539],[833,635],[832,642],[829,650],[827,655],[824,658],[810,665],[803,667],[793,669],[772,669],[755,664],[753,663],[747,658],[745,650]]};
 const HALSKANT = [[250,459,595],[260,460,600],[270,460,601],[280,461,597],[290,462,585],[300,462,576],[310,462,585],[320,463,588],[330,463,586],[340,462,578],[350,462,572],[360,462,589],[370,462,591],[380,461,589],[390,460,605],[400,459,605],[410,458,605]];
 const MAGE = [[457,436],[465,490],[473,511],[481,525],[489,537],[497,547],[505,555],[513,562],[521,569],[529,575],[537,579],[545,584],[553,588],[561,591],[569,594],[577,596],[585,599],[593,601],[601,603],[609,604],[617,606],[625,607],[633,607],[641,608],[649,608],[657,609],[665,609],[673,609],[681,609],[689,609],[697,609],[705,608],[713,607],[721,607],[729,606],[737,604],[745,603],[753,601],[761,599],[769,597],[777,595],[785,592],[793,589],[801,586],[809,582],[817,578],[825,574],[833,569],[841,564],[849,557],[857,549],[865,539],[873,522]];   // kroppens underkant (6 px in), för benens klippning
-const PI = Math.PI, rad = d => d * PI / 180, W = 1344, H = 756;
+const PI = Math.PI, rad = d => d * PI / 180, W = 1344, H = 756, TAK = 400;
 const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ss = (a, b, t) => { t = kl((t - a) / (b - a)); return t * t * (3 - 2 * t); };
 const puls = (t, a, b, in_ = 0.35, ut = 0.35) => ss(a, a + in_, t) * (1 - ss(b - ut, b, t));
@@ -28,6 +28,8 @@ const BEN = {
   NF: { lager: 'ben-nara-fram', v: [617, 560], len: 115, fas: 0.0, mark: 676 },
   NB: { lager: 'ben-nara-bak', v: [787, 560], len: 108, fas: 0.5, mark: 669 } };
 const KMIN = -60, KMAX = 100;   // KMAX: helt gömt (klippningen under magen tar det som skulle sticka upp över ryggen)   // hur långt ett ben kan glida ner (toppen syns aldrig under magen) och upp (helt gömt)
+// sittande lår (kroppens bild): mitt, radier, vinkel; fotTopp = där foten skärs i benlagret (under låret)
+const LAR0 = { x: 800, y: 518, rx: 80, ry: 62, v: -24, bage: [125, 350], yta: [752, 495, 80, 120], fot: { fram: 140, bak: 0, h: 50 } };
 // svansens synliga del (bakom BAKOM-linjen); den gömda roten under magen får inte lyfta figuren ur marken
 // svansen skjuts in lite under kroppens bakkant: lagrets underkant tonar ut precis vid magen, så annars syns en glipa utan kontur
 const SVANSIN = [-6, -10];
@@ -85,7 +87,7 @@ const POSER = {
   // reser sig på bakbenen: kroppen vrids bakåt kring bakhöften, bakbenen står lodrätt, frambenen hänger fritt, svansen stöder
   tvaBen: L({ rot: 34, pivX: 790, pivY: 575, svans: -8, hals: -12, huvud: -4, pNF: 0, pBF: 0, aNF: 40, aBF: 48, kNF: -45, kBF: -40 }),
   // sitter: baken på marken, närmre bakbenet vikt framåt ovanpå kroppen (låret på sidan, tårna fram under magen), frambenen raka, svansen längs marken
-  sitta: L({ rot: 21, pivX: 800, pivY: 600, y: 90, svans: -6, hals: -4, huvud: 2, pNB: 0, pBB: 0, kNB: 60, kBB: KMAX, aNB: 75, aBB: -10, vik: 1 }),
+  sitta: L({ rot: 21, pivX: 800, pivY: 600, y: 90, svans: -6, hals: -4, huvud: 2, pBB: 0, pNB: 0, kNB: KMAX, kBB: KMAX, aNB: -10, aBB: -10, aNF: 14, aBF: 16, vik: 1 }),
   // hukar: kroppen ner, alla ben vikta, halsen framåt och ner, ögonen kikar åt sidan
   huka: L({ y: 48, rot: -3, hals: 38, huvud: -4, titt: -4, tittY: -3 }),
   // ligger och sover: magen på marken, bakbenen och det bortre frambenet gömda under, det närmre frambenet utsträckt framåt på marken
@@ -129,11 +131,11 @@ const RORELSER = {
   gomma: t => { const k = ss(0, 0.8, t), s = blanda(POSER.sta, POSER.huka, k); 
     s.titt = k * (t < 1.3 ? -5 : t < 2.1 ? -5 + 10 * ss(1.3, 1.6, t) : 5 - 10 * ss(2.1, 2.4, t)); s.tittY = -3 * k; s.sjunk = andas(t);
     s.blund = blink(t, [1.0, 2.7]); s.uttryck = 'radd'; return s; },
-  sitta: t => { const k = ss(0, 1.2, t); const s = blanda(POSER.sta, POSER.sitta, k); s.vik = ss(0.33, 0.41, k); s.sjunk = 1.5 * andas(t); s.svans += svansVift(t);
+  sitta: t => { const k = ss(0, 1.2, t); const s = blanda(POSER.sta, POSER.sitta, k); s.vik = ss(0.35, 0.9, k); s.sjunk = 1.5 * andas(t); s.svans += svansVift(t);
     s.blund = blink(t, [2.3]); s.uttryck = 'kawaii'; return s; },
   // sova: lägger sig (0–1,6), blundar (1,2–1,8), andas lugnt (ett andetag var 4:e s). Sovande figurer ligger alltid (LK).
   sova: t => { const k = ss(0, 1.6, t), and = (1 - Math.cos(2 * PI * Math.max(0, t - 1.6) / 4)) / 2;
-    const s = blanda(POSER.sitta, POSER.ligga, k); s.vik = 1 - ss(0.5, 0.54, k); s.blund = ss(1.0, 1.7, t); s.sjunk = 3 * and; s.huvud += 2 * and; return s; } };
+    const s = blanda(POSER.sitta, POSER.ligga, k); s.vik = 1 - ss(0.05, 0.45, k); s.blund = ss(1.0, 1.7, t); s.sjunk = 3 * and; s.huvud += 2 * and; return s; } };
 const pose = (namn, t = 0) => RORELSER[namn] ? RORELSER[namn](t) : POSER[namn];
 
 // ---- ritning ----
@@ -163,7 +165,8 @@ async function ladda(mapp = '') {
   const B = {};
   for (const n of ['kropp', 'huvud', 'svans', 'ben-bort-fram', 'ben-nara-bak', 'ben-nara-fram']) B[n] = await img(mapp + n + '.png');
   const F = document.createElement('canvas'), R = document.createElement('canvas'), Mk = document.createElement('canvas');
-  for (const c of [F, R, Mk]) { c.width = W; c.height = H; }
+  for (const c of [F, R, Mk]) { c.width = W; c.height = H + TAK; }   // TAK px luft ovanför bilden: ett hopp klipps inte i buffertarna
+  const PM = new DOMMatrix([1, 0, 0, 1, 0, TAK]), T = m => PM.multiply(m);
   // geometri: alla matriser, benens glidning och lyftet ur marken
   function geometri(st) {
     const bage = halsBage(st.hals, st.halsForm, st.halsKort);
@@ -231,7 +234,7 @@ async function ladda(mapp = '') {
   const SKUGGA = 'rgba(120,35,55,0.32)';
   function lagg(f, st, g, skugga) {   // alla lager bakifrån; skugga = mjuk skugga från varje lager på lagren under
     const sk = on => { f.shadowColor = on && skugga ? SKUGGA : 'transparent'; f.shadowBlur = 9; f.shadowOffsetX = -2; f.shadowOffsetY = 3; };
-    const med = (m, fn, klipp) => { f.save(); if (klipp) { f.setTransform(g.Mb); f.clip(klipp); } f.setTransform(m); fn(); f.restore(); };
+    const med = (m, fn, klipp) => { f.save(); if (klipp) { f.setTransform(T(g.Mb)); f.clip(klipp); } f.setTransform(T(m)); fn(); f.restore(); };
     sk(false); med(g.Ms, () => f.drawImage(B.svans, 0, 0), BAKOM);
     const benR = (k, bild) => med(g.ben[k].m, () => { f.clip(benKlipp(g.ben[k].k)); f.drawImage(B[bild], 0, 0); });
     benR('BF', 'ben-bort-fram');
@@ -239,33 +242,56 @@ async function ladda(mapp = '') {
       f.clip(benKlipp(g.ben.BB.k / k.s, k)); f.filter = 'brightness(0.86) saturate(1.05)'; f.drawImage(B[k.bild], 0, 0); f.filter = 'none'; });
     sk(true); benR('NF', 'ben-nara-fram'); benR('NB', 'ben-nara-bak');
     // kroppen utan halsen ovanför basen
-    med(g.Mb, () => { const p = new Path2D(); p.rect(0, 0, W, H); p.rect(HALS.x0, 0, HALS.kx - HALS.x0, HALS.klipp); f.clip(p, 'evenodd'); f.drawImage(B.kropp, 0, 0); });
+    med(g.Mb, () => { const p = new Path2D(); p.rect(-W, -H - TAK, 3 * W, 3 * H + TAK); p.rect(HALS.x0, 0, HALS.kx - HALS.x0, HALS.klipp); f.clip(p, 'evenodd'); f.drawImage(B.kropp, 0, 0); });
     // halsens remsor (överlappar 3 px så att inga glipor syns i böjen), ingen skugga mellan remsorna
     sk(false);
     for (const r of g.bage) { if (r.y0 < HALS.topp + st.halsKort) break; 
       med(g.Mb.multiply(M().translate(r.x, r.y).rotate(-r.th * 180 / PI).translate(-HALS.sx, -r.y0)), () =>
         f.drawImage(B.kropp, HALS.x0, r.y0 - HALS.steg - 1.5, HALS.x1 - HALS.x0, HALS.steg + 5 + (r.y0 === HALS.bas ? 3 : 0), HALS.x0, r.y0 - HALS.steg - 1.5, HALS.x1 - HALS.x0, HALS.steg + 5 + (r.y0 === HALS.bas ? 3 : 0))); }
     // vikt bakben (st.vik 0–1): närmre bakbenet läggs ovanpå kroppen utan magklippning, benets runda topp blir låret
-    if (st.vik > 0.01) { sk(true); f.save(); f.globalAlpha = Math.min(1, st.vik); f.setTransform(g.ben.NB.m); f.drawImage(B['ben-nara-bak'], 0, 0); f.restore(); }
+    // sittande bakben (st.vik 0–1), helt i kod: låret (rund ellips på baken, följer kroppens vinkel) och foten (avlång, platt på marken
+    // framför låret, tårna framåt) blir en form med en ytterkontur, fylld med benlagrets målade yta, och kräm-tånaglar som på de målade fötterna.
+    if (st.vik > 0.01) { f.save(); f.globalAlpha = Math.min(1, st.vik * 5); f.setTransform(PM);   // låret växer fram ur baken och foten glider fram, i stället för att tonas in
+      const vk = st.vik, LAR = { ...LAR0, rx: LAR0.rx * (0.5 + 0.5 * vk), ry: LAR0.ry * (0.5 + 0.5 * vk), fot: { ...LAR0.fot, fram: LAR0.fot.fram * (0.35 + 0.65 * vk), h: LAR0.fot.h * (0.6 + 0.4 * vk) } };
+      const [lx, ly] = pt(g.Mb, LAR.x, LAR.y), [ax, ay] = pt(g.Mb, 0, 0), [bx, by] = pt(g.Mb, 1, 0), kv = Math.atan2(by - ay, bx - ax) + rad(LAR.v);
+      const mark = BEN.NB.mark, F = LAR.fot, fx0 = lx - F.fram, fx1 = lx + F.bak, fy0 = mark - F.h;
+      const lar = new Path2D(); lar.ellipse(lx, ly, LAR.rx, LAR.ry, kv, 0, 2 * PI);
+      const fot = new Path2D(); fot.roundRect(fx0, fy0, fx1 - fx0, F.h, [F.h * 0.55, 8, 4, F.h * 0.5]);
+      const ytt = new Path2D(); ytt.addPath(fot); ytt.addPath(lar);
+      sk(true); f.fillStyle = 'rgb(240,134,150)'; f.fill(fot); f.fill(lar); sk(false);
+      f.strokeStyle = 'rgb(155,63,84)'; f.lineJoin = 'round'; f.lineCap = 'round'; f.lineWidth = 8; f.stroke(fot); f.stroke(lar);   // ytterkontur 4 px
+      for (const p of [fot, lar]) { f.save(); f.clip(p); const [sx, sy, sw, sh] = LAR.yta;
+        f.drawImage(B['ben-nara-bak'], sx, sy, sw, sh, lx - LAR.rx - F.fram, ly - LAR.ry, 2 * LAR.rx + F.fram + F.bak, mark - ly + LAR.ry); f.restore(); }
+      // foten under låret: mjuk skugga där låret ligger på foten, och tånaglarna längst fram nertill
+      f.save(); f.clip(fot); f.fillStyle = 'rgba(150,50,75,0.18)'; f.beginPath(); f.ellipse(lx, ly, LAR.rx + 8, LAR.ry + 8, kv, 0, 2 * PI); f.fill(); f.restore();
+      f.fillStyle = 'rgb(250,226,208)'; f.strokeStyle = 'rgb(155,63,84)'; f.lineWidth = 2.2;
+      for (let n = 0; n < 3; n++) { const tx = fx0 + 15 + n * 18; f.beginPath(); f.ellipse(tx, mark - 3, 8.5, 11, 0, PI, 2 * PI); f.closePath(); f.fill(); f.stroke(); }
+      // låret ovanpå foten: fyll igen och rita lårets kontur (bara framkant och ovansida syns mot foten och kroppen)
+      f.save(); f.clip(lar); f.drawImage(B['ben-nara-bak'], ...LAR.yta, lx - LAR.rx, ly - LAR.ry, 2 * LAR.rx, 2 * LAR.ry);
+      const gr = f.createRadialGradient(lx - LAR.rx * 0.3, ly - LAR.ry * 0.4, 6, lx, ly, LAR.rx * 1.1);
+      gr.addColorStop(0, 'rgba(255,190,200,0.35)'); gr.addColorStop(0.6, 'rgba(255,190,200,0)'); gr.addColorStop(0.85, 'rgba(150,50,75,0)'); gr.addColorStop(1, 'rgba(150,50,75,0.22)');
+      f.fillStyle = gr; f.fill(lar); f.restore();
+      f.lineWidth = 4; f.beginPath(); f.ellipse(lx, ly, LAR.rx, LAR.ry, kv, rad(LAR.bage[0]), rad(LAR.bage[1])); f.stroke();
+      f.restore(); }
     sk(true); med(g.Mh, () => { f.drawImage(B.huvud, 0, 0); sk(false); ansikte(f, st); });
     sk(false);
   }
   function rita(ctx, st, opt = {}) {
     st = { ...NOLL, ...st, t: st.t ?? opt.t ?? 0 }; const g = geometri(st);   // opt.t = tid för tårar, stjärnögon och darr
     const f = F.getContext('2d'), m = Mk.getContext('2d');
-    f.setTransform(1, 0, 0, 1, 0, 0); m.setTransform(1, 0, 0, 1, 0, 0); f.clearRect(0, 0, W, H); m.clearRect(0, 0, W, H);
+    f.setTransform(1, 0, 0, 1, 0, 0); m.setTransform(1, 0, 0, 1, 0, 0); f.clearRect(0, 0, W, H + TAK); m.clearRect(0, 0, W, H + TAK);
     lagg(f, st, g, true); lagg(m, st, g, false);
     f.setTransform(1, 0, 0, 1, 0, 0); f.globalCompositeOperation = 'destination-in'; f.drawImage(Mk, 0, 0); f.globalCompositeOperation = 'source-over';
-    const r = R.getContext('2d'); r.clearRect(0, 0, W, H); r.globalCompositeOperation = 'source-over';
+    const r = R.getContext('2d'); r.clearRect(0, 0, W, H + TAK); r.globalCompositeOperation = 'source-over';
     for (let a = 0; a < 360; a += 15) r.drawImage(Mk, 8 * Math.cos(rad(a)), 8 * Math.sin(rad(a)));
-    r.globalCompositeOperation = 'source-in'; r.fillStyle = '#fcfbf7'; r.fillRect(0, 0, W, H); r.globalCompositeOperation = 'source-over';
+    r.globalCompositeOperation = 'source-in'; r.fillStyle = '#fcfbf7'; r.fillRect(0, 0, W, H + TAK); r.globalCompositeOperation = 'source-over';
     // markskugga under figuren: följer kroppens mitt, mindre och ljusare i luften
     const [kx] = pt(g.M0, 660, 600);
     const luft = kl(st.lyft / 120);
     ctx.save(); if (opt.filter) ctx.filter = opt.filter;
     if (opt.markskugga !== false) { ctx.fillStyle = `rgba(60,90,50,${0.18 * (1 - 0.6 * luft)})`; ctx.beginPath(); ctx.ellipse(kx, 680, 240 * (1 - 0.35 * luft), 12, 0, 0, 2 * PI); ctx.fill(); }
-    ctx.shadowColor = 'rgba(40,60,30,0.22)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6; ctx.drawImage(R, 0, 0); ctx.shadowColor = 'transparent';
-    ctx.drawImage(F, 0, 0); ctx.restore();
+    ctx.shadowColor = 'rgba(40,60,30,0.22)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6; ctx.drawImage(R, 0, -TAK); ctx.shadowColor = 'transparent';
+    ctx.drawImage(F, 0, -TAK); ctx.restore();
     const mun = pt(g.Mh, ...MUNP), [ax, ay] = pt(g.Mh, 0, 0), [bx, by] = pt(g.Mh, 1, 0);
     return { mun, munVinkel: Math.atan2(by - ay, bx - ax), kropp: kx, g };
   }
