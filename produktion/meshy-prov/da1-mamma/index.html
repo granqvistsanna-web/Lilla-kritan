@@ -35,12 +35,18 @@ steg.minFilter = steg.magFilter = THREE.NearestFilter; steg.needsUpdate = true;
 
 const KONTUR = new THREE.Color('#5e3a86'), TJOCK = 0.011;
 function konturMaterial() {
+  // ?konturdjup (m, standard 0,03): skalet skjuts bort från kameran längs synlinjen. Bilden av det blir densamma, bara djupet ökar,
+  // så veck där skalet sticker igenom huden (höften och axeln i gången) hamnar bakom kroppen, medan konturen runt siluetten blir kvar
+  const KD = +(q.get('konturdjup') ?? 0.03);
   const m = new THREE.MeshBasicMaterial({ color: KONTUR, side: THREE.BackSide });
+  if (q.has('utankontur')) m.visible = false;
   m.onBeforeCompile = s => {
     s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `
       vec3 transformed = position;
       float k = 0.75 + 0.25 * sin(position.x * 37.0 + position.y * 23.0) * sin(position.z * 31.0 - position.y * 17.0);   // lite ojämn kritlinje
       transformed += normal * ${TJOCK.toFixed(4)} * k;`);
+    s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      mvPosition.xyz *= 1.0 + ${KD.toFixed(4)} / length(mvPosition.xyz); gl_Position = projectionMatrix * mvPosition;`);
   };
   return m;
 }
@@ -269,6 +275,9 @@ function fotter(t) {
   }
 }
 const kamGang = (() => { const zc = Z0 + 0.5 * FART * (GL - 0.9); return { pos: [-5.6, 1.15, zc + 1.0], mal: [0, 0.55, zc + 0.2] }; })();
+// en mjuk skugga under varje fot i gången, svagare ju högre foten lyfts (som dinons fframes)
+const FOTSKUGGOR = GANG ? BENEN.map(() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.16), new THREE.MeshBasicMaterial({ map: skugga.material.map, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; scen.add(m); return m; }) : [];
 function gang(t) {
   for (const n in BEN) { BEN[n].quaternion.copy(VILA[n]); BEN[n].scale.set(1, 1, 1); }
   const fas = 2 * Math.PI * t / STEG, ut = mjuk(t / 0.6) * (1 - mjuk((t - (GL - 0.8)) / 0.6));
@@ -291,15 +300,27 @@ function gang(t) {
   for (let varv = 0; varv < 2; varv++) {
     fotter(t); hel.updateMatrixWorld(true);
     hel.position.y -= Math.min(...BENEN.map(([, , , ta]) => VARLD(BEN[ta]).y - VILA_Y[ta]));
-  } skugga.position.set(hel.position.x, 0.002, hel.position.z);
+  }
+  hel.updateMatrixWorld(true);
+  BENEN.forEach(([, , , ta], i) => { const v = VARLD(BEN[ta]), lyft = Math.max(0, v.y - VILA_Y[ta]);
+    FOTSKUGGOR[i].position.set(v.x, 0.003, v.z - 0.02); FOTSKUGGOR[i].material.opacity = 0.9 * Math.max(0, 1 - lyft / 0.05); }); skugga.position.set(hel.position.x, 0.002, hel.position.z);
   kam.position.set(...kamGang.pos); kam.lookAt(...kamGang.mal); kam.updateMatrixWorld();
 }
 // ?klipp=mamma-dog-walk.glb: Meshys Dog-Walk (action 1107) på den lagade riggen. Bara klippets rotationer och höftens gungning tas med:
 // klippet är gjort för Meshys rigg med lederna mitt i kroppen, och dess skal-spår kan få fötterna att växa. ?takt=0.6 saktar ned det (0,67 s per varv),
 // kroppen flyttas framåt lika fort som den stående foten går bakåt (?fart, mätt med ?fotkoll), kameran står still, line boil.
-const KLIPP = q.get('klipp'), TAKT = +(q.get('takt') || 0.6), KFART = +(q.get('fart') || 0), KL = 7.0;
-let mixer = null;
-if (KLIPP) {
+// ?hund: samma hundgång bakad med bake-gang.py (hundens medelhållning borttagen, som dinon, Sanna 19/12). En cykel tar HUND_TID s,
+// kroppen går KFART/s (mätt med ?hund&fotkoll&fart=0 så att de stående fötterna inte glider), samma sträcka som den egna gången,
+// sedan står hon still och tittar och nickar. Ingen line boil.
+const HUND = q.has('hund'), HUND_TID = +(q.get('tid') || 1.3), HUND_FART = 0.5;
+const KLIPP = q.get('klipp') || HUND, TAKT = +(q.get('takt') || 0.6), KL = 7.0;
+const KFART = q.has('fart') ? +q.get('fart') : HUND ? HUND_FART : 0;
+const HUND_FRAMME = 0.3 + FART * (GL - 0.9) / Math.max(KFART, 1e-6);
+let mixer = null, BAKAD = null;
+if (HUND) {
+  const g = await (await fetch('dog-walk.json')).json();
+  BAKAD = { n: g.ben.root_y.length, y: g.ben.root_y, spar: Object.entries(g.ben).filter(([k]) => k !== 'root_y' && BEN[k.replace(/\./g, '')]).map(([k, v]) => [BEN[k.replace(/\./g, '')], v.map(a => new THREE.Quaternion(...a))]) };
+} else if (KLIPP) {
   const klipp = (await new GLTFLoader().loadAsync(KLIPP)).animations[0];
   klipp.tracks = klipp.tracks.filter(t => q.has('hela') ? !t.name.endsWith('.scale') : t.name.endsWith('.quaternion') || t.name === 'hips.position');   // ?hela: klippets egen rigg (fil=mamma-dog-walk.glb), alla spår utom skalan
   mixer = new THREE.AnimationMixer(dino); mixer.clipAction(klipp).play();
@@ -308,7 +329,13 @@ const TAR = ['frontToeL', 'frontToeR', 'rearToeL', 'rearToeR'].filter(n => BEN[n
 const TA_VILA = Object.fromEntries(TAR.map(n => [n, VARLD(BEN[n]).y]));
 function klippGang(t) {
   for (const n in BEN) { BEN[n].quaternion.copy(VILA[n]); BEN[n].scale.set(1, 1, 1); BEN[n].position.copy(BENPOS[n]); }
-  mixer.setTime(t * TAKT);
+  let hundY = 0;
+  if (BAKAD) {   // bildrutorna blandas mjukt; gången tonas in i början och ut när hon är framme
+    const x = Math.max(t, 0) / HUND_TID * BAKAD.n, i = Math.floor(x) % BAKAD.n, k = (i + 1) % BAKAD.n, u = x % 1;
+    const ut = q.has('fotkoll') ? 1 : mjuk(t / 0.6) * (1 - mjuk((t - (HUND_FRAMME - 0.2)) / 0.6));
+    for (const [b, qs] of BAKAD.spar) b.quaternion.copy(new THREE.Quaternion().slerp(qs[i].clone().slerp(qs[k], u), ut));
+    hundY = (BAKAD.y[i] + (BAKAD.y[k] - BAKAD.y[i]) * u) * ut;
+  } else mixer.setTime(t * TAKT);
   const andas = Math.sin(2 * Math.PI * t / 2.6);
   if (BEN.chest) BEN.chest.scale.setScalar(1 + 0.016 * andas);
   for (const n of ['neck_01', 'clavicleL', 'clavicleR']) if (BEN[n]) BEN[n].scale.setScalar(1 / (1 + 0.016 * andas));   // huvudet och framfötterna växer inte med bröstet
@@ -318,7 +345,7 @@ function klippGang(t) {
   pa('neck1', 0, -0.55 * titt); pa(VRIDBEN, nick, -0.85 * titt);
   const blink = [2.2, 5.4].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.08 ? 0.08 : Math.abs(t - b) < 0.15 ? 0.5 : 1), 1);
   OGONEN.forEach(d => blinka(d, blink));
-  hel.position.set(0, 0, Z0 + KFART * t);
+  hel.position.set(0, hundY, BAKAD ? Z0 + Math.min(Math.max(t - 0.3, 0) * KFART, FART * (GL - 0.9)) : Z0 + KFART * t);
   hel.updateMatrixWorld(true);
   hel.position.y -= Math.min(...TAR.map(n => VARLD(BEN[n]).y - TA_VILA[n]));   // den lägsta tån står på marken
   skugga.position.set(hel.position.x, 0.002, hel.position.z);
@@ -330,8 +357,8 @@ if (KLIPP && q.has('fotkoll')) {   // tårnas z och höjd i stället, utan att k
   console.error('TAR ' + JSON.stringify({ tar: TAR, rader }));
 }
 // line boil som i resten av serien: 2,5 px, ny brusbild 6 gånger/s (bara i gången)
-const BOIL = (GANG || KLIPP) && document.getElementById('boilbrus');
-if (GANG || KLIPP) r.domElement.style.filter = 'url(#boil)';
+const BOIL = (GANG || KLIPP) && !HUND && document.getElementById('boilbrus');
+if (BOIL) r.domElement.style.filter = 'url(#boil)';
 window.DURATION = KLIPP ? KL : GANG ? GL : ANIM ? 6 : 2;
 // ?benprov=0.5: benen svingas i skritt (vänster fram och höger bak framåt, de andra bakåt), för att se om magen följer med (lagad rigg mamma3-rigg.glb, 19/12)
 function benprov(v) {
@@ -354,7 +381,7 @@ if (GANG && q.has('fotkoll')) {
   }
   for (const g of Object.values(glid)) console.error('FOT', g.ta, 'glid x', (g.max[0] - g.min[0]).toFixed(4), 'z', (g.max[1] - g.min[1]).toFixed(4), 'över marken', g.ymax.toFixed(4));
 }
-window.seek = async t => { if (KLIPP) { klippGang(t); BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (GANG) { gang(t); BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (q.get('benprov')) { benprov(+q.get('benprov')); satt(t < 1 ? 0 : 1); r.render(scen, kam); return; }
+window.seek = async t => { if (KLIPP) { klippGang(t); if (BOIL) BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (GANG) { gang(t); BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (q.get('benprov')) { benprov(+q.get('benprov')); satt(t < 1 ? 0 : 1); r.render(scen, kam); return; }
  if (ANIM) { animera(t); satt(1); } else { posa(q.has('posa') && t >= 1); satt(t < 1 ? 0 : 1); } r.render(scen, kam); };
 window.ready = Promise.resolve();
 window.seek(+(q.get('t') || 1));

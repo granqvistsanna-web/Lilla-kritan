@@ -576,7 +576,7 @@ fn holje(mut p: Vec<[f64; 2]>) -> Vec<[f64; 2]> {
 const MAMMA_S: f32 = 2.95;
 /// var mamman står: x (djupet, bakom trädet) och z (till höger om stammen)
 /// i trädets djup (x), så att fötterna står på samma mark som stammen; till höger om stammen (z)
-const MAMMA_POS: [f32; 2] = [0.75, 4.75];
+const MAMMA_POS: [f32; 2] = [0.75, 5.7];
 /// vridning kring y: vänd mot trädet (−z) och lite mot kameran
 const MAMMA_VRID: f32 = -2.4;
 const MAMMA_KONTUR: u32 = 0x5E3A86;
@@ -932,13 +932,14 @@ impl Dino {
         let lu = ((t + 1.3) / MAMMA_NAPP).fract();
         let ryck = if lu > 0.18 { let s = (lu - 0.18) * MAMMA_NAPP; -0.04 * (TAU * 1.4 * s).cos() * (-2.2 * s).exp() } else { 0. };
         let lov = self.mamma.lov + vec3(0., ryck as f32, 0.);
+        // hon äter upp kvisten i slutet: löven krymper bort och skaftet dras upp i kronan, innan hon tittar ner på barnet
+        let kvar = 1. - mjuk((t - 26.6) / 0.6);
         let (q0, q1) = (pr(lov + vec3(0.1, 0.4, -0.3)), pr(lov));   // in i kronan åt stammen, inte över hennes ansikte
+        let q1 = [q0[0] + (q1[0] - q0[0]) * kvar, q0[1] + (q1[1] - q0[1]) * kvar];
         let kl = cam.pixel_size(lov, 1., HEIGHT as f32) as f64;
         let kvist = format!("M{} Q{} {}", pt(q0), pt([(q0[0] + q1[0]) / 2. - 0.04 * kl, (q0[1] + q1[1]) / 2.]), pt(q1));
         let mut blad: Vec<Svgr<'a>> = vec![fframes::svgr!(<path d={kvist} fill="none" stroke="#8E6A4F" stroke-width={0.03 * kl} stroke-linecap="round" />)];
-        // hon äter upp kvisten: löven krymper bort när sista tuggan tar slut, innan hon tittar på barnet
-        let kvar = 1. - mjuk((t - 26.6) / 0.6);
-        if kvar <= 0.01 { blad.truncate(1); }
+        if kvar <= 0.01 { blad.clear(); }
         for (du, dv, vr, st) in if kvar > 0.01 { vec![(-0.07, 0.02, -35., 1.0), (0.06, 0.05, 30., 0.9), (0.0, -0.05, 5., 1.1), (-0.03, 0.13, -60., 0.8), (0.05, 0.16, 55., 0.75)] } else { vec![] } {
             let st = st * kvar;
             let c = [q1[0] + du * kl, q1[1] - dv * kl];
@@ -952,7 +953,7 @@ impl Dino {
             {krona}
         </g>);
         // mammans kvist ritas framför henne (hon står framför trädet)
-        let blad = fframes::svgr!(<g filter="url(#korn)">{blad}</g>);
+        let blad = if blad.is_empty() { Svgr::empty() } else { fframes::svgr!(<g filter="url(#korn)">{blad}</g>) };
 
         // grenen från stammen till frukten; när frukten släpper fjädrar den upp
         let tips = self.frukt + vec3(0.02, FRUKT_R as f32 + 0.17, 0.05);
@@ -1106,8 +1107,19 @@ impl Video for Dino {
             let k = kr::ritfart((t - KR_T.rit[0]) / (KR_T.rit[1] - KR_T.rit[0]));
             let rb = kr::bana("sten", &self.sten_drag, self.sten_ruta, STEN_LINJE, k, t, 14.);
             if k > 0. && fyll < 1. { if let Some(h) = rb.html { krita.push(fframes::svgr!(<g opacity={kr::linje_opacitet(fyll)}>{h}</g>)); } }
-            let vanta = [self.sten_mitt[0] + 300., self.sten_mitt[1] - 330.];
-            if let Some(kf) = kr::krita_fas(t, &KR_T, rb.start, rb.spets, rb.slut, vanta) { krita.push(kr::krita_bild(ctx, kf.x, kf.y, kf.v, KRITA_S)); }
+            // väntar i himlen till vänster om kronan (ovanför stenen ligger mammans huvud); flyger ut uppe till höger men stiger först över hennes huvud
+            // och tar sedan av åt höger, så den aldrig går över henne (kritan_ritar flyger rakt mot hörnet)
+            let vanta = [self.sten_mitt[0] - 300., self.sten_mitt[1] - 520.];
+            if let Some(mut kf) = kr::krita_fas(t, &KR_T, rb.start, rb.spets, rb.slut, vanta) {
+                if t >= KR_T.ut[0] {
+                    let m = mjuk((t - KR_T.ut[0]) / (KR_T.ut[1] - KR_T.ut[0]));
+                    // väntplatsen med svajet, som krita_fas räknar den (den flyger rakt mot 2100, 60 därifrån)
+                    let sv = [(kf.x - 2100. * m) / (1. - m).max(1e-6), (kf.y - 60. * m) / (1. - m).max(1e-6)];
+                    kf.x = sv[0] + (2100. - sv[0]) * m.powf(1.8);
+                    kf.y = sv[1] + (40. - sv[1]) * mjuk((2.2 * m).min(1.));
+                }
+                krita.push(kr::krita_bild(ctx, kf.x, kf.y, kf.v, KRITA_S));
+            }
             if fyll > 0. { krita.push(kr::gnistor(self.sten_mitt[0], self.sten_mitt[1], self.sten_radie * 1.1, t - FYLL[0], 5, 44.)); }
         }
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">

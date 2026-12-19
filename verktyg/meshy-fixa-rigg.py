@@ -1,6 +1,6 @@
 # Användning: python3 verktyg/meshy-fixa-rigg.py in-rigg.glb ut-rigg.glb [hojd 0.2] [sida 0.12]  (Meshys fyrbenta rigg, se format/3d-dinor.md)
-# hojd och sida: hur långt huden går över från benet till kroppen, på höjden och åt sidan. Kortare ger veck där konturen syns
-# (mamman: 0,35 och 0,2, 19/12).
+# hojd och sida: hur långt huden går över från benet till kroppen, på höjden och åt sidan. Längre gav inga färre veck hos mamman
+# (19/12): vecken kom från konturskalet, som nu skjuts bakåt längs synlinjen i three.js-provet (da1-mamma/index.html, ?konturdjup).
 # Flyttar benens övre leder från kroppens mittlinje till benens topp och begränsar deras vikter till benet.
 import json,struct,sys,numpy as np
 src,dst=sys.argv[1],sys.argv[2]; HOJD=float(sys.argv[3]) if len(sys.argv)>3 else 0.2; SIDA=float(sys.argv[4]) if len(sys.argv)>4 else 0.12
