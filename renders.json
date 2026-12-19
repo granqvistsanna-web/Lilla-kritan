@@ -1,14 +1,6 @@
 {
- "at": 1797672035,
+ "at": 1797672070,
  "jobb": [
-  {
-   "text": "miniatyr-render.mjs",
-   "vad": "render",
-   "koad": 1797648986,
-   "start": 1797648986,
-   "slut": 1797648992,
-   "kod": 0
-  },
   {
    "text": "miniatyr-render.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "familj-render.mjs",
    "vad": "render",
    "koad": 1797672029,
-   "start": 1797672029
+   "start": 1797672029,
+   "slut": 1797672069,
+   "kod": 0
   },
   {
    "text": "avsnitt/101-var-ar-mamma/storyboard/bygg.mjs",
