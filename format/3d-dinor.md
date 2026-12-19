@@ -74,7 +74,9 @@ Kör `python3 verktyg/meshy-fixa-rigg.py x-rigg.glb x3-rigg.glb`. Skriptet flytt
 - **Titta och nicka:** mitt i gången vrids hals och huvud mot kameran (−0,55 och −0,85), dinon blir glad och nickar två gånger.
 - Huvudet vrids 0,12 mot kameran i närbilder.
 - **Kameran står still i gången** när bakgrunden är en stillbild. En kamera som följer dinon får fötterna att glida över gräset.
-- **Line boil** på hela dinolagret (färg, toonmask, ansikte): `feTurbulence` + `feDisplacementMap` 2,5 px, ny brusbild 6 gånger/s, som i resten av serien. Den döljer också små veck.
+- **Ingen line boil** på 3D-dinorna (Sanna 19/12): den fick munnen och konturen att darra. Undantag från seriens regel.
+- **Gången är Meshys färdiga hundgång** (Sanna 19/12, valdes före den egna IK-gången): `animate_model` med Dog-Walk (action 1107, 3 krediter) på Meshy-riggens task, sedan `meshy-gang/bake.py`, som bakar rotationerna per ben och bildruta och tar bort hundens medelhållning (rot, höft, bröst, hals, huvud, svans; benens rötter får tillbaka förfädernas medel så de står som förut). Spelas på den **lagade** riggen (mindre veck än på Meshys egen), 1,3 s per cykel, kroppen går 0,52/s så fötterna står still (fötterna trycker bakåt 0,8/s vid 0,85 s per cykel). Den går fortare än den egna gången, så den går samma sträcka och stannar tidigare; titt och nick sker stående. Den egna IK-gången finns kvar med `DINO_EGEN=1`.
+- **Munnen är en ren båge:** munpunkterna anpassas till u(1−u) plus en sned del mellan mungiporna, annars ger nätets ojämna punkter bulor. Bortre mungipan kortas med en mellanpunkt när huvudet vrids, inte en punkt i taget.
 
 ## 5. Kontroll
 
