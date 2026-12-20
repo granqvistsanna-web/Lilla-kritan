@@ -385,13 +385,15 @@ fn bas_punkt(px: f64, py: f64) -> Vec3 { Vec3::from(KAM_POS) + bas_riktning(px, 
 
 /// vägarna (manus 2, rad för rad). Raderna längs z: ‑13 vänster utanför bild … +13 höger; x är djupet (0 = främre raden)
 fn vagar() -> [Vag; 5] {
+    // FORSLAG=1 (punkt 8): triceratopsen 0,6 m åt vänster, så att trädets stam inte växer ur huvudet vid 160 s
+    let tri_flytt = if std::env::var_os("FORSLAG").is_some() { -0.6 } else { 0. };
     [
         // mamman leder familjen över ängen, tar några tunga steg (06b), går till kottepalmen, går vidare mot berget (08)
         Vag::ny(&[(4.0, 4.0, -9.5), (14.0, 3.8, 0.5), (r("06b") + 0.1, 3.8, 0.5), (r("06b") + 3.1, 3.6, 2.9), (r("08") + 0.3, 3.6, 2.9), (r("08") + 11.5, 3.9, 17.), (r("10") - 0.05, 3.9, 17.), (r("10"), 3.9, 60.)]),
         // triceratopsen: utom bild tills rad 17, gömd bakom ormbunkarna; kliver ut (19), går fram till dinon och puffar (25–26),
         // följer med till ängens kant (37)
-        Vag::ny(&[(0.0, 6.0, -40.), (r("17") - 0.05, 6.0, -40.), (r("17"), GOM.0, GOM.1), (r("19") + 0.0, GOM.0, GOM.1), (r("19") + 2.0, TRI_FRAM.0, TRI_FRAM.1),
-            (r("25") + 1.8, TRI_FRAM.0, TRI_FRAM.1), (r("25") + 4.8, TRI_PUFF.0, TRI_PUFF.1), (r("37") + 0.2, TRI_PUFF.0, TRI_PUFF.1), (r("37") + 3.4, TRI_KANT.0, TRI_KANT.1)])
+        Vag::ny(&[(0.0, 6.0, -40.), (r("17") - 0.05, 6.0, -40.), (r("17"), GOM.0, GOM.1), (r("19") + 0.0, GOM.0, GOM.1), (r("19") + 2.0, TRI_FRAM.0, TRI_FRAM.1 + tri_flytt),
+            (r("25") + 1.8, TRI_FRAM.0, TRI_FRAM.1 + tri_flytt), (r("25") + 4.8, TRI_PUFF.0, TRI_PUFF.1), (r("37") + 0.2, TRI_PUFF.0, TRI_PUFF.1), (r("37") + 3.4, TRI_KANT.0, TRI_KANT.1)])
             .vand(&[(r("17") + 0.02, -PI / 2.), (r("26") + 3.6, -2.1)]),
         // dinon sist i familjen, stannar (z −4,4: kameran stannar i målningen, granskningen 20/12); skuttar efter trollsländan (08). Akt 2: går mot berget (15), upp på den lilla stenen och ner (28–29),
         // upp på den stora (32), ner och längs fotspåren (37), in på stigen (41)
@@ -517,6 +519,7 @@ impl Prov {
                 let Some(m) = farg[g].mesh_mut() else { continue };
                 if behall.is_some() && behall != Some(g) { farg[g].visible = false; continue; }
                 let (geo, c) = (m.geometry.clone(), m.material.color);
+                let c = if std::env::var_os("FORSLAG").is_some() && sak.del.is_empty() && c.0.y > c.0.x { Rgb(c.0.lerp(vec3(0.36, 0.72, 0.42), 0.4)) } else { c };
                 let mut mat = Material::unlit(c); mat.map = Some(korn.clone()); m.material = mat; m.cast_shadow = false;
                 saker.push(g);
                 if sak.del.starts_with("sten") { let w = farg.world_matrix(g); stenyta.push(Hojd::ny(&geo.positions.iter().map(|v| w.transform_point3(*v)).collect::<Vec<_>>(), fran)); }
@@ -537,6 +540,12 @@ impl Prov {
             (include_bytes!("../modeller/ormbunke-3.png"), include_bytes!("../modeller/ormbunke-3-vit.png")),
             (include_bytes!("../modeller/ormbunke-4.png"), include_bytes!("../modeller/ormbunke-4-vit.png")),
         ];
+        // FORSLAG=1: förslagen ur granskningen 20/12 (punkt 7–8), inte godkända: korten med foten tonad in i marken (gras-mjuk.py)
+        // och olika höjd, ljusare trädkrona, triceratopsen ur stammens linje. Standardfilmen är oförändrad
+        let forslag = std::env::var_os("FORSLAG").is_some();
+        let mjuka: [&[u8]; 4] = [include_bytes!("../modeller/ormbunke-1-mjuk.png"), include_bytes!("../modeller/ormbunke-2-mjuk.png"),
+            include_bytes!("../modeller/ormbunke-3-mjuk.png"), include_bytes!("../modeller/ormbunke-4-mjuk.png")];
+        let bilder: Vec<(&[u8], &[u8])> = bilder.iter().zip(mjuka).map(|(&(a, b), m)| (if forslag { m } else { a }, b)).collect();
         let tex: Vec<(std::sync::Arc<Texture>, std::sync::Arc<Texture>)> = bilder.iter().map(|(a, b)| (std::sync::Arc::new(Texture::decode(a).expect("ormbunke")), std::sync::Arc::new(Texture::decode(b).expect("ormbunke vit")))).collect();
         let mut fro = 7u32;
         let mut slump = || { fro = fro.wrapping_mul(1664525).wrapping_add(1013904223); (fro >> 8) as f32 / 16777216. };
@@ -551,6 +560,7 @@ impl Prov {
                 let zk = z + rad as f32 * 0.42 + slump() * 0.2;
                 let hh = if zk > 3.3 { 2.0 + slump() * 0.25 } else if zk > -3.2 { 1.32 + slump() * 0.18 } else { 1.5 + slump() * 0.25 };
                 if zk + 0.36 * hh > 0.9 && zk - 0.36 * hh < 3.3 { continue; }
+                let hh = if forslag { hh * (0.8 + 0.4 * slump()) } else { hh };
                 platser.push((x, zk, hh, (slump() * 4.) as usize % 4));
             }
             z += 0.72 + slump() * 0.3;
