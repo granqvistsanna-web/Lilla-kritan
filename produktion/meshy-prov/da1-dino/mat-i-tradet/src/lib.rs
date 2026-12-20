@@ -302,7 +302,7 @@ impl Dino {
             (spar, hojd)
         };
         let ans = Ansikte { ogon: ogon.clone(), nos: nos.clone(), kinder: kinder.clone(), mun: mun.clone(), huvud, s,
-            mun_storlek: MUN_STORLEK, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "munhal", fransar: false, skugga: "#FA3C5C", skugg_mask: "dinoskugg" };
+            mun_storlek: MUN_STORLEK, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "munhal", fransar: false, skugga: "#D46389", skugg_mask: "dinoskugg" };
         let vm = |sc: &Scene, n: &str| sc.world_matrix(ben[n]).transform_point3(Vec3::ZERO);
         let bakta = (vm(&farg, "rearToe.L") + vm(&farg, "rearToe.R")) * 0.5 - vec3(0., vila_y, 0.);
         let mut d = Self { farg, mask: Scene::new(), rot: inst.root, vila_y, ben, huvud_vila, gang, bakta, ogon, nos, tar, bak_plant: [[f32::NAN; 3]; 2], kinder, prickar, mun, huvud, s,
@@ -953,7 +953,7 @@ struct Ansikte {
     mun_id: &'static str,
     /// tre ögonfransar vid ögats övre bakre kant (mamman)
     fransar: bool,
-    /// skuggan under ögonen: huden i skugga (samma ton, ca 20 % mörkare) och masken som tonar ut den innan huvudets kant
+    /// skuggan under ögonen: huden i skugga (samma ton, ca 20 % mörkare; mamman lite mättare enligt DA-1-specen, barnet undantag: ca 38 % mindre mättad mot en sval gråmauve, så den inte ser ut som en andra rodnad, Sanna 20/12) och masken som tonar ut den innan huvudets kant
     skugga: &'static str,
     skugg_mask: &'static str,
 }
