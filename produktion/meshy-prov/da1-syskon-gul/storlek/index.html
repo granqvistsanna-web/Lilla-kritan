@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>DA-1 storleksprov: hjälten, mamman och gula syskonet</title>
+<style>html, body { margin: 0; background: #f6efe4; overflow: hidden; } canvas { display: block; width: 100vw; height: 100vh; }</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<!-- Storleksprov 20/12: hjälten (skala 1), mamman (2,57 som i Mat i trädet) och gula syskonet (?s, standard 0,965 = hjältens höjd)
+     i rad på samma mark, från sidan (t = 0) och snett framifrån (t = 1). Utan 2D-ansikten; bara kroppar, toon och kontur. -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const q = new URLSearchParams(location.search);
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(innerWidth, innerHeight); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace; r.setClearColor(0xf6efe4);
+document.body.append(r.domElement);
+const scen = new THREE.Scene(), kam = new THREE.PerspectiveCamera(24, innerWidth / innerHeight, 0.1, 100);
+const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.set(-2, 4, 3); scen.add(sol);
+scen.add(new THREE.AmbientLight(0xffffff, 1.1));
+const steg = (() => { const d = new Uint8Array([150, 135, 150, 255, 205, 196, 210, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 3, 1); t.needsUpdate = true; return t; })();
+
+async function dino(fil, skala, kontur, z) {
+  const g = (await new GLTFLoader().loadAsync(fil)).scene, mesher = [];
+  g.traverse(o => o.isMesh && mesher.push(o));
+  for (const o of mesher) {
+    o.material = new THREE.MeshToonMaterial({ map: o.material.map, gradientMap: steg });
+    const s = new THREE.BufferGeometry(); s.setAttribute('position', o.geometry.attributes.position); s.setIndex(o.geometry.index);
+    for (const a of ['skinIndex', 'skinWeight']) if (o.geometry.attributes[a]) s.setAttribute(a, o.geometry.attributes[a]);
+    const slat = mergeVertices(s, 1e-4); slat.computeVertexNormals();
+    const m = new THREE.MeshBasicMaterial({ color: kontur, side: THREE.BackSide });
+    m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normal * ${(0.011 / skala).toFixed(4)};`); };
+    let skal; if (o.isSkinnedMesh) { skal = new THREE.SkinnedMesh(slat, m); skal.bind(o.skeleton, o.bindMatrix); } else skal = new THREE.Mesh(slat, m);
+    o.add(skal);
+  }
+  const h = new THREE.Group(); h.add(g); h.scale.setScalar(skala); scen.add(h); h.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(h, true);
+  h.position.set(-(b.min.x + b.max.x) / 2, -b.min.y, z - (b.min.z + b.max.z) / 2);
+  return new THREE.Box3().setFromObject(h, true);
+}
+// alla vända åt +z (framåt), i rad längs z: syskonet längst fram, hjälten, mamman bakom
+const S = +(q.get('s') || 0.965);
+const boxar = [
+  await dino('../syskon-gul3-rigg.glb', S, '#b5651d', 3.0),
+  await dino('../../da1-dino/dino3-rigg.glb', 1, '#B23A62', 0.85),
+  await dino('../../da1-mamma/mamma-lila-rigg.glb', 2.57, '#5e3a86', -2.6),
+];
+window.HOJDER = boxar.map(b => +(b.max.y - b.min.y).toFixed(3));
+console.error('HOJDER syskon, hjälte, mamma ' + JSON.stringify(window.HOJDER));
+// skugga under var och en
+for (const b of boxar) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ color: 0x6e4628, transparent: true, opacity: 0.12, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.scale.set((b.max.x - b.min.x) * 0.6, (b.max.z - b.min.z) * 0.5, 1); m.position.set((b.min.x + b.max.x) / 2, 0.002, (b.min.z + b.max.z) / 2); scen.add(m); }
+const VYER = [{ pos: [-16, 2.2, 0.4], mal: [0, 1.7, 0.4] }, { pos: [-11, 3.2, 9], mal: [0, 1.6, 0.4] }];
+window.DURATION = 2;
+window.seek = async t => { const v = VYER[t < 1 ? 0 : 1]; kam.position.set(...v.pos); kam.lookAt(...v.mal); r.render(scen, kam); };
+window.ready = Promise.resolve();
+window.seek(+(q.get('t') || 0));
+</script>
+</body>
+</html>
