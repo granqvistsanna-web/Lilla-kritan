@@ -1,11 +1,13 @@
 {
- "at": 1797750314,
+ "at": 1797750319,
  "jobb": [
   {
    "text": "produktion/meshy-prov/da1-dino/prov-rigg/svep.mjs",
    "vad": "render",
    "koad": 1797750068,
-   "start": 1797750068
+   "start": 1797750068,
+   "slut": 1797750319,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -14,14 +16,6 @@
    "start": 1797750188,
    "slut": 1797750204,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797750180,
-   "start": 1797750180,
-   "slut": 1797750182,
-   "kod": 1
   },
   {
    "text": "okänt jobb",
