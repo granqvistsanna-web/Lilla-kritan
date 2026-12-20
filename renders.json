@@ -1,14 +1,6 @@
 {
- "at": 1797784883,
+ "at": 1797784932,
  "jobb": [
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-5/scenprov.sh",
-   "vad": "render",
-   "koad": 1797780037,
-   "start": 1797780037,
-   "slut": 1797780045,
-   "kod": 0
-  },
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/scenprov.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-5/manus5.mjs",
    "vad": "render",
    "koad": 1797784881,
-   "start": 1797784881
+   "start": 1797784881,
+   "slut": 1797784932,
+   "kod": 0
   }
  ]
 }
