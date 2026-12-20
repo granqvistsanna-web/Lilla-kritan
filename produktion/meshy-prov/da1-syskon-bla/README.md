@@ -12,17 +12,21 @@ Sanna 20/12 skickade en ny bild av familjen (`sanna-syskon-referens.jpg`, tre di
 - **Meshy image_to_3d**: Meshy 7.5 (`latest`) + Meshy 7-textur, task `01a291fe-ec75-775e-a193-55fc7e4d8246` → `syskon-bla.glb`, miniatyr `syskon-bla-thumb.png`. 30 krediter.
 - **Ommesh** till ca 60 000 trianglar: task `01a29201-4ec8-7013-84db-cdb4a9b40f66`. 5 krediter.
 - **Riggkoll**: task `01a29202-7b9b-7353-96ee-c7f8959e699c`, svar *inte riggbar* (`limbs_not_separated`: benen sitter för tätt mot varandra eller kroppen). 1 krediter.
-- **Smart Rig** (Sanna på Meshys webbplats 20/12) → `syskon-bla-smartrigg.glb`, 61 031 trianglar, 1,9 m hög. Syns inte i API:t (inget task-id).
+- **Smart Rig** (Sanna på Meshys webbplats 20/12) → `syskon-bla-smartrigg.glb`, 61 031 trianglar. Syns inte i API:t (inget task-id).
 
-## Smart Rig skiljer sig från familjens rigg
-
-- Benen heter `Bone_000`–`Bone_033` och har **vilorotationer** (Meshys fyrbenta rigg har namn som `frontLeg.L_01` och inga vilorotationer). Så `verktyg/meshy-fixa-rigg.py`, `bake-gang.py` och gången i mammans `index.html` fungerar inte rakt av.
-- Meshys animationsbibliotek (Dog-Walk, Cat-Walk) stöder inte Smart Rig än, så hundgången som mamman och dinon har går inte att få från Meshy.
-- Skelettet: `Bone_000` rot (höften) → ryggen `Bone_004`→`003`→`002`→`001` (bröstet) → halsen och huvudet `Bone_023`→…→`018` (sex ben); framben `Bone_028`…`024` (x = +0,119) och `Bone_033`…`029` (x = −0,119) från bröstet; bakben `Bone_013`…`010` (x = −0,237) och `Bone_017`…`014` (x = +0,237) från roten; svansen `Bone_009`→…→`005`.
+- **Meshys fyrbenta rigg via API ändå** (Sanna 20/12, trots riggkollen): task `01a29208-d8b1-71c5-a111-1f906c32b31a` → `syskon-bla-rigg.glb`. 5 krediter. Det gick bra.
+- `syskon-bla3-rigg.glb`: **lagad benrigg**, `python3 verktyg/meshy-fixa-rigg.py …/syskon-bla-rigg.glb …/syskon-bla3-rigg.glb`. Benen heter `frontUpr.L/R` → `frontLwr` (knä) → `frontLeg.X_04` → `frontHorselink` fram och `rearLwr.L/R` → `rearLeg.X_03` (knä) → `rearHorselink` → `rearFoot` bak (`clavicle.R`/`frontLeg.L_01` och `rearLeg.X_01` sitter i mitten). Skriptet fick en egen gren för de namnen (före triceratopsens, som annars tog `clavicle.R` som höger framben). Lederna sitter redan ovanför benen (x ±0,2). Mittlinjen x = 0,004. Svansen: `tail1`–`tail4`, `tail_05`. Halsen: `neck_01`, `neck_02`, `neck1`, `neck2`, `head`.
+- `syskon-bla-smartrigg.glb`: Sannas Smart Rig från webbplatsen, i reserv. Ben `Bone_000`–`Bone_033` med vilorotationer, inga Meshy-gångar; fungerar inte med våra verktyg utan ombyggnad.
+- `index.html`: three.js-provet, kopierat från gula syskonets (som är kopierat från mammans), med mörk blågrön kontur `#2a6f74` (`?kontur=`), mörk blågrå mun och näsborrar, mjukt rosa kinder (`?kindfarg=`), sval blågrå golvskugga. Modellens egen textur. `?rigg` visar den lagade riggen. IK-gången har en egen benlista för det blå syskonets namn; `tail1` är med i svansvågorna.
+- **2D-ansiktet** (väntar på Sannas godkännande): `?rigg&ogonstorlek=0.8&ogon=[[0.272,0.458]]&mun=[[1185,356],[1205,371],[1228,381],[1252,384]]&munkort=0.75&kinder=[[1192,352,0.9]]&nos=[[1287,316]]`. Ögonen fram nära nosen, så att de syns från sidan i gången; snett framifrån skymmer pannan det bortre ögat tills syskonet vänder huvudet (som mamman). Munnen kortad till 0,75, annars fick den en krok vid nosspetsen. Inga fransar.
+- `ansikte.json`: punkterna i benens eget rum för fframes (`?export`), frågan i `fraga`.
+- **Gången:** den egna IK-gången (`?gang`) som gula syskonet. `?fotkoll`: under 1 mm glid framåt, högst 1 mm över marken, ca 1,2 cm i sidled (höftens rullning). Mitt i gången tittar syskonet mot kameran med båda ögonen. Film: `bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/meshy-prov/da1-syskon-bla --snabb --fraga '<ansiktsfrågan>&gang' --ut produktion/meshy-prov/da1-syskon-bla/gang-ik-snabb.mp4` (inte i git). Hundgången (Dog-Walk, 3 krediter) är inte provad; på gula syskonets korta ben blev den ett hopp.
+- **Storlek:** 1,549 högt mot hjältens 1,558 (`../da1-dino/dino3-rigg.glb`) och gula syskonets 1,614. Skala 1,0 ger samma höjd som hjälten.
+- `stills/` (inte i git): `node produktion/three-rum/render.mjs produktion/meshy-prov/da1-syskon-bla 0 1 --fraga '<frågan ovan>'` (0 = profil, 1 = snett framifrån).
 
 ## Kvar
 
-- Bestämma riggen: Meshys fyrbenta rigg via API trots riggkollen (5 krediter, kan nekas) eller Smart Rig med egen gång i three.js.
-- `index.html` (kopia av mammans) med mörkt blågrön kontur, 2D-ansikte, `?anim`, gången, `?export` → `ansikte.json`, storleken bredvid hjälten.
+- Sannas godkännande av ansiktet och gången.
+- fframes-crate och en scen med syskonen bredvid hjälten och mamman.
 
-Krediter hittills: 30 + 5 + 1 = 36.
+Krediter: 30 (modell) + 5 (ommesh) + 1 (koll) + 5 (rigg) = 41.

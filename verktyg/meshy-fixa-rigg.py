@@ -33,6 +33,10 @@ elif 'frontUpr.R' in idx and 'frontLwr.L' not in idx:
     # långhalsen (20/12): benen är ett ben var utan knä (frontUpr.L/R, rearLwr.L/R direkt till tån); lederna står redan ovanför benen
     ben=[('frontUpr.L','frontToe.L','chest',1.0),('frontUpr.R','frontToe.R','chest',1.0),
          ('rearLwr.L','rearToe.L','hips',1.0),('rearLwr.R','rearToe.R','hips',1.0)]
+elif 'frontUpr.R' in idx and 'rearLeg.L_03' in idx:
+    # blå syskonet (20/12): frontUpr.L/R → frontLwr.X fram, rearLwr.L/R → rearLeg.X_03 (knä) bak; lederna sitter redan ovanför benen (x ±0,2)
+    ben=[('frontUpr.L','frontLwr.L','chest',1.0),('frontUpr.R','frontLwr.R','chest',1.0),
+         ('rearLwr.L','rearLeg.L_03','hips',1.0),('rearLwr.R','rearLeg.R_03','hips',1.0)]
 elif 'frontUpr.L' in idx:
     ben=[('frontUpr.L','frontLwr.L','chest',1.0),('clavicle.R','frontLwr.R','chest',1.0),
          ('rearLwr.L','rearHorselink.L','hips',1.0),('rearLwr.R','rearHorselink.R','hips',1.0)]
