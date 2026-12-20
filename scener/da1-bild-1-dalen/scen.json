@@ -61,7 +61,7 @@
    "rot": 0,
    "flip": false,
    "op": 1,
-   "hide": false,
+   "hide": true,
    "lock": true,
    "cut": false
   },
@@ -93,7 +93,7 @@
    "rot": 0,
    "flip": false,
    "op": 1,
-   "hide": false,
+   "hide": true,
    "lock": false,
    "cut": false
   },
@@ -109,7 +109,7 @@
    "rot": 0,
    "flip": true,
    "op": 1,
-   "hide": false,
+   "hide": true,
    "lock": false,
    "cut": false
   },
@@ -125,7 +125,7 @@
    "rot": 0,
    "flip": false,
    "op": 1,
-   "hide": false,
+   "hide": true,
    "lock": false,
    "cut": false
   }
