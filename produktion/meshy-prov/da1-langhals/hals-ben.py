@@ -1,7 +1,7 @@
 # Långhalsen (20/12): Meshys fyrbenta rigg har bara ett halsben (neck1) längs hela den långa halsen, neck2 sitter vid huvudet.
 # Skriptet delar neck1 i tre: två nya ben (neck1b, neck1c) på 1/3 och 2/3 av vägen till neck2, och neck1:s vikter fördelas
 # längs halsen med linjära övergångar, så att halsen kan böjas i en mjuk båge.
-# python3 hals-ben.py langhals3-rigg.glb langhals4-rigg.glb
+# python3 hals-ben.py langhals3-rigg.glb langhals4-rigg.glb [sigma 0.22]
 import json,struct,sys,numpy as np
 src,dst=sys.argv[1],sys.argv[2]
 b=bytearray(open(src,'rb').read()); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); B=20+n+8
@@ -29,21 +29,21 @@ for nm,t in (('neck1b',1/3),('neck1c',2/3)):
 N[forra]['children'].append(n2); N[n2]['translation']=list(E-wpos(forra)); par[n2]=forra
 for i,pos in nya:
     joints.append(i); m=np.eye(4,dtype=np.float32); m[3,:3]=-pos; IBM=np.vstack([IBM,m.reshape(1,16)])
-# vikterna: neck1:s vikt delas med hattfunktioner över knutarna 0, 1/3, 2/3, 1 (neck1, neck1b, neck1c, neck2)
+# vikterna (20/12, andra versionen): all halsvikt (neck1 + neck2) läggs ihop och delas om mjukt över de fyra halsbenen med
+# gaussiska klockor kring knutarna 0, 1/3, 2/3, 1 längs halsen (sigma ?SIGMA). Den första versionen (linjära hattar, bara neck1:s vikt)
+# gav hack vid lederna när halsen sänktes och huvudet vreds tillbaka, mest vid neck2 där Meshys egna vikter tog vid tvärt.
+SIGMA=float(sys.argv[3]) if len(sys.argv)>3 else 0.22
 kn=[joints.index(n1),joints.index(nya[0][0]),joints.index(nya[1][0]),joints.index(n2)]
-d=E-A; t=np.clip(((P-A)@d)/(d@d),0,1)*3   # 0..3
-for r in np.where((J==kn[0]).any(1))[0]:
-    s=int(np.where(J[r]==kn[0])[0][0]); w=float(W[r,s])
-    if w<=0: continue
-    k=min(int(t[r]),2); u=t[r]-k; delar={kn[k]:w*(1-u),kn[k+1]:w*u}
-    W[r,s]=0
-    for jn,wv in delar.items():
-        if wv<=1e-6: continue
-        hit=np.where(J[r]==jn)[0]
-        if len(hit): W[r,hit[0]]+=wv; continue
-        z=int(np.argmin(W[r]))
-        if W[r,z]<1e-6: J[r,z]=jn; W[r,z]=wv
-        else: W[r,s if J[r,s]==kn[0] else z]+=wv   # ingen plats: lägg på närmaste
+d=E-A; t=((P-A)@d)/(d@d)
+for r in np.where(np.isin(J,[kn[0],kn[3]]).any(1))[0]:
+    hals=[s_ for s_ in range(4) if J[r,s_] in kn]; wn=float(sum(W[r,s_] for s_ in hals))
+    if wn<=0: continue
+    andra=[(int(J[r,s_]),float(W[r,s_])) for s_ in range(4) if s_ not in hals and W[r,s_]>0]
+    g=np.exp(-((min(max(t[r],-0.2),1.4)-np.array([0,1/3,2/3,1]))/SIGMA)**2); g/=g.sum()
+    plats=4-len(andra); bast=np.argsort(-g)[:plats]; g2=np.zeros(4); g2[bast]=g[bast]; g2/=g2.sum()
+    rad=andra+[(kn[k],wn*g2[k]) for k in bast if g2[k]>0]
+    rad+= [(0,0.0)]*(4-len(rad))
+    for s_,(jn,wv) in enumerate(rad): J[r,s_]=jn; W[r,s_]=wv
 W/=W.sum(1,keepdims=True)
 print('neck1',A.round(3),'neck2',E.round(3),'nya',[p.round(3) for _,p in nya])
 # nya inverse bind matrices i en ny bufferView sist i bin-chunken

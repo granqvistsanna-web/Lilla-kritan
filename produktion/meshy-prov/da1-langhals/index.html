@@ -166,7 +166,10 @@ if (q.get('mun')) {
   const mitt = mh ? [ut(mh.point, mh.face.normal.clone().transformDirection(mh.object.matrixWorld))] : [];
   const kurva = new THREE.CatmullRomCurve3([...sida, ...mitt, ...spegel]);
   if (BEN.head) EXPORT.mun = kurva.getPoints(24).map(v => lokal(BEN.head, v, new THREE.Vector3(0, 1, 0)).p);
-  const mun = new THREE.Mesh(new THREE.TubeGeometry(kurva, 120, 0.0075 * st.y / 1.9, 8), new THREE.MeshBasicMaterial({ color: q.has("munfarg") ? +("0x" + q.get("munfarg")) : 0x4a2660 }));
+  // långhalsen (20/12): i provet ritas bara leendet på den närmre sidan (?munhel ritar hela, runt nosspetsen). Runt den smala
+  // nosspetsen blev linjen en mörk knut i trekvart. ansikte.json har fortfarande hela munnen, för fframes.
+  const synlig = q.has('munhel') ? kurva : new THREE.CatmullRomCurve3(sida);
+  const mun = new THREE.Mesh(new THREE.TubeGeometry(synlig, 120, 0.0075 * st.y / 1.9, 8), new THREE.MeshBasicMaterial({ color: q.has("munfarg") ? +("0x" + q.get("munfarg")) : 0x4a2660 }));
   scen.add(mun); if (BEN.head) BEN.head.attach(mun);
 }
 // platta dekaler (kinder, prickar): en skiva på ytan, speglad till andra sidan, fäst på det ben som styr punkten mest
@@ -395,8 +398,9 @@ if (GANG && q.has('fotkoll')) {
 function halsBoj(v, y = 0) {
   const HALS = ['neck1', 'neck1b', 'neck1c', 'neck2'], HALS_DEL = [0.6, 0.22, 0.1, 0.08];
   HALS.forEach((n, i) => BEN[n] && BEN[n].quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(v * HALS_DEL[i], y * HALS_DEL[i], 0))));
-  // motvridningen på neck1c och neck2, inte head: huden runt huvudet följer mest neck2 (head-benet har bara nosen); allt på neck2 gav ett hack i halsen
-  for (const [n, k] of [['neck1c', 0.35], ['neck2', 0.55]]) BEN[n] && BEN[n].quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-k * v, 0, 0)));
+  // motvridningen spridd på neck1b, neck1c och neck2 (?mot), inte head: huden runt huvudet följer mest neck2. Allt på neck2 (0,8 rad i en led) gav ett hack högst upp på halsen även med mjuka vikter (20/12)
+  const MOT = (q.get('mot') || '0.25,0.3,0.2').split(',').map(Number);   // motvridning på neck1b, neck1c, neck2
+  for (const [n, k] of [['neck1b', MOT[0]], ['neck1c', MOT[1]], ['neck2', MOT[2]]]) BEN[n] && BEN[n].quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-k * v, 0, 0)));
 }
 window.seek = async t => { if (KLIPP) { klippGang(t); if (BOIL) BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (GANG) { gang(t); BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (q.get('halsprov')) { for (const n in BEN) BEN[n].quaternion.copy(VILA[n]); halsBoj(+q.get('halsprov')); satt(t < 1 ? 0 : 1); r.render(scen, kam); return; } if (q.get('benprov')) { benprov(+q.get('benprov')); satt(t < 1 ? 0 : 1); r.render(scen, kam); return; }
  if (ANIM) { animera(t); satt(1); } else { posa(q.has('posa') && t >= 1); satt(t < 1 ? 0 : 1); } r.render(scen, kam); };
