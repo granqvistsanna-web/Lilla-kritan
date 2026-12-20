@@ -23,7 +23,7 @@ const PAPPER: &str = "#F6EFE4";
 const KONTUR_TJOCK: f32 = 0.02;
 /// kritkonturen: hur ojämn kanten är (px) och hur mycket vaxkorn (0 = slät linje)
 const KRITA_KANT: f64 = 1.4;
-const KRITA_KORN: f64 = 0.3;
+const KRITA_KORN: f64 = 0.5;
 /// konturen ritas i 2D runt varje figurs silhuett ur ID-bilden (px i 1920-bilden), i stället för 3D-skalet: skalet stack igenom
 /// ytan i vecken (armhålor, krage, hals) och blinkade som korta streck (Sanna 20/12: "some lines flicker a bit")
 const KONTUR_PX: f64 = 2.1;
