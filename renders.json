@@ -1,5 +1,5 @@
 {
- "at": 1797747808,
+ "at": 1797747811,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1797747743,
    "start": 1797747743,
    "slut": 1797747759,
-   "kod": 0
-  },
-  {
-   "text": "produktion/meshy-prov/da1-flygodla",
-   "vad": "förhandsvisning",
-   "koad": 1797747748,
-   "start": 1797747748,
-   "slut": 1797747757,
    "kod": 0
   },
   {
@@ -122,7 +114,9 @@
    "text": "produktion/meshy-prov/da1-syskon-bla",
    "vad": "render",
    "koad": 1797747792,
-   "start": 1797747808
+   "start": 1797747808,
+   "slut": 1797747810,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
