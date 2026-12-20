@@ -191,17 +191,20 @@ const kritfyll = (id, w = 34) => `<filter id="${id}" filterUnits="userSpaceOnUse
 const tuva = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${[[-38, 0.9], [0, 1.15], [34, 0.85]].map(([a, l]) => `<path d="M-6 0 C-12 ${-30 * l} -6 ${-58 * l} 4 ${-70 * l} C10 ${-54 * l} 12 ${-28 * l} 6 0Z" transform="rotate(${a})"/>`).join('')}</g>`;
 const palmS = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-58" width="18" height="60" rx="8" fill="#B98552"/>${[-150, -115, -90, -65, -30].map(a => `<ellipse cx="0" cy="-28" rx="34" ry="11" fill="#5FAE58" transform="translate(0 -58) rotate(${a}) translate(30 28)"/>`).join('')}</g>`;
 let DINO_DATA = '';
-// ?berg=1 (utseendeprovet 20/12, KARTA): berget på kartan har samma form och delar som i bilden: tre rundade kupoler med
-// skuggsida åt höger, ett smalt övre fall på en hylla med två runda klippor, tre band ner i dammen. Annars den gamla triangeln
-const KARTBERG = ARG.get('berg') === '1';
-const kupol = (cx, w, yt, yb = 482) => `M${cx - w} ${yb} C${cx - 0.95 * w} ${yb - 0.5 * (yb - yt)} ${cx - 0.62 * w} ${yt} ${cx} ${yt} C${cx + 0.62 * w} ${yt} ${cx + 0.95 * w} ${yb - 0.5 * (yb - yt)} ${cx + w} ${yb}Z`;
-const kartBerg = () => [[1462, 118, 335], [1765, 118, 300], [1612, 145, 150]].map(([cx, w, yt], i) =>
+// kartans berg har samma form och delar som i ängens bild gras-2-bred (Sanna 20/12: "Use b2", "make the waterfall mountain read more
+// like a waterfall"): tre rundade kupoler med skuggsida åt höger (den stora i mitten, den vänstra lägst), en flod i skåran
+// överst, en rak vit ridå framför en mörkare vägg, en turkos damm med skum och en sandstig från dammen.
+// ?berg=0 (BAKGRUND=gras-1-bred.jpg i bygg.mjs): den gamla triangeln med det smala fallet
+const KARTBERG = ARG.get('berg') !== '0';
+const kupol = (cx, w, yt, yb = 482) => `M${cx - w} ${yb} C${cx - 0.8 * w} ${yb - 0.72 * (yb - yt)} ${cx - 0.52 * w} ${yt} ${cx} ${yt} C${cx + 0.52 * w} ${yt} ${cx + 0.8 * w} ${yb - 0.72 * (yb - yt)} ${cx + w} ${yb}Z`;
+const kartBerg = () => [[1470, 118, 330], [1758, 130, 290], [1612, 150, 160]].map(([cx, w, yt], i) =>
   `<clipPath id="kb${i}"><rect x="${cx + 0.12 * w}" y="0" width="${w}" height="490"/></clipPath><path d="${kupol(cx, w, yt)}" fill="#B49CDC"/><path d="${kupol(cx, w, yt)}" fill="#9C84CE" clip-path="url(#kb${i})"/>`).join('')
-  + `<ellipse cx="1612" cy="300" rx="22" ry="120" fill="#8F86D2" opacity="0.7"/>`;
-const kartFall = () => `<path d="M1612 205 L1612 330" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" fill="none"/>`
-  + `<circle cx="1590" cy="336" r="13" fill="#8E79BF"/><circle cx="1634" cy="336" r="12" fill="#8E79BF"/>`
-  + [[-38, 14], [0, 22], [38, 14]].map(([dx, w]) => `<path d="M1612 334 Q${1612 + dx * 0.3} 400 ${1612 + dx} 472" stroke="#FFFFFF" stroke-width="${w}" stroke-linecap="round" fill="none"/>`).join('')
-  + `<ellipse cx="1612" cy="484" rx="84" ry="18" fill="#97D6E8"/>`;
+  + `<path d="M1574 482 L1574 214 Q1574 196 1592 196 L1632 196 Q1650 196 1650 214 L1650 482Z" fill="#7E70BE"/>`
+  + `<path d="M1584 176 Q1612 194 1640 176 L1640 190 Q1612 204 1584 190Z" fill="#8F86D2"/><ellipse cx="1612" cy="184" rx="27" ry="8" fill="#97D6E8"/>`;
+const kartFall = () => `<path d="M1592 188 Q1612 200 1632 188 L1636 470 L1588 470Z" fill="#FFFFFF"/>`
+  + [1600, 1614, 1626].map((x, i) => `<path d="M${x} ${214 + 30 * i} L${x + (i - 1) * 2} ${420 - 24 * i}" stroke="#A9DCE6" stroke-width="5" stroke-linecap="round"/>`).join('')
+  + `<ellipse cx="1612" cy="486" rx="104" ry="22" fill="#7FD3D6"/>`
+  + [[-30, 12], [-12, 15], [8, 16], [28, 12]].map(([dx, r]) => `<circle cx="${1612 + dx}" cy="${474 - (r - 12)}" r="${r}" fill="#FFFFFF"/>`).join('');
 const KARTA_BAS = (() => { let k = '';
   k += `<defs>${kritfyll('kk')}${kritfyll('kf', 20)}<radialGradient id="papp" cx="50%" cy="45%" r="75%"><stop offset="0.6" stop-color="#FBF4E3"/><stop offset="1" stop-color="#EFE2C4"/></radialGradient>
     <clipPath id="dinoc"><circle cx="${DINOP[0]}" cy="${DINOP[1]}" r="66"/></clipPath><mask id="vagm" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">{MASK}</mask></defs>`;
@@ -210,7 +213,8 @@ const KARTA_BAS = (() => { let k = '';
     + `<path d="M0 470 C300 380 520 430 760 400 S1250 330 1500 380 S1800 420 1920 390 L1920 640 L0 650Z" fill="#CFE4A6"/>`
     + `<path d="M0 600 C260 540 520 600 800 560 S1300 520 1600 560 S1850 590 1920 570 L1920 1080 L0 1080Z" fill="#B7DA96"/>`
     + (KARTBERG ? kartBerg() : `<path d="M1370 482 C1440 380 1500 210 1560 150 C1590 118 1630 118 1660 150 C1720 210 1780 380 1850 482Z" fill="#B49CDC"/><path d="M1660 150 C1720 210 1780 380 1850 482 L1700 482 C1680 360 1660 230 1630 140Z" fill="#9C84CE"/>`)
-    + `<path d="M1560 492 C1470 525 1505 565 1420 592 C1340 618 1385 655 1295 690" fill="none" stroke="#97D6E8" stroke-width="18" stroke-linecap="round"/><ellipse cx="1600" cy="482" rx="78" ry="20" fill="#97D6E8"/>`
+    + (KARTBERG ? `<path d="M1596 506 C1500 530 1560 590 1460 620 C1380 644 1330 650 1300 700" fill="none" stroke="#E8CB98" stroke-width="30" stroke-linecap="round"/><path d="M1632 508 C1545 540 1600 610 1494 640 C1420 662 1372 672 1346 712" fill="none" stroke="#97D6E8" stroke-width="7" stroke-linecap="round"/>`
+      : `<path d="M1560 492 C1470 525 1505 565 1420 592 C1340 618 1385 655 1295 690" fill="none" stroke="#97D6E8" stroke-width="18" stroke-linecap="round"/><ellipse cx="1600" cy="482" rx="78" ry="20" fill="#97D6E8"/>`)
     + `<path d="M40 1080 C30 880 170 720 430 705 C720 690 990 730 1190 830 C1330 900 1330 1050 1290 1080Z" fill="#7DBF4E"/></g>`;
   k += KARTBERG ? kartFall() : `<path d="M1606 190 C1612 280 1598 380 1604 472" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>`;
   k += `<g filter="url(#kf)" fill="#3F8E3E">${[[150, 940], [250, 830], [330, 1010], [560, 960], [700, 880], [820, 1010], [930, 900], [1080, 980], [1150, 880], [480, 760], [640, 1040], [240, 1040]].map(([x, y], i) => tuva(x, y, 0.9 + (i % 3) * 0.15)).join('')}</g>`;

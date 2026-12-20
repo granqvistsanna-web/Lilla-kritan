@@ -27,7 +27,7 @@ const srv = createServer(async (q, r) => { try { const f = join(ROT, decodeURICo
 const b = await chromium.launch();
 const sida = async q => { const p = await b.newPage({ viewport: { width: Math.round(1920 * q), height: Math.round(1080 * q) } });
   p.on('pageerror', e => console.error('sidfel:', e.message)); p.on('console', m => m.type() === 'error' && console.error('konsol:', m.text()));
-  await p.goto(`http://localhost:${srv.address().port}/${HÄR.slice(ROT.length)}scen.html?q=${q}&r=${R}${process.env.KARTA ? '&berg=1' : ''}`); await p.waitForFunction(() => window.klar, null, { timeout: 180000 }); return p; };
+  await p.goto(`http://localhost:${srv.address().port}/${HÄR.slice(ROT.length)}scen.html?q=${q}&r=${R}${(process.env.BAKGRUND || '').startsWith('gras-1') ? '&berg=0' : ''}`); await p.waitForFunction(() => window.klar, null, { timeout: 180000 }); return p; };
 const ruta = (p, T, kv) => p.evaluate(async ([T, kv]) => { await window.bild(T); return document.getElementById('bild').toDataURL('image/jpeg', kv); }, [T, kv]);
 
 const STILL = ARG('--stillbilder');

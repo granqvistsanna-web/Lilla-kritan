@@ -76,3 +76,23 @@ Före/efter-bilder i `stills/` (git-ignorerad, numrerad efter punkten). `bash by
 | 38–39 | triceratopsen `smakar` |
 | 40 | `glad` (vinkar); triceratopsen `nojd` |
 | 41 | stunden `hor-mamma` (som rad 11) → `lycklig` |
+
+## Utseendeprovet 20/12 (berget, färg, ljus, figurer)
+
+Sanna: *"please improve the waterfall mountain in bg and consider other improvements of scene"*, *"consider use of color and characters and light and how we can make it more beutiful"*. Ett prov, inte i filmen: varje del har en egen flagga (lista överst i `src/utseende.rs`), `ALLT=1` slår på alla, utan flaggor är filmen oförändrad (samma bildpunkter). Stillbilder: `bash ../../../verktyg/rendera-plats.sh bash stillbilder.sh <mapp> 30 160 205 250` med flaggorna i miljön. Före/efter-ark i `stills/utseende-*.jpg`.
+
+- **Berget** (`BERG`): vattenfallet rör sig (Mat i trädets `vattenfall()`, lagt på plattans målade fall), en ljus aura bakom berget, glittret lyfter när mamma svarar (rad 12, 34–35). Sanna föreslog en bas ur Flow i samma papperskollage med fallet i kod: lägg den urklippt som `media/berg.png` (rutan `BERG_RUTA`), så ritas den under fallet och får 6 % parallax. Kartan i utkast 3 har tre kupoler, hylla och damm med `KARTA=1 node ../utkast-3/bygg.mjs …` (`?berg=1`).
+- **Iscensättning** (`STALL`, `KANT`): mamman stannar 1,8 m längre åt höger och kottepalmen 1,4 m, så att berget är fritt vid 14 och 30 s; hjälten går in tidigare och är helt i bild vid 14 s.
+- **Färg** (`MARK`, `TRAD`, `BLOMMOR`): markens valörer, trädet ljusare med teal skuggsida (egen ljusmask), vita blommor vid nedre hörnen.
+- **Ljus** (`LJUS`, `SKUGGOR`, `LUFT`, `DIS`): ljuskant och sken på solsidan ur ID-bilden, svalare skuggsida, långa slagskuggor åt höger, solglöd, strålar, moln och frön, dis på figurer långt bak, vinjett 0,13.
+- **Figurerna** (`KORN`, `NARA`, `MAMMAROSA`): kritkorn i mammans och syskonens textur (`python3 korn-textur.py`, bake-krita.py:s korn), något närmare bild i mötet, en rosare lila mamma (förslag, inte i `ALLT`).
+- **Fotspåren** (`SPAR`): på bäckens högra kant, vänster och höger fot om vartannat, glesare långt bort (inte stegpinnar över vattnet).
+
+## Ängens bild gras-2-bred (Sanna 20/12: "Use b2") och inga grästuvor
+
+- **Standard är `media/gras-2-bred.jpg`** (ny Flow-målning, Nano Banana 2.1, skarp ända ut i kanterna): berget med floden i skåran, den raka ridån framför en mörk vägg, den turkosa dammen och sandstigen. `BAKGRUND=gras-1-bred.jpg` är den sparade gamla versionen tills den nya filmen är godkänd (då ritas också det gamla kartberget, `?berg=0`). Förslagen bredvid: `stills/bakgrund-flow/` (git-ignorerad). Flow-prompterna finns i huvudsessionens chatt.
+- **Inga ormbunkskort** (Sanna 20/12: *"dont use the grass tufts anymore please"*): gräset finns bara i målningen. `ORMAR=1` tar tillbaka korten.
+- **Fotspåren** går i par (vänster och höger fot) på sandstigen: `stig` är sandstigen mätt i plattan, mynningen på marken räknas ur stigens nedre ände.
+- **Kameran** håller fortfarande den gamla gränsen (0–1920 × 0–1230 i grundvyn): vyerna är komponerade mot den (100 och 250 s tittade upp i himlen respektive tappade berget utan den). `FRIKAMERA=1` släpper den till hela plattan.
+- **Utseendeprovet på gras-2:** `BERG=1` lägger rörelse på den målade ridån (strimmor som glider, skum, mjuka ringar, dis, aura); `MARK` flyttar bandet under gräsraden; `BLOMMOR` gör inget (blommorna är målade). Övriga ark i `stills/utseende-*.jpg` är gjorda på gras-1.
+- **Kartan** (utkast 3, rad 14 och utsikten): berget ritas som i gras-2 (tre kupoler, floden överst, rak ridå, damm, sandstig och bäck), `stills/utseende-A5-karta.jpg`.

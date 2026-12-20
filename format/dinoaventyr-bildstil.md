@@ -90,16 +90,21 @@ Kameran flyttar lagren olika mycket. p = parallaxfaktor (0 står still, 1 följe
 
 ## Vattenfallsberget
 
-Målet i hela serien. Sanna 2026-12-19: *"polish waterfall"*.
+Målet i hela serien. Sanna 2026-12-19: *"polish waterfall"*; 2026-12-20: *"make the waterfall mountain read more like a waterfall"*, *"Use b2"*. Förlagan är ängens bild `avsnitt/101-var-ar-mamma/fframes/media/gras-2-bred.jpg`.
 
-- **Tre rundade kupoler** med mjuk skuggsida åt höger och solsida åt vänster. Klyftan bakom vattnet är blåare.
-- **Vattenfallet i två trappsteg.** Ett smalt övre fall landar på en **klipphylla med två runda klippor**. Därifrån fläktar det ut i **tre vita band** (ett mitt, två på sidorna) ner i dammen.
-- **Blekblå strimmor** glider nedåt i banden (`setLineDash`, 96–120 px/s). En blå skugga ligger längs högra kanten av varje band.
-- **Skum** vid hyllan (4 vita rundlar) och vid foten (7). **Ringar** växer i dammen (3 i taget, 0,16 varv/s). **Glitter**: nio små stjärnor som tänds och släcks.
-- **Ljus aura bakom berget** (stora vita och dis-vita rundlar). Berget är därför alltid den ljusaste punkten långt bort, varje gång det syns.
-- **Gläntan framför fallet** (`hal`) och **bäcken** (`back`) som slingrar ner mot ängen. Det är vägen ögat följer. Bäcken och gläntan finns inte i läget `hog`.
+Ett litet barn ska läsa "vattenfall" även när berget är litet i bild. Därför:
+
+- **Tre rundade kupoler** i lavendel med mjuk skuggsida åt höger och solsida åt vänster: den stora i mitten, den vänstra lägst. Få former, långa mjuka kurvor, inga små vågor.
+- **En källa:** vattnet kommer från en **flod i en skåra** överst i den stora kupolen och böjer sig över en rundad läpp. Aldrig en prick mitt på bergssidan.
+- **En rak ridå** rakt ner till dammen: parallella sidor, högst lite bredare nertill, ungefär en femtedel till en fjärdedel av den stora kupolens bredd. Ingen triangel, ingen solfjäder.
+- **En mörkare vägg bakom** fallet, blåviolett och svalare än berget, lite bredare än ridån, så att det vita har kontrast på båda sidor.
+- **Vattnet** är vitt med långa blekblå strimmor som glider nedåt (farten ur Mat i trädet) och en mjuk blå skugga längs högra kanten.
+- **Landningen:** en tydligt **turkos damm**, bredare än fallet, vitt skum där vattnet landar, ett lågt dis och ringar som växer (mjuka, inte skarpa linjer). Diset får inte dölja dammen i helbilderna.
+- **En sandstig** slingrar från dammen genom ormbunksraden och tonar ut på ängen, med en smal bäck bredvid. Det är vägen ögat följer, och mammas fotspår går på den.
+- **Ljus aura bakom berget**, så att det alltid är den ljusaste punkten långt bort, och ett tunt dis över bergets fot så att det står långt bort.
 - `glimtBerg` (0–1) höjer auran och glittret när mamma svarar.
-- Utsikten från stenen (`utsikt`) ritar berget i bild (skala 0,6) med bäcken, den trampade stigen och dinons spår.
+- Kritans karta och utsikten från stenen ritar samma berg: tre kupoler, floden överst, den raka ridån, dammen och sandstigen (teckningen har samma form som bilden).
+- **Pensionerat 20/12:** de tre banden som fläktar ut och klipphyllan med två runda klippor (de gjorde fallet till en triangel som lästes som en raket, ett tält eller en fontän). Finns kvar i gras-1-bred som den sparade gamla versionen.
 
 ## Himlen
 

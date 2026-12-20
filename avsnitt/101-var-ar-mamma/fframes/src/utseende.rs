@@ -44,6 +44,15 @@ fn berg_lager<'a>(t: f64, kam_d: Vec3, bas: Option<Svgr<'a>>) -> Svgr<'a> {
     let bas = bas.unwrap_or(Svgr::empty());
     let tr = format!("translate({:.1} {:.1})", p * (px - 960.), p * (py - 540.));
     let aura = 0.42 + 0.06 * (t * 0.4).sin() + 0.4 * g;
+    if platta2() {
+        // gras-2-bred: berget är målat skarpt med fallet; auran ligger bakom, diset över foten så att berget står långt bort
+        return fframes::svgr!(<g transform={tr}>
+            <clipPath id="bergklipp"><rect x="0" y="-400" width="2400" height="1040" /></clipPath>
+            <ellipse cx="1165" cy="450" rx="340" ry="250" fill="url(#aura)" opacity={0.7 * aura} />
+            <g clip-path="url(#bergklipp)">{bas}{vattenfall2(t, g)}</g>
+            <ellipse cx="1165" cy="560" rx="330" ry="55" fill="url(#bergdis)" />
+        </g>);
+    }
     fframes::svgr!(<g transform={tr}>
         <clipPath id="bergklipp"><rect x="0" y="-400" width="2400" height="1036" /></clipPath>
         <ellipse cx="1232" cy="470" rx="460" ry="330" fill="url(#aura)" opacity={aura} />
@@ -104,13 +113,45 @@ fn vattenfall<'a>(t: f64, g: f64) -> Svgr<'a> {
     fframes::svgr!(<g transform={tr}>{v}</g>)
 }
 
+/// vattenfallet i gras-2-bred (grundvyns px): plattans raka ridå från floden i skåran (x 1134–1181, läppen y 367, foten 592)
+/// får rörelse ovanpå: blekblå och vita strimmor som glider nedåt (farten ur Mat i trädet), läppen som skimrar, skum vid foten,
+/// ringar i den turkosa dammen (1157, 613), ett lågt dis och glitter (g: glimten när mamma svarar). Inget solfjäderband, ingen hylla
+fn vattenfall2<'a>(t: f64, g: f64) -> Svgr<'a> {
+    let (x0, x1, yt, yb, px, py) = (1134., 1181., 367., 592., 1157., 613.);
+    let mut v: Vec<Svgr<'a>> = vec![];
+    for i in 0..3 {
+        let u = (t * 0.22 + i as f64 / 3.).rem_euclid(1.);
+        v.push(fframes::svgr!(<ellipse cx={px} cy={py} rx={34. + 92. * u} ry={4. + 11. * u} fill="none" stroke="#FFFFFF" stroke-width="3" opacity={0.3 * (PI * u).sin()} />));
+    }
+    let mut ridå: Vec<Svgr<'a>> = vec![];
+    for (k, &(f, farg, w, fa)) in [(0.14, "#FFFFFF", 3.2, 0.), (0.3, "#9FD3DD", 2.4, 31.), (0.46, "#FFFFFF", 3.6, 13.), (0.6, "#9FD3DD", 2.6, 52.), (0.76, "#FFFFFF", 3.0, 7.), (0.88, "#8FC4D6", 2.8, 40.)].iter().enumerate() {
+        let x = x0 + f * (x1 - x0);
+        let off = -(t * (52. + 6. * k as f64) + fa);
+        ridå.push(fframes::svgr!(<line x1={x} y1={yt} x2={x + (f - 0.5) * 6.} y2={yb} stroke={farg} stroke-width={0.7 * w} stroke-linecap="round" stroke-dasharray="64 48" stroke-dashoffset={off} opacity="0.45" />));
+    }
+    v.push(fframes::svgr!(<g><clipPath id="ridaklipp"><path d={format!("M{x0} {yt} L{x1} {yt} L{} {yb} L{} {yb} Z", x1 + 4., x0 - 4.)} /></clipPath><g clip-path="url(#ridaklipp)">{ridå}</g></g>));
+    v.push(fframes::svgr!(<ellipse cx={px} cy={yt + 2.} rx="24" ry="5" fill="#FFFFFF" opacity={0.45 + 0.25 * (t * 2.3).sin()} />));
+    let rund = |x: f64, y: f64, r: f64, a: f64, sy: f64| fframes::svgr!(<ellipse cx={x} cy={y} rx={r} ry={r * sy} fill="url(#skum)" opacity={a} />);
+    for i in 0..6 { let i = i as f64; v.push(rund(px + (i - 2.5) * 13. + 3. * (t * 0.5 + i * 1.7).sin(), yb - 2. - 5. * (i % 2.) - 2.5 * (t * 0.9 + i).sin(), 13. + 3. * (t * 0.7 + i * 2.1).sin(), 0.85, 0.8)); }
+    v.push(rund(px, yb - 16., 80., 0.2 + 0.05 * (t * 0.5).sin(), 0.45));
+    for (i, &(dx, u)) in [(-10., 0.2), (8., 0.42), (-14., 0.66), (12., 0.86)].iter().enumerate() {
+        let a = ((t * 2.1 + i as f64 * 1.9).sin().max(0.).powi(3) * (1. + 0.8 * g)).min(1.);
+        if a < 0.02 { continue; }
+        let (x, y, r) = (px + dx, yt + u * (yb - yt), 6. * (1. + 0.4 * g));
+        let d = format!("M{x:.1},{:.1} Q{:.1},{:.1} {:.1},{y:.1} Q{:.1},{:.1} {x:.1},{:.1} Q{:.1},{:.1} {:.1},{y:.1} Q{:.1},{:.1} {x:.1},{:.1}",
+            y - r, x + 0.16 * r, y - 0.16 * r, x + r, x + 0.16 * r, y + 0.16 * r, y + r, x - 0.16 * r, y + 0.16 * r, x - r, x - 0.16 * r, y - 0.16 * r, y - r);
+        v.push(fframes::svgr!(<path d={d} fill="#FFFFFF" opacity={a} />));
+    }
+    fframes::svgr!(<g>{v}</g>)
+}
+
 /// markens valörer i ängens bild (under skuggorna): ljusare teal mot gräsbandet, varma gulgröna solfläckar nära och åt solen
 /// (vänster), svalare och något mörkare åt höger
 fn mark_lager<'a>() -> Svgr<'a> {
     let flackar: Vec<Svgr<'a>> = [(120., 1010., 760., 150., 0.42), (620., 880., 520., 70., 0.3), (-260., 1180., 640., 150., 0.38), (980., 1200., 420., 90., 0.22)].iter()
         .map(|&(x, y, rx, ry, o)| fframes::svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#F2F0A4" opacity={o} />)).collect();
     fframes::svgr!(<g>
-        <rect x="-480" y="668" width="2880" height="260" fill="url(#mark_teal)" />
+        <rect x="-480" y={if platta2() { 800. } else { 668. }} width="2880" height="260" fill="url(#mark_teal)" />
         <g filter="url(#markmjuk)">{flackar}</g>
         <g style="mix-blend-mode:multiply"><rect x="-480" y="640" width="2880" height="710" fill="url(#mark_sval)" /></g>
     </g>)
@@ -118,6 +159,8 @@ fn mark_lager<'a>() -> Svgr<'a> {
 
 /// några vita blommor med gul mitt längst fram, vid bildens nedre hörn (aldrig i rad), i ängens bild
 fn blommor<'a>(t: f64) -> Svgr<'a> {
+    // gras-2-bred har sina vita blommor målade i hörnen
+    if platta2() { return Svgr::empty(); }
     let pl: [(f64, f64, f64); 9] = [(-120., 1150., 1.15), (-40., 1205., 1.3), (95., 1120., 0.95), (205., 1190., 1.2), (330., 1135., 0.85),
         (1640., 1160., 1.0), (1790., 1105., 0.9), (1905., 1200., 1.3), (2080., 1140., 1.05)];
     let v: Vec<Svgr<'a>> = pl.iter().enumerate().map(|(i, &(x, y, s))| {
@@ -188,6 +231,7 @@ fn utseende_defs<'a>(d: f64) -> Svgr<'a> {
     let gl = format!("{:.1}", 3. * d);
     let gl_y = format!("{:.1}", 1.8 * d);
     fframes::svgr!(<g>
+        <radialGradient id="bergdis"><stop offset="0" stop-color="#F4ECF2" stop-opacity="0.32" /><stop offset="0.6" stop-color="#F4ECF2" stop-opacity="0.18" /><stop offset="1" stop-color="#F4ECF2" stop-opacity="0" /></radialGradient>
         <radialGradient id="aura"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9" /><stop offset="0.45" stop-color="#FBF3E4" stop-opacity="0.55" /><stop offset="1" stop-color="#FBF3E4" stop-opacity="0" /></radialGradient>
         <radialGradient id="skum"><stop offset="0" stop-color="#FFFFFF" /><stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.8" /><stop offset="1" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
         <radialGradient id="solglod"><stop offset="0" stop-color="#FFE9BC" /><stop offset="0.35" stop-color="#FFE9BC" stop-opacity="0.55" /><stop offset="1" stop-color="#FFE9BC" stop-opacity="0" /></radialGradient>
