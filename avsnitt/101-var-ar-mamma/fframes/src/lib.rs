@@ -86,6 +86,34 @@ fn v3(a: &Value) -> Vec3 { vec3(a[0].as_f64().unwrap() as f32, a[1].as_f64().unw
 #[path = "../../../../produktion/meshy-prov/da1-dino/prov-uttryck/src/uttryck.rs"]
 #[allow(dead_code)]
 mod uttryck;
+/// syskonen leker (Sanna 20/12: "add play animation to the siblings"): de tittar på varandra och skuttar i tur och ordning, på stället.
+/// Buga ner (förberedelse), skutt, landa med en liten nick (efterföljd) och fnissa; var tredje gång bara en nyfiken lutning.
+/// Vägarna är orörda, så ingen går genom någon och fötterna står kvar mellan skutten
+fn lek(h: &mut Hand, t: f64, bla: bool, andra: Vec3, fonstren: &[(f64, f64)]) {
+    let (s, o) = if bla { (0., 0) } else { (1.7, 1) };
+    for &(a, b) in fonstren {
+        let v = fonster(t, a, b, 0.6);
+        if v <= 0. { continue; }
+        h.mal = Some(andra);
+        h.titt += 0.8 * v;
+        h.glad += 0.8 * v;
+        h.vifta += 0.14 * v;
+        let mut k = 0;
+        while a + 0.9 + s + 3.4 * k as f64 + 1.2 <= b {
+            let th = a + 0.9 + s + 3.4 * k as f64;
+            if (k + o) % 3 == 2 {
+                h.lut += 0.2 * bump(t, th - 0.3, 1.2);
+                h.mun += 0.3 * bump(t, th, 0.7);
+            } else {
+                h.upp -= 0.22 * bump(t, th - 0.45, 0.5);
+                h.hopp += hopp(t, th, 0.1);
+                h.nick += 0.12 * bump(t, th + 0.5, 0.35);
+                h.mun += 0.4 * bump(t, th + 0.5, 0.6);
+            }
+            k += 1;
+        }
+    }
+}
 
 /// hjältens riggränser i grader, (min, max) kring x (nick), y (vrid), z (luta), ur prov-poser (GRANSER, dino5) för de ben
 /// som filmen vrider: halsen, huvudet och svansen. Vridning och lutning kläms inom dem; nicken (x) inte än: halsens sträck
@@ -1103,6 +1131,8 @@ impl Prov {
                 if let Some(&id) = f.ben.get(*namn) {
                     let y = (1. - gar) * (0.05 + 0.03 * h.titt + h.svans) * (TAU * t / 2.6 - 0.7 * k as f64 + fas).sin() + h.vifta * (TAU * t / 0.8 - 0.9 * k as f64).sin();
                     sc[id].rotation = sc[id].rotation * rot_inom(i == DINO, namn, 0., y, 0.);
+                // när de bara står (04–06 och efter askskakningen till 08) leker de
+                lek(&mut h, t, i == BLA, self.huvud(if i == BLA { GUL } else { BLA }, t), &[(r("03b") + 2.6, r("06b") - 0.6), (r("06b") + 4.8, r("08") - 0.3)]);
                 }
             }
             // vinkar med bortre framtassen (hjälten)
