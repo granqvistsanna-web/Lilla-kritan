@@ -1,5 +1,5 @@
 {
- "at": 1797757394,
+ "at": 1797757396,
  "jobb": [
   {
    "text": "ark.py",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/meshy-prov/da1-dino/mat-i-tradet-v2-snabb.mp4",
    "vad": "render",
-   "koad": 1797757394
+   "koad": 1797757394,
+   "start": 1797757394
   }
  ]
 }
