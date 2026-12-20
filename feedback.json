@@ -25414,9 +25414,10 @@
   "sec": 50,
   "tags": [],
   "note": "try a more blue sky in bg",
-  "fixed": false,
+  "fixed": true,
   "at": 1797631396213,
-  "render": "2026-12-18 23:01 (Utan vita kanter på fordonen; inga streck i sanden, tealgröna kullar, blekare himmel, kameran längre bort, ny sandhög)"
+  "render": "2026-12-18 23:01 (Utan vita kanter på fordonen; inga streck i sanden, tealgröna kullar, blekare himmel, kameran längre bort, ny sandhög)",
+  "fixedAt": 1797808526171
  },
  "0om46r9yqkmxtjchcn": {
   "ep": "tittut-fordon",
@@ -25424,9 +25425,10 @@
   "sec": 114,
   "tags": [],
   "note": "odd cut here where tractor appear at edge left",
-  "fixed": false,
+  "fixed": true,
   "at": 1797631441367,
-  "render": "2026-12-18 23:01 (Utan vita kanter på fordonen; inga streck i sanden, tealgröna kullar, blekare himmel, kameran längre bort, ny sandhög)"
+  "render": "2026-12-18 23:01 (Utan vita kanter på fordonen; inga streck i sanden, tealgröna kullar, blekare himmel, kameran längre bort, ny sandhög)",
+  "fixedAt": 1797808526171
  },
  "y4k3cdmrqymxtkfux4": {
   "ep": "tittut-fordon",
@@ -25434,9 +25436,10 @@
   "sec": 66,
   "tags": [],
   "note": "dont go through edge or move wall",
-  "fixed": false,
+  "fixed": true,
   "at": 1797633278536,
-  "render": "2026-12-18 23:17 (1:39 traktorn knuffar fyrkanten bakom tornet, gula cirkeln trillar ner och rullar iväg; utan vita kanter)"
+  "render": "2026-12-18 23:17 (1:39 traktorn knuffar fyrkanten bakom tornet, gula cirkeln trillar ner och rullar iväg; utan vita kanter)",
+  "fixedAt": 1797808526171
  },
  "01tbkrei2cmxtkh4s1": {
   "ep": "tittut-fordon",
@@ -25444,9 +25447,10 @@
   "sec": 111,
   "tags": [],
   "note": "make tractor be bakom klossarna nu kom den fram till vänster",
-  "fixed": false,
+  "fixed": true,
   "at": 1797633337969,
-  "render": "2026-12-18 23:17 (1:39 traktorn knuffar fyrkanten bakom tornet, gula cirkeln trillar ner och rullar iväg; utan vita kanter)"
+  "render": "2026-12-18 23:17 (1:39 traktorn knuffar fyrkanten bakom tornet, gula cirkeln trillar ner och rullar iväg; utan vita kanter)",
+  "fixedAt": 1797808526171
  },
  "fblckrpgwbmxtki07l": {
   "ep": "tittut-fordon",
@@ -25454,9 +25458,10 @@
   "sec": 73,
   "tags": [],
   "note": "more teasing hinting by one item then another then reveal",
-  "fixed": false,
+  "fixed": true,
   "at": 1797633378705,
-  "render": "2026-12-18 23:17 (1:39 traktorn knuffar fyrkanten bakom tornet, gula cirkeln trillar ner och rullar iväg; utan vita kanter)"
+  "render": "2026-12-18 23:17 (1:39 traktorn knuffar fyrkanten bakom tornet, gula cirkeln trillar ner och rullar iväg; utan vita kanter)",
+  "fixedAt": 1797808526171
  },
  "933eguqcccmxwgjb45": {
   "ep": "tittut-fordon",
@@ -25464,8 +25469,9 @@
   "sec": 85,
   "tags": [],
   "note": "more peeking and maybe first behind onething and then another and then from side",
-  "fixed": false,
+  "fixed": true,
   "at": 1797808119557,
-  "render": "2026-12-19 11:55 (blåare himmel, lastbilen innanför kanten, traktorn retas bakom högen och hinken, tittut bakom klossarna, inget konstigt klipp före finalen)"
+  "render": "2026-12-19 11:55 (blåare himmel, lastbilen innanför kanten, traktorn retas bakom högen och hinken, tittut bakom klossarna, inget konstigt klipp före finalen)",
+  "fixedAt": 1797808526171
  }
 }
