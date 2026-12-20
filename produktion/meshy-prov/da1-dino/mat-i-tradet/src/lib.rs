@@ -7,7 +7,7 @@
 //! Y vrider och dinon går mot +Z (åt höger i bild). Stenen är 3D (samma toon och kontur, så att fötterna står PÅ den);
 //! trädet, grenen och frukten är 2D, projicerade ur 3D-punkter. Kritan ritar med 102:s port av kritan-ritar.js.
 //! v2 (Sanna 20/12): ny plats och nytt träd, samma manus. Bakgrunden är en platta ur 101:s värld Dis och motljus
-//! (`varld.mjs` → media/varld.jpg) och trädet en hög palm i samma stil (bladen når mammans mun, frukten hänger i ett blad).
+//! (`varld.mjs` → media/varld.jpg; molnen, solstrålarna, fröna och vattenfallet rör sig som i 101, `himlen_ror`, `vattenfall`) och trädet en hög palm i samma stil (bladen når mammans mun, frukten hänger i ett blad).
 use fframes::three_d::*;
 fframes::include_media_dir!(pub struct Bilder, "media");
 use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video};
@@ -853,7 +853,7 @@ impl Mamma {
         let hog = mjuk((tv - MAMMA_HOG) / 1.5) * (1. - mjuk((tv - MAMMA_HOG - 2.4) / 1.5));
         let hbett = fonster(tv, MAMMA_HOG + 1.5, MAMMA_HOG + 1.8, 0.08);
         let htugg = fonster(tv, MAMMA_HOG + 1.85, MAMMA_HOG + 2.5, 0.08) * (0.5 - 0.5 * (TAU * 2.4 * (tv - MAMMA_HOG)).cos());
-        let ater = (1. - titta) * (1. - trost) * (1. - hog);
+        let ater = mamma_ater(t, tv);
         let u = ((tv + 1.3) / MAMMA_NAPP).fract();
         let strack = if u < 0.18 { mjuk(u / 0.18) } else { 1. - mjuk((u - 0.18) / 0.25) };
         let gap = fonster(u, 0.05, 0.2, 0.05);
@@ -884,6 +884,16 @@ impl Mamma {
         }
     }
 }
+
+/// hur mycket mamman äter i kronan (0–1): inte när hon tittar på barnet, tröstar eller sträcker sig till de högsta löven
+fn mamma_ater(t: f64, tv: f64) -> f64 {
+    let titta = mjuk((t - 27.4) / 1.0);
+    let trost = fonster(tv, TROST.0, TROST.1, 0.5);
+    let hog = mjuk((tv - MAMMA_HOG) / 1.5) * (1. - mjuk((tv - MAMMA_HOG - 2.4) / 1.5));
+    (1. - titta) * (1. - trost) * (1. - hog)
+}
+/// biten av bladet som mamman nappar av (m)
+const BIT: f32 = 0.28;
 
 /// mammans ansiktsstorlek mot modellen (mäts i bild)
 const MAMMA_ANSIKTE: f64 = 1.0;
@@ -1141,7 +1151,7 @@ impl Dino {
     /// palmen bakom dinon (Mat i trädet v2, Sanna 20/12: en hög DA-1-palm i 101:s Dis och motljus): lång lätt böjd stam med ringar,
     /// breda platta blad som bakgrundens palmer (varld.js palmbild), solen uppe till vänster. Allt 2D, projicerat ur 3D-punkter.
     /// Mamman nappar i två bladspetsar (en låg, en hög) och frukten hänger i spetsen på ett hängande blad åt vänster
-    fn tradet<'a>(&self, cam: &Camera, t: f64) -> (Svgr<'a>, Svgr<'a>, Svgr<'a>) {
+    fn tradet<'a>(&self, cam: &Camera, t: f64, mun: Vec3) -> (Svgr<'a>, Svgr<'a>, Svgr<'a>) {
         let bas = vec3(TRAD[0], 0., TRAD[1]);
         let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
         let b = pr(bas);
@@ -1181,19 +1191,46 @@ impl Dino {
             let m = [c[0] + 0.5 * dx, c[1] + 0.5 * dy - bule];
             let mut nx = -dy / l; let mut ny = dx / l;
             if ny > 0. { nx = -nx; ny = -ny; }   // normalen uppåt
-            let w = 0.22 * l.min(1.25 * kp);
+            let w = 0.27 * l.min(1.7 * kp);
             let d = format!("M{} Q{:.1},{:.1} {} Q{:.1},{:.1} {} Z", pt(c), m[0] + nx * w, m[1] + ny * w, pt(e), m[0] - 1.3 * nx * w, m[1] - 1.3 * ny * w, pt(c));
             let nv = format!("M{} Q{:.1},{:.1} {}", pt(c), m[0] + 0.1 * nx * w, m[1] + 0.1 * ny * w, pt(e));
             fframes::svgr!(<g><path d={d} fill={fill} /><path d={nv} fill="none" stroke={nerv} stroke-width={0.014 * kp} stroke-linecap="round" opacity="0.6" /></g>)
         };
-        let ut = |dz: f32, dy: f32| pr(krona + vec3(0., dy, dz));
+        let ut = |dz: f32, dy: f32| pr(krona + vec3(0., 1.35 * dy, 1.35 * dz));   // bladen 35 % längre (Sanna 20/12: "bigger leafs")
         // mamman nappar i bladspetsarna, som rycker till och fjädrar tillbaka (spetsen göms bakom hennes nos)
         let lu = ((tv() + 1.3) / MAMMA_NAPP).fract();
         let ryck = if lu > 0.18 { let s = (lu - 0.18) * MAMMA_NAPP; -0.03 * (TAU * 1.4 * s).cos() * (-2.2 * s).exp() } else { 0. };
         let hs = tv() - (MAMMA_HOG + 1.6);
         let hryck = if hs > 0. { -0.03 * (TAU * 1.4 * hs).cos() * (-2.2 * hs).exp() } else { 0. };
-        let lag_spets = pr(self.mamma.lov + vec3(0., ryck as f32 - 0.02, 0.1));
-        let hog_spets = pr(self.mamma.lov_hog + vec3(0., hryck as f32 - 0.02, 0.1));
+        // mamman biter av en bit av bladspetsen (Sanna 20/12: "release a leaf and eat it"): spetsen når fram till munnen utifrån
+        // (aldrig in i huvudet), efter bettet är bladet en bit kortare och biten sitter i munnen, framför henne, och tuggas in;
+        // bladet växer långsamt ut igen innan nästa napp. Bara när hon äter (mamma_ater), annars är bladet helt
+        let napp = ((tv() + 1.3) / MAMMA_NAPP).floor();
+        let tb = napp * MAMMA_NAPP - 1.3 + 0.18 * MAMMA_NAPP;
+        let bet = lu > 0.18 && mamma_ater(berattelse(tb), tb) > 0.5;
+        let (kort, bit) = if bet { (1. - mjuk((lu - 0.6) / 0.38), 1. - mjuk((lu - 0.3) / 0.5)) } else { (0., 0.) };
+        // det höga bettet (stor och liten): samma sak en gång
+        let hb = tv() - (MAMMA_HOG + 1.62);
+        let (hkort, hbit) = if hb > 0. { (1. - mjuk((hb - 2.5) / 3.), 1. - mjuk((hb - 0.3) / 0.8)) } else { (0., 0.) };
+        let spets = |lov: Vec3, ry: f64, k: f64| { let full = lov + vec3(0., ry as f32 - 0.02, 0.); full + (krona - full).normalize() * BIT * k as f32 };
+        let lag_spets = pr(spets(self.mamma.lov, ryck, kort));
+        let hog_spets = pr(spets(self.mamma.lov_hog, hryck, hkort));
+        let tugg = (TAU * 2.1 * tv()).sin() as f32;
+        let mut bitar: Vec<Svgr<'a>> = vec![];
+        for (lov, b) in [(self.mamma.lov, bit), (self.mamma.lov_hog, hbit)] {
+            if b < 0.03 { continue; }
+            let fram = (lov - mun).normalize();
+            let a = pr(mun + fram * 0.02);
+            let e = pr(mun + fram * (0.02 + BIT * b as f32) + vec3(0., -0.05 * b as f32 + 0.012 * tugg, 0.));
+            let (dx, dy) = (e[0] - a[0], e[1] - a[1]);
+            let l = (dx * dx + dy * dy).sqrt().max(1.);
+            let (nx, ny) = (-dy / l, dx / l);
+            let w = 0.4 * l;
+            let mm = [a[0] + 0.5 * dx, a[1] + 0.5 * dy];
+            let d = format!("M{} Q{:.1},{:.1} {} Q{:.1},{:.1} {} Z", pt(a), mm[0] + nx * w, mm[1] + ny * w, pt(e), mm[0] - nx * w, mm[1] - ny * w, pt(a));
+            let nv = format!("M{} L{}", pt(a), pt(e));
+            bitar.push(fframes::svgr!(<g><path d={d} fill="#3E9B80" /><path d={nv} fill="none" stroke="#267E68" stroke-width={0.012 * kp} stroke-linecap="round" opacity="0.6" /></g>));
+        }
         // svaj i vinden (verklig tid), mjukt
         let sv = |i: f32| 0.025 * (TAU as f32 * tv() as f32 / 4.3 + 1.7 * i).sin();
         let bak: Vec<Svgr<'a>> = vec![
@@ -1229,7 +1266,7 @@ impl Dino {
             let d = format!("M{} Q{:.1},{:.1} {}", pt(g1), g1[0] - 0.01 * kg, (g1[1] + f[1]) / 2., pt(f));
             gr.push(fframes::svgr!(<path d={d} fill="none" stroke="#6E5240" stroke-width={0.016 * kg} stroke-linecap="round" />));
         }
-        (trad, fframes::svgr!(<g filter="url(#korn)">{gr}</g>), Svgr::empty())
+        (trad, fframes::svgr!(<g filter="url(#korn)">{gr}</g>), fframes::svgr!(<g filter="url(#korn)">{bitar}</g>))
     }
 
     /// frukten: rund och röd-orange med ett litet blad; i bettet glider den in i munnen och krymper
@@ -1307,7 +1344,7 @@ impl Video for Dino {
         let (mbf, mbm) = (self.renderer.render(&mf, &cam), self.renderer.render(&mm, &cam));
         let mansikte = self.mamma.ans.rita(&mf, &cam, mmin);
         let frukt = self.frukten(&f, &cam, t);
-        let (trad, gren, blad) = self.tradet(&cam, t);
+        let (trad, gren, blad) = self.tradet(&cam, t, self.mamma.mun_varld(&mf));
         let Some(ang) = ctx.get_image("varld.jpg") else { return Svgr::empty() };
         // den långa helbilden står inte still: hela bilden glider sakta 3,5 % närmare (som en zoom, så inget glider mot ängen);
         // när kameran åker in mot närbilden går zoomen tillbaka
@@ -1325,6 +1362,9 @@ impl Video for Dino {
         let moln: Vec<Svgr<'a>> = [(300., -420., 260., 70.), (1250., -620., 340., 80.), (1700., -300., 220., 55.), (700., -880., 300., 70.)].iter().enumerate()
             .map(|(i, &(x, y, rx, ry))| { let x = x + 6. * mtv * (0.6 + 0.2 * i as f64); fframes::svgr!(<g><ellipse cx={x} cy={y} rx={rx} ry={ry} /><ellipse cx={x + 0.4 * rx} cy={y - 0.45 * ry} rx={0.6 * rx} ry={0.8 * ry} /><ellipse cx={x - 0.45 * rx} cy={y - 0.25 * ry} rx={0.5 * rx} ry={0.7 * ry} /></g>) }).collect();
         let btr = format!("translate(0 {tipp_px:.1}) translate(960 700) scale({bs}) translate(-960 -700) translate(960 700) scale(1.12) translate(-960 -700)");
+        // det som rör sig i 101:s värld (varld.js, i plattans koordinater, kam.x 760): tre moln glider 2,2 px/s, solstrålarna
+        // andas (screen, bara ovanför marken) och 18 frön svävar i ljuset
+        let (himmel_moln, solstralar, fron) = himlen_ror(ctx, tv());
         let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
         // mammans skugga mitt under fötterna
         let mfot = self.mamma.tar.iter().map(|(id, _)| { let w = mf.world_matrix(*id).w_axis; vec3(w.x, 0., w.z) }).sum::<Vec3>() / self.mamma.tar.len().max(1) as f32;
@@ -1516,6 +1556,9 @@ impl Video for Dino {
                 <radialGradient id="skugga"><stop offset="0" stop-color="#5A4A7A" stop-opacity="0.3" /><stop offset="1" stop-color="#5A4A7A" stop-opacity="0" /></radialGradient>
                 <radialGradient id="pol"><stop offset="0" stop-color="#5A4A7A" stop-opacity="0.3" /><stop offset="0.6" stop-color="#5A4A7A" stop-opacity="0.16" /><stop offset="1" stop-color="#5A4A7A" stop-opacity="0" /></radialGradient>
                 <radialGradient id="tradskugga"><stop offset="0" stop-color="#5A4A7A" stop-opacity="0.18" /><stop offset="0.65" stop-color="#5A4A7A" stop-opacity="0.13" /><stop offset="1" stop-color="#5A4A7A" stop-opacity="0" /></radialGradient>
+                <clipPath id="ovanmark"><rect x="-3000" y="-3000" width="8000" height="3835" /></clipPath>
+                <radialGradient id="fro_vit"><stop offset="0" stop-color="#FFFFFF" /><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.55" /><stop offset="1" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+                <radialGradient id="fro"><stop offset="0" stop-color="#FFFBE0" /><stop offset="0.5" stop-color="#FFFBE0" stop-opacity="0.55" /><stop offset="1" stop-color="#FFFBE0" stop-opacity="0" /></radialGradient>
                 <radialGradient id="lov" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#4B9A84" /><stop offset="1" stop-color="#3F917A" /></radialGradient>
                 <linearGradient id="tuva1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B9A84" /><stop offset="1" stop-color="#2D7A66" /></linearGradient>
                 <linearGradient id="tuva2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F917A" /><stop offset="1" stop-color="#236350" /></linearGradient>
@@ -1543,7 +1586,13 @@ impl Video for Dino {
             <g transform={skjut}>
             <rect width="1920" height="1080" fill={PAPPER} />
             <g transform={himmel_tr.clone()}><rect x="-400" y="-1600" width="2720" height="1700" fill="url(#himmel)" /><g filter="url(#mjuk)" fill="#FFFDF6" opacity="0.75">{moln}</g></g>
-            <g filter="url(#suddig)"><image href={ang.href()} x="0" y="0" width="1920" height="1080" transform={btr} /></g>
+            <g filter="url(#suddig)"><g transform={btr.clone()}>
+                <image href={ang.href()} x="0" y="0" width="1920" height="1080" />
+                {vattenfall(tv())}
+                {himmel_moln}
+                <g clip-path="url(#ovanmark)" style="mix-blend-mode:screen">{solstralar}</g>
+            </g></g>
+            <g transform={btr}>{fron}</g>
             <g transform={himmel_tr.clone()}><rect x="-400" y="-40" width="2720" height="300" fill="url(#himmelton)" /></g>
             {trad}
             {gren}
@@ -1650,6 +1699,87 @@ fn tuva_bild<'a>(bx: f64, by: f64, hh: f64, fro: u32, mask: &'static str) -> Svg
         blad.push(fframes::svgr!(<path d={d} fill={fill} />));
     }
     fframes::svgr!(<g mask={mask}>{blad}</g>)
+}
+
+/// 101:s hash (varld.js), samma tal som där
+fn hash101(i: f64, k: u32) -> f64 {
+    let mut h = ((i.round() as i64 as u32) ^ (k + 1).wrapping_mul(0x9E37_79B1)).wrapping_mul(0x85EB_CA6B);
+    h ^= h >> 15; h = h.wrapping_mul(0xC2B2_AE35); h ^= h >> 13; h = h.wrapping_mul(0x27D4_EB2F); h ^= h >> 16;
+    h as f64 / 4294967296.
+}
+/// molnen, solstrålarna och fröna ur 101:s värld (varld.js himmel, stralar, fron) med kameran där plattan gjordes (kam.x 760, z 1)
+fn himlen_ror<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> (Vec<Svgr<'a>>, Vec<Svgr<'a>>, Vec<Svgr<'a>>) {
+    let mut moln = vec![];
+    for (fil, wx, wy, w, h) in [("moln-1.png", -480., 150., 760., 230.), ("moln-2.png", 330., 70., 560., 180.), ("moln-3.png", 1180., 215., 680., 210.)] {
+        if let Some(b) = ctx.get_image(fil) { let x = 960. + wx + t * 2.2 - 760. * 0.06; moln.push(fframes::svgr!(<image href={b.href()} x={x} y={wy} width={w} height={h} />)); }
+    }
+    let mut stralar = vec![];
+    if let Some(b) = ctx.get_image("strale.png") {
+        for i in -3..=3 {
+            let i = i as f64;
+            if hash101(i, 71) < 0.3 { continue; }
+            let wx = i * 620. + 240. * hash101(i, 72);
+            let w = 90. + 110. * hash101(i, 73);
+            let a = 0.27 * 1.5 * (0.75 + 0.25 * (t * 0.45 + i * 2.3).sin());
+            let tr = format!("translate({:.1} 820) rotate({:.3})", 960. + wx - 760. * 0.6, 0.5f64.to_degrees());
+            stralar.push(fframes::svgr!(<image href={b.href()} x="-1300" y={-w / 2.} width="1300" height={w} transform={tr} opacity={a} />));
+        }
+    }
+    let fron = (0..18).map(|i| {
+        let i = i as f64;
+        let x = ((hash101(i, 81) * 2500. + t * (7. + 9. * hash101(i, 83)) - 760. * 1.25) % 2500. + 2500.) % 2500. - 290.;
+        let y = 330. + hash101(i, 82) * 470. + 16. * (t * 0.6 + i).sin();
+        let r = 5. + 5. * hash101(i, 84);
+        fframes::svgr!(<circle cx={x} cy={y} r={r} fill="url(#fro)" opacity={0.55 + 0.35 * (t * 1.3 + i * 2.7).sin()} />)
+    }).collect();
+    (moln, stralar, fron)
+}
+
+/// vattenfallet i plattans koordinater, rörligt (Sanna 20/12: "improve waterfall in bg"): 101:s vattenfall (varld.js vattenfall)
+/// ritat ovanpå plattans stillastående, utan diset över sig, så att det blir klarare: banden faller med strimmor, skummet
+/// bubblar, ringar i dammen, diset andas och glittret tänds och släcks. Berget sitter i plattan vid (900, 230), skala 680/1400
+fn vattenfall<'a>(t: f64) -> Svgr<'a> {
+    let lerp = |a: f64, b: f64, u: f64| a + (b - a) * u;
+    let (fx, ft, fb) = (690., 322., 790.);
+    let hylla = ft + 0.42 * (fb - ft);
+    let mut v: Vec<Svgr<'a>> = vec![];
+    v.push(fframes::svgr!(<ellipse cx={fx} cy={fb + 26.} rx="250" ry="30" fill="#DAEFF2" />));
+    for i in 0..3 {
+        let u = (t * 0.16 + i as f64 / 3.).rem_euclid(1.);
+        v.push(fframes::svgr!(<ellipse cx={fx} cy={fb + 26.} rx={90. + 150. * u} ry={9. + 19. * u} fill="none" stroke="#FFFFFF" stroke-width="4" opacity={0.75 * (PI * u).sin()} />));
+    }
+    let band = [(0., 0., ft, hylla + 8., 30., 46.), (0., 0., hylla, fb, 60., 100.), (-34., -116., hylla + 2., fb, 16., 42.), (32., 108., hylla + 6., fb, 14., 36.)];
+    for (bi, &(x0, x1, y0, y1, w0, w1)) in band.iter().enumerate() {
+        let m: Vec<[f64; 3]> = (0..=14).map(|i| { let u = i as f64 / 14.; [fx + lerp(x0, x1, u.powf(1.4)), lerp(y0, y1, u), lerp(w0, w1, u.sqrt())] }).collect();
+        let mut d = format!("M{:.1},{:.1}", m[0][0] - m[0][2] / 2., m[0][1]);
+        for p in m.iter().skip(1) { d += &format!(" L{:.1},{:.1}", p[0] - p[2] / 2., p[1]); }
+        for p in m.iter().rev() { d += &format!(" L{:.1},{:.1}", p[0] + p[2] / 2., p[1]); }
+        d += " Z";
+        let linje = |s: f64| { let mut d = String::new(); for (i, p) in m.iter().enumerate().skip(1) { d += &format!("{}{:.1},{:.1}", if i == 1 { "M" } else { " L" }, p[0] + p[2] * s, p[1]); } d };
+        v.push(fframes::svgr!(<path d={d} fill="#FFFFFF" />));
+        v.push(fframes::svgr!(<circle cx={m[0][0]} cy={m[0][1]} r={m[0][2] / 2.} fill="#FFFFFF" />));
+        v.push(fframes::svgr!(<path d={linje(0.36)} fill="none" stroke="#CDEAEE" stroke-opacity="0.75" stroke-width={m[7][2] * 0.2} stroke-linecap="round" />));
+        for (k, &(s, fa)) in [(-0.2, 0.), (0.12, 61.)].iter().enumerate() {
+            if bi > 1 && k > 0 { continue; }
+            let off = -(t * if bi > 0 { 120. } else { 96. } + fa + bi as f64 * 37.);
+            v.push(fframes::svgr!(<path d={linje(s)} fill="none" stroke="#9FD3DD" stroke-opacity="0.7" stroke-width={(m[7][2] * 0.09).max(3.)} stroke-linecap="round" stroke-dasharray="54 82" stroke-dashoffset={off} />));
+        }
+    }
+    let rund = |x: f64, y: f64, r: f64, a: f64, sy: f64| fframes::svgr!(<ellipse cx={x} cy={y} rx={r} ry={r * sy} fill="url(#fro_vit)" opacity={a} />);
+    for i in 0..4 { let i = i as f64; v.push(rund(fx + (i - 1.5) * 30., hylla + 8. - 4. * (t * 1.1 + i * 2.).sin(), 44. + 5. * (t * 0.9 + i).sin(), 0.95, 1.)); }
+    for i in 0..7 { let i = i as f64; v.push(rund(fx + (i - 3.) * 56. + 10. * (t * 0.5 + i * 1.7).sin(), fb + 2. - 16. * (i % 2.) - 5. * (t * 0.4 + i).sin(), 66. + 14. * (t * 0.35 + i * 2.1).sin(), 0.95, 1.)); }
+    v.push(rund(fx, fb - 40., 330., 0.4 + 0.1 * (t * 0.5).sin(), 0.5));
+    for (i, &(dx, u)) in [(-4., 0.2), (8., 0.38), (-20., 0.62), (22., 0.78), (-96., 0.86), (92., 0.9), (-150., 1.06), (130., 1.05), (10., 1.07)].iter().enumerate() {
+        let a = (t * 2.1 + i as f64 * 1.9).sin().max(0.).powi(3);
+        if a < 0.02 { continue; }
+        let (x, y, r) = (fx + dx, lerp(ft, fb, u), 12. + 5. * (i % 2) as f64);
+        let d = format!("M{x:.1},{:.1} Q{:.1},{:.1} {:.1},{y:.1} Q{:.1},{:.1} {x:.1},{:.1} Q{:.1},{:.1} {:.1},{y:.1} Q{:.1},{:.1} {x:.1},{:.1}",
+            y - r, x + 0.16 * r, y - 0.16 * r, x + r, x + 0.16 * r, y + 0.16 * r, y + r, x - 0.16 * r, y + 0.16 * r, x - r, x - 0.16 * r, y - 0.16 * r, y - r);
+        v.push(fframes::svgr!(<path d={d} fill="#FFFFFF" opacity={a} />));
+    }
+    let s = 680. / 1400.;
+    let tr = format!("translate({:.1} {:.1}) scale({s:.4})", 960. + 318. - 760. * 0.05 - 700. * s, 648. - 860. * s);
+    fframes::svgr!(<g transform={tr}>{v}</g>)
 }
 
 /// frukten gungar sakta på sitt skaft (verklig tid, så den gungar också i pauserna)
