@@ -1119,6 +1119,7 @@ async function hoppFilm(t) {
   let dirK = null;
   if (LANG) { const ti = SEG('titta'), fo = SEG('forsok'), u = t - (ti ? ti[0] : 0);
     if (ti && u >= 1.3 && u < 4.4) { const f = FRUKT_MAL(); mal.set(0, (NIVA(0).h + 1.5 + f.y) / 2 + 0.2, NIVA(0).z + 1.6); bred = 4.4; dirK = new THREE.Vector3(-0.55, -0.42, -0.72); }
+    if (fo && t >= fo[0] - 0.4 && t < fo[1] - 2.2) { const w = mjukk((t - fo[0] + 0.4) / 3.4); bred *= 1 - 0.14 * w; }   /* långsam åkning in medan hon sträcker sig (QA 21/12: helbilden stod still 3,7 s) */
     if (fo && t >= fo[1] - 2.2 && t < fo[1]) { mal.set(0, NIVA(0).h + 1.3, NIVA(0).z + 0.55); bred = 1.6; }
     if (t >= HOPP1[1] + 0.6 && t < HOPP1[1] + 2.3) { mal.set(0, NIVA(0).h + 1.3, NIVA(0).z + 0.55); bred = 1.6; }
     // fler vinklar (Sanna 21/12: "also try more camera angles to enhance pacing and story telling"). Provat och borttaget: kritan över axeln
