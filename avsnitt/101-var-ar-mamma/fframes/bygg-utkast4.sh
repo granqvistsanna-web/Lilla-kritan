@@ -1,0 +1,13 @@
+#!/bin/bash
+# Utkast 4 av 101 i 3D: renderar hela scenen och lägger på kartorna ur utkast 3 (rad 14 och 36) med 0,45 s toning, sedan ljudet.
+set -e
+cd "$(dirname "$0")"
+F=../film; U3=../utkast-3/film/utkast-3.mp4
+mkdir -p $F
+[ "$1" = "--bara-ihop" ] || ../../../target-rust/release/var-ar-mamma101 render 0s..270.37s -o $F/utkast-4-bild.mp4
+ffmpeg -y -v error -i $F/utkast-4-bild.mp4 -i $U3 -filter_complex "
+[1:v]trim=92.83:105.23,setpts=PTS-STARTPTS,scale=1920:1080:flags=lanczos,format=yuva420p,fade=in:st=0:d=0.45:alpha=1,fade=out:st=11.95:d=0.45:alpha=1,setpts=PTS+92.83/TB[k1];
+[1:v]trim=231.43:236.63,setpts=PTS-STARTPTS,scale=1920:1080:flags=lanczos,format=yuva420p,fade=in:st=0:d=0.45:alpha=1,fade=out:st=4.75:d=0.45:alpha=1,setpts=PTS+231.43/TB[k2];
+[0:v][k1]overlay=eof_action=pass[a];[a][k2]overlay=eof_action=pass,format=yuv420p[v]" \
+  -map "[v]" -map 1:a -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k -shortest $F/utkast-4.mp4
+echo klar: $F/utkast-4.mp4
