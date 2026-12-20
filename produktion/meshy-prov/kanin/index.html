@@ -28,20 +28,31 @@ document.body.append(r.domElement);
 const lager2d = document.createElement('canvas'); lager2d.width = W; lager2d.height = H; document.body.append(lager2d); const ctx = lager2d.getContext('2d');
 const scen = new THREE.Scene(), kam = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
 
+// Rosies 2D-look som standard (Sanna 20/12: "closer match the rosie styling", format/3d-dinor.md "2D-look på 3D-rigg"): inget ljus, platta färgfält,
+// jämn linje i en mörk ton av figurens egen färg, munnen ännu mörkare, drömsk rosa och persika himmel med mjuka moln, teal mark med mjuka fläckar.
+// ?stil=pastell ger den förra looken (lätt oljepastell per lager, grön bakgrund utan horisont), ?stil=collage och ?stil=enfarg som förut.
+const STILQ = q.get('stil') || 'rosie', ROSIE = STILQ === 'rosie';
 // himmel och mark som Rosies riggtest
 { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512);
   gr.addColorStop(0, '#f1b9d2'); gr.addColorStop(0.16, '#f6c6cb'); gr.addColorStop(0.27, '#fbd3bd'); gr.addColorStop(0.33, '#fee2c8'); gr.addColorStop(0.36, '#fff0dc'); gr.addColorStop(1, '#fff0dc');
   g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
+  if (ROSIE) { g.filter = 'blur(14px)'; let fro = 5; const slump = () => (fro = (fro * 16807) % 2147483647) / 2147483647;   // Rosies mjuka moln
+    for (let i = 0; i < 4; i++) { const x = 60 + 900 * slump(), y = 25 + 95 * slump(), w = 70 + 110 * slump();
+      g.fillStyle = `rgba(255,242,244,${0.22 + 0.12 * slump()})`; for (let k = 0; k < 4; k++) { g.beginPath(); g.ellipse(x + (k - 1.5) * w * 0.45, y - (k % 3 ? 8 : 0), w * 0.42, w * 0.2, 0, 0, 2 * Math.PI); g.fill(); } }
+    g.filter = 'none'; }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scen.background = t; }
 // helt grön bakgrund utan horisont (Sanna 20/12: "make bg fully green no horisent"): himlen och dimman i markens grön, så marken går över i bakgrunden; ?himmel visar den rosa himlen
-const GRON = q.has('himmel') ? null : new THREE.Color('#3f9d80');
+const GRON = q.has('himmel') || ROSIE ? null : new THREE.Color('#3f9d80');
 if (GRON) scen.background = GRON;
 // collage (Sanna 20/12: "work creatively with textures … collage effect … texture belongs to item", "test 1 and 4"): ?stil=collage
 const COLLAGE = q.get('stil') === 'collage';
 // lätt oljepastell per lager (Sanna 20/12: "can light oil pastel look be for layers and not as a overall layer on video"): samma drag och tandning
 // som pastell() nedan, men i varje sak egen skuggare och i sakens egna koordinater: kaninens drag sitter i kroppens vilorum och följer med,
 // markens drag ligger på marken. Ansiktet och konturerna lämnas rena. ?lager=0 av, ?lager=0.8 kraftigare; ?pastell=1 ger det gamla filtret över bilden.
-const LAGER = q.has('lager') ? +q.get('lager') : 0.5;
+// helt platt (Sanna 20/12: "try to make it fully flat with no texture"): ?stil=enfarg, en färg per del (päls, tröja, krage, nos/mage, inneröron),
+// ingen toon, ingen pastell, slät mark. Linjerna och 2D-ansiktet är kvar.
+const ENFARG = q.get('stil') === 'enfarg';
+const LAGER = ENFARG || ROSIE ? 0 : q.has('lager') ? +q.get('lager') : 0.5;
 const PX_M = 520;   // bildpunkter per meter vid kaninen i helbild: dragen blir lika stora som filtrets (55 × 4 px, fält om 90 px)
 const LAGER_GLSL = `
   float lh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -93,7 +104,7 @@ const markBild = (() => { const c = document.createElement('canvas'); c.width = 
   g.fillStyle = '#3f9d80'; g.fillRect(0, 0, 2048, 2048);
   let fro = 7; const slump = () => (fro = (fro * 16807) % 2147483647) / 2147483647;
   g.filter = 'blur(5px)';
-  for (let i = 0; i < 260; i++) { const r0 = (0.06 + 0.1 * slump()) * PX, rx = r0 * (1.4 + slump()), x = slump() * 2048, y = slump() * 2048; g.fillStyle = slump() < 0.5 ? '#39977b' : '#47a789';
+  if (!ENFARG) for (let i = 0; i < 260; i++) { const r0 = (0.06 + 0.1 * slump()) * PX, rx = r0 * (1.4 + slump()), x = slump() * 2048, y = slump() * 2048; g.fillStyle = slump() < 0.5 ? '#39977b' : '#47a789';
     for (const dx of [-2048, 0, 2048]) for (const dy of [-2048, 0, 2048]) { g.beginPath(); g.ellipse(x + dx, y + dy, rx, r0, 0, 0, 2 * Math.PI); g.fill(); } }
   g.filter = 'none'; if (COLLAGE) papper(g, 2048, 1, 14, 5);   // marken som ett ark: fibrerna sitter i markens bild och följer marken
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(400 / 16, 400 / 16); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t; })();
@@ -104,7 +115,7 @@ scen.fog = GRON ? new THREE.Fog(GRON, 4, 22) : new THREE.Fog(0xe9dccb, 12, 70);
   yta.rotation.x = -Math.PI / 2; yta.receiveShadow = true; scen.add(yta); }
 
 // kaninen: platta färgfält (texturens färger samlade till några få), jämn tuschkontur som skal
-const KONTUR = new THREE.Color('#7d5a52'), TJOCK = 0.008, KONTUR_PX = Math.max(1.6, W / 1280 * 2.6);   // lite tunnare (Sanna 20/12: "make outline a bit thinner"; katten 3,4)
+const KONTUR = new THREE.Color(ROSIE ? '#98461c' : '#7d5a52'), TJOCK = 0.008, KONTUR_PX = Math.max(1.6, W / 1280 * 2.6);   // lite tunnare (Sanna 20/12: "make outline a bit thinner"; katten 3,4)
 function konturMaterial() {
   const m = new THREE.MeshBasicMaterial({ color: KONTUR, side: THREE.BackSide, fog: false });
   // jämn bredd i bilden (Sanna 20/12: "polish lines they look messy"): skalet flyttas ut längs normalen i bildens plan, KONTUR_PX bildpunkter oavsett avstånd och bulor
@@ -160,11 +171,24 @@ function plattTextur(img, antal) {
   // collage: varje samlad färg får ett material efter sin ton (0 päls, 1 kräm, 2 tröja, 3 krage/vitt, 4 rosa i öronen, 5 mörkt), en karta i samma UV
   { const hsl = ([R, G, B]) => { const c = new THREE.Color(R / 255, G / 255, B / 255), o = {}; c.getHSL(o); return o; };
     const slag = mitt.map(m => { const { h, s: sa, l } = hsl(m), H = h * 360;
+      if (window.ORA_FARG && m.every((x, i) => Math.round(x) === window.ORA_FARG[i])) return 6;   // inneröronens rosa
       if (l < 0.3) return 5; if (l > 0.86 && sa < 0.35) return 3; if ((H > 330 || H < 12) && sa > 0.25) return 2; if (H < 25 && l > 0.68) return 4; if (l > 0.7) return 1; return 0; });
     window.FARGER = mitt.map((m, i) => [m.map(Math.round), slag[i]]);
     const mittR = mitt.map(m => m.map(x => Math.min(255, Math.max(0, Math.round(x)))));   // bildpunkterna är heltal, mitten flyttal
     const idc = document.createElement('canvas'); idc.width = idc.height = N; const ig = idc.getContext('2d'), id = ig.createImageData(N, N);
     for (let k = 0; k < px.length; k += 4) { const j = mittR.findIndex(m => m[0] === px[k] && m[1] === px[k + 1] && m[2] === px[k + 2]); const v = (j < 0 ? 0 : slag[j]) * 32 + 16; id.data[k] = id.data[k + 1] = id.data[k + 2] = v; id.data[k + 3] = 255; }
+    // en färg per del: varje bildpunkt får sin klass vanligaste färg
+    if (ENFARG) { const n = mittR.map(() => 0); for (let k = 0; k < px.length; k += 4) { const j = mittR.findIndex(m => m[0] === px[k] && m[1] === px[k + 1] && m[2] === px[k + 2]); if (j >= 0) n[j]++; }
+      const bast = {}; mittR.forEach((m, j) => { const c = slag[j]; if (!bast[c] || n[j] > n[bast[c]]) bast[c] = j; });
+      for (let k = 0; k < px.length; k += 4) { const j = mittR.findIndex(m => m[0] === px[k] && m[1] === px[k + 1] && m[2] === px[k + 2]); if (j < 0) continue; const e = mittR[bast[slag[j]]]; px[k] = e[0]; px[k + 1] = e[1]; px[k + 2] = e[2]; }
+      // nosen (en egen ö i nätet) i Meshys egen nosfärg, annars blev den pälsfärgad
+      if (BENDATA.nosen && kropp) { const ns = new Set(BENDATA.nosen), uv = kropp.geometry.attributes.uv, ix = kropp.geometry.index.array;
+        const m = document.createElement('canvas'); m.width = m.height = N; const mg = m.getContext('2d'); mg.fillStyle = mg.strokeStyle = '#fff';
+        for (let k = 0; k < ix.length; k += 3) { if (!ns.has(ix[k])) continue; mg.beginPath(); for (let j = 0; j < 3; j++) { const u = uv.getX(ix[k + j]) * N, v = uv.getY(ix[k + j]) * N; j ? mg.lineTo(u, v) : mg.moveTo(u, v); } mg.closePath(); mg.fill(); mg.stroke(); }
+        const mk = mg.getImageData(0, 0, N, N).data, og = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); og.canvas.width = og.canvas.height = N; og.drawImage(img, 0, 0, N, N);
+        const od = og.getImageData(0, 0, N, N).data; let r = 0, gg = 0, b = 0, c = 0; for (let k = 0; k < px.length; k += 4) if (mk[k] > 128) { r += od[k]; gg += od[k + 1]; b += od[k + 2]; c++; }
+        if (c) for (let k = 0; k < px.length; k += 4) if (mk[k] > 128) { px[k] = r / c; px[k + 1] = gg / c; px[k + 2] = b / c; } }
+      g.putImageData(d, 0, 0); window.ENFARGER = Object.fromEntries(Object.entries(bast).map(([c, j]) => [c, mittR[j]])); }
     ig.putImageData(id, 0, 0); ID_KARTA = new THREE.CanvasTexture(idc); ID_KARTA.flipY = false; ID_KARTA.minFilter = ID_KARTA.magFilter = THREE.NearestFilter; ID_KARTA.generateMipmaps = false; }   // röd t-tröja (Sanna 20/12: "add a red t-shit to cat"), kanin3-trojan.png: målad i texturen, kanterna lagda i 3D (README)
   const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
@@ -183,10 +207,10 @@ if (q.has('diag')) { const pos = kropp.geometry.attributes.position, v = new THR
   window.DIAG = { V, index: Array.from(kropp.geometry.index.array), ben: B, bind: kropp.bindMatrix.toArray(), varld: kropp.matrixWorld.toArray() }; throw new Error('diag klar'); }
 let ID_KARTA = null;
 const STIL = q.get('stil') || 'platt';   // ?stil=tex visar Meshys textur som den är
-const KARTA = STIL === 'tex' ? kropp.material.map : plattTextur(kropp.material.map.image, +(q.get('farger') || 8));
+const KARTA = STIL === 'tex' && !ENFARG ? kropp.material.map : plattTextur(kropp.material.map.image, +(q.get('farger') || 8));
 // lite djup (Sanna 20/12: "add slight depth to cat"): mjuk toon i tre steg, ljusa sidan i texturens egen färg, skuggsidan ca 12 % mörkare; ?djup=0 helt platt
 // (r160: ljuset delas med π, så omgivningen 2,14 + solen 1,07 ger 1,02 i ljuset och 0,89 i skuggan)
-const DJUP = q.get('djup') !== '0';
+const DJUP = q.get('djup') !== '0' && !ENFARG && !ROSIE;
 const tonG = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 215, 215, 215, 255, 255, 255, 255, 255]), 3, 1); tonG.minFilter = tonG.magFilter = THREE.LinearFilter; tonG.needsUpdate = true;
 kropp.material = DJUP ? new THREE.MeshToonMaterial({ map: KARTA, gradientMap: tonG, fog: false }) : new THREE.MeshBasicMaterial({ map: KARTA, fog: false });
 // collage, alternativ 1: varje färgfält får ett eget papper eller tyg, räknat i kroppens vilorum (positionen före skinning),
@@ -257,8 +281,45 @@ const MORRHAR = new Set(BENDATA.morrhar || []), NOSEN = new Set(BENDATA.nosen ||
 // som mjuka streck genom rot, mitt och spets (hörnen följer huden). ?morrhar=3d visar Meshys strån.
 const MORR_2D = q.get('morrhar') !== '3d';
 if (MORR_2D && MORRHAR.size) { const ix = kropp.geometry.index.array, ut = []; for (let k = 0; k < ix.length; k += 3) if (!MORRHAR.has(ix[k])) ut.push(ix[k], ix[k + 1], ix[k + 2]); kropp.geometry.setIndex(ut); }
+// mjukare kontur (Sanna 20/12: "how can we make outlines more smooth" → "Smooth the mesh + 2x"): ett Loop-steg på kroppen när sidan laddas.
+// Varje triangel blir fyra och ytan rundas, så siluetten (och konturskalet runt den) får inga raka bitar och hörn. De gamla hörnen behåller sina nummer
+// (morrhår, nos, sulor och ansiktet pekar på dem); nya punkter mitt på kanterna får medel av uv och benvikter (de fyra största). ?slat=0 stänger av.
+const FORALDER = (() => { if (q.get('slat') === '0') return null;
+  const g = kropp.geometry, P = g.attributes.position, UV = g.attributes.uv, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight, ix = g.index.array, n0 = P.count;
+  // svetsa på läge, så att sömmar i uv inte blir kanter i formen
+  const wid = new Int32Array(n0), nyckel = new Map(); let nw = 0;
+  for (let i = 0; i < n0; i++) { const k = `${Math.round(P.getX(i) * 1e5)},${Math.round(P.getY(i) * 1e5)},${Math.round(P.getZ(i) * 1e5)}`; let w = nyckel.get(k); if (w === undefined) { w = nw++; nyckel.set(k, w); } wid[i] = w; }
+  const wp = new Float64Array(nw * 3); for (let i = 0; i < n0; i++) { wp[3 * wid[i]] = P.getX(i); wp[3 * wid[i] + 1] = P.getY(i); wp[3 * wid[i] + 2] = P.getZ(i); }
+  const kant = new Map(), ek = (a, b) => a < b ? a * nw + b : b * nw + a, gr = Array.from({ length: nw }, () => new Set());
+  for (let t = 0; t < ix.length; t += 3) for (let j = 0; j < 3; j++) { const a = wid[ix[t + j]], b = wid[ix[t + (j + 1) % 3]], c = wid[ix[t + (j + 2) % 3]];
+    const k = ek(a, b); (kant.get(k) || kant.set(k, []).get(k)).push(c); gr[a].add(b); gr[b].add(a); }
+  const kantvx = new Set(); for (const [k, o] of kant) if (o.length !== 2) { kantvx.add(Math.floor(k / nw)); kantvx.add(k % nw); }
+  // nya lägen för de gamla hörnen (Loop, kanthörn står still)
+  const np = new Float64Array(wp); for (let w = 0; w < nw; w++) { const n = gr[w].size; if (!n || kantvx.has(w)) continue; const be = n === 3 ? 3 / 16 : 3 / (8 * n);
+    for (let d = 0; d < 3; d++) { let s = 0; for (const m of gr[w]) s += wp[3 * m + d]; np[3 * w + d] = (1 - n * be) * wp[3 * w + d] + be * s; } }
+  const kantlage = (a, b) => { const o = kant.get(ek(a, b)), r = [0, 0, 0];
+    for (let d = 0; d < 3; d++) r[d] = o.length === 2 ? 0.375 * (wp[3 * a + d] + wp[3 * b + d]) + 0.125 * (wp[3 * o[0] + d] + wp[3 * o[1] + d]) : 0.5 * (wp[3 * a + d] + wp[3 * b + d]); return r; };
+  const pos = [], uv = [], si = [], sw = [];
+  for (let i = 0; i < n0; i++) { const w = wid[i]; pos.push(np[3 * w], np[3 * w + 1], np[3 * w + 2]); uv.push(UV.getX(i), UV.getY(i)); for (let k = 0; k < 4; k++) { si.push(SI.getComponent(i, k)); sw.push(SW.getComponent(i, k)); } }
+  const mitt = new Map(), mittpunkt = (a, b) => { const k = a < b ? a * n0 + b : b * n0 + a; let m = mitt.get(k); if (m !== undefined) return m; m = pos.length / 3; mitt.set(k, m);
+    pos.push(...kantlage(wid[a], wid[b])); uv.push((UV.getX(a) + UV.getX(b)) / 2, (UV.getY(a) + UV.getY(b)) / 2);
+    const v = new Map(); for (const i of [a, b]) for (let k = 0; k < 4; k++) { const w = SW.getComponent(i, k); if (w > 0) { const bi = SI.getComponent(i, k); v.set(bi, (v.get(bi) || 0) + w / 2); } }
+    const topp = [...v].sort((x, y) => y[1] - x[1]).slice(0, 4), sum = topp.reduce((s, x) => s + x[1], 0) || 1;
+    for (let k = 0; k < 4; k++) { si.push(topp[k] ? topp[k][0] : 0); sw.push(topp[k] ? topp[k][1] / sum : 0); } return m; };
+  const nix = [], foralder = [];
+  for (let t = 0; t < ix.length; t += 3) { const [a, b, c] = [ix[t], ix[t + 1], ix[t + 2]], ab = mittpunkt(a, b), bc = mittpunkt(b, c), ca = mittpunkt(c, a);
+    nix.push(a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca); foralder.push(a, a, a, a); }
+  const ng = new THREE.BufferGeometry(); ng.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); ng.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  ng.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); ng.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); ng.setIndex(nix);
+  // normaler på den svetsade formen, så att toonljuset inte får streck vid sömmarna
+  { const sv = mergeVertices(ng.clone().deleteAttribute('uv').deleteAttribute('skinIndex').deleteAttribute('skinWeight'), 1e-5); sv.computeVertexNormals();
+    const nn = new Map(), sp = sv.attributes.position, sn = sv.attributes.normal, nk = (x, y, z) => `${Math.round(x * 1e5)},${Math.round(y * 1e5)},${Math.round(z * 1e5)}`;
+    for (let i = 0; i < sp.count; i++) nn.set(nk(sp.getX(i), sp.getY(i), sp.getZ(i)), [sn.getX(i), sn.getY(i), sn.getZ(i)]);
+    const N = new Float32Array(pos.length); for (let i = 0; i < pos.length / 3; i++) N.set(nn.get(nk(pos[3 * i], pos[3 * i + 1], pos[3 * i + 2])) || [0, 1, 0], 3 * i);
+    ng.setAttribute('normal', new THREE.BufferAttribute(N, 3)); }
+  g.dispose(); kropp.geometry = ng; kropp.frustumCulled = false; return foralder; })();
 { const g = new THREE.BufferGeometry(); g.setAttribute('position', kropp.geometry.attributes.position);
-  { const ix = kropp.geometry.index.array, ut = []; for (let k = 0; k < ix.length; k += 3) if (!MORRHAR.has(ix[k]) && !NOSEN.has(ix[k])) ut.push(ix[k], ix[k + 1], ix[k + 2]); g.setIndex(ut); }   // nosen utan kontur (Sanna 20/12: "remove outline of nose")
+  { const ix = kropp.geometry.index.array, ut = []; for (let k = 0; k < ix.length; k += 3) { const f = FORALDER ? FORALDER[k / 3] : ix[k]; if (!MORRHAR.has(f) && !NOSEN.has(f)) ut.push(ix[k], ix[k + 1], ix[k + 2]); } g.setIndex(ut); }   // nosen utan kontur (Sanna 20/12: "remove outline of nose")
   for (const a of ['skinIndex', 'skinWeight']) g.setAttribute(a, kropp.geometry.attributes[a]);
   const slat = mergeVertices(g, 1e-4); slat.computeVertexNormals();
   const skal = new THREE.SkinnedMesh(slat, konturMaterial()); skal.bind(kropp.skeleton, kropp.bindMatrix); kropp.add(skal); }
@@ -392,7 +453,7 @@ function yta(p, n, rx, ry) {
 const pt = (y, x, z) => [y.c[0] + x * y.u[0] + z * y.v[0], y.c[1] + x * y.u[1] + z * y.v[1]];
 function ellips(y, x, z, sx, sz) { ctx.beginPath(); for (let i = 0; i <= 28; i++) { const a = i / 28 * 2 * Math.PI, p = pt(y, x + sx * Math.cos(a), z + sz * Math.sin(a)); i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.closePath(); }
 function linje(y, punkter) { ctx.beginPath(); punkter.forEach((p, i) => i ? ctx.lineTo(...pt(y, ...p)) : ctx.moveTo(...pt(y, ...p))); ctx.stroke(); }
-const OGA = { b: 0.13, h: 0.16, farg: '#2a1a1e' }, MUNF = '#7d4a4e';
+const OGA = { b: 0.13, h: 0.16, farg: ROSIE ? '#2a0e06' : '#2a1a1e' }, MUNF = ROSIE ? '#7a3014' : '#7d4a4e';   // Rosie: pupillen nästan svart i figurens ton, munnen en mörkare ton av konturen
 // munnen (Sanna 20/12: "add mouth"): Meshys skulpterade nos täckte den gamla munnen; nu börjar strecket under nosen och bågarna ligger lägre och bredare. ?mun=y flyttar den (andel av HB)
 const MUN_Y = q.has('mun') ? -Math.abs(+q.get('mun')) : -0.2;
 const UT = { glad: 0, forv: 0, ledsen: 0, somn: 0 };
@@ -400,7 +461,7 @@ let blink = 0;
 const _mv = new THREE.Vector3();
 function morrhar() { if (!MORR_2D || !NOS) return;
   const [p, n] = varld(NOS), tona = mjukk((motKam(p, n) + 0.05) / 0.3); if (tona < 0.02) return;
-  ctx.save(); ctx.globalAlpha = 0.85 * tona; ctx.strokeStyle = '#8a5a46'; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(1.2, W / 1280 * 1.5 * (NARA ? 1.8 : 1));
+  ctx.save(); ctx.globalAlpha = 0.85 * tona; ctx.strokeStyle = ROSIE ? '#98461c' : '#8a5a46'; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(1.2, W / 1280 * 1.5 * (NARA ? 1.8 : 1));
   for (const [a, b, c] of STRAK) { const P = [a, b, c].map(i => { kropp.getVertexPosition(i, _mv); return proj(_mv.applyMatrix4(kropp.matrixWorld)); });
     ctx.beginPath(); ctx.moveTo(...P[0]); ctx.quadraticCurveTo(2 * P[1][0] - (P[0][0] + P[2][0]) / 2, 2 * P[1][1] - (P[0][1] + P[2][1]) / 2, ...P[2]); ctx.stroke(); }
   ctx.restore(); }
@@ -579,7 +640,7 @@ window.seek = async tt => {
   hel.position.y = -lagstaSula() + LYFT_Y; hel.updateMatrixWorld(true);
   sol.target.position.copy(hel.position); sol.target.updateMatrixWorld();
   r.render(scen, kam); inreLinjer(); ansikte();
-  if (q.has('text')) { ctx.font = `${Math.round(H * 0.045)}px sans-serif`; ctx.fillStyle = '#7d4a4e'; ctx.fillText(namn, W * 0.04, H * 0.09); }
+  if (q.has('text')) { ctx.font = `${Math.round(H * 0.045)}px sans-serif`; ctx.fillStyle = ROSIE ? '#7a3014' : '#7d4a4e'; ctx.fillText(namn, W * 0.04, H * 0.09); }
   pastell(t);
 };
 // ?diag: hörnen i bindrummet och trianglarna, för kanin3-ben.py (node kanin3-diag.mjs)

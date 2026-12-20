@@ -48,3 +48,19 @@ Prov på Sannas fråga om textur som hör till saken i stället för ett filter 
 - **Inget glitter** (Sanna: "some details are flashing"): pastellen på kroppen använder en grövre tandning (`lDragGrov`), den finaste (1,6 och 2,2 px) glittrade när kroppen rörde sig. Marken står still och har kvar den fina.
 - **Fläckar och öronen** (Sanna: "a splotch on ear remove"): små fält under 0,08 % av texturen får omgivningens färg (`?flackar=0` behåller dem). Öronens trianglar ritas som en mask i UV; inom den blir allt ljust en jämn rosa ur Meshys egen textur, så glansstrimman i höger öra försvinner och inneröronen blir rosa igen.
 - **Gå runt** (Sanna: "add to rig a walk around"): sist i testet, ett varv i en cirkel med radie 0,5 m på 7 s med Meshys gång, kroppen vänd längs vägen, öronen gungar; vänder sig mot kameran i början och slutet. Skuggan följer med. Testet är nu 44,6 s.
+
+### Helt platt (`?stil=enfarg`, `kanin3-platt.mp4`, 20/12)
+
+Sanna: "try to make it fully flat with no texture". En färg per del (den vanligaste färgen i varje klass: päls, tröja, krage, nos/mage/händer, inneröron), ingen toon, ingen pastell, slät mark utan fläckar. Nosen (egen ö) får Meshys nosfärg, annars blev den pälsfärgad. Linjerna, skuggan och 2D-ansiktet är kvar.
+
+### Rosies stil som standard (`kanin3-riggtest-rosie.mp4`, 20/12)
+
+Sanna: "closer match the rosie styling". Som Rosie i `produktion/da2/enkel-scen/` (`format/3d-dinor.md`, "2D-look på 3D-rigg"): inget ljus, platta färgfält (8 färger, specklar bort, rosa inneröron), ingen pastell, linjen i en mörk ton av pälsen (`#98461c`, Rosie `#9c2f55`), munnen ännu mörkare (`#7a3014`), drömsk rosa och persika himmel med Rosies mjuka moln, teal mark med mjuka fläckar, horisont, skugga. Linjen är kvar på 2,6 px (Sanna bad om tunnare; Rosies är lite tjockare).
+
+Stilar: standard Rosie, `?stil=pastell` (lätt oljepastell per lager, grön bakgrund), `?stil=enfarg` (en färg per del), `?stil=collage`, `?stil=tex` (Meshys textur).
+
+### Mjukare kontur (20/12)
+
+Sanna: "how can we make outlines more smooth" → "Smooth the mesh + 2x". Två saker:
+- **Loop-steg på kroppen** när sidan laddas (`FORALDER` i `index.html`, `?slat=0` stänger av): varje triangel blir fyra och ytan rundas, så siluetten och konturskalet runt den inte längre har raka bitar och hörn (öronspetsarna, kinderna). Formen svetsas på läge först, så uv-sömmar inte blir kanter; de gamla hörnen behåller sina nummer (morrhår, nos, sulor), nya punkter får medel av uv och de fyra största benvikterna. 15 000 → 60 000 trianglar.
+- **Rendera i 2x och skala ned:** `SKALA=2 node kanin3-film.mjs …` tar bilderna i 2560 × 1440 och skalar till 1280 med lanczos. Linjen blir mjukare i kanten; renderingen tar ungefär dubbelt så lång tid.
