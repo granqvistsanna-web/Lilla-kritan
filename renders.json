@@ -1,14 +1,6 @@
 {
- "at": 1797754133,
+ "at": 1797754135,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797753846,
-   "start": 1797753846,
-   "slut": 1797753852,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "ark.py",
    "vad": "render",
    "koad": 1797754132,
-   "start": 1797754132
+   "start": 1797754132,
+   "slut": 1797754134,
+   "kod": 0
   }
  ]
 }
