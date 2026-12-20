@@ -1,14 +1,6 @@
 {
- "at": 1797799036,
+ "at": 1797799082,
  "jobb": [
-  {
-   "text": "produktion/da2/enkel-scen",
-   "vad": "förhandsvisning",
-   "koad": 1797791667,
-   "start": 1797791667,
-   "slut": 1797791700,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/enkel-scen",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/meshy-prov/kanin/kanin3-film.mjs",
    "vad": "render",
    "koad": 1797799033,
-   "start": 1797799034
+   "start": 1797799034,
+   "slut": 1797799082,
+   "kod": 0
   }
  ]
 }
