@@ -18,9 +18,10 @@ Hjältens gula syskon i Kritans dinoäventyr, gjort som mamman (`../da1-mamma/`)
 - **Storlek:** Meshy normaliserar alla modeller till 1,9 i längd. Det gula syskonet är 1,614 högt och den rosa hjälten (`../da1-dino/dino3-rigg.glb`) 1,557. **Beslut (Sanna 20/12): skala 0,9 i scenerna** (höjd 1,45 mot hjältens 1,56): lite mindre än hjälten. 0,8 valdes först och ändrades till 0,9 samma dag; 0,965 hade gett samma höjd som hjälten.
 - **Storleksprov** (20/12): `storlek/index.html` ställer syskonet (`?s`, standard 0,965), hjälten (1) och mamman (2,57, som i Mat i trädet) i rad på samma mark, utan ansikten. `node produktion/three-rum/render.mjs produktion/meshy-prov/da1-syskon-gul/storlek 0 1 --fraga 's=0.8'`. `storlek-prov.jpg` jämför 0,965 och 0,8 (höjd 1,56 och 1,29 mot hjältens 1,56).
 - `stills/` (inte i git): `node produktion/three-rum/render.mjs produktion/meshy-prov/da1-syskon-gul 0 1 --fraga '<frågan ovan>'`.
+- **fframes-cratet med hela familjen** (`fframes/`, 20/12): mamman (2,57, z −2,6), hjälten (1, z 0,85) och syskonet (0,9, z 3,0) i en rad i ängen, alla i en 3D-scen med varsitt konturskal och 2D-ansikte (receptet i `format/3d-dinor.md`). 9 s: syskonet vänder sig mot kameran och ler (0,8 s), sedan hjälten (2,2 s) och mamman (3,6 s), och alla nickar tillsammans (6,2–7,4 s); de andas, blinkar och svänger på svansen. Ansiktskoden, skalet och munlinjen ligger i `fframes/src/delat.rs`, kopierad från Mat i trädet. Syskonets mun är exporterad i `neck1`:s rum och räknas om till huvudets vid start. Vänt mot kameran blev munnen för bred, så syskonet har munstorlek 0,75 och huvudet vrids 1,15 rad (inte ända fram). `cd fframes && cargo run --release -- frame 7s` / `strip all`; förhandsvisning `bash verktyg/rendera-plats.sh cargo run --release -- render --scale 0.5 -o familjen-snabb.mp4` (3 s, inte i git).
 
 Krediter: 30 (modell) + 5 (ommesh) + 1 (koll) + 5 (rigg) + 3 (hundgång) = 44.
 
 ## Kvar
-- fframes-crate och en scen med syskonet bredvid hjälten och mamman (skala 0,9).
+- En riktig scen med familjen (manus): cratet är bara ett prov på att de står ihop.
 - Färgen är något blekare än `#F6C544` (Flow-bilden); den kan putsas i texturen med en kopia av `../da1-mamma/lila-buk.py` om Sanna vill.
