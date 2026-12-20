@@ -1,5 +1,5 @@
 {
- "at": 1797810493,
+ "at": 1797810494,
  "jobb": [
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/storyboard/bygg.mjs",
@@ -120,6 +120,12 @@
    "start": 1797810305,
    "slut": 1797810492,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797810492,
+   "start": 1797810492
   }
  ]
 }
