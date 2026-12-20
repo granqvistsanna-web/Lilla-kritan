@@ -173,6 +173,18 @@ Meshy riggar dem inte, så riggen byggs i three.js (`da1-flygodla/index.html`): 
 - **Konturen spricker fram i vecken** utan konturdjup (bakbenet bakåt redan vid 10°). Skjut skalet 0,03 bakåt längs synlinjen, som i mammans provsida; då håller bakbenet till 45°.
 - **`meshy-fixa-rigg.py` delar magens mittlinje 0,5/0,5 mellan benen**, så magen följer med när ett ben rörs ensamt (6–11 cm vid 30°). I gången tar benen ut varandra och felet syns inte. Kör `da1-stegosaurus/laga-mage.py` efteråt (hjältens `prov-rigg/dino4-rigg.glb`: 0 mm).
 
+## 2D-look på 3D-rigg (DA-2, Rosie, Sanna 20/12)
+
+Rosie i `produktion/da2/enkel-scen/` ser ut som en 2D-animation men rör sig med 3D-riggen (Sanna: *"like its a 2d aimation with 3d rig?"*, *"Yes, 2D default"*). Standard sedan 20/12; `?stil=krita` ger den gamla kritlooken.
+
+- **Inget ljus:** `MeshBasicMaterial` med texturen, ingen toon och inga ljussteg.
+- **Platta färgfält:** texturen görs om en gång när sidan laddas (`plattTextur`). Den suddas genom att skalas ned 12 gånger och upp igen (canvas-filtret `blur` fungerar inte i renderns webbläsare), och varje pixel får närmaste av fyra färger, hittade med k-medel på texturen själv (fast frö, så att alla renderbitar blir lika): kroppsrosa, mage, mörkrosa och ett mellanrosa.
+- **Inga prickar:** mörka fält som är mindre än 9 000 pixlar (i 2048²) blir kroppsrosa, så de målade prickarna försvinner men kammens stora fält blir kvar. Inga prickskivor på ryggen.
+- **Jämn tuschlinje:** konturskalet är jämnt tjockt (0,013, inget kritbrus) och lite mörkare (`#9c2f55`), och skjuts 0,05 bakåt i stället för 0,03, så att den inte spricker fram i vecken på benen.
+- **Ansiktet** är oförändrat: 2D ovanpå, ansikte B (DA-1-filmens ögon och mun), och munnen och näsborrarna tonas bort när ansiktet vänds bort från kameran.
+- **Scenen:** platt teal mark med fläckarna målade i markens egen bild (aldrig egna plattor 1 mm ovanför, då flimrar de), dämpad rosa och persika himmel, mjuk övergång vid horisonten, riktig skugga från solen plus en mjuk fläck under henne.
+- **Riggtest:** `?gang=rigg&text` (36 s): huvud, svans, varje ben, bröstet, gå och springa över marken, hopp och fyra uttryck (glad, förvånad, ledsen, sömnig).
+
 ## 5. Kontroll
 
 - `cargo run --release -- strip 0.2s..5s -n 12` för gången: fötterna står still i marken och glider inte.
