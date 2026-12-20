@@ -2,7 +2,7 @@
 
 Rosie ([`karaktarer/dinon-rosie.md`](../../../karaktarer/dinon-rosie.md)) på grön mark under blå himmel, kameran följer henne. Modell, textur och ansikte från `../../meshy-prov/da1-dino/`.
 
-- `index.html`: scenen. `?gang=ik` (standard, syskonens IK-gång), `?gang=hund` (Meshys Dog-Walk, som DA-1-filmen), `?gang=spring` (Meshys Dog-Run). `?t=4.6` fryser en bildruta, `?fotkoll` mäter glid i IK-gången.
+- `index.html`: scenen. `?gang=hund` (standard sedan 20/12, Meshys Dog-Walk, som DA-1-filmen), `?gang=ik` (syskonens IK-gång), `?gang=spring` (Meshys Dog-Run). `?t=4.6` fryser en bildruta, `?fotkoll` mäter glid i IK-gången.
 - Riggen är `dino5-rigg.glb` med konturdjup 0,03 (dino3 gav veck och sprickor i konturen i gången).
 - Platta färger (toonsteg 215/238/255), ingen andning, ansiktet alltid lite vänt mot tittaren, mörkrosa och ljusrosa prickar på ryggen.
 - Ingen fot går genom marken: i IK-gången lyfts den fot vars häl skulle doppa, i Meshys klipp lyfts hela kroppen.
