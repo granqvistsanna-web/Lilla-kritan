@@ -1,14 +1,6 @@
 {
- "at": 1797770347,
+ "at": 1797770361,
  "jobb": [
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-5/bygg-utkast5.sh",
-   "vad": "render",
-   "koad": 1797766872,
-   "start": 1797766872,
-   "slut": 1797767046,
-   "kod": 137
-  },
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/bygg-utkast5.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-5/stills/lager-prov/intro-0-20.mp4",
    "vad": "render",
    "koad": 1797770344,
-   "start": 1797770344
+   "start": 1797770344,
+   "slut": 1797770361,
+   "kod": 0
   }
  ]
 }
