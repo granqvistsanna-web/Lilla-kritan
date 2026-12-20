@@ -22,12 +22,13 @@ Nio ben byggda i sidan, vikterna räknade ur var punkten sitter (mjuka övergån
 
 ## 2D-ansiktet (förslag, inte godkänt)
 
-`?ogon=[[1000,395]]&mun=[[968,452],[992,472],[1028,482],[1064,485]]&kinder=[[955,448]]` (pixlar i vy 0, 1920×1080).
+`?ogon=[[1000,395]]&mun=[[970,455],[994,472],[1022,479],[1046,480]]&kinder=[[955,448]]` (pixlar i vy 0, 1920×1080).
 Ögat strax ovanför näbbroten som på klistermärket, en rosa kind, ett leende längs näbben i mörkbrunt (`?munfarg`, standard `5a2a1a`) som böjer uppåt mot kinden.
 
 **Inget klipps** (Sanna 20/12: *"mouth dont show fully"*, *"eyes clipped too"*):
 - Ögonen är dekaler projicerade på huvudets yta (`DecalGeometry`, ögat ritat i en canvas), inte platta skivor. En platt skiva på det runda huvudet sjönk in i huden i kanterna. Blinkningen byter canvas.
 - Ett öga som vänder sig bort från kameran döljs (`?ogongrans`, 0,2), annars syns en flisa av det bortre ögat i huvudets kant i flygvyn.
+- Munnen är **kortare** (Sanna 20/12: *"shorter mouth"*, framänden 1046 i stället för 1064) och ett tecknat streck: utjämnad (tre pass [1 2 1]), smalnar av mot ändarna och slutar i runda spetsar (`streck()`), inte ett rör med fyrkantigt avklippta ändar.
 - Munnen samplas i 41 punkter, och varje punkt läggs på huden med en stråle längs ytans normal och sedan 0,006 ut (`?munut`). Kurvan mellan kontrollpunkterna skar förut in under kinden, så munnen syntes i bitar.
 - I fframes gäller samma sak: rita ansiktet i 2D ovanpå bilden (som dinon), inte som 3D-skivor. **Ett leende per sida** (näbben är för smal för en båge runt spetsen), så `ansikte.json` har `mun` (nära sidan) och `mun_speglad`. Ögonen är 0,62 av dinons storlek (`?ogonstorlek` skalar). Konturen är rostbrun `#9a4a2a` (`?konturfarg`), 0,009 tjock (`?tjock`).
 
@@ -35,10 +36,18 @@ Nio ben byggda i sidan, vikterna räknade ur var punkten sitter (mjuka övergån
 - `stills/` (inte i git): `ansikte.jpg` (vy 0 och flygvyn), `ansikte-0.jpg`, `ansikte-flyg.jpg`.
 - `da1-flygodla-flyg-snabb.mp4` (`--snabb`, inte i git): flygloopen.
 
+## Landningen (`?landa`, 7 s, Sanna 20/12)
+
+Hon glider in snett uppifrån med ett lugnt vingslag (0–2,2 s), bromsar: kroppen reser sig från 0,9 till 0,22 rad, vingarna slår högt och framåt och benen sträcks fram (2,2–3,4 s), fötterna tar mark vid 3,4 s med en liten svikt, sedan fälls vingarna (3,6–5 s) och hon vänder sig 0,3 rad mot kameran, tittar och andas. Huvudet håller näbben vågrät medan kroppen reser sig. Marken är y 0: kroppens höjd när fötterna nuddar räknas ur de skinnade fotpunkterna i markposen (`MARK_Y`). En mjuk skugga växer och mörknar när hon kommer ned.
+
+- **Vikta vingar på marken:** `?vik=0.5,0.9,0.6,0.9` (slag, hand, fällning nedåt, handens fällning). Vald bland tre: böjda i armbågen som en fågel som just landat, spetsarna fria från marken. Mer fällda vingar (0,9 nedåt) hängde som en mantel med spetsarna vid fötterna.
+- Kameran står still, (0,5, 0,7, 5,2) mot (0,55, 0,7, −0,8). Hon är liten i bild i slutet; i ett avsnitt sätts utsnittet per scen.
+- `da1-flygodla-landa-snabb.mp4` (`--snabb`, inte i git), `stills/landad.jpg`.
+
 ## Kvar
 
 - Sannas godkännande av ansiktet och flygningen.
-- **Gång på alla fyra på marken** (serien: *"gick på alla fyra på marken"*). Vingarna är utsträckta i modellen; att vika dem i riggen ger stora veck. Enklast är en andra Meshy-modell med hopvikta vingar, stående på fyra (som `assets/karaktarer/flygodlan/original/hopvikt-flow-*.jpg`), riggad som fyrbent om riggkollen säger ja (36 krediter + 5 för rigg). Fråga Sanna först.
+- **Gång på alla fyra på marken** (efter landningen) (serien: *"gick på alla fyra på marken"*). Vingarna är utsträckta i modellen; att vika dem i riggen ger stora veck. Enklast är en andra Meshy-modell med hopvikta vingar, stående på fyra (som `assets/karaktarer/flygodlan/original/hopvikt-flow-*.jpg`), riggad som fyrbent om riggkollen säger ja (36 krediter + 5 för rigg). Fråga Sanna först.
 - fframes: riggen finns bara i `index.html`; fframes-craten behöver samma ben och vikter (eller en GLB med riggen bakad).
 
 Krediter: 30 (modell) + 5 (ommesh) + 1 (riggkoll) = **36**. Flow 0.

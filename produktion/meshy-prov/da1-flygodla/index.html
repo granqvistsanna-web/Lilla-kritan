@@ -17,7 +17,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeVertices, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 
 const q = new URLSearchParams(location.search);
@@ -165,6 +165,18 @@ for (const [x, y] of JSON.parse(q.get('ogon') || '[]')) {
     d.userData.p = BEN.huvud.worldToLocal(p.clone()); d.userData.n = n.clone().transformDirection(BEN.huvud.matrixWorld.clone().invert());
   }
 }
+// ett tecknat streck: ett rör som smalnar av mot ändarna (0,45 av full tjocklek) och slutar i runda spetsar, inte fyrkantigt avklippt (Sanna 20/12)
+function streck(kurva, R, N = 80, S = 10) {
+  const fr = kurva.computeFrenetFrames(N, false), pos = [], idx = [];
+  const r = u => R * (0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, Math.max(0, u))) ** 0.5);
+  const ring = (c, nn, bb, rr) => { for (let j = 0; j < S; j++) { const a = j / S * 2 * Math.PI; pos.push(...c.clone().addScaledVector(nn, Math.cos(a) * rr).addScaledVector(bb, Math.sin(a) * rr).toArray()); } };
+  for (let i = 0; i <= N; i++) ring(kurva.getPointAt(i / N), fr.normals[i], fr.binormals[i], r(i / N));
+  for (let i = 0; i < N; i++) for (let j = 0; j < S; j++) { const a = i * S + j, b = i * S + (j + 1) % S, c = a + S, d = b + S; idx.push(a, c, b, b, c, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  const ut = [g];
+  for (const [u, k] of [[0, 0], [1, N]]) { const k1 = new THREE.SphereGeometry(r(u), 10, 8); k1.translate(...kurva.getPointAt(u).toArray()); ut.push(k1); }   // runda spetsar
+  return mergeGeometries(ut.map(x => x.index ? x.toNonIndexed() : x).map(x => { x.deleteAttribute('normal'); x.deleteAttribute('uv'); return x; }));
+}
 if (q.get('mun')) {   // ett leende på var sida av näbben (näbben är för smal för en båge runt spetsen): punkterna på den nära sidan, den bortre speglad
   // Kurvan samplas tätt och varje punkt läggs på huden med en stråle längs ytans normal (annars skär kurvan in under kinden
   // och munnen syns bara i bitar, Sanna 20/12: "mouth dont show fully"), sedan MUNUT utåt så att röret ligger helt utanför huden
@@ -180,9 +192,10 @@ if (q.get('mun')) {   // ett leende på var sida av näbben (näbben är för sm
       const h = stråle.intersectObject(kropp, false)[0];
       pts.push(h ? h.point.clone().addScaledVector(h.face.normal.clone().transformDirection(kropp.matrixWorld).normalize(), MUNUT) : p.addScaledVector(n, MUNUT));
     }
+    for (let pass = 0; pass < 3; pass++) for (let i = 1; i < pts.length - 1; i++) pts[i] = pts[i - 1].clone().add(pts[i].clone().multiplyScalar(2)).add(pts[i + 1]).multiplyScalar(0.25);   // jämnar ut knyckar (tre pass [1 2 1], som dinons mun)
     const kurva = new THREE.CatmullRomCurve3(pts);
     EXPORT[nyckel] = kurva.getPoints(24).map(v => lokal(v, new THREE.Vector3(0, 1, 0)).p);
-    const mun = new THREE.Mesh(new THREE.TubeGeometry(kurva, 80, 0.0045 * +(q.get('muntjock') || 1), 8), farg);
+    const mun = new THREE.Mesh(streck(kurva, 0.0045 * +(q.get('muntjock') || 1)), farg);
     scen.add(mun); BEN.huvud.attach(mun);
   }
 }
@@ -213,9 +226,9 @@ const LUTA = +(q.get('luta') ?? 0.9), NICK = +(q.get('nick') ?? -0.6), VRID = +(
 const SLAG = +(q.get('slag') ?? 2.0), AMP = +(q.get('amp') ?? 0.42);
 const mjuk = x => ss(x, 0, 1);
 function hallning() { hel.rotation.order = 'YXZ'; hel.rotation.set(LUTA, VRID, 0); vrid('huvud', NICK, 0, 0); vrid('benV', 0.5, 0, 0); vrid('benH', 0.5, 0, 0); }
-function vingar(vinkel, hand) {   // vinkel > 0 lyfter vingen, hand böjer handen ytterligare
-  vrid('axelV', 0, -vinkel, 0); vrid('axelH', 0, vinkel, 0);
-  vrid('handV', 0, -hand, 0); vrid('handH', 0, hand, 0);
+function vingar(vinkel, hand, ned = 0, handned = 0) {   // vinkel > 0 lyfter vingen (mot ryggen), hand böjer handen; ned fäller vingen nedåt längs sidan (på marken)
+  vrid('axelV', 0, -vinkel, ned); vrid('axelH', 0, vinkel, -ned);
+  vrid('handV', 0, -hand, handned); vrid('handH', 0, hand, -handned);
 }
 function flyg(t) {
   nollst(); hallning();
@@ -235,14 +248,62 @@ function flyg(t) {
   OGONEN.forEach(d => blinka(d, blink));
 }
 
+// ---- landningen (?landa, 7 s, Sanna 20/12: "add landing on ground") ----
+// 0–2,2 s glider in snett uppifrån med ett vingslag, 2,2–3,4 s bromsar: kroppen reser sig, vingarna slår högt och framåt,
+// benen sträcks fram, 3,4 s fötterna i marken med en liten svikt, 3,6–5 s vingarna fälls ned längs sidorna och hon vänder sig
+// lite mot kameran, sedan står hon och andas. Marken är y 0; en mjuk skugga växer och mörknar när hon kommer ned.
+const LANDA = q.has('landa'), TNER = 3.4, LUTA_MARK = 0.22, MAL = new THREE.Vector3(0, 0, 0), START = new THREE.Vector3(1.6, 1.05, -2.2);
+let MARK_Y = 0;
+// vikta vingar på marken: fällda nedåt NED, handen bakåt mot ryggen och nedåt, så spetsarna går fria från marken (?vik=a,b,c,d)
+const VIK = (q.get('vik') || '0.5,0.9,0.6,0.9').split(',').map(Number);
+function poseraMark() { nollst(); hel.rotation.order = 'YXZ'; hel.rotation.set(LUTA_MARK, -0.3, 0); vingar(VIK[0], VIK[1], VIK[2], VIK[3]); }
+if (LANDA) {   // hur högt kroppen står när fötterna nuddar marken: de lägsta fotpunkterna i markposen
+  poseraMark(); hel.updateMatrixWorld(true); kropp.skeleton.update();
+  const sw = geo.attributes.skinWeight, si = geo.attributes.skinIndex, v = new THREE.Vector3(); let min = 9;
+  for (let i = 0; i < NV; i += 3) { let ben = 0; for (let k = 0; k < 4; k++) if (si.getComponent(i, k) === IDX.benV || si.getComponent(i, k) === IDX.benH) ben += sw.getComponent(i, k);
+    if (ben < 0.5) continue; v.fromBufferAttribute(P, i); kropp.applyBoneTransform(i, v); v.applyMatrix4(kropp.matrixWorld); min = Math.min(min, v.y); }
+  MARK_Y = -min; MAL.y = MARK_Y; START.y += MARK_Y;
+}
+const markSkugga = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(94,52,40,0.32)'); g.addColorStop(1, 'rgba(94,52,40,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.visible = LANDA; scen.add(m); return m; })();
+function landa(t) {
+  nollst(); hel.rotation.order = 'YXZ';
+  const u = Math.min(1, t / TNER), ux = 1 - (1 - u) ** 2, uy = u ** 1.6;   // framåt saktar in, nedåt mest på slutet
+  hel.position.set(START.x + (MAL.x - START.x) * ux, START.y + (MAL.y - START.y) * uy, START.z + (MAL.z - START.z) * ux);
+  const broms = mjuk((t - 2.2) / 1.2), stod = mjuk((t - TNER) / 0.25), vand = mjuk((t - 3.6) / 1.0), fall = mjuk((t - 3.6) / 1.4);
+  const luta = 0.9 + (LUTA_MARK - 0.9) * broms;
+  hel.rotation.set(luta, -0.6 + 0.3 * vand, 0.08 * Math.sin(Math.PI * Math.min(1, t / 2.2)));
+  // vingarna: ett lugnt slag i glidet, ett stort bromsslag (upp och fram, sedan ned när fötterna tar mark), sedan fälls de
+  const glidslag = (1 - mjuk((t - 1.6) / 0.6)) * 0.42 * Math.sin(2 * Math.PI * (t + 0.2) / 2.0) + 0.08;
+  const bromsslag = Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 2.3) / 1.2)))) * 0.75 - 0.25 * mjuk((t - 3.1) / 0.3);
+  const flapp = (1 - broms) * glidslag + broms * bromsslag;
+  vingar(flapp * (1 - fall) + VIK[0] * fall, (0.22 * Math.sin(2 * Math.PI * t / 2.0 - 0.8) * (1 - broms) + 0.2 * broms) * (1 - fall) + VIK[1] * fall, VIK[2] * fall, VIK[3] * fall);
+  // huvudet håller näbben vågrät medan kroppen reser sig, och tittar mot kameran när hon står
+  vrid('huvud', -0.67 * (luta - LUTA_MARK) + 0.08 * stod * Math.sin(Math.min(1, Math.max(0, (t - 4.2) / 0.6)) * Math.PI), 0.15 * vand, 0);
+  const ben = 0.5 + (-0.25 - 0.5) * mjuk((t - 2.4) / 0.8);   // benen sträcks fram inför landningen, sedan raka under kroppen
+  for (const s of ['benV', 'benH']) vrid(s, ben * (1 - stod), 0, 0);
+  vrid('svans', 0.15 * Math.sin(2 * Math.PI * t / 2.0 - 1.4) * (1 - stod) + 0.1 * broms * (1 - stod), 0, 0);
+  // svikten när fötterna tar mark, sedan andning
+  const efter = Math.max(0, t - TNER);
+  hel.position.y += stod * (-0.03 * Math.exp(-efter * 5) * Math.sin(Math.min(Math.PI, efter * 9)) + 0.004 * Math.sin(2 * Math.PI * efter / 2.6) * mjuk((t - 4.6) / 0.5));
+  const h = Math.max(0, hel.position.y - MARK_Y);
+  markSkugga.position.set(hel.position.x, 0.002, hel.position.z); markSkugga.scale.setScalar(0.9 + 0.5 * Math.min(1, h)); markSkugga.material.opacity = Math.max(0, 1 - h / 1.6);
+  const blink = [1.2, 4.9].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.08 ? 0.08 : Math.abs(t - b) < 0.15 ? 0.5 : 1), 1);
+  OGONEN.forEach(d => blinka(d, blink));
+  kam.position.set(...(q.get('kam') ? q.get('kam').split(',').map(Number) : [0.5, 0.7, 5.2])); kam.lookAt(0.55, 0.7, -0.8); kam.updateMatrixWorld();
+}
+
 const FLYG = q.has('flyg');
-window.DURATION = FLYG ? 8 : 2;
+window.DURATION = FLYG ? 8 : LANDA ? 7 : 2;
 // ett öga som vänder sig bort från kameran döljs, annars syns en flisa av det i huvudets kant (flygvyn, 20/12)
 function ogonSyns() { hel.updateMatrixWorld(true); for (const d of OGONEN) {
   const p = d.userData.p.clone().applyMatrix4(BEN.huvud.matrixWorld), n = d.userData.n.clone().transformDirection(BEN.huvud.matrixWorld);
   d.visible = n.dot(kam.position.clone().sub(p).normalize()) > +(q.get('ogongrans') ?? 0.2); } }
 window.seek = async t => {
-  if (FLYG) { flyg(t); satt(1); }
+  if (LANDA) landa(t);
+  else if (FLYG) { flyg(t); satt(1); }
   else if (t < 1) { nollst(); satt(0); }
   else { nollst(); hallning(); vingar(+(q.get('vinge') ?? 0.1), 0.05); satt(1); }
   ogonSyns(); r.render(scen, kam);
