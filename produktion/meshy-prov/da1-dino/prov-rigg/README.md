@@ -46,7 +46,7 @@ Med konturdjup 0,03 (se nedan). "Bryter" är det första som syns när man går 
 | framben övre (`frontLeg.L_01`, `frontLeg.R_01`) | X | −45 (fram) … +20° (bak) | | bakåt går benet in under magen; fram −60° visar sulan och bröstet buktar |
 | | Z | 15° ut, 10° in | | ut: bröstet sträcks; in: benen korsar varandra |
 | framben nedre (`frontLwr.L/R`) | X | ±45° | | knäet viks in i benet |
-| frambenets tå | X | ±30° (vänster) | | **`frontToe.R` styr bara 2 hörn**: höger framfot går inte att böja. Håll fötterna platta med underbenet |
+| frambenets tå | X | ±30° | | `frontToe.R` har bara 57 % av vänster tås vikt i dino3–5 (30° flyttar foten 15 mm, vänster 27 mm), så höger framfot böjer sig knappt. `dino6-rigg.glb` rättar det (nedan) |
 | bakben övre (`rearLeg.L_01`, `rearLwr.R`) | X | −30 (fram) … +30° (bak) | | fram: knäet in i magen vid −45°; bak: veck i låret mot svansen. **Utan konturdjup bara +10° bakåt**: konturen spricker fram i vecket (`oversikt/6`) |
 | | Z | ±20° | | |
 | bakben nedre (`rearHorselink.L/R`) | X | ±45° | | foten viks in under |
@@ -81,3 +81,12 @@ Kombinerade lägen (`oversikt/5`, med `dino4-rigg.glb`): **sitta** (höften −4
 - **Nya gränser med dino5:** framknä 0…+90° (bakåt −45 som förut), hasa 0…+110°, bak övre −55° när hasan samtidigt viks (benet ligger då mot magen). Fram övre +35° går när knät är vikt.
 - **Gången** (`klipp/gang-dino5-vy1.mp4`) ser likadan ut som med dino4.
 - `knan-narbild.mjs` tar täta närbilder av vika-läget per rigg (`node knan-narbild.mjs ut.jpg dino4-rigg.glb dino5-rigg.glb`); `?mot=ben&zoom=k` på provsidan riktar kameran mot ett ben.
+
+## dino6: höger framtå som vänster (20/12, väntar på Sanna)
+
+`dino6-rigg.glb` = dino5 + `spegla-ta.py ../dino5-rigg.glb dino6-rigg.glb`. Meshy gav `frontToe.R` för lite vikt (summa 321 mot vänster tås 523; "styr bara 2 hörn" i den här filen gällde de 2 hörn med vikt över 0,5, i själva verket rör den 2 062 hörn, bara svagt). Skriptet tar för varje hörn på höger underben spegelhörnet på vänster sida (x → −x, närmaste hörn) och lägger tåns andel av underben + tå därifrån; summan per hörn är oförändrad, inget annat rörs. Efter: 30° flyttar höger framfot 26 mm (vänster 27).
+
+- `oversikt/9-framta-dino5-mot-dino6.jpg` (vänster dino5, höger dino6): höger framtå +60° och −45°, vänster framtå +60° som jämförelse, vika-läget. dino6 böjer foten som vänster sida, utan nya veck.
+- `oversikt/10-gang-framta-dino5-mot-dino6.jpg`: hundgången vid 0,2/0,5/0,8/1,1 s, närbild på höger framfot. Skillnaden syns mest i frånskjutet (1,1 s), där tån pekar nedåt som vänster fots.
+- **Inte i bruk:** dino5 är fortfarande hjältens rigg överallt. Sanna avgör efter arken.
+- `jamfor-ark.mjs` gör sådana ark (rader = lägen, kolumner = riggar).
