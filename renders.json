@@ -1,5 +1,5 @@
 {
- "at": 1797770159,
+ "at": 1797770221,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/bygg-utkast5.sh",
@@ -120,6 +120,11 @@
    "start": 1797770127,
    "slut": 1797770158,
    "kod": 0
+  },
+  {
+   "text": "produktion/meshy-prov/da1-syskon-gul",
+   "vad": "kort bit",
+   "koad": 1797770221
   }
  ]
 }
