@@ -33,3 +33,8 @@ Krediter: 30 (modell) + 5 (ommesh) + 1 (koll) + 5 (rigg) + 3 (Cow-Walk) = 44.
 - Två små näsborrar högt fram på nosen (`?nos=[[1278,244,1.3]]`), i munnens färg (`#2f5f58`). De sitter på nosens framsida, så de syns i trekvart och när huvudet är vänt mot kameran i gången, men inte i ren profil (då ligger de på kanten; längre ut på sidan blev de en avklippt flisa i konturen).
 - Munnen har runda ändar (små klot i mungiporna); röret slutade förut rakt avskuret. I profil och med sänkt hals blir den ett litet rent leende.
 - `ansikte.json` exporterad igen: två ögon, två kinder, två näsborrar (`nos`), 25 munpunkter och `muntjock` 1,25. `stills/ansikte.jpg`: profil, trekvart och gången.
+
+## Mjuk skugga under ögonen (Sanna 20/12, samma för alla DA-1-figurer)
+- En kraftigt suddig oval under varje öga: 1,3 × ögats bredd, 0,5 × dess höjd, mitten 0,7 × ögats höjd under ögats mitt, i munnens färg (`#2f5f58`) med opacitet 0,22 (`?ogonskugga`, 0 stänger av). Den läses som mjuk skugga under ögats underkant, inte som en mörk ring.
+- Den är hud: den ligger i ögats grupp men utanför `blinka()`, så den stannar när ögat blinkar eller blir en glad båge, och den döljs med ögat när huvudet vänds bort. Den ritas bakom ögat och dras fram i djup (polygonOffset), annars sjönk den bakre halvan in i den runda huden.
+- `ansikte.json` har värdena under `ogonskugga` (bredd, höjd, ner, opacitet, färg), i ögats mått.
