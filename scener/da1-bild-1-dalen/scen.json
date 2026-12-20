@@ -2,6 +2,22 @@
  "name": "DA1 bild 1 dalen",
  "layers": [
   {
+   "id": "grund",
+   "kind": "img",
+   "name": "grund (sandfärg under hålen)",
+   "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221920%22%20height%3D%221080%22%3E%3Crect%20width%3D%221920%22%20height%3D%221080%22%20fill%3D%22%23F9DDBF%22/%3E%3C/svg%3E",
+   "x": 960,
+   "y": 540,
+   "w": 1920,
+   "ar": 0.5625,
+   "rot": 0,
+   "flip": false,
+   "op": 1,
+   "hide": false,
+   "lock": true,
+   "cut": false
+  },
+  {
    "id": "malad-himmel",
    "kind": "img",
    "name": "malad-himmel",
