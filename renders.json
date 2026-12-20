@@ -1,5 +1,5 @@
 {
- "at": 1797790572,
+ "at": 1797790747,
  "jobb": [
   {
    "text": "produktion/da2/enkel-scen",
@@ -120,6 +120,11 @@
    "start": 1797790557,
    "slut": 1797790571,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/enkel-scen",
+   "vad": "förhandsvisning",
+   "koad": 1797790747
   }
  ]
 }
