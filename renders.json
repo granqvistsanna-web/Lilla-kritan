@@ -1,5 +1,5 @@
 {
- "at": 1797749936,
+ "at": 1797749937,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/meshy-prov/da1-dino/prov-rigg/svep.mjs",
    "vad": "render",
-   "koad": 1797749935
+   "koad": 1797749935,
+   "start": 1797749935
   }
  ]
 }
