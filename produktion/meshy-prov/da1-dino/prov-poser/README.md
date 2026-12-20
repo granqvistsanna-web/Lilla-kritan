@@ -51,6 +51,19 @@ Klippen: `klipp/scen-*.mp4` (`--draft`, inte i git). Rekvisitan (blomman, fjäri
 
 Lugnt, inte studsigt: hoppen är 6 och 12 cm, scenerna blir längre genom pauser och reaktioner, inte långsammare rörelser.
 
+## Riggens gränser (20/12)
+
+Varje ben kläms till riggtestets säkra lägen (`GRANSER` i `lib.rs`, ur `../prov-rigg/README.md`) varje bildruta. `VINKLAR=1 cargo run --release` skriver ut det som rörelserna begär utanför gränserna (före klämningen), `VILD=1` renderar utan klämning för jämförelse. Ändrat efter riggtestet:
+
+- `sitta`, `ramla`, `vinka`: riggtestets sitt-läge till 75 % (bakbenen −26°, haserna 43°, frambenen 19°). Vecken i låret är borta.
+- `vinka`: överbenet högst 45° fram, tassen lyfts med underbenet och vinkar i knäet (inte längre högt över axeln, som gav en stump).
+- `sova`, `kura` och sömnig-scenen ligger på sidan (riggtestets ligga på sidan, rullen −0,95, huvudet rullas tillbaka med halsen och huvudet). `kura` är `sova` med svansen runt och huvudet lite lägre.
+- `ligga` (sfinx) går inte inom gränserna och är nu en låg huka.
+- `stampa` och `tassa` lyfter lägre (knäna högst 45°).
+- Halsen i `titta-bakom`, `luta-huvud`, `titta-fram` och blomscenen fördelad mellan `neck1` och `head`.
+
+Kvar som bara riggtestets lagningar tar bort: magkanten spricker lite vid bröstet när ett framben lyfts ensamt (`stampa`, `tassa`, `ligga`, på sidan). Det kräver konturdjupet 0,03 i fframes och `dino4-rigg.glb` (väntar på Sanna).
+
 ## Hur det fungerar
 
 - **Markkontakt:** huden räknas på CPU:n (var 5:e punkt) varje bildruta och den lägsta punkten sätts på marken, så att kroppen aldrig går genom marken när den sitter, ligger eller rullar. Kontaktskuggor läggs där huden når marken.
@@ -62,7 +75,7 @@ Lugnt, inte studsigt: hoppen är 6 och 12 cm, scenerna blir längre genom pauser
 
 - `vanda`: de stående fötterna glider lite när kroppen vrids i varje steg.
 - `tassa` smyger på stället (ingen förflyttning), annars glider fötterna.
-- I `sova` syns det bortre ögat som ett litet streck vid nosen.
+- På sidan (`sova`, `kura`) syns det bortre ögat som ett litet streck vid nosen.
 
 ## Krediter
 
