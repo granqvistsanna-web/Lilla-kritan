@@ -360,14 +360,19 @@ impl Tittut {
                 // första kiken i helbilden (Sanna 2026-12-21 1:25: "more peeking and maybe first behind onething and then another and then from side"):
                 // nosen till höger om fyrkanten, sedan bakdelen till vänster bakom trekanten, sist en snabb kik från sidan med ett litet tut
                 0 if gang == 0 => {
-                       f[0].x.extend([(l0, -0.7), (l0 + 0.4, -0.52), (l0 + 0.9, -0.52), (l0 + 1.25, -0.7)]); f[0].backa.push((l0 + 0.9, l0 + 1.25));
+                       // nosen och hela fronten (framhjulet, motorhuven, hytten) till höger om fyrkanten
+                       f[0].x.extend([(l0, -0.7), (l0 + 0.45, -0.38), (l0 + 1.15, -0.38), (l0 + 1.6, -0.7)]); f[0].backa.push((l0 + 1.15, l0 + 1.6));
                        b.fx(l0, kik_ljud[0], 0.5, json!({}));
-                       let l1 = l0 + 2.1;
-                       f[0].x.extend([(l1, -0.7), (l1 + 0.45, -0.94), (l1 + 0.95, -0.94), (l1 + 1.35, -0.7)]); f[0].backa.push((l1, l1 + 0.45)); vicka.push(l1 + 0.3);
+                       // vänder sig gömd och kikar fram åt vänster, fronten förbi trekanten
+                       let l1 = l0 + 2.3;
+                       f[0].hopp(l1 - 0.3, -0.7, -0.3, 0., true);
+                       f[0].x.extend([(l1, -0.7), (l1 + 0.5, -1.13), (l1 + 1.2, -1.13), (l1 + 1.7, -0.7)]); f[0].backa.push((l1 + 1.2, l1 + 1.7)); vicka.push(l1 + 0.3);
                        b.fx(l1, kik_ljud[0], 0.5, json!({}));
-                       let l2 = l1 + 2.2;
-                       f[0].x.extend([(l2, -0.7), (l2 + 0.25, -0.55), (l2 + 0.6, -0.55), (l2 + 0.85, -0.7)]); f[0].backa.push((l2 + 0.6, l2 + 0.85));
-                       f[0].tut.push(l2 + 0.3); b.tut(l2 + 0.3, 0, 0.5); }
+                       // vänder tillbaka och kikar snabbt från sidan med ett litet tut
+                       let l2 = l1 + 2.4;
+                       f[0].hopp(l2 - 0.3, -0.7, -0.3, 0., false);
+                       f[0].x.extend([(l2, -0.7), (l2 + 0.3, -0.36), (l2 + 0.95, -0.36), (l2 + 1.3, -0.7)]); f[0].backa.push((l2 + 0.95, l2 + 1.3));
+                       f[0].tut.push(l2 + 0.4); b.tut(l2 + 0.4, 0, 0.5); }
                 0 => { let ut = if gang == 0 { -0.94 } else { -0.86 };
                        f[0].x.extend([(l0, -0.7), (l0 + 0.45, ut), (l0 + 0.95, ut), (l0 + 1.35, -0.7)]); f[0].backa.push((l0, l0 + 0.45)); vicka.push(l0 + 0.3);
                        b.fx(l0, kik_ljud[0], 0.5, json!({})); }
