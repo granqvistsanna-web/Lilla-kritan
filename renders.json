@@ -1,14 +1,6 @@
 {
- "at": 1797785144,
+ "at": 1797785188,
  "jobb": [
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-5",
-   "vad": "render",
-   "koad": 1797784549,
-   "start": 1797784549,
-   "slut": 1797784769,
-   "kod": 0
-  },
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/manus5.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-5/manus5.mjs",
    "vad": "render",
    "koad": 1797785142,
-   "start": 1797785142
+   "start": 1797785142,
+   "slut": 1797785187,
+   "kod": 0
   }
  ]
 }
