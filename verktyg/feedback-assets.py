@@ -74,6 +74,14 @@ for src in sorted((DA1 / "media").iterdir()):
     if not thumb.exists() or thumb.stat().st_mtime < src.stat().st_mtime:
         subprocess.run(["sips", "-s", "format", "png", "-Z", "360", str(src), "--out", str(thumb)], check=True, capture_output=True)
     bilder.append({"name": src.stem, "thumb": f"assets/da1/{thumb.name}", "src": str(src.relative_to(ROOT))})
+# de målade korten (ormbunkar, buskar, träd, kullar) som utkast-5 lägger på 3D-sakerna, utan masker (-vit) och mjuka kopior
+for src in sorted((DA1 / "modeller").glob("*.png")):
+    if any(w in src.stem for w in ("-vit", "-mjuk", "vagg", "pol", "bark", "lov", "kritkorn")):
+        continue
+    thumb = OUT / "da1" / (src.stem + ".png")
+    if not thumb.exists() or thumb.stat().st_mtime < src.stat().st_mtime:
+        subprocess.run(["sips", "-s", "format", "png", "-Z", "360", str(src), "--out", str(thumb)], check=True, capture_output=True)
+    bilder.append({"name": src.stem, "thumb": f"assets/da1/{thumb.name}", "src": str(src.relative_to(ROOT))})
 DINOR = ["da1-dino/dino5-rigg", "da1-mamma/mamma3-lila-rigg", "da1-syskon-bla/syskon-bla3-rigg",
          "da1-syskon-gul/syskon-gul3-rigg", "da1-triceratops/triceratops3-rigg"]   # de som utkast-5 använder
 modeller = [{"name": d.split("/")[1].replace("-rigg", ""), "src": f"produktion/meshy-prov/{d}.glb"} for d in DINOR]

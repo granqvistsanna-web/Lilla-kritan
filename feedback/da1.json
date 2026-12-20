@@ -124,6 +124,81 @@
    "name": "trollslanda-vinge",
    "thumb": "assets/da1/trollslanda-vinge.png",
    "src": "avsnitt/101-var-ar-mamma/utkast-5/media/trollslanda-vinge.png"
+  },
+  {
+   "name": "akv-buske",
+   "thumb": "assets/da1/akv-buske.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/akv-buske.png"
+  },
+  {
+   "name": "akv-djungel",
+   "thumb": "assets/da1/akv-djungel.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/akv-djungel.png"
+  },
+  {
+   "name": "akv-kullar",
+   "thumb": "assets/da1/akv-kullar.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/akv-kullar.png"
+  },
+  {
+   "name": "akv-kulle",
+   "thumb": "assets/da1/akv-kulle.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/akv-kulle.png"
+  },
+  {
+   "name": "akv-orm",
+   "thumb": "assets/da1/akv-orm.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/akv-orm.png"
+  },
+  {
+   "name": "akv-ormfalt-slut",
+   "thumb": "assets/da1/akv-ormfalt-slut.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/akv-ormfalt-slut.png"
+  },
+  {
+   "name": "akv-ormfalt",
+   "thumb": "assets/da1/akv-ormfalt.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/akv-ormfalt.png"
+  },
+  {
+   "name": "akv-trad",
+   "thumb": "assets/da1/akv-trad.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/akv-trad.png"
+  },
+  {
+   "name": "malad-buske",
+   "thumb": "assets/da1/malad-buske.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/malad-buske.png"
+  },
+  {
+   "name": "malad-orm",
+   "thumb": "assets/da1/malad-orm.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/malad-orm.png"
+  },
+  {
+   "name": "malad-trad",
+   "thumb": "assets/da1/malad-trad.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/malad-trad.png"
+  },
+  {
+   "name": "ormbunke-1",
+   "thumb": "assets/da1/ormbunke-1.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/ormbunke-1.png"
+  },
+  {
+   "name": "ormbunke-2",
+   "thumb": "assets/da1/ormbunke-2.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/ormbunke-2.png"
+  },
+  {
+   "name": "ormbunke-3",
+   "thumb": "assets/da1/ormbunke-3.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/ormbunke-3.png"
+  },
+  {
+   "name": "ormbunke-4",
+   "thumb": "assets/da1/ormbunke-4.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/ormbunke-4.png"
   }
  ],
  "modeller": [

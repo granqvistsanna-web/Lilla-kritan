@@ -406,10 +406,18 @@ const save = () => { clearTimeout(saveT); if (!S.id) S.id = uid(); ls("lk-scen-s
 const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(save, 400); };
 async function listScenes() {
   const all = (await Promise.all((await dbKeys("scener")).map(k => dbGet("scener", k)))).sort((a, b) => b.at - a.at);
-  $("#scenes").innerHTML = all.length ? all.map(s => `<option value="${s.id}" ${s.id === S.id ? "selected" : ""}>${esc(s.name || "Namnlös")} (${s.layers.length})</option>`).join("") : "<option>Inga sparade scener</option>";
+  const gh = (await ghList).filter(n => !all.some(s => slug(s.name) === n));   // på GitHub men inte i den här webbläsaren
+  $("#scenes").innerHTML = (all.length ? all.map(s => `<option value="${s.id}" ${s.id === S.id ? "selected" : ""}>${esc(s.name || "Namnlös")} (${s.layers.length})</option>`).join("") : "<option>Inga sparade scener</option>")
+    + (gh.length ? `<optgroup label="På GitHub">${gh.map(n => `<option value="gh:${esc(n)}">${esc(n)}</option>`).join("")}</optgroup>` : "");
   return all;
 }
-async function open(id) { const s = await dbGet("scener", id); if (!s) return; S = s; sel = null; past = []; future = []; $("#name").value = s.name || ""; ls("lk-scen-senaste", id); draw(); }
+// scener som sparats till GitHub (data-grenen, scener/<namn>/scen.json) går att öppna här, också de Claude bygger
+const ghList = fetch(GH + "scener?ref=data").then(r => r.ok ? r.json() : []).then(l => l.filter(x => x.type === "dir").map(x => x.name)).catch(() => []);
+async function open(id) {
+  if (id.startsWith("gh:")) { const r = await fetch(RAWDATA + "scener/" + id.slice(3) + "/scen.json?t=" + Date.now()).catch(() => null);
+    if (!r?.ok) { toast("Kunde inte hämta scenen från GitHub"); return; }
+    S = { ...(await r.json()), id: uid() }; sel = null; past = []; future = []; $("#name").value = S.name || ""; draw(); save(); return; }
+  const s = await dbGet("scener", id); if (!s) return; S = s; sel = null; past = []; future = []; $("#name").value = s.name || ""; ls("lk-scen-senaste", id); draw(); }
 $("#scenes").onchange = e => open(e.target.value);
 $("#newBtn").onclick = () => { S = { name: "", layers: [] }; sel = null; past = []; future = []; $("#name").value = ""; draw(); listScenes(); $("#name").focus(); };
 $("#name").oninput = saveSoon;
