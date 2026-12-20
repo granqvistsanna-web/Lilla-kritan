@@ -66,7 +66,7 @@ pub const FIGURER: [Fig; 4] = [
         mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", fara: "#C2456A", linje: "#4A2232", bage: 0.19, skugga: ("#D46389", 0.45), fransar: false, nos_isar: Some((0.03, 0.)), byt: &[] },
     Fig { namn: "mamma", glb: include_bytes!("../../../da1-mamma/mamma3-lila-rigg.glb"), ansikte: include_str!("../../mat-i-tradet/mamma-ansikte.json"), tex: None,
         kontur: 0x5E3A86, hals: &[("neck_01", 0.25), ("neck_02", 0.22), ("neck1", 0.2), ("neck2", 0.18), ("neck_05", 0.15), ("head", 0.)], mun_ben: None,
-        ogon_storlek: 0.8, mun_storlek: 1.0,
+        ogon_storlek: 1.0, mun_storlek: 1.0,
         mun_farg: "#4A2660", kind_farg: "#F07BB0", tunga: "#C25A8E", fara: "#9A4078", linje: "#3A2148", bage: 0.26, skugga: ("#895BAE", 0.45), fransar: true, nos_isar: Some((0.02, 0.004)), byt: &[] },
     Fig { namn: "bla", glb: include_bytes!("../../../da1-syskon-bla/syskon-bla3-rigg.glb"), ansikte: include_str!("../../../da1-syskon-bla/ansikte.json"), tex: None,
         kontur: 0x2A6F74, hals: &[("neck_01", 0.2), ("neck1", 0.35), ("neck2", 0.45)], mun_ben: Some("neck2"), ogon_storlek: 0.8, mun_storlek: 0.75,
@@ -111,7 +111,7 @@ pub struct Dino {
     huvud: NodeId,
     huvud_vila: Vec3,
     s: f64,
-    /// ögats storlek: figurens `ogon_storlek` gånger `ogon_storlek` i ansikte.json (mamman 0,8 × 0,75 = 0,6 sedan 20/12, Sanna: "moms eye look too large", 25 % mindre)
+    /// ögats storlek: figurens `ogon_storlek` gånger `ogon_storlek` i ansikte.json (mamman 1,0 × 0,75 sedan 20/12, Sanna: "moms eye look too large", 25 % mindre, och "Match the films": samma storlek som i filmerna; förut 0,8 × 0,75 = 0,6)
     oga: f64,
     lista: Vec<&'static str>,
     d: f64,
