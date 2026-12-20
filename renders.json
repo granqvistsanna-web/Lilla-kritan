@@ -1,5 +1,5 @@
 {
- "at": 1797804524,
+ "at": 1797804525,
  "jobb": [
   {
    "text": "produktion/meshy-prov/kanin/kanin3-film.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "förhandsvisning",
-   "koad": 1797804523
+   "koad": 1797804523,
+   "start": 1797804523
   }
  ]
 }
