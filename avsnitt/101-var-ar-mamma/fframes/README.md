@@ -7,7 +7,7 @@ Fixar som görs där senare måste föras över hit för hand.
 - **Figurerna:** hjälten, mamman, det gula och det blå syskonet och triceratopsen ur sina godkända riggar (stegosaurusen och den gröna långhalsen är inte med i 101).
 - **Trädet:** rund lövkrona av klungor (mörkast nederst) på en stam, Sculta `produktion/sculta/da1-trad/` (`python3 bygg.py`, sedan `npx -y sculta-3d eval --strict --scene --out trad.glb trad.sculta`). 6,5 m högt, kronan från ca 3,6 m, så att mamman (2,57) når den.
 - **Stenarna:** liten (0,36 m hög) och stor (0,74 m, 2,2 m bred), lila-grå som i Mat i trädet, `produktion/sculta/da1-sten/`.
-- Sakerna har eget mjukt ljus i färgbilden (solen uppe till vänster) och en mjuk skuggpöl, konturskal i sin egen ton, och är svarta i ID-bilden så att de skymmer ansikten bakom sig.
+- **2D-utseende på sakerna** (Sanna 20/12: *"more 2d look for tree"*, *"texture?"*): färgen olyst × kritkornet (`modeller/kritkorn.png`, sömlöst, `produktion/sculta/da1-krita/korn.py`, ljust 0,86–1, fina kritdrag och papperstand som i dinornas målade textur), ljuset ur en egen sakmask (sol uppe till vänster bakom) genom samma `#toon` som figurerna, så att det blir platta ljusband. Tjockare konturskal (3 cm) i sakens ton, mjuk skuggpöl, svarta i ID-bilden så att de skymmer ansikten bakom sig. Modellerna har UV (`unwrap()`).
 - **Bakgrunden:** `media/ang.jpg` = Flow-förslag 1 (Nano Banana 2.1, 0 krediter, gamla ängen och den enkla ängen som referens): öppen äng utan gräs i förgrunden, Vattenfallsberget med bäcken kvar. Förslagen: `bakgrund-forslag-1..3.jpg`.
 - Provbild: `varlden-prov.jpg` (familjens provkoreografi, inte 101:s scener än).
 

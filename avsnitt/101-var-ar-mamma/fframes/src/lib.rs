@@ -175,6 +175,7 @@ impl Figur {
 pub struct Prov {
     farg: Scene,
     mask: Scene,
+    smask: Scene,
     id: Scene,
     figurer: Vec<Figur>,
     renderer: Renderer,
@@ -283,6 +284,7 @@ impl Prov {
         }
         // sakerna: varje mesh olyst i sin egen färg, ett konturskal som barn (samma form, vidgad, baksidan)
         let mut saker = vec![];
+        let korn = std::sync::Arc::new(Texture::decode(include_bytes!("../modeller/kritkorn.png")).expect("kritkorn"));
         for sak in &SAKER {
             let model = Model::from_gltf(sak.glb).expect("sak glb");
             let inst = model.add_to(&mut farg, None);
@@ -295,10 +297,10 @@ impl Prov {
                 let Some(m) = farg[g].mesh_mut() else { continue };
                 if behall.is_some() && behall != Some(g) { farg[g].visible = false; continue; }
                 let (geo, c) = (m.geometry.clone(), m.material.color);
-                // egen mjuk sol uppe till vänster bakom (som solen i bilden) och mycket fyllnadsljus: rundade former, ljus kant upptill
-                m.material = Material::standard(c).roughness(1.).metalness(0.); m.cast_shadow = false;
+                // olyst färg × kritkornet (som dinornas målade textur); ljuset kommer i toonband ur sakmasken, som på figurerna
+                let mut mat = Material::unlit(c); mat.map = Some(korn.clone()); m.material = mat; m.cast_shadow = false;
                 saker.push(g);
-                let mut sk = Node::mesh(skal_tjock(&geo, 0.018 / sak.skala), Material::unlit(ljusare(sak.kontur, 0.22)).side(Side::Back));
+                let mut sk = Node::mesh(skal_tjock(&geo, 0.03 / sak.skala), Material::unlit(ljusare(sak.kontur, 0.22)).side(Side::Back));
                 if let Some(x) = sk.mesh_mut() { x.cast_shadow = false; x.receive_shadow = false; }
                 skal.push(farg.add_to(g, sk));
             }
@@ -306,9 +308,14 @@ impl Prov {
         // ljusmasken: samma scen, vit matt yta, inga skal, solen uppe till vänster och lite fyllnadsljus
         let mut mask = farg.clone();
         let mut id = farg.clone();
-        // sakernas eget ljus, bara i färgbilden (figurerna där är olysta, så det rör bara sakerna)
-        farg.add(Node::light(Light::directional(Rgb::hex(0xFFF2DC), 2.6, vec3(-2.4, 2.6, -2.2))));
-        farg.add(Node::light(Light::ambient(Rgb::hex(0xFFF4E6), 1.5)));
+        // sakmasken: sakerna vita och lysta av en sol uppe till vänster bakom (som solen i bilden), figurerna vita och olysta;
+        // den går genom samma #toon som figurernas ljusmask, så att sakerna får samma platta ljusband (Sanna 20/12: "more 2d look for tree")
+        let mut smask = farg.clone();
+        for &s_ in &skal { smask[s_].visible = false; }
+        for &m in &meshar { if let Some(x) = smask[m].mesh_mut() { x.material = Material::unlit(Rgb::WHITE); } }
+        for &m in &saker { if let Some(x) = smask[m].mesh_mut() { x.material = Material::standard(Rgb::WHITE).roughness(1.).metalness(0.); } }
+        smask.add(Node::light(Light::directional(Rgb::WHITE, 2.4, vec3(-2.4, 2.6, -2.2))));
+        smask.add(Node::light(Light::ambient(Rgb::WHITE, 0.3)));
         for &s in &skal { mask[s].visible = false; id[s].visible = false; }
         for &m in &meshar { if let Some(x) = mask[m].mesh_mut() { x.material = Material::standard(Rgb::WHITE).roughness(1.).metalness(0.); } }
         mask.add(Node::light(Light::directional(Rgb::WHITE, 2.4, vec3(-3.2, 2.6, -1.5))));
@@ -321,7 +328,7 @@ impl Prov {
         for &m in &saker { if let Some(x) = id[m].mesh_mut() { x.material = Material::unlit(Rgb::hex(0)); } }
         // PROV_RING=1: 2D-konturen runt silhuetten i stället för skalet (avvisad 20/12: "the lines look pixalated and bad")
         if std::env::var_os("PROV_RING").is_some() { for &s in &skal { farg[s].visible = false; } }
-        let p = Prov { farg, mask, id, figurer, skal: skal_far, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear),
+        let p = Prov { farg, mask, smask, id, figurer, skal: skal_far, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear),
             renderer_id: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).antialias(false) };
         if std::env::var_os("PROV_TIDER").is_some() { for f in &p.figurer { eprintln!("{}: start {:.1}, framme {:.1}, sträcka {:.2}, fart {:.2}", f.spec.mun_id, f.spec.start, f.framme(), f.stracka, f.fart); } }
         p
@@ -455,13 +462,15 @@ impl Video for Prov {
     fn audio(&self) -> AudioMap<'_> { AudioMap::none() }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.seconds() as f64;
-        let (mut f, mut m, mut d) = (self.farg.clone(), self.mask.clone(), self.id.clone());
+        let (mut f, mut m, mut d, mut sm) = (self.farg.clone(), self.mask.clone(), self.id.clone(), self.smask.clone());
+        self.posera(&mut sm, t);
         let min = self.posera(&mut f, t);
         self.konturdjup(&mut f);
         self.posera(&mut m, t);
         self.posera(&mut d, t);
         let cam = self.kamera();
         let (bf, bm, bd) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam), self.renderer_id.render(&d, &cam));
+        let bs = self.renderer.render(&sm, &cam);
         if std::env::var_os("PROV_ID").is_some() { return fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><image href={bd.href()} x="0" y="0" width="1920" height="1080" /></svg>); }
         // varje ansikte maskas av sin egen figur i ID-bilden
         let mut maskar: Vec<Svgr<'a>> = vec![];
@@ -544,6 +553,7 @@ impl Video for Prov {
             <g filter="url(#boil)"><g filter="url(#dis)">
                 <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
                 <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+                <g style="mix-blend-mode:multiply"><image href={bs.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
                 {ansikten}
             </g>{ringar}</g>
         </svg>)
