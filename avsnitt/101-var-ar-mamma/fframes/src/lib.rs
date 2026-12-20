@@ -950,7 +950,7 @@ impl Prov {
                         (r("36"), Some(hh + vec3(-2.0, 0.9, 1.0))), (r("37") + 0.5, tri), (r("41") + 1.0, Some(vf)), (r("41") + 4.0, None)]);
                     h.titt += 0.85 * fo(t, r("10") + 0.1, 271., 0.4);
                     h.lut += 0.25 * fo(t, r("10") + 0.8, r("11"), 0.5) + 0.2 * fo(t, 113.8, 115.3, 0.4) + 0.16 * (TAU * 2.4 * t).sin() * fo(t, 189.3, 190.9, 0.3);
-                    h.upp += 0.55 * fo(t, 72.4, 73.4, 0.25) + 0.12 * fo(t, 74.4, 79.5, 0.6) + 0.2 * bump(t, 87.15, 0.6) + 0.5 * fo(t, 111.0, 113.7, 0.5)
+                    h.upp += 0.35 * fo(t, 72.4, 73.4, 0.25) + 0.12 * fo(t, 74.4, 79.5, 0.6) + 0.2 * bump(t, 87.15, 0.6) + 0.5 * fo(t, 111.0, 113.7, 0.5)
                         + 0.4 * fo(t, 115.6, 120.3, 0.7) + 0.2 * bump(t, 117.4, 1.5) + 0.2 * fo(t, r("17") + 0.2, r("19"), 0.4) - 0.35 * fo(t, r("22") + 0.1, r("22") + 0.9, 0.3)
                         - 0.35 * fo(t, r("25") + 0.4, r("26") + 0.6, 1.6) - 0.15 * fo(t, r("26") + 0.6, r("27") + 0.5, 0.6) + 0.55 * fo(t, 206.0, r("37") - 0.2, 0.8)
                         + 0.55 * fo(t, 258.0, 259.0, 0.2) + 0.12 * fo(t, 259.3, 260.6, 0.4);
@@ -1085,6 +1085,9 @@ impl Prov {
             // triceratopsen vänder aldrig huvudet i profil: då blir kragen en skiva och hornen ligger på varandra (granskningen 20/12).
             // Huvudet stannar i trekvart, högst 0,85 rad från kameran, och tittar ändå åt rätt håll
             if i == TRI { let k = mot(Vec3::from(KAM_POS)); rel = rel.clamp(k - 0.85, k + 0.85); }
+            // de spelade uttrycken (rad 11) ska gå att läsa: hjälten vänder huvudet i trekvart mot kameran medan hon lyssnar
+            // (bakifrån i profil var ansiktet ett öga i kanten, granskningen 20/12)
+            if i == DINO && utt.is_some() { let k = mot(Vec3::from(KAM_POS)); rel += (rel.clamp(k - 0.8, k + 0.8) - rel) * fonster(t, 73.0, r("12") - 0.2, 0.5); }
             let svaj = 0.03 * (TAU * t / 4.1 + fas).sin() * (1. - gar);
             let nn = sp.hals.len();
             for (k, (namn, w)) in sp.hals.iter().enumerate() {

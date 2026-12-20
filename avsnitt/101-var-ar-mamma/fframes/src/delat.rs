@@ -226,6 +226,10 @@ impl Ansikte {
         for (i, q) in syn.iter_mut().enumerate() { q[1] -= bojd * (std::f64::consts::PI * i as f64 / nn).sin(); }
         let n = syn.len() as f64;
         let ovre = mjuk_vag(&syn, true);
+        // nästan i profil är den synliga munnen kort: då ingen öppning på bredden och inga smilgropar, annars blir den en knut vid nosspetsen
+        let korda = ((syn[0][0] - syn[syn.len() - 1][0]).powi(2) + (syn[0][1] - syn[syn.len() - 1][1]).powi(2)).sqrt();
+        let lang = (korda / (14. * w)).clamp(0., 1.);
+        let min = Min { mun: 0.12 + (min.mun - 0.12).max(0.) * lang, glad: if lang < 0.8 { 0. } else { min.glad }, ..min };
         if min.mun < 0.12 { let gropar = self.gropar(&syn, w, min); return fframes::svgr!(<g><path d={ovre} fill="none" stroke={self.mun_farg} stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />{gropar}</g>); }
         // underläppen: smal mun (förvånad) öppnar bara på mitten, bred (glad) längs nästan hela leendet
         let djup = 0.055 * (self.mun_storlek / 0.72).min(1.) as f64 * self.s * px * min.mun;   // öppningen krymper med en mindre mun (barnet 0,58)
