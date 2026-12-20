@@ -1,14 +1,6 @@
 {
- "at": 1797789601,
+ "at": 1797789612,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797785302,
-   "start": 1797785302,
-   "slut": 1797785308,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/enkel-scen",
    "vad": "förhandsvisning",
    "koad": 1797789599,
-   "start": 1797789599
+   "start": 1797789599,
+   "slut": 1797789611,
+   "kod": 0
   }
  ]
 }
