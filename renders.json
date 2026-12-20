@@ -1,5 +1,5 @@
 {
- "at": 1797771625,
+ "at": 1797771679,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/bygg-utkast5.sh",
@@ -120,6 +120,11 @@
    "start": 1797771607,
    "slut": 1797771624,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797771678
   }
  ]
 }
