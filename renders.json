@@ -1,5 +1,5 @@
 {
- "at": 1797798185,
+ "at": 1797798215,
  "jobb": [
   {
    "text": "produktion/da2/enkel-scen",
@@ -120,6 +120,11 @@
    "start": 1797798120,
    "slut": 1797798179,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "förhandsvisning",
+   "koad": 1797798215
   }
  ]
 }
