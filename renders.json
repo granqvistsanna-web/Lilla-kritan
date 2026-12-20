@@ -1,14 +1,6 @@
 {
- "at": 1797747352,
+ "at": 1797747354,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/da1-flygodla",
-   "vad": "förhandsvisning",
-   "koad": 1797747288,
-   "start": 1797747288,
-   "slut": 1797747297,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/da1-langhals",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/meshy-prov/da1-syskon-bla",
    "vad": "render",
    "koad": 1797747350,
-   "start": 1797747350
+   "start": 1797747350,
+   "slut": 1797747353,
+   "kod": 0
   }
  ]
 }
