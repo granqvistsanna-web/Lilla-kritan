@@ -24,6 +24,7 @@ Sanna 20/12 skickade en ny bild av familjen (`sanna-syskon-referens.jpg`, tre di
 - **Rena linjer** (20/12): ögonen har samma djupförskjutning som kinderna (polygonOffset), annars klippte huden det bortre ögat till en skära i gången. Kinderna ligger 8 mm från ytan (5 mm klipptes till en skära), näsborrarna 3 mm (längre ut svävade de utanför kanten).
 - `ansikte.json`: punkterna i benens eget rum för fframes (`?export`), frågan i `fraga`.
 - **Gången:** den egna IK-gången (`?gang`) som gula syskonet. `?fotkoll`: under 1 mm glid framåt, högst 1 mm över marken, ca 1,2 cm i sidled (höftens rullning). Mitt i gången tittar syskonet mot kameran med båda ögonen. Film: `bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/meshy-prov/da1-syskon-bla --snabb --fraga '<ansiktsfrågan>&gang' --ut produktion/meshy-prov/da1-syskon-bla/gang-ik-snabb.mp4` (inte i git). Hundgången (Dog-Walk, 3 krediter) är inte provad; på gula syskonets korta ben blev den ett hopp.
+- **Fawn-Jump** (Sanna 20/12, till syskonens lek i 101; action 1115, 3 krediter): `syskon-bla-fawn-jump.glb`, task `01a29374-937a-77cf-9842-a9a025d05d31`, 0,7 s i loop. Ett platt språng i löpning med magen nära marken, inget hopp. Inte använt; leken i 101 är kodad (`lek()`). `?rigg&klipp=syskon-bla-fawn-jump.glb&hela&takt=1`.
 - **Storlek:** 1,549 högt mot hjältens 1,558 (`../da1-dino/dino3-rigg.glb`) och gula syskonets 1,614. Skala 1,0 ger samma höjd som hjälten.
 - `stills/` (inte i git): `node produktion/three-rum/render.mjs produktion/meshy-prov/da1-syskon-bla 0 1 --fraga '<frågan ovan>'` (0 = profil, 1 = snett framifrån).
 
@@ -43,4 +44,4 @@ Sanna 20/12 skickade en ny bild av familjen (`sanna-syskon-referens.jpg`, tre di
 - Sannas godkännande av ansiktet (efter putsen) och gången.
 - Sannas godkännande av videoprovet (`fframes/videoprov-snabb.mp4`) och gästernas färger.
 
-Krediter: 30 (modell) + 5 (ommesh) + 1 (koll) + 5 (rigg) = 41.
+Krediter: 30 (modell) + 5 (ommesh) + 1 (koll) + 5 (rigg) + 3 (fawn) = 44.
