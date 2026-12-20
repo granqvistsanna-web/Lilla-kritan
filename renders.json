@@ -1,5 +1,5 @@
 {
- "at": 1797808351,
+ "at": 1797808798,
  "jobb": [
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/storyboard/bygg.mjs",
@@ -120,6 +120,11 @@
    "start": 1797808283,
    "slut": 1797808351,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
+   "vad": "render",
+   "koad": 1797808797
   }
  ]
 }
