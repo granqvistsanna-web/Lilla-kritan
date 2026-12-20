@@ -1,14 +1,6 @@
 {
- "at": 1797767151,
+ "at": 1797767322,
  "jobb": [
-  {
-   "text": "produktion/three-rum/da4-stilprov",
-   "vad": "render",
-   "koad": 1797766108,
-   "start": 1797766108,
-   "slut": 1797766109,
-   "kod": 0
-  },
   {
    "text": "produktion/three-rum/da4-stilprov",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-5/bygg-utkast5.sh",
    "vad": "render",
    "koad": 1797767046,
-   "start": 1797767046
+   "start": 1797767046,
+   "slut": 1797767321,
+   "kod": 137
   },
   {
    "text": "okänt jobb",
@@ -126,6 +120,12 @@
    "start": 1797767143,
    "slut": 1797767151,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797767321,
+   "start": 1797767321
   }
  ]
 }
