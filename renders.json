@@ -1,5 +1,5 @@
 {
- "at": 1797746114,
+ "at": 1797746118,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -120,6 +120,11 @@
    "start": 1797746105,
    "slut": 1797746114,
    "kod": 0
+  },
+  {
+   "text": "produktion/meshy-prov/da1-flygodla",
+   "vad": "förhandsvisning",
+   "koad": 1797746118
   }
  ]
 }
