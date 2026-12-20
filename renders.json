@@ -1,5 +1,5 @@
 {
- "at": 1797761210,
+ "at": 1797761211,
  "jobb": [
   {
    "text": "produktion/meshy-prov/da1-dino/prov-poser/fframes",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-3/bygg.mjs",
    "vad": "kort bit",
-   "koad": 1797761209
+   "koad": 1797761209,
+   "start": 1797761210
   }
  ]
 }
