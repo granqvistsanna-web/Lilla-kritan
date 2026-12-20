@@ -1,5 +1,5 @@
 {
- "at": 1797789763,
+ "at": 1797789765,
  "jobb": [
   {
    "text": "manus5.mjs",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/enkel-scen",
    "vad": "kort bit",
-   "koad": 1797789763
+   "koad": 1797789763,
+   "start": 1797789763
   }
  ]
 }
