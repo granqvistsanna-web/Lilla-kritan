@@ -6,6 +6,7 @@ Hur långt varje ben i hjältens rigg (`../dino3-rigg.glb`, den som filmerna anv
 
 - `index.html`: provsidan. Hjälten som i fframes (filmens textur, toon, kritkontur som skal, 2D-ansiktet ur `../ansikte.json` ritat ovanpå). `?svep=<namn>&vy=0|1|2` (profil, trekvart, framifrån) `&nara` (närbild) `&konturdjup=0.03` `&fil=dino4-rigg.glb`. `window.bild(svep, värde)` sätter en pose och ger mätvärdena.
 - `svep.mjs`: kontaktark och mätvärden. `node svep.mjs [svep …] [--fil dino4-rigg.glb] [--konturdjup 0.03] [--varden -30,0,30] [--vyer 0,1] [--ut ark]`. Ett ark per svep, 9 vinklar från −max till +max, i profil, trekvart och framifrån.
+- `?gang` på provsidan: filmens hundgång (`../meshy-gang/dog-walk.json`, 1,3 s per cykel) på platsen, för att jämföra riggarna.
 - `klipp.sh`: korta klipp (`--snabb`) till `klipp/`, ett i taget genom `verktyg/rendera-plats.sh`.
 - `oversikt/`: arken för Sanna (huvud och hals, svans, ben, kropp, kombinerade lägen, konturen före och efter).
 - `dino4-rigg.glb`: förslag på lagad rigg (magen, se nedan). **Används inte ännu**; Sanna avgör om den ska ersätta `dino3-rigg.glb`.
@@ -63,11 +64,11 @@ Kombinerade lägen (`oversikt/5`, med `dino4-rigg.glb`): **sitta** (höften −4
 ## Det som gick sönder, och lagningar
 
 1. **Konturen spricker fram i vecken.** Skalet sticker genom huden där låret möter svansen när bakbenet går bakåt (redan vid +10°), och vid frambenens axlar. **Lagning:** skjut skalet 0,03 bakåt längs synlinjen (`konturdjup`, som mammans och långhalsens provsidor). Då är bakbenet rent till +45°. fframes-cratena har inte konturdjupet ännu; det är den största vinsten (`oversikt/6`, `klipp/jamfor-kontur.mp4`).
-2. **Magen följer benen.** I `dino3-rigg.glb` styrs magens mittlinje till 100 % av benen (hälften till varje sida, eftersom `meshy-fixa-rigg.py` delar mittlinjen 0,5/0,5). I gången tar benen ut varandra, men när ett ben rörs ensamt följer magen med: 6–11 cm vid ±30°. **Lagning:** `dino4-rigg.glb` = stegosaurusens `laga-mage.py` (`python3 ../../da1-stegosaurus/laga-mage.py ../dino3-rigg.glb dino4-rigg.glb`): utanför benens pelare går benens vikt till ryggraden, mjukt över 5 cm. Magen rör sig då 0 mm (`klipp/jamfor-mage-*.mp4`). Gången behöver provas med dino4 innan den byts.
+2. **Magen följer benen.** I `dino3-rigg.glb` styrs magens mittlinje till 100 % av benen (hälften till varje sida, eftersom `meshy-fixa-rigg.py` delar mittlinjen 0,5/0,5). I gången tar benen ut varandra, men när ett ben rörs ensamt följer magen med: 6–11 cm vid ±30°. **Lagning:** `dino4-rigg.glb` = stegosaurusens `laga-mage.py` (`python3 ../../da1-stegosaurus/laga-mage.py ../dino3-rigg.glb dino4-rigg.glb`): utanför benens pelare går benens vikt till ryggraden, mjukt över 5 cm. Magen rör sig då 0 mm (`klipp/jamfor-mage-*.mp4`). **I gången** (filmens Dog-Walk, `?gang`, `klipp/jamfor-gang.mp4`, `oversikt/7`): dino3 spricker i den ljusa magen framifrån och får en trasig kant i trekvart, dino4 är ren hela cykeln och fötterna och benen rör sig likadant.
 3. **Ansiktet glider bara om skallen vrids.** Ögon och mun sitter på `head`, kinder och näsborrar på `head_02` (barn till `head`). Alla vridningar av `neck1` och `head` håller ansiktet på plats (0 mm glidning). En äkta huvudnick (bara skallen) går med `head_02` om ansiktets punkter räknas om till `head_02` (inga vilorotationer, så bara en förskjutning).
 4. **Inga extra halsben behövs:** halsen är kort och böjer sig mjukt med `neck1` + `head`; vecken kommer först utanför tabellens gränser.
 
 ## Kvar
 
-- Sanna: ska `dino4-rigg.glb` ersätta `dino3-rigg.glb`? Först en gång med dino4 i `mat-i-tradet` (inte gjort här).
+- Sanna: ska `dino4-rigg.glb` ersätta `dino3-rigg.glb`? Gången är provad på provsidan (20/12, ren). Bytet är en rad i `fframes/src/lib.rs` och `mat-i-tradet/src/lib.rs` (`include_bytes!`), och filmerna renderas om.
 - Konturdjupet i fframes (`fframes/src/lib.rs`, skalet): inte ändrat här.

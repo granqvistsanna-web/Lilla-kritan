@@ -16,3 +16,8 @@ k framH-ut-dino4        'svep=framH-ut&vy=2&nara&konturdjup=0.03&fil=dino4-rigg.
 k sitta  'svep=sitta&vy=1&konturdjup=0.03&fil=dino4-rigg.glb'
 k ligga  'svep=ligga&vy=1&konturdjup=0.03&fil=dino4-rigg.glb'
 k strack 'svep=strack&vy=1&konturdjup=0.03&fil=dino4-rigg.glb'
+# gången (Dog-Walk som i filmen) på dino3 och dino4, utan konturdjup som filmen i dag; vy 0 profil, 1 trekvart, 2 framifrån
+for v in 0 1 2; do
+  k gang-dino3-vy$v "gang&vy=$v&nara"
+  k gang-dino4-vy$v "gang&vy=$v&nara&fil=dino4-rigg.glb"
+done

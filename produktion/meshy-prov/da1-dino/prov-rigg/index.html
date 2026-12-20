@@ -147,6 +147,7 @@ function satt(fokus) {
 
 // --- posa ett svep vid v (grader, eller skala/andel för squash, andning och kombo) ---
 let AKTIV = q.get('svep') || 'huvud-nick';
+SVEP.gang = { max: 1, fokus: 'chest', typ: 'ben' };
 function posa(namn, v) {
   vila(); const s = SVEP[namn]; AKTIV = namn;
   if (s.kombo) s.kombo(v);
@@ -213,6 +214,18 @@ const s0 = SVEP[AKTIV], TUR = s0.kombo ? [[0, 0], [2.5, 1], [3.5, 1], [6, 0]] : 
 window.DURATION = TUR.at(-1)[0];
 const kurva = t => { for (let i = 1; i < TUR.length; i++) if (t <= TUR[i][0]) { const [t0, a] = TUR[i - 1], [t1, b] = TUR[i], u = (t - t0) / (t1 - t0); return a + (b - a) * u * u * (3 - 2 * u); } return 0; };
 window.seek = async t => { window.bild(AKTIV, kurva(t) * s0.max, false); };
+// ?gang: filmens hundgång (../meshy-gang/dog-walk.json, 1,3 s per cykel, som fframes) på platsen, med andningen; för att jämföra riggarna
+if (q.has('gang')) {
+  const G = await (await fetch('../meshy-gang/dog-walk.json')).json(), n = G.ben.root_y.length, PRESET_TID = 1.3;
+  window.DURATION = 3 * PRESET_TID;
+  window.seek = async t => { vila(); AKTIV = 'gang';
+    const x = t / PRESET_TID * n, i = Math.floor(x) % n, k = (i + 1) % n, u = x - Math.floor(x);
+    for (const [namn, qs] of Object.entries(G.ben)) { if (namn === 'root_y' || !BEN[namn]) continue;
+      BEN[namn].quaternion.copy(new THREE.Quaternion(...qs[i]).slerp(new THREE.Quaternion(...qs[k]), u)); }
+    const andas = Math.sin(2 * Math.PI * t / 2.6); BEN.chest.scale.setScalar(1 + 0.016 * andas); BEN.neck1.scale.setScalar(1 / (1 + 0.016 * andas));
+    hel.position.y = G.ben.root_y[i] + (G.ben.root_y[k] - G.ben.root_y[i]) * u; hel.updateMatrixWorld(true); satt('chest');
+    r.render(scen, kam); rita(`gång  ${(q.get('fil') || 'dino3-rigg.glb').replace('../', '')}  konturdjup ${KD.value}  ${t.toFixed(2)} s`); };
+}
 window.ready = Promise.resolve();
 window.seek(q.has('t') ? +q.get('t') : 2.4);
 </script>
