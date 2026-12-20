@@ -1,5 +1,5 @@
 {
- "at": 1797748254,
+ "at": 1797748329,
  "jobb": [
   {
    "text": "film.mjs",
@@ -7,14 +7,6 @@
    "koad": 1797747821,
    "start": 1797747821,
    "slut": 1797747840,
-   "kod": 0
-  },
-  {
-   "text": "produktion/meshy-prov/da1-syskon-bla",
-   "vad": "render",
-   "koad": 1797747828,
-   "start": 1797747828,
-   "slut": 1797747831,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797748252,
-   "start": 1797748252
+   "start": 1797748252,
+   "slut": 1797748329,
+   "kod": 0
   }
  ]
 }
