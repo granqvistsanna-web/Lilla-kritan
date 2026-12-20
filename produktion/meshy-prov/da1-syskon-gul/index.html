@@ -97,10 +97,17 @@ const BEN = {}; dino.traverse(o => o.isBone && (BEN[o.name] = o));
 const VILA = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, b.quaternion.clone()]));
 const BENPOS = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, b.position.clone()]));
 // gula syskonet: huden runt ögat följer neck1 (vikt 0,76) och head 0,24 (uppmätt 20/12), så neck1 vrider huvudet och neck_01 halsen
+// gula syskonet (20/12): huden i ansiktet följer neck1 mest, så ögon, mun, kinder och näsborrar sitter alla på neck1
+// (ögonen satt på head: de gled in i huden och försvann snett framifrån; Sanna: "all should have nose and clean face lines")
+const GUL = !!BEN.frontLegL_02;
 const VRIDBEN = BEN.neck_05 ? 'neck_05' : BEN.neck2 ? 'head' : 'neck1', HALS = BEN.neck2 ? 'neck1' : 'neck_01';
 function vrid(namn, x, y, z) { const b = BEN[namn]; if (!b) return; b.quaternion.copy(VILA[namn]).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z))); }
 // provpose: huvudet lutar och vrids mot kameran, halsen böjs, svansen svänger, ena framfoten lyfts
-const OGONEN = [], EXPORT = { ogon: [], kinder: [], prickar: [], mun: [], nos: [] };
+const DEKALER = [], OGONEN = [], EXPORT = { ogon: [], kinder: [], prickar: [], mun: [], nos: [] };
+// skuggan under ögonen (värdena följer med i ansikte.json; ?skugga=0.23 ändrar styrkan)
+const SKUGGA = { bredd: 1.3, hojd: 0.5, ner: 0.7, opacitet: +(q.get('skugga') || 0.23), farg: '#5a2e1a' };
+const SKUGG_TEX = rund(`rgba(90,46,26,${SKUGGA.opacitet})`, 0);
+if (!q.has('utanskugga')) EXPORT.ogonskugga = SKUGGA;
 // punkt + normal i benets eget rum (samma som i glb:n, för fframes)
 function lokal(ben, p, n) { const lp = ben.worldToLocal(p.clone()), ln = n.clone().transformDirection(ben.matrixWorld.clone().invert()); return { ben: ben.name, p: lp.toArray().map(v => +v.toFixed(5)), n: ln.toArray().map(v => +v.toFixed(4)) }; }
 function posa(on) {
@@ -122,9 +129,15 @@ function ogonDekal(sida = 1) {
     f.position.set(Math.cos(v) * 0.06 + Math.cos(v) * l / 2, Math.sin(v) * 0.072 + Math.sin(v) * l / 2, 0.001);
     f.rotation.z = v; f.userData.y0 = f.position.y; g.add(f); g.userData.fransar.push(f);
   }
-  const svart = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x1d1416 }));
+  // djupförskjutning som kinderna (som blå syskonet), annars klipper huden ögat när huvudet vrids
+  const OFF = { polygonOffset: true, polygonOffsetFactor: -10, polygonOffsetUnits: -10 };   // gula: −10, så skuggan (−8) aldrig hamnar över ögat
+  const svart = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x1d1416, ...OFF }));
   svart.scale.set(0.055, 0.068, 1);
-  const glans = new THREE.Mesh(new THREE.CircleGeometry(0.018, 24), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  const glans = new THREE.Mesh(new THREE.CircleGeometry(0.018, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, ...OFF }));
+  // skuggan under ögat (Sanna 20/12, samma för alla DA-1-figurer): en mjuk oval 1,3 × ögats bredd och 0,5 × dess höjd, mitten 0,7 × ögats
+  // höjd under ögats mitt, i munnens färg, högst 0,23. Huden: den står kvar när ögat blinkar, och ligger under ögat (bakom det i djupet).
+  if (!q.has('utanskugga')) { const sk = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: SKUGG_TEX, transparent: true, depthWrite: false, depthTest: false }));   // utan djuptest: med djupförskjutning klipptes kanten av kinden; döljs med ögat när huvudet skymmer det
+    sk.scale.set(SKUGGA.bredd * 0.055, SKUGGA.hojd * 0.068, 1); sk.position.set(0, -SKUGGA.ner * 0.136, -0.002); g.add(sk); }
   glans.position.set(0.016, 0.024, 0.002);
   g.add(svart, glans); g.userData.svart = svart; g.userData.glans = glans; return g;
 }
@@ -151,7 +164,7 @@ if (window.OGON && !q.has('utanogon')) {
       const p = hit.point.clone(), nn = n.clone(); spegla(p, nn, sp);
       const d = ogonDekal(sp); OGONEN.push(d); d.position.copy(p).addScaledVector(nn, 0.012);
       d.lookAt(p.clone().add(nn)); d.scale.setScalar(st.y / 1.9 * +(q.get('ogonstorlek') || 1)); scen.add(d);   // ?ogonstorlek: mamman 0,75
-      if (BEN.head) { EXPORT.ogon.push(lokal(BEN.head, p, nn)); BEN.head.attach(d); }   // ögonen sitter på huvudbenet och följer med
+      { const ob = GUL ? BEN[VRIDBEN] : BEN.head; if (ob) { EXPORT.ogon.push(lokal(ob, p, nn)); ob.attach(d); } }   // ögonen sitter på huvudbenet och följer med
     }
   }
 }
@@ -221,28 +234,31 @@ function styrben(h) {
 }
 function dekaler(lista, tex, storlek) {
   satt(1); hel.updateMatrixWorld(true); const ray = new THREE.Raycaster();
-  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -4 });
   for (const [x, y, r = 1] of lista) {
     ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), kam);
     const h = ray.intersectObjects(mesher, false)[0]; if (!h) { console.error('ingen yta vid', x, y); continue; }
     let n = h.face.normal.clone().transformDirection(h.object.matrixWorld), ben = styrben(h);
+    if (GUL && ben && ['head', 'neck1'].includes(ben.name)) ben = BEN[VRIDBEN];
     // näsborrarna läggs ?nosbredd (standard 0,022) från mittlinjen och om på ytan: punkten låg mitt på nosspetsen, så båda hamnade på samma ställe
     if (tex === NOS_TEX && !q.has('gammalnos')) { const p2 = h.point.clone(); p2.x = MITTX - +(q.get('nosbredd') || 0.022) * st.y / 1.9;
       const h2 = new THREE.Raycaster(p2.clone().addScaledVector(n, 0.15), n.clone().negate()).intersectObjects(mesher, false)[0];
       if (h2) { h.point.copy(h2.point); n = h2.face.normal.clone().transformDirection(h2.object.matrixWorld); ben = styrben(h2); } }
+    if (GUL && ben && ['head', 'neck1'].includes(ben.name)) ben = BEN[VRIDBEN];
     for (const sp of [1, -1]) {
       const p = h.point.clone(), nn = n.clone(); spegla(p, nn, sp);
       if (tex === NOS_TEX && sp < 0 && !q.has('gammalnos')) { const h3 = new THREE.Raycaster(p.clone().addScaledVector(nn, 0.15), nn.clone().negate()).intersectObjects(mesher, false)[0];   // den speglade näsborren läggs också på ytan
         if (h3) { p.copy(h3.point); nn.copy(h3.face.normal.clone().transformDirection(h3.object.matrixWorld)); } }
       const d = new THREE.Mesh(new THREE.CircleGeometry(1, 40), mat);
       d.scale.set(storlek[0] * r * st.y / 1.9, storlek[1] * r * st.y / 1.9, 1);
-      d.position.copy(p).addScaledVector(nn, 0.005); d.lookAt(p.clone().add(nn)); scen.add(d);
+      d.position.copy(p).addScaledVector(nn, tex === NOS_TEX ? 0.003 : 0.008);   // som blå syskonet: kinder 8 mm (5 mm klipptes), näsborrar 3 mm
+      d.lookAt(p.clone().add(nn)); scen.add(d); DEKALER.push(d);
       if (ben) { (tex === KIND_TEX ? EXPORT.kinder : tex === NOS_TEX ? EXPORT.nos : EXPORT.prickar).push({ ...lokal(ben, p, nn), r }); ben.attach(d); }
     }
   }
 }
 const KIND_TEX = rund(q.get('kindfarg') || 'rgba(245,120,80,0.5)', 0.15);   // varm aprikos på gult
-const NOS_TEX = rund('rgba(110,58,30,0.9)', q.has('gammalnos') ? 0.6 : 0.72);
+const NOS_TEX = rund('rgba(90,46,26,0.92)', q.has('gammalnos') ? 0.6 : 0.72);
 if (q.get('nos')) dekaler(JSON.parse(q.get('nos')), NOS_TEX, q.has('gammalnos') ? [0.016, 0.011] : [0.015, 0.013]);
 if (q.get('kinder')) dekaler(JSON.parse(q.get('kinder')), KIND_TEX, [0.07, 0.05]);
 if (q.get('prickar')) dekaler(JSON.parse(q.get('prickar')), kritPrick('rgba(214,62,110,0.95)'), [0.045, 0.038]);
@@ -436,8 +452,22 @@ if (GANG && q.has('fotkoll')) {
   }
   for (const g of Object.values(glid)) console.error('FOT', g.ta, 'glid x', (g.max[0] - g.min[0]).toFixed(4), 'z', (g.max[1] - g.min[1]).toFixed(4), 'över marken', g.ymax.toFixed(4));
 }
-window.seek = async t => { if (KLIPP) { klippGang(t); if (BOIL) BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (GANG) { gang(t); BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); r.render(scen, kam); return; } if (q.get('benprov')) { benprov(+q.get('benprov')); satt(t < 1 ? 0 : 1); r.render(scen, kam); return; }
- if (ANIM) { animera(t); satt(1); } else { posa(q.has('posa') && t >= 1); satt(t < 1 ? 0 : 1); } r.render(scen, kam); };
+// det bortre ögat (och kinden, näsborren) döljs när det vänder sig bort från kameran: djupförskjutningen lade det annars
+// som en svart skära över nosens kant (gula syskonet 20/12, "clean face lines")
+const _n = new THREE.Vector3(), _p = new THREE.Vector3();
+function rita() {
+  scen.updateMatrixWorld(true);
+  for (const [lista, grans] of [[OGONEN, 0.12], [DEKALER, 0.0]]) for (const d of lista) {
+    d.getWorldPosition(_p); _n.set(0, 0, 1).transformDirection(d.matrixWorld);
+    d.visible = _n.dot(kam.position.clone().sub(_p).normalize()) > grans;
+    // skymt av pannan eller nosen (en stråle från kameran når huden före ögat): dolt, annars syns det genom kanten
+    if (d.visible && lista === OGONEN) { const rk = new THREE.Raycaster(kam.position, _p.clone().sub(kam.position).normalize()), h = rk.intersectObjects(mesher, false)[0];
+      if (h && h.distance < kam.position.distanceTo(_p) - 0.03 * st.y) d.visible = false; }
+  }
+  r.render(scen, kam);
+}
+window.seek = async t => { if (KLIPP) { klippGang(t); if (BOIL) BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); rita(); return; } if (GANG) { gang(t); BOIL.setAttribute('seed', Math.floor(t * 6) % 97 + 1); rita(); return; } if (q.get('benprov')) { benprov(+q.get('benprov')); satt(t < 1 ? 0 : 1); rita(); return; }
+ if (ANIM) { animera(t); satt(1); } else { posa(q.has('posa') && t >= 1); satt(t < 1 ? 0 : 1); } rita(); };
 window.ready = Promise.resolve();
 window.seek(+(q.get('t') || 1));
 </script>

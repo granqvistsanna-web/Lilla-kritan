@@ -19,6 +19,8 @@ const LANGD: f64 = 9.0;
 const PAPPER: &str = "#F6EFE4";
 const KONTUR_TJOCK: f32 = 0.011;
 const SKUGGA: &str = "#5A4A7A";
+/// enklare äng utan träd och vattenfall (Sanna 20/12; Flow, tre förslag i media/ang-enkel-1..3.jpg, gamla ängen ang.jpg)
+const BAKGRUND: &str = "ang-enkel-2.jpg";
 
 fn mjuk(x: f64) -> f64 { let x = x.clamp(0., 1.); x * x * (3. - 2. * x) }
 fn fonster(t: f64, a: f64, b: f64, d: f64) -> f64 { mjuk((t - a) / d) - mjuk((t - b) / d) }
@@ -61,7 +63,7 @@ const FIGURER: [Spec; 3] = [
     // det gula syskonet längst fram, skala 0,9 (Sanna 20/12)
     Spec { glb: include_bytes!("../../syskon-gul3-rigg.glb"), ansikte: include_str!("../../ansikte.json"), tex: None,
         skala: 0.9, z: 3.0, kontur: 0xB5651D, hals: &[("neck_01", 0.4), ("neck1", 0.6)],
-        mun_storlek: 0.75, mun_farg: "#5A2E1A", kind_farg: "rgba(245,120,80,0.5)", tunga: "#D9734E", mun_id: "mun2", fransar: false, titt: 0.8, blinkar: &[3.1, 6.4] },
+        mun_storlek: 0.85, mun_farg: "#5A2E1A", kind_farg: "rgba(245,120,80,0.5)", tunga: "#D9734E", mun_id: "mun2", fransar: false, titt: 0.8, blinkar: &[3.1, 6.4] },
 ];
 
 struct Figur {
@@ -104,13 +106,9 @@ impl Familj {
             let las = |k: &str| -> Vec<Punkt> { a[k].as_array().unwrap().iter().filter_map(|p| Some(Punkt {
                 ben: { let n = p["ben"].as_str()?; inst.find(&farg, n).or_else(|| inst.find(&farg, &n.replace("LegR_", "Leg.R_").replace("LegL_", "Leg.L_")))? },
                 p: v3(&p["p"]), n: v3(&p["n"]), r: p["r"].as_f64().unwrap_or(1.) })).collect() };
-            let huvud = ben["head"];
-            let mut mun: Vec<Vec3> = a["mun"].as_array().unwrap().iter().map(v3).collect();
-            // syskonets mun är exporterad i neck1:s rum (huvudhuden sitter mest på neck1): räkna om den till huvudets rum
-            if let (Some(&n1), true) = (ben.get("neck1"), spec.mun_id == "mun2") {
-                let m = farg.world_matrix(huvud).inverse() * farg.world_matrix(n1);
-                for p in mun.iter_mut() { *p = m.transform_point3(*p); }
-            }
+            // gula syskonet: hela ansiktet (ögon och mun) sitter på neck1, huden där följer neck1 mest (20/12)
+            let huvud = if spec.mun_id == "mun2" { ben["neck1"] } else { ben["head"] };
+            let mun: Vec<Vec3> = a["mun"].as_array().unwrap().iter().map(v3).collect();
             let mut nos = las("nos");
             // hjältens näsborrar isär åt sidorna (som ../../da1-dino/fframes)
             if spec.mun_id == "mun1" && nos.len() == 2 { let c = (nos[0].p + nos[1].p) * 0.5; for (i, n) in nos.iter_mut().enumerate() { n.p = c + vec3(if i == 0 { -0.03 } else { 0.03 }, 0., 0.); } }
@@ -197,7 +195,7 @@ impl Video for Familj {
             for p in fot { if let Some((x, y, rx, ry)) = markoval(&cam, p + vec3(0., 0., 0.03), 0.1 * fi.spec.skala) {
                 skuggor.push(fframes::svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill={SKUGGA} opacity="0.32" filter="url(#mjuk)" />)); } }
         }
-        let Some(ang) = ctx.get_image("ang.jpg") else { return Svgr::empty() };
+        let Some(ang) = ctx.get_image(BAKGRUND) else { return Svgr::empty() };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
             <defs>
                 <filter id="toon" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">

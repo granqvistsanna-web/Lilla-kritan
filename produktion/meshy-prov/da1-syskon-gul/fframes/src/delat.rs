@@ -87,6 +87,9 @@ impl Ansikte {
             let tona = if self.fransar { tona * mjuk((*f - 0.05) / 0.25) } else { tona };
             let mut oga: Vec<Svgr<'a>> = vec![];
             if !y.synlig || tona < 0.02 { continue; }
+            // skuggan under ögat (Sanna 20/12, samma för alla DA-1-figurer): mjuk oval 1,3 × ögats bredd, 0,5 × höjden, mitten 0,7 × ögats höjd
+            // under ögats mitt, i munnens färg, 0,23. Huden: står kvar när ögat blinkar eller blir en glad båge, tonas med ögat, ritas under det
+            { let d = y.ellips(0., -1.4, 1.3, 0.5); ut.push(fframes::svgr!(<path d={d} fill={self.mun_farg} opacity={0.23 * tona} filter="url(#mjuk)" />)); }
             if min.glad > 0.5 {
                 let (a, b, c) = (y.pt(-1.0, -0.15), y.pt(0., 1.0), y.pt(1.0, -0.15));
                 // mammans stora öga: tunnare båge i en mjukare mörklila (Sanna 20/12: det stängda ögat var för kraftigt)
