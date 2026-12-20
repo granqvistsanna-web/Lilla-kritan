@@ -1,5 +1,5 @@
 {
- "at": 1797785442,
+ "at": 1797785444,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/manus5.mjs",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/scenprov.sh",
    "vad": "render",
-   "koad": 1797785442
+   "koad": 1797785442,
+   "start": 1797785442
   }
  ]
 }
