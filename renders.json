@@ -1,14 +1,6 @@
 {
- "at": 1797748647,
+ "at": 1797748652,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797747882,
-   "start": 1797747882,
-   "slut": 1797747884,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/da1-syskon-bla",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797748646,
-   "start": 1797748646
+   "start": 1797748646,
+   "slut": 1797748652,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
