@@ -1,5 +1,5 @@
 {
- "at": 1797762125,
+ "at": 1797762126,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/fframes/bygg-utkast4.sh",
@@ -7,14 +7,6 @@
    "koad": 1797761875,
    "start": 1797761875,
    "slut": 1797762058,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797761947,
-   "start": 1797761947,
-   "slut": 1797761954,
    "kod": 0
   },
   {
@@ -131,7 +123,15 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797762123,
-   "start": 1797762123
+   "start": 1797762123,
+   "slut": 1797762125,
+   "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797762125,
+   "start": 1797762126
   }
  ]
 }
