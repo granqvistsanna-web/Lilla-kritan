@@ -1,14 +1,6 @@
 {
- "at": 1797808008,
+ "at": 1797808051,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "förhandsvisning",
-   "koad": 1797803641,
-   "start": 1797803641,
-   "slut": 1797803700,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/kanin/kanin3-film.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/103-vad-gor-djuren-i-boken/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797808007,
-   "start": 1797808007
+   "start": 1797808007,
+   "slut": 1797808051,
+   "kod": 0
   }
  ]
 }
