@@ -1,5 +1,5 @@
 {
- "at": 1797805468,
+ "at": 1797805480,
  "jobb": [
   {
    "text": "produktion/meshy-prov/kanin/kanin3-film.mjs",
@@ -120,6 +120,11 @@
    "start": 1797805429,
    "slut": 1797805468,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/103-vad-gor-djuren-i-boken/storyboard/bygg.mjs",
+   "vad": "render",
+   "koad": 1797805480
   }
  ]
 }
