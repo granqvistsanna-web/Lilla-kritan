@@ -29,9 +29,9 @@ KAMERA=profil POSE=sova …                                                     
 | 14 | `titta-fram` | bakom en buske: huvudet upp och fram mot kameran (tittut) | väntar |
 | 15 | `vinka` | sitter och vinkar med bortre framtassen, högt | väntar |
 | 16 | `stampa` | stampar två gånger med närmre framfoten | väntar |
-| 17 | `vanda` | vänder sig om i fem steg, ett diagonalt benpar lyfts per steg (ingen snurr) | väntar |
+| 17 | `vanda` | vänder sig om i sex steg, ett diagonalt benpar lyfts per steg (ingen snurr); fötterna står där de satts ned | väntar |
 | 18 | `springa` | Mat i trädets spring (hundgången ×1,8 med liten studs) | väntar |
-| 19 | `tassa` | smyger på tå på stället, höga långsamma steg ett ben i taget | väntar |
+| 19 | `tassa` | smyger framåt (16 cm), kroppen sänkt, höga långsamma steg ett ben i taget | väntar |
 | 20 | `ramla` | plumsar ner på rumpan, blir förvånad, skrattar, reser sig | väntar |
 
 Kontaktarket: `stills/kontaktark.jpg` (inte i git).
@@ -57,7 +57,10 @@ Varje ben kläms till riggtestets säkra lägen (`GRANSER` i `lib.rs`, ur `../pr
 
 - `sitta`, `ramla`, `vinka`: riggtestets sitt-läge till 75 % (bakbenen −26°, haserna 43°, frambenen 19°). Vecken i låret är borta.
 - `vinka`: överbenet högst 45° fram, tassen lyfts med underbenet och vinkar i knäet (inte längre högt över axeln, som gav en stump).
-- `sova`, `kura` och sömnig-scenen ligger på sidan med benen vikta (20/12, Sanna: *"fix sleep pose, lie on side with legs tucked"*): rullen −1,0, frambenen bakåt (0,35/0,78) och bakbenen fram mot magen (−0,52/0,78), tassarna ihop, svansen runt framför tassarna, halsen och huvudet kröks ner så att ansiktet vilar lågt och vänds lite mot kameran. Allt inom riggens gränser. Värdena går att prova med `SIDA="rull,fram_övre,fram_nedre,bak_övre,has,halsx,halsy,halsz,huvx,huvy,huvz,svansx,svansy"`. Före och efter: `stills/sova-fore-efter.jpg`, `klipp/jamfor/{sova,kura}-fore-efter.mp4`. Tätare vikning (knän och hasar ca 85–110°) läser ännu bättre men veckar knäna i dino4; riggtestets knälagning `../prov-rigg/dino5-rigg.glb` (dino4 + `laga-knan.py`) tar den: `RIGG=dino5` viker benen tätt (knä 85°, has 100°, dino5:s gränser: knä till +90, has till +110, bakbenets övre till −55, frambenets övre till +35). Rundare och tätare än dino4 inom gränsen, men ett par tunna veckstreck i magkanten syns i närbild. Jämförelse: `stills/sova-dino5.jpg` (nu, dino4 tätt, dino5 tätt, med knänärbild) och `klipp/jamfor/sova-dino4-dino5.mp4`. dino4 är kvar som standard tills Sanna väljer.
+- `sova`, `kura` och sömnig-scenen ligger på sidan med benen vikta (20/12, Sanna: *"fix sleep pose, lie on side with legs tucked"*): rullen −1,0, frambenen bakåt (0,35/0,78) och bakbenen fram mot magen (−0,52/0,78), tassarna ihop, svansen runt framför tassarna, halsen och huvudet kröks ner så att ansiktet vilar lågt och vänds lite mot kameran. Allt inom riggens gränser. Värdena går att prova med `SIDA="rull,fram_övre,fram_nedre,bak_övre,has,halsx,halsy,halsz,huvx,huvy,huvz,svansx,svansy"`. Före och efter: `stills/sova-fore-efter.jpg`, `klipp/jamfor/{sova,kura}-fore-efter.mp4`. Tätare vikning (knän och hasar ca 85–110°) läser ännu bättre men veckar knäna i dino4; riggtestets knälagning `../prov-rigg/dino5-rigg.glb` (dino4 + `laga-knan.py`) tar den: `RIGG=dino5` viker benen tätt (knä 85°, has 100°, dino5:s gränser: knä till +90, has till +110, bakbenets övre till −55, frambenets övre till +35). Rundare och tätare än dino4 inom gränsen, men ett par tunna veckstreck i magkanten syns i närbild. Jämförelse: `stills/sova-dino5.jpg` (nu, dino4 tätt, dino5 tätt, med knänärbild) och `klipp/jamfor/sova-dino4-dino5.mp4`.
+- **dino5 är standard sedan 20/12** (som i 101 och Mat i trädet); `RIGG=dino4` eller `RIGG=dino3` för jämförelse. `grans()` ger dino5:s längre knän och hasor både i klämningen och i `VINKLAR`.
+- **Sov-läget omgjort 20/12 (puts av hjälten):** frambenets klo stack ut genom flanken som en ljus oval (framknät vikt 85° bakåt), svansspetsen gick genom bakfoten, bortre ögat syntes som ett streck vid nosen och munnen stod nästan lodrätt. Nu: rullen −0,75 (inte −1,0), frambenen fram under bröstet (övre −0,2, knä 1,5), halsen 0,52/0,6/0,35 och huvudet 0,62/−1,1/0,43, så att huvudet vilar på axeln vänt mot kameran med båda ögonen och en U-mun; svansspetsen tål högst 20° i sidled. Täta bilder (6/s) genom att lägga sig och resa sig: inget går igenom. Kvar: ett tunt veckstreck på det vikta frambenets armbåge. Före/efter: `fore-efter/sova-sida.jpg`, `kura-somnig.jpg`, `sova-lagga-sig-6fps.jpg`, `sova-resa-sig-6fps.jpg`.
+- **`vanda` och `tassa` med fötter som står kvar (20/12):** förut gled varje stående fot 10–25 cm när kroppen vreds i `vanda`, och `tassa` stod på stället. Nu sätts varje fot ned på ett ställe och står där tills den lyfts (`Stall::fot` och `fotter()`, som gångens fötter i Mat i trädet, men med benets övre led i X och Z så att foten kan stå kvar när kroppen vrids). I `vanda` sätts paret ned ett halvt steg före kroppen, så att de stående benen vrids högst ±18° mot kroppen; första och sista steget är halva. `tassa` sänker kroppen 4 cm och tar fyra steg på 16 cm. `GLID=1 POSE=vanda` mäter glidningen: från 99–250 mm per fot till 1–2 mm (`tassa` 0). Fotspåren uppifrån före och efter: `fore-efter/vanda-tassa-fotspar.png`; benen i närbild 6/s: `fore-efter/{vanda,tassa}-efter-ben-6fps.jpg`.
 - `ligga` (sfinx) går inte inom gränserna och är nu en låg huka.
 - `stampa` och `tassa` lyfter lägre (knäna högst 45°).
 - Halsen i `titta-bakom`, `luta-huvud`, `titta-fram` och blomscenen fördelad mellan `neck1` och `head`.
@@ -73,9 +76,13 @@ Varje ben kläms till riggtestets säkra lägen (`GRANSER` i `lib.rs`, ur `../pr
 
 ## Kvar / kända brister
 
-- `vanda`: de stående fötterna glider lite när kroppen vrids i varje steg.
-- `tassa` smyger på stället (ingen förflyttning), annars glider fötterna.
-- På sidan (`sova`, `kura`) syns det bortre ögat som ett litet streck vid nosen.
+- Andra rörelser låter också stående fötter glida (`GLID=1`, mm per fot under rörelsen): `vifta` framfötterna 390, `titta-bakom` 245, `stampa` och `vinka`/`sitta` bakfötterna 160–215, scenerna 70–140. De kan få `Stall::fot` på samma sätt.
+- `tassa` går på platta fötter, inte på tå (`fotter()` lägger foten platt).
+
+## Felsökning
+
+- `VINKLAR=1`: rörelser utanför riggens gränser. `GLID=1` (eller `GLID=fil.csv` för tårnas spår): hur långt stående tår glider.
+- `NARA="x,y,z,fov"`: närbild från samma kameraplats, riktad mot punkten. `NOLL="ben,…"`: de benen i vila (vad sticker genom vad).
 
 ## Krediter
 

@@ -97,6 +97,10 @@ struct Stall {
     fast: Vec<&'static str>,
     /// kroppen framåt (m), springet
     z: f64,
+    /// fötter med mål i världen (tå, tåns läge, fotens vridning kring Y): benet räknas så att tån når dit (`fotter`)
+    fot: Vec<(&'static str, Vec3, f64)>,
+    /// kroppen sänks (m) innan fötterna sätts, så att benen böjs (smyga)
+    sank: f64,
     /// huvudet sträcks (m i huvudbenets rum)
     hals: Vec3,
     /// hundgångens bildruta och inblandning
@@ -143,7 +147,7 @@ fn grans(n: &str) -> Option<[(f64, f64); 3]> {
 /// scen-bladet: när munnen når bladet (mitt i hoppet)
 const BETT: f64 = 7.625;
 impl Stall {
-    fn ny() -> Self { Stall { r: HashMap::new(), kropp: [0.; 3], piv: Piv::Mitt, lyft: 0., tryck: 0., fast: vec![], z: 0., hals: Vec3::ZERO, gang: None, andas: 1., blas: 0., min: LUGN, saker: vec![] } }
+    fn ny() -> Self { Stall { r: HashMap::new(), kropp: [0.; 3], piv: Piv::Mitt, lyft: 0., tryck: 0., fast: vec![], z: 0., fot: vec![], sank: 0., hals: Vec3::ZERO, gang: None, andas: 1., blas: 0., min: LUGN, saker: vec![] } }
     fn v(&mut self, n: &'static str, x: f64, y: f64, z: f64) { let e = self.r.entry(n).or_insert([0.; 3]); e[0] += x; e[1] += y; e[2] += z; }
 }
 
@@ -272,6 +276,7 @@ impl Dino {
         for _ in 0..2 { let mut sc = d.farg.clone(); let st = d.pose(nr("scen-bladet"), BETT); d.stall(&mut sc, &st); d.blad = d.mun_varld(&sc) + vec3(0., 0.03, 0.04); }
         if std::env::var_os("DINO_MATT").is_some() { eprintln!("blomman {:?}, bladet {:?}", d.blomma, d.blad); }
         if std::env::var_os("VINKLAR").is_some() { d.vinklar(); std::process::exit(0); }
+        if std::env::var_os("GLID").is_some() { d.glid(); std::process::exit(0); }
         d
     }
 
@@ -296,6 +301,30 @@ impl Dino {
             let mut ut: Vec<_> = varst.into_iter().filter(|(_, v)| v.0 > 2.).collect();
             ut.sort_by(|a, b| b.1 .0.partial_cmp(&a.1 .0).unwrap());
             for ((ben, ax), (over, d, u)) in ut { println!("{namn:14} {ben:16} {} {d:7.0}° vid {u:5.2}s  ({over:+.0}° utanför)", ["X", "Y", "Z"][ax]); }
+        }
+    }
+
+    /// GLID=1 [POSE=…]: hur långt varje tå glider längs marken medan den står på den (mm, summa och värsta bildruta, 30 bilder/s)
+    fn glid(&self) {
+        let tar = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"];
+        for (i, (namn, l, _)) in RORELSER.iter().enumerate() {
+            if self.bara.is_some_and(|b| b != i) { continue; }
+            let mut forra: Option<Vec<Vec3>> = None; let (mut summa, mut varst) = ([0f32; 4], [0f32; 4]);
+            for k in 0..=(l * 30.) as usize {
+                let mut sc = self.farg.clone(); self.stall(&mut sc, &self.pose(i, k as f64 / 30.));
+                let nu: Vec<Vec3> = tar.iter().map(|n| sc.world_matrix(self.ben[*n]).w_axis.truncate()).collect();
+                if let Some(f) = &forra { for j in 0..4 {
+                    let nere = |p: Vec3| p.y - self.tar_vila[tar[j]].y < 0.008;
+                    if nere(nu[j]) && nere(f[j]) { let d = vec3(nu[j].x - f[j].x, 0., nu[j].z - f[j].z).length() * 1000.; summa[j] += d; varst[j] = varst[j].max(d); }
+                } }
+                if let Some(Ok(fil)) = std::env::var_os("GLID").map(|v| v.into_string()) { if fil != "1" {
+                    use std::io::Write;
+                    let mut f = std::fs::OpenOptions::new().create(true).append(true).open(&fil).unwrap();
+                    for j in 0..4 { writeln!(f, "{namn},{:.3},{},{:.4},{:.4},{}", k as f64 / 30., tar[j], nu[j].x, nu[j].z, (nu[j].y - self.tar_vila[tar[j]].y < 0.008) as u8).unwrap(); }
+                } }
+                forra = Some(nu);
+            }
+            println!("{namn:14} {}", tar.iter().enumerate().map(|(j, n)| format!("{n} {:4.0} ({:2.0})", summa[j], varst[j])).collect::<Vec<_>>().join("  "));
         }
     }
 
@@ -340,7 +369,7 @@ impl Dino {
         } }
         // NOLL="rearToe.L,…": de benen i vila (felsökning: vad sticker genom vad)
         if let Ok(noll) = std::env::var("NOLL") { for n in noll.split(',') { if let Some(&id) = self.ben.get(n) { sc[id].rotation = Quat::IDENTITY; } } }
-        let mut bas = vec3(0., self.vila_y, s.z as f32);
+        let mut bas = vec3(0., self.vila_y - s.sank as f32, s.z as f32);
         if let Some((x, ut)) = s.gang {
             // hundgången blandas in; halsen och huvudet läggs ovanpå
             let (spar, hojd) = &self.gang;
@@ -376,12 +405,53 @@ impl Dino {
             let da = s.fast.iter().map(|n| self.tar_vila[*n]).fold(Vec3::ZERO, |a, b| a + b) / s.fast.len() as f32 + vec3(0., 0., s.z as f32);
             sc[self.rot].position += vec3(da.x - nu.x, 0., da.z - nu.z);
         }
+        self.fotter(sc, s);
         // den lägsta punkten på huden på marken
         let (lagst, _) = self.huden(sc);
         sc[self.rot].position.y -= lagst;
         sc[self.rot].position.y += s.lyft as f32;
         let (_, nara) = self.huden(sc);
         (sc[self.rot].position, nara)
+    }
+
+    /// tåns läge i världen när kroppen står i vila vänd `yaw` kring mitten, `z` framåt (där en fot sätts ned)
+    fn plant(&self, ta: &str, yaw: f64, z: f64) -> Vec3 {
+        let piv = vec3(0., self.vila_y + 0.45, 0.);
+        piv + rot(0., yaw, 0.) * (self.tar_vila[ta] - piv) + vec3(0., 0., z as f32)
+    }
+
+    /// fötter som står där de satts ned (`Stall::fot`), som gångens fötter i Mat i trädet: benets övre led (X och Z) och knät (X)
+    /// räknas så att tån når målet (Gauss–Newton, inom riggens gränser), foten ligger platt och behåller sin vridning på marken
+    fn fotter(&self, sc: &mut Scene, s: &Stall) {
+        use fframes::three_d::math::EulerRot;
+        for &(ta, mal, yaw) in &s.fot {
+            let (on, nn, _) = *FRAM.iter().chain(&BAK).find(|b| b.2 == ta).expect("tå");
+            let (o, n, f) = (self.ben[on], self.ben[nn], self.ben[ta]);
+            let lokal = Mat4::from_scale_rotation_translation(sc[o].scale, sc[o].rotation, sc[o].position);
+            let pw = sc.world_matrix(o) * lokal.inverse();
+            let (po, pk, pt) = (sc[o].position, sc[n].position, sc[f].position);
+            let tan = |p: [f64; 3]| pw.transform_point3(po + rot(p[0], 0., p[1]) * (pk + rot(p[2], 0., 0.) * pt));
+            let (go, gn) = (grans(on).unwrap(), grans(nn).unwrap());
+            let (lo, hi) = ([go[0].0, go[2].0, gn[0].0].map(f64::to_radians), [go[0].1, go[2].1, gn[0].1].map(f64::to_radians));
+            let start = |b: &str, a: usize| s.r.get(b).map_or(0., |v| v[a]);
+            let mut p = [start(on, 0), start(on, 2), start(nn, 0) + 0.15];   // knät lite böjt framåt från början, så att det inte sträcks bakåt
+            for _ in 0..15 {
+                let e = mal - tan(p);
+                if e.length() < 2e-4 { break; }
+                let j: Vec<Vec3> = (0..3).map(|a| { let mut q = p; q[a] += 1e-3; (tan(q) - tan(p)) / 1e-3 }).collect();
+                let jm = Mat3::from_cols(j[0], j[1], j[2]);
+                let d = (jm.transpose() * jm + Mat3::from_diagonal(Vec3::splat(1e-3))).inverse() * (jm.transpose() * e);
+                for a in 0..3 { p[a] = (p[a] + d[a] as f64).clamp(lo[a], hi[a]); }
+            }
+            sc[o].rotation = rot(p[0], 0., p[1]);
+            sc[n].rotation = rot(p[2], 0., 0.);
+            // foten platt och vänd som när den sattes ned
+            let (_, qn, _) = sc.world_matrix(n).to_scale_rotation_translation();
+            let (y, x, z) = (qn.inverse() * rot(0., yaw, 0.)).to_euler(EulerRot::YXZ);
+            let g = grans(ta).unwrap();
+            let k = |v: f32, a: usize| (v as f64).clamp(g[a].0.to_radians(), g[a].1.to_radians());
+            sc[f].rotation = rot(k(x, 0), k(y, 1), k(z, 2));
+        }
     }
 
     /// posen för rörelse i vid tiden u (s) i den
@@ -533,13 +603,22 @@ impl Dino {
                 s.min.glad = g; s.min.mun = 0.05 + 0.45 * g;
             }
             "vanda" => {
-                // vänder sig om i fem små steg (ingen snurr): varje steg vrider kroppen π/5 medan ett diagonalt benpar lyfts
-                let steg: Vec<f64> = (0..5).map(|k| 0.7 + 0.85 * k as f64).collect();
-                s.kropp[1] = -steg.iter().map(|&a| PI / 5. * mjuk((u - a) / 0.55)).sum::<f64>();
-                for (k, &a) in steg.iter().enumerate() {
-                    let x = kl((u - a) / 0.55); let lyft = (PI * x).sin();
-                    let par = if k % 2 == 0 { [FRAM[0], BAK[1]] } else { [FRAM[1], BAK[0]] };
-                    for (o, n, t) in par { s.v(o, -0.2 * lyft, 0., 0.); s.v(n, 0.45 * lyft, 0., 0.); s.v(t, -0.25 * lyft, 0., 0.); }
+                // vänder sig om i sex små steg (ingen snurr), ett diagonalt benpar i taget. Fötterna står där de satts ned
+                // (`fotter`): paret som lyfts sätts ned ett halvt steg före kroppen, så att de stående benen vrids högst ±18°
+                // mot kroppen. Kroppen vrider sig π/10, π/5 ×4, π/10 (första och sista steget halva).
+                const D: f64 = PI / 5.;
+                let vrid = [0.5, 1., 1., 1., 1., 0.5];
+                let a = |k: usize| 0.7 + 0.8 * k as f64;
+                let x = |k: usize| mjuk((u - a(k)) / 0.55);
+                let fore = |k: usize| vrid[..k].iter().sum::<f64>() * D;   // kroppens vridning före steg k
+                s.kropp[1] = -(0..6).map(|k| vrid[k] * D * x(k)).sum::<f64>();
+                // var paret som tas i steg k sätts ned (vänd mot −Y som kroppen)
+                let ned = |k: usize| -(fore(k + 1) + D / 2.).min(PI);
+                for (par, ks) in [([FRAM[0], BAK[1]], [0, 2, 4]), ([FRAM[1], BAK[0]], [1, 3, 5])] {
+                    let (mut fran, mut till, mut w, mut lyft) = (0., 0., 0., 0.);
+                    for &k in &ks { if u >= a(k) { fran = till; till = ned(k); w = x(k); lyft = (PI * kl((u - a(k)) / 0.55)).sin(); } }
+                    let yaw = fran + (till - fran) * w;
+                    for (_, _, t) in par { s.fot.push((t, self.plant(t, yaw, 0.) + vec3(0., 0.05 * lyft as f32, 0.), yaw)); }
                 }
                 let vand = s.kropp[1];
                 // huvudet leder: tittar dit den ska innan kroppen kommer efter, och mot kameran halvvägs
@@ -559,14 +638,17 @@ impl Dino {
                 s.min.glad = 0.8; s.min.mun = 0.35;
             }
             "tassa" => {
-                // smyger på tå på stället: lågt huvud, höga långsamma steg ett ben i taget
+                // smyger framåt: lågt huvud, kroppen sänkt, höga långsamma steg ett ben i taget. Varje fot flyttas ett steg (STEG m)
+                // och står där den sattes ned (`fotter`); kroppen glider fram lika långt, mjukt, under de fyra stegen
+                const STEG: f64 = 0.16;
                 let w = fonster(u, 0.3, l - 1.0, 0.6);
-                for (o, n, t) in FRAM { s.v(o, -0.1 * w, 0., 0.); s.v(n, 0.25 * w, 0., 0.); s.v(t, -0.15 * w, 0., 0.); }
-                for (_, n, _) in BAK { s.v(n, 0.2 * w, 0., 0.); }
+                s.sank = 0.04 * w;
+                s.z = -STEG / 2. + STEG * mjuk((u - 0.8) / 4.0);
                 let ordning = [BAK[1], FRAM[1], BAK[0], FRAM[0]];
-                for (k, (o, n, t)) in ordning.iter().enumerate() {
+                for (k, (_, _, t)) in ordning.iter().enumerate() {
                     let a = 0.9 + 1.0 * k as f64; let x = kl((u - a) / 0.85); let lyft = (PI * x).sin().powf(0.8);
-                    s.v(o, -0.5 * lyft, 0., 0.); s.v(n, 0.55 * lyft, 0., 0.); s.v(t, -0.25 * lyft, 0., 0.);
+                    let z = -STEG / 2. + STEG * mjuk(x);
+                    s.fot.push((t, self.plant(t, 0., z) + vec3(0., 0.07 * lyft as f32, 0.), 0.));
                 }
                 s.v("neck1", 0.2 * w, -0.25 * w, 0.); s.v("head", 0.05 * w, -0.3 * w, 0.);
                 s.min.stor = 1. + 0.2 * w; s.min.smal = 0.9 * w; s.min.mun = 0.05 + 0.15 * w;
