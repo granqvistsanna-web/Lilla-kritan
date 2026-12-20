@@ -1,14 +1,6 @@
 {
- "at": 1797763367,
+ "at": 1797763368,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797762280,
-   "start": 1797762280,
-   "slut": 1797762282,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797763182,
-   "start": 1797763182
+   "start": 1797763182,
+   "slut": 1797763367,
+   "kod": 0
   },
   {
    "text": "avsnitt/101-var-ar-mamma/fframes",
@@ -114,7 +108,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1797763247
+   "koad": 1797763247,
+   "start": 1797763368
   },
   {
    "text": "bygg.mjs",
@@ -131,6 +126,12 @@
    "start": 1797763364,
    "slut": 1797763366,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797763367,
+   "start": 1797763367
   }
  ]
 }
