@@ -1,14 +1,6 @@
 {
- "at": 1797746485,
+ "at": 1797746487,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/da1-langhals",
-   "vad": "render",
-   "koad": 1797746421,
-   "start": 1797746421,
-   "slut": 1797746423,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/da1-langhals",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "film.mjs",
    "vad": "render",
    "koad": 1797746470,
-   "start": 1797746470
+   "start": 1797746470,
+   "slut": 1797746485,
+   "kod": 0
   },
   {
    "text": "produktion/meshy-prov/da1-langhals",
@@ -126,6 +120,12 @@
    "start": 1797746481,
    "slut": 1797746485,
    "kod": 0
+  },
+  {
+   "text": "produktion/meshy-prov/da1-flygodla",
+   "vad": "förhandsvisning",
+   "koad": 1797746485,
+   "start": 1797746485
   }
  ]
 }
