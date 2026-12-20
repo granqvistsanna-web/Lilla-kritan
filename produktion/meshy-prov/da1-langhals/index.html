@@ -171,6 +171,9 @@ if (q.get('mun')) {
   const synlig = q.has('munhel') ? kurva : new THREE.CatmullRomCurve3(sida);
   const mun = new THREE.Mesh(new THREE.TubeGeometry(synlig, 120, 0.0075 * +(q.get('muntjock') ?? 1) * st.y / 1.9, 8), new THREE.MeshBasicMaterial({ color: q.has("munfarg") ? +("0x" + q.get("munfarg")) : 0x4a2660 }));
   scen.add(mun); if (BEN.head) BEN.head.attach(mun);
+  // runda ändar (20/12, "clean face lines"): röret slutar annars rakt avskuret i mungiporna
+  const rr = 0.0075 * +(q.get('muntjock') ?? 1) * st.y / 1.9;
+  for (const u of [0, 1]) { const k = new THREE.Mesh(new THREE.SphereGeometry(rr, 16, 12), mun.material); k.position.copy(synlig.getPoint(u)); scen.add(k); if (BEN.head) BEN.head.attach(k); }
 }
 // platta dekaler (kinder, prickar): en skiva på ytan, speglad till andra sidan, fäst på det ben som styr punkten mest
 function rund(farg, mjuk) {
@@ -215,7 +218,7 @@ function dekaler(lista, tex, storlek) {
   }
 }
 const KIND_TEX = rund('rgba(255,110,135,0.55)', 0.15);
-const NOS_TEX = rund('rgba(74,38,96,0.9)', 0.6);
+const NOS_TEX = rund('rgba(47,95,88,0.9)', 0.6);   // långhalsen: samma färg som munnen (20/12)
 if (q.get('nos')) dekaler(JSON.parse(q.get('nos')), NOS_TEX, [0.016, 0.011]);
 if (q.get('kinder')) dekaler(JSON.parse(q.get('kinder')), KIND_TEX, [0.07, 0.05]);
 if (q.get('prickar')) dekaler(JSON.parse(q.get('prickar')), kritPrick('rgba(214,62,110,0.95)'), [0.045, 0.038]);
