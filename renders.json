@@ -1,5 +1,5 @@
 {
- "at": 1797771689,
+ "at": 1797771691,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/bygg-utkast5.sh",
@@ -7,14 +7,6 @@
    "koad": 1797770886,
    "start": 1797770886,
    "slut": 1797771141,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-5/stills/lager-prov/busken-27-46.mp4",
-   "vad": "render",
-   "koad": 1797771058,
-   "start": 1797771058,
-   "slut": 1797771077,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797771687,
-   "start": 1797771687
+   "start": 1797771687,
+   "slut": 1797771689,
+   "kod": 0
   }
  ]
 }
