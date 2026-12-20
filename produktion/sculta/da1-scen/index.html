@@ -36,21 +36,46 @@ cam.position.set(KAM[0], KAM[1], KAM[2]); cam.lookAt(KAM[3], KAM[4], KAM[5]);
 // ?tex=stam:../../../avsnitt/…/bark.png;blad:../da1-kottepalm/tex/blad.png — materialnamn som börjar så får den bilden (ljusheten) i stället för kritkornet
 const TEX = {};
 for (const d of (Q.get('tex') ?? '').split(';').filter(Boolean)) { const [n, f, rep] = d.split(':'); const t = await tl.loadAsync(f); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; TEX[n] = [t, +(rep ?? 1)]; }
-const texFor = namn => Object.entries(TEX).find(([n]) => namn.startsWith(n))?.[1] ?? [korn, 3];
+const vit = new THREE.DataTexture(new Uint8Array([217, 217, 217, 255]), 1, 1); vit.needsUpdate = true;
+const texFor = namn => Object.entries(TEX).find(([n]) => namn.startsWith(n))?.[1] ?? [vit, 1];
 const SOL = new THREE.Vector3(-2.4, 2.6, -2.2).normalize();
 
-// färg × korn × toonband: ljus = 0,3 + 2,4·n·l/π, fyra band (lib.rs #toon: R .8 .9 1 1, G .76 .865 .985 .985, B .86 .91 .95 .95)
-// plan = 1: texturen läggs uppifrån i världens x/z (rep rutor per 4 m), utan UV-skarvar (sanden på flodbanken)
-const toon = (c, [kt, rep], plan = 0) => new THREE.ShaderMaterial({
-  uniforms: { c: { value: new THREE.Color(c) }, korn: { value: kt }, rep: { value: rep }, plan: { value: plan }, sol: { value: SOL } },
-  vertexShader: `varying vec3 n; varying vec2 vuv; varying vec3 vw; void main(){ n = normalize(mat3(modelMatrix) * normal); vuv = uv; vw = (modelMatrix * vec4(position, 1.)).xyz;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-  fragmentShader: `uniform vec3 c; uniform sampler2D korn; uniform float rep; uniform float plan; uniform vec3 sol; varying vec3 n; varying vec2 vuv; varying vec3 vw;
-    void main(){ float l = clamp(0.3 + 2.4 * max(dot(normalize(n), sol), 0.) / 3.14159, 0., 1.);
+// Lagren (Sanna 20/12: "textures overall are a bit small and create a cluttered effect … multiple layers such as speckles and crayon details",
+// referenserna: stora lugna färgfält, mjuk gradient, glesa prickar, svagt kritkorn):
+//   1 färgen med en mjuk gradient, ljusare upptill, mörkare nertill (h = sakens höjd)
+//   2 materialets textur (?tex=…) större och svagare: mix(1, textur, 0,5)
+//   3 glesa prickar i en mörkare ton, olika stora, i sakens egna koordinater (följer med saken): PRICK[namn] = [cell m, andel]
+//   4 svagt kritkorn över allt
+//   5 nära marken: lite mörkare och lite av markens gröna (trädet växer ur marken)
+//   sist toonbanden (samma tabell som #toon i lib.rs, sol uppe till vänster bakom)
+const PRICK = { stam: [0.16, 0.32], sten: [0.2, 0.28], sand: [0.3, 0.12], barr: [0.45, 0.14], blad: [0.4, 0.1], krona: [0.45, 0.12], frukt: [0.05, 0.25], kotte: [0.05, 0.3] };
+const prickFor = namn => Object.entries(PRICK).find(([n]) => namn.startsWith(n))?.[1] ?? [1, 0];
+const MARK = new THREE.Color(0.40, 0.62, 0.45);
+const toon = (c, [kt, rep], plan = 0, namn = '') => new THREE.ShaderMaterial({
+  uniforms: { c: { value: new THREE.Color(c) }, tex: { value: kt }, korn: { value: korn }, rep: { value: rep }, plan: { value: plan }, sol: { value: SOL },
+    h: { value: 1 }, pr: { value: new THREE.Vector2(...prickFor(namn)) }, mark: { value: MARK }, fot: { value: namn.startsWith('fot') ? 0 : 1 } },
+  vertexShader: `varying vec3 n; varying vec2 vuv; varying vec3 vw; varying vec3 vl; void main(){ n = normalize(mat3(modelMatrix) * normal); vuv = uv; vl = position;
+    vw = (modelMatrix * vec4(position, 1.)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: `uniform vec3 c; uniform sampler2D tex; uniform sampler2D korn; uniform float rep; uniform float plan; uniform vec3 sol; uniform float h; uniform vec2 pr; uniform vec3 mark; uniform float fot;
+    varying vec3 n; varying vec2 vuv; varying vec3 vw; varying vec3 vl;
+    float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+    void main(){
+      float hy = clamp(vw.y / max(h, 0.3), 0., 1.);
+      vec3 col = c * mix(0.9, 1.06, hy);                                                   // 1 gradient
+      float t = texture2D(tex, plan > 0.5 ? vw.xz * rep / 4. : vuv * rep).r;
+      col *= mix(1., t / 0.85, 0.5);                                                       // 2 textur, större och svagare
+      if (pr.y > 0.) { vec3 q = vl / pr.x, ce = floor(q), f = fract(q);                     // 3 glesa prickar
+        float hh = hash(ce), rad = mix(0.16, 0.36, hash(ce + 7.1));
+        vec3 m = mix(vec3(rad), vec3(1. - rad), vec3(hash(ce + 1.3), hash(ce + 2.9), hash(ce + 5.3)));
+        float d = length(f - m), p = (hh < pr.y) ? 1. - smoothstep(rad * 0.75, rad, d) : 0.;
+        col *= 1. - 0.16 * p; }
+      col *= mix(1., texture2D(korn, vuv * 3.).r / 0.93, 0.45);                              // 4 svagt kritkorn
+      float g = fot * pow(clamp(1. - vw.y / 0.7, 0., 1.), 2.);                              // 5 marken
+      col = mix(col, mark * 0.85, 0.35 * g) * (1. - 0.12 * g);
+      float l = clamp(0.3 + 2.4 * max(dot(normalize(n), sol), 0.) / 3.14159, 0., 1.);
       float b = min(floor(l * 4.), 3.);
-      vec3 t = b < 1. ? vec3(.8,.76,.86) : b < 2. ? vec3(.9,.865,.91) : vec3(1.,.985,.95);
-      vec3 k = texture2D(korn, plan > 0.5 ? vw.xz * rep / 4. : vuv * rep).rgb;
-      gl_FragColor = vec4(c * k * t, 1.);
+      vec3 tt = b < 1. ? vec3(.8,.76,.86) : b < 2. ? vec3(.9,.865,.91) : vec3(1.,.985,.95);
+      gl_FragColor = vec4(col * tt, 1.);
 #include <colorspace_fragment>
 }` });
 const papper = new THREE.Color('#F6EFE4');
@@ -61,7 +86,7 @@ const skal = c => { const k = new THREE.Color(c).multiplyScalar(0.6).lerp(papper
 #include <colorspace_fragment>
 }` }); };
 const pol = new THREE.CanvasTexture((() => { const cv = Object.assign(document.createElement('canvas'), { width: 128, height: 128 }), g = cv.getContext('2d');
-  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(62,122,92,.5)'); r.addColorStop(.6, 'rgba(62,122,92,.26)'); r.addColorStop(1, 'rgba(62,122,92,0)');
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(52,104,80,.6)'); r.addColorStop(.45, 'rgba(52,104,80,.36)'); r.addColorStop(1, 'rgba(62,122,92,0)');
   g.fillStyle = r; g.fillRect(0, 0, 128, 128); return cv; })());
 
 // rörelseprov (?langd=8): vattnet flyter (?vattentex=bild, 4 m per ruta, ?fart=m/s), ringar runt stenarna i vattnet, sköldpaddan guppar, kameran skjuts sakta in (?kam2=…)
@@ -69,6 +94,25 @@ const LANGD = +(Q.get('langd') ?? 1), FART = +(Q.get('fart') ?? 0.25), KAM2 = Q.
 const V = Q.get('vatten')?.split(',').map(Number);
 let vtex = null; const ringar = [], gupp = [];
 if (Q.get('vattentex')) { vtex = await tl.loadAsync(Q.get('vattentex')); vtex.wrapS = vtex.wrapT = THREE.RepeatWrapping; vtex.colorSpace = THREE.SRGBColorSpace; }
+
+// Gräs i krita (Sanna 20/12: "lets draw small grass details in ground in crayon code", i stället för växtklungor):
+// små tuvor av 3–6 kritstreck, ritade i kod på en canvas (stämplar med korn längs en böjd linje, smalnar mot spetsen),
+// som stående bilder i marken. Runt varje träds fot och glest över ängen (?gras=antal, 0 = av).
+const slump = (() => { let a = 7; return () => (a = (a * 16807) % 2147483647) / 2147483647; })();
+const GRASTON = ['#4F8A62', '#5E9A6C', '#6FA877', '#3F7656', '#7DB37F'];
+const tuvor = [0, 1, 2, 3, 4, 5].map(v => { const W = 128, H = 128, cv = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = cv.getContext('2d');
+  const n = 3 + Math.floor(slump() * 4);
+  for (let i = 0; i < n; i++) {
+    const x0 = W / 2 + (slump() - 0.5) * 34, lut = (slump() - 0.5) * 1.3 + (x0 - W / 2) / 40, hh = H * (0.45 + slump() * 0.45);
+    const x1 = x0 + Math.sin(lut) * hh, y1 = H - Math.cos(lut) * hh, cx = x0 + Math.sin(lut) * hh * 0.25, cy = H - hh * 0.6;
+    const bred = 3.2 + slump() * 1.6; g.fillStyle = GRASTON[Math.floor(slump() * GRASTON.length)];
+    for (let k = 0; k <= 60; k++) { const t = k / 60, u = 1 - t, x = u * u * x0 + 2 * u * t * cx + t * t * x1, y = u * u * H + 2 * u * t * cy + t * t * y1, w = bred * (1 - t * 0.92);
+      for (let j = 0; j < 5; j++) { g.globalAlpha = 0.35 + slump() * 0.5; g.beginPath(); g.arc(x + (slump() - 0.5) * w, y + (slump() - 0.5) * 1.5, 0.6 + slump() * w * 0.45, 0, 7); g.fill(); } } }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; });
+const tuva = (x, z, h) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tuvor[Math.floor(slump() * tuvor.length)], alphaTest: 0.25 }));
+  sp.center.set(0.5, 0.04); sp.position.set(x, 0, z); sp.scale.set(h * (slump() < 0.5 ? 1 : -1), h, 1); scene.add(sp); };
+const GRAS = Number(Q.get('gras') ?? 40);
+const tradfotter = [];
 const gl = new GLTFLoader();
 for (const s of SAKER) {
   const g = (await gl.loadAsync('../' + s.g)).scene;
@@ -78,20 +122,25 @@ for (const s of SAKER) {
   g.traverse(o => { if (o.isMesh && o.visible) m.push(o); });
   // figur (glb under meshy-prov/): egen textur, olyst, ingen skuggpöl-skillnad
   if (s.g.includes('meshy-prov')) { for (const o of m) { o.material = new THREE.MeshBasicMaterial({ map: o.material.map, color: o.material.map ? 0xffffff : o.material.color }); o.frustumCulled = false; } }
-  else for (const o of m) { const c = o.material.color; o.material = toon(c, texFor(o.material.name), o.material.name.startsWith('sand') ? 1 : 0);
-    const sk = new THREE.Mesh(o.geometry, skal(c)); sk.scale.setScalar(1); o.add(sk); }
+  else for (const o of m) { const c = o.material.color; o.userData.namn = o.material.name; o.material = toon(c, texFor(o.material.name), o.material.name.startsWith('sand') ? 1 : 0, o.material.name);
+    if (!o.material.uniforms || !/^prickar/.test(o.userData.namn ?? '')) { const sk = new THREE.Mesh(o.geometry, skal(c)); o.add(sk); } }   // prickarna (äggets fläckar) utan konturskal, annars får de en mörk kant
   scene.add(g);
   g.updateMatrixWorld(true);
   if (s.g.includes('meshy-prov')) { g.position.y -= new THREE.Box3().setFromObject(g).min.y; g.updateMatrixWorld(true); }   // riggens origo i mitten: ställ fötterna på marken
   const box = new THREE.Box3(); m.forEach(o => box.expandByObject(o)); const sz = box.getSize(new THREE.Vector3());
+  for (const o of m) if (o.material.uniforms?.h) o.material.uniforms.h.value = box.max.y;
   const p = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: pol, transparent: true, depthWrite: false }));
-  p.rotation.x = -Math.PI / 2; p.position.set(s.x, s.y + 0.005, s.z); p.scale.set(Math.max(sz.x, 0.6) * 1.1, Math.max(sz.z, 0.6) * 0.9, 1); p.renderOrder = -1;
+  p.rotation.x = -Math.PI / 2; const sk = sz.y > 2 ? 0.95 : 1.1;   // träd: pölen under kronan, lite bort från solen (sol uppe till vänster bakom)
+  p.position.set(s.x + (sz.y > 2 ? 0.12 * sz.x : 0), s.y + 0.005, s.z + (sz.y > 2 ? 0.15 * sz.z : 0)); p.scale.set(Math.max(sz.x, 0.6) * sk, Math.max(sz.z, 0.6) * sk * 0.85, 1); p.renderOrder = -1;
   scene.add(p);
+  if (sz.y > 2 && !s.g.includes('meshy-prov')) tradfotter.push([s.x, s.z]);
   if (s.g.includes('skoldpadda')) gupp.push([g, g.position.y]);
   if (V && s.y === 0 && s.del && /^(kliv|lagom|for_stor)/.test(s.del)) for (let k = 0; k < 2; k++) {
     const rm = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 48), new THREE.MeshBasicMaterial({ color: 0xF2FBF8, transparent: true, depthWrite: false }));
     rm.rotation.x = -Math.PI / 2; rm.position.set(s.x, 0.012, s.z); rm.userData = { r0: Math.max(sz.x, sz.z) * 0.5, fas: k * 1.1 + s.x }; scene.add(rm); ringar.push(rm); }
 }
+if (GRAS) { for (const [x, z] of tradfotter) for (let i = 0; i < 9; i++) { const a = slump() * 6.28, rr = 0.35 + slump() * 0.6; tuva(x + Math.cos(a) * rr, z + Math.sin(a) * rr + 0.2, 0.22 + slump() * 0.18); }
+  for (let i = 0; i < GRAS; i++) tuva(-8 + slump() * 16, -3 + slump() * 9, 0.14 + slump() * 0.14); }
 if (V) { if (vtex) vtex.repeat.set((V[1] - V[0]) / 4, (V[3] - V[2]) / 4);
   const w = new THREE.Mesh(new THREE.PlaneGeometry(V[1] - V[0], V[3] - V[2]), new THREE.MeshBasicMaterial(vtex ? { map: vtex } : { color: 0x7CCBC8 }));
   w.rotation.x = -Math.PI / 2; w.position.set((V[0] + V[1]) / 2, 0, (V[2] + V[3]) / 2); scene.add(w);

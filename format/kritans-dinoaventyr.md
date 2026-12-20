@@ -140,7 +140,7 @@ Samma papper, vita kanter, djup och neutrala dagsljus som `kritans-musik.md`. In
   - **Byggda i Sculta** (`produktion/sculta/da1-*/`, 2D-utseendet ur 101: olyst färg × textur, toonband, konturskal; stillbilder med `produktion/sculta/da1-scen/`, Sanna 20/12):
     - `da1-kottepalm`: kottepalmen, organisk lutande stam 3,3 m, breda blad, krage, tre klasar röda frukter, prickig stam; Flow-texturer på blad och frukt (*godkänd*).
     - `da1-floden`: avsnitt 3, fyra kliv-stenar + `lagom`, `for_liten`, `for_stor`, flodbank i sand, småsten; sten, sand och vatten ur Flow, rörelseprov med flytande vatten (*godkänd*).
-    - `da1-barrtrad`: barrträd med fyra hängande våningar, ca 7 m. `da1-ginkgo`: ginkgo med puffkrona och solfjäderfrans, ca 6,5 m. `da1-agg`: ägget, 0,45 m, lila prickar (*godkända*).
+    - `da1-barrtrad`: rak gran med fem mjuka våningar och ojämn handritad fåll, ca 6,5 m. `da1-ginkgo`: lövträd med sju mjuka lövmassor i våningar, ca 6,3 m. `da1-agg`: ägget, 0,45 m, platta lila fläckar (*godkända 20/12*). Gräs i krita ritas i kod runt trädens fot, ett förslag i `da1-scen` (inte i `lib.rs` än).
     - **Grottan** är en del av Stenporten (avsnitt 4), inte en egen plats (Sanna 20/12).
 - **Platt blir 3D:** dagens märke ritas platt av kritan, växer, vänder sig som ett kort och är en 3D-sak när det landar på kartan (`till3d()` i 081).
 - **Vattnet:** vattenfallet, ringar, stänk. Långa stora kurvor, inga små vågor.

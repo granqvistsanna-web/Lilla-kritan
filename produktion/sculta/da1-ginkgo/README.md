@@ -2,8 +2,8 @@
 
 Ett ginkgoträd för variation i mellanplanet på alla platser.
 
-- **Form:** rak stam med tre korta grenar in i kronan, en mjuk oregelbunden krona av puffar i gulgrönt (smalare upptill) och en frans av små solfjäderblad (ginkgobladets form med skåran i mitten) runt kanten. Ca 6,5 m högt.
-- **Delar:** `stam`, `grenar`, `puff0`–`puff7`, `blad0`–`blad29`. UV med `unwrap()`.
-- **Textur:** puffarna (`krona_*`) ser bäst ut med kritkornet; solfjädrarna (`blad_*`) kan få `../da1-kottepalm/tex/blad.png`.
+- **Form (v4, Sanna 20/12: "the leaf tree looks just to video game"):** mjuk bilderboksginkgo: stam som svänger lite, grenar som syns, och sju oregelbundna, tillplattade lövmassor i våningar (platt undersida, rund ovansida, mjukt naggad kant), gulgrönt och ljusare upptill. Inga enskilda blad. Ca 6,3 m högt.
+- **Delar:** `stam`, `grenar`, `massa0`–`massa6` (material `krona_0`–`krona_2`). UV med `unwrap()`.
+- **Textur:** lövmassorna ser bäst ut med bara prickarna och kritkornet (ingen bladtextur).
 - **Bygga:** `python3 bygg.py && npx -y sculta-3d eval --strict --scene --out ginkgo.glb --render ginkgo.png --view quad ginkgo.sculta`
 - **Stillbild:** `../da1-barrtrad/trad-scen.jpg`.
