@@ -169,7 +169,7 @@ if (q.get('mun')) {
   // långhalsen (20/12): i provet ritas bara leendet på den närmre sidan (?munhel ritar hela, runt nosspetsen). Runt den smala
   // nosspetsen blev linjen en mörk knut i trekvart. ansikte.json har fortfarande hela munnen, för fframes.
   const synlig = q.has('munhel') ? kurva : new THREE.CatmullRomCurve3(sida);
-  const mun = new THREE.Mesh(new THREE.TubeGeometry(synlig, 120, 0.0075 * st.y / 1.9, 8), new THREE.MeshBasicMaterial({ color: q.has("munfarg") ? +("0x" + q.get("munfarg")) : 0x4a2660 }));
+  const mun = new THREE.Mesh(new THREE.TubeGeometry(synlig, 120, 0.0075 * +(q.get('muntjock') ?? 1) * st.y / 1.9, 8), new THREE.MeshBasicMaterial({ color: q.has("munfarg") ? +("0x" + q.get("munfarg")) : 0x4a2660 }));
   scen.add(mun); if (BEN.head) BEN.head.attach(mun);
 }
 // platta dekaler (kinder, prickar): en skiva på ytan, speglad till andra sidan, fäst på det ben som styr punkten mest
@@ -316,10 +316,11 @@ function gang(t) {
 // ?hund: samma hundgång bakad med bake-gang.py (hundens medelhållning borttagen, som dinon, Sanna 19/12). En cykel tar HUND_TID s,
 // kroppen går KFART/s (mätt med ?hund&fotkoll&fart=0 så att de stående fötterna inte glider), samma sträcka som den egna gången,
 // sedan står hon still och tittar och nickar. Ingen line boil.
-const HUND = q.has('hund'), HUND_TID = +(q.get('tid') || 1.6), HUND_FART = 0.2;   // långhalsen: Cow-Walk (20/12), de stående tårna trycker bakåt 0,19–0,22/s vid 1,6 s per cykel (?fotkoll)   // triceratopsen: Cat-Walk (Sanna 19/12), baktårna trycker bakåt 0,41–0,51/s, framtårna 0,50–0,65/s vid 1,6 s per cykel   // framtårna trycker bakåt 0,40/s, baktårna 0,59/s vid 1,3 s per cykel (19/12)
+const HUND = q.has('hund'), HUND_TID = +(q.get('tid') || 1.6), HUND_FART = 0.15;   // långhalsen: Cow-Walk (20/12) med hoft 0,6 och ta 0,3: de stående tårna trycker bakåt 0,13–0,21/s vid 1,6 s per cykel (?fotkoll)   // triceratopsen: Cat-Walk (Sanna 19/12), baktårna trycker bakåt 0,41–0,51/s, framtårna 0,50–0,65/s vid 1,6 s per cykel   // framtårna trycker bakåt 0,40/s, baktårna 0,59/s vid 1,3 s per cykel (19/12)
 const KLIPP = q.get('klipp') || HUND, TAKT = +(q.get('takt') || 0.6), KL = 7.0;
 const KFART = q.has('fart') ? +q.get('fart') : HUND ? HUND_FART : 0;
-const HUND_FRAMME = 0.3 + FART * (GL - 0.9) / Math.max(KFART, 1e-6);
+const STRACKA = HUND ? +(q.get('stracka') ?? 1.2) : FART * (GL - 0.9);   // långhalsen går 1,2 m (20/12), så att hon är framme efter ca 8 s
+const HUND_FRAMME = 0.3 + STRACKA / Math.max(KFART, 1e-6);
 let mixer = null, BAKAD = null;
 if (HUND) {
   const g = await (await fetch(q.get('gangfil') || 'cow-walk.json')).json()   // ?gangfil=cow-walk.json: en annan bakad gång (19/12);
@@ -338,9 +339,9 @@ function klippGang(t) {
     const x = Math.max(t, 0) / HUND_TID * BAKAD.n, i = Math.floor(x) % BAKAD.n, k = (i + 1) % BAKAD.n, u = x % 1;
     const ut = q.has('fotkoll') ? 1 : mjuk(t / 0.6) * (1 - mjuk((t - (HUND_FRAMME - 0.2)) / 0.6));
     // svansen svänger halvt så mycket som hundens (?svans skalar): hel styrka slog ut den mot kameran
-    const LAR = ['frontUprL', 'frontUprR', 'rearLwrL', 'rearLwrR'], HOFT = +(q.get('hoft') ?? 1);   // triceratopsens lår: ?hoft skalar svingen (mamman 0,7)
+    const LAR = ['frontUprL', 'frontUprR', 'rearLwrL', 'rearLwrR'], HOFT = +(q.get('hoft') ?? 0.6), TA = +(q.get('ta') ?? 0.3);   // långhalsen (20/12): benen har inga knän, så kons fotvinklar (tåbenen) böjde benen som spagetti och låren svingade fötterna högt bakåt; pelarben svingar lugnt och nästan raka   // triceratopsens lår: ?hoft skalar svingen (mamman 0,7)
     const SV = +(q.get('svans') ?? 0.5), SKULDRA = +(q.get('skuldra') ?? 1), STILLA = q.get('stilla') && new RegExp(q.get('stilla'));   // ?stilla=regex: de benen följer inte gången (felsökning)
-    for (const [b, qs] of BAKAD.spar) b.quaternion.copy(new THREE.Quaternion().slerp(qs[i].clone().slerp(qs[k], u), ut * (b.name.startsWith('tail') ? SV : LAR.includes(b.name) ? HOFT : 1) * (STILLA && STILLA.test(b.name) ? 0 : 1)));
+    for (const [b, qs] of BAKAD.spar) b.quaternion.copy(new THREE.Quaternion().slerp(qs[i].clone().slerp(qs[k], u), ut * (b.name.startsWith('tail') ? SV : LAR.includes(b.name) ? HOFT : b.name.includes('Toe') ? TA : 1) * (STILLA && STILLA.test(b.name) ? 0 : 1)));
     hundY = (BAKAD.y[i] + (BAKAD.y[k] - BAKAD.y[i]) * u) * ut;
   } else mixer.setTime(t * TAKT);
   const andas = Math.sin(2 * Math.PI * t / 2.6);
@@ -352,12 +353,13 @@ function klippGang(t) {
   const tf = t - HUND_FRAMME, fasG = 2 * Math.PI * Math.max(t, 0) / HUND_TID, gar = BAKAD && !q.has('fotkoll') ? mjuk(t / 0.6) * (1 - mjuk((t - (HUND_FRAMME - 0.2)) / 0.6)) : 0;
   const sank = fonster(tf, 0.3, 2.6, 0.9), hog = mjuk((tf - 3.3) / 1.0), titt = q.has('titt') ? mjuk((tf - 4.2) / 0.6) : 0;   // vridningen mot kameran fick bortre ögat att sticka ut över huvudets kant (20/12), av som standard
   const nick = 0.1 * fonster(tf, 5.0, 5.6, 0.15) * (0.5 - 0.5 * Math.cos(2 * Math.PI * (tf - 5.0) / 0.6));
-  halsBoj(0.05 * gar * Math.sin(2 * fasG) + +(q.get('sank') ?? 1.4) * sank - +(q.get('hog') ?? 0.55) * hog, -0.5 * titt);
+  const VRID = +(q.get('vrid') ?? 0.3);   // huvudet vänt lite mot kameran hela tiden (Sanna 20/12: "face looks turned away from viewer")
+  halsBoj(0.05 * gar * Math.sin(2 * fasG) + +(q.get('sank') ?? 1.4) * sank - +(q.get('hog') ?? 0.55) * hog, -VRID - 0.5 * titt);
   const pa = (n, x, y) => BEN[n] && BEN[n].quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, 0)));
   pa(VRIDBEN, nick, -0.6 * titt);
   const blink = [2.2, 5.4].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.08 ? 0.08 : Math.abs(t - b) < 0.15 ? 0.5 : 1), 1);
   OGONEN.forEach(d => blinka(d, blink));
-  hel.position.set(0, hundY, BAKAD ? Z0 + Math.min(Math.max(t - 0.3, 0) * KFART, FART * (GL - 0.9)) : Z0 + KFART * t);
+  hel.position.set(0, hundY, BAKAD ? Z0 + Math.min(Math.max(t - 0.3, 0) * KFART, STRACKA) : Z0 + KFART * t);
   hel.updateMatrixWorld(true);
   hel.position.y -= Math.min(...TAR.map(n => VARLD(BEN[n]).y - TA_VILA[n]));   // den lägsta tån står på marken
   skugga.position.set(hel.position.x, 0.002, hel.position.z);
