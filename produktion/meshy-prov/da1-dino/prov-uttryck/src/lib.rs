@@ -114,8 +114,10 @@ impl Dino {
     /// kroppen i uttrycket: huvud och hals, svans, tryck och bröst; dinon står still
     fn posera(&self, sc: &mut Scene, t: f64, x: &Uttryck) -> Vec3 {
         let mut vrid = |namn: &str, rx: f64, ry: f64, rz: f64| if let Some(&id) = self.ben.get(namn) { sc[id].rotation = Quat::from_rotation_y(ry as f32) * Quat::from_rotation_x(rx as f32) * Quat::from_rotation_z(rz as f32); };
-        vrid("neck1", 0.5 * x.nick + x.hals, 0.4 * x.vrid, 0.4 * x.luta);
-        vrid("head", 0.5 * x.nick - 0.6 * x.hals, 0.6 * x.vrid, 0.6 * x.luta);
+        // inom riggtestets säkra vinklar (../prov-rigg/README.md, 20/12): neck1 X ±30°, Y ±40°, Z ±20°; head X −30…+40°, Y ±60°, Z ±25°
+        let g = |v: f64, a: f64, b: f64| v.clamp(a.to_radians(), b.to_radians());
+        vrid("neck1", g(0.5 * x.nick + x.hals, -30., 30.), g(0.4 * x.vrid, -40., 40.), g(0.4 * x.luta, -20., 20.));
+        vrid("head", g(0.5 * x.nick - 0.6 * x.hals, -30., 40.), g(0.6 * x.vrid, -60., 60.), g(0.6 * x.luta, -25., 25.));
         for (i, n) in ["tail_01", "tail3", "tail4", "tail_04"].iter().enumerate() {
             let fi = i as f64;
             let vift = x.svans * (TAU * x.svans_takt * t - 0.7 * fi).sin();
@@ -123,7 +125,7 @@ impl Dino {
             vrid(n, lyft, vift + 0.28 * x.svans_krok, 0.);
         }
         let andas = (TAU * t / 2.6).sin();
-        let b = 1. + 0.016 * andas + 0.05 * x.brost;
+        let b = 1. + 0.016 * andas + 0.03 * x.brost;   // högst ±5 % (riggtestet)
         if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat(b as f32); }
         if let Some(&n) = self.ben.get("neck1") { sc[n].scale = Vec3::splat((1. / b) as f32); }
         sc[self.rot].scale = vec3((1. + 0.5 * x.tryck) as f32, (1. - x.tryck) as f32, (1. + 0.5 * x.tryck) as f32);

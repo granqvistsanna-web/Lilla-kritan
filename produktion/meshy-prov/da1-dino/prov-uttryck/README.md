@@ -87,3 +87,7 @@ Allt genom `bash verktyg/rendera-plats.sh`. `stills/` ligger inte i git.
 - **Frysningar och dubbeltagningar** är snabba (0,1–0,15 s) och utan blink; sedan håll minst 1 s så att ett litet barn hinner läsa.
 - **Appeal:** i vila är leendet lite snett (`sned` 0,12), huvudet lite på sned och blicken inte i mitten.
 - **Personlighet:** nyfiken och lätt distraherad (blicken hoppar i vila, nosen vädrar), liten och modig, älskar mamma.
+
+## Riggens gränser
+
+Vinklarna hålls inom riggtestets säkra områden (`../prov-rigg/README.md`, 20/12): neck1 X ±30°, Y ±40°, Z ±20°; head X −30…+40°, Y ±60°, Z ±25°; bröstet högst ±5 % (andning 1,6 % + stolt 3 %). Alla uttryck och stunder ligger långt innanför (största: huvudets lutning ca 13°, nick ca 9°); `posera()` klämmer ändå. `head_02` vrids aldrig (ansiktet sitter på `head`).
