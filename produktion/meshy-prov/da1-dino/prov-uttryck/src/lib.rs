@@ -253,13 +253,17 @@ impl Dino {
             }
             // ögonbrynen: korta, mjukt böjda, runda ändar; bara när uttrycket behöver dem.
             // ledsen och orolig lyfter inre änden, bestämd sänker den, förvånad lyfter båda, tänker lyfter bara det närmre
-            let bryn = x.bryn.max(x.ledsen).min(1.) * mjuk((smal - 0.35) / 0.25);
+            // bortre ögats bryn tonades bort när ögat blev smalt, så det högra brynet syntes sällan (Sanna 20/12). Nu ritas brynet
+            // med en minsta bredd i bild (0,75 × ögats höjd), så det syns som ett kort streck även när ögat vänts nästan på kant
+            let bryn = x.bryn.max(x.ledsen).min(1.) * mjuk((smal - 0.1) / 0.15);
+            let yb = { let lu = y.u[0].hypot(y.u[1]).max(1e-6); let k = (0.75 * y.hojd() / lu).max(1.);
+                Yta { c: y.c, u: [y.u[0] * k, y.u[1] * k], v: y.v, synlig: y.synlig } };
             if bryn > 0.03 {
                 let lut = x.bryn_lut + 0.55 * x.ledsen;
                 let y0 = 1.18 + 0.38 * x.bryn_hojd + if i == narmast { 0.4 * x.bryn_sned } else { -0.05 * x.bryn_sned };
                 let (yu, yi) = (y0 - 0.08 * lut, y0 + 0.45 * lut);
-                let (a, c) = (y.pt(-inre * 0.75, yu), y.pt(inre * 0.55, yi));
-                let m = y.pt(-inre * 0.1, (yu + yi) / 2. + 0.14);
+                let (a, c) = (yb.pt(-inre * 0.75, yu), yb.pt(inre * 0.55, yi));
+                let m = yb.pt(-inre * 0.1, (yu + yi) / 2. + 0.14);
                 let w = (y.hojd() * 0.24).max(2.);
                 let d = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", a[0], a[1], m[0], m[1], c[0], c[1]);
                 oga.push(fframes::svgr!(<path d={d} fill="none" stroke="#4A2232" stroke-width={w} stroke-linecap="round" opacity={bryn} />));

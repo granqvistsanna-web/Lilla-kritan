@@ -31,7 +31,7 @@ Allt genom `bash verktyg/rendera-plats.sh`. `stills/` ligger inte i git.
 |---|---|
 | `oppen`, `stor`, `glad`, `knip` | blink, ögonens storlek, glada bågar (> 0,5), hopknipta ögon > < (> 0,5) |
 | `blick` | blickens riktning i bild; ovalen flyttas 0,24 × ögats höjd, glansen hälften (ser ut som att ögat vrids); minskas på bortre ögat |
-| `bryn`, `bryn_hojd`, `bryn_lut`, `bryn_sned` | korta mjuka bryn med runda ändar, bara när de behövs; lut + = orolig, − = bestämd; sned = bara det närmre lyfts |
+| `bryn`, `bryn_hojd`, `bryn_lut`, `bryn_sned` | korta mjuka bryn med runda ändar, bara när de behövs; bortre brynet minst 0,75 × ögats höjd brett i bild, så det syns även när ögat vänts nästan på kant (Sanna 20/12: *"right eyebrow is often not visible"*); lut + = orolig, − = bestämd; sned = bara det närmre lyfts |
 | `mun`, `smal`, `ledsen`, `le`, `bredd`, `sned` | öppning, o-mun, nedåtböj, leendets böj (1 vanligt, 0 rakt), bredd, ena mungipan upp |
 | `tunga`, `tunga_x` | tungan ute och var längs munnen (slickar sig) |
 | `kind`, `hjarta` | extra rodnad, små hjärtan som stiger |
