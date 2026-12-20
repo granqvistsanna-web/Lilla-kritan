@@ -54,7 +54,7 @@ function konturMaterial() {
 // riggade dinon: Meshys målade ögon bortmålade i texturen (dino-tex-utan-ogon.jpg), så att bara 2D-ögonen syns
 const UTAN_OGON = false ? await new THREE.TextureLoader().loadAsync('dino-tex-utan-ogon.jpg') : null;
 if (UTAN_OGON) { UTAN_OGON.flipY = false; UTAN_OGON.colorSpace = THREE.SRGBColorSpace; }
-const gltf = await new GLTFLoader().loadAsync(q.get('fil') || (q.has('rigg') ? 'stegosaurus3-rigg.glb' : 'stegosaurus.glb'));
+const gltf = await new GLTFLoader().loadAsync(q.get('fil') || (q.has('rigg') ? 'stegosaurus4-rigg.glb' : 'stegosaurus.glb'));
 const dino = gltf.scene, mesher = [];
 dino.traverse(o => o.isMesh && mesher.push(o));
 for (const o of mesher) {
@@ -218,7 +218,9 @@ if (q.get('kinder')) dekaler(JSON.parse(q.get('kinder')), KIND_TEX, [0.07, 0.05]
 if (q.get('prickar')) dekaler(JSON.parse(q.get('prickar')), kritPrick('rgba(214,62,110,0.95)'), [0.045, 0.038]);
 // huvudvridningar görs med neck_05 hos mamman: huden runt ögat följer neck_05 (vikt 0,77) mer än head (0,15), så head-benet står still
 // och ansiktet (på head-benet) följer då huden exakt (uppmätt 19/12)
-const VRIDBEN = BEN.neck_05 ? 'neck_05' : 'head';
+// stegosaurusen: huvudets hud följer neck2 (vikt 0,77) mer än head (0,21), så huvudet vrids med neck2 och gångens head-spår tas bort,
+// annars glider ögonen (på head-benet) in i huden när han tittar mot kameran (Sanna 20/12: "eyes get hidden when it looks at me")
+const VRIDBEN = q.get('vridben') || (BEN.neck_05 ? 'neck_05' : 'neck2');
 // ?anim: 6 s prov i vy 1. Andning (bröstet), två blinkningar, huvudet lutar och vrids mot kameran och tillbaka, svansen svänger lugnt.
 const ANIM = q.has('anim');
 const mjuk = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -313,14 +315,14 @@ function gang(t) {
 // ?hund: samma hundgång bakad med bake-gang.py (hundens medelhållning borttagen, som dinon, Sanna 19/12). En cykel tar HUND_TID s,
 // kroppen går KFART/s (mätt med ?hund&fotkoll&fart=0 så att de stående fötterna inte glider), samma sträcka som den egna gången,
 // sedan står hon still och tittar och nickar. Ingen line boil.
-const HUND = q.has('hund'), HUND_TID = +(q.get('tid') || 1.6), HUND_FART = 0.47;   // triceratopsen: Cat-Walk (Sanna 19/12), baktårna trycker bakåt 0,41–0,51/s, framtårna 0,50–0,65/s vid 1,6 s per cykel   // framtårna trycker bakåt 0,40/s, baktårna 0,59/s vid 1,3 s per cykel (19/12)
+const HUND = q.has('hund'), HUND_TID = +(q.get('tid') || 1.6), HUND_FART = 0.55;   // triceratopsen: Cat-Walk (Sanna 19/12), baktårna trycker bakåt 0,41–0,51/s, framtårna 0,50–0,65/s vid 1,6 s per cykel   // framtårna trycker bakåt 0,40/s, baktårna 0,59/s vid 1,3 s per cykel (19/12)
 const KLIPP = q.get('klipp') || HUND, TAKT = +(q.get('takt') || 0.6), KL = 7.0;
 const KFART = q.has('fart') ? +q.get('fart') : HUND ? HUND_FART : 0;
 const HUND_FRAMME = 0.3 + FART * (GL - 0.9) / Math.max(KFART, 1e-6);
 let mixer = null, BAKAD = null;
 if (HUND) {
   const g = await (await fetch(q.get('gangfil') || 'cat-walk.json')).json()   // ?gangfil=cow-walk.json: en annan bakad gång (19/12);
-  BAKAD = { n: g.ben.root_y.length, y: g.ben.root_y, spar: Object.entries(g.ben).filter(([k]) => k !== 'root_y' && BEN[k.replace(/\./g, '')]).map(([k, v]) => [BEN[k.replace(/\./g, '')], v.map(a => new THREE.Quaternion(...a))]) };
+  BAKAD = { n: g.ben.root_y.length, y: g.ben.root_y, spar: Object.entries(g.ben).filter(([k]) => k !== 'root_y' && k !== 'head' && BEN[k.replace(/\./g, '')]).map(([k, v]) => [BEN[k.replace(/\./g, '')], v.map(a => new THREE.Quaternion(...a))]) };
 } else if (KLIPP) {
   const klipp = (await new GLTFLoader().loadAsync(KLIPP)).animations[0];
   klipp.tracks = klipp.tracks.filter(t => q.has('hela') ? !t.name.endsWith('.scale') : t.name.endsWith('.quaternion') || t.name === 'hips.position');   // ?hela: klippets egen rigg (fil=mamma-dog-walk.glb), alla spår utom skalan
@@ -347,7 +349,11 @@ function klippGang(t) {
   const T0 = HUND ? HUND_FRAMME + 0.4 - 3.4 : 0;   // i hundgången tittar och nickar hon stående, när hon är framme
   const titt = fonster(t - T0, 3.4, 5.4, 0.45), nick = 0.11 * fonster(t - T0, 3.85, 5.05, 0.15) * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t - T0 - 3.85) / 0.6));
   const pa = (n, x, y) => BEN[n] && BEN[n].quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, 0)));
-  pa('neck1', 0, -0.55 * titt); pa(VRIDBEN, nick, -0.85 * titt);
+  const TS = +(q.get('tittsida') ?? 1);
+  if (q.has('tittlogg')) console.error('TITT', t.toFixed(2), titt.toFixed(2));   // ?tittsida=-1 vänder huvudvridningen (benens axlar skiljer mellan riggarna)
+  const TA = q.get('tittaxel') || 'y', ax = (v) => TA === 'x' ? [v, 0, 0] : TA === 'z' ? [0, 0, v] : [0, v, 0];   // ?tittaxel: huvudets vridaxel
+  const pz = (n, e) => BEN[n] && BEN[n].quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...e)));
+  pz('neck1', ax(-0.55 * titt * TS)); pz(VRIDBEN, ax(-0.85 * titt * TS)); pa(VRIDBEN, nick, 0);
   const blink = [2.2, 5.4].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.08 ? 0.08 : Math.abs(t - b) < 0.15 ? 0.5 : 1), 1);
   OGONEN.forEach(d => blinka(d, blink));
   hel.position.set(0, hundY, BAKAD ? Z0 + Math.min(Math.max(t - 0.3, 0) * KFART, FART * (GL - 0.9)) : Z0 + KFART * t);
