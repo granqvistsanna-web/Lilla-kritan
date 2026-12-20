@@ -1,6 +1,7 @@
 # Lager 2 (Sanna 20/12, bildboksstilen): mjukt färgskifte över kroppen, bakat i texturen ur modellens egen form.
 # Ryggen och det som vetter uppåt en aning ljusare, buken, benen och det som vetter nedåt mörkare och varmare.
-# python3 fargskift.py <modell.glb> <textur in> <textur ut>
+# Lager 1 bakat i samma textur: små mörka prickar där kroppen vetter nedåt och bort (buken, benen), så att de följer med figuren.
+# python3 fargskift.py <modell.glb> <textur in | -> <textur ut>   (- = modellens egen basfärgsbild)
 import sys, json, struct, numpy as np, cv2
 glb, tin, tut = sys.argv[1:4]
 f = open(glb, 'rb').read()
@@ -14,7 +15,13 @@ def acc(i):
     raw = np.frombuffer(b, dtype=np.uint8, count=st * (a['count'] - 1) + sz * n, offset=off)
     out = np.lib.stride_tricks.as_strided(raw, (a['count'], sz * n), (st, 1)).copy().view(dt).reshape(a['count'], n)
     return out.astype(np.float64)
-im = cv2.imread(tin).astype(np.float32); H, W = im.shape[:2]
+if tin == '-':
+    bc = j['materials'][0]['pbrMetallicRoughness']['baseColorTexture']['index']
+    bv = j['bufferViews'][j['images'][j['textures'][bc]['source']]['bufferView']]
+    im = cv2.imdecode(np.frombuffer(b[bv.get('byteOffset', 0):bv.get('byteOffset', 0) + bv['byteLength']], np.uint8), cv2.IMREAD_COLOR).astype(np.float32)
+else:
+    im = cv2.imread(tin).astype(np.float32)
+H, W = im.shape[:2]
 hoj = np.zeros((H, W), np.float32); upp = np.zeros((H, W), np.float32); vikt = np.zeros((H, W), np.float32)
 P = []; prims = []
 for m in j['meshes']:
@@ -57,8 +64,18 @@ for a in (hoj, upp):
     a[:] = cv2.GaussianBlur(a, (0, 0), 6)
 # ljus = uppåt och högt; mörk = nedåt och lågt
 s = np.clip(0.55 * upp + 0.9 * (hoj - 0.5), -1, 1)[:, :, None]
-ljus = np.array([1.06, 1.05, 1.04], np.float32)          # BGR: lite ljusare, neutralt
-mork = np.array([0.80, 0.84, 0.92], np.float32)          # BGR: mörkare och varmare (mindre blått)
+ljus = np.array([1.035, 1.03, 1.025], np.float32)          # BGR: lite ljusare, neutralt
+mork = np.array([0.87, 0.895, 0.94], np.float32)          # BGR: mörkare och varmare (mindre blått)
 fakt = np.where(s > 0, 1 + (ljus - 1) * s, 1 + (1 - mork) * s)
-cv2.imwrite(tut, np.clip(im * fakt, 0, 255).astype(np.uint8))
+ut = im * fakt
+# prickarna: tätare ju mer skugga, mörkare ton av färgen under, svaga
+rng = np.random.default_rng(5); sk = np.clip(-s[:, :, 0], 0, 1) * ok
+lay = np.zeros((H, W), np.float32); r0 = W / 2048
+for _ in range(int(9000 * r0 * r0)):
+    x, y = rng.integers(0, W), rng.integers(0, H)
+    if rng.random() > sk[y, x] * 1.6: continue
+    cv2.circle(lay, (int(x), int(y)), max(1, int(round(rng.uniform(1.0, 2.6) * r0))), float(rng.uniform(0.35, 0.8)), -1, lineType=cv2.LINE_AA)
+lay = np.clip(cv2.GaussianBlur(lay, (0, 0), 0.7), 0, 1)[:, :, None] * 0.32
+ut = ut * (1 - lay) + ut * np.array([0.66, 0.7, 0.78], np.float32) * lay
+cv2.imwrite(tut, np.clip(ut, 0, 255).astype(np.uint8))
 print('klar', tut, 'täckning', ok.mean().round(3))

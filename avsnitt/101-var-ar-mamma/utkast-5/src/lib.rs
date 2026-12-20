@@ -222,7 +222,7 @@ const FIGURER: [Spec; 5] = [
         kontur: 0x2C5A86, hals: &[("neck1", 0.39), ("head", 0.61)], titt: 1.15,
         mun_ben: None, ogon_storlek: 1.15, mun_storlek: 1.0, mun_farg: "#243A5A", kind_farg: "#FF6B6B", tunga: "#E0607F", mun_id: "mun2", fransar: false, skugga: Some(("#5E9FC6", 0.4)) },
     Spec { glb: include_bytes!("../../../../produktion/meshy-prov/da1-dino/dino5-rigg.glb"), ansikte: include_str!("../../../../produktion/meshy-prov/da1-dino/ansikte.json"), tex: Some(include_bytes!("../../../../produktion/meshy-prov/da1-dino/mat-i-tradet/media/dino-tex-krita.png")),
-        skala: 1.0,
+        skala: 0.75,   // utkast 5: minst i familjen (Sanna 20/12: "pink dino should be smaller")
         gang: Gang::Bakad { json: include_str!("../../../../produktion/meshy-prov/da1-dino/meshy-gang/dog-walk.json"), tid: 1.3, fart: 0.8 * 0.85 / 1.3, hoft: 1.0, ta: 1.0, lar: ["", "", "", ""] },
         kontur: 0xB23A62, hals: &[("neck1", 0.4), ("head", 0.6)], titt: 1.15,
         mun_ben: None, ogon_storlek: 1.0, mun_storlek: 0.46, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "mun4", fransar: false, skugga: None },
@@ -536,9 +536,11 @@ impl Prov {
                 // KORN (utseendeprovet): samma svaga kritkorn som hjältens textur på mamman och syskonen (korn-textur.py)
                 let korn: Option<&[u8]> = if pa("KORN") { match spec.mun_id { "mun1" => Some(include_bytes!("../farg/korn-mamma.jpg")),
                     "mun5" => Some(include_bytes!("../farg/korn-bla.jpg")), "mun6" => Some(include_bytes!("../farg/korn-gul.jpg")), _ => None } } else { None };
-                // SKIFT (lager 2, bildboksprovet 20/12): färgskiftet bakat i texturen, ljusare rygg, mörkare och varmare buk (farg/fargskift.py)
-                let skift: Option<&[u8]> = if std::env::var_os("SKIFT").is_some() { match spec.mun_id { "mun1" => Some(include_bytes!("../farg/mamma-skift.png")),
-                    "mun2" => Some(include_bytes!("../farg/trice-skift.jpg")), _ => None } } else { None };
+                // lager 1 och 2 (Sanna 20/12: "All three, faint", "make it rather subtle"): färgskiftet och prickarna i skuggan bakade i
+                // texturen (farg/fargskift.py), ljusare rygg, mörkare och varmare buk med svaga prickar; SKIFT=0 stänger av
+                let skift: Option<&[u8]> = if !std::env::var("SKIFT").is_ok_and(|v| v == "0") { match spec.mun_id { "mun1" => Some(include_bytes!("../farg/mamma-skift.png")),
+                    "mun2" => Some(include_bytes!("../farg/trice-skift.jpg")), "mun4" => Some(include_bytes!("../farg/dino-skift.png")),
+                    "mun5" => Some(include_bytes!("../farg/bla-skift.jpg")), "mun6" => Some(include_bytes!("../farg/gul-skift.jpg")), _ => None } } else { None };
                 mat.map = korn.or(skift).or(spec.tex).and_then(|t| Texture::decode(t).ok()).map(std::sync::Arc::new).or(map); m.material = mat; m.cast_shadow = false; }
             // konturskalet sitter på en egen kopia av figuren (ett spökskelett), se konturdjup
             let spok = model.add_to(&mut farg, None);
@@ -1620,7 +1622,9 @@ impl Video for Prov {
         let stank = if std::env::var_os("STANK").is_some() { fframes::svgr!(<g>
             <mask id="figurmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><image href={bd.href()} x="0" y="0" width="1920" height="1080" filter="url(#idalla)" /></mask>
             <g mask="url(#figurmask)"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#stank)" opacity="0.4" /></g></g>) } else { Svgr::empty() };
-        let rim = if ljus || std::env::var_os("RIM").is_some() { fframes::svgr!(<image href={bd.href()} x="0" y="0" width="1920" height="1080" filter="url(#rim)" opacity="0.65" />) } else { Svgr::empty() };
+        // lager 4: ljuskanten är på som standard, svag (RIM=0 stänger av); LJUS ger den gamla starkare
+        let rim_pa = !std::env::var("RIM").is_ok_and(|v| v == "0");
+        let rim = if ljus || rim_pa { fframes::svgr!(<image href={bd.href()} x="0" y="0" width="1920" height="1080" filter="url(#rim)" opacity={if ljus { "0.65" } else { "0.4" }} />) } else { Svgr::empty() };
         let tradljus = match &bt { Some(b) => fframes::svgr!(<g style="mix-blend-mode:multiply"><image href={b.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon_teal)" /></g>), None => Svgr::empty() };
         let vinj = if pa("DIS") { fframes::svgr!(<g style="mix-blend-mode:multiply"><rect width="1920" height="1080" fill="url(#vinj)" /></g>) } else { Svgr::empty() };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
