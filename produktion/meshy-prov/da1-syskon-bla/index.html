@@ -97,7 +97,10 @@ const BEN = {}; dino.traverse(o => o.isBone && (BEN[o.name] = o));
 const VILA = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, b.quaternion.clone()]));
 const BENPOS = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, b.position.clone()]));
 // gula syskonet: huden runt ögat följer neck1 (vikt 0,76) och head 0,24 (uppmätt 20/12), så neck1 vrider huvudet och neck_01 halsen
-const VRIDBEN = BEN.neck_05 ? 'neck_05' : BEN.neck2 ? 'head' : 'neck1', HALS = BEN.neck2 ? 'neck1' : 'neck_01';
+// blå syskonet (20/12): huden i ansiktet (kinder, nos, ögon) följer neck2 mest, så neck2 vrider huvudet och allt i ansiktet sitter på neck2;
+// med head-benet gled ögon och mun mot huden och näsborrarna svävade utanför nosen i gången
+const BLA = !!BEN.rearLegL_03;
+const VRIDBEN = BLA ? 'neck2' : BEN.neck_05 ? 'neck_05' : BEN.neck2 ? 'head' : 'neck1', HALS = BEN.neck2 ? 'neck1' : 'neck_01';
 function vrid(namn, x, y, z) { const b = BEN[namn]; if (!b) return; b.quaternion.copy(VILA[namn]).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z))); }
 // provpose: huvudet lutar och vrids mot kameran, halsen böjs, svansen svänger, ena framfoten lyfts
 const OGONEN = [], EXPORT = { ogon: [], kinder: [], prickar: [], mun: [], nos: [] };
@@ -122,9 +125,11 @@ function ogonDekal(sida = 1) {
     f.position.set(Math.cos(v) * 0.06 + Math.cos(v) * l / 2, Math.sin(v) * 0.072 + Math.sin(v) * l / 2, 0.001);
     f.rotation.z = v; f.userData.y0 = f.position.y; g.add(f); g.userData.fransar.push(f);
   }
-  const svart = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x1d1416 }));
+  // blå syskonet (20/12): djupförskjutning som kinderna, annars klipper huden det bortre ögat till en skära när huvudet vrids i gången (Sanna: "clean face lines")
+  const OFF = { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 };
+  const svart = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x1d1416, ...OFF }));
   svart.scale.set(0.055, 0.068, 1);
-  const glans = new THREE.Mesh(new THREE.CircleGeometry(0.018, 24), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  const glans = new THREE.Mesh(new THREE.CircleGeometry(0.018, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, ...OFF }));
   glans.position.set(0.016, 0.024, 0.002);
   g.add(svart, glans); g.userData.svart = svart; g.userData.glans = glans; return g;
 }
@@ -151,7 +156,7 @@ if (window.OGON && !q.has('utanogon')) {
       const p = hit.point.clone(), nn = n.clone(); spegla(p, nn, sp);
       const d = ogonDekal(sp); OGONEN.push(d); d.position.copy(p).addScaledVector(nn, 0.012);
       d.lookAt(p.clone().add(nn)); d.scale.setScalar(st.y / 1.9 * +(q.get('ogonstorlek') || 1)); scen.add(d);   // ?ogonstorlek: mamman 0,75
-      if (BEN.head) { EXPORT.ogon.push(lokal(BEN.head, p, nn)); BEN.head.attach(d); }   // ögonen sitter på huvudbenet och följer med
+      { const ob = BLA ? BEN[VRIDBEN] : BEN.head; if (ob) { EXPORT.ogon.push(lokal(ob, p, nn)); ob.attach(d); } }   // ögonen sitter på huvudbenet och följer med
     }
   }
 }
@@ -221,22 +226,24 @@ function styrben(h) {
 }
 function dekaler(lista, tex, storlek) {
   satt(1); hel.updateMatrixWorld(true); const ray = new THREE.Raycaster();
-  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -4 });
   for (const [x, y, r = 1] of lista) {
     ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), kam);
     const h = ray.intersectObjects(mesher, false)[0]; if (!h) { console.error('ingen yta vid', x, y); continue; }
     let n = h.face.normal.clone().transformDirection(h.object.matrixWorld), ben = styrben(h);
+    if (BLA && ben && ['head', 'neck2'].includes(ben.name)) ben = BEN[VRIDBEN];
     // näsborrarna läggs ?nosbredd (standard 0,022) från mittlinjen och om på ytan: punkten låg mitt på nosspetsen, så båda hamnade på samma ställe
     if (tex === NOS_TEX && !q.has('gammalnos')) { const p2 = h.point.clone(); p2.x = MITTX - +(q.get('nosbredd') || 0.022) * st.y / 1.9;
       const h2 = new THREE.Raycaster(p2.clone().addScaledVector(n, 0.15), n.clone().negate()).intersectObjects(mesher, false)[0];
       if (h2) { h.point.copy(h2.point); n = h2.face.normal.clone().transformDirection(h2.object.matrixWorld); ben = styrben(h2); } }
+    if (BLA && ben && ['head', 'neck2'].includes(ben.name)) ben = BEN[VRIDBEN];
     for (const sp of [1, -1]) {
       const p = h.point.clone(), nn = n.clone(); spegla(p, nn, sp);
       if (tex === NOS_TEX && sp < 0 && !q.has('gammalnos')) { const h3 = new THREE.Raycaster(p.clone().addScaledVector(nn, 0.15), nn.clone().negate()).intersectObjects(mesher, false)[0];   // den speglade näsborren läggs också på ytan
         if (h3) { p.copy(h3.point); nn.copy(h3.face.normal.clone().transformDirection(h3.object.matrixWorld)); } }
       const d = new THREE.Mesh(new THREE.CircleGeometry(1, 40), mat);
       d.scale.set(storlek[0] * r * st.y / 1.9, storlek[1] * r * st.y / 1.9, 1);
-      d.position.copy(p).addScaledVector(nn, 0.005); d.lookAt(p.clone().add(nn)); scen.add(d);
+      d.position.copy(p).addScaledVector(nn, tex === NOS_TEX ? 0.003 : 0.008); d.lookAt(p.clone().add(nn)); scen.add(d);   // kinder 0,008 (blå syskonet 20/12; 0,005 klipptes kinden till en skära när huvudet vrids), näsborrar 0,003 (längre ut svävade de som prickar utanför nosens kant i gången)
       if (ben) { (tex === KIND_TEX ? EXPORT.kinder : tex === NOS_TEX ? EXPORT.nos : EXPORT.prickar).push({ ...lokal(ben, p, nn), r }); ben.attach(d); }
     }
   }
@@ -321,7 +328,7 @@ function gang(t) {
   const T0 = HUND ? HUND_FRAMME + 0.4 - 3.4 : 0;   // i hundgången tittar och nickar hon stående, när hon är framme
   const titt = fonster(t - T0, 3.4, 5.4, 0.45), nick = 0.11 * fonster(t - T0, 3.85, 5.05, 0.15) * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t - T0 - 3.85) / 0.6));
   vrid(HALS, 0.012 * ut * Math.sin(2 * fas), 0.025 * ut * Math.sin(fas) - 0.55 * titt, 0);
-  vrid(VRIDBEN, -0.01 * ut * Math.sin(2 * fas) + nick, -0.85 * titt, 0);
+  vrid(VRIDBEN, -0.01 * ut * Math.sin(2 * fas) + nick, -(BLA ? 0.45 : 0.85) * titt, 0);   // blå syskonet: neck2 bär hela ansiktet, så 0,45 räcker för tre fjärdedelar mot kameran (0,85 vände det rakt fram och kinderna hamnade i kanten)
   // svansen: en våg som går bakåt längs de sex benen, en gång per steg. Uppåt (bara lyft, spetsen vilar nära marken) syns från sidan,
   // sidosvajet syns snett framifrån. ?svans skalar (Sanna 19/12: "add motion to the tail on walking")
   const SV = +(q.get('svans') || 1);
