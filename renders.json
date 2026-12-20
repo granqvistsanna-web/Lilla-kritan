@@ -1,5 +1,5 @@
 {
- "at": 1797762128,
+ "at": 1797762139,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/fframes/bygg-utkast4.sh",
@@ -126,6 +126,11 @@
    "start": 1797762126,
    "slut": 1797762128,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797762139
   }
  ]
 }
