@@ -27,9 +27,11 @@ Sanna 20/12 skickade en ny bild av familjen (`sanna-syskon-referens.jpg`, tre di
 - **Storlek:** 1,549 högt mot hjältens 1,558 (`../da1-dino/dino3-rigg.glb`) och gula syskonets 1,614. Skala 1,0 ger samma höjd som hjälten.
 - `stills/` (inte i git): `node produktion/three-rum/render.mjs produktion/meshy-prov/da1-syskon-bla 0 1 --fraga '<frågan ovan>'` (0 = profil, 1 = snett framifrån).
 
+- **fframes-cratet med hela familjen** (`fframes/`, 20/12): kopia av det gula syskonets crate (`../da1-syskon-gul/fframes`) med det blå syskonet i dess ställe. Mamman (2,57, z −2,6), hjälten (1, z 0,85) och syskonet (0,9 som det gula, z 3,0) i ängen; syskonet vänder sig mot kameran och ler (0,8 s), sedan hjälten (2,2 s) och mamman (3,6 s), och alla nickar tillsammans (6,2–7,4 s). Skillnader mot det gula: ansiktet sitter på `neck2`, så vridningen och nicken går i halsen (`neck_01` 0,2, `neck1` 0,35, `neck2` 0,45), inte i `head`; munnen är exporterad i `neck2`:s rum och räknas om till huvudets (`mun_ben`); mjuk skugga under ögonen i `src/delat.rs` (som Mat i trädet). Cratet heter `da1-familjen-bla` (byggmappen `target-rust` är delad). `cd fframes && cargo run --release -- frame 7s` / `strip all`; förhandsvisning `bash verktyg/rendera-plats.sh cargo run --release -- render --scale 0.5 -o familjen-snabb.mp4` (inte i git). Närbild: `fframes/narbild-familjen.jpg`.
+
 ## Kvar
 
 - Sannas godkännande av ansiktet (efter putsen) och gången.
-- fframes-crate och en scen med syskonen bredvid hjälten och mamman.
+- Sannas godkännande av familjescenen (`fframes/familjen-snabb.mp4`).
 
 Krediter: 30 (modell) + 5 (ommesh) + 1 (koll) + 5 (rigg) = 41.
