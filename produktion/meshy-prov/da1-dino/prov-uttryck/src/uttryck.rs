@@ -49,6 +49,20 @@ pub struct Uttryck {
     pub kind: f64,
     /// små hjärtan som stiger (kärlek), 0..1
     pub hjarta: f64,
+    /// övre ögonlocket täcker ögat uppifrån (0..0,6; nöjd, ledsen), ritat som ett lock med en linje, aldrig en blandning
+    pub lock: f64,
+    /// lockets lutning: + inre änden högre (ledsen), − yttre änden högre
+    pub lock_lut: f64,
+    /// kinderna trycker upp ögats underkant i ett leende med öppna ögon (0..0,5)
+    pub kindlyft: f64,
+    /// > 0,5: avslappnat blundande, en mjuk båge nedåt (mys, smakar, solen i ansiktet)
+    pub blund: f64,
+    /// > 0,5: blinkar med det närmre ögat (glad båge), det andra öppet
+    pub ett_oga: f64,
+    /// darrig mun (orolig), 0..1
+    pub vag: f64,
+    /// spetsad mun / putmun, en liten rund mun åt sidan (> 0,5), munnen krymper mot den
+    pub puss: f64,
     /// näsborrarna vidgas (+, vädrar, anstränger sig, nysning på väg) eller dras ihop (−), ca −0,5..1
     pub nasa: f64,
     // ---- kroppen ----
@@ -78,7 +92,7 @@ pub const LUGN: Uttryck = Uttryck {
     oppen: 1., stor: 1., glad: 0., knip: 0., blick: [0.12, 0.04],
     bryn: 0., bryn_hojd: 0., bryn_lut: 0., bryn_sned: 0.,
     mun: 0.05, smal: 0., ledsen: 0., le: 1., bredd: 1., sned: 0.12, tunga: 0., tunga_x: 0.,
-    kind: 0., hjarta: 0., nasa: 0.,
+    kind: 0., hjarta: 0., nasa: 0., lock: 0., lock_lut: 0., kindlyft: 0., blund: 0., ett_oga: 0., vag: 0., puss: 0.,
     nick: 0., vrid: -0.3, luta: 0.04, hals: 0., svans: 0.05, svans_takt: 0.4, svans_lyft: 0., svans_krok: 0., tryck: 0., brost: 0.,
 };
 
@@ -92,7 +106,7 @@ pub const UTTRYCK: &[(&str, Uttryck, f64)] = &[
     ("skrattar", ut!(glad: 1., mun: 0.9, nick: -0.1, luta: 0.06, svans: 0.25, svans_takt: 2.0, kind: 0.3), 1.0),
     ("forvanad", ut!(stor: 1.32, mun: 0.9, smal: 1., le: 0.4, bryn: 1., bryn_hojd: 1., nick: -0.12, tryck: -0.03, svans_lyft: 0.2), 1.0),
     ("nyfiken", ut!(stor: 1.12, mun: 0.4, smal: 1., le: 0.6, bryn: 0.6, bryn_hojd: 0.6, nick: 0.06, luta: -0.3, blick: [0.3, 0.1]), 1.2),
-    ("ledsen", ut!(oppen: 1., ledsen: 1., le: 0.3, nick: 0.12, hals: 0.15, luta: -0.06, svans: 0.02, svans_lyft: -0.25, tryck: 0.02, blick: [0., -0.5]), 1.2),
+    ("ledsen", ut!(oppen: 1., ledsen: 1., le: 0.3, lock: 0.22, lock_lut: 0.6, vag: 0.25, nick: 0.12, hals: 0.15, luta: -0.06, svans: 0.02, svans_lyft: -0.25, tryck: 0.02, blick: [0., -0.5]), 1.2),
     ("pratar", ut!(mun: 0.3, nick: 0., svans: 0.08), 1.0),
     ("gaspar", ut!(nick: -0.1, smal: 0.75), 1.0),
     ("somnig", ut!(nick: 0.14, hals: 0.1, vrid: -0.18, luta: -0.08, svans: 0.02, svans_lyft: -0.2), 0.9),
@@ -103,14 +117,21 @@ pub const UTTRYCK: &[(&str, Uttryck, f64)] = &[
     ("kampar", ut!(mun: 0.05, bredd: 0.7, le: 0., bryn: 1., bryn_lut: -0.55, nick: 0.05, hals: 0.08, tryck: 0.05, svans_lyft: 0.15, blick: [0.2, 0.]), 1.2),
     ("kampar-knip", ut!(knip: 1., mun: 0.05, bredd: 0.6, le: -0.1, nick: -0.05, tryck: 0.06, svans_lyft: 0.2, kind: 0.4), 1.2),
     ("trott", ut!(mun: 0.05, le: 0.5, nick: 0.22, hals: 0.18, vrid: -0.2, svans: 0.02, svans_lyft: -0.3, tryck: 0.03, blick: [0., -0.4]), 1.35),
-    ("orolig", ut!(stor: 1.06, mun: 0.05, bredd: 0.8, le: -0.15, bryn: 1., bryn_lut: 0.6, nick: 0.05, svans: 0.02, svans_lyft: -0.15, svans_krok: 0.4, tryck: 0.03), 1.4),
+    ("orolig", ut!(stor: 1.06, mun: 0.05, bredd: 0.8, le: -0.15, vag: 0.8, lock: 0.08, lock_lut: 0.5, bryn: 1., bryn_lut: 0.6, nick: 0.05, svans: 0.02, svans_lyft: -0.15, svans_krok: 0.4, tryck: 0.03), 1.4),
     ("karlek", ut!(glad: 1., mun: 0.05, le: 1.15, kind: 1., hjarta: 1., nick: -0.08, luta: 0.2, svans: 0.18, svans_takt: 1.0), 1.4),
     ("fnissar", ut!(glad: 1., mun: 0.35, smal: 0.3, bredd: 0.85, kind: 0.5, nick: 0.04, luta: 0.12, svans: 0.2, svans_takt: 2.4), 0.8),
     ("hoppsan", ut!(stor: 1.2, mun: 0.45, smal: 1., sned: 0.6, le: 0.2, bryn: 1., bryn_hojd: 0.7, bryn_lut: 0.3, blick: [0., -0.6], nick: 0.04, tryck: 0.05, svans_lyft: 0.1), 0.55),
     ("nyser", ut!(nick: -0.1), 1.25),
-    ("smakar", ut!(glad: 1., mun: 0.05, kind: 0.3, nick: -0.05, svans: 0.15, svans_takt: 1.4), 1.0),
+    ("smakar", ut!(blund: 1., mun: 0.05, kind: 0.3, nick: -0.05, svans: 0.15, svans_takt: 1.4), 1.0),
     ("ropar", ut!(stor: 1.08, mun: 1.0, smal: 0.6, bryn: 0.7, bryn_lut: 0.35, nick: -0.18, hals: -0.15, vrid: -0.25, tryck: -0.04, svans_lyft: 0.15), 0.9),
     ("lyssnar", ut!(stor: 1.06, mun: 0.05, bredd: 0.8, le: 0.6, blick: [-0.7, 0.3], bryn: 0.5, bryn_hojd: 0.4, nick: -0.02, luta: 0.32, vrid: -0.18, svans: 0.0), 1.3),
+    // ur Sannas referenser 20/12 (principer, inte teckningarna): lock, kinder som trycker upp ögat, blundande, blinkning, putmun
+    ("lycklig", ut!(kindlyft: 0.42, mun: 0.75, le: 1.1, sned: 0.2, blick: [0.1, 0.45], nick: -0.12, luta: 0.12, kind: 0.55, svans: 0.25, svans_takt: 2.0), 1.0),
+    ("nojd", ut!(lock: 0.42, lock_lut: -0.1, mun: 0.05, sned: 0.7, le: 1.0, blick: [0.55, 0.05], luta: 0.16, nick: -0.06, kind: 0.35, svans: 0.1, svans_takt: 1.), 1.2),
+    ("mysblund", ut!(blund: 1., mun: 0.05, le: 1.1, sned: 0.25, kind: 0.55, luta: 0.16, nick: -0.07, svans: 0.08, svans_takt: 0.8), 1.2),
+    ("blinkar", ut!(ett_oga: 1., kindlyft: 0.3, mun: 0.3, le: 1.1, sned: 0.6, kind: 0.4, luta: 0.18, nick: -0.06, svans: 0.15, svans_takt: 1.6), 1.0),
+    ("putar", ut!(puss: 1., lock: 0.2, bryn: 0.8, bryn_lut: -0.25, blick: [0.6, 0.], kind: 0.4, nick: 0.04, luta: -0.12, vrid: -0.15, svans: 0.0, svans_lyft: -0.1, tryck: 0.02), 1.2),
+    ("pussar", ut!(puss: 1., blund: 1., kind: 0.8, hjarta: 0.6, nick: -0.06, luta: 0.12, svans: 0.15, svans_takt: 1.2), 1.4),
     // blickens riktningar (ögonen först, huvudet efter, se levande())
     ("titta-vanster", ut!(blick: [-1., 0.], vrid: -0.15), 1.0),
     ("titta-hoger", ut!(blick: [1., 0.], vrid: -0.5), 1.0),
@@ -145,7 +166,8 @@ pub fn blanda2(a: &Uttryck, b: &Uttryck, f: f64, k: f64) -> Uttryck {
         blick: [l(a.blick[0], b.blick[0]), l(a.blick[1], b.blick[1])],
         bryn: l(a.bryn, b.bryn), bryn_hojd: l(a.bryn_hojd, b.bryn_hojd), bryn_lut: l(a.bryn_lut, b.bryn_lut), bryn_sned: l(a.bryn_sned, b.bryn_sned),
         mun: l(a.mun, b.mun), smal: l(a.smal, b.smal), ledsen: l(a.ledsen, b.ledsen), le: l(a.le, b.le), bredd: l(a.bredd, b.bredd),
-        sned: l(a.sned, b.sned), tunga: l(a.tunga, b.tunga), tunga_x: l(a.tunga_x, b.tunga_x), kind: l(a.kind, b.kind), hjarta: l(a.hjarta, b.hjarta), nasa: l(a.nasa, b.nasa),
+        sned: l(a.sned, b.sned), tunga: l(a.tunga, b.tunga), tunga_x: l(a.tunga_x, b.tunga_x), kind: l(a.kind, b.kind), hjarta: l(a.hjarta, b.hjarta), nasa: l(a.nasa, b.nasa), lock: l(a.lock, b.lock), lock_lut: l(a.lock_lut, b.lock_lut), kindlyft: l(a.kindlyft, b.kindlyft),
+        blund: steg(a.blund, b.blund), ett_oga: steg(a.ett_oga, b.ett_oga), vag: l(a.vag, b.vag), puss: l(a.puss, b.puss),
         nick: lk(a.nick, b.nick), vrid: lk(a.vrid, b.vrid), luta: lk(a.luta, b.luta), hals: lk(a.hals, b.hals),
         svans: l(a.svans, b.svans), svans_takt: l(a.svans_takt, b.svans_takt), svans_lyft: lk(a.svans_lyft, b.svans_lyft), svans_krok: lk(a.svans_krok, b.svans_krok),
         tryck: lk(a.tryck, b.tryck), brost: lk(a.brost, b.brost),

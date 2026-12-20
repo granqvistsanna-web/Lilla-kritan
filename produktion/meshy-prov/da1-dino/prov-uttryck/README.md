@@ -35,6 +35,12 @@ Allt genom `bash verktyg/rendera-plats.sh`. `stills/` ligger inte i git.
 | `mun`, `smal`, `ledsen`, `le`, `bredd`, `sned` | öppning, o-mun, nedåtböj, leendets böj (1 vanligt, 0 rakt), bredd, ena mungipan upp |
 | `tunga`, `tunga_x` | tungan ute och var längs munnen (slickar sig) |
 | `kind`, `hjarta` | extra rodnad, små hjärtan som stiger |
+| `lock`, `lock_lut` | övre ögonlocket ritat över ögat (klipper ovalen, en linje längs kanten), lutande för ledsen; ett hållet, ritat lock, aldrig en halv blandning av två ögon |
+| `kindlyft` | kinderna trycker upp ögats underkant i ett leende med öppna ögon (lycklig, blinkar) |
+| `blund` | avslappnat blundande, en mjuk båge nedåt (mysblund, smakar, pussar) |
+| `ett_oga` | blinkar med det närmre ögat |
+| `vag` | darrig mun (orolig, lite i ledsen) |
+| `puss` | spetsad mun, en liten rund mun mitt på (putar, pussar) |
 | `nasa` | näsborrarna vidgas (+) eller dras ihop (−) (Sanna 20/12: *"maybe nostrils move too sometimes"*): sniff i vädrandet (lugn, nyfiken, smakar), vidgade när dinon kämpar och ropar, fladdrar och vidgas före nysningen och dras ihop i "atjo" |
 | `nick`, `vrid`, `luta`, `hals` | huvudet ned/upp, mot/bort från kameran, på sned; halsen bakåt/framåt |
 | `svans`, `svans_takt`, `svans_lyft`, `svans_krok` | vift, takt, upp/ned, böjd in mot kroppen |
@@ -64,9 +70,15 @@ Allt genom `bash verktyg/rendera-plats.sh`. `stills/` ligger inte i git.
 | fnissar | glada bågar, liten mun i skurar | små skak | |
 | hoppsan | "oj!" stora ögon, o-mun → generat snett leende, rodnad | rycker till, sedan på sned | |
 | nyser | "a… a…" knip → "atjo!" munnen öppen → glad | huvudet upp, sedan ned, skakar av sig | |
-| smakar | tuggar, slickar sig om munnen, glada bågar | nickar i tuggorna | |
+| smakar | tuggar, slickar sig om munnen, blundar njutande | nickar i tuggorna | |
 | ropar | "Mam-ma!" i två stavelser, oroliga bryn | halsen sträcks uppåt | |
 | lyssnar | blicken åt sidan upp, lite större ögon | huvudet på sned, svansen stilla | |
+| lycklig | öppna ögon som kinderna trycker upp, stort leende, blicken upp | huvudet upp och på sned, svansen viftar | |
+| nojd | lock halvvägs, snett leende, blicken åt sidan | lutar | |
+| mysblund | blundar avslappnat, snett leende, rodnad | lutar, svansen viftar sakta | |
+| blinkar | blinkar med ena ögat, snett leende | lutar | |
+| putar | putmun, lock, bestämda bryn, blicken bort | huvudet lite bort och på sned | |
+| pussar | spetsad mun, blundar, rodnad, hjärtan | lutar | |
 | titta-vanster/hoger/upp/ner | ögonen först (0,15 s) | huvudet följer (0,45 s) | |
 
 ### Stunder (spelade, 6–8 s)
@@ -92,3 +104,7 @@ Allt genom `bash verktyg/rendera-plats.sh`. `stills/` ligger inte i git.
 ## Riggens gränser
 
 Vinklarna hålls inom riggtestets säkra områden (`../prov-rigg/README.md`, 20/12): neck1 X ±30°, Y ±40°, Z ±20°; head X −30…+40°, Y ±60°, Z ±25°; bröstet högst ±5 % (andning 1,6 % + stolt 3 %). Alla uttryck och stunder ligger långt innanför (största: huvudets lutning ca 13°, nick ca 9°); `posera()` klämmer ändå. `head_02` vrids aldrig (ansiktet sitter på `head`).
+
+## Sannas referenser 20/12
+
+Två ark med tecknade ansikten (andras teckningar, inte kopierade). Lånade principer: ögonlock som skär ögat (nöjd, ledsen), kinder som trycker upp ögat i ett leende med öppna ögon, avslappnat blundande, blinkning med ett öga, darrig mun, putmun och spetsad mun, och asymmetri överallt (snett leende, ett bryn, huvudet på sned).

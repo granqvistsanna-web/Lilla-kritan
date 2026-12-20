@@ -235,8 +235,13 @@ impl Dino {
                 let (a, b, c) = (y.pt(-inre * 0.8, 0.55), y.pt(inre * 0.55, -0.05), y.pt(-inre * 0.8, -0.6));
                 let d = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", a[0], a[1], (a[0] + b[0]) / 2. + 0., (a[1] + b[1]) / 2., b[0], b[1], (b[0] + c[0]) / 2., (b[1] + c[1]) / 2., c[0], c[1]);
                 oga.push(fframes::svgr!(<path d={d} fill="none" stroke="#4A2232" stroke-width={linje} stroke-linecap="round" stroke-linejoin="round" />));
-            } else if x.glad > 0.5 {
+            } else if x.glad > 0.5 || (x.ett_oga > 0.5 && i == narmast) {
                 let (a, b, c) = (y.pt(-1.0, -0.15), y.pt(0., 1.0), y.pt(1.0, -0.15));
+                let d = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", a[0], a[1], b[0], b[1], c[0], c[1]);
+                oga.push(fframes::svgr!(<path d={d} fill="none" stroke="#4A2232" stroke-width={linje} stroke-linecap="round" />));
+            } else if x.blund > 0.5 {
+                // avslappnat blundande: en mjuk båge nedåt, som ett stängt lock
+                let (a, b, c) = (y.pt(-1.0, -0.05), y.pt(0., -0.75), y.pt(1.0, -0.05));
                 let d = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", a[0], a[1], b[0], b[1], c[0], c[1]);
                 oga.push(fframes::svgr!(<path d={d} fill="none" stroke="#4A2232" stroke-width={linje} stroke-linecap="round" />));
             } else {
@@ -247,11 +252,37 @@ impl Dino {
                 let d = y.ellips(0., -(1. - h), 1., h);
                 let t1 = format!("translate({:.1} {:.1})", off[0], off[1]);
                 let t2 = format!("translate({:.1} {:.1})", off[0] * 0.5, off[1] * 0.5);
-                oga.push(fframes::svgr!(<path d={d} fill="#24141A" transform={t1} />));
+                // lock och kinder: ögat klipps av ett ritat lock uppifrån och/eller en båge underifrån (aldrig en halv blandning)
+                let (cy, ry) = (-(1. - h), h);
+                let (lock, kl) = (x.lock.clamp(0., 0.7), x.kindlyft.clamp(0., 0.6));
+                let lockl = |xx: f64| cy + ry * (1. - 2. * lock) + x.lock_lut * 0.35 * ry * xx * inre + 0.12 * ry * (1. - xx * xx);
+                let kindl = |xx: f64| cy - ry + 2. * kl * ry * (1. - 0.55 * xx * xx);
+                let klipp_id = format!("ogaklipp{i}");
+                let klipp_url = format!("url(#{klipp_id})");
+                let har_klipp = lock > 0.02 || kl > 0.02;
+                if har_klipp {
+                    let n = 16;
+                    let mut d = String::new();
+                    for j in 0..=n { let xx = -1.3 + 2.6 * j as f64 / n as f64; let q = y.pt(xx, if lock > 0.02 { lockl(xx) } else { 2. }); d += &format!("{}{:.1},{:.1}", if j == 0 { "M" } else { "L" }, q[0], q[1]); }
+                    for j in (0..=n).rev() { let xx = -1.3 + 2.6 * j as f64 / n as f64; let q = y.pt(xx, if kl > 0.02 { kindl(xx) } else { -3. }); d += &format!("L{:.1},{:.1}", q[0], q[1]); }
+                    d += "Z";
+                    oga.push(fframes::svgr!(<clipPath id={klipp_id}><path d={d} transform={t1.clone()} /></clipPath>));
+                }
+                let klipp = if har_klipp { klipp_url } else { "none".to_string() };
+                oga.push(fframes::svgr!(<path d={d} fill="#24141A" transform={t1.clone()} clip-path={klipp.clone()} />));
+                // lockets och kindens linjer, bara över ögat
+                for (finns, f, bred) in [(lock > 0.02, 0, 0.85), (kl > 0.02, 1, 0.6)] {
+                    if !finns { continue; }
+                    let ln: Vec<[f64; 2]> = (0..=14).filter_map(|j| { let xx = -1.15 + 2.3 * j as f64 / 14.; let yy = if f == 0 { lockl(xx) } else { kindl(xx) };
+                        let e = (yy - cy) / ry; if xx * xx + e * e <= 1.25 { Some(y.pt(xx, yy)) } else { None } }).collect();
+                    if ln.len() < 2 { continue; }
+                    let d = ln.iter().enumerate().map(|(j, q)| format!("{}{:.1},{:.1}", if j == 0 { "M" } else { "L" }, q[0], q[1])).collect::<String>();
+                    oga.push(fframes::svgr!(<path d={d} fill="none" stroke="#4A2232" stroke-width={linje * bred} stroke-linecap="round" stroke-linejoin="round" transform={t1.clone()} />));
+                }
                 if h > 0.45 {
                     let g = y.ellips(0.3, 0.38 - (1. - h), 0.33, 0.27);
                     let g2 = y.ellips(-0.32, -0.42 - (1. - h) * 0.5, 0.13, 0.11);
-                    oga.push(fframes::svgr!(<g transform={t2}><path d={g} fill="#FFFFFF" /><path d={g2} fill="#FFFFFF" opacity="0.8" /></g>));
+                    oga.push(fframes::svgr!(<g clip-path={klipp}><g transform={t2}><path d={g} fill="#FFFFFF" /><path d={g2} fill="#FFFFFF" opacity="0.8" /></g></g>));
                 }
             }
             // ögonbrynen: korta, mjukt böjda, runda ändar; bara när uttrycket behöver dem.
@@ -314,7 +345,19 @@ impl Dino {
         }
         let bojd = 0.075 * self.s * px * x.ledsen;
         let sned = 0.12 * self.s * px * x.sned;
-        for (i, q) in syn.iter_mut().enumerate() { let u = i as f64 / nn; q[1] -= bojd * (std::f64::consts::PI * u).sin() + sned * u * u; }
+        let darr = 0.022 * self.s * px * x.vag;
+        for (i, q) in syn.iter_mut().enumerate() { let u = i as f64 / nn; q[1] -= bojd * (std::f64::consts::PI * u).sin() + sned * u * u
+            + darr * (3. * std::f64::consts::PI * u).sin() * (std::f64::consts::PI * u).sin(); }
+        // putmun: munnen krymper mot en liten rund, spetsad mun lite åt sidan
+        if x.puss > 0.5 {
+            let mi = syn[syn.len() / 2];
+            let l = (syn[0][0] - syn[syn.len() - 1][0]).hypot(syn[0][1] - syn[syn.len() - 1][1]);
+            let (rx, ry) = (0.12 * l, 0.15 * l);
+            return fframes::svgr!(<g>
+                <ellipse cx={mi[0]} cy={mi[1] + 0.3 * ry} rx={rx} ry={ry} fill={MUN_FARG} />
+                <ellipse cx={mi[0]} cy={mi[1] + 0.3 * ry} rx={rx * 0.45} ry={ry * 0.4} fill={TUNGA} opacity="0.7" />
+            </g>);
+        }
         let n = syn.len() as f64;
         let ovre = mjuk_vag(&syn, true);
         // tungan: en liten rund tunga som sticker ut under munlinjen och går längs den (slickar sig om munnen)
