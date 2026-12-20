@@ -82,6 +82,47 @@ fn hopp(t: f64, t0: f64, h: f64) -> f64 { let x = (t - t0) / 0.55; if (0. ..1.).
 /// tuggar: munnen öppnas och stängs 2,2 gånger/s
 fn tugg(t: f64, a: f64, b: f64) -> f64 { 0.25 * (0.5 + 0.5 * (TAU * 2.2 * (t - a)).sin()) * fonster(t, a, b, 0.3) }
 fn v3(a: &Value) -> Vec3 { vec3(a[0].as_f64().unwrap() as f32, a[1].as_f64().unwrap() as f32, a[2].as_f64().unwrap() as f32) }
+/// hjältens godkända uttryck (Sanna 20/12), tabellen läses direkt ur provet så att den bara finns på ett ställe
+#[path = "../../../../produktion/meshy-prov/da1-dino/prov-uttryck/src/uttryck.rs"]
+#[allow(dead_code)]
+mod uttryck;
+
+/// hjältens riggränser i grader, (min, max) kring x (nick), y (vrid), z (luta), ur prov-poser (GRANSER, dino5) för de ben
+/// som filmen vrider: halsen, huvudet och svansen. Vridning och lutning kläms inom dem; nicken (x) inte än: halsens sträck
+/// på rad 15–16 och 32 når ca 58° på huvudet mot gränsens 30°, och klämd blir huvudet lägre och ansiktet vänds bort
+/// (granskningen 20/12, väntar på Sanna)
+const GRANSER: [(&str, [(f64, f64); 3]); 6] = [
+    ("neck1", [(-30., 30.), (-40., 40.), (-20., 20.)]), ("head", [(-30., 40.), (-90., 60.), (-25., 25.)]),
+    ("tail_01", [(-20., 45.), (-45., 45.), (-20., 20.)]), ("tail3", [(-45., 45.), (-45., 45.), (-20., 20.)]),
+    ("tail4", [(-10., 20.), (-20., 20.), (-20., 20.)]), ("tail_04", [(-10., 20.), (-20., 20.), (-20., 20.)]),
+];
+/// rot() inom hjältens gränser för benet (oförändrad för andra ben och figurer)
+fn rot_inom(hjalten: bool, ben: &str, x: f64, y: f64, z: f64) -> Quat {
+    let Some(g) = GRANSER.iter().find(|g| hjalten && g.0 == ben).map(|g| g.1) else { return rot(x, y, z) };
+    let k = |v: f64, (a, b): (f64, f64)| v.clamp(a.to_radians(), b.to_radians());
+    rot(x, k(y, g[1]), k(z, g[2]))
+}
+
+/// rad 11 med de godkända uttrycken (prov-uttryck, stunden hor-mamma): dinon ropar (72,61), tyst, fryser när mammas svar
+/// hörs (74,31), lyssnar mot ljudet, blir hoppfull och glad på skuttet (76,51). Ansiktet i filmen ritar ögonens storlek,
+/// glada bågar, munnen och ledsen; brynen, blicken, locken och kinderna ur tabellen väntar på att ansiktet porteras
+fn rad11(t: f64) -> Option<uttryck::Uttryck> {
+    use uttryck::{uttryck as u, Nyckel, Uttryck};
+    if !(r("11")..r("12")).contains(&t) { return None; }
+    let n = |t: f64, over: f64, namn: &'static str, blinka: bool, f: &dyn Fn(&mut Uttryck)| { let mut x = u(namn); f(&mut x); Nyckel { t, over, namn, x, blinka } };
+    let k = [
+        n(r("11"), 0., "lugn", true, &|_| {}),
+        // ropet: filmen lyfter redan nosen (h.upp, 72,4–73,4); uttryckets egen nick och hals lagt ovanpå tog ögonen över huvudet
+        n(72.45, 0.25, "ropar", true, &|x| { x.nick = 0.; x.hals = 0.; }),
+        n(73.45, 0.35, "lugn", true, &|x| { x.le = 0.6; x.svans = 0.; }),
+        n(74.35, 0.14, "lugn", false, &|x| { x.stor = 1.22; x.bryn = 0.8; x.bryn_hojd = 0.8; x.le = 0.2; x.sned = 0.; x.svans = 0.; x.tryck = -0.03; x.nick = -0.04; }),
+        n(74.95, 0.55, "lyssnar", true, &|x| { x.luta = 0.28; x.nick = -0.08; x.svans = 0.; }),
+        n(75.6, 0.5, "lyssnar", true, &|x| { x.le = 1.0; x.sned = 0.25; x.stor = 1.12; x.luta = 0.18; x.svans = 0.06; x.svans_takt = 1.; }),
+        n(76.25, 0.4, "glad-hopp", true, &|x| { *x = u("glad"); x.mun = 0.55; x.kind = 0.6; x.nick = -0.18; x.svans = 0.32; x.svans_takt = 2.6; x.svans_lyft = 0.3; }),
+    ];
+    Some(uttryck::spela(&k, t))
+}
+
 fn rot(x: f64, y: f64, z: f64) -> Quat { Quat::from_rotation_y(y as f32) * Quat::from_rotation_x(x as f32) * Quat::from_rotation_z(z as f32) }
 fn vinkel_runt(a: f64) -> f64 { (a + PI).rem_euclid(TAU) - PI }
 /// radens start och längd (s)
@@ -1018,7 +1059,10 @@ impl Prov {
         }
         self.figurer.iter().enumerate().map(|(i, f)| {
             let sp = f.spec;
-            let h = self.hand(i, t);
+            let mut h = self.hand(i, t);
+            // uttrycken ur tabellen styr ansiktet och lägger till i kroppen (än så länge rad 11)
+            let utt = if i == DINO { rad11(t) } else { None };
+            if let Some(x) = &utt { h.nick += x.nick; h.lut += x.luta; h.upp -= x.hals; h.svans += x.svans - 0.05; }
             let fas = i as f64 * 1.7;
             let gar = if h.hopp > 0.003 { 0. } else { f.vag.gar(t) };
             let pos = f.vag.pos(t);
@@ -1047,12 +1091,12 @@ impl Prov {
                 let Some(&id) = f.ben.get(*namn) else { continue };
                 let y = (rel * h.titt.min(1.) + svaj + h.skak * (TAU * 2.0 * t).sin()) * w;
                 let x = -h.upp * w * 1.6 + if k + 1 == nn { h.nick } else { 0. };
-                sc[id].rotation = sc[id].rotation * rot(x, y, h.lut * w);
+                sc[id].rotation = sc[id].rotation * rot_inom(i == DINO, namn, x, y, h.lut * w);
             }
             for (k, namn) in SVANS.iter().enumerate() {
                 if let Some(&id) = f.ben.get(*namn) {
                     let y = (1. - gar) * (0.05 + 0.03 * h.titt + h.svans) * (TAU * t / 2.6 - 0.7 * k as f64 + fas).sin() + h.vifta * (TAU * t / 0.8 - 0.9 * k as f64).sin();
-                    sc[id].rotation = sc[id].rotation * rot(0., y, 0.);
+                    sc[id].rotation = sc[id].rotation * rot_inom(i == DINO, namn, 0., y, 0.);
                 }
             }
             // vinkar med bortre framtassen (hjälten)
@@ -1072,7 +1116,10 @@ impl Prov {
                 let bar = hud.iter().map(|p| self.sten_hojd(p.x, p.z, t) - (p.y - lagst)).fold(0f32, f32::max);
                 sc[f.rot].position.y += bar + h.hopp as f32 - lagst;
             }
-            Min { oppen: blink(t, i), stor: 1. + h.stor, glad: kl(h.glad), mun: 0.12 + h.mun, smal: 0., ledsen: h.ledsen }
+            match utt {
+                Some(x) => Min { oppen: blink(t, i).min(x.oppen), stor: x.stor + h.stor, glad: kl(x.glad), mun: (0.07 + x.mun).min(1.), smal: x.smal, ledsen: x.ledsen },
+                None => Min { oppen: blink(t, i), stor: 1. + h.stor, glad: kl(h.glad), mun: 0.12 + h.mun, smal: 0., ledsen: h.ledsen },
+            }
         }).collect()
     }
 
