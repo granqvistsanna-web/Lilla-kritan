@@ -1,0 +1,34 @@
+{
+ "forald": {
+  "vinge_vf": "kropp",
+  "vinge_vf_adror": "vinge_vf",
+  "vinge_hf": "kropp",
+  "vinge_hf_adror": "vinge_hf",
+  "vinge_vb": "kropp",
+  "vinge_vb_adror": "vinge_vb",
+  "vinge_hb": "kropp",
+  "vinge_hb_adror": "vinge_hb"
+ },
+ "vridpunkter": {
+  "vinge_vf": [
+   -0.03,
+   -0.118,
+   0.052
+  ],
+  "vinge_hf": [
+   0.03,
+   -0.118,
+   0.052
+  ],
+  "vinge_vb": [
+   -0.03,
+   -0.072,
+   0.052
+  ],
+  "vinge_hb": [
+   0.03,
+   -0.072,
+   0.052
+  ]
+ }
+}
