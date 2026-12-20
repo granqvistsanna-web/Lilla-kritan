@@ -1,14 +1,6 @@
 {
- "at": 1797753297,
+ "at": 1797753302,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/da1-dino/prov-rigg",
-   "vad": "förhandsvisning",
-   "koad": 1797750959,
-   "start": 1797750959,
-   "slut": 1797750965,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/da1-dino/prov-rigg",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "produktion/meshy-prov/da1-dino/prov-rigg",
    "vad": "förhandsvisning",
    "koad": 1797753295,
-   "start": 1797753295
+   "start": 1797753295,
+   "slut": 1797753301,
+   "kod": 0
   }
  ]
 }
