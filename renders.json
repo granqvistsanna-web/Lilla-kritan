@@ -1,14 +1,6 @@
 {
- "at": 1797775716,
+ "at": 1797775720,
  "jobb": [
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-5/../../../target-rust/release/var-ar-mamma101-u5",
-   "vad": "render",
-   "koad": 1797772272,
-   "start": 1797772272,
-   "slut": 1797772287,
-   "kod": 0
-  },
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/../../../target-rust/release/var-ar-mamma101-u5",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-5/scenprov.sh",
    "vad": "render",
    "koad": 1797775714,
-   "start": 1797775714
+   "start": 1797775714,
+   "slut": 1797775719,
+   "kod": 0
   }
  ]
 }
