@@ -1,14 +1,6 @@
 {
- "at": 1797771857,
+ "at": 1797771872,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797771605,
-   "start": 1797771605,
-   "slut": 1797771618,
-   "kod": 0
-  },
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/../../../target-rust/release/var-ar-mamma101-u5",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797771855,
-   "start": 1797771855
+   "start": 1797771855,
+   "slut": 1797771872,
+   "kod": 0
   }
  ]
 }
