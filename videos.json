@@ -18909,11 +18909,11 @@
   "name": "101 Var är mamma? (utkast 5)"
  },
  "103": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/103-1221-0034.mp4",
-  "duration": 193.0,
-  "rendered": "2026-12-21 00:34 (första renderingen av scenen, djuren rör sig)",
-  "file": "avsnitt/103-vad-gor-djuren-i-boken/scener/boken/boken.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/103-1221-0052.mp4",
+  "duration": 195.8,
+  "rendered": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)",
+  "file": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103.mp4",
   "status": "granska",
-  "name": "Vad gör djuren? – scenen i fframes (grind 6)"
+  "name": "Vad gör djuren? – hela avsnittet"
  }
 }
