@@ -1,5 +1,5 @@
 {
- "at": 1797767380,
+ "at": 1797767430,
  "jobb": [
   {
    "text": "produktion/three-rum/da4-stilprov",
@@ -120,6 +120,11 @@
    "start": 1797767368,
    "slut": 1797767379,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/101-var-ar-mamma/utkast-5/bygg-utkast5.sh",
+   "vad": "render",
+   "koad": 1797767429
   }
  ]
 }
