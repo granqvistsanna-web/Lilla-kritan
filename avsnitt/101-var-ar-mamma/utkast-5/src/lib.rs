@@ -17,6 +17,7 @@ use kritan::kritan_ritar as kr;
 include!("delat.rs");
 include!("rader.rs");
 include!("utseende.rs");
+include!("lager.rs");
 
 pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
@@ -481,7 +482,7 @@ fn vagar() -> [Vag; 5] {
     let (mz, mz2) = if pa("STALL") { (2.3, 2.9 + TRAD_FLYTT) } else { (0.5, 2.9) };
     // KANT: hjälten går in tidigare och är helt i bild vid 14 s
     let (d0, d1) = if pa("KANT") { ((3.5, -10.), 12.5) } else { ((5.0, -13.), 16.0) };
-    [
+    let mut v = [
         // mamman leder familjen över ängen, tar några tunga steg (06b), går till kottepalmen, går vidare mot berget (08)
         // manus 3: in under titeln (utom bild), stannar i 03; till kottepalmen i 06; går vidare mot berget i 08
         Vag::ny(&[(9.5, 4.0, -9.5), (19.6, 3.8, mz), (r("06") + 0.1, 3.8, mz), (r("06") + 2.4, 3.6, mz2), (r("08") + 0.3, 3.6, mz2), (r("08") + 11.5, 3.9, 17.), (r("10") - 0.05, 3.9, 17.), (r("10"), 3.9, 60.)]),
@@ -503,7 +504,9 @@ fn vagar() -> [Vag; 5] {
         Vag::ny(&[(10.0, 0.8, -11.5), (21.0, 0.8, -1.0), (r("06b") + 0.8, 0.8, -1.0), (r("06b") + 2.8, 1.5, 1.6), (r("08") + 0.7, 1.5, 1.6), (r("08") + 11.5, 1.6, 11.), (r("10") - 0.05, 1.6, 11.), (r("10"), 1.6, 60.)]),
         // det gula syskonet
         Vag::ny(&[(10.0, 1.6, -10.), (21.0, 1.6, -2.8), (r("06b") + 0.95, 1.6, -2.8), (r("06b") + 3.0, 2.3, 0.4), (r("08") + 0.5, 2.3, 0.4), (r("08") + 11.5, 2.4, 10.), (r("10") - 0.05, 2.4, 10.), (r("10"), 2.4, 60.)]),
-    ]
+    ];
+    till_busken(&mut v);
+    v
 }
 
 impl Prov {
@@ -1077,9 +1080,9 @@ impl Prov {
                 // manus 3: 03–03b tittar på oss, glad; 05 äter lågt; 06 sträcker halsen upp i trädet och tuggar; 06b ropar på barnen
                 h.titt = fo(t, r("03") + 0.2, r("04") - 0.3, 0.6) + 0.5 * fo(t, r("06b") + 1.6, r("07"), 0.5);
                 if (r("06b")..r("06b") + 1.4).contains(&t) { h.mal = Some(self.huvud(BLA, t)); }
-                h.upp = -0.3 * fo(t, r("05") + 0.3, r("06") - 0.2, 0.5) + 0.5 * fo(t, r("06") + 2.4, r("06b") - 0.1, 0.9) + 0.3 * fo(t, r("06b") + 0.1, r("06b") + 1.3, 0.25);
+                h.upp = -0.3 * mamma_ater_05() * fo(t, r("05") + 0.3, r("06") - 0.2, 0.5) + 0.5 * fo(t, r("06") + 2.4, r("06b") - 0.1, 0.9) + 0.3 * fo(t, r("06b") + 0.1, r("06b") + 1.3, 0.25);
                 h.glad = fo(t, r("03") + 0.5, r("04"), 0.4) + 0.7 * fo(t, r("06") + 2.6, r("06b"), 0.5) + fo(t, r("06b") + 2.0, r("07") + 1.0, 0.5);
-                h.mun = tugg(t, r("05") + 0.6, r("06") - 0.3) + tugg(t, r("06") + 2.9, r("06b") - 0.3) + 0.55 * bump(t, r("06b") + 0.3, 1.0);
+                h.mun = mamma_ater_05() * tugg(t, r("05") + 0.6, r("06") - 0.3) + tugg(t, r("06") + 2.9, r("06b") - 0.3) + 0.55 * bump(t, r("06b") + 0.3, 1.0);
                 h.svans = 0.22 * fo(t, r("06b") + 2.2, r("07") + 1.0, 0.5);
             }
             DINO => {
@@ -1091,8 +1094,8 @@ impl Prov {
                 h.mal = if tr.is_some() { tr } else if (r("06b")..r("07")).contains(&t) { Some(self.huvud(MAMMA, t)) } else { None };
                 h.vink = fo(t, r("04") + 0.3, r("05") - 1.0, 0.5) + fo(t, r("09") + 0.1, r("09") + 2.9, 0.5);
                 h.glad = fo(t, r("04") + 0.2, r("05") - 0.2, 0.3) + fo(t, r("05") + 0.5, r("06"), 0.4) + fo(t, r("08") + 0.6, r("08") + 6.0, 0.3) + fo(t, r("09"), r("10") - 0.3, 0.3);
-                h.upp = -0.3 * fo(t, r("05") + 0.3, r("06") - 0.2, 0.5) + 0.15 * fo(t, r("09") + 0.4, r("10") - 0.2, 0.6);
-                h.mun = 0.35 * bump(t, r("04") + 0.1, 0.6) + tugg(t, r("05") + 0.6, r("06") - 0.3) + 0.35 * bump(t, r("08") + 3.2, 0.8) + 0.2 * h.glad;
+                h.upp = -0.3 * fo(t, r("05") + 0.3 + busk_fordrojning(), r("06") - 0.2, 0.5) + 0.15 * fo(t, r("09") + 0.4, r("10") - 0.2, 0.6);
+                h.mun = 0.35 * bump(t, r("04") + 0.1, 0.6) + tugg(t, r("05") + 0.6 + busk_fordrojning(), r("06") - 0.3) + 0.35 * bump(t, r("08") + 3.2, 0.8) + 0.2 * h.glad;
                 h.stor = 0.2 * fo(t, r("07") + 0.3, r("08") + 0.4, 0.4);
                 h.hopp = hopp(t, r("08") + 0.72, 0.18) + hopp(t, r("08") + 1.57, 0.18);
                 if t >= r("10") - 0.5 {
@@ -1148,9 +1151,9 @@ impl Prov {
                 let s = if i == BLA { 0. } else { 0.12 };
                 // manus 3: 03b tittar upp på rad; 05 äter lågt; 06b skuttar till mamma när hon ropar
                 h.titt = 0.7 * fo(t, r("03b") + 0.3 + s, r("04"), 0.5);
-                h.upp = 0.28 * fo(t, r("03b") + 0.3 + s, r("04"), 0.5) - 0.3 * fo(t, r("05") + 0.3, r("06") - 0.2, 0.5);
+                h.upp = 0.28 * fo(t, r("03b") + 0.3 + s, r("04"), 0.5) - 0.3 * fo(t, r("05") + 0.3 + busk_fordrojning(), r("06") - 0.2, 0.5);
                 h.glad = fo(t, r("03b") + 0.4, r("04") + 0.5, 0.4) + fo(t, r("06b") + 0.5, r("07"), 0.3);
-                h.mun = 0.3 * h.glad + tugg(t, r("05") + 0.6 + s, r("06") - 0.3);
+                h.mun = 0.3 * h.glad + tugg(t, r("05") + 0.6 + s + busk_fordrojning(), r("06") - 0.3);
                 h.hopp = hopp(t, r("06b") + 0.6 + s, 0.12);
                 // hos mamma (06b–08) leker de tills de går vidare med henne
                 lek(&mut h, t, i == BLA, self.huvud(if i == BLA { GUL } else { BLA }, t), &[(r("06b") + 3.5, r("08") - 0.1)]);
@@ -1604,7 +1607,9 @@ impl Video for Prov {
                 <path d={format!("M-480 {hz} L-480 {} C0 {} 400 {} 800 {} S1700 {} 2000 {} S2400 {} 2400 {} L2400 {hz} Z", hz - 30., hz - 55., hz - 20., hz - 40., hz - 15., hz - 45., hz - 20., hz - 30.)} fill="#A9D392" />
                 <rect x="-480" y={hz} width="2880" height={1350. - hz} fill="url(#enkel-mark)" />
             </g>)
-        } else { fframes::svgr!(<image href={ang.href()} x="-480" y="-270" width="2880" height="1620" />) };
+        } else if lager_pa() { Svgr::empty() } else { fframes::svgr!(<image href={ang.href()} x="-480" y="-270" width="2880" height="1620" />) };
+        // LAGER=1: ängen i djuplager (lager.rs)
+        let lagren = if lager_pa() { lager_bg(ctx, &cam, kam_d, &bm_, t) } else { Svgr::empty() };
         // utseendeprovet: lagren i ängens bild och kring figurerna (se utseende.rs)
         let berg = if pa("BERG") {
             let bas = ctx.get_image("berg.png").map(|b| fframes::svgr!(<image href={b.href()} x={BERG_RUTA[0]} y={BERG_RUTA[1]} width={BERG_RUTA[2]} height={BERG_RUTA[3]} />));
@@ -1661,6 +1666,8 @@ impl Video for Prov {
                 </filter>
             </defs>
             <rect width="1920" height="1080" fill={PAPPER} />
+            {lagren}
+            {if lager_pa() && t < r("10") { buskar_svg(ctx, &cam, &[(vec3(BUSKE.0, 0., BUSKE.1), BUSKE.2, 0.)]) } else { Svgr::empty() }}
             <g transform={bm_}>{bg_bild}{luften}{berg}{mark}{blom}{titel}{i_bild}</g>
             <g style="mix-blend-mode:multiply">{skuggor}</g>
             {glod}
@@ -1676,6 +1683,7 @@ impl Video for Prov {
                 {disig}
             </g></g></g>
             {troll}
+            {if lager_pa() { forgrund(t, kam_d, self.kam_pos(t).y) } else { Svgr::empty() }}
             {vinj}
             {over}
             {ring}
