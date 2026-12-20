@@ -1,14 +1,6 @@
 {
- "at": 1797802516,
+ "at": 1797802571,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/kanin/kanin3-film.mjs",
-   "vad": "render",
-   "koad": 1797797825,
-   "start": 1797797825,
-   "slut": 1797797833,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "förhandsvisning",
    "koad": 1797802514,
-   "start": 1797802514
+   "start": 1797802514,
+   "slut": 1797802570,
+   "kod": 0
   }
  ]
 }
