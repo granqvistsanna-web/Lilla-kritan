@@ -263,6 +263,8 @@ pub struct Prov {
     /// filmbiten som renderas (FRAN/TILL i miljön, s)
     fran: f64,
     till: f64,
+    /// ängens bild i media/ (BAKGRUND i miljön för att prova andra)
+    bakgrund: String,
 }
 
 /// figurens röda ton i ID-bilden (9 band; 0 och 8 = bakgrunden, som blir vit)
@@ -284,15 +286,15 @@ fn bas_punkt(px: f64, py: f64) -> Vec3 { Vec3::from(KAM_POS) + bas_riktning(px, 
 fn vagar() -> [Vag; 5] {
     [
         // mamman leder familjen över ängen, tar några tunga steg (06b), går till kottepalmen, går vidare mot berget (08)
-        Vag::ny(&[(4.0, 4.0, -9.5), (14.0, 3.8, 0.5), (r("06b") + 0.1, 3.8, 0.5), (r("06b") + 3.1, 3.6, 2.9), (r("08") + 0.3, 3.6, 2.9), (r("08") + 11.5, 18., 4.4)]),
+        Vag::ny(&[(4.0, 4.0, -9.5), (14.0, 3.8, 0.5), (r("06b") + 0.1, 3.8, 0.5), (r("06b") + 3.1, 3.6, 2.9), (r("08") + 0.3, 3.6, 2.9), (r("08") + 11.5, 3.9, 17.)]),
         // triceratopsen kommer först i rad 18
         Vag::ny(&[(0.0, 6.0, -40.)]),
         // dinon sist i familjen, stannar; skuttar efter trollsländan (08)
         Vag::ny(&[(5.0, 0.0, -13.), (16.0, 0.0, -5.2), (59.0, 0.0, -5.2), (59.55, 0.0, -4.6), (59.85, 0.0, -4.6), (60.4, 0.0, -4.0)]),
         // det blå syskonet, går med mamman (08)
-        Vag::ny(&[(4.5, 0.8, -11.5), (15.5, 0.8, -1.0), (r("08") + 0.7, 0.8, -1.0), (r("08") + 11.5, 16., 4.6)]),
+        Vag::ny(&[(4.5, 0.8, -11.5), (15.5, 0.8, -1.0), (r("08") + 0.7, 0.8, -1.0), (r("08") + 11.5, 1.2, 11.)]),
         // det gula syskonet
-        Vag::ny(&[(4.5, 1.6, -10.), (15.5, 1.6, -2.8), (r("08") + 0.5, 1.6, -2.8), (r("08") + 11.5, 17., 3.2)]),
+        Vag::ny(&[(4.5, 1.6, -10.), (15.5, 1.6, -2.8), (r("08") + 0.5, 1.6, -2.8), (r("08") + 11.5, 2.0, 10.)]),
     ]
 }
 
@@ -478,7 +480,10 @@ impl Prov {
         let tid = |k: &str| std::env::var(k).ok().and_then(|v| v.parse::<f64>().ok());
         let mut p = Prov { farg, mask, smask, id, figurer, skal: skal_far, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear),
             renderer_id: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).antialias(false), dolda, ormar, vyer: vec![],
-            fran: tid("FRAN").unwrap_or(0.), till: tid("TILL").unwrap_or(SCENLANGD) };
+            fran: tid("FRAN").unwrap_or(0.), till: tid("TILL").unwrap_or(SCENLANGD), bakgrund: std::env::var("BAKGRUND").unwrap_or("gras-1-bred.jpg".into()) };
+        // gräset är målat i bakgrunden (gras-1, Sanna 20/12: "can we create a bg with high grass built in to it", "Use 1"):
+        // 3D-ormbunkarna är avstängda; ORMAR=1 tar fram dem (behövs nära dinon i rad 15–16, där gräset ska skymma)
+        if std::env::var("ORMAR").as_deref() != Ok("1") { for &(o, _) in &p.ormar { for sc in [&mut p.farg, &mut p.mask, &mut p.smask, &mut p.id] { sc[o].visible = false; } } }
         p.vyer = p.vyer();
         p
     }
@@ -818,7 +823,7 @@ impl Video for Prov {
             }
         }
         let fro = (t * 6.).floor() as i64 % 97 + 1;
-        let Some(ang) = ctx.get_image("ang-bred.jpg") else { return Svgr::empty() };
+        let Some(ang) = ctx.get_image(&self.bakgrund) else { return Svgr::empty() };
         let bm_ = bild_matris(&cam, kam_d);
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
             <defs>
