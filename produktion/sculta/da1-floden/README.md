@@ -11,6 +11,7 @@ Sakerna till avsnitt 3 *Över floden* (sköldpaddan): fem stenar över vattnet d
   - `smasten0`–`smasten4`: småsten på banken.
 - **Form:** organiska stenar, loft med oregelbunden kontur och platt topp. Lila-grå som `da1-sten`, fem lite olika toner.
 - **Textur:** `tex/sten.png` (ljushet 176–255) ur Flow-bilden `tex/flow-sten-original.jpg` (huvudsessionens `da1-texturer` scen 3), gjord med `../da1-kottepalm/tex/ljushet.py`. Sanden har kritkornet.
-- **Vattnet** görs i koden i filmen; förhandsvisningen har en turkos yta (`?vatten=`).
+- **Sand och vatten ur Flow** (Sanna 20/12: *"the river needs some good flow bases for beach to look more real. maybe a motion test"*): `tex/sand.png` (ljushet, ur `tex/flow-sand-original.jpg`, Flow `da1-texturer-flod` scen 3 v2) läggs **uppifrån i världens x/z** (1,2 rutor per 4 m), inte med UV, annars syns skarvarna mellan UV-bitarna. `tex/vatten.jpg` (färg, ur `tex/flow-vatten-original.jpg`, scen 2 v2) är vattenytan och flyter med texturen åt sidan.
+- **Vattnet** görs i koden i filmen. Rörelseprovet `floden-rorelse.mp4` (8 s, 960×540, 30 fps): vattnet flyter 0,3 m/s, två vita ringar per sten i vattnet som växer och tonar bort (2,2 s), sköldpaddan guppar, kameran skjuts sakta in. Förhandsvisningen: `?vatten=x0,x1,z0,z1&vattentex=…&fart=0.3&langd=8&kam2=…`.
 - **Bygga:** `python3 bygg.py && npx -y sculta-3d eval --strict --scene --out floden.glb --render floden.png --view quad floden.sculta`
 - **Stillbild:** `floden-scen.jpg`, med `../da1-scen/` (dinon och sköldpaddan för storleken).

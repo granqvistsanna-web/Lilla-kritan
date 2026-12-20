@@ -29,7 +29,8 @@ L.append('stam = loft([%s]) | deform("curve", path=bezier(%s), axis=z) | %s | un
 tx, ty, tz = mitt(1.0)
 # bladen: tre kransar, mörkast nederst. Varje blad: längd, lyft, hur mycket spetsen hänger, egen vridning och lutning
 toner = {"mork": (0.33, 0.60, 0.47), "mellan": (0.42, 0.70, 0.52), "ljus": (0.56, 0.79, 0.56)}
-kransar = [(8, 0.55, 2.2, -0.75, 2.6, 0.33, "mork", 0.0),
+kransar = [(8, 0.15, 0.75, -0.35, 0.9, 0.3, "mork", 0.3),   # krage: korta blad runt kronans bas, så att kotten och stammens topp inte lyser igenom (Sanna: "more green at base")
+           (8, 0.55, 2.2, -0.75, 2.6, 0.33, "mork", 0.0),
            (7, 0.9, 1.7, 0.0, 2.2, 0.30, "mellan", 0.5),
            (4, 1.0, 0.65, 0.9, 1.25, 0.22, "ljus", 0.25)]
 k = 0
@@ -47,7 +48,7 @@ for n, lyft, ut, slut, lang, bred, ton, fas in kransar:
         L.append('blad%d = loft([%s]) | deform("curve", path=bezier(%s), axis=z) | rot(0,0,%.1f) | move(%.3f,%.3f,%.3f) | mat("blad_%s", color=%s, roughness=1) | unwrap()'
                  % (k, sek, [tuple(round(v, 3) for v in p) for p in b], a, tx, ty, tz - 0.06, ton, toner[ton]))
         k += 1
-L.append('kotte = sphere(0.24, segs=32) | scale(1,0.92,1.35) | rot(0,8,0) | move(%.3f,%.3f,%.3f) | mat("kotte", color=(0.93,0.68,0.36), roughness=1) | unwrap()' % (tx + 0.02, ty, tz + 0.18))
+L.append('kotte = sphere(0.2, segs=32) | scale(1,0.92,1.3) | rot(0,8,0) | move(%.3f,%.3f,%.3f) | mat("kotte", color=(0.80,0.70,0.36), roughness=1) | unwrap()' % (tx + 0.02, ty, tz + 0.18))
 # fruktklasar (Sanna: "hanging exotic prehistoric fruit like klasar av red fruits"): tre klasar röda runda frukter under kronan,
 # var och en på en kort stjälk ut från stammens topp. Stjälken och klasen är egna delar (klase0, klase0_stjalk …), så att de kan gunga.
 toner_frukt = [(0.86, 0.30, 0.28), (0.80, 0.24, 0.26), (0.92, 0.40, 0.32)]

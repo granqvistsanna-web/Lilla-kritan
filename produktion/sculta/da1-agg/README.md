@@ -1,0 +1,8 @@
+# DA-1 ägget
+
+Dinoägget (boet i avsnitt 8, och där det behövs under säsongen).
+
+- **Form:** rund äggform, 0,45 m högt (dinon är 1,0), krämvitt med nio lila prickar i hjältens lila (`#B389C9`).
+- **Delar:** `agg`, `prickar` (egen del, så att prickarnas färg kan bytas).
+- **Bygga:** `python3 bygg.py && npx -y sculta-3d eval --strict --scene --out agg.glb --render agg.png --view quad agg.sculta`
+- **Stillbild:** `../da1-barrtrad/trad-scen.jpg`.

@@ -40,15 +40,16 @@ const texFor = namn => Object.entries(TEX).find(([n]) => namn.startsWith(n))?.[1
 const SOL = new THREE.Vector3(-2.4, 2.6, -2.2).normalize();
 
 // färg × korn × toonband: ljus = 0,3 + 2,4·n·l/π, fyra band (lib.rs #toon: R .8 .9 1 1, G .76 .865 .985 .985, B .86 .91 .95 .95)
-const toon = (c, [kt, rep]) => new THREE.ShaderMaterial({
-  uniforms: { c: { value: new THREE.Color(c) }, korn: { value: kt }, rep: { value: rep }, sol: { value: SOL } },
-  vertexShader: `varying vec3 n; varying vec2 vuv; void main(){ n = normalize(mat3(modelMatrix) * normal); vuv = uv;
+// plan = 1: texturen läggs uppifrån i världens x/z (rep rutor per 4 m), utan UV-skarvar (sanden på flodbanken)
+const toon = (c, [kt, rep], plan = 0) => new THREE.ShaderMaterial({
+  uniforms: { c: { value: new THREE.Color(c) }, korn: { value: kt }, rep: { value: rep }, plan: { value: plan }, sol: { value: SOL } },
+  vertexShader: `varying vec3 n; varying vec2 vuv; varying vec3 vw; void main(){ n = normalize(mat3(modelMatrix) * normal); vuv = uv; vw = (modelMatrix * vec4(position, 1.)).xyz;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-  fragmentShader: `uniform vec3 c; uniform sampler2D korn; uniform float rep; uniform vec3 sol; varying vec3 n; varying vec2 vuv;
+  fragmentShader: `uniform vec3 c; uniform sampler2D korn; uniform float rep; uniform float plan; uniform vec3 sol; varying vec3 n; varying vec2 vuv; varying vec3 vw;
     void main(){ float l = clamp(0.3 + 2.4 * max(dot(normalize(n), sol), 0.) / 3.14159, 0., 1.);
       float b = min(floor(l * 4.), 3.);
       vec3 t = b < 1. ? vec3(.8,.76,.86) : b < 2. ? vec3(.9,.865,.91) : vec3(1.,.985,.95);
-      vec3 k = texture2D(korn, vuv * rep).rgb;
+      vec3 k = texture2D(korn, plan > 0.5 ? vw.xz * rep / 4. : vuv * rep).rgb;
       gl_FragColor = vec4(c * k * t, 1.);
 #include <colorspace_fragment>
 }` });
@@ -63,6 +64,11 @@ const pol = new THREE.CanvasTexture((() => { const cv = Object.assign(document.c
   const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(62,122,92,.5)'); r.addColorStop(.6, 'rgba(62,122,92,.26)'); r.addColorStop(1, 'rgba(62,122,92,0)');
   g.fillStyle = r; g.fillRect(0, 0, 128, 128); return cv; })());
 
+// rörelseprov (?langd=8): vattnet flyter (?vattentex=bild, 4 m per ruta, ?fart=m/s), ringar runt stenarna i vattnet, sköldpaddan guppar, kameran skjuts sakta in (?kam2=…)
+const LANGD = +(Q.get('langd') ?? 1), FART = +(Q.get('fart') ?? 0.25), KAM2 = Q.get('kam2')?.split(',').map(Number);
+const V = Q.get('vatten')?.split(',').map(Number);
+let vtex = null; const ringar = [], gupp = [];
+if (Q.get('vattentex')) { vtex = await tl.loadAsync(Q.get('vattentex')); vtex.wrapS = vtex.wrapT = THREE.RepeatWrapping; vtex.colorSpace = THREE.SRGBColorSpace; }
 const gl = new GLTFLoader();
 for (const s of SAKER) {
   const g = (await gl.loadAsync('../' + s.g)).scene;
@@ -72,7 +78,7 @@ for (const s of SAKER) {
   g.traverse(o => { if (o.isMesh && o.visible) m.push(o); });
   // figur (glb under meshy-prov/): egen textur, olyst, ingen skuggpöl-skillnad
   if (s.g.includes('meshy-prov')) { for (const o of m) { o.material = new THREE.MeshBasicMaterial({ map: o.material.map, color: o.material.map ? 0xffffff : o.material.color }); o.frustumCulled = false; } }
-  else for (const o of m) { const c = o.material.color; o.material = toon(c, texFor(o.material.name));
+  else for (const o of m) { const c = o.material.color; o.material = toon(c, texFor(o.material.name), o.material.name.startsWith('sand') ? 1 : 0);
     const sk = new THREE.Mesh(o.geometry, skal(c)); sk.scale.setScalar(1); o.add(sk); }
   scene.add(g);
   g.updateMatrixWorld(true);
@@ -81,14 +87,25 @@ for (const s of SAKER) {
   const p = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: pol, transparent: true, depthWrite: false }));
   p.rotation.x = -Math.PI / 2; p.position.set(s.x, s.y + 0.005, s.z); p.scale.set(Math.max(sz.x, 0.6) * 1.1, Math.max(sz.z, 0.6) * 0.9, 1); p.renderOrder = -1;
   scene.add(p);
+  if (s.g.includes('skoldpadda')) gupp.push([g, g.position.y]);
+  if (V && s.y === 0 && s.del && /^(kliv|lagom|for_stor)/.test(s.del)) for (let k = 0; k < 2; k++) {
+    const rm = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 48), new THREE.MeshBasicMaterial({ color: 0xF2FBF8, transparent: true, depthWrite: false }));
+    rm.rotation.x = -Math.PI / 2; rm.position.set(s.x, 0.012, s.z); rm.userData = { r0: Math.max(sz.x, sz.z) * 0.5, fas: k * 1.1 + s.x }; scene.add(rm); ringar.push(rm); }
 }
-const V = Q.get('vatten')?.split(',').map(Number);
-if (V) { const w = new THREE.Mesh(new THREE.PlaneGeometry(V[1] - V[0], V[3] - V[2]), new THREE.MeshBasicMaterial({ color: 0x7CCBC8 }));
+if (V) { if (vtex) vtex.repeat.set((V[1] - V[0]) / 4, (V[3] - V[2]) / 4);
+  const w = new THREE.Mesh(new THREE.PlaneGeometry(V[1] - V[0], V[3] - V[2]), new THREE.MeshBasicMaterial(vtex ? { map: vtex } : { color: 0x7CCBC8 }));
   w.rotation.x = -Math.PI / 2; w.position.set((V[0] + V[1]) / 2, 0, (V[2] + V[3]) / 2); scene.add(w);
   for (const zz of [V[2], V[3]]) { const l = new THREE.Mesh(new THREE.PlaneGeometry(V[1] - V[0], 0.06), new THREE.MeshBasicMaterial({ color: 0xE8F6F2 })); l.rotation.x = -Math.PI / 2; l.position.set((V[0] + V[1]) / 2, 0.004, zz); }
 }
-window.DURATION = 1; window.LJUD = [];
-window.seek = async () => renderer.render(scene, cam);
+window.DURATION = LANGD; window.LJUD = [];
+const K0 = new THREE.Vector3(KAM[0], KAM[1], KAM[2]), M0 = new THREE.Vector3(KAM[3], KAM[4], KAM[5]);
+window.seek = async t => {
+  if (vtex) vtex.offset.x = -t * FART / 4;
+  for (const rm of ringar) { const f = ((t + rm.userData.fas) / 2.2) % 1; rm.scale.setScalar(rm.userData.r0 * (1.02 + 0.5 * f)); rm.material.opacity = 0.75 * (1 - f) * Math.min(1, f * 6); }
+  for (const [g, y0] of gupp) { g.position.y = y0 + 0.025 * Math.sin(t * 2.2); g.rotation.z = 0.02 * Math.sin(t * 1.6); }
+  if (KAM2) { const k = t / LANGD, e = k * k * (3 - 2 * k);
+    cam.position.lerpVectors(K0, new THREE.Vector3(KAM2[0], KAM2[1], KAM2[2]), e); cam.lookAt(M0.clone().lerp(new THREE.Vector3(KAM2[3], KAM2[4], KAM2[5]), e)); }
+  renderer.render(scene, cam); };
 window.ready = Promise.resolve(true);
 </script>
 </body>

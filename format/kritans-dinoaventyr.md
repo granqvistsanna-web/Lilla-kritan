@@ -137,6 +137,11 @@ Samma papper, vita kanter, djup och neutrala dagsljus som `kritans-musik.md`. In
 
 - **Parallax och skärpedjup:** lagren glider olika fort, förgrunden och fjärran är mjukt oskarpa (`fokus()`), skärpan ligger på den som känner något.
 - **Saker i 3D:** det barnet ska titta på och räkna är riktiga 3D-saker ur Sculta (stenarna, bären, ägget, formbitarna), i samma målade stil som trä-leksakerna. Figurerna är platta kort.
+  - **Byggda i Sculta** (`produktion/sculta/da1-*/`, 2D-utseendet ur 101: olyst färg × textur, toonband, konturskal; stillbilder med `produktion/sculta/da1-scen/`, Sanna 20/12):
+    - `da1-kottepalm`: kottepalmen, organisk lutande stam 3,3 m, breda blad, krage, tre klasar röda frukter, prickig stam; Flow-texturer på blad och frukt (*godkänd*).
+    - `da1-floden`: avsnitt 3, fyra kliv-stenar + `lagom`, `for_liten`, `for_stor`, flodbank i sand, småsten; sten, sand och vatten ur Flow, rörelseprov med flytande vatten (*godkänd*).
+    - `da1-barrtrad`: barrträd med fyra hängande våningar, ca 7 m. `da1-ginkgo`: ginkgo med puffkrona och solfjäderfrans, ca 6,5 m. `da1-agg`: ägget, 0,45 m, lila prickar (*godkända*).
+    - **Grottan** är en del av Stenporten (avsnitt 4), inte en egen plats (Sanna 20/12).
 - **Platt blir 3D:** dagens märke ritas platt av kritan, växer, vänder sig som ett kort och är en 3D-sak när det landar på kartan (`till3d()` i 081).
 - **Vattnet:** vattenfallet, ringar, stänk. Långa stora kurvor, inga små vågor.
 - **Landet rullar** när dinon går (082): marken lika fort som stegen, kullarna långsammare, berget nästan still. Fötterna glider aldrig.
