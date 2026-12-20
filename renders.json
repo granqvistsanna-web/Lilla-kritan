@@ -1,14 +1,6 @@
 {
- "at": 1797764578,
+ "at": 1797764579,
  "jobb": [
-  {
-   "text": "bygg.mjs",
-   "vad": "kort bit",
-   "koad": 1797764272,
-   "start": 1797764272,
-   "slut": 1797764274,
-   "kod": 0
-  },
   {
    "text": "bygg.mjs",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/three-rum/da4-stilprov",
    "vad": "render",
    "koad": 1797764576,
-   "start": 1797764576
+   "start": 1797764576,
+   "slut": 1797764578,
+   "kod": 0
   }
  ]
 }
