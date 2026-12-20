@@ -1,5 +1,5 @@
 {
- "at": 1797762900,
+ "at": 1797762902,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,7 +124,8 @@
   {
    "text": "stillbilder.sh",
    "vad": "render",
-   "koad": 1797762900
+   "koad": 1797762900,
+   "start": 1797762900
   }
  ]
 }
