@@ -1,14 +1,6 @@
 {
- "at": 1797766109,
+ "at": 1797766111,
  "jobb": [
-  {
-   "text": "produktion/three-rum/da4-stilprov",
-   "vad": "render",
-   "koad": 1797765507,
-   "start": 1797765507,
-   "slut": 1797765509,
-   "kod": 0
-  },
   {
    "text": "produktion/three-rum/da4-stilprov",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/three-rum/da4-stilprov",
    "vad": "render",
    "koad": 1797766108,
-   "start": 1797766108
+   "start": 1797766108,
+   "slut": 1797766109,
+   "kod": 0
   }
  ]
 }
