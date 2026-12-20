@@ -1,0 +1,21 @@
+01-for-lange-sedan    [warm] För länge, länge sedan, långt innan du och jag fanns, låg en grön dal.
+02-busken             [curious] Men vänta. Något rör sig i busken.
+03-liten-dino         [happy] En liten dino! Rosa och glad.
+04-tunga-steg         [curious] Lyssna! Tunga steg. Duns … duns.
+05-det-ar-mamma       [happy] Det är mamma! Mamma är en brontosaurus, med en lång, lång hals.
+06-hogst-upp          [warm] Hon når bladen högst upp i trädet. Mums.
+07-syskonen           [happy] Och där är dinons syskon. Hej, hej!
+08-vattenfallet       [warm] I dag ska hela familjen gå till vattenfallet. Mamma går först.
+09-vad-ar-det         [curious] Men dinon har fått syn på något.
+10-trollslanda        [happy] En blå trollslända!
+11-vad-den-hoppar     [playful] Oj, vad dinon hoppar!
+12-leker-och-leker    [warm] Dinon leker och leker. Tills benen blir trötta.
+13-vila-ogonen        [warm] Dinon ska bara vila ögonen. En liten, liten stund.
+14-somnade            [playful] Oj. Dinon somnade.
+15-alldeles-tyst      [curious] När dinon vaknar är det alldeles tyst.
+16-var-ar-mamma       [curious] Var är mamma?
+17-det-ar-mamma-2     [happy] Lyssna! Det är mamma. Långt, långt bort.
+18-dit-ska-dinon      [warm] Hon är vid vattenfallet. Dit ska dinon gå.
+19-vagen              [warm] Vägen går rakt in bland de höga ormbunkarna.
+20-nagot-dunsar       [curious] Lyssna! Något dunsar där inne.
+21-nasta-gang         [warm] Vem det är, får vi se nästa gång.

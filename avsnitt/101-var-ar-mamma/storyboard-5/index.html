@@ -1,0 +1,145 @@
+<!doctype html><meta charset="utf-8"><title>101 del 1 – storyboard (manus 5)</title>
+<!-- Storyboard för manus-5.md: skisser ritade i kod (inga riktiga figurer eller bakgrunder), en ruta per bild.
+     Kontaktark: node avsnitt/101-var-ar-mamma/storyboard-5/bygg.mjs -->
+<style>
+body{margin:24px;font:15px/1.35 -apple-system,Helvetica,sans-serif;background:#F6EFE4;color:#2b2430;width:1872px}
+h1{font-size:26px;margin:0 0 4px}.sub{margin:0 0 6px;color:#6b6272}
+h2{font-size:18px;margin:22px 0 10px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.k{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px #0002}
+.k svg{display:block;width:100%}
+.t{padding:8px 10px 10px}.n{font-weight:700}.l{color:#6b6272;font-size:13px;font-weight:400}
+.r{margin-top:4px;font-style:italic}.j{font-size:13px;color:#8a5a2b;margin-top:2px}
+</style><body><div id="s"></div><script>
+const INK = '#2b2430', P = '#F08FB0', PD = '#E26A95', M = '#A88BD3', MD = '#8C6FBE', BL = '#6FA3D8', BLD = '#4F84BC', GU = '#F6C94C', GUD = '#EE9A3A';
+const DEFS = `<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FCBEA"/><stop offset="1" stop-color="#E4F2F4"/></linearGradient>
+<linearGradient id="gron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5EBBE"/><stop offset="1" stop-color="#A6D596"/></linearGradient>
+<filter id="blur" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="7"/></filter></defs>`;
+
+// --- delar -------------------------------------------------------------------------------------------------------------
+const cloud = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#FFFDF6" opacity="0.95"><ellipse cx="0" cy="0" rx="46" ry="9"/><ellipse cx="-8" cy="-7" rx="22" ry="9"/></g>`;
+const bushline = (y, c = '#6FA77A', r = 16) => Array.from({ length: 22 }, (_, i) => `<circle cx="${i * 24 - 6}" cy="${y + (i * 7 % 5) * 3}" r="${r + (i * 5 % 4) * 3}" fill="${c}"/>`).join('');
+const leaf = (x, y, h, a, c) => `<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0 Q${-h * 0.2} ${-h * 0.5} 0 ${-h} Q${h * 0.2} ${-h * 0.5} 0 0Z" fill="${c}"/>`;
+const ferns = (base, h, n = 26) => Array.from({ length: n }, (_, i) => leaf(i * 480 / (n - 1), base, h + (i * 37 % 40), (i * 53 % 30) - 15, ['#4F9468', '#5FA873', '#3F8560'][i % 3])).join('');
+const arrow = (d) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 6"/>`;
+const lines = (x, y, n = 3, r = 14) => Array.from({ length: n }, (_, i) => { const a = -2.4 + i * 0.8; return `<path d="M${x + Math.cos(a) * r} ${y + Math.sin(a) * r} L${x + Math.cos(a) * (r + 9)} ${y + Math.sin(a) * (r + 9)}" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`; }).join('');
+const fly = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="-4" cy="-7" rx="13" ry="5" fill="#CDEBFA" opacity="0.9" transform="rotate(-25 -4 -7)"/><ellipse cx="6" cy="-7" rx="13" ry="5" fill="#CDEBFA" opacity="0.9" transform="rotate(25 6 -7)"/><path d="M-16 2 L14 0" stroke="#3B8FE0" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="0" r="5" fill="#3B8FE0"/></g>`;
+
+// öga: open, big, closed (sover), happy (glad båge), half (tungt lock)
+function eye(x, y, r, typ, gx, gy, c) {
+  if (typ == 'closed') return `<path d="M${x - r} ${y} Q${x} ${y + r * 0.9} ${x + r} ${y}" fill="none" stroke="${INK}" stroke-width="${r * 0.32}" stroke-linecap="round"/>`;
+  if (typ == 'happy') return `<path d="M${x - r} ${y + r * 0.3} Q${x} ${y - r * 0.9} ${x + r} ${y + r * 0.3}" fill="none" stroke="${INK}" stroke-width="${r * 0.32}" stroke-linecap="round"/>`;
+  const R = typ == 'big' ? r * 1.35 : r;
+  return `<circle cx="${x}" cy="${y}" r="${R}" fill="#fff"/><circle cx="${x + gx * R * 0.35}" cy="${y + gy * R * 0.35}" r="${R * 0.62}" fill="${INK}"/><circle cx="${x + gx * R * 0.35 - R * 0.2}" cy="${y + gy * R * 0.35 - R * 0.25}" r="${R * 0.18}" fill="#fff"/>`
+    + (typ == 'half' ? `<path d="M${x - R - 1} ${y - R - 1}h${2 * R + 2}v${R * 1.1}h${-2 * R - 2}Z" fill="${c}"/><path d="M${x - R} ${y + R * 0.1}h${2 * R}" stroke="${INK}" stroke-width="${r * 0.2}" stroke-linecap="round"/>` : '');
+}
+const MUN = {
+  smile: 'M52 18 Q72 36 94 16', small: 'M60 24 Q73 21 86 24', big: 'M48 14 Q72 44 98 12',
+};
+// närbild (läge B, D): huvud och hals, vänt lite åt höger
+function head({ x = 235, y = 150, s = 1, c = P, d = PD, eyes = 'open', gx = 0, gy = 0, mouth = 'smile', tilt = 0, extra = '' } = {}) {
+  const [e1, e2] = Array.isArray(eyes) ? eyes : [eyes, eyes];
+  const m = mouth == 'o' ? `<ellipse cx="74" cy="25" rx="9" ry="11" fill="#7a2d4a"/>`
+    : mouth == 'yawn' ? `<ellipse cx="72" cy="30" rx="24" ry="27" fill="#7a2d4a"/><ellipse cx="72" cy="46" rx="14" ry="9" fill="#F4849C"/>`
+    : mouth == 'laugh' ? `<path d="M50 14 Q72 22 96 12 Q88 46 70 46 Q54 44 50 14Z" fill="#7a2d4a"/><ellipse cx="72" cy="38" rx="11" ry="6" fill="#F4849C"/>`
+    : `<path d="${MUN[mouth]}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${tilt})">
+    <path d="M-52 190 Q-58 70 -36 10 L44 20 Q56 90 62 190Z" fill="${c}"/>
+    <ellipse cx="8" cy="-22" rx="92" ry="76" fill="${c}"/><ellipse cx="66" cy="2" rx="56" ry="46" fill="${c}"/>
+    <circle cx="-40" cy="-70" r="11" fill="${d}"/><circle cx="-14" cy="-84" r="8" fill="${d}"/><circle cx="-62" cy="-44" r="7" fill="${d}"/>
+    <circle cx="36" cy="16" r="13" fill="#fff" opacity="0.35"/>
+    ${eye(14, -30, 13, e1, gx, gy, c)}${eye(76, -28, 13, e2, gx, gy, c)}${m}${extra}</g>`;
+}
+// hel figur från sidan (läge C, E): vänd åt höger. neck = halsens vinkel (0 = rakt upp), L = halsens längd
+function dino({ x, y, s = 1, c = P, d = PD, flip = false, neck = 15, L = 46, eyes = 'open', mouth = 1, sq = 1, rot = 0, lie = false } = {}) {
+  const a = (lie ? 96 : neck) * Math.PI / 180, hx = 26 + L * Math.sin(a), hy = -8 - L * Math.cos(a);
+  const legs = lie ? `<rect x="-6" y="14" width="26" height="11" rx="5.5" fill="${d}"/><rect x="-34" y="15" width="26" height="11" rx="5.5" fill="${d}"/>`
+    : `<rect x="-14" y="8" width="13" height="26" rx="6" fill="${d}"/><rect x="20" y="8" width="13" height="26" rx="6" fill="${d}"/><rect x="-26" y="8" width="13" height="27" rx="6" fill="${c}"/><rect x="8" y="8" width="13" height="27" rx="6" fill="${c}"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${flip ? -s : s} ${s * sq})">
+    <path d="M-26 -8 Q-60 -16 -80 6 Q-58 0 -28 14Z" fill="${c}"/>${legs}
+    <ellipse cx="0" cy="${lie ? 6 : 0}" rx="37" ry="${lie ? 21 : 25}" fill="${c}"/>
+    <circle cx="-10" cy="${lie ? -4 : -12}" r="5" fill="${d}"/><circle cx="4" cy="${lie ? -8 : -17}" r="3.5" fill="${d}"/><circle cx="-22" cy="${lie ? -1 : -8}" r="3" fill="${d}"/>
+    <path d="M26 ${lie ? 4 : -8} L${hx} ${hy}" stroke="${c}" stroke-width="18" stroke-linecap="round"/>
+    <ellipse cx="${hx + 7}" cy="${hy - 2}" rx="16" ry="13" fill="${c}"/>
+    ${eye(hx + 10, hy - 5, 3.6, eyes, 0.5, 0, c)}
+    ${mouth ? `<path d="M${hx + 12} ${hy + 4} q5 3 9 -1" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>` : ''}</g>`;
+}
+
+// --- bakgrunder, ett läge var -------------------------------------------------------------------------------------------
+const tradram = `<rect x="-6" y="0" width="30" height="270" fill="#7A5A3C"/><rect x="452" y="0" width="34" height="270" fill="#7A5A3C"/>
+  ${[[10, 10, 46], [52, -4, 34], [-10, 52, 30], [470, 6, 48], [428, -6, 32], [486, 56, 30]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#3F8560"/>`).join('')}
+  ${leaf(30, 270, 70, -20, '#2F6F52')}${leaf(52, 275, 54, 8, '#3F8560')}${leaf(440, 272, 74, 16, '#2F6F52')}${leaf(418, 276, 50, -10, '#3F8560')}`;
+const A = (glimt = false) => `<rect width="480" height="270" fill="url(#sky)"/>${cloud(130, 46)}${cloud(330, 30, 1.3)}${cloud(400, 78, 0.7)}
+  <path d="M0 150 Q70 112 150 140 Q210 120 260 146 Q340 110 480 150 V190 H0Z" fill="#B9B3E3"/>
+  <path d="M190 160 Q200 96 232 76 Q262 60 286 92 Q304 120 312 160Z" fill="#9C86CF"/>
+  <rect x="238" y="80" width="26" height="82" rx="10" fill="#fff"/><ellipse cx="251" cy="166" rx="44" ry="9" fill="#9ED8E0"/>
+  ${glimt ? `<path d="M251 96 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4Z" fill="#FFF6C8"/>` : ''}
+  ${bushline(176, '#5E9A6C')}<rect y="184" width="480" height="86" fill="#A9D38F"/>
+  <path d="M236 180 Q270 200 232 226 Q200 246 214 270 H282 Q262 246 286 226 Q316 198 262 180Z" fill="#EAD7A6"/>
+  ${ferns(292, 54, 16)}${tradram}`;
+const B = (warm = false) => `<rect width="480" height="270" fill="url(#gron)"/><g filter="url(#blur)" opacity="0.7">${leaf(70, 250, 190, -18, '#7FBF8A')}${leaf(430, 270, 170, 22, '#8CC896')}</g>${warm ? `<rect width="480" height="270" fill="#FFB04A" opacity="0.2"/>` : ''}`;
+const busk = (x = 150, y = 186) => `<g transform="translate(${x} ${y})">${[[-40, 0, 30], [0, -22, 38], [42, -2, 32], [8, 6, 34]].map(([a, b, r], i) => `<circle cx="${a}" cy="${b}" r="${r}" fill="${i % 2 ? '#5E9A6C' : '#4F9468'}"/>`).join('')}
+  ${[[-30, -10], [14, -34], [40, 4], [-4, 8]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3.5" fill="#E2556A"/>`).join('')}</g>`;
+const C = (warm = false) => `<rect width="480" height="270" fill="url(#sky)"/>${cloud(360, 40)}<path d="M0 118 Q120 92 240 114 Q360 90 480 116 V140 H0Z" fill="#B9B3E3"/>
+  ${bushline(132, '#7FB58A', 13)}<rect y="140" width="480" height="130" fill="#A9D38F"/><rect y="226" width="480" height="44" fill="#97C883"/>${busk()}
+  ${warm ? `<rect width="480" height="270" fill="#FFB04A" opacity="0.22"/>` : ''}`;
+const D = `<rect width="480" height="270" fill="url(#sky)"/>${cloud(390, 220, 1.2)}<rect x="36" y="120" width="40" height="150" fill="#7A5A3C"/>
+  ${[[60, 60, 80], [150, 30, 70], [10, 130, 50], [230, 10, 60], [140, 110, 46]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${i % 2 ? '#4F9468' : '#3F8560'}"/>`).join('')}`;
+const E = `<rect width="480" height="270" fill="url(#sky)"/>${cloud(120, 36)}${cloud(380, 60, 0.8)}<rect y="238" width="480" height="32" fill="#A9D38F"/>
+  <path d="M214 270 L232 236 H252 L276 270Z" fill="#EAD7A6"/>`;
+const Ef = ferns(244, 118);
+const F = `<rect width="480" height="270" fill="#A9D38F"/><ellipse cx="90" cy="60" rx="80" ry="20" fill="#97C883"/><ellipse cx="400" cy="230" rx="90" ry="22" fill="#97C883"/>
+  ${leaf(40, 280, 80, 14, '#4F9468')}${leaf(450, 110, 70, -160, '#5FA873')}
+  <ellipse cx="240" cy="142" rx="130" ry="56" fill="#9ED8E0"/><ellipse cx="240" cy="142" rx="92" ry="38" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="240" cy="142" rx="54" ry="22" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="240" cy="142" rx="20" ry="8" fill="none" stroke="#fff" stroke-width="3"/>`;
+const mamma = (o) => head({ x: 320, y: 150, s: 0.95, c: M, d: MD, ...o });
+const blad = `<path d="M96 22 Q130 10 142 34 Q116 44 96 22Z" fill="#4F9468"/>`;
+
+// --- bilderna (manus-5.md, Scenplan) ---------------------------------------------------------------------------------------
+const S = [
+  ['Öppningen'],
+  [1, 'A', 'hel', A(), 'Dalen, stilla. Bara molnen rör sig', '01 För länge, länge sedan, långt innan du och jag fanns, låg en grön dal.', ''],
+  [2, 'C', 'halv', C() + `<text x="300" y="80" text-anchor="middle" font-family="Arial Rounded MT Bold, Helvetica" font-weight="700" font-size="34" fill="#4E9A4A" stroke="#FFFDF6" stroke-width="6" paint-order="stroke">Var är mamma?</text>`, 'Busken i morgonljus. Titeln ovanför', '', 'jingel'],
+  [3, 'C', 'halv', C() + lines(150, 150, 4, 46) + eye(140, 176, 6, 'open', 0.6, 0) + eye(160, 176, 6, 'open', 0.6, 0), 'Busken skakar. Två ögon i lövverket', '02 Men vänta. Något rör sig i busken.', 'prassel'],
+  [4, 'C', 'halv', C() + arrow('M178 170 Q230 96 290 176') + dino({ x: 300, y: 178, sq: 0.86, eyes: 'big' }) + lines(300, 222, 3, 30), 'Dinon ploppar ut och landar med en liten studs', '03 En liten dino! Rosa och glad.', 'plopp'],
+  [5, 'B', 'nära', B() + head({ mouth: 'big', extra: `<path d="M-20 -104 Q10 -124 30 -98 Q4 -90 -20 -104Z" fill="#4F9468"/>` }), 'Dinon blinkar, ler stort, skakar av sig ett blad', '', 'pip'],
+  ['Mamma'],
+  [6, 'F', 'detalj', F, 'En vattenpöl. Ringar i takt med stegen', '04 Lyssna! Tunga steg. Duns … duns.', 'duns, duns'],
+  [7, 'B', 'nära', B() + head({ y: 170, eyes: 'big', gy: -1, mouth: 'o', tilt: -14 }) + arrow('M410 150 L410 50 M398 66 L410 50 L422 66'), 'Dinon lyssnar, tittar upp, upp, upp. Munnen blir ett o', '', ''],
+  [8, 'D', 'nära', D + arrow('M400 20 L370 60') + mamma({}), 'Mammas huvud glider in uppifrån, blinkar, ler', '05 Det är mamma! Mamma är en brontosaurus, med en lång, lång hals.', ''],
+  [9, 'D', 'nära', D + mamma({ eyes: 'happy', mouth: 'small', extra: blad }), 'Hon tar ett blad och tuggar med hela kinden', '06 Hon når bladen högst upp i trädet. Mums.', 'tugg'],
+  ['Familjen'],
+  [10, 'E', 'halv', E + dino({ x: 150, y: 158, c: BL, d: BLD, s: 1.1 }) + dino({ x: 318, y: 164, c: GU, d: GUD, s: 1.1, flip: true }) + Ef + lines(196, 76, 3, 12) + lines(270, 82, 3, 12), 'Två små huvuden poppar upp över ormbunkarna, ett i taget', '07 Och där är dinons syskon. Hej, hej!', 'plopp, plopp'],
+  [11, 'B', 'nära', B() + head({ mouth: 'laugh', eyes: 'happy' }), 'Dinon pipar glatt tillbaka', '', 'pip'],
+  [12, 'E', 'halv', E + dino({ x: 300, y: 170, c: M, d: MD, s: 2.2, neck: 12, L: 52 }) + dino({ x: 150, y: 162, c: BL, d: BLD, s: 1.1 }) + dino({ x: 50, y: 168, c: GU, d: GUD, s: 1.1 }) + Ef + arrow('M90 30 L230 30 M214 20 L230 30 L214 40'), 'Mamma ropar. Hennes hals och de två små huvudena glider i väg åt höger ovanför ormbunkarna', '08 I dag ska hela familjen gå till vattenfallet. Mamma går först.', 'mammas rop'],
+  ['Trollsländan'],
+  [13, 'B', 'nära', B() + head({ gx: -1, gy: -0.4, mouth: 'small' }), 'Dinon ska följa efter, men blicken fastnar. Huvudet stannar', '09 Men dinon har fått syn på något.', ''],
+  [14, 'B', 'nära', B() + head({ x: 190, eyes: 'big', gx: 1, mouth: 'o' }) + fly(380, 150, 2.2), 'Trollsländan surrar framför nosen. Dinon skelar', '10 En blå trollslända!', 'surr'],
+  [15, 'C', 'halv', C() + dino({ x: 290, y: 190, sq: 0.74, eyes: 'big', neck: 30 }) + lines(214, 186, 3, 8) + arrow('M320 150 Q350 70 390 150') + fly(390, 84, 1.2), 'Dinon hukar, rumpan vickar, och hoppar efter. Tre hopp, missar varje gång', '11 Oj, vad dinon hoppar!', 'hopp'],
+  [16, 'B', 'nära', B() + head({ mouth: 'laugh', eyes: 'happy', tilt: 6 }), 'Dinon skrattar, andfådd', '', 'pip'],
+  [17, 'C', 'halv', C() + dino({ x: 290, y: 170, neck: 20 }) + arrow('M290 214 Q290 222 290 226') + fly(400, 46, 1.1) + arrow('M410 34 L440 8'), 'Hoppen blir lägre. Trollsländan flyger upp ur bild', '12 Dinon leker och leker. Tills benen blir trötta.', ''],
+  ['Trött'],
+  [18, 'B', 'nära', B() + head({ eyes: 'closed', mouth: 'yawn', tilt: 8 }), 'Stor gäsp. Ögonlocken faller, rycker upp, faller', '13 Dinon ska bara vila ögonen. En liten, liten stund.', 'gäsp'],
+  [19, 'C', 'halv', C() + dino({ x: 270, y: 196, lie: true, eyes: 'closed', mouth: 0 }) + `<text x="352" y="150" font-size="22" font-weight="700" fill="${INK}" opacity="0.6">z z</text>`, 'Dinon ligger på sidan vid busken och andas lugnt', '14 Oj. Dinon somnade.', 'snusande'],
+  ['Vaknar'],
+  [20, 'C', 'halv', C(true) + dino({ x: 270, y: 196, lie: true, eyes: 'closed', mouth: 0 }) + arrow('M350 90 Q330 130 342 170') + leaf(344, 184, 18, 60, '#4F9468'), 'Samma bild i varmare ljus. Ett blad singlar ner på nosen', '15 När dinon vaknar är det alldeles tyst.', 'tystnad'],
+  [21, 'B', 'nära', B(true) + head({ eyes: ['half', 'open'], gx: -1, mouth: 'small' }), 'Ett öga öppnas, sedan det andra. Dinon tittar åt vänster och höger, leendet försvinner', '16 Var är mamma?', ''],
+  [22, 'B', 'nära', B(true) + head({ eyes: 'closed', mouth: 'yawn', tilt: -16 }) + lines(390, 110, 4, 20), 'Dinon drar efter andan och ropar. Väntar. Lyssnar', '', 'dinons rop, 2 s tystnad'],
+  [23, 'B', 'nära', B(true) + head({ eyes: 'big', gx: 1, mouth: 'big' }) + lines(420, 70, 3, 12), 'Mammas rop långt bort. Stora ögon, leendet kommer tillbaka', '17 Lyssna! Det är mamma. Långt, långt bort.', 'mammas rop långt bort'],
+  [24, 'A', 'hel', A(true) + `<rect width="480" height="270" fill="#FFB04A" opacity="0.14"/>`, 'Dalen: vattenfallet glimmar långt bort', '18 Hon är vid vattenfallet. Dit ska dinon gå.', 'glimt'],
+  ['Slutet'],
+  [25, 'B', 'nära', B(true) + head({ gx: 1, mouth: 'smile', tilt: -5 }) + arrow('M60 70 Q50 100 60 130'), 'Dinon tittar mot vattenfallet, tar ett djupt andetag och nickar', '', 'andetag'],
+  [26, 'E', 'halv', E + Ef + dino({ x: 180, y: 240, s: 0.62, neck: -4 }) + `<rect width="480" height="270" fill="#FFB04A" opacity="0.14"/>`, 'Dinon står liten framför väggen av ormbunkar och tittar upp', '19 Vägen går rakt in bland de höga ormbunkarna.', ''],
+  [27, 'E', 'halv', E + Ef + dino({ x: 180, y: 240, s: 0.62, neck: 10, eyes: 'big' }) + lines(330, 110, 5, 30) + `<rect width="480" height="270" fill="#FFB04A" opacity="0.14"/>`, 'Bladen skakar till på ett ställe', '20 Lyssna! Något dunsar där inne.', 'duns'],
+  [28, 'B', 'nära', B(true) + head({ tilt: 14, mouth: 'small', eyes: 'big' }), 'Dinon lägger huvudet på sned och tittar på oss', '21 Vem det är, får vi se nästa gång.', ''],
+  [29, '–', '', `<rect width="480" height="270" fill="#F6EFE4"/><text x="240" y="146" text-anchor="middle" font-size="26" font-weight="700" fill="#4E9A4A">slutkort</text>`, 'Slutkort', '', 'jingel'],
+];
+let h = `<h1>101 Var är mamma? Del 1 – storyboard</h1><p class="sub">Manus 5, 29 bilder, ca 2 min 30 s. Skisser ritade i kod: de visar utsnitt, pose och blick, inte hur filmen ska se ut. Prickade pilar = rörelse.</p>
+<p class="sub">Lägen: <b>A</b> Dalen · <b>B</b> Dinon nära · <b>C</b> Vid busken · <b>D</b> Mamma uppe · <b>E</b> Ormbunkskanten · <b>F</b> Marken</p>`, open = false;
+for (const r of S) {
+  if (r.length == 1) { h += (open ? '</div>' : '') + `<h2>${r[0]}</h2><div class="g">`; open = true; continue; }
+  const [n, l, u, svg, se, rost, ljud] = r;
+  h += `<div class="k"><svg viewBox="0 0 480 270">${DEFS}${svg}</svg><div class="t"><div class="n">${n} <span class="l">· ${l}${u ? ' ' + u : ''}</span></div><div>${se}</div>${rost ? `<div class="r">${rost}</div>` : ''}${ljud ? `<div class="j">♪ ${ljud}</div>` : ''}</div></div>`;
+}
+document.getElementById('s').innerHTML = h + '</div>';
+</script>

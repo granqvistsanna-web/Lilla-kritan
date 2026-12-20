@@ -46,6 +46,12 @@ Berättare: Brage, i nutid, med i stunden. Dinosaurierna låter bara (rop, pip, 
 
 Läsningen är ca 80 s. Filmen blir ca 2 min 30 s.
 
+## Inspelat (Sanna 2026-12-20: "record manus")
+
+En tagning med Brage (`nEJYXtiAMFuP7hh9yoi4`, eleven_v4, stability 0,4, 1 008 tecken, 1:07) i `assets/ljud/roster/var-ar-mamma-5/`, delad med `dela-tagning.py`, ostädad. Texten i [`rost-5.txt`](rost-5.txt). Whisper hörde 04, 15 och 16 annorlunda än manus; Sanna lyssnade och godkände dem (*"They sound fine"*).
+
+Storyboard: [`storyboard-5/index.html`](storyboard-5/index.html) (skisser i kod, 29 bilder).
+
 ## Lätt att animera
 
 Sex fasta kameralägen. Samma läge används om och om igen, så ljus, bakgrund och utsnitt görs en gång.
