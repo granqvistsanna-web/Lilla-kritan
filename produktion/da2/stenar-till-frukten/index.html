@@ -634,6 +634,8 @@ const HOPP_T = 1.25, BAGE = +(q.get('bage') ?? 0.3);   // bågens höjd över de
 vila(); stallPa(0, 0); const STA_Y = hel.position.y;   // kroppens höjd när hon står på höjd 0
 const NIVA = i => ({ z: i ? Z[i - 1] : Z[0] - AVST, h: i ? STEG_H * i : 0 });
 const vandKam = 25;   // ansiktet lite mot kameran
+// liv när hon står still (QA 21/12: två stunder på 3–4 s där bilden stod helt still): svansen svänger lugnt, bröstet andas
+function andas(t, w = 1) { ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, 0, w * 6 * RG * Math.sin(2 * Math.PI * t / 2.3 - 0.6 * i), 0)); vrid('chest', w * 1.6 * RG * Math.sin(2 * Math.PI * t / 3.1), 0, 0); }
 function hoppPose(u, vk = vandKam) {   // vk: ansiktet mot kameran (vandKam · cos(riktningen) när hon står vänd)   // u 0…1 genom hoppet; ger luften s (0…1) eller −1 när fötterna står på en yta
   const huk = u < 0.3 ? mjukk(u / 0.3) : u < 0.35 ? 1 - mjukk((u - 0.3) / 0.05) : u > 0.85 ? 0.7 * Math.sin(Math.PI * (u - 0.85) / 0.15) : 0;
   const s = Math.min(1, Math.max(0, (u - 0.35) / 0.5)), luft = u > 0.35 && u < 0.85 ? Math.sin(Math.PI * s) : 0;
@@ -670,7 +672,7 @@ if (LANG) { const g = (await new GLTFLoader().loadAsync('../../sculta/da1-trolls
 const bez = (p0, p1, p2, u) => p0.clone().multiplyScalar((1 - u) ** 2).add(p1.clone().multiplyScalar(2 * u * (1 - u))).add(p2.clone().multiplyScalar(u * u));
 function trollPos(t) { const S = HT.find(h => h[2] === 'skaka'); if (!S || !window.KL) return null; const sk = t - S[0]; if (sk < 2.6 || sk > 6.8) return null;
   const C = KL.clone().add(new THREE.Vector3(-1.0, 0.3, 0.1)), H = new THREE.Vector3(X_PALM - 1.15, NIVA(0).h + 1.6, Z_PALM + 0.95), E = H.clone().add(new THREE.Vector3(-1.2, 2.6, -2.4));
-  if (sk < 4.0) return bez(C, new THREE.Vector3(-0.6, C.y + 0.2, C.z - 0.2), H, mjukk((sk - 2.6) / 1.4));
+  if (sk < 4.0) return bez(C, new THREE.Vector3(H.x - 0.4, H.y + 0.35, H.z - 0.5), H, mjukk((sk - 2.6) / 1.4));   /* in framifrån på kamerans sida, aldrig över hennes huvud */
   if (sk < 5.4) return H.clone().add(new THREE.Vector3(0.04 * Math.sin(5 * sk), 0.05 * Math.sin(3.1 * sk), 0.05 * Math.cos(4 * sk)));
   return bez(H, H.clone().add(new THREE.Vector3(-0.3, 0.3, 0.6)), E, mjukk((sk - 5.4) / 1.4)); }
 function trollStall(t) { if (!TROLL) return; const p = trollPos(t); TROLL.rot.visible = !!p; if (!p) return; const p2 = trollPos(t + 0.05) ?? p.clone().add(new THREE.Vector3(0, 0, 0.01));
@@ -1011,7 +1013,7 @@ function hoppFilmPose(t) {
     ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, (5 * huk - 10 * luft) * RG, 14 * RG * (1 - 0.6 * lugn) * Math.sin(2 * Math.PI * (t - 0.6) / 0.68 - 0.7 * i), 0));
     UT.glad = 1 - mjukk((t - 4.7) / 0.4); blink = t > 4.9 && t < 4.95 ? 1 : 0; return 0; }
   if (typ === 'titta') {   // stannar, tittar upp mot frukten, nyfiken
-    const k = mjukk(u / 0.3); vila(); DEL(-24 * k, 38 - vandKam, 0); stallPa(NIVA(0).z, 0); sikta(FRUKT_MAL(), k); UT.forv = 0.55 * k * (1 - mjukk((u - 0.8) / 0.2));
+    const k = mjukk(u / 0.3); vila(); DEL(-24 * k, 38 - vandKam, 0); stallPa(NIVA(0).z, 0); sikta(FRUKT_MAL(), k); andas(t, 1); UT.forv = 0.55 * k * (1 - mjukk((u - 0.8) / 0.2));
     blink = u > 0.62 && u < 0.66 ? 1 : 0; return 0; }
   if (typ === 'hoppar') {   // två hopp rakt upp mot frukten, det andra högre, tittar upp; sedan ledsen
     const hi = HOPP1.findIndex(L => t >= L - 0.85 * 0.7 && t < L + 0.15 * 0.7);
@@ -1038,7 +1040,7 @@ function hoppFilmPose(t) {
   if (typ === 'forsok') {   // sträcker sig, ett litet hopp på stället, når inte, ledsen
     if (u > 0.42 && u < 0.64) { hoppa((u - 0.42) / 0.22, 0, 0); return 0; }
     const k = u < 0.42 ? mjukk(u / 0.25) : 1 - mjukk((u - 0.66) / 0.14);
-    stracka(k * (u < 0.42 ? 1 : 0.4), vandKam); stallPa(NIVA(0).z, 0); sikta(FRUKT_MAL(), u < 0.66 ? 1 : 1 - mjukk((u - 0.66) / 0.1));
+    stracka(k * (u < 0.42 ? 1 + 0.05 * Math.sin(2 * Math.PI * 1.7 * t) * mjukk((u - 0.2) / 0.1) : 0.4), vandKam); stallPa(NIVA(0).z, 0); andas(t, 1);   /* darrar på tå när hon sträcker sig (QA 21/12: bilden stod still 3,7 s) */ sikta(FRUKT_MAL(), u < 0.66 ? 1 : 1 - mjukk((u - 0.66) / 0.1));
     if (u > 0.66) UT.ledsen = mjukk((u - 0.68) / 0.1) * (1 - mjukk((u - 0.94) / 0.06)) * 0.8;
     return 0; }
   if (typ === 'ata') {   // ätandet (Sanna 20/12: "we need better eating animation"), s = sekunder in i segmentet:
@@ -1118,7 +1120,13 @@ async function hoppFilm(t) {
   if (LANG) { const ti = SEG('titta'), fo = SEG('forsok'), u = t - (ti ? ti[0] : 0);
     if (ti && u >= 1.3 && u < 4.4) { const f = FRUKT_MAL(); mal.set(0, (NIVA(0).h + 1.5 + f.y) / 2 + 0.2, NIVA(0).z + 1.6); bred = 4.4; dirK = new THREE.Vector3(-0.55, -0.42, -0.72); }
     if (fo && t >= fo[1] - 2.2 && t < fo[1]) { mal.set(0, NIVA(0).h + 1.3, NIVA(0).z + 0.55); bred = 1.6; }
-    if (t >= HOPP1[1] + 0.6 && t < HOPP1[1] + 2.3) { mal.set(0, NIVA(0).h + 1.3, NIVA(0).z + 0.55); bred = 1.6; } }
+    if (t >= HOPP1[1] + 0.6 && t < HOPP1[1] + 2.3) { mal.set(0, NIVA(0).h + 1.3, NIVA(0).z + 0.55); bred = 1.6; }
+    // fler vinklar (Sanna 21/12: "also try more camera angles to enhance pacing and story telling"). Provat och borttaget: kritan över axeln
+    // (kritans ritplan står mot kameran, ovanifrån hamnar stenen över hennes huvud) och hjältebild underifrån (hakan syns, munnen ser sur ut).
+    // akt 3: Rosies blick ovanifrån på lilla dinon som kommer; motbild lågt bakom lilla dinon upp mot Rosie högst upp; Rosie halvnära när hon väntar
+    if (A3) { const a = t - A3.T;
+      if (a >= 3.6 && a < 7.0) { mal.set(0, 0.75, A3.lz(a)); bred = 2.6; dirK = new THREE.Vector3(-0.3, 0.5, 0.8); }
+      if (a >= 9.2 && a < 11.8) { mal.set(0, 1.55, -2.3); bred = 4.0; dirK = new THREE.Vector3(-0.45, -0.12, -0.9); } } }
   hoppFilmPose(t);
   const dir = (dirK ?? new THREE.Vector3(-1, KAM_Y + 0.3 * (window.HOJD_K ?? 0), 0.45)).normalize();
   // blick in i kameran ibland (Sanna 21/12: "maybe dino can look in to camera sometimes to connect with the viewer")
