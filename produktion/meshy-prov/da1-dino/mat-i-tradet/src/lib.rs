@@ -983,7 +983,7 @@ struct Ansikte {
     /// tre ögonfransar vid ögats övre bakre kant (mamman)
     fransar: bool,
     /// ögats storlek (ovalen; glansen, fransarna, brynet och skuggan följer med, mitten står kvar). Mamman: `ogon_storlek` i
-    /// mamma-ansikte.json (0,85 sedan 20/12, Sanna: "moms eye look too large"); MAMMA_OGA=0.75 provar en annan
+    /// mamma-ansikte.json (0,75 sedan 20/12, Sanna: "moms eye look too large", valde 25 % mindre); MAMMA_OGA=0.85 provar en annan
     oga: f64,
     /// skuggan under ögonen: huden i skugga (samma ton, ca 20 % mörkare; mamman lite mättare enligt DA-1-specen, barnet undantag: ca 38 % mindre mättad mot en sval gråmauve, så den inte ser ut som en andra rodnad, Sanna 20/12) och masken som tonar ut den innan huvudets kant
     skugga: &'static str,

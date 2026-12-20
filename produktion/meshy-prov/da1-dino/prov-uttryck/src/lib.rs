@@ -111,7 +111,7 @@ pub struct Dino {
     huvud: NodeId,
     huvud_vila: Vec3,
     s: f64,
-    /// ögats storlek: figurens `ogon_storlek` gånger `ogon_storlek` i ansikte.json (mamman 0,8 × 0,85 sedan 20/12, Sanna: "moms eye look too large")
+    /// ögats storlek: figurens `ogon_storlek` gånger `ogon_storlek` i ansikte.json (mamman 0,8 × 0,75 = 0,6 sedan 20/12, Sanna: "moms eye look too large", 25 % mindre)
     oga: f64,
     lista: Vec<&'static str>,
     d: f64,
