@@ -1,14 +1,6 @@
 {
- "at": 1797763368,
+ "at": 1797763375,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797762496,
-   "start": 1797762496,
-   "slut": 1797762505,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797763247,
-   "start": 1797763368
+   "start": 1797763368,
+   "slut": 1797763375,
+   "kod": 0
   },
   {
    "text": "bygg.mjs",
