@@ -144,6 +144,9 @@ const AV = ({
   H: { b: 0.07, h: 0.076, farg: '#4E0A28', ring: '#B0305F', halv: '#9A3A62', kant: 0, pupill: 0, glans: 0.3, mun: 0.017, munS: 0.9, kind: 0.45, ko: 1 },   // samma i djup mörkrosa
   F: { b: 0.055, h: 0.068, farg: '#7A1440', kant: 0,    pupill: 0,    glans: 0,    mun: 0.019, munS: 1,    kind: 0.55, glad: 1 },   // glada stängda ögon
 })[q.get('ansikte') || 'B'];   // B, DA-1-filmens ögon och mun, är valt (Sanna 20/12: "b")
+// uttryck (Sanna 20/12: "face expressions"), 0…1 vart: glad (stängda glada ögon, större leende), forv (förvånad: större ögon, O-mun),
+// ledsen (ögonlocken ned, munnen vänd), somn (sömnig, halvstängda ögon). Sätts i seek, nollas efter varje bild.
+const UT = { glad: 0, forv: 0, ledsen: 0, somn: 0 };
 function ansikte() {
   ctx.clearRect(0, 0, W, H);
   // kinder: mjuka, 0,42 täckning
@@ -152,7 +155,7 @@ function ansikte() {
   ctx.filter = 'none';
   for (const k of NOS) { const [p, n] = varld(k), y = yta(p, n, 0.017 * S, 0.011 * S); if (!y.synlig || n.clone().normalize().dot(kam.position.clone().sub(p).normalize()) < 0.05) continue; ctx.fillStyle = 'rgba(122,36,64,0.85)'; ellips(y, 0, 0, 1, 1); ctx.fill(); }
   // ögonen
-  const yt = OGON.map(k => { const [p, n] = varld(k); return [yta(p, n, AV.b * S, AV.h * S), n.clone().normalize().dot(kam.position.clone().sub(p).normalize())]; });
+  const yt = OGON.map(k => { const [p, n] = varld(k); return [yta(p, n, AV.b * S * (1 + 0.28 * UT.forv), AV.h * S * (1 + 0.28 * UT.forv)), n.clone().normalize().dot(kam.position.clone().sub(p).normalize())]; });
   const c0 = yt[0][0].c, c1 = yt[1][0].c;
   yt.forEach(([y, f], i) => { const k = Math.min(0.22, Math.max(0, (0.4 - f) * 0.45)), o = i ? c0 : c1; y.c = [y.c[0] + (o[0] - y.c[0]) * k, y.c[1] + (o[1] - y.c[1]) * k]; });
   for (const [y, f] of yt) {
@@ -160,9 +163,9 @@ function ansikte() {
     const tona = mjukk((f + 0.22) / 0.3) * mjukk((smal - 0.1) / 0.15);
     if (!y.synlig || tona < 0.02) continue;
     ctx.globalAlpha = tona;
-    const h = blink > 0.5 ? 0.06 : 1;
+    const h = blink > 0.5 ? 0.06 : Math.min(1, 1 - 0.55 * UT.somn - 0.3 * UT.ledsen);
     // vitt runt ögat och mörkt djuprosa öga (Sanna 20/12: "add some white around eyes, make eyecolor deep dark pink")
-    if (AV.glad) {   // stängt glatt öga: en båge uppåt
+    if (AV.glad || UT.glad > 0.5) {   // stängt glatt öga: en båge uppåt
       const up = y.v[1] < 0 ? 1 : -1;   // bågen alltid uppåt i bild, även ovanifrån
       const P = a => [y.c[0] + y.u[0] * Math.cos(a) + up * y.v[0] * (Math.sin(a) * 0.7 - 0.25), y.c[1] + y.u[1] * Math.cos(a) + up * y.v[1] * (Math.sin(a) * 0.7 - 0.25)];
       ctx.strokeStyle = AV.farg; ctx.lineWidth = Math.max(2, Math.hypot(...y.v) * 0.34); ctx.lineCap = 'round';
@@ -190,11 +193,17 @@ function ansikte() {
   const syn = [];
   pts.forEach(([x, q], i) => { if (i) { const [px_, pq] = pts[i - 1], a = sv(px_), b = sv(x); if ((a > 0) !== (b > 0)) { const u = a / (a - b); syn.push([pq[0] + (q[0] - pq[0]) * u, pq[1] + (q[1] - pq[1]) * u]); } } if (sv(x) > 0) syn.push(q); });
   const vand = NOS.reduce((a, k) => { const [p, n] = varld(k); return a + n.normalize().dot(kam.position.clone().sub(p).normalize()); }, 0) / NOS.length;   // nosen mot kameran?
-  const munAlfa = mjukk((vand + 0.05) / 0.3);   // munnen tonas bort när ansiktet vänds bort, annars syns den genom huvudet
+  const munAlfa = mjukk((vand + 0.3) / 0.25);   // munnen tonas bort när ansiktet vänds bort, annars syns den genom huvudet
   if (syn.length >= 3 && munAlfa > 0.02) { ctx.globalAlpha = munAlfa;
     const px = proj(mitt.clone().add(new THREE.Vector3(0, 1, 0).applyQuaternion(kam.quaternion)))[1], py = proj(mitt)[1], pxPerM = Math.abs(py - px);
-    const j = omsampla(jamna(syn), 24); ctx.strokeStyle = '#7A2440'; ctx.lineWidth = Math.max(3, AV.mun * S * pxPerM);   ctx.lineCap = ctx.lineJoin = 'round';   // tjockare mun (Sanna 20/12), DA-1 hade 0,012
-    ctx.beginPath(); ctx.moveTo(...j[0]); for (let i = 1; i < j.length - 1; i++) { const n2 = i === j.length - 2 ? j[i + 1] : [(j[i][0] + j[i + 1][0]) / 2, (j[i][1] + j[i + 1][1]) / 2]; ctx.quadraticCurveTo(j[i][0], j[i][1], n2[0], n2[1]); } ctx.stroke(); ctx.globalAlpha = 1;
+    let j = omsampla(jamna(syn), 24);
+    { const a = j[0], b = j.at(-1), dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1, k = (1 + 0.7 * UT.glad) * (1 - 2 * UT.ledsen);
+      j = j.map(p => { const t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2, q = [a[0] + dx * t, a[1] + dy * t]; return [q[0] + (p[0] - q[0]) * k, q[1] + (p[1] - q[1]) * k]; }); } ctx.strokeStyle = '#7A2440'; ctx.lineWidth = Math.max(3, AV.mun * S * pxPerM);   ctx.lineCap = ctx.lineJoin = 'round';   // tjockare mun (Sanna 20/12), DA-1 hade 0,012
+    if (UT.forv > 0.5) {
+      const m = j[Math.floor(j.length * 0.62)], r0 = 0.048 * S * pxPerM * Math.min(1, (UT.forv - 0.5) * 4);
+      ctx.fillStyle = '#7A2440'; ctx.beginPath(); ctx.ellipse(m[0], m[1] - r0 * 0.3, r0 * 0.85, r0, 0, 0, 2 * Math.PI); ctx.fill();
+    } else { ctx.beginPath(); ctx.moveTo(...j[0]); for (let i = 1; i < j.length - 1; i++) { const n2 = i === j.length - 2 ? j[i + 1] : [(j[i][0] + j[i + 1][0]) / 2, (j[i][1] + j[i + 1][1]) / 2]; ctx.quadraticCurveTo(j[i][0], j[i][1], n2[0], n2[1]); } ctx.stroke(); }
+    ctx.globalAlpha = 1;
   }
 }
 
@@ -294,14 +303,36 @@ const RIGG = [
   [12.8, 13.8, 'höger bakben', u => BENLYFT('rearLwr.R', 'rearHorselink.R', u)],
   [13.8, 15.4, 'bröstet ned och upp', u => vrid('chest', 10 * RG * sv(u), 0, 0)],
 ];
-const RIGG_LANGD = 16.4;
+const SPRING = LAGE === 'rigg' ? await (await fetch('dog-run.json')).json() : null;
+function klippPa(K, x, w = 1) {   // en bild ur ett bakat Meshy-klipp, x i cykler; ger rotens lyft
+  const n = K.ben.root_y.length, f = x * n, i = ((Math.floor(f) % n) + n) % n, k = (i + 1) % n, u = f - Math.floor(f);
+  for (const [namn, qs] of Object.entries(K.ben)) if (namn !== 'root_y' && BEN[namn]) BEN[namn].quaternion.copy(VILA[namn]).slerp(new THREE.Quaternion(...qs[i]).slerp(new THREE.Quaternion(...qs[k]), u), w);
+  return K.ben.root_y[i] + (K.ben.root_y[k] - K.ben.root_y[i]) * u;
+}
+const plat = u => mjukk(u / 0.2) * mjukk((1 - u) / 0.2);   // in, håll, ut
+let LYFT_Y = 0;
+RIGG.push(
+  [15.6, 18.0, 'springa på stället', u => { LYFT_Y = klippPa(SPRING, u * 2.4 / 0.6, plat(u)) * plat(u); }],
+  [18.2, 19.6, 'hoppa', u => {
+    const huk = u < 0.25 ? mjukk(u / 0.25) : u < 0.35 ? 1 - mjukk((u - 0.25) / 0.1) : u > 0.82 ? Math.sin(Math.PI * (u - 0.82) / 0.18) : 0;
+    const luft = u > 0.3 && u < 0.85 ? Math.sin(Math.PI * (u - 0.3) / 0.55) : 0;
+    LYFT_Y = 0.22 * luft;
+    for (const [o, n] of [['frontLeg.L_01', 'frontLwr.L'], ['frontLeg.R_01', 'frontLwr.R'], ['rearLeg.L_01', 'rearHorselink.L'], ['rearLwr.R', 'rearHorselink.R']]) BENLYFT(o, n, 0.5 * Math.min(1, luft * 1.2));
+    DEL(18 * huk - 12 * luft, 0, 0); vrid('chest', 6 * RG * huk, 0, 0);
+    ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach(n => vrid(n, -10 * RG * luft + 5 * RG * huk, 0, 0)); }],
+  [19.8, 21.2, 'glad', u => { UT.glad = plat(u); DEL(-8 * plat(u), 0, 6 * Math.sin(2 * Math.PI * u) * plat(u)); }],
+  [21.4, 22.8, 'förvånad', u => { UT.forv = plat(u); DEL(-12 * plat(u), 0, 0); }],
+  [23.0, 24.4, 'ledsen', u => { UT.ledsen = plat(u); DEL(9 * plat(u), 0, 0); ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach(n => vrid(n, 6 * RG * plat(u), 0, 0)); }],
+  [24.6, 26.2, 'sömnig', u => { UT.somn = plat(u); DEL(6 * plat(u), 0, -10 * plat(u)); }],
+);
+const RIGG_LANGD = 27;
 window.DURATION = LAGE === 'rigg' ? RIGG_LANGD : LOOP;
 window.seek = async tt => {
   if (LAGE === 'rigg') {
-    const t = tt % RIGG_LANGD; vila(); let namn = '';
+    const t = tt % RIGG_LANGD; vila(); let namn = ''; LYFT_Y = 0; for (const k in UT) UT[k] = 0;
     for (const [a, b, n, f] of RIGG) if (t >= a && t < b) { f((t - a) / (b - a)); namn = n; }
-    blink = [0.2, 15.8].some(b => t > b && t < b + 0.14) ? 1 : 0; window.RIGG_NU = namn;
-    hel.position.set(0, 0, 0); hel.updateMatrixWorld(true);
+    blink = [0.2, 26.5].some(b => t > b && t < b + 0.14) ? 1 : 0; window.RIGG_NU = namn;
+    hel.position.set(0, LYFT_Y, 0); hel.updateMatrixWorld(true);
     const under = lagstaSula(); if (under < 0) { hel.position.y -= under; hel.updateMatrixWorld(true); }
     skuggaF.position.set(0, 0.003, 0); kamera(0.15); hel.updateMatrixWorld(true); r.render(scen, kam); ansikte();
     if (q.has('text')) { ctx.font = `${Math.round(H * 0.045)}px sans-serif`; ctx.fillStyle = '#7A1440'; ctx.fillText(namn, W * 0.04, H * 0.09); }
