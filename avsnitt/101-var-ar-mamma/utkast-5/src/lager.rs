@@ -37,6 +37,10 @@ const L_ORMBUNKAR: Lager = Lager { fil: "lager-ormbunkar.png", ruta: [-252., 568
 const L_BUSKAR_LANGT: Lager = Lager { fil: "lager-ormbunkar.png", ruta: [-480., 572., 760., 120.], fot: Some(690.) };
 /// mellanraden (ca 43 m), mellan ormbunkarna och den bortre raden
 const L_BUSKAR_MITT: Lager = Lager { fil: "lager-ormbunkar.png", ruta: [-300., 580., 1000., 160.], fot: Some(738.) };
+/// två rader till mellan de tre (Sanna 20/12: "no gaps between middle layer rows of ormbunkar gets seen on birdweye view"):
+/// från flygbilden i introt syntes ljusa marksträngar mellan raderna; nu överlappar de
+const L_BUSKAR_MELLAN1: Lager = Lager { fil: "lager-ormbunkar.png", ruta: [-390., 578., 880., 140.], fot: Some(714.) };
+const L_BUSKAR_MELLAN2: Lager = Lager { fil: "lager-ormbunkar.png", ruta: [-276., 578., 1170., 200.], fot: Some(774.) };
 const L_MARK: Lager = Lager { fil: "lager-mark.jpg", ruta: [-480., 600., 2880., 900.], fot: None };
 /// molnen (Sanna 20/12: "make clouds more faint", sedan "a bit stronger"): 72 % och lite mjuka, så att de smälter in i himlen
 /// molnen: bild, bredd i grundvyns px, höjd/bredd, startplats (x, y) och fart (px/s åt höger; 270 s ≈ 600–800 px)
@@ -185,41 +189,58 @@ fn lager_bg<'a>(ctx: &FFramesContext<'a, '_>, cam: &Camera, kam_d: Vec3, bm: &st
         <ellipse cx="1112" cy="728" rx="70" ry="90" fill="#000" filter="url(#luckmjuk)" />
     </mask>);
     let mitt = lager_bild(ctx, &L_BUSKAR_MITT, cam, kam_d, bm, Svgr::empty(), Some("url(#ormlucka3)"));
+    // de nya mellanraderna: luckan följer stigen
+    let stigd: String = STIG.iter().enumerate().map(|(i, p)| format!("{}{:.0} {:.0} ", if i == 0 { "M" } else { "L" }, p.0, p.1)).collect();
+    let lucka4 = fframes::svgr!(<mask id="ormlucka4" maskUnits="userSpaceOnUse" x="-480" y="0" width="2880" height="1200">
+        <rect x="-480" y="0" width="2880" height="1200" fill="#fff" />
+        <path d={stigd} fill="none" stroke="#000" stroke-width="95" stroke-linecap="round" filter="url(#luckmjuk)" />
+        <ellipse cx="1152" cy="655" rx="150" ry="50" fill="#000" filter="url(#luckmjuk)" />
+    </mask>);
+    let mellan1 = lager_bild(ctx, &L_BUSKAR_MELLAN1, cam, kam_d, bm, Svgr::empty(), Some("url(#ormlucka4)"));
+    let mellan2 = lager_bild(ctx, &L_BUSKAR_MELLAN2, cam, kam_d, bm, Svgr::empty(), Some("url(#ormlucka4)"));
     fframes::svgr!(<g>
         <defs>
             <filter id="stigmjuk" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6" /></filter>
             <filter id="luckmjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="14" /></filter>
-            {lucka}{lucka2}{lucka3}
+            {lucka}{lucka2}{lucka3}{lucka4}
             <filter id="molnmjuk2" x="-0.3" y="-0.5" width="1.6" height="2"><feGaussianBlur stdDeviation="3.5" /></filter>
             <filter id="dis_langt" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.72 0 0 0 0.25  0 0.72 0 0 0.26  0 0 0.72 0 0.24  0 0 0 1 0" /></filter>
             <filter id="dis_mitt" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0 0 0 0.14  0 0.85 0 0 0.15  0 0 0.85 0 0.13  0 0 0 1 0" /></filter>
         </defs>
-        {himmel}{kullar}{mark}{flackar}{stig_svg(cam, &STIG)}{berg}<g filter="url(#dis_langt)">{langt}</g><g filter="url(#dis_mitt)">{mitt}</g>{orm}{detaljer}
+        {himmel}{kullar}{mark}{flackar}{stig_svg(cam, &STIG)}{berg}<g filter="url(#dis_langt)">{langt}</g><g filter="url(#dis_langt)" opacity="0.97">{mellan1}</g><g filter="url(#dis_mitt)">{mitt}</g><g filter="url(#dis_mitt)">{mellan2}</g>{orm}{detaljer}
     </g>)
 }
 
 /// förgrunden (Sanna 20/12: "consider what we can use for a fg element", referensbild: mörka grässtrån i siluett med fjäderlätta
 /// vippor i bildkanten). Ritas i rutan, tätt mot kanterna (aldrig över dinorna), lite oskarp. Den står nära kameran: glider mer än
 /// bakgrunden när kameran vrids och åker ut ur bild när kameran stiger i introt. Vajar långsamt. FORGRUND=0 stänger av
-fn forgrund<'a>(t: f64, kam_d: Vec3, kam_y: f32) -> Svgr<'a> {
+/// Förgrunden står i världen (Sanna 20/12: "the fg assets look lovely but the follow camera too much no?"): strånas teckning är i
+/// grundvyns px, lagd på ett plan FG_DJUP m framför kameran (lager_matris), med stråna förlängda ner till marken. Panorering
+/// flyttar dem som allt annat (så de lämnar bilden), inzoomning förstorar dem ut ur bilden, och när kameran sänks, höjs eller
+/// åker framåt glider de förbi fortare än ängen. Från flygbilden i introt är de borta; de stiger in underifrån när kameran sjunker
+const FG_DJUP: f32 = 4.0;
+fn forgrund<'a>(t: f64, cam: &Camera, kam_d: Vec3, kam_y: f32) -> Svgr<'a> {
     if std::env::var("FORGRUND").is_ok_and(|v| v == "0") { return Svgr::empty(); }
-    let (bx, by) = bas_px(kam_d);
-    let dx = -0.15 * (bx - 960.);
-    let dy = (600. * (kam_y - KAM_POS[1]) as f64).max(-40.) - 0.1 * (by - 540.).min(0.);
-    if dy > 1100. { return Svgr::empty(); }
+    // borta i flygbilden (de skulle stå som mörka fläckar på ängen): från 1,6 m över grundhöjden har kameran redan lyft dem ur bild,
+    // så de byts av och på utom synhåll; ingen toning (halvgenomskinliga strån såg ut som grönt glas)
+    if kam_y - KAM_POS[1] > 1.6 { return Svgr::empty(); }
+    // raden där planet når marken (grundvyns px): stråna ritas ända ner dit, så att inga svävar när kameran står högre
+    let (mut lo, mut hi) = (640., 6000.);
+    for _ in 0..40 { let m = (lo + hi) / 2.; if djup_rad(m) > FG_DJUP { lo = m } else { hi = m } }
+    let yf = hi + 20.;
     let farg = "#22423B";
     // ett strå: (fot x, längd, lutning, bredd, fas); kurvan böjer sig mer i toppen
     let stra = |x0: f64, l: f64, lut: f64, b: f64, fas: f64| {
         let v = lut + 0.035 * (t * 0.8 + fas).sin() + 0.015 * (t * 1.9 + fas * 2.).sin();
         let (y0, mx, my) = (1090., x0 + l * 0.35 * v.sin(), 1090. - l * 0.55);
         let (tx, ty) = (x0 + l * (v * 1.9).sin(), 1090. - l * (v * 1.9).cos());
-        format!("M{:.1} {y0} Q{:.1} {:.1} {:.1} {:.1} Q{:.1} {:.1} {:.1} {y0} Z", x0 - b, mx - b * 0.4, my, tx, ty, mx + b * 0.4, my, x0 + b)
+        format!("M{:.1} {yf:.1} L{:.1} {y0} Q{:.1} {:.1} {:.1} {:.1} Q{:.1} {:.1} {:.1} {y0} L{:.1} {yf:.1} Z", x0 - b, x0 - b, mx - b * 0.4, my, tx, ty, mx + b * 0.4, my, x0 + b, x0 + b)
     };
     // en vippa: tunna strålar i en solfjäder i toppen av ett strå
     let vippa = |x0: f64, l: f64, lut: f64, fas: f64| {
         let v = lut + 0.04 * (t * 0.7 + fas).sin();
         let (tx, ty) = (x0 + l * (v * 1.6).sin(), 1090. - l * (v * 1.6).cos());
-        let stjalk = format!("M{x0:.1} 1090 Q{:.1} {:.1} {tx:.1} {ty:.1}", x0 + l * 0.3 * v.sin(), 1090. - l * 0.5);
+        let stjalk = format!("M{x0:.1} {yf:.1} L{x0:.1} 1090 Q{:.1} {:.1} {tx:.1} {ty:.1}", x0 + l * 0.3 * v.sin(), 1090. - l * 0.5);
         let mut s = String::new();
         for i in 0..15 {
             let a = -1.25 + 2.5 * i as f64 / 14. + v + 0.03 * (t * 1.3 + i as f64 + fas).sin();
@@ -236,7 +257,7 @@ fn forgrund<'a>(t: f64, kam_d: Vec3, kam_y: f32) -> Svgr<'a> {
     let mut d = String::new();
     for &(x, l, lut, b, f) in hoger.iter().chain(vanster.iter()) { d += &stra(x, l, lut, b, f); d += " "; }
     let vippor = fframes::svgr!(<g>{vippa(1858., 640., -0.2, 0.3)}{vippa(1905., 520., -0.32, 1.7)}{vippa(1820., 430., -0.1, 3.1)}</g>);
-    fframes::svgr!(<g transform={format!("translate({dx:.1} {dy:.1})")} filter="url(#fgmjuk)">
+    fframes::svgr!(<g transform={lager_matris(cam, kam_d, FG_DJUP)} filter="url(#fgmjuk)">
         <defs><filter id="fgmjuk" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="1.6" /></filter></defs>
         {vippor}
         <path d={d} fill={farg} opacity="0.94" />
@@ -249,7 +270,8 @@ fn forgrund<'a>(t: f64, kam_d: Vec3, kam_y: f32) -> Svgr<'a> {
 /// buskbildens bredd och höjd (px), sätts när bilden klipps
 const BUSKE_STORLEK: (f64, f64) = (1674., 1059.);
 fn buskar_svg<'a>(ctx: &FFramesContext<'a, '_>, cam: &Camera, buskar: &[(Vec3, f32, f32)]) -> Svgr<'a> {
-    let Some(b) = ctx.get_image("lager-buske.png") else { return Svgr::empty() };
+    // busken själv är ett kort i 3D-scenen (buske_kort), så att mamma kan stå bakom den; här bara skuggan på marken
+    if ctx.get_image("lager-buske.png").is_none() { return Svgr::empty() }
     let (bw, bh) = BUSKE_STORLEK;
     let mut v: Vec<(f32, Svgr<'a>)> = vec![];
     for &(p, h, bredd) in buskar {
@@ -262,7 +284,6 @@ fn buskar_svg<'a>(ctx: &FFramesContext<'a, '_>, cam: &Camera, buskar: &[(Vec3, f
         // skugga under busken
         v.push((a.z, fframes::svgr!(<g>
             <ellipse cx={a.x as f64} cy={a.y as f64 - hp * 0.04} rx={wp * 0.45} ry={hp * 0.09} fill={SKUGGA} opacity="0.35" filter="url(#mjuk)" />
-            <image href={b.href()} x={a.x as f64 - wp / 2.} y={a.y as f64 - hp} width={wp} height={hp} preserveAspectRatio="none" />
         </g>)));
     }
     v.sort_by(|x, y| y.0.partial_cmp(&x.0).unwrap_or(std::cmp::Ordering::Equal));
@@ -329,6 +350,39 @@ fn mark_detaljer<'a>(cam: &Camera) -> (Svgr<'a>, Svgr<'a>) {
             streck(p, 0.05 + 0.08 * slump(s, 15), 0.6 * (slump(s, 16) - 0.5), slump(s, 17) < 0.22);
         }
     }
+    // gräs i krita vid trädens fot (Sanna 20/12: "on ground focus some small grasscraypn strokes around tree trunks"): små
+    // solfjädrar om 3–5 strån i en lös ring tätt kring stammen, mörkare och ljusare gröna, lite böjda; bara 0,3–1,0 m från stammen,
+    // utanför familjens vägar
+    let mut gras_mork = String::new();
+    let mut gras_ljus = String::new();
+    let mut gras_hp = 0.;
+    let mut gras_n: f64 = 0.;
+    for (ti, &(tx, tz)) in trad.iter().enumerate() {
+        let ti = ti as u32 * 1000 + 500;
+        for g in 0..30u32 {
+            // fler på framsidan (mot kameran, −x), där de syns; bakom skymmer stammen dem
+            let a = std::f32::consts::PI + (slump(ti + g, 51) - 0.5) * if g % 3 == 0 { std::f32::consts::TAU } else { 3.4 };
+            let r = 0.3 + 0.7 * slump(ti + g, 52).powf(1.5);
+            let (bx, bz) = (tx + r * a.cos(), tz + r * a.sin());
+            let h = (0.2 + 0.18 * slump(ti + g, 53)) * (1.1 - 0.35 * (r - 0.3));
+            let n = 3 + (slump(ti + g, 54) * 3.) as u32;
+            let ljus = slump(ti + g, 55) < 0.3;
+            for k in 0..n {
+                let u = if n > 1 { k as f32 / (n - 1) as f32 - 0.5 } else { 0. };
+                let lut = 1.1 * u + 0.25 * (slump(ti + g * 9 + k, 56) - 0.5);
+                let hk = h * (0.75 + 0.35 * slump(ti + g * 9 + k, 57)) * (1. - 0.3 * u.abs());
+                let bas = vec3(bx + 0.02 * (slump(ti + g * 9 + k, 58) - 0.5), 0., bz + 0.05 * u);
+                let (Some(p0), Some(p1)) = (pr(bas), pr(bas + vec3(0., hk, lut * hk))) else { continue };
+                let hp = (p0[1] - p1[1]).abs();
+                if hp < 2. || !inne(p0, 30.) { continue; }
+                // böjd: mitten lutar mindre än toppen, så strået svänger ut
+                let d = format!("M{:.1} {:.1} Q{:.1} {:.1} {:.1} {:.1} ", p0[0], p0[1], p0[0] + (p1[0] - p0[0]) * 0.15, (p0[1] + p1[1]) / 2., p1[0], p1[1]);
+                if ljus { gras_ljus += &d } else { gras_mork += &d }
+                gras_hp += hp; gras_n += 1.;
+            }
+        }
+    }
+    let gras_bredd = format!("{:.2}", (0.16 * gras_hp / gras_n.max(1.)).clamp(1.3, 3.4));
     let mut sten = String::new();
     let mut sten_ljus = String::new();
     let mut lov_gul = String::new();
@@ -377,6 +431,8 @@ fn mark_detaljer<'a>(cam: &Camera) -> (Svgr<'a>, Svgr<'a>) {
         <g filter="url(#kritstreck)">
             <path d={mork_streck} fill="none" stroke="#5C9670" stroke-width={bredd.clone()} stroke-linecap="round" opacity="0.75" />
             <path d={ljus_streck} fill="none" stroke="#E6F1C6" stroke-width={bredd} stroke-linecap="round" opacity="0.5" />
+            <path d={gras_mork} fill="none" stroke="#4A8560" stroke-width={gras_bredd.clone()} stroke-linecap="round" opacity="0.8" />
+            <path d={gras_ljus} fill="none" stroke="#DCEDB6" stroke-width={gras_bredd} stroke-linecap="round" opacity="0.6" />
             <path d={lov_grön} fill="#7DB36F" opacity="0.9" />
             <path d={lov_gul} fill="#E9C766" opacity="0.9" />
             <path d={sten} fill="#A99CC2" />
@@ -388,7 +444,48 @@ fn mark_detaljer<'a>(cam: &Camera) -> (Svgr<'a>, Svgr<'a>) {
 
 /// bärbusken mitt i bild i rad 05 (Sanna 20/12: "put in the middle, a bit larger then animate all dinos so they go to eat from it.
 /// mama dont eat"): plats på marken (x, z) och höjd (m); bredden ur bildens proportioner
-const BUSKE: (f32, f32, f32) = (1.0, -1.6, 1.6);
+const BUSKE: (f32, f32, f32) = (1.6, -1.6, 1.6);
+/// bärbusken i 3D (Sanna 20/12: "position mam behind the big bush", "create 3d bush"): Sculta-modellen
+/// ../../../../produktion/sculta/da1-buske, olyst i sina egna färger med kronornas kritlöv (lövmassorna) och kritkornet (bären),
+/// och ett konturskal som träden. Den skymmer figurerna i rätt djup, så mamma kan stå bakom och de små framför.
+/// Ger (roten, meshar, skal)
+struct Buske { rot: NodeId, meshar: Vec<NodeId>, skal: Vec<NodeId> }
+fn buske_3d(farg: &mut Scene) -> Option<Buske> {
+    if !lager_pa() { return None; }
+    let lov = std::sync::Arc::new(Texture::decode(include_bytes!("../modeller/lov.png")).expect("lov"));
+    let korn = std::sync::Arc::new(Texture::decode(include_bytes!("../modeller/kritkorn.png")).expect("kritkorn"));
+    let inst = Model::from_gltf(include_bytes!("../modeller/buske.glb")).expect("buske glb").add_to(farg, None);
+    farg[inst.root].position = vec3(BUSKE.0, 0., BUSKE.1);
+    // modellen är bred längs Scultas x; vriden så att bredden går längs z (tvärs över bilden)
+    farg[inst.root].rotation = Quat::from_rotation_y(std::f32::consts::FRAC_PI_2);
+    farg[inst.root].scale = Vec3::splat(BUSKE.2 / 1.45);
+    let (mut meshar, mut skal) = (vec![], vec![]);
+    for i in 0..inst.len {
+        let g = NodeId(inst.offset + i);
+        let Some(m) = farg[g].mesh_mut() else { continue };
+        let (geo, c) = (m.geometry.clone(), m.material.color);
+        let bar = c.0.x > c.0.y;
+        let mut mat = Material::unlit(c); mat.map = Some(if bar { korn.clone() } else { lov.clone() }); m.material = mat; m.cast_shadow = false;
+        let kontur = if bar { 0x8A2A30 } else { 0x1F5A4A };
+        let mut sk = Node::mesh(skal_tjock(&geo, if bar { 0.012 } else if tusch() { 0.014 } else { 0.03 }), Material::unlit(ljusare(kontur, 0.22)).side(Side::Back));
+        if let Some(x) = sk.mesh_mut() { x.cast_shadow = false; x.receive_shadow = false; }
+        skal.push(farg.add_to(g, sk));
+        meshar.push(g);
+    }
+    Some(Buske { rot: inst.root, meshar, skal })
+}
+/// busken i maskerna som träden: vit i ljusmasken (platt), lyst av solen i sakmasken, svart i ID-bilden (skymmer ansikten
+/// bakom sig); skalen syns bara i färgbilden
+fn buske_masker(b: &Option<Buske>, mask: &mut Scene, smask: &mut Scene, id: &mut Scene) {
+    let Some(b) = b else { return };
+    for &m in &b.meshar {
+        if let Some(x) = mask[m].mesh_mut() { x.material = Material::unlit(Rgb::WHITE); }
+        if let Some(x) = smask[m].mesh_mut() { x.material = Material::standard(Rgb::WHITE).roughness(1.).metalness(0.); }
+        if let Some(x) = id[m].mesh_mut() { x.material = Material::unlit(Rgb::hex(0)); }
+    }
+    for &s in &b.skal { mask[s].visible = false; smask[s].visible = false; id[s].visible = false; }
+}
+
 /// hur mycket senare de små börjar äta (s): först går de fram till busken
 fn busk_fordrojning() -> f64 { if lager_pa() { 1.4 } else { 0. } }
 /// 1 om mamman äter i rad 05 (som förut), 0 med busken
@@ -416,13 +513,51 @@ fn till_busken(v: &mut [Vag; 5]) {
     lagg(bl, b, vec3(0.5, 0., 0.0));
     satt(bl, r("06b") + 0.8, vec3(0.5, 0., 0.0));
     bl.v.push((b, PI));
-    // det gula: står redan vänster bakom busken, ett litet steg fram; till mamma framför busken
+    // det gula: kommer in framför busken till vänster (busken skymmer allt bakom sig, mamma står där), ett litet steg fram;
+    // till mamma framför busken
     let g = &mut v[GUL];
-    lagg(g, a, vec3(1.6, 0., -2.8));
-    lagg(g, b, vec3(2.1, 0., -2.75));
-    satt(g, r("06b") + 0.95, vec3(2.1, 0., -2.75));
+    satt(g, 21.0, vec3(-0.1, 0., -2.4));
+    lagg(g, a, vec3(-0.1, 0., -2.4));
+    lagg(g, b, vec3(0.2, 0., -2.2));
+    satt(g, r("06b") + 0.95, vec3(0.2, 0., -2.2));
     lagg(g, r("06b") + 2.0, vec3(0.0, 0., -1.5));
     satt(g, r("06b") + 3.0, vec3(2.3, 0., 0.4));
     for k in g.k.iter_mut() { if (k.0 - (r("06b") + 3.0)).abs() < 1e-6 { k.0 = r("06b") + 3.6; } }
     g.v.push((b, 0.));
+    // mamma: går in bakom busken i början av rad 05 (huvudet och ryggen över den), och därifrån till kottepalmen i 06
+    let m = &mut v[MAMMA];
+    let bakom = vec3(3.2, 0., -1.5);
+    let p0 = m.pos(a);
+    lagg(m, a, p0);
+    lagg(m, r("05") + 1.8, bakom);
+    satt(m, r("06") + 0.1, bakom);
+    for k in m.k.iter_mut() { if (k.0 - (r("06") + 0.1)).abs() < 1e-6 { k.0 = r("06") - 0.6; } }
+    m.v.push((r("05") + 1.8, -1.0));
+}
+
+/// manus 4 (Sanna 20/12: "maybe leafs cover and move and reveal the mama"): när kameran sjunker ner i ängen i rad 03 kommer stora,
+/// oskarpa ormbunksblad upp framför kameran, täcker bilden och glider isär åt sidorna så att mamma syns. BLAD=0 stänger av
+fn blad_rida<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
+    if std::env::var("BLAD").is_ok_and(|v| v == "0") { return Svgr::empty(); }
+    let t0 = r("03");
+    let (upp, isar) = (mjuk((t - (t0 - 0.9)) / 1.2), mjuk((t - (t0 + 0.6)) / 1.5));
+    if upp <= 0. || isar >= 1. { return Svgr::empty(); }
+    let (Some(a), Some(b)) = (ctx.get_image("lager-blad-1.png"), ctx.get_image("lager-blad-2.png")) else { return Svgr::empty() };
+    // (bild, mitt x, bredd, sida −1/+1, lutning, fas): tuvorna i rad tvärs över bilden; vänster halva glider åt vänster, höger åt höger
+    let tuvor = [(&a, 180., 1150., -1., -0.12, 0.), (&b, 620., 1250., -1., 0.05, 1.1), (&a, 1000., 1200., 1., -0.04, 2.3), (&b, 1380., 1250., 1., 0.1, 0.6), (&a, 1800., 1150., 1., 0.14, 1.7)];
+    let v: Vec<Svgr<'a>> = tuvor.iter().map(|&(im, x, w, sida, lut, fas)| {
+        let h = w * 1.25;
+        let y = 1080. + 120. - h * upp - 60. * isar;
+        let dx = sida * (1150. * isar + 120. * isar * isar);
+        let vrid = (lut + sida * 0.25 * isar + 0.02 * (t * 1.3 + fas).sin()).to_degrees();
+        fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) rotate({:.2})", x + dx, y + h, vrid)}>
+            <image href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />
+        </g>)
+    }).collect();
+    fframes::svgr!(<g filter="url(#bladmjuk)">
+        <defs><filter id="bladmjuk" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB">
+            <feGaussianBlur stdDeviation="5" /><feColorMatrix type="matrix" values="0.82 0 0 0 0  0 0.86 0 0 0  0 0 0.84 0 0  0 0 0 1 0" />
+        </filter></defs>
+        {v}
+    </g>)
 }
