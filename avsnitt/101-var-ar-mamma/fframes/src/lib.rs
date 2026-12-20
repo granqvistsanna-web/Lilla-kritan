@@ -1018,13 +1018,12 @@ impl Prov {
                 h.stor = 0.15 * fo(t, r("20"), r("21") + 5., 0.4);
             }
             BLA | GUL => {
-                // 03 tittar upp mellan bladen; 06b skuttar till och fnissar när marken skakar
+                // 03 tittar upp mellan bladen; 06b fnissar när marken skakar (skutten på mammas steg borttagna, Sanna 20/12: "skip thing where kids jump on mama steps")
                 let s = if i == BLA { 0. } else { 0.12 };
                 h.titt = 0.7 * fo(t, r("03") + 0.6 + s, r("03b") + 2.0, 0.5);
                 h.upp = 0.28 * fo(t, r("03") + 0.6 + s, r("03b") + 2.0, 0.5);
                 h.glad = fo(t, r("03") + 0.8, r("03b") + 2.0, 0.4) + fo(t, 41.0, 43.5, 0.3);
                 h.mun = 0.3 * h.glad + 0.3 * bump(t, 41.11 + s, 0.9);
-                h.hopp = hopp(t, 39.55 + s, 0.12) + hopp(t, 40.45 + s, 0.12);
             }
             _ => {}
         }
@@ -1137,9 +1136,10 @@ impl Prov {
                 if let Some(&id) = f.ben.get(*namn) {
                     let kf = k as f64;
                     let y = (1. - gar) * (0.05 + 0.03 * h.titt + h.svans) * (TAU * t / 2.6 - 0.7 * kf + fas).sin() + h.vifta * (TAU * t / 0.8 - 0.9 * kf).sin()
-                        + svang * 0.07 * (TAU * cyk - 0.15 * kf).sin();
-                    // lyftet: +z böjer mammans svansben uppåt (−z ner i marken, x vrider bara)
-                    let z = svang * (0.03 + 0.01 * kf) * (0.6 + 0.4 * (2. * TAU * cyk - 0.6 * kf).sin());
+                        + svang * 0.13 * (TAU * cyk - 0.15 * kf).sin();
+                    // lyftet: +z böjer mammans svansben uppåt (−z ner i marken, x vrider bara). Bågen syns knappt i profil (Sanna 20/12:
+                    // "tail swing is still hard to see from the side"), så svansen lyfts när den svänger ut åt sidan och sänks mitt i svepet
+                    let z = svang * ((0.018 + 0.006 * kf) + 0.06 * (TAU * cyk - 0.15 * kf).sin().abs());
                     sc[id].rotation = sc[id].rotation * rot_inom(i == DINO, namn, 0., y, z);
                 // när de bara står (04–06 och efter askskakningen till 08) leker de
                 lek(&mut h, t, i == BLA, self.huvud(if i == BLA { GUL } else { BLA }, t), &[(r("03b") + 2.6, r("06b") - 0.6), (r("06b") + 4.8, r("08") - 0.3)]);
