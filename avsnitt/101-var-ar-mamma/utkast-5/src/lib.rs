@@ -18,6 +18,7 @@ include!("delat.rs");
 include!("rader.rs");
 include!("utseende.rs");
 include!("lager.rs");
+include!("troll3d.rs");
 
 pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
@@ -436,6 +437,8 @@ pub struct Prov {
     bakgrund: String,
     /// kameravinklarna ur fusklappen, kamerans höjd per rad (Sanna 20/12: "Keep all four"); ANGLAR=0 stänger av dem för jämförelse
     anglar: bool,
+    /// trollsländan i 3D (troll3d.rs); None med TROLL2D=1
+    troll3d: Option<Troll3d>,
 }
 
 /// en sten som kritan ritar: dragen och rutan (kr::mat), konturen i bild (för fyllmasken), mitt och radie
@@ -653,6 +656,7 @@ impl Prov {
                 if fran.is_finite() { dolda.push((g, fran)); dolda.push((s_, fran)); }
             }
         }
+        let troll3d = (!troll2d()).then(|| Troll3d::ny(&mut farg, &korn, &mut skal));
         // ormbunkarna: platta kort mot kameran (urklipp, alfagräns 0,5), ett band bakom dinorna och små grupper vid kanterna,
         // aldrig framför den främre raden. Fyra varianter (../../../../produktion/sculta/da1-krita/ormbunkar.py)
         let bilder: [(&[u8], &[u8]); 4] = [
@@ -726,6 +730,7 @@ impl Prov {
         for (i, &m) in meshar.iter().enumerate() { if let Some(x) = id[m].mesh_mut() { x.material = Material::unlit(Rgb::hex(((id_ton(i) * 255.).round() as u32) << 16)); } }
         for &m in &saker { if let Some(x) = mask[m].mesh_mut() { x.material = Material::unlit(Rgb::WHITE); } }
         for &m in &saker { if let Some(x) = id[m].mesh_mut() { x.material = Material::unlit(Rgb::hex(0)); } }
+        if let Some(tr) = &troll3d { tr.masker(&mut mask, &mut smask, &mut id); }
         // ormbunkarna: vita i maskerna (platt målade, inget ljus), svarta i ID-bilden (skymmer ansikten bakom sig); formen ur alfan
         for &(o, _, v, _, _) in &ormar {
             let vit = |c: Rgb| { let mut m = Material::unlit(c).transparent().side(Side::Double); m.map = Some(tex[v].1.clone()); m.depth_write = true; m };
@@ -738,7 +743,7 @@ impl Prov {
         let mut p = Prov { farg, mask, smask, tmask, id, figurer, skal: skal_far, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear),
             renderer_id: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).antialias(false), dolda, ormar, vyer: vec![], stenyta, sten_rit: vec![], spar: vec![], spar_drag: vec![], spar_ruta: [0.; 4],
             fran: tid("FRAN").unwrap_or(0.), till: tid("TILL").unwrap_or(SCENLANGD), bakgrund: std::env::var("BAKGRUND").unwrap_or(PLATTA.into()),
-            anglar: std::env::var("ANGLAR").map_or(true, |v| v != "0") };
+            anglar: std::env::var("ANGLAR").map_or(true, |v| v != "0"), troll3d };
         // gräset är målat i bakgrunden (gras-1, Sanna 20/12: "can we create a bg with high grass built in to it", "Use 1");
         // 3D-ormbunkarna är bara väggen i akt 2, där gräset ska vara för högt för dinon
         p.vyer = p.vyer();
@@ -1206,6 +1211,7 @@ impl Prov {
     /// alla figurer i bildrutan: väg, gång, blick, hals, svans, hopp, vinkning; saker och ormbunkar
     fn posera(&self, sc: &mut Scene, t: f64) -> Vec<Min> {
         for &(n, fran) in &self.dolda { sc[n].visible = t >= fran; }
+        self.posera_troll(sc, t);
         // ormbunkarna vajar lite i vinden kring sin fot och viker undan åt sidan där triceratopsen går (inget går genom bladen)
         let tf = &self.figurer[TRI];
         let (tp, ty) = (tf.vag.pos(t), tf.vag.vrid(t, tf.yaw0) as f32);
@@ -1461,7 +1467,8 @@ impl Video for Prov {
         }
         // trollsländan (rad 07–09): kroppen och två vingar som slår, framför dinon
         let mut troll: Vec<Svgr<'a>> = vec![];
-        if let (Some((p, hoger, op)), Some(kr), Some(vi)) = (self.trollslanda(t), ctx.get_image("trollslanda-kropp.png"), ctx.get_image("trollslanda-vinge.png")) {
+        // TROLL2D=1: den platta bilden (annars är trollsländan i 3D, troll3d.rs)
+        if let (true, Some((p, hoger, op)), Some(kr), Some(vi)) = (troll2d(), self.trollslanda(t), ctx.get_image("trollslanda-kropp.png"), ctx.get_image("trollslanda-vinge.png")) {
             if let Some(q) = cam.project(p, WIDTH as f32, HEIGHT as f32) {
                 let w = cam.pixel_size(p, 0.6, HEIGHT as f32) as f64;
                 let hh = w * 400. / 1137.;
