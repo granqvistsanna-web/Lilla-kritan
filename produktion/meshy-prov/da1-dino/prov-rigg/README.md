@@ -75,7 +75,7 @@ Kombinerade lägen (`oversikt/5`, med `dino4-rigg.glb`): **sitta** (höften −4
 
 ## dino5: knän och hasor för djupa böjar (20/12)
 
-`dino5-rigg.glb` = dino4 + `laga-knan.py --mitt 0.02 --band 0.09` (förslag, används inte än). Meshy lade övergången mellan över- och underben 10–15 cm under knäleden, så underbenet vreds kring en punkt ovanför sin egen hud och huden viktes till en kil (den taggiga ljusa kilen och V-vecket vid knät, den kantiga hasan). Skriptet fördelar om vikten mellan övre ben och knä/hasa med en mjuk övergång ±9 cm kring leden (2 cm nedanför); tår, kropp och mage orörda.
+`dino5-rigg.glb` = dino4 + `laga-knan.py --mitt 0.02 --band 0.09`. **I bruk sedan 20/12 (Sanna: "Yes, switch to dino5")**: kopierad till `../dino5-rigg.glb` och laddad i 101, Mat i trädet, `../fframes` och syskonens fframes; `dino3-rigg.glb` ligger kvar orörd. Meshy lade övergången mellan över- och underben 10–15 cm under knäleden, så underbenet vreds kring en punkt ovanför sin egen hud och huden viktes till en kil (den taggiga ljusa kilen och V-vecket vid knät, den kantiga hasan). Skriptet fördelar om vikten mellan övre ben och knä/hasa med en mjuk övergång ±9 cm kring leden (2 cm nedanför); tår, kropp och mage orörda.
 
 - **Vika-läget** (`?svep=vika`: fram övre +35°, knä +85°, bak övre −55°, hasa +100°, `oversikt/8`, överst dino4, nederst dino5): dino4 får V-veck och ljus kil vid framknät och en kantig hasa; dino5 viks runt och mjukt. Kvar finns några tunna veckstreck.
 - **Nya gränser med dino5:** framknä 0…+90° (bakåt −45 som förut), hasa 0…+110°, bak övre −55° när hasan samtidigt viks (benet ligger då mot magen). Fram övre +35° går när knät är vikt.
