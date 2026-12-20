@@ -46,8 +46,8 @@ const ROST: [(&str, f64, f64); 23] = [("01-hej-dinon", 3.20, 3.40), ("02-ater-bl
     ("05-var-ar-mamma", 17.90, 4.15), ("06-mamma-svarar", 23.70, 2.59), ("07-dar-ar-mamma", 29.45, 3.22), ("08-titta-frukt", 32.65, 4.71),
     ("09-en-frukt", 36.80, 3.97), ("10-mamma-nar-hogt", 40.10, 3.74), ("11-stor-och-liten", 44.70, 4.69), ("12-kan-dinon-ocksa", 48.20, 6.07),
     ("13-for-hogt", 51.60, 10.60), ("14-nar-inte", 55.10, 6.43), ("15-lite-ledsen", 58.95, 9.51),
-    ("17-ritar-nagot", 65.80, 6.26), ("18-en-sten", 71.00, 3.81), ("19-tack-kritan", 73.65, 3.20), ("20-nu-nar-dinon", 76.85, 2.78),
-    ("21-mums", 79.35, 3.01), ("22-ater-tillsammans", 87.00, 4.27), ("23-en-dag", 92.00, 4.54), ("24-hej-da", 99.50, 3.11)];
+    ("17-ritar-nagot", 65.80, 5.98), ("18-en-sten", 71.00, 3.81), ("19-tack-kritan", 73.65, 2.80), ("20-nu-nar-dinon", 76.85, 2.78),
+    ("21-mums", 79.35, 3.01), ("22-ater-tillsammans", 87.00, 4.27), ("23-en-dag", 92.00, 4.34), ("24-hej-da", 99.50, 3.11)];
 /// dinornas rörelser i verklig tid
 /// början: barnet äter blad (dopp med huvudet), tittar i kameran och nickar (hej), tittar åt vänster och höger, ropar, lyssnar
 const ATA: [(f64, f64); 2] = [(-0.8, 2.4), (6.9, 15.3)];
