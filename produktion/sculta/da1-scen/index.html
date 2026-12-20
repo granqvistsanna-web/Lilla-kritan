@@ -109,7 +109,8 @@ const tuvor = [0, 1, 2, 3, 4, 5].map(v => { const W = 128, H = 128, cv = Object.
     for (let k = 0; k <= 60; k++) { const t = k / 60, u = 1 - t, x = u * u * x0 + 2 * u * t * cx + t * t * x1, y = u * u * H + 2 * u * t * cy + t * t * y1, w = bred * (1 - t * 0.92);
       for (let j = 0; j < 5; j++) { g.globalAlpha = 0.35 + slump() * 0.5; g.beginPath(); g.arc(x + (slump() - 0.5) * w, y + (slump() - 0.5) * 1.5, 0.6 + slump() * w * 0.45, 0, 7); g.fill(); } } }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; });
-const tuva = (x, z, h) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tuvor[Math.floor(slump() * tuvor.length)], alphaTest: 0.25 }));
+const tuva = (x, z, h) => { if (V && x > V[0] && x < V[1] && z > V[2] - 0.3 && z < V[3] + 0.3) return;   // inget gräs på vattnet
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tuvor[Math.floor(slump() * tuvor.length)], alphaTest: 0.25 }));
   sp.center.set(0.5, 0.04); sp.position.set(x, 0, z); sp.scale.set(h * (slump() < 0.5 ? 1 : -1), h, 1); scene.add(sp); };
 const GRAS = Number(Q.get('gras') ?? 40);
 const tradfotter = [];
@@ -141,15 +142,20 @@ for (const s of SAKER) {
 }
 if (GRAS) { for (const [x, z] of tradfotter) for (let i = 0; i < 9; i++) { const a = slump() * 6.28, rr = 0.35 + slump() * 0.6; tuva(x + Math.cos(a) * rr, z + Math.sin(a) * rr + 0.2, 0.22 + slump() * 0.18); }
   for (let i = 0; i < GRAS; i++) tuva(-8 + slump() * 16, -3 + slump() * 9, 0.14 + slump() * 0.14); }
-if (V) { if (vtex) vtex.repeat.set((V[1] - V[0]) / 4, (V[3] - V[2]) / 4);
-  const w = new THREE.Mesh(new THREE.PlaneGeometry(V[1] - V[0], V[3] - V[2]), new THREE.MeshBasicMaterial(vtex ? { map: vtex } : { color: 0x7CCBC8 }));
+if (V) { if (vtex) vtex.repeat.set((V[1] - V[0]) / 9, (V[3] - V[2]) / 9);   // större och lugnare (Sanna 20/12)
+  const w = new THREE.Mesh(new THREE.PlaneGeometry(V[1] - V[0], V[3] - V[2]), vtex ? new THREE.ShaderMaterial({ uniforms: { map: { value: vtex }, platt: { value: new THREE.Color(0x86CFC9) }, offx: { value: 0 } },
+    vertexShader: `varying vec2 vuv; void main(){ vuv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `uniform sampler2D map; uniform vec3 platt; uniform float offx; varying vec2 vuv;
+      void main(){ vec3 t = texture2D(map, vuv * vec2(${(V[1] - V[0]) / 9}, ${(V[3] - V[2]) / 9}) + vec2(offx, 0.)).rgb; gl_FragColor = vec4(mix(platt, t, 0.45), 1.);
+#include <colorspace_fragment>
+}` }) : new THREE.MeshBasicMaterial({ color: 0x7CCBC8 }));
   w.rotation.x = -Math.PI / 2; w.position.set((V[0] + V[1]) / 2, 0, (V[2] + V[3]) / 2); scene.add(w);
   for (const zz of [V[2], V[3]]) { const l = new THREE.Mesh(new THREE.PlaneGeometry(V[1] - V[0], 0.06), new THREE.MeshBasicMaterial({ color: 0xE8F6F2 })); l.rotation.x = -Math.PI / 2; l.position.set((V[0] + V[1]) / 2, 0.004, zz); }
 }
 window.DURATION = LANGD; window.LJUD = [];
 const K0 = new THREE.Vector3(KAM[0], KAM[1], KAM[2]), M0 = new THREE.Vector3(KAM[3], KAM[4], KAM[5]);
 window.seek = async t => {
-  if (vtex) vtex.offset.x = -t * FART / 4;
+  if (vtex) { vtex.offset.x = -t * FART / 9; scene.traverse(o => { if (o.material?.uniforms?.offx) o.material.uniforms.offx.value = vtex.offset.x; }); }
   for (const rm of ringar) { const f = ((t + rm.userData.fas) / 2.2) % 1; rm.scale.setScalar(rm.userData.r0 * (1.02 + 0.5 * f)); rm.material.opacity = 0.75 * (1 - f) * Math.min(1, f * 6); }
   for (const [g, y0] of gupp) { g.position.y = y0 + 0.025 * Math.sin(t * 2.2); g.rotation.z = 0.02 * Math.sin(t * 1.6); }
   if (KAM2) { const k = t / LANGD, e = k * k * (3 - 2 * k);
