@@ -10,6 +10,24 @@ Hjältens egna filer och Mat i trädet är orörda; texturen och modellen läses
 - bortre brynet synligt och näsborrar som rör sig (hennes egna önskemål, gjorda)
 - alla uttryck och stunder: *"great keep"*, *"approve"*; tungan gjordes om efter *"tounge needs work"* (kommer ut ur munnen, bred bas, rund spets som lutar mot mungipan, mittfåra)
 
+
+## Mamman och syskonen (20/12)
+
+Sanna: *"Put the approved expression table on mamma and the two siblings too, same lids, brows, nostrils and tongue"*. Samma tabell (`uttryck.rs`) och samma ansiktsritning gäller alla fyra; figuren väljs med `UTTR_FIGUR`:
+
+```
+UTTR_FIGUR=mamma UTTR_LISTA=glad,ledsen cargo run --release -- render --draft -o stills/klipp-mamma.mp4
+UTTR_FIGUR=bla python3 ark.py lugn,glad,ledsen --ut stills/ark-bla.jpg
+```
+
+`hjalte` (standard), `mamma`, `bla`, `gul`. Inställningarna per figur står i `FIGURER` i `src/lib.rs`: modell, ansikte.json, kontur, halsben, munnens färg och storlek, kinder, tunga, linjefärg och skugga. De är samma värden som familjens videoprov (`../../da1-syskon-bla/fframes/src/lib.rs`). Figurernas egna filer läses men ändras inte.
+
+- **Huvudet:** vridning och lutning fördelas på figurens halsben med andelarna i `hals`, nicken jämnt på alla. Mammans långa hals har sex ben. Halsen lyfts i första benet och tas emot i sista.
+- **Mamman:** har fransar (tre på det öppna ögat och två på den glada bågen), tjockare bågar och tidigare toning av det bortre ögat, som i Mat i trädet. Fransarna döljs när locket är nere, alltså i nöjd och mysblund.
+- **Syskonen:** munnen är exporterad i ett halsbens rum (`mun_ben`) och räknas om till huvudets.
+- **Kameran:** avståndet skalas efter huvudets storlek (ansikte.json `skala`).
+- **Arken** heter `stills/ark-mamma.jpg`, `ark-bla.jpg` och `ark-gul.jpg`. Klippet `stills/familjen-uttryck.mp4` (72 s) visar mamman, det blå syskonet och det gula, tio uttryck var.
+
 ## Köra
 
 ```
