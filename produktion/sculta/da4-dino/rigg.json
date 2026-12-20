@@ -1,0 +1,81 @@
+{
+ "upp": "z (i glb: y)",
+ "fram": "-y",
+ "vridpunkter": {
+  "kropp": [
+   0,
+   0,
+   0.3
+  ],
+  "kam": [
+   0,
+   0.04,
+   1.4
+  ],
+  "arm_v": [
+   -0.45,
+   -0.04,
+   0.74
+  ],
+  "arm_h": [
+   0.45,
+   -0.04,
+   0.74
+  ],
+  "ben_v": [
+   -0.19,
+   0.0,
+   0.4
+  ],
+  "ben_h": [
+   0.19,
+   0.0,
+   0.4
+  ],
+  "svans": [
+   0.18,
+   0.3,
+   0.5
+  ]
+ },
+ "foralder": {
+  "kam": "kropp",
+  "arm_v": "kropp",
+  "arm_h": "kropp",
+  "ben_v": "kropp",
+  "ben_h": "kropp",
+  "svans": "kropp"
+ },
+ "delar": {
+  "kropp": [
+   "kropp",
+   "mage",
+   "prickar",
+   "bullar",
+   "ogon",
+   "glans",
+   "kinder",
+   "mun"
+  ],
+  "kam": [
+   "kam"
+  ],
+  "svans": [
+   "svans"
+  ],
+  "arm_v": [
+   "arm_v"
+  ],
+  "arm_h": [
+   "arm_h"
+  ],
+  "ben_v": [
+   "ben_v",
+   "fot_v"
+  ],
+  "ben_h": [
+   "ben_h",
+   "fot_h"
+  ]
+ }
+}

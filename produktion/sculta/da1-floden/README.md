@@ -1,0 +1,16 @@
+# DA-1 floden
+
+Sakerna till avsnitt 3 *Över floden* (sköldpaddan): fem stenar över vattnet där en fattas, och hjälpstenen som först är för liten, sedan för stor, sedan lagom.
+
+- **Delar** (var för sig vid origo, scenen ställer ut dem; z = 0 är vattenytan):
+  - `kliv1`–`kliv4`: kliv-stenar, 0,9–1,0 m breda, platt topp 0,14–0,18 m över vattnet, ner till −0,4 m. Dinon (1,0) står på dem.
+  - `lagom`: den femte stenen, samma sort, den som fattas.
+  - `for_liten`: 0,34 m, en sten dinon kan bära men som inte räcker.
+  - `for_stor`: 1,9 m bred och 1,05 m hög, för stor att flytta.
+  - `flodbank`: 14 m lång mjuk vall i sand, vågig kant mot vattnet (sculta y = 0), sluttar mot land (y 0–3,5), tunnar ut i ändarna. Vänd den 180° för den andra stranden.
+  - `smasten0`–`smasten4`: småsten på banken.
+- **Form:** organiska stenar, loft med oregelbunden kontur och platt topp. Lila-grå som `da1-sten`, fem lite olika toner.
+- **Textur:** `tex/sten.png` (ljushet 176–255) ur Flow-bilden `tex/flow-sten-original.jpg` (huvudsessionens `da1-texturer` scen 3), gjord med `../da1-kottepalm/tex/ljushet.py`. Sanden har kritkornet.
+- **Vattnet** görs i koden i filmen; förhandsvisningen har en turkos yta (`?vatten=`).
+- **Bygga:** `python3 bygg.py && npx -y sculta-3d eval --strict --scene --out floden.glb --render floden.png --view quad floden.sculta`
+- **Stillbild:** `floden-scen.jpg`, med `../da1-scen/` (dinon och sköldpaddan för storleken).

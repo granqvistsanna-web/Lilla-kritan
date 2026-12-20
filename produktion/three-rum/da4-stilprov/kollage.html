@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>DA-4 stilprov: kollage över 2D-bakgrund</title>
+<style>
+html, body { margin: 0; background: #FAF8F2; overflow: hidden; } canvas { display: block; width: 100vw; height: 100vh; }
+#etikett { position: fixed; left: 3vh; top: 2.6vh; font: 600 3.2vh/1 system-ui, sans-serif; color: #4a3a46; background: #fffdf7cc; padding: 1vh 1.6vh; border-radius: 1vh; }
+#etikett:empty { display: none; }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="etikett"></div>
+<!-- DA-1 stilprov A/B/C (2026-12-20): hjälten, den rosa Meshy-dinon (../../meshy-prov/da1-dino/dino5-rigg.glb, ansiktet ur ansikte.json),
+     som stillbild över en 2D-bakgrund.
+     ?look=a  dagens behandling: texturen i toon, hallonröd kontur (inverterat skal, som prov-poser), tunn vit kant, mjuk kontaktskugga
+     ?look=b  pappersbitar (standard): texturen läses bara som platta färgytor (kollage-klasser.png ur kollage-klasser.py), platt färg +
+              EN skuggton, gränsen klottrad med kritstreck som sitter på kroppen (bindposens rum), svagt vaxkorn, ingen mörk kontur,
+              mörkare egen färg där en bit ligger över en annan, magen och taggarna egna bitar, benen och svansen egna bitar,
+              kollageskuggor, handklippt vit kant, poserna på tvåor (?tvaor=0 av)
+     ?bg=malad  101:s äng (gras-2-bred.jpg), ?bg=platt  bakgrund-platt.js (ritaBakgrund(w, h)), annars en enkel platshållare
+     ?t=  tid, ?etikett=1 visar en etikett. Ingen line boil. Rörelse: andas, lutar huvudet mot kameran 1,4–3,8 s, svansen, ett lugnt hopp 4,0–5,3 s.
+     Kontrakt som render.mjs: ready, seek(t), DURATION.
+     Rendera: node produktion/three-rum/render.mjs produktion/three-rum/da4-stilprov 1.6 --sida kollage.html --fraga 'look=b&bg=malad' -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const Q = new URLSearchParams(location.search);
+const A = Q.get('look') === 'a', BG = Q.get('bg') ?? 'malad', TVAOR = !A && Q.get('tvaor') !== '0';
+if (Q.get('etikett')) document.getElementById('etikett').textContent = `${A ? 'A dagens' : 'B papper'} · ${BG}`;
+const DURATION = 7, W = innerWidth, H = innerHeight, PX = H / 1080;   // PX: mått i px vid 1080
+const DINO = '../../meshy-prov/da1-dino/';
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scen = new THREE.Scene();
+const NEAR = 0.1, FAR = 60, cam = new THREE.PerspectiveCamera(30, W / H, NEAR, FAR);   // som prov-poser
+const LJUS = new THREE.Vector3(-2, 4, 3).normalize();
+const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.copy(LJUS).multiplyScalar(6); scen.add(sol);   // A: som da1-dino/index.html
+scen.add(new THREE.AmbientLight(0xffffff, 1.1));
+
+// ---- kritstreck och vaxkorn: fast frö, kakelbara ----
+function rng(fro) { let f = fro; return () => (f = (f * 16807) % 2147483647) / 2147483647; }
+function streck(n, antal, [l0, l1], [b0, b1], vinkel, spridning, alfa, fro, sudd = 0) {
+  const r = rng(fro), c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, n, n); x.strokeStyle = '#fff'; x.lineCap = 'round';
+  for (let i = 0; i < antal; i++) {
+    const cx = r() * n, cy = r() * n, a = vinkel + (r() - .5) * spridning, L = l0 + r() * (l1 - l0), dx = Math.cos(a) * L / 2, dy = Math.sin(a) * L / 2;
+    x.globalAlpha = alfa * (.55 + .45 * r()); x.lineWidth = b0 + r() * (b1 - b0);
+    for (const ox of [-n, 0, n]) for (const oy of [-n, 0, n]) {
+      if (cx + ox < -L || cx + ox > n + L || cy + oy < -L || cy + oy > n + L) continue;
+      x.beginPath(); x.moveTo(cx + ox - dx, cy + oy - dy); x.lineTo(cx + ox + dx, cy + oy + dy); x.stroke();
+    }
+  }
+  if (sudd) { x.globalAlpha = 1; x.filter = `blur(${sudd}px)`; x.drawImage(c, 0, 0); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+const streckT = streck(1024, 1900, [30, 85], [5, 10], -0.7, 0.45, 1, 11, 0.8);   // korta snedställda vaxdrag (skuggans gräns)
+const vaxT = streck(1024, 14000, [6, 22], [1.2, 2.6], -0.7, 0.9, 0.35, 29);      // fint vaxkorn i färgen
+
+// skinning-bitarna, samma i färg- och id-passet; vP/vNr i bindposen (sitter på kroppen), vN i världen
+const VERT = /* glsl */`
+  #include <common>
+  #include <skinning_pars_vertex>
+  uniform float utvidga;
+  varying vec3 vP, vNr, vN; varying vec2 vUv; varying vec4 vBen; varying float vSvans;
+  attribute vec4 benV; attribute float svansV;
+  void main() {
+    #include <beginnormal_vertex>
+    #include <skinbase_vertex>
+    #include <skinnormal_vertex>
+    #include <begin_vertex>
+    transformed += normal * utvidga;
+    #include <skinning_vertex>
+    vP = position; vNr = normal; vUv = uv; vBen = benV; vSvans = svansV;
+    vN = normalize(mat3(modelMatrix) * objectNormal);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(transformed, 1.);
+  }`;
+const TRI = /* glsl */`
+  float tri(sampler2D t, vec3 p, vec3 n, float sk) {   // triplanar i bindposens rum: sitter på kroppen, simmar inte
+    vec3 w = pow(abs(normalize(n)), vec3(4.)); w /= w.x + w.y + w.z + 1e-5;
+    return texture2D(t, p.zy / sk).r * w.x + texture2D(t, p.xz / sk + .31).r * w.y + texture2D(t, p.xy / sk + .67).r * w.z;
+  }
+  uniform sampler2D tKl;
+  float klass(vec2 uv) { return floor(texture2D(tKl, uv).r * 255. / 50. + .5); }   // 0 rosa, 1 mage, 2 taggar, 3 prickar, 4 klor`;
+
+// ---- texturen som färgytor (look B) ----
+const FARG = await (await fetch('kollage-farger.json')).json();
+const klassT = await new THREE.TextureLoader().loadAsync('kollage-klasser.png');
+klassT.flipY = false; klassT.minFilter = klassT.magFilter = THREE.NearestFilter; klassT.generateMipmaps = false;
+const ljusFarg = h => new THREE.Color(h);
+function morkTon(c) {   // samma kulör, mörkare och lite mättare (aldrig grå), lite mot rosa/magenta
+  const h = {}; c.getHSL(h, THREE.SRGBColorSpace);
+  return new THREE.Color().setHSL((h.h + 0.99) % 1, h.s * 0.92, h.l * 0.86, THREE.SRGBColorSpace);
+}
+const PAL = [FARG.rosa, FARG.gradde, FARG.magenta, FARG.magenta, FARG.gradde].map(ljusFarg);
+const papper = () => new THREE.ShaderMaterial({
+  uniforms: { pal: { value: PAL }, palS: { value: PAL.map(morkTon) }, L: { value: LJUS }, tS: { value: streckT }, tW: { value: vaxT }, tKl: { value: klassT }, utvidga: { value: 0 } },
+  vertexShader: VERT,
+  fragmentShader: /* glsl */`
+    uniform vec3 pal[5], palS[5], L; uniform sampler2D tS, tW; varying vec3 vP, vNr, vN; varying vec2 vUv; ${TRI}
+    void main() {
+      int k = int(klass(vUv)); vec3 bas = pal[0], sk = palS[0];
+      for (int i = 1; i < 5; i++) if (i == k) { bas = pal[i]; sk = palS[i]; }
+      float l = dot(normalize(vN), L) * .5 + .5;
+      float s = tri(tS, vP, vNr, 1.5);
+      float x = l - .42 + (s - .5) * .3;                    // tröskeln genom kritstrecken
+      float fw = fwidth(x) * .75 + 1e-4, m = smoothstep(-fw, fw, x);
+      vec3 c = mix(sk, bas, m);
+      c *= .968 + .064 * tri(tW, vP, vNr, .55);             // svagt vaxkorn i färgen
+      gl_FragColor = vec4(c, 1.);
+    }`
+});
+
+// ---- id-passet: r = bitens nummer, g = figur, b = kritvärde på kroppen ----
+// bitar: 1 kropp med hals och huvud, 2–5 benen, 6 svansen; look B: 20 magen (och klorna), 21 taggarna och kammen
+const idMaterial = (utvidga = 0) => new THREE.ShaderMaterial({
+  uniforms: { tW: { value: vaxT }, tKl: { value: klassT }, utvidga: { value: utvidga }, B: { value: A ? 0 : 1 } },
+  vertexShader: VERT,
+  fragmentShader: `uniform sampler2D tW; uniform float B; varying vec3 vP, vNr, vN; varying vec2 vUv; varying vec4 vBen; varying float vSvans; ${TRI}
+    void main() { float k = klass(vUv), id = 1., m = 1. - vBen.x - vBen.y - vBen.z - vBen.w - vSvans;   // största vikten, mjukt interpolerad: jämn skarv
+      if (vBen.x > m) { id = 2.; m = vBen.x; } if (vBen.y > m) { id = 3.; m = vBen.y; } if (vBen.z > m) { id = 4.; m = vBen.z; }
+      if (vBen.w > m) { id = 5.; m = vBen.w; } if (vSvans > m) id = 6.;
+      if (B > .5 && (k == 1. || k == 4.)) id = 20.; if (B > .5 && k == 2.) id = 21.;
+      gl_FragColor = vec4(id / 255., 1., tri(tW, vP, vNr, .5), 1.); }`
+});
+
+// ---- hjälten ----
+const gltf = await new GLTFLoader().loadAsync(DINO + 'dino5-rigg.glb');
+const dino = gltf.scene, mesher = []; dino.traverse(o => o.isMesh && mesher.push(o));
+const BEN = {}; dino.traverse(o => o.isBone && (BEN[o.name] = o));
+const ben = n => BEN[n] ?? BEN[n.replace(/\./g, '')];   // three tar bort punkterna i bennamnen
+const VILA = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, b.quaternion.clone()]));
+const vrid = (n, x, y, z) => { const b = ben(n); if (b) b.quaternion.copy(VILA[b.name]).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z))); };
+const BIT = n => /^front.*L(_01)?$/.test(n) ? 2 : /^front.*R(_01)?$/.test(n) ? 3 : /^rear.*L(_01)?$/.test(n) ? 4 : /^rear.*R(_01)?$/.test(n) ? 5 : /^tail/.test(n) ? 6 : 1;
+const texA = A ? await new THREE.TextureLoader().loadAsync(DINO + 'fframes/media/dino-tex-krita.png') : null;
+if (texA) { texA.flipY = false; texA.colorSpace = THREE.SRGBColorSpace; }
+const steg = new THREE.DataTexture(new Uint8Array([110, 110, 110, 255, 185, 185, 185, 255, 255, 255, 255, 255]), 3, 1);
+steg.minFilter = steg.magFilter = THREE.NearestFilter; steg.needsUpdate = true;
+const idMat = new Map(), figur = [];
+function bitar(g, sk) {   // per hörn: vikten för varje ben och svansen (resten är kroppen); id-passet tar den största
+  const si = g.attributes.skinIndex, sw = g.attributes.skinWeight, bv = new Float32Array(si.count * 4), sv = new Float32Array(si.count);
+  for (let i = 0; i < si.count; i++) for (let k = 0; k < 4; k++) { const b = BIT(sk.bones[si.getComponent(i, k)].name), w = sw.getComponent(i, k);
+    if (b >= 2 && b <= 5) bv[i * 4 + b - 2] += w; else if (b === 6) sv[i] += w; }
+  g.setAttribute('benV', new THREE.BufferAttribute(bv, 4)); g.setAttribute('svansV', new THREE.BufferAttribute(sv, 1));
+}
+for (const o of mesher) {
+  o.frustumCulled = false; bitar(o.geometry, o.skeleton);
+  o.material = A ? new THREE.MeshToonMaterial({ map: texA, color: 0xffffff, gradientMap: steg }) : papper();
+  idMat.set(o, idMaterial()); figur.push(o);
+  if (A) {   // dagens kontur: inverterat skal i hallonrött, ojämnt som en kritlinje, skalet följer skelettet (som prov-poser)
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', o.geometry.attributes.position); g.setIndex(o.geometry.index);
+    for (const a of ['skinIndex', 'skinWeight', 'benV', 'svansV']) g.setAttribute(a, o.geometry.attributes[a]);
+    const slat = mergeVertices(g, 1e-4); slat.computeVertexNormals();
+    slat.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(slat.attributes.position.count * 2), 2));
+    const km = new THREE.MeshBasicMaterial({ color: '#B23A62', side: THREE.BackSide });
+    km.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position;
+      float k = 0.75 + 0.25 * sin(position.x * 37.0 + position.y * 23.0) * sin(position.z * 31.0 - position.y * 17.0);
+      transformed += normal * 0.011 * k;`); };
+    const skal = new THREE.SkinnedMesh(slat, km); skal.bind(o.skeleton, o.bindMatrix); skal.frustumCulled = false;
+    o.add(skal); idMat.set(skal, idMaterial(0.011)); figur.push(skal);
+  }
+}
+// fötterna på marken, mitt i origo
+dino.updateMatrixWorld(true);
+const v = new THREE.Vector3(), box = new THREE.Box3();
+for (const o of mesher) for (let i = 0; i < o.geometry.attributes.position.count; i += 3) box.expandByPoint(o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld));
+const mitt = box.getCenter(new THREE.Vector3()), ST = box.getSize(new THREE.Vector3());
+dino.position.set(-mitt.x, -box.min.y, -mitt.z);
+const hel = new THREE.Group(); hel.add(dino); scen.add(hel); hel.updateMatrixWorld(true);
+
+const SIKTE_START = [-3.7 * 2, 1.3, 2.3 * 2];   // ungefärlig kameraplats (prov-posers trekvart), för att veta vilken sida som vänder sig mot kameran
+// ---- ansiktet ur ansikte.json (benens eget rum), som prov-poser: ögon med glans, skugga under ögonen, kinder, näsborrar, mun ----
+const ANS = await (await fetch(DINO + 'ansikte.json')).json(), S = ANS.skala / 1.9;
+const dekaler = [], vandbara = [];
+function rund(farg, mjuk, a = 1) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), col = new THREE.Color(farg);
+  const rgba = o => `rgba(${col.r * 255 | 0},${col.g * 255 | 0},${col.b * 255 | 0},${o})`;
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 63); g.addColorStop(0, rgba(a)); g.addColorStop(mjuk, rgba(a)); g.addColorStop(1, rgba(0));
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function ogaTex() {   // svart oval, stor glans uppe, liten nere (som prov-poser)
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  x.fillStyle = '#1D1416'; x.beginPath(); x.ellipse(128, 128, 126, 126, 0, 0, 7); x.fill();
+  x.fillStyle = '#fff'; x.beginPath(); x.ellipse(160, 84, 36, 36, 0, 0, 7); x.fill();
+  x.globalAlpha = .9; x.beginPath(); x.ellipse(92, 172, 14, 14, 0, 0, 7); x.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const varld = (k, ut) => { const b = ben(k.ben); const p = b.localToWorld(new THREE.Vector3(...k.p)), n = new THREE.Vector3(...k.n).transformDirection(b.matrixWorld);
+  return { b, p: p.addScaledVector(n, ut), n }; };
+function dekal(k, tex, [w, h], ut, ner = 0, ordning = 0) {
+  const { b, p, n } = varld(k, ut);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
+  m.renderOrder = 10 + ordning; m.position.copy(p); m.lookAt(p.clone().add(n));
+  m.scale.set(w, h, 1); m.translateY(-ner); scen.add(m); b.attach(m); dekaler.push(m); m.userData.op = m.material.opacity; vandbara.push(m); return m;
+}
+const OGA = [0.055 * S * 2, 0.068 * S * 2], hud = new THREE.Color(FARG.rosa);
+for (const k of ANS.ogon) {
+  dekal(k, rund(A ? '#D46389' : '#' + morkTon(hud).getHexString(), 0.25, 0.45), [OGA[0] * 1.3 * 1.3, OGA[1] * 0.5 * 1.6], 0.011, OGA[1] * 0.7, 0);   // tonal skugga under ögat
+  dekal(k, ogaTex(), OGA, 0.012, 0, 1);
+}
+for (const k of ANS.kinder) dekal(k, rund('#FF6E87', 0.15, 0.55), [0.14 * S, 0.1 * S], 0.008);
+const nosMitt = ANS.nos.length === 2 ? ANS.nos[0].p.map((x, i) => (x + ANS.nos[1].p[i]) / 2) : null;
+ANS.nos.forEach((k, i) => dekal(nosMitt ? { ...k, p: [nosMitt[0] + (i ? 0.03 : -0.03), nosMitt[1], nosMitt[2]] } : k, rund('#7A2440', 0.6, 0.9), [0.034 * S, 0.022 * S], 0.003));
+{ const hb = ben('head'); let pts = ANS.mun.map(p => hb.localToWorld(new THREE.Vector3(...p)));
+  const kp = new THREE.Vector3(...SIKTE_START), m = pts.length >> 1;   // bara närsidan och lite förbi nosen: den bortre halvan blir ett mörkt streck i konturen
+  if (pts[0].distanceTo(kp) > pts.at(-1).distanceTo(kp)) pts.reverse();
+  pts = pts.slice(0, m + 4);
+  const mun = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, 0.006 * S, 8), new THREE.MeshBasicMaterial({ color: '#7A2440' }));
+  scen.add(mun); hb.attach(mun); dekaler.push(mun); }
+
+// ---- rörelsen: andas, huvudet mot kameran, svansen, ett lugnt hopp (gladhopp i prov-poser) ----
+const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mjuk = x => { x = kl(x); return x * x * (3 - 2 * x); };
+const FRAM = [['frontLeg.L_01', 'frontLwr.L'], ['frontLeg.R_01', 'frontLwr.R']], BAK = [['rearLeg.L_01', 'rearHorselink.L'], ['rearLwr.R', 'rearHorselink.R']];
+const SVANS = ['tail_01', 'tail3', 'tail4', 'tail_04'];
+function hopp(u, s0, h1, h2, hojd) {
+  const sats = mjuk((u - s0) / Math.max(0.05, h1 - 0.05 - s0)) * (1 - mjuk((u - (h1 - 0.05)) / 0.07)), x = kl((u - h1) / (h2 - h1));
+  const luft = u > h1 && u < h2 ? 4 * hojd * x * (1 - x) : 0, indrag = u > h1 && u < h2 ? Math.sin(Math.PI * x) : 0;
+  const land = u > h2 ? Math.sin(Math.PI * kl((u - h2) / 0.4)) : 0;
+  return [luft, Math.min(1, sats + 0.8 * land), indrag];
+}
+let lyft = 0;
+function posera(t) {
+  if (TVAOR) t = Math.floor(t * 12) / 12;   // poserna på tvåor
+  for (const n in BEN) { BEN[n].quaternion.copy(VILA[n]); BEN[n].scale.set(1, 1, 1); }
+  const andas = Math.sin(2 * Math.PI * t / 2.6);
+  if (ben('chest')) ben('chest').scale.setScalar(1 + 0.015 * andas);
+  const luta = mjuk((t - 1.4) / 0.9) - mjuk((t - 3.0) / 0.8);
+  const [luft, tryck, indrag] = hopp(t, 4.0, 4.3, 4.95, 0.14);
+  vrid('neck1', 0.06 * luta - 0.05 * indrag, -0.12 * luta, 0); vrid('head', 0.2 * luta + 0.12 * tryck * (t < 4.3), -0.26 * luta, 0);
+  SVANS.forEach((n, i) => vrid(n, 0.3 * indrag, 0.08 * Math.sin(2 * Math.PI * t / 3.0 - i * 0.5), 0));
+  for (const [o, n] of FRAM) { vrid(o, -0.3 * indrag, 0, 0); vrid(n, 0.6 * indrag, 0, 0); }
+  for (const [, n] of BAK) vrid(n, 0.35 * indrag, 0, 0);
+  hel.position.y = luft; hel.scale.set(1 + 0.025 * tryck, 1 - 0.07 * tryck, 1 + 0.025 * tryck); lyft = luft;
+}
+
+// ---- fast kamera: hjälten ca halva bildhöjden, kroppens mitt vid 40 % av bredden, fötterna vid 79 % ----
+const MAL = { hojd: 0.5, x: 0.40, fot: 0.79 }, SIKTE = new THREE.Vector3(0, 0.62, 0.15), RIKT = new THREE.Vector3(-3.7, 0.68, 2.15).normalize();   // prov-posers trekvart
+function skarm() {
+  const b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 };
+  for (const o of mesher) for (let i = 0; i < o.geometry.attributes.position.count; i += 3) {
+    o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld).project(cam);
+    const x = (v.x * .5 + .5) * W, y = (.5 - v.y * .5) * H;
+    b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y); }
+  return b;
+}
+const iBild = p => { const q = p.clone().project(cam); return new THREE.Vector2((q.x * .5 + .5) * W, (.5 - q.y * .5) * H); };
+posera(0); scen.updateMatrixWorld(true);
+let avst = 5.2;
+for (let i = 0; i < 4; i++) {
+  cam.position.copy(SIKTE).addScaledVector(RIKT, avst); cam.lookAt(SIKTE); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  const b = skarm(); avst *= (b.y1 - b.y0) / (MAL.hojd * H);
+}
+const helt = skarm(), FIGH = helt.y1 - helt.y0;
+const kroppMitt = iBild(new THREE.Vector3().setFromMatrixPosition(ben('hips').matrixWorld).add(new THREE.Vector3().setFromMatrixPosition(ben('chest').matrixWorld)).multiplyScalar(.5));
+cam.setViewOffset(W, H, kroppMitt.x - MAL.x * W, helt.y1 - MAL.fot * H, W, H);
+const RIM = A ? 4 * PX : 3 * PX + 0.01 * FIGH;   // vita kanten: 3 px + 1 % av figurens höjd i bild (A: tunn)
+
+// ---- bakgrunden ----
+async function bakgrund() {
+  if (BG === 'platt') {
+    try { const m = await import('./bakgrund-platt.js'); return { bild: m.ritaBakgrund(W, H), w: W, h: H }; }
+    catch (e) { console.warn('bakgrund-platt.js saknas eller fel, platshållare:', e.message);
+      const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+      x.fillStyle = '#F6F0E2'; x.fillRect(0, 0, W, H); x.fillStyle = '#8ECF7A'; x.fillRect(0, H * 0.72, W, H); return { bild: c, w: W, h: H }; }
+  }
+  const img = new Image(); img.src = '../../../avsnitt/101-var-ar-mamma/fframes/media/gras-2-bred.jpg'; await img.decode();
+  return { bild: img, w: img.naturalWidth, h: img.naturalHeight };
+}
+const bg = await bakgrund();
+const bgT = bg.bild instanceof HTMLCanvasElement ? new THREE.CanvasTexture(bg.bild) : new THREE.Texture(bg.bild);
+bgT.colorSpace = THREE.SRGBColorSpace; bgT.needsUpdate = true;
+const bgAsp = (bg.w / bg.h) / (W / H), bgSk = bgAsp > 1 ? new THREE.Vector2(1 / bgAsp, 1) : new THREE.Vector2(1, bgAsp);   // cover
+
+// ---- målen ----
+const farg = new THREE.WebGLRenderTarget(W, H, { samples: 4, colorSpace: THREE.SRGBColorSpace });
+const idRT = new THREE.WebGLRenderTarget(W, H, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+idRT.depthTexture = new THREE.DepthTexture(W, H, THREE.FloatType);
+const halv = f => new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, minFilter: f, magFilter: f, depthBuffer: false });
+const avH = halv(THREE.NearestFilter), avV = halv(THREE.LinearFilter);   // exakt avstånd till figuren i px (separabelt), för kanten och skuggan
+
+function brus(n, sm) {
+  const r = rng(7), c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), d = x.createImageData(n, n);
+  for (let i = 0; i < n * n * 4; i += 4) { d.data[i] = r() * 255; d.data[i + 1] = r() * 255; d.data[i + 2] = r() * 255; d.data[i + 3] = 255; }
+  x.putImageData(d, 0, 0); if (sm) { x.filter = `blur(${sm}px)`; x.drawImage(c, 0, 0); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = t.magFilter = THREE.LinearFilter; return t;
+}
+const kornT = brus(512, 0), vagT = brus(256, 2);
+
+const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+function pass(fragmentShader, uniforms) {
+  const m = new THREE.ShaderMaterial({ uniforms, fragmentShader, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }' });
+  const s = new THREE.Scene(); s.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m)); return { s, m };
+}
+const RES = new THREE.Vector2(W, H);
+const passH = pass(/* glsl */`uniform sampler2D tI; uniform vec2 res; varying vec2 vUv;
+  void main() { float d = 99.; for (int k = -30; k <= 30; k++) if (texture2D(tI, vUv + vec2(float(k), 0.) / res).g > .5) d = min(d, abs(float(k)));
+    gl_FragColor = vec4(d, 0., 0., 1.); }`, { tI: { value: idRT.texture }, res: { value: RES } });
+const passV = pass(/* glsl */`uniform sampler2D tH; uniform vec2 res; varying vec2 vUv;
+  void main() { float d = 99.; for (int k = -30; k <= 30; k++) { float h = texture2D(tH, vUv + vec2(0., float(k)) / res).r; d = min(d, length(vec2(float(k), h))); }
+    gl_FragColor = vec4(d, 0., 0., 1.); }`, { tH: { value: avH.texture }, res: { value: RES } });
+
+const kontakt = { c: new THREE.Vector2(), r: new THREE.Vector2(1, 1) };
+const sammans = pass(/* glsl */`
+  uniform sampler2D tF, tI, tD, tA, tBg, tK, tV; uniform vec2 res, bgSk, kC, kR; uniform float px, B, rim, kS, near, far; uniform vec2 naraBen; varying vec2 vUv;
+  const float TAU = 6.2831853, KROPP = 1. / 255.;
+  float lin(vec2 uv) { float d = texture2D(tD, uv).r; return near * far / (far - d * (far - near)); }   // avstånd från kameran i m
+  bool lapp(float id) { return id > 19.5 / 255.; }
+  bool framfor(float a, float da, float b, float db) {   // ligger bit a framför bit b? lappar på samma yta ligger alltid ovanpå
+    if (abs(da - db) < .03) { if (lapp(a) && !lapp(b)) return true; if (lapp(b) && !lapp(a)) return false; }
+    if (abs(da - db) < .06) {   // benen i samma hud som kroppen: benen på närsidan ligger på kroppen, de bortre under den
+      float ia = floor(a * 255. + .5), ib = floor(b * 255. + .5);
+      bool na = ia == naraBen.x || ia == naraBen.y, nb = ib == naraBen.x || ib == naraBen.y;
+      bool fa = ia >= 2. && ia <= 5. && !na, fb = ib >= 2. && ib <= 5. && !nb;
+      if (ib == 1. && na || ia == 1. && fb) return true; if (ia == 1. && nb || ib == 1. && fa) return false;
+    }
+    return da < db - .05;   // benen sitter ihop med kroppen i samma hud: bara ett riktigt språng i djup (5 cm) är en bit framför
+  }
+  vec3 mork(vec3 c, float k) { return mix(c, c * c / max(max(c.r, c.g), max(c.b, .01)), .5) * k; }   // egen färg, mörkare och mättare
+  float vag(vec2 p, float skala) { return texture2D(tV, p / (skala * res.y)).r - .5; }
+  void main() {
+    vec2 p = vUv * res;
+    vec3 c = texture2D(tBg, (vUv - .5) * bgSk + .5).rgb;
+    vec3 skuggTon = mork(c, .62);                            // skuggan på bakgrunden: bakgrundens egen färg, mörkare (inte grå)
+    float ks = (1. - smoothstep(.2, 1., length((p - kC) / kR))) * kS;   // kontaktskugga under fötterna
+    c = mix(c, skuggTon, ks);
+    float R = rim * (1. + B * .3 * vag(p, .012));          // B: handklippt, lite ojämn kant
+    if (B > .5) {                                           // klistermärket kastar en mjuk skugga ner till höger
+      float ds = texture2D(tA, vUv + vec2(-6., 8.) * px / res).r;
+      c = mix(c, skuggTon, .5 * (1. - smoothstep(R - 5. * px, R + 7. * px, ds)));
+    }
+    float dist = texture2D(tA, vUv).r;
+    float korn = texture2D(tK, p / 512. * 1.3).r;
+    c = mix(c, vec3(.985, .975, .95) * (.99 + .015 * korn), 1. - smoothstep(R - .75, R + .75, dist));
+    vec4 f = texture2D(tF, vUv);
+    if (f.a > .003) {
+      vec3 fc = f.rgb / f.a; vec4 id = texture2D(tI, vUv);
+      if (B > .5 && id.g > .5) {
+        float d0 = lin(vUv), kant = 0., skugga = 0., lsk = 0.;
+        float lw = (3.5 + 2.5 * vag(p, .03)) * px;
+        for (int k = 0; k < 16; k++) {   // ingen mörk kant ut mot den vita kanten; kanten hör till biten som ligger främst
+          float a = TAU * float(k) / 16.; vec2 q = (p + vec2(cos(a), sin(a)) * lw) / res; vec4 n = texture2D(tI, q);
+          if (n.g > .5 && abs(n.r - id.r) > .002 && framfor(id.r, d0, n.r, lin(q))) kant = 1.;
+        }
+        if (kant > .5) fc = mix(fc, mork(fc, .8), .45 + .55 * step(.42, id.b));   // egen färg, mörkare, kritigt avbruten (på kroppen)
+        for (int k = 0; k < 6; k++) {                        // kollage: bitar framför kastar en liten skugga på bitar bakom
+          vec2 q = (p + vec2(-6., 8.) * px + vec2(float(k) - 2.5, 0.) * 2. * px) / res; vec4 n = texture2D(tI, q);
+          if (n.g > .5 && abs(n.r - id.r) > .002 && !lapp(n.r) && framfor(n.r, lin(q), id.r, d0)) skugga += 1. / 6.;
+          vec2 q2 = (p + vec2(-2., 2.5) * px + vec2(float(k) - 2.5, 0.) * .6 * px) / res; vec4 n2 = texture2D(tI, q2);   // lapparna: 2–3 px
+          if (n2.g > .5 && lapp(n2.r) && !lapp(id.r) && abs(lin(q2) - d0) < .03) lsk += 1. / 6.;
+        }
+        fc = mix(fc, mork(fc, .8), .5 * min(skugga, 1.)); fc = mix(fc, mork(fc, .78), .6 * lsk);
+      }
+      c = mix(c, fc, min(f.a, 1.));
+    }
+    float g = texture2D(tK, p / 512.).g; c *= .975 + .04 * g;   // ett papperskorn över hela bilden
+    gl_FragColor = vec4(c, 1.);
+    #include <colorspace_fragment>
+  }`, { tF: { value: farg.texture }, tI: { value: idRT.texture }, tD: { value: idRT.depthTexture }, tA: { value: avV.texture }, tBg: { value: bgT },
+  tK: { value: kornT }, tV: { value: vagT }, res: { value: RES }, bgSk: { value: bgSk }, kC: { value: kontakt.c }, kR: { value: kontakt.r },
+  kS: { value: 0 }, px: { value: PX }, B: { value: A ? 0 : 1 }, rim: { value: RIM }, near: { value: NEAR }, far: { value: FAR }, naraBen: { value: new THREE.Vector2() } });
+
+{ // vilken sida av dinon vänder sig mot kameran: de benen ligger överst
+  const d = n => new THREE.Vector3().setFromMatrixPosition(ben(n).matrixWorld).distanceTo(cam.position);
+  sammans.m.uniforms.naraBen.value.set(d('frontLwr.L') < d('frontLwr.R') ? 2 : 3, d('rearHorselink.L') < d('rearHorselink.R') ? 4 : 5); }
+function kontaktskugga() {   // ellips på marken under kroppen, i bild (y uppåt, som vUv)
+  const h = new THREE.Vector3().setFromMatrixPosition(ben('hips').matrixWorld), c = new THREE.Vector3().setFromMatrixPosition(ben('chest').matrixWorld);
+  const m = h.clone().add(c).multiplyScalar(.5); m.y = 0;
+  const up = q => { const s = iBild(q); return new THREE.Vector2(s.x, H - s.y); };
+  const c0 = up(m), s = Math.max(.4, 1 - lyft * 4);
+  let rx = 0, ry = 0;
+  for (const d of [[0, 0, .75], [0, 0, -.75], [.3, 0, 0], [-.3, 0, 0]]) { const q = up(m.clone().add(new THREE.Vector3(...d))).sub(c0); rx = Math.max(rx, Math.abs(q.x)); ry = Math.max(ry, Math.abs(q.y)); }
+  kontakt.c.copy(c0); kontakt.r.set(rx * s, Math.max(6, ry) * s);
+  sammans.m.uniforms.kS.value = (A ? .5 : .28) * s;
+}
+
+function tonaBortvanda() {   // ögon, kinder, näsborrar som vänder sig bort tonas ut (som prov-poser), annars syns de som en flisa i konturen
+  const n = new THREE.Vector3(), p = new THREE.Vector3();
+  for (const d of vandbara) { d.getWorldPosition(p); n.set(0, 0, 1).transformDirection(d.matrixWorld);
+    d.material.opacity = d.userData.op * mjuk((n.dot(cam.position.clone().sub(p).normalize()) - 0.12) / 0.2); }
+}
+function rita(t) {
+  posera(t); scen.updateMatrixWorld(true); kontaktskugga(); tonaBortvanda();
+  renderer.setRenderTarget(farg); renderer.setClearColor(0x000000, 0); renderer.render(scen, cam);
+  const spar = new Map(); for (const o of figur) { spar.set(o, o.material); o.material = idMat.get(o); }
+  for (const d of dekaler) d.visible = false;   // ansiktet hör till kroppens bit
+  renderer.setRenderTarget(idRT); renderer.render(scen, cam);
+  for (const [o, m] of spar) o.material = m; for (const d of dekaler) d.visible = true;
+  renderer.setRenderTarget(avH); renderer.render(passH.s, ortho);
+  renderer.setRenderTarget(avV); renderer.render(passV.s, ortho);
+  renderer.setRenderTarget(null); renderer.render(sammans.s, ortho);
+}
+
+window.DURATION = DURATION; window.LJUD = [];
+window.QA3D = { scen, cam, THREE };
+window.MATT = { figurHojdPx: FIGH, rimPx: RIM, kroppMittX: kroppMitt.x / W, storlek: ST.toArray() };
+window.seek = async t => rita(t);
+window.ready = Promise.resolve(true);
+rita(+(Q.get('t') ?? 1.6));
+</script>
+</body>
+</html>

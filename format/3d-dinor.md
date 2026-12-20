@@ -2,7 +2,7 @@
 
 Så görs en dino i 3D för Kritans dinoäventyr, som den rosa dinon (`produktion/meshy-prov/da1-dino/`) och mamman (`produktion/meshy-prov/da1-mamma/`). Kroppen är en Meshy-modell med toonljus och kritkontur. Ansiktet ritas i 2D ovanpå, så att det kan röra sig. Filmen byggs i fframes (Rust).
 
-Gjorda hittills, var och en i en egen mapp i `produktion/meshy-prov/` med en `README.md` (task-id, fråga-strängen för ansiktet, krediter, det som är kvar): `da1-dino` (hjälten), `da1-mamma`, `da1-triceratops`, `da1-stegosaurus`, `da1-langhals`, `da1-flygodla`, `da1-syskon-gul`, `da1-syskon-bla` (19–20/12). Läs den figur som liknar den nya mest innan du börjar. Lärdomarna från de sex sista står i avsnitten nedan och i *Vanliga fel* sist.
+Gjorda hittills, var och en i en egen mapp i `produktion/meshy-prov/` med en `README.md` (task-id, fråga-strängen för ansiktet, krediter, det som är kvar): `da1-dino` (hjälten), `da1-mamma`, `da1-triceratops`, `da1-stegosaurus`, `da1-langhals`, `da1-flygodla`, `da1-syskon-gul`, `da1-syskon-bla`, `da1-skoldpadda` (19–20/12). Läs den figur som liknar den nya mest innan du börjar. Lärdomarna från de sex sista står i avsnitten nedan och i *Vanliga fel* sist.
 
 Provfilmer: `da1-dino/da1-dino-gang.mp4` (gång, titt och nick, åtta uttryck) och `da1-dino/mat-i-tradet.mp4` (en hel liten berättelse, 34 s).
 
@@ -36,6 +36,8 @@ Det här har hänt på de sex senaste figurerna:
 
 - **Kolla texturen också.** Meshy målade ett öga (en grå ring) på flygödlans näbb trots den ansiktslösa bilden. Måla bort det i texturen (`flygodla-tex.png`), som dinons `dino-tex-utan-ogon.jpg`.
 - **Riggkollens nej är inte alltid ett nej.** `limbs_not_separated` fick triceratopsen och det blå syskonet, men `rig_model` via API:t riggade båda bra ändå (5 krediter). Prova riggen innan du gör om bilden. Benen isär i Flow-bilden gav ja direkt för stegosaurusen, långhalsen och det gula syskonet.
+- **Skelett utan namn (sköldpaddan 20/12):** riggen kan komma som `purebind_armature` med `joint_01`–`joint_23`. Döp om benen först (`da1-skoldpadda/byt-bennamn.py`, lederna mätta ur positionerna), så fungerar `meshy-fixa-rigg.py` och provsidan. En hård sköld eller ett skal lagas på texturens färg (`da1-skoldpadda/laga-skal.py`).
+- **Runt huvud, bortre ögat utanför konturen (sköldpaddan 20/12):** den platta ögonskivan sticker ut över kanten när huvudet vrids. `tonaVidKant()` i `da1-skoldpadda/index.html` tonar ögon, kinder och näsborrar efter vinkeln mot kameran (`?ogontona=0.12,0.3`).
 - **`unsupported_body_type` (flygödlan):** Meshy riggar inte flygare. Lägg inga fler krediter på rigg; bygg riggen i three.js (se *Flygare* nedan).
 - **Bennamnen är olika i varje modell.** Sex namnsättningar hittills (`clavicle`/`frontUpr`/`rearLeg`/`rearUpr`/`rearLwr` som benrot, med eller utan knä). Lista benen först. `verktyg/meshy-fixa-rigg.py` har en gren per namnsättning, och **ordningen spelar roll**: en tidigare gren kan ta ett ben mitt i kroppen (`clavicle.R`) som framben. Lägg den nya grenen före den som tar fel, och kolla mittlinjen (x) och var lederna sitter (andel 1,0 när de redan sitter ovanför benen).
 - **Ben utan knän** (långhalsen, bara 18 ben): skriptet låter lederna stå och begränsar bara vikterna. I gången: dämpa låren (`hoft` 0,6) och tåbenen (`ta` 0,3), annars böjer sig benen som spagetti.

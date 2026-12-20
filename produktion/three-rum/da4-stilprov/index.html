@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>DA-4 stilprov: 3D-docka, papper och krita</title>
+<style>
+html, body { margin: 0; background: #FAF8F2; overflow: hidden; } canvas { display: block; width: 100vw; height: 100vh; }
+#etikett { position: fixed; left: 3vh; top: 2.6vh; font: 600 3.2vh/1 system-ui, sans-serif; color: #4a3a46; background: #fffdf7cc; padding: 1vh 1.6vh; border-radius: 1vh; }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="etikett"></div>
+<!-- DA-4 stilprov (2026-12-20): rosa dinon som Sculta-docka (../../sculta/da4-dino), ritad som papper och krita i efterhand.
+     ?v=1 klistermärke: platt kritfärg i 3 toner + vit kant runt siluetten
+     ?v=2 + kritkant: delens egen färg mörkare längs varje dels kant (som i konsten)
+     ?v=3 + kollage: skuggor mellan pappersbitarna och under klistermärket, poserna på tvåor (12/s)
+     Line boil 2,5 px i bild, ny brusbild 6 gånger/s, i alla. Kontrakt som render.mjs: ready, seek(t), DURATION. -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const Q = new URLSearchParams(location.search), V = +(Q.get('v') ?? 3);
+document.getElementById('etikett').textContent = ['', '1 Klistermärke', '2 + kritkant', '3 + kollage, tvåor'][V];
+const DURATION = 7, W = innerWidth, H = innerHeight, PX = H / 1080;   // PX: mått i px vid 1080
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scen = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(15, W / H, 1, 60);   // långt objektiv: nästan platt, som papper
+
+// ---- toon: tre hårda toner i stället för mjukt ljus ----
+const steg = new THREE.DataTexture(new Uint8Array([168, 212, 255]), 3, 1, THREE.RedFormat);
+steg.minFilter = steg.magFilter = THREE.NearestFilter; steg.needsUpdate = true;
+scen.add(new THREE.HemisphereLight('#ffffff', '#ffffff', 1.4));
+const sol = new THREE.DirectionalLight('#ffffff', 1.9); sol.position.set(-3, 5, 4); scen.add(sol);
+const toon = (c, platt) => platt ? new THREE.MeshBasicMaterial({ color: c }) : new THREE.MeshToonMaterial({ color: c, gradientMap: steg });
+
+// ---- id-passet: varje pappersbit får ett eget nummer (r), figur eller inte (g) ----
+const idMat = new Map();
+function geId(o, id, figur) { const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(id / 255, figur ? 1 : 0, 0) }); idMat.set(o, m); }
+
+// ---- platsen: himmel (färgfält), kulle (pappkort), pappersvit mark ----
+const himmel = '#8CCBE0';
+const mark = new THREE.Mesh(new THREE.PlaneGeometry(40, 30), toon('#FAF8F2', true));
+mark.rotation.x = -Math.PI / 2; scen.add(mark); geId(mark, 100, false);
+function kulle(x, z, r, farg, id) {
+  const m = new THREE.Mesh(new THREE.CircleGeometry(r, 64, 0, Math.PI), toon(farg, true));
+  m.position.set(x, 0, z); scen.add(m); geId(m, id, false); return m;
+}
+kulle(-2.2, -6, 2.6, '#6DBB72', 101); kulle(2.6, -8, 3.4, '#4FA06A', 102);
+const kontakt = new THREE.Mesh(new THREE.CircleGeometry(0.5, 48), new THREE.MeshBasicMaterial({ color: '#2a2030', transparent: true, opacity: 0.12, depthWrite: false }));
+kontakt.rotation.x = -Math.PI / 2; kontakt.position.y = 0.003; kontakt.scale.set(1.15, 0.7, 1); scen.add(kontakt);
+
+// ---- dockan: Sculta-GLB, delarna bakade och hängda på leder ur rigg.json ----
+const rigg = await (await fetch('../../sculta/da4-dino/rigg.json')).json();
+const gltf = await new GLTFLoader().loadAsync('../../sculta/da4-dino/dino.glb');
+const z2y = ([x, y, z]) => new THREE.Vector3(x, z, -y);
+const led = {}, rot = new THREE.Group(); scen.add(rot);
+for (const [n, p] of Object.entries(rigg.vridpunkter)) { const g = new THREE.Group(); g.position.copy(z2y(p)); led[n] = g; }
+rot.add(led.kropp); for (const n in led) if (n !== 'kropp') led.kropp.attach(led[n]);
+const delTill = {}; for (const [l, ds] of Object.entries(rigg.delar)) for (const d of ds) delTill[d] = l;
+const ledId = Object.fromEntries(Object.keys(led).map((n, i) => [n, i + 1]));
+gltf.scene.updateMatrixWorld(true);
+for (const m of [...gltf.scene.children]) m.traverse(o => {
+  if (!o.isMesh) return;
+  o.geometry = o.geometry.clone().applyMatrix4(o.matrixWorld); o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.set(1, 1, 1);
+  const c = o.material.color.clone(), platt = /oga|glans|mun|kind/.test(m.name);
+  o.material = toon(c, platt);
+  const l = delTill[m.name] ?? 'kropp'; led[l].attach(o); geId(o, ledId[l], true);   // mage, prickar, ansikte: samma bit som kroppen
+});
+const vila = {}; for (const n in led) vila[n] = led[n].quaternion.clone();
+const eu = new THREE.Euler(), D = Math.PI / 180;
+const satt = (n, x = 0, y = 0, z = 0) => led[n].quaternion.copy(vila[n]).multiply(new THREE.Quaternion().setFromEuler(eu.set(x, y, z)));
+const kl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t), fas = (t, a, b) => ease(kl((t - a) / (b - a)));
+const kroppY = led.kropp.position.y;
+
+function posera(t) {
+  if (V === 3) t = Math.floor(t * 12) / 12;   // poserna på tvåor; kameran går jämnt
+  const and = Math.sin(t * 2 * Math.PI / 2.4);
+  // hopp 4,2–4,9 s: sätter sig, upp, landar och studsar
+  const h = kl((t - 4.25) / 0.55), hopp = h > 0 && h < 1 ? Math.sin(h * Math.PI) * 0.32 : 0;
+  const huk = Math.exp(-((t - 4.18) ** 2) / 0.004) + Math.exp(-((t - 4.85) ** 2) / 0.004) * 0.8;
+  led.kropp.position.y = kroppY + hopp;
+  led.kropp.scale.set(1 + and * 0.01 + huk * 0.06, 1 + and * 0.015 - huk * 0.08, 1 + huk * 0.06);
+  satt('kropp', 0, (Math.sin(t * 0.8) * 5 - 10 * fas(t, 2.6, 3.2) * (1 - fas(t, 5.6, 6.2))) * D, Math.sin(t * 1.3) * 2 * D);
+  // vinkar 0,8–3,4 s (armen bakom kroppen, högt)
+  const upp = fas(t, 0.8, 1.3) * (1 - fas(t, 3.0, 3.5)), vink = Math.sin((t - 1.3) * 2 * Math.PI * 1.4) * fas(t, 1.2, 1.5) * (1 - fas(t, 2.8, 3.1));
+  satt('arm_v', -25 * D * upp, 0, -(135 + 16 * vink) * D * upp + Math.sin(t * 1.3) * 3 * D);   // bortre armen, bakom kroppen, högt
+  satt('arm_h', 0, 0, Math.sin(t * 1.3 + 1) * 4 * D + 30 * D * Math.sin(h * Math.PI));
+  if (h > 0 && h < 1) satt('arm_v', 0, 0, -30 * D * Math.sin(h * Math.PI));
+  satt('kam', (Math.sin(t * 2.6) * 4 - 8 * Math.sin(Math.min(1, h * 1.4) * Math.PI)) * D, 0, Math.sin(t * 1.9) * 3 * D);
+  const sv = Math.sin(t * 2 * Math.PI / 1.6);
+  satt('svans', 0, sv * 14 * D, sv * 6 * D);
+  satt('ben_v', -18 * D * Math.sin(h * Math.PI), 0, 0); satt('ben_h', -14 * D * Math.sin(h * Math.PI), 0, 0);
+  const s = 1 - hopp * 1.2; kontakt.scale.set(1.15 * s, 0.7 * s, 1); kontakt.material.opacity = 0.12 * s;
+}
+function kamera(t) {   // halvnära, snett framifrån från höger (svansen och bullarna syns), glider långsamt in
+  const k = ease(t / DURATION), v = (26 - 8 * k) * D, a = 13 - 2 * k;
+  cam.position.set(Math.sin(v) * a, 1.7, Math.cos(v) * a); cam.lookAt(0.15, 1.0, 0);
+}
+
+// ---- målen: färg (med kantutjämning), id + djup (utan) ----
+const farg = new THREE.WebGLRenderTarget(W, H, { samples: 4, colorSpace: THREE.SRGBColorSpace });
+const idRT = new THREE.WebGLRenderTarget(W, H, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+idRT.depthTexture = new THREE.DepthTexture(W, H, THREE.FloatType);
+
+// brusbild: fast frö, samma varje rendering
+function brus(n, sm) {
+  let f = 7; const r = () => (f = (f * 16807) % 2147483647) / 2147483647;
+  const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), d = x.createImageData(n, n);
+  for (let i = 0; i < n * n * 4; i += 4) { d.data[i] = r() * 255; d.data[i + 1] = r() * 255; d.data[i + 2] = r() * 255; d.data[i + 3] = 255; }
+  x.putImageData(d, 0, 0); if (sm) { x.filter = `blur(${sm}px)`; x.drawImage(c, 0, 0); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = t.magFilter = THREE.LinearFilter; return t;
+}
+const kornT = brus(512, 0), vagT = brus(256, 2);
+
+const sammans = new THREE.ShaderMaterial({
+  uniforms: { tF: { value: farg.texture }, tI: { value: idRT.texture }, tD: { value: idRT.depthTexture }, tK: { value: kornT }, tV: { value: vagT },
+    res: { value: new THREE.Vector2(W, H) }, px: { value: PX }, V: { value: V }, fro: { value: 0 }, himmel: { value: new THREE.Color(himmel) } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: /* glsl */`
+    uniform sampler2D tF, tI, tD, tK, tV; uniform vec2 res; uniform float px, V, fro; uniform vec3 himmel; varying vec2 vUv;
+    vec2 vag(vec2 p, float skala) { return texture2D(tV, p / (skala * res.y) + fro * vec2(.37, .61)).rg - .5; }   // lågfrekvent darr, byts 6 gånger/s
+    vec4 ID(vec2 uv) { return texture2D(tI, uv); }
+    bool fig(vec2 uv) { vec4 i = ID(uv); return i.g > .5; }
+    const float TAU = 6.2831853;
+    float nara(vec2 p, float r) {   // finns figuren inom r px från p? (för den vita kanten)
+      if (fig(p / res)) return 1.;
+      for (int k = 0; k < 20; k++) { float a = TAU * float(k) / 20.; for (int j = 1; j <= 2; j++) { vec2 q = p + vec2(cos(a), sin(a)) * r * float(j) / 2.; if (fig(q / res)) return 1.; } }
+      return 0.;
+    }
+    void main() {
+      vec2 p = vUv * res, boil = vag(p, .05) * 2.5 * px;   // 2,5 px darr i bild
+      vec4 c = texture2D(tF, vUv), id = ID(vUv);
+      if (id.a < .5) c.rgb = himmel;   // inget ritat: himmel
+      bool f = id.g > .5;
+      float rimR = (3. + .01 * 620.) * px * (1. + vag(p, .012).r * .35);   // 3 px + 1 % av figurens höjd i bild, handklippt
+      // vit klistermärkeskant runt figuren
+      if (!f && nara(p + boil, rimR) > .5) c.rgb = vec3(.99, .985, .965);
+      // kollage: klistermärket (figur + kant) kastar en mjuk skugga ner till höger på allt bakom
+      if (V > 2.5 && !f) {
+        float s = 0.; vec2 o = vec2(-7., 9.) * px;
+        for (int k = 0; k < 5; k++) { vec2 j = vec2(float(k - 2), float(2 - k)) * 1.6 * px; s += nara(p + o + j + boil, rimR); }
+        if (nara(p + boil, rimR) < .5) c.rgb *= 1. - .16 * s / 5.;
+      }
+      if (f && V > 1.5) {
+        float d0 = texture2D(tD, vUv).r, kant = 0., skugga = 0.;
+        float lw = (4.5 + 3. * vag(p, .03).g) * px;   // kritkantens bredd varierar
+        for (int k = 0; k < 12; k++) {
+          float a = TAU * float(k) / 12.; vec2 q = (p + boil + vec2(cos(a), sin(a)) * lw) / res; vec4 n = ID(q);
+          if (abs(n.r - id.r) > .002 && (n.g < .5 || texture2D(tD, q).r > d0)) kant = 1.;   // kanten hör till biten som ligger främst
+        }
+        if (V > 2.5) for (int k = 0; k < 6; k++) {   // bitar som ligger framför och ovanför kastar skugga på den här
+          vec2 q = (p + vec2(-6., 8.) * px + vec2(float(k) - 2.5, 0.) * 2. * px) / res; vec4 n = ID(q);
+          if (n.g > .5 && abs(n.r - id.r) > .002 && texture2D(tD, q).r < d0 - .0004) skugga += 1. / 6.;
+        }
+        float korn = texture2D(tK, p / 512. * 1.3).r;
+        if (kant > .5) c.rgb = mix(c.rgb, c.rgb * vec3(.80, .76, .80), .55 + .45 * step(.3, korn));   // egen färg, mörkare, kritigt avbruten
+        c.rgb *= 1. - .18 * skugga;
+      }
+      float g = texture2D(tK, p / 512.).g; c.rgb *= .965 + .05 * g;   // papperskorn över hela bilden
+      gl_FragColor = vec4(c.rgb, 1.);
+      #include <colorspace_fragment>
+    }`
+});
+const kvad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), sammans), kvadScen = new THREE.Scene(); kvadScen.add(kvad);
+const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+function rita(t) {
+  posera(t); kamera(t);
+  sammans.uniforms.fro.value = Math.floor(t * 6) * 0.123;   // ny brusbild 6 gånger/s
+  renderer.setRenderTarget(farg); renderer.setClearColor(himmel, 1); renderer.render(scen, cam);
+  const spar = new Map(); scen.traverse(o => { if (o.isMesh) { spar.set(o, o.material); o.material = idMat.get(o) ?? o.material; o.visible = idMat.has(o); } });
+  renderer.setRenderTarget(idRT); renderer.setClearColor(0x000000, 0); renderer.render(scen, cam);
+  for (const [o, m] of spar) { o.material = m; o.visible = true; }
+  renderer.setRenderTarget(null); renderer.render(kvadScen, ortho);
+}
+
+window.DURATION = DURATION; window.LJUD = [];
+window.QA3D = { scen, cam, THREE };
+window.seek = async t => rita(t);
+window.ready = Promise.resolve(true);
+rita(+(Q.get('t') ?? 1.6));
+</script>
+</body>
+</html>

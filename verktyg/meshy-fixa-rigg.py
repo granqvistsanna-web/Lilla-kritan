@@ -25,7 +25,12 @@ assert W.dtype==np.float32
 # Meshy namnger benen olika från modell till modell: dinon (19/12) har frontLeg/rearHorselink, mamman clavicle/rearLeg/rearLwr
 # triceratopsen (19/12): clavicle.R/frontUpr.L fram, inga övre bakben (rearLwr direkt under hips); lederna sitter redan
 # ovanför benen, så andel 1.0 låter dem stå kvar på sin höjd och bara vikterna begränsas
-if 'frontLeg.L_02' in idx and 'rearHorselink.L' in idx:
+if 'purebind_armature' in idx:
+    # sköldpaddan (20/12): Meshys nya skelett (joint_NN), omdöpt med da1-skoldpadda/byt-bennamn.py; allt hänger under chest.
+    # Lederna sitter redan ovanför benen (x ±0,29); nyckelbenet (x ±0,23) flyttas ut över benet. Skölden lagas sedan med laga-skal.py
+    ben=[('clavicle.L','frontLwr.L','chest',1.0),('clavicle.R','frontLwr.R','chest',1.0),
+         ('rearLeg.L_01','rearLwr.L','chest',1.0),('rearLeg.R_01','rearLwr.R','chest',1.0)]
+elif 'frontLeg.L_02' in idx and 'rearHorselink.L' in idx:
     # gula syskonet (20/12): frontUpr.L/R → frontLeg.X_02 (knä) fram, rearLwr.L/R → rearHorselink.X bak; lederna sitter redan ovanför benen (x ±0,2)
     ben=[('frontUpr.L','frontLeg.L_02','chest',1.0),('frontUpr.R','frontLeg.R_02','chest',1.0),
          ('rearLwr.L','rearHorselink.L','hips',1.0),('rearLwr.R','rearHorselink.R','hips',1.0)]

@@ -25,6 +25,7 @@ const KONTROLL = args.includes('--kontroll') && (args.splice(args.indexOf('--kon
 const KRITA = ta('--krita'), baraLjud = ta('--bara-ljud'), snabb = ta('--snabb'), LANGD = ta('--langd'), TIDER = ta('--tider');   // --tider: sidans window.TIDER som json
 const UT = args.includes('--ut') ? resolve(args.splice(args.indexOf('--ut'), 2)[1]) : undefined;
 const FRAGA = args.includes('--fraga') ? args.splice(args.indexOf('--fraga'), 2)[1] : '';   // extra sidfråga, t.ex. armar=b
+const SIDA = args.includes('--sida') ? args.splice(args.indexOf('--sida'), 2)[1] : 'index.html';   // annan sida i scenmappen (da4-stilprov/kollage.html); stillbilderna i stills/<sida>/
 const fran = flagga('--fran') ?? 0, tillArg = flagga('--till'), ts = args;
 const FPS = +process.env.LK_FPS || (snabb ? 15 : 30), VY = /\bshort\b/.test(FRAGA) ? { width: 1080, height: 1920 } : snabb ? { width: 960, height: 540 } : { width: 1920, height: 1080 };   // ?short: stående (julkalender-intro)
 const KOD = snabb ? ['-preset', 'veryfast', '-crf', '23'] : ['-preset', 'medium', '-crf', '18'];
@@ -36,7 +37,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': TYP[extname(fil)] || 'application/octet-stream' }); res.end(data); }
   catch { console.error('saknas:', req.url); res.writeHead(404); res.end(); }
 }).listen(0);
-const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html?${[snabb ? 'snabb' : '', SPRAK, FRAGA].filter(Boolean).join('&')}`;
+const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/${SIDA}?${[snabb ? 'snabb' : '', SPRAK, FRAGA].filter(Boolean).join('&')}`;
 
 // KRITA_GL: grafikläge, t.ex. swiftshader (CPU, som molnet utan GPU) eller vulkan/gl-egl (Linux med GPU); standard metal (Mac)
 const b = await chromium.launch({ channel: process.env.KRITA_KANAL || undefined, args: [`--use-angle=${process.env.KRITA_GL || 'metal'}`, '--enable-gpu', '--ignore-gpu-blocklist'] });   // KRITA_KANAL=chromium: hela Chromium (GPU i Linux) i stället för headless shell
@@ -91,7 +92,7 @@ else if (baraLjud) { console.log(await effektWav());
     console.log(join(UTK, `${namn}.jpg`), JSON.stringify({ rit: T.rit, fyll: [f0, f1] }));
   }
 } else if (ts.length) {
-  const STILLS = join(dir, `stills${X}`); await mkdir(STILLS, { recursive: true });
+  const STILLS = join(dir, `stills${X}`, SIDA === 'index.html' ? '' : basename(SIDA, '.html')); await mkdir(STILLS, { recursive: true });
   const files = [];
   for (const t of ts) { await seek(+t); files.push(join(STILLS, `${t}.jpg`)); await p.screenshot({ path: files.at(-1), type: 'jpeg', quality: 92 }); }
   if (files.length > 1) {

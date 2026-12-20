@@ -1,0 +1,11 @@
+01-for-lange-sedan  [warm] För länge, länge sedan levde dinosaurier här.
+03-en-familj  [happy] Titta! En familj med brontosaurusar.
+04-mamma-och-tre-barn  [warm] En mamma och tre barn.
+05-den-minsta  [happy] Och den minsta, det är dinon. Hej, dinon!
+06-ater-vaxter  [happy] De äter växter. Mums!
+08-mamma-ropar  [warm] Mamma ropar. Och alla barnen kommer!
+09-en-trollslanda  [curious] Titta! En trollslända.
+10-leker  [playful] Dinon leker med trollsländan.
+12-var-tog-mamma-vagen  [curious] Oj! Var tog mamma vägen?
+20-ormbunkarna-for-hoga  [warm] Nej. Ormbunkarna är för höga. Dinons hals är kort än.
+36-over-ormbunkarna  [happy] Lagom! Nu ser dinon över ormbunkarna.

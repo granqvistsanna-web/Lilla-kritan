@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>DA-1 platt bakgrund</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #222; }
+  canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+</style>
+</head>
+<body>
+<script type="module">
+// Förhandsvisning av bakgrund-platt.js (?stil=krita: bakgrund-krita.js). ?tuta=1 ritar en enkel stand-in för hjälten,
+// ?w=&h= byter storlek. window.klar = ms när bilden är ritad (för Playwright).
+const q = new URLSearchParams(location.search);
+const { ritaBakgrund } = await import(q.get('stil') === 'krita' ? './bakgrund-krita.js' : './bakgrund-platt.js');
+const W = +q.get('w') || 1920, H = +q.get('h') || 1080;
+const t0 = performance.now();
+const cv = ritaBakgrund(W, H);
+const ms = performance.now() - t0;
+
+if (q.get('tuta')) {
+  // enkel stand-in: ljusrosa dino, rosa mage, lila kam, vit klistermärkeskant.
+  // Kroppen kring 40 % av bredden, fötterna på 79 %, ungefär halva bildhöjden.
+  const c = cv.getContext('2d'), s = H / 1080, X = W * 0.40, F = H * 0.79;
+  const form = (p) => {
+    p.ellipse(X, F - 205 * s, 150 * s, 112 * s, -0.08, 0, 6.2832);          // kropp
+    p.moveTo(X - 130 * s, F - 230 * s); p.lineTo(X - 300 * s, F - 120 * s); // svans
+    p.lineTo(X - 110 * s, F - 150 * s); p.closePath();
+    p.moveTo(X + 60 * s, F - 270 * s); p.lineTo(X + 95 * s, F - 430 * s);  // hals
+    p.lineTo(X + 175 * s, F - 430 * s); p.lineTo(X + 150 * s, F - 230 * s); p.closePath();
+    p.moveTo(X + 205 * s, F - 465 * s);
+    p.ellipse(X + 145 * s, F - 465 * s, 92 * s, 72 * s, 0.1, 0, 6.2832);     // huvud
+    for (const bx of [-75, 55]) { p.moveTo(X + bx * s, F - 160 * s); p.roundRect(X + bx * s, F - 160 * s, 58 * s, 160 * s, 24 * s); } // ben
+  };
+  const kropp = new Path2D(); form(kropp);
+  c.lineJoin = 'round'; c.strokeStyle = '#FFFDF7'; c.lineWidth = 16 * s; c.stroke(kropp);
+  // kam
+  const kam = new Path2D();
+  for (const [x, y, r] of [[120, -545, 22], [60, -520, 20], [10, -310, 20], [-50, -318, 19], [-110, -300, 17], [-165, -268, 15]]) { kam.moveTo(X + (x + r) * s, F + y * s); kam.arc(X + x * s, F + y * s, r * s, 0, 6.2832); }
+  c.stroke(kam); c.fillStyle = '#B389C9'; c.fill(kam);
+  c.fillStyle = '#F5C5C1'; c.fill(kropp);
+  c.fillStyle = '#FBDCD6'; c.beginPath(); c.ellipse(X + 40 * s, F - 185 * s, 90 * s, 62 * s, -0.3, 0, 6.2832); c.fill(); // mage
+  c.fillStyle = '#3a2a2e'; c.beginPath(); c.arc(X + 175 * s, F - 480 * s, 9 * s, 0, 6.2832); c.fill(); // öga
+}
+document.body.appendChild(cv);
+window.klar = ms;
+</script>
+</body>
+</html>

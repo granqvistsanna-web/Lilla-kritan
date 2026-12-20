@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>DA-1 sakerna: förhandsvisning i 2D-utseendet</title>
+<style>html, body { margin: 0; background: #F6EFE4; overflow: hidden; } canvas { display: block; }</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<!-- Stillbild av DA-1:s Sculta-saker i ungefär samma utseende som 101 (fframes README punkt 11): olyst färg × kritkorn,
+     ljuset i fyra toonband (samma tabell som #toon i lib.rs, sol uppe till vänster bakom), konturskal 3 cm i sakens ton, mjuk skuggpöl,
+     ängens bild gras-2-bred bakom. Ingen riktig kopia av filmen: slutlooken kommer när saken kopplas in i lib.rs.
+     ?saker=da1-kottepalm/kottepalm.glb,0,0,0,1;da1-floden/floden.glb,1,2,0,1,kliv1,0   (glb, x, djup, vrid, skala[, bara den delen, höjd])
+     ?kam=x,y,z,mx,my,mz  ?vatten=x0,x1,z0,z1 (turkos vattenyta vid höjd 0)
+     node produktion/three-rum/render.mjs produktion/sculta/da1-scen 0 --fraga 'saker=…'  ->  stills/0.jpg -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const Q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight;
+const SAKER = (Q.get('saker') ?? 'da1-kottepalm/kottepalm.glb,0,0,0,1;da1-trad/trad.glb,4.2,1.5,0.4,0.75;da1-sten/sten.glb,-2.2,-1,0.3,1')
+  .split(';').map(s => { const [g, x, z, v, k, del, y] = s.split(','); return { g, x: +x, z: +z, v: +v, k: +k, del, y: +(y ?? 0) }; });
+const KAM = (Q.get('kam') ?? '0,1.6,11,0.8,2.2,0').split(',').map(Number);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const tl = new THREE.TextureLoader();
+const bg = await tl.loadAsync('../../../avsnitt/101-var-ar-mamma/fframes/media/gras-2-bred.jpg'); bg.colorSpace = THREE.SRGBColorSpace;
+scene.background = bg;
+const korn = await tl.loadAsync('../da1-krita/kritkorn.png'); korn.wrapS = korn.wrapT = THREE.RepeatWrapping; korn.colorSpace = THREE.SRGBColorSpace;
+const cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 200);
+cam.position.set(KAM[0], KAM[1], KAM[2]); cam.lookAt(KAM[3], KAM[4], KAM[5]);
+// ?tex=stam:../../../avsnitt/…/bark.png;blad:../da1-kottepalm/tex/blad.png — materialnamn som börjar så får den bilden (ljusheten) i stället för kritkornet
+const TEX = {};
+for (const d of (Q.get('tex') ?? '').split(';').filter(Boolean)) { const [n, f, rep] = d.split(':'); const t = await tl.loadAsync(f); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; TEX[n] = [t, +(rep ?? 1)]; }
+const texFor = namn => Object.entries(TEX).find(([n]) => namn.startsWith(n))?.[1] ?? [korn, 3];
+const SOL = new THREE.Vector3(-2.4, 2.6, -2.2).normalize();
+
+// färg × korn × toonband: ljus = 0,3 + 2,4·n·l/π, fyra band (lib.rs #toon: R .8 .9 1 1, G .76 .865 .985 .985, B .86 .91 .95 .95)
+const toon = (c, [kt, rep]) => new THREE.ShaderMaterial({
+  uniforms: { c: { value: new THREE.Color(c) }, korn: { value: kt }, rep: { value: rep }, sol: { value: SOL } },
+  vertexShader: `varying vec3 n; varying vec2 vuv; void main(){ n = normalize(mat3(modelMatrix) * normal); vuv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: `uniform vec3 c; uniform sampler2D korn; uniform float rep; uniform vec3 sol; varying vec3 n; varying vec2 vuv;
+    void main(){ float l = clamp(0.3 + 2.4 * max(dot(normalize(n), sol), 0.) / 3.14159, 0., 1.);
+      float b = min(floor(l * 4.), 3.);
+      vec3 t = b < 1. ? vec3(.8,.76,.86) : b < 2. ? vec3(.9,.865,.91) : vec3(1.,.985,.95);
+      vec3 k = texture2D(korn, vuv * rep).rgb;
+      gl_FragColor = vec4(c * k * t, 1.);
+#include <colorspace_fragment>
+}` });
+const papper = new THREE.Color('#F6EFE4');
+const skal = c => { const k = new THREE.Color(c).multiplyScalar(0.6).lerp(papper, 0.12);
+  return new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { c: { value: k } },
+    vertexShader: `void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position + normal * 0.03, 1.); }`,
+    fragmentShader: `uniform vec3 c; void main(){ gl_FragColor = vec4(c, 1.);
+#include <colorspace_fragment>
+}` }); };
+const pol = new THREE.CanvasTexture((() => { const cv = Object.assign(document.createElement('canvas'), { width: 128, height: 128 }), g = cv.getContext('2d');
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(62,122,92,.5)'); r.addColorStop(.6, 'rgba(62,122,92,.26)'); r.addColorStop(1, 'rgba(62,122,92,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128); return cv; })());
+
+const gl = new GLTFLoader();
+for (const s of SAKER) {
+  const g = (await gl.loadAsync('../' + s.g)).scene;
+  g.position.set(s.x, s.y, s.z);
+  if (s.del) { const keep = g.getObjectByName(s.del); g.traverse(o => { if (o.isMesh) { let p = o, ok = false; while (p) { if (p === keep) ok = true; p = p.parent; } o.visible = ok; } }); } g.rotation.y = s.v; g.scale.setScalar(s.k);
+  const m = [];
+  g.traverse(o => { if (o.isMesh && o.visible) m.push(o); });
+  // figur (glb under meshy-prov/): egen textur, olyst, ingen skuggpöl-skillnad
+  if (s.g.includes('meshy-prov')) { for (const o of m) { o.material = new THREE.MeshBasicMaterial({ map: o.material.map, color: o.material.map ? 0xffffff : o.material.color }); o.frustumCulled = false; } }
+  else for (const o of m) { const c = o.material.color; o.material = toon(c, texFor(o.material.name));
+    const sk = new THREE.Mesh(o.geometry, skal(c)); sk.scale.setScalar(1); o.add(sk); }
+  scene.add(g);
+  g.updateMatrixWorld(true);
+  if (s.g.includes('meshy-prov')) { g.position.y -= new THREE.Box3().setFromObject(g).min.y; g.updateMatrixWorld(true); }   // riggens origo i mitten: ställ fötterna på marken
+  const box = new THREE.Box3(); m.forEach(o => box.expandByObject(o)); const sz = box.getSize(new THREE.Vector3());
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: pol, transparent: true, depthWrite: false }));
+  p.rotation.x = -Math.PI / 2; p.position.set(s.x, s.y + 0.005, s.z); p.scale.set(Math.max(sz.x, 0.6) * 1.1, Math.max(sz.z, 0.6) * 0.9, 1); p.renderOrder = -1;
+  scene.add(p);
+}
+const V = Q.get('vatten')?.split(',').map(Number);
+if (V) { const w = new THREE.Mesh(new THREE.PlaneGeometry(V[1] - V[0], V[3] - V[2]), new THREE.MeshBasicMaterial({ color: 0x7CCBC8 }));
+  w.rotation.x = -Math.PI / 2; w.position.set((V[0] + V[1]) / 2, 0, (V[2] + V[3]) / 2); scene.add(w);
+  for (const zz of [V[2], V[3]]) { const l = new THREE.Mesh(new THREE.PlaneGeometry(V[1] - V[0], 0.06), new THREE.MeshBasicMaterial({ color: 0xE8F6F2 })); l.rotation.x = -Math.PI / 2; l.position.set((V[0] + V[1]) / 2, 0.004, zz); }
+}
+window.DURATION = 1; window.LJUD = [];
+window.seek = async () => renderer.render(scene, cam);
+window.ready = Promise.resolve(true);
+</script>
+</body>
+</html>

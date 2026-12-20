@@ -157,6 +157,8 @@ Sju rörelser som återkommer, så att serien får ett eget bildspråk. Skrivs s
 
 Lugnt: glid är normalläget, bilderna står i snitt minst 3 s, aldrig ett klipp där någon har bytt plats, och ingen stor rörelse medan Malin ställer en fråga. Utsnitten följer `bildutsnitt.md`.
 
+Fler grepp att välja ur (kamera, skärpa, ljus, övergångar, per känsla) står i fusklappen [`dinoaventyr-fusklapp.md`](dinoaventyr-fusklapp.md).
+
 ## Ett avsnitt
 
 Ca 4:30–5:00. Samma delar i samma ordning varje gång.

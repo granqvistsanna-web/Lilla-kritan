@@ -5,6 +5,7 @@ Utgår från familjens videoprov (`produktion/meshy-prov/da1-syskon-bla/fframes`
 Fixar som görs där senare måste föras över hit för hand.
 
 - **Figurerna:** hjälten, mamman, det gula och det blå syskonet och triceratopsen ur sina godkända riggar (stegosaurusen och den gröna långhalsen är inte med i 101).
+- **Det blå syskonet är blått** (Sanna 20/12: *"make it blue instead as green blends too much with bg"*): texturen omfärgad från turkos 178° till blått 210° i `farg/syskon-bla.jpg` (`python3 farg/farga.py <modellens textur> farg/syskon-bla.jpg 178 32 1.7 0.08`), kontur `#2A4874`, mun `#1F2840`, ögonskugga `#5883AE`. Bara i den här crate:n; riggen i `produktion/meshy-prov/da1-syskon-bla/` är orörd. Provbild `stills/bla/40s.png`.
 - **Trädet:** rund lövkrona av klungor (mörkast nederst) på en stam, Sculta `produktion/sculta/da1-trad/` (`python3 bygg.py`, sedan `npx -y sculta-3d eval --strict --scene --out trad.glb trad.sculta`). 6,5 m högt, kronan från ca 3,6 m, så att mamman (2,57) når den.
 - **Stenarna:** liten (0,36 m hög) och stor (0,74 m, 2,2 m bred), lila-grå som i Mat i trädet, `produktion/sculta/da1-sten/`.
 - **2D-utseende på sakerna** (Sanna 20/12: *"more 2d look for tree"*, *"texture?"*): färgen olyst × kritkornet (`modeller/kritkorn.png`, sömlöst, `produktion/sculta/da1-krita/korn.py`, ljust 0,86–1, fina kritdrag och papperstand som i dinornas målade textur), ljuset ur en egen sakmask (sol uppe till vänster bakom) genom samma `#toon` som figurerna, så att det blir platta ljusband. Tjockare konturskal (3 cm) i sakens ton, mjuk skuggpöl, svarta i ID-bilden så att de skymmer ansikten bakom sig. Modellerna har UV (`unwrap()`).
@@ -76,6 +77,17 @@ Före/efter-bilder i `stills/` (git-ignorerad, numrerad efter punkten). `bash by
 | 38–39 | triceratopsen `smakar` |
 | 40 | `glad` (vinkar); triceratopsen `nojd` |
 | 41 | stunden `hor-mamma` (som rad 11) → `lycklig` |
+
+## Kameravinklarna (✅ Sanna 20/12: *"Keep all four"*)
+
+Vinklarna ur `format/dinoaventyr-fusklapp.md`, på som standard; `ANGLAR=0` stänger av dem för jämförelse. `kam_pos(t)` flyttar kamerans höjd per rad (byts på klippet in i raden); ängens bild ritas från kamerans plats som om den låg oändligt långt bort (`bild_matris`), konturdjupet också från kamerans plats. Med `ANGLAR=0` är bilden bit för bit som före vinklarna.
+
+- **06b** låg vinkel på mammas steg, **19** låg vinkel när triceratopsen kliver ut: 0,7 m lägre (`LAG=` provar annat; 1,5–1,8 m fick figurerna att sväva i ormbunksraden).
+- **25** hög vinkel: 0,6 m högre och 0,62 × zoomen, dinon liten och hel i bild (närbilden blir en vidare bild).
+- **32** kameran står 1,3 m lägre och stiger med dinon upp på stenen (205–206,6 s).
+- **15–16** dinons höjd: borttagen, en lägre kamera visar mer av berget, tvärtom mot repliken.
+
+Stillbilder och klipp före/efter: `stills/vinklar/` (`par-*.jpg`, `mild-*.jpg`, `hog.jpg`, `klipp/`).
 
 ## Utseendeprovet 20/12 (berget, färg, ljus, figurer)
 
