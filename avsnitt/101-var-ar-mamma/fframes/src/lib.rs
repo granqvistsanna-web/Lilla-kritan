@@ -141,7 +141,7 @@ const FIGURER: [Spec; 5] = [
         skala: 1.64,
         gang: Gang::Bakad { json: include_str!("../../../../produktion/meshy-prov/da1-triceratops/cat-walk.json"), tid: 1.6, fart: 0.47, hoft: 1.0, ta: 1.0, lar: ["frontUpr.L", "clavicle.R", "rearLwr.L", "rearLwr.R"] },
         kontur: 0x2C5A86, hals: &[("neck1", 0.39), ("head", 0.61)], titt: 1.15,
-        mun_ben: None, ogon_storlek: 1.15, mun_storlek: 1.0, mun_farg: "#243A5A", kind_farg: "rgba(255,110,135,0.55)", tunga: "#E0607F", mun_id: "mun2", fransar: false, skugga: Some(("#5E9FC6", 0.4)) },
+        mun_ben: None, ogon_storlek: 1.15, mun_storlek: 1.0, mun_farg: "#243A5A", kind_farg: "#FF6B6B", tunga: "#E0607F", mun_id: "mun2", fransar: false, skugga: Some(("#5E9FC6", 0.4)) },
     Spec { glb: include_bytes!("../../../../produktion/meshy-prov/da1-dino/dino5-rigg.glb"), ansikte: include_str!("../../../../produktion/meshy-prov/da1-dino/ansikte.json"), tex: Some(include_bytes!("../../../../produktion/meshy-prov/da1-dino/mat-i-tradet/media/dino-tex-krita.png")),
         skala: 1.0,
         gang: Gang::Bakad { json: include_str!("../../../../produktion/meshy-prov/da1-dino/meshy-gang/dog-walk.json"), tid: 1.3, fart: 0.8 * 0.85 / 1.3, hoft: 1.0, ta: 1.0, lar: ["", "", "", ""] },
@@ -975,7 +975,11 @@ impl Prov {
             if !f.ik.is_empty() { self.ik(sc, f, t); }
             // blicken: mot kameran eller mot mal, så långt halsen räcker
             let mal = h.mal.unwrap_or(Vec3::from(KAM_POS));
-            let rel = vinkel_runt(((mal.x - pos.x) as f64).atan2((mal.z - pos.z) as f64) - yaw).clamp(-sp.titt, sp.titt);
+            let mot = |m: Vec3| vinkel_runt(((m.x - pos.x) as f64).atan2((m.z - pos.z) as f64) - yaw).clamp(-sp.titt, sp.titt);
+            let mut rel = mot(mal);
+            // triceratopsen vänder aldrig huvudet i profil: då blir kragen en skiva och hornen ligger på varandra (granskningen 20/12).
+            // Huvudet stannar i trekvart, högst 0,85 rad från kameran, och tittar ändå åt rätt håll
+            if i == TRI { let k = mot(Vec3::from(KAM_POS)); rel = rel.clamp(k - 0.85, k + 0.85); }
             let svaj = 0.03 * (TAU * t / 4.1 + fas).sin() * (1. - gar);
             let nn = sp.hals.len();
             for (k, (namn, w)) in sp.hals.iter().enumerate() {
