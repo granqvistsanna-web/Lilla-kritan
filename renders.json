@@ -1,14 +1,6 @@
 {
- "at": 1797747728,
+ "at": 1797747729,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/da1-flygodla",
-   "vad": "förhandsvisning",
-   "koad": 1797747616,
-   "start": 1797747616,
-   "slut": 1797747626,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/da1-flygodla",
    "vad": "förhandsvisning",
@@ -125,12 +117,15 @@
    "text": "film.mjs",
    "vad": "render",
    "koad": 1797747706,
-   "start": 1797747706
+   "start": 1797747706,
+   "slut": 1797747727,
+   "kod": 0
   },
   {
    "text": "produktion/meshy-prov/da1-flygodla",
    "vad": "förhandsvisning",
-   "koad": 1797747727
+   "koad": 1797747727,
+   "start": 1797747727
   }
  ]
 }
