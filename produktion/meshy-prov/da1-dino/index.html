@@ -117,7 +117,7 @@ if (window.OGON && !q.has('utanogon')) {
     const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
     for (const sp of [1, -1]) {                       // andra ögat: speglat över mittplanet (dinon är lång längs z)
       const p = hit.point.clone(), nn = n.clone(); p.x *= sp; nn.x *= sp;
-      const d = ogonDekal(); OGONEN.push(d); d.position.copy(p).addScaledVector(nn, 0.006);
+      const d = ogonDekal(); OGONEN.push(d); d.position.copy(p).addScaledVector(nn, 0.012);   // 12 mm ut (som triceratopsen): på 6 mm stack kinden upp genom ögats nederkant (Sanna 20/12)
       d.lookAt(p.clone().add(nn)); d.scale.setScalar(st.y / 1.9); scen.add(d);
       if (BEN.head) { EXPORT.ogon.push(lokal(BEN.head, p, nn)); BEN.head.attach(d); }   // ögonen sitter på huvudbenet och följer med
     }
