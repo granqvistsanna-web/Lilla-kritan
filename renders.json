@@ -1,14 +1,6 @@
 {
- "at": 1797810334,
+ "at": 1797810493,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "förhandsvisning",
-   "koad": 1797805831,
-   "start": 1797805831,
-   "slut": 1797805907,
-   "kod": 0
-  },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/storyboard/bygg.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797810305,
-   "start": 1797810305
+   "start": 1797810305,
+   "slut": 1797810492,
+   "kod": 0
   }
  ]
 }
