@@ -5,7 +5,10 @@ Fler uttryck för den rosa hjälten, och små spelade stunder där uttrycken age
 2D-ansikte som `../fframes` och `../mat-i-tradet` (ögonskuggan som hud, det tunna bortre ögat som tonas bort).
 Hjältens egna filer och Mat i trädet är orörda; texturen och modellen läses från `../`.
 
-**Godkänt av Sanna:** väntar (arket och klippet visade 20/12).
+**Godkänt av Sanna 20/12:**
+- ritade halvlock (`lock`, nöjd, ledsen): *"Ja, behåll locken"*
+- bortre brynet synligt och näsborrar som rör sig (hennes egna önskemål, gjorda)
+- vilka uttryck och stunder som går vidare: väntar
 
 ## Köra
 
