@@ -1,14 +1,6 @@
 {
- "at": 1797762075,
+ "at": 1797762076,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797761513,
-   "start": 1797761513,
-   "slut": 1797761521,
-   "kod": 0
-  },
   {
    "text": "avsnitt/101-var-ar-mamma/fframes/bygg-utkast4.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797762073,
-   "start": 1797762074
+   "start": 1797762074,
+   "slut": 1797762075,
+   "kod": 0
   }
  ]
 }
