@@ -606,6 +606,8 @@ impl Prov {
             }
             z += 0.72 + slump() * 0.3;
         }
+        // ORMAR=0: inga ormbunkskort alls, bara gräset i ängens bild (prov, Sanna 20/12: tuvorna ser inte sömlösa ut)
+        if std::env::var("ORMAR").is_ok_and(|v| v == "0") { platser.clear(); }
         // bakifrån och fram, så att korten ritas i rätt ordning
         platser.sort_by(|a, b| b.0.total_cmp(&a.0));
         let mut ormar = vec![];
