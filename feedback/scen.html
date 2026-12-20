@@ -412,9 +412,10 @@ async function listScenes() {
   return all;
 }
 // scener som sparats till GitHub (data-grenen, scener/<namn>/scen.json) går att öppna här, också de Claude bygger
-const ghList = fetch(GH + "scener?ref=data").then(r => r.ok ? r.json() : []).then(l => l.filter(x => x.type === "dir").map(x => x.name)).catch(() => []);
+const ghList = fetch(GH + "scener?ref=data", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).then(l => l.filter(x => x.type === "dir").map(x => x.name)).catch(() => []);
 async function open(id) {
-  if (id.startsWith("gh:")) { const r = await fetch(RAWDATA + "scener/" + id.slice(3) + "/scen.json?t=" + Date.now()).catch(() => null);
+  if (id.startsWith("gh:")) { // via API:t, inte raw.githubusercontent, som visar en gammal version i upp till 5 min efter en ändring
+    const r = await fetch(GH + "scener/" + id.slice(3) + "/scen.json?ref=data", { cache: "no-cache", headers: { Accept: "application/vnd.github.raw+json" } }).catch(() => null);
     if (!r?.ok) { toast("Kunde inte hämta scenen från GitHub"); return; }
     S = { ...(await r.json()), id: uid() }; sel = null; past = []; future = []; $("#name").value = S.name || ""; draw(); save(); return; }
   const s = await dbGet("scener", id); if (!s) return; S = s; sel = null; past = []; future = []; $("#name").value = s.name || ""; ls("lk-scen-senaste", id); draw(); }
