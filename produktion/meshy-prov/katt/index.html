@@ -32,6 +32,9 @@ const scen = new THREE.Scene(), kam = new THREE.PerspectiveCamera(30, W / H, 0.1
   gr.addColorStop(0, '#f1b9d2'); gr.addColorStop(0.16, '#f6c6cb'); gr.addColorStop(0.27, '#fbd3bd'); gr.addColorStop(0.33, '#fee2c8'); gr.addColorStop(0.36, '#fff0dc'); gr.addColorStop(1, '#fff0dc');
   g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scen.background = t; }
+// helt grön bakgrund utan horisont (Sanna 20/12: "make bg fully green no horisent"): himlen och dimman i markens grön, så marken går över i bakgrunden; ?himmel visar den rosa himlen
+const GRON = q.has('himmel') ? null : new THREE.Color('#3f9d80');
+if (GRON) scen.background = GRON;
 const sol = new THREE.DirectionalLight(0xffffff, 1.3); sol.position.set(-2, 4, 3); scen.add(sol);
 r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
 sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 4; sol.shadow.bias = -0.0005;
@@ -45,17 +48,18 @@ const markBild = (() => { const c = document.createElement('canvas'); c.width = 
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(400 / 16, 400 / 16); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t; })();
 const mark = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshBasicMaterial({ map: markBild }));
 mark.rotation.x = -Math.PI / 2; scen.add(mark);
-scen.fog = new THREE.Fog(0xe9dccb, 12, 70);
+scen.fog = GRON ? new THREE.Fog(GRON, 4, 22) : new THREE.Fog(0xe9dccb, 12, 70);
 { const yta = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ color: 0x15503f, opacity: 0.3, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
   yta.rotation.x = -Math.PI / 2; yta.receiveShadow = true; scen.add(yta); }
 
 // katten: platta färgfält (texturens färger samlade till några få), jämn tuschkontur som skal
-const KONTUR = new THREE.Color('#7d5a52'), TJOCK = 0.008;
+const KONTUR = new THREE.Color('#7d5a52'), TJOCK = 0.008, KONTUR_PX = Math.max(2, W / 1280 * 3.4);
 function konturMaterial() {
   const m = new THREE.MeshBasicMaterial({ color: KONTUR, side: THREE.BackSide, fog: false });
-  m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normal * ${TJOCK.toFixed(4)};`)
-    .replace('#include <project_vertex>', `#include <project_vertex>
-      mvPosition.xyz *= 1.0 + 0.03 / length(mvPosition.xyz); gl_Position = projectionMatrix * mvPosition;`); };
+  // jämn bredd i bilden (Sanna 20/12: "polish lines they look messy"): skalet flyttas ut längs normalen i bildens plan, KONTUR_PX bildpunkter oavsett avstånd och bulor
+  m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      mvPosition.xyz *= 1.0 + 0.03 / length(mvPosition.xyz); gl_Position = projectionMatrix * mvPosition;
+      vec2 kn = (projectionMatrix * vec4(normalMatrix * objectNormal, 0.0)).xy;   /* inte transformedNormal: BackSide vänder den inåt */ if (dot(kn, kn) > 1e-12) gl_Position.xy += normalize(kn) * ${(KONTUR_PX * 2).toFixed(2)} / vec2(${W}.0, ${H}.0) * gl_Position.w;`); };
   return m;
 }
 function plattTextur(img, antal) {
@@ -64,21 +68,30 @@ function plattTextur(img, antal) {
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(sm, 0, 0, N, N);
   const d = g.getImageData(0, 0, N, N), px = d.data;
   const prov = []; let fro = 3; for (let i = 0; i < 6000; i++) { fro = (fro * 16807) % 2147483647; const k = 4 * Math.floor(fro / 2147483647 * N * N); prov.push([px[k], px[k + 1], px[k + 2]]); }
-  let mitt = Array.from({ length: antal }, (_, i) => prov[Math.floor(i * 6000 / antal)].slice());
+  let mitt = Array.from({ length: Math.max(3, antal) }, (_, i) => prov[Math.floor(i * 6000 / Math.max(3, antal))].slice());
   const narmast = (a, b, c2) => { let m0 = mitt[0], bd = 1e9; for (const m of mitt) { const dd = (a - m[0]) ** 2 + (b - m[1]) ** 2 + (c2 - m[2]) ** 2; if (dd < bd) { bd = dd; m0 = m; } } return m0; };
   for (let it = 0; it < 12; it++) { const sum = mitt.map(() => [0, 0, 0, 0]);
     for (const v of prov) { const s2 = sum[mitt.indexOf(narmast(...v))]; s2[0] += v[0]; s2[1] += v[1]; s2[2] += v[2]; s2[3]++; }
     mitt = mitt.map((m, j) => sum[j][3] ? sum[j].slice(0, 3).map(x => x / sum[j][3]) : m); }
+  if (antal === 1) { const n = mitt.map(() => 0); for (const v of prov) n[mitt.indexOf(narmast(...v))]++; mitt = [mitt[n.indexOf(Math.max(...n))]]; }   // en jämn kräm: den vanligaste färgen
   for (let k = 0; k < px.length; k += 4) { const e = narmast(px[k], px[k + 1], px[k + 2]); px[k] = e[0]; px[k + 1] = e[1]; px[k + 2] = e[2]; }
   g.putImageData(d, 0, 0);
+  // rosa i öronen (Sanna 20/12: "make the ear insides pink"): den platta looken slog ihop Meshys laxrosa med krämen.
+  // katt-ora-rosa.png är en mask över öronens framsidor där texturen var rosa (katt-ben.py-sessionen, README), målad i en jämn rosa
+  if (ORA_ROSA) { const m = document.createElement('canvas'); m.width = m.height = N; const mg = m.getContext('2d');
+    mg.fillStyle = '#f3aaa5'; mg.fillRect(0, 0, N, N); mg.globalCompositeOperation = 'destination-in'; mg.drawImage(ORA_ROSA, 0, 0, N, N); g.drawImage(m, 0, 0); }
+  if (TROJA) g.drawImage(TROJA, 0, 0, N, N);   // röd t-tröja (Sanna 20/12: "add a red t-shit to cat"), katt-trojan.png: målad i texturen, kanterna lagda i 3D (README)
   const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
+const TROJA = q.get('troja') === '0' ? null : await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'katt-trojan.png'; });
+const ORA_ROSA = await new Promise(ok => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d');
+  g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height); for (let k = 0; k < d.data.length; k += 4) { d.data[k + 3] = d.data[k]; } g.putImageData(d, 0, 0); ok(c); }; i.onerror = () => ok(null); i.src = 'katt-ora-rosa.png'; });   // gråskalan blir alfa
 const ladda = f => new GLTFLoader().loadAsync(f);
 const [rigg, gangF, springF] = await Promise.all(['katt-rigg.glb', 'katt-gang.glb', 'katt-spring.glb'].map(ladda));
 const katt = rigg.scene; let kropp;
 katt.traverse(o => o.isSkinnedMesh && (kropp = o));
 const STIL = q.get('stil') || 'platt';   // ?stil=tex visar Meshys textur som den är
-const KARTA = STIL === 'tex' ? kropp.material.map : plattTextur(kropp.material.map.image, +(q.get('farger') || 3));
+const KARTA = STIL === 'tex' ? kropp.material.map : plattTextur(kropp.material.map.image, +(q.get('farger') || 1));
 // lite djup (Sanna 20/12: "add slight depth to cat"): mjuk toon i tre steg, ljusa sidan i texturens egen färg, skuggsidan ca 12 % mörkare; ?djup=0 helt platt
 // (r160: ljuset delas med π, så omgivningen 2,14 + solen 1,07 ger 1,02 i ljuset och 0,89 i skuggan)
 const DJUP = q.get('djup') !== '0';
@@ -99,12 +112,44 @@ sol.intensity = 1.07; scen.add(new THREE.AmbientLight(0xffffff, 2.14));
   const ny = new THREE.Skeleton([...sk.bones, ...nya], [...sk.boneInverses, ...inv]), ix = n => ny.bones.findIndex(b => b.name === n || b.name === 'mixamorig' + n);
   const si = kropp.geometry.attributes.skinIndex, sw = kropp.geometry.attributes.skinWeight;
   for (const [i, [a, wa, b2, wb]] of Object.entries(EB.vikter)) { si.setXYZW(+i, ix(a), ix(b2), 0, 0); sw.setXYZW(+i, wa, wb, 0, 0); }
+  // huvudet krymper inte när armarna lyfts (Sanna 20/12: "make sure head dont shrink on arms up"): Meshy gav hakan och kinderna ca 10 % arm, axel och hand.
+  // Över 57,5 cm flyttas den vikten till huvudet och nacken; i halsen (55,5–57,5 cm, inom 9 cm från mitten) till nacken.
+  { const P = kropp.geometry.attributes.position, v = new THREE.Vector3(), ARMBEN = /Shoulder|Arm|Hand/;
+    const hu = ix('Head'), na = ix('Neck');
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(kropp.bindMatrix);
+      const huvud = v.y > 0.575, hals = v.y > 0.555 && Math.abs(v.x) < 0.09; if (!huvud && !hals) continue;
+      let flytt = 0; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > 0 && ARMBEN.test(ny.bones[si.getComponent(i, k)].name)) { flytt += w; sw.setComponent(i, k, 0); } }
+      if (!flytt) continue; const mal = huvud ? hu : na; let lagd = false;
+      for (let k = 0; k < 4; k++) if (sw.getComponent(i, k) > 0 && si.getComponent(i, k) === mal) { sw.setComponent(i, k, sw.getComponent(i, k) + flytt); lagd = true; break; }
+      if (!lagd) for (let k = 0; k < 4; k++) if (sw.getComponent(i, k) === 0) { si.setComponent(i, k, mal); sw.setComponent(i, k, flytt); break; } } }
   si.needsUpdate = sw.needsUpdate = true; kropp.bind(ny, kropp.bindMatrix); }
 { const g = new THREE.BufferGeometry(); g.setAttribute('position', kropp.geometry.attributes.position); g.setIndex(kropp.geometry.index);
   for (const a of ['skinIndex', 'skinWeight']) g.setAttribute(a, kropp.geometry.attributes[a]);
   const slat = mergeVertices(g, 1e-4); slat.computeVertexNormals();
   const skal = new THREE.SkinnedMesh(slat, konturMaterial()); skal.bind(kropp.skeleton, kropp.bindMatrix); kropp.add(skal); }
 kropp.castShadow = true;
+// t-tröjan som ett eget skal (Sanna 20/12: "improve fit of tshirt"): trianglarna kring tröjan i bindrummet, utflyttade längs normalen
+// 5 mm, fållen och ärmarna vidgas lite mot kanten. Samma hud och ben som kroppen; kanterna klipps rent med katt-trojan.png (samma UV).
+// Måtten ska stämma med katt-trojan.png: fållen 28,5 cm, ärmarna till 17,8 cm från mitten, rundhals 54,8 cm (4 cm lägre fram).
+const TROJ_MAT = { HEM: 0.285, ARM: 0.178 }; let trojaGeo = null;
+if (TROJA) { const g = kropp.geometry, P = g.attributes.position, Nn = g.attributes.normal, v = new THREE.Vector3(), n = new THREE.Vector3(), ix = g.index.array;
+  const B = [], inne = [], { HEM, ARM } = TROJ_MAT;
+  for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(kropp.bindMatrix); B.push(v.clone());
+    const hals = 0.548 - 0.04 * Math.min(1, Math.max(0, v.z / 0.1)); inne.push(v.y > HEM - 0.02 && v.y < hals + 0.02 && Math.abs(v.x) < ARM + 0.02); }
+  const tri = []; for (let k = 0; k < ix.length; k += 3) if (inne[ix[k]] || inne[ix[k + 1]] || inne[ix[k + 2]]) tri.push(ix[k], ix[k + 1], ix[k + 2]);
+  trojaGeo = new THREE.BufferGeometry(); const pos = P.array.slice(), ss = t => Math.min(1, Math.max(0, t)) ** 2 * (3 - 2 * Math.min(1, Math.max(0, t)));
+  for (let i = 0; i < P.count; i++) { const b = B[i], vidd = 0.005 + 0.009 * ss((HEM + 0.07 - b.y) / 0.07) + 0.007 * ss((Math.abs(b.x) - (ARM - 0.05)) / 0.05);
+    n.fromBufferAttribute(Nn, i); pos[3 * i] += n.x * vidd; pos[3 * i + 1] += n.y * vidd; pos[3 * i + 2] += n.z * vidd; }
+  trojaGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); for (const a of ['normal', 'uv', 'skinIndex', 'skinWeight']) trojaGeo.setAttribute(a, g.attributes[a]); trojaGeo.setIndex(tri);
+  const tx = new THREE.CanvasTexture(TROJA); tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace;
+  const mat = DJUP ? new THREE.MeshToonMaterial({ map: tx, gradientMap: tonG, alphaTest: 0.5, fog: false }) : new THREE.MeshBasicMaterial({ map: tx, alphaTest: 0.5, fog: false });
+  const troja = new THREE.SkinnedMesh(trojaGeo, mat); troja.bind(kropp.skeleton, kropp.bindMatrix); troja.castShadow = true; troja.frustumCulled = false; kropp.add(troja);
+  // tröjans egen kontur, klippt med samma bild
+  const km = konturMaterial(); km.alphaMap = null; km.userData.troja = tx; const gammal = km.onBeforeCompile;
+  km.onBeforeCompile = s2 => { gammal(s2); s2.uniforms.tTroja = { value: tx }; s2.vertexShader = s2.vertexShader.replace('void main() {', 'attribute vec2 uv; varying vec2 vT;\nvoid main() { vT = uv;');
+    s2.fragmentShader = s2.fragmentShader.replace('void main() {', 'uniform sampler2D tTroja; varying vec2 vT;\nvoid main() { if (texture2D(tTroja, vT).a < 0.5) discard;'); };
+  const sg = trojaGeo.clone(); sg.deleteAttribute('normal'); const sgm = mergeVertices(sg, 1e-4); sgm.computeVertexNormals();
+  const trojKontur = new THREE.SkinnedMesh(sgm, km); trojKontur.bind(kropp.skeleton, kropp.bindMatrix); trojKontur.frustumCulled = false; kropp.add(trojKontur); }
 const hel = new THREE.Group(); hel.add(katt); scen.add(hel);
 katt.updateMatrixWorld(true);
 
@@ -247,16 +292,29 @@ function ansikte() {
 // inre linjer (Sanna 20/12: "make sure the arms dont blend with body, might need outlines"): en djupbild av bara katten (lager 1),
 // och en linje i konturens färg där en del ligger framför en annan, som armen framför kroppen eller hakan framför halsen. Ytterkonturen är skalet som förut. ?linje=0 stänger av.
 const DJUPMAL = new THREE.WebGLRenderTarget(W, H, { depthTexture: new THREE.DepthTexture(W, H), depthBuffer: true });
-kropp.layers.enable(1);
+// varje hörn får sin kroppsdel (huvud, bål, armar, ben, svans) efter benet som väger mest; en kopia av kroppen i lager 1 ritar delens nummer
+// och djupet. Linjen läggs bara där en del ligger framför en ANNAN del, så Meshys små bulor på samma del inte ger kritstreck
+{ const DEL = n => /Head|headfront|ora/.test(n) ? 1 : /LeftArm|LeftForeArm|LeftHand/.test(n) ? 3 : /RightArm|RightForeArm|RightHand/.test(n) ? 4 : /Left(UpLeg|Leg|Foot|Toe)/.test(n) ? 5 : /Right(UpLeg|Leg|Foot|Toe)/.test(n) ? 6 : /svans/.test(n) ? 7 : 2;
+  const g = kropp.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, f = new Float32Array(si.count * 3);
+  for (let i = 0; i < si.count; i++) { let b = 0; for (let k = 1; k < 4; k++) if (sw.getComponent(i, k) > sw.getComponent(i, b)) b = k; f[3 * i] = DEL(kropp.skeleton.bones[si.getComponent(i, b)].name) / 10; }
+  const gi = new THREE.BufferGeometry(); for (const a of ['position', 'normal', 'skinIndex', 'skinWeight']) gi.setAttribute(a, g.attributes[a]); gi.setIndex(g.index); gi.setAttribute('color', new THREE.BufferAttribute(f, 3));
+  const idKropp = new THREE.SkinnedMesh(gi, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })); idKropp.bind(kropp.skeleton, kropp.bindMatrix); idKropp.layers.set(1); idKropp.frustumCulled = false; kropp.add(idKropp);
+  if (trojaGeo) { const tg = new THREE.BufferGeometry(); for (const a of ['position', 'skinIndex', 'skinWeight', 'uv']) tg.setAttribute(a, trojaGeo.attributes[a]); tg.setIndex(trojaGeo.index);
+    const tm = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.8, 0, 0), alphaMap: null, fog: false, alphaTest: 0.5 }); tm.map = null;
+    tm.onBeforeCompile = s2 => { s2.uniforms.tTroja = { value: new THREE.CanvasTexture(TROJA) }; s2.uniforms.tTroja.value.flipY = false;
+      s2.vertexShader = s2.vertexShader.replace('void main() {', 'varying vec2 vT;\nvoid main() { vT = uv;'); s2.fragmentShader = s2.fragmentShader.replace('void main() {', 'uniform sampler2D tTroja; varying vec2 vT;\nvoid main() { if (texture2D(tTroja, vT).a < 0.5) discard;'); };
+    const idT = new THREE.SkinnedMesh(tg, tm); idT.bind(kropp.skeleton, kropp.bindMatrix); idT.layers.set(1); idT.frustumCulled = false; kropp.add(idT); } }
+DJUPMAL.texture.minFilter = DJUPMAL.texture.magFilter = THREE.NearestFilter;
 const linjeScen = new THREE.Scene(), linjeKam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 linjeScen.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false,
-  uniforms: { tD: { value: DJUPMAL.depthTexture }, px: { value: new THREE.Vector2(1 / W, 1 / H).multiplyScalar(Math.max(1.4, W / 1280 * 2.2)) }, near: { value: kam.near }, far: { value: kam.far }, col: { value: KONTUR }, grans: { value: 0.012 } },
+  uniforms: { tD: { value: DJUPMAL.depthTexture }, tId: { value: DJUPMAL.texture }, px: { value: new THREE.Vector2(1 / W, 1 / H).multiplyScalar(KONTUR_PX * 0.8) }, near: { value: kam.near }, far: { value: kam.far }, col: { value: KONTUR }, grans: { value: 0.004 } },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-  fragmentShader: `uniform sampler2D tD; uniform vec2 px; uniform float near, far, grans; uniform vec3 col; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tD, tId; uniform vec2 px; uniform float near, far, grans; uniform vec3 col; varying vec2 vUv;
     float lin(vec2 uv) { float z = texture2D(tD, uv).x; if (z >= 1.0) return -1.0; float n = z * 2.0 - 1.0; return 2.0 * near * far / (far + near - n * (far - near)); }
-    void main() { float d0 = lin(vUv); if (d0 < 0.0) discard; float m = 0.0;
-      for (int i = 0; i < 12; i++) { float a = float(i) * 0.5236; float dn = lin(vUv + vec2(cos(a), sin(a)) * px); if (dn > 0.0) m = max(m, dn - d0); }
-      float al = smoothstep(grans, grans * 1.8, m); if (al < 0.01) discard; gl_FragColor = vec4(col, al);
+    void main() { float d0 = lin(vUv); if (d0 < 0.0) discard; float id0 = texture2D(tId, vUv).r, m = 0.0;
+      for (int i = 0; i < 16; i++) { float a = float(i) * 0.3927; for (int j = 1; j <= 2; j++) { vec2 uv = vUv + vec2(cos(a), sin(a)) * px * float(j) * 0.5;
+        float dn = lin(uv); if (dn > 0.0 && abs(texture2D(tId, uv).r - id0) > 0.05) m = max(m, dn - d0); } }
+      float al = smoothstep(grans, grans * 2.5, m); if (al < 0.01) discard; gl_FragColor = vec4(col, al);
       #include <colorspace_fragment>
     }` })));
 const LINJER = q.get('linje') !== '0';
@@ -297,6 +355,45 @@ const RIGG = [
   [25.4 + ES, 26.8 + ES, 'ledsen', u => { UT.ledsen = plat(u); HUVUD(12 * plat(u), 0); svans(-25 * plat(u), 0); for (const s of ['V', 'H']) oron(s, 30 * plat(u), 28 * plat(u)); }],
   [27.0 + ES, 28.6 + ES, 'sömnig', u => { UT.somn = plat(u); HUVUD(6 * plat(u), 0, -12 * plat(u)); svans(-10 * plat(u), 0); for (const s of ['V', 'H']) oron(s, 8 * plat(u), 22 * plat(u)); }],
 ];
+// kraftig oljepastell över hela bilden (Sanna 20/12: "add heavy crayon oil pastel texture so animation looks more imperfect").
+// 3D-bilden och ansiktslagret läggs ihop i en tredje duk med en skuggare: pappret syns i tandningen där pastellen inte fäster,
+// dragen går åt olika håll i olika fält, färgen varierar i dragen och kanterna darrar (2,5 px som line boil i format/regler). Allt byts 6 gånger/s,
+// som om varje teckning ritats om, men pappret ligger still. ?pastell=0 stänger av, ?pastell=0.5 svagare.
+const PASTELL = q.has('pastell') ? +q.get('pastell') : 1;
+const pastell = (() => { if (!PASTELL) return () => {};
+  const ut = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); ut.setSize(W, H); ut.setPixelRatio(1); document.body.append(ut.domElement);
+  r.domElement.style.visibility = lager2d.style.visibility = 'hidden';
+  const t3 = new THREE.CanvasTexture(r.domElement), t2 = new THREE.CanvasTexture(lager2d);
+  for (const t of [t3, t2]) { t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; }
+  const mat = new THREE.ShaderMaterial({ uniforms: { t3: { value: t3 }, t2: { value: t2 }, res: { value: new THREE.Vector2(W, H) }, steg: { value: 0 }, styrka: { value: PASTELL }, skala: { value: H / 720 } },
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `uniform sampler2D t3, t2; uniform vec2 res; uniform float steg, styrka, skala; varying vec2 vUv;
+      float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+      float fbm(vec2 p) { return 0.55 * vn(p) + 0.3 * vn(p * 2.1 + 7.3) + 0.15 * vn(p * 4.3 + 1.7); }
+      vec4 hamta(vec2 uv) { vec4 a = texture2D(t3, uv), b = texture2D(t2, uv); return vec4(mix(a.rgb, b.rgb, b.a), 1.0); }
+      void main() {
+        vec2 px = vUv * res / skala, o = vec2(h(vec2(steg, 1.3)), h(vec2(steg, 7.9))) * 500.0;
+        // darrande kanter: 0,9 px, ny form 6 gånger/s
+        vec2 d = (vec2(vn(px / 70.0 + o), vn(px / 70.0 + o + 41.0)) - 0.5) * 2.0 * 0.9;   // mindre line boil, långa mjuka vågor (Sanna 20/12: "less line boil", "make lines more smooth")
+        vec3 c = hamta(vUv + d * skala / res).rgb;
+        // dragens riktning ändras i fält om ca 90 px; dragen är långa smala band med lite slump i varje teckning
+        float a = vn(px / 90.0 + 3.1) * 6.2832; vec2 rp = mat2(cos(a), -sin(a), sin(a), cos(a)) * px;   // texturen står still (Sanna 20/12: "and texture not moving")
+        float drag = fbm(vec2(rp.x / 55.0, rp.y / 4.0)), drag2 = vn(vec2(rp.x / 16.0, rp.y / 1.8));
+        // pappret: fast tandning (ligger still) plus lite som byts
+        float tand = fbm(px / 3.2) * 0.6 + vn(px / 1.6) * 0.2 + vn(px / 2.2 + 5.0) * 0.2;
+        float tack = smoothstep(0.34, 0.56, tand * 0.55 + drag * 0.35 + drag2 * 0.2);
+        float lum = dot(c, vec3(0.3, 0.59, 0.11));
+        vec3 papper = mix(c, vec3(0.99, 0.96, 0.89), 0.55 + 0.25 * lum);   // där pastellen inte fäster: ljusare, mot pappret
+        vec3 farg = c * (1.0 + (drag - 0.5) * 0.22) + (drag2 - 0.5) * 0.05;   // färgen varierar i dragen
+        farg = mix(farg, farg * farg * 1.15, 0.25 * (1.0 - tack));            // vaxet lägger sig tjockt i kanten av dragen
+        vec3 ut = mix(papper, farg, mix(1.0, tack, 0.78 * styrka));
+        ut *= 1.0 - (vn(px / 1.2) - 0.5) * 0.08 * styrka;                // fint korn
+        gl_FragColor = vec4(clamp(ut, 0.0, 1.0), 1.0); }` });
+  const sc = new THREE.Scene(), cam = new THREE.Camera(); sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+  return t => { mat.uniforms.steg.value = Math.floor(t * 6); t3.needsUpdate = t2.needsUpdate = true; ut.render(sc, cam); };
+})();
 const LANGD = 29.2 + ES;
 window.DURATION = LANGD;
 window.seek = async tt => {
@@ -311,6 +408,7 @@ window.seek = async tt => {
   sol.target.position.copy(hel.position); sol.target.updateMatrixWorld();
   r.render(scen, kam); inreLinjer(); ansikte();
   if (q.has('text')) { ctx.font = `${Math.round(H * 0.045)}px sans-serif`; ctx.fillStyle = '#7d4a4e'; ctx.fillText(namn, W * 0.04, H * 0.09); }
+  pastell(t);
 };
 // ?diag: hörnen i bindrummet och trianglarna, för katt-ben.py (node katt-diag.mjs)
 if (q.has('diag')) { const pos = kropp.geometry.attributes.position, v = new THREE.Vector3(), V = [];
