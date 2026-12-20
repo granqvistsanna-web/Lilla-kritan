@@ -19,7 +19,7 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink-2)
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 .app { display: grid; grid-template-columns: 300px 1fr 280px; height: 100vh; }
-.side { overflow: auto; padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-5); background: var(--surface); }
+.side { overflow: hidden auto; padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-5); background: var(--surface); }
 .side.r { box-shadow: -1px 0 0 var(--hairline); } .side.l { box-shadow: 1px 0 0 var(--hairline); }
 h2 { font: 500 13px/1 var(--font-ui); color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; margin: var(--s-3) 0 0; }
 a.back { color: var(--ink-3); text-decoration: none; font-weight: 500; } a.back:hover { color: var(--ink); }
@@ -35,9 +35,9 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
 .btn.ink { background: var(--ink); color: var(--on-ink); } .btn.ink:hover { opacity: .9; }
 .btn:disabled { opacity: .4; cursor: default; }
 .seg { display: flex; background: var(--wash); border-radius: var(--r-pill); padding: 3px; gap: 2px; }
-.seg button { flex: 1; border: 0; background: none; border-radius: var(--r-pill); padding: 5px 8px; cursor: pointer; font-weight: 500; color: var(--ink-3); }
+.seg button { flex: 1; border: 0; background: none; border-radius: var(--r-pill); padding: 5px 4px; font-size: 13px; cursor: pointer; font-weight: 500; color: var(--ink-3); }
 .seg button[aria-pressed=true] { background: var(--thumb); color: var(--ink); box-shadow: var(--shadow-1); }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .grid button { border: 0; padding: 4px; background: var(--wash); border-radius: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; align-items: center; font-size: 11px; color: var(--ink-3); }
 .grid button:hover { background: var(--wash-2); color: var(--ink); }
 .grid img { width: 100%; aspect-ratio: 1; object-fit: contain; }
@@ -251,7 +251,7 @@ const undo = () => { if (!past.length) return; future.push(JSON.stringify(S)); r
 const redo = () => { if (!future.length) return; past.push(JSON.stringify(S)); restore(future.pop()); };
 
 async function look(l) {   // vilken bild ett lager visar just nu
-  if (l.kind === "3d") { const key = `3d:${l.glb}:${l.yaw}:${l.pitch}`; if (l._k !== key) { l._k = key; shown[l.id] = await render3d(l); } return shown[l.id]; }
+  if (l.kind === "3d") { const key = `3d:${l.glb}:${l.yaw}:${l.pitch}`; if (l._k !== key) { l._k = key; shown[l.id] = render3d(l); } return shown[l.id]; }   // löftet sparas, så samtidiga anrop väntar på samma render
   return l.cut ? cutWhite(l.src) : urlOf(l.src);
 }
 async function addImage(src, name, typ) {
@@ -402,7 +402,7 @@ $("#guideOn").onchange = e => $("#guide").classList.toggle("on", e.target.checke
 /* ---------- spara i webbläsaren ---------- */
 const clean = () => ({ name: S.name, layers: S.layers.map(({ _k, ...l }) => l) });
 let saveT = 0;
-const save = () => { clearTimeout(saveT); if (!S.id) S.id = uid(); S.name = $("#name").value.trim(); return dbPut("scener", S.id, { ...clean(), id: S.id, at: Date.now() }).then(listScenes); };
+const save = () => { clearTimeout(saveT); if (!S.id) S.id = uid(); ls("lk-scen-senaste", S.id); S.name = $("#name").value.trim(); return dbPut("scener", S.id, { ...clean(), id: S.id, at: Date.now() }).then(listScenes); };
 const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(save, 400); };
 async function listScenes() {
   const all = (await Promise.all((await dbKeys("scener")).map(k => dbGet("scener", k)))).sort((a, b) => b.at - a.at);
