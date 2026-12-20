@@ -1,14 +1,6 @@
 {
- "at": 1797757628,
+ "at": 1797757696,
  "jobb": [
-  {
-   "text": "ark.py",
-   "vad": "render",
-   "koad": 1797754132,
-   "start": 1797754132,
-   "slut": 1797754134,
-   "kod": 0
-  },
   {
    "text": "ark.py",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/meshy-prov/da1-dino/mat-i-tradet-v2-snabb.mp4",
    "vad": "render",
    "koad": 1797757626,
-   "start": 1797757626
+   "start": 1797757626,
+   "slut": 1797757696,
+   "kod": 0
   }
  ]
 }
