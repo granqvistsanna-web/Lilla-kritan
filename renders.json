@@ -1,5 +1,5 @@
 {
- "at": 1797803700,
+ "at": 1797804519,
  "jobb": [
   {
    "text": "produktion/meshy-prov/kanin/kanin3-film.mjs",
@@ -120,6 +120,11 @@
    "start": 1797803641,
    "slut": 1797803700,
    "kod": 0
+  },
+  {
+   "text": "produktion/meshy-prov/kanin/kanin3-film.mjs",
+   "vad": "render",
+   "koad": 1797804519
   }
  ]
 }
