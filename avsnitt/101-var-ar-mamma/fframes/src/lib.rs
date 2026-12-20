@@ -86,6 +86,16 @@ fn bump(t: f64, t0: f64, d: f64) -> f64 { let x = (t - t0) / d; if (0. ..=1.).co
 fn hopp(t: f64, t0: f64, h: f64) -> f64 { let x = (t - t0) / 0.55; if (0. ..1.).contains(&x) { 4. * h * x * (1. - x) } else { 0. } }
 /// tuggar: munnen öppnas och stängs 2,2 gånger/s
 fn tugg(t: f64, a: f64, b: f64) -> f64 { 0.25 * (0.5 + 0.5 * (TAU * 2.2 * (t - a)).sin()) * fonster(t, a, b, 0.3) }
+/// ett tecknat skutt kring t0 (avfärd), Sanna 20/12 "jumping needs work": huk före (förberedelse), snabb uppfart, häng i toppen
+/// med benen uppdragna, landning i huk och en liten efterstuds. Ger (höjd över marken, huk) i m; huken böjer benen med fötterna i marken
+fn skutt(t: f64, t0: f64, h: f64) -> (f64, f64) {
+    const LUFT: f64 = 0.5;
+    let x = (t - t0) / LUFT;
+    let upp = 0.04 * bump(t, t0 + 0.04, LUFT - 0.08);   // benen dras upp i luften; kroppen lyfts lika mycket så att bågen står kvar
+    let y = if (0. ..1.).contains(&x) { h * (1. - (2. * x - 1.).powi(4)) + upp } else { 0. };
+    let huk = 0.08 * bump(t, t0 - 0.34, 0.38) + upp + 0.09 * bump(t, t0 + LUFT - 0.03, 0.28) + 0.025 * bump(t, t0 + LUFT + 0.25, 0.3);
+    (y, huk)
+}
 /// syskonen leker (Sanna 20/12: "add play animation to the siblings"): de tittar på varandra och skuttar i tur och ordning, på stället.
 /// Buga ner (förberedelse), skutt, landa med en liten nick (efterföljd) och fnissa; var tredje gång bara en nyfiken lutning.
 /// Vägarna är orörda, så ingen går genom någon och fötterna står kvar mellan skutten
@@ -105,8 +115,10 @@ fn lek(h: &mut Hand, t: f64, bla: bool, andra: Vec3, fonstren: &[(f64, f64)]) {
                 h.lut += 0.2 * bump(t, th - 0.3, 1.2);
                 h.mun += 0.3 * bump(t, th, 0.7);
             } else {
-                h.upp -= 0.22 * bump(t, th - 0.45, 0.5);
-                h.hopp += hopp(t, th, 0.1);
+                h.upp -= 0.22 * bump(t, th - 0.45, 0.5) - 0.12 * bump(t, th, 0.5);   // nosen ner i huken, upp i luften
+                let (y, k) = skutt(t, th, 0.2);
+                h.hopp += y;
+                h.huk += k;
                 h.nick += 0.12 * bump(t, th + 0.5, 0.35);
                 h.mun += 0.4 * bump(t, th + 0.5, 0.6);
             }
@@ -331,6 +343,8 @@ struct Hand {
     ledsen: f64,
     /// skakar på huvudet (rad)
     skak: f64,
+    /// huk: benen böjs och kroppen sänks (m), fötterna kvar i marken (skuttens förberedelse och landning)
+    huk: f64,
 }
 
 struct Figur {
@@ -1139,7 +1153,7 @@ impl Prov {
     }
 
     /// IK-gången (syskonen): som ../index.html ?gang, i rotens eget rum så att vändning och skala inte spelar roll
-    fn ik(&self, sc: &mut Scene, f: &Figur, t: f64) {
+    fn ik(&self, sc: &mut Scene, f: &Figur, t: f64, huk: f64) {
         const STA: f64 = 0.55;
         const LYFT: f32 = 0.035;
         let s = f.spec.skala as f64;
@@ -1162,7 +1176,7 @@ impl Prov {
                 let (a, b) = (plant(varv), plant(varv + 1.));
                 (a + (b - a) * mjuk(u) as f32, LYFT * (PI * u).sin() as f32 * ((b - a).abs() / (fl * steg) as f32).min(1.))
             };
-            let mal = vec3(t0.x, t0.y + lyft, z);
+            let mal = vec3(t0.x, t0.y + lyft + (huk / s) as f32, z);   // huk: foten upp mot kroppen, kroppen ställs sedan ner på marken
             let (l1, l2) = (yz(k0 - h).length(), yz(t0 - k0).length());
             let dd = yz(mal - h);
             let dist = dd.length().clamp((l1 - l2).abs() + 1e-3, (l1 + l2) * 0.999);
@@ -1215,7 +1229,7 @@ impl Prov {
             }
             sc[f.rot].position = vec3(pos.x, f.y0, pos.z);
             sc[f.rot].rotation = Quat::from_rotation_y(yaw as f32);
-            if !f.ik.is_empty() { self.ik(sc, f, t); }
+            if !f.ik.is_empty() { self.ik(sc, f, t, h.huk); }
             // blicken: mot kameran eller mot mal, så långt halsen räcker
             let mal = h.mal.unwrap_or(Vec3::from(KAM_POS));
             let mot = |m: Vec3| vinkel_runt(((m.x - pos.x) as f64).atan2((m.z - pos.z) as f64) - yaw).clamp(-sp.titt, sp.titt);
