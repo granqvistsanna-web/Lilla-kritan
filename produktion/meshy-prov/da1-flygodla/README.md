@@ -20,7 +20,7 @@ Nio ben byggda i sidan, vikterna räknade ur var punkten sitter (mjuka övergån
 - `?flyg`: 8 s loop. Två lugna vingslag (2 s per slag, `?slag`, utslag 0,42 `?amp`), glid 4–7 s med lite krängning och en titt nedåt mot den som går där nere, ett slag till. Kroppen gungar med slagen, benen och svansen följer efter, två blinkningar. Ingen line boil (som de andra 3D-dinorna).
 - `?kam=x,y,z` sätter kameran fritt (felsökning).
 
-## 2D-ansiktet (förslag, inte godkänt)
+## 2D-ansiktet (✅ godkänt av Sanna 20/12)
 
 `?ogon=[[1000,395]]&mun=[[955,438],[970,460],[1000,477],[1045,489],[1090,497],[1130,503],[1150,507]]&kinder=[[955,448]]&nos=[[1100,462]]` (pixlar i vy 0, 1920×1080).
 Ögat strax ovanför näbbroten som på klistermärket, en rosa kind, ett leende längs näbben i mörkbrunt (`?munfarg`, standard `5a2a1a`) som böjer uppåt mot kinden.
@@ -76,7 +76,6 @@ Hon glider in snett uppifrån med ett lugnt vingslag (0–2,2 s), bromsar: kropp
 
 ## Kvar
 
-- Sannas godkännande av ansiktet och flygningen.
 - **Gång på alla fyra på marken** (efter landningen) (serien: *"gick på alla fyra på marken"*). Vingarna är utsträckta i modellen; att vika dem i riggen ger stora veck. Enklast är en andra Meshy-modell med hopvikta vingar, stående på fyra (som `assets/karaktarer/flygodlan/original/hopvikt-flow-*.jpg`), riggad som fyrbent om riggkollen säger ja (36 krediter + 5 för rigg). Fråga Sanna först.
 - fframes: riggen finns bara i `index.html`; fframes-craten behöver samma ben och vikter (eller en GLB med riggen bakad).
 
