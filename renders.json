@@ -1,5 +1,5 @@
 {
- "at": 1797780046,
+ "at": 1797780074,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/scenprov.sh",
@@ -120,6 +120,11 @@
    "start": 1797780037,
    "slut": 1797780045,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/101-var-ar-mamma/utkast-5/scenprov.sh",
+   "vad": "render",
+   "koad": 1797780073
   }
  ]
 }
