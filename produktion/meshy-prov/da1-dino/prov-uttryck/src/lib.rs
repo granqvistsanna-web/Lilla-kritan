@@ -366,8 +366,26 @@ impl Dino {
             let (j, r) = (f.floor() as usize, f.fract());
             let k = (j + 1).min(syn.len() - 1);
             let q = [syn[j][0] + (syn[k][0] - syn[j][0]) * r, syn[j][1] + (syn[k][1] - syn[j][1]) * r];
-            let (rx, ry) = (2.6 * w, 3.0 * w * x.tunga);
-            fframes::svgr!(<ellipse cx={q[0]} cy={q[1] + ry * 0.55} rx={rx} ry={ry} fill={TUNGA} stroke={MUN_FARG} stroke-width={0.8 * w} />)
+            // tungan kommer ut ur munnen (Sanna 20/12: "tongue needs work"): bred vid munlinjen, rund spets, lutar ut mot
+            // mungipan den slickar, en mittfåra; munlinjen ritas ovanpå basen så att den ser ut att komma inifrån
+            let (dx, dy) = (syn[k][0] - syn[j][0], syn[k][1] - syn[j][1]);
+            let tl = dx.hypot(dy).max(1e-6);
+            let t = [dx / tl, dy / tl];
+            let nv = if -t[1] * 0. + t[0] >= 0. { [-t[1], t[0]] } else { [t[1], -t[0]] };
+            let nv = if nv[1] < 0. { [-nv[0], -nv[1]] } else { nv };
+            let (bw, len, lut) = (2.3 * w, 4.6 * w * x.tunga, 0.45 * x.tunga_x * 4.6 * w * x.tunga);
+            let p = |a: [f64; 2], tt: f64, nn: f64| [a[0] + t[0] * tt + nv[0] * nn, a[1] + t[1] * tt + nv[1] * nn];
+            let (l, r) = (p(q, -bw, -0.4 * w), p(q, bw, -0.4 * w));
+            let spets = p(q, lut, len);
+            let (c1, c2, c3, c4) = (p(l, 0., 0.8 * len), p(spets, -0.95 * bw, 0.), p(spets, 0.95 * bw, 0.), p(r, 0., 0.8 * len));
+            let d = format!("M{:.1},{:.1} C{:.1},{:.1} {:.1},{:.1} {:.1},{:.1} C{:.1},{:.1} {:.1},{:.1} {:.1},{:.1} Z",
+                l[0], l[1], c1[0], c1[1], c2[0], c2[1], spets[0], spets[1], c3[0], c3[1], c4[0], c4[1], r[0], r[1]);
+            let (f0, f1) = (p(q, 0.1 * lut, 0.2 * len), p(q, 0.45 * lut, 0.6 * len));
+            let fara = format!("M{:.1},{:.1} L{:.1},{:.1}", f0[0], f0[1], f1[0], f1[1]);
+            fframes::svgr!(<g>
+                <path d={d} fill={TUNGA} stroke={MUN_FARG} stroke-width={0.75 * w} stroke-linejoin="round" />
+                <path d={fara} fill="none" stroke="#C2456A" stroke-width={0.6 * w} stroke-linecap="round" opacity={x.tunga.min(1.)} />
+            </g>)
         } else { Svgr::empty() };
         if x.mun < 0.12 {
             let gropar = gropar(&syn, w, x);

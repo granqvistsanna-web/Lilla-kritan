@@ -8,7 +8,7 @@ Hjältens egna filer och Mat i trädet är orörda; texturen och modellen läses
 **Godkänt av Sanna 20/12:**
 - ritade halvlock (`lock`, nöjd, ledsen): *"Ja, behåll locken"*
 - bortre brynet synligt och näsborrar som rör sig (hennes egna önskemål, gjorda)
-- vilka uttryck och stunder som går vidare: väntar
+- alla uttryck och stunder: *"great keep"*, *"approve"*; tungan gjordes om efter *"tounge needs work"* (kommer ut ur munnen, bred bas, rund spets som lutar mot mungipan, mittfåra)
 
 ## Köra
 
@@ -36,7 +36,7 @@ Allt genom `bash verktyg/rendera-plats.sh`. `stills/` ligger inte i git.
 | `blick` | blickens riktning i bild; ovalen flyttas 0,24 × ögats höjd, glansen hälften (ser ut som att ögat vrids); minskas på bortre ögat |
 | `bryn`, `bryn_hojd`, `bryn_lut`, `bryn_sned` | korta mjuka bryn med runda ändar, bara när de behövs; bortre brynet minst 0,75 × ögats höjd brett i bild, så det syns även när ögat vänts nästan på kant (Sanna 20/12: *"right eyebrow is often not visible"*); lut + = orolig, − = bestämd; sned = bara det närmre lyfts |
 | `mun`, `smal`, `ledsen`, `le`, `bredd`, `sned` | öppning, o-mun, nedåtböj, leendets böj (1 vanligt, 0 rakt), bredd, ena mungipan upp |
-| `tunga`, `tunga_x` | tungan ute och var längs munnen (slickar sig) |
+| `tunga`, `tunga_x` | tungan ute och var längs munnen (slickar sig): bred vid munlinjen, rund spets som lutar ut mot mungipan, mittfåra; munlinjen ritas över basen |
 | `kind`, `hjarta` | extra rodnad, små hjärtan som stiger |
 | `lock`, `lock_lut` | övre ögonlocket ritat över ögat (klipper ovalen, en linje längs kanten), lutande för ledsen; ett hållet, ritat lock, aldrig en halv blandning av två ögon |
 | `kindlyft` | kinderna trycker upp ögats underkant i ett leende med öppna ögon (lycklig, blinkar) |
