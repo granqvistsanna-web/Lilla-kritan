@@ -1,14 +1,6 @@
 {
- "at": 1797771619,
+ "at": 1797771625,
  "jobb": [
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-5/bygg-utkast5.sh",
-   "vad": "render",
-   "koad": 1797770607,
-   "start": 1797770607,
-   "slut": 1797770833,
-   "kod": 0
-  },
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/bygg-utkast5.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-5/../../../target-rust/release/var-ar-mamma101-u5",
    "vad": "render",
    "koad": 1797771607,
-   "start": 1797771607
+   "start": 1797771607,
+   "slut": 1797771624,
+   "kod": 0
   }
  ]
 }
