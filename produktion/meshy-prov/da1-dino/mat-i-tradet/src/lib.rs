@@ -306,7 +306,7 @@ impl Dino {
             (spar, hojd)
         };
         let ans = Ansikte { ogon: ogon.clone(), nos: nos.clone(), kinder: kinder.clone(), mun: mun.clone(), huvud, s,
-            mun_storlek: MUN_STORLEK, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "munhal", fransar: false, skugga: "#D46389", skugg_mask: "dinoskugg" };
+            mun_storlek: MUN_STORLEK, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "munhal", fransar: false, oga: 1., skugga: "#D46389", skugg_mask: "dinoskugg" };
         let vm = |sc: &Scene, n: &str| sc.world_matrix(ben[n]).transform_point3(Vec3::ZERO);
         let bakta = (vm(&farg, "rearToe.L") + vm(&farg, "rearToe.R")) * 0.5 - vec3(0., vila_y, 0.);
         let mut d = Self { farg, mask: Scene::new(), rot: inst.root, vila_y, ben, huvud_vila, gang, bakta, ogon, nos, tar, bak_plant: [[f32::NAN; 3]; 2], kinder, prickar, mun, huvud, s,
@@ -811,6 +811,7 @@ impl Mamma {
         mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
         let tar: Vec<(NodeId, f32)> = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().filter_map(|n| inst.find(&farg, n)).map(|id| (id, farg.world_matrix(id).w_axis.y)).collect();
         let mut d = Mamma { farg, mask, rot: inst.root, ben, ans, tar, lov: Vec3::ZERO, lov_hog: Vec3::ZERO };
+            oga: std::env::var("MAMMA_OGA").ok().and_then(|v| v.parse().ok()).unwrap_or_else(|| a["ogon_storlek"].as_f64().unwrap_or(1.)),
         if std::env::var_os("DINO_MATT").is_some() {
             let ty: Vec<f32> = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().filter_map(|n| inst.find(&d.farg, n)).map(|id| d.farg.world_matrix(id).w_axis.y).collect();
             let hy = d.farg.world_matrix(d.ans.huvud).w_axis.y;
@@ -975,6 +976,9 @@ struct Ansikte {
 impl Ansikte {
     fn rita<'a>(&self, sc: &Scene, cam: &Camera, min: Min) -> Svgr<'a> {
         let mut ut: Vec<Svgr<'a>> = vec![];
+    /// ögats storlek (ovalen; glansen, fransarna, brynet och skuggan följer med, mitten står kvar). Mamman: `ogon_storlek` i
+    /// mamma-ansikte.json (0,85 sedan 20/12, Sanna: "moms eye look too large"); MAMMA_OGA=0.75 provar en annan
+    oga: f64,
         let varld = |b: NodeId, p: Vec3, n: Vec3| { let m = sc.world_matrix(b); (m.transform_point3(p), m.transform_vector3(n)) };
         let s = self.s;
         for k in &self.kinder {
@@ -988,7 +992,7 @@ impl Ansikte {
         }
         // ögonen: det bortre ögat (som vänder sig bort) flyttas lite in mot det andra, så att det inte klipps av huvudets kant
         let mut ytor: Vec<(Yta, f64)> = self.ogon.iter().map(|o| { let (p, n) = varld(o.ben, o.p, o.n);
-            (Yta::ny(cam, p, n, 0.055 * s * min.stor, 0.068 * s * min.stor), n.normalize().dot((cam.position - p).normalize()) as f64) }).collect();
+            (Yta::ny(cam, p, n, 0.055 * s * min.stor * self.oga, 0.068 * s * min.stor * self.oga), n.normalize().dot((cam.position - p).normalize()) as f64) }).collect();
         if ytor.len() == 2 {
             let (c0, c1) = (ytor[0].0.c, ytor[1].0.c);
             for (i, (y, f)) in ytor.iter_mut().enumerate() {

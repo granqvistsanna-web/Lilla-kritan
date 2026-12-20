@@ -111,6 +111,8 @@ pub struct Dino {
     huvud: NodeId,
     huvud_vila: Vec3,
     s: f64,
+    /// ögats storlek: figurens `ogon_storlek` gånger `ogon_storlek` i ansikte.json (mamman 0,8 × 0,85 sedan 20/12, Sanna: "moms eye look too large")
+    oga: f64,
     lista: Vec<&'static str>,
     d: f64,
     stunder: Vec<(Vec<uttryck::Nyckel>, f64, f64)>,
@@ -160,7 +162,7 @@ impl Dino {
         let huvud_vila = ogon.iter().map(|o| { let m = farg.world_matrix(o.ben); m.transform_point3(o.p) }).fold(Vec3::ZERO, |a, b| a + b) / ogon.len().max(1) as f32;
         if std::env::var("UTTR_DEBUG").is_ok() { eprintln!("head {:?} ogon {:?}", hm.w_axis, huvud_vila); }
         let s = a["skala"].as_f64().unwrap() / 1.9;
-        Self { f, svans, farg, mask, rot: inst.root, vila_y, ben, ogon, nos, tar, kinder, mun, huvud, huvud_vila, s, lista: lista(), d: slot(),
+        Self { f, svans, farg, mask, rot: inst.root, vila_y, ben, ogon, nos, tar, kinder, mun, huvud, huvud_vila, s, oga: f.ogon_storlek * a["ogon_storlek"].as_f64().unwrap_or(1.), lista: lista(), d: slot(),
             stunder: { let mut t0 = 0.; stunder().into_iter().map(|(n, l)| { let s = (uttryck::stund(n), t0, l); t0 += l; s }).collect() },
             renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) }
     }
@@ -272,7 +274,7 @@ impl Dino {
         }
         let nos = self.nos.first().map(|k| pr(varld(k.ben, k.p, k.n).0)).unwrap_or([960., 540.]);
         let mut ytor: Vec<(Yta, f64)> = self.ogon.iter().map(|o| { let (p, n) = varld(o.ben, o.p, o.n);
-            (Yta::ny(cam, p, n, 0.055 * s * x.stor * self.f.ogon_storlek, 0.068 * s * x.stor * self.f.ogon_storlek), n.normalize().dot((cam.position - p).normalize()) as f64) }).collect();
+            (Yta::ny(cam, p, n, 0.055 * s * x.stor * self.oga, 0.068 * s * x.stor * self.oga), n.normalize().dot((cam.position - p).normalize()) as f64) }).collect();
         if ytor.len() == 2 {
             let (c0, c1) = (ytor[0].0.c, ytor[1].0.c);
             for (i, (y, f)) in ytor.iter_mut().enumerate() {
