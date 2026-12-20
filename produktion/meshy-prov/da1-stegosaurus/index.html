@@ -164,9 +164,17 @@ if (q.get('mun')) {
   const ut = (p, n) => p.clone().addScaledVector(n, 0.004);
   const sida = pts.map(([p, n]) => ut(p, n)), spegel = sida.map(v => new THREE.Vector3(2 * MITTX - v.x, v.y, v.z)).reverse();
   const mitt = mh ? [ut(mh.point, mh.face.normal.clone().transformDirection(mh.object.matrixWorld))] : [];
-  const kurva = new THREE.CatmullRomCurve3([...sida, ...mitt, ...spegel]);
+  const grov = new THREE.CatmullRomCurve3([...sida, ...spegel], false, 'centripetal');   // utan nosspetspunkten: den gav en spets mitt i leendet framifrån
+  // rena linjer (Sanna 20/12: "clean face lines"): kurvan pressas mot ytan i 40 punkter, så att den inte skär in i nosen eller
+  // står ut i kanten (gav en knut vid nosspetsen i trekvart), och får runda ändar
+  const C = BEN.head ? new THREE.Vector3().setFromMatrixPosition(BEN.head.matrixWorld) : new THREE.Vector3(MITTX, 0, 0), stral = new THREE.Raycaster();
+  const tatt = grov.getSpacedPoints(39).map(v => { const d = v.clone().sub(C).normalize(); stral.set(v.clone().addScaledVector(d, 0.1), d.clone().negate());
+    const h = stral.intersectObjects(mesher, false)[0]; return h ? ut(h.point, h.face.normal.clone().transformDirection(h.object.matrixWorld)) : v; });
+  const kurva = new THREE.CatmullRomCurve3(tatt, false, 'centripetal');
   if (BEN.head) EXPORT.mun = kurva.getPoints(24).map(v => lokal(BEN.head, v, new THREE.Vector3(0, 1, 0)).p);
-  const mun = new THREE.Mesh(new THREE.TubeGeometry(kurva, 120, 0.0075 * st.y / 1.9, 8), new THREE.MeshBasicMaterial({ color: q.has("munfarg") ? +("0x" + q.get("munfarg")) : 0x4a2660 }));
+  const MR = 0.0075 * st.y / 1.9, MM = new THREE.MeshBasicMaterial({ color: q.has("munfarg") ? +("0x" + q.get("munfarg")) : 0x4a2660 });
+  const mun = new THREE.Mesh(new THREE.TubeGeometry(kurva, 160, MR, 10), MM);
+  for (const e of [0, 1]) { const k = new THREE.Mesh(new THREE.SphereGeometry(MR, 12, 8), MM); k.position.copy(kurva.getPoint(e)); mun.add(k); }   // runda ändar
   scen.add(mun); if (BEN.head) BEN.head.attach(mun);
 }
 // platta dekaler (kinder, prickar): en skiva på ytan, speglad till andra sidan, fäst på det ben som styr punkten mest
