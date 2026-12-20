@@ -302,7 +302,7 @@ impl Dino {
             (spar, hojd)
         };
         let ans = Ansikte { ogon: ogon.clone(), nos: nos.clone(), kinder: kinder.clone(), mun: mun.clone(), huvud, s,
-            mun_storlek: MUN_STORLEK, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "munhal", fransar: false };
+            mun_storlek: MUN_STORLEK, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "munhal", fransar: false, skugga: "#FA3C5C", skugg_mask: "dinoskugg" };
         let vm = |sc: &Scene, n: &str| sc.world_matrix(ben[n]).transform_point3(Vec3::ZERO);
         let bakta = (vm(&farg, "rearToe.L") + vm(&farg, "rearToe.R")) * 0.5 - vec3(0., vila_y, 0.);
         let mut d = Self { farg, mask: Scene::new(), rot: inst.root, vila_y, ben, huvud_vila, gang, bakta, ogon, nos, tar, bak_plant: [[f32::NAN; 3]; 2], kinder, prickar, mun, huvud, s,
@@ -798,7 +798,7 @@ impl Mamma {
             mun: a["mun"].as_array().unwrap().iter().map(v3).collect(),
             huvud: ben["head"],
             s: a["skala"].as_f64().unwrap() / 1.9 * MAMMA_S as f64 * MAMMA_ANSIKTE,
-            mun_storlek: 1.0, mun_farg: "#4A2660", kind_farg: "#F07BB0", tunga: "#C25A8E", mun_id: "mammamun", fransar: true,
+            mun_storlek: 1.0, mun_farg: "#4A2660", kind_farg: "#F07BB0", tunga: "#C25A8E", mun_id: "mammamun", fransar: true, skugga: "#895BAE", skugg_mask: "mammaskugg",
         };
         let mut mask = farg.clone();
         mask[sid].visible = false;
@@ -953,6 +953,9 @@ struct Ansikte {
     mun_id: &'static str,
     /// tre ögonfransar vid ögats övre bakre kant (mamman)
     fransar: bool,
+    /// skuggan under ögonen: huden i skugga (samma ton, ca 20 % mörkare) och masken som tonar ut den innan huvudets kant
+    skugga: &'static str,
+    skugg_mask: &'static str,
 }
 
 impl Ansikte {
@@ -988,7 +991,8 @@ impl Ansikte {
             if !y.synlig || tona < 0.02 { continue; }
             // mjuk skugga under ögat (alla DA-1-figurer, Sanna 20/12): hud, så den står kvar när ögat blinkar, sover eller blir en glad båge
             let sk = y.ellips(0., -1.4, 1.3, 0.5);
-            ut.push(fframes::svgr!(<path d={sk} fill={self.mun_farg} opacity={0.22 * tona} filter="url(#mjuk)" />));
+            let m = format!("url(#{})", self.skugg_mask);
+            ut.push(fframes::svgr!(<g mask={m}><path d={sk} fill={self.skugga} opacity={0.45 * tona} filter="url(#mjuk)" /></g>));
             if min.glad > 0.5 {
                 let (a, b, c) = (y.pt(-1.0, -0.15), y.pt(0., 1.0), y.pt(1.0, -0.15));
                 // mammans stora öga: tunnare båge i en mjukare mörklila (Sanna 20/12: det stängda ögat var för kraftigt)
@@ -1532,6 +1536,9 @@ impl Video for Dino {
                 </filter>
                 <mask id="mammaform" mask-type="alpha"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" /></mask>
                 <mask id="dinoform" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" /></mask>
+                <filter id="inat" x="0" y="0" width="1" height="1"><feMorphology in="SourceAlpha" operator="erode" radius="9" /><feGaussianBlur stdDeviation="6" /></filter>
+                <mask id="mammaskugg" mask-type="alpha"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" filter="url(#inat)" /></mask>
+                <mask id="dinoskugg" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#inat)" /></mask>
                 {fyllmask}
                 <linearGradient id="himmelton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E1DFCC" /><stop offset="0.25" stop-color="#E1DFCC" stop-opacity="0.85" /><stop offset="1" stop-color="#E1DFCC" stop-opacity="0" /></linearGradient>
                 <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE6EE" /><stop offset="0.75" stop-color="#E9EBDC" /><stop offset="1" stop-color="#E1DFCC" /></linearGradient>
