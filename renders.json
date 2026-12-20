@@ -1,14 +1,6 @@
 {
- "at": 1797761176,
+ "at": 1797761178,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/da1-dino/prov-rigg/ta-ark-tmp.mjs",
-   "vad": "render",
-   "koad": 1797760640,
-   "start": 1797760640,
-   "slut": 1797760647,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/da1-dino/prov-rigg/ta-ark-tmp.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/meshy-prov/da1-dino/prov-uttryck",
    "vad": "render",
    "koad": 1797761175,
-   "start": 1797761175
+   "start": 1797761175,
+   "slut": 1797761177,
+   "kod": 0
   }
  ]
 }
