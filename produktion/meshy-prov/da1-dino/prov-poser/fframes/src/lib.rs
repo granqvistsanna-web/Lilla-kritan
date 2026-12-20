@@ -1,0 +1,561 @@
+//! DA-1-hjälten: poser och rörelser för berättelser (prov 2026-12-20).
+//! Samma dino som Mat i trädet (../../dino3-rigg.glb, toon, kontur, 2D-ansiktet ur ../../ansikte.json), men varje rörelse är en
+//! egen bit: `POSE=sitta cargo run --release -- …` ger bara den, utan POSE kommer alla efter varandra (kontaktarket).
+//! Benen har ingen vila-rotation: X nickar och svingar benen (negativt = framåt/uppåt), Y vrider (negativt = mot kameran),
+//! Z rullar. Dinon tittar mot +Z. Vänster (L) är bortre sidan, höger (R) närmast kameran.
+//! Kroppen sätts på marken med sin lägsta punkt (huden räknad på CPU:n), så att inget går genom marken, och fötter som ska
+//! stå still (`fast`) hålls kvar där de stod.
+use fframes::three_d::*;
+fframes::include_media_dir!(pub struct Bilder, "media");
+use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video};
+use serde_json::Value;
+use std::collections::HashMap;
+use std::f64::consts::{PI, TAU};
+
+mod ansikte;
+use ansikte::*;
+
+pub const WIDTH: usize = 1920;
+pub const HEIGHT: usize = 1080;
+const FPS: usize = 30;
+const PAPPER: &str = "#F6EFE4";
+const KONTUR: u32 = 0xB23A62;
+const KONTUR_TJOCK: f32 = 0.011;
+const MUN_STORLEK: f32 = 0.46;
+/// hundgången (Meshy Dog-Walk, ../../meshy-gang/dog-walk.json): en cykel på PRESET_TID s, kroppen PRESET_FART m/s
+const PRESET_TID: f64 = 1.3;
+const PRESET_FART: f64 = 0.8 * 0.85 / PRESET_TID;
+/// springet i Mat i trädet: samma gång 1,8 gånger fortare
+const SPRING: f64 = 1.8;
+
+/// rörelserna i kontaktarkets ordning: (namn, längd s, stillbildens tid s)
+pub const RORELSER: [(&str, f64, f64); 20] = [
+    ("sta", 3.0, 1.5), ("sitta", 5.0, 2.6), ("ligga", 6.5, 3.2), ("sova", 9.0, 5.4), ("kura", 7.5, 4.2),
+    ("stracka", 5.0, 2.5), ("titta-under", 5.0, 2.6), ("titta-bakom", 5.0, 2.5), ("nosa", 5.0, 2.4), ("gladhopp", 4.5, 2.17),
+    ("skaka-nej", 4.5, 1.72), ("luta-huvud", 4.5, 2.3), ("vifta", 4.5, 2.05), ("titta-fram", 6.0, 3.6), ("vinka", 6.5, 3.25),
+    ("stampa", 5.0, 1.95), ("vanda", 6.5, 3.0), ("springa", 4.0, 1.75), ("tassa", 6.5, 2.3), ("ramla", 7.0, 2.4),
+];
+
+fn kl(x: f64) -> f64 { x.clamp(0., 1.) }
+fn mjuk(x: f64) -> f64 { let x = kl(x); x * x * (3. - 2. * x) }
+/// 0 → 1 mellan a och a + d, 1 → 0 mellan b och b + d
+fn fonster(t: f64, a: f64, b: f64, d: f64) -> f64 { mjuk((t - a) / d) - mjuk((t - b) / d) }
+fn v3(a: &Value) -> Vec3 { vec3(a[0].as_f64().unwrap() as f32, a[1].as_f64().unwrap() as f32, a[2].as_f64().unwrap() as f32) }
+fn rot(x: f64, y: f64, z: f64) -> Quat { Quat::from_rotation_y(y as f32) * Quat::from_rotation_x(x as f32) * Quat::from_rotation_z(z as f32) }
+/// blinkning: ögat stängs 0,08 s, halvt 0,05 s på var sida
+fn blink(t: f64, nar: &[f64]) -> f64 { nar.iter().fold(1., |m: f64, &b| { let d = (t - b).abs(); m.min(if d < 0.08 { 0.08 } else if d < 0.15 { 0.5 } else { 1. }) }) }
+
+#[derive(Clone)]
+struct Punkt { ben: NodeId, p: Vec3, n: Vec3, #[allow(dead_code)] r: f64 }
+
+/// ansiktets läge i en bildruta
+#[derive(Clone, Copy)]
+struct Min { oppen: f64, stor: f64, glad: f64, mun: f64, smal: f64, ledsen: f64 }
+const LUGN: Min = Min { oppen: 1., stor: 1., glad: 0., mun: 0.05, smal: 0., ledsen: 0. };
+
+/// benen per ben: (övre, nedre, tå). Bortre (L) först, sedan närmre (R). Det högra bakbenets övre ben heter rearLwr.R i Meshys rigg
+const FRAM: [(&str, &str, &str); 2] = [("frontLeg.L_01", "frontLwr.L", "frontToe.L"), ("frontLeg.R_01", "frontLwr.R", "frontToe.R")];
+const BAK: [(&str, &str, &str); 2] = [("rearLeg.L_01", "rearHorselink.L", "rearToe.L"), ("rearLwr.R", "rearHorselink.R", "rearToe.R")];
+const SVANS: [&str; 4] = ["tail_01", "tail3", "tail4", "tail_04"];
+
+#[derive(Clone, Copy, PartialEq)]
+enum Piv { Mitt, Framtar, Baktar }
+
+/// en pose i en bildruta: benens vridning, kroppens vridning kring en vridpunkt, lyft, fötter som står kvar, ansiktet
+#[derive(Clone)]
+struct Stall {
+    r: HashMap<&'static str, [f64; 3]>,
+    kropp: [f64; 3],
+    piv: Piv,
+    /// lyft över marken efter att kroppen satts på marken (hopp)
+    lyft: f64,
+    /// ihoptryckning (hopp): 1 − 0,07·tryck på höjden
+    tryck: f64,
+    /// tårna som ska stå kvar där de står i vila
+    fast: Vec<&'static str>,
+    /// kroppen framåt (m), springet
+    z: f64,
+    /// huvudet sträcks (m i huvudbenets rum)
+    hals: Vec3,
+    /// hundgångens bildruta och inblandning
+    gang: Option<(f64, f64)>,
+    andas: f64,
+    min: Min,
+}
+impl Stall {
+    fn ny() -> Self { Stall { r: HashMap::new(), kropp: [0.; 3], piv: Piv::Mitt, lyft: 0., tryck: 0., fast: vec![], z: 0., hals: Vec3::ZERO, gang: None, andas: 1., min: LUGN } }
+    fn v(&mut self, n: &'static str, x: f64, y: f64, z: f64) { let e = self.r.entry(n).or_insert([0.; 3]); e[0] += x; e[1] += y; e[2] += z; }
+}
+
+pub struct Dino {
+    farg: Scene,
+    mask: Scene,
+    rot: NodeId,
+    vila_y: f32,
+    ben: HashMap<String, NodeId>,
+    #[allow(dead_code)]
+    tar: Vec<(NodeId, f32)>,
+    /// tårnas läge i vila (världen), för `fast`
+    tar_vila: HashMap<&'static str, Vec3>,
+    /// huden på CPU:n (var 5:e punkt): position, leder, vikter; lederna och deras inversa bindmatriser
+    hud: Vec<(Vec3, [u16; 4], [f32; 4])>,
+    leder: Vec<NodeId>,
+    ibm: Vec<Mat4>,
+    huvud: NodeId,
+    huvud_vila: Vec3,
+    gang: (Vec<(NodeId, Vec<Quat>)>, Vec<f32>),
+    ans: Ansikte,
+    /// POSE=namn: bara den rörelsen
+    bara: Option<usize>,
+    profil: bool,
+    renderer: Renderer,
+}
+
+impl Dino {
+    pub fn new() -> Self {
+        let model = Model::from_gltf(include_bytes!("../../../dino3-rigg.glb")).expect("dino3-rigg.glb");
+        let mut farg = Scene::new();
+        let inst = model.add_to(&mut farg, None);
+        let b = model.bounds();
+        let vila_y = -b.min.y;
+        farg[inst.root].position = vec3(0., vila_y, 0.);
+        let (mid, parent) = farg.nodes().find(|(_, n)| matches!(&n.object, Object::Mesh(m) if m.skin.is_some())).map(|(id, n)| (id, n.parent())).expect("riggad mesh");
+        let (geo, skin, map) = { let m = farg[mid].mesh_mut().unwrap(); (m.geometry.clone(), m.skin.clone(), m.material.map.clone()) };
+        { let m = farg[mid].mesh_mut().unwrap(); let mut mat = Material::unlit(Rgb::WHITE);
+            // kritkorn, kritdrag och papperets tand inbakade i texturen (samma fil som Mat i trädet)
+            mat.map = Texture::decode(include_bytes!("../../../mat-i-tradet/media/dino-tex-krita.png")).ok().map(std::sync::Arc::new).or(map); m.material = mat; m.cast_shadow = false; }
+        let mut skal = Node::mesh(skal_geometri(&geo), Material::unlit(Rgb::hex(KONTUR)).side(Side::Back)).named("skal");
+        if let Some(m) = skal.mesh_mut() { m.skin = skin.clone(); m.cast_shadow = false; m.receive_shadow = false; }
+        let sid = match parent { Some(p) => farg.add_to(p, skal), None => farg.add(skal) };
+        let ben: HashMap<String, NodeId> = ["root", "spine_04", "hips", "chest", "neck1", "head", "frontLeg.L_01", "frontLwr.L", "frontLeg.R_01", "frontLwr.R",
+            "rearLeg.L_01", "rearHorselink.L", "rearLwr.R", "rearHorselink.R", "tail_01", "tail3", "tail4", "tail_04",
+            "frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"]
+            .iter().filter_map(|n| inst.find(&farg, n).map(|id| (n.to_string(), id))).collect();
+        let a: Value = serde_json::from_str(include_str!("../../../ansikte.json")).expect("ansikte.json");
+        let las = |k: &str| -> Vec<Punkt> { a[k].as_array().unwrap().iter().filter_map(|p| Some(Punkt {
+            ben: { let n = p["ben"].as_str()?; inst.find(&farg, n).or_else(|| inst.find(&farg, &n.replace("LegR_", "Leg.R_").replace("LegL_", "Leg.L_")))? }, p: v3(&p["p"]), n: v3(&p["n"]), r: p["r"].as_f64().unwrap_or(1.) })).collect() };
+        let (ogon, kinder) = (las("ogon"), las("kinder"));
+        let mut nos = las("nos");
+        if nos.len() == 2 { let c = (nos[0].p + nos[1].p) * 0.5; for (i, n) in nos.iter_mut().enumerate() { n.p = c + vec3(if i == 0 { -0.03 } else { 0.03 }, 0., 0.); } }
+        let tar: Vec<(NodeId, f32)> = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().filter_map(|n| inst.find(&farg, n)).map(|id| (id, farg.world_matrix(id).w_axis.y)).collect();
+        let tar_vila = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().map(|n| (*n, farg.world_matrix(ben[*n]).w_axis.truncate())).collect();
+        let mun: Vec<Vec3> = a["mun"].as_array().unwrap().iter().map(v3).collect();
+        let huvud = ben["head"];
+        let s = a["skala"].as_f64().unwrap() / 1.9;
+        let huvud_vila = farg[huvud].position;
+        let gang = {
+            let g: Value = serde_json::from_str(include_str!("../../../meshy-gang/dog-walk.json")).expect("dog-walk.json");
+            let q = |v: &Value| Quat::from_xyzw(v[0].as_f64().unwrap() as f32, v[1].as_f64().unwrap() as f32, v[2].as_f64().unwrap() as f32, v[3].as_f64().unwrap() as f32);
+            let spar = g["ben"].as_object().unwrap().iter().filter_map(|(k, v)| Some((*ben.get(k.as_str())?, v.as_array()?.iter().map(q).collect::<Vec<_>>()))).collect();
+            let hojd = g["ben"]["root_y"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap() as f32).collect();
+            (spar, hojd)
+        };
+        let ans = Ansikte { ogon, nos, kinder, mun, huvud, s, mun_storlek: MUN_STORLEK, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F",
+            mun_id: "munhal", fransar: false, skugga: "#D46389", skugg_mask: "dinoskugg" };
+        // huden på CPU:n för markkontakten
+        let sw = geo.skin.as_ref().expect("hudvikter");
+        let hud = (0..geo.positions.len()).step_by(5).map(|i| (geo.positions[i], sw.joints[i], sw.weights[i])).collect();
+        let sk = skin.expect("skelett");
+        let (leder, ibm) = (sk.joints.clone(), sk.inverse_bind_matrices.to_vec());
+        let bara = std::env::var("POSE").ok().map(|p| RORELSER.iter().position(|r| r.0 == p).unwrap_or_else(|| panic!("ingen rörelse {p}")));
+        let profil = std::env::var("KAMERA").is_ok_and(|k| k == "profil");
+        let mut mask = farg.clone();
+        mask[sid].visible = false;
+        { let m = mask[mid].mesh_mut().unwrap(); m.material = Material::standard(Rgb::WHITE).roughness(1.).metalness(0.); }
+        // solen som i ängen: lågt till vänster i bild, lite mot kameran
+        mask.add(Node::light(Light::directional(Rgb::WHITE, 2.4, vec3(-3.2, 2.6, -1.5))));
+        mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
+        Self { farg, mask, rot: inst.root, vila_y, ben, tar, tar_vila, hud, leder, ibm, huvud, huvud_vila, gang, ans, bara, profil,
+            renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) }
+    }
+
+    /// (rörelsens nummer, tiden i den) för videons tid t
+    fn var(&self, t: f64) -> (usize, f64) {
+        if let Some(i) = self.bara { return (i, t); }
+        let mut a = 0.;
+        for (i, r) in RORELSER.iter().enumerate() { if t < a + r.1 || i == RORELSER.len() - 1 { return (i, t - a); } a += r.1; }
+        unreachable!()
+    }
+
+    /// huden i världen: lägsta punkten, och punkterna nära marken (för kontaktskuggan)
+    fn huden(&self, sc: &Scene) -> (f32, Vec<Vec3>) {
+        let m: Vec<Mat4> = self.leder.iter().zip(&self.ibm).map(|(j, b)| sc.world_matrix(*j) * *b).collect();
+        let pts: Vec<Vec3> = self.hud.iter().map(|(p, j, w)| (0..4).map(|k| m[j[k] as usize].transform_point3(*p) * w[k]).fold(Vec3::ZERO, |a, b| a + b)).collect();
+        let lagst = pts.iter().map(|p| p.y).fold(f32::MAX, f32::min);
+        (lagst, pts.into_iter().filter(|p| p.y < lagst + 0.035).collect())
+    }
+
+    /// sätter posen i scenen och kroppen på marken; ger kroppens läge och marknära hud
+    fn stall(&self, sc: &mut Scene, s: &Stall) -> (Vec3, Vec<Vec3>) {
+        for n in self.ben.values() { sc[*n].rotation = Quat::IDENTITY; }
+        for (n, [x, y, z]) in &s.r { if let Some(&id) = self.ben.get(*n) { sc[id].rotation = rot(*x, *y, *z); } }
+        let mut bas = vec3(0., self.vila_y, s.z as f32);
+        if let Some((x, ut)) = s.gang {
+            // hundgången blandas in; halsen och huvudet läggs ovanpå
+            let (spar, hojd) = &self.gang;
+            let n = hojd.len();
+            let x = x / PRESET_TID * n as f64;
+            let (i, u) = (x.floor() as usize % n, x.fract() as f32);
+            let k = (i + 1) % n;
+            let nacke = self.ben.get("neck1").copied();
+            for (id, qs) in spar {
+                let g = Quat::IDENTITY.slerp(qs[i].slerp(qs[k], u), ut as f32);
+                sc[*id].rotation = if Some(*id) == nacke || *id == self.huvud { g * sc[*id].rotation } else { g * sc[*id].rotation };
+            }
+            bas.y += (hojd[i] + (hojd[k] - hojd[i]) * u) * ut as f32;
+        }
+        let andas = (TAU * s.andas).sin();
+        if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.016 * andas) as f32); }
+        if let Some(&n) = self.ben.get("neck1") { sc[n].scale = Vec3::splat((1. / (1. + 0.016 * andas)) as f32); }
+        sc[self.huvud].position = self.huvud_vila + s.hals;
+        // kroppen vrids kring vridpunkten (i vila, kroppens eget rum)
+        let piv = match s.piv {
+            Piv::Mitt => vec3(0., 0.45, 0.),
+            Piv::Framtar => (self.tar_vila["frontToe.L"] + self.tar_vila["frontToe.R"]) * 0.5 - vec3(0., self.vila_y, 0.),
+            Piv::Baktar => (self.tar_vila["rearToe.L"] + self.tar_vila["rearToe.R"]) * 0.5 - vec3(0., self.vila_y, 0.),
+        };
+        let q = rot(s.kropp[0], s.kropp[1], s.kropp[2]);
+        sc[self.rot].rotation = q;
+        sc[self.rot].position = bas + piv - q * piv;
+        sc[self.rot].scale = vec3((1. + 0.025 * s.tryck) as f32, (1. - 0.07 * s.tryck) as f32, (1. + 0.025 * s.tryck) as f32);
+        // fötter som står kvar: medelpunkten av de tårna flyttas tillbaka dit de stod (i marken: bara x och z)
+        if !s.fast.is_empty() {
+            let nu = s.fast.iter().map(|n| sc.world_matrix(self.ben[*n]).w_axis.truncate()).fold(Vec3::ZERO, |a, b| a + b) / s.fast.len() as f32;
+            let da = s.fast.iter().map(|n| self.tar_vila[*n]).fold(Vec3::ZERO, |a, b| a + b) / s.fast.len() as f32 + vec3(0., 0., s.z as f32);
+            sc[self.rot].position += vec3(da.x - nu.x, 0., da.z - nu.z);
+        }
+        // den lägsta punkten på huden på marken
+        let (lagst, _) = self.huden(sc);
+        sc[self.rot].position.y -= lagst;
+        sc[self.rot].position.y += s.lyft as f32;
+        let (_, nara) = self.huden(sc);
+        (sc[self.rot].position, nara)
+    }
+
+    /// posen för rörelse i vid tiden u (s) i den
+    fn pose(&self, i: usize, u: f64) -> Stall {
+        let (namn, l, _) = RORELSER[i];
+        let mut s = Stall::ny();
+        s.andas = u / 2.6;
+        // svansen svajar alltid lite
+        for (k, n) in SVANS.iter().enumerate() { s.v(n, 0., 0.05 * (TAU * u / 3.0 - 0.7 * k as f64).sin(), 0.); }
+        let mut oppen = blink(u, &[0.9, l - 1.2]);
+        match namn {
+            "sta" => { s.min.glad = 0.4; s.v("head", 0., -0.15, 0.); }
+            "sitta" => {
+                let w = fonster(u, 0.4, l - 1.6, 1.0);
+                self.sitt(&mut s, w);
+                s.min.glad = 0.6 * w; s.min.mun = 0.05 + 0.25 * w;
+            }
+            "ligga" => {
+                // fram först, sedan bak; reser sig i omvänd ordning (resa sig)
+                let (wf, wb) = (fonster(u, 0.5, l - 2.2, 1.0), fonster(u, 1.1, l - 2.7, 1.0));
+                self.ligg(&mut s, wf, wb);
+                s.min.glad = 0.5 * wb;
+            }
+            "sova" => {
+                let (wf, wb) = (fonster(u, 0.4, l - 1.9, 0.9), fonster(u, 0.9, l - 2.4, 0.9));
+                let wr = fonster(u, 2.0, l - 3.6, 1.3);   // lägger sig på sidan, magen mot kameran
+                self.ligg(&mut s, wf * (1. - wr), wb * (1. - wr));
+                // provvärden: SOVA="rull,benfram,benbak,halsx,huvudx,huvudz,halsz"
+                let k: Vec<f64> = std::env::var("SOVA").unwrap_or("-0.9,1,1,1.0,0.45,0.6,0".into()).split(',').map(|x| x.parse().unwrap()).collect();
+                // på sidan: benen ihopdragna mot magen (inte rakt ut i luften)
+                // sidan mot marken (L, bortre) sträckt längs marken: frambenet fram, bakbenet bak, så kroppen vilar på marken
+                // och inte på benen; den övre sidan (R, mot kameran) löst böjd
+                let (fl, fr, bl, br) = (FRAM[0], FRAM[1], BAK[0], BAK[1]);
+                s.v(fl.0, -1.35 * k[1] * wr, 0., 0.); s.v(fl.1, 0.15 * k[1] * wr, 0., 0.); s.v(fl.2, 0.3 * k[1] * wr, 0., 0.);
+                s.v(bl.0, 1.0 * k[2] * wr, 0., 0.); s.v(bl.1, -0.2 * k[2] * wr, 0., 0.); s.v(bl.2, 0.3 * k[2] * wr, 0., 0.);
+                s.v(fr.0, -0.6 * wr, 0., 0.); s.v(fr.1, 0.9 * wr, 0., 0.); s.v(fr.2, -0.2 * wr, 0., 0.);
+                s.v(br.0, -0.5 * wr, 0., 0.); s.v(br.1, 0.8 * wr, 0., 0.); s.v(br.2, -0.3 * wr, 0., 0.);
+                s.kropp[2] += k[0] * wr;
+                // halsen böjs fram mot marken och huvudet rullas tillbaka upprätt, så ansiktet läses som vanligt
+                s.v("neck1", k[3] * wr, 0., k[6] * wr); s.v("head", k[4] * wr, 0., k[5] * wr);
+                for (k, n) in SVANS.iter().enumerate() { s.v(n, 0., 0.22 * wr * (k as f64 + 1.) / 4., 0.); }
+                let blund = fonster(u, 2.6, l - 3.4, 0.9);
+                oppen = 1. - 0.94 * blund;
+                s.andas = u / 2.6 + 0.4 * blund * (u - 2.6).max(0.) / 2.6 * -0.35;   // lugnare andning i sömnen
+                s.min.glad = 0.2 * blund;
+            }
+            "kura" => {
+                let (wf, wb) = (fonster(u, 0.4, l - 1.9, 0.9), fonster(u, 0.9, l - 2.4, 0.9));
+                self.ligg(&mut s, wf, wb);
+                let wk = fonster(u, 1.9, l - 3.2, 1.1);   // halsen och svansen runt kroppen, mot kameran
+                s.v("neck1", 0.2 * wk, -0.7 * wk, 0.); s.v("head", 0.3 * wk, -0.6 * wk, 0.15 * wk);
+                for (k, n) in SVANS.iter().enumerate() { s.v(n, 0.05 * wk, (0.28 + 0.06 * k as f64) * wk, 0.); }
+                let blund = fonster(u, 3.0, l - 2.6, 0.8);
+                oppen = 1. - 0.94 * blund;
+                s.min.glad = 0.3 * wk;
+            }
+            "stracka" => {
+                let w = fonster(u, 0.4, l - 1.7, 1.0);
+                s.piv = Piv::Baktar; s.fast = vec!["rearToe.L", "rearToe.R"];
+                s.kropp[0] = -0.34 * w;
+                for (o, _, t) in BAK { s.v(o, 0.34 * w, 0., 0.); s.v(t, 0., 0., 0.); }
+                for (o, n, t) in FRAM { s.v(o, -0.25 * w, 0., 0.); s.v(n, 0.35 * w, 0., 0.); s.v(t, 0.2 * w, 0., 0.); }
+                s.v("tail_01", 0.6 * w, 0., 0.);
+                s.v("neck1", -0.3 * w, -0.1 * w, 0.); s.v("head", -0.2 * w, -0.1 * w, 0.);
+                s.hals = vec3(0., 0.12, 0.08) * w as f32;
+                s.min.stor = 1. + 0.15 * w; s.min.mun = 0.05 + 0.35 * w; s.min.smal = 0.7 * w;
+            }
+            "titta-under" => {
+                let w = fonster(u, 0.4, l - 1.6, 1.0);
+                s.piv = Piv::Baktar; s.fast = vec!["rearToe.L", "rearToe.R"];
+                s.kropp[0] = 0.12 * w;
+                for (o, n, t) in FRAM { s.v(o, -0.35 * w, 0., 0.); s.v(n, 0.8 * w, 0., 0.); s.v(t, -0.33 * w, 0., 0.); }
+                for (o, _, t) in BAK { s.v(o, -0.12 * w, 0., 0.); s.v(t, 0., 0., 0.); }
+                s.v("neck1", 0.45 * w, -0.3 * w, -0.1 * w); s.v("head", 0.3 * w, -0.4 * w, -0.25 * w);
+                s.min.stor = 1. + 0.18 * w; s.min.smal = 0.7 * w; s.min.mun = 0.05 + 0.25 * w;
+            }
+            "titta-bakom" => {
+                let w = fonster(u, 0.4, l - 1.6, 1.0);
+                s.v("spine_04", 0., -0.12 * w, 0.); s.v("chest", 0., -0.1 * w, 0.);
+                s.v("neck1", -0.05 * w, -0.85 * w, 0.); s.v("head", -0.05 * w, -0.9 * w, 0.15 * w);
+                s.min.stor = 1. + 0.15 * w; s.min.smal = 0.6 * w; s.min.mun = 0.05 + 0.2 * w;
+            }
+            "nosa" => {
+                let w = fonster(u, 0.4, l - 1.6, 1.0);
+                let sniff = 0.03 * fonster(u, 1.3, l - 2.0, 0.2) * (TAU * 2.2 * u).sin();
+                for (o, n, t) in FRAM { s.v(o, -0.08 * w, 0., 0.); s.v(n, 0.16 * w, 0., 0.); s.v(t, -0.08 * w, 0., 0.); }
+                s.v("neck1", 0.55 * w, -0.2 * w, 0.); s.v("head", 0.4 * w + sniff, -0.15 * w, 0.);
+                oppen *= 1. - 0.3 * w; s.min.mun = 0.05;
+            }
+            "gladhopp" => {
+                // ett lugnt hopp (som hoppet i Mat i trädet): sats 0,2 s, luften 0,65 s, landning med liten ihoptryckning
+                let (h0, h1, h2) = (1.55, 1.85, 2.5);
+                let sats = mjuk((u - h0) / 0.2) * (1. - mjuk((u - (h1 - 0.05)) / 0.07));
+                let x = kl((u - h1) / (h2 - h1));
+                let luft = if u > h1 && u < h2 { 4. * 0.14 * x * (1. - x) } else { 0. };
+                let indrag = if u > h1 && u < h2 { (PI * x).sin() } else { 0. };
+                let land = if u > h2 { (PI * kl((u - h2) / 0.4)).sin() } else { 0. };
+                s.lyft = luft; s.tryck = (sats + 0.8 * land).min(1.);
+                for (o, n, _) in FRAM { s.v(o, -0.3 * indrag, 0., 0.); s.v(n, 0.6 * indrag, 0., 0.); }
+                for (_, n, _) in BAK { s.v(n, 0.35 * indrag, 0., 0.); }
+                let g = fonster(u, 1.0, l - 1.0, 0.4);
+                s.v("neck1", -0.1 * g, -0.2 * g, 0.); s.v("head", -0.1 * g, -0.25 * g, 0.08 * g);
+                for (k, n) in SVANS.iter().enumerate() { s.v(n, 0.3 * indrag, 0.15 * g * (TAU * 1.6 * u - 0.7 * k as f64).sin(), 0.); }
+                s.min.glad = g; s.min.mun = 0.05 + 0.5 * g + 0.35 * indrag;
+            }
+            "skaka-nej" => {
+                let w = fonster(u, 0.5, l - 1.3, 0.5);
+                let sk = (TAU * 1.1 * (u - 1.0)).sin() * fonster(u, 1.0, l - 1.3, 0.3);
+                s.v("neck1", 0., -0.1 * w + 0.12 * sk, 0.); s.v("head", 0.05 * w, -0.15 * w + 0.3 * sk, 0.);
+                s.min.ledsen = 0.35 * w; s.min.mun = 0.05;
+            }
+            "luta-huvud" => {
+                let w = fonster(u, 0.4, l - 1.4, 0.9);
+                s.v("neck1", 0., -0.15 * w, -0.25 * w); s.v("head", -0.05 * w, -0.25 * w, -0.55 * w);
+                s.min.stor = 1. + 0.2 * w; s.min.smal = 0.8 * w; s.min.mun = 0.05 + 0.3 * w;
+            }
+            "vifta" => {
+                let w = fonster(u, 0.4, l - 1.2, 0.6);
+                for (k, n) in SVANS.iter().enumerate() { s.v(n, 0.1 * w, 0.3 * w * (TAU * 1.6 * u - 0.6 * k as f64).sin(), 0.); }
+                s.v("hips", 0., -0.04 * w * (TAU * 1.6 * u).sin(), 0.);
+                s.v("neck1", -0.05 * w, -0.2 * w, 0.); s.v("head", -0.1 * w, -0.25 * w, 0.06 * w);
+                s.min.glad = w; s.min.mun = 0.05 + 0.55 * w;
+            }
+            "titta-fram" => {
+                // bakom en buske: huvudet nere och gömt, sedan upp, fram och mot kameran (tittut)
+                let ner = 1. - mjuk((u - 1.6) / 0.9) + mjuk((u - (l - 1.4)) / 0.9);
+                let fram = fonster(u, 1.6, l - 1.4, 0.9);
+                s.v("neck1", 0.65 * ner - 0.15 * fram, -0.55 * fram, 0.); s.v("head", 0.35 * ner, -0.55 * fram, 0.1 * fram);
+                s.hals = vec3(0., 0.02, 0.06) * fram as f32;
+                s.min.glad = mjuk((u - 2.3) / 0.3) * (1. - mjuk((u - (l - 1.4)) / 0.4)); s.min.stor = 1. + 0.25 * fram;
+                s.min.mun = 0.05 + 0.6 * s.min.glad;
+            }
+            "vinka" => {
+                // sitter och vinkar med bortre framtassen, högt så att tassen syns ovanför axeln
+                let w = fonster(u, 0.4, l - 1.6, 1.0);
+                self.sitt(&mut s, w);
+                let lyft = fonster(u, 1.4, l - 2.2, 0.6);
+                let vink = (TAU * 1.2 * (u - 1.9)).sin() * fonster(u, 1.9, l - 2.4, 0.3);
+                let (o, n, t) = FRAM[0];
+                s.v(o, -1.95 * lyft, 0., -0.15 * lyft + 0.22 * vink); s.v(n, 0.35 * lyft, 0., 0.); s.v(t, 0.4 * lyft, 0., 0.);
+                s.v("head", 0., -0.15 * w, 0.06 * vink);
+                s.min.glad = w; s.min.mun = 0.05 + 0.5 * w;
+            }
+            "stampa" => {
+                // lyfter närmre framfoten och stampar ner den två gånger
+                let (o, n, t) = FRAM[1];
+                let mut lyft = 0.;
+                for (a, b) in [(1.0, 2.15), (2.4, 3.4)] { let x = kl((u - a) / (b - a)); lyft += if x < 0.6 { mjuk(x / 0.6) } else { 1. - ((x - 0.6) / 0.4).powi(2) }; }
+                let lyft = if u > 3.4 { 0. } else { lyft };
+                s.v(o, -1.0 * lyft, 0., 0.); s.v(n, 1.35 * lyft, 0., 0.); s.v(t, -0.35 * lyft, 0., 0.);
+                s.kropp[2] = 0.05 * lyft;
+                let g = fonster(u, 0.8, l - 1.1, 0.4);
+                s.v("neck1", 0.1 * g, -0.2 * g, 0.); s.v("head", 0.15 * g, -0.2 * g, 0.);
+                s.min.glad = g; s.min.mun = 0.05 + 0.45 * g;
+            }
+            "vanda" => {
+                // vänder sig om i fem små steg (ingen snurr): varje steg vrider kroppen π/5 medan ett diagonalt benpar lyfts
+                let steg: Vec<f64> = (0..5).map(|k| 0.7 + 0.85 * k as f64).collect();
+                s.kropp[1] = -steg.iter().map(|&a| PI / 5. * mjuk((u - a) / 0.55)).sum::<f64>();
+                for (k, &a) in steg.iter().enumerate() {
+                    let x = kl((u - a) / 0.55); let lyft = (PI * x).sin();
+                    let par = if k % 2 == 0 { [FRAM[0], BAK[1]] } else { [FRAM[1], BAK[0]] };
+                    for (o, n, t) in par { s.v(o, -0.2 * lyft, 0., 0.); s.v(n, 0.45 * lyft, 0., 0.); s.v(t, -0.25 * lyft, 0., 0.); }
+                }
+                let vand = s.kropp[1];
+                // huvudet leder: tittar dit den ska innan kroppen kommer efter, och mot kameran halvvägs
+                s.v("neck1", 0., -0.15 * fonster(u, 0.4, l - 1.4, 0.6), 0.);
+                s.min.glad = 0.5 * (vand.abs() / PI * PI).sin().abs();
+            }
+            "springa" => {
+                // Mat i trädets spring: hundgången 1,8 gånger fortare, en liten studs per steg; kameran står still
+                let ut = fonster(u, 0.3, l - 1.1, 0.5);
+                let x = u * SPRING;
+                s.gang = Some((x, ut));
+                let fart = SPRING * PRESET_FART;
+                // sträckan: farten gånger inblandningen (integral, ungefär)
+                let mut z = 0.; let n = 200; for k in 0..n { let t = u * k as f64 / n as f64; z += fart * fonster(t, 0.3, l - 1.1, 0.5) * u / n as f64; }
+                s.z = z - 1.15;
+                s.lyft = 0.022 * (TAU * x / PRESET_TID * 2.).sin().abs() * ut;
+                s.min.glad = 0.8; s.min.mun = 0.35;
+            }
+            "tassa" => {
+                // smyger på tå på stället: lågt huvud, höga långsamma steg ett ben i taget
+                let w = fonster(u, 0.3, l - 1.0, 0.6);
+                for (o, n, t) in FRAM { s.v(o, -0.1 * w, 0., 0.); s.v(n, 0.25 * w, 0., 0.); s.v(t, -0.15 * w, 0., 0.); }
+                for (_, n, _) in BAK { s.v(n, 0.2 * w, 0., 0.); }
+                let ordning = [BAK[1], FRAM[1], BAK[0], FRAM[0]];
+                for (k, (o, n, t)) in ordning.iter().enumerate() {
+                    let a = 0.9 + 1.0 * k as f64; let x = kl((u - a) / 0.85); let lyft = (PI * x).sin().powf(0.8);
+                    s.v(o, -0.75 * lyft, 0., 0.); s.v(n, 1.35 * lyft, 0., 0.); s.v(t, -0.7 * lyft, 0., 0.);
+                }
+                s.v("neck1", 0.2 * w, -0.25 * w, 0.); s.v("head", 0.05 * w, -0.3 * w, 0.);
+                s.min.stor = 1. + 0.2 * w; s.min.smal = 0.9 * w; s.min.mun = 0.05 + 0.15 * w;
+            }
+            "ramla" => {
+                // halkar och plumsar ner på rumpan (snabbt men mjukt), skrattar, reser sig
+                let plums = mjuk((u - 1.5) / 0.45) * (1. - mjuk((u - (l - 2.4)) / 1.0));
+                self.sitt(&mut s, plums);
+                s.kropp[0] -= 0.12 * plums;
+                for (o, _, t) in FRAM { s.v(o, -0.35 * plums, 0., 0.); s.v(t, 0.35 * plums, 0., 0.); }
+                let stud = (PI * kl((u - 1.95) / 0.3)).sin();
+                s.tryck = 0.6 * stud;
+                let forv = fonster(u, 1.6, 2.9, 0.2);
+                let skratt = fonster(u, 3.0, l - 2.2, 0.3);
+                s.min.stor = 1. + 0.3 * forv; s.min.smal = forv; s.min.glad = skratt;
+                s.min.mun = 0.05 + 0.85 * forv + skratt * (0.6 + 0.3 * (0.5 + 0.5 * (TAU * 4.5 * u).sin()));
+                s.v("head", -0.1 * forv + 0.05 * skratt * (TAU * 4.5 * u).sin(), -0.2 * (forv + skratt).min(1.), 0.);
+            }
+            _ => {}
+        }
+        s.min.oppen = s.min.oppen.min(oppen);
+        s
+    }
+
+    /// sitter: kroppen lutar bakåt kring framtårna, framfötterna står kvar, baklåren fram längs marken
+    fn sitt(&self, s: &mut Stall, w: f64) {
+        s.piv = Piv::Framtar; s.fast = vec!["frontToe.L", "frontToe.R"];
+        s.kropp[0] = -0.55 * w;
+        for (o, _, t) in FRAM { s.v(o, 0.55 * w, 0., 0.); s.v(t, 0., 0., 0.); }
+        for (o, n, t) in BAK { s.v(o, -1.0 * w, 0., 0.); s.v(n, 0.6 * w, 0., 0.); s.v(t, 0.95 * w, 0., 0.); }
+        s.v("neck1", 0.2 * w, -0.1 * w, 0.); s.v("head", 0.3 * w, -0.12 * w, 0.);
+        s.v("tail_01", 0.5 * w, 0., 0.);
+        for (k, n) in SVANS.iter().enumerate().skip(1) { s.v(n, 0., 0.25 * w * k as f64 / 3., 0.); }
+    }
+
+    /// ligger (som en sfinx): frambenen fram längs marken (wf), bakbenen vikta under kroppen (wb)
+    fn ligg(&self, s: &mut Stall, wf: f64, wb: f64) {
+        for (o, n, t) in FRAM { s.v(o, -1.3 * wf, 0., 0.); s.v(n, 0.2 * wf, 0., 0.); s.v(t, 1.1 * wf, 0., 0.); }
+        for (o, n, t) in BAK { s.v(o, -1.2 * wb, 0., 0.); s.v(n, 2.2 * wb, 0., 0.); s.v(t, -1.0 * wb, 0., 0.); }
+        s.v("tail_01", 0.15 * wb, 0., 0.);
+        s.v("neck1", -0.05 * wf, 0., 0.); s.v("head", 0.05 * wf, -0.12 * wf, 0.);
+    }
+
+    fn kamera(&self, i: usize) -> Camera {
+        let vid = if RORELSER[i].0 == "springa" { 1.6 } else { 1.2 };
+        if self.profil {
+            Camera::perspective(30.).position(vec3(-4.6 * vid, 1.0, 0.15)).look_at(vec3(0., 0.62, 0.15)).clip(0.05, 60.)
+        } else {
+            // trekvart framifrån
+            Camera::perspective(30.).position(vec3(-3.7 * vid, 1.3, 2.3 * vid)).look_at(vec3(0., 0.62, 0.15)).clip(0.05, 60.)
+        }
+    }
+
+    /// buske framför dinon (titta-fram): en klunga i ängens teal, i bild
+    fn buske<'a>(&self, cam: &Camera) -> Svgr<'a> {
+        let bas = vec3(-0.75, 0., 0.25);
+        let Some(b) = cam.project(bas, WIDTH as f32, HEIGHT as f32) else { return Svgr::empty() };
+        let k = cam.pixel_size(bas, 1., HEIGHT as f32) as f64;
+        let mut ut: Vec<Svgr<'a>> = vec![];
+        for (j, &(u, v, r, f)) in [(-0.45, 0.28, 0.3, "#2D7A66"), (0.4, 0.3, 0.32, "#2D7A66"), (-0.15, 0.45, 0.36, "#3F917A"), (0.25, 0.5, 0.34, "#3F917A"), (0.0, 0.66, 0.3, "#55A58B")].iter().enumerate() {
+            let c = [b.x as f64 + u * k, b.y as f64 - v * k];
+            let n = 9; let mut d = String::new();
+            for q in 0..=n {
+                let a = TAU * q as f64 / n as f64 + 0.4 * j as f64; let rr = r * k;
+                let p = [c[0] + rr * a.cos(), c[1] + rr * a.sin()];
+                if q == 0 { d += &format!("M{:.1},{:.1}", p[0], p[1]); } else { let am = a - 0.5 * TAU / n as f64;
+                    d += &format!(" Q{:.1},{:.1} {:.1},{:.1}", c[0] + 1.16 * rr * am.cos(), c[1] + 1.16 * rr * am.sin(), p[0], p[1]); }
+            }
+            ut.push(fframes::svgr!(<path d={d + " Z"} fill={f} stroke="#22604F" stroke-width={0.02 * k} />));
+        }
+        fframes::svgr!(<g>{ut}</g>)
+    }
+}
+
+impl Video for Dino {
+    const FPS: usize = FPS;
+    const WIDTH: usize = WIDTH;
+    const HEIGHT: usize = HEIGHT;
+    const BACKGROUND_COLOR: Color = Color::WHITE;
+    fn duration(&self) -> Duration<'_> {
+        Duration::Seconds(match self.bara { Some(i) => RORELSER[i].1, None => RORELSER.iter().map(|r| r.1).sum::<f64>() } as f32)
+    }
+    fn audio(&self) -> AudioMap<'_> { AudioMap::none() }
+    fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (i, u) = self.var(frame.seconds() as f64);
+        let s = self.pose(i, u);
+        let mut f = self.farg.clone();
+        let mut m = self.mask.clone();
+        let (pos, nara) = self.stall(&mut f, &s);
+        self.stall(&mut m, &s);
+        let cam = self.kamera(i);
+        let (bf, bm) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam));
+        let ansikte = self.ans.rita(&f, &cam, s.min);
+        let _ = ctx;
+        let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
+        // horisonten: där marken långt bort möter himlen
+        let hor = pr(vec3(40., 0., 0.15))[1].clamp(0., 1080.);
+        // golvskuggan under kroppen och kontaktskuggor där huden når marken (svagare ju högre dinon är i ett hopp)
+        let mitt = vec3(pos.x, 0., pos.z);
+        let sk = pr(mitt);
+        let skr = cam.pixel_size(mitt, 1.0, HEIGHT as f32) as f64;
+        let o = (1. - s.lyft / 0.2).clamp(0.3, 1.);
+        let kontakt: Vec<Svgr<'a>> = if s.lyft > 0.01 { vec![] } else { nara.iter().step_by(6).map(|p| {
+            let q = pr(vec3(p.x, 0., p.z)); let r = cam.pixel_size(*p, 1., HEIGHT as f32) as f64;
+            fframes::svgr!(<ellipse cx={q[0]} cy={q[1]} rx={0.06 * r} ry={0.018 * r} fill="#5A4A7A" opacity="0.05" />)
+        }).collect() };
+        let buske = if RORELSER[i].0 == "titta-fram" { self.buske(&cam) } else { Svgr::empty() };
+        let namn = if std::env::var("ETIKETT").is_ok() { RORELSER[i].0 } else { "" };
+        fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
+            <defs>
+                <filter id="toon" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                    <feComponentTransfer>
+                        <feFuncR type="discrete" tableValues="0.8 0.9 1 1" />
+                        <feFuncG type="discrete" tableValues="0.76 0.865 0.985 0.985" />
+                        <feFuncB type="discrete" tableValues="0.86 0.91 0.95 0.95" />
+                    </feComponentTransfer>
+                    <feGaussianBlur stdDeviation="3.2" />
+                </filter>
+                <filter id="suddig"><feGaussianBlur stdDeviation="2.5" /></filter>
+                <mask id="dinoform" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" /></mask>
+                <filter id="inat" x="0" y="0" width="1" height="1"><feMorphology in="SourceAlpha" operator="erode" radius="9" /><feGaussianBlur stdDeviation="6" /></filter>
+                <mask id="dinoskugg" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#inat)" /></mask>
+                <filter id="mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="5" /></filter>
+                <filter id="kontakt" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="7" /></filter>
+                <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4EBD2" /><stop offset="1" stop-color="#CFE0BE" /></linearGradient>
+                <radialGradient id="skugga"><stop offset="0" stop-color="#5A4A7A" stop-opacity="0.3" /><stop offset="1" stop-color="#5A4A7A" stop-opacity="0" /></radialGradient>
+            </defs>
+            <rect width="1920" height="1080" fill={PAPPER} />
+            <rect x="0" y={hor} width="1920" height={1080. - hor} fill="url(#mark)" />
+            <ellipse cx={sk[0]} cy={sk[1]} rx={0.95 * skr} ry={0.2 * skr} fill="url(#skugga)" opacity={o} />
+            <g filter="url(#kontakt)" style="mix-blend-mode:multiply">{kontakt}</g>
+            <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
+            <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+            <g mask="url(#dinoform)">{ansikte}</g>
+            {buske}
+            <text x="60" y="1030" font-family="Helvetica" font-size="64" fill="#7A2440">{namn}</text>
+        </svg>)
+    }
+}
