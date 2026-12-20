@@ -1,5 +1,5 @@
 {
- "at": 1797810496,
+ "at": 1797810498,
  "jobb": [
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/storyboard/bygg.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "förhandsvisning",
-   "koad": 1797810496
+   "koad": 1797810496,
+   "start": 1797810496
   }
  ]
 }
