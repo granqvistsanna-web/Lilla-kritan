@@ -97,8 +97,8 @@ struct Stall {
     fast: Vec<&'static str>,
     /// kroppen framåt (m), springet
     z: f64,
-    /// fötter med mål i världen (tå, tåns läge, fotens vridning kring Y): benet räknas så att tån når dit (`fotter`)
-    fot: Vec<(&'static str, Vec3, f64)>,
+    /// fötter med mål i världen (tå, tåns läge, fotens vridning kring Y, vikt 0–1): benet räknas så att tån når dit (`fotter`)
+    fot: Vec<(&'static str, Vec3, f64, f64)>,
     /// kroppen sänks (m) innan fötterna sätts, så att benen böjs (smyga)
     sank: f64,
     /// huvudet sträcks (m i huvudbenets rum)
@@ -434,8 +434,10 @@ impl Dino {
 
     /// fötter som står still där de står i vila (vifta, titta-bakom, sitta …): benen räknas ur dem i `fotter`, så att kroppen
     /// kan vicka, vridas eller sätta sig utan att tassarna glider (20/12)
-    fn sta_kvar(&self, s: &mut Stall, tar: &[&'static str]) {
-        for &t in tar { s.fot.push((t, self.plant(t, 0., s.z), 0.)); }
+    fn sta_kvar(&self, s: &mut Stall, tar: &[&'static str]) { self.sta_kvar_w(s, tar, s.z, 1.); }
+    /// samma, med fötterna `z` framåt och vikten `w` (0: benen som posen satt dem, 1: foten står kvar; däremellan blandat)
+    fn sta_kvar_w(&self, s: &mut Stall, tar: &[&'static str], z: f64, w: f64) {
+        for &t in tar { s.fot.push((t, self.plant(t, 0., z), 0., w)); }
     }
 
     /// tåns läge i världen när kroppen står i vila vänd `yaw` kring mitten, `z` framåt (där en fot sätts ned)
@@ -448,7 +450,8 @@ impl Dino {
     /// räknas så att tån når målet (Gauss–Newton, inom riggens gränser), foten ligger platt och behåller sin vridning på marken
     fn fotter(&self, sc: &mut Scene, s: &Stall) {
         use fframes::three_d::math::EulerRot;
-        for &(ta, mal, yaw) in &s.fot {
+        for &(ta, mal, yaw, w) in &s.fot {
+            if w <= 1e-4 { continue; }
             let (on, nn, _) = *FRAM.iter().chain(&BAK).find(|b| b.2 == ta).expect("tå");
             let (o, n, f) = (self.ben[on], self.ben[nn], self.ben[ta]);
             let lokal = Mat4::from_scale_rotation_translation(sc[o].scale, sc[o].rotation, sc[o].position);
@@ -467,6 +470,11 @@ impl Dino {
                 let d = (jm.transpose() * jm + Mat3::from_diagonal(Vec3::splat(1e-3))).inverse() * (jm.transpose() * e);
                 for a in 0..3 { p[a] = (p[a] + d[a] as f64).clamp(lo[a], hi[a]); }
             }
+            // vikten blandar lösningen med benen som posen satte dem (en fot kan släppa och ta mark mjukt)
+            let (eo, en) = (sc[o].rotation.to_euler(EulerRot::YXZ), sc[n].rotation.to_euler(EulerRot::YXZ));
+            let fk = [eo.1 as f64, eo.2 as f64, en.1 as f64];   // som scenen står nu: posen, gränserna och gången
+            let p: [f64; 3] = std::array::from_fn(|a| fk[a] + (p[a] - fk[a]) * w);
+            let tfk = sc[f].rotation;
             sc[o].rotation = rot(p[0], 0., p[1]);
             sc[n].rotation = rot(p[2], 0., 0.);
             // foten platt och vänd som när den sattes ned
@@ -474,7 +482,7 @@ impl Dino {
             let (y, x, z) = (qn.inverse() * rot(0., yaw, 0.)).to_euler(EulerRot::YXZ);
             let g = grans(ta).unwrap();
             let k = |v: f32, a: usize| (v as f64).clamp(g[a].0.to_radians(), g[a].1.to_radians());
-            sc[f].rotation = rot(k(x, 0), k(y, 1), k(z, 2));
+            sc[f].rotation = tfk.slerp(rot(k(x, 0), k(y, 1), k(z, 2)), w as f32);
         }
     }
 
@@ -632,7 +640,7 @@ impl Dino {
                 // de tre andra fötterna står kvar; den stampande lyfts rakt upp och sätts ned på samma ställe (STAMP m upp)
                 self.sta_kvar(&mut s, &["frontToe.L", "rearToe.L", "rearToe.R"]);
                 let h: f64 = std::env::var("STAMP").ok().and_then(|v| v.parse().ok()).unwrap_or(0.12);
-                s.fot.push((t, self.plant(t, 0., s.z) + vec3(0., (h * lyft) as f32, 0.), 0.));
+                s.fot.push((t, self.plant(t, 0., s.z) + vec3(0., (h * lyft) as f32, 0.), 0., 1.));
                 let g = fonster(u, 0.8, l - 1.1, 0.4);
                 s.v("neck1", 0.1 * g, -0.2 * g, 0.); s.v("head", 0.15 * g, -0.2 * g, 0.);
                 s.min.glad = g; s.min.mun = 0.05 + 0.45 * g;
@@ -653,7 +661,7 @@ impl Dino {
                     let (mut fran, mut till, mut w, mut lyft) = (0., 0., 0., 0.);
                     for &k in &ks { if u >= a(k) { fran = till; till = ned(k); w = x(k); lyft = (PI * kl((u - a(k)) / 0.55)).sin(); } }
                     let yaw = fran + (till - fran) * w;
-                    for (_, _, t) in par { s.fot.push((t, self.plant(t, yaw, 0.) + vec3(0., 0.05 * lyft as f32, 0.), yaw)); }
+                    for (_, _, t) in par { s.fot.push((t, self.plant(t, yaw, 0.) + vec3(0., 0.05 * lyft as f32, 0.), yaw, 1.)); }
                 }
                 let vand = s.kropp[1];
                 // huvudet leder: tittar dit den ska innan kroppen kommer efter, och mot kameran halvvägs
@@ -683,7 +691,7 @@ impl Dino {
                 for (k, (_, _, t)) in ordning.iter().enumerate() {
                     let a = 0.9 + 1.0 * k as f64; let x = kl((u - a) / 0.85); let lyft = (PI * x).sin().powf(0.8);
                     let z = -STEG / 2. + STEG * mjuk(x);
-                    s.fot.push((t, self.plant(t, 0., z) + vec3(0., 0.07 * lyft as f32, 0.), 0.));
+                    s.fot.push((t, self.plant(t, 0., z) + vec3(0., 0.07 * lyft as f32, 0.), 0., 1.));
                 }
                 s.v("neck1", 0.2 * w, -0.25 * w, 0.); s.v("head", 0.05 * w, -0.3 * w, 0.);
                 s.min.stor = 1. + 0.2 * w; s.min.smal = 0.9 * w; s.min.mun = 0.05 + 0.15 * w;
@@ -736,6 +744,10 @@ impl Dino {
                 s.min.smal = 0.7 * lut;
                 s.min.glad = (skratt + glad + 0.3 * fonster(u, 7.85, 8.4, 0.2)).min(1.);
                 s.min.mun = 0.05 + 0.2 * lut + 0.5 * forv + skratt * (0.45 + 0.3 * (0.5 + 0.5 * (TAU * 4.5 * u).sin())) + 0.4 * glad;
+                // fötterna står kvar (hoppet bakåt landar 12 cm bakom); framfötterna släpper när den sträcker nosen mot blomman
+                let z = s.z;
+                self.sta_kvar_w(&mut s, &["rearToe.L", "rearToe.R"], z, 1.);
+                self.sta_kvar_w(&mut s, &["frontToe.L", "frontToe.R"], z, 1. - nos);
             }
             "scen-fjarilen" => {
                 // går med nosen i luften efter fjärilen, stannar, fjärilen flyger bort, dubbeltitt, var är jag?
@@ -744,6 +756,9 @@ impl Dino {
                 s.gang = Some((u, ut));
                 let mut z = 0.; let n = 200; for k in 0..n { let t = u * k as f64 / n as f64; z += PRESET_FART * fonster(t, 0.2, 4.6, 0.6) * u / n as f64; }
                 s.z = z - 1.3;
+                // när gången tonas in och ut står fötterna där den börjar och slutar (annars glider de medan benen går till vila)
+                let mut zs = 0.; for k in 0..n { let t = l * k as f64 / n as f64; zs += PRESET_FART * fonster(t, 0.2, 4.6, 0.6) * l / n as f64; }
+                self.sta_kvar_w(&mut s, &["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"], if u < 2.4 { -1.3 } else { zs - 1.3 }, 1. - ut);
                 let hz = s.z as f32 + 0.5;
                 let dans = |t: f64| vec3((-0.12 + 0.08 * (TAU * 0.4 * t).sin()) as f32, (1.45 + 0.08 * (TAU * 0.7 * t).sin()) as f32, hz + (0.4 + 0.1 * (TAU * 0.3 * t).sin()) as f32);
                 let bort = bana(u, &[(5.0, Vec3::ZERO), (6.6, vec3(0.5, 1.4, 1.8))]);
@@ -788,6 +803,9 @@ impl Dino {
                 for (o, _, _) in BAK { s.v(o, 0.34 * upp1, 0., 0.); }
                 for (o, n, t) in FRAM { s.v(o, -0.25 * upp1 - 0.3 * indrag, 0., 0.); s.v(n, 0.35 * upp1 + 0.6 * indrag, 0., 0.); s.v(t, 0.2 * upp1, 0., 0.); }
                 for (_, n, _) in BAK { s.v(n, 0.35 * indrag, 0., 0.); }
+                // fötterna står kvar (sucken, satsen och landningen); framfötterna släpper när den sträcker sig upp, alla när benen dras in i luften
+                self.sta_kvar_w(&mut s, &["rearToe.L", "rearToe.R"], 0., 1. - indrag);
+                self.sta_kvar_w(&mut s, &["frontToe.L", "frontToe.R"], 0., 1. - upp1.max(indrag));
                 let darr = 0.012 * anstr * (TAU * 9. * u).sin();
                 let nick = 0.12 * (PI * kl((u - 5.9) / 0.35)).sin();
                 s.v("neck1", -0.45 * ser * (1. - 0.85 * upp1) - 0.12 * upp1 - 0.05 * strack + 0.25 * ledsen - 0.2 * stolt, -0.45 * kam - 0.35 * kam2, 0.);
@@ -818,6 +836,14 @@ impl Dino {
                     for (o, n, t) in par { s.v(o, -0.2 * lyft, 0., 0.); s.v(n, 0.45 * lyft, 0., 0.); s.v(t, -0.25 * lyft, 0., 0.); }
                 }
                 let (wf, wb) = (r(6.2, 7.1), r(6.6, 7.5));
+                // stegen som i vanda: paret som lyfts sätts ned där kroppen vrids, de andra står kvar; släpper när den lägger sig
+                {
+                    let x = |k: usize| mjuk((u - steg[k]) / 0.6);
+                    let ly = |k: usize| (PI * kl((u - steg[k]) / 0.6)).sin();
+                    for (par, yaw, lyft) in [([FRAM[0], BAK[1]], 0.22 * x(0) - 0.22 * x(2), ly(0).max(ly(2))), ([FRAM[1], BAK[0]], -0.22 * x(1), ly(1))] {
+                        for (_, _, t) in par { s.fot.push((t, self.plant(t, -yaw, 0.) + vec3(0., 0.05 * lyft as f32, 0.), -yaw, 1. - wf.max(wb))); }
+                    }
+                }
                 let wr = r(7.2, 8.4);
                 self.ligg(&mut s, wf * (1. - wr), wb * (1. - wr));
                 self.sida(&mut s, wr);
