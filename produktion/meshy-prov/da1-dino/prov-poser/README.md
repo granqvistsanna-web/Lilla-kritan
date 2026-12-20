@@ -16,7 +16,7 @@ KAMERA=profil POSE=sova …                                                     
 | 1 | `sta` | står, glad | referens |
 | 2 | `sitta` | sätter sig (lutar bakåt kring framtårna, framfötterna står kvar) och reser sig | väntar |
 | 3 | `ligga` | lägger sig som en sfinx (fram först, sedan bak) och reser sig | väntar |
-| 4 | `sova` | lägger sig, rullar över på sidan med magen mot kameran, blundar; nedre benen sträckta längs marken | väntar |
+| 4 | `sova` | lägger sig på sidan och sover: benen vikta mot magen, svansen runt framför tassarna, huvudet vilar lågt, lugn andning och en liten suck (12 s) | väntar |
 | 5 | `kura` | lägger sig, kurar ihop sig med halsen och svansen runt kroppen, blundar | väntar |
 | 6 | `stracka` | reser sig lite på bakbenen och sträcker halsen högt | väntar |
 | 7 | `titta-under` | böjer frambenen och tittar ner under något | väntar |
@@ -57,7 +57,7 @@ Varje ben kläms till riggtestets säkra lägen (`GRANSER` i `lib.rs`, ur `../pr
 
 - `sitta`, `ramla`, `vinka`: riggtestets sitt-läge till 75 % (bakbenen −26°, haserna 43°, frambenen 19°). Vecken i låret är borta.
 - `vinka`: överbenet högst 45° fram, tassen lyfts med underbenet och vinkar i knäet (inte längre högt över axeln, som gav en stump).
-- `sova`, `kura` och sömnig-scenen ligger på sidan (riggtestets ligga på sidan, rullen −0,95, huvudet rullas tillbaka med halsen och huvudet). `kura` är `sova` med svansen runt och huvudet lite lägre.
+- `sova`, `kura` och sömnig-scenen ligger på sidan med benen vikta (20/12, Sanna: *"fix sleep pose, lie on side with legs tucked"*): rullen −1,0, frambenen bakåt (0,35/0,78) och bakbenen fram mot magen (−0,52/0,78), tassarna ihop, svansen runt framför tassarna, halsen och huvudet kröks ner så att ansiktet vilar lågt och vänds lite mot kameran. Allt inom riggens gränser. Värdena går att prova med `SIDA="rull,fram_övre,fram_nedre,bak_övre,has,halsx,halsy,halsz,huvx,huvy,huvz,svansx,svansy"`. Före och efter: `stills/sova-fore-efter.jpg`, `klipp/jamfor/{sova,kura}-fore-efter.mp4`. Tätare vikning (knän och hasar ca 85–110°) läser ännu bättre men veckar knäna i dino4; frågat riggtestet om en viktlagning.
 - `ligga` (sfinx) går inte inom gränserna och är nu en låg huka.
 - `stampa` och `tassa` lyfter lägre (knäna högst 45°).
 - Halsen i `titta-bakom`, `luta-huvud`, `titta-fram` och blomscenen fördelad mellan `neck1` och `head`.

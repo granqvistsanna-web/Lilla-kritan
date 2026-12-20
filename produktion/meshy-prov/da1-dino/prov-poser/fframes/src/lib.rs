@@ -30,7 +30,7 @@ const SPRING: f64 = 1.8;
 
 /// rörelserna i kontaktarkets ordning: (namn, längd s, stillbildens tid s)
 pub const RORELSER: [(&str, f64, f64); 24] = [
-    ("sta", 3.0, 1.5), ("sitta", 5.0, 2.6), ("ligga", 6.5, 3.2), ("sova", 9.0, 5.4), ("kura", 7.5, 4.2),
+    ("sta", 3.0, 1.5), ("sitta", 5.0, 2.6), ("ligga", 6.5, 3.2), ("sova", 12.0, 6.4), ("kura", 7.5, 4.2),
     ("stracka", 5.0, 2.5), ("titta-under", 5.0, 2.6), ("titta-bakom", 5.0, 2.5), ("nosa", 5.0, 2.4), ("gladhopp", 4.5, 2.17),
     ("skaka-nej", 4.5, 1.72), ("luta-huvud", 4.5, 2.3), ("vifta", 4.5, 2.05), ("titta-fram", 6.0, 3.6), ("vinka", 6.5, 3.25),
     ("stampa", 5.0, 1.95), ("vanda", 6.5, 3.0), ("springa", 4.0, 1.75), ("tassa", 6.5, 2.3), ("ramla", 7.0, 2.4),
@@ -396,6 +396,8 @@ impl Dino {
                 oppen = 1. - 0.94 * blund;
                 s.andas = u / 2.6 + 0.4 * blund * (u - 2.6).max(0.) / 2.6 * -0.35;   // lugnare andning i sömnen
                 s.min.glad = 0.2 * blund;
+                s.blas = 0.9 * (PI * kl((u - 6.4) / 1.4)).sin();   // en liten suck i sömnen
+                s.v("head", -0.06 * s.blas, 0., 0.);
             }
             "kura" => {
                 // lägger sig på sidan och kurar ihop sig: svansen fram runt kroppen, huvudet ner mot magen
@@ -712,14 +714,16 @@ impl Dino {
     /// på sidan (riggtestets ligga på sidan): magen mot kameran, benen löst ut, halsen fram mot marken
     /// och huvudet rullat tillbaka upprätt, så att 2D-ansiktet läses som vanligt
     fn sida(&self, s: &mut Stall, wr: f64) {
-        let (fl, fr, bl, br) = (FRAM[0], FRAM[1], BAK[0], BAK[1]);
-        s.v(fl.0, -0.45 * wr, 0., 0.); s.v(fl.1, 0.4 * wr, 0., 0.);
-        s.v(bl.0, 0.4 * wr, 0., 0.); s.v(bl.1, 0.3 * wr, 0., 0.);
-        s.v(fr.0, -0.3 * wr, 0., 0.); s.v(fr.1, 0.6 * wr, 0., 0.);
-        s.v(br.0, 0.3 * wr, 0., 0.); s.v(br.1, 0.45 * wr, 0., 0.);
-        s.kropp[2] += -0.95 * wr;
-        s.v("neck1", 0.5 * wr, 0., 0.34 * wr); s.v("head", 0.65 * wr, 0., 0.43 * wr);
-        for (k, n) in SVANS.iter().enumerate() { s.v(n, 0., 0.22 * wr * (k as f64 + 1.) / 4., 0.); }
+        // provvärden: SIDA="rull,fram_övre,fram_nedre,bak_övre,has,halsx,halsy,halsz,huvx,huvy,huvz,svansx,svansy"
+        let k: Vec<f64> = std::env::var("SIDA").unwrap_or("-1.0,0.35,0.78,-0.52,0.78,0.6,0.4,0.35,0.7,-0.4,0.45,0.2,0.35".into())
+            .split(',').map(|x| x.parse().unwrap()).collect();
+        // benen vikta mot magen, tassarna ihop: frambenen bakåt och nedre benet bakåt, bakbenen fram mot magen och hasen bakåt
+        for (o, n, t) in FRAM { s.v(o, k[1] * wr, 0., 0.); s.v(n, k[2] * wr, 0., 0.); s.v(t, -0.3 * wr, 0., 0.); }
+        for (o, n, t) in BAK { s.v(o, k[3] * wr, 0., 0.); s.v(n, k[4] * wr, 0., 0.); s.v(t, -0.3 * wr, 0., 0.); }
+        s.kropp[2] += k[0] * wr;
+        // halsen kröks ner mot marken (Y+ mot den bortre sidan, som ligger mot marken) och fram mot tassarna, huvudet vilar
+        s.v("neck1", k[5] * wr, k[6] * wr, k[7] * wr); s.v("head", k[8] * wr, k[9] * wr, k[10] * wr);
+        for (j, n) in SVANS.iter().enumerate() { s.v(n, k[11] * wr * if j == 0 { 1.5 } else { 1. }, k[12] * wr, 0.); }
     }
 
     /// ligger (som en sfinx): frambenen fram längs marken (wf), bakbenen vikta under kroppen (wb)
