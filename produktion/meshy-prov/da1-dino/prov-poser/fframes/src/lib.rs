@@ -126,6 +126,8 @@ const GRANSER: [(&str, [(f64, f64); 3]); 22] = [
     ("head_02", [(0., 0.), (0., 0.), (0., 0.)]), ("head_01", [(0., 0.), (0., 0.), (0., 0.)]),
 ];
 
+fn dino5() -> bool { std::env::var("RIGG").is_ok_and(|r| r == "dino5") }
+
 /// scen-bladet: när munnen når bladet (mitt i hoppet)
 const BETT: f64 = 7.625;
 impl Stall {
@@ -183,8 +185,11 @@ impl Dino {
 
     pub fn new() -> Self {
         // dino4 (riggtestet: magen följer inte ett ensamt ben) som standard, RIGG=dino3 för jämförelse
-        let dino3 = std::env::var("RIGG").is_ok_and(|r| r == "dino3");
-        let model = Model::from_gltf(if dino3 { &include_bytes!("../../../dino3-rigg.glb")[..] } else { &include_bytes!("../../../prov-rigg/dino4-rigg.glb")[..] }).expect("riggen");
+        let model = Model::from_gltf(match std::env::var("RIGG").as_deref() {
+            Ok("dino3") => &include_bytes!("../../../dino3-rigg.glb")[..],
+            Ok("dino5") => &include_bytes!("../../../prov-rigg/dino5-rigg.glb")[..],   // dino4 + knälagningen (laga-knan.py)
+            _ => &include_bytes!("../../../prov-rigg/dino4-rigg.glb")[..],
+        }).expect("riggen");
         let mut farg = Scene::new();
         let inst = model.add_to(&mut farg, None);
         let b = model.bounds();
@@ -316,7 +321,16 @@ impl Dino {
         let vild = std::env::var_os("VILD").is_some();
         for (n, v) in &s.r { if let Some(&id) = self.ben.get(*n) {
             let mut v = *v;
-            if !vild { if let Some((_, g)) = GRANSER.iter().find(|(b, _)| b == n) { for a in 0..3 { v[a] = v[a].clamp(g[a].0.to_radians(), g[a].1.to_radians()); } } }
+            if !vild { if let Some((_, g)) = GRANSER.iter().find(|(b, _)| b == n) {
+                let mut g = *g;
+                if dino5() {   // riggtestet 20/12: knän och hasar viks längre med knälagningen
+                    if n.starts_with("frontLwr") { g[0].1 = 90.; }
+                    if n.starts_with("rearHorselink") { g[0].1 = 110.; }
+                    if n.starts_with("frontLeg") { g[0].1 = 35.; }
+                    if n.starts_with("rearLeg") || n.starts_with("rearLwr") { g[0].0 = -55.; }
+                }
+                for a in 0..3 { v[a] = v[a].clamp(g[a].0.to_radians(), g[a].1.to_radians()); }
+            } }
             sc[id].rotation = rot(v[0], v[1], v[2]);
         } }
         let mut bas = vec3(0., self.vila_y, s.z as f32);
@@ -715,7 +729,9 @@ impl Dino {
     /// och huvudet rullat tillbaka upprätt, så att 2D-ansiktet läses som vanligt
     fn sida(&self, s: &mut Stall, wr: f64) {
         // provvärden: SIDA="rull,fram_övre,fram_nedre,bak_övre,has,halsx,halsy,halsz,huvx,huvy,huvz,svansx,svansy"
-        let k: Vec<f64> = std::env::var("SIDA").unwrap_or("-1.0,0.35,0.78,-0.52,0.78,0.6,0.4,0.35,0.7,-0.4,0.45,0.2,0.35".into())
+        // med dino5 viks benen tätt mot magen (knä 85°, has 100°), annars inom dino4:s gränser
+        let std = if dino5() { "-1.0,0.6,1.48,-0.96,1.75,0.6,0.4,0.35,0.7,-0.4,0.45,0.2,0.35" } else { "-1.0,0.35,0.78,-0.52,0.78,0.6,0.4,0.35,0.7,-0.4,0.45,0.2,0.35" };
+        let k: Vec<f64> = std::env::var("SIDA").unwrap_or(std.into())
             .split(',').map(|x| x.parse().unwrap()).collect();
         // benen vikta mot magen, tassarna ihop: frambenen bakåt och nedre benet bakåt, bakbenen fram mot magen och hasen bakåt
         for (o, n, t) in FRAM { s.v(o, k[1] * wr, 0., 0.); s.v(n, k[2] * wr, 0., 0.); s.v(t, -0.3 * wr, 0., 0.); }
