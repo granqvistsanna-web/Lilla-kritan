@@ -132,11 +132,11 @@ function ogonDekal(sida = 1) {
   const glans = new THREE.Mesh(new THREE.CircleGeometry(0.018, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, ...OFF }));
   glans.position.set(0.016, 0.024, 0.002);
   // mjuk skugga under ögat (20/12, alla DA-1-figurer lika, som långhalsens): en kraftigt suddig oval, 1,3 × ögats bredd och 0,5 × dess höjd,
-  // mitten 0,7 × ögats höjd under ögats mitt, i munnens färg (#1f3a40) med opacitet ?ogonskugga (0,22). Den är hud, så den följer inte
+  // mitten 0,7 × ögats höjd under ögats mitt. Tonal (Sanna 20/12: "more tonal"): huden under ögat (#89bfbe) med 20 % lägre ljushet och lite mer mättnad, #58aeab, opacitet ?ogonskugga (0,45). Den är hud, så den följer inte
   // med när ögat blinkar eller blir en glad båge; den ligger i ögats grupp (döljs när huvudet vänds bort) och bakom ögat.
   if (OGONSKUGGA > 0) {
     const sk = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: SKUGG_TEX, transparent: true, opacity: OGONSKUGGA, depthWrite: false, ...OFF }));
-    sk.scale.set(1.3 * 0.055, 0.5 * 0.068, 1); sk.position.set(0, -0.7 * 2 * 0.068, -0.004); sk.renderOrder = -1; g.add(sk); g.userData.skugga = sk;
+    sk.scale.set(1.3 * 0.055, 0.5 * 0.068, 1); sk.position.set(0, -0.7 * 2 * 0.068, 0); sk.renderOrder = 2; g.add(sk); g.userData.skugga = sk;   // lika långt ut som ögat och efter huvudet (förr 4 mm bakom: det runda huvudet klippte den)
   }
   g.add(svart, glans); g.userData.svart = svart; g.userData.glans = glans; return g;
 }
@@ -150,7 +150,7 @@ function satt(v) { kam.position.set(...VYER[v].pos); kam.lookAt(...VYER[v].mal);
 hel.updateMatrixWorld(true);
 const MITTX = q.has('mittx') ? +q.get('mittx') : BEN.neck1 ? new THREE.Vector3().setFromMatrixPosition(BEN.neck1.matrixWorld).x : 0;
 const spegla = (p, n, sp) => { p.x = MITTX + (p.x - MITTX) * sp; n.x *= sp; };
-const OGONSKUGGA = +(q.get('ogonskugga') ?? 0.22), SKUGG_TEX = rund('rgba(31,58,64,1)', 0);   // munnens färg 0x1f3a40
+const OGONSKUGGA = +(q.get('ogonskugga') ?? 0.45), SKUGG_TEX = rund('rgba(88,174,171,1)', 0);   // #58aeab: huden under ögat, mörkare (tonal, 20/12)
 window.OGON = JSON.parse(q.get('ogon') || 'null');
 if (window.OGON && !q.has('utanogon')) {
   satt(1); hel.updateMatrixWorld(true);
@@ -266,7 +266,12 @@ if (q.get('prickar')) dekaler(JSON.parse(q.get('prickar')), kritPrick('rgba(214,
 // ?anim: 6 s prov i vy 1. Andning (bröstet), två blinkningar, huvudet lutar och vrids mot kameran och tillbaka, svansen svänger lugnt.
 const ANIM = q.has('anim');
 const mjuk = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+// skuggan under ögat tonas ut när ögat vänds från kameran, så den suddiga kanten aldrig går ut över huvudets kontur (Sanna 20/12: "avoid them being clipped")
+const _n = new THREE.Vector3(), _p = new THREE.Vector3();
 function blinka(d, b) {
+  const sk = d.userData.skugga;
+  if (sk) { d.updateWorldMatrix(true, false); d.getWorldDirection(_n); d.getWorldPosition(_p);
+    const f = _n.dot(kam.position.clone().sub(_p).normalize()); sk.material.opacity = OGONSKUGGA * mjuk((f - 0.15) / 0.35); }
   const { svart, glans, fransar } = d.userData;
   svart.scale.y = 0.068 * b; glans.position.y = 0.024 * b; glans.visible = b > 0.4;
   for (const f of fransar) f.position.y = f.userData.y0 - 0.068 * (1 - b);   // ögats överkant sjunker 0,068 × (1 − b)
@@ -285,7 +290,7 @@ function animera(t) {
   const blink = [0.9, 4.6].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.09 ? 0.12 : Math.abs(t - b) < 0.16 ? 0.5 : 1), 1);
   OGONEN.forEach(d => blinka(d, blink));
 }
-if (q.has('export')) console.error('EXPORT ' + JSON.stringify({ ...EXPORT, skala: st.y, ogonskugga: { bredd: 1.3, hojd: 0.5, ner: 0.7, opacitet: OGONSKUGGA, farg: '#1f3a40', suddig: true } }));
+if (q.has('export')) console.error('EXPORT ' + JSON.stringify({ ...EXPORT, skala: st.y, ogonskugga: { bredd: 1.3, hojd: 0.5, ner: 0.7, opacitet: OGONSKUGGA, farg: '#58aeab', suddig: true, tonal: true } }));
 // ?gang: 7 s skritt som dinons i fframes (format/3d-dinor.md): fötterna står kvar, IK med två leder i benets plan (YZ),
 // vänster bak, vänster fram, höger bak, höger fram, still kamera från sidan, line boil. Mitt i gången tittar hon mot kameran och nickar två gånger.
 const GANG = q.has('gang'), GL = 7.0, STEG = 0.78, FART = 0.3, STA = 0.55, LYFT = 0.035, Z0 = -0.95;

@@ -54,6 +54,8 @@ struct Ansikte {
     mun_id: &'static str,
     /// tre ögonfransar vid ögats övre bakre kant (mamman)
     fransar: bool,
+    /// skuggan under ögonen: färg och opacitet (ur ansikte.json, annars munnens färg och 0,22)
+    skugga: (String, f64),
 }
 
 impl Ansikte {
@@ -87,9 +89,11 @@ impl Ansikte {
             let tona = if self.fransar { tona * mjuk((*f - 0.05) / 0.25) } else { tona };
             let mut oga: Vec<Svgr<'a>> = vec![];
             if !y.synlig || tona < 0.02 { continue; }
-            // mjuk skugga under ögat (alla DA-1-figurer, Sanna 20/12, som i Mat i trädet): hud, så den står kvar när ögat blinkar eller blir en glad båge
+            // mjuk skugga under ögat (alla DA-1-figurer, Sanna 20/12): hud, så den står kvar när ögat blinkar eller blir en glad båge.
+            // Tonal: figurens hud i skugga ur ansikte.json ("more tonal"). Tonas ut innan ögat når huvudets kant, så masken aldrig klipper den ("avoid them being clipped").
             let sk = y.ellips(0., -1.4, 1.3, 0.5);
-            ut.push(fframes::svgr!(<path d={sk} fill={self.mun_farg} opacity={0.22 * tona} filter="url(#mjuk)" />));
+            let skt = self.skugga.1 * mjuk((*f - 0.15) / 0.35);
+            if skt > 0.01 { ut.push(fframes::svgr!(<path d={sk} fill={self.skugga.0.clone()} opacity={skt} filter="url(#mjuk)" />)); }
             if min.glad > 0.5 {
                 let (a, b, c) = (y.pt(-1.0, -0.15), y.pt(0., 1.0), y.pt(1.0, -0.15));
                 // mammans stora öga: tunnare båge i en mjukare mörklila (Sanna 20/12: det stängda ögat var för kraftigt)
