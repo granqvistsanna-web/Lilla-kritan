@@ -1,5 +1,5 @@
 {
- "at": 1797764274,
+ "at": 1797764275,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1797763626,
    "start": 1797763657,
    "slut": 1797763667,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797763641,
-   "start": 1797763641,
-   "slut": 1797763649,
    "kod": 0
   },
   {
@@ -125,7 +117,15 @@
    "text": "bygg.mjs",
    "vad": "kort bit",
    "koad": 1797764272,
-   "start": 1797764272
+   "start": 1797764272,
+   "slut": 1797764274,
+   "kod": 0
+  },
+  {
+   "text": "bygg.mjs",
+   "vad": "kort bit",
+   "koad": 1797764275,
+   "start": 1797764275
   }
  ]
 }
