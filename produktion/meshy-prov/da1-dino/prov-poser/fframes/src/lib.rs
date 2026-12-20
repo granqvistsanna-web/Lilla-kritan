@@ -157,12 +157,34 @@ pub struct Dino {
     /// blommans huvud (scen-blomman) och bladet (scen-bladet), mätta ur dinons mun i new()
     blomma: Vec3,
     blad: Vec3,
+    /// spökskelettet för konturdjupet: (rot, figurens första nod, spökets första nod, antal noder), och djupet (m)
+    spok: (NodeId, u32, u32, u32),
+    djup: f32,
     renderer: Renderer,
 }
 
+/// konturdjupet (riggtestet: 0,03, rent bakben till +45° och inga sprickor vid frambenens axlar)
+const KONTURDJUP: f32 = 0.03;
+
 impl Dino {
+    /// spöket får figurens pose ben för ben och skalas kring kameran, så att skalet ligger `djup` längre bort men ser likadant ut
+    fn konturdjup(&self, sc: &mut Scene, c: Vec3) {
+        let (rot, fo, so, n) = self.spok;
+        if self.djup <= 0. { return; }
+        for i in 0..n { let (b, g) = (NodeId(fo + i), NodeId(so + i)); let (p, r, s) = (sc[b].position, sc[b].rotation, sc[b].scale);
+            sc[g].position = p; sc[g].rotation = r; sc[g].scale = s; }
+        let rw = sc.world_matrix(self.rot);
+        let d = (rw.w_axis.truncate() - c).length().max(0.5);
+        let k = (d + self.djup) / d;
+        let sk = Mat4::from_translation(c) * Mat4::from_scale(Vec3::splat(k)) * Mat4::from_translation(-c);
+        let (s_, r, p) = (sk * rw).to_scale_rotation_translation();
+        sc[rot].scale = s_; sc[rot].rotation = r; sc[rot].position = p;
+    }
+
     pub fn new() -> Self {
-        let model = Model::from_gltf(include_bytes!("../../../dino3-rigg.glb")).expect("dino3-rigg.glb");
+        // dino4 (riggtestet: magen följer inte ett ensamt ben) som standard, RIGG=dino3 för jämförelse
+        let dino3 = std::env::var("RIGG").is_ok_and(|r| r == "dino3");
+        let model = Model::from_gltf(if dino3 { &include_bytes!("../../../dino3-rigg.glb")[..] } else { &include_bytes!("../../../prov-rigg/dino4-rigg.glb")[..] }).expect("riggen");
         let mut farg = Scene::new();
         let inst = model.add_to(&mut farg, None);
         let b = model.bounds();
@@ -176,6 +198,15 @@ impl Dino {
         let mut skal = Node::mesh(skal_geometri(&geo), Material::unlit(Rgb::hex(KONTUR)).side(Side::Back)).named("skal");
         if let Some(m) = skal.mesh_mut() { m.skin = skin.clone(); m.cast_shadow = false; m.receive_shadow = false; }
         let sid = match parent { Some(p) => farg.add_to(p, skal), None => farg.add(skal) };
+        // konturdjupet: skalet på en egen kopia av figuren (ett spökskelett) som skalas kring kameran varje bildruta (som det blå
+        // syskonet), så att vecken där skalet sticker genom huden hamnar bakom kroppen. DJUP=0 stänger av
+        let djup = std::env::var("DJUP").map_or(KONTURDJUP, |d| d.parse().unwrap());
+        let spok = model.add_to(&mut farg, None);
+        let smid = NodeId(mid.0 - inst.offset + spok.offset);
+        for i in 0..spok.len { let g = NodeId(spok.offset + i); if matches!(farg[g].object, Object::Mesh(_)) && g != smid { farg[g].visible = false; } }
+        { let m = farg[smid].mesh_mut().unwrap(); m.geometry = std::sync::Arc::new(skal_geometri(&geo));
+          m.material = Material::unlit(Rgb::hex(KONTUR)).side(Side::Back); m.cast_shadow = false; m.receive_shadow = false; }
+        if djup > 0. { farg[sid].visible = false; } else { farg[smid].visible = false; }
         let ben: HashMap<String, NodeId> = ["root", "spine_04", "hips", "chest", "neck1", "head", "frontLeg.L_01", "frontLwr.L", "frontLeg.R_01", "frontLwr.R",
             "rearLeg.L_01", "rearHorselink.L", "rearLwr.R", "rearHorselink.R", "tail_01", "tail3", "tail4", "tail_04",
             "frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"]
@@ -210,11 +241,12 @@ impl Dino {
         let profil = std::env::var("KAMERA").is_ok_and(|k| k == "profil");
         let mut mask = farg.clone();
         mask[sid].visible = false;
+        mask[smid].visible = false;
         { let m = mask[mid].mesh_mut().unwrap(); m.material = Material::standard(Rgb::WHITE).roughness(1.).metalness(0.); }
         // solen som i ängen: lågt till vänster i bild, lite mot kameran
         mask.add(Node::light(Light::directional(Rgb::WHITE, 2.4, vec3(-3.2, 2.6, -1.5))));
         mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
-        let mut d = Self { farg, mask, rot: inst.root, vila_y, ben, tar, tar_vila, hud, leder, ibm, huvud, huvud_vila, gang, ans, bara, profil,
+        let mut d = Self { spok: (spok.root, inst.offset, spok.offset, spok.len), djup, farg, mask, rot: inst.root, vila_y, ben, tar, tar_vila, hud, leder, ibm, huvud, huvud_vila, gang, ans, bara, profil,
             blomma: vec3(0., 0.3, 0.9), blad: vec3(0., 1.6, 0.6), renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) };
         let nr = |n: &str| RORELSER.iter().position(|r| r.0 == n).unwrap();
         // blomman där nosen är när dinon nosar första gången; bladet där munnen når i hoppet (två varv: blicken följer bladet)
@@ -700,14 +732,14 @@ impl Dino {
         s.v("neck1", -0.05 * wf, 0., 0.); s.v("head", 0.05 * wf, -0.12 * wf, 0.);
     }
 
-    fn kamera(&self, i: usize) -> Camera {
+    fn kam_pos(&self, i: usize) -> Vec3 {
         let vid = if matches!(RORELSER[i].0, "springa" | "scen-fjarilen") { 1.6 } else { 1.2 };
-        if self.profil {
-            Camera::perspective(30.).position(vec3(-4.6 * vid, 1.0, 0.15)).look_at(vec3(0., 0.62, 0.15)).clip(0.05, 60.)
-        } else {
-            // trekvart framifrån
-            Camera::perspective(30.).position(vec3(-3.7 * vid, 1.3, 2.3 * vid)).look_at(vec3(0., 0.62, 0.15)).clip(0.05, 60.)
-        }
+        // trekvart framifrån, eller profil
+        if self.profil { vec3(-4.6 * vid, 1.0, 0.15) } else { vec3(-3.7 * vid, 1.3, 2.3 * vid) }
+    }
+
+    fn kamera(&self, i: usize) -> Camera {
+        Camera::perspective(30.).position(self.kam_pos(i)).look_at(vec3(0., 0.62, 0.15)).clip(0.05, 60.)
     }
 
     /// rekvisitan i 2D: blomman, fjärilen, kvisten med bladet, bladet i munnen, busken
@@ -801,6 +833,7 @@ impl Video for Dino {
         let mut f = self.farg.clone();
         let mut m = self.mask.clone();
         let (pos, nara) = self.stall(&mut f, &s);
+        self.konturdjup(&mut f, self.kam_pos(i));
         self.stall(&mut m, &s);
         let cam = self.kamera(i);
         let (bf, bm) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam));

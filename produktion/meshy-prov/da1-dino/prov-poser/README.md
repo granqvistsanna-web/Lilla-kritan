@@ -62,7 +62,7 @@ Varje ben kläms till riggtestets säkra lägen (`GRANSER` i `lib.rs`, ur `../pr
 - `stampa` och `tassa` lyfter lägre (knäna högst 45°).
 - Halsen i `titta-bakom`, `luta-huvud`, `titta-fram` och blomscenen fördelad mellan `neck1` och `head`.
 
-Kvar som bara riggtestets lagningar tar bort: magkanten spricker lite vid bröstet när ett framben lyfts ensamt (`stampa`, `tassa`, `ligga`, på sidan). Det kräver konturdjupet 0,03 i fframes och `dino4-rigg.glb` (väntar på Sanna).
+**Riggtestets två lagningar är inne (20/12, Sannas ja):** `../prov-rigg/dino4-rigg.glb` (magen följer inte ett ensamt ben) och konturdjupet 0,03 (skalet på ett spökskelett som skalas kring kameran varje bildruta, som det blå syskonet; `konturdjup()` i `lib.rs`). Sprickan i magkanten vid bröstet i `stampa`, `tassa`, `sova` och `kura` är borta. Jämförelse före (dino3, inget djup) och efter: `klipp/jamfor/*-fore-efter.mp4`. Bara en av lagningarna räcker inte: konturdjupet utan dino4 gör sprickan i `stampa` tydligare. `RIGG=dino3` och `DJUP=0` ger det gamla läget.
 
 ## Hur det fungerar
 
