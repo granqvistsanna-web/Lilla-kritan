@@ -1,14 +1,6 @@
 {
- "at": 1797790189,
+ "at": 1797790194,
  "jobb": [
-  {
-   "text": "produktion/da2/enkel-scen",
-   "vad": "kort bit",
-   "koad": 1797790079,
-   "start": 1797790079,
-   "slut": 1797790086,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/enkel-scen",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/enkel-scen",
    "vad": "kort bit",
    "koad": 1797790187,
-   "start": 1797790187
+   "start": 1797790187,
+   "slut": 1797790194,
+   "kod": 0
   }
  ]
 }
