@@ -1,0 +1,5 @@
+# DA-1 stenar (101 utkast 4, 2026-12-20): liten sten (rad 27-29) och stor rund sten (rad 30-37) som dinon kliver upp på.
+# Rundade, lite tillplattad topp, kapade plant mot marken. Lila-grå som stenen i Mat i trädet (#BDB1D4).
+_golv = box(20, 20, 2) | move(0, 0, -1)
+sten_liten = sphere(0.32, segs=40) | scale(1.15, 0.95, 0.75) | move(0, 0, 0.12) | cut(_golv) | mat("sten", color=(0.74,0.69,0.83), roughness=1)
+sten_stor = sphere(0.9, segs=56) | scale(1.2, 1.0, 0.82) | move(0, 0, 0.0) | cut(_golv) | mat("sten", color=(0.74,0.69,0.83), roughness=1)
