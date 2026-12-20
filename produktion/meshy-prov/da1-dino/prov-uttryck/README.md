@@ -1,0 +1,89 @@
+# DA-1-hjältens uttryck i 3D (prov, 20/12)
+
+Fler uttryck för den rosa hjälten, och små spelade stunder där uttrycken agerar i stället för att bara bytas
+(Sanna 20/12: *"consider personality and charming and anticipation and drama"*). Samma dino, ljus, kontur och
+2D-ansikte som `../fframes` och `../mat-i-tradet` (ögonskuggan som hud, det tunna bortre ögat som tonas bort).
+Hjältens egna filer och Mat i trädet är orörda; texturen och modellen läses från `../`.
+
+**Godkänt av Sanna:** väntar (arket och klippet visade 20/12).
+
+## Köra
+
+```
+python3 ark.py                       # kontaktark, en stillbild per uttryck → stills/ark.jpg
+UTTR_LISTA=glad,stolt,blyg UTTR_D=2.4 cargo run --release -- render --draft -o stills/lista.mp4
+UTTR_STUND=alla cargo run --release -- render --draft -o stills/stunder.mp4
+cargo run --release -- strip 0s..7.8s -n 16 --scale 0.5 -o remsa.png   # med UTTR_STUND=hor-mamma
+```
+
+Allt genom `bash verktyg/rendera-plats.sh`. `stills/` ligger inte i git.
+
+## Tabellen
+
+`src/uttryck.rs` är fristående (ingen fframes-kod) och kan läsas in av andra crates:
+`#[path = "../../prov-uttryck/src/uttryck.rs"] mod uttryck;`. Där finns `Uttryck` (alla reglage), `UTTRYCK`
+(namn, värden, var stillbilden tas), `levande()` (det som rör sig i uttrycket), `folj()` (en lista uttryck),
+`STUNDER`/`stund()`/`spela()` (de spelade stunderna) och `blink()`. Ansiktet ritas i `src/lib.rs` (`ansikte`, `munnen`, `hjartan`).
+
+### Reglagen
+
+| Reglage | Vad |
+|---|---|
+| `oppen`, `stor`, `glad`, `knip` | blink, ögonens storlek, glada bågar (> 0,5), hopknipta ögon > < (> 0,5) |
+| `blick` | blickens riktning i bild; ovalen flyttas 0,24 × ögats höjd, glansen hälften (ser ut som att ögat vrids); minskas på bortre ögat |
+| `bryn`, `bryn_hojd`, `bryn_lut`, `bryn_sned` | korta mjuka bryn med runda ändar, bara när de behövs; lut + = orolig, − = bestämd; sned = bara det närmre lyfts |
+| `mun`, `smal`, `ledsen`, `le`, `bredd`, `sned` | öppning, o-mun, nedåtböj, leendets böj (1 vanligt, 0 rakt), bredd, ena mungipan upp |
+| `tunga`, `tunga_x` | tungan ute och var längs munnen (slickar sig) |
+| `kind`, `hjarta` | extra rodnad, små hjärtan som stiger |
+| `nick`, `vrid`, `luta`, `hals` | huvudet ned/upp, mot/bort från kameran, på sned; halsen bakåt/framåt |
+| `svans`, `svans_takt`, `svans_lyft`, `svans_krok` | vift, takt, upp/ned, böjd in mot kroppen |
+| `tryck`, `brost` | kroppen trycks ihop/sträcks, bröstet puffas |
+
+### Uttrycken
+
+| Namn | Ansiktet | Kroppen | Sanna |
+|---|---|---|---|
+| lugn | snett litet leende, blicken hoppar nyfiket mellan små saker, nosen vädrar | huvudet lite på sned | |
+| glad | glada bågar, öppet leende, gropar | huvudet upp och på sned, svansen viftar | |
+| skrattar | glada bågar, munnen pulserar | huvudet skakar | |
+| forvanad | stora ögon, bryn upp, o-mun | rycker bakåt, sträcks | |
+| nyfiken | lite större ögon, liten o-mun, blicken åt sidan | huvudet lutar mer och mer | |
+| ledsen | nedåtböj, inre brynet upp, blicken ned | huvudet sjunker, svansen hänger | |
+| pratar | munnen i stavelser | nickar | |
+| gaspar | munnen öppnas stort och långsamt; ögonen helt stängda i toppen | huvudet lyfts | |
+| somnig | långa hela blinkningar (aldrig halvöppet) | huvudet sjunker | |
+| stolt | glada bågar, slutet leende | hakan upp, bröstet puffas, svansen hög | |
+| blyg | blicken ned åt sidan, stark rodnad, litet leende | huvudet ned och på sned, svansen in mot kroppen | |
+| tanker | blicken upp åt sidan, ett bryn upp, munnen åt sidan | lutar, gungar sakta | |
+| kampar | bestämda bryn, rakt munstreck | darrar lite, trycks ihop | |
+| kampar-knip | > < ögon, rodnad | darrar | |
+| trott | långa hela blinkningar, blicken ned | huvudet tungt, svansen hänger | |
+| orolig | inre brynet upp, liten rak mun, blicken fram och tillbaka | svansen in lite | |
+| karlek | glada bågar, stark rodnad, hjärtan | gungar från sida till sida | |
+| fnissar | glada bågar, liten mun i skurar | små skak | |
+| hoppsan | "oj!" stora ögon, o-mun → generat snett leende, rodnad | rycker till, sedan på sned | |
+| nyser | "a… a…" knip → "atjo!" munnen öppen → glad | huvudet upp, sedan ned, skakar av sig | |
+| smakar | tuggar, slickar sig om munnen, glada bågar | nickar i tuggorna | |
+| ropar | "Mam-ma!" i två stavelser, oroliga bryn | halsen sträcks uppåt | |
+| lyssnar | blicken åt sidan upp, lite större ögon | huvudet på sned, svansen stilla | |
+| titta-vanster/hoger/upp/ner | ögonen först (0,15 s) | huvudet följer (0,45 s) | |
+
+### Stunder (spelade, 6–8 s)
+
+| Namn | Takter | Sanna |
+|---|---|---|
+| hor-mamma | nyfiken i vila → **fryser** (ögonen stora, bryn upp, svansen stannar, inget blink) → ögonen mot ljudet → huvudet följer, lyssnar → hoppfull (oroligt bryn, leendet växer) → blink in i stort glatt leende med två studs | |
+| dubbeltagning | tittar på något → tittar bort → **snabbt tillbaka**, förvånad → förtjust | |
+| ide | lugn → tänker ("hmm", blicken upp) → **idé!** ögonen tänds, hakan upp → glad | |
+| ledsen-hopp | ledsen → lyfter blicken → hoppfull → glad → stolt liten haka upp | |
+| klarade-det | kämpar → kniper → puh! → stolt | |
+| distraherad | pratar → blicken glider iväg, huvudet följer, nyfiken → **kommer på sig själv** → generat leende | |
+
+## Rörelsen (animation principles)
+
+- **Ansiktet leder, kroppen följer:** ansiktet går över mjukt (`mjuk`, smoothstep) på 0,1–0,7 s; huvud, hals, svansens lyft och trycket börjar 0,08 s senare och tar minst 0,45 s, med en liten ansats bakåt och översväng som sätter sig (`kropp_kurva`, back-ease ca 8 %).
+- **Ögonen först:** vid blickbyten flyttas ögonen på 0,12–0,15 s, huvudet efter.
+- **Blinka in i ett leende:** glada bågar och hopknipta ögon blandas aldrig; de byter mitt i en blinkning. Inga halvöppna ögon som hålls.
+- **Frysningar och dubbeltagningar** är snabba (0,1–0,15 s) och utan blink; sedan håll minst 1 s så att ett litet barn hinner läsa.
+- **Appeal:** i vila är leendet lite snett (`sned` 0,12), huvudet lite på sned och blicken inte i mitten.
+- **Personlighet:** nyfiken och lätt distraherad (blicken hoppar i vila, nosen vädrar), liten och modig, älskar mamma.
