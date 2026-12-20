@@ -1,0 +1,14 @@
+s01-titta        [curious] Titta! Röda frukter.
+s02-hogt         [curious] Oj. Frukten sitter högt.
+s03-ritar        [curious] Kritan ritar något …
+s04-en-sten      [happy] En sten!
+s05-en           [happy] En.
+s06-inte-an      [curious] Nej, inte än.
+s07-storre       [happy] En större sten!
+s08-tva          [happy] Två.
+s09-nastan       [curious] Oj, nästan!
+s10-tre          [happy] Tre!
+s11-nar          [happy] Nu når dinon!
+s12-mums         [happy] Mums!
+s13-tack         [warm] Tack, kritan!
+s14-hejda        [warm] Hej då, dinon!

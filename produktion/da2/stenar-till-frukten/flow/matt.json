@@ -1,0 +1,53 @@
+{
+ "palm": {
+  "fil": "palm.png",
+  "w": 1336,
+  "h": 1447,
+  "klase": [
+   246.4,
+   682
+  ],
+  "fot": [
+   665.5,
+   1447
+  ],
+  "utan_klase": "palm-utan-klase.png",
+  "klase_bred": 161
+ },
+ "stenar": [
+  {
+   "fil": "sten1.png",
+   "w": 785,
+   "h": 404
+  },
+  {
+   "fil": "sten2.png",
+   "w": 786,
+   "h": 657
+  },
+  {
+   "fil": "sten3.png",
+   "w": 784,
+   "h": 1001
+  }
+ ],
+ "bakgrund": "bakgrund.jpg",
+ "horisont": 774,
+ "klase": {
+  "hel": "klase-hel.png",
+  "utan": "klase-utan2.png",
+  "w": 125,
+  "h": 175,
+  "ank": [
+   60.6,
+   170
+  ],
+  "bred": 115,
+  "bit": "klase-bit.png",
+  "bit_mitt": [
+   58.7,
+   100.9
+  ],
+  "bit_bred": 112
+ }
+}

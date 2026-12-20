@@ -1,0 +1,24 @@
+l01-titta  [curious] Titta! Röda frukter.
+l02-hogt  [curious] Oj. Frukten sitter högt.
+l03-hoppar  [curious] Dinon hoppar … Nej. För högt.
+l04-skakar  [curious] Dinon skakar palmen.
+l05-trollslanda  [happy] Oj, en trollslända!
+l06-ingen-frukt  [curious] Men ingen frukt.
+l07-ritar  [curious] Kritan ritar något …
+l08-rod  [happy] En röd sten!
+l09-en  [happy] En.
+l10-inte-an  [curious] Dinon når inte frukten än.
+l11-gul  [happy] En gul sten. Den är större!
+l12-tva  [happy] Två.
+l13-nastan  [curious] Oj, nästan!
+l14-bla  [happy] En blå sten!
+l15-tre  [happy] Tre!
+l16-nar  [happy] Nu når dinon!
+l17-mums  [happy] Mums!
+l18-tack  [warm] Tack, kritan!
+l19-lilla  [curious] Titta! Där kommer lilla dinon.
+l20-nar-inte  [curious] Lilla dinon når inte.
+l21-delar  [warm] Dinon delar med sig.
+l22-mums-bada  [happy] Mums! Nu äter de båda.
+l23-dansar  [happy] Nu dansar de på stenarna!
+l24-hejda  [warm] Hej då, dinon! Hej då, lilla dinon!
