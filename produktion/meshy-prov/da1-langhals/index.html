@@ -244,7 +244,7 @@ function animera(t) {
   const blink = [0.9, 4.6].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.09 ? 0.12 : Math.abs(t - b) < 0.16 ? 0.5 : 1), 1);
   OGONEN.forEach(d => blinka(d, blink));
 }
-if (q.has('export')) console.error('EXPORT ' + JSON.stringify({ ...EXPORT, skala: st.y }));
+if (q.has('export')) console.error('EXPORT ' + JSON.stringify({ ...EXPORT, skala: st.y, muntjock: +(q.get('muntjock') ?? 1) }));
 // ?gang: 7 s skritt som dinons i fframes (format/3d-dinor.md): fötterna står kvar, IK med två leder i benets plan (YZ),
 // vänster bak, vänster fram, höger bak, höger fram, still kamera från sidan, line boil. Mitt i gången tittar hon mot kameran och nickar två gånger.
 const GANG = q.has('gang'), GL = 7.0, STEG = 0.78, FART = 0.3, STA = 0.55, LYFT = 0.035, Z0 = -0.95;
