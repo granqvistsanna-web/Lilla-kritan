@@ -56,6 +56,9 @@ struct Ansikte {
     fransar: bool,
     /// skuggan under ögonen: färg och opacitet (ur ansikte.json, annars munnens färg och 0,22)
     skugga: (String, f64),
+    /// ögonens storlek (?ogonstorlek i figurens provsida) och munlinjens tjocklek (?muntjock)
+    ogon_storlek: f64,
+    mun_tjock: f64,
 }
 
 impl Ansikte {
@@ -64,17 +67,17 @@ impl Ansikte {
         let varld = |b: NodeId, p: Vec3, n: Vec3| { let m = sc.world_matrix(b); (m.transform_point3(p), m.transform_vector3(n)) };
         let s = self.s;
         for k in &self.kinder {
-            let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.07 * s, 0.05 * s);
+            let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.07 * s * k.r, 0.05 * s * k.r);
             if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill={self.kind_farg} opacity={0.42 + 0.25 * min.glad} filter="url(#mjuk)" />)); }
         }
         // ögonen: svart oval med glans; glad = uppåtvänd båge; blink och sömnig trycker ihop ovalen nerifrån och upp
         for k in &self.nos {
-            let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.017 * s, 0.011 * s);
+            let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.017 * s * k.r, 0.011 * s * k.r);
             if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill={self.mun_farg} opacity="0.85" />)); }
         }
         // ögonen: det bortre ögat (som vänder sig bort) flyttas lite in mot det andra, så att det inte klipps av huvudets kant
         let mut ytor: Vec<(Yta, f64)> = self.ogon.iter().map(|o| { let (p, n) = varld(o.ben, o.p, o.n);
-            (Yta::ny(cam, p, n, 0.055 * s * min.stor, 0.068 * s * min.stor), n.normalize().dot((cam.position - p).normalize()) as f64) }).collect();
+            (Yta::ny(cam, p, n, 0.055 * s * min.stor * self.ogon_storlek, 0.068 * s * min.stor * self.ogon_storlek), n.normalize().dot((cam.position - p).normalize()) as f64) }).collect();
         if ytor.len() == 2 {
             let (c0, c1) = (ytor[0].0.c, ytor[1].0.c);
             for (i, (y, f)) in ytor.iter_mut().enumerate() {
@@ -182,7 +185,7 @@ impl Ansikte {
         }
         if syn.len() < 3 { return Svgr::empty(); }
         let px = cam.pixel_size(mitt, 1., HEIGHT as f32) as f64;
-        let w = (0.012 * self.s * px).max(2.);
+        let w = (0.012 * self.s * px * self.mun_tjock).max(2.);
         let mut syn = jamna(&syn);
         // ledsen: mitten lyfts så att leendet vänds till en liten nedåtböj
         let nn = syn.len() as f64 - 1.;
