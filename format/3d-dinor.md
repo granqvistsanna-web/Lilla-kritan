@@ -2,6 +2,8 @@
 
 Så görs en dino i 3D för Kritans dinoäventyr, som den rosa dinon (`produktion/meshy-prov/da1-dino/`) och mamman (`produktion/meshy-prov/da1-mamma/`). Kroppen är en Meshy-modell med toonljus och kritkontur. Ansiktet ritas i 2D ovanpå, så att det kan röra sig. Filmen byggs i fframes (Rust).
 
+Gjorda hittills, var och en i en egen mapp i `produktion/meshy-prov/` med en `README.md` (task-id, fråga-strängen för ansiktet, krediter, det som är kvar): `da1-dino` (hjälten), `da1-mamma`, `da1-triceratops`, `da1-stegosaurus`, `da1-langhals`, `da1-flygodla`, `da1-syskon-gul`, `da1-syskon-bla` (19–20/12). Läs den figur som liknar den nya mest innan du börjar. Lärdomarna från de sex sista står i avsnitten nedan och i *Vanliga fel* sist.
+
 Provfilmer: `da1-dino/da1-dino-gang.mp4` (gång, titt och nick, åtta uttryck) och `da1-dino/mat-i-tradet.mp4` (en hel liten berättelse, 34 s).
 
 ## 1. Referensbild i Flow
@@ -14,8 +16,12 @@ A smooth matte vinyl toy version of the [color] long-necked dinosaur in the refe
 
 - **Inget ansikte.** Meshy skulpterar ögon och mun som bulor som inte kan röra sig.
 - **Trekvart, inte rak profil.** Då ser Meshy alla fyra benen och hur bred kroppen är.
-- **Benen isär med glipor.** Annars kan riggen inte skilja dem åt.
+- **Benen isär med glipor.** Annars kan riggen inte skilja dem åt. Men inte långa: triceratopsen med längre ben kasserades (Sanna 19/12: *"legs are way too long"*). Korta, tydligt åtskilda ben.
 - Slät vinyl, inte tyg: texturen blir ren.
+- **Figurens egen bild som enda referens.** Mammans leksaksbild som andra referens (för materialet) gjorde det blå syskonet för likt mamman i form och svans; tagningarna med bara figurens bild blev bäst. Beskriv materialet med ord i prompten i stället.
+- **Fyra tagningar, Sanna väljer** i en jämförelsebild (`jamforelse.jpg`) innan några Meshy-krediter går åt. Hon väljer oftast den med tydligast glipor mellan benen.
+- **Kolla ansiktet i tagningen.** Flow lägger ibland dit ett munstreck eller näsborrar trots *"no mouth, no nostrils"* (flygödlan, alla fyra tagningarna), och ett svagt leende fick två av stegosaurusens tagningar att väljas bort. Måla bort det lokalt innanför siluetten (OpenCV inpaint) före Meshy, annars skulpterar Meshy det.
+- **Flygödlor och andra flygare:** vingarna rakt ut som en T-pose, benen isär, trekvart lite uppifrån.
 
 ## 2. Meshy (41 krediter, fråga före)
 
@@ -26,12 +32,44 @@ A smooth matte vinyl toy version of the [color] long-necked dinosaur in the refe
 
 Meshys fyrbenta rigg har 32 ben utan vilorotationer. X-vridning nickar huvudet och svingar benen, Y vrider och dinon går mot +Z. three.js tar bort punkterna i bennamn (`frontLegR_01`), så slå upp båda stavningarna.
 
+Det här har hänt på de sex senaste figurerna:
+
+- **Kolla texturen också.** Meshy målade ett öga (en grå ring) på flygödlans näbb trots den ansiktslösa bilden. Måla bort det i texturen (`flygodla-tex.png`), som dinons `dino-tex-utan-ogon.jpg`.
+- **Riggkollens nej är inte alltid ett nej.** `limbs_not_separated` fick triceratopsen och det blå syskonet, men `rig_model` via API:t riggade båda bra ändå (5 krediter). Prova riggen innan du gör om bilden. Benen isär i Flow-bilden gav ja direkt för stegosaurusen, långhalsen och det gula syskonet.
+- **`unsupported_body_type` (flygödlan):** Meshy riggar inte flygare. Lägg inga fler krediter på rigg; bygg riggen i three.js (se *Flygare* nedan).
+- **Bennamnen är olika i varje modell.** Sex namnsättningar hittills (`clavicle`/`frontUpr`/`rearLeg`/`rearUpr`/`rearLwr` som benrot, med eller utan knä). Lista benen först. `verktyg/meshy-fixa-rigg.py` har en gren per namnsättning, och **ordningen spelar roll**: en tidigare gren kan ta ett ben mitt i kroppen (`clavicle.R`) som framben. Lägg den nya grenen före den som tar fel, och kolla mittlinjen (x) och var lederna sitter (andel 1,0 när de redan sitter ovanför benen).
+- **Ben utan knän** (långhalsen, bara 18 ben): skriptet låter lederna stå och begränsar bara vikterna. I gången: dämpa låren (`hoft` 0,6) och tåbenen (`ta` 0,3), annars böjer sig benen som spagetti.
+- **Halsen i ett enda ben** (långhalsen): `da1-langhals/hals-ben.py` delar den i fyra ben med mjuka vikter (gaussiska klockor kring lederna, sigma 0,35). Böj mest vid roten (0,6 / 0,22 / 0,1 / 0,08) och sprid huvudets motvridning över de tre översta benen (0,25 / 0,3 / 0,2). All motvridning i ett ben gav ett veck högst upp på halsen.
+- **Magen gungar i gången** (stegosaurusen, Sanna: *"the belly moves a lot"*): Meshy gav magens undersida till underbenen. `da1-stegosaurus/laga-mage.py` flyttar vikten för hörn utanför benens pelare till ryggraden, mjukt över 5 cm.
+- **Huvudets hud följer ofta ett halsben mer än `head`** (mamman `neck_05` 0,77, stegosaurusen och blå syskonet `neck2`, gula syskonet `neck1`). Mät vikten runt ögat. Sätt ansiktet på det benet och vrid och nicka med det (`vridben` i `ansikte.json`); vrids `head` glider ögonen in i huden.
+- **Storleken:** Meshy gör alla modeller 1,9 långa. Mät höjden och sätt skalan per figur i scenen: gula syskonet 0,9 (Sanna 20/12, lite mindre än hjälten), blå syskonet 1,0 (samma höjd), mamman 2,57, triceratopsen ca 1,35 × hjältens höjd. `da1-syskon-gul/storlek/` ställer dem i rad.
+- **Krediter:** 30 + 5 + 1 + 5 = 41 per figur, plus 3 per Meshy-gång som provas. Flow 0.
+
 ## 3. Ansiktspunkter i three.js
 
 Kopiera `da1-dino/index.html`. Placera ögon, kinder, mun och näsborrar i texturens bildpunkter (`?ogon=…&mun=…&kinder=…&nos=…&prickar=…`). Kör med `?export` så skrivs punkterna i benens eget rum till `ansikte.json` (fråga-strängen står i dinons commit-historik).
 
-- **Ögonen sitter fram på ansiktet nära nosen och nära varandra**, som en leksaksdino i trekvart (Sannas referens 19/12). Ute på sidorna ser dinon konstig ut rakt framifrån.
-- Näsborrarna är två små ovaler, isärdragna ±0,03 från mittpunkten.
+- **Ögonens plats följer figurens referens.** Hjälten har ögonen fram nära nosen och nära varandra (Sannas referens 19/12). Gästerna och syskonen fick dem flyttade ut på huvudets sidor, en bit bakåt och högt (stegosaurusen, långhalsen, syskonen, Sanna 20/12: *"eyes should sit more like this, side of head"*), så att ögat syns i profil. Längst fram hamnar ögat på kanten i profil.
+- **Börja med små ögon och liten mun.** *"Smaller eyes"* och *"smaller mouth"* var den vanligaste feedbacken. Ögonstorlek mot hjälten: mamman 0,75, blå syskonet 0,8, gula 0,85 (en bebis), stegosaurusen 0,9, långhalsen 0,7, flygödlan 0,62.
+- **Alla har näsborrar** (Sanna 20/12: *"all should have nose and clean face lines"*): två små ovaler i munnens färg, högt fram på nosen, isärdragna ±0,03 från mittpunkten. På sidan av nosen blir de en flisa i konturen.
+- I ren profil syns munnen och ofta ögonen inte, eftersom de sitter fram på ansiktet. Visa figuren i trekvart eller vrid huvudet lite mot kameran (långhalsen 0,3 rad hela gången, Sanna: *"face looks turned away"*).
+- Fråga-strängen för det godkända ansiktet skrivs i README och i `ansikte.json` (`fraga`), så att stillbilder och filmer kan göras om.
+
+### Rena ansiktslinjer i three.js-provet
+
+- **Platta skivor sjunker in i det runda huvudet** och klipps i kanten (hjältens öga klipptes nedtill på 6 mm). Avstånd från huden: ögon 12 mm, kinder 8 mm (5 mm klipptes), näsborrar 3 mm (längre ut svävar de), med polygonOffset. På smala eller mycket runda huvuden är dekaler projicerade på huden bättre (`DecalGeometry`, flygödlan), också för munnen.
+- **Munnen:** minst fyra punkter (tre gav ett hack i mitten). Pressa kurvan mot huden i ca 40 punkter, jämna den (tre pass [1 2 1]), jämntjock eller smalare mot ändarna, med runda ändar. `munkort` 0,75 tar bort kroken vid nosspetsen. En båge runt en smal nos blir en mörk knut: rita ett leende per sida (flygödlan, `mun_speglad`) eller bara den närmre sidan.
+- **Göm det som vänds bort:** ögon, mun, kinder och näsborrar tonas bort när de vänder sig från kameran (normal mot kameran ca 0,12–0,32), och ett öga som skyms av pannan eller nosen döljs med en stråle från kameran. Annars syns det bortre ögat som en svart skära vid kanten.
+- **Kinden** rör inte ögat, annars färgas ögats underkant.
+
+### Skugga under ögonen (alla DA-1-figurer, Sanna 20/12)
+
+En kraftigt suddig oval under varje öga: 1,3 × ögats bredd, 0,5 × dess höjd, mitten 0,7 × ögats höjd under ögats mitt.
+
+- **Tonal** (*"make shadows more tonal"*): hudens egen färg vid ögat (läs den ur texturen eller bilden), samma kulör med ca 20 % lägre ljushet och lite mer mättnad, opacitet 0,4–0,5. Inte munnens färg: den blev en grå eller brunaktig fläck. Bli inte för mättad: på den röda stegosaurusen såg det ut som rouge, så den har bara lägre ljushet.
+- **Aldrig avklippt** (*"avoid them being clipped"*): lika långt ut som ögat, ritad efter huvudet, och bara inuti figuren (stencil, eller prova några punkter med strålar varje bildruta). Där suddet skulle gå ut över konturen tonas skuggan ut i stället för att skäras av.
+- **Den är hud:** den står kvar när ögat blinkar eller blir en glad båge, och tonas bort med ögat när huvudet vänds bort. Ögat ligger alltid ovanpå.
+- I `ansikte.json` under `ogonskugga` (mått, opacitet, färg). fframes-cratena läser den därifrån.
 
 ## 4. fframes-craten
 
@@ -41,7 +79,7 @@ Kopiera `da1-dino/fframes/` (Cargo.toml med `fframes_three_d`-patchen från `pro
 
 - **Två renderingar per bildruta:** texturen oupplyst, och en vit ljusmask som går genom `#toon` (tre steg) med `mix-blend-mode:multiply`.
 - **Ljuset som i ängen:** solen lågt från vänster, `Light::directional(WHITE, 2.4, vec3(-3.2, 2.6, -1.5))`, omgivning 0,45. Varma ljusa steg och sval lila skugga: R `0.8 0.9 1 1`, G `0.76 0.865 0.985 0.985`, B `0.86 0.91 0.95 0.95`, och efter stegen `feGaussianBlur 3.2` så skuggkanten blir mjuk.
-- **Kontur:** inverterat skal, skinnat, BackSide, tjocklek 0,011 med lätt darr, normalerna utjämnade över svetsade punkter. Färgen är en mörk ton av figurens egen färg: rosa `#B23A62`, lila `#5e3a86`.
+- **Kontur:** inverterat skal, skinnat, BackSide, tjocklek 0,011 med lätt darr, normalerna utjämnade över svetsade punkter. Färgen är en mörk ton av figurens egen färg: rosa `#B23A62`, lila `#5e3a86`, triceratopsen `#2c5a86`, stegosaurusen `#8a2a2e`, långhalsen `#2f6e66`, flygödlan `#9a4a2a`, gula syskonet `#b5651d`, blå syskonet `#2a6f74`. Munnen och näsborrarna i en ännu mörkare ton av samma färg.
 - **Kritan sitter i texturen:** krit- och papperskornet bakas in i UV-texturen med Python (numpy, PIL), svagt. Ett lager ovanpå bilden ser ut som en hinna som inte följer kroppen.
 - **Prickarna målas i texturen** på rätt UV (närmaste vertex till varje prick, storlek ur UV-tätheten). Prickar i SVG syns genom halsen, och 3D-skivor sjunker under huden när benen rör sig.
 - Skuggor: en mjuk ellips under kroppen (0,28) och en per tå, svagare ju högre foten är.
@@ -79,8 +117,52 @@ Kör `python3 verktyg/meshy-fixa-rigg.py x-rigg.glb x3-rigg.glb`. Skriptet flytt
 - **Munnen är liten:** `MUN_STORLEK` 0,46 (Sanna 19/12, minskad två gånger), och öppningen krymper i samma takt.
 - **Munnen är en ren båge:** munpunkterna anpassas till u(1−u) plus en sned del mellan mungiporna, annars ger nätets ojämna punkter bulor. Bortre mungipan kortas med en mellanpunkt när huvudet vrids, inte en punkt i taget.
 
+### Välja gång
+
+Meshys färdiga gångar kostar 3 krediter var (`animate_model` på Meshy-riggens task), bakas med `bake-gang.py` (kopiera triceratopsens och byt benrötterna) och spelas på den lagade riggen. Den egna IK-gången kostar inget.
+
+| Figur | Gång | Varför |
+|---|---|---|
+| Hjälten, mamman | Dog-Walk | valda 19/12 |
+| Triceratopsen, stegosaurusen | Cat-Walk, 1,6 s per cykel | låga, smygande steg på korta ben; valdes bland fem (dog, cow, horse, cat, turtle) |
+| Långhalsen | Cow-Walk, 1,6 s, 0,15 m/s | tunga pelarben; låren och tåbenen dämpade |
+| Syskonen | egen IK-gång | Dog-Walk blev ett hopp på de korta benen: bakfötterna 19 cm upp, framfötterna nådde aldrig marken |
+
+- **Mät farten så att fötterna står still:** `?hund&fotkoll&fart=0` visar hur fort de stående tårna trycker bakåt; sätt kroppens fart till det.
+- Hästgången håller benen under kroppen bäst, katten går hukad och fort, sköldpaddan rör knappt benen.
+
+### Flygare (flygödlan)
+
+Meshy riggar dem inte, så riggen byggs i three.js (`da1-flygodla/index.html`): nio ben (`kropp`, `huvud`, `axelV/H`, `handV/H`, `benV/H`, `fotV/H`, `svans`) med vikter räknade ur var punkten sitter. Vingarna slår runt kroppens längdaxel och handen släpar efter axeln. Rätta huvudet när modellen laddas om Meshy vred det, annars går ansiktet inte att spegla. Riggen exporteras i `ansikte.json` (`rigg`). Att gå på alla fyra med vingarna utsträckta i modellen ger stora veck; det kräver en andra modell med hopvikta vingar (ca 41 krediter, fråga först).
+
 ## 5. Kontroll
 
 - `cargo run --release -- strip 0.2s..5s -n 12` för gången: fötterna står still i marken och glider inte.
 - Täta bildrutor runt ansiktsvridningar: båda ögonen syns, och inget öga klistras mot kanten.
 - Rendera genom `bash verktyg/rendera-plats.sh`.
+- Närbilder av ansiktet i trekvart, profil, mot kameran, i gången och mitt i en blinkning: inget klipps, inget svävar utanför konturen, linjerna är hela och jämna. Visa Sanna en närbild innan ansiktet räknas som klart.
+- Stillbilder: `node produktion/three-rum/render.mjs <mapp> 0 1 --fraga '<ansiktsfrågan>'` (0 = profil, 1 = trekvart). `stills/` och förhandsfilmerna ligger inte i git.
+
+## 6. Arbetssätt
+
+- **En session per figur** går bra (sex samtidigt 19–20/12). Alla delar Flows kö, så tagningarna kommer en i taget, och Sanna ska inte generera i Flow samtidigt.
+- **Delade filer** (`verktyg/meshy-fixa-rigg.py`, fframes-cratens `delat.rs`): flera sessioner ändrar dem. Committa bara dina egna rader och skriv aldrig över en annan sessions ändring; kolla `git diff` före commit.
+- Fråga Sanna före varje Meshy-kostnad utöver de planerade 41 krediterna och före varje nedladdning.
+- Ändringar som gäller alla figurer (näsborrar, ögonskugga) skickas till alla med samma mått, så att de ser likadana ut; varje figur provar dem i sina egna vyer.
+
+## Vanliga fel
+
+| Fel | Rättning |
+|---|---|
+| Ansikte i Flow-bilden eller ett målat öga i Meshys textur | måla bort lokalt före Meshy / i texturen |
+| Riggkollen säger `limbs_not_separated` | prova `rig_model` ändå innan du gör en ny bild |
+| `meshy-fixa-rigg.py` tar ett ben mitt i kroppen som ben | ny gren för namnsättningen, före den som tar fel |
+| Ögonen glider in i huden när huvudet vrids | sätt ansiktet på halsbenet som huden följer, vrid med det |
+| Veck högst upp på halsen | dela halsen i fyra ben, sprid motvridningen |
+| Magen gungar med benen | flytta magens vikt till ryggraden (`laga-mage.py`) |
+| Ögat eller kinden klipps nedtill | längre ut från huden, polygonOffset, eller dekal |
+| Munnen får en knut eller krok vid nosspetsen | `munkort` 0,75, ett leende per sida på smala nosar |
+| Bortre ögat syns som en skära vid kanten | tona bort efter normalen, dölj med stråle |
+| Ögonskuggan grå eller avskuren | hudens egen färg, tonas ut mot konturen |
+| Fötterna glider i gången | mät tårna med `fotkoll&fart=0` och sätt farten efter dem |
+| Trav som blir ett hopp på korta ben | Cat-Walk eller egen IK-gång |
