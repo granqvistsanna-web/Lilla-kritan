@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Kanin 3 – riggtest</title>
+<style>html, body { margin: 0; overflow: hidden; background: #f9b8b4; } canvas { display: block; position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; }</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<!-- Riggtest för kanin 3, rosa tröja (Sanna 2026-12-20: "Rig it"), kopierat från katten (../katt/index.html), som i sin tur byggdes som Rosies (produktion/da2/enkel-scen/index.html, ?gang=rigg):
+     kanin3-rigg.glb (Meshy, Mixamo-skelett), platt 2D-look med tuschkontur, 2D-ansiktet ovanpå. Ansiktet har ingen ansikte.json än:
+     ögon, nos, mun och kinder hittas med strålar framifrån mot huvudet i vila och fästs på huvudbenet.
+     Gången och springet är Meshys klipp (kanin3-gang.glb, kanin3-spring.glb) på stället. Öron och svans får ben ur kanin3-ben.json (kanin3-ben.py).
+     Tröjan och de rosa öronen finns i Meshys textur; texturen samlas till 8 färger (?farger=).
+     ?text visar rörelsens namn, ?vy=0…3, ?t=sekund, seek(t) för rendering. -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const q = new URLSearchParams(location.search);
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.append(r.domElement);
+const lager2d = document.createElement('canvas'); lager2d.width = W; lager2d.height = H; document.body.append(lager2d); const ctx = lager2d.getContext('2d');
+const scen = new THREE.Scene(), kam = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
+
+// himmel och mark som Rosies riggtest
+{ const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, '#f1b9d2'); gr.addColorStop(0.16, '#f6c6cb'); gr.addColorStop(0.27, '#fbd3bd'); gr.addColorStop(0.33, '#fee2c8'); gr.addColorStop(0.36, '#fff0dc'); gr.addColorStop(1, '#fff0dc');
+  g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scen.background = t; }
+// helt grön bakgrund utan horisont (Sanna 20/12: "make bg fully green no horisent"): himlen och dimman i markens grön, så marken går över i bakgrunden; ?himmel visar den rosa himlen
+const GRON = q.has('himmel') ? null : new THREE.Color('#3f9d80');
+if (GRON) scen.background = GRON;
+// collage (Sanna 20/12: "work creatively with textures … collage effect … texture belongs to item", "test 1 and 4"): ?stil=collage
+const COLLAGE = q.get('stil') === 'collage';
+// lätt oljepastell per lager (Sanna 20/12: "can light oil pastel look be for layers and not as a overall layer on video"): samma drag och tandning
+// som pastell() nedan, men i varje sak egen skuggare och i sakens egna koordinater: kaninens drag sitter i kroppens vilorum och följer med,
+// markens drag ligger på marken. Ansiktet och konturerna lämnas rena. ?lager=0 av, ?lager=0.8 kraftigare; ?pastell=1 ger det gamla filtret över bilden.
+const LAGER = q.has('lager') ? +q.get('lager') : 0.5;
+const PX_M = 520;   // bildpunkter per meter vid kaninen i helbild: dragen blir lika stora som filtrets (55 × 4 px, fält om 90 px)
+const LAGER_GLSL = `
+  float lh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float lvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(lh(i), lh(i + vec2(1, 0)), f.x), mix(lh(i + vec2(0, 1)), lh(i + vec2(1, 1)), f.x), f.y); }
+  float lfbm(vec2 p) { return 0.55 * lvn(p) + 0.3 * lvn(p * 2.1 + 7.3) + 0.15 * lvn(p * 4.3 + 1.7); }
+  vec3 lDrag(vec2 px) { float a = lvn(px / 90.0 + 3.1) * 6.2832; vec2 rp = mat2(cos(a), -sin(a), sin(a), cos(a)) * px;
+    float drag = lfbm(vec2(rp.x / 55.0, rp.y / 4.0)), drag2 = lvn(vec2(rp.x / 16.0, rp.y / 1.8));
+    float tand = lfbm(px / 3.2) * 0.6 + lvn(px / 1.6) * 0.2 + lvn(px / 2.2 + 5.0) * 0.2;
+    return vec3(smoothstep(0.34, 0.56, tand * 0.55 + drag * 0.35 + drag2 * 0.2), drag, drag2); }
+  // grövre variant för det som rör sig: tandningen på 1,6 och 2,2 px glittrade från bild till bild (Sanna 20/12: "some details are flashing")
+  vec3 lDragGrov(vec2 px) { float a = lvn(px / 90.0 + 3.1) * 6.2832; vec2 rp = mat2(cos(a), -sin(a), sin(a), cos(a)) * px;
+    float drag = lfbm(vec2(rp.x / 55.0, rp.y / 6.0)), drag2 = lvn(vec2(rp.x / 18.0, rp.y / 3.5));
+    float tand = lfbm(px / 4.5) * 0.75 + lvn(px / 3.4 + 5.0) * 0.25;
+    return vec3(smoothstep(0.34, 0.56, tand * 0.55 + drag * 0.35 + drag2 * 0.2), drag, drag2); }
+  vec3 lPastell(vec3 c, vec3 T, float styrka) {   // c linjär färg; T = (fäster, drag, drag2)
+    float lum = dot(c, vec3(0.3, 0.59, 0.11));
+    vec3 pap = mix(c, vec3(0.977, 0.913, 0.768), 0.55 + 0.25 * lum);
+    vec3 farg = c * (1.0 + (T.y - 0.5) * 0.22) + (T.z - 0.5) * 0.03; farg = mix(farg, farg * farg * 1.15, 0.25 * (1.0 - T.x));
+    return mix(pap, farg, mix(1.0, T.x, 0.78 * styrka)); }`;
+function lagerPastell(mat, varld) {   // varld: true = markens världskoordinater (xz), annars kroppens vilorum (triplanart)
+  if (!LAGER) return; const fore = mat.onBeforeCompile;
+  mat.onBeforeCompile = sh => { if (fore) fore(sh);
+    sh.vertexShader = sh.vertexShader.replace('void main() {', 'varying vec3 vLP, vLN;\nvoid main() { ' + (varld ? 'vLP = (modelMatrix * vec4(position, 1.0)).xyz; vLN = vec3(0.0, 1.0, 0.0);' : 'vLP = position; vLN = normal;'));
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'varying vec3 vLP, vLN;' + LAGER_GLSL + '\nvoid main() {');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+      { vec3 P = vLP * ${PX_M.toFixed(1)}, w = abs(normalize(vLN)); w = pow(w, vec3(4.0)); w /= (w.x + w.y + w.z);
+        vec3 T = ${varld ? 'lDrag(P.xz)' : 'w.x * lDragGrov(P.zy + 17.0) + w.y * lDragGrov(P.xz + 41.0) + w.z * lDragGrov(P.xy)'};
+        diffuseColor.rgb = lPastell(diffuseColor.rgb, T, ${LAGER.toFixed(2)}); }`); };
+  mat.needsUpdate = true; }
+// papperskorn i en duk: tandning, korta fibrer och svaga fläckar, mörkt/ljust kring 0; läggs på en färgad duk med 'overlay'-liknande ljusning
+function papper(g, N, styrka, fiberLangd, fro0) { let fro = fro0; const slump = () => (fro = (fro * 16807) % 2147483647) / 2147483647;
+  const d = g.getImageData(0, 0, N, N), px = d.data;
+  for (let k = 0; k < px.length; k += 4) { const n = (slump() - 0.5) * 14 * styrka; px[k] += n; px[k + 1] += n; px[k + 2] += n; }
+  g.putImageData(d, 0, 0);
+  g.lineCap = 'round';
+  for (let i = 0; i < N * N / 900 * styrka; i++) { const x = slump() * N, y = slump() * N, a = slump() * Math.PI, l = fiberLangd * (0.4 + slump());
+    g.strokeStyle = slump() < 0.5 ? `rgba(255,250,235,${0.25 * styrka})` : `rgba(60,40,20,${0.12 * styrka})`; g.lineWidth = 0.6 + slump() * 0.8;
+    g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + 0.5) * l * 0.5, y + Math.sin(a + 0.5) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+  g.filter = `blur(${N / 40}px)`; for (let i = 0; i < 40; i++) { g.fillStyle = slump() < 0.5 ? `rgba(255,248,230,${0.06 * styrka})` : `rgba(40,30,10,${0.05 * styrka})`;
+    g.beginPath(); g.arc(slump() * N, slump() * N, N * (0.04 + 0.08 * slump()), 0, 7); g.fill(); } g.filter = 'none'; }
+if (false && COLLAGE && GRON) {   // papper även i bakgrunden gav en horisont mot dimman; marken räcker const c = document.createElement('canvas'); c.width = 1280; c.height = 720; const g = c.getContext('2d'); g.fillStyle = '#3f9d80'; g.fillRect(0, 0, 1280, 720); papper(g, 1280, 0.8, 9, 11);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scen.background = t; }
+const sol = new THREE.DirectionalLight(0xffffff, 1.3); sol.position.set(-2, 4, 3); scen.add(sol);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 4; sol.shadow.bias = -0.0005;
+Object.assign(sol.shadow.camera, { left: -1.2, right: 1.2, top: 1.2, bottom: -1.2, near: 0.5, far: 12 });
+const markBild = (() => { const c = document.createElement('canvas'); c.width = c.height = 2048; const g = c.getContext('2d'), PX = 2048 / 16;
+  g.fillStyle = '#3f9d80'; g.fillRect(0, 0, 2048, 2048);
+  let fro = 7; const slump = () => (fro = (fro * 16807) % 2147483647) / 2147483647;
+  g.filter = 'blur(5px)';
+  for (let i = 0; i < 260; i++) { const r0 = (0.06 + 0.1 * slump()) * PX, rx = r0 * (1.4 + slump()), x = slump() * 2048, y = slump() * 2048; g.fillStyle = slump() < 0.5 ? '#39977b' : '#47a789';
+    for (const dx of [-2048, 0, 2048]) for (const dy of [-2048, 0, 2048]) { g.beginPath(); g.ellipse(x + dx, y + dy, rx, r0, 0, 0, 2 * Math.PI); g.fill(); } }
+  g.filter = 'none'; if (COLLAGE) papper(g, 2048, 1, 14, 5);   // marken som ett ark: fibrerna sitter i markens bild och följer marken
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(400 / 16, 400 / 16); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t; })();
+const mark = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshBasicMaterial({ map: markBild }));
+mark.rotation.x = -Math.PI / 2; scen.add(mark); if (!COLLAGE) lagerPastell(mark.material, true);
+scen.fog = GRON ? new THREE.Fog(GRON, 4, 22) : new THREE.Fog(0xe9dccb, 12, 70);
+{ const yta = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ color: 0x15503f, opacity: 0.3, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+  yta.rotation.x = -Math.PI / 2; yta.receiveShadow = true; scen.add(yta); }
+
+// kaninen: platta färgfält (texturens färger samlade till några få), jämn tuschkontur som skal
+const KONTUR = new THREE.Color('#7d5a52'), TJOCK = 0.008, KONTUR_PX = Math.max(1.6, W / 1280 * 2.6);   // lite tunnare (Sanna 20/12: "make outline a bit thinner"; katten 3,4)
+function konturMaterial() {
+  const m = new THREE.MeshBasicMaterial({ color: KONTUR, side: THREE.BackSide, fog: false });
+  // jämn bredd i bilden (Sanna 20/12: "polish lines they look messy"): skalet flyttas ut längs normalen i bildens plan, KONTUR_PX bildpunkter oavsett avstånd och bulor
+  m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      mvPosition.xyz *= 1.0 + 0.06 / length(mvPosition.xyz);   /* 6 cm bakåt (katten 3): i tåvecken och öronens gropar syntes skalet som mörka streck och fläckar (Sanna 20/12) */ gl_Position = projectionMatrix * mvPosition;
+      vec2 kn = (projectionMatrix * vec4(normalMatrix * objectNormal, 0.0)).xy;   /* inte transformedNormal: BackSide vänder den inåt */ if (dot(kn, kn) > 1e-12) gl_Position.xy += normalize(kn) * ${(KONTUR_PX * 2).toFixed(2)} / vec2(${W}.0, ${H}.0) * gl_Position.w;`); };
+  return m;
+}
+function plattTextur(img, antal) {
+  const N = 2048, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d', { willReadFrequently: true });
+  const sm = document.createElement('canvas'); sm.width = sm.height = N / 12; const sg = sm.getContext('2d'); sg.imageSmoothingQuality = 'high'; sg.drawImage(img, 0, 0, N / 12, N / 12);
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(sm, 0, 0, N, N);
+  const d = g.getImageData(0, 0, N, N), px = d.data;
+  const prov = []; let fro = 3; for (let i = 0; i < 6000; i++) { fro = (fro * 16807) % 2147483647; const k = 4 * Math.floor(fro / 2147483647 * N * N); prov.push([px[k], px[k + 1], px[k + 2]]); }
+  let mitt = Array.from({ length: Math.max(3, antal) }, (_, i) => prov[Math.floor(i * 6000 / Math.max(3, antal))].slice());
+  const narmast = (a, b, c2) => { let m0 = mitt[0], bd = 1e9; for (const m of mitt) { const dd = (a - m[0]) ** 2 + (b - m[1]) ** 2 + (c2 - m[2]) ** 2; if (dd < bd) { bd = dd; m0 = m; } } return m0; };
+  for (let it = 0; it < 12; it++) { const sum = mitt.map(() => [0, 0, 0, 0]);
+    for (const v of prov) { const s2 = sum[mitt.indexOf(narmast(...v))]; s2[0] += v[0]; s2[1] += v[1]; s2[2] += v[2]; s2[3]++; }
+    mitt = mitt.map((m, j) => sum[j][3] ? sum[j].slice(0, 3).map(x => x / sum[j][3]) : m); }
+  if (antal === 1) { const n = mitt.map(() => 0); for (const v of prov) n[mitt.indexOf(narmast(...v))]++; mitt = [mitt[n.indexOf(Math.max(...n))]]; }   // en jämn kräm: den vanligaste färgen
+  for (let k = 0; k < px.length; k += 4) { const e = narmast(px[k], px[k + 1], px[k + 2]); px[k] = e[0]; px[k + 1] = e[1]; px[k + 2] = e[2]; }
+  // små fläckar bort (Sanna 20/12: "a splotch on ear remove"): Meshys textur har prickar (rosa i örat, mörka i tårna). Varje sammanhängande fält
+  // under 0,08 % av bilden (ca 3 400 bildpunkter i 2048) får färgen som omger det mest. ?flackar=0 behåller dem.
+  if (q.get('flackar') !== '0') { const L = new Int32Array(N * N).fill(-1), ko = new Int32Array(N * N), GRANS = Math.round(N * N * 0.0008); let nr = 0;
+    const lika = (a, b) => px[4 * a] === px[4 * b] && px[4 * a + 1] === px[4 * b + 1] && px[4 * a + 2] === px[4 * b + 2];
+    for (let st = 0; st < N * N; st++) { if (L[st] >= 0) continue; let n = 0; L[st] = nr; ko[n++] = st; const kant = new Map();
+      for (let h = 0; h < n; h++) { const p = ko[h], x = p % N, y = (p - x) / N;
+        for (const q2 of [x > 0 ? p - 1 : -1, x < N - 1 ? p + 1 : -1, y > 0 ? p - N : -1, y < N - 1 ? p + N : -1]) { if (q2 < 0) continue;
+          if (lika(p, q2)) { if (L[q2] < 0) { L[q2] = nr; ko[n++] = q2; } } else if (n <= GRANS) { const k2 = (px[4 * q2] << 16) | (px[4 * q2 + 1] << 8) | px[4 * q2 + 2]; kant.set(k2, (kant.get(k2) || 0) + 1); } } }
+      if (n <= GRANS && kant.size) { let bk = 0, bn = -1; for (const [k2, c] of kant) if (c > bn) { bn = c; bk = k2; }
+        for (let h = 0; h < n; h++) { const p = 4 * ko[h]; px[p] = bk >> 16; px[p + 1] = (bk >> 8) & 255; px[p + 2] = bk & 255; } }
+      nr++; }
+    g.putImageData(d, 0, 0); }
+  // öronen (Sanna 20/12: "a splotch on ear remove"): Meshy målade en vit glansstrimma i höger öra, och 8 färger slog ihop inneröronens rosa
+  // med nosens persika. Öronens trianglar (hörn med öronvikt i kanin3-ben.json) ritas som en mask i UV; inom den blir allt ljust
+  // (persika, vitt, tröjrosa) en jämn rosa, medelvärdet av Meshys egen textur där. Pälsen i örat lämnas.
+  if (BENDATA.vikter && kropp) { const ora = new Set(Object.entries(BENDATA.vikter).filter(([, v]) => /^ora/.test(v[0]) && v[1] > 0).map(([i]) => +i));
+    const m = document.createElement('canvas'); m.width = m.height = N; const mg = m.getContext('2d'); mg.fillStyle = '#fff';
+    const uv = kropp.geometry.attributes.uv, ix = kropp.geometry.index.array;
+    for (let k = 0; k < ix.length; k += 3) { if (!ora.has(ix[k]) && !ora.has(ix[k + 1]) && !ora.has(ix[k + 2])) continue; mg.beginPath();
+      for (let j = 0; j < 3; j++) { const u = uv.getX(ix[k + j]) * N, v = uv.getY(ix[k + j]) * N; j ? mg.lineTo(u, v) : mg.moveTo(u, v); } mg.closePath(); mg.fill(); mg.stroke(); }
+    const mask = mg.getImageData(0, 0, N, N).data, org = document.createElement('canvas'); org.width = org.height = N; const og = org.getContext('2d'); og.drawImage(img, 0, 0, N, N);
+    const od = og.getImageData(0, 0, N, N).data, ljus = k => (px[k] + px[k + 1] + px[k + 2]) / 3 > 165;
+    let sr = 0, sg2 = 0, sb = 0, sn = 0; for (let k = 0; k < px.length; k += 4) if (mask[k] > 128 && ljus(k)) { sr += od[k]; sg2 += od[k + 1]; sb += od[k + 2]; sn++; }
+    if (sn) { const R = Math.round(sr / sn), G = Math.round(sg2 / sn), B = Math.round(sb / sn); window.ORA_FARG = [R, G, B];
+      for (let k = 0; k < px.length; k += 4) if (mask[k] > 128 && ljus(k)) { px[k] = R; px[k + 1] = G; px[k + 2] = B; }
+      g.putImageData(d, 0, 0); mitt.push([R, G, B]); } }
+  // rosa i öronen, katten (Sanna 20/12: "make the ear insides pink"): den platta looken slog ihop Meshys laxrosa med krämen.
+  // kanin3-ora-rosa.png är en mask över öronens framsidor där texturen var rosa (kanin3-ben.py-sessionen, README), målad i en jämn rosa
+  if (ORA_ROSA) { const m = document.createElement('canvas'); m.width = m.height = N; const mg = m.getContext('2d');
+    mg.fillStyle = '#f3aaa5'; mg.fillRect(0, 0, N, N); mg.globalCompositeOperation = 'destination-in'; mg.drawImage(ORA_ROSA, 0, 0, N, N); g.drawImage(m, 0, 0); }
+  if (TROJA) g.drawImage(TROJA, 0, 0, N, N);
+  // collage: varje samlad färg får ett material efter sin ton (0 päls, 1 kräm, 2 tröja, 3 krage/vitt, 4 rosa i öronen, 5 mörkt), en karta i samma UV
+  { const hsl = ([R, G, B]) => { const c = new THREE.Color(R / 255, G / 255, B / 255), o = {}; c.getHSL(o); return o; };
+    const slag = mitt.map(m => { const { h, s: sa, l } = hsl(m), H = h * 360;
+      if (l < 0.3) return 5; if (l > 0.86 && sa < 0.35) return 3; if ((H > 330 || H < 12) && sa > 0.25) return 2; if (H < 25 && l > 0.68) return 4; if (l > 0.7) return 1; return 0; });
+    window.FARGER = mitt.map((m, i) => [m.map(Math.round), slag[i]]);
+    const mittR = mitt.map(m => m.map(x => Math.min(255, Math.max(0, Math.round(x)))));   // bildpunkterna är heltal, mitten flyttal
+    const idc = document.createElement('canvas'); idc.width = idc.height = N; const ig = idc.getContext('2d'), id = ig.createImageData(N, N);
+    for (let k = 0; k < px.length; k += 4) { const j = mittR.findIndex(m => m[0] === px[k] && m[1] === px[k + 1] && m[2] === px[k + 2]); const v = (j < 0 ? 0 : slag[j]) * 32 + 16; id.data[k] = id.data[k + 1] = id.data[k + 2] = v; id.data[k + 3] = 255; }
+    ig.putImageData(id, 0, 0); ID_KARTA = new THREE.CanvasTexture(idc); ID_KARTA.flipY = false; ID_KARTA.minFilter = ID_KARTA.magFilter = THREE.NearestFilter; ID_KARTA.generateMipmaps = false; }   // röd t-tröja (Sanna 20/12: "add a red t-shit to cat"), kanin3-trojan.png: målad i texturen, kanterna lagda i 3D (README)
+  const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const TROJA = null; const _ingenTroja = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'kanin3-trojan.png'; });
+const ORA_ROSA = null; const _ingetRosa = await new Promise(ok => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d');
+  g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height); for (let k = 0; k < d.data.length; k += 4) { d.data[k + 3] = d.data[k]; } g.putImageData(d, 0, 0); ok(c); }; i.onerror = () => ok(null); i.src = 'kanin3-ora-rosa.png'; });   // gråskalan blir alfa
+const ladda = f => new GLTFLoader().loadAsync(f);
+const BENDATA = q.has('diag') ? {} : await (await fetch('kanin3-ben.json')).json();
+const [rigg, gangF, springF] = await Promise.all(['kanin3-rigg.glb', 'kanin3-gang.glb', 'kanin3-spring.glb'].map(ladda));
+const kanin = rigg.scene; let kropp;
+kanin.traverse(o => o.isSkinnedMesh && (kropp = o));
+// ?diag: hörnen i bindrummet och trianglarna, för kanin3-ben.py (node kanin3-diag.mjs); stannar här, innan öron- och svansbenen behövs
+if (q.has('diag')) { const pos = kropp.geometry.attributes.position, v = new THREE.Vector3(), V = [], B = {};
+  for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(kropp.bindMatrix); V.push([+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]); }
+  kanin.updateMatrixWorld(true); kanin.traverse(o => o.isBone && (B[o.name] = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld).toArray().map(x => +x.toFixed(4))));
+  window.DIAG = { V, index: Array.from(kropp.geometry.index.array), ben: B, bind: kropp.bindMatrix.toArray(), varld: kropp.matrixWorld.toArray() }; throw new Error('diag klar'); }
+let ID_KARTA = null;
+const STIL = q.get('stil') || 'platt';   // ?stil=tex visar Meshys textur som den är
+const KARTA = STIL === 'tex' ? kropp.material.map : plattTextur(kropp.material.map.image, +(q.get('farger') || 8));
+// lite djup (Sanna 20/12: "add slight depth to cat"): mjuk toon i tre steg, ljusa sidan i texturens egen färg, skuggsidan ca 12 % mörkare; ?djup=0 helt platt
+// (r160: ljuset delas med π, så omgivningen 2,14 + solen 1,07 ger 1,02 i ljuset och 0,89 i skuggan)
+const DJUP = q.get('djup') !== '0';
+const tonG = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 215, 215, 215, 255, 255, 255, 255, 255]), 3, 1); tonG.minFilter = tonG.magFilter = THREE.LinearFilter; tonG.needsUpdate = true;
+kropp.material = DJUP ? new THREE.MeshToonMaterial({ map: KARTA, gradientMap: tonG, fog: false }) : new THREE.MeshBasicMaterial({ map: KARTA, fog: false });
+// collage, alternativ 1: varje färgfält får ett eget papper eller tyg, räknat i kroppens vilorum (positionen före skinning),
+// så strukturen sitter på kroppen och följer med när den rör sig, i stället för ett filter över bilden.
+// Päls: akvarellpapper med fibrer och laveringsfläckar. Tröjan: stickat (maskor i rader). Kräm: grov kartong. Kragen: slätt ritpapper. Öronen: silkespapper.
+if (COLLAGE && ID_KARTA) kropp.material.onBeforeCompile = sh => {
+  sh.uniforms.tId = { value: ID_KARTA };
+  sh.vertexShader = sh.vertexShader.replace('void main() {', 'varying vec3 vVila, vVilaN;\nvoid main() { vVila = position; vVilaN = normal;');
+  sh.fragmentShader = sh.fragmentShader.replace('void main() {', `uniform sampler2D tId; varying vec3 vVila, vVilaN;
+    float hh(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+    float vn(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(mix(hh(i), hh(i + vec3(1,0,0)), f.x), mix(hh(i + vec3(0,1,0)), hh(i + vec3(1,1,0)), f.x), f.y),
+                 mix(mix(hh(i + vec3(0,0,1)), hh(i + vec3(1,0,1)), f.x), mix(hh(i + vec3(0,1,1)), hh(i + vec3(1,1,1)), f.x), f.y), f.z); }
+    float fbm(vec3 p) { return 0.5 * vn(p) + 0.3 * vn(p * 2.03 + 5.1) + 0.2 * vn(p * 4.1 + 9.7); }
+    // stickat: maskor (V) i rader, i det plan som vetter mot normalen
+    float maska(vec2 q) { vec2 c = vec2(q.x * 75.0, q.y * 95.0); float s = abs(fract(c.x) - 0.5); float v = fract(c.y + s * 0.9);
+      return smoothstep(0.0, 0.25, v) * smoothstep(1.0, 0.6, v) * (0.75 + 0.25 * smoothstep(0.5, 0.3, s)); }
+    void main() {`);
+  sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+    { float id = floor(texture2D(tId, vMapUv).r * 8.0); vec3 P = vVila, N = abs(normalize(vVilaN)); N /= (N.x + N.y + N.z);
+      float lav = fbm(P * 7.0 + id * 3.7), fib = fbm(P * vec3(260.0, 90.0, 260.0)) * 0.6 + vn(P * 520.0) * 0.4, m = 1.0;
+      if (id < 0.5) m = 0.86 + 0.26 * lav + 0.18 * (fib - 0.5);                                    // päls: akvarellpapper
+      else if (id < 1.5) m = 0.92 + 0.1 * lav + 0.22 * (fbm(P * 170.0) - 0.5) + 0.08 * (vn(P * 700.0) - 0.5);   // kräm: kartong
+      else if (id < 2.5) { float k = N.x * maska(P.zy) + N.z * maska(P.xy) + N.y * maska(P.xz); m = 0.74 + 0.32 * k + 0.08 * lav; }   // tröja: stickat
+      else if (id < 3.5) m = 0.95 + 0.1 * (fib - 0.5);                                             // kragen: ritpapper
+      else if (id < 4.5) m = 0.8 + 0.32 * fbm(P * 25.0) + 0.08 * (fib - 0.5);                      // öronen: silkespapper i lager
+      diffuseColor.rgb *= m; }`); };
+if (!COLLAGE) lagerPastell(kropp.material, false);   // kaninens lager: dragen i kroppens vilorum
+sol.intensity = 1.07; scen.add(new THREE.AmbientLight(0xffffff, 2.14));
+// ben i öronen och svansen (Sanna 20/12: "Bones in ears and tail"): Meshy gav bara kroppen ben. Positionerna och vikterna är räknade i Python
+// längs ytan från spetsarna (kanin3-ben.json, se README). De läggs till skelettet här, och huden binds om.
+if (!q.has('diag')) { const EB = await (await fetch('kanin3-ben.json')).json(); kanin.updateMatrixWorld(true);
+  const sk = kropp.skeleton, finns = n => sk.bones.find(b => b.name === 'mixamorig' + n);
+  const hb = finns('Head'), X0 = hb.matrixWorld.clone().multiply(sk.boneInverses[sk.bones.indexOf(hb)]);   // vilan: benets värld × dess invers
+  const tillV = a => new THREE.Vector3(...a).applyMatrix4(X0).applyMatrix4(kropp.bindMatrixInverse).applyMatrix4(kropp.matrixWorld);   // bindrummet → världen
+  const nya = [], inv = [];
+  for (const b of EB.ben) { const bo = new THREE.Bone(); bo.name = b.namn; const f = finns(b.foralder) || nya.find(x => x.name === b.foralder); f.add(bo); f.updateMatrixWorld(true);
+    bo.position.copy(f.worldToLocal(tillV(b.p))); bo.updateMatrixWorld(true);
+    if (b.spets) { const sp = new THREE.Object3D(); sp.name = b.namn + '_spets'; bo.add(sp); sp.position.copy(bo.worldToLocal(tillV(b.spets))); }
+    nya.push(bo); inv.push(bo.matrixWorld.clone().invert().multiply(X0)); }
+  const ny = new THREE.Skeleton([...sk.bones, ...nya], [...sk.boneInverses, ...inv]), ix = n => ny.bones.findIndex(b => b.name === n || b.name === 'mixamorig' + n);
+  const si = kropp.geometry.attributes.skinIndex, sw = kropp.geometry.attributes.skinWeight;
+  for (const [i, [a, wa, b2, wb]] of Object.entries(EB.vikter)) { si.setXYZW(+i, ix(a), ix(b2), 0, 0); sw.setXYZW(+i, wa, wb, 0, 0); }
+  // huvudet krymper inte när armarna lyfts (Sanna 20/12: "make sure head dont shrink on arms up"): Meshy gav hakan och kinderna ca 10 % arm, axel och hand.
+  // Kanin 3 (huvudbenet 49 cm, nacken 45,5 cm): över 50,5 cm flyttas den vikten till huvudet; i halsen (48–50,5 cm, inom 7 cm från mitten) till nacken.
+  { const P = kropp.geometry.attributes.position, v = new THREE.Vector3(), ARMBEN = /Shoulder|Arm|Hand/;
+    const hu = ix('Head'), na = ix('Neck');
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(kropp.bindMatrix);
+      const huvud = v.y > 0.505, hals = v.y > 0.48 && Math.abs(v.x) < 0.07; if (!huvud && !hals) continue;
+      let flytt = 0; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > 0 && ARMBEN.test(ny.bones[si.getComponent(i, k)].name)) { flytt += w; sw.setComponent(i, k, 0); } }
+      if (!flytt) continue; const mal = huvud ? hu : na; let lagd = false;
+      for (let k = 0; k < 4; k++) if (sw.getComponent(i, k) > 0 && si.getComponent(i, k) === mal) { sw.setComponent(i, k, sw.getComponent(i, k) + flytt); lagd = true; break; }
+      if (!lagd) for (let k = 0; k < 4; k++) if (sw.getComponent(i, k) === 0) { si.setComponent(i, k, mal); sw.setComponent(i, k, flytt); break; } } }
+  // tröjans nederkant (Sanna 20/12: "is t-shirt broken on left side"): Meshy viktade vänstra halvan av magen och tröjfållen till vänster lår
+  // och den högra till höften, så en inre linje gick mitt i tröjan och den drogs med benet. Från 25 cm upp flyttas lårets vikt till höften, helt över 31 cm.
+  { const P = kropp.geometry.attributes.position, v = new THREE.Vector3(), LAR = /UpLeg$/, hi = ix('Hips'), ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(kropp.bindMatrix); const f = ss(0.25, 0.31, v.y); if (!f) continue;
+      let flytt = 0; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > 0 && LAR.test(ny.bones[si.getComponent(i, k)].name)) { flytt += w * f; sw.setComponent(i, k, w * (1 - f)); } }
+      if (!flytt) continue; let lagd = false;
+      for (let k = 0; k < 4; k++) if (sw.getComponent(i, k) > 0 && si.getComponent(i, k) === hi) { sw.setComponent(i, k, sw.getComponent(i, k) + flytt); lagd = true; break; }
+      if (!lagd) { let k0 = 0; for (let k = 1; k < 4; k++) if (sw.getComponent(i, k) < sw.getComponent(i, k0)) k0 = k; const rest = sw.getComponent(i, k0);
+        si.setComponent(i, k0, hi); sw.setComponent(i, k0, flytt + (rest && si.getComponent(i, k0) === hi ? rest : 0));
+        let sum = 0; for (let k = 0; k < 4; k++) sum += sw.getComponent(i, k); for (let k = 0; k < 4; k++) sw.setComponent(i, k, sw.getComponent(i, k) / sum); } } }
+  si.needsUpdate = sw.needsUpdate = true; kropp.bind(ny, kropp.bindMatrix); }
+// morrhåren får ingen kontur (Sanna 20/12: "no outlines for morrhår"): deras trianglar lämnas utanför skalet (kanin3-ben.json, morrhar)
+const MORRHAR = new Set(BENDATA.morrhar || []), NOSEN = new Set(BENDATA.nosen || []), STRAK = BENDATA.strak || [];
+// morrhåren blinkade (Sanna 20/12: "whiskers blink"): 3D-stråna är tunnare än en bildpunkt och bröts upp i streck. De tas bort ur kroppen och ritas i 2D-lagret
+// som mjuka streck genom rot, mitt och spets (hörnen följer huden). ?morrhar=3d visar Meshys strån.
+const MORR_2D = q.get('morrhar') !== '3d';
+if (MORR_2D && MORRHAR.size) { const ix = kropp.geometry.index.array, ut = []; for (let k = 0; k < ix.length; k += 3) if (!MORRHAR.has(ix[k])) ut.push(ix[k], ix[k + 1], ix[k + 2]); kropp.geometry.setIndex(ut); }
+{ const g = new THREE.BufferGeometry(); g.setAttribute('position', kropp.geometry.attributes.position);
+  { const ix = kropp.geometry.index.array, ut = []; for (let k = 0; k < ix.length; k += 3) if (!MORRHAR.has(ix[k]) && !NOSEN.has(ix[k])) ut.push(ix[k], ix[k + 1], ix[k + 2]); g.setIndex(ut); }   // nosen utan kontur (Sanna 20/12: "remove outline of nose")
+  for (const a of ['skinIndex', 'skinWeight']) g.setAttribute(a, kropp.geometry.attributes[a]);
+  const slat = mergeVertices(g, 1e-4); slat.computeVertexNormals();
+  const skal = new THREE.SkinnedMesh(slat, konturMaterial()); skal.bind(kropp.skeleton, kropp.bindMatrix); kropp.add(skal); }
+kropp.castShadow = true;
+// t-tröjan som ett eget skal (Sanna 20/12: "improve fit of tshirt"): trianglarna kring tröjan i bindrummet, utflyttade längs normalen
+// 5 mm, fållen och ärmarna vidgas lite mot kanten. Samma hud och ben som kroppen; kanterna klipps rent med kanin3-trojan.png (samma UV).
+// Måtten ska stämma med kanin3-trojan.png: fållen 28,5 cm, ärmarna till 17,8 cm från mitten, rundhals 54,8 cm (4 cm lägre fram).
+const TROJ_MAT = { HEM: 0.285, ARM: 0.178 }; let trojaGeo = null;
+if (TROJA) { const g = kropp.geometry, P = g.attributes.position, Nn = g.attributes.normal, v = new THREE.Vector3(), n = new THREE.Vector3(), ix = g.index.array;
+  const B = [], inne = [], { HEM, ARM } = TROJ_MAT;
+  for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(kropp.bindMatrix); B.push(v.clone());
+    const hals = 0.548 - 0.04 * Math.min(1, Math.max(0, v.z / 0.1)); inne.push(v.y > HEM - 0.02 && v.y < hals + 0.02 && Math.abs(v.x) < ARM + 0.02); }
+  const tri = []; for (let k = 0; k < ix.length; k += 3) if (inne[ix[k]] || inne[ix[k + 1]] || inne[ix[k + 2]]) tri.push(ix[k], ix[k + 1], ix[k + 2]);
+  trojaGeo = new THREE.BufferGeometry(); const pos = P.array.slice(), ss = t => Math.min(1, Math.max(0, t)) ** 2 * (3 - 2 * Math.min(1, Math.max(0, t)));
+  for (let i = 0; i < P.count; i++) { const b = B[i], vidd = 0.005 + 0.009 * ss((HEM + 0.07 - b.y) / 0.07) + 0.007 * ss((Math.abs(b.x) - (ARM - 0.05)) / 0.05);
+    n.fromBufferAttribute(Nn, i); pos[3 * i] += n.x * vidd; pos[3 * i + 1] += n.y * vidd; pos[3 * i + 2] += n.z * vidd; }
+  trojaGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); for (const a of ['normal', 'uv', 'skinIndex', 'skinWeight']) trojaGeo.setAttribute(a, g.attributes[a]); trojaGeo.setIndex(tri);
+  const tx = new THREE.CanvasTexture(TROJA); tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace;
+  const mat = DJUP ? new THREE.MeshToonMaterial({ map: tx, gradientMap: tonG, alphaTest: 0.5, fog: false }) : new THREE.MeshBasicMaterial({ map: tx, alphaTest: 0.5, fog: false });
+  const troja = new THREE.SkinnedMesh(trojaGeo, mat); troja.bind(kropp.skeleton, kropp.bindMatrix); troja.castShadow = true; troja.frustumCulled = false; kropp.add(troja);
+  // tröjans egen kontur, klippt med samma bild
+  const km = konturMaterial(); km.alphaMap = null; km.userData.troja = tx; const gammal = km.onBeforeCompile;
+  km.onBeforeCompile = s2 => { gammal(s2); s2.uniforms.tTroja = { value: tx }; s2.vertexShader = s2.vertexShader.replace('void main() {', 'attribute vec2 uv; varying vec2 vT;\nvoid main() { vT = uv;');
+    s2.fragmentShader = s2.fragmentShader.replace('void main() {', 'uniform sampler2D tTroja; varying vec2 vT;\nvoid main() { if (texture2D(tTroja, vT).a < 0.5) discard;'); };
+  const sg = trojaGeo.clone(); sg.deleteAttribute('normal'); const sgm = mergeVertices(sg, 1e-4); sgm.computeVertexNormals();
+  const trojKontur = new THREE.SkinnedMesh(sgm, km); trojKontur.bind(kropp.skeleton, kropp.bindMatrix); trojKontur.frustumCulled = false; kropp.add(trojKontur); }
+const hel = new THREE.Group(); hel.add(kanin); scen.add(hel);
+kanin.updateMatrixWorld(true);
+
+// benen: three.js tar bort kolonet, "mixamorig:Head" heter "mixamorigHead"; BEN.Head
+const BEN = {}; kanin.traverse(o => o.isBone && (BEN[o.name.replace(/^mixamorig/, '')] = o));
+const VILA = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, [b.quaternion.clone(), b.position.clone()]]));
+const VARLD = b => new THREE.Vector3().setFromMatrixPosition(b.matrixWorld);
+const RG = Math.PI / 180, X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
+// vrid ett ben kring en axel i världen (riggens egna axlar behöver inte vara kända); läggs på det nuvarande läget
+const _q = new THREE.Quaternion(), _p = new THREE.Quaternion();
+function vridV(n, axel, v) { const b = BEN[n]; b.parent.updateWorldMatrix(true, false); b.parent.getWorldQuaternion(_p);
+  _q.setFromAxisAngle(axel, v); b.quaternion.premultiply(_p.clone().invert().multiply(_q).multiply(_p)); b.updateWorldMatrix(false, true); }
+const vila = () => { for (const n in BEN) { BEN[n].quaternion.copy(VILA[n][0]); BEN[n].position.copy(VILA[n][1]); } kanin.updateMatrixWorld(true); };
+// tecknet som får en led att röra sig åt rätt håll, provat i vila: f(ben) ska bli större
+function tecken(n, axel, f) { vila(); const a = f(); vridV(n, axel, 0.3); const b = f(); vila(); return b > a ? 1 : -1; }
+const ARM = { Left: tecken('LeftArm', Z, () => -VARLD(BEN.LeftHand).y), Right: tecken('RightArm', Z, () => -VARLD(BEN.RightHand).y) };   // armen ned
+const KNA = { Left: tecken('LeftUpLeg', X, () => VARLD(BEN.LeftLeg).z), Right: tecken('RightUpLeg', X, () => VARLD(BEN.RightLeg).z) };   // låret fram
+const SPETS = n => VARLD(kanin.getObjectByName(n + '_spets'));
+const ORA = { V: 1, H: -1 }, ORA_BAK = {}, ORA_UT = {};
+for (const [s, x] of Object.entries(ORA)) { ORA_BAK[s] = tecken('ora' + s, X, () => -SPETS('ora' + s).z); ORA_UT[s] = tecken('ora' + s, Z, () => x * SPETS('ora' + s).x); }
+// svansen pekar åt sidan och bakåt: upp och ned vrids kring en axel tvärs över svansen (riktning × upp), inte kring x, som bara rullar den
+vila(); const SV_AXEL = VARLD(BEN.svans2).sub(VARLD(BEN.svans0)).setY(0).normalize().cross(Y).normalize();
+const SV_UPP = tecken('svans0', SV_AXEL, () => SPETS('svans3').y);
+const SVANS = ['svans0', 'svans1', 'svans2', 'svans3'];
+// öronen: bak (+ = bakåt, − = framåt/spetsade), ut (+ = hänger ut åt sidan), vrid (kring höjden)
+// böj (+ = spetsen bakåt), flax (+ = spetsen ut och ned): mitt- och spetsbenet (oraV1, oraV2), spetsen böjs 1,3 gånger mer (Sanna 20/12: "we need some rigs in ears")
+function oron(s, bak, ut, vrid = 0, boj = 0, flax = 0) { vridV('ora' + s, X, ORA_BAK[s] * bak * RG); vridV('ora' + s, Z, ORA_UT[s] * ut * RG); vridV('ora' + s, Y, vrid * RG);
+  [['1', 1], ['2', 1.3]].forEach(([n, f]) => { if (boj) vridV('ora' + s + n, X, ORA_BAK[s] * boj * f * RG); if (flax) vridV('ora' + s + n, Z, ORA_UT[s] * flax * f * RG); }); }
+// svansen: upp (grader på roten), vift (sidled, våg mot spetsen), kurva (spetsen böjs mer)
+function svans(upp, vift, fas = 0, kurva = 0) { SVANS.forEach((n, i) => { vridV(n, SV_AXEL, SV_UPP * (i ? kurva * 0.5 : upp) * RG); vridV(n, Y, vift * (0.5 + 0.25 * i) * Math.sin(fas - 0.8 * i) * RG); }); }
+// liv: svansen svajar sakta och öronen rycker ibland, under hela testet
+const svansLiv = t => svans(0, 7, 2 * Math.PI * t / 2.4);
+function oronLiv(t) {
+  for (const [s, t0] of [['V', 3.3], ['H', 5.1], ['V', 13.9]]) { const u = (((t - t0) % 7.3) + 7.3) % 7.3; if (u < 0.35) oron(s, 0, -14 * Math.sin(Math.PI * u / 0.35), 0, 0, -10 * Math.sin(Math.PI * Math.max(0, u - 0.07) / 0.35)); }
+  for (const [s, f] of [['V', 0], ['H', 1.7]]) oron(s, 0, 0, 0, 4 * Math.sin(2 * Math.PI * t / 2.9 + f), 3 * Math.sin(2 * Math.PI * t / 3.7 + f)); }
+// grundpose: armarna ned längs sidorna (T-posen är bara för riggen)
+const ARM_NED = 66 * RG;   // en liten glipa mot kroppen (Sanna 20/12: armarna ska inte flyta ihop med kroppen); förut 72°
+function grund() { vila(); for (const s of ['Left', 'Right']) { vridV(s + 'Arm', Z, ARM[s] * ARM_NED); vridV(s + 'ForeArm', Z, ARM[s] * 8 * RG); } }
+
+// Meshys klipp, spelade på stället: höftens x och z hålls fasta
+const mixer = new THREE.AnimationMixer(kanin);
+function klipp(gltf) { const c = gltf.animations[0].clone();
+  for (const tr of c.tracks) if (/Hips\.position$/.test(tr.name)) { const v = tr.values, x0 = v[0], z0 = v[2]; for (let i = 0; i < v.length; i += 3) { v[i] = x0; v[i + 2] = z0; } }
+  const a = mixer.clipAction(c); a.play(); a.enabled = false; return a; }
+const GA = klipp(gangF), SP = klipp(springF);
+function klippPa(a, tid, w) {   // posen ur klippet, blandad med det nuvarande läget med vikten w
+  const fore = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, [b.quaternion.clone(), b.position.clone()]]));
+  for (const x of [GA, SP]) x.enabled = x === a; a.time = tid % a.getClip().duration; mixer.update(0);
+  for (const [n, b] of Object.entries(BEN)) { b.quaternion.copy(fore[n][0].slerp(b.quaternion, w)); b.position.copy(fore[n][1].lerp(b.position, w)); }
+  a.enabled = false; kanin.updateMatrixWorld(true);
+}
+
+// storlek och läge: fötterna på marken, mitt i bild
+grund(); kanin.updateMatrixWorld(true);
+const box = new THREE.Box3().setFromObject(kanin, true), st = box.getSize(new THREE.Vector3()), mitten = box.getCenter(new THREE.Vector3());
+kanin.position.set(-mitten.x, -box.min.y, -mitten.z); kanin.updateMatrixWorld(true);
+const h = st.y;
+
+// fotsulorna: de lägsta hudpunkterna i vila, så att ingen fot går genom marken
+const SULOR = (() => { const pos = kropp.geometry.attributes.position, v = new THREE.Vector3(), ys = []; let lag = 9;
+  for (let i = 0; i < pos.count; i++) { kropp.getVertexPosition(i, v); v.applyMatrix4(kropp.matrixWorld); ys.push(v.y); lag = Math.min(lag, v.y); }
+  return ys.map((y, i) => y < lag + 0.06 * h ? i : -1).filter(i => i >= 0); })();
+const KANT = TJOCK * 0.8;
+function lagstaSula() { const v = new THREE.Vector3(); let m = 9; kropp.skeleton.update(); for (const i of SULOR) { kropp.getVertexPosition(i, v); v.applyMatrix4(kropp.matrixWorld); m = Math.min(m, v.y); } return m - KANT; }
+
+// mjuk skugga under henne (följer med när den går runt)
+let SKUGGA;
+{ const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(25,80,60,0.28)'); gr.addColorStop(1, 'rgba(25,80,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const sk = new THREE.Mesh(new THREE.PlaneGeometry(st.x * 1.1, st.z * 1.8), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  sk.rotation.x = -Math.PI / 2; sk.position.y = 0.003; scen.add(sk); SKUGGA = sk; }
+
+// kameran: trekvart framifrån, kaninen vänd mot +z
+const VY = +(q.get('vy') ?? 1), rikt = [[1, 0.1, 0], [0.45, 0.12, 1], [0, 0.1, 1], [0.6, 0.5, 1]][VY];
+const NARA = q.has('nara');
+const mal = new THREE.Vector3(0, NARA ? 0.78 * h : 0.48 * h, 0);
+kam.position.copy(mal).add(new THREE.Vector3(...rikt).normalize().multiplyScalar((NARA ? 1.3 : 2.7) * h)); kam.lookAt(mal); kam.updateMatrixWorld();
+
+// 2D-ansiktet: punkterna hittas med strålar framifrån mot huvudet i vila och fästs på huvudbenet.
+// Mått i huvudets halva bredd (HB). ?ogon=x,y (andel av HB från ansiktets mitt), ?ansikte=y (ansiktets mitt, andel av huvudets höjd)
+grund(); kanin.updateMatrixWorld(true); kropp.skeleton.update();
+const ray = new THREE.Raycaster();
+const huvud0 = VARLD(BEN.Head), topp = VARLD(BEN.HeadTop_End);
+function traff(x, y, z0 = 5) { ray.set(new THREE.Vector3(x, y, z0), new THREE.Vector3(0, 0, -1)); return ray.intersectObject(kropp, false)[0]; }
+const HB = (() => { const yc = huvud0.y + 0.55 * (topp.y - huvud0.y); ray.set(new THREE.Vector3(5, yc, huvud0.z), new THREE.Vector3(-1, 0, 0)); const a = ray.intersectObject(kropp, false)[0];
+  return a ? Math.abs(a.point.x - huvud0.x) : 0.5 * (topp.y - huvud0.y); })();
+const [OX, OY] = (q.get('ogon') || '0.36,0.12').split(',').map(Number);
+const FY = huvud0.y + +(q.get('ansikte') || 0.42) * (topp.y - huvud0.y);   // ansiktets mitt (nosen ligger lite under)
+const inv = new THREE.Matrix4().copy(BEN.Head.matrixWorld).invert();
+function fast(x, y) { const t = traff(huvud0.x + x * HB, FY + y * HB); if (!t) return null;
+  const n = t.face.normal.clone().transformDirection(kropp.matrixWorld).normalize();
+  return { p: t.point.clone().applyMatrix4(inv), n: n.transformDirection(inv) }; }
+const OGON = [fast(-OX, OY), fast(OX, OY)], NOS = fast(0, -0.16), KINDER = [fast(-0.58, -0.18), fast(0.58, -0.18)];
+window.ANSIKTE = { HB, OGON, NOS, KINDER };
+const varld = k => [k.p.clone().applyMatrix4(BEN.Head.matrixWorld), k.n.clone().transformDirection(BEN.Head.matrixWorld)];
+const mjukk = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+const proj = v => { const p = v.clone().project(kam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+const motKam = (p, n) => n.clone().normalize().dot(kam.position.clone().sub(p).normalize());
+function yta(p, n, rx, ry) {
+  n = n.clone().normalize(); const upp = Y.clone().applyQuaternion(BEN.Head.getWorldQuaternion(new THREE.Quaternion()));   // upp följer huvudet (lutning)
+  const u = upp.clone().cross(n).normalize(), v = n.clone().cross(u).normalize();
+  const c = proj(p), a = proj(p.clone().addScaledVector(u, rx)), b = proj(p.clone().addScaledVector(v, ry));
+  return { c, u: [a[0] - c[0], a[1] - c[1]], v: [b[0] - c[0], b[1] - c[1]] };
+}
+const pt = (y, x, z) => [y.c[0] + x * y.u[0] + z * y.v[0], y.c[1] + x * y.u[1] + z * y.v[1]];
+function ellips(y, x, z, sx, sz) { ctx.beginPath(); for (let i = 0; i <= 28; i++) { const a = i / 28 * 2 * Math.PI, p = pt(y, x + sx * Math.cos(a), z + sz * Math.sin(a)); i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.closePath(); }
+function linje(y, punkter) { ctx.beginPath(); punkter.forEach((p, i) => i ? ctx.lineTo(...pt(y, ...p)) : ctx.moveTo(...pt(y, ...p))); ctx.stroke(); }
+const OGA = { b: 0.13, h: 0.16, farg: '#2a1a1e' }, MUNF = '#7d4a4e';
+// munnen (Sanna 20/12: "add mouth"): Meshys skulpterade nos täckte den gamla munnen; nu börjar strecket under nosen och bågarna ligger lägre och bredare. ?mun=y flyttar den (andel av HB)
+const MUN_Y = q.has('mun') ? -Math.abs(+q.get('mun')) : -0.2;
+const UT = { glad: 0, forv: 0, ledsen: 0, somn: 0 };
+let blink = 0;
+const _mv = new THREE.Vector3();
+function morrhar() { if (!MORR_2D || !NOS) return;
+  const [p, n] = varld(NOS), tona = mjukk((motKam(p, n) + 0.05) / 0.3); if (tona < 0.02) return;
+  ctx.save(); ctx.globalAlpha = 0.85 * tona; ctx.strokeStyle = '#8a5a46'; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(1.2, W / 1280 * 1.5 * (NARA ? 1.8 : 1));
+  for (const [a, b, c] of STRAK) { const P = [a, b, c].map(i => { kropp.getVertexPosition(i, _mv); return proj(_mv.applyMatrix4(kropp.matrixWorld)); });
+    ctx.beginPath(); ctx.moveTo(...P[0]); ctx.quadraticCurveTo(2 * P[1][0] - (P[0][0] + P[2][0]) / 2, 2 * P[1][1] - (P[0][1] + P[2][1]) / 2, ...P[2]); ctx.stroke(); }
+  ctx.restore(); }
+function ansikte() {
+  ctx.clearRect(0, 0, W, H); morrhar();
+  // kinder
+  ctx.filter = `blur(${Math.max(1, W / 1920 * 4)}px)`;
+  for (const k of KINDER) { if (!k) continue; const [p, n] = varld(k), f = motKam(p, n); if (f < 0.1) continue; const y = yta(p, n, 0.17 * HB, 0.11 * HB);
+    ctx.fillStyle = `rgba(255,140,150,${0.4 * mjukk((f - 0.1) / 0.25)})`; ellips(y, 0, 0, 1, 1); ctx.fill(); }
+  ctx.filter = 'none';
+  // ögonen
+  for (const k of OGON) { if (!k) continue; const [p, n] = varld(k), f = motKam(p, n), s = 1 + 0.25 * UT.forv, y = yta(p, n, OGA.b * HB * s, OGA.h * HB * s);
+    const tona = mjukk((f - 0.05) / 0.25); if (tona < 0.02) continue; ctx.globalAlpha = tona;
+    if (UT.glad > 0.5) {   // stängt glatt öga: en båge uppåt
+      ctx.strokeStyle = OGA.farg; ctx.lineWidth = Math.max(2, Math.hypot(...y.v) * 0.32); ctx.lineCap = 'round';
+      const P = a => [Math.cos(a), Math.sin(a) * 0.75 - 0.2]; linje(y, Array.from({ length: 20 }, (_, i) => P((0.12 + 0.76 * i / 19) * Math.PI)));
+      ctx.globalAlpha = 1; continue; }
+    const hh = blink > 0.5 ? 0.07 : Math.min(1, 1 - 0.55 * UT.somn - 0.3 * UT.ledsen);
+    ctx.fillStyle = OGA.farg; ellips(y, 0, -(1 - hh), 1, hh); ctx.fill();
+    // glansen klipps till ögat och följer med när ögonlocket sänks (Sanna 20/12: glansen hamnade utanför det svarta i ledsen och sömnig)
+    if (hh > 0.3) { ctx.save(); ellips(y, 0, -(1 - hh), 1, hh); ctx.clip(); ctx.fillStyle = '#fff';
+      ellips(y, 0.3, 1.38 * hh - 1, 0.33, 0.28 * Math.min(1, hh * 1.2)); ctx.fill(); ctx.globalAlpha = tona * 0.8; ellips(y, -0.32, -(1 - hh) - 0.42 * hh, 0.13, 0.11 * hh); ctx.fill(); ctx.restore(); }
+    ctx.globalAlpha = 1; }
+  // nosen och munnen ("w" under nosen), i nosens yta, mått i HB
+  if (NOS) { const [p, n] = varld(NOS), f = motKam(p, n), tona = mjukk((f + 0.05) / 0.3);
+    if (tona > 0.02) { ctx.globalAlpha = tona; const y = yta(p, n, HB, HB);
+      if (q.has('nos')) { ctx.fillStyle = '#e98f97'; ctx.beginPath(); [[-0.075, 0.03], [0.075, 0.03], [0, -0.045]].forEach((a, i) => i ? ctx.lineTo(...pt(y, ...a)) : ctx.moveTo(...pt(y, ...a))); ctx.closePath();
+      ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, Math.hypot(...y.v) * 0.035); ctx.strokeStyle = '#e98f97'; ctx.stroke(); ctx.fill(); }   // kanin 3 har nosen i modellen; ?nos ritar 2D-nosen också
+      ctx.strokeStyle = MUNF; ctx.lineWidth = Math.max(2.2, Math.hypot(...y.v) * 0.032); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      if (UT.forv > 0.5) { const r0 = 0.07 * Math.min(1, (UT.forv - 0.5) * 4); ctx.fillStyle = MUNF; ellips(y, 0, MUN_Y - 0.06, r0 * 0.85, r0); ctx.fill(); }
+      else { const k = (1 + 0.6 * UT.glad) * (1 - 2 * UT.ledsen), b = 0.06 * k;   // båge: k < 0 vänder munnen
+        linje(y, [[0, -0.1], [0, MUN_Y]]);
+        for (const s of [-1, 1]) linje(y, Array.from({ length: 14 }, (_, i) => { const u = i / 13; return [s * 0.16 * u, MUN_Y - 1.2 * b * Math.sin(Math.PI * u) + 0.025 * u]; })); } }
+    ctx.globalAlpha = 1; }
+}
+
+// inre linjer (Sanna 20/12: "make sure the arms dont blend with body, might need outlines"): en djupbild av bara kaninen (lager 1),
+// och en linje i konturens färg där en del ligger framför en annan, som armen framför kroppen eller hakan framför halsen. Ytterkonturen är skalet som förut. ?linje=0 stänger av.
+const DJUPMAL = new THREE.WebGLRenderTarget(W, H, { depthTexture: new THREE.DepthTexture(W, H), depthBuffer: true });
+// varje hörn får sin kroppsdel (huvud, bål, armar, ben, svans) efter benet som väger mest; en kopia av kroppen i lager 1 ritar delens nummer
+// och djupet. Linjen läggs bara där en del ligger framför en ANNAN del, så Meshys små bulor på samma del inte ger kritstreck
+{ const DEL = n => /Head|headfront|ora/.test(n) ? 1 : /LeftArm|LeftForeArm|LeftHand/.test(n) ? 3 : /RightArm|RightForeArm|RightHand/.test(n) ? 4 : /Left(UpLeg|Leg|Foot|Toe)/.test(n) ? 5 : /Right(UpLeg|Leg|Foot|Toe)/.test(n) ? 6 : /svans/.test(n) ? 7 : 2;
+  const g = kropp.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, f = new Float32Array(si.count * 3);
+  for (let i = 0; i < si.count; i++) { let b = 0; for (let k = 1; k < 4; k++) if (sw.getComponent(i, k) > sw.getComponent(i, b)) b = k; f[3 * i] = DEL(kropp.skeleton.bones[si.getComponent(i, b)].name) / 10; }
+  const gi = new THREE.BufferGeometry(); for (const a of ['position', 'normal', 'skinIndex', 'skinWeight']) gi.setAttribute(a, g.attributes[a]); gi.setIndex(g.index); gi.setAttribute('color', new THREE.BufferAttribute(f, 3));
+  gi.setAttribute('uv', g.attributes.uv);
+  const idMat = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, map: ID_KARTA || null });
+  // materialet ur ID_KARTA i g, så tröjans och kragens kanter kan få en ren linje även där djupet knappt skiljer
+  if (ID_KARTA) idMat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', 'diffuseColor = vec4(vColor.r, texture2D(map, vMapUv).r, 0.0, 1.0);'); };
+  const idKropp = new THREE.SkinnedMesh(gi, idMat); idKropp.bind(kropp.skeleton, kropp.bindMatrix); idKropp.layers.set(1); idKropp.frustumCulled = false; kropp.add(idKropp);
+  if (trojaGeo) { const tg = new THREE.BufferGeometry(); for (const a of ['position', 'skinIndex', 'skinWeight', 'uv']) tg.setAttribute(a, trojaGeo.attributes[a]); tg.setIndex(trojaGeo.index);
+    const tm = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.8, 0, 0), alphaMap: null, fog: false, alphaTest: 0.5 }); tm.map = null;
+    tm.onBeforeCompile = s2 => { s2.uniforms.tTroja = { value: new THREE.CanvasTexture(TROJA) }; s2.uniforms.tTroja.value.flipY = false;
+      s2.vertexShader = s2.vertexShader.replace('void main() {', 'varying vec2 vT;\nvoid main() { vT = uv;'); s2.fragmentShader = s2.fragmentShader.replace('void main() {', 'uniform sampler2D tTroja; varying vec2 vT;\nvoid main() { if (texture2D(tTroja, vT).a < 0.5) discard;'); };
+    const idT = new THREE.SkinnedMesh(tg, tm); idT.bind(kropp.skeleton, kropp.bindMatrix); idT.layers.set(1); idT.frustumCulled = false; kropp.add(idT); } }
+DJUPMAL.texture.minFilter = DJUPMAL.texture.magFilter = THREE.NearestFilter;
+const linjeScen = new THREE.Scene(), linjeKam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+linjeScen.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false,
+  uniforms: { tD: { value: DJUPMAL.depthTexture }, tId: { value: DJUPMAL.texture }, px: { value: new THREE.Vector2(1 / W, 1 / H).multiplyScalar(KONTUR_PX * 0.8) }, bp: { value: new THREE.Vector2(1 / W, 1 / H) }, near: { value: kam.near }, far: { value: kam.far }, col: { value: KONTUR }, grans: { value: 0.004 } },
+  vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+  // putsade linjer (Sanna 20/12: "polish outlines overall"): varje bildpunkt prövas i 4 delpunkter och medelvärdet blir täckningen, så linjerna
+  // blir släta i stället för trappiga; tröjans och kragens kanter (materialet i g) får en jämn linje där ytan fortsätter, i stället för streck
+  // som kom och gick med djupet (fållen var bara 5 mm)
+  fragmentShader: `uniform sampler2D tD, tId; uniform vec2 px, bp; uniform float near, far, grans; uniform vec3 col; varying vec2 vUv;
+    float lin(vec2 uv) { float z = texture2D(tD, uv).x; if (z >= 1.0) return -1.0; float n = z * 2.0 - 1.0; return 2.0 * near * far / (far + near - n * (far - near)); }
+    float kladd(float s) { return float(s > 1.5 && s < 3.5); }   // 2 tröja, 3 krage
+    float kant(vec2 c) { float d0 = lin(c); if (d0 < 0.0) return 0.0; vec2 t0 = texture2D(tId, c).rg; float s0 = floor(t0.g * 255.0 / 32.0), m = 0.0, mt = 0.0;
+      for (int i = 0; i < 16; i++) { float a = float(i) * 0.3927; for (int j = 1; j <= 2; j++) { vec2 uv = c + vec2(cos(a), sin(a)) * px * float(j) * 0.5;
+        float dn = lin(uv); if (dn < 0.0) continue; vec2 tn = texture2D(tId, uv).rg;
+        if (abs(tn.r - t0.r) > 0.05) m = max(m, dn - d0);
+        float sn = floor(tn.g * 255.0 / 32.0);
+        if (j == 1 && sn != s0 && max(kladd(s0), kladd(sn)) > 0.5 && abs(dn - d0) < 0.02 && min(t0.r, tn.r) > 0.15) mt = 1.0; } }
+      return max(smoothstep(grans, grans * 2.5, m), 0.85 * mt); }
+    void main() { float al = 0.25 * (kant(vUv + bp * vec2(-0.25, -0.25)) + kant(vUv + bp * vec2(0.25, -0.25)) + kant(vUv + bp * vec2(-0.25, 0.25)) + kant(vUv + bp * vec2(0.25, 0.25)));
+      if (al < 0.01) discard; gl_FragColor = vec4(col, al);
+      #include <colorspace_fragment>
+    }` })));
+const LINJER = q.get('linje') !== '0';
+function inreLinjer() { if (!LINJER) return;
+  if (q.has('idbild')) { const bg = scen.background; scen.background = null; kam.layers.set(1); r.render(scen, kam); kam.layers.set(0); scen.background = bg; return; }   // felsökning: delen i rött, materialet i grönt
+  const bg = scen.background; scen.background = null; kam.layers.set(1); r.setRenderTarget(DJUPMAL); r.clear(); r.render(scen, kam);
+  r.setRenderTarget(null); kam.layers.set(0); scen.background = bg; r.autoClear = false; r.render(linjeScen, linjeKam); r.autoClear = true; }
+
+// riggtestet: [start, slut, namn, (u 0…1 → posen)], i grader
+const ut1 = u => Math.sin(Math.PI * u), sv = u => Math.sin(2 * Math.PI * u), plat = u => mjukk(u / 0.2) * mjukk((1 - u) / 0.2);
+const HUVUD = (x, y, z = 0) => { for (const [n, a] of [['Neck', 0.4], ['Head', 0.6]]) { vridV(n, Y, a * y * RG); vridV(n, X, a * x * RG); vridV(n, Z, a * z * RG); } };
+const ARMUPP = (s, v) => vridV(s + 'Arm', Z, -ARM[s] * v * RG);   // från nere längs sidan uppåt
+const BENLYFT = (s, u) => { const k = ut1(u); vridV(s + 'UpLeg', X, KNA[s] * 65 * RG * k); vridV(s + 'Leg', X, -KNA[s] * 85 * RG * k); };
+let LYFT_Y = 0; const GANG = { x: 0, z: 0, rot: 0 };   // gå runt: läge och vridning
+const ES = 8.6;   // två nya öronrörelser (vika, flaxa) före gången   // öron och svans efter benen
+const RIGG = [
+  [0.5, 3.0, 'titta vänster och höger', u => HUVUD(0, 60 * sv(u))],
+  [3.0, 5.0, 'nicka upp och ned', u => HUVUD(25 * sv(u), 0)],
+  [5.0, 6.6, 'luta huvudet', u => HUVUD(0, 0, 22 * sv(u))],
+  [6.6, 9.0, 'vinka', u => { const k = plat(u); ARMUPP('Right', 105 * k); vridV('RightForeArm', Z, -ARM.Right * (24 + 16 * Math.sin(6 * Math.PI * u)) * RG * k); HUVUD(0, 10 * k, 8 * k); }],
+  [9.0, 10.6, 'båda armarna upp', u => { const k = ut1(u); ARMUPP('Left', 118 * k); ARMUPP('Right', 118 * k); }],
+  [10.6, 11.6, 'vänster ben', u => BENLYFT('Left', u)],
+  [11.6, 12.6, 'höger ben', u => BENLYFT('Right', u)],
+  [12.8, 14.6, 'öronen vrids och viftar', u => { oron('V', 0, 0, 30 * sv(u)); oron('H', 0, 0, -30 * sv(u)); }],
+  [14.6, 16.0, 'öronen bakåt och fram', u => { for (const s of ['V', 'H']) oron(s, 40 * sv(u), 0, 0, 22 * sv(u - 0.08)); }],   // spetsen släpar efter
+  [16.0, 17.0, 'öronen hänger', u => { for (const s of ['V', 'H']) oron(s, 10 * ut1(u), 20 * ut1(u), 0, 0, 35 * ut1(u)); }],
+  [17.0, 18.4, 'ena örat viks', u => { const k = plat(u); oron('V', 0, 4 * k, 0, 55 * k, 10 * k); oron('H', -6 * k, 0); HUVUD(0, 0, 8 * k); }],
+  [18.4, 19.6, 'öronen flaxar', u => { for (const [s, f] of [['V', 0], ['H', 0.6]]) oron(s, 0, 15 * plat(u) * Math.sin(4 * Math.PI * u + f), 0, 0, 25 * plat(u) * Math.sin(4 * Math.PI * u + f - 0.9)); }],
+  [19.6, 20.6, 'svansen upp', u => svans(35 * ut1(u), 0, 0, 20 * ut1(u))],
+  [20.6, 21.2, 'svansen ned', u => svans(-25 * ut1(u), 0)],
+  [12.8 + ES, 17.0 + ES, 'gå', u => { klippPa(GA, (u * 4.2), plat(u)); svans(5 * plat(u), 12 * plat(u), 2 * Math.PI * u * 4.2 / GA.getClip().duration * 1); }],
+  [17.2 + ES, 20.4 + ES, 'springa', u => { klippPa(SP, (u * 3.2), plat(u)); svans(20 * plat(u), 16 * plat(u), 2 * Math.PI * u * 3.2 / SP.getClip().duration, 15 * plat(u)); for (const s of ['V', 'H']) oron(s, 18 * plat(u), 0, 0, plat(u) * (25 + 8 * Math.sin(2 * Math.PI * u * 3.2 / SP.getClip().duration * 2))); }],
+  [20.6 + ES, 22.0 + ES, 'hoppa', u => {
+    const huk = u < 0.25 ? mjukk(u / 0.25) : u < 0.35 ? 1 - mjukk((u - 0.25) / 0.1) : u > 0.82 ? Math.sin(Math.PI * (u - 0.82) / 0.18) : 0;
+    const luft = u > 0.3 && u < 0.85 ? Math.sin(Math.PI * (u - 0.3) / 0.55) : 0;
+    LYFT_Y = 0.25 * h * luft;
+    for (const s of ['Left', 'Right']) { vridV(s + 'UpLeg', X, KNA[s] * 35 * RG * huk); vridV(s + 'Leg', X, -KNA[s] * 60 * RG * huk); vridV(s + 'Foot', X, KNA[s] * 25 * RG * huk); ARMUPP(s, 30 * luft); }
+    vridV('Spine', X, KNA.Left * 10 * RG * huk); HUVUD(-12 * luft, 0); svans(25 * luft - 10 * huk, 0, 0, 15 * luft); const studs = u > 0.82 ? Math.sin(Math.PI * (u - 0.82) / 0.09) * (1 - (u - 0.82) / 0.18) : 0;
+    for (const s of ['V', 'H']) oron(s, 25 * luft, 0, 0, 30 * luft - 30 * studs); }],
+  [22.2 + ES, 23.6 + ES, 'glad', u => { UT.glad = plat(u); HUVUD(-8 * plat(u), 0, 8 * sv(u) * plat(u)); for (const s of ['V', 'H']) oron(s, 0, 0, 0, 12 * plat(u) * Math.sin(4 * Math.PI * u - 0.8)); svans(20 * plat(u), 14 * plat(u), 4 * Math.PI * u); }],
+  [23.8 + ES, 25.2 + ES, 'förvånad', u => { UT.forv = plat(u); HUVUD(-10 * plat(u), 0); svans(30 * plat(u), 0); for (const s of ['V', 'H']) oron(s, -12 * plat(u), 0); }],
+  [25.4 + ES, 26.8 + ES, 'ledsen', u => { UT.ledsen = plat(u); HUVUD(12 * plat(u), 0); svans(-25 * plat(u), 0); for (const s of ['V', 'H']) oron(s, 30 * plat(u), 15 * plat(u), 0, 10 * plat(u), 35 * plat(u)); }],
+  // gå runt (Sanna 20/12: "add to rig a walk around"): ett varv medsols i en cirkel med radie 0,5 m, gången ur Meshys klipp,
+  // kroppen vänd längs vägen; den vänder sig mot kameran i början och slutet
+  [29.0 + ES, 36.0 + ES, 'gå runt', u => { const k = plat(u), th = 2 * Math.PI * mjukk(u), R = 0.5;
+    klippPa(GA, u * 7.0, k); svans(5 * k, 12 * k, 2 * Math.PI * u * 7.0 / GA.getClip().duration);
+    for (const s of ['V', 'H']) oron(s, 8 * k, 0, 0, k * (10 + 5 * Math.sin(2 * Math.PI * u * 7.0 / GA.getClip().duration * 2)));
+    GANG.x = R * Math.sin(th); GANG.z = R * (Math.cos(th) - 1);
+    const rikt = Math.atan2(Math.cos(th), -Math.sin(th)); GANG.rot = rikt * Math.min(1, u / 0.08, (1 - u) / 0.08) ** 0.5; }],
+  [27.0 + ES, 28.6 + ES, 'sömnig', u => { UT.somn = plat(u); HUVUD(6 * plat(u), 0, -12 * plat(u)); svans(-10 * plat(u), 0); for (const s of ['V', 'H']) oron(s, 8 * plat(u), 12 * plat(u), 0, 0, 30 * plat(u)); }],
+];
+// kraftig oljepastell över hela bilden (Sanna 20/12: "add heavy crayon oil pastel texture so animation looks more imperfect").
+// 3D-bilden och ansiktslagret läggs ihop i en tredje duk med en skuggare: pappret syns i tandningen där pastellen inte fäster,
+// dragen går åt olika håll i olika fält, färgen varierar i dragen och kanterna darrar (2,5 px som line boil i format/regler). Allt byts 6 gånger/s,
+// som om varje teckning ritats om, men pappret ligger still. ?pastell=0 stänger av, ?pastell=0.5 svagare.
+const PASTELL = q.has('pastell') ? +q.get('pastell') : 0;   // filtret över hela bilden är av: pastellen ligger i varje lager (lagerPastell), collage har inget filter
+const pastell = (() => { if (!PASTELL) return () => {};
+  const ut = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); ut.setSize(W, H); ut.setPixelRatio(1); document.body.append(ut.domElement);
+  r.domElement.style.visibility = lager2d.style.visibility = 'hidden';
+  const t3 = new THREE.CanvasTexture(r.domElement), t2 = new THREE.CanvasTexture(lager2d);
+  for (const t of [t3, t2]) { t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; }
+  const mat = new THREE.ShaderMaterial({ uniforms: { t3: { value: t3 }, t2: { value: t2 }, res: { value: new THREE.Vector2(W, H) }, steg: { value: 0 }, styrka: { value: PASTELL }, skala: { value: H / 720 } },
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `uniform sampler2D t3, t2; uniform vec2 res; uniform float steg, styrka, skala; varying vec2 vUv;
+      float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+      float fbm(vec2 p) { return 0.55 * vn(p) + 0.3 * vn(p * 2.1 + 7.3) + 0.15 * vn(p * 4.3 + 1.7); }
+      vec4 hamta(vec2 uv) { vec4 a = texture2D(t3, uv), b = texture2D(t2, uv); return vec4(mix(a.rgb, b.rgb, b.a), 1.0); }
+      void main() {
+        vec2 px = vUv * res / skala, o = vec2(h(vec2(steg, 1.3)), h(vec2(steg, 7.9))) * 500.0;
+        // darrande kanter: 0,9 px, ny form 6 gånger/s
+        vec2 d = (vec2(vn(px / 70.0 + o), vn(px / 70.0 + o + 41.0)) - 0.5) * 2.0 * 0.9;   // mindre line boil, långa mjuka vågor (Sanna 20/12: "less line boil", "make lines more smooth")
+        vec3 c = hamta(vUv + d * skala / res).rgb;
+        // dragens riktning ändras i fält om ca 90 px; dragen är långa smala band med lite slump i varje teckning
+        float a = vn(px / 90.0 + 3.1) * 6.2832; vec2 rp = mat2(cos(a), -sin(a), sin(a), cos(a)) * px;   // texturen står still (Sanna 20/12: "and texture not moving")
+        float drag = fbm(vec2(rp.x / 55.0, rp.y / 4.0)), drag2 = vn(vec2(rp.x / 16.0, rp.y / 1.8));
+        // pappret: fast tandning (ligger still) plus lite som byts
+        float tand = fbm(px / 3.2) * 0.6 + vn(px / 1.6) * 0.2 + vn(px / 2.2 + 5.0) * 0.2;
+        float tack = smoothstep(0.34, 0.56, tand * 0.55 + drag * 0.35 + drag2 * 0.2);
+        float lum = dot(c, vec3(0.3, 0.59, 0.11));
+        vec3 papper = mix(c, vec3(0.99, 0.96, 0.89), 0.55 + 0.25 * lum);   // där pastellen inte fäster: ljusare, mot pappret
+        vec3 farg = c * (1.0 + (drag - 0.5) * 0.22) + (drag2 - 0.5) * 0.05;   // färgen varierar i dragen
+        farg = mix(farg, farg * farg * 1.15, 0.25 * (1.0 - tack));            // vaxet lägger sig tjockt i kanten av dragen
+        vec3 ut = mix(papper, farg, mix(1.0, tack, 0.78 * styrka));
+        ut *= 1.0 - (vn(px / 1.2) - 0.5) * 0.08 * styrka;                // fint korn
+        gl_FragColor = vec4(clamp(ut, 0.0, 1.0), 1.0); }` });
+  const sc = new THREE.Scene(), cam = new THREE.Camera(); sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+  return t => { mat.uniforms.steg.value = Math.floor(t * 6); t3.needsUpdate = t2.needsUpdate = true; ut.render(sc, cam); };
+})();
+const LANGD = 36.4 + ES;
+window.DURATION = LANGD;
+window.seek = async tt => {
+  const t = tt % LANGD; grund(); LYFT_Y = 0; GANG.x = GANG.z = GANG.rot = 0; for (const k in UT) UT[k] = 0; let namn = '';
+  const aktiv = RIGG.find(([a, b]) => t >= a && t < b), egenSvans = aktiv && /svans|gå|springa|hoppa|glad|förvånad|ledsen|sömnig/.test(aktiv[2]), egnaOron = aktiv && /öron|örat/.test(aktiv[2]);
+  if (!egenSvans) svansLiv(t);   // svansens svaj och öronens ryck när inget annat styr dem
+  if (!egnaOron) oronLiv(t);
+  for (const [a, b, n, f] of RIGG) if (t >= a && t < b) { f((t - a) / (b - a)); namn = n; }
+  blink = [1.6, 12.7, 28.8 + ES].some(b => t > b && t < b + 0.14) ? 1 : 0; window.RIGG_NU = namn;
+  hel.position.set(GANG.x, 0, GANG.z); hel.rotation.y = GANG.rot; hel.updateMatrixWorld(true); SKUGGA.position.x = GANG.x; SKUGGA.position.z = GANG.z; SKUGGA.rotation.z = GANG.rot;
+  hel.position.y = -lagstaSula() + LYFT_Y; hel.updateMatrixWorld(true);
+  sol.target.position.copy(hel.position); sol.target.updateMatrixWorld();
+  r.render(scen, kam); inreLinjer(); ansikte();
+  if (q.has('text')) { ctx.font = `${Math.round(H * 0.045)}px sans-serif`; ctx.fillStyle = '#7d4a4e'; ctx.fillText(namn, W * 0.04, H * 0.09); }
+  pastell(t);
+};
+// ?diag: hörnen i bindrummet och trianglarna, för kanin3-ben.py (node kanin3-diag.mjs)
+if (q.has('diag')) { const pos = kropp.geometry.attributes.position, v = new THREE.Vector3(), V = [];
+  for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(kropp.bindMatrix); V.push([+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]); }
+  window.DIAG = { V, index: Array.from(kropp.geometry.index.array) }; }
+window.ready = Promise.resolve();
+addEventListener('hashchange', () => window.seek(+location.hash.slice(1)));   // #12.5 hoppar dit utan att ladda om
+if (q.has('t')) window.seek(+q.get('t'));
+else { const t0 = performance.now(); const loop = () => { window.seek((performance.now() - t0) / 1000); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>
