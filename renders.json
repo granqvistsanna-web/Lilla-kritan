@@ -1,14 +1,6 @@
 {
- "at": 1797750182,
+ "at": 1797750184,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797750057,
-   "start": 1797750057,
-   "slut": 1797750059,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797750180,
-   "start": 1797750180
+   "start": 1797750180,
+   "slut": 1797750182,
+   "kod": 1
   }
  ]
 }
