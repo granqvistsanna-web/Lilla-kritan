@@ -1,14 +1,6 @@
 {
- "at": 1797761226,
+ "at": 1797761232,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797760930,
-   "start": 1797760930,
-   "slut": 1797760932,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-3/bygg.mjs",
    "vad": "kort bit",
    "koad": 1797761224,
-   "start": 1797761224
+   "start": 1797761224,
+   "slut": 1797761232,
+   "kod": 0
   }
  ]
 }
