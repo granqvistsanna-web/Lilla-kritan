@@ -56,29 +56,32 @@ pub struct Fig {
     fransar: bool,
     /// näsborrarna isär (halva avståndet, och lyft)
     nos_isar: Option<(f32, f32)>,
+    /// egna varianter av uttryck i tabellen (syskonen: nojd → nojd-mjuk)
+    byt: &'static [(&'static str, &'static str)],
 }
 
 pub const FIGURER: [Fig; 4] = [
     Fig { namn: "hjalte", glb: include_bytes!("../../dino3-rigg.glb"), ansikte: include_str!("../../ansikte.json"), tex: Some(include_bytes!("../../fframes/media/dino-tex-krita.png")),
         kontur: 0xB23A62, hals: &[("neck1", 0.4), ("head", 0.6)], mun_ben: None, ogon_storlek: 1.0, mun_storlek: 0.46,
-        mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", fara: "#C2456A", linje: "#4A2232", bage: 0.19, skugga: ("#D46389", 0.45), fransar: false, nos_isar: Some((0.03, 0.)) },
+        mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", fara: "#C2456A", linje: "#4A2232", bage: 0.19, skugga: ("#D46389", 0.45), fransar: false, nos_isar: Some((0.03, 0.)), byt: &[] },
     Fig { namn: "mamma", glb: include_bytes!("../../../da1-mamma/mamma3-lila-rigg.glb"), ansikte: include_str!("../../mat-i-tradet/mamma-ansikte.json"), tex: None,
         kontur: 0x5E3A86, hals: &[("neck_01", 0.25), ("neck_02", 0.22), ("neck1", 0.2), ("neck2", 0.18), ("neck_05", 0.15), ("head", 0.)], mun_ben: None,
         ogon_storlek: 0.8, mun_storlek: 1.0,
-        mun_farg: "#4A2660", kind_farg: "#F07BB0", tunga: "#C25A8E", fara: "#9A4078", linje: "#3A2148", bage: 0.26, skugga: ("#895BAE", 0.45), fransar: true, nos_isar: Some((0.02, 0.004)) },
+        mun_farg: "#4A2660", kind_farg: "#F07BB0", tunga: "#C25A8E", fara: "#9A4078", linje: "#3A2148", bage: 0.26, skugga: ("#895BAE", 0.45), fransar: true, nos_isar: Some((0.02, 0.004)), byt: &[] },
     Fig { namn: "bla", glb: include_bytes!("../../../da1-syskon-bla/syskon-bla3-rigg.glb"), ansikte: include_str!("../../../da1-syskon-bla/ansikte.json"), tex: None,
         kontur: 0x2A6F74, hals: &[("neck_01", 0.2), ("neck1", 0.35), ("neck2", 0.45)], mun_ben: Some("neck2"), ogon_storlek: 0.8, mun_storlek: 0.75,
-        mun_farg: "#1F3A40", kind_farg: "rgba(240,130,150,0.45)", tunga: "#E07A8E", fara: "#B85068", linje: "#1F3A40", bage: 0.19, skugga: ("#58aeab", 0.45), fransar: false, nos_isar: None },
+        mun_farg: "#1F3A40", kind_farg: "rgba(255,100,150,0.78)", tunga: "#E07A8E", fara: "#B85068", linje: "#1F3A40", bage: 0.19, skugga: ("#58aeab", 0.45), fransar: false, nos_isar: None, byt: &[("nojd", "nojd-mjuk")] },
     Fig { namn: "gul", glb: include_bytes!("../../../da1-syskon-gul/syskon-gul3-rigg.glb"), ansikte: include_str!("../../../da1-syskon-gul/ansikte.json"), tex: None,
         kontur: 0xB5651D, hals: &[("neck_01", 0.4), ("neck1", 0.6)], mun_ben: Some("neck1"), ogon_storlek: 0.85, mun_storlek: 0.75,
-        mun_farg: "#5A2E1A", kind_farg: "rgba(245,120,80,0.5)", tunga: "#D9734E", fara: "#A8502E", linje: "#5A2E1A", bage: 0.19, skugga: ("#fab42a", 0.5), fransar: false, nos_isar: None },
+        mun_farg: "#5A2E1A", kind_farg: "rgba(245,120,80,0.5)", tunga: "#D9734E", fara: "#A8502E", linje: "#5A2E1A", bage: 0.19, skugga: ("#fab42a", 0.5), fransar: false, nos_isar: None, byt: &[("nojd", "nojd-mjuk")] },
 ];
 const SVANS: [&str; 8] = ["tail_01", "tail1", "tail2", "tail3", "tail4", "tail_04", "tail_05", "tail_06"];
 fn figur() -> &'static Fig { let n = std::env::var("UTTR_FIGUR").unwrap_or_default(); FIGURER.iter().find(|f| f.namn == n).unwrap_or(&FIGURER[0]) }
 
 fn lista() -> Vec<&'static str> {
+    let byt = |n: &str| -> String { figur().byt.iter().find(|b| b.0 == n).map_or(n, |b| b.1).to_string() };
     match std::env::var("UTTR_LISTA") {
-        Ok(s) => s.split(',').filter_map(|n| uttryck::UTTRYCK.iter().find(|u| u.0 == n.trim()).map(|u| u.0)).collect(),
+        Ok(s) => s.split(',').filter_map(|n| { let n = byt(n.trim()); uttryck::UTTRYCK.iter().find(|u| u.0 == n).map(|u| u.0) }).collect(),
         Err(_) => uttryck::UTTRYCK.iter().map(|u| u.0).collect(),
     }
 }

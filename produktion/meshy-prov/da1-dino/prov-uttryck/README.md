@@ -25,6 +25,9 @@ UTTR_FIGUR=bla python3 ark.py lugn,glad,ledsen --ut stills/ark-bla.jpg
 - **Huvudet:** vridning och lutning fördelas på figurens halsben med andelarna i `hals`, nicken jämnt på alla. Mammans långa hals har sex ben. Halsen lyfts i första benet och tas emot i sista.
 - **Mamman:** har fransar (tre på det öppna ögat och två på den glada bågen), tjockare bågar och tidigare toning av det bortre ögat, som i Mat i trädet. Fransarna döljs när locket är nere, alltså i nöjd och mysblund.
 - **Syskonen:** munnen är exporterad i ett halsbens rum (`mun_ben`) och räknas om till huvudets.
+- **Halvlocken i nöjd och ledsen är godkända** (Sanna 20/12: *"half-closed lids are ok for nöjd and ledsen"*). Det är ett ritat lock med en linje, inte två ögonbilder som blandas.
+- **Det blå syskonets kinder** är varmare rosa, `rgba(255,100,150,0.78)` (förut `rgba(240,130,150,0.45)`, som blev grå på den turkosa huden). Sanna: *"make the blue sibling's cheeks warmer pink"*.
+- **Syskonens nöjd** är `nojd-mjuk` (Sanna: *"tone down nöjd on the siblings so it doesn't look sly"*). På de större ögonen läste det tunga halvlocket med det sneda leendet som slugt. `nojd-mjuk` har ett lätt lock (0,14 i stället för 0,42) som ligger nästan rakt, aldrig sjunker inåt, ett runt och jämnt leende (le 1,35, sned 0,1), kinden lyfter lite och blicken går lite uppåt. Figurens `byt` i `FIGURER` byter namnet. Hjältens och mammans nöjd är oförändrade. Före och efter: `stills/fore-efter-bla.jpg` och `fore-efter-gul.jpg`.
 - **Kameran:** avståndet skalas efter huvudets storlek (ansikte.json `skala`).
 - **Arken** heter `stills/ark-mamma.jpg`, `ark-bla.jpg` och `ark-gul.jpg`. Klippet `stills/familjen-uttryck.mp4` (72 s) visar mamman, det blå syskonet och det gula, tio uttryck var.
 

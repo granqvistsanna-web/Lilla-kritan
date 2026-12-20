@@ -99,12 +99,14 @@ Provet och tabellen ligger i `meshy-prov/da1-dino/prov-uttryck/` (`src/uttryck.r
 
 - **Uttrycken ska agera, inte bara bytas** (Sanna: *"personality and charming and anticipation and drama"*). Ansiktet leder, huvud och hals följer 0,08 s senare med en liten ansats och översväng (back-ease ca 8 %); ögonen flyttas först (0,12–0,15 s), huvudet efter. Frysningar och dubbeltagningar går på 0,1–0,15 s utan blink, sedan håll minst 1 s.
 - **Glada bågar, blundande och knipta ögon blandas aldrig** med öppna ögon: de byter mitt i en blinkning.
-- **Ritade lock är tillåtna** (Sanna 20/12: *"Ja, behåll locken"*): ett övre lock som klipper ögonovalen med en linje längs kanten (nöjd, ledsen med lutande lock). Det är en hållen form, inte en halv blandning av två ögon, så ingen mörk skugga.
+- **Ritade lock är tillåtna** (Sanna 20/12: *"Ja, behåll locken"*, *"half-closed lids are ok for nöjd and ledsen"*): ett övre lock som klipper ögonovalen med en linje längs kanten (nöjd, ledsen med lutande lock). Det är en hållen form, inte en halv blandning av två ögon, så ingen mörk skugga.
 - **Appeal:** i vila lite snett leende, huvudet lite på sned, blicken inte i mitten.
 - **Blick:** ovalen flyttas 0,24 × ögats höjd i bild, glansen hälften så mycket; mindre på det bortre, smala ögat.
 - **Bortre ögonbrynet** får en minsta bredd i bild (0,75 × ögats höjd) i stället för att tonas bort med det smala ögat (*"right eyebrow is often not visible"*).
 - **Näsborrarna rör sig** (*"maybe nostrils move too"*): vidgas i vädrandet, när figuren kämpar eller ropar, fladdrar före en nysning.
 - Ur Sannas referensark: kinder som trycker upp ögat i ett leende med öppna ögon, avslappnat blundande (båge nedåt), blinkning med ett öga, darrig mun (orolig), putmun och spetsad mun.
+- **Stora ögon tål mindre lock:** på syskonens större ögon läste nöjd (tungt halvlock och snett leende) som slugt. Där blir locket lätt och nästan rakt, aldrig lutat inåt, och leendet runt och jämnt (`nojd-mjuk`).
+- **Kinder på kall hud** (turkos, blå, grön) behöver en varm rosa med mer mättnad och täckning, annars blir de grå (det blå syskonet: `rgba(255,100,150,0.78)`).
 - Hjältens hals och huvud hålls inom riggtestets vinklar (`prov-rigg/README.md`); bröstet högst ±5 %.
 
 ### Laga Meshys benrigg först

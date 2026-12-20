@@ -128,6 +128,9 @@ pub const UTTRYCK: &[(&str, Uttryck, f64)] = &[
     // ur Sannas referenser 20/12 (principer, inte teckningarna): lock, kinder som trycker upp ögat, blundande, blinkning, putmun
     ("lycklig", ut!(kindlyft: 0.42, mun: 0.75, le: 1.1, sned: 0.2, blick: [0.1, 0.45], nick: -0.12, luta: 0.12, kind: 0.55, svans: 0.25, svans_takt: 2.0), 1.0),
     ("nojd", ut!(lock: 0.42, lock_lut: -0.1, mun: 0.05, sned: 0.7, le: 1.0, blick: [0.55, 0.05], luta: 0.16, nick: -0.06, kind: 0.35, svans: 0.1, svans_takt: 1.), 1.2),
+    // syskonens nöjd (Sanna 20/12: "tone down nöjd on the siblings so it doesn't look sly"): på de större ögonen läste halvlocket
+    // och det sneda leendet som slugt. Lätt lock som sjunker lite mot yttre hörnet (aldrig inåt), runt jämnt leende, kinden lyfter
+    ("nojd-mjuk", ut!(lock: 0.14, lock_lut: 0.08, kindlyft: 0.22, mun: 0.05, sned: 0.1, le: 1.35, blick: [0.2, 0.2], luta: 0.12, nick: -0.06, kind: 0.45, svans: 0.1, svans_takt: 1.), 1.2),
     ("mysblund", ut!(blund: 1., mun: 0.05, le: 1.1, sned: 0.25, kind: 0.55, luta: 0.16, nick: -0.07, svans: 0.08, svans_takt: 0.8), 1.2),
     ("blinkar", ut!(ett_oga: 1., kindlyft: 0.3, mun: 0.3, le: 1.1, sned: 0.6, kind: 0.4, luta: 0.18, nick: -0.06, svans: 0.15, svans_takt: 1.6), 1.0),
     ("putar", ut!(puss: 1., lock: 0.2, bryn: 0.8, bryn_lut: -0.25, blick: [0.6, 0.], kind: 0.4, nick: 0.04, luta: -0.12, vrid: -0.15, svans: 0.0, svans_lyft: -0.1, tryck: 0.02), 1.2),
