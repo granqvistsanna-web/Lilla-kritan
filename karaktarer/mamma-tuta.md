@@ -1,5 +1,7 @@
 # Mamma (dinons mamma)
 
+**Internt namn:** Mo (Sanna 2026-12-20). Bara i filer och anteckningar, sägs aldrig i film, sång eller YouTube-text.
+
 **Art:** dinosaurie (parasaurolophus, vuxen), på fyra ben · **Favoritsak:** dinosaurie 🦕 · **Status:** ⏳ Egna lager i riggen 2026-12-19 (lila, på fyra ben, `lager2/figurer/mamma/`), i 101 utkast 2, väntar på Sannas granskning
 
 > Dinons mamma i **Kritans dinoäventyr** ([`format/kritans-dinoaventyr.md`](../format/kritans-dinoaventyr.md)). Syns i avsnitt 1 och 8, däremellan hörs bara hennes svar (ett långt, mörkt *tuuut*). Kallas alltid **mamma** i det som sägs, aldrig ett namn. *Tuta* i filnamnet kommer från hjälten [`dinon-tuta`](dinon-tuta.md).

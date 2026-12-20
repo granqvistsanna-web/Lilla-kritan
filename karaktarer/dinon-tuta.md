@@ -1,5 +1,7 @@
 # Dinon Tuta
 
+**Internt namn:** Tuta (Sanna 2026-12-20). Bara i filer och anteckningar, sägs aldrig i film, sång eller YouTube-text.
+
 **Art:** dinosaurie (parasaurolophus, unge) · **Favoritsak:** dinosaurie 🦕 · **Status:** ⏳ Riggad 2026-12-19 (rosa), gångprovet väntar på Sannas granskning
 
 > Hjälten i serien **Kritans dinoäventyr** ([`format/kritans-dinoaventyr.md`](../format/kritans-dinoaventyr.md)): en liten dinosaurie på två ben som kommit bort från mamma och syskonen och ska hitta hem. *Tuta* är bara filnamnet. I det som sägs heter figuren **dinon** (*lilla dinon* bredvid någon stor), aldrig ett namn.

@@ -1,5 +1,7 @@
 # Triceratopsen
 
+**Internt namn:** Trissa (Sanna 2026-12-20). Bara i filer och anteckningar, sägs aldrig i film, sång eller YouTube-text.
+
 **Art:** dinosaurie (triceratops), på fyra ben · **Favoritsak:** dinosaurie 🦕 · **Status:** ⏳ Dockarket valt (Sanna 2026-12-18: *"Tri 2"*), riggen klar, gången putsad (2026-12-19), väntar på godkännande
 
 > **Himmelsblå (Sanna 2026-12-19):** först rosa som hjälten (*"Behåll rosa"*), sedan bytt samma dag: *"change color of triceratopsens and reduce white rims"*, och Sanna valde himmelsblå. Delarna i `cut/` är omfärgade (rosa nyanser till blå, grädde och vitt orörda) och kanten gjordes om till 4 px med `verktyg/tunn_kant.py 4`. Kinderna är kvar i rosa (`kind_farg`). `hel.png` är byggd om med `hel.py`. `dockark.jpeg`, `original/` och `prov.jpg` är fortfarande rosa.

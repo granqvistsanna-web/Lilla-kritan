@@ -63,6 +63,23 @@ En gäst per avsnitt. Varje gäst har **en siluett som inte liknar någon annans
 | **Stegosaurusen** | en rad plattor över buskarna | plattor i två rader på ryggen | dela, skydd mot regnet |
 | **Flygödlan** (pteranodon) | en skugga på marken | en flygödla, inte en dinosaurie; gick på alla fyra på marken | visa vägen uppifrån |
 
+**Interna namn** (Sanna 2026-12-20): korta namn för filer, anteckningar och samtal om figurerna. De sägs aldrig i film, sång eller YouTube-text; där heter alla vad de är (*dinon*, *mamma*, *triceratopsen*).
+
+| Figur | Internt namn |
+|---|---|
+| Hjälten, dinon | **Tuta** |
+| Mamma | **Mo** |
+| Gula syskonet (runt, tjockt) | **Bo** |
+| Turkosa syskonet (långt, smalt) | **Li** |
+| Triceratopsen | **Trissa** |
+| Långhalsen | **Lisa** |
+| Sköldpaddan | **Sigge** |
+| Ankylosaurusen | **Anki** |
+| Stegosaurusen | **Stig** |
+| Flygödlan | **Flisa** |
+
+Filnamnen byts inte (skripten läser dem); nya figurfiler får namnet i filnamnet, t.ex. `skoldpaddan-sigge.md`.
+
 Alla görs efter receptet för djur på fyra ben (`verktyg/djur_rund.py`, `fyrben.rs`): ett dockark i Flow med klotkropp och huvud, ben och ansikte i kod. Långhalsen är för stor för bild och görs som 099:s mamma: fot och huvud som egna bilder. Gästerna är ungefär 1,2–1,5 gånger dinons höjd, runda och mjuka, med samma ansikte i kod som alla figurer.
 
 **Sant, men inte samtidigt:** stegosaurusen och brachiosaurusen levde långt före parasaurolophus och triceratopsen. Serien påstår aldrig att de levde ihop, och det som sägs om varje djur är sant för det djuret. Se *Att bestämma* 3 och *Faktakoll*.

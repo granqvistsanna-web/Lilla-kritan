@@ -1,5 +1,7 @@
 # Flygödlan
 
+**Internt namn:** Flisa (Sanna 2026-12-20). Bara i filer och anteckningar, sägs aldrig i film, sång eller YouTube-text.
+
 **Art:** flygödla (pteranodon), flyger · **Favoritsak:** dinosaurie 🦕 · **Status:** ⏳ Riggad 2026-12-19, flygprovet väntar på Sannas granskning
 
 > Gäst i **Kritans dinoäventyr** ([`format/kritans-dinoaventyr.md`](../format/kritans-dinoaventyr.md)): syns först som en skugga på marken och visar vägen uppifrån. Kallas alltid **flygödlan** i det som sägs, aldrig ett namn. Det sanna som syns: en flygödla, inte en dinosaurie, och den har ingen tand. Inte med i 101; behövs i ett senare DA-avsnitt (planen nämner avsnitt 7, *Uppför berget*). Bildstilen är *Dis och motljus* ([`format/dinoaventyr-bildstil.md`](../format/dinoaventyr-bildstil.md)).

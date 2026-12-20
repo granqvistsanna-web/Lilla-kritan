@@ -1,5 +1,7 @@
 # Stegosaurusen
 
+**Internt namn:** Stig (Sanna 2026-12-20). Bara i filer och anteckningar, sägs aldrig i film, sång eller YouTube-text.
+
 **Art:** dinosaurie (stegosaurus), på fyra ben · **Favoritsak:** dinosaurie 🦕 · **Status:** ✅ Referensark klart (låst av Sanna 2026-12-19; riggen och gångprovet godkända samma dag)
 
 > Gäst i **Kritans dinoäventyr** ([`format/kritans-dinoaventyr.md`](../format/kritans-dinoaventyr.md)), tänkt för avsnitt 5 *Bären* (glad, dela). Inte med i 101. Kallas alltid **stegosaurusen** i det som sägs, aldrig ett namn. Det som sägs om den är sant för stegosaurus: *"Stegosaurusen har plattor på ryggen."* Inga taggar på svansen (faktakollen: de ritas runda eller inte alls).
