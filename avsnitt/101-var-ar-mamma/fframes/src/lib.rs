@@ -63,7 +63,8 @@ const KRITA_S: f64 = 0.33 * 1.25;
 const STEN_LINJE: &str = "#4F416A";
 /// kritans väntplats uppe till höger (som i utkast 3)
 const VANTA: [f64; 2] = [1640., 300.];
-/// dinon står på stenarna (rad 28–29 och 32–37): (start, slut, från, till) höjd över marken
+/// dinons höjd på stenarna (rad 28–29 och 32–37) för kamerans vyer och blickarna: (start, slut, från, till).
+/// Kroppen bärs av stenarnas yta (Hojd), inte av den här tabellen
 const LYFT: [(f64, f64, f64, f64); 4] = [(188.35, 188.85, 0., 0.30), (191.85, 192.25, 0.30, 0.), (205.0, 205.6, 0., 0.70), (237.25, 237.65, 0.70, 0.)];
 fn lyft(t: f64) -> f64 {
     let mut h = 0.;
@@ -286,6 +287,34 @@ fn huden(sc: &Scene, f: &Figur) -> Vec<Vec3> {
 /// en vy: kameran vänd mot mal med zoom k (1 = grundvyn, fov 30), dit den åker under t0–t1 (t1 = t0: klipp)
 struct Vy { t0: f64, t1: f64, mal: Vec3, k: f64 }
 
+/// en stens yta som höjdkarta i världen (4 cm rutor ur stenens egna hörn, varje ruta den högsta inom 8 cm):
+/// stenen bär figurerna, ingen hudpunkt hamnar under ytan (granskningen 20/12: dinon sjönk in i den stora stenen)
+struct Hojd { x0: f32, z0: f32, nx: usize, nz: usize, h: Vec<f32>, fran: f64 }
+const RUTA: f32 = 0.04;
+impl Hojd {
+    fn ny(pts: &[Vec3], fran: f64) -> Self {
+        let lo = pts.iter().fold(Vec3::splat(f32::INFINITY), |a, p| a.min(*p)) - Vec3::splat(3. * RUTA);
+        let hi = pts.iter().fold(Vec3::splat(f32::NEG_INFINITY), |a, p| a.max(*p)) + Vec3::splat(3. * RUTA);
+        let (nx, nz) = (((hi.x - lo.x) / RUTA) as usize + 1, ((hi.z - lo.z) / RUTA) as usize + 1);
+        let mut h = vec![0f32; nx * nz];
+        for p in pts { let k = ((p.z - lo.z) / RUTA) as usize * nx + ((p.x - lo.x) / RUTA) as usize; h[k] = h[k].max(p.y); }
+        let g = (0..nx * nz).map(|k| {
+            let (i, j) = ((k % nx) as i64, (k / nx) as i64);
+            let mut m = 0f32;
+            for dj in -2..=2i64 { for di in -2..=2i64 {
+                let (a, b) = (i + di, j + dj);
+                if a >= 0 && b >= 0 && (a as usize) < nx && (b as usize) < nz { m = m.max(h[b as usize * nx + a as usize]); }
+            } }
+            m
+        }).collect();
+        Hojd { x0: lo.x, z0: lo.z, nx, nz, h: g, fran }
+    }
+    fn vid(&self, x: f32, z: f32) -> f32 {
+        let (i, j) = ((x - self.x0) / RUTA, (z - self.z0) / RUTA);
+        if i < 0. || j < 0. || i as usize >= self.nx || j as usize >= self.nz { 0. } else { self.h[j as usize * self.nx + i as usize] }
+    }
+}
+
 pub struct Prov {
     farg: Scene,
     mask: Scene,
@@ -309,6 +338,8 @@ pub struct Prov {
     spar_drag: Vec<kr::Drag>,
     spar_ruta: [f64; 4],
     vyer: Vec<Vy>,
+    /// stenarnas ytor (bär figurerna)
+    stenyta: Vec<Hojd>,
     /// filmbiten som renderas (FRAN/TILL i miljön, s)
     fran: f64,
     till: f64,
@@ -470,6 +501,7 @@ impl Prov {
         // sakerna: varje mesh olyst i sin egen färg × kritkornet, ett konturskal som barn (samma form, vidgad, baksidan)
         let mut saker = vec![];
         let mut dolda = vec![];
+        let mut stenyta = vec![];
         let mut sten_nod: Vec<(NodeId, kr::Tider, [f64; 2])> = vec![];
         let korn = std::sync::Arc::new(Texture::decode(include_bytes!("../modeller/kritkorn.png")).expect("kritkorn"));
         for sak in &SAKER {
@@ -487,6 +519,7 @@ impl Prov {
                 let (geo, c) = (m.geometry.clone(), m.material.color);
                 let mut mat = Material::unlit(c); mat.map = Some(korn.clone()); m.material = mat; m.cast_shadow = false;
                 saker.push(g);
+                if sak.del.starts_with("sten") { let w = farg.world_matrix(g); stenyta.push(Hojd::ny(&geo.positions.iter().map(|v| w.transform_point3(*v)).collect::<Vec<_>>(), fran)); }
                 if sak.del == "sten_liten" { sten_nod.push((g, KR_LITEN, FYLL_LITEN)); }
                 if sak.del == "sten_stor" { sten_nod.push((g, KR_STOR, FYLL_STOR)); }
                 let mut sk = Node::mesh(skal_tjock(&geo, 0.03 / sak.skala), Material::unlit(ljusare(sak.kontur, 0.22)).side(Side::Back));
@@ -563,7 +596,7 @@ impl Prov {
         let ormar = ormar.into_iter().map(|(o, f, _, x, z)| (o, f, x, z)).collect();
         let tid = |k: &str| std::env::var(k).ok().and_then(|v| v.parse::<f64>().ok());
         let mut p = Prov { farg, mask, smask, id, figurer, skal: skal_far, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear),
-            renderer_id: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).antialias(false), dolda, ormar, vyer: vec![], sten_rit: vec![], spar: vec![], spar_drag: vec![], spar_ruta: [0.; 4],
+            renderer_id: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).antialias(false), dolda, ormar, vyer: vec![], stenyta, sten_rit: vec![], spar: vec![], spar_drag: vec![], spar_ruta: [0.; 4],
             fran: tid("FRAN").unwrap_or(0.), till: tid("TILL").unwrap_or(SCENLANGD), bakgrund: std::env::var("BAKGRUND").unwrap_or("gras-1-bred.jpg".into()) };
         // gräset är målat i bakgrunden (gras-1, Sanna 20/12: "can we create a bg with high grass built in to it", "Use 1");
         // 3D-ormbunkarna är bara väggen i akt 2, där gräset ska vara för högt för dinon
@@ -625,6 +658,16 @@ impl Prov {
         // SKANNA=1: hela filmen (FRAN–TILL) 6 bilder/s, varje figur med huvudet i bild: hur mycket ansiktet vänds mot kameran
         // (Ansikte::fram), för att hitta alla stunder där ett ansikte vänds bort (granskningen 20/12)
         if std::env::var_os("SKANNA").is_some() {
+            let stenar: Vec<(&str, f64, Vec<Vec3>)> = SAKER[1..].iter().map(|sak| {
+                let mut sc = p.farg.clone();
+                let inst = Model::from_gltf(sak.glb).expect("sten").add_to(&mut sc, None);
+                sc[inst.root].position = vec3(sak.x, 0., sak.z);
+                sc[inst.root].rotation = Quat::from_rotation_y(sak.vrid);
+                let g = inst.find(&sc, sak.del).expect("stenens del");
+                let m = sc.world_matrix(g);
+                let pos = sc[g].mesh_mut().unwrap().geometry.positions.clone();
+                (sak.del, sak.fran, pos.iter().map(|v| m.transform_point3(*v)).collect())
+            }).collect();
             let mut t = p.fran;
             while t < p.till {
                 let mut f = p.farg.clone();
@@ -635,6 +678,14 @@ impl Prov {
                     if q.x < 0. || q.x > 1920. || q.y < 0. || q.y > 1080. { continue; }
                     eprintln!("t={t:.2} figur {i}");
                     eprintln!("fram={:.2}", fi.ans.fram(&f, &cam));
+                }
+                // och hur djupt någon figur går in i en sten: hudpunkter under stenens yta (stenens egna hörn inom 6 cm i sidled), i cm
+                for (i, fi) in p.figurer.iter().enumerate() {
+                    for (namn, fran, sh) in &stenar {
+                        if t < *fran { continue; }
+                        let djup = huden(&f, fi).iter().map(|pt| sh.iter().filter(|v| (v.x - pt.x).hypot(v.z - pt.z) < 0.06).map(|v| v.y - pt.y).fold(0f32, f32::max)).fold(0f32, f32::max);
+                        if djup > 0.01 { eprintln!("t={t:.2} figur {i} i {namn} {:.0} cm", djup * 100.); }
+                    }
                 }
                 t += 1. / 6.;
             }
@@ -1004,11 +1055,20 @@ impl Prov {
             let andas = (TAU * t / (2.6 + 0.3 * i as f64) + fas).sin() * (1. - gar);
             if let Some(&c) = f.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.012 * andas) as f32); }
             // den lägsta punkten på huden på marken (tårnas leder gav 1–3 cm luft under syskonen), sedan hoppet
-            let lagst = huden(sc, f).iter().map(|p| p.y).fold(f32::INFINITY, f32::min);
-            if lagst.is_finite() { sc[f.rot].position.y -= lagst; }
-            sc[f.rot].position.y += (h.hopp + if i == DINO { lyft(t) } else { 0. }) as f32;
+            // stenarna bär: ingen hudpunkt under en stens yta (dinon kliver upp och ner längs stenen), hoppen läggs ovanpå
+            let hud = huden(sc, f);
+            let lagst = hud.iter().map(|p| p.y).fold(f32::INFINITY, f32::min);
+            if lagst.is_finite() {
+                let bar = hud.iter().map(|p| self.sten_hojd(p.x, p.z, t) - (p.y - lagst)).fold(0f32, f32::max);
+                sc[f.rot].position.y += bar + h.hopp as f32 - lagst;
+            }
             Min { oppen: blink(t, i), stor: 1. + h.stor, glad: kl(h.glad), mun: 0.12 + h.mun, smal: 0., ledsen: h.ledsen }
         }).collect()
+    }
+
+    /// stenarnas höjd i (x, z) vid tiden t (0 utanför stenarna och innan de ritats)
+    fn sten_hojd(&self, x: f32, z: f32, t: f64) -> f32 {
+        self.stenyta.iter().filter(|s| t >= s.fran).map(|s| s.vid(x, z)).fold(0., f32::max)
     }
 
     /// konturdjupet: skalet skjuts bort från kameran längs synlinjen (en skalning kring kameran), så att vecken hamnar bakom kroppen
@@ -1099,12 +1159,12 @@ impl Video for Prov {
         // skuggor: en mjuk pöl under kroppen och kontaktskuggor där huden når marken (prov-poser), svagare ju högre figuren är.
         // Förr lades de under tårnas leder, som satt 1–3 cm över fotsulan: syskonen svävade över sina skuggor (rad 06b)
         let mut skuggor: Vec<Svgr<'a>> = vec![];
-        for (i, (fi, hud)) in self.figurer.iter().zip(&hudar).enumerate() {
+        for (fi, hud) in self.figurer.iter().zip(&hudar) {
             let s = fi.spec.skala;
-            let stod = if i == DINO { lyft(t) as f32 } else { 0. };
             let lagst = hud.iter().map(|p| p.y).fold(f32::INFINITY, f32::min);
             if !lagst.is_finite() { continue; }
             let nara: Vec<Vec3> = hud.iter().filter(|p| p.y < lagst + 0.02 * s).copied().collect();
+            let stod = nara.iter().map(|p| self.sten_hojd(p.x, p.z, t)).fold(0f32, f32::max);
             let c = nara.iter().copied().sum::<Vec3>() / nara.len().max(1) as f32;
             let luft = (lagst - stod).max(0.);
             let pol = (1. - (lagst / (0.4 * s))).clamp(0.3, 1.) as f64;
