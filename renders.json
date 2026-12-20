@@ -1,14 +1,6 @@
 {
- "at": 1797763543,
+ "at": 1797763573,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797762930,
-   "start": 1797762930,
-   "slut": 1797762932,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/101-var-ar-mamma/fframes",
    "vad": "render",
    "koad": 1797763508,
-   "start": 1797763523
+   "start": 1797763523,
+   "slut": 1797763572,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
