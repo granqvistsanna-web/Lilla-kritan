@@ -1,5 +1,5 @@
 {
- "at": 1797757487,
+ "at": 1797757489,
  "jobb": [
   {
    "text": "ark.py",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/101-var-ar-mamma/fframes/bygg-utkast4.sh",
    "vad": "render",
-   "koad": 1797757487
+   "koad": 1797757487,
+   "start": 1797757487
   }
  ]
 }
