@@ -61,6 +61,8 @@ Alle Geschichten sind selbst gemacht. Neue Folgen kommen regelmäßig.
 | 057 Die Katze wäscht sich die Pfoten | offentlig 13 dec 2026 | https://youtu.be/cqwvdlZNutY | `avsnitt/057-katten-tvattar-handerna/thumbnail/flow/miniatyr-strimma-de.png`, bytt 19 dec 2026 (förut `avsnitt/057-katten-tvattar-handerna/thumbnail/miniatyr-strimma-de.png`) |
 | 068 Die Maus und die Möhre | schemalagd 9 jan 2027 09:00 | https://youtu.be/R9yYpg0Q5nI | `avsnitt/068-musen-och-moroten-i-boken/thumbnail/flow/miniatyr-bok-de.png`, uppladdad 20 dec 2026 |
 | 069 Der Fuchs und die Äpfel | schemalagd 11 jan 2027 09:00 | https://youtu.be/v__hHRR-MCo | `avsnitt/069-raven-och-applena-i-boken/thumbnail/flow/miniatyr-bok-de.png`, uppladdad 20 dec 2026 |
+| 073 Spuren und Sterne | schemalagd 13 jan 2027 09:00 | https://youtu.be/yS_uQxLkZt0 | `avsnitt/073-kaninen-och-stjarnorna-i-boken/thumbnail/flow/miniatyr-bok-de.png`, uppladdad 21 dec 2026 |
+| 067 Ballspiel am Teich | schemalagd 15 jan 2027 09:00 | https://youtu.be/AAVY1nEBOeE | `avsnitt/067-grodan-och-badbollen-i-boken/thumbnail/flow/miniatyr-bok-de.png`, uppladdad 21 dec 2026 |
 | 023 Der Bär wäscht sich die Pfoten | schemalagd 27 dec 2026 09:00 | https://youtu.be/Q2dAxoLrlLg | `avsnitt/023-bjornen-tvattar-handerna/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
 | 063 Herbst im Buch | offentlig 15 dec 2026 | https://youtu.be/agAOYNkG5ZI | `avsnitt/063-hosten-i-boken/thumbnail/flow/miniatyr-bok-de.png`, bytt 19 dec 2026 (förut `avsnitt/063-hosten-i-boken/thumbnail/miniatyr-bok-de.png`) |
 | Kleine Tiergeschichten (mix) | offentlig 15 dec 2026 (schemat 28 dec släppt, Sanna) | https://youtu.be/nS76BH_buDU | `produktion/youtube/mix/tiergeschichten-mix-de/thumbnail/miniatyr-strimma-de.png`, uppladdad 15 dec 2026 |

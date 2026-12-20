@@ -1,6 +1,8 @@
 # YouTube (polska) – Avsnitt 058 Panda bawi się na dworze
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-058-pl.mp4`. Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`.
+
+**Uppladdad 21 dec 2026 och schemalagd 21 jan 2027 kl. 17:00 (Europe/Stockholm): https://youtu.be/-myxrXbG-tg.** Spellista *Bajki o zwierzątkach*, gjord för barn. Utan kapitel (som 020): kapitelraderna togs bort ur beskrivningen på YouTube.
 
 Utkast 16 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
