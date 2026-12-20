@@ -15,12 +15,12 @@ Hjältens gula syskon i Kritans dinoäventyr, gjort som mamman (`../da1-mamma/`)
 - `ansikte.json`: punkterna i benens eget rum för fframes (`?export`). Frågan som gav dem står i filen (`fraga`).
 - **Gången är den egna IK-gången** (`?gang`, Sanna 20/12), som mammans: fötterna står kvar, vänster bak, vänster fram, höger bak, höger fram, titt och nick mitt i gången. `?fotkoll`: under 1,5 mm glid framåt, högst 1 mm över marken, ca 1 cm i sidled av höftens rullning. Film: `bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/meshy-prov/da1-syskon-gul --snabb --fraga '<ansiktsfrågan>&gang' --ut produktion/meshy-prov/da1-syskon-gul/gang-ik-snabb.mp4` (inte i git).
 - **Hundgången provades och valdes bort:** `syskon-gul-dog-walk.glb` är Meshys Dog-Walk (action 1107, 3 krediter), task `01a291fe-623b-74b5-bd42-98a53e8bfab4`. `python3 bake-gang.py` gör `dog-walk.json` (benrötterna `frontUpr`/`rearLwr`). På de korta benen blir travet ett hopp: bakfötterna lyfts 19 cm och framfötterna når aldrig marken (de hänger 1,2–2 cm över). Nedtonad (`?hund&ben=0.6&hoft=1&lut=0.04&fart=0.27`: alla benens sving 60 %, kroppen lutad 0,04 framåt kring roten) når fötterna marken, men de glider fortfarande. Jämförelsen finns i `gang-jamfor-snabb.mp4` (inte i git). `?ben` och `?lut` finns bara i den här sidan.
-- **Storlek:** Meshy normaliserar alla modeller till 1,9 i längd. Det gula syskonet är 1,614 högt och den rosa hjälten (`../da1-dino/dino3-rigg.glb`) 1,557. **Beslut (Sanna 20/12): skala 0,8 i scenerna**, så att det gula syskonet är minst av de tre (höjd 1,29 mot hjältens 1,56; huvudet når ungefär till hjältens haka), som på hennes syskonbild. 0,965 hade gett samma höjd som hjälten.
+- **Storlek:** Meshy normaliserar alla modeller till 1,9 i längd. Det gula syskonet är 1,614 högt och den rosa hjälten (`../da1-dino/dino3-rigg.glb`) 1,557. **Beslut (Sanna 20/12): skala 0,9 i scenerna** (höjd 1,45 mot hjältens 1,56): lite mindre än hjälten. 0,8 valdes först och ändrades till 0,9 samma dag; 0,965 hade gett samma höjd som hjälten.
 - **Storleksprov** (20/12): `storlek/index.html` ställer syskonet (`?s`, standard 0,965), hjälten (1) och mamman (2,57, som i Mat i trädet) i rad på samma mark, utan ansikten. `node produktion/three-rum/render.mjs produktion/meshy-prov/da1-syskon-gul/storlek 0 1 --fraga 's=0.8'`. `storlek-prov.jpg` jämför 0,965 och 0,8 (höjd 1,56 och 1,29 mot hjältens 1,56).
 - `stills/` (inte i git): `node produktion/three-rum/render.mjs produktion/meshy-prov/da1-syskon-gul 0 1 --fraga '<frågan ovan>'`.
 
 Krediter: 30 (modell) + 5 (ommesh) + 1 (koll) + 5 (rigg) + 3 (hundgång) = 44.
 
 ## Kvar
-- fframes-crate och en scen med syskonet bredvid hjälten och mamman (skala 0,8).
+- fframes-crate och en scen med syskonet bredvid hjälten och mamman (skala 0,9).
 - Färgen är något blekare än `#F6C544` (Flow-bilden); den kan putsas i texturen med en kopia av `../da1-mamma/lila-buk.py` om Sanna vill.

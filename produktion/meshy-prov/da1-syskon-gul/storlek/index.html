@@ -9,7 +9,7 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 </head>
 <body>
-<!-- Storleksprov 20/12: hjälten (skala 1), mamman (2,57 som i Mat i trädet) och gula syskonet (?s, standard 0,965 = hjältens höjd)
+<!-- Storleksprov 20/12: hjälten (skala 1), mamman (2,57 som i Mat i trädet) och gula syskonet (?s, standard 0,9, Sannas val 20/12; 0,965 = hjältens höjd)
      i rad på samma mark, från sidan (t = 0) och snett framifrån (t = 1). Utan 2D-ansikten; bara kroppar, toon och kontur. -->
 <script type="module">
 import * as THREE from 'three';
@@ -44,7 +44,7 @@ async function dino(fil, skala, kontur, z) {
   return new THREE.Box3().setFromObject(h, true);
 }
 // alla vända åt +z (framåt), i rad längs z: syskonet längst fram, hjälten, mamman bakom
-const S = +(q.get('s') || 0.965);
+const S = +(q.get('s') || 0.9);
 const boxar = [
   await dino('../syskon-gul3-rigg.glb', S, '#b5651d', 3.0),
   await dino('../../da1-dino/dino3-rigg.glb', 1, '#B23A62', 0.85),
