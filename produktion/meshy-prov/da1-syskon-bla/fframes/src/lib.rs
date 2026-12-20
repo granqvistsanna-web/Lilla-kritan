@@ -24,6 +24,8 @@ const KONTUR_TJOCK: f32 = 0.011;
 /// konturen ritas i 2D runt varje figurs silhuett ur ID-bilden (px i 1920-bilden), i stället för 3D-skalet: skalet stack igenom
 /// ytan i vecken (armhålor, krage, hals) och blinkade som korta streck (Sanna 20/12: "some lines flicker a bit")
 const KONTUR_PX: f64 = 2.1;
+/// hur långt skalet skjuts bort från kameran (m per skala 1); mamman i three.js: 3 cm
+const KONTURDJUP: f32 = 0.03;
 /// alla nickar tillsammans (två nickar) och blundar glatt
 const SLUTNICK: f64 = 16.0;
 /// kameran: still, från sidan (åt −x); +z är höger i bild. Matchad mot ängens bild (Sanna 20/12: "the grass overly them, so it looks
@@ -177,6 +179,8 @@ pub struct Prov {
     id: Scene,
     figurer: Vec<Figur>,
     renderer: Renderer,
+    /// spökskeletten för konturskalen: (figurens rot, spökets rot, figurens offset, spökets offset, antal noder, skala)
+    skal: Vec<(NodeId, NodeId, u32, u32, u32, f32)>,
     /// ID-bilden utan kantutjämning: blandade kantpixlar hamnade annars i en annan figurs ton
     renderer_id: Renderer,
 }
@@ -188,6 +192,7 @@ impl Prov {
     pub fn new() -> Self {
         let mut farg = Scene::new();
         let mut skal = vec![];
+        let mut skal_far: Vec<(NodeId, NodeId, u32, u32, u32, f32)> = vec![];
         let mut figurer = vec![];
         let mut meshar = vec![];
         for spec in &FIGURER {
@@ -207,9 +212,15 @@ impl Prov {
             let (geo, sk, map) = { let m = farg[mid].mesh_mut().unwrap(); (m.geometry.clone(), m.skin.clone(), m.material.map.clone()) };
             { let m = farg[mid].mesh_mut().unwrap(); let mut mat = Material::unlit(Rgb::WHITE);
                 mat.map = spec.tex.and_then(|t| Texture::decode(t).ok()).map(std::sync::Arc::new).or(map); m.material = mat; m.cast_shadow = false; }
-            let mut s = Node::mesh(skal_tjock(&geo, KONTUR_TJOCK / spec.skala), Material::unlit(ljusare(spec.kontur, 0.22)).side(Side::Back)).named("skal");
-            if let Some(m) = s.mesh_mut() { m.skin = sk; m.cast_shadow = false; m.receive_shadow = false; }
-            skal.push(match parent { Some(p) => farg.add_to(p, s), None => farg.add(s) });
+            // konturskalet sitter på en egen kopia av figuren (ett spökskelett): renderaren skinnar med benen och struntar i skalets
+            // egen nod, så konturdjupet görs genom att flytta hela kopian (se konturdjup)
+            let _ = (sk, parent);
+            let spok = model.add_to(&mut farg, None);
+            let smid = NodeId(mid.0 - inst.offset + spok.offset);
+            for i in 0..spok.len { let g = NodeId(spok.offset + i); if matches!(farg[g].object, Object::Mesh(_)) { skal.push(g); if g != smid { farg[g].visible = false; } } }
+            { let m = farg[smid].mesh_mut().unwrap(); m.geometry = std::sync::Arc::new(skal_tjock(&geo, KONTUR_TJOCK / spec.skala));
+              m.material = Material::unlit(ljusare(spec.kontur, 0.22)).side(Side::Back); m.cast_shadow = false; m.receive_shadow = false; }
+            skal_far.push((inst.root, spok.root, inst.offset, spok.offset, spok.len, spec.skala));
 
             let mut namn: Vec<String> = spec.hals.iter().map(|(n, _)| n.to_string()).collect();
             namn.extend(["head", "chest"].iter().chain(SVANS.iter()).chain(TAR.iter()).map(|s| s.to_string()));
@@ -280,10 +291,9 @@ impl Prov {
         mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
         // ID-bilden: varje figur platt i sin egen röda ton
         for (i, &m) in meshar.iter().enumerate() { if let Some(x) = id[m].mesh_mut() { x.material = Material::unlit(Rgb::hex(((id_ton(i) * 255.).round() as u32) << 16)); } }
-        // PROV_SKAL=1: det gamla 3D-skalet i stället för 2D-konturen, för jämförelse
-        let skal3d = std::env::var_os("PROV_SKAL").is_some();
-        if !skal3d { for &s in &skal { farg[s].visible = false; } }
-        let p = Prov { farg, mask, id, figurer, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear),
+        // PROV_RING=1: 2D-konturen runt silhuetten i stället för skalet (avvisad 20/12: "the lines look pixalated and bad")
+        if std::env::var_os("PROV_RING").is_some() { for &s in &skal { farg[s].visible = false; } }
+        let p = Prov { farg, mask, id, figurer, skal: skal_far, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear),
             renderer_id: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).antialias(false) };
         if std::env::var_os("PROV_TIDER").is_some() { for f in &p.figurer { eprintln!("{}: start {:.1}, framme {:.1}, sträcka {:.2}, fart {:.2}", f.spec.mun_id, f.spec.start, f.framme(), f.stracka, f.fart); } }
         p
@@ -373,6 +383,29 @@ impl Prov {
         }).collect()
     }
 
+    /// konturdjupet (som ?konturdjup i ../../da1-mamma/index.html): skalet skjuts bort från kameran längs synlinjen, så att vecken
+    /// där det sticker igenom huden (flanken, höften, kragen i gången) hamnar bakom kroppen, medan konturen runt silhuetten och de
+    /// inre linjerna (ett ben framför kroppen) blir kvar. Görs exakt som en skalning kring kameran: bilden av skalet blir densamma,
+    /// bara djupet ökar med KONTURDJUP × figurens skala
+    fn konturdjup(&self, sc: &mut Scene) {
+        let c = Vec3::from(KAM_POS);
+        for &(rot, spok, fo, so, n, skala) in &self.skal {
+            // spöket får figurens pose ben för ben ...
+            for i in 0..n {
+                let (b, g) = (NodeId(fo + i), NodeId(so + i));
+                let (p, r, s) = (sc[b].position, sc[b].rotation, sc[b].scale);
+                sc[g].position = p; sc[g].rotation = r; sc[g].scale = s;
+            }
+            // ... och hela kopian skalas kring kameran, så att den ligger KONTURDJUP × skala längre bort men ser likadan ut
+            let rw = sc.world_matrix(rot);
+            let d = (rw.w_axis.truncate() - c).length().max(0.5);
+            let k = (d + KONTURDJUP * skala) / d;
+            let sk = Mat4::from_translation(c) * Mat4::from_scale(Vec3::splat(k)) * Mat4::from_translation(-c);
+            let (s_, r, p) = (sk * rw).to_scale_rotation_translation();
+            sc[spok].scale = s_; sc[spok].rotation = r; sc[spok].position = p;
+        }
+    }
+
     fn kamera(&self) -> Camera {
         Camera::perspective(KAM_FOV as f32).position(Vec3::from(KAM_POS)).look_at(Vec3::from(KAM_MAL)).clip(0.05, 80.)
     }
@@ -396,6 +429,7 @@ impl Video for Prov {
         let t = frame.seconds() as f64;
         let (mut f, mut m, mut d) = (self.farg.clone(), self.mask.clone(), self.id.clone());
         let min = self.posera(&mut f, t);
+        self.konturdjup(&mut f);
         self.posera(&mut m, t);
         self.posera(&mut d, t);
         let cam = self.kamera();
@@ -430,7 +464,7 @@ impl Video for Prov {
                 <feComposite in2="r2" operator="in" />
                 <feGaussianBlur stdDeviation="0.55" />
             </filter>));
-            if std::env::var_os("PROV_SKAL").is_none() { ringar.push(fframes::svgr!(<image href={bd.href()} x="0" y="0" width="1920" height="1080" filter={format!("url(#{rid})")} />)); }
+            if std::env::var_os("PROV_RING").is_some() { ringar.push(fframes::svgr!(<image href={bd.href()} x="0" y="0" width="1920" height="1080" filter={format!("url(#{rid})")} />)); }
             let a = fi.ans.rita(&f, &cam, *mi);
             ansikten.push(fframes::svgr!(<g mask={format!("url(#{mid})")}>{a}</g>));
         }
