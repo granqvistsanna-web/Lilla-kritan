@@ -1,5 +1,5 @@
 {
- "at": 1797750784,
+ "at": 1797750885,
  "jobb": [
   {
    "text": "produktion/meshy-prov/da1-dino/prov-rigg/svep.mjs",
@@ -120,6 +120,11 @@
    "start": 1797750541,
    "slut": 1797750616,
    "kod": 0
+  },
+  {
+   "text": "produktion/meshy-prov/da1-dino/prov-rigg",
+   "vad": "förhandsvisning",
+   "koad": 1797750885
   }
  ]
 }
