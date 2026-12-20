@@ -73,8 +73,8 @@ scen.fog = new THREE.Fog(0xe9dccb, 12, 70);
 // ?stil=2d: som 2D-animation med 3D-rigg (Sanna 20/12: "like its a 2d aimation with 3d rig?"): inget ljus, platta färgfält i stället för kritskuggning, jämn tuschlinje
 const STIL2D = new URLSearchParams(location.search).get('stil') !== 'krita';   // 2D är standard sedan 20/12 (Sanna: "Yes, 2D default"); ?stil=krita ger den gamla kritlooken
 const KONTUR = new THREE.Color(STIL2D ? '#9c2f55' : '#b23a62'), TJOCK = STIL2D ? 0.013 : 0.011;
-function konturMaterial() {
-  const m = new THREE.MeshBasicMaterial({ color: KONTUR, side: THREE.BackSide, fog: false });
+function konturMaterial(farg = KONTUR) {
+  const m = new THREE.MeshBasicMaterial({ color: farg, side: THREE.BackSide, fog: false });
   m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `
       vec3 transformed = position;
       float k = ${STIL2D ? '1.0' : '0.75 + 0.25 * sin(position.x * 37.0 + position.y * 23.0) * sin(position.z * 31.0 - position.y * 17.0)'};
@@ -634,17 +634,17 @@ const HOPP_T = 1.25, BAGE = +(q.get('bage') ?? 0.3);   // bågens höjd över de
 vila(); stallPa(0, 0); const STA_Y = hel.position.y;   // kroppens höjd när hon står på höjd 0
 const NIVA = i => ({ z: i ? Z[i - 1] : Z[0] - AVST, h: i ? STEG_H * i : 0 });
 const vandKam = 25;   // ansiktet lite mot kameran
-function hoppPose(u) {   // u 0…1 genom hoppet; ger luften s (0…1) eller −1 när fötterna står på en yta
+function hoppPose(u, vk = vandKam) {   // vk: ansiktet mot kameran (vandKam · cos(riktningen) när hon står vänd)   // u 0…1 genom hoppet; ger luften s (0…1) eller −1 när fötterna står på en yta
   const huk = u < 0.3 ? mjukk(u / 0.3) : u < 0.35 ? 1 - mjukk((u - 0.3) / 0.05) : u > 0.85 ? 0.7 * Math.sin(Math.PI * (u - 0.85) / 0.15) : 0;
   const s = Math.min(1, Math.max(0, (u - 0.35) / 0.5)), luft = u > 0.35 && u < 0.85 ? Math.sin(Math.PI * s) : 0;
   vila();
   for (const [o, n] of [['frontLeg.L_01', 'frontLwr.L'], ['frontLeg.R_01', 'frontLwr.R'], ['rearLeg.L_01', 'rearHorselink.L'], ['rearLwr.R', 'rearHorselink.R']]) BENLYFT(o, n, 0.5 * Math.min(1, luft * 1.2));
-  DEL(18 * huk - 14 * luft, 38 - vandKam, 0); vrid('chest', 6 * RG * huk, 0, 0);
+  DEL(18 * huk - 14 * luft, 38 - vk, 0); vrid('chest', 6 * RG * huk, 0, 0);
   ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach(n => vrid(n, -10 * RG * luft + 5 * RG * huk, 0, 0));
   return u > 0.35 && u < 0.85 ? s : -1;
 }
-function hoppa(u, fran, till) {
-  const a = NIVA(fran), b = NIVA(till), s = hoppPose(u);
+function hoppa(u, fran, till, rot = 0) {   // rot: vänd (akt 3: −π, nedför trappan)
+  const a = NIVA(fran), b = NIVA(till), s = hoppPose(u, vandKam * Math.cos(rot)); hel.rotation.y = rot;
   if (s < 0) { const [z, h] = u <= 0.35 ? [a.z, a.h] : [b.z, b.h]; stallPa(z, h); return; }
   const e = s * s * (3 - 2 * s);   // framåt mjukt in och ut
   hel.position.set(0, STA_Y + a.h + (b.h - a.h) * s + BAGE * (window.HOPP_SKALA ?? 1) * 4 * s * (1 - s) + 0.5 * Math.max(0, b.h - a.h) * Math.sin(Math.PI * s) * 0.6, a.z + (b.z - a.z) * e);
@@ -676,6 +676,277 @@ function trollPos(t) { const S = HT.find(h => h[2] === 'skaka'); if (!S || !wind
 function trollStall(t) { if (!TROLL) return; const p = trollPos(t); TROLL.rot.visible = !!p; if (!p) return; const p2 = trollPos(t + 0.05) ?? p.clone().add(new THREE.Vector3(0, 0, 0.01));
   TROLL.rot.position.copy(p); const fram = p2.clone().sub(p); fram.y *= 0.3; if (fram.lengthSq() < 1e-5) fram.set(-1, 0, 0.3); TROLL.rot.lookAt(p.clone().add(fram)); TROLL.rot.rotateX(-0.12);
   for (const l of TROLL.leder) l.n.rotation.z = l.sida * 0.5 * Math.sin(2 * Math.PI * 7.3 * t + (l.bak ? 0.7 : 0)); }
+// ---- Akt 3: lilla dinon (manus-lang.md 12–17) ----
+// Det gula syskonet (produktion/meshy-prov/da1-syskon-gul, syskon-gul3-rigg.glb) i skala 0,9 av Rosies storlek, samma platta 2D-stil (plattTextur,
+// konturskal), konturen #b5651d. Gången är syskonets IK-gång (da1-syskon-gul/index.html ?gang), räknad i gruppens eget rum så att den också
+// fungerar när hon är vänd; hoppen är samma IK med fötterna på ytan (huk) eller indragna (luften). Ansiktet ritas i 2D av ansikteLilla().
+let LILLA = null, A3 = null, BLINK_L = 0, BARL = 0;
+const UTL = { glad: 0, ledsen: 0, oppen: 0, full: 0 };
+if (LANG && q.get('film') === 'hel') {
+  const LD = '../../meshy-prov/da1-syskon-gul/', g = (await new GLTFLoader().loadAsync(LD + 'syskon-gul3-rigg.glb')).scene, km = [];
+  g.traverse(o => o.isSkinnedMesh && km.push(o));
+  for (const o of km) {
+    o.material = new THREE.MeshBasicMaterial({ map: plattTextur(o.material.map.image), fog: false, transparent: true }); o.renderOrder = 11; o.castShadow = true;
+    const gg = new THREE.BufferGeometry(); gg.setAttribute('position', o.geometry.attributes.position); gg.setIndex(o.geometry.index);
+    for (const a of ['skinIndex', 'skinWeight']) gg.setAttribute(a, o.geometry.attributes[a]);
+    const slat = mergeVertices(gg, 1e-4); slat.computeVertexNormals();
+    const m = konturMaterial(new THREE.Color('#b5651d')); m.transparent = true;
+    const skal = new THREE.SkinnedMesh(slat, m); skal.bind(o.skeleton, o.bindMatrix); skal.renderOrder = 10; o.add(skal); }
+  g.updateMatrixWorld(true);
+  const bx = new THREE.Box3().setFromObject(g, true), c = bx.getCenter(new THREE.Vector3()); g.position.set(-c.x, -bx.min.y, -c.z);
+  const grp = new THREE.Group(); grp.add(g); grp.scale.setScalar(0.9); grp.visible = false; scen.add(grp); grp.updateMatrixWorld(true);
+  const B = {}; g.traverse(o => o.isBone && (B[o.name] = o));
+  const V = Object.fromEntries(Object.entries(B).map(([n, b]) => [n, b.quaternion.clone()]));
+  const BEN_L = [['rearLwrL', 'rearHorselinkL', 'rearFootL', 'rearToeL', 0], ['frontUprL', 'frontLegL_02', 'frontHorselinkL', 'frontToeL', 0.25],
+                 ['rearLwrR', 'rearHorselinkR', 'rearFootR', 'rearToeR', 0.5], ['frontUprR', 'frontLegR_02', 'frontHorselinkR', 'frontToeR', 0.75]];
+  const FOT0 = Object.fromEntries(BEN_L.flatMap(([, , f, ta]) => [[f, VARLD(B[f])], [ta, VARLD(B[ta])]]));
+  const A = await (await fetch(LD + 'ansikte.json')).json(), pk = a => ({ ben: B[a.ben], p: new THREE.Vector3(...a.p), n: new THREE.Vector3(...a.n) });
+  // fotsulorna (hela nedre foten, 10 cm), för fotkollen
+  const v = new THREE.Vector3(), ys = []; let lag = 9; for (const o of km) o.skeleton.update();
+  const pos = km[0].geometry.attributes.position; for (let i = 0; i < pos.count; i++) { km[0].getVertexPosition(i, v); v.applyMatrix4(km[0].matrixWorld); ys.push(v.y); lag = Math.min(lag, v.y); }
+  const SULOR = ys.flatMap((y, i) => y < lag + 0.1 ? [i] : []);
+  // mjuk varmbrun skugga under henne (syskonets golvskugga)
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sg = sc.getContext('2d'), gr = sg.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(110,70,40,0.26)'); gr.addColorStop(1, 'rgba(110,70,40,0)'); sg.fillStyle = gr; sg.fillRect(0, 0, 128, 128);
+  const st0 = bx.getSize(new THREE.Vector3()).multiplyScalar(0.9);
+  const skugga = new THREE.Mesh(new THREE.PlaneGeometry(st0.x * 1.6, st0.z * 1.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  skugga.rotation.x = -Math.PI / 2; skugga.renderOrder = 6; skugga.visible = false; scen.add(skugga);
+  LILLA = { grp, g, km, B, V, BEN_L, FOT0, SULOR, skugga, st: st0, S: A.skala / 1.9 * 0.9,
+    OGON: A.ogon.map(pk), KINDER: A.kinder.map(pk), NOS: A.nos.map(pk), MUN: A.mun.map(p => new THREE.Vector3(...p)) };
+  LILLA.MC = LILLA.MUN[Math.floor(LILLA.MUN.length / 2)];
+}
+const vridL = (n, x, y, z) => LILLA.B[n].quaternion.copy(LILLA.V[n]).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z)));
+const lillaNos = () => { LILLA.grp.updateMatrixWorld(true); return varld(LILLA.NOS[0])[0].add(varld(LILLA.NOS[1])[0]).multiplyScalar(0.5); };
+const lillaOgon = () => varld(LILLA.OGON[0])[0].add(varld(LILLA.OGON[1])[0]).multiplyScalar(0.5);
+// benens IK (syskonets, två leder i benets plan), i gruppens rum: mal(f) ger fotledens mål i världen
+function lillaIK(mal) {
+  const L = LILLA;
+  for (const [o, n, f, , p] of L.BEN_L) {
+    for (const b of [o, n, f]) L.B[b].quaternion.copy(L.V[b]);
+    L.grp.updateMatrixWorld(true);
+    const lok = w => L.grp.worldToLocal(w.clone()), h = lok(VARLD(L.B[o])), k0 = lok(VARLD(L.B[n])), t0 = lok(VARLD(L.B[f])), m = lok(mal(f, p)); m.x = t0.x;
+    const l1 = yz(k0.clone().sub(h)).length(), l2 = yz(t0.clone().sub(k0)).length(), d = m.clone().sub(h); d.x = 0;
+    const dist = Math.min(Math.max(d.length(), Math.abs(l1 - l2) + 1e-3), (l1 + l2) * 0.999);
+    const alfa = Math.acos(Math.min(1, Math.max(-1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist))));
+    const sida = Math.sign(vinkel(k0.clone().sub(h)) - vinkel(t0.clone().sub(h))) || 1;
+    const kv = vinkel(d) + sida * alfa, knae = h.clone().add(new THREE.Vector3(0, -Math.cos(kv), Math.sin(kv)).multiplyScalar(l1));
+    const th1 = -(kv - vinkel(k0.clone().sub(h))), th2 = -(vinkel(m.clone().sub(knae)) - vinkel(t0.clone().sub(k0))) - th1;
+    vridL(o, th1, 0, 0); vridL(n, th2, 0, 0); vridL(f, -(th1 + th2), 0, 0);
+  }
+  L.grp.updateMatrixWorld(true);
+}
+// huvudet lutas åt sidan (vinket): neck1 vrids runt linjen ögon → nos
+function rullaL(ang) { if (Math.abs(ang) < 1e-4) return; const b = LILLA.B.neck1, ax = lillaNos().sub(lillaOgon()).normalize();
+  b.getWorldQuaternion(_p); const ny = new THREE.Quaternion().setFromAxisAngle(ax, ang).multiply(_p); b.parent.getWorldQuaternion(_p); b.quaternion.copy(_p.invert().multiply(ny)); LILLA.grp.updateMatrixWorld(true); }
+// ingen häl genom ytan (som Rosies lagstaSula): kroppen lyfts så mycket som den lägsta sulpunkten skulle gå under ytan
+function lillaSula(yta) { const km = LILLA.km[0], w = new THREE.Vector3(); km.skeleton.update(); let m = 9;
+  for (const i of LILLA.SULOR) { km.getVertexPosition(i, w); w.applyMatrix4(km.matrixWorld); m = Math.min(m, w.y); }
+  if (m - KANT * 0.9 < yta) { LILLA.grp.position.y += yta - (m - KANT * 0.9); LILLA.grp.updateMatrixWorld(true); } }
+// som sikta(): halsen och huvudet vrids så att linjen ögon → nos pekar på målet
+function lillaSikta(mal, w = 1) {
+  if (!mal || w <= 0.001) return;
+  for (const [n, andel] of [['neck_01', 0.5], ['neck1', 1]]) {
+    const o = (LILLA.grp.updateMatrixWorld(true), lillaOgon()), nos = lillaNos();
+    _q.setFromUnitVectors(nos.clone().sub(o).normalize(), mal.clone().sub(o).normalize()); const vk = 2 * Math.acos(Math.min(1, Math.abs(_q.w)));
+    const r = _id.clone().slerp(_q, andel * w * Math.min(1, (45 * RG) / Math.max(1e-6, vk))), b = LILLA.B[n];
+    b.getWorldQuaternion(_p); const ny = r.multiply(_p); b.parent.getWorldQuaternion(_p); b.quaternion.copy(_p.invert().multiply(ny));
+  }
+  LILLA.grp.updateMatrixWorld(true);
+}
+// tidslinjen (sekunder in i akten). Rosie: segment i HT; lilla: lillaPose(t). Dansen på dinobäddens slag (dino-badd: 0,357 s, första slaget 0,743 s, 90 s loop, startar 6,0 s)
+const BADD = { start: 6.0, loop: 90, forst: 0.743, slag: 0.35743 };
+const slagEfter = t => { const f = (t - BADD.start) % BADD.loop, k = Math.ceil((f - BADD.forst) / BADD.slag); return t - f + BADD.forst + k * BADD.slag; };
+const LZ1 = -4.5, LZ2 = NIVA(0).z;   // där hon står och sträcker sig (framför den röda stenen), där hon hoppar upp från
+const GANG_L = [[0.0, 7.0, -7.8, LZ1, 0.6], [27.4, 28.9, LZ1, LZ2, 0.1]], STEG_L = 0.62, FART_L = 0.5;
+function akt3(a) {
+  const P = Math.PI, r = [[0, 7.0, 'a3in', null, null, 3], [7.0, 12.0, 'a3titta', null, null, 3], [12.0, 13.6, 'a3nyp', null, null, 3], [13.6, 14.8, 'a3vand', 0, -P, 3],
+    [14.8, 14.8 + HOPP_T, 'hopp2', 3, 2, -P], [14.8 + HOPP_T, 17.3, 'hopp2', 2, 1, -P], [17.3, 21.0, 'a3ge', null, null, 1], [21.0, 26.0, 'a3ata', null, null, 1],
+    [26.0, 27.2, 'a3vand', -P, 0, 1], [27.2, 27.2 + HOPP_T, 'hopp2', 1, 2, 0], [27.2 + HOPP_T, 29.5, 'a3vand', 0, -P / 2, 2], [29.5, 31.4, 'a3vanta', null, null, 2],
+    [31.4, 38.4, 'a3dans', null, null, 2], [38.4, 43.4, 'a3vinka', null, null, 2], [43.4, 46.6, 'a3slut', null, null, 2]];
+  for (const [s0, s1, ...x] of r) HT.push([a + s0, a + s1, ...x]);
+  // dansen: hoppen landar vart fjärde slag, Rosie och lilla dinon vartannat (lugnt, ett hopp per 0,7 s mellan dem)
+  const b0 = slagEfter(a + 31.4 + 0.45), dans = []; for (let k = 0; a + 38.4 - 0.3 > b0 + 2 * k * BADD.slag; k++) dans.push(b0 + 2 * k * BADD.slag);
+  // lilla dinons gång: sträckan räknas ur en mjuk fart (in, håll, ut), förberäknad i 1/240 s
+  const LZ = [], dt = 1 / 240; let z = GANG_L[0][2];
+  for (let i = 0; i <= 48 * 240; i++) { const s = i * dt; const g = GANG_L.find(([s0, s1]) => s >= s0 && s < s1);
+    if (g) { const [s0, s1, z0, z1] = g, n = Math.round((s1 - s0) / dt), ytan = Array.from({ length: n }, (_, j) => plat((j + 0.5) / n)).reduce((x, y) => x + y, 0) * dt;
+      z += (z1 - z0) / ytan * plat((s - s0) / (s1 - s0)) * dt; } LZ.push(z); }
+  A3 = { T: a, MOTE: new THREE.Vector3(0, 1.42, -3.78), slagR: dans.filter((_, i) => i % 2 === 0), slagL: dans.filter((_, i) => i % 2 === 1), LZ,
+    lz: s => { const i = Math.max(0, Math.min(LZ.length - 1, s * 240)), i0 = Math.floor(i); return LZ[i0] + ((LZ[i0 + 1] ?? LZ[i0]) - LZ[i0]) * (i - i0); } };
+  return a + 46.6;
+}
+// lilla dinons rörelse: ga (gång), sträcker sig, ledsen, tittar på Rosie, tar emot, tuggar, hoppar upp på den röda stenen, vänder sig mot kameran, dansar, vinkar
+function lillaHopp(u, a, b, bage) {   // som hoppa(): a, b = { z, h, rot }; ger kroppens läge och fötternas mål
+  const huk = u < 0.3 ? mjukk(u / 0.3) : u < 0.35 ? 1 - mjukk((u - 0.3) / 0.05) : u > 0.85 ? 0.7 * Math.sin(Math.PI * (u - 0.85) / 0.15) : 0;
+  const s = Math.min(1, Math.max(0, (u - 0.35) / 0.5)), luft = u > 0.35 && u < 0.85, e = mjukk(s);
+  if (!luft) { const p = u <= 0.35 ? a : b; return { z: p.z, y: p.h - 0.035 * huk, rot: p.rot, mark: p.h, huk }; }
+  return { z: a.z + (b.z - a.z) * e, y: a.h + (b.h - a.h) * s + bage * 4 * s * (1 - s) + 0.3 * Math.max(0, b.h - a.h) * Math.sin(Math.PI * s), rot: a.rot + (b.rot - a.rot) * e, mark: a.h === b.h ? a.h : null, luft: Math.sin(Math.PI * s) };   // vändhoppet på stället: samma yta under
+}
+function lillaPose(t, dir) {
+  const L = LILLA; if (!L || !A3) return; const s = t - A3.T, syns = s >= 0;
+  L.grp.visible = L.skugga.visible = syns; for (const k in UTL) UTL[k] = 0; BLINK_L = 0; BARL = 0; if (!syns) return;
+  for (const n in L.B) L.B[n].quaternion.copy(L.V[n]);
+  const R = (x, a0, a1) => mjukk((x - a0) / (a1 - a0)), H1 = STEG_H, P = Math.PI;
+  const steg = GANG_L.find(([s0, s1, , , e]) => s >= s0 - 0.2 && s < s1 + e), hopp1 = s >= 29.0 && s < 29.0 + HOPP_T, vand = s >= 30.3 && s < 31.1;
+  const dans = s >= 31.0 && s < 38.6;
+  let mark = 0, rot = 0;
+  if (steg) {   // syskonets IK-gång: fötterna står kvar, kroppen glider; farten ur sträckan
+    const v = Math.abs(A3.lz(s + 0.05) - A3.lz(s - 0.05)) / 0.1, ut = Math.min(1, v / 0.15), fas = 2 * P * s / STEG_L;
+    L.grp.rotation.y = 0; L.grp.position.set(0, -0.0126 * ut, A3.lz(s));
+    vridL('hips', 0, 0, 0.01 * ut * Math.sin(fas));
+    const mal = (f, p) => { const x = s / STEG_L + p, varv = Math.floor(x), del = x - varv, plant = c => A3.lz((c - p + 0.275) * STEG_L) + L.FOT0[f].z;
+      let z, lyft = 0; if (del < 0.55) z = plant(varv); else { const u = (del - 0.55) / 0.45, a0 = plant(varv), b0 = plant(varv + 1); z = a0 + (b0 - a0) * mjukk(u); lyft = 0.032 * Math.sin(P * u) * Math.min(1, Math.abs(b0 - a0) / (FART_L * STEG_L)); }
+      return new THREE.Vector3(L.FOT0[f].x, L.FOT0[f].y + lyft, z); };
+    for (let k = 0; k < 2; k++) { lillaIK(mal); L.grp.position.y -= Math.min(...L.BEN_L.map(([, , , ta]) => VARLD(L.B[ta]).y - L.FOT0[ta].y)); }
+    lillaIK(mal); lillaSula(0);
+    ['tail_01', 'tail2', 'tail3', 'tail4', 'tail_05'].forEach((n, i) => vridL(n, -ut * 0.06 * (0.5 - 0.5 * Math.cos(fas - 0.7 * i)), 0.08 * Math.sin(fas - 0.6 * i), 0));
+  } else {
+    let k;
+    if (s < 29.0) k = { z: LZ1, y: 0, rot: 0, mark: 0 };
+    else if (hopp1) k = lillaHopp((s - 29.0) / HOPP_T, { z: LZ2, h: 0, rot: 0 }, { z: Z[0], h: H1, rot: 0 }, BAGE);
+    else if (vand) k = lillaHopp((s - 30.3) / 0.8, { z: Z[0], h: H1, rot: 0 }, { z: Z[0], h: H1, rot: -P / 2 }, 0.06);
+    else k = { z: Z[0], y: H1, rot: -P / 2, mark: H1 };
+    let lyft = 0, huk = k.huk ?? 0;
+    if (dans) {   // små hopp på stället på vartannat hopp-slag, med mjuk huk före och svikt efter (klockkurvor, som introts dans)
+      const klocka = (x, c, w) => Math.abs(x - c) < w ? 0.5 * (1 + Math.cos(P * (x - c) / w)) : 0;
+      for (const Ls of A3.slagL) { const t0 = Ls - 0.28; huk += 0.8 * klocka(t, t0 - 0.05, 0.13) + 0.7 * klocka(t, Ls + 0.07, 0.13);
+        if (t > t0 && t < Ls) { const u = (t - t0) / 0.28; lyft = 0.1 * 4 * u * (1 - u); k.luft = Math.sin(P * u); } }
+      k.y = H1 - 0.03 * huk + lyft;   // ytan står kvar (H1): fötterna dras in i luften men aldrig under stenens ovansida
+    }
+    rot = k.rot; mark = k.mark; L.grp.rotation.y = rot; L.grp.position.set(0, k.y, k.z); L.grp.updateMatrixWorld(true);
+    const ytaH = mark ?? null, tuck = 0.07 * (k.luft ?? 0);
+    lillaIK(f => { const r0 = new THREE.Vector3(L.FOT0[f].x, 0, L.FOT0[f].z).applyAxisAngle(new THREE.Vector3(0, 1, 0), rot).add(L.grp.position);
+      r0.y = ytaH !== null ? Math.max(ytaH, L.grp.position.y + tuck) + L.FOT0[f].y : L.grp.position.y + L.FOT0[f].y + tuck; return r0; });
+    // ingen häl genom ytan när benen böjs (som Rosies lagstaSula): kroppen lyfts så mycket som den lägsta sulpunkten skulle gå under
+    if (ytaH !== null) lillaSula(ytaH);
+  }
+  // huvudet, ansiktet och svansen
+  const nosR = nosen(), kamMal = lillaNos().addScaledVector(dir, 6).add(new THREE.Vector3(0, -1.2, 0)), frukt = FRUKT_MAL();
+  const tittRosie = nosR.clone().add(MOT_KAM), svans = (amp, f) => ['tail_01', 'tail2', 'tail3', 'tail4', 'tail_05'].forEach((n, i) => vridL(n, 0, amp * Math.sin(2 * P * f * s - 0.6 * i), 0));
+  if (s < 7.0) { lillaSikta(kamMal, 0.35 * (1 - R(s, 5.4, 6.4))); lillaSikta(frukt, R(s, 5.4, 6.6)); UTL.glad = 0.5 * (1 - R(s, 5.4, 6.2)); }
+  else if (s < 12.0) {   // tittar upp mot Rosie och frukten, sträcker sig (huvudet upp, på tå), når inte, ledsen
+    const str = R(s, 7.6, 8.4) * (1 - R(s, 9.5, 10.1)), ned = R(s, 9.7, 10.3);
+    lillaSikta(frukt, 1 - ned); lillaSikta(frukt, 0.8 * str);
+    lillaSikta(lillaNos().add(new THREE.Vector3(0, -0.9, 0.9)).add(MOT_KAM), 0.6 * ned);
+    UTL.oppen = 0.35 * str; UTL.ledsen = ned; svans(0.05 * (1 - ned), 0.8);
+  } else if (s < 17.3) {   // tittar på Rosie som nyper en klase och kommer ner, blir glad
+    lillaSikta(tittRosie, R(s, 12.0, 12.7)); UTL.ledsen = 1 - R(s, 12.2, 13.0); UTL.glad = 0.6 * R(s, 15.5, 16.5); svans(0.06 * R(s, 15, 16), 1.0);
+  } else if (s < 21.0) {   // sträcker sig upp mot Rosies mun och tar emot druvorna
+    const upp = R(s, 17.5, 18.3) * (1 - R(s, 18.8, 19.5));
+    lillaSikta(tittRosie, 0.6 * (1 - upp)); lillaSikta(A3.MOTE.clone().add(new THREE.Vector3(0, 0.25, 0)), upp); lillaSikta(kamMal, 0.4 * R(s, 19.0, 19.8));
+    UTL.oppen = 0.6 * R(s, 17.9, 18.3) * (1 - R(s, 18.6, 18.8)); BARL = R(s, 18.4, 18.7); UTL.glad = R(s, 18.8, 19.2); svans(0.1 * R(s, 18.8, 19.4), 1.2);
+  } else if (s < 26.0) {   // tuggar (fem tuggor, putande kinder, glada ögon), sväljer, glad
+    const tugga = s > 21.3 && s < 24.3 ? Math.sin(2 * P * 1.7 * (s - 21.3) + 0.6) : 0, svalj = s > 24.3 && s < 24.8 ? Math.sin(P * (s - 24.3) / 0.5) : 0;
+    lillaSikta(kamMal, 0.45); vridL('neck1', 0.05 * tugga - 0.05 * svalj, 0, 0);
+    UTL.oppen = 0.7 * Math.max(0, tugga) ** 1.5; UTL.full = R(s, 21.2, 21.5) * (1 - R(s, 24.3, 24.7)); BARL = s < 21.7 ? 1 : 0; UTL.glad = 1; svans(0.1, 1.2);
+  } else if (s < 31.1) {   // tittar på Rosie som hoppar upp, går fram, hoppar upp på den röda stenen, vänder sig mot kameran
+    lillaSikta(s < 29.0 ? tittRosie : kamMal, s < 29.0 ? 0.7 : 0.4 * R(s, 30.3, 31.0)); UTL.glad = 0.8; svans(0.08, 1.0);
+  } else {   // dansar och vinkar mot kameran: huvudet nickar på slaget, i vinket lutar hon huvudet från sida till sida
+    lillaSikta(kamMal, 0.55);
+    const v = s > 38.4 ? Math.sin(2 * P * 0.9 * (s - 38.4)) * R(s, 38.5, 38.9) * (1 - R(s, 41.6, 42.4)) : 0;
+    rullaL(0.25 * v);
+    UTL.glad = 1; svans(0.14, s > 38.4 ? 1.6 : 1 / (4 * BADD.slag));
+  }
+  BLINK_L = [3.2, 11.0, 16.0, 23.5, 34.6, 40.6].some(b => s > b && s < b + 0.13) ? 1 : 0;
+  L.grp.updateMatrixWorld(true);
+  L.skugga.position.set(L.grp.position.x, 0.003, L.grp.position.z);
+}
+// 2D-ansiktet (enklare än Rosies): mörka ögon med glans, glad båge, blink, aprikosa kinder, näsborrar och mun i #5a2e1a; allt i benet neck1
+function ansikteLilla() {
+  const L = LILLA; if (!L || !L.grp.visible) return; const S = L.S;
+  ctx.filter = `blur(${Math.max(1, W / 1920 * 3)}px)`;
+  for (const k of L.KINDER) { const [p, n] = varld(k), y = yta(p, n, 0.07 * 0.8 * S, 0.05 * 0.8 * S); if (!y.synlig) continue; ctx.fillStyle = `rgba(245,120,80,${0.5 + 0.3 * UTL.full})`; ellips(y, 0, 0, 1 + 0.6 * UTL.full, 1 + 0.5 * UTL.full); ctx.fill(); }
+  ctx.filter = 'none';
+  for (const k of L.NOS) { const [p, n] = varld(k), y = yta(p, n, 0.015 * S, 0.013 * S); if (!y.synlig || n.clone().normalize().dot(kam.position.clone().sub(p).normalize()) < 0.05) continue; ctx.fillStyle = 'rgba(90,46,26,0.92)'; ellips(y, 0, 0, 1, 1); ctx.fill(); }
+  const ER = 0.055 * 0.85 * S, EH = 0.068 * 0.85 * S;
+  const yt = L.OGON.map(k => { const [p, n] = varld(k); return [yta(p, n, ER, EH), n.clone().normalize().dot(kam.position.clone().sub(p).normalize())]; });
+  const c0 = yt[0][0].c, c1 = yt[1][0].c;
+  yt.forEach(([y, f], i) => { const k = Math.min(0.22, Math.max(0, (0.4 - f) * 0.45)), o = i ? c0 : c1; y.c = [y.c[0] + (o[0] - y.c[0]) * k, y.c[1] + (o[1] - y.c[1]) * k]; });
+  for (const [y, f] of yt) {
+    const smal = Math.min(1, Math.hypot(...y.u) / Math.max(1e-6, Math.hypot(...y.v))), tona = mjukk((f + 0.22) / 0.3) * mjukk((smal - 0.1) / 0.15);
+    if (!y.synlig || tona < 0.02) continue; ctx.globalAlpha = tona;
+    if (UTL.glad > 0.5) {   // stängt glatt öga: en båge uppåt
+      const up = y.v[1] < 0 ? 1 : -1, Pt = a => [y.c[0] + y.u[0] * Math.cos(a) + up * y.v[0] * (Math.sin(a) * 0.7 - 0.25), y.c[1] + y.u[1] * Math.cos(a) + up * y.v[1] * (Math.sin(a) * 0.7 - 0.25)];
+      ctx.strokeStyle = '#1d1416'; ctx.lineWidth = Math.max(2, Math.hypot(...y.v) * 0.34); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(...Pt(0.12 * Math.PI)); for (let a = 0.14; a <= 0.88; a += 0.04) ctx.lineTo(...Pt(a * Math.PI)); ctx.stroke(); ctx.globalAlpha = 1; continue; }
+    const h = BLINK_L > 0.5 ? 0.08 : 1 - 0.3 * UTL.ledsen;
+    ctx.fillStyle = '#1d1416'; ellips(y, 0, -(1 - h), 1, h); ctx.fill();
+    if (h > 0.45) { ctx.fillStyle = '#fff'; ellips(y, 0.29, 0.35, 0.33, 0.26); ctx.fill(); ctx.globalAlpha = tona * 0.8; ellips(y, -0.3, -0.4, 0.12, 0.1); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  // munnen: den bortre halvan döljs, tonas bort när nosen vänds bort; glad = större båge, ledsen = vänd; öppen = mörk oval med rosa tunga
+  const m = L.B.neck1.matrixWorld, o0 = varld(L.OGON[0])[0], o1 = varld(L.OGON[1])[0], mitt = o0.clone().add(o1).multiplyScalar(0.5), sida = o0.clone().sub(o1).normalize();
+  const mot = kam.position.clone().sub(mitt), cs = sida.dot(mot) / mot.length();
+  const pts = L.MUN.map(p => { const w = L.MC.clone().add(p.clone().sub(L.MC).multiplyScalar(0.85)).applyMatrix4(m); return [w.clone().sub(mitt).dot(sida), proj(w)]; });
+  const l = Math.max(1e-6, ...pts.map(([x]) => Math.abs(x))), grans = -l * (1 - Math.abs(cs)) * 0.9, sv = x => x * Math.sign(cs) - grans, syn = [];
+  pts.forEach(([x, q], i) => { if (i) { const [px_, pq] = pts[i - 1], a = sv(px_), b = sv(x); if ((a > 0) !== (b > 0)) { const u = a / (a - b); syn.push([pq[0] + (q[0] - pq[0]) * u, pq[1] + (q[1] - pq[1]) * u]); } } if (sv(x) > 0) syn.push(q); });
+  const vand = L.NOS.reduce((a, k) => { const [p, n] = varld(k); return a + n.normalize().dot(kam.position.clone().sub(p).normalize()); }, 0) / L.NOS.length, alfa = mjukk((vand + 0.3) / 0.25);
+  const pxPerM = Math.abs(proj(mitt.clone().add(new THREE.Vector3(0, 1, 0).applyQuaternion(kam.quaternion)))[1] - proj(mitt)[1]);
+  if (syn.length >= 3 && alfa > 0.02) { ctx.globalAlpha = alfa;
+    let j = omsampla(jamna(syn), 24);
+    { const a = j[0], b = j.at(-1), dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1, k = (1 + 0.7 * UTL.glad) * (1 - 2 * UTL.ledsen);
+      j = j.map(p => { const t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2, q = [a[0] + dx * t, a[1] + dy * t]; return [q[0] + (p[0] - q[0]) * k, q[1] + (p[1] - q[1]) * k]; }); }
+    ctx.strokeStyle = '#5a2e1a'; ctx.lineWidth = Math.max(2.5, 0.019 * S * pxPerM); ctx.lineCap = ctx.lineJoin = 'round';
+    if (UTL.oppen > 0.08) { const c = j[Math.floor(j.length / 2)], r0 = 0.05 * S * pxPerM * UTL.oppen, ova = () => { ctx.beginPath(); ctx.ellipse(c[0], c[1] - r0 * 0.2, r0 * 0.85, r0, 0, 0, 2 * Math.PI); };
+      ctx.fillStyle = '#4a1e10'; ova(); ctx.fill(); ctx.save(); ova(); ctx.clip(); ctx.fillStyle = '#e07a6a'; ctx.beginPath(); ctx.ellipse(c[0], c[1] + r0 * 0.55, r0 * 0.66, r0 * 0.5, 0, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+      ctx.lineWidth = Math.max(2, ctx.lineWidth * 0.7); ova(); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.moveTo(...j[0]); for (let i = 1; i < j.length - 1; i++) { const n2 = i === j.length - 2 ? j[i + 1] : [(j[i][0] + j[i + 1][0]) / 2, (j[i][1] + j[i + 1][1]) / 2]; ctx.quadraticCurveTo(j[i][0], j[i][1], n2[0], n2[1]); } ctx.stroke(); }
+    ctx.globalAlpha = 1; }
+  // druvorna i munnen (samma bild som Rosies tugga, lite mindre)
+  if (BARL > 0 && window.BIT_IMG) {
+    const mw = L.MC.clone().applyMatrix4(m).lerp(lillaNos(), 0.3), p0 = proj(mw), sk = 0.42 * pxPerM * KLASE_MPP * (0.7 + 0.3 * BARL), K = BIT;
+    ctx.save(); ctx.globalAlpha = Math.min(1, BARL * 3); ctx.translate(p0[0], p0[1]); ctx.rotate(0.25); ctx.drawImage(BIT_IMG, -K.bit_mitt[0] * sk, -K.bit_mitt[1] * sk, K.w * sk, K.h * sk); ctx.restore(); }
+}
+// Rosie i akt 3 (segmenten a3…): står överst och ser lilla dinon komma, nyper en klase till, vänder sig, hoppar ner till den röda stenen,
+// ger lilla dinon druvorna (nosen ner mot mötesplatsen A3.MOTE), tuggar, vänder sig, hoppar upp på den gula stenen, vänder sig mot kameran, dansar, vinkar
+const nickR = a => BEN.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(a, 0, 0, 'YXZ')));
+const lillaZ = s => s < 29.0 ? A3.lz(Math.max(0, s)) : s < 29.0 + HOPP_T ? LZ2 + (Z[0] - LZ2) * mjukk((s - 29.0 - 0.35 * HOPP_T) / (0.5 * HOPP_T)) : Z[0];
+const lillaH = s => new THREE.Vector3(0, 1.0 + (s >= 29.4 ? STEG_H : 0), lillaZ(s) + 0.6).add(MOT_KAM);
+function rosieAkt3(t, [a, b, typ, x, y, lv]) {
+  const sk = t - a, u = (t - a) / (b - a), s = t - A3.T, P = Math.PI, R = (v, a0, a1) => mjukk((v - a0) / (a1 - a0));
+  const svans = (amp, f) => ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, 0, amp * RG * Math.sin(2 * P * f * t - 0.7 * i), 0));
+  const sta = (rot, dx = 0, dy = 38 - vandKam * Math.cos(rot), dz = 0) => { vila(); hel.rotation.y = rot; DEL(dx, dy, dz); stallPa(NIVA(lv).z, NIVA(lv).h); };
+  blink = [[5.5, 'a3in'], [2.2, 'a3titta'], [1.0, 'a3ata'], [0.9, 'a3vanta'], [3.4, 'a3dans'], [2.6, 'a3vinka']].some(([b0, n]) => n === typ && sk > b0 && sk < b0 + 0.13) ? 1 : 0;
+  if (typ === 'a3in') {   // står kvar överst, glad; ser lilla dinon komma, blir förvånad
+    stracka(0, vandKam + 55 * (1 - R(sk, 0.2, 1.4))); stallPa(NIVA(3).z, NIVA(3).h);
+    const w = R(sk, 2.6, 3.3); sikta(lillaH(s), 0.8 * w); UT.glad = 1 - 0.7 * R(sk, 2.6, 3.0); UT.forv = 0.5 * w * (1 - R(sk, 4.2, 4.8)); svans(4 + 8 * (1 - R(sk, 0.5, 2.5)), 1.2); return 0; }
+  if (typ === 'a3titta') {   // tittar på lilla dinon som sträcker sig, lite ledsen med henne, sedan en idé: tittar på frukten
+    stracka(0, vandKam); stallPa(NIVA(3).z, NIVA(3).h); sikta(lillaH(s), 0.8 * (1 - R(sk, 3.9, 4.4))); sikta(FRUKT_MAL(), R(sk, 4.0, 4.6));
+    UT.ledsen = 0.4 * R(sk, 2.8, 3.2) * (1 - R(sk, 3.8, 4.1)); UT.forv = 0.6 * R(sk, 3.9, 4.2); svans(4, 0.8); return 0; }
+  if (typ === 'a3nyp') {   // nyper en klase till (som ätandet): munnen öppnas mot klasen, nappar, druvorna blir kvar i munnen, tittar ner på lilla dinon
+    const tug = sk > 0.55 && sk < 0.9 ? Math.sin(P * (sk - 0.55) / 0.35) : 0;
+    stracka(NA_K * R(sk, 0, 0.45) * (1 - 0.8 * R(sk, 0.95, 1.5)), vandKam); nickR((-7 * R(sk, 0.15, 0.55) * (1 - R(sk, 0.6, 0.85)) + 6 * tug) * RG);
+    stallPa(NIVA(3).z, NIVA(3).h); sikta(FRUKT_MAL(), 1 - R(sk, 0, 0.45)); sikta(lillaH(s), 0.7 * R(sk, 1.0, 1.5));
+    UT.oppen = 1.35 * R(sk, 0.1, 0.45) * (1 - R(sk, 0.55, 0.65)); UT.forv = sk < 0.6 ? 0.4 * R(sk, 0.1, 0.45) : 0; UT.glad = R(sk, 0.9, 1.2);
+    window.PALM_GUNG = sk > 0.75 ? 1.6 * RG * Math.sin(2 * P * 1.3 * (sk - 0.75)) * Math.exp(-(sk - 0.75) * 1.4) : 0; window.BAR = sk > 0.6 ? 1 : 0; return 0; }
+  if (typ === 'a3vand') {   // vänder sig på stället med små trippsteg (som i akt 1), förbi kameran
+    const rr = x + (y - x) * mjukk(u), f = Math.abs(rr) / P; vila(); hel.rotation.y = rr; klippPa(SPRING, 1.2 * u, 0.35 * Math.sin(P * u));
+    DEL(0, 38 - vandKam * (1 - 2 * f), 0); stallPa(NIVA(lv).z, NIVA(lv).h); window.BAR = lv === 3 ? 1 : 0; UT.glad = lv === 3 ? 0.6 : 1; return 0; }
+  if (typ === 'a3ge') {   // nosen ner mot lilla dinon, druvorna går över till henne (BARL i lillaPose), Rosie har kvar några
+    sta(-P); const ner = R(sk, 0.1, 0.9) * (1 - R(sk, 1.6, 2.3)); sikta(A3.MOTE, 0.7 * ner); sikta(A3.MOTE.clone().add(new THREE.Vector3(0, 0.2, 0)).add(MOT_KAM), 0.6 * R(sk, 1.8, 2.4));
+    window.BAR = 1; window.BAR_S = sk < 1.1 ? 1 : 0.6; UT.glad = R(sk, 1.3, 1.7); svans(10 * R(sk, 1.3, 1.8), 1.2); return 0; }
+  if (typ === 'a3ata') {   // de äter tillsammans: fem tuggor, putande kinder, sväljer, fnissar
+    const tugga = sk > 0.3 && sk < 3.3 ? Math.sin(2 * P * 1.7 * (sk - 0.3)) : 0, svalj = sk > 3.3 && sk < 3.8 ? Math.sin(P * (sk - 3.3) / 0.5) : 0;
+    sta(-P, 0, 38 + vandKam + 20 * R(sk, 0, 0.6)); nickR((-7 * Math.max(0, tugga) + 2 * Math.max(0, -tugga) - 6 * svalj + 3 * Math.sin(2 * P * 2 * sk) * R(sk, 3.9, 4.1) * (1 - R(sk, 4.6, 4.9))) * RG);
+    hel.updateMatrixWorld(true); sikta(A3.MOTE.clone().add(new THREE.Vector3(0, 0.2, 0)).add(MOT_KAM), 0.6 * (1 - R(sk, 0, 0.6)));
+    UT.oppen = 0.75 * Math.max(0, tugga) ** 1.5; UT.full = R(sk, 0.25, 0.55) * (1 - R(sk, 3.35, 3.7)) * (0.7 + 0.3 * Math.max(0, -tugga)); UT.glad = 1;
+    window.BAR = sk < 0.6 ? 1 : 0; window.BAR_S = 0.6; svans(10, 1.2); return 0; }
+  if (typ === 'a3vanta') {   // på den gula stenen, vänd mot kameran, tittar på lilla dinon som hoppar upp
+    sta(-P / 2, -4); sikta(lillaH(s), 0.7 * (1 - R(sk, 1.3, 1.9))); UT.glad = 1; svans(10, 1.2); return 0; }
+  if (typ === 'a3dans') {   // små hopp på stället på vartannat hopp-slag (lilla dinon på de andra), huk före och svikt efter i klockkurvor, nick på hennes slag
+    const klocka = (v, c, w) => Math.abs(v - c) < w ? 0.5 * (1 + Math.cos(P * (v - c) / w)) : 0; let huk = 0, luft = 0, lyft = 0, nick = 0;
+    for (const Ls of A3.slagR) { const t0 = Ls - 0.3; huk += 0.8 * klocka(t, t0 - 0.05, 0.13) + 0.7 * klocka(t, Ls + 0.07, 0.13);
+      if (t > t0 && t < Ls) { const v = (t - t0) / 0.3; luft = Math.sin(P * v); lyft = 0.13 * 4 * v * (1 - v); } }
+    for (const Ls of A3.slagL) nick += klocka(t, Ls, 0.22);
+    vila(); hel.rotation.y = -P / 2;
+    for (const [o, n] of [['frontLeg.L_01', 'frontLwr.L'], ['frontLeg.R_01', 'frontLwr.R'], ['rearLeg.L_01', 'rearHorselink.L'], ['rearLwr.R', 'rearHorselink.R']]) BENLYFT(o, n, 0.5 * Math.min(1, luft * 1.2));
+    DEL(16 * huk - 14 * luft + 7 * nick, 38, 0); vrid('chest', 6 * RG * huk, 0, 0); stallPa(NIVA(2).z, NIVA(2).h); hel.position.y += lyft; hel.updateMatrixWorld(true);
+    ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, (5 * huk - 10 * luft) * RG, 14 * RG * Math.sin(P * (t - A3.slagR[0]) / (2 * BADD.slag) - 0.7 * i), 0));
+    UT.glad = 1; return 0; }
+  // vinkar med huvudet (lutar det från sida till sida), nickar, svansen viftar; sedan står hon glad medan kritringen sluts
+  const v = typ === 'a3vinka' ? Math.sin(2 * P * 0.9 * sk) * R(sk, 0.1, 0.5) * (1 - R(sk, 3.2, 4.0)) : 0, nick = typ === 'a3vinka' ? Math.sin(P * Math.min(1, Math.max(0, (sk - 3.9) / 0.6))) : 0;
+  sta(-P / 2, -4 + 10 * nick, 38 + 6 * v, 14 * v); UT.glad = 1; svans(typ === 'a3vinka' ? 14 : 8, 1.6); return 0;
+}
 const KAM_Y = +(q.get('kamy') ?? 0.03);   // kamerans lutning (0,12 förut): nästan i ögonhöjd, så horisonten ligger nära mitten som i bakgrundsbilden
 const HEL_FILM = q.get('film') === 'hel', RUNDA_FILM = q.get('film') === 'runda' || HEL_FILM, RUNDA = [];
 const HT = [], GA_D = 2.6;   // gången in: 2,6 m fram till platsen före första stenen
@@ -696,18 +967,22 @@ if (HEL_FILM && LANG) HT.push(...AKT1);   // titta 5 s (förut 3,4): hon ser fru
       const T = { in: [a, a + 0.4], rit: [a + 0.6, a + 0.6 + rit] }; T.vanta = [T.rit[1] + 0.2, T.rit[1] + 1.0]; const f0 = T.vanta[1] + 0.5;
       T.ut = [f0, f0 + 0.8]; RUNDA.push({ T, fyll: [f0, f0 + 0.6], studs: f0 + 0.6 }); const svans = 1.3 + (HEL_FILM ? [2.2, 1.8, 1.4][i] : 0);   /* tid för dinons reaktion och Malins replik efter att stenen landat */ HT.push([a, f0 + svans, 'rita', i]); t = f0 + svans; }
     HT.push([t, t + HOPP_T, 'hopp', i, i + 1]); t += HOPP_T; const sl = HEL_FILM ? 4.2 : 2.4; HT.push([t, t + sl, 'stracka', i + 1]); t += sl; }
-  if (HEL_FILM) { HT.push([t, t + 6, 'ata', 3], [t + 6, t + 11, 'tack', 3], [t + 11, t + 18.5, 'hejda', 3]); t += 18.5; window.HOPP_LANGD = t; }
+  if (HEL_FILM) { HT.push([t, t + 6, 'ata', 3], [t + 6, t + 11, 'tack', 3]); t += 11;
+    if (LANG) t = akt3(t); else { HT.push([t, t + 7.5, 'hejda', 3]); t += 7.5; }   // lång version: akt 3 (lilla dinon) i stället för zoomen ut
+    window.HOPP_LANGD = t; }
   else window.HOPP_LANGD = t + 0.6; }
 const SEG = typ => HT.find(h => h[2] === typ);
 const MOT_KAM = new THREE.Vector3(-0.45, 0, 0.2);   // målet flyttas lite mot kameran, så att ansiktet syns medan hon tittar
 const FRUKT_MAL = () => (window.KL ?? new THREE.Vector3(NA.x, FRUKT.min.y, Z3 + NA.z)).clone().add(new THREE.Vector3(0, 0.12, 0)).add(MOT_KAM);
 const STEN_MAL = i => new THREE.Vector3(0, STEG_H * (i + 1) * 0.6, Z[i]).add(MOT_KAM);
 function hoppFilmPose(t) {
-  for (const k in UT) UT[k] = 0; blink = 0; window.PALM_GUNG = 0; window.KLASE_GUNG = 0; window.BAR = 0; { const A = HT.find(h => h[2] === 'ata'); window.KLASE_AT = !!A && t >= A[0] + 0.55; }
+  for (const k in UT) UT[k] = 0; blink = 0; window.PALM_GUNG = 0; window.KLASE_GUNG = 0; window.BAR = 0; window.BAR_S = 1; { const A = HT.find(h => h[2] === 'ata'); window.KLASE_AT = !!A && t >= A[0] + 0.55; }
   const seg = HT.find(([a, b]) => t >= a && t < b);
   if (!seg) { const i = t < HT[0][0] ? 0 : 3; vila(); DEL(0, 38 - vandKam, 0); stallPa(NIVA(i).z, NIVA(i).h); if (i === 3) { stracka(NA_K, vandKam); stallPa(NIVA(3).z, NIVA(3).h); UT.glad = 1; } return 0; }
   const [a, b, typ, x, y] = seg, u = (t - a) / (b - a);
   if (typ === 'hopp') { hoppa(u, x, y); return 0; }
+  if (typ === 'hopp2') { hoppa(u, x, y, seg[5]); window.BAR = x >= 2 && y < x ? 1 : 0; return 0; }   // akt 3: nedför trappan (bär druvorna) och upp igen
+  if (typ.startsWith('a3')) return rosieAkt3(t, seg);
   if (typ === 'rita') { vila(); DEL(-6, 38 - vandKam, 0); stallPa(NIVA(x).z, NIVA(x).h); sikta(STEN_MAL(x), mjukk((t - a) / 0.6) * (1 - mjukk((t - b + 0.5) / 0.5))); return 0; }   // tittar på stenen kritan ritar, sedan på frukten   // står och tittar på när kritan ritar
   if (typ === 'ga' && HEL_FILM) {   // springer in (springklippet, fasen ur sträckan så fötterna står still), bromsar mjukt
     // inbromsningen (Sanna 20/12: "polish motion on intro"): hon lutar sig bakåt och lyfter huvudet medan farten sjunker
@@ -799,7 +1074,8 @@ function hoppFilmPose(t) {
 // kameran följer nivån hon står på (marken, sten 1–3), inte kroppens studs i springet och hoppen (Sanna 20/12: "intro run is a bit not smooth,
 // maybe bc camera follows up and down"); mellan nivåerna glider den mjukt under hoppet
 const nivaY = t => { const seg = HT.find(([a, b]) => t >= a && t < b); if (!seg) return STA_Y + NIVA(t < HT[0][0] ? 0 : 3).h;
-  const [a, b, typ, x, y] = seg; if (typ === 'hopp') return STA_Y + NIVA(x).h + (NIVA(y).h - NIVA(x).h) * mjukk((t - a) / (b - a));
+  const [a, b, typ, x, y] = seg; if (typ === 'hopp' || typ === 'hopp2') return STA_Y + NIVA(x).h + (NIVA(y).h - NIVA(x).h) * mjukk((t - a) / (b - a));
+  if (typ.startsWith('a3')) return STA_Y + NIVA(seg[5]).h;
   return STA_Y + (typ === 'rita' || typ === 'stracka' || typ === 'ata' || typ === 'tack' || typ === 'hejda' ? NIVA(x ?? 3).h : 0); };
 const kamFor = t => { hoppFilmPose(Math.max(0, t)); const p = hel.position.clone(); p.y = nivaY(Math.max(0, t)); return p; };
 // kamerans vyer i hela filmen (utöver halvnära som följer Rosie och glidningen när kritan ritar): [segment, mål, bildens höjd i m, tonas ut]
@@ -822,6 +1098,14 @@ async function hoppFilm(t) {
   window.HOJD_K = 0;
   for (const [typ, m, b, ut = true] of KAMVY) { const S = SEG(typ); if (!S) continue; const [a, e] = typ === 'titta' ? [S[0], SEG('forsok')[1]] : [S[0], S[1]];
     const w = mjukk((t - a + 0.3) / 1.0) * (ut ? 1 - mjukk((t - e + 0.2) / 1.0) : 1); if (w > 0) { mal.lerp(m, w); bred += (b - bred) * w; if (LANG && typ === 'hejda') window.HOJD_K = w; } }
+  // akt 3: egna bildutsnitt (sekunder in i akten, mål, bildens höjd, glidning; 0 = rakt klipp): lilla dinon kommer (helbild), sträcker sig (halvnära),
+  // Rosie nyper (närbild), nedför trappan (helbild), druvorna (tvåbild), upp på stenarna, dansen och vinket
+  if (A3 && t >= A3.T - 0.5) { A3.kam ??= [[0, new THREE.Vector3(0, 1.55, -2.9), 4.3, 1.2], [7.0, new THREE.Vector3(0, 1.2, -3.9), 2.5, 1.0], [11.8, new THREE.Vector3(0, N3.y - 0.3, N3.z - 0.3), 2.1, 0],
+      [14.4, new THREE.Vector3(0, 1.5, -2.2), 3.9, 1.2], [17.6, new THREE.Vector3(0, 1.2, -3.6), 2.2, 1.0], [26.0, new THREE.Vector3(0, 1.45, -2.6), 3.6, 1.2],
+      [30.8, new THREE.Vector3(0, 1.35, -2.0), 3.0, 1.0], [38.4, new THREE.Vector3(0, 1.5, -1.8), 2.6, 1.4]];
+    let i = -1; A3.kam.forEach((k, j) => { if (t >= A3.T + k[0]) i = j; });
+    if (i >= 0) { const [s0, m, b0, d] = A3.kam[i], w = d ? mjukk((t - A3.T - s0) / d) : 1, pm = i ? A3.kam[i - 1][1] : mal.clone(), pb = i ? A3.kam[i - 1][2] : bred;
+      mal.copy(pm.clone().lerp(m, w)); bred = pb + (b0 - pb) * w; } }
   // trollsländan i bild (Sanna 21/12: "consider how camera can cut to show trollslända"): raka klipp i skaka-segmentet,
   // halvnära på kronan som följer den ner, närbild på Rosie och trollsländan medan den svävar, tillbaka till helbild när den flyger bort
   { const SK = LANG && SEG('skaka'), sk = SK ? t - SK[0] : -1;
@@ -842,21 +1126,33 @@ async function hoppFilm(t) {
     window.KAMBLICK = [[RUNDA[0].studs + 0.6, RUNDA[0].studs + 2.3], [sk[0] + 7.0, sk[0] + 8.6], [p3 + 1.2, p3 + 2.6]]; }
   { const w = (window.KAMBLICK ?? []).reduce((m, [a, b]) => Math.max(m, mjukk((t - a) / 0.35) * (1 - mjukk((t - b + 0.35) / 0.35))), 0);
     if (w > 0.01) { sikta(nosen().addScaledVector(dir, 6).add(new THREE.Vector3(0, -1.6, 0)), w); hel.updateMatrixWorld(true); } }
+  lillaPose(t, dir);
   kam.position.copy(mal).addScaledVector(dir, bred / (2 * Math.tan(15 * Math.PI / 180))); kam.lookAt(mal); if (window.PITCH) kam.rotateX(window.PITCH); kam.clearViewOffset(); kam.updateMatrixWorld();
   skuggaF.position.set(0, (window.YTA ?? 0) + 0.003, hel.position.z);
   sol.position.copy(hel.position).add(SOL_OFF); sol.target.position.copy(hel.position); sol.target.updateMatrixWorld();
-  trollStall(t); scen.onBeforeRender = () => {}; vandKort(); r.render(scen, kam); ansikte();
+  trollStall(t); scen.onBeforeRender = () => {}; vandKort(); r.render(scen, kam); ansikte(); ansikteLilla();
 }
 // kontroll: ingen fot går in i en sten. För varje bildruta och fot: sulans lägsta punkt mot ovankanten på den sten som ligger under foten
 // (stenens fotavtryck som en ellips BRED × DJUP); också marken. Ger den djupaste träffen.
-function fotKoll() { const v = new THREE.Vector3(), ut = []; let varst = { d: 0 };
+function fotKoll() { const v = new THREE.Vector3(), ut = []; let varst = { d: 0 }, lilla = { d: 0 }, dinor = { d: 9 }, rosie3 = { d: 0 };
   for (let t = 0; t < window.HOPP_LANGD; t += 1 / 30) { hoppFilmPose(t); hel.updateMatrixWorld(true); kropp.skeleton.update();
     for (const [, , f] of BENEN) { let m = 9, cx = 0, cz = 0, n = 0;
       for (const i of SULA_FOT[f]) { kropp.getVertexPosition(i, v); v.applyMatrix4(kropp.matrixWorld); m = Math.min(m, v.y); cx += v.x; cz += v.z; n++; }
       cx /= n; cz /= n; m -= KANT; let yta = 0;
       Z.forEach((z, i) => { const dx = cx / (BRED / 2), dz = (cz - z - FOTZ) / (DJUP / 2); if (dx * dx + dz * dz < 1) yta = Math.max(yta, STEG_H * (i + 1)); });
-      const d = yta - m; if (d > varst.d) varst = { d: +d.toFixed(3), t: +t.toFixed(2), fot: f, yta }; } }
-  return varst; }
+      const d = yta - m; if (d > varst.d) varst = { d: +d.toFixed(3), t: +t.toFixed(2), fot: f, yta }; if (A3 && t >= A3.T && d > rosie3.d) rosie3 = { d: +d.toFixed(3), t: +(t - A3.T).toFixed(2), fot: f }; }
+    if (A3 && t >= A3.T) { lillaPose(t, new THREE.Vector3(-1, KAM_Y, 0.45).normalize()); const km = LILLA.km[0]; km.skeleton.update();
+      for (const i of LILLA.SULOR) { km.getVertexPosition(i, v); v.applyMatrix4(km.matrixWorld); const m = v.y - KANT * 0.9; let yta = 0;
+        Z.forEach((z, k) => { const dx = v.x / (BRED / 2), dz = (v.z - z - FOTZ) / (DJUP / 2); if (dx * dx + dz * dz < 1) yta = Math.max(yta, STEG_H * (k + 1)); });
+        const d = yta - m; if (d > lilla.d) lilla = { d: +d.toFixed(3), t: +(t - A3.T).toFixed(2), yta }; }
+      // dinorna går inte in i varandra: närmaste hudpunkter (var tionde), när lådorna möts
+      const lb = new THREE.Box3().setFromObject(LILLA.grp, true), rb = new THREE.Box3().setFromObject(hel, true);
+      if (lb.intersectsBox(rb.clone().expandByScalar(0.1))) { const ra = [], pos = kropp.geometry.attributes.position, w = new THREE.Vector3();
+        for (let i = 0; i < pos.count; i += 10) { kropp.getVertexPosition(i, w); ra.push(w.clone().applyMatrix4(kropp.matrixWorld)); }
+        const lp = km.geometry.attributes.position; for (let i = 0; i < lp.count; i += 10) { km.getVertexPosition(i, w); w.applyMatrix4(km.matrixWorld); if (!rb.containsPoint(w)) continue;
+          for (const q2 of ra) { const dd = q2.distanceTo(w); if (dd < dinor.d) dinor = { d: +dd.toFixed(3), t: +(t - A3.T).toFixed(2) }; } } } } }
+  if (A3) { hoppFilmPose(A3.T + 18.4); const nr = nosen(); lillaPose(A3.T + 18.4, new THREE.Vector3(-1, KAM_Y, 0.45).normalize()); dinor.nosar = +nr.distanceTo(lillaNos()).toFixed(3); dinor.rosieNos = nr.toArray().map(x => +x.toFixed(2)); dinor.lillaNos = lillaNos().toArray().map(x => +x.toFixed(2)); }
+  return A3 ? { rosie: varst, rosie_akt3: rosie3, lilla, dinor } : varst; }
 if (q.get('film') === 'hopp') { window.DURATION = window.HOPP_LANGD; window.seek = async t => hoppFilm(t); if (q.has('koll')) window.TIDER = { ...window.TIDER, fotkoll: fotKoll() }; }
 
 // ---- Steg 3: kritan ritar stenarna (?film=runda) ----
@@ -907,6 +1203,12 @@ function ritaStenar(t) {
     const t0 = hp[1] + 0.6, t1 = nasta ? nasta[0] + 0.6 : t0 + 4; if (t < t0 - 0.3 || t > t1) continue;
     // i bildens övre vänstra hörn (Sanna 21/12: "make sticker sit in top corner of video"); kritan kommer in uppe till höger
     h += klistermarke(t, { x: 170, y: 170, d: 190, t0, t1, siffra: String(i + 1), tilt: [-5, 4, -4][i] }); }
+  // slutet (lång version): kritringen sluts runt Rosies ansikte till svart (Kritans musik: mjuk, nästan rund, iris 0 / 1,0 / 1,5 / 2,2 s)
+  const SL = A3 && SEG('a3slut'), e = SL ? t - SL[0] : -1;
+  if (e >= 0) { const R0 = 1400, RING = 400, rr = e < 1.5 ? R0 + (RING - R0) * mjukk(e / 1.0) : RING * (1 - mjukk((e - 1.5) / 0.7)), [cx, cy] = tillBild(window.ogonMitt());
+    const N = 720, ring = 'M' + Array.from({ length: N + 1 }, (_, j) => { const a = j / N * 2 * Math.PI, q2 = rr * (1 + 0.007 * Math.sin(3 * a + t * 0.5) + 0.008 * Math.sin(5 * a - t * 0.4));
+      return `${(cx + q2 * Math.cos(a)).toFixed(1)} ${(cy + q2 * Math.sin(a)).toFixed(1)}`; }).join('L') + 'Z';
+    h += `<path d="M-50 -50H1970V1130H-50Z ${rr > 1 ? ring : ''}" fill="#101010" fill-rule="evenodd"/>` + (rr > 1 ? `<path d="${ring}" fill="none" stroke="#fff8e0" stroke-width="${Math.min(14, rr / 4).toFixed(1)}" stroke-linejoin="round"/>` : ''); }
   ov.innerHTML = h;
 }
 if (RUNDA_FILM) { window.DURATION = window.HOPP_LANGD; window.seek = async t => { stenSyns(t); await hoppFilm(t); ritaStenar(t); };
@@ -942,10 +1244,10 @@ if (HEL_FILM) {
   const s2 = H('stracka', 2); ef(pa(s2, 0.4), 'dinon-undrar/dinon-undrar-1', 0.8); malin(pa(s2, 0.4) + 1.3, 's09-nastan');
   malin(H('hopp', 2)[1] + 0.6, 's10-tre');
   const s3 = H('stracka', 3); ef(pa(s3, 0.35), 'dinon-glad/dinon-glad-1', 0.8); malin(pa(s3, 0.35) + 1.4, 's11-nar');
-  const at = H('ata'), ta = H('tack'), hd = H('hejda');
+  const at = H('ata'), ta = H('tack'), hd = H('hejda') ?? H('a3vinka');   // lång version: slutmusiken från vinket
   ef(at[0] + 0.55, 'mums/mums-1', 0.9); ef(at[0] + 1.5, 'mums/mums-2', 0.7); ef(at[0] + 3.0, 'mums/mums-3', 0.6); malin(at[0] + 2.2, 's12-mums'); ef(at[0] + 4.9, 'dinon-fniss/dinon-fniss-2', 0.8);
   ef(ta[0] + 0.4, 'dinon-glad/dinon-glad-2', 0.8); malin(ta[0] + 1.5, 's13-tack');
-  ef(hd[0] + 0.6, 'dinon-fniss/dinon-fniss-1', 0.8); malin(hd[0] + 1.8, 's14-hejda');
+  if (!LANG) { ef(hd[0] + 0.6, 'dinon-fniss/dinon-fniss-1', 0.8); malin(hd[0] + 1.8, 's14-hejda'); }
   if (LANG) {   // akt 1: hoppen, springet, puffarna, trollsländan
     HOPP1.forEach((Lt, i) => { ef(Lt - 0.5, `hopp-mjuk/hopp-mjuk-${i + 2}`, 0.6); ef(Lt, `landa-mjuk/landa-mjuk-${i + 1}`, 0.6); });
     malin(HOPP1[0] + 0.1, 'l03-hoppar'); ef(HOPP1[1] + 0.5, 'dinon-ledsen/dinon-ledsen-1', 0.8);
@@ -953,6 +1255,19 @@ if (HEL_FILM) {
     ef(sk[0] + 3.0, 'dinon-oj/dinon-oj-1', 0.8); malin(sk[0] + 4.0, 'l05-trollslanda'); ef(sk[0] + 5.0, 'dinon-fniss/dinon-fniss-1', 0.6);
     ef(sk[0] + 6.6, 'dinon-ledsen/dinon-ledsen-2', 0.8); malin(sk[0] + 7.2, 'l06-ingen-frukt');
     malin(RUNDA[2].studs + 1.0, 'l14-bla');
+    // akt 3: lilla dinon piper (pip-dino), Rosie med sina läten; Malin efter handlingen
+    const A = A3.T;
+    ef(A + 2.6, 'pip-dino/pip-dino-1', 0.7); ef(A + 3.2, 'dinon-oj/dinon-oj-1', 0.7); malin(A + 3.9, 'l19-lilla');
+    ef(A + 8.0, 'pip-dino/pip-dino-2', 0.7); ef(A + 9.9, 'pip-dino-trott/pip-dino-trott-1', 0.6); malin(A + 10.6, 'l20-nar-inte');
+    ef(A + 12.6, 'mums/mums-4', 0.8); ef(A + 12.65, 'prassel-lov/prassel-lov-1', 0.35);
+    HT.filter(h => h[2] === 'hopp2').forEach((h, i) => { ef(pa(h, 0.3), `hopp-mjuk/hopp-mjuk-${i % 6 + 1}`, 0.6); ef(pa(h, 0.85), `landa-mjuk/landa-mjuk-${i % 8 + 1}`, 0.7); });
+    ef(A + 29.0 + 0.3 * HOPP_T, 'hopp-mjuk/hopp-mjuk-4', 0.5); ef(A + 29.0 + 0.85 * HOPP_T, 'landa-mjuk/landa-mjuk-6', 0.55); ef(A + 31.0, 'landa-mjuk/landa-mjuk-2', 0.35);
+    ef(A + 18.6, 'pip-dino/pip-dino-1', 0.7); ef(A + 18.95, 'dinon-glad/dinon-glad-2', 0.7); malin(A + 19.6, 'l21-delar');
+    ef(A + 21.4, 'mums/mums-2', 0.8); ef(A + 22.1, 'mums/mums-5', 0.5); malin(A + 22.0, 'l22-mums-bada'); ef(A + 23.0, 'mums/mums-6', 0.45);
+    ef(A + 25.0, 'dinon-fniss/dinon-fniss-2', 0.7); ef(A + 25.3, 'pip-dino/pip-dino-3', 0.6);
+    [...A3.slagR, ...A3.slagL].forEach(Ls => ef(Ls, `landa-mjuk/landa-mjuk-${1 + Math.round(Ls * 7) % 8}`, 0.3)); malin(A + 33.0, 'l23-dansar');
+    ef(A + 38.6, 'pip-dino/pip-dino-2', 0.7); malin(A + 39.2, 'l24-hejda'); ef(A + 42.3, 'dinon-hej/dinon-hej-1', 0.8);   // l24 "Hej då, lilla dinon!": lilla dinon vinkar och piper först, Rosie säger hej på sin nick efteråt
+    ef(A + 43.5, 'swoosh/swoosh-2', 0.3);
     }
   L.push({ t: 0, fil: EF + 'dino-natur/dino-natur-1.m4a', vol: 0.5, langd: DUR, loop: true, fadeIn: 1.0, fade: 2.0 });
   L.push({ t: 0, fil: MU + 'dino-jingel-b.m4a', vol: 0.38 });

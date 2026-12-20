@@ -88,3 +88,7 @@ ElevenLabs v4, en tagning för alla repliker, delad vid pauserna. 0,6 s paus och
 
 - **Kritan:** syns kritan i DA-2, eller bara linjen som ritar?
 - **Slutet:** stannar Rosie överst, eller hoppar hon ner och äter på marken?
+
+## Lång version, akt 3 (21/12)
+
+Byggd enligt `manus-lang.md` 12–17, se README.md *Akt 3*. Avvikelser från manuset: Rosie lägger inte frukten på marken (dinorna når inte ner dit med halsen) utan ger druvorna från nos till nos, från den röda stenen ner till lilla dinon. Lilla dinon står ett steg framför den röda stenen, inte intill den, så att Rosie får plats att luta sig ner. Båda vänder sig mot kameran på sina stenar innan de dansar.
