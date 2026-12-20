@@ -1,14 +1,6 @@
 {
- "at": 1797767431,
+ "at": 1797767640,
  "jobb": [
-  {
-   "text": "produktion/three-rum/da4-stilprov",
-   "vad": "render",
-   "koad": 1797766117,
-   "start": 1797766117,
-   "slut": 1797766119,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-5/bygg-utkast5.sh",
    "vad": "render",
    "koad": 1797767429,
-   "start": 1797767430
+   "start": 1797767430,
+   "slut": 1797767639,
+   "kod": 0
   }
  ]
 }
