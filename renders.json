@@ -1,5 +1,5 @@
 {
- "at": 1797802062,
+ "at": 1797802421,
  "jobb": [
   {
    "text": "produktion/meshy-prov/katt/index.html",
@@ -120,6 +120,11 @@
    "start": 1797802007,
    "slut": 1797802062,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "förhandsvisning",
+   "koad": 1797802420
   }
  ]
 }
