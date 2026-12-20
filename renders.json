@@ -1,5 +1,5 @@
 {
- "at": 1797803643,
+ "at": 1797803700,
  "jobb": [
   {
    "text": "produktion/meshy-prov/kanin/kanin3-film.mjs",
@@ -7,14 +7,6 @@
    "koad": 1797798120,
    "start": 1797798120,
    "slut": 1797798185,
-   "kod": 0
-  },
-  {
-   "text": "produktion/meshy-prov/kanin/kanin3-film.mjs",
-   "vad": "render",
-   "koad": 1797798120,
-   "start": 1797798120,
-   "slut": 1797798179,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "förhandsvisning",
    "koad": 1797803641,
-   "start": 1797803641
+   "start": 1797803641,
+   "slut": 1797803700,
+   "kod": 0
   }
  ]
 }
