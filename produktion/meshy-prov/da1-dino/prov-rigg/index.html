@@ -103,6 +103,10 @@ const KOMBO = {
     for (const k of ['frontLeg.L_01', 'frontLeg.R_01']) vrid(k, -0.35 * v, 0, 0); for (const k of ['frontLwr.L', 'frontLwr.R']) vrid(k, 0.5 * v, 0, 0);
     for (const k of ['rearLeg.L_01', 'rearLwr.R']) vrid(k, 0.35 * v, 0, 0); for (const k of ['rearHorselink.L', 'rearHorselink.R']) vrid(k, 0.4 * v, 0, 0);
     vrid('neck1', 0, 0, 0.35 * v); vrid('head', 0, 0, 0.3 * v); SVANS.forEach(n => vrid(n, 0, 0.12 * v, 0)); },
+  // vika: benen vikta mot magen som i sov-läget (poser-sessionen 20/12: fram övre +35, knä +85, bak övre −55, hasa +100), utan rullning så att knäna syns
+  vika: v => { const g = Math.PI / 180;
+    for (const k of ['frontLeg.L_01', 'frontLeg.R_01']) vrid(k, 35 * g * v, 0, 0); for (const k of ['frontLwr.L', 'frontLwr.R']) vrid(k, 85 * g * v, 0, 0);
+    for (const k of ['rearLeg.L_01', 'rearLwr.R']) vrid(k, -55 * g * v, 0, 0); for (const k of ['rearHorselink.L', 'rearHorselink.R']) vrid(k, 100 * g * v, 0, 0); },
   strack: v => { vrid('chest', -0.25 * v, 0, 0); vrid('hips', 0.12 * v, 0, 0); vrid('neck1', -0.45 * v, 0, 0); vrid('head', -0.45 * v, 0, 0);
     for (const k of ['frontLeg.L_01', 'frontLeg.R_01']) vrid(k, -0.5 * v, 0, 0); for (const k of ['frontLwr.L', 'frontLwr.R']) vrid(k, 0.25 * v, 0, 0);
     for (const k of ['rearLeg.L_01', 'rearLwr.R']) vrid(k, 0.25 * v, 0, 0); SVANS.forEach(n => vrid(n, -0.12 * v, 0, 0)); },
@@ -138,6 +142,9 @@ for (const a of ANS) { const v = varldP(a); let b = 1e9, bi = -1;
 const VY = +(q.get('vy') ?? 1), NARA0 = q.has('nara');
 function satt(fokus) {
   const NARA = NARA0 && !SVEP[AKTIV].kombo;   // de kombinerade lägena visas hela
+  const MOT = q.get('mot'), ZOOM = +(q.get('zoom') || 1);   // ?mot=ben&zoom=3: tät närbild på ett ben (även i kombo)
+  if (MOT) { const mal = new THREE.Vector3().setFromMatrixPosition(BEN[MOT].matrixWorld), rikt = [[-1, 0.12, 0], [-0.68, 0.24, 0.72], [0, 0.18, 1]][VY];
+    if (mal.x > 0.05) rikt[0] *= -1; kam.position.copy(mal).add(new THREE.Vector3(...rikt).normalize().multiplyScalar(3.4 * st.y / ZOOM)); kam.lookAt(mal); kam.updateMatrixWorld(); return; }
   const h = st.y, mal = NARA ? new THREE.Vector3().setFromMatrixPosition(BEN[fokus].matrixWorld) : new THREE.Vector3(0, 0.5 * h, 0);
   if (NARA) { mal.y = Math.max(mal.y, 0.22 * h); }
   const d = NARA ? 1.8 * h : 3.4 * h, rikt = [[-1, 0.12, 0], [-0.68, 0.24, 0.72], [0, 0.18, 1]][VY];

@@ -72,3 +72,12 @@ Kombinerade lägen (`oversikt/5`, med `dino4-rigg.glb`): **sitta** (höften −4
 
 - Sanna: ska `dino4-rigg.glb` ersätta `dino3-rigg.glb`? Gången är provad på provsidan (20/12, ren). Bytet är en rad i `fframes/src/lib.rs` och `mat-i-tradet/src/lib.rs` (`include_bytes!`), och filmerna renderas om.
 - Konturdjupet i fframes (`fframes/src/lib.rs`, skalet): inte ändrat här.
+
+## dino5: knän och hasor för djupa böjar (20/12)
+
+`dino5-rigg.glb` = dino4 + `laga-knan.py --mitt 0.02 --band 0.09` (förslag, används inte än). Meshy lade övergången mellan över- och underben 10–15 cm under knäleden, så underbenet vreds kring en punkt ovanför sin egen hud och huden viktes till en kil (den taggiga ljusa kilen och V-vecket vid knät, den kantiga hasan). Skriptet fördelar om vikten mellan övre ben och knä/hasa med en mjuk övergång ±9 cm kring leden (2 cm nedanför); tår, kropp och mage orörda.
+
+- **Vika-läget** (`?svep=vika`: fram övre +35°, knä +85°, bak övre −55°, hasa +100°, `oversikt/8`, överst dino4, nederst dino5): dino4 får V-veck och ljus kil vid framknät och en kantig hasa; dino5 viks runt och mjukt. Kvar finns några tunna veckstreck.
+- **Nya gränser med dino5:** framknä 0…+90° (bakåt −45 som förut), hasa 0…+110°, bak övre −55° när hasan samtidigt viks (benet ligger då mot magen). Fram övre +35° går när knät är vikt.
+- **Gången** (`klipp/gang-dino5-vy1.mp4`) ser likadan ut som med dino4.
+- `knan-narbild.mjs` tar täta närbilder av vika-läget per rigg (`node knan-narbild.mjs ut.jpg dino4-rigg.glb dino5-rigg.glb`); `?mot=ben&zoom=k` på provsidan riktar kameran mot ett ben.
