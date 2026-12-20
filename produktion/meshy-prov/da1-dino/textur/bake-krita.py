@@ -12,6 +12,9 @@ Körs från da1-dino/. Skriver mat-i-tradet/media/dino-tex-krita.png och fframes
 4. Kantutfyllnad: UV-öarna ligger på svart. Varje ö fylls ut med sin egen färg (närmaste bildpunkt i ön) över
    hela den svarta ytan, så att bilinjär filtrering och mipmaps vid sömmarna aldrig drar in svart
    (tunna mörka streck längs magkanten och knäna, 20/12). Ön räknas ur UV-trianglarna, inte ur färgen.
+
+--mjuk-sula (förslag 20/12, inte standard): fotsulorna är platta mörkare skivor i en kall malvarosa. Med flaggan målas
+de om i fotens egen rosa, en aning mörkare mot mitten, med Meshys korn kvar; skrivs till textur/dino-tex-mjuk-sula.png.
 """
 import argparse, io, json, struct
 import numpy as np
@@ -103,10 +106,36 @@ def kant(t, o):
     return t[iy, ix]
 
 
+def mjuk_sula(t, P, UV):
+    """sulskivorna (hörnen längst ned, deras färg) i fotens egen rosa, mitten högst 6 % mörkare, mjuk kant"""
+    H, W, _ = t.shape
+    nere = P[:, 1] < P[:, 1].min() + 0.012
+    uv = (UV[nere] * [W, H]).astype(int).clip(0, [W - 1, H - 1])
+    nara = np.zeros((H, W), bool); nara[uv[:, 1], uv[:, 0]] = True
+    nara = ndimage.binary_dilation(nara, iterations=25)
+    c = t[uv[:, 1], uv[:, 0]]; skiva_f = np.median(c[c[:, 0] < 0.92], 0)   # skivan är mörkare än fotens rosa (R ≈ 0,86 mot 0,95)
+    skiva = nara & (np.linalg.norm(t - skiva_f, axis=2) < 0.06)
+    skiva = ndimage.binary_opening(ndimage.binary_fill_holes(skiva), iterations=2)
+    lab, n = ndimage.label(skiva)
+    ut = t.copy(); korn = t - ndimage.gaussian_filter(t, (6, 6, 0))
+    for k in range(1, n + 1):
+        m = lab == k
+        if m.sum() < 10000: continue   # bara de fyra skivorna, inte små fläckar i samma ton
+        ring = ndimage.binary_dilation(m, iterations=40) & ~ndimage.binary_dilation(m, iterations=3)
+        rc = t[ring]; hud = np.median(rc[(rc[:, 0] > 0.92) & (rc[:, 1] < 0.6)], 0)   # fotens rosa runt skivan, inte den ljusa ringen
+        d = ndimage.distance_transform_edt(m); d = np.clip(d / max(d.max(), 1), 0, 1)
+        mal = hud[None, None, :] * (1 - 0.06 * (d * d * (3 - 2 * d)))[..., None] + 0.6 * korn
+        w = np.clip(ndimage.gaussian_filter(ndimage.binary_dilation(m, iterations=4).astype(np.float32), 2.5) * 1.6, 0, 1)[..., None]   # över skivans mörka kantlinje
+        ut = ut * (1 - w) + np.clip(mal, 0, 1) * w
+        print(f'sula {k}: {m.sum()} px, {np.round(skiva_f * 255)} → {np.round(hud * 255)}')
+    return ut
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--utan-kant', action='store_true', help='som före 20/12 (svart runt öarna), för jämförelse')
     ap.add_argument('--ut', help='skriv bara hit')
+    ap.add_argument('--mjuk-sula', action='store_true', help='förslag: sulorna i fotens egen rosa (textur/dino-tex-mjuk-sula.png)')
     arg = ap.parse_args()
     b, j, B = las_glb(GLB)
     pr = j['meshes'][0]['primitives'][0]
@@ -114,7 +143,9 @@ def main():
     UV = accessor(b, j, B, pr['attributes']['TEXCOORD_0']).astype(np.float64)
     I = accessor(b, j, B, pr['indices']).reshape(-1, 3)
     g = grund(b, j, B)
-    t = kritkorn(np.asarray(g).astype(np.float32) / 255)
+    t = np.asarray(g).astype(np.float32) / 255
+    if arg.mjuk_sula: t = mjuk_sula(t, P, UV)
+    t = kritkorn(t)
     tex = Image.fromarray((np.clip(t, 0, 1) * 255).astype(np.uint8))
     b2, j2, B2 = las_glb(GLB_PRICKAR)
     tex = prickar(tex, P, UV, I, j2)
@@ -122,7 +153,7 @@ def main():
         o = oarna(UV, I, tex.width, tex.height)
         tex = Image.fromarray(kant(np.asarray(tex), o))
         print(f'öarna täcker {o.mean():.1%}; resten utfyllt med närmaste öns färg')
-    for f in ([arg.ut] if arg.ut else UT):
+    for f in ([arg.ut] if arg.ut else ['textur/dino-tex-mjuk-sula.png'] if arg.mjuk_sula else UT):
         tex.save(f, optimize=True); print('skrev', f)
 
 
