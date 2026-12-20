@@ -20,7 +20,10 @@ pub const HEIGHT: usize = 1080;
 const FPS: usize = 30;
 const LANGD: f64 = 18.6;
 const PAPPER: &str = "#F6EFE4";
-const KONTUR_TJOCK: f32 = 0.011;
+const KONTUR_TJOCK: f32 = 0.02;
+/// kritkonturen: hur ojämn kanten är (px) och hur mycket vaxkorn (0 = slät linje)
+const KRITA_KANT: f64 = 1.4;
+const KRITA_KORN: f64 = 0.5;
 /// konturen ritas i 2D runt varje figurs silhuett ur ID-bilden (px i 1920-bilden), i stället för 3D-skalet: skalet stack igenom
 /// ytan i vecken (armhålor, krage, hals) och blinkade som korta streck (Sanna 20/12: "some lines flicker a bit")
 const KONTUR_PX: f64 = 2.1;
@@ -105,7 +108,7 @@ const FIGURER: [Spec; 7] = [
         skala: 2.57, x: 3.8, z: -4.3, sida: 1., start: 5.6, tempo: 1.0,
         gang: Gang::Bakad { json: include_str!("../../../da1-mamma/dog-walk.json"), tid: 1.3, fart: 0.42, hoft: 0.7, ta: 1.0, lar: ["clavicle.L", "clavicle.R", "rearLeg.L_01", "rearLeg.R_01"] },
         kontur: 0x5E3A86, hals: &[("neck_01", 0.25), ("neck_02", 0.22), ("neck1", 0.2), ("neck2", 0.18), ("neck_05", 0.15), ("head", 0.)], titt: 1.15, vrid0: 0.,
-        mun_ben: None, ogon_storlek: 1.0, mun_storlek: 1.0, mun_farg: "#4A2660", kind_farg: "#F07BB0", tunga: "#C25A8E", mun_id: "mun1", fransar: true, blinkar: &[3.0, 8.8, 13.6], skugga: None },
+        mun_ben: None, ogon_storlek: 0.8, mun_storlek: 1.0, mun_farg: "#4A2660", kind_farg: "#F07BB0", tunga: "#C25A8E", mun_id: "mun1", fransar: true, blinkar: &[3.0, 8.8, 13.6], skugga: None },
     // mellanraden: triceratopsen från vänster, stegosaurusen från höger
     Spec { glb: include_bytes!("../../../da1-triceratops/triceratops3-rigg.glb"), ansikte: include_str!("../../../da1-triceratops/ansikte.json"), tex: Some(include_bytes!("../farg/trice.jpg")),
         skala: 1.64, x: 1.8, z: -2.6, sida: 1., start: 0.8, tempo: 1.0,
@@ -176,6 +179,8 @@ impl Figur {
 pub struct Prov {
     farg: Scene,
     mask: Scene,
+    /// kontur-passet: konturskalen i sin färg och kropparna vita (multiply), så att linjen kan få kritkorn för sig (Sanna 20/12: "Kritkontur")
+    kontur: Scene,
     id: Scene,
     figurer: Vec<Figur>,
     renderer: Renderer,
@@ -192,6 +197,7 @@ impl Prov {
     pub fn new() -> Self {
         let mut farg = Scene::new();
         let mut skal = vec![];
+        let mut skal_syns: Vec<NodeId> = vec![];
         let mut skal_far: Vec<(NodeId, NodeId, u32, u32, u32, f32)> = vec![];
         let mut figurer = vec![];
         let mut meshar = vec![];
@@ -218,8 +224,9 @@ impl Prov {
             let spok = model.add_to(&mut farg, None);
             let smid = NodeId(mid.0 - inst.offset + spok.offset);
             for i in 0..spok.len { let g = NodeId(spok.offset + i); if matches!(farg[g].object, Object::Mesh(_)) { skal.push(g); if g != smid { farg[g].visible = false; } } }
+            skal_syns.push(smid);
             { let m = farg[smid].mesh_mut().unwrap(); m.geometry = std::sync::Arc::new(skal_tjock(&geo, KONTUR_TJOCK / spec.skala));
-              m.material = Material::unlit(ljusare(spec.kontur, 0.22)).side(Side::Back); m.cast_shadow = false; m.receive_shadow = false; }
+              m.material = Material::unlit(ljusare(spec.kontur, 0.08)).side(Side::Back); m.cast_shadow = false; m.receive_shadow = false; }
             skal_far.push((inst.root, spok.root, inst.offset, spok.offset, spok.len, spec.skala));
 
             let mut namn: Vec<String> = spec.hals.iter().map(|(n, _)| n.to_string()).collect();
@@ -292,8 +299,11 @@ impl Prov {
         // ID-bilden: varje figur platt i sin egen röda ton
         for (i, &m) in meshar.iter().enumerate() { if let Some(x) = id[m].mesh_mut() { x.material = Material::unlit(Rgb::hex(((id_ton(i) * 255.).round() as u32) << 16)); } }
         // PROV_RING=1: 2D-konturen runt silhuetten i stället för skalet (avvisad 20/12: "the lines look pixalated and bad")
-        if std::env::var_os("PROV_RING").is_some() { for &s in &skal { farg[s].visible = false; } }
-        let p = Prov { farg, mask, id, figurer, skal: skal_far, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear),
+        let mut kontur = farg.clone();
+        for &m in &meshar { if let Some(x) = kontur[m].mesh_mut() { x.material = Material::unlit(Rgb::WHITE); } }
+        for &s in &skal_syns { farg[s].visible = false; }
+        if std::env::var_os("PROV_RING").is_some() { for &s in &skal { kontur[s].visible = false; } }
+        let p = Prov { farg, mask, kontur, id, figurer, skal: skal_far, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear),
             renderer_id: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).antialias(false) };
         if std::env::var_os("PROV_TIDER").is_some() { for f in &p.figurer { eprintln!("{}: start {:.1}, framme {:.1}, sträcka {:.2}, fart {:.2}", f.spec.mun_id, f.spec.start, f.framme(), f.stracka, f.fart); } }
         p
@@ -429,11 +439,13 @@ impl Video for Prov {
         let t = frame.seconds() as f64;
         let (mut f, mut m, mut d) = (self.farg.clone(), self.mask.clone(), self.id.clone());
         let min = self.posera(&mut f, t);
-        self.konturdjup(&mut f);
+        let mut k = self.kontur.clone();
+        self.posera(&mut k, t);
+        self.konturdjup(&mut k);
         self.posera(&mut m, t);
         self.posera(&mut d, t);
         let cam = self.kamera();
-        let (bf, bm, bd) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam), self.renderer_id.render(&d, &cam));
+        let (bf, bm, bd, bk) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam), self.renderer_id.render(&d, &cam), self.renderer.render(&k, &cam));
         if std::env::var_os("PROV_ID").is_some() { return fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><image href={bd.href()} x="0" y="0" width="1920" height="1080" /></svg>); }
         // varje ansikte maskas av sin egen figur i ID-bilden
         let mut maskar: Vec<Svgr<'a>> = vec![];
@@ -501,6 +513,17 @@ impl Video for Prov {
                     <feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
                 </filter>
                 <filter id="mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="5" /></filter>
+                // kritkonturen: linjen lite ojämn i kanten (fast brus, så den inte darrar mer än line boil) och vaxkorn där papperet
+                // lyser igenom; kornet byts med line boil, 6 gånger/s
+                <filter id="krita" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="vag" />
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="0.45" result="mjukt" />
+                    <feDisplacementMap in="mjukt" in2="vag" scale={KRITA_KANT} xChannelSelector="R" yChannelSelector="G" result="ojamn" />
+                    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.6" numOctaves="2" seed={fro + 40} result="korn" />
+                    <feColorMatrix in="korn" type="matrix" values={format!("0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  {:.2} 0 0 0 {:.2}", 2.6 * KRITA_KORN, -1.25 * KRITA_KORN)} result="vitt" />
+                    <feComposite in="vitt" in2="ojamn" operator="in" result="vitt2" />
+                    <feComposite in="vitt2" in2="ojamn" operator="over" />
+                </filter>
                 <radialGradient id="pol"><stop offset="0" stop-color={SKUGGA} stop-opacity="0.5" /><stop offset="0.6" stop-color={SKUGGA} stop-opacity="0.26" /><stop offset="1" stop-color={SKUGGA} stop-opacity="0" /></radialGradient>
                 <filter id="dis" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.9 0 0 0 0.098  0 0.9 0 0 0.093  0 0 0.9 0 0.082  0 0 0 1 0" /></filter>
                 {maskar}
@@ -511,6 +534,7 @@ impl Video for Prov {
             <g filter="url(#boil)"><g filter="url(#dis)">
                 <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
                 <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+                <g style="mix-blend-mode:multiply"><image href={bk.href()} x="0" y="0" width="1920" height="1080" filter="url(#krita)" /></g>
                 {ansikten}
             </g>{ringar}</g>
         </svg>)
