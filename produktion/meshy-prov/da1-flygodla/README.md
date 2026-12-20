@@ -23,7 +23,13 @@ Nio ben byggda i sidan, vikterna räknade ur var punkten sitter (mjuka övergån
 ## 2D-ansiktet (förslag, inte godkänt)
 
 `?ogon=[[1000,395]]&mun=[[968,452],[992,472],[1028,482],[1064,485]]&kinder=[[955,448]]` (pixlar i vy 0, 1920×1080).
-Ögat strax ovanför näbbroten som på klistermärket, en rosa kind, ett leende längs näbben i mörkbrunt (`?munfarg`, standard `5a2a1a`) som böjer uppåt mot kinden. **Ett leende per sida** (näbben är för smal för en båge runt spetsen), så `ansikte.json` har `mun` (nära sidan) och `mun_speglad`. Ögonen är 0,62 av dinons storlek (`?ogonstorlek` skalar). Konturen är rostbrun `#9a4a2a` (`?konturfarg`), 0,009 tjock (`?tjock`).
+Ögat strax ovanför näbbroten som på klistermärket, en rosa kind, ett leende längs näbben i mörkbrunt (`?munfarg`, standard `5a2a1a`) som böjer uppåt mot kinden.
+
+**Inget klipps** (Sanna 20/12: *"mouth dont show fully"*, *"eyes clipped too"*):
+- Ögonen är dekaler projicerade på huvudets yta (`DecalGeometry`, ögat ritat i en canvas), inte platta skivor. En platt skiva på det runda huvudet sjönk in i huden i kanterna. Blinkningen byter canvas.
+- Ett öga som vänder sig bort från kameran döljs (`?ogongrans`, 0,2), annars syns en flisa av det bortre ögat i huvudets kant i flygvyn.
+- Munnen samplas i 41 punkter, och varje punkt läggs på huden med en stråle längs ytans normal och sedan 0,006 ut (`?munut`). Kurvan mellan kontrollpunkterna skar förut in under kinden, så munnen syntes i bitar.
+- I fframes gäller samma sak: rita ansiktet i 2D ovanpå bilden (som dinon), inte som 3D-skivor. **Ett leende per sida** (näbben är för smal för en båge runt spetsen), så `ansikte.json` har `mun` (nära sidan) och `mun_speglad`. Ögonen är 0,62 av dinons storlek (`?ogonstorlek` skalar). Konturen är rostbrun `#9a4a2a` (`?konturfarg`), 0,009 tjock (`?tjock`).
 
 - `ansikte.json`: `?export` med frågan ovan. Två ögon, två kinder, 2 × 25 munpunkter i `huvud`-benets rum (punkterna efter att huvudet rätats), riggen (`rigg`, `foralder`, `rak`), `skala` 1,17 (modellens höjd).
 - `stills/` (inte i git): `ansikte.jpg` (vy 0 och flygvyn), `ansikte-0.jpg`, `ansikte-flyg.jpg`.

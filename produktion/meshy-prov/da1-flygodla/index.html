@@ -18,6 +18,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 
 const q = new URLSearchParams(location.search);
 const W = innerWidth, H = innerHeight;
@@ -138,30 +139,48 @@ const lokal = (p, n) => { const lp = BEN.huvud.worldToLocal(p.clone()), ln = n.c
 const ray = new THREE.Raycaster();
 function trff(x, y) { ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), kam); const h = ray.intersectObject(kropp, false)[0]; if (!h) return null;
   return [h.point, h.face.normal.clone().transformDirection(kropp.matrixWorld).normalize()]; }
-const OGONEN = [];
-function ogonDekal() {
-  const g = new THREE.Group();
-  const svart = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x1d1416 })); svart.scale.set(0.055, 0.068, 1);
-  const glans = new THREE.Mesh(new THREE.CircleGeometry(0.018, 24), new THREE.MeshBasicMaterial({ color: 0xffffff })); glans.position.set(0.016, 0.024, 0.002);
-  const glans2 = new THREE.Mesh(new THREE.CircleGeometry(0.008, 16), new THREE.MeshBasicMaterial({ color: 0xffffff })); glans2.position.set(-0.014, -0.022, 0.002);
-  g.add(svart, glans, glans2); g.userData = { svart, glans, glans2 }; return g;
-}
-function blinka(d, b) { const { svart, glans, glans2 } = d.userData; svart.scale.y = 0.068 * b; glans.position.y = 0.024 * b; glans.visible = glans2.visible = b > 0.4; }
+// Ögonen är dekaler projicerade på huvudets yta (DecalGeometry), inte platta skivor: en platt skiva på det runda huvudet
+// sjunker in i huden i kanterna och klipps (Sanna 20/12: "eyes clipped too"). Ögat ritas i en canvas: svart oval + två högdagrar.
+const OGONEN = [], OGA_R = [0.055, 0.068], RUTA = 0.16;   // ovalens radier och dekalens sida, i dinons mått (skalas med SK)
+const ogaTex = (() => { const cache = {}; return b => {
+  const k = b > 0.7 ? 1 : b > 0.3 ? 0.5 : 0.08; if (cache[k]) return cache[k];
+  const N = 256, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), s = N / RUTA;
+  x.fillStyle = '#1d1416'; x.beginPath(); x.ellipse(N / 2, N / 2, OGA_R[0] * s, OGA_R[1] * k * s, 0, 0, 2 * Math.PI); x.fill();
+  if (k > 0.4) { x.fillStyle = '#fff';
+    x.beginPath(); x.arc(N / 2 + 0.016 * s, N / 2 - 0.024 * k * s, 0.018 * s, 0, 2 * Math.PI); x.fill();
+    x.beginPath(); x.arc(N / 2 - 0.014 * s, N / 2 + 0.022 * k * s, 0.008 * s, 0, 2 * Math.PI); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return cache[k] = t; }; })();
+function blinka(d, b) { d.material.map = ogaTex(b); }
 satt(0); hel.updateMatrixWorld(true);
 const SK = +(q.get('ogonstorlek') || 1) * 0.62;   // flygödlans huvud är litet mot dinons (modellen 1,17 hög, vingarna 1,9)
+const riktare = new THREE.Object3D();
 for (const [x, y] of JSON.parse(q.get('ogon') || '[]')) {
   const h = trff(x, y); if (!h) { console.error('inget öga vid', x, y); continue; }
   for (const sp of [1, -1]) {
     const p = h[0].clone(), n = h[1].clone(); spegla(p, n, sp);
-    const d = ogonDekal(); d.position.copy(p).addScaledVector(n, 0.006); d.lookAt(p.clone().add(n)); d.scale.setScalar(SK);
-    scen.add(d); EXPORT.ogon.push(lokal(p, n)); BEN.huvud.attach(d); OGONEN.push(d);
+    riktare.position.copy(p); riktare.lookAt(p.clone().add(n));
+    const g = new DecalGeometry(kropp, p, riktare.rotation.clone(), new THREE.Vector3(RUTA * SK, RUTA * SK, 0.08));
+    const d = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: ogaTex(1), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }));
+    d.renderOrder = 2; scen.add(d); EXPORT.ogon.push(lokal(p, n)); BEN.huvud.attach(d); OGONEN.push(d);
+    d.userData.p = BEN.huvud.worldToLocal(p.clone()); d.userData.n = n.clone().transformDirection(BEN.huvud.matrixWorld.clone().invert());
   }
 }
 if (q.get('mun')) {   // ett leende på var sida av näbben (näbben är för smal för en båge runt spetsen): punkterna på den nära sidan, den bortre speglad
-  const pts = JSON.parse(q.get('mun')).map(([x, y]) => trff(x, y)).filter(Boolean).map(([p, n]) => p.clone().addScaledVector(n, 0.003));
-  const farg = new THREE.MeshBasicMaterial({ color: +('0x' + (q.get('munfarg') || '5a2a1a')) });
-  for (const [nyckel, lista] of [['mun', pts], ['mun_speglad', pts.map(v => new THREE.Vector3(2 * MITTX - v.x, v.y, v.z))]]) {
-    const kurva = new THREE.CatmullRomCurve3(lista);
+  // Kurvan samplas tätt och varje punkt läggs på huden med en stråle längs ytans normal (annars skär kurvan in under kinden
+  // och munnen syns bara i bitar, Sanna 20/12: "mouth dont show fully"), sedan MUNUT utåt så att röret ligger helt utanför huden
+  const MUNUT = +(q.get('munut') ?? 0.006), kontroll = JSON.parse(q.get('mun')).map(([x, y]) => trff(x, y)).filter(Boolean);
+  const farg = new THREE.MeshBasicMaterial({ color: +('0x' + (q.get('munfarg') || '5a2a1a')) }), stråle = new THREE.Raycaster();
+  for (const [nyckel, sp] of [['mun', 1], ['mun_speglad', -1]]) {
+    const ctl = kontroll.map(([p, n]) => { p = p.clone(); n = n.clone(); spegla(p, n, sp); return [p, n]; });
+    const grov = new THREE.CatmullRomCurve3(ctl.map(([p]) => p)), pts = [];
+    for (let i = 0; i <= 40; i++) {
+      const u = i / 40, f = u * (ctl.length - 1), k = Math.min(Math.floor(f), ctl.length - 2);
+      const n = ctl[k][1].clone().lerp(ctl[k + 1][1], f - k).normalize(), p = grov.getPoint(u);
+      stråle.set(p.clone().addScaledVector(n, 0.05), n.clone().negate());
+      const h = stråle.intersectObject(kropp, false)[0];
+      pts.push(h ? h.point.clone().addScaledVector(h.face.normal.clone().transformDirection(kropp.matrixWorld).normalize(), MUNUT) : p.addScaledVector(n, MUNUT));
+    }
+    const kurva = new THREE.CatmullRomCurve3(pts);
     EXPORT[nyckel] = kurva.getPoints(24).map(v => lokal(v, new THREE.Vector3(0, 1, 0)).p);
     const mun = new THREE.Mesh(new THREE.TubeGeometry(kurva, 80, 0.0045 * +(q.get('muntjock') || 1), 8), farg);
     scen.add(mun); BEN.huvud.attach(mun);
@@ -218,11 +237,15 @@ function flyg(t) {
 
 const FLYG = q.has('flyg');
 window.DURATION = FLYG ? 8 : 2;
+// ett öga som vänder sig bort från kameran döljs, annars syns en flisa av det i huvudets kant (flygvyn, 20/12)
+function ogonSyns() { hel.updateMatrixWorld(true); for (const d of OGONEN) {
+  const p = d.userData.p.clone().applyMatrix4(BEN.huvud.matrixWorld), n = d.userData.n.clone().transformDirection(BEN.huvud.matrixWorld);
+  d.visible = n.dot(kam.position.clone().sub(p).normalize()) > +(q.get('ogongrans') ?? 0.2); } }
 window.seek = async t => {
   if (FLYG) { flyg(t); satt(1); }
   else if (t < 1) { nollst(); satt(0); }
   else { nollst(); hallning(); vingar(+(q.get('vinge') ?? 0.1), 0.05); satt(1); }
-  r.render(scen, kam);
+  ogonSyns(); r.render(scen, kam);
 };
 window.ready = Promise.resolve();
 window.seek(+(q.get('t') ?? 0));
