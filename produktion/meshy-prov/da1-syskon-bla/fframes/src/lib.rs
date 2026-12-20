@@ -21,6 +21,9 @@ const FPS: usize = 30;
 const LANGD: f64 = 18.6;
 const PAPPER: &str = "#F6EFE4";
 const KONTUR_TJOCK: f32 = 0.011;
+/// konturen ritas i 2D runt varje figurs silhuett ur ID-bilden (px i 1920-bilden), i stället för 3D-skalet: skalet stack igenom
+/// ytan i vecken (armhålor, krage, hals) och blinkade som korta streck (Sanna 20/12: "some lines flicker a bit")
+const KONTUR_PX: f64 = 2.1;
 /// alla nickar tillsammans (två nickar) och blundar glatt
 const SLUTNICK: f64 = 16.0;
 /// kameran: still, från sidan (åt −x); +z är höger i bild. Matchad mot ängens bild (Sanna 20/12: "the grass overly them, so it looks
@@ -174,6 +177,8 @@ pub struct Prov {
     id: Scene,
     figurer: Vec<Figur>,
     renderer: Renderer,
+    /// ID-bilden utan kantutjämning: blandade kantpixlar hamnade annars i en annan figurs ton
+    renderer_id: Renderer,
 }
 
 /// figurens röda ton i ID-bilden (9 band; 0 och 8 = bakgrunden, som blir vit)
@@ -224,7 +229,15 @@ impl Prov {
             }
             let mut nos = las("nos");
             if spec.mun_id == "mun4" && nos.len() == 2 { let c = (nos[0].p + nos[1].p) * 0.5; for (i, n) in nos.iter_mut().enumerate() { n.p = c + vec3(if i == 0 { -0.03 } else { 0.03 }, 0., 0.); } }
-            let ans = Ansikte { ogon: las("ogon"), nos, kinder: las("kinder"), mun, huvud,
+            // mammans näsborrar sitter en cm isär och flöt ihop till en fläck framifrån: lite isär
+            if spec.mun_id == "mun1" && nos.len() == 2 { let c = (nos[0].p + nos[1].p) * 0.5; for (i, n) in nos.iter_mut().enumerate() { n.p = c + vec3(if i == 0 { -0.02 } else { 0.02 }, 0.004, 0.); } }
+            let mut ogon = las("ogon");
+            // triceratopsens ögon lite mer åt sidorna och lite lägre (Sanna 20/12); ansikte.json i ../da1-triceratops är orörd
+            if spec.mun_id == "mun2" && ogon.len() == 2 {
+                let c = (ogon[0].p.x + ogon[1].p.x) * 0.5;
+                for o in ogon.iter_mut() { let sd = (o.p.x - c).signum(); o.p.x = c + sd * ((o.p.x - c).abs() + 0.022); o.p.y -= 0.024; o.n = vec3(o.n.x * 1.3, o.n.y * 0.8, o.n.z).normalize(); }
+            }
+            let ans = Ansikte { ogon, nos, kinder: las("kinder"), mun, huvud,
                 s: a["skala"].as_f64().unwrap() / 1.9 * spec.skala as f64,
                 mun_storlek: spec.mun_storlek, mun_farg: spec.mun_farg, kind_farg: spec.kind_farg, tunga: spec.tunga, mun_id: spec.mun_id, fransar: spec.fransar,
                 skugga: spec.skugga.map(|(f, o)| (f.to_string(), o)).unwrap_or((a["ogonskugga"]["farg"].as_str().unwrap_or(spec.mun_farg).to_string(), a["ogonskugga"]["opacitet"].as_f64().unwrap_or(0.22))),
@@ -267,7 +280,9 @@ impl Prov {
         mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
         // ID-bilden: varje figur platt i sin egen röda ton
         for (i, &m) in meshar.iter().enumerate() { if let Some(x) = id[m].mesh_mut() { x.material = Material::unlit(Rgb::hex(((id_ton(i) * 255.).round() as u32) << 16)); } }
-        let p = Prov { farg, mask, id, figurer, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) };
+        for &s in &skal { farg[s].visible = false; }
+        let p = Prov { farg, mask, id, figurer, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear),
+            renderer_id: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).antialias(false) };
         if std::env::var_os("PROV_TIDER").is_some() { for f in &p.figurer { eprintln!("{}: start {:.1}, framme {:.1}, sträcka {:.2}, fart {:.2}", f.spec.mun_id, f.spec.start, f.framme(), f.stracka, f.fart); } }
         p
     }
@@ -382,19 +397,38 @@ impl Video for Prov {
         self.posera(&mut m, t);
         self.posera(&mut d, t);
         let cam = self.kamera();
-        let (bf, bm, bd) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam), self.renderer.render(&d, &cam));
+        let (bf, bm, bd) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam), self.renderer_id.render(&d, &cam));
         if std::env::var_os("PROV_ID").is_some() { return fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><image href={bd.href()} x="0" y="0" width="1920" height="1080" /></svg>); }
         // varje ansikte maskas av sin egen figur i ID-bilden
         let mut maskar: Vec<Svgr<'a>> = vec![];
         let mut ansikten: Vec<Svgr<'a>> = vec![];
+        let mut ringar: Vec<Svgr<'a>> = vec![];
         for (i, (fi, mi)) in self.figurer.iter().zip(&min).enumerate() {
             let tabell: String = (0..9).map(|k| if k == i + 1 { "1" } else { "0" }).collect::<Vec<_>>().join(" ");
             let (fid, mid) = (format!("id{i}"), format!("idm{i}"));
             maskar.push(fframes::svgr!(<filter id={fid.clone()} x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
-                <feComponentTransfer><feFuncR type="discrete" tableValues={tabell} /></feComponentTransfer>
+                <feComponentTransfer><feFuncR type="discrete" tableValues={tabell.clone()} /></feComponentTransfer>
                 <feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" />
             </filter>));
             maskar.push(fframes::svgr!(<mask id={mid.clone()}><image href={bd.href()} x="0" y="0" width="1920" height="1080" filter={format!("url(#{fid})")} /></mask>));
+            // konturen: silhuetten vidgad KONTUR_PX, minus figuren själv och minus figurer som står närmare kameran (lägre x)
+            let fram: String = (0..9).map(|k| if k >= 1 && k <= self.figurer.len() && k != i + 1 && self.figurer[k - 1].spec.x < fi.spec.x { "1" } else { "0" }).collect::<Vec<_>>().join(" ");
+            let kf = ljusare(fi.spec.kontur, 0.3);
+            let kfarg = format!("#{:02x}{:02x}{:02x}", (kf.r() * 255.).round() as u8, (kf.g() * 255.).round() as u8, (kf.b() * 255.).round() as u8);
+            let rid = format!("ring{i}");
+            maskar.push(fframes::svgr!(<filter id={rid.clone()} x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                <feComponentTransfer in="SourceGraphic"><feFuncR type="discrete" tableValues={tabell.clone()} /></feComponentTransfer>
+                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="a" />
+                <feComponentTransfer in="SourceGraphic"><feFuncR type="discrete" tableValues={fram} /></feComponentTransfer>
+                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="fram" />
+                <feMorphology in="a" operator="dilate" radius={KONTUR_PX} result="d" />
+                <feComposite in="d" in2="a" operator="out" result="r1" />
+                <feComposite in="r1" in2="fram" operator="out" result="r2" />
+                <feFlood flood-color={kfarg} />
+                <feComposite in2="r2" operator="in" />
+                <feGaussianBlur stdDeviation="0.55" />
+            </filter>));
+            ringar.push(fframes::svgr!(<image href={bd.href()} x="0" y="0" width="1920" height="1080" filter={format!("url(#{rid})")} />));
             let a = fi.ans.rita(&f, &cam, *mi);
             ansikten.push(fframes::svgr!(<g mask={format!("url(#{mid})")}>{a}</g>));
         }
@@ -442,7 +476,7 @@ impl Video for Prov {
                 <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
                 <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
                 {ansikten}
-            </g></g>
+            </g>{ringar}</g>
         </svg>)
     }
 }

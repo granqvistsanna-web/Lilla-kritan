@@ -73,15 +73,27 @@ impl Ansikte {
         // ögonen: svart oval med glans; glad = uppåtvänd båge; blink och sömnig trycker ihop ovalen nerifrån och upp
         for k in &self.nos {
             let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.017 * s * k.r, 0.011 * s * k.r);
-            if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill={self.mun_farg} opacity="0.85" />)); }
+            // tonas bort mot huvudets kant: en näsborre som vänts bort blev en fläck vid nosens kant (mamman framifrån, Sanna 20/12)
+            let f = n.normalize().dot((cam.position - p).normalize()) as f64;
+            let o = 0.85 * mjuk((f - 0.15) / 0.3);
+            if y.synlig && o > 0.02 { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill={self.mun_farg} opacity={o} />)); }
         }
         // ögonen: det bortre ögat (som vänder sig bort) flyttas lite in mot det andra, så att det inte klipps av huvudets kant
+        // mammans ögon sitter på huvudets sidor (byggda för profil): när hon vänder ansiktet mot kameran blev det bortre ögat en
+        // tunn kant med fransar (Sanna 20/12: "fix moms eye on front facing pose"). Ju mer framifrån huvudet syns, desto mer vrids
+        // ögonens ovaler mot kameran, så båda ögonen läses som runda ögon; i profil som förut
+        let fram = if self.fransar && self.ogon.len() == 2 {
+            let (p0, n0) = varld(self.ogon[0].ben, self.ogon[0].p, self.ogon[0].n); let (_, n1) = varld(self.ogon[1].ben, self.ogon[1].p, self.ogon[1].n);
+            let h = (n0.normalize() + n1.normalize()).normalize().dot((cam.position - p0).normalize()) as f64;
+            0.85 * mjuk((h - 0.15) / 0.45)
+        } else { 0. };
         let mut ytor: Vec<(Yta, f64)> = self.ogon.iter().map(|o| { let (p, n) = varld(o.ben, o.p, o.n);
+            let n = n.normalize().lerp((cam.position - p).normalize(), fram as f32).normalize();
             (Yta::ny(cam, p, n, 0.055 * s * min.stor * self.ogon_storlek, 0.068 * s * min.stor * self.ogon_storlek), n.normalize().dot((cam.position - p).normalize()) as f64) }).collect();
         if ytor.len() == 2 {
             let (c0, c1) = (ytor[0].0.c, ytor[1].0.c);
             for (i, (y, f)) in ytor.iter_mut().enumerate() {
-                let k = ((0.4 - *f) * 0.45).clamp(0., 0.22); let o = if i == 0 { c1 } else { c0 };
+                let k = ((0.4 - *f) * 0.45).clamp(0., 0.22 + 0.12 * fram); let o = if i == 0 { c1 } else { c0 };
                 y.c = [y.c[0] + (o[0] - y.c[0]) * k, y.c[1] + (o[1] - y.c[1]) * k];
             }
         }
