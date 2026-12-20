@@ -515,7 +515,8 @@ impl Prov {
                 s: a["skala"].as_f64().unwrap() / 1.9 * spec.skala as f64,
                 mun_storlek: spec.mun_storlek, mun_farg: spec.mun_farg, kind_farg: spec.kind_farg, tunga: spec.tunga, mun_id: spec.mun_id, fransar: spec.fransar,
                 skugga: spec.skugga.map(|(f, o)| (f.to_string(), o)).unwrap_or((a["ogonskugga"]["farg"].as_str().unwrap_or(spec.mun_farg).to_string(), a["ogonskugga"]["opacitet"].as_f64().unwrap_or(0.22))),
-                ogon_storlek: spec.ogon_storlek, mun_tjock: a["muntjock"].as_f64().unwrap_or(1.) };
+                // ögats storlek ur ansikte.json om den finns där (mammans 0,85, Sanna 20/12: "moms eye look too large"; samma fil som Mat i trädet läser)
+                ogon_storlek: spec.ogon_storlek * a["ogon_storlek"].as_f64().unwrap_or(1.), mun_tjock: a["muntjock"].as_f64().unwrap_or(1.) };
             let huvud_pos = farg.world_matrix(huvud).w_axis.truncate();
 
             let (mut spar, mut ik, mut per_cykel, mut steg, mut fart) = (vec![], vec![], 1., 0.55, 0.5);
