@@ -2,7 +2,7 @@
 // window.rad(s) ställer boken i radens läge (s ur rader.mjs) och ritar en bild. Figuren är ett platt kort här, riggen kommer i scenen.
 import * as THREE from 'three';
 import { duk, tex, trim, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { v3, scenen, bild, lad, kontur, mat, vik, stall, ljuset, djupskarpa, BOKVYER } from '/produktion/three-rum/popupbok/uppslag.js';
+import { v3, scenen, bild, lad, kontur, mat, vik, stall, ljuset, djupskarpa, BOKVYER, BONDGARD } from '/produktion/three-rum/popupbok/uppslag.js';
 import { HUVUDSAK, HJALPSAK, SAKPOS, SAKH, FH, PLATS, byggUppslaget } from './uppslaget.js';
 
 const SC = scenen(), { scen, cam } = SC;
@@ -26,7 +26,7 @@ const kritan = new THREE.Group();
 { const kropp = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.16, 20), mat(null, { color: '#F2C23A' }));
   const spets = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.035, 20), mat(null, { color: '#3a2a20' })); spets.position.y = -0.0975; spets.rotation.x = Math.PI;
   kritan.add(kropp, spets); kritan.rotation.set(0.3, 0, -0.6); kritan.traverse(o => o.castShadow = true); scen.add(kritan); }
-ljuset(scen);
+ljuset(scen, BONDGARD);   // dagsljus: alltid BONDGARD, aldrig det varma standardljuset (format/kritans-bok.md)
 const DOF = djupskarpa(SC);
 
 // de nedfällda korten ligger i en hög, det bakersta underst (som scenens ordning)

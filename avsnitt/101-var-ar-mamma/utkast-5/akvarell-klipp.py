@@ -129,3 +129,71 @@ for n, r in [('himmel upptill', (0, 0, 2000, 4)), ('himmel nedtill', (0, 246, 20
 spara(klipp(Image.open(R + '11-kulle.jpg'), False, blek=0.15), 'modeller/akv-kulle.png')
 # två kullar bakom (bild 12 ur Flow), svalare och ljusare, till lagret längre bort
 spara(klipp(Image.open(R + '12-kullar-bak.jpg'), False, blek=0.15), 'modeller/akv-kullar.png')
+
+# pölen från F som eget kort (Sanna 20/12: "the puddle should be in the scene"): samma kontur, lavyr, brutna tuschlinje och
+# ringar som i F (scenprov.rs, akv_bak), ritad här så att den kan ligga platt på marken i C och E2 och F blir en närbild av den
+import re
+POL = "M362 592C338 506 428 424 556 402C640 388 704 370 806 364C896 359 958 388 1040 381C1162 371 1304 372 1424 424C1522 466 1562 536 1528 604C1502 656 1444 672 1384 708C1302 756 1182 774 1044 763C962 756 902 736 822 747C700 764 556 754 458 706C398 676 374 640 362 592Z"
+tal = [float(v) for v in re.findall(r'-?\d+\.?\d*', POL)]
+p0 = np.array(tal[:2]); seg = np.array(tal[2:]).reshape(-1, 3, 2)
+pts = []; cur = p0
+for c1, c2, e in seg:
+    for u in np.linspace(0, 1, 40, endpoint=False):
+        pts.append((1 - u) ** 3 * cur + 3 * (1 - u) ** 2 * u * c1 + 3 * (1 - u) * u ** 2 * c2 + u ** 3 * e)
+    cur = e
+pts = np.array(pts)
+S = 2                                      # dubbel upplösning
+ox, oy, W, H = 300, 320, 1320, 500
+P = [((x - ox) * S, (y - oy) * S) for x, y in pts]
+mask = Image.new('L', (W * S, H * S), 0); ImageDraw.Draw(mask).polygon(P, fill=255)
+m = np.asarray(mask, float) / 255.
+yy, xx = np.mgrid[0:H * S, 0:W * S] / S
+# lavyren: ljus mot övre högra, mörkare mot nedre vänstra (som F), lite utanför linjen
+d = np.sqrt(((xx + ox - 1060) / 700) ** 2 + ((yy + oy - 470) / 260) ** 2).clip(0, 1)
+lj, mi, mo = np.array([214, 240, 234]), np.array([178, 222, 218]), np.array([127, 196, 194])
+farg = np.where(d[..., None] < 0.5, lj + (mi - lj) * (d[..., None] / 0.5), mi + (mo - mi) * ((d[..., None] - 0.5) / 0.5)) / 255.
+utanfor = np.asarray(mask.filter(ImageFilter.GaussianBlur(9 * S)), float) / 255.
+a = np.maximum(m, utanfor * 0.45)
+farg = farg * m[..., None] + np.array([185, 212, 160]) / 255. * (1 - m[..., None])
+bild = Image.fromarray((np.dstack([farg, a]) * 255).astype(np.uint8), 'RGBA')
+lager = Image.new('RGBA', bild.size, (0, 0, 0, 0)); dr = ImageDraw.Draw(lager)
+# ringar: ojämna, lite förskjutna
+rng = np.random.default_rng(3)
+for cx, cy, rx, ry, b, o in [(905, 572, 68, 24, 5, 230), (922, 566, 172, 60, 4.6, 180), (896, 574, 292, 101, 4, 115)]:
+    v = np.linspace(0, 2 * np.pi, 9)[:-1] + 0.3; k = 0.9 + 0.2 * rng.random(8)
+    q = [((cx + rx * kk * np.cos(vv) - ox) * S, (cy + ry * kk * np.sin(vv) - oy) * S) for vv, kk in zip(v, k)]
+    tat = []
+    for i in range(8):
+        a0, a1 = np.array(q[i - 1]), np.array(q[i]); a2 = np.array(q[(i + 1) % 8])
+        s0, s1 = (a0 + a1) / 2, (a1 + a2) / 2
+        tat += [tuple((1 - u) ** 2 * s0 + 2 * (1 - u) * u * a1 + u ** 2 * s1) for u in np.linspace(0, 1, 12)]
+    dr.line(tat + [tat[0]], fill=(255, 255, 255, o), width=int(b * S))
+# glans och tuschlinjen, olika tjock och bruten på två ställen
+dr.line([((540 - ox) * S, (478 - oy) * S), ((900 - ox) * S, (408 - oy) * S)], fill=(255, 255, 255, 180), width=9 * S)
+bild.alpha_composite(lager); dr = ImageDraw.Draw(bild)
+n = len(P); bredd = 3 + 2.2 * np.clip(np.sin(np.linspace(0, 2 * np.pi, n) * 2 + 1), 0, 1)
+for i in range(n - 1):
+    if int(n * 0.28) < i < int(n * 0.30) or int(n * 0.62) < i < int(n * 0.645): continue
+    dr.line([P[i], P[i + 1]], fill=(74, 54, 40, 255), width=int(bredd[i] * S))
+bild.resize((W, H), Image.LANCZOS).save('modeller/akv-pol.png')
+v = np.asarray(Image.open('modeller/akv-pol.png'), float); v[..., :3] = 255
+Image.fromarray(v.astype(np.uint8), 'RGBA').save('modeller/akv-pol-vit.png')
+print('modeller/akv-pol.png', W, 'x', H)
+
+# ormbunksväggarna i stort format (förälderns kö, Sanna: "Yes, try the walls"): 8 ljusgrön och 10 gulgrön som främre vägg
+# sida vid sida, 9 mörk blågrön som bakre vägg. Målade täckande, så de klipps ur vitt utan blek lavyr runt om och används i
+# full styrka. Nedtill tonas de ut mot marken (9:s raka tuschlinje försvinner), så att de växer ur ängen; sidorna står utanför bild.
+def ner_mjuk(rgba, rader):
+    a = rgba[..., 3]; h = a.shape[0]
+    ys = np.where(a.max(1) > 0.5)[0]; botten = ys.max()
+    t = np.clip((botten - np.arange(h)) / rader, 0, 1)[:, None]
+    rgba[..., 3] = a * (t * t * (3 - 2 * t))
+    # sidorna tonas också (Sanna 20/12: väggen slutade i en rak kant mitt i bild), så att bladen glesnar mot kanten
+    w = a.shape[1]; x = np.arange(w); u = np.clip(np.minimum(x, w - 1 - x) / 140, 0, 1)
+    rgba[..., 3] *= (u * u * (3 - 2 * u))[None, :]
+    return rgba
+for nr, fil, kap in [(8, '8-ormbunksvagg-ljus-stor', 0), (10, '10-ormbunksvagg-gulgron-stor', 0), (9, '9-ormbunksvagg-mork-stor', 70)]:
+    v = klipp(pa_vitt(R + fil + '.webp'), False)   # (blek går inte här: namnet utanfor är överskrivet längre upp)
+    if kap:   # 9: tuschlinjen vid marken bort (raderna under den sista bladkanten) innan toningen
+        a = v[..., 3]; ys = np.where(a.max(1) > 0.5)[0]; v = v[:ys.max() - kap]
+    spara(ner_mjuk(v, 110), f'modeller/akv-vagg{nr}.png')

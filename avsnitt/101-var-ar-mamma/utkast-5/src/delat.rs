@@ -89,7 +89,7 @@ impl Ansikte {
         for k in &self.kinder {
             let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.07 * s * k.r, 0.05 * s * k.r);
             let o = 0.42 + 0.25 * min.glad;
-            if y.synlig && o > 0.01 { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill={self.kind_farg} opacity={o} filter="url(#mjuk)" />)); }
+            if y.synlig && o > 0.01 { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill={self.kind_farg} opacity={if akv() { 0.55 * o } else { o }} filter="url(#mjuk)" />)); }
         }
         // ögonen: svart oval med glans; glad = uppåtvänd båge; blink och sömnig trycker ihop ovalen nerifrån och upp
         for k in &self.nos {
@@ -133,18 +133,18 @@ impl Ansikte {
             if min.glad > 0.5 {
                 let (a, b, c) = (y.pt(-1.0, -0.15), y.pt(0., 1.0), y.pt(1.0, -0.15));
                 // mammans stora öga: tunnare båge i en mjukare mörklila (Sanna 20/12: det stängda ögat var för kraftigt)
-                let (fw, farg) = if self.fransar { (0.26, "#3A2148") } else { (0.19, "#4A2232") };
+                let (fw, farg) = if akv() { (if self.fransar { 0.24 } else { 0.19 }, "#4A3628") } else if self.fransar { (0.26, "#3A2148") } else { (0.19, "#4A2232") };
                 let w = ((y.v[0].powi(2) + y.v[1].powi(2)).sqrt() * fw).max(2.);
                 let d = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", a[0], a[1], b[0], b[1], c[0], c[1]);
                 oga.push(fframes::svgr!(<path d={d} fill="none" stroke={farg} stroke-width={w} stroke-linecap="round" />));
             } else {
                 let h = min.oppen.max(0.06);
                 let d = y.ellips(0., -(1. - h), 1., h);
-                oga.push(fframes::svgr!(<path d={d} fill="#24141A" />));
+                oga.push(fframes::svgr!(<path d={d} fill={if akv() { "#3A2824" } else { "#24141A" }} />));
                 // två glansprickar: en stor uppe mot ljuset, en liten nere på andra sidan
                 if h > 0.45 {
-                    let g = y.ellips(0.3, 0.38 - (1. - h), 0.33, 0.27); oga.push(fframes::svgr!(<path d={g} fill="#FFFFFF" />));
-                    let g2 = y.ellips(-0.32, -0.42 - (1. - h) * 0.5, 0.13, 0.11); oga.push(fframes::svgr!(<path d={g2} fill="#FFFFFF" opacity="0.8" />));
+                    let g = y.ellips(0.3, 0.38 - (1. - h), 0.33, 0.27); oga.push(fframes::svgr!(<path d={g} fill="#FFFFFF" opacity={if akv() { "0.6" } else { "1" }} />));
+                    let g2 = y.ellips(-0.32, -0.42 - (1. - h) * 0.5, 0.13, 0.11); oga.push(fframes::svgr!(<path d={g2} fill="#FFFFFF" opacity={if akv() { "0.35" } else { "0.8" }} />));
                 }
             }
             // ledsen: ett ögonbryn som lutar nedåt mot sidan, inre änden högre
@@ -169,7 +169,7 @@ impl Ansikte {
                     let (bx, by) = bage(u);
                     let (p0, p1) = (y.pt(bx, by), y.pt(bx + bak * a.cos() * l, by + a.sin() * l));
                     let d = format!("M{:.1},{:.1} L{:.1},{:.1}", p0[0], p0[1], p1[0], p1[1]);
-                    oga.push(fframes::svgr!(<path d={d} fill="none" stroke="#3A2148" stroke-width={w} stroke-linecap="round" />));
+                    oga.push(fframes::svgr!(<path d={d} fill="none" stroke={if akv() { "#4A3628" } else { "#3A2148" }} stroke-width={w} stroke-linecap="round" />));
                 }
             } else if self.fransar {
                 // bakre sidan = bort från nosen i bild
@@ -182,7 +182,7 @@ impl Ansikte {
                     let p0 = y.pt(ca * 0.95, (sa * 0.95) * h - (1. - h) + if min.glad > 0.5 { 0. } else { 0. });
                     let p1 = y.pt(ca * (0.95 + l), (sa * (0.95 + l)) * h - (1. - h));
                     let d = format!("M{:.1},{:.1} L{:.1},{:.1}", p0[0], p0[1], p1[0], p1[1]);
-                    oga.push(fframes::svgr!(<path d={d} fill="none" stroke="#1D1416" stroke-width={w} stroke-linecap="round" />));
+                    oga.push(fframes::svgr!(<path d={d} fill="none" stroke={if akv() { "#4A3628" } else { "#1D1416" }} stroke-width={w} stroke-linecap="round" />));
                 }
             }
             ut.push(fframes::svgr!(<g opacity={tona}>{oga}</g>));
@@ -318,3 +318,7 @@ fn mjuk_vag(p: &[[f64; 2]], borja: bool) -> String {
     }
     d
 }
+
+/// akvarellstilen på figurerna (AKVARELL=1 AKVDINO=1, Sanna 20/12: "Take 2, rosier"): fransar och stängda ögon i tusch,
+/// ögat mjukare och mindre blankt, kinderna en svag lavyr
+fn akv() -> bool { std::env::var_os("AKVARELL").is_some() && std::env::var_os("AKVDINO").is_some() }

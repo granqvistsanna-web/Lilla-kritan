@@ -5,7 +5,7 @@
 //   node avsnitt/NNN-namn/scener/render.mjs avsnitt/NNN-namn/scener/boken --snabb        (eller tider för stillbilder: 3 12 40)
 import { SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, bump, reser, v3, rader, scenen, kontur, vik, stall, PARM, fallning, figurKort, vink, kritan, ljuset, djupskarpa, kamera,
-  starta } from '/produktion/three-rum/popupbok/uppslag.js';
+  starta, BONDGARD } from '/produktion/three-rum/popupbok/uppslag.js';
 import { HUVUDSAK, HJALPSAK, FH, PLATS, byggUppslaget } from '../../storyboard/uppslaget.js';
 
 const RD = rader(await import('../../storyboard/rader.mjs')), { RAD, S, MAL, SVAR, DURATION, rad, GLES, MATTA, ROSTMAPP } = RD;
@@ -17,7 +17,7 @@ const { satt, BAK, SOLEN, SOL_R, MOLNEN, SKOG, BLOMMOR, SAKKORT, SAK_R, VY } = a
 const L = await v2rigg('kaninen-kanel'), FOT = L.FOTTER || 947, TOPP = 31, G = L.figur(512, FOT, 1, $('figurer'));
 const FIGKORT = await figurKort(scen, cam, L, G, { fot: FOT, topp: TOPP, hojd: FH }), { m: figur, BL, nick } = FIGKORT;
 L.rita(G, L.NEUTRAL, L.POSE0);
-ljuset(scen);   // temats ljus: ljuset(scen, { himmel: [himmel, mark, styrka], sol: [färg, styrka] })
+ljuset(scen, BONDGARD);   // dagsljus: alltid BONDGARD (nästan neutralt, format/kritans-bok.md). Bara natt, vinter och regn får eget ljus: ljuset(scen, { himmel: [himmel, mark, styrka], sol: [färg, styrka] })
 const DOF = djupskarpa(SC);
 
 // ---- tiderna ----

@@ -7,7 +7,7 @@
 export const TITEL = 'Var är mamma?';
 export const ROSTMAPP = '';
 export const UPPSKATTAD = false;
-export const MATTA = ['skog-lugn/skog-lugn-1-sus.m4a', 0.12];
+export const MATTA = ['dino-natur/dino-natur-1.m4a', 0.10]; // Sanna 20/12: exotisk förhistorisk natur, inte bara vind (förut skog-lugn-1-sus, 0.12)
 export const KORTEN = [];
 // Malins repliker: [fil, längd i s, text], uppmätta med ffprobe (v4, manus 2 i en tagning 2026-12-19, godkänd: "Rösten OK")
 export const ROST = [
@@ -67,7 +67,7 @@ export const RADER = [
     bild: 'De stannar. De tre små på rad, störst till minst', s: {} },
   { id: '04', d: 4.9, plats: 'Dinons höjd, dinon vinkar (m3 05)', malin: [M3('05', 0.8)], ljud: [[FX('dinon-hej'), 0.1, 0.55]], ljudtext: 'dinon *hej*',
     bild: 'Den minsta, rosa, tittar fram och vinkar till oss först', s: {} },
-  { id: '05', d: 4.9, plats: 'Låg vinkel, alla äter (m3 06)', malin: [M3('06', 1.2)], ljud: [[FX('triceratops-tugg'), 0.5, 0.35], [FX('mums', 5), 2.8, 0.3]], ljudtext: 'tugg, mums',
+  { id: '05', d: 4.9, plats: 'Låg vinkel, alla äter (m3 06)', malin: [M3('06', 1.2)], ljud: [[FX('triceratops-tugg'), 0.5, 0.35]], ljudtext: 'tugg',
     bild: 'Alla äter. De små nappar blad nere vid marken', s: {} },
   { id: '06', d: 5.84, plats: 'Kranen upp längs halsen (m3 07)', malin: [M('06c', 2.0)], ljud: [[FX('steg-stor'), 0.3, 0.35], [FX('prassel-buske'), 2.4, 0.35], [FX('triceratops-tugg'), 3.2, 0.35]], ljudtext: 'steg, prassel, tugg',
     bild: 'Mamma går till trädet och sträcker halsen upp till bladen högst upp', s: {} },
@@ -106,7 +106,7 @@ export const RADER = [
     bild: 'Klipp till närbild på triceratopsens huvud. Frågan **efter** klippet. **Gisspaus 3 s**', s: { vy: 'trinara' } },
   { id: '21', d: 0.2 + L('21') + 2.0, plats: 'Tre horn', malin: [M('21', 0.2)], ljud: [[FX('pop'), 0.3, 0.35], [FX('pop', 2), 1.2, 0.35], [FX('pop', 3), 2.0, 0.35], [FX('glitter'), 2.8, 0.4]], ljudtext: '`pop-1` per tal, `glitter-1`',
     bild: 'Ett ord i sekunden. Varje horn studsar och glimtar på sitt ord. Räknaren uppe till vänster visar 1, 2, 3', s: { raknare: 3, glimt: ['horn'] } },
-  { id: '22', d: 1.4 + L('22') + GLES, plats: 'Båda tuggar', malin: [M('22', 1.4)], ljud: [[FX('triceratops-tugg'), 0.2, 0.45], [FX('mums', 5), 1.2, 0.35]], ljudtext: 'tugg, `mums-5`',
+  { id: '22', d: 1.4 + L('22') + GLES, plats: 'Båda tuggar', malin: [M('22', 1.4)], ljud: [[FX('triceratops-tugg'), 0.2, 0.45]], ljudtext: 'tugg',
     bild: 'Triceratopsen biter av ett ormbunksblad och tuggar. Dinon gör likadant. Repliken när båda tuggar', s: { vy: 'tri', raknare: null, glimt: [] } },
   { id: '23', d: 0.6 + L('23') + 2.6, plats: 'Triceratopsen sträcker sig', malin: [M('23', 0.6)], ljud: [[FX('triceratops-hm'), 0.6 + L('23') + 1.6, 0.5]], ljudtext: 'triceratopsen *hm* i pausen',
     bild: '✱ Dinon tittar mot berget. *Pausen:* triceratopsen lyfter huvudet så högt det går men når inte över topparna. Skakar på huvudet', s: { k: [dino({ spegel: 1 }), tri({ vrid: -7 })] } },
@@ -139,7 +139,7 @@ export const RADER = [
     bild: 'Ner i ängen. Dinon hoppar ner från stenen och går längs fotspåren, triceratopsen bredvid', s: { karta: null, kritan: null, vy: 'bort', k: [dino({}, 0.55, 0.52), tri({ spegel: 1 }, 0.82, 0.5)] } },
   { id: '38', d: 0.6 + L('38') + 2.5, plats: 'Kanten av ängen', malin: [M('38', 0.6)], ljud: [[FX('triceratops-svar'), 0.6 + L('38') + 0.6, 0.55], [FX('triceratops-tugg'), 0.6 + L('38') + 1.6, 0.45]], ljudtext: 'triceratopsen *svar*, tugg',
     bild: '✱ Ormbunkarna glesnar och berget syns. Triceratopsen stannar och nosar på en stor ormbunke. *Pausen:* *mmh* och ett bett', s: { vy: 'kant', k: [dino({}, 0.88, 0.5), tri({}, 1.2, 0.46)] } },
-  { id: '39', d: 0.3 + L('39') + 1.2, plats: 'Triceratopsen tuggar', malin: [M('39', 0.3)], ljud: [[FX('mums', 6), 0.6, 0.35]], ljudtext: '`mums-6`', bild: 'Triceratopsen tuggar nöjt', s: {} },
+  { id: '39', d: 0.3 + L('39') + 1.2, plats: 'Triceratopsen tuggar', malin: [M('39', 0.3)], ljud: [], ljudtext: '', bild: 'Triceratopsen tuggar nöjt', s: {} },
   { id: '40', d: 0.6 + L('40') + 1.3, plats: 'Hej då', malin: [M('40', 0.6)], ljud: [[FX('triceratops-hej', 2), 0.6 + L('40') + 0.3, 0.55]], ljudtext: 'triceratopsen *hej*',
     bild: 'Dinon vinkar **först** (armen bakom kroppen men högt). Triceratopsen nickar och viftar med svansen', s: { k: [dino({ vrid: -4 }, 0.88, 0.5), tri({ vrid: 3 }, 1.2, 0.46)] } },
   { id: '41', d: 6.8 + L('41') + 1.5, plats: 'Ropet, dinon mot berget', malin: [M('41', 6.8)], ljud: [ROP(1.6), [FX(SVAR_NARMARE), 3.2, 0.5], [FX('hopp-mjuk', 2), 5.6, 0.35], [FX('trollslanda-surr'), 5.4, 0.35, { langd: 2.0, fade: 0.6 }]],

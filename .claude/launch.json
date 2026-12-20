@@ -81,6 +81,15 @@
         "cd /private/tmp/claude-501/s/546343626192/scratchpad/fb && exec python3 -m http.server 8812 --bind 127.0.0.1"
       ],
       "port": 8812
+    },
+    {
+      "name": "scen",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /private/tmp/claude-501/s/724022043232/scratchpad/scen && exec python3 -m http.server 8822 --bind 127.0.0.1"
+      ],
+      "port": 8822
     }
   ]
 }

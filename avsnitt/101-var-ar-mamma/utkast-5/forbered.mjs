@@ -8,12 +8,12 @@ import { writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { RADER, ROST } from '../storyboard/rader-3.mjs';
+import { RADER, ROST } from '../storyboard/rader-4.mjs';
 const HAR = dirname(fileURLToPath(import.meta.url));
 
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
 const f = x => x.toFixed(3);
-let rs = `// genererad av forbered.mjs ur ../storyboard/rader-3.mjs (manus 3), ändra inte för hand\n`;
+let rs = `// genererad av forbered.mjs ur ../storyboard/rader-4.mjs (manus 4, Brage), ändra inte för hand\n`;
 rs += `pub const SCENLANGD: f64 = ${f(t)};\n`;
 rs += `/// (id, start, längd)\npub const RADER: [(&str, f64, f64); ${RADER.length}] = [${RADER.map(r => `("${r.id}", ${f(r.t)}, ${f(r.d)})`).join(', ')}];\n`;
 const M = RADER.flatMap(r => (r.malin || []).map(([n, o]) => [ROST[n - 1][0], r.t + o, ROST[n - 1][1]]));

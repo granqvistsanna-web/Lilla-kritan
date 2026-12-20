@@ -564,8 +564,9 @@ impl Prov {
                     "mun5" => Some(include_bytes!("../farg/korn-bla.jpg")), "mun6" => Some(include_bytes!("../farg/korn-gul.jpg")), _ => None } } else { None };
                 // lager 1 och 2 (Sanna 20/12: "All three, faint", "make it rather subtle"): färgskiftet och prickarna i skuggan bakade i
                 // texturen (farg/fargskift.py), ljusare rygg, mörkare och varmare buk med svaga prickar; SKIFT=0 stänger av
-                let skift: Option<&[u8]> = if !std::env::var("SKIFT").is_ok_and(|v| v == "0") { match spec.mun_id { "mun1" => Some(include_bytes!("../farg/mamma-skift.png")),
-                    "mun2" => Some(include_bytes!("../farg/trice-skift.jpg")), "mun4" => Some(include_bytes!("../farg/dino-skift.png")),
+                let skift: Option<&[u8]> = if !std::env::var("SKIFT").is_ok_and(|v| v == "0") { match spec.mun_id { "mun1" if akv_dino() => Some(include_bytes!("../farg/mamma-akv.png")), "mun1" => Some(include_bytes!("../farg/mamma-skift.png")),
+                    "mun2" => Some(include_bytes!("../farg/trice-skift.jpg")), "mun4" if akv_dino() => Some(include_bytes!("../farg/dino-akv.png")), "mun4" => Some(include_bytes!("../farg/dino-skift.png")),
+                    "mun5" if akv_dino() => Some(include_bytes!("../farg/bla-akv.png")), "mun6" if akv_dino() => Some(include_bytes!("../farg/gul-akv.png")),
                     "mun5" => Some(include_bytes!("../farg/bla-skift.jpg")), "mun6" => Some(include_bytes!("../farg/gul-skift.jpg")), _ => None } } else { None };
                 mat.map = korn.or(skift).or(spec.tex).and_then(|t| Texture::decode(t).ok()).map(std::sync::Arc::new).or(map); m.material = mat; m.cast_shadow = false; }
             // konturskalet sitter på en egen kopia av figuren (ett spökskelett), se konturdjup
@@ -573,7 +574,9 @@ impl Prov {
             let smid = NodeId(mid.0 - inst.offset + spok.offset);
             for i in 0..spok.len { let g = NodeId(spok.offset + i); if matches!(farg[g].object, Object::Mesh(_)) { skal.push(g); if g != smid { farg[g].visible = false; } } }
             { let m = farg[smid].mesh_mut().unwrap(); m.geometry = std::sync::Arc::new(skal_tjock(&geo, KONTUR_TJOCK / spec.skala));
-              m.material = Material::unlit(ljusare(spec.kontur, 0.22)).side(Side::Back); m.cast_shadow = false; m.receive_shadow = false; }
+              m.material = Material::unlit(ljusare(spec.kontur, 0.22)).side(Side::Back); m.cast_shadow = false; m.receive_shadow = false;
+              // AKVDINO: hjälten får en tunn mörkbrun tuschlinje som trädens (#4A3628), inte en ljusare kant i egen färg
+              if akv_dino() && spec.mun_id != "mun2" { m.geometry = std::sync::Arc::new(skal_tjock(&geo, scen_tal("AKV_LINJE").first().copied().unwrap_or(1.0) as f32 * KONTUR_TJOCK / spec.skala)); m.material = Material::unlit(Rgb::hex(0x4A3628)).side(Side::Back); } }
             skal_far.push((inst.root, spok.root, inst.offset, spok.offset, spok.len, spec.skala));
 
             let mut namn: Vec<String> = spec.hals.iter().map(|(n, _)| n.to_string()).collect();
@@ -604,7 +607,7 @@ impl Prov {
             }
             let ans = Ansikte { ogon, nos, kinder: las("kinder"), mun, huvud,
                 s: a["skala"].as_f64().unwrap() / 1.9 * spec.skala as f64,
-                mun_storlek: spec.mun_storlek, mun_farg: spec.mun_farg, kind_farg: spec.kind_farg, tunga: spec.tunga, mun_id: spec.mun_id, fransar: spec.fransar,
+                mun_storlek: spec.mun_storlek, mun_farg: if akv_dino() && spec.mun_id != "mun2" { AKV_TUSCH } else { spec.mun_farg }, kind_farg: spec.kind_farg, tunga: spec.tunga, mun_id: spec.mun_id, fransar: spec.fransar,
                 skugga: spec.skugga.map(|(f, o)| (f.to_string(), o)).unwrap_or((a["ogonskugga"]["farg"].as_str().unwrap_or(spec.mun_farg).to_string(), a["ogonskugga"]["opacitet"].as_f64().unwrap_or(0.22))),
                 // ögats storlek ur ansikte.json om den finns där (mammans 0,85, Sanna 20/12: "moms eye look too large"; samma fil som Mat i trädet läser)
                 ogon_storlek: spec.ogon_storlek * a["ogon_storlek"].as_f64().unwrap_or(1.), mun_tjock: a["muntjock"].as_f64().unwrap_or(1.) };
@@ -1055,7 +1058,9 @@ impl Prov {
         let c = self.kam_pos(t);
         // scenprov.rs: kameran rakt mot målet, utan målningens gränser
         if let Some((k, _, m, fig, _)) = scen_kam() {
-            let mal = fig.map_or(m, |i| self.huvud(i, t) + m);
+            // SCEN_KAMT=t: kameran låst på figurens huvud vid den tiden, så att den står still i hela bilden (film/manus5.sh)
+            let tk = scen_tal("SCEN_KAMT").first().copied().unwrap_or(t);
+            let mal = fig.map_or(m, |i| self.huvud(i, tk) + m);
             if std::env::var_os("SCEN_LOGG").is_some() { for (i, f) in self.figurer.iter().enumerate() { let (p, h) = (f.vag.pos(t), self.huvud(i, t)); eprintln!("FIG {i} t {t:.1} pos {:.2} {:.2} {:.2} huvud {:.2} {:.2} {:.2}", p.x, p.y, p.z, h.x, h.y, h.z); } }
             let d = (mal - c).normalize();
             let fov = 2. * ((KAM_FOV / 2.).to_radians().tan() / k).atan().to_degrees();
@@ -1275,16 +1280,20 @@ impl Prov {
 
     /// alla figurer i bildrutan: väg, gång, blick, hals, svans, hopp, vinkning; saker och ormbunkar
     fn posera(&self, sc: &mut Scene, t: f64) -> Vec<Min> {
+        // SCEN_FRYS=t (manus5.mjs, Sanna 20/12: "too many cuts and bg's change"): figurerna står kvar som vid t (plats, vridning,
+        // handling); blinkningen, andningen och svansen går vidare i realtid, så att bilden lever. SCEN_SOV=1: ögonen stängda (sover)
+        let tp = scen_tal("SCEN_FRYS").first().copied().filter(|_| scen().is_some()).unwrap_or(t);
+        let sov = if scen().is_some() && std::env::var_os("SCEN_SOV").is_some() { 0. } else { 1. };
         for &(n, fran) in &self.dolda { sc[n].visible = t >= fran; }
-        self.posera_troll(sc, t);
+        self.posera_troll(sc, tp);
         if let Some(b) = self.buske { sc[b].position.y = if t < r("10") { 0. } else { -1000. }; }   // busken bara i akt 1
         // scenprov.rs: busken flyttad och alltid i bild
         if let (Some(b), [x, z]) = (self.buske, scen_tal("SCEN_BUSKE").as_slice()) { if scen().is_some() { sc[b].position = vec3(*x as f32, 0., *z as f32); } }
         // ormbunkarna vajar lite i vinden kring sin fot och viker undan åt sidan där triceratopsen går (inget går genom bladen)
         let tf = &self.figurer[TRI];
-        let (tp, ty) = (tf.vag.pos(t), tf.vag.vrid(t, tf.yaw0) as f32);
+        let (tpos, ty) = (tf.vag.pos(tp), tf.vag.vrid(tp, tf.yaw0) as f32);
         let fram = vec3(ty.sin(), 0., ty.cos());
-        let (a, b) = (tp - fram * 0.9, tp + fram * 1.2);
+        let (a, b) = (tpos - fram * 0.9, tpos + fram * 1.2);
         for &(n, fas, x, z) in &self.ormar {
             let q = vec3(x, 0., z);
             let ab = b - a;
@@ -1296,25 +1305,37 @@ impl Prov {
         }
         self.figurer.iter().enumerate().map(|(i, f)| {
             let sp = f.spec;
-            let mut h = self.hand(i, t);
+            let mut h = self.hand(i, tp);
             // uttrycken ur tabellen styr ansiktet och lägger till i kroppen (än så länge rad 11)
-            let utt = if i == DINO { rad11(t) } else { None };
+            let utt = if i == DINO { rad11(tp) } else { None };
             if let Some(x) = &utt { h.nick += x.nick; h.lut += x.luta; h.upp -= x.hals; h.svans += x.svans - 0.05; }
             let fas = i as f64 * 1.7;
-            let gar = if h.hopp > 0.003 { 0. } else { f.vag.gar(t) };
-            let pos = f.vag.pos(t);
-            let yaw = f.vag.vrid(t, f.yaw0);
+            let pos = f.vag.pos(tp);
+            let yaw = f.vag.vrid(tp, f.yaw0);
+            // scenprov.rs, SCEN_MOT=v (Sanna 20/12: "simplify motion of characters and focus them to the viewer mostly"): figurerna står
+            // still, kroppen vänds mot kameran så att den står högst v rad från rakt mot oss (åt det håll den redan tittade), blicken på oss
+            let mot_oss = scen_tal("SCEN_MOT").first().copied().filter(|_| scen().is_some());
+            // filmen (Sanna 20/12: "Yes, in the film"): när figuren står still vrids kroppen mot oss, högst 0,7 rad från rakt mot
+            // kameran; medan den går följer kroppen vägen (annars glider fötterna åt sidan). Blicken följer manus som förut
+            let gar_v = f.vag.gar(tp);
+            let k = ((KAM_POS[0] - pos.x) as f64).atan2((KAM_POS[2] - pos.z) as f64);
+            // (Sanna 20/12: "not like straight facing but that faces are visable mostly"): trekvart, 0,45–v rad från rakt mot oss,
+            // åt den sida figuren redan vette
+            let mot_k = |v: f64| { let d = vinkel_runt(yaw - k); k + d.signum() * d.abs().clamp(0.45, v) };
+            let yaw = match mot_oss { Some(v) => mot_k(v), None => yaw + vinkel_runt(mot_k(0.8) - yaw) * (1. - gar_v) };
+            if mot_oss.is_some() { h.mal = None; h.titt = 1.; }
+            let gar = if h.hopp > 0.003 || mot_oss.is_some() { 0. } else { gar_v };
             // gången: fas ur gången sträcka, så att fötterna inte glider
             if !f.spar.is_empty() {
                 let n = f.spar[0].1.len();
-                let x = f.vag.dist(t) / f.per_cykel * n as f64;
+                let x = f.vag.dist(tp) / f.per_cykel * n as f64;
                 let (a, u) = (x.floor() as usize % n, x.fract() as f32);
                 let b = (a + 1) % n;
                 for (id, qs, w) in &f.spar { sc[*id].rotation = Quat::IDENTITY.slerp(qs[a].slerp(qs[b], u), gar as f32 * w); }
             }
             sc[f.rot].position = vec3(pos.x, f.y0, pos.z);
             sc[f.rot].rotation = Quat::from_rotation_y(yaw as f32);
-            if !f.ik.is_empty() { self.ik(sc, f, t, h.huk); }
+            if !f.ik.is_empty() { self.ik(sc, f, tp, h.huk); }
             // blicken: mot kameran eller mot mal, så långt halsen räcker
             let mal = h.mal.unwrap_or(Vec3::from(KAM_POS));
             let mot = |m: Vec3| vinkel_runt(((m.x - pos.x) as f64).atan2((m.z - pos.z) as f64) - yaw).clamp(-sp.titt, sp.titt);
@@ -1337,7 +1358,7 @@ impl Prov {
             // åt andra sidan, en gång per stegcykel ("more curved", alla ben nästan i samma fas, spetsen släpar lite). Den lyfts också
             // lite från marken och gungar upp och ner i varje steg (bara uppåt); lägger sig mjukt på 1,2 s när hon stannar
             let (svang, cyk) = if i == MAMMA {
-                ((0..=12).map(|s| f.vag.gar(t - 0.1 * s as f64) * (1. - mjuk(s as f64 / 12.))).fold(0., f64::max), f.vag.dist(t) / f.per_cykel)
+                ((0..=12).map(|s| f.vag.gar(tp - 0.1 * s as f64) * (1. - mjuk(s as f64 / 12.))).fold(0., f64::max), f.vag.dist(tp) / f.per_cykel)
             } else { (0., 0.) };
             for (k, namn) in SVANS.iter().enumerate() {
                 if let Some(&id) = f.ben.get(*namn) {
@@ -1379,12 +1400,14 @@ impl Prov {
             }
             let lagst = hud.iter().map(|p| p.y).fold(f32::INFINITY, f32::min);
             if lagst.is_finite() {
-                let bar = hud.iter().map(|p| self.sten_hojd(p.x, p.z, t) - (p.y - lagst)).fold(0f32, f32::max);
+                let bar = hud.iter().map(|p| self.sten_hojd(p.x, p.z, tp) - (p.y - lagst)).fold(0f32, f32::max);
                 sc[f.rot].position.y += bar + h.hopp as f32 - lagst;
             }
+            // SCEN_DOLJ="i,j": figurerna tas ur bild (scenprov.rs, manus5.mjs); efter markanpassningen, som annars lyfter upp dem igen
+            if scen().is_some() && scen_tal("SCEN_DOLJ").iter().any(|&d| d as usize == i) { sc[f.rot].position.y = -1000.; }
             match utt {
-                Some(x) => Min { oppen: blink(t, i).min(x.oppen), stor: x.stor + h.stor, glad: kl(x.glad), mun: (0.07 + x.mun).min(1.), smal: x.smal, ledsen: x.ledsen },
-                None => Min { oppen: blink(t, i), stor: 1. + h.stor, glad: kl(h.glad), mun: 0.12 + h.mun, smal: 0., ledsen: h.ledsen },
+                Some(x) => Min { oppen: blink(t, i).min(x.oppen) * sov, stor: x.stor + h.stor, glad: kl(x.glad), mun: (0.07 + x.mun).min(1.), smal: x.smal, ledsen: x.ledsen },
+                None => Min { oppen: blink(t, i) * sov, stor: 1. + h.stor, glad: kl(h.glad), mun: 0.12 + h.mun, smal: 0., ledsen: h.ledsen },
             }
         }).collect()
     }
@@ -1491,7 +1514,7 @@ impl Video for Prov {
         for (fi, hud) in self.figurer.iter().zip(&hudar) {
             let s = fi.spec.skala;
             let lagst = hud.iter().map(|p| p.y).fold(f32::INFINITY, f32::min);
-            if !lagst.is_finite() { continue; }
+            if !lagst.is_finite() || lagst < -100. { continue; }   // dold (SCEN_DOLJ): ingen skugga
             let nara: Vec<Vec3> = hud.iter().filter(|p| p.y < lagst + 0.02 * s).copied().collect();
             let stod = nara.iter().map(|p| self.sten_hojd(p.x, p.z, t)).fold(0f32, f32::max);
             let c = nara.iter().copied().sum::<Vec3>() / nara.len().max(1) as f32;
@@ -1724,7 +1747,8 @@ impl Video for Prov {
             <g mask="url(#figurmask)"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#stank)" opacity="0.4" /></g></g>) } else { Svgr::empty() };
         // lager 4: ljuskanten är på som standard, svag (RIM=0 stänger av); LJUS ger den gamla starkare
         let rim_pa = !std::env::var("RIM").is_ok_and(|v| v == "0");
-        let rim = if ljus || rim_pa { fframes::svgr!(<image href={bd.href()} x="0" y="0" width="1920" height="1080" filter="url(#rim)" opacity={if ljus { "0.65" } else { "0.4" }} />) } else { Svgr::empty() };
+        let toon = if akv_dino() { "url(#toon_akv)" } else { "url(#toon)" };
+        let rim = if (ljus || rim_pa) && !akv_dino() { fframes::svgr!(<image href={bd.href()} x="0" y="0" width="1920" height="1080" filter="url(#rim)" opacity={if ljus { "0.65" } else { "0.4" }} />) } else { Svgr::empty() };
         let tradljus = match &bt { Some(b) => fframes::svgr!(<g style="mix-blend-mode:multiply"><image href={b.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon_teal)" /></g>), None => Svgr::empty() };
         let vinj = if pa("DIS") { fframes::svgr!(<g style="mix-blend-mode:multiply"><rect width="1920" height="1080" fill="url(#vinj)" /></g>) } else { Svgr::empty() };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
@@ -1736,6 +1760,15 @@ impl Video for Prov {
                         <feFuncB type="discrete" tableValues="0.86 0.91 0.95 0.95" />
                     </feComponentTransfer>
                     <feGaussianBlur stdDeviation="3.2" />
+                </filter>
+                // AKVDINO: ljuset som en mjuk lavyr utan band, ljusare och mindre skugga, utsmetat
+                <filter id="toon_akv" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                    <feComponentTransfer>
+                        <feFuncR type="table" tableValues="0.88 0.95 1" />
+                        <feFuncG type="table" tableValues="0.86 0.93 0.99" />
+                        <feFuncB type="table" tableValues="0.9 0.95 0.97" />
+                    </feComponentTransfer>
+                    <feGaussianBlur stdDeviation="9" />
                 </filter>
                 <filter id="boil" x="-0.02" y="-0.02" width="1.04" height="1.04">
                     <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro} result="brus" />
@@ -1763,7 +1796,7 @@ impl Video for Prov {
             <rect width="1920" height="1080" fill={PAPPER} />
             {lagren}
             {if scen().is_none() && lager_pa() && t < r("10") { buskar_svg(ctx, &cam, &[(vec3(BUSKE.0, 0., BUSKE.1), BUSKE.2, 0.)]) } else { Svgr::empty() }}
-            {if akvarell() { fframes::svgr!(<g>{akv_lager(ctx, &bm_, t)}{akv_bak(ctx, t)}</g>) }
+            {if akvarell() { fframes::svgr!(<g>{akv_lager(ctx, &bm_, t)}{akv_bak(ctx, t)}{if std::env::var_os("LUFT").is_some() { akv_luft(t, true) } else { Svgr::empty() }}</g>) }
              else if scen().is_some() && malad() { fframes::svgr!(<g>{tusch_defs()}{malad_lager(ctx, &cam, kam_d, &bm_)}{if scen() == Some("a") { malad_a(ctx) } else { scen_bak() }}</g>) }
              else if scen().is_some() && tusch() { fframes::svgr!(<g>{tusch_defs()}<g filter="url(#tusch)"><g transform={bm_.clone()}>{scen_varld()}</g>{scen_bak()}</g><g transform={bm_.clone()}>{tusch_gras()}</g>{if scen() == Some("e2") { Svgr::empty() } else { sc_korn() }}</g>) }
              else if scen().is_some() { fframes::svgr!(<g><g transform={bm_}>{scen_varld()}</g>{scen_bak()}</g>) } else { fframes::svgr!(<g transform={bm_}>{bg_bild}{luften}{berg}{mark}{blom}{flyg}{titel}{i_bild}</g>) }}
@@ -1771,8 +1804,8 @@ impl Video for Prov {
             {glod}
             <g mask={maskref}><g filter="url(#boil)"><g filter="url(#dis)">
                 <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
-                <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
-                <g style="mix-blend-mode:multiply"><image href={bs.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+                <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter={toon} /></g>
+                <g style="mix-blend-mode:multiply"><image href={bs.href()} x="0" y="0" width="1920" height="1080" filter={toon} /></g>
                 {tradljus}
                 {sval}
                 {stank}
@@ -1780,6 +1813,7 @@ impl Video for Prov {
                 {ansikten}
                 {disig}
             </g></g></g>
+            {if akvarell() && std::env::var_os("LUFT").is_some() { akv_luft(t, false) } else { Svgr::empty() }}
             {if scen().is_some() { scen_fram() } else { fframes::svgr!(<g>
             {troll}
             {if lager_pa() { forgrund(t, &cam, kam_d, self.kam_pos(t).y) } else { Svgr::empty() }}

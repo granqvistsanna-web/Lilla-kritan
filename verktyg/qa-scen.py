@@ -15,6 +15,8 @@ Raderna (tomt efter kolon = inget fel):
    5/zoom 4,1–6,6. Hela filmer med 2,5/zoom: 051 median 2,7 (5 s högst 3,7), 035 1,6 (3,1), ABC A–E 0–0,1 (4,0–4,7).
    Boil som byter bild i varje ruta (045 före 22/11) går inte att se i filmen (ingen fas sticker ut): koll på takten hör
    hemma i koden. Måttet är inte px i absoluta tal. Ca 1 min per 4 min film.
+ ljus kod: Kritans bok i dagsljus tar ljuset(scen, BONDGARD) och grå vinjett. Flaggar ljuset(scen) utan argument och den bruna
+   vinjetten i storyboard/ och scener/, från avsnitt LJUS_FRAN (103, Sanna 2026-12-20: 103 kom ut för varm).
  krita kod: kritan ritas med verktyg/kritan-ritar.js (skillen kritan-ritar) och dess bild krita-rod.png. Flaggar scener och
    intron som visar krit-bilden utan att ladda kritan-ritar.js (egen krita: egna vinklar, egen fart). Beslut 2026-11-25: gäller nya avsnitt från KRITA_FRAN; äldre rättas när de ändå renderas om, så ett
    enskilt avsnitt flaggas alltid, men --alla listar bara nya avsnitt och räknar de äldre.
@@ -89,6 +91,22 @@ def kritfiler(avsnitt=None):
     m = [f'{avsnitt or "avsnitt/*"}/{d}/**/index.html' for d in ('scener', 'intro')]
     filer = {f for p in m for f in glob.glob(os.path.join(REPO, p), recursive=True)}
     return sorted(f for f in filer if not re.search(r'/(aldre|gamla[^/]*|node_modules)/', f))
+
+
+# ---------- ljuset i bokscenerna ----------
+LJUS_FRAN = 103   # Sanna 2026-12-20 (103 kom ut för varm, kopierad från 096): från 103 flaggas det varma standardljuset
+def ljus_kod(fil):
+    """Kritans bok i dagsljus tar ljuset(scen, BONDGARD) och grå vinjett (format/kritans-bok.md). ljuset(scen) utan argument är
+    det varma standardljuset, och den bruna vinjetten rgba(60, 35, 20 …) hör till det. Natt, vinter och regn skickar eget ljus."""
+    s = open(fil, encoding='utf-8', errors='ignore').read(); e = []
+    if re.search(r'\bljuset\(scen\)', s): e.append('varmt standardljus: ljuset(scen, BONDGARD) i dagsljus')
+    if 'rgba(60, 35, 20' in s: e.append('brun vinjett: rgba(30, 32, 40, 0.10) i dagsljus')
+    return e
+
+def ljusfiler(avsnitt=None):
+    filer = [f for m in ('storyboard/*.js', 'scener/**/*.js', 'scener/**/index.html')
+             for f in glob.glob(os.path.join(REPO, f'{avsnitt or "avsnitt/*"}/{m}'), recursive=True)]
+    return sorted(f for f in filer if not re.search(r'/(aldre|gamla[^/]*|node_modules|_mall[^/]*)/', f))
 
 
 # ---------- boil i filmen ----------
@@ -289,6 +307,8 @@ def main(a):
         kf = [(f, e) for f, e in kf if avs or nr(f) >= KRITA_FRAN]
         print(f' krita kod: ' + ('\n   ' + '\n   '.join(f'{os.path.relpath(f, REPO)}: {", ".join(e)}' for f, e in kf) if kf else '')
               + (f'  (info: {aldre} äldre avsnitt med egen krita, rättas när de renderas om)' if aldre else ''))
+        lf = [(f, e) for f in ljusfiler(avs) if (m2 := re.search(r'avsnitt/(\d+)', f)) and int(m2.group(1)) >= LJUS_FRAN and (e := ljus_kod(f))]
+        print(f' ljus kod: ' + ('\n   ' + '\n   '.join(f'{os.path.relpath(f, REPO)}: {", ".join(e)}' for f, e in lf) if lf else ''))
     if avs:
         for rj in sorted(glob.glob(f'{avs}/scener/**/rader.json', recursive=True)):
             f2, over = rost_rader(rj)

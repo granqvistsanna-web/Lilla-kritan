@@ -1,0 +1,48 @@
+01-for-lange-sedan  [warm] För länge, länge sedan låg en grön dal vid ett stort vattenfall.
+03-lang-hals  [warm] Där bodde en mamma med en lång, lång hals.
+03b-tre-sma-barn  [warm] Och hennes tre små barn.
+04-den-minsta  [happy] Den minsta var rosa och glad. Det var dinon.
+05-grona-blad  [warm] Hela dagen åt de gröna blad. Mums.
+06-upp-i-tradet  [warm] Mamma nådde ända upp i trädet.
+06b-mamma-ropade  [warm] När mamma ropade, kom alla barnen springande.
+07-trollslanda  [curious] En dag kom en liten blå trollslända flygande.
+08-hit-och-dit  [happy] Dinon skuttade efter den, hit och dit, hit och dit.
+09-flog-ivag  [warm] Så flög trollsländan iväg, högt upp mot himlen.
+10-var-var-mamma  [curious] Dinon tittade sig omkring. Var var mamma?
+11a-dinon-ropade  [warm] Dinon ropade, precis som mamma.
+11b-svarade-hon  [warm] Och långt, långt bort svarade hon!
+12-fran-vattenfallet  [warm] Rösten kom från vattenfallet, där borta.
+13-djupt-andetag  [warm] Dinon tog ett djupt andetag. Dit skulle dinon gå!
+13b-kritan-kom  [happy] Och kritan kom för att hjälpa till.
+14-kritan-ritade-vagen  [warm] Kritan ritade vägen, hela vägen från dinon till mamma.
+15-hoga-ormbunkar  [curious] Snart kom dinon till höga, höga ormbunkar.
+16-for-kort  [warm] Dinon sträckte på halsen. Men den var för kort.
+17-tunga-steg  [curious] Då hördes tunga steg. Duns … duns.
+18-tva-horn  [curious] Över ormbunkarna vickade två stora horn.
+19-snall-triceratops  [happy] Det var en snäll triceratops.
+20-glatt-leende  [warm] Triceratopsen hade tre horn och ett glatt leende.
+22-varsitt-blad  [happy] De åt varsitt blad tillsammans. Mums.
+23-strackte-sig  [curious] Triceratopsen sträckte sig också, så högt den kunde.
+24-inte-ens  [warm] Men inte ens triceratopsen kunde se vattenfallet.
+25-lite-ledsen  [warm] Dinon satte sig bland ormbunkarna och blev lite ledsen.
+26-puffade  [warm] Triceratopsen puffade mjukt på dinon. Det kändes bra.
+27-litet-och-runt  [curious] Då ritade kritan något litet och runt.
+28-en-sten  [happy] Det blev en sten! Dinon klev upp på den.
+29-for-liten  [playful] Oj! Alldeles för liten.
+30-stor-sten  [happy] Så kritan ritade en stor, stor sten.
+31-sa-glad  [happy] Dinon blev så glad!
+32-hogre  [happy] Nu var dinon högre än ormbunkarna!
+33-en-stig  [curious] Och där, mellan ormbunkarna, gick en stig med stora och små fotspår.
+34-mammas-fotspar  [happy] Det var mammas fotspår! Och syskonens.
+35-hela-vagen  [warm] De gick hela vägen till vattenfallet.
+36-visste-vagen  [warm] Nu visste dinon vägen.
+37-foljde-med  [warm] Triceratopsen följde med en bit på vägen.
+38-goda-blad  [warm] Vid ängens kant hittade triceratopsen massor av goda blad.
+39-stanna-och-ata  [happy] Där ville den stanna och äta.
+40-hej-da-tack  [warm] Dinon vinkade hej då, och tack för hjälpen.
+41a-ropade-igen  [warm] Dinon ropade, precis som mamma.
+41b-alldeles-nara  [warm] Och nu svarade mamma alldeles nära!
+41c-dar-var-mamma  [happy] Där var mamma! Och syskonen också!
+41d-langa-hals  [warm] Dinon sprang fram, och mamma böjde ner sin långa hals.
+41e-tillsammans  [warm] Så var de tillsammans igen, hela familjen.
+42-snipp-snapp  [warm] Snipp, snapp, snut, så var sagan slut.

@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Förhandsvisning av ormbunkarna som i filmen 101 (utkast-5): oupplyst färg × kritkorn och ett ljusare konturskal bakom.
+     ?kit  = de tre plantorna framifrån och snett (tre kvart)
+     ?falt = ett fält 14 m brett, tre rader, sett framifrån i barnets ögonhöjd, med en rosa stav (0,85 m) som dinon -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search), KIT = q.has('kit');
+const W = 1920, H = 1080;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const scen = new THREE.Scene();
+scen.background = new THREE.Color('#F6E5CC');
+const korn = await new THREE.TextureLoader().loadAsync('../../../../avsnitt/101-var-ar-mamma/utkast-5/modeller/kritkorn.png');
+korn.wrapS = korn.wrapT = THREE.RepeatWrapping; korn.colorSpace = THREE.SRGBColorSpace;
+const mark = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshBasicMaterial({ color: '#A9D07F' }));
+mark.rotation.x = -Math.PI / 2; scen.add(mark);
+const KONTUR = new THREE.Color('#1F5A4A').lerp(new THREE.Color('#ffffff'), 0.22);
+const ladda = n => new GLTFLoader().loadAsync(`../ormbunke-${n}.glb`).then(g => g.scene);
+const mallar = { liten: await ladda('liten'), mellan: await ladda('mellan'), stor: await ladda('stor') };
+
+// en planta: baka varje del (GLB-dedup, se sculta-skillen), oupplyst färg × korn, konturskal 0,012 m ut längs normalerna
+function planta(namn, x, z, vrid, skala) {
+  const g = new THREE.Group();
+  mallar[namn].updateMatrixWorld(true);
+  mallar[namn].traverse(o => {
+    if (!o.isMesh) return;
+    const geo = o.geometry.clone().applyMatrix4(o.matrixWorld); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: o.material.color, map: korn, side: THREE.DoubleSide }));
+    g.add(m);
+    const sk = geo.clone(), p = sk.attributes.position, n = sk.attributes.normal, d = 0.012 / skala;
+    for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * d, p.getY(i) + n.getY(i) * d, p.getZ(i) + n.getZ(i) * d);
+    g.add(new THREE.Mesh(sk, new THREE.MeshBasicMaterial({ color: KONTUR.clone().multiplyScalar(0.7), side: THREE.BackSide })));
+  });
+  g.position.set(x, 0, z); g.rotation.y = vrid; g.scale.setScalar(skala); scen.add(g);
+  return g;
+}
+let fro = 42; const slump = () => (fro = (fro * 1664525 + 1013904223) >>> 0) / 4294967296;
+const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 200);
+if (KIT) {
+  planta('liten', -3.5, 0, 0, 1); planta('mellan', -2.0, 0, 0, 1); planta('stor', 0.3, 0, 0, 1);   // framifrån
+  planta('liten', 2.6, 0, 0.8, 1); planta('mellan', 4.1, 0, 0.8, 1); planta('stor', 6.4, 0, 0.8, 1);   // samma vridna (tre kvart)
+  cam.position.set(1.6, 1.0, 11.8); cam.lookAt(1.6, 0.95, 0);
+} else {
+  // tre rader: bakre (z −1,6) mest stora, mittre blandat, främre små och mellan; z mot kameran är +
+  const rader = [[-1.6, ['stor', 'stor', 'mellan'], 0.95], [-0.8, ['stor', 'mellan', 'mellan'], 0.8], [0, ['mellan', 'liten', 'liten'], 0.55]];
+  window.PLANTOR = [];
+  for (const [z0, sorter, steg] of rader) {
+    let x = -7 + slump() * 0.3;
+    while (x < 7) {
+      const n = sorter[Math.floor(slump() * sorter.length)], sk = 0.85 + slump() * 0.27, v = slump() * Math.PI * 2, z = z0 + (slump() - 0.5) * 0.5;
+      planta(n, x, z, v, sk); window.PLANTOR.push([n, +x.toFixed(2), +z.toFixed(2), +v.toFixed(2), +sk.toFixed(2)]);
+      x += steg * Math.sqrt({ liten: 0.6, mellan: 1.2, stor: 2 }[n] / 1.2) * (0.8 + slump() * 0.3);
+    }
+  }
+  // rosa stav som dinon (0,85 m hög) framför väggen
+  const dino = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.41, 6, 16), new THREE.MeshBasicMaterial({ color: '#EE8C9A' }));
+  dino.position.set(0.3, 0.425, 1.4); scen.add(dino);
+  cam.position.set(0, 0.6, 9.5); cam.lookAt(0, 1.0, 0);
+}
+r.render(scen, cam);
+window.klar = true;
+</script></body></html>

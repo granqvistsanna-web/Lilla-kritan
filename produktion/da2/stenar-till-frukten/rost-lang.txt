@@ -21,4 +21,4 @@ l20-nar-inte  [curious] Lilla dinon når inte.
 l21-delar  [warm] Dinon delar med sig.
 l22-mums-bada  [happy] Mums! Nu äter de båda.
 l23-dansar  [happy] Nu dansar de på stenarna!
-l24-hejda  [warm] Hej då, dinon! Hej då, lilla dinon!
+l24-hejda  [warm] Hej då, lilla dinon!

@@ -65,7 +65,7 @@ impl Boken {
 
         let Uppslag { mut scen, json: u, noder, moln, parmen, .. } = Uppslag::las(&format!("{dir}/data"));
         let sida = u["sida"].as_f64().unwrap();
-        let ljuset = ljus::vinter(&mut scen);   // BYT: ljuset; ett nytt ljus behöver sin egen gradering (kritan::ljus)
+        let ljuset = ljus::vinter(&mut scen);   // BYT: ljuset; ett nytt ljus behöver sin egen gradering (kritan::ljus). DAGSLJUS: BONDGARD som 097 (fframes/src/video.rs: GRADERING, FOTK 0,65, grå vinjett), aldrig vinterljuset eller det varma
 
         // korten: upp bakifrån och fram efter öppningen, ner framifrån vid stängningen (fallning i uppslag.js)
         let fall = Fallning::ny(s("02"), stang, [0.35, 0.35], [0.85, 1.3], true);

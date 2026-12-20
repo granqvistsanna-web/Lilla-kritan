@@ -7,7 +7,8 @@ F=../film; K1=../utkast-3/film/bit-92.83-105.23.mp4; K2=../utkast-3/film/bit-231
 D=; R=1920:1080
 [ "$1" = "--draft" ] && { D=--draft; R=960:540; }
 node ljud.mjs
-../../../target-rust/release/var-ar-mamma101-u5 render $D 0s..270.37s -o $F/utkast-5-bild.mp4
+L=$(grep -o "SCENLANGD: f64 = [0-9.]*" src/rader.rs | grep -o "[0-9.]*$")
+../../../target-rust/release/var-ar-mamma101-u5 render $D 0s..${L}s -o $F/utkast-5-bild.mp4
 ffmpeg -y -v error -i $F/utkast-5-bild.mp4 -i $F/utkast-5-ljud.m4a -i $K1 -i $K2 -filter_complex "
 [2:v]setpts=PTS-STARTPTS,scale=$R:flags=lanczos,format=yuva420p,fade=in:st=0:d=0.45:alpha=1,fade=out:st=11.95:d=0.45:alpha=1,setpts=PTS+92.83/TB[k1];
 [3:v]setpts=PTS-STARTPTS,scale=$R:flags=lanczos,format=yuva420p,fade=in:st=0:d=0.45:alpha=1,fade=out:st=4.75:d=0.45:alpha=1,setpts=PTS+231.43/TB[k2];

@@ -4,7 +4,7 @@
 
 Sanna 2026-12-20: *"I want to be able to create a series. each episode will be about 2-5 min and have a cliff hanger. first episode will be introduction."*, *"close crops camera shots, anticipation, polished animations, reactions from dino. make it look more like a cartoon for kids and not a game graphic"* *"need to be easy to animate and feel nice story"* och *"i think we should skip the kritan ritar from this"*.
 
-Manus 4 ([`manus-4.md`](manus-4.md)) ligger orört.
+Manus 4 är arkiverat i [`arkiv/manus-4/`](arkiv/manus-4/README.md) (Sanna 20/12).
 
 ## Berättelsen
 

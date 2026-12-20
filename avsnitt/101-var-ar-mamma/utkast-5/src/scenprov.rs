@@ -461,12 +461,19 @@ fn malad_kort(farg: &mut Scene) -> Vec<(NodeId, std::sync::Arc<Texture>)> {
 //   SCEN_AKV="dx"                      dalens lager flyttat i sidled (grundvyns px)
 // Bilderna görs med AKVARELL=1 scenprov.sh, till ../film/scenprov/akvarell/.
 fn akvarell() -> bool { scen().is_some() && std::env::var_os("AKVARELL").is_some() }
+/// AKVDINO=1 (med AKVARELL=1, förälderns kö: "make the dinos match the watercolour look … test on scene B first"): hjälten i
+/// akvarell, mjuk slät lavyr (farg/dino-akv.py), tunn mörkbrun tusch, ljuset utan band, ingen ljuskant. Bara provbilderna.
+fn akv_dino() -> bool { akvarell() && std::env::var_os("AKVDINO").is_some() }
+/// tuschfärgen i akvarellstilen (trädens linjer): figurernas kontur, mun och fransar med AKVDINO (Sanna 20/12: "Take 2, rosier")
+const AKV_TUSCH: &str = "#4A3628";
 
 /// dalen bakom figurerna i grundvyns px (oändligt långt bort som scen_varld): himmel, äng och lagret med berg och buskar,
 /// med speglade kopior åt sidorna så att kameran kan titta åt sidan. Lagrets marklinje ligger på horisonten (rad 648 × 0,96 = 622)
 fn akv_lager<'a>(ctx: &FFramesContext<'a, '_>, bm: &str, t: f64) -> Svgr<'a> {
     // SCEN_AKV="dx": lagret flyttat i sidled (grundvyns px), så att varje bild får en hel kopia bakom sig och ingen spegelskarv
     let dx = scen_tal("SCEN_AKV").first().copied().unwrap_or(0.);
+    // SCEN_AKVY="dy": lagret (berg, buskar, fallet) sänkt dy px, så att fallet inte klipps i rutans överkant (C, Sanna 20/12)
+    let dy = scen_tal("SCEN_AKVY").first().copied().unwrap_or(0.);
     if std::env::var_os("SCEN_LOGG").is_some() { eprintln!("AKV bm {bm}"); }
     let rad = |fil: &str, y: f64, h: f64| -> Svgr<'a> {
         let Some(b) = ctx.get_image(fil) else { return Svgr::empty() };
@@ -484,12 +491,12 @@ fn akv_lager<'a>(ctx: &FFramesContext<'a, '_>, bm: &str, t: f64) -> Svgr<'a> {
         <rect x="-9000" y={SC_HZ - 6.} width="20000" height="6000" fill="#CBDA9A" />
         <rect x="-9000" y={SC_HZ + 400.} width="20000" height="6000" fill="#C7D895" />
         {rad("akv-ang.jpg", SC_HZ - 6., 420.)}
-        {rad("akv-lager.png", 192., 480.)}
+        {rad("akv-lager.png", 192. + dy, 480.)}
         // vattenfallet i lagret, i varje kopia (de udda är speglade som bilden)
         {(-3..=3).map(|k: i32| {
             let x = dx + 1920. * k as f64;
             let (tx, sx) = if k % 2 == 0 { (x, 0.96) } else { (x + 1920., -0.96) };
-            fframes::svgr!(<g transform={format!("translate({tx:.1} 192) scale({sx} 0.96)")}>{fall(t, &FALL_LAGER, (1180., 330., 36.), (1180., 352., 70.), k)}</g>)
+            fframes::svgr!(<g transform={format!("translate({tx:.1} {:.1}) scale({sx} 0.96)", 192. + dy)}>{fall(t, &FALL_LAGER, (1180., 330., 36.), (1180., 352., 70.), k)}</g>)
         }).collect::<Vec<_>>()}
     </g>)
 }
@@ -546,6 +553,9 @@ fn akv_bak<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
     const TUSCH: &str = "#4A3628";
     match scen() {
         // A: bilden fyller rutan (slice, 2000 × 1116 → skala 0,968, 8 px utanför i sidled) och fallet läggs i samma skala
+        // A byggs av samma lager som C, D, E och E2 (Sanna 20/12: "Yes, rebuild A"), så att berget och fallet är samma i alla bilder;
+        // den gamla dalbilden (bild 3) bara med A_BILD3=1 (film/scenprov/akvarell/a-dalen-bild3.png)
+        Some("a") if std::env::var_os("A_BILD3").is_none() => Svgr::empty(),
         Some("a") => fframes::svgr!(<g>{hel("akv-dalen-a.jpg")}<g transform="translate(-8 0) scale(0.968)">{fall(t, &FALL_DALEN, (912., 630., 30.), (912., 650., 60.), 9)}</g></g>),
         Some("b") => hel("akv-vask.jpg"),
         Some("f") => {
@@ -603,6 +613,11 @@ fn akv_kort(farg: &mut Scene) -> Vec<(NodeId, std::sync::Arc<Texture>)> {
         (bild(include_bytes!("../modeller/akv-ormfalt-slut.png")), bild(include_bytes!("../modeller/akv-ormfalt-slut-vit.png"))),
         (bild(include_bytes!("../modeller/akv-kulle.png")), bild(include_bytes!("../modeller/akv-kulle-vit.png"))),
         (bild(include_bytes!("../modeller/akv-kullar.png")), bild(include_bytes!("../modeller/akv-kullar-vit.png"))),
+        (bild(include_bytes!("../modeller/akv-pol.png")), bild(include_bytes!("../modeller/akv-pol-vit.png"))),
+        // ormbunksväggarna i stort format (Sanna: "Yes, try the walls"): 7 = ljusgrön (bild 8), 8 = gulgrön (bild 10), 9 = mörk bakre (bild 9)
+        (bild(include_bytes!("../modeller/akv-vagg8.png")), bild(include_bytes!("../modeller/akv-vagg8-vit.png"))),
+        (bild(include_bytes!("../modeller/akv-vagg10.png")), bild(include_bytes!("../modeller/akv-vagg10-vit.png"))),
+        (bild(include_bytes!("../modeller/akv-vagg9.png")), bild(include_bytes!("../modeller/akv-vagg9-vit.png"))),
     ];
     // (del, x, z, höjd i m, speglad, ton)
     let mut plats: Vec<(usize, f32, f32, f32, bool, f32)> = vec![];
@@ -613,14 +628,16 @@ fn akv_kort(farg: &mut Scene) -> Vec<(NodeId, std::sync::Arc<Texture>)> {
         let b = scen_tal("SCEN_BUSKE");
         if b.len() >= 2 { plats.push((1, b[0] as f32, b[1] as f32, b.get(2).copied().unwrap_or(1.5) as f32, false, 1.)); }
     }
-    // SCEN_VAGG="vägg,x,z,höjd,speglad, …": Sannas målade ormbunksväggar (0 = ormbunksfältet, 1 = djungelkanten som slutar åt höger, 2 = en ensam ormbunke, 3 = fältets ände som sjunker mot marken, 4 = kullen, 5 = två kullar längre bort; negativt värde = lite mörkare, för en bakre rad)
+    // SCEN_VAGG="vägg,x,z,höjd,speglad, …": Sannas målade ormbunksväggar (0 = ormbunksfältet, 1 = djungelkanten som slutar åt höger, 2 = en ensam ormbunke, 3 = fältets ände som sjunker mot marken, 4 = kullen, 5 = två kullar längre bort, 6 = pölen från F, platt på marken (höjd = djup i m), 7/8/9 = de stora ormbunksväggarna (ljus, gulgrön, mörk bakre); negativt värde = lite mörkare, för en bakre rad)
     // som breda kort, z är kortets mitt; då ritas inga enskilda ormbunkskort
     let vagg = scen_tal("SCEN_VAGG");
     // en ensam ormbunke (bild 1) i samma storlek står framför fältets ände, som annars är rakt avklippt; speglad 2 eller 3 = mörkare rad
     for v in vagg.chunks_exact(5) {
-        let (d, ton) = match v[0].abs() as usize { 0 => (3, 1.), 1 => (4, 1.), 3 => (5, 1.), 4 => (6, 1.), 5 => (7, 1.), _ => (2, 1.) };
+        let (d, ton) = match v[0].abs() as usize { 0 => (3, 1.), 1 => (4, 1.), 3 => (5, 1.), 4 => (6, 1.), 5 => (7, 1.), 6 => (8, 1.), 7 => (9, 1.), 8 => (10, 1.), 9 => (11, 1.), _ => (2, 1.) };
         let ton = if v[0] < 0. || v[4] > 1.5 { 0.9 } else { ton };
-        plats.push((d, v[1] as f32, v[2] as f32, v[3] as f32, v[4] as i32 % 2 == 1, ton));
+        // för pölen är femte talet lutningen i grader mot kameran (kameran står lågt, så en helt platt pöl blir ett streck)
+        let ton = if d == 8 { -(v[4] as f32) } else { ton };
+        plats.push((d, v[1] as f32, v[2] as f32, v[3] as f32, d != 8 && v[4] as i32 % 2 == 1, ton));
     }
     let k = scen_tal("SCEN_ORM3D").first().copied().unwrap_or(1.) as f32;
     let plan = if vagg.is_empty() { orm_plan() } else { vec![] };
@@ -635,13 +652,54 @@ fn akv_kort(farg: &mut Scene) -> Vec<(NodeId, std::sync::Arc<Texture>)> {
     for (d, x, z, h, spegel, ton) in plats {
         let (tex, vit) = &delar[d];
         let w = h * tex.width as f32 / tex.height as f32;
+        let (ton, lut) = if d == 8 { (1., -ton) } else { (ton, 0.) };
         let mut mat = Material::unlit(Rgb(vec3(ton, ton, ton))).transparent().side(Side::Double); mat.map = Some(tex.clone()); mat.depth_write = true;
-        let mut n = Node::mesh(Geometry::plane(w, h).translate(0., h / 2., 0.), mat);
+        let platt = d == 8;
+        let mut n = Node::mesh(if platt { Geometry::plane(w, h) } else { Geometry::plane(w, h).translate(0., h / 2., 0.) }, mat);
         if let Some(m) = n.mesh_mut() { m.cast_shadow = false; m.receive_shadow = false; }
-        n.position = vec3(x, 0., z);
-        n.rotation = Quat::from_rotation_y(-std::f32::consts::FRAC_PI_2);
+        n.position = vec3(x, if platt { 0.004 + h / 2. * lut.to_radians().sin() } else { 0. }, z);
+        // pölen ligger på marken: bildens bredd i sidled (z), höjden bort från kameran (x), framsidan uppåt
+        n.rotation = if platt { Quat::from_rotation_y(-std::f32::consts::FRAC_PI_2) * Quat::from_rotation_x(-std::f32::consts::FRAC_PI_2 + lut.to_radians()) } else { Quat::from_rotation_y(-std::f32::consts::FRAC_PI_2) };
         if spegel { n.scale = vec3(-1., 1., 1.); }
         ut.push((farg.add(n), vit.clone()));
     }
     ut
+}
+
+/// ljuset i akvarellbilderna (Sanna 20/12: "add nice light effect to sky a bit haze and fireflies"): ett varmt sken uppe till
+/// höger, ett tunt dis över horisonten och tolv små eldflugor som svävar och glöder i otakt över ängen; i skärmens px, ovanpå allt
+/// bak = true: himlens färg och diset bakom figurerna (annars blir figurerna mjölkiga); false: solskenet och eldflugorna framför
+pub(crate) fn akv_luft<'a>(t: f64, bak: bool) -> Svgr<'a> {
+    let flugor: Vec<Svgr<'a>> = (0..12u32).map(|i| {
+        let (s1, s2, s3) = (slump(i, 41) as f64, slump(i, 42) as f64, slump(i, 43) as f64);
+        let x = 120. + 1680. * s1 + 40. * (t * (0.23 + 0.1 * s2) + 6. * s3).sin();
+        let y = 470. + 420. * s2 + 26. * (t * (0.31 + 0.1 * s3) + 6. * s1).cos() - 8. * (t * 0.7 + i as f64).sin();
+        let glod = (0.5 + 0.5 * (t * (0.9 + 0.6 * s3) + 7. * s2).sin()).powf(1.6);
+        fframes::svgr!(<g opacity={format!("{:.3}", 0.25 + 0.75 * glod)}>
+            <circle cx={x} cy={y} r="16" fill="url(#luft-fluga)" />
+            <circle cx={x} cy={y} r="2.6" fill="#FFFBE0" />
+        </g>)
+    }).collect();
+    // diset (Sanna 20/12: "make haze more dreamy close to ground"): mjuka slöjor som ligger lågt över ängen och glider sakta
+    let _slojor: Vec<Svgr<'a>> = (0..5u32).map(|i| {
+        let (s1, s2) = (slump(i, 51) as f64, slump(i, 52) as f64);
+        let x = -200. + 2300. * ((s1 + t * (0.006 + 0.004 * s2)) % 1.);
+        fframes::svgr!(<ellipse cx={x} cy={620. + 150. * s2} rx={520. + 300. * s1} ry={70. + 40. * s2} fill="url(#luft-slöja)" />)
+    }).collect();
+    fframes::svgr!(<g style="pointer-events:none">
+        <defs>
+            <radialGradient id="luft-slöja"><stop offset="0" stop-color="#FFF6EC" stop-opacity="0.5" /><stop offset="0.6" stop-color="#FFF1E4" stop-opacity="0.2" /><stop offset="1" stop-color="#FFF1E4" stop-opacity="0" /></radialGradient>
+            <linearGradient id="luft-topp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB27A" stop-opacity="0.55" /><stop offset="0.6" stop-color="#FFC690" stop-opacity="0.2" /><stop offset="1" stop-color="#FFC690" stop-opacity="0" /></linearGradient>
+            <radialGradient id="luft-sol" cx="0.78" cy="0.02" r="0.62"><stop offset="0" stop-color="#FFF6DC" stop-opacity="0.75" /><stop offset="0.45" stop-color="#FFE9C4" stop-opacity="0.28" /><stop offset="1" stop-color="#FFE9C4" stop-opacity="0" /></radialGradient>
+            <linearGradient id="luft-dis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4E6" stop-opacity="0" /><stop offset="0.45" stop-color="#FFF4E6" stop-opacity="0.28" /><stop offset="1" stop-color="#FFF4E6" stop-opacity="0" /></linearGradient>
+            <radialGradient id="luft-fluga"><stop offset="0" stop-color="#FFF3A6" stop-opacity="0.9" /><stop offset="0.35" stop-color="#FFE27A" stop-opacity="0.35" /><stop offset="1" stop-color="#FFE27A" stop-opacity="0" /></radialGradient>
+        </defs>
+        {if bak { fframes::svgr!(<g>
+        // himlen orangare upptill (Sanna 20/12: "make sky top more orange")
+        <rect width="1920" height="340" fill="url(#luft-topp)" />
+        // diset borttaget (Sanna 20/12: "remove haze")
+        </g>) } else { fframes::svgr!(<g>
+        <rect width="1920" height="1080" fill="url(#luft-sol)" style="mix-blend-mode:screen" />
+        {flugor}</g>) }}
+    </g>)
 }

@@ -1,0 +1,58 @@
+01-en-bok  [happy] Titta! En bok.
+02-vad-gor-djuren  [curious] Vad gör djuren i dag?
+03-vad-gor-kaninen  [curious] Vad gör kaninen?
+04-hoppar  [happy] Hoppar!
+05-kaninen-hoppar  [warm] Kaninen hoppar.
+06-hoppar-hogt  [playful] Kaninen hoppar högt!
+07-vad-gor-kycklingen  [curious] Vad gör kycklingen?
+08-vinkar  [happy] Vinkar!
+09-kycklingen-vinkar  [warm] Kycklingen vinkar.
+10-vinkar-till-kaninen  [happy] Kycklingen vinkar till kaninen!
+11-vad-gor-lammet  [curious] Vad gör lammet?
+12-gar  [happy] Går!
+13-lammet-gar  [warm] Lammet går.
+14-gar-langsamt  [warm] Lammet går långsamt.
+15-vad-gor-kaninen-2  [curious] Och kaninen? Vad gör kaninen?
+16-springer  [happy] Springer!
+17-kaninen-springer  [warm] Kaninen springer.
+18-springer-fort  [playful] Kaninen springer fort!
+19-vad-gor-kycklingen-2  [curious] Vad gör kycklingen?
+20-klappar  [happy] Klappar!
+21-kycklingen-klappar  [warm] Kycklingen klappar.
+22-klappar-med-vingarna  [playful] Kycklingen klappar med vingarna!
+22a-ritar-nagot  [curious] Kritan ritar något. Vad blir det?
+22b-en-radio  [happy] En radio! Nu blir det musik.
+23-vad-gor-lammet-2  [curious] Vad gör lammet?
+24-dansar  [happy] Dansar!
+25-lammet-dansar  [warm] Lammet dansar.
+26-dansar-med-kaninen  [happy] Lammet dansar med kaninen!
+27-vad-gor-kycklingen-3  [curious] Och kycklingen? Vad gör kycklingen?
+28-aker  [happy] Åker!
+29-kycklingen-aker  [warm] Kycklingen åker.
+30-aker-rutschkana  [playful] Kycklingen åker rutschkana!
+31-vad-gor-kaninen-3  [curious] Vad gör kaninen?
+32-grav  [happy] Gräver!
+33-kaninen-grav  [warm] Kaninen gräver.
+34-grav-i-sandladan  [playful] Kaninen gräver i sandlådan!
+35-vad-gor-lammet-3  [curious] Vad gör lammet?
+36-gommer-sig  [happy] Gömmer sig!
+37-lammet-gommer-sig  [warm] Lammet gömmer sig.
+38-gommer-sig-bakom  [playful] Lammet gömmer sig bakom rutschkanan!
+39-vad-gor-kycklingen-4  [curious] Vad gör kycklingen?
+40-sitter  [happy] Sitter!
+41-kycklingen-sitter  [warm] Kycklingen sitter.
+42-sitter-pa-rutschkanan  [warm] Kycklingen sitter på rutschkanan.
+43-en-gang-till  [happy] En gång till!
+44-s-hoppar  [happy] Hoppar!
+45-s-vinkar  [happy] Vinkar!
+46-s-gar  [happy] Går!
+47-s-springer  [happy] Springer!
+48-s-klappar  [happy] Klappar!
+49-s-dansar  [happy] Dansar!
+50-s-aker  [happy] Åker!
+51-s-grav  [happy] Gräver!
+52-s-gommer-sig  [happy] Gömmer sig!
+53-s-sitter  [happy] Sitter!
+54a-oj-vad-mycket  [happy] Oj, vad mycket vi har gjort!
+54b-bra-jobbat  [warm] Bra jobbat, djuren!
+54c-vi-ses  [warm] Vi ses en annan gång. Hej då!

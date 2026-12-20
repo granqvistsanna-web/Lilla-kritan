@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>103 – korten till storyboarden, grind 5</title>
+<!-- Platta stillbilder (en liten tablå per kort) med de riktiga v2-riggarna (kaninen, kycklingen, lammet), spaden (spade-rod),
+     dammet och sanden i kod. window.visa(namn). Kortet är 1920 × 1080, foten i (960, 1008), 1350 px per världsenhet, som 096.
+     Byggd ur 096:s kort.html. Serveras från repots rot av bygg.mjs -->
+<style>html,body{margin:0;background:transparent}svg{display:block;width:1920px;height:1080px}</style>
+<script src="/verktyg/blinka.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+</head><body>
+<svg id="s" viewBox="0 0 1920 1080">
+  <g id="kam" transform="translate(960 540) scale(0.9) translate(-600 -360)"><g id="bak"></g><g id="mitt"></g><g id="fram"></g><g id="ov"></g></g>
+</svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg', R = '/assets/rekvisita/', U = 1500, MX = 600, MY = 880;
+const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+const $ = id => document.getElementById(id);
+const X = dx => MX + dx * U, Y = dy => MY - dy * U;
+// höjden i världen, toppen inräknad (kaninens öron): ungefär lika stora kroppar, som bildutsnitt.md vill
+const H = { kanin: 0.22, lamm: 0.22, kyc: 0.22 };   // alla lika stora (Sanna 21/12: "make all animals same size")
+const RIGG = { kanin: 'kaninen-kanel', lamm: 'lammet-ludde', kyc: 'kycklingen-pip' };
+const F = {};   // { L, G, S }
+
+const ans = (L, n = 'glad', k = 0.6, titt) => { const f = L.blanda('neutral', n, k); return titt ? { ...f, titt } : f; };
+const pose = (L, n = 'neutral', mer = {}) => ({ ...L.POSE0, ...(L.POSER[n] || {}), ...mer });
+function fig(namn, dx, f, p, o = {}) {
+  const { L, G, S } = F[namn], sp = o.spegel || 1;
+  $(o.lager || 'mitt').appendChild(G); G.style.display = '';
+  G.setAttribute('transform', `translate(${X(dx)} ${Y(o.dy || 0)}) scale(${S * sp} ${S}) translate(-512 ${-L.FOTTER})`); L.rita(G, f(L), p(L));
+}
+const HEJ = { armar: [104, 8] }, HEJV = { armar: [8, 104] }, KLAPP = { armar: [80, 80] };
+
+// ---------- saker ----------
+let SPADE, RKONTUR;
+const RH = 0.09, RY1 = 658;   // radion: höjd i världen, alfans nederkant (px) i radio.png (804 × 678)
+function radio(dx, o = {}) {
+  const s = RH * U / (RY1 - 20), g = el('g', { transform: `translate(${X(dx)} ${Y(0)}) scale(${s}) translate(-402 ${-RY1})` }, $(o.lager || 'fram'));
+  if (o.kontur) el('path', { d: RKONTUR, fill: 'none', stroke: '#3a2a20', 'stroke-width': 16, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  else el('image', { href: R + 'radio/cut/radio.png', width: 804, height: 678 }, g);
+  if (o.noter) for (const [x, y, r] of [[700, 120, 0], [820, 40, 12], [600, 20, -10]]) el('text', { x, y, 'font-size': 150, fill: '#3FA7A0', stroke: '#fff', 'stroke-width': 10, 'paint-order': 'stroke', transform: `rotate(${r} ${x} ${y})` }, g).textContent = '♪';
+}
+function spade(dx, dy = 0, o = {}) {   // stående snett i sanden, bladet nere
+  const h = 0.11, s = h * U / SPADE.h, g = el('g', { transform: `translate(${X(dx)} ${Y(dy)}) rotate(${o.rot ?? -25}) scale(${s}) translate(${-SPADE.w / 2} ${-SPADE.h})` }, $(o.lager || 'fram'));
+  el('image', { href: R + 'spade-rod/cut/spade-rod-tunn.png', width: SPADE.w, height: SPADE.h }, g);
+}
+function sand(cx, cy, n = 9, r = 70) {   // sandkorn som stänker åt sidan
+  for (let i = 0; i < n; i++) { const a = -0.3 - i * 0.28, rr = r * (0.5 + ((i * 0.618) % 1) * 0.6);
+    el('circle', { cx: cx + Math.cos(a) * rr * 1.3, cy: cy + Math.sin(a) * rr, r: 7 + (i % 3) * 3, fill: '#E8C77E', stroke: '#FFFDF6', 'stroke-width': 2 }, $('ov')); }
+}
+function damm(cx, cy, n = 3) {   // små moln bakom fötterna när kaninen springer
+  for (let i = 0; i < n; i++) el('ellipse', { cx: cx - i * 46, cy: cy - i * 10, rx: 30 - i * 6, ry: 20 - i * 4, fill: '#EFE6D2', opacity: 0.9 - i * 0.2, stroke: '#FFFDF6', 'stroke-width': 3 }, $('bak'));
+}
+const fart = (x0, y0, n = 3) => { for (let i = 0; i < n; i++) el('path', { d: `M${x0} ${y0 + i * 34} l-70 0`, stroke: '#ffffff', 'stroke-width': 8, 'stroke-linecap': 'round', opacity: 0.85 }, $('bak')); };
+
+async function bygg() {
+  for (const [n, m] of Object.entries(RIGG)) {
+    const L = await v2rigg(m), G = L.figur(512, L.FOTTER, 1, $('mitt'));
+    G.querySelector('.skugga')?.setAttribute('visibility', 'hidden');
+    L.rita(G, L.blanda('neutral', 'glad', 0), { ...L.POSE0 }); const top = G.getBBox().y;   // riggens topp i px
+    F[n] = { L, G, S: H[n] * U / (L.FOTTER - top) }; G.style.display = 'none';
+  }
+  const im = new Image(); im.src = R + 'spade-rod/cut/spade-rod-tunn.png'; await im.decode(); SPADE = { w: im.naturalWidth, h: im.naturalHeight };
+  RKONTUR = (await (await fetch(R + 'radio/cut/radio-kontur.json')).json()).d;
+}
+
+window.visa = n => {
+  for (const id of ['bak', 'mitt', 'fram', 'ov']) for (const c of [...$(id).children]) if (!Object.values(F).some(f => f.G === c)) c.remove();
+  for (const f of Object.values(F)) f.G.style.display = 'none';
+  switch (n) {
+    // ---- kaninen ----
+    case 'k-hopp': fig('kanin', 0, L => ans(L, 'jatteglad', 1), L => pose(L, 'hurra')); break;
+    case 'k-land': fig('kanin', 0, L => ans(L, 'glad', 0.8), L => pose(L, 'neutral', { armar: [30, 30] })); break;
+    case 'k-springer': fig('kanin', 0, L => ans(L, 'jatteglad', 1, [10, 0]), L => pose(L, 'hoger', { luta: 8 })); damm(X(-0.08), Y(0.015)); fart(X(-0.1), Y(0.14)); break;
+    case 'k-springer-nara': fig('kanin', 0, L => ans(L, 'glad', 0.8, [10, 0]), L => pose(L, 'hoger', { luta: 8 })); damm(X(-0.08), Y(0.015), 4); break;
+    case 'k-grav': fig('kanin', -0.03, L => ans(L, 'glad', 0.8, [8, 14]), L => pose(L, 'huka', { rikt: 0.5 })); spade(0.07, 0.05); break;   // spaden högre: kanten skymmer det som står lägre
+    case 'k-grav-sand': fig('kanin', -0.03, L => ans(L, 'jatteglad', 1, [8, 10]), L => pose(L, 'huka', { rikt: 0.5 })); spade(0.08, 0.06, { rot: -50 }); sand(X(0.1), Y(0.11)); break;
+    // ---- kycklingen ----
+    case 'c-vinkar': fig('kyc', 0, L => ans(L, 'glad'), L => pose(L, 'neutral', HEJ)); break;
+    case 'c-vinkar-k': fig('kyc', -0.11, L => ans(L, 'glad', 0.6, [12, 0]), L => pose(L, 'neutral', HEJ)); fig('kanin', 0.15, L => ans(L, 'jatteglad', 1, [-12, 0]), L => pose(L, 'neutral', HEJV)); break;
+    case 'c-klappar': fig('kyc', 0, L => ans(L, 'jatteglad', 1), L => pose(L, 'neutral', KLAPP)); break;
+    case 'c-klappar-2': fig('kyc', 0, L => ans(L, 'skrattar', 1), L => pose(L, 'hurra')); break;
+    case 'c-stege': fig('kyc', 0, L => ans(L, 'glad', 0.6, [6, -10]), L => pose(L, 'nar', { rikt: 0.6 })); break;
+    case 'c-topp': fig('kyc', 0, L => ans(L, 'jatteglad', 1), L => pose(L, 'sitter', { armar: [60, 60], rikt: -0.6 })); break;
+    case 'c-sand': fig('kyc', 0, L => ans(L, 'skrattar', 1), L => pose(L, 'sitter', { armar: [70, 70] })); break;
+    case 'c-sitter': fig('kyc', 0, L => ans(L, 'glad', 0.8, [0, 8]), L => pose(L, 'sitter')); break;
+    // ---- lammet ----
+    case 'l-gar': fig('lamm', 0, L => ans(L, 'glad', 0.6, [10, 0]), L => pose(L, 'hoger')); break;
+    case 'l-gar-2': fig('lamm', 0, L => ans(L, 'glad', 0.8, [10, 4]), L => pose(L, 'hoger', { luta: -3 })); break;
+    case 'l-dansar': fig('lamm', 0, L => ans(L, 'jatteglad', 1), L => pose(L, 'hurra', { luta: 7 })); break;
+    case 'lk-dansar': fig('lamm', -0.12, L => ans(L, 'jatteglad', 1), L => pose(L, 'hurra', { luta: 7 })); fig('kanin', 0.13, L => ans(L, 'jatteglad', 1), L => pose(L, 'hurra', { luta: -7 })); break;
+    case 'l-gommer': fig('lamm', 0, L => ans(L, 'fnissig', 1, [0, 6]), L => pose(L, 'huka')); break;
+    case 'l-tittar': fig('lamm', 0, L => ans(L, 'skrattar', 1, [-10, 0]), L => pose(L, 'lutaH')); break;
+    // ---- radion (Sanna 20/12: "put on radio and dance to musik, kritan ritar") ----
+    case 'radio-kontur': radio(0, { kontur: true }); break;
+    case 'radio': radio(0); break;
+    case 'radio-noter': radio(0, { noter: true }); break;
+    // ---- alla tre ----
+    case 'alla-glad': fig('kanin', -0.25, L => ans(L, 'glad', 0.8, [8, 0]), L => pose(L)); fig('lamm', 0, L => ans(L, 'glad', 0.8), L => pose(L)); fig('kyc', 0.23, L => ans(L, 'glad', 0.8, [-8, 0]), L => pose(L)); break;
+    case 'alla-hej': fig('kanin', -0.25, L => ans(L, 'jatteglad', 1), L => pose(L, 'neutral', HEJ)); fig('lamm', 0, L => ans(L, 'jatteglad', 1), L => pose(L, 'neutral', HEJ)); fig('kyc', 0.23, L => ans(L, 'jatteglad', 1), L => pose(L, 'neutral', HEJV)); break;
+  }
+};
+bygg().then(() => { window.klar = true; }).catch(e => { document.title = 'FEL ' + e.message; console.error(e); });
+</script></body></html>

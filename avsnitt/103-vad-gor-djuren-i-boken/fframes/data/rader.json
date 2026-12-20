@@ -1,0 +1,366 @@
+{
+ "RAD": [
+  {
+   "id": "01",
+   "d": 2,
+   "plats": "Skrivbordet, helbild",
+   "malin": [
+    [
+     1,
+     0.3
+    ]
+   ],
+   "ljud": [
+    [
+     "glimt/glimt-1",
+     0.2
+    ]
+   ],
+   "bild": "Den stängda boken med temats huvudsak på pärmen",
+   "ljudtext": "glimt",
+   "s": 0,
+   "st": {
+    "vy": "bord",
+    "parm": 0,
+    "kort": 0,
+    "sol": "nej",
+    "sak": "nej",
+    "figur": "nere",
+    "plats": "mitt",
+    "kritan": false
+   }
+  },
+  {
+   "id": "02",
+   "d": 4.8,
+   "plats": "Kameran glider in i boken",
+   "malin": [
+    [
+     2,
+     0.5
+    ]
+   ],
+   "ljud": [
+    [
+     "prassel-tyg/prassel-tyg-1",
+     0
+    ],
+    [
+     "pop/pop-1",
+     0.6
+    ]
+   ],
+   "bild": "Pärmen slås upp, korten fälls upp bakifrån och fram",
+   "ljudtext": "prassel-tyg, pop",
+   "s": 2,
+   "st": {
+    "vy": "in",
+    "parm": 1,
+    "kort": 1,
+    "sol": "nej",
+    "sak": "nej",
+    "figur": "nere",
+    "plats": "mitt",
+    "kritan": false
+   }
+  },
+  {
+   "id": "03",
+   "d": 7.3,
+   "plats": "Himlen",
+   "malin": [
+    [
+     3,
+     0.3
+    ]
+   ],
+   "bild": "Något saknas. Kritan ritar temats huvudsak på pärmens insida",
+   "ljudtext": "krita-ritar",
+   "s": 6.8,
+   "st": {
+    "vy": "himmel",
+    "parm": 1,
+    "kort": 1,
+    "sol": "kontur",
+    "sak": "nej",
+    "figur": "nere",
+    "plats": "mitt",
+    "kritan": true
+   }
+  },
+  {
+   "id": "04",
+   "d": 3.2,
+   "plats": "Himlen",
+   "malin": [
+    [
+     4,
+     0.8
+    ]
+   ],
+   "ljud": [
+    [
+     "glitter/glitter-1",
+     0.1
+    ]
+   ],
+   "bild": "Teckningen fylls i inifrån",
+   "ljudtext": "glitter",
+   "s": 14.1,
+   "st": {
+    "vy": "himmel",
+    "parm": 1,
+    "kort": 1,
+    "sol": "ja",
+    "sak": "nej",
+    "figur": "nere",
+    "plats": "mitt",
+    "kritan": false
+   }
+  },
+  {
+   "id": "05",
+   "d": 4.8,
+   "plats": "Figuren, halvbild",
+   "malin": [
+    [
+     5,
+     0.6
+    ]
+   ],
+   "ljud": [
+    [
+     "pop/pop-1",
+     0.2
+    ]
+   ],
+   "bild": "Figurens kort fälls upp sist. Figuren vinkar",
+   "ljudtext": "pop",
+   "s": 17.3,
+   "st": {
+    "vy": "halv",
+    "parm": 1,
+    "kort": 1,
+    "sol": "ja",
+    "sak": "nej",
+    "figur": "uppe",
+    "plats": "mitt",
+    "kritan": false
+   }
+  },
+  {
+   "id": "06",
+   "d": 6,
+   "plats": "Hjälpsaken, närbild",
+   "malin": [
+    [
+     6,
+     0.3
+    ]
+   ],
+   "bild": "Kritan ritar hjälpsaken på sidan",
+   "ljudtext": "krita-ritar",
+   "s": 22.1,
+   "st": {
+    "vy": "sak",
+    "parm": 1,
+    "kort": 1,
+    "sol": "ja",
+    "sak": "kontur",
+    "figur": "uppe",
+    "plats": "mitt",
+    "kritan": true
+   }
+  },
+  {
+   "id": "07",
+   "d": 7.3,
+   "plats": "Hjälpsaken, närbild",
+   "malin": [
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     5
+    ]
+   ],
+   "ljud": [
+    [
+     "glitter/glitter-1",
+     0.1
+    ],
+    [
+     "pop/pop-1",
+     0.85
+    ]
+   ],
+   "bild": "Teckningen fylls i och kortet reser sig. Figuren nickar",
+   "ljudtext": "glitter, pop",
+   "s": 28.1,
+   "st": {
+    "vy": "sak",
+    "parm": 1,
+    "kort": 1,
+    "sol": "ja",
+    "sak": "ja",
+    "figur": "uppe",
+    "plats": "mitt",
+    "kritan": false
+   }
+  },
+  {
+   "id": "08",
+   "d": 9.5,
+   "plats": "Hela uppslaget",
+   "malin": [
+    [
+     9,
+     0.3
+    ],
+    [
+     10,
+     5.3
+    ]
+   ],
+   "bild": "Barnet tittar efter sakerna (3 s), sedan studsar och glimtar de på sina ord",
+   "ljudtext": "glimt",
+   "s": 35.4,
+   "st": {
+    "vy": "uppslag",
+    "parm": 1,
+    "kort": 1,
+    "sol": "ja",
+    "sak": "ja",
+    "figur": "uppe",
+    "plats": "mitt",
+    "kritan": false
+   }
+  },
+  {
+   "id": "09",
+   "d": 6.9,
+   "plats": "Figuren, halvbild",
+   "malin": [
+    [
+     11,
+     0.3
+    ],
+    [
+     12,
+     3.9000000000000004
+    ]
+   ],
+   "bild": "Figuren vinkar hej då",
+   "ljudtext": "–",
+   "s": 44.9,
+   "st": {
+    "vy": "hejda",
+    "parm": 1,
+    "kort": 1,
+    "sol": "ja",
+    "sak": "ja",
+    "figur": "uppe",
+    "plats": "mitt",
+    "kritan": false
+   }
+  },
+  {
+   "id": "10",
+   "d": 2.4,
+   "plats": "Skrivbordet",
+   "ljud": [
+    [
+     "prassel-tyg/prassel-tyg-1",
+     1
+    ],
+    [
+     "landa-mjuk/landa-mjuk-1",
+     1.7
+    ]
+   ],
+   "bild": "Kameran glider ut, korten fälls ner (figuren först), pärmen slås igen",
+   "ljudtext": "prassel-tyg, landa-mjuk",
+   "s": 51.8,
+   "st": {
+    "vy": "bord",
+    "parm": 0,
+    "kort": 0,
+    "sol": "ja",
+    "sak": "ja",
+    "figur": "nere",
+    "plats": "mitt",
+    "kritan": false
+   }
+  }
+ ],
+ "ROST": [
+  [
+   "01-titta-en-bok",
+   1.4,
+   "Titta! En bok."
+  ],
+  [
+   "02-sommar-i-boken",
+   2.3,
+   "Oj! Det är sommar i boken!"
+  ],
+  [
+   "03-var-ar-solen",
+   3,
+   "Himlen är blå. Men var är solen?"
+  ],
+  [
+   "04-dar-ar-solen",
+   1.4,
+   "Där är solen!"
+  ],
+  [
+   "05-hej-kaninen",
+   1.2,
+   "Hej kaninen!"
+  ],
+  [
+   "06-kritan-ritar",
+   2.2,
+   "Titta, kritan ritar något."
+  ],
+  [
+   "07-varsagod",
+   2.4,
+   "Varsågod, kaninen. En glass!"
+  ],
+  [
+   "08-tack-kritan",
+   1.3,
+   "Tack, kritan!"
+  ],
+  [
+   "09-ser-du-blommor",
+   2,
+   "Ser du några blommor?"
+  ],
+  [
+   "10-en-rod-en-rosa",
+   3.2,
+   "En röd blomma! En rosa blomma!"
+  ],
+  [
+   "11-hej-da-kaninen",
+   1.6,
+   "Hej då, kaninen!"
+  ],
+  [
+   "12-vi-ses-snart",
+   2.4,
+   "Hej då! Vi ses snart!"
+  ]
+ ],
+ "ROSTMAPP": "mall-i-boken",
+ "MATTA": [
+  "skogsljud/skogsljud-1",
+  0.3
+ ],
+ "DURATION": 54.199999999999996
+}

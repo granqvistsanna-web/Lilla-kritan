@@ -12,11 +12,11 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 | ✈️ Flygplan | Flygplanet Pella | 003 (B), 004 (B), 009 (B, plan), 010 (B, plan), 011 (B, plan), 012 (S, plan), 013 (B, plan), 014 (B), 087 (plan) |
 | 🚜 Traktor | Traktorn Tuff, Gröna traktorn (sak) | 002 (S), 003 (S), 004 (S), 008 (B, plan), 012 (S, plan), 014 (Gröna traktorn), 093 (sak, plan) |
 | 🐭 Mus | Musen Mille | 001, 002, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 019 (plan), 083 (plan), 095 (plan) |
-| 🐥 Kyckling | Kycklingen Pip | 001, 002, 010 (S, plan), 012 (plan), 014 |
+| 🐥 Kyckling | Kycklingen Pip | 001, 002, 010 (S, plan), 012 (plan), 014, 103 (plan) |
 | 🍎 Äpple | rekvisita, Äppelträdet | 013 (plan), 094 (plan), 095 (plan) |
 | 🚗 Bil | Bilen Brum, Rosa bilen (sak) | 005 (Rosa bilen), 019 (Rosa bilen, plan), 027 (röda bilen, plan), 037 (röda bilen) |
 | 🍦 Glass | rekvisita | 001, 005, 019 (glassberget, plan) |
-| 🐰 Kanin | Kaninen Kanel | 003, 005 (S), 008 (S, plan), 012 (plan), 013 (S, plan), 018 (plan), 019 (plan), 022 (plan), 030 (plan), 037, 038 (plan), 039 (plan), 041, 066 (manusplan), 072 (plan), 073 (plan), 088 (parkerad), 095 (plan) |
+| 🐰 Kanin | Kaninen Kanel | 003, 005 (S), 008 (S, plan), 012 (plan), 013 (S, plan), 018 (plan), 019 (plan), 022 (plan), 030 (plan), 037, 038 (plan), 039 (plan), 041, 066 (manusplan), 072 (plan), 073 (plan), 088 (parkerad), 095 (plan), 103 (plan) |
 | 🦕 Dinosaurie | Dinon Disa, Dinon Tuta | 005 (S), 006 (plan), 012 (S, plan), 033 (plan), 099 (plan), 101 (plan) |
 | 🐸 Groda | Grodan Gurra | 004, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 011 (plan), 012 (S, plan), 014, 095 (plan) |
 | 🐯 Tiger | (ingen figur än) | |
@@ -146,3 +146,4 @@ Bygger på de mest sedda svenska barnvideorna på YouTube (vidIQ, 6–7 nov 2026
 | **74. Kulan rullar i boken** → 100 (✅ grind 1 godkänd 2026-12-17), se `avsnitt/100-kulan-rullar-i-boken/manus.md`. Kritans bok som kedjereaktion, ingen figur: kritan ritar en röd kula och puttar den, ner för rutschkanan, stopp vid bäcken, kritan ritar en bro, fem brickor välter och räknas 1–5, gungbrädan slungar bollen i hinken och klockan ringer. Sedan en gång till, sakta, med färgerna. | inga (kritan och sakerna) | Gräsmattan vid kullarna | – |
 | **75. Var är mamma?** → 101 (grind 1 föreslagen 2026-12-18), se `avsnitt/101-var-ar-mamma/manus.md`. Piloten för Kritans dinoäventyr (*Dinon hittar hem*, `format/kritans-dinoaventyr.md`): dinon tutar och mamma svarar, dinon leker med en trollslända och familjen går lugnt vidare, mamma svarar långt borta vid vattenfallet, ormbunkarna är för höga, triceratopsens horn sticker upp och vi räknar tre horn, dinon blir lite ledsen, kritan ritar en sten (för liten, sedan lagom), barnet hittar mammas fotspår och mamma svarar lite närmare. | Tuta, mamma, triceratopsen (syskonen och trollsländan som statister) | Ormbunksängen | trollslända |
 | **76. Tittut i skogen** → 102 (✅ grind 1 och 3 godkända 2026-12-18–19), se `avsnitt/102-tittut-i-skogen/manus.md`. Byggt på skogsprovet, ingen bok och ingen sång: lammet leker tittut bakom det stora trädet, en liten fågel vill vara med och vi räknar tre träd, svansen syns när lammet gömmer sig, det börjar regna, kritan ritar ett paraply och lammet delar det med fågeln, sist ritar kritan en regnbåge. | Ludde (fågeln som statist) | Skogen | fågel, paraply |
+| **77. Vad gör djuren?** → 103 (✅ grind 1–5 godkända 2026-12-20), se `avsnitt/103-vad-gor-djuren-i-boken/manus.md`. Första filmen i Kritans ord (`format/kritans-ord.md`): tio handlingsord på lekplatsen i boken, *"Vad gör kaninen?"*, gisspaus, *"Hoppar!"*, *"Kaninen hoppar högt!"*. Hoppar, vinkar, går, springer, klappar, dansar, åker, gräver, gömmer sig, sitter. Kort hej då. | Kanel, Pip, Ludde | Lekplatsen (091) | – |

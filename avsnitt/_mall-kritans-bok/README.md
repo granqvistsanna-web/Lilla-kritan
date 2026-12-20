@@ -4,6 +4,8 @@ Ett litet, körbart bokavsnitt (kaninen, solen, en glass, två blommor) att bör
 
 ## Börja
 
+**Ljuset:** dagsljus är alltid `ljuset(scen, BONDGARD)` och grå vinjett, som mallen redan har. Kopierar du `scen.js`, `boken.js` eller `index.html` från ett äldre avsnitt följer dess varma ljus med: byt till BONDGARD. `python3 verktyg/qa-scen.py avsnitt/NNN-namn` flaggar det (`ljus kod`). Natt, vinter och regn får eget ljus.
+
 1. Kopiera mappen till `avsnitt/NNN-namn-i-boken/`. Inget i koden nämner mappens namn, så den fungerar direkt.
 2. `storyboard/rader.mjs`: `TITEL`, `ROSTMAPP`, `MATTA`, replikerna (`ROST`) och raderna med läget per rad (`s`).
 3. `storyboard/uppslaget.js`: pärmens färg och siluett, bilderna, korten och deras koordinater, huvudsaken och hjälpsaken (kritans två teckningar), figurens platser och vyerna. **Uppslaget byggs bara här**, storyboarden och scenen läser samma fil.

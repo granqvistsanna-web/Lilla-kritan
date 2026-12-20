@@ -357,6 +357,17 @@ impl Tittut {
                        *kt = (l0 + 0.16, l0 + 0.4); vicka.push(l0 + 0.17);
                        b.fx(l0 + 0.14, "duns", 0.55, json!({})); b.fx(l0 + 0.16, "knack", 0.35, json!({}));
                        b.fx(l0 + 0.4 + TRILL_LAND, "klonk", 0.55, json!({})); b.fx(l0 + 0.4 + TRILL_LAND + 0.15, "rull", 0.4, json!({})); }
+                // första kiken i helbilden (Sanna 2026-12-21 1:25: "more peeking and maybe first behind onething and then another and then from side"):
+                // nosen till höger om fyrkanten, sedan bakdelen till vänster bakom trekanten, sist en snabb kik från sidan med ett litet tut
+                0 if gang == 0 => {
+                       f[0].x.extend([(l0, -0.7), (l0 + 0.4, -0.52), (l0 + 0.9, -0.52), (l0 + 1.25, -0.7)]); f[0].backa.push((l0 + 0.9, l0 + 1.25));
+                       b.fx(l0, kik_ljud[0], 0.5, json!({}));
+                       let l1 = l0 + 2.1;
+                       f[0].x.extend([(l1, -0.7), (l1 + 0.45, -0.94), (l1 + 0.95, -0.94), (l1 + 1.35, -0.7)]); f[0].backa.push((l1, l1 + 0.45)); vicka.push(l1 + 0.3);
+                       b.fx(l1, kik_ljud[0], 0.5, json!({}));
+                       let l2 = l1 + 2.2;
+                       f[0].x.extend([(l2, -0.7), (l2 + 0.25, -0.55), (l2 + 0.6, -0.55), (l2 + 0.85, -0.7)]); f[0].backa.push((l2 + 0.6, l2 + 0.85));
+                       f[0].tut.push(l2 + 0.3); b.tut(l2 + 0.3, 0, 0.5); }
                 0 => { let ut = if gang == 0 { -0.94 } else { -0.86 };
                        f[0].x.extend([(l0, -0.7), (l0 + 0.45, ut), (l0 + 0.95, ut), (l0 + 1.35, -0.7)]); f[0].backa.push((l0, l0 + 0.45)); vicka.push(l0 + 0.3);
                        b.fx(l0, kik_ljud[0], 0.5, json!({})); }
@@ -366,7 +377,7 @@ impl Tittut {
             };
             let mut kt = (knuff, trill);
             retas(&mut f, &mut b, &mut vicka, &mut rulla, &mut kt, q, 0);
-            q += 2.2;
+            q += if nr == 0 { 6.6 } else { 2.2 };
             // runda 3: Malin letar på två fel ställen först (Sanna 1:26: "är den i hinken? nej är den bakom sand? nej bakom klossar ja").
             // "Är den i hinken?" Hinken vickar, tom. "Nej, inte där!" "Är den bakom sandhögen?" Lite sand rasar, inget där. "Nej!"
             if nr == 0 {
