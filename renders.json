@@ -1,5 +1,5 @@
 {
- "at": 1797760600,
+ "at": 1797760602,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/meshy-prov/da1-dino/prov-rigg/ta-ark-tmp.mjs",
    "vad": "render",
-   "koad": 1797760600
+   "koad": 1797760600,
+   "start": 1797760600
   }
  ]
 }
