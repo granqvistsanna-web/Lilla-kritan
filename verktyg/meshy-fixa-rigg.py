@@ -25,7 +25,11 @@ assert W.dtype==np.float32
 # Meshy namnger benen olika från modell till modell: dinon (19/12) har frontLeg/rearHorselink, mamman clavicle/rearLeg/rearLwr
 # triceratopsen (19/12): clavicle.R/frontUpr.L fram, inga övre bakben (rearLwr direkt under hips); lederna sitter redan
 # ovanför benen, så andel 1.0 låter dem stå kvar på sin höjd och bara vikterna begränsas
-if 'frontUpr.R' in idx and 'frontLwr.L' not in idx:
+if 'frontLeg.L_02' in idx and 'rearHorselink.L' in idx:
+    # gula syskonet (20/12): frontUpr.L/R → frontLeg.X_02 (knä) fram, rearLwr.L/R → rearHorselink.X bak; lederna sitter redan ovanför benen (x ±0,2)
+    ben=[('frontUpr.L','frontLeg.L_02','chest',1.0),('frontUpr.R','frontLeg.R_02','chest',1.0),
+         ('rearLwr.L','rearHorselink.L','hips',1.0),('rearLwr.R','rearHorselink.R','hips',1.0)]
+elif 'frontUpr.R' in idx and 'frontLwr.L' not in idx:
     # långhalsen (20/12): benen är ett ben var utan knä (frontUpr.L/R, rearLwr.L/R direkt till tån); lederna står redan ovanför benen
     ben=[('frontUpr.L','frontToe.L','chest',1.0),('frontUpr.R','frontToe.R','chest',1.0),
          ('rearLwr.L','rearToe.L','hips',1.0),('rearLwr.R','rearToe.R','hips',1.0)]
