@@ -1,5 +1,5 @@
 {
- "at": 1797764252,
+ "at": 1797764255,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -126,6 +126,11 @@
    "vad": "render",
    "koad": 1797764250,
    "start": 1797764250
+  },
+  {
+   "text": "bygg.mjs",
+   "vad": "kort bit",
+   "koad": 1797764254
   }
  ]
 }
