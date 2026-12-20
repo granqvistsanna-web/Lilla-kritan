@@ -35,6 +35,7 @@ Allt genom `bash verktyg/rendera-plats.sh`. `stills/` ligger inte i git.
 | `mun`, `smal`, `ledsen`, `le`, `bredd`, `sned` | öppning, o-mun, nedåtböj, leendets böj (1 vanligt, 0 rakt), bredd, ena mungipan upp |
 | `tunga`, `tunga_x` | tungan ute och var längs munnen (slickar sig) |
 | `kind`, `hjarta` | extra rodnad, små hjärtan som stiger |
+| `nasa` | näsborrarna vidgas (+) eller dras ihop (−) (Sanna 20/12: *"maybe nostrils move too sometimes"*): sniff i vädrandet (lugn, nyfiken, smakar), vidgade när dinon kämpar och ropar, fladdrar och vidgas före nysningen och dras ihop i "atjo" |
 | `nick`, `vrid`, `luta`, `hals` | huvudet ned/upp, mot/bort från kameran, på sned; halsen bakåt/framåt |
 | `svans`, `svans_takt`, `svans_lyft`, `svans_krok` | vift, takt, upp/ned, böjd in mot kroppen |
 | `tryck`, `brost` | kroppen trycks ihop/sträcks, bröstet puffas |

@@ -49,6 +49,8 @@ pub struct Uttryck {
     pub kind: f64,
     /// små hjärtan som stiger (kärlek), 0..1
     pub hjarta: f64,
+    /// näsborrarna vidgas (+, vädrar, anstränger sig, nysning på väg) eller dras ihop (−), ca −0,5..1
+    pub nasa: f64,
     // ---- kroppen ----
     /// huvudet nickar nedåt (+) / lyfts (−)
     pub nick: f64,
@@ -76,7 +78,7 @@ pub const LUGN: Uttryck = Uttryck {
     oppen: 1., stor: 1., glad: 0., knip: 0., blick: [0.12, 0.04],
     bryn: 0., bryn_hojd: 0., bryn_lut: 0., bryn_sned: 0.,
     mun: 0.05, smal: 0., ledsen: 0., le: 1., bredd: 1., sned: 0.12, tunga: 0., tunga_x: 0.,
-    kind: 0., hjarta: 0.,
+    kind: 0., hjarta: 0., nasa: 0.,
     nick: 0., vrid: -0.3, luta: 0.04, hals: 0., svans: 0.05, svans_takt: 0.4, svans_lyft: 0., svans_krok: 0., tryck: 0., brost: 0.,
 };
 
@@ -143,7 +145,7 @@ pub fn blanda2(a: &Uttryck, b: &Uttryck, f: f64, k: f64) -> Uttryck {
         blick: [l(a.blick[0], b.blick[0]), l(a.blick[1], b.blick[1])],
         bryn: l(a.bryn, b.bryn), bryn_hojd: l(a.bryn_hojd, b.bryn_hojd), bryn_lut: l(a.bryn_lut, b.bryn_lut), bryn_sned: l(a.bryn_sned, b.bryn_sned),
         mun: l(a.mun, b.mun), smal: l(a.smal, b.smal), ledsen: l(a.ledsen, b.ledsen), le: l(a.le, b.le), bredd: l(a.bredd, b.bredd),
-        sned: l(a.sned, b.sned), tunga: l(a.tunga, b.tunga), tunga_x: l(a.tunga_x, b.tunga_x), kind: l(a.kind, b.kind), hjarta: l(a.hjarta, b.hjarta),
+        sned: l(a.sned, b.sned), tunga: l(a.tunga, b.tunga), tunga_x: l(a.tunga_x, b.tunga_x), kind: l(a.kind, b.kind), hjarta: l(a.hjarta, b.hjarta), nasa: l(a.nasa, b.nasa),
         nick: lk(a.nick, b.nick), vrid: lk(a.vrid, b.vrid), luta: lk(a.luta, b.luta), hals: lk(a.hals, b.hals),
         svans: l(a.svans, b.svans), svans_takt: l(a.svans_takt, b.svans_takt), svans_lyft: lk(a.svans_lyft, b.svans_lyft), svans_krok: lk(a.svans_krok, b.svans_krok),
         tryck: lk(a.tryck, b.tryck), brost: lk(a.brost, b.brost),
@@ -191,6 +193,7 @@ pub fn levande(namn: &str, u: f64, mut x: Uttryck) -> Uttryck {
         "nyfiken" | "lyssnar" => {
             // huvudet lutas långsamt mer, en liten hejdning
             x.luta *= 0.6 + 0.4 * ner(0., 0.8);
+            if namn == "nyfiken" { x.nasa = 0.6 * fonster(u, 0.9, 1.6, 0.15) * (0.5 + 0.5 * (TAU * 5. * u).sin()); }
         }
         "tanker" => {
             // "hmm": blicken går upp, munnen åt sidan, ett långsamt gung
@@ -202,6 +205,7 @@ pub fn levande(namn: &str, u: f64, mut x: Uttryck) -> Uttryck {
             let d = (TAU * 9. * u).sin() * fonster(u, 0.3, 1.7, 0.2);
             x.nick += 0.012 * d;
             x.tryck += 0.01 * d;
+            x.nasa = 0.6 + 0.2 * d;
         }
         "orolig" => {
             // tittar åt sidan och tillbaka, lite osäkert
@@ -237,6 +241,8 @@ pub fn levande(namn: &str, u: f64, mut x: Uttryck) -> Uttryck {
             x.tryck = 0.07 * atjo - 0.02 * a * (1. - atjo);
             x.bryn = 0.8 * a * (1. - atjo);
             x.bryn_lut = 0.5;
+            // näsan kittlar: näsborrarna fladdrar och vidgas, dras ihop i atjo
+            x.nasa = (0.4 + 0.5 * a) * (1. - atjo) * (0.75 + 0.25 * (TAU * 7. * u).sin()) - 0.4 * atjo;
             // skakar på huvudet efteråt
             x.vrid += 0.1 * (TAU * 3.5 * u).sin() * fonster(u, 1.55, 2.0, 0.1);
             x.glad = if u > 1.9 { 1. } else { 0. };
@@ -245,6 +251,7 @@ pub fn levande(namn: &str, u: f64, mut x: Uttryck) -> Uttryck {
         "smakar" => {
             // tuggar två gånger, slickar sig om munnen (tungan går från ena mungipan till den andra), mums
             let tugg = fonster(u, 0., 0.8, 0.1) * (0.5 - 0.5 * (TAU * 3. * u).cos());
+            x.nasa = 0.4 * tugg;
             x.mun = 0.05 + 0.25 * tugg;
             x.smal = 0.4;
             x.nick += 0.03 * tugg;
@@ -257,6 +264,7 @@ pub fn levande(namn: &str, u: f64, mut x: Uttryck) -> Uttryck {
             let s1 = fonster(u, 0.15, 0.45, 0.08);
             let s2 = fonster(u, 0.6, 1.15, 0.1);
             x.mun = 0.1 + 0.85 * s1 + 1.0 * s2;
+            x.nasa = 0.5 * (s1 + s2).min(1.);
             x.hals -= 0.05 * s2;
         }
         "glad" => { x.nick += 0.02 * (TAU * u / 1.6).sin(); }
@@ -267,7 +275,9 @@ pub fn levande(namn: &str, u: f64, mut x: Uttryck) -> Uttryck {
             let (fr, till) = (MAL[k % 5], MAL[(k + 1) % 5]);
             let f = mjuk((u - (k as f64 + 1.) * 1.4 + 0.12) / 0.12);
             x.blick = [fr[0] + (till[0] - fr[0]) * f, fr[1] + (till[1] - fr[1]) * f];
-            x.nick -= 0.05 * fonster(u % 4.2, 2.2, 3.0, 0.3);
+            let vadra = fonster(u % 4.2, 2.2, 3.0, 0.3);
+            x.nick -= 0.05 * vadra;
+            x.nasa += 0.8 * vadra * (0.5 + 0.5 * (TAU * 5. * u).sin());
         }
         "glad-hopp" => {
             // jätteglad: två små studs (kroppen trycks ihop och sträcks), svansen viftar fort

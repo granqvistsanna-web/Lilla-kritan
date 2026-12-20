@@ -201,7 +201,10 @@ impl Dino {
             if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill={KIND_FARG} opacity={(0.42 + 0.25 * x.glad.min(1.) + 0.35 * x.kind).min(0.95)} filter="url(#mjuk)" />)); }
         }
         for k in &self.nos {
-            let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.017 * s, 0.011 * s);
+            let (p, n) = varld(k.ben, k.p, k.n);
+            // näsborrarna rör sig (Sanna 20/12): vidgas i vädrandet, när dinon anstränger sig och när en nysning är på väg
+            let vid = (1. + 0.35 * x.nasa).max(0.6);
+            let y = Yta::ny(cam, p, n, 0.017 * s * vid, 0.011 * s * (1. + 0.5 * (vid - 1.)));
             if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill={MUN_FARG} opacity="0.85" />)); }
         }
         let nos = self.nos.first().map(|k| pr(varld(k.ben, k.p, k.n).0)).unwrap_or([960., 540.]);
