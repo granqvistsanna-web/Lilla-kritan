@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Scenbyggare</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://granqvistsanna-web.github.io/pumice/tokens.css">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<style>
+/* Scenbyggare: lägg ihop en 1920×1080-bild av bakgrunder, figurer, saker, 3D-modeller och Gemini-bilder.
+   Tre spalter: bibliotek | scenen | lager och egenskaper. Pumice-tokens som feedbacksidan. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink-2); font: 400 14px/1.45 var(--font-ui); -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.app { display: grid; grid-template-columns: 300px 1fr 280px; height: 100vh; }
+.side { overflow: auto; padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-5); background: var(--surface); }
+.side.r { box-shadow: -1px 0 0 var(--hairline); } .side.l { box-shadow: 1px 0 0 var(--hairline); }
+h2 { font: 500 13px/1 var(--font-ui); color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; margin: var(--s-3) 0 0; }
+a.back { color: var(--ink-3); text-decoration: none; font-weight: 500; } a.back:hover { color: var(--ink); }
+.row { display: flex; gap: var(--s-3); align-items: center; flex-wrap: wrap; }
+.row > * { min-width: 0; }
+input[type=text], input[type=search], input[type=password], input[type=number], select, textarea {
+  background: var(--wash); border: 0; border-radius: var(--r-inner, 10px); padding: 7px 10px; width: 100%; }
+textarea { resize: vertical; min-height: 70px; }
+input[type=number] { width: 70px; padding: 5px 6px; }
+input[type=range] { width: 100%; accent-color: var(--ink); }
+.btn { border: 0; background: var(--wash); border-radius: var(--r-pill); padding: 6px 12px; cursor: pointer; font-weight: 500; white-space: nowrap; }
+.btn:hover { background: var(--wash-2); } .btn:active { transform: scale(.97); }
+.btn.ink { background: var(--ink); color: var(--on-ink); } .btn.ink:hover { opacity: .9; }
+.btn:disabled { opacity: .4; cursor: default; }
+.seg { display: flex; background: var(--wash); border-radius: var(--r-pill); padding: 3px; gap: 2px; }
+.seg button { flex: 1; border: 0; background: none; border-radius: var(--r-pill); padding: 5px 8px; cursor: pointer; font-weight: 500; color: var(--ink-3); }
+.seg button[aria-pressed=true] { background: var(--thumb); color: var(--ink); box-shadow: var(--shadow-1); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.grid button { border: 0; padding: 4px; background: var(--wash); border-radius: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; align-items: center; font-size: 11px; color: var(--ink-3); }
+.grid button:hover { background: var(--wash-2); color: var(--ink); }
+.grid img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.grid .bg img { object-fit: cover; }
+.grid span { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+.list button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 5px 8px; border-radius: 8px; cursor: pointer; }
+.list button:hover { background: var(--wash); }
+.muted { color: var(--ink-4); font-size: 12px; }
+details > summary { cursor: pointer; color: var(--ink-3); font-weight: 500; }
+
+/* Scenen */
+.mid { display: flex; flex-direction: column; min-width: 0; }
+.bar { display: flex; gap: var(--s-3); padding: var(--s-4) var(--s-6); align-items: center; flex-wrap: wrap; box-shadow: 0 1px 0 var(--hairline); }
+.bar .sp { flex: 1; }
+.wrap { flex: 1; display: grid; place-items: center; overflow: hidden; padding: var(--s-6); background: var(--wash); }
+.holder { position: relative; }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: #fff;
+  background-image: conic-gradient(#eee 25%, #fff 0 50%, #eee 0 75%, #fff 0); background-size: 40px 40px; overflow: hidden; box-shadow: var(--shadow-1); touch-action: none; }
+.lay { position: absolute; user-select: none; -webkit-user-drag: none; cursor: move; }
+.lay.lock { pointer-events: none; }
+.sel { position: absolute; pointer-events: none; outline: calc(2px / var(--k)) solid #2b7fff; }
+.sel i { position: absolute; width: calc(16px / var(--k)); height: calc(16px / var(--k)); background: #fff; border: calc(2px / var(--k)) solid #2b7fff; border-radius: 50%; pointer-events: auto; }
+.sel .hs { right: calc(-8px / var(--k)); bottom: calc(-8px / var(--k)); cursor: nwse-resize; }
+.sel .hr { left: 50%; top: calc(-40px / var(--k)); margin-left: calc(-8px / var(--k)); cursor: grab; }
+.guide { position: absolute; inset: 0; pointer-events: none; }
+.guide.on { background: linear-gradient(#2b7fff55, #2b7fff55) 50% 0 / 1px 100% no-repeat, linear-gradient(#2b7fff55, #2b7fff55) 0 50% / 100% 1px no-repeat;
+  outline: 1px dashed #2b7fff55; outline-offset: -108px; }
+
+/* Lager */
+.layers { display: flex; flex-direction: column; gap: 2px; }
+.layers div { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+.layers div:hover { background: var(--wash); }
+.layers div[aria-current=true] { background: var(--wash-2); color: var(--ink); }
+.layers img { width: 34px; height: 24px; object-fit: contain; background: var(--wash); border-radius: 4px; }
+.layers span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layers button { border: 0; background: none; cursor: pointer; padding: 2px 4px; color: var(--ink-3); }
+.layers .off span, .layers .off img { opacity: .35; }
+.props label { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 6px; margin: 4px 0; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--on-ink); padding: 8px 16px; border-radius: var(--r-pill); z-index: 99; max-width: 80vw; }
+.busy { position: absolute; inset: 0; display: grid; place-items: center; background: #fff8; font-weight: 500; z-index: 5; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side l">
+    <a class="back" href="./#assets">← Feedback</a>
+    <div class="row"><input type="text" id="name" placeholder="Scenens namn" aria-label="Scenens namn"></div>
+    <div class="row"><select id="scenes" aria-label="Sparade scener"></select><button class="btn" id="newBtn" type="button">Ny scen</button></div>
+    <div class="seg" id="libTabs"><button type="button" data-lib="assets" aria-pressed="true">Assets</button><button type="button" data-lib="3d" aria-pressed="false">3D</button><button type="button" data-lib="gen" aria-pressed="false">Gemini</button></div>
+
+    <div id="lib-assets">
+      <div class="seg" id="achips" style="margin-bottom:8px"></div>
+      <input type="search" id="aq" placeholder="Sök, t.ex. kanin eller snö" aria-label="Sök assets" style="margin-bottom:8px">
+      <div class="grid" id="agrid"></div>
+    </div>
+
+    <div id="lib-3d" hidden>
+      <input type="search" id="mq" placeholder="Sök, t.ex. dino eller buske" aria-label="Sök 3D" style="margin-bottom:8px">
+      <p class="muted">Klicka för att lägga in. Vrid den med reglagen till höger.</p>
+      <div class="list" id="mlist"></div>
+    </div>
+
+    <div id="lib-gen" hidden>
+      <div class="seg" id="gmode" style="margin-bottom:8px">
+        <button type="button" data-g="sak" aria-pressed="true">Sak</button><button type="button" data-g="bakgrund" aria-pressed="false">Bakgrund</button>
+        <button type="button" data-g="andra" aria-pressed="false">Ändra vald</button><button type="button" data-g="scen" aria-pressed="false">Hela scenen</button></div>
+      <p class="muted" id="ghelp"></p>
+      <textarea id="gprompt" rows="5" placeholder="Prompt på engelska, t.ex. a small round green bush"></textarea>
+      <label class="row muted" style="margin:6px 0"><input type="checkbox" id="gref"> Vald bild som referens</label>
+      <details><summary>Stil och modell</summary>
+        <p class="muted">Läggs efter prompten för Sak och Bakgrund.</p>
+        <textarea id="gstyle" rows="6"></textarea>
+        <select id="gmodel" style="margin-top:6px">
+          <option value="gemini-3.1-flash-image">Nano Banana 2</option>
+          <option value="gemini-3-pro-image">Nano Banana Pro</option>
+          <option value="gemini-3.1-flash-lite-image">Nano Banana 2 Lite</option></select>
+        <input type="password" id="gkey" placeholder="Gemini API-nyckel" aria-label="Gemini API-nyckel" style="margin-top:6px">
+        <p class="muted">Nyckeln sparas bara i den här webbläsaren.</p>
+      </details>
+      <button class="btn ink" id="gBtn" type="button" style="width:100%;margin-top:8px">Generera</button>
+      <h2>Gjorda bilder</h2>
+      <div class="grid" id="ggrid"></div>
+    </div>
+  </aside>
+
+  <section class="mid">
+    <div class="bar">
+      <button class="btn" id="undoBtn" type="button" title="⌘Z">Ångra</button><button class="btn" id="redoBtn" type="button" title="⇧⌘Z">Gör om</button>
+      <label class="row muted"><input type="checkbox" id="guideOn"> Hjälplinjer</label>
+      <span class="sp"></span>
+      <button class="btn" id="pngBtn" type="button">PNG</button>
+      <button class="btn" id="htmlBtn" type="button">HTML</button>
+      <button class="btn ink" id="ghBtn" type="button">Spara till GitHub</button>
+    </div>
+    <div class="wrap" id="wrap"><div class="holder" id="holder"><div class="stage" id="stage"><div class="guide" id="guide"></div></div></div></div>
+  </section>
+
+  <aside class="side r">
+    <h2>Lager</h2>
+    <div class="layers" id="layers"></div>
+    <div class="props" id="props"></div>
+    <p class="muted">Dra för att flytta, hörnet skalar, pricken ovanför vrider (⇧ = 15°). Pilar flyttar, ⌫ tar bort, ⌘D kopierar, F vänder, [ ] lagerordning.</p>
+  </aside>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const W = 1920, H = 1080;
+const REPO = "granqvistsanna-web/Lilla-kritan";
+const RAW = `https://raw.githubusercontent.com/${REPO}/HEAD/`;          // assets och modeller (huvudgrenen)
+const RAWDATA = `https://raw.githubusercontent.com/${REPO}/data/`;      // sparade scener
+const GH = `https://api.github.com/repos/${REPO}/contents/`;
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) { return ""; } };
+function toast(m) { document.querySelectorAll(".toast").forEach(t => t.remove()); const d = document.createElement("div"); d.className = "toast"; d.textContent = m; document.body.append(d); setTimeout(() => d.remove(), 2600); }
+const uid = () => Math.random().toString(36).slice(2, 9);
+const slug = s => (s || "scen").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "scen";
+
+/* ---------- IndexedDB: scener och Gemini-bilder (för stora för localStorage) ---------- */
+const idb = new Promise((ok, no) => { const r = indexedDB.open("lk-scen", 1);
+  r.onupgradeneeded = () => { r.result.createObjectStore("bilder"); r.result.createObjectStore("scener"); };
+  r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const q = (st, mode, fn) => idb.then(db => new Promise((ok, no) => { const r = fn(db.transaction(st, mode).objectStore(st)); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
+const dbGet = (st, k) => q(st, "readonly", s => s.get(k));
+const dbPut = (st, k, v) => q(st, "readwrite", s => s.put(v, k));
+const dbKeys = st => q(st, "readonly", s => s.getAllKeys());
+const dbDel = (st, k) => q(st, "readwrite", s => s.delete(k));
+
+/* ---------- bilder: src → <img> som går att rita på canvas ---------- */
+// src är en URL (assets från GitHub) eller "gen:<id>" (Gemini-bild i IndexedDB)
+const urls = {};
+async function urlOf(src) {
+  if (!src.startsWith("gen:")) return src;
+  if (!urls[src]) { const b = await dbGet("bilder", src.slice(4)); if (!b) throw new Error("bilden finns inte i webbläsaren"); urls[src] = URL.createObjectURL(b); }
+  return urls[src];
+}
+const imgs = {};
+function loadImg(src) {
+  return imgs[src] ||= urlOf(src).then(u => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = () => no(new Error("kunde inte ladda " + src.split("/").pop())); i.src = u; }))
+    .catch(e => { delete imgs[src]; throw e; });
+}
+// Vit bakgrund bort: fyll från kanterna genom nästan vita pixlar, så att vitt inne i figuren (ögonglans, kanter) blir kvar
+const cuts = {};
+function cutWhite(src) {
+  return cuts[src] ||= loadImg(src).then(img => {
+    const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const x = c.getContext("2d"); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height), p = d.data, w = c.width, h = c.height;
+    const white = i => p[i + 3] > 0 && Math.min(p[i], p[i + 1], p[i + 2]) > 228 && Math.max(p[i], p[i + 1], p[i + 2]) - Math.min(p[i], p[i + 1], p[i + 2]) < 22;
+    const seen = new Uint8Array(w * h), st = [];
+    for (let i = 0; i < w; i++) st.push(i, (h - 1) * w + i);
+    for (let j = 0; j < h; j++) st.push(j * w, j * w + w - 1);
+    while (st.length) { const k = st.pop(); if (seen[k]) continue; seen[k] = 1; if (!white(k * 4)) continue;
+      p[k * 4 + 3] = 0; const xx = k % w;
+      if (xx > 0) st.push(k - 1); if (xx < w - 1) st.push(k + 1); if (k >= w) st.push(k - w); if (k < w * (h - 1)) st.push(k + w); }
+    x.putImageData(d, 0, 0);
+    return new Promise(ok => c.toBlob(b => ok(URL.createObjectURL(b)), "image/png"));
+  });
+}
+// öppen och nästan vit i hörnet = bilden har vit bakgrund
+async function hasWhiteBg(src) {
+  const i = await loadImg(src), c = document.createElement("canvas"); c.width = c.height = 1;
+  const x = c.getContext("2d"); x.drawImage(i, 0, 0, 1, 1, 0, 0, 1, 1); const [r, g, b, a] = x.getImageData(0, 0, 1, 1).data;
+  return a > 250 && Math.min(r, g, b) > 228;
+}
+
+/* ---------- 3D: en GLB ritas till en genomskinlig bild, vriden med yaw/pitch ---------- */
+let r3 = null; const glbs = {};
+function three() {
+  if (r3) return r3;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setSize(1024, 1024); renderer.setPixelRatio(1); renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xfff6e8, 0xb8a990, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(-3, 5, 4); scene.add(sun);
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.01, 1000);
+  return r3 = { renderer, scene, cam };
+}
+const loadGlb = path => glbs[path] ||= new GLTFLoader().loadAsync(RAW + path).then(g => g.scene).catch(e => { delete glbs[path]; throw new Error("kunde inte ladda 3D-modellen"); });
+async function render3d(L) {
+  const { renderer, scene, cam } = three(), obj = await loadGlb(L.glb);
+  const holder = new THREE.Group(); holder.add(obj); scene.add(holder);
+  obj.position.set(0, 0, 0); obj.rotation.set(0, 0, 0);
+  const box = new THREE.Box3().setFromObject(obj), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+  obj.position.sub(c);
+  holder.rotation.set(THREE.MathUtils.degToRad(L.pitch || 0), THREE.MathUtils.degToRad(L.yaw || 0), 0, "YXZ");
+  const dist = r / Math.sin(THREE.MathUtils.degToRad(cam.fov / 2)) * 1.02;
+  cam.position.set(0, 0, dist); cam.lookAt(0, 0, 0); cam.near = dist / 100; cam.far = dist * 3; cam.updateProjectionMatrix();
+  renderer.render(scene, cam); scene.remove(holder); holder.remove(obj);
+  return new Promise(ok => renderer.domElement.toBlob(b => ok(URL.createObjectURL(b)), "image/png"));
+}
+
+/* ---------- scenen ---------- */
+let S = { name: "", layers: [] }, sel = null, past = [], future = [];
+const L = id => S.layers.find(l => l.id === id);
+const shown = {};   // id → URL som visas (urklippt, 3D-render eller original)
+function commit() { past.push(JSON.stringify(S)); if (past.length > 80) past.shift(); future = []; }
+function restore(json) { S = JSON.parse(json); if (sel && !L(sel)) sel = null; draw(); save(); }
+const undo = () => { if (!past.length) return; future.push(JSON.stringify(S)); restore(past.pop()); };
+const redo = () => { if (!future.length) return; past.push(JSON.stringify(S)); restore(future.pop()); };
+
+async function look(l) {   // vilken bild ett lager visar just nu
+  if (l.kind === "3d") { const key = `3d:${l.glb}:${l.yaw}:${l.pitch}`; if (l._k !== key) { l._k = key; shown[l.id] = await render3d(l); } return shown[l.id]; }
+  return l.cut ? cutWhite(l.src) : urlOf(l.src);
+}
+async function addImage(src, name, typ) {
+  try {
+    const img = await loadImg(src), ar = img.naturalHeight / img.naturalWidth;
+    const bg = typ === "bakgrunder";
+    let w = bg ? Math.max(W, H / ar) : (typ === "karaktarer" ? 430 : 300) / ar;   // figur 430 px hög (bildutsnitt.md), sak 300 px
+    if (!bg && w > W * 0.8) w = W * 0.8;
+    const cut = !bg && await hasWhiteBg(src);
+    commit();
+    const l = { id: uid(), kind: "img", name, src, x: W / 2, y: bg ? H / 2 : H * 0.62, w, ar, rot: 0, flip: false, op: 1, hide: false, lock: bg, cut };
+    if (bg) S.layers.unshift(l); else S.layers.push(l);
+    sel = l.id; draw(); save();
+  } catch (e) { toast(e.message + (src.startsWith("http") ? " (finns den på GitHub?)" : "")); }
+}
+function add3d(m) {
+  commit();
+  const l = { id: uid(), kind: "3d", name: m.name, glb: m.src, x: W / 2, y: H * 0.6, w: 520, ar: 1, rot: 0, flip: false, op: 1, hide: false, lock: false, yaw: 0, pitch: 0 };
+  S.layers.push(l); sel = l.id; draw(); save();
+}
+
+const stage = $("#stage");
+function draw() {
+  const els = {}; stage.querySelectorAll(".lay").forEach(e => els[e.dataset.id] = e);
+  for (const l of S.layers) {
+    let e = els[l.id]; delete els[l.id];
+    if (!e) { e = document.createElement("img"); e.className = "lay"; e.dataset.id = l.id; e.draggable = false; e.alt = ""; }
+    stage.insertBefore(e, $("#guide"));
+    place(e, l);
+    look(l).then(u => { if (e.src !== u) e.src = u; }).catch(err => toast(err.message));
+  }
+  Object.values(els).forEach(e => e.remove());
+  drawSel(); drawLayers(); drawProps();
+}
+function place(e, l) {
+  const h = l.w * l.ar;
+  Object.assign(e.style, { left: l.x - l.w / 2 + "px", top: l.y - h / 2 + "px", width: l.w + "px", height: h + "px", opacity: l.op,
+    transform: `rotate(${l.rot}deg) scaleX(${l.flip ? -1 : 1})`, display: l.hide ? "none" : "" });
+  e.classList.toggle("lock", !!l.lock);
+}
+function drawSel() {
+  stage.querySelector(".sel")?.remove();
+  const l = sel && L(sel); if (!l || l.hide) return;
+  const s = document.createElement("div"); s.className = "sel"; s.innerHTML = l.lock ? "" : '<i class="hs"></i><i class="hr"></i>';
+  const h = l.w * l.ar;
+  Object.assign(s.style, { left: l.x - l.w / 2 + "px", top: l.y - h / 2 + "px", width: l.w + "px", height: h + "px", transform: `rotate(${l.rot}deg)` });
+  stage.append(s);
+}
+function drawLayers() {
+  $("#layers").innerHTML = S.layers.length ? [...S.layers].reverse().map(l => `<div data-id="${l.id}" aria-current="${l.id === sel}" class="${l.hide ? "off" : ""}">
+    <img alt="" data-thumb="${l.id}"><span title="${esc(l.name)}">${l.kind === "3d" ? "◆ " : ""}${esc(l.name)}</span>
+    <button type="button" data-act="lock" title="Lås" style="opacity:${l.lock ? 1 : .25}">🔒</button><button type="button" data-act="hide" title="Visa/dölj">${l.hide ? "○" : "●"}</button></div>`).join("")
+    : '<p class="muted">Tomt. Klicka på en bakgrund, figur eller sak till vänster.</p>';
+  S.layers.forEach(l => look(l).then(u => { const i = $(`[data-thumb="${l.id}"]`); if (i) i.src = u; }).catch(() => {}));
+}
+function drawProps() {
+  const l = sel && L(sel);
+  if (!l) { $("#props").innerHTML = ""; return; }
+  const num = (k, v, step = 1) => `<input type="number" data-p="${k}" value="${Math.round(v * 10) / 10}" step="${step}">`;
+  $("#props").innerHTML = `<h2>Valt lager</h2>
+    <label>Namn <input type="text" data-p="name" value="${esc(l.name)}"></label>
+    <label>Plats <span class="row">${num("x", l.x)}${num("y", l.y)}</span></label>
+    <label>Bredd <span class="row">${num("w", l.w)}<span class="muted">höjd ${Math.round(l.w * l.ar)}</span></span></label>
+    <label>Vridning <input type="range" data-p="rot" min="-180" max="180" value="${l.rot}"></label>
+    <label>Synlighet <input type="range" data-p="op" min="0" max="1" step="0.05" value="${l.op}"></label>
+    ${l.kind === "3d" ? `<label>Snurra <input type="range" data-p="yaw" min="-180" max="180" value="${l.yaw}"></label>
+      <label>Luta <input type="range" data-p="pitch" min="-80" max="80" value="${l.pitch}"></label>`
+      : `<label class="row muted" style="display:flex"><input type="checkbox" data-p="cut" ${l.cut ? "checked" : ""}> Ta bort vit bakgrund</label>`}
+    <div class="row" style="margin-top:8px">
+      <button class="btn" type="button" data-do="flip">Vänd</button><button class="btn" type="button" data-do="up">Fram</button><button class="btn" type="button" data-do="down">Bak</button>
+      <button class="btn" type="button" data-do="fill">Fyll bilden</button><button class="btn" type="button" data-do="dup">Kopiera</button><button class="btn" type="button" data-do="del">Ta bort</button></div>`;
+}
+$("#props").addEventListener("pointerdown", e => { if (e.target.matches("[data-p]")) commit(); });
+$("#props").addEventListener("input", e => {
+  const k = e.target.dataset.p, l = sel && L(sel); if (!k || !l) return;
+  l[k] = e.target.type === "checkbox" ? e.target.checked : k === "name" ? e.target.value : +e.target.value;
+  const el = stage.querySelector(`.lay[data-id="${l.id}"]`); place(el, l); drawSel();
+  if (k === "cut" || k === "yaw" || k === "pitch") look(l).then(u => el.src = u);
+  if (k === "name") drawLayers();
+  if (e.target.type === "number" || k === "name") save(); else saveSoon();
+});
+$("#props").addEventListener("change", e => { if (e.target.matches("[data-p]")) { drawProps(); drawLayers(); save(); } });
+$("#props").addEventListener("click", e => { const d = e.target.dataset.do; if (d) act(d); });
+function act(d) {
+  const l = sel && L(sel); if (!l) return; const i = S.layers.indexOf(l);
+  commit();
+  if (d === "flip") l.flip = !l.flip;
+  if (d === "up" && i < S.layers.length - 1) S.layers.splice(i, 2, S.layers[i + 1], l);
+  if (d === "down" && i > 0) S.layers.splice(i - 1, 2, l, S.layers[i - 1]);
+  if (d === "fill") { l.w = Math.max(W, H / l.ar); l.x = W / 2; l.y = H / 2; l.rot = 0; }
+  if (d === "dup") { const c = { ...JSON.parse(JSON.stringify(l)), id: uid(), x: l.x + 40, y: l.y + 40, lock: false }; S.layers.splice(i + 1, 0, c); sel = c.id; }
+  if (d === "del") { S.layers.splice(i, 1); sel = null; }
+  draw(); save();
+}
+$("#layers").addEventListener("click", e => {
+  const row = e.target.closest("[data-id]"); if (!row) return; const l = L(row.dataset.id), a = e.target.dataset.act;
+  if (a) { commit(); l[a] = !l[a]; draw(); save(); return; }
+  sel = l.id; drawSel(); drawLayers(); drawProps();
+});
+
+/* ---------- dra, skala, vrida ---------- */
+let k = 1, drag = null;
+function fit() {
+  const r = $("#wrap").getBoundingClientRect(), pad = 48;
+  k = Math.min((r.width - pad) / W, (r.height - pad) / H);
+  stage.style.transform = `scale(${k})`; stage.style.setProperty("--k", k);
+  Object.assign($("#holder").style, { width: W * k + "px", height: H * k + "px" });
+}
+new ResizeObserver(fit).observe($("#wrap"));
+const pt = e => { const r = stage.getBoundingClientRect(); return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }; };
+stage.addEventListener("pointerdown", e => {
+  const p = pt(e), h = e.target.closest(".sel i"), lay = e.target.closest(".lay");
+  if (!h && !lay) { sel = null; drawSel(); drawLayers(); drawProps(); return; }
+  if (lay) { sel = lay.dataset.id; drawSel(); drawLayers(); drawProps(); }
+  const l = L(sel); if (!l || l.lock) return;
+  commit(); stage.setPointerCapture(e.pointerId);
+  drag = { mode: h ? (h.classList.contains("hs") ? "scale" : "rot") : "move", p, l: { ...l }, d0: Math.hypot(p.x - l.x, p.y - l.y), a0: Math.atan2(p.y - l.y, p.x - l.x) };
+});
+stage.addEventListener("pointermove", e => {
+  if (!drag) return; const p = pt(e), l = L(sel), o = drag.l;
+  if (drag.mode === "move") { l.x = o.x + p.x - drag.p.x; l.y = o.y + p.y - drag.p.y;
+    if (Math.abs(l.x - W / 2) < 8) l.x = W / 2; if (Math.abs(l.y - H / 2) < 8) l.y = H / 2; }   // snäpper mot mitten
+  if (drag.mode === "scale") l.w = Math.max(20, o.w * Math.hypot(p.x - o.x, p.y - o.y) / drag.d0);
+  if (drag.mode === "rot") { let r = o.rot + (Math.atan2(p.y - o.y, p.x - o.x) - drag.a0) * 180 / Math.PI; r = ((r + 540) % 360) - 180;
+    l.rot = e.shiftKey ? Math.round(r / 15) * 15 : Math.abs(r) < 3 ? 0 : r; }
+  place(stage.querySelector(`.lay[data-id="${l.id}"]`), l); drawSel();
+});
+stage.addEventListener("pointerup", () => { if (!drag) return; const moved = JSON.stringify(drag.l) !== JSON.stringify(L(sel)); drag = null;
+  if (!moved) past.pop(); drawProps(); save(); });
+addEventListener("keydown", e => {
+  if (e.target.closest?.("input, textarea, select")) return;
+  const m = e.metaKey || e.ctrlKey, l = sel && L(sel);
+  if (m && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if (e.key === "Escape") { sel = null; draw(); return; }
+  if (!l) return;
+  if (m && e.key === "d") { e.preventDefault(); act("dup"); }
+  else if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); act("del"); }
+  else if (e.key === "f" && !m) act("flip");
+  else if (e.key === "]") act("up"); else if (e.key === "[") act("down");
+  else if (e.key.startsWith("Arrow") && !l.lock) { e.preventDefault(); const s = e.shiftKey ? 10 : 1;
+    if (!e.repeat) commit();
+    l.x += { ArrowLeft: -s, ArrowRight: s }[e.key] || 0; l.y += { ArrowUp: -s, ArrowDown: s }[e.key] || 0;
+    place(stage.querySelector(`.lay[data-id="${l.id}"]`), l); drawSel(); drawProps(); saveSoon(); }
+});
+$("#undoBtn").onclick = undo; $("#redoBtn").onclick = redo;
+$("#guideOn").onchange = e => $("#guide").classList.toggle("on", e.target.checked);
+
+/* ---------- spara i webbläsaren ---------- */
+const clean = () => ({ name: S.name, layers: S.layers.map(({ _k, ...l }) => l) });
+let saveT = 0;
+const save = () => { clearTimeout(saveT); if (!S.id) S.id = uid(); S.name = $("#name").value.trim(); return dbPut("scener", S.id, { ...clean(), id: S.id, at: Date.now() }).then(listScenes); };
+const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(save, 400); };
+async function listScenes() {
+  const all = (await Promise.all((await dbKeys("scener")).map(k => dbGet("scener", k)))).sort((a, b) => b.at - a.at);
+  $("#scenes").innerHTML = all.length ? all.map(s => `<option value="${s.id}" ${s.id === S.id ? "selected" : ""}>${esc(s.name || "Namnlös")} (${s.layers.length})</option>`).join("") : "<option>Inga sparade scener</option>";
+  return all;
+}
+async function open(id) { const s = await dbGet("scener", id); if (!s) return; S = s; sel = null; past = []; future = []; $("#name").value = s.name || ""; ls("lk-scen-senaste", id); draw(); }
+$("#scenes").onchange = e => open(e.target.value);
+$("#newBtn").onclick = () => { S = { name: "", layers: [] }; sel = null; past = []; future = []; $("#name").value = ""; draw(); listScenes(); $("#name").focus(); };
+$("#name").oninput = saveSoon;
+
+/* ---------- platta bilden (PNG, Gemini, GitHub) ---------- */
+async function flatten(type = "image/png", only = null) {
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  if (type === "image/jpeg") { x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); }
+  for (const l of only ? [only] : S.layers) {
+    if (l.hide) continue;
+    const img = await new Promise(async (ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = await look(l); });
+    x.save(); x.globalAlpha = l.op; x.translate(l.x, l.y); x.rotate(l.rot * Math.PI / 180); x.scale(l.flip ? -1 : 1, 1);
+    x.drawImage(img, -l.w / 2, -l.w * l.ar / 2, l.w, l.w * l.ar); x.restore();
+  }
+  return new Promise(ok => c.toBlob(ok, type, 0.9));
+}
+// ett enda lager i sin egen storlek, till Gemini (Ändra vald, referens)
+async function layerBlob(l) { const r = await fetch(await look(l)); return r.blob(); }
+const b64 = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.readAsDataURL(b); });
+const download = (blob, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+$("#pngBtn").onclick = async () => download(await flatten(), slug(S.name) + ".png");
+
+// HTML: bilderna inbakade, så filen fungerar för sig; scen.json bredvid har lagren (och 3D-vinklarna) för att bygga om scenen i kod
+$("#htmlBtn").onclick = async () => {
+  const parts = [];
+  for (const l of S.layers) { if (l.hide) continue; const h = l.w * l.ar;
+    parts.push(`<img alt="${esc(l.name)}" src="data:image/png;base64,${await b64(await layerBlob(l))}" style="position:absolute;left:${(l.x - l.w / 2).toFixed(1)}px;top:${(l.y - h / 2).toFixed(1)}px;width:${l.w.toFixed(1)}px;height:${h.toFixed(1)}px;opacity:${l.op};transform:rotate(${l.rot}deg) scaleX(${l.flip ? -1 : 1})">`); }
+  const html = `<!doctype html>\n<html lang="sv"><head><meta charset="utf-8"><title>${esc(S.name || "Scen")}</title>
+<style>html,body{margin:0;background:#111}#scen{position:relative;width:${W}px;height:${H}px;overflow:hidden;background:#fff;transform-origin:0 0}</style></head>
+<body><div id="scen">\n${parts.join("\n")}\n</div>
+<script>const s=document.getElementById("scen");const f=()=>s.style.transform="scale("+Math.min(innerWidth/${W},innerHeight/${H})+")";f();addEventListener("resize",f)<\/script>
+<script type="application/json" id="lager">${JSON.stringify(clean()).replace(/</g, "\\u003c")}<\/script></body></html>`;
+  download(new Blob([html], { type: "text/html" }), slug(S.name) + ".html");
+};
+
+/* ---------- Spara till GitHub (data-grenen, scener/<namn>/) ---------- */
+const token = () => ls("lk-gh-token");
+async function ghPut(path, blobOrText, msg) {
+  const h = { Authorization: "Bearer " + token(), Accept: "application/vnd.github+json" };
+  const old = await fetch(GH + path + "?ref=data", { headers: h, cache: "no-store" });
+  const sha = old.ok ? (await old.json()).sha : undefined;
+  const content = typeof blobOrText === "string" ? await b64(new Blob([blobOrText])) : await b64(blobOrText);
+  const r = await fetch(GH + path, { method: "PUT", headers: h, body: JSON.stringify({ message: msg, branch: "data", content, sha }) });
+  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "GitHub-nyckeln får inte spara" : "GitHub svarade " + r.status);
+}
+$("#ghBtn").onclick = async () => {
+  if (!token()) { toast("Ingen GitHub-nyckel här. Lägg in den på feedbacksidan först, eller använd PNG/HTML."); return; }
+  if (!$("#name").value.trim()) { toast("Ge scenen ett namn först"); $("#name").focus(); return; }
+  await save(); const dir = "scener/" + slug(S.name) + "/", btn = $("#ghBtn"); btn.disabled = true; btn.textContent = "Sparar…";
+  try {
+    // Gemini-bilder laddas upp och lagret pekar sedan på GitHub, så scen.json fungerar på andra datorer
+    for (const l of S.layers) if (l.kind === "img" && l.src.startsWith("gen:")) {
+      const id = l.src.slice(4); await ghPut(dir + id + ".png", await dbGet("bilder", id), `scen ${S.name}: bild ${id}`);
+      const url = RAWDATA + dir + id + ".png"; for (const m of S.layers) if (m.src === l.src) m.src = url;
+    }
+    await ghPut(dir + "scen.json", JSON.stringify(clean(), null, 1) + "\n", `scen ${S.name}: lager`);
+    await ghPut(dir + "bild.png", await flatten(), `scen ${S.name}: bild`);
+    await save(); toast("Sparad på GitHub: " + dir);
+  } catch (e) { toast(e.message); }
+  btn.disabled = false; btn.textContent = "Spara till GitHub";
+};
+
+/* ---------- bibliotek ---------- */
+const ATYPES = [["karaktarer", "Figurer"], ["rekvisita", "Saker"], ["bakgrunder", "Bakgrunder"]];
+let assets = [], models = [], atyp = "bakgrunder";
+fetch("assets.json").then(r => r.json()).then(a => { assets = a; renderAssets(); });
+fetch("modeller.json").then(r => r.json()).then(m => { models = m; renderModels(); }).catch(() => { $("#mlist").innerHTML = '<p class="muted">Ingen modellista än.</p>'; });
+const assetUrl = a => RAW + encodeURI(a.src.replace(/^\.\.\//, ""));
+function renderAssets() {
+  $("#achips").innerHTML = ATYPES.map(([key, l]) => `<button type="button" data-a="${key}" aria-pressed="${key === atyp}">${l}</button>`).join("");
+  const s = $("#aq").value.toLowerCase().trim();
+  $("#agrid").innerHTML = assets.filter(a => a.typ === atyp && (!s || a.name.includes(s))).map(a =>
+    `<button type="button" class="${a.typ === "bakgrunder" ? "bg" : ""}" data-add="${esc(a.name)}" title="${esc(a.name)}"><img src="${esc(a.thumb)}" alt="" loading="lazy"><span>${esc(a.name.replace(/-/g, " "))}</span></button>`).join("") || '<p class="muted">Inget matchar.</p>';
+}
+$("#achips").onclick = e => { const b = e.target.closest("[data-a]"); if (b) { atyp = b.dataset.a; renderAssets(); } };
+$("#aq").oninput = renderAssets;
+$("#agrid").onclick = e => { const b = e.target.closest("[data-add]"); if (!b) return; const a = assets.find(x => x.name === b.dataset.add && x.typ === atyp); addImage(assetUrl(a), a.name, a.typ); };
+function renderModels() { const s = $("#mq").value.toLowerCase().trim();
+  $("#mlist").innerHTML = models.filter(m => !s || m.name.includes(s)).map((m, i) => `<button type="button" data-m="${esc(m.src)}">◆ ${esc(m.name)}</button>`).join(""); }
+$("#mq").oninput = renderModels;
+$("#mlist").onclick = e => { const b = e.target.closest("[data-m]"); if (b) add3d(models.find(m => m.src === b.dataset.m)); };
+$("#libTabs").onclick = e => { const b = e.target.closest("[data-lib]"); if (!b) return;
+  $("#libTabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  for (const t of ["assets", "3d", "gen"]) $("#lib-" + t).hidden = t !== b.dataset.lib;
+  if (b.dataset.lib === "gen") renderGens(); };
+
+/* ---------- Gemini ---------- */
+const STYLE = "Premium, well-crafted toddler picture-book illustration in soft wax crayon and oil pastel, neat and controlled, flat even crayon fills with fine paper grain, no dark outline. Simple shapes, bold cheerful colours, lots of empty space. No text, no letters.";
+const HELP = { sak: "En ny figur eller sak på vit botten. Vit bakgrund tas bort, och den hamnar mitt i scenen.",
+  bakgrund: "En ny bakgrund i 16:9. Den läggs underst och fyller bilden.",
+  andra: "Ändrar bilden i det valda lagret efter prompten. Den gamla går att ångra.",
+  scen: "Skickar hela scenen som den ser ut nu, och Gemini målar om den till en sammanhållen bild med samma komposition. Den läggs överst." };
+let gmode = "sak";
+$("#gstyle").value = ls("lk-gemini-stil") || STYLE; $("#gkey").value = ls("lk-gemini-key"); $("#gmodel").value = ls("lk-gemini-modell") || "gemini-3.1-flash-image";
+$("#gstyle").onchange = e => ls("lk-gemini-stil", e.target.value); $("#gkey").onchange = e => ls("lk-gemini-key", e.target.value.trim()); $("#gmodel").onchange = e => ls("lk-gemini-modell", e.target.value);
+const setMode = m => { gmode = m; $("#gmode").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === m)); $("#ghelp").textContent = HELP[m]; $("#gref").parentElement.hidden = m === "andra" || m === "scen"; };
+$("#gmode").onclick = e => { const b = e.target.closest("[data-g]"); if (b) setMode(b.dataset.g); }; setMode("sak");
+
+async function gemini(text, images, aspect) {
+  const key = ls("lk-gemini-key"); if (!key) throw new Error("Lägg in Gemini-nyckeln under Stil och modell");
+  const parts = [...await Promise.all(images.map(async b => ({ inline_data: { mime_type: b.type || "image/png", data: await b64(b) } }))), { text }];
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${$("#gmodel").value}:generateContent`, { method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ["IMAGE"], ...(aspect ? { imageConfig: { aspectRatio: aspect } } : {}) } }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error("Gemini: " + (j.error?.message || r.status));
+  const p = (j.candidates?.[0]?.content?.parts || []).find(p => p.inlineData || p.inline_data);
+  if (!p) throw new Error("Gemini gav ingen bild" + (j.candidates?.[0]?.finishReason ? " (" + j.candidates[0].finishReason + ")" : ""));
+  const d = p.inlineData || p.inline_data;
+  return new Blob([Uint8Array.from(atob(d.data), c => c.charCodeAt(0))], { type: d.mimeType || d.mime_type || "image/png" });
+}
+$("#gBtn").onclick = async () => {
+  const prompt = $("#gprompt").value.trim(), l = sel && L(sel), btn = $("#gBtn");
+  if (!prompt) { toast("Skriv en prompt först"); return; }
+  if (gmode === "andra" && (!l || l.kind !== "img")) { toast("Välj ett bildlager att ändra"); return; }
+  btn.disabled = true; btn.textContent = "Genererar…";
+  const busy = document.createElement("div"); busy.className = "busy"; busy.textContent = "Gemini ritar…"; if (gmode !== "sak") $("#holder").append(busy);
+  try {
+    const style = $("#gstyle").value.trim(), ref = $("#gref").checked && l ? [await layerBlob(l)] : [];
+    const refTxt = ref.length ? "Image 1 is a reference: match its style and character design. " : "";
+    let blob;
+    if (gmode === "sak") blob = await gemini(`${refTxt}${prompt}. ${style} One single subject, centered, full body with space around, a thick clean white sticker border all around, on a pure solid white background, no shadow, no ground.`, ref, "1:1");
+    if (gmode === "bakgrund") blob = await gemini(`${refTxt}Background plate for a toddler cartoon, wide 16:9, flat, static straight-on view. ${prompt}. ${style} No characters unless asked.`, ref, "16:9");
+    if (gmode === "andra") blob = await gemini(`Edit Image 1. ${prompt}. Keep everything else exactly the same: same subject, shape, pose, framing, style and background.`, [await layerBlob(l)], null);
+    if (gmode === "scen") blob = await gemini(`Image 1 is a rough collage of a scene. Redraw it as ONE cohesive, finished 16:9 illustration: keep the exact composition, every element in the same place and size, same characters and objects, same colours. ${prompt}. ${style}`, [await flatten("image/jpeg")], "16:9");
+    const id = uid(); await dbPut("bilder", id, blob);
+    const meta = JSON.parse(ls("lk-scen-gen") || "[]"); meta.unshift({ id, prompt, mode: gmode, at: Date.now() }); ls("lk-scen-gen", JSON.stringify(meta.slice(0, 200)));
+    const src = "gen:" + id, name = prompt.slice(0, 40);
+    if (gmode === "andra") { commit(); l.src = src; l.cut = await hasWhiteBg(src); const i = await loadImg(src); l.ar = i.naturalHeight / i.naturalWidth; draw(); save(); }
+    else if (gmode === "scen") { await addImage(src, "Ommålad: " + name, "bakgrunder"); const n = S.layers.shift(); S.layers.push(n); draw(); save(); }
+    else await addImage(src, name, gmode === "bakgrund" ? "bakgrunder" : "rekvisita");
+    renderGens(); toast("Klar");
+  } catch (e) { toast(e.message); }
+  busy.remove(); btn.disabled = false; btn.textContent = "Generera";
+};
+async function renderGens() {
+  const meta = JSON.parse(ls("lk-scen-gen") || "[]");
+  $("#ggrid").innerHTML = meta.map(m => `<button type="button" data-gen="${m.id}" title="${esc(m.prompt)}"><img alt="" data-gimg="${m.id}"><span>${esc(m.prompt)}</span></button>`).join("") || '<p class="muted">Inga än.</p>';
+  for (const m of meta) urlOf("gen:" + m.id).then(u => { const i = $(`[data-gimg="${m.id}"]`); if (i) i.src = u; }).catch(() => $(`[data-gen="${m.id}"]`)?.remove());
+}
+$("#ggrid").onclick = e => { const b = e.target.closest("[data-gen]"); if (!b) return; const m = JSON.parse(ls("lk-scen-gen") || "[]").find(x => x.id === b.dataset.gen);
+  addImage("gen:" + m.id, m.prompt.slice(0, 40), m.mode === "bakgrund" || m.mode === "scen" ? "bakgrunder" : "rekvisita"); };
+
+/* ---------- start ---------- */
+fit();
+const last = ls("lk-scen-senaste"), all = await listScenes();
+if (last && all.some(s => s.id === last)) open(last); else if (all[0]) open(all[0].id); else draw();
+</script>
+</body>
+</html>

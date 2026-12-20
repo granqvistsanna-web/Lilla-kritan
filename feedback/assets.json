@@ -1,6 +1,18 @@
 [
  {
   "typ": "karaktarer",
+  "name": "algen-ella",
+  "thumb": "assets/karaktarer/algen-ella.png",
+  "src": "../assets/karaktarer/algen-ella/algen-ella.jpeg"
+ },
+ {
+  "typ": "karaktarer",
+  "name": "alligatorn-allie",
+  "thumb": "assets/karaktarer/alligatorn-allie.png",
+  "src": "../assets/karaktarer/alligatorn-allie/premium/original/allie-forsta-a.jpg"
+ },
+ {
+  "typ": "karaktarer",
   "name": "alpackan-alma",
   "thumb": "assets/karaktarer/alpackan-alma.png",
   "src": "../assets/karaktarer/alpackan-alma/premium/original/alma-fluffig-1.jpg"
@@ -16,6 +28,12 @@
   "name": "apan-alfons",
   "thumb": "assets/karaktarer/apan-alfons.png",
   "src": "../assets/karaktarer/apan-alfons/premium/original/alfons-forsta-a.jpg"
+ },
+ {
+  "typ": "karaktarer",
+  "name": "asnan-ake",
+  "thumb": "assets/karaktarer/asnan-ake.png",
+  "src": "../assets/karaktarer/asnan-ake/asnan-ake.jpeg"
  },
  {
   "typ": "karaktarer",
@@ -49,9 +67,21 @@
  },
  {
   "typ": "karaktarer",
+  "name": "dinon-liten",
+  "thumb": "assets/karaktarer/dinon-liten.png",
+  "src": "../assets/karaktarer/dinon-liten/premium/tio-farger-prov.jpg"
+ },
+ {
+  "typ": "karaktarer",
   "name": "dinon-rod",
   "thumb": "assets/karaktarer/dinon-rod.png",
   "src": "../assets/karaktarer/dinon-rod/premium/original/dinon-rod-1.jpeg"
+ },
+ {
+  "typ": "karaktarer",
+  "name": "dinon-tuta",
+  "thumb": "assets/karaktarer/dinon-tuta.png",
+  "src": "../assets/karaktarer/dinon-tuta/premium/original/tuta-rosa-2000.jpg"
  },
  {
   "typ": "karaktarer",
@@ -97,6 +127,12 @@
  },
  {
   "typ": "karaktarer",
+  "name": "flygodlan",
+  "thumb": "assets/karaktarer/flygodlan.png",
+  "src": "../assets/karaktarer/flygodlan/ben-sta.png"
+ },
+ {
+  "typ": "karaktarer",
   "name": "flygplanet-pella",
   "thumb": "assets/karaktarer/flygplanet-pella.png",
   "src": "../assets/karaktarer/flygplanet-pella/flygplanet-pella.png"
@@ -121,6 +157,12 @@
  },
  {
   "typ": "karaktarer",
+  "name": "honan-hedda",
+  "thumb": "assets/karaktarer/honan-hedda.png",
+  "src": "../assets/karaktarer/honan-hedda/honan-hedda.jpeg"
+ },
+ {
+  "typ": "karaktarer",
   "name": "humlan-humle",
   "thumb": "assets/karaktarer/humlan-humle.png",
   "src": "../assets/karaktarer/humlan-humle/premium/original/humle-platt.png"
@@ -136,6 +178,12 @@
   "name": "igelkotten-igge",
   "thumb": "assets/karaktarer/igelkotten-igge.png",
   "src": "../assets/karaktarer/igelkotten-igge/premium/original/igge-forsta-b.png"
+ },
+ {
+  "typ": "karaktarer",
+  "name": "jordgubben-jossan",
+  "thumb": "assets/karaktarer/jordgubben-jossan.png",
+  "src": "../assets/karaktarer/jordgubben-jossan/premium/original/jordgubbe-fotter.jpg"
  },
  {
   "typ": "karaktarer",
@@ -181,9 +229,21 @@
  },
  {
   "typ": "karaktarer",
+  "name": "mamma-langhals",
+  "thumb": "assets/karaktarer/mamma-langhals.png",
+  "src": "../assets/karaktarer/mamma-langhals/cut/mamma-fot.png"
+ },
+ {
+  "typ": "karaktarer",
   "name": "mamma-mor",
   "thumb": "assets/karaktarer/mamma-mor.png",
   "src": "../assets/karaktarer/mamma-mor/premium/original/mor-platt.jpg"
+ },
+ {
+  "typ": "karaktarer",
+  "name": "mamma-tuta",
+  "thumb": "assets/karaktarer/mamma-tuta.png",
+  "src": "../assets/karaktarer/mamma-tuta/dockark.jpeg"
  },
  {
   "typ": "karaktarer",
@@ -199,6 +259,18 @@
  },
  {
   "typ": "karaktarer",
+  "name": "odlan-orjan",
+  "thumb": "assets/karaktarer/odlan-orjan.png",
+  "src": "../assets/karaktarer/odlan-orjan/odlan-orjan.jpeg"
+ },
+ {
+  "typ": "karaktarer",
+  "name": "ormen-olle",
+  "thumb": "assets/karaktarer/ormen-olle.png",
+  "src": "../assets/karaktarer/ormen-olle/ormen.jpeg"
+ },
+ {
+  "typ": "karaktarer",
   "name": "pandan-pim",
   "thumb": "assets/karaktarer/pandan-pim.png",
   "src": "../assets/karaktarer/pandan-pim/premium/original/pim-forsta-a.jpg"
@@ -211,15 +283,45 @@
  },
  {
   "typ": "karaktarer",
+  "name": "quokkan-quinn",
+  "thumb": "assets/karaktarer/quokkan-quinn.png",
+  "src": "../assets/karaktarer/quokkan-quinn/premium/quinn-faceless.png"
+ },
+ {
+  "typ": "karaktarer",
   "name": "raven-rut",
   "thumb": "assets/karaktarer/raven-rut.png",
   "src": "../assets/karaktarer/raven-rut/premium/original/rut-forsta-a.jpg"
  },
  {
   "typ": "karaktarer",
+  "name": "salen-selma",
+  "thumb": "assets/karaktarer/salen-selma.png",
+  "src": "../assets/karaktarer/salen-selma/premium/salen-faceless.png"
+ },
+ {
+  "typ": "karaktarer",
+  "name": "stegosaurusen",
+  "thumb": "assets/karaktarer/stegosaurusen.png",
+  "src": "../assets/karaktarer/stegosaurusen/ben-bort-bak.png"
+ },
+ {
+  "typ": "karaktarer",
+  "name": "taxen",
+  "thumb": "assets/karaktarer/taxen.png",
+  "src": "../assets/karaktarer/taxen/premium/taxen-faceless.png"
+ },
+ {
+  "typ": "karaktarer",
   "name": "traktorn-tuff",
   "thumb": "assets/karaktarer/traktorn-tuff.png",
   "src": "../assets/karaktarer/traktorn-tuff/traktorn-tuff.png"
+ },
+ {
+  "typ": "karaktarer",
+  "name": "triceratopsen",
+  "thumb": "assets/karaktarer/triceratopsen.png",
+  "src": "../assets/karaktarer/triceratopsen/dockark.jpeg"
  },
  {
   "typ": "karaktarer",
@@ -232,6 +334,24 @@
   "name": "ugglan-ulla",
   "thumb": "assets/karaktarer/ugglan-ulla.png",
   "src": "../assets/karaktarer/ugglan-ulla/premium/original/ulla-forsta-a.jpg"
+ },
+ {
+  "typ": "karaktarer",
+  "name": "valen-vilma",
+  "thumb": "assets/karaktarer/valen-vilma.png",
+  "src": "../assets/karaktarer/valen-vilma/vilma.jpeg"
+ },
+ {
+  "typ": "karaktarer",
+  "name": "wapitin-wille",
+  "thumb": "assets/karaktarer/wapitin-wille.png",
+  "src": "../assets/karaktarer/wapitin-wille/wille.jpeg"
+ },
+ {
+  "typ": "karaktarer",
+  "name": "yllenystanet",
+  "thumb": "assets/karaktarer/yllenystanet.png",
+  "src": "../assets/karaktarer/yllenystanet/premium/yllenystanet-faceless.png"
  },
  {
   "typ": "karaktarer",
@@ -253,6 +373,24 @@
  },
  {
   "typ": "rekvisita",
+  "name": "agg-abc",
+  "thumb": "assets/rekvisita/agg-abc.png",
+  "src": "../assets/rekvisita/agg-abc/agg-abc.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "al-abc",
+  "thumb": "assets/rekvisita/al-abc.png",
+  "src": "../assets/rekvisita/al-abc/al-abc.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "alligator",
+  "thumb": "assets/rekvisita/alligator.png",
+  "src": "../assets/rekvisita/alligator/alligator.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "ambulans",
   "thumb": "assets/rekvisita/ambulans.png",
   "src": "../assets/rekvisita/ambulans/ambulans.jpeg"
@@ -262,6 +400,24 @@
   "name": "ananas",
   "thumb": "assets/rekvisita/ananas.png",
   "src": "../assets/rekvisita/ananas/ananas.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "anka-v2",
+  "thumb": "assets/rekvisita/anka-v2.png",
+  "src": "../assets/rekvisita/anka-v2/cut/anka-v2.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "ankunge-bok",
+  "thumb": "assets/rekvisita/ankunge-bok.png",
+  "src": "../assets/rekvisita/ankunge-bok/cut/ankunge-ben1.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "ankunge-gul",
+  "thumb": "assets/rekvisita/ankunge-gul.png",
+  "src": "../assets/rekvisita/ankunge-gul/ankunge-gul.png"
  },
  {
   "typ": "rekvisita",
@@ -277,15 +433,39 @@
  },
  {
   "typ": "rekvisita",
+  "name": "appelkaka",
+  "thumb": "assets/rekvisita/appelkaka.png",
+  "src": "../assets/rekvisita/appelkaka/appelkaka.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "appelskrutt",
+  "thumb": "assets/rekvisita/appelskrutt.png",
+  "src": "../assets/rekvisita/appelskrutt/cut/appelskrutt.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "applet-rott",
   "thumb": "assets/rekvisita/applet-rott.png",
   "src": "../assets/rekvisita/applet-rott/applet-rott-v1.png"
  },
  {
   "typ": "rekvisita",
+  "name": "ara",
+  "thumb": "assets/rekvisita/ara.png",
+  "src": "../assets/rekvisita/ara/ara.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "artskida",
   "thumb": "assets/rekvisita/artskida.png",
   "src": "../assets/rekvisita/artskida/artskida.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "asna-fyra",
+  "thumb": "assets/rekvisita/asna-fyra.png",
+  "src": "../assets/rekvisita/asna-fyra/asna-tre.jpeg"
  },
  {
   "typ": "rekvisita",
@@ -307,6 +487,12 @@
  },
  {
   "typ": "rekvisita",
+  "name": "badboll",
+  "thumb": "assets/rekvisita/badboll.png",
+  "src": "../assets/rekvisita/badboll/cut/badboll.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "badkar",
   "thumb": "assets/rekvisita/badkar.png",
   "src": "../assets/rekvisita/badkar/cut/badkar.png"
@@ -316,6 +502,12 @@
   "name": "badring",
   "thumb": "assets/rekvisita/badring.png",
   "src": "../assets/rekvisita/badring/cut/badring.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "bajshog",
+  "thumb": "assets/rekvisita/bajshog.png",
+  "src": "../assets/rekvisita/bajshog/cut/bajshog.png"
  },
  {
   "typ": "rekvisita",
@@ -355,9 +547,27 @@
  },
  {
   "typ": "rekvisita",
+  "name": "bi-v2",
+  "thumb": "assets/rekvisita/bi-v2.png",
+  "src": "../assets/rekvisita/bi-v2/cut/bi-v2.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "bil-abc",
+  "thumb": "assets/rekvisita/bil-abc.png",
+  "src": "../assets/rekvisita/bil-abc/bil-abc.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "bil-rod",
   "thumb": "assets/rekvisita/bil-rod.png",
   "src": "../assets/rekvisita/bil-rod/bil-rod.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "bil-rod-veteran",
+  "thumb": "assets/rekvisita/bil-rod-veteran.png",
+  "src": "../assets/rekvisita/bil-rod-veteran/bil-rod-veteran.png"
  },
  {
   "typ": "rekvisita",
@@ -367,9 +577,21 @@
  },
  {
   "typ": "rekvisita",
+  "name": "blabar-klunga",
+  "thumb": "assets/rekvisita/blabar-klunga.png",
+  "src": "../assets/rekvisita/blabar-klunga/cut/blabar-klunga.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "blabarsbuske",
   "thumb": "assets/rekvisita/blabarsbuske.png",
   "src": "../assets/rekvisita/blabarsbuske/cut/blabarsbuske.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "blomgrupper",
+  "thumb": "assets/rekvisita/blomgrupper.png",
+  "src": "../assets/rekvisita/blomgrupper/cut/flack-bla.png"
  },
  {
   "typ": "rekvisita",
@@ -388,6 +610,18 @@
   "name": "blommor-gula",
   "thumb": "assets/rekvisita/blommor-gula.png",
   "src": "../assets/rekvisita/blommor-gula/blommor-gula.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "bokstavsvagn",
+  "thumb": "assets/rekvisita/bokstavsvagn.png",
+  "src": "../assets/rekvisita/bokstavsvagn/bokstavsvagn.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "boll-lila",
+  "thumb": "assets/rekvisita/boll-lila.png",
+  "src": "../assets/rekvisita/boll-lila/cut/boll-lila.png"
  },
  {
   "typ": "rekvisita",
@@ -415,6 +649,12 @@
  },
  {
   "typ": "rekvisita",
+  "name": "bro-tra",
+  "thumb": "assets/rekvisita/bro-tra.png",
+  "src": "../assets/rekvisita/bro-tra/cut/bro-tra.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "bryggan-v2",
   "thumb": "assets/rekvisita/bryggan-v2.png",
   "src": "../assets/rekvisita/bryggan-v2/cut/bryggan-v2.png"
@@ -430,6 +670,12 @@
   "name": "buss-rod",
   "thumb": "assets/rekvisita/buss-rod.png",
   "src": "../assets/rekvisita/buss-rod/buss-rod-v1.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "byhus",
+  "thumb": "assets/rekvisita/byhus.png",
+  "src": "../assets/rekvisita/byhus/cut/by-klunga-1.png"
  },
  {
   "typ": "rekvisita",
@@ -487,6 +733,12 @@
  },
  {
   "typ": "rekvisita",
+  "name": "cykel-lila",
+  "thumb": "assets/rekvisita/cykel-lila.png",
+  "src": "../assets/rekvisita/cykel-lila/cut/cykel-lila-a-hjul-bak.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "cykel-rod",
   "thumb": "assets/rekvisita/cykel-rod.png",
   "src": "../assets/rekvisita/cykel-rod/cykel-rod.png"
@@ -499,9 +751,33 @@
  },
  {
   "typ": "rekvisita",
+  "name": "cykelhjalm-bla",
+  "thumb": "assets/rekvisita/cykelhjalm-bla.png",
+  "src": "../assets/rekvisita/cykelhjalm-bla/cykelhjalm-bla.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "delfin",
   "thumb": "assets/rekvisita/delfin.png",
   "src": "../assets/rekvisita/delfin/delfin.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "dino-fyra",
+  "thumb": "assets/rekvisita/dino-fyra.png",
+  "src": "../assets/rekvisita/dino-fyra/dockark.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "dino-syskon",
+  "thumb": "assets/rekvisita/dino-syskon.png",
+  "src": "../assets/rekvisita/dino-syskon/dockark.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "dinobo",
+  "thumb": "assets/rekvisita/dinobo.png",
+  "src": "../assets/rekvisita/dinobo/cut/dinobo.png"
  },
  {
   "typ": "rekvisita",
@@ -529,6 +805,18 @@
  },
  {
   "typ": "rekvisita",
+  "name": "drake-gron",
+  "thumb": "assets/rekvisita/drake-gron.png",
+  "src": "../assets/rekvisita/drake-gron/drake-gron.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "drake-rod",
+  "thumb": "assets/rekvisita/drake-rod.png",
+  "src": "../assets/rekvisita/drake-rod/drake-rod.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "druvor",
   "thumb": "assets/rekvisita/druvor.png",
   "src": "../assets/rekvisita/druvor/druvor.jpeg"
@@ -544,6 +832,12 @@
   "name": "ek",
   "thumb": "assets/rekvisita/ek.png",
   "src": "../assets/rekvisita/ek/ek.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "eka-brun",
+  "thumb": "assets/rekvisita/eka-brun.png",
+  "src": "../assets/rekvisita/eka-brun/eka-brun.png"
  },
  {
   "typ": "rekvisita",
@@ -565,6 +859,12 @@
  },
  {
   "typ": "rekvisita",
+  "name": "eldfluga-abc",
+  "thumb": "assets/rekvisita/eldfluga-abc.png",
+  "src": "../assets/rekvisita/eldfluga-abc/eldfluga-prov.jpg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "emu",
   "thumb": "assets/rekvisita/emu.png",
   "src": "../assets/rekvisita/emu/emu.jpeg"
@@ -577,9 +877,33 @@
  },
  {
   "typ": "rekvisita",
+  "name": "fagel-abc",
+  "thumb": "assets/rekvisita/fagel-abc.png",
+  "src": "../assets/rekvisita/fagel-abc/cut/fagel-abc-hel.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "fagel-gul",
+  "thumb": "assets/rekvisita/fagel-gul.png",
+  "src": "../assets/rekvisita/fagel-gul/cut/fagel-gul.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "fagel-orange-v2",
   "thumb": "assets/rekvisita/fagel-orange-v2.png",
   "src": "../assets/rekvisita/fagel-orange-v2/cut/fagel-orange-v2.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "fagelbo",
+  "thumb": "assets/rekvisita/fagelbo.png",
+  "src": "../assets/rekvisita/fagelbo/cut/fagelbo.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "fagelskramma",
+  "thumb": "assets/rekvisita/fagelskramma.png",
+  "src": "../assets/rekvisita/fagelskramma/cut/fagelskramma.png"
  },
  {
   "typ": "rekvisita",
@@ -601,9 +925,27 @@
  },
  {
   "typ": "rekvisita",
+  "name": "flagga-abc",
+  "thumb": "assets/rekvisita/flagga-abc.png",
+  "src": "../assets/rekvisita/flagga-abc/flagga-abc.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "flagga-kritan",
+  "thumb": "assets/rekvisita/flagga-kritan.png",
+  "src": "../assets/rekvisita/flagga-kritan/cut/flagga-kritan.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "flakt",
   "thumb": "assets/rekvisita/flakt.png",
   "src": "../assets/rekvisita/flakt/cut/flakt.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "flygplan-oppet",
+  "thumb": "assets/rekvisita/flygplan-oppet.png",
+  "src": "../assets/rekvisita/flygplan-oppet/cut/flygplan-oppet.png"
  },
  {
   "typ": "rekvisita",
@@ -619,15 +961,51 @@
  },
  {
   "typ": "rekvisita",
+  "name": "fotspar-dino",
+  "thumb": "assets/rekvisita/fotspar-dino.png",
+  "src": "../assets/rekvisita/fotspar-dino/cut/fotspar-dino.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "fropase",
   "thumb": "assets/rekvisita/fropase.png",
   "src": "../assets/rekvisita/fropase/cut/fropase.png"
  },
  {
   "typ": "rekvisita",
+  "name": "fropase-morot",
+  "thumb": "assets/rekvisita/fropase-morot.png",
+  "src": "../assets/rekvisita/fropase-morot/cut/fropase-morot.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "gaffeltruck",
+  "thumb": "assets/rekvisita/gaffeltruck.png",
+  "src": "../assets/rekvisita/gaffeltruck/cut/gafflar.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "gardiner",
   "thumb": "assets/rekvisita/gardiner.png",
   "src": "../assets/rekvisita/gardiner/cut/gardiner.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "gelebona-abc",
+  "thumb": "assets/rekvisita/gelebona-abc.png",
+  "src": "../assets/rekvisita/gelebona-abc/cut/gelebona-faceless.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "giraff-gul",
+  "thumb": "assets/rekvisita/giraff-gul.png",
+  "src": "../assets/rekvisita/giraff-gul/giraff-gul.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "glass-abc",
+  "thumb": "assets/rekvisita/glass-abc.png",
+  "src": "../assets/rekvisita/glass-abc/cut/glass-abc.png"
  },
  {
   "typ": "rekvisita",
@@ -673,9 +1051,39 @@
  },
  {
   "typ": "rekvisita",
+  "name": "grashoppa-abc",
+  "thumb": "assets/rekvisita/grashoppa-abc.png",
+  "src": "../assets/rekvisita/grashoppa-abc/cut/grashoppa-abc.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "grastuvor",
+  "thumb": "assets/rekvisita/grastuvor.png",
+  "src": "../assets/rekvisita/grastuvor/cut/tuva-bred.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "gravskopa",
+  "thumb": "assets/rekvisita/gravskopa.png",
+  "src": "../assets/rekvisita/gravskopa/cut/arm.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "gris-fyra",
+  "thumb": "assets/rekvisita/gris-fyra.png",
+  "src": "../assets/rekvisita/gris-fyra/dockark.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "gris-rosa",
   "thumb": "assets/rekvisita/gris-rosa.png",
   "src": "../assets/rekvisita/gris-rosa/gris-rosa.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "groda-abc",
+  "thumb": "assets/rekvisita/groda-abc.png",
+  "src": "../assets/rekvisita/groda-abc/cut/groda-abc.png"
  },
  {
   "typ": "rekvisita",
@@ -700,6 +1108,18 @@
   "name": "gungbrada",
   "thumb": "assets/rekvisita/gungbrada.png",
   "src": "../assets/rekvisita/gungbrada/gungbrada.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "gungstallning",
+  "thumb": "assets/rekvisita/gungstallning.png",
+  "src": "../assets/rekvisita/gungstallning/cut/gungstallning.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "halsband-abc",
+  "thumb": "assets/rekvisita/halsband-abc.png",
+  "src": "../assets/rekvisita/halsband-abc/cut/halsband-abc.png"
  },
  {
   "typ": "rekvisita",
@@ -733,9 +1153,21 @@
  },
  {
   "typ": "rekvisita",
+  "name": "hast-fyra",
+  "thumb": "assets/rekvisita/hast-fyra.png",
+  "src": "../assets/rekvisita/hast-fyra/dockark.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "helikopter-gul",
   "thumb": "assets/rekvisita/helikopter-gul.png",
   "src": "../assets/rekvisita/helikopter-gul/helikopter-gul.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "himlen-saker",
+  "thumb": "assets/rekvisita/himlen-saker.png",
+  "src": "../assets/rekvisita/himlen-saker/cut/ankor.png"
  },
  {
   "typ": "rekvisita",
@@ -751,9 +1183,45 @@
  },
  {
   "typ": "rekvisita",
+  "name": "hjalm-lila",
+  "thumb": "assets/rekvisita/hjalm-lila.png",
+  "src": "../assets/rekvisita/hjalm-lila/cut/hjalm-lila.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "ho",
+  "thumb": "assets/rekvisita/ho.png",
+  "src": "../assets/rekvisita/ho/cut/ho-hog-1.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "hogaffel",
+  "thumb": "assets/rekvisita/hogaffel.png",
+  "src": "../assets/rekvisita/hogaffel/cut/hogaffel.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "hona-brun",
   "thumb": "assets/rekvisita/hona-brun.png",
   "src": "../assets/rekvisita/hona-brun/hona-brun.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "hona-fyra",
+  "thumb": "assets/rekvisita/hona-fyra.png",
+  "src": "../assets/rekvisita/hona-fyra/hona-fyra.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "hotuss",
+  "thumb": "assets/rekvisita/hotuss.png",
+  "src": "../assets/rekvisita/hotuss/cut/hotuss.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "humla-abc",
+  "thumb": "assets/rekvisita/humla-abc.png",
+  "src": "../assets/rekvisita/humla-abc/cut/humla-hel.png"
  },
  {
   "typ": "rekvisita",
@@ -763,9 +1231,63 @@
  },
  {
   "typ": "rekvisita",
+  "name": "hund-fyra",
+  "thumb": "assets/rekvisita/hund-fyra.png",
+  "src": "../assets/rekvisita/hund-fyra/dockark.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "hundkoja",
+  "thumb": "assets/rekvisita/hundkoja.png",
+  "src": "../assets/rekvisita/hundkoja/cut/hundkoja.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "hundraketen",
+  "thumb": "assets/rekvisita/hundraketen.png",
+  "src": "../assets/rekvisita/hundraketen/cut/raket.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "igelkott-brun",
   "thumb": "assets/rekvisita/igelkott-brun.png",
   "src": "../assets/rekvisita/igelkott-brun/igelkott-brun.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "igelkott-fyra",
+  "thumb": "assets/rekvisita/igelkott-fyra.png",
+  "src": "../assets/rekvisita/igelkott-fyra/dockark.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "iguana-abc",
+  "thumb": "assets/rekvisita/iguana-abc.png",
+  "src": "../assets/rekvisita/iguana-abc/cut/iguana-faceless.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "isbjorn-vit",
+  "thumb": "assets/rekvisita/isbjorn-vit.png",
+  "src": "../assets/rekvisita/isbjorn-vit/isbjorn-vit.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "jacka-abc",
+  "thumb": "assets/rekvisita/jacka-abc.png",
+  "src": "../assets/rekvisita/jacka-abc/cut/jacka-bak.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "jordgubbe",
+  "thumb": "assets/rekvisita/jordgubbe.png",
+  "src": "../assets/rekvisita/jordgubbe/cut/jordgubbe.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "juice-abc",
+  "thumb": "assets/rekvisita/juice-abc.png",
+  "src": "../assets/rekvisita/juice-abc/cut/juice-full.png"
  },
  {
   "typ": "rekvisita",
@@ -805,6 +1327,12 @@
  },
  {
   "typ": "rekvisita",
+  "name": "kaka-abc",
+  "thumb": "assets/rekvisita/kaka-abc.png",
+  "src": "../assets/rekvisita/kaka-abc/kaka-abc.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "kakor",
   "thumb": "assets/rekvisita/kakor.png",
   "src": "../assets/rekvisita/kakor/cut/kakor.png"
@@ -814,6 +1342,12 @@
   "name": "kaktus",
   "thumb": "assets/rekvisita/kaktus.png",
   "src": "../assets/rekvisita/kaktus/cut/kaktus.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "kalaskaka-abc",
+  "thumb": "assets/rekvisita/kalaskaka-abc.png",
+  "src": "../assets/rekvisita/kalaskaka-abc/cut/kalaskaka-lagan.png"
  },
  {
   "typ": "rekvisita",
@@ -829,6 +1363,12 @@
  },
  {
   "typ": "rekvisita",
+  "name": "kalke",
+  "thumb": "assets/rekvisita/kalke.png",
+  "src": "../assets/rekvisita/kalke/cut/kalke.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "kanelbulle",
   "thumb": "assets/rekvisita/kanelbulle.png",
   "src": "../assets/rekvisita/kanelbulle/kanelbulle-bitar-v1.png"
@@ -841,9 +1381,57 @@
  },
  {
   "typ": "rekvisita",
+  "name": "katt-fyra",
+  "thumb": "assets/rekvisita/katt-fyra.png",
+  "src": "../assets/rekvisita/katt-fyra/dockark.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "katt-orange",
   "thumb": "assets/rekvisita/katt-orange.png",
   "src": "../assets/rekvisita/katt-orange/katt-orange.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "kattlucka",
+  "thumb": "assets/rekvisita/kattlucka.png",
+  "src": "../assets/rekvisita/kattlucka/cut/kattlucka.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "kattunge-fyra",
+  "thumb": "assets/rekvisita/kattunge-fyra.png",
+  "src": "../assets/rekvisita/kattunge-fyra/prov.jpg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "kattunge-gra-fyra",
+  "thumb": "assets/rekvisita/kattunge-gra-fyra.png",
+  "src": "../assets/rekvisita/kattunge-gra-fyra/prov.jpg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "kattunge-svartvit-fyra",
+  "thumb": "assets/rekvisita/kattunge-svartvit-fyra.png",
+  "src": "../assets/rekvisita/kattunge-svartvit-fyra/prov.jpg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "kazoo-abc",
+  "thumb": "assets/rekvisita/kazoo-abc.png",
+  "src": "../assets/rekvisita/kazoo-abc/cut/kazoo-abc.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "kex",
+  "thumb": "assets/rekvisita/kex.png",
+  "src": "../assets/rekvisita/kex/cut/kex.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "kista",
+  "thumb": "assets/rekvisita/kista.png",
+  "src": "../assets/rekvisita/kista/cut/kista.png"
  },
  {
   "typ": "rekvisita",
@@ -889,6 +1477,18 @@
  },
  {
   "typ": "rekvisita",
+  "name": "ko-fyra",
+  "thumb": "assets/rekvisita/ko-fyra.png",
+  "src": "../assets/rekvisita/ko-fyra/dockark.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "koja",
+  "thumb": "assets/rekvisita/koja.png",
+  "src": "../assets/rekvisita/koja/cut/koja.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "kola",
   "thumb": "assets/rekvisita/kola.png",
   "src": "../assets/rekvisita/kola/cut/kola.png"
@@ -919,15 +1519,45 @@
  },
  {
   "typ": "rekvisita",
+  "name": "krabba-turkos",
+  "thumb": "assets/rekvisita/krabba-turkos.png",
+  "src": "../assets/rekvisita/krabba-turkos/cut/krabba-turkos.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "kran",
+  "thumb": "assets/rekvisita/kran.png",
+  "src": "../assets/rekvisita/kran/cut/bom.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "kratta",
+  "thumb": "assets/rekvisita/kratta.png",
+  "src": "../assets/rekvisita/kratta/cut/kratta.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "krita-rod",
   "thumb": "assets/rekvisita/krita-rod.png",
   "src": "../assets/rekvisita/krita-rod/krita-rod.png"
  },
  {
   "typ": "rekvisita",
+  "name": "krona-abc",
+  "thumb": "assets/rekvisita/krona-abc.png",
+  "src": "../assets/rekvisita/krona-abc/cut/krona-abc.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "kruka",
   "thumb": "assets/rekvisita/kruka.png",
   "src": "../assets/rekvisita/kruka/kruka.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "kruka-tom",
+  "thumb": "assets/rekvisita/kruka-tom.png",
+  "src": "../assets/rekvisita/kruka-tom/kruka-tom.jpeg"
  },
  {
   "typ": "rekvisita",
@@ -943,15 +1573,51 @@
  },
  {
   "typ": "rekvisita",
+  "name": "kyckling-tre",
+  "thumb": "assets/rekvisita/kyckling-tre.png",
+  "src": "../assets/rekvisita/kyckling-tre/kyckling-tre.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "lada-abc",
+  "thumb": "assets/rekvisita/lada-abc.png",
+  "src": "../assets/rekvisita/lada-abc/cut/lada-abc.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "ladbil-brun",
   "thumb": "assets/rekvisita/ladbil-brun.png",
   "src": "../assets/rekvisita/ladbil-brun/ladbil-brun-v1.png"
  },
  {
   "typ": "rekvisita",
+  "name": "ladugard",
+  "thumb": "assets/rekvisita/ladugard.png",
+  "src": "../assets/rekvisita/ladugard/cut/ladugard.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "ladugard-lucka",
+  "thumb": "assets/rekvisita/ladugard-lucka.png",
+  "src": "../assets/rekvisita/ladugard-lucka/cut/ladugard-lucka.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "laga",
   "thumb": "assets/rekvisita/laga.png",
   "src": "../assets/rekvisita/laga/cut/laga.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "lamm-fyra",
+  "thumb": "assets/rekvisita/lamm-fyra.png",
+  "src": "../assets/rekvisita/lamm-fyra/lamm-fyra.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "lampa-stolpe",
+  "thumb": "assets/rekvisita/lampa-stolpe.png",
+  "src": "../assets/rekvisita/lampa-stolpe/cut/lampa-stolpe.png"
  },
  {
   "typ": "rekvisita",
@@ -985,15 +1651,45 @@
  },
  {
   "typ": "rekvisita",
+  "name": "lovhog-abc",
+  "thumb": "assets/rekvisita/lovhog-abc.png",
+  "src": "../assets/rekvisita/lovhog-abc/cut/lovhog-abc.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "luciakrona",
   "thumb": "assets/rekvisita/luciakrona.png",
   "src": "../assets/rekvisita/luciakrona/cut/luciakrona.png"
  },
  {
   "typ": "rekvisita",
+  "name": "lykta",
+  "thumb": "assets/rekvisita/lykta.png",
+  "src": "../assets/rekvisita/lykta/cut/lykta.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "manen",
+  "thumb": "assets/rekvisita/manen.png",
+  "src": "../assets/rekvisita/manen/cut/manen.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "mjolkglas",
   "thumb": "assets/rekvisita/mjolkglas.png",
   "src": "../assets/rekvisita/mjolkglas/mjolkglas-v1.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "mjolkhink",
+  "thumb": "assets/rekvisita/mjolkhink.png",
+  "src": "../assets/rekvisita/mjolkhink/cut/mjolkhink.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "mjolkpall",
+  "thumb": "assets/rekvisita/mjolkpall.png",
+  "src": "../assets/rekvisita/mjolkpall/cut/mjolkpall.png"
  },
  {
   "typ": "rekvisita",
@@ -1033,6 +1729,24 @@
  },
  {
   "typ": "rekvisita",
+  "name": "mullvad",
+  "thumb": "assets/rekvisita/mullvad.png",
+  "src": "../assets/rekvisita/mullvad/cut/mullvad.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "mus-bok",
+  "thumb": "assets/rekvisita/mus-bok.png",
+  "src": "../assets/rekvisita/mus-bok/cut/mus-bok.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "mus-fyra",
+  "thumb": "assets/rekvisita/mus-fyra.png",
+  "src": "../assets/rekvisita/mus-fyra/dockark.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "mus-gra",
   "thumb": "assets/rekvisita/mus-gra.png",
   "src": "../assets/rekvisita/mus-gra/mus-gra.png"
@@ -1042,6 +1756,18 @@
   "name": "nalle",
   "thumb": "assets/rekvisita/nalle.png",
   "src": "../assets/rekvisita/nalle/nalle-framifran-v1.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "nyckel",
+  "thumb": "assets/rekvisita/nyckel.png",
+  "src": "../assets/rekvisita/nyckel/cut/nyckel.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "o-abc",
+  "thumb": "assets/rekvisita/o-abc.png",
+  "src": "../assets/rekvisita/o-abc/o-abc.jpeg"
  },
  {
   "typ": "rekvisita",
@@ -1063,9 +1789,33 @@
  },
  {
   "typ": "rekvisita",
+  "name": "orn-abc",
+  "thumb": "assets/rekvisita/orn-abc.png",
+  "src": "../assets/rekvisita/orn-abc/orn-abc.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "ost",
+  "thumb": "assets/rekvisita/ost.png",
+  "src": "../assets/rekvisita/ost/ost.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "overall",
   "thumb": "assets/rekvisita/overall.png",
   "src": "../assets/rekvisita/overall/overall.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "oxe",
+  "thumb": "assets/rekvisita/oxe.png",
+  "src": "../assets/rekvisita/oxe/oxe.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "pafagel-turkos",
+  "thumb": "assets/rekvisita/pafagel-turkos.png",
+  "src": "../assets/rekvisita/pafagel-turkos/cut/pafagel-turkos.png"
  },
  {
   "typ": "rekvisita",
@@ -1087,9 +1837,33 @@
  },
  {
   "typ": "rekvisita",
+  "name": "palmblad-abc",
+  "thumb": "assets/rekvisita/palmblad-abc.png",
+  "src": "../assets/rekvisita/palmblad-abc/cut/palmblad-abc.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "pannband",
   "thumb": "assets/rekvisita/pannband.png",
   "src": "../assets/rekvisita/pannband/pannband.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "paraply",
+  "thumb": "assets/rekvisita/paraply.png",
+  "src": "../assets/rekvisita/paraply/paraply.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "paraply-skog",
+  "thumb": "assets/rekvisita/paraply-skog.png",
+  "src": "../assets/rekvisita/paraply-skog/cut/paraply-skog.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "paron",
+  "thumb": "assets/rekvisita/paron.png",
+  "src": "../assets/rekvisita/paron/cut/paron.png"
  },
  {
   "typ": "rekvisita",
@@ -1135,6 +1909,12 @@
  },
  {
   "typ": "rekvisita",
+  "name": "pingvin",
+  "thumb": "assets/rekvisita/pingvin.png",
+  "src": "../assets/rekvisita/pingvin/pingvin.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "potta",
   "thumb": "assets/rekvisita/potta.png",
   "src": "../assets/rekvisita/potta/potta-v1.jpeg"
@@ -1153,15 +1933,45 @@
  },
  {
   "typ": "rekvisita",
+  "name": "quetzal",
+  "thumb": "assets/rekvisita/quetzal.png",
+  "src": "../assets/rekvisita/quetzal/quetzal.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "quilt",
+  "thumb": "assets/rekvisita/quilt.png",
+  "src": "../assets/rekvisita/quilt/quilt.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "radio",
   "thumb": "assets/rekvisita/radio.png",
   "src": "../assets/rekvisita/radio/cut/radio.png"
  },
  {
   "typ": "rekvisita",
+  "name": "ramp",
+  "thumb": "assets/rekvisita/ramp.png",
+  "src": "../assets/rekvisita/ramp/cut/ramp.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "redskap",
+  "thumb": "assets/rekvisita/redskap.png",
+  "src": "../assets/rekvisita/redskap/cut/hogaffel.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "refrang-v2",
   "thumb": "assets/rekvisita/refrang-v2.png",
   "src": "../assets/rekvisita/refrang-v2/kontroll-005.jpg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "ren",
+  "thumb": "assets/rekvisita/ren.png",
+  "src": "../assets/rekvisita/ren/cut/ren.png"
  },
  {
   "typ": "rekvisita",
@@ -1174,6 +1984,12 @@
   "name": "risgrynsgrot",
   "thumb": "assets/rekvisita/risgrynsgrot.png",
   "src": "../assets/rekvisita/risgrynsgrot/risgrynsgrot.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "rockring",
+  "thumb": "assets/rekvisita/rockring.png",
+  "src": "../assets/rekvisita/rockring/cut/rockring.png"
  },
  {
   "typ": "rekvisita",
@@ -1198,6 +2014,12 @@
   "name": "rutschkana-gul",
   "thumb": "assets/rekvisita/rutschkana-gul.png",
   "src": "../assets/rekvisita/rutschkana-gul/rutschkana-gul.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "rutschkana-gul-v2",
+  "thumb": "assets/rekvisita/rutschkana-gul-v2.png",
+  "src": "../assets/rekvisita/rutschkana-gul-v2/cut/rutschkana-gul-v2.png"
  },
  {
   "typ": "rekvisita",
@@ -1231,9 +2053,51 @@
  },
  {
   "typ": "rekvisita",
+  "name": "segelbat-gul",
+  "thumb": "assets/rekvisita/segelbat-gul.png",
+  "src": "../assets/rekvisita/segelbat-gul/cut/segelbat-gul-hel.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "silverraketen",
+  "thumb": "assets/rekvisita/silverraketen.png",
+  "src": "../assets/rekvisita/silverraketen/cut/raket.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "sjohast-turkos",
+  "thumb": "assets/rekvisita/sjohast-turkos.png",
+  "src": "../assets/rekvisita/sjohast-turkos/cut/sjohast-turkos.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "skal-stor",
+  "thumb": "assets/rekvisita/skal-stor.png",
+  "src": "../assets/rekvisita/skal-stor/cut/skal-stor.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "skottkarra",
+  "thumb": "assets/rekvisita/skottkarra.png",
+  "src": "../assets/rekvisita/skottkarra/cut/skottkarra.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "skridskor",
+  "thumb": "assets/rekvisita/skridskor.png",
+  "src": "../assets/rekvisita/skridskor/cut/skridskor.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "skylt-glass",
   "thumb": "assets/rekvisita/skylt-glass.png",
   "src": "../assets/rekvisita/skylt-glass/cut/skylt-glass.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "slap-rott",
+  "thumb": "assets/rekvisita/slap-rott.png",
+  "src": "../assets/rekvisita/slap-rott/cut/slap-hjul.png"
  },
  {
   "typ": "rekvisita",
@@ -1258,6 +2122,12 @@
   "name": "snacka",
   "thumb": "assets/rekvisita/snacka.png",
   "src": "../assets/rekvisita/snacka/cut/snacka.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "snacka-turkos",
+  "thumb": "assets/rekvisita/snacka-turkos.png",
+  "src": "../assets/rekvisita/snacka-turkos/cut/snacka-turkos.png"
  },
  {
   "typ": "rekvisita",
@@ -1327,15 +2197,45 @@
  },
  {
   "typ": "rekvisita",
+  "name": "staket-v2",
+  "thumb": "assets/rekvisita/staket-v2.png",
+  "src": "../assets/rekvisita/staket-v2/cut/staket-v2.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "stall",
+  "thumb": "assets/rekvisita/stall.png",
+  "src": "../assets/rekvisita/stall/cut/stall.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "stationshus",
+  "thumb": "assets/rekvisita/stationshus.png",
+  "src": "../assets/rekvisita/stationshus/cut/stationshus.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "stege",
   "thumb": "assets/rekvisita/stege.png",
   "src": "../assets/rekvisita/stege/cut/stege.png"
  },
  {
   "typ": "rekvisita",
+  "name": "stenar-dino",
+  "thumb": "assets/rekvisita/stenar-dino.png",
+  "src": "../assets/rekvisita/stenar-dino/cut/sten-liten.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "stjarna-gul",
   "thumb": "assets/rekvisita/stjarna-gul.png",
   "src": "../assets/rekvisita/stjarna-gul/cut/stjarna-gul.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "stock-abc",
+  "thumb": "assets/rekvisita/stock-abc.png",
+  "src": "../assets/rekvisita/stock-abc/cut/stock-abc.png"
  },
  {
   "typ": "rekvisita",
@@ -1369,6 +2269,12 @@
  },
  {
   "typ": "rekvisita",
+  "name": "strumpor-bla",
+  "thumb": "assets/rekvisita/strumpor-bla.png",
+  "src": "../assets/rekvisita/strumpor-bla/strumpor-bla.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "stubbe",
   "thumb": "assets/rekvisita/stubbe.png",
   "src": "../assets/rekvisita/stubbe/cut/stubbe.png"
@@ -1381,6 +2287,12 @@
  },
  {
   "typ": "rekvisita",
+  "name": "svan",
+  "thumb": "assets/rekvisita/svan.png",
+  "src": "../assets/rekvisita/svan/cut/svan.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "tacket",
   "thumb": "assets/rekvisita/tacket.png",
   "src": "../assets/rekvisita/tacket/cut/tacket.png"
@@ -1390,6 +2302,24 @@
   "name": "tag-rod",
   "thumb": "assets/rekvisita/tag-rod.png",
   "src": "../assets/rekvisita/tag-rod/tag-rod.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "tag-v2",
+  "thumb": "assets/rekvisita/tag-v2.png",
+  "src": "../assets/rekvisita/tag-v2/cut/tag-v2.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "taget-blatt",
+  "thumb": "assets/rekvisita/taget-blatt.png",
+  "src": "../assets/rekvisita/taget-blatt/cut/lok-bak.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "talgboll",
+  "thumb": "assets/rekvisita/talgboll.png",
+  "src": "../assets/rekvisita/talgboll/cut/talgboll.png"
  },
  {
   "typ": "rekvisita",
@@ -1453,6 +2383,12 @@
  },
  {
   "typ": "rekvisita",
+  "name": "tippbil",
+  "thumb": "assets/rekvisita/tippbil.png",
+  "src": "../assets/rekvisita/tippbil/cut/flak.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "toalett",
   "thumb": "assets/rekvisita/toalett.png",
   "src": "../assets/rekvisita/toalett/toalett.jpeg"
@@ -1507,15 +2443,51 @@
  },
  {
   "typ": "rekvisita",
+  "name": "trollslanda",
+  "thumb": "assets/rekvisita/trollslanda.png",
+  "src": "../assets/rekvisita/trollslanda/cut/trollslanda-kropp.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "trumma",
+  "thumb": "assets/rekvisita/trumma.png",
+  "src": "../assets/rekvisita/trumma/cut/trumma.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "tulpan-gul",
   "thumb": "assets/rekvisita/tulpan-gul.png",
   "src": "../assets/rekvisita/tulpan-gul/cut/tulpan-gul.png"
  },
  {
   "typ": "rekvisita",
+  "name": "tulpan-lila",
+  "thumb": "assets/rekvisita/tulpan-lila.png",
+  "src": "../assets/rekvisita/tulpan-lila/cut/tulpan-lila.png"
+ },
+ {
+  "typ": "rekvisita",
   "name": "tumvantar-rosa",
   "thumb": "assets/rekvisita/tumvantar-rosa.png",
   "src": "../assets/rekvisita/tumvantar-rosa/tumvantar-rosa.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "tunnel",
+  "thumb": "assets/rekvisita/tunnel.png",
+  "src": "../assets/rekvisita/tunnel/cut/tunnel.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "tunnelkulle",
+  "thumb": "assets/rekvisita/tunnelkulle.png",
+  "src": "../assets/rekvisita/tunnelkulle/cut/tunnel-bak-bold.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "tupp",
+  "thumb": "assets/rekvisita/tupp.png",
+  "src": "../assets/rekvisita/tupp/cut/tupp.png"
  },
  {
   "typ": "rekvisita",
@@ -1531,9 +2503,21 @@
  },
  {
   "typ": "rekvisita",
+  "name": "ugn",
+  "thumb": "assets/rekvisita/ugn.png",
+  "src": "../assets/rekvisita/ugn/ugn.jpeg"
+ },
+ {
+  "typ": "rekvisita",
   "name": "ullsack",
   "thumb": "assets/rekvisita/ullsack.png",
   "src": "../assets/rekvisita/ullsack/cut/ullsack.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "utter",
+  "thumb": "assets/rekvisita/utter.png",
+  "src": "../assets/rekvisita/utter/utter.jpeg"
  },
  {
   "typ": "rekvisita",
@@ -1558,6 +2542,54 @@
   "name": "vattenkanna",
   "thumb": "assets/rekvisita/vattenkanna.png",
   "src": "../assets/rekvisita/vattenkanna/cut/vattenkanna.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "vattenmelon",
+  "thumb": "assets/rekvisita/vattenmelon.png",
+  "src": "../assets/rekvisita/vattenmelon/vattenmelon.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "vaxkrita",
+  "thumb": "assets/rekvisita/vaxkrita.png",
+  "src": "../assets/rekvisita/vaxkrita/cut/vaxkrita.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "wallaby",
+  "thumb": "assets/rekvisita/wallaby.png",
+  "src": "../assets/rekvisita/wallaby/wallaby.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "wok",
+  "thumb": "assets/rekvisita/wok.png",
+  "src": "../assets/rekvisita/wok/wok.jpeg"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "yllemossa",
+  "thumb": "assets/rekvisita/yllemossa.png",
+  "src": "../assets/rekvisita/yllemossa/cut/yllemossa.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "yllevante",
+  "thumb": "assets/rekvisita/yllevante.png",
+  "src": "../assets/rekvisita/yllevante/cut/yllevante-1.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "zeppelinare",
+  "thumb": "assets/rekvisita/zeppelinare.png",
+  "src": "../assets/rekvisita/zeppelinare/cut/zeppelinare.png"
+ },
+ {
+  "typ": "rekvisita",
+  "name": "zucchini",
+  "thumb": "assets/rekvisita/zucchini.png",
+  "src": "../assets/rekvisita/zucchini/cut/zucchini.png"
  },
  {
   "typ": "bakgrunder",
@@ -1606,6 +2638,12 @@
   "name": "bjorkdungen",
   "thumb": "assets/bakgrunder/bjorkdungen.jpg",
   "src": "../assets/bakgrunder/bjorkdungen/bjorkdungen.jpeg"
+ },
+ {
+  "typ": "bakgrunder",
+  "name": "blomman-inuti",
+  "thumb": "assets/bakgrunder/blomman-inuti.jpg",
+  "src": "../assets/bakgrunder/blomman-inuti/blomman-inuti.jpg"
  },
  {
   "typ": "bakgrunder",
@@ -1711,6 +2749,12 @@
  },
  {
   "typ": "bakgrunder",
+  "name": "himlen-lila",
+  "thumb": "assets/bakgrunder/himlen-lila.jpg",
+  "src": "../assets/bakgrunder/himlen-lila/himlen-lila.jpg"
+ },
+ {
+  "typ": "bakgrunder",
   "name": "himlen-saker",
   "thumb": "assets/bakgrunder/himlen-saker.jpg",
   "src": "../assets/bakgrunder/himlen-saker/moln-langt.png"
@@ -1774,6 +2818,12 @@
   "name": "koket",
   "thumb": "assets/bakgrunder/koket.jpg",
   "src": "../assets/bakgrunder/koket/koket-v1.jpeg"
+ },
+ {
+  "typ": "bakgrunder",
+  "name": "landskap-087",
+  "thumb": "assets/bakgrunder/landskap-087.jpg",
+  "src": "../assets/bakgrunder/landskap-087/cut/berg-hel.png"
  },
  {
   "typ": "bakgrunder",
@@ -1855,6 +2905,12 @@
  },
  {
   "typ": "bakgrunder",
+  "name": "ralsen",
+  "thumb": "assets/bakgrunder/ralsen.jpg",
+  "src": "../assets/bakgrunder/ralsen/ralsen.jpg"
+ },
+ {
+  "typ": "bakgrunder",
   "name": "roda-sovrummet",
   "thumb": "assets/bakgrunder/roda-sovrummet.jpg",
   "src": "../assets/bakgrunder/roda-sovrummet/roda-sovrummet-v1.jpeg"
@@ -1927,9 +2983,21 @@
  },
  {
   "typ": "bakgrunder",
+  "name": "stjarnhimlen",
+  "thumb": "assets/bakgrunder/stjarnhimlen.jpg",
+  "src": "../assets/bakgrunder/stjarnhimlen/stjarnhimlen.jpg"
+ },
+ {
+  "typ": "bakgrunder",
+  "name": "stjarnhimlen-saker",
+  "thumb": "assets/bakgrunder/stjarnhimlen-saker.jpg",
+  "src": "../assets/bakgrunder/stjarnhimlen-saker/mane.png"
+ },
+ {
+  "typ": "bakgrunder",
   "name": "stranden",
   "thumb": "assets/bakgrunder/stranden.jpg",
-  "src": "../assets/bakgrunder/stranden/stranden-v2.png"
+  "src": "../assets/bakgrunder/stranden/stranden-v2-utan-vagor.png"
  },
  {
   "typ": "bakgrunder",

@@ -1,0 +1,306 @@
+[
+ {
+  "name": "fframes / sten",
+  "src": "avsnitt/101-var-ar-mamma/fframes/modeller/sten.glb"
+ },
+ {
+  "name": "fframes / trad",
+  "src": "avsnitt/101-var-ar-mamma/fframes/modeller/trad.glb"
+ },
+ {
+  "name": "utkast-5 / buske-v1",
+  "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/buske-v1.glb"
+ },
+ {
+  "name": "utkast-5 / buske-v2",
+  "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/buske-v2.glb"
+ },
+ {
+  "name": "utkast-5 / buske",
+  "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/buske.glb"
+ },
+ {
+  "name": "utkast-5 / ormbunke-liten",
+  "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/ormbunke-liten.glb"
+ },
+ {
+  "name": "utkast-5 / ormbunke-mellan",
+  "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/ormbunke-mellan.glb"
+ },
+ {
+  "name": "utkast-5 / ormbunke-stor",
+  "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/ormbunke-stor.glb"
+ },
+ {
+  "name": "utkast-5 / sten",
+  "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/sten.glb"
+ },
+ {
+  "name": "utkast-5 / trad",
+  "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/trad.glb"
+ },
+ {
+  "name": "da1-dino / dino-rigg",
+  "src": "produktion/meshy-prov/da1-dino/dino-rigg.glb"
+ },
+ {
+  "name": "da1-dino / dino-utan-ansikte",
+  "src": "produktion/meshy-prov/da1-dino/dino-utan-ansikte.glb"
+ },
+ {
+  "name": "da1-dino / dino",
+  "src": "produktion/meshy-prov/da1-dino/dino.glb"
+ },
+ {
+  "name": "da1-dino / dino2-rigg",
+  "src": "produktion/meshy-prov/da1-dino/dino2-rigg.glb"
+ },
+ {
+  "name": "da1-dino / dino3-rigg",
+  "src": "produktion/meshy-prov/da1-dino/dino3-rigg.glb"
+ },
+ {
+  "name": "da1-dino / dino5-rigg",
+  "src": "produktion/meshy-prov/da1-dino/dino5-rigg.glb"
+ },
+ {
+  "name": "da1-dino / dog-walk",
+  "src": "produktion/meshy-prov/da1-dino/meshy-gang/dog-walk.glb"
+ },
+ {
+  "name": "da1-dino / dino4-rigg",
+  "src": "produktion/meshy-prov/da1-dino/prov-rigg/dino4-rigg.glb"
+ },
+ {
+  "name": "da1-dino / dino5-rigg",
+  "src": "produktion/meshy-prov/da1-dino/prov-rigg/dino5-rigg.glb"
+ },
+ {
+  "name": "da1-dino / dino6-rigg",
+  "src": "produktion/meshy-prov/da1-dino/prov-rigg/dino6-rigg.glb"
+ },
+ {
+  "name": "da1-flygodla / flygodla",
+  "src": "produktion/meshy-prov/da1-flygodla/flygodla.glb"
+ },
+ {
+  "name": "da1-langhals / langhals-cow-walk",
+  "src": "produktion/meshy-prov/da1-langhals/langhals-cow-walk.glb"
+ },
+ {
+  "name": "da1-langhals / langhals-rigg",
+  "src": "produktion/meshy-prov/da1-langhals/langhals-rigg.glb"
+ },
+ {
+  "name": "da1-langhals / langhals",
+  "src": "produktion/meshy-prov/da1-langhals/langhals.glb"
+ },
+ {
+  "name": "da1-langhals / langhals3-rigg",
+  "src": "produktion/meshy-prov/da1-langhals/langhals3-rigg.glb"
+ },
+ {
+  "name": "da1-langhals / langhals4-rigg",
+  "src": "produktion/meshy-prov/da1-langhals/langhals4-rigg.glb"
+ },
+ {
+  "name": "da1-mamma / mamma-dog-walk",
+  "src": "produktion/meshy-prov/da1-mamma/mamma-dog-walk.glb"
+ },
+ {
+  "name": "da1-mamma / mamma-lila-rigg",
+  "src": "produktion/meshy-prov/da1-mamma/mamma-lila-rigg.glb"
+ },
+ {
+  "name": "da1-mamma / mamma-rigg",
+  "src": "produktion/meshy-prov/da1-mamma/mamma-rigg.glb"
+ },
+ {
+  "name": "da1-mamma / mamma",
+  "src": "produktion/meshy-prov/da1-mamma/mamma.glb"
+ },
+ {
+  "name": "da1-mamma / mamma3-lila-rigg",
+  "src": "produktion/meshy-prov/da1-mamma/mamma3-lila-rigg.glb"
+ },
+ {
+  "name": "da1-mamma / mamma3-rigg",
+  "src": "produktion/meshy-prov/da1-mamma/mamma3-rigg.glb"
+ },
+ {
+  "name": "da1-skoldpadda / skoldpadda",
+  "src": "produktion/meshy-prov/da1-skoldpadda/skoldpadda.glb"
+ },
+ {
+  "name": "da1-skoldpadda / skoldpadda4-rigg",
+  "src": "produktion/meshy-prov/da1-skoldpadda/skoldpadda4-rigg.glb"
+ },
+ {
+  "name": "da1-stegosaurus / stegosaurus-cat-walk",
+  "src": "produktion/meshy-prov/da1-stegosaurus/stegosaurus-cat-walk.glb"
+ },
+ {
+  "name": "da1-stegosaurus / stegosaurus-rigg",
+  "src": "produktion/meshy-prov/da1-stegosaurus/stegosaurus-rigg.glb"
+ },
+ {
+  "name": "da1-stegosaurus / stegosaurus",
+  "src": "produktion/meshy-prov/da1-stegosaurus/stegosaurus.glb"
+ },
+ {
+  "name": "da1-stegosaurus / stegosaurus3-rigg",
+  "src": "produktion/meshy-prov/da1-stegosaurus/stegosaurus3-rigg.glb"
+ },
+ {
+  "name": "da1-stegosaurus / stegosaurus4-rigg",
+  "src": "produktion/meshy-prov/da1-stegosaurus/stegosaurus4-rigg.glb"
+ },
+ {
+  "name": "da1-syskon-bla / syskon-bla-fawn-jump",
+  "src": "produktion/meshy-prov/da1-syskon-bla/syskon-bla-fawn-jump.glb"
+ },
+ {
+  "name": "da1-syskon-bla / syskon-bla-rigg",
+  "src": "produktion/meshy-prov/da1-syskon-bla/syskon-bla-rigg.glb"
+ },
+ {
+  "name": "da1-syskon-bla / syskon-bla-smartrigg",
+  "src": "produktion/meshy-prov/da1-syskon-bla/syskon-bla-smartrigg.glb"
+ },
+ {
+  "name": "da1-syskon-bla / syskon-bla",
+  "src": "produktion/meshy-prov/da1-syskon-bla/syskon-bla.glb"
+ },
+ {
+  "name": "da1-syskon-bla / syskon-bla3-rigg",
+  "src": "produktion/meshy-prov/da1-syskon-bla/syskon-bla3-rigg.glb"
+ },
+ {
+  "name": "da1-syskon-gul / syskon-gul-cat-act-cute",
+  "src": "produktion/meshy-prov/da1-syskon-gul/syskon-gul-cat-act-cute.glb"
+ },
+ {
+  "name": "da1-syskon-gul / syskon-gul-dog-walk",
+  "src": "produktion/meshy-prov/da1-syskon-gul/syskon-gul-dog-walk.glb"
+ },
+ {
+  "name": "da1-syskon-gul / syskon-gul-rabbit-hop",
+  "src": "produktion/meshy-prov/da1-syskon-gul/syskon-gul-rabbit-hop.glb"
+ },
+ {
+  "name": "da1-syskon-gul / syskon-gul-rigg",
+  "src": "produktion/meshy-prov/da1-syskon-gul/syskon-gul-rigg.glb"
+ },
+ {
+  "name": "da1-syskon-gul / syskon-gul",
+  "src": "produktion/meshy-prov/da1-syskon-gul/syskon-gul.glb"
+ },
+ {
+  "name": "da1-syskon-gul / syskon-gul3-rigg",
+  "src": "produktion/meshy-prov/da1-syskon-gul/syskon-gul3-rigg.glb"
+ },
+ {
+  "name": "da1-triceratops / triceratops-cat-walk",
+  "src": "produktion/meshy-prov/da1-triceratops/triceratops-cat-walk.glb"
+ },
+ {
+  "name": "da1-triceratops / triceratops-cow-walk",
+  "src": "produktion/meshy-prov/da1-triceratops/triceratops-cow-walk.glb"
+ },
+ {
+  "name": "da1-triceratops / triceratops-dog-walk",
+  "src": "produktion/meshy-prov/da1-triceratops/triceratops-dog-walk.glb"
+ },
+ {
+  "name": "da1-triceratops / triceratops-horse-walk",
+  "src": "produktion/meshy-prov/da1-triceratops/triceratops-horse-walk.glb"
+ },
+ {
+  "name": "da1-triceratops / triceratops-rigg",
+  "src": "produktion/meshy-prov/da1-triceratops/triceratops-rigg.glb"
+ },
+ {
+  "name": "da1-triceratops / triceratops-turtle-walk",
+  "src": "produktion/meshy-prov/da1-triceratops/triceratops-turtle-walk.glb"
+ },
+ {
+  "name": "da1-triceratops / triceratops",
+  "src": "produktion/meshy-prov/da1-triceratops/triceratops.glb"
+ },
+ {
+  "name": "da1-triceratops / triceratops3-rigg",
+  "src": "produktion/meshy-prov/da1-triceratops/triceratops3-rigg.glb"
+ },
+ {
+  "name": "da1-agg / agg",
+  "src": "produktion/sculta/da1-agg/agg.glb"
+ },
+ {
+  "name": "da1-barrtrad / barrtrad",
+  "src": "produktion/sculta/da1-barrtrad/barrtrad.glb"
+ },
+ {
+  "name": "da1-floden / floden",
+  "src": "produktion/sculta/da1-floden/floden.glb"
+ },
+ {
+  "name": "da1-ginkgo / ginkgo",
+  "src": "produktion/sculta/da1-ginkgo/ginkgo.glb"
+ },
+ {
+  "name": "da1-kottepalm / kottepalm",
+  "src": "produktion/sculta/da1-kottepalm/kottepalm.glb"
+ },
+ {
+  "name": "da1-sten / sten",
+  "src": "produktion/sculta/da1-sten/sten.glb"
+ },
+ {
+  "name": "da1-trad / trad",
+  "src": "produktion/sculta/da1-trad/trad.glb"
+ },
+ {
+  "name": "da1-trollslanda / trollslanda",
+  "src": "produktion/sculta/da1-trollslanda/trollslanda.glb"
+ },
+ {
+  "name": "da4-dino / dino",
+  "src": "produktion/sculta/da4-dino/dino.glb"
+ },
+ {
+  "name": "fordon-tra / gravskopa",
+  "src": "produktion/sculta/fordon-tra/gravskopa.glb"
+ },
+ {
+  "name": "fordon-tra / lastbil",
+  "src": "produktion/sculta/fordon-tra/lastbil.glb"
+ },
+ {
+  "name": "fordon-tra / traktor",
+  "src": "produktion/sculta/fordon-tra/traktor.glb"
+ },
+ {
+  "name": "fruktskal / fruktskal",
+  "src": "produktion/sculta/fruktskal/fruktskal.glb"
+ },
+ {
+  "name": "hink / hink",
+  "src": "produktion/sculta/hink/hink.glb"
+ },
+ {
+  "name": "klockstolpe / klockstolpe",
+  "src": "produktion/sculta/klockstolpe/klockstolpe.glb"
+ },
+ {
+  "name": "lammet / lammet",
+  "src": "produktion/sculta/lammet/lammet.glb"
+ },
+ {
+  "name": "leopard / leopard",
+  "src": "produktion/sculta/leopard/leopard.glb"
+ },
+ {
+  "name": "morot / morot",
+  "src": "produktion/sculta/morot/morot.glb"
+ }
+]

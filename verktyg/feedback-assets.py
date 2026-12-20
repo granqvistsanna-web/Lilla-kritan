@@ -55,3 +55,10 @@ for typ in ("karaktarer", "rekvisita", "bakgrunder"):
 
 (ROOT / "feedback" / "assets.json").write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n")
 print(len(items), "assets")
+
+# 3D-modeller till Scenbyggaren (feedback/scen.html): alla GLB i git utom kasserade, läses från GitHub
+glb = subprocess.run(["git", "ls-files", "*.glb"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+glb = [p for p in glb if not any(d in p for d in ("aldre/", "gamla", "node_modules"))]
+(ROOT / "feedback" / "modeller.json").write_text(json.dumps(
+    [{"name": next(d for d in reversed(p.split("/")[:-1]) if d not in ("modeller", "prov-rigg", "meshy-gang")) + " / " + p.rsplit("/", 1)[-1][:-4], "src": p} for p in glb], ensure_ascii=False, indent=1) + "\n")
+print(len(glb), "3D-modeller")
