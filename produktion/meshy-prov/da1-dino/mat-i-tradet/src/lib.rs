@@ -6,6 +6,8 @@
 //! Modellen är Meshys fyrbenta rigg (../dino2-rigg.glb): benen har ingen vila-rotation, så X nickar och svingar benen,
 //! Y vrider och dinon går mot +Z (åt höger i bild). Stenen är 3D (samma toon och kontur, så att fötterna står PÅ den);
 //! trädet, grenen och frukten är 2D, projicerade ur 3D-punkter. Kritan ritar med 102:s port av kritan-ritar.js.
+//! v2 (Sanna 20/12): ny plats och nytt träd, samma manus. Bakgrunden är en platta ur 101:s värld Dis och motljus
+//! (`varld.mjs` → media/varld.jpg) och trädet en hög palm i samma stil (bladen når mammans mun, frukten hänger i ett blad).
 use fframes::three_d::*;
 fframes::include_media_dir!(pub struct Bilder, "media");
 use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video};
@@ -122,6 +124,8 @@ const Z1: f64 = P - 0.58;
 const RES: f64 = 0.56;
 /// trädets stam (bakom dinon)
 const TRAD: [f32; 2] = [1.0, (P + 1.2) as f32];
+/// palmens krona (m över marken): bladen når mammans mun (2,2 m) och hennes höga nafs (3,1 m)
+const PALM_H: f32 = 3.35;
 /// stenens form: superellips (plattare topp, brantare sidor), halvaxlar x och z; höjden räknas ur fötterna
 const STEN_RX: f32 = 0.5;
 const STEN_RZ: f32 = 0.42;
@@ -1134,7 +1138,9 @@ impl Ansikte {
 }
 
 impl Dino {
-    /// trädet bakom dinon (2D i bild, stammens fot projicerad ur 3D): stam, krona, grenen ut mot frukten
+    /// palmen bakom dinon (Mat i trädet v2, Sanna 20/12: en hög DA-1-palm i 101:s Dis och motljus): lång lätt böjd stam med ringar,
+    /// breda platta blad som bakgrundens palmer (varld.js palmbild), solen uppe till vänster. Allt 2D, projicerat ur 3D-punkter.
+    /// Mamman nappar i två bladspetsar (en låg, en hög) och frukten hänger i spetsen på ett hängande blad åt vänster
     fn tradet<'a>(&self, cam: &Camera, t: f64) -> (Svgr<'a>, Svgr<'a>, Svgr<'a>) {
         let bas = vec3(TRAD[0], 0., TRAD[1]);
         let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
@@ -1142,129 +1148,88 @@ impl Dino {
         let k = cam.pixel_size(bas, 1., HEIGHT as f32) as f64;
         let s = |u: f64, v: f64| [b[0] + k * u, b[1] - k * v];
         let pt = |p: [f64; 2]| format!("{:.1},{:.1}", p[0], p[1]);
-        let stam = format!("M{} C{} {} {} L{} C{} {} {} Z", pt(s(-0.2, -0.02)), pt(s(-0.13, 0.7)), pt(s(-0.08, 1.6)), pt(s(-0.12, 2.35)),
-            pt(s(0.12, 2.35)), pt(s(0.1, 1.6)), pt(s(0.15, 0.7)), pt(s(0.21, -0.02)));
-        let rot = format!("M{} Q{} {} Q{} {} Z", pt(s(-0.2, -0.02)), pt(s(-0.32, -0.06)), pt(s(-0.36, -0.04)), pt(s(0.0, 0.08)), pt(s(0.36, -0.04)));
-        // kronan i ängens stil: platta lövklungor med bucklig kant i tre av ängens teal-toner (mörkast nederst), ingen glans;
-        // en mjuk mörkare teal-kant runt hela kronan (klungorna ritas först breda i kantfärgen, sedan fyllda ovanpå), kornet som ängen
-        let klot = [(-0.75, 2.45, 0.62, 0), (0.7, 2.5, 0.6, 0), (-0.25, 2.3, 0.55, 0), (0.25, 2.35, 0.55, 0), (-0.5, 3.0, 0.68, 1), (0.45, 3.05, 0.7, 1), (0.0, 3.45, 0.72, 2)];
-        let klunga = |u: f64, v: f64, r: f64, fro: usize| {
-            let n = 9;
-            let c = s(u, v);
-            let mut d = String::new();
-            for i in 0..=n {
-                let a = TAU * i as f64 / n as f64 + 0.4 * fro as f64;
-                let rr = r * k * (0.9 + 0.04 * ((fro * 7 + i * 3) % 5) as f64 / 4.);
-                let p = [c[0] + rr * a.cos(), c[1] + rr * a.sin()];
-                if i == 0 { d += &format!("M{}", pt(p)); } else {
-                    let am = a - 0.5 * TAU / n as f64;
-                    let q = [c[0] + 1.16 * rr * am.cos(), c[1] + 1.16 * rr * am.sin()];
-                    d += &format!(" Q{} {}", pt(q), pt(p));
-                }
-            }
-            d + " Z"
+        // kronans mitt; stammen böjer sig lätt åt vänster och tillbaka
+        let krona = vec3(TRAD[0], PALM_H, TRAD[1] + 0.05);
+        let c = pr(krona);
+        let stam_pt = |v: f64| { let u = v / PALM_H as f64; [b[0] + (c[0] - b[0]) * u * u - 0.16 * k * (PI * u).sin(), b[1] + (c[1] - b[1]) * u] };
+        let bredd = |v: f64| k * (0.115 - 0.045 * v / PALM_H as f64);
+        let n = 12;
+        let (mut va, mut ho, mut skugg) = (vec![], vec![], vec![]);
+        for i in 0..=n {
+            let v = PALM_H as f64 * i as f64 / n as f64;
+            let p = stam_pt(v);
+            va.push([p[0] - bredd(v), p[1]]); ho.push([p[0] + bredd(v), p[1]]); skugg.push([p[0] + 0.15 * bredd(v), p[1]]);
+        }
+        let yta = |a: &[[f64; 2]], h: &[[f64; 2]]| { let mut d = format!("M{}", pt(a[0])); for p in a.iter().skip(1) { d += &format!(" L{}", pt(*p)); } for p in h.iter().rev() { d += &format!(" L{}", pt(*p)); } d + " Z" };
+        let stam = yta(&va, &ho);
+        let stam_h = yta(&skugg, &ho);
+        let rot = format!("M{} Q{} {} Q{} {} Z", pt(s(-0.17, -0.02)), pt(s(-0.28, -0.06)), pt(s(-0.32, -0.04)), pt(s(0.0, 0.07)), pt(s(0.32, -0.04)));
+        // ringarna på stammen: korta mörka bågar
+        let ringar: Vec<Svgr<'a>> = (1..12).map(|i| {
+            let v = PALM_H as f64 * (i as f64 + 0.3) / 12.5;
+            let (p, w) = (stam_pt(v), bredd(v));
+            let d = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", p[0] - 0.85 * w, p[1] - 0.1 * w, p[0], p[1] + 0.3 * w, p[0] + 0.9 * w, p[1] - 0.1 * w);
+            fframes::svgr!(<path d={d} fill="none" stroke="#6F5D4C" stroke-width={0.012 * k} stroke-linecap="round" opacity="0.55" />)
+        }).collect();
+
+        // ett blad: från kronan till spetsen, en båge uppåt (som palmbild), översidan smalare än undersidan; mittnerven mörkare
+        let kp = cam.pixel_size(krona, 1., HEIGHT as f32) as f64;
+        let blad = |e: [f64; 2], fill: &'static str, nerv: &'static str| -> Svgr<'a> {
+            let (dx, dy) = (e[0] - c[0], e[1] - c[1]);
+            let l = (dx * dx + dy * dy).sqrt().max(1.);
+            let bule = 0.16 * l + 0.1 * dx.abs();
+            let m = [c[0] + 0.5 * dx, c[1] + 0.5 * dy - bule];
+            let mut nx = -dy / l; let mut ny = dx / l;
+            if ny > 0. { nx = -nx; ny = -ny; }   // normalen uppåt
+            let w = 0.22 * l.min(1.25 * kp);
+            let d = format!("M{} Q{:.1},{:.1} {} Q{:.1},{:.1} {} Z", pt(c), m[0] + nx * w, m[1] + ny * w, pt(e), m[0] - 1.3 * nx * w, m[1] - 1.3 * ny * w, pt(c));
+            let nv = format!("M{} Q{:.1},{:.1} {}", pt(c), m[0] + 0.1 * nx * w, m[1] + 0.1 * ny * w, pt(e));
+            fframes::svgr!(<g><path d={d} fill={fill} /><path d={nv} fill="none" stroke={nerv} stroke-width={0.014 * kp} stroke-linecap="round" opacity="0.6" /></g>)
         };
-        // mamman äter löv högt uppe i kronans kant (ingen kvist, Sanna 19/12): en lövklunga i kronans stil runt hennes mun,
-        // som rycker till när hon nappar och fjädrar tillbaka. Den ritas med kronan, bakom henne
+        let ut = |dz: f32, dy: f32| pr(krona + vec3(0., dy, dz));
+        // mamman nappar i bladspetsarna, som rycker till och fjädrar tillbaka (spetsen göms bakom hennes nos)
         let lu = ((tv() + 1.3) / MAMMA_NAPP).fract();
         let ryck = if lu > 0.18 { let s = (lu - 0.18) * MAMMA_NAPP; -0.03 * (TAU * 1.4 * s).cos() * (-2.2 * s).exp() } else { 0. };
-        let lov = self.mamma.lov;
-        let kl = cam.pixel_size(lov, 1., HEIGHT as f32) as f64;
-        let skal = |c: [f64; 2], r: f64, fro: usize| {
-            let n = 8;
-            let mut d = String::new();
-            for i in 0..=n {
-                let a = TAU * i as f64 / n as f64 + 0.5 * fro as f64;
-                let p = [c[0] + r * a.cos(), c[1] + r * a.sin()];
-                if i == 0 { d += &format!("M{}", pt(p)); } else {
-                    let am = a - 0.5 * TAU / n as f64;
-                    d += &format!(" Q{} {}", pt([c[0] + 1.16 * r * am.cos(), c[1] + 1.16 * r * am.sin()]), pt(p));
-                }
-            }
-            d + " Z"
-        };
-        // två klungor: en som binder ihop med kronan (in mot stammen) och en runt munnen som rycker
-        // de högsta löven som hon når i stor och liten (rycker till när hon nappar där)
         let hs = tv() - (MAMMA_HOG + 1.6);
         let hryck = if hs > 0. { -0.03 * (TAU * 1.4 * hs).cos() * (-2.2 * hs).exp() } else { 0. };
-        let lh = self.mamma.lov_hog;
-        let klungor = [(lov + vec3(0.12, 0.22, -0.25), 0.36, 0, "#3F917A"), (lov + vec3(0.04, 0.02 + ryck as f32, -0.02), 0.24, 3, "#3F917A"),
-            (lh + vec3(0.12, 0.18, -0.3), 0.36, 5, "#55A58B"), (lh + vec3(0.04, 0.02 + hryck as f32, -0.02), 0.24, 1, "#55A58B")];
-        let mut kant: Vec<Svgr<'a>> = klot.iter().enumerate().map(|(i, &(u, v, r, _))| fframes::svgr!(<path d={klunga(u, v, r, i)} fill="#22604F" stroke="#22604F" stroke-width={0.09 * k} stroke-linejoin="round" />)).collect();
-        // klungornas kant hör till kronans gemensamma kant, så att bara ytterkonturen blir mörk
-        for &(p, r, f, _) in &klungor { kant.push(fframes::svgr!(<path d={skal(pr(p), r * kl, f)} fill="#22604F" stroke="#22604F" stroke-width={0.09 * k} stroke-linejoin="round" />)); }
-        let mut krona: Vec<Svgr<'a>> = vec![fframes::svgr!(<g filter="url(#kantmjuk)" opacity="0.85">{kant}</g>)];
-        for (i, &(u, v, r, lager)) in klot.iter().enumerate() {
-            let fill = ["#2D7A66", "#3F917A", "#55A58B"][lager];
-            krona.push(fframes::svgr!(<path d={klunga(u, v, r, i)} fill={fill} />));
-            // solljus uppe till vänster på varje klunga: en mindre, ljusare klunga, mjukt tonad in (Sanna 20/12: vackrare)
-            let ljus = ["#3B8A73", "#4FA088", "#6DB89C"][lager];
-            krona.push(fframes::svgr!(<path d={klunga(u - 0.2 * r, v + 0.2 * r, 0.55 * r, i + 3)} fill={ljus} filter="url(#kantmjuk)" opacity="0.8" />));
-        }
-        for &(p, r, f, fill) in &klungor { krona.push(fframes::svgr!(<path d={skal(pr(p), r * kl, f)} fill={fill} />)); }
-        let blad: Vec<Svgr<'a>> = vec![];
-        // stammen platt med en mörkare högersida (solen uppe till vänster)
-        let stam_h = format!("M{} C{} {} {} L{} C{} {} {} Z", pt(s(0.03, -0.02)), pt(s(0.02, 0.7)), pt(s(0.02, 1.6)), pt(s(0.0, 2.35)),
-            pt(s(0.12, 2.35)), pt(s(0.1, 1.6)), pt(s(0.15, 0.7)), pt(s(0.21, -0.02)));
-        // grenen till frukten: växer ut ur kronans nederkant, går ut åt vänster och böjer ner mot frukten, smalnar av;
-        // den ritas före kronan så att den kommer ut under kronans kant. När frukten släpper fjädrar den upp
+        let lag_spets = pr(self.mamma.lov + vec3(0., ryck as f32 - 0.02, 0.1));
+        let hog_spets = pr(self.mamma.lov_hog + vec3(0., hryck as f32 - 0.02, 0.1));
+        // svaj i vinden (verklig tid), mjukt
+        let sv = |i: f32| 0.025 * (TAU as f32 * tv() as f32 / 4.3 + 1.7 * i).sin();
+        let bak: Vec<Svgr<'a>> = vec![
+            blad(ut(-1.05, -0.5 + sv(0.)), "#267E68", "#1C6152"), blad(ut(0.35, 0.62 + sv(1.)), "#267E68", "#1C6152"),
+            blad(ut(-0.45, 0.6 + sv(2.)), "#2F8C74", "#1F6F62"), blad(hog_spets, "#2F8C74", "#1F6F62"),
+            blad(ut(1.1, -0.55 + sv(3.)), "#2F8C74", "#1F6F62"),
+        ];
+        let fram: Vec<Svgr<'a>> = vec![
+            blad(ut(-0.85, 0.3 + sv(4.)), "#3E9B80", "#267E68"), blad(lag_spets, "#3E9B80", "#267E68"),
+            blad(ut(0.05, 0.5 + sv(5.)), "#52A98C", "#2F8C74"),
+        ];
+        // kronans fäste: en liten mörk knopp där bladen möts
+        let knopp = format!("M{:.1},{:.1} a{r:.1},{r:.1} 0 1 0 0.1,0 Z", c[0], c[1] - 0.07 * kp, r = 0.08 * kp);
+        let trad = fframes::svgr!(<g filter="url(#korn)">
+            <path d={rot} fill="#8A7562" />
+            <path d={stam} fill="#A08A72" />
+            <path d={stam_h} fill="#85705D" />
+            {ringar}
+            {bak}
+            <path d={knopp} fill="#5E4E40" />
+            {fram}
+        </g>);
+
+        // bladet med frukten: hänger ner åt vänster, frukten i ett skaft från spetsen. När frukten släpper fjädrar det upp
         let tips = self.frukt + frukt_svaj(t) + vec3(0.0, FRUKT_R as f32 + 0.14, 0.03);
         let snapp = t - (BETT.0 + 0.04);
         let fjader = if snapp > 0. { 0.05 * (TAU * 1.3 * snapp).sin() * (-2.4 * snapp).exp() } else { -0.012 * mjuk((t - BETT.0 + 0.3) / 0.3) };
-        let tips = tips + vec3(0., fjader as f32, 0.);
-        let (g0, g1) = (pr(vec3(TRAD[0], 2.05, TRAD[1] - 0.4)), pr(tips));
+        let g1 = pr(tips + vec3(0., fjader as f32, 0.));
         let kg = cam.pixel_size(tips, 1., HEIGHT as f32) as f64;
-        let ktrl = [g0[0] + (g1[0] - g0[0]) * 0.6, g0[1] + (g1[1] - g0[1]) * 0.15];
-        let (mut sida_a, mut sida_b) = (vec![], vec![]);
-        for i in 0..=14 {
-            let s = i as f64 / 14.;
-            let b = |a: usize| (1. - s) * (1. - s) * g0[a] + 2. * (1. - s) * s * ktrl[a] + s * s * g1[a];
-            let d = |a: usize| 2. * (1. - s) * (ktrl[a] - g0[a]) + 2. * s * (g1[a] - ktrl[a]);
-            let (dx, dy) = (d(0), d(1));
-            let l = (dx * dx + dy * dy).sqrt().max(1e-6);
-            let w = kg * (0.06 - 0.042 * s) / 2.;
-            sida_a.push([b(0) - dy / l * w, b(1) + dx / l * w]);
-            sida_b.push([b(0) + dy / l * w, b(1) - dx / l * w]);
-        }
-        let mut grenv = format!("M{}", pt(sida_a[0]));
-        for p in sida_a.iter().skip(1) { grenv += &format!(" L{}", pt(*p)); }
-        for p in sida_b.iter().rev() { grenv += &format!(" L{}", pt(*p)); }
-        grenv += " Z";
-        let trad = fframes::svgr!(<g filter="url(#korn)">
-            <path d={rot} fill="#9E7758" />
-            <path d={stam} fill="#B28C6B" />
-            <path d={stam_h} fill="#93705A" />
-            {krona}
-        </g>);
-        // mammans kvist ritas framför henne (hon står framför trädet)
-        let blad = if blad.is_empty() { Svgr::empty() } else { fframes::svgr!(<g filter="url(#korn)">{blad}</g>) };
-
-        // några spetsiga blad i kronans toner vid grenens spets, och skaftet som frukten hänger i tills den slits loss
-        // grenen ovanpå kronan; roten göms under en lövklump i kronans kant, så att grenen växer ut ur lövverket
-        let mut gr: Vec<Svgr<'a>> = vec![fframes::svgr!(<path d={grenv} fill="#93705A" />)];
-        for (vr, la, fill) in [(-170., 0.2, "#2D7A66"), (-60., 0.19, "#2D7A66"), (-115., 0.22, "#3F917A"), (160., 0.17, "#3F917A"), (20., 0.16, "#2D7A66"), (-90., 0.15, "#55A58B")] {
-            let (a, l): (f64, f64) = ((vr as f64).to_radians(), la * kg);
-            let c0 = [g0[0] - 0.02 * kg, g0[1] - 0.02 * kg];
-            let spets = [c0[0] + l * a.cos(), c0[1] + l * a.sin()];
-            let (nx, ny) = (-a.sin() * l * 0.38, a.cos() * l * 0.38);
-            let m = [c0[0] + l * 0.5 * a.cos(), c0[1] + l * 0.5 * a.sin()];
-            let d = format!("M{} Q{:.1},{:.1} {} Q{:.1},{:.1} {} Z", pt(c0), m[0] + nx, m[1] + ny, pt(spets), m[0] - nx, m[1] - ny, pt(c0));
-            gr.push(fframes::svgr!(<path d={d} fill={fill} />));
-        }
+        let mut gr: Vec<Svgr<'a>> = vec![blad(g1, "#3E9B80", "#267E68")];
         if t < BETT.0 + 0.04 {
             let f = pr(self.frukt + frukt_svaj(t) + vec3(0., FRUKT_R as f32 * 0.85, 0.));
             let d = format!("M{} Q{:.1},{:.1} {}", pt(g1), g1[0] - 0.01 * kg, (g1[1] + f[1]) / 2., pt(f));
             gr.push(fframes::svgr!(<path d={d} fill="none" stroke="#6E5240" stroke-width={0.016 * kg} stroke-linecap="round" />));
         }
-        for (vr, la, fill) in [(-150., 0.16, "#2D7A66"), (-35., 0.15, "#3F917A"), (-95., 0.13, "#55A58B"), (200., 0.11, "#3F917A")] {
-            let (a, l): (f64, f64) = ((vr as f64).to_radians(), la * kg);
-            let spets = [g1[0] + l * a.cos(), g1[1] + l * a.sin()];
-            let (nx, ny) = (-a.sin() * l * 0.32, a.cos() * l * 0.32);
-            let m = [g1[0] + l * 0.5 * a.cos(), g1[1] + l * 0.5 * a.sin()];
-            let d = format!("M{} Q{:.1},{:.1} {} Q{:.1},{:.1} {} Z", pt(g1), m[0] + nx, m[1] + ny, pt(spets), m[0] - nx, m[1] - ny, pt(g1));
-            gr.push(fframes::svgr!(<path d={d} fill={fill} />));
-        }
-        (trad, fframes::svgr!(<g filter="url(#korn)">{gr}</g>), blad)
+        (trad, fframes::svgr!(<g filter="url(#korn)">{gr}</g>), Svgr::empty())
     }
 
     /// frukten: rund och röd-orange med ett litet blad; i bettet glider den in i munnen och krymper
@@ -1343,7 +1308,7 @@ impl Video for Dino {
         let mansikte = self.mamma.ans.rita(&mf, &cam, mmin);
         let frukt = self.frukten(&f, &cam, t);
         let (trad, gren, blad) = self.tradet(&cam, t);
-        let Some(ang) = ctx.get_image("ang.jpg") else { return Svgr::empty() };
+        let Some(ang) = ctx.get_image("varld.jpg") else { return Svgr::empty() };
         // den långa helbilden står inte still: hela bilden glider sakta 3,5 % närmare (som en zoom, så inget glider mot ängen);
         // när kameran åker in mot närbilden går zoomen tillbaka
         let zf = 1. + 0.035 * mjuk(t / 20.) * (1. - mjuk((t - 21.) / 3.2));
@@ -1353,13 +1318,13 @@ impl Video for Dino {
         let (bs, bblur) = (1. + 0.32 * u, 2.2 * u);
         // kamerans tippning i slutet: ängen (långt bort) flyttas ner lika mycket som vridningen
         let tipp_px = 540. / (15f64).to_radians().tan() * tipp(tv()).tan();
-        // ängen ligger 9 % större och 110 px åt vänster, så att det vita vattenfallet står bakom stammen och inte vid mammans haka
+        // bakgrundsplattan (101:s Dis och motljus) 12 % större; vattenfallet står mellan palmen och mamman
         // himlen ovanför ängens bild (syns när kameran tittar upp): samma ton som bildens överkant, ljusare uppåt, och några mjuka moln
         let himmel_tr = format!("translate(0 {tipp_px:.1}) translate(960 700) scale({bs}) translate(-960 -700) translate(960 700) scale(1.12) translate(-960 -700)");
         let mtv = tv();
         let moln: Vec<Svgr<'a>> = [(300., -420., 260., 70.), (1250., -620., 340., 80.), (1700., -300., 220., 55.), (700., -880., 300., 70.)].iter().enumerate()
             .map(|(i, &(x, y, rx, ry))| { let x = x + 6. * mtv * (0.6 + 0.2 * i as f64); fframes::svgr!(<g><ellipse cx={x} cy={y} rx={rx} ry={ry} /><ellipse cx={x + 0.4 * rx} cy={y - 0.45 * ry} rx={0.6 * rx} ry={0.8 * ry} /><ellipse cx={x - 0.45 * rx} cy={y - 0.25 * ry} rx={0.5 * rx} ry={0.7 * ry} /></g>) }).collect();
-        let btr = format!("translate(0 {tipp_px:.1}) translate(960 700) scale({bs}) translate(-960 -700) translate(-110 0) translate(960 700) scale(1.12) translate(-960 -700)");
+        let btr = format!("translate(0 {tipp_px:.1}) translate(960 700) scale({bs}) translate(-960 -700) translate(960 700) scale(1.12) translate(-960 -700)");
         let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
         // mammans skugga mitt under fötterna
         let mfot = self.mamma.tar.iter().map(|(id, _)| { let w = mf.world_matrix(*id).w_axis; vec3(w.x, 0., w.z) }).sum::<Vec3>() / self.mamma.tar.len().max(1) as f32;
@@ -1544,8 +1509,8 @@ impl Video for Dino {
                 <mask id="mammaskugg" mask-type="alpha"><image href={mbm.href()} x="0" y="0" width="1920" height="1080" filter="url(#inat)" /></mask>
                 <mask id="dinoskugg" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#inat)" /></mask>
                 {fyllmask}
-                <linearGradient id="himmelton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E1DFCC" /><stop offset="0.25" stop-color="#E1DFCC" stop-opacity="0.85" /><stop offset="1" stop-color="#E1DFCC" stop-opacity="0" /></linearGradient>
-                <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE6EE" /><stop offset="0.75" stop-color="#E9EBDC" /><stop offset="1" stop-color="#E1DFCC" /></linearGradient>
+                <linearGradient id="himmelton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E5D3" /><stop offset="0.25" stop-color="#E4E5D3" stop-opacity="0.85" /><stop offset="1" stop-color="#E4E5D3" stop-opacity="0" /></linearGradient>
+                <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BEDDE3" /><stop offset="0.75" stop-color="#E6E7D6" /><stop offset="1" stop-color="#E4E5D3" /></linearGradient>
                 <filter id="ridamjuk" x="-0.3" y="-0.3" width="1.6" height="1.6" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="13" /><feColorMatrix type="matrix" values="0.8 0 0 0 0.16  0 0.82 0 0 0.17  0 0 0.8 0 0.13  0 0 0 1 0" /></filter>
                 <filter id="mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="5" /></filter>
                 <radialGradient id="skugga"><stop offset="0" stop-color="#5A4A7A" stop-opacity="0.3" /><stop offset="1" stop-color="#5A4A7A" stop-opacity="0" /></radialGradient>
