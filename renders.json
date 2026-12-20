@@ -1,14 +1,6 @@
 {
- "at": 1797798076,
+ "at": 1797798102,
  "jobb": [
-  {
-   "text": "produktion/da2/enkel-scen",
-   "vad": "förhandsvisning",
-   "koad": 1797791402,
-   "start": 1797791402,
-   "slut": 1797791435,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/enkel-scen",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "förhandsvisning",
    "koad": 1797798074,
-   "start": 1797798074
+   "start": 1797798074,
+   "slut": 1797798101,
+   "kod": 0
   }
  ]
 }
