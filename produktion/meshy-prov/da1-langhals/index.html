@@ -59,7 +59,7 @@ const dino = gltf.scene, mesher = [];
 dino.traverse(o => o.isMesh && mesher.push(o));
 for (const o of mesher) {
   const gammal = o.material;
-    o.material = new THREE.MeshToonMaterial({ map: UTAN_OGON || gammal.map, color: 0xffffff, gradientMap: steg });
+    o.material = new THREE.MeshToonMaterial({ map: UTAN_OGON || gammal.map, color: 0xffffff, gradientMap: steg, stencilWrite: true, stencilRef: 1, stencilZPass: THREE.ReplaceStencilOp });   // stencil 1 där kroppen syns: ögonskuggan ritas bara där (rinner aldrig ut över konturen)
   // skalet behöver mjuka normaler utan sömmar, annars spricker konturen vid UV-sömmarna
   const g = new THREE.BufferGeometry(); g.setAttribute('position', o.geometry.attributes.position); g.setIndex(o.geometry.index);
   if (o.isSkinnedMesh) for (const a of ['skinIndex', 'skinWeight']) g.setAttribute(a, o.geometry.attributes[a]);
@@ -118,8 +118,9 @@ function ogonDekal(sida = 1) {
   // mitten 0,7 × ögats höjd under ögats mitt, i munnens färg med opacitet ?ogonskugga (0,22). Den är hud, så den följer inte
   // med när ögat blinkar eller blir en glad båge; den ligger i ögats grupp (döljs när huvudet vänds bort) och bakom ögat.
   if (OGONSKUGGA > 0) {
-    const sk = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: SKUGG_TEX, transparent: true, opacity: OGONSKUGGA, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -30, polygonOffsetUnits: -30 }));   // dras fram i djup: annars sjunker den bakre halvan in i den runda huden
-    sk.scale.set(1.3 * 0.055, 0.5 * 0.068, 1); sk.position.set(0, -0.7 * 2 * 0.068, -0.001); sk.renderOrder = -1; g.add(sk); g.userData.skugga = sk;
+    const sk = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: SKUGG_TEX, transparent: true, opacity: OGONSKUGGA, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -30, polygonOffsetUnits: -30,
+      stencilWrite: true, stencilRef: 1, stencilFunc: THREE.EqualStencilFunc, stencilZPass: THREE.KeepStencilOp }));   // dras fram i djup (den runda huden skär aldrig in i den) och bara där kroppen syns   // dras fram i djup: annars sjunker den bakre halvan in i den runda huden
+    sk.scale.set(1.3 * 0.055, 0.5 * 0.068, 1); sk.position.set(0, -0.7 * 2 * 0.068, -0.001); sk.renderOrder = 2; g.add(sk); g.userData.skugga = sk;
   }
   g.add(svart, glans); g.userData.svart = svart; g.userData.glans = glans; return g;
 }
@@ -133,7 +134,8 @@ function satt(v) { kam.position.set(...VYER[v].pos); kam.lookAt(...VYER[v].mal);
 hel.updateMatrixWorld(true);
 const MITTX = q.has('mittx') ? +q.get('mittx') : BEN.neck1 ? new THREE.Vector3().setFromMatrixPosition(BEN.neck1.matrixWorld).x : 0;
 const spegla = (p, n, sp) => { p.x = MITTX + (p.x - MITTX) * sp; n.x *= sp; };
-const OGONSKUGGA = +(q.get('ogonskugga') ?? 0.22), SKUGG_TEX = rund('rgba(' + [0, 2, 4].map(i => parseInt((q.get('munfarg') || '4a2660').slice(i, i + 2), 16)).join(',') + ',1)', 0.3);
+// skuggan är huden i skugga (Sanna 20/12: "more tonal"): huden vid ögat #7dbbb4 (mätt i vy 1), samma ton, ca 20 % mörkare och lite mättare
+const SKUGGFARG = q.get('skuggfarg') || '51a99e', OGONSKUGGA = +(q.get('ogonskugga') ?? 0.45), SKUGG_TEX = rund('rgba(' + [0, 2, 4].map(i => parseInt(SKUGGFARG.slice(i, i + 2), 16)).join(',') + ',1)', 0.3);
 window.OGON = JSON.parse(q.get('ogon') || 'null');
 if (window.OGON && !q.has('utanogon')) {
   satt(1); hel.updateMatrixWorld(true);
@@ -255,7 +257,7 @@ function animera(t) {
   const blink = [0.9, 4.6].reduce((m, b) => Math.min(m, Math.abs(t - b) < 0.09 ? 0.12 : Math.abs(t - b) < 0.16 ? 0.5 : 1), 1);
   OGONEN.forEach(d => blinka(d, blink));
 }
-if (q.has('export')) console.error('EXPORT ' + JSON.stringify({ ...EXPORT, skala: st.y, muntjock: +(q.get('muntjock') ?? 1), ogonskugga: { bredd: 1.3, hojd: 0.5, ner: 0.7, opacitet: OGONSKUGGA, farg: '#' + (q.get('munfarg') || '4a2660') } }));
+if (q.has('export')) console.error('EXPORT ' + JSON.stringify({ ...EXPORT, skala: st.y, muntjock: +(q.get('muntjock') ?? 1), ogonskugga: { bredd: 1.3, hojd: 0.5, ner: 0.7, opacitet: OGONSKUGGA, farg: '#' + SKUGGFARG } }));
 // ?gang: 7 s skritt som dinons i fframes (format/3d-dinor.md): fötterna står kvar, IK med två leder i benets plan (YZ),
 // vänster bak, vänster fram, höger bak, höger fram, still kamera från sidan, line boil. Mitt i gången tittar hon mot kameran och nickar två gånger.
 const GANG = q.has('gang'), GL = 7.0, STEG = 0.78, FART = 0.3, STA = 0.55, LYFT = 0.035, Z0 = -0.95;
