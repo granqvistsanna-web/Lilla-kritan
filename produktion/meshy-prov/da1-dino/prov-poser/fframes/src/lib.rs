@@ -432,6 +432,12 @@ impl Dino {
         (sc[self.rot].position, nara)
     }
 
+    /// fötter som står still där de står i vila (vifta, titta-bakom, sitta …): benen räknas ur dem i `fotter`, så att kroppen
+    /// kan vicka, vridas eller sätta sig utan att tassarna glider (20/12)
+    fn sta_kvar(&self, s: &mut Stall, tar: &[&'static str]) {
+        for &t in tar { s.fot.push((t, self.plant(t, 0., s.z), 0.)); }
+    }
+
     /// tåns läge i världen när kroppen står i vila vänd `yaw` kring mitten, `z` framåt (där en fot sätts ned)
     fn plant(&self, ta: &str, yaw: f64, z: f64) -> Vec3 {
         let piv = vec3(0., self.vila_y + 0.45, 0.);
@@ -485,6 +491,7 @@ impl Dino {
             "sitta" => {
                 let w = fonster(u, 0.4, l - 1.6, 1.0);
                 self.sitt(&mut s, w);
+                self.sta_kvar(&mut s, &["rearToe.L", "rearToe.R"]);
                 // tittar ner bakom sig innan den sätter sig; huvudet klingar av när rumpan landat
                 let koll = fonster(u, 0.2, 0.9, 0.3);
                 s.v("neck1", 0.15 * koll, 0.35 * koll, 0.); s.v("head", 0.2 * koll + 0.05 * efter(u, 1.4, 1.3, 3.0), 0.3 * koll, 0.);
@@ -548,6 +555,7 @@ impl Dino {
                 let w = fonster(u, 0.4, l - 1.6, 1.0);
                 s.v("spine_04", 0., -0.12 * w, 0.); s.v("chest", 0., -0.1 * w, 0.);
                 s.v("neck1", -0.05 * w, -0.68 * w, 0.); s.v("head", -0.05 * w, -1.1 * w, 0.15 * w);
+                self.sta_kvar(&mut s, &["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"]);
                 s.min.stor = 1. + 0.15 * w; s.min.smal = 0.6 * w; s.min.mun = 0.05 + 0.2 * w;
             }
             "nosa" => {
@@ -587,6 +595,7 @@ impl Dino {
                 let w = fonster(u, 0.4, l - 1.2, 0.6);
                 for (k, n) in SVANS.iter().enumerate() { s.v(n, 0.1 * w, 0.3 * w * (TAU * 1.6 * u - 0.6 * k as f64).sin(), 0.); }
                 s.v("hips", 0., -0.04 * w * (TAU * 1.6 * u).sin(), 0.);
+                self.sta_kvar(&mut s, &["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"]);
                 s.v("neck1", -0.05 * w, -0.2 * w, 0.); s.v("head", -0.1 * w, -0.25 * w, 0.06 * w);
                 s.min.glad = w; s.min.mun = 0.05 + 0.55 * w;
             }
@@ -604,6 +613,7 @@ impl Dino {
                 // sitter och vinkar med bortre framtassen, högt så att tassen syns ovanför axeln
                 let w = fonster(u, 0.4, l - 1.6, 1.0);
                 self.sitt(&mut s, w);
+                self.sta_kvar(&mut s, &["rearToe.L", "rearToe.R"]);
                 let lyft = fonster(u, 1.4, l - 2.2, 0.6);
                 let vink = (TAU * 1.2 * (u - 1.9)).sin() * fonster(u, 1.9, l - 2.4, 0.3);
                 let (o, n, t) = FRAM[0];
@@ -619,6 +629,10 @@ impl Dino {
                 let lyft = if u > 3.4 { 0. } else { lyft };
                 s.v(o, -0.75 * lyft, 0., 0.); s.v(n, 0.78 * lyft, 0., 0.); s.v(t, -0.3 * lyft, 0., 0.);
                 s.kropp[2] = 0.05 * lyft;
+                // de tre andra fötterna står kvar; den stampande lyfts rakt upp och sätts ned på samma ställe (STAMP m upp)
+                self.sta_kvar(&mut s, &["frontToe.L", "rearToe.L", "rearToe.R"]);
+                let h: f64 = std::env::var("STAMP").ok().and_then(|v| v.parse().ok()).unwrap_or(0.12);
+                s.fot.push((t, self.plant(t, 0., s.z) + vec3(0., (h * lyft) as f32, 0.), 0.));
                 let g = fonster(u, 0.8, l - 1.1, 0.4);
                 s.v("neck1", 0.1 * g, -0.2 * g, 0.); s.v("head", 0.15 * g, -0.2 * g, 0.);
                 s.min.glad = g; s.min.mun = 0.05 + 0.45 * g;

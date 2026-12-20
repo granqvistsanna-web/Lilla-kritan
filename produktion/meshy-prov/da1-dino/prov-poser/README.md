@@ -77,7 +77,8 @@ Varje ben kläms till riggtestets säkra lägen (`GRANSER` i `lib.rs`, ur `../pr
 
 ## Kvar / kända brister
 
-- Andra rörelser låter också stående fötter glida (`GLID=1`, mm per fot under rörelsen): `vifta` framfötterna 390, `titta-bakom` 245, `stampa` och `vinka`/`sitta` bakfötterna 160–215, scenerna 70–140. De kan få `Stall::fot` på samma sätt.
+- **Fötter som står kvar i `vifta`, `titta-bakom`, `stampa`, `vinka` och `sitta` (20/12):** höftens vickning, ryggens vridning, lutningen i stampet och kroppen som sätter sig flyttade stående fötter 5–39 cm (`GLID=1`). Nu står de fötter som inte rör sig kvar där de står i vila (`sta_kvar`, som läggs i `Stall::fot`; benen räknas i `fotter`): alla fyra i `vifta` och `titta-bakom`, bakfötterna i `sitta` och `vinka` (framfötterna hålls redan av `fast`), de tre andra i `stampa`. Den stampande foten släpade förut längs marken (frambenet svängde fram och knät bakåt, så tån lyftes knappt); nu lyfts den rakt upp 12 cm (`STAMP=…`, högre ger samma bild, benet når gränsen) och sätts ned på samma ställe. Glidningen är 0–7 mm i alla fem; `VINKLAR=1` tom; täta bilder 6/s utan något som går igenom. Före/efter: `fore-efter/fotter-fem-poser.jpg`.
+- Kvar: scenerna glider fortfarande 70–140 mm per fot (`GLID=1`) och kan få `sta_kvar` på samma sätt.
 - `tassa` går på platta fötter, inte på tå (`fotter()` lägger foten platt).
 
 ## Felsökning
