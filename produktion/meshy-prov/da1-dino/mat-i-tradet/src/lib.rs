@@ -1345,7 +1345,7 @@ impl Video for Dino {
         let mansikte = self.mamma.ans.rita(&mf, &cam, mmin);
         let frukt = self.frukten(&f, &cam, t);
         let (trad, gren, blad) = self.tradet(&cam, t, self.mamma.mun_varld(&mf));
-        let Some(ang) = ctx.get_image("varld.jpg") else { return Svgr::empty() };
+        let Some(ang) = ctx.get_image(if plattgron() { "varld-somlos.jpg" } else { "varld.jpg" }) else { return Svgr::empty() };
         // den långa helbilden står inte still: hela bilden glider sakta 3,5 % närmare (som en zoom, så inget glider mot ängen);
         // när kameran åker in mot närbilden går zoomen tillbaka
         let zf = 1. + 0.035 * mjuk(t / 20.) * (1. - mjuk((t - 21.) / 3.2));
@@ -1560,8 +1560,8 @@ impl Video for Dino {
                 <radialGradient id="fro_vit"><stop offset="0" stop-color="#FFFFFF" /><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.55" /><stop offset="1" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
                 <radialGradient id="fro"><stop offset="0" stop-color="#FFFBE0" /><stop offset="0.5" stop-color="#FFFBE0" stop-opacity="0.55" /><stop offset="1" stop-color="#FFFBE0" stop-opacity="0" /></radialGradient>
                 <radialGradient id="lov" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#4B9A84" /><stop offset="1" stop-color="#3F917A" /></radialGradient>
-                <linearGradient id="tuva1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B9A84" /><stop offset="1" stop-color="#2D7A66" /></linearGradient>
-                <linearGradient id="tuva2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F917A" /><stop offset="1" stop-color="#236350" /></linearGradient>
+                <linearGradient id="tuva1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={gron("#4B9A84")} /><stop offset="1" stop-color={gron("#2D7A66")} /></linearGradient>
+                <linearGradient id="tuva2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={gron("#3F917A")} /><stop offset="1" stop-color={gron("#236350")} /></linearGradient>
                 <linearGradient id="tuvbas" x1="0" y1="0" x2="0" y2="1"><stop offset="0.9" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0.15" /></linearGradient>
                 <mask id="tuvmask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#tuvbas)" /></mask>
                 <radialGradient id="stral" gradientUnits="userSpaceOnUse" cx="150" cy="260" r="1700"><stop offset="0" stop-color="#FFE6B0" /><stop offset="0.5" stop-color="#FFE6B0" stop-opacity="0.5" /><stop offset="1" stop-color="#FFE6B0" stop-opacity="0" /></radialGradient>
@@ -1650,16 +1650,29 @@ fn planta<'a>(cam: &Camera) -> Svgr<'a> {
     for &(x, y, z, l, vinkel, farg, nara) in &blad {
         let Some(f) = pr(bas + vec3(x, y, z)) else { continue };
         let skaft = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", b0[0], b0[1], (b0[0] + f[0]) / 2. + 2., (b0[1] + f[1]) / 2., f[0], f[1]);
-        ut.push(fframes::svgr!(<path d={skaft} fill="none" stroke="#2A6B57" stroke-width={0.018 * k} stroke-linecap="round" />));
+        ut.push(fframes::svgr!(<path d={skaft} fill="none" stroke={gron("#2A6B57")} stroke-width={0.018 * k} stroke-linecap="round" />));
         let a = vinkel + if nara { jig } else { 0.2 * jig } + 2. * (TAU * tv / 4.3 + x as f64 * 9.).sin();
         let (ll, w) = (l as f64 * k, 0.2 * l as f64 * k);
         let d = format!("M0,0 C{:.1},{:.1} {:.1},{:.1} {:.1},0 C{:.1},{:.1} {:.1},{:.1} 0,0 Z", 0.25 * ll, -w, 0.7 * ll, -w, ll, 0.7 * ll, w, 0.25 * ll, w);
         let ader = format!("M{:.1},0 L{:.1},0", 0.08 * ll, 0.85 * ll);
         let tr = format!("translate({:.1} {:.1}) rotate({a:.1})", f[0], f[1]);
-        ut.push(fframes::svgr!(<g transform={tr}><path d={d.clone()} fill="#22604F" stroke="#22604F" stroke-width={0.02 * k} stroke-linejoin="round" /><path d={d} fill={farg} />
-            <path d={ader} stroke="#22604F" stroke-width={0.006 * k} opacity="0.5" stroke-linecap="round" /></g>));
+        let kant = if plattgron() { 0.011 } else { 0.02 };
+        ut.push(fframes::svgr!(<g transform={tr}><path d={d.clone()} fill={gron("#22604F")} stroke={gron("#22604F")} stroke-width={kant * k} stroke-linejoin="round" /><path d={d} fill={gron(farg)} />
+            <path d={ader} stroke={gron("#22604F")} stroke-width={0.006 * k} opacity="0.5" stroke-linecap="round" /></g>));
     }
     fframes::svgr!(<g filter="url(#korn)">{ut}</g>)
+}
+
+/// PLATTGRON=1 (förslag 20/12, inte standard): plattan utan sömmen mellan 101-världens mark och ängen (somlos-platta.py →
+/// media/varld-somlos.jpg), och tuvorna och plantan i plattans egna gröna (mätta ur plattans bladbuskar) med tunnare kant
+fn plattgron() -> bool { std::env::var_os("PLATTGRON").is_some() }
+fn gron(c: &'static str) -> &'static str {
+    if !plattgron() { return c; }
+    match c {
+        "#4B9A84" => "#70AD8E", "#2D7A66" => "#56957A", "#3F917A" => "#64A585", "#236350" => "#519377",
+        "#55A58B" => "#6DAA8A", "#6DB894" => "#7DB898", "#2A6B57" => "#4F8F74", "#22604F" => "#4A8A70",
+        _ => c,
+    }
 }
 
 fn markoval(cam: &Camera, p: Vec3, r: f32) -> Option<(f64, f64, f64, f64)> {
