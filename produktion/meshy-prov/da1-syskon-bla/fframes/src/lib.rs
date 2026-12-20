@@ -122,7 +122,7 @@ const FIGURER: [Spec; 7] = [
         kontur: 0xB23A62, hals: &[("neck1", 0.4), ("head", 0.6)], titt: 1.15, vrid0: 0.,
         mun_ben: None, ogon_storlek: 1.0, mun_storlek: 0.46, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "mun4", fransar: false, blinkar: &[2.2, 7.1, 12.0], skugga: None },
     Spec { glb: include_bytes!("../../syskon-bla3-rigg.glb"), ansikte: include_str!("../../ansikte.json"), tex: None,
-        skala: 0.9, x: 0., z: 3.1, sida: -1., start: 1.2, tempo: 1.0,
+        skala: 1.0, x: 0., z: 3.2, sida: -1., start: 1.2, tempo: 1.0,
         gang: Gang::Ik { ben: [["rearLwr.L", "rearLeg.L_03", "rearFoot.L", "rearToe.L"], ["frontUpr.L", "frontLwr.L", "frontHorselink.L", "frontToe.L"],
             ["rearLwr.R", "rearLeg.R_03", "rearFoot.R", "rearToe.R"], ["frontUpr.R", "frontLwr.R", "frontHorselink.R", "frontToe.R"]], steg: 0.55, fart: 0.5 },
         kontur: 0x2A6F74, hals: &[("neck_01", 0.2), ("neck1", 0.35), ("neck2", 0.45)], titt: 1.15, vrid0: 0.,
@@ -280,7 +280,9 @@ impl Prov {
         mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
         // ID-bilden: varje figur platt i sin egen röda ton
         for (i, &m) in meshar.iter().enumerate() { if let Some(x) = id[m].mesh_mut() { x.material = Material::unlit(Rgb::hex(((id_ton(i) * 255.).round() as u32) << 16)); } }
-        for &s in &skal { farg[s].visible = false; }
+        // PROV_SKAL=1: det gamla 3D-skalet i stället för 2D-konturen, för jämförelse
+        let skal3d = std::env::var_os("PROV_SKAL").is_some();
+        if !skal3d { for &s in &skal { farg[s].visible = false; } }
         let p = Prov { farg, mask, id, figurer, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear),
             renderer_id: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).antialias(false) };
         if std::env::var_os("PROV_TIDER").is_some() { for f in &p.figurer { eprintln!("{}: start {:.1}, framme {:.1}, sträcka {:.2}, fart {:.2}", f.spec.mun_id, f.spec.start, f.framme(), f.stracka, f.fart); } }
@@ -428,7 +430,7 @@ impl Video for Prov {
                 <feComposite in2="r2" operator="in" />
                 <feGaussianBlur stdDeviation="0.55" />
             </filter>));
-            ringar.push(fframes::svgr!(<image href={bd.href()} x="0" y="0" width="1920" height="1080" filter={format!("url(#{rid})")} />));
+            if std::env::var_os("PROV_SKAL").is_none() { ringar.push(fframes::svgr!(<image href={bd.href()} x="0" y="0" width="1920" height="1080" filter={format!("url(#{rid})")} />)); }
             let a = fi.ans.rita(&f, &cam, *mi);
             ansikten.push(fframes::svgr!(<g mask={format!("url(#{mid})")}>{a}</g>));
         }

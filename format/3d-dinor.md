@@ -166,3 +166,4 @@ Meshy riggar dem inte, så riggen byggs i three.js (`da1-flygodla/index.html`): 
 | Ögonskuggan grå eller avskuren | hudens egen färg, tonas ut mot konturen |
 | Fötterna glider i gången | mät tårna med `fotkoll&fart=0` och sätt farten efter dem |
 | Trav som blir ett hopp på korta ben | Cat-Walk eller egen IK-gång |
+| Konturskalet syns som tunna mörka streck i vecken under gången (flanken, höften, kragen) | skjut skalet bort från kameran längs synlinjen (`?konturdjup` 3 cm, `da1-mamma/index.html`), eller rita konturen i 2D runt silhuetten ur ID-bilden (fframes-provet i `da1-syskon-bla/fframes`); tunna inte konturen överallt |
