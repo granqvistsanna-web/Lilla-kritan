@@ -1,14 +1,6 @@
 {
- "at": 1797794825,
+ "at": 1797794869,
  "jobb": [
-  {
-   "text": "produktion/da2/enkel-scen",
-   "vad": "förhandsvisning",
-   "koad": 1797790557,
-   "start": 1797790557,
-   "slut": 1797790571,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/enkel-scen",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/meshy-prov/katt/index.html",
    "vad": "render",
    "koad": 1797794823,
-   "start": 1797794823
+   "start": 1797794823,
+   "slut": 1797794869,
+   "kod": 0
   }
  ]
 }
