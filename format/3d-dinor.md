@@ -211,3 +211,9 @@ Meshy riggar dem inte, så riggen byggs i three.js (`da1-flygodla/index.html`): 
 | Munnen står lodrätt och bortre ögat blir ett streck när figuren ligger på sidan | mindre rullning (−0,75, inte −1,0) och vrid huvudet mot kameran (Y −1,1), så att det vilar på axeln |
 | Stående fötter glider när kroppen vrids eller går i ett läge (inte gången) | sätt fötterna med mål i världen och räkna benen ur dem (`prov-poser`: `Stall::fot`, `fotter()`, övre leden i X och Z); mät med `GLID=1` |
 | Ena tån böjer sig knappt (Meshy gav `frontToe.R` 57 % av vänster tås vikt) | spegla vikten från andra sidan (`prov-rigg/spegla-ta.py`); jämför gången och vikningen innan riggen byts |
+| Ansiktet syns på bakhuvudet (ett öga och munnen på andra sidan) | tona bort hela ansiktet efter nosens riktning mot kameran (ögonmitt → näsborrar), inte en stråle mot huden: strålen gömde ögonen när figuren ropade uppåt (101 `Ansikte::fram`, `SKANNA=1` listar alla stunder) |
+| Kontaktskuggan bredvid foten, figuren svävar 1–3 cm | sätt kroppen på marken med hudens lägsta punkt och lägg skuggorna där huden når marken, inte ur tårnas leder (101 `huden()`) |
+| Triceratopsens krage blir en skiva och hornen ligger på varandra | vrid aldrig huvudet i profil: högst 0,85 rad från kameran; trekvart läser ändå som att den tittar åt rätt håll |
+| Figuren sjunker in i en sten den kliver upp på | låt stenen bära: höjdkarta ur stenens hörn, ingen hudpunkt under ytan (101 `Hojd`); en tabell med lyfthöjder kommer alltid för sent |
+| Den breda bakgrundens suddiga kanter och kamstrimmor syns | håll kameran inne i den skarpa målningen och gör om marken under den (101 `MARK_SLUT`, `laga-platta.py`) |
+| Uttryckets nick ovanpå en pose som redan lyfter huvudet tar ögonen över skallen | nolla uttryckets nick och hals där scenen själv rör huvudet (101 rad 11) |
