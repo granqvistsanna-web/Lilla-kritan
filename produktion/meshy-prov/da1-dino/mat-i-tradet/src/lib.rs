@@ -987,6 +987,10 @@ impl Ansikte {
             let tona = mjuk((*f + 0.22) / 0.3);
             // mammans stängda bortre öga syns från sidan som ett streck vid nosen: tonas bort tidigare
             let tona = if self.fransar { tona * mjuk((*f - 0.05) / 0.25) } else { tona };
+            // ett öga som vänts nästan helt på kant blir en tunn skiva (ett par px bred) längs nosens kant: den ritades som en prickig
+            // hårlinje från näsborren upp mot pannan (barnet i trekvart, Sanna 20/12). Tonas bort efter hur smal ovalen blir i bild
+            let smal = (y.u[0].hypot(y.u[1]) / y.v[0].hypot(y.v[1]).max(1e-6)).min(1.);
+            let tona = tona * mjuk((smal - 0.1) / 0.15);
             let mut oga: Vec<Svgr<'a>> = vec![];
             if !y.synlig || tona < 0.02 { continue; }
             // mjuk skugga under ögat (alla DA-1-figurer, Sanna 20/12): hud, så den står kvar när ögat blinkar, sover eller blir en glad båge
