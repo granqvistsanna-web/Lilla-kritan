@@ -36,6 +36,21 @@ KAMERA=profil POSE=sova …                                                     
 
 Kontaktarket: `stills/kontaktark.jpg` (inte i git).
 
+Förväntan och efterdrag i de enskilda: `sitta` tittar bakom sig innan den sätter sig, `gladhopp` dippar huvudet i satsen och huvudet och svansen klingar av efter landningen.
+
+## Spelade scener (personlighet: nyfiken, lättdistraherad, liten men modig)
+
+| `POSE=` | längd | Vad händer | Status |
+|---|---|---|---|
+| `scen-blomman` | 11 s | ser en blomma (håller), lutar huvudet nyfiket, nosar (svansen viftar), en fjäril flyger upp: fryser, litet hopp bakåt med stora ögon, landar och sätter sig, följer fjärilen med blicken, fnissar, tvekar (halvt fram och tillbaka), hoppfull paus, sträcker halsen försiktigt och nosar igen, glad | väntar |
+| `scen-fjarilen` | 10,5 s | går med nosen i luften efter fjärilen (så gick den vilse), stannar (huvud och svans klingar av), fjärilen flyger bort, tittar mot kameran, tillbaka, mot kameran igen med stora ögon (dubbeltitt), tittar åt båda hållen, ledsen | väntar |
+| `scen-bladet` | 12 s | ett blad för högt upp: sträcker sig, når inte (anstränger sig, darrar lite), ledsen, tittar mot kameran, andas djupt, nickar bestämt, sats, hoppar och tar bladet mitt i hoppet, landar, stolt med huvudet högt, tuggar | väntar |
+| `scen-somnig` | 13 s | andas in, gäspar, tunga ögon, vänder sig i tre små steg, lägger sig, kurar ihop sig, blundar, en stor suck, sover med långsam andning, svansspetsen rycker en gång | väntar |
+
+Klippen: `klipp/scen-*.mp4` (`--draft`, inte i git). Rekvisitan (blomman, fjärilen, kvisten, bladet i munnen) ritas i 2D ur 3D-punkter (`rita_saker`); blommans och bladets plats mäts ur dinons mun i `new()`, så att nosen når fram.
+
+Lugnt, inte studsigt: hoppen är 6 och 12 cm, scenerna blir längre genom pauser och reaktioner, inte långsammare rörelser.
+
 ## Hur det fungerar
 
 - **Markkontakt:** huden räknas på CPU:n (var 5:e punkt) varje bildruta och den lägsta punkten sätts på marken, så att kroppen aldrig går genom marken när den sitter, ligger eller rullar. Kontaktskuggor läggs där huden når marken.

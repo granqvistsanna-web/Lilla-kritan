@@ -29,12 +29,16 @@ const PRESET_FART: f64 = 0.8 * 0.85 / PRESET_TID;
 const SPRING: f64 = 1.8;
 
 /// rörelserna i kontaktarkets ordning: (namn, längd s, stillbildens tid s)
-pub const RORELSER: [(&str, f64, f64); 20] = [
+pub const RORELSER: [(&str, f64, f64); 24] = [
     ("sta", 3.0, 1.5), ("sitta", 5.0, 2.6), ("ligga", 6.5, 3.2), ("sova", 9.0, 5.4), ("kura", 7.5, 4.2),
     ("stracka", 5.0, 2.5), ("titta-under", 5.0, 2.6), ("titta-bakom", 5.0, 2.5), ("nosa", 5.0, 2.4), ("gladhopp", 4.5, 2.17),
     ("skaka-nej", 4.5, 1.72), ("luta-huvud", 4.5, 2.3), ("vifta", 4.5, 2.05), ("titta-fram", 6.0, 3.6), ("vinka", 6.5, 3.25),
     ("stampa", 5.0, 1.95), ("vanda", 6.5, 3.0), ("springa", 4.0, 1.75), ("tassa", 6.5, 2.3), ("ramla", 7.0, 2.4),
+    // spelade små scener (Sanna 20/12: personlighet, förväntan, drama): nyfiken, lättdistraherad, liten men modig
+    ("scen-blomman", 11.0, 4.0), ("scen-fjarilen", 10.5, 5.0), ("scen-bladet", 12.0, 8.6), ("scen-somnig", 13.0, 1.5),
 ];
+/// antal enskilda poser (kontaktarket); resten är scener
+pub const ENSKILDA: usize = 20;
 
 fn kl(x: f64) -> f64 { x.clamp(0., 1.) }
 fn mjuk(x: f64) -> f64 { let x = kl(x); x * x * (3. - 2. * x) }
@@ -42,6 +46,24 @@ fn mjuk(x: f64) -> f64 { let x = kl(x); x * x * (3. - 2. * x) }
 fn fonster(t: f64, a: f64, b: f64, d: f64) -> f64 { mjuk((t - a) / d) - mjuk((t - b) / d) }
 fn v3(a: &Value) -> Vec3 { vec3(a[0].as_f64().unwrap() as f32, a[1].as_f64().unwrap() as f32, a[2].as_f64().unwrap() as f32) }
 fn rot(x: f64, y: f64, z: f64) -> Quat { Quat::from_rotation_y(y as f32) * Quat::from_rotation_x(x as f32) * Quat::from_rotation_z(z as f32) }
+/// efterdrag: en del som fortsätter och klingar av när kroppen stannat vid t0 (kammen, huvudet, svansen)
+fn efter(u: f64, t0: f64, f: f64, d: f64) -> f64 { if u < t0 { 0. } else { (TAU * f * (u - t0)).sin() * (-d * (u - t0)).exp() } }
+/// en lugn väg genom nycklar (tid, punkt), mjuk mellan varje
+fn bana(u: f64, k: &[(f64, Vec3)]) -> Vec3 {
+    if u <= k[0].0 { return k[0].1; }
+    for w in k.windows(2) { if u <= w[1].0 { return w[0].1.lerp(w[1].1, mjuk((u - w[0].0) / (w[1].0 - w[0].0)) as f32); } }
+    k[k.len() - 1].1
+}
+/// ett lugnt hopp: sats (ihoptryckt) från s0, frånskjut h1, landning h2, höjd m. Ger (luft, ihoptryckning, benen indragna)
+fn hopp(u: f64, s0: f64, h1: f64, h2: f64, hojd: f64) -> (f64, f64, f64) {
+    let sats = mjuk((u - s0) / (h1 - 0.05 - s0).max(0.05)) * (1. - mjuk((u - (h1 - 0.05)) / 0.07));
+    let x = kl((u - h1) / (h2 - h1));
+    let luft = if u > h1 && u < h2 { 4. * hojd * x * (1. - x) } else { 0. };
+    let indrag = if u > h1 && u < h2 { (PI * x).sin() } else { 0. };
+    let land = if u > h2 { (PI * kl((u - h2) / 0.4)).sin() } else { 0. };
+    (luft, (sats + 0.8 * land).min(1.), indrag)
+}
+
 /// blinkning: ögat stängs 0,08 s, halvt 0,05 s på var sida
 fn blink(t: f64, nar: &[f64]) -> f64 { nar.iter().fold(1., |m: f64, &b| { let d = (t - b).abs(); m.min(if d < 0.08 { 0.08 } else if d < 0.15 { 0.5 } else { 1. }) }) }
 
@@ -80,10 +102,19 @@ struct Stall {
     /// hundgångens bildruta och inblandning
     gang: Option<(f64, f64)>,
     andas: f64,
+    /// ett djupt andetag (bröstet sväller), 0–1
+    blas: f64,
     min: Min,
+    saker: Vec<Sak>,
 }
+
+/// rekvisita i 2D, projicerad ur 3D-punkter: blomman, fjärilen (punkt, vingarna öppna 0–1), bladet (punkt, i munnen)
+#[derive(Clone, Copy)]
+enum Sak { Blomma(Vec3), Fjaril(Vec3, f64), Kvist(Vec3, f64, bool), BladIMun, Buske }
+/// scen-bladet: när munnen når bladet (mitt i hoppet)
+const BETT: f64 = 7.625;
 impl Stall {
-    fn ny() -> Self { Stall { r: HashMap::new(), kropp: [0.; 3], piv: Piv::Mitt, lyft: 0., tryck: 0., fast: vec![], z: 0., hals: Vec3::ZERO, gang: None, andas: 1., min: LUGN } }
+    fn ny() -> Self { Stall { r: HashMap::new(), kropp: [0.; 3], piv: Piv::Mitt, lyft: 0., tryck: 0., fast: vec![], z: 0., hals: Vec3::ZERO, gang: None, andas: 1., blas: 0., min: LUGN, saker: vec![] } }
     fn v(&mut self, n: &'static str, x: f64, y: f64, z: f64) { let e = self.r.entry(n).or_insert([0.; 3]); e[0] += x; e[1] += y; e[2] += z; }
 }
 
@@ -108,6 +139,9 @@ pub struct Dino {
     /// POSE=namn: bara den rörelsen
     bara: Option<usize>,
     profil: bool,
+    /// blommans huvud (scen-blomman) och bladet (scen-bladet), mätta ur dinons mun i new()
+    blomma: Vec3,
+    blad: Vec3,
     renderer: Renderer,
 }
 
@@ -165,8 +199,27 @@ impl Dino {
         // solen som i ängen: lågt till vänster i bild, lite mot kameran
         mask.add(Node::light(Light::directional(Rgb::WHITE, 2.4, vec3(-3.2, 2.6, -1.5))));
         mask.add(Node::light(Light::ambient(Rgb::WHITE, 0.45)));
-        Self { farg, mask, rot: inst.root, vila_y, ben, tar, tar_vila, hud, leder, ibm, huvud, huvud_vila, gang, ans, bara, profil,
-            renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) }
+        let mut d = Self { farg, mask, rot: inst.root, vila_y, ben, tar, tar_vila, hud, leder, ibm, huvud, huvud_vila, gang, ans, bara, profil,
+            blomma: vec3(0., 0.3, 0.9), blad: vec3(0., 1.6, 0.6), renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear) };
+        let nr = |n: &str| RORELSER.iter().position(|r| r.0 == n).unwrap();
+        // blomman där nosen är när dinon nosar första gången; bladet där munnen når i hoppet (två varv: blicken följer bladet)
+        let mut sc = d.farg.clone(); let st = d.pose(nr("scen-blomman"), 3.2); d.stall(&mut sc, &st);
+        d.blomma = d.mun_varld(&sc) + vec3(0., -0.05, 0.07);
+        for _ in 0..2 { let mut sc = d.farg.clone(); let st = d.pose(nr("scen-bladet"), BETT); d.stall(&mut sc, &st); d.blad = d.mun_varld(&sc) + vec3(0., 0.03, 0.04); }
+        if std::env::var_os("DINO_MATT").is_some() { eprintln!("blomman {:?}, bladet {:?}", d.blomma, d.blad); }
+        d
+    }
+
+    /// munnens mitt i världen
+    fn mun_varld(&self, sc: &Scene) -> Vec3 { sc.world_matrix(self.huvud).transform_point3(self.ans.mun[self.ans.mun.len() / 2]) }
+
+    /// halsen och huvudet vänds mot en punkt (ungefär: huvudet antas sitta 0,95 m upp, 0,45 m före roten)
+    fn titta(s: &mut Stall, mal: Vec3, w: f64) {
+        let h = vec3(0., 0.95, s.z as f32 + 0.45);
+        let d = mal - h;
+        let yaw = (d.x as f64).atan2(d.z as f64).clamp(-1.3, 1.3);
+        let pitch = (-(d.y as f64).atan2((d.x as f64).hypot(d.z as f64))).clamp(-1.0, 0.7);
+        s.v("neck1", 0.45 * pitch * w, 0.45 * yaw * w, 0.); s.v("head", 0.55 * pitch * w, 0.55 * yaw * w, 0.);
     }
 
     /// (rörelsens nummer, tiden i den) för videons tid t
@@ -205,8 +258,9 @@ impl Dino {
             bas.y += (hojd[i] + (hojd[k] - hojd[i]) * u) * ut as f32;
         }
         let andas = (TAU * s.andas).sin();
-        if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.016 * andas) as f32); }
-        if let Some(&n) = self.ben.get("neck1") { sc[n].scale = Vec3::splat((1. / (1. + 0.016 * andas)) as f32); }
+        let bro = 1. + 0.016 * andas + 0.05 * s.blas;
+        if let Some(&c) = self.ben.get("chest") { sc[c].scale = Vec3::splat(bro as f32); }
+        if let Some(&n) = self.ben.get("neck1") { sc[n].scale = Vec3::splat((1. / bro) as f32); }
         sc[self.huvud].position = self.huvud_vila + s.hals;
         // kroppen vrids kring vridpunkten (i vila, kroppens eget rum)
         let piv = match s.piv {
@@ -245,6 +299,9 @@ impl Dino {
             "sitta" => {
                 let w = fonster(u, 0.4, l - 1.6, 1.0);
                 self.sitt(&mut s, w);
+                // tittar ner bakom sig innan den sätter sig; huvudet klingar av när rumpan landat
+                let koll = fonster(u, 0.2, 0.9, 0.3);
+                s.v("neck1", 0.15 * koll, 0.35 * koll, 0.); s.v("head", 0.2 * koll + 0.05 * efter(u, 1.4, 1.3, 3.0), 0.3 * koll, 0.);
                 s.min.glad = 0.6 * w; s.min.mun = 0.05 + 0.25 * w;
             }
             "ligga" => {
@@ -322,12 +379,11 @@ impl Dino {
             "gladhopp" => {
                 // ett lugnt hopp (som hoppet i Mat i trädet): sats 0,2 s, luften 0,65 s, landning med liten ihoptryckning
                 let (h0, h1, h2) = (1.55, 1.85, 2.5);
-                let sats = mjuk((u - h0) / 0.2) * (1. - mjuk((u - (h1 - 0.05)) / 0.07));
-                let x = kl((u - h1) / (h2 - h1));
-                let luft = if u > h1 && u < h2 { 4. * 0.14 * x * (1. - x) } else { 0. };
-                let indrag = if u > h1 && u < h2 { (PI * x).sin() } else { 0. };
-                let land = if u > h2 { (PI * kl((u - h2) / 0.4)).sin() } else { 0. };
-                s.lyft = luft; s.tryck = (sats + 0.8 * land).min(1.);
+                let (luft, tryck, indrag) = hopp(u, h0, h1, h2, 0.14);
+                s.lyft = luft; s.tryck = tryck;
+                // förväntan: huvudet dippar med satsen; efterdrag: huvudet och svansen klingar av efter landningen
+                s.v("head", 0.12 * tryck * (u < h1) as i32 as f64 + 0.06 * efter(u, h2 + 0.1, 1.4, 3.0), 0., 0.);
+                for (k, n) in SVANS.iter().enumerate() { s.v(n, 0.12 * efter(u, h2 + 0.05 * k as f64, 1.3, 3.0), 0., 0.); }
                 for (o, n, _) in FRAM { s.v(o, -0.3 * indrag, 0., 0.); s.v(n, 0.6 * indrag, 0., 0.); }
                 for (_, n, _) in BAK { s.v(n, 0.35 * indrag, 0., 0.); }
                 let g = fonster(u, 1.0, l - 1.0, 0.4);
@@ -359,6 +415,7 @@ impl Dino {
                 let fram = fonster(u, 1.6, l - 1.4, 0.9);
                 s.v("neck1", 0.65 * ner - 0.15 * fram, -0.55 * fram, 0.); s.v("head", 0.35 * ner, -0.55 * fram, 0.1 * fram);
                 s.hals = vec3(0., 0.02, 0.06) * fram as f32;
+                s.saker.push(Sak::Buske);
                 s.min.glad = mjuk((u - 2.3) / 0.3) * (1. - mjuk((u - (l - 1.4)) / 0.4)); s.min.stor = 1. + 0.25 * fram;
                 s.min.mun = 0.05 + 0.6 * s.min.glad;
             }
@@ -438,6 +495,134 @@ impl Dino {
                 s.min.mun = 0.05 + 0.85 * forv + skratt * (0.6 + 0.3 * (0.5 + 0.5 * (TAU * 4.5 * u).sin()));
                 s.v("head", -0.1 * forv + 0.05 * skratt * (TAU * 4.5 * u).sin(), -0.2 * (forv + skratt).min(1.), 0.);
             }
+            "scen-blomman" => {
+                // ser blomman, nyfiken, nosar, fjärilen flyger upp: fryser, hoppar lite bakåt, fnissar, tvekar och försöker igen
+                let r = |a: f64, b: f64| mjuk((u - a) / (b - a));
+                let fl = self.blomma;
+                let fj = bana(u, &[(3.6, fl), (4.1, fl + vec3(-0.05, 0.42, -0.1)), (4.9, fl + vec3(-0.25, 0.6, -0.3)), (5.7, fl + vec3(-0.1, 0.72, 0.12)),
+                    (6.5, fl + vec3(-0.3, 0.45, 0.05)), (7.3, fl + vec3(0., 0.04, 0.))]) + vec3(0., (0.035 * (TAU * 1.7 * u).sin() * fonster(u, 3.8, 7.1, 0.2)) as f32, 0.);
+                let flax = if u < 7.35 { (TAU * 5. * u).cos().abs() } else { 0.3 + 0.7 * (TAU * 0.5 * u).cos().abs().powi(6) };
+                s.saker.push(Sak::Blomma(fl));
+                if u > 3.6 { s.saker.push(Sak::Fjaril(fj, flax)); }
+                let ser = r(0.8, 1.05) * (1. - r(3.8, 4.0));
+                let lut = r(1.6, 2.2) * (1. - r(3.8, 4.0));
+                let nos1 = r(2.4, 2.95) * (1. - r(3.8, 4.05));
+                let (luft, tryck, _) = hopp(u, 3.72, 3.85, 4.25, 0.06);
+                s.lyft = luft; s.tryck = tryck; s.z = -0.12 * r(3.85, 4.25);
+                let forv = r(3.62, 3.7) * (1. - r(4.6, 5.0));
+                let vakt = r(4.4, 4.8) * (1. - r(8.2, 8.8));
+                let skratt = fonster(u, 6.0, 6.9, 0.2);
+                let tvek = 0.45 * fonster(u, 7.4, 7.85, 0.35);
+                let nos2 = r(8.4, 9.2);
+                let glad = r(9.55, 9.9);
+                let nos = nos1.max(nos2).max(tvek);
+                for (o, n, t) in FRAM { s.v(o, -0.08 * nos, 0., 0.); s.v(n, 0.16 * nos, 0., 0.); s.v(t, -0.08 * nos, 0., 0.); }
+                let sniff = 0.03 * (fonster(u, 2.95, 3.6, 0.15) + fonster(u, 9.2, 9.55, 0.15)) * (TAU * 2.4 * u).sin();
+                s.v("neck1", 0.2 * ser + 0.5 * nos - 0.25 * forv, -0.12 * ser, -0.1 * lut);
+                s.v("head", 0.15 * ser + 0.35 * nos + sniff - 0.1 * forv + 0.08 * efter(u, 4.25, 1.3, 3.0) + 0.04 * skratt * (TAU * 4.5 * u).sin(), -0.1 * ser, -0.35 * lut);
+                s.hals = vec3(0., 0., 0.1) * nos2 as f32;
+                Self::titta(&mut s, fj, 0.8 * vakt);
+                let vift = 0.2 * fonster(u, 2.7, 3.6, 0.3) + 0.3 * fonster(u, 9.6, l, 0.4);
+                for (k, n) in SVANS.iter().enumerate() { s.v(n, 0.14 * efter(u, 4.25 + 0.05 * k as f64, 1.3, 3.0), vift * (TAU * 1.6 * u - 0.6 * k as f64).sin(), 0.); }
+                oppen = blink(u, &[0.5, 5.3, 8.7, 10.3]) * (1. - 0.3 * nos);
+                s.min.stor = 1. + 0.15 * ser + 0.35 * forv + 0.1 * vakt + 0.12 * fonster(u, 7.85, 8.4, 0.2);
+                s.min.smal = 0.7 * lut;
+                s.min.glad = (skratt + glad + 0.3 * fonster(u, 7.85, 8.4, 0.2)).min(1.);
+                s.min.mun = 0.05 + 0.2 * lut + 0.5 * forv + skratt * (0.45 + 0.3 * (0.5 + 0.5 * (TAU * 4.5 * u).sin())) + 0.4 * glad;
+            }
+            "scen-fjarilen" => {
+                // går med nosen i luften efter fjärilen, stannar, fjärilen flyger bort, dubbeltitt, var är jag?
+                let r = |a: f64, b: f64| mjuk((u - a) / (b - a));
+                let ut = fonster(u, 0.2, 4.6, 0.6);
+                s.gang = Some((u, ut));
+                let mut z = 0.; let n = 200; for k in 0..n { let t = u * k as f64 / n as f64; z += PRESET_FART * fonster(t, 0.2, 4.6, 0.6) * u / n as f64; }
+                s.z = z - 1.3;
+                let hz = s.z as f32 + 0.5;
+                let dans = |t: f64| vec3((-0.12 + 0.08 * (TAU * 0.4 * t).sin()) as f32, (1.45 + 0.08 * (TAU * 0.7 * t).sin()) as f32, hz + (0.4 + 0.1 * (TAU * 0.3 * t).sin()) as f32);
+                let bort = bana(u, &[(5.0, Vec3::ZERO), (6.6, vec3(0.5, 1.4, 1.8))]);
+                let fj = dans(u) + bort;
+                if u < 6.6 { s.saker.push(Sak::Fjaril(fj, (TAU * 5. * u).cos().abs())); }
+                let vakt = 1. - r(6.25, 6.5);
+                let kam = r(6.3, 6.55) * (1. - r(6.85, 7.05));
+                let tillbaka = r(6.85, 7.05) * (1. - r(7.35, 7.55));
+                let kam2 = r(7.35, 7.55) * (1. - r(8.2, 8.6));
+                let sok = (TAU * 0.45 * (u - 8.4)).sin() * fonster(u, 8.4, 10.1, 0.4);
+                let ledsen = r(8.6, 9.4);
+                Self::titta(&mut s, fj, 0.85 * vakt);
+                Self::titta(&mut s, dans(6.6) + vec3(0.5, 1.4, 1.8), tillbaka);
+                let k = kam.max(kam2);
+                s.v("neck1", 0.12 * ledsen + 0.1 * efter(u, 5.1, 1.2, 2.5), -0.5 * k + 0.55 * sok, 0.);
+                s.v("head", 0.05 * ledsen, -0.55 * k + 0.4 * sok, 0.08 * kam2);
+                for (j, n) in SVANS.iter().enumerate() { s.v(n, 0., 0.15 * efter(u, 5.1 + 0.07 * j as f64, 1.0, 2.0), 0.); }
+                oppen = blink(u, &[1.4, 3.6, 6.7, 9.2]);
+                s.min.glad = 0.6 * vakt * (1. - kam);
+                s.min.mun = 0.05 + 0.3 * vakt + 0.3 * kam2;
+                s.min.stor = 1. + 0.1 * kam + 0.35 * kam2 + 0.1 * tillbaka;
+                s.min.ledsen = 0.55 * ledsen;
+            }
+            "scen-bladet" => {
+                // bladet sitter för högt: sträcker sig, når inte, ledsen, andas djupt och bestämmer sig, hoppar och tar det, stolt
+                let r = |a: f64, b: f64| mjuk((u - a) / (b - a));
+                let (h0, h1, h2) = (6.95, 7.3, 7.95);
+                s.saker.push(Sak::Kvist(self.blad, 0.04 * efter(u, BETT, 1.6, 2.2), u < BETT));
+                if u >= BETT { s.saker.push(Sak::BladIMun); }
+                let upp1 = fonster(u, 1.4, 3.3, 0.7);
+                let anstr = fonster(u, 2.2, 3.3, 0.2);
+                let ledsen = fonster(u, 3.6, 4.9, 0.4);
+                let kam = fonster(u, 4.7, 6.3, 0.3);
+                let ser = r(0.6, 0.85) * (1. - ledsen) * (1. - kam) * (1. - r(8.4, 9.0)) * (1. - 0.6 * (PI * kl((u - h1) / (h2 - h1))).sin());
+                let (luft, tryck, indrag) = hopp(u, h0, h1, h2, 0.12);
+                s.lyft = luft; s.tryck = tryck;
+                let strack = (PI * kl((u - h1) / (h2 - h1))).sin();
+                let stolt = r(8.6, 9.2);
+                let kam2 = r(9.2, 9.6);
+                s.piv = Piv::Baktar; s.fast = vec!["rearToe.L", "rearToe.R"];
+                s.kropp[0] = -0.34 * upp1;
+                for (o, _, _) in BAK { s.v(o, 0.34 * upp1, 0., 0.); }
+                for (o, n, t) in FRAM { s.v(o, -0.25 * upp1 - 0.3 * indrag, 0., 0.); s.v(n, 0.35 * upp1 + 0.6 * indrag, 0., 0.); s.v(t, 0.2 * upp1, 0., 0.); }
+                for (_, n, _) in BAK { s.v(n, 0.35 * indrag, 0., 0.); }
+                let darr = 0.012 * anstr * (TAU * 9. * u).sin();
+                let nick = 0.12 * (PI * kl((u - 5.9) / 0.35)).sin();
+                s.v("neck1", -0.45 * ser * (1. - 0.85 * upp1) - 0.12 * upp1 - 0.05 * strack + 0.25 * ledsen - 0.2 * stolt, -0.45 * kam - 0.35 * kam2, 0.);
+                s.v("head", -0.25 * ser * (1. - 0.85 * upp1) - 0.08 * upp1 + darr + 0.1 * ledsen + nick - 0.15 * stolt + 0.1 * efter(u, h2 + 0.05, 1.3, 3.0), -0.5 * kam - 0.35 * kam2, 0.);
+                s.hals = (vec3(0., 0.12, 0.08) * upp1 as f32) + vec3(0., 0.1, 0.06) * strack as f32;
+                s.blas = (PI * kl((u - 5.0) / 0.9)).sin();
+                let vift = 0.3 * fonster(u, 9.0, l, 0.4);
+                for (k, n) in SVANS.iter().enumerate() { s.v(n, 0.6 * upp1 * (k == 0) as i32 as f64 + 0.14 * efter(u, h2 + 0.05 * k as f64, 1.3, 3.0), vift * (TAU * 1.6 * u - 0.6 * k as f64).sin(), 0.); }
+                oppen = blink(u, &[0.4, 4.3, 6.5, 11.2]) * (1. - 0.6 * anstr);
+                let tugg = fonster(u, 9.4, 11.0, 0.2) * (0.5 + 0.5 * (TAU * 2.2 * u).sin());
+                s.min.stor = 1. + 0.2 * ser * (1. - stolt) + 0.15 * strack;
+                s.min.smal = 0.9 * anstr;
+                s.min.ledsen = 0.6 * ledsen;
+                s.min.glad = (0.25 * kam + stolt).min(1.);
+                s.min.mun = 0.05 + 0.4 * fonster(u, 7.35, BETT, 0.1) + 0.06 * (u >= BETT) as i32 as f64 + 0.12 * tugg;
+            }
+            "scen-somnig" => {
+                // gäspar, blir trött i ögonen, vänder sig i små steg, lägger sig, kurar ihop sig, en stor suck, sover
+                let r = |a: f64, b: f64| mjuk((u - a) / (b - a));
+                s.blas = 0.6 * (PI * kl((u - 0.5) / 0.7)).sin() + 0.8 * (PI * kl((u - 9.3) / 1.3)).sin();
+                let gap = fonster(u, 1.0, 2.3, 0.45);
+                let trott = r(2.6, 3.2);
+                let steg = [4.0, 4.75, 5.5];
+                s.kropp[1] = steg.iter().map(|&a| PI / 14. * mjuk((u - a) / 0.6)).sum::<f64>();
+                for (k, &a) in steg.iter().enumerate() {
+                    let lyft = (PI * kl((u - a) / 0.6)).sin();
+                    let par = if k % 2 == 0 { [FRAM[0], BAK[1]] } else { [FRAM[1], BAK[0]] };
+                    for (o, n, t) in par { s.v(o, -0.2 * lyft, 0., 0.); s.v(n, 0.45 * lyft, 0., 0.); s.v(t, -0.25 * lyft, 0., 0.); }
+                }
+                let (wf, wb) = (r(6.2, 7.1), r(6.6, 7.5));
+                self.ligg(&mut s, wf, wb);
+                let wk = r(7.4, 8.6);
+                s.v("neck1", 0.2 * wk - 0.3 * gap + 0.15 * trott * (1. - wk), -0.7 * wk, 0.);
+                s.v("head", 0.3 * wk - 0.45 * gap + 0.1 * trott * (1. - wk) + 0.07 * efter(u, 2.75, 1.1, 2.5) + 0.05 * (PI * kl((u - 9.3) / 1.3)).sin(), -0.6 * wk, 0.15 * wk);
+                for (k, n) in SVANS.iter().enumerate() { s.v(n, 0.05 * wk, (0.28 + 0.06 * k as f64) * wk, 0.); }
+                s.v("tail_04", 0., 0.3 * efter(u, 11.3, 2.5, 3.0), 0.);
+                let blund = r(8.3, 9.0);
+                let tung = fonster(u, 3.5, 3.85, 0.15);
+                oppen = blink(u, &[0.3]).min(1. - 0.9 * gap).min(1. - 0.5 * trott).min(1. - 0.85 * tung).min(1. - 0.94 * blund);
+                s.andas = if u < 9. { u / 2.6 } else { 9. / 2.6 + (u - 9.) / 4.0 };
+                s.min.mun = 0.05 + 0.85 * gap; s.min.stor = 1. - 0.1 * gap; s.min.glad = 0.3 * blund;
+            }
             _ => {}
         }
         s.min.oppen = s.min.oppen.min(oppen);
@@ -464,13 +649,68 @@ impl Dino {
     }
 
     fn kamera(&self, i: usize) -> Camera {
-        let vid = if RORELSER[i].0 == "springa" { 1.6 } else { 1.2 };
+        let vid = if matches!(RORELSER[i].0, "springa" | "scen-fjarilen") { 1.6 } else { 1.2 };
         if self.profil {
             Camera::perspective(30.).position(vec3(-4.6 * vid, 1.0, 0.15)).look_at(vec3(0., 0.62, 0.15)).clip(0.05, 60.)
         } else {
             // trekvart framifrån
             Camera::perspective(30.).position(vec3(-3.7 * vid, 1.3, 2.3 * vid)).look_at(vec3(0., 0.62, 0.15)).clip(0.05, 60.)
         }
+    }
+
+    /// rekvisitan i 2D: blomman, fjärilen, kvisten med bladet, bladet i munnen, busken
+    fn rita_saker<'a>(&self, s: &Stall, f: &Scene, cam: &Camera) -> Svgr<'a> {
+        let pr = |q: Vec3| cam.project(q, WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
+        let px = |q: Vec3| cam.pixel_size(q, 1., HEIGHT as f32) as f64;
+        let blad = |c: [f64; 2], k: f64, vinkel: f64| -> Svgr<'a> {
+            let (l, w) = (0.11 * k, 0.04 * k);
+            let d = format!("M0,0 Q{:.1},{:.1} {:.1},0 Q{:.1},{:.1} 0,0 Z", l / 2., -w, l, l / 2., w);
+            let ad = format!("M{:.1},0 L{:.1},0", 0.1 * l, 0.8 * l);
+            fframes::svgr!(<g transform={format!("translate({:.1},{:.1}) rotate({:.1})", c[0], c[1], vinkel)}>
+                <path d={d} fill="#55A58B" stroke="#22604F" stroke-width={0.006 * k} />
+                <path d={ad} stroke="#2D7A66" stroke-width={0.004 * k} fill="none" />
+            </g>)
+        };
+        let mut ut: Vec<Svgr<'a>> = vec![];
+        for sak in &s.saker { match *sak {
+            Sak::Buske => ut.push(self.buske(cam)),
+            Sak::Blomma(p) => {
+                let (a, b, k) = (pr(vec3(p.x, 0., p.z)), pr(p), 1.7 * px(p));
+                let d = format!("M{:.1},{:.1} Q{:.1},{:.1} {:.1},{:.1}", a[0], a[1], a[0] - 0.05 * k, (a[1] + b[1]) / 2., b[0], b[1]);
+                ut.push(fframes::svgr!(<path d={d} fill="none" stroke="#3F7F5E" stroke-width={0.014 * k} stroke-linecap="round" />));
+                ut.push(blad([a[0] - 0.02 * k, (2. * a[1] + b[1]) / 3.], 0.7 * k, -150.));
+                for j in 0..6 {
+                    let v = 60. * j as f64 + 15.; let q = v.to_radians();
+                    ut.push(fframes::svgr!(<ellipse cx={b[0] + 0.04 * k * q.cos()} cy={b[1] + 0.04 * k * q.sin()} rx={0.032 * k} ry={0.019 * k}
+                        transform={format!("rotate({:.1} {:.1} {:.1})", v, b[0] + 0.04 * k * q.cos(), b[1] + 0.04 * k * q.sin())}
+                        fill="#F6CF5A" stroke="#C9963A" stroke-width={0.005 * k} />));
+                }
+                ut.push(fframes::svgr!(<circle cx={b[0]} cy={b[1]} r={0.022 * k} fill="#E58A4E" stroke="#B8643A" stroke-width={0.004 * k} />));
+            }
+            Sak::Fjaril(p, oppen) => {
+                let (c, k) = (pr(p), 2.0 * px(p));
+                let o = oppen.max(0.15);
+                for sid in [-1., 1.] {
+                    ut.push(fframes::svgr!(<ellipse cx={c[0] + sid * 0.035 * k * o} cy={c[1] - 0.014 * k} rx={0.036 * k * o} ry={0.03 * k} fill="#B389C9" stroke="#7E5A9A" stroke-width={0.005 * k} />));
+                    ut.push(fframes::svgr!(<ellipse cx={c[0] + sid * 0.025 * k * o} cy={c[1] + 0.02 * k} rx={0.025 * k * o} ry={0.02 * k} fill="#C9A3DA" stroke="#7E5A9A" stroke-width={0.005 * k} />));
+                }
+                ut.push(fframes::svgr!(<ellipse cx={c[0]} cy={c[1]} rx={0.007 * k} ry={0.03 * k} fill="#5A3F6E" />));
+            }
+            Sak::Kvist(p, svaj, med_blad) => {
+                let (b, k) = (pr(p), px(p));
+                let b = [b[0] + svaj * k, b[1]];
+                let kb = 1.6 * k;
+                let d = format!("M{:.1},-30 Q{:.1},{:.1} {:.1},{:.1}", b[0] + 0.5 * k, b[0] + 0.25 * k, b[1] - 0.45 * k, b[0] + 0.02 * k, b[1] - 0.03 * k);
+                ut.push(fframes::svgr!(<path d={d} fill="none" stroke="#8A6A4A" stroke-width={0.018 * k} stroke-linecap="round" />));
+                ut.push(blad([b[0] + 0.4 * k, b[1] - 0.6 * k], 0.8 * k, 60.));
+                if med_blad { ut.push(blad([b[0] + 0.02 * k, b[1] - 0.03 * k], kb, 100.)); }
+            }
+            Sak::BladIMun => {
+                let q = self.mun_varld(f);
+                ut.push(blad(pr(q), 1.6 * px(q), 25.));
+            }
+        }}
+        fframes::svgr!(<g>{ut}</g>)
     }
 
     /// buske framför dinon (titta-fram): en klunga i ängens teal, i bild
@@ -526,7 +766,7 @@ impl Video for Dino {
             let q = pr(vec3(p.x, 0., p.z)); let r = cam.pixel_size(*p, 1., HEIGHT as f32) as f64;
             fframes::svgr!(<ellipse cx={q[0]} cy={q[1]} rx={0.06 * r} ry={0.018 * r} fill="#5A4A7A" opacity="0.05" />)
         }).collect() };
-        let buske = if RORELSER[i].0 == "titta-fram" { self.buske(&cam) } else { Svgr::empty() };
+        let buske = self.rita_saker(&s, &f, &cam);
         let namn = if std::env::var("ETIKETT").is_ok() { RORELSER[i].0 } else { "" };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
             <defs>

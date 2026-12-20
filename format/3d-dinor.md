@@ -135,6 +135,14 @@ Meshys färdiga gångar kostar 3 krediter var (`animate_model` på Meshy-riggens
 
 Meshy riggar dem inte, så riggen byggs i three.js (`da1-flygodla/index.html`): nio ben (`kropp`, `huvud`, `axelV/H`, `handV/H`, `benV/H`, `fotV/H`, `svans`) med vikter räknade ur var punkten sitter. Vingarna slår runt kroppens längdaxel och handen släpar efter axeln. Rätta huvudet när modellen laddas om Meshy vred det, annars går ansiktet inte att spegla. Riggen exporteras i `ansikte.json` (`rigg`). Att gå på alla fyra med vingarna utsträckta i modellen ger stora veck; det kräver en andra modell med hopvikta vingar (ca 41 krediter, fråga först).
 
+### Poser och spelade stunder (hjälten, `prov-poser/`, 20/12)
+
+- **Kroppen på marken:** räkna huden på CPU:n (var 5:e punkt, ledmatris × invers bindmatris, viktat) och sätt den lägsta punkten på marken varje bildruta. Då går kroppen aldrig genom marken när den sitter, ligger eller rullar, och kontaktskuggorna läggs där huden når marken.
+- **Fötter som står kvar:** vrid kroppen kring tårna som bär (framtårna när den sätter sig, baktårna när den sträcker sig) och flytta tillbaka tårnas medelpunkt i x och z.
+- **Sova på sidan:** rulla kroppen (z −0,9), böj halsen fram mot marken och rulla huvudet tillbaka upprätt, annars blir 2D-munnen lodrät. Benen på sidan mot marken sträcks längs marken, annars bär de upp kroppen och den svävar.
+- **Spela, inte bara röra sig:** blicken först, sedan kroppen. Håll 0,5–0,8 s före varje reaktion, en liten förväntan (huvudet dippar, kroppen trycks ihop) före hopp, och låt huvudet, kammen och svansen klinga av (en dämpad svängning, ca 1,3 Hz) efter att kroppen stannat. Längre scener görs med reaktioner och pauser (dubbeltitt, tvekan, hoppfull paus, stolt stund), inte med segare rörelser. Hoppen högst 6–14 cm.
+- **Rekvisita i 2D:** blommor, fjärilar och blad ritas i 2D ur 3D-punkter efter dinon. Mät var munnen är i den pose där nosen ska nå fram och sätt saken där, så att den alltid når.
+
 ## 5. Kontroll
 
 - `cargo run --release -- strip 0.2s..5s -n 12` för gången: fötterna står still i marken och glider inte.
