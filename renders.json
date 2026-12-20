@@ -1,5 +1,5 @@
 {
- "at": 1797761178,
+ "at": 1797761192,
  "jobb": [
   {
    "text": "produktion/meshy-prov/da1-dino/prov-rigg/ta-ark-tmp.mjs",
@@ -120,6 +120,11 @@
    "start": 1797761175,
    "slut": 1797761177,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797761192
   }
  ]
 }
