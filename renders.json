@@ -1,14 +1,6 @@
 {
- "at": 1797753517,
+ "at": 1797753532,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797753237,
-   "start": 1797753237,
-   "slut": 1797753261,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/da1-dino/prov-rigg",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "ark.py",
    "vad": "render",
    "koad": 1797753515,
-   "start": 1797753515
+   "start": 1797753515,
+   "slut": 1797753531,
+   "kod": 0
   }
  ]
 }
