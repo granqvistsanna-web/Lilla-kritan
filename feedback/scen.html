@@ -86,12 +86,20 @@ details > summary { cursor: pointer; color: var(--ink-3); font-weight: 500; }
     <a class="back" href="./#assets">← Feedback</a>
     <div class="row"><input type="text" id="name" placeholder="Scenens namn" aria-label="Scenens namn"></div>
     <div class="row"><select id="scenes" aria-label="Sparade scener"></select><button class="btn" id="newBtn" type="button">Ny scen</button></div>
-    <div class="seg" id="libTabs"><button type="button" data-lib="assets" aria-pressed="true">Assets</button><button type="button" data-lib="3d" aria-pressed="false">3D</button><button type="button" data-lib="gen" aria-pressed="false">Gemini</button></div>
+    <div class="seg" id="libTabs"><button type="button" data-lib="assets" aria-pressed="true">Assets</button><button type="button" data-lib="da1" aria-pressed="false">DA-1</button><button type="button" data-lib="3d" aria-pressed="false">3D</button><button type="button" data-lib="gen" aria-pressed="false">Gemini</button></div>
 
     <div id="lib-assets">
       <div class="seg" id="achips" style="margin-bottom:8px"></div>
       <input type="search" id="aq" placeholder="Sök, t.ex. kanin eller snö" aria-label="Sök assets" style="margin-bottom:8px">
       <div class="grid" id="agrid"></div>
+    </div>
+
+    <div id="lib-da1" hidden>
+      <p class="muted">Dinoäventyrets egna delar. Breda lager fyller bredden, dra dem på plats.</p>
+      <h2>Lager</h2>
+      <div class="grid" id="dgrid" style="margin-top:8px"></div>
+      <h2 style="margin-top:12px">Dinor och 3D</h2>
+      <div class="list" id="dlist"></div>
     </div>
 
     <div id="lib-3d" hidden>
@@ -249,12 +257,12 @@ async function look(l) {   // vilken bild ett lager visar just nu
 async function addImage(src, name, typ) {
   try {
     const img = await loadImg(src), ar = img.naturalHeight / img.naturalWidth;
-    const bg = typ === "bakgrunder";
-    let w = bg ? Math.max(W, H / ar) : (typ === "karaktarer" ? 430 : 300) / ar;   // figur 430 px hög (bildutsnitt.md), sak 300 px
-    if (!bg && w > W * 0.8) w = W * 0.8;
-    const cut = !bg && await hasWhiteBg(src);
+    const bg = typ === "bakgrunder", wide = typ === "lager" && ar < 1 / 1.5;
+    let w = bg ? Math.max(W, H / ar) : wide ? W : (typ === "karaktarer" ? 430 : typ === "lager" ? 540 : 300) / ar;   // figur 430 px hög (bildutsnitt.md), sak 300 px
+    if (!bg && !wide && w > W * 0.8) w = W * 0.8;
+    const cut = !bg && typ !== "lager" && await hasWhiteBg(src);
     commit();
-    const l = { id: uid(), kind: "img", name, src, x: W / 2, y: bg ? H / 2 : H * 0.62, w, ar, rot: 0, flip: false, op: 1, hide: false, lock: bg, cut };
+    const l = { id: uid(), kind: "img", name, src, x: W / 2, y: bg || wide ? H / 2 : H * 0.62, w, ar, rot: 0, flip: false, op: 1, hide: false, lock: bg, cut };
     if (bg) S.layers.unshift(l); else S.layers.push(l);
     sel = l.id; draw(); save();
   } catch (e) { toast(e.message + (src.startsWith("http") ? " (finns den på GitHub?)" : "")); }
@@ -483,9 +491,17 @@ function renderModels() { const s = $("#mq").value.toLowerCase().trim();
   $("#mlist").innerHTML = models.filter(m => !s || m.name.includes(s)).map((m, i) => `<button type="button" data-m="${esc(m.src)}">◆ ${esc(m.name)}</button>`).join(""); }
 $("#mq").oninput = renderModels;
 $("#mlist").onclick = e => { const b = e.target.closest("[data-m]"); if (b) add3d(models.find(m => m.src === b.dataset.m)); };
+// DA-1: jpg = hel bakgrund (låst, underst), png = lager med egen genomskinlighet
+let da1 = { bilder: [], modeller: [] };
+fetch("da1.json").then(r => r.json()).then(d => { da1 = d;
+  $("#dgrid").innerHTML = d.bilder.map(b => `<button type="button" data-d="${esc(b.src)}" title="${esc(b.name)}"><img src="${esc(b.thumb)}" alt="" loading="lazy"><span>${esc(b.name)}</span></button>`).join("");
+  $("#dlist").innerHTML = d.modeller.map(m => `<button type="button" data-dm="${esc(m.src)}">◆ ${esc(m.name)}</button>`).join(""); }).catch(() => {});
+$("#dgrid").onclick = e => { const b = e.target.closest("[data-d]"); if (!b) return; const x = da1.bilder.find(i => i.src === b.dataset.d);
+  addImage(RAW + encodeURI(x.src), x.name, /\.jpe?g$/i.test(x.src) ? "bakgrunder" : "lager"); };
+$("#dlist").onclick = e => { const b = e.target.closest("[data-dm]"); if (b) add3d(da1.modeller.find(m => m.src === b.dataset.dm)); };
 $("#libTabs").onclick = e => { const b = e.target.closest("[data-lib]"); if (!b) return;
   $("#libTabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  for (const t of ["assets", "3d", "gen"]) $("#lib-" + t).hidden = t !== b.dataset.lib;
+  for (const t of ["assets", "da1", "3d", "gen"]) $("#lib-" + t).hidden = t !== b.dataset.lib;
   if (b.dataset.lib === "gen") renderGens(); };
 
 /* ---------- Gemini ---------- */

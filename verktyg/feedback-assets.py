@@ -62,3 +62,22 @@ glb = [p for p in glb if not any(d in p for d in ("aldre/", "gamla", "node_modul
 (ROOT / "feedback" / "modeller.json").write_text(json.dumps(
     [{"name": next(d for d in reversed(p.split("/")[:-1]) if d not in ("modeller", "prov-rigg", "meshy-gang")) + " / " + p.rsplit("/", 1)[-1][:-4], "src": p} for p in glb], ensure_ascii=False, indent=1) + "\n")
 print(len(glb), "3D-modeller")
+
+# DA-1 (101 Var är mamma) i Scenbyggaren: utkast-5:s lagerbilder, dinorna och Sculta-växterna och stenarna
+DA1 = ROOT / "avsnitt" / "101-var-ar-mamma" / "utkast-5"
+(OUT / "da1").mkdir(exist_ok=True)
+bilder = []
+for src in sorted((DA1 / "media").iterdir()):
+    if src.suffix.lower() not in IMG or not src.stem.startswith(("lager-", "malad-", "akv-", "gras-", "trollslanda-")):
+        continue
+    thumb = OUT / "da1" / (src.stem + ".png")
+    if not thumb.exists() or thumb.stat().st_mtime < src.stat().st_mtime:
+        subprocess.run(["sips", "-s", "format", "png", "-Z", "360", str(src), "--out", str(thumb)], check=True, capture_output=True)
+    bilder.append({"name": src.stem, "thumb": f"assets/da1/{thumb.name}", "src": str(src.relative_to(ROOT))})
+DINOR = ["da1-dino/dino5-rigg", "da1-mamma/mamma3-lila-rigg", "da1-syskon-bla/syskon-bla3-rigg",
+         "da1-syskon-gul/syskon-gul3-rigg", "da1-triceratops/triceratops3-rigg"]   # de som utkast-5 använder
+modeller = [{"name": d.split("/")[1].replace("-rigg", ""), "src": f"produktion/meshy-prov/{d}.glb"} for d in DINOR]
+modeller += [{"name": p.stem, "src": str(p.relative_to(ROOT))} for p in sorted((DA1 / "modeller").glob("*.glb"))]
+modeller += [{"name": p.parent.name.replace("da1-", "sculta "), "src": str(p.relative_to(ROOT))} for p in sorted((ROOT / "produktion" / "sculta").glob("da1-*/*.glb"))]
+(ROOT / "feedback" / "da1.json").write_text(json.dumps({"bilder": bilder, "modeller": modeller}, ensure_ascii=False, indent=1) + "\n")
+print(len(bilder), "DA-1-bilder,", len(modeller), "DA-1-modeller")

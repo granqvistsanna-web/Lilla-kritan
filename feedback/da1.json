@@ -1,0 +1,239 @@
+{
+ "bilder": [
+  {
+   "name": "akv-ang",
+   "thumb": "assets/da1/akv-ang.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/akv-ang.jpg"
+  },
+  {
+   "name": "akv-dalen-a",
+   "thumb": "assets/da1/akv-dalen-a.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/akv-dalen-a.jpg"
+  },
+  {
+   "name": "akv-himmel",
+   "thumb": "assets/da1/akv-himmel.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/akv-himmel.jpg"
+  },
+  {
+   "name": "akv-lager",
+   "thumb": "assets/da1/akv-lager.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/akv-lager.png"
+  },
+  {
+   "name": "akv-vask",
+   "thumb": "assets/da1/akv-vask.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/akv-vask.jpg"
+  },
+  {
+   "name": "gras-2-bred",
+   "thumb": "assets/da1/gras-2-bred.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/gras-2-bred.jpg"
+  },
+  {
+   "name": "lager-berg",
+   "thumb": "assets/da1/lager-berg.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/lager-berg.png"
+  },
+  {
+   "name": "lager-blad-1",
+   "thumb": "assets/da1/lager-blad-1.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/lager-blad-1.png"
+  },
+  {
+   "name": "lager-blad-2",
+   "thumb": "assets/da1/lager-blad-2.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/lager-blad-2.png"
+  },
+  {
+   "name": "lager-buske",
+   "thumb": "assets/da1/lager-buske.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/lager-buske.png"
+  },
+  {
+   "name": "lager-himmel",
+   "thumb": "assets/da1/lager-himmel.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/lager-himmel.jpg"
+  },
+  {
+   "name": "lager-kullar",
+   "thumb": "assets/da1/lager-kullar.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/lager-kullar.png"
+  },
+  {
+   "name": "lager-mark",
+   "thumb": "assets/da1/lager-mark.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/lager-mark.jpg"
+  },
+  {
+   "name": "lager-moln-1",
+   "thumb": "assets/da1/lager-moln-1.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/lager-moln-1.png"
+  },
+  {
+   "name": "lager-moln-2",
+   "thumb": "assets/da1/lager-moln-2.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/lager-moln-2.png"
+  },
+  {
+   "name": "lager-moln-3",
+   "thumb": "assets/da1/lager-moln-3.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/lager-moln-3.png"
+  },
+  {
+   "name": "lager-ormbunkar",
+   "thumb": "assets/da1/lager-ormbunkar.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/lager-ormbunkar.png"
+  },
+  {
+   "name": "lager-sol",
+   "thumb": "assets/da1/lager-sol.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/lager-sol.png"
+  },
+  {
+   "name": "malad-ang",
+   "thumb": "assets/da1/malad-ang.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/malad-ang.png"
+  },
+  {
+   "name": "malad-berg",
+   "thumb": "assets/da1/malad-berg.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/malad-berg.png"
+  },
+  {
+   "name": "malad-buskar-h",
+   "thumb": "assets/da1/malad-buskar-h.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/malad-buskar-h.png"
+  },
+  {
+   "name": "malad-himmel",
+   "thumb": "assets/da1/malad-himmel.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/malad-himmel.png"
+  },
+  {
+   "name": "malad-trad-v",
+   "thumb": "assets/da1/malad-trad-v.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/malad-trad-v.png"
+  },
+  {
+   "name": "trollslanda-kropp",
+   "thumb": "assets/da1/trollslanda-kropp.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/trollslanda-kropp.png"
+  },
+  {
+   "name": "trollslanda-vinge",
+   "thumb": "assets/da1/trollslanda-vinge.png",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/media/trollslanda-vinge.png"
+  }
+ ],
+ "modeller": [
+  {
+   "name": "dino5",
+   "src": "produktion/meshy-prov/da1-dino/dino5-rigg.glb"
+  },
+  {
+   "name": "mamma3-lila",
+   "src": "produktion/meshy-prov/da1-mamma/mamma3-lila-rigg.glb"
+  },
+  {
+   "name": "syskon-bla3",
+   "src": "produktion/meshy-prov/da1-syskon-bla/syskon-bla3-rigg.glb"
+  },
+  {
+   "name": "syskon-gul3",
+   "src": "produktion/meshy-prov/da1-syskon-gul/syskon-gul3-rigg.glb"
+  },
+  {
+   "name": "triceratops3",
+   "src": "produktion/meshy-prov/da1-triceratops/triceratops3-rigg.glb"
+  },
+  {
+   "name": "buske-v1",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/buske-v1.glb"
+  },
+  {
+   "name": "buske-v2",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/buske-v2.glb"
+  },
+  {
+   "name": "buske",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/buske.glb"
+  },
+  {
+   "name": "ormbunke-liten",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/ormbunke-liten.glb"
+  },
+  {
+   "name": "ormbunke-mellan",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/ormbunke-mellan.glb"
+  },
+  {
+   "name": "ormbunke-stor",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/ormbunke-stor.glb"
+  },
+  {
+   "name": "sten",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/sten.glb"
+  },
+  {
+   "name": "trad",
+   "src": "avsnitt/101-var-ar-mamma/utkast-5/modeller/trad.glb"
+  },
+  {
+   "name": "sculta agg",
+   "src": "produktion/sculta/da1-agg/agg.glb"
+  },
+  {
+   "name": "sculta barrtrad",
+   "src": "produktion/sculta/da1-barrtrad/barrtrad.glb"
+  },
+  {
+   "name": "sculta buske",
+   "src": "produktion/sculta/da1-buske/buske.glb"
+  },
+  {
+   "name": "sculta buske-v2",
+   "src": "produktion/sculta/da1-buske-v2/buske.glb"
+  },
+  {
+   "name": "sculta buske-v3",
+   "src": "produktion/sculta/da1-buske-v3/buske.glb"
+  },
+  {
+   "name": "sculta floden",
+   "src": "produktion/sculta/da1-floden/floden.glb"
+  },
+  {
+   "name": "sculta ginkgo",
+   "src": "produktion/sculta/da1-ginkgo/ginkgo.glb"
+  },
+  {
+   "name": "sculta kottepalm",
+   "src": "produktion/sculta/da1-kottepalm/kottepalm.glb"
+  },
+  {
+   "name": "sculta ormbunke",
+   "src": "produktion/sculta/da1-ormbunke/ormbunke-liten.glb"
+  },
+  {
+   "name": "sculta ormbunke",
+   "src": "produktion/sculta/da1-ormbunke/ormbunke-mellan.glb"
+  },
+  {
+   "name": "sculta ormbunke",
+   "src": "produktion/sculta/da1-ormbunke/ormbunke-stor.glb"
+  },
+  {
+   "name": "sculta sten",
+   "src": "produktion/sculta/da1-sten/sten.glb"
+  },
+  {
+   "name": "sculta trad",
+   "src": "produktion/sculta/da1-trad/trad.glb"
+  },
+  {
+   "name": "sculta trollslanda",
+   "src": "produktion/sculta/da1-trollslanda/trollslanda.glb"
+  }
+ ]
+}
