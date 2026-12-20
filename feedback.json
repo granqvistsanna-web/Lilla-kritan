@@ -25407,5 +25407,65 @@
   "at": 1797720701522,
   "render": "2026-12-19 11:57 (v5: mättare färger och lite mörkare i hela filmen (19/12, too pale))",
   "fixedAt": 1797721132661
+ },
+ "qflquac7apmxtjbiid": {
+  "ep": "tittut-fordon",
+  "time": "0:50",
+  "sec": 50,
+  "tags": [],
+  "note": "try a more blue sky in bg",
+  "fixed": false,
+  "at": 1797631396213,
+  "render": "2026-12-18 23:01 (Utan vita kanter på fordonen; inga streck i sanden, tealgröna kullar, blekare himmel, kameran längre bort, ny sandhög)"
+ },
+ "0om46r9yqkmxtjchcn": {
+  "ep": "tittut-fordon",
+  "time": "1:54",
+  "sec": 114,
+  "tags": [],
+  "note": "odd cut here where tractor appear at edge left",
+  "fixed": false,
+  "at": 1797631441367,
+  "render": "2026-12-18 23:01 (Utan vita kanter på fordonen; inga streck i sanden, tealgröna kullar, blekare himmel, kameran längre bort, ny sandhög)"
+ },
+ "y4k3cdmrqymxtkfux4": {
+  "ep": "tittut-fordon",
+  "time": "1:06",
+  "sec": 66,
+  "tags": [],
+  "note": "dont go through edge or move wall",
+  "fixed": false,
+  "at": 1797633278536,
+  "render": "2026-12-18 23:17 (1:39 traktorn knuffar fyrkanten bakom tornet, gula cirkeln trillar ner och rullar iväg; utan vita kanter)"
+ },
+ "01tbkrei2cmxtkh4s1": {
+  "ep": "tittut-fordon",
+  "time": "1:51",
+  "sec": 111,
+  "tags": [],
+  "note": "make tractor be bakom klossarna nu kom den fram till vänster",
+  "fixed": false,
+  "at": 1797633337969,
+  "render": "2026-12-18 23:17 (1:39 traktorn knuffar fyrkanten bakom tornet, gula cirkeln trillar ner och rullar iväg; utan vita kanter)"
+ },
+ "fblckrpgwbmxtki07l": {
+  "ep": "tittut-fordon",
+  "time": "1:13",
+  "sec": 73,
+  "tags": [],
+  "note": "more teasing hinting by one item then another then reveal",
+  "fixed": false,
+  "at": 1797633378705,
+  "render": "2026-12-18 23:17 (1:39 traktorn knuffar fyrkanten bakom tornet, gula cirkeln trillar ner och rullar iväg; utan vita kanter)"
+ },
+ "933eguqcccmxwgjb45": {
+  "ep": "tittut-fordon",
+  "time": "1:25",
+  "sec": 85,
+  "tags": [],
+  "note": "more peeking and maybe first behind onething and then another and then from side",
+  "fixed": false,
+  "at": 1797808119557,
+  "render": "2026-12-19 11:55 (blåare himmel, lastbilen innanför kanten, traktorn retas bakom högen och hinken, tittut bakom klossarna, inget konstigt klipp före finalen)"
  }
 }
