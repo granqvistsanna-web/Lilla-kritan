@@ -1,5 +1,5 @@
 {
- "at": 1797763661,
+ "at": 1797763667,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1797763367,
    "start": 1797763367,
    "slut": 1797763542,
-   "kod": 0
-  },
-  {
-   "text": "stillbilder.sh",
-   "vad": "render",
-   "koad": 1797763397,
-   "start": 1797763397,
-   "slut": 1797763404,
    "kod": 0
   },
   {
@@ -101,7 +93,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797763626,
-   "start": 1797763657
+   "start": 1797763657,
+   "slut": 1797763667,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
