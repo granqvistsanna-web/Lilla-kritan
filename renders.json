@@ -1,14 +1,6 @@
 {
- "at": 1797789702,
+ "at": 1797789708,
  "jobb": [
-  {
-   "text": "manus5.mjs",
-   "vad": "render",
-   "koad": 1797786396,
-   "start": 1797786396,
-   "slut": 1797786419,
-   "kod": 0
-  },
   {
    "text": "manus5.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/enkel-scen",
    "vad": "kort bit",
    "koad": 1797789700,
-   "start": 1797789700
+   "start": 1797789700,
+   "slut": 1797789707,
+   "kod": 0
   }
  ]
 }
