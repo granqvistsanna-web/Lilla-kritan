@@ -1127,9 +1127,9 @@ impl Prov {
                 let x = -h.upp * w * 1.6 + if k + 1 == nn { h.nick } else { 0. };
                 sc[id].rotation = sc[id].rotation * rot_inom(i == DINO, namn, x, y, h.lut * w);
             }
-            // mammans svans i gången (Sanna 20/12: "add more movement to mom tail on walking"): svänger åt sidorna en gång per stegcykel
-            // och släpar efter höfterna (fasen längre efter och utslaget större ut mot spetsen). I profil syns svepet knappt, så svansen
-            // lyfts också lite från marken och gungar upp och ner i varje steg (bara uppåt, aldrig ner i marken); lägger sig mjukt på 1,2 s när hon stannar
+            // mammans svans i gången (Sanna 20/12: "add more movement to mom tail on walking"): böjer sig i en båge åt ena sidan, rak,
+            // åt andra sidan, en gång per stegcykel ("more curved", alla ben nästan i samma fas, spetsen släpar lite). Den lyfts också
+            // lite från marken och gungar upp och ner i varje steg (bara uppåt); lägger sig mjukt på 1,2 s när hon stannar
             let (svang, cyk) = if i == MAMMA {
                 ((0..=12).map(|s| f.vag.gar(t - 0.1 * s as f64) * (1. - mjuk(s as f64 / 12.))).fold(0., f64::max), f.vag.dist(t) / f.per_cykel)
             } else { (0., 0.) };
@@ -1137,7 +1137,7 @@ impl Prov {
                 if let Some(&id) = f.ben.get(*namn) {
                     let kf = k as f64;
                     let y = (1. - gar) * (0.05 + 0.03 * h.titt + h.svans) * (TAU * t / 2.6 - 0.7 * kf + fas).sin() + h.vifta * (TAU * t / 0.8 - 0.9 * kf).sin()
-                        + svang * (0.03 + 0.015 * kf) * (TAU * cyk - 0.6 * kf).sin();
+                        + svang * 0.07 * (TAU * cyk - 0.15 * kf).sin();
                     // lyftet: +z böjer mammans svansben uppåt (−z ner i marken, x vrider bara)
                     let z = svang * (0.03 + 0.01 * kf) * (0.6 + 0.4 * (2. * TAU * cyk - 0.6 * kf).sin());
                     sc[id].rotation = sc[id].rotation * rot_inom(i == DINO, namn, 0., y, z);
@@ -1156,7 +1156,23 @@ impl Prov {
             if let Some(&c) = f.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.012 * andas) as f32); }
             // den lägsta punkten på huden på marken (tårnas leder gav 1–3 cm luft under syskonen), sedan hoppet
             // stenarna bär: ingen hudpunkt under en stens yta (dinon kliver upp och ner längs stenen), hoppen läggs ovanpå
-            let hud = huden(sc, f);
+            let mut hud = huden(sc, f);
+            // mammans svans bär inte kroppen (Sanna 20/12: "now she is jumping on walk"): i gången doppade svansspetsen under fötterna och
+            // lyfte hela mamman 10–25 cm i varje steg. Hon står på kroppen, och svansen böjs upp vid roten när den skulle gå ner i marken
+            if i == MAMMA {
+                let sv: Vec<NodeId> = SVANS.iter().filter_map(|n| f.ben.get(*n).copied()).collect();
+                let ar_svans = |k: usize| { let (_, j, w) = &f.hud[k]; let m = (0..4).max_by(|a, b| w[*a].total_cmp(&w[*b])).unwrap(); sv.contains(&f.leder[j[m] as usize]) };
+                for _ in 0..3 {
+                    let kropp = (0..hud.len()).filter(|&k| !ar_svans(k)).map(|k| hud[k].y).fold(f32::INFINITY, f32::min);
+                    let Some(k) = (0..hud.len()).filter(|&k| ar_svans(k)).min_by(|&a, &b| hud[a].y.total_cmp(&hud[b].y)) else { break };
+                    let Some(&rb) = f.ben.get("tail_01") else { break };
+                    if hud[k].y >= kropp { break; }
+                    let bas = sc.world_matrix(rb).w_axis.truncate();
+                    let l = ((hud[k].x - bas.x).powi(2) + (hud[k].z - bas.z).powi(2)).sqrt().max(0.3);
+                    sc[rb].rotation = sc[rb].rotation * rot(0., 0., ((kropp - hud[k].y + 0.005) / l).atan() as f64);
+                    hud = huden(sc, f);
+                }
+            }
             let lagst = hud.iter().map(|p| p.y).fold(f32::INFINITY, f32::min);
             if lagst.is_finite() {
                 let bar = hud.iter().map(|p| self.sten_hojd(p.x, p.z, t) - (p.y - lagst)).fold(0f32, f32::max);
