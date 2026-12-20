@@ -1152,8 +1152,7 @@ impl Prov {
                 if let Some(&o) = f.ben.get(VINK_BEN.0) { sc[o].rotation = sc[o].rotation * rot(-1.5 * l, 0., -0.12 * l + 0.22 * v); }
                 if let Some(&n) = f.ben.get(VINK_BEN.1) { sc[n].rotation = sc[n].rotation * rot(0.35 * l, 0., 0.); }
             }
-            let andas = (TAU * t / (2.6 + 0.3 * i as f64) + fas).sin() * (1. - gar);
-            if let Some(&c) = f.ben.get("chest") { sc[c].scale = Vec3::splat((1. + 0.012 * andas) as f32); }
+            // ingen andning i vila (Sanna 20/12: "remove the breathing animation")
             // den lägsta punkten på huden på marken (tårnas leder gav 1–3 cm luft under syskonen), sedan hoppet
             // stenarna bär: ingen hudpunkt under en stens yta (dinon kliver upp och ner längs stenen), hoppen läggs ovanpå
             let mut hud = huden(sc, f);
