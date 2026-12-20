@@ -105,8 +105,10 @@ function vrid(namn, x, y, z) { const b = BEN[namn]; if (!b) return; b.quaternion
 // provpose: huvudet lutar och vrids mot kameran, halsen böjs, svansen svänger, ena framfoten lyfts
 const DEKALER = [], OGONEN = [], EXPORT = { ogon: [], kinder: [], prickar: [], mun: [], nos: [] };
 // skuggan under ögonen (värdena följer med i ansikte.json; ?skugga=0.23 ändrar styrkan)
-const SKUGGA = { bredd: 1.3, hojd: 0.5, ner: 0.7, opacitet: +(q.get('skugga') || 0.23), farg: '#5a2e1a' };
-const SKUGG_TEX = rund(`rgba(90,46,26,${SKUGGA.opacitet})`, 0);
+// Sanna 20/12 (andra omgången): tonal, huden i skugga, aldrig avklippt. Färgen är huden under ögat ur texturen (#fccd6b, uv 0,728/0,652)
+// med samma kulör, 20 % lägre ljushet och lite mer mättnad; styrka 0,5
+const SKUGGA = { bredd: 1.3, hojd: 0.5, ner: 0.7, opacitet: +(q.get('skugga') || 0.5), farg: q.get('skuggfarg') || '#fab42a' };
+const SKUGG_TEX = rund(`rgba(${[1, 3, 5].map(i => parseInt(SKUGGA.farg.slice(i, i + 2), 16)).join(',')},1)`, 0.3);   // full färg i mitten (0,3 av radien), sedan en lång mjuk kant
 if (!q.has('utanskugga')) EXPORT.ogonskugga = SKUGGA;
 // punkt + normal i benets eget rum (samma som i glb:n, för fframes)
 function lokal(ben, p, n) { const lp = ben.worldToLocal(p.clone()), ln = n.clone().transformDirection(ben.matrixWorld.clone().invert()); return { ben: ben.name, p: lp.toArray().map(v => +v.toFixed(5)), n: ln.toArray().map(v => +v.toFixed(4)) }; }
@@ -136,8 +138,8 @@ function ogonDekal(sida = 1) {
   const glans = new THREE.Mesh(new THREE.CircleGeometry(0.018, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, ...OFF }));
   // skuggan under ögat (Sanna 20/12, samma för alla DA-1-figurer): en mjuk oval 1,3 × ögats bredd och 0,5 × dess höjd, mitten 0,7 × ögats
   // höjd under ögats mitt, i munnens färg, högst 0,23. Huden: den står kvar när ögat blinkar, och ligger under ögat (bakom det i djupet).
-  if (!q.has('utanskugga')) { const sk = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: SKUGG_TEX, transparent: true, depthWrite: false, depthTest: false }));   // utan djuptest: med djupförskjutning klipptes kanten av kinden; döljs med ögat när huvudet skymmer det
-    sk.scale.set(SKUGGA.bredd * 0.055, SKUGGA.hojd * 0.068, 1); sk.position.set(0, -SKUGGA.ner * 0.136, -0.002); g.add(sk); }
+  if (!q.has('utanskugga')) { const sk = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: SKUGG_TEX, transparent: true, opacity: SKUGGA.opacitet, depthWrite: false, depthTest: false }));   // utan djuptest: med djupförskjutning klipptes kanten av kinden; döljs med ögat när huvudet skymmer det
+    sk.scale.set(SKUGGA.bredd * 0.055, SKUGGA.hojd * 0.068, 1); sk.position.set(0, -SKUGGA.ner * 0.136, 0); sk.renderOrder = 2; g.add(sk); g.userData.skugga = sk; }   // lika långt ut som ögat, ritas efter huvudet
   glans.position.set(0.016, 0.024, 0.002);
   g.add(svart, glans); g.userData.svart = svart; g.userData.glans = glans; return g;
 }
@@ -463,6 +465,14 @@ function rita() {
     // skymt av pannan eller nosen (en stråle från kameran når huden före ögat): dolt, annars syns det genom kanten
     if (d.visible && lista === OGONEN) { const rk = new THREE.Raycaster(kam.position, _p.clone().sub(kam.position).normalize()), h = rk.intersectObjects(mesher, false)[0];
       if (h && h.distance < kam.position.distanceTo(_p) - 0.03 * st.y) d.visible = false; }
+    // skuggan klipps aldrig: fem punkter i den (mitten och 0,75 ut åt fyra håll) ska ligga på synlig hud, annars tonas den bort,
+    // så den varken skärs av huvudet eller går ut över konturen
+    const sk = lista === OGONEN && d.userData.skugga;
+    if (sk && d.visible) { let ok = 0;
+      for (const [x, y] of [[0, 0], [0.75, 0], [-0.75, 0], [0, 0.75], [0, -0.75]]) { const w = sk.localToWorld(new THREE.Vector3(x, y, 0)), avst = kam.position.distanceTo(w);
+        const h = new THREE.Raycaster(kam.position, w.clone().sub(kam.position).normalize()).intersectObjects(mesher, false)[0];
+        if (h && Math.abs(h.distance - avst) < 0.035 * st.y) ok++; }
+      sk.material.opacity = SKUGGA.opacitet * Math.pow(ok / 5, 1.5); }
   }
   r.render(scen, kam);
 }

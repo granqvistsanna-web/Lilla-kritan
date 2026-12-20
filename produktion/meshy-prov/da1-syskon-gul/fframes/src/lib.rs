@@ -46,6 +46,8 @@ struct Spec {
     /// halsens ben nerifrån och upp med sin del av vridningen; det sista nickar
     hals: &'static [(&'static str, f64)],
     mun_storlek: f32, mun_farg: &'static str, kind_farg: &'static str, tunga: &'static str, mun_id: &'static str, fransar: bool,
+    /// skuggan under ögat om figurens ansikte.json inte har ogonskugga än (hjälten och mamman: deras sessioner exporterar den)
+    skugga: (&'static str, f64),
     /// när figuren vänder sig mot kameran och ler (s)
     titt: f64,
     blinkar: &'static [f64],
@@ -55,15 +57,15 @@ const FIGURER: [Spec; 3] = [
     // mamman längst bak (lila kontur, ansiktet ur Mat i trädet, fransar)
     Spec { glb: include_bytes!("../../../da1-mamma/mamma-lila-rigg.glb"), ansikte: include_str!("../../../da1-dino/mat-i-tradet/mamma-ansikte.json"), tex: None,
         skala: 2.57, z: -2.6, kontur: 0x5E3A86, hals: &[("neck_01", 0.25), ("neck_02", 0.22), ("neck1", 0.2), ("neck2", 0.18), ("neck_05", 0.15), ("head", 0.)],
-        mun_storlek: 1.0, mun_farg: "#4A2660", kind_farg: "#F07BB0", tunga: "#C25A8E", mun_id: "mun0", fransar: true, titt: 3.6, blinkar: &[1.4, 5.9, 8.3] },
+        mun_storlek: 1.0, mun_farg: "#4A2660", kind_farg: "#F07BB0", tunga: "#C25A8E", mun_id: "mun0", fransar: true, skugga: ("#8C6CBC", 0.45), titt: 3.6, blinkar: &[1.4, 5.9, 8.3] },
     // hjälten i mitten
     Spec { glb: include_bytes!("../../../da1-dino/dino3-rigg.glb"), ansikte: include_str!("../../../da1-dino/ansikte.json"), tex: Some(include_bytes!("../../../da1-dino/mat-i-tradet/media/dino-tex-krita.png")),
         skala: 1.0, z: 0.85, kontur: 0xB23A62, hals: &[("neck1", 0.4), ("head", 0.6)],
-        mun_storlek: 0.46, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "mun1", fransar: false, titt: 2.2, blinkar: &[0.9, 4.6, 7.7] },
+        mun_storlek: 0.46, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "mun1", fransar: false, skugga: ("#E86A86", 0.45), titt: 2.2, blinkar: &[0.9, 4.6, 7.7] },
     // det gula syskonet längst fram, skala 0,9 (Sanna 20/12)
     Spec { glb: include_bytes!("../../syskon-gul3-rigg.glb"), ansikte: include_str!("../../ansikte.json"), tex: None,
         skala: 0.9, z: 3.0, kontur: 0xB5651D, hals: &[("neck_01", 0.4), ("neck1", 0.6)],
-        mun_storlek: 0.85, mun_farg: "#5A2E1A", kind_farg: "rgba(245,120,80,0.5)", tunga: "#D9734E", mun_id: "mun2", fransar: false, titt: 0.8, blinkar: &[3.1, 6.4] },
+        mun_storlek: 0.85, mun_farg: "#5A2E1A", kind_farg: "rgba(245,120,80,0.5)", tunga: "#D9734E", mun_id: "mun2", fransar: false, skugga: ("#FAB42A", 0.5), titt: 0.8, blinkar: &[3.1, 6.4] },
 ];
 
 struct Figur {
@@ -114,7 +116,10 @@ impl Familj {
             if spec.mun_id == "mun1" && nos.len() == 2 { let c = (nos[0].p + nos[1].p) * 0.5; for (i, n) in nos.iter_mut().enumerate() { n.p = c + vec3(if i == 0 { -0.03 } else { 0.03 }, 0., 0.); } }
             let ans = Ansikte { ogon: las("ogon"), nos, kinder: las("kinder"), mun, huvud,
                 s: a["skala"].as_f64().unwrap() / 1.9 * spec.skala as f64,
-                mun_storlek: spec.mun_storlek, mun_farg: spec.mun_farg, kind_farg: spec.kind_farg, tunga: spec.tunga, mun_id: spec.mun_id, fransar: spec.fransar };
+                mun_storlek: spec.mun_storlek, mun_farg: spec.mun_farg, kind_farg: spec.kind_farg, tunga: spec.tunga, mun_id: spec.mun_id, fransar: spec.fransar,
+                skugga: match a["ogonskugga"].as_object() {
+                    Some(o) => (Box::leak(o["farg"].as_str().unwrap_or(spec.skugga.0).to_uppercase().into_boxed_str()), o["opacitet"].as_f64().unwrap_or(spec.skugga.1)),
+                    None => spec.skugga } };
             let tar = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"].iter().filter_map(|n| inst.find(&farg, n)).collect();
             figurer.push(Figur { spec, ben, ans, tar });
         }
