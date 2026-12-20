@@ -132,3 +132,7 @@ Vinklarna hålls inom riggtestets säkra områden (`../prov-rigg/README.md`, 20/
 ## Sannas referenser 20/12
 
 Två ark med tecknade ansikten (andras teckningar, inte kopierade). Lånade principer: ögonlock som skär ögat (nöjd, ledsen), kinder som trycker upp ögat i ett leende med öppna ögon, avslappnat blundande, blinkning med ett öga, darrig mun, putmun och spetsad mun, och asymmetri överallt (snett leende, ett bryn, huvudet på sned).
+
+## Förslag: mjukare toonkant i närbild (20/12, inte standard)
+
+Skuggkanten (`feGaussianBlur` i `#toon`) är 3,2 px oavsett hur stor figuren är i bild. Det är inställt i helbild; i närbild blir kanten hård, som en rak diagonal över ansiktet. `TOON_SKALA=1` skalar suddet med figurens storlek i bild (bildpunkter per meter vid roten) mot plattans kroppshöjd 430 px (`format/bildutsnitt.md`; hjälten 1,56 m, alltså 276 px/m), aldrig under 3,2. I den här kameran blir det 8,5 px. Före och efter, fyra uttryck: `fore-efter/toon-kant.jpg`. Sanna avgör; standarden är oförändrad.

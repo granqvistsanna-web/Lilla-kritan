@@ -557,6 +557,9 @@ impl Video for Dino {
         let Some(ang) = ctx.get_image("ang.jpg") else { return Svgr::empty() };
         let sk = cam.project(vec3(pos.x, 0., pos.z), WIDTH as f32, HEIGHT as f32).map_or([-9999.; 2], |q| [q.x as f64, q.y as f64]);
         let skr = cam.pixel_size(vec3(pos.x, 0., pos.z), 1.0, HEIGHT as f32) as f64;
+        // toonkantens mjukhet: 3,2 px (inställt i helbild). TOON_SKALA=1 (förslag 20/12, inte standard): skalas med figurens
+        // storlek i bild mot plattans kroppshöjd 430 px (format/bildutsnitt.md; hjälten 1,56 m → 276 px/m), aldrig under 3,2
+        let toon_mjuk = if std::env::var_os("TOON_SKALA").is_some() { 3.2 * (skr / 276.).max(1.) } else { 3.2 };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
             <defs>
                 <filter id="toon" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
@@ -565,7 +568,7 @@ impl Video for Dino {
                         <feFuncG type="discrete" tableValues="0.76 0.865 0.985 0.985" />
                         <feFuncB type="discrete" tableValues="0.86 0.91 0.95 0.95" />
                     </feComponentTransfer>
-                    <feGaussianBlur stdDeviation="3.2" />
+                    <feGaussianBlur stdDeviation={toon_mjuk} />
                 </filter>
                 <filter id="suddig"><feGaussianBlur stdDeviation="4" /></filter>
                 <mask id="dinoform" mask-type="alpha"><image href={bm.href()} x="0" y="0" width="1920" height="1080" /></mask>
