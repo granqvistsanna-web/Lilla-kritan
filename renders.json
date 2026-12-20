@@ -1,5 +1,5 @@
 {
- "at": 1797799034,
+ "at": 1797799036,
  "jobb": [
   {
    "text": "produktion/da2/enkel-scen",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/meshy-prov/kanin/kanin3-film.mjs",
    "vad": "render",
-   "koad": 1797799033
+   "koad": 1797799033,
+   "start": 1797799034
   }
  ]
 }
