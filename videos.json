@@ -16925,7 +16925,7 @@
  },
  "073-de": {
   "name": "073 Kaninen och stjärnorna i boken (tyska)",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-titta-en-bok",
@@ -17177,7 +17177,7 @@
  },
  "067-de": {
   "name": "067 Grodan och badbollen i boken (tyska)",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-titta-en-bok",
@@ -18107,7 +18107,7 @@
   "duration": 259.8,
   "rendered": "2026-12-17 15:51 (slutrendering)",
   "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "approved": 1797520430138
  },
  "049-pl": {
@@ -18115,7 +18115,7 @@
   "duration": 307.4,
   "rendered": "2026-12-17 15:49 (slutrendering)",
   "file": "avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "approved": 1797520433657
  },
  "021-pl": {
@@ -18123,7 +18123,7 @@
   "duration": 219.9,
   "rendered": "2026-12-17 15:39 (slutrendering)",
   "file": "avsnitt/021-hunden-leker/film/avsnitt-021-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "approved": 1797520434824
  },
  "024-pl": {
@@ -18131,7 +18131,7 @@
   "duration": 177.6,
   "rendered": "2026-12-17 15:39 (slutrendering)",
   "file": "avsnitt/024-lammet-klar-pa-sig/film/avsnitt-024-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "024 Baranek się ubiera (PL)",
   "approved": 1797520436150
  },
@@ -18157,7 +18157,7 @@
   "duration": 246.5,
   "rendered": "2026-12-17 16:14 (slutrendering)",
   "file": "avsnitt/028-leoparden-bygger-i-sanden/film/avsnitt-028-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "028 Lamparcik buduje w piasku (polska)",
   "approved": 1797523217008
  },
@@ -18166,7 +18166,7 @@
   "duration": 261.5,
   "rendered": "2026-12-17 16:13 (slutrendering)",
   "file": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Zebran går och lägger sig (polska)",
   "approved": 1797523218424
  },
@@ -18215,7 +18215,7 @@
   "duration": 263.9,
   "rendered": "2026-12-17 16:13 (slutrendering)",
   "file": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "027 Zebran plockar undan (PL)",
   "approved": 1797523219474
  },
@@ -18224,7 +18224,7 @@
   "duration": 338.4,
   "rendered": "2026-12-17 16:15 (slutrendering)",
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "058 Pandan leker ute (polska)",
   "approved": 1797523214948
  },
