@@ -22,7 +22,7 @@ Nio ben byggda i sidan, vikterna räknade ur var punkten sitter (mjuka övergån
 
 ## 2D-ansiktet (förslag, inte godkänt)
 
-`?ogon=[[1000,395]]&mun=[[1040,474],[1065,489],[1092,497],[1118,500]]&kinder=[[955,448]]&nos=[[1135,482]]` (pixlar i vy 0, 1920×1080).
+`?ogon=[[1000,395]]&mun=[[955,438],[970,460],[1000,477],[1045,489],[1090,497],[1130,503],[1150,507]]&kinder=[[955,448]]&nos=[[1100,462]]` (pixlar i vy 0, 1920×1080).
 Ögat strax ovanför näbbroten som på klistermärket, en rosa kind, ett leende längs näbben i mörkbrunt (`?munfarg`, standard `5a2a1a`) som böjer uppåt mot kinden.
 
 **Inget klipps** (Sanna 20/12: *"mouth dont show fully"*, *"eyes clipped too"*):

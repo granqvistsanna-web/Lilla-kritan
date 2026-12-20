@@ -145,6 +145,7 @@ function trff(x, y) { ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 5
 // sjunker in i huden i kanterna och klipps (Sanna 20/12: "eyes clipped too"). Ögat ritas i en canvas: svart oval + två högdagrar.
 const SIDOR = [];   // munnar, kinder och näsborrar: tonas bort när de vänder sig från kameran (annars en flisa i huvudets kant, 20/12)
 const sida = (d, p, n) => { d.userData.p = BEN.huvud.worldToLocal(p.clone()); d.userData.n = n.clone().transformDirection(BEN.huvud.matrixWorld.clone().invert()).normalize(); SIDOR.push(d); };
+const OGONSKUGGA = { bredd: 1.3, hojd: 0.5, ned: 0.7, opacitet: +(q.get('skugga') ?? 0.22) };
 const OGONEN = [], OGA_R = [0.055, 0.068], RUTA = 0.16;   // ovalens radier och dekalens sida, i dinons mått (skalas med SK)
 const ogaTex = (() => { const cache = {}; return (b, glad = 0, stor = 1) => {
   const k = b > 0.7 ? 1 : b > 0.3 ? 0.5 : 0.08, nyckel = glad > 0.5 ? 'glad' : stor > 1.05 ? 'stor' : k; if (cache[nyckel]) return cache[nyckel];
@@ -170,6 +171,16 @@ for (const [x, y] of JSON.parse(q.get('ogon') || '[]')) {
     const g = new DecalGeometry(kropp, p, riktare.rotation.clone(), new THREE.Vector3(RUTA * SK, RUTA * SK, 0.08));
     const d = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: ogaTex(1), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }));
     d.renderOrder = 2; scen.add(d); EXPORT.ogon.push(lokal(p, n)); BEN.huvud.attach(d); OGONEN.push(d);
+    { // mjuk skugga under ögat (alla DA-1-figurer, 20/12): suddig oval 1,3 × ögats bredd, 0,5 × höjden, mitten 0,7 × höjden under ögats mitt,
+      // munnens färg, 0,22. Hud, inte öga: ligger kvar när ögat blinkar eller blir en båge, under ögat (renderOrder 1), döljs med ögat.
+      const B = 2 * OGA_R[0] * SK, Hh = 2 * OGA_R[1] * SK, SIDA2 = 2 * RUTA * SK, N2 = 256, c = document.createElement('canvas'); c.width = c.height = N2;
+      const x = c.getContext('2d'), k = N2 / SIDA2; x.filter = `blur(${0.18 * Hh * k}px)`; x.fillStyle = '#' + (q.get('munfarg') || '5a2a1a');
+      x.globalAlpha = OGONSKUGGA.opacitet; x.beginPath(); x.ellipse(N2 / 2, N2 / 2 + OGONSKUGGA.ned * Hh * k, OGONSKUGGA.bredd * B / 2 * k, OGONSKUGGA.hojd * Hh / 2 * k, 0, 0, 2 * Math.PI); x.fill();
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      const sk = new THREE.Mesh(new DecalGeometry(kropp, p, riktare.rotation.clone(), new THREE.Vector3(SIDA2, SIDA2, 0.08)),
+        new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 }));
+      sk.renderOrder = 1; scen.add(sk); BEN.huvud.attach(sk); d.userData.skugga = sk;
+    }
     d.userData.p = BEN.huvud.worldToLocal(p.clone()); d.userData.n = n.clone().transformDirection(BEN.huvud.matrixWorld.clone().invert());
   }
 }
@@ -251,7 +262,7 @@ if (q.get('nos')) dekaler(JSON.parse(q.get('nos')), rundTex('rgba(90,42,26,0.92)
 if (q.get('uv')) {   // ?uv=[[x,y],…] i vy 0: världspunkter, för att hitta ansiktet
   console.error('PUNKTER ' + JSON.stringify(JSON.parse(q.get('uv')).map(([x, y]) => { const h = trff(x, y); return h && h[0].toArray().map(v => +v.toFixed(3)); })));
 }
-if (q.has('export')) console.error('EXPORT ' + JSON.stringify({ ...EXPORT, rigg: RIGG, foralder: FORALDER, rak: +(q.get('rak') ?? 0.36), skala: +st.y.toFixed(4) }));
+if (q.has('export')) console.error('EXPORT ' + JSON.stringify({ ...EXPORT, ogonskugga: { ...OGONSKUGGA, farg: '#' + (q.get('munfarg') || '5a2a1a') }, rigg: RIGG, foralder: FORALDER, rak: +(q.get('rak') ?? 0.36), skala: +st.y.toFixed(4) }));
 
 // ---- flygningen ----
 // Hållning: kroppen lutas framåt (LUTA runt x: huvudet framåt, ryggen upp), huvudet böjs tillbaka (NICK) så näbben pekar framåt,
@@ -365,7 +376,7 @@ window.DURATION = FLYG ? 8 : LANDA ? 7 : UTTRYCK ? 9 : 2;
 // ett öga som vänder sig bort från kameran döljs, annars syns en flisa av det i huvudets kant (flygvyn, 20/12)
 function ogonSyns() { hel.updateMatrixWorld(true); for (const d of OGONEN) {
   const p = d.userData.p.clone().applyMatrix4(BEN.huvud.matrixWorld), n = d.userData.n.clone().transformDirection(BEN.huvud.matrixWorld);
-  d.visible = n.dot(kam.position.clone().sub(p).normalize()) > +(q.get('ogongrans') ?? 0.2); }
+  d.visible = n.dot(kam.position.clone().sub(p).normalize()) > +(q.get('ogongrans') ?? 0.2); if (d.userData.skugga) d.userData.skugga.visible = d.visible; }
   for (const d of SIDOR) { const p = d.userData.p.clone().applyMatrix4(BEN.huvud.matrixWorld), n = d.userData.n.clone().transformDirection(BEN.huvud.matrixWorld);
     const a = ss(n.dot(kam.position.clone().sub(p).normalize()), 0.12, 0.32); d.material.opacity = a; d.visible = a > 0.01; } }
 window.seek = async t => {
