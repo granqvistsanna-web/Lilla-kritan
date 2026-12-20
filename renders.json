@@ -1,14 +1,6 @@
 {
- "at": 1797800892,
+ "at": 1797800911,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/katt/index.html",
-   "vad": "render",
-   "koad": 1797794823,
-   "start": 1797794823,
-   "slut": 1797794869,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/katt/index.html",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/meshy-prov/kanin/kanin3-film.mjs",
    "vad": "render",
    "koad": 1797800890,
-   "start": 1797800890
+   "start": 1797800890,
+   "slut": 1797800910,
+   "kod": 0
   }
  ]
 }
