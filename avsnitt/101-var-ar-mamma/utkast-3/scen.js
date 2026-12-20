@@ -211,8 +211,8 @@ function karta(o, T) {
   const v = ritBana([VAGEN], o.vag, { attr: 'fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"', t: 0 });
   let k = KARTA_BAS.replace('{MASK}', v.html)
     + `<path d="${VAGEN}" fill="none" stroke="#C0631F" stroke-width="15" stroke-linecap="round" stroke-dasharray="0.1 30" mask="url(#vagm)" filter="url(#kf)"/>`
-    + `<circle cx="${DINOP[0]}" cy="${DINOP[1]}" r="74" fill="#FFFFFF"/><circle cx="${DINOP[0]}" cy="${DINOP[1]}" r="66" fill="#F8D2CC"/>`
-    + `<image href="${DINO_DATA}" x="${DINOP[0] - 167}" y="${DINOP[1] - 96}" width="200" height="200" clip-path="url(#dinoc)"/>`;
+    + `<circle cx="${DINOP[0]}" cy="${DINOP[1]}" r="74" fill="#FFFFFF"/><circle cx="${DINOP[0]}" cy="${DINOP[1]}" r="66" fill="#F6DC94"/>`
+    + `<image href="${DINO_DATA}" x="${DINOP[0] - 66}" y="${DINOP[1] - 66}" width="132" height="132" clip-path="url(#dinoc)"/>`;
   let spets = v.spets;
   if (o.kam) { const r = ritBana([KAM], o.kam.k, { attr: `fill="none" stroke="#6A4CA6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"`, t: T });
     k += `<g transform="translate(${MAMMAP[0]} ${MAMMAP[1]})"><path d="${KAM}" fill="#B79CE0" stroke="#fff" stroke-width="8" stroke-linejoin="round" opacity="${mjuk(o.kam.f).toFixed(3)}"/><g opacity="${linjeOpacitet(o.kam.f).toFixed(3)}">${r.html}</g></g>`;
@@ -427,7 +427,8 @@ function sparMarke(u, T) {
   return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(s * vand * h0 / 602).toFixed(4)} ${(s * h0 / 602).toFixed(4)}) translate(-268 -301)"><image href="${BLD_DATA.spar}" width="536" height="602"/></g>`;
 }
 
-// dinons märke på kartan: pappersdockans huvud
-{ const c = duk(400, 400), x = c.getContext('2d'); rita(x, FIG.dinon, { mun: 'glad' }, 0, 100, 760, 720, true); DINO_DATA = c.toDataURL('image/png'); }
+// dinons märke på kartan: hjältens huvud ur utkast 4 (3D, glad, 36,5 s) med egen vit kant på klistermärkets gyllene platta
+// (skillen klistermarken). Pappersdockans huvud blev en rosa klump i den lilla cirkeln (granskningen 20/12)
+DINO_DATA = await dataURL(new URL('hjalten-klister.png', location.href).pathname);
 window.LANGD = LANGD; window.RADER = RADER.map(({ id, t, d }) => ({ id, t, d }));
 window.klar = true;
