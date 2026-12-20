@@ -1,5 +1,5 @@
 {
- "at": 1797775645,
+ "at": 1797775715,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/../../../target-rust/release/var-ar-mamma101-u5",
@@ -120,6 +120,11 @@
    "start": 1797775639,
    "slut": 1797775644,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/101-var-ar-mamma/utkast-5/scenprov.sh",
+   "vad": "render",
+   "koad": 1797775714
   }
  ]
 }
