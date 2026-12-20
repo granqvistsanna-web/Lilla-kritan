@@ -21,12 +21,16 @@ const FPS: usize = 30;
 const LANGD: f64 = 18.6;
 const PAPPER: &str = "#F6EFE4";
 const KONTUR_TJOCK: f32 = 0.011;
-const SKUGGA: &str = "#5A4A7A";
 /// alla nickar tillsammans (två nickar) och blundar glatt
 const SLUTNICK: f64 = 16.0;
-/// kameran: still, från sidan (åt −x), lite ovanifrån; +z är höger i bild
-const KAM_POS: [f32; 3] = [-12.5, 2.3, 0.];
-const KAM_MAL: [f32; 3] = [2.2, 1.25, 0.];
+/// kameran: still, från sidan (åt −x); +z är höger i bild. Matchad mot ängens bild (Sanna 20/12: "the grass overly them, so it looks
+/// like they float in air"): horisonten ligger på bildrad HORISONT, så att fötterna landar på det öppna ängsgolvet nedanför
+/// grästuvorna (främre raden runt y 1040, bakre runt 945) och marken krymper med djupet som i bilden
+const HORISONT: f32 = 622.;
+const KAM_POS: [f32; 3] = [-12.2, 2.42, 0.];
+const KAM_MAL: [f32; 3] = [-12.2 + 20., 2.42 + 20. * (HORISONT - 540.) / 2015., 0.];
+/// ängsgolvets skugga: grön, inte grå
+const SKUGGA: &str = "#3E7A5C";
 const KAM_FOV: f64 = 30.;
 
 fn mjuk(x: f64) -> f64 { let x = x.clamp(0., 1.); x * x * (3. - 2. * x) }
@@ -88,23 +92,23 @@ const TAR: [&str; 4] = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"];
 const FIGURER: [Spec; 7] = [
     // bakre raden: långhalsen från höger (långsammast, går först), mamman från vänster
     Spec { glb: include_bytes!("../../../da1-langhals/langhals4-rigg.glb"), ansikte: include_str!("../../../da1-langhals/ansikte.json"), tex: Some(include_bytes!("../farg/langhals.jpg")),
-        skala: 2.0, x: 4.8, z: 4.7, sida: -1., start: 0.0, tempo: 1.45,
+        skala: 2.0, x: 3.8, z: 4.7, sida: -1., start: 0.0, tempo: 1.45,
         gang: Gang::Bakad { json: include_str!("../../../da1-langhals/cow-walk.json"), tid: 1.6, fart: 0.15, hoft: 0.6, ta: 0.3, lar: ["frontUpr.L", "frontUpr.R", "rearLwr.L", "rearLwr.R"] },
         kontur: 0x2F6E52, hals: &[("neck1", 0.25), ("neck1b", 0.25), ("neck1c", 0.25), ("neck2", 0.25), ("head", 0.)], titt: 0.25, vrid0: 0.3,
         mun_ben: None, ogon_storlek: 0.7, mun_storlek: 1.0, mun_farg: "#2F5E48", kind_farg: "rgba(255,110,135,0.55)", tunga: "#E0607F", mun_id: "mun0", fransar: false, blinkar: &[4.1, 9.7, 13.2], skugga: Some(("#4FA582", 0.45)) },
     Spec { glb: include_bytes!("../../../da1-mamma/mamma3-lila-rigg.glb"), ansikte: include_str!("../../../da1-dino/mat-i-tradet/mamma-ansikte.json"), tex: None,
-        skala: 2.57, x: 4.8, z: -4.3, sida: 1., start: 5.6, tempo: 1.0,
+        skala: 2.57, x: 3.8, z: -4.3, sida: 1., start: 5.6, tempo: 1.0,
         gang: Gang::Bakad { json: include_str!("../../../da1-mamma/dog-walk.json"), tid: 1.3, fart: 0.42, hoft: 0.7, ta: 1.0, lar: ["clavicle.L", "clavicle.R", "rearLeg.L_01", "rearLeg.R_01"] },
         kontur: 0x5E3A86, hals: &[("neck_01", 0.25), ("neck_02", 0.22), ("neck1", 0.2), ("neck2", 0.18), ("neck_05", 0.15), ("head", 0.)], titt: 1.15, vrid0: 0.,
         mun_ben: None, ogon_storlek: 1.0, mun_storlek: 1.0, mun_farg: "#4A2660", kind_farg: "#F07BB0", tunga: "#C25A8E", mun_id: "mun1", fransar: true, blinkar: &[3.0, 8.8, 13.6], skugga: None },
     // mellanraden: triceratopsen från vänster, stegosaurusen från höger
     Spec { glb: include_bytes!("../../../da1-triceratops/triceratops3-rigg.glb"), ansikte: include_str!("../../../da1-triceratops/ansikte.json"), tex: Some(include_bytes!("../farg/trice.jpg")),
-        skala: 1.64, x: 2.3, z: -2.6, sida: 1., start: 0.8, tempo: 1.0,
+        skala: 1.64, x: 1.8, z: -2.6, sida: 1., start: 0.8, tempo: 1.0,
         gang: Gang::Bakad { json: include_str!("../../../da1-triceratops/cat-walk.json"), tid: 1.6, fart: 0.47, hoft: 1.0, ta: 1.0, lar: ["frontUpr.L", "clavicle.R", "rearLwr.L", "rearLwr.R"] },
         kontur: 0x2C5A86, hals: &[("neck1", 0.39), ("head", 0.61)], titt: 1.15, vrid0: 0.,
         mun_ben: None, ogon_storlek: 1.15, mun_storlek: 1.0, mun_farg: "#243A5A", kind_farg: "rgba(255,110,135,0.55)", tunga: "#E0607F", mun_id: "mun2", fransar: false, blinkar: &[2.6, 7.9, 12.4], skugga: Some(("#5E9FC6", 0.4)) },
     Spec { glb: include_bytes!("../../../da1-stegosaurus/stegosaurus4-rigg.glb"), ansikte: include_str!("../../../da1-stegosaurus/ansikte.json"), tex: Some(include_bytes!("../farg/stego.jpg")),
-        skala: 1.87, x: 2.3, z: 1.9, sida: -1., start: 3.6, tempo: 1.0,
+        skala: 1.87, x: 1.8, z: 1.9, sida: -1., start: 3.6, tempo: 1.0,
         gang: Gang::Bakad { json: include_str!("../../../da1-stegosaurus/cat-walk.json"), tid: 1.6, fart: 0.55, hoft: 1.0, ta: 1.0, lar: ["clavicle.L", "clavicle.R", "rearLeg.L_01", "rearUpr.R"] },
         kontur: 0xA4423A, hals: &[("neck1", 0.39), ("neck2", 0.61)], titt: 1.15, vrid0: 0.,
         mun_ben: None, ogon_storlek: 0.9, mun_storlek: 1.0, mun_farg: "#7E2C26", kind_farg: "rgba(255,110,135,0.55)", tunga: "#E0607F", mun_id: "mun3", fransar: false, blinkar: &[3.4, 10.2, 13.9], skugga: Some(("#D9685C", 0.4)) },
@@ -129,6 +133,11 @@ const FIGURER: [Spec; 7] = [
 ];
 
 /// halva bildens bredd (i världens enheter) på en rads avstånd
+/// en färg blandad en bit mot papperet (konturen ska inte bli för mörk mot den mjuka ängen)
+fn ljusare(c: u32, k: f32) -> Rgb {
+    let f = |v: u32, p: f32| ((v & 255) as f32 * (1. - k) + p * k).round() as u32;
+    Rgb::hex((f(c >> 16, 246.) << 16) | (f(c >> 8, 239.) << 8) | f(c, 228.))
+}
 fn halvbredd(x: f32) -> f32 { (x - KAM_POS[0]) * ((KAM_FOV / 2.).to_radians().tan() as f32) * WIDTH as f32 / HEIGHT as f32 }
 
 struct Figur {
@@ -193,7 +202,7 @@ impl Prov {
             let (geo, sk, map) = { let m = farg[mid].mesh_mut().unwrap(); (m.geometry.clone(), m.skin.clone(), m.material.map.clone()) };
             { let m = farg[mid].mesh_mut().unwrap(); let mut mat = Material::unlit(Rgb::WHITE);
                 mat.map = spec.tex.and_then(|t| Texture::decode(t).ok()).map(std::sync::Arc::new).or(map); m.material = mat; m.cast_shadow = false; }
-            let mut s = Node::mesh(skal_tjock(&geo, KONTUR_TJOCK / spec.skala), Material::unlit(Rgb::hex(spec.kontur)).side(Side::Back)).named("skal");
+            let mut s = Node::mesh(skal_tjock(&geo, KONTUR_TJOCK / spec.skala), Material::unlit(ljusare(spec.kontur, 0.22)).side(Side::Back)).named("skal");
             if let Some(m) = s.mesh_mut() { m.skin = sk; m.cast_shadow = false; m.receive_shadow = false; }
             skal.push(match parent { Some(p) => farg.add_to(p, s), None => farg.add(s) });
 
@@ -398,9 +407,9 @@ impl Video for Prov {
             let c = fot.iter().map(|x| x.0).sum::<Vec3>() / fot.len().max(1) as f32;
             if let Some((x, y, rx, ry)) = markoval(&cam, c, 0.5 * s) { skuggor.push(fframes::svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill="url(#pol)" />)); }
             for (p, lyft) in fot {
-                let o = 0.32 * (1. - (lyft - lyft_min.min(lyft)) / (0.06 * s)).clamp(0., 1.);
+                let o = 0.72 * (1. - (lyft - lyft_min.min(lyft)) / (0.06 * s)).clamp(0., 1.);
                 if o < 0.01 { continue; }
-                if let Some((x, y, rx, ry)) = markoval(&cam, p + vec3(0., 0., 0.03 * s), 0.1 * s) {
+                if let Some((x, y, rx, ry)) = markoval(&cam, p + vec3(0., 0., 0.03 * s), 0.12 * s) {
                     skuggor.push(fframes::svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill={SKUGGA} opacity={o as f64} filter="url(#mjuk)" />)); }
             }
         }
@@ -422,17 +431,18 @@ impl Video for Prov {
                     <feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
                 </filter>
                 <filter id="mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="5" /></filter>
-                <radialGradient id="pol"><stop offset="0" stop-color="#5A4A7A" stop-opacity="0.3" /><stop offset="0.6" stop-color="#5A4A7A" stop-opacity="0.16" /><stop offset="1" stop-color="#5A4A7A" stop-opacity="0" /></radialGradient>
+                <radialGradient id="pol"><stop offset="0" stop-color={SKUGGA} stop-opacity="0.5" /><stop offset="0.6" stop-color={SKUGGA} stop-opacity="0.26" /><stop offset="1" stop-color={SKUGGA} stop-opacity="0" /></radialGradient>
+                <filter id="dis" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.9 0 0 0 0.098  0 0.9 0 0 0.093  0 0 0.9 0 0.082  0 0 0 1 0" /></filter>
                 {maskar}
             </defs>
             <rect width="1920" height="1080" fill={PAPPER} />
             <image href={ang.href()} x="0" y="0" width="1920" height="1080" />
             <g style="mix-blend-mode:multiply">{skuggor}</g>
-            <g filter="url(#boil)">
+            <g filter="url(#boil)"><g filter="url(#dis)">
                 <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
                 <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
                 {ansikten}
-            </g>
+            </g></g>
         </svg>)
     }
 }
