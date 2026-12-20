@@ -1,14 +1,6 @@
 {
- "at": 1797770031,
+ "at": 1797770042,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797766552,
-   "start": 1797766553,
-   "slut": 1797766561,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/sculta/da1-scen",
    "vad": "förhandsvisning",
    "koad": 1797770029,
-   "start": 1797770029
+   "start": 1797770029,
+   "slut": 1797770042,
+   "kod": 0
   }
  ]
 }
