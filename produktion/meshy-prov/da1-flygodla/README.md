@@ -12,7 +12,7 @@ Gästen i avsnitt 7 *Uppför berget*, som visar vägen uppifrån (`format/kritan
 ## Riggen i koden (`index.html`)
 
 Nio ben byggda i sidan, vikterna räknade ur var punkten sitter (mjuka övergångar, `vikter()`):
-`kropp` (rot), `huvud` (halsen, y 0,06), `axelV/H` (|x| 0,22), `handV/H` (|x| 0,48, där klorna sitter), `benV/H`, `svans`. Lederna står i `RIGG` och exporteras i `ansikte.json`.
+`kropp` (rot), `huvud` (halsen, y 0,06), `axelV/H` (|x| 0,22), `handV/H` (|x| 0,48, där klorna sitter), `benV/H`, `fotV/H` (fotleden vid y −0,53, tassen under kan vinklas), `svans`. Lederna står i `RIGG` och exporteras i `ansikte.json`.
 
 - **Huvudet rätas** när modellen laddas: Meshy vred det ca 20° åt −x (som i Flow-bilden). Det vrids 0,36 rad runt halsen med huvudvikten (`?rak`), så näbben pekar rakt fram och ansiktet kan speglas.
 - Vingarna slår runt kroppens längdaxel (y i modellen). Upp = mot ryggen (−z). Handen släpar efter axeln 0,8 rad.
@@ -28,7 +28,8 @@ Nio ben byggda i sidan, vikterna räknade ur var punkten sitter (mjuka övergån
 **Inget klipps** (Sanna 20/12: *"mouth dont show fully"*, *"eyes clipped too"*):
 - Ögonen är dekaler projicerade på huvudets yta (`DecalGeometry`, ögat ritat i en canvas), inte platta skivor. En platt skiva på det runda huvudet sjönk in i huden i kanterna. Blinkningen byter canvas.
 - Ett öga som vänder sig bort från kameran döljs (`?ogongrans`, 0,2), annars syns en flisa av det bortre ögat i huvudets kant i flygvyn.
-- Munnen är **kortare** (Sanna 20/12: *"shorter mouth"*, framänden 1046 i stället för 1064) och ett tecknat streck: utjämnad (tre pass [1 2 1]), smalnar av mot ändarna och slutar i runda spetsar (`streck()`), inte ett rör med fyrkantigt avklippta ändar.
+- **Munnen är en dekal på huden**, som ögonen (Sanna 20/12: *"munnen försvinner fortfarande mot mitten"*): ett rör ovanpå huden tunnades ut i mitten där huden buktar mot kameran, mest i 960 px-förhandsvisningarna. Kurvan läggs på huden punkt för punkt, jämnas ut och ritas som ett streck i en canvas i dekalens plan, smalare mot ändarna med runda ändar. Hel i alla bildrutor var 0,5 s i båda filmerna.
+- Munnen är **kortare** (Sanna 20/12: *"shorter mouth"*, framänden 1046 i stället för 1064) och ett tecknat streck: utjämnad (tre pass [1 2 1]), smalnar av mot ändarna och slutar runt, inte fyrkantigt avklippt.
 - Munnen samplas i 41 punkter, och varje punkt läggs på huden med en stråle längs ytans normal och sedan 0,006 ut (`?munut`). Kurvan mellan kontrollpunkterna skar förut in under kinden, så munnen syntes i bitar.
 - I fframes gäller samma sak: rita ansiktet i 2D ovanpå bilden (som dinon), inte som 3D-skivor. **Ett leende per sida** (näbben är för smal för en båge runt spetsen), så `ansikte.json` har `mun` (nära sidan) och `mun_speglad`. Ögonen är 0,62 av dinons storlek (`?ogonstorlek` skalar). Konturen är rostbrun `#9a4a2a` (`?konturfarg`), 0,009 tjock (`?tjock`).
 
@@ -40,7 +41,8 @@ Nio ben byggda i sidan, vikterna räknade ur var punkten sitter (mjuka övergån
 
 Hon glider in snett uppifrån med ett lugnt vingslag (0–2,2 s), bromsar: kroppen reser sig från 0,9 till 0,22 rad, vingarna slår högt och framåt och benen sträcks fram (2,2–3,4 s), fötterna tar mark vid 3,4 s med en liten svikt, sedan fälls vingarna (3,6–5 s) och hon vänder sig 0,3 rad mot kameran, tittar och andas. Huvudet håller näbben vågrät medan kroppen reser sig. Marken är y 0: kroppens höjd när fötterna nuddar räknas ur de skinnade fotpunkterna i markposen (`MARK_Y`). En mjuk skugga växer och mörknar när hon kommer ned.
 
-- **Vikta vingar på marken:** `?vik=0.5,0.9,0.6,0.9` (slag, hand, fällning nedåt, handens fällning). Vald bland tre: böjda i armbågen som en fågel som just landat, spetsarna fria från marken. Mer fällda vingar (0,9 nedåt) hängde som en mantel med spetsarna vid fötterna.
+- **Fötterna står på marken** (Sanna 20/12: *"kan fötterna stå på marken"*): tassarna hängde med tårna nedåt som i flykten. Nu vinklas de fram inför landningen (`fotV/H` −1,1 rad, `?fot`) och står platta med tårna framåt; benen vrids tillbaka lika mycket som kroppen lutar, så de står raka under kroppen. Marken räknas ur tassarnas skinnade punkter. En tät skugga under varje tass när den står på marken, och den stora skuggan flyttas in under fötterna när hon landat.
+- **Vikta vingar på marken:** `?vik=0.5,0.9,0.45,0.8` (slag, hand, fällning nedåt, handens fällning). Böjda i armbågen som en fågel som just landat; fällningen minskad från 0,6 till 0,45 så att vänster vingspets inte når marken bakom foten. Mer fällda vingar (0,9 nedåt) hängde som en mantel med spetsarna vid fötterna.
 - Kameran står still, (0,5, 0,7, 5,2) mot (0,55, 0,7, −0,8). Hon är liten i bild i slutet; i ett avsnitt sätts utsnittet per scen.
 - `da1-flygodla-landa-snabb.mp4` (`--snabb`, inte i git), `stills/landad.jpg`.
 
