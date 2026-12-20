@@ -1,5 +1,5 @@
 //! DA-1-dinon i fframes: prov på gång och uttryck (2026-12-19).
-//! Modellen är Meshys ansiktslösa dino, riggad som fyrbent (../dino3-rigg.glb). Ingen ben har vila-rotation, så varje ben
+//! Modellen är Meshys ansiktslösa dino, riggad som fyrbent (../dino5-rigg.glb: dino3 med lagad mage och mjuka knän, prov-rigg/, Sanna 20/12). Ingen ben har vila-rotation, så varje ben
 //! vrids kring världens axlar: X nickar och svingar benen, Y vrider, Z rullar. Dinon går mot +Z.
 //! Toon: två renderingar per bildruta, texturen olyst och en vit ljusmask som SVG delar i tre steg och multiplicerar på.
 //! Konturen är ett inverterat skal (baksidan, mörkrosa) på samma skelett. Ansiktet (ögon, mun, kinder) och prickarna
@@ -74,7 +74,7 @@ pub struct Dino {
 
 impl Dino {
     pub fn new() -> Self {
-        let model = Model::from_gltf(include_bytes!("../../dino3-rigg.glb")).expect("dino3-rigg.glb");
+        let model = Model::from_gltf(include_bytes!("../../dino5-rigg.glb")).expect("dino5-rigg.glb");
         let mut farg = Scene::new();
         let inst = model.add_to(&mut farg, None);
         // fötterna på golvet

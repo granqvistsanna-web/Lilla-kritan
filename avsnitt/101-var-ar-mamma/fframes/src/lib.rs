@@ -109,7 +109,7 @@ const FIGURER: [Spec; 5] = [
         gang: Gang::Bakad { json: include_str!("../../../../produktion/meshy-prov/da1-triceratops/cat-walk.json"), tid: 1.6, fart: 0.47, hoft: 1.0, ta: 1.0, lar: ["frontUpr.L", "clavicle.R", "rearLwr.L", "rearLwr.R"] },
         kontur: 0x2C5A86, hals: &[("neck1", 0.39), ("head", 0.61)], titt: 1.15,
         mun_ben: None, ogon_storlek: 1.15, mun_storlek: 1.0, mun_farg: "#243A5A", kind_farg: "rgba(255,110,135,0.55)", tunga: "#E0607F", mun_id: "mun2", fransar: false, skugga: Some(("#5E9FC6", 0.4)) },
-    Spec { glb: include_bytes!("../../../../produktion/meshy-prov/da1-dino/dino3-rigg.glb"), ansikte: include_str!("../../../../produktion/meshy-prov/da1-dino/ansikte.json"), tex: Some(include_bytes!("../../../../produktion/meshy-prov/da1-dino/mat-i-tradet/media/dino-tex-krita.png")),
+    Spec { glb: include_bytes!("../../../../produktion/meshy-prov/da1-dino/dino5-rigg.glb"), ansikte: include_str!("../../../../produktion/meshy-prov/da1-dino/ansikte.json"), tex: Some(include_bytes!("../../../../produktion/meshy-prov/da1-dino/mat-i-tradet/media/dino-tex-krita.png")),
         skala: 1.0,
         gang: Gang::Bakad { json: include_str!("../../../../produktion/meshy-prov/da1-dino/meshy-gang/dog-walk.json"), tid: 1.3, fart: 0.8 * 0.85 / 1.3, hoft: 1.0, ta: 1.0, lar: ["", "", "", ""] },
         kontur: 0xB23A62, hals: &[("neck1", 0.4), ("head", 0.6)], titt: 1.15,

@@ -121,7 +121,7 @@ const FIGURER: [Spec; 7] = [
         kontur: 0xA4423A, hals: &[("neck1", 0.39), ("neck2", 0.61)], titt: 1.15, vrid0: 0.,
         mun_ben: None, ogon_storlek: 0.9, mun_storlek: 1.0, mun_farg: "#7E2C26", kind_farg: "rgba(255,110,135,0.55)", tunga: "#E0607F", mun_id: "mun3", fransar: false, blinkar: &[3.4, 10.2, 13.9], skugga: Some(("#D9685C", 0.4)) },
     // främre raden: hjälten från vänster först, det blå syskonet från höger, det gula från vänster efter hjälten
-    Spec { glb: include_bytes!("../../../da1-dino/dino3-rigg.glb"), ansikte: include_str!("../../../da1-dino/ansikte.json"), tex: Some(include_bytes!("../../../da1-dino/mat-i-tradet/media/dino-tex-krita.png")),
+    Spec { glb: include_bytes!("../../../da1-dino/dino5-rigg.glb"), ansikte: include_str!("../../../da1-dino/ansikte.json"), tex: Some(include_bytes!("../../../da1-dino/mat-i-tradet/media/dino-tex-krita.png")),
         skala: 1.0, x: 0., z: -0.7, sida: 1., start: 0.0, tempo: 1.25,
         gang: Gang::Bakad { json: include_str!("../../../da1-dino/meshy-gang/dog-walk.json"), tid: 1.3, fart: 0.8 * 0.85 / 1.3, hoft: 1.0, ta: 1.0, lar: ["", "", "", ""] },
         kontur: 0xB23A62, hals: &[("neck1", 0.4), ("head", 0.6)], titt: 1.15, vrid0: 0.,

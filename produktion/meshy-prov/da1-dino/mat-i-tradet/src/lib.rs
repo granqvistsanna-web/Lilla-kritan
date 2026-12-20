@@ -264,7 +264,7 @@ pub struct Dino {
 
 impl Dino {
     pub fn new() -> Self {
-        let model = Model::from_gltf(include_bytes!("../../dino3-rigg.glb")).expect("dino3-rigg.glb");
+        let model = Model::from_gltf(include_bytes!("../../dino5-rigg.glb")).expect("dino5-rigg.glb");
         let mut farg = Scene::new();
         let inst = model.add_to(&mut farg, None);
         let b = model.bounds();

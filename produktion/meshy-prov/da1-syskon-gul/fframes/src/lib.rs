@@ -59,7 +59,7 @@ const FIGURER: [Spec; 3] = [
         skala: 2.57, z: -2.6, kontur: 0x5E3A86, hals: &[("neck_01", 0.25), ("neck_02", 0.22), ("neck1", 0.2), ("neck2", 0.18), ("neck_05", 0.15), ("head", 0.)],
         mun_storlek: 1.0, mun_farg: "#4A2660", kind_farg: "#F07BB0", tunga: "#C25A8E", mun_id: "mun0", fransar: true, skugga: ("#8C6CBC", 0.45), titt: 3.6, blinkar: &[1.4, 5.9, 8.3] },
     // hjälten i mitten
-    Spec { glb: include_bytes!("../../../da1-dino/dino3-rigg.glb"), ansikte: include_str!("../../../da1-dino/ansikte.json"), tex: Some(include_bytes!("../../../da1-dino/mat-i-tradet/media/dino-tex-krita.png")),
+    Spec { glb: include_bytes!("../../../da1-dino/dino5-rigg.glb"), ansikte: include_str!("../../../da1-dino/ansikte.json"), tex: Some(include_bytes!("../../../da1-dino/mat-i-tradet/media/dino-tex-krita.png")),
         skala: 1.0, z: 0.85, kontur: 0xB23A62, hals: &[("neck1", 0.4), ("head", 0.6)],
         mun_storlek: 0.46, mun_farg: "#7A2440", kind_farg: "#FF6E87", tunga: "#E0607F", mun_id: "mun1", fransar: false, skugga: ("#E86A86", 0.45), titt: 2.2, blinkar: &[0.9, 4.6, 7.7] },
     // det gula syskonet längst fram, skala 0,9 (Sanna 20/12)
