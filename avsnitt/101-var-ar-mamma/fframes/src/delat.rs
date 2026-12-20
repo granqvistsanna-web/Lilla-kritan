@@ -62,13 +62,34 @@ struct Ansikte {
 }
 
 impl Ansikte {
+    /// hur mycket ansiktet vänds mot kameran: riktningen från ögonens mitt till näsborrarna (nosen) mot kameran.
+    /// Framifrån > 0, profil ≈ 0, bakifrån < 0. Ögats egen normal räckte inte: med huvudet bakåtvänt och lyft pekade den
+    /// uppåt (0,22) och ögat och ögonbrynet ritades på bakhuvudet (101 rad 16, granskningen 20/12). En stråle mot huden tog
+    /// i stället bort ögonen när dinon ropar uppåt mot kameran (rad 11), så det är nosens riktning som avgör
+    fn fram(&self, sc: &Scene, cam: &Camera) -> f64 {
+        let w = |k: &Punkt| sc.world_matrix(k.ben).transform_point3(k.p);
+        if self.ogon.is_empty() || self.nos.is_empty() { return 1.; }
+        let o = self.ogon.iter().map(w).sum::<Vec3>() / self.ogon.len() as f32;
+        let n = self.nos.iter().map(w).sum::<Vec3>() / self.nos.len() as f32;
+        (n - o).normalize().dot((cam.position - o).normalize()) as f64
+    }
+
     fn rita<'a>(&self, sc: &Scene, cam: &Camera, min: Min) -> Svgr<'a> {
+        // hela ansiktet tonas bort när huvudet vänds bort från kameran: −0,55 (trekvart bakifrån, ögat syns vid kinden) till −0,75 (bakhuvudet)
+        let syns = mjuk((self.fram(sc, cam) + 0.75) / 0.2);
+        if syns < 0.01 { return Svgr::empty(); }
+        let a = self.rita_ansikte(sc, cam, min);
+        fframes::svgr!(<g opacity={syns}>{a}</g>)
+    }
+
+    fn rita_ansikte<'a>(&self, sc: &Scene, cam: &Camera, min: Min) -> Svgr<'a> {
         let mut ut: Vec<Svgr<'a>> = vec![];
         let varld = |b: NodeId, p: Vec3, n: Vec3| { let m = sc.world_matrix(b); (m.transform_point3(p), m.transform_vector3(n)) };
         let s = self.s;
         for k in &self.kinder {
             let (p, n) = varld(k.ben, k.p, k.n); let y = Yta::ny(cam, p, n, 0.07 * s * k.r, 0.05 * s * k.r);
-            if y.synlig { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill={self.kind_farg} opacity={0.42 + 0.25 * min.glad} filter="url(#mjuk)" />)); }
+            let o = 0.42 + 0.25 * min.glad;
+            if y.synlig && o > 0.01 { let d = y.ellips(0., 0., 1., 1.); ut.push(fframes::svgr!(<path d={d} fill={self.kind_farg} opacity={o} filter="url(#mjuk)" />)); }
         }
         // ögonen: svart oval med glans; glad = uppåtvänd båge; blink och sömnig trycker ihop ovalen nerifrån och upp
         for k in &self.nos {
