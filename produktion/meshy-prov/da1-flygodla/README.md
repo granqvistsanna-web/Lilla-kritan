@@ -33,9 +33,37 @@ Nio ben byggda i sidan, vikterna räknade ur var punkten sitter (mjuka övergån
 - Munnen samplas i 41 punkter, och varje punkt läggs på huden med en stråle längs ytans normal och sedan 0,006 ut (`?munut`). Kurvan mellan kontrollpunkterna skar förut in under kinden, så munnen syntes i bitar.
 - I fframes gäller samma sak: rita ansiktet i 2D ovanpå bilden (som dinon), inte som 3D-skivor. **Ett leende per sida** (näbben är för smal för en båge runt spetsen), så `ansikte.json` har `mun` (nära sidan) och `mun_speglad`. Ögonen är 0,62 av dinons storlek (`?ogonstorlek` skalar). Konturen är rostbrun `#9a4a2a` (`?konturfarg`), 0,009 tjock (`?tjock`).
 
-- `ansikte.json`: `?export` med frågan ovan. Två ögon, två kinder, 2 × 25 munpunkter i `huvud`-benets rum (punkterna efter att huvudet rätats), riggen (`rigg`, `foralder`, `rak`), `skala` 1,17 (modellens höjd).
+- `ansikte.json`: `?export` med frågan ovan. Två ögon, två kinder, två näsborrar, ögonskuggan, 2 × 25 munpunkter i `huvud`-benets rum (punkterna efter att huvudet rätats), riggen (`rigg`, `foralder`, `rak`), `skala` 1,17 (modellens höjd).
 - `stills/` (inte i git): `ansikte.jpg` (vy 0 och flygvyn), `ansikte-0.jpg`, `ansikte-flyg.jpg`.
 - `da1-flygodla-flyg-snabb.mp4` (`--snabb`, inte i git): flygloopen.
+
+## Munnen som i referensen (Sanna 20/12: *"review ref and mouth"*, *"place mouth more at tip of mouth"*)
+
+I Sannas referens är munnen en lång linje längs näbben nästan ut till spetsen, som böjer upp i ett leende vid kinden under ögat, och näsborren sitter mitt på näbbens ovansida. Nu likadant (frågan ovan). Vald bland tre längder: hela vägen ut, lite kortare, bara till mitten. Uttrycken följer med: skrattet öppnar hela linjen, den förvånade runda munnen sitter mitt på den.
+
+## Näsborrar och rena linjer (Sanna 20/12: *"all should have nose and clean face lines"*)
+
+- **Näsborrar** (`?nos`): två små mörka ovaler på näbbens ovansida, i munnens färg, som stegosaurusens. I `ansikte.json` som `nos`.
+- **Kinderna är dekaler** på huden, som ögonen, munnen och näsborrarna (förut platta skivor, som sjönk in i den runda kinden i kanten).
+- **Munnen, kinderna och näsborrarna tonas bort** när de vänder sig från kameran (normal mot kameran 0,12–0,32), som ögonen. Annars syns den bortre munhalvan som en flisa i huvudets kant när hon vänder ansiktet mot kameran.
+
+## Skugga under ögonen (alla DA-1-figurer, 20/12)
+
+En mjuk, kraftigt suddig oval under varje öga: 1,3 × ögats bredd, 0,5 × höjden, mitten 0,7 × ögats höjd under ögats mitt.
+
+- **Tonad** (Sanna: *"make shadows more tonal"*): hudens egen färg vid ögat, läst ur texturen (`#e28e6a`), samma kulör med 20 % lägre ljushet och 10 % mer mättnad (`#df602a`), opacitet 0,45 (`?skugga`). Inte munnens färg: den gav en grå, smutsig fläck.
+- **Klipps aldrig** (Sanna: *"avoid them being clipped"*): egen dekal på huden (renderas efter huvudet, under ögat), rutan 3 × ögonrutan så hela suddet ryms. Skuggans material tonar ut den där huden vänder sig från kameran (normal mot kameran 0,08–0,4), så att den bleknar mot huvudets kontur i stället för att skäras av.
+- Ligger kvar när ögat blinkar eller blir en båge, döljs med ögat när huvudet vänds bort. Kollat i vy 0, flygvyn, flygloopen, landad och uttrycken (mot kameran). `stills/ansikte.jpg`.
+- I `ansikte.json` som `ogonskugga` (mått, opacitet, `hud`, `farg`).
+
+## Uttryck (`?uttryck`, 9 s, Sanna 20/12: *"try animate expressions"*)
+
+Hon står (markposen efter landningen, vänd lite mot kameran) och byter min lugnt: glad (0–1,6 s) → jätteglad med glada ögon, huvudet på sned (2,2 s) → skrattar med öppen mun och små skrattstötar (3,9 s) → förvånad med liten rund mun och lite större ögon (5,4 s) → glad igen (7,4 s). Blinkar vid 1,0 och 8,2 s.
+
+- Munnen ritas om i sin canvas varje bildruta: `ritaMun(m, {le, oppen, o})`. `le` lyfter mungipan vid kinden, `oppen` öppnar munnen nedåt (mörk fyllning, rosa tunga), `o` krymper strecket till en liten rund mun.
+- Ögonen: `blinka(d, b, glad, stor)`. Glada ögon är en båge uppåt, förvånade 12 % större.
+- Tidslinjen är tabellen `UTTR` ([tid, le, öppen, o, glada ögon, stora ögon, nick, lutning]), mjuka övergångar mellan raderna.
+- `da1-flygodla-uttryck-snabb.mp4` (`--snabb`, inte i git).
 
 ## Landningen (`?landa`, 7 s, Sanna 20/12)
 
