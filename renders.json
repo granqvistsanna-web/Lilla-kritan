@@ -1,14 +1,6 @@
 {
- "at": 1797746627,
+ "at": 1797746640,
  "jobb": [
-  {
-   "text": "produktion/meshy-prov/da1-langhals",
-   "vad": "render",
-   "koad": 1797746518,
-   "start": 1797746518,
-   "slut": 1797746520,
-   "kod": 0
-  },
   {
    "text": "produktion/meshy-prov/da1-syskon-bla",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "film.mjs",
    "vad": "render",
    "koad": 1797746625,
-   "start": 1797746626
+   "start": 1797746626,
+   "slut": 1797746640,
+   "kod": 0
   }
  ]
 }
