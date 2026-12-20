@@ -11,14 +11,13 @@ Gästen i avsnitt 2 och 6 (`format/kritans-dinoaventyr.md`), gjord efter `format
 - `index.html`: three.js-provet, kopierat från triceratopsens, med mörkgrön kontur `#2f6e66`.
   - `halsBoj(v)`: böjen delas på halsbenen 0,6 / 0,22 / 0,1 / 0,08 (mest vid roten, annars rullar halsen ihop sig till en krok), och `neck1c` och `neck2` vrids tillbaka (0,35 och 0,55 av böjen) så att ansiktet håller sig vågrätt. Motvridningen sitter inte på `head`: huden runt huvudet följer mest `neck2`. v > 0 sänker halsen framåt och nedåt, v < 0 lyfter den rakt upp. `?halsprov=v` visar en stillbild.
   - `?hund` spelar gången: Cow-Walk (`cow-walk.json`), 1,6 s per cykel, kroppen 0,2/s (de stående tårna trycker bakåt 0,19–0,22/s, mätt med `?hund&fotkoll&fart=0`). Halsen gungar lite i gången. Framme sänker hon halsen (`?sank`, 1,4), lyfter den högt (`?hog`, 0,55) och nickar en gång. `?titt` vrider också huvudet mot kameran, men då sticker bortre ögat ut över huvudets kant, så den är av.
-- **2D-ansiktet** (förslag, inte godkänt än): `?rigg&ogonstorlek=0.8&ogon=[[0.307,0.559]]&mun=[[1260,286],[1272,289],[1283,287]]&kinder=[[1228,266,1.2]]&munfarg=2f5f58`. Ögat fram vid nosen, en rosa kind, ett litet leende i mörkgrönt. I profil syns bara det närmre ögat.
+- **2D-ansiktet** (Sanna 20/12: *"good"*, sedan *"polish eye placement"*): `?rigg&ogonstorlek=0.8&ogon=[[0.2688,0.5667]]&mun=[[1260,286],[1272,289],[1283,287]]&kinder=[[1224,266,1.2]]&munfarg=2f5f58`. Ögat satt först längst fram på huvudet och låg i profil på huvudets kant; nu sitter det en bit bakåt och högre på huvudets sida, fortfarande nära nosen, så att det har lite huvud runt sig både i profil och i trekvart. Kinden under ögat, ett litet leende i mörkgrönt. I profil syns bara det närmre ögat. `stills/ansikte.jpg`: profil till vänster, trekvart till höger.
 - `ansikte.json`: ansiktspunkterna för fframes (`?export` + frågan ovan): två ögon och två kinder på `head`-benet, 25 munpunkter, `skala` 1,516.
 - `langhals-cow-walk.glb`: Meshys Cow-Walk (action 1063, 3 krediter) på Meshy-riggen, task `01a2909c-5b70-75bd-bfec-d09fa0157e3d`, 1,25 s per varv. `python3 bake-gang.py langhals-cow-walk.glb cow-walk.json` (triceratopsens skript med långhalsens benrötter).
 - Film: `da1-langhals-gang-snabb.mp4` (`--snabb`, 16 s, inte i git): `bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/meshy-prov/da1-langhals --snabb --ut produktion/meshy-prov/da1-langhals/da1-langhals-gang-snabb.mp4 --fraga 'rigg&hund&' + ansiktet ovan`.
 - `stills/` (inte i git): `node produktion/three-rum/render.mjs produktion/meshy-prov/da1-langhals 0 1 --fraga '<frågan>'`.
 
 Kvar:
-- Sannas godkännande av ansiktet, gången och halsens rörelse.
 - Ett litet veck syns fortfarande högst upp på halsen när den är som lägst.
 - Bortre ögat när huvudet vrids mot kameran (`?titt`).
 - Gången är lång (9 s fram till stoppet, 0,2/s); i avsnitten syns hon ändå bara fot först och sedan halsen upp, så storleken mot dinon och utsnittet bestäms i scenen.
