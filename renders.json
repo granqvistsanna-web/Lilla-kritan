@@ -1,14 +1,6 @@
 {
- "at": 1797810306,
+ "at": 1797810334,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "förhandsvisning",
-   "koad": 1797805657,
-   "start": 1797805657,
-   "slut": 1797805735,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "förhandsvisning",
    "koad": 1797810225,
-   "start": 1797810225
+   "start": 1797810225,
+   "slut": 1797810333,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
