@@ -136,13 +136,15 @@ function satt(v) { if (q.get('kam')) { kam.position.set(...q.get('kam').split(',
 // ---- 2D-ansiktet (som triceratopsen): punkter med strålar i vy 0, speglade i huvudets mittplan, fästa på huvudbenet ----
 const MITTX = +(q.get('mittx') ?? RIGG.huvud[0]);
 const spegla = (p, n, sp) => { p.x = MITTX + (p.x - MITTX) * sp; n.x *= sp; };
-const EXPORT = { ogon: [], kinder: [], mun: [] };
+const EXPORT = { ogon: [], kinder: [], mun: [], nos: [] };
 const lokal = (p, n) => { const lp = BEN.huvud.worldToLocal(p.clone()), ln = n.clone().transformDirection(BEN.huvud.matrixWorld.clone().invert()); return { ben: 'huvud', p: lp.toArray().map(v => +v.toFixed(5)), n: ln.toArray().map(v => +v.toFixed(4)) }; };
 const ray = new THREE.Raycaster();
 function trff(x, y) { ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), kam); const h = ray.intersectObject(kropp, false)[0]; if (!h) return null;
   return [h.point, h.face.normal.clone().transformDirection(kropp.matrixWorld).normalize()]; }
 // Ögonen är dekaler projicerade på huvudets yta (DecalGeometry), inte platta skivor: en platt skiva på det runda huvudet
 // sjunker in i huden i kanterna och klipps (Sanna 20/12: "eyes clipped too"). Ögat ritas i en canvas: svart oval + två högdagrar.
+const SIDOR = [];   // munnar, kinder och näsborrar: tonas bort när de vänder sig från kameran (annars en flisa i huvudets kant, 20/12)
+const sida = (d, p, n) => { d.userData.p = BEN.huvud.worldToLocal(p.clone()); d.userData.n = n.clone().transformDirection(BEN.huvud.matrixWorld.clone().invert()).normalize(); SIDOR.push(d); };
 const OGONEN = [], OGA_R = [0.055, 0.068], RUTA = 0.16;   // ovalens radier och dekalens sida, i dinons mått (skalas med SK)
 const ogaTex = (() => { const cache = {}; return (b, glad = 0, stor = 1) => {
   const k = b > 0.7 ? 1 : b > 0.3 ? 0.5 : 0.08, nyckel = glad > 0.5 ? 'glad' : stor > 1.05 ? 'stor' : k; if (cache[nyckel]) return cache[nyckel];
@@ -223,23 +225,29 @@ if (q.get('mun')) {   // ett leende på var sida av näbben (näbben är för sm
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const mun = new THREE.Mesh(new DecalGeometry(kropp, mittP, riktare.rotation.clone(), new THREE.Vector3(SIDA, SIDA, 0.12)),
       new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }));
-    mun.renderOrder = 2; scen.add(mun); BEN.huvud.attach(mun); MUNNAR.at(-1).tex = tex; ritaMun(MUNNAR.at(-1));
+    mun.renderOrder = 2; scen.add(mun); sida(mun, mittP, mittN); BEN.huvud.attach(mun); MUNNAR.at(-1).tex = tex; ritaMun(MUNNAR.at(-1));
   }
 }
-if (q.get('kinder')) {
-  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
-  const gr = x.createRadialGradient(64, 64, 0, 64, 64, 62); gr.addColorStop(0, 'rgba(255,110,120,0.5)'); gr.addColorStop(0.15, 'rgba(255,110,120,0.5)'); gr.addColorStop(1, 'rgba(255,110,120,0)');
-  x.fillStyle = gr; x.fillRect(0, 0, 128, 128); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  const km = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
-  for (const [x0, y0, rr = 1] of JSON.parse(q.get('kinder'))) {
-    const h = trff(x0, y0); if (!h) { console.error('ingen kind vid', x0, y0); continue; }
+// Kinder och näsborrar är dekaler på huden, som ögonen och munnen (Sanna 20/12: "all should have nose and clean face lines"):
+// en platt skiva sjunker in i den runda kinden i kanten och klipps.
+function rundTex(farg, hard) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const gr = x.createRadialGradient(64, 64, 0, 64, 64, 62); gr.addColorStop(0, farg); gr.addColorStop(hard, farg); gr.addColorStop(1, farg.replace(/[\d.]+\)$/, '0)'));
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function dekaler(lista, tex, [bx, by], ut, fel) {
+  for (const [x0, y0, rr = 1] of lista) {
+    const h = trff(x0, y0); if (!h) { console.error(fel, x0, y0); continue; }
     for (const sp of [1, -1]) {
       const p = h[0].clone(), n = h[1].clone(); spegla(p, n, sp);
-      const d = new THREE.Mesh(new THREE.CircleGeometry(1, 40), km); d.scale.set(0.045 * rr, 0.033 * rr, 1);
-      d.position.copy(p).addScaledVector(n, 0.004); d.lookAt(p.clone().add(n)); scen.add(d); EXPORT.kinder.push({ ...lokal(p, n), r: rr }); BEN.huvud.attach(d);
+      riktare.position.copy(p); riktare.lookAt(p.clone().add(n));
+      const d = new THREE.Mesh(new DecalGeometry(kropp, p, riktare.rotation.clone(), new THREE.Vector3(2 * bx * rr, 2 * by * rr, 0.06)),
+        new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 }));
+      d.renderOrder = 1; scen.add(d); ut.push({ ...lokal(p, n), r: rr }); sida(d, p, n); BEN.huvud.attach(d);
     }
   }
 }
+if (q.get('kinder')) dekaler(JSON.parse(q.get('kinder')), rundTex('rgba(255,110,120,0.5)', 0.15), [0.045, 0.033], EXPORT.kinder, 'ingen kind vid');
+// näsborrarna: två små mörka ovaler uppe på näbben nära spetsen, i munnens färg (som stegosaurusens)
+if (q.get('nos')) dekaler(JSON.parse(q.get('nos')), rundTex('rgba(90,42,26,0.92)', 0.55), [0.011, 0.008], EXPORT.nos, 'ingen näsborre vid');
 if (q.get('uv')) {   // ?uv=[[x,y],…] i vy 0: världspunkter, för att hitta ansiktet
   console.error('PUNKTER ' + JSON.stringify(JSON.parse(q.get('uv')).map(([x, y]) => { const h = trff(x, y); return h && h[0].toArray().map(v => +v.toFixed(3)); })));
 }
@@ -357,7 +365,9 @@ window.DURATION = FLYG ? 8 : LANDA ? 7 : UTTRYCK ? 9 : 2;
 // ett öga som vänder sig bort från kameran döljs, annars syns en flisa av det i huvudets kant (flygvyn, 20/12)
 function ogonSyns() { hel.updateMatrixWorld(true); for (const d of OGONEN) {
   const p = d.userData.p.clone().applyMatrix4(BEN.huvud.matrixWorld), n = d.userData.n.clone().transformDirection(BEN.huvud.matrixWorld);
-  d.visible = n.dot(kam.position.clone().sub(p).normalize()) > +(q.get('ogongrans') ?? 0.2); } }
+  d.visible = n.dot(kam.position.clone().sub(p).normalize()) > +(q.get('ogongrans') ?? 0.2); }
+  for (const d of SIDOR) { const p = d.userData.p.clone().applyMatrix4(BEN.huvud.matrixWorld), n = d.userData.n.clone().transformDirection(BEN.huvud.matrixWorld);
+    const a = ss(n.dot(kam.position.clone().sub(p).normalize()), 0.12, 0.32); d.material.opacity = a; d.visible = a > 0.01; } }
 window.seek = async t => {
   if (UTTRYCK) uttryck(t);
   else if (LANDA) landa(t);
