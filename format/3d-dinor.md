@@ -1,4 +1,4 @@
-# Recept: 3D-dinor (DA-1)
+# Recept: 3D-dinor (DA-1 och DA-2)
 
 Så görs en dino i 3D för Kritans dinoäventyr, som den rosa dinon (`produktion/meshy-prov/da1-dino/`) och mamman (`produktion/meshy-prov/da1-mamma/`). Kroppen är en Meshy-modell med toonljus och kritkontur. Ansiktet ritas i 2D ovanpå, så att det kan röra sig. Filmen byggs i fframes (Rust).
 
@@ -184,6 +184,54 @@ Rosie i `produktion/da2/enkel-scen/` ser ut som en 2D-animation men rör sig med
 - **Ansiktet** är oförändrat: 2D ovanpå, ansikte B (DA-1-filmens ögon och mun), och munnen och näsborrarna tonas bort när ansiktet vänds bort från kameran.
 - **Scenen:** platt teal mark med fläckarna målade i markens egen bild (aldrig egna plattor 1 mm ovanför, då flimrar de), dämpad rosa och persika himmel, mjuk övergång vid horisonten, riktig skugga från solen plus en mjuk fläck under henne.
 - **Riggtest:** `?gang=rigg&text` (36 s): huvud, svans, varje ben, bröstet, gå och springa över marken, hopp och fyra uttryck (glad, förvånad, ledsen, sömnig).
+
+### DA-2-filmen: Stenar till frukten (20–21/12)
+
+Förlagan är konceptvideon `produktion/da2/stenar-till-frukten/` (`index.html`, `README.md`, `plan.md`, `manus-lang.md`). Rosie når inte frukten i palmen, kritan ritar tre stenar som blir en trappa, Malin berättar. Börja nästa DA-2-film från en kopia av den sidan. Kommandona står i mappens `README.md`.
+
+**Sakerna är Flow-kort.** Palmen, stenarna och frukten är Flow-bilder (Nano Banana 2.1) i `flow/`, inte 3D-modeller (Sanna 20/12: *"flat 2d look and use tree from flow and stones from flow"*).
+- `flow/matt.py` friläggar bilden (ingen vit kant, glipor mellan bladen genomskinliga) och mäter i `flow/matt.json` var klasen, stammens fot och horisonten sitter.
+- I scenen är varje sak en platt bildskiva som vänder sig mot kameran och ligger bakom Rosie, som pappersfigurer i lager. Mjuka skuggor under stenarna och stammen.
+- Frukt som ska ätas är ett eget kort på klasens plats, i två lägen: hel och efter bettet (`flow/klase.py`). Biten ritas i munnen tills hon stänger den.
+- Stammen står still när dinon puttar på palmen, bara klasen gungar (Sanna 21/12).
+- Sakerna i 3D (Sculta) finns kvar bakom `?saker=3d`.
+
+**Bakgrunden följer kameran** (Sanna 20/12: *"the bg dont follow so it looks like the assets … glide around"*). Flow-bakgrunden delas vid horisonten. Himlen och kullarna är en fond oändligt långt bort, med nederkanten i ögonhöjd. Ängen är en riktig mark i ängens färger med få runda platta fläckar, och dimman i ängens färg möter fonden. Kameran står nästan i ögonhöjd (`kamy` 0,03), så horisonten ligger nära mitten.
+
+**Kritan ritar saker i scenen** med `verktyg/kritan-ritar.js` (skillen `kritan-ritar`): kontur och glansfläckar i ett `ritBana`-drag (första stenen 3,2 s, sedan 2,6 s), fyllning inifrån med gnistor, kritan flyger ut uppe till höger, sedan blir saken riktig med en liten studs och får sin skugga. Konturerna görs med `verktyg/kontur.py flow/stenN.png … --krymp 14 --mitt`. Stenarna färgas rött, gult och blått i kod, utan ny bild (`flow/farga-stenar.py`). Medan kritan ritar glider kameran så att dinon och hela den nya saken syns.
+
+**Siffror som klistermärken.** När Malin räknar (*"En."*, *"Två."*, *"Tre!"*) kommer siffran som klistermärke (`verktyg/klistermarke.js`) i bildens övre vänstra hörn, 190 px, lätt lutad, och sitter kvar tills nästa hopp (Sanna 21/12: *"make sticker sit in top corner of video"*). Kritan kommer in uppe till höger, så de krockar inte.
+
+**Introt i Kritans musiks stil** (Sanna 20/12): 4,2 s i himlen ovanför bilden, titeln bokstav för bokstav mitt i bild med pop (en färg ur filmen, vit kant, Fredoka), sedan åker titeln ut uppåt och kameran tippar ner till dinon som springer in. Ljud: ängen, fåglar, dinobädden tonar in, svisch. `&utanintro` ger filmen utan intro.
+
+### Rörelse (DA-2)
+
+- **Hopp på takten som en sammanhängande rörelse** (Sanna 21/12: *"the jumping on beat in intro looks odd"*): huk före avstampet, en båge i luften och en svikt efter landningen, alla som mjuka klockkurvor (cosinus) som går in i varandra, så att inget rycker mellan hoppen. Landningen på slaget (mät basslagen i musiken, i introt var 0,68 s). Hoppen olika höga, det sista högst på slutackordet. Ett hopp upp på en sten tar 1,25 s.
+- **Kameran följer nivån hon står på** (marken eller en sten, mjukt mellan nivåerna under hoppet), aldrig kroppens gungning i springet och hoppen (Sanna 20/12: *"intro run is a bit not smooth"*).
+- **Blicken pekar på saken:** `sikta(mål, w)` vrider halsen och huvudet så att linjen ögon → nos pekar på målet, flyttat lite mot kameran så att ansiktet syns.
+- **Tid för reaktioner:** dinon reagerar först (läte, ansikte), Malin kommer 1–1,5 s efter. Kritan ritar ca 1,8 s innan Malin säger *"Kritan ritar något"*. Sträckningen mot frukten ca 4 s.
+- **Ätandet:** munnen öppnas mot klasen (mörk inuti, tunga, två vita tänder), hon nappar, sänker huvudet, tuggar fem gånger med putande kinder och glada ögon, sväljer och fnissar.
+- **En andra figur i liten skala:** trollsländan (3D från 101, `produktion/sculta/da1-trollslanda`) i skala 0,85 (Sanna 21/12: *"make trollslända more small"*).
+
+### Bildutsnitt som berättar (Sanna 21/12)
+
+*"consider camera movements and angles we can use to improve storytelling"*. Raka klipp, inte bara glidningar.
+- **Grodperspektiv** bakom och under dinon, upp mot det som är högt (frukten): då känns den hög.
+- **Närbild på ansiktet** när hon blir ledsen (efter försöket, efter hoppen som inte når).
+- **En ny figur får sina klipp:** trollsländan halvnära i kronan som följer den ner, närbild med båda medan den svävar, tillbaka till helbild när den flyger bort.
+- **Blick in i kameran** ibland, ca 1,5 s, för kontakt med tittaren (`KAMBLICK`: efter första stenen, efter trollsländan, på sista steget).
+- **Fågelperspektiv i slutet:** kameran lyfts och zoomar ut till hela trappan med dinon överst.
+- **Inte rakt upp i närbild:** när figuren tittar rakt upp syns hakan och munnen ser sur ut. Lägg det hon tittar på i ögonhöjd i närbilden, eller klipp till en vidare bild. Låt inte heller frukten hänga rakt ovanför huvudet; den hänger snett framåt-uppåt (Sanna 20/12: *"dont stand with head directly under fruit"*).
+
+### Lång version i tre akter (`?film=hel&lang`)
+
+Ca 2:30–3:00 (`manus-lang.md`, `rost-lang.txt`, 24 repliker). Den korta versionen (ca 80 s med introt) är ett kort försök och sedan akt 2.
+1. **Problemet:** dinon ser frukten, sträcker sig, når inte, ledsen. Två hopp, för högt.
+2. **Försöken:** hon puttar på palmen med pannan (klasen gungar, löv dalar), en trollslända kommer ur bladen, ingen frukt.
+3. **Kritan hjälper:** tre stenar, en färg och en siffra var, hon når, äter, *"Tack, kritan!"*.
+4. **Dela med en kompis:** lilla dinon kommer, når inte, Rosie delar med sig, de äter och dansar på stenarna, hej då. (Inte gjord än, 21/12.)
+
+**Malins tagning:** hela `rost-lang.txt` i en tagning med `python3 verktyg/eleven-tagning.py rost-lang.txt ljud/tagning.mp3` (v4, Malin), delad med `python3 verktyg/dela-tagning.py ljud/tagning.mp3 rost-lang.txt assets/ljud/roster/<film>/`. En rad per replik: `filnamn  [tagg] Text`. Tiderna räknas ur filmens segment, inte tvärtom.
 
 ## 5. Kontroll
 
