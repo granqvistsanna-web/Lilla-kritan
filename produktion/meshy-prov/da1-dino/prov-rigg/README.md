@@ -1,0 +1,73 @@
+# DA-1 hjälten: riggtest (2026-12-20)
+
+Hur långt varje ben i hjältens rigg (`../dino3-rigg.glb`, den som filmerna använder) kan vridas innan det ser fel ut. Till sessionerna för nya poser och animationer.
+
+## Filer
+
+- `index.html`: provsidan. Hjälten som i fframes (filmens textur, toon, kritkontur som skal, 2D-ansiktet ur `../ansikte.json` ritat ovanpå). `?svep=<namn>&vy=0|1|2` (profil, trekvart, framifrån) `&nara` (närbild) `&konturdjup=0.03` `&fil=dino4-rigg.glb`. `window.bild(svep, värde)` sätter en pose och ger mätvärdena.
+- `svep.mjs`: kontaktark och mätvärden. `node svep.mjs [svep …] [--fil dino4-rigg.glb] [--konturdjup 0.03] [--varden -30,0,30] [--vyer 0,1] [--ut ark]`. Ett ark per svep, 9 vinklar från −max till +max, i profil, trekvart och framifrån.
+- `klipp.sh`: korta klipp (`--snabb`) till `klipp/`, ett i taget genom `verktyg/rendera-plats.sh`.
+- `oversikt/`: arken för Sanna (huvud och hals, svans, ben, kropp, kombinerade lägen, konturen före och efter).
+- `dino4-rigg.glb`: förslag på lagad rigg (magen, se nedan). **Används inte ännu**; Sanna avgör om den ska ersätta `dino3-rigg.glb`.
+- `ark*/` (inte i git): alla ark och `matt.json` (veck, töjning, konturpixlar, ansiktets glidning, magen, fötterna per vinkel).
+
+## Axlarna
+
+Inga ben har vilorotation, så axlarna är världens. Ordningen är som i fframes: Ry · Rx · Rz.
+
+- **X:** huvud och hals: + nickar ned. Ben: + svingar foten bakåt. Svans: + lyfter. Bröst och höft: + framdelen ned.
+- **Y:** + vrider mot dinons vänstra sida (+x). Svans: + åt höger.
+- **Z:** huvudet: + lutar mot höger axel. Ben: höger ben + inåt, vänster ben + utåt.
+
+## Säkra lägen
+
+Med konturdjup 0,03 (se nedan). "Bryter" är det första som syns när man går förbi gränsen.
+
+| Ben | Axel | Säkert | Går till | Bryter |
+|---|---|---|---|---|
+| `neck1` (halsens rot) | X | −30 … +30° | | uppåt böjs halsen i ett S och huvudet går in i ryggens kam; nedåt töjs halsen |
+| | Y | ±40° | | vridet veck på halsens sida |
+| | Z | ±20° | | huvudet hänger på sned |
+| `head` (hela halsen och huvudet, roten vid bröstet) | X | −30 … +40° | +45° | uppåt nyps halsen vid roten; nedåt blir halsen lång och tunn |
+| | Y | ±60° | ±90° om ansiktet vänds mot kameran | halsen vrids som ett snöre, kammen syns på kant |
+| | Z | ±25° | ±35° | huvudet faller åt sidan med halsen |
+| Filmens delning (neck1 0,5 / head 0,5 av värdet för X, 0,4 / 0,6 för Y och Z) | X | −45 … +45 | | som ovan |
+| | Y | ±75 | ±110 mot kameran | halsen vriden; ±150 tittar bakåt över axeln, ser trasigt ut |
+| | Z | ±30 | ±40 | |
+| `head_02` (skallen) | X | **vrid inte** | −20 … +25° om ansiktet flyttas till `head_02` | munnen och ögonen sitter på `head`, så de glider av huvudet direkt (vid ±11° munnen 10 cm och ögonen 8 cm i modellens mått, hjälten 1,56 hög) |
+| `head_01` (nosens ovansida), `head_03` (nacken) | | **vrid inte** | | `head_01` flyttar nosen under näsborrarna; `head_03` syns inte alls. Det finns **inget kamben**: kammen sitter i huden på halsen och ryggen |
+| svansen, alla fyra lika (`tail_01`, `tail3`, `tail4`, `tail_04`) | Y | ±20° var | ±25° | svansen kröker sig i en krok och spetsen går mot kroppen |
+| | X | −10 … +20° var | +30° | nedåt går svansen i golvet vid −20°; uppåt krok |
+| `tail_01` ensam | Y | ±45° | ±60° | |
+| | X | −20 … +45° | | −30° drar svansen i golvet; +60° rör ryggen |
+| `tail3` | X, Y | ±45° | | |
+| `tail4`, `tail_04` | | knappt synliga | | tar nästan ingen hud |
+| framben övre (`frontLeg.L_01`, `frontLeg.R_01`) | X | −45 (fram) … +20° (bak) | | bakåt går benet in under magen; fram −60° visar sulan och bröstet buktar |
+| | Z | 15° ut, 10° in | | ut: bröstet sträcks; in: benen korsar varandra |
+| framben nedre (`frontLwr.L/R`) | X | ±45° | | knäet viks in i benet |
+| frambenets tå | X | ±30° (vänster) | | **`frontToe.R` styr bara 2 hörn**: höger framfot går inte att böja. Håll fötterna platta med underbenet |
+| bakben övre (`rearLeg.L_01`, `rearLwr.R`) | X | −30 (fram) … +30° (bak) | | fram: knäet in i magen vid −45°; bak: veck i låret mot svansen. **Utan konturdjup bara +10° bakåt**: konturen spricker fram i vecket (`oversikt/6`) |
+| | Z | ±20° | | |
+| bakben nedre (`rearHorselink.L/R`) | X | ±45° | | foten viks in under |
+| bakbenets tå | X | ±30° | | liten verkan |
+| `chest` | X | ±10° | ±20° med frambenen motvridna | frambenen är barn till bröstet: framfötterna lyfter eller trycks ned |
+| | Y | ±15° | | framfötterna glider; vrid tillbaka frambenen |
+| | Z | ±10° | | ena framfoten lyfter |
+| `hips` | X, Y | ±10° | | höften bär bröstet, halsen och bakbenen: hela figuren lutar, alla fötter lämnar golvet |
+| `spine_04`, `root` | | | | flyttar hela figuren; luta hela gruppen i stället |
+| squash och stretch (`root`-skala, volymen kvar) | | ±10 % | ±15 % | huvudet trycks ihop också, och roten sitter vid svansroten. Skala hellre hela figuren från fötterna |
+| andning (`chest`-skala, `neck1` tar tillbaka) | | ±5 % | | filmen använder 1,6 % |
+
+Kombinerade lägen (`oversikt/5`, med `dino4-rigg.glb`): **sitta** (höften −43°, bakbenen vikta, svansen ned) håller till ca 75 %, sedan skrynklas bakbenen. **Ligga på sidan** (hela figuren 77° åt sidan, benen ut, halsen upp) håller. **Titta upp och sträcka på sig** håller till ca 60 %, sedan veck i strupen. Poserna står i `KOMBO` i `index.html`.
+
+## Det som gick sönder, och lagningar
+
+1. **Konturen spricker fram i vecken.** Skalet sticker genom huden där låret möter svansen när bakbenet går bakåt (redan vid +10°), och vid frambenens axlar. **Lagning:** skjut skalet 0,03 bakåt längs synlinjen (`konturdjup`, som mammans och långhalsens provsidor). Då är bakbenet rent till +45°. fframes-cratena har inte konturdjupet ännu; det är den största vinsten (`oversikt/6`, `klipp/jamfor-kontur.mp4`).
+2. **Magen följer benen.** I `dino3-rigg.glb` styrs magens mittlinje till 100 % av benen (hälften till varje sida, eftersom `meshy-fixa-rigg.py` delar mittlinjen 0,5/0,5). I gången tar benen ut varandra, men när ett ben rörs ensamt följer magen med: 6–11 cm vid ±30°. **Lagning:** `dino4-rigg.glb` = stegosaurusens `laga-mage.py` (`python3 ../../da1-stegosaurus/laga-mage.py ../dino3-rigg.glb dino4-rigg.glb`): utanför benens pelare går benens vikt till ryggraden, mjukt över 5 cm. Magen rör sig då 0 mm (`klipp/jamfor-mage-*.mp4`). Gången behöver provas med dino4 innan den byts.
+3. **Ansiktet glider bara om skallen vrids.** Ögon och mun sitter på `head`, kinder och näsborrar på `head_02` (barn till `head`). Alla vridningar av `neck1` och `head` håller ansiktet på plats (0 mm glidning). En äkta huvudnick (bara skallen) går med `head_02` om ansiktets punkter räknas om till `head_02` (inga vilorotationer, så bara en förskjutning).
+4. **Inga extra halsben behövs:** halsen är kort och böjer sig mjukt med `neck1` + `head`; vecken kommer först utanför tabellens gränser.
+
+## Kvar
+
+- Sanna: ska `dino4-rigg.glb` ersätta `dino3-rigg.glb`? Först en gång med dino4 i `mat-i-tradet` (inte gjort här).
+- Konturdjupet i fframes (`fframes/src/lib.rs`, skalet): inte ändrat här.

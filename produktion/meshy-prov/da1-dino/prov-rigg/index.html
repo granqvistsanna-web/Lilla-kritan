@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>DA-1 hjälten – riggtest</title>
+<style>html, body { margin: 0; background: #f6efe4; overflow: hidden; } canvas { display: block; position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; }
+#etikett { position: absolute; left: 14px; top: 10px; font: 600 22px/1.25 system-ui, sans-serif; color: #3a2630; white-space: pre; } .fel { color: #c0182f; }</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="etikett"></div>
+<!-- Riggtest 2026-12-20 för DA-1-hjälten (dino3-rigg.glb): ett svep per bengrupp, från vila till stora vinklar, med mätvärden.
+     Kopia av ../index.html (toon, kritkontur som skal, filmens textur fframes/media/dino-tex-krita.png) + 2D-ansiktet ur ../ansikte.json ovanpå, som i fframes.
+     ?svep=<namn>&vy=0|1|2 (profil, trekvart, framifrån) [&nara] [&konturdjup=0.03] [&fil=../dino4-rigg.glb]
+     window.posa(namn, grader) sätter en pose, window.matt() ger mätvärdena. Klipp: seek(t) går 0 → +max → 0 → −max → 0. -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const q = new URLSearchParams(location.search);
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace; r.setClearColor(0xf6efe4);
+document.body.append(r.domElement);
+const yta = document.createElement('canvas'); yta.width = W; yta.height = H; document.body.append(yta); const ctx = yta.getContext('2d');
+document.body.append(document.getElementById('etikett'));
+const scen = new THREE.Scene(), kam = new THREE.PerspectiveCamera(28, W / H, 0.05, 50);
+const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.set(-2, 4, 3); scen.add(sol);
+scen.add(new THREE.AmbientLight(0xffffff, 1.1));
+const steg = new THREE.DataTexture(new Uint8Array([110, 110, 110, 255, 185, 185, 185, 255, 255, 255, 255, 255]), 3, 1);
+steg.minFilter = steg.magFilter = THREE.NearestFilter; steg.needsUpdate = true;
+
+// konturen: som fframes (skal, 0,011). konturdjup skjuter skalet bakåt längs synlinjen (mammans lagning); 0 = som filmen i dag
+const KONTUR = new THREE.Color('#b23a62'), TJOCK = 0.011, KD = { value: +(q.get('konturdjup') ?? 0) };
+function konturMaterial() {
+  const m = new THREE.MeshBasicMaterial({ color: KONTUR, side: THREE.BackSide });
+  m.onBeforeCompile = s => {
+    s.uniforms.kd = KD;
+    s.vertexShader = 'uniform float kd;\n' + s.vertexShader.replace('#include <begin_vertex>', `
+      vec3 transformed = position;
+      float k = 0.75 + 0.25 * sin(position.x * 37.0 + position.y * 23.0) * sin(position.z * 31.0 - position.y * 17.0);
+      transformed += normal * ${TJOCK.toFixed(4)} * k;`).replace('#include <project_vertex>', `#include <project_vertex>
+      mvPosition.xyz *= 1.0 + kd / length(mvPosition.xyz); gl_Position = projectionMatrix * mvPosition;`);
+  };
+  return m;
+}
+const TEX = await new THREE.TextureLoader().loadAsync('../fframes/media/dino-tex-krita.png'); TEX.flipY = false; TEX.colorSpace = THREE.SRGBColorSpace;
+const gltf = await new GLTFLoader().loadAsync(q.get('fil') || '../dino3-rigg.glb');
+const dino = gltf.scene; let kropp, skal;
+dino.traverse(o => o.isSkinnedMesh && (kropp = o));
+const TOON = new THREE.MeshToonMaterial({ map: TEX, color: 0xffffff, gradientMap: steg }), VIT = new THREE.MeshBasicMaterial({ color: 0xffffff });
+kropp.material = TOON;
+{ const g = new THREE.BufferGeometry(); g.setAttribute('position', kropp.geometry.attributes.position); g.setIndex(kropp.geometry.index);
+  for (const a of ['skinIndex', 'skinWeight']) g.setAttribute(a, kropp.geometry.attributes[a]);
+  const slat = mergeVertices(g, 1e-4); slat.computeVertexNormals();
+  skal = new THREE.SkinnedMesh(slat, konturMaterial()); skal.bind(kropp.skeleton, kropp.bindMatrix); kropp.add(skal); }
+dino.updateMatrixWorld(true);
+const box = new THREE.Box3().setFromObject(dino, true), st = box.getSize(new THREE.Vector3()), mitt = box.getCenter(new THREE.Vector3());
+dino.position.set(-mitt.x, -box.min.y, -mitt.z);
+const hel = new THREE.Group(); hel.add(dino); scen.add(hel);
+const golv = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({ color: 0xe9dcc8 })); golv.rotation.x = -Math.PI / 2; golv.position.y = -0.001; scen.add(golv);
+
+// three.js tar bort punkten i bennamnen (frontLeg.L_01 → frontLegL_01): båda stavningarna slås upp
+const BEN = {}; dino.traverse(o => o.isBone && (BEN[o.name] = BEN[o.name.replace(/(Leg|Lwr|Toe|Horselink)([LR])/, '$1.$2')] = o));
+const VILA = Object.fromEntries(Object.entries(BEN).map(([n, b]) => [n, b.quaternion.clone()]));
+const G = Math.PI / 180;
+// samma ordning som fframes: Ry · Rx · Rz
+function vrid(namn, x, y, z) { const b = BEN[namn]; if (!b) throw new Error('inget ben ' + namn); b.quaternion.copy(VILA[namn]).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z, 'YXZ'))); }
+function vila() { for (const n in BEN) { BEN[n].quaternion.copy(VILA[n]); BEN[n].scale.set(1, 1, 1); } hel.position.set(0, 0, 0); hel.rotation.set(0, 0, 0); }
+
+// --- svepen: ben (med andel), axel, största vinkel i grader, fokus för närbilden ---
+const xyz = (a, v) => a === 'x' ? [v, 0, 0] : a === 'y' ? [0, v, 0] : [0, 0, v];
+const ett = (ben, axel, max, fokus, typ = 'ben') => ({ ben: [[ben, 1]], axel, max, fokus: fokus || ben, typ });
+const SVANS = ['tail_01', 'tail3', 'tail4', 'tail_04'];
+const BENEN = { framV: ['frontLeg.L_01', 'frontLwr.L', 'frontToe.L'], framH: ['frontLeg.R_01', 'frontLwr.R', 'frontToe.R'], bakV: ['rearLeg.L_01', 'rearHorselink.L', 'rearToe.L'], bakH: ['rearLwr.R', 'rearHorselink.R', 'rearToe.R'] };
+const SVEP = {
+  'hals-nick': ett('neck1', 'x', 60, 'head_02'), 'hals-vrid': ett('neck1', 'y', 90, 'head_02'), 'hals-luta': ett('neck1', 'z', 45, 'head_02'),
+  'huvud-nick': ett('head', 'x', 60, 'head_02'), 'huvud-vrid': ett('head', 'y', 90, 'head_02'), 'huvud-luta': ett('head', 'z', 45, 'head_02'),
+  // som i filmen: halsen och huvudet delar på rörelsen (neck1 0,4–0,5, head 0,5–0,6 av samma värde)
+  'nick-film': { ben: [['neck1', 0.5], ['head', 0.5]], axel: 'x', max: 90, fokus: 'head_02', typ: 'ben' },
+  'vrid-film': { ben: [['neck1', 0.4], ['head', 0.6]], axel: 'y', max: 150, fokus: 'head_02', typ: 'ben' },
+  'luta-film': { ben: [['neck1', 0.4], ['head', 0.6]], axel: 'z', max: 80, fokus: 'head_02', typ: 'ben' },
+  'skalle-nick': ett('head_02', 'x', 45), 'nos-nick': ett('head_01', 'x', 45, 'head_02'), 'kam': ett('head_03', 'x', 45, 'head_02'), 'kam-vrid': ett('head_03', 'y', 45, 'head_02'),
+  'svans-vift': { ben: SVANS.map(n => [n, 1]), axel: 'y', max: 40, fokus: 'tail3', typ: 'ben' },
+  'svans-lyft': { ben: SVANS.map(n => [n, 1]), axel: 'x', max: 40, fokus: 'tail3', typ: 'ben' },
+  ...Object.fromEntries(SVANS.flatMap(n => [[`${n}-y`, ett(n, 'y', 60, 'tail3')], [`${n}-x`, ett(n, 'x', 60, 'tail3')]])),
+  ...Object.fromEntries(Object.entries(BENEN).flatMap(([k, [o, n, t]]) => [
+    [`${k}-sving`, ett(o, 'x', 60, n)], [`${k}-ut`, ett(o, 'z', 40, n)], [`${k}-knä`, ett(n, 'x', 90, n)], [`${k}-fot`, ett(t, 'x', 60, n)]])),
+  'brost-bojd': ett('chest', 'x', 40, 'chest', 'kropp'), 'brost-vrid': ett('chest', 'y', 40, 'chest', 'kropp'), 'brost-sida': ett('chest', 'z', 30, 'chest', 'kropp'),
+  'hoft-bojd': ett('hips', 'x', 40, 'hips', 'kropp'), 'hoft-vrid': ett('hips', 'y', 40, 'hips', 'kropp'), 'rygg-bojd': ett('spine_04', 'x', 40, 'hips', 'kropp'),
+  'squash': { skala: 'root', max: 0.3, fokus: 'hips', typ: 'kropp' }, 'andning': { skala: 'chest', max: 0.1, fokus: 'chest', typ: 'kropp' },
+};
+// kombinerade lägen (0 → 1): sitta, ligga på sidan, titta upp och sträcka på sig
+const KOMBO = {
+  sitta: v => { vrid('hips', -0.75 * v, 0, 0); vrid('chest', 0.35 * v, 0, 0); vrid('neck1', 0.2 * v, 0, 0); vrid('head', 0.2 * v, 0, 0);
+    for (const k of ['rearLeg.L_01', 'rearLwr.R']) vrid(k, -0.6 * v, 0, 0); for (const k of ['rearHorselink.L', 'rearHorselink.R']) vrid(k, 1.0 * v, 0, 0);
+    for (const k of ['rearToe.L', 'rearToe.R']) vrid(k, 0.35 * v, 0, 0); for (const k of ['frontLeg.L_01', 'frontLeg.R_01']) vrid(k, 0.45 * v, 0, 0);
+    SVANS.forEach((n, i) => vrid(n, (i ? -0.25 : 0.55) * v, 0, 0)); },
+  ligga: v => { hel.rotation.z = -1.35 * v;
+    for (const k of ['frontLeg.L_01', 'frontLeg.R_01']) vrid(k, -0.35 * v, 0, 0); for (const k of ['frontLwr.L', 'frontLwr.R']) vrid(k, 0.5 * v, 0, 0);
+    for (const k of ['rearLeg.L_01', 'rearLwr.R']) vrid(k, 0.35 * v, 0, 0); for (const k of ['rearHorselink.L', 'rearHorselink.R']) vrid(k, 0.4 * v, 0, 0);
+    vrid('neck1', 0, 0, 0.35 * v); vrid('head', 0, 0, 0.3 * v); SVANS.forEach(n => vrid(n, 0, 0.12 * v, 0)); },
+  strack: v => { vrid('chest', -0.25 * v, 0, 0); vrid('hips', 0.12 * v, 0, 0); vrid('neck1', -0.45 * v, 0, 0); vrid('head', -0.45 * v, 0, 0);
+    for (const k of ['frontLeg.L_01', 'frontLeg.R_01']) vrid(k, -0.5 * v, 0, 0); for (const k of ['frontLwr.L', 'frontLwr.R']) vrid(k, 0.25 * v, 0, 0);
+    for (const k of ['rearLeg.L_01', 'rearLwr.R']) vrid(k, 0.25 * v, 0, 0); SVANS.forEach(n => vrid(n, -0.12 * v, 0, 0)); },
+};
+for (const k in KOMBO) SVEP[k] = { kombo: KOMBO[k], max: 1, fokus: 'hips', typ: 'kropp' };
+window.SVEP = Object.fromEntries(Object.entries(SVEP).map(([k, s]) => [k, { max: s.max, typ: s.typ, skala: !!s.skala, kombo: !!s.kombo }]));
+
+// --- CPU-skinning för mätningarna ---
+const pos = kropp.geometry.attributes.position, NV = pos.count, idx = kropp.geometry.index.array;
+const VILO = new Float32Array(NV * 3), NU = new Float32Array(NV * 3), tmp = new THREE.Vector3();
+function skinna(ut) { kropp.updateMatrixWorld(true); kropp.skeleton.update();
+  for (let i = 0; i < NV; i++) { kropp.getVertexPosition(i, tmp); tmp.applyMatrix4(kropp.matrixWorld); ut[i * 3] = tmp.x; ut[i * 3 + 1] = tmp.y; ut[i * 3 + 2] = tmp.z; } }
+hel.updateMatrixWorld(true); skinna(VILO);
+const yta3 = (A, a, b, c) => { const ux = A[b * 3] - A[a * 3], uy = A[b * 3 + 1] - A[a * 3 + 1], uz = A[b * 3 + 2] - A[a * 3 + 2], vx = A[c * 3] - A[a * 3], vy = A[c * 3 + 1] - A[a * 3 + 1], vz = A[c * 3 + 2] - A[a * 3 + 2];
+  return Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2; };
+const NT = idx.length / 3, VILOYTA = new Float32Array(NT); for (let t = 0; t < NT; t++) VILOYTA[t] = yta3(VILO, idx[t * 3], idx[t * 3 + 1], idx[t * 3 + 2]);
+// magens undersida mellan benen (mittlinjen, x nära 0) och fötternas sulor (lägsta hörnen per tå)
+const MAGE = [], SULA = { framV: [], framH: [], bakV: [], bakH: [] };
+const golvY = Math.min(...Array.from({ length: NV }, (_, i) => VILO[i * 3 + 1]));
+for (let i = 0; i < NV; i++) { const x = VILO[i * 3], y = VILO[i * 3 + 1], z = VILO[i * 3 + 2];
+  if (Math.abs(x) < 0.06 && z > -0.05 && z < 0.12 && y < golvY + 0.2 && y > golvY + 0.05) MAGE.push(i);
+  if (y < golvY + 0.012) SULA[(z > 0 ? 'fram' : 'bak') + (x > 0 ? 'V' : 'H')].push(i); }
+// ansiktet: punkterna ur ansikte.json i benets rum; närmaste hudpunkt i vila följs för att se om ansiktet glider
+const A = await (await fetch('../ansikte.json')).json();
+const ANS = [...A.ogon.map(p => ({ ...p, typ: 'oga' })), ...A.nos.map(p => ({ ...p, typ: 'nos' })), ...A.kinder.map(p => ({ ...p, typ: 'kind' })),
+  ...A.mun.map(p => ({ ben: 'head', p, n: null, typ: 'mun' }))];
+const varldP = (a) => new THREE.Vector3(...a.p).applyMatrix4(BEN[a.ben].matrixWorld);
+for (const a of ANS) { const v = varldP(a); let b = 1e9, bi = -1;
+  for (let i = 0; i < NV; i++) { const d = (VILO[i * 3] - v.x) ** 2 + (VILO[i * 3 + 1] - v.y) ** 2 + (VILO[i * 3 + 2] - v.z) ** 2; if (d < b) { b = d; bi = i; } }
+  a.hud = bi; a.d0 = v.clone().sub(new THREE.Vector3(VILO[bi * 3], VILO[bi * 3 + 1], VILO[bi * 3 + 2])); }
+
+// --- kameran: profil (dinon tittar åt vänster), trekvart, framifrån; ?nara = närbild på svepets fokus ---
+const VY = +(q.get('vy') ?? 1), NARA0 = q.has('nara');
+function satt(fokus) {
+  const NARA = NARA0 && !SVEP[AKTIV].kombo;   // de kombinerade lägena visas hela
+  const h = st.y, mal = NARA ? new THREE.Vector3().setFromMatrixPosition(BEN[fokus].matrixWorld) : new THREE.Vector3(0, 0.5 * h, 0);
+  if (NARA) { mal.y = Math.max(mal.y, 0.22 * h); }
+  const d = NARA ? 1.8 * h : 3.4 * h, rikt = [[-1, 0.12, 0], [-0.68, 0.24, 0.72], [0, 0.18, 1]][VY];
+  if (NARA && mal.x > 0.05) rikt[0] *= -1;   // vänster ben (x > 0): kameran på vänster sida, så att benet som rörs är närmast
+  kam.position.copy(mal).add(new THREE.Vector3(...rikt).normalize().multiplyScalar(d)); kam.lookAt(mal); kam.updateMatrixWorld();
+}
+
+// --- posa ett svep vid v (grader, eller skala/andel för squash, andning och kombo) ---
+let AKTIV = q.get('svep') || 'huvud-nick';
+function posa(namn, v) {
+  vila(); const s = SVEP[namn]; AKTIV = namn;
+  if (s.kombo) s.kombo(v);
+  else if (s.skala === 'root') BEN.root.scale.set(1 / Math.sqrt(1 - v), 1 - v, 1 / Math.sqrt(1 - v));   // squash (v>0) och stretch (v<0), volymen kvar
+  else if (s.skala) BEN.chest.scale.setScalar(1 + v), BEN.neck1.scale.setScalar(1 / (1 + v));            // andning som i filmen
+  else for (const [b, k] of s.ben) vrid(b, ...xyz(s.axel, k * v * G));
+  hel.updateMatrixWorld(true); skinna(NU);
+  if (s.typ === 'kropp') { let m = 1e9; for (let i = 1; i < NV * 3; i += 3) m = Math.min(m, NU[i]); hel.position.y = -m; hel.updateMatrixWorld(true); for (let i = 1; i < NV * 3; i += 3) NU[i] -= m; }
+  satt(s.fokus); return v;
+}
+// --- mätvärdena ---
+const rt = new THREE.WebGLRenderTarget(480, 270), px = new Uint8Array(480 * 270 * 4);
+function rodaPixlar(kd) { KD.value = kd; kropp.material = VIT; skal.material.color.set(0xff0000); golv.visible = false;
+  r.setRenderTarget(rt); r.setClearColor(0x000000); r.render(scen, kam); r.readRenderTargetPixels(rt, 0, 0, 480, 270, px); r.setRenderTarget(null);
+  const ut = new Uint8Array(480 * 270); for (let i = 0; i < ut.length; i++) ut[i] = px[i * 4] > 200 && px[i * 4 + 1] < 60 ? 1 : 0; return ut; }
+function matt() {
+  const s = SVEP[AKTIV];
+  // trianglar som tryckts ihop (veck) eller töjts (huden glider), bara de som rört sig
+  let veck = 0, toj = 0, minR = 9, maxR = 0;
+  for (let t = 0; t < NT; t++) { if (VILOYTA[t] < 1e-7) continue; const a = idx[t * 3];
+    const k = yta3(NU, a, idx[t * 3 + 1], idx[t * 3 + 2]) / VILOYTA[t]; minR = Math.min(minR, k); maxR = Math.max(maxR, k); if (k < 0.35) veck++; if (k > 2.2) toj++; }
+  // ansiktet: hur långt punkten glidit från sin hudpunkt (mm i modellens mått, hjälten 1,56 hög)
+  let glid = { oga: 0, nos: 0, kind: 0, mun: 0 };
+  for (const a of ANS) { const v = varldP(a), h = new THREE.Vector3(NU[a.hud * 3], NU[a.hud * 3 + 1], NU[a.hud * 3 + 2]);
+    const d0 = a.d0.clone().applyQuaternion(BEN[a.ben].getWorldQuaternion(new THREE.Quaternion()));
+    glid[a.typ] = Math.max(glid[a.typ], v.sub(h).sub(d0).length() * 1000); }
+  // magen: största flytt av mittlinjens undersida (mm), bara när ett ben rörs
+  let mage = 0; for (const i of MAGE) mage = Math.max(mage, Math.hypot(NU[i * 3] - VILO[i * 3], NU[i * 3 + 1] - VILO[i * 3 + 1], NU[i * 3 + 2] - VILO[i * 3 + 2]) * 1000);
+  // fötterna: sulans lutning (spridning i höjd över sulan, mm) och lägsta höjd över golvet
+  const fot = {}; for (const k in SULA) { let lo = 9, hi = -9; for (const i of SULA[k]) { lo = Math.min(lo, NU[i * 3 + 1]); hi = Math.max(hi, NU[i * 3 + 1]); } fot[k] = { lyft: Math.round((lo - golvY) * 1000), lutning: Math.round((hi - lo) * 1000) }; }
+  // konturen genom vecken: röda skalpixlar som försvinner när skalet skjuts 3 cm bakåt (i 480×270)
+  const p0 = rodaPixlar(0), p3 = rodaPixlar(0.03), p10 = rodaPixlar(0.1); let genom = 0, genom3 = 0;
+  for (let i = 0; i < p0.length; i++) { if (p0[i] && !p3[i]) genom++; if (p3[i] && !p10[i]) genom3++; }
+  KD.value = +(q.get('konturdjup') ?? 0); kropp.material = TOON; skal.material.color.copy(KONTUR); golv.visible = true; r.setClearColor(0xf6efe4);
+  return { veck, toj, minR: +minR.toFixed(2), maxR: +maxR.toFixed(2), glid: Object.fromEntries(Object.entries(glid).map(([k, v]) => [k, Math.round(v)])), mage: Math.round(mage), fot, genom, genom3 };
+}
+window.matt = matt; window.posa = posa;
+
+// --- 2D-ansiktet ovanpå (ögon, näsborrar, kinder, mun), dolt när ytan vänder sig bort, som i fframes ---
+function rita(text, fel) {
+  ctx.clearRect(0, 0, W, H);
+  const proj = v => { const p = v.clone().project(kam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+  const syns = a => { if (!a.n) return 1; const n = new THREE.Vector3(...a.n).transformDirection(BEN[a.ben].matrixWorld), v = varldP(a), k = kam.position.clone().sub(v).normalize();
+    return Math.min(1, Math.max(0, (n.dot(k) - 0.12) / 0.2)); };
+  const skala = W / 1920 * (NARA0 && !SVEP[AKTIV].kombo ? 2.7 : 1);
+  for (const a of ANS) { const al = syns(a); if (!al || a.typ === 'mun') continue; const [x, y] = proj(varldP(a)); ctx.globalAlpha = al;
+    if (a.typ === 'kind') { ctx.fillStyle = 'rgba(255,110,135,0.45)'; ctx.beginPath(); ctx.ellipse(x, y, 16 * skala, 11 * skala, 0, 0, 7); ctx.fill(); }
+    if (a.typ === 'nos') { ctx.fillStyle = '#7a2440'; ctx.beginPath(); ctx.ellipse(x, y, 3 * skala, 2.2 * skala, 0, 0, 7); ctx.fill(); }
+    if (a.typ === 'oga') { ctx.fillStyle = '#1d1416'; ctx.beginPath(); ctx.ellipse(x, y, 11 * skala, 14 * skala, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x + 3 * skala, y - 5 * skala, 3.5 * skala, 0, 7); ctx.fill(); } }
+  ctx.globalAlpha = 1;
+  const mun = ANS.filter(a => a.typ === 'mun'), framsida = new THREE.Vector3(0, 0, 1).transformDirection(BEN.head_02.matrixWorld).dot(kam.position.clone().sub(varldP(mun[12])).normalize());
+  if (framsida > -0.2) { ctx.strokeStyle = '#7a2440'; ctx.lineWidth = 3.5 * skala; ctx.lineCap = 'round'; ctx.beginPath(); mun.forEach((a, i) => { const [x, y] = proj(varldP(a)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); }
+  const e = document.getElementById('etikett'); e.innerHTML = text; e.className = fel ? 'fel' : '';
+}
+const visa = (v, m) => { const s = SVEP[AKTIV], enhet = s.kombo ? ' ' : s.skala ? '' : '°';
+  const vt = s.kombo ? `${Math.round(v * 100)} %` : s.skala ? `${v > 0 ? '+' : ''}${(v * 100).toFixed(0)} %` : `${v > 0 ? '+' : ''}${Math.round(v)}${enhet}`;
+  let t = `${AKTIV}  ${s.ben ? s.ben.map(b => b[0]).join('+') + ' ' + s.axel.toUpperCase() : ''}  ${vt}`;
+  if (m) t += `\nveck ${m.veck}  töjt ${m.toj}  kontur ${m.genom}  ögon ${m.glid.oga} mm  mage ${m.mage} mm`;
+  return t; };
+window.bild = (namn, v, medMatt = true) => { posa(namn, v); const m = medMatt ? matt() : null; r.render(scen, kam); rita(visa(v, m)); return m; };
+
+// klippet: 0 → +max → 0 → −max → 0 på 7 s (kombo bara 0 → 1 → 0)
+const s0 = SVEP[AKTIV], TUR = s0.kombo ? [[0, 0], [2.5, 1], [3.5, 1], [6, 0]] : [[0, 0], [2.2, 1], [2.6, 1], [3.5, 0], [5.7, -1], [6.1, -1], [7, 0]];
+window.DURATION = TUR.at(-1)[0];
+const kurva = t => { for (let i = 1; i < TUR.length; i++) if (t <= TUR[i][0]) { const [t0, a] = TUR[i - 1], [t1, b] = TUR[i], u = (t - t0) / (t1 - t0); return a + (b - a) * u * u * (3 - 2 * u); } return 0; };
+window.seek = async t => { window.bild(AKTIV, kurva(t) * s0.max, false); };
+window.ready = Promise.resolve();
+window.seek(q.has('t') ? +q.get('t') : 2.4);
+</script>
+</body>
+</html>

@@ -143,6 +143,16 @@ Meshy riggar dem inte, så riggen byggs i three.js (`da1-flygodla/index.html`): 
 - **Spela, inte bara röra sig:** blicken först, sedan kroppen. Håll 0,5–0,8 s före varje reaktion, en liten förväntan (huvudet dippar, kroppen trycks ihop) före hopp, och låt huvudet, kammen och svansen klinga av (en dämpad svängning, ca 1,3 Hz) efter att kroppen stannat. Längre scener görs med reaktioner och pauser (dubbeltitt, tvekan, hoppfull paus, stolt stund), inte med segare rörelser. Hoppen högst 6–14 cm.
 - **Rekvisita i 2D:** blommor, fjärilar och blad ritas i 2D ur 3D-punkter efter dinon. Mät var munnen är i den pose där nosen ska nå fram och sätt saken där, så att den alltid når.
 
+### Riggens gränser (hjältens riggtest, 20/12)
+
+`da1-dino/prov-rigg/` svepte varje ben från vila till stora vinklar i profil, trekvart och framifrån (kontaktark, mätvärden och tabellen i `README.md`). För poser och animationer på Meshys fyrbenta rigg:
+
+- **Säkra vinklar (hjälten, grader):** `neck1` X ±30, Y ±40, Z ±20. `head` X −30 … +40, Y ±60, Z ±25. Svansen ±20 åt sidan och −10 … +20 upp per ben när alla fyra vrids. Framben övre X −45 (fram) … +20 (bak), ut 15, in 10. Bakben övre X ±30. Knän ±45. `chest` och `hips` ±10. Squash ±10 %, andning ±5 %. Axlar och tecken står i README.
+- **`head` är hela halsen**, med roten vid bröstet, liksom `neck1`. Skallen (`head_02`) kan nicka −20 … +25 bara om ansiktet sitter på `head_02`; annars glider munnen och ögonen av. `head_01`, `head_03` och tårna tar nästan ingen hud, och det finns inget eget ben för kammen.
+- **Bröstet och höften bär benen:** böjs de lyfter fötterna. Vrid tillbaka benen lika mycket, eller luta hela figuren i stället.
+- **Konturen spricker fram i vecken** utan konturdjup (bakbenet bakåt redan vid 10°). Skjut skalet 0,03 bakåt längs synlinjen, som i mammans provsida; då håller bakbenet till 45°.
+- **`meshy-fixa-rigg.py` delar magens mittlinje 0,5/0,5 mellan benen**, så magen följer med när ett ben rörs ensamt (6–11 cm vid 30°). I gången tar benen ut varandra och felet syns inte. Kör `da1-stegosaurus/laga-mage.py` efteråt (hjältens `prov-rigg/dino4-rigg.glb`: 0 mm).
+
 ## 5. Kontroll
 
 - `cargo run --release -- strip 0.2s..5s -n 12` för gången: fötterna står still i marken och glider inte.
@@ -174,4 +184,7 @@ Meshy riggar dem inte, så riggen byggs i three.js (`da1-flygodla/index.html`): 
 | Ögonskuggan grå eller avskuren | hudens egen färg, tonas ut mot konturen |
 | Fötterna glider i gången | mät tårna med `fotkoll&fart=0` och sätt farten efter dem |
 | Trav som blir ett hopp på korta ben | Cat-Walk eller egen IK-gång |
+| Konturen spricker fram i ett veck (låret mot svansen) | skalet 0,03 bakåt längs synlinjen (konturdjup) |
+| Magen följer ett ben som rörs ensamt | `laga-mage.py` efter `meshy-fixa-rigg.py` |
+| Munnen glider av när skallen nickar | vrid `neck1`/`head`, eller sätt ansiktet på `head_02` |
 | Konturskalet syns som tunna mörka streck i vecken under gången (flanken, höften, kragen) | skjut skalet bort från kameran längs synlinjen (`?konturdjup` 3 cm, `da1-mamma/index.html`), i fframes genom att lägga skalet på en kopia av skelettet som skalas kring kameran (`da1-syskon-bla/fframes`, `konturdjup`); tunna inte konturen överallt, och rita den inte i 2D ur en ID-bild (pixligt, avvisat 20/12) |
