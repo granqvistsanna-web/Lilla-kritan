@@ -1127,10 +1127,20 @@ impl Prov {
                 let x = -h.upp * w * 1.6 + if k + 1 == nn { h.nick } else { 0. };
                 sc[id].rotation = sc[id].rotation * rot_inom(i == DINO, namn, x, y, h.lut * w);
             }
+            // mammans svans i gången (Sanna 20/12: "add more movement to mom tail on walking"): svänger åt sidorna en gång per stegcykel
+            // och släpar efter höfterna (fasen längre efter och utslaget större ut mot spetsen). I profil syns svepet knappt, så svansen
+            // lyfts också lite från marken och gungar upp och ner i varje steg (bara uppåt, aldrig ner i marken); lägger sig mjukt på 1,2 s när hon stannar
+            let (svang, cyk) = if i == MAMMA {
+                ((0..=12).map(|s| f.vag.gar(t - 0.1 * s as f64) * (1. - mjuk(s as f64 / 12.))).fold(0., f64::max), f.vag.dist(t) / f.per_cykel)
+            } else { (0., 0.) };
             for (k, namn) in SVANS.iter().enumerate() {
                 if let Some(&id) = f.ben.get(*namn) {
-                    let y = (1. - gar) * (0.05 + 0.03 * h.titt + h.svans) * (TAU * t / 2.6 - 0.7 * k as f64 + fas).sin() + h.vifta * (TAU * t / 0.8 - 0.9 * k as f64).sin();
-                    sc[id].rotation = sc[id].rotation * rot_inom(i == DINO, namn, 0., y, 0.);
+                    let kf = k as f64;
+                    let y = (1. - gar) * (0.05 + 0.03 * h.titt + h.svans) * (TAU * t / 2.6 - 0.7 * kf + fas).sin() + h.vifta * (TAU * t / 0.8 - 0.9 * kf).sin()
+                        + svang * (0.03 + 0.015 * kf) * (TAU * cyk - 0.6 * kf).sin();
+                    // lyftet: +z böjer mammans svansben uppåt (−z ner i marken, x vrider bara)
+                    let z = svang * (0.03 + 0.01 * kf) * (0.6 + 0.4 * (2. * TAU * cyk - 0.6 * kf).sin());
+                    sc[id].rotation = sc[id].rotation * rot_inom(i == DINO, namn, 0., y, z);
                 // när de bara står (04–06 och efter askskakningen till 08) leker de
                 lek(&mut h, t, i == BLA, self.huvud(if i == BLA { GUL } else { BLA }, t), &[(r("03b") + 2.6, r("06b") - 0.6), (r("06b") + 4.8, r("08") - 0.3)]);
                 }
