@@ -1,5 +1,5 @@
 {
- "at": 1797770887,
+ "at": 1797770888,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/bygg-utkast5.sh",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/bygg-utkast5.sh",
    "vad": "render",
-   "koad": 1797770886
+   "koad": 1797770886,
+   "start": 1797770886
   }
  ]
 }
