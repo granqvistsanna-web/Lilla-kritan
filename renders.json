@@ -1,14 +1,6 @@
 {
- "at": 1797763382,
+ "at": 1797763384,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797762508,
-   "start": 1797762508,
-   "slut": 1797762520,
-   "kod": 0
-  },
   {
    "text": "stillbilder.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "bygg.mjs",
    "vad": "kort bit",
    "koad": 1797763380,
-   "start": 1797763380
+   "start": 1797763380,
+   "slut": 1797763383,
+   "kod": 0
   }
  ]
 }
