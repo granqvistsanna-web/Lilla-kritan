@@ -1,14 +1,6 @@
 {
- "at": 1797764533,
+ "at": 1797764535,
  "jobb": [
-  {
-   "text": "avsnitt/101-var-ar-mamma/fframes",
-   "vad": "render",
-   "koad": 1797764149,
-   "start": 1797764149,
-   "slut": 1797764177,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/three-rum/da4-stilprov",
    "vad": "render",
    "koad": 1797764532,
-   "start": 1797764532
+   "start": 1797764532,
+   "slut": 1797764533,
+   "kod": 0
   }
  ]
 }
