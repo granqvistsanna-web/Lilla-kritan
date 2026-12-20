@@ -1,5 +1,5 @@
 {
- "at": 1797761521,
+ "at": 1797761646,
  "jobb": [
   {
    "text": "produktion/meshy-prov/da1-dino/prov-uttryck",
@@ -120,6 +120,11 @@
    "start": 1797761513,
    "slut": 1797761521,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/101-var-ar-mamma/fframes/bygg-utkast4.sh",
+   "vad": "render",
+   "koad": 1797761645
   }
  ]
 }
