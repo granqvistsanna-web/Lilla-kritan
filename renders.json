@@ -1,5 +1,5 @@
 {
- "at": 1797881877,
+ "at": 1797881879,
  "jobb": [
   {
    "text": "produktion/da2/.krit-stills",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/da2/.troll-stills",
    "vad": "förhandsvisning",
-   "koad": 1797881877
+   "koad": 1797881877,
+   "start": 1797881877
   }
  ]
 }
