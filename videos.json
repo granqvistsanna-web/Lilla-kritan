@@ -18941,12 +18941,12 @@
   "name": "DA-2 Stenar till frukten i akvarell (prov)"
  },
  "da2-stenar-kritig": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-1221-2121.mp4",
-  "duration": 40.0,
-  "rendered": "2026-12-21 21:21 (Prov 8, akt 1 (0:00–0:40), manus 4b: titeln på en våg, svaga moln, kameran ner tidigare; mjukare inbromsning; helbild med frukten 0:07,2; Malin pratar med dinon (Vill du ha frukterna? nick, Når du så högt upp?), inget eget försök; hoppen vid palmen med mer sats, pust, \"Nej! Frukten sitter jättehögt upp …\"; inga gnistor. Animationen putsas vidare i prov 9.)",
-  "file": "produktion/da2/stenar-till-frukten/kritig/akt1-prov8.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-1221-2134.mp4",
+  "duration": 58.3,
+  "rendered": "2026-12-21 21:34 (Prov 9, akt 1 (0:00–0:58): Rosies rörelser jämnade. Springet gungar hälften så mycket, inga ryck mellan delarna (stoppet, svansen, satsen före hoppen, blicken mot frukten), hon står kvar på bakbenen efter det höga hoppet, ledsen och pusten utan ryck, lugnare längtan. Rättat: i titta stod hon fel och tittade inte på frukten (bortkommenterad kod).)",
+  "file": "produktion/da2/stenar-till-frukten/kritig/akt1-prov9.mp4",
   "status": "granska",
-  "name": "Dinoland: Stenar till frukten (prov 8)",
+  "name": "Dinoland: Stenar till frukten (prov 9)",
   "klipp": [
    {
     "status": "granska",
