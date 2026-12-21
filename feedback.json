@@ -25722,9 +25722,10 @@
   "sec": 38,
   "tags": [],
   "note": "have trollslända appear and be more slow and focus camera on trollslända for a beat",
-  "fixed": false,
+  "fixed": true,
   "at": 1797877227667,
-  "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)"
+  "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)",
+  "fixedAt": 1797881891618
  },
  "o0vz6avidkmxxlourk": {
   "ep": "da2-stenar-kritig",
