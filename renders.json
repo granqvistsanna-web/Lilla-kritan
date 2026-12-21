@@ -1,5 +1,5 @@
 {
- "at": 1797882748,
+ "at": 1797882750,
  "jobb": [
   {
    "text": "produktion/da2/.troll-stills",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797882748
+   "koad": 1797882748,
+   "start": 1797882748
   }
  ]
 }
