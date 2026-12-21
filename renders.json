@@ -1,14 +1,6 @@
 {
- "at": 1797897097,
+ "at": 1797897101,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/godnatt-mix/intro",
-   "vad": "render",
-   "koad": 1797896243,
-   "start": 1797896244,
-   "slut": 1797896264,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797897037,
-   "start": 1797897037
+   "start": 1797897037,
+   "slut": 1797897100,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
