@@ -25733,9 +25733,10 @@
   "sec": 42,
   "tags": [],
   "note": "more slowly fly away",
-  "fixed": false,
+  "fixed": true,
   "at": 1797877242560,
-  "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)"
+  "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)",
+  "fixedAt": 1797881894591
  },
  "br3xyhwaabmxxlpbo1": {
   "ep": "da2-stenar-kritig",
