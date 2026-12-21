@@ -1,6 +1,6 @@
 # Klipp för klipp i chatten (Dinoland: Stenar till frukten, kritig)
 
-Två korta klipp per session (sedan klipp 7, Sanna 2026-12-21: "do 2 clips per session"): rendera bara de två klippen, visa dem i chatten, fixa tills Sanna godkänner båda, och avsluta med en prompt för nästa två klipp. Tiderna är filmtid i `film=hel&lang&kritig` (med introt).
+Två klipp per session (sedan klipp 7, Sanna 2026-12-21: "do 2 clips per session"; ca 10 s långa sedan klipp 14, Sanna 2026-12-22: "lets make clips a bit longer 10s"): rendera bara de två klippen, visa dem i chatten, fixa tills Sanna godkänner båda, och avsluta med en prompt för nästa två klipp. Tiderna är filmtid i `film=hel&lang&kritig` (med introt).
 
 | Klipp | Tid | Fil | Status |
 |---|---|---|---|
@@ -16,6 +16,6 @@ Två korta klipp per session (sedan klipp 7, Sanna 2026-12-21: "do 2 clips per s
 | Rosa dinon når ÄNDÅ inte frukterna | 67,1–75,95 s | `hoppar-sten1-v3.mp4` | ✅ Godkänt av Sanna 2026-12-22 (v3: Malin säger "Nä, du behöver komma högre upp än så." (`m10b-hogre`, v4, 3,3 s) i stället för "Rosa dinosaurien når inte frukten än."; sträckningen på sten 1 är 3,4 s längre så att repliken hinner klart i närbilden, rörelsen räknas på de första 4,2 s; allt efter 72,55 s flyttat 3,4 s) |
 | Kritan ritar den andra stenen | 75,95–83,75 s | `kritan-ritar-sten2-v2.mp4` | ✅ Godkänt av Sanna 2026-12-22 (v2: "En större sten!" 0,8 s efter landningen i stället för 1,0, förut klipptes "sten" vid 83,75) |
 | Hoppar upp på sten 2 och sträcker sig, "nästan" | 83,75–89,2 s | `sten2-nastan-v2.mp4` | ✅ Godkänt av Sanna 2026-12-22 (v2: inget stamp och inga putande kinder på sten 2, det såg ut som att hon skakade på "nästan"; "Nästan" 0,15 s tidigare så att den slutar före 89,2) |
-| Räknar stenarna | 96,6–101,6 s | | Nästa |
-| Hoppar upp på sten 3 och når | 101,6–107,05 s | | Nästa |
+| Räknar stenarna, hoppar upp på sten 3 och når | 96,6–107,05 s | | Nästa |
+| Äter frukten och tackar | 107,05–118,05 s | | Nästa |
 | Kritan ritar den tredje stenen | 89,2–96,6 s | `kritan-ritar-sten3-v1.mp4` | ✅ Godkänt av Sanna 2026-12-22 ("Störst" 0,55 s efter landningen i stället för 1,0, förut gick repliken in i rakna; slutar före rakna 96,6) |
