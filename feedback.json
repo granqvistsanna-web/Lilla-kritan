@@ -25700,9 +25700,10 @@
   "sec": 25,
   "tags": [],
   "note": "cuts are a bit too jagged. maybe explore a more focused simple approach",
-  "fixed": false,
+  "fixed": true,
   "at": 1797877164231,
-  "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)"
+  "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)",
+  "fixedAt": 1797881884883
  },
  "4g8nzacppdmxxlnu7f": {
   "ep": "da2-stenar-kritig",
