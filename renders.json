@@ -1,14 +1,6 @@
 {
- "at": 1797811761,
+ "at": 1797811862,
  "jobb": [
-  {
-   "text": "avsnitt/103-vad-gor-djuren-i-boken/storyboard/bygg.mjs",
-   "vad": "render",
-   "koad": 1797808154,
-   "start": 1797808154,
-   "slut": 1797808179,
-   "kod": 0
-  },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/storyboard/bygg.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "förhandsvisning",
    "koad": 1797811759,
-   "start": 1797811759
+   "start": 1797811759,
+   "slut": 1797811861,
+   "kod": 0
   }
  ]
 }
