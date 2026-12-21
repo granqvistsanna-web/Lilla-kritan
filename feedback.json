@@ -25810,9 +25810,10 @@
   "sec": 28,
   "tags": [],
   "note": "raise camera",
-  "fixed": false,
+  "fixed": true,
   "at": 1797881155890,
-  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)",
+  "fixedAt": 1797882427323
  },
  "kplma19adsmxxo177u": {
   "ep": "103",
