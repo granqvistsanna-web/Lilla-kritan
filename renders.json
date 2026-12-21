@@ -1,14 +1,6 @@
 {
- "at": 1797890257,
+ "at": 1797890270,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/utsidan",
-   "vad": "render",
-   "koad": 1797887545,
-   "start": 1797887545,
-   "slut": 1797887555,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/utsidan",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/intro",
    "vad": "render",
    "koad": 1797890255,
-   "start": 1797890255
+   "start": 1797890255,
+   "slut": 1797890269,
+   "kod": 0
   }
  ]
 }
