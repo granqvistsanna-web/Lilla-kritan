@@ -18981,8 +18981,16 @@
     "besk": "Rosie springer in och bromsar"
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-02-stannar-v1-1221-2003.mp4",
+      "duration": 2.0,
+      "rendered": "2026-12-21 20:04 (urklipp ur förhandsvisningen kritig-prov.mp4 (prov 5), demo)",
+      "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp/02-stannar.mp4"
+     }
+    ],
     "namn": "02-stannar",
     "fran": 6.2,
     "till": 8.2,
