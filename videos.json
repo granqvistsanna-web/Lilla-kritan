@@ -18946,7 +18946,137 @@
   "rendered": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)",
   "file": "produktion/da2/stenar-till-frukten/kritig/kritig-prov.mp4",
   "status": "granska",
-  "name": "Dinoland: Stenar till frukten i subtil krita (prov 5)"
+  "name": "Dinoland: Stenar till frukten i subtil krita (prov 5)",
+  "klipp": [
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "00-intro",
+    "fran": 0,
+    "till": 4.2,
+    "besk": "Dinoland-titeln i himlen, kameran åker ner"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "01-springer-in",
+    "fran": 4.2,
+    "till": 6.2,
+    "besk": "Rosie springer in och bromsar"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "02-stannar",
+    "fran": 6.2,
+    "till": 8.2,
+    "besk": "Stannar, andas och ser frukten"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "03-grodperspektiv",
+    "fran": 8.2,
+    "till": 10.7,
+    "besk": "Lågt bakom henne upp mot frukten: den är högt upp"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "04-langtan",
+    "fran": 10.7,
+    "till": 13.2,
+    "besk": "Närbild: hon längtar efter frukten"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "05-forsok",
+    "fran": 13.2,
+    "till": 20.6,
+    "besk": "Försöket, helbild"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "06-till-palmen",
+    "fran": 20.6,
+    "till": 24.0,
+    "besk": "Springer lugnt fram till palmen"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "07-hoppar",
+    "fran": 24.0,
+    "till": 29.8,
+    "besk": "Två hopp under frukten, står på bakbenen"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "08-ledsen",
+    "fran": 29.8,
+    "till": 31.6,
+    "besk": "Närbild: ledsen"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "09-puffarna",
+    "fran": 31.6,
+    "till": 34.8,
+    "besk": "Laddar upp och puffar på stammen med sidan"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "10-prasslet",
+    "fran": 34.8,
+    "till": 37.2,
+    "besk": "Det prasslar i kronan"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "11-kikar-fram",
+    "fran": 37.2,
+    "till": 40.0,
+    "besk": "Trollsländan kikar fram ur bladen och svävar (närbild)"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "12-runt-kronan",
+    "fran": 40.0,
+    "till": 45.0,
+    "besk": "Trollsländan flyger runt kronan"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "13-vid-nosen",
+    "fran": 45.0,
+    "till": 47.4,
+    "besk": "Närbild: Rosie och trollsländan vid nosen"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "14-flyger-bort",
+    "fran": 47.4,
+    "till": 53.0,
+    "besk": "Helbild: trollsländan flyger bort, Rosie tittar i kameran"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "15-vander",
+    "fran": 53.0,
+    "till": 55.5,
+    "besk": "Hon vänder sig, klipp till frukten medan hon går tillbaka"
+   }
+  ]
  },
  "resa-intro": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/resa-intro-1221-1937.mp4",
