@@ -1,5 +1,5 @@
 {
- "at": 1797867250,
+ "at": 1797867260,
  "jobb": [
   {
    "text": "produktion/da2/.brak-stills",
@@ -120,6 +120,11 @@
    "start": 1797867240,
    "slut": 1797867250,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/.brak-stills",
+   "vad": "kort bit",
+   "koad": 1797867260
   }
  ]
 }
