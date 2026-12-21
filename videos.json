@@ -18955,5 +18955,13 @@
   "file": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
   "status": "granska",
   "name": "Kritans resa: introt, savannen (utkast)"
+ },
+ "resa-intro-havet": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/resa-intro-havet-1221-1815.mp4",
+  "duration": 10.0,
+  "rendered": "2026-12-21 18:15 (Samma intro med en annan plats: bara namn, ikon, punkt på kartan och färg är bytta)",
+  "file": "produktion/kritans-resa/intro/film/intro-havet.mp4",
+  "status": "granska",
+  "name": "Kritans resa: introt, havet (utkast, samma modul)"
  }
 }
