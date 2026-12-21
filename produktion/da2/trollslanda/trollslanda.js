@@ -204,12 +204,16 @@ const pil = u => { u = Math.min(1, Math.max(0, u)); const w = 1 - Math.pow(1 - u
  *   opts.bage: hur högt pilarna bågnar uppåt (0,06 m). opts.gung: svävgungningens storlek (1). opts.fjader: [ω, ζ] för följet (9, 0,42).
  *   opts.avfard: { upp: m, sida: Vector3 } styr avfärdens båge.
  *   opts.via[i]: en punkt (Vector3) flygning i bågnar mot, för att ta sig runt något i stället för genom det (kronans kant, en stam).
+ *   opts.sitt: index på punkter där den landar och sitter (en druva): mjuk landning ovanifrån utan översvängning (kroppen går aldrig in i det den
+ *   landar på), stilla utan gungning medan den sitter, vila 0→1 på 0,3 s efter landningen och 1→0 på 0,2 s före lyftet, som läget.vila.
  * Kroppen följer en mjuk målbana med en dämpad fjäder (räknad en gång i 240 Hz från början, så seek i vilken ordning som helst ger samma bild):
  * den släpar 0,1 s, bromsar in med en liten översvängning, lutar in i svängarna (lut) och nickar lite när den gasar och bromsar (nick).
  */
 export function bana(punkter, tider, opts = {}) {
   const V = punkter[0].constructor, P = punkter.map(arr), F = tider, n = F.length;
   const { bage = 0.06, gung = 1, fjader: [W, Z] = [9, 0.42], blick = [] } = opts, via = (opts.via ?? []).map(v => v && arr(v));
+  const sitt = new Set(opts.sitt ?? []), ofs = (i, t) => sitt.has(i) ? [0, 0, 0] : svavOfs(t);
+  const landar = i => sitt.has(i + 1) && i < n - 1;   // flygning i slutar på en sittpunkt
   const upp = opts.avfard?.upp ?? 0.6, sidan = opts.avfard?.sida ? arr(opts.avfard.sida) : null;
   const T0 = F[0][0], T1 = F[n - 1][1], DT = 1 / 240, N = Math.ceil((T1 - T0) / DT) + 2;
   const add = (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1], a[2] + k * b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -221,14 +225,15 @@ export function bana(punkter, tider, opts = {}) {
   function mal(t) {
     const i = F.findIndex(([a, b]) => t >= a && t < b);
     if (i >= 0) { const [a, b] = F[i], u = (t - a) / (b - a), A = P[i], B = P[i + 1], d = len(sub(B, A));
-      const ga = add(A, svavOfs(a)), gb = add(B, svavOfs(b));   // gungningen följer med in i och ut ur flygningen, inget hopp
+      const ga = add(A, ofs(i, a)), gb = add(B, ofs(i + 1, b));   // gungningen följer med in i och ut ur flygningen, inget hopp
+      if (landar(i)) return bez(ga, via[i] ?? [gb[0], Math.max(ga[1], gb[1] + 0.25), gb[2]], gb, smoother(u));   // landningen: över punkten först, sedan mjukt ner
       if (i === 0) return via[0] ? bez(ga, via[0], gb, smoother(u)) : mix(ga, gb, smoother(u));   // lyftet
       if (i === n - 1) { const c = via[i] ? via[i].slice() : add(ga, [0, upp, 0]); if (sidan) c[0] += sidan[0] * 0.4, c[2] += sidan[2] * 0.4;   // avfärden: upp först, sedan bort, långsamt i början
         return bez(ga, c, gb, Math.pow(smooth(u * 0.85) / smooth(0.85), 1.0)); }
       const e = pil(u); if (via[i]) return bez(ga, via[i], gb, e);   // runt något (kronans kant): en båge via punkten
       const p = mix(ga, gb, e); p[1] += bage * Math.min(1, d) * Math.sin(Math.PI * e); return p; }
     if (t < T0) return P[0];
-    const j = F.findIndex(([a]) => a > t) - 1; return add(P[Math.max(0, j) + 1], svavOfs(t));
+    const j = F.findIndex(([a]) => a > t) - 1; return add(P[Math.max(0, j) + 1], ofs(Math.max(0, j) + 1, t));
   }
   // fjädern + riktningen, en gång
   const X = new Float64Array(N * 3), Vv = new Float64Array(N * 3), A = new Float64Array(N * 3), H = new Float64Array(N);
@@ -237,6 +242,7 @@ export function bana(punkter, tider, opts = {}) {
   for (let k = 0; k < N; k++) {
     const t = T0 + k * DT, m = mal(t), a = add(m.map((q, i) => W * W * (q - x[i])), v, -2 * Z * W);
     v = add(v, a, DT); x = add(x, v, DT);
+    if (sitter(t)) { x = m.slice(); v = [0, 0, 0]; a.fill(0); }   // sitter: exakt på punkten, lyfter från stillastående
     X.set(x, 3 * k); Vv.set(v, 3 * k); A.set(a, 3 * k);
     // riktningen: målbanans vågräta fart (den ligger före kroppen, så den vänder sig strax innan den far iväg); svävande mot blick[i]
     const mv = sub(m, mPrev).map(q => q / DT); mPrev = m;
@@ -247,19 +253,23 @@ export function bana(punkter, tider, opts = {}) {
     if (mal_h !== null) { let d = mal_h - h; d = Math.atan2(Math.sin(d), Math.cos(d)); h += d * Math.min(1, (sp > 0.25 ? 7 : 3) * DT); }
     H[k] = h;
   }
+  function sitter(t) { if (F.some(([a, b]) => t >= a && t < b)) return null; const i2 = F.findIndex(([a]) => a > t), hi = i2 < 0 ? n : i2;
+    return sitt.has(hi) ? [F[hi - 1][1], i2 < 0 ? T1 + 1 : F[hi][0]] : null; }
   const fartMax = 3.0;   // m/s som räknas som full fart (vingslag, fasskillnad)
   return t => {
     if (t < T0 || t > T1) return null;
     const f = (t - T0) / DT, k = Math.min(N - 2, Math.floor(f)), u = f - k, at = (B, i) => B[3 * k + i] * (1 - u) + B[3 * (k + 1) + i] * u;
-    const p = [0, 1, 2].map(i => at(X, i)), vel = [0, 1, 2].map(i => at(Vv, i)), acc = [0, 1, 2].map(i => at(A, i));
+    let p = [0, 1, 2].map(i => at(X, i)); const vel = [0, 1, 2].map(i => at(Vv, i)), acc = [0, 1, 2].map(i => at(A, i));
     const hh = H[k] + Math.atan2(Math.sin(H[k + 1] - H[k]), Math.cos(H[k + 1] - H[k])) * u;
     const fwd = [Math.sin(hh), 0, Math.cos(hh)], lat = [fwd[2], 0, -fwd[0]];   // lat pekar åt vänster om kroppen
     const aF = acc[0] * fwd[0] + acc[2] * fwd[2], aL = acc[0] * lat[0] + acc[2] * lat[2];
     const fart = Math.min(1, Math.hypot(vel[0], vel[1], vel[2]) / fartMax);
-    const svav = F.some(([a, b]) => t >= a && t < b) ? 0 : 1;
+    const svav = F.some(([a, b]) => t >= a && t < b) ? 0 : 1, si = sitter(t), li = F.findIndex(([a, b], i) => t >= a && t < b && landar(i));
+    if (si) p = mal(t); else if (li >= 0) p = mix(p, mal(t), smoother((t - F[li][0]) / (F[li][1] - F[li][0]) * 2 - 1));   // landningen: sista halvan läggs exakt på målbanan
+    const vila = si ? Math.min(1, (t - si[0]) / 0.3) * Math.min(1, Math.max(0, (si[1] - t) / 0.2)) : 0;
     return { p: v3(V, p), rikt: v3(V, fwd), fart,
       lut: Math.max(-0.35, Math.min(0.35, -0.03 * aL)),    // lutar in i svängen (ca 2,5° per m/s²), högst 20°
       nick: Math.max(-0.18, Math.min(0.18, 0.03 * aF)),     // nosen ner när den gasar, upp när den bromsar
-      svav };
+      svav, vila };
   };
 }
