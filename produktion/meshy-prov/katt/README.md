@@ -23,3 +23,12 @@ Byggt som Rosies riggtest (`produktion/da2/enkel-scen/`, `?gang=rigg`): texturen
 - **Oljepastell** (Sanna 20/12: "add heavy crayon oil pastel texture so animation looks more imperfect"): 3D-bilden och ansiktslagret läggs ihop i en tredje duk med en skuggare (`pastell()` i `index.html`). Pappret syns i tandningen där pastellen inte fäster, dragen går åt olika håll i fält om ca 90 px och färgen varierar i dem. Texturen står still; bara kanterna darrar svagt, 0,9 px i långa vågor, ny form 6 gånger/s (Sanna 20/12: "less line boil", "texture not moving"). Dragen och darret byts 6 gånger/s, pappret ligger still. `?pastell=0` stänger av, `?pastell=0.5` svagare. Obs: minnet "Inget korn på saker" (074, 049) gällde korn per sak i avsnitten; det här är ett prov på hela bilden.
 - **Tröjan som eget skal** (Sanna 20/12: "improve fit of tshirt"): trianglarna kring tröjan flyttas ut 5 mm längs normalen, fållen och ärmarna vidgas upp till 14 resp. 12 mm, kanterna klipps med `katt-trojan.png`. Egen kontur och egna inre linjer. Ärmarna till 17,8 cm från mitten, rundhalsen 4 cm lägre fram.
 - **Huvudet krymper inte** (Sanna 20/12: "make sure head dont shrink on arms up"): Meshy gav haka och kinder ca 10 % arm-, axel- och handvikt; den flyttas till huvudet (över 57,5 cm) och nacken (halsen).
+
+## Ny modell, Meshy 7.5 (`m75/`, 21/12)
+
+Sanna 21/12: "remesh to have better model". En remesh av den gamla (41 000 trianglar, `40k/`, 10 krediter) gav buligare skuggning och avvisades. I stället ny image-to-3d från samma referens: Meshy 7.5 (latest), T-pose, meshy-n1-textur, remesh 60 000 trianglar, task `01a29907-d967-75ee-b2c5-7a60b71dc9c1` (30 krediter); rigg 0,95 m (samma mått som förut, så katt-ben.py:s gränser stämmer), task `01a29908-ecce-76e8-84e7-985a9915e872` (6 krediter). Rundare huvud, renare öron, inga bulor.
+
+- `?modell=m75` (eller `40k`) laddar mappens rigg, gång, spring, `katt-ben.json` och `katt-ora-rosa.png`.
+- Rosa öron: masken räknas ur den nya texturen (rosa fält över 3000 px).
+- Ben: `node katt-diag.mjs diag.json m75` och `python3 katt-ben.py diag.json m75/katt-ben.json` (diag körs nu innan öronbenen används).
+- Till fframes: `node produktion/kritans-resa/savann-prov/exportera-katt.mjs m75`; den gamla ligger i `fframes/data/t25/`.

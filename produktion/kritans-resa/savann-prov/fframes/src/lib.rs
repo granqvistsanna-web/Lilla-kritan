@@ -1,4 +1,4 @@
-//! Kritans resa, prov: Bilen till savannen (kattens egen bil, förut buss) (format/kritans-resa.md, Sanna 21/12). Tre delar, ingen röst:
+//! Kritans resa, prov: Bussen till savannen (bussen inifrån som Sannas referensbild 21/12) (format/kritans-resa.md, Sanna 21/12). Tre delar, ingen röst:
 //! 1. kartan (0–9 s): kritan ritar vägen hemifrån till savannen, bussen åker längs den, akacian poppar, zoom in.
 //! 2. bild A, ut genom fönstret (9–21 s): savannen glider förbi, bussen stannar, giraffen står mitt i fönstret,
 //!    paus för gissningen, klistermärket poppar. Kattens huvud bakifrån i 3D nere i bild, öronen reagerar.
@@ -29,24 +29,43 @@ const PX_PER: f64 = 300.;               // mellanlagrets fart i px/s (fönstrets
 
 // fönstret i bild A: öppningen i fönstrets egna mått (FW × FH), marken på MARK
 const FW: f64 = 1640.;
-const FH: f64 = 680.;
+const FH: f64 = 830.; // rutan går längre ner så att mer av utsikten syns (Sanna 21/12: "window is lower down")
 const MARK: f64 = 520.;
 /// giraffen i fönstret (Sanna 21/12: "in bus window make it bugger"), fötterna nära fönstrets underkant
-const GIRAFF_SKALA: f64 = 1.08;
+const GIRAFF_SKALA: f64 = 1.0;
+/// Flow-bakgrunden: bredd i fönstrets px, överkant och fart (av vägen)
+const BG_B: f64 = 1640.;
+const BG_Y: f64 = -40.;
+const BG_FART: f64 = 0.15;
+/// akaciornas höjd i fönstrets px
+const AKACIA_H: f64 = 300.;
+/// Flow-giraffens höjd i fönstrets px
+const GIRAFF_H: f64 = 640.;
+/// giraffens fötter i fönstrets px: strax ovanför rutans nedre kant i bild
+const GIRAFF_Y: f64 = 790.;
 /// bild A: kameran (x, y, z) och blickpunkten, från huvudet i vila; huvudet vrids SIDA grader mot kameran
-const KAM_A: [f32; 6] = [0.95, 0.04, -0.6, -0.15, 0.30, 0.55];
-const SIDA: f64 = 40.;
+const KAM: [f32; 6] = [-1.3, 0.06, 0.4, 0., 0.13, 0.39]; // nära ansiktet, mer av rutan (Sanna 21/12)
+const ARM_NED: f64 = 70.;
+const ARM_FRAM: f64 = -55.;
+const UNDERARM: f64 = 0.;
+/// kattens material som standard (se Prov::mat)
+const MAT: &str = "kant,sammet,ao,varm,glans,skugga"; // D Allt (Sanna 21/12)
+/// varv Taubin-utjämning på kattens yta (0 = som Meshy gav den)
+const SLATA: usize = 0; // Meshy 7.5-katten (21/12) är slät nog; remeshen 40k gav bulor
+const SIDA: f64 = -14.; // huvudet lite vänt mot kameran
+/// katten flyttad åt vänster i bild (Sanna 21/12: "positon cat to the left"), px i A och B
 /// bild B: kameran och blickpunkten (y från höften i vila)
-const KAM_B: [f32; 6] = [1.55, 0.42, -1.05, -0.45, 0.22, 0.45];
 
 // färger (format/regler: kraftigt färgfält + pappersvitt + ljus figur + små varma klickar)
-const VAGG: &str = "#3E8FA8";
-/// bilen: röd lack, dörrens insida och taket inne i bilen
-const BIL: &str = "#E0524A";
-const DORR: &str = "#D04A43";
-const DORR_LIST: &str = "#EE7A66";
-const TAK: &str = "#356F84";
-const VAGG_MORK: &str = "#327A91";
+/// bussen inifrån (Sannas referensbild 21/12): korallröd vägg runt rutan, mörkbrun kant, blått säte
+const BUSS: &str = "#EC7B6C";
+const BUSS_KANT: &str = "#5A3428";
+const SATE: &str = "#2F5FA8";
+const SATE_LJUS: &str = "#4F82CC";
+/// rutan i bild: x, y, bredd (höjden följer FH)
+const RUTA: [f64; 3] = [36., 30., 1848.];
+/// rutans höjd i bild (nedre kanten där tassarna vilar)
+const RUTA_H: f64 = 940.;
 const PAPPER: &str = "#F6EFE4";
 const KONTUR: u32 = 0x7d5a52;
 const KONTUR_TJOCK: f32 = 0.0055;
@@ -104,6 +123,35 @@ fn skal(g: &Geometry, tjock: f32) -> Geometry {
     s
 }
 
+/// jämnar ut Meshys bulor (Sanna 21/12, remesh "to have better model"): Taubin-utjämning på den svetsade ytan
+/// (krymper inte), sedan normaler som delas över UV-sömmarna så att ljuset blir mjukt
+fn slata(g: &mut Geometry, varv: usize) {
+    let nyckel = |p: Vec3| [(p.x * 1e4).round() as i32, (p.y * 1e4).round() as i32, (p.z * 1e4).round() as i32];
+    let mut id: HashMap<[i32; 3], usize> = HashMap::new();
+    let rep: Vec<usize> = g.positions.iter().map(|p| { let n = id.len(); *id.entry(nyckel(*p)).or_insert(n) }).collect();
+    let mut p = vec![Vec3::ZERO; id.len()];
+    for (i, &k) in rep.iter().enumerate() { p[k] = g.positions[i]; }
+    let mut gr: Vec<Vec<usize>> = vec![vec![]; p.len()];
+    for t in g.indices.chunks(3) {
+        let [a, b, c] = [rep[t[0] as usize], rep[t[1] as usize], rep[t[2] as usize]];
+        for (u, v) in [(a, b), (b, c), (c, a)] { if u != v { if !gr[u].contains(&v) { gr[u].push(v); } if !gr[v].contains(&u) { gr[v].push(u); } } }
+    }
+    for k in 0..varv * 2 {
+        let f = if k % 2 == 0 { 0.5 } else { -0.53 };
+        let q: Vec<Vec3> = (0..p.len()).map(|i| if gr[i].is_empty() { p[i] } else {
+            let m = gr[i].iter().fold(Vec3::ZERO, |s, &j| s + p[j]) / gr[i].len() as f32; p[i] + (m - p[i]) * f }).collect();
+        p = q;
+    }
+    let mut n = vec![Vec3::ZERO; p.len()];
+    for t in g.indices.chunks(3) {
+        let [a, b, c] = [rep[t[0] as usize], rep[t[1] as usize], rep[t[2] as usize]];
+        let fn_ = (p[b] - p[a]).cross(p[c] - p[a]);
+        n[a] += fn_; n[b] += fn_; n[c] += fn_;
+    }
+    for (i, &k) in rep.iter().enumerate() { g.positions[i] = p[k]; g.normals[i] = n[k].normalize_or_zero(); }
+    g.update_bounds();
+}
+
 impl Katt {
     fn ny(farg: &mut Scene, mask: &mut Scene) -> Self {
         let model = Model::from_gltf(include_bytes!("../data/katt.glb")).expect("katt.glb");
@@ -112,6 +160,7 @@ impl Katt {
         for (i, sc) in [farg, mask].into_iter().enumerate() {
             let inst = model.add_to(sc, None);
             let mid = (inst.offset..inst.offset + inst.len).map(NodeId).find(|id| matches!(&sc[*id].object, Object::Mesh(m) if m.skin.is_some())).expect("riggad mesh");
+            { let m = sc[mid].mesh_mut().unwrap(); let mut g = (*m.geometry).clone(); slata(&mut g, SLATA); m.geometry = std::sync::Arc::new(g); }
             let geo = sc[mid].mesh_mut().unwrap().geometry.clone();
             { let m = sc[mid].mesh_mut().unwrap();
               if i == 0 { let mut mat = Material::unlit(Rgb::WHITE); mat.map = m.material.map.clone(); m.material = mat; }
@@ -177,6 +226,16 @@ impl Katt {
             self.vrid(sc, &format!("{s}Leg"), Vec3::X, -self.kna[i] as f64 * 88.);
         }
     }
+    /// står vid rutan (Sanna 21/12: "cats bottom body looks odd sitting"): benen raka under väggen,
+    /// armarna fram så att tassarna vilar på rutans nedre kant
+    fn vid_rutan(&self, sc: &mut Scene) {
+        for k in 0..self.len { sc[NodeId(self.offset + k)].rotation = self.vila[k as usize]; }
+        for (i, s) in ["Left", "Right"].iter().enumerate() {
+            self.vrid(sc, &format!("{s}Arm"), Vec3::Z, self.arm[i] as f64 * ARM_NED);
+            self.vrid(sc, &format!("{s}Arm"), Vec3::X, -self.kna[i] as f64 * ARM_FRAM);
+            self.vrid(sc, &format!("{s}ForeArm"), Vec3::X, -self.kna[i] as f64 * UNDERARM);
+        }
+    }
     /// vinka med armen i (0 vänster, 1 höger), k 0–1, u fasen
     fn vinka(&self, sc: &mut Scene, i: usize, k: f64, u: f64) {
         let s = ["Left", "Right"][i];
@@ -216,71 +275,24 @@ impl Yta {
     fn bredd(&self) -> f64 { self.v[0].hypot(self.v[1]) }
 }
 
-/// akacian: stam, platt krona i två lager, vit kant (klistermärke: 3 px + 1 % av höjden)
-fn akacia<'a>(x: f64, y: f64, s: f64) -> Svgr<'a> {
-    let tr = format!("translate({x:.1} {y:.1}) scale({s:.3})");
-    fframes::svgr!(<g transform={tr} stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" paint-order="stroke">
-        <path d="M-10 0 C-8 -60 -14 -120 -30 -170 L-18 -174 C-2 -130 0 -100 4 -80 C14 -110 34 -140 60 -162 L68 -152 C40 -128 20 -90 14 0 Z" fill="#8A5A3C" />
-        <path d="M-150 -170 C-150 -205 -90 -226 -20 -222 C40 -240 120 -226 150 -196 C176 -174 150 -150 110 -152 L-110 -150 C-140 -150 -152 -158 -150 -170 Z" fill="#5E9A47" />
-        <path d="M-100 -205 C-70 -228 0 -236 60 -226 C100 -222 120 -206 104 -196 C60 -204 -40 -206 -100 -205 Z" fill="#7DB85A" stroke="none" />
-    </g>)
-}
 fn tuva<'a>(x: f64, y: f64, s: f64, f: &'static str) -> Svgr<'a> {
     let tr = format!("translate({x:.1} {y:.1}) scale({s:.3})");
     fframes::svgr!(<path transform={tr} d="M-40 0 C-36 -30 -30 -46 -22 -60 C-20 -40 -14 -26 -8 -18 C-6 -44 2 -70 10 -84 C12 -56 16 -34 20 -20 C26 -40 34 -52 44 -58 C38 -36 40 -18 42 0 Z" fill={f} />)
 }
 
-/// giraffen, från sidan, vänd åt vänster; fotpunkten i (0, 0), höjd ca 560. nack = nackens vinkel, blink, öra 0–1, svans fas
-fn giraff<'a>(nack: f64, blink: bool, ora: f64, svans: f64, glad: f64) -> Svgr<'a> {
-    let flackar = |pts: &[(f64, f64, f64)]| pts.iter().map(|&(x, y, r)| fframes::svgr!(<ellipse cx={x} cy={y} rx={r} ry={r * 0.8} fill="#D98A3D" />)).collect::<Vec<_>>();
-    let kropp_fl = flackar(&[(-60., -300., 24.), (0., -320., 20.), (55., -298., 24.), (-20., -270., 16.), (30., -262., 14.), (85., -318., 13.)]);
-    let hals_fl = flackar(&[(-6., -40., 14.), (8., -90., 12.), (-4., -138., 13.)]);
-    let oga = if blink { fframes::svgr!(<path d="M-58 -232 Q-50 -226 -42 -232" stroke="#3A2418" stroke-width="5" fill="none" stroke-linecap="round" />) }
-        else { fframes::svgr!(<g><ellipse cx="-50" cy="-234" rx="9" ry="11" fill="#3A2418" /><circle cx="-47" cy="-238" r="3.4" fill="#FFFFFF" /></g>) };
-    let mun = format!("M-102 -200 Q-90 {:.1} -76 -202", -196. + 7. * glad);
-    let nacke = format!("translate(-80 -330) rotate({:.2})", nack);
-    let ora_tr = format!("rotate({:.2} -20 -246)", -10. + 26. * ora);
-    let svans_tr = format!("rotate({:.2} 112 -318)", 8. * svans.sin());
-    fframes::svgr!(<g stroke-linejoin="round" stroke-linecap="round" filter="url(#kant)">
-        <g transform={svans_tr}><path d="M112 -318 C130 -290 134 -260 132 -230" stroke="#E8B04F" stroke-width="7" fill="none" /><ellipse cx="132" cy="-224" rx="7" ry="12" fill="#6B3E22" /></g>
-        // benen (de bortre mörkare)
-        <path d="M-60 -270 L-62 -10 M70 -270 L74 -10" stroke="#D9A246" stroke-width="22" />
-        <path d="M-40 -270 L-44 -4 M92 -270 L96 -4" stroke="#F0BC55" stroke-width="24" />
-        <path d="M-62 -10 L-62 0 M74 -10 L74 0 M-44 -4 L-44 4 M96 -4 L96 4" stroke="#6B3E22" stroke-width="22" />
-        <ellipse cx="18" cy="-300" rx="118" ry="62" fill="#F0BC55" />
-        {kropp_fl}
-        <g transform={nacke}>
-            <path d="M-6 6 C-16 -60 -14 -140 -24 -200 L22 -206 C24 -140 30 -60 40 8 Z" fill="#F0BC55" />
-            {hals_fl}
-            <path d="M24 -196 C30 -150 34 -100 40 -40" stroke="#C97A3A" stroke-width="10" fill="none" />
-            <g transform={ora_tr}><ellipse cx="-4" cy="-252" rx="22" ry="10" fill="#F0BC55" transform="rotate(-25 -4 -252)" /></g>
-            <path d="M-40 -250 L-42 -290 M-18 -254 L-16 -294" stroke="#C97A3A" stroke-width="8" />
-            <circle cx="-42" cy="-294" r="9" fill="#6B3E22" /><circle cx="-16" cy="-298" r="9" fill="#6B3E22" />
-            <path d="M-70 -244 C-60 -270 -20 -262 -4 -238 C8 -218 0 -200 -20 -196 L-90 -188 C-112 -188 -118 -208 -106 -222 C-96 -234 -82 -236 -70 -244 Z" fill="#F4C766" />
-            <ellipse cx="-104" cy="-212" rx="3.5" ry="2.6" fill="#6B3E22" />
-            <path d={mun} stroke="#6B3E22" stroke-width="4" fill="none" />
-            <ellipse cx="-64" cy="-208" rx="12" ry="7" fill="#F28C8C" opacity="0.55" />
-            {oga}
-        </g>
-    </g>)
-}
 
-/// kattens egen bil på kartan (klistermärke), framåt åt höger (Sanna 21/12: egen bil i stället för buss)
-fn bil_ikon<'a>(x: f64, y: f64, s: f64, gung: f64) -> Svgr<'a> {
+/// bussen på kartan (klistermärke), framåt åt höger
+fn buss_ikon<'a>(x: f64, y: f64, s: f64, gung: f64) -> Svgr<'a> {
     let tr = format!("translate({x:.1} {:.1}) scale({s:.3})", y + gung);
     fframes::svgr!(<g transform={tr} stroke-linejoin="round">
         <g stroke="#FFFFFF" stroke-width="14" paint-order="stroke">
-            <path d="M-66 -4 L-66 -30 Q-66 -38 -56 -40 L-34 -42 L-20 -66 Q-16 -72 -8 -72 L26 -72 Q34 -72 38 -66 L52 -42 L62 -38 Q70 -34 70 -24 L70 -4 Z" fill={BIL} />
+            <rect x="-70" y="-62" width="140" height="62" rx="16" fill="#F5C242" />
         </g>
-        <path d="M-26 -44 L-14 -64 L4 -64 L4 -44 Z" fill="#BFE6F5" /><path d="M12 -44 L12 -64 L30 -64 L42 -44 Z" fill="#BFE6F5" />
-        <circle cx="62" cy="-26" r="5" fill="#FFE27A" />
-        <circle cx="-38" cy="2" r="14" fill="#3B3340" stroke="#FFFFFF" stroke-width="5" /><circle cx="40" cy="2" r="14" fill="#3B3340" stroke="#FFFFFF" stroke-width="5" />
+        <rect x="-58" y="-52" width="30" height="24" rx="5" fill="#BFE6F5" /><rect x="-22" y="-52" width="30" height="24" rx="5" fill="#BFE6F5" /><rect x="14" y="-52" width="30" height="24" rx="5" fill="#BFE6F5" />
+        <rect x="50" y="-52" width="12" height="40" rx="4" fill="#BFE6F5" />
+        <rect x="-70" y="-20" width="140" height="7" fill="#E0524A" />
+        <circle cx="-38" cy="2" r="13" fill="#3B3340" stroke="#FFFFFF" stroke-width="5" /><circle cx="40" cy="2" r="13" fill="#3B3340" stroke="#FFFFFF" stroke-width="5" />
     </g>)
-}
-
-/// bilens sidoruta i fönstrets px: rak underkant, sned bakre och främre stolpe
-fn bilruta() -> String {
-    format!("M0 {h} L{w} {h} L{w} {a:.0} L{b:.0} 0 L150 0 L0 {c:.0} Z", w = FW, h = FH, a = 0.40 * FH, b = FW - 330., c = 0.30 * FH)
 }
 
 /// huset hemma (klistermärke)
@@ -292,6 +304,11 @@ fn hus<'a>(x: f64, y: f64) -> Svgr<'a> {
         <rect x="-14" y="-40" width="28" height="40" fill="#FFF3DA" stroke="none" />
         <rect x="24" y="-56" width="22" height="20" fill="#BFE6F5" stroke="none" />
     </g>)
+}
+
+/// en Flow-akacia med foten i (x, y) och höjden hh
+fn akacia<'a>(ctx: &FFramesContext<'a, '_>, fil: &str, bw: f64, x: f64, y: f64, hh: f64) -> Svgr<'a> {
+    match ctx.get_image(fil) { Some(im) => fframes::svgr!(<image href={im.href()} x={x - hh * bw / 2.} y={y - hh} width={hh * bw} height={hh} />), None => Svgr::empty() }
 }
 
 const VAG: &str = "M430 610 C600 470 760 800 960 650 C1160 500 1300 430 1480 600";
@@ -310,6 +327,8 @@ pub struct Prov {
     karta_bana: kr::Bana,
     /// huvudets och höftens plats i den sittande grundposen (kamerorna står still när huvudet rör sig)
     vila_pos: (Vec3, Vec3),
+    /// kattens material (Sanna 21/12 "try all"): kanter, sammet, ao, varm, glans, skugga; KATT_MAT=… väljer för prov
+    mat: String,
 }
 
 impl Prov {
@@ -321,7 +340,7 @@ impl Prov {
         for i in 1..n { vag[i] = vag[i - 1] + fart(i as f64 / 120.) / 120.; }
         let stopp = vag[(BROMS[1] * 120.) as usize];
         let vila_pos = { let mut sc = farg.clone(); katt.sitt(&mut sc); (sc.world_position(katt.ben["Head"]), sc.world_position(katt.ben["Hips"])) };
-        Prov { farg, mask, katt, vila_pos, renderer: kritan::bild::renderer(), vag, giraff_x: FW / 2. + stopp * PX_PER,
+        Prov { mat: std::env::var("KATT_MAT").unwrap_or_else(|_| MAT.into()), farg, mask, katt, vila_pos, renderer: kritan::bild::renderer(), vag, giraff_x: FW / 2. + stopp * PX_PER,
             karta: kr::mat(&[VAG.to_string()]), karta_bana: kr::Bana::ny(VAG) }
     }
     fn s(&self, t: f64) -> f64 { let i = (t * 120.).clamp(0., (self.vag.len() - 2) as f64); let a = i.floor() as usize; self.vag[a] + (self.vag[a + 1] - self.vag[a]) * (i - a as f64) }
@@ -331,27 +350,25 @@ impl Prov {
         let k = &self.katt;
         sc[k.root].position = Vec3::ZERO;
         sc[k.root].rotation = Quat::IDENTITY;
-        k.sitt(sc);
+        k.vid_rutan(sc);
         let gung = (TAU * 1.7 * t).sin() * fart(t);
         k.vrid(sc, "Spine", Vec3::Z, 1.2 * gung);
         let mut min = Min { glad: 0., blink: [10.4, 14.2, 17.6, 22.9, 26.8].iter().any(|&b| t > b && t < b + 0.14), forv: 0. };
         // öronen ryck ibland
         for (i, t0) in [(0, 10.9), (1, 12.1), (0, 25.9)] { let u = t - t0; if (0. ..0.35).contains(&u) { k.oron(sc, i, 0., -14. * (PI * u / 0.35).sin(), 0.); } }
         if !bild_b {
-            // bild A: huvudet följer det som glider förbi, öronen vrids efter det; vid stoppet spetsas öronen, vid poppet ett litet nick
-            let folj = (1. - fonster(t, BROMS[1] - 0.6, GAS[0], 0.5)) * 9. * (TAU * t / 3.1).sin();
+            // del 1: tittar framåt och ut, huvudet följer det som glider förbi; vid stoppet spetsas öronen, vid poppet ett nick
+            let folj = (1. - fonster(t, BROMS[1] - 0.6, GAS[0], 0.5)) * 7. * (TAU * t / 3.1).sin();
             let spets = fonster(t, BROMS[1] - 0.3, GAS[0] + 0.5, 0.5);
-            // huvudet lite vänt mot kameran (Sanna 21/12: "in window show part of cats face so you see reactions")
-            k.huvud(sc, -6. * spets - 8. * bump(t, POP + 0.1, 0.6), SIDA + folj, 5. * bump(t, POP + 0.6, 1.6));
+            k.huvud(sc, -8. - 6. * spets - 8. * bump(t, POP + 0.1, 0.6), SIDA + folj - 12. * spets, 5. * bump(t, POP + 0.6, 1.6));
             min.forv = fonster(t, BROMS[1] - 0.2, POP, 0.3);
             min.glad = fonster(t, POP + 0.1, GAS[0] - 0.5, 0.25);
             for i in 0..2 { k.oron(sc, i, -16. * spets, 0., folj * 1.4 + 10. * bump(t, POP + 0.1, 0.5) * if i == 0 { 1. } else { -1. }); }
             k.svans(sc, 0., 7., TAU * t / 2.4);
         } else {
-            // bild B (Sanna 21/12: "dont show cat sitting front facing on seat, sits and looks out window"): sitter vänd mot fönstret,
-            // ses snett bakifrån från sidan. Följer giraffen när den glider ut, vinkar hej då, blir glad
-            let folj = -26. * mjuk((t - 21.3) / 2.6);
-            k.huvud(sc, -8. + 4. * bump(t, 25.4, 0.8), SIDA - 6. + folj + 10. * mjuk((t - 24.6) / 0.8), 4. * fonster(t, 25.2, 28.4, 0.4) * (TAU * t / 1.6).sin());
+            // del 2: bussen kör, giraffen glider bakåt; katten vänder huvudet efter den (mot tittaren), vinkar hej då, blir glad
+            let bak = mjuk((t - 21.3) / 2.2) * (1. - mjuk((t - 25.6) / 1.0));
+            k.huvud(sc, -8. + 4. * bump(t, 25.4, 0.8), SIDA - 48. * bak, 4. * fonster(t, 25.2, 28.4, 0.4) * (TAU * t / 1.6).sin());
             let vk = fonster(t, 22.0, 24.4, 0.4);
             k.vinka(sc, 1, vk, t - 22.0);
             for i in 0..2 { k.oron(sc, i, -14. - 8. * fonster(t, 25.2, 28.6, 0.3), 0., 0.); }
@@ -364,27 +381,36 @@ impl Prov {
 
     /// 3D-katten (färgen, ljusmasken) och ansiktet i 2D
     /// ger bilden och sätets överkant i bild (där kattens rumpa sitter)
-    fn katt3d<'a>(&self, t: f64, b: bool) -> (Svgr<'a>, [f64; 2]) {
+    fn katt3d<'a>(&self, t: f64, b: bool, _ctx: &FFramesContext<'a, '_>) -> (Svgr<'a>, [f64; 2]) {
         let (mut f, mut m) = (self.farg.clone(), self.mask.clone());
         let min = self.posera(&mut f, t, b);
         self.posera(&mut m, t, b);
         let (huvud, hoft) = self.vila_pos;
-        let (pos, mal, fov) = if b {
-            // halvnära snett bakifrån från sidan: katten nere till höger, fönstret framför den
-            (vec3(KAM_B[0], hoft.y + KAM_B[1], KAM_B[2]), vec3(KAM_B[3], hoft.y + KAM_B[4], KAM_B[5]), 30.)
-        } else {
-            // bakifrån: huvudet nere i bild, ca en fjärdedel av bredden, öronen mot fönstret
-            // bakifrån snett från sidan: kinden, ett öga och nosen syns, så att man ser hur katten reagerar
-            (huvud + vec3(KAM_A[0], KAM_A[1], KAM_A[2]), huvud + vec3(KAM_A[3], KAM_A[4], KAM_A[5]), 34.)
-        };
+        // som Sannas referensbild (21/12, "bus again more like ref image but no steering wheel"): katten i profil nere till
+        // vänster, vänd framåt (åt höger i bild), stora rutan bakom; ses från gången, lite framifrån så att ansiktet syns
+        let _ = (b, hoft);
+        let (pos, mal, fov) = (huvud + vec3(KAM[0], KAM[1], KAM[2]), huvud + vec3(KAM[3], KAM[4], KAM[5]), 32.);
         let cam = Camera::perspective(fov).position(pos).look_at(mal).clip(0.05, 50.);
         self.katt.konturdjup(&mut f, pos);
         self.katt.konturdjup(&mut m, pos);
         let (bf, bm) = (self.renderer.render(&f, &cam), self.renderer.render(&m, &cam));
         let ansikte = self.ansikte(&f, &cam, &min);
+        let har = |n: &str| self.mat.split(',').any(|m| m == n);
+        let farg_filter = if har("varm") { "url(#varm)" } else { "" };
+        let skugga = if har("skugga") { fframes::svgr!(<g mask="url(#inte-rutan)" opacity="0.3"><image href={bf.href()} x="0" y="0" width="1920" height="1080" filter="url(#kattskugga)" /></g>) } else { Svgr::empty() };
+        let kant = if har("kant") { fframes::svgr!(<g style="mix-blend-mode:screen" mask="url(#palsmask)" opacity="0.8"><image href={bf.href()} x="0" y="0" width="1920" height="1080" filter="url(#kantljus)" /></g>) } else { Svgr::empty() };
+        let sammet = if har("sammet") { fframes::svgr!(<g style="mix-blend-mode:screen" mask="url(#palsmask)" opacity="0.45"><image href={bf.href()} x="0" y="0" width="1920" height="1080" filter="url(#sammet)" /></g>) } else { Svgr::empty() };
+        let ao = if har("ao") { fframes::svgr!(<g style="mix-blend-mode:multiply" mask="url(#palsmask)" opacity="0.4"><image href={bf.href()} x="0" y="0" width="1920" height="1080" filter="url(#ao)" /></g>) } else { Svgr::empty() };
         (fframes::svgr!(<g>
-            <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
+            {skugga}
+            <image href={bf.href()} x="0" y="0" width="1920" height="1080" filter={farg_filter} />
             <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
+            // glansen bara på pälsen: masken är färgbildens ljusa delar, så konturen förblir mörk
+            <mask id="palsmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><image href={bf.href()} x="0" y="0" width="1920" height="1080" filter="url(#pals)" /></mask>
+            <g style="mix-blend-mode:screen" mask="url(#palsmask)"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#glans)" /></g>
+            {ao}
+            {sammet}
+            {kant}
             {ansikte}
         </g>), cam.project(hoft + vec3(0., -0.07, 0.06), WIDTH as f32, HEIGHT as f32).map_or([1300., 900.], |q| [q.x as f64, q.y as f64]))
     }
@@ -423,6 +449,10 @@ impl Prov {
             if hh > 0.3 {
                 ut.push(fframes::svgr!(<path d={y.ellips(0.3, 1.38 * hh - 1., 0.33, 0.28)} fill="#FFFFFF" opacity={tona} />));
                 ut.push(fframes::svgr!(<path d={y.ellips(-0.32, -0.42, 0.13, 0.11)} fill="#FFFFFF" opacity={tona * 0.8} />));
+                if self.mat.split(',').any(|m| m == "glans") {
+                    // varm reflex nertill i ögat
+                    ut.push(fframes::svgr!(<path d={y.ellips(-0.05, -0.62, 0.55, 0.22)} fill="#9A6A62" opacity={tona * 0.45} filter="url(#kind)" />));
+                }
             }
         }
         let (y, f) = yta(&k.nos, hb, hb);
@@ -437,17 +467,28 @@ impl Prov {
                 <path d={y.linje(&[[-0.075, 0.03], [0.075, 0.03], [0., -0.045]]) + "Z"} fill="#e98f97" stroke="#e98f97" stroke-width={(y.bredd() * 0.035).max(2.)} stroke-linejoin="round" />
                 <path d={if min.forv > 0.5 { y.linje(&[[0., -0.045], [0., -0.09]]) } else { mun }} stroke="#7d4a4e" stroke-width={bred} stroke-linecap="round" fill="none" />
                 <path d={o} fill="#7d4a4e" />
+                <path d={if self.mat.split(',').any(|m| m == "glans") { y.ellips(-0.025, 0.012, 0.028, 0.016) } else { String::new() }} fill="#FFFFFF" opacity="0.85" />
             </g>));
         }
         fframes::svgr!(<g>{ut}</g>)
     }
 
     /// utsikten genom fönstret i fönstrets egna px (FW × FH), förskjuten s
-    fn utsikt<'a>(&self, t: f64) -> Svgr<'a> {
+    fn utsikt<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let s = self.s(t) * PX_PER;
         // fjärran kullar och en sol, långsamt
         let kx = -(s * 0.15).rem_euclid(1600.);
-        let kullar = format!("translate({kx:.1} 0)");
+        let _kullar = format!("translate({kx:.1} 0)");
+        // bakgrunden: himmel, kullar och slätt i en Flow-bild, 1640 × 922 i fönstrets px
+        let bx = (s * BG_FART).rem_euclid(2. * BG_B);
+        let bakgrund: Vec<Svgr<'a>> = match ctx.get_image("savann.jpg") {
+            Some(im) => (0..3).map(|k| {
+                let x0 = k as f64 * BG_B - bx;
+                let tr = if k % 2 == 1 { format!("translate({:.1} {BG_Y}) scale(-1 1)", x0 + BG_B) } else { format!("translate({x0:.1} {BG_Y})") };
+                fframes::svgr!(<image transform={tr} href={im.href()} width={BG_B + 4.} height={BG_B * 922. / 1640.} />)
+            }).collect(),
+            None => vec![],
+        };
         // mellanlagret: akacior
         let mut mitt: Vec<Svgr<'a>> = vec![];
         let i0 = ((s - 400.) / 560.).floor() as i64;
@@ -455,7 +496,11 @@ impl Prov {
             let x = i as f64 * 560. + 140. * h(i);
             if (x - self.giraff_x).abs() < 330. { continue; }
             let sx = x - s; if sx < -300. || sx > FW + 300. { continue; }
-            mitt.push(akacia(sx, MARK + 8. + 18. * h(i + 7), 0.8 + 0.35 * h(i + 3)));
+            // Flow-akacior (Nano Banana 2.1, 21/12), två sorter om vartannat
+            let (fil, bw) = if i.rem_euclid(2) == 0 { ("akacia-1.png", 1844. / 1396.) } else { ("akacia-2.png", 2068. / 1376.) };
+            let hh = AKACIA_H * (0.8 + 0.35 * h(i + 3));
+            let y = MARK + 8. + 18. * h(i + 7);
+            mitt.push(akacia(ctx, fil, bw, sx, y, hh));
         }
         // nära: gräs som far förbi
         let mut nara: Vec<Svgr<'a>> = vec![];
@@ -469,20 +514,17 @@ impl Prov {
         let giraffen = if gx > -300. && gx < FW + 300. {
             let pp = popp(t, POP);
             let sk = 1. + 0.12 * (pp - mjuk((t - POP) / 0.9)).max(0.) * 0. + 0.1 * bump(t, POP, 0.45);
-            let nack = -2. + 2.5 * (TAU * t / 3.7).sin() - 8. * fonster(t, POP + 0.6, GAS[0] - 0.4, 0.6);
-            let blink = [12.6, 16.8, 18.9].iter().any(|&b| t > b && t < b + 0.15);
-            let ora = bump(t, 14.0, 0.4) + bump(t, POP + 0.3, 0.4) + bump(t, 17.9, 0.4);
-            let tr = format!("translate({gx:.1} {:.1}) scale({:.3})", FH - 30., GIRAFF_SKALA * sk);
-            Some(fframes::svgr!(<g transform={tr}>{giraff(nack, blink, ora, TAU * t / 1.3, kl((t - POP) / 0.3))}</g>))
+            // Flow-giraffen (Nano Banana 2.1, 21/12), fötterna på marken, gungar lite kring fötterna
+            let vagg = 1.2 * (TAU * t / 3.7).sin();
+            let tr = format!("translate({gx:.1} {GIRAFF_Y:.1}) rotate({vagg:.2}) scale({:.3})", GIRAFF_SKALA * sk);
+            let (h, w) = (GIRAFF_H, GIRAFF_H * 933. / 1439.);
+            ctx.get_image("giraff.png").map(|im| fframes::svgr!(<g transform={tr}><image href={im.href()} x={-w / 2.} y={-h} width={w} height={h} /></g>))
         } else { None };
-        let glimten = if gx > -300. && gx < FW + 300. { kr::glimt(t, POP, [gx + 10., FH - 30. - 330. * GIRAFF_SKALA], 300., 6, 44.) } else { Svgr::empty() };
+        let glimten = if gx > -300. && gx < FW + 300. { kr::glimt(t, POP, [gx - 40., GIRAFF_Y - 0.8 * GIRAFF_H * GIRAFF_SKALA], 300., 6, 44.) } else { Svgr::empty() };
         fframes::svgr!(<g>
-            <rect width={FW} height={FH} fill="url(#himmel)" />
+            // Flow-savannen (Nano Banana 2.1, 21/12) glider långsamt, varannan spegelvänd så att skarven inte syns
+            {bakgrund}
             <circle cx="1320" cy="140" r="64" fill="#FFE07A" />
-            <g transform={kullar} filter="url(#boil)">
-                <path d="M0 470 C200 400 380 420 560 440 C760 380 980 400 1160 450 C1320 410 1460 420 1600 470 C1800 400 1980 420 2160 440 C2360 380 2580 400 2760 450 C2920 410 3060 420 3200 470 L3200 680 L0 680 Z" fill="#E9B96A" />
-            </g>
-            <rect x="0" y={MARK - 30.} width={FW} height={FH - MARK + 30.} fill="#F2CB66" />
             <g filter="url(#boil)">{mitt}{Svgr::from(giraffen)}{nara}</g>
             {glimten}
         </g>)
@@ -492,12 +534,55 @@ impl Prov {
         let fro = (t * 6.).floor() as i64 % 97 + 1;
         fframes::svgr!(<defs>
             <filter id="toon" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                // mjukt 3D-ljus i stället för hårda toonsteg (Sanna 21/12: "try the 3d effect"), varma rosabruna skuggor
                 <feComponentTransfer>
-                    <feFuncR type="discrete" tableValues="0.82 0.92 1 1" />
-                    <feFuncG type="discrete" tableValues="0.8 0.9 0.99 0.99" />
-                    <feFuncB type="discrete" tableValues="0.88 0.93 0.97 0.97" />
+                    <feFuncR type="table" tableValues="0.68 0.80 0.92 1 1" />
+                    <feFuncG type="table" tableValues="0.58 0.73 0.89 0.99 1" />
+                    <feFuncB type="table" tableValues="0.62 0.74 0.87 0.97 0.99" />
                 </feComponentTransfer>
-                <feGaussianBlur stdDeviation="2.2" />
+                <feGaussianBlur stdDeviation="1.4" />
+            </filter>
+            // glansen: bara de ljusaste delarna av ljusmasken, mjuk och svag, läggs på med screen
+            <filter id="glans" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.94  0.33 0.34 0.33 0 0" />
+                <feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0.05 0.32" /></feComponentTransfer>
+                <feGaussianBlur stdDeviation="6" />
+                // inom kattens kontur, annars blir det en ljus gloria runt konturen
+                <feComposite in2="SourceAlpha" operator="in" />
+            </filter>
+            <filter id="pals" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.3 0.59 0.11 0 0" />
+                <feComponentTransfer><feFuncA type="discrete" tableValues="0 0 0 1 1" /></feComponentTransfer>
+            </filter>
+            // kattens material (Sanna 21/12 "try all")
+            <filter id="varm" color-interpolation-filters="sRGB">
+                <feColorMatrix type="saturate" values="1.2" />
+                <feColorMatrix type="matrix" values="1.03 0 0 0 0.01  0 1 0 0 0  0 0 0.94 0 0  0 0 0 1 0" />
+            </filter>
+            <filter id="kantljus" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                <feOffset in="SourceAlpha" dx="-18" dy="12" result="o" />
+                <feComposite in="SourceAlpha" in2="o" operator="out" />
+                <feGaussianBlur stdDeviation="5" result="b" />
+                <feFlood flood-color="#FFF3D6" /><feComposite in2="b" operator="in" />
+            </filter>
+            <filter id="sammet" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                <feMorphology in="SourceAlpha" operator="erode" radius="16" result="e" />
+                <feComposite in="SourceAlpha" in2="e" operator="out" />
+                <feGaussianBlur stdDeviation="9" result="b" />
+                <feFlood flood-color="#FFD9D2" /><feComposite in2="b" operator="in" />
+            </filter>
+            <filter id="ao" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.3 -0.59 -0.11 0 1" result="mork" />
+                <feMorphology in="SourceAlpha" operator="erode" radius="10" result="inne" />
+                <feComposite in="mork" in2="inne" operator="in" />
+                <feComponentTransfer><feFuncA type="discrete" tableValues="0 0 1 1" /></feComponentTransfer>
+                <feGaussianBlur stdDeviation="14" result="b" />
+                <feFlood flood-color="#7A4434" /><feComposite in2="b" operator="in" />
+            </filter>
+            <filter id="kattskugga" x="-0.1" y="-0.1" width="1.2" height="1.2" color-interpolation-filters="sRGB">
+                <feOffset in="SourceAlpha" dx="-34" dy="22" />
+                <feGaussianBlur stdDeviation="16" result="b" />
+                <feFlood flood-color="#3A1E2A" /><feComposite in2="b" operator="in" />
             </filter>
             <filter id="boil" x="-0.02" y="-0.02" width="1.04" height="1.04">
                 <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro} result="brus" />
@@ -528,10 +613,10 @@ impl Prov {
         // bussen längs vägen 4,2–7,0 s
         let u = mjuk((t - 4.2) / 2.8);
         let bp = self.karta_bana.punkt(self.karta_bana.l * u);
-        let buss = if t > 4.0 { bil_ikon(bp[0], bp[1] - 6., 0.75 * popp(t, 4.0), -4. * (TAU * 3. * t).sin().abs() * (u > 0. && u < 1.) as i32 as f64) } else { Svgr::empty() };
+        let buss = if t > 4.0 { buss_ikon(bp[0], bp[1] - 6., 0.75 * popp(t, 4.0), -4. * (TAU * 3. * t).sin().abs() * (u > 0. && u < 1.) as i32 as f64) } else { Svgr::empty() };
         // akacian poppar när bussen är framme
         let ap = popp(t, 7.0);
-        let ak = if ap > 0. { akacia(AKACIA_KARTA[0], AKACIA_KARTA[1], 0.95 * ap) } else { Svgr::empty() };
+        let ak = if ap > 0. { akacia(ctx, "akacia-1.png", 1844. / 1396., AKACIA_KARTA[0], AKACIA_KARTA[1], 230. * ap) } else { Svgr::empty() };
         let glimt = kr::glimt(t, 7.0, [AKACIA_KARTA[0], AKACIA_KARTA[1] - 110.], 170., 6, 40.);
         // zoom in mot akacian, sedan klipp till fönstret
         let z = (4f64.ln() * mjuk((t - 7.7) / 1.3).powf(1.6)).exp();
@@ -555,45 +640,28 @@ impl Prov {
     }
 
     /// bild A: ut genom fönstret, kattens huvud bakifrån
-    fn bild_a<'a>(&self, t: f64) -> Svgr<'a> {
-        let gung = 2.5 * (TAU * 1.7 * t).sin() * fart(t);
-        let (katt, _) = self.katt3d(t, false);
-        let ut = format!("translate(140 {:.1})", 90. + gung * 0.3);
-        let inne = format!("translate(0 {gung:.2})");
-        fframes::svgr!(<g>
-            <rect width="1920" height="1080" fill={TAK} />
-            <clipPath id="fonsterA"><path d={bilruta()} /></clipPath>
-            <g transform={ut}><g clip-path="url(#fonsterA)">{self.utsikt(t)}</g></g>
-            <g transform={inne}>
-                <path transform="translate(140 90)" d={bilruta()} fill="none" stroke="#5A3E3A" stroke-width="18" stroke-linejoin="round" />
-                // dörren under rutan: listen, panelen och handtaget
-                <rect x="0" y="770" width="1920" height="310" fill={DORR} />
-                <rect x="0" y="770" width="1920" height="36" rx="18" fill={DORR_LIST} />
-                <rect x="1480" y="880" width="150" height="26" rx="13" fill="#F6EFE4" opacity="0.85" />
-                {katt}
-            </g>
-        </g>)
-    }
 
-    /// bild B: katten på sätet framifrån, fönstret bakom
-    fn bild_b<'a>(&self, t: f64) -> Svgr<'a> {
+    /// bussen inifrån som Sannas referensbild: en stor ruta nästan över hela bilden i en korallröd ram,
+    /// sätets rygg till vänster, katten i profil framför med tassarna på rutans nedre kant
+    fn bild<'a>(&self, t: f64, b: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let gung = 2.5 * (TAU * 1.7 * t).sin() * fart(t);
-        let (katt, [sx, sy]) = self.katt3d(t, true);
-        let s = 1480. / FW;
-        let ut = format!("translate(90 {:.1}) scale({s:.4})", 70. + gung * 0.3);
+        let (katt, _) = self.katt3d(t, b, ctx);
+        let s = RUTA[2] / FW;
+        let ut = format!("translate({} {:.1}) scale({s:.4})", RUTA[0], RUTA[1] + gung * 0.3);
         let inne = format!("translate(0 {gung:.2})");
+        let (x, y, w, h) = (RUTA[0], RUTA[1], RUTA[2], RUTA_H);
         fframes::svgr!(<g>
-            <rect width="1920" height="1080" fill={TAK} />
-            <clipPath id="fonsterB"><path d={bilruta()} /></clipPath>
-            <g transform={ut}><g clip-path="url(#fonsterB)">{self.utsikt(t)}</g></g>
+            <rect width="1920" height="1080" fill={BUSS} />
+            <clipPath id="ruta"><rect x="0" y="0" width={FW} height={FH} rx={60. / s} /></clipPath>
+            <g transform={ut}><g clip-path="url(#ruta)">{self.utsikt(t, ctx)}</g></g>
             <g transform={inne}>
-                <g transform={format!("translate(90 70) scale({s:.4})")}><path d={bilruta()} fill="none" stroke="#5A3E3A" stroke-width="20" stroke-linejoin="round" /></g>
-                <rect x="0" y={70. + FH * s} width="1920" height="400" fill={DORR} />
-                <rect x="0" y={70. + FH * s} width="1920" height="32" rx="16" fill={DORR_LIST} />
-                // sätet: dynan där rumpan sitter, sedd från sidan
-                <rect x={sx - 380.} y={sy - 12.} width="760" height="120" rx="34" fill="#7A4E3E" />
-                <rect x={sx - 380.} y={sy - 12.} width="760" height="22" rx="11" fill="#9A6A55" />
-                <ellipse cx={sx} cy={sy + 2.} rx="160" ry="14" fill="#4A2E25" opacity="0.35" />
+                <rect x={x} y={y} width={w} height={h} rx="60" fill="none" stroke={BUSS_KANT} stroke-width="12" />
+                // sätets rygg och nackstöd bakom katten
+                <rect x="-60" y="300" width="250" height="860" rx="70" fill={SATE} />
+                <rect x="-40" y="320" width="60" height="800" rx="30" fill={SATE_LJUS} opacity="0.5" />
+                // väggen under rutan bakom katten (Sanna 21/12: "remove the bottom red part covering cat")
+                <rect x="0" y={y + h + 6.} width="1920" height="400" fill={BUSS} />
+                <mask id="inte-rutan" maskUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280"><rect x="-100" y="-100" width="2120" height="1280" fill="#FFFFFF" /><rect x={x} y={y} width={w} height={h} rx="60" fill="#000000" /></mask>
                 {katt}
             </g>
         </g>)
@@ -622,7 +690,7 @@ impl Video for Prov {
     }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.seconds() as f64;
-        let bild = if t < T_A { self.karta(t, ctx) } else if t < T_B { self.bild_a(t) } else { self.bild_b(t) };
+        let bild = if t < T_A { self.karta(t, ctx) } else { self.bild(t, t >= T_B, ctx) };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
             {self.defs(t)}
             <rect width="1920" height="1080" fill={PAPPER} />

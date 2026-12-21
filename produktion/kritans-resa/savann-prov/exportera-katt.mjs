@@ -17,7 +17,7 @@ const server = createServer(async (req, res) => {
 const b = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
 p.on('pageerror', e => console.error('sidfel:', e.message));
-await p.goto(`http://localhost:${server.address().port}/produktion/meshy-prov/katt/index.html?t=0&pastell=0&troja=0`);
+await p.goto(`http://localhost:${server.address().port}/produktion/meshy-prov/katt/index.html?t=0&pastell=0&troja=0${process.argv[2] ? '&modell=' + process.argv[2] : ''}`);
 await p.waitForFunction(() => window.KATT && window.ANSIKTE, null, { timeout: 60000 });
 const { glb, json } = await p.evaluate(async () => {
   const THREE = await import('three');

@@ -41,5 +41,5 @@ for i in np.where(D < 0.40)[0]:
     else:
         k = next(k for k in range(3) if mid[k + 1] <= x < mid[k]); f = (mid[k] - x) / (mid[k] - mid[k + 1])
         vikt[int(i)] = [f'svans{k}', round(1 - f, 3), f'svans{k+1}', round(f, 3)]
-json.dump(dict(om='Öron- och svansben för katten, räknade längs ytan från spetsarna (katt-ben.py). p i bindrummet. vikter: hörn → [ben, vikt, ben, vikt].', ben=ben, vikter=vikt), open('katt-ben.json', 'w'))
+json.dump(dict(om='Öron- och svansben för katten, räknade längs ytan från spetsarna (katt-ben.py). p i bindrummet. vikter: hörn → [ben, vikt, ben, vikt].', ben=ben, vikter=vikt), open(sys.argv[2] if len(sys.argv) > 2 else 'katt-ben.json', 'w'))
 print(len(vikt), 'hörn,', len(ben), 'ben')

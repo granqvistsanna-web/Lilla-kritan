@@ -83,13 +83,19 @@ function plattTextur(img, antal) {
   if (TROJA) g.drawImage(TROJA, 0, 0, N, N);   // röd t-tröja (Sanna 20/12: "add a red t-shit to cat"), katt-trojan.png: målad i texturen, kanterna lagda i 3D (README)
   const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-const TROJA = q.get('troja') === '0' ? null : await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'katt-trojan.png'; });
+// ?modell=40k: den omgjorda katten (remesh 41 000 trianglar, Sanna 21/12 "remesh to have better model") i mappen 40k/
+const MAPP = q.get('modell') ? q.get('modell') + '/' : '';
+const TROJA = q.get('troja') === '0' ? null : await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = MAPP + 'katt-trojan.png'; });
 const ORA_ROSA = await new Promise(ok => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d');
-  g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height); for (let k = 0; k < d.data.length; k += 4) { d.data[k + 3] = d.data[k]; } g.putImageData(d, 0, 0); ok(c); }; i.onerror = () => ok(null); i.src = 'katt-ora-rosa.png'; });   // gråskalan blir alfa
+  g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height); for (let k = 0; k < d.data.length; k += 4) { d.data[k + 3] = d.data[k]; } g.putImageData(d, 0, 0); ok(c); }; i.onerror = () => ok(null); i.src = MAPP + 'katt-ora-rosa.png'; });   // gråskalan blir alfa
 const ladda = f => new GLTFLoader().loadAsync(f);
-const [rigg, gangF, springF] = await Promise.all(['katt-rigg.glb', 'katt-gang.glb', 'katt-spring.glb'].map(ladda));
+const [rigg, gangF, springF] = await Promise.all(['katt-rigg.glb', 'katt-gang.glb', 'katt-spring.glb'].map(f => ladda(MAPP + f)));
 const katt = rigg.scene; let kropp;
 katt.traverse(o => o.isSkinnedMesh && (kropp = o));
+// ?diag: hörnen i bindrummet och trianglarna, för katt-ben.py (node katt-diag.mjs); tidigt, så att den går innan öron- och svansbenen finns (ny modell)
+if (q.has('diag')) { const pos = kropp.geometry.attributes.position, v = new THREE.Vector3(), V = [];
+  for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(kropp.bindMatrix); V.push([+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]); }
+  window.DIAG = { V, index: Array.from(kropp.geometry.index.array) }; }
 const STIL = q.get('stil') || 'platt';   // ?stil=tex visar Meshys textur som den är
 const KARTA = STIL === 'tex' ? kropp.material.map : plattTextur(kropp.material.map.image, +(q.get('farger') || 1));
 // lite djup (Sanna 20/12: "add slight depth to cat"): mjuk toon i tre steg, ljusa sidan i texturens egen färg, skuggsidan ca 12 % mörkare; ?djup=0 helt platt
@@ -100,7 +106,7 @@ kropp.material = DJUP ? new THREE.MeshToonMaterial({ map: KARTA, gradientMap: to
 sol.intensity = 1.07; scen.add(new THREE.AmbientLight(0xffffff, 2.14));
 // ben i öronen och svansen (Sanna 20/12: "Bones in ears and tail"): Meshy gav bara kroppen ben. Positionerna och vikterna är räknade i Python
 // längs ytan från spetsarna (katt-ben.json, se README). De läggs till skelettet här, och huden binds om.
-{ const EB = await (await fetch('katt-ben.json')).json(); katt.updateMatrixWorld(true);
+{ const EB = await (await fetch(MAPP + 'katt-ben.json')).json(); katt.updateMatrixWorld(true);
   const sk = kropp.skeleton, finns = n => sk.bones.find(b => b.name === 'mixamorig' + n);
   const hb = finns('Head'), X0 = hb.matrixWorld.clone().multiply(sk.boneInverses[sk.bones.indexOf(hb)]);   // vilan: benets värld × dess invers
   const tillV = a => new THREE.Vector3(...a).applyMatrix4(X0).applyMatrix4(kropp.bindMatrixInverse).applyMatrix4(kropp.matrixWorld);   // bindrummet → världen
@@ -412,10 +418,6 @@ window.seek = async tt => {
   if (q.has('text')) { ctx.font = `${Math.round(H * 0.045)}px sans-serif`; ctx.fillStyle = '#7d4a4e'; ctx.fillText(namn, W * 0.04, H * 0.09); }
   pastell(t);
 };
-// ?diag: hörnen i bindrummet och trianglarna, för katt-ben.py (node katt-diag.mjs)
-if (q.has('diag')) { const pos = kropp.geometry.attributes.position, v = new THREE.Vector3(), V = [];
-  for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(kropp.bindMatrix); V.push([+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]); }
-  window.DIAG = { V, index: Array.from(kropp.geometry.index.array) }; }
 window.ready = Promise.resolve();
 addEventListener('hashchange', () => window.seek(+location.hash.slice(1)));   // #12.5 hoppar dit utan att ladda om
 if (q.has('t')) window.seek(+q.get('t'));
