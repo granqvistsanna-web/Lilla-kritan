@@ -1,5 +1,5 @@
 {
- "at": 1797896490,
+ "at": 1797896492,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -131,6 +131,12 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1797896487
+  },
+  {
+   "text": "produktion/kritans-resa/utsidan/film/intro-och-vagen-in.mp4",
+   "vad": "render",
+   "koad": 1797896490,
+   "start": 1797896490
   }
  ]
 }
