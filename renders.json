@@ -1,5 +1,5 @@
 {
- "at": 1797879988,
+ "at": 1797879990,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -7,14 +7,6 @@
    "koad": 1797879108,
    "start": 1797879108,
    "slut": 1797879179,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
-   "vad": "render",
-   "koad": 1797879133,
-   "start": 1797879133,
-   "slut": 1797879141,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/trollslanda",
    "vad": "render",
    "koad": 1797879972,
-   "start": 1797879987
+   "start": 1797879987,
+   "slut": 1797879989,
+   "kod": 0
   }
  ]
 }
