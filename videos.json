@@ -19109,8 +19109,16 @@
     "besk": "Laddar upp och puffar på stammen med sidan"
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-10-prasslet-v1-1221-2005.mp4",
+      "duration": 2.4,
+      "rendered": "2026-12-21 20:05 (urklipp ur förhandsvisningen kritig-prov.mp4 (prov 5), demo)",
+      "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp/10-prasslet.mp4"
+     }
+    ],
     "namn": "10-prasslet",
     "fran": 34.8,
     "till": 37.2,
