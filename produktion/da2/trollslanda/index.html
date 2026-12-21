@@ -29,7 +29,11 @@ scen.background = await bild('bakgrund.jpg');   // bakgrunden står still bakom 
 const PALM = { x: -0.6, z: 0, h: 4.2 };
 { const t = await bild('palm-utan-klase-utan-gras.png'), w = PALM.h * 1337 / 1452;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, PALM.h), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.45 }));
-  m.position.set(PALM.x, PALM.h / 2 - 0.15, PALM.z); scen.add(m); }
+  m.position.set(PALM.x, PALM.h / 2 - 0.15, PALM.z); scen.add(m);
+  // palmkortets täckning (alfa), för kontrollen att trollsländan aldrig flyger genom bladen
+  const c = document.createElement('canvas'); c.width = 1337; c.height = 1452; const g = c.getContext('2d'); g.drawImage(t.image, 0, 0); const A = g.getImageData(0, 0, 1337, 1452).data;
+  window.PALM_OPAK = (x, y) => { const u = Math.round((x - (PALM.x - w / 2)) / w * 1337), v = Math.round((PALM.h - 0.15 - y) / PALM.h * 1452);
+    return u >= 0 && v >= 0 && u < 1337 && v < 1452 && A[4 * (v * 1337 + u) + 3] > 115; }; }
 const KRONA = new THREE.Vector3(PALM.x - 0.05, 3.1, PALM.z);   // kronans mitt i bilden (palmbilden x 0,49, y 0,23 uppifrån)
 
 // kritpapper och djup över hela bilden, samma lager som scenens &kritig (fasta, står still)
@@ -50,15 +54,19 @@ scen.add(T.grupp);
 // med 0,5 s svävande, ner till nosen 1,2 s, svävar 2 s (närbild), bort på 2,4 s
 const kd = new THREE.Vector3(0, 0, 1), rgt = new THREE.Vector3(1, 0, 0);
 const NOS = new THREE.Vector3(PALM.x + 1.5, 1.75, 1.6);   // där Rosies nos skulle vara
-const P = [KRONA.clone().add(new THREE.Vector3(0.1, -0.1, -0.25)),        // inne i bladen
-  KRONA.clone().add(new THREE.Vector3(0.25, -0.15, 0.6)),                  // precis framför bladen
-  KRONA.clone().add(new THREE.Vector3(1.55, 0.05, 0.35)),                  // höger om kronan
-  KRONA.clone().add(new THREE.Vector3(0.3, 0.75, -0.4)),                   // över, bakom bladen
-  KRONA.clone().add(new THREE.Vector3(-1.5, -0.2, 0.45)),                  // vänster om kronan
-  NOS, NOS.clone().add(new THREE.Vector3(-4.2, 3.2, -0.6))];               // bort upp åt vänster, framför kronan
+// inget går genom bladen (Sanna 21/12: "it goes through tree lots"): palmen är ett platt kort, så trollsländan byter sida om det bara
+// utanför kronan. Den kikar fram runt kronans högra kant, pilar framför kronan, över toppen och bakom, och runt vänstra kanten fram igen.
+const KP = (x, y, z) => KRONA.clone().add(new THREE.Vector3(x, y, z));
+const P = [KP(1.3, 0.15, -0.35),        // bakom bladen, höger
+  KP(1.75, -0.15, 0.65),                // precis framför kronans högra kant
+  KP(-0.75, 0.3, 0.6),                  // framför kronan, vänster om mitten
+  KP(0.35, 0.8, -0.45),                 // över toppen, bakom bladen
+  KP(-1.55, -0.25, 0.55),               // framför kronan, vänster
+  NOS, NOS.clone().add(new THREE.Vector3(-4.2, 3.2, -0.6))];   // bort upp åt vänster, framför kronan
+const VIA = [KP(2.6, 0.05, -0.05), null, KP(-0.3, 1.45, 0.1), KP(-2.55, 0.35, -0.1)];   // runt högra kanten, över toppen, runt vänstra kanten
 const F = [[0.8, 2.2], [3.6, 4.5], [5.0, 5.9], [6.4, 7.3], [7.8, 9.0], [11.0, 13.4]];
 const MOT_KAM = new THREE.Vector3(0.9, 0, 1);   // svävar snett mot kameran när den är nära (trekvart: vingarna syns, inte bara kanten)
-const flyg = bana(P, F, { blick: [null, MOT_KAM, null, null, null, new THREE.Vector3(-0.9, 0, 1)] });
+const flyg = bana(P, F, { via: VIA, blick: [null, MOT_KAM, null, null, null, new THREE.Vector3(-0.9, 0, 1)] });
 
 // den gamla rörelsen (scenens trollLage/trollStall före prov 5, rakt lerp och mjukk, 7,3 Hz) för ?gammal
 const mjukk = u => (u = Math.min(1, Math.max(0, u)), u * u * (3 - 2 * u));
@@ -69,9 +77,9 @@ function gammalLage(t) { if (t < F[0][0] || t > F.at(-1)[1]) return null; const 
 
 // kameran: raka klipp. Kronan (halvnära) → närbild när den svävat ut → kronan under pilarna → närbild vid nosen → helbild när den flyger bort
 const SKOTT = [
-  [0, KRONA.clone().add(new THREE.Vector3(0.1, -0.35, 0)), 4.6],
+  [0, KRONA.clone().add(new THREE.Vector3(0.3, -0.35, 0)), 5.4],
   [2.3, 'troll', 1.1],
-  [3.6, KRONA.clone().add(new THREE.Vector3(0.1, -0.2, 0)), 5.2],
+  [3.6, KRONA.clone().add(new THREE.Vector3(0.0, -0.1, 0)), 6.4],
   [8.7, 'troll', 1.3],
   [11.0, new THREE.Vector3(-0.2, 2.6, 0), 9.5]];
 function kamera(t) {
@@ -90,6 +98,16 @@ window.seek = async t => {
   else T.stall(t, flyg(t));
   r.render(scen, kam); };
 await window.seek(+(q.get('t') ?? 2.9));
+// kontroll (Sanna 21/12: "it goes through tree lots"): nos, stjärt, vingspetsar och mitt, var 1/60 s. Fel om en punkt byter sida om kortet
+// där kortet är täckt, eller om kroppen (nos–stjärt) eller vingarna (spets–spets) skär kortet i en täckt punkt. Ses i window.TIDER.genom (render.mjs --tider).
+{ const fel = [], prev = []; const lok = [[0, 0, 0.32], [0, 0, -0.32], [0.3, 0, 0], [-0.3, 0, 0], [0, 0, 0]];
+  const skar = (a, b) => { if ((a.z - PALM.z) * (b.z - PALM.z) > 0) return false; const u = (PALM.z - a.z) / (b.z - a.z || 1e-9); return window.PALM_OPAK(a.x + u * (b.x - a.x), a.y + u * (b.y - a.y)); };
+  for (let t = F[0][0]; t <= F.at(-1)[1]; t += 1 / 60) { T.stall(t, flyg(t)); T.grupp.updateMatrixWorld(true);
+    const pk = lok.map(l => new THREE.Vector3(...l).applyMatrix4(T.grupp.matrixWorld));
+    const f = pk.some((q, i) => prev[i] && skar(prev[i], q)) || skar(pk[0], pk[1]) || skar(pk[2], pk[3]);
+    if (f) { const s = +t.toFixed(2); fel.length && s - fel.at(-1)[1] < 0.05 ? fel.at(-1)[1] = s : fel.push([s, s]); }
+    pk.forEach((q, i) => prev[i] = q); }
+  window.TIDER = { genom: fel }; }
 window.ready = Promise.resolve(true);
 </script>
 </body>

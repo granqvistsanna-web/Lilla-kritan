@@ -9,6 +9,9 @@ const MODELL = new URL('../../sculta/da1-trollslanda/', import.meta.url).href;
 
 // ---------- utseendet ----------
 
+let NYCKEL = 0;
+function unikNyckel() { return this._lkNyckel ??= 'trollslanda-' + NYCKEL++; }
+
 const KRIT_GLSL = `
   float krH(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
   float krB(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -49,6 +52,7 @@ function kroppMat(THREE, farg, geo, { skugga = 0.9, ljus = 0.6, volym = 1 } = {}
         float l = upp * smoothstep(0.35, 0.75, d2) * krTand(p, 7.0);
         diffuseColor.rgb = mix(diffuseColor.rgb, c + (vec3(1.0, 0.97, 0.92) - c) * 0.55, ${ljus.toFixed(3)} * l); }`);
   };
+  m.customProgramCacheKey = unikNyckel;   // egen nyckel: annars delar three programmet (samma onBeforeCompile-text) och de bakade måtten blir fel
   return m;
 }
 
@@ -88,6 +92,7 @@ function vingMat(THREE, farg, geo, { adror, kritig }) {
         diffuseColor.a = mix(diffuseColor.a, 0.85, rand * krTand(p * 0.6, 4.0));`}
         diffuseColor.a *= uOpac; }`);
   };
+  m.customProgramCacheKey = unikNyckel;
   return { m, opac };
 }
 
@@ -101,7 +106,8 @@ export async function skapaTrollslanda(THREE, GLTFLoader, opts = {}) {
   const mergeVertices = opts.mergeVertices ?? (await import('three/addons/utils/BufferGeometryUtils.js')).mergeVertices;
   const g = (await new GLTFLoader().loadAsync(modell + 'trollslanda.glb')).scene, R = await (await fetch(modell + 'rigg.json')).json();
   const grupp = new THREE.Group(), kropp = new THREE.Group(), ogon = new THREE.Group(), meshar = [], vingar = [];
-  grupp.add(kropp); kropp.add(ogon); ogon.position.y = 0.03;   // ögonen blinkar: plattas till kring sin egen höjd (README i sculta-mappen)
+  grupp.add(kropp); kropp.add(ogon); ogon.position.y = 0.03;
+  let kroppFarg = null, ogonGeo = null;
   g.updateMatrixWorld(true); g.traverse(o => o.isMesh && meshar.push(o));
   const skal = (geo, e) => { const sk = geo.clone(); for (const n of Object.keys(sk.attributes)) if (n !== 'position') sk.deleteAttribute(n); const m = mergeVertices(sk, 1e-4); m.computeVertexNormals();
     const p = m.attributes.position, nn = m.attributes.normal;
@@ -111,8 +117,9 @@ export async function skapaTrollslanda(THREE, GLTFLoader, opts = {}) {
     const geo = o.geometry.clone().applyMatrix4(o.matrixWorld), c = o.material.color.clone();
     if (!o.name.startsWith('vinge')) {
       const oga = ['ogon', 'pupiller', 'glans'].includes(o.name), dit = oga ? ogon : kropp; if (oga) geo.translate(0, -0.03, 0);
+      if (o.name === 'kropp') kroppFarg = c; if (o.name === 'ogon') ogonGeo = geo;
       const mat = kritig && o.name === 'kropp' ? kroppMat(THREE, c, geo) : kritig && o.name === 'ogon' ? kroppMat(THREE, c, geo, { skugga: 0.35, ljus: 0, volym: 0.6 }) : new THREE.MeshBasicMaterial({ color: c, fog: false, transparent: true });
-      dit.add(new THREE.Mesh(geo, mat));
+      const me = new THREE.Mesh(geo, mat); me.name = o.name; dit.add(me);
       if (o.name === 'kropp' || o.name === 'ogon') dit.add(new THREE.Mesh(skal(geo, tjock), konturMat(THREE, new THREE.Color(kontur), kritig)));
       continue; }
     const bas = o.name.slice(0, 8), v = R.vridpunkter[bas], vp = new THREE.Vector3(v[0], v[2], -v[1]);   // Sculta (Z upp) → glTF (Y upp)
@@ -123,8 +130,37 @@ export async function skapaTrollslanda(THREE, GLTFLoader, opts = {}) {
     geo.translate(-vp.x, -vp.y, -vp.z);
     l.leder.forEach((led, k) => { const { m, opac } = vingMat(THREE, c, geo, { adror: o.name.endsWith('adror'), kritig }); led.opac.push(opac); led.n.add(new THREE.Mesh(geo, m)); });
   }
+  // ögonlocken: ett blått skal strax utanför varje öga (i kroppens färg, med en mörk lockkant) som glider ner över ögat när den blinkar.
+  // Skalet är ogenomskinligt, så ögonvitan, pupillen och glansen bakom döljs. uLock 0 = öppet, 1 = stängt.
+  const lock = { value: 0 };
+  if (ogonGeo && kroppFarg) {
+    const g2 = ogonGeo.clone(), pos = g2.attributes.position, mitt = [[0, 0, 0, 0], [0, 0, 0, 0]];
+    for (let i = 0; i < pos.count; i++) { const m = mitt[pos.getX(i) < 0 ? 0 : 1]; m[0] += pos.getX(i); m[1] += pos.getY(i); m[2] += pos.getZ(i); m[3]++; }
+    for (const m of mitt) for (let k = 0; k < 3; k++) m[k] /= Math.max(1, m[3]);
+    let yMin = 1e9, yMax = -1e9;
+    for (let i = 0; i < pos.count; i++) { const m = mitt[pos.getX(i) < 0 ? 0 : 1];
+      pos.setXYZ(i, m[0] + 1.1 * (pos.getX(i) - m[0]), m[1] + 1.1 * (pos.getY(i) - m[1]), m[2] + 1.1 * (pos.getZ(i) - m[2])); yMin = Math.min(yMin, pos.getY(i)); yMax = Math.max(yMax, pos.getY(i)); }
+    g2.computeBoundingBox();
+    const lm = kritig ? kroppMat(THREE, kroppFarg, g2, { skugga: 0.5, ljus: 0.4, volym: 0.8 }) : new THREE.MeshBasicMaterial({ color: kroppFarg, fog: false });
+    lm.transparent = false; lm.side = THREE.DoubleSide; lm.customProgramCacheKey = unikNyckel;
+    const f0 = lm.onBeforeCompile;
+    lm.onBeforeCompile = s => { f0?.(s); s.uniforms.uLock = lock;
+      s.vertexShader = s.vertexShader.replace('void main() {', 'varying float vLkY;\nvoid main() {').replace('#include <project_vertex>', '#include <project_vertex>\n vLkY = position.y;');
+      s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying float vLkY; uniform float uLock;\nvoid main() {').replace('#include <map_fragment>', `#include <map_fragment>
+        { float kant = ${yMax.toFixed(4)} - uLock * ${(yMax - yMin + 0.004).toFixed(4)};   /* lockets underkant glider uppifrån och ner */
+          if (uLock < 0.001 || vLkY < kant) discard;
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${new THREE.Color(kontur).toArray().map(v => v.toFixed(3)).join(', ')}), 1.0 - smoothstep(0.0, ${((yMax - yMin) * 0.12).toFixed(4)}, vLkY - kant)); }`); };
+    ogon.add(new THREE.Mesh(g2, lm));
+    // pupillerna och glansen sticker ut ur locket: de klipps vid lockets kant i stället (det som ligger under locket syns inte)
+    for (const me of ogon.children.filter(c => c.name === 'pupiller' || c.name === 'glans')) { const pm = me.material, f1 = pm.onBeforeCompile;
+      pm.onBeforeCompile = s => { f1?.(s); s.uniforms.uLock = lock;
+        s.vertexShader = s.vertexShader.replace('void main() {', 'varying float vLkY;\nvoid main() {').replace('#include <project_vertex>', '#include <project_vertex>\n vLkY = position.y;');
+        s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying float vLkY; uniform float uLock;\nvoid main() {').replace('#include <map_fragment>', `#include <map_fragment>
+          if (uLock > 0.001 && vLkY > ${yMax.toFixed(4)} - uLock * ${(yMax - yMin + 0.004).toFixed(4)}) discard;`); };
+      pm.customProgramCacheKey = unikNyckel; } }
   grupp.scale.setScalar(skala); grupp.visible = false;
   const BAS_NICK = -0.12;   // nosen lite uppåt, som i scenen
+  const BLINK = [1.0, 3.0, 5.6, 7.9, 9.8, 10.15, 12.4, 14.6, 17.3, 19.5, 19.85, 22.2, 24.8];
 
   /** stall(t, läge): läget från bana() (eller scenens egen { p, rikt }). rikt räknas bara vågrätt: kroppen hålls vågrät.
    *  läge.vila 0–1: sitter (vingarna stilla och lite utfällda). läge.lut / läge.nick / läge.fart kommer från bana(). */
@@ -145,11 +181,11 @@ export async function skapaTrollslanda(THREE, GLTFLoader, opts = {}) {
       led.n.rotation.y = l.sida * (l.bak ? -1 : 1) * 0.08 * vila;   // sitter: vingarna lite framåt/bakåt utfällda
       const o = vila > 0.98 ? (k === 0 ? 1 : 0) : k === 0 ? 0.8 + 0.2 * vila : 0.3 * (1 - vila);
       for (const u of led.opac) u.value = o; });
-    // blinkar ibland (fasta tider), ögonen plattas till kring sin höjd
-    const bl = [0.9, 3.4, 6.1, 8.3, 11.2, 13.9, 16.4, 19.6, 22.1, 25.3].map(b => Math.max(0, 1 - Math.abs((t % 27) - b) / 0.08)).reduce((a, b) => Math.max(a, b), 0);
-    ogon.scale.y = 1 - 0.8 * bl;
+    // blinkar: locket ner på 0,08 s, stängt 0,05 s, upp på 0,14 s. Fasta tider (27 s varv), ibland två blink i rad; L.blink (sekunder, egen lista) tar över
+    const BL = L.blink ?? BLINK, tt = L.blink ? t : t % 27;
+    lock.value = BL.reduce((a, b) => { const d = tt - b; return Math.max(a, d < 0 ? 1 - Math.min(1, -d / 0.08) : d < 0.05 ? 1 : 1 - Math.min(1, (d - 0.05) / 0.14)); }, 0) * (1 - 0.6 * vila);
   }
-  return { grupp, stall, vingar };
+  return { grupp, stall, vingar, lock };
 }
 
 // ---------- rörelsen ----------
@@ -167,12 +203,13 @@ const pil = u => { u = Math.min(1, Math.max(0, u)); const w = 1 - Math.pow(1 - u
  *   opts.blick[i]: riktning (Vector3) den vänder sig mot när den svävar vid P[i] (annars den riktning den kom i).
  *   opts.bage: hur högt pilarna bågnar uppåt (0,06 m). opts.gung: svävgungningens storlek (1). opts.fjader: [ω, ζ] för följet (9, 0,42).
  *   opts.avfard: { upp: m, sida: Vector3 } styr avfärdens båge.
+ *   opts.via[i]: en punkt (Vector3) flygning i bågnar mot, för att ta sig runt något i stället för genom det (kronans kant, en stam).
  * Kroppen följer en mjuk målbana med en dämpad fjäder (räknad en gång i 240 Hz från början, så seek i vilken ordning som helst ger samma bild):
  * den släpar 0,1 s, bromsar in med en liten översvängning, lutar in i svängarna (lut) och nickar lite när den gasar och bromsar (nick).
  */
 export function bana(punkter, tider, opts = {}) {
   const V = punkter[0].constructor, P = punkter.map(arr), F = tider, n = F.length;
-  const { bage = 0.06, gung = 1, fjader: [W, Z] = [9, 0.42], blick = [] } = opts;
+  const { bage = 0.06, gung = 1, fjader: [W, Z] = [9, 0.42], blick = [] } = opts, via = (opts.via ?? []).map(v => v && arr(v));
   const upp = opts.avfard?.upp ?? 0.6, sidan = opts.avfard?.sida ? arr(opts.avfard.sida) : null;
   const T0 = F[0][0], T1 = F[n - 1][1], DT = 1 / 240, N = Math.ceil((T1 - T0) / DT) + 2;
   const add = (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1], a[2] + k * b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -185,10 +222,11 @@ export function bana(punkter, tider, opts = {}) {
     const i = F.findIndex(([a, b]) => t >= a && t < b);
     if (i >= 0) { const [a, b] = F[i], u = (t - a) / (b - a), A = P[i], B = P[i + 1], d = len(sub(B, A));
       const ga = add(A, svavOfs(a)), gb = add(B, svavOfs(b));   // gungningen följer med in i och ut ur flygningen, inget hopp
-      if (i === 0) return mix(ga, gb, smoother(u));   // lyftet
-      if (i === n - 1) { const c = add(ga, [0, upp, 0]); if (sidan) c[0] += sidan[0] * 0.4, c[2] += sidan[2] * 0.4;   // avfärden: upp först, sedan bort, långsamt i början
+      if (i === 0) return via[0] ? bez(ga, via[0], gb, smoother(u)) : mix(ga, gb, smoother(u));   // lyftet
+      if (i === n - 1) { const c = via[i] ? via[i].slice() : add(ga, [0, upp, 0]); if (sidan) c[0] += sidan[0] * 0.4, c[2] += sidan[2] * 0.4;   // avfärden: upp först, sedan bort, långsamt i början
         return bez(ga, c, gb, Math.pow(smooth(u * 0.85) / smooth(0.85), 1.0)); }
-      const e = pil(u), p = mix(ga, gb, e); p[1] += bage * Math.min(1, d) * Math.sin(Math.PI * e); return p; }
+      const e = pil(u); if (via[i]) return bez(ga, via[i], gb, e);   // runt något (kronans kant): en båge via punkten
+      const p = mix(ga, gb, e); p[1] += bage * Math.min(1, d) * Math.sin(Math.PI * e); return p; }
     if (t < T0) return P[0];
     const j = F.findIndex(([a]) => a > t) - 1; return add(P[Math.max(0, j) + 1], svavOfs(t));
   }
