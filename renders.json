@@ -1,14 +1,6 @@
 {
- "at": 1797851046,
+ "at": 1797851114,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797810305,
-   "start": 1797810305,
-   "slut": 1797810492,
-   "kod": 0
-  },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-5/manus5.mjs",
    "vad": "render",
    "koad": 1797851039,
-   "start": 1797851039
+   "start": 1797851039,
+   "slut": 1797851113,
+   "kod": 0
   }
  ]
 }
