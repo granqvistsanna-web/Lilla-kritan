@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 FPS = 25; T = float(__import__("os").environ.get("RIGG_T", 13)); UT = Path(sys.argv[-1]); ETT = len(sys.argv) == 4
+TRAV = __import__("os").environ.get("RIGG_TRAV") == "1"   # zebran 21/12: trav (snabbare diagonala par) och sedan skakar den på huvudet före ätandet
 mjuk = lambda u: 0 if u <= 0 else 1 if u >= 1 else u * u * (3 - 2 * u)
 def fonster(t, a, b, r=0.5): return mjuk((t - a) / r) * (1 - mjuk((t - (b - r)) / r))
 hex_ = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
@@ -23,7 +24,8 @@ class Djur:
 
     def lage(s, t):
         t = t + s.fas
-        vila = fonster(t, -1, 3.4); ga = fonster(t, 3.0, 7.4); ata = fonster(t, 7.2, 11.4); hopp = fonster(t, 11.4, 13.5, 0.2)
+        vila = fonster(t, -1, 3.4); ga = fonster(t, 3.0, 7.4); ata = fonster(t, 8.1 if TRAV else 7.2, 11.4); hopp = fonster(t, 11.4, 13.5, 0.2)
+        skak = fonster(t, 7.3, 8.2, 0.15) if TRAV else 0
         st = {'andas': 0.012 * np.sin(t * 2 * np.pi / 2.6), 'svans': 9 * np.sin(t * 2 * np.pi / 1.8) * (1 - 0.5 * ata),
               'ora-1': 5 * np.sin(t * 2.1) * vila - 8 * ata, 'ora-2': -5 * np.sin(t * 2.1 + 1) * vila + 8 * ata}
         if 'ora_vift' in s.R:   # stora öron (elefanten 21/12): eget utslag och lugn takt hela tiden
@@ -35,12 +37,14 @@ class Djur:
         st['blick'] = 0.05 * np.sin(np.pi * np.clip((t - 0.3) / 2.6, 0, 1) * 2) * vila
         st['bl'] = 1 - max(fonster(t, 1.4, 1.62, 0.08), fonster(t, 9.8, 10.02, 0.08))
         # gå: diagonala par lyfts i tur och ordning, kroppen gungar i takt
-        f = (t - 3.0) * 2.0
-        lyft = lambda p: 26 * max(0, np.sin(np.pi * ((f + p) % 2) / 1)) * ga if ((f + p) % 2) < 1 else 0
+        f = (t - 3.0) * (2.6 if TRAV else 2.0); lh = 30 if TRAV else 26   # trav: lite snabbare och högre, fortfarande lugnt
+        lyft = lambda p: lh * max(0, np.sin(np.pi * ((f + p) % 2) / 1)) * ga if ((f + p) % 2) < 1 else 0
         st['ben'] = {'ben-1': -lyft(0), 'ben-4': -lyft(0), 'ben-2': -lyft(1), 'ben-3': -lyft(1)}
         st['gung'] = -6 * abs(np.sin(np.pi * f)) * ga; st['huvud'] = -2.5 * np.sin(np.pi * f) * ga
         # äta: huvudet sänks, lutar 6°, munnen tuggar
-        st['ned'] = 46 * ata; st['huvud'] += 6 * ata + st['luta']; st['mun'] = 7 * max(0, np.sin(t * 2 * np.pi * 1.6)) * fonster(t, 7.9, 11.0)
+        st['ned'] = 46 * ata; st['huvud'] += 6 * ata + st['luta']; st['mun'] = 7 * max(0, np.sin(t * 2 * np.pi * 1.6)) * fonster(t, 8.8 if TRAV else 7.9, 11.0)
+        if skak:   # skakar på huvudet: tre snabba små vickningar kring nacken, öronen slänger efter
+            v = np.sin((t - 7.3) * 2 * np.pi * 3.4) * skak; st['huvud'] += 7 * v; st['ora-1'] -= 10 * v; st['ora-2'] -= 12 * v
         # hopp: squash, upp, landning
         u = (t - 11.6) / 0.9
         st['hopp'] = -70 * np.sin(np.pi * u) if 0 < u < 1 else 0

@@ -20,4 +20,13 @@ det som låg bakom: 072:s kanin blev suddig och blek framför den suddiga granen
 samma sak med `customDepthMaterial`.
  en geometri utan UV bredvid urklipp med UV gav fel bild på ett annat kort (072: fågelns kontaktskugga
 visade drivan). Ge alltid UV, även nollor.
+Lapp 5 (21/12): kritlooken från three.js `kritKropp` och `konturMaterial` (DA-2 Stenar till frukten, `&kritig`).
+`Material::krita = Some(Krita { … })` (`src/material.rs`). Varje bildpunkt läser vilopositionen och vilonormalen, så
+kornet sitter fast på kroppen när den rör sig. De ligger i två nya punktattribut (12, 13: `rest`, `rest_n` i `Vertex`,
+`src/gpu/mod.rs`, ur geometrins egna punkter, som skinningen lämnar orörda). Kroppen får skuggstreck, mjuk volym, ljusa
+streck upptill och mörkare kant. Kanten läser vilonormalen vriden med meshens vridning i världen (`Krita::rot`, som
+three.js `normalMatrix`). En kontur (`linje`) får papperets tänder i rutor om 1,5 px räknade nerifrån som
+`gl_FragCoord`. Shaderkoden är `krita_kropp` i `src/gpu/scene.wgsl`, med samma formler och tal. Bara GPU-vägen.
+Jämfört med filmen ligger strecken på samma ställen (20 s, 21/12).
+
 Används med `[patch.crates-io]` i avsnittens Cargo.toml.

@@ -1,6 +1,6 @@
 # Klipp för klipp i chatten (Dinoland: Stenar till frukten, kritig)
 
-Två klipp per session (sedan klipp 7, Sanna 2026-12-21: "do 2 clips per session"; ca 10 s långa sedan klipp 14, Sanna 2026-12-22: "lets make clips a bit longer 10s"): rendera bara de två klippen, visa dem i chatten, fixa tills Sanna godkänner båda, och avsluta med en prompt för nästa två klipp. Tiderna är filmtid i `film=hel&lang&kritig` (med introt).
+Fyra klipp per session, ca 10 s långa (Sanna 2026-12-22: "update workflow so its 10s and 4 clips per session"; förut två klipp från klipp 7 och ca 10 s från klipp 14): rendera bara de fyra klippen (kön har två platser, de två sista väntar), visa dem i chatten, fixa tills Sanna godkänner alla fyra, och avsluta med en prompt för nästa fyra klipp. Klipp med bara en sak i taget får vara kortare, hellre än att ett klipp slutar mitt i en replik. Tiderna är filmtid i `film=hel&lang&kritig` (med introt).
 
 | Klipp | Tid | Fil | Status |
 |---|---|---|---|
@@ -18,4 +18,6 @@ Två klipp per session (sedan klipp 7, Sanna 2026-12-21: "do 2 clips per session
 | Hoppar upp på sten 2 och sträcker sig, "nästan" | 83,75–89,2 s | `sten2-nastan-v2.mp4` | ✅ Godkänt av Sanna 2026-12-22 (v2: inget stamp och inga putande kinder på sten 2, det såg ut som att hon skakade på "nästan"; "Nästan" 0,15 s tidigare så att den slutar före 89,2) |
 | Räknar stenarna, hoppar upp på sten 3 och når | 96,6–107,05 s | | Nästa |
 | Äter frukten och tackar | 107,05–118,05 s | | Nästa |
+| Lilla dinon kommer, "lilla", tittar på frukten | 118,05–128,05 s | | Nästa |
+| "Når inte", nyper, vänder och hoppar ner | 128,05–135,35 s | | Nästa |
 | Kritan ritar den tredje stenen | 89,2–96,6 s | `kritan-ritar-sten3-v1.mp4` | ✅ Godkänt av Sanna 2026-12-22 ("Störst" 0,55 s efter landningen i stället för 1,0, förut gick repliken in i rakna; slutar före rakna 96,6) |

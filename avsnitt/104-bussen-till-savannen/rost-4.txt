@@ -1,0 +1,14 @@
+28-dar-ar-tradet  [happy] Titta! Där är trädet med platt topp!
+29-randigt-vem-ar-det  [curious] Oj, randigt! Vem är det där?
+30-en-zebra  [happy] En zebra!
+31-zebran-springer  [happy] Zebran springer med bussen!
+32-nallen-klappar-med  [laughs] Nallen klappar med!
+33-hej-da-zebran  [happy] Hej då, zebran!
+34-nu-aker-vi-5  [cheerful] Nu åker vi!
+35-hor-du  [curious] Hör du?
+36-vem-ar-det-3  [curious] Vem är det där?
+37-en-elefant  [happy] En elefant!
+38-elefanten-sprutar  [laughs] Oj! Elefanten sprutar vatten!
+39-rutan-ar-blot  [chuckles] Nu är rutan alldeles blöt!
+40-hej-da-elefanten  [happy] Hej då, elefanten!
+41-nu-aker-vi-6  [cheerful] Nu åker vi!

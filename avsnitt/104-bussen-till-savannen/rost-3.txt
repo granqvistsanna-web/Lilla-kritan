@@ -1,0 +1,11 @@
+17-kritan-ritar  [warm] Kritan ritar …
+18-vad-blir-det  [curious] Hm … vad blir det?
+19-en-sol  [happy] En sol!
+20-solen-ar-varm  [warm] Solen är varm på savannen.
+21-vad-blir-det-nu  [curious] Vad blir det nu?
+22-ett-trad  [happy] Ett träd!
+23-platt-topp  [warm] Trädet har en platt topp.
+24-och-vad-blir-det-nu  [curious] Och vad blir det nu?
+25-vatten  [happy] Vatten!
+26-har-dricker-djuren  [warm] Här dricker djuren.
+27-nu-aker-vi-4  [cheerful] Nu åker vi!

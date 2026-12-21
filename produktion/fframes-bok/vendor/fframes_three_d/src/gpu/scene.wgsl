@@ -84,6 +84,9 @@ struct Draw {
     uv_transforms: array<vec4f, 5>,
     // has normal map, normal scale, has ao map, 0
     detail: vec4f,
+    // Lilla Kritan (lapp 5): min xyz, skala; skugga, ljus, volym, linje; the rotation of the rest normals
+    krita: array<vec4f, 2>,
+    krita_rot: mat4x4f,
 }
 
 // The pipeline constants of a material (`Variant` in `mod.rs`). A material compiles only the
@@ -288,6 +291,9 @@ struct VertexIn {
     @location(1) normal: vec3f,
     @location(2) uv: vec2f,
     @location(3) color: vec4f,
+    // Lilla Kritan (lapp 5): the rest position and the rest normal
+    @location(12) rest: vec4f,
+    @location(13) rest_n: vec4f,
 }
 
 // One copy of the mesh: the identity for a mesh without copies.
@@ -311,6 +317,10 @@ struct VertexOut {
     @location(2) @interpolate(perspective, centroid) uv: vec2f,
     @location(3) @interpolate(perspective, centroid) color: vec4f,
     @location(4) @interpolate(perspective, centroid) view_w: f32,
+    // Lilla Kritan (lapp 5): vKrP, vKrN and vKrVN of three.js kritKropp (vKrVN in world space, the dot with the view is the same)
+    @location(5) @interpolate(perspective, centroid) kr_p: vec3f,
+    @location(6) @interpolate(perspective, centroid) kr_n: vec3f,
+    @location(7) @interpolate(perspective, centroid) kr_vn: vec3f,
 }
 
 struct FragmentOut {
@@ -335,7 +345,48 @@ fn vs_main(in: VertexIn, copy: InstanceIn) -> VertexOut {
     out.uv = in.uv;
     out.color = in.color * copy.color;
     out.view_w = out.clip.w;
+    out.kr_p = (in.rest.xyz - draw.krita[0].xyz) * draw.krita[0].w;
+    out.kr_n = in.rest_n.xyz;
+    out.kr_vn = normalize_or((draw.krita_rot * vec4f(in.rest_n.xyz, 0.0)).xyz, vec3f(0.0, 1.0, 0.0));
     return out;
+}
+
+// Lilla Kritan (lapp 5): krH and krB of three.js kritKropp, the same formulas
+fn kr_h(p: vec3f) -> f32 { return fract(sin(dot(p, vec3f(12.9898, 78.233, 37.719))) * 43758.5453); }
+fn kr_b(p: vec3f) -> f32 {
+    let i = floor(p);
+    var f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(kr_h(i), kr_h(i + vec3f(1.0, 0.0, 0.0)), f.x), mix(kr_h(i + vec3f(0.0, 1.0, 0.0)), kr_h(i + vec3f(1.0, 1.0, 0.0)), f.x), f.y),
+               mix(mix(kr_h(i + vec3f(0.0, 0.0, 1.0)), kr_h(i + vec3f(1.0, 0.0, 1.0)), f.x), mix(kr_h(i + vec3f(0.0, 1.0, 1.0)), kr_h(i + vec3f(1.0, 1.0, 1.0)), f.x), f.y), f.z);
+}
+// GLSL smoothstep, also with e0 > e1 (three.js uses smoothstep(0.05, -0.75, …))
+fn kr_s(e0: f32, e1: f32, x: f32) -> f32 { let t = clamp((x - e0) / (e1 - e0), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
+
+// the crayon shading of kritKropp on the color of the map (linear), view: from the surface to the camera
+fn krita_kropp(base: vec3f, in: VertexOut, view: vec3f) -> vec3f {
+    let skugga = draw.krita[1].x;
+    let ljus = draw.krita[1].y;
+    let volym = draw.krita[1].z;
+    let p = in.kr_p;
+    let ny = normalize(in.kr_n).y;
+    let ned = kr_s(0.05, -0.75, ny);
+    let kant = 1.0 - kr_s(0.1, 0.55, abs(dot(normalize(in.kr_vn), normalize(view))));
+    let va = 0.7 + 0.6 * kr_b(p * 5.0);
+    let sk = clamp(max(ned, 0.45 * kant) * va, 0.0, 1.0);
+    let drag = kr_b(vec3f(dot(p, vec3f(0.7, 0.7, 0.0)) * 7.0, dot(p, vec3f(-0.7, 0.7, 0.0)) * 85.0, p.z * 85.0));
+    let tand = kr_b(p * 260.0);
+    let k = sk * (0.35 + 0.65 * kr_s(0.3, 0.7, drag)) * kr_s(0.2, 0.45, tand);
+    var c = base;
+    let form = clamp(max(kr_s(0.1, -0.8, ny), 0.7 * kant), 0.0, 1.0);
+    c = mix(c, c * (0.62 + 0.3 * c), volym * 0.38 * form);
+    c = mix(c, c + (vec3f(1.0, 0.97, 0.92) - c) * 0.5, volym * 0.22 * kr_s(0.2, 0.9, ny));
+    var d = mix(c, c * (0.62 + 0.3 * c), skugga * k);
+    let upp = kr_s(0.3, 0.85, ny) * (0.6 + 0.8 * kr_b(p * 4.0 + 9.0));
+    let drag2 = kr_b(vec3f(dot(p, vec3f(0.7, -0.7, 0.0)) * 7.0, dot(p, vec3f(0.7, 0.7, 0.0)) * 85.0, p.z * 85.0 + 3.0));
+    let l = clamp(upp, 0.0, 1.0) * kr_s(0.35, 0.75, drag2) * kr_s(0.2, 0.45, kr_b(p * 260.0 + 7.0));
+    d = mix(d, c + (vec3f(1.0, 0.97, 0.92) - c) * 0.5, ljus * l);
+    return d;
 }
 
 @fragment
@@ -400,6 +451,16 @@ fn fs_main(in: VertexOut) -> FragmentOut {
     // Lilla Kritan: the alpha cutoff of a cut out (attrs.w, 0 when none).
     if (alpha < draw.attrs.w) {
         discard;
+    }
+    // Lilla Kritan (lapp 5): the crayon look. A body (skugga, ljus or volym) gets kritKropp; a contour (linje) gets the
+    // paper teeth of konturMaterial: cells of 1.5 px from the bottom left (gl_FragCoord), a quarter of them toward the paper
+    if (draw.krita[1].x + draw.krita[1].y + draw.krita[1].z > 0.0) {
+        base = krita_kropp(base, in, -in.rel);
+    }
+    if (draw.krita[1].w > 0.0) {
+        let q = floor(vec2f(in.clip.x, frame.viewport.y - in.clip.y) / 1.5);
+        let h = fract(sin(dot(q, vec2f(12.9898, 78.233))) * 43758.5453);
+        base = mix(base, vec3f(0.97, 0.93, 0.88), draw.krita[1].w * select(0.0, 1.0, h >= 0.74));   // step(), a local `step` hides it here
     }
     var emissive = draw.emissive.rgb;
     if (draw.attrs.x > 0.5 && draw.maps.y > 0.5) {

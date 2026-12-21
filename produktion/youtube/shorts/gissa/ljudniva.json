@@ -1,4 +1,7 @@
 {
+  "assets/ljud/effekter/puff/puff-1.m4a": {"x": 2.4},
+  "assets/ljud/effekter/tra-knarr/tra-knarr-1.m4a": {"x": 1.3},
+  "assets/ljud/effekter/klad-sus/klad-sus-1.m4a": {"x": 1.7},
   "assets/ljud/effekter/apple-studs/apple-studs-1.m4a": {"x": 4.0},
   "assets/ljud/effekter/bat-tut/bat-tut-1.m4a": {"x": 4.1},
   "assets/ljud/effekter/brum/brum-1.m4a": {"x": 1, "liv": {"x": 3}},

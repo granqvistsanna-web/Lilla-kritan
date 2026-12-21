@@ -26,7 +26,7 @@ use std::sync::{Arc, Condvar, Mutex, MutexGuard, OnceLock, PoisonError, Weak};
 
 use bytemuck::{Pod, Zeroable};
 use fframes_media::wgpu_layer::{self, SharedGpu};
-use glam::{Mat3, Mat4, Vec3, Vec4};
+use glam::{Mat3, Mat4, Quat, Vec3, Vec4};
 use wgpu::util::DeviceExt;
 
 use crate::material::Shading;
@@ -157,6 +157,9 @@ struct DrawUniform {
     /// The repeat and offset of each map: color, emissive, metal-rough, normal, occlusion.
     uv_transforms: [[f32; 4]; 5],
     detail: [f32; 4],
+    // Lilla Kritan (lapp 5): min xyz, skala; skugga, ljus, volym, linje; the rotation of the rest normals
+    krita: [[f32; 4]; 2],
+    krita_rot: [f32; 16],
 }
 
 /// `Post` in `post.wgsl`.
@@ -177,6 +180,9 @@ struct Vertex {
     normal: [f32; 3],
     uv: [f32; 2],
     color: [f32; 4],
+    // Lilla Kritan (lapp 5): the rest position and the rest normal, for the crayon look
+    rest: [f32; 4],
+    rest_n: [f32; 4],
 }
 
 /// One copy of a mesh, `InstanceIn` in `scene.wgsl`. Entry 0 of the instance buffer is the
@@ -1034,7 +1040,7 @@ impl Gpu {
                         Some(wgpu::VertexBufferLayout {
                             array_stride: size_of::<Vertex>() as u64,
                             step_mode: wgpu::VertexStepMode::Vertex,
-                            attributes: &wgpu::vertex_attr_array![0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Float32x4],
+                            attributes: &wgpu::vertex_attr_array![0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Float32x4, 12 => Float32x4, 13 => Float32x4],
                         }),
                         Some(instance_layout(&INSTANCE_ATTRIBUTES)),
                     ],
@@ -2391,6 +2397,8 @@ fn vertices_of(g: &Geometry, deformed: Option<(&[Vec3], &[Vec3])>) -> Vec<Vertex
                 normal: n.to_array(),
                 uv: g.uvs.get(i).copied().unwrap_or_default().to_array(),
                 color: g.colors.get(i).copied().unwrap_or(Vec4::ONE).to_array(),
+                rest: g.positions[i].extend(1.0).to_array(),
+                rest_n: g.normals.get(i).copied().unwrap_or(Vec3::Y).extend(0.0).to_array(),
             }
         })
         .collect()
@@ -2451,6 +2459,8 @@ fn draw_uniform(mesh: &Mesh, model: Mat4, normal_matrix: Mat4) -> DrawUniform {
             f32::from(m.ao_map.is_some()),
             0.0,
         ],
+        krita: m.krita.map_or([[0.0; 4]; 2], |k| [k.min.extend(k.skala).to_array(), [k.skugga, k.ljus, k.volym, k.linje]]),
+        krita_rot: Mat4::from_quat(m.krita.map_or(Quat::IDENTITY, |k| k.rot)).to_cols_array(),
     }
 }
 

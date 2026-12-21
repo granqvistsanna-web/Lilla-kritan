@@ -41,7 +41,7 @@ const T_M1: f64 = 2.2;                  // "Titta! Bussen har kommit till savann
 const T_ZOOM: [f64; 2] = [4.85, 6.35];  // kameran går in mot fönstret, 1,5 s, efter att Malin sagt platsens namn
 const T_M2: f64 = 5.9;                  // "Och där är nallen! Hej, nallen!" (2,9 s)
 const T_VINK: f64 = 7.95;               // "Hej" i Malin 02 börjar 1,79 s in (7,69 s); nallen vinkar strax efter
-const T_HEJ: f64 = 8.45;                // nallens brummade "hej" (brum-gullig-1d, 0,82 s), efter Malins "Hej, nallen!"
+const T_HEJ: f64 = 8.45;                // nallens brummade "hej" (brum-hej-1, 1,75 s, tonas ut före Malin 03), efter Malins "Hej, nallen!"
 const T_GLAD: f64 = 9.0;                // nallen blir glad och hoppar lite, brum
 const T_KLIPP: f64 = 9.8;               // rakt klipp till fönsterbilden
 const T_M3: f64 = 10.1;                 // "Vem bor på savannen?" (1,5 s)
@@ -126,7 +126,7 @@ impl VagenIn {
         }
         let mut prov = Prov::new();
         prov.djur = false;
-        let (_, c, h) = prov.nalle_ute(0., Ute { glad: 0., blink: 0., vrid: 0., hopp: 0., vink: 0., vfas: 0. });
+        let (_, c, h) = prov.nalle_ute(0., Ute { glad: 0., blink: 0., vrid: 0., hopp: 0., vink: 0., vfas: 0., ..Default::default() });
         let kam = Camera::perspective(FOV).position(Vec3::ZERO).look_at(-Vec3::Z);
         let f = kam.project(vec3(0., 1., -10.), WIDTH as f32, HEIGHT as f32).map_or(2166., |q| (540. - q.y) * 10.);
         VagenIn { lager, scen: sc, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).exposure(1.0),
@@ -195,7 +195,7 @@ impl VagenIn {
         let nhopp = 0.;   // hoppet togs bort när vinken kom (Sanna 21/12): de krockade, vinken är svaret på hejet
         // vinkar tillbaka på "Hej, nallen!" (Sanna 21/12: "can bear wave on hej"): lugnt upp, några svängar, ner
         let vink = mjuk((t - T_VINK) / 0.4) * (1. - mjuk((t - T_VINK - 1.3) / 0.4));   // upp 0,4 s, två svängar (1,3 Hz), nere 9,65 s före klippet
-        let (nalle, _, _) = self.prov.nalle_ute(t, Ute { glad, blink, vrid, hopp: nhopp, vink, vfas: t - T_VINK });
+        let (nalle, _, _) = self.prov.nalle_ute(t, Ute { glad, blink, vrid, hopp: nhopp, vink, vfas: t - T_VINK, ..Default::default() });
         let (fx, fw) = FONSTER[NALLE_F];
         let mal = lok(vec3(fx - fw + 0.032, FONSTER_Y - 0.015, Z_INNE));
         let huvud = (self.f / (k.z - Z_INNE) * 0.021) as f64;   // huvudet ca 2,1 cm i det 5,8 cm höga fönstret, himmel ovanför
@@ -266,14 +266,16 @@ impl Video for VagenIn {
             AudioTrack::new("buss-brum.m4a", s(1.0)..s(T_GAS + 1.5)).offset(1.0).volume(0.15).fade_in((T_STOPP - 1.0) as f32).fade_out(1.5),
             AudioTrack::new("buss-brum.m4a", s(T_GAS)..s(SLUT)).offset(T_GAS as f32).volume(0.4).fade_in(1.5).fade_out(0.3),
             AudioTrack::new("hjul-rull.m4a", s(0.)..s(T_STOPP + 0.1)).volume(0.22).fade_in(0.1).fade_out(0.7),
-            AudioTrack::new("buss-broms.m4a", s(T_BROMS)..Eof).volume(0.7),
+            // mjuk leksaksbroms (Sanna 21/12: "better bus sound"), 0,3 s in i filen så att den slutar när bussen står still
+            AudioTrack::new("leksak-broms.m4a", s(0.)..Eof).offset(0.3).fade_in(0.15),
             AudioTrack::new("leksakstut-2.m4a", s(T_TUT)..Eof).volume(0.5),
             AudioTrack::new("swoosh-1.m4a", s(T_ZOOM[0] + 0.1)..Eof).volume(0.2).fade_in(0.2),
             // nallens hej på vinken (Sanna 21/12: "need hej sound effect for bear"): brum-gullig-1d, ett brummat "hej" som går upp och ner,
             // när Malin sagt klart "Hej, nallen!" (8,35 s), på vinkens första sväng; 1–2 dB under Malin. Brummet vid T_GLAD (brum-gullig-1)
             // togs bort: det låter som engelska "Hello!" och kom direkt efter hejet
             // lägre hej (Sanna 21/12: "create a lower bear hej"): brum-gullig-1d sänkt 3 halvtoner, samma längd
-            AudioTrack::new("brum-gullig-1d-lag.m4a", s(T_HEJ)..Eof).volume(0.28),
+            // nytt hej (Sanna 21/12: "use for bear hej intro"): brum-hej-1 från Sanna, samma styrka som förut (-23 LUFS i mixen)
+            AudioTrack::new("brum-hej-1.m4a", s(T_HEJ)..Eof).fade_out(0.4),
             AudioTrack::new("leksakstut-2.m4a", s(T_GAS)..Eof).volume(0.5),
             AudioTrack::new("buss-skrammel.m4a", s(T_GAS)..s(SLUT)).volume(0.5).fade_in(1.5).fade_out(0.3),
             AudioTrack::new("malin-01.m4a", s(T_M1)..Eof),

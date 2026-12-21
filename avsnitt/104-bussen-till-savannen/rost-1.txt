@@ -1,0 +1,4 @@
+01-bussen-pa-savannen  [happy] Titta! Bussen har kommit till savannen.
+02-hej-nallen  [warm] Och där är nallen! Hej, nallen!
+03-vem-bor-pa-savannen  [curious] Vem bor på savannen?
+04-nu-aker-vi  [cheerful] Nu åker vi!

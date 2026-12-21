@@ -327,7 +327,11 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Strutsen (två ben, böjbar hals) | [struts-tva.md](struts-tva.md) | Kritans resa |
 | Flodhästen (i profil, målade ben) | [flodhast-fyra.md](flodhast-fyra.md) | Kritans resa |
 | Noshörningen (i profil, målade ben) | [noshorning-fyra.md](noshorning-fyra.md) | Kritans resa |
+| Giraffen (i profil, hals och huvud i en bit) | [giraff-fyra.md](giraff-fyra.md) | 104 |
+| Vattenhålet | [vattenhal.md](vattenhal.md) | 104 |
 | Den bruna ryggsäcken (regnbågsmärke) | [ryggsack-brun.md](ryggsack-brun.md) | Kritans resa, utsidan (104) |
+| Den lilla fågeln (två ben, dricker) | [fagel-liten.md](fagel-liten.md) | 104 |
+| Zebran (i profil, målade ben) | [zebra-fyra.md](zebra-fyra.md) | 104 |
 | Lammet (fyra ben, trekvart) | [lamm-fyra.md](lamm-fyra.md) | 075 |
 | Åsnan (fyra ben, trekvart) | [asna-fyra.md](asna-fyra.md) | 076 |
 | Katten (fyra ben, från sidan) | [katt-fyra.md](katt-fyra.md) | 076 |

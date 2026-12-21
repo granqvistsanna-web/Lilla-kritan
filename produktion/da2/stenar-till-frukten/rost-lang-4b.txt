@@ -1,0 +1,3 @@
+n01-vill-du  [warm] Vill du ha frukterna, rosa dinosaurien?
+n02-hogt-upp  [curious] Men de sitter högt upp i trädet. Når du så högt upp?
+n03-nej  [gently] Nej! Frukten sitter jättehögt upp. Rosa dinosaurien når inte ens när den hoppar.

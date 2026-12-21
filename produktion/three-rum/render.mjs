@@ -2,6 +2,7 @@
 //   node render.mjs <scenmapp>                         -> <scenmapp>/<scen>.mp4
 //   node render.mjs <scenmapp> 0 5 9.5                  -> <scenmapp>/stills/<t>.jpg + stills/sheet.jpg
 //   node render.mjs <scenmapp> --kontroll [--steg 0.2] [--fran 2 --till 4]  -> inget går genom något, räknat i 3D (verktyg/qa-3d.js), var 0,2 s; listar tider med fel
+//   node render.mjs <scenmapp> --facit [--steg 0.1] [--fran a --till b] [--ut f.json]  -> sidans window.FACIT_LAGE() per tid (facit för en Rust-port)
 //   node render.mjs <scenmapp> --krita                  -> <scenmapp>/stills/krita/<teckning>.jpg: 9 bilder per teckning kritan ritar (in, 20–100 %, gisspausen, fyllningen)
 //   node render.mjs <scenmapp> --snabb                  -> förhandsvisning 960×540, 15 fps (LK_FPS=30 före kommandot ger 30 fps, när en dans ska bedömas)
 //   node render.mjs <scenmapp> --en                     -> engelska: sidan får ?en, filerna -en (<scen>-en.mp4, -en-effekter.wav, stills-en/)
@@ -22,6 +23,7 @@ const ta = n => args.includes(n) && !!args.splice(args.indexOf(n), 1);
 const SPRAK = ta('--en') ? 'en' : ta('--de') ? 'de' : ta('--pl') ? 'pl' : '', X = SPRAK && `-${SPRAK}`;   // --de: tyska (077, 2026-12-12), samma sak med -de
 // --en: engelska versionen (Kritans bok, plan-alla-avsnitt.md fas 0, 2026-12-04)
 const KONTROLL = args.includes('--kontroll') && (args.splice(args.indexOf('--kontroll'), 1), flagga('--steg') ?? 0.2);
+const FACIT = args.includes('--facit') && (args.splice(args.indexOf('--facit'), 1), flagga('--steg') ?? 0.1);   // --facit [--steg 0.1]: sidans window.FACIT_LAGE() var 0,1 s som json (facit för en Rust-port)
 const KRITA = ta('--krita'), baraLjud = ta('--bara-ljud'), snabb = ta('--snabb'), LANGD = ta('--langd'), TIDER = ta('--tider');   // --tider: sidans window.TIDER som json
 const UT = args.includes('--ut') ? resolve(args.splice(args.indexOf('--ut'), 2)[1]) : undefined;
 const FRAGA = args.includes('--fraga') ? args.splice(args.indexOf('--fraga'), 2)[1] : '';   // extra sidfråga, t.ex. armar=b
@@ -77,6 +79,11 @@ if (KONTROLL) {   // fel som håller i sig slås ihop till tidsspann
   ut.sort((x, y) => x[0] - y[0]);
   for (const [a, b, f] of ut) console.log(`${tid(a)}${b > a ? '–' + tid(b) : '     '}  ${f}`);
   console.log(`kontroll 3d: ${ut.length ? ut.length + ' fel' : 'inga fel'} (${tid(n0 * KONTROLL)}–${tid(n1 * KONTROLL)}, var ${KONTROLL} s)`);
+} else if (FACIT) { const { writeFile } = await import('node:fs/promises'), poster = [], ut2 = UT ?? join(dir, 'facit.json');
+  // i tidsordning från 0: sidans läge kan bero på tidigare bildrutor (Stenar till frukten: kameran), så ett hopp direkt dit kan ge en annan bild
+  for (let t = fran; t < till - 1e-9; t += FACIT) { const tt = +t.toFixed(4); await seek(tt).catch(e => { throw new Error(`seek(${tt}): ${e.message}`); }); poster.push({ t: tt, ...await p.evaluate(() => window.FACIT_LAGE()) }); }
+  await writeFile(ut2, JSON.stringify({ DURATION, LJUD: await p.evaluate(() => window.LJUD || []), poster })); console.log(`${ut2}: ${poster.length} tider`);
+  for (const [n, d] of Object.entries(await p.evaluate(() => window.FACIT_BILDER?.() ?? {}))) if (d) { await writeFile(join(dirname(ut2), n), Buffer.from(d.split(',')[1], 'base64')); console.log(join(dirname(ut2), n)); }
 } else if (TIDER) { console.log(JSON.stringify(await p.evaluate(() => ({ ...window.TIDER, LJUD_NYA: window.LJUD_NYA || [], LJUD_SLUT: window.LJUD_SLUT || [] })))); }
 else if (LANGD) { console.log(JSON.stringify({ langd: till - fran, fps: FPS, ut })); }
 else if (baraLjud) { console.log(await effektWav());

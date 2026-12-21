@@ -55,10 +55,15 @@ Samma filnamn som three.js-scenen ger, så `satt-ihop.sh`, `qa-film.sh` och feed
 
 Facit först: `produktion/fframes-bok/facit.mjs` sparar three.js-scenens kamera, kort, figurens (f, p), kritans `#ov` och ljudlistan var 0,5 s. En `kontroll`-binär jämför talen och ett pixelprov bilderna (medelfel under 0,5 av 255). När 072:s delar lyftes till `kritan` (2026-12-18) gav 072 samma 394 bilder (var 0,5 s) och samma effektljud bit för bit före och efter.
 
+För en 3D-scen i `produktion/three-rum/`-stil (som DA-2 Stenar till frukten) ger `node produktion/three-rum/render.mjs <scen> --facit --steg 0.1 --fraga '…' --ut <crate>/facit.json` sidans `window.FACIT_LAGE()` var 0,1 s: kameran, figurernas ben i världen, varje synligt plan och kort (namn, renderOrder, bbox, UV, läge) och ansiktenas tal. Genomgången går i tidsordning från 0. **Ta inte facitbilder med ett hopp direkt till en tid** (`render.mjs <scen> 20 60`): scenen fyller globala värden medan den spelas (Stenar till frukten: kameran var en annan vid 20 s efter ett hopp än i filmen, 21/12). Jämför bilderna med den renderade filmen, och talen med facit.
+
 ## Fallgropar
 
 | Fallgrop | Lösning |
 |---|---|
+| Kort som vänder sig mot kameran (`quaternion.copy(kam.quaternion)`, sprites) ritade i 3D | De ligger parallellt med bildplanet, så bilden är en likformig avbildning: rita dem i SVG med `matrix()` ur tre projicerade hörn, i three.js ordning (renderOrder, sedan längst bort först). Kort bakom kameran hoppas över |
+| En fond som inte skriver djup (`depthWrite: false`, renderOrder −1) och en äng ovanpå | Två 3D-bilder: fonden utan dimma, ängen med dimma på genomskinlig botten ovanpå. I en och samma bild skymmer fonden ängen bortom sig |
+| three.js `map.repeat/offset` (v uppåt) | Rust har v nedåt: repeat (ru, rv), offset (ou, 1 − rv − ov) |
 | Urklipp (glTF MASK) skrev djup med den genomskinliga delen | vendor-lapp 1: alfa under 0,5 kastas, som three.js `alphaTest` |
 | Urklipp kastade ingen skugga | vendor-lapp 2: skuggpass med alfa. FrontSide-kort (figurerna) kastar inte, DoubleSide (fågeln) gör |
 | Skärpedjupet såg annorlunda ut än BokehPass | vendor-lapp 3: `Camera::bokeh` med three.js-talen (aperture · 1,8, maxblur · 1,5) |

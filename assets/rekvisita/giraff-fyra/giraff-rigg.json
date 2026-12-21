@@ -1,0 +1,99 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/giraff-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "body",
+  "ben-2",
+  "ben-4",
+  "ora-1",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/giraff-huvud.png",
+   "vridpunkt": [
+    398,
+    546
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/giraff-ora-1.png",
+   "vridpunkt": [
+    377,
+    193
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/giraff-ben-3.png",
+   "vridpunkt": [
+    416,
+    742
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/giraff-ben-4.png",
+   "vridpunkt": [
+    452,
+    757
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/giraff-ben-1.png",
+   "vridpunkt": [
+    683,
+    750
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/giraff-ben-2.png",
+   "vridpunkt": [
+    719,
+    743
+   ]
+  },
+  "svans": {
+   "fil": "cut/giraff-svans.png",
+   "vridpunkt": [
+    743,
+    607
+   ]
+  }
+ },
+ "oga": [
+  [
+   308,
+   212,
+   10
+  ]
+ ],
+ "mun": [
+  238,
+  291,
+  42
+ ],
+ "kinder": [
+  [
+   332,
+   271,
+   16
+  ]
+ ],
+ "kind_farg": "#F0909E",
+ "oga_hojd": 1.3,
+ "mun_stil": {
+  "farg": "#6B3F2A",
+  "tjock": 5,
+  "djup": 10,
+  "lyft": 7,
+  "hak": 7
+ }
+}

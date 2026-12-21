@@ -6,7 +6,7 @@ En mjuk pyjamasskjorta sedd rakt framifrån, platt: en rund, knubbig skjorta, br
 
 **Urklippet:** `cut/pyjamasskjorta.png` (876 × 736), kant 8 px. Efter `tunn_kant.py` blev de vita stjärnorna gråa (verktyget tar vitt för kant), så stjärnorna lades tillbaka från det tjocka klippet. **Fler stjärnor (Sanna 2026-11-18):** 5 stjärnor i luckorna mellan Flows tio, ritade i kod med `stjarnor()` i `avsnitt/040-leoparden-gar-och-lagger-sig/klader.py` (15 i allt; 25 och 50 var för många, Sanna: "typ 5 stjärnor"). Klippet före ligger i `original/pyjamasskjorta-cut-fore-fler-stjarnor.png`.
 
-Används i: 040 Leoparden går och lägger sig.
+Används i: 040 Leoparden går och lägger sig, Gissa teckningen, God natt (`produktion/youtube/shorts/gissa/godnatt/pyjamas/`, kontur `cut/pyjamasskjorta-kontur.json`, 2026-12-22).
 
 **Bild (2026-11-18, Google Flow, Nano Banana 2.1, 0 krediter, 1:1, bild 1 = `assets/rekvisita/overall/cut/overall.png`, bild 2 = `assets/rekvisita/tumvantar-rosa/cut/tumvantar-rosa.png`, bild 3 = `assets/karaktarer/leoparden-lova/premium/lova-body.png`):** fyra tagningar i `assets/rekvisita/pyjamasskjorta/original/pyjamasskjorta-1…4.jpeg`, sida vid sida i `original/jamforelse.jpg`. Vald nr 4 (Sanna 2026-11-18). Kopierad till `assets/rekvisita/pyjamasskjorta/pyjamasskjorta.jpeg`, urklippt med `verktyg/egen_kant.py` och kanten tunnad till ca 1 % med `verktyg/tunn_kant.py`. Det tjocka klippet ligger kvar i `original/` (`*-cut-tjock-kant.png`).
 

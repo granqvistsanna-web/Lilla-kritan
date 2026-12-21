@@ -6,7 +6,7 @@ En låg barnsäng sedd rakt från sidan: ram i varmt honungsträ (`#D9A35F`), h�
 
 **Storlek i bild:** madrassens överkant ungefär i höjd med zebrans mage. Skalan sätts i scenen.
 
-Används i: 026 Zebran går och lägger sig, 027 Zebran plockar undan.
+Används i: 026 Zebran går och lägger sig, 027 Zebran plockar undan, Gissa teckningen, God natt (`produktion/youtube/shorts/gissa/godnatt/sang/`, 2026-12-22).
 
 **Bilder (2026-11-11, Google Flow, Nano Banana 2.1, 0 krediter, stilreferens bordet och kudden):** fyra tagningar i `assets/rekvisita/sangen/original/sangen-1…4.jpeg`, sida vid sida i `original/jamforelse.jpg`. **Väntar på Sannas val.** Platshållare: nr 4 (tydligast luft under och jämnast kant), utklippt med `verktyg/egen_kant.py` till `cut/sangen.png` (1273×667). Kanten är ca 7 px (1 % av höjden). `tunn_kant.py` åt upp den vita madrassen, så kanten krymptes i stället genom att den ritade kanten eroderades 14 px; det tjocka klippet ligger i `original/sangen-tjock-kant.png`. Kontrollerad mot mörk bakgrund: luften under sängen är genomskinlig, madrassen hel.
 

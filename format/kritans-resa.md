@@ -15,7 +15,7 @@ En figur åker buss till ett nytt land eller en ny natur och tittar ut genom fö
 
 Sannas val 21/12 (*"Take all your recommendations"*): bussen visas på platsen och kameran går in till nallen i fönstret, sedan Malin vid fönstret; ingen påstigning; fyra stopp och en formlek på ren färg i mitten; klistermärkena samlas på ramen och återblicken säger alla sju orden; nallen klappar i fönstret i slutet och kliver inte av.
 
-**Resenären är nallen** (Sanna 21/12: *"kör på nallen"*, *"we are doing bear now"*, [`produktion/meshy-prov/nalle/`](../produktion/meshy-prov/nalle/README.md)). Nallen rör sig lite (*"minimal movement"*) och vinkar bara på hej: när Malin säger *"Hej, nallen!"* vinkar den tillbaka med den bortre armen, bakom kroppen, några lugna svängar (Sanna 21/12: *"can bear wave on hej"*). Annars reagerar den med ansiktet, klappar och svarar med brum (`brum-gullig`). Hej-filerna 1c–1f, som säger "hej", används bara på vinken: nallen svarar *"Hej, nallen!"* med `brum-gullig-1d` (Sanna 21/12: *"need hej sound effect for bear"*), andra reaktioner får dem inte. `brum-gullig-1`/`1b` låter som engelska "Hello!" och används inte. Första avsnittet: [`avsnitt/104-bussen-till-savannen/`](../avsnitt/104-bussen-till-savannen/manus.md).
+**Resenären är nallen** (Sanna 21/12: *"kör på nallen"*, *"we are doing bear now"*, [`produktion/meshy-prov/nalle/`](../produktion/meshy-prov/nalle/README.md)). Nallen rör sig lite (*"minimal movement"*) och vinkar bara på hej: när Malin säger *"Hej, nallen!"* vinkar den tillbaka med den bortre armen, bakom kroppen, några lugna svängar (Sanna 21/12: *"can bear wave on hej"*). Annars reagerar den med ansiktet, klappar och svarar med brum (`brum-gullig`, och Sannas nya nallebrum i `assets/ljud/effekter/nalle-brum/` med karta över alla nalleljud (fniss, oj, undrar, nöjd, gäsp), 21/12). Hej-filerna 1c–1f, som säger "hej", används bara på vinken: nallen svarar *"Hej, nallen!"* med `brum-hej-1` (Sannas tagning i `assets/ljud/effekter/brum-hej/`, Sanna 21/12: *"use for bear hej intro"*), andra reaktioner får dem inte. `brum-gullig-1`/`1b` låter som engelska "Hello!" och används inte. Första avsnittet: [`avsnitt/104-bussen-till-savannen/`](../avsnitt/104-bussen-till-savannen/manus.md).
 
 | Filmtid | Del | Vad |
 |---|---|---|
@@ -24,7 +24,7 @@ Sannas val 21/12 (*"Take all your recommendations"*): bussen visas på platsen o
 | 22–82 | **Stopp 1–2** | stopprytmen nedan |
 | 82–122 | **Formleken** ⚓ (formen) | tre saker från platsen på ren färg, kritan ritar, barnet gissar formen (se nedan) |
 | 122–182 | **Stopp 3–4** | det sista stoppet är avsnittets stora ögonblick |
-| 182–202 | **Återblick** ⚓ | alla sju klistermärken på ramen (fyra djur, tre saker), vart och ett studsar på sitt ord med sitt ljud |
+| 182–202 | **Återblick** ⚓ | alla sju klistermärken på ramen (fyra djur, tre saker), vart och ett studsar på sitt ord med sitt ljud. **Behöver ny form:** Sanna vill inte ha märkena på ramen (21/12) |
 | 202–227 | **Framme** ⚓ | utsidan: bussen stannar, *pschhh*, klipp närmare, nallen klappar i fönstret. Tack till bussen, hej då |
 | 227–230 | Kritirisen ⚓ | runt nallens ansikte, till svart |
 | 230–245 | Prenumerera, outro ⚓ | som i alla avsnitt |
@@ -45,9 +45,11 @@ Sannas val 21/12 (*"Take all your recommendations"*): bussen visas på platsen o
 | 9,5 | | djuret poppar med krit-gnistor, djurets ljud | *"En giraff!"* |
 | 11–14,5 | | **djuret gör en sak** (äter, gäspar, springer, blåser bubblor) | 0,6 s in: *"Giraffen äter blad."* |
 | 14,5–18 | klipp: **närbild på nallen** | **nallen härmar** (sträcker på halsen, gäspar). Chock och paus ca 1 s. Barnet kan härma också | *"Nallen sträcker på halsen!"* |
-| 18–23 | klipp: helbild | klistermärket flyger till ramen och fastnar, nallen klappar, djuret nickar | *"Hej då, giraffen!"* |
+| 18–23 | klipp: helbild | djuret nickar, nallen blir glad (ingen klapp, ingen vink). Inga klistermärken på ramen (Sanna 21/12) | *"Hej då, giraffen!"* |
 | 23–30 | helbild | tut, landskapet glider, en liten lugn händelse (en fågel) | *"Nu åker vi!"* |
 
+- **Byggt 21/12** som modulen [`produktion/kritans-resa/stopp/`](../produktion/kritans-resa/stopp/README.md) (stopp 1, giraffen, 29,2 s): en `Stopp`-konstant per djur (djuret, sakerna det gömmer sig bakom, delen, kliv, handling, härmning, ljud, repliker), tiderna räknas ur replikernas längd. Delen syns över ett gömställe på djurets djup; i gisspausen kliver djuret fram åt vänster (det vänds aldrig) medan bussen kryper och kameran går ut från detaljen till helbild, så det djuret gör något med står till vänster. Dockans delar är sömlösa: ingen vit kant och en mjuk toning där halsen och benen går in i kroppen.
+- **Inga klistermärken på ramen** (Sanna 21/12: *"i dont want to log stickers of animals bottom of screen"*). Återblicken nedan bygger på dem och behöver en ny form.
 - Fyra bilder per stopp, 3,5–12 s. Den långa helbilden har landskapet i rörelse, vilket regelboken räknar som vybyte. Provet med en enda bild i 38 s låg långt utanför regelbokens median (1,5–5,6 s).
 - Namnet högst fyra gånger per djur. Lejonet hörs som ett mjukt muller i gisspausen, aldrig ett rytande.
 - **Det stora ögonblicket** är sista stoppet: elefanten sprutar vatten på rutan, nallen hoppar bakåt, paus, och sedan skrattar den.

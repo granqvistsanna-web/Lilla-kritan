@@ -13,7 +13,7 @@ Filmer (inte i git): `film/vagen-in.mp4` (delen, 13,6 s) och `film/intro-och-vag
 | 2,2 | hela landskapet syns | Malin 01 *Titta! Bussen har kommit till savannen.* |
 | 4,85–6,35 | kameran går in mot det bakre fönstret (1,5 s), nallen vänder sig mot oss och ler | `swoosh-1` (lågt) |
 | 5,9 | nära: nallen i det bakre fönstret, ryggsäcken i det främre | Malin 02 *Och där är nallen! Hej, nallen!* |
-| 8,45 | nallen vinkar och brummar "hej" | `brum-gullig-1d` |
+| 8,45 | nallen vinkar och brummar "hej" | `brum-hej-1` |
 | 9,0 | nallen blir glad (glada ögon), inget hopp | |
 | 9,8 | **rakt klipp** till fönsterbilden (savannprovets, utan djur), glada ögon | |
 | 10,1 | | Malin 03 *Vem bor på savannen?* |
@@ -54,4 +54,4 @@ QA 21/12: `qa-film.sh` utan anmärkningar (−16,3 LUFS, toppen −2,5 dBFS, lin
 
 **Platsmattan (21/12):** `media/savannmatta-1.m4a` (`assets/ljud/effekter/savannmatta/`) under hela delen, ute och i fönsterbilden, på 0,22 (förut 0,15, Sanna 21/12: *"turn up savanna sound a bit"*) och sänkt till 0,12 under Malins fyra repliker (bitar på samma ställe i filen med 0,3 s övertoning). Ersätter `savannljud-1`.
 
-**Hejet (21/12):** nallen svarar *"Hej, nallen!"* med `media/brum-gullig-1d.m4a` (ett brummat "hej" som går upp och ner, whisper hör "Hej!") vid `T_HEJ` 8,45 s, när Malin sagt klart, på vinkens första sväng, volym 0,28 (1–2 dB under Malin). Brummet vid 9,0 s (`brum-gullig-1`) togs bort: det låter som engelska "Hello!".
+**Hejet (21/12):** sedan sent 21/12 är hejet `media/brum-hej-1.m4a`, Sannas egen tagning (*"use for bear hej intro"*, `assets/ljud/effekter/brum-hej/`, -2 är reserven), full volym (samma styrka i mixen som förut) och 0,4 s uttoning så att det är tyst när Malin säger "Vem bor på savannen?". Före det: nallen svarar *"Hej, nallen!"* med `media/brum-gullig-1d.m4a` (ett brummat "hej" som går upp och ner, whisper hör "Hej!") vid `T_HEJ` 8,45 s, när Malin sagt klart, på vinkens första sväng, volym 0,28 (1–2 dB under Malin). Brummet vid 9,0 s (`brum-gullig-1`) togs bort: det låter som engelska "Hello!".

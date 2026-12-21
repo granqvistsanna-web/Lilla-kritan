@@ -1,6 +1,7 @@
 #!/bin/bash
 # Fogar ihop två klipp med en kritövergång, med ljud. Klippet byts när bilden är helt täckt; klippen kortas inte.
 # verktyg/kritovergang/skarv.sh <före.mp4> <efter.mp4> <typ-färg[-h]> <ut.mp4>     t.ex.  … a-f28d3c ut.mp4
+# Typen får -h (spegelvänd) och/eller -u (utan gnistor i öppningen), t.ex. b-f28d3c-u.
 # Övergången täcker de sista 0,9 s av det första klippet och de första 1,2 s av det andra.
 set -e
 [ $# -eq 4 ] || { sed -n 2,4p "$0"; exit 1; }

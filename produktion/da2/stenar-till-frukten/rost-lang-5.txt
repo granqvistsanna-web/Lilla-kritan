@@ -1,0 +1,12 @@
+n01-vill-du  [warm] Vill du ha frukterna, rosa dinon?
+n03-nej  [gently] Nej! Frukten sitter jättehögt upp. Rosa dinon når inte ens när den hoppar.
+m04-skakar  [curious] Rosa dinon skakar palmen.
+m10-inte-an  [curious] Rosa dinon når inte frukten än.
+m16-nar  [happy] Nu når rosa dinon!
+m19-gula  [curious] Titta! Där kommer gula dinon.
+m20-vill-ocksa  [curious] Gula dinon vill också ha frukt.
+m22-ramlar  [curious] Hoppsan! Rosa dinon ramlar ner.
+m23-gula-ater  [happy] Gula dinon äter.
+m24-ledsen  [sad] Rosa dinon blir ledsen.
+m25-forlat  [warm] Gula dinon säger förlåt.
+m28-hejda  [warm] Hej då, gula dinon! Hej då, rosa dinon!

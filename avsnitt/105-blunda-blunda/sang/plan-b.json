@@ -1,0 +1,158 @@
+{
+ "positive_global_styles": [
+  "children's lullaby",
+  "slow gentle 4/4",
+  "68 BPM",
+  "C major",
+  "warm and cozy bedtime",
+  "celesta",
+  "soft felt piano",
+  "fingerpicked acoustic guitar",
+  "light strings",
+  "warm gentle female vocal singing in Swedish",
+  "clear simple words"
+ ],
+ "negative_global_styles": [
+  "drums",
+  "electronic",
+  "synth bass",
+  "dark",
+  "sad",
+  "minor key",
+  "male vocal",
+  "whispering",
+  "spoken word",
+  "hectic",
+  "humming instead of words"
+ ],
+ "sections": [
+  {
+   "section_name": "Intro",
+   "duration_ms": 8000,
+   "lines": [],
+   "positive_local_styles": [
+    "instrumental only",
+    "soft opening on the first beat",
+    "music box plays the chorus melody"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ]
+  },
+  {
+   "section_name": "Verse 1",
+   "duration_ms": 18000,
+   "lines": [
+    "Solen går sakta ner,",
+    "stjärnorna blir fler och fler.",
+    "Månen lyser på vårt hus,",
+    "nu släcker vi lampans ljus."
+   ],
+   "positive_local_styles": [
+    "clear calm vocal, one line per phrase",
+    "sparse and soft"
+   ],
+   "negative_local_styles": []
+  },
+  {
+   "section_name": "Chorus 1",
+   "duration_ms": 18000,
+   "lines": [
+    "Blunda, blunda, lilla vän,",
+    "god natt, vi ses i morgon igen.",
+    "Blunda, blunda, lilla vän,",
+    "god natt, god natt, vi ses igen."
+   ],
+   "positive_local_styles": [
+    "clear calm vocal, one line per phrase",
+    "warm and tender, the melody lifts a little on blunda"
+   ],
+   "negative_local_styles": []
+  },
+  {
+   "section_name": "Verse 2",
+   "duration_ms": 18000,
+   "lines": [
+    "Lammet lägger sig på ängen,",
+    "kaninen kryper ner i sängen.",
+    "Nallen ligger mjuk och varm,",
+    "tätt intill i kaninens arm."
+   ],
+   "positive_local_styles": [
+    "clear calm vocal, one line per phrase",
+    "sparse and soft"
+   ],
+   "negative_local_styles": []
+  },
+  {
+   "section_name": "Chorus 2",
+   "duration_ms": 18000,
+   "lines": [
+    "Blunda, blunda, lilla vän,",
+    "god natt, vi ses i morgon igen.",
+    "Blunda, blunda, lilla vän,",
+    "god natt, god natt, vi ses igen."
+   ],
+   "positive_local_styles": [
+    "clear calm vocal, one line per phrase",
+    "warm and tender, soft harmony"
+   ],
+   "negative_local_styles": []
+  },
+  {
+   "section_name": "Instrumental Break",
+   "duration_ms": 20000,
+   "lines": [],
+   "positive_local_styles": [
+    "instrumental only",
+    "gentle swaying dance with a soft steady bass on every beat",
+    "music box and cello melody"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ]
+  },
+  {
+   "section_name": "Verse 3",
+   "duration_ms": 10000,
+   "lines": [
+    "En, två, tre små stjärnor till,",
+    "alla djuren ligger still."
+   ],
+   "positive_local_styles": [
+    "clear calm vocal, one line per phrase",
+    "very soft, almost a lullaby hush, still clear words"
+   ],
+   "negative_local_styles": []
+  },
+  {
+   "section_name": "Chorus 3",
+   "duration_ms": 18000,
+   "lines": [
+    "Blunda, blunda, lilla vän,",
+    "god natt, vi ses i morgon igen.",
+    "Blunda, blunda, lilla vän,",
+    "god natt, god natt, vi ses igen."
+   ],
+   "positive_local_styles": [
+    "clear calm vocal, one line per phrase",
+    "warm and tender, slowing slightly at the end"
+   ],
+   "negative_local_styles": []
+  },
+  {
+   "section_name": "Outro",
+   "duration_ms": 12000,
+   "lines": [],
+   "positive_local_styles": [
+    "instrumental only",
+    "music box plays the melody one last time and rings out softly",
+    "ends on a long gentle chord"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "abrupt ending"
+   ]
+  }
+ ]
+}

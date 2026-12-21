@@ -361,7 +361,7 @@ impl Katt {
 
 /// kattens läge vid t: (glad 0–1, blink, förvånad 0–1)
 /// blick: punkten i bild som katten tittar på och hur mycket (0 = rakt fram mot tittaren)
-struct Min { glad: f64, blink: f64, forv: f64, blick: [f64; 2], titt: f64 }
+struct Min { glad: f64, blink: f64, forv: f64, blick: [f64; 2], titt: f64, gasp: f64 }
 
 // ---- 2D ----
 /// en yta på huvudet, projicerad: c, u (åt sidan), v (uppåt längs ytan)
@@ -411,7 +411,12 @@ pub struct Prov {
 /// nallen sedd utifrån, i bussens fönster (../../utsidan): lugn sittpose, egen min. vrid: huvudet i grader (+ bort från kameran,
 /// som NALLE_TITT), hopp: m uppåt
 /// vink 0–1 lyfter bortre armen och vinkar (Sanna 21/12: "can bear wave on hej"), vfas sekunder sedan vinken började
-pub struct Ute { pub glad: f64, pub blink: f64, pub vrid: f64, pub hopp: f64, pub vink: f64, pub vfas: f64 }
+/// lut: kroppen lutar fram (grader, − bakåt), upp 0–1: sträcker på halsen (../../stopp), fran 0–1: blandas mot provets pose vid fran_t
+/// (stoppet börjar där vägen in slutar, så att inget hoppar i skarven)
+#[derive(Default, Clone, Copy)]
+/// gasp 0–1: nallen gäspar (ögonen ihop, munnen ett O, huvudet lite upp)
+/// klapp 0–1: armarna tar sittklippets klapp (Meshy "Sitting Clap") vid klippets bild kbild (stopp 3: i takt med zebrans hovar)
+pub struct Ute { pub glad: f64, pub blink: f64, pub vrid: f64, pub hopp: f64, pub vink: f64, pub vfas: f64, pub lut: f64, pub upp: f64, pub fran: f64, pub fran_t: f64, pub gasp: f64, pub klapp: f64, pub kbild: f64 }
 
 impl Prov {
     pub fn new() -> Self {
@@ -480,7 +485,7 @@ impl Prov {
         }
         // blinket stängs snabbt (0,06 s) och öppnas mjukare (0,1 s)
         let blink = [10.4, 14.2, 17.6, 22.9, 26.8].iter().map(|&b| { let u = te - b; if u < 0. || u > 0.2 { 0. } else if u < 0.06 { mjuk(u / 0.06) } else if u < 0.1 { 1. } else { 1. - mjuk((u - 0.1) / 0.1) } }).fold(0., f64::max);
-        let mut min = Min { glad: 0., blink, forv: 0., blick: [0., 0.], titt: 0. };
+        let mut min = Min { glad: 0., blink, forv: 0., blick: [0., 0.], titt: 0., gasp: 0. };
         // öronen följer huvudet med eftersläp (gupp och inbromsning)
         let oronslap = 5. * gupp(t - 0.16) + 10. * lut(t - 0.3);
         // öronen ryck ibland
@@ -531,9 +536,10 @@ impl Prov {
     /// 3D-katten (färgen, ljusmasken) och ansiktet i 2D
     /// ger bilden och sätets överkant i bild (där kattens rumpa sitter)
     /// nallen utifrån (../../utsidan): bilden, huvudets mitt i bild och huvudets höjd i px
-    pub fn nalle_ute<'a>(&self, t: f64, ute: Ute) -> (Svgr<'a>, [f64; 2], f64) { let (s, _, h) = self.katt3d(t, false, Some(ute)); (s, [h[0], h[1]], h[2]) }
+    pub fn nalle_ute<'a>(&self, t: f64, ute: Ute) -> (Svgr<'a>, [f64; 2], f64) { let (s, _, h) = self.katt3d(t, false, Some(ute), ([960., 540.], 1.)); (s, [h[0], h[1]], h[2]) }
 
-    fn katt3d<'a>(&self, t: f64, b: bool, ute: Option<Ute>) -> (Svgr<'a>, [f64; 2], [f64; 3]) {
+    /// zoom: (punkt i bild, z) – kameran smalnar av mot punkten, så att nallen blir skarp i närbild (2D-lagren zoomas likadant)
+    fn katt3d<'a>(&self, t: f64, b: bool, ute: Option<Ute>, zoom: ([f64; 2], f64)) -> (Svgr<'a>, [f64; 2], [f64; 3]) {
         let (mut f, mut m) = (self.farg.clone(), self.mask.clone());
         let min = match &ute {
             None => { self.posera(&mut m, t, b); self.posera(&mut f, t, b) }
@@ -543,11 +549,19 @@ impl Prov {
                     sc[k.root].position = Vec3::ZERO; sc[k.root].rotation = Quat::IDENTITY;
                     k.vid_rutan(sc);
                     k.vrid(sc, "Spine", Vec3::X, RORELSE as f64 * 1.6 * (TAU * t / 3.4).sin());   // andas
-                    k.huvud(sc, -4., u.vrid, 0.);
+                    k.vrid(sc, "Spine", Vec3::X, u.lut * 0.6); k.vrid(sc, "Spine2", Vec3::X, u.lut * 0.4);
+                    k.vrid(sc, "Neck", Vec3::X, -14. * u.upp - 14. * u.gasp);   // halsen sträcks: huvudet upp och lite bak
+                    k.huvud(sc, -4. + 0.5 * u.lut - 10. * u.upp, u.vrid, 0.);
                     if u.vink > 0. { k.vinka_ute(sc, 0, u.vink, u.vfas); }   // bortre armen, bakom kroppen (aldrig framför)
-                    sc[k.root].position.y = u.hopp as f32;
+                    if u.klapp > 0. { k.sitt_bild(sc, u.kbild, u.klapp as f32, |n| n.contains("Arm") || n.contains("Hand")); }
+                    sc[k.root].position.y = (u.hopp + 0.02 * u.upp) as f32;
+                    if u.fran > 0. {
+                        let mut p = sc.clone(); self.posera(&mut p, u.fran_t, false);
+                        for i in 0..k.len { let n = NodeId(k.offset + i); sc[n].rotation = sc[n].rotation.slerp(p[n].rotation, u.fran as f32); }
+                        let y = sc[k.root].position.y; sc[k.root].position.y = y + (p[k.root].position.y - y) * u.fran as f32;
+                    }
                 }
-                Min { glad: u.glad, blink: u.blink, forv: 0., blick: [0., 0.], titt: 0. }
+                Min { glad: u.glad, blink: u.blink.max(mjuk((u.gasp - 0.2) / 0.3)), forv: 0., blick: [0., 0.], titt: 0., gasp: u.gasp }
             }
         };
         let (huvud, hoft) = self.vila_pos;
@@ -558,6 +572,11 @@ impl Prov {
         let (dir, hoger) = (vec3(-v.cos(), 0., v.sin()), vec3(v.sin(), 0., v.cos())); // från huvudet mot kameran, bildens höger
         let (pos, mal, fov) = (huvud + (dir * -KAM[0] + Vec3::Y * KAM[1] + hoger * KAM[2]) * KAM_SKALA, huvud + (Vec3::Y * KAM[4] + hoger * KAM[5]) * KAM_SKALA, 32.);
         let cam = Camera::perspective(fov).position(pos).look_at(mal).clip(0.05, 50.);
+        let cam = if zoom.1 == 1. { cam } else {
+            let f = 540. / (fov / 2.).to_radians().tan();
+            let dir = cam.forward() + cam.right() * ((zoom.0[0] - 960.) as f32 / f) - cam.up_vector() * ((zoom.0[1] - 540.) as f32 / f);
+            Camera::perspective(2. * ((fov / 2.).to_radians().tan() / zoom.1 as f32).atan().to_degrees()).position(pos).look_at(pos + dir).clip(0.05, 50.)
+        };
         self.katt.konturdjup(&mut f, pos);
         self.katt.konturdjup(&mut m, pos);
         let huvud_px = {
@@ -628,7 +647,7 @@ impl Prov {
             }</g>);
             return (fframes::svgr!(<g>
                 <filter id="nallekant" x="-0.05" y="-0.05" width="1.1" height="1.1" color-interpolation-filters="sRGB">
-                    <feMorphology in="SourceAlpha" operator="dilate" radius="12" result="d" />
+                    <feMorphology in="SourceAlpha" operator="dilate" radius={(3. + 9. * zoom.1).to_string()} result="d" />
                     <feGaussianBlur in="d" stdDeviation="0.8" result="dm" />
                     <feFlood flood-color="#FFFDF8" result="v" /><feComposite in="v" in2="dm" operator="in" result="k" />
                     <feMerge><feMergeNode in="k" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -790,6 +809,9 @@ impl Prov {
         if tona > 0.02 {
             let bred = (y.bredd() * 0.028).max(2.);
             let kk = 1. + 0.6 * min.glad; let b = 0.06 * kk;
+            // gäspningen: ett runt O under nosen i stället för leendet
+            let g = mjuk(min.gasp / 0.6);
+            let gasp = if g > 0.05 { y.ellips(0.02, -0.28 - 0.06 * g, 0.15 * g + 0.02, 0.21 * g) } else { String::new() };
             let o = if min.forv > 0.5 { let r0 = 0.07 * ((min.forv - 0.5) * 4.).min(1.); y.ellips(0., -0.17, r0 * 0.85, r0) } else { String::new() };
             // nallen: ett enkelt leende under nosen i stället för "w" (Sanna 21/12, bilden)
             let leende = y.linje(&(0..16).map(|i| { let u = i as f64 / 15.; [-0.15 + 0.3 * u, -0.17 - (0.05 + 0.025 * min.glad) * (PI * u).sin()] }).collect::<Vec<_>>());
@@ -797,8 +819,9 @@ impl Prov {
                 + &y.linje(&[[0., -0.045], [0., -0.1]]);
             ut.push(fframes::svgr!(<g opacity={tona}>
                 <path d={if NALLE { String::new() } else { y.linje(&[[-0.075, 0.03], [0.075, 0.03], [0., -0.045]]) + "Z" }} fill="#e98f97" stroke="#e98f97" stroke-width={(y.bredd() * 0.035).max(2.)} stroke-linejoin="round" />
-                <path d={if min.forv > 0.5 { y.linje(&[[0., -0.045], [0., -0.09]]) } else if NALLE { leende } else { mun }} stroke={if NALLE { "#3A2418" } else { "#7d4a4e" }} stroke-width={if NALLE { bred * 1.4 } else { bred }} stroke-linecap="round" fill="none" />
+                <path d={if min.forv > 0.5 { y.linje(&[[0., -0.045], [0., -0.09]]) } else if NALLE { if g > 0.3 { String::new() } else { leende } } else { mun }} stroke={if NALLE { "#3A2418" } else { "#7d4a4e" }} stroke-width={if NALLE { bred * 1.4 } else { bred }} stroke-linecap="round" fill="none" />
                 <path d={o} fill="#7d4a4e" />
+                <path d={gasp} fill="#5A2A1E" />
                 <path d={if NALLE { y.ellips(0., 0., 0.16, 0.1) } else { String::new() }} fill="#3A2418" />
                 <path d={if self.mat.split(',').any(|m| m == "glans") { y.ellips(-0.025, 0.012, 0.028, 0.016) } else { String::new() }} fill="#FFFFFF" opacity="0.85" />
             </g>));
@@ -807,8 +830,12 @@ impl Prov {
     }
 
     /// utsikten genom fönstret i fönstrets egna px (FW × FH), förskjuten s
-    fn utsikt<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let s = self.s(t) * PX_PER;
+    fn utsikt<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { self.utsikt_med(t, self.s(t) * PX_PER, &[], Svgr::empty(), ctx) }
+    /// bussens sträcka i fönstrets px vid t på provets klocka (stoppen fortsätter härifrån)
+    pub fn s_px(&self, t: f64) -> f64 { self.s(t) * PX_PER }
+    /// utsikten vid sträckan s (fönstrets px). fri: (x, halva bredden) i lagret där inga träd ställs; extra ritas i mellanlagret
+    /// (djuret och det som hör till stoppet), framför träden och bakom gräset
+    fn utsikt_med<'a>(&self, t: f64, s: f64, fri: &[(f64, f64)], extra: Svgr<'a>, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         // fjärran kullar, långsamt
         let kx = -(s * 0.15).rem_euclid(1600.);
         let _kullar = format!("translate({kx:.1} 0)");
@@ -827,7 +854,7 @@ impl Prov {
         let i0 = ((s - 400.) / 560.).floor() as i64;
         for i in i0..i0 + 5 {
             let x = i as f64 * 560. + 140. * h(i);
-            if (x - self.giraff_x).abs() < 330. || (x - self.lejon_x).abs() < 560. { continue; }
+            if (x - self.giraff_x).abs() < 330. || (x - self.lejon_x).abs() < 560. || fri.iter().any(|&(fx, fw)| (x - fx).abs() < fw) { continue; }
             let sx = x - s; if sx < -300. || sx > FW + 300. { continue; }
             // Flow-träd och saker (Nano Banana 2.1, 21/12) i tur och ordning, utan vit kant (Sanna 21/12)
             let (fil, bw, hk, sl) = TRAD[i.rem_euclid(TRAD.len() as i64) as usize];
@@ -863,7 +890,7 @@ impl Prov {
             // Flow-savannen (Nano Banana 2.1, 21/12) glider långsamt, varannan spegelvänd så att skarven inte syns
             {bakgrund}
             // ingen sol (Sanna 21/12: "remove sun")
-            <g filter="url(#boil)">{mitt}{Svgr::from(giraffen)}{lejonet}{nara}</g>
+            <g filter="url(#boil)">{mitt}{Svgr::from(giraffen)}{lejonet}{extra}{nara}</g>
             {glimten}
             {lglimt}
         </g>)
@@ -919,7 +946,10 @@ impl Prov {
         fframes::svgr!(<g transform={hv}>{kinder}{ogon}<path d={mun} stroke="#5A2E14" stroke-width="5" stroke-linecap="round" fill="none" /></g>)
     }
 
-    pub fn defs<'a>(&self, t: f64) -> Svgr<'a> {
+    pub fn defs<'a>(&self, t: f64) -> Svgr<'a> { self.defs_z(t, 1.) }
+    /// defs för en zoomad bild: line boil 2,5 px i bild, alltså delad med rutans skala och zoomen (CLAUDE.md)
+    pub fn defs_z<'a>(&self, t: f64, z: f64) -> Svgr<'a> {
+        let boil = if z == 1. { 2.5 } else { 2.5 / (z * RUTA[2] / FW) };
         let fro = (t * 6.).floor() as i64 % 97 + 1;
         fframes::svgr!(<defs>
             <filter id="toon" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
@@ -975,7 +1005,7 @@ impl Prov {
             </filter>
             <filter id="boil" x="-0.02" y="-0.02" width="1.04" height="1.04">
                 <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro} result="brus" />
-                <feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+                <feDisplacementMap in="SourceGraphic" in2="brus" scale={boil.to_string()} xChannelSelector="R" yChannelSelector="G" />
             </filter>
             // klistermärkets vita kant (skillen vita-kanter: 3 px + 1 % av höjden; giraffen ca 460 px i bild, skalad 0,82)
             <filter id="kant" x="-0.1" y="-0.1" width="1.2" height="1.2" color-interpolation-filters="sRGB">
@@ -1003,7 +1033,21 @@ impl Prov {
     /// sätets rygg till vänster, katten i profil framför med tassarna på rutans nedre kant
     pub fn bild<'a>(&self, t: f64, b: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let gung = 2.5 * (TAU * 1.7 * t).sin() * fart(t);
-        let (katt, _, _) = self.katt3d(t, b, None);
+        let (katt, _, _) = self.katt3d(t, b, None, ([960., 540.], 1.));
+        self.bild_inre(gung, self.utsikt(t, ctx), katt, Svgr::empty(), ([960., 540.], 1.), ctx)
+    }
+
+    /// fönsterbilden i ett stopp (../../stopp): utsikten vid sträckan s (fönstrets px) med stoppets lager (djuret, sakerna),
+    /// nallen i egen pose, over på ramen (klistermärkena). fart 0–1 ger gungningen. zoom: (punkt i bild, z), 1 = helbild
+    pub fn fonsterbild<'a>(&self, t: f64, s: f64, fart: f64, fri: &[(f64, f64)], landskap: Svgr<'a>, ute: Ute, over: Svgr<'a>, zoom: ([f64; 2], f64), ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let gung = 2.5 * (TAU * 1.7 * t).sin() * fart;
+        let (katt, _, _) = self.katt3d(t, false, Some(ute), zoom);
+        self.bild_inre(gung, self.utsikt_med(t, s, fri, landskap, ctx), katt, over, zoom, ctx)
+    }
+    /// fönstret i fönstrets px → bild (för stoppen)
+    pub fn i_bild(p: [f64; 2]) -> [f64; 2] { let s = RUTA[2] / FW; [RUTA[0] + p[0] * s, RUTA[1] + p[1] * s] }
+
+    fn bild_inre<'a>(&self, gung: f64, utsikt: Svgr<'a>, katt: Svgr<'a>, over: Svgr<'a>, zoom: ([f64; 2], f64), ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let s = RUTA[2] / FW;
         let ut = format!("translate({} {:.1}) scale({s:.4})", RUTA[0], RUTA[1] + gung * 0.3);
         let inne = format!("translate(0 {gung:.2})");
@@ -1011,10 +1055,10 @@ impl Prov {
         // öppningen i buss-fonster-ny.png (1920 × 1080, grönt urklippt): x 129–1790, y 125–952
         let (fsx, fsy) = (w / 1661., h / 827.);
         let fonster = ctx.get_image("buss-fonster-ny.png").map(|im| fframes::svgr!(<image href={im.href()} x={x - 129. * fsx} y={y - 125. * fsy} width={1920. * fsx} height={1080. * fsy} preserveAspectRatio="none" />));
-        fframes::svgr!(<g>
+        let tva_d = fframes::svgr!(<g>
             <rect width="1920" height="1080" fill={BUSS} />
             <clipPath id="ruta"><rect x="0" y="0" width={FW} height={FH} rx={60. / s} /></clipPath>
-            <g transform={ut}><g clip-path="url(#ruta)">{self.utsikt(t, ctx)}</g></g>
+            <g transform={ut}><g clip-path="url(#ruta)">{utsikt}</g></g>
             <g transform={inne}>
                 // Flow-fönstret inifrån (Nano Banana 2.1, scene-63 v1, Sanna 21/12: "generate a new flow image from inside pov window"):
                 // korallröd vägg, list i ljust trä som hjulen med målat 3D-ljus, gul väggkant innanför; öppningen urklippt och sträckt över rutan
@@ -1037,9 +1081,13 @@ impl Prov {
                 </g>
                 // inget säte (Sanna 21/12: "remove the seat")
                 <mask id="inte-rutan" maskUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280"><rect x="-100" y="-100" width="2120" height="1280" fill="#FFFFFF" /><rect x={x} y={y} width={w} height={h} rx="60" fill="#000000" /></mask>
-                {katt}
+                {over}
             </g>
-        </g>)
+        </g>);
+        // 2D zoomas med en transform, nallen är redan renderad med den zoomade kameran
+        let (z, c) = (zoom.1, zoom.0);
+        let zt = format!("translate(960 540) scale({z:.4}) translate({:.2} {:.2})", -c[0], -c[1]);
+        fframes::svgr!(<g><g transform={zt}>{tva_d}</g><g transform={format!("translate(0 {:.2})", gung * z)}>{katt}</g></g>)
     }
 }
 

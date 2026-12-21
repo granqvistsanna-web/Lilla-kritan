@@ -1,0 +1,100 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/zebra-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "body",
+  "ben-2",
+  "ben-4",
+  "ora-1",
+  "ora-2",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/zebra-huvud.png",
+   "vridpunkt": [
+    319,
+    644
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/zebra-ora-1.png",
+   "vridpunkt": [
+    177,
+    369
+   ]
+  },
+  "ora-2": {
+   "fil": "cut/zebra-ora-2.png",
+   "vridpunkt": [
+    212,
+    362
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/zebra-ben-3.png",
+   "vridpunkt": [
+    365,
+    734
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/zebra-ben-4.png",
+   "vridpunkt": [
+    415,
+    757
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/zebra-ben-1.png",
+   "vridpunkt": [
+    733,
+    752
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/zebra-ben-2.png",
+   "vridpunkt": [
+    791,
+    737
+   ]
+  },
+  "svans": {
+   "fil": "cut/zebra-svans.png",
+   "vridpunkt": [
+    858,
+    576
+   ]
+  }
+ },
+ "oga": [
+  [
+   147,
+   488,
+   15
+  ]
+ ],
+ "mun": [
+  89,
+  622,
+  38
+ ],
+ "kinder": [
+  [
+   143,
+   560,
+   19
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "oga_hojd": 1.3
+}

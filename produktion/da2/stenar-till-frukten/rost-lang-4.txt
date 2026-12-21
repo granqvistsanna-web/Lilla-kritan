@@ -1,0 +1,28 @@
+m01-titta  [curious] Titta! Röda frukter.
+m02-hogt  [curious] Oj. Frukten sitter högt.
+m03-hoppar  [curious] Rosa dinosaurien hoppar … Nej. För högt.
+m04-skakar  [curious] Rosa dinosaurien skakar palmen.
+m05-trollslanda  [happy] Oj, en trollslända!
+m06-ingen-frukt  [curious] Men ingen frukt.
+m07-ritar  [curious] Kritan ritar något …
+m08-sten  [happy] En sten!
+m09-en  [happy] En.
+m10-inte-an  [curious] Rosa dinosaurien når inte frukten än.
+m11-storre  [happy] En större sten!
+m12-tva  [happy] Två.
+m13-nastan  [curious] Oj, nästan!
+m14-storst  [happy] Den är störst!
+m15-raknar  [happy] Nu räknar vi. En. Två. Tre!
+m16-nar  [happy] Nu når rosa dinosaurien!
+m17-mums  [happy] Mums!
+m18-tack  [warm] Tack, kritan!
+m19-gula  [curious] Titta! Där kommer gula dinosaurien.
+m20-vill-ocksa  [curious] Gula dinosaurien vill också ha frukt.
+m21-hoppar-upp  [curious] Hon hoppar upp …
+m22-ramlar  [curious] Hoppsan! Rosa dinosaurien ramlar ner.
+m23-gula-ater  [happy] Gula dinosaurien äter.
+m24-ledsen  [sad] Rosa dinosaurien blir ledsen.
+m25-forlat  [warm] Gula dinosaurien säger förlåt.
+m26-delar  [warm] Hon delar med sig.
+m27-mums-bada  [happy] Mums! Nu äter de båda.
+m28-hejda  [warm] Hej då, gula dinosaurien! Hej då, rosa dinosaurien!

@@ -1,0 +1,14 @@
+42-vad-mycket-vi-sett  [happy] Oj, vad mycket vi har sett!
+43-giraffen  [happy] Giraffen.
+44-lejonet  [happy] Lejonet.
+45-zebran  [happy] Zebran.
+46-elefanten  [happy] Elefanten.
+47-solen  [warm] Solen.
+48-tradet  [warm] Trädet.
+49-och-vattnet  [warm] Och vattnet.
+50-framme  [happy] Nu är bussen framme, vid trädet med platt topp!
+51-tack-bussen  [warm] Tack, bussen!
+52-vilken-fin-resa  [happy] Åh, vilken fin resa!
+53-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+54-hej-da-savannen  [happy] Hej då, savannen!
+55-hej-da-nallen  [happy] Och hej då, nallen! Vi ses!

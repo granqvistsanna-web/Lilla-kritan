@@ -1,0 +1,12 @@
+05-vem-ar-det  [curious] Oj! Vem är det där?
+06-en-giraff  [happy] En giraff!
+07-giraffen-ater-blad  [warm] Giraffen äter blad.
+08-nallen-stracker-pa-halsen  [laughs] Nallen sträcker på halsen!
+09-hej-da-giraffen  [happy] Hej då, giraffen!
+10-nu-aker-vi-2  [cheerful] Nu åker vi!
+11-vem-ar-det-2  [curious] Hm … vem är det där?
+12-ett-lejon  [happy] Ett lejon!
+13-lejonet-gaspar  [surprised] Oj! Lejonet gäspar.
+14-nallen-gaspar  [laughs] Nu gäspar nallen också!
+15-hej-da-lejonet  [happy] Hej då, lejonet!
+16-nu-aker-vi-3  [cheerful] Nu åker vi!

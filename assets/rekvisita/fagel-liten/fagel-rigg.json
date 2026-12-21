@@ -1,0 +1,99 @@
+{
+ "storlek": 1024,
+ "tva_ben": true,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/fagel-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "fot-1",
+  "ben-2",
+  "fot-2",
+  "body",
+  "hals"
+ ],
+ "ansikte_pa": "hals",
+ "delar": {
+  "hals": {
+   "fil": "cut/fagel-hals.png",
+   "vridpunkt": [
+    354,
+    482
+   ],
+   "foralder": "body",
+   "boj": {
+    "bas": [
+     354,
+     482
+    ],
+    "langd": 1
+   }
+  },
+  "svans": {
+   "fil": "cut/fagel-svans.png",
+   "vridpunkt": [
+    730,
+    584
+   ],
+   "foralder": "body"
+  },
+  "ben-1": {
+   "fil": "cut/fagel-ben-1.png",
+   "vridpunkt": [
+    459,
+    797
+   ],
+   "foralder": "body"
+  },
+  "fot-1": {
+   "fil": "cut/fagel-fot-1.png",
+   "vridpunkt": [
+    430,
+    901
+   ],
+   "foralder": "ben-1"
+  },
+  "ben-2": {
+   "fil": "cut/fagel-ben-2.png",
+   "vridpunkt": [
+    557,
+    796
+   ],
+   "foralder": "body"
+  },
+  "fot-2": {
+   "fil": "cut/fagel-fot-2.png",
+   "vridpunkt": [
+    529,
+    908
+   ],
+   "foralder": "ben-2"
+  }
+ },
+ "oga": [
+  [
+   302,
+   324,
+   16
+  ]
+ ],
+ "mun": [
+  0,
+  0,
+  0
+ ],
+ "kinder": [
+  [
+   353,
+   384,
+   26
+  ]
+ ],
+ "kind_farg": "#F7B2A6",
+ "frans": false
+}

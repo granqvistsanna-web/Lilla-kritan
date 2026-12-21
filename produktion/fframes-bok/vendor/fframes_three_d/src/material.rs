@@ -1,6 +1,7 @@
 use std::sync::Arc;
 
 use crate::{Rgb, Texture};
+use glam::{Quat, Vec3};
 
 /// The side of a triangle that the renderer draws.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -109,6 +110,26 @@ pub struct Material {
     pub ao_map: Option<Arc<Texture>>,
     /// Whether the scene fog applies. Default `true`.
     pub fog: bool,
+    /// Lilla Kritan (lapp 5): the crayon look of three.js `kritKropp` and `konturMaterial` (`&kritig`). Default `None`.
+    pub krita: Option<Krita>,
+}
+
+/// Lilla Kritan (lapp 5): the crayon shading of a figure (three.js `kritKropp` in `da2/stenar-till-frukten/index.html`),
+/// or the paper teeth of its contour (`konturMaterial`, `linje`). It reads the rest position and the rest normal of each
+/// vertex, so the strokes stay on the body when it moves. GPU only.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Krita {
+    /// The corner of the rest bounding box and 1 / its largest side: `vKrP = (position - min) * skala`.
+    pub min: Vec3,
+    pub skala: f32,
+    /// KRIT_SKUGGA, KRIT_LJUS, KRIT_VOLYM (0.7, 0.5, 1 in the film). 0, 0, 0 for a contour.
+    pub skugga: f32,
+    pub ljus: f32,
+    pub volym: f32,
+    /// The paper teeth of a contour (`kritlinje`, 0.3): a share of the pixels in cells of 1.5 px turns toward the paper.
+    pub linje: f32,
+    /// The rotation of the mesh in the world (three.js `normalMatrix` of the mesh: the rest normal turned by it).
+    pub rot: Quat,
 }
 
 impl Default for Material {
@@ -137,6 +158,7 @@ impl Default for Material {
             normal_scale: 1.0,
             ao_map: None,
             fog: true,
+            krita: None,
         }
     }
 }
