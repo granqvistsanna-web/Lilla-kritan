@@ -1,5 +1,5 @@
 {
- "at": 1797885190,
+ "at": 1797885192,
  "jobb": [
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
@@ -130,7 +130,8 @@
   {
    "text": "fagel_liten.py",
    "vad": "render",
-   "koad": 1797885189
+   "koad": 1797885189,
+   "start": 1797885189
   }
  ]
 }
