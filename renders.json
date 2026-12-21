@@ -1,5 +1,5 @@
 {
- "at": 1797880745,
+ "at": 1797880749,
  "jobb": [
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
@@ -7,14 +7,6 @@
    "koad": 1797880396,
    "start": 1797880396,
    "slut": 1797880443,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/trollslanda",
-   "vad": "render",
-   "koad": 1797880404,
-   "start": 1797880404,
-   "slut": 1797880406,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
    "koad": 1797880594,
-   "start": 1797880745
+   "start": 1797880745,
+   "slut": 1797880749,
+   "kod": 1
   },
   {
    "text": "produktion/da2/.krit-stills",
