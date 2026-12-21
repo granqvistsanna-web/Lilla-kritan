@@ -1,14 +1,6 @@
 {
- "at": 1797864380,
+ "at": 1797864387,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "förhandsvisning",
-   "koad": 1797857320,
-   "start": 1797857320,
-   "slut": 1797857551,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.krit-stills3",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/.brak-stills",
    "vad": "render",
    "koad": 1797864377,
-   "start": 1797864377
+   "start": 1797864377,
+   "slut": 1797864386,
+   "kod": 0
   }
  ]
 }
