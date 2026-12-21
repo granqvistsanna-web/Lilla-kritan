@@ -1,5 +1,5 @@
 {
- "at": 1797815950,
+ "at": 1797817199,
  "jobb": [
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
@@ -120,6 +120,11 @@
    "start": 1797815867,
    "slut": 1797815950,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797817198
   }
  ]
 }
