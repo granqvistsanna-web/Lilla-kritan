@@ -1,14 +1,6 @@
 {
- "at": 1797884842,
+ "at": 1797884849,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797883114,
-   "start": 1797883114,
-   "slut": 1797883142,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/.troll-stills",
    "vad": "förhandsvisning",
    "koad": 1797884832,
-   "start": 1797884832
+   "start": 1797884832,
+   "slut": 1797884848,
+   "kod": 0
   }
  ]
 }
