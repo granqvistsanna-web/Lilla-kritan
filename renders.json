@@ -1,5 +1,5 @@
 {
- "at": 1797894004,
+ "at": 1797894006,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797894003
+   "koad": 1797894003,
+   "start": 1797894003
   }
  ]
 }
