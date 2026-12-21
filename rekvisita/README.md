@@ -322,6 +322,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Kon (fyra ben, rund) | [ko-fyra.md](ko-fyra.md) | 075 |
 | Grisen (fyra ben, rund) | [gris-fyra.md](gris-fyra.md) | 075 |
 | Lejonet (fyra ben, mjuk rektangel) | [lejon-fyra.md](lejon-fyra.md) | Kritans resa |
+| Flodhästen (i profil, målade ben) | [flodhast-fyra.md](flodhast-fyra.md) | Kritans resa |
 | Lammet (fyra ben, trekvart) | [lamm-fyra.md](lamm-fyra.md) | 075 |
 | Åsnan (fyra ben, trekvart) | [asna-fyra.md](asna-fyra.md) | 076 |
 | Katten (fyra ben, från sidan) | [katt-fyra.md](katt-fyra.md) | 076 |

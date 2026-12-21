@@ -23,6 +23,9 @@ Savanndjur (lejonet 2026-12-21, rekvisita/lejon-fyra.md): kroppen en mjuk rektan
 "linje", "bak"} (kodben med tass) eller {"sort": "bild", "ordning", "spegla", "mork", "smal", "inne"} (målade ben från arket),
 "svans": {"sort": "ark", "plats", "vrid", "skala", "tjock"}, "hoger" (plats åt svansen), "kant" (vit kant i px),
 "oron_fram" (öronen i manen, utan skaft och vit kant), "skugga": [oskärpa, dx, dy, styrka] (ritas av riggtestet).
+Ansiktet (flodhästen 21/12): "malat": {"farg", "tjock", "naborrar": [[fx, fy, rx, ry]], "bryn": [[fx, fy, bredd, grader, båge]]}
+målas in i huvudbiten; "oga_hojd" (ögonens höjd/bredd, 1,12); "mun_stil": {"farg", "tjock", "djup", "lyft", "hak"} (djup och lyft
+i huvudets höjd, hak = liten båge i munnens högra ände i huvudets bredd) går till riggen och ritas av riggtestet.
 Skriver cut/<namn>-*.png, <namn>-rigg.json (samma form som docka_fyra.py + kodben.py läser i 075:s djurRigg,
 plus "kinder" och "kind_farg") och prov.jpg (vila, gå med lyfta diagonala benpar, äta med sänkt huvud).
 """
@@ -36,6 +39,8 @@ import tunn_kant
 
 mapp, namn = Path(sys.argv[1]), sys.argv[2]
 S = json.load(open(mapp / 'rund-spec.json'))
+if S.get('tva_ben'):   # fågel på två ben med hals (strutsen 21/12): djur_tva.py
+    import djur_tva; djur_tva.kor(mapp, namn, S); sys.exit()
 (mapp / 'cut').mkdir(exist_ok=True)
 rng = np.random.default_rng(7)
 hex_ = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
@@ -46,7 +51,7 @@ gra = (J.max(2).astype(int) - J.min(2) < 14) & (J.min(2) > S.get('skugga_fran', 
 fyll = ndimage.binary_fill_holes(ndimage.binary_closing((J.min(2) < 228) & ~gra, iterations=3))
 lab, n = ndimage.label(ndimage.binary_opening(fyll, iterations=2))
 MAL = S['ben'].get('sort') == 'bild'   # målade ben på arket (lejonet 21/12)
-NIO = MAL or S.get('svans', {}).get('sort') == 'ark'   # arket har nio bitar: kropp, huvud, två öron, fyra ben, svans
+NIO = (MAL or S.get('svans', {}).get('sort') == 'ark') and 'bitar' not in S   # arket har nio bitar: kropp, huvud, två öron, fyra ben, svans
 stl = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1)); ids = 1 + np.argsort(-stl)[:9 if NIO else 4]
 utsk = lambda i: (lambda r: (np.dstack([J[r], (lab[r] == i) * 255]).astype(np.uint8), r[1].start))(ndimage.find_objects(lab)[i - 1])
 bit = {'body': utsk(ids[0]), 'huvud': utsk(ids[1])}
@@ -55,6 +60,13 @@ if NIO:   # svansen = den bredaste av resten, benen = de fyra andra i ordning fr
     rest = sorted([utsk(i) for i in ids[2:-2]], key=lambda b: b[0].shape[0] / b[0].shape[1])
     bit['svans'] = rest[0]; malben = [b[0] for b in sorted(rest[1:], key=lambda b: b[1])]
 bit = {k: v[0] for k, v in bit.items()}; bit['ora-1'], bit['ora-2'] = oron[0][0], oron[1][0]
+if 'bitar' in S:   # bitarna efter ungefärlig plats på arket (elefanten 21/12: öronen är större än huvudet)
+    ids = 1 + np.argsort(-stl)[:len(S['bitar'])]; cm = ndimage.center_of_mass(np.ones_like(lab), lab, ids)
+    bit = {}
+    for k, (fx, fy) in S['bitar'].items():
+        j = min(range(len(ids)), key=lambda q: (cm[q][1] / J.shape[1] - fx) ** 2 + (cm[q][0] / J.shape[0] - fy) ** 2)
+        bit[k] = utsk(ids[j])[0]
+    if MAL: malben = [bit[k] for k in S['bitar'] if k.startswith('ben')]   # målade ben i bitar, i den ordning de står (för ben.ordning)
 
 # ---- mått: klotet D = 600 px i en arbetsruta, allt räknas därifrån och skalas in i 1024 med fötterna på y = 960
 D = 600.0; R = D / 2
@@ -63,8 +75,8 @@ hb = bit['huvud']; hs = S['huvud']['hojd'] * D / hb.shape[0]
 ben = S['ben']; BL, BB = ben.get('langd', 0.2) * R, ben.get('bredd', 0.19) * R
 hw, hh = hb.shape[1] * hs, hb.shape[0] * hs
 hcx, hcy = S['huvud']['plats'][0] * R, S['huvud']['plats'][1] * R       # huvudets mitt, klotets mitt = (0, 0)
-kw = kb.shape[1] * ks
-x0 = min(-kw / 2, hcx - hw / 2); x1 = max(kw / 2, R * S.get('hoger', 1.25)); y0 = min(-R, hcy - hh / 2) - 0.12 * D; y1 = R * (2 * KH - 1) + BL
+kw = kb.shape[1] * ks * S.get('kropp_bredd', 1)   # kropp_bredd: kroppen sträcks på längden (elefanten)
+x0 = min(-kw / 2, hcx - hw / 2, -R * S.get('vanster', 0)); x1 = max(kw / 2, R * S.get('hoger', 1.25)); y0 = min(-R, hcy - hh / 2) - 0.12 * D; y1 = R * (2 * KH - 1) + BL
 SKL = min(1.0, 900 / (y1 - y0), 960 / (x1 - x0))
 OX = 512 - SKL * (x0 + x1) / 2; OY = 960 - SKL * y1
 P = lambda x, y: (OX + SKL * x, OY + SKL * y)                              # arbetsruta → riggens 1024
@@ -98,7 +110,7 @@ def kant(a, n=None, utan=None):
 
 
 B = {}
-kropp = duk(kb, (ks * SKL, ks * SKL * KH), P(0, -R * (1 - KH)))
+kropp = duk(kb, (ks * SKL * S.get('kropp_bredd', 1), ks * SKL * KH), P(0, -R * (1 - KH)))
 if 'platser' in ben:   # ingen vit kant där benen går in under kroppen: där syns bara kroppens kritlinje
     utan = np.zeros((1024, 1024), bool)
     for f in ben['platser']:
@@ -107,10 +119,23 @@ if 'platser' in ben:   # ingen vit kant där benen går in under kroppen: där s
     B['body'] = kant(kropp, utan=utan)
 else:
     B['body'] = kant(kropp)
-B['huvud'] = kant(duk(hb, hs * SKL, P(hcx, hcy)))   # vit kant runt hela huvudet, även mot kroppen (Sanna 2026-12-07)
+B['huvud'] = kant(duk(hb, hs * SKL, P(hcx, hcy)), utan=tunn_kant.fyllning(B['body']) if S.get('ingen_kant_mot_kropp') else None)   # elefanten: bara kritlinjen mot kroppen   # vit kant runt hela huvudet, även mot kroppen (Sanna 2026-12-07)
+if 'malat' in S:   # näsborrar och ögonbryn målade i huvudbiten (flodhästen 21/12): följer huvudet utan egen kod i scenen
+    ml = S['malat']; tk = ml.get('tjock', 4.5); lag_ = Image.new('L', (4096, 4096)); d_ = ImageDraw.Draw(lag_)
+    for fx, fy, rx, ry in ml.get('naborrar', []):   # [fx, fy, rx, ry] i huvudets ruta, radierna som andel av huvudets bredd
+        x, y = hp(fx, fy); d_.ellipse([4 * (x - rx * HW), 4 * (y - ry * HW), 4 * (x + rx * HW), 4 * (y + ry * HW)], fill=255)
+    for fx, fy, bw, v, *bg in ml.get('bryn', []):   # [fx, fy, bredd, lutning i grader, (båge 0.18)]: kort båge uppåt
+        x, y = hp(fx, fy); bw *= HW; q = np.radians(v); bg = bg[0] if bg else 0.18
+        pts = [(x + bw / 2 * u * np.cos(q) + bg * bw * (1 - u * u) * np.sin(q), y + bw / 2 * u * np.sin(q) - bg * bw * (1 - u * u) * np.cos(q)) for u in np.linspace(-1, 1, 24)]
+        d_.line([(4 * a, 4 * b) for a, b in pts], fill=255, width=round(4 * tk), joint='curve')
+        for a, b in (pts[0], pts[-1]): d_.ellipse([4 * a - 2 * tk, 4 * b - 2 * tk, 4 * a + 2 * tk, 4 * b + 2 * tk], fill=255)
+    al_ = np.asarray(lag_.resize((1024, 1024), Image.LANCZOS)).astype(float) / 255 * ml.get('styrka', 0.9) * (B['huvud'][..., 3] > 128)
+    h_ = B['huvud'].astype(float); h_[..., :3] = h_[..., :3] * (1 - al_[..., None]) + hex_(ml.get('farg', '#6B5866'))[None, None] * al_[..., None]
+    B['huvud'] = h_.astype(np.uint8)
 rigg = {'huvud': {'fil': f'cut/{namn}-huvud.png', 'vridpunkt': [round(v) for v in hp(*S['nacke'])]}}
 for i, o in enumerate(S['oron'], 1):
     a = bit[f'ora-{i}']
+    if o.get('spegla'): a = a[:, ::-1].copy()   # örat speglat (lejonet i profil: öppningen framåt)
     if S.get('oron_fram'):   # örat ligger i manen (lejonet 21/12): skaftet klipps bort, vridpunkten i skålens nederkant
         b_ = (a[..., 3] > 128).sum(1); top = b_.argmax(); kap = top + np.argmax(b_[top:] < 0.55 * b_.max()); a = a[:kap].copy()
         h_, w_ = a.shape[:2]; yy, xx = np.mgrid[:h_, :w_]   # nederkanten rund och mjukt uttonad i manen, ingen rak kant
@@ -118,10 +143,19 @@ for i, o in enumerate(S['oron'], 1):
         a[..., 3] = (a[..., 3] * (1 - u * u * (3 - 2 * u))).astype(np.uint8)
     ys, xs = np.nonzero(a[..., 3])
     rot = (xs[ys > ys.max() - 6].mean(), ys.max() - (0.05 if S.get('oron_fram') else 0.12) * a.shape[0])   # rotänden: nedersta punkten, lite in
+    if 'rot' in o: rot = (o['rot'][0] * a.shape[1], o['rot'][1] * a.shape[0])   # fästet satt för hand (elefantens skaft sitter på sidan)
     p = [round(v) for v in hp(*o['plats'])]
     B[f'ora-{i}'] = duk(a, o.get('skala', 0.45) * HH / a.shape[0], p, o.get('vrid', 0), rot)
-    if not S.get('oron_fram'): B[f'ora-{i}'] = kant(B[f'ora-{i}'])   # örat i manen: ingen vit kant, bara kritlinjen, nederkanten tonas ut
+    if S.get('ora_over'):   # örat ovanpå huvudet (elefanten från sidan 21/12): ingen vit kant mot huvudet, bara mot kroppen
+        B[f'ora-{i}'] = kant(B[f'ora-{i}'], utan=tunn_kant.fyllning(B['huvud']))
+    elif not S.get('oron_fram'): B[f'ora-{i}'] = kant(B[f'ora-{i}'])   # örat i manen: ingen vit kant, bara kritlinjen, nederkanten tonas ut
     rigg[f'ora-{i}'] = {'fil': f'cut/{namn}-ora-{i}.png', 'vridpunkt': p}
+
+if 'snabel' in S:   # snabeln (elefanten 21/12): egen bit från arket, roten (överkantens mitt) i huvudets ruta, ligger framför huvudet
+    sn = S['snabel']; a = bit['snabel']; ys, xs = np.nonzero(a[..., 3] > 128)
+    p = [round(v) for v in hp(*sn['plats'])]
+    B['snabel'] = kant(duk(a, sn.get('skala', 0.6) * HH / a.shape[0], p, sn.get('vrid', 0), (xs[ys < ys.min() + 8].mean(), ys.min() + 0.08 * a.shape[0])))
+    rigg['snabel'] = {'fil': f'cut/{namn}-snabel.png', 'vridpunkt': p}
 
 # ---- ben och svans i kod (samma kritstil som kodben.py)
 SS = 3
@@ -152,19 +186,28 @@ for nr, f in (zip([3, 4, 1, 2], ben['platser']) if MAL else []):   # målade ben
     a = malben[ben['ordning'][nr - 1]]
     sp = ben.get('spegla'); sp = sp[nr - 1] if isinstance(sp, list) else sp   # per ben (lejonet: framben raka, bakben med lår)
     if sp: a = a[:, ::-1]
-    x = OX + SKL * f * R; fot = 960 - (14 if nr % 2 else 0); topp = nederst(x) - ben.get('inne', 0.35) * Rr
+    x = OX + SKL * f * R; fot = 960 - (14 if nr % 2 else 0); inn = ben.get('inne', 0.35); topp = nederst(x) - (inn[nr - 1] if isinstance(inn, list) else inn) * Rr   # inne per ben (lejonet i profil: lårets topp högt på kroppen)
     sk = (fot - topp) / a.shape[0]; mork = ben.get('mork', [1, 1, 1, 1])[nr - 1]
     a = a.copy(); a[..., :3] = (a[..., :3] * mork).astype(np.uint8)
     B[f'ben-{nr}'] = kant(duk(a, (sk * ben.get('smal', 1), sk), (x, (topp + fot) / 2)))
     rigg[f'ben-{nr}'] = {'fil': f'cut/{namn}-ben-{nr}.png', 'vridpunkt': [round(x), round(topp + 0.2 * (fot - topp))]}
+ben_fram = S.get('ben_fram')   # elefanten 21/12: närmre benen (2, 4) ligger framför kroppen
 KODBEN = {} if MAL else dict(zip([3, 4, 1, 2], ben['platser'])) if 'platser' in ben else {3: -0.50, 4: -0.28, 1: 0.24, 2: 0.46}
 for nr, f in KODBEN.items():   # udda = bortre (mörkare, lite högre), 1–2 bak, 3–4 fram
     x = KC[0] + f * Rr; nere = nederst(x) if 'platser' in ben else KC[1] - Rr * (1 - KH) + Rr * KH * np.sqrt(1 - f * f)   # kroppens underkant vid x
     fot = 960 - (14 if nr % 2 else 0); b = BB * SKL * (ben.get('bak', 1) if nr < 3 else 1); mork = 0.86 if nr % 2 else 1   # bak: bakbenen tjockare
     L, Hh = Image.new('L', (1024 * SS,) * 2), Image.new('L', (1024 * SS,) * 2)
-    ImageDraw.Draw(L).rounded_rectangle(s(x - b / 2, nere - 0.35 * Rr, x + b / 2, fot - b * 0.2), radius=b / 2 * SS, fill=255)
+    topp = nere - (ben.get('fram_topp', 0.6) if ben_fram and nr % 2 == 0 else 0.35) * Rr   # närmre ben framför kroppen: rund topp syns på kroppen
+    ImageDraw.Draw(L).rounded_rectangle(s(x - b / 2, topp, x + b / 2, fot - b * 0.2), radius=b / 2 * SS, fill=255)
     e = ImageDraw.Draw(Hh)
-    if ben.get('tass'):   # mjuk tass som pekar framåt (åt vänster) med två tålinjer (lejonet 21/12)
+    if ben.get('pelare'):   # tjock pelare med rund fot och tånaglar (elefanten 21/12)
+        ImageDraw.Draw(L).rounded_rectangle(s(x - b * 0.54, fot - b * 0.5, x + b * 0.54, fot), radius=b * 0.2 * SS, fill=255)
+        N_ = Image.new('L', (1024 * SS,) * 2); n_ = ImageDraw.Draw(N_)
+        for u in (-0.3, 0.0, 0.3):
+            nx = x + u * b - b * 0.04; n_.ellipse(s(nx - b * 0.12, fot - b * 0.2, nx + b * 0.12, fot + b * 0.06), fill=255)
+        N_ = Image.fromarray((np.asarray(N_) > 127) & (np.asarray(L) > 127)).convert('L').point(lambda v: v * 255)
+        lag = [(L, ben['farg'], mork), (N_, ben.get('nagel', '#F1E6CF'), 1)]
+    elif ben.get('tass'):   # mjuk tass som pekar framåt (åt vänster) med två tålinjer (lejonet 21/12)
         th = b * 0.6; ImageDraw.Draw(L).rounded_rectangle(s(x - b / 2 - b * 0.26, fot - th, x + b / 2 + 1, fot), radius=th / 2 * SS, fill=255)
         for u in (0.22, 0.48):
             tx = x - b / 2 - b * 0.26 + u * b * 1.1; e.line(s(tx, fot - th * 0.42, tx, fot - 2), fill=255, width=max(2, round(b * 0.05)) * SS)
@@ -223,11 +266,18 @@ elif sv:
     B['svans'] = kodbit(lag, 8 if sv['sort'] == 'tofs' else 5); rigg['svans'] = {'fil': f'cut/{namn}-svans.png', 'vridpunkt': [round(v) for v in rot]}
 
 for k, a in B.items(): Image.fromarray(a).save(mapp / 'cut' / f'{namn}-{k}.png', optimize=True)
-lager = ['svans'] * ('svans' in B) + ['ben-1', 'ben-3', 'ben-2', 'ben-4', 'body'] + (['huvud', 'ora-1', 'ora-2'] if S.get('oron_fram') else ['ora-1', 'ora-2', 'huvud'])
+lager = ['svans'] * ('svans' in B) + (['ben-1', 'ben-3', 'body', 'ben-2', 'ben-4'] if ben_fram else ['ben-1', 'ben-3', 'ben-2', 'ben-4', 'body']) + (['huvud', 'ora-1', 'ora-2'] if S.get('oron_fram') or S.get('ora_over') else ['ora-1', 'ora-2', 'huvud']) + ['snabel'] * ('snabel' in B)
+lager = [k for k in lager if k in B]   # ett enda öra (elefanten från sidan)
 pp = lambda L: [[*(round(v) for v in hp(fx, fy)), round(r * HW)] for fx, fy, r in L]
 R_ = {'storlek': 1024, **({'skugga': S['skugga']} if 'skugga' in S else {}), 'kropp': f'cut/{namn}-body.png', 'lager': lager, 'delar': rigg,
       'oga': pp(S['oga']), 'mun': pp([S['mun']])[0], 'kinder': pp(S.get('kinder', [])), 'kind_farg': S.get('kind_farg', '#E98A8A'),
-      **({'nos': pp([S['nos']])[0], 'nos_farg': S['nos_farg']} if 'nos' in S else {})}
+      **({'nos': pp([S['nos']])[0], 'nos_farg': S['nos_farg']} if 'nos' in S else {}),
+      **({'snabel_huvud': {'rot': [round(v) for v in hp(*S['snabel_huvud']['rot'])], 'riktning': S['snabel_huvud']['riktning'],
+                           'langd': round(S['snabel_huvud']['langd'] * HH)}} if 'snabel_huvud' in S else {}),
+      **({'ora_vift': S['ora_vift']} if 'ora_vift' in S else {}),
+      **({'oga_hojd': S['oga_hojd']} if 'oga_hojd' in S else {}),
+      **({'ansikte': S['ansikte']} if 'ansikte' in S else {}), **({'bryn': pp([S['bryn']])[0]} if 'bryn' in S else {}),   # profilansikte (lejonet i profil 21/12): verktyg/profil_ansikte.py   # flodhästen 21/12: högre ovala ögon
+      **({'mun_stil': {**S['mun_stil'], **{k: round(S['mun_stil'][k] * (HW if k == 'hak' else HH)) for k in ('djup', 'lyft', 'hak') if k in S['mun_stil']}}} if 'mun_stil' in S else {})}   # djup/lyft andel av huvudets höjd, hak av bredden → px   # snabeln sitter i huvudbiten och böjs där
 json.dump(R_, open(mapp / f'{namn}-rigg.json', 'w'), indent=1, ensure_ascii=False)
 
 
@@ -237,22 +287,34 @@ def ansikte(ut, st, hvp):
     def t(x, y):
         dx, dy = x - hvp[0], y - hvp[1]
         return hvp[0] + dx * np.cos(g) - dy * np.sin(g), hvp[1] + dx * np.sin(g) + dy * np.cos(g) + ned
+    if R_.get('ansikte') == 'profil':
+        import profil_ansikte; profil_ansikte.rita(ut, R_, t, mun=st.get('mun', 0)); return
     kf = hex_(R_['kind_farg']).astype(int)
     for x, y, r in R_['kinder']:
         x, y = t(x, y)
         for i in range(12, 0, -1): q = r * i / 12; d.ellipse([x - q, y - q * 0.8, x + q, y + q * 0.8], fill=(*kf, 22))
     for x, y, r in R_['oga']:
-        x, y = t(x, y); d.ellipse([x - r, y - r * 1.12, x + r, y + r * 1.12], fill=(43, 37, 35))
+        x, y = t(x, y); oh = R_.get('oga_hojd', 1.12); d.ellipse([x - r, y - r * oh, x + r, y + r * oh], fill=(43, 37, 35))
         d.ellipse([x - r * 0.67, y - r * 0.72, x - r * 0.03, y - r * 0.08], fill=(255, 255, 255, 215))
     if 'nos' in R_:   # nosen i kod (musen och igelkotten 078): egen del, kan vicka när djuret nosar
         x, y, r = R_['nos']; x, y = t(x + st.get('nos', 0), y - abs(st.get('nos', 0)) * 0.5); f = hex_(R_['nos_farg']).astype(int)
         d.ellipse([x - r, y - r * 0.8, x + r, y + r * 0.8], fill=tuple((f * 0.8).astype(int))); d.ellipse([x - r * 0.84, y - r * 0.64, x + r * 0.84, y + r * 0.64], fill=tuple(f))
         d.ellipse([x - r * 0.45, y - r * 0.5, x + r * 0.05, y - r * 0.15], fill=(255, 255, 255, 110))
     mx, my, w = R_['mun']; o = st.get('mun', 0)
-    a, b, c = t(mx - w / 2, my - 3), t(mx, my + 6 + o * 1.6), t(mx + w / 2, my - 3)
+    ms = R_.get('mun_stil', {}); mf = tuple(hex_(ms['farg']).astype(int)) if 'farg' in ms else (90, 46, 20); ly = ms.get('lyft', 0)   # mun_stil: flodhästen 21/12
+    a, b, c = t(mx - w / 2, my - 3 + ly / 2), t(mx, my + ms.get('djup', 6) + o * 1.6), t(mx + w / 2, my - 3 - ly / 2)
     kur = [((1 - u) ** 2 * a[0] + 2 * u * (1 - u) * b[0] + u * u * c[0], (1 - u) ** 2 * a[1] + 2 * u * (1 - u) * b[1] + u * u * c[1]) for u in np.linspace(0, 1, 20)]
-    if o: d.polygon(kur, fill=(90, 46, 20))
-    d.line(kur, fill=(90, 46, 20), width=5, joint='curve')
+    if o: d.polygon(kur, fill=mf)
+    d.line(kur, fill=mf, width=ms.get('tjock', 5), joint='curve')
+    if ms.get('hak'): hak(d, kur, ms['hak'], mf, ms.get('tjock', 5), g)
+
+
+def hak(d, kur, h, f, w, g=0):
+    """liten vågrät båge i munnens högra ände (flodhästen 21/12, som i förlagan), vriden med huvudet (g i radianer)."""
+    c = np.array(kur[-1]); ro = np.array([[np.cos(g), -np.sin(g)], [np.sin(g), np.cos(g)]])
+    pts = [tuple(c + ro @ np.array([u * h / 2, h * (0.05 * u - 0.24 * u * u)])) for u in np.linspace(-1, 1, 12)]
+    d.line(pts, fill=f, width=w, joint='curve')
+    for e in (pts[0], pts[-1]): d.ellipse([e[0] - w / 2, e[1] - w / 2, e[0] + w / 2, e[1] + w / 2], fill=f)
 
 
 def bygg(st):
@@ -261,7 +323,7 @@ def bygg(st):
         im = Image.fromarray(B[k])
         if k.startswith('ben') and st.get(k): im = im.transform(im.size, Image.AFFINE, (1, 0, 0, 0, 1, st[k]), resample=Image.BICUBIC)
         if k == 'svans' and st.get('svans'): im = im.rotate(st['svans'], center=tuple(rigg['svans']['vridpunkt']), resample=Image.BICUBIC)
-        if k.startswith('ora') or k == 'huvud':
+        if k.startswith('ora') or k in ('huvud', 'snabel'):
             if k.startswith('ora') and st.get(k): im = im.rotate(st[k], center=tuple(rigg[k]['vridpunkt']), resample=Image.BICUBIC)
             im = im.rotate(-st.get('huvud', 0), center=tuple(hvp), resample=Image.BICUBIC, translate=(0, st.get('ned', 0)))
         ut.alpha_composite(im)

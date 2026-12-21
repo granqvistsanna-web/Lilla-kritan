@@ -1,0 +1,107 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/flodhast-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "body",
+  "ben-2",
+  "ben-4",
+  "ora-1",
+  "ora-2",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/flodhast-huvud.png",
+   "vridpunkt": [
+    385,
+    791
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/flodhast-ora-1.png",
+   "vridpunkt": [
+    283,
+    545
+   ]
+  },
+  "ora-2": {
+   "fil": "cut/flodhast-ora-2.png",
+   "vridpunkt": [
+    402,
+    568
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/flodhast-ben-3.png",
+   "vridpunkt": [
+    425,
+    736
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/flodhast-ben-4.png",
+   "vridpunkt": [
+    508,
+    752
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/flodhast-ben-1.png",
+   "vridpunkt": [
+    713,
+    752
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/flodhast-ben-2.png",
+   "vridpunkt": [
+    796,
+    730
+   ]
+  },
+  "svans": {
+   "fil": "cut/flodhast-svans.png",
+   "vridpunkt": [
+    848,
+    605
+   ]
+  }
+ },
+ "oga": [
+  [
+   314,
+   618,
+   16
+  ]
+ ],
+ "mun": [
+  217,
+  787,
+  185
+ ],
+ "kinder": [
+  [
+   349,
+   695,
+   35
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "oga_hojd": 1.35,
+ "mun_stil": {
+  "farg": "#6B5866",
+  "tjock": 6,
+  "djup": 61,
+  "lyft": 81,
+  "hak": 35
+ }
+}
