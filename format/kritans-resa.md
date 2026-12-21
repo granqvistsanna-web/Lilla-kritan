@@ -1,23 +1,23 @@
 # Kritans resa (utkast, 21/12)
 
-En figur åker buss till ett nytt land eller en ny natur och tittar ut genom fönstret. Det som glider förbi är djur, växter och saker som hör till platsen, och varje sak får sitt ord. Bygger på 047 Katten åker buss (fönsterbilden bakifrån och kattens ansikte framifrån), men med figuren i 3D och resan på en karta.
+En figur åker i sin egen bil till ett nytt land eller en ny natur och tittar ut genom fönstret. Det som glider förbi är djur, växter och saker som hör till platsen, och varje sak får sitt ord. Bygger på 047 Katten åker buss (fönsterbilden), men med figuren i 3D, i en egen bil (Sanna 21/12: *"Yes, own car"*) och resan på en karta. Figuren visas aldrig framifrån på sätet: den sitter och tittar ut, och vi ser en del av ansiktet så att reaktionerna syns (Sanna 21/12).
 
 **Mål:** ordförråd och en första känsla för att världen ser olika ut. Inte fakta, inga flaggor, inga folk i dräkter (inga stereotyper): bara natur, djur, mat och ett eller två kända byggen.
 
 ## Titlar (förslag)
 
-- **Bussen till savannen**, **Bussen till Australien**, **Bussen till Frankrike**, **Bussen till djungeln**, **Bussen till isen** (Arktis), **Bussen till öknen**.
-- Serienamn: **Kritans resa** (som Kritans bok, Kritans musik). "Bussen till X" är sökbart och säger vad det är.
+- **Bilen till savannen**, **Bilen till Australien**, **Bilen till Frankrike**, **Bilen till djungeln**, **Bilen till isen** (Arktis), **Bilen till öknen** (arbetsnamn, titlarna bestäms senare).
+- Serienamn: **Kritans resa** (som Kritans bok, Kritans musik). "Bilen till X" är sökbart och säger vad det är.
 
 ## Form (ca 4–5 min)
 
 | Del | Tid | Vad |
 |---|---|---|
 | Intro | 1 s | logotyp, avsnittsnummer, titel |
-| 1. Påstigning | ca 20 s | figuren (3D) väntar vid hållplatsen, bussen kommer, *pschhh*, kliver på, blipp, sätter sig |
-| 2. Kartan | ca 10 s | zoom ut till en pappers­karta: kritan ritar en streckad linje från hemma till målet, ett litet bussklistermärke åker längs linjen, målet poppar (en sak som visar platsen, t.ex. en akacia) |
+| 1. Påstigning | ca 20 s | figuren (3D) går ut till sin egen röda bil hemma, sätter sig i baksätet, dörren stängs, tut |
+| 2. Kartan | ca 10 s | zoom ut till en pappers­karta: kritan ritar en streckad linje från hemma till målet, ett litet bilklistermärke åker längs linjen, målet poppar (en sak som visar platsen, t.ex. en akacia) |
 | 3. Resan | 3–3,5 min | 5–6 stopp. Varje stopp: landskapet glider, saktar in, en sak glider in i fönstret och stannar mitt i bild → Malin frågar (*"Vem är det där?"*), paus 2–3 s → namnet (*"En giraff!"*), klistermärket poppar, sakens ljud → klipp till figuren framifrån som reagerar (öron, ansikte, vinkar) |
-| 4. Framme | ca 20 s | bussen stannar, figuren kliver av, det sista djuret vinkar, hej då |
+| 4. Framme | ca 20 s | bilen stannar, figuren kliver ur, det sista djuret vinkar, hej då |
 | Prenumerera | | kortet |
 | Outro | | fast |
 
@@ -48,23 +48,23 @@ Regler: inga djurnamn, bara vad de är. Djur från sidan som ABC-djuren (vanliga
 ## Ljud och röst
 
 - Malin (v4, känslotaggar), pauser 0,6 s och reaktionsslag.
-- Bussljud ur `assets/ljud/effekter/buss/` (047), djurljud från Openverse först.
+- Motorljud ur `assets/ljud/effekter/buss/` (047, brum och broms fungerar för bilen), tut med `leksakstut`, djurljud från Openverse först.
 - **Ingen ny musik:** återanvänd en befintlig bädd (lågt).
 
 ## Avsteg från `format/regler.md`
 
-- Platserna: hållplatsen + bussen + kartan = 3. Kartan räknas som övergång (som kritsvepet), men säg det.
+- Platserna: hemma + bilen + kartan = 3. Kartan räknas som övergång (som kritsvepet), men säg det.
 - 3D-figur i 2D-värld är nytt; provet nedan avgör.
 
 ## Prov (innan något avsnitt)
 
-Ett kort prov, ca 30–40 s, **Bussen till savannen**, bara tre delar:
+Ett kort prov, ca 30–40 s, **Bilen till savannen** (förut Bussen till savannen), bara tre delar:
 
-1. **Figuren i bussen (bild B):** Meshy-katten (redan riggad, röd tröja) sitter på ett säte, tittar ut, öronen vrids mot fönstret, glad när något dyker upp. Prövar: sittposen med Mixamo-riggen och om 3D-katten passar mot en 2D-bakgrund.
+1. **Figuren i bilen (bild B):** Meshy-katten (redan riggad, utan tröja) sitter i baksätet, ses snett bakifrån och tittar ut, öronen vrids mot fönstret, glad när något dyker upp. Prövar: sittposen med Mixamo-riggen och om 3D-katten passar mot en 2D-bakgrund.
 2. **Fönstret (bild A):** savannremsa i 2–3 lager (himmel, långa kullar, akacior) som glider, en giraff glider in och stannar, klistermärket poppar, kattens huvud bakifrån i 3D nere i bild. Prövar: parallax, stopp­rytmen, huvudet bakifrån.
-3. **Kartan:** kritan ritar linjen, bussen åker längs den, akacian poppar. Prövar: övergången in i resan.
+3. **Kartan:** kritan ritar linjen, bilen åker längs den, akacian poppar. Prövar: övergången in i resan.
 
-Ingen röst i provet, bara bussljud och giraffens ljud; Malins repliker skrivs efter att Sanna sett bilden.
+Ingen röst i provet, bara motorljud och giraffens ljud; Malins repliker skrivs efter att Sanna sett bilden.
 
 **Vad Sanna tittar på:** smälter 3D-figuren ihop med krit­klistermärkena? Är fönsterbilden lugn nog? Läses kartan för en 2-åring? Sedan beslut om figuren (katten eller en ny, t.ex. tvättbjörnen i Meshy) och om resten av receptet.
 

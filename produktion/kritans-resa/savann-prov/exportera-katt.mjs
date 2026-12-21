@@ -1,5 +1,5 @@
 // Meshy-katten (produktion/meshy-prov/katt/index.html) till fframes: katten i vila med öron- och svansbenen (katt-ben.json),
-// den platta texturen med rosa öron och röd tröja inbakade, ansiktets punkter i huvudbenets rum och ledernas tecken.
+// den platta texturen med rosa öron inbakade, utan tröja (Sanna 21/12: "remove shirt from cat"), ansiktets punkter i huvudbenets rum och ledernas tecken.
 //   node produktion/kritans-resa/savann-prov/exportera-katt.mjs
 // Ut: fframes/data/katt.glb, fframes/data/katt.json
 import { createServer } from 'node:http';
@@ -17,7 +17,7 @@ const server = createServer(async (req, res) => {
 const b = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
 p.on('pageerror', e => console.error('sidfel:', e.message));
-await p.goto(`http://localhost:${server.address().port}/produktion/meshy-prov/katt/index.html?t=0&pastell=0`);
+await p.goto(`http://localhost:${server.address().port}/produktion/meshy-prov/katt/index.html?t=0&pastell=0&troja=0`);
 await p.waitForFunction(() => window.KATT && window.ANSIKTE, null, { timeout: 60000 });
 const { glb, json } = await p.evaluate(async () => {
   const THREE = await import('three');

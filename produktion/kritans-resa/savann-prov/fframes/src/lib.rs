@@ -1,4 +1,4 @@
-//! Kritans resa, prov: Bussen till savannen (format/kritans-resa.md, Sanna 21/12). Tre delar, ingen röst:
+//! Kritans resa, prov: Bilen till savannen (kattens egen bil, förut buss) (format/kritans-resa.md, Sanna 21/12). Tre delar, ingen röst:
 //! 1. kartan (0–9 s): kritan ritar vägen hemifrån till savannen, bussen åker längs den, akacian poppar, zoom in.
 //! 2. bild A, ut genom fönstret (9–21 s): savannen glider förbi, bussen stannar, giraffen står mitt i fönstret,
 //!    paus för gissningen, klistermärket poppar. Kattens huvud bakifrån i 3D nere i bild, öronen reagerar.
@@ -31,9 +31,21 @@ const PX_PER: f64 = 300.;               // mellanlagrets fart i px/s (fönstrets
 const FW: f64 = 1640.;
 const FH: f64 = 680.;
 const MARK: f64 = 520.;
+/// giraffen i fönstret (Sanna 21/12: "in bus window make it bugger"), fötterna nära fönstrets underkant
+const GIRAFF_SKALA: f64 = 1.08;
+/// bild A: kameran (x, y, z) och blickpunkten, från huvudet i vila; huvudet vrids SIDA grader mot kameran
+const KAM_A: [f32; 6] = [0.95, 0.04, -0.6, -0.15, 0.30, 0.55];
+const SIDA: f64 = 40.;
+/// bild B: kameran och blickpunkten (y från höften i vila)
+const KAM_B: [f32; 6] = [1.55, 0.42, -1.05, -0.45, 0.22, 0.45];
 
 // färger (format/regler: kraftigt färgfält + pappersvitt + ljus figur + små varma klickar)
 const VAGG: &str = "#3E8FA8";
+/// bilen: röd lack, dörrens insida och taket inne i bilen
+const BIL: &str = "#E0524A";
+const DORR: &str = "#D04A43";
+const DORR_LIST: &str = "#EE7A66";
+const TAK: &str = "#356F84";
 const VAGG_MORK: &str = "#327A91";
 const PAPPER: &str = "#F6EFE4";
 const KONTUR: u32 = 0x7d5a52;
@@ -253,18 +265,22 @@ fn giraff<'a>(nack: f64, blink: bool, ora: f64, svans: f64, glad: f64) -> Svgr<'
     </g>)
 }
 
-/// bussen på kartan (klistermärke), framåt åt höger
-fn buss_ikon<'a>(x: f64, y: f64, s: f64, gung: f64) -> Svgr<'a> {
+/// kattens egen bil på kartan (klistermärke), framåt åt höger (Sanna 21/12: egen bil i stället för buss)
+fn bil_ikon<'a>(x: f64, y: f64, s: f64, gung: f64) -> Svgr<'a> {
     let tr = format!("translate({x:.1} {:.1}) scale({s:.3})", y + gung);
     fframes::svgr!(<g transform={tr} stroke-linejoin="round">
         <g stroke="#FFFFFF" stroke-width="14" paint-order="stroke">
-            <rect x="-70" y="-62" width="140" height="62" rx="16" fill="#F5C242" />
+            <path d="M-66 -4 L-66 -30 Q-66 -38 -56 -40 L-34 -42 L-20 -66 Q-16 -72 -8 -72 L26 -72 Q34 -72 38 -66 L52 -42 L62 -38 Q70 -34 70 -24 L70 -4 Z" fill={BIL} />
         </g>
-        <rect x="-58" y="-52" width="30" height="24" rx="5" fill="#BFE6F5" /><rect x="-22" y="-52" width="30" height="24" rx="5" fill="#BFE6F5" /><rect x="14" y="-52" width="30" height="24" rx="5" fill="#BFE6F5" />
-        <rect x="50" y="-52" width="12" height="40" rx="4" fill="#BFE6F5" />
-        <rect x="-70" y="-20" width="140" height="7" fill="#E0524A" />
-        <circle cx="-38" cy="2" r="13" fill="#3B3340" stroke="#FFFFFF" stroke-width="5" /><circle cx="40" cy="2" r="13" fill="#3B3340" stroke="#FFFFFF" stroke-width="5" />
+        <path d="M-26 -44 L-14 -64 L4 -64 L4 -44 Z" fill="#BFE6F5" /><path d="M12 -44 L12 -64 L30 -64 L42 -44 Z" fill="#BFE6F5" />
+        <circle cx="62" cy="-26" r="5" fill="#FFE27A" />
+        <circle cx="-38" cy="2" r="14" fill="#3B3340" stroke="#FFFFFF" stroke-width="5" /><circle cx="40" cy="2" r="14" fill="#3B3340" stroke="#FFFFFF" stroke-width="5" />
     </g>)
+}
+
+/// bilens sidoruta i fönstrets px: rak underkant, sned bakre och främre stolpe
+fn bilruta() -> String {
+    format!("M0 {h} L{w} {h} L{w} {a:.0} L{b:.0} 0 L150 0 L0 {c:.0} Z", w = FW, h = FH, a = 0.40 * FH, b = FW - 330., c = 0.30 * FH)
 }
 
 /// huset hemma (klistermärke)
@@ -325,18 +341,21 @@ impl Prov {
             // bild A: huvudet följer det som glider förbi, öronen vrids efter det; vid stoppet spetsas öronen, vid poppet ett litet nick
             let folj = (1. - fonster(t, BROMS[1] - 0.6, GAS[0], 0.5)) * 9. * (TAU * t / 3.1).sin();
             let spets = fonster(t, BROMS[1] - 0.3, GAS[0] + 0.5, 0.5);
-            k.huvud(sc, -6. * spets - 8. * bump(t, POP + 0.1, 0.6), folj, 5. * bump(t, POP + 0.6, 1.6));
+            // huvudet lite vänt mot kameran (Sanna 21/12: "in window show part of cats face so you see reactions")
+            k.huvud(sc, -6. * spets - 8. * bump(t, POP + 0.1, 0.6), SIDA + folj, 5. * bump(t, POP + 0.6, 1.6));
+            min.forv = fonster(t, BROMS[1] - 0.2, POP, 0.3);
+            min.glad = fonster(t, POP + 0.1, GAS[0] - 0.5, 0.25);
             for i in 0..2 { k.oron(sc, i, -16. * spets, 0., folj * 1.4 + 10. * bump(t, POP + 0.1, 0.5) * if i == 0 { 1. } else { -1. }); }
             k.svans(sc, 0., 7., TAU * t / 2.4);
         } else {
-            // bild B: tittar bak mot fönstret (giraffen), vinkar, vänder sig till tittaren och blir glad
-            let bak = fonster(t, 21.4, 24.6, 0.7);
-            let tittar = 1. - bak;
-            k.huvud(sc, -14. * bak + 4. * bump(t, 25.4, 0.8), -52. * bak, -8. * bak + 6. * tittar * fonster(t, 25.2, 28.4, 0.4) * (TAU * t / 1.6).sin());
-            let vk = fonster(t, 22.2, 24.4, 0.4);
-            k.vinka(sc, 1, vk, t - 22.2);
-            for i in 0..2 { k.oron(sc, i, -14. * bak - 8. * fonster(t, 25.2, 28.6, 0.3), 0., 0.); }
-            let glad = fonster(t, 25.2, 28.8, 0.25);
+            // bild B (Sanna 21/12: "dont show cat sitting front facing on seat, sits and looks out window"): sitter vänd mot fönstret,
+            // ses snett bakifrån från sidan. Följer giraffen när den glider ut, vinkar hej då, blir glad
+            let folj = -26. * mjuk((t - 21.3) / 2.6);
+            k.huvud(sc, -8. + 4. * bump(t, 25.4, 0.8), SIDA - 6. + folj + 10. * mjuk((t - 24.6) / 0.8), 4. * fonster(t, 25.2, 28.4, 0.4) * (TAU * t / 1.6).sin());
+            let vk = fonster(t, 22.0, 24.4, 0.4);
+            k.vinka(sc, 1, vk, t - 22.0);
+            for i in 0..2 { k.oron(sc, i, -14. - 8. * fonster(t, 25.2, 28.6, 0.3), 0., 0.); }
+            let glad = fonster(t, 25.0, 28.8, 0.25);
             min.glad = glad;
             k.svans(sc, 12. * glad, 7. + 9. * glad, TAU * t / if glad > 0.5 { 0.9 } else { 2.4 });
         }
@@ -345,17 +364,18 @@ impl Prov {
 
     /// 3D-katten (färgen, ljusmasken) och ansiktet i 2D
     /// ger bilden och sätets överkant i bild (där kattens rumpa sitter)
-    fn katt3d<'a>(&self, t: f64, b: bool) -> (Svgr<'a>, f64) {
+    fn katt3d<'a>(&self, t: f64, b: bool) -> (Svgr<'a>, [f64; 2]) {
         let (mut f, mut m) = (self.farg.clone(), self.mask.clone());
         let min = self.posera(&mut f, t, b);
         self.posera(&mut m, t, b);
         let (huvud, hoft) = self.vila_pos;
         let (pos, mal, fov) = if b {
-            // halvnära framifrån (format/bildutsnitt.md), lite ovanifrån
-            (vec3(0.05, hoft.y + 0.30, 1.75), vec3(0., hoft.y + 0.16, 0.), 30.)
+            // halvnära snett bakifrån från sidan: katten nere till höger, fönstret framför den
+            (vec3(KAM_B[0], hoft.y + KAM_B[1], KAM_B[2]), vec3(KAM_B[3], hoft.y + KAM_B[4], KAM_B[5]), 30.)
         } else {
             // bakifrån: huvudet nere i bild, ca en fjärdedel av bredden, öronen mot fönstret
-            (huvud + vec3(-0.26, 0.05, -1.15), huvud + vec3(-0.26, 0.37, 0.), 34.)
+            // bakifrån snett från sidan: kinden, ett öga och nosen syns, så att man ser hur katten reagerar
+            (huvud + vec3(KAM_A[0], KAM_A[1], KAM_A[2]), huvud + vec3(KAM_A[3], KAM_A[4], KAM_A[5]), 34.)
         };
         let cam = Camera::perspective(fov).position(pos).look_at(mal).clip(0.05, 50.);
         self.katt.konturdjup(&mut f, pos);
@@ -366,7 +386,7 @@ impl Prov {
             <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
             <g style="mix-blend-mode:multiply"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#toon)" /></g>
             {ansikte}
-        </g>), cam.project(hoft + vec3(0., -0.07, 0.06), WIDTH as f32, HEIGHT as f32).map_or(900., |q| q.y as f64))
+        </g>), cam.project(hoft + vec3(0., -0.07, 0.06), WIDTH as f32, HEIGHT as f32).map_or([1300., 900.], |q| [q.x as f64, q.y as f64]))
     }
 
     /// ansiktet som i riggtestet (ansikte()), i 2D ovanpå: kinder, ögon med glans, nos och mun ("w")
@@ -410,11 +430,13 @@ impl Prov {
         if tona > 0.02 {
             let bred = (y.bredd() * 0.028).max(2.);
             let kk = 1. + 0.6 * min.glad; let b = 0.06 * kk;
+            let o = if min.forv > 0.5 { let r0 = 0.07 * ((min.forv - 0.5) * 4.).min(1.); y.ellips(0., -0.17, r0 * 0.85, r0) } else { String::new() };
             let mun: String = [-1., 1.].iter().map(|s| y.linje(&(0..12).map(|i| { let u = i as f64 / 11.; [s * 0.13 * u, -0.1 - b * (PI * u).sin() + 0.02 * u] }).collect::<Vec<_>>())).collect::<String>()
                 + &y.linje(&[[0., -0.045], [0., -0.1]]);
             ut.push(fframes::svgr!(<g opacity={tona}>
                 <path d={y.linje(&[[-0.075, 0.03], [0.075, 0.03], [0., -0.045]]) + "Z"} fill="#e98f97" stroke="#e98f97" stroke-width={(y.bredd() * 0.035).max(2.)} stroke-linejoin="round" />
-                <path d={mun} stroke="#7d4a4e" stroke-width={bred} stroke-linecap="round" fill="none" />
+                <path d={if min.forv > 0.5 { y.linje(&[[0., -0.045], [0., -0.09]]) } else { mun }} stroke="#7d4a4e" stroke-width={bred} stroke-linecap="round" fill="none" />
+                <path d={o} fill="#7d4a4e" />
             </g>));
         }
         fframes::svgr!(<g>{ut}</g>)
@@ -450,10 +472,10 @@ impl Prov {
             let nack = -2. + 2.5 * (TAU * t / 3.7).sin() - 8. * fonster(t, POP + 0.6, GAS[0] - 0.4, 0.6);
             let blink = [12.6, 16.8, 18.9].iter().any(|&b| t > b && t < b + 0.15);
             let ora = bump(t, 14.0, 0.4) + bump(t, POP + 0.3, 0.4) + bump(t, 17.9, 0.4);
-            let tr = format!("translate({gx:.1} {:.1}) scale({:.3})", MARK + 40., 0.82 * sk);
+            let tr = format!("translate({gx:.1} {:.1}) scale({:.3})", FH - 30., GIRAFF_SKALA * sk);
             Some(fframes::svgr!(<g transform={tr}>{giraff(nack, blink, ora, TAU * t / 1.3, kl((t - POP) / 0.3))}</g>))
         } else { None };
-        let glimten = if gx > -300. && gx < FW + 300. { kr::glimt(t, POP, [gx + 10., MARK - 220.], 230., 6, 40.) } else { Svgr::empty() };
+        let glimten = if gx > -300. && gx < FW + 300. { kr::glimt(t, POP, [gx + 10., FH - 30. - 330. * GIRAFF_SKALA], 300., 6, 44.) } else { Svgr::empty() };
         fframes::svgr!(<g>
             <rect width={FW} height={FH} fill="url(#himmel)" />
             <circle cx="1320" cy="140" r="64" fill="#FFE07A" />
@@ -506,7 +528,7 @@ impl Prov {
         // bussen längs vägen 4,2–7,0 s
         let u = mjuk((t - 4.2) / 2.8);
         let bp = self.karta_bana.punkt(self.karta_bana.l * u);
-        let buss = if t > 4.0 { buss_ikon(bp[0], bp[1] - 6., 0.75 * popp(t, 4.0), -4. * (TAU * 3. * t).sin().abs() * (u > 0. && u < 1.) as i32 as f64) } else { Svgr::empty() };
+        let buss = if t > 4.0 { bil_ikon(bp[0], bp[1] - 6., 0.75 * popp(t, 4.0), -4. * (TAU * 3. * t).sin().abs() * (u > 0. && u < 1.) as i32 as f64) } else { Svgr::empty() };
         // akacian poppar när bussen är framme
         let ap = popp(t, 7.0);
         let ak = if ap > 0. { akacia(AKACIA_KARTA[0], AKACIA_KARTA[1], 0.95 * ap) } else { Svgr::empty() };
@@ -539,14 +561,15 @@ impl Prov {
         let ut = format!("translate(140 {:.1})", 90. + gung * 0.3);
         let inne = format!("translate(0 {gung:.2})");
         fframes::svgr!(<g>
-            <rect width="1920" height="1080" fill={VAGG} />
-            <clipPath id="fonsterA"><rect x="0" y="0" width={FW} height={FH} rx="46" /></clipPath>
+            <rect width="1920" height="1080" fill={TAK} />
+            <clipPath id="fonsterA"><path d={bilruta()} /></clipPath>
             <g transform={ut}><g clip-path="url(#fonsterA)">{self.utsikt(t)}</g></g>
             <g transform={inne}>
-                <rect x="140" y="90" width={FW} height={FH} rx="46" fill="none" stroke={PAPPER} stroke-width="26" />
-                <rect x="100" y="40" width="1720" height="18" rx="9" fill="#F5C242" />
-                <rect x="0" y="820" width="1920" height="260" fill={VAGG_MORK} />
-                <rect x="0" y="812" width="1920" height="14" fill={PAPPER} opacity="0.9" />
+                <path transform="translate(140 90)" d={bilruta()} fill="none" stroke="#5A3E3A" stroke-width="18" stroke-linejoin="round" />
+                // dörren under rutan: listen, panelen och handtaget
+                <rect x="0" y="770" width="1920" height="310" fill={DORR} />
+                <rect x="0" y="770" width="1920" height="36" rx="18" fill={DORR_LIST} />
+                <rect x="1480" y="880" width="150" height="26" rx="13" fill="#F6EFE4" opacity="0.85" />
                 {katt}
             </g>
         </g>)
@@ -555,24 +578,22 @@ impl Prov {
     /// bild B: katten på sätet framifrån, fönstret bakom
     fn bild_b<'a>(&self, t: f64) -> Svgr<'a> {
         let gung = 2.5 * (TAU * 1.7 * t).sin() * fart(t);
-        let (katt, sy) = self.katt3d(t, true);
-        let s = 1400. / FW;
-        let ut = format!("translate(260 {:.1}) scale({s:.4})", 64. + gung * 0.3);
+        let (katt, [sx, sy]) = self.katt3d(t, true);
+        let s = 1480. / FW;
+        let ut = format!("translate(90 {:.1}) scale({s:.4})", 70. + gung * 0.3);
         let inne = format!("translate(0 {gung:.2})");
         fframes::svgr!(<g>
-            <rect width="1920" height="1080" fill={VAGG} />
-            <clipPath id="fonsterB"><rect x="0" y="0" width={FW} height={FH} rx="54" /></clipPath>
+            <rect width="1920" height="1080" fill={TAK} />
+            <clipPath id="fonsterB"><path d={bilruta()} /></clipPath>
             <g transform={ut}><g clip-path="url(#fonsterB)">{self.utsikt(t)}</g></g>
             <g transform={inne}>
-                <rect x="260" y="64" width="1400" height={FH * s} rx="46" fill="none" stroke={PAPPER} stroke-width="22" />
-                // sätet: ryggen bakom katten, dynan där rumpan sitter (sy), benen hänger fritt framför
-                <rect x="560" y={sy - 250.} width="800" height="250" rx="60" fill="#2C5D9E" />
-                <rect x="590" y={sy - 226.} width="740" height="40" rx="20" fill="#3F78BE" />
-                <rect x="0" y={sy + 150.} width="1920" height="300" fill={VAGG_MORK} />
-                <rect x="520" y={sy - 10.} width="880" height="90" rx="30" fill="#2C5D9E" />
-                <rect x="520" y={sy - 10.} width="880" height="18" rx="9" fill="#3F78BE" />
-                <rect x="600" y={sy + 80.} width="720" height="70" fill="#234C82" />
-                <ellipse cx="960" cy={sy} rx="170" ry="16" fill="#1E3F6E" opacity="0.35" />
+                <g transform={format!("translate(90 70) scale({s:.4})")}><path d={bilruta()} fill="none" stroke="#5A3E3A" stroke-width="20" stroke-linejoin="round" /></g>
+                <rect x="0" y={70. + FH * s} width="1920" height="400" fill={DORR} />
+                <rect x="0" y={70. + FH * s} width="1920" height="32" rx="16" fill={DORR_LIST} />
+                // sätet: dynan där rumpan sitter, sedd från sidan
+                <rect x={sx - 380.} y={sy - 12.} width="760" height="120" rx="34" fill="#7A4E3E" />
+                <rect x={sx - 380.} y={sy - 12.} width="760" height="22" rx="11" fill="#9A6A55" />
+                <ellipse cx={sx} cy={sy + 2.} rx="160" ry="14" fill="#4A2E25" opacity="0.35" />
                 {katt}
             </g>
         </g>)
@@ -593,6 +614,8 @@ impl Video for Prov {
             AudioTrack::new("glimt-1.m4a", Second(7.05)..Eof).volume(0.5),
             AudioTrack::new("buss-brum.m4a", Second(T_A as f32)..Second(SLUT as f32)).volume(0.4).fade_in(0.4).fade_out(1.0),
             AudioTrack::new("buss-broms.m4a", Second(12.3)..Eof).volume(0.7),
+            // bilen tutar när den kör hemifrån på kartan (minne leksakstut: inte tuta-tut)
+            AudioTrack::new("leksakstut-2.m4a", Second(4.3)..Eof).volume(0.5),
             AudioTrack::new("pop-2.m4a", Second(POP as f32)..Eof).volume(0.7),
             AudioTrack::new("glimt-1.m4a", Second(POP as f32 + 0.05)..Eof).volume(0.5),
         ])
