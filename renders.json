@@ -1,14 +1,6 @@
 {
- "at": 1797886426,
+ "at": 1797886427,
  "jobb": [
-  {
-   "text": "produktion/da2/.troll-stills",
-   "vad": "förhandsvisning",
-   "koad": 1797884832,
-   "start": 1797884832,
-   "slut": 1797884848,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.akt1-stills",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
    "vad": "render",
    "koad": 1797886424,
-   "start": 1797886424
+   "start": 1797886424,
+   "slut": 1797886427,
+   "kod": 0
   }
  ]
 }
