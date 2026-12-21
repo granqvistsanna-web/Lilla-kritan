@@ -19349,8 +19349,16 @@
     "besk": "Hon hoppar upp på sten 1 och sträcker sig, \"Inte än\""
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-18-ritar-sten-2-v1-1221-2056.mp4",
+      "duration": 7.8,
+      "rendered": "2026-12-21 20:56 (v1: prov 6 utan horisontdinor, fåglar och gnistor)",
+      "file": "produktion/da2/stenar-till-frukten/klipp/18-ritar-sten-2-v1.mp4"
+     }
+    ],
     "namn": "18-ritar-sten-2",
     "fran": 69.75,
     "till": 77.55,
