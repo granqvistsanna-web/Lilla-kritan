@@ -1,14 +1,6 @@
 {
- "at": 1797882377,
+ "at": 1797882397,
  "jobb": [
-  {
-   "text": "djur_rund_riggtest.py",
-   "vad": "render",
-   "koad": 1797881800,
-   "start": 1797881816,
-   "slut": 1797881973,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.troll-stills",
    "vad": "kort bit",
@@ -136,7 +128,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797882375,
-   "start": 1797882375
+   "start": 1797882375,
+   "slut": 1797882397,
+   "kod": 0
   }
  ]
 }
