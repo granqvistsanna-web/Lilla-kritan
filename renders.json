@@ -1,14 +1,6 @@
 {
- "at": 1797882012,
+ "at": 1797882024,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797881403,
-   "start": 1797881403,
-   "slut": 1797881445,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/.troll-stills",
    "vad": "kort bit",
    "koad": 1797881972,
-   "start": 1797881972
+   "start": 1797881972,
+   "slut": 1797882023,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
