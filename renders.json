@@ -1,5 +1,5 @@
 {
- "at": 1797896754,
+ "at": 1797896756,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -39,14 +39,6 @@
    "koad": 1797895583,
    "start": 1797895658,
    "slut": 1797895681,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/utsidan/film/intro-och-vagen-in.mp4",
-   "vad": "render",
-   "koad": 1797895592,
-   "start": 1797895592,
-   "slut": 1797895618,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/shorts/gissa/godnatt/pyjamas",
    "vad": "render",
    "koad": 1797896752,
-   "start": 1797896752
+   "start": 1797896752,
+   "slut": 1797896754,
+   "kod": 0
   }
  ]
 }
