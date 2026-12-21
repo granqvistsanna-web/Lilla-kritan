@@ -19365,8 +19365,16 @@
     "besk": "Kritan ritar en större sten, \"Två!\""
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-19-hopp-2-v1-1221-2057.mp4",
+      "duration": 5.5,
+      "rendered": "2026-12-21 20:57 (v1: prov 6 utan horisontdinor, fåglar och gnistor)",
+      "file": "produktion/da2/stenar-till-frukten/klipp/19-hopp-2-v1.mp4"
+     }
+    ],
     "namn": "19-hopp-2",
     "fran": 77.55,
     "till": 83.0,
