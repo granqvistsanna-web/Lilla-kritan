@@ -131,7 +131,7 @@ export async function skapaTrollslanda(THREE, GLTFLoader, opts = {}) {
     l.leder.forEach((led, k) => { const { m, opac } = vingMat(THREE, c, geo, { adror: o.name.endsWith('adror'), kritig }); led.opac.push(opac); led.n.add(new THREE.Mesh(geo, m)); });
   }
   // ögonlocken: ett blått skal strax utanför varje öga (i kroppens färg, med en mörk lockkant) som glider ner över ögat när den blinkar.
-  // Skalet är ogenomskinligt, så ögonvitan, pupillen och glansen bakom döljs. uLock 0 = öppet, 1 = stängt.
+  // Skalet täcker helt och ritas efter ögonen (skapas sist), så ögonvitan bakom döljs. uLock 0 = öppet, 1 = stängt.
   const lock = { value: 0 };
   if (ogonGeo && kroppFarg) {
     const g2 = ogonGeo.clone(), pos = g2.attributes.position, mitt = [[0, 0, 0, 0], [0, 0, 0, 0]];
@@ -142,7 +142,7 @@ export async function skapaTrollslanda(THREE, GLTFLoader, opts = {}) {
       pos.setXYZ(i, m[0] + 1.1 * (pos.getX(i) - m[0]), m[1] + 1.1 * (pos.getY(i) - m[1]), m[2] + 1.1 * (pos.getZ(i) - m[2])); yMin = Math.min(yMin, pos.getY(i)); yMax = Math.max(yMax, pos.getY(i)); }
     g2.computeBoundingBox();
     const lm = kritig ? kroppMat(THREE, kroppFarg, g2, { skugga: 0.5, ljus: 0.4, volym: 0.8 }) : new THREE.MeshBasicMaterial({ color: kroppFarg, fog: false });
-    lm.transparent = false; lm.side = THREE.DoubleSide; lm.customProgramCacheKey = unikNyckel;
+    lm.transparent = true; lm.depthWrite = true; lm.side = THREE.DoubleSide; lm.customProgramCacheKey = unikNyckel;   // genomskinligt pass som resten (scenens kort ritas där med renderOrder), men skriver djup
     const f0 = lm.onBeforeCompile;
     lm.onBeforeCompile = s => { f0?.(s); s.uniforms.uLock = lock;
       s.vertexShader = s.vertexShader.replace('void main() {', 'varying float vLkY;\nvoid main() {').replace('#include <project_vertex>', '#include <project_vertex>\n vLkY = position.y;');
