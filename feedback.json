@@ -25473,5 +25473,105 @@
   "at": 1797808119557,
   "render": "2026-12-19 11:55 (blåare himmel, lastbilen innanför kanten, traktorn retas bakom högen och hinken, tittut bakom klossarna, inget konstigt klipp före finalen)",
   "fixedAt": 1797808526171
+ },
+ "op1pccr6qhmxx7i9tp": {
+  "ep": "da2-stenar",
+  "time": "0:05",
+  "sec": 5,
+  "tags": [],
+  "note": "remove jumps open eyes on run",
+  "fixed": false,
+  "at": 1797853420861,
+  "render": "2026-12-21 12:37 (långsam åkning in medan Rosie sträcker sig)"
+ },
+ "3f75dosjehmxx7ii76": {
+  "ep": "da2-stenar",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "start intro music from start",
+  "fixed": false,
+  "at": 1797853431714,
+  "render": "2026-12-21 12:37 (långsam åkning in medan Rosie sträcker sig)"
+ },
+ "fe50mrgoo8mxx7j834": {
+  "ep": "da2-stenar",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "change title to Dinoland",
+  "fixed": false,
+  "at": 1797853465264,
+  "render": "2026-12-21 12:37 (långsam åkning in medan Rosie sträcker sig)"
+ },
+ "t7r4njixyamxx7jnrf": {
+  "ep": "da2-stenar",
+  "time": "0:00",
+  "sec": 0,
+  "tags": [],
+  "note": "title dinoland and a number like avsnitt 1",
+  "fixed": false,
+  "at": 1797853485579,
+  "render": "2026-12-21 12:37 (långsam åkning in medan Rosie sträcker sig)"
+ },
+ "lnzfoz6z44mxx7k3o6": {
+  "ep": "da2-stenar",
+  "time": "0:13",
+  "sec": 13,
+  "tags": [],
+  "note": "looks like rose fly when feet stand on no ground",
+  "fixed": false,
+  "at": 1797853506198,
+  "render": "2026-12-21 12:37 (långsam åkning in medan Rosie sträcker sig)"
+ },
+ "oe4oxi6vxumxx7kk1b": {
+  "ep": "da2-stenar",
+  "time": "0:14",
+  "sec": 14,
+  "tags": [],
+  "note": "add some yearning reaction so its clear rosie wants fruit",
+  "fixed": false,
+  "at": 1797853527407,
+  "render": "2026-12-21 12:37 (långsam åkning in medan Rosie sträcker sig)"
+ },
+ "cpq6h92o6gmxx7la7o": {
+  "ep": "da2-stenar",
+  "time": "0:25",
+  "sec": 25,
+  "tags": [],
+  "note": "polish animation, more anticipation or stand on two legs. closer to the fruit",
+  "fixed": false,
+  "at": 1797853561332,
+  "render": "2026-12-21 12:37 (långsam åkning in medan Rosie sträcker sig)"
+ },
+ "igy5sp9d8nmxx7lz29": {
+  "ep": "da2-stenar",
+  "time": "0:35",
+  "sec": 35,
+  "tags": [],
+  "note": "should show up a bit later and malin says after its seen",
+  "fixed": false,
+  "at": 1797853593537,
+  "render": "2026-12-21 12:37 (långsam åkning in medan Rosie sträcker sig)"
+ },
+ "4nbty7b10xmxx7morr": {
+  "ep": "da2-stenar",
+  "time": "0:39",
+  "sec": 39,
+  "tags": [],
+  "note": "have trollslända fly around tree some more to showcase it , consider how a troll slända would fly",
+  "fixed": false,
+  "at": 1797853626854,
+  "render": "2026-12-21 12:37 (långsam åkning in medan Rosie sträcker sig)"
+ },
+ "jiruc5ack6mxx7n2y1": {
+  "ep": "da2-stenar",
+  "time": "0:42",
+  "sec": 42,
+  "tags": [],
+  "note": "scenes where rosie just run dont add much to the story",
+  "fixed": false,
+  "at": 1797853645225,
+  "render": "2026-12-21 12:37 (långsam åkning in medan Rosie sträcker sig)"
  }
 }
