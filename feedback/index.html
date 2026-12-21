@@ -726,8 +726,8 @@ function shortsHtml(sh) {
     + (rest.length ? `<h2 class="sec">Shorts: övriga <span class="cnt">${rest.length}</span></h2><div class="panel"><div class="rows">${rows(rest)}</div></div>` : "");
 }
 function renderAlla() {
-  // Archived (old) videos only show under the Arkiv chip; julens, de engelska och de tyska shortsen finns under Julkalendern, Engelska och Tyska
-  const inF = (e, k) => k === "arkiv" ? statusOf(e.id) === "arkiv" && !isShort(e.id) : statusOf(e.id) !== "arkiv" && (k === "shorts" ? isShort(e.id) && !isEnShort(e.id) && !isDeShort(e.id) && !isJulShort(e.id) : !isShort(e.id) && (k === "alla" || typeOf(e.id) === k));
+  // Archived (old) videos, shorts too, only show under the Arkiv chip; julens, de engelska och de tyska shortsen finns under Julkalendern, Engelska och Tyska
+  const inF = (e, k) => k === "arkiv" ? statusOf(e.id) === "arkiv" : statusOf(e.id) !== "arkiv" && (k === "shorts" ? isShort(e.id) && !isEnShort(e.id) && !isDeShort(e.id) && !isJulShort(e.id) : !isShort(e.id) && (k === "alla" || typeOf(e.id) === k));
   put($("#fchips"), TYPES.map(([k, l]) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${k === filter}">${l} <span class="cnt">${ALL.filter(e => inF(e, k)).length}</span></button>`).join(""));
   const q = fold($("#q").value).trim();
   const list = ALL.filter(e => inF(e, filter) && (!q || fold(e.id + " " + e.name).includes(q))).sort(byType);
