@@ -10,8 +10,6 @@ media: releasen `forhandsvisningar-2` (den första, `forhandsvisningar`, blev fu
   python3 verktyg/feedback.py status STATUS EP [EP ...]   sätt status (plan/pagar/granska/klar/schemalagd/live/arkiv) på videodokument
   python3 verktyg/feedback.py bilder EP FIL [FIL ...] [--etikett "0:29" ...] [--namn N] [--rader]
                                                      stillbilder i stället för film (bakgrunder, luckor)
-  python3 verktyg/feedback.py klipplista EP scenmapp/klipp.json   klipplistan (format/klipp-for-klipp.md) till avsnittet, tagningar och status behålls
-  python3 verktyg/feedback.py klipp EP KLIPPNAMN FIL [--not "…"]  ny tagning (v1, v2 …) av ett klipp, 640 px som video; status granska
   python3 verktyg/feedback.py manus EP [--torr]      engelskt (055-en) eller tyskt (066-de, de/rost.txt) manus bredvid det svenska, eller ABC-b3-en (abc-en-fast + abc-b-recept-3/en/rost.txt)
 """
 import time, glob
@@ -73,8 +71,7 @@ def cmd_lista(a):
                    key=lambda x: (x[1]["ep"], x[1].get("sec", -1), x[1].get("at", 0)))
     for i, d in open_:
         tags = f" [{', '.join(d['tags'])}]" if d.get("tags") else ""
-        kl = f" <{d['klipp']} {d.get('version', '')}>" if d.get("klipp") else ""   # time/sec räknas i klippet
-        print(f"{d['ep']:<8} {d.get('time') or 'hela':>6}  {i}{kl}{tags} {d.get('note', '')}")
+        print(f"{d['ep']:<8} {d.get('time') or 'hela':>6}  {i}{tags} {d.get('note', '')}")
     print(f"{len(open_)} öppna", file=sys.stderr)
 
 
@@ -100,59 +97,12 @@ def cmd_lokal(a):
                         r["manusOk"] = m["manusOk"]
                         if m["manusOk"] is None:
                             r.pop("manusOk")
-                    klipp_status(r, m)
                     if r.get("rendered") == m.get("rendered") and not (r.get("status") in ("live", "schemalagd") and m.get("status") in ("klar", "granska")):
                         r.update(status=m.get("status"), approved=m.get("approved"))
                 elif not (name == "feedback" and r and r.get("fixed") and (r.get("fixedAt") or 1) > (m.get("fixedAt") or 0)):
                     d[k] = m
         mutate(name, fn, f"{name}: {len(diff)} från webbläsaren")
         print(f"{name}: {len(diff)} upplagda")
-
-
-def klipp_status(r, m):
-    """Klippens status från webbläsaren, samma regel som sidan: bara för ett klipp vars senaste tagning är densamma på GitHub."""
-    mine = {k["namn"]: k for k in m.get("klipp") or []}
-    for k in r.get("klipp") or []:
-        x = mine.get(k["namn"])
-        if x and len(x.get("tagningar") or []) == len(k.get("tagningar") or []) and x.get("status"):
-            k["status"] = x["status"]
-
-
-def cmd_klipplista(a):
-    lista = json.load(open(a.fil, encoding="utf-8"))["klipp"]
-
-    def fn(d):
-        v = d.setdefault(a.ep, {"name": a.ep, "status": "pagar"})
-        old = {k["namn"]: k for k in v.get("klipp") or []}
-        v["klipp"] = [{**old.get(k["namn"], {"status": "pagar", "tagningar": []}),
-                       **{x: k[x] for x in ("namn", "fran", "till", "besk") if x in k}} for k in lista]
-        gone = [n for n in old if n not in {k["namn"] for k in lista}]
-        if gone:
-            print("borttagna ur listan (tagningarna följer med bort):", *gone, file=sys.stderr)
-    mutate("videos", fn, f"videos {a.ep}: klipplista")
-    print(f"{a.ep}: {len(lista)} klipp")
-
-
-def cmd_klipp(a):
-    v = read("videos")[1].get(a.ep, {})
-    k = next((k for k in v.get("klipp") or [] if k["namn"] == a.namn), None)
-    if not k:
-        raise SystemExit(f"{a.ep} har inget klipp {a.namn}: kör klipplista först")
-    n = len(k.get("tagningar") or []) + 1
-    out = os.path.join(tempfile.mkdtemp(), f"{slug(a.ep)}-{a.namn}-v{n}-{datetime.datetime.now().strftime('%m%d-%H%M')}.mp4")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", a.fil, "-vf", "scale=640:-2", "-c:v", "libx264", "-crf", "30",
-                    "-preset", "veryfast", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", out], check=True)
-    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out],
-                               capture_output=True, text=True, check=True).stdout)
-    url = upload(out, os.path.basename(out))
-
-    def fn(d):
-        k = next(k for k in d[a.ep]["klipp"] if k["namn"] == a.namn)
-        k.setdefault("tagningar", []).append({"v": len(k["tagningar"]) + 1, "video": url, "duration": round(dur, 1),
-                                              "rendered": now(a.not_), "file": os.path.relpath(os.path.abspath(a.fil))})
-        k["status"] = "granska"
-    mutate("videos", fn, f"videos {a.ep}: {a.namn} v{n}")
-    print(f"{a.ep} {a.namn} v{n}: {url} ({dur:.1f} s)")
 
 
 def cmd_fixad(a):
@@ -287,9 +237,6 @@ x = s.add_parser("status"); x.add_argument("status", choices=["plan", "pagar", "
 x.add_argument("ep", nargs="+"); x.set_defaults(f=cmd_status)
 x.add_argument("--publicering", help='när den går ut, "2026-12-01 05:00"'); x.add_argument("--youtube", help="länken")
 x = s.add_parser("manus"); x.add_argument("ep"); x.add_argument("--torr", action="store_true"); x.set_defaults(f=cmd_manus)
-x = s.add_parser("klipplista"); x.add_argument("ep"); x.add_argument("fil"); x.set_defaults(f=cmd_klipplista)
-x = s.add_parser("klipp"); x.add_argument("ep"); x.add_argument("namn"); x.add_argument("fil")
-x.add_argument("--not", dest="not_", default=""); x.set_defaults(f=cmd_klipp)
 for name, f in (("video", cmd_video), ("bilder", cmd_bilder)):
     x = s.add_parser(name); x.add_argument("ep")
     x.add_argument("fil", nargs="+" if name == "bilder" else None)

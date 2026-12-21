@@ -234,24 +234,6 @@ a.rrow { cursor: pointer; } div.rrow:hover { background: none; }
 .hint { color: var(--ink-4); font-size: 12px; }
 kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 5px; padding: 0 5px; background: var(--thumb); box-shadow: var(--shadow-1); }
 
-/* Klipp för klipp (format/klipp-for-klipp.md): ett kort per klipp, spelaren till vänster, status och kommentarer till höger */
-.clips { display: grid; gap: var(--s-8); }
-.clip { background: var(--surface); border-radius: var(--r-card); padding: var(--s-6); display: grid; gap: var(--s-7); grid-template-columns: minmax(0, 1fr); scroll-margin-top: calc(var(--h-topbar) + var(--s-6)); }
-@media (min-width: 1000px) { .clip { grid-template-columns: minmax(0, 1fr) 380px; } }
-.clip.godkand { background: color-mix(in srgb, var(--ok) 7%, var(--surface)); }
-.kstage, .kside { display: grid; gap: var(--s-4); align-content: start; min-width: 0; }
-.kside { gap: var(--s-5); }
-.kplayers { display: grid; gap: var(--s-4); } .kplayers.two { grid-template-columns: 1fr 1fr; }
-@media (max-width: 640px) { .kplayers.two { grid-template-columns: 1fr; } }
-.kv { position: absolute; left: var(--s-4); top: var(--s-4); pointer-events: none; }
-.ktop { display: flex; gap: var(--s-4); align-items: baseline; } .ktop h3 { margin: 0; font: 500 18px var(--font-ui); color: var(--ink); }
-.kdesc { margin: 0; color: var(--ink-3); } .kmeta { font-size: 13px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
-.kseg, .ktakes { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; } .ktakes .hint { margin-right: var(--s-2); }
-.kseg .chip[aria-pressed="true"] .dot { box-shadow: 0 0 0 2px var(--on-ink); }
-.clip .comments { max-height: 34vh; padding-inline: 0; }
-.kprog { appearance: none; -webkit-appearance: none; width: 120px; height: 6px; border: 0; border-radius: var(--r-pill); background: var(--wash-2); overflow: hidden; }
-.kprog::-webkit-progress-bar { background: var(--wash-2); } .kprog::-webkit-progress-value { background: var(--ok); } .kprog::-moz-progress-bar { background: var(--ok); }
-
 .toast { position: fixed; z-index: 20; left: 50%; transform: translateX(-50%); bottom: calc(var(--s-8) + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--on-ink); padding: 0 var(--s-8); height: var(--h-button); display: flex; align-items: center; border-radius: var(--r-pill); font-size: 14px; font-weight: 500; box-shadow: var(--float); }
 @media (prefers-reduced-motion: no-preference) {
   .toast { animation: pop var(--t-open) var(--spring); }
@@ -340,16 +322,6 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
     <div class="vhead"><div><h1>Assets</h1><p class="lead" id="assetsLead"></p></div></div>
     <div class="filters" id="afilters"><span class="filters" id="achips" style="margin:0"></span><input class="search" type="search" id="aq" placeholder="Sök, t.ex. kanin eller snö" aria-label="Sök"></div>
     <div class="agrid" id="agrid"></div>
-  </section>
-
-  <section class="view" id="v-klipp" hidden>
-    <button class="back" type="button" id="kBack">← Tillbaka</button>
-    <div class="vhead">
-      <div style="min-width:0"><h1 id="kTitle"></h1><div class="meta" id="kMeta"></div></div>
-      <div class="acts"><a class="btn ghost" id="kFilm">Hela filmen</a><button class="btn ghost" type="button" id="kCopy">Kopiera feedback</button></div>
-    </div>
-    <div class="filters" id="kChips"></div>
-    <div class="clips" id="kList"></div>
   </section>
 
   <section class="view" id="v-video" hidden>
@@ -492,7 +464,6 @@ function route() {
   let next = location.hash.slice(1); try { next = decodeURIComponent(next); } catch (e) {}
   next = next === "shorts" ? "alla" : next || "granska";
   if (LISTS.includes(next) && $("#vid")) $("#vid").pause();
-  if (!next.startsWith("klipp:")) document.querySelectorAll("#v-klipp video").forEach(v => v.pause());
   if (LISTS.includes(next)) from = next;
   if (next !== view) { view = next; selected.clear(); noteTime = null; $("#note").value = ""; scrollTo(0, 0); }
   render();
@@ -509,7 +480,7 @@ function render() {
   const isList = LISTS.includes(view);
   const nf = fresh().length, nw = waiting().length, nt = openItems().filter(i => !isShort(i.ep)).length;
   const sh = shortsToReview();
-  $("#nGranska").textContent = nf + nw + sh.length + kEps().length || ""; $("#nGranska").className = "cnt" + (nf || sh.some(e => isNew(e.id)) ? " hot" : "");
+  $("#nGranska").textContent = nf + nw + sh.length || ""; $("#nGranska").className = "cnt" + (nf || sh.some(e => isNew(e.id)) ? " hot" : "");
   $("#nTodo").textContent = nt || "";
   $("#nPub").textContent = ready().length || "";
   $("#nJul").textContent = julDone() + "/24";
@@ -520,8 +491,7 @@ function render() {
   $("#tabmenuBtn").setAttribute("aria-current", String(inMenu));
   $("#tabmenuLbl").textContent = cur === "jul" ? "Julkalendern" : cur === "engelska" ? "Engelska" : cur === "tyska" ? "Tyska" : cur === "assets" ? "Assets" : "Mer";
   $("#nMenu").textContent = engWaiting() + shortsWaiting(isEnShort) + tyWaiting() || "";
-  const isK = view.startsWith("klipp:");
-  for (const v of [...LISTS, "klipp", "video"]) $("#v-" + v).hidden = v !== (isList ? view : isK ? "klipp" : "video");
+  for (const v of [...LISTS, "video"]) $("#v-" + v).hidden = v !== (isList ? view : "video");
   updated();
   if (view === "granska") renderGranska();
   else if (view === "todo") renderTodo();
@@ -532,7 +502,6 @@ function render() {
   else if (view === "tyska") renderTy();
   else if (view === "alla") renderAlla();
   else if (view === "assets") renderAssets();
-  else if (isK) renderKlipp();
   else renderVideo();
 }
 function updated() {
@@ -560,12 +529,10 @@ const SHORT_GROUPS = [["Shorts på svenska", id => !isEnShort(id) && !isDeShort(
 function renderGranska() {
   const f = fresh(), w = waiting(), sh = shortsToReview(), nya = f.length + sh.filter(e => isNew(e.id)).length;
   $("#granskaLead").textContent = !loaded ? "Laddar…" : `${f.length + w.length} filmer och ${sh.length} shorts väntar på dig. ${nya ? `${nya} är nya sedan du tittade senast.` : "Allt nytt har du sett."}`;
-  const ke = kEps();
-  if (loaded && ke.length) $("#granskaLead").textContent += ` Klipp att granska i ${ke.length} ${ke.length === 1 ? "avsnitt" : "avsnitt"}.`;
-  const groups = [["Nya filmer", f], ["Klipp att granska", ke], ...ORDER.map(t => [(f.length ? "Väntar också: " : "") + TYPES.find(x => x[0] === t)[1], w.filter(e => typeOf(e.id) === t)]),
+  const groups = [["Nya filmer", f], ...ORDER.map(t => [(f.length ? "Väntar också: " : "") + TYPES.find(x => x[0] === t)[1], w.filter(e => typeOf(e.id) === t)]),
     ...SHORT_GROUPS.map(([n, ok]) => [n, sh.filter(e => ok(e.id))])].filter(g => g[1].length);
   put($("#granskaBody"), (groups.length > 1 ? `<div class="filters">${groups.map(([n, eps], i) => `<button class="chip" type="button" data-jump="g-${i}">${n} <span class="cnt">${eps.length}</span></button>`).join("")}</div>` : "")
-    + groups.map(([n, eps], i) => `<h2 class="sec" id="g-${i}" style="scroll-margin-top:108px">${n} <span class="cnt${eps === f ? " hot" : ""}">${eps.length}</span></h2><div class="cards">${eps === ke ? eps.map(kcard).join("") : eps.map(e => `<div class="gcard">${card(e)}<button class="hide" type="button" data-hide="${esc(e.id)}" aria-label="Dölj ${esc(shortName(e.id))} från Att granska">Dölj</button></div>`).join("")}</div>`).join(""));
+    + groups.map(([n, eps], i) => `<h2 class="sec" id="g-${i}" style="scroll-margin-top:108px">${n} <span class="cnt${eps === f ? " hot" : ""}">${eps.length}</span></h2><div class="cards">${eps.map(e => `<div class="gcard">${card(e)}<button class="hide" type="button" data-hide="${esc(e.id)}" aria-label="Dölj ${esc(shortName(e.id))} från Att granska">Dölj</button></div>`).join("")}</div>`).join(""));
 }
 // Dölj: flyttar videon till Arkiv, så den lämnar Att granska. Tillbaka med statusväljaren i videon (Alla videor).
 $("#granskaBody").addEventListener("click", async e => { const b = e.target.closest("[data-hide]"); if (!b) return;
@@ -580,9 +547,8 @@ function itemRow(i, withDel) {
   const tags = (i.tags || []).map(t => `<span data-cat="${catOf(t)}">${esc(tagName(t))}</span>`).join("");
   return `<div class="item${i.fixed ? " fixed" : ""}">
     <input type="checkbox" class="check" data-fix="${esc(i.id)}" ${i.fixed ? "checked" : ""} aria-label="Markera som fixad">
-    ${i.klipp ? `<button type="button" class="t" data-go="klipp:${esc(i.ep)}:${esc(i.klipp)}">${i.time ? esc(i.time) : "hela"}</button>`
-      : `<button type="button" class="t" data-seek="${i.sec}" data-ep="${esc(i.ep)}" ${i.sec >= 0 ? "" : "disabled"}>${i.time ? esc(i.time) : "hela"}</button>`}
-    <div class="body">${tags || old || i.klipp ? `<div class="mini">${i.klipp ? `<span>${esc(i.klipp)} ${esc(i.version || "")}</span>` : ""}${tags}${i.klipp ? "" : old}</div>` : ""}${esc(i.note || "")}</div>
+    <button type="button" class="t" data-seek="${i.sec}" data-ep="${esc(i.ep)}" ${i.sec >= 0 ? "" : "disabled"}>${i.time ? esc(i.time) : "hela"}</button>
+    <div class="body">${tags || old ? `<div class="mini">${tags}${old}</div>` : ""}${esc(i.note || "")}</div>
     ${withDel ? `<button class="del" type="button" data-del="${esc(i.id)}" aria-label="Ta bort">×</button>` : ""}</div>`;
 }
 const bySec = (a, b) => (a.sec - b.sec) || ((a.at || 0) - (b.at || 0));
@@ -793,113 +759,6 @@ function renderAssets() {
 $("#afilters").addEventListener("click", e => { const b = e.target.closest("[data-afilter]"); if (b) { afilter = b.dataset.afilter; renderAssets(); } });
 $("#afilters").addEventListener("input", e => { if (e.target.id === "aq") renderAssets(); });
 
-/* ---------- klipp för klipp (format/klipp-for-klipp.md) ---------- */
-// videos[ep].klipp = [{ namn, fran, till, besk, status, tagningar: [{ v, video, duration, rendered }] }] (feedback.py klipplista / klipp).
-// Kommentarer: vanliga feedbackdokument med klipp och version; time/sec räknas i klippet.
-const KST = [["pagar", "Pågår"], ["granska", "Granska"], ["godkand", "Godkänd"]];
-const kDot = st => st === "godkand" ? "klar" : st;
-const clipsOf = id => V(id).klipp || [];
-const kOpen = id => clipsOf(id).filter(k => k.status === "granska" && (k.tagningar || []).length);
-const kEps = () => ALL.filter(e => kOpen(e.id).length);
-const kState = {};   // per klipp: a = tagningen som visas, b = den den jämförs med (null = ingen), t = kommentarens tid, last = spelaren man rörde senast
-const kS = n => kState[n] ??= { a: 0, b: null, n: -1, t: null, tags: new Set(), last: "a" };
-const fmtK = s => (Math.round(s * 10) / 10).toFixed(1).replace(".", ",") + " s";
-const fmtF = s => fmt(s) + (s % 1 ? "," + Math.round(s % 1 * 10) : "");
-let kFilter = "alla", kShown = "", kScrolled = "";
-function kcard(e) {
-  const ks = kOpen(e.id), t = ks[0].tagningar.at(-1), all = clipsOf(e.id);
-  return `<button class="vcard" type="button" data-go="klipp:${esc(e.id)}"><div class="thumb"><video muted playsinline preload="metadata" data-src="${esc(t.video)}#t=1"></video>
-    <div class="tl"><span class="pill ink">${ks.length} klipp att granska</span></div></div>
-    <div class="cmeta"><span class="num">${esc(e.id)}</span><span class="name">${esc(shortName(e.id))}</span>
-    <span class="when">${all.filter(k => k.status === "godkand").length} av ${all.length} klipp godkända</span></div></button>`;
-}
-function renderKlipp() {
-  const [, id, jump] = view.split(":"), list = clipsOf(id), n = st => list.filter(k => (k.status || "pagar") === st).length;
-  const back = hasMedia(id) ? id : from;
-  $("#kBack").textContent = "← " + (back === id ? titleOf(id) : { granska: "Att granska", todo: "Att göra" }[from] || "Tillbaka"); $("#kBack").dataset.to = back;
-  $("#kTitle").textContent = loaded ? "Klipp: " + titleOf(id) : "Laddar…";
-  $("#kMeta").innerHTML = list.length ? `<span><b>${list.length}</b> klipp</span><progress class="kprog" max="${list.length}" value="${n("godkand")}" aria-label="Godkända klipp"></progress><span><span class="dot klar"></span> ${n("godkand")} godkända</span><span><span class="dot granska"></span> ${n("granska")} att granska</span><span><span class="dot pagar"></span> ${n("pagar")} pågår</span>`
-    + (list.length && n("godkand") === list.length ? `<span class="pill ink">Alla godkända: dags att sätta ihop filmen</span>` : "") : "";
-  $("#kFilm").href = "#" + id; $("#kFilm").hidden = !hasMedia(id);
-  const label = { alla: "Alla", granska: "Att granska", pagar: "Pågår", godkand: "Godkända" };
-  put($("#kChips"), list.length ? ["alla", "granska", "pagar", "godkand"].map(k => `<button class="chip" type="button" data-kf="${k}" aria-pressed="${k === kFilter}">${label[k]} <span class="cnt">${k === "alla" ? list.length : n(k)}</span></button>`).join("") : "");
-  const key = id + "|" + list.map(k => k.namn).join() + "|" + loaded;
-  if (key !== kShown) { kShown = key;
-    $("#kList").innerHTML = list.length ? list.map(k => `<article class="clip" id="k-${esc(k.namn)}"><div class="kstage"></div><div class="kside"><div class="khead"></div><div class="comments kcom"></div>
-      <form class="composer kform" data-k="${esc(k.namn)}" autocomplete="off"><textarea class="knote" placeholder="Vad ska ändras i klippet? Klippet pausas och tiden sparas." aria-label="Kommentar till ${esc(k.namn)}"></textarea>
-        <div class="row">${TAGS.map(([t, l]) => `<button type="button" class="chip" data-cat="${t}" data-ktag="${t}" aria-pressed="false">${l}</button>`).join("")}</div>
-        <div class="foot"><button class="chip timechip ktime" type="button" title="Byt mellan tiden där klippet står och hela klippet">Hela klippet</button><button class="btn small" type="submit">Spara</button></div></form></div></article>`).join("")
-      : `<div class="empty">${loaded ? "Ingen klipplista än. Se format/klipp-for-klipp.md: feedback.py klipplista." : "Laddar…"}</div>`; }
-  list.forEach(k => renderClip(id, k));
-  if (jump && kScrolled !== view && list.length) { kScrolled = view; requestAnimationFrame(() => document.getElementById("k-" + jump)?.scrollIntoView({ block: "start" })); }
-}
-function renderClip(id, k) {
-  const el = document.getElementById("k-" + k.namn); if (!el) return;
-  const st = k.status || "pagar", tg = k.tagningar || [], s = kS(k.namn);
-  el.hidden = kFilter !== "alla" && kFilter !== st; el.classList.toggle("godkand", st === "godkand");
-  if (s.n !== tg.length) { s.n = tg.length; s.a = Math.max(0, tg.length - 1); if (s.b != null) s.b = tg.length > 1 ? tg.length - 2 : null; }   // en ny tagning visas direkt
-  const [nr, ...ord] = k.namn.split("-");
-  put(el.querySelector(".khead"), `<div class="ktop"><span class="num">${esc(nr)}</span><h3>${esc(ord.join(" ") || k.namn)}</h3></div>
-    ${k.besk ? `<p class="kdesc">${esc(k.besk)}</p>` : ""}<div class="kmeta">${fmtF(k.fran)}–${fmtF(k.till)} i filmen, ${fmtK(k.till - k.fran)}</div>
-    <div class="kseg" role="group" aria-label="Status">${KST.map(([x, l]) => `<button type="button" class="chip" data-kst="${x}" aria-pressed="${x === st}"><span class="dot ${kDot(x)}"></span>${l}</button>`).join("")}</div>
-    ${tg.length ? `<div class="ktakes"><span class="hint">Tagning</span>${tg.map((t, i) => `<button type="button" class="chip" data-ka="${i}" aria-pressed="${i === s.a}">v${t.v}</button>`).join("")}${tg.length > 1 ? `<button type="button" class="chip" data-kcmp aria-pressed="${s.b != null}">Jämför</button>` : ""}</div>` : ""}
-    ${s.b != null ? `<div class="ktakes"><span class="hint">bredvid</span>${tg.map((t, i) => i === s.a ? "" : `<button type="button" class="chip" data-kb="${i}" aria-pressed="${i === s.b}">v${t.v}</button>`).join("")}</div>` : ""}`);
-  const shown = s.b != null ? [s.a, s.b].sort((x, y) => x - y) : [s.a], skey = tg.length ? shown.map(i => tg[i].video).join("|") : "";
-  if (el._sk !== skey) { el._sk = skey; s.t = null;
-    el.querySelector(".kstage").innerHTML = tg.length ? `<div class="kplayers${shown.length > 1 ? " two" : ""}">${shown.map(i => `<div class="player"><video controls preload="metadata" playsinline data-ti="${i}" src="${esc(tg[i].video)}"></video><span class="pill kv">v${tg[i].v}</span></div>`).join("")}</div>
-      ${shown.length > 1 ? `<div><button class="btn ghost small" type="button" data-kboth>▶ Spela båda från början</button></div>` : ""}
-      <div class="hint">${shown.map(i => { const d = rDate(tg[i].rendered), nt = rNote(tg[i].rendered); return `v${tg[i].v}${d ? " renderad " + esc(when(d)) : ""}${nt ? ": " + esc(nt) : ""}`; }).join("<br>")}</div>`
-      : `<div class="player"><div class="none">Ingen tagning än.</div></div>`; }
-  const latest = tg.length ? "v" + tg.at(-1).v : "", mine = items.filter(i => i.ep === id && i.klipp === k.namn).sort(bySec);
-  put(el.querySelector(".kcom"), mine.map(i => `<div class="item${i.fixed ? " fixed" : ""}"><input type="checkbox" class="check" data-fix="${esc(i.id)}" ${i.fixed ? "checked" : ""} aria-label="Markera som fixad">
-    <button type="button" class="t" data-kseek="${i.sec}" data-kv="${esc(i.version || "")}" ${i.sec >= 0 ? "" : "disabled"}>${i.sec >= 0 ? fmtK(i.sec) : "hela"}</button>
-    <div class="body"><div class="mini"><span class="${i.version === latest ? "" : "old"}">${esc(i.version || "")}${i.version && i.version !== latest ? ", äldre tagning" : ""}</span>${(i.tags || []).map(t => `<span data-cat="${catOf(t)}">${esc(tagName(t))}</span>`).join("")}</div>${esc(i.note || "")}</div>
-    <button class="del" type="button" data-del="${esc(i.id)}" aria-label="Ta bort">×</button></div>`).join(""));
-  el.querySelectorAll("[data-ktag]").forEach(b => b.setAttribute("aria-pressed", s.tags.has(b.dataset.ktag)));
-  const tk = tg[s.a]; el.querySelector(".ktime").textContent = s.t == null ? (tg.length ? "Tiden tas när du skriver" : "Hela klippet") : s.t >= 0 ? `Vid ${fmtK(s.t)} i v${tk ? tk.v : "?"}  ×` : "Hela klippet";
-}
-const kClip = el => { const a = el.closest(".clip"), id = view.split(":")[1]; return a && { a, id, k: clipsOf(id).find(k => "k-" + k.namn === a.id) }; };
-const kVid = (a, s) => a.querySelector(`video[data-ti="${s.last === "b" && s.b != null ? s.b : s.a}"]`) || a.querySelector("video");
-$("#kList").addEventListener("play", e => { const c = kClip(e.target); if (c && c.k) kS(c.k.namn).last = +e.target.dataset.ti === kS(c.k.namn).b ? "b" : "a"; }, true);
-$("#kList").addEventListener("seeking", e => { const c = kClip(e.target); if (c && c.k) kS(c.k.namn).last = +e.target.dataset.ti === kS(c.k.namn).b ? "b" : "a"; }, true);
-$("#kList").addEventListener("input", e => { if (!e.target.classList.contains("knote")) return; const c = kClip(e.target), s = kS(c.k.namn);
-  if (!e.target.value.trim()) s.t = null;
-  else if (s.t == null) { const v = kVid(c.a, s); if (v) { v.pause(); s.t = v.currentTime > 0.15 ? Math.round(v.currentTime * 10) / 10 : -1; if (s.last === "b") s.a = s.b; } else s.t = -1; }
-  renderClip(c.id, c.k); });
-$("#kList").addEventListener("click", async e => {
-  const c = kClip(e.target); if (!c || !c.k) return; const s = kS(c.k.namn), tg = c.k.tagningar || [], b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.ka != null) { s.a = +b.dataset.ka; if (s.b === s.a) s.b = tg.findIndex((_, i) => i !== s.a); s.last = "a"; }
-  else if (b.dataset.kb != null) s.b = +b.dataset.kb;
-  else if (b.hasAttribute("data-kcmp")) s.b = s.b != null ? null : s.a > 0 ? s.a - 1 : 1;
-  else if (b.hasAttribute("data-kboth")) { const vs = [...c.a.querySelectorAll("video")]; const go = vs.some(v => v.paused); vs.forEach(v => { if (go) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }); b.textContent = go ? "❚❚ Pausa båda" : "▶ Spela båda från början"; return; }
-  else if (b.dataset.ktag) { const t = b.dataset.ktag; s.tags.has(t) ? s.tags.delete(t) : s.tags.add(t); }
-  else if (b.classList.contains("ktime")) { const v = kVid(c.a, s); s.t = s.t != null && s.t >= 0 ? -1 : v ? Math.round(v.currentTime * 10) / 10 : -1; }
-  else if (b.dataset.kseek != null) { const i = tg.findIndex(t => "v" + t.v === b.dataset.kv); if (i >= 0 && !(i === s.a || i === s.b)) { s.a = i; s.b = null; } renderClip(c.id, c.k);
-    const v = c.a.querySelector(`video[data-ti="${i >= 0 ? i : s.a}"]`) || c.a.querySelector("video"); if (v) { v.currentTime = Math.max(0, +b.dataset.kseek - 0.5); v.play().catch(() => {}); } return; }
-  else if (b.dataset.kst) { if (!db) { toast("Sidan laddar fortfarande, försök igen om en sekund"); return; } const x = b.dataset.kst, n = c.k.namn; b.disabled = true;
-    try { await db.doc("videos/" + c.id).edit(v => { const k = (v.klipp || []).find(k => k.namn === n); if (!k) throw new Error("klippet finns inte längre"); k.status = x; }, `videos ${c.id}: ${n} ${x}`);
-      toast(x === "godkand" ? "Godkänt: " + n : "Status ändrad"); } catch (err) { toast("Kunde inte ändra: " + (err.message || err)); }
-    return; }
-  else return;
-  renderClip(c.id, c.k);
-});
-$("#kList").addEventListener("submit", async e => {
-  e.preventDefault(); const f = e.target, c = kClip(f), s = kS(c.k.namn), tg = c.k.tagningar || [], note = f.querySelector(".knote").value.trim();
-  if (!note && !s.tags.size) { toast("Skriv något eller välj en tagg"); return; }
-  if (!db) { toast("Sidan laddar fortfarande, försök igen om en sekund"); return; }
-  const v = kVid(c.a, s), sec = s.t != null ? s.t : v && v.currentTime > 0.15 ? Math.round(v.currentTime * 10) / 10 : -1, tk = tg[s.last === "b" && s.b != null && s.t == null ? s.b : s.a];
-  const doc = { ep: c.id, klipp: c.k.namn, version: tk ? "v" + tk.v : "", time: sec >= 0 ? fmtK(sec) : "", sec, tags: [...s.tags], note, fixed: false, at: Date.now(), render: tk ? tk.rendered : "" };
-  f.querySelector("[type=submit]").disabled = true;
-  try { const saving = db.collection("feedback").add(doc);
-    if (!token) copy(claudeText(c.id), "Sparat och kopierat, klistra in hos Claude", [c.id]);
-    await saving; f.querySelector(".knote").value = ""; s.t = null; s.tags.clear(); if (token) toast("Sparat"); renderKlipp(); }
-  catch (err) { toast("Kunde inte spara: " + (err.message || err)); }
-  f.querySelector("[type=submit]").disabled = false;
-});
-$("#kChips").addEventListener("click", e => { const b = e.target.closest("[data-kf]"); if (b) { kFilter = b.dataset.kf; renderKlipp(); } });
-$("#kBack").addEventListener("click", () => go($("#kBack").dataset.to || from));
-$("#kCopy").addEventListener("click", () => { const id = view.split(":")[1]; copy(claudeText(id), "Feedbacken kopierad, klistra in hos Claude", [id]); });
-
 /* ---------- one video ---------- */
 const queueOf = () => { const q = [...new Set([...(document.querySelector(`#v-${from} .vcard, #v-${from} .vrow`) ? document.querySelectorAll(`#v-${from} .vcard[data-go], #v-${from} .vrow[data-go]`) : document.querySelectorAll(`#v-${from} [data-go]`))].map(b => b.dataset.go))].filter(x => ALL.find(e => e.id === x));
   return q.length ? q : [...fresh(), ...waiting()].map(e => e.id); };
@@ -914,7 +773,6 @@ function renderVideo() {
   const st = statusOf(id), d = rDate(v.rendered);
   $("#epMeta").innerHTML = `<span><span class="dot ${st}"></span> ${esc(statusText(id))}</span>` + (d ? `<span>Renderad <b>${esc(when(d))}</b>${rNote(v.rendered) ? " · " + esc(rNote(v.rendered)) : ""}</span>` : "")
     + (v.duration ? `<span>Längd <b>${fmt(v.duration)}</b></span>` : "") + (isNew(id) ? `<span class="pill ink">Ny rendering</span>` : "")
-    + (clipsOf(id).length ? `<a class="chip" href="#klipp:${esc(id)}">Klipp ${clipsOf(id).filter(k => k.status === "godkand").length}/${clipsOf(id).length} godkända →</a>` : "")
     + (V(id + "-bg").stills ? `<a class="chip" href="#${esc(id)}-bg">${picked(id + "-bg") ? "Bakgrund: " + esc(picked(id + "-bg").pick) : "Välj bakgrund"} →</a>` : "");
   $("#statusPick").innerHTML = STATUSES.map(([k, l]) => `<option value="${k}"${k === st ? " selected" : ""}>${l}</option>`).join("");
   $("#statusPick").disabled = !db;
@@ -948,7 +806,7 @@ function renderVideo() {
       <div class="bar"><b>${esc(s.label)}</b>${on ? `<span class="pill ink">Vald</span><button class="btn ghost small" type="button" data-pick="${esc(s.label)}">Spara kommentar</button>` : `<button class="btn small" type="button" data-pick="${esc(s.label)}">Välj den här</button>`}</div>
       <textarea data-pick-note="${esc(s.label)}" rows="1" placeholder="Kommentar (valfritt), t.ex. varmare golv" aria-label="Kommentar till ${esc(s.label)}">${on ? esc(ch.comment || "") : ""}</textarea></div>`; }).join("")}</div>`
     : (v.stills || []).length ? `<div class="stills">${v.stills.map(s => `<figure><a href="${esc(s.src)}" target="_blank" rel="noopener"><img src="${esc(s.src)}" alt="" loading="lazy"></a><figcaption>${esc(s.label || "")}</figcaption></figure>`).join("")}</div>` : "");
-  const mine = items.filter(i => i.ep === id && !i.klipp).sort(bySec), open = mine.filter(i => !i.fixed).length;
+  const mine = items.filter(i => i.ep === id).sort(bySec), open = mine.filter(i => !i.fixed).length;
   $("#countLbl").textContent = mine.length ? `Kommentarer · ${open} öppna` : "Kommentarer";
   put($("#comments"), mine.length ? mine.map(i => itemRow(i, true)).join("") : `<div class="empty" style="padding:var(--s-6) 0">Inget sagt om den här än.</div>`);
   if (!$("#tagRow").children.length) $("#tagRow").innerHTML = TAGS.map(([k, l]) => `<button type="button" class="chip" data-cat="${k}" data-tag="${k}" aria-pressed="false">${l}</button>`).join("");
@@ -957,7 +815,7 @@ function renderVideo() {
 }
 function renderMarks() {
   const vid = $("#vid"), dur = (vid && vid.duration) || V(view).duration;
-  const mine = items.filter(i => i.ep === view && i.sec >= 0 && !i.klipp);
+  const mine = items.filter(i => i.ep === view && i.sec >= 0);
   $("#marks").hidden = !vid || !dur;
   if (!vid || !dur) return;
   put($("#marks"), mine.map(i => `<button type="button" class="mark${i.fixed ? " fixed" : ""}" data-seek="${i.sec}" style="left:${Math.min(100, i.sec / dur * 100)}%" title="${esc((i.time || "") + " " + (i.note || ""))}"></button>`).join(""));
@@ -998,8 +856,7 @@ $("#form").addEventListener("submit", async e => {
 });
 document.addEventListener("keydown", e => {
   if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && !LISTS.includes(view)) { e.preventDefault(); const pn = e.target.dataset && e.target.dataset.pickNote;
-    const kf = e.target.closest && e.target.closest(".kform");
-    if (kf) kf.requestSubmit(); else if (pn != null) [...document.querySelectorAll("[data-pick]")].find(b => b.dataset.pick === pn)?.click(); else $("#form").requestSubmit(); }
+    if (pn != null) [...document.querySelectorAll("[data-pick]")].find(b => b.dataset.pick === pn)?.click(); else $("#form").requestSubmit(); }
   if (e.key === "/" && view === "alla" && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { e.preventDefault(); $("#q").focus(); }
 });
 // Pick a background: one saved choice per door; picking again changes it
@@ -1052,7 +909,7 @@ $("#statusPick").addEventListener("change", async e => {
   try { await db.doc("videos/" + view).set({ ...V(view), status: e.target.value, approved: e.target.value === "klar" ? V(view).approved || Date.now() : V(view).approved }); toast("Status ändrad"); } catch (err) { toast("Kunde inte ändra status"); e.target.value = statusOf(view); }
 });
 const claudeText = id => { const open = items.filter(i => i.ep === id && !i.fixed).sort(bySec), v = V(id);
-  return `Feedback ${id} ${nameOf(id)}${v.rendered ? " (renderad " + v.rendered + ")" : ""}\n` + (open.length ? open.map(i => `- ${i.klipp ? `[klipp ${i.klipp} ${i.version || ""}] ` : ""}${i.time || "hela"}${(i.tags || []).length ? " [" + i.tags.map(tagName).join(", ") + "]" : ""}${i.note ? " " + i.note : ""}`).join("\n") : "- (ingen öppen feedback)"); };
+  return `Feedback ${id} ${nameOf(id)}${v.rendered ? " (renderad " + v.rendered + ")" : ""}\n` + (open.length ? open.map(i => `- ${i.time || "hela"}${(i.tags || []).length ? " [" + i.tags.map(tagName).join(", ") + "]" : ""}${i.note ? " " + i.note : ""}`).join("\n") : "- (ingen öppen feedback)"); };
 // Without a key the copy also carries this browser's saved changes as data, so Claude can put them on GitHub (feedback.py lokal)
 // exactly as they are; the next load then sees them there unchanged and drops the browser copy. eps: only these videos, or all.
 const lokalBlock = eps => { if (token) return ""; const l = readLocal(), hit = (k, v) => !eps || eps.includes(k) || (v && eps.includes(v.ep)),
@@ -1110,7 +967,6 @@ const makeWriter = mutate => ({
   doc: p => { const [c, id] = p.split("/"); return {
     update: f => mutate(c, d => { if (!d[id]) throw new Error("finns inte längre"); Object.assign(d[id], f); }, `${c} ${id}: ${JSON.stringify(f)}`),
     set: v => mutate(c, d => { d[id] = v; }, `${c} ${id}: ${v.status || "ändrad"}`),
-    edit: (g, msg) => mutate(c, d => { if (!d[id]) throw new Error("finns inte längre"); g(d[id]); }, msg || `${c} ${id}: ändrad`),
     delete: () => mutate(c, d => { delete d[id]; }, `${c} ${id}: borttagen`) }; }
 });
 // A key that can't save (wrong rights, expired) is dropped, and the change is saved in the browser instead
@@ -1124,10 +980,7 @@ const readLocal = () => { try { return JSON.parse(localStorage.getItem(LOCAL)) |
 // A browser copy of a video is a whole old document: take only its status, and only while it is about the render on GitHub.
 // Never undo Live with a Godkänd or Att granska from before it went up.
 // manusOk (manusgodkännandet) följer med så länge manuset är samma som på GitHub
-const pickVideo = (r, m) => { const x = pickKlipp(r, m, pickVideo0(r, m)); return r && r.manusAt === m.manusAt && "manusOk" in m ? { ...x, manusOk: m.manusOk } : x; };
-// klippens status från webbläsaren, bara för ett klipp vars senaste tagning är densamma på GitHub (som feedback.py lokal)
-const pickKlipp = (r, m, x) => !r || !r.klipp || !m.klipp ? x : { ...x, klipp: r.klipp.map(k => { const y = m.klipp.find(z => z.namn === k.namn);
-  return y && y.status && (y.tagningar || []).length === (k.tagningar || []).length ? { ...k, status: y.status } : k; }) };
+const pickVideo = (r, m) => { const x = pickVideo0(r, m); return r && r.manusAt === m.manusAt && "manusOk" in m ? { ...x, manusOk: m.manusOk } : x; };
 const pickVideo0 = (r, m) => !r ? m : r.rendered !== m.rendered || (["live", "schemalagd"].includes(r.status) && ["klar", "granska"].includes(m.status)) ? r : { ...r, status: m.status, approved: m.approved };
 const merge = (r, l = {}, vid = false) => { const d = { ...r }; for (const k in l) l[k] === null ? delete d[k] : d[k] = vid ? pickVideo(r[k], l[k]) : l[k]; return d; };
 const localMutate = async (name, fn) => {
