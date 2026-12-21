@@ -1,14 +1,6 @@
 {
- "at": 1797882594,
+ "at": 1797882596,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797882324,
-   "start": 1797882339,
-   "slut": 1797882369,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.troll-stills",
    "vad": "kort bit",
@@ -125,12 +117,15 @@
    "text": "produktion/da2/.troll-stills",
    "vad": "förhandsvisning",
    "koad": 1797882584,
-   "start": 1797882584
+   "start": 1797882584,
+   "slut": 1797882594,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797882594
+   "koad": 1797882594,
+   "start": 1797882594
   }
  ]
 }
