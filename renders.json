@@ -1,14 +1,6 @@
 {
- "at": 1797868776,
+ "at": 1797868806,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797866861,
-   "start": 1797866861,
-   "slut": 1797866874,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/da2/.brak-stills",
    "vad": "render",
    "koad": 1797868594,
-   "start": 1797868624
+   "start": 1797868624,
+   "slut": 1797868806,
+   "kod": 1
   },
   {
    "text": "djur_rund_riggtest.py",
