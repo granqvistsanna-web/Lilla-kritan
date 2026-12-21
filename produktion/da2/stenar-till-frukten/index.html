@@ -681,6 +681,13 @@ if (FLOW) {
   if (M.klase && P.utan_klase) { const K = M.klase, bredM = K.w * mPerPx * P.klase_bred / K.bred;
     window.KLASE_KORT = await kort(K.hel, K.w, K.h, K.ank[0] / K.w, K.ank[1] / K.h, bredM, KL.clone(), 1.6);
     window.KLASE_TEX = [KLASE_KORT.material.map, await tl.loadAsync(BILDER + K.utan)]; KLASE_TEX[1].colorSpace = THREE.SRGBColorSpace;
+    // fruktens glans (klipp 8, Sanna 21/12: "work a bit on the shine", "fruit shine"): ett mjukt, varmt glansstreck som sveper snett över bären
+    // (uppe till vänster → nere till höger), bara där klasen syns (bildens alfa); förut blev hela kortet ljusare och blekt
+    window.KLASE_SVEP = { value: -1 }; window.KLASE_SVEP_S = { value: 0 };
+    KLASE_KORT.material.onBeforeCompile = sh => { sh.uniforms.uSvep = KLASE_SVEP; sh.uniforms.uSvepS = KLASE_SVEP_S;
+      sh.fragmentShader = 'uniform float uSvep; uniform float uSvepS;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+        { float d = (vMapUv.x + (1.0 - vMapUv.y)) * 0.5 - uSvep, band = exp(-d * d / 0.0018) + 0.12 * exp(-d * d / 0.012);
+          diffuseColor.rgb += vec3(1.0, 0.93, 0.82) * band * uSvepS * diffuseColor.a * (0.35 + 0.65 * dot(diffuseColor.rgb, vec3(0.3, 0.5, 0.2))); }`); };
     window.DRUVA_M = 0.115 * P.klase_bred * mPerPx;   // en druvas radie i meter
     window.KLASE_MPP = mPerPx * P.klase_bred / K.bred; window.BIT = K;   // meter per bildpunkt i klasbilden; tuggan (klase-bit.png)
     if (K.bit) { window.BIT_IMG = new Image(); BIT_IMG.src = BILDER + K.bit; await BIT_IMG.decode(); }
@@ -764,7 +771,7 @@ const vandKort = () => { const bak = new THREE.Vector3(); kam.getWorldDirection(
   // palmen gungar kring stammens fot, inte kring klasen (klipp 5, Sanna 21/12: "polish vibration of tree": förut slog foten fram och tillbaka 6 gånger/s)
   const gu = window.PALM_GUNG || 0, fv = window.PALM_FOT_V, fot = fv && gu ? new THREE.Vector3(-(fv.x * Math.cos(gu) - fv.y * Math.sin(gu) - fv.x), -(fv.x * Math.sin(gu) + fv.y * Math.cos(gu) - fv.y), 0).applyQuaternion(kam.quaternion) : null;
   if (window.KLASE_KORT) { KLASE_KORT.userData.p0 ??= KLASE_KORT.position.clone(); KLASE_KORT.position.copy(KLASE_KORT.userData.p0); if (fot) KLASE_KORT.position.add(fot);
-    KLASE_KORT.quaternion.copy(kam.quaternion); if (window.PALM_GUNG || window.KLASE_GUNG) KLASE_KORT.rotateZ((window.PALM_GUNG || 0) + 3 * (window.KLASE_GUNG || 0));   /* stammen står still när hon puttar (Sanna 21/12), bara klasen gungar */ KLASE_KORT.material.map = KLASE_TEX[window.KLASE_AT ? 1 : 0]; KLASE_KORT.material.color.setScalar(1 + 0.28 * (window.KLASE_GLANS || 0)); }   /* glansen: klasen lyser upp mjukt */
+    KLASE_KORT.quaternion.copy(kam.quaternion); if (window.PALM_GUNG || window.KLASE_GUNG) KLASE_KORT.rotateZ((window.PALM_GUNG || 0) + 3 * (window.KLASE_GUNG || 0));   /* stammen står still när hon puttar (Sanna 21/12), bara klasen gungar */ KLASE_KORT.material.map = KLASE_TEX[window.KLASE_AT ? 1 : 0]; KLASE_KORT.material.color.setScalar(1 + 0.05 * (window.KLASE_GLANS || 0)); if (window.KLASE_SVEP) { KLASE_SVEP.value = window.KLASE_SVEP_POS ?? -1; KLASE_SVEP_S.value = 0.75 * (window.KLASE_GLANS || 0); } }   /* glansen: klasen lyser upp mjukt */
   KORT.forEach((k, i) => { k.quaternion.copy(kam.quaternion); if (!i) { k.userData.p0 ??= k.position.clone(); k.position.copy(k.userData.p0); if (gu) { k.rotateZ(gu); if (fot) k.position.add(fot); } } if (i) { k.position.x = bak.x * DJUP * 0.45; k.position.z = Z[i - 1] + FOTZ + bak.z * DJUP * 0.45 + (k.userData.fram ?? 0); } });
   if (!window.KORT_SKUGGOR) return;
   const hoger = new THREE.Vector3(1, 0, 0).applyQuaternion(kam.quaternion); hoger.y = 0; hoger.normalize();
@@ -1447,7 +1454,7 @@ const MOT_KAM = new THREE.Vector3(-0.45, 0, 0.2);   // målet flyttas lite mot k
 const FRUKT_MAL = () => (window.KL ?? new THREE.Vector3(NA.x, FRUKT.min.y, Z3 + NA.z)).clone().add(new THREE.Vector3(0, 0.12, 0)).add(MOT_KAM);
 const STEN_MAL = (i, t = 9e9) => { const f = stenFall(i, t); return new THREE.Vector3(0, STEG_H * (i + 1) * 0.6 + stenLyft(i) * (1 - f * f), Z[i] + STEN_FRAM * (1 - mjukk(f))).add(MOT_KAM); };   // teckningen där den är; följer den ner
 function hoppFilmPose(t) {
-  for (const k in UT) UT[k] = 0; blink = 0; window.PALM_GUNG = 0; window.KLASE_GUNG = 0; window.KLASE_GLANS = 0; window.BAR = 0; window.BAR_KLASE = 0; window.BAR_S = 1; { const A = HT.find(h => h[2] === 'ata'); window.KLASE_AT = !!A && t >= A[0] + 0.55; }
+  for (const k in UT) UT[k] = 0; blink = 0; window.PALM_GUNG = 0; window.KLASE_GUNG = 0; window.KLASE_GLANS = 0; window.KLASE_SVEP_POS = -1; window.BAR = 0; window.BAR_KLASE = 0; window.BAR_S = 1; { const A = HT.find(h => h[2] === 'ata'); window.KLASE_AT = !!A && t >= A[0] + 0.55; }
   const seg = HT.find(([a, b]) => t >= a && t < b);
   if (!seg) { const i = t < HT[0][0] ? 0 : 3; vila(); DEL(0, 38 - vandKam, 0); stallPa(NIVA(i).z, NIVA(i).h); if (i === 3) { stracka(NA_K, vandKam); stallPa(NIVA(3).z, NIVA(3).h); UT.glad = 1; } return 0; }
   const [a, b, typ, x, y] = seg, u = (t - a) / (b - a);
@@ -1527,7 +1534,7 @@ function hoppFilmPose(t) {
     if (pu > 0) { hel.position.y -= 0.02 * pu; hel.updateMatrixWorld(true); }
     return 0; }
   if (typ === 'tillbaka') {   // utanför bild (bilden klipper till frukten): hon står redan på sin plats när kritan kommer; klasen gungar lite
-    vila(); DEL(-6, 38 - vandKam, 0); stallPa(NIVA(0).z, 0); andas(t, 1); { const u = (t - a) / (b - a); window.KLASE_GLANS = Math.sin(Math.PI * Math.min(1, u / 0.85)) ** 2; } return 0; }   /* klasen gungar inte (gav glipor vid stjälken, Sanna 21/12), den lyser upp mjukt i stället */
+    vila(); DEL(-6, 38 - vandKam, 0); stallPa(NIVA(0).z, 0); andas(t, 1); { const u = (t - a) / (b - a), v = mjukk((u - 0.08) / 0.85); window.KLASE_SVEP_POS = 0.05 + 0.9 * v; window.KLASE_GLANS = Math.sin(Math.PI * Math.min(1, Math.max(0, u - 0.05) / 0.85)) ** 2; } return 0; }   /* klasen gungar inte (gav glipor vid stjälken, Sanna 21/12), den lyser upp mjukt i stället */
   if (typ === 'tillpalm') {   // springklippet, mjuk start och mjukt stopp; tillbaka vänd 180° (mot −z)
     const fram = typ === 'tillpalm', z0 = fram ? NIVA(0).z : Z_PALM, z1 = fram ? Z_PALM : NIVA(0).z, D = Math.abs(z1 - z0), T = b - a;
     const d = D * mjukk(u), v = D * 6 * u * (1 - u) / T, w = Math.min(1, v / (1.5 * D / T) * 1.6);
@@ -1636,7 +1643,7 @@ function kamRa(t) {
     const lo = NIVA(i).h - 0.1, hi = STEG_H * (i + 1) + stenLyft(i) + 0.35, zm = (NIVA(i).z + Z[i] + FOTZ + STEN_FRAM) / 2;   // fötterna till teckningens topp (+ kritan)
     mal.lerp(new THREE.Vector3(0, (lo + hi) / 2, zm), w); bred += w * (Math.max(2.9 + 0.35 * i, (hi - lo) * 1.08) - bred); }
   window.HOJD_K = 0;
-  for (const [typ, m, b, ut = true] of KAMVY) { const S = SEG(typ); if (!S) continue; const [a, e] = typ === 'titta' ? [HEL_FILM && LANG ? S[0] - 0.2 : S[0], SEG(LANG ? 'tillpalm' : 'forsok')[1]]   /* helbilden med frukten precis när 'titta' börjar, inte 0,2 s efter: förut en tom bild mellan (Sanna 21/12: "0.07 zoom out to show fruit") */ : [S[0], S[1]];
+  for (const [typ, m, b, ut = true] of KAMVY) { const S = SEG(typ); if (!S) continue; const [a, e] = typ === 'titta' ? [HEL_FILM && LANG ? S[0] - 0.2 : S[0], SEG(LANG ? 'tillpalm' : 'forsok')[1]]   /* helbilden med frukten precis när 'titta' börjar, inte 0,2 s efter: förut en tom bild mellan (Sanna 21/12: "0.07 zoom out to show fruit") */ : [S[0], HEL_FILM && LANG && typ === 'skaka' && SEG('vand') ? SEG('vand')[1] - 0.3 : S[1]];   // klipp 8: helbilden står kvar genom vändningen till klippet på frukten (förut ett eget utsnitt på 0,6 s)
     const w = t >= a + 0.2 && (!ut || t < e + 0.3) ? 1 : 0; if (w > 0) { mal.lerp(m, w); bred += (b - bred) * w; if (LANG && typ === 'hejda') window.HOJD_K = w; } }
   // akt 3: egna bildutsnitt (sekunder in i akten, mål, bildens höjd, glidning; 0 = rakt klipp): lilla dinon kommer (helbild), sträcker sig (halvnära),
   // Rosie nyper (närbild), nedför trappan (helbild), druvorna (tvåbild), upp på stenarna, dansen och vinket
@@ -1657,9 +1664,10 @@ function kamRa(t) {
     // kronan medan trollsländan pilar runt den (Rosies huvud nere i bild), sedan närbild när den svävar framför henne
     // prov 5: kronan när det prasslar och den kikar fram (stilla, ingen långsam åkning), närbild på trollsländan medan den svävar (Sanna: "focus camera on
     // trollslända for a beat"), kronan igen när den flyger runt, närbild på Rosie och trollsländan vid nosen, helbilden när den flyger bort
-    if ((sk >= 3.4 && sk < 7.0) || (sk >= 8.6 && sk < 13.6)) { const { Ck } = trollBana(); mal.set(Ck.x * 0.6 + X_PALM * 0.4, Ck.y - 0.75, Ck.z * 0.7 + Z_PALM * 0.3); bred = 3.3; }
+    if ((sk >= 3.4 && sk < 7.0) || (sk >= 8.6 && sk < 13.6 - 1e-4)) { const { Ck } = trollBana(); mal.set(Ck.x * 0.6 + X_PALM * 0.4, Ck.y - 0.75, Ck.z * 0.7 + Z_PALM * 0.3); bred = 3.3; }
     else if (sk >= 7.0 && sk < 8.6) { mal.copy((trollFlyg(), trollBana().Q1 ?? trollBana().P[1])).add(new THREE.Vector3(0, -0.05, 0)); bred = 1.0; }
-    else if (sk >= 13.6 && sk < 16.0) { mal.set(X_PALM - 0.45, NIVA(0).h + 1.35, Z_PALM + 0.75); bred = 1.55; } }
+    else if (sk >= 13.6 - 1e-4 && sk < 16.0) {   // - 1e-4: flyttal, 47,8 gav sk 13,59999 och kronbilden en bildruta för länge (klipp 7)
+      mal.set(X_PALM - 0.45, NIVA(0).h + 1.35, Z_PALM + 0.75); bred = 1.55; } }
   // bildutsnitt som berättar (Sanna 21/12: "consider camera movements and angles we can use to improve storytelling"), raka klipp:
   // grodperspektiv bakom henne upp mot frukten (frukten känns hög), närbilder på ansiktet när hon blir ledsen
   let dirK = null;
@@ -1886,6 +1894,7 @@ if (HEL_FILM) {
     L.push({ t: sk[0] + 5.8, fil: EF + 'trollslanda-surr/trollslanda-surr-1.m4a', vol: 0.35, langd: 12.8, loop: true, fadeIn: 0.6, fade: 1.2 });
     ef(sk[0] + 6.5, 'dinon-oj/dinon-oj-1', 0.8); malin(sk[0] + 7.6, 'm05-trollslanda'); ef(sk[0] + 14.5, 'dinon-fniss/dinon-fniss-1', 0.7);
     ef(sk[0] + 18.4, 'dinon-ledsen/dinon-ledsen-2', 0.8); malin(sk[0] + 19.2, 'm06-ingen-frukt');
+    { const tb = H('tillbaka'); if (tb) ef(tb[0] + 0.3, 'glimt/glimt-2', 0.9); }   // klipp 8: ett mjukt klockspel när glansen sveper över frukten (Sanna 21/12: "or maybe add a sound effect")
     malin(RUNDA[2].studs + 1.0, 'm14-storst'); { const rk = H('rakna'); if (rk) { malin(rk[0] + RAK_M, 'm15-raknar'); ef(rk[0] + RAK_M + 3.3, 'dinon-glad/dinon-glad-2', 0.7); } }
     // "Den är större!" (slutet av l11-gul), förut "En blå sten!"
     // akt 3: lilla dinon piper (pip-dino), Rosie med sina läten; Malin efter handlingen
