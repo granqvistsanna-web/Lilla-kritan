@@ -19003,6 +19003,13 @@
       "duration": 2.0,
       "rendered": "2026-12-21 20:04 (urklipp ur förhandsvisningen kritig-prov.mp4 (prov 5), demo)",
       "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp/02-stannar.mp4"
+     },
+     {
+      "v": 2,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-02-stannar-v2-1221-2047.mp4",
+      "duration": 2.0,
+      "rendered": "2026-12-21 20:47 (v1: prov 6 utan horisontdinor, fåglar och gnistor)",
+      "file": "produktion/da2/stenar-till-frukten/klipp/02-stannar-v1.mp4"
      }
     ],
     "namn": "02-stannar",
