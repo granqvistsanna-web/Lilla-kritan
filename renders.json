@@ -1,5 +1,5 @@
 {
- "at": 1797882299,
+ "at": 1797882301,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
@@ -7,14 +7,6 @@
    "koad": 1797881800,
    "start": 1797881816,
    "slut": 1797881973,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/savann-prov/fframes",
-   "vad": "render",
-   "koad": 1797881821,
-   "start": 1797881851,
-   "slut": 1797881856,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
    "koad": 1797882297,
-   "start": 1797882297
+   "start": 1797882297,
+   "slut": 1797882301,
+   "kod": 0
   }
  ]
 }
