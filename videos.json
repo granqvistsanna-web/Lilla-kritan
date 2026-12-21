@@ -19118,6 +19118,13 @@
       "duration": 5.8,
       "rendered": "2026-12-21 20:04 (urklipp ur förhandsvisningen kritig-prov.mp4 (prov 5), demo)",
       "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp/07-hoppar.mp4"
+     },
+     {
+      "v": 2,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-07-hoppar-v2-1221-2050.mp4",
+      "duration": 5.8,
+      "rendered": "2026-12-21 20:50 (v1: prov 6 utan horisontdinor, fåglar och gnistor)",
+      "file": "produktion/da2/stenar-till-frukten/klipp/07-hoppar-v1.mp4"
      }
     ],
     "namn": "07-hoppar",
