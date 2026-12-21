@@ -1,14 +1,6 @@
 {
- "at": 1797886116,
+ "at": 1797886150,
  "jobb": [
-  {
-   "text": "produktion/da2/.krit-stills",
-   "vad": "kort bit",
-   "koad": 1797884013,
-   "start": 1797884013,
-   "slut": 1797884031,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.krit-stills",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797886114,
-   "start": 1797886114
+   "start": 1797886114,
+   "slut": 1797886149,
+   "kod": 0
   }
  ]
 }
