@@ -19189,8 +19189,16 @@
     "besk": "Helbild: trollsländan flyger bort, Rosie tittar i kameran"
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-15-vander-v1-1221-2005.mp4",
+      "duration": 2.5,
+      "rendered": "2026-12-21 20:05 (urklipp ur förhandsvisningen kritig-prov.mp4 (prov 5), demo)",
+      "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp/15-vander.mp4"
+     }
+    ],
     "namn": "15-vander",
     "fran": 53.0,
     "till": 55.5,
