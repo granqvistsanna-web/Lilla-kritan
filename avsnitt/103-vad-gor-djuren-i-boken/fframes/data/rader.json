@@ -212,10 +212,15 @@
      "landa-mjuk/landa-mjuk-2",
      1.6,
      0.35
+    ],
+    [
+     "fniss/fniss-3",
+     2.05,
+     0.4
     ]
    ],
    "s": 16.55,
-   "ljudtext": "boing-1, landa-mjuk-2",
+   "ljudtext": "boing-1, landa-mjuk-2, fniss-3",
    "st": {
     "vy": "bred",
     "parm": 1,

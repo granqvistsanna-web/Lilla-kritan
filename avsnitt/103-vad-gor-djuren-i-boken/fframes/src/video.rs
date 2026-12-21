@@ -70,6 +70,8 @@ struct Figuren { d: Djur, kort: FigurKort, skugga: NodeId, rigg: Rigg, e: f64 }
 pub struct Boken {
     rader: Rader,
     plan: Vec<Vec<Fig>>,
+    /// djuren som inte är med i raden: där de slutade sist (figuren och raden), så att ingen försvinner (Sanna 21/12 "dont cut away animals")
+    vila: Vec<Vec<(Fig, usize)>>,
     td: Tid,
     ljud: Vec<Ljud>,
     namn: String,
@@ -101,7 +103,7 @@ impl Boken {
         let rader = Rader::las(&rjson);
         let rv: serde_json::Value = serde_json::from_str(&rjson).unwrap();
         let s = |id: &str| rader.s(id);
-        let plan: Vec<Vec<Fig>> = rv["RAD"].as_array().unwrap().iter().map(|r| djur::ur_rad(&r["st"], r["id"].as_str().unwrap())).collect();
+        let mut plan: Vec<Vec<Fig>> = rv["RAD"].as_array().unwrap().iter().map(|r| djur::ur_rad(&r["st"], r["id"].as_str().unwrap())).collect();
         // radions låt: tiden ur raden 22b (rader.mjs MUSIK)
         let musik = rv["RAD"].as_array().unwrap().iter().find_map(|r| {
             let s0 = r["s"].as_f64()?;
@@ -121,8 +123,8 @@ impl Boken {
 
         let Uppslag { mut scen, json: u, noder, moln, parmen, bok, .. } = Uppslag::las(&format!("{dir}/data"));
         let hitta = |sc: &Scene, n: &str| bok.find(sc, n);
-        scen.add(Node::light(Light::hemisphere(hex("#FFFFFF"), hex("#C6CBC4"), 2.25)));
-        scen.add(Node::light(Light::directional(hex("#FFF6EA"), 2.2, vec3(-2.2, 3.4, 3.0)).with_shadow(Shadow {
+        scen.add(Node::light(Light::hemisphere(hex("#FFFFFF"), hex("#C6CBC4"), 1.7)));
+        scen.add(Node::light(Light::directional(hex("#FFF6EA"), 2.25, vec3(-2.2, 3.4, 3.0)).with_shadow(Shadow {
             map_size: 4096, softness: 8.0, bias: 1.5,
             bounds: Some(Aabb::from_points([vec3(-2.6, -0.1, -2.6), vec3(2.6, 2.0, 2.6)])), ..Default::default() })));
         let sol = hitta(&scen, "solen");
@@ -142,21 +144,44 @@ impl Boken {
         let rhel = RH * 678. / 638.;
         let radio = kortnod(&mut scen, rhel * 804. / 678., rhel, -rhel * 20. / 678., &bild_tex("radio.png"), "radion");
         let rskugga = plan_nod(&mut scen, 0.13, 0.04, 0.8, &mt);
-        scen[rskugga].position = v3(RADIO[0], SIDA + 0.0009, RADIO[1] + 0.01);
+        scen[rskugga].position = v3(RADIO[0], SIDA + 0.0045, RADIO[1] + 0.019);
 
         let kt = kskugga_tex();
         let mut fig = vec![];
-        for (d, namn, vb, fot, topp, rigg) in [
-            (Djur::Kanin, "kaninen", kanel::VB, kanel::FOTTER, kanel::TOPP, Rigg::kanel()),
-            (Djur::Lamm, "lammet", ludde::VB, ludde::FOTTER, ludde::TOPP, Rigg::ludde()),
-            (Djur::Kyc, "kycklingen", pip::VB, pip::FOTTER, pip::TOPP, Rigg::pip()),
+        // kaninens topp är öronspetsarna, så kroppen blev mindre än de andras: 1,1 gör kropparna lika stora (Sanna 21/12 "make bunny a bit larger")
+        for (d, namn, vb, fot, topp, rigg, st) in [
+            (Djur::Kanin, "kaninen", kanel::VB, kanel::FOTTER, kanel::TOPP, Rigg::kanel(), 1.1),
+            (Djur::Lamm, "lammet", ludde::VB, ludde::FOTTER, ludde::TOPP, Rigg::ludde(), 1.),
+            (Djur::Kyc, "kycklingen", pip::VB, pip::FOTTER, pip::TOPP, Rigg::pip(), 1.),
         ] {
-            let e = FH / (fot - topp);
+            let e = FH * st / (fot - topp);
             let kort = FigurKort::ny(&mut scen, namn, vb, fot, e, Rgb::WHITE);
             kort.skugga(&mut scen, 1.);
             let k = FH / 0.335;
-            let skugga = plan_nod(&mut scen, 0.21 * k, 0.075 * k, 1., &kt);
+            let skugga = plan_nod(&mut scen, 0.25 * k, 0.115 * k, 1., &kt);
             fig.push(Figuren { d, kort, skugga, rigg, e });
+        }
+
+        // var djuren står: den som gör något utgår från där den stod (fran), de andra står kvar där de slutade.
+        // Samlingen (44–53) visar de andra som de stod första gången handlingen kom.
+        let rigg_av = |d: Djur| &fig.iter().find(|f| f.d == d).unwrap().rigg;
+        let mut vila: Vec<Vec<(Fig, usize)>> = vec![vec![]; rader.rad.len()];
+        let mut sist: [Option<(Fig, usize)>; 3] = [None; 3];
+        for i in 0..rader.rad.len() {
+            let id = rader.rad[i].id.clone();
+            if let Some(o) = djur::samling(&id) { vila[i] = vila[rader.rad.iter().position(|r| r.id == o).unwrap()].clone(); continue; }
+            if id == "01" || id == "55" { continue; }
+            for d in [Djur::Kanin, Djur::Lamm, Djur::Kyc] {
+                if let Some(v) = sist[d as usize].filter(|_| !plan[i].iter().any(|f| f.d == d)) { vila[i].push(v); }
+            }
+            for f in plan[i].iter_mut() {
+                if let Some((sf, j)) = sist[f.d as usize] {
+                    let r = &rader.rad[j];
+                    let p = djur::lage(rigg_av(f.d), &sf, r, r.s + r.d - 0.001, &td).pos;
+                    f.fran = [p[0], p[2]];
+                }
+            }
+            for f in &plan[i] { sist[f.d as usize] = Some((*f, i)); }
         }
 
         // kameran: storyboardens vyer (103 storyboard/uppslaget.js VY), ett klipp per rad
@@ -166,20 +191,24 @@ impl Boken {
             let mut k = Kamera::ny(blur, |_, _| 0., true);
             let gx = |g: Option<V3>| g.map_or(0.38, |g| g[0]);
             k.lagg("hel", |_| ([0.0, 0.52, 2.15], [0.0, 0.34, -0.05], 33.));
-            k.lagg("mid", move |g| ([gx(g), 0.3, 1.15], [gx(g), 0.14, 0.2], 27.));
-            k.lagg("bred", move |g| ([gx(g), 0.4, 1.6], [gx(g), 0.2, 0.12], 30.));
-            k.lagg("fig", move |g| ([gx(g), 0.22, 0.78], [gx(g), 0.13, 0.24], 25.));
-            k.lagg("fot", move |g| ([gx(g), 0.15, 0.66], [gx(g), 0.115, 0.24], 24.));
-            k.lagg("sand", |_| ([-0.66, 0.3, 1.0], [-0.7, 0.1, 0.13], 27.));
-            k.lagg("sandnara", |_| ([-0.7, 0.22, 0.78], [-0.72, 0.12, 0.13], 26.));
-            k.lagg("spade", |_| ([-0.7, 0.19, 0.62], [-0.7, 0.13, 0.13], 24.));
-            k.lagg("radio", |_| ([0.55, 0.26, 1.0], [0.55, 0.13, 0.2], 27.));
+            k.lagg("mid", move |g| ([gx(g), 0.38, 1.12], [gx(g), 0.13, 0.2], 27.));
+            k.lagg("bred", move |g| ([gx(g), 0.5, 1.56], [gx(g), 0.17, 0.12], 30.));
+            // högre och lite längre bort, så att huvudet inte klipps (Sanna 21/12 "move up camera", 0:28)
+            k.lagg("fig", move |g| ([gx(g), 0.38, 0.88], [gx(g), 0.19, 0.24], 25.));
+            k.lagg("fot", move |g| ([gx(g), 0.21, 0.64], [gx(g), 0.1, 0.24], 24.));
+            k.lagg("sand", |_| ([-0.66, 0.36, 0.98], [-0.7, 0.1, 0.13], 27.));
+            k.lagg("sandnara", |_| ([-0.7, 0.27, 0.76], [-0.72, 0.11, 0.13], 26.));
+            k.lagg("spade", |_| ([-0.7, 0.24, 0.61], [-0.7, 0.12, 0.13], 24.));
+            k.lagg("radio", |_| ([0.53, 0.32, 0.98], [0.53, 0.12, 0.2], 27.));
             k.lagg("bakom", |_| ([-0.08, 0.36, 0.95], [-0.08, 0.2, 0.0], 26.));
             k.lagg("topp", |_| ([0.03, 0.4, 0.9], [0.03, 0.26, 0.09], 27.));
             k.lagg("stege", |_| ([0.0, 0.38, 1.1], [0.0, 0.2, 0.08], 28.));
             k.lagg("toppnara", |_| ([0.03, 0.32, 0.62], [0.03, 0.27, 0.09], 25.));
             k.lagg("rutsch", |_| ([-0.12, 0.42, 1.45], [-0.12, 0.24, 0.08], 30.));
-            for (r, rj) in rader.rad.iter().zip(rv["RAD"].as_array().unwrap()) {
+            // kameran ställer in sig på djuren i raden (deras x mitt i raden); byts djuret eller platsen glider den dit i stället för att klippa
+            let g_vyer = ["mid", "bred", "fig", "fot"];
+            let mut forra: Option<(Vec<Djur>, f64)> = None;
+            for (i, (r, rj)) in rader.rad.iter().zip(rv["RAD"].as_array().unwrap()).enumerate() {
                 match r.id.as_str() {
                     "01" => { k.oppning(r.s, s("02") + 0.6, "hel"); }
                     "02" => {}
@@ -187,10 +216,20 @@ impl Boken {
                     _ => {
                         let st = &rj["st"];
                         let vy = st["vy"].as_str().unwrap_or("mid");
-                        let g = st["g"].as_f64().map(|g| [g, 0., 0.]);
-                        k.vy(r.s, vy, g, VyVal::default());
+                        let mitt = r.s + r.d / 2.;
+                        let xs: Vec<f64> = plan[i].iter().map(|pl| djur::lage(&fig.iter().find(|f| f.d == pl.d).unwrap().rigg, pl, r, mitt, &td).pos[0]).collect();
+                        let gx = if xs.is_empty() { st["g"].as_f64().unwrap_or(0.38) } else { xs.iter().sum::<f64>() / xs.len() as f64 };
+                        let djuren: Vec<Djur> = plan[i].iter().map(|pl| pl.d).collect();
+                        let g = Some([gx, 0., 0.]);
+                        // samlingen och raden efter den klipper (de andra djuren står på andra platser där), inget glid
+                        let klipp = djur::samling(&r.id).is_some() || (i > 0 && djur::samling(&rader.rad[i - 1].id).is_some());
+                        let ny_plats = !klipp && g_vyer.contains(&vy) && forra.as_ref().is_some_and(|(d, x): &(Vec<Djur>, f64)| *d != djuren || (x - gx).abs() > 0.15);
+                        if ny_plats { k.glid(r.s, if r.d < 3. { 0.8 } else { 1.1 }, vy, g); } else { k.vy(r.s, vy, g, VyVal::default()); }
+                        forra = Some((djuren, if g_vyer.contains(&vy) { gx } else { f64::NAN }));
+                        continue;
                     }
                 }
+                forra = Some((vec![], f64::NAN));   // efter öppningen och helbilden glider nästa vy in
             }
             k.plan(rader.duration);
             let n = (rader.duration * FPS as f64) as usize;
@@ -215,7 +254,7 @@ impl Boken {
             k
         };
         let namn = env!("CARGO_PKG_NAME").to_string();
-        Self { rader, plan, td, ljud, namn, scen, renderer: bild::renderer(), fall, kort, kam, skarpa, iris, parmen, sol, moln, molnskugga, tradskugga, traktor,
+        Self { rader, plan, vila, td, ljud, namn, scen, renderer: bild::renderer(), fall, kort, kam, skarpa, iris, parmen, sol, moln, molnskugga, tradskugga, traktor,
             radio, rskugga, fig, kritan, upp: oppna + 1.5, stang, radio_klar: fyll[1] }
     }
 
@@ -258,13 +297,14 @@ impl Boken {
 
         for fg in &self.fig {
             let fid = fg.kort.fram;
-            let plats = self.plan[i].iter().find(|f| f.d == fg.d);
-            let Some(pl) = plats else { s[fid].visible = false; s[fg.skugga].visible = false; continue };
-            let Lage { pos: p, f, p: pose, damm, spade } = djur::lage(&fg.rigg, pl, rad, t, &self.td);
+            let mot = self.plan[i].first().map(|f| f.x);
+            let lage = if let Some(pl) = self.plan[i].iter().find(|f| f.d == fg.d) { Some((pl, djur::lage(&fg.rigg, pl, rad, t, &self.td))) }
+                else { self.vila[i].iter().find(|(f, _)| f.d == fg.d).map(|(f, j)| (f, djur::vila(&fg.rigg, f, &self.rader.rad[*j], t, &self.td, mot))) };
+            let Some((pl, Lage { pos: p, f, p: pose, damm, spade })) = lage else { s[fid].visible = false; s[fg.skugga].visible = false; continue };
             let w = [p[0], SIDA + 0.003 + p[1], p[2]];
             let rx = res(t);
             s[fid].visible = rx < 1.5; s[fid].position = v3(w[0], w[1], w[2]); s[fid].rotation = euler(rx as f32, 0., 0.);
-            if fokus_fig.is_none() { fokus_fig = Some(v3(w[0], w[1] + FH / 2., w[2])); }
+            if fokus_fig.is_none() && self.plan[i].iter().any(|f| f.d == fg.d) { fokus_fig = Some(v3(w[0], w[1] + FH / 2., w[2])); }
             let skala = px(v3(w[0], w[1] + FH / 2., w[2]), fg.e);
             let svg = match fg.d {
                 Djur::Kanin => {
@@ -284,12 +324,15 @@ impl Boken {
             };
             fg.kort.satt(&mut s, ctx, svg, TON, 1.);
             // kontaktskuggan: krymper när djuret är uppe (hopp, stegen, rutschkanans topp), ingen i sandlådan
-            let hgt = p[1]; let k = if pl.akt == Akt::Grav { 0. } else { 1. - k01((hgt - 0.002) / 0.08) };
+            let hgt = p[1]; let k = if pl.akt == Akt::Grav { 0. } else { 1. - 0.6 * k01((hgt - 0.002) / 0.13) };   // skuggan ligger kvar (svagare, mindre) i hoppet
             s[fg.skugga].visible = rx < 0.3 && k > 0.02;
-            s[fg.skugga].position = v3(w[0], SIDA + 0.0009, w[2] + 0.004); s[fg.skugga].scale = Vec3::splat((0.6 + 0.4 * k) as f32);
+            // en hel, mjuk oval runt fötterna: större och djupare än förut, mest framför fötterna så att den inte blir en tunn skiva
+            // under dem (Sanna 21/12 "shadow on ground is still clipped"); i hoppet krymper den lite och blir svagare
+            let sk = 0.7 + 0.3 * k;
+            s[fg.skugga].position = v3(w[0], SIDA + 0.0045, w[2] + 0.4 * 0.0575 * FH / 0.335 * sk); s[fg.skugga].scale = Vec3::splat(sk as f32);
             if let Some(m) = s[fg.skugga].material_mut() { m.opacity = (1.5 * k * FOTK) as f32; }
             let e1 = px(v3(w[0], SIDA, w[2]), 1.);   // px per världsenhet vid djuret
-            if damm > 0. { ov.extend(dammet(t, skarm(&kamera, v3(w[0] - 0.05, SIDA + 0.008, w[2] + 0.01)), e1)); }
+            if damm != 0. { ov.extend(dammet(t, skarm(&kamera, v3(w[0] - 0.05 * damm, SIDA + 0.008, w[2] + 0.01)), e1, damm)); }
             if let Some(u) = spade { ov.extend(sanden(u, skarm(&kamera, v3(w[0] + 0.06, SIDA + 0.075, w[2] + 0.02)), e1)); }
         }
 
@@ -319,12 +362,12 @@ impl Boken {
 }
 
 /// dammet bakom fötterna när kaninen springer: små moln som blir kvar och tonar bort, ett nytt var 0,18 s; e = px per världsenhet
-fn dammet<'a>(t: f64, [x, y]: [f64; 2], e: f64) -> Vec<Svgr<'a>> {
+fn dammet<'a>(t: f64, [x, y]: [f64; 2], e: f64, rikt: f64) -> Vec<Svgr<'a>> {
     let n = (t / 0.18).floor();
     (0..4).map(|j| {
         let alder = t - (n - j as f64) * 0.18; let u = alder / 0.72;
         let r = e * 0.012 * (0.6 + 0.8 * u); let op = 0.85 * (1. - u).max(0.);
-        let (cx, cy) = (x - e * 0.04 * u, y - e * 0.008 * u);
+        let (cx, cy) = (x - rikt * e * 0.04 * u, y - e * 0.008 * u);
         fframes::svgr!(<ellipse cx={format!("{cx:.1}")} cy={format!("{cy:.1}")} rx={format!("{:.1}", r * 1.4)} ry={format!("{r:.1}")} fill="#EFE6D2" stroke="#FFFDF6" stroke-width="2" opacity={format!("{op:.3}")} />)
     }).collect()
 }
@@ -365,6 +408,8 @@ fn ram<'a>(bild: &fframes::media::ImageData<'static>, ov: Svgr<'a>) -> Svgr<'a> 
             </radialGradient>
             <filter id="gradering" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
                 <feColorMatrix type="matrix" values={GRADERING} />
+                <feColorMatrix type="saturate" values="1.1" />
+                <feComponentTransfer><feFuncR type="linear" slope="1.05" intercept="-0.05" /><feFuncG type="linear" slope="1.05" intercept="-0.05" /><feFuncB type="linear" slope="1.05" intercept="-0.05" /></feComponentTransfer>
             </filter>
         </defs>
         <rect width="1920" height="1080" fill="#E9D9C2" />

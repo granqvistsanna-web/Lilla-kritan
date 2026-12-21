@@ -14,7 +14,7 @@ pub enum Akt {
     Hopp(f64), Land,
     Vinka, VinkaIn,
     Ga, Star,
-    Springa, SpringaRunt,
+    Springa,
     Klappa, KlappaSkratt,
     Dansa, DansaIn,
     Stege, Aka, Topp,
@@ -24,11 +24,22 @@ pub enum Akt {
     Glad, Jubel, Hej,
 }
 
+/// `fran` = [x, z] där djuret stod när raden började (fylls i video.rs, så att det går dit i stället för att hoppa)
 #[derive(Clone, Copy, Debug)]
-pub struct Fig { pub d: Djur, pub akt: Akt, pub x: f64, pub z: f64, pub y: f64 }
+pub struct Fig { pub d: Djur, pub akt: Akt, pub x: f64, pub z: f64, pub y: f64, pub fran: [f64; 2] }
 
-/// radion [x, z]: längre till höger än storyboardens 0,58, så att kaninen som dansar (x 0,51) inte står i den
-pub const RADIO: [f64; 2] = [0.72, 0.17];
+/// "En gång till" (44–53): samma bild som raden handlingen hade första gången, så att de andra djuren står där de stod då
+pub fn samling(id: &str) -> Option<&'static str> {
+    Some(match id { "44" => "03", "45" => "07", "46" => "11", "47" => "15", "48" => "19", "49" => "26", "50" => "28", "51" => "31", "52" => "37", "53" => "42", _ => return None })
+}
+
+/// varje djur har sin plats på lekplatsen och kameran glider mellan dem (Sanna 21/12 "try the animals at different spots with camera moves"):
+/// kaninen framför trädet, kycklingen vid gungan, lammet går från stegen till mitten och dansar där, radion till höger om lammet
+pub const KANIN_X: f64 = 0.3;
+pub const KYC: [f64; 2] = [0.8, 0.22];
+pub const LAMM_GANG: [f64; 2] = [0.02, 0.42];
+/// radion [x, z]: till höger om lammet som dansar, kaninen dansar till vänster
+pub const RADIO: [f64; 2] = [0.64, 0.17];
 /// rutschkanan: toppen (kycklingen sitter där) och slutet (landar), [x, z, y över sidan]
 pub const TOPP: [f64; 3] = [0.03, 0.09, 0.2];
 pub const SLUT: [f64; 3] = [-0.37, 0.14, 0.0];
@@ -44,26 +55,34 @@ pub fn ur_rad(st: &serde_json::Value, id: &str) -> Vec<Fig> {
         let n = c[0].as_str().unwrap_or("");
         let g = |i: usize| c.get(i).and_then(|v| v.as_f64()).unwrap_or(0.);
         let (x, z, y) = (g(1), g(2), g(3));
-        let f = |d, akt, dx: f64| Fig { d, akt, x: x + dx, z, y };
+        let f = |d, akt, dx: f64| Fig { d, akt, x: x + dx, z, y, fran: [x + dx, z] };
+        let pa = |d, akt, px: f64, pz: f64| Fig { d, akt, x: px, z: pz, y, fran: [px, pz] };
+        let l = LAMM_GANG[1];
         use Akt::*; use Djur::*;
         match n {
-            "k-hopp" => ut.push(f(Kanin, Hopp(y), 0.)),
-            "k-land" => ut.push(f(Kanin, Land, 0.)),
-            "k-springer" | "k-springer-nara" => ut.push(f(Kanin, if x < 0. { SpringaRunt } else { Springa }, 0.)),
+            "k-hopp" => ut.push(pa(Kanin, Hopp(y), KANIN_X, 0.24)),
+            "k-land" => ut.push(pa(Kanin, Land, KANIN_X, 0.24)),
+            "k-springer" | "k-springer-nara" => ut.push(f(Kanin, Springa, 0.)),
             "k-grav" | "k-grav-sand" => ut.push(f(Kanin, Grav, 0.)),
-            "c-vinkar" => ut.push(f(Kyc, Vinka, 0.)),
-            "c-vinkar-k" => { ut.push(f(Kyc, Vinka, -0.11)); ut.push(f(Kanin, VinkaIn, 0.15)); }
-            "c-klappar" => ut.push(f(Kyc, Klappa, 0.)),
-            "c-klappar-2" => ut.push(f(Kyc, KlappaSkratt, 0.)),
+            "c-vinkar" => ut.push(pa(Kyc, Vinka, KYC[0], KYC[1])),
+            // kaninen hoppar från sin plats bort till kycklingen och vinkar
+            "c-vinkar-k" => { ut.push(pa(Kyc, Vinka, KYC[0], KYC[1])); ut.push(pa(Kanin, VinkaIn, KYC[0] - 0.22, 0.24)); }
+            "c-klappar" => ut.push(pa(Kyc, Klappa, KYC[0], KYC[1])),
+            "c-klappar-2" => ut.push(pa(Kyc, KlappaSkratt, KYC[0], KYC[1])),
             "c-stege" => ut.push(f(Kyc, Stege, 0.)),
             "c-sand" => ut.push(f(Kyc, Aka, 0.)),
             "c-topp" => ut.push(f(Kyc, Topp, 0.)),
             "c-sitter" => ut.push(f(Kyc, Sitter, 0.)),
-            "l-gar" | "l-gar-2" => ut.push(f(Lamm, if matches!(id, "22a" | "22b") { Star } else { Ga }, 0.)),
-            "l-dansar" => ut.push(f(Lamm, Dansa, 0.)),
-            "lk-dansar" => { ut.push(f(Lamm, Dansa, -0.12)); ut.push(f(Kanin, DansaIn, 0.13)); }
+            "l-gar" | "l-gar-2" => ut.push(pa(Lamm, if matches!(id, "22a" | "22b") { Star } else { Ga }, l, 0.24)),
+            "l-dansar" => ut.push(pa(Lamm, Dansa, l, 0.24)),
+            // i samlingen (49) dansar båda redan, utan att kaninen hoppar in
+            "lk-dansar" => { ut.push(pa(Lamm, Dansa, l, 0.24)); ut.push(pa(Kanin, if id == "49" { Dansa } else { DansaIn }, l - 0.23, 0.24)); }
             "l-gommer" => ut.push(f(Lamm, Gommer, 0.)),
             "l-tittar" => ut.push(f(Lamm, Tittar, 0.)),
+            // 02: djuren poppar upp på sina egna platser och står kvar där (Sanna 21/12 "all animals vanish");
+            // 43: alla står kvar där de var (inga kort, de vilar), 54: alla tillsammans
+            "alla-hej" if id == "02" => { ut.push(pa(Kanin, Hej, KANIN_X, 0.24)); ut.push(pa(Lamm, Hej, LAMM_GANG[0], 0.24)); ut.push(pa(Kyc, Hej, KYC[0], KYC[1])); }
+            "alla-glad" if id == "43" => {}
             "alla-glad" | "alla-hej" => {
                 let a = if n == "alla-hej" { Hej } else if id == "54b" { Jubel } else { Glad };
                 ut.push(f(Kanin, a, -0.25)); ut.push(f(Lamm, a, 0.)); ut.push(f(Kyc, a, 0.23));
@@ -99,6 +118,10 @@ impl<'r> H<'r> {
     fn steg(&mut self, fas: f64, amp: f64, rikt: f64) {
         let (_, ps) = self.r.steg(fas, amp, rikt, (fas * 5.).sin(), &StegTal { luta: 4., boj: true });
         self.p.ben = ps.ben; self.p.ben_y = ps.ben_y; self.p.lyft = ps.lyft; self.p.luta += ps.luta * 0.5;
+        // armarna pendlar med stegen (riggens gang/sving), annars hänger de stilla (Sanna 21/12 "fix arms at walking")
+        self.p.gang = ps.gang; self.p.sving = ps.sving;
+        // lammets rigg har ingen gång i armarna: de hänger längs kroppen och pendlar i otakt med benen
+        self.p.armar = [self.p.armar[0] - 28. + 16. * ps.sving, self.p.armar[1] - 28. - 16. * ps.sving];
     }
     fn vinka(&mut self, tl: f64, d: f64) { let (f, p) = vink(&self.f, &self.p, tl, d, true); self.f = f; self.p = p; }
     fn klappa(&mut self, tl: f64, k: f64) {
@@ -115,7 +138,7 @@ pub struct Lage {
     /// [x, y över sidan, z]
     pub pos: [f64; 3],
     pub f: Ansikte, pub p: Pose,
-    /// damm bakom fötterna (springer) 0–1
+    /// damm bakom fötterna (springer): 1 åt höger, −1 åt vänster, 0 inget
     pub damm: f64,
     /// spaden i tassen, och skopans fas 0–1 (sanden stänker kring 0,45)
     pub spade: Option<f64>,
@@ -154,6 +177,15 @@ pub fn lage(r: &Rigg, fig: &Fig, rad: &Rad, t: f64, td: &Tid) -> Lage {
             h.min("jatteglad", 1.); h.posen("hurra", mjuk(k * 1.6));
             h.p.strack += 0.05 * k - 0.07 * tryck; h.p.bred += 0.04 * tryck;
             h.p.oron = h.p.oron.map(|o| o - 22. * (2. * PI * u).sin());   // öronen släpar efter
+            // benen (Sanna 21/12 "polish leg animation on jump"): sträcks i avstampet, dras upp under kroppen i luften
+            // (lite efter kroppen) och spretar och trycks ihop när fötterna tar emot landningen
+            let luft = hopp(tl - 0.06, per).0;
+            let ut = bump(0.02 * per, 0.22 * per, u * per, 0.05 * per);
+            h.p.ben_y = h.p.ben_y.map(|b| b - 30. * luft);
+            h.p.ben = h.p.ben.map(|b| b + 10. * luft - 6. * tryck);
+            h.p.ben_s = h.p.ben_s.map(|b| b + 0.14 * ut - 0.12 * tryck - 0.1 * luft);
+            // det höga hoppet: kaninen fnissar efter repliken (Sanna 21/12 "add some giggle", fniss-3 i raden)
+            if y > 0.1 { let g = mjuk((tl - 2.0) / 0.25); h.min("skrattar", g); h.p.strack += 0.012 * g * (2. * PI * 7. * tl).sin(); }
         }
         Land => {
             let k = 1. - mjuk(tl / 0.35);
@@ -164,16 +196,17 @@ pub fn lage(r: &Rigg, fig: &Fig, rad: &Rad, t: f64, td: &Tid) -> Lage {
         }
         Vinka => { h.min("glad", 1.); h.min("jatteglad", mjuk((tl - 0.3) / 0.4)); h.vinka(tl - 0.15, rad.d + 10.); h.titt(-4., 0., 1.); }
         VinkaIn => {
-            // hoppar in från höger (två hopp) och vinkar tillbaka till kycklingen
-            let ink = mjuk(tl / 1.0); pos[0] = mix(fig.x + 0.32, fig.x, ink);
-            if tl < 1.0 { let (k, _) = hopp(tl, 0.5); pos[1] = 0.05 * k; h.posen("vanster", 1. - ink); }
-            h.min("jatteglad", 1.); h.titt(-12., 0., 1.); h.vinka(tl - 1.05, rad.d + 10.);
+            // hoppar från sin plats (trädet, till vänster) bort till kycklingen (tre hopp) och vinkar tillbaka
+            let ink = mjuk(tl / 1.5); pos[0] = mix(fig.fran[0], fig.x, ink);
+            if tl < 1.5 { let (k, _) = hopp(tl, 0.5); pos[1] = 0.05 * k; h.posen("hoger", 1. - mjuk((tl - 1.2) / 0.3)); }
+            h.min("jatteglad", 1.); h.titt(12., 0., 1.); h.vinka(tl - 1.55, rad.d + 10.);
         }
         Ga | Star => {
             if fig.akt == Ga {
                 // lammet går åt höger genom rad 11–14, en lång väg i stället för fyra kort
-                let u = ((t - td.gang[0]) / (td.gang[1] - td.gang[0])).clamp(0., 1.);
-                pos[0] = mix(0.2, 0.54, u);
+                // i samlingen (46) går den en bit fram till mitten i stället för att gå på stället
+                pos[0] = if t < td.gang[1] { mix(LAMM_GANG[0], LAMM_GANG[1], ((t - td.gang[0]) / (td.gang[1] - td.gang[0])).clamp(0., 1.)) }
+                    else { mix(LAMM_GANG[1] - 0.14, LAMM_GANG[1], tl / rad.d) };
                 h.posen("hoger", 1.); h.steg(t * 0.9, 0.9, 0.6); h.min("glad", 1.);
                 h.p.boj += 4. * (2. * PI * 0.45 * t).sin();   // huvudet gungar
             } else {
@@ -182,37 +215,47 @@ pub fn lage(r: &Rigg, fig: &Fig, rad: &Rad, t: f64, td: &Tid) -> Lage {
                 if rad.id == "22b" { h.min("jatteglad", mjuk((tl - 0.2) / 0.3)); }
             }
         }
-        Springa | SpringaRunt => {
-            let (x0, x1) = match rad.id.as_str() { "15" => (0.1, 0.66), "16" => (0.2, 0.62), "17" => (0.22, 0.56), "18" => (-1.0, -0.42), _ => (0.16, 0.6) };
-            pos[0] = mix(x0, x1, tl / rad.d);
-            if fig.akt == SpringaRunt { pos[2] = 0.26; }
+        Springa => {
+            // en sammanhängande väg genom 15–18: från platsen där den vinkade, åt vänster framför lammet (z 0,34, inte genom det),
+            // bort till sandlådan och fort förbi den (18). Samlingen (47) springer samma väg en bit.
+            let (x0, x1, z) = match rad.id.as_str() {
+                "15" => (fig.fran[0], 0.0, 0.34), "16" => (0.0, -0.22, 0.34), "17" => (-0.22, -0.34, 0.34), "18" => (-0.34, -0.98, 0.3), _ => (0.6, 0.15, 0.34) };
+            pos[0] = mix(x0, x1, tl / rad.d); pos[2] = z;
+            let s = if x1 < x0 { -1. } else { 1. };
             let (k, _) = hopp(t, 0.36); pos[1] = 0.012 * k;
-            h.posen("hoger", 1.); h.steg(t * 1.9, 1.4, 1.); h.p.luta += 8.; h.min("jatteglad", 1.); h.titt(10., 0., 1.);
+            h.posen(if s < 0. { "vanster" } else { "hoger" }, 1.); h.steg(t * 1.9, 1.4, s); h.p.luta += 8. * s; h.min("jatteglad", 1.); h.titt(10. * s, 0., 1.);
             h.p.armar = [40. + 30. * (2. * PI * t / 0.42).sin(), 40. - 30. * (2. * PI * t / 0.42).sin()];
             h.p.oron = h.p.oron.map(|o| o + 18.);
-            damm = 1.;
+            damm = s;
         }
         Klappa | KlappaSkratt => {
             h.min(if fig.akt == KlappaSkratt { "skrattar" } else { "jatteglad" }, 1.);
             h.klappa(tl + 0.6, bump(rad.s - 1., re + 1., t, 0.2));
         }
         Dansa | DansaIn => {
+            // flytande dans (lk-figur 3c): tyngden åt sidan och ner på slaget, huvud, armar, öron och svans följer efter i samma gung
             let b = td.slag(t);
-            let paslag = (PI * b).sin();   // −1 … 1, byter håll varje slag
-            let tyngd = (1. - ((b.rem_euclid(1.)) / 0.35).min(1.)).powi(2);   // tyngden på slaget
+            let fas = |lag: f64| (PI * (b - lag)).sin();   // −1 … 1, byter håll varje slag
+            let ner = (0.5 + 0.5 * (2. * PI * b).cos()).powf(1.5);   // mjuk sänkning på slaget
             let mut k = mjuk((t - td.musik - 0.3) / 0.6);
             if fig.akt == DansaIn {
-                // hoppar in från höger (två hopp), sedan dansar i fas med lammet
-                let ink = mjuk(tl / 1.0); pos[0] = mix(fig.x + 0.3, fig.x, ink);
-                if tl < 1.0 { let (kh, _) = hopp(tl, 0.5); pos[1] = 0.05 * kh; h.posen("vanster", 1. - ink); }
-                k *= mjuk((tl - 0.9) / 0.3);
+                // hoppar in från vänster (inte förbi radion), sedan dansar i fas med lammet. Från sandlådan börjar hoppen
+                // utanför bild (x − 0,45), annars där den stod
+                let x0 = fig.fran[0].max(fig.x - 0.45);
+                let ink = mjuk(tl / 1.4); pos[0] = mix(x0, fig.x, ink);
+                if tl < 1.4 { let (kh, _) = hopp(tl, 0.47); pos[1] = 0.05 * kh; h.posen("hoger", 1. - ink); }
+                k *= mjuk((tl - 1.3) / 0.3);
             }
-            h.min("jatteglad", 1.); h.posen("hurra", 0.85 * k);
-            h.p.luta += 7. * paslag * k * if fig.d == Djur::Kanin { -1. } else { 1. };
-            h.p.strack -= 0.05 * tyngd * k; h.p.bred += 0.03 * tyngd * k;
-            h.p.armar = h.p.armar.map(|a| a + 14. * paslag * k);
-            h.p.boj += 6. * paslag * k;
-            pos[1] += 0.008 * (1. - tyngd) * k;
+            let sid = if fig.d == Djur::Kanin { -1. } else { 1. };
+            h.min("jatteglad", 1.); h.posen("hurra", 0.8 * k);
+            h.p.luta += 6. * fas(0.) * k * sid;
+            h.p.strack -= 0.035 * ner * k; h.p.bred += 0.02 * ner * k;
+            h.p.boj += 5. * fas(0.12) * k * sid;
+            h.p.armar = [h.p.armar[0] + 16. * fas(0.25) * k, h.p.armar[1] - 16. * fas(0.25) * k];
+            h.p.oron = [h.p.oron[0] + 9. * fas(0.3) * k, h.p.oron[1] + 9. * fas(0.3) * k];
+            h.p.svans += 14. * fas(0.3) * k;
+            pos[0] += 0.006 * fas(0.05) * k * sid;
+            pos[1] += 0.006 * (1. - ner) * k;
         }
         Stege => {
             // klättrar upp, sitter en stund i toppen och åker ner
@@ -243,23 +286,42 @@ pub fn lage(r: &Rigg, fig: &Fig, rad: &Rad, t: f64, td: &Tid) -> Lage {
         }
         Gommer => {
             // 35: går in bakom rutschkanan och hukar, öronen sticker upp; 37: svansen vickar
-            let in_ = if rad.id == "35" { mjuk(tl / 1.6) } else { 1. };
-            pos[0] = mix(fig.x + 0.24, fig.x, in_);
+            // 35 går från där den dansade: först bakåt till höger om stegen (z −0,03), sedan bakom stegen och kanan (aldrig genom dem)
+            let (a, in_) = if rad.id == "35" { (mjuk(tl / 1.0), mjuk((tl - 1.0) / 1.2)) } else { (1., 1.) };
+            pos[0] = mix(mix(fig.fran[0], 0.24, a), fig.x, in_); pos[2] = mix(fig.fran[1], fig.z, a);
             if in_ < 1. { h.posen("vanster", 1.); h.steg(t * 0.9, 0.9 * (1. - in_), -0.6); }
             h.posen("huka", mjuk((in_ - 0.8) / 0.2)); h.min("fnissig", 1.); h.titt(0., 6., 1.);
             h.p.oron = h.p.oron.map(|o| o + 10. * (2. * PI * 1.2 * t).sin());
             if matches!(rad.id.as_str(), "37" | "52") { h.p.svans += 18. * (2. * PI * 2.5 * t).sin(); }
         }
         Tittar => {
-            let ut = mjuk((tl - 0.3) / 0.6);
-            pos[0] = mix(fig.x - 0.06, fig.x, ut);
+            // kliver fram från gömstället bakom kanan (fran) till höger om stegen, med små steg
+            let ut = mjuk((tl - 0.3) / 0.8);
+            pos[0] = mix(fig.fran[0], fig.x, ut); pos[2] = mix(fig.fran[1], fig.z, ut);
+            if ut < 1. && (fig.fran[0] - fig.x).abs() > 0.02 { h.steg(t * 1.1, 0.8 * (1. - ut), 0.6); }
             h.posen("lutaH", ut); h.min("fnissig", 1. - ut); h.min("skrattar", ut); h.titt(-10., 0., 1.);
         }
         Sitter => {
             pos = [TOPP[0], TOPP[2], TOPP[1] + 0.005];
-            h.posen("sitter", 1.); h.min("glad", 1.);
+            // 39: står nere vid kanans slut efter åket, så den går dit (framför kanan, z 0,22), klättrar upp och sätter sig
+            let klattra = (fig.fran[0] - TOPP[0]).hypot(fig.fran[1] - TOPP[1]) > 0.05;
+            let sitt = if klattra { mjuk((tl - 2.6) / 0.3) } else { 1. };
+            if klattra && tl < 2.9 {
+                let (fram, ga, in_, upp) = (mjuk(tl / 0.3), mjuk((tl - 0.3) / 0.9), mjuk((tl - 1.2) / 0.2), mjuk((tl - 1.4) / 1.1));
+                let x = mix(mix(fig.fran[0], STEGE_X, ga), TOPP[0], mjuk((tl - 2.4) / 0.3));
+                let z = mix(mix(fig.fran[1], 0.22, fram), TOPP[1] + 0.005, in_);
+                pos = [x, mix(0., TOPP[2], upp), z];
+                let gar = 1. - in_; let kl = in_ * (1. - sitt);
+                h.posen("hoger", gar); h.steg(t * 1.6, 1.1 * gar, 0.8);
+                if gar < 0.99 { let (k, _) = hopp(t, 0.4); pos[1] += 0.008 * k * gar; }
+                h.posen("nar", kl);
+                h.p.armar = [h.p.armar[0] + 25. * (2. * PI * t / 0.7).sin() * kl, h.p.armar[1] - 25. * (2. * PI * t / 0.7).sin() * kl];
+                h.p.ben_y = [h.p.ben_y[0] - 18. * (2. * PI * t / 0.7).sin().max(0.) * kl, h.p.ben_y[1] - 18. * (-(2. * PI * t / 0.7).sin()).max(0.) * kl];
+                h.min("glad", 1.); h.titt(6., -10., kl);
+            }
+            h.posen("sitter", sitt); h.min("glad", 1.);
             // tittar ut över lekplatsen: från ena sidan till den andra
-            let v = (2. * PI * t / 4.2).sin(); h.titt(10. * v, 8., 1.); h.p.rikt += 0.25 * v;
+            let v = (2. * PI * t / 4.2).sin(); h.titt(10. * v, 8., sitt); h.p.rikt += 0.25 * v * sitt;
         }
         Glad => { h.min("glad", 1.); h.titt(if fig.d == Djur::Kanin { 8. } else if fig.d == Djur::Kyc { -8. } else { 0. }, 0., 1.); }
         Jubel => {
@@ -271,7 +333,21 @@ pub fn lage(r: &Rigg, fig: &Fig, rad: &Rad, t: f64, td: &Tid) -> Lage {
     }
     // svar på Malins ord: ett litet nick strax efter repliken börjat (inte i åket eller hoppen)
     if matches!(fig.akt, Glad | Sitter | Star) { h.nick(t - m - 0.8); }
-    (Lage { pos, f: r.rena_ogon(&h.f, t), p: h.p, damm, spade })
+    Lage { pos, f: r.rena_ogon(&h.f, t), p: h.p, damm, spade }
+}
+
+/// ett djur som inte är med i raden står kvar där det slutade sin senaste rad (`sist` i raden `src`) och tittar på den som gör något
+/// (`mot` = dess x). Sitter, gömmer sig och tittar fram fortsätter som förut; i sandlådan hukar den med spaden.
+pub fn vila(r: &Rigg, sist: &Fig, src: &Rad, t: f64, td: &Tid, mot: Option<f64>) -> Lage {
+    use Akt::*;
+    if matches!(sist.akt, Sitter | Topp | Gommer | Tittar) { let mut l = lage(r, sist, src, t, td); l.damm = 0.; return l; }
+    let slut = lage(r, sist, src, src.s + src.d - 0.001, td).pos;
+    let mut h = H::ny(r, t, if sist.d == Djur::Kyc { 3.0 } else { 4.0 });
+    h.min("glad", 1.);
+    if let Some(m) = mot { if (m - slut[0]).abs() > 0.03 { h.titt(10. * (m - slut[0]).signum(), 0., 1.); } }
+    let (mut pos, mut spade) = ([slut[0], 0., slut[2]], None);
+    if sist.akt == Grav { h.posen("huka", 1.); h.p.rikt = 0.5; h.p.armar[1] -= 10.; pos[1] = slut[1]; spade = Some(0.); }
+    Lage { pos, f: r.rena_ogon(&h.f, t), p: h.p, damm: 0., spade }
 }
 
 /// åket: tl sekunder in i åket. Före: sitter i toppen och tar sats; efter: landar och skrattar

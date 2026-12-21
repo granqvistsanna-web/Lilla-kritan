@@ -71,7 +71,7 @@ export const RADER = [
     { plats: 'Kaninen, halvnära', bild: 'Kaninen hoppar **först**. **Gisspaus 2,5 s**', ljud: [[FX('hopp-mjuk'), 0.1, 0.4], [FX('hopp-mjuk', 2), 2.2, 0.4]], s: { vy: 'mid', g: SX, k: [scen('k-hopp', 0.05)] } },
     { plats: 'Helbild', bild: 'Kaninen landar', ljud: [[FX('landa-mjuk'), 0.1, 0.35]], s: { vy: 'bred', k: [scen('k-land')] } },
     { plats: 'Närbild fötterna', bild: 'Närbild på fötterna i hoppet', ljud: [[FX('hopp-mjuk', 3), 0.2, 0.4]], s: { vy: 'fot', k: [scen('k-hopp', 0.03)] } },
-    { plats: 'Halvbild', bild: 'Det höga hoppet, öronen släpar efter', ljud: [[FX('boing'), 0.2, 0.25], [FX('landa-mjuk', 2), 1.6, 0.35]], s: { vy: 'bred', k: [scen('k-hopp', 0.12)] } }]),
+    { plats: 'Halvbild', bild: 'Det höga hoppet, öronen släpar efter', ljud: [[FX('boing'), 0.2, 0.25], [FX('landa-mjuk', 2), 1.6, 0.35], [FX('fniss', 3), 2.05, 0.4]], s: { vy: 'bred', k: [scen('k-hopp', 0.12)] } }]),
   // ---- 2 vinkar (kycklingen) ----
   ...slinga('07', [
     { plats: 'Kycklingen, halvnära', bild: 'Kycklingen vinkar **först**. Gisspaus', ljud: [[FX('fagelunge-pip'), 0.1, 0.5]], s: { vy: 'mid', g: SX, k: [scen('c-vinkar')] } },
