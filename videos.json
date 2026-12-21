@@ -18980,6 +18980,13 @@
       "duration": 2.0,
       "rendered": "2026-12-21 20:03 (urklipp ur förhandsvisningen kritig-prov.mp4 (prov 5), demo)",
       "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp/01-springer-in.mp4"
+     },
+     {
+      "v": 2,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-01-springer-in-v2-1221-2046.mp4",
+      "duration": 2.0,
+      "rendered": "2026-12-21 20:46 (v1: prov 6 utan horisontdinor, fåglar och gnistor)",
+      "file": "produktion/da2/stenar-till-frukten/klipp/01-springer-in-v1.mp4"
      }
     ],
     "namn": "01-springer-in",
