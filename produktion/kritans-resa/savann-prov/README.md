@@ -24,4 +24,6 @@ bash verktyg/rendera-plats.sh bash -c "cd produktion/kritans-resa/savann-prov/ff
 bash verktyg/rendera-plats.sh bash verktyg/kritovergang/skarv.sh produktion/kritans-resa/intro/film/intro-savannen.mp4 produktion/kritans-resa/savann-prov/savann-prov-kropp.mp4 b-f28d3c produktion/kritans-resa/savann-prov/savann-prov.mp4
 ```
 
+**Nallen i stället för katten** (Sanna 21/12: *"instead of cat … try a cute teddy"*): bygg med `--features nalle` (filmerna `savann-prov-nalle-kropp.mp4` och `savann-prov-nalle.mp4`). Nallen är [`../../meshy-prov/nalle/`](../../meshy-prov/nalle/README.md), exporterad med `exportera-katt.mjs nalle`. Skillnaderna i koden: mörkbruna ögon, en mörk rund nos i stället för den rosa trekanten, pälsmasken släpper igenom brunt (över 0,45 i stället för 0,6) och kameran går 1,37 gånger längre bort (nallens huvud är så mycket större). Utan flaggan blir det katten som förut.
+
 Stillbilder (kroppens tid, 0 s = fönstret): `cargo run --release -q -- frame 2s,7s,17s -o prov` i `fframes/`, genom `rendera-plats.sh`.

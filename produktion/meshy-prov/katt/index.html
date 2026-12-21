@@ -84,12 +84,14 @@ function plattTextur(img, antal) {
   const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 // ?modell=40k: den omgjorda katten (remesh 41 000 trianglar, Sanna 21/12 "remesh to have better model") i mappen 40k/
-const MAPP = q.get('modell') ? q.get('modell') + '/' : '';
-const TROJA = q.get('troja') === '0' ? null : await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = MAPP + 'katt-trojan.png'; });
+// ?figur=nalle: nallen (Sanna 21/12, Kritans resa) i ../nalle/ med filerna nalle-*.
+const FIG = q.get('figur') || 'katt';
+const MAPP = FIG !== 'katt' ? `../${FIG}/` : q.get('modell') ? q.get('modell') + '/' : '';
+const TROJA = q.get('troja') === '0' ? null : await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = MAPP + FIG + '-trojan.png'; });
 const ORA_ROSA = await new Promise(ok => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d');
-  g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height); for (let k = 0; k < d.data.length; k += 4) { d.data[k + 3] = d.data[k]; } g.putImageData(d, 0, 0); ok(c); }; i.onerror = () => ok(null); i.src = MAPP + 'katt-ora-rosa.png'; });   // gråskalan blir alfa
+  g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height); for (let k = 0; k < d.data.length; k += 4) { d.data[k + 3] = d.data[k]; } g.putImageData(d, 0, 0); ok(c); }; i.onerror = () => ok(null); i.src = MAPP + FIG + '-ora-rosa.png'; });   // gråskalan blir alfa
 const ladda = f => new GLTFLoader().loadAsync(f);
-const [rigg, gangF, springF] = await Promise.all(['katt-rigg.glb', 'katt-gang.glb', 'katt-spring.glb'].map(f => ladda(MAPP + f)));
+const [rigg, gangF, springF] = await Promise.all(['-rigg.glb', '-gang.glb', '-spring.glb'].map(f => ladda(MAPP + FIG + f)));
 const katt = rigg.scene; let kropp;
 katt.traverse(o => o.isSkinnedMesh && (kropp = o));
 // ?diag: hörnen i bindrummet och trianglarna, för katt-ben.py (node katt-diag.mjs); tidigt, så att den går innan öron- och svansbenen finns (ny modell)
@@ -97,7 +99,72 @@ if (q.has('diag')) { const pos = kropp.geometry.attributes.position, v = new THR
   for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(kropp.bindMatrix); V.push([+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]); }
   window.DIAG = { V, index: Array.from(kropp.geometry.index.array) }; }
 const STIL = q.get('stil') || 'platt';   // ?stil=tex visar Meshys textur som den är
-const KARTA = STIL === 'tex' ? kropp.material.map : plattTextur(kropp.material.map.image, +(q.get('farger') || 1));
+const KARTA = STIL === 'tex' ? kropp.material.map : plattTextur(kropp.material.map.image, +(q.get('farger') || (FIG === 'nalle' ? 4 : 1)));
+// nallen: Meshys textur blödde tröjans rött in på huvudet (röda prickar på kinden). Huvudets trianglar (över 62 cm) ritas som mask i UV,
+// och rött inom masken blir pälsens bruna (den vanligaste färgen där).
+if (FIG === 'nalle' && STIL !== 'tex') { const c = KARTA.image, N = c.width, g = c.getContext('2d'), m = document.createElement('canvas'); m.width = m.height = N; const mg = m.getContext('2d');
+  const P = kropp.geometry.attributes.position, U = kropp.geometry.attributes.uv, ix = kropp.geometry.index.array, v = new THREE.Vector3(), hog = i => v.fromBufferAttribute(P, i).applyMatrix4(kropp.bindMatrix).y > 0.62;
+  mg.fillStyle = '#fff'; mg.strokeStyle = '#fff'; mg.lineWidth = 3;
+  for (let k = 0; k < ix.length; k += 3) { const t = [ix[k], ix[k + 1], ix[k + 2]]; if (!t.every(hog)) continue;
+    mg.beginPath(); t.forEach((i, j) => mg[j ? 'lineTo' : 'moveTo'](U.getX(i) * N, U.getY(i) * N)); mg.closePath(); mg.fill(); mg.stroke(); }
+  const d = g.getImageData(0, 0, N, N), px = d.data, mk = mg.getImageData(0, 0, N, N).data, rod = k => px[k] > 150 && px[k + 1] < 90 && px[k + 2] < 90, n = {};
+  for (let k = 0; k < px.length; k += 4) if (mk[k] > 128 && !rod(k)) { const h = px[k] << 16 | px[k + 1] << 8 | px[k + 2]; n[h] = (n[h] || 0) + 1; }
+  const b = +Object.keys(n).reduce((a, h) => n[h] > (n[a] || 0) ? h : a, 0);
+  for (let k = 0; k < px.length; k += 4) if (mk[k] > 128 && rod(k)) { px[k] = b >> 16; px[k + 1] = b >> 8 & 255; px[k + 2] = b & 255; }
+  g.putImageData(d, 0, 0); KARTA.needsUpdate = true; }
+// nallen: färgfälten jämnas (flimrade på tröjan, Sanna 21/12 "t-shirt is a bit flickery"): varje texel får den vanligaste färgen
+// i en ruta på 9 × 9 (räknat med summerade tabeller per färg), så att småprickar försvinner och kanterna blir släta
+if (FIG === 'nalle' && STIL !== 'tex') { const c = KARTA.image, N = c.width, g = c.getContext('2d'), d = g.getImageData(0, 0, N, N), px = d.data, R = 4;
+  const fa = [], lab = new Uint8Array(N * N);
+  for (let i = 0; i < N * N; i++) { const h = px[4 * i] << 16 | px[4 * i + 1] << 8 | px[4 * i + 2]; let j = fa.indexOf(h); if (j < 0) { j = fa.length; fa.push(h); } lab[i] = j; }
+  const bast = new Int32Array(N * N).fill(-1), basti = new Uint8Array(N * N), S = new Int32Array((N + 1) * (N + 1));
+  for (let L = 0; L < fa.length; L++) { S.fill(0);
+    for (let y = 0; y < N; y++) { let rad = 0; for (let x = 0; x < N; x++) { rad += lab[y * N + x] === L; S[(y + 1) * (N + 1) + x + 1] = S[y * (N + 1) + x + 1] + rad; } }
+    for (let y = 0; y < N; y++) { const y0 = Math.max(0, y - R), y1 = Math.min(N, y + R + 1);
+      for (let x = 0; x < N; x++) { const x0 = Math.max(0, x - R), x1 = Math.min(N, x + R + 1), n = S[y1 * (N + 1) + x1] - S[y0 * (N + 1) + x1] - S[y1 * (N + 1) + x0] + S[y0 * (N + 1) + x0];
+        if (n > bast[y * N + x]) { bast[y * N + x] = n; basti[y * N + x] = L; } } } }
+  for (let i = 0; i < N * N; i++) { const h = fa[basti[i]]; px[4 * i] = h >> 16; px[4 * i + 1] = h >> 8 & 255; px[4 * i + 2] = h & 255; }
+  g.putImageData(d, 0, 0); KARTA.needsUpdate = true; }
+// nallen: svaga kritdrag som päls (Sanna 21/12: "add some crayon strokes that should look like teddy fur, very subtle just to add some texture"):
+// korta drag, lite ljusare och mörkare än pälsen, bara på pälsens färg. ?pals_drag=styrka (0.07), 0 stänger av
+if (FIG === 'nalle' && STIL !== 'tex' && +(q.get('pals_drag') ?? 0.07) > 0) { const c = KARTA.image, N = c.width, g = c.getContext('2d'), d = g.getImageData(0, 0, N, N), px = d.data, S = +(q.get('pals_drag') ?? 0.07);
+  const n = {}; for (let k = 0; k < px.length; k += 4 * 7) { const h = px[k] << 16 | px[k + 1] << 8 | px[k + 2]; n[h] = (n[h] || 0) + 1; }
+  const pals = +Object.keys(n).reduce((a, h) => n[h] > (n[a] || 0) ? h : a, 0), [pr, pg, pb] = [pals >> 16, pals >> 8 & 255, pals & 255];
+  const ar = new Float32Array(N * N);                                   // ljushetsändring per texel, −1–1
+  let fro = 20261221; const slump = () => (fro = (fro * 1664525 + 1013904223) >>> 0) / 4294967296;
+  for (let i = 0; i < N * N / 70; i++) { const x0 = slump() * N, y0 = slump() * N, vin = 1.35 + (slump() - 0.5) * 0.7, l = 7 + slump() * 9, t = slump() < 0.5 ? -1 : 1, b = 0.6 + slump() * 0.4;
+    for (let s = 0; s <= l; s += 0.7) { const x = Math.round(x0 + Math.cos(vin) * s), y = Math.round(y0 + Math.sin(vin) * s); if (x < 0 || y < 0 || x >= N || y >= N) continue;
+      const avt = Math.sin(Math.PI * s / l); ar[y * N + x] += t * b * avt; } }   // draget tunnas av i ändarna, som en krita
+  for (let i = 0, k = 0; i < N * N; i++, k += 4) { if (!ar[i] || px[k] !== pr || px[k + 1] !== pg || px[k + 2] !== pb) continue;
+    const f = 1 + Math.max(-1, Math.min(1, ar[i])) * S; px[k] = Math.min(255, pr * f); px[k + 1] = Math.min(255, pg * f); px[k + 2] = Math.min(255, pb * f); }
+  g.putImageData(d, 0, 0); KARTA.needsUpdate = true; }
+// nallen: rosa kritränder i tröjan (Sanna 21/12: "try to add some pink crayon stripes to teddy t.shirt", "make stripes look more natural
+// and follow shirt"). Ränderna ritas i texturen efter kroppens form i bindposen: vågräta runt kroppen, runt armen på ärmarna (|x| > ?arm_x),
+// med ojämn kritkant och korn. ?rand=avstånd,bredd i m (0.065,0.022), ?rand=0 stänger av
+if (FIG === 'nalle' && STIL !== 'tex' && q.get('rand') !== '0') { const c = KARTA.image, N = c.width, g = c.getContext('2d'), d = g.getImageData(0, 0, N, N), px = d.data;
+  const [AV, BR] = (q.get('rand') || '0.065,0.022').split(',').map(Number), AX = +(q.get('arm_x') || 0.2), ARM_Y = +(q.get('arm_y') || 0.47), FARG = [247, 168, 196];
+  const G = kropp.geometry, P = G.attributes.position, U = G.attributes.uv, ix = G.index.array, v = new THREE.Vector3(), B = [];
+  for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(kropp.bindMatrix); B.push([v.x, v.y, v.z]); }
+  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const rod = k => px[k] > 150 && px[k + 1] < 90 && px[k + 2] < 90;
+  for (let t = 0; t < ix.length; t += 3) { const a = ix[t], b = ix[t + 1], e = ix[t + 2];
+    const u = [a, b, e].map(i => [U.getX(i) * N, U.getY(i) * N]);
+    const x0 = Math.max(0, Math.floor(Math.min(u[0][0], u[1][0], u[2][0]))), x1 = Math.min(N - 1, Math.ceil(Math.max(u[0][0], u[1][0], u[2][0])));
+    const y0 = Math.max(0, Math.floor(Math.min(u[0][1], u[1][1], u[2][1]))), y1 = Math.min(N - 1, Math.ceil(Math.max(u[0][1], u[1][1], u[2][1])));
+    const den = (u[1][1] - u[2][1]) * (u[0][0] - u[2][0]) + (u[2][0] - u[1][0]) * (u[0][1] - u[2][1]); if (Math.abs(den) < 1e-9) continue;
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const k = 4 * (y * N + x); if (!rod(k)) continue;
+      const px_ = x + 0.5, py = y + 0.5;
+      const l0 = ((u[1][1] - u[2][1]) * (px_ - u[2][0]) + (u[2][0] - u[1][0]) * (py - u[2][1])) / den, l1 = ((u[2][1] - u[0][1]) * (px_ - u[2][0]) + (u[0][0] - u[2][0]) * (py - u[2][1])) / den, l2 = 1 - l0 - l1;
+      if (l0 < -0.02 || l1 < -0.02 || l2 < -0.02) continue;
+      const X = l0 * B[a][0] + l1 * B[b][0] + l2 * B[e][0], Y = l0 * B[a][1] + l1 * B[b][1] + l2 * B[e][1], Z = l0 * B[a][2] + l1 * B[b][2] + l2 * B[e][2];
+      const ax = Math.abs(X), arm = ax > AX && Y > ARM_Y, s = arm ? ax - AX + 0.01 : Y;   // ärm bara i armhöjd, magen är bredare                                   // ärmen: avstånd längs armen
+      const along = arm ? Math.atan2(Y - 0.5, Z) * 0.08 : Math.atan2(X, Z) * 0.12;            // runt kroppen eller armen
+      const vag = 0.0009 * Math.sin(along * 60 + s * 30) + 0.0005 * Math.sin(along * 300 + 1.3) + 0.0007 * (hash(Math.round(along * 400), Math.round(s / AV)) - 0.5);  // kritkanten vågar lite
+      const f = ((s + vag) / AV % 1 + 1) % 1; if (f > BR / AV) continue;
+      const kant = Math.min(f, BR / AV - f) / (BR / AV);                                         // 0 vid kanten, 0,5 i mitten
+      const korn = hash(x, y), tack = Math.min(1, 0.55 + kant * 1.6) * (korn < 0.18 ? 0.35 : 1);    // korn: röda prickar syns genom
+      for (let j = 0; j < 3; j++) px[k + j] = Math.round(px[k + j] + (FARG[j] - px[k + j]) * tack * 0.92); } }
+  g.putImageData(d, 0, 0); KARTA.needsUpdate = true; }
 // lite djup (Sanna 20/12: "add slight depth to cat"): mjuk toon i tre steg, ljusa sidan i texturens egen färg, skuggsidan ca 12 % mörkare; ?djup=0 helt platt
 // (r160: ljuset delas med π, så omgivningen 2,14 + solen 1,07 ger 1,02 i ljuset och 0,89 i skuggan)
 const DJUP = q.get('djup') !== '0';
@@ -106,7 +173,7 @@ kropp.material = DJUP ? new THREE.MeshToonMaterial({ map: KARTA, gradientMap: to
 sol.intensity = 1.07; scen.add(new THREE.AmbientLight(0xffffff, 2.14));
 // ben i öronen och svansen (Sanna 20/12: "Bones in ears and tail"): Meshy gav bara kroppen ben. Positionerna och vikterna är räknade i Python
 // längs ytan från spetsarna (katt-ben.json, se README). De läggs till skelettet här, och huden binds om.
-{ const EB = await (await fetch(MAPP + 'katt-ben.json')).json(); katt.updateMatrixWorld(true);
+{ const EB = await (await fetch(MAPP + FIG + '-ben.json')).json(); katt.updateMatrixWorld(true);
   const sk = kropp.skeleton, finns = n => sk.bones.find(b => b.name === 'mixamorig' + n);
   const hb = finns('Head'), X0 = hb.matrixWorld.clone().multiply(sk.boneInverses[sk.bones.indexOf(hb)]);   // vilan: benets värld × dess invers
   const tillV = a => new THREE.Vector3(...a).applyMatrix4(X0).applyMatrix4(kropp.bindMatrixInverse).applyMatrix4(kropp.matrixWorld);   // bindrummet → världen
@@ -123,7 +190,7 @@ sol.intensity = 1.07; scen.add(new THREE.AmbientLight(0xffffff, 2.14));
   { const P = kropp.geometry.attributes.position, v = new THREE.Vector3(), ARMBEN = /Shoulder|Arm|Hand/;
     const hu = ix('Head'), na = ix('Neck');
     for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(kropp.bindMatrix);
-      const huvud = v.y > 0.575, hals = v.y > 0.555 && Math.abs(v.x) < 0.09; if (!huvud && !hals) continue;
+      const [HU, HA] = FIG === 'nalle' ? [0.60, 0.58] : [0.575, 0.555], huvud = v.y > HU, hals = v.y > HA && Math.abs(v.x) < 0.09; if (!huvud && !hals) continue;
       let flytt = 0; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > 0 && ARMBEN.test(ny.bones[si.getComponent(i, k)].name)) { flytt += w; sw.setComponent(i, k, 0); } }
       if (!flytt) continue; const mal = huvud ? hu : na; let lagd = false;
       for (let k = 0; k < 4; k++) if (sw.getComponent(i, k) > 0 && si.getComponent(i, k) === mal) { sw.setComponent(i, k, sw.getComponent(i, k) + flytt); lagd = true; break; }
@@ -240,13 +307,13 @@ const huvud0 = VARLD(BEN.Head), topp = VARLD(BEN.HeadTop_End);
 function traff(x, y, z0 = 5) { ray.set(new THREE.Vector3(x, y, z0), new THREE.Vector3(0, 0, -1)); return ray.intersectObject(kropp, false)[0]; }
 const HB = (() => { const yc = huvud0.y + 0.55 * (topp.y - huvud0.y); ray.set(new THREE.Vector3(5, yc, huvud0.z), new THREE.Vector3(-1, 0, 0)); const a = ray.intersectObject(kropp, false)[0];
   return a ? Math.abs(a.point.x - huvud0.x) : 0.5 * (topp.y - huvud0.y); })();
-const [OX, OY] = (q.get('ogon') || '0.36,0.12').split(',').map(Number);
+const [OX, OY] = (q.get('ogon') || (FIG === 'nalle' ? '0.44,0.2' : '0.36,0.12')).split(',').map(Number), NY = +(q.get('nos') || (FIG === 'nalle' ? 0.06 : -0.16));   // nallen: ögonen utanför nosen
 const FY = huvud0.y + +(q.get('ansikte') || 0.42) * (topp.y - huvud0.y);   // ansiktets mitt (nosen ligger lite under)
 const inv = new THREE.Matrix4().copy(BEN.Head.matrixWorld).invert();
 function fast(x, y) { const t = traff(huvud0.x + x * HB, FY + y * HB); if (!t) return null;
   const n = t.face.normal.clone().transformDirection(kropp.matrixWorld).normalize();
   return { p: t.point.clone().applyMatrix4(inv), n: n.transformDirection(inv) }; }
-const OGON = [fast(-OX, OY), fast(OX, OY)], NOS = fast(0, -0.16), KINDER = [fast(-0.58, -0.18), fast(0.58, -0.18)];
+const OGON = [fast(-OX, OY), fast(OX, OY)], NOS = fast(0, NY), KINDER = [fast(-0.58, -0.18), fast(0.58, -0.18)];
 window.ANSIKTE = { HB, OGON, NOS, KINDER };
 const varld = k => [k.p.clone().applyMatrix4(BEN.Head.matrixWorld), k.n.clone().transformDirection(BEN.Head.matrixWorld)];
 const mjukk = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };

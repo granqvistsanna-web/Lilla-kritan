@@ -85,7 +85,15 @@ const RUTA_H: f64 = 940.;
 const PAPPER: &str = "#F6EFE4";
 const KONTUR: u32 = 0x7d5a52;
 const KONTUR_TJOCK: f32 = 0.0055;
-const KONTURDJUP: f32 = 0.03;
+/// nallens kritljus: ljusbildens del över LJ_TROSKEL (medel av RGB) blir korn, styrka NALLE_LJUS=… (0,25)
+/// tröjans rosa ränder: färg, avstånd och bredd i bild (px)
+const RAND_FARG: &str = "#F7A8C4"; const RAND_AVST: f64 = 62.; const RAND_BRED: f64 = 20.;
+/// nallens kritskugga: ljusbildens del under SK_TROSKEL (medel av RGB) blir korn, styrka NALLE_SKUGGA=… (0,3)
+const SK_K: f64 = 4.; const SK_TROSKEL: f64 = 0.6;
+fn nalle_skugga() -> f64 { std::env::var("NALLE_SKUGGA").ok().and_then(|v| v.parse().ok()).unwrap_or(0.3) }
+const LJ_K: f64 = 8.; const LJ_TROSKEL: f64 = 0.9;
+fn nalle_ljus() -> f64 { std::env::var("NALLE_LJUS").ok().and_then(|v| v.parse().ok()).unwrap_or(0.25) }
+const KONTURDJUP: f32 = if NALLE { 0.06 } else { 0.03 };   // nallen: djupare, annars sticker konturen fram vid tröjans fållar och flimrar
 
 fn kl(x: f64) -> f64 { x.clamp(0., 1.) }
 fn mjuk(x: f64) -> f64 { let x = kl(x); x * x * (3. - 2. * x) }
@@ -109,6 +117,8 @@ fn fart(t: f64) -> f64 {
 // ---- katten ----
 struct Punkt { p: Vec3, n: Vec3 }
 struct Katt {
+    /// nallens sittklipp (Meshy "Sitting Clap", data/nalle-sitt.json): leden och dess rotationer per bild (30 bilder/s)
+    sitt: Vec<(String, NodeId, Vec<Quat>)>,
     root: NodeId,
     spok_root: NodeId,
     offset: u32,
@@ -127,6 +137,28 @@ struct Katt {
     nos: Punkt,
     kinder: Vec<Punkt>,
 }
+
+/// figuren: katten, eller nallen med `--features nalle` (Sanna 21/12: "instead of cat … try a cute teddy"; ../exportera-katt.mjs nalle).
+/// Nallen har mörkbruna ögon och en mörk rund nos överst på nosplattan.
+#[cfg(not(feature = "nalle"))]
+const FIG: (&[u8], &str, [&str; 2]) = (include_bytes!("../data/katt.glb"), include_str!("../data/katt.json"), ["#7A9A34", "#9DB84E"]);
+#[cfg(feature = "nalle")]
+const FIG: (&[u8], &str, [&str; 2]) = (include_bytes!("../data/nalle.glb"), include_str!("../data/nalle.json"), ["#4A2A1A", "#6E4630"]);
+const NALLE: bool = cfg!(feature = "nalle");
+#[cfg(feature = "nalle")] const FIG_SITT: &str = include_str!("../data/nalle-sitt.json");
+#[cfg(not(feature = "nalle"))] const FIG_SITT: &str = "{}";
+/// hur mycket av rörelsen nallen behåller (1 = som katten)
+const RORELSE: f32 = 0.3;
+/// nallen sänkt (m) och lutad fram (grader) vid rutan; NALLE_POSE=sänkt,lutning för prov
+fn nalle_pose() -> [f64; 2] {
+    let mut p = [0., 0.];
+    if let Ok(v) = std::env::var("NALLE_POSE") { for (i, x) in v.split(',').enumerate().take(2) { if let Ok(x) = x.parse() { p[i] = x; } } }
+    p
+}
+/// pälsmasken: kattens vita päls ljusare än 0,6; nallens bruna (ca 0,54) över 0,45, men inte tröjan (0,28) eller konturen (0,39)
+const PALS_TROSKEL: &str = if NALLE { "0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1" } else { "0 0 0 1 1" };
+/// nallens huvud är ca 1,37 gånger kattens (HB), så kameran går lika mycket längre bort
+const KAM_SKALA: f32 = if NALLE { 1.37 } else { 1. };
 
 const BEN: [&str; 23] = ["Hips", "Spine", "Spine2", "Neck", "Head", "LeftShoulder", "RightShoulder", "LeftArm", "RightArm", "LeftForeArm", "RightForeArm", "LeftHand", "RightHand", "LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg",
     "oraV", "oraH", "svans0", "svans1", "svans2", "svans3"];
@@ -174,8 +206,8 @@ fn slata(g: &mut Geometry, varv: usize) {
 
 impl Katt {
     fn ny(farg: &mut Scene, mask: &mut Scene) -> Self {
-        let model = Model::from_gltf(include_bytes!("../data/katt.glb")).expect("katt.glb");
-        let j: Value = serde_json::from_str(include_str!("../data/katt.json")).expect("katt.json");
+        let model = Model::from_gltf(FIG.0).expect("figurens glb");
+        let j: Value = serde_json::from_str(FIG.1).expect("figurens json");
         let mut ut = None;
         for (i, sc) in [farg, mask].into_iter().enumerate() {
             let inst = model.add_to(sc, None);
@@ -184,7 +216,13 @@ impl Katt {
             let geo = sc[mid].mesh_mut().unwrap().geometry.clone();
             { let m = sc[mid].mesh_mut().unwrap();
               if i == 0 { let mut mat = Material::unlit(Rgb::WHITE); mat.map = m.material.map.clone(); m.material = mat; }
-              else { m.material = Material::standard(Rgb::WHITE).roughness(1.).metalness(0.).env_intensity(0.); }
+              else { m.material = Material::standard(Rgb::WHITE).roughness(1.).metalness(0.).env_intensity(0.);
+                     // nallens tyg (Sanna 21/12: "more fabric material for teddy"): normalkartan ur meshy-prov/nalle/nalle-tyg.py, bara i ljuset
+                     #[cfg(feature = "nalle")] {
+                         let tyg = Texture::decode_linear(include_bytes!("../data/nalle-tyg.png")).expect("nalle-tyg.png");
+                         m.material.normal_map = Some(std::sync::Arc::new(tyg));
+                         m.material.normal_scale = std::env::var("TYG").ok().and_then(|s| s.parse().ok()).unwrap_or(1.);
+                     } }
               m.cast_shadow = false; }
             // spökskelettet med konturskalet
             let spok = model.add_to(sc, None);
@@ -202,7 +240,15 @@ impl Katt {
                 let tk = &j["tecken"];
                 let v3 = |a: &Value| vec3(f(&a[0]), f(&a[1]), f(&a[2]));
                 let pk = |a: &Value| Punkt { p: v3(&a["p"]), n: v3(&a["n"]) };
-                ut = Some(Katt { root: inst.root, spok_root: spok.root, offset: inst.offset, spok_offset: spok.offset, len: inst.len, ben, vila,
+                // nallens sittklipp: bild 0 är den lugna sittposen, bild 8– klappar händerna
+                let sitt = if NALLE {
+                    let sj: Value = serde_json::from_str(FIG_SITT).expect("nalle-sitt.json");
+                    sj["ben"].as_object().unwrap().iter().filter_map(|(n, v)| {
+                        let id = inst.find(sc, n)?;
+                        Some((n.clone(), id, v.as_array().unwrap().iter().map(|q| Quat::from_xyzw(f(&q[0]), f(&q[1]), f(&q[2]), f(&q[3]))).collect()))
+                    }).collect()
+                } else { vec![] };
+                ut = Some(Katt { sitt, root: inst.root, spok_root: spok.root, offset: inst.offset, spok_offset: spok.offset, len: inst.len, ben, vila,
                     arm: [f(&tk["ARM"]["Left"]), f(&tk["ARM"]["Right"])], kna: [f(&tk["KNA"]["Left"]), f(&tk["KNA"]["Right"])],
                     ora_bak: [f(&tk["ORA_BAK"]["V"]), f(&tk["ORA_BAK"]["H"])], ora_ut: [f(&tk["ORA_UT"]["V"]), f(&tk["ORA_UT"]["H"])],
                     sv_upp: f(&tk["SV_UPP"]), sv_axel: v3(&tk["SV_AXEL"]),
@@ -248,8 +294,16 @@ impl Katt {
     }
     /// står vid rutan (Sanna 21/12: "cats bottom body looks odd sitting"): benen raka under väggen,
     /// armarna fram så att tassarna vilar på rutans nedre kant
+    /// sittklippets bild f (mellan bilderna mjukt), bara lederna där vikt > 0 blandas in; filt väljer lederna
+    fn sitt_bild(&self, sc: &mut Scene, f: f64, vikt: f32, filt: impl Fn(&str) -> bool) {
+        for (n, id, q) in &self.sitt { if !filt(n) { continue; }
+            let i = (f.max(0.) as usize).min(q.len() - 1); let j = (i + 1).min(q.len() - 1); let u = (f - i as f64).clamp(0., 1.) as f32;
+            let m = q[i].slerp(q[j], u); sc[*id].rotation = sc[*id].rotation.slerp(m, vikt); }
+    }
     fn vid_rutan(&self, sc: &mut Scene) {
         for k in 0..self.len { sc[NodeId(self.offset + k)].rotation = self.vila[k as usize]; }
+        // nallen sitter som Meshys "Sitting Clap" bild 0: tassarna vilar på knäna (Sanna 21/12: "sitting position and arms look more natural")
+        if NALLE { self.sitt_bild(sc, 0., 1., |n| !n.contains("Hips")); return; }
         for (i, s) in ["Left", "Right"].iter().enumerate() {
             // närmre armen (höger, mot kameran) lite ut från kroppen, så att den inte trycks in i bröstet (Sanna 21/12: "smooth the chest")
             let (ned, fram) = if i == 1 { (ARM_NED - NARA_UT, ARM_FRAM + NARA_FRAM) } else { (ARM_NED, ARM_FRAM) };
@@ -350,7 +404,41 @@ impl Prov {
     fn s(&self, t: f64) -> f64 { let i = (t * 120.).clamp(0., (self.vag.len() - 2) as f64); let a = i.floor() as usize; self.vag[a] + (self.vag[a + 1] - self.vag[a]) * (i - a as f64) }
 
     /// kattens pose vid t (båda scenerna), returnerar minen
+    /// nallen rör sig lite (Sanna 21/12: "minimal movement, no wave"): hela posen blandas mot en stilla grundpose
+    /// (vid rutan, huvudet lite vänt mot kameran), bara RORELSE av rörelsen är kvar; ansiktets uttryck är som förut
     fn posera(&self, sc: &mut Scene, t: f64, bild_b: bool) -> Min {
+        let min = self.posera_full(sc, t, bild_b);
+        if !NALLE { return min; }
+        let k = &self.katt;
+        let nu: Vec<Quat> = (0..k.len).map(|i| sc[NodeId(k.offset + i)].rotation).collect();
+        let y = sc[k.root].position.y;
+        k.vid_rutan(sc);
+        k.huvud(sc, -8., SIDA, 0.);
+        for i in 0..k.len { let n = NodeId(k.offset + i); sc[n].rotation = sc[n].rotation.slerp(nu[i as usize], RORELSE); }
+        // klappar som i klippet när klistermärket poppar (giraffen och lejonet): bild 8–32, in och ut på 0,25 s
+        let (_, te) = episod(t);
+        let kv = fonster(te, POP + 0.05, POP + 0.85, 0.25) as f32;
+        if kv > 0.01 {
+            // egen klapp (Sanna 21/12: "hand dont touch on clap"; klippets klapp låg nere i knät och nallens armar är för korta):
+            // armarna fram och in, underarmarna upp, tassarna möts framför bröstet 3 gånger. NALLE_KLAPP=fram,in,underarm,öppen,upp
+            let mut p = [-55., 115., -60., 30., 25.];
+            if let Ok(v) = std::env::var("NALLE_KLAPP") { for (i, x) in v.split(',').enumerate().take(5) { if let Ok(x) = x.parse() { p[i] = x; } } }
+            let ihop = 0.5 - 0.5 * (2. * PI * (te - POP - 0.05).max(0.) / 0.27).cos();   // 0 öppen, 1 ihop
+            let kv = kv as f64;
+            for (i, s) in ["Left", "Right"].iter().enumerate() {
+                k.vrid(sc, &format!("{s}Arm"), Vec3::Z, -k.arm[i] as f64 * p[4] * kv);
+                k.vrid(sc, &format!("{s}Arm"), Vec3::X, -k.kna[i] as f64 * p[0] * kv);
+                k.vrid(sc, &format!("{s}Arm"), Vec3::Y, k.arm[i] as f64 * (p[1] - p[3] * (1. - ihop)) * kv);
+                k.vrid(sc, &format!("{s}ForeArm"), Vec3::X, -k.kna[i] as f64 * p[2] * kv);
+            } }
+        // sitter vid rutan: lite lägre och lutad fram mot den, huvudet rätas upp igen
+        let p = nalle_pose();
+        k.vrid(sc, "Spine", Vec3::X, p[1] * 0.6); k.vrid(sc, "Spine2", Vec3::X, p[1] * 0.4); k.huvud(sc, -p[1], 0., 0.);
+        sc[k.root].position.y = y * RORELSE - p[0] as f32;
+        min
+    }
+
+    fn posera_full(&self, sc: &mut Scene, t: f64, bild_b: bool) -> Min {
         let k = &self.katt;
         sc[k.root].position = Vec3::ZERO;
         sc[k.root].rotation = Quat::IDENTITY;
@@ -419,7 +507,7 @@ impl Prov {
             k.huvud(sc, -8. + 4. * bump(te, 25.4, 0.8) + slap, SIDA - 48. * bak + forb, 4. * fonster(te, 25.2, 28.4, 0.4) * (TAU * t / 1.6).sin());
             // vinken: armen upp med lätt översväng, ner mjukt
             let vk = popp(te, 22.0).max(0.) * (1. - mjuk((te - 24.0) / 0.55));
-            k.vinka(sc, 0, vk, te - 22.0); // bortre armen (Sanna 21/12: vinken skymde munnen när katten vreds mot oss)
+            if !NALLE { k.vinka(sc, 0, vk, te - 22.0); }   // nallen vinkar inte // bortre armen (Sanna 21/12: vinken skymde munnen när katten vreds mot oss)
             // öronen bakåt medan djuret glider bort, sedan fram igen inför nästa möte
             let bakat = -14. * (1. - mjuk((te - 27.4) / 1.4));
             for i in 0..2 { k.oron(sc, i, bakat - 8. * fonster(te, 25.2, 28.6, 0.3) + oronslap, 0., -8. * bump(te, 21.6, 1.4) * if i == 0 { 1. } else { -1. }); }
@@ -443,7 +531,7 @@ impl Prov {
         let _ = (b, hoft);
         let v = std::env::var("KATT_VINKEL").ok().and_then(|s| s.parse().ok()).unwrap_or(VINKEL).to_radians();
         let (dir, hoger) = (vec3(-v.cos(), 0., v.sin()), vec3(v.sin(), 0., v.cos())); // från huvudet mot kameran, bildens höger
-        let (pos, mal, fov) = (huvud + dir * -KAM[0] + Vec3::Y * KAM[1] + hoger * KAM[2], huvud + Vec3::Y * KAM[4] + hoger * KAM[5], 32.);
+        let (pos, mal, fov) = (huvud + (dir * -KAM[0] + Vec3::Y * KAM[1] + hoger * KAM[2]) * KAM_SKALA, huvud + (Vec3::Y * KAM[4] + hoger * KAM[5]) * KAM_SKALA, 32.);
         let cam = Camera::perspective(fov).position(pos).look_at(mal).clip(0.05, 50.);
         self.katt.konturdjup(&mut f, pos);
         self.katt.konturdjup(&mut m, pos);
@@ -481,7 +569,86 @@ impl Prov {
             <g style="mix-blend-mode:multiply" mask="url(#palsmask)" opacity="0.13"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#kritskugga)" /></g>
             <g style="mix-blend-mode:screen" mask="url(#palsmask)" opacity="0.16"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#kritljus)" /></g>
         </g>) } else { Svgr::empty() };
+        // nallens tröja: rött ändras knappt av det varma ljuset (R gånger minst 0,68), så skuggan och stickningen syntes inte.
+        // Ett starkare, neutralt ljus bara på det röda (Sanna 21/12: "more fabric material")
+        let troj_ljus = if NALLE { fframes::svgr!(<g>
+            <filter id="trojval" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.5 -3 -3 0 -0.3" />
+                <feComponentTransfer><feFuncA type="discrete" tableValues="0 0 1 1" /></feComponentTransfer>
+            </filter>
+            <filter id="trojljus" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                <feComponentTransfer>
+                    <feFuncR type="table" tableValues="0.5 0.64 0.8 0.94 1" />
+                    <feFuncG type="table" tableValues="0.5 0.64 0.8 0.94 1" />
+                    <feFuncB type="table" tableValues="0.5 0.64 0.8 0.94 1" />
+                </feComponentTransfer>
+            </filter>
+            <mask id="trojmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><image href={bf.href()} x="0" y="0" width="1920" height="1080" filter="url(#trojval)" /></mask>
+            <g style="mix-blend-mode:multiply" mask="url(#trojmask)"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#trojljus)" /></g>
+        </g>) } else { Svgr::empty() };
         let ao = if har("ao") { fframes::svgr!(<g style="mix-blend-mode:multiply" mask="url(#palsmask)" opacity="0.4"><image href={bf.href()} x="0" y="0" width="1920" height="1080" filter="url(#ao)" /></g>) } else { Svgr::empty() };
+        // nallen platt som ett klistermärke (Sanna 21/12: "white rim and flat look"): bara den platta färgen, konturen och ansiktet,
+        // inget 3D-ljus, och en vit kant (skillen vita-kanter: 3 px + 1 % av höjden, nallen ca 900 px i bild)
+        if NALLE {
+            let mitt = cam.project(hoft + vec3(0., -0.07, 0.06), WIDTH as f32, HEIGHT as f32).map_or([1300., 900.], |q| [q.x as f64, q.y as f64]);
+            let (rx, ry) = (mitt[0], mitt[1]);
+            let rander = fframes::svgr!(<g filter="url(#randkrita)" fill={RAND_FARG} opacity="0.9">{
+                (-12..8).map(|i| { let y = ry + i as f64 * RAND_AVST; fframes::svgr!(<rect x={(rx - 800.).to_string()} y={y.to_string()} width="1600" height={RAND_BRED.to_string()} rx="6" />) }).collect::<Vec<_>>()
+            }</g>);
+            return (fframes::svgr!(<g>
+                <filter id="nallekant" x="-0.05" y="-0.05" width="1.1" height="1.1" color-interpolation-filters="sRGB">
+                    <feMorphology in="SourceAlpha" operator="dilate" radius="12" result="d" />
+                    <feGaussianBlur in="d" stdDeviation="0.8" result="dm" />
+                    <feFlood flood-color="#FFFDF8" result="v" /><feComposite in="v" in2="dm" operator="in" result="k" />
+                    <feMerge><feMergeNode in="k" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+                <mask id="palsmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><image href={bf.href()} x="0" y="0" width="1920" height="1080" filter="url(#pals)" /></mask>
+                // svagt kritljus där ljuset faller (Sanna 21/12: "add some subtle crayon texture highlight to bear"): ljusa delar av
+                // ljusbilden (med tygets normalkarta) blir korniga kritdrag i varm vit, stilla korn (ingen boil)
+                <filter id="nalleljus" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080" color-interpolation-filters="sRGB">
+                    <feColorMatrix in="SourceGraphic" type="matrix" values={format!("0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  {LJ_K} {LJ_K} {LJ_K} 0 {}", -LJ_K * 3. * LJ_TROSKEL)} result="lj0" />
+                    <feGaussianBlur in="lj0" stdDeviation="2" result="lj1" />
+                    <feComposite in="lj1" in2="SourceAlpha" operator="in" result="lj" />
+                    <feTurbulence type="fractalNoise" baseFrequency="0.7 0.18" numOctaves="2" seed="11" result="n" />
+                    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.2" result="g" />
+                    <feComposite in="lj" in2="g" operator="in" result="ljg" />
+                    <feFlood flood-color="#FFF4E2" />
+                    <feComposite in2="ljg" operator="in" />
+                </filter>
+                // rosa kritränder på tröjan (Sanna 21/12: "try to add some pink crayon stripes to teddy t.shirt"): vågräta drag som följer
+                // nallen, bara på tröjans röda, med kritkant och korn (stilla, ingen boil)
+                <filter id="trojval2" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.5 -3 -3 0 -0.3" />
+                    <feComponentTransfer><feFuncA type="discrete" tableValues="0 0 1 1" /></feComponentTransfer>
+                </filter>
+                <mask id="nalletroja" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><image href={bf.href()} x="0" y="0" width="1920" height="1080" filter="url(#trojval2)" /></mask>
+                <filter id="randkrita" x="-0.1" y="-0.1" width="1.2" height="1.2">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.05 0.3" numOctaves="2" seed="7" result="v" />
+                    <feDisplacementMap in="SourceGraphic" in2="v" scale="7" xChannelSelector="R" yChannelSelector="G" result="d" />
+                    <feTurbulence type="fractalNoise" baseFrequency="0.8 0.25" numOctaves="2" seed="3" result="n" />
+                    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.0" result="g" />
+                    <feComposite in="d" in2="g" operator="in" />
+                </filter>
+                // svag kritskugga där ljuset inte når (Sanna 21/12: "add a bit of crayon texture shadow to teddy"): ljusbildens mörka
+                // del under SK_TROSKEL blir korniga, varmbruna kritdrag som multipliceras, stilla korn (ingen boil)
+                <filter id="nalleskugga" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080" color-interpolation-filters="sRGB">
+                    <feColorMatrix in="SourceGraphic" type="matrix" values={format!("0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  {} {} {} 0 {}", -SK_K, -SK_K, -SK_K, SK_K * 3. * SK_TROSKEL)} result="sk0" />
+                    <feGaussianBlur in="sk0" stdDeviation="2" result="sk1" />
+                    <feComposite in="sk1" in2="SourceAlpha" operator="in" result="sk" />
+                    <feTurbulence type="fractalNoise" baseFrequency="0.75 0.22" numOctaves="2" seed="4" result="n" />
+                    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.2" result="g" />
+                    <feComposite in="sk" in2="g" operator="in" result="skg" />
+                    <feFlood flood-color="#7A3E22" />
+                    <feComposite in2="skg" operator="in" />
+                </filter>
+                <g filter="url(#nallekant)">
+                    <image href={bf.href()} x="0" y="0" width="1920" height="1080" />
+                    <g style="mix-blend-mode:multiply" opacity={nalle_skugga().to_string()}><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#nalleskugga)" /></g>
+                    <g style="mix-blend-mode:screen" opacity={nalle_ljus().to_string()}><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#nalleljus)" /></g>
+                    <g mask="url(#palsmask)">{ansikte}</g>
+                </g>
+            </g>), mitt);
+        }
         (fframes::svgr!(<g>
             {skugga}
             <image href={bf.href()} x="0" y="0" width="1920" height="1080" filter={farg_filter} />
@@ -489,6 +656,7 @@ impl Prov {
             // glansen bara på pälsen: masken är färgbildens ljusa delar, så konturen förblir mörk
             <mask id="palsmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><image href={bf.href()} x="0" y="0" width="1920" height="1080" filter="url(#pals)" /></mask>
             <g style="mix-blend-mode:screen" mask="url(#palsmask)"><image href={bm.href()} x="0" y="0" width="1920" height="1080" filter="url(#glans)" /></g>
+            {troj_ljus}
             {ao}
             {krita}
             {sammet}
@@ -541,17 +709,17 @@ impl Prov {
         let hb = k.hb;
         let mut ut: Vec<Svgr<'a>> = vec![];
         for kn in &k.kinder {
-            let (y, f) = yta(kn, 0.17 * hb, 0.11 * hb); if f < 0.1 { continue; }
-            let op = 0.4 * mjuk((f - 0.1) / 0.25);
+            let (y, f) = if NALLE { yta(kn, 0.13 * hb, 0.12 * hb) } else { yta(kn, 0.17 * hb, 0.11 * hb) }; if f < 0.1 { continue; }
+            let op = if NALLE { 0.6 } else { 0.4 } * mjuk((f - 0.1) / 0.25);   // nallen: runda, tydligare kinder
             ut.push(fframes::svgr!(<path d={y.ellips(0., 0., 1., 1.)} fill="#FF8C96" opacity={op} filter="url(#kind)" />));
         }
         for og in &k.ogon {
-            let s = 1. + 0.25 * min.forv;
+            let s = (1. + 0.25 * min.forv) * if NALLE { 0.5 } else { 1. };   // nallen: små runda ögon (Sanna 21/12, bilden)
             let (y, f) = yta(og, 0.175 * hb * s, 0.215 * hb * s) /* större ögon (Sanna 21/12) */;
             let tona = mjuk((f - 0.12) / 0.25); if tona < 0.02 { continue; }
             if min.glad > 0.5 {
                 let p: Vec<[f64; 2]> = (0..20).map(|i| { let a = (0.12 + 0.76 * i as f64 / 19.) * PI; [a.cos(), a.sin() * 0.75 - 0.2] }).collect();
-                ut.push(fframes::svgr!(<path d={y.linje(&p)} stroke="#2a1a1e" stroke-width={(y.bredd() * 0.32).max(2.)} stroke-linecap="round" fill="none" opacity={tona} />));
+                ut.push(fframes::svgr!(<path d={y.linje(&p)} stroke="#2a1a1e" stroke-width={(y.bredd() * if NALLE { 0.26 } else { 0.32 }).max(2.)} /* nallen tunnare (Sanna 21/12: "eyes closed line look very thick") */ stroke-linecap="round" fill="none" opacity={tona} />));
                 continue;
             }
             let hh = 1. - 0.93 * min.blink;
@@ -559,7 +727,15 @@ impl Prov {
             if hh < 0.3 {
                 // blinket: bara locket som en mjuk båge
                 let p: Vec<[f64; 2]> = (0..16).map(|i| { let a = (0.1 + 0.8 * i as f64 / 15.) * PI; [a.cos(), -0.25 * a.sin() - 0.35] }).collect();
-                ut.push(fframes::svgr!(<path d={y.linje(&p)} stroke="#3a2622" stroke-width={kant * 1.6} stroke-linecap="round" fill="none" opacity={tona} />));
+                ut.push(fframes::svgr!(<path d={y.linje(&p)} stroke="#3a2622" stroke-width={kant * if NALLE { 1.8 } else { 1.6 }} stroke-linecap="round" fill="none" opacity={tona} />));
+                continue;
+            }
+            // nallen: svarta knappögon med en glimt, ingen ögonvita (Sanna 21/12: "polish face just black eyes")
+            if NALLE {
+                ut.push(fframes::svgr!(<g opacity={tona}>
+                    <path d={y.ellips(0., -(1. - hh), 0.82, 0.82 * hh)} fill="#1E1410" />
+                    <path d={y.ellips(0.28, 0.3 - 0.6 * (1. - hh), 0.2, 0.18 * hh)} fill="#FFFFFF" opacity="0.85" />
+                </g>));
                 continue;
             }
             // irisen mot blickpunkten, i ögats egna axlar (u åt sidan, v uppåt)
@@ -570,8 +746,8 @@ impl Prov {
             let (ix, iy) = (0.27 * min.titt * a / l, -0.06 + 0.2 * min.titt * bb / l - 0.3 * (1. - hh));
             ut.push(fframes::svgr!(<g opacity={tona}>
                 <path d={y.ellips(0., -(1. - hh), 1., hh)} fill="#FFFDF8" />
-                <path d={y.ellips(ix, iy, 0.64, 0.68 * hh)} fill="#7A9A34" />
-                <path d={y.ellips(ix, iy - 0.2 * hh, 0.5, 0.3 * hh)} fill="#9DB84E" opacity="0.6" />
+                <path d={y.ellips(ix, iy, 0.64, 0.68 * hh)} fill={FIG.2[0]} />
+                <path d={y.ellips(ix, iy - 0.2 * hh, 0.5, 0.3 * hh)} fill={FIG.2[1]} opacity="0.6" />
                 <path d={y.ellips(ix, iy, 0.36, 0.42 * hh)} fill="#1E1416" />
                 <path d={y.ellips(ix + 0.2, iy + 0.24 * hh, 0.16, 0.14 * hh)} fill="#FFFFFF" />
                 <path d={y.ellips(0., -(1. - hh), 1., hh)} fill="none" stroke="#3a2622" stroke-width={kant} />
@@ -584,12 +760,15 @@ impl Prov {
             let bred = (y.bredd() * 0.028).max(2.);
             let kk = 1. + 0.6 * min.glad; let b = 0.06 * kk;
             let o = if min.forv > 0.5 { let r0 = 0.07 * ((min.forv - 0.5) * 4.).min(1.); y.ellips(0., -0.17, r0 * 0.85, r0) } else { String::new() };
+            // nallen: ett enkelt leende under nosen i stället för "w" (Sanna 21/12, bilden)
+            let leende = y.linje(&(0..16).map(|i| { let u = i as f64 / 15.; [-0.15 + 0.3 * u, -0.17 - (0.05 + 0.025 * min.glad) * (PI * u).sin()] }).collect::<Vec<_>>());
             let mun: String = [-1., 1.].iter().map(|s| y.linje(&(0..12).map(|i| { let u = i as f64 / 11.; [s * 0.13 * u, -0.1 - b * (PI * u).sin() + 0.02 * u] }).collect::<Vec<_>>())).collect::<String>()
                 + &y.linje(&[[0., -0.045], [0., -0.1]]);
             ut.push(fframes::svgr!(<g opacity={tona}>
-                <path d={y.linje(&[[-0.075, 0.03], [0.075, 0.03], [0., -0.045]]) + "Z"} fill="#e98f97" stroke="#e98f97" stroke-width={(y.bredd() * 0.035).max(2.)} stroke-linejoin="round" />
-                <path d={if min.forv > 0.5 { y.linje(&[[0., -0.045], [0., -0.09]]) } else { mun }} stroke="#7d4a4e" stroke-width={bred} stroke-linecap="round" fill="none" />
+                <path d={if NALLE { String::new() } else { y.linje(&[[-0.075, 0.03], [0.075, 0.03], [0., -0.045]]) + "Z" }} fill="#e98f97" stroke="#e98f97" stroke-width={(y.bredd() * 0.035).max(2.)} stroke-linejoin="round" />
+                <path d={if min.forv > 0.5 { y.linje(&[[0., -0.045], [0., -0.09]]) } else if NALLE { leende } else { mun }} stroke={if NALLE { "#3A2418" } else { "#7d4a4e" }} stroke-width={if NALLE { bred * 1.4 } else { bred }} stroke-linecap="round" fill="none" />
                 <path d={o} fill="#7d4a4e" />
+                <path d={if NALLE { y.ellips(0., 0., 0.16, 0.1) } else { String::new() }} fill="#3A2418" />
                 <path d={if self.mat.split(',').any(|m| m == "glans") { y.ellips(-0.025, 0.012, 0.028, 0.016) } else { String::new() }} fill="#FFFFFF" opacity="0.85" />
             </g>));
         }
@@ -731,7 +910,7 @@ impl Prov {
             </filter>
             <filter id="pals" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
                 <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.3 0.59 0.11 0 0" />
-                <feComponentTransfer><feFuncA type="discrete" tableValues="0 0 0 1 1" /></feComponentTransfer>
+                <feComponentTransfer><feFuncA type="discrete" tableValues={PALS_TROSKEL} /></feComponentTransfer>
             </filter>
             // kattens material (Sanna 21/12 "try all")
             <filter id="varm" color-interpolation-filters="sRGB">
