@@ -18,7 +18,12 @@ l17-mums  [happy] Mums!
 l18-tack  [warm] Tack, kritan!
 l19-lilla  [curious] Titta! Där kommer lilla dinon.
 l20-nar-inte  [curious] Lilla dinon når inte.
-l21-delar  [warm] Dinon delar med sig.
-l22-mums-bada  [happy] Mums! Nu äter de båda.
-l23-dansar  [happy] Nu dansar de på stenarna!
-l24-hejda  [warm] Hej då, lilla dinon!
+l21-bada-vill  [curious] Oj! Båda vill ha frukten.
+l22-hoppsan  [curious] Hoppsan!
+l23-sura  [sad] Nu är de sura på varandra.
+l24-trollslanda-igen  [happy] Där är trollsländan igen!
+l25-sams  [warm] Nu blir de sams.
+l26-delar  [warm] Dinon delar med sig.
+l27-delar-ocksa  [happy] Och lilla dinon delar också!
+l28-mums-bada  [happy] Mums! Nu äter de båda.
+l29-hejda  [warm] Hej då, lilla dinon!

@@ -34,7 +34,8 @@ def beskar(rgba, mask, m=6):
     return rgba[y0:y1, x0:x1], mask[y0:y1, x0:x1]
 
 M = json.load(open(os.path.join(HAR, '../flow/matt.json')))
-ut = {'stenar': M['stenar']}   # stenarna är dagens (flow/sten*.png); index.html läser dem ur flow/
+ut = {'stenar': M['stenar']}   # utan &lang: dagens lila stenar ur flow/; de färgade akvarellstenarna (akvarell/stenar.py) behålls
+if os.path.exists(P('matt.json')) and json.load(open(P('matt.json'))).get('stenar', [{}])[0].get('fil', '').startswith('sten1-'): ut['stenar'] = json.load(open(P('matt.json')))['stenar']
 
 # palmen
 rgba, mask = klipp(np.asarray(Image.open(P('palm-flow.jpg')).convert('RGB')))
@@ -102,3 +103,9 @@ rad_ = np.concatenate([bit_, bit_[:, ::-1]], 1); tex_ = np.concatenate([rad_, ra
 Image.fromarray(tex_.astype(np.uint8)).save(P('ang-tex.jpg'), quality=90); ut['ang_tex'] = 'ang-tex.jpg'
 json.dump(ut, open(P('matt.json'), 'w'), indent=1, ensure_ascii=False)
 print(json.dumps(ut))
+# kritgräs vid palmens fot och tuvorna till ängen (akvarell/gras.py), på de nya palmerna
+for f in ['palm-utan-gras.png', 'palm-utan-klase-utan-gras.png']:
+    if os.path.exists(P(f)): os.remove(P(f))
+import subprocess, sys; subprocess.run([sys.executable, P('gras.py')], check=True)
+# mer djup: mättare palm och kullar (akvarell/djup.py, Sanna 21/12)
+subprocess.run([sys.executable, P('djup.py'), '--ny'], check=True)

@@ -1,19 +1,19 @@
 {
  "stenar": [
   {
-   "fil": "sten1.png",
-   "w": 785,
-   "h": 404
+   "fil": "sten1-gra.png",
+   "w": 777,
+   "h": 376
   },
   {
-   "fil": "sten2.png",
-   "w": 786,
-   "h": 657
+   "fil": "sten2-gra.png",
+   "w": 759,
+   "h": 620
   },
   {
-   "fil": "sten3.png",
-   "w": 784,
-   "h": 1001
+   "fil": "sten3-gra.png",
+   "w": 777,
+   "h": 878
   }
  ],
  "palm": {
