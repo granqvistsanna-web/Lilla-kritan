@@ -91,6 +91,8 @@ const RAND_FARG: &str = "#F7A8C4"; const RAND_AVST: f64 = 62.; const RAND_BRED: 
 /// nallens kritskugga: ljusbildens del under SK_TROSKEL (medel av RGB) blir korn, styrka NALLE_SKUGGA=… (0,3)
 const SK_K: f64 = 4.; const SK_TROSKEL: f64 = 0.6;
 fn nalle_skugga() -> f64 { std::env::var("NALLE_SKUGGA").ok().and_then(|v| v.parse().ok()).unwrap_or(0.3) }
+/// nallens huvud vänt mot rutan (grader, + bort från kameran), NALLE_TITT=… för prov
+fn nalle_titt() -> f64 { std::env::var("NALLE_TITT").ok().and_then(|v| v.parse().ok()).unwrap_or(20.) }
 const LJ_K: f64 = 8.; const LJ_TROSKEL: f64 = 0.9;
 fn nalle_ljus() -> f64 { std::env::var("NALLE_LJUS").ok().and_then(|v| v.parse().ok()).unwrap_or(0.25) }
 const KONTURDJUP: f32 = if NALLE { 0.06 } else { 0.03 };   // nallen: djupare, annars sticker konturen fram vid tröjans fållar och flimrar
@@ -413,24 +415,9 @@ impl Prov {
         let nu: Vec<Quat> = (0..k.len).map(|i| sc[NodeId(k.offset + i)].rotation).collect();
         let y = sc[k.root].position.y;
         k.vid_rutan(sc);
-        k.huvud(sc, -8., SIDA, 0.);
+        // tittar ut genom rutan, mot djuren (Sanna 21/12: "have bear look out of window"; klappen togs bort, "clap looks bad")
+        k.huvud(sc, -4., nalle_titt(), 0.);
         for i in 0..k.len { let n = NodeId(k.offset + i); sc[n].rotation = sc[n].rotation.slerp(nu[i as usize], RORELSE); }
-        // klappar som i klippet när klistermärket poppar (giraffen och lejonet): bild 8–32, in och ut på 0,25 s
-        let (_, te) = episod(t);
-        let kv = fonster(te, POP + 0.05, POP + 0.85, 0.25) as f32;
-        if kv > 0.01 {
-            // egen klapp (Sanna 21/12: "hand dont touch on clap"; klippets klapp låg nere i knät och nallens armar är för korta):
-            // armarna fram och in, underarmarna upp, tassarna möts framför bröstet 3 gånger. NALLE_KLAPP=fram,in,underarm,öppen,upp
-            let mut p = [-55., 115., -60., 30., 25.];
-            if let Ok(v) = std::env::var("NALLE_KLAPP") { for (i, x) in v.split(',').enumerate().take(5) { if let Ok(x) = x.parse() { p[i] = x; } } }
-            let ihop = 0.5 - 0.5 * (2. * PI * (te - POP - 0.05).max(0.) / 0.27).cos();   // 0 öppen, 1 ihop
-            let kv = kv as f64;
-            for (i, s) in ["Left", "Right"].iter().enumerate() {
-                k.vrid(sc, &format!("{s}Arm"), Vec3::Z, -k.arm[i] as f64 * p[4] * kv);
-                k.vrid(sc, &format!("{s}Arm"), Vec3::X, -k.kna[i] as f64 * p[0] * kv);
-                k.vrid(sc, &format!("{s}Arm"), Vec3::Y, k.arm[i] as f64 * (p[1] - p[3] * (1. - ihop)) * kv);
-                k.vrid(sc, &format!("{s}ForeArm"), Vec3::X, -k.kna[i] as f64 * p[2] * kv);
-            } }
         // sitter vid rutan: lite lägre och lutad fram mot den, huvudet rätas upp igen
         let p = nalle_pose();
         k.vrid(sc, "Spine", Vec3::X, p[1] * 0.6); k.vrid(sc, "Spine2", Vec3::X, p[1] * 0.4); k.huvud(sc, -p[1], 0., 0.);

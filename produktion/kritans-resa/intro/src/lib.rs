@@ -25,6 +25,7 @@ const HEMMA: [f32; 2] = [0.535, 0.23];
 // tiderna, på jingelns slag (resa-jingel-f: 120 slag/min, första slaget 0,07 s i filen, 0,47 s i filmen)
 const T_JINGEL: f64 = 0.40;             // jingeln börjar här, så att slagen hamnar på 0,46 / 0,96 …
 const T_LAND: f64 = 0.46;               // bussen landar på klotet på första slaget (förut poppade titeln här)
+const KLOT_UPP: f32 = 0.14;             // kameran sänks så att klotet står högre i bild (21/12)
 const H0: f32 = 0.30;                   // bussens höjd över vägen i första bildrutan (klotets radie = 1)
 // Jingelns slut, mätt med spektralflöde (onsets) i resa-jingel-f.m4a (vald av Sanna 21/12: "f"), i filmens tid (filen + 0,40):
 // ta-da:t 7,63–7,66 s (på ett halvslag), sista ackordet 7,90 s (starkast), nästan tyst 8,4 s.
@@ -168,7 +169,10 @@ impl Intro {
         // kameran: nära horisonten, och in mot ikonen på slutet. I början står den lite närmare och högre och glider mjukt
         // tillbaka till sin plats (klar 1,6 s), så att bilden rör sig från första bildrutan
         let borja = 1. - mjuk(t / 1.6) as f32;
-        let kam = Camera::perspective(28.).position(mellan(vec3(0.02, 1.34, 2.3), vec3(0.14, 1.33, 1.3), z) + vec3(0.04, 0.08, -0.32) * borja).look_at(mellan(vec3(0.12, 1.17, 0.), vec3(0.14, 1.23, 0.), z) + vec3(0., 0.04, 0.) * borja);
+        // klotet högre i bild, mindre tom himmel ovanför (Sanna 21/12: "raise glob a bit in intro and make less blue white space top"):
+        // kameran sänks KLOT_UPP m, och mindre ju närmare ikonen den går, så att slutet är som förut
+        let ned = vec3(0., -KLOT_UPP * (1. - z), 0.);
+        let kam = Camera::perspective(28.).position(mellan(vec3(0.02, 1.34, 2.3), vec3(0.14, 1.33, 1.3), z) + vec3(0.04, 0.08, -0.32) * borja + ned).look_at(mellan(vec3(0.12, 1.17, 0.), vec3(0.14, 1.23, 0.), z) + vec3(0., 0.04, 0.) * borja + ned);
         (sc, kam)
     }
 
@@ -210,12 +214,13 @@ impl Video for Intro {
             .map(|f| kr::krita_bild(ctx, f.x, f.y, f.v, 0.36));
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width={WIDTH} height={HEIGHT} viewBox="0 0 1920 1080">
             <defs>
-                <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F6" /><stop offset="1" stop-color="#E4F4FB" /></linearGradient>
+                <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6D6F2" /><stop offset="0.55" stop-color="#CDEAF8" /><stop offset="1" stop-color="#F2F8F4" /></linearGradient>
                 <filter id="korn" x="0" y="0" width="1" height="1">
                     <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="5" />
                     <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 0.9" />
                 </filter>
             </defs>
+            // himlen: svag övertoning, djupare blå upptill och ljus, lite varm vid horisonten (Sanna 21/12: "add a bit of gradient subtle to intro sky")
             <rect width="1920" height="1080" fill="url(#himmel)" />
             <rect width="1920" height="1080" filter="url(#korn)" opacity="0.16" />
             <image href={bild.href()} x="0" y="0" width="1920" height="1080" />
