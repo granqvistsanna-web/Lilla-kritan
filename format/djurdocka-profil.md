@@ -65,6 +65,21 @@ Måtten från de djur som redan är klara gäller som utgångsläge:
 - **Munnen:** en liten båge i kod. Ingen kind, eller en svag rosa i profil om den syns.
 - **Långa rötter** på öron och svans: roten har egen färg, så att ingen stump syns när delen vrids.
 
+Nycklar för profildockorna (från elefanten 21/12; alla är valfria, utan dem blir allt som förut):
+
+| Nyckel | Vad den gör |
+|---|---|
+| `bitar` | `{"body": [fx, fy], "huvud": …, "svans": …, "ben-…": …}`: bitens ungefärliga mitt på arket (andel av bredd och höjd). Bitarna väljs då efter plats, inte efter storlek, och nio-bitarslogiken hoppas över. Med `ben.sort: "bild"` blir bitarna som börjar på `ben` de målade benen, i den ordning de står (index för `ben.ordning`). |
+| `ingen_kant_mot_kropp: true` | huvudets vita kant tonas bort där huvudet ligger över kroppen, bara kritlinjen syns |
+| `kropp_bredd` | sträcker kroppen på längden (elefanten 1,12) |
+| `vanster` | extra plats till vänster i 1024-rutan, för delar utanför huvudets ruta |
+| `snabel_huvud` | `{"rot": [fx, fy], "riktning": grader (180 = vänster), "langd": andel av huvudets höjd}`: snabeln sitter i huvudbiten och böjs mjukt i riggtestet (`boj()`, θ·(d/L)² kring roten) |
+| `snabel` | `{"plats", "skala", "vrid"}`: snabeln som egen bit framför huvudet (provat, används inte) |
+| `oron[i].rot` | örats fäste satt för hand, i örats egen ruta. `oron: []` går bra. |
+| `ora_over: true` | örat ovanpå huvudet utan vit kant mot huvudet. `ora_vift: [grader, period s]` ger ett lugnare eget örvift. |
+| `ben.pelare`, `ben.nagel` | kodben som tjocka pelare med tånaglar |
+| `ben_fram: true` | de närmre benen (2 och 4) framför kroppen med rund topp (`ben.fram_topp` för kodben) |
+
 ## 4. Rörelserna
 
 Lugna, aldrig studsiga:
@@ -90,11 +105,11 @@ Gör som lejonet i `produktion/kritans-resa/savann-prov/fframes/src/lib.rs` (`fn
 
 | Djur | Mapp | Förlaga | Särskilt |
 |---|---|---|---|
-| Lejonet i profil | `lejon-sida/` | `lejon-fyra/lejon-forlaga-2.jpg` | manen hör till huvudet, örat i manen. Lejonet v1 (framifrån, kodben) finns kvar i `lejon-fyra/` |
-| Noshörningen | `noshorning-fyra/` | `noshorning-forlaga-2.jpg` | två mjuka horn på huvudet, inget vasst |
-| Elefanten | `elefant-fyra/` | `elefant-forlaga-2b.jpg` | det stora örat är en egen bit framför huvudet, snabeln svänger mjukt |
-| Strutsen | `struts-tva/` | `struts-forlaga-2.jpg` | två ben, halsen och huvudet i en bit, vit stjärttofs och vingtofs |
-| Flodhästen | `flodhast-fyra/` | ny i Flow med prompten ovan | bred nos, små öron, kort svans |
+| Lejonet i profil | `lejon-sida/` | `lejon-fyra/lejon-forlaga-2.jpg` | **godkänt 21/12.** Manen hör till huvudet. Avviker: större avlångt öga, nos och mun efter Sannas ansiktsbild (`verktyg/profil_ansikte.py`, `'ansikte': 'profil'`), det närmre bakbenet har låret och är speglat, örat speglat så att öppningen vetter framåt. Lejonet v1 (framifrån, kodben) finns kvar i `lejon-fyra/` och ligger i scenen tills profillejonet bytts in |
+| Noshörningen | `noshorning-fyra/` | `noshorning-forlaga-2.jpg` | **godkänd 21/12.** Följer receptet: delar-prompten gav lika ben direkt; `bitar` behövs när svansen är lika liten som öronen; `ben: {sort: bild, ordning: [2, 0, 3, 1], inne: 0.8}` med `ben_fram`; öronen bakom huvudet med roten djupt i huvudets ruta |
+| Elefanten | `elefant-fyra/` | `elefant-forlaga-2b.jpg` (samma bild som `-2.jpg`) | **godkänd 21/12.** **Sannas val 21/12 avviker från receptet:** örat sitter i huvudbiten (*"ear dont have to be seperate"*), benen och huvudet med snabel och öra är klippta ur förlagan, kroppen och svansen ur ett ark från OpenRouter (Nano Banana 2.1, Flow-kön var full). Alla fyra ben ligger bakom kroppen (närmre ben framför provades och valdes bort), ingen vit kant mellan huvudet och kroppen (`ingen_kant_mot_kropp`), färre vita linjer på de inre delarna. Se `rekvisita/elefant-fyra.md` |
+| Strutsen | `struts-tva/` | `struts-forlaga-2.jpg` | **godkänd 21/12.** Två ben, `verktyg/djur_tva.py` (`Fagel`): delarna vrids med sin förälder (`foralder`), halsen böjs mjukt (`boj`). Avviker: delarna klippta ur Sannas bild, vingtofsen målad på kroppen, kind och fransar, tofsen nära kroppen |
+| Flodhästen | `flodhast-fyra/` | ny i Flow med prompten ovan (förlaga B) | **godkänd 21/12.** Öronen bakom huvudet. Näsborrar och bryn målas in i huvudbiten (`malat`). Scenen måste rita ögat med `oga_hojd` och munnen med `mun_stil` ur riggen, annars blir det lejonets mun |
 
 ## Lärdomar
 
@@ -102,3 +117,5 @@ Gör som lejonet i `produktion/kritans-resa/savann-prov/fframes/src/lib.rs` (`fn
 - Benen ska ha samma form på arket, annars ser fram- och bakben olika ut. Lejonet v1:s ark hade olika ben, och därför blev det kodben där.
 - Ingen vit kant där en del går in under en annan (benens överkant under kroppen, örat i manen).
 - Visa stillbilder i scenen innan hela filmen renderas, och jämför mot förlagan sida vid sida.
+- Varje djur kan avvika från receptet när Sanna väljer det (elefanten 21/12: öra i huvudet, ben bakom kroppen, färre inre vita kanter; strutsen och elefanten klipptes ur hennes bild). Skriv avvikelsen i tabellen ovan och i djurets egen fil i `rekvisita/`. Gör den till regel för alla djur först när Sanna säger det.
+- Ansiktet skiljer sig mellan djuren (öga, mun, nos). Det som riggen har utöver lejonets (`oga_hojd`, `mun_stil`, `'ansikte': 'profil'`) måste scenen rita likadant som `verktyg/djur_rund_riggtest.py`.

@@ -1,0 +1,99 @@
+{
+ "storlek": 1024,
+ "tva_ben": true,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/struts-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "fot-1",
+  "hals",
+  "body",
+  "ben-2",
+  "fot-2"
+ ],
+ "ansikte_pa": "hals",
+ "delar": {
+  "hals": {
+   "fil": "cut/struts-hals.png",
+   "vridpunkt": [
+    325,
+    530
+   ],
+   "foralder": "body",
+   "boj": {
+    "bas": [
+     325,
+     530
+    ],
+    "langd": 326
+   }
+  },
+  "svans": {
+   "fil": "cut/struts-svans.png",
+   "vridpunkt": [
+    704,
+    449
+   ],
+   "foralder": "body"
+  },
+  "ben-1": {
+   "fil": "cut/struts-ben-1.png",
+   "vridpunkt": [
+    458,
+    585
+   ],
+   "foralder": "body"
+  },
+  "fot-1": {
+   "fil": "cut/struts-fot-1.png",
+   "vridpunkt": [
+    491,
+    744
+   ],
+   "foralder": "ben-1"
+  },
+  "ben-2": {
+   "fil": "cut/struts-ben-2.png",
+   "vridpunkt": [
+    545,
+    607
+   ],
+   "foralder": "body"
+  },
+  "fot-2": {
+   "fil": "cut/struts-fot-2.png",
+   "vridpunkt": [
+    578,
+    766
+   ],
+   "foralder": "ben-2"
+  }
+ },
+ "oga": [
+  [
+   256,
+   143,
+   16
+  ]
+ ],
+ "mun": [
+  208,
+  189,
+  0
+ ],
+ "kinder": [
+  [
+   294,
+   175,
+   23
+  ]
+ ],
+ "kind_farg": "#F09AA2",
+ "frans": true
+}

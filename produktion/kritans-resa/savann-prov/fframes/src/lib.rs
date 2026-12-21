@@ -608,7 +608,7 @@ impl Prov {
     /// utsikten genom fönstret i fönstrets egna px (FW × FH), förskjuten s
     fn utsikt<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let s = self.s(t) * PX_PER;
-        // fjärran kullar och en sol, långsamt
+        // fjärran kullar, långsamt
         let kx = -(s * 0.15).rem_euclid(1600.);
         let _kullar = format!("translate({kx:.1} 0)");
         // bakgrunden: himmel, kullar och slätt i en Flow-bild, 1640 × 922 i fönstrets px
@@ -661,7 +661,7 @@ impl Prov {
         fframes::svgr!(<g>
             // Flow-savannen (Nano Banana 2.1, 21/12) glider långsamt, varannan spegelvänd så att skarven inte syns
             {bakgrund}
-            <circle cx="1320" cy="140" r="64" fill="#FFE07A" />
+            // ingen sol (Sanna 21/12: "remove sun")
             <g filter="url(#boil)">{mitt}{Svgr::from(giraffen)}{lejonet}{nara}</g>
             {glimten}
             {lglimt}

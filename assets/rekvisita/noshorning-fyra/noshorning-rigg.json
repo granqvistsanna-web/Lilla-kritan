@@ -1,0 +1,99 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/noshorning-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "body",
+  "ben-2",
+  "ben-4",
+  "ora-1",
+  "ora-2",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/noshorning-huvud.png",
+   "vridpunkt": [
+    327,
+    803
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/noshorning-ora-1.png",
+   "vridpunkt": [
+    246,
+    634
+   ]
+  },
+  "ora-2": {
+   "fil": "cut/noshorning-ora-2.png",
+   "vridpunkt": [
+    312,
+    604
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/noshorning-ben-3.png",
+   "vridpunkt": [
+    379,
+    719
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/noshorning-ben-4.png",
+   "vridpunkt": [
+    442,
+    740
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/noshorning-ben-1.png",
+   "vridpunkt": [
+    686,
+    749
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/noshorning-ben-2.png",
+   "vridpunkt": [
+    762,
+    732
+   ]
+  },
+  "svans": {
+   "fil": "cut/noshorning-svans.png",
+   "vridpunkt": [
+    858,
+    577
+   ]
+  }
+ },
+ "oga": [
+  [
+   235,
+   702,
+   15
+  ]
+ ],
+ "mun": [
+  143,
+  816,
+  48
+ ],
+ "kinder": [
+  [
+   246,
+   759,
+   22
+  ]
+ ],
+ "kind_farg": "#EE8C95"
+}

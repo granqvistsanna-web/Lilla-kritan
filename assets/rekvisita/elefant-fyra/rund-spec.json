@@ -1,0 +1,121 @@
+{
+ "ark": "dockark.png",
+ "skugga_fran": 200,
+ "bitar": {
+  "body": [
+   0.227,
+   0.279
+  ],
+  "svans": [
+   0.832,
+   0.74
+  ],
+  "huvud": [
+   0.722,
+   0.297
+  ],
+  "ben-fram": [
+   0.147,
+   0.759
+  ],
+  "ben-bak": [
+   0.355,
+   0.78
+  ]
+ },
+ "kropp_hojd": 0.88,
+ "hoger": 2.0,
+ "huvud": {
+  "hojd": 0.9,
+  "plats": [
+   -1.22,
+   -0.19
+  ]
+ },
+ "nacke": [
+  0.6,
+  0.85
+ ],
+ "oron": [],
+ "snabel_huvud": {
+  "rot": [
+   0.36,
+   0.79
+  ],
+  "riktning": 180,
+  "langd": 0.45
+ },
+ "oga": [
+  [
+   0.47,
+   0.42,
+   0.038
+  ]
+ ],
+ "kinder": [
+  [
+   0.55,
+   0.6,
+   0.06
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "mun": [
+  0.46,
+  0.75,
+  0.13
+ ],
+ "ben": {
+  "sort": "bild",
+  "ordning": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "mork": [
+   0.86,
+   1,
+   0.86,
+   1
+  ],
+  "inne": 0.35,
+  "smal": 1.1,
+  "langd": 0.42,
+  "bredd": 0.5,
+  "platser": [
+   -0.87,
+   -0.67,
+   0.64,
+   0.86
+  ]
+ },
+ "ben_fram": false,
+ "svans": {
+  "sort": "ark",
+  "plats": [
+   1.31,
+   -0.1
+  ],
+  "skala": 0.38,
+  "vrid": 30,
+  "tjock": 1.6
+ },
+ "kant": 7,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "ingen_kant_mot_kropp": true,
+ "kropp_bredd": 1.12,
+ "oga_hojd": 1.35,
+ "mun_stil": {
+  "farg": "#3F404B",
+  "tjock": 5,
+  "djup": 0.05,
+  "lyft": 0.04,
+  "hak": 0.035
+ }
+}

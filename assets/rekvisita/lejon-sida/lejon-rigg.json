@@ -1,0 +1,103 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/lejon-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "body",
+  "ben-2",
+  "ben-4",
+  "huvud",
+  "ora-1"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/lejon-huvud.png",
+   "vridpunkt": [
+    335,
+    712
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/lejon-ora-1.png",
+   "vridpunkt": [
+    292,
+    487
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/lejon-ben-3.png",
+   "vridpunkt": [
+    279,
+    784
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/lejon-ben-4.png",
+   "vridpunkt": [
+    332,
+    784
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/lejon-ben-1.png",
+   "vridpunkt": [
+    522,
+    801
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/lejon-ben-2.png",
+   "vridpunkt": [
+    610,
+    712
+   ]
+  },
+  "svans": {
+   "fil": "cut/lejon-svans.png",
+   "vridpunkt": [
+    696,
+    611
+   ]
+  }
+ },
+ "oga": [
+  [
+   162,
+   585,
+   12
+  ]
+ ],
+ "mun": [
+  82,
+  670,
+  56
+ ],
+ "kinder": [
+  [
+   194,
+   631,
+   29
+  ]
+ ],
+ "kind_farg": "#F0909E",
+ "nos": [
+  57,
+  624,
+  28
+ ],
+ "nos_farg": "#6B3F2A",
+ "ansikte": "profil",
+ "bryn": [
+  175,
+  538,
+  22
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/elefant-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "ben-2",
+  "ben-4",
+  "body",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/elefant-huvud.png",
+   "vridpunkt": [
+    351,
+    801
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/elefant-ben-3.png",
+   "vridpunkt": [
+    374,
+    794
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/elefant-ben-4.png",
+   "vridpunkt": [
+    417,
+    803
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/elefant-ben-1.png",
+   "vridpunkt": [
+    699,
+    798
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/elefant-ben-2.png",
+   "vridpunkt": [
+    746,
+    789
+   ]
+  },
+  "svans": {
+   "fil": "cut/elefant-svans.png",
+   "vridpunkt": [
+    843,
+    684
+   ]
+  }
+ },
+ "oga": [
+  [
+   282,
+   634,
+   20
+  ]
+ ],
+ "mun": [
+  277,
+  762,
+  69
+ ],
+ "kinder": [
+  [
+   325,
+   704,
+   32
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "snabel_huvud": {
+  "rot": [
+   224,
+   777
+  ],
+  "riktning": 180,
+  "langd": 175
+ },
+ "oga_hojd": 1.35,
+ "mun_stil": {
+  "farg": "#3F404B",
+  "tjock": 5,
+  "djup": 19,
+  "lyft": 16,
+  "hak": 19
+ }
+}

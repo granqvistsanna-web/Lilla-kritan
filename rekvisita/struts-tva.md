@@ -1,0 +1,41 @@
+# Strutsen (två ben, böjbar hals)
+
+En gullig savannstruts på två långa ben, sedd från sidan och vänd åt vänster. Kroppen är en stor, rund och fluffig fjäderboll i mörkt chokladbrunt med fjällig kant. Vingen är målad på kroppen och har vita fluffiga fjädrar i bakkanten. Den långa ljusrosa halsen och det runda huvudet med en kort korallrosa näbb är en enda bit. Stjärtfjädrarna är en vit fluffig tofs med grå kritlinje. Benen är rosa med lår, knä och en fot med tår. Öga och kind görs i kod som på förlagan (ovalt öga med vit glans och tre fransar, stor rosa kind), och näbben färgas korallrosa. Fyllningen är platt med kritkorn, kritkanten är svag och klistermärkeskanten tunn och vit.
+
+**I Kritans resa:** ett av savanndjuren som syns genom bussens fönster ([`format/kritans-resa.md`](../format/kritans-resa.md)). Förlagan är Sannas Flow-struts (`produktion/kritans-resa/savann-prov/fframes/media/struts.png`, kopia i `struts-forlaga.jpg`). Sanna 2026-12-21: dockarket är hennes egen bild (`dockark.jpeg`, original i `original/sanna-struts.jpg`), med hela strutsen ihopsatt och ett löst ben. Bilden är densamma som `struts-forlaga-2.jpg`. Ansiktet ska vara som den gamla Flow-förlagans (Sanna: *"compare face"*).
+
+**Avviker från receptet** ([`format/djurdocka-profil.md`](../format/djurdocka-profil.md)), Sannas val 21/12: delarna är klippta direkt ur förlagan, inte ur ett Flow-ark med hela delar. Ett sådant ark gjordes efter receptet (`original/scene-53-v2.jpeg`: kropp, huvud med hals, vingtofs, stjärttofs och två likadana ben), men Sanna valde att behålla den klippta riggen. Vingtofsen är därför målad på kroppen och ingen egen bit. Ansiktet har kind och fransar som förlagan, och näbben är korallrosa. Två äldre Flow-ark används inte: `original/scene-43-v1…v2.jpeg` (fem lösa bitar, första prompten nedan) och `scene-53` (receptets prompt nedan).
+
+**Riggen (`assets/rekvisita/struts-tva/`):** `python3 verktyg/djur_rund.py assets/rekvisita/struts-tva struts`. Strutsen har `"tva_ben": true` i `rund-spec.json`, så skriptet lämnar över till `verktyg/djur_tva.py` (de fyrbenta djuren går som förut). Det skriver `cut/struts-*.png`, `struts-rigg.json` och `prov.jpg`. Delarna klipps ur bilden på färg: hals och huvud (den översta rosa biten), det lösa benet (rosa, längst till vänster), kroppen (brun, med vingen) och tofsen (den ljusa ytan kring `svans.fro`). Det som ligger dolt bakom en annan bit fylls ut med närmaste färg: halsens nedre ände in bakom kroppen, kroppen under det närmre benet och tofsen bakom kroppen. Benet delas i knät och blir båda benen.
+
+| Mått (dockarkets px) | Värde |
+| --- | --- |
+| Skala till riggen | 1,302 (fötterna på y = 960, höjd 900 px) |
+| Hals och huvud | en bit; vridpunkt `hals.bas` (545, 400) inne i kroppen, halsen böjs mjukt upp till `led` y = 150 där huvudet börjar, förlängd 45 px in bakom kroppen |
+| Ben | det lösa benet; höft (440, 440), knä (465, 562); bortre benet flyttat (207, 2) och ×0,88 mörkare, närmre (274, 19) |
+| Knät | låret slutar rakt i knät; underbenet börjar med en rund led utan vit kant ovanför knät; underbenet skuggar inte låret |
+| Tofs | vridpunkt (870, 330), fröpunkt (930, 300), flyttad (−34, 8) närmare kroppen (Sanna 21/12: *"closer tail to body"*) |
+| Näbb | `nabb`: rutan (394, 98)–(472, 148) färgas om till `#E58F7E` som förlagans korallnäbb, ljus och linje behålls |
+| Öga | (492, 103), r 12, ovalt (1,25 högt), vit skära på bakre sidan, tre fransar uppe bak (`frans`) |
+| Kind | (521, 127), r 18, `#F09AA2`, stor och mjuk |
+| Mun | ingen (`mun` med bredd 0): näbbens linje är leendet |
+| Vit kant | 7 px i riggen (`kant`), räknad ur bitens mask så att de vita fjädrarna behåller sin färg |
+| Skugga | `skugga` [7, 3, 6, 0,35] som lejonet |
+
+Lagren går bakifrån och fram: svans, ben-1, fot-1 (bortre benet, bakom kroppen), hals, body, ben-2, fot-2 (närmre benet, framför kroppen som på Sannas bild). `struts-rigg.json` har samma form som lejonets plus `tva_ben`, `ansikte_pa` (ansiktet ritas på halsbiten) och för varje del `foralder` (hals och svans ← body, ben-N ← body, fot-N ← ben-N): en del vrids kring sin vridpunkt i förälderns läge. Halsen har dessutom `boj` (`bas`, `langd`): en punkt d px ovanför basen vrids `boj · mjuk(d / langd)` kring basen innan halsen vrids, så halsen böjs och huvudet ovanför `langd` vrids helt. En scen som använder strutsen måste räkna på samma sätt (se `Fagel` i `verktyg/djur_tva.py`). Benen följer inte med när kroppen gungar, så fötterna står kvar.
+
+Riggtest: `bash verktyg/rendera-plats.sh python3 verktyg/djur_rund_riggtest.py assets/rekvisita/struts-tva struts ut.mp4` (13 s): vila (huvudet tittar åt båda hållen, blicken glider, blinkning, tofsen vippar), gång på stället (benen lyfts i tur och ordning och knät böjs, halsen följer stegen), två lugna nickar (halsen lutar fram och huvudet nickar) och ett glatt slut. Godkänt test (Sanna 2026-12-21: *"Godkänd"*): `riggtest.mp4`, jämförelse med förlagan: `jamforelse.jpg`.
+
+**Bild (2026-12-21):** dockarket är Sannas egen bild. Två Flow-ark gjordes också (Google Flow, Nano Banana 2.1, 0 krediter, projekt kritans-resa-savann, en referens var) men används inte. Prompterna nedan är exakt de som användes. Den första hade den gamla förlagan `struts-forlaga.jpg` som referens (scene-43).
+
+```delar
+Character parts sheet for a cute cartoon ostrich puppet, exactly the same crayon style, colors and line as the reference ostrich: soft wax crayon texture, pale pink head and neck, dark chocolate-brown fluffy feather body, white fluffy tail tuft, thin darker crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain white background, parts spaced well apart and not touching. Exactly five parts: 1) left, large: the ostrich's body alone, seen from the side, a big round fluffy dark brown feather body with a soft scalloped feathery outline all the way around, like the reference ostrich's body, NO wing drawn on it, NO white feathers, NO neck, NO head, NO legs, NO tail, nothing sticking out. 2) the long neck alone: a long smooth pale pink neck, almost straight with a very gentle curve, the same thickness as the reference neck, rounded at both ends, NO head, NO body. 3) the head alone, seen from the side and facing left: a round pale pink head with a short rounded orange-pink beak pointing left, NO eye, NO cheek, NO mouth line, NO neck. 4) the wing alone: a dark brown fluffy feathered wing shaped like a soft rounded leaf, with white fluffy feather tips at its back end like the reference wing. 5) the tail tuft alone: a small white fluffy cloud-shaped tuft of tail feathers with a soft scalloped outline and a plain stalk at the base. NO legs, NO feet anywhere. Same crayon style and colors as the reference.
+```
+
+Den andra prompten följer receptet och har `struts-forlaga-2.jpg` som referens (scene-53; variant 2 är ren, variant 1 har ben omlott och ett ben böjt):
+
+```prompt
+Character parts sheet for the same cartoon ostrich puppet as the reference, exactly the same crayon style, colors and line: soft wax crayon texture, flat colors, thin darker crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain white background, parts spaced well apart and not touching. Exactly six parts: 1) left, large: the fluffy dark brown body alone, seen from the side, complete and whole also where the neck, legs and white feathers cover it in the reference, a big soft rounded shape with a softly scalloped feathery outline, NO white feathers on it, NO neck, NO head, NO legs, NO tail. 2) the head and the long pale pink neck together in one piece, head in profile facing left with the short rounded beak, the neck complete down to a rounded end, NO eyes, NO mouth, NO cheeks. 3) the white wing tuft alone: the fluffy white feather patch from the side of the body, with its soft scalloped outline. 4) the white tail tuft alone: a fluffy white cloud-shaped tuft with a soft scalloped outline and a plain stalk at the base. 5) and 6) bottom row: two separate pink legs seen from the side, both exactly the same shape as the loose leg in the reference, a rounded thigh at the top, a straight lower leg and a soft rounded foot pointing left with small toe lines; one of them slightly darker. Same crayon style and colors as the reference.
+```
+
+Används i: Kritans resa (savannen).

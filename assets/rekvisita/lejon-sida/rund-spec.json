@@ -1,0 +1,106 @@
+{
+ "ark": "dockark.jpeg",
+ "kropp_hojd": 1.0,
+ "hoger": 3.4,
+ "huvud": {
+  "hojd": 1.55,
+  "plats": [
+   -1.5,
+   -0.65
+  ]
+ },
+ "nacke": [
+  0.7,
+  0.78
+ ],
+ "oron": [
+  {
+   "plats": [
+    0.6,
+    0.3
+   ],
+   "vrid": 0,
+   "skala": 0.18,
+   "spegla": true
+  }
+ ],
+ "oga": [
+  [
+   0.3,
+   0.51,
+   0.028
+  ]
+ ],
+ "kinder": [
+  [
+   0.373,
+   0.607,
+   0.066
+  ]
+ ],
+ "kind_farg": "#F0909E",
+ "mun": [
+  0.115,
+  0.69,
+  0.13
+ ],
+ "ben": {
+  "sort": "bild",
+  "platser": [
+   -1.3,
+   -0.95,
+   0.3,
+   0.88
+  ],
+  "ordning": [
+   1,
+   2,
+   1,
+   0
+  ],
+  "inne": [
+   0.35,
+   0.9,
+   0.35,
+   0.5
+  ],
+  "langd": 0.85,
+  "spegla": [
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ "ben_fram": true,
+ "svans": {
+  "sort": "ark",
+  "plats": [
+   1.45,
+   -0.45
+  ],
+  "skala": 1.6,
+  "vrid": 0,
+  "tjock": 1.0
+ },
+ "kant": 7,
+ "oron_fram": true,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "nos": [
+  0.058,
+  0.592,
+  0.064
+ ],
+ "nos_farg": "#6B3F2A",
+ "ansikte": "profil",
+ "bryn": [
+  0.33,
+  0.41,
+  0.05
+ ]
+}
