@@ -113,7 +113,7 @@ impl Intro {
         for i in 0..buss.len {
             let id = NodeId(buss.offset + i);
             let namn = sc[id].name.clone().map(|n| n.to_string()).unwrap_or_default();
-            let Some(farg) = [("kropp", 0xF7C64F), ("rand", 0xEE6A55), ("nav", 0xEE6A55), ("lampor", 0xEBCB9C), ("hjul", 0xEBCB9C)].iter().find(|(n, _)| namn.starts_with(n)).map(|x| x.1) else { continue };
+            let Some(farg) = [("kropp", 0xF7C64F), ("rand", 0xEE6A55), ("nav", 0xEE6A55), ("lampor", 0xEBCB9C), ("hjul", 0xEBCB9C), ("inne", 0xE8684D), ("listen", 0xEBCB9C)].iter().find(|(n, _)| namn.starts_with(n)).map(|x| x.1) else { continue };
             if let Some(nr) = namn.rsplit('_').next().and_then(|s| s.parse::<usize>().ok()) { hjul.push((id, sc[id].position, rigg[nr])); }
             let m = sc[id].mesh_mut().expect("bussdel");
             let mut g = (*m.geometry).clone();
@@ -122,6 +122,19 @@ impl Intro {
             m.material = Material::standard(Rgb::hex(farg)).map(adring.clone()).roughness(1.).metalness(0.);
             m.cast_shadow = true;
         }
+        // nallen och ryggsäcken sitter i bussen, som i Vägen in (Sanna 21/12: "can bear sit inside the bus in intro and backpack too"):
+        // platta kort innanför väggen mot kameran (+Z), nallen till vänster i det bakre fönstret, ryggsäcken i det främre.
+        // Måtten och lägena är utsidans (../utsidan: FONSTER, Z_INNE). Bilden av nallen: utsidan med NALLE_ENSAM (huvudet 260 px = 2,1 cm)
+        let kort = |sc: &mut Scene, bild: &[u8], w: f32, h: f32, mitt: Vec3| {
+            let mut m = Material::unlit(Rgb::WHITE).map(Texture::decode(bild).expect("kort")).transparent();
+            m.depth_write = true;
+            let id = sc.add_to(buss.root, Node::mesh(Geometry::plane(w, h), m).shadows(false, false));
+            sc[id].position = mitt;
+        };
+        let z_kort = 0.13 / 2. - 0.012 - 0.008;
+        let m_px = 0.021 / 260.;
+        kort(&mut sc, include_bytes!("../media/nalle-sitter.png"), 711. * m_px, 815. * m_px, vec3(-0.073 - 0.059 + 0.032 - 15.5 * m_px, 0.163 - 0.015 + 27.5 * m_px, z_kort));
+        kort(&mut sc, include_bytes!("../media/ryggsack-brun.png"), 0.046 * 645. / 721., 0.046, vec3(0.057 - 0.055 + 0.03, 0.163 - 0.029 - 0.006 + 0.023, z_kort));
         sc[buss.root].scale = Vec3::splat(BS);
         Intro { scen: sc, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).exposure(1.0), vag, klot, buss: buss.root, hjul, streck, ikon, slut }
     }

@@ -27,3 +27,7 @@ bash verktyg/rendera-plats.sh bash verktyg/kritovergang/skarv.sh produktion/krit
 **Nallen i stället för katten** (Sanna 21/12: *"instead of cat … try a cute teddy"*): bygg med `--features nalle` (filmerna `savann-prov-nalle-kropp.mp4` och `savann-prov-nalle.mp4`). Nallen är [`../../meshy-prov/nalle/`](../../meshy-prov/nalle/README.md), exporterad med `exportera-katt.mjs nalle`. Skillnaderna i koden: mörkbruna ögon, en mörk rund nos i stället för den rosa trekanten, pälsmasken släpper igenom brunt (över 0,45 i stället för 0,6) och kameran går 1,37 gånger längre bort (nallens huvud är så mycket större). Utan flaggan blir det katten som förut.
 
 Stillbilder (kroppens tid, 0 s = fönstret): `cargo run --release -q -- frame 2s,7s,17s -o prov` i `fframes/`, genom `rendera-plats.sh`.
+
+**Ingångar för utsidan** (21/12, [`../utsidan/`](../utsidan/README.md)): `Prov::nalle_ute(t, Ute { glad, blink, vrid, hopp })` ger nallen i lugn sittpose med egen min (och huvudets plats och storlek i bild), `Prov::djur = false` tar bort giraffen och lejonet ur fönstret, och `defs`/`bild` är publika. Provets egen film är oförändrad.
+
+**Fönstret inifrån (21/12):** `media/buss-fonster-ny.png` (Flow scene-63 v1, grönt urklippt) ersätter `buss-fonster.png`: korallröd vägg, list i ljust trä som 3D-bussens hjul och fönsterlist, väggens gula kant innanför. Bakgrunden `BUSS` är den gula kanten, eftersom den bara syns i glipan runt utsikten.

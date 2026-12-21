@@ -29,7 +29,7 @@ bash ../../../verktyg/kritovergang/skarv.sh film/intro-havet.mp4 <avsnittet.mp4>
 ## Delar
 
 - **Klotet:** en kula med `media/varldskarta.jpg` (Flow, Nano Banana 2.1: `~/flow-mcp-out/kritans-resa-intro/scene-03-v2.jpeg`). Klotet rullas varje bildruta så att vägen går från vänster till höger över toppen.
-- **Bussen:** `data/buss.glb` ur `produktion/sculta/resa-buss/` (bygg om med `python3 bygg.py` där och kopiera hit). Färgerna och ådringen sätts i `new()`, hjulen vrids runt mitten ur `rigg.json`.
+- **Bussen:** `data/buss.glb` ur `produktion/sculta/resa-buss/` (bygg om med `python3 bygg.py` där och kopiera hit). Sedan 21/12 med två breda fönster, list i ljust trä och korallröd insida; den gamla med tre fönster ligger kvar som `data/buss-tre-fonster.glb`. Färgerna och ådringen sätts i `new()`, hjulen vrids runt mitten ur `rigg.json`.
 - **Kritan:** `kritan::kritan_ritar` (in, spetsen i vägens ände, väntplats, ut). Strecken är 3D-lådor som växer fram ur spetsen.
 - **Tiderna** (på jingel F:s slag, 0,47 + 0,5 k; ikonen på ta-da:t och tutan på sista ackordet, som Sanna valde för jingel C: *"Re-time it"*):
 
@@ -52,3 +52,5 @@ bash ../../../verktyg/kritovergang/skarv.sh film/intro-havet.mp4 <avsnittet.mp4>
 
 - **Klotet högre** (Sanna 21/12: *"raise glob a bit in intro and make less blue white space top"*): kameran sänks 0,14 (`KLOT_UPP`), mindre ju närmare ikonen den går, så att slutet är som förut.
 - **Himlen** (Sanna 21/12: *"add a bit of gradient subtle to intro sky"*): övertoning #A6D6F2 upptill, #CDEAF8 i mitten, ljus och lite varm #F2F8F4 vid horisonten.
+
+**Nallen och ryggsäcken i bussen (21/12, Sanna: *"can bear sit inside the bus in intro and backpack too"*):** två platta kort (`media/nalle-sitter.png`, `media/ryggsack-brun.png`) innanför bussens vägg mot kameran, på samma ställen som i Vägen in (nallen till vänster i det bakre fönstret, ryggsäcken i det främre). De är barn till bussen, så de följer guppen och väggarna skymmer dem. `nalle-sitter.png` görs ur utsidan: rendera en bild med `NALLE_ENSAM=svart` och en med `NALLE_ENSAM=vitt` och räkna alfa ur skillnaden.
