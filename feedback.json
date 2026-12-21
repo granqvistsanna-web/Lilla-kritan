@@ -25935,5 +25935,35 @@
   "at": 1797891207255,
   "render": "2026-12-21 20:47 (2026-12-21 kväll: feedback 1 – djuren på egna platser (kaninen vid trädet, kycklingen vid gungan, lammet i mitten) med kameraglid, högre kamera, mindre blekt ljus, hela skuggor, kaninen lika stor, fniss, lammets armar i gången, flytande dans)",
   "fixedAt": 1797892792070
+ },
+ "ltfr22zbhgmxxvd6wl": {
+  "ep": "104-stopp-1",
+  "time": "0:06",
+  "sec": 6,
+  "tags": [],
+  "note": "no bear inside intro bus",
+  "fixed": false,
+  "at": 1797893494581,
+  "render": "2026-12-21 23:47 (Nytt: nallens hej (0:18,5) är Sannas brum-hej-1, giraffen låter med ett nytt mjukt nynnande läte vid popet (0:33,9). Stopp 1 börjar 0:23,6.)"
+ },
+ "xx2dpah74mmxxvdqq7": {
+  "ep": "104-stopp-1",
+  "time": "0:27",
+  "sec": 27,
+  "tags": [],
+  "note": "better bus sound",
+  "fixed": false,
+  "at": 1797893520270,
+  "render": "2026-12-21 23:47 (Nytt: nallens hej (0:18,5) är Sannas brum-hej-1, giraffen låter med ett nytt mjukt nynnande läte vid popet (0:33,9). Stopp 1 börjar 0:23,6.)"
+ },
+ "5ezu6px32jmxxvehhr": {
+  "ep": "104-stopp-1",
+  "time": "0:51",
+  "sec": 51,
+  "tags": [],
+  "note": "polish bird flying, looks to fast",
+  "fixed": false,
+  "at": 1797893554959,
+  "render": "2026-12-21 23:47 (Nytt: nallens hej (0:18,5) är Sannas brum-hej-1, giraffen låter med ett nytt mjukt nynnande läte vid popet (0:33,9). Stopp 1 börjar 0:23,6.)"
  }
 }
