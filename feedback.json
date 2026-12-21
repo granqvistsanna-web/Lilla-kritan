@@ -25942,9 +25942,10 @@
   "sec": 6,
   "tags": [],
   "note": "no bear inside intro bus",
-  "fixed": false,
+  "fixed": true,
   "at": 1797893494581,
-  "render": "2026-12-21 23:47 (Nytt: nallens hej (0:18,5) är Sannas brum-hej-1, giraffen låter med ett nytt mjukt nynnande läte vid popet (0:33,9). Stopp 1 börjar 0:23,6.)"
+  "render": "2026-12-21 23:47 (Nytt: nallens hej (0:18,5) är Sannas brum-hej-1, giraffen låter med ett nytt mjukt nynnande läte vid popet (0:33,9). Stopp 1 börjar 0:23,6.)",
+  "fixedAt": 1797893933352
  },
  "xx2dpah74mmxxvdqq7": {
   "ep": "104-stopp-1",
@@ -25952,9 +25953,10 @@
   "sec": 27,
   "tags": [],
   "note": "better bus sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1797893520270,
-  "render": "2026-12-21 23:47 (Nytt: nallens hej (0:18,5) är Sannas brum-hej-1, giraffen låter med ett nytt mjukt nynnande läte vid popet (0:33,9). Stopp 1 börjar 0:23,6.)"
+  "render": "2026-12-21 23:47 (Nytt: nallens hej (0:18,5) är Sannas brum-hej-1, giraffen låter med ett nytt mjukt nynnande läte vid popet (0:33,9). Stopp 1 börjar 0:23,6.)",
+  "fixedAt": 1797893933352
  },
  "5ezu6px32jmxxvehhr": {
   "ep": "104-stopp-1",
@@ -25962,8 +25964,9 @@
   "sec": 51,
   "tags": [],
   "note": "polish bird flying, looks to fast",
-  "fixed": false,
+  "fixed": true,
   "at": 1797893554959,
-  "render": "2026-12-21 23:47 (Nytt: nallens hej (0:18,5) är Sannas brum-hej-1, giraffen låter med ett nytt mjukt nynnande läte vid popet (0:33,9). Stopp 1 börjar 0:23,6.)"
+  "render": "2026-12-21 23:47 (Nytt: nallens hej (0:18,5) är Sannas brum-hej-1, giraffen låter med ett nytt mjukt nynnande läte vid popet (0:33,9). Stopp 1 börjar 0:23,6.)",
+  "fixedAt": 1797893933352
  }
 }
