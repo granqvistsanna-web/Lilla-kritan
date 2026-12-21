@@ -1,14 +1,6 @@
 {
- "at": 1797886901,
+ "at": 1797886932,
  "jobb": [
-  {
-   "text": "produktion/da2/.akt1-stills",
-   "vad": "kort bit",
-   "koad": 1797885013,
-   "start": 1797885013,
-   "slut": 1797885088,
-   "kod": 0
-  },
   {
    "text": "fagel_liten.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797886899,
-   "start": 1797886899
+   "start": 1797886899,
+   "slut": 1797886931,
+   "kod": 0
   }
  ]
 }
