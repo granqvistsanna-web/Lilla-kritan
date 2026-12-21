@@ -18965,8 +18965,16 @@
     "besk": "Dinoland-titeln i himlen, kameran åker ner"
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-01-springer-in-v1-1221-2003.mp4",
+      "duration": 2.0,
+      "rendered": "2026-12-21 20:03 (urklipp ur förhandsvisningen kritig-prov.mp4 (prov 5), demo)",
+      "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp/01-springer-in.mp4"
+     }
+    ],
     "namn": "01-springer-in",
     "fran": 4.2,
     "till": 6.2,
