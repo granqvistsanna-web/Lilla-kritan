@@ -25832,9 +25832,10 @@
   "sec": 41,
   "tags": [],
   "note": "fix arms at walking so they look more natural",
-  "fixed": false,
+  "fixed": true,
   "at": 1797881201410,
-  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)",
+  "fixedAt": 1797882439471
  },
  "oypflh1jcbmxxo1xfk": {
   "ep": "103",
