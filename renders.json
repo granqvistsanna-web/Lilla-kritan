@@ -1,14 +1,6 @@
 {
- "at": 1797890193,
+ "at": 1797890194,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/utsidan",
-   "vad": "render",
-   "koad": 1797887288,
-   "start": 1797887288,
-   "slut": 1797887315,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/utsidan/film/intro-ny-buss.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/utsidan",
    "vad": "render",
    "koad": 1797890190,
-   "start": 1797890190
+   "start": 1797890190,
+   "slut": 1797890193,
+   "kod": 0
   }
  ]
 }
