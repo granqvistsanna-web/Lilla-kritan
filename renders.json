@@ -1,5 +1,5 @@
 {
- "at": 1797886417,
+ "at": 1797886424,
  "jobb": [
   {
    "text": "produktion/da2/.troll-stills",
@@ -120,6 +120,11 @@
    "start": 1797886400,
    "slut": 1797886417,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
+   "vad": "render",
+   "koad": 1797886424
   }
  ]
 }
