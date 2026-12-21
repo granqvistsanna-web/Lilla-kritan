@@ -1,14 +1,6 @@
 {
- "at": 1797880453,
+ "at": 1797880456,
  "jobb": [
-  {
-   "text": "produktion/da2/trollslanda",
-   "vad": "förhandsvisning",
-   "koad": 1797880062,
-   "start": 1797880062,
-   "slut": 1797880083,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
    "koad": 1797880451,
-   "start": 1797880451
+   "start": 1797880451,
+   "slut": 1797880455,
+   "kod": 0
   }
  ]
 }
