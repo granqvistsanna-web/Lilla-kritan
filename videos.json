@@ -19397,8 +19397,16 @@
     "besk": "Kritan ritar den största stenen, \"Den är störst!\""
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-21-raknar-v1-1221-2058.mp4",
+      "duration": 5.0,
+      "rendered": "2026-12-21 20:58 (v1: prov 6 utan horisontdinor, fåglar och gnistor)",
+      "file": "produktion/da2/stenar-till-frukten/klipp/21-raknar-v1.mp4"
+     }
+    ],
     "namn": "21-raknar",
     "fran": 90.4,
     "till": 95.4,
