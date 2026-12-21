@@ -100,6 +100,11 @@ h2.sec:first-of-type { margin-top: 0; }
 .cmeta .state { grid-column: 2; display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
 .cmeta .state .file { grid-column: 2; font-weight: 400; color: var(--ink-4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dot.prov { background: var(--warn); } .dot.okand { background: var(--ink-5); }
+.gcard { position: relative; min-width: 0; display: grid; }
+.gcard .cmeta { padding-right: 56px; }
+.gcard .hide { position: absolute; right: 0; bottom: 0; border: 0; background: none; cursor: pointer; font: 500 12.5px/26px var(--font-ui); padding: 0 var(--s-3); border-radius: var(--r-pill); color: var(--ink-4); }
+.gcard .hide:hover, .gcard .hide:focus-visible { color: var(--ink); background: var(--wash); }
+@media (hover: hover) { .gcard:not(:hover) .hide:not(:focus-visible) { opacity: 0; } }
 
 /* Att göra + Alla: lists on a surface */
 .panel { background: var(--surface); border-radius: var(--r-card); padding: var(--s-4) var(--s-8); }
@@ -526,8 +531,14 @@ function renderGranska() {
   const groups = [["Nya filmer", f], ...ORDER.map(t => [(f.length ? "Väntar också: " : "") + TYPES.find(x => x[0] === t)[1], w.filter(e => typeOf(e.id) === t)]),
     ...SHORT_GROUPS.map(([n, ok]) => [n, sh.filter(e => ok(e.id))])].filter(g => g[1].length);
   put($("#granskaBody"), (groups.length > 1 ? `<div class="filters">${groups.map(([n, eps], i) => `<button class="chip" type="button" data-jump="g-${i}">${n} <span class="cnt">${eps.length}</span></button>`).join("")}</div>` : "")
-    + groups.map(([n, eps], i) => `<h2 class="sec" id="g-${i}" style="scroll-margin-top:108px">${n} <span class="cnt${eps === f ? " hot" : ""}">${eps.length}</span></h2><div class="cards">${eps.map(card).join("")}</div>`).join(""));
+    + groups.map(([n, eps], i) => `<h2 class="sec" id="g-${i}" style="scroll-margin-top:108px">${n} <span class="cnt${eps === f ? " hot" : ""}">${eps.length}</span></h2><div class="cards">${eps.map(e => `<div class="gcard">${card(e)}<button class="hide" type="button" data-hide="${esc(e.id)}" aria-label="Dölj ${esc(shortName(e.id))} från Att granska">Dölj</button></div>`).join("")}</div>`).join(""));
 }
+// Dölj: flyttar videon till Arkiv, så den lämnar Att granska. Tillbaka med statusväljaren i videon (Alla videor).
+$("#granskaBody").addEventListener("click", async e => { const b = e.target.closest("[data-hide]"); if (!b) return;
+  if (!db) { toast("Sidan laddar fortfarande, försök igen om en sekund"); return; }
+  const id = b.dataset.hide; b.disabled = true;
+  try { await db.doc("videos/" + id).set({ ...V(id), status: "arkiv" }); toast("Dold, ligger nu i Arkiv"); render(); }
+  catch (err) { b.disabled = false; toast("Kunde inte dölja: " + (err.message || err)); } });
 $("#granskaBody").addEventListener("click", e => { const b = e.target.closest("[data-jump]"); if (b) document.getElementById(b.dataset.jump).scrollIntoView({ behavior: "smooth" }); });
 function itemRow(i, withDel) {
   const v = V(i.ep), d = rDate(i.render);
