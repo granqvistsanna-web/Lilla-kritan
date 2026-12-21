@@ -1,14 +1,6 @@
 {
- "at": 1797885907,
+ "at": 1797886014,
  "jobb": [
-  {
-   "text": "produktion/da2/.troll-stills",
-   "vad": "kort bit",
-   "koad": 1797883890,
-   "start": 1797883890,
-   "slut": 1797883921,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.krit-stills",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/.akt1-stills",
    "vad": "kort bit",
    "koad": 1797885905,
-   "start": 1797885905
+   "start": 1797885905,
+   "slut": 1797886014,
+   "kod": 0
   }
  ]
 }
