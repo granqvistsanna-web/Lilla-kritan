@@ -1,14 +1,6 @@
 {
- "at": 1797885763,
+ "at": 1797885777,
  "jobb": [
-  {
-   "text": "produktion/da2/.troll-stills",
-   "vad": "förhandsvisning",
-   "koad": 1797883818,
-   "start": 1797883818,
-   "slut": 1797883830,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.troll-stills",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/meshy-prov/da1-dino/meshy-gang/visa",
    "vad": "render",
    "koad": 1797885761,
-   "start": 1797885761
+   "start": 1797885761,
+   "slut": 1797885776,
+   "kod": 0
   }
  ]
 }
