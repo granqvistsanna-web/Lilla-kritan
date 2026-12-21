@@ -25799,9 +25799,10 @@
   "sec": 26,
   "tags": [],
   "note": "consider transtiions between animal doing things, maybe they are positioned at diffrent parts of lekplats and the camera zooms to them",
-  "fixed": false,
+  "fixed": true,
   "at": 1797881150182,
-  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)",
+  "fixedAt": 1797882421073
  },
  "wd88y1d9xtmxxo0qb6": {
   "ep": "103",
