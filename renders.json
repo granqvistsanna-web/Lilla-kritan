@@ -1,14 +1,6 @@
 {
- "at": 1797875097,
+ "at": 1797875107,
  "jobb": [
-  {
-   "text": "produktion/da2/.brak-stills",
-   "vad": "förhandsvisning",
-   "koad": 1797874015,
-   "start": 1797874015,
-   "slut": 1797874292,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797875095,
-   "start": 1797875095
+   "start": 1797875095,
+   "slut": 1797875106,
+   "kod": 0
   }
  ]
 }
