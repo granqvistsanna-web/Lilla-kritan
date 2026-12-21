@@ -25821,9 +25821,10 @@
   "sec": 31,
   "tags": [],
   "note": "make bunny a bit larger, make all animals same size, now bunny is smaller",
-  "fixed": false,
+  "fixed": true,
   "at": 1797881177802,
-  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)",
+  "fixedAt": 1797882436007
  },
  "5vpll9inhvmxxo1pfm": {
   "ep": "103",
