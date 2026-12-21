@@ -1,14 +1,6 @@
 {
- "at": 1797882415,
+ "at": 1797882418,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797881980,
-   "start": 1797881980,
-   "slut": 1797882137,
-   "kod": 0
-  },
   {
    "text": "djur_rund_riggtest.py",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797882349,
-   "start": 1797882409
+   "start": 1797882409,
+   "slut": 1797882418,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
