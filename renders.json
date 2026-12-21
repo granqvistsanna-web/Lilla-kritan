@@ -1,14 +1,6 @@
 {
- "at": 1797879930,
+ "at": 1797879932,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
-   "vad": "render",
-   "koad": 1797878742,
-   "start": 1797878742,
-   "slut": 1797878749,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/trollslanda",
    "vad": "render",
    "koad": 1797879928,
-   "start": 1797879928
+   "start": 1797879928,
+   "slut": 1797879930,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
