@@ -1,14 +1,6 @@
 {
- "at": 1797869274,
+ "at": 1797870645,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797867610,
-   "start": 1797867610,
-   "slut": 1797867615,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -121,13 +113,16 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1797868971
+   "koad": 1797868971,
+   "start": 1797870638
   },
   {
    "text": "djur_rund_riggtest.py",
    "vad": "render",
    "koad": 1797869023,
-   "start": 1797869128
+   "start": 1797869128,
+   "slut": 1797870638,
+   "kod": 137
   },
   {
    "text": "djur_rund_riggtest.py",
