@@ -37,3 +37,4 @@ Sanna 21/12: *"polish pose so sitting position and arms look more natural"*, *"l
 - **Kritskugga** (*"add a bit of crayon texture shadow to teddy"*): ljusbildens mörka del (under 0,6) blir korniga varmbruna kritdrag (#7A3E22) som multipliceras, 30 % (`NALLE_SKUGGA=`).
 - **Pälsdrag** (*"add some crayon strokes that should look like teddy fur, very subtle"*): korta kritdrag i texturen, ±7 % ljushet, bara på pälsens färg (`?pals_drag=`, 0 stänger av).
 - Ränderna följer nu hela tröjan ner till fållen (magen räknas inte som ärm: ärm bara över 0,47 m).
+- **Vita smala ränder** (Sanna 21/12: *"change stripes on t-shirt to thinner and white"*): krit-vit #FFF9F0, 1,2 cm breda (förut rosa, 2,2 cm).

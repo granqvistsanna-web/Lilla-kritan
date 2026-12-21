@@ -142,7 +142,7 @@ if (FIG === 'nalle' && STIL !== 'tex' && +(q.get('pals_drag') ?? 0.07) > 0) { co
 // and follow shirt"). Ränderna ritas i texturen efter kroppens form i bindposen: vågräta runt kroppen, runt armen på ärmarna (|x| > ?arm_x),
 // med ojämn kritkant och korn. ?rand=avstånd,bredd i m (0.065,0.022), ?rand=0 stänger av
 if (FIG === 'nalle' && STIL !== 'tex' && q.get('rand') !== '0') { const c = KARTA.image, N = c.width, g = c.getContext('2d'), d = g.getImageData(0, 0, N, N), px = d.data;
-  const [AV, BR] = (q.get('rand') || '0.065,0.022').split(',').map(Number), AX = +(q.get('arm_x') || 0.2), ARM_Y = +(q.get('arm_y') || 0.47), FARG = [247, 168, 196];
+  const [AV, BR] = (q.get('rand') || '0.065,0.012').split(',').map(Number), AX = +(q.get('arm_x') || 0.2), ARM_Y = +(q.get('arm_y') || 0.47), FARG = [255, 249, 240];   // vita och smalare (Sanna 21/12: "change stripes on t-shirt to thinner and white")
   const G = kropp.geometry, P = G.attributes.position, U = G.attributes.uv, ix = G.index.array, v = new THREE.Vector3(), B = [];
   for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(kropp.bindMatrix); B.push([v.x, v.y, v.z]); }
   const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
