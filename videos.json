@@ -19317,8 +19317,16 @@
     "besk": "Hon vänder sig, klipp till frukten medan hon går tillbaka"
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-16-ritar-sten-1-v1-1221-2055.mp4",
+      "duration": 8.8,
+      "rendered": "2026-12-21 20:55 (v1: prov 6 utan horisontdinor, fåglar och gnistor)",
+      "file": "produktion/da2/stenar-till-frukten/klipp/16-ritar-sten-1-v1.mp4"
+     }
+    ],
     "namn": "16-ritar-sten-1",
     "fran": 55.5,
     "till": 64.3,
