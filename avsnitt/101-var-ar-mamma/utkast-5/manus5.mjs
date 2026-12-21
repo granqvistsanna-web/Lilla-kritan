@@ -16,8 +16,9 @@ const ARK = process.argv.includes('--ark'), HEL = process.argv.includes('--hel')
 // ormbunksväggen och en liten pöl vid dinons fötter), sedd vid (V) och nära på dinon (N). Figurerna står still i en pose (SCEN_FRYS)
 // och blinkar och andas; bara två bilder har rörelse (trollsländan och leken). Ljuset, diset och eldflugorna: LUFT=1.
 const ÄNG = { SCEN: 'c', AKVARELL: '1', AKVDINO: '1', LUFT: '1',   // AKVDINO: tagning 2 på alla fyra (Sanna 20/12: "Yes, in the film")
-  SCEN_AKV: '150', SCEN_BUSKE: '1.4,-5.0,1.5', SCEN_TRAD: '5.8,4.6,5.8',
-  SCEN_VAGG: '6,-0.2,-3.3,0.55,6' };   // ormbunksväggen borttagen (Sanna 20/12: "the ormbunkar look bad remove please")
+  SCEN_AKV: '150', SCEN_BUSKE: '1.4,-5.0,1.5', SCEN_TRAD: '5.8,4.6,5.8' };
+  // ormbunksväggen borttagen (Sanna 20/12: "the ormbunkar look bad remove please"), pölen också (Sanna 21/12: "the dino standing
+  // in water is distracting", "please remove")
 const LÄGE = {
   V: { ...ÄNG, SCEN_KAM: '1.05,1.2,1.5,1.3,0.1' },
   N: { ...ÄNG, SCEN_KAM: '4.0,0.7,0,0.15,0.3,-4', SCEN_FIG: '2' },
@@ -33,8 +34,12 @@ const BILDER = [
   ['V', 45, 45, { SCEN_DOLJ: '1' }, [[FX('pop'), 0.3], 0.3, [FX('pop'), 0.3], 0.2, '07-syskonen', 0.6, '08-vattenfallet', 0.8]],
   ['N', 49.9, null, {}, [0.3, '09-vad-ar-det', 0.4, [FX('trollslanda-surr'), 0.35], '10-trollslanda', 0.8]],
   ['V', 55.4, null, { SCEN_DOLJ: '1' }, [0.4, [FX('hopp-mjuk'), 0.4], '11-vad-den-hoppar', 0.6, '12-leker-och-leker', 1.0]],
-  ['N', 86, 86, {}, [0.4, '13-vila-ogonen', 0.6]],
-  ['N', 86, 86, { SCEN_SOV: '1' }, [0.6, '14-somnade', 1.6]],
+  // dinon sätter sig, huvudet sjunker och ögonen sluts medan den vilar ögonen, sedan sover den sittande i en närmare bild (Sanna 21/12:
+  // "maybe just sit down and hang head with eyes closed to sleep"). SCEN_LIGG: start, slut, rullning, halsens krök, huvudets rullning,
+  // hakan ner, lutning bakåt, lår, has, frambenens motvridning
+  // lägger sig ihoprullad på sidan som Meshys Cat-Sleep, ansiktet mot oss (elfte talet, vridning; Sanna 21/12: "i like laying down", valde kattsömnen); huvudet kröks in mot kroppen (sjätte talet 0,6, "curve head in towards body")
+  ['N', 86, 86, { SCEN_LIGG: '86.5,89.3,0,0,0,0.6,0,0,0,0,2.0', SCEN_KAM: '3.6,0.7,0,0.0,0.3,-4' }, [0.4, '13-vila-ogonen', 0.9]],
+  ['N', 86, 86, { SCEN_SOV: '1', SCEN_LIGG: '0,0.01,0,0,0,0.6,0,0,0,0,2.0', SCEN_KAM: '4.4,0.7,0,-0.1,0.3,-4' }, [0.6, '14-somnade', 2.4]],
   ['V', 86, 86, { SCEN_DOLJ: ENSAM }, [0.6, '15-alldeles-tyst', 0.6, '16-var-ar-mamma', 0.8, [FX('mamma-svar-langt'), 0.4], 0.2, '17-det-ar-mamma-2', 0.5,
     [FX('glimt'), 0.3], '18-dit-ska-dinon', 0.6, '19-vagen', 0.4, [FX('triceratops-steg'), 0.45], [FX('prassel-buske'), 0.3], '20-nagot-dunsar', 0.8, '21-nasta-gang', 2.5]],
 ];

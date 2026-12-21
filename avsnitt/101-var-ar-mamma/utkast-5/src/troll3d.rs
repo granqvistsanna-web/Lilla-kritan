@@ -121,7 +121,11 @@ impl Prov {
         // står den still tittar den åt höger eller vänster i bild som den platta (mjukt över 0,8 s), lite mot kameran
         let sida = (-4..=4).map(|k| match self.trollslanda(t + k as f64 * 0.1) { Some((_, true, _)) => 1., Some(_) => -1., None => 0. }).sum::<f32>() / 9.;
         let hoger = vec3(kd.z, 0., -kd.x).normalize_or_zero() * -1.;
-        let f0 = hoger * sida - vec3(kd.x, 0., kd.z).normalize_or_zero() * 0.4;
+        // nära dinon vänder den sig mot nosen (Sanna 21/12), så att stjärten pekar bort från dinon och inte in i halsen
+        let fd = &self.figurer[DINO];
+        let mot_dino = fd.vag.pos(t) + Quat::from_rotation_y(self.visad_yaw(DINO, t) as f32) * fd.huvud - p;
+        let nara = (1. - mjuk((vec3(mot_dino.x, 0., mot_dino.z).length() as f64 - 0.8) / 0.6)) as f32;
+        let f0 = (hoger * sida - vec3(kd.x, 0., kd.z).normalize_or_zero() * 0.4).lerp(vec3(mot_dino.x, 0., mot_dino.z).normalize_or_zero(), nara);
         let h = vec3(v.x, 0., v.z) * 0.5 + f0 * 0.6;
         let yaw = h.x.atan2(h.z);
         let fart = (v.x * v.x + v.z * v.z).sqrt();

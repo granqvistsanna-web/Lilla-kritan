@@ -219,6 +219,9 @@ const SVANS: [&str; 8] = ["tail_01", "tail1", "tail2", "tail3", "tail4", "tail_0
 const TAR: [&str; 4] = ["frontToe.L", "frontToe.R", "rearToe.L", "rearToe.R"];
 /// hjältens bortre framben (vinkar, som "vinka" i ../../../produktion/meshy-prov/da1-dino/prov-poser)
 const VINK_BEN: (&str, &str, &str) = ("frontLeg.L_01", "frontLwr.L", "frontToe.L");
+/// hjältens ben när den sätter sig: bakbenens lår och hasor (riggen heter olika på vänster och höger), frambenens överarmar
+const SITT_BAK: [(&str, &str); 2] = [("rearLeg.L_01", "rearHorselink.L"), ("rearLwr.R", "rearHorselink.R")];
+const SITT_FRAM: [&str; 2] = ["frontLeg.L_01", "frontLeg.R_01"];
 
 // Storlekar: hjälten 1, mamman 2,57 (Mat i trädet), syskonen 0,9 (Sanna 20/12), triceratopsen 1,35 × hjältens höjd (README).
 // Triceratopsens textur är en omfärgad kopia i farg/ (pastell). Det blå syskonet är omfärgat från turkos (178°) till blått (210°) i farg/syskon-bla.jpg
@@ -381,6 +384,8 @@ struct Figur {
     hud: Vec<(Vec3, [u16; 4], [f32; 4])>,
     leder: Vec<NodeId>,
     ibm: Vec<Mat4>,
+    /// Meshys kattsömn (Cat-Sleep, bakad med baka-handling.py) för hjälten: ihoprullad på marken, andas i en loop på 1,6 s
+    sov: Vec<(NodeId, Vec<Quat>)>,
 }
 
 /// figurens hud i världen (var 5:e punkt)
@@ -580,7 +585,7 @@ impl Prov {
             skal_far.push((inst.root, spok.root, inst.offset, spok.offset, spok.len, spec.skala));
 
             let mut namn: Vec<String> = spec.hals.iter().map(|(n, _)| n.to_string()).collect();
-            namn.extend(["head", "chest", VINK_BEN.0, VINK_BEN.1].iter().chain(SVANS.iter()).chain(TAR.iter()).map(|s| s.to_string()));
+            namn.extend(["head", "chest", VINK_BEN.0, VINK_BEN.1].iter().chain(SITT_BAK.iter().flat_map(|(a, b)| [a, b])).chain(SITT_FRAM.iter()).chain(SVANS.iter()).chain(TAR.iter()).map(|s| s.to_string()));
             if let Some(m) = spec.mun_ben { namn.push(m.to_string()); }
             let ben: HashMap<String, NodeId> = namn.into_iter().filter_map(|n| inst.find(&farg, &n).map(|id| (n, id))).collect();
 
@@ -634,7 +639,14 @@ impl Prov {
                     steg = *s; fart = f * spec.skala as f64;
                 }
             }
-            figurer.push(Figur { spec, rot: inst.root, ben, ans, y0, vag, yaw0: 0., huvud: huvud_pos, spar, per_cykel, ik, steg, fart, hud, leder, ibm });
+            // sover liggande som i Meshys Cat-Sleep (Sanna 21/12: "i like laying down", valde kattsömnen); samma skelett som dinon
+            let sov = if figurer.len() == DINO {
+                let g: Value = serde_json::from_str(include_str!("../../../../produktion/meshy-prov/da1-dino/meshy-gang/cat-sleep.json")).expect("sov");
+                let q = |v: &Value| Quat::from_xyzw(v[0].as_f64().unwrap() as f32, v[1].as_f64().unwrap() as f32, v[2].as_f64().unwrap() as f32, v[3].as_f64().unwrap() as f32);
+                g["ben"].as_object().unwrap().iter().filter(|(k, _)| k.as_str() != "root_y")
+                    .filter_map(|(k, v)| Some((inst.find(&farg, k)?, v.as_array().unwrap().iter().map(q).collect()))).collect()
+            } else { vec![] };
+            figurer.push(Figur { spec, rot: inst.root, ben, ans, y0, vag, yaw0: 0., huvud: huvud_pos, spar, per_cykel, ik, steg, fart, hud, leder, ibm, sov });
         }
         // sakerna: varje mesh olyst i sin egen färg × kritkornet, ett konturskal som barn (samma form, vidgad, baksidan)
         let mut saker = vec![];
@@ -926,6 +938,31 @@ impl Prov {
         p
     }
 
+    /// kroppens vridning i bild: vägens, men vänd mot kameran när figuren står still
+    fn visad_yaw(&self, i: usize, tp: f64) -> f64 {
+        let f = &self.figurer[i];
+        let (pos, yaw) = (f.vag.pos(tp), f.vag.vrid(tp, f.yaw0));
+        // scenprov.rs, SCEN_MOT=v (Sanna 20/12: "simplify motion of characters and focus them to the viewer mostly"): figurerna står
+        // still, kroppen vänds mot kameran så att den står högst v rad från rakt mot oss (åt det håll den redan tittade), blicken på oss
+        let mot_oss = scen_tal("SCEN_MOT").first().copied().filter(|_| scen().is_some());
+        // filmen (Sanna 20/12: "Yes, in the film"): när figuren står still vrids kroppen mot oss, högst 0,7 rad från rakt mot
+        // kameran; medan den går följer kroppen vägen (annars glider fötterna åt sidan). Blicken följer manus som förut
+        let k = ((KAM_POS[0] - pos.x) as f64).atan2((KAM_POS[2] - pos.z) as f64);
+        // (Sanna 20/12: "not like straight facing but that faces are visable mostly"): trekvart, 0,45–v rad från rakt mot oss,
+        // åt den sida figuren redan vette
+        let mot_k = |v: f64| { let d = vinkel_runt(yaw - k); k + d.signum() * d.abs().clamp(0.45, v) };
+        // dinon visar aldrig ryggen (Sanna 21/12: "dinos head is often turned away from camera"): vägen räknas runt kameran och
+        // speglas till framsidan (bort från oss blir mot oss), så att den vrider sig genom framsidan och aldrig runt ryggen. Speglingen
+        // är kontinuerlig (rakt bort och rakt mot oss möts i 0), så den hoppar aldrig. I vila högst 0,8 rad från kameran
+        if i == DINO && mot_oss.is_none() {
+            let d = vinkel_runt(yaw - k);
+            let dv = if d.abs() > PI / 2. { d.signum() * (PI - d.abs()) } else { d };
+            let dr = dv.clamp(-0.8, 0.8);
+            return k + dr + (dv - dr) * f.vag.gar(tp);
+        }
+        match mot_oss { Some(v) => mot_k(v), None => yaw + vinkel_runt(mot_k(0.8) - yaw) * (1. - f.vag.gar(tp)) }
+    }
+
     /// figur i:s huvud vid tiden t, ur vägen (utan pose): för kamerans vyer och blickar
     fn huvud(&self, i: usize, t: f64) -> Vec3 {
         let f = &self.figurer[i];
@@ -1126,13 +1163,23 @@ impl Prov {
         }
         let (a, b) = (r("07"), r("09") + 2.9);
         if t < a || t > b { return None; }
-        let h = self.huvud(DINO, r("07") + 1.);
-        let k = [(a, vec3(0.1, 0.35, 2.4)), (a + 0.9, vec3(0., 0.05, 0.5)), (r("08") + 0.1, vec3(0., 0.05, 0.5)), (r("08") + 1.3, vec3(0.15, 0.3, 1.0)),
-            (r("08") + 2.5, vec3(0.2, 0.25, 1.3)), (r("08") + 4.2, vec3(0.15, 0.45, 1.0)), (r("08") + 6.2, vec3(0.2, 0.3, 1.4)), (r("09") + 0.2, vec3(0.2, 0.35, 1.2)), (b, vec3(1.0, 3.0, 3.0))];
+        // x −0,4: vid sidan av nosen i bild, så att det syns luft mellan dem och dinon tittar på den i profil (+x hamnade mitt i ansiktet)
+        // banan räknas i dinons kropp som den syns (visad_yaw: vänd mot kameran), +z framåt ur nosen. Förut i världen kring huvudet
+        // som det stod på vägen, så när kroppen vreds mot oss hamnade trollsländan på halsen (Sanna 21/12: "through head of dino")
+        // kroppens vridning utjämnad över 0,8 s: när dinon vänder sig för att skutta svänger trollsländan runt i en båge i stället för
+        // att hoppa till andra sidan på en halv sekund
+        let (sx, sz) = (0..9).map(|k| self.visad_yaw(DINO, t - 0.1 * k as f64)).fold((0., 0.), |(x, z), y| (x + y.sin(), z + y.cos()));
+        let q = Quat::from_rotation_y(sx.atan2(sz) as f32);
+        // mitt i svängen lyfts den över huvudet, så att den inte drar förbi framför ansiktet
+        let over = vec3(0., 0.7 * vinkel_runt(self.visad_yaw(DINO, t) - sx.atan2(sz)).abs().min(1.).sqrt() as f32, 0.);
+        let f = &self.figurer[DINO];
+        let h = f.vag.pos(t) + q * f.huvud + vec3(0., lyft(t) as f32, 0.);
+        let k = [(a, vec3(-0.6, 0.4, 2.4)), (a + 0.9, vec3(-0.4, 0.36, 0.85)), (r("08") + 0.1, vec3(-0.38, 0.38, 0.85)), (r("08") + 1.3, vec3(-0.5, 0.42, 1.3)),
+            (r("08") + 2.5, vec3(-0.55, 0.38, 1.45)), (r("08") + 4.2, vec3(-0.5, 0.5, 1.3)), (r("08") + 6.2, vec3(-0.55, 0.42, 1.5)), (r("09") + 0.2, vec3(-0.5, 0.42, 1.35)), (b, vec3(-1.0, 3.0, 3.0))];
         let mut p = k[0].1;
         for w in k.windows(2) { if t >= w[0].0 { p = w[0].1 + (w[1].1 - w[0].1) * mjuk((t - w[0].0) / (w[1].0 - w[0].0)) as f32; } }
         let gupp = vec3(0., 0.05 * (t * 3.1).sin() as f32, 0.04 * (t * 2.3).sin() as f32);
-        Some((h + p + gupp, t > r("08") + 0.1, 1. - mjuk((t - (b - 0.5)) / 0.5)))
+        Some((h + q * p + over + gupp, t > r("08") + 0.1, 1. - mjuk((t - (b - 0.5)) / 0.5)))
     }
 
     /// vart blicken går ur en tabell (tid, punkt; None = kameran), mjukt 0,6 s mellan punkterna
@@ -1311,19 +1358,17 @@ impl Prov {
             if let Some(x) = &utt { h.nick += x.nick; h.lut += x.luta; h.upp -= x.hals; h.svans += x.svans - 0.05; }
             let fas = i as f64 * 1.7;
             let pos = f.vag.pos(tp);
-            let yaw = f.vag.vrid(tp, f.yaw0);
-            // scenprov.rs, SCEN_MOT=v (Sanna 20/12: "simplify motion of characters and focus them to the viewer mostly"): figurerna står
-            // still, kroppen vänds mot kameran så att den står högst v rad från rakt mot oss (åt det håll den redan tittade), blicken på oss
             let mot_oss = scen_tal("SCEN_MOT").first().copied().filter(|_| scen().is_some());
-            // filmen (Sanna 20/12: "Yes, in the film"): när figuren står still vrids kroppen mot oss, högst 0,7 rad från rakt mot
-            // kameran; medan den går följer kroppen vägen (annars glider fötterna åt sidan). Blicken följer manus som förut
             let gar_v = f.vag.gar(tp);
-            let k = ((KAM_POS[0] - pos.x) as f64).atan2((KAM_POS[2] - pos.z) as f64);
-            // (Sanna 20/12: "not like straight facing but that faces are visable mostly"): trekvart, 0,45–v rad från rakt mot oss,
-            // åt den sida figuren redan vette
-            let mot_k = |v: f64| { let d = vinkel_runt(yaw - k); k + d.signum() * d.abs().clamp(0.45, v) };
-            let yaw = match mot_oss { Some(v) => mot_k(v), None => yaw + vinkel_runt(mot_k(0.8) - yaw) * (1. - gar_v) };
+            let yaw = self.visad_yaw(i, tp);
             if mot_oss.is_some() { h.mal = None; h.titt = 1.; }
+            // blicken upp och ner (Sanna 21/12: "polish dinos gaze so it looks like it looking at the object it should"): halsen och
+            // nosen lutar mot målets höjd, inte bara åt sidan, så att dinon tittar på trollsländan och inte över den
+            if let Some(m) = h.mal {
+                let hd = self.huvud(i, tp);
+                let elev = ((m.y - hd.y) as f64).atan2(((m.x - hd.x).powi(2) + (m.z - hd.z).powi(2)).sqrt().max(0.05) as f64).clamp(-0.6, 0.6);
+                h.upp += elev / 1.6 * h.titt.min(1.);
+            }
             let gar = if h.hopp > 0.003 || mot_oss.is_some() { 0. } else { gar_v };
             // gången: fas ur gången sträcka, så att fötterna inte glider
             if !f.spar.is_empty() {
@@ -1333,9 +1378,58 @@ impl Prov {
                 let b = (a + 1) % n;
                 for (id, qs, w) in &f.spar { sc[*id].rotation = Quat::IDENTITY.slerp(qs[a].slerp(qs[b], u), gar as f32 * w); }
             }
+            // SCEN_LIGG="t0,t1,vinkel" (Sanna 21/12: "make the dino sleep lying on its side"): dinon rullar över på sidan mellan t0 och t1
+            // (bildens egen tid, inte den frysta), vinkeln i rad kring kroppens längdaxel. Markanpassningen nedan lägger den på marken
+            let lv = scen_tal("SCEN_LIGG");
+            let la = match lv.as_slice() { [a, b, ..] if i == DINO && scen().is_some() => mjuk((t - a) / (b - a).max(0.01)), _ => 0. };
+            // andas i sömnen (Sanna 21/12: "sleeping looks too stiff"): långsamt, 3,6 s, kroppen gungar lite kring längdaxeln och halsen följer
+            let andas = la * (TAU * t / 3.6).sin();
+            // först vänds den i sidled och viker benen (vik), sedan rullar den över på sidan (lr), så att den lägger sig och inte välter
+            let (vik, lr) = (mjuk(la / 0.5), mjuk((la - 0.35) / 0.65));
+            let ligg = lr * lv.get(2).copied().unwrap_or(0.) + 0.035 * andas;
+            // liggande vänds kroppen i profil mot oss (åt det håll den redan vette), så att man ser en dino som ligger på sidan och inte
+            // en stock rakt mot kameran; halsen kröks in mot magen (fjärde talet, rad) och huvudet vilar
+            let yaw = if la > 0. && lv.get(2).copied().unwrap_or(0.) != 0. {   // bara när den rullar; sitter den kvar i trekvart mot oss
+                let k = ((KAM_POS[0] - pos.x) as f64).atan2((KAM_POS[2] - pos.z) as f64);
+                let d = vinkel_runt(yaw - k);
+                yaw + (k + d.signum() * 1.5 - yaw) * la
+            } else { yaw };
+            if la > 0. { h.titt *= 1. - la; h.mal = None; h.upp -= lv.get(5).copied().unwrap_or(0.) * if f.sov.is_empty() { la } else { mjuk((la - 0.45) / 0.55) } + 0.06 * andas; }   // sjätte talet: hakan ner mot marken; nickar sakta i andningen
+            // huvudet rullas tillbaka mot rakt (femte talet, andel av kroppens rullning), så att kammen hamnar ovanpå huvudet och inte över ansiktet
+            h.lut -= lr * lv.get(2).copied().unwrap_or(0.) * lv.get(4).copied().unwrap_or(0.);
+            let krok = la * lv.get(3).copied().unwrap_or(0.) + 0.03 * andas;
             sc[f.rot].position = vec3(pos.x, f.y0, pos.z);
-            sc[f.rot].rotation = Quat::from_rotation_y(yaw as f32);
-            if !f.ik.is_empty() { self.ik(sc, f, tp, h.huk); }
+            // sjunde talet: sitter, kroppen lutas bakåt kring tvärs axeln så att baken går ner i marken (Sanna 21/12: "maybe just sit down and
+            // hang head with eyes closed to sleep"); framben och hals kvar
+            let sitt = vik * lv.get(6).copied().unwrap_or(0.);
+            // elfte talet: kattsömnen vrids runt så att ansiktet och magen vetter mot kameran och inte ryggen (rad, glider in med la)
+            let yaw = yaw + mjuk((la - 0.25) / 0.6) * lv.get(10).copied().unwrap_or(0.);   // vänds med kroppen, inte med benen
+            sc[f.rot].rotation = Quat::from_rotation_y(yaw as f32) * Quat::from_rotation_x(sitt as f32) * Quat::from_rotation_z(ligg as f32);
+            // sitter: bakbenen viks in under baken (lår fram, has bak), frambenen vrids tillbaka lika mycket som kroppen lutar så att de står rakt ner
+            if sitt != 0. {
+                let g = |k: usize, d: f64| lv.get(k).copied().unwrap_or(d) * vik;
+                for (lar, has) in SITT_BAK {
+                    if let Some(&id) = f.ben.get(lar) { sc[id].rotation = sc[id].rotation * rot(g(7, 1.0), 0., 0.); }
+                    if let Some(&id) = f.ben.get(has) { sc[id].rotation = sc[id].rotation * rot(g(8, -1.6), 0., 0.); }
+                }
+                for fr in SITT_FRAM { if let Some(&id) = f.ben.get(fr) { sc[id].rotation = sc[id].rotation * rot(g(9, 1.0) * -sitt, 0., 0.); } }
+            }
+            // SCEN_LIGG med kattsömnen: dinon lägger sig ihoprullad (Meshys pose, glidande in under t0–t1) och andas i dess loop
+            if la > 0. && !f.sov.is_empty() && sitt == 0. && lv.get(2).copied().unwrap_or(0.) == 0. {
+                let n = f.sov[0].1.len() - 1;
+                let x = t * 30. % n as f64;
+                let (a, u) = (x.floor() as usize, x.fract() as f32);
+                // i steg (Sanna 21/12: "Yes, smooth it"): benen viks först så att den sjunker ner på stället, sedan lägger sig kroppen och
+                // svansen, sist sjunker halsen och huvudet ner; allt samtidigt tippade den framåt med benen i luften
+                for (id, qs) in &f.sov {
+                    let nm = sc[*id].name.as_deref().unwrap_or("").to_string();
+                    let v = if ["Leg", "Lwr", "Upr", "Toe", "Horselink", "clavicle"].iter().any(|b| nm.contains(b)) { mjuk(la / 0.55) }
+                        else if nm.starts_with("neck") || nm == "head" { mjuk((la - 0.45) / 0.55) } else { mjuk((la - 0.25) / 0.6) };
+                    sc[*id].rotation = sc[*id].rotation.slerp(qs[a].slerp(qs[a + 1], u), v as f32);
+                }
+            }
+            // benen viks in under kroppen (huk drar fötterna upp mot kroppen), annars sticker de rakt ut som på en vält leksak
+            if !f.ik.is_empty() { self.ik(sc, f, tp, h.huk + 0.5 * vik); }
             // blicken: mot kameran eller mot mal, så långt halsen räcker
             let mal = h.mal.unwrap_or(Vec3::from(KAM_POS));
             let mot = |m: Vec3| vinkel_runt(((m.x - pos.x) as f64).atan2((m.z - pos.z) as f64) - yaw).clamp(-sp.titt, sp.titt);
@@ -1350,7 +1444,7 @@ impl Prov {
             let nn = sp.hals.len();
             for (k, (namn, w)) in sp.hals.iter().enumerate() {
                 let Some(&id) = f.ben.get(*namn) else { continue };
-                let y = (rel * h.titt.min(1.) + svaj + h.skak * (TAU * 2.0 * t).sin()) * w;
+                let y = (rel * h.titt.min(1.) + svaj + h.skak * (TAU * 2.0 * t).sin() + krok) * w;
                 let x = -h.upp * w * 1.6 + if k + 1 == nn { h.nick } else { 0. };
                 sc[id].rotation = sc[id].rotation * rot_inom(i == DINO, namn, x, y, h.lut * w);
             }
@@ -1407,7 +1501,7 @@ impl Prov {
             if scen().is_some() && scen_tal("SCEN_DOLJ").iter().any(|&d| d as usize == i) { sc[f.rot].position.y = -1000.; }
             match utt {
                 Some(x) => Min { oppen: blink(t, i).min(x.oppen) * sov, stor: x.stor + h.stor, glad: kl(x.glad), mun: (0.07 + x.mun).min(1.), smal: x.smal, ledsen: x.ledsen },
-                None => Min { oppen: blink(t, i) * sov, stor: 1. + h.stor, glad: kl(h.glad), mun: 0.12 + h.mun, smal: 0., ledsen: h.ledsen },
+                None => Min { oppen: blink(t, i) * sov * (1. - la), stor: 1. + h.stor, glad: kl(h.glad), mun: 0.12 + h.mun, smal: 0., ledsen: h.ledsen },
             }
         }).collect()
     }
