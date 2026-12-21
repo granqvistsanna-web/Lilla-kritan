@@ -272,7 +272,8 @@ impl Video for VagenIn {
             // nallens hej på vinken (Sanna 21/12: "need hej sound effect for bear"): brum-gullig-1d, ett brummat "hej" som går upp och ner,
             // när Malin sagt klart "Hej, nallen!" (8,35 s), på vinkens första sväng; 1–2 dB under Malin. Brummet vid T_GLAD (brum-gullig-1)
             // togs bort: det låter som engelska "Hello!" och kom direkt efter hejet
-            AudioTrack::new("brum-gullig-1d.m4a", s(T_HEJ)..Eof).volume(0.28),
+            // lägre hej (Sanna 21/12: "create a lower bear hej"): brum-gullig-1d sänkt 3 halvtoner, samma längd
+            AudioTrack::new("brum-gullig-1d-lag.m4a", s(T_HEJ)..Eof).volume(0.28),
             AudioTrack::new("leksakstut-2.m4a", s(T_GAS)..Eof).volume(0.5),
             AudioTrack::new("buss-skrammel.m4a", s(T_GAS)..s(SLUT)).volume(0.5).fade_in(1.5).fade_out(0.3),
             AudioTrack::new("malin-01.m4a", s(T_M1)..Eof),
