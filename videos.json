@@ -19029,8 +19029,16 @@
     "besk": "Halvnära: Malin frågar om hon vill ha frukterna, hon nickar; Når du så högt upp?"
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-05-till-palmen-v1-1221-2136.mp4",
+      "duration": 8.1,
+      "rendered": "2026-12-21 21:36 (ur akt1-prov9.mp4 (prov 9, manus 4b))",
+      "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp9/05-till-palmen.mp4"
+     }
+    ],
     "namn": "05-till-palmen",
     "fran": 15.0,
     "till": 23.1,
