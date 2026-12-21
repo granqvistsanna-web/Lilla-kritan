@@ -18,7 +18,7 @@ Som nu, men stenarna har var sin färg och ett klistermärke med siffran när Ma
 7. Kritan kommer in. **"Kritan ritar något …"**
 8. Röd sten. **"En röd sten!"** Hopp upp, märket 1. **"En."** Sträcker sig. **"Dinon når inte frukten än."**
 9. Gul sten, större. **"En gul sten. Den är större!"** Hopp, märket 2. **"Två."** Sträcker sig. **"Oj, nästan!"**
-   - **Lilla dinon i smyg:** strax efter *"Två"* sticker hennes gula svans upp bakom den första stenen, viftar och försvinner igen. Malin säger inget; barnet får se henne först.
+   - ~~**Lilla dinon i smyg:** strax efter *"Två"* sticker hennes gula svans upp bakom den första stenen.~~ Borttagen (Sanna 21/12: *"remove wagging tail here 1.12"*).
 10. Innan kritan kommer vänder sig Rosie hoppfullt mot kritans håll (hon väntar på nästa sten). Blå sten, störst. **"En blå sten!"** Hopp, märket 3. **"Tre!"** **"Nu når dinon!"**
 11. Bettet och tuggandet som nu. **"Mums!"** Tittar mot kritan. **"Tack, kritan!"**
 
@@ -46,7 +46,7 @@ Dansen är borttagen (Sanna 21/12), *"Nu dansar de på stenarna!"* är struken. 
 - Slutet: vinket och kritringen till svart (ingen dans).
 - Bråket: dragkampen om klasen (båda munnarna i klasen, klasen sträcks och går av), druvorna som rullar på marken (egna kort ur `klase-bit`), sitta på rumpan, vända ryggen, puta och stampa, kika över axeln och fnissa.
 - Trollsländan tillbaka i akt 3 och landar på en druva.
-- ✅ Lilla dinons svans bakom den första stenen i akt 2 (efter *"Två"*).
+- ~~Lilla dinons svans bakom den första stenen i akt 2~~ (gjord och borttagen 21/12).
 - Rosie vänder sig mot kritan före den blå stenen.
 - `[sad]` på *"Nu är de sura på varandra."* är en ny tagg; låter den fel, byt till `[warm]`.
 - ✅ Malin: hela `rost-lang.txt` i en ny tagning (21/12, v4, stability 0,5): `ljud/tagning-lang-3.mp3` (48,9 s), delad till `assets/ljud/roster/stenar-till-frukten-lang-3/` (29 filer, inga avklippta ord). Scenen läser den sedan 21/12 (akt 3 ombyggd, se README *Bråket i akt 3*). Lyssna på l24 (whisper hör *"trollsländern"*) och l03 (*"Dinom"*).

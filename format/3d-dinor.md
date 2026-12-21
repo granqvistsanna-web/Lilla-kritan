@@ -198,7 +198,7 @@ Förlagan är konceptvideon `produktion/da2/stenar-till-frukten/` (`index.html`,
 
 **Bakgrunden följer kameran** (Sanna 20/12: *"the bg dont follow so it looks like the assets … glide around"*). Flow-bakgrunden delas vid horisonten. Himlen och kullarna är en fond oändligt långt bort, med nederkanten i ögonhöjd. Ängen är en riktig mark i ängens färger med få runda platta fläckar, och dimman i ängens färg möter fonden. Kameran står nästan i ögonhöjd (`kamy` 0,03), så horisonten ligger nära mitten.
 
-**Kritan ritar saker i scenen** med `verktyg/kritan-ritar.js` (skillen `kritan-ritar`): kontur och glansfläckar i ett `ritBana`-drag (första stenen 3,2 s, sedan 2,6 s), fyllning inifrån med gnistor, kritan flyger ut uppe till höger, sedan blir saken riktig med en liten studs och får sin skugga. Konturerna görs med `verktyg/kontur.py flow/stenN.png … --krymp 14 --mitt`. Stenarna färgas rött, gult och blått i kod, utan ny bild (`flow/farga-stenar.py`). Medan kritan ritar glider kameran så att dinon och hela den nya saken syns.
+**Kritan ritar saker i scenen** med `verktyg/kritan-ritar.js` (skillen `kritan-ritar`): kontur och glansfläckar i ett `ritBana`-drag (första stenen 3,2 s, sedan 2,6 s), fyllning inifrån med gnistor, kritan flyger ut uppe till höger, sedan blir saken riktig med en liten studs och får sin skugga. Konturerna görs med `verktyg/kontur.py flow/stenN.png … --krymp 14 --mitt`. Stenarna färgas rött, gult och blått i kod, utan ny bild (`flow/farga-stenar.py`). Medan kritan ritar klipper kameran rakt till ett utsnitt där dinon och hela den nya saken syns, och klipper tillbaka efteråt (förut en glidning, Sanna 21/12: *"less zooms and more cuts"*).
 
 **Siffror som klistermärken.** När Malin räknar (*"En."*, *"Två."*, *"Tre!"*) kommer siffran som klistermärke (`verktyg/klistermarke.js`) i bildens övre vänstra hörn, 190 px, lätt lutad, och sitter kvar tills nästa hopp (Sanna 21/12: *"make sticker sit in top corner of video"*). Kritan kommer in uppe till höger, så de krockar inte.
 
@@ -215,13 +215,24 @@ Förlagan är konceptvideon `produktion/da2/stenar-till-frukten/` (`index.html`,
 
 ### Bildutsnitt som berättar (Sanna 21/12)
 
-*"consider camera movements and angles we can use to improve storytelling"*. Raka klipp, inte bara glidningar.
+*"consider camera movements and angles we can use to improve storytelling"*, och samma kväll *"less zooms and more cuts and intentional camera angles"*.
+- **Raka klipp mellan bildutsnitt, aldrig glidningar eller zoomar.** Varje utsnitt står still eller följer figuren lugnt. Jämna bara ut följningens små ryck, och bara inom samma utsnitt: `kamGlatt()` räknar inte prov där målet ligger mer än 0,25 m bort, bildhöjden skiljer mer än 10 % eller riktningen mer än 6° (Stenar till frukten). En utjämning över ±0,7 s gjorde varje klipp till en zoom på ca 1 s, och den avvisades.
+- **Varje händelse sitt utsnitt:** inte en lång följning genom en hel akt. Akt 2 i Stenar till frukten fick per sten: stenen landar (lågt vid marken, på dunsen) · reaktionen i närbild · hoppet (följningen) · når inte: grodperspektiv bakom henne upp mot frukten, sedan närbild.
+- **Ingen vy ovanifrån och ingen kamera som passerar en figur.** Kameran gled genom Rosies kropp på väg till en *Rosies blick*-vy ovanifrån, och bilden blev röd i en halv sekund; ovanifrån blev ängens fläckar dessutom stora mörka skuggor. Håll kameran i ögonhöjd eller lägre.
+- **Närbilden räknas med huvudet:** när figuren lyfter huvudet åker det ut ur bilden. Sikta på huvudets högsta läge i utsnittet (lilla dinon: mål 0,92 m och bredd 1,7, inte 0,7 / 1,4).
 - **Grodperspektiv** bakom och under dinon, upp mot det som är högt (frukten): då känns den hög.
 - **Närbild på ansiktet** när hon blir ledsen (efter försöket, efter hoppen som inte når).
 - **En ny figur får sina klipp:** trollsländan halvnära i kronan som följer den ner, närbild med båda medan den svävar, tillbaka till helbild när den flyger bort.
 - **Blick in i kameran** ibland, ca 1,5 s, för kontakt med tittaren (`KAMBLICK`: efter första stenen, efter trollsländan, på sista steget).
-- **Fågelperspektiv i slutet:** kameran lyfts och zoomar ut till hela trappan med dinon överst.
+- **Vid bild i slutet:** ett rakt klipp till hela trappan med dinon överst, lite ovanför ögonhöjd (inte en zoom ut, och inte rakt ovanifrån).
 - **Inte rakt upp i närbild:** när figuren tittar rakt upp syns hakan och munnen ser sur ut. Lägg det hon tittar på i ögonhöjd i närbilden, eller klipp till en vidare bild. Låt inte heller frukten hänga rakt ovanför huvudet; den hänger snett framåt-uppåt (Sanna 20/12: *"dont stand with head directly under fruit"*).
+
+### Kritlooken (`&kritig`, Sanna 21/12)
+
+Mjuk vaxkrita på hela bilden. Bilderna ligger i `kritig/` och byggs med `python3 kritig/bygg.py` ur Flow-bilderna `bakgrund-flow.jpg` och `palm-flow.jpg`; skriptet friläggar, mäter horisonten (den mörkaste raden mellan 35 och 65 % av höjden) och ängens färger och skriver allt i `kritig/matt.json`. En ny bakgrund är alltså: ny Flow-bild med den gamla som förlaga (samma kamerahöjd och raka horisont), spara den gamla som `-forra`, kör `bygg.py`, kolla `horisont` i `matt.json` och stillbilder ur hela filmen.
+- Kroppen: `kritKropp()` (snedstreck i kroppens färg på undersidan, ljus kant), mjuk volym (`kritvolym`), konturen `#8e2f52` 0,011 med papperets tänder. Kritpapper över hela bilden, fast (inte per sak).
+- **Bakgrunden: förhistorisk äng utan moln** (*"no clouds"*): stor olivgrön äng, mörkgröna kullar och ett lugnt band av ormbunksträd, kottepalmer och palmer längs hela horisonten, slät rosa–persika himmel. Promptens kärna: *"keep exactly its soft wax crayon style … its camera height and the straight horizon line … The sky is a smooth soft pink to warm peach gradient with no clouds at all. No animals, no rocks, no trees in the foreground, nothing in the middle of the field."*
+- **Delar att animera:** frukt som ska plockas isär görs som ett Flow-ark (hela klasen som förlaga): en hel klase, en bar stjälk, små klasar och lösa druvor, åtskilda på vitt. `kritig/frukt.py` klipper ut varje del (alfa ur avståndet till papperets färg, färgen räknad tillbaka från papperet så ingen ljus kant). Välj den variant vars kritkant liknar den befintliga klasen.
 
 ### Lång version i tre akter (`?film=hel&lang`)
 
@@ -229,7 +240,9 @@ Ca 2:30–3:00 (`manus-lang.md`, `rost-lang.txt`, 24 repliker). Den korta versio
 1. **Problemet:** dinon ser frukten, sträcker sig, når inte, ledsen. Två hopp, för högt.
 2. **Försöken:** hon puttar på palmen med pannan (klasen gungar, löv dalar), en trollslända kommer ur bladen, ingen frukt.
 3. **Kritan hjälper:** tre stenar, en färg och en siffra var, hon når, äter, *"Tack, kritan!"*.
-4. **Dela med en kompis:** lilla dinon kommer, når inte, Rosie delar med sig, de äter och dansar på stenarna, hej då. (Inte gjord än, 21/12.)
+4. **Dela med en kompis (akt 3, gjord 21/12):** lilla dinon kommer, når inte, Rosie bär ner en klase, de drar i den tills den går av, blir sura och vänder ryggen åt varandra, trollsländan landar på en druva, de fnissar och blir sams, ger varandra druvor, äter, räknar stenarna igen och vinkar. Ingen dans (borttagen). Ett bråk gör den långa versionen längre utan fler lärmoment, och löses av sig självt (inga vuxna, inget straff).
+
+**Visa inte en figur i smyg innan den kommer in.** Lilla dinons svans som viftade bakom en sten i akt 2 togs bort (Sanna 21/12); den nya figuren syns första gången när hon kommer in i akt 3.
 
 **Malins tagning:** hela `rost-lang.txt` i en tagning med `python3 verktyg/eleven-tagning.py rost-lang.txt ljud/tagning.mp3` (v4, Malin), delad med `python3 verktyg/dela-tagning.py ljud/tagning.mp3 rost-lang.txt assets/ljud/roster/<film>/`. En rad per replik: `filnamn  [tagg] Text`. Tiderna räknas ur filmens segment, inte tvärtom.
 
@@ -277,5 +290,7 @@ Ca 2:30–3:00 (`manus-lang.md`, `rost-lang.txt`, 24 repliker). Den korta versio
 | Kontaktskuggan bredvid foten, figuren svävar 1–3 cm | sätt kroppen på marken med hudens lägsta punkt och lägg skuggorna där huden når marken, inte ur tårnas leder (101 `huden()`) |
 | Triceratopsens krage blir en skiva och hornen ligger på varandra | vrid aldrig huvudet i profil: högst 0,85 rad från kameran; trekvart läser ändå som att den tittar åt rätt håll |
 | Figuren sjunker in i en sten den kliver upp på | låt stenen bära: höjdkarta ur stenens hörn, ingen hudpunkt under ytan (101 `Hojd`); en tabell med lyfthöjder kommer alltid för sent |
+| Rött eller en mörk rand över hela bilden en kort stund | kameran åker genom en figur på väg mellan två vyer: ta bort vyn eller klipp rakt till den |
+| Kameraåkningar ser hackiga ut i förhandsvisningen | `--snabb` är 15 bilder/s; rendera en kort bit i 30 bilder/s innan kameran ändras |
 | Den breda bakgrundens suddiga kanter och kamstrimmor syns | håll kameran inne i den skarpa målningen och gör om marken under den (101 `MARK_SLUT`, `laga-platta.py`) |
 | Uttryckets nick ovanpå en pose som redan lyfter huvudet tar ögonen över skallen | nolla uttryckets nick och hals där scenen själv rör huvudet (101 rad 11) |
