@@ -1,14 +1,6 @@
 {
- "at": 1797890358,
+ "at": 1797890370,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797887959,
-   "start": 1797887959,
-   "slut": 1797887992,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/utsidan",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/utsidan",
    "vad": "render",
    "koad": 1797890353,
-   "start": 1797890353
+   "start": 1797890353,
+   "slut": 1797890370,
+   "kod": 1
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
