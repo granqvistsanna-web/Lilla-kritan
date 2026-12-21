@@ -1444,12 +1444,13 @@ if (HEL_FILM && LANG) HT.push(...AKT1);   // titta 5 s (förut 3,4): hon ser fru
       T.ut = [f0, f0 + 0.8]; RUNDA.push({ T, fyll: [f0, f0 + 0.6], fall: [f0 + 0.75, f0 + 1.1], studs: f0 + 1.1 });   /* ritas i luften, faller och landar med en duns (Sanna 21/12) */ const svans = 1.3 + (HEL_FILM ? [2.2, 1.8, 1.4][i] : 0);   /* tid för dinons reaktion och Malins replik efter att stenen landat */ HT.push([a, f0 + svans, 'rita', i]); t = f0 + svans;
       // räkna igen när alla tre stenarna är ritade (Sanna 21/12, manus 4): kameran visar trappan, Malin m15 "Nu räknar vi. En. Två. Tre!" (orden 1,18 / 1,99 / 2,80 s in), en sten gungar på varje tal
       if (HEL_FILM && LANG && i === 2) { HT.push([t, t + RAK_L, 'rakna', 2]); RAKNA = RAK_ORD.map(x => t + RAK_M + x); t += RAK_L; } }
-    HT.push([t, t + HOPP_T, 'hopp', i, i + 1]); t += HOPP_T; const sl = HEL_FILM ? 4.2 : 2.4; HT.push([t, t + sl, 'stracka', i + 1]); t += sl; }
+    HT.push([t, t + HOPP_T, 'hopp', i, i + 1]); t += HOPP_T; const sl = HEL_FILM ? 4.2 + (LANG && i === 0 ? 3.4 : 0) : 2.4;   /* sten 1: 3,4 s extra på slutet så att Malins "Nä, du behöver komma högre upp än så" (m10b, 3,3 s) hinner klart före kritan (klipp 10, Sanna 21/12); rörelsen räknas på de första 4,2 s (STR_U) */ HT.push([t, t + sl, 'stracka', i + 1]); t += sl; }
   if (HEL_FILM) { HT.push([t, t + 6, 'ata', 3], [t + 6, t + 11, 'tack', 3]); t += 11;
     if (LANG) t = akt3(t); else { HT.push([t, t + 7.5, 'hejda', 3]); t += 7.5; }   // lång version: akt 3 (lilla dinon) i stället för zoomen ut
     window.HOPP_LANGD = t; }
   else window.HOPP_LANGD = t + 0.6; }
 const SEG = typ => HT.find(h => h[2] === typ);
+const STR_L = s => Math.min(s[1] - s[0], 4.2);   // sträckningens rörelse räknas på högst 4,2 s; längre segment (sten 1) står kvar i slutposen
 const MOT_KAM = new THREE.Vector3(-0.45, 0, 0.2);   // målet flyttas lite mot kameran, så att ansiktet syns medan hon tittar
 const FRUKT_MAL = () => (window.KL ?? new THREE.Vector3(NA.x, FRUKT.min.y, Z3 + NA.z)).clone().add(new THREE.Vector3(0, 0.12, 0)).add(MOT_KAM);
 const STEN_MAL = (i, t = 9e9) => { const f = stenFall(i, t); return new THREE.Vector3(0, STEG_H * (i + 1) * 0.6 + stenLyft(i) * (1 - f * f), Z[i] + STEN_FRAM * (1 - mjukk(f))).add(MOT_KAM); };   // teckningen där den är; följer den ner
@@ -1457,7 +1458,7 @@ function hoppFilmPose(t) {
   for (const k in UT) UT[k] = 0; blink = 0; window.PALM_GUNG = 0; window.KLASE_GUNG = 0; window.KLASE_GLANS = 0; window.KLASE_SVEP_POS = -1; window.BAR = 0; window.BAR_KLASE = 0; window.BAR_S = 1; { const A = HT.find(h => h[2] === 'ata'); window.KLASE_AT = !!A && t >= A[0] + 0.55; }
   const seg = HT.find(([a, b]) => t >= a && t < b);
   if (!seg) { const i = t < HT[0][0] ? 0 : 3; vila(); DEL(0, 38 - vandKam, 0); stallPa(NIVA(i).z, NIVA(i).h); if (i === 3) { stracka(NA_K, vandKam); stallPa(NIVA(3).z, NIVA(3).h); UT.glad = 1; } return 0; }
-  const [a, b, typ, x, y] = seg, u = (t - a) / (b - a);
+  const [a, b, typ, x, y] = seg, u = typ === 'stracka' ? Math.min(1, (t - a) / STR_L(seg)) : (t - a) / (b - a);
   if (typ === 'hopp') { hoppa(u, x, y); return 0; }
   if (typ === 'hopp2') { hoppa(u, x, y, seg[5]); window.BAR = window.BAR_KLASE = x >= 2 && y < x ? 1 : 0; return 0; }   // akt 3: nedför trappan (bär druvorna) och upp igen
   if (typ.startsWith('a3')) return rosieAkt3(t, seg);
@@ -1684,7 +1685,7 @@ function kamRa(t) {
     RUNDA.forEach((S, i) => { const hp = SEG('hopp') && HT.find(h => h[2] === 'hopp' && h[3] === i), sz = Z[i] + FOTZ, sh = STEG_H * (i + 1);
       if (t >= S.fall[0] - 0.1 && t < S.studs + 0.8) { mal.set(0, Math.max(0.35, sh * 0.6) + 0.3 * i + 0.4, sz - 0.2 * i); bred = Math.max(1.5, sh + 0.9) + 0.7 * i + 0.4;   /* + 0.4: huvudet med i bild när stenen landar (klipp 9: förut gick huvudet ut ur överkanten) */ dirK = new THREE.Vector3(-1, 0.02, 0.55); }
       if (hp && t >= S.studs + 0.8 && t < hp[0] - 0.05 && hp[0] - S.studs > 1.6) { const N = NIVA(i); mal.set(0, N.h + 1.15, N.z + 0.55); bred = 1.6; dirK = null; } });
-    for (const x of [1, 2]) { const st = HT.find(h => h[2] === 'stracka' && h[3] === x); if (!st) continue; const N = NIVA(x), mid = st[0] + 0.55 * (st[1] - st[0]);
+    for (const x of [1, 2]) { const st = HT.find(h => h[2] === 'stracka' && h[3] === x); if (!st) continue; const N = NIVA(x), mid = st[0] + 0.55 * STR_L(st);
       if (t >= st[0] && t < mid) { mal.set(0, N.h + 1.65, N.z + 1.6); bred = 4.4; dirK = new THREE.Vector3(-0.55, -0.14, -0.72); }
       else if (t >= mid && t < st[1]) { mal.set(0, N.h + 1.25, N.z + 0.55); bred = 1.6; dirK = null; } }
     // fler vinklar (Sanna 21/12: "also try more camera angles to enhance pacing and story telling"). Provat och borttaget: kritan över axeln
@@ -1718,7 +1719,7 @@ async function hoppFilm(t) {
   hoppFilmPose(t);
   // blick in i kameran ibland (Sanna 21/12: "maybe dino can look in to camera sometimes to connect with the viewer")
   if (LANG && !window.KAMBLICK) { const sk = SEG('skaka'), s3 = HT.find(h => h[2] === 'stracka' && h[3] === 3), p3 = s3[0] + 0.35 * (s3[1] - s3[0]);
-    const s1 = HT.find(h => h[2] === 'stracka' && h[3] === 1), q1 = s1[0] + 0.45 * (s1[1] - s1[0]);   // sten 1: når inte, tittar i kameran (Sanna 21/12, 1:00: "have dino look at camera instead of up here")
+    const s1 = HT.find(h => h[2] === 'stracka' && h[3] === 1), q1 = s1[0] + 0.45 * STR_L(s1);   // sten 1: når inte, tittar i kameran (Sanna 21/12, 1:00: "have dino look at camera instead of up here")
     { const ti = SEG('titta'); window.NICK = [ti[0] + 7.0, ti[0] + 7.45]; }   // nickar ja på "Vill du ha frukterna?"
     window.KAMBLICK = [[SEG('titta')[0] + 6.4, SEG('titta')[0] + 8.0], [RUNDA[0].studs + 0.6, RUNDA[0].studs + 2.3], [q1, s1[1] + 0.2], [sk[0] + 19.6, sk[0] + 21.2], [p3 + 1.2, p3 + 2.6]]; }
   { const w = (window.KAMBLICK ?? []).reduce((m, [a, b]) => Math.max(m, mjukk((t - a) / 0.35) * (1 - mjukk((t - b + 0.35) / 0.35))), 0);
@@ -1854,7 +1855,7 @@ if (HEL_FILM) {
   const EF = 'assets/ljud/effekter/', MU = 'assets/ljud/musik/dino/', RO = 'assets/ljud/roster/stenar-till-frukten/';
   const H = (typ, x) => HT.find(h => h[2] === typ && (x === undefined || h[3] === x)), L = [], DUR = window.HOPP_LANGD;
   // den långa versionen: Malins nya tagning (rost-lang.txt); de gamla replikerna har nya filnamn
-  const RO2 = 'assets/ljud/roster/stenar-till-frukten-lang-4/', RO3 = 'assets/ljud/roster/stenar-till-frukten-lang-3/', NY = { s01: 'm01-titta', s02: 'm02-hogt', s03: 'm07-ritar', s04: 'm08-sten', s05: 'm09-en', s06: 'm10-inte-an', s07: 'm11-storre',   /* manus 4 (21/12): rosa/gula dinosaurien */   /* grå stenar: inga färgord ("En röd sten!" → "En sten!", "En större sten!") */
+  const RO2 = 'assets/ljud/roster/stenar-till-frukten-lang-4/', RO3 = 'assets/ljud/roster/stenar-till-frukten-lang-3/', NY = { s01: 'm01-titta', s02: 'm02-hogt', s03: 'm07-ritar', s04: 'm08-sten', s05: 'm09-en', s06: 'm10b-hogre',   /* klipp 10 (Sanna 22/12): "Nä, du behöver komma högre upp än så." i stället för "når inte frukten än" */ s07: 'm11-storre',   /* manus 4 (21/12): rosa/gula dinosaurien */   /* grå stenar: inga färgord ("En röd sten!" → "En sten!", "En större sten!") */
     s08: 'm12-tva', s09: 'm13-nastan', s11: 'm16-nar', s12: 'm17-mums', s13: 'm18-tack', s14: 'm28-hejda' };
   const malin = (t, f) => L.push({ t, fil: LANG ? (/^l\d/.test(f) ? RO3 + f : RO2 + (NY[f.slice(0, 3)] ?? f)) + '.m4a' : RO + f + '.m4a', vol: 2.5 });
   const ef = (t, f, vol = 0.9) => L.push({ t, fil: EF + f + '.m4a', vol });
@@ -1875,8 +1876,8 @@ if (HEL_FILM) {
   ef(RUNDA[0].T.in[0] + 0.7, 'dinon-undrar/dinon-undrar-2', 0.8); malin(RUNDA[0].T.rit[0] + 1.8, 's03-ritar');   // dinon ser kritan, kritan hinner rita en stund
   ef(RUNDA[0].studs + 0.25, 'dinon-glad/dinon-glad-2', 0.8); malin(RUNDA[0].studs + 1.0, 's04-en-sten');
   malin(H('hopp', 0)[1] + 0.6, 's05-en');
-  const s1 = H('stracka', 1); ef(pa(s1, 0.5), 'dinon-ledsen/dinon-ledsen-2', 0.8); malin(pa(s1, 0.5) + 1.3, 's06-inte-an');
-  ef(RUNDA[1].studs + 0.25, 'dinon-oj/dinon-oj-1', 0.7); malin(RUNDA[1].studs + 1.0, 's07-storre'); malin(H('hopp', 1)[1] + 0.6, 's08-tva');
+  const s1 = H('stracka', 1), s1m = s1[0] + 0.5 * STR_L(s1); ef(s1m, 'dinon-ledsen/dinon-ledsen-2', 0.8); malin(s1m + 1.3, 's06-inte-an');
+  ef(RUNDA[1].studs + 0.25, 'dinon-oj/dinon-oj-1', 0.7); malin(RUNDA[1].studs + 0.8, 's07-storre');   /* 0,8: förut slutade "sten" efter rita 1 (klipp 11) */ malin(H('hopp', 1)[1] + 0.6, 's08-tva');
   const s2 = H('stracka', 2); ef(pa(s2, 0.4), 'dinon-undrar/dinon-undrar-1', 0.8); malin(pa(s2, 0.4) + 1.3, 's09-nastan');
   if (!LANG) malin(H('hopp', 2)[1] + 0.6, 's10-tre');
   const s3 = H('stracka', 3); ef(pa(s3, 0.35), 'dinon-glad/dinon-glad-1', 0.8); malin(pa(s3, 0.35) + 1.4, 's11-nar');
