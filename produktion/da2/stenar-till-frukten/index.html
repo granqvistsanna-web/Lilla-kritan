@@ -345,7 +345,8 @@ function ansikte() {
     if (h > 0.45 && AV.kant) { ctx.fillStyle = '#FFFFFF'; ellips(y, 0, 0, AV.kant, AV.kant * 0.955); ctx.fill(); }
     ctx.fillStyle = AV.farg; ellips(y, 0, -(1 - h), 1, h); ctx.fill();
     if (h > 0.45 && AV.pupill) { ctx.fillStyle = '#2A0614'; ellips(y, 0.05, -0.05, AV.pupill, AV.pupill * 1.05); ctx.fill(); }
-    if (h > 0.45 && AV.glans) { ctx.fillStyle = '#fff'; ellips(y, 0.3, 0.38, AV.glans, AV.glans * 0.82); ctx.fill(); ctx.globalAlpha = tona * 0.8; ellips(y, -0.32, -0.42, 0.13, 0.11); ctx.fill(); }
+    if (h > 0.45 && AV.glans) { const gy = v => -(1 - h) + v * h;   /* glansen följer ögat när det blir lägre (ledsen, sömnig): förut stack den upp ovanför det mörka (Sanna 21/12, 0:34) */
+      ctx.fillStyle = '#fff'; ellips(y, 0.3, gy(0.38), AV.glans * (0.7 + 0.3 * h), AV.glans * 0.82 * (0.7 + 0.3 * h)); ctx.fill(); ctx.globalAlpha = tona * 0.8; ellips(y, -0.32, gy(-0.42), 0.13, 0.11); ctx.fill(); }
     ctx.globalAlpha = 1;
   }
   // munnen
@@ -487,7 +488,9 @@ const RIGG = [
   [12.8, 13.8, 'höger bakben', u => BENLYFT('rearLwr.R', 'rearHorselink.R', u)],
   [13.8, 15.4, 'bröstet ned och upp', u => vrid('chest', 10 * RG * sv(u), 0, 0)],
 ];
-const SPRING = await (await fetch('../enkel-scen/dog-run.json')).json();   // springet (riggtestet och början av filmen)
+const SPRING = await (await fetch('../enkel-scen/dog-run.json')).json();
+const SITT = await (await fetch('../../meshy-prov/da1-dino/meshy-gang/leopard-sit-lookup.json')).json();   // Meshys Leopard sit + look up: efter det höga hoppet (Sanna 21/12: "some meshy ready move 0.28 … more natural")
+const DEL_PA = (x, y, z = 0) => { y += BAS_Y; for (const [n, k] of [['neck1', 0.4], ['head', 0.6]]) BEN[n].quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.5 * x * RG, k * y * RG, k * z * RG, 'YXZ'))); };   // som DEL, men ovanpå ett klipp   // springet (riggtestet och början av filmen)
 function klippPa(K, x, w = 1, wk = 1) {   // en bild ur ett bakat Meshy-klipp, x i cykler; ger rotens lyft. wk: kroppens andel (rot, rygg, svans, hals, huvud), benen får hela w
   const n = K.ben.root_y.length, f = x * n, i = ((Math.floor(f) % n) + n) % n, k = (i + 1) % n, u = f - Math.floor(f);
   for (const [namn, qs] of Object.entries(K.ben)) if (namn !== 'root_y' && BEN[namn]) BEN[namn].quaternion.copy(VILA[namn]).slerp(new THREE.Quaternion(...qs[i]).slerp(new THREE.Quaternion(...qs[k]), u), /^(root|spine|hips|chest|neck|head|tail)/.test(namn) ? w * wk : w);
@@ -757,7 +760,7 @@ const vandKort = () => { const bak = new THREE.Vector3(); kam.getWorldDirection(
   if (window.FAGLAR) { const t = window.FAGLAR_T ?? 0; for (const f of FAGLAR) { const x = f.x0 + f.fart * t; f.m.position.set(((x + 90) % 180 + 180) % 180 - 90, f.y + 0.6 * Math.sin(0.4 * t + f.fas), 0.1);
     f.m.scale.y = 0.55 + 0.45 * Math.cos(2 * Math.PI * 0.9 * t + f.fas); } }   // vingslag: v:et plattas till och fälls upp, 0,9 slag/s
   if (window.FOND) { FOND.position.copy(kam.position).addScaledVector(bak, 150); FOND.position.y = kam.position.y; FOND.lookAt(kam.position.x, kam.position.y, kam.position.z); }
-  if (window.KLASE_KORT) { KLASE_KORT.quaternion.copy(kam.quaternion); if (window.PALM_GUNG || window.KLASE_GUNG) KLASE_KORT.rotateZ((window.PALM_GUNG || 0) + 3 * (window.KLASE_GUNG || 0));   /* stammen står still när hon puttar (Sanna 21/12), bara klasen gungar */ KLASE_KORT.material.map = KLASE_TEX[window.KLASE_AT ? 1 : 0]; }
+  if (window.KLASE_KORT) { KLASE_KORT.quaternion.copy(kam.quaternion); if (window.PALM_GUNG || window.KLASE_GUNG) KLASE_KORT.rotateZ((window.PALM_GUNG || 0) + 3 * (window.KLASE_GUNG || 0));   /* stammen står still när hon puttar (Sanna 21/12), bara klasen gungar */ KLASE_KORT.material.map = KLASE_TEX[window.KLASE_AT ? 1 : 0]; KLASE_KORT.material.color.setScalar(1 + 0.28 * (window.KLASE_GLANS || 0)); }   /* glansen: klasen lyser upp mjukt */
   KORT.forEach((k, i) => { k.quaternion.copy(kam.quaternion); if (!i && window.PALM_GUNG) k.rotateZ(PALM_GUNG); if (i) { k.position.x = bak.x * DJUP * 0.45; k.position.z = Z[i - 1] + FOTZ + bak.z * DJUP * 0.45 + (k.userData.fram ?? 0); } });
   if (!window.KORT_SKUGGOR) return;
   const hoger = new THREE.Vector3(1, 0, 0).applyQuaternion(kam.quaternion); hoger.y = 0; hoger.normalize();
@@ -1430,7 +1433,7 @@ const MOT_KAM = new THREE.Vector3(-0.45, 0, 0.2);   // målet flyttas lite mot k
 const FRUKT_MAL = () => (window.KL ?? new THREE.Vector3(NA.x, FRUKT.min.y, Z3 + NA.z)).clone().add(new THREE.Vector3(0, 0.12, 0)).add(MOT_KAM);
 const STEN_MAL = (i, t = 9e9) => { const f = stenFall(i, t); return new THREE.Vector3(0, STEG_H * (i + 1) * 0.6 + stenLyft(i) * (1 - f * f), Z[i] + STEN_FRAM * (1 - mjukk(f))).add(MOT_KAM); };   // teckningen där den är; följer den ner
 function hoppFilmPose(t) {
-  for (const k in UT) UT[k] = 0; blink = 0; window.PALM_GUNG = 0; window.KLASE_GUNG = 0; window.BAR = 0; window.BAR_KLASE = 0; window.BAR_S = 1; { const A = HT.find(h => h[2] === 'ata'); window.KLASE_AT = !!A && t >= A[0] + 0.55; }
+  for (const k in UT) UT[k] = 0; blink = 0; window.PALM_GUNG = 0; window.KLASE_GUNG = 0; window.KLASE_GLANS = 0; window.BAR = 0; window.BAR_KLASE = 0; window.BAR_S = 1; { const A = HT.find(h => h[2] === 'ata'); window.KLASE_AT = !!A && t >= A[0] + 0.55; }
   const seg = HT.find(([a, b]) => t >= a && t < b);
   if (!seg) { const i = t < HT[0][0] ? 0 : 3; vila(); DEL(0, 38 - vandKam, 0); stallPa(NIVA(i).z, NIVA(i).h); if (i === 3) { stracka(NA_K, vandKam); stallPa(NIVA(3).z, NIVA(3).h); UT.glad = 1; } return 0; }
   const [a, b, typ, x, y] = seg, u = (t - a) / (b - a);
@@ -1445,7 +1448,7 @@ function hoppFilmPose(t) {
     // inbromsningen (Sanna 20/12: "polish motion on intro"): hon lutar sig bakåt och lyfter huvudet medan farten sjunker
     const d = sprS(t), z = NIVA(0).z - SPR_D + d, w = Math.min(1, sprV(t) / SPR_V * 1.6), broms = mjukk((t - SPR_T + SPR_BROMS) / SPR_BROMS);   // hålls kvar till slutet och släpps mjukt i 'stopp' (Sanna 21/12: "0.06 polish head motion", förut släpptes den på 0,15 s)
     vila(); const lyft = klippPa(SPRING, d / (0.9 * 0.6), w, 0.45); DEL(-8 * broms, 38 - vandKam * 0.6, 0); vrid('chest', -4 * RG * broms, 0, 0);   /* mindre utslag (Sanna 21/12: "reduce animation of dino overall") */
-    ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach(n => vrid(n, -5 * RG * broms, 0, 0));
+    ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, -5 * RG * broms, broms * 6 * RG * Math.sin(2 * Math.PI * t / 2.3 - 0.6 * i), 0));   /* andningen tonar in när hon bromsar */
     stallPa(z, 0); hel.position.y += Math.max(0, lyft) * w * 0.5; UT.glad = 0.45; return 0; }   // glad under 0,5: leende med öppna ögon (Sanna 21/12)
   if (typ === 'ga') {   // hundgången in (fasen ur sträckan, så fötterna står still), mjuk start och mjukt stopp
     const z = NIVA(0).z - GA_D * (1 - mjukk(u)), w = mjukk(u / 0.12) * mjukk((1 - u) / 0.15);
@@ -1454,7 +1457,7 @@ function hoppFilmPose(t) {
   if (typ === 'stopp') {   // stannar efter springet, andas och tittar sig omkring; svansen saktar in
     const s = t - a, sl = 1 - mjukk(s / 0.8); vila(); DEL(-4 - 4 * sl, 38 - vandKam * (0.6 + 0.4 * mjukk(s / 0.9)) + 4 * Math.sin(Math.PI * mjukk(s / (b - a))), 0); stallPa(NIVA(0).z, 0); andas(t, 1);
     if (HEL_FILM) vrid('chest', -4 * RG * sl, 0, 0);   // inbromsningens lutning släpps mjukt
-    ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, HEL_FILM ? -5 * RG * sl : 0, 8 * RG * mjukk(s / 0.35) * (1 - mjukk(s / 1.0)) * Math.sin(2 * Math.PI * (t - 0.6) / 0.9 - 0.7 * i), 0));   /* tonar in, lugnare */
+    ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, HEL_FILM ? -5 * RG * sl : 0, 8 * RG * mjukk(s / 0.35) * (1 - mjukk(s / 1.0)) * Math.sin(2 * Math.PI * (t - 0.6) / 0.9 - 0.7 * i) + 6 * RG * Math.sin(2 * Math.PI * t / 2.3 - 0.6 * i), 0));   /* + andningen */   /* tonar in, lugnare */
     UT.glad = 0.45 * (1 - mjukk(s / 0.8)); return 0; }
   if (typ === 'dans') {   // glada hopp på stället i takt, svansen viftar, sedan står hon och gungar lite tills hon får syn på frukten
     // tre hopp, olika höga (det sista störst, på slutackordet), huvudet sträcks upp i luften; mellan hoppen nickar hon i takt,
@@ -1479,30 +1482,38 @@ function hoppFilmPose(t) {
     const s = t - a, L0 = LANG && HEL_FILM ? 2.4 : 3.6, la = mjukk((s - L0) / 0.4) * (LANG && HEL_FILM ? 1 - mjukk((s - 6.0) / 0.5) : 1);   // manus 4b: längtan efter "Titta!", lugnar sig före frågan
     if (la > 0) { const tr = 2 * Math.PI * 1.1 * (s - L0);   // lugn längtan (Sanna 21/12: smooth, calm): trampar långsamt och lågt
       BENLYFT('frontLeg.L_01', 'frontLwr.L', 0.15 * la * Math.max(0, Math.sin(tr)) ** 1.5); BENLYFT('frontLeg.R_01', 'frontLwr.R', 0.15 * la * Math.max(0, -Math.sin(tr)) ** 1.5); stallPa(NIVA(0).z, 0); sikta(FRUKT_MAL(), k);
-      ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, 0, 9 * RG * la * Math.sin(2 * Math.PI * s / 0.9 - 0.7 * i), 0));
+      ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, 0, 9 * RG * la * Math.sin(2 * Math.PI * s / 0.9 - 0.7 * i) + (1 - la) * 6 * RG * Math.sin(2 * Math.PI * t / 2.3 - 0.6 * i), 0));
       UT.forv = 0.3 * la; UT.oppen = s > L0 + 0.3 && s < L0 + 1.0 ? 0.4 * Math.sin(Math.PI * (s - L0 - 0.3) / 0.7) : 0; }
     if (LANG && HEL_FILM && s > 8.0) UT.glad = 0.35 * mjukk((s - 8.0) / 0.4);   // nickar ja och blir glad
     blink = u > 0.62 && u < 0.66 ? 1 : 0; return 0; }
   if (typ === 'hoppar') {   // under frukten: tittar upp, laddar (huken byggs upp, huvudet gungar), hoppar; det andra hoppet högre och hon reser sig
     // på bakbenen i luften, landar, står en stund på bakbenen och sträcker sig mot frukten, ner igen, ledsen
-    const s = t - a, svans = (x, aw) => ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, x * RG, aw * 6 * RG * Math.sin(2 * Math.PI * t / 2.3 - 0.6 * i), 0)), pa = () => {   /* svans: lutning + andningens gung (andas()), så att andningen tonas och inte släpps */ hel.position.x = X_PALM; hel.position.z += Z_PALM - NIVA(0).z; hel.updateMatrixWorld(true); }, tuck = w => { BENLYFT('frontLeg.L_01', 'frontLwr.L', w); BENLYFT('frontLeg.R_01', 'frontLwr.R', w); };
+    const s = t - a, UPP = () => { const nn = nosen(), d = FRUKT_MAL().clone().sub(nn); d.x *= 0.4; d.z *= 0.4; return nn.add(d); },   /* frukten hänger nästan rakt ovanför och lite bakom henne: blicken mest uppåt, annars vreds huvudet bakåt och slog om (0:28,9, 75° på en bildruta) */
+      svans = (x, aw) => ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, x * RG, aw * 6 * RG * Math.sin(2 * Math.PI * t / 2.3 - 0.6 * i), 0)), pa = () => {   /* svans: lutning + andningens gung (andas()), så att andningen tonas och inte släpps */ hel.position.x = X_PALM; hel.position.z += Z_PALM - NIVA(0).z; hel.updateMatrixWorld(true); }, tuck = w => { BENLYFT('frontLeg.L_01', 'frontLwr.L', w); BENLYFT('frontLeg.R_01', 'frontLwr.R', w); };
     for (const [i, [s0, an, hs]] of HJ.entries()) { const s1 = s0 + an, s2 = s1 + HJ_D; if (s < s0 || s >= s2) continue;
       if (s < s1) { const k = mjukk((s - s0) / (an * 0.75)); hoppa(0.29 * k, 0, 0); hel.position.y -= 0.06 * k; DEL(22 * k, 38 - vandKam, 0); vrid('chest', 10 * RG * k, 0, 0);   /* djupare huk, huvudet ner, svansen upp: sats */
-        svans(-12 * k, 1 - k); pa(); sikta(FRUKT_MAL(), 1); UT.forv = 0.4; return 0; }
+        svans(-12 * k, 1 - k); pa(); sikta(UPP(), 1); UT.forv = 0.4; return 0; }
       // luften: satsen släpps mjukt under frånskjutet (förut på en bildruta: svansen 65°), blicken på frukten hela tiden (förut släpptes den i landningen);
       // i det höga hoppet reser hon sig i luften och står kvar uppe genom landningen (förut ner på alla fyra och upp igen: huvudet 69° på en bildruta)
       const v = 0.3 + 0.7 * (s - s1) / HJ_D, luft = v > 0.35 && v < 0.85 ? Math.sin(Math.PI * (v - 0.35) / 0.5) : 0, kk = 1 - mjukk((s - s1) / 0.28), upp = mjukk((v - 0.4) / 0.3);
       window.HOPP_SKALA = hs; hoppa(v, 0, 0); window.HOPP_SKALA = 1; hel.position.y -= 0.06 * kk;
-      const vi = i === 1 ? upp : luft; DEL(22 * kk - (i === 1 ? 32 : 24) * vi, 38 - vandKam, 0); vrid('chest', 10 * RG * kk, 0, 0); svans(-12 * kk, i === 0 ? mjukk((v - 0.75) / 0.25) : 0);   /* andningen tillbaka mot landningen efter det låga hoppet */
-      pa(); if (i === 1) { tuck(0.75 * upp); resa(32 * RG * upp); } sikta(FRUKT_MAL(), 1); UT.forv = 0.4 + 0.1 * luft; return 0; }
-    const st = s - (HJ[1][0] + HJ[1][1] + HJ_D), r = st < 0 ? 0 : st < 0.95 ? 1 : 1 - mjukk((st - 0.95) / 0.5);   // uppe på bakbenen från luften, ner mjukt (0,5 s)
-    vila(); tuck(0.75 * r); DEL(-32 * r + 1.0 * r * Math.sin(2 * Math.PI * 3 * t), 38 - vandKam, 0);   /* darrar lugnt på tå */ stallPa(NIVA(0).z, 0); pa(); resa(32 * RG * r); andas(t, 1 - r);
-    sikta(FRUKT_MAL(), s < HJ[0][0] ? mjukk(s / 0.5) : st < 0 ? 1 : 1 - mjukk((st - 1.3) / 0.7)); UT.forv = s < HJ[0][0] ? 0.4 * mjukk(s / 0.5) : st < 0 ? 0.4 : 0.4 * (1 - mjukk((st - 1.3) / 0.5));
-    const ledsen = mjukk((st - 1.3) / 0.5); if (ledsen > 0) { UT.ledsen = ledsen; DEL(10 * ledsen, 38 - vandKam, 0); svans(6 * ledsen, 1 - r); }   // andningen kvar i svansen
-    { const pu = st > 1.5 && st < 2.5 ? Math.sin(Math.PI * (st - 1.5)) : 0; if (pu > 0) { DEL(10 * ledsen + 7 * pu, 38 - vandKam, 0); vrid('chest', 5 * RG * pu, 0, 0); hel.position.y -= 0.025 * pu; hel.updateMatrixWorld(true); UT.oppen = 0.35 * pu; } }   // pustar ut (Sanna 21/12)
+      DEL(22 * kk - 24 * luft, 38 - vandKam, 0); vrid('chest', 10 * RG * kk, 0, 0); svans(-12 * kk, i === 0 ? mjukk((v - 0.75) / 0.25) : 0);   /* andningen tillbaka mot landningen efter det låga hoppet */
+      pa(); sikta(UPP(), 1); UT.forv = 0.4 + 0.1 * luft; return 0; }
+    // efter det höga hoppet: Meshys "sitt och titta upp" (leopard-sit-lookup) i stället för kodens resning på bakbenen; ledsen och pusten ovanpå klippet
+    const st = s - (HJ[1][0] + HJ[1][1] + HJ_D), ks = st < 0 ? 0 : mjukk(st / 0.4) * (1 - mjukk((st - (SITT.langd - 0.6)) / 0.9)),   /* ut mjukt mot klippets slut: hon står igen, inget ryck in i skaka */ ledsen = mjukk((st - 1.8) / 0.6), pu = st > 2.1 && st < 3.1 ? Math.sin(Math.PI * (st - 2.1)) : 0;
+    vila(); andas(t, 1); if (ledsen > 0) { UT.ledsen = ledsen; svans(6 * ledsen, 1); }
+    if (ks > 0) {   // klippet blandas in från posen hon redan har (klippPa börjar annars från vilan och andningen skulle släppas på en bildruta)
+      const fore = {}; for (const n in SITT.ben) if (BEN[n]) fore[n] = BEN[n].quaternion.clone();
+      klippPa(SITT, Math.min(st, SITT.langd * 0.98) / SITT.langd, 1); for (const n in fore) BEN[n].quaternion.copy(fore[n].slerp(BEN[n].quaternion, ks));
+      if (ledsen > 0) ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach(n => BEN[n].quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(6 * RG * ledsen * ks, 0, 0))));
+    }
+    DEL_PA(10 * ledsen + 7 * pu, 38 - vandKam, 0); stallPa(NIVA(0).z, 0); pa();
+    if (pu > 0) { UT.oppen = 0.35 * pu; }
+    sikta(UPP(), s < HJ[0][0] ? mjukk(s / 0.5) : st < 0 ? 1 : (1 - 0.6 * ks) * (1 - mjukk((st - 1.8) / 0.7))); UT.forv = s < HJ[0][0] ? 0.4 * mjukk(s / 0.5) : st < 0 ? 0.4 : 0.4 * (1 - mjukk((st - 1.8) / 0.5));
+    if (pu > 0) { hel.position.y -= 0.02 * pu; hel.updateMatrixWorld(true); }
     return 0; }
   if (typ === 'tillbaka') {   // utanför bild (bilden klipper till frukten): hon står redan på sin plats när kritan kommer; klasen gungar lite
-    vila(); DEL(-6, 38 - vandKam, 0); stallPa(NIVA(0).z, 0); andas(t, 1); window.KLASE_GUNG = 0.012 * Math.sin(2 * Math.PI * 0.7 * (t - a)); return 0; }
+    vila(); DEL(-6, 38 - vandKam, 0); stallPa(NIVA(0).z, 0); andas(t, 1); { const u = (t - a) / (b - a); window.KLASE_GLANS = Math.sin(Math.PI * Math.min(1, u / 0.85)) ** 2; } return 0; }   /* klasen gungar inte (gav glipor vid stjälken, Sanna 21/12), den lyser upp mjukt i stället */
   if (typ === 'tillpalm') {   // springklippet, mjuk start och mjukt stopp; tillbaka vänd 180° (mot −z)
     const fram = typ === 'tillpalm', z0 = fram ? NIVA(0).z : Z_PALM, z1 = fram ? Z_PALM : NIVA(0).z, D = Math.abs(z1 - z0), T = b - a;
     const d = D * mjukk(u), v = D * 6 * u * (1 - u) / T, w = Math.min(1, v / (1.5 * D / T) * 1.6);
