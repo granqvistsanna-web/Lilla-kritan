@@ -1,14 +1,6 @@
 {
- "at": 1797885102,
+ "at": 1797885166,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/savann-prov/fframes",
-   "vad": "render",
-   "koad": 1797883655,
-   "start": 1797883655,
-   "slut": 1797883668,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "fagel_liten.py",
    "vad": "render",
    "koad": 1797885060,
-   "start": 1797885060
+   "start": 1797885060,
+   "slut": 1797885165,
+   "kod": 0
   },
   {
    "text": "produktion/da2/.akt1-stills",
