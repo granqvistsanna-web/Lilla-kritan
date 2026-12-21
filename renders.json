@@ -1,14 +1,6 @@
 {
- "at": 1797880224,
+ "at": 1797880234,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/savann-prov/fframes",
-   "vad": "render",
-   "koad": 1797879930,
-   "start": 1797879930,
-   "slut": 1797879942,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/trollslanda",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
    "koad": 1797880221,
-   "start": 1797880221
+   "start": 1797880221,
+   "slut": 1797880233,
+   "kod": 0
   }
  ]
 }
