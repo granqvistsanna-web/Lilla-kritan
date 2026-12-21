@@ -1,5 +1,5 @@
 {
- "at": 1797873938,
+ "at": 1797873954,
  "jobb": [
   {
    "text": "produktion/da2/.brak-stills",
@@ -15,14 +15,6 @@
    "koad": 1797873266,
    "start": 1797873387,
    "slut": 1797873610,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
-   "vad": "render",
-   "koad": 1797873268,
-   "start": 1797873419,
-   "slut": 1797873423,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "djur_rund_riggtest.py",
    "vad": "render",
    "koad": 1797873819,
-   "start": 1797873819
+   "start": 1797873819,
+   "slut": 1797873954,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
