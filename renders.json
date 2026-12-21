@@ -1,14 +1,6 @@
 {
- "at": 1797886348,
+ "at": 1797886363,
  "jobb": [
-  {
-   "text": "produktion/da2/.akt1-stills",
-   "vad": "kort bit",
-   "koad": 1797884570,
-   "start": 1797884570,
-   "slut": 1797884751,
-   "kod": 1
-  },
   {
    "text": "produktion/da2/.akt1-stills",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/utsidan",
    "vad": "render",
    "koad": 1797886346,
-   "start": 1797886346
+   "start": 1797886346,
+   "slut": 1797886363,
+   "kod": 0
   }
  ]
 }
