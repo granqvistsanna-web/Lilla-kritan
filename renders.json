@@ -1,14 +1,6 @@
 {
- "at": 1797880684,
+ "at": 1797880708,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
-   "vad": "render",
-   "koad": 1797880282,
-   "start": 1797880282,
-   "slut": 1797880290,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/trollslanda",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/.krit-stills",
    "vad": "kort bit",
    "koad": 1797880589,
-   "start": 1797880589
+   "start": 1797880589,
+   "slut": 1797880707,
+   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
