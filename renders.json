@@ -1,5 +1,5 @@
 {
- "at": 1797882418,
+ "at": 1797882424,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
@@ -23,14 +23,6 @@
    "koad": 1797882071,
    "start": 1797882223,
    "slut": 1797882270,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797882137,
-   "start": 1797882137,
-   "slut": 1797882213,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797882403,
-   "start": 1797882403
+   "start": 1797882403,
+   "slut": 1797882424,
+   "kod": 0
   },
   {
    "text": "produktion/da2/.troll-stills",
