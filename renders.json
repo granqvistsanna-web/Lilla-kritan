@@ -1,5 +1,5 @@
 {
- "at": 1797881745,
+ "at": 1797881773,
  "jobb": [
   {
    "text": "produktion/da2/.krit-stills",
@@ -142,11 +142,6 @@
    "vad": "sätter ihop",
    "koad": 1797881722,
    "start": 1797881722
-  },
-  {
-   "text": "djur_rund_riggtest.py",
-   "vad": "render",
-   "koad": 1797881744
   }
  ]
 }
