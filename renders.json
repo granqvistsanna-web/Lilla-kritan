@@ -1,5 +1,5 @@
 {
- "at": 1797896826,
+ "at": 1797896845,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1797895566,
    "start": 1797895657,
    "slut": 1797895918,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797895581,
-   "start": 1797895626,
-   "slut": 1797895652,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/godnatt/kudde",
    "vad": "render",
    "koad": 1797896812,
-   "start": 1797896812
+   "start": 1797896812,
+   "slut": 1797896845,
+   "kod": 0
   }
  ]
 }
