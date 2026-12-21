@@ -19077,8 +19077,16 @@
     "besk": "Två hopp under frukten, står på bakbenen"
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-08-ledsen-v1-1221-2004.mp4",
+      "duration": 1.8,
+      "rendered": "2026-12-21 20:04 (urklipp ur förhandsvisningen kritig-prov.mp4 (prov 5), demo)",
+      "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp/08-ledsen.mp4"
+     }
+    ],
     "namn": "08-ledsen",
     "fran": 29.8,
     "till": 31.6,
