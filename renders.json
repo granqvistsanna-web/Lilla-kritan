@@ -1,14 +1,6 @@
 {
- "at": 1797880764,
+ "at": 1797880765,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/savann-prov/fframes",
-   "vad": "render",
-   "koad": 1797880451,
-   "start": 1797880451,
-   "slut": 1797880455,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
@@ -131,12 +123,20 @@
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
    "koad": 1797880760,
-   "start": 1797880760
+   "start": 1797880760,
+   "slut": 1797880764,
+   "kod": 1
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
    "koad": 1797880763
+  },
+  {
+   "text": "produktion/kritans-resa/savann-prov/fframes",
+   "vad": "render",
+   "koad": 1797880764,
+   "start": 1797880764
   }
  ]
 }
