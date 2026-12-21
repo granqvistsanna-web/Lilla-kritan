@@ -19445,8 +19445,16 @@
     "besk": "Hon äter frukten, \"Mums!\""
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-24-tack-v1-1221-2100.mp4",
+      "duration": 5.0,
+      "rendered": "2026-12-21 21:00 (v1: prov 6 utan horisontdinor, fåglar och gnistor)",
+      "file": "produktion/da2/stenar-till-frukten/klipp/24-tack-v1.mp4"
+     }
+    ],
     "namn": "24-tack",
     "fran": 106.85,
     "till": 111.85,
