@@ -18972,5 +18972,23 @@
   "file": "produktion/da2/trollslanda/scen-akt3.mp4",
   "status": "granska",
   "name": "Trollsländan i akt 3: landar på druvan (kritig, 2:18–2:28)"
+ },
+ "104-vagen-in": {
+  "stills": [
+   {
+    "label": "Nära fönstret (7 s)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-vagen-in-1221-2154-1.jpg"
+   },
+   {
+    "label": "Ryggsäck A (vald)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-vagen-in-1221-2154-2.jpg"
+   },
+   {
+    "label": "Ryggsäck B",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-vagen-in-1221-2154-3.jpg"
+   }
+  ],
+  "rendered": "2026-12-21 21:54",
+  "status": "granska"
  }
 }
