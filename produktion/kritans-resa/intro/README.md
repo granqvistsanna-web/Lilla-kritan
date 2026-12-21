@@ -1,6 +1,6 @@
 # Kritans resa: introt (godkänt av Sanna 21/12)
 
-Samma intro i varje avsnitt, bara platsen byts. 10 s, i fframes och 3D: ett klot med en blågrön kritkarta rullar under träbussen, kritan ritar den streckade vägen framför bussen, platsens ikon poppar upp när bussen är framme och kameran går in mot ikonen. Den enda texten är titeln *Kritans resa*: inget namnmärke (Sanna 21/12: *"remove the badge with name such as savannen"*). De sista 0,9 s täcks av kritövergången in i avsnittet.
+Samma intro i varje avsnitt, bara platsen byts. 10 s, i fframes och 3D: ett klot med en blågrön kritkarta rullar under träbussen, kritan ritar den streckade vägen framför bussen, platsens ikon poppar upp när bussen är framme och kameran går in mot ikonen. Introt har ingen text alls (se **Ingen text** nedan). De sista 0,9 s täcks av kritövergången in i avsnittet.
 
 Sannas val 21/12: skiss C, lilla planeten (*"Only C"*; skisserna ligger i `skisser/`), ljusblå botten (*"light blue bg not white stark"*), blågrön lekfull karta, bussen som träleksak, inget hus.
 
@@ -31,21 +31,21 @@ bash ../../../verktyg/kritovergang/skarv.sh film/intro-havet.mp4 <avsnittet.mp4>
 - **Klotet:** en kula med `media/varldskarta.jpg` (Flow, Nano Banana 2.1: `~/flow-mcp-out/kritans-resa-intro/scene-03-v2.jpeg`). Klotet rullas varje bildruta så att vägen går från vänster till höger över toppen.
 - **Bussen:** `data/buss.glb` ur `produktion/sculta/resa-buss/` (bygg om med `python3 bygg.py` där och kopiera hit). Färgerna och ådringen sätts i `new()`, hjulen vrids runt mitten ur `rigg.json`.
 - **Kritan:** `kritan::kritan_ritar` (in, spetsen i vägens ände, väntplats, ut). Strecken är 3D-lådor som växer fram ur spetsen.
-- **Tiderna** (på jingelns slag, 0,46 + 0,5 k; Sanna 21/12: *"Re-time it"*, ikonen på ta-da:t):
+- **Tiderna** (på jingel F:s slag, 0,47 + 0,5 k; ikonen på ta-da:t och tutan på sista ackordet, som Sanna valde för jingel C: *"Re-time it"*):
 
-  | Händelse | `T_*` | Nu | Förut |
+  | Händelse | `T_*` | Nu (jingel F) | Med jingel C |
   |---|---|---|---|
-  | Titeln poppar | `T_TITEL` | 0,46 s | 0,46 s |
-  | Kritan ritar vägen | `T_RIT` | 0,96–6,96 s | 0,96–5,46 s |
-  | Bussen kör | `T_KOR` | 1,46–7,46 s (framme ett slag före ta-da:t) | 1,46–5,96 s |
-  | Ikonen poppar, gnistor och pop | `T_IKON` | 7,96 s (ta-da:t) | 5,96 s |
-  | Bussen hoppar och tutar | `T_TUT` | 8,46 s (sista ackordet) | 6,96 s |
-  | Kameran går in mot ikonen, titeln åker upp | `T_ZOOM` | 8,46–9,96 s | 7,46–9,1 s |
+  | Bussen landar från himlen, tut och pop | `T_LAND` | 0,46 s (första slaget) | (titeln poppade 0,46 s) |
+  | Kritan ritar vägen | `T_RIT` | 0,96–6,96 s | 0,96–6,96 s |
+  | Bussen kör | `T_KOR` | 1,46–7,46 s (framme 0,2 s före ta-da:t) | 1,46–7,46 s |
+  | Ikonen poppar med ett pop | `T_IKON` | 7,66 s (ta-da:t, på ett halvslag) | 7,96 s |
+  | Bussen hoppar och tutar | `T_TUT` | 7,92 s (sista ackordet) | 8,46 s |
+  | Kameran går in mot ikonen | `T_ZOOM` | 7,92–9,96 s (lugnare, 2 s) | 8,46–9,96 s |
   | Kritövergången täcker | | 9,1–10,0 s | 9,1–10,0 s |
 
-  Ikonen syns fri 7,96–9,1 s. Längden är kvar, 10,0 s.
-- **Jingeln:** `media/resa-jingel-c.m4a` (ElevenLabs Music, bara instrument, vald av Sanna 21/12; original, prompt och mätningar i `assets/ljud/musik/kritans-resa/`). 120 slag/min, första slaget 0,06 s i filen. Den börjar vid `T_JINGEL` = 0,40 s, så att slagen hamnar på 0,46 / 0,96 … där tiderna (`T_*`) ligger. Mätt med spektralflöde (onsets), i filmens tid: slutdelen börjar 7,41 s, ta-da:t (största klockslaget) 7,92 s, sista ackordet 8,42 s (klingar till ca 9,0 s).
-- **Texten** (Sanna 21/12: *"polish intro of text more like kritans musik"*) följer Kritans musiks titel (`format/kritans-musik.md`, `titeln()` i 081:s `storyboard/flykt.js`):
-  - **Typsnittet** är Fredoka 700, `media/Fredoka-Bold.ttf`: en statisk 700-instans (fontTools) av variabla Fredoka (OFL) ur `lillakritan-web/statiskt/typsnitt/fredoka-600-latin.woff2`, inget nedladdat.
-  - **Titeln** *Kritans resa*: 160 px, baslinjen på y 204, mitt i bild. EN kritfärg (`#EE4B3B`, samma röda som 082 och 087) med kritkorn (filtret `#krita`: ljusa och mörka snedstreck bara i bokstäverna), krämvit kant `#FFFDF6` (12 % av teckenstorleken, som `lineWidth 24` vid 200 px), ingen skugga, lite extra luft mellan bokstäverna (0,07 em). Bokstäverna poppar fram en i taget med översläng från 0,46 s (0,07 s isär, 0,4 s var, klar ca 1,6 s) och gungar sedan i en våg på jingelns slag (±7 px, ±2°, som 087/089). Titeln åker upp ur bild när kameran går in (8,46 s). Storleken och höjden är valda så att kritan går fri: närmast ca 7,35 s, när den åker till väntplatsen, ca 80 px under sista *a*.
-  - **Inget namnmärke:** platsens namn (*Savannen*, *Havet*) poppade förut som klistermärke 6,46 s med ett pop. Både märket och popet togs bort 21/12.
+  Ikonen syns fri 7,66–9,1 s. Längden är kvar, 10,0 s. I den färdiga filmen hamnar ljudets anslag på 0,42 s (landningen), 7,64 s (ta-da:t) och 7,91 s (ackordet och tutan).
+- **Bakgrundsljud** (Sanna 21/12: *"need more bg sounds for video"*), under jingeln: `savannljud-1` (0,4, från 20 s in i filen) hela introt, varm vind och fåglar långt bort (`assets/ljud/effekter/savannljud/`); `hjul-rull` (0,22) medan bussen kör, trähjulen som rullar (`rull-1`, ElevenLabs, loopad till 8 s och lågpassad 3 kHz: `ffmpeg -i assets/ljud/effekter/rull/rull-1.m4a -af "aloop=loop=3:size=200000,atrim=0:8,lowpass=f=3000" media/hjul-rull.m4a`); `swoosh-1` (0,22) när kameran går in, 8,27 s (efter ackordet, så att det inte täcker det). Bädden är savannens också för andra platser tills en plats får en egen. Ingen har lyssnat än.
+- **Jingeln:** `media/resa-jingel-f.m4a` (ElevenLabs Music, melodika och banjo, bara instrument; Sanna 21/12: *"f"*, efter att C var *"a bit too boring"*; original, prompt och mätningar i `assets/ljud/musik/kritans-resa/`). 120 slag/min, första slaget 0,07 s i filen. Den börjar vid `T_JINGEL` = 0,40 s, så att slagen hamnar på 0,47 / 0,97 … Mätt med spektralflöde (onsets), i filmens tid: ta-da:t 7,63–7,66 s (på ett halvslag), sista ackordet 7,90 s (starkast), nästan tyst 8,4 s. F är 1,3 dB starkare än C (−12,4 mot −13,7 LUFS), så volymen är 0,48 (C hade 0,55). Introt: −15,7 LUFS, toppen −3,2 dBTP (med C −16,2 och −1,9). `media/resa-jingel-c.m4a` ligger kvar men används inte.
+- **Början** (Sanna 21/12: *"intro text is not needed and start is a bit too still"*): bussen rör sig från första bildrutan. Den kommer ner från himlen (0,30 klotradie över vägen) med hjulen snurrande och nosen lite uppåt, skuggan växer, och kameran börjar lite närmare och högre och glider ut till sin plats till 1,6 s. På första slaget, 0,46 s (`T_LAND`), landar bussen på vägen med en mjuk tryckning och studs, en leksakstut (`leksakstut-2`, 0,4) och ett mjukt pop (`pop-2`, 0,3). Sedan flyger kritan in (0,51–0,96 s) och börjar rita, och bussen kör iväg 1,46 s.
+- **Ingen text:** introt har inga ord alls. Titeln *Kritans resa* (Fredoka, poppade 0,46 s) togs bort 21/12, liksom typsnittet och kritfiltret den behövde. Platsens namnmärke togs bort tidigare samma dag (*"remove the badge with name such as savannen"*).
+- **Inga gnistor** (Sanna 21/12: *"remove sparkle from intro"*): gnistorna när bussen landar och när ikonen poppar är borttagna, liksom glimtljudet; popet och tutet är kvar.

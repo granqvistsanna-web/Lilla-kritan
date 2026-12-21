@@ -842,7 +842,13 @@ impl Video for Prov {
     fn audio(&self) -> AudioMap<'_> {
         let s = |t: f64| Second((t - T_A) as f32);   // kodens klocka → filmens
         AudioMap::from(vec![
-            AudioTrack::new("buss-brum.m4a", s(T_A)..s(SLUT)).volume(0.4).fade_in(0.4).fade_out(1.0),
+            // brummet (Sanna 21/12: "make the bus hum dip when it stops"): 0,4 när bussen kör, 0,15 när den står still.
+            // Samma fil och samma ställe i filen (offset) i båda, så att toningen under inbromsningen och gasen blir en jämn dipp
+            AudioTrack::new("buss-brum.m4a", s(T_A)..s(BROMS[1])).volume(0.4).fade_in(0.4).fade_out((BROMS[1] - BROMS[0]) as f32),
+            AudioTrack::new("buss-brum.m4a", s(BROMS[0])..s(GAS[1])).offset((BROMS[0] - T_A) as f32).volume(0.15).fade_in((BROMS[1] - BROMS[0]) as f32).fade_out((GAS[1] - GAS[0]) as f32),
+            AudioTrack::new("buss-brum.m4a", s(GAS[0])..s(BROMS[1] + LEJON_D)).offset((GAS[0] - T_A) as f32).volume(0.4).fade_in((GAS[1] - GAS[0]) as f32).fade_out((BROMS[1] - BROMS[0]) as f32),
+            AudioTrack::new("buss-brum.m4a", s(BROMS[0] + LEJON_D)..s(GAS[1] + LEJON_D)).offset((BROMS[0] + LEJON_D - T_A) as f32).volume(0.15).fade_in((BROMS[1] - BROMS[0]) as f32).fade_out((GAS[1] - GAS[0]) as f32),
+            AudioTrack::new("buss-brum.m4a", s(GAS[0] + LEJON_D)..s(SLUT)).offset((GAS[0] + LEJON_D - T_A) as f32).volume(0.4).fade_in((GAS[1] - GAS[0]) as f32).fade_out(1.0),
             AudioTrack::new("buss-broms.m4a", s(12.3)..Eof).volume(0.7),
             AudioTrack::new("pop-2.m4a", s(POP)..Eof).volume(0.7),
             AudioTrack::new("glimt-1.m4a", s(POP + 0.05)..Eof).volume(0.5),
@@ -850,6 +856,12 @@ impl Video for Prov {
             AudioTrack::new("buss-broms.m4a", s(12.3 + LEJON_D)..Eof).volume(0.7),
             AudioTrack::new("pop-2.m4a", s(POP + LEJON_D)..Eof).volume(0.7),
             AudioTrack::new("glimt-1.m4a", s(POP + LEJON_D + 0.05)..Eof).volume(0.5),
+            // bakgrundsljud (Sanna 21/12: "need more bg sounds for video"): savannen hela resan, och ett lågt
+            // skrammel inne i bussen som följer farten (tonas ut när bussen bromsar, in när den gasar), så att stoppen hörs
+            AudioTrack::new("savannljud-1.m4a", s(T_A)..s(SLUT)).volume(0.4).fade_in(0.4).fade_out(1.0),
+            AudioTrack::new("buss-skrammel.m4a", s(T_A)..s(BROMS[1])).volume(0.5).fade_in(0.4).fade_out((BROMS[1] - BROMS[0]) as f32),
+            AudioTrack::new("buss-skrammel.m4a", s(GAS[0])..s(BROMS[1] + LEJON_D)).offset(4.).volume(0.5).fade_in((GAS[1] - GAS[0]) as f32).fade_out((BROMS[1] - BROMS[0]) as f32),
+            AudioTrack::new("buss-skrammel.m4a", s(GAS[0] + LEJON_D)..s(SLUT)).offset(8.).volume(0.5).fade_in((GAS[1] - GAS[0]) as f32).fade_out(1.0),
         ])
     }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
