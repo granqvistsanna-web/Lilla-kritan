@@ -214,7 +214,8 @@ impl Boken {
             k.lagg("topp", |_| ([0.03, 0.46, 0.95], [0.03, 0.3, 0.09], 27.));
             k.lagg("stege", |_| ([0.0, 0.38, 1.1], [0.0, 0.2, 0.08], 28.));
             k.lagg("toppnara", |_| ([0.03, 0.43, 0.82], [0.03, 0.35, 0.09], 26.));
-            k.lagg("rutsch", |_| ([-0.12, 0.42, 1.45], [-0.12, 0.24, 0.08], 30.));
+            // lite till vänster och vidare, så att kaninen i sandlådan är helt i bild och inte halvt avklippt vid kanten (QA 22/12)
+            k.lagg("rutsch", |_| ([-0.18, 0.42, 1.45], [-0.18, 0.24, 0.08], 31.));
             // kameran ställer in sig på djuren i raden (deras x mitt i raden); byts djuret eller platsen glider den dit i stället för att klippa
             let g_vyer = ["mid", "bred", "fig", "fot"];
             let mut forra: Option<(Vec<Djur>, f64)> = None;
