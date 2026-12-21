@@ -19045,8 +19045,16 @@
     "besk": "Helbild: hon går fram till palmen"
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-06-hoppar-v1-1221-2136.mp4",
+      "duration": 9.7,
+      "rendered": "2026-12-21 21:37 (ur akt1-prov9.mp4 (prov 9, manus 4b))",
+      "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp9/06-hoppar.mp4"
+     }
+    ],
     "namn": "06-hoppar",
     "fran": 23.1,
     "till": 32.77,
