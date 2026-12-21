@@ -1506,8 +1506,9 @@ function hoppFilmPose(t) {
   if (typ === 'tillpalm') {   // springklippet, mjuk start och mjukt stopp; tillbaka vänd 180° (mot −z)
     const fram = typ === 'tillpalm', z0 = fram ? NIVA(0).z : Z_PALM, z1 = fram ? Z_PALM : NIVA(0).z, D = Math.abs(z1 - z0), T = b - a;
     const d = D * mjukk(u), v = D * 6 * u * (1 - u) / T, w = Math.min(1, v / (1.5 * D / T) * 1.6);
-    vila(); const lyft = klippPa(SPRING, d / (0.9 * 0.6), w, 0.45); DEL(-6 * w, fram ? 38 - vandKam * 0.6 : 38 + vandKam * 0.6, 0); hel.rotation.y = fram ? 0 : -Math.PI;
-    stallPa(z0 + Math.sign(z1 - z0) * d, 0); hel.rotation.y = fram ? 0 : -Math.PI; hel.position.x = X_PALM * (fram ? mjukk(u) : 1 - mjukk(u)); hel.position.y += Math.max(0, lyft) * w * 0.5; UT.glad = fram ? 0.4 : 0; return 0; }
+    const c = fram && HEL_FILM && LANG ? 1 - mjukk((t - a) / 0.8) : 0;   // tittas slut (huvudet upp mot frukten, andningen) släpps mjukt in i springet, förut på en bildruta (Sanna 21/12, klipp 3 0:04)
+    vila(); const lyft = klippPa(SPRING, d / (0.9 * 0.6), w, 0.45); DEL(-6 * w * (1 - c) - 24 * c, fram ? 38 - vandKam * (0.6 + 0.4 * c) : 38 + vandKam * 0.6, 0); hel.rotation.y = fram ? 0 : -Math.PI; if (c > 0) andas(t, c);
+    stallPa(z0 + Math.sign(z1 - z0) * d, 0); hel.rotation.y = fram ? 0 : -Math.PI; hel.position.x = X_PALM * (fram ? mjukk(u) : 1 - mjukk(u)); hel.position.y += Math.max(0, lyft) * w * 0.5; sikta(FRUKT_MAL(), c); UT.glad = fram ? 0.4 : 0; return 0; }
   if (typ === 'vand') {   // vänder sig om på stället med små trippsteg (gångklippet svagt)
     const r0 = x, r1 = y, k = mjukk(u), rr = r0 + (r1 - r0) * k, f = Math.abs(rr) / Math.PI; vila(); klippPa(SPRING, 1.2 * u, 0.35 * Math.sin(Math.PI * u)); DEL(0, 38 - vandKam * (1 - 2 * f), 0);
     if (HEL_FILM && LANG && r1) { const c = 1 - mjukk(u / 0.6); ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach(n => vrid(n, 6 * RG * c, 0, 0)); UT.ledsen = 0.4 + 0.6 * c; }   // från skakas ledsna slut, inget ryck
