@@ -18953,8 +18953,9 @@
   "duration": 19.0,
   "rendered": "2026-12-21 18:17 (Introt (10 s) och kritövergången in i savannprovets bussfönster. Lilla planeten, träbuss, ljusblå himmel, inget hus.)",
   "file": "produktion/kritans-resa/intro/film/utkast-savannen.mp4",
-  "status": "granska",
-  "name": "Kritans resa: introt, savannen (utkast)"
+  "status": "klar",
+  "name": "Kritans resa: introt, savannen (utkast)",
+  "approved": 1797873552789
  },
  "resa-intro-havet": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/resa-intro-havet-1221-1817.mp4",
