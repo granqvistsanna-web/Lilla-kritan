@@ -1,5 +1,5 @@
 {
- "at": 1797855975,
+ "at": 1797855990,
  "jobb": [
   {
    "text": "produktion/da2/.krit-stills",
@@ -8,14 +8,6 @@
    "start": 1797855343,
    "slut": 1797855356,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797855347,
-   "start": 1797855347,
-   "slut": 1797855350,
-   "kod": 101
   },
   {
    "text": "okänt jobb",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797855961,
-   "start": 1797855961
+   "start": 1797855961,
+   "slut": 1797855989,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
