@@ -1,5 +1,5 @@
 {
- "at": 1797895592,
+ "at": 1797895594,
  "jobb": [
   {
    "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
@@ -129,7 +129,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797895577
+   "koad": 1797895577,
+   "start": 1797895592
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -145,6 +146,12 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797895583
+  },
+  {
+   "text": "produktion/kritans-resa/utsidan/film/intro-och-vagen-in.mp4",
+   "vad": "render",
+   "koad": 1797895592,
+   "start": 1797895592
   }
  ]
 }
