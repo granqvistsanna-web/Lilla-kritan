@@ -25590,9 +25590,10 @@
   "sec": 9,
   "tags": [],
   "note": "make tree more blended with some small crayon grass strokes as bottom. and also som crayon detaisl strokes at grass all over , not overdone",
-  "fixed": false,
+  "fixed": true,
   "at": 1797854931192,
-  "render": "2026-12-21 13:04 (förhandsvisning: akvarellstenar, akvarell på figurerna)"
+  "render": "2026-12-21 13:04 (förhandsvisning: akvarellstenar, akvarell på figurerna)",
+  "fixedAt": 1797855752670
  },
  "p1q401hvs9mxx8fs98": {
   "ep": "da2-stenar",
@@ -25600,9 +25601,10 @@
   "sec": 58,
   "tags": [],
   "note": "add more charm and humour overall to motion and reactions",
-  "fixed": false,
+  "fixed": true,
   "at": 1797854984396,
-  "render": "2026-12-21 13:04 (förhandsvisning: akvarellstenar, akvarell på figurerna)"
+  "render": "2026-12-21 13:04 (förhandsvisning: akvarellstenar, akvarell på figurerna)",
+  "fixedAt": 1797855752670
  },
  "cg9h6vrce5mxx8gfkm": {
   "ep": "da2-stenar",
@@ -25610,9 +25612,10 @@
   "sec": 60,
   "tags": [],
   "note": "have dino look at camera instead of up here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797855014614,
-  "render": "2026-12-21 13:04 (förhandsvisning: akvarellstenar, akvarell på figurerna)"
+  "render": "2026-12-21 13:04 (förhandsvisning: akvarellstenar, akvarell på figurerna)",
+  "fixedAt": 1797855752670
  },
  "a4wfyivan4mxx8h5y1": {
   "ep": "da2-stenar",
@@ -25620,9 +25623,10 @@
   "sec": 109,
   "tags": [],
   "note": "looks iike rosie bly in air here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797855048792,
-  "render": "2026-12-21 13:04 (förhandsvisning: akvarellstenar, akvarell på figurerna)"
+  "render": "2026-12-21 13:04 (förhandsvisning: akvarellstenar, akvarell på figurerna)",
+  "fixedAt": 1797855752670
  },
  "oa85fd8yf7mxx8hg62": {
   "ep": "da2-stenar",
@@ -25630,9 +25634,10 @@
   "sec": 117,
   "tags": [],
   "note": "polish animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1797855062042,
-  "render": "2026-12-21 13:04 (förhandsvisning: akvarellstenar, akvarell på figurerna)"
+  "render": "2026-12-21 13:04 (förhandsvisning: akvarellstenar, akvarell på figurerna)",
+  "fixedAt": 1797855752670
  },
  "nv8nx8hllgmxx8hood": {
   "ep": "da2-stenar",
@@ -25640,8 +25645,9 @@
   "sec": 127,
   "tags": [],
   "note": "remove the dancing scene",
-  "fixed": false,
+  "fixed": true,
   "at": 1797855073069,
-  "render": "2026-12-21 13:04 (förhandsvisning: akvarellstenar, akvarell på figurerna)"
+  "render": "2026-12-21 13:04 (förhandsvisning: akvarellstenar, akvarell på figurerna)",
+  "fixedAt": 1797855752670
  }
 }
