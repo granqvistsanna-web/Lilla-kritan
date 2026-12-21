@@ -18946,7 +18946,129 @@
   "rendered": "2026-12-21 21:34 (Prov 9, akt 1 (0:00–0:58): Rosies rörelser jämnade. Springet gungar hälften så mycket, inga ryck mellan delarna (stoppet, svansen, satsen före hoppen, blicken mot frukten), hon står kvar på bakbenen efter det höga hoppet, ledsen och pusten utan ryck, lugnare längtan. Rättat: i titta stod hon fel och tittade inte på frukten (bortkommenterad kod).)",
   "file": "produktion/da2/stenar-till-frukten/kritig/akt1-prov9.mp4",
   "status": "granska",
-  "name": "Dinoland: Stenar till frukten (prov 9)"
+  "name": "Dinoland: Stenar till frukten (prov 9)",
+  "klipp": [
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "00-intro",
+    "fran": 0,
+    "till": 4.2,
+    "besk": "Dinoland-titeln på en våg i himlen, kameran åker ner"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "01-springer-in",
+    "fran": 4.2,
+    "till": 7.2,
+    "besk": "Rosie springer in och bromsar mjukt"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "02-ser-frukten",
+    "fran": 7.2,
+    "till": 8.4,
+    "besk": "Helbild: hon och palmen med frukten"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "03-grodperspektiv",
+    "fran": 8.4,
+    "till": 10.23,
+    "besk": "Lågt upp mot frukten: den sitter högt"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "04-malin-fragar",
+    "fran": 10.23,
+    "till": 15.0,
+    "besk": "Halvnära: Malin frågar om hon vill ha frukterna, hon nickar; Når du så högt upp?"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "05-till-palmen",
+    "fran": 15.0,
+    "till": 23.1,
+    "besk": "Helbild: hon går fram till palmen"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "06-hoppar",
+    "fran": 23.1,
+    "till": 32.77,
+    "besk": "Hoppen vid palmen med sats, står på bakbenen"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "07-pust",
+    "fran": 32.77,
+    "till": 34.4,
+    "besk": "Närbild: pust, Nej! Frukten sitter jättehögt upp"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "08-puffarna",
+    "fran": 34.4,
+    "till": 37.63,
+    "besk": "Puffar på stammen, det börjar prassla"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "09-kronan",
+    "fran": 37.63,
+    "till": 41.2,
+    "besk": "Kronan: det prasslar i bladen"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "10-kikar-fram",
+    "fran": 41.2,
+    "till": 42.83,
+    "besk": "Närbild: trollsländan kikar fram vid frukten"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "11-runt-kronan",
+    "fran": 42.83,
+    "till": 47.83,
+    "besk": "Trollsländan flyger runt kronan och ner"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "12-vid-nosen",
+    "fran": 47.83,
+    "till": 50.2,
+    "besk": "Närbild: trollsländan svävar vid nosen"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "13-flyger-bort",
+    "fran": 50.2,
+    "till": 56.1,
+    "besk": "Helbild: trollsländan flyger bort"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "14-vander",
+    "fran": 56.1,
+    "till": 58.3,
+    "besk": "Hon vänder sig, klipp till frukten"
+   }
+  ]
  },
  "resa-intro": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/resa-intro-1221-1937.mp4",
