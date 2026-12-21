@@ -1,14 +1,6 @@
 {
- "at": 1797855963,
+ "at": 1797855968,
  "jobb": [
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-5/manus5.mjs",
-   "vad": "render",
-   "koad": 1797854863,
-   "start": 1797854863,
-   "slut": 1797854879,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.krit-stills",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/prenumerera. --en",
    "vad": "sätter ihop",
    "koad": 1797855893,
-   "start": 1797855893
+   "start": 1797855893,
+   "slut": 1797855968,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
