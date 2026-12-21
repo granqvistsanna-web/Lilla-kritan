@@ -1,5 +1,5 @@
 {
- "at": 1797873448,
+ "at": 1797873455,
  "jobb": [
   {
    "text": "produktion/da2/.brak-stills",
@@ -122,7 +122,8 @@
   {
    "text": "djur_rund_riggtest.py",
    "vad": "render",
-   "koad": 1797873394
+   "koad": 1797873394,
+   "start": 1797873455
   },
   {
    "text": "produktion/kritans-resa/intro/film/intro-havet.mp4",
