@@ -18981,8 +18981,16 @@
     "besk": "Rosie springer in och bromsar mjukt"
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-02-ser-frukten-v1-1221-2136.mp4",
+      "duration": 1.2,
+      "rendered": "2026-12-21 21:36 (ur akt1-prov9.mp4 (prov 9, manus 4b))",
+      "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp9/02-ser-frukten.mp4"
+     }
+    ],
     "namn": "02-ser-frukten",
     "fran": 7.2,
     "till": 8.4,
