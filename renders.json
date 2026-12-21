@@ -1,14 +1,6 @@
 {
- "at": 1797851263,
+ "at": 1797851277,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "render",
-   "koad": 1797811736,
-   "start": 1797811736,
-   "slut": 1797811746,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797851261,
-   "start": 1797851261
+   "start": 1797851261,
+   "slut": 1797851277,
+   "kod": 0
   }
  ]
 }
