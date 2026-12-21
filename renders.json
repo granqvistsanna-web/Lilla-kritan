@@ -1,14 +1,6 @@
 {
- "at": 1797880148,
+ "at": 1797880151,
  "jobb": [
-  {
-   "text": "produktion/da2/.krit-stills",
-   "vad": "kort bit",
-   "koad": 1797879705,
-   "start": 1797879705,
-   "slut": 1797879840,
-   "kod": 1
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
    "koad": 1797880146,
-   "start": 1797880146
+   "start": 1797880146,
+   "slut": 1797880151,
+   "kod": 0
   }
  ]
 }
