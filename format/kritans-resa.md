@@ -17,7 +17,7 @@ En figur åker buss till ett nytt land eller en ny natur och tittar ut genom fö
 |---|---|---|
 | Intro | 1 s | logotyp, avsnittsnummer, titel |
 | 1. Påstigning | ca 20 s | figuren (3D) väntar vid hållplatsen, bussen kommer, *pschhh*, kliver på, blipp, sätter sig |
-| 2. Kartan | ca 10 s | zoom ut till en pappers­karta: kritan ritar en streckad linje från hemma till målet, ett litet bussklistermärke åker längs linjen, målet poppar (en sak som visar platsen, t.ex. en akacia) |
+| 2. Introt, lilla planeten | 10 s | träbussen åker över en liten kritplanet, kritan ritar den streckade vägen, platsens ikon poppar, kritövergången tar över (se **Introt, lilla planeten** under Bilder); ersatte pappers­kartan 21/12 |
 | 3. Resan | 3–3,5 min | 5–6 stopp. Varje stopp: landskapet glider, saktar in, en sak glider in i fönstret och stannar mitt i bild → Malin frågar (*"Vem är det där?"*), paus 2–3 s → namnet (*"En giraff!"*), klistermärket poppar, sakens ljud → figuren i profil framför rutan reagerar i samma bild (öron, ansikte, vinkar) |
 | 4. Framme | ca 20 s | bussen stannar, figuren kliver av, det sista djuret vinkar, hej då |
 | Prenumerera | | kortet |
@@ -31,7 +31,7 @@ En figur åker buss till ett nytt land eller en ny natur och tittar ut genom fö
 |---|---|---|
 | **A, ut genom fönstret** (huvudbilden) | 2D + 3D | fönstret fyller nästan hela bilden, landskapet i krit­klistermärken i 2–3 lager som glider åt vänster i olika fart (parallax), figuren i profil nere till vänster (3D) som i referensbilden |
 | **B, framifrån** | 3D | figuren på sätet, fönstret bakom (2D-remsan glider förbi även här), ansiktet ritat i kod som i Meshy-katten |
-| **Kartan** | 2D | pappersyta, mjuka landformer i krita, kritan ritar linjen med `verktyg/kritan-ritar.js` |
+| **Introt, lilla planeten** (godkänt av Sanna 21/12) | 3D | samma intro i varje avsnitt, bara platsen byts: ett klot med blågrön kritkarta rullar under träbussen, kritan ritar den streckade vägen, platsens ikon poppar, kameran går in mot ikonen och kritövergången tar över. 10 s, ljusblå botten, inget hus, ingen text utom titeln *Kritans resa* (namnmärket borttaget 21/12). Modulen och hur en ny plats läggs till: [`produktion/kritans-resa/intro/`](../produktion/kritans-resa/intro/README.md). Ersatte pappers­kartan i del 2 den 21/12 |
 | **Hållplats / framme** | 3D-figur på 2D-platta | samma hållplats varje gång; framme byts per land |
 
 3D-figuren får jämn mörk kontur (konturskal med konturdjup) och mjuk 3D-skuggning: varma rosabruna skuggor utan hårda toonsteg och en svag glans på de ljusaste delarna, bara innanför konturen (`#toon` och `#glans` i `savann-prov/fframes/src/lib.rs`, Sanna 21/12). Ingen oljepastell, inget kritkorn och ingen line boil på figuren (kritkorn provat och avvisat 21/12). Figuren vänds aldrig runt i bild.
