@@ -49,12 +49,12 @@
   "bit_bred": 95
  },
  "bakgrund": "bakgrund.jpg",
- "horisont": 769,
+ "horisont": 757,
  "ang": [
-  "#a6ae76",
-  "#a3ad74",
-  "#aab079"
+  "#a5ad76",
+  "#9ea770",
+  "#acb17b"
  ],
- "himmel": "#f8bfd8",
+ "himmel": "#fac0d9",
  "ang_tex": "ang-tex.jpg"
 }
