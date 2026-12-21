@@ -5,7 +5,7 @@
 export const TITEL = 'Vad gör djuren?';
 export const ROSTMAPP = 'vad-gor-djuren';
 export const UPPSKATTAD = false;
-export const MATTA = ['platsljud/lekplatsljud-1', 0.25];
+export const MATTA = ['lekplatsljud/lekplatsljud-1', 0.45];
 export const EN = false;
 // Malins repliker: [fil, längd i s, text], uppmätta med ffprobe (v4, en tagning 2026-12-20)
 export const ROST = [
@@ -143,7 +143,7 @@ export const RADER = [
     ljudtext: 'fagelunge-pip-1, ba-1', bild: 'Alla tre jublar', s: { vy: 'mid', g: 0.3, k: [scen('alla-glad', 0, 0.3)] } },
   { id: '54c', d: 0.6 + L('54c') + 1.6, plats: 'Alla tre, halvbild', malin: [M('54c', 0.6)], ljud: [[FX('kanin-gullig', 2), 0.6 + L('54c') + 0.1, 0.4], [FX('fagelunge-pip'), 0.6 + L('54c') + 0.3, 0.4], [FX('ba'), 0.6 + L('54c') + 0.5, 0.35]],
     ljudtext: 'kanin-gullig-2, fagelunge-pip-1, ba-1', bild: 'Alla tre vinkar', s: { vy: 'mid', g: 0.3, k: [scen('alla-hej', 0, 0.3)] } },
-  { id: '55', d: 7.75, plats: 'Boken stängs', ljud: [[FX('prassel-tyg'), 0.8, 0.5], [FX('landa-mjuk'), 1.3, 0.35]],
+  { id: '55', d: 3.75, plats: 'Boken stängs', ljud: [[FX('prassel-tyg'), 0.8, 0.5], [FX('landa-mjuk'), 1.3, 0.35]],
     ljudtext: 'prassel-tyg-1, landa-mjuk-1, musik E', bild: 'Korten ner, pärmen stängs, kritirisen', s: { vy: 'bord', parm: 0, kort: 0, k: [] } },
 ];
 // arv: varje rad tar det förra lägets värden och ändrar bara sina egna

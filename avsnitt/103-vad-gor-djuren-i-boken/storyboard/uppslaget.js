@@ -63,7 +63,7 @@ export async function byggLekplatsen(SC) {
   const GARD = [...TRAD, ...LEK, ...STAKET];
   const SAND = K(await lad(RQ + 'sandlada/cut/sandlada.png'), SL[2], SL[0], SL[1]);
   // 103 (Sanna 21/12: "bunny inside sandlåda"): sandlådans framkant (samma bild, sanden bortklippt) som ett eget kort framför kaninen, så att kaninen står i sanden
-  K(await lad('/avsnitt/103-vad-gor-djuren-i-boken/storyboard/sandlada-framkant.png'), SL[2] * 210 / 367, SL[0], SL[1] + 0.06);   // bilden trimmas: bara kantens del av höjden (rad 486–696 av 329–696)
+  const SANDFRAM = K(await lad('/avsnitt/103-vad-gor-djuren-i-boken/storyboard/sandlada-framkant.png'), SL[2] * 210 / 367, SL[0], SL[1] + 0.06);   // bilden trimmas: bara kantens del av höjden (rad 486–696 av 329–696)
   const RUTSCH = K(await lad(RQ + 'rutschkana-gul-v2/cut/rutschkana-rod-v2.png'), RK[2], RK[0], RK[1]);
   // solen: den sista i SOLMOLN (0,5 hög i (0,62; 1,05) på pärmen). Konturen ligger strax framför, i samma storlek
   // solen med glatt ansikte (Sanna 17/12, 0:37 "add happy face to sun"), samma ansikte som 065 och 067
@@ -94,7 +94,7 @@ export async function byggLekplatsen(SC) {
     toppnara: () => [v3(0.03, 0.32, 0.62), v3(0.03, 0.27, 0.09), 25],
     ut: () => [v3(0.0, 0.58, 2.3), v3(0.0, 0.38, 0), 33],
   };
-  return { ...U, K, GARD, SAND, RUTSCH, SOL, SOLK, SOLBILD, VY };
+  return { ...U, K, GARD, SAND, SANDFRAM, RUTSCH, SOL, SOLK, SOLBILD, VY };
 }
 
 // fframes (produktion/fframes-bok/exportera.mjs): uppslaget med namn på korten som fälls (boken.js KORTEN), solen på pärmen och
@@ -105,7 +105,7 @@ async function byggUppslaget097(scen) {
   U.SOL.name = 'solen'; U.SOLK.name = 'solkontur';
   // 075:s kort som byggLekplatsen döljer (ladan, djuren, traktorn …): glTF har ingen synlighet, så de tas bort ur scenen
   const bort = []; scen.traverse(o => { if (!o.visible) bort.push(o); }); for (const o of bort) o.parent?.remove(o);
-  const KORT = [...U.BAK.map((k, i) => [`bak-${i}`, k]), ...U.GARD.map((k, i) => [`gard-${i}`, k]), ['sand', U.SAND], ['rutsch', U.RUTSCH]];
+  const KORT = [...U.BAK.map((k, i) => [`bak-${i}`, k]), ...U.GARD.map((k, i) => [`gard-${i}`, k]), ['sand', U.SAND], ['sandfram', U.SANDFRAM], ['rutsch', U.RUTSCH]];
   return { ...U, KORT, LJUS: BONDGARD, MARK: scen.getObjectByName('sidan') };
 }
 export { byggUppslaget097 as byggUppslaget };

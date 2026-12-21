@@ -7,7 +7,7 @@ use fframes_dylib as _;
 use fframes::{CombinedMediaProvider, EncoderOptions, MediaDirectory, MediaProvider, RenderOptions, cli};
 use fframes::cli::clap;
 use fframes_skia_renderer::{SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig, metal::SkiaMetalCtx};
-use mall::video::{Bilder, Boken, HEIGHT, WIDTH};
+use bok103::video::{Bilder, Boken, HEIGHT, WIDTH};
 use std::process::ExitCode;
 
 /// Avsnittets egna flaggor bredvid fframes vanliga (render, frame, strip, preview, audio …). `cargo run --release -- --help`.

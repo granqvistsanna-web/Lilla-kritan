@@ -2,365 +2,2509 @@
  "RAD": [
   {
    "id": "01",
-   "d": 2,
+   "d": 2.4,
    "plats": "Skrivbordet, helbild",
    "malin": [
     [
      1,
-     0.3
-    ]
-   ],
-   "ljud": [
-    [
-     "glimt/glimt-1",
-     0.2
-    ]
-   ],
-   "bild": "Den stängda boken med temats huvudsak på pärmen",
-   "ljudtext": "glimt",
-   "s": 0,
-   "st": {
-    "vy": "bord",
-    "parm": 0,
-    "kort": 0,
-    "sol": "nej",
-    "sak": "nej",
-    "figur": "nere",
-    "plats": "mitt",
-    "kritan": false
-   }
-  },
-  {
-   "id": "02",
-   "d": 4.8,
-   "plats": "Kameran glider in i boken",
-   "malin": [
-    [
-     2,
      0.5
     ]
    ],
    "ljud": [
     [
+     "glimt/glimt-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "ljudtext": "glimt, musik E",
+   "bild": "Den stängda gröna boken med kaninen i siluett på pärmen",
+   "s": 0,
+   "st": {
+    "vy": "bord",
+    "parm": 0,
+    "kort": 0,
+    "k": [],
+    "kritan": null
+   }
+  },
+  {
+   "id": "02",
+   "d": 4.859999999999999,
+   "plats": "Uppslaget, kameran glider in",
+   "malin": [
+    [
+     2,
+     1.7
+    ]
+   ],
+   "ljud": [
+    [
      "prassel-tyg/prassel-tyg-1",
-     0
+     0,
+     0.5
     ],
     [
      "pop/pop-1",
-     0.6
+     1,
+     0.4
+    ],
+    [
+     "pop/pop-2",
+     1.25,
+     0.4
+    ],
+    [
+     "pop/pop-3",
+     1.5,
+     0.4
     ]
    ],
-   "bild": "Pärmen slås upp, korten fälls upp bakifrån och fram",
-   "ljudtext": "prassel-tyg, pop",
-   "s": 2,
+   "ljudtext": "prassel-tyg, pop × 3, lekplatsljud lågt",
+   "bild": "Pärmen slås upp, korten fälls upp, djuren poppar upp och vinkar",
+   "s": 2.4,
    "st": {
-    "vy": "in",
+    "vy": "hel",
     "parm": 1,
     "kort": 1,
-    "sol": "nej",
-    "sak": "nej",
-    "figur": "nere",
-    "plats": "mitt",
-    "kritan": false
+    "k": [
+     [
+      "alla-hej",
+      0.3,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null
    }
   },
   {
    "id": "03",
-   "d": 7.3,
-   "plats": "Himlen",
+   "d": 4.35,
    "malin": [
     [
      3,
-     0.3
+     0.6
     ]
    ],
-   "bild": "Något saknas. Kritan ritar temats huvudsak på pärmens insida",
-   "ljudtext": "krita-ritar",
-   "s": 6.8,
+   "plats": "Kaninen, halvnära",
+   "bild": "Kaninen hoppar **först**. **Gisspaus 2,5 s**",
+   "ljud": [
+    [
+     "hopp-mjuk/hopp-mjuk-1",
+     0.1,
+     0.4
+    ],
+    [
+     "hopp-mjuk/hopp-mjuk-2",
+     2.2,
+     0.4
+    ]
+   ],
+   "s": 7.26,
+   "ljudtext": "hopp-mjuk-1, hopp-mjuk-2",
    "st": {
-    "vy": "himmel",
+    "vy": "mid",
     "parm": 1,
     "kort": 1,
-    "sol": "kontur",
-    "sak": "nej",
-    "figur": "nere",
-    "plats": "mitt",
-    "kritan": true
+    "k": [
+     [
+      "k-hopp",
+      0.38,
+      0.24,
+      0.05
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
    }
   },
   {
    "id": "04",
-   "d": 3.2,
-   "plats": "Himlen",
+   "d": 2.21,
    "malin": [
     [
      4,
-     0.8
+     0.3
     ]
    ],
+   "plats": "Helbild",
+   "bild": "Kaninen landar",
    "ljud": [
     [
-     "glitter/glitter-1",
-     0.1
+     "landa-mjuk/landa-mjuk-1",
+     0.1,
+     0.35
     ]
    ],
-   "bild": "Teckningen fylls i inifrån",
-   "ljudtext": "glitter",
-   "s": 14.1,
+   "s": 11.61,
+   "ljudtext": "landa-mjuk-1",
    "st": {
-    "vy": "himmel",
+    "vy": "bred",
     "parm": 1,
     "kort": 1,
-    "sol": "ja",
-    "sak": "nej",
-    "figur": "nere",
-    "plats": "mitt",
-    "kritan": false
+    "k": [
+     [
+      "k-land",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
    }
   },
   {
    "id": "05",
-   "d": 4.8,
-   "plats": "Figuren, halvbild",
+   "d": 2.73,
    "malin": [
     [
      5,
-     0.6
+     0.3
     ]
    ],
+   "plats": "Närbild fötterna",
+   "bild": "Närbild på fötterna i hoppet",
    "ljud": [
     [
-     "pop/pop-1",
-     0.2
+     "hopp-mjuk/hopp-mjuk-3",
+     0.2,
+     0.4
     ]
    ],
-   "bild": "Figurens kort fälls upp sist. Figuren vinkar",
-   "ljudtext": "pop",
-   "s": 17.3,
+   "s": 13.82,
+   "ljudtext": "hopp-mjuk-3",
    "st": {
-    "vy": "halv",
+    "vy": "fot",
     "parm": 1,
     "kort": 1,
-    "sol": "ja",
-    "sak": "nej",
-    "figur": "uppe",
-    "plats": "mitt",
-    "kritan": false
+    "k": [
+     [
+      "k-hopp",
+      0.38,
+      0.24,
+      0.03
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
    }
   },
   {
    "id": "06",
-   "d": 6,
-   "plats": "Hjälpsaken, närbild",
+   "d": 3.49,
    "malin": [
     [
      6,
      0.3
     ]
    ],
-   "bild": "Kritan ritar hjälpsaken på sidan",
-   "ljudtext": "krita-ritar",
-   "s": 22.1,
+   "plats": "Halvbild",
+   "bild": "Det höga hoppet, öronen släpar efter",
+   "ljud": [
+    [
+     "boing/boing-1",
+     0.2,
+     0.25
+    ],
+    [
+     "landa-mjuk/landa-mjuk-2",
+     1.6,
+     0.35
+    ]
+   ],
+   "s": 16.55,
+   "ljudtext": "boing-1, landa-mjuk-2",
    "st": {
-    "vy": "sak",
+    "vy": "bred",
     "parm": 1,
     "kort": 1,
-    "sol": "ja",
-    "sak": "kontur",
-    "figur": "uppe",
-    "plats": "mitt",
-    "kritan": true
+    "k": [
+     [
+      "k-hopp",
+      0.38,
+      0.24,
+      0.12
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
    }
   },
   {
    "id": "07",
-   "d": 7.3,
-   "plats": "Hjälpsaken, närbild",
+   "d": 4.4,
    "malin": [
     [
      7,
-     1
-    ],
-    [
-     8,
-     5
+     0.6
     ]
    ],
+   "plats": "Kycklingen, halvnära",
+   "bild": "Kycklingen vinkar **först**. Gisspaus",
    "ljud": [
     [
-     "glitter/glitter-1",
-     0.1
-    ],
-    [
-     "pop/pop-1",
-     0.85
+     "fagelunge-pip/fagelunge-pip-1",
+     0.1,
+     0.5
     ]
    ],
-   "bild": "Teckningen fylls i och kortet reser sig. Figuren nickar",
-   "ljudtext": "glitter, pop",
-   "s": 28.1,
+   "s": 20.04,
+   "ljudtext": "fagelunge-pip-1",
    "st": {
-    "vy": "sak",
+    "vy": "mid",
     "parm": 1,
     "kort": 1,
-    "sol": "ja",
-    "sak": "ja",
-    "figur": "uppe",
-    "plats": "mitt",
-    "kritan": false
+    "k": [
+     [
+      "c-vinkar",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
    }
   },
   {
    "id": "08",
-   "d": 9.5,
-   "plats": "Hela uppslaget",
+   "d": 2.27,
    "malin": [
     [
-     9,
+     8,
      0.3
-    ],
-    [
-     10,
-     5.3
     ]
    ],
-   "bild": "Barnet tittar efter sakerna (3 s), sedan studsar och glimtar de på sina ord",
-   "ljudtext": "glimt",
-   "s": 35.4,
+   "plats": "Helbild",
+   "bild": "Kycklingen vinkar",
+   "s": 24.439999999999998,
+   "ljudtext": "–",
    "st": {
-    "vy": "uppslag",
+    "vy": "bred",
     "parm": 1,
     "kort": 1,
-    "sol": "ja",
-    "sak": "ja",
-    "figur": "uppe",
-    "plats": "mitt",
-    "kritan": false
+    "k": [
+     [
+      "c-vinkar",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
    }
   },
   {
    "id": "09",
-   "d": 6.9,
-   "plats": "Figuren, halvbild",
+   "d": 2.7800000000000002,
    "malin": [
     [
-     11,
+     9,
      0.3
-    ],
-    [
-     12,
-     3.9000000000000004
     ]
    ],
-   "bild": "Figuren vinkar hej då",
+   "plats": "Närbild vingen",
+   "bild": "Närbild på vingen",
+   "s": 26.709999999999997,
    "ljudtext": "–",
-   "s": 44.9,
    "st": {
-    "vy": "hejda",
+    "vy": "fig",
     "parm": 1,
     "kort": 1,
-    "sol": "ja",
-    "sak": "ja",
-    "figur": "uppe",
-    "plats": "mitt",
-    "kritan": false
+    "k": [
+     [
+      "c-vinkar",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
    }
   },
   {
    "id": "10",
-   "d": 2.4,
-   "plats": "Skrivbordet",
+   "d": 3.81,
+   "malin": [
+    [
+     10,
+     0.3
+    ]
+   ],
+   "plats": "Halvbild",
+   "bild": "Kaninen kommer in och vinkar tillbaka",
+   "ljud": [
+    [
+     "fagelunge-pip/fagelunge-pip-2",
+     0.2,
+     0.45
+    ],
+    [
+     "kanin-gullig/kanin-gullig-2",
+     1.4,
+     0.45
+    ]
+   ],
+   "s": 29.49,
+   "ljudtext": "fagelunge-pip-2, kanin-gullig-2",
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-vinkar-k",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "11",
+   "d": 4.34,
+   "malin": [
+    [
+     11,
+     0.6
+    ]
+   ],
+   "plats": "Lammet, halvnära",
+   "bild": "Lammet går **först**, mot sandlådan. Gisspaus",
+   "ljud": [
+    [
+     "smasteg/smasteg-1",
+     0.1,
+     0.45
+    ]
+   ],
+   "s": 33.3,
+   "ljudtext": "smasteg-1",
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-gar",
+      0.42,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "12",
+   "d": 2.09,
+   "malin": [
+    [
+     12,
+     0.3
+    ]
+   ],
+   "plats": "Helbild",
+   "bild": "Lammet går",
+   "ljud": [
+    [
+     "smasteg/smasteg-2",
+     0.1,
+     0.45
+    ]
+   ],
+   "s": 37.64,
+   "ljudtext": "smasteg-2",
+   "st": {
+    "vy": "bred",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-gar",
+      0.36,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "13",
+   "d": 2.5300000000000002,
+   "malin": [
+    [
+     13,
+     0.3
+    ]
+   ],
+   "plats": "Närbild klövarna",
+   "bild": "Närbild på klövarna",
+   "ljud": [
+    [
+     "smasteg/smasteg-1",
+     0.2,
+     0.45
+    ]
+   ],
+   "s": 39.730000000000004,
+   "ljudtext": "smasteg-1",
+   "st": {
+    "vy": "fot",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-gar",
+      0.36,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "14",
+   "d": 3.61,
+   "malin": [
+    [
+     14,
+     0.3
+    ]
+   ],
+   "plats": "Halvbild",
+   "bild": "Långsamma steg, huvudet gungar",
+   "ljud": [
+    [
+     "steg/steg-1",
+     0.2,
+     0.4
+    ],
+    [
+     "ba/ba-1",
+     1.5,
+     0.45
+    ]
+   ],
+   "s": 42.260000000000005,
+   "ljudtext": "steg-1, ba-1",
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-gar-2",
+      0.32,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "15",
+   "d": 5.41,
+   "malin": [
+    [
+     15,
+     0.6
+    ]
+   ],
+   "plats": "Kaninen, halvnära",
+   "bild": "Kaninen springer **först**, damm bakom. Gisspaus",
+   "ljud": [
+    [
+     "smasteg/smasteg-1",
+     0.1,
+     0.5
+    ],
+    [
+     "smasteg/smasteg-2",
+     1.4,
+     0.5
+    ]
+   ],
+   "s": 45.870000000000005,
+   "ljudtext": "smasteg-1, smasteg-2",
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "k-springer",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "16",
+   "d": 2.3200000000000003,
+   "malin": [
+    [
+     16,
+     0.3
+    ]
+   ],
+   "plats": "Helbild",
+   "bild": "Kaninen springer",
+   "s": 51.28,
+   "ljudtext": "–",
+   "st": {
+    "vy": "bred",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "k-springer",
+      0.43,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "17",
+   "d": 2.7199999999999998,
+   "malin": [
+    [
+     17,
+     0.3
+    ]
+   ],
+   "plats": "Närbild fötterna",
+   "bild": "Närbild på fötterna och dammet",
+   "ljud": [
+    [
+     "smasteg/smasteg-1",
+     0.2,
+     0.5
+    ]
+   ],
+   "s": 53.6,
+   "ljudtext": "smasteg-1",
+   "st": {
+    "vy": "fot",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "k-springer-nara",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "18",
+   "d": 3.41,
+   "malin": [
+    [
+     18,
+     0.3
+    ]
+   ],
+   "plats": "Kameran följer, varvet runt sandlådan",
+   "bild": "Varvet runt sandlådan",
+   "ljud": [
+    [
+     "wiii/wiii-1",
+     0.2,
+     0.25
+    ],
+    [
+     "smasteg/smasteg-2",
+     0.3,
+     0.5
+    ]
+   ],
+   "s": 56.32,
+   "ljudtext": "wiii-1, smasteg-2",
+   "st": {
+    "vy": "sand",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "k-springer",
+      -0.5,
+      0.26
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "19",
+   "d": 4.4,
+   "malin": [
+    [
+     19,
+     0.6
+    ]
+   ],
+   "plats": "Kycklingen, halvnära",
+   "bild": "Kycklingen klappar **först**, vingarna möts framför kroppen. Gisspaus",
+   "ljud": [
+    [
+     "klapp/klapp-1",
+     0.1,
+     0.5
+    ],
+    [
+     "klapp/klapp-2",
+     0.7,
+     0.5
+    ],
+    [
+     "klapp/klapp-1",
+     1.3,
+     0.5
+    ]
+   ],
+   "s": 59.730000000000004,
+   "ljudtext": "klapp-1, klapp-2, klapp-1",
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-klappar",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "20",
+   "d": 2.16,
+   "malin": [
+    [
+     20,
+     0.3
+    ]
+   ],
+   "plats": "Helbild",
+   "bild": "Kycklingen klappar",
+   "ljud": [
+    [
+     "klapp/klapp-2",
+     0.1,
+     0.5
+    ]
+   ],
+   "s": 64.13000000000001,
+   "ljudtext": "klapp-2",
+   "st": {
+    "vy": "bred",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-klappar",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "21",
+   "d": 2.77,
+   "malin": [
+    [
+     21,
+     0.3
+    ]
+   ],
+   "plats": "Halvnära",
+   "bild": "Kycklingen klappar",
+   "ljud": [
+    [
+     "klapp/klapp-1",
+     0.2,
+     0.5
+    ],
+    [
+     "klapp/klapp-2",
+     0.8,
+     0.5
+    ]
+   ],
+   "s": 66.29,
+   "ljudtext": "klapp-1, klapp-2",
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-klappar",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "22",
+   "d": 3.73,
+   "malin": [
+    [
+     22,
+     0.3
+    ]
+   ],
+   "plats": "Närbild vingarna",
+   "bild": "Närbild på vingarna",
+   "ljud": [
+    [
+     "klapp/klapp-1",
+     0.2,
+     0.5
+    ],
+    [
+     "fagelunge-pip/fagelunge-pip-3",
+     1.8,
+     0.45
+    ]
+   ],
+   "s": 69.06,
+   "ljudtext": "klapp-1, fagelunge-pip-3",
+   "st": {
+    "vy": "fig",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-klappar-2",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "22a",
+   "d": 6.699999999999999,
+   "plats": "Gräset vid lammet, kritan ritar",
+   "malin": [
+    [
+     23,
+     0.6
+    ]
+   ],
+   "ljud": [
+    [
+     "krita-ritar/krita-ritar-2",
+     0,
+     0.45
+    ],
+    [
+     "krita-ritar/krita-ritar-3",
+     2.4,
+     0.45
+    ]
+   ],
+   "ljudtext": "krita-ritar-2, -3",
+   "bild": "Kritan ritar radions kontur på gräset bredvid lammet. **Gisspaus 2,5 s**",
+   "s": 72.79,
+   "st": {
+    "vy": "radio",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-gar",
+      0.38,
+      0.24,
+      0
+     ],
+     [
+      "radio-kontur",
+      0.5800000000000001,
+      0.19999999999999998
+     ]
+    ],
+    "kritan": [
+     0.63,
+     0.06,
+     0.22
+    ],
+    "g": 0.38
+   }
+  },
+  {
+   "id": "22b",
+   "d": 4.05,
+   "plats": "Radion",
+   "malin": [
+    [
+     24,
+     0.6
+    ]
+   ],
+   "ljud": [
+    [
+     "pop/pop-2",
+     0.1,
+     0.4
+    ],
+    [
+     "lampa-klick/lampa-klick-1",
+     2.9499999999999997,
+     0.5
+    ],
+    [
+     "../musik/stada-radion",
+     3.25,
+     0.32,
+     {
+      "langd": 18,
+      "fade": 2.5
+     }
+    ]
+   ],
+   "ljudtext": "pop-2, lampa-klick (radion sätts på), stada-radion under hela dansen",
+   "bild": "Radion fylls i och poppar upp, noterna kommer när musiken börjar",
+   "s": 79.49000000000001,
+   "st": {
+    "vy": "radio",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-gar",
+      0.38,
+      0.24,
+      0
+     ],
+     [
+      "radio-noter",
+      0.5800000000000001,
+      0.19999999999999998
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "23",
+   "d": 4.34,
+   "malin": [
+    [
+     25,
+     0.6
+    ]
+   ],
+   "plats": "Lammet, halvnära",
+   "bild": "Lammet dansar **först**. Gisspaus",
+   "ljud": [
+    [
+     "ba/ba-1",
+     2,
+     0.4
+    ]
+   ],
+   "s": 83.54,
+   "ljudtext": "ba-1",
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-dansar",
+      0.38,
+      0.24,
+      0
+     ],
+     [
+      "radio-noter",
+      0.5800000000000001,
+      0.19999999999999998
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "24",
+   "d": 2.3200000000000003,
+   "malin": [
+    [
+     26,
+     0.3
+    ]
+   ],
+   "plats": "Helbild",
+   "bild": "Lammet dansar",
+   "s": 87.88000000000001,
+   "ljudtext": "–",
+   "st": {
+    "vy": "bred",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-dansar",
+      0.38,
+      0.24,
+      0
+     ],
+     [
+      "radio-noter",
+      0.5800000000000001,
+      0.19999999999999998
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "25",
+   "d": 2.75,
+   "malin": [
+    [
+     27,
+     0.3
+    ]
+   ],
+   "plats": "Halvnära",
+   "bild": "Lammet dansar",
+   "s": 90.20000000000002,
+   "ljudtext": "–",
+   "st": {
+    "vy": "fig",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-dansar",
+      0.38,
+      0.24,
+      0
+     ],
+     [
+      "radio-noter",
+      0.5800000000000001,
+      0.19999999999999998
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "26",
+   "d": 3.74,
+   "malin": [
+    [
+     28,
+     0.3
+    ]
+   ],
+   "plats": "Halvbild",
+   "bild": "Kaninen hoppar in och dansar bredvid, i fas",
+   "ljud": [
+    [
+     "ba/ba-1",
+     0.3,
+     0.4
+    ],
+    [
+     "kanin-gullig/kanin-gullig-3",
+     1.6,
+     0.45
+    ]
+   ],
+   "s": 92.95000000000002,
+   "ljudtext": "ba-1, kanin-gullig-3",
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "lk-dansar",
+      0.38,
+      0.24,
+      0
+     ],
+     [
+      "radio-noter",
+      0.5800000000000001,
+      0.19999999999999998
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "27",
+   "d": 5.57,
+   "malin": [
+    [
+     29,
+     0.6
+    ]
+   ],
+   "plats": "Stegen",
+   "bild": "Kycklingen klättrar upp **först**. Gisspaus",
+   "ljud": [
+    [
+     "smasteg/smasteg-1",
+     0.1,
+     0.5
+    ],
+    [
+     "visselpipa-upp/visselpipa-upp-1",
+     1.2,
+     0.4
+    ]
+   ],
+   "s": 96.69000000000001,
+   "ljudtext": "smasteg-1, visselpipa-upp-1",
+   "st": {
+    "vy": "stege",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-stege",
+      0.06,
+      0.09,
+      0.06
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "28",
+   "d": 2.1,
+   "malin": [
+    [
+     30,
+     0.3
+    ]
+   ],
+   "plats": "Rutschkanan och sandlådan",
+   "bild": "Kycklingen åker ner och landar i sanden",
+   "ljud": [
+    [
+     "wiii/wiii-1",
+     0,
+     0.5
+    ],
+    [
+     "sand/sand-1",
+     0.5,
+     0.5
+    ]
+   ],
+   "s": 102.26000000000002,
+   "ljudtext": "wiii-1, sand-1",
+   "st": {
+    "vy": "rutsch",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-sand",
+      -0.37,
+      0.14,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "29",
+   "d": 2.7,
+   "malin": [
+    [
+     31,
+     0.3
+    ]
+   ],
+   "plats": "Toppen, närbild",
+   "bild": "Andra åket: kycklingen i toppen",
+   "ljud": [
+    [
+     "wiii/wiii-2",
+     0.6,
+     0.5
+    ]
+   ],
+   "s": 104.36000000000001,
+   "ljudtext": "wiii-2",
+   "st": {
+    "vy": "topp",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-topp",
+      0.03,
+      0.09,
+      0.17
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "30",
+   "d": 3.77,
+   "malin": [
+    [
+     32,
+     0.3
+    ]
+   ],
+   "plats": "Rutschkanan",
+   "bild": "Landar i sanden, skrattar",
+   "ljud": [
+    [
+     "sand/sand-2",
+     0.1,
+     0.5
+    ],
+    [
+     "fagelunge-pip/fagelunge-pip-1",
+     1.8,
+     0.45
+    ]
+   ],
+   "s": 107.06000000000002,
+   "ljudtext": "sand-2, fagelunge-pip-1",
+   "st": {
+    "vy": "rutsch",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-sand",
+      -0.37,
+      0.14,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "31",
+   "d": 4.35,
+   "malin": [
+    [
+     33,
+     0.6
+    ]
+   ],
+   "plats": "Sandlådan",
+   "bild": "Kaninen gräver **först** med spaden. Gisspaus",
+   "ljud": [
+    [
+     "grav/grav-1",
+     0.1,
+     0.5
+    ],
+    [
+     "sand/sand-1",
+     1.4,
+     0.4
+    ]
+   ],
+   "s": 110.83000000000001,
+   "ljudtext": "grav-1, sand-1",
+   "st": {
+    "vy": "sand",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "k-grav",
+      -0.74,
+      0.13,
+      0.045
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "32",
+   "d": 2.16,
+   "malin": [
+    [
+     34,
+     0.3
+    ]
+   ],
+   "plats": "Sandlådan, närmare",
+   "bild": "Sanden stänker",
+   "ljud": [
+    [
+     "sand/sand-2",
+     0.1,
+     0.45
+    ]
+   ],
+   "s": 115.18,
+   "ljudtext": "sand-2",
+   "st": {
+    "vy": "sandnara",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "k-grav-sand",
+      -0.74,
+      0.13,
+      0.045
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "33",
+   "d": 2.6100000000000003,
+   "malin": [
+    [
+     35,
+     0.3
+    ]
+   ],
+   "plats": "Närbild spaden och gropen",
+   "bild": "Närbild på spaden",
+   "ljud": [
+    [
+     "grav/grav-1",
+     0.2,
+     0.5
+    ]
+   ],
+   "s": 117.34,
+   "ljudtext": "grav-1",
+   "st": {
+    "vy": "spade",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "k-grav",
+      -0.74,
+      0.13,
+      0.045
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "34",
+   "d": 3.96,
+   "malin": [
+    [
+     36,
+     0.3
+    ]
+   ],
+   "plats": "Hela sandlådan",
+   "bild": "Kaninen gräver i sandlådan, sanden stänker",
+   "ljud": [
+    [
+     "sand/sand-3",
+     0.2,
+     0.45
+    ],
+    [
+     "kanin-gullig/kanin-gullig-2",
+     1.9,
+     0.45
+    ]
+   ],
+   "s": 119.95,
+   "ljudtext": "sand-3, kanin-gullig-2",
+   "st": {
+    "vy": "sand",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "k-grav-sand",
+      -0.74,
+      0.13,
+      0.045
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "35",
+   "d": 4.33,
+   "malin": [
+    [
+     37,
+     0.6
+    ]
+   ],
+   "plats": "Rutschkanan",
+   "bild": "Lammet går bakom rutschkanan **först**, öronen sticker upp. Gisspaus",
+   "ljud": [
+    [
+     "smasteg/smasteg-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "s": 123.91,
+   "ljudtext": "smasteg-1",
+   "st": {
+    "vy": "rutsch",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-gommer",
+      -0.08,
+      -0.03
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "36",
+   "d": 2.25,
+   "malin": [
+    [
+     38,
+     0.3
+    ]
+   ],
+   "plats": "Rutschkanan, närmare",
+   "bild": "Bara öronen syns",
+   "s": 128.24,
+   "ljudtext": "–",
+   "st": {
+    "vy": "bakom",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-gommer",
+      -0.08,
+      -0.03
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "37",
+   "d": 2.6500000000000004,
+   "malin": [
+    [
+     39,
+     0.3
+    ]
+   ],
+   "plats": "Rutschkanan",
+   "bild": "Svansen vickar",
+   "ljud": [
+    [
+     "ba/ba-1",
+     0.3,
+     0.3
+    ]
+   ],
+   "s": 130.49,
+   "ljudtext": "ba-1",
+   "st": {
+    "vy": "rutsch",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-gommer",
+      -0.08,
+      -0.03
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "38",
+   "d": 4.14,
+   "malin": [
+    [
+     40,
+     0.3
+    ]
+   ],
+   "plats": "Kameran glider, lammet tittar fram efter repliken",
+   "bild": "Lammet tittar fram vid rutschkanan",
+   "ljud": [
+    [
+     "ba-fniss/ba-fniss-1",
+     1.9,
+     0.45
+    ]
+   ],
+   "s": 133.14000000000001,
+   "ljudtext": "ba-fniss-1",
+   "st": {
+    "vy": "rutsch",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-tittar",
+      0.15,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "39",
+   "d": 4.359999999999999,
+   "malin": [
+    [
+     41,
+     0.6
+    ]
+   ],
+   "plats": "Toppen",
+   "bild": "Kycklingen sätter sig på toppen **först**. Gisspaus",
+   "ljud": [
+    [
+     "landa-mjuk/landa-mjuk-1",
+     0.1,
+     0.35
+    ]
+   ],
+   "s": 137.28,
+   "ljudtext": "landa-mjuk-1",
+   "st": {
+    "vy": "rutsch",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-sitter",
+      0.03,
+      0.09,
+      0.17
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "40",
+   "d": 2.1799999999999997,
+   "malin": [
+    [
+     42,
+     0.3
+    ]
+   ],
+   "plats": "Toppen, närmare",
+   "bild": "Kycklingen sitter",
+   "s": 141.64,
+   "ljudtext": "–",
+   "st": {
+    "vy": "topp",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-sitter",
+      0.03,
+      0.09,
+      0.17
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "41",
+   "d": 2.69,
+   "malin": [
+    [
+     43,
+     0.3
+    ]
+   ],
+   "plats": "Närbild",
+   "bild": "Närbild",
+   "s": 143.82,
+   "ljudtext": "–",
+   "st": {
+    "vy": "toppnara",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-sitter",
+      0.03,
+      0.09,
+      0.17
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "42",
+   "d": 3.87,
+   "malin": [
+    [
+     44,
+     0.3
+    ]
+   ],
+   "plats": "Halvbild",
+   "bild": "Kycklingen tittar ut över lekplatsen",
+   "ljud": [
+    [
+     "fagelunge-pip/fagelunge-pip-2",
+     1.9,
+     0.45
+    ]
+   ],
+   "s": 146.51,
+   "ljudtext": "fagelunge-pip-2",
+   "st": {
+    "vy": "topp",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-sitter",
+      0.03,
+      0.09,
+      0.17
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "43",
+   "d": 1.98,
+   "plats": "Hela uppslaget",
+   "malin": [
+    [
+     45,
+     0.3
+    ]
+   ],
+   "ljud": [
+    [
+     "glimt/glimt-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "ljudtext": "glimt-1",
+   "bild": "Hela uppslaget, alla tre",
+   "s": 150.38,
+   "st": {
+    "vy": "hel",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "alla-glad",
+      0.3,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "44",
+   "d": 2.1,
+   "plats": "Samlingen",
+   "malin": [
+    [
+     46,
+     0.2
+    ]
+   ],
+   "ljud": [
+    [
+     "hopp-mjuk/hopp-mjuk-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "ljudtext": "hopp-mjuk",
+   "bild": "Samma bild som ordet: k-hopp",
+   "s": 152.35999999999999,
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "k-hopp",
+      0.38,
+      0.24,
+      0.06
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "45",
+   "d": 2.1799999999999997,
+   "plats": "Samlingen",
+   "malin": [
+    [
+     47,
+     0.2
+    ]
+   ],
+   "ljud": [
+    [
+     "fagelunge-pip/fagelunge-pip-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "ljudtext": "fagelunge-pip",
+   "bild": "Samma bild som ordet: c-vinkar",
+   "s": 154.45999999999998,
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-vinkar",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "46",
+   "d": 1.99,
+   "plats": "Samlingen",
+   "malin": [
+    [
+     48,
+     0.2
+    ]
+   ],
+   "ljud": [
+    [
+     "smasteg/smasteg-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "ljudtext": "smasteg",
+   "bild": "Samma bild som ordet: l-gar",
+   "s": 156.64,
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-gar",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "47",
+   "d": 2.23,
+   "plats": "Samlingen",
+   "malin": [
+    [
+     49,
+     0.2
+    ]
+   ],
+   "ljud": [
+    [
+     "smasteg/smasteg-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "ljudtext": "smasteg",
+   "bild": "Samma bild som ordet: k-springer",
+   "s": 158.63,
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "k-springer",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "48",
+   "d": 2.15,
+   "plats": "Samlingen",
+   "malin": [
+    [
+     50,
+     0.2
+    ]
+   ],
+   "ljud": [
+    [
+     "klapp/klapp-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "ljudtext": "klapp",
+   "bild": "Samma bild som ordet: c-klappar",
+   "s": 160.85999999999999,
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-klappar",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "49",
+   "d": 2.2199999999999998,
+   "plats": "Samlingen",
+   "malin": [
+    [
+     51,
+     0.2
+    ]
+   ],
+   "ljud": [
+    [
+     "ba/ba-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "ljudtext": "ba",
+   "bild": "Samma bild som ordet: lk-dansar",
+   "s": 163.01,
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "lk-dansar",
+      0.38,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.38
+   }
+  },
+  {
+   "id": "50",
+   "d": 2.01,
+   "plats": "Samlingen",
+   "malin": [
+    [
+     52,
+     0.2
+    ]
+   ],
+   "ljud": [
+    [
+     "wiii/wiii-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "ljudtext": "wiii",
+   "bild": "Samma bild som ordet: c-sand",
+   "s": 165.23,
+   "st": {
+    "vy": "rutsch",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-sand",
+      -0.37,
+      0.14,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0
+   }
+  },
+  {
+   "id": "51",
+   "d": 2.16,
+   "plats": "Samlingen",
+   "malin": [
+    [
+     53,
+     0.2
+    ]
+   ],
+   "ljud": [
+    [
+     "sand/sand-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "ljudtext": "sand",
+   "bild": "Samma bild som ordet: k-grav-sand",
+   "s": 167.23999999999998,
+   "st": {
+    "vy": "sand",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "k-grav-sand",
+      -0.74,
+      0.13,
+      0.045
+     ]
+    ],
+    "kritan": null,
+    "g": 0
+   }
+  },
+  {
+   "id": "52",
+   "d": 2.19,
+   "plats": "Samlingen",
+   "malin": [
+    [
+     54,
+     0.2
+    ]
+   ],
+   "ljud": [
+    [
+     "ba-fniss/ba-fniss-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "ljudtext": "ba-fniss",
+   "bild": "Samma bild som ordet: l-gommer",
+   "s": 169.39999999999998,
+   "st": {
+    "vy": "rutsch",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "l-gommer",
+      -0.08,
+      -0.03
+     ]
+    ],
+    "kritan": null,
+    "g": 0
+   }
+  },
+  {
+   "id": "53",
+   "d": 2.0300000000000002,
+   "plats": "Samlingen",
+   "malin": [
+    [
+     55,
+     0.2
+    ]
+   ],
+   "ljud": [
+    [
+     "fagelunge-pip/fagelunge-pip-1",
+     0.1,
+     0.4
+    ]
+   ],
+   "ljudtext": "fagelunge-pip",
+   "bild": "Samma bild som ordet: c-sitter",
+   "s": 171.58999999999997,
+   "st": {
+    "vy": "topp",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "c-sitter",
+      0.03,
+      0.09,
+      0.17
+     ]
+    ],
+    "kritan": null,
+    "g": 0
+   }
+  },
+  {
+   "id": "54a",
+   "d": 3.63,
+   "plats": "Hela lekplatsen, alla tre",
+   "malin": [
+    [
+     56,
+     0.6
+    ]
+   ],
+   "ljud": [
+    [
+     "kanin-gullig/kanin-gullig-3",
+     2.93,
+     0.35
+    ]
+   ],
+   "ljudtext": "kanin-gullig-3",
+   "bild": "Alla tre glada på lekplatsen",
+   "s": 173.61999999999998,
+   "st": {
+    "vy": "bred",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "alla-glad",
+      0.3,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0
+   }
+  },
+  {
+   "id": "54b",
+   "d": 3.8899999999999997,
+   "plats": "Alla tre, halvbild",
+   "malin": [
+    [
+     57,
+     0.6
+    ]
+   ],
+   "ljud": [
+    [
+     "fagelunge-pip/fagelunge-pip-1",
+     2.79,
+     0.4
+    ],
+    [
+     "ba/ba-1",
+     3.09,
+     0.35
+    ]
+   ],
+   "ljudtext": "fagelunge-pip-1, ba-1",
+   "bild": "Alla tre jublar",
+   "s": 177.24999999999997,
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "alla-glad",
+      0.3,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.3
+   }
+  },
+  {
+   "id": "54c",
+   "d": 4.16,
+   "plats": "Alla tre, halvbild",
+   "malin": [
+    [
+     58,
+     0.6
+    ]
+   ],
+   "ljud": [
+    [
+     "kanin-gullig/kanin-gullig-2",
+     2.66,
+     0.4
+    ],
+    [
+     "fagelunge-pip/fagelunge-pip-1",
+     2.86,
+     0.4
+    ],
+    [
+     "ba/ba-1",
+     3.06,
+     0.35
+    ]
+   ],
+   "ljudtext": "kanin-gullig-2, fagelunge-pip-1, ba-1",
+   "bild": "Alla tre vinkar",
+   "s": 181.13999999999996,
+   "st": {
+    "vy": "mid",
+    "parm": 1,
+    "kort": 1,
+    "k": [
+     [
+      "alla-hej",
+      0.3,
+      0.24,
+      0
+     ]
+    ],
+    "kritan": null,
+    "g": 0.3
+   }
+  },
+  {
+   "id": "55",
+   "d": 3.75,
+   "plats": "Boken stängs",
    "ljud": [
     [
      "prassel-tyg/prassel-tyg-1",
-     1
+     0.8,
+     0.5
     ],
     [
      "landa-mjuk/landa-mjuk-1",
-     1.7
+     1.3,
+     0.35
     ]
    ],
-   "bild": "Kameran glider ut, korten fälls ner (figuren först), pärmen slås igen",
-   "ljudtext": "prassel-tyg, landa-mjuk",
-   "s": 51.8,
+   "ljudtext": "prassel-tyg-1, landa-mjuk-1, musik E",
+   "bild": "Korten ner, pärmen stängs, kritirisen",
+   "s": 185.29999999999995,
    "st": {
     "vy": "bord",
     "parm": 0,
     "kort": 0,
-    "sol": "ja",
-    "sak": "ja",
-    "figur": "nere",
-    "plats": "mitt",
-    "kritan": false
+    "k": [],
+    "kritan": null,
+    "g": 0.3
    }
   }
  ],
  "ROST": [
   [
-   "01-titta-en-bok",
-   1.4,
+   "01-en-bok",
+   1.66,
    "Titta! En bok."
   ],
   [
-   "02-sommar-i-boken",
-   2.3,
-   "Oj! Det är sommar i boken!"
+   "02-vad-gor-djuren",
+   1.56,
+   "Vad gör djuren i dag?"
   ],
   [
-   "03-var-ar-solen",
-   3,
-   "Himlen är blå. Men var är solen?"
+   "03-vad-gor-kaninen",
+   1.25,
+   "Vad gör kaninen?"
   ],
   [
-   "04-dar-ar-solen",
-   1.4,
-   "Där är solen!"
+   "04-hoppar",
+   0.91,
+   "Hoppar!"
   ],
   [
-   "05-hej-kaninen",
-   1.2,
-   "Hej kaninen!"
+   "05-kaninen-hoppar",
+   1.43,
+   "Kaninen hoppar."
   ],
   [
-   "06-kritan-ritar",
-   2.2,
-   "Titta, kritan ritar något."
+   "06-hoppar-hogt",
+   1.59,
+   "Kaninen hoppar högt!"
   ],
   [
-   "07-varsagod",
-   2.4,
-   "Varsågod, kaninen. En glass!"
-  ],
-  [
-   "08-tack-kritan",
+   "07-vad-gor-kycklingen",
    1.3,
-   "Tack, kritan!"
+   "Vad gör kycklingen?"
   ],
   [
-   "09-ser-du-blommor",
-   2,
-   "Ser du några blommor?"
+   "08-vinkar",
+   0.97,
+   "Vinkar!"
   ],
   [
-   "10-en-rod-en-rosa",
-   3.2,
-   "En röd blomma! En rosa blomma!"
+   "09-kycklingen-vinkar",
+   1.48,
+   "Kycklingen vinkar."
   ],
   [
-   "11-hej-da-kaninen",
-   1.6,
-   "Hej då, kaninen!"
+   "10-vinkar-till-kaninen",
+   1.91,
+   "Kycklingen vinkar till kaninen!"
   ],
   [
-   "12-vi-ses-snart",
-   2.4,
-   "Hej då! Vi ses snart!"
+   "11-vad-gor-lammet",
+   1.24,
+   "Vad gör lammet?"
+  ],
+  [
+   "12-gar",
+   0.79,
+   "Går!"
+  ],
+  [
+   "13-lammet-gar",
+   1.23,
+   "Lammet går."
+  ],
+  [
+   "14-gar-langsamt",
+   1.71,
+   "Lammet går långsamt."
+  ],
+  [
+   "15-vad-gor-kaninen-2",
+   2.31,
+   "Och kaninen? Vad gör kaninen?"
+  ],
+  [
+   "16-springer",
+   1.02,
+   "Springer!"
+  ],
+  [
+   "17-kaninen-springer",
+   1.42,
+   "Kaninen springer."
+  ],
+  [
+   "18-springer-fort",
+   1.51,
+   "Kaninen springer fort!"
+  ],
+  [
+   "19-vad-gor-kycklingen-2",
+   1.3,
+   "Vad gör kycklingen?"
+  ],
+  [
+   "20-klappar",
+   0.86,
+   "Klappar!"
+  ],
+  [
+   "21-kycklingen-klappar",
+   1.47,
+   "Kycklingen klappar."
+  ],
+  [
+   "22-klappar-med-vingarna",
+   1.83,
+   "Kycklingen klappar med vingarna!"
+  ],
+  [
+   "22a-ritar-nagot",
+   3,
+   "Kritan ritar något. Vad blir det?"
+  ],
+  [
+   "22b-en-radio",
+   2.55,
+   "En radio! Nu blir det musik."
+  ],
+  [
+   "23-vad-gor-lammet-2",
+   1.24,
+   "Vad gör lammet?"
+  ],
+  [
+   "24-dansar",
+   1.02,
+   "Dansar!"
+  ],
+  [
+   "25-lammet-dansar",
+   1.45,
+   "Lammet dansar."
+  ],
+  [
+   "26-dansar-med-kaninen",
+   1.84,
+   "Lammet dansar med kaninen!"
+  ],
+  [
+   "27-vad-gor-kycklingen-3",
+   2.47,
+   "Och kycklingen? Vad gör kycklingen?"
+  ],
+  [
+   "28-aker",
+   0.8,
+   "Åker!"
+  ],
+  [
+   "29-kycklingen-aker",
+   1.4,
+   "Kycklingen åker."
+  ],
+  [
+   "30-aker-rutschkana",
+   1.87,
+   "Kycklingen åker rutschkana!"
+  ],
+  [
+   "31-vad-gor-kaninen-3",
+   1.25,
+   "Vad gör kaninen?"
+  ],
+  [
+   "32-grav",
+   0.86,
+   "Gräver!"
+  ],
+  [
+   "33-kaninen-grav",
+   1.31,
+   "Kaninen gräver."
+  ],
+  [
+   "34-grav-i-sandladan",
+   2.06,
+   "Kaninen gräver i sandlådan!"
+  ],
+  [
+   "35-vad-gor-lammet-3",
+   1.23,
+   "Vad gör lammet?"
+  ],
+  [
+   "36-gommer-sig",
+   0.95,
+   "Gömmer sig!"
+  ],
+  [
+   "37-lammet-gommer-sig",
+   1.35,
+   "Lammet gömmer sig."
+  ],
+  [
+   "38-gommer-sig-bakom",
+   2.24,
+   "Lammet gömmer sig bakom rutschkanan!"
+  ],
+  [
+   "39-vad-gor-kycklingen-4",
+   1.26,
+   "Vad gör kycklingen?"
+  ],
+  [
+   "40-sitter",
+   0.88,
+   "Sitter!"
+  ],
+  [
+   "41-kycklingen-sitter",
+   1.39,
+   "Kycklingen sitter."
+  ],
+  [
+   "42-sitter-pa-rutschkanan",
+   1.97,
+   "Kycklingen sitter på rutschkanan."
+  ],
+  [
+   "43-en-gang-till",
+   1.08,
+   "En gång till!"
+  ],
+  [
+   "44-s-hoppar",
+   0.9,
+   "Hoppar!"
+  ],
+  [
+   "45-s-vinkar",
+   0.98,
+   "Vinkar!"
+  ],
+  [
+   "46-s-gar",
+   0.79,
+   "Går!"
+  ],
+  [
+   "47-s-springer",
+   1.03,
+   "Springer!"
+  ],
+  [
+   "48-s-klappar",
+   0.95,
+   "Klappar!"
+  ],
+  [
+   "49-s-dansar",
+   1.02,
+   "Dansar!"
+  ],
+  [
+   "50-s-aker",
+   0.81,
+   "Åker!"
+  ],
+  [
+   "51-s-grav",
+   0.96,
+   "Gräver!"
+  ],
+  [
+   "52-s-gommer-sig",
+   0.99,
+   "Gömmer sig!"
+  ],
+  [
+   "53-s-sitter",
+   0.83,
+   "Sitter!"
+  ],
+  [
+   "54a-oj-vad-mycket",
+   2.23,
+   "Oj, vad mycket vi har gjort!"
+  ],
+  [
+   "54b-bra-jobbat",
+   2.09,
+   "Bra jobbat, djuren!"
+  ],
+  [
+   "54c-vi-ses",
+   1.96,
+   "Vi ses en annan gång. Hej då!"
   ]
  ],
- "ROSTMAPP": "mall-i-boken",
+ "ROSTMAPP": "vad-gor-djuren",
  "MATTA": [
-  "skogsljud/skogsljud-1",
-  0.3
+  "lekplatsljud/lekplatsljud-1",
+  0.45
  ],
- "DURATION": 54.199999999999996
+ "DURATION": 189.04999999999995
 }
