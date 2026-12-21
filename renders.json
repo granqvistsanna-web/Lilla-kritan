@@ -1,5 +1,5 @@
 {
- "at": 1797882321,
+ "at": 1797882324,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
@@ -137,6 +137,11 @@
    "vad": "render",
    "koad": 1797882318,
    "start": 1797882318
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1797882324
   }
  ]
 }
