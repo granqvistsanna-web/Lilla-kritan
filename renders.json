@@ -1,5 +1,5 @@
 {
- "at": 1797873427,
+ "at": 1797873435,
  "jobb": [
   {
    "text": "produktion/da2/.brak-stills",
@@ -36,7 +36,8 @@
   {
    "text": "produktion/da2/.brak-stills",
    "vad": "render",
-   "koad": 1797868811
+   "koad": 1797868811,
+   "start": 1797873434
   },
   {
    "text": "okänt jobb",
