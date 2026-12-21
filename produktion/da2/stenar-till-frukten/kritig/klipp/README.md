@@ -15,5 +15,7 @@ Två korta klipp per session (sedan klipp 7, Sanna 2026-12-21: "do 2 clips per s
 | Kritan ritar den första stenen | 58,3–67,1 s | `kritan-ritar-sten1-v2.mp4` | ✅ Godkänt av Sanna 2026-12-21 (v2: klippet från frukten till helbilden kommer på 58,3, förut en bildruta sent av ett flyttal i kameraregeln; bilden när stenen landar är högre så att huvudet är med; övergången från klipp 8 får vara som den är) |
 | Rosa dinon når ÄNDÅ inte frukterna | 67,1–75,95 s | `hoppar-sten1-v3.mp4` | ✅ Godkänt av Sanna 2026-12-22 (v3: Malin säger "Nä, du behöver komma högre upp än så." (`m10b-hogre`, v4, 3,3 s) i stället för "Rosa dinosaurien når inte frukten än."; sträckningen på sten 1 är 3,4 s längre så att repliken hinner klart i närbilden, rörelsen räknas på de första 4,2 s; allt efter 72,55 s flyttat 3,4 s) |
 | Kritan ritar den andra stenen | 75,95–83,75 s | `kritan-ritar-sten2-v2.mp4` | ✅ Godkänt av Sanna 2026-12-22 (v2: "En större sten!" 0,8 s efter landningen i stället för 1,0, förut klipptes "sten" vid 83,75) |
-| Hoppar upp på sten 2 och sträcker sig, "nästan" | 83,75–89,2 s | | Nästa |
-| Kritan ritar den tredje stenen | 89,2–96,6 s | | Nästa |
+| Hoppar upp på sten 2 och sträcker sig, "nästan" | 83,75–89,2 s | `sten2-nastan-v2.mp4` | ✅ Godkänt av Sanna 2026-12-22 (v2: inget stamp och inga putande kinder på sten 2, det såg ut som att hon skakade på "nästan"; "Nästan" 0,15 s tidigare så att den slutar före 89,2) |
+| Räknar stenarna | 96,6–101,6 s | | Nästa |
+| Hoppar upp på sten 3 och når | 101,6–107,05 s | | Nästa |
+| Kritan ritar den tredje stenen | 89,2–96,6 s | `kritan-ritar-sten3-v1.mp4` | ✅ Godkänt av Sanna 2026-12-22 ("Störst" 0,55 s efter landningen i stället för 1,0, förut gick repliken in i rakna; slutar före rakna 96,6) |

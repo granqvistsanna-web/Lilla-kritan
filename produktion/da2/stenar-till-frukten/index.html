@@ -1606,13 +1606,12 @@ function hoppFilmPose(t) {
   const k = x === 3 ? NA_K * mjukk(u / 0.35) : mjukk(u / 0.3) * (1 - mjukk((u - 0.75) / 0.25));
   stracka(k, vandKam);
   // charm och humor (Sanna 21/12, 0:58: "add more charm and humour overall to motion and reactions"): hon vinglar till när hon landar på stenen
-  // (bröstet gungar, svansen svänger för balansen, stora ögon), och på sten 2 stampar hon surt med framfoten och putar med kinderna när hon inte når
+  // (bröstet gungar, svansen svänger för balansen, stora ögon)
   const sk = t - a, ving = Math.exp(-sk * 4.5) * Math.sin(2 * Math.PI * 2.6 * sk);
   vrid('chest', 5 * RG * ving, 0, 0); ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, 0, 22 * RG * Math.exp(-sk * 3) * Math.sin(2 * Math.PI * 1.8 * sk - 0.6 * i), 0));
-  if (x === 2) { const st = [0.5, 0.6].map(c => Math.max(0, Math.sin(Math.PI * (u - c) / 0.07)) * (u > c && u < c + 0.07 ? 1 : 0)).reduce((p, v) => p + v, 0); BENLYFT('frontLeg.R_01', 'frontLwr.R', 0.35 * st); }
+  // sten 2: stampet och putande kinder borttagna (klipp 12, Sanna 22/12: kinderna syntes inte, det såg bara ut som att hon skakade på "nästan")
   stallPa(NIVA(x).z, NIVA(x).h); sikta(FRUKT_MAL(), x === 3 ? mjukk(u / 0.3) : mjukk(u / 0.25) * (1 - mjukk((u - 0.7) / 0.2)));
   if (x < 3 && u > 0.45 && u < 0.75) UT.ledsen = mjukk((u - 0.45) / 0.1) * (1 - mjukk((u - 0.65) / 0.1)) * 0.6;
-  if (x === 2 && u > 0.47 && u < 0.72) UT.full = mjukk((u - 0.47) / 0.04) * (1 - mjukk((u - 0.67) / 0.05)) * 0.9;   // putar med kinderna (hmpf)
   if (LANG && x === 2) { const w = mjukk((u - 0.8) / 0.12); if (w > 0) { sikta(nosen().add(new THREE.Vector3(0.41, 1.0, 0.91)).add(MOT_KAM), w); UT.glad = Math.max(UT.glad, 0.45 * w); } }   // manus-lang 10: tittar hoppfullt upp åt höger, dit kritan kommer, före den tredje stenen
   if (sk < 0.8) UT.forv = Math.max(UT.forv, 0.55 * (1 - mjukk(sk / 0.8)));
   if (x === 3) UT.glad = mjukk((u - 0.4) / 0.2);
@@ -1878,7 +1877,7 @@ if (HEL_FILM) {
   malin(H('hopp', 0)[1] + 0.6, 's05-en');
   const s1 = H('stracka', 1), s1m = s1[0] + 0.5 * STR_L(s1); ef(s1m, 'dinon-ledsen/dinon-ledsen-2', 0.8); malin(s1m + 1.3, 's06-inte-an');
   ef(RUNDA[1].studs + 0.25, 'dinon-oj/dinon-oj-1', 0.7); malin(RUNDA[1].studs + 0.8, 's07-storre');   /* 0,8: förut slutade "sten" efter rita 1 (klipp 11) */ malin(H('hopp', 1)[1] + 0.6, 's08-tva');
-  const s2 = H('stracka', 2); ef(pa(s2, 0.4), 'dinon-undrar/dinon-undrar-1', 0.8); malin(pa(s2, 0.4) + 1.3, 's09-nastan');
+  const s2 = H('stracka', 2); ef(pa(s2, 0.4), 'dinon-undrar/dinon-undrar-1', 0.8); malin(pa(s2, 0.4) + 1.15, 's09-nastan');   /* 1,15: förut slutade "nästan" efter stracka 2 (klipp 12) */
   if (!LANG) malin(H('hopp', 2)[1] + 0.6, 's10-tre');
   const s3 = H('stracka', 3); ef(pa(s3, 0.35), 'dinon-glad/dinon-glad-1', 0.8); malin(pa(s3, 0.35) + 1.4, 's11-nar');
   const at = H('ata'), ta = H('tack'), hd = H('hejda') ?? H('a3vinka');   // lång version: slutmusiken från vinket
@@ -1896,7 +1895,7 @@ if (HEL_FILM) {
     ef(sk[0] + 6.5, 'dinon-oj/dinon-oj-1', 0.8); malin(sk[0] + 7.6, 'm05-trollslanda'); ef(sk[0] + 14.5, 'dinon-fniss/dinon-fniss-1', 0.7);
     ef(sk[0] + 18.4, 'dinon-ledsen/dinon-ledsen-2', 0.8); malin(sk[0] + 19.2, 'm06-ingen-frukt');
     { const tb = H('tillbaka'); if (tb) ef(tb[0] + 0.3, 'glimt/glimt-2', 0.9); }   // klipp 8: ett mjukt klockspel när glansen sveper över frukten (Sanna 21/12: "or maybe add a sound effect")
-    malin(RUNDA[2].studs + 1.0, 'm14-storst'); { const rk = H('rakna'); if (rk) { malin(rk[0] + RAK_M, 'm15-raknar'); ef(rk[0] + RAK_M + 3.3, 'dinon-glad/dinon-glad-2', 0.7); } }
+    malin(RUNDA[2].studs + 0.55, 'm14-storst');   /* 0,55: förut gick "störst" in i rakna (klipp 13) */ { const rk = H('rakna'); if (rk) { malin(rk[0] + RAK_M, 'm15-raknar'); ef(rk[0] + RAK_M + 3.3, 'dinon-glad/dinon-glad-2', 0.7); } }
     // "Den är större!" (slutet av l11-gul), förut "En blå sten!"
     // akt 3: lilla dinon piper (pip-dino), Rosie med sina läten; Malin efter handlingen
     const A = A3.T;
