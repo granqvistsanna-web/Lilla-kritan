@@ -1,14 +1,6 @@
 {
- "at": 1797887077,
+ "at": 1797887096,
  "jobb": [
-  {
-   "text": "fagel_liten.py",
-   "vad": "render",
-   "koad": 1797885060,
-   "start": 1797885060,
-   "slut": 1797885165,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.akt1-stills",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/utsidan",
    "vad": "render",
    "koad": 1797887075,
-   "start": 1797887075
+   "start": 1797887075,
+   "slut": 1797887095,
+   "kod": 0
   }
  ]
 }
