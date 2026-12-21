@@ -1,5 +1,5 @@
 {
- "at": 1797887278,
+ "at": 1797887289,
  "jobb": [
   {
    "text": "produktion/da2/.akt1-stills",
@@ -126,6 +126,11 @@
    "vad": "kort bit",
    "koad": 1797887271,
    "start": 1797887271
+  },
+  {
+   "text": "produktion/kritans-resa/utsidan",
+   "vad": "render",
+   "koad": 1797887288
   }
  ]
 }
