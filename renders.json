@@ -1,14 +1,6 @@
 {
- "at": 1797877952,
+ "at": 1797877954,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797875095,
-   "start": 1797875095,
-   "slut": 1797875106,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,12 +117,15 @@
    "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
    "vad": "render",
    "koad": 1797877944,
-   "start": 1797877944
+   "start": 1797877944,
+   "slut": 1797877952,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
-   "koad": 1797877952
+   "koad": 1797877952,
+   "start": 1797877952
   }
  ]
 }
