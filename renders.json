@@ -1,5 +1,5 @@
 {
- "at": 1797881822,
+ "at": 1797881824,
  "jobb": [
   {
    "text": "produktion/da2/.krit-stills",
@@ -7,14 +7,6 @@
    "koad": 1797881167,
    "start": 1797881167,
    "slut": 1797881340,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/savann-prov/fframes",
-   "vad": "render",
-   "koad": 1797881258,
-   "start": 1797881258,
-   "slut": 1797881262,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797881722,
-   "start": 1797881722
+   "start": 1797881722,
+   "slut": 1797881824,
+   "kod": 0
   },
   {
    "text": "djur_rund_riggtest.py",
