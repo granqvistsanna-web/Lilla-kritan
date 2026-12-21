@@ -19141,8 +19141,16 @@
     "besk": "Trollsländan flyger runt kronan och ner"
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-12-vid-nosen-v1-1221-2137.mp4",
+      "duration": 2.4,
+      "rendered": "2026-12-21 21:37 (ur akt1-prov9.mp4 (prov 9, manus 4b))",
+      "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp9/12-vid-nosen.mp4"
+     }
+    ],
     "namn": "12-vid-nosen",
     "fran": 47.83,
     "till": 50.2,
