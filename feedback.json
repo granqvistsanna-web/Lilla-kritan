@@ -25759,5 +25759,95 @@
   "at": 1797877279131,
   "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)",
   "fixedAt": 1797881900991
+ },
+ "iv15xcaqknmxxnz3mc": {
+  "ep": "103",
+  "time": "0:11",
+  "sec": 11,
+  "tags": [],
+  "note": "fix shadow, raise camera",
+  "fixed": false,
+  "at": 1797881079828,
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+ },
+ "86zsvayjbhmxxnzdi8": {
+  "ep": "103",
+  "time": "0:11",
+  "sec": 11,
+  "tags": [],
+  "note": "light looks a bit bright and pale, polish",
+  "fixed": false,
+  "at": 1797881092640,
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+ },
+ "epg00wbdkjmxxnzipk": {
+  "ep": "103",
+  "time": "0:12",
+  "sec": 12,
+  "tags": [],
+  "note": "polish shadows",
+  "fixed": false,
+  "at": 1797881099384,
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+ },
+ "yt35qxishgmxxo0lwm": {
+  "ep": "103",
+  "time": "0:26",
+  "sec": 26,
+  "tags": [],
+  "note": "consider transtiions between animal doing things, maybe they are positioned at diffrent parts of lekplats and the camera zooms to them",
+  "fixed": false,
+  "at": 1797881150182,
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+ },
+ "wd88y1d9xtmxxo0qb6": {
+  "ep": "103",
+  "time": "0:28",
+  "sec": 28,
+  "tags": [],
+  "note": "raise camera",
+  "fixed": false,
+  "at": 1797881155890,
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+ },
+ "kplma19adsmxxo177u": {
+  "ep": "103",
+  "time": "0:31",
+  "sec": 31,
+  "tags": [],
+  "note": "make bunny a bit larger, make all animals same size, now bunny is smaller",
+  "fixed": false,
+  "at": 1797881177802,
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+ },
+ "5vpll9inhvmxxo1pfm": {
+  "ep": "103",
+  "time": "0:41",
+  "sec": 41,
+  "tags": [],
+  "note": "fix arms at walking so they look more natural",
+  "fixed": false,
+  "at": 1797881201410,
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+ },
+ "oypflh1jcbmxxo1xfk": {
+  "ep": "103",
+  "time": "0:16",
+  "sec": 16,
+  "tags": [],
+  "note": "add some giggle",
+  "fixed": false,
+  "at": 1797881211776,
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+ },
+ "9o0qf6hyhgmxxo2quc": {
+  "ep": "103",
+  "time": "1:31",
+  "sec": 91,
+  "tags": [],
+  "note": "more fluid dance",
+  "fixed": false,
+  "at": 1797881249892,
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
  }
 }
