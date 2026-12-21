@@ -18939,5 +18939,13 @@
   "file": "produktion/da2/stenar-till-frukten/akvarell/akvarell-prov.mp4",
   "status": "granska",
   "name": "DA-2 Stenar till frukten i akvarell (prov)"
+ },
+ "da2-stenar-kritig": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-1221-1319.mp4",
+  "duration": 145.3,
+  "rendered": "2026-12-21 13:19 (förhandsvisning med ljud, jämför med akvarellen)",
+  "file": "produktion/da2/stenar-till-frukten/kritig/kritig-prov.mp4",
+  "status": "granska",
+  "name": "Dinoland: Stenar till frukten i subtil krita (prov)"
  }
 }
