@@ -1,5 +1,5 @@
 {
- "at": 1797896749,
+ "at": 1797896750,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -126,6 +126,12 @@
    "start": 1797896744,
    "slut": 1797896749,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/godnatt/sang",
+   "vad": "render",
+   "koad": 1797896749,
+   "start": 1797896749
   }
  ]
 }
