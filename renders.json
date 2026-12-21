@@ -1,5 +1,5 @@
 {
- "at": 1797881149,
+ "at": 1797881168,
  "jobb": [
   {
    "text": "produktion/da2/.krit-stills",
@@ -126,6 +126,11 @@
    "vad": "render",
    "koad": 1797881147,
    "start": 1797881147
+  },
+  {
+   "text": "produktion/da2/.krit-stills",
+   "vad": "kort bit",
+   "koad": 1797881167
   }
  ]
 }
