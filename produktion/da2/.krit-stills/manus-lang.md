@@ -1,1 +1,0 @@
-../stenar-till-frukten/manus-lang.md

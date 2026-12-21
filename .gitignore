@@ -39,3 +39,6 @@ produktion/youtube/shorts/jul-luckor/bit/
 
 # fframes: gemensam byggmapp (.cargo/config.toml)
 target-rust/
+
+# Dolda stillbildsmappar (skrap)
+produktion/da2/.*-stills*/
