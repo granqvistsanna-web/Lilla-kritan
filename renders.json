@@ -1,14 +1,6 @@
 {
- "at": 1797879932,
+ "at": 1797879944,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/savann-prov/fframes",
-   "vad": "render",
-   "koad": 1797879044,
-   "start": 1797879044,
-   "slut": 1797879068,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
    "koad": 1797879930,
-   "start": 1797879930
+   "start": 1797879930,
+   "slut": 1797879942,
+   "kod": 0
   }
  ]
 }
