@@ -1,5 +1,5 @@
 {
- "at": 1797879814,
+ "at": 1797879819,
  "jobb": [
   {
    "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
-   "koad": 1797879788
+   "koad": 1797879788,
+   "start": 1797879818
   }
  ]
 }
