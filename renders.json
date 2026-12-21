@@ -1,14 +1,6 @@
 {
- "at": 1797857231,
+ "at": 1797857238,
  "jobb": [
-  {
-   "text": "produktion/youtube/prenumerera. --en",
-   "vad": "sätter ihop",
-   "koad": 1797855893,
-   "start": 1797855893,
-   "slut": 1797855968,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/.krit-stills3",
    "vad": "render",
    "koad": 1797857229,
-   "start": 1797857229
+   "start": 1797857229,
+   "slut": 1797857238,
+   "kod": 0
   }
  ]
 }
