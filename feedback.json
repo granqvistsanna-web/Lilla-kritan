@@ -25788,9 +25788,10 @@
   "sec": 12,
   "tags": [],
   "note": "polish shadows",
-  "fixed": false,
+  "fixed": true,
   "at": 1797881099384,
-  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)",
+  "fixedAt": 1797882418629
  },
  "yt35qxishgmxxo0lwm": {
   "ep": "103",
