@@ -1,14 +1,6 @@
 {
- "at": 1797859728,
+ "at": 1797859734,
  "jobb": [
-  {
-   "text": "produktion/da2/.krit-stills2",
-   "vad": "render",
-   "koad": 1797856329,
-   "start": 1797856329,
-   "slut": 1797856341,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.krit-stills2",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/.krit-stills3",
    "vad": "render",
    "koad": 1797859726,
-   "start": 1797859726
+   "start": 1797859726,
+   "slut": 1797859734,
+   "kod": 0
   }
  ]
 }
