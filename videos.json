@@ -19077,8 +19077,16 @@
     "besk": "Närbild: pust, Nej! Frukten sitter jättehögt upp"
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-08-puffarna-v1-1221-2137.mp4",
+      "duration": 3.2,
+      "rendered": "2026-12-21 21:37 (ur akt1-prov9.mp4 (prov 9, manus 4b))",
+      "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp9/08-puffarna.mp4"
+     }
+    ],
     "namn": "08-puffarna",
     "fran": 34.4,
     "till": 37.63,
