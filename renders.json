@@ -1,14 +1,6 @@
 {
- "at": 1797854490,
+ "at": 1797854496,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797853591,
-   "start": 1797853592,
-   "slut": 1797853610,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/.akv-stills",
    "vad": "render",
    "koad": 1797854484,
-   "start": 1797854484
+   "start": 1797854484,
+   "slut": 1797854496,
+   "kod": 0
   }
  ]
 }
