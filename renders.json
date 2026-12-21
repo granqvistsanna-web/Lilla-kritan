@@ -1,5 +1,5 @@
 {
- "at": 1797893846,
+ "at": 1797893848,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -120,6 +120,12 @@
    "start": 1797893842,
    "slut": 1797893846,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/utsidan/film/intro-och-vagen-in.mp4",
+   "vad": "render",
+   "koad": 1797893846,
+   "start": 1797893846
   }
  ]
 }
