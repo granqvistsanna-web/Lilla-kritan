@@ -1,14 +1,6 @@
 {
- "at": 1797892474,
+ "at": 1797892476,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/utsidan",
-   "vad": "render",
-   "koad": 1797891383,
-   "start": 1797891384,
-   "slut": 1797891414,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/utsidan/film/intro-ny-buss.mp4",
    "vad": "render",
@@ -125,12 +117,15 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1797892461,
-   "start": 1797892461
+   "start": 1797892461,
+   "slut": 1797892476,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797892474
+   "koad": 1797892474,
+   "start": 1797892474
   }
  ]
 }
