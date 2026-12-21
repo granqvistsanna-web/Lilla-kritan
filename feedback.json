@@ -25843,9 +25843,10 @@
   "sec": 16,
   "tags": [],
   "note": "add some giggle",
-  "fixed": false,
+  "fixed": true,
   "at": 1797881211776,
-  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)"
+  "render": "2026-12-21 00:52 (hela avsnittet: scenen, prenumerera-kortet, bokens musik, −14 LUFS)",
+  "fixedAt": 1797882442608
  },
  "9o0qf6hyhgmxxo2quc": {
   "ep": "103",
