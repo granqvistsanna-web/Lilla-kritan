@@ -19121,8 +19121,8 @@
     ],
     "namn": "10-prasslet",
     "fran": 34.8,
-    "till": 37.2,
-    "besk": "Det prasslar i kronan"
+    "till": 38.4,
+    "besk": "Det prasslar i kronan, hon tittar upp"
    },
    {
     "status": "granska",
@@ -19136,7 +19136,7 @@
      }
     ],
     "namn": "11-kikar-fram",
-    "fran": 37.2,
+    "fran": 38.4,
     "till": 40.0,
     "besk": "Trollsländan kikar fram ur bladen och svävar (närbild)"
    },
@@ -19203,6 +19203,78 @@
     "fran": 53.0,
     "till": 55.5,
     "besk": "Hon vänder sig, klipp till frukten medan hon går tillbaka"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "16-ritar-sten-1",
+    "fran": 55.5,
+    "till": 64.3,
+    "besk": "Kritan ritar den första stenen, den faller ner, \"En sten!\" \"En!\""
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "17-hopp-1",
+    "fran": 64.3,
+    "till": 69.75,
+    "besk": "Hon hoppar upp på sten 1 och sträcker sig, \"Inte än\""
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "18-ritar-sten-2",
+    "fran": 69.75,
+    "till": 77.55,
+    "besk": "Kritan ritar en större sten, \"Två!\""
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "19-hopp-2",
+    "fran": 77.55,
+    "till": 83.0,
+    "besk": "Hoppar upp på sten 2 och sträcker sig, \"Nästan!\""
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "20-ritar-sten-3",
+    "fran": 83.0,
+    "till": 90.4,
+    "besk": "Kritan ritar den största stenen, \"Den är störst!\""
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "21-raknar",
+    "fran": 90.4,
+    "till": 95.4,
+    "besk": "Alla tre stenarna i bild: \"Nu räknar vi. En. Två. Tre!\", klistermärkena 1 2 3"
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "22-hopp-3",
+    "fran": 95.4,
+    "till": 100.85,
+    "besk": "Hoppar upp på sten 3 och når frukten, \"Nu når hon!\""
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "23-ater",
+    "fran": 100.85,
+    "till": 106.85,
+    "besk": "Hon äter frukten, \"Mums!\""
+   },
+   {
+    "status": "pagar",
+    "tagningar": [],
+    "namn": "24-tack",
+    "fran": 106.85,
+    "till": 111.85,
+    "besk": "\"Tack, kritan!\""
    }
   ]
  },
