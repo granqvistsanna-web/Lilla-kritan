@@ -1,19 +1,11 @@
 {
- "at": 1797874008,
+ "at": 1797874010,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
    "vad": "render",
    "koad": 1797873266,
    "start": 1797873387,
-   "slut": 1797873610,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/.brak-stills",
-   "vad": "kort bit",
-   "koad": 1797873460,
-   "start": 1797873595,
    "slut": 1797873610,
    "kod": 0
   },
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
    "koad": 1797873988,
-   "start": 1797873988
+   "start": 1797873988,
+   "slut": 1797874010,
+   "kod": 0
   },
   {
    "text": "produktion/da2/.brak-stills",
