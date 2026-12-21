@@ -1,5 +1,5 @@
 {
- "at": 1797882350,
+ "at": 1797882369,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
@@ -7,14 +7,6 @@
    "koad": 1797881800,
    "start": 1797881816,
    "slut": 1797881973,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/.troll-stills",
-   "vad": "förhandsvisning",
-   "koad": 1797881902,
-   "start": 1797881948,
-   "slut": 1797881962,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797882324,
-   "start": 1797882339
+   "start": 1797882339,
+   "slut": 1797882369,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
