@@ -1,14 +1,6 @@
 {
- "at": 1797896245,
+ "at": 1797896264,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797894777,
-   "start": 1797894777,
-   "slut": 1797894818,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/godnatt-mix/intro",
    "vad": "render",
    "koad": 1797896243,
-   "start": 1797896244
+   "start": 1797896244,
+   "slut": 1797896264,
+   "kod": 0
   }
  ]
 }
