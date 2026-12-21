@@ -1,5 +1,5 @@
 {
- "at": 1797873625,
+ "at": 1797873627,
  "jobb": [
   {
    "text": "produktion/da2/.brak-stills",
@@ -126,6 +126,12 @@
    "start": 1797873610,
    "slut": 1797873624,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/.brak-stills",
+   "vad": "kort bit",
+   "koad": 1797873625,
+   "start": 1797873625
   }
  ]
 }
