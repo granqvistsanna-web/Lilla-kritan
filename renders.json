@@ -1,14 +1,6 @@
 {
- "at": 1797882254,
+ "at": 1797882270,
  "jobb": [
-  {
-   "text": "produktion/da2/.krit-stills",
-   "vad": "kort bit",
-   "koad": 1797881487,
-   "start": 1797881487,
-   "slut": 1797881799,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.troll-stills",
    "vad": "förhandsvisning",
@@ -123,7 +115,9 @@
    "text": "produktion/da2/.troll-stills",
    "vad": "kort bit",
    "koad": 1797882071,
-   "start": 1797882223
+   "start": 1797882223,
+   "slut": 1797882270,
+   "kod": 0
   },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh",
