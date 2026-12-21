@@ -1,14 +1,6 @@
 {
- "at": 1797853478,
+ "at": 1797853554,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797851261,
-   "start": 1797851261,
-   "slut": 1797851277,
-   "kod": 0
-  },
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/manus5.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-5/manus5.mjs",
    "vad": "render",
    "koad": 1797853476,
-   "start": 1797853476
+   "start": 1797853476,
+   "slut": 1797853553,
+   "kod": 0
   }
  ]
 }
