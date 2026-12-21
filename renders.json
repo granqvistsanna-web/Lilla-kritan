@@ -1,5 +1,5 @@
 {
- "at": 1797895488,
+ "at": 1797895489,
  "jobb": [
   {
    "text": "produktion/kritans-resa/utsidan",
@@ -124,12 +124,14 @@
   {
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
-   "koad": 1797895487
+   "koad": 1797895487,
+   "start": 1797895487
   },
   {
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
-   "koad": 1797895487
+   "koad": 1797895487,
+   "start": 1797895487
   }
  ]
 }
