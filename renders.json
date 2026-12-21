@@ -1,5 +1,5 @@
 {
- "at": 1797881286,
+ "at": 1797881288,
  "jobb": [
   {
    "text": "produktion/da2/.krit-stills",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
-   "koad": 1797881286
+   "koad": 1797881286,
+   "start": 1797881286
   }
  ]
 }
