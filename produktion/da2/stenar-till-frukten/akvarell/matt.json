@@ -1,0 +1,60 @@
+{
+ "stenar": [
+  {
+   "fil": "sten1.png",
+   "w": 785,
+   "h": 404
+  },
+  {
+   "fil": "sten2.png",
+   "w": 786,
+   "h": 657
+  },
+  {
+   "fil": "sten3.png",
+   "w": 784,
+   "h": 1001
+  }
+ ],
+ "palm": {
+  "fil": "palm.png",
+  "w": 1307,
+  "h": 1428,
+  "klase": [
+   242.4,
+   669
+  ],
+  "fot": [
+   601.5,
+   1428
+  ],
+  "klase_bred": 148,
+  "utan_klase": "palm-utan-klase.png"
+ },
+ "klase": {
+  "hel": "klase-hel.png",
+  "utan": "klase-utan2.png",
+  "w": 169,
+  "h": 247,
+  "ank": [
+   85.4,
+   236
+  ],
+  "bred": 148,
+  "bit": "klase-bit.png",
+  "bit_mitt": [
+   75.9,
+   189.2
+  ],
+  "bit_bred": 99
+ },
+ "bakgrund": "bakgrund.jpg",
+ "horisont": 761,
+ "ang": [
+  "#ced89a",
+  "#b3c987",
+  "#e5e7ba"
+ ],
+ "himmel": "#f6cfce",
+ "ang_tex": "ang-tex.jpg"
+}

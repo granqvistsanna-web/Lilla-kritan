@@ -72,7 +72,10 @@ scen.fog = new THREE.Fog(0xe9dccb, 12, 70);
 // Rosie: toon, kritkontur som skal (0,011), filmens kritiga textur
 // ?stil=2d: som 2D-animation med 3D-rigg (Sanna 20/12: "like its a 2d aimation with 3d rig?"): inget ljus, platta färgfält i stället för kritskuggning, jämn tuschlinje
 const STIL2D = new URLSearchParams(location.search).get('stil') !== 'krita';   // 2D är standard sedan 20/12 (Sanna: "Yes, 2D default"); ?stil=krita ger den gamla kritlooken
-const KONTUR = new THREE.Color(STIL2D ? '#9c2f55' : '#b23a62'), TJOCK = STIL2D ? 0.013 : 0.011;
+// &akvarell (Sanna 21/12: "try creating new bg and tree and dino texture in water color style we tried in test"): bakgrunden, palmen och klasen ur
+// akvarell/ (Flow, akvarell/bygg.py), Rosies textur i akvarell (akvarell/dino-tex.py) och en tunn mörkbrun tuschlinje som i 101:s akvarellprov
+const AKV = q.has('akvarell'), BILDER = AKV ? 'akvarell/' : 'flow/';
+const KONTUR = new THREE.Color(AKV ? '#5a3a2e' : STIL2D ? '#9c2f55' : '#b23a62'), TJOCK = AKV ? 0.009 : STIL2D ? 0.013 : 0.011;
 function konturMaterial(farg = KONTUR) {
   const m = new THREE.MeshBasicMaterial({ color: farg, side: THREE.BackSide, fog: false });
   m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `
@@ -86,7 +89,8 @@ const TEX = await new THREE.TextureLoader().loadAsync(D + 'fframes/media/dino-te
 const dino = (await new GLTFLoader().loadAsync(D + 'dino5-rigg.glb')   // dino5 (i bruk sedan 20/12): lagad mage, knän och hasor; dino3 gav veck i gången
 ).scene; let kropp;
 dino.traverse(o => o.isSkinnedMesh && (kropp = o));
-kropp.material = STIL2D ? new THREE.MeshBasicMaterial({ map: plattTextur(TEX.image), fog: false }) : new THREE.MeshToonMaterial({ map: TEX, color: 0xffffff, gradientMap: steg, fog: false });
+const TEX_AKV = AKV && await new THREE.TextureLoader().loadAsync('akvarell/dino-tex-akvarell.png'); if (TEX_AKV) { TEX_AKV.flipY = false; TEX_AKV.colorSpace = THREE.SRGBColorSpace; }
+kropp.material = AKV ? new THREE.MeshBasicMaterial({ map: TEX_AKV, fog: false }) : STIL2D ? new THREE.MeshBasicMaterial({ map: plattTextur(TEX.image), fog: false }) : new THREE.MeshToonMaterial({ map: TEX, color: 0xffffff, gradientMap: steg, fog: false });
 // platta färgfält: texturen mjukas upp och varje pixel får närmaste av några få färger (k-medel på texturen själv), så kritkornet och den målade skuggningen försvinner
 function plattTextur(img) {
   const N = 2048, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d', { willReadFrequently: true });
@@ -528,9 +532,9 @@ const FLOW = (q.get('saker') ?? 'flow') === 'flow';
 const KORT = [];
 if (FLOW) {
   palm.visible = false; for (const s of STENAR) s.visible = false;
-  const M = await (await fetch('flow/matt.json')).json(), tl = new THREE.TextureLoader();
+  const M = await (await fetch(BILDER + 'matt.json')).json(), tl = new THREE.TextureLoader();
   const kort = async (fil, w, h, ankU, ankV, bredM, pos, ordning, hojdM) => {   // ankaret (ank, i bildens andelar 0…1 från vänster/uppifrån) hamnar på pos
-    const t = await tl.loadAsync('flow/' + fil); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy();
+    const t = await tl.loadAsync((/^sten/.test(fil) ? 'flow/' : BILDER) + fil); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy();
     const hM = hojdM ?? bredM * h / w, g = new THREE.PlaneGeometry(bredM, hM); g.translate((0.5 - ankU) * bredM, (ankV - 0.5) * hM, 0);
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false, fog: false }));
     m.position.copy(pos); m.renderOrder = ordning; scen.add(m); if (ordning >= 1 && ordning < 1.5 || ordning >= 2) KORT.push(m); return m; };
@@ -540,10 +544,10 @@ if (FLOW) {
   // klasen som eget kort (flow/klase.py, Sanna 20/12): hel före bettet, utan två druvor efter; lika bred som palmens klase, underkanten på samma plats
   if (M.klase && P.utan_klase) { const K = M.klase, bredM = K.w * mPerPx * P.klase_bred / K.bred;
     window.KLASE_KORT = await kort(K.hel, K.w, K.h, K.ank[0] / K.w, K.ank[1] / K.h, bredM, KL.clone(), 1.6);
-    window.KLASE_TEX = [KLASE_KORT.material.map, await tl.loadAsync('flow/' + K.utan)]; KLASE_TEX[1].colorSpace = THREE.SRGBColorSpace;
+    window.KLASE_TEX = [KLASE_KORT.material.map, await tl.loadAsync(BILDER + K.utan)]; KLASE_TEX[1].colorSpace = THREE.SRGBColorSpace;
     window.DRUVA_M = 0.115 * P.klase_bred * mPerPx;   // en druvas radie i meter
     window.KLASE_MPP = mPerPx * P.klase_bred / K.bred; window.BIT = K;   // meter per bildpunkt i klasbilden; tuggan (klase-bit.png)
-    if (K.bit) { window.BIT_IMG = new Image(); BIT_IMG.src = 'flow/' + K.bit; await BIT_IMG.decode(); } }
+    if (K.bit) { window.BIT_IMG = new Image(); BIT_IMG.src = BILDER + K.bit; await BIT_IMG.decode(); } }
   window.PALM_FOT_M = (P.fot[0] - P.klase[0]) * mPerPx;   // stammens fot till höger om klasen, i meter i bildplanet
   // stenarna: nederkanten mitt på stenens plats, lite bakom (bort från kameran), ovankanten på stegets höjd
   // alla tre lika breda (KORT_BRED), höjden sträcks till stegets höjd (bilderna är ungefär 1 : 2 : 3)
@@ -558,7 +562,7 @@ if (FLOW) {
   window.KORT_SKUGGOR = [0, 1, 2, 3].map(i => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: pol, transparent: true, depthTest: false, depthWrite: false }));
     m.rotation.x = -Math.PI / 2; m.position.y = 0.002; m.renderOrder = 0.5; scen.add(m); return m; });
   // ?bg=… (standard flow/bakgrund.jpg om den finns): Flow-bakgrunden täcker hela bilden, 3D-marken och dimman göms
-  const BG = q.get('bg') ?? (M.bakgrund && 'flow/' + M.bakgrund);
+  const BG = q.get('bg') ?? (M.bakgrund && BILDER + M.bakgrund);
   // Bakgrunden delas vid horisonten (Sanna 20/12: "the bg dont follow so it looks like the assets like stones and dino glide around"):
   // himlen och kullarna (bilden ovanför horisonten) är en fond oändligt långt bort som följer kamerans läge, med nederkanten i ögonhöjd = markens horisont;
   // ängen är en riktig mark i ängens färger med platta fläckar som glider under kameran, och dimman i ängens färg möter fonden vid horisonten.
@@ -567,13 +571,13 @@ if (FLOW) {
     const asp = t.image.width / (t.image.height * HOR), hh = 150 * Math.tan(18 * Math.PI / 180), g = new THREE.PlaneGeometry(hh * asp, hh); g.translate(0, hh / 2, 0);
     window.FOND = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, fog: false, depthWrite: false })); FOND.renderOrder = -1; scen.add(FOND);
     // himlen ovanför bilden, i bildens översta färg, för introt där kameran tittar upp i himlen (Kritans musik: titeln i himlen)
-    { const ov = new THREE.Mesh(new THREE.PlaneGeometry(hh * asp * 3, 400), new THREE.MeshBasicMaterial({ color: '#F4B9D7', fog: false, depthWrite: false })); ov.position.y = hh + 199.5; ov.renderOrder = -1; FOND.add(ov); }
-    const ANG = ['#87c6b0', '#7cbcab', '#99cfbb'];   // ängens färg, mörka och ljusa fläckar (uppmätta i bakgrunden)
+    { const ov = new THREE.Mesh(new THREE.PlaneGeometry(hh * asp * 3, 400), new THREE.MeshBasicMaterial({ color: M.himmel ?? '#F4B9D7', fog: false, depthWrite: false })); ov.position.y = hh + 199.5; ov.renderOrder = -1; FOND.add(ov); }
+    const ANG = M.ang ?? ['#87c6b0', '#7cbcab', '#99cfbb'];   // ängens färg, mörka och ljusa fläckar (uppmätta i bakgrunden)
     const c = document.createElement('canvas'); c.width = c.height = 2048; const gg = c.getContext('2d'), PX = 2048 / 24;   // 24 × 24 m, upprepas
     gg.fillStyle = ANG[0]; gg.fillRect(0, 0, 2048, 2048); let fro = 11; const slump = () => (fro = (fro * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < 12; i++) { const r0 = (0.5 + 0.6 * slump()) * PX, rx = r0 * (1.2 + 0.5 * slump()), x = slump() * 2048, y = slump() * 2048; gg.fillStyle = slump() < 0.55 ? ANG[1] : ANG[2];
       for (const dx of [-2048, 0, 2048]) for (const dy of [-2048, 0, 2048]) { gg.beginPath(); gg.ellipse(x + dx, y + dy, rx, r0, 0, 0, 2 * Math.PI); gg.fill(); } }
-    const mt = new THREE.CanvasTexture(c); mt.wrapS = mt.wrapT = THREE.RepeatWrapping; mt.repeat.set(4000 / 24, 4000 / 24); mt.colorSpace = THREE.SRGBColorSpace; mt.anisotropy = r.capabilities.getMaxAnisotropy();
+    const mt = M.ang_tex ? await tl.loadAsync(BILDER + M.ang_tex) : new THREE.CanvasTexture(c); mt.wrapS = mt.wrapT = THREE.RepeatWrapping; mt.repeat.set(4000 / (M.ang_tex ? 16 : 24), 4000 / (M.ang_tex ? 16 : 24));   /* akvarellängen: 16 × 16 m per ruta */ mt.colorSpace = THREE.SRGBColorSpace; mt.anisotropy = r.capabilities.getMaxAnisotropy();
     mark.geometry.dispose(); mark.geometry = new THREE.PlaneGeometry(4000, 4000); mark.material.map = mt; mark.material.needsUpdate = true;
     scen.fog = new THREE.Fog(ANG[0], 22, 95); scen.background = new THREE.Color(ANG[0]); }
 }
