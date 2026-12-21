@@ -1,14 +1,6 @@
 {
- "at": 1797811700,
+ "at": 1797811708,
  "jobb": [
-  {
-   "text": "avsnitt/103-vad-gor-djuren-i-boken/storyboard/bygg.mjs",
-   "vad": "render",
-   "koad": 1797808066,
-   "start": 1797808066,
-   "slut": 1797808091,
-   "kod": 0
-  },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/storyboard/bygg.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "render.mjs",
    "vad": "render",
    "koad": 1797811698,
-   "start": 1797811698
+   "start": 1797811698,
+   "slut": 1797811708,
+   "kod": 0
   }
  ]
 }
