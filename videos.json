@@ -19014,5 +19014,13 @@
   "file": "produktion/kritans-resa/stopp/film/vagen-in-och-stopp-1.mp4",
   "status": "granska",
   "name": "104 Vägen in + Stopp 1 giraffen"
+ },
+ "104-stopp-1-2": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-stopp-1-2-1222-0035.mp4",
+  "duration": 82.7,
+  "rendered": "2026-12-22 00:35 (Nytt: stopp 2 med lejonet. Manen och ögonen syns i det höga Flow-gräset, lejonet kliver fram, gäspar, nallen gäspar också, lejonet lägger sig.)",
+  "file": "produktion/kritans-resa/stopp/film/vagen-in-och-stopp-1-2.mp4",
+  "status": "granska",
+  "name": "104 Bussen till savannen: vägen in, stopp 1 giraffen och stopp 2 lejonet"
  }
 }
