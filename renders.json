@@ -1,5 +1,5 @@
 {
- "at": 1797880708,
+ "at": 1797880714,
  "jobb": [
   {
    "text": "produktion/da2/trollslanda",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/da2/.krit-stills",
    "vad": "kort bit",
-   "koad": 1797880683
+   "koad": 1797880683,
+   "start": 1797880714
   }
  ]
 }
