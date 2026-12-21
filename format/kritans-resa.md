@@ -45,7 +45,7 @@ En figur åker buss till ett nytt land eller en ny natur och tittar ut genom fö
 | Frankrike | lavendelfält, solros, häst, baguette i fönstret på ett bageri, det höga järntornet (bara formen) |
 | Isen | isbjörn, säl, pingvin på isflak (eller sydpolen separat), val som sprutar |
 
-Regler: inga djurnamn, bara vad de är. Djur från sidan som ABC-djuren (vanliga djur, inte tvåbenta figurer). Högst 3 figurer gäller **figurer** (resenären + de som vinkar); djuren i fönstret är klistermärken.
+Djuren görs som dockor i profil med receptet [`djurdocka-profil.md`](djurdocka-profil.md) (Sanna 21/12). Regler: inga djurnamn, bara vad de är. Djur från sidan som ABC-djuren (vanliga djur, inte tvåbenta figurer). Högst 3 figurer gäller **figurer** (resenären + de som vinkar); djuren i fönstret är klistermärken.
 
 ## Ljud och röst
 

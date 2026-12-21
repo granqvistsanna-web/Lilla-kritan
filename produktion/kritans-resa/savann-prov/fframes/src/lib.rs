@@ -21,11 +21,13 @@ const FPS: usize = 30;
 // tiderna (s)
 const T_A: f64 = 9.0;
 const T_B: f64 = 21.0;
-const SLUT: f64 = 29.0;
+const SLUT: f64 = 47.5;
 const BROMS: [f64; 2] = [11.0, 13.0];   // bussen saktar in, står still vid 13
 const POP: f64 = 15.5;                  // giraffens klistermärke, efter 2,5 s gissningspaus
 const GAS: [f64; 2] = [19.5, 21.0];     // bussen kör igen
 const PX_PER: f64 = 300.;               // mellanlagrets fart i px/s (fönstrets mått)
+/// lejonet, andra djurmötet (21/12): samma stopp som giraffens (bromsa, gissa, poppa, kör, titta efter), LEJON_D s senare
+const LEJON_D: f64 = 18.5;
 
 // fönstret i bild A: öppningen i fönstrets egna mått (FW × FH), marken på MARK
 const FW: f64 = 1640.;
@@ -39,9 +41,17 @@ const BG_Y: f64 = -40.;
 const BG_FART: f64 = 0.15;
 /// akaciornas höjd i fönstrets px
 const AKACIA_H: f64 = 300.;
-/// träden i mellanlagret: fil, bredd/höjd, höjd i förhållande till AKACIA_H
-const TRAD: [(&str, f64, f64); 2] = [("akacia-1.png", 1844. / 1396., 1.0), ("akacia-2.png", 2068. / 1376., 0.95)];
-// baobab, rundträd, palm och småsaker (Flow 21/12) provade och avvisade: "new trees and assets look bad"
+/// träden och sakerna i mellanlagret i tur och ordning: fil, bredd/höjd, höjd i förhållande till AKACIA_H, slumpad höjd ±
+/// (Flow scene-37–40 21/12, gjorda med akacian som mall, klippta utan vit kant; Sanna 21/12: "some heigh diffrences to trees")
+// de första baobab-, rundträds-, palm- och småsaksbilderna (Flow 21/12) avvisades: "new trees and assets look bad"
+const TRAD: [(&str, f64, f64, f64); 6] = [("akacia-1.png", 1844. / 1396., 0.8, 0.2), ("buske.png", 1286. / 507., 0.38, 0.1),
+    ("akacia-smal.png", 458. / 665., 1.65, 0.15), ("baobab.png", 916. / 650., 0.75, 0.1), ("sten.png", 1259. / 661., 0.28, 0.1),
+    ("akacia-2.png", 2068. / 1376., 1.35, 0.2)];
+/// lejondockan (assets/rekvisita/lejon-fyra, lejon-rigg.json): delarna i en 1024-ruta; mitten och fötterna i riggens px
+const LEJON_O: [f64; 2] = [459., 962.];
+/// riggens px → fönstrets px (lejonet ca 470 px högt, giraffen 640)
+const LEJON_S: f64 = 0.8;
+const LEJON_HUVUD: [f64; 2] = [271., 704.];
 /// Flow-giraffens höjd i fönstrets px
 const GIRAFF_H: f64 = 640.;
 /// giraffens fötter i fönstrets px: strax ovanför rutans nedre kant i bild
@@ -80,8 +90,12 @@ fn popp(t: f64, t0: f64) -> f64 { let u = t - t0; if u < 0. { 0. } else { 1. - (
 /// en heltalshash, för slumpen som måste vara samma i varje bildruta
 fn h(i: i64) -> f64 { let x = ((i as f64 + 1.3) * 12.9898).sin() * 43758.5453; x - x.floor() }
 
+/// vilket djurmöte (0 giraffen, 1 lejonet) och tiden i giraffens tidslinje (lejonets möte är en kopia LEJON_D s senare)
+fn episod(t: f64) -> (usize, f64) { if t < T_B + 8. { (0, t) } else { (1, t - LEJON_D) } }
+
 /// bussens fart 0–1
 fn fart(t: f64) -> f64 {
+    let t = episod(t).1;
     if t < BROMS[0] { 1. } else if t < BROMS[1] { 1. - mjuk((t - BROMS[0]) / (BROMS[1] - BROMS[0])) }
     else if t < GAS[0] { 0. } else { mjuk((t - GAS[0]) / (GAS[1] - GAS[0])) }
 }
@@ -332,6 +346,8 @@ pub struct Prov {
     vag: Vec<f64>,
     /// giraffens plats i lagret (fönstrets px) så att den står mitt i fönstret när bussen stannar
     giraff_x: f64,
+    /// lejonets mitt i lagret, mitt i fönstret (lite till höger, katten sitter nere till vänster) vid andra stoppet
+    lejon_x: f64,
     karta: (Vec<kr::Drag>, [f64; 4]),
     karta_bana: kr::Bana,
     /// huvudets och höftens plats i den sittande grundposen (kamerorna står still när huvudet rör sig)
@@ -348,8 +364,9 @@ impl Prov {
         let mut vag = vec![0.; n];
         for i in 1..n { vag[i] = vag[i - 1] + fart(i as f64 / 120.) / 120.; }
         let stopp = vag[(BROMS[1] * 120.) as usize];
+        let lejon_x = FW / 2. + 150. + vag[((BROMS[1] + LEJON_D) * 120.) as usize] * PX_PER;
         let vila_pos = { let mut sc = farg.clone(); katt.sitt(&mut sc); (sc.world_position(katt.ben["Head"]), sc.world_position(katt.ben["Hips"])) };
-        Prov { mat: std::env::var("KATT_MAT").unwrap_or_else(|_| MAT.into()), farg, mask, katt, vila_pos, renderer: kritan::bild::renderer(), vag, giraff_x: FW / 2. + stopp * PX_PER,
+        Prov { mat: std::env::var("KATT_MAT").unwrap_or_else(|_| MAT.into()), farg, mask, katt, vila_pos, renderer: kritan::bild::renderer(), vag, giraff_x: FW / 2. + stopp * PX_PER, lejon_x,
             karta: kr::mat(&[VAG.to_string()]), karta_bana: kr::Bana::ny(VAG) }
     }
     fn s(&self, t: f64) -> f64 { let i = (t * 120.).clamp(0., (self.vag.len() - 2) as f64); let a = i.floor() as usize; self.vag[a] + (self.vag[a + 1] - self.vag[a]) * (i - a as f64) }
@@ -360,6 +377,8 @@ impl Prov {
         sc[k.root].position = Vec3::ZERO;
         sc[k.root].rotation = Quat::IDENTITY;
         k.vid_rutan(sc);
+        // händelserna i tiden te (giraffens tidslinje), svängningarna i t så att inget hoppar när lejonets möte börjar
+        let (ep, te) = episod(t);
         let gung = (TAU * 1.7 * t).sin() * fart(t);
         k.vrid(sc, "Spine", Vec3::Z, 1.2 * gung);
         // tröghet (Sanna 21/12: "polish animation of cat"): kroppen tippar fram när bussen bromsar och bak när den gasar,
@@ -375,44 +394,48 @@ impl Prov {
         // armarna och tassarna (Sanna 21/12: "polish hands and arms animations so they look more natural"):
         // tassarna vilar på rutans kant och följer guppen med eftersläp (överarm → underarm → tass),
         // tar spjärn när bussen bromsar, och klappar två gånger på kanten när giraffen poppar upp
-        let klapp = |i: usize| { let t0 = POP + 0.15 + 0.12 * i as f64; bump(t, t0, 0.32) + 0.8 * bump(t, t0 + 0.38, 0.3) };
+        let klapp = |i: usize| { let t0 = POP + 0.15 + 0.12 * i as f64; bump(te, t0, 0.32) + 0.8 * bump(te, t0 + 0.38, 0.3) };
         for (i, sd) in ["Left", "Right"].iter().enumerate() {
             let (arm, kna) = (k.arm[i] as f64, k.kna[i] as f64);
             let fas = 0.05 * i as f64; // armarna inte exakt i takt
             k.vrid(sc, &format!("{sd}Arm"), Vec3::Z, arm * (1.6 * gupp(t - 0.05 - fas) + 1.2 * (TAU * t / 3.4 - 0.3).sin()));
             k.vrid(sc, &format!("{sd}Arm"), Vec3::X, kna * (5. * lut(t - 0.1) - 14. * klapp(i)));
             k.vrid(sc, &format!("{sd}ForeArm"), Vec3::X, -kna * (2.5 * gupp(t - 0.11 - fas) + 3. * lut(t - 0.18) - 10. * klapp(i)));
-            k.vrid(sc, &format!("{sd}Hand"), Vec3::X, kna * (4. * gupp(t - 0.17 - fas) + 12. * klapp(i - 0).max(0.) * (1. - (t - POP).abs().min(1.))));
+            k.vrid(sc, &format!("{sd}Hand"), Vec3::X, kna * (4. * gupp(t - 0.17 - fas) + 12. * klapp(i - 0).max(0.) * (1. - (te - POP).abs().min(1.))));
         }
         // blinket stängs snabbt (0,06 s) och öppnas mjukare (0,1 s)
-        let blink = [10.4, 14.2, 17.6, 22.9, 26.8].iter().map(|&b| { let u = t - b; if u < 0. || u > 0.2 { 0. } else if u < 0.06 { mjuk(u / 0.06) } else if u < 0.1 { 1. } else { 1. - mjuk((u - 0.1) / 0.1) } }).fold(0., f64::max);
+        let blink = [10.4, 14.2, 17.6, 22.9, 26.8].iter().map(|&b| { let u = te - b; if u < 0. || u > 0.2 { 0. } else if u < 0.06 { mjuk(u / 0.06) } else if u < 0.1 { 1. } else { 1. - mjuk((u - 0.1) / 0.1) } }).fold(0., f64::max);
         let mut min = Min { glad: 0., blink, forv: 0., blick: [0., 0.], titt: 0. };
         // öronen följer huvudet med eftersläp (gupp och inbromsning)
         let oronslap = 5. * gupp(t - 0.16) + 10. * lut(t - 0.3);
         // öronen ryck ibland
-        for (i, t0) in [(0, 10.9), (1, 12.1), (0, 25.9)] { let u = t - t0; if (0. ..0.35).contains(&u) { k.oron(sc, i, 0., -14. * (PI * u / 0.35).sin(), 0.); } }
+        for (i, t0) in [(0, 10.9), (1, 12.1), (0, 25.9)] { let u = te - t0; if (0. ..0.35).contains(&u) { k.oron(sc, i, 0., -14. * (PI * u / 0.35).sin(), 0.); } }
         if !bild_b {
             // del 1: tittar framåt och ut, huvudet följer det som glider förbi; vid stoppet spetsas öronen, vid poppet ett nick
-            let folj = (1. - fonster(t, BROMS[1] - 0.6, GAS[0], 0.5)) * 7. * (TAU * t / 3.1).sin();
-            let spets = fonster(t, BROMS[1] - 0.3, GAS[0] + 0.5, 0.5);
+            // vid lejonets möte tonas följandet in (annars hoppar huvudet när mötet börjar)
+            let in_ = if ep == 1 { mjuk((t - T_B - 8.) / 1.5) } else { 1. };
+            let folj = in_ * (1. - fonster(te, BROMS[1] - 0.6, GAS[0], 0.5)) * 7. * (TAU * t / 3.1).sin();
+            let spets = fonster(te, BROMS[1] - 0.3, GAS[0] + 0.5, 0.5);
             // nicket vid poppet: liten förberedelse uppåt (0,15 s) före nicken ner
-            let nick = -8. * bump(t, POP + 0.1, 0.6) + 2.5 * bump(t, POP - 0.1, 0.25);
-            k.huvud(sc, -8. - 6. * spets + nick + slap, SIDA + folj - 12. * spets, 5. * bump(t, POP + 0.6, 1.6));
-            min.forv = fonster(t, BROMS[1] - 0.2, POP, 0.3);
-            min.glad = fonster(t, POP + 0.1, GAS[0] - 0.5, 0.25);
-            for i in 0..2 { k.oron(sc, i, -16. * spets + oronslap, 0., folj * 1.4 + 10. * bump(t, POP + 0.1, 0.5) * if i == 0 { 1. } else { -1. }); }
+            let nick = -8. * bump(te, POP + 0.1, 0.6) + 2.5 * bump(te, POP - 0.1, 0.25);
+            k.huvud(sc, -8. - 6. * spets + nick + slap, SIDA + folj - 12. * spets, 5. * bump(te, POP + 0.6, 1.6));
+            min.forv = fonster(te, BROMS[1] - 0.2, POP, 0.3);
+            min.glad = fonster(te, POP + 0.1, GAS[0] - 0.5, 0.25);
+            for i in 0..2 { k.oron(sc, i, -16. * spets + oronslap, 0., folj * 1.4 + 10. * bump(te, POP + 0.1, 0.5) * if i == 0 { 1. } else { -1. }); }
             k.svans(sc, 0., 7., TAU * t / 2.4);
         } else {
             // del 2: bussen kör, giraffen glider bakåt; katten vänder huvudet efter den (mot tittaren), vinkar hej då, blir glad
             // huvudvridningen: liten förberedelse åt andra hållet, sedan efter giraffen; tillbaka med mjuk översväng
-            let bak = mjuk((t - 21.3) / 2.2) * (1. - mjuk((t - 25.6) / 1.0));
-            let forb = 5. * bump(t, 20.9, 0.55) - 6. * bump(t, 26.45, 0.75);
-            k.huvud(sc, -8. + 4. * bump(t, 25.4, 0.8) + slap, SIDA - 48. * bak + forb, 4. * fonster(t, 25.2, 28.4, 0.4) * (TAU * t / 1.6).sin());
+            let bak = mjuk((te - 21.3) / 2.2) * (1. - mjuk((te - 25.6) / 1.0));
+            let forb = 5. * bump(te, 20.9, 0.55) - 6. * bump(te, 26.45, 0.75);
+            k.huvud(sc, -8. + 4. * bump(te, 25.4, 0.8) + slap, SIDA - 48. * bak + forb, 4. * fonster(te, 25.2, 28.4, 0.4) * (TAU * t / 1.6).sin());
             // vinken: armen upp med lätt översväng, ner mjukt
-            let vk = popp(t, 22.0).max(0.) * (1. - mjuk((t - 24.0) / 0.55));
-            k.vinka(sc, 1, vk, t - 22.0);
-            for i in 0..2 { k.oron(sc, i, -14. - 8. * fonster(t, 25.2, 28.6, 0.3) + oronslap, 0., -8. * bump(t, 21.6, 1.4) * if i == 0 { 1. } else { -1. }); }
-            let glad = fonster(t, 25.0, 28.8, 0.25);
+            let vk = popp(te, 22.0).max(0.) * (1. - mjuk((te - 24.0) / 0.55));
+            k.vinka(sc, 1, vk, te - 22.0);
+            // öronen bakåt medan djuret glider bort, sedan fram igen inför nästa möte
+            let bakat = -14. * (1. - mjuk((te - 27.4) / 1.4));
+            for i in 0..2 { k.oron(sc, i, bakat - 8. * fonster(te, 25.2, 28.6, 0.3) + oronslap, 0., -8. * bump(te, 21.6, 1.4) * if i == 0 { 1. } else { -1. }); }
+            let glad = fonster(te, 25.0, 28.8, 0.25);
             min.glad = glad;
             k.svans(sc, 12. * glad, 7. + 9. * glad, TAU * t / if glad > 0.5 { 0.9 } else { 2.4 });
         }
@@ -488,15 +511,24 @@ impl Prov {
     /// på giraffens huvud från stoppet tills den glidit förbi, sedan på tittaren när katten vinkar och blir glad
     fn blick(&self, t: f64, b: bool) -> ([f64; 2], f64) {
         let sc = RUTA[2] / FW;
-        let gx = self.giraff_x - self.s(t) * PX_PER;
-        let gw = GIRAFF_H * 933. / 1439.;
-        let giraff = [RUTA[0] + (gx - 0.33 * gw) * sc, RUTA[1] + (GIRAFF_Y - 0.88 * GIRAFF_H) * sc];
+        let (ep, te) = episod(t);
+        // djurets huvud i fönstrets px: giraffens, eller lejonets mellan ögonen
+        let djur = if ep == 0 {
+            let (gx, gw) = (self.giraff_x - self.s(t) * PX_PER, GIRAFF_H * 933. / 1439.);
+            [gx - 0.33 * gw, GIRAFF_Y - 0.88 * GIRAFF_H]
+        } else {
+            [self.lejon_x - self.s(t) * PX_PER + (222. - LEJON_O[0]) * LEJON_S, GIRAFF_Y + (568. - LEJON_O[1]) * LEJON_S]
+        };
+        let giraff = [RUTA[0] + djur[0] * sc, RUTA[1] + djur[1] * sc];
         let fram = [1750. + 140. * (TAU * t / 3.1).sin(), 430. + 40. * (TAU * t / 4.3).sin()];
         let blanda = |a: [f64; 2], b: [f64; 2], k: f64| [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+        // efter giraffen tittar katten på tittaren; vid lejonets möte går blicken mjukt ut genom rutan igen
+        let ut_igen = if ep == 1 { mjuk((t - T_B - 8.) / 0.5) } else { 1. };
+        let t = te;
         if !b {
-            // giraffen syns i rutan strax före stoppet: blicken hittar den lite före huvudet vänds (ögon leder)
+            // djuret syns i rutan strax före stoppet: blicken hittar det lite före huvudet vänds (ögon leder)
             let k = mjuk((t - (BROMS[1] - 1.0)) / 0.35);
-            (blanda(fram, giraff, k), 1.)
+            (blanda(fram, giraff, k), ut_igen)
         } else {
             let mot_tittaren = mjuk((t - 25.3) / 0.3);
             (giraff, 1. - mot_tittaren)
@@ -594,11 +626,11 @@ impl Prov {
         let i0 = ((s - 400.) / 560.).floor() as i64;
         for i in i0..i0 + 5 {
             let x = i as f64 * 560. + 140. * h(i);
-            if (x - self.giraff_x).abs() < 330. { continue; }
+            if (x - self.giraff_x).abs() < 330. || (x - self.lejon_x).abs() < 560. { continue; }
             let sx = x - s; if sx < -300. || sx > FW + 300. { continue; }
-            // Flow-akacior (Nano Banana 2.1, 21/12) om vartannat, utan vit kant (Sanna 21/12)
-            let (fil, bw, hk) = TRAD[i.rem_euclid(TRAD.len() as i64) as usize];
-            let hh = AKACIA_H * hk * (0.85 + 0.3 * h(i + 3));
+            // Flow-träd och saker (Nano Banana 2.1, 21/12) i tur och ordning, utan vit kant (Sanna 21/12)
+            let (fil, bw, hk, sl) = TRAD[i.rem_euclid(TRAD.len() as i64) as usize];
+            let hh = AKACIA_H * hk * (1. + sl * (2. * h(i + 3) - 1.));
             let y = MARK + 8. + 18. * h(i + 7);
             mitt.push(akacia(ctx, fil, bw, sx, y, hh));
         }
@@ -621,13 +653,69 @@ impl Prov {
             ctx.get_image("giraff.png").map(|im| fframes::svgr!(<g transform={tr}><image href={im.href()} x={-w / 2.} y={-h} width={w} height={h} /></g>))
         } else { None };
         let glimten = if gx > -300. && gx < FW + 300. { kr::glimt(t, POP, [gx - 40., GIRAFF_Y - 0.8 * GIRAFF_H * GIRAFF_SKALA], 300., 6, 44.) } else { Svgr::empty() };
+        // lejonet
+        let lx = self.lejon_x - s;
+        let (lejonet, lglimt) = if lx > -500. && lx < FW + 500. {
+            (self.lejon(t, lx, ctx), kr::glimt(t, POP + LEJON_D, [lx - 80., GIRAFF_Y - 430.], 320., 6, 44.))
+        } else { (Svgr::empty(), Svgr::empty()) };
         fframes::svgr!(<g>
             // Flow-savannen (Nano Banana 2.1, 21/12) glider långsamt, varannan spegelvänd så att skarven inte syns
             {bakgrund}
             <circle cx="1320" cy="140" r="64" fill="#FFE07A" />
-            <g filter="url(#boil)">{mitt}{Svgr::from(giraffen)}{nara}</g>
+            <g filter="url(#boil)">{mitt}{Svgr::from(giraffen)}{lejonet}{nara}</g>
             {glimten}
+            {lglimt}
         </g>)
+    }
+
+    /// lejondockan som riggtestet (verktyg/djur_rund_riggtest.py, rekvisita/lejon-fyra.md): lagren bakifrån och fram, varje del
+    /// skuggar det som ligger bakom (mjuk skugga, bara inom lejonets kontur), ansiktet i kod. Lugna rörelser: andas, svansen
+    /// svänger, öronen rör sig, blinkar; ögonen och huvudet följer bussen (katten nere till vänster), glad och nick när det poppar
+    fn lejon<'a>(&self, t: f64, x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let te = t - LEJON_D;
+        let dx = ((300. - x) / 700.).clamp(-1., 1.); // < 0: katten till vänster om lejonet
+        let andas = 0.012 * (TAU * t / 2.6).sin();
+        let svans = 6. * (TAU * t / 2.4).sin();
+        let huvud = 4. * dx + 1.5 * (TAU * t / 5.3).sin() - 5. * bump(te, POP + 0.1, 0.6);
+        let ora = [4. * (2.1 * t).sin() - 10. * bump(te, POP, 0.5), -4. * (2.1 * t + 1.).sin() + 10. * bump(te, POP, 0.5)];
+        let bl = 1. - [14.3, 17.9, 23.6].iter().map(|&b| fonster(te, b, b + 0.22, 0.08)).fold(0., f64::max);
+        let glad = fonster(te, POP + 0.1, GAS[0] + 1.0, 0.3);
+        let sk = 1. + 0.08 * bump(te, POP, 0.45);
+        let hv = format!("rotate({huvud:.2} {} {})", LEJON_HUVUD[0], LEJON_HUVUD[1]);
+        let lager: [(&str, String); 9] = [
+            ("svans", format!("rotate({:.2} 694 632)", -svans)), ("ben-1", String::new()), ("ben-3", String::new()),
+            ("ben-2", String::new()), ("ben-4", String::new()), ("body", String::new()), ("huvud", hv.clone()),
+            ("ora-1", format!("{hv} rotate({:.2} 128 479)", -ora[0])), ("ora-2", format!("{hv} rotate({:.2} 321 479)", -ora[1])),
+        ];
+        let bild = |del: &str, tr: &str, filter: &str| ctx.get_image(&format!("lejon-{del}.png"))
+            .map(|im| fframes::svgr!(<image href={im.href()} transform={tr.to_string()} width="1024" height="1024" filter={filter.to_string()} />));
+        let mask: Vec<Svgr<'a>> = lager.iter().filter_map(|(d, tr)| bild(d, tr, "")).collect();
+        let mut delar: Vec<Svgr<'a>> = vec![];
+        for (i, (d, tr)) in lager.iter().enumerate() {
+            if i > 0 { if let Some(s) = bild(d, tr, "url(#lskugga)") { delar.push(fframes::svgr!(<g mask="url(#lejonmask)">{s}</g>)); } }
+            if let Some(b) = bild(d, tr, "") { delar.push(b); }
+            if *d == "huvud" { delar.push(self.lejon_ansikte(dx, bl, glad, hv.clone())); }
+        }
+        let tr = format!("translate({x:.1} {GIRAFF_Y}) scale({:.4} {:.4}) translate({} {})", LEJON_S * sk, LEJON_S * sk * (1. + andas), -LEJON_O[0], -LEJON_O[1]);
+        fframes::svgr!(<g transform={tr}>
+            <mask id="lejonmask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1124" height="1124"><g filter="url(#vitt)">{mask}</g></mask>
+            {delar}
+        </g>)
+    }
+
+    /// lejonets ansikte (riggtestets ansikte()): kinder, ögon med glans som följer bussen, mun som ler mer när det är glatt
+    fn lejon_ansikte<'a>(&self, dx: f64, bl: f64, glad: f64, hv: String) -> Svgr<'a> {
+        let bx = 7. * dx;
+        let kinder: Vec<Svgr<'a>> = [[136., 619., 21.], [309., 619., 21.]].iter().map(|&[x, y, r]| fframes::svgr!(
+            <ellipse cx={x + 0.4 * bx} cy={y} rx={r * 0.8} ry={r * 0.62} fill="#EE8C95" opacity="0.67" filter="url(#lkind)" />)).collect();
+        let ogon: Vec<Svgr<'a>> = [[182., 568., 13.], [263., 568., 13.]].iter().map(|&[x, y, r]| {
+            let (x, y, ry) = (x + bx, y + 2. * dx.abs(), (r * 1.12 * bl).max(1.5));
+            let glans = if bl > 0.5 { fframes::svgr!(<ellipse cx={x - 0.35 * r} cy={y - 0.4 * r} rx={0.32 * r} ry={0.32 * r} fill="#FFFFFF" opacity="0.84" />) } else { Svgr::empty() };
+            fframes::svgr!(<g><ellipse cx={x} cy={y} rx={r} ry={ry} fill="#2B2523" />{glans}</g>)
+        }).collect();
+        let (mx, my, w, le) = (221. + 0.4 * bx, 661., 35., 6. + 8. * glad);
+        let mun = format!("M{:.1} {:.1} Q{mx:.1} {:.1} {:.1} {:.1}", mx - w / 2., my - 3., my + 2. * le, mx + w / 2., my - 3.);
+        fframes::svgr!(<g transform={hv}>{kinder}{ogon}<path d={mun} stroke="#5A2E14" stroke-width="5" stroke-linecap="round" fill="none" /></g>)
     }
 
     fn defs<'a>(&self, t: f64) -> Svgr<'a> {
@@ -695,6 +783,13 @@ impl Prov {
                 <feMerge><feMergeNode in="k" /><feMergeNode in="SourceGraphic" /></feMerge>
             </filter>
             <filter id="kind" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="4" /></filter>
+            // lejondockan (riggtestet): kindernas oskärpa, skuggan [oskärpa 7, dx 3, dy 6, styrka 0,35] och vit mask av delarna
+            <filter id="lkind" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="6" /></filter>
+            <filter id="lskugga" x="-0.05" y="-0.05" width="1.1" height="1.1" color-interpolation-filters="sRGB">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="7" /><feOffset dx="3" dy="6" result="b" />
+                <feFlood flood-color="#46280F" flood-opacity="0.35" /><feComposite in2="b" operator="in" />
+            </filter>
+            <filter id="vitt" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" /></filter>
             <linearGradient id="himmel" x1="0" y1="0" x2="0" y2={MARK}  gradientUnits="userSpaceOnUse">
                 <stop offset="0" stop-color="#5DB7E4" /><stop offset="0.75" stop-color="#A9DDF2" /><stop offset="1" stop-color="#F6E6B8" />
             </linearGradient>
@@ -802,11 +897,15 @@ impl Video for Prov {
             AudioTrack::new("leksakstut-2.m4a", Second(4.3)..Eof).volume(0.5),
             AudioTrack::new("pop-2.m4a", Second(POP as f32)..Eof).volume(0.7),
             AudioTrack::new("glimt-1.m4a", Second(POP as f32 + 0.05)..Eof).volume(0.5),
+            // lejonets möte
+            AudioTrack::new("buss-broms.m4a", Second((12.3 + LEJON_D) as f32)..Eof).volume(0.7),
+            AudioTrack::new("pop-2.m4a", Second((POP + LEJON_D) as f32)..Eof).volume(0.7),
+            AudioTrack::new("glimt-1.m4a", Second((POP + LEJON_D) as f32 + 0.05)..Eof).volume(0.5),
         ])
     }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.seconds() as f64;
-        let bild = if t < T_A { self.karta(t, ctx) } else { self.bild(t, t >= T_B, ctx) };
+        let bild = if t < T_A { self.karta(t, ctx) } else { self.bild(t, episod(t).1 >= T_B, ctx) };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
             {self.defs(t)}
             <rect width="1920" height="1080" fill={PAPPER} />
