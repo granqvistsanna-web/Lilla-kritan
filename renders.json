@@ -1,14 +1,6 @@
 {
- "at": 1797817201,
+ "at": 1797817259,
  "jobb": [
-  {
-   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
-   "vad": "render",
-   "koad": 1797808283,
-   "start": 1797808283,
-   "slut": 1797808351,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797817198,
-   "start": 1797817198
+   "start": 1797817198,
+   "slut": 1797817259,
+   "kod": 0
   }
  ]
 }
