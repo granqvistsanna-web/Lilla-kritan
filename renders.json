@@ -1,14 +1,6 @@
 {
- "at": 1797880765,
+ "at": 1797880768,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/savann-prov/fframes",
-   "vad": "render",
-   "koad": 1797880473,
-   "start": 1797880473,
-   "slut": 1797880484,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
    "koad": 1797880764,
-   "start": 1797880764
+   "start": 1797880764,
+   "slut": 1797880767,
+   "kod": 1
   }
  ]
 }
