@@ -18990,5 +18990,13 @@
   "file": "produktion/kritans-resa/utsidan/film/intro-och-vagen-in.mp4",
   "name": "104 Kritans resa: vägen in (utsidan)",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-vagen-in-1221-2301.mp4"
+ },
+ "104-savannmatta": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-savannmatta-1221-2306.mp4",
+  "duration": 86.9,
+  "rendered": "2026-12-21 23:06 (ElevenLabs, vind i torrt gräs, fåglar långt bort, insekter)",
+  "file": "../../../../private/tmp/claude-501/s/716920750795/scratchpad/savannmatta-1.mp4",
+  "status": "granska",
+  "name": "Savannens platsmatta (bara ljudet, 81 s loop)"
  }
 }
