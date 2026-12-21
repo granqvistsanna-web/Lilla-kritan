@@ -1,14 +1,6 @@
 {
- "at": 1797851325,
+ "at": 1797851345,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797817198,
-   "start": 1797817198,
-   "slut": 1797817259,
-   "kod": 0
-  },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-5/manus5.mjs",
    "vad": "render",
    "koad": 1797851323,
-   "start": 1797851323
+   "start": 1797851323,
+   "slut": 1797851344,
+   "kod": 0
   }
  ]
 }
