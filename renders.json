@@ -1,5 +1,5 @@
 {
- "at": 1797890964,
+ "at": 1797890966,
  "jobb": [
   {
    "text": "produktion/kritans-resa/utsidan",
@@ -126,6 +126,12 @@
    "vad": "kort bit",
    "koad": 1797890938,
    "start": 1797890939
+  },
+  {
+   "text": "produktion/kritans-resa/utsidan/film/intro-ny-buss.mp4",
+   "vad": "render",
+   "koad": 1797890964,
+   "start": 1797890964
   }
  ]
 }
