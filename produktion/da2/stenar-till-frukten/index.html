@@ -676,6 +676,7 @@ if (FLOW) {
   // palmen: klasens underkant i bilden på klasens plats (över nosen på sten 3), skalan ur höjden från stammens fot till klasens underkant
   const KL_Y = FRUKT.min.y - (N0.y - NA.y), P = M.palm, mPerPx = KL_Y / (P.fot[1] - P.klase[1]); window.KL = new THREE.Vector3(NA.x, KL_Y, Z3 + NA.z);
   window.PALM_KORT = await kort(P.utan_klase ?? P.fil, P.w, P.h, P.klase[0] / P.w, P.klase[1] / P.h, P.w * mPerPx, KL.clone(), 1);
+  window.PALM_FOT_V = new THREE.Vector2((P.fot[0] - P.klase[0]) * mPerPx, -(P.fot[1] - P.klase[1]) * mPerPx);   // från klasen (kortets ankare) till stammens fot: palmen gungar kring foten (klipp 5)
   // klasen som eget kort (flow/klase.py, Sanna 20/12): hel före bettet, utan två druvor efter; lika bred som palmens klase, underkanten på samma plats
   if (M.klase && P.utan_klase) { const K = M.klase, bredM = K.w * mPerPx * P.klase_bred / K.bred;
     window.KLASE_KORT = await kort(K.hel, K.w, K.h, K.ank[0] / K.w, K.ank[1] / K.h, bredM, KL.clone(), 1.6);
@@ -760,12 +761,15 @@ const vandKort = () => { const bak = new THREE.Vector3(); kam.getWorldDirection(
   if (window.FAGLAR) { const t = window.FAGLAR_T ?? 0; for (const f of FAGLAR) { const x = f.x0 + f.fart * t; f.m.position.set(((x + 90) % 180 + 180) % 180 - 90, f.y + 0.6 * Math.sin(0.4 * t + f.fas), 0.1);
     f.m.scale.y = 0.55 + 0.45 * Math.cos(2 * Math.PI * 0.9 * t + f.fas); } }   // vingslag: v:et plattas till och fälls upp, 0,9 slag/s
   if (window.FOND) { FOND.position.copy(kam.position).addScaledVector(bak, 150); FOND.position.y = kam.position.y; FOND.lookAt(kam.position.x, kam.position.y, kam.position.z); }
-  if (window.KLASE_KORT) { KLASE_KORT.quaternion.copy(kam.quaternion); if (window.PALM_GUNG || window.KLASE_GUNG) KLASE_KORT.rotateZ((window.PALM_GUNG || 0) + 3 * (window.KLASE_GUNG || 0));   /* stammen står still när hon puttar (Sanna 21/12), bara klasen gungar */ KLASE_KORT.material.map = KLASE_TEX[window.KLASE_AT ? 1 : 0]; KLASE_KORT.material.color.setScalar(1 + 0.28 * (window.KLASE_GLANS || 0)); }   /* glansen: klasen lyser upp mjukt */
-  KORT.forEach((k, i) => { k.quaternion.copy(kam.quaternion); if (!i && window.PALM_GUNG) k.rotateZ(PALM_GUNG); if (i) { k.position.x = bak.x * DJUP * 0.45; k.position.z = Z[i - 1] + FOTZ + bak.z * DJUP * 0.45 + (k.userData.fram ?? 0); } });
+  // palmen gungar kring stammens fot, inte kring klasen (klipp 5, Sanna 21/12: "polish vibration of tree": förut slog foten fram och tillbaka 6 gånger/s)
+  const gu = window.PALM_GUNG || 0, fv = window.PALM_FOT_V, fot = fv && gu ? new THREE.Vector3(-(fv.x * Math.cos(gu) - fv.y * Math.sin(gu) - fv.x), -(fv.x * Math.sin(gu) + fv.y * Math.cos(gu) - fv.y), 0).applyQuaternion(kam.quaternion) : null;
+  if (window.KLASE_KORT) { KLASE_KORT.userData.p0 ??= KLASE_KORT.position.clone(); KLASE_KORT.position.copy(KLASE_KORT.userData.p0); if (fot) KLASE_KORT.position.add(fot);
+    KLASE_KORT.quaternion.copy(kam.quaternion); if (window.PALM_GUNG || window.KLASE_GUNG) KLASE_KORT.rotateZ((window.PALM_GUNG || 0) + 3 * (window.KLASE_GUNG || 0));   /* stammen står still när hon puttar (Sanna 21/12), bara klasen gungar */ KLASE_KORT.material.map = KLASE_TEX[window.KLASE_AT ? 1 : 0]; KLASE_KORT.material.color.setScalar(1 + 0.28 * (window.KLASE_GLANS || 0)); }   /* glansen: klasen lyser upp mjukt */
+  KORT.forEach((k, i) => { k.quaternion.copy(kam.quaternion); if (!i) { k.userData.p0 ??= k.position.clone(); k.position.copy(k.userData.p0); if (gu) { k.rotateZ(gu); if (fot) k.position.add(fot); } } if (i) { k.position.x = bak.x * DJUP * 0.45; k.position.z = Z[i - 1] + FOTZ + bak.z * DJUP * 0.45 + (k.userData.fram ?? 0); } });
   if (!window.KORT_SKUGGOR) return;
   const hoger = new THREE.Vector3(1, 0, 0).applyQuaternion(kam.quaternion); hoger.y = 0; hoger.normalize();
   KORT_SKUGGOR.forEach((m, i) => { if (i < 3) { m.position.set(0, 0.002, Z[i] + FOTZ); m.scale.set(1.15 * 1.3, DJUP * 1.1, 1); }
-    else { const f = KORT[0].position.clone().addScaledVector(hoger, window.PALM_FOT_M); m.position.set(f.x, 0.002, f.z); m.scale.set(1.6, 1.0, 1); } }); };
+    else { const f = (KORT[0].userData.p0 ?? KORT[0].position).clone().addScaledVector(hoger, window.PALM_FOT_M); m.position.set(f.x, 0.002, f.z); m.scale.set(1.6, 1.0, 1); } }); };
 
 // mätningen: nosens höjd på varje nivå mot klasens underkant, och avståndet mellan den tredje stenen och stammen
 const stenB = new THREE.Box3().setFromObject(STENAR[2]), fot = stamFot();
@@ -857,6 +861,7 @@ if (LANG && AKV) { const g = (await new GLTFLoader().loadAsync('../../sculta/da1
 // would fly" och "should show up a bit later": som en riktig trollslända pilar den rakt och snabbt (0,38 s) mellan svävpunkter (0,32 s, darrar lite),
 // med kroppen vågrät. Ut ur bladen 3,4, sex punkter runt kronan (framför och bakom bladen), ner och svävar framför Rosie 8,4–10,4, bort upp åt vänster 10,4–11,4.
 const PRASSEL = [[3.6, 0.7], [4.8, 1.0]];   // prasslet i kronan i skaka (sekunder in, utslag i grader), innan trollsländan kikar fram
+const PUFF = [1.45, 2.1];   // pannan mot stammen i skaka (sekunder in), efter en paus och laddningen (klipp 5)
 const bez = (p0, p1, p2, u) => p0.clone().multiplyScalar((1 - u) ** 2).add(p1.clone().multiplyScalar(2 * u * (1 - u))).add(p2.clone().multiplyScalar(u * u));
 let TB = null;
 function trollBana() { if (TB) return TB; const S = SEG('skaka'), up = new THREE.Vector3(0, 1, 0), rgt = new THREE.Vector3(0.45, 0, 1).normalize(), kd = new THREE.Vector3(-1, 0, 0.45).normalize();
@@ -1527,13 +1532,17 @@ function hoppFilmPose(t) {
   if (typ === 'skaka') {   // två puffar på stammen med sidan, palmen gungar och löv dalar; trollsländan kommer, svävar framför henne, flyger bort; ledsen
     // Sanna 21/12 (prov 5, 0:31 "more anticipation of something rustle"): hon backar och laddar före den första puffen (0–0,75 s); efter puffarna
     // prasslar det i kronan två gånger av sig själv (PRASSEL) och hon tittar nyfiket upp, innan trollsländan kikar fram (5,8 s, se trollBana)
-    const sk = t - a, puff = [0.9, 1.8].reduce((s, p) => s + (sk > p - 0.25 && sk < p + 0.35 ? Math.sin(Math.PI * (sk - p + 0.25) / 0.6) : 0), 0);
-    const ladd = sk < 0.85 ? Math.sin(Math.PI * Math.min(1, sk / 0.85)) ** 2 : 0;
+    // klipp 5 (Sanna 21/12: "pause and then start bounce with head"): hon står still en stund efter närbilden (0–0,7 s), laddar (0,7–1,3 s) och studsar
+    // pannan mot stammen två gånger (PUFF): snabbt in, studsar tillbaka med en liten efterstuds
+    const sk = t - a, puff = PUFF.reduce((s, p) => { const x = sk - p; return s + (x > -0.22 && x < 0 ? ((x + 0.22) / 0.22) ** 2 : x >= 0 && x < 0.8 ? Math.exp(-7 * x) * Math.cos(11 * x) : 0); }, 0);
+    const ladd = sk > 0.7 && sk < 1.3 ? Math.sin(Math.PI * (sk - 0.7) / 0.6) ** 2 : 0;
     const c0 = 1 - mjukk(sk / 0.7);   // hoppars slut (ledsen, huvudet ner, svansen ner, andas) släpps mjukt, förut på en bildruta
     vila(); DEL(10 * c0 + 14 * puff - 9 * ladd, 38 - vandKam, 0); vrid('chest', (5 * puff - 4 * ladd) * RG, 0, 0); UT.ledsen = c0; stallPa(Z_PALM, 0); hel.position.x = X_PALM; hel.position.z += 0.05 * puff - 0.05 * ladd;   // laddar, puttar på stammen med pannan
     ['tail_01', 'tail3', 'tail4', 'tail_04'].forEach((n, i) => vrid(n, (6 * c0 - 6 * ladd) * RG, c0 * 6 * RG * Math.sin(2 * Math.PI * t / 2.3 - 0.6 * i), 0));
-    window.KLASE_GUNG = [1.05, 1.95].reduce((s, p) => s + (sk > p ? 0.05 * Math.sin(9 * (sk - p)) * Math.exp(-1.6 * (sk - p)) : 0), 0);
-    window.PALM_GUNG = PRASSEL.reduce((s, [p, A]) => s + (sk > p && sk < p + 1.2 ? A * RG * Math.sin(2 * Math.PI * 6 * (sk - p)) * Math.exp(-3 * (sk - p)) : 0), 0);
+    // gungen mjukt in och ut (klipp 5): klasen svänger efter varje studs, kronan gungar lite (foten står still), prasslet ett mjukt gung 3 gånger/s i stället för darr 6 gånger/s
+    const gung = (x, A, f, d) => x > 0 && x < 2 ? A * Math.sin(2 * Math.PI * f * x) * Math.min(1, x / 0.12) * Math.exp(-d * x) * (1 - mjukk((x - 1.4) / 0.6)) : 0;
+    window.KLASE_GUNG = PUFF.reduce((s, p) => s + gung(sk - p, 0.035, 1.5, 2.0), 0);
+    window.PALM_GUNG = PUFF.reduce((s, p) => s + gung(sk - p, 0.35 * RG, 2.2, 2.5), 0) + PRASSEL.reduce((s, [p, A]) => s + gung(sk - p, A * RG, 3, 2.4), 0);
     const tr = trollPos(t), w = mjukk((sk - 3.7) / 0.4) * (1 - mjukk((sk - 17.8) / 0.5));
     if (w > 0) { sikta(tr ? tr.clone() : trollBana().Ck.clone(), 0.55 * w); UT.forv = w * (1 - mjukk((sk - 8.6) / 0.4));   // prasslet: tittar upp i kronan, sedan följer hon trollsländan
       UT.glad = w * mjukk((sk - 8.6) / 0.4) * (sk > 14.4 && sk < 15.2 ? 1 : 0.45); }   // öppna ögon medan hon följer den, fniss när den svävar vid nosen
@@ -1782,7 +1791,7 @@ function ritaStenar(t) {
     // inga gnistor (Sanna 21/12: "remove sparkles")
   });
   const SK = SEG('skaka');
-  if (SK && window.KL) for (const [p, n] of [[1.05, 4], [1.95, 5], [PRASSEL[0][0] + 0.1, 1], [PRASSEL[1][0] + 0.1, 2]]) for (let j = 0; j < n; j++) {   // löv dalar efter varje puff, mjukt i sicksack
+  if (SK && window.KL) for (const [p, n] of [[PUFF[0] + 0.15, 4], [PUFF[1] + 0.15, 5], [PRASSEL[0][0] + 0.1, 1], [PRASSEL[1][0] + 0.1, 2]]) for (let j = 0; j < n; j++) {   // löv dalar efter varje puff, mjukt i sicksack
     const u = (t - SK[0] - p - 0.08 * j) / 2.6; if (u <= 0 || u >= 1) continue; const fro = Math.sin(37 * (j + 1) * (p + 1)), fro2 = Math.cos(23 * (j + 3) * (p + 2));
     const w = KL.clone().add(new THREE.Vector3(-0.3 + 0.4 * fro2, 0.7 - 2.2 * u + 0.25 * fro, 0.5 * fro + 0.25 * Math.sin(6 * u + j)));
     const [lx, ly] = tillBild(w), vin = 40 * Math.sin(5 * u + j) + 60 * fro;
@@ -1862,8 +1871,8 @@ if (HEL_FILM) {
     HOPP1.forEach((Lt, i) => { ef(Lt - 0.62, `hopp-mjuk/hopp-mjuk-${i + 2}`, 0.6); ef(Lt, `landa-mjuk/landa-mjuk-${i + 1}`, 0.6); });
     const hp = H('hoppar'), st = hp[0] + HJ[1][0] + HJ[1][1] + HJ_D;   // st: efter andra hoppet, hon reser sig på bakbenen
     ef(st + 0.1, 'dinon-undrar/dinon-undrar-2', 0.7); ef(st + 1.2, 'landa-mjuk/landa-mjuk-3', 0.5); ef(st + 1.55, 'dinon-pust/dinon-pust-2', 0.9); malin(st + 2.4, 'n03-nej');   // manus 4b: pust, sedan "Nej! Frukten sitter jättehögt upp …"
-    const sk = H('skaka'); ef(sk[0] + 0.95, 'prassel-lov/prassel-lov-1', 0.9); ef(sk[0] + 1.85, 'prassel-lov/prassel-lov-1', 0.7); malin(sk[0] + 2.6, 'm04-skakar');
-    PRASSEL.forEach(([p], i) => ef(sk[0] + p, 'prassel-lov/prassel-lov-1', [0.4, 0.55][i])); ef(sk[0] + 4.1, 'dinon-undrar/dinon-undrar-1', 0.7);   // det prasslar av sig självt, hon undrar
+    const sk = H('skaka'); ef(sk[0] + PUFF[0] + 0.05, 'prassel-lov/prassel-lov-1', 0.9); ef(sk[0] + PUFF[1] + 0.05, 'prassel-lov/prassel-lov-1', 0.7); malin(sk[0] + 2.3, 'm04b-puttar');   // klipp 5 v2 (Sanna 21/12: "a bit too much repition"): "Haha, oj! Puttar du med huvudet?" 0,5 s efter n03 och andra puffen, i stället för "Rosa dinosaurien skakar palmen."
+    PRASSEL.forEach(([p], i) => ef(sk[0] + p, 'prassel-lov/prassel-lov-1', [0.4, 0.55][i])); ef(sk[0] + 5.3, 'dinon-undrar/dinon-undrar-1', 0.7);   // det prasslar av sig självt, hon undrar (efter Malins replik och andra prasslet, före trollsländan)
     // trollsländan: surret medan den syns, Rosie ser den först (oj), Malin när den har synts en stund (Sanna 21/12: "malin says after its seen")
     L.push({ t: sk[0] + 5.8, fil: EF + 'trollslanda-surr/trollslanda-surr-1.m4a', vol: 0.35, langd: 12.8, loop: true, fadeIn: 0.6, fade: 1.2 });
     ef(sk[0] + 6.5, 'dinon-oj/dinon-oj-1', 0.8); malin(sk[0] + 7.6, 'm05-trollslanda'); ef(sk[0] + 14.5, 'dinon-fniss/dinon-fniss-1', 0.7);
