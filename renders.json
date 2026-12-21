@@ -1,14 +1,6 @@
 {
- "at": 1797896033,
+ "at": 1797896057,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797894604,
-   "start": 1797894604,
-   "slut": 1797894626,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/utsidan/film/intro-och-vagen-in.mp4",
    "vad": "render",
    "koad": 1797896031,
-   "start": 1797896031
+   "start": 1797896031,
+   "slut": 1797896056,
+   "kod": 0
   }
  ]
 }
