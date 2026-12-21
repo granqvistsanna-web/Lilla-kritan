@@ -19256,6 +19256,13 @@
       "duration": 2.4,
       "rendered": "2026-12-21 20:05 (urklipp ur förhandsvisningen kritig-prov.mp4 (prov 5), demo)",
       "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp/13-vid-nosen.mp4"
+     },
+     {
+      "v": 2,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-13-vid-nosen-v2-1221-2053.mp4",
+      "duration": 2.4,
+      "rendered": "2026-12-21 20:53 (v1: prov 6 utan horisontdinor, fåglar och gnistor)",
+      "file": "produktion/da2/stenar-till-frukten/klipp/13-vid-nosen-v1.mp4"
      }
     ],
     "namn": "13-vid-nosen",
