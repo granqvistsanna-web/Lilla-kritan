@@ -1,5 +1,5 @@
 {
- "at": 1797893192,
+ "at": 1797893194,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
    "vad": "render",
-   "koad": 1797893192
+   "koad": 1797893192,
+   "start": 1797893192
   }
  ]
 }
