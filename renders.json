@@ -1,5 +1,5 @@
 {
- "at": 1797887187,
+ "at": 1797887188,
  "jobb": [
   {
    "text": "fagel_liten.py",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797887186
+   "koad": 1797887186,
+   "start": 1797887186
   }
  ]
 }
