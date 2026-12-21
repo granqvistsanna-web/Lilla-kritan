@@ -1,14 +1,6 @@
 {
- "at": 1797851279,
+ "at": 1797851299,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "förhandsvisning",
-   "koad": 1797811759,
-   "start": 1797811759,
-   "slut": 1797811861,
-   "kod": 0
-  },
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/101-var-ar-mamma/utkast-5/manus5.mjs",
    "vad": "render",
    "koad": 1797851277,
-   "start": 1797851277
+   "start": 1797851277,
+   "slut": 1797851299,
+   "kod": 0
   }
  ]
 }
