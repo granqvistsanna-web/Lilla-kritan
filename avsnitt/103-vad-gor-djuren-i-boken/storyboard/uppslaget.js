@@ -56,7 +56,7 @@ export async function byggLekplatsen(SC) {
   const GULA = await lad(RQ + 'blomgrupper/cut/lag-gul.png'), TUVA = await lad(RQ + 'grastuvor/cut/tuva-bred.png');
   for (const [m, h, x, z] of [[GULA, 0.1, -1.02, 0.52], [TUVA, 0.06, -0.42, 0.62], [TUVA, 0.06, 0.66, 0.6], [GULA, 0.09, 1.0, 0.5]]) LEK.push(K(m, h, x, z));   // Sanna 17/12 (1:24): en blomgrupp blir vita blommor och en grästuva
   // trädet som ger skugga (Sanna 17/12 kväll "need to add something that creates shade"): ett stort träd på gräset bakom platsen där de vilar
-  LEK.push(trad(TV2, 0.78, SKUGGTRAD[0], SKUGGTRAD[1]));
+  LEK.push(trad(TV2, 0.78, SKUGGTRAD[0], SKUGGTRAD[1]));   // gard-10: döljs i fframes (video.rs TRADET, Sanna 21/12), ligger kvar här så att korten behåller sina nummer
   const GX = 0.9, GZ = -0.22;   // Sanna 17/12 (0:12) "set gunga flat on the ground": gungstallning-plan.png har alla fyra benen på samma marklinje (varianter.py)
   // gungställningen v2 (Flow 17/12, tagning 2, vald av Sanna): två gungor, röd och blå, i en bild
   LEK.push(K(GUNGA, 0.4, GX, GZ));

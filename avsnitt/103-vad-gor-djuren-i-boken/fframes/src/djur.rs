@@ -46,6 +46,8 @@ pub const SLUT: [f64; 3] = [-0.37, 0.14, 0.0];
 pub const STEGE_X: f64 = 0.06;
 /// åket: 1,3 s från toppen till slutet
 pub const AK: f64 = 1.3;
+/// kaninen hoppar in i sandlådan (rad 31) på 1,5 s och börjar gräva sedan
+pub const INN_SAND: f64 = 1.5;
 
 /// korten i en rad → djuren (kort.html: fig(namn, dx, …))
 pub fn ur_rad(st: &serde_json::Value, id: &str) -> Vec<Fig> {
@@ -63,7 +65,8 @@ pub fn ur_rad(st: &serde_json::Value, id: &str) -> Vec<Fig> {
             "k-hopp" => ut.push(pa(Kanin, Hopp(y), KANIN_X, 0.24)),
             "k-land" => ut.push(pa(Kanin, Land, KANIN_X, 0.24)),
             "k-springer" | "k-springer-nara" => ut.push(f(Kanin, Springa, 0.)),
-            "k-grav" | "k-grav-sand" => ut.push(f(Kanin, Grav, 0.)),
+            // mitt i sanden, inte vid framkanten (Sanna 21/12 "place bunny more in sandbox")
+            "k-grav" | "k-grav-sand" => { let mut g = f(Kanin, Grav, 0.); g.z = 0.09; g.fran[1] = 0.09; ut.push(g); }
             "c-vinkar" => ut.push(pa(Kyc, Vinka, KYC[0], KYC[1])),
             // kaninen hoppar från sin plats bort till kycklingen och vinkar
             "c-vinkar-k" => { ut.push(pa(Kyc, Vinka, KYC[0], KYC[1])); ut.push(pa(Kanin, VinkaIn, KYC[0] - 0.22, 0.24)); }
@@ -85,7 +88,8 @@ pub fn ur_rad(st: &serde_json::Value, id: &str) -> Vec<Fig> {
             "alla-glad" if id == "43" => {}
             "alla-glad" | "alla-hej" => {
                 let a = if n == "alla-hej" { Hej } else if id == "54b" { Jubel } else { Glad };
-                ut.push(f(Kanin, a, -0.25)); ut.push(f(Lamm, a, 0.)); ut.push(f(Kyc, a, 0.23));
+                // 0,05 till vänster om storyboarden och kycklingen lite närmare, så att den inte skymmer radion (Sanna 21/12)
+                ut.push(f(Kanin, a, -0.31)); ut.push(f(Lamm, a, -0.07)); ut.push(f(Kyc, a, 0.13));
             }
             _ => {}
         }
@@ -223,7 +227,8 @@ pub fn lage(r: &Rigg, fig: &Fig, rad: &Rad, t: f64, td: &Tid) -> Lage {
             pos[0] = mix(x0, x1, tl / rad.d); pos[2] = z;
             let s = if x1 < x0 { -1. } else { 1. };
             let (k, _) = hopp(t, 0.36); pos[1] = 0.012 * k;
-            h.posen(if s < 0. { "vanster" } else { "hoger" }, 1.); h.steg(t * 1.9, 1.4, s); h.p.luta += 8. * s; h.min("jatteglad", 1.); h.titt(10. * s, 0., 1.);
+            // mindre sving och benen lite uppdragna, så att rötterna inte sticker ut under magen (Sanna 21/12 "roots peek out on run")
+            h.posen(if s < 0. { "vanster" } else { "hoger" }, 1.); h.steg(t * 1.9, 0.95, s); h.p.ben_y = h.p.ben_y.map(|b| b - 6.); h.p.luta += 8. * s; h.min("jatteglad", 1.); h.titt(10. * s, 0., 1.);
             h.p.armar = [40. + 30. * (2. * PI * t / 0.42).sin(), 40. - 30. * (2. * PI * t / 0.42).sin()];
             h.p.oron = h.p.oron.map(|o| o + 18.);
             damm = s;
@@ -278,11 +283,36 @@ pub fn lage(r: &Rigg, fig: &Fig, rad: &Rad, t: f64, td: &Tid) -> Lage {
             h.p.luta += 3. * (2. * PI * 0.8 * t).sin();   // vickar i toppen
         }
         Grav => {
-            let u = (tl / 1.0).rem_euclid(1.);
-            let skopa = (PI * u).sin();
-            h.posen("huka", 1.); h.p.rikt = 0.5; h.min("glad", 1.); h.min("jatteglad", bump(0.35, 0.75, u, 0.1)); h.titt(8., 14., 1.);
-            h.p.armar[1] += mix(-10., 55., skopa); h.p.strack -= 0.02 * skopa; h.p.luta += 4. * skopa;
-            spade = Some(u);
+            // 31: kommer från dansen (fran), så den hoppar in från höger (utanför bild vid x −0,2), framför traktorn och bollen
+            // (z 0,32) bort till vänster om bollen och tar ett högt hopp över sandlådans framkant ner i sanden (Sanna 21/12)
+            let inn = (fig.fran[0] - fig.x).hypot(fig.fran[1] - fig.z) > 0.1;
+            let t0 = if inn { INN_SAND } else { 0. };
+            let u = ((tl - t0) / 1.0).rem_euclid(1.);
+            let skopa = if tl < t0 { 0. } else { (PI * u).sin() };
+            if tl < t0 {
+                const START: [f64; 2] = [-0.05, 0.32];
+                const AV: f64 = -0.8;
+                if tl < 1.0 {
+                    let k = tl / 1.0;
+                    let (hk, _) = hopp(tl, 0.3);
+                    pos = [mix(START[0], AV, k), 0.045 * hk, START[1]];
+                    h.posen("vanster", 1.); h.p.oron = h.p.oron.map(|o| o - 14. * hk);
+                    h.p.ben_y = h.p.ben_y.map(|b| b - 22. * hk);
+                } else {
+                    // lågt hopp med toppen sent, över framkanten (0,086 hög vid z 0,16), så att den stannar i bild
+                    let k = mjuk((tl - 1.0) / 0.5);
+                    let hk = (PI * k.powf(1.6)).sin();
+                    pos = [mix(AV, fig.x, k), mix(0., fig.y, k) + 0.09 * hk, mix(START[1], fig.z, k)];
+                    h.posen("vanster", 1. - k); h.posen("hurra", hk);
+                    h.p.oron = h.p.oron.map(|o| o - 22. * hk); h.p.ben_y = h.p.ben_y.map(|b| b - 28. * hk);
+                }
+                h.min("jatteglad", 1.); h.titt(-8., 0., 1.);
+                spade = Some(0.);
+            } else {
+                h.posen("huka", mjuk((tl - t0) / 0.3)); h.p.rikt = 0.5; h.min("glad", 1.); h.min("jatteglad", bump(0.35, 0.75, u, 0.1)); h.titt(8., 14., 1.);
+                h.p.armar[1] += mix(-10., 55., skopa); h.p.strack -= 0.02 * skopa; h.p.luta += 4. * skopa;
+                spade = Some(u);
+            }
         }
         Gommer => {
             // 35: går in bakom rutschkanan och hukar, öronen sticker upp; 37: svansen vickar

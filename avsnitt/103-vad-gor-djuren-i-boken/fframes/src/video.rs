@@ -29,7 +29,10 @@ const TON: &str = "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0";
 const FOTK: f64 = 0.65;
 /// alla djur lika höga (Sanna 21/12 "make all animals same size")
 const FH: f64 = 0.22;
-const SKUGGTRAD: [f64; 2] = [0.2, -0.12];
+/// trädet vid rutschkanan (uppslaget.js SKUGGTRAD, kortet gard-10) är borttaget, med sin skugga (Sanna 21/12 "remove the tree by rutchana and the shade it brings")
+const TRADET: &str = "gard-10";
+/// djurens kort ligger några mm isär i djup, så att armar som överlappar inte flimrar (Sanna 21/12 "polish flicker overlap arms")
+fn djup(d: Djur) -> f64 { match d { Djur::Kanin => 0.012, Djur::Kyc => 0.006, Djur::Lamm => 0. } }
 /// radion: höjden på bilden (alfans ruta 20–658 av 678 px), bredd ur 804 × 678
 const RH: f64 = 0.09;
 
@@ -86,7 +89,6 @@ pub struct Boken {
     sol: Option<NodeId>,
     moln: Vec<(NodeId, f64, f64)>,
     molnskugga: Option<NodeId>,
-    tradskugga: NodeId,
     traktor: Option<(NodeId, Vec3)>,
     radio: NodeId, rskugga: NodeId,
     fig: Vec<Figuren>,
@@ -133,14 +135,18 @@ impl Boken {
         let traktor = hitta(&scen, "traktor-3d").map(|n| (n, scen[n].scale));
 
         let fall = Fallning::ny(oppna, stang, [0.35, 0.35], [0.85, 1.3], true);
-        let mut kort: Vec<(uppslag::Nod, Kort)> = u["kort"].as_array().unwrap().iter().zip(noder).map(|(k, (_, nod))| {
-            (nod, Kort { z: k["z"].as_f64().unwrap(), y: k["y"].as_f64().unwrap(), hog: k["hog"].as_f64().unwrap(), upp: None, ner: None })
+        let mut dolda = vec![];
+        let mut kort: Vec<(uppslag::Nod, Kort)> = u["kort"].as_array().unwrap().iter().zip(noder).filter_map(|(k, (namn, nod))| {
+            if namn == TRADET { dolda.push(nod); return None; }
+            Some((nod, Kort { z: k["z"].as_f64().unwrap(), y: k["y"].as_f64().unwrap(), hog: k["hog"].as_f64().unwrap(), upp: None, ner: None }))
         }).collect();
+        for nod in dolda {
+            let ids: Vec<NodeId> = std::iter::once(nod.id).chain(scen.descendants(nod.id)).chain(nod.flik).collect();
+            for id in ids { scen[id].visible = false; if let Some(m) = scen[id].mesh_mut() { m.cast_shadow = false; } }
+        }
         { let mut upp: Vec<&mut Kort> = kort.iter_mut().map(|k| &mut k.1).collect(); fall.upp(&mut upp); fall.ner(&mut upp); }
 
         let mt = mjuk_tex();
-        let tradskugga = plan_nod(&mut scen, 1.0, 0.5, 1.0, &mt);
-        scen[tradskugga].position = v3(SKUGGTRAD[0] + 0.02, SIDA + 0.003, 0.13);
         let rhel = RH * 678. / 638.;
         let radio = kortnod(&mut scen, rhel * 804. / 678., rhel, -rhel * 20. / 678., &bild_tex("radio.png"), "radion");
         let rskugga = plan_nod(&mut scen, 0.13, 0.04, 0.8, &mt);
@@ -191,19 +197,23 @@ impl Boken {
             let mut k = Kamera::ny(blur, |_, _| 0., true);
             let gx = |g: Option<V3>| g.map_or(0.38, |g| g[0]);
             k.lagg("hel", |_| ([0.0, 0.52, 2.15], [0.0, 0.34, -0.05], 33.));
-            k.lagg("mid", move |g| ([gx(g), 0.38, 1.12], [gx(g), 0.13, 0.2], 27.));
+            k.lagg("mid", move |g| ([gx(g), 0.4, 1.12], [gx(g), 0.15, 0.2], 27.));
             k.lagg("bred", move |g| ([gx(g), 0.5, 1.56], [gx(g), 0.17, 0.12], 30.));
             // högre och lite längre bort, så att huvudet inte klipps (Sanna 21/12 "move up camera", 0:28)
-            k.lagg("fig", move |g| ([gx(g), 0.38, 0.88], [gx(g), 0.19, 0.24], 25.));
+            k.lagg("fig", move |g| ([gx(g), 0.4, 0.88], [gx(g), 0.21, 0.24], 25.));
             k.lagg("fot", move |g| ([gx(g), 0.21, 0.64], [gx(g), 0.1, 0.24], 24.));
-            k.lagg("sand", |_| ([-0.66, 0.36, 0.98], [-0.7, 0.1, 0.13], 27.));
-            k.lagg("sandnara", |_| ([-0.7, 0.27, 0.76], [-0.72, 0.11, 0.13], 26.));
-            k.lagg("spade", |_| ([-0.7, 0.24, 0.61], [-0.7, 0.12, 0.13], 24.));
+            k.lagg("sand", |_| ([-0.66, 0.4, 0.98], [-0.7, 0.12, 0.1], 27.));
+            // rad 31: lite vidare och högre, så att kaninens hopp in i sandlådan syns hela vägen
+            k.lagg("sandbred", |_| ([-0.6, 0.44, 1.12], [-0.64, 0.14, 0.1], 28.));
+            // högre (Sanna 21/12 "raise camera and place bunny more in sandbox", 1:55)
+            k.lagg("sandnara", |_| ([-0.72, 0.4, 0.88], [-0.73, 0.19, 0.1], 26.));
+            k.lagg("spade", |_| ([-0.7, 0.36, 0.8], [-0.71, 0.2, 0.1], 25.));
             k.lagg("radio", |_| ([0.53, 0.32, 0.98], [0.53, 0.12, 0.2], 27.));
             k.lagg("bakom", |_| ([-0.08, 0.36, 0.95], [-0.08, 0.2, 0.0], 26.));
-            k.lagg("topp", |_| ([0.03, 0.4, 0.9], [0.03, 0.26, 0.09], 27.));
+            // högre, så att kycklingens huvud inte klipps i toppen (Sanna 21/12 "raise camera make sure animals are not clipped heads")
+            k.lagg("topp", |_| ([0.03, 0.46, 0.95], [0.03, 0.3, 0.09], 27.));
             k.lagg("stege", |_| ([0.0, 0.38, 1.1], [0.0, 0.2, 0.08], 28.));
-            k.lagg("toppnara", |_| ([0.03, 0.32, 0.62], [0.03, 0.27, 0.09], 25.));
+            k.lagg("toppnara", |_| ([0.03, 0.43, 0.82], [0.03, 0.35, 0.09], 26.));
             k.lagg("rutsch", |_| ([-0.12, 0.42, 1.45], [-0.12, 0.24, 0.08], 30.));
             // kameran ställer in sig på djuren i raden (deras x mitt i raden); byts djuret eller platsen glider den dit i stället för att klippa
             let g_vyer = ["mid", "bred", "fig", "fot"];
@@ -215,7 +225,7 @@ impl Boken {
                     "55" => { k.slutet(r.s, c, dj); }
                     _ => {
                         let st = &rj["st"];
-                        let vy = st["vy"].as_str().unwrap_or("mid");
+                        let vy = if r.id == "31" { "sandbred" } else { st["vy"].as_str().unwrap_or("mid") };
                         let mitt = r.s + r.d / 2.;
                         let xs: Vec<f64> = plan[i].iter().map(|pl| djur::lage(&fig.iter().find(|f| f.d == pl.d).unwrap().rigg, pl, r, mitt, &td).pos[0]).collect();
                         let gx = if xs.is_empty() { st["g"].as_f64().unwrap_or(0.38) } else { xs.iter().sum::<f64>() / xs.len() as f64 };
@@ -236,6 +246,29 @@ impl Boken {
             ((0..=n).map(|i| k.vid(i as f64 / FPS as f64)).collect::<Vec<_>>(), (0..=n).map(|i| k.aktiv(i as f64 / FPS as f64)).collect::<Vec<_>>(), k.iris)
         };
 
+        // rad 26–27: kameran följer kycklingen (Sanna 21/12 "camera follow chick"): lyfts med den när den klättrar upp och står
+        // på toppen (så att huvudet inte klipps), och glider med i x när den åker ner, mjukt efter
+        let mut kam = kam;
+        let rk = &fig.iter().find(|f| f.d == Djur::Kyc).unwrap().rigg;
+        let (mut xs, mut ys) = (0., 0.);
+        for i in 0..rader.rad.len() {
+            let r = &rader.rad[i];
+            if r.id != "26" && r.id != "27" { continue; }
+            let Some(pl) = plan[i].iter().find(|f| f.d == Djur::Kyc) else { continue };
+            let (f0, f1) = ((r.s * FPS as f64).ceil() as usize, (((r.s + r.d) * FPS as f64) as usize).min(kam.len() - 1));
+            let bas = kam[f0].mal[0];
+            if r.id == "26" { xs = 0.; }
+            for f in f0..=f1 {
+                let t = f as f64 / FPS as f64;
+                let p = djur::lage(rk, pl, r, t, &td).pos;
+                let wx = if r.id == "27" { mjuk((t - r.s - 3.6) / 0.5) } else { 0. };
+                xs += (mix(0., p[0] + 0.05 - bas, wx) - xs) * 0.14;
+                ys += (0.55 * p[1] - ys) * 0.1;
+                kam[f].pos[0] += xs; kam[f].mal[0] += xs;
+                kam[f].pos[1] += ys; kam[f].mal[1] += ys;
+            }
+        }
+
         // radions teckning: bildens px → världen (radiokortets yta), sedan → skärmen per bildruta
         let kritan = {
             let kams: Vec<Camera> = kam.iter().map(kamera_av).collect();
@@ -254,7 +287,7 @@ impl Boken {
             k
         };
         let namn = env!("CARGO_PKG_NAME").to_string();
-        Self { rader, plan, vila, td, ljud, namn, scen, renderer: bild::renderer(), fall, kort, kam, skarpa, iris, parmen, sol, moln, molnskugga, tradskugga, traktor,
+        Self { rader, plan, vila, td, ljud, namn, scen, renderer: bild::renderer(), fall, kort, kam, skarpa, iris, parmen, sol, moln, molnskugga, traktor,
             radio, rskugga, fig, kritan, upp: oppna + 1.5, stang, radio_klar: fyll[1] }
     }
 
@@ -275,7 +308,6 @@ impl Boken {
         if let Some(sol) = self.sol { s[sol].visible = true; }
         uppslag::moln(&mut s, &self.moln, t);
         if let Some(m) = self.molnskugga { s[m].position = v3(0.5 * (2. * PI * t / 70. + 0.6).sin(), SIDA + 0.0006, 0.05 + 0.25 * (2. * PI * t / 110.).sin()); }
-        s[self.tradskugga].visible = t > self.upp && t < self.stang + 0.4;
         // korten (djuren, radion, traktorn) reser sig när boken öppnas och fälls ner när den stängs
         let res = |t: f64| if t < self.upp + 0.35 { PI / 2. * (1. - mjuk((t - self.upp) / 0.35)) } else if t >= self.stang + 0.15 { PI / 2. * mjuk((t - self.stang - 0.15) / 0.3) } else { 0. };
         if let Some((n, sk)) = self.traktor {
@@ -301,7 +333,7 @@ impl Boken {
             let lage = if let Some(pl) = self.plan[i].iter().find(|f| f.d == fg.d) { Some((pl, djur::lage(&fg.rigg, pl, rad, t, &self.td))) }
                 else { self.vila[i].iter().find(|(f, _)| f.d == fg.d).map(|(f, j)| (f, djur::vila(&fg.rigg, f, &self.rader.rad[*j], t, &self.td, mot))) };
             let Some((pl, Lage { pos: p, f, p: pose, damm, spade })) = lage else { s[fid].visible = false; s[fg.skugga].visible = false; continue };
-            let w = [p[0], SIDA + 0.003 + p[1], p[2]];
+            let w = [p[0], SIDA + 0.003 + p[1], p[2] + djup(fg.d)];
             let rx = res(t);
             s[fid].visible = rx < 1.5; s[fid].position = v3(w[0], w[1], w[2]); s[fid].rotation = euler(rx as f32, 0., 0.);
             if fokus_fig.is_none() && self.plan[i].iter().any(|f| f.d == fg.d) { fokus_fig = Some(v3(w[0], w[1] + FH / 2., w[2])); }
@@ -324,7 +356,7 @@ impl Boken {
             };
             fg.kort.satt(&mut s, ctx, svg, TON, 1.);
             // kontaktskuggan: krymper när djuret är uppe (hopp, stegen, rutschkanans topp), ingen i sandlådan
-            let hgt = p[1]; let k = if pl.akt == Akt::Grav { 0. } else { 1. - 0.6 * k01((hgt - 0.002) / 0.13) };   // skuggan ligger kvar (svagare, mindre) i hoppet
+            let hgt = p[1]; let k = if pl.akt == Akt::Grav && p[2] < 0.2 { 0. } else { 1. - 0.6 * k01((hgt - 0.002) / 0.13) };   // skuggan ligger kvar (svagare, mindre) i hoppet
             s[fg.skugga].visible = rx < 0.3 && k > 0.02;
             // en hel, mjuk oval runt fötterna: större och djupare än förut, mest framför fötterna så att den inte blir en tunn skiva
             // under dem (Sanna 21/12 "shadow on ground is still clipped"); i hoppet krymper den lite och blir svagare
