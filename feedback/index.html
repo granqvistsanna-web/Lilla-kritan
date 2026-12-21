@@ -34,8 +34,9 @@ button { font: inherit; color: inherit; }
 .tab:active { transform: scale(var(--press-chip)); }
 .tabmenu summary { list-style: none; } .tabmenu summary::-webkit-details-marker { display: none; }
 .tabmenu .menu { position: fixed; z-index: 50; min-width: 200px; background: var(--thumb); border-radius: 16px; box-shadow: var(--shadow-1), 0 12px 32px rgba(0,0,0,.25); padding: var(--s-2); display: flex; flex-direction: column; }
-.tabmenu .menu button { border: 0; background: none; color: var(--ink); text-align: left; font: 500 14px var(--font-ui); padding: var(--s-4) var(--s-5); border-radius: 10px; cursor: pointer; display: flex; justify-content: space-between; gap: var(--s-5); }
-.tabmenu .menu button:hover, .tabmenu .menu button[aria-current="true"] { background: var(--wash); }
+.tabmenu .menu a { text-decoration: none; }
+.tabmenu .menu button, .tabmenu .menu a { border: 0; background: none; color: var(--ink); text-align: left; font: 500 14px var(--font-ui); padding: var(--s-4) var(--s-5); border-radius: 10px; cursor: pointer; display: flex; justify-content: space-between; gap: var(--s-5); }
+.tabmenu .menu a:hover, .tabmenu .menu button:hover, .tabmenu .menu button[aria-current="true"] { background: var(--wash); }
 .tab[aria-current="true"] { background: var(--thumb); color: var(--ink); box-shadow: var(--shadow-1); }
 .right { display: flex; gap: var(--s-6); align-items: center; justify-content: flex-end; }
 .updated { font-size: 12px; color: var(--ink-4); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -247,16 +248,16 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
       <button class="tab" type="button" data-tab="todo">Att göra <span class="cnt" id="nTodo"></span></button>
       <button class="tab" type="button" data-tab="publicera">Publicera <span class="cnt" id="nPub"></span></button>
       <button class="tab" type="button" data-tab="renderas">Renderas <span class="cnt" id="nRend"></span></button>
-      <details class="tabmenu" id="tabmenu"><summary class="tab" id="tabmenuBtn"><span id="tabmenuLbl">Projekt</span> <span class="cnt" id="nMenu"></span> ▾</summary>
+      <details class="tabmenu" id="tabmenu"><summary class="tab" id="tabmenuBtn"><span id="tabmenuLbl">Mer</span> <span class="cnt" id="nMenu"></span> ▾</summary>
         <div class="menu">
           <button type="button" data-tab="jul">Julkalendern <span class="cnt" id="nJul"></span></button>
           <button type="button" data-tab="engelska">Engelska <span class="cnt" id="nEng"></span></button>
           <button type="button" data-tab="tyska">Tyska <span class="cnt" id="nTy"></span></button>
+          <button type="button" data-tab="assets">Assets</button>
+          <a href="scen.html">Scenbyggare</a>
         </div>
       </details>
       <button class="tab" type="button" data-tab="alla">Alla videor</button>
-      <button class="tab" type="button" data-tab="assets">Assets</button>
-      <a class="tab" href="scen.html" style="text-decoration:none">Scenbyggare</a>
     </nav>
     <div class="right"><span class="updated" id="updated"></span></div>
   </div>
@@ -479,10 +480,10 @@ function render() {
   $("#nJul").textContent = julDone() + "/24";
   $("#nEng").textContent = engWaiting() + shortsWaiting(isEnShort) || "";
   $("#nTy").textContent = tyWaiting() || "";
-  const cur = isList ? view : from, inMenu = ["jul", "engelska", "tyska"].includes(cur);
+  const cur = isList ? view : from, inMenu = ["jul", "engelska", "tyska", "assets"].includes(cur);
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-current", String(b.dataset.tab === cur)));
   $("#tabmenuBtn").setAttribute("aria-current", String(inMenu));
-  $("#tabmenuLbl").textContent = cur === "jul" ? "Julkalendern" : cur === "engelska" ? "Engelska" : cur === "tyska" ? "Tyska" : "Projekt";
+  $("#tabmenuLbl").textContent = cur === "jul" ? "Julkalendern" : cur === "engelska" ? "Engelska" : cur === "tyska" ? "Tyska" : cur === "assets" ? "Assets" : "Mer";
   $("#nMenu").textContent = engWaiting() + shortsWaiting(isEnShort) + tyWaiting() || "";
   for (const v of [...LISTS, "video"]) $("#v-" + v).hidden = v !== (isList ? view : "video");
   updated();
