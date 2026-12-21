@@ -1,5 +1,5 @@
 {
- "at": 1797882224,
+ "at": 1797882250,
  "jobb": [
   {
    "text": "produktion/da2/.krit-stills",
@@ -15,14 +15,6 @@
    "koad": 1797881526,
    "start": 1797881828,
    "slut": 1797881844,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797881536,
-   "start": 1797881536,
-   "slut": 1797881722,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "djur_rund_riggtest.py",
    "vad": "render",
    "koad": 1797882011,
-   "start": 1797882026
+   "start": 1797882026,
+   "slut": 1797882250,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
