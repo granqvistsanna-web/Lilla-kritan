@@ -7,4 +7,5 @@ Ett kort klipp per session: rendera bara klippet, visa det i chatten, fixa tills
 | Intro och springer in | 0–7,2 s | `intro-springer-in-v1.mp4` | ✅ Godkänt av Sanna 2026-12-21 (scenkoden från 21:42) |
 | Frukten, grodperspektivet, Malin frågar | 7,2–15,0 s | `frukten-malin-fragar-v1.mp4` | ✅ Godkänt av Sanna 2026-12-21 (scenkoden från 21:42; "Når du så högt upp?" börjar 15,3 s i nästa klipp) |
 | Helbilden, "Når du så högt upp?", springer till palmen | 15,0–22,8 s | `helbild-till-palmen-v2.mp4` | ✅ Godkänt av Sanna 2026-12-21 (v2: huvudet sänks mjukt från frukten in i springet, 0,8 s) |
-| Hoppen under palmen | 22,8–? s | | Nästa |
+| Hoppen under palmen | 22,8–32,77 s | `hoppen-under-palmen-v3.mp4` | ✅ Godkänt av Sanna 2026-12-21 (scenkoden från 2a5b788e1; helbilden klipper till den närmare bilden vid 23,1 s, Sanna valde den framför helbild hela vägen; slutar före närbilden 32,77) |
+| Närbilden, "når inte ens", skakar palmen | 32,77–? s | | Nästa |
