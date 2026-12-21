@@ -19173,8 +19173,16 @@
     "besk": "Närbild: Rosie och trollsländan vid nosen"
    },
    {
-    "status": "pagar",
-    "tagningar": [],
+    "status": "granska",
+    "tagningar": [
+     {
+      "v": 1,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-14-flyger-bort-v1-1221-2005.mp4",
+      "duration": 5.6,
+      "rendered": "2026-12-21 20:05 (urklipp ur förhandsvisningen kritig-prov.mp4 (prov 5), demo)",
+      "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp/14-flyger-bort.mp4"
+     }
+    ],
     "namn": "14-flyger-bort",
     "fran": 47.4,
     "till": 53.0,
