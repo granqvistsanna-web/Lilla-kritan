@@ -1,5 +1,5 @@
 {
- "at": 1797886287,
+ "at": 1797886311,
  "jobb": [
   {
    "text": "produktion/da2/.akt1-stills",
@@ -120,6 +120,11 @@
    "start": 1797886282,
    "slut": 1797886286,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/utsidan",
+   "vad": "render",
+   "koad": 1797886311
   }
  ]
 }
