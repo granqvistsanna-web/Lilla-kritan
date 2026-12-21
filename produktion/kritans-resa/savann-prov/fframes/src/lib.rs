@@ -108,7 +108,7 @@ struct Katt {
     kinder: Vec<Punkt>,
 }
 
-const BEN: [&str; 19] = ["Hips", "Spine", "Spine2", "Neck", "Head", "LeftArm", "RightArm", "LeftForeArm", "RightForeArm", "LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg",
+const BEN: [&str; 23] = ["Hips", "Spine", "Spine2", "Neck", "Head", "LeftShoulder", "RightShoulder", "LeftArm", "RightArm", "LeftForeArm", "RightForeArm", "LeftHand", "RightHand", "LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg",
     "oraV", "oraH", "svans0", "svans1", "svans2", "svans3"];
 
 /// skalet: hörnen flyttas ut längs den svetsade normalen, jämnt (inget brus: ren linje)
@@ -239,8 +239,16 @@ impl Katt {
     /// vinka med armen i (0 vänster, 1 höger), k 0–1, u fasen
     fn vinka(&self, sc: &mut Scene, i: usize, k: f64, u: f64) {
         let s = ["Left", "Right"][i];
-        self.vrid(sc, &format!("{s}Arm"), Vec3::Z, -self.arm[i] as f64 * 105. * k);
-        self.vrid(sc, &format!("{s}ForeArm"), Vec3::Z, -self.arm[i] as f64 * (24. + 16. * (TAU * 1.6 * u).sin()) * k);
+        let a = self.arm[i] as f64;
+        let in_ = mjuk((u - 0.25) / 0.5); // svängen börjar när armen nästan är uppe
+        let sv = |d: f64| (TAU * 1.6 * (u - d)).sin() * in_;
+        self.vrid(sc, &format!("{s}Shoulder"), Vec3::Z, -a * 10. * k);
+        // armen högt och ut åt sidan så att tassen vinkar bredvid kinden, trampdynan mot oss (inte framför munnen)
+        self.vrid(sc, &format!("{s}Arm"), Vec3::Z, -a * (100. + 4. * sv(0.)) * k);
+        self.vrid(sc, &format!("{s}Arm"), Vec3::X, -self.kna[i] as f64 * 30. * k);
+        self.vrid(sc, &format!("{s}Arm"), Vec3::Z, -a * 75. * k);
+        self.vrid(sc, &format!("{s}ForeArm"), Vec3::Z, -a * (26. + 15. * sv(0.06)) * k);
+        self.vrid(sc, &format!("{s}Hand"), Vec3::Z, -a * 16. * sv(0.16) * k);
     }
     /// spökskelettet följer kroppen och skjuts bort från kameran (konturdjup, 101)
     fn konturdjup(&self, sc: &mut Scene, kam: Vec3) {
@@ -364,6 +372,18 @@ impl Prov {
         let gupp = |t: f64| ((TAU * 2.3 * t).sin().max(0.).powi(3) * 0.6 + 0.4 * (TAU * 3.7 * t + 1.).sin().max(0.).powi(4)) * fart(t);
         sc[k.root].position.y = -0.006 * gupp(t) as f32;
         let slap = 6. * lut(t - 0.2) + 2.2 * gupp(t - 0.09);
+        // armarna och tassarna (Sanna 21/12: "polish hands and arms animations so they look more natural"):
+        // tassarna vilar på rutans kant och följer guppen med eftersläp (överarm → underarm → tass),
+        // tar spjärn när bussen bromsar, och klappar två gånger på kanten när giraffen poppar upp
+        let klapp = |i: usize| { let t0 = POP + 0.15 + 0.12 * i as f64; bump(t, t0, 0.32) + 0.8 * bump(t, t0 + 0.38, 0.3) };
+        for (i, sd) in ["Left", "Right"].iter().enumerate() {
+            let (arm, kna) = (k.arm[i] as f64, k.kna[i] as f64);
+            let fas = 0.05 * i as f64; // armarna inte exakt i takt
+            k.vrid(sc, &format!("{sd}Arm"), Vec3::Z, arm * (1.6 * gupp(t - 0.05 - fas) + 1.2 * (TAU * t / 3.4 - 0.3).sin()));
+            k.vrid(sc, &format!("{sd}Arm"), Vec3::X, kna * (5. * lut(t - 0.1) - 14. * klapp(i)));
+            k.vrid(sc, &format!("{sd}ForeArm"), Vec3::X, -kna * (2.5 * gupp(t - 0.11 - fas) + 3. * lut(t - 0.18) - 10. * klapp(i)));
+            k.vrid(sc, &format!("{sd}Hand"), Vec3::X, kna * (4. * gupp(t - 0.17 - fas) + 12. * klapp(i - 0).max(0.) * (1. - (t - POP).abs().min(1.))));
+        }
         // blinket stängs snabbt (0,06 s) och öppnas mjukare (0,1 s)
         let blink = [10.4, 14.2, 17.6, 22.9, 26.8].iter().map(|&b| { let u = t - b; if u < 0. || u > 0.2 { 0. } else if u < 0.06 { mjuk(u / 0.06) } else if u < 0.1 { 1. } else { 1. - mjuk((u - 0.1) / 0.1) } }).fold(0., f64::max);
         let mut min = Min { glad: 0., blink, forv: 0., blick: [0., 0.], titt: 0. };
