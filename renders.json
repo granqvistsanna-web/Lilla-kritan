@@ -1,14 +1,6 @@
 {
- "at": 1797880073,
+ "at": 1797880084,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/savann-prov/fframes",
-   "vad": "render",
-   "koad": 1797879690,
-   "start": 1797879690,
-   "slut": 1797879715,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.krit-stills",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/trollslanda",
    "vad": "förhandsvisning",
    "koad": 1797880062,
-   "start": 1797880062
+   "start": 1797880062,
+   "slut": 1797880083,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
