@@ -382,9 +382,10 @@ function ansikte() {
   // tuggan (de tre druvorna ur klase-bit.png) i munnen tills hon stänger den; i akt 3 bär hon en hel klase (BAR_KLASE), den ritas i ritaBrak()
   if (window.BAR > 0 && window.BIT_IMG && !window.BAR_KLASE) {
     const mw = MC.clone().applyMatrix4(BEN.head.matrixWorld).lerp(nosen(), 0.3), p0 = proj(mw), p1 = proj(mw.clone().add(new THREE.Vector3(0, 1, 0).applyQuaternion(kam.quaternion)));
+    if (window.FRUKT_D) munDel(mw, BAR, -0.25, 'tre-1'); else {
     const sk = 0.5 * Math.abs(p0[1] - p1[1]) * KLASE_MPP * (0.8 + 0.2 * BAR), K = BIT;   // halva storleken: hela druvor är för stora för munnen
     ctx.save(); ctx.globalAlpha = Math.min(1, BAR * 3); ctx.translate(p0[0], p0[1]); ctx.rotate(-0.25);
-    ctx.drawImage(BIT_IMG, -K.bit_mitt[0] * sk, -K.bit_mitt[1] * sk, K.w * sk, K.h * sk); ctx.restore();
+    ctx.drawImage(BIT_IMG, -K.bit_mitt[0] * sk, -K.bit_mitt[1] * sk, K.w * sk, K.h * sk); ctx.restore(); }
   }
 }
 
@@ -663,7 +664,12 @@ if (FLOW) {
     window.DRUVA_M = 0.115 * P.klase_bred * mPerPx;   // en druvas radie i meter
     window.KLASE_MPP = mPerPx * P.klase_bred / K.bred; window.BIT = K;   // meter per bildpunkt i klasbilden; tuggan (klase-bit.png)
     if (K.bit) { window.BIT_IMG = new Image(); BIT_IMG.src = BILDER + K.bit; await BIT_IMG.decode(); }
-    window.KLASE_IMG = new Image(); KLASE_IMG.src = BILDER + K.hel; await KLASE_IMG.decode(); }   // hela klasen i munnen (akt 3: hon bär den, dragkampen)
+    window.KLASE_IMG = new Image(); KLASE_IMG.src = BILDER + K.hel; await KLASE_IMG.decode();
+    // fruktdelarna (kritig/frukt/, kritig/frukt.py, Sanna 21/12: "use the new fruit pieces … when the cluster breaks", "use fruit peices on eat too"):
+    // FRUKT_D[namn] = { img, b, h } i meter; arkets hela klase lika stor som klasen hon bär, lösa druvor och små klasar krympta till klasens druvstorlek
+    if (KRIT) { const FJ = await (await fetch('kritig/frukt/frukt.json')).json(), m = 0.55 * KLASE_MPP * K.w / FJ.klase.w;   /* 0,55 = KLASE_SK, som inte finns än här */ window.FRUKT_D = {};
+      for (const [n, v] of Object.entries(FJ)) { const img = new Image(); img.src = 'kritig/frukt/' + n + '.png'; await img.decode();
+        const k = n.startsWith('druva') ? 0.72 : n.startsWith('tre') ? 0.95 : 1;   /* lite större än i klasen, så de syns på avstånd */ FRUKT_D[n] = { img, b: v.w * m * k, h: v.h * m * k }; } } }   // hela klasen i munnen (akt 3: hon bär den, dragkampen)
   window.PALM_FOT_M = (P.fot[0] - P.klase[0]) * mPerPx;   // stammens fot till höger om klasen, i meter i bildplanet
   // stenarna: nederkanten mitt på stenens plats, lite bakom (bort från kameran), ovankanten på stegets höjd
   // alla tre lika breda (KORT_BRED), höjden sträcks till stegets höjd (bilderna är ungefär 1 : 2 : 3)
@@ -920,6 +926,9 @@ const BR = { grab: 1.4, drag: 1.5, snap: 4.9, vand: 6.5, sur: 7.4, troll: 11.7, 
 const gam3 = s => s >= AT3 ? s - D3 : s >= GE3 && s < FA3 ? 21.0 - 3.7 + (s - GE3) : Math.min(s, F3);   // akt-sekund → den gamla tidslinjens (före bråket)
 // druvorna som rullar ut när klasen går av: [x, z] där de stannar på marken (mot kameran, mellan dinorna)
 const DRUVOR3 = [[-0.5, -3.55], [-0.72, -3.95], [-0.32, -4.18], [-0.58, -3.78]];
+// med fruktdelarna (kritig): de fyra platserna får tre små klasar och en druva, och sju lösa druvor till sprids och rullar längre; stjälken faller ner mellan dem
+const DEL3 = ['tre-1', 'tre-2', 'tre-3', 'druva-2'], LOSA3 = [[-0.2, -3.45, 'druva-1'], [-0.9, -3.6, 'druva-5'], [-0.42, -3.3, 'druva-3'], [-0.85, -4.25, 'druva-7'],
+  [-0.12, -3.9, 'druva-6'], [-1.05, -3.85, 'druva-9'], [-0.62, -3.42, 'druva-8']];
 function akt3(a) {
   RAKNA = RAKNA_S.map(x => a + x + D3);
   const P = Math.PI, r = [[0, 7.0, 'a3in', null, null, 3], [7.0, 12.0, 'a3titta', null, null, 3], [12.0, 13.6, 'a3nyp', null, null, 3], [13.6, 14.8, 'a3vand', 0, -P, 3],
@@ -1133,7 +1142,8 @@ function ansikteLilla() {
   // druvorna i munnen (samma bild som Rosies tugga, lite mindre)
   if (BARL > 0 && window.BIT_IMG) {
     const mw = L.MC.clone().applyMatrix4(m).lerp(lillaNos(), 0.3), p0 = proj(mw), sk = 0.42 * pxPerM * KLASE_MPP * (0.7 + 0.3 * BARL), K = BIT;
-    ctx.save(); ctx.globalAlpha = Math.min(1, BARL * 3); ctx.translate(p0[0], p0[1]); ctx.rotate(0.25); ctx.drawImage(BIT_IMG, -K.bit_mitt[0] * sk, -K.bit_mitt[1] * sk, K.w * sk, K.h * sk); ctx.restore(); }
+    if (window.FRUKT_D) munDel(mw, BARL, 0.25, 'tre-2', 0.84); else
+    ctx.save(), ctx.globalAlpha = Math.min(1, BARL * 3), ctx.translate(p0[0], p0[1]), ctx.rotate(0.25), ctx.drawImage(BIT_IMG, -K.bit_mitt[0] * sk, -K.bit_mitt[1] * sk, K.w * sk, K.h * sk), ctx.restore(); }
 }
 // klasen i munnen och druvorna på marken (bråket i akt 3), ritas efter ansiktena
 const rosieMun = () => MC.clone().applyMatrix4(BEN.head.matrixWorld).lerp(nosen(), 0.3);
@@ -1141,10 +1151,16 @@ const lillaMun = () => LILLA.MC.clone().applyMatrix4(LILLA.B.neck1.matrixWorld).
 const KLASE_SK = 0.55, klaseLangd = () => window.KLASE_IMG ? KLASE_SK * KLASE_IMG.height * KLASE_MPP : 0.3;   // klasen lite mindre än palmens (den ska få plats i munnen)
 const pxPerM = p => Math.abs(proj(p.clone().add(new THREE.Vector3(0, 1, 0).applyQuaternion(kam.quaternion)))[1] - proj(p)[1]);
 // var en druva som rullat ut ligger (f = sekunder in i bråket): flyger ut ur mitten mellan munnarna, studsar, rullar en bit mot kameran
-function druva3(i, f) { const e = f - BR.snap; if (e < 0) return null; const [gx, gz] = DRUVOR3[i], S0 = A3.MOTE.clone().add(new THREE.Vector3(-0.1, -0.15, 0)), gy = 0.07, d = 0.06 * i;
+function druva3(i, f, lista = DRUVOR3, gy = 0.07) { const e = f - BR.snap; if (e < 0) return null; const [gx, gz] = lista[i], S0 = A3.MOTE.clone().add(new THREE.Vector3(-0.1, -0.15, 0)), d = 0.06 * i;
   const fl = Math.min(1, Math.max(0, (e - d) / 0.55)), p = new THREE.Vector3(S0.x + (gx - S0.x) * fl, S0.y + (gy - S0.y) * fl + 0.35 * 4 * fl * (1 - fl), S0.z + (gz - S0.z) * fl);
   const b = e - d - 0.55; if (b > 0 && b < 0.22) p.y += 0.06 * Math.sin(Math.PI * b / 0.22); const rull = mjukk(Math.min(1, Math.max(0, (b - 0.22) / 0.5)));
   p.x -= 0.09 * rull; return { p, rot: 1.3 * i + 4 * fl + 2.2 * rull }; }
+// en fruktdel med mitten i världspunkten p (vriden rot, skala k)
+function fruktDel(n, p, rot = 0, k = 1, alfa = 1) { const D = window.FRUKT_D?.[n]; if (!D) return; const q = proj(p), s = pxPerM(p) * k;
+  ctx.save(); ctx.globalAlpha = alfa; ctx.translate(...q); ctx.rotate(rot); ctx.drawImage(D.img, -D.b * s / 2, -D.h * s / 2, D.b * s, D.h * s); ctx.restore(); }
+// i munnen: en liten klase med tre druvor, en enda druva när hon tuggat (BAR_S < 0,8); storleken som tuggan förut
+const munDel = (p, BAR, rot, tre, st = 1) => { const D = FRUKT_D[tre], k = st * 0.55 * BIT.bit_bred * KLASE_MPP / D.b * (0.8 + 0.2 * BAR);
+  if ((window.BAR_S ?? 1) >= 0.8) fruktDel(tre, p, rot, k, Math.min(1, BAR * 3)); else fruktDel('druva-4', p, rot, k * 1.25, Math.min(1, BAR * 3)); };
 function ritaBrak(t) {
   if (!A3 || !window.KLASE_IMG || !window.BIT_IMG) return; const sa = t - A3.T, f = sa - F3;
   const klase = (A, B, sp) => {   // klasen med skaftet i A, hänger mot B (sträcks lite mellan munnarna i dragkampen)
@@ -1154,7 +1170,13 @@ function ritaBrak(t) {
   if (window.BAR_KLASE) { const A = rosieMun(), grab = sa >= F3 && f >= BR.grab;
     const B = grab ? lillaMun() : A.clone().add(new THREE.Vector3(0.06 * Math.sin(2 * Math.PI * 0.9 * t), -klaseLangd(), 0.06 * Math.cos(2 * Math.PI * 0.7 * t)));
     klase(A, B, grab); }
-  if (sa >= F3 && f >= BR.snap) for (let i = 0; i < DRUVOR3.length; i++) { const d = druva3(i, f); if (!d) continue;
+  if (sa >= F3 && f >= BR.snap && window.FRUKT_D) {
+    const e = f - BR.snap, fl = Math.min(1, e / 0.6), S0 = A3.MOTE.clone().add(new THREE.Vector3(-0.1, -0.1, 0)), G = new THREE.Vector3(-0.2, 0.06, -3.98);   // stjälken faller och lägger sig
+    const sp = S0.lerp(G, mjukk(fl)); sp.y += 0.25 * 4 * fl * (1 - fl); if (e > 0.6 && e < 0.8) sp.y += 0.03 * Math.sin(Math.PI * (e - 0.6) / 0.2);
+    fruktDel('stjalk', sp, 0.3 + 1.0 * mjukk(fl), 0.85);
+    LOSA3.forEach((L, i) => { const D = FRUKT_D[L[2]], d = druva3(i, f + 0.03, LOSA3, D.h * 0.5); if (d) fruktDel(L[2], d.p, d.rot); });
+    DEL3.forEach((n, i) => { const D = FRUKT_D[n], d = druva3(i, f, DRUVOR3, D.h * 0.45); if (d) fruktDel(n, d.p, 0.3 * Math.sin(d.rot)); });
+  } else if (sa >= F3 && f >= BR.snap) for (let i = 0; i < DRUVOR3.length; i++) { const d = druva3(i, f); if (!d) continue;
     const q0 = proj(d.p), sk = 0.45 * pxPerM(d.p) * KLASE_MPP; ctx.save(); ctx.translate(...q0); ctx.rotate(d.rot); ctx.drawImage(BIT_IMG, -BIT.bit_mitt[0] * sk, -BIT.bit_mitt[1] * sk, BIT.w * sk, BIT.h * sk); ctx.restore(); }
 }
 // trollsländan kommer tillbaka i bråket: in uppifrån vänster, svävar mellan dem, landar på druva 0, sitter, flyger bort
@@ -1700,7 +1722,7 @@ if (HEL_FILM) {
     ef(B + BR.drag + 0.35, 'dinon-undrar/dinon-undrar-1', 0.45); ef(B + BR.drag + 0.7, 'pip-dino-trott/pip-dino-trott-1', 0.45); malin(B + BR.drag + 1.1, 'l21-bada-vill');
     ef(B + BR.snap - 0.5, 'dinon-undrar/dinon-undrar-2', 0.45);
     ef(B + BR.snap, 'pop/pop-1', 0.9); ef(B + BR.snap + 0.2, 'dinon-oj/dinon-oj-1', 0.7); ef(B + BR.snap + 0.3, 'pip-dino/pip-dino-1', 0.6);
-    DRUVOR3.forEach((_, i) => ef(B + BR.snap + 0.55 + 0.06 * i, 'plopp/plopp-1', 0.25)); malin(B + BR.snap + 1.0, 'l22-hoppsan');
+    DRUVOR3.forEach((_, i) => ef(B + BR.snap + 0.55 + 0.06 * i, 'plopp/plopp-1', 0.25)); if (KRIT) [0, 2, 4, 6].forEach(i => ef(B + BR.snap + 0.58 + 0.06 * i, 'plopp/plopp-1', 0.12));   // lösa druvor (fruktdelarna) malin(B + BR.snap + 1.0, 'l22-hoppsan');
     ef(B + BR.sur + 0.2, 'dinon-ledsen/dinon-ledsen-1', 0.6); ef(B + BR.sur + 0.5, 'pip-dino-trott/pip-dino-trott-1', 0.55); malin(B + BR.sur + 1.3, 'l23-sura');
     L.push({ t: B + BR.troll, fil: EF + 'trollslanda-surr/trollslanda-surr-1.m4a', vol: 0.35, langd: 1.9, loop: true, fadeIn: 0.3, fade: 0.4 });
     L.push({ t: B + BR.troll + 4.9, fil: EF + 'trollslanda-surr/trollslanda-surr-1.m4a', vol: 0.3, langd: 1.1, loop: true, fadeIn: 0.2, fade: 0.5 });
