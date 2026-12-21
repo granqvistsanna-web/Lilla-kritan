@@ -1,5 +1,5 @@
 {
- "at": 1797887556,
+ "at": 1797887562,
  "jobb": [
   {
    "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
@@ -120,6 +120,11 @@
    "start": 1797887545,
    "slut": 1797887555,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/utsidan",
+   "vad": "render",
+   "koad": 1797887561
   }
  ]
 }
