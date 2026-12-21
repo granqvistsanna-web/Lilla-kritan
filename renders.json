@@ -1,5 +1,5 @@
 {
- "at": 1797880063,
+ "at": 1797880064,
  "jobb": [
   {
    "text": "produktion/kritans-resa/savann-prov/fframes",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/trollslanda",
    "vad": "förhandsvisning",
-   "koad": 1797880062
+   "koad": 1797880062,
+   "start": 1797880062
   }
  ]
 }
