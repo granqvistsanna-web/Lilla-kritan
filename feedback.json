@@ -25656,9 +25656,10 @@
   "sec": 5,
   "tags": [],
   "note": "lower bg white noise savanna sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1797855937342,
-  "render": "2026-12-21 13:19 (förhandsvisning med ljud, jämför med akvarellen)"
+  "render": "2026-12-21 13:19 (förhandsvisning med ljud, jämför med akvarellen)",
+  "fixedAt": 1797881868880
  },
  "5txvty4vwqmxxlm1md": {
   "ep": "da2-stenar-kritig",
