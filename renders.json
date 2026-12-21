@@ -1,5 +1,5 @@
 {
- "at": 1797882586,
+ "at": 1797882588,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -8,14 +8,6 @@
    "start": 1797882339,
    "slut": 1797882369,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/savann-prov/fframes",
-   "vad": "render",
-   "koad": 1797882341,
-   "start": 1797882341,
-   "slut": 1797882345,
-   "kod": 137
   },
   {
    "text": "produktion/da2/.troll-stills",
@@ -109,7 +101,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797882509,
-   "start": 1797882554
+   "start": 1797882554,
+   "slut": 1797882588,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
