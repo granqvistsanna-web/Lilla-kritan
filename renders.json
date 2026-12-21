@@ -1,14 +1,6 @@
 {
- "at": 1797891981,
+ "at": 1797891991,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/utsidan",
-   "vad": "render",
-   "koad": 1797890935,
-   "start": 1797890935,
-   "slut": 1797890964,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1797891979,
-   "start": 1797891979
+   "start": 1797891979,
+   "slut": 1797891990,
+   "kod": 0
   }
  ]
 }
