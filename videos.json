@@ -18998,5 +18998,13 @@
   "file": "../../../../private/tmp/claude-501/s/716920750795/scratchpad/savannmatta-1.mp4",
   "status": "granska",
   "name": "Savannens platsmatta (bara ljudet, 81 s loop)"
+ },
+ "104-nallens-hej": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-nallens-hej-1221-2318.mp4",
+  "duration": 18.2,
+  "rendered": "2026-12-21 23:18 (C vald på vinken)",
+  "file": "../../../../private/tmp/claude-501/s/716920750795/scratchpad/hej/hej-ab.mp4",
+  "status": "granska",
+  "name": "Nallens hej: nu, lägre (-2/-3/-4) och ElevenLabs"
  }
 }
