@@ -1,14 +1,6 @@
 {
- "at": 1797854799,
+ "at": 1797854817,
  "jobb": [
-  {
-   "text": "avsnitt/101-var-ar-mamma/utkast-5/manus5.mjs",
-   "vad": "render",
-   "koad": 1797853878,
-   "start": 1797853878,
-   "slut": 1797853894,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797854797,
-   "start": 1797854797
+   "start": 1797854797,
+   "slut": 1797854816,
+   "kod": 0
   }
  ]
 }
