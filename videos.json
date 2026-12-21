@@ -18976,23 +18976,18 @@
  "104-vagen-in": {
   "stills": [
    {
-    "label": "Före/efter: breda fönster, trälist",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-vagen-in-1221-2213-1.jpg"
+    "label": "Introt: nallen och ryggsäcken i bussen | ny vinkning",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-vagen-in-1221-2301-1.jpg"
    },
    {
-    "label": "Fönster inifrån A (vald)",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-vagen-in-1221-2213-2.jpg"
-   },
-   {
-    "label": "Fönster inifrån B",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-vagen-in-1221-2213-3.jpg"
+    "label": "Vinkprov (u60f-60 vald som grund)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-vagen-in-1221-2301-2.jpg"
    }
   ],
-  "rendered": "2026-12-21 22:50 (nallen vinkar på Hej, nallen!)",
+  "rendered": "2026-12-21 23:01",
   "status": "granska",
   "duration": 23.6,
   "file": "produktion/kritans-resa/utsidan/film/intro-och-vagen-in.mp4",
-  "name": "104 Kritans resa: vägen in (utsidan)",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-vagen-in-1221-2249.mp4"
+  "name": "104 Kritans resa: vägen in (utsidan)"
  }
 }
