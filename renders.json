@@ -1,5 +1,5 @@
 {
- "at": 1797855895,
+ "at": 1797855961,
  "jobb": [
   {
    "text": "avsnitt/101-var-ar-mamma/utkast-5/manus5.mjs",
@@ -126,6 +126,11 @@
    "vad": "sätter ihop",
    "koad": 1797855893,
    "start": 1797855893
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797855961
   }
  ]
 }
