@@ -1,14 +1,6 @@
 {
- "at": 1797855701,
+ "at": 1797855706,
  "jobb": [
-  {
-   "text": "produktion/da2/.akv-stills",
-   "vad": "render",
-   "koad": 1797854690,
-   "start": 1797854690,
-   "slut": 1797854702,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "förhandsvisning",
    "koad": 1797855601,
-   "start": 1797855601
+   "start": 1797855601,
+   "slut": 1797855705,
+   "kod": 0
   },
   {
    "text": "produktion/da2/.krit-stills2",
