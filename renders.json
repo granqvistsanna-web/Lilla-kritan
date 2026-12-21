@@ -1,14 +1,6 @@
 {
- "at": 1797877891,
+ "at": 1797877945,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797875063,
-   "start": 1797875063,
-   "slut": 1797875073,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/savann-prov/fframes",
    "vad": "render",
    "koad": 1797877889,
-   "start": 1797877889
+   "start": 1797877889,
+   "slut": 1797877944,
+   "kod": 0
   }
  ]
 }
