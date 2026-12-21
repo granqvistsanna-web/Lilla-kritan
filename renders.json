@@ -1,14 +1,6 @@
 {
- "at": 1797885239,
+ "at": 1797885290,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
-   "vad": "render",
-   "koad": 1797883716,
-   "start": 1797883717,
-   "slut": 1797883725,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/.troll-stills",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "fagel_liten.py",
    "vad": "render",
    "koad": 1797885189,
-   "start": 1797885189
+   "start": 1797885189,
+   "slut": 1797885289,
+   "kod": 0
   }
  ]
 }
