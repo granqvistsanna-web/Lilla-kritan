@@ -19187,6 +19187,13 @@
       "duration": 2.4,
       "rendered": "2026-12-21 20:05 (urklipp ur förhandsvisningen kritig-prov.mp4 (prov 5), demo)",
       "file": "../../../../private/tmp/claude-501/s/480525417668/scratchpad/klipp/10-prasslet.mp4"
+     },
+     {
+      "v": 2,
+      "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-kritig-10-prasslet-v2-1221-2052.mp4",
+      "duration": 3.6,
+      "rendered": "2026-12-21 20:52 (v1: prov 6 utan horisontdinor, fåglar och gnistor)",
+      "file": "produktion/da2/stenar-till-frukten/klipp/10-prasslet-v1.mp4"
      }
     ],
     "namn": "10-prasslet",
