@@ -1,0 +1,109 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/lejon-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "ben-2",
+  "ben-4",
+  "body",
+  "huvud",
+  "ora-1",
+  "ora-2"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/lejon-huvud.png",
+   "vridpunkt": [
+    271,
+    704
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/lejon-ora-1.png",
+   "vridpunkt": [
+    128,
+    479
+   ]
+  },
+  "ora-2": {
+   "fil": "cut/lejon-ora-2.png",
+   "vridpunkt": [
+    321,
+    479
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/lejon-ben-3.png",
+   "vridpunkt": [
+    304,
+    946
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/lejon-ben-4.png",
+   "vridpunkt": [
+    357,
+    960
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/lejon-ben-1.png",
+   "vridpunkt": [
+    578,
+    946
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/lejon-ben-2.png",
+   "vridpunkt": [
+    631,
+    960
+   ]
+  },
+  "svans": {
+   "fil": "cut/lejon-svans.png",
+   "vridpunkt": [
+    694,
+    632
+   ]
+  }
+ },
+ "oga": [
+  [
+   182,
+   568,
+   13
+  ],
+  [
+   263,
+   568,
+   13
+  ]
+ ],
+ "mun": [
+  221,
+  661,
+  35
+ ],
+ "kinder": [
+  [
+   136,
+   619,
+   21
+  ],
+  [
+   309,
+   619,
+   21
+  ]
+ ],
+ "kind_farg": "#EE8C95"
+}
