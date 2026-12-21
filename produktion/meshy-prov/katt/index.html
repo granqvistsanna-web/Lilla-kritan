@@ -174,6 +174,8 @@ for (const [s, x] of Object.entries(ORA)) { ORA_BAK[s] = tecken('ora' + s, X, ()
 vila(); const SV_AXEL = VARLD(BEN.svans2).sub(VARLD(BEN.svans0)).setY(0).normalize().cross(Y).normalize();
 const SV_UPP = tecken('svans0', SV_AXEL, () => SPETS('svans3').y);
 const SVANS = ['svans0', 'svans1', 'svans2', 'svans3'];
+// för exporten till fframes (produktion/kritans-resa/savann-prov/exportera-katt.mjs): katten i vila, texturen och ledernas tecken
+window.KATT = { katt, kropp, KARTA, vila, tecken: { ARM, KNA, ORA_BAK, ORA_UT, SV_UPP, SV_AXEL: SV_AXEL.toArray() } };
 // öronen: bak (+ = bakåt, − = framåt/spetsade), ut (+ = hänger ut åt sidan), vrid (kring höjden)
 function oron(s, bak, ut, vrid = 0) { vridV('ora' + s, X, ORA_BAK[s] * bak * RG); vridV('ora' + s, Z, ORA_UT[s] * ut * RG); vridV('ora' + s, Y, vrid * RG); }
 // svansen: upp (grader på roten), vift (sidled, våg mot spetsen), kurva (spetsen böjs mer)
