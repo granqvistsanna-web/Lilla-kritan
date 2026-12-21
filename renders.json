@@ -1,5 +1,5 @@
 {
- "at": 1797868625,
+ "at": 1797868646,
  "jobb": [
   {
    "text": "produktion/da2/.brak-stills",
@@ -126,6 +126,11 @@
    "vad": "render",
    "koad": 1797868594,
    "start": 1797868624
+  },
+  {
+   "text": "djur_rund_riggtest.py",
+   "vad": "render",
+   "koad": 1797868646
   }
  ]
 }
