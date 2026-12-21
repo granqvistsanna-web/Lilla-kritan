@@ -887,8 +887,15 @@ function trollFlyg() { if (TFLYG || TFLYG_BYGGER) return TFLYG; TFLYG_BYGGER = t
   if (K) { K.geometry.computeBoundingBox(); const b = K.geometry.boundingBox, c = kamGlatt(S0 + 10).dir.clone(); c.y = 0; c.normalize();
     const u = new THREE.Vector3(0, 1, 0), rr = new THREE.Vector3().crossVectors(u, c).normalize();
     const pk = (x, y, z) => window.KL.clone().addScaledVector(rr, x).addScaledVector(u, y).addScaledVector(c, z);
-    Q[2] = pk(0.3 * b.max.x, 0.45, 0.8); Q[3] = pk(b.max.x - 0.15, -0.25, -0.4); Q[4] = pk(b.min.x - 0.4, 0.3, 0.5); TB.Q = Q; }   // i höjd med de nedre bladen (y 0 = klasens underkant): kronbilden visar inte toppen
-  TFLYG = bana(Q, F, { blick: [null, snett(7.9, 0.6), null, null, null, snett(15.0, -0.6)] }); TFLYG_BYGGER = false; return TFLYG; }
+    // klipp 6 (Sanna 21/12: "avoid it going through leafs on tree"): alla tre punkterna framför kortet (z > 0) och under bladen, så att den aldrig går genom kronan
+    Q[2] = pk(0.3 * b.max.x, -0.05, 0.8); Q[3] = pk(0.62 * b.max.x, 0.05, 0.6); Q[4] = pk(0.55 * b.min.x, 0.0, 0.7);
+    // klipp 6 (Sanna 21/12: "goes through tree at 0.01 and 0.03", "it should still come from the tree like the shaking caused it"): svävpunkten vid klasen
+    // framför den (minst 0,5 m mot kameran); den börjar gömd under bladen till vänster (bakom kortet), kryper ut åt sidan förbi bladkanten (W, fortfarande
+    // bakom, så att den inte byter lager över ett blad) och flyger först därifrån fram till klasen. Ingen del av banan går genom blad eller klase.
+    const z1 = P[1].clone().sub(window.KL).dot(c); Q[1] = P[1].clone().addScaledVector(c, Math.max(0, 0.5 - z1)); TB.Q1 = Q[1];
+    Q[0] = pk(b.min.x + 0.9, 0.4, -0.4); Q.splice(1, 0, pk(b.min.x + 0.05, 0.22, -0.3)); }   // y 0 = klasens underkant: kronbilden visar inte toppen
+  const W = Q.length > P.length, F2 = W ? [[F[0][0], 6.5], [6.7, F[0][1]], ...F.slice(1)] : F;   // W: ut ur bladen 5,8–6,5, tittar sig om, till klasen 6,7–7,2
+  TFLYG = bana(Q, F2, { blick: [null, ...(W ? [null] : []), snett(7.9, 0.6), null, null, null, snett(15.0, -0.6)] }); TFLYG_BYGGER = false; return TFLYG; }
 function trollLage(t) { const L3 = troll3(t); if (L3) return L3; if (!window.KL || !SEG('skaka')) return null; const { P, F, S0 } = trollBana(), sk = t - S0; if (sk < F[0][0] || sk >= F.at(-1)[1]) return null;   // >=: exakt i slutet av sista flygningen fanns inget svävläge (kraschade vid 0:49,8)
   if (!AKV) return trollFlyg()?.(sk) ?? null;
   const d = j => P[Math.min(j + 1, P.length - 1)].clone().sub(P[j]).normalize();
@@ -911,10 +918,12 @@ function trollTackt(p) { const K = window.PALM_KORT; if (!K) return false;
     const u = Math.min(PALM_ALFA.w - 1, Math.floor(h.uv.x * PALM_ALFA.w)), v = Math.min(PALM_ALFA.h - 1, Math.floor((1 - h.uv.y) * PALM_ALFA.h));
     return PALM_ALFA.d[4 * (v * PALM_ALFA.w + u) + 3] > 115; }); }
 function trollFore(t, p) { const v = new THREE.Vector3(); kam.getWorldDirection(v); const djup = q => q.clone().sub(kam.position).dot(v) < window.KL.clone().sub(kam.position).dot(v) - 0.05;
-  if (!trollTackt(p)) return djup(p);
+  if (!troll3(t) || !trollTackt(p)) return djup(p);   // skaka (klipp 6): banan ligger tydligt bakom (ut ur bladen) eller framför, så djupet räcker; minnet nedan gav lagerhopp efter klippet
   for (let s = t - 1 / 30; s > t - 5; s -= 1 / 30) { const L = trollLage(s); if (!L) break; if (!trollTackt(L.p)) return djup(L.p); }
   return false; }   // täckt ända sedan den kom fram: bakom bladen
+const TROLL_BLINK = [8.0, 11.0, 14.9, 17.2];
 function trollStall(t) { if (!TROLL) return; const L = trollLage(t);
+  if (L && !troll3(t)) L.blink = TROLL_BLINK.map(b => trollBana().S0 + b);   // skaka: egna blink (sekunder in i skaka), ett tydligt i närbilden (klipp 6, Sanna 21/12 "show a blink")
   if (TROLL.stall) { TROLL.stall(t, L); if (!L) return;   // vila (sitter på druvan) kommer ur bana()
     const fore = trollFore(t, L.p); TROLL.grupp.traverse(o => { if (o.isMesh) o.renderOrder = fore ? 12 : 0.9; }); return; }
   TROLL.rot.visible = !!L; if (!L) return; const p = L.p;
@@ -1649,7 +1658,7 @@ function kamRa(t) {
     // prov 5: kronan när det prasslar och den kikar fram (stilla, ingen långsam åkning), närbild på trollsländan medan den svävar (Sanna: "focus camera on
     // trollslända for a beat"), kronan igen när den flyger runt, närbild på Rosie och trollsländan vid nosen, helbilden när den flyger bort
     if ((sk >= 3.4 && sk < 7.0) || (sk >= 8.6 && sk < 13.6)) { const { Ck } = trollBana(); mal.set(Ck.x * 0.6 + X_PALM * 0.4, Ck.y - 0.75, Ck.z * 0.7 + Z_PALM * 0.3); bred = 3.3; }
-    else if (sk >= 7.0 && sk < 8.6) { mal.copy(trollBana().P[1]).add(new THREE.Vector3(0, -0.05, 0)); bred = 1.0; }
+    else if (sk >= 7.0 && sk < 8.6) { mal.copy((trollFlyg(), trollBana().Q1 ?? trollBana().P[1])).add(new THREE.Vector3(0, -0.05, 0)); bred = 1.0; }
     else if (sk >= 13.6 && sk < 16.0) { mal.set(X_PALM - 0.45, NIVA(0).h + 1.35, Z_PALM + 0.75); bred = 1.55; } }
   // bildutsnitt som berättar (Sanna 21/12: "consider camera movements and angles we can use to improve storytelling"), raka klipp:
   // grodperspektiv bakom henne upp mot frukten (frukten känns hög), närbilder på ansiktet när hon blir ledsen
