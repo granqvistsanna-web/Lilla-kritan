@@ -1,5 +1,5 @@
 {
- "at": 1797890422,
+ "at": 1797890433,
  "jobb": [
   {
    "text": "produktion/kritans-resa/utsidan/film/intro-ny-buss.mp4",
@@ -120,6 +120,11 @@
    "start": 1797890398,
    "slut": 1797890422,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/intro",
+   "vad": "render",
+   "koad": 1797890433
   }
  ]
 }
