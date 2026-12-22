@@ -1,14 +1,6 @@
 {
- "at": 1797976696,
+ "at": 1797976732,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
-   "vad": "render",
-   "koad": 1797976168,
-   "start": 1797976168,
-   "slut": 1797976222,
-   "kod": 0
-  },
   {
    "text": "riggtest.py",
    "vad": "render",
@@ -114,7 +106,9 @@
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-ny.mp4",
    "vad": "render",
    "koad": 1797976466,
-   "start": 1797976542
+   "start": 1797976542,
+   "slut": 1797976732,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
