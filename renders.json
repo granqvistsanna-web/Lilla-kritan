@@ -1,5 +1,5 @@
 {
- "at": 1797977011,
+ "at": 1797977013,
  "jobb": [
   {
    "text": "riggtest.py",
@@ -108,7 +108,8 @@
   {
    "text": "produktion/youtube/mix/gissa-prov-lugn/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797976695
+   "koad": 1797976695,
+   "start": 1797977012
   },
   {
    "text": "okänt jobb",
