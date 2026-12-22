@@ -26294,8 +26294,9 @@
   "sec": 181,
   "tags": [],
   "note": "maybe kritan draw a bunch of stones which then jump around on",
-  "fixed": false,
+  "fixed": true,
   "at": 1797959123077,
-  "render": "2026-12-22 16:03 (hela filmen, med prenumerera-kortet)"
+  "render": "2026-12-22 16:03 (hela filmen, med prenumerera-kortet)",
+  "fixedAt": 1797962484493
  }
 }
