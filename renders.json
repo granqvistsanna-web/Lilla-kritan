@@ -1,14 +1,6 @@
 {
- "at": 1797961977,
+ "at": 1797962307,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/buss --de",
-   "vad": "render",
-   "koad": 1797959518,
-   "start": 1797959518,
-   "slut": 1797959575,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/tag --de",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/tiergeschichten-2-mix-de/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797961974,
-   "start": 1797961974
+   "start": 1797961974,
+   "slut": 1797962306,
+   "kod": 0
   }
  ]
 }
