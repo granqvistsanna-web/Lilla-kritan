@@ -19338,5 +19338,13 @@
   "file": "produktion/youtube/alfabet/abc-s-recept-3/abc-s-recept-3.mp4",
   "status": "granska",
   "name": "Kritans ABC S: Sälen vill sola"
+ },
+ "ABC-t3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-t3-1223-0054.mp4",
+  "duration": 286.9,
+  "rendered": "2026-12-23 00:55 (Första förhandsvisningen: tvättbjörnen trummar, tuppen galar med)",
+  "file": "produktion/youtube/alfabet/abc-t-recept-3/abc-t-recept-3.mp4",
+  "status": "granska",
+  "name": "Kritans ABC T: Tvättbjörnen vill spela"
  }
 }
