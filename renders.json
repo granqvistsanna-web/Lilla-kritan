@@ -1,5 +1,5 @@
 {
- "at": 1797954931,
+ "at": 1797954933,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
@@ -126,6 +126,12 @@
    "vad": "förhandsvisning",
    "koad": 1797954928,
    "start": 1797954928
+  },
+  {
+   "text": "avsnitt/105-blunda-blunda/scener/natten",
+   "vad": "kontroll",
+   "koad": 1797954931,
+   "start": 1797954931
   }
  ]
 }
