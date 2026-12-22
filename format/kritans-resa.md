@@ -24,10 +24,10 @@ Sannas val 21/12 (*"Take all your recommendations"*): bussen visas på platsen o
 | 22–82 | **Stopp 1–2** | stopprytmen nedan |
 | 82–122 | **Formleken** ⚓ (formen) | tre saker från platsen på ren färg, kritan ritar, barnet gissar formen (se nedan) |
 | 122–182 | **Stopp 3–4** | det sista stoppet är avsnittets stora ögonblick |
-| 182–202 | **Återblick** ⚓ | alla sju klistermärken på ramen (fyra djur, tre saker), vart och ett studsar på sitt ord med sitt ljud. **Behöver ny form:** Sanna vill inte ha märkena på ramen (21/12) |
-| 202–227 | **Framme** ⚓ | utsidan: bussen stannar, *pschhh*, klipp närmare, nallen klappar i fönstret. Tack till bussen, hej då |
-| 227–230 | Kritirisen ⚓ | runt nallens ansikte, till svart |
-| 230–245 | Prenumerera, outro ⚓ | som i alla avsnitt |
+| 198–215 | **Återblick** ⚓ | utsidan: bussen åker förbi allt en gång till. De fyra djuren står längs vägen och vart och ett poppar på sitt ord (2,15 s mellan orden) med sitt ljud, solen tänds på himlen, sedan kommer trädet och vattnet. Ersatte klistermärkena på ramen (förslag 22/12, väntar på Sanna) |
+| 215–237 | **Framme** ⚓ | samma tagning: bussen stannar under trädet vid vattnet, *pschhh*, *"Tack, bussen!"*, tutet svarar. Klipp närmare på nallen i fönstret, klipp till helbild där de fyra djuren har samlats vid trädet och svarar på *"Hej då, savannen!"*, klipp till nallens ansikte. Ingen klapp och ingen vink |
+| 237–239 | Kritirisen ⚓ | runt nallens ansikte, till svart. Resans jingel (F) kommer tillbaka lågt och klingar ut med kortet |
+| 239–246 | Prenumerera ⚓ | kortet avslutar filmen, som i Kritans bok |
 
 ⚓ = samma i varje avsnitt. **Byts per avsnitt:** platsen och ikonen, övergångens färg, 2D-lagren (himmel, kullar, mellanlagrets saker, gräs), de fyra djuren och delen som syns först, djurets handling och nallens härmning, formlekens tre saker och färger, ljuden och platsmattan, det stora ögonblicket.
 
@@ -49,13 +49,13 @@ Sannas val 21/12 (*"Take all your recommendations"*): bussen visas på platsen o
 | 23–30 | helbild | tut, landskapet glider, en liten lugn händelse (en fågel) | *"Nu åker vi!"* |
 
 - **Byggt 21/12** som modulen [`produktion/kritans-resa/stopp/`](../produktion/kritans-resa/stopp/README.md) (stopp 1, giraffen, 29,2 s): en `Stopp`-konstant per djur (djuret, sakerna det gömmer sig bakom, delen, kliv, handling, härmning, ljud, repliker), tiderna räknas ur replikernas längd. Delen syns över ett gömställe på djurets djup; i gisspausen kliver djuret fram åt vänster (det vänds aldrig) medan bussen kryper och kameran går ut från detaljen till helbild, så det djuret gör något med står till vänster. Dockans delar är sömlösa: ingen vit kant och en mjuk toning där halsen och benen går in i kroppen.
-- **Inga klistermärken på ramen** (Sanna 21/12: *"i dont want to log stickers of animals bottom of screen"*). Återblicken nedan bygger på dem och behöver en ny form.
+- **Inga klistermärken på ramen** (Sanna 21/12: *"i dont want to log stickers of animals bottom of screen"*). Återblicken är därför bussens väg förbi alla sju (`stopp/src/slut.rs`).
 - Fyra bilder per stopp, 3,5–12 s. Den långa helbilden har landskapet i rörelse, vilket regelboken räknar som vybyte. Provet med en enda bild i 38 s låg långt utanför regelbokens median (1,5–5,6 s).
 - Namnet högst fyra gånger per djur. Lejonet hörs som ett mjukt muller i gisspausen, aldrig ett rytande.
 - **Det stora ögonblicket** är sista stoppet: elefanten sprutar vatten på rutan, nallen hoppar bakåt, paus, och sedan skrattar den.
 - Savannen: giraffen (äter blad, nallen sträcker på halsen), lejonet (gäspar, nallen gäspar), zebran (springer bredvid bussen), elefanten (sprutar på rutan). I stopp 3 glider akacian förbi igen: *"Där är trädet med platt topp!"*
 
-### Formleken, ca 40 s (en gång, efter stopp 2)
+### Formleken, ca 50 s (en gång, efter stopp 2)
 
 En paus från fönstret: ingen buss och ingen nalle, bara en kraftig ren färg och kritan. Kritan ritar tre saker som hör till platsen och **inte är djur**, helst saker som redan glidit förbi i fönstret utan namn. Formen gissas medan kritan ritar, och ljudet kommer efter. Sättet att rita följer `kritan-ritar` och Gissa teckningen. Kritövergång in från fönstret och ut tillbaka; raka klipp mellan sakerna.
 
@@ -68,6 +68,14 @@ En paus från fönstret: ingen buss och ingen nalle, bara en kraftig ren färg o
 | 7,5 | den riktiga bilden fylls i inifrån (0,9 s), står still 0,4 s | – |
 | 8,8 | pop, gnistor, sakens ljud | *"En sol!"* |
 | 9,8 | en liten rörelse (solen strålar, vattnet krusar) | en enkel sak om den: *"Solen är varm på savannen."* |
+
+**De tre sakerna berättar om platsen** (Sanna 2026-12-22: *"tänker tre saker som typ finns i landet, typ på savannen är det varmt"*), alltid i samma ordning, en enkel sak om varje:
+
+1. **Hur det känns** – savannen: solen, *"Solen är varm på savannen."*
+2. **Vad som växer** – savannen: trädet, *"Trädet har en platt topp."*
+3. **Var djuren är** – savannen: vattnet, *"Här dricker djuren."* (ett litet djur kommer och visar det)
+
+Bygget: `produktion/kritans-resa/stopp/src/formlek.rs`, ett nytt land byter bara `SAKER` (bild, kontur, färger, repliker, rörelse). Tiderna räknas ur replikernas längd. Övergångarna läggs på med `verktyg/kritovergang/skarv.sh`: snurran i formlekens färg in, spegelvänd i platsens färg ut.
 
 Aldrig *"Vad kan det vara?"*, ingen räkning, ett reaktionsslag efter varje avslöjande. Savannen: **solen, trädet med platt topp (akacian), vattenhålet.**
 
@@ -136,7 +144,7 @@ Nallen svarar *"Hej, nallen!"* med ett glatt brum (`brum-gullig`, inte 1c–1f s
 
 ## Per land: 4 djur och 3 saker
 
-Fyra djur vid stoppen och tre saker i formleken (inte djur). Raderna nedan utom savannen är äldre förslag och delas upp så när avsnittet skrivs.
+Fyra djur vid stoppen och tre saker i formleken (inte djur). De tre sakerna är alltid **hur det känns, vad som växer och var djuren är** (se Formleken). Raderna nedan utom savannen är äldre förslag och delas upp så när avsnittet skrivs.
 
 | Resa | Saker (förslag) |
 |---|---|

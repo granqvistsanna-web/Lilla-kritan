@@ -66,8 +66,8 @@ const Z_INNE: f32 = 0.02;               // nallen och ryggsäcken sitter här, i
 const NALLE_F: usize = 0;               // nallen till vänster i det bakre fönstret, som i fönsterbilden
 const SACK_F: usize = 1;                // ryggsäcken i det främre
 /// kameran: helbild (bussen ca 520 px lång, hela landskapet) och nära fönstret: rutan lika stor som i fönsterbilden (ca 1850 px bred), så att klippet in känns som samma fönster
-const K0: [f32; 3] = [0.0, 0.17, 1.33];
-const K1: [f32; 3] = [-0.073, 0.163, 0.205];
+pub const K0: [f32; 3] = [0.0, 0.17, 1.33];
+pub const K1: [f32; 3] = [-0.073, 0.163, 0.205];
 const FOV: f32 = 28.;
 /// 2D-lagrens djup (z)
 const Z_BG: f32 = -14.;
@@ -97,10 +97,13 @@ pub struct VagenIn {
     hjul: Vec<(NodeId, Vec3, Vec3)>,
     prov: Prov,
     /// brännvidden i px (bildens halva höjd / tan(FOV/2)), samma som kameran projicerar med
-    f: f32,
+    pub f: f32,
     /// nallens huvud i nallebilden i vila (mitt och höjd i px): nallen läggs i fönstret efter vilan, så att hoppet syns
     nalle_vila: ([f64; 2], f64),
 }
+
+/// bussens läge: mitten i x, hoppet, nosens lutning (rad) och hur långt den rullat (hjulen)
+pub struct Lage { pub x: f32, pub hopp: f32, pub nos: f32, pub rull: f32 }
 
 impl VagenIn {
     pub fn new(lager: Lager) -> Self {
@@ -135,7 +138,7 @@ impl VagenIn {
 
     fn kamera(&self, p: Vec3) -> Camera { Camera::perspective(FOV).position(p).look_at(p - Vec3::Z).clip(0.02, 60.) }
     /// en punkt i världen i bildens px (kameran tittar rakt fram, så samma som kamerans projektion)
-    fn px(&self, k: Vec3, p: Vec3) -> [f64; 2] { let d = k.z - p.z; [960. + (self.f * (p.x - k.x) / d) as f64, 540. - (self.f * (p.y - k.y) / d) as f64] }
+    pub fn px(&self, k: Vec3, p: Vec3) -> [f64; 2] { let d = k.z - p.z; [960. + (self.f * (p.x - k.x) / d) as f64, 540. - (self.f * (p.y - k.y) / d) as f64] }
     /// ett 2D-lager på djupet z, ritat i helbildens px: skala och flytt för kameran k; ger också skalan
     fn lager_tr(&self, k: Vec3, z: f32) -> (String, f64) {
         let (d0, d) = (K0[2] - z, k.z - z);
@@ -157,45 +160,27 @@ impl VagenIn {
         s + "Z"
     }
 
-    fn utsidan<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let k = kamera_pos(t);
-        // bussen: små gupp när den rullar, nosen ner när den bromsar och en liten gungning tillbaka, ett litet hopp på tutet
-        let xb = buss_x(t);
-        let fart = ((buss_x(t + 0.02) - buss_x(t - 0.02)) / 0.04 / (2. * -X0 / T_STOPP as f32)).max(0.);
-        let hopp = 0.004 * fart * (TAU * 3. * t as f32).sin().abs() + 0.008 * bump(t, T_TUT, 0.36) as f32;
-        let nos = -0.05 * bump(t, T_STOPP - 0.35, 0.55) as f32 + 0.022 * bump(t, T_STOPP + 0.2, 0.5) as f32 + 0.03 * bump(t, T_TUT, 0.36) as f32;
+    /// filtren nallen behöver (savannprovets)
+    pub fn defs<'a>(&self, t: f64) -> Svgr<'a> { self.prov.defs(t) }
+
+    /// träbussen i bild för kameran k: skuggan på marken, 3D-bussen, nallen och ryggsäcken klippta till rutorna.
+    /// Används av vägen in och av slutet (../../stopp/src/slut.rs)
+    pub fn rita_buss<'a>(&self, k: Vec3, t: f64, l: Lage, ute: Ute, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let Lage { x: xb, hopp, nos, rull } = l;
         let mut sc = self.scen.clone();
         sc[self.buss].position = vec3(xb, hopp, 0.);
         sc[self.buss].rotation = Quat::from_rotation_z(nos);
-        let varv = Quat::from_rotation_z(-(xb - X0) / R_HJUL);
+        let varv = Quat::from_rotation_z(-rull / R_HJUL);
         for &(id, p0, mitt) in &self.hjul { sc[id].position = mitt + varv * (p0 - mitt); sc[id].rotation = varv; }
         let bild = self.renderer.render(&sc, &self.kamera(k));
         // bussens läge: hålen, nallen och ryggsäcken följer guppen och gungningen exakt
         let bt = (vec3(xb, hopp, 0.), Quat::from_rotation_z(nos));
         let lok = |p: Vec3| self.px(k, bt.0 + bt.1 * p);
         let vrid_tr = |c: [f64; 2]| format!("rotate({:.3} {:.1} {:.1})", -(nos as f64).to_degrees(), c[0], c[1]);
-        let (bg_tr, _) = self.lager_tr(k, Z_BG);
-        let (sak_tr, sak_s) = self.lager_tr(k, Z_SAKER);
-        let (tuv_tr, tuv_s) = self.lager_tr(k, Z_TUVOR);
-        let bg = ctx.get_image(self.lager.bakgrund).map(|im| fframes::svgr!(<image href={im.href()} x="0" y="-20" width="1920" height="1100" preserveAspectRatio="xMidYMid slice" />));
-        let saker: Vec<Svgr<'a>> = self.lager.saker.iter().filter_map(|s| ctx.get_image(s.fil).map(|im|
-            fframes::svgr!(<image href={im.href()} x={s.x - s.h * s.bh / 2.} y={s.y - s.h} width={s.h * s.bh} height={s.h} />))).collect();
-        let tuvor: Vec<Svgr<'a>> = self.lager.tuvor.iter().enumerate().map(|(i, &(x, s))| {
-            let y = 540. + (self.f * K0[1] / (K0[2] - Z_TUVOR)) as f64 + 6.;
-            let tr = format!("translate({x:.1} {y:.1}) scale({s:.3})");
-            fframes::svgr!(<path transform={tr} d="M-40 0 C-36 -30 -30 -46 -22 -60 C-20 -40 -14 -26 -8 -18 C-6 -44 2 -70 10 -84 C12 -56 16 -34 20 -20 C26 -40 34 -52 44 -58 C38 -36 40 -18 42 0 Z" fill={self.lager.tuvfarg[i % 2]} />)
-        }).collect();
         // skuggan under bussen på marken
         let (sv, sh, sm) = (self.px(k, vec3(xb - 0.19, 0., 0.)), self.px(k, vec3(xb + 0.19, 0., 0.)), self.px(k, vec3(xb, 0., 0.)));
         let ry = (self.px(k, vec3(xb, 0., 0.09))[1] - sm[1]).abs().max((sh[0] - sv[0]) * 0.05);
-        // nallen i mittenfönstret: huvudet i fönstrets nedre halva, lite till vänster så att nosen får plats (vänd framåt, åt höger)
-        let glad = 0.2 + 0.25 * mjuk((t - T_ZOOM[0] - 0.6) / 0.6) + 0.8 * (mjuk((t - T_GLAD) / 0.12) - mjuk((t - T_GLAD - 0.75) / 0.2));
-        let blink = [3.3, 7.6].iter().map(|&b| { let u = t - b; if !(0. ..=0.2).contains(&u) { 0. } else if u < 0.06 { mjuk(u / 0.06) } else if u < 0.1 { 1. } else { 1. - mjuk((u - 0.1) / 0.1) } }).fold(0., f64::max);
-        let vrid = -16. * mjuk((t - T_ZOOM[0] - 0.3) / 0.9);   // vänder sig mot oss när kameran kommer
-        let nhopp = 0.;   // hoppet togs bort när vinken kom (Sanna 21/12): de krockade, vinken är svaret på hejet
-        // vinkar tillbaka på "Hej, nallen!" (Sanna 21/12: "can bear wave on hej"): lugnt upp, några svängar, ner
-        let vink = mjuk((t - T_VINK) / 0.4) * (1. - mjuk((t - T_VINK - 1.3) / 0.4));   // upp 0,4 s, två svängar (1,3 Hz), nere 9,65 s före klippet
-        let (nalle, _, _) = self.prov.nalle_ute(t, Ute { glad, blink, vrid, hopp: nhopp, vink, vfas: t - T_VINK, ..Default::default() });
+        let (nalle, _, _) = self.prov.nalle_ute(t, ute);
         let (fx, fw) = FONSTER[NALLE_F];
         let mal = lok(vec3(fx - fw + 0.032, FONSTER_Y - 0.015, Z_INNE));
         let huvud = (self.f / (k.z - Z_INNE) * 0.021) as f64;   // huvudet ca 2,1 cm i det 5,8 cm höga fönstret, himmel ovanför
@@ -213,6 +198,48 @@ impl VagenIn {
             let bg = std::env::var("NALLE_ENSAM").unwrap_or_default();   // "svart" eller "vitt": två bilder, alfa ur skillnaden
             return fframes::svgr!(<g><rect width="1920" height="1080" fill={if bg == "svart" { "#000" } else { "#FFF" }} /><g transform={tr}>{nalle}</g></g>);
         }
+        fframes::svgr!(<g>
+            <filter id="bussskugga" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation={(ry * 0.35).to_string()} /></filter>
+            <clipPath id="hal-nara-n"><path d={self.hal(k, bt, NALLE_F, B / 2. + LIST_UT)} /></clipPath>
+            <clipPath id="hal-mitt-n"><path d={self.hal(k, bt, NALLE_F, B / 2. - VAGG)} /></clipPath>
+            <clipPath id="hal-nara-s"><path d={self.hal(k, bt, SACK_F, B / 2. + LIST_UT)} /></clipPath>
+            <clipPath id="hal-mitt-s"><path d={self.hal(k, bt, SACK_F, B / 2. - VAGG)} /></clipPath>
+            <ellipse cx={sm[0]} cy={sm[1] - ry * 0.2} rx={(sh[0] - sv[0]) / 2.} ry={ry} fill="#8A5A28" opacity="0.32" filter="url(#bussskugga)" />
+            <image href={bild.href()} x="0" y="0" width="1920" height="1080" />
+            // nallen och ryggsäcken syns bara genom hålet: klippta till öppningen i bussens mitt och i den närmaste sidan
+            <g clip-path="url(#hal-nara-n)"><g clip-path="url(#hal-mitt-n)"><g transform={nalle_tr}>{nalle}</g></g></g>
+            <g clip-path="url(#hal-nara-s)"><g clip-path="url(#hal-mitt-s)">{Svgr::from(sack)}</g></g>
+        </g>)
+    }
+    /// nallens huvud i bild (mitten) för kameran k: kritirisen siktar dit
+    pub fn nalle_px(&self, k: Vec3, xb: f32) -> [f64; 2] { let (fx, fw) = FONSTER[NALLE_F]; self.px(k, vec3(xb + fx - fw + 0.032, FONSTER_Y - 0.015, Z_INNE)) }
+
+    fn utsidan<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let k = kamera_pos(t);
+        // bussen: små gupp när den rullar, nosen ner när den bromsar och en liten gungning tillbaka, ett litet hopp på tutet
+        let xb = buss_x(t);
+        let fart = ((buss_x(t + 0.02) - buss_x(t - 0.02)) / 0.04 / (2. * -X0 / T_STOPP as f32)).max(0.);
+        let hopp = 0.004 * fart * (TAU * 3. * t as f32).sin().abs() + 0.008 * bump(t, T_TUT, 0.36) as f32;
+        let nos = -0.05 * bump(t, T_STOPP - 0.35, 0.55) as f32 + 0.022 * bump(t, T_STOPP + 0.2, 0.5) as f32 + 0.03 * bump(t, T_TUT, 0.36) as f32;
+        let (bg_tr, _) = self.lager_tr(k, Z_BG);
+        let (sak_tr, sak_s) = self.lager_tr(k, Z_SAKER);
+        let (tuv_tr, tuv_s) = self.lager_tr(k, Z_TUVOR);
+        let bg = ctx.get_image(self.lager.bakgrund).map(|im| fframes::svgr!(<image href={im.href()} x="0" y="-20" width="1920" height="1100" preserveAspectRatio="xMidYMid slice" />));
+        let saker: Vec<Svgr<'a>> = self.lager.saker.iter().filter_map(|s| ctx.get_image(s.fil).map(|im|
+            fframes::svgr!(<image href={im.href()} x={s.x - s.h * s.bh / 2.} y={s.y - s.h} width={s.h * s.bh} height={s.h} />))).collect();
+        let tuvor: Vec<Svgr<'a>> = self.lager.tuvor.iter().enumerate().map(|(i, &(x, s))| {
+            let y = 540. + (self.f * K0[1] / (K0[2] - Z_TUVOR)) as f64 + 6.;
+            let tr = format!("translate({x:.1} {y:.1}) scale({s:.3})");
+            fframes::svgr!(<path transform={tr} d="M-40 0 C-36 -30 -30 -46 -22 -60 C-20 -40 -14 -26 -8 -18 C-6 -44 2 -70 10 -84 C12 -56 16 -34 20 -20 C26 -40 34 -52 44 -58 C38 -36 40 -18 42 0 Z" fill={self.lager.tuvfarg[i % 2]} />)
+        }).collect();
+        // nallen i mittenfönstret: huvudet i fönstrets nedre halva, lite till vänster så att nosen får plats (vänd framåt, åt höger)
+        let glad = 0.2 + 0.25 * mjuk((t - T_ZOOM[0] - 0.6) / 0.6) + 0.8 * (mjuk((t - T_GLAD) / 0.12) - mjuk((t - T_GLAD - 0.75) / 0.2));
+        let blink = [3.3, 7.6].iter().map(|&b| { let u = t - b; if !(0. ..=0.2).contains(&u) { 0. } else if u < 0.06 { mjuk(u / 0.06) } else if u < 0.1 { 1. } else { 1. - mjuk((u - 0.1) / 0.1) } }).fold(0., f64::max);
+        let vrid = -16. * mjuk((t - T_ZOOM[0] - 0.3) / 0.9);   // vänder sig mot oss när kameran kommer
+        let nhopp = 0.;   // hoppet togs bort när vinken kom (Sanna 21/12): de krockade, vinken är svaret på hejet
+        // vinkar tillbaka på "Hej, nallen!" (Sanna 21/12: "can bear wave on hej"): lugnt upp, några svängar, ner
+        let vink = mjuk((t - T_VINK) / 0.4) * (1. - mjuk((t - T_VINK - 1.3) / 0.4));   // upp 0,4 s, två svängar (1,3 Hz), nere 9,65 s före klippet
+        let buss = self.rita_buss(k, t, Lage { x: xb, hopp, nos, rull: xb - X0 }, Ute { glad, blink, vrid, hopp: nhopp, vink, vfas: t - T_VINK, ..Default::default() }, ctx);
         // line boil 2,5 px i bild: skalan delad med lagrets zoom (CLAUDE.md), ny brusbild 6 gånger/s
         let fro = (t * 6.).floor() as i64 % 97 + 1;
         fframes::svgr!(<g>
@@ -224,18 +251,9 @@ impl VagenIn {
                 <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro + 3} result="brus" />
                 <feDisplacementMap in="SourceGraphic" in2="brus" scale={(2.5 / tuv_s).to_string()} xChannelSelector="R" yChannelSelector="G" />
             </filter>
-            <filter id="bussskugga" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation={(ry * 0.35).to_string()} /></filter>
-            <clipPath id="hal-nara-n"><path d={self.hal(k, bt, NALLE_F, B / 2. + LIST_UT)} /></clipPath>
-            <clipPath id="hal-mitt-n"><path d={self.hal(k, bt, NALLE_F, B / 2. - VAGG)} /></clipPath>
-            <clipPath id="hal-nara-s"><path d={self.hal(k, bt, SACK_F, B / 2. + LIST_UT)} /></clipPath>
-            <clipPath id="hal-mitt-s"><path d={self.hal(k, bt, SACK_F, B / 2. - VAGG)} /></clipPath>
             <g transform={bg_tr}>{Svgr::from(bg)}</g>
             <g transform={sak_tr}><g filter="url(#boil-sak)">{saker}</g></g>
-            <ellipse cx={sm[0]} cy={sm[1] - ry * 0.2} rx={(sh[0] - sv[0]) / 2.} ry={ry} fill="#8A5A28" opacity="0.32" filter="url(#bussskugga)" />
-            <image href={bild.href()} x="0" y="0" width="1920" height="1080" />
-            // nallen och ryggsäcken syns bara genom hålet: klippta till öppningen i bussens mitt och i den närmaste sidan
-            <g clip-path="url(#hal-nara-n)"><g clip-path="url(#hal-mitt-n)"><g transform={nalle_tr}>{nalle}</g></g></g>
-            <g clip-path="url(#hal-nara-s)"><g clip-path="url(#hal-mitt-s)">{Svgr::from(sack)}</g></g>
+            {buss}
             <g transform={tuv_tr}><g filter="url(#boil-tuva)">{tuvor}</g></g>
         </g>)
     }

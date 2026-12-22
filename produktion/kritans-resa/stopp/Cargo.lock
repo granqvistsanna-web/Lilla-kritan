@@ -1765,7 +1765,20 @@ dependencies = [
  "fframes_native_player",
  "fframes_skia_renderer",
  "kresa-savann",
+ "kresa-utsidan",
  "kritan",
+ "serde_json",
+]
+
+[[package]]
+name = "kresa-utsidan"
+version = "0.1.0"
+dependencies = [
+ "fframes",
+ "fframes-dylib",
+ "fframes_native_player",
+ "fframes_skia_renderer",
+ "kresa-savann",
  "serde_json",
 ]
 

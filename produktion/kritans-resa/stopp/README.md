@@ -27,13 +27,13 @@ Inga klistermärken som samlas på ramen (Sanna 21/12: *"i dont want to log stic
 - **Skarven:** stoppet börjar på provets klocka 21,2 s, där vägen in slutar: samma sträcka, samma ställe i brummet, skramlet och platsmattan, och nallens pose blandas från provets till stoppets under första sekunden (`Ute::fran`). Filmerna fogas med ett rakt klipp.
 - **Kameran** är en 2D-zoom på fönsterbilden; nallen renderas med en smalare 3D-kamera mot samma punkt (`katt3d` med zoom), så att den är skarp i närbild. Line boil 2,5 px i bild: `Prov::defs_z` delar skalan med zoomen och rutans skala. Nallens vita kant följer regeln (3 + 9 · zoom px).
 - **Djuret** ritas ur riggen (`assets/rekvisita/<djur>-fyra/<djur>-rigg.json`, delarna i `media/<djur>-*.png`) som riggtestet: lagren, vridpunkterna, skuggan mellan delarna och ansiktet (öga, kind, mun med `mun_stil`) i kod. **Sömlöst** (Sanna 21/12: *"polish giraff neck and legs so they are bit more seamless with body"*): där en del ligger över en tidigare dels färg tas den vita kanten bort (`#karna`: vitt har hög blå kanal) och delen tonas ut mjukt ca 30 riggpx inåt (`#tona-in`), så att halsen och de närmre benen växer ur kroppen och kroppen ur de bortre benen; skuggan faller bara utanför kroppen. Fungerar för alla dockor vars färger har låg blå kanal (gula, orange, bruna); en blå eller grå docka behöver en annan nyckel.
-- **Stoppen i rad (22/12):** stopp 2 börjar där stopp 1 slutar (`StoppFilm::new(stopp, Some(&före))`: provets klocka, sträckan, brummet, skramlet och mattan fortsätter). Båda stoppen ritar grannstoppets saker och håller provets träd borta från båda djurens platser, så att landskapet är detsamma i skarven; nallen är tillbaka i vila och fåglarna har tonat ut 1 s före slutet. `main` bygger alla stopp i ordning (`STOPP=2` renderar lejonet, `STOPP=3` zebran).
+- **Stoppen i rad (22/12):** stopp 2 börjar där stopp 1 slutar (`StoppFilm::new(stopp, Some(&före))`: provets klocka, sträckan, brummet, skramlet och mattan fortsätter). Båda stoppen ritar grannstoppets saker och håller provets träd borta från båda djurens platser, så att landskapet är detsamma i skarven; nallen är tillbaka i vila och fåglarna har tonat ut 1 s före slutet. `main` bygger alla stopp i ordning (`STOPP=2` renderar lejonet, `STOPP=3` zebran, `STOPP=4` elefanten).
 - **Närbilden på nallen** zoomar 1,85 (giraffen) och mer, högst 2,6, om djuret annars skulle synas halvt i högerkanten; bilden flyttas då åt vänster och mitten upp så att hela huvudet med öronen får plats (lejonet: 2,3).
 - **Gömstället** är vanliga savannsaker (`Sak`, med `fram`) på djurets djup, eller högt gräs (`media/gras-hogt-1.png`, Flow scene-64 22/12; fler i `gras-hogt-2`, `gras-tuva-1`, `gras-tuva-2`), tätt nog att inget syns genom det, bara ögonen mellan stråna. Djuret står bakom dem och kliver fram åt vänster (det är vänt åt vänster och vänds aldrig), så det som djuret gör något med står till vänster om slutplatsen (giraffens träd).
 
 ## Nytt stopp
 
-En ny `Stopp`-konstant: `djur`, `rigg`, `rigg_h`, `fot` och `nos_x` (dockans höjd, fötternas mitt och nosens x i riggen, mätta ur delarnas alfa), `hojd` (giraffen 640, lejonet 340), `x` (slutplatsen; närbilden på nallen får inte visa djuret halvt vid kanten), `del` (riggens px), `kliv`, `kliv_d`, `kryp`, `saker`, `handling`, `harmning`, `avsked` (nick, eller nick och lägger sig), `ljud` (fil och volym), `repliker` (fil och längd). Lägg också till stoppet i kedjan i `main.rs`. Nya handlingar och härmningar läggs till som varianter i `Handling` och `Harmning` (klara: giraffen äter, lejonet gäspar, nallen sträcker på halsen och gäspar; kvar: zebran springer, elefanten sprutar, nallen klappar och ryggar). Kopiera djurets `cut/*.png` och repliker till `media/`.
+En ny `Stopp`-konstant: `djur`, `rigg`, `rigg_h`, `fot` och `nos_x` (dockans höjd, fötternas mitt och nosens x i riggen, mätta ur delarnas alfa), `hojd` (giraffen 640, lejonet 340), `x` (slutplatsen; närbilden på nallen får inte visa djuret halvt vid kanten), `del` (riggens px), `kliv`, `kliv_d`, `kryp`, `saker`, `handling`, `harmning`, `avsked` (nick, eller nick och lägger sig), `ljud` (fil och volym), `repliker` (fil och längd). Lägg också till stoppet i kedjan i `main.rs`. Nya handlingar och härmningar läggs till som varianter i `Handling` och `Harmning` (klara: giraffen äter, lejonet gäspar, zebran springer, elefanten sprutar; nallen sträcker på halsen, gäspar, klappar och fnissar). Kopiera djurets `cut/*.png` och repliker till `media/`.
 
 ## Rendera
 
@@ -44,6 +44,22 @@ bash verktyg/rendera-plats.sh bash -c "cd produktion/kritans-resa/stopp && cargo
 ```
 
 Stopp 2: samma med `STOPP=2` framför `cargo` och `film/stopp-2.mp4`. Stillbilder: `cargo run --release -q -- frame 4.4s,5.6s,16.8s,21.6s -o prov` i den här mappen (`STOPP=2` för lejonet, utsnitten i `film/stopp-2-utsnitt.jpg`).
+
+## Formleken (22/12)
+
+`src/formlek.rs`, `STOPP=form`, `film/formleken.mp4` (51,1 s): solen, trädet och vattnet ur `SAKER`, ritade med den delade kritkoden (`kritan::kritan_ritar`). `TIDER=1` skriver tiderna. Trädets kontur: `data/form-trad-kontur.json` (kronan i ett drag, sedan stammen, grenarna, kronans undersida och två ljusa streck); `media/form-trad.png` är `akacia-1.png` med vit kant. Fågeln är `rekvisita/fagel-liten` i halva storleken.
+
+Den ligger mellan stopp 2 och 3 och fogas i `film/` med snurran:
+
+```bash
+bash ../../../../verktyg/kritovergang/skarv.sh stopp-2.mp4 formleken.mp4 b-f28d3c m1.mp4
+```
+
+```bash
+bash ../../../../verktyg/kritovergang/skarv.sh m1.mp4 stopp-3.mp4 b-4fae4a-h m2.mp4
+```
+
+Hela: `film/vagen-in-stopp-1-4-med-formleken.mp4` (3:18).
 
 ## Stopp 2, lejonet (22/12, stillbilder visade, inte renderat)
 
@@ -62,3 +78,38 @@ Manen och ögonen syns över det höga gräset (lejonet 340 px, Flow-gräset 290
 Zebran är **vänd åt höger** hela stoppet (`spegel: true`, Sanna 22/12: *"Vänd zebran höger"*), så att den springer framåt med bussen; den vänds aldrig i bild. Trädet med platt topp glider förbi under *"Titta! Där är trädet med platt topp!"* (`forst`), den randiga ryggen syns över busken medan zebran betar (`gom_huvud` −58°), zebran kliver fram åt höger (`kliv` −560) och poppar (`gnagg-gullig-2`). Sedan rullar bussen sakta igen (`Handling::Springer`, fart 0,4) och zebran travar med i samma fart, som riggtestets `RIGG_TRAV` (`trav-3`). Närbild: nallen klappar med sittklippets armar (`Ute::klapp`, `KLAPP_BILD`, en klapp per vartannat hovslag, `klapp-1`). Helbild: bussen stannar, zebran stannar och skakar på huvudet (`Avsked::Skakar`, `gnagg-gullig-8`). Huvudet och öronen ritas hela (`hela`), och kanten tas bort med en egen nyckel för den gräddvita krämen (`nyckel` "0 0 −25 1 23.5"). `STOPP=3`, utsnitten i `film/stopp-3-utsnitt.jpg`.
 
 **Rättat i savannprovet samtidigt:** bakgrundsplattorna sträcks till sin ruta (`preserveAspectRatio="none"`) och den speglade plattan går 1,5 px in under nästa. Förut blev det en gul linje i hela fönstrets höjd vid vissa sträckor.
+
+## Stopp 4, elefanten, det stora ögonblicket (22/12)
+
+| s | Bild | Malin | Ljud |
+|---|---|---|---|
+| 0–5 | helbild: ett trumpetande hörs (0,6) innan något syns, vattenhålet och stenen glider in, trumpetandet igen (3,1) | 1,9 *Hör du?* | `elefant-trut-1` |
+| 5,0 | detalj: snabeln sticker fram bakom stenen och vinkar (elefanten hukar bakom den) | 5,35 *Vem är det där?* | |
+| 6,6–9,3 | elefanten kliver fram till vattenhålet och poppar | 10,0 *En elefant!* | `steg-stor-1`, `pop`, `elefant-trut-2` |
+| 11,8–13,4 | snabeln ner i vattnet, suger | – | `slurp-5` |
+| 14,1–14,9 | sprutar; vattnet träffar rutan 14,5. Nallen rycker bakåt, stora ögon och runt O. Chock 1,2 s | – | `slang-spruta-2`, `plask-stor-4`, `nalle-oj-1` |
+| 15,7 | närbild på nallen, som blir glad och fnissar | 16,0 *Oj! Elefanten sprutar vatten!* | `nalle-fniss-3` |
+| 20,5 | helbild: dropparna rinner på rutan | 20,9 *Nu är rutan alldeles blöt!* | |
+| 23,9 | elefanten lyfter snabeln | 25,0 *Hej då, elefanten!* | `elefant-trut-2` |
+| 26,7–33,3 | tut, bussen kör, rutan torkar | 27,4 *Nu åker vi!* | `leksakstut` |
+
+- **Snabeln** är färdiga böjbilder (`media/elefant-snabel-0…115.png`, `python3 verktyg/snabel_bojar.py assets/rekvisita/elefant-fyra produktion/kritans-resa/stopp/media`), böjda längs mittlinjen från −110° (rakt ner) till +60°. Skriptet skriver också `media/elefant-huvud.png` utan snabel, så kopiera inte dit huvudet ur `cut/`. `snabel_nr` i `src/lib.rs` och `VINKLAR` i skriptet hör ihop.
+- **Vattnet** (`StoppFilm::vatten`) ritas på glaset: framför djuret och fönstret, bakom nallen. Inga droppar på elefantens ansikte, de ser ut som tårar.
+- **Delarna ritas hela** (`hela`), som i riggtestet Sanna godkände, så att örat och benen syns.
+- Manuset har en klapp när rutan är blöt; den är bytt mot fniss (*"clap looks bad"*).
+
+## Slutet (`src/slut.rs`, `STOPP=slut`, 41,3 s, 2026-12-22)
+
+Återblicken, framme och hej då, sett utifrån. Bussen, kameran och nallen i rutan är utsidans (`kresa_utsidan::VagenIn::rita_buss`), djuren är stoppens dockor (`StoppFilm::docka`), trädet, solen och vattnet formlekens bilder.
+
+| s | Bild |
+|---|---|
+| 0–18,5 | bussen kör, *"Oj, vad mycket vi har sett!"*, de fyra djuren kommer in från höger, poppar på sitt ord (3,5 s, sedan var 2,15:e s) och passerar bakom bussen. Solen tänds 12,1 s (1,3 s extra efter den, så att trädet inte skymmer den medan den är ny), trädet, vattnet |
+| 18,5–25,4 | bussen står under trädet, *pschhh*, *"Tack, bussen!"*, tutet svarar |
+| 25,4–31,8 | närmare, nallen vänder sig mot oss |
+| 31,8–35,6 | helbild, djuren har samlats, *"Hej då, savannen!"*, de svarar lite efter varandra |
+| 35,6–41,3 | nallens ansikte, *"Hej då, nallen! Vi ses!"*, kritirisen, 0,6 s svart |
+
+- **Nytt land:** `LANGT`, `HOJD`, `SAMLAD`, `LJUD` och replikernas längd i `slut.rs`, djuren i `main.rs`. Platserna räknas ur tiderna, så saken står rätt i bild när ordet kommer.
+- Kärnfiltren (`karna` m.fl.) ligger nu i dockan med dockans id, så att flera djur med olika `nyckel` kan vara i samma bild. Stoppen och vägen in är pixelidentiska med förut (fem jämförda bilder).
+- Hela avsnittet sätts ihop med [`satt-ihop.sh`](../../../avsnitt/104-bussen-till-savannen/film/satt-ihop.sh).

@@ -1,6 +1,6 @@
 # Kritans resa: utsidan och vägen in (21/12)
 
-Bussen sedd utifrån på platsen, och delen **Vägen in** ur [`format/kritans-resa.md`](../../../format/kritans-resa.md) (filmen 10–23,6 s, direkt efter introt). Byggs en gång: per avsnitt byts bara lagren (`Lager` i `src/lib.rs`) och Malins fyra repliker i `media/`. Används också till **Framme** i slutet av avsnittet (inte byggt än).
+Bussen sedd utifrån på platsen, och delen **Vägen in** ur [`format/kritans-resa.md`](../../../format/kritans-resa.md) (filmen 10–23,6 s, direkt efter introt). Byggs en gång: per avsnitt byts bara lagren (`Lager` i `src/lib.rs`) och Malins fyra repliker i `media/`. Används också till slutet av avsnittet (`../stopp/src/slut.rs`, via `rita_buss`).
 
 Filmer (inte i git): `film/vagen-in.mp4` (delen, 13,6 s) och `film/intro-och-vagen-in.mp4` (introt + kritövergången + delen, 23,6 s).
 

@@ -9,6 +9,8 @@ use kresa_savann::{Prov, Ute};
 use kritan::kritan_ritar as kr;
 use serde_json::Value;
 use std::f64::consts::{PI, TAU};
+pub mod formlek;
+pub mod slut;
 fframes::include_media_dir!(pub struct Bilder, "media");
 
 pub const WIDTH: usize = 1920;
@@ -135,12 +137,12 @@ pub const ZEBRAN: Stopp = Stopp {
 pub const ELEFANTEN: Stopp = Stopp {
     djur: "elefant", spegel: false,
     rigg: include_str!("../../../../assets/rekvisita/elefant-fyra/elefant-rigg.json"), rigg_h: 503., fot: [560., 967.], nos_x: 25.,
-    hojd: 380., x: 1230., del: [150., 720.], kliv: 560., kliv_d: 2.2, kryp: 40.,
+    hojd: 380., x: 1210., del: [130., 800.], kliv: 500., kliv_d: 2.2, kryp: 40.,
     saker: &[
-        Sak { fil: "vattenhal.png", bh: 3.3, dx: -455., h: 118., fram: false },            // vattenhålet, platt på marken
-        Sak { fil: "sten.png", bh: 1259. / 661., dx: 650., h: 430., fram: true },          // snabeln sticker fram bakom stenen
+        Sak { fil: "vattenhal.png", bh: 3.3, dx: -400., h: 118., fram: false },            // vattenhålet, platt på marken
+        Sak { fil: "sten.png", bh: 1259. / 661., dx: 590., h: 430., fram: true },          // snabeln sticker fram bakom stenen
     ],
-    hela: &[],
+    hela: &["ben-1", "ben-2", "ben-3", "ben-4", "body", "huvud"],   // som riggtestet Sanna godkände: örat och benen syns tydligt
     nyckel: "0 0 -6 1 4.9", gom_huvud: 0., forst: Some(("malin-35.m4a", 0.66)),
     handling: Handling::Sprutar,
     harmning: Harmning::Fnissar,
@@ -329,6 +331,8 @@ impl StoppFilm {
                 // vila: svänger lugnt; gömd och i gisspausen: spetsen uppe och vinkar
                 let gom = 1. - mjuk((t - tt.kliv[0]) / 0.8);
                 l.snabel = 4. * (TAU * t / 4.2).sin() + gom * (14. + 16. * (TAU * 0.55 * t).sin()) + 18. * bump(t, tt.pop, 1.0);
+                // hukar bakom stenen, så att bara snabeln syns
+                l.ligg = 80. * (1. - mjuk((t - tt.kliv[0]) / 0.7)); l.ned += l.ligg;
                 // ner i vattnet och suger (små ryck), upp och sprutar, sedan stilla en stund
                 let ner = fonster(t, h, h + 1.6, 0.6);
                 let upp = fonster(t, h + 1.75, h + SPRUT + 1.0, 0.45);
@@ -411,15 +415,21 @@ impl StoppFilm {
                 let fore = |f: &str| lager[..i].iter().filter_map(|(d, tr)| bild(d, tr, f)).collect::<Vec<_>>();
                 let (inne, ute) = (format!("{id}i{i}"), format!("{id}u{i}"));
                 delar.push(fframes::svgr!(<g>
-                    <mask id={inne.clone()} maskUnits="userSpaceOnUse" x="-50" y="-50" width="1124" height="1124"><g filter="url(#tona-in)">{fore("url(#karnavit)")}</g></mask>
-                    <mask id={ute.clone()} maskUnits="userSpaceOnUse" x="-50" y="-50" width="1124" height="1124"><rect x="-50" y="-50" width="1124" height="1124" fill="#FFFFFF" />{fore("url(#karnasvart)")}</mask>
+                    <mask id={inne.clone()} maskUnits="userSpaceOnUse" x="-50" y="-50" width="1124" height="1124"><g filter="url(#tona-in)">{fore(&format!("url(#{id}karnavit)"))}</g></mask>
+                    <mask id={ute.clone()} maskUnits="userSpaceOnUse" x="-50" y="-50" width="1124" height="1124"><rect x="-50" y="-50" width="1124" height="1124" fill="#FFFFFF" />{fore(&format!("url(#{id}karnasvart)"))}</mask>
                     <g mask={format!("url(#{ute})")}><g mask={format!("url(#{mid})")}>{bild(d, tr, "url(#lskugga)")}</g>{bild(d, tr, "")}</g>
-                    <g mask={format!("url(#{inne})")}>{bild(d, tr, "url(#karna)")}</g>
+                    <g mask={format!("url(#{inne})")}>{bild(d, tr, &format!("url(#{id}karna)"))}</g>
                 </g>));
             }
             if d == "huvud" { delar.push(self.ansikte(l, huvud.clone())); }
         }
         fframes::svgr!(<g>
+            <defs>
+                // delens färg utan den vita kanten (vitt har hög blå kanal, giraffens gula och bruna låg), och samma som mask
+                <filter id={format!("{id}karna")} color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={format!("1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  {}", self.stopp.nyckel)} /><feComposite in2="SourceAlpha" operator="in" /></filter>
+                <filter id={format!("{id}karnavit")} color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={format!("0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  {}", self.stopp.nyckel)} /><feComposite in2="SourceAlpha" operator="in" /></filter>
+                <filter id={format!("{id}karnasvart")} color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={format!("0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  {}", self.stopp.nyckel)} /><feComposite in2="SourceAlpha" operator="in" /></filter>
+            </defs>
             <mask id={mid.clone()} maskUnits="userSpaceOnUse" x="-50" y="-50" width="1124" height="1124"><g filter="url(#vitt)">{mask}</g></mask>
             {delar}
         </g>)
@@ -528,7 +538,8 @@ impl StoppFilm {
         let (plask, fniss) = if tt.plask.is_finite() { (fonster(t, tt.plask, tt.m_handl + 0.7, 0.14), fonster(t, tt.harm, tt.harm + 1.3, 0.2)) } else { (0., 0.) };
         let glad = if tt.plask.is_finite() { (glad * (1. - plask)).max(fonster(t, tt.m_handl + 0.9, tt.k3 + 2.2, 0.2)) } else { glad };
         let ryck = ryck + 1.7 * plask + 0.5 * bump(t, tt.plask, 0.5);
-        Ute { forv: plask, hopp: 0.006 * (TAU * 3.2 * t).sin().abs() * fniss, glad, blink: blink(t, &[1.6, 7.9, 13.4, 19.0, 24.2, 27.9]), vrid: 20. + 8. * titta + 6. * fagel, lut: -6. * ryck + 7. * titta,
+        // fnisset: mjuka studsar, 2,3 i sekunden (6 i sekunden såg ut som skakningar)
+        Ute { forv: plask, hopp: 0.007 * (PI * 2.3 * (t - tt.harm)).sin().powi(2) * fniss, glad, blink: blink(t, &[1.6, 7.9, 13.4, 19.0, 24.2, 27.9]), vrid: 20. + 8. * titta + 6. * fagel, lut: -6. * ryck + 7. * titta,
             upp: upp + 0.25 * fagel, gasp, klapp, kbild, fran: if self.start.forst { 1. - mjuk(t / 1.0) } else { 0. }, fran_t: self.start.t0 + t, ..Default::default() }
     }
 
@@ -539,27 +550,29 @@ impl StoppFilm {
         let u0 = t - tt.plask;
         if !u0.is_finite() || u0 < -FLYG { return Svgr::empty(); }
         let sl = |i: f64| { let x = (i * 12.9898).sin() * 43758.5453; x - x.floor() };   // fast slump per droppe
-        let (bla, mork) = ("#8ED4F0", "#4FAED6");
+        let (bla, mork) = ("#6CC4EA", "#3A9BC9");
         let droppe = |x: f64, y: f64, r: f64, lang: f64, op: f64| { let h = r * lang;
             let d = format!("M{x:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {x:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {x:.1} {:.1} Z", y - h, x + 0.75 * r, y - 0.45 * h, x + 1.25 * r, y + r, y + r, x - 1.25 * r, y + r, x - 0.75 * r, y - 0.45 * h, y - h);
             fframes::svgr!(<g opacity={op}><path d={d} fill={bla} stroke={mork} stroke-width={(0.12 * r).max(2.)} stroke-linejoin="round" />
                 <ellipse cx={x - 0.32 * r} cy={y + 0.1 * r} rx={0.16 * r} ry={0.28 * r} fill="#FFFFFF" opacity="0.9" /></g>) };
         let mut ut: Vec<Svgr<'a>> = vec![];
-        // strålen: 44 droppar som lämnar spetsen under 0,75 s, flyger FLYG s i en båge och växer
+        // strålen: ca 60 droppar som lämnar spetsen under 0,75 s, flyger FLYG s i en båge och växer
         let fran = self.djur_px(tt.handl + SPRUT, SPETS);
         let mal = |i: f64| [330. + 1420. * sl(i + 0.3), 150. + 620. * sl(i * 1.7 + 4.)];
-        for i in 0..44 { let i = i as f64;
-            let u = (u0 + FLYG - 0.75 * i / 44.) / FLYG; if !(0. ..1.).contains(&u) { continue; }
-            let m = mal(i); let e = u * u * (1.6 - 0.6 * u);
+        for i in 0..90 { let i = i as f64;
+            let u = (u0 + FLYG - 0.75 * i / 90.) / FLYG; if !(0. ..1.).contains(&u) { continue; }
+            let m = mal(i); if m[0] > fran[0] - 60. && m[1] > fran[1] - 420. { continue; }   // inget sprut över elefantens ansikte
+            let e = u * u * (1.6 - 0.6 * u);
             let (x, y) = (fran[0] + (m[0] - fran[0]) * e, fran[1] + (m[1] - fran[1]) * e - 150. * (PI * u).sin());
-            ut.push(droppe(x, y, 7. + 20. * e, 1.2, 0.95));
+            ut.push(droppe(x, y, 9. + 26. * e, 1.2, 0.95));
         }
         // plasket: stora mjuka fläckar som slår ut på glaset, sjunker lite och tonas bort
         for i in 0..9 { let i = i as f64;
             let u = u0 - 0.08 * i; if !(0. ..1.3).contains(&u) { continue; }
             let (cx, cy) = (420. + 1300. * ((i * 0.382 + 0.55) % 1.), 230. + 430. * sl(i + 21.) + 70. * u * u);
             let r = (70. + 60. * sl(i + 9.)) * (1. - (-u * 14.).exp());
-            let n = 9; let p: Vec<[f64; 2]> = (0..n * 2).map(|k| { let a = PI * k as f64 / n as f64; let q = if k % 2 == 0 { 1. + 0.35 * sl(i * 7. + k as f64) } else { 0.68 }; [cx + r * q * a.cos(), cy + r * q * a.sin()] }).collect();
+            // rund, lite ojämn kant (två vågor), inga spetsar
+            let n = 12; let p: Vec<[f64; 2]> = (0..n * 2).map(|k| { let a = PI * k as f64 / n as f64; let q = 1. + 0.15 * (3. * a + 6. * sl(i + 3.)).sin() + 0.09 * (5. * a + 6. * sl(i + 5.)).sin(); [cx + r * q * a.cos(), cy + r * q * a.sin()] }).collect();
             let mitt = |a: [f64; 2], b: [f64; 2]| [(a[0] + b[0]) / 2., (a[1] + b[1]) / 2.];
             let m0 = mitt(p[2 * n - 1], p[0]); let mut d = format!("M{:.1} {:.1}", m0[0], m0[1]);
             for k in 0..2 * n { let q = mitt(p[k], p[(k + 1) % (2 * n)]); d += &format!(" Q{:.1} {:.1} {:.1} {:.1}", p[k][0], p[k][1], q[0], q[1]); }
@@ -567,10 +580,12 @@ impl StoppFilm {
         }
         // dropparna på glaset: sitter stilla, rinner i små ryck med en smal rand efter sig, torkar när bussen kört en stund
         let torr = 1. - mjuk((t - tt.gas[1]) / 2.5);
-        for i in 0..30 { let i = i as f64;
+        let ansikte = self.djur_px(tt.plask, [250., 700.]);   // inga droppar på elefantens öga och kind (de ser ut som tårar)
+        for i in 0..38 { let i = i as f64;
             let u = u0 - 0.7 * sl(i + 50.); if u < 0. || torr <= 0. { continue; }
             let (x, y0) = (130. + 1660. * ((i * 0.618 + 0.2) % 1.), 130. + 560. * sl(i + 80.));
-            let r = 11. + 15. * sl(i + 33.);
+            let r = 14. + 17. * sl(i + 33.);
+            if (x - ansikte[0]).abs() < 150. && y0 > ansikte[1] - 420. { continue; }
             let v = if i % 3. == 0. { 0. } else { 8. + 30. * sl(i + 61.) };   // var tredje sitter kvar
             let w = u * 0.5 + sl(i); let ryckigt = w.floor() + mjuk(((w - w.floor()) - 0.35) / 0.65) - sl(i).floor() - mjuk((sl(i) - 0.35) / 0.65);
             let y = (y0 + 2. * v * ryckigt).min(890.);
@@ -600,6 +615,30 @@ impl StoppFilm {
     }
 }
 
+/// mjuk övergång inåt: 1 vid kanten, 0 ca 30 px in (oskärpan 16 px), bara inom kärnan
+fn tona_in<'a>() -> Svgr<'a> {
+    fframes::svgr!(<filter id="tona-in" x="-0.1" y="-0.1" width="1.2" height="1.2" color-interpolation-filters="sRGB">
+                    <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="b" />
+                    <feComponentTransfer in="b" result="t"><feFuncA type="linear" slope="-2.2" intercept="2.2" /></feComponentTransfer>
+                    <feFlood flood-color="#FFFFFF" /><feComposite in2="t" operator="in" /><feComposite in2="SourceAlpha" operator="in" />
+                </filter>)
+}
+
+/// platsmattan som i vägen in: 0,22, sänkt till 0,12 under Malin; filen fortsätter från `fran` s
+fn matta(malin: &[(f64, (&str, f64))], fran: f64, slut: f64, inn: f32) -> Vec<AudioTrack<'static>> {
+    let s = |t: f64| Second(t as f32);
+    let mut grans = vec![(0., 0.22)];
+    for &(t0, (_, l)) in malin { grans.push((t0 - 0.1, 0.12)); grans.push((t0 + l + 0.1, 0.22)); }
+    let mut spar = vec![];
+    for (i, &(a, v)) in grans.iter().enumerate() {
+        let b = grans.get(i + 1).map(|g| g.0).unwrap_or(slut);
+        if b <= a { continue; }
+        let (a0, b0) = ((a - 0.15).max(0.), (b + 0.15).min(slut));
+        spar.push(AudioTrack::new("savannmatta-1.m4a", s(a0)..s(b0)).offset((fran + a0) as f32).volume(v).fade_in(if a0 > 0. { 0.3 } else { inn }).fade_out(if b0 < slut { 0.3 } else { 0.6 }));
+    }
+    spar
+}
+
 /// nallens klapp: sittklippets klappbilder (KLAPP_BILD[0] till [1], en klapp per varv) i takt med vartannat hovslag (1,3/s)
 const KLAPP_BILD: [f64; 2] = [10., 20.];
 const KLAPP_TAKT: f64 = 1.3;
@@ -625,16 +664,7 @@ impl Video for StoppFilm {
         let mut malin = vec![(tt.vem, r[0]), (tt.namn, r[1]), (tt.m_handl, r[2]), (tt.m_harm, r[3]), (tt.hejda, r[4]), (tt.aker, r[5])];
         if let Some(f) = self.stopp.forst { malin.insert(0, (1.9, f)); }
         let slut = tt.slut;
-        // platsmattan som i vägen in: 0,22, sänkt till 0,12 under Malin, filen fortsätter där vägen in slutade (13,6 s)
-        let mut grans = vec![(0., 0.22)];
-        for &(t0, (_, l)) in &malin { grans.push((t0 - 0.1, 0.12)); grans.push((t0 + l + 0.1, 0.22)); }
-        let mut spar: Vec<AudioTrack> = vec![];
-        for (i, &(a, v)) in grans.iter().enumerate() {
-            let b = grans.get(i + 1).map(|g| g.0).unwrap_or(slut);
-            if b <= a { continue; }
-            let (a0, b0) = ((a - 0.15).max(0.), (b + 0.15).min(slut));
-            spar.push(AudioTrack::new("savannmatta-1.m4a", s(a0)..s(b0)).offset((self.start.matta + a0) as f32).volume(v).fade_in(if a0 > 0. { 0.3 } else { 0.01 }).fade_out(if b0 < slut { 0.3 } else { 0.6 }));
-        }
+        let spar = matta(&malin, self.start.matta, slut, 0.01);
         let [djur, gomme, handl, fniss, glad] = self.stopp.ljud;
         let st = &self.start;
         // nallens härmning: fnisset efter att halsen sträckts, gäspningen när munnen öppnas
@@ -703,18 +733,7 @@ impl Video for StoppFilm {
         let bild = self.prov.fonsterbild(self.start.t0 + t, s, fart, &fri, landskap, self.nalle(t), over, zoom, ctx);
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {self.prov.defs_z(self.start.t0 + t, zoom.1)}
-            <defs>
-                // delens färg utan den vita kanten (vitt har hög blå kanal, giraffens gula och bruna låg), och samma som mask
-                <filter id="karna" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={format!("1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  {}", self.stopp.nyckel)} /><feComposite in2="SourceAlpha" operator="in" /></filter>
-                <filter id="karnavit" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={format!("0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  {}", self.stopp.nyckel)} /><feComposite in2="SourceAlpha" operator="in" /></filter>
-                // mjuk övergång inåt: 1 vid kanten, 0 ca 30 px in (oskärpan 16 px), bara inom kärnan
-                <filter id="tona-in" x="-0.1" y="-0.1" width="1.2" height="1.2" color-interpolation-filters="sRGB">
-                    <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="b" />
-                    <feComponentTransfer in="b" result="t"><feFuncA type="linear" slope="-2.2" intercept="2.2" /></feComponentTransfer>
-                    <feFlood flood-color="#FFFFFF" /><feComposite in2="t" operator="in" /><feComposite in2="SourceAlpha" operator="in" />
-                </filter>
-                <filter id="karnasvart" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={format!("0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  {}", self.stopp.nyckel)} /><feComposite in2="SourceAlpha" operator="in" /></filter>
-            </defs>
+            <defs>{tona_in()}</defs>
             <rect width="1920" height="1080" fill="#F6EFE4" />
             {bild}
         </svg>)

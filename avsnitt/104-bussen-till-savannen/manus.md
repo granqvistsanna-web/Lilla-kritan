@@ -12,8 +12,8 @@ Sanna 21/12: receptet med alla förslag (*"Take all your recommendations"*), res
 | 2 · Rekvisita | inte börjad | [`bildlista.md`](bildlista.md) |
 | 3 · Röst | inspelad 2026-12-21 (Eleven v4, Malin, stability 0,5, fem tagningar med `verktyg/eleven-tagning.py`, 8–24 s var), delad i 55 filer i `assets/ljud/roster/bussen-till-savannen/` (84 s tal), toppen −3 dBFS. Whisper: alla rader stämmer (*gäspar* hörs som "jäspar", det är rätt uttal), inga filer börjar eller slutar mitt i ett ord. 17 och 18 delades om för hand: *"Hm"* hamnade i slutet av 17 och ligger nu i början av 18 (de första filerna i `produktion/ljud-original/roster/bussen-till-savannen/forsta-delningen/`). ✅ godkänd av Sanna 2026-12-21 (*"Approve the voice"*) | `produktion/ljud-original/roster/bussen-till-savannen/tagning-1.mp3` … `-5.mp3`, [`ljud/provlyssna-104-rost.m4a`](ljud/provlyssna-104-rost.m4a) (alla rader i ordning, 0,7 s emellan, 2:03) |
 | 4 · Ljud | föreslaget i kolumnen *Ljud* nedan, nästan allt finns i ljudbanken | – |
-| 5 · Stillbilder ur scenen | stopp 1 visat 2026-12-21 | `produktion/kritans-resa/stopp/film/stopp-1-utsnitt.jpg` |
-| 6 · Förhandsvisning | vägen in + stopp 1 (52,8 s) på feedbacksidan 2026-12-21, väntar på Sanna | [`produktion/kritans-resa/stopp/`](../../produktion/kritans-resa/stopp/README.md) |
+| 5 · Stillbilder ur scenen | hela avsnittet byggt 2026-12-22 (stopp 1–4, formleken, slutet) | `produktion/kritans-resa/stopp/film/stopp-1-utsnitt.jpg` … `stopp-4-utsnitt.jpg` |
+| 6 · Förhandsvisning | hela avsnittet, 4:06, `film/avsnitt-104.mp4` (`film/satt-ihop.sh`), på feedbacksidan 2026-12-22, väntar på Sanna. Återblicken 3:18, framme 3:36, hej då 3:49 | [`produktion/kritans-resa/stopp/`](../../produktion/kritans-resa/stopp/README.md) |
 
 ## Kort
 
@@ -142,6 +142,8 @@ Filmtid. **Malin** är filnamnen i `rost-N.txt`. Nallens ljud står under *Ljud*
 
 ### Återblick ⚓ (182–202), `rost-5`
 
+**Ändrad 2026-12-22** (inga klistermärken på ramen, Sanna 21/12): i stället för raden på ramen åker bussen, sedd utifrån, förbi de fyra djuren, solen tänds på himlen, och bussen stannar under trädet vid vattnet. Samma repliker, samma ordning. Återblicken och *framme* är en enda tagning, så klippet vid 202 finns inte. Tabellen är den gamla planen.
+
 | Tid | Bild | Malin | Ljud |
 |---|---|---|---|
 | 182 | klipp: detalj på ramens nedre kant, sju klistermärken i rad | 42 *Oj, vad mycket vi har sett!* | |
@@ -155,6 +157,8 @@ Filmtid. **Malin** är filnamnen i `rost-N.txt`. Nallens ljud står under *Ljud*
 | 198–202 | klipp: närbild på nallen, som klappar | – | `klapp`, `brum-gullig-2` |
 
 ### Framme och hej då ⚓ (202–230), `rost-5`
+
+**Byggt 2026-12-22:** på *"Hej då, savannen!"* har de fyra djuren samlats vid trädet och vattnet och svarar med en liten rörelse. Nallen klappar inte och vinkar inte, den blir glad. Inget eget outro: prenumerera-kortet avslutar, som i 103.
 
 | Tid | Bild | Malin | Ljud |
 |---|---|---|---|

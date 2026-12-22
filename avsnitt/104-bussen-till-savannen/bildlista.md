@@ -13,8 +13,8 @@ Det fasta (introts planet, bussen, fönstret, kritan, kritövergången, prenumer
 | 7 | Djur | zebran i profil (travar, skakar på huvudet) | ✅ `zebra-fyra/` (godkänd 21/12, `rekvisita/zebra-fyra.md`); travet och huvudskakningen finns i riggtestet (`RIGG_TRAV=1`) | ☐ |
 | 8 | Djur | elefanten i profil (snabeln i vattnet, sprutar) | ✅ `elefant-fyra/` (godkänd 21/12); snabelns rörelse är ny | ☐ |
 | 9 | Delar som syns först | giraffens hals över akacian, manen i högt gräs, ränderna bakom busken, snabeln bakom en sten | högt gräs ✅ Flow scene-64/65 22/12: `produktion/kritans-resa/stopp/media/gras-hogt-1.png` (lejonet), `gras-hogt-2`, `gras-tuva-1`, `gras-tuva-2`; stenen ur lagren | ☐ |
-| 10 | Formleken | solen (färgad platta), trädet (`akacia-1.png`), vattenhålet | solen: ✅ `rekvisita/sol-gul`; akacian ✅; vattenhålet ✅ `rekvisita/vattenhal` (D, med kontur och fem detaljstreck, 2026-12-21). Fågeln som dricker vid kanten: `rekvisita/fagel-liten` (C, rigg och dricktest, ✅ godkänd 2026-12-21). Konturer för akacian med `verktyg/kontur.py` | ☐ |
-| 11 | Kod | vattendroppar på rutan, klistermärkena på ramen, återblickens rad, kritirisen | ritas i kod | ☐ |
+| 10 | Formleken | solen (färgad platta), trädet (`akacia-1.png`), vattenhålet | solen: ✅ `rekvisita/sol-gul`; akacian ✅; vattenhålet ✅ `rekvisita/vattenhal` (D, med kontur och fem detaljstreck, 2026-12-21). Fågeln som dricker vid kanten: `rekvisita/fagel-liten` (C, rigg och dricktest, ✅ godkänd 2026-12-21). Akacians kontur ✅ `produktion/kritans-resa/stopp/data/form-trad-kontur.json`. Byggd 2026-12-22 | ✅ |
+| 11 | Kod | vattendroppar på rutan, klistermärkena på ramen, återblickens rad, kritirisen | dropparna och kritirisen ✅ i kod. Klistermärkena på ramen och återblickens rad utgår (Sanna 21/12), se `stopp/src/slut.rs` | ✅ |
 
 ## Kamerainställningar
 
