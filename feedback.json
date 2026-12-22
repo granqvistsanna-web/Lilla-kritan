@@ -26274,9 +26274,10 @@
   "sec": 0,
   "tags": [],
   "note": "place text a bit lower",
-  "fixed": false,
+  "fixed": true,
   "at": 1797952232860,
-  "render": "2026-12-22 16:03 (hela filmen, med prenumerera-kortet)"
+  "render": "2026-12-22 16:03 (hela filmen, med prenumerera-kortet)",
+  "fixedAt": 1797959656395
  },
  "iuqb89amp2mxyyfu6d": {
   "ep": "dinoland-1",
