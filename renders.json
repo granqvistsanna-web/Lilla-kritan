@@ -1,5 +1,5 @@
 {
- "at": 1797957609,
+ "at": 1797957610,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/scener/natten",
@@ -7,14 +7,6 @@
    "koad": 1797954928,
    "start": 1797954928,
    "slut": 1797955338,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/105-blunda-blunda/scener/natten",
-   "vad": "kontroll",
-   "koad": 1797954931,
-   "start": 1797954931,
-   "slut": 1797955162,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/shorts/gissa/godnatt/badkar",
    "vad": "render",
    "koad": 1797957568,
-   "start": 1797957568
+   "start": 1797957568,
+   "slut": 1797957608,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/bok",
