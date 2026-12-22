@@ -1,5 +1,5 @@
 {
- "at": 1797977356,
+ "at": 1797977361,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-prov-lugn/satt-ihop.sh",
@@ -47,14 +47,6 @@
    "koad": 1797977036,
    "start": 1797977263,
    "slut": 1797977304,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-de-jingel-b.mp4",
-   "vad": "render",
-   "koad": 1797977072,
-   "start": 1797977073,
-   "slut": 1797977103,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797977353,
-   "start": 1797977354
+   "start": 1797977354,
+   "slut": 1797977361,
+   "kod": 0
   }
  ]
 }
