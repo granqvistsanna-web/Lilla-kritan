@@ -1,5 +1,5 @@
 {
- "at": 1797974378,
+ "at": 1797974393,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -20,14 +20,6 @@
    "koad": 1797974085,
    "start": 1797974085,
    "slut": 1797974260,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797974101,
-   "start": 1797974101,
-   "slut": 1797974132,
    "kod": 0
   },
   {
@@ -81,7 +73,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1797974241
+   "koad": 1797974241,
+   "start": 1797974392
   },
   {
    "text": "okänt jobb",
@@ -103,7 +96,9 @@
    "text": "produktion/youtube/prenumerera/ny/prenumerera-en.mp4",
    "vad": "render",
    "koad": 1797974285,
-   "start": 1797974377
+   "start": 1797974377,
+   "slut": 1797974392,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/stopp/../nalle-flow/plattor/raven-utan-nalle.mp4",
