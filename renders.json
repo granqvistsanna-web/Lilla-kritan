@@ -1,14 +1,6 @@
 {
- "at": 1797950016,
+ "at": 1797950346,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797947922,
-   "start": 1797947922,
-   "slut": 1797947978,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "bash rendera-nalle.sh zebran && bash satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797950013,
-   "start": 1797950013
+   "start": 1797950013,
+   "slut": 1797950345,
+   "kod": 0
   }
  ]
 }
