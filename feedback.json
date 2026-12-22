@@ -26144,5 +26144,25 @@
   "at": 1797922361171,
   "render": "2026-12-22 01:39 (Förhandsvisning (--snabb). Den stora ladan med öppna dörrar, sängen inne i ladan, lammet sover i höet bredvid lyktan, gula huset borta. Sista delen i God natt-mixen.)",
   "fixedAt": 1797924525027
+ },
+ "ksifsfzi2gmxye36it": {
+  "ep": "105",
+  "time": "1:22",
+  "sec": 82,
+  "tags": [],
+  "note": "polish trasition faster",
+  "fixed": false,
+  "at": 1797924940229,
+  "render": "2026-12-22 08:28 (förhandsvisning 3: nya sången, ny lada, kritan ritar sängen)"
+ },
+ "5rt3f05hi1mxye3p1a": {
+  "ep": "105",
+  "time": "2:45",
+  "sec": 165,
+  "tags": [],
+  "note": "bed had jagged cut",
+  "fixed": false,
+  "at": 1797924964222,
+  "render": "2026-12-22 08:28 (förhandsvisning 3: nya sången, ny lada, kritan ritar sängen)"
  }
 }
