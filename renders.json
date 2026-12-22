@@ -1,14 +1,6 @@
 {
- "at": 1797972647,
+ "at": 1797972649,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797971360,
-   "start": 1797971436,
-   "slut": 1797971564,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -124,13 +116,16 @@
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/intro-rod.mp4",
    "vad": "render",
-   "koad": 1797972618
+   "koad": 1797972618,
+   "start": 1797972648
   },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/intro-turkos-en.mp4",
    "vad": "render",
    "koad": 1797972618,
-   "start": 1797972618
+   "start": 1797972618,
+   "slut": 1797972646,
+   "kod": 0
   }
  ]
 }
