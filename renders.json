@@ -1,14 +1,6 @@
 {
- "at": 1797946618,
+ "at": 1797946630,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797945195,
-   "start": 1797945195,
-   "slut": 1797945261,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
@@ -117,7 +109,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797946550,
-   "start": 1797946550
+   "start": 1797946550,
+   "slut": 1797946630,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
