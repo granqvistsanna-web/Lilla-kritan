@@ -19176,5 +19176,13 @@
   "file": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma-en.mp4",
   "status": "granska",
   "name": "Guess the Sound: At Home (engelska)"
+ },
+ "MIX-gissa-ljudet-musikinstrument": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-musikinstrument-1222-2248.mp4",
+  "duration": 329.4,
+  "rendered": "2026-12-22 22:49 (Ny film: tio instrument, kritan målar inne i formen)",
+  "file": "produktion/youtube/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument.mp4",
+  "status": "granska",
+  "name": "Gissa ljudet: musikinstrument"
  }
 }
