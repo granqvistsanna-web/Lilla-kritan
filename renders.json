@@ -1,5 +1,5 @@
 {
- "at": 1797949163,
+ "at": 1797950014,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -120,6 +120,11 @@
    "start": 1797948990,
    "slut": 1797949162,
    "kod": 0
+  },
+  {
+   "text": "bash rendera-nalle.sh zebran && bash satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797950013
   }
  ]
 }
