@@ -1,5 +1,5 @@
 {
- "at": 1797976424,
+ "at": 1797976465,
  "jobb": [
   {
    "text": "rendera-nalle.sh",
@@ -147,6 +147,11 @@
    "vad": "render",
    "koad": 1797976421,
    "start": 1797976422
+  },
+  {
+   "text": "riggtest.py",
+   "vad": "render",
+   "koad": 1797976463
   }
  ]
 }
