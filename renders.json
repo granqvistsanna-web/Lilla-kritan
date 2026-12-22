@@ -1,5 +1,5 @@
 {
- "at": 1797966159,
+ "at": 1797966169,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -120,6 +120,11 @@
    "start": 1797966140,
    "slut": 1797966157,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1797966169
   }
  ]
 }
