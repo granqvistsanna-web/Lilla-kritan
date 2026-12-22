@@ -1,14 +1,6 @@
 {
- "at": 1797959212,
+ "at": 1797959214,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/godnatt/badkar",
-   "vad": "render",
-   "koad": 1797957568,
-   "start": 1797957568,
-   "slut": 1797957608,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/bok",
    "vad": "render",
@@ -93,7 +85,9 @@
    "text": "djur_rund_riggtest.py",
    "vad": "render",
    "koad": 1797958753,
-   "start": 1797958964
+   "start": 1797958964,
+   "slut": 1797959212,
+   "kod": 0
   },
   {
    "text": "bygg.py",
@@ -130,7 +124,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1797959211
+   "koad": 1797959211,
+   "start": 1797959211
   }
  ]
 }
