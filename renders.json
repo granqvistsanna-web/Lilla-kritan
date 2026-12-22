@@ -1,5 +1,5 @@
 {
- "at": 1797943993,
+ "at": 1797943995,
  "jobb": [
   {
    "text": "avsnitt/104-bussen-till-savannen/film/satt-ihop.sh",
@@ -124,12 +124,14 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797943993
+   "koad": 1797943993,
+   "start": 1797943993
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797943993
+   "koad": 1797943993,
+   "start": 1797943993
   }
  ]
 }
