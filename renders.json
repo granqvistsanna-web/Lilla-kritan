@@ -1,5 +1,5 @@
 {
- "at": 1797977261,
+ "at": 1797977264,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -79,7 +79,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1797977036
+   "koad": 1797977036,
+   "start": 1797977263
   },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-de-jingel-a.mp4",
