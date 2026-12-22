@@ -1,5 +1,5 @@
 {
- "at": 1797975050,
+ "at": 1797975075,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,22 +15,6 @@
    "koad": 1797974749,
    "start": 1797974915,
    "slut": 1797974943,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797974822,
-   "start": 1797974822,
-   "slut": 1797974851,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-liggande/intro-v2/intro.mp4",
-   "vad": "render",
-   "koad": 1797974852,
-   "start": 1797974852,
-   "slut": 1797974882,
    "kod": 0
   },
   {
@@ -125,13 +109,17 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797975048,
-   "start": 1797975048
+   "start": 1797975048,
+   "slut": 1797975074,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797975048,
-   "start": 1797975048
+   "start": 1797975048,
+   "slut": 1797975074,
+   "kod": 0
   }
  ]
 }
