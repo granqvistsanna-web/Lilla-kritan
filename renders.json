@@ -1,5 +1,5 @@
 {
- "at": 1797924966,
+ "at": 1797925058,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -120,6 +120,12 @@
    "start": 1797924920,
    "slut": 1797924965,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/105-blunda-blunda/scener/natten",
+   "vad": "förhandsvisning",
+   "koad": 1797925058,
+   "start": 1797925058
   }
  ]
 }
