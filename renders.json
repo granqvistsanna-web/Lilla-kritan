@@ -1,14 +1,6 @@
 {
- "at": 1797922843,
+ "at": 1797922898,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797898225,
-   "start": 1797898421,
-   "slut": 1797898470,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/kudde",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797922841,
-   "start": 1797922841
+   "start": 1797922841,
+   "slut": 1797922898,
+   "kod": 0
   }
  ]
 }
