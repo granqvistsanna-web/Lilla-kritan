@@ -1,5 +1,5 @@
 {
- "at": 1797981012,
+ "at": 1797981014,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
@@ -186,6 +186,12 @@
    "start": 1797980774,
    "slut": 1797980922,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1797981011,
+   "start": 1797981011
   }
  ]
 }
