@@ -1,14 +1,6 @@
 {
- "at": 1797968146,
+ "at": 1797968159,
  "jobb": [
-  {
-   "text": "ark2.sh",
-   "vad": "render",
-   "koad": 1797967361,
-   "start": 1797967361,
-   "slut": 1797967366,
-   "kod": 0
-  },
   {
    "text": "ark2.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797968144,
-   "start": 1797968144
+   "start": 1797968144,
+   "slut": 1797968158,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
