@@ -1,5 +1,5 @@
 {
- "at": 1797982861,
+ "at": 1797982885,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -49,14 +49,6 @@
    "kod": 0
   },
   {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797979193,
-   "start": 1797980515,
-   "slut": 1797980537,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/alfabet/abc-v-recept-3",
    "vad": "förhandsvisning",
    "koad": 1797979236,
@@ -73,7 +65,9 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1797980138,
-   "start": 1797982860
+   "start": 1797982860,
+   "slut": 1797982884,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
