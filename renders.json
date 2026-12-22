@@ -1,14 +1,6 @@
 {
- "at": 1797959229,
+ "at": 1797959276,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/godnatt/bok",
-   "vad": "render",
-   "koad": 1797957568,
-   "start": 1797957613,
-   "slut": 1797957654,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/harborste",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
    "koad": 1797959225,
-   "start": 1797959226
+   "start": 1797959226,
+   "slut": 1797959275,
+   "kod": 0
   }
  ]
 }
