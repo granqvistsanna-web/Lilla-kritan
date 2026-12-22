@@ -1,5 +1,5 @@
 {
- "at": 1797959639,
+ "at": 1797959640,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/mix/farma-mix-pl/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797959638
+   "koad": 1797959638,
+   "start": 1797959638
   }
  ]
 }
