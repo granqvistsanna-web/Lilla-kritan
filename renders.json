@@ -1,14 +1,6 @@
 {
- "at": 1797961835,
+ "at": 1797961862,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/lekplatsen/boll --de",
-   "vad": "render",
-   "koad": 1797959474,
-   "start": 1797959474,
-   "slut": 1797959518,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/gris --de",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/mix/tiergeschichten-2-mix-de/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797961141,
-   "start": 1797961291
+   "start": 1797961291,
+   "slut": 1797961861,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
