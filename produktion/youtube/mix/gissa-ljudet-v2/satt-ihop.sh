@@ -34,7 +34,8 @@ ffmpeg -loglevel error -y -i $E/skrrrrt-kort/skrrrrt-kort-1.m4a -i $E/skrrrrt-ko
 del() {
   local n=$1 ord=$2 in=$3 ut=$4 fil ljud mat g L0 L ex=() fk sist=b0 k=1 mer=0 mat_sist=klipp/${FORDON[$((${#FORDON[@]}-1))]}$S.mp4
   case $ord in
-    intro) fil=$G/intro-ny/intro-med-jingel$S.mp4; ljud=$fil; mat=$fil;;
+    intro) fil=$G/intro-v2/intro$S.mp4; ljud=$fil; mat=$fil;;
+    prenumerera) fil=../gissa-ljudet-hemma/prenumerera/prenumerera$S.mp4; ljud=$fil; mat=$mat_sist; mer=$MER;;   # ../gissa-ljudet-hemma/prenumerera/render.sh: irisen ur papper i stället för svart
     outro) fil=outro/outro$S.mp4; ljud=outro/outro$S-effekter.wav; mat=$mat_sist;;   # samma förstärkning som sista klippet
     *) fil=klipp/$ord$S.mp4; ljud=$fil; mat=$fil; [ -n "$ut" ] && mer=$MER;;
   esac
@@ -42,6 +43,9 @@ del() {
   fk="[0:v]tpad=stop_mode=clone:stop_duration=$mer[b0]"
   if [ -n "$in" ]; then
     ex+=(-framerate 30 -start_number 27 -i $SV/$in/%04d.png); fk="$fk;[$sist][$k:v]overlay=eof_action=pass[b$k]"; sist=b$k; k=$((k+1))
+  fi
+  if [ $n = 01 ]; then   # introt slutar med sitt eget orange svep: dess sista bild tonas över i det här svepet på 6 bildrutor
+    ex+=(-loop 1 -framerate 30 -t 0.2 -i $D/introslut.png); fk="$fk;[$k:v]format=rgba,fade=t=out:st=0:d=0.2:alpha=1[i$k];[$sist][i$k]overlay=eof_action=pass[b$k]"; sist=b$k; k=$((k+1))
   fi
   if [ -n "$ut" ]; then
     ex+=(-itsoffset $(rakna "$L0-0.9") -framerate 30 -i $SV/$ut/%04d.png); fk="$fk;[$k:v]trim=end_frame=27[t$k];[$sist][t$k]overlay=eof_action=pass[b$k]"; sist=b$k
@@ -58,12 +62,13 @@ del() {
 for SPRAK in ${SPRAKEN:-sv en}; do
   [ $SPRAK = sv ] && S="" || S=-en
   UT=$NAMN$S.mp4; D=$T/$SPRAK; mkdir -p $D
-  ORD=(intro "${DJUR[@]}" "${FORDON[@]}" outro); IN=()
+  ORD=(intro "${DJUR[@]}" "${FORDON[@]}" prenumerera outro); IN=()
   for i in "${!ORD[@]}"; do IN[$i]=""; done
   IN[1]=${FARG[0]}; IN[$((1+${#DJUR[@]}))]=${FARG[1]}; IN[$((${#ORD[@]}-1))]=${FARG[2]}
+  ffmpeg -nostdin -loglevel error -y -sseof -0.2 -i $G/intro-v2/intro$S.mp4 -update 1 $D/introslut.png
   # fyra delar åt gången
   pid=(); for i in "${!ORD[@]}"; do
-    del $(printf %02d $i) ${ORD[$i]} "${IN[$i]}" "${IN[$((i+1))]:-}" & pid+=($!)
+    del $(printf %02d $i) ${ORD[$i]} "${IN[$i]}" "$([ $i = 0 ] || echo "${IN[$((i+1))]:-}")" & pid+=($!)
     if [ ${#pid[@]} = 4 ]; then for p in "${pid[@]}"; do wait $p; done; pid=(); fi
   done; for p in ${pid[@]+"${pid[@]}"}; do wait $p; done
   cat $D/[0-9][0-9].rad > $D/delar.txt
@@ -76,12 +81,12 @@ import re, sys
 D, S, srt, kap = sys.argv[1:]
 ms = lambda t: (lambda h, m, s, f: ((int(h) * 60 + int(m)) * 60 + int(s)) * 1000 + int(f))(*re.split('[:,]', t.strip()))
 ut = lambda x: '%02d:%02d:%02d,%03d' % (x // 3600000, x // 60000 % 60, x // 1000 % 60, x % 1000)
-j, rader, kapitel, tyst, svep = 0., [], [], [], []
+j, rader, kapitel, tyst, svep = 0., [], [], [], []; UTAN = ('intro', 'prenumerera', 'outro')
 for rad in open(f'{D}/delar.txt'):
     ord_, farg, L, _ = rad.strip().split('|')
-    s = int(j + .5); kapitel.append(f'{s // 60}:{s % 60:02d} {ord_ if ord_ in ("intro", "outro") else "gissa-" + ord_ + S}')
-    if farg: svep.append(j - .9)
-    if ord_ not in ('intro', 'outro'):
+    s = int(j + .5); kapitel.append(f'{s // 60}:{s % 60:02d} {ord_ if ord_ in UTAN else "gissa-" + ord_ + S}')
+    if farg and len(kapitel) > 2: svep.append(j - .9)   # introts svep har sitt eget ljud
+    if ord_ not in UTAN:
         for b in open(f'klipp/{ord_}{S}.srt', encoding='utf-8').read().strip().split('\n\n'):
             l = b.strip().split('\n'); a, e = l[1].split('-->'); o = round(j * 1000)
             rader.append(f'{len(rader) + 1}\n{ut(ms(a) + o)} --> {ut(ms(e) + o)}\n' + '\n'.join(l[2:]) + '\n')
@@ -94,10 +99,11 @@ PY
   read -r START SLUT SVEP <<< "$(cat $D/tider.txt)"
   python3 musik.py $D/tyst.txt $START $SLUT $D/musik.wav
   k=0; x=""; a=""; s=""; for m in $SVEP; do k=$((k+1)); x="$x[x$k]"; a="$a[x$k]adelay=$m:all=1[s$k];"; s="$s[s$k]"; done
+  # NED: hela mixen ner till ca -17 LUFS (receptets nivå), musiken och lätena lika mycket
   ffmpeg -nostdin -loglevel error -y -f concat -safe 0 -i $D/mp4.txt -i $D/hel.wav -i $D/musik.wav -i $T/svep.wav -filter_complex \
-    "[3]asplit=$k$x;$a[1][2]${s}amix=inputs=$((k+2)):duration=first:normalize=0,alimiter=limit=0.80:level=disabled[a]" \
+    "[3]asplit=$k$x;$a[1][2]${s}amix=inputs=$((k+2)):duration=first:normalize=0,alimiter=limit=0.80:level=disabled,volume=${NED:--1.5}dB[a]" \
     -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart $UT
-  echo "$UT $(langd $UT) s, $k svep, $(lufs $UT) LUFS, förstärkning per del (dB): $(cut -d'|' -f1,4 $D/delar.txt | tr '\n' ' ')"
+  echo "$UT $(langd $UT) s, $k svep + introts, $(lufs $UT) LUFS, förstärkning per del (dB): $(cut -d'|' -f1,4 $D/delar.txt | tr '\n' ' ')"
   [ -n "$BEHALL" ] && cp $D/hel.wav $D/musik.wav $D/tyst.txt "$(dirname "$NAMN")/" || true
   rm -rf $D
 done

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Musikbädden till Gissa ljudet v2: ett spår under hela filmen, loopat skarvfritt, mjukt sänkt under lätena och rösten.
+"""Musikbädden till Gissa ljudet v2: ett spår under hela filmen, loopat skarvfritt, på samma låga nivå hela tiden
+(Sanna 2026-12-22: "keep music at an even low volume"). SANK=-6 sänker den extra under lätena och rösten.
 
   python3 musik.py <tyst.txt> <start> <slut> <ut.wav>     tyst.txt: "start slut" per rad, sekunder i filmen
   python3 musik.py --prov                                  räknar om sänkningen och loopen på testdata
@@ -13,8 +14,8 @@ import numpy as np
 ROT = Path(__file__).resolve().parents[4]
 SPAR = Path(os.environ.get('MUSIK') or ROT / 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a')   # Sannas val 2026-12-22
 SR = 48000
-NIVA = -23.5     # LUFS mellan lätena (lätena och rösten ligger kring -14,5)
-SANK = float(os.environ.get('SANK') or -6)   # dB under lätena och rösten (musikinstrument: -18)
+NIVA = float(os.environ.get('NIVA') or -29.5)   # LUFS hela filmen (lätena och rösten ligger kring -14,5; musikinstrument: -36)
+SANK = float(os.environ.get('SANK') or 0)   # extra dB under lätena och rösten; 0 = jämn nivå
 NER, UPP = 0.7, 1.4    # sekunder: sänks klart innan ljudet börjar, stiger långsamt efter
 IHOP = 1.8        # kortare luckor än så hålls nere (annars pumpar musiken)
 IN, UT = 2.0, 3.0      # tonar in vid introts slut, ut under outrot

@@ -1,6 +1,6 @@
 # Gissa ljudet: format och plan för fler filmer
 
-**Status:** uppdaterat 2026-12-22 efter bygget av version 2 av *Gissa ljudet: djur och fordon* (19 saker, 9:49 på svenska och 10:21 på engelska). Siluettstilen, musiken, fyllningens riktning och outrot utan logotyp är Sannas beslut. Själva filmen väntar på hennes godkännande. Förlaga: `produktion/youtube/mix/gissa-ljudet-v2/` (README:n där visar hur man bygger). Temana nedan är förslag, om inget annat står.
+**Status:** uppdaterat 2026-12-22 efter bygget av version 2 av *Gissa ljudet: djur och fordon* (19 saker, 9:56 på svenska och 10:27 på engelska). Siluettstilen, musiken, fyllningens riktning och outrot utan logotyp är Sannas beslut. Själva filmen väntar på hennes godkännande. Förlaga: `produktion/youtube/mix/gissa-ljudet-v2/` (README:n där visar hur man bygger). Temana nedan är förslag, om inget annat står.
 
 Filen går att ge som den är till Kimi eller Codex. Uppdragen att klistra in ligger sist.
 
@@ -39,16 +39,17 @@ Sedan ca 0,6 s tomt papper, och nästa omgång börjar på samma papper.
 - Inga ord i ljudprompterna som kan läsas upp. Kontrollera varje tagning med whisper.
 
 **Musiken**
-- Ett enda långt spår under hela filmen, från introts slut till outrots slut. Det spelar vidare över flera teckningar och börjar **aldrig** om vid en ny teckning. Det sänks mjukt, 6 dB, under ljudet och rösten.
+- Ett enda långt spår under hela filmen, från introts slut till outrots slut. Det spelar vidare över flera teckningar och börjar **aldrig** om vid en ny teckning. **Jämn och låg volym hela filmen**, inga sänkningar och höjningar runt ljudet och rösten (Sanna 2026-12-22: *"keep music at an even low volume"*).
 - **Spåret:** `assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a`, glatt men inte för piggt, 76 BPM, 4:13, loopas utan skarv. **Sannas val 2026-12-22, standard i alla Gissa-mixar** (`SPAR` i `gissa-ljudet-v2/musik.py`). `MUSIK=<fil>` väljer ett annat spår för en enda film.
 - Reserver i samma mapp, används inte: `glad/gissa-glad-piano.m4a` (86 BPM), `lugn/gissa-ljudet-lugn.m4a` (70 BPM, glesare) och det första spåret `gissa-ljudet-bad.m4a` (75 BPM).
 - Klippen renderas **utan** musik. Musiken läggs på en gång, när hela filmen är ihopsatt.
-- Nivåer i version 2: hela filmen ca −17 LUFS, musiken ca −23 LUFS i pauserna, gissningsljuden 10–13 dB över musiken, toppen högst −1 dBFS.
+- Nivåer: hela filmen ca −17 LUFS, musiken jämnt ca −31 LUFS (`NIVA` i `musik.py`, sedan sänks hela mixen 1,5 dB med `NED` i `satt-ihop.sh`), gissningsljuden och rösten ca 15 dB över musiken, toppen högst −1 dBFS.
 - Ingen ny musik per film. Spåren i `assets/ljud/musik/gissa-ljudet/` återanvänds.
 
 **Övergångar**
 - Inget kritsvep mellan teckningarna: rak skarv på samma tomma papper. Högst tre i filmen: efter introt, mellan två delar och före outrot.
 - **Gäller också mixarna i 16:9 med Gissa teckningen** (Sanna 2026-12-22: *"for the mixes"*). `produktion/youtube/mix/gissa-bygg.sh` gör det själv: svep bara där en ny del börjar (en färg i `DELAR`) och ett enda musikspår. Klippens bild återanvänds, bara ljudet blandas om utan deras egen musik. Bygget stoppar om ett klipp eller en undertext är äldre än scenen, och säger vad som ska göras om. Publicerade mixar byggs inte om. ABC-mixarna har en egen ordning och påverkas inte.
+- **Intro och prenumerera-kort, samma i alla Gissa ljudet-filmer** (Sanna 2026-12-22): introt i `gissa-ljudet-liggande/intro-v2/` och kortet i `gissa-ljudet-hemma/prenumerera/`, där irisen öppnas och sluts i filmens papper. Ordningen är intro, sakerna, prenumerera-kortet, outrot. Mall: `gissa-ljudet-hemma/satt-ihop.sh`.
 - Outrot slutar när figurerna har sjunkit ner och papperet är tomt, **ingen logotyp** (Sanna 2026-12-22: *"this looks ugly remove it"*). `window.UTAN_LOGO = true` i `outro/index.html`.
 
 **Språk och innehåll**
@@ -109,7 +110,7 @@ Starka siluetter och starka ljud.
 **Risker:** Lejonet och flodhästen är båda djupa, och ormen och syrsan båda ljusa och tunna: håll isär dem. Zebran ser ut som en häst i svart. Krokodilens och giraffens ljud är svåra att gissa. Lejonet och krokodilen får inte bli läskiga.
 
 ### 3. Gissa ljudet: musikinstrument
-**Läge 2026-12-22:** påbörjad, bilderna ligger i `assets/rekvisita/gissa-ljudet-musikinstrument/`.
+**Läge 2026-12-22:** filmen byggs på båda språken i `produktion/youtube/mix/gissa-ljudet-musikinstrument/`.
 
 Barnet kan spela med i luften.
 
@@ -128,7 +129,7 @@ Barnet kan spela med i luften.
 
 **Risker:** Triangeln och xylofonen plingar båda, och gitarren och fiolen har nästan samma form: håll isär dem. Triangeln är en tunn siluett och behöver pinnen och ett tydligt hål.
 
-Musiken under måste vara nästan tyst här, annars går instrumenten inte att höra: `SANK=-18` till `musik.py` i stället för 6 dB.
+Musiken under måste vara nästan tyst här, annars går instrumenten inte att höra: jämnt −36 LUFS hela filmen, `NIVA=-36` till `musik.py`.
 
 ### 4–8. Nästa listor
 - **Bygget:** grävmaskin, lastbil som backar, hammare, såg, borr, betongblandare, lyftkran, spade i sand, traktor, tuta. Tar vid efter fordonen.
@@ -285,7 +286,7 @@ Accept only if all are true:
 - No crayon sweep between drawings, at most three in the film.
 - The crayon fill runs in the same direction as the strokes in the silhouette (38 degrees) and stays inside the shape: the crayon paints part by part and lifts between parts, never across empty paper. The outro has no logo.
 - Every sound fits the exact picture shown (a jet picture has a jet sound).
-- Every guess sound is at least 9 dB louder than the music, the film is about -17 LUFS with peaks at -1 dBFS or lower, and no narrator line is cut or overlaps another.
+- The music stays at one even, low level (about -31 LUFS) and never dips or swells around voices or sounds. Every guess sound is at least 12 dB louder than the music, the film is about -17 LUFS with peaks at -1 dBFS or lower, and no narrator line is cut or overlaps another.
 - bash verktyg/qa-film.sh <film.mp4> gives no unexplained flags.
 
 Limits: run heavy jobs through bash verktyg/rendera-plats.sh, at most two at a time. Check free disk space first. Never overwrite a published film or files used by other films. Do not commit, push, upload or publish.
