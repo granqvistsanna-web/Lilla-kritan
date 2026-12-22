@@ -1,14 +1,6 @@
 {
- "at": 1797978200,
+ "at": 1797978212,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797977710,
-   "start": 1797977710,
-   "slut": 1797977753,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -61,7 +53,9 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1797977820,
-   "start": 1797977881
+   "start": 1797977881,
+   "slut": 1797978211,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
