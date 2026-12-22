@@ -1,14 +1,6 @@
 {
- "at": 1797974296,
+ "at": 1797974312,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797973900,
-   "start": 1797973946,
-   "slut": 1797973963,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -141,7 +133,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797974283,
-   "start": 1797974283
+   "start": 1797974283,
+   "slut": 1797974311,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/prenumerera/ny/prenumerera-en.mp4",
