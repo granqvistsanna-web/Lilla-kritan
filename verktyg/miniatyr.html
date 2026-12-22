@@ -247,6 +247,8 @@ const MINIATYRER = [
     sv:{ tid:'2:39', titel:['Blinka','lilla stjärna'], yt:'Blinka lilla stjärna ⭐🌙 | Barnvisa om stjärnan på natthimlen | Lilla Kritan' } },   // bara svenska
   { id:'015', bild:'avsnitt/015-ba-ba-vita-lamm/thumbnail/miniatyr-utan-text.png', farg:'#E05E60',
     sv:{ tid:'1:29', titel:['Bä, bä,','vita lamm'], yt:'Bä, bä, vita lamm 🐑🧦 | Barnvisa om lammet som får strumpor | Lilla Kritan' } },   // bara svenska
+  { id:'104', bild:'avsnitt/104-bussen-till-savannen/thumbnail/miniatyr-utan-text.png', farg:'#4F9A3A', plats:'#D42A20',   // Kritans resa: titeln är alltid Resa till, platsen står i märket (`plats` = märkets färg, `sv.plats` = ordet, Sanna 22/12). Hjälten: STOPP=mini i produktion/kritans-resa/stopp (djuren framför bussen, nallen liten i fönstret); trädets gröna. Tid ur slutfilmen
+    sv:{ tid:'4:06', titel:['Resa','till'], plats:'savannen', lar:'Lär dig djuren', yt:'Bussen till savannen 🚌🦒 | Giraff, lejon, zebra och elefant | Lilla Kritan' } },
   { id:'084', sang:1, bild:'avsnitt/084-ett-tva-tre/thumbnail/miniatyr-utan-text.png', farg:'#4FA83D',   // hjälten: thumbnail/hjalte.mjs (scenen vid 1:41,5 spegelvänd, grodan skrattar med armarna upp och de tre kycklingarna flyttade bredvid, Sanna 17/12); grodans gröna (gult är 083). Tid ur slutfilmen
     sv:{ tid:'2:20', titel:['Ett, två,','tre'], lar:'Lär dig räkna',  yt:'Ett, två, tre 🐣🐸 | Räknesång för barn – tre ägg blir tre kycklingar | Lilla Kritan' } },
   { id:'081', sang:1, bild:'avsnitt/081-lilla-morot-i-boken/thumbnail/miniatyr-utan-text.png', farg:'#F58A2C', hjalte:[1.15, 660, 590],   // scenen boken vid 2:01: kaninen kramar den stora moroten; morotens orange. Tid ur slutfilmerna
@@ -588,7 +590,7 @@ for (let i = MINIATYRER.length - 1; i >= 0; i--) {
 // Flow-hjältar (Sanna 2026-12-18): en ny hjältebild gjord i Google Flow ur avsnittets egen hjälte och figurens godkända
 // v2-konst, sparad i thumbnail/flow/. Raden NNN-flow är A-raden med bara hjältebilden bytt och renderas till
 // thumbnail/flow/miniatyr-strimma*.png, så att A- och B-bilderna ligger kvar.
-const FLOW = ['054', '057', '061', '023', '024', '020', '021', '026', '027', '028', '049', '058', '004', '012', '014', '031', '007', '033', '003', '019', '030', '013', '052', '017', '055', '005', '006', '008', '011', '022', '029', '037', '053', '056', '059', '060',   // 19/12 kväll: tolv till (Nano Banana 2.1)
+const FLOW = ['104', '054', '057', '061', '023', '024', '020', '021', '026', '027', '028', '049', '058', '004', '012', '014', '031', '007', '033', '003', '019', '030', '013', '052', '017', '055', '005', '006', '008', '011', '022', '029', '037', '053', '056', '059', '060',   // 19/12 kväll: tolv till (Nano Banana 2.1)
   'mix-1', 'mix-3', 'mix-4', 'mix-5', 'mix-6', 'mix-7', 'mix-8', 'mix-9', 'mix-10', 'jul-mix', 'tittut-mix', 'leka-mix',
   'abc-i-p-en', 'abc-a-h-en', 'little-animal-stories-en', 'little-animal-stories-2-en', 'christmas-stories-en', 'gissa-ljudet-mix',
   'vardagsberattelser-mix', 'tiergeschichten-mix-de', 'mix-2', 'mix-abc-a-d', 'mix-abc-e-h'];   // de sista mixarna 21/12 (Nano Banana 2.1, avsnittets Flow-hjälte eller nuvarande hjälten som referens); gissa-ljudet-mix 21/12 (Nano Banana 2.1, kon ur filmen + tag-v2 som referens)   // engelska mixarna 19/12 (Nano Banana 2.1, nuvarande hjälten som referens + 052:s Flow-bild som stil)   // mixarna 18/12 kväll (Nano Banana 2.1), sparade i mixens egen thumbnail/flow/
@@ -629,7 +631,7 @@ async function rita() {
   }
   for (const svg of document.querySelectorAll('svg[data-id]')) {
     const m = MINIATYRER.find(x => x.id === svg.dataset.id);
-    await miniatyr.strimma(svg.querySelector('.topp'), { farg: m.farg, titel: m[lang].titel, cirkel: m[lang].cirkel || [minuter(m[lang].tid), 'min'], jul: m.jul, abc: m.abc, etikett: m[lang].etikett, del: m.del, sang: m.sang, cirkelHoger: m.cirkelHoger, lar: m[lang].lar, kanal: medKanal ? KANAL[lang] : '' });
+    await miniatyr.strimma(svg.querySelector('.topp'), { farg: m.farg, titel: m[lang].titel, cirkel: m[lang].cirkel || [minuter(m[lang].tid), 'min'], jul: m.jul, abc: m.abc, etikett: m[lang].etikett, del: m.del, sang: m.sang, cirkelHoger: m.cirkelHoger, plats: m.plats && { ord: m[lang].plats, farg: m.plats }, lar: m[lang].lar, kanal: medKanal ? KANAL[lang] : '' });
   }
   document.body.dataset.klar = '1';
 }

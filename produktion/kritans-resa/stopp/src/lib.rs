@@ -10,6 +10,7 @@ use kritan::kritan_ritar as kr;
 use serde_json::Value;
 use std::f64::consts::{PI, TAU};
 pub mod formlek;
+pub mod miniatyr;
 pub mod slut;
 fframes::include_media_dir!(pub struct Bilder, "media");
 

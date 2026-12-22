@@ -165,10 +165,19 @@ function larEtikett(g, lar) {
   Object.entries({ x: x0, y: 34, width: w + 60, height: 78, rx: 39, fill: '#FFD43B', stroke: '#fff', 'stroke-width': 7 }).forEach(([k, v]) => r.setAttribute(k, v));
 }
 
-async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null, etikett = '', del = '', sang = false, cirkelHoger = false, lar = '' }) {
+// Platsen som ett utbytbart klistermärke (Kritans resa, Sanna 2026-12-22: "savannen in a badge that can be swapped out for different
+// videos"): titeln är alltid "Resa / till" och bara märkets ord och färg byts. En kritfärgad skylt med vit kant, över strimmans kant.
+function platsMarke(g, { ord, farg }) {
+  const m = el('g', { transform: 'translate(262 574) rotate(-7)', filter: 'url(#mi-skugga)' }, g), r = el('g', {}, m);
+  const t = text(ord, 0, 33, 104, 400, ljushet(farg) > 0.4 ? MORK_TEXT : '#fff', m), w = Math.max(300, t.getComputedTextLength() + 72);
+  el('rect', { x: -w / 2 - 11, y: -77, width: w + 22, height: 154, rx: 50, fill: '#fff' }, r);
+  el('rect', { x: -w / 2, y: -66, width: w, height: 132, rx: 40, fill: farg, filter: 'url(#mi-vax-latt)' }, r);
+}
+
+async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null, etikett = '', del = '', sang = false, cirkelHoger = false, lar = '', plats = null }) {
   if (jul) cirkel = [];
   const svg = parent.ownerSVGElement; defs(svg);
-  await document.fonts.load('600 100px Fredoka', titel.join(' ') + kanal + etikett + lar + '0123456789 min');
+  await document.fonts.load('600 100px Fredoka', titel.join(' ') + (plats?.ord || '') + kanal + etikett + lar + '0123456789 min');
   const vb = svg.viewBox.baseVal, box = svg.getBoundingClientRect(), k = Math.max(box.width / vb.width, box.height / vb.height), w = box.width / k, h = box.height / k;
   const g = el('g', { transform: `translate(${(vb.width - w) / 2} ${(vb.height - h) / 2}) scale(${w / 1280})` }, parent);
   const ljus = ljushet(farg) > 0.4, fg = ljus ? MORK_TEXT : '#fff';   // ljusa färger (gult, vitt, rosa) får mörk text
@@ -203,6 +212,9 @@ async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = nul
     text(etikett, 222, 414, 200, 380, fg, t);
     text(titel[0], 222, 522, 104, 350, fg, t);
     text(titel[1], 222, 622, 104, 340, fg, t);
+  } else if (plats) {   // Kritans resa: två korta rader, platsen i märket under
+    text(titel[0], 222, 354, 158, 370, fg, t);
+    text(titel[1], 222, 474, 124, 333, fg, t);
   } else {
     text(titel[0], 222, 394, 172, 370, fg, t);
     if (titel[1]) text(titel[1], 222, 512, 110, 333, fg, t);   // en rad: "Julmix"
@@ -211,6 +223,7 @@ async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = nul
   if (jul) julpynt(g, jul.lucka);
   if (del) delMarke(cirkelHoger ? el('g', { transform: 'translate(0 -40)' }, g) : g, del);
   if (sang) notMarke(g, ljus);
+  if (plats) platsMarke(g, plats);
   if (lar) larEtikett(g, lar);
   return g;
 }

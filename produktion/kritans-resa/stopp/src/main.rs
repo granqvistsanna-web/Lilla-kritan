@@ -17,6 +17,7 @@ fn main() -> ExitCode {
     let elefanten = StoppFilm::new(ELEFANTEN, Some(&zebran));
     lejonet.satt_nasta(&zebran);
     zebran.satt_nasta(&elefanten);
+    if val == "mini" { return kor(&kresa_stopp::miniatyr::Miniatyr::new([giraffen, lejonet, zebran, elefanten])); }   // miniatyrens hjältebild
     // STOPP=slut: återblicken, framme och hej då (src/slut.rs)
     if val == "slut" { let f = kresa_stopp::slut::SlutFilm::new([giraffen, lejonet, zebran, elefanten]); if std::env::var("TIDER").is_ok() { f.skriv(); } return kor(&f); }
     let video = match val.as_str() { "2" => lejonet, "3" => zebran, "4" => elefanten, _ => giraffen };

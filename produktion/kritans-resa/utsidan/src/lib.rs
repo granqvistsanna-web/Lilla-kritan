@@ -98,6 +98,8 @@ pub struct VagenIn {
     prov: Prov,
     /// brännvidden i px (bildens halva höjd / tan(FOV/2)), samma som kameran projicerar med
     pub f: f32,
+    /// nallens huvud i det bakre fönstret (m): ca 2,1 cm i det 5,8 cm höga fönstret, himmel ovanför (miniatyren har den större)
+    pub nalle_h: f32,
     /// nallens huvud i nallebilden i vila (mitt och höjd i px): nallen läggs i fönstret efter vilan, så att hoppet syns
     nalle_vila: ([f64; 2], f64),
 }
@@ -133,7 +135,7 @@ impl VagenIn {
         let kam = Camera::perspective(FOV).position(Vec3::ZERO).look_at(-Vec3::Z);
         let f = kam.project(vec3(0., 1., -10.), WIDTH as f32, HEIGHT as f32).map_or(2166., |q| (540. - q.y) * 10.);
         VagenIn { lager, scen: sc, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).exposure(1.0),
-            buss: buss.root, hjul, prov, f, nalle_vila: (c, h) }
+            buss: buss.root, hjul, prov, f, nalle_h: 0.021, nalle_vila: (c, h) }
     }
 
     fn kamera(&self, p: Vec3) -> Camera { Camera::perspective(FOV).position(p).look_at(p - Vec3::Z).clip(0.02, 60.) }
@@ -183,7 +185,7 @@ impl VagenIn {
         let (nalle, _, _) = self.prov.nalle_ute(t, ute);
         let (fx, fw) = FONSTER[NALLE_F];
         let mal = lok(vec3(fx - fw + 0.032, FONSTER_Y - 0.015, Z_INNE));
-        let huvud = (self.f / (k.z - Z_INNE) * 0.021) as f64;   // huvudet ca 2,1 cm i det 5,8 cm höga fönstret, himmel ovanför
+        let huvud = (self.f / (k.z - Z_INNE) * self.nalle_h) as f64;   // huvudet ca 2,1 cm i det 5,8 cm höga fönstret, himmel ovanför
         let ns = huvud / self.nalle_vila.1;
         let nalle_tr = format!("{} translate({:.2} {:.2}) scale({ns:.5}) translate({:.2} {:.2})", vrid_tr(mal), mal[0], mal[1], -self.nalle_vila.0[0], -self.nalle_vila.0[1]);
         // ryggsäcken i det främre fönstret, botten under listen (den står på sätet)
