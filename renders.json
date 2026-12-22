@@ -1,14 +1,6 @@
 {
- "at": 1797953088,
+ "at": 1797953148,
  "jobb": [
-  {
-   "text": "produktion/youtube/prenumerera/prenumerera.mp4",
-   "vad": "sätter ihop",
-   "koad": 1797952087,
-   "start": 1797952087,
-   "slut": 1797952157,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
@@ -136,7 +128,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797953086,
-   "start": 1797953086
+   "start": 1797953086,
+   "slut": 1797953147,
+   "kod": 0
   }
  ]
 }
