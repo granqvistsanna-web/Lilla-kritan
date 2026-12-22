@@ -1,0 +1,24 @@
+{
+ "mal_lufs": -23,
+ "reaktioner": [
+  {"namn": "Hej", "nar": "nallen vinkar på \"Hej, nallen!\"", "filer": ["brum-hej/brum-hej-2", "nalle-hej/nalle-hej-1", "nalle-hej/nalle-hej-2"]},
+  {"namn": "Hej då", "nar": "avsked: djuret nickar, slutet av filmen", "filer": ["nalle-hejda/nalle-hejda-1", "nalle-hejda/nalle-hejda-2", "nalle-hejda/nalle-hejda-3"]},
+  {"namn": "Ooo", "nar": "kritan flyger in och börjar rita, något syns långt bort", "filer": ["nalle-ooo/nalle-ooo-1", "nalle-ooo/nalle-ooo-2", "nalle-ooo/nalle-ooo-3"]},
+  {"namn": "Hmm", "nar": "nallen tittar på strecken och funderar", "filer": ["nalle-hmm/nalle-hmm-1", "nalle-hmm/nalle-hmm-2", "nalle-hmm/nalle-hmm-3", "nalle-hmm/nalle-hmm-4"]},
+  {"namn": "Undrar", "nar": "en längre fråga: vad är det där?", "filer": ["nalle-undrar/nalle-undrar-1", "nalle-undrar/nalle-undrar-2", "nalle-undrar/nalle-undrar-3"]},
+  {"namn": "Åh", "nar": "bilden fylls i, något poppar fram", "filer": ["nalle-ah/nalle-ah-1", "nalle-ah/nalle-ah-2"]},
+  {"namn": "Aaa", "nar": "nallen förstår: \"aha, en sol!\" (efter Malins ord)", "filer": ["nalle-aaa/nalle-aaa-1", "nalle-aaa/nalle-aaa-2", "nalle-aaa/nalle-aaa-3"]},
+  {"namn": "Wow", "nar": "det stora: ett berg, en val, en vacker teckning", "filer": ["nalle-wow/nalle-wow-1", "nalle-wow/nalle-wow-2"]},
+  {"namn": "Oj", "nar": "nallen rycker till, vatten på rutan", "filer": ["nalle-oj/nalle-oj-4", "nalle-oj/nalle-oj-1", "nalle-oj/nalle-oj-2", "nalle-oj/nalle-oj-3"]},
+  {"namn": "Ja", "nar": "nallen svarar på en fråga: \"Vill du fika?\"", "filer": ["nalle-ja/nalle-ja-1", "nalle-ja/nalle-ja-2"]},
+  {"namn": "Glad", "nar": "nallen ler eller gungar, utan ord", "filer": ["nalle-glad/nalle-glad-1", "nalle-glad/nalle-glad-2"]},
+  {"namn": "Fniss", "nar": "något roligt, efter det stora ögonblicket", "filer": ["nalle-fniss/nalle-fniss-4", "nalle-fniss/nalle-fniss-5", "nalle-fniss/nalle-fniss-1", "nalle-fniss/nalle-fniss-2", "nalle-fniss/nalle-fniss-3"]},
+  {"namn": "Tack", "nar": "efter Malins \"Tack, kritan!\"", "filer": ["nalle-tack/nalle-tack-1", "nalle-tack/nalle-tack-2", "nalle-tack/nalle-tack-3"]},
+  {"namn": "Mums", "nar": "nallen dricker varm mjölk, efter klunken", "filer": ["nalle-mums/nalle-mums-1"]},
+  {"namn": "Nöjd", "nar": "mysigt, varmt, nos mot nos", "filer": ["nalle-nojd/nalle-nojd-1", "nalle-nojd/nalle-nojd-2", "nalle-nojd/nalle-nojd-3"]},
+  {"namn": "Brr", "nar": "kallt: isen, snön, vinden", "filer": ["nalle-brr/nalle-brr-1"]},
+  {"namn": "Gäspar", "nar": "nallen är trött eller härmar en gäspning", "filer": ["nalle-gasp/nalle-gasp-3", "nalle-gasp/nalle-gasp-1"]},
+  {"namn": "Ledsen", "nar": "något är lite tråkigt (sällan)", "filer": ["nalle-gasp/nalle-gasp-2"]},
+  {"namn": "Brum", "nar": "nallen nynnar för sig själv medan bussen kör", "filer": ["nalle-brum/nalle-brum-4", "nalle-brum/nalle-brum-6", "nalle-brum/nalle-brum-3", "nalle-brum/nalle-brum-7"]}
+ ]
+}

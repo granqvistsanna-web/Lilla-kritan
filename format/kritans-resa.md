@@ -15,7 +15,7 @@ Nallen åker buss till ett nytt land eller en ny natur och tittar ut genom föns
 
 Sannas val 21/12 (*"Take all your recommendations"*): bussen visas på platsen och kameran går in till nallen i fönstret, sedan Malin vid fönstret; ingen påstigning; fyra stopp och en gissningslek (nu fikapausen); återblicken säger alla sju orden; nallen kliver inte av.
 
-**Resenären är nallen** (Sanna 21/12), sedan 22/12 en **2D-nalle ur Google Flow** med ansiktet ritat i kod, i stället för 3D-nallen. Allt om den står under **Nallen ur Flow** nedan. Den vinkar på *"Hej, nallen!"* och på hej då, och svarar annars med ansiktet, kroppen och brum (`brum-gullig`, karta över nalleljuden i `assets/ljud/effekter/nalle-brum/`). Bara vinken på hej får ett brum som säger "hej": `brum-hej-2` (Sanna 22/12: *"use another hej hej less slow"*). `brum-gullig-1`/`1b` låter som engelska "Hello!" och används inte.
+**Resenären är nallen** (Sanna 21/12), sedan 22/12 en **2D-nalle ur Google Flow** med ansiktet ritat i kod, i stället för 3D-nallen. Allt om den står under **Nallen ur Flow** nedan. Den vinkar på *"Hej, nallen!"* och på hej då, och svarar annars med ansiktet, kroppen och brum (`brum-gullig`, karta över nalleljuden i `assets/ljud/effekter/nalle-brum/`). **Nya resor väljer nallens ljud i [nallens ljudkarta](../assets/ljud/effekter/nalle-brum/README.md)**, reaktion för reaktion och med kartans dB-tal, så att nallen låter likadan i alla filmer (Sanna 22/12: *"consistant for all videos"*). Lyssna i `verktyg/nalleljud.html`. Bara vinken på hej får ett brum som säger "hej": `brum-hej-2` (Sanna 22/12: *"use another hej hej less slow"*). `brum-gullig-1`/`1b` låter som engelska "Hello!" och används inte.
 
 Tiderna är 104:s, med fikapausen efter stopp 3:
 
@@ -68,7 +68,7 @@ Ersatte formleken på ren botten i 104: samma tre saker och samma gissning, men 
 | 0–2,4 | bussen bromsar och stannar, nallen vänder sig mot oss | – |
 | 2,9 | | *"Nu tar bussen en paus."* |
 | 5,2 | | *"Vill du fika och lära dig mer om savannen, nallen?"* |
-| 8,1 | nallen blir glad och brummar (`brum-gullig-2`, inget "hej") | – |
+| 8,1 | nallen blir glad och svarar *"Jaa!"* (`nalle-ja-1`; 104 har `brum-gullig-2`) | – |
 | 10,1 | | *"Ja, vad kul!"* |
 | 11,8–13,3 | färgad **rullgardin** ner i fönstret bakom nallen, som vänder sig dit | – |
 | 13,5–62 | tre saker, ca 15 s var (nedan). Rakt byte till en ny färg på rullgardinen för varje sak | |
@@ -78,7 +78,7 @@ Ersatte formleken på ren botten i 104: samma tre saker och samma gissning, men 
 | 68,0–69,3 | rullgardinen upp, landskapet är tillbaka | *"Nu åker vi!"* |
 | 70,7 | tut, bussen kör, nallen vänder sig mot fönstret | – |
 
-**En sak:** kritan flyger in och ritar i 4 s, *"Hm … vad blir det?"*, gisspaus 3 s, bilden fylls i inifrån, pop, *"En sol!"*, en liten rörelse och en enkel sak om den. Nallen tittar på kritan medan den ritar och reagerar sedan på varje sak: blundar i solvärmen, tittar upp mot trädkronan, dricker som djuren.
+**En sak:** kritan flyger in och ritar i 4 s, *"Hm … vad blir det?"*, gisspaus 3 s, bilden fylls i inifrån, pop, *"En sol!"*, en liten rörelse och en enkel sak om den. Nallen tittar på kritan medan den ritar och reagerar sedan på varje sak: blundar i solvärmen, tittar upp mot trädkronan, dricker som djuren. Ljuden: *Ooo* när kritan börjar, *Hmm* mitt i, tyst i gisspausen, *Åh* eller *Wow* när bilden fylls i, *Aaa* efter Malins ord; två eller tre av dem per sak (se nallens ljudkarta).
 
 **De tre sakerna berättar om platsen** (Sanna 22/12: *"tänker tre saker som typ finns i landet, typ på savannen är det varmt"*). De är **inte djur**, helst saker som redan glidit förbi i fönstret utan namn, och kommer alltid i samma ordning:
 

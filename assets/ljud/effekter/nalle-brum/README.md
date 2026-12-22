@@ -1,5 +1,47 @@
 # Nallens ljud (Kritans resa)
 
+**Kartan för alla filmer.** Välj ljud efter reaktion här, så låter nallen likadan i varje resa. Lyssna i [`verktyg/nalleljud.html`](../../../../verktyg/nalleljud.html). Kartan byggs ur `verktyg/nalleljud.json` (`python3 verktyg/nalleljud.py`), så ändra där, inte i tabellen.
+
+<!-- karta -->
+| Reaktion | När | Filer (dB i mixen) |
+|---|---|---|
+| **Hej** | nallen vinkar på "Hej, nallen!" | `brum-hej-2` −8,2 · `nalle-hej-1` −4,4 · `nalle-hej-2` −4,0 |
+| **Hej då** | avsked: djuret nickar, slutet av filmen | `nalle-hejda-1` −6,3 · `nalle-hejda-2` −5,2 · `nalle-hejda-3` −8,4 |
+| **Ooo** | kritan flyger in och börjar rita, något syns långt bort | `nalle-ooo-1` −16,3 · `nalle-ooo-2` −16,3 · `nalle-ooo-3` −11,7 |
+| **Hmm** | nallen tittar på strecken och funderar | `nalle-hmm-1` −11,2 · `nalle-hmm-2` −15,5 · `nalle-hmm-3` −16,7 · `nalle-hmm-4` −17,6 |
+| **Undrar** | en längre fråga: vad är det där? | `nalle-undrar-1` −18,3 · `nalle-undrar-2` −19,3 · `nalle-undrar-3` −17,4 |
+| **Åh** | bilden fylls i, något poppar fram | `nalle-ah-1` −6,4 · `nalle-ah-2` −10,0 |
+| **Aaa** | nallen förstår: "aha, en sol!" (efter Malins ord) | `nalle-aaa-1` −16,2 · `nalle-aaa-2` −14,7 · `nalle-aaa-3` −7,7 |
+| **Wow** | det stora: ett berg, en val, en vacker teckning | `nalle-wow-1` −15,9 · `nalle-wow-2` −8,6 |
+| **Oj** | nallen rycker till, vatten på rutan | `nalle-oj-4` −7,6 · `nalle-oj-1` −15,2 · `nalle-oj-2` −18,7 · `nalle-oj-3` −15,4 |
+| **Ja** | nallen svarar på en fråga: "Vill du fika?" | `nalle-ja-1` −6,3 · `nalle-ja-2` −9,0 |
+| **Glad** | nallen ler eller gungar, utan ord | `nalle-glad-1` −10,1 · `nalle-glad-2` −15,0 |
+| **Fniss** | något roligt, efter det stora ögonblicket | `nalle-fniss-4` −2,7 · `nalle-fniss-5` −2,2 · `nalle-fniss-1` −12,4 · `nalle-fniss-2` −15,1 · `nalle-fniss-3` −12,9 |
+| **Tack** | efter Malins "Tack, kritan!" | `nalle-tack-1` 0,2 · `nalle-tack-2` −3,4 · `nalle-tack-3` −1,7 |
+| **Mums** | nallen dricker varm mjölk, efter klunken | `nalle-mums-1` −12,7 |
+| **Nöjd** | mysigt, varmt, nos mot nos | `nalle-nojd-1` −14,0 · `nalle-nojd-2` −18,2 · `nalle-nojd-3` −19,2 |
+| **Brr** | kallt: isen, snön, vinden | `nalle-brr-1` −7,9 |
+| **Gäspar** | nallen är trött eller härmar en gäspning | `nalle-gasp-3` −15,3 · `nalle-gasp-1` −17,7 |
+| **Ledsen** | något är lite tråkigt (sällan) | `nalle-gasp-2` −13,9 |
+| **Brum** | nallen nynnar för sig själv medan bussen kör | `nalle-brum-4` −10,5 · `nalle-brum-6` −12,3 · `nalle-brum-3` −7,6 · `nalle-brum-7` −16,6 |
+<!-- /karta -->
+
+**Så används de**
+- **dB-talet är volymen i mixen.** Med det talet hamnar alla på samma styrka (starkaste 0,4 s på −23 LUFS). Vill du ha nallen starkare eller svagare i en film, lägg till samma tal på alla.
+- **Första filen i raden är förstahandsvalet.** Ta nästa när reaktionen kommer igen, aldrig samma fil två gånger i rad.
+- **En reaktion per händelse**, och aldrig ovanpå Malin: 0,4 s efter hennes replik eller innan den börjar. Nallen säger aldrig svaret före barnet.
+- **När kritan ritar** (en sak i fikapausen): *Ooo* när kritan börjar → *Hmm* mitt i ritandet → tyst i gisspausen → *Åh* eller *Wow* när bilden fylls i → Malin säger ordet → *Aaa* eller *Glad*. Välj två eller tre av dem per sak och byt mellan sakerna. *Tack* kommer efter Malins *"Tack, kritan!"*.
+- **Rösten är låg och mjuk** (ca 100–300 Hz). `brum-gullig` 2, 3, 5 och 7 är en ljusare björnunge. De finns kvar i 104, som är godkänd, men tas inte i nya resor: använd *Glad*, *Fniss*, *Hmm* och *Ja*.
+- `nalle-ledsen-1` och `nalle-undrar-4` är också ljusa och är inte med i kartan.
+
+## Nya ljud 2026-12-22
+
+Sanna: *"low cute teddy sound lik hej ooo hmm aaa wwow"*, *"map them collect them so they are easy to use consistant for all videos"*. 12 nya mappar och nya tagningar i `nalle-oj` (4) och `nalle-fniss` (4–5). Orden och utropen är **en fast röst**: Bengt i ElevenLabs v4 (`kkwvaJeTPw4KK0sBdyvD`), taggen `[cute cartoon teddy bear voice]`, stability 0,4. Hummandet är ElevenLabs Sound Effects, influence 0,55. Vill du ha ett nytt ord till nallen, gör det med samma röst och tagg. Prompterna och alla tagningar ligger i `produktion/ljud-original/effekter/nalle-reaktioner/` (bara lokalt, inte i git); `valj.py` visar vilken tagning som blev vilken fil. Valda på tonhöjd, whisper och blindlyssning med Gemini 4 Hydrogen. **Godkända av Sanna 2026-12-22** (*"Sounds good"*).
+
+Lärdomar: "small and cute" i en SFX-prompt ger en ljus barnröst (300–600 Hz), "deep bass" ger morr. `[softly]` i v4 ger viskning. Kolla alltid *Tack*: två tagningar lät som ett engelskt svärord och är bortvalda.
+
+## Kartläggningen 21/12
+
 Kartlagt 21/12 (*"just map these and make more teddy sounds to use later"*). Känslan är satt efter lyssning med Gemini 4 Hydrogen via OpenRouter, blint utan filnamn för de nya. Inget av ljuden säger ord och inget låter skrämmande. Ett morr som kunde skrämma och ett glatt som sa "hi" är kastade. Ljudstyrkan varierar mycket (-4 till -19 LUFS): ställ volymen så att brummet hamnar runt -23 LUFS i mixen, som hejet.
 
 | Mapp | Fil | Känsla | LUFS | Källa |
@@ -21,4 +63,4 @@ Kartlagt 21/12 (*"just map these and make more teddy sounds to use later"*). Kä
 | `nalle-ledsen/` | 1 | ljust, lite ledset klagande | -16,0 | ElevenLabs |
 | `brum-hej/` | 1–2 | "hej" (Vägen in använder 1) | -23,3 / -17,9 | Sanna |
 
-**Saknas:** ett riktigt glatt brum. Tre försök i ElevenLabs blev frågande, ledsna eller sa "hi". Till glädje duger `nalle-nojd` eller `nalle-fniss` tills vidare.
+Det glada brummet som saknades finns nu: `nalle-glad` (22/12).
