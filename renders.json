@@ -1,14 +1,6 @@
 {
- "at": 1797957678,
+ "at": 1797957889,
  "jobb": [
-  {
-   "text": "avsnitt/105-blunda-blunda/scener/natten",
-   "vad": "förhandsvisning",
-   "koad": 1797955493,
-   "start": 1797955493,
-   "slut": 1797955499,
-   "kod": 0
-  },
   {
    "text": "avsnitt/105-blunda-blunda/scener/natten",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1797957676,
-   "start": 1797957676
+   "start": 1797957676,
+   "slut": 1797957889,
+   "kod": 0
   }
  ]
 }
