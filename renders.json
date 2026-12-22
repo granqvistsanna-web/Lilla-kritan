@@ -1,5 +1,5 @@
 {
- "at": 1797974262,
+ "at": 1797974264,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -73,7 +73,8 @@
   {
    "text": "produktion/youtube/prenumerera/ny/prenumerera.mp4",
    "vad": "render",
-   "koad": 1797974080
+   "koad": 1797974080,
+   "start": 1797974262
   },
   {
    "text": "rendera-nalle.sh",
