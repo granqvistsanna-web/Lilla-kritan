@@ -1,14 +1,6 @@
 {
- "at": 1797924709,
+ "at": 1797924716,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797923041,
-   "start": 1797923041,
-   "slut": 1797923111,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "foga.sh",
    "vad": "sätter ihop",
    "koad": 1797924707,
-   "start": 1797924707
+   "start": 1797924707,
+   "slut": 1797924716,
+   "kod": 0
   }
  ]
 }
