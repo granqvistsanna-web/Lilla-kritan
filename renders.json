@@ -1,14 +1,6 @@
 {
- "at": 1797959539,
+ "at": 1797959576,
  "jobb": [
-  {
-   "text": "avsnitt/105-blunda-blunda/scener/natten",
-   "vad": "render",
-   "koad": 1797957950,
-   "start": 1797957950,
-   "slut": 1797957959,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/fordon/buss --de",
    "vad": "render",
    "koad": 1797959518,
-   "start": 1797959518
+   "start": 1797959518,
+   "slut": 1797959575,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/tag --de",
