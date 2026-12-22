@@ -1,5 +1,5 @@
 {
- "at": 1797980942,
+ "at": 1797981012,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
@@ -26,14 +26,6 @@
    "koad": 1797978962,
    "start": 1797979039,
    "slut": 1797980113,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797978971,
-   "start": 1797978971,
-   "slut": 1797978990,
    "kod": 0
   },
   {
@@ -147,7 +139,9 @@
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
    "vad": "kort bit",
    "koad": 1797980336,
-   "start": 1797980938
+   "start": 1797980938,
+   "slut": 1797981011,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
