@@ -121,6 +121,19 @@ impl Boken {
 
         let mut lj: Vec<serde_json::Value> = serde_json::from_str(&ljud::ur_rader(&rjson, sprak, &|_| 0.7, &[rt.rit], vec![])).unwrap();
         for c in &mut lj { if c["fil"].as_str().is_some_and(|f| f.contains("stada-radion")) { c["langd"] = 18.5.into(); c["fade"] = 2.5.into(); } }
+        // kaninens hopp: ett ljud vid varje avstamp och varje landning, i takt med bilden, i stället för ett per rad
+        lj.retain(|c| !c["fil"].as_str().unwrap().contains("hopp-mjuk"));
+        for (r, pl) in rader.rad.iter().zip(&plan) {
+            let Some((per, n)) = pl.iter().find_map(|f| djur::hoppen(f, r.d)) else { continue };
+            // radens egen landning (06) låg inte på bildens landning
+            lj.retain(|c| { let t = c["t"].as_f64().unwrap(); t < r.s || t >= r.s + r.d || !c["fil"].as_str().unwrap().contains("landa-mjuk") });
+            for i in 0..n {
+                let (av, ner) = (r.s + i as f64 * per + 0.05, r.s + (i + 1) as f64 * per - 0.03);
+                let mut lagg = |namn: &str, nr: usize, t: f64, vol: f64| if t < r.s + r.d - 0.05 { lj.push(serde_json::json!({ "t": t, "fil": format!("assets/ljud/effekter/{namn}/{namn}-{nr}.m4a"), "vol": vol })) };
+                lagg("hopp-mjuk", i % 6 + 1, av, 1.1);
+                lagg("landa-mjuk", i % 4 + 1, ner, 0.8);
+            }
+        }
         let ljud = ljud::las(&serde_json::to_string(&lj).unwrap(), ROT);
 
         let Uppslag { mut scen, json: u, noder, moln, parmen, bok, .. } = Uppslag::las(&format!("{dir}/data"));
@@ -197,8 +210,11 @@ impl Boken {
             let mut k = Kamera::ny(blur, |_, _| 0., true);
             let gx = |g: Option<V3>| g.map_or(0.38, |g| g[0]);
             k.lagg("hel", |_| ([0.0, 0.52, 2.15], [0.0, 0.34, -0.05], 33.));
-            k.lagg("mid", move |g| ([gx(g), 0.4, 1.12], [gx(g), 0.15, 0.2], 27.));
-            k.lagg("bred", move |g| ([gx(g), 0.5, 1.56], [gx(g), 0.17, 0.12], 30.));
+            // lite högre och vidare, så att öronen inte når överkanten i hoppen (Sanna 21/12 "animals are not clipped heads")
+            // högst ±0,6 i x: vid gungorna syntes annars sidans kant uppe till höger (QA 22/12)
+            k.lagg("mid", move |g| { let x = gx(g).clamp(-0.6, 0.6); ([x, 0.43, 1.18], [x, 0.175, 0.2], 27.) });
+            // högst ±0,34 i x, annars syns sidans kant och bordet vid gungorna (QA 22/12, rad 08 och 20)
+            k.lagg("bred", move |g| { let x = gx(g).clamp(-0.34, 0.34); ([x, 0.5, 1.56], [x, 0.17, 0.12], 30.) });
             // högre och lite längre bort, så att huvudet inte klipps (Sanna 21/12 "move up camera", 0:28)
             k.lagg("fig", move |g| ([gx(g), 0.4, 0.88], [gx(g), 0.21, 0.24], 25.));
             k.lagg("fot", move |g| ([gx(g), 0.21, 0.64], [gx(g), 0.1, 0.24], 24.));
@@ -211,7 +227,7 @@ impl Boken {
             k.lagg("radio", |_| ([0.53, 0.32, 0.98], [0.53, 0.12, 0.2], 27.));
             k.lagg("bakom", |_| ([-0.08, 0.36, 0.95], [-0.08, 0.2, 0.0], 26.));
             // högre, så att kycklingens huvud inte klipps i toppen (Sanna 21/12 "raise camera make sure animals are not clipped heads")
-            k.lagg("topp", |_| ([0.03, 0.46, 0.95], [0.03, 0.3, 0.09], 27.));
+            k.lagg("topp", |_| ([0.03, 0.48, 0.99], [0.03, 0.315, 0.09], 27.));
             k.lagg("stege", |_| ([0.0, 0.38, 1.1], [0.0, 0.2, 0.08], 28.));
             k.lagg("toppnara", |_| ([0.03, 0.43, 0.82], [0.03, 0.35, 0.09], 26.));
             // lite till vänster och vidare, så att kaninen i sandlådan är helt i bild och inte halvt avklippt vid kanten (QA 22/12)

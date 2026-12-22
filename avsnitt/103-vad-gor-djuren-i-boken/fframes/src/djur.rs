@@ -126,9 +126,11 @@ impl<'r> H<'r> {
         self.p.ben = ps.ben; self.p.ben_y = ps.ben_y; self.p.lyft = ps.lyft; self.p.luta += ps.luta * 0.5;
         // armarna pendlar med stegen (riggens gang/sving), annars hänger de stilla (Sanna 21/12 "fix arms at walking")
         self.p.gang = ps.gang; self.p.sving = ps.sving;
-        // kaninens och lammets riggar har ingen gång i armarna: de hänger längs kroppen och lyfts lite tillsammans i takt med stegen,
-        // inte åt motsatt håll (då pekar båda åt samma sida, Sanna 22/12 "not both to one side"). Kycklingen har riggens egen gång.
-        if self.r.fotter != 950. { self.p.armar = [self.p.armar[0] - 28. + 7. * ps.sving.abs(), self.p.armar[1] - 28. + 7. * ps.sving.abs()]; }
+        // bada är riktningsposens "båda armarna på samma sida": av när djuret går, så att det har en arm på var sida
+        // (Sanna 22/12 "polish arms for walking, not both to one side")
+        self.p.bada = 0.;
+        // kaninens och lammets riggar har ingen gång i armarna: de hänger längs kroppen och pendlar växelvis med stegen. Kycklingen har riggens egen gång.
+        if self.r.fotter != 950. { self.p.armar = [self.p.armar[0] - 20. + 12. * ps.sving, self.p.armar[1] - 20. - 12. * ps.sving]; }
     }
     fn vinka(&mut self, tl: f64, d: f64) { let (f, p) = vink(&self.f, &self.p, tl, d, true); self.f = f; self.p = p; }
     fn klappa(&mut self, tl: f64, k: f64) {
@@ -149,6 +151,19 @@ pub struct Lage {
     pub damm: f64,
     /// spaden i tassen, och skopans fas 0–1 (sanden stänker kring 0,45)
     pub spade: Option<f64>,
+}
+
+/// hoppen på stället: (höjden, perioden) ur kortets y
+fn hopptal(y: f64) -> (f64, f64) { if y > 0.1 { (0.13, 1.1) } else if y < 0.04 { (0.055, 0.8) } else { (0.085, 0.9) } }
+
+/// kaninens hopp i en rad, till ljudet: (perioden, antalet hopp). Varje avstamp och varje landning hörs (Sanna 22/12 "sound effect on jump")
+pub fn hoppen(f: &Fig, d: f64) -> Option<(f64, usize)> {
+    match f.akt {
+        Akt::Hopp(y) => { let per = hopptal(y).1; Some((per, (d / per).ceil() as usize)) }
+        Akt::VinkaIn => Some((0.5, 3)),
+        Akt::DansaIn => Some((0.47, 3)),
+        _ => None,
+    }
 }
 
 /// hoppets fas: höjden 0–1 och u i hoppet
@@ -177,7 +192,7 @@ pub fn lage(r: &Rigg, fig: &Fig, rad: &Rad, t: f64, td: &Tid) -> Lage {
     let (mut damm, mut spade) = (0., None);
     match fig.akt {
         Hopp(y) => {
-            let (hog, per) = if y > 0.1 { (0.13, 1.1) } else if y < 0.04 { (0.055, 0.8) } else { (0.085, 0.9) };
+            let (hog, per) = hopptal(y);
             let (k, u) = hopp(tl, per);
             pos[1] = hog * k;
             let tryck = bump(-0.12, 0.12, u.min(1. - u) * per, 0.06);   // hukar vid avstamp och landning
@@ -232,8 +247,9 @@ pub fn lage(r: &Rigg, fig: &Fig, rad: &Rad, t: f64, td: &Tid) -> Lage {
             let s = if x1 < x0 { -1. } else { 1. };
             let (k, _) = hopp(t, 0.36); pos[1] = 0.012 * k;
             // mindre sving och benen lite uppdragna, så att rötterna inte sticker ut under magen (Sanna 21/12 "roots peek out on run")
-            h.posen(if s < 0. { "vanster" } else { "hoger" }, 1.); h.steg(t * 1.9, 0.95, s); h.p.ben_y = h.p.ben_y.map(|b| b - 6.); h.p.luta += 8. * s; h.min("jatteglad", 1.); h.titt(10. * s, 0., 1.);
-            h.p.armar = [40. + 30. * (2. * PI * t / 0.42).sin(), 40. - 30. * (2. * PI * t / 0.42).sin()];
+            h.posen(if s < 0. { "vanster" } else { "hoger" }, 1.); h.steg(t * 1.9, 0.95, s); h.p.ben_y = h.p.ben_y.map(|b| b - 6.); h.p.luta += 3. * s; h.min("jatteglad", 1.); h.titt(10. * s, 0., 1.);
+            // en arm på var sida som pendlar växelvis i samma takt som benen (steg: t · 1,9 · 2,4 · π)
+            let sv = (t * 1.9 * 2.4 * PI).sin(); h.p.armar = [10. + 24. * sv, 10. - 24. * sv];
             h.p.oron = h.p.oron.map(|o| o + 18.);
             damm = s;
         }
