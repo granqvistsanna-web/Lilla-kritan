@@ -1,14 +1,6 @@
 {
- "at": 1797898225,
+ "at": 1797898244,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/godnatt/kudde",
-   "vad": "render",
-   "koad": 1797896812,
-   "start": 1797896812,
-   "slut": 1797896845,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/sang",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1797898183,
-   "start": 1797898183
+   "start": 1797898183,
+   "slut": 1797898244,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/stopp",
