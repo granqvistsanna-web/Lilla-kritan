@@ -1,22 +1,6 @@
 {
- "at": 1797972798,
+ "at": 1797972801,
  "jobb": [
-  {
-   "text": "facit.mjs",
-   "vad": "render",
-   "koad": 1797971939,
-   "start": 1797971939,
-   "slut": 1797971947,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/stopp/../nalle-flow/plattor/salen-utan-nalle.mp4",
-   "vad": "render",
-   "koad": 1797971955,
-   "start": 1797971956,
-   "slut": 1797972027,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,13 +109,17 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797972795,
-   "start": 1797972796
+   "start": 1797972796,
+   "slut": 1797972801,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797972796,
-   "start": 1797972796
+   "start": 1797972796,
+   "slut": 1797972801,
+   "kod": 0
   }
  ]
 }
