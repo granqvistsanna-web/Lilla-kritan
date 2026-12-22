@@ -1,5 +1,5 @@
 {
- "at": 1797977144,
+ "at": 1797977159,
  "jobb": [
   {
    "text": "riggtest.py",
@@ -7,14 +7,6 @@
    "koad": 1797976189,
    "start": 1797976386,
    "slut": 1797976647,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
-   "vad": "render",
-   "koad": 1797976421,
-   "start": 1797976422,
-   "slut": 1797976473,
    "kod": 0
   },
   {
@@ -69,7 +61,9 @@
    "text": "produktion/youtube/mix/gissa-prov-lugn/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797976695,
-   "start": 1797977012
+   "start": 1797977012,
+   "slut": 1797977158,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
