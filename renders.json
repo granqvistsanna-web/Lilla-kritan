@@ -1,5 +1,5 @@
 {
- "at": 1797976078,
+ "at": 1797976121,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1797975075,
    "start": 1797975075,
    "slut": 1797975099,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797975075,
-   "start": 1797975075,
-   "slut": 1797975098,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
    "vad": "render",
    "koad": 1797976059,
-   "start": 1797976060
+   "start": 1797976060,
+   "slut": 1797976120,
+   "kod": 0
   }
  ]
 }
