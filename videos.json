@@ -19152,5 +19152,13 @@
   "file": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
   "status": "granska",
   "name": "Guess the Animal Sound v2 (engelska)"
+ },
+ "MIX-gissa-ljudet-v2": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-1222-2058.mp4",
+  "duration": 590.9,
+  "rendered": "2026-12-22 20:58 (nya siluetter, nya ljud, ny musik; kvar: jetljud, tågets replik, outrots djur)",
+  "file": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
+  "status": "granska",
+  "name": "Gissa ljudet v2: djur och fordon"
  }
 }
