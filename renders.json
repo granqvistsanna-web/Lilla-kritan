@@ -1,5 +1,5 @@
 {
- "at": 1797974260,
+ "at": 1797974262,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1797973900,
    "start": 1797973946,
    "slut": 1797973962,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797973913,
-   "start": 1797973913,
-   "slut": 1797973938,
    "kod": 0
   },
   {
@@ -87,7 +79,9 @@
    "text": "rendera-nalle.sh",
    "vad": "render",
    "koad": 1797974085,
-   "start": 1797974085
+   "start": 1797974085,
+   "slut": 1797974260,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -146,6 +140,12 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797974241
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797974260,
+   "start": 1797974260
   }
  ]
 }
