@@ -1,5 +1,5 @@
 {
- "at": 1797897690,
+ "at": 1797897692,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -129,7 +129,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797897545
+   "koad": 1797897545,
+   "start": 1797897691
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
