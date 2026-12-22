@@ -1,5 +1,5 @@
 {
- "at": 1797981368,
+ "at": 1797981630,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -12,14 +12,6 @@
    "koad": 1797978962,
    "start": 1797980177,
    "slut": 1797981024,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
-   "vad": "render",
-   "koad": 1797978962,
-   "start": 1797979039,
-   "slut": 1797980113,
    "kod": 0
   },
   {
@@ -191,7 +183,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1797981351,
-   "start": 1797981366
+   "start": 1797981366,
+   "slut": 1797981629,
+   "kod": 0
   }
  ]
 }
