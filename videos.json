@@ -1899,10 +1899,8 @@
   "duration": 364.9,
   "rendered": "2026-12-08 20:21 (v2 efter feedback 8/12 kväll: eko-fniss och udda fniss borta, 'Ser du bollen?' och 'Äpplet rullade iväg' strukna, pandan skakar på huvudet före 'Nej.'. 6:05.)",
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058.mp4",
-  "status": "schemalagd",
-  "name": "Pandan leker ute",
-  "publish": "2026-12-09 12:00",
-  "youtube": "https://youtu.be/5rRZAtm72b0"
+  "status": "granska",
+  "name": "058 Pandan leker ute (ny version, aldrig uppladdad)"
  },
  "060": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/060-1202-0750.mp4",
