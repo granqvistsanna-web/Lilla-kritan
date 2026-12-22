@@ -1,14 +1,6 @@
 {
- "at": 1797968189,
+ "at": 1797968190,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-outro",
-   "vad": "sätter ihop",
-   "koad": 1797967574,
-   "start": 1797967574,
-   "slut": 1797967738,
-   "kod": 0
-  },
   {
    "text": "a.sh",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797968174,
-   "start": 1797968174
+   "start": 1797968174,
+   "slut": 1797968188,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -126,6 +120,18 @@
    "start": 1797968174,
    "slut": 1797968188,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797968189,
+   "start": 1797968189
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797968189,
+   "start": 1797968189
   }
  ]
 }
