@@ -1,14 +1,6 @@
 {
- "at": 1797947227,
+ "at": 1797947301,
  "jobb": [
-  {
-   "text": "lagg-pa.py",
-   "vad": "render",
-   "koad": 1797945789,
-   "start": 1797945789,
-   "slut": 1797945946,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1797947225,
-   "start": 1797947225
+   "start": 1797947225,
+   "slut": 1797947300,
+   "kod": 0
   }
  ]
 }
