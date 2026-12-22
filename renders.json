@@ -1,14 +1,6 @@
 {
- "at": 1797947113,
+ "at": 1797947182,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797945628,
-   "start": 1797945658,
-   "slut": 1797945687,
-   "kod": 0
-  },
   {
    "text": "lagg-pa.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797947111,
-   "start": 1797947111
+   "start": 1797947111,
+   "slut": 1797947181,
+   "kod": 0
   }
  ]
 }
