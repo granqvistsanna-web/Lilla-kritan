@@ -60,15 +60,16 @@ function defs(svg) {
 // text med en största bredd (krymps efter mätning)
 function text(s, x, y, size, max, fill, parent, attr = {}) {
   const t = el('text', { x, y, 'text-anchor': 'middle', 'font-size': size, 'font-family': 'Fredoka', 'font-weight': 600, fill, ...attr }, parent);
-  // Fredoka saknar ś ć ź ń ż (och versalerna): bokstaven ritas som grundbokstav och accenten läggs över (polska titlar)
-  const AK = { ś: ['s', 'a'], ć: ['c', 'a'], ź: ['z', 'a'], ń: ['n', 'a'], ż: ['z', 'd'], Ś: ['S', 'a'], Ć: ['C', 'a'], Ź: ['Z', 'a'], Ń: ['N', 'a'], Ż: ['Z', 'd'] };
+  // Fredoka saknar ś ć ź ń ż (och versalerna) och ą ę: bokstaven ritas som grundbokstav och accenten eller svansen läggs till (polska titlar)
+  const AK = { ś: ['s', 'a'], ć: ['c', 'a'], ź: ['z', 'a'], ń: ['n', 'a'], ż: ['z', 'd'], Ś: ['S', 'a'], Ć: ['C', 'a'], Ź: ['Z', 'a'], Ń: ['N', 'a'], Ż: ['Z', 'd'], ą: ['a', 's'], ę: ['e', 's'] };
   t.textContent = [...s].map(c => AK[c] ? AK[c][0] : c).join('');
   const w = t.getComputedTextLength(); if (w > max) t.setAttribute('font-size', size * max / w);
   const fs = +t.getAttribute('font-size');
   [...s].forEach((c, i) => {
     if (!AK[c]) return;
     const e = t.getExtentOfChar(i), cx = e.x + e.width / 2, top = y - (AK[c][0] === AK[c][0].toUpperCase() ? .7 : .5) * fs;
-    if (AK[c][1] === 'a') el('path', { d: `M${cx - .06 * fs} ${top - .04 * fs} L${cx + .07 * fs} ${top - .2 * fs}`, stroke: fill, 'stroke-width': .09 * fs, 'stroke-linecap': 'round', fill: 'none' }, parent);
+    if (AK[c][1] === 's') { const x0 = cx + (c === 'ą' ? .17 : .05) * fs; el('path', { d: `M${x0} ${y - .04 * fs} q${-.13 * fs} ${.17 * fs} ${.05 * fs} ${.19 * fs}`, stroke: fill, 'stroke-width': .085 * fs, 'stroke-linecap': 'round', fill: 'none' }, parent); }
+    else if (AK[c][1] === 'a') el('path', { d: `M${cx - .06 * fs} ${top - .04 * fs} L${cx + .07 * fs} ${top - .2 * fs}`, stroke: fill, 'stroke-width': .09 * fs, 'stroke-linecap': 'round', fill: 'none' }, parent);
     else el('circle', { cx, cy: top - .13 * fs, r: .06 * fs, fill }, parent);
   });
   return t;
