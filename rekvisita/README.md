@@ -118,7 +118,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Röda spaden | [spade-rod.md](spade-rod.md) | Shorts: gissa teckningen, 050 Kaninen bygger torn |
 | Bruna hästen | [hast-brun.md](hast-brun.md) | Shorts: gissa teckningen |
 | Mjölkglaset | [mjolkglas.md](mjolkglas.md) | Godnattsagorna, 022 |
-| Kudden | [kudde.md](kudde.md) | Godnattsagorna |
+| Kudden | [kudde.md](kudde.md) | Godnattsagorna, Gissa teckningen (v2) |
 | Pottan | [potta.md](potta.md) | Godnattsagorna |
 | Vällingflaskan | [vallingflaska.md](vallingflaska.md) | Godnattsagorna (lammets färd) |
 | Ullsäcken | [ullsack.md](ullsack.md) | 015 |
@@ -260,6 +260,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Månen | [manen.md](manen.md) | 073 |
 | Fågelboet | [fagelbo.md](fagelbo.md) | 073 |
 | Pyjamasskjortan | [pyjamasskjorta.md](pyjamasskjorta.md) | 040 |
+| Pyjamasen (skjorta och byxor) | [pyjamas.md](pyjamas.md) | Gissa teckningen |
 | Adventsstjärnan | [adventsstjarna.md](adventsstjarna.md) | 040 |
 | Fläkten | [flakt.md](flakt.md) | 041 |
 | Småfåglarna | [smafaglar.md](smafaglar.md) | 043 |
@@ -377,3 +378,4 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Fotspåret (dino) | [fotspar-dino.md](fotspar-dino.md) | 101 |
 | Kritans karta (dino) | [karta-dino.md](karta-dino.md) | 101 |
 | Trollsländan | [trollslanda.md](trollslanda.md) | 101 |
+| Ladan med öppna dörrar | [ladan-oppen.md](ladan-oppen.md) | 105 |

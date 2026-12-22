@@ -5,19 +5,19 @@
 <script src="/verktyg/kant.js"></script>
 <script type="module">
 // God natt: en ljusblå kudde med gula prickar. Först en blå fyrkant (en filt? ett paket?) med prickar, och frågan kommer
-// före konturen med de puffiga hörnen. Ritat i bildens px (kudde-v1 och dess kontur-fil). Sist puffar kudden upp sig två gånger och tonar bort.
+// före konturen med de puffiga hörnen. Ritat i bildens px (kudde-v2 och dess kontur-fil). Sist puffar kudden upp sig två gånger och tonar bort.
 const { sick, spiral, ruta, FARG: F } = gissa;
-const REK = 'assets/rekvisita/kudde/cut/kudde-v1';
+const REK = 'assets/rekvisita/kudde/cut/kudde-v2';
 const K = await (await fetch('/' + REK + '-kontur.json')).json();
-const R = ruta(859, 844, [0, 0, 859, 844]);
-const prick = ([x, y], i) => ['prick' + (i + 1), R.pa(spiral(x, y, 16, 2)), '#F2E07A', 14, 0.15];
+const R = ruta(829, 643, [2, 2, 827, 641]);
+const prick = ([x, y], i) => ['prick' + (i + 1), R.pa(spiral(x, y, 22, 2)), '#F2E07A', 14, 0.15];
 gissa.kor({
   svar: 'En kudde!', saga: 'Kudden är skön.', lat: 'puff', latText: 'Puff', fragaFore: 'kudde',
   bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },
-  liv: { typ: 'blinka', mitt: R.P(430, 420), bana: [[1.2, 0, 'puff'], [1.2, 0], [1.2, 0, 'puff']] },
+  liv: { typ: 'blinka', mitt: R.P(414, 322), bana: [[1.2, 0, 'puff'], [1.2, 0], [1.2, 0, 'puff']] },
   streck: [
-    ['bla', R.pa(sick(105, 755, 110, 740, R.steg)), '#8CC8EC', 30, 1.4],
-    ...[[160, 200], [445, 175], [300, 305], [540, 302], [225, 445], [655, 405], [330, 563], [690, 630]].map(prick),
+    ['bla', R.pa(sick(80, 750, 70, 575, R.steg)), '#9DCDEB', 30, 1.4],
+    ...[[184, 189], [414, 182], [646, 188], [292, 321], [537, 321], [181, 456], [414, 462], [647, 456]].map(prick),
     ['kudde', R.pa(K.d), F.svart, 14, 1.4],
   ],
 });
