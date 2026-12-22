@@ -1,5 +1,5 @@
 {
- "at": 1797954866,
+ "at": 1797954869,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/fika",
@@ -7,14 +7,6 @@
    "koad": 1797952942,
    "start": 1797953227,
    "slut": 1797953282,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797953215,
-   "start": 1797953215,
-   "slut": 1797953233,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/105-blunda-blunda/scener/natten",
    "vad": "förhandsvisning",
    "koad": 1797954863,
-   "start": 1797954863
+   "start": 1797954863,
+   "slut": 1797954869,
+   "kod": 0
   }
  ]
 }
