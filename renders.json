@@ -1,14 +1,6 @@
 {
- "at": 1797973524,
+ "at": 1797973546,
  "jobb": [
-  {
-   "text": "rendera-nalle.sh",
-   "vad": "render",
-   "koad": 1797972948,
-   "start": 1797972948,
-   "slut": 1797973030,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/stopp/../nalle-flow/plattor/valen-utan-nalle.mp4",
    "vad": "render",
@@ -140,7 +132,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797973522,
-   "start": 1797973522
+   "start": 1797973522,
+   "slut": 1797973546,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
