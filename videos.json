@@ -19299,5 +19299,13 @@
   "file": "produktion/youtube/alfabet/abc-u-recept-3/abc-u-recept-3.mp4",
   "status": "granska",
   "name": "Kritans ABC U (recept 3): Ugglan bakar bullar"
+ },
+ "ABC-w3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-w3-1223-0015.mp4",
+  "duration": 296.0,
+  "rendered": "2026-12-23 00:15 (förhandsvisning, wapitin lagar soppa)",
+  "file": "produktion/youtube/alfabet/abc-w-recept-3/abc-w-recept-3.mp4",
+  "status": "granska",
+  "name": "ABC W"
  }
 }
