@@ -1,14 +1,6 @@
 {
- "at": 1797951231,
+ "at": 1797951475,
  "jobb": [
-  {
-   "text": "rendera-nalle.sh",
-   "vad": "render",
-   "koad": 1797948705,
-   "start": 1797948705,
-   "slut": 1797948977,
-   "kod": 0
-  },
   {
    "text": "rendera-nalle.sh",
    "vad": "render",
@@ -115,7 +107,9 @@
    "text": "rendera-nalle.sh",
    "vad": "render",
    "koad": 1797951156,
-   "start": 1797951171
+   "start": 1797951171,
+   "slut": 1797951474,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/fika",
