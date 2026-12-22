@@ -1,5 +1,5 @@
 {
- "at": 1797951578,
+ "at": 1797951784,
  "jobb": [
   {
    "text": "bash rendera-nalle.sh zebran && bash satt-ihop.sh",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1797951575,
    "start": 1797951576
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/fika",
+   "vad": "render",
+   "koad": 1797951783
   }
  ]
 }
