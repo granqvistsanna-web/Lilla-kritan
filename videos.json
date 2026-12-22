@@ -19105,8 +19105,9 @@
   "duration": 229.7,
   "rendered": "2026-12-22 20:04 (3:13: räkningen 1–6 från den platta stenen, med siffror och gul kant. Hoppen omgjorda: avstamp, lutning, fjädrande landning.)",
   "file": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten.mp4",
-  "status": "granska",
-  "name": "Dinoland 1: Dinon vill ha frukt"
+  "status": "klar",
+  "name": "Dinoland 1: Dinon vill ha frukt",
+  "approved": 1797966658339
  },
  "MIX-farma-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-farma-pl-1222-1916.mp4",
