@@ -1,5 +1,5 @@
 {
- "at": 1797980939,
+ "at": 1797980942,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
@@ -146,7 +146,8 @@
   {
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
    "vad": "kort bit",
-   "koad": 1797980336
+   "koad": 1797980336,
+   "start": 1797980938
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
