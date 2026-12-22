@@ -19330,5 +19330,13 @@
   "file": "produktion/youtube/alfabet/abc-r-recept-3/abc-r-recept-3.mp4",
   "status": "granska",
   "name": "Kritans ABC R: Räven vill snurra rockring"
+ },
+ "ABC-s3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-s3-1223-0051.mp4",
+  "duration": 278.2,
+  "rendered": "2026-12-23 00:51 (förhandsvisning)",
+  "file": "produktion/youtube/alfabet/abc-s-recept-3/abc-s-recept-3.mp4",
+  "status": "granska",
+  "name": "Kritans ABC S: Sälen vill sola"
  }
 }
