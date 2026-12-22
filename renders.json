@@ -1,22 +1,6 @@
 {
- "at": 1797970351,
+ "at": 1797970368,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797970157,
-   "start": 1797970157,
-   "slut": 1797970176,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797970177,
-   "start": 1797970177,
-   "slut": 1797970194,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -140,13 +124,17 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797970350,
-   "start": 1797970350
+   "start": 1797970350,
+   "slut": 1797970368,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797970350,
-   "start": 1797970350
+   "start": 1797970350,
+   "slut": 1797970368,
+   "kod": 0
   }
  ]
 }
