@@ -1,14 +1,6 @@
 {
- "at": 1797923191,
+ "at": 1797923214,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/godnatt/pyjamas",
-   "vad": "render",
-   "koad": 1797898786,
-   "start": 1797898787,
-   "slut": 1797898821,
-   "kod": 0
-  },
   {
    "text": "avsnitt/105-blunda-blunda/scener/natten",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797923050,
-   "start": 1797923155
+   "start": 1797923155,
+   "slut": 1797923214,
+   "kod": 0
   }
  ]
 }
