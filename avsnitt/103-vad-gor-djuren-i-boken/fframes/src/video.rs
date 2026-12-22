@@ -31,6 +31,13 @@ const FOTK: f64 = 0.65;
 const FH: f64 = 0.22;
 /// trädet vid rutschkanan (uppslaget.js SKUGGTRAD, kortet gard-10) är borttaget, med sin skugga (Sanna 21/12 "remove the tree by rutchana and the shade it brings")
 const TRADET: &str = "gard-10";
+/// sandlådans extra framkant är borttagen: den ritade plankorna en gång till framför lådan och skar av kaninen rakt (Sanna 22/12 "sandbox still
+/// looks bad, and bunny placement inside looks bad"). Nu är lådan en enda bild och kaninen sitter mitt på dess sand, bakom en sandhög (SANDHOG).
+const FRAMKANT: &str = "sandfram";
+/// busken under kanan: bredd och höjd (819 × 495), läget från kanans kort
+const BUSKE: ([f64; 2], [f64; 3]) = ([0.215, 0.13], [0.004, 0.003, -0.045]);
+/// sandhögen framför kaninen: bredd, höjd (bilden 1000 × 260) och foten [x från lådans mitt, y från kortets nollpunkt, z framför lådan]
+const SANDHOG: ([f64; 2], [f64; 3]) = ([0.29, 0.0598], [0.022, 0.085, 0.03]);
 /// djurens kort ligger några mm isär i djup, så att armar som överlappar inte flimrar (Sanna 21/12 "polish flicker overlap arms")
 fn djup(d: Djur) -> f64 { match d { Djur::Kanin => 0.012, Djur::Kyc => 0.006, Djur::Lamm => 0. } }
 /// radion: höjden på bilden (alfans ruta 20–658 av 678 px), bredd ur 804 × 678
@@ -90,7 +97,7 @@ pub struct Boken {
     moln: Vec<(NodeId, f64, f64)>,
     molnskugga: Option<NodeId>,
     traktor: Option<(NodeId, Vec3)>,
-    radio: NodeId, rskugga: NodeId,
+    radio: NodeId, rskugga: NodeId, sandskugga: NodeId,
     fig: Vec<Figuren>,
     kritan: Kritan<'static>,
     /// tider: öppningen (djuren reser sig), stängningen, radion klar
@@ -111,7 +118,7 @@ impl Boken {
             let s0 = r["s"].as_f64()?;
             r["ljud"].as_array()?.iter().find(|l| l[0].as_str().is_some_and(|f| f.contains("stada-radion"))).map(|l| s0 + l[1].as_f64().unwrap())
         }).expect("radions låt i rad 22b");
-        let td = Tid { musik, gang: [s("11"), s("15")] };
+        let td = Tid { musik, gang: [s("11"), s("12"), s("13"), s("14"), s("15")] };
         let (oppna, stang) = (s("02"), s("55"));
 
         // kritan ritar radion: kontur under repliken och gisspausen, fylls när radion kommer (22b)
@@ -150,7 +157,7 @@ impl Boken {
         let fall = Fallning::ny(oppna, stang, [0.35, 0.35], [0.85, 1.3], true);
         let mut dolda = vec![];
         let mut kort: Vec<(uppslag::Nod, Kort)> = u["kort"].as_array().unwrap().iter().zip(noder).filter_map(|(k, (namn, nod))| {
-            if namn == TRADET { dolda.push(nod); return None; }
+            if namn == TRADET || namn == FRAMKANT { dolda.push(nod); return None; }
             Some((nod, Kort { z: k["z"].as_f64().unwrap(), y: k["y"].as_f64().unwrap(), hog: k["hog"].as_f64().unwrap(), upp: None, ner: None }))
         }).collect();
         for nod in dolda {
@@ -160,6 +167,19 @@ impl Boken {
         { let mut upp: Vec<&mut Kort> = kort.iter_mut().map(|k| &mut k.1).collect(); fall.upp(&mut upp); fall.ner(&mut upp); }
 
         let mt = mjuk_tex();
+        // sandhögen och kaninens skugga på sanden sitter fast i sandlådans kort, så att de fälls upp och ner med det
+        let sandkort = hitta(&scen, "sand").expect("sandlådan");
+        let hog = kortnod(&mut scen, SANDHOG.0[0], SANDHOG.0[1], 0., &bild_tex("sandhog.png"), "sandhögen");
+        let mut hn = scen[hog].clone(); hn.visible = true; hn.position = v3(SANDHOG.1[0], SANDHOG.1[1], SANDHOG.1[2]);
+        if let Some(m) = hn.mesh_mut() { m.cast_shadow = false; }
+        scen.add_to(sandkort, hn);
+        // busken under rutschkanan som lammet gömmer sig bakom (assets/stiltest-premium/cut/buske.png), fast i kanans kort
+        let kana = hitta(&scen, "rutsch").expect("rutschkanan");
+        let busk = kortnod(&mut scen, BUSKE.0[0], BUSKE.0[1], 0., &bild_tex("buske.png"), "busken");
+        let mut bn = scen[busk].clone(); bn.visible = true; bn.position = v3(BUSKE.1[0], BUSKE.1[1], BUSKE.1[2]);
+        scen.add_to(kana, bn);
+        let mut gn = Node::mesh(Geometry::plane(0.25, 0.05), basic(0., &mt)); gn.position = v3(0., 0.1, 0.004);
+        let sandskugga = scen.add_to(sandkort, gn);
         let rhel = RH * 678. / 638.;
         let radio = kortnod(&mut scen, rhel * 804. / 678., rhel, -rhel * 20. / 678., &bild_tex("radio.png"), "radion");
         let rskugga = plan_nod(&mut scen, 0.13, 0.04, 0.8, &mt);
@@ -219,11 +239,13 @@ impl Boken {
             k.lagg("fig", move |g| ([gx(g), 0.4, 0.88], [gx(g), 0.21, 0.24], 25.));
             k.lagg("fot", move |g| ([gx(g), 0.21, 0.64], [gx(g), 0.1, 0.24], 24.));
             k.lagg("sand", |_| ([-0.66, 0.4, 0.98], [-0.7, 0.12, 0.1], 27.));
+            // rad 34 och 51: kaninen sitter högre i lådan sedan den stod på sanden i bilden (22/12), så att öronen får plats
+            k.lagg("sandgrav", |_| ([-0.66, 0.43, 1.0], [-0.7, 0.205, 0.1], 27.));
             // rad 31: lite vidare och högre, så att kaninens hopp in i sandlådan syns hela vägen
-            k.lagg("sandbred", |_| ([-0.6, 0.44, 1.12], [-0.64, 0.14, 0.1], 28.));
+            k.lagg("sandbred", |_| ([-0.6, 0.46, 1.14], [-0.64, 0.22, 0.1], 29.));
             // högre (Sanna 21/12 "raise camera and place bunny more in sandbox", 1:55)
-            k.lagg("sandnara", |_| ([-0.72, 0.4, 0.88], [-0.73, 0.19, 0.1], 26.));
-            k.lagg("spade", |_| ([-0.7, 0.36, 0.8], [-0.71, 0.2, 0.1], 25.));
+            k.lagg("sandnara", |_| ([-0.72, 0.43, 0.9], [-0.73, 0.235, 0.1], 26.));
+            k.lagg("spade", |_| ([-0.7, 0.41, 0.82], [-0.71, 0.245, 0.1], 26.));
             k.lagg("radio", |_| ([0.53, 0.32, 0.98], [0.53, 0.12, 0.2], 27.));
             k.lagg("bakom", |_| ([-0.08, 0.36, 0.95], [-0.08, 0.2, 0.0], 26.));
             // högre, så att kycklingens huvud inte klipps i toppen (Sanna 21/12 "raise camera make sure animals are not clipped heads")
@@ -243,7 +265,7 @@ impl Boken {
                     "55" => { k.slutet(r.s, c, dj); }
                     _ => {
                         let st = &rj["st"];
-                        let vy = if r.id == "31" { "sandbred" } else { st["vy"].as_str().unwrap_or("mid") };
+                        let vy = match r.id.as_str() { "31" => "sandbred", "34" | "51" => "sandgrav", _ => st["vy"].as_str().unwrap_or("mid") };
                         let mitt = r.s + r.d / 2.;
                         let xs: Vec<f64> = plan[i].iter().map(|pl| djur::lage(&fig.iter().find(|f| f.d == pl.d).unwrap().rigg, pl, r, mitt, &td).pos[0]).collect();
                         let gx = if xs.is_empty() { st["g"].as_f64().unwrap_or(0.38) } else { xs.iter().sum::<f64>() / xs.len() as f64 };
@@ -293,6 +315,33 @@ impl Boken {
             }
         }
 
+        // rad 15 och 17: kameran följer kaninen när den springer, mjukt efter
+        let rk = &fig.iter().find(|f| f.d == Djur::Kanin).unwrap().rigg;
+        let mut efter: f64 = 0.;
+        for i in 0..rader.rad.len() {
+            let r = &rader.rad[i];
+            if r.id == "16" {
+                // glidet till 16 börjar där kameran var när 15 slutade, inte där vyn hade stått utan att följa
+                for f in (r.s * FPS as f64).ceil() as usize..=((r.s + r.d) * FPS as f64) as usize {
+                    let d = efter * (1. - mjuk((f as f64 / FPS as f64 - r.s) / 0.9));
+                    kam[f].pos[0] += d; kam[f].mal[0] += d;
+                }
+            }
+            if r.id != "15" && r.id != "17" { continue; }
+            let Some(pl) = plan[i].iter().find(|f| f.d == Djur::Kanin) else { continue };
+            let (f0, f1) = ((r.s * FPS as f64).ceil() as usize, (((r.s + r.d) * FPS as f64) as usize).min(kam.len() - 1));
+            let mut dx = None;
+            if r.id == "17" { efter = 0.; }
+            for f in f0..=f1 {
+                let t = f as f64 / FPS as f64;
+                // lite före kaninen i farten, aldrig utanför sidans kant
+                let vill = (djur::lage(rk, pl, r, t, &td).pos[0] - if r.id == "15" { 0.05 } else { 0. }).clamp(-0.6, 0.6) - kam[f].mal[0];
+                let d = match dx { None => if r.id == "17" { vill } else { 0. }, Some(d) => d + (vill - d) * 0.09 };
+                dx = Some(d); if r.id == "15" { efter = d; }
+                kam[f].pos[0] += d; kam[f].mal[0] += d;
+            }
+        }
+
         // radions teckning: bildens px → världen (radiokortets yta), sedan → skärmen per bildruta
         let kritan = {
             let kams: Vec<Camera> = kam.iter().map(kamera_av).collect();
@@ -312,7 +361,7 @@ impl Boken {
         };
         let namn = env!("CARGO_PKG_NAME").to_string();
         Self { rader, plan, vila, td, ljud, namn, scen, renderer: bild::renderer(), fall, kort, kam, skarpa, iris, parmen, sol, moln, molnskugga, traktor,
-            radio, rskugga, fig, kritan, upp: oppna + 1.5, stang, radio_klar: fyll[1] }
+            radio, rskugga, sandskugga, fig, kritan, upp: oppna + 1.5, stang, radio_klar: fyll[1] }
     }
 
     pub fn ljudmapp(&self) -> std::path::PathBuf { ljud::ljudmapp(&self.ljud, ROT, &self.namn) }
@@ -356,7 +405,7 @@ impl Boken {
             let mot = self.plan[i].first().map(|f| f.x);
             let lage = if let Some(pl) = self.plan[i].iter().find(|f| f.d == fg.d) { Some((pl, djur::lage(&fg.rigg, pl, rad, t, &self.td))) }
                 else { self.vila[i].iter().find(|(f, _)| f.d == fg.d).map(|(f, j)| (f, djur::vila(&fg.rigg, f, &self.rader.rad[*j], t, &self.td, mot))) };
-            let Some((pl, Lage { pos: p, f, p: pose, damm, spade })) = lage else { s[fid].visible = false; s[fg.skugga].visible = false; continue };
+            let Some((pl, Lage { pos: p, f, p: pose, damm, spade, dingel })) = lage else { s[fid].visible = false; s[fg.skugga].visible = false; continue };
             let w = [p[0], SIDA + 0.003 + p[1], p[2] + djup(fg.d)];
             let rx = res(t);
             s[fid].visible = rx < 1.5; s[fid].position = v3(w[0], w[1], w[2]); s[fid].rotation = euler(rx as f32, 0., 0.);
@@ -364,10 +413,23 @@ impl Boken {
             let skala = px(v3(w[0], w[1] + FH / 2., w[2]), fg.e);
             let svg = match fg.d {
                 Djur::Kanin => {
+                    // spaden står nästan rakt oavsett armen och tippar utåt när den lyfter sand
+                    let skopa = spade.map_or(0., |u| (PI * u).sin());
+                    // en klick sand på bladet från att spaden går upp tills den kastas (sanden())
+                    let sandop = spade.map_or(0., |u| mjuk((u - 0.12) / 0.1) * (1. - mjuk((u - 0.36) / 0.08)));
+                    let arm = -(8. * (1. - pose.armar[1].abs() / 30.).max(0.) + pose.armar[1]);
+                    let spadtr = format!("translate(872 632) rotate({:.2}) scale(0.32) translate(-512 -100)", mix(-4., -26., skopa) - arm);
                     let lagg = move |pl: kanel::Plats| -> Svgr<'a> {
+                        // spaden med bladet ner i sanden; tassen ritas en gång till ovanpå handtaget, så att den håller i det
+                        let tass = match ctx.get_image("kanel-arm-r.png") {
+                            Some(im) => fframes::svgr!(<image href={im.href()} width="1024" height="1024" />),
+                            None => Svgr::empty(),
+                        };
                         match (pl, spade) {
                             (kanel::Plats::Arm(1), Some(_)) => match ctx.get_image("spade.png") {
-                                Some(im) => fframes::svgr!(<g transform="translate(870 640) rotate(160) scale(0.5) translate(-512 -170)"><image href={im.href()} width="1024" height="1024" /></g>),
+                                Some(im) => fframes::svgr!(<g><g transform={spadtr.clone()}><image href={im.href()} width="1024" height="1024" />
+                                        <path d="M385 640 Q400 560 455 545 Q512 505 570 548 Q628 565 640 640 Q512 700 385 640Z" fill="#E3C188" stroke="#C9A263" stroke-width="10" opacity={sandop} /></g>
+                                    {tass.clone()}</g>),
                                 None => Svgr::empty(),
                             },
                             _ => Svgr::empty(),
@@ -376,9 +438,10 @@ impl Boken {
                     kanel::rita(ctx, &f, &pose, skala, t, &kanel::Tillagg { lagg: &lagg, byt_ben: [false, false] })
                 }
                 Djur::Lamm => ludde::rita(ctx, &f, &pose, skala, t, &ludde::Tillagg { sak: None }),
-                Djur::Kyc => { let lagg = |_: pip::Plats| -> Svgr<'a> { Svgr::empty() }; pip::rita(ctx, &f, &pose, skala, t, &pip::Tillagg { lagg: &lagg }) }
+                Djur::Kyc => { let lagg = |pl: pip::Plats| -> Svgr<'a> { match (pl, dingel) { (pip::Plats::FramArm(0), Some(v)) => sittben(ctx, v), _ => Svgr::empty() } }; pip::rita(ctx, &f, &pose, skala, t, &pip::Tillagg { lagg: &lagg }) }
             };
             fg.kort.satt(&mut s, ctx, svg, TON, 1.);
+            if fg.d == Djur::Kanin { if let Some(m) = s[self.sandskugga].material_mut() { m.opacity = if pl.akt == Akt::Grav { (0.9 * (1. - k01((p[2] - pl.z) / 0.08))) as f32 } else { 0. }; } }
             // kontaktskuggan: krymper när djuret är uppe (hopp, stegen, rutschkanans topp), ingen i sandlådan
             let hgt = p[1]; let k = if pl.akt == Akt::Grav && p[2] < 0.2 { 0. } else { 1. - 0.6 * k01((hgt - 0.002) / 0.13) };   // skuggan ligger kvar (svagare, mindre) i hoppet
             s[fg.skugga].visible = rx < 0.3 && k > 0.02;
@@ -388,8 +451,8 @@ impl Boken {
             s[fg.skugga].position = v3(w[0], SIDA + 0.0045, w[2] + 0.4 * 0.0575 * FH / 0.335 * sk); s[fg.skugga].scale = Vec3::splat(sk as f32);
             if let Some(m) = s[fg.skugga].material_mut() { m.opacity = (1.5 * k * FOTK) as f32; }
             let e1 = px(v3(w[0], SIDA, w[2]), 1.);   // px per världsenhet vid djuret
-            if damm != 0. { ov.extend(dammet(t, skarm(&kamera, v3(w[0] - 0.05 * damm, SIDA + 0.008, w[2] + 0.01)), e1, damm)); }
-            if let Some(u) = spade { ov.extend(sanden(u, skarm(&kamera, v3(w[0] + 0.06, SIDA + 0.075, w[2] + 0.02)), e1)); }
+            if damm != 0. { ov.extend(dammet(t, skarm(&kamera, v3(w[0] - 0.05 * damm.signum(), SIDA + 0.008, w[2] + 0.01)), e1, damm)); }
+            if let Some(u) = spade { ov.extend(sanden(u, skarm(&kamera, v3(w[0] + 0.135, SIDA + 0.12, w[2] + 0.02)), e1)); }
         }
 
         // radion: poppar upp när kritan fyllt den, noterna stiger medan låten går
@@ -417,14 +480,30 @@ impl Boken {
     }
 }
 
+/// kycklingens ben när den sitter på en kant: benets bild från knäet och ner, som hänger från ett runt lår framför magen
+fn sittben<'a>(ctx: &FFramesContext<'a, '_>, v: [f64; 2]) -> Svgr<'a> {
+    let ben: Vec<Svgr<'a>> = [("pip-leg-l.png", 437., v[0]), ("pip-leg-r.png", 603., -v[1])].iter().map(|&(fil, x, grader)| {
+        let Some(im) = ctx.get_image(fil) else { return Svgr::empty() };
+        let tr = format!("translate(0 -14) rotate({grader:.2} {x} 812)");
+        fframes::svgr!(<g>
+            <g transform={tr}><image href={im.href()} width="1024" height="1024" clip-path="url(#knaet)" /></g>
+            <ellipse cx={x} cy="800" rx="52" ry="40" fill="#F0BB38" stroke="#D3931F" stroke-width="7" />
+        </g>)
+    }).collect();
+    fframes::svgr!(<g><clipPath id="knaet"><rect x="0" y="826" width="1024" height="198" /></clipPath>{ben}</g>)
+}
+
 /// dammet bakom fötterna när kaninen springer: små moln som blir kvar och tonar bort, ett nytt var 0,18 s; e = px per världsenhet
-fn dammet<'a>(t: f64, [x, y]: [f64; 2], e: f64, rikt: f64) -> Vec<Svgr<'a>> {
+fn dammet<'a>(t: f64, [x, y]: [f64; 2], e: f64, fart: f64) -> Vec<Svgr<'a>> {
     let n = (t / 0.18).floor();
     (0..4).map(|j| {
         let alder = t - (n - j as f64) * 0.18; let u = alder / 0.72;
-        let r = e * 0.012 * (0.6 + 0.8 * u); let op = 0.85 * (1. - u).max(0.);
-        let (cx, cy) = (x - rikt * e * 0.04 * u, y - e * 0.008 * u);
-        fframes::svgr!(<ellipse cx={format!("{cx:.1}")} cy={format!("{cy:.1}")} rx={format!("{:.1}", r * 1.4)} ry={format!("{r:.1}")} fill="#EFE6D2" stroke="#FFFDF6" stroke-width="2" opacity={format!("{op:.3}")} />)
+        let r = e * 0.013 * (0.5 + 0.9 * u); let op = 0.8 * (1. - mjuk(u)).max(0.);
+        let (cx, cy) = (x - fart * e * alder, y - e * 0.012 * u);
+        // ett litet moln av tre bollar i en färg
+        fframes::svgr!(<g transform={format!("translate({cx:.1} {cy:.1}) scale({r:.2})")} opacity={format!("{op:.3}")} fill="#F1E8D4">
+            <path d="M-1.9 0.5 A0.75 0.75 0 0 1 -1.2 -0.45 A1 1 0 0 1 0.6 -0.75 A0.8 0.8 0 0 1 1.8 0.5 Z" stroke="#F1E8D4" stroke-width="0.3" stroke-linejoin="round" />
+        </g>)
     }).collect()
 }
 /// sanden som stänker när spaden lyfter (skopans fas 0,35–0,8)
@@ -433,7 +512,7 @@ fn sanden<'a>(u: f64, [x, y]: [f64; 2], e: f64) -> Vec<Svgr<'a>> {
     let op = 1. - mjuk((k - 0.6) / 0.4);
     [(-0.6, 1.0, 0.007), (-0.2, 1.3, 0.006), (0.3, 1.15, 0.008), (0.7, 0.9, 0.005), (0.1, 1.5, 0.005), (-0.9, 0.8, 0.006)].iter().map(|&(vx, vy, r)| {
         let (cx, cy) = (x + e * 0.06 * vx * k, y - e * (0.07 * vy * k - 0.09 * k * k));
-        fframes::svgr!(<circle cx={format!("{cx:.1}")} cy={format!("{cy:.1}")} r={format!("{:.1}", e * r)} fill="#E8C98F" stroke="#FFF8EC" stroke-width="2" opacity={format!("{op:.3}")} />)
+        fframes::svgr!(<circle cx={format!("{cx:.1}")} cy={format!("{cy:.1}")} r={format!("{:.1}", e * r * 0.6)} fill="#E3C188" stroke="#C9A263" stroke-width="1.5" opacity={format!("{op:.3}")} />)
     }).collect()
 }
 /// noterna över radion: tre åttondelsnoter som stiger, vickar och tonar bort, en ny var 0,9 s
