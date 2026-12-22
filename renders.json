@@ -1,14 +1,6 @@
 {
- "at": 1797958968,
+ "at": 1797959030,
  "jobb": [
-  {
-   "text": "produktion/youtube/prenumerera/prenumerera.mp4",
-   "vad": "sätter ihop",
-   "koad": 1797956471,
-   "start": 1797956471,
-   "slut": 1797956557,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/badkar",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "bygg.py",
    "vad": "render",
    "koad": 1797958922,
-   "start": 1797958967
+   "start": 1797958967,
+   "slut": 1797959030,
+   "kod": 0
   }
  ]
 }
