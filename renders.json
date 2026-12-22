@@ -1,14 +1,6 @@
 {
- "at": 1797977307,
+ "at": 1797977315,
  "jobb": [
-  {
-   "text": "riggtest.py",
-   "vad": "render",
-   "koad": 1797976663,
-   "start": 1797976920,
-   "slut": 1797977009,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/gissa-prov-lugn/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-a.mp4",
    "vad": "render",
    "koad": 1797977281,
-   "start": 1797977282
+   "start": 1797977282,
+   "slut": 1797977315,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/stopp",
