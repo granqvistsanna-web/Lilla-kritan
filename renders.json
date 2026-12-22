@@ -1,5 +1,5 @@
 {
- "at": 1797952771,
+ "at": 1797952790,
  "jobb": [
   {
    "text": "rendera-nalle.sh",
@@ -23,14 +23,6 @@
    "koad": 1797951175,
    "start": 1797951477,
    "slut": 1797951535,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "render",
-   "koad": 1797951194,
-   "start": 1797951194,
-   "slut": 1797951221,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/plattor/lager/ny/vagen-in-",
    "vad": "render",
    "koad": 1797952769,
-   "start": 1797952769
+   "start": 1797952769,
+   "slut": 1797952790,
+   "kod": 0
   }
  ]
 }
