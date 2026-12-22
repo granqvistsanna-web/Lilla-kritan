@@ -26393,9 +26393,10 @@
   "sec": 56,
   "tags": [],
   "note": "can crayon draw fill match direction of the crayon texture strokes?",
-  "fixed": false,
+  "fixed": true,
   "at": 1797969878707,
-  "render": "2026-12-22 20:58 (nya siluetter, nya ljud, ny musik; kvar: jetljud, tågets replik, outrots djur)"
+  "render": "2026-12-22 20:58 (nya siluetter, nya ljud, ny musik; kvar: jetljud, tågets replik, outrots djur)",
+  "fixedAt": 1797972451123
  },
  "0w489f5u3jmxz4uq75": {
   "ep": "MIX-gissa-ljudet-v2",
@@ -26403,9 +26404,10 @@
   "sec": -1,
   "tags": [],
   "note": "can crayon draw fill match direction of the crayon texture strokes?\nin all video",
-  "fixed": false,
+  "fixed": true,
   "at": 1797969895457,
-  "render": "2026-12-22 20:58 (nya siluetter, nya ljud, ny musik; kvar: jetljud, tågets replik, outrots djur)"
+  "render": "2026-12-22 20:58 (nya siluetter, nya ljud, ny musik; kvar: jetljud, tågets replik, outrots djur)",
+  "fixedAt": 1797972451124
  },
  "fzo27h4t2pmxz4v8fq": {
   "ep": "MIX-gissa-ljudet-v2",
@@ -26413,8 +26415,9 @@
   "sec": 588,
   "tags": [],
   "note": "this looks ugly remove it",
-  "fixed": false,
+  "fixed": true,
   "at": 1797969919094,
-  "render": "2026-12-22 20:58 (nya siluetter, nya ljud, ny musik; kvar: jetljud, tågets replik, outrots djur)"
+  "render": "2026-12-22 20:58 (nya siluetter, nya ljud, ny musik; kvar: jetljud, tågets replik, outrots djur)",
+  "fixedAt": 1797972451124
  }
 }
