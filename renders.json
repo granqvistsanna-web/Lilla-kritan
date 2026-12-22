@@ -1,5 +1,5 @@
 {
- "at": 1797978752,
+ "at": 1797978754,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -132,7 +132,8 @@
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
    "vad": "render",
-   "koad": 1797978436
+   "koad": 1797978436,
+   "start": 1797978752
   },
   {
    "text": "okänt jobb",
@@ -141,6 +142,11 @@
    "start": 1797978704,
    "slut": 1797978751,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797978753
   }
  ]
 }
