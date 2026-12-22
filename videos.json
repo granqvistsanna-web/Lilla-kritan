@@ -19022,5 +19022,13 @@
   "file": "produktion/kritans-resa/stopp/film/vagen-in-och-stopp-1-2.mp4",
   "status": "granska",
   "name": "104 Bussen till savannen: vägen in, stopp 1 giraffen och stopp 2 lejonet"
+ },
+ "104-stopp-1-3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-stopp-1-3-1222-0115.mp4",
+  "duration": 113.3,
+  "rendered": "2026-12-22 01:16 (Nytt: stopp 3 med zebran (från 1:23). Zebran är vänd åt höger, travar med bussen, nallen klappar, zebran skakar på huvudet. Den gula linjen i fönstret är borta.)",
+  "file": "produktion/kritans-resa/stopp/film/vagen-in-och-stopp-1-3.mp4",
+  "status": "granska",
+  "name": "104 Bussen till savannen: vägen in och stopp 1–3 (giraffen, lejonet, zebran)"
  }
 }
