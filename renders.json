@@ -1,5 +1,5 @@
 {
- "at": 1797898185,
+ "at": 1797898220,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/kudde",
@@ -137,6 +137,11 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1797898183
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1797898219
   }
  ]
 }
