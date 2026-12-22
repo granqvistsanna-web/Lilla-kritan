@@ -1,5 +1,5 @@
 {
- "at": 1797971085,
+ "at": 1797971087,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -115,7 +115,8 @@
   {
    "text": "produktion/youtube/sang-intro-v2/render.sh",
    "vad": "förhandsvisning",
-   "koad": 1797970935
+   "koad": 1797970935,
+   "start": 1797971085
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
