@@ -26173,8 +26173,9 @@
   "sec": 116,
   "tags": [],
   "note": "sandbox still looks bad, and bunny placement inside looks bad",
-  "fixed": false,
+  "fixed": true,
   "at": 1797925392375,
-  "render": "2026-12-22 08:22 (…)"
+  "render": "2026-12-22 08:22 (…)",
+  "fixedAt": 1797955381234
  }
 }
