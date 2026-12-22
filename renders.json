@@ -1,5 +1,5 @@
 {
- "at": 1797960501,
+ "at": 1797960845,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
@@ -15,14 +15,6 @@
    "koad": 1797958753,
    "start": 1797958964,
    "slut": 1797959212,
-   "kod": 0
-  },
-  {
-   "text": "val_rigg.py",
-   "vad": "render",
-   "koad": 1797958865,
-   "start": 1797958910,
-   "slut": 1797958953,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "produktion/youtube/mix/zwierzatka-mix-pl/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797960244,
-   "start": 1797960244
+   "start": 1797960244,
+   "slut": 1797960845,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
