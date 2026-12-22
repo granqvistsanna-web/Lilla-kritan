@@ -1,14 +1,6 @@
 {
- "at": 1797953086,
+ "at": 1797953088,
  "jobb": [
-  {
-   "text": "rendera-nalle.sh",
-   "vad": "render",
-   "koad": 1797951960,
-   "start": 1797951960,
-   "slut": 1797952086,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "sätter ihop",
@@ -122,7 +114,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797953028,
-   "start": 1797953028
+   "start": 1797953028,
+   "slut": 1797953086,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -131,6 +125,18 @@
    "start": 1797953031,
    "slut": 1797953086,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1797953086,
+   "start": 1797953086
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1797953086,
+   "start": 1797953086
   }
  ]
 }
