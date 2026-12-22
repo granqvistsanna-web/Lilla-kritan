@@ -1,5 +1,5 @@
 {
- "at": 1797972886,
+ "at": 1797972909,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -120,6 +120,16 @@
    "start": 1797972882,
    "slut": 1797972885,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/outro",
+   "vad": "render",
+   "koad": 1797972909
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797972909
   }
  ]
 }
