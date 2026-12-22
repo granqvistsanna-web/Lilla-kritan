@@ -1,5 +1,5 @@
 {
- "at": 1797976732,
+ "at": 1797976736,
  "jobb": [
   {
    "text": "riggtest.py",
@@ -100,7 +100,8 @@
   {
    "text": "riggtest.py",
    "vad": "render",
-   "koad": 1797976463
+   "koad": 1797976463,
+   "start": 1797976735
   },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-ny.mp4",
