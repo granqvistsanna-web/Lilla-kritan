@@ -1,5 +1,5 @@
 {
- "at": 1797958740,
+ "at": 1797958749,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/scener/natten",
@@ -126,6 +126,11 @@
    "vad": "render",
    "koad": 1797958740,
    "start": 1797958740
+  },
+  {
+   "text": "val_rigg.py",
+   "vad": "render",
+   "koad": 1797958749
   }
  ]
 }
