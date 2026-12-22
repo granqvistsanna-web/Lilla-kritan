@@ -26358,5 +26358,25 @@
   "fixed": false,
   "at": 1797965070158,
   "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))"
+ },
+ "opw5ydf7g9mxz21ghq": {
+  "ep": "dinoland-1",
+  "time": "3:13",
+  "sec": 193,
+  "tags": [],
+  "note": "start counting here instead of 1 2",
+  "fixed": false,
+  "at": 1797965170622,
+  "render": "2026-12-22 19:01 (3:00: kritan ritar fyra nya stenar (Flow, olika höga, svagt olika färg) och lilla dinon hoppar på dem. Titeln lägre.)"
+ },
+ "ilxuj1hvypmxz21o4l": {
+  "ep": "dinoland-1",
+  "time": "3:16",
+  "sec": 196,
+  "tags": [],
+  "note": "polish jump animation",
+  "fixed": false,
+  "at": 1797965180517,
+  "render": "2026-12-22 19:01 (3:00: kritan ritar fyra nya stenar (Flow, olika höga, svagt olika färg) och lilla dinon hoppar på dem. Titeln lägre.)"
  }
 }
