@@ -1,5 +1,5 @@
 {
- "at": 1797973571,
+ "at": 1797973572,
  "jobb": [
   {
    "text": "rendera-nalle.sh",
@@ -7,14 +7,6 @@
    "koad": 1797973286,
    "start": 1797973286,
    "slut": 1797973393,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797973311,
-   "start": 1797973311,
-   "slut": 1797973345,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797973502,
-   "start": 1797973547
+   "start": 1797973547,
+   "slut": 1797973570,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/satt-ihop.sh",
@@ -131,6 +125,18 @@
    "start": 1797973522,
    "slut": 1797973546,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797973571,
+   "start": 1797973571
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797973571,
+   "start": 1797973571
   }
  ]
 }
