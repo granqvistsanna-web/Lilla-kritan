@@ -1,5 +1,5 @@
 {
- "at": 1797977159,
+ "at": 1797977163,
  "jobb": [
   {
    "text": "riggtest.py",
@@ -97,7 +97,8 @@
   {
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
-   "koad": 1797977008
+   "koad": 1797977008,
+   "start": 1797977162
   },
   {
    "text": "okänt jobb",
