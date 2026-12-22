@@ -1,5 +1,5 @@
 {
- "at": 1797980774,
+ "at": 1797980776,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
@@ -196,6 +196,12 @@
    "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1797980674
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1797980774,
+   "start": 1797980774
   }
  ]
 }
