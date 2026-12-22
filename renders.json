@@ -1,22 +1,6 @@
 {
- "at": 1797966022,
+ "at": 1797966026,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797965116,
-   "start": 1797965116,
-   "slut": 1797965128,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1797965137,
-   "start": 1797965137,
-   "slut": 1797965195,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
@@ -125,13 +109,17 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797966020,
-   "start": 1797966020
+   "start": 1797966020,
+   "slut": 1797966025,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797966020,
-   "start": 1797966020
+   "start": 1797966020,
+   "slut": 1797966025,
+   "kod": 0
   }
  ]
 }
