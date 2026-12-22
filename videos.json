@@ -19078,5 +19078,13 @@
   "file": "produktion/kritans-resa/stopp/film/vagen-in-stopp-1-4-med-formleken.mp4",
   "status": "granska",
   "name": "104 Bussen till savannen: vägen in, stopp 1–4 och formleken"
+ },
+ "104": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-1222-1059.mp4",
+  "duration": 245.7,
+  "rendered": "2026-12-22 11:00 (Nytt: slutet från 3:18. Bussen åker förbi djuren igen, solen, trädet och vattnet, framme, hej då och prenumerera-kortet.)",
+  "file": "avsnitt/104-bussen-till-savannen/film/avsnitt-104.mp4",
+  "status": "granska",
+  "name": "104 Bussen till savannen: hela avsnittet"
  }
 }
