@@ -416,7 +416,9 @@ pub struct Prov {
 #[derive(Default, Clone, Copy)]
 /// gasp 0–1: nallen gäspar (ögonen ihop, munnen ett O, huvudet lite upp)
 /// klapp 0–1: armarna tar sittklippets klapp (Meshy "Sitting Clap") vid klippets bild kbild (stopp 3: i takt med zebrans hovar)
-pub struct Ute { pub glad: f64, pub blink: f64, pub vrid: f64, pub hopp: f64, pub vink: f64, pub vfas: f64, pub lut: f64, pub upp: f64, pub fran: f64, pub fran_t: f64, pub gasp: f64, pub klapp: f64, pub kbild: f64 }
+pub struct Ute { pub glad: f64, pub blink: f64, pub vrid: f64, pub hopp: f64, pub vink: f64, pub vfas: f64, pub lut: f64, pub upp: f64, pub fran: f64, pub fran_t: f64, pub gasp: f64, pub klapp: f64, pub kbild: f64,
+    /// stora ögon och runt O (elefanten sprutar på rutan)
+    pub forv: f64 }
 
 impl Prov {
     pub fn new() -> Self {
@@ -561,7 +563,7 @@ impl Prov {
                         let y = sc[k.root].position.y; sc[k.root].position.y = y + (p[k.root].position.y - y) * u.fran as f32;
                     }
                 }
-                Min { glad: u.glad, blink: u.blink.max(mjuk((u.gasp - 0.2) / 0.3)), forv: 0., blick: [0., 0.], titt: 0., gasp: u.gasp }
+                Min { glad: u.glad, blink: u.blink.max(mjuk((u.gasp - 0.2) / 0.3)), forv: u.forv, blick: [0., 0.], titt: 0., gasp: u.gasp }
             }
         };
         let (huvud, hoft) = self.vila_pos;
@@ -844,8 +846,11 @@ impl Prov {
         let bakgrund: Vec<Svgr<'a>> = match ctx.get_image("savann.jpg") {
             Some(im) => (0..3).map(|k| {
                 let x0 = k as f64 * BG_B - bx;
-                let tr = if k % 2 == 1 { format!("translate({:.1} {BG_Y}) scale(-1 1)", x0 + BG_B) } else { format!("translate({x0:.1} {BG_Y})") };
-                fframes::svgr!(<image transform={tr} href={im.href()} width={BG_B + 4.} height={BG_B * 922. / 1640.} />)
+                // den speglade plattan går 1,5 px in under nästa, så att de två mjuka kanterna inte lämnar en svag skarv
+                let (tr, w) = if k % 2 == 1 { (format!("translate({:.1} {BG_Y}) scale(-1 1)", x0 + BG_B + 1.5), BG_B + 5.5) } else { (format!("translate({x0:.1} {BG_Y})"), BG_B + 4.) };
+                // sträckt till rutan (preserveAspectRatio none): bilden är 1640 × 923 och rutan 1644 × 922, så med bildens egna
+                // proportioner blev det ca 3 px tomt i varje kant, en gul linje i hela fönstrets höjd vid vissa sträckor (stopp 3, 22/12)
+                fframes::svgr!(<image transform={tr} href={im.href()} width={w} height={BG_B * 922. / 1640.} preserveAspectRatio="none" />)
             }).collect(),
             None => vec![],
         };

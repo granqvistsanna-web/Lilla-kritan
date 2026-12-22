@@ -24,11 +24,14 @@ pub enum Handling {
     Gaspar { lyft: f64 },
     /// bussen rullar sakta igen (fart 0–1) och djuret travar bredvid i samma fart, står kvar i rutan (zebran)
     Springer { fart: f64 },
+    /// snabeln ner i vattnet, suger upp, och sprutar vatten på bussens ruta (elefanten, det stora ögonblicket). Malin väntar:
+    /// repliken om handlingen kommer i närbilden, och härmningens replik i helbilden med den blöta rutan
+    Sprutar,
 }
 /// vad nallen gör i närbilden. Nya: Klappar, Ryggar
-pub enum Harmning { StrackerHals, Gaspar, Klappar }
+pub enum Harmning { StrackerHals, Gaspar, Klappar, Fnissar }
 /// hur djuret säger hej då: ett nick (giraffen), eller nick och lägger sig ner (lejonet, i gräset)
-pub enum Avsked { Nick, LaggerSig, Skakar }
+pub enum Avsked { Nick, LaggerSig, Skakar, LyfterSnabel }
 pub struct Stopp {
     /// dockan: filnamnens början i media/ och riggen (assets/rekvisita/<djur>-fyra/<djur>-rigg.json)
     pub djur: &'static str,
@@ -113,7 +116,7 @@ pub const LEJONET: Stopp = Stopp {
 pub const ZEBRAN: Stopp = Stopp {
     djur: "zebra", spegel: true,
     rigg: include_str!("../../../../assets/rekvisita/zebra-fyra/zebra-rigg.json"), rigg_h: 707., fot: [575., 962.], nos_x: 981.,
-    hojd: 360., x: 1180., del: [600., 520.], kliv: -470., kliv_d: 2.0, kryp: 40.,
+    hojd: 360., x: 1330., del: [600., 520.], kliv: -560., kliv_d: 2.0, kryp: 40.,
     saker: &[
         Sak { fil: "akacia-1.png", bh: 1844. / 1396., dx: -980., h: 470., fram: false },   // trädet med platt topp
         Sak { fil: "buske.png", bh: 1286. / 507., dx: -400., h: 235., fram: true },        // ränderna syns över busken
@@ -126,6 +129,34 @@ pub const ZEBRAN: Stopp = Stopp {
     ljud: [("gnagg-gullig-2.m4a", 0.3), ("prassel-buske-1.m4a", 0.5), ("trav-3.m4a", 0.35), ("klapp-1.m4a", 0.5), ("brum-gullig-8.m4a", 0.24)],
     repliker: [("malin-29.m4a", 2.55), ("malin-30.m4a", 1.24), ("malin-31.m4a", 1.75), ("malin-32.m4a", 1.76), ("malin-33.m4a", 1.17), ("malin-34.m4a", 1.09)],
 };
+
+/// Stopp 4, det stora ögonblicket: ett trumpetande hörs, snabeln sticker fram bakom stenen, elefanten kliver fram till vattenhålet,
+/// suger upp vatten och sprutar på rutan. Nallen rycker bakåt med stora ögon, fnissar, och dropparna rinner nerför glaset
+pub const ELEFANTEN: Stopp = Stopp {
+    djur: "elefant", spegel: false,
+    rigg: include_str!("../../../../assets/rekvisita/elefant-fyra/elefant-rigg.json"), rigg_h: 503., fot: [560., 967.], nos_x: 25.,
+    hojd: 380., x: 1230., del: [150., 720.], kliv: 560., kliv_d: 2.2, kryp: 40.,
+    saker: &[
+        Sak { fil: "vattenhal.png", bh: 3.3, dx: -455., h: 118., fram: false },            // vattenhålet, platt på marken
+        Sak { fil: "sten.png", bh: 1259. / 661., dx: 650., h: 430., fram: true },          // snabeln sticker fram bakom stenen
+    ],
+    hela: &[],
+    nyckel: "0 0 -6 1 4.9", gom_huvud: 0., forst: Some(("malin-35.m4a", 0.66)),
+    handling: Handling::Sprutar,
+    harmning: Harmning::Fnissar,
+    avsked: Avsked::LyfterSnabel,
+    ljud: [("elefant-trut-2.m4a", 0.35), ("steg-stor-1.m4a", 0.8), ("slurp-5.m4a", 0.4), ("nalle-fniss-3.m4a", 0.35), ("brum-gullig-8.m4a", 0.24)],
+    repliker: [("malin-36.m4a", 0.95), ("malin-37.m4a", 1.30), ("malin-38.m4a", 2.94), ("malin-39.m4a", 2.41), ("malin-40.m4a", 1.27), ("malin-41.m4a", 1.05)],
+};
+
+/// snabelns böjbilder (verktyg/snabel_bojar.py, VINKLAR): grader → bildens nummer
+fn snabel_nr(v: f64) -> usize {
+    if v < -10. { (((v + 110.) / 2.).round().max(0.) as usize).min(50) } else if v <= 10. { 50 + ((v + 10.) * 2.).round() as usize } else { 91 + (((v - 12.) / 2.).round().max(0.) as usize).min(24) }
+}
+/// snabelspetsen i riggens px när den sprutar (+20 grader), och hur långt efter handlingens början vattnet lämnar snabeln och når rutan
+const SPETS: [f64; 2] = [64., 730.];
+const SPRUT: f64 = 2.3;
+const FLYG: f64 = 0.4;
 
 /// djurets fötter i fönstrets px (savannprovets GIRAFF_Y)
 const MARK: f64 = 790.;
@@ -145,9 +176,11 @@ fn blink(t: f64, tider: &[f64]) -> f64 {
 struct Tider { broms: [f64; 2], k1: f64, vem: f64, kliv: [f64; 2], pop: f64, namn: f64, handl: f64, m_handl: f64, k2: f64, harm: f64, m_harm: f64,
     k3: f64, nick: f64, hejda: f64, tut: f64, gas: [f64; 2], aker: f64, slut: f64,
     /// bussen rullar sakta under travet: upp på 0,8 s från rull[0], ner på 0,8 s från rull[1]; rull_v = 0 om inte
-    rull: [f64; 2], rull_v: f64 }
+    rull: [f64; 2], rull_v: f64,
+    /// vattnet träffar rutan (oändligt långt bort om djuret inte sprutar)
+    plask: f64 }
 impl Tider {
-    fn ny(r: &[(&str, f64); 6], kliv_d: f64, rull_v: f64) -> Self {
+    fn ny(r: &[(&str, f64); 6], kliv_d: f64, rull_v: f64, sprutar: bool) -> Self {
         let (broms, k1) = ([3.0, 5.0], 5.0);
         let vem = k1 + 0.35;                     // frågan när delen står still i detaljbilden
         let giss = vem + r[0].1;                 // gisspausen 3 s efter frågan
@@ -155,21 +188,31 @@ impl Tider {
         let pop = giss + 3.0;
         let namn = pop + 0.7;                    // efter poppet och djurets ljud
         let handl = namn + r[1].1 + 0.5;
-        let m_handl = handl + 0.6;               // Malin efter handlingen (0,6 s in)
-        let k2 = m_handl + r[2].1 + 0.7;         // närbild på nallen
-        let harm = k2 + 0.3;
-        let m_harm = harm + 0.6 + 1.0;           // härmningen, paus ca 1 s, sedan Malin
-        let k3 = m_harm + r[3].1 + 0.5;          // helbild
+        let plask = if sprutar { handl + SPRUT + FLYG } else { f64::INFINITY };
+        let (m_handl, k2, harm, m_harm, k3) = if sprutar {
+            // vattnet på rutan, chock 1,2 s i helbilden, närbild: Malin, nallen fnissar, helbild med den blöta rutan: Malin
+            let k2 = plask + 1.2;
+            let m_handl = k2 + 0.3;
+            let harm = m_handl + r[2].1 + 0.1;
+            let k3 = harm + 1.5;
+            (m_handl, k2, harm, k3 + 0.4, k3)
+        } else {
+            let m_handl = handl + 0.6;               // Malin efter handlingen (0,6 s in)
+            let k2 = m_handl + r[2].1 + 0.7;         // närbild på nallen
+            let harm = k2 + 0.3;
+            let m_harm = harm + 0.6 + 1.0;           // härmningen, paus ca 1 s, sedan Malin
+            (m_handl, k2, harm, m_harm, m_harm + r[3].1 + 0.5)   // k3: helbild
+        };
         // inga klistermärken på ramen (Sanna 21/12: "i dont want to log stickers of animals bottom of screen"):
         // djuret nickar och nallen blir glad, sedan hej då
         // springer: bussen stannar i helbilden (0,8 s), zebran stannar med den och skakar sedan på huvudet
         let rull = [handl - 0.1, k3 + 0.2];
-        let nick = if rull_v > 0. { rull[1] + 1.0 } else { k3 + 0.5 };
-        let hejda = nick + 0.6;
+        let nick = if rull_v > 0. { rull[1] + 1.0 } else if sprutar { m_harm + r[3].1 + 0.5 } else { k3 + 0.5 };
+        let hejda = nick + if sprutar { 1.1 } else { 0.6 };   // elefantens trut först
         let tut = hejda + r[4].1 + 0.5;
         let gas = [tut + 0.1, tut + 1.6];
         let aker = tut + 0.7;
-        Tider { broms, k1, vem, kliv, pop, namn, handl, m_handl, k2, harm, m_harm, k3, nick, hejda, tut, gas, aker, slut: aker + r[5].1 + 4.8, rull, rull_v }
+        Tider { broms, k1, vem, kliv, pop, namn, handl, m_handl, k2, harm, m_harm, k3, nick, hejda, tut, gas, aker, slut: aker + r[5].1 + 4.8, rull, rull_v, plask }
     }
 }
 
@@ -177,7 +220,9 @@ impl Tider {
 #[derive(Default)]
 struct Lage { andas: f64, svans: f64, ora: f64, huvud: f64, ned: f64, ben: [f64; 4], gung: f64, mun: f64, bl: f64, gl: f64, skala: f64,
     /// gapet 0–1 (gäspningen) och hur långt ner kroppen gått när djuret lägger sig (riggens px; benen trycks ihop mot fötterna)
-    gap: f64, ligg: f64 }
+    gap: f64, ligg: f64,
+    /// snabelns böj i grader (+ upp, − ner)
+    snabel: f64 }
 
 /// var stoppet börjar: provets klocka, bussens sträcka, och var ljudfilerna är (så att stopp 2 fortsätter där stopp 1 slutar)
 #[derive(Clone, Copy)]
@@ -204,7 +249,7 @@ impl StoppFilm {
     /// stoppet; `fore` är stoppet före (None för stopp 1, som börjar där vägen in slutar)
     pub fn new(stopp: Stopp, fore: Option<&StoppFilm>) -> Self {
         let rull_v = if let Handling::Springer { fart } = stopp.handling { fart } else { 0. };
-        let t = Tider::ny(&stopp.repliker, stopp.kliv_d, rull_v);
+        let t = Tider::ny(&stopp.repliker, stopp.kliv_d, rull_v, matches!(stopp.handling, Handling::Sprutar));
         let mut prov = Prov::new();
         prov.djur = false;
         let start = match fore {
@@ -279,6 +324,21 @@ impl StoppFilm {
                 l.huvud += -2.5 * (PI * f).sin() * trav;
                 l.svans += 8. * (PI * f).sin() * trav;
             }
+            Handling::Sprutar => {
+                let h = tt.handl;
+                // vila: svänger lugnt; gömd och i gisspausen: spetsen uppe och vinkar
+                let gom = 1. - mjuk((t - tt.kliv[0]) / 0.8);
+                l.snabel = 4. * (TAU * t / 4.2).sin() + gom * (14. + 16. * (TAU * 0.55 * t).sin()) + 18. * bump(t, tt.pop, 1.0);
+                // ner i vattnet och suger (små ryck), upp och sprutar, sedan stilla en stund
+                let ner = fonster(t, h, h + 1.6, 0.6);
+                let upp = fonster(t, h + 1.75, h + SPRUT + 1.0, 0.45);
+                let sug = fonster(t, h + 0.6, h + 1.55, 0.15);
+                l.snabel += (-106. - l.snabel) * ner + (20. - l.snabel) * upp;
+                l.huvud += -7. * ner + 3. * upp + 0.7 * (TAU * 2.2 * t).sin() * sug;
+                // ögonen ihop medan den sprutar, sedan glad
+                l.bl = l.bl.min(1. - fonster(t, h + SPRUT - 0.05, h + SPRUT + 0.6, 0.12));
+                l.gl = l.gl.max(fonster(t, tt.plask, tt.k2, 0.3));
+            }
             Handling::Gaspar { lyft } => {
                 // huvudet upp, munnen gapar långsamt och stängs, ögonen ihop medan munnen är öppen, öronen bakåt
                 let upp = fonster(t, tt.handl, tt.k2 - 0.7, 0.6);
@@ -293,6 +353,9 @@ impl StoppFilm {
             let skak = fonster(t, tt.nick, tt.nick + 0.9, 0.15);
             let v = (TAU * 3.4 * (t - tt.nick)).sin() * skak;
             l.huvud += 7. * v; l.ora -= 10. * v;
+        } else if let Avsked::LyfterSnabel = self.stopp.avsked {
+            let upp = fonster(t, tt.nick, tt.nick + 1.3, 0.35);
+            l.snabel += (34. - l.snabel) * upp; l.huvud += 7. * upp;
         } else { l.huvud -= 6. * bump(t, tt.nick, 0.7); }
         if let Avsked::LaggerSig = self.stopp.avsked {
             // lägger sig: kroppen sjunker, benen trycks ihop mot fötterna (de står bakom kroppen), lugnt på 1,2 s
@@ -324,8 +387,13 @@ impl StoppFilm {
             (d, tr)
         }).collect();
         let namn = self.stopp.djur;
-        let bild = |d: &str, tr: &str, filter: &str| ctx.get_image(&format!("{namn}-{d}.png"))
-            .map(|im| fframes::svgr!(<image href={im.href()} transform={tr.to_string()} width="1024" height="1024" filter={filter.to_string()} />));
+        // elefantens huvud är två bilder: huvudet och snabeln i sin böj (utsnittet 0, 440, 420 × 584)
+        let snabel = if self.rigg["snabel_huvud"].is_object() { ctx.get_image(&format!("{namn}-snabel-{}.png", snabel_nr(l.snabel))).map(|im| im.href()) } else { None };
+        let bild = |d: &str, tr: &str, filter: &str| ctx.get_image(&format!("{namn}-{d}.png")).map(|im| match (&snabel, d) {
+            (Some(sn), "huvud") => fframes::svgr!(<g transform={tr.to_string()} filter={filter.to_string()}>
+                <image href={im.href()} width="1024" height="1024" /><image href={sn.clone()} x="0" y="440" width="420" height="584" /></g>),
+            _ => fframes::svgr!(<image href={im.href()} transform={tr.to_string()} width="1024" height="1024" filter={filter.to_string()} />),
+        });
         let mask: Vec<Svgr<'a>> = lager.iter().filter_map(|(d, tr)| bild(d, tr, "")).collect();
         let mut delar: Vec<Svgr<'a>> = vec![];
         let mid = format!("{id}mask");
@@ -403,7 +471,7 @@ impl StoppFilm {
 
     fn rita_sak<'a>(&self, k: &Sak, x: f64, ctx: &FFramesContext<'a, '_>) -> Option<Svgr<'a>> {
         if x < -1400. || x > 3300. { return None; }
-        ctx.get_image(k.fil).map(|im| fframes::svgr!(<image href={im.href()} x={x - k.h * k.bh / 2.} y={MARK + 6. - k.h} width={k.h * k.bh} height={k.h} />))
+        ctx.get_image(k.fil).map(|im| fframes::svgr!(<image href={im.href()} x={x - k.h * k.bh / 2.} y={MARK + 6. - k.h} width={k.h * k.bh} height={k.h} preserveAspectRatio="none" />))
     }
 
     /// djurets punkt p (riggens px) i bildens px vid t (helbild)
@@ -449,15 +517,68 @@ impl StoppFilm {
             Harmning::StrackerHals => (fonster(t, tt.harm, tt.k3 - 0.2, 0.6), 0.),
             // gäspar en gång: munnen upp långsamt, håller, stängs (1,9 s)
             Harmning::Gaspar => (0., fonster(t, tt.harm, tt.harm + 1.9, 0.45)),
-            Harmning::Klappar => (0., 0.),
+            Harmning::Klappar | Harmning::Fnissar => (0., 0.),
         };
         let (klapp, kbild) = if let Harmning::Klappar = self.stopp.harmning { (fonster(t, tt.harm, tt.k3 - 0.25, 0.3), klapp_bild(t - tt.harm)) } else { (0., 0.) };
         // fåglarna: nallen tittar efter dem och är tillbaka i vila 1 s före slutet, så att nästa stopp börjar likadant
         let fagel = fonster(t, tt.gas[1] + 0.3, tt.slut - 1.0, 1.0);
         let glad = fonster(t, tt.pop + 0.15, tt.pop + 1.6, 0.2).max(fonster(t, tt.nick - 0.1, tt.nick + 1.8, 0.15)).max(fonster(t, tt.m_harm + 0.3, tt.m_harm + 1.6, 0.15))
             .max(if let Harmning::Klappar = self.stopp.harmning { fonster(t, tt.harm + 0.2, tt.k3 - 0.2, 0.2) } else { 0. });
-        Ute { glad, blink: blink(t, &[1.6, 7.9, 13.4, 19.0, 24.2, 27.9]), vrid: 20. + 8. * titta + 6. * fagel, lut: -6. * ryck + 7. * titta,
+        // vattnet på rutan: rycker bakåt, stora ögon och runt O tills Malin sagt "Oj!", sedan glad och fnissar med små studsar
+        let (plask, fniss) = if tt.plask.is_finite() { (fonster(t, tt.plask, tt.m_handl + 0.7, 0.14), fonster(t, tt.harm, tt.harm + 1.3, 0.2)) } else { (0., 0.) };
+        let glad = if tt.plask.is_finite() { (glad * (1. - plask)).max(fonster(t, tt.m_handl + 0.9, tt.k3 + 2.2, 0.2)) } else { glad };
+        let ryck = ryck + 1.7 * plask + 0.5 * bump(t, tt.plask, 0.5);
+        Ute { forv: plask, hopp: 0.006 * (TAU * 3.2 * t).sin().abs() * fniss, glad, blink: blink(t, &[1.6, 7.9, 13.4, 19.0, 24.2, 27.9]), vrid: 20. + 8. * titta + 6. * fagel, lut: -6. * ryck + 7. * titta,
             upp: upp + 0.25 * fagel, gasp, klapp, kbild, fran: if self.start.forst { 1. - mjuk(t / 1.0) } else { 0. }, fran_t: self.start.t0 + t, ..Default::default() }
+    }
+
+    /// vattnet: strålen från snabeln mot rutan (dropparna växer mot oss), plasket på glaset och dropparna som rinner. Bildens px,
+    /// innanför rutans öppning; ligger på glasets utsida, alltså bakom nallen
+    fn vatten<'a>(&self, t: f64) -> Svgr<'a> {
+        let tt = &self.t;
+        let u0 = t - tt.plask;
+        if !u0.is_finite() || u0 < -FLYG { return Svgr::empty(); }
+        let sl = |i: f64| { let x = (i * 12.9898).sin() * 43758.5453; x - x.floor() };   // fast slump per droppe
+        let (bla, mork) = ("#8ED4F0", "#4FAED6");
+        let droppe = |x: f64, y: f64, r: f64, lang: f64, op: f64| { let h = r * lang;
+            let d = format!("M{x:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {x:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {x:.1} {:.1} Z", y - h, x + 0.75 * r, y - 0.45 * h, x + 1.25 * r, y + r, y + r, x - 1.25 * r, y + r, x - 0.75 * r, y - 0.45 * h, y - h);
+            fframes::svgr!(<g opacity={op}><path d={d} fill={bla} stroke={mork} stroke-width={(0.12 * r).max(2.)} stroke-linejoin="round" />
+                <ellipse cx={x - 0.32 * r} cy={y + 0.1 * r} rx={0.16 * r} ry={0.28 * r} fill="#FFFFFF" opacity="0.9" /></g>) };
+        let mut ut: Vec<Svgr<'a>> = vec![];
+        // strålen: 44 droppar som lämnar spetsen under 0,75 s, flyger FLYG s i en båge och växer
+        let fran = self.djur_px(tt.handl + SPRUT, SPETS);
+        let mal = |i: f64| [330. + 1420. * sl(i + 0.3), 150. + 620. * sl(i * 1.7 + 4.)];
+        for i in 0..44 { let i = i as f64;
+            let u = (u0 + FLYG - 0.75 * i / 44.) / FLYG; if !(0. ..1.).contains(&u) { continue; }
+            let m = mal(i); let e = u * u * (1.6 - 0.6 * u);
+            let (x, y) = (fran[0] + (m[0] - fran[0]) * e, fran[1] + (m[1] - fran[1]) * e - 150. * (PI * u).sin());
+            ut.push(droppe(x, y, 7. + 20. * e, 1.2, 0.95));
+        }
+        // plasket: stora mjuka fläckar som slår ut på glaset, sjunker lite och tonas bort
+        for i in 0..9 { let i = i as f64;
+            let u = u0 - 0.08 * i; if !(0. ..1.3).contains(&u) { continue; }
+            let (cx, cy) = (420. + 1300. * ((i * 0.382 + 0.55) % 1.), 230. + 430. * sl(i + 21.) + 70. * u * u);
+            let r = (70. + 60. * sl(i + 9.)) * (1. - (-u * 14.).exp());
+            let n = 9; let p: Vec<[f64; 2]> = (0..n * 2).map(|k| { let a = PI * k as f64 / n as f64; let q = if k % 2 == 0 { 1. + 0.35 * sl(i * 7. + k as f64) } else { 0.68 }; [cx + r * q * a.cos(), cy + r * q * a.sin()] }).collect();
+            let mitt = |a: [f64; 2], b: [f64; 2]| [(a[0] + b[0]) / 2., (a[1] + b[1]) / 2.];
+            let m0 = mitt(p[2 * n - 1], p[0]); let mut d = format!("M{:.1} {:.1}", m0[0], m0[1]);
+            for k in 0..2 * n { let q = mitt(p[k], p[(k + 1) % (2 * n)]); d += &format!(" Q{:.1} {:.1} {:.1} {:.1}", p[k][0], p[k][1], q[0], q[1]); }
+            ut.push(fframes::svgr!(<path d={d} fill={bla} stroke={mork} stroke-width="5" opacity={0.8 * (1. - mjuk((u - 0.35) / 0.9))} />));
+        }
+        // dropparna på glaset: sitter stilla, rinner i små ryck med en smal rand efter sig, torkar när bussen kört en stund
+        let torr = 1. - mjuk((t - tt.gas[1]) / 2.5);
+        for i in 0..30 { let i = i as f64;
+            let u = u0 - 0.7 * sl(i + 50.); if u < 0. || torr <= 0. { continue; }
+            let (x, y0) = (130. + 1660. * ((i * 0.618 + 0.2) % 1.), 130. + 560. * sl(i + 80.));
+            let r = 11. + 15. * sl(i + 33.);
+            let v = if i % 3. == 0. { 0. } else { 8. + 30. * sl(i + 61.) };   // var tredje sitter kvar
+            let w = u * 0.5 + sl(i); let ryckigt = w.floor() + mjuk(((w - w.floor()) - 0.35) / 0.65) - sl(i).floor() - mjuk((sl(i) - 0.35) / 0.65);
+            let y = (y0 + 2. * v * ryckigt).min(890.);
+            let op = 0.9 * torr * (1. - mjuk((y - 820.) / 60.)); if op <= 0.01 { continue; }
+            if y - y0 > r { ut.push(fframes::svgr!(<path d={format!("M{x:.1} {:.1} L{x:.1} {:.1}", (y0).max(y - 170.), y - 0.6 * r)} stroke={bla} stroke-width={0.55 * r} stroke-linecap="round" opacity={0.45 * op} />)); }
+            ut.push(droppe(x, y, r * mjuk(u / 0.12), 1.0 + 0.35 * mjuk((y - y0) / 30.), op));
+        }
+        fframes::svgr!(<g>{ut}</g>)
     }
 
     /// en liten lugn händelse när bussen kört igen: två små fåglar flyger över himlen
@@ -517,7 +638,7 @@ impl Video for StoppFilm {
         let [djur, gomme, handl, fniss, glad] = self.stopp.ljud;
         let st = &self.start;
         // nallens härmning: fnisset efter att halsen sträckts, gäspningen när munnen öppnas
-        let harm_t = match self.stopp.harmning { Harmning::StrackerHals => tt.harm + 0.65, Harmning::Gaspar | Harmning::Klappar => tt.harm + 0.15 };
+        let harm_t = match self.stopp.harmning { Harmning::StrackerHals => tt.harm + 0.65, Harmning::Gaspar | Harmning::Klappar | Harmning::Fnissar => tt.harm + 0.05 + if let Harmning::Fnissar = self.stopp.harmning { 0. } else { 0.1 } };
         let b = (tt.broms[1] - tt.broms[0]) as f32;
         let g = (tt.gas[1] - tt.gas[0]) as f32;
         let mut ut = vec![
@@ -535,6 +656,7 @@ impl Video for StoppFilm {
             AudioTrack::new(djur.0, s(tt.pop + 0.1)..Eof).volume(djur.1 as f32),
             match self.stopp.handling {
                 Handling::Springer { .. } => AudioTrack::new(handl.0, s(tt.rull[0] + 0.1)..s(tt.rull[1] + 1.0)).volume(handl.1 as f32).fade_in(0.4).fade_out(0.6),
+                Handling::Sprutar => AudioTrack::new(handl.0, s(tt.handl + 0.65)..Eof).volume(handl.1 as f32),
                 _ => AudioTrack::new(handl.0, s(tt.handl + 0.4)..Eof).volume(handl.1 as f32),
             },
 
@@ -555,6 +677,13 @@ impl Video for StoppFilm {
         if let Handling::Springer { .. } = self.stopp.handling {
             ut.push(AudioTrack::new("gnagg-gullig-8.m4a", s(tt.nick + 0.1)..Eof).volume(0.26));
         }
+        // elefanten: trumpetar två gånger innan den syns, vattnet, plasket på rutan, nallens "oj", och ett kort trut till hej då
+        if let Handling::Sprutar = self.stopp.handling {
+            for (t0, fil, v) in [(0.6, "elefant-trut-1.m4a", 0.22), (3.1, "elefant-trut-1.m4a", 0.32), (tt.plask + 0.15, "nalle-oj-1.m4a", 0.2), (tt.plask - 0.05, "plask-stor-4.m4a", 0.4), (tt.nick + 0.05, "elefant-trut-2.m4a", 0.3)] {
+                ut.push(AudioTrack::new(fil, s(t0)..Eof).volume(v));
+            }
+            ut.push(AudioTrack::new("slang-spruta-2.m4a", s(tt.plask - FLYG)..s(tt.plask + 0.6)).volume(0.4).fade_in(0.08).fade_out(0.35));
+        }
         // lägger sig: gräset prasslar lite
         if let Avsked::LaggerSig = self.stopp.avsked { ut.push(AudioTrack::new(gomme.0, s(tt.nick + 0.4)..Eof).volume((0.7 * gomme.1) as f32)); }
         for (t0, (fil, _)) in malin { ut.push(AudioTrack::new(fil, s(t0)..Eof)); }
@@ -569,7 +698,7 @@ impl Video for StoppFilm {
         let landskap = fframes::svgr!(<g>{self.landskap(t, s, ctx)}</g>);
         // krit-gnistor runt djuret när det poppar (kameran är i helbild då)
         let gnistor = kr::glimt(t, tt.pop, self.djur_px(tt.pop, [470., 450.]), 0.55 * self.stopp.hojd, 6, 44.);
-        let over = fframes::svgr!(<g>{gnistor}{self.faglar(t)}</g>);
+        let over = fframes::svgr!(<g>{gnistor}{self.faglar(t)}{self.vatten(t)}</g>);
         let fart = fart(tt, t);
         let bild = self.prov.fonsterbild(self.start.t0 + t, s, fart, &fri, landskap, self.nalle(t), over, zoom, ctx);
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
