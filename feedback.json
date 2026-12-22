@@ -26298,5 +26298,65 @@
   "at": 1797959123077,
   "render": "2026-12-22 16:03 (hela filmen, med prenumerera-kortet)",
   "fixedAt": 1797962484493
+ },
+ "nuby6qdv9pmxt7hnp2": {
+  "ep": "092",
+  "time": "1:29",
+  "sec": 89,
+  "tags": [],
+  "note": "lower music",
+  "fixed": false,
+  "at": 1797611527478,
+  "render": "2026-12-18 17:30 (v3 i Rust (fframes): musiken lägre, ny äppelteckning, inget tickande, märket stort först, större korg med sakerna i)"
+ },
+ "h50cc4v629mxt7i427": {
+  "ep": "092",
+  "time": "1:53",
+  "sec": 113,
+  "tags": [],
+  "note": "polish all drawings",
+  "fixed": false,
+  "at": 1797611548687,
+  "render": "2026-12-18 17:30 (v3 i Rust (fframes): musiken lägre, ny äppelteckning, inget tickande, märket stort först, större korg med sakerna i)"
+ },
+ "id8iv2hjummxvvl7nk": {
+  "ep": "092",
+  "time": "4:29",
+  "sec": 269,
+  "tags": [],
+  "note": "dont have the bg change color on egg",
+  "fixed": false,
+  "at": 1797772936448,
+  "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))"
+ },
+ "50cgjr05nxmxvvlzap": {
+  "ep": "092",
+  "time": "1:35",
+  "sec": 95,
+  "tags": [],
+  "note": "avoid banana peeking through at bottom under basket",
+  "fixed": false,
+  "at": 1797772972273,
+  "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))"
+ },
+ "e4g9hkhlzmmxvvns2v": {
+  "ep": "092",
+  "time": "2:35",
+  "sec": 155,
+  "tags": [],
+  "note": "improve eating animation",
+  "fixed": false,
+  "at": 1797773056231,
+  "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))"
+ },
+ "rddroz6uvhmxz1zaz2": {
+  "ep": "092",
+  "time": "3:30",
+  "sec": 210,
+  "tags": [],
+  "note": "add sketches need work and be much more detailed",
+  "fixed": false,
+  "at": 1797965070158,
+  "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))"
  }
 }
