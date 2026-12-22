@@ -1,5 +1,5 @@
 {
- "at": 1797971089,
+ "at": 1797971096,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -36,14 +36,6 @@
    "koad": 1797970719,
    "start": 1797970734,
    "slut": 1797970739,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797970722,
-   "start": 1797970722,
-   "slut": 1797970734,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/sang-intro-v2/render.sh",
    "vad": "förhandsvisning",
    "koad": 1797970935,
-   "start": 1797971085
+   "start": 1797971085,
+   "slut": 1797971095,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
