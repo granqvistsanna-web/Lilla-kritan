@@ -1,5 +1,5 @@
 {
- "at": 1797981632,
+ "at": 1797981700,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -70,14 +70,6 @@
    "koad": 1797979558,
    "start": 1797980116,
    "slut": 1797980363,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-w-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1797979623,
-   "start": 1797979864,
-   "slut": 1797980153,
    "kod": 0
   },
   {
@@ -191,7 +183,9 @@
    "text": "produktion/youtube/alfabet/abc-v-recept-3/abc-v-recept-3.mp4",
    "vad": "render",
    "koad": 1797981630,
-   "start": 1797981630
+   "start": 1797981630,
+   "slut": 1797981699,
+   "kod": 0
   }
  ]
 }
