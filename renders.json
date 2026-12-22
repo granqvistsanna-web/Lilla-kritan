@@ -1,14 +1,6 @@
 {
- "at": 1797972927,
+ "at": 1797972948,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797972811,
-   "start": 1797972811,
-   "slut": 1797972817,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/plattor/valen-utan-nalle.mp4",
    "vad": "render",
    "koad": 1797972921,
-   "start": 1797972921
+   "start": 1797972921,
+   "slut": 1797972948,
+   "kod": 0
   }
  ]
 }
