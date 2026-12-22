@@ -1,5 +1,5 @@
 {
- "at": 1797969292,
+ "at": 1797969655,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -120,6 +120,16 @@
    "start": 1797969280,
    "slut": 1797969291,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-v2/outro --en",
+   "vad": "render",
+   "koad": 1797969654
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-v2/outro",
+   "vad": "render",
+   "koad": 1797969654
   }
  ]
 }
