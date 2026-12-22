@@ -1,5 +1,5 @@
 {
- "at": 1797973980,
+ "at": 1797973982,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/satt-ihop.sh",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/kritans-resa/stopp/../nalle-flow/plattor/raven-utan-nalle.mp4",
    "vad": "render",
-   "koad": 1797973965
+   "koad": 1797973965,
+   "start": 1797973980
   }
  ]
 }
