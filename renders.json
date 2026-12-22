@@ -1,5 +1,5 @@
 {
- "at": 1797961107,
+ "at": 1797961109,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
@@ -136,6 +136,12 @@
    "start": 1797961016,
    "slut": 1797961107,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1797961107,
+   "start": 1797961107
   }
  ]
 }
