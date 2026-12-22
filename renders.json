@@ -1,14 +1,6 @@
 {
- "at": 1797970087,
+ "at": 1797970108,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/outro --en",
-   "vad": "render",
-   "koad": 1797969654,
-   "start": 1797969654,
-   "slut": 1797969679,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797970085,
-   "start": 1797970085
+   "start": 1797970085,
+   "slut": 1797970107,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
