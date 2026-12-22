@@ -1,14 +1,6 @@
 {
- "at": 1797925412,
+ "at": 1797925432,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/stopp",
-   "vad": "render",
-   "koad": 1797924112,
-   "start": 1797924112,
-   "slut": 1797924190,
-   "kod": 0
-  },
   {
    "text": "avsnitt/105-blunda-blunda/scener/natten",
    "vad": "förhandsvisning",
@@ -117,7 +109,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797925294,
-   "start": 1797925384
+   "start": 1797925384,
+   "slut": 1797925431,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
