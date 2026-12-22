@@ -1,10 +1,10 @@
 43-vad-mycket-vi-sett  [happy] Oj, vad mycket vi har sett!
 44-salen  [happy] Sälen.
-45-renen  [happy] Renen.
+45-raven  [happy] Räven.
 46-valen  [happy] Valen.
 47-isbjornen  [happy] Isbjörnen.
 48-snon  [warm] Snön.
-49-blomman  [warm] Blomman.
+49-isberget  [warm] Isberget.
 50-och-isflaket  [warm] Och isflaket.
 51-framme  [happy] Nu är bussen framme, vid det stora isberget!
 52-tack-bussen  [warm] Tack, bussen!

@@ -35,7 +35,7 @@ const FAGEL: [f64; 2] = [1205. + 490. * FS, 520. + 120. * FS];
 const FAGEL_S: f64 = 0.42 * FS;
 const NABB: [f64; 2] = [1205. + 348. * FS, 520. - 12. * FS];
 
-// landskapet: lejonstoppets slut = zebrans början (S0, T0 på provets klocka), och grannarnas saker: fil, bredd/höjd, x i lagret, höjd
+// landskapet: zebrastoppets slut = elefantens början (S0, T0 på provets klocka), och grannarnas saker: fil, bredd/höjd, x i lagret, höjd
 include!("lager.rs");
 const PX_PER: f64 = 300.;
 const MARK: f64 = 790.;
@@ -65,7 +65,7 @@ impl Fika {
             let ut = [f0, f0 + 0.8];                                    // kritan är borta när saken är ifylld
             if i == 0 { slut += 0.6; }                                   // nallen njuter av värmen en stund till
             if k.liv == Liv::Dricker {                                   // nallen dricker efter djuren; klunk = muggen vid munnen, dricker = Malins 26b
-                klunk = fakta + k.fakta + 1.4; dricker = klunk + 0.6; tack = dricker + 1.88 + 1.3; slut = 1e9;
+                klunk = fakta + k.fakta + 1.4; dricker = klunk + 0.6; tack = dricker + 2.67 + 0.9; slut = 1e9;
             }
             let (s, [w, h], m) = (k.s, k.wh, k.mitt);
             let a = [s, 0., 0., s, m[0] - s * w / 2., m[1] - s * h / 2.];
@@ -82,7 +82,7 @@ impl Fika {
         f
     }
     fn fart(&self, t: f64) -> f64 { if t < BROMS[1] { 1. - mjuk((t - BROMS[0]) / (BROMS[1] - BROMS[0])) } else { mjuk((t - self.tut - 0.1) / 1.5) } }
-    /// efter rullgardinen räknas sträckan bakifrån, så att sista rutan är zebrastoppets första
+    /// efter rullgardinen räknas sträckan bakifrån, så att sista rutan är elefantstoppets första
     fn s(&self, t: f64) -> f64 { let v = |t: f64| self.vag[((t * 120.).round() as usize).min(self.vag.len() - 1)]; S0 + v(t) - if t > self.ner[1] { v(self.slut) } else { 0. } }
     fn klocka(&self, t: f64) -> f64 { T0 + t - if t > self.ner[1] { self.slut } else { 0. } }
     /// rullgardinen: 0 uppe, 1 nere

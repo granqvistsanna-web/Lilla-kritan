@@ -17,18 +17,18 @@ Tut tut! Nallen åker buss till savannen och tittar ut genom fönstret. Titta, n
 
 Gissa vilka djur nallen får se och gör som de gör: sträck på halsen, gäspa stort och klappa händerna. Men se upp för elefanten, den sprutar vatten!
 
-På vägen stannar bussen för en fikapaus. Nallen dricker kakao och kritan ritar. Vad blir det?
+På vägen stannar bussen för en fikapaus. Nallen dricker varm mjölk och kritan ritar. Vad blir det?
 
 En liten resa för små barn, med djur att lära sig och saker att gissa.
 
 0:00 Bussen åker till savannen
 0:25 Vem äter blad? Giraffen!
 0:54 Vem gömmer sig i gräset? Lejonet!
-1:24 Fikapaus med nallen
-1:37 Kritan ritar solen
-1:54 Kritan ritar trädet
-2:09 Kritan ritar vattnet
-2:36 Vem är randig? Zebran!
+1:24 Vem är randig? Zebran!
+1:54 Fikapaus med nallen
+2:08 Kritan ritar solen
+2:25 Kritan ritar trädet
+2:40 Kritan ritar vattnet
 3:07 Vem har en snabel? Elefanten!
 3:40 Allt vi har sett på resan
 3:59 Framme! Tack, bussen!

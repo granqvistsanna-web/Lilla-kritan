@@ -6,11 +6,11 @@
 19-en-snoflinga  [happy] En snöflinga!
 20-snon-ar-kall  [warm] Snön är kall.
 21-vad-blir-det-nu  [curious] Vad blir det nu?
-22-en-blomma  [happy] En blomma!
-23-blomman-vaxer  [warm] Blomman växer när snön smälter.
+22-ett-isberg  [happy] Ett isberg!
+23-isberget-ar-stort  [warm] Isberget är jättestort.
 24-och-vad-blir-det-nu  [curious] Och vad blir det nu?
 25-ett-isflak  [happy] Ett isflak!
 26-har-vilar-salen  [warm] Här vilar sälen.
-26b-nallen-dricker-kakao  [chuckles] Och nallen dricker varm kakao!
+26b-nallen-dricker-varm-mjolk  [chuckles] Och nallen dricker varm mjölk!
 27a-tack-kritan  [warm] Tack, kritan!
 27-nu-aker-vi-4  [cheerful] Nu åker vi!

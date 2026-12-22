@@ -5,22 +5,24 @@ from scipy.ndimage import gaussian_filter1d as g1
 sp=importlib.util.spec_from_file_location('s','spara-ansikte.py'); S=importlib.util.module_from_spec(sp); sp.loader.exec_module(S)
 f='klipp/720/kakao.mp4'; o=f.replace('.mp4','-original.mp4')
 if not os.path.exists(o): os.rename(f,o)
-def mjolk(x):
-    """det bruna i muggen blir gräddvitt: hålen i det gula, inte örats (rött, ljusbrunt)"""
-    r,g,b=[x[...,i].astype(int) for i in range(3)]; gul=((r>170)&(b<140)&(g>.71*r)&(r-b>80)&(g<r)).astype('uint8'); gul[:300]=0
-    n,lab,st,_=cv2.connectedComponentsWithStats(gul); mjolk.yta=0
-    if n<2 or st[1:,4].max()<250: return x
-    k=1+st[1:,4].argmax(); mugg=(lab==k).astype('uint8'); mugg=cv2.copyMakeBorder(mugg,0,4,0,0,cv2.BORDER_REPLICATE); mugg=cv2.morphologyEx(mugg,cv2.MORPH_CLOSE,np.ones((3,3),'uint8'))
-    topp=st[k,1]; c,_=cv2.findContours(mugg,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); hel=cv2.drawContours(mugg*0,c,-1,1,-1); hal=((hel==1)&(mugg==0)).astype('uint8')[:720]; hal[topp+62:]=0
-    n,lab,st,_=cv2.connectedComponentsWithStats(hal); ut=hal*0
-    for j in range(1,n):
-        i=lab==j
-        if st[j,4]>25 and st[j,2]>1.6*st[j,3] and np.median((r-b)[i])<130 and np.median(g[i])<125 and np.median(r[i])<190: ut[i]=1
-    mjolk.yta=int(ut.sum()); w=cv2.GaussianBlur(cv2.erode(ut,np.ones((2,2),'uint8')).astype(np.float32),(0,0),.7)[...,None]
+def mjolk(x,i):
+    """drycken i muggen blir gräddvit: det mörkbruna innanför det gulas konvexa hölje, högst upp i muggen"""
+    r,g,b=[x[...,i].astype(int) for i in range(3)]; gul=((r>170)&(b<140)&(g>.71*r)&(r-b>80)&(g<r)).astype('uint8'); gul[:640 if i<33 or i>154 else 300]=0          # muggen på väg upp eller ner: ångan över armen är också gul
+    n,lab,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(gul,cv2.MORPH_OPEN,np.ones((3,3),'uint8'))); mjolk.yta=0
+    if n<2 or st[1:,4].max()<80: return x
+    k=1+st[1:,4].argmax(); topp=st[k,1]; nara=[j for j in range(1,n) if st[j,4]>40 and st[j,0]>st[k,0]-15 and st[j,0]+st[j,2]<st[k,0]+st[k,2]+15 and st[j,1]>topp-35]          # bakre kanten kan vara en egen bit
+    topp=min(st[j,1] for j in nara); c,_=cv2.findContours(np.isin(lab,nara).astype('uint8'),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+    hel=cv2.erode(cv2.fillConvexPoly(gul*0,cv2.convexHull(np.vstack(c)),1),np.ones((3,3),'uint8')); hel[720 if i>154 else topp+62:]=0
+    mork=((hel==1)&(r<165)&(g<120)&(b<90)).astype('uint8'); allt=mork; mork=cv2.morphologyEx(mork,cv2.MORPH_OPEN,np.ones((3,3),'uint8'))
+    n,lab,st,_=cv2.connectedComponentsWithStats(mork)
+    ok=[j for j in range(1,n) if st[j,4]>60 and (st[j,2]>1.6*st[j,3] or st[j,1]+st[j,3]>715)]          # eller avklippt av bildens kant
+    if not ok: return x
+    ut=np.isin(lab,ok).astype('uint8'); ut=cv2.dilate(ut,np.ones((5,19),'uint8'))&allt|ut; ut=cv2.morphologyEx(ut,cv2.MORPH_CLOSE,np.ones((3,9),'uint8'))&hel; c,_=cv2.findContours(ut,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); ut=cv2.drawContours(ut,c,-1,1,-1); mjolk.yta=int(ut.sum())
+    w=cv2.GaussianBlur(cv2.dilate(ut,np.ones((3,3),'uint8')).astype(np.float32),(0,0),.7)[...,None]
     return np.clip(x*(1-w)+np.array([255,247,230.])*w+.5,0,255).astype(np.uint8)
-X=S.las(o,1280,720).copy(); ytor=[]
-for i in range(len(X)): X[i]=mjolk(X[i]); ytor.append(mjolk.yta)
-print('mjölk px per ruta',ytor)
+X=S.las(o,1280,720).copy(); ytor=[]; mjolk.yta=0
+for i in range(len(X)): X[i]=mjolk(X[i],i) if i>27 else X[i]; ytor.append(mjolk.yta)
+print('mjölk px per ruta',dict(enumerate(ytor)))
 e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r','24','-i','-','-c:v','libx264','-crf','8','-pix_fmt','yuv444p',f],stdin=subprocess.PIPE)
 gron=np.median(X[0][:60,:200].reshape(-1,3),0); bort=[]
 for x in X:

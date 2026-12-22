@@ -11,3 +11,5 @@ for m in 1 svart vitt; do
   (cd stopp && env UTAN_NALLE=$m STOPP=slut ${l:+NALLE_LAGE=$l-slut.txt} cargo run --release -q -- render -o $P/lager/slut-$m.mp4 2>/dev/null)
 done
 for f in $P/lage-*.txt; do sort -n -u -o $f $f; done
+# fikapausen: UTAN_NALLE=1, annars syns den gamla nallen bakom Flow-nallen
+(cd nalle-flow/fika && UTAN_NALLE=1 TIDER=$P cargo run --release -q -- render -o $P/fika-utan-nalle.mp4 2>/dev/null)
