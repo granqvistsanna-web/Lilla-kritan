@@ -1,14 +1,6 @@
 {
- "at": 1797978754,
+ "at": 1797978836,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797977815,
-   "start": 1797977815,
-   "slut": 1797977843,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
@@ -68,7 +60,8 @@
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-de-jingel-c2.mp4",
    "vad": "render",
-   "koad": 1797978113
+   "koad": 1797978113,
+   "start": 1797978836
   },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c2.mp4",
@@ -127,7 +120,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797978426,
-   "start": 1797978426
+   "start": 1797978426,
+   "slut": 1797978835,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
