@@ -153,6 +153,11 @@
     { id: '099', arstid: 'sommar', ut: 'avsnitt/099-dinon-och-agget-i-boken/thumbnail', hojd: 540, x: 975, y: 690,
       lar: 'Lär dig räkna', ord: 'Hjälp<br>ägget', stor: 165,
       sak: { bild: '/avsnitt/099-dinon-och-agget-i-boken/thumbnail/agg.png', h: 225, x: 715, y: 708, vrid: -8, fram: 1 } },
+    // 103 Vad gör djuren? (2026-12-22, första Kritans ord): kaninen (pärmens siluett) i mitten med lammet och kycklingen, alla jätteglada med armarna upp (figur-klipp hurra)
+    { id: '103', arstid: 'sommar', ut: 'avsnitt/103-vad-gor-djuren-i-boken/thumbnail', hjalte: '/avsnitt/103-vad-gor-djuren-i-boken/thumbnail/kanin.png', hojd: 440, x: 890, y: 700,
+      lar: 'Lär dig nya ord', ord: 'Vad gör<br>djuren?', stor: 120,
+      sak: [{ bild: '/avsnitt/103-vad-gor-djuren-i-boken/thumbnail/lamm.png', h: 300, x: 615, y: 690 },
+            { bild: '/avsnitt/103-vad-gor-djuren-i-boken/thumbnail/kyckling.png', h: 310, x: 1140, y: 684 }] },
     // Räkna 01 Snögubbens knappar (2026-12-08): 064:s kanin bredvid snögubben, titeln är knapparna.
     { id: 'rakna-01', arstid: 'vinter', ut: 'produktion/youtube/shorts/rakna/01-snogubbens-knappar/thumbnail', hjalte: '/avsnitt/064-vintern-i-boken/thumbnail/hjalte-klipp.png', hojd: 580, x: 960, y: 700,
       lar: 'Räkna till fem', ord: 'Knappar', marke: '/assets/rekvisita/snoflinga/cut/snoflinga.png',
@@ -187,7 +192,7 @@
     return m; };
   // Flow-hjältar (Sanna 2026-12-19, Mała Kredka): hela bilden gjord i Google Flow (Nano Banana 2.1) ur avsnittets miniatyr, sparad i <ut>/flow/miniatyr-utan-text.png.
   // Raden NNN-flow är A-raden med bara bilden bytt, polska, och renderas till <ut>/flow/miniatyr-bok-pl.png (sv-bilden som också blir är över).
-  for (const id of ['066', '069', '072', '073', '075', '076', '080', 'zima-mix-pl']) {
+  for (const id of ['066', '069', '072', '073', '075', '076', '080', 'zima-mix-pl', '103']) {
     const i = BOK.findIndex(r => r.id === id), a = BOK[i];
     BOK.splice(i + 1, 0, { ...a, id: `${id}-flow`, ut: `${a.ut}/flow`, flow: `/${a.ut}/flow/miniatyr-utan-text.png`, en: undefined, de: undefined });
   }
