@@ -1,5 +1,5 @@
 {
- "at": 1797932774,
+ "at": 1797932776,
  "jobb": [
   {
    "text": "bitar.sh",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797932773
+   "koad": 1797932773,
+   "start": 1797932773
   }
  ]
 }
