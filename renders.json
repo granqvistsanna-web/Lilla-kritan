@@ -1,5 +1,5 @@
 {
- "at": 1797948631,
+ "at": 1797948633,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -124,12 +124,14 @@
   {
    "text": "rendera-nalle.sh",
    "vad": "render",
-   "koad": 1797948631
+   "koad": 1797948631,
+   "start": 1797948631
   },
   {
    "text": "rendera-nalle.sh",
    "vad": "render",
-   "koad": 1797948631
+   "koad": 1797948631,
+   "start": 1797948631
   }
  ]
 }
