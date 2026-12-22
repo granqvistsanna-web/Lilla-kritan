@@ -1,14 +1,6 @@
 {
- "at": 1797973510,
+ "at": 1797973522,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/outro --en",
-   "vad": "render",
-   "koad": 1797972918,
-   "start": 1797972918,
-   "slut": 1797972926,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/plattor/valen-utan-nalle.mp4",
    "vad": "render",
@@ -93,7 +85,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797973456,
-   "start": 1797973501
+   "start": 1797973501,
+   "slut": 1797973521,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
