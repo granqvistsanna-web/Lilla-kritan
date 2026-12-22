@@ -18985,7 +18985,7 @@
    }
   ],
   "rendered": "2026-12-21 23:18 (lägre hej (brum-gullig-1d-lag, -3 halvtoner))",
-  "status": "granska",
+  "status": "arkiv",
   "duration": 23.6,
   "file": "produktion/kritans-resa/utsidan/film/intro-och-vagen-in.mp4",
   "name": "104 Kritans resa: vägen in (utsidan)",
@@ -18996,7 +18996,7 @@
   "duration": 81.0,
   "rendered": "2026-12-21 23:07 (ElevenLabs, vind i torrt gräs, fåglar långt bort, insekter)",
   "file": "../../../../private/tmp/claude-501/s/716920750795/scratchpad/savannmatta-1.mp4",
-  "status": "granska",
+  "status": "arkiv",
   "name": "Savannens platsmatta (bara ljudet, 81 s loop)"
  },
  "104-nallens-hej": {
@@ -19004,7 +19004,7 @@
   "duration": 18.2,
   "rendered": "2026-12-21 23:18 (C vald på vinken)",
   "file": "../../../../private/tmp/claude-501/s/716920750795/scratchpad/hej/hej-ab.mp4",
-  "status": "granska",
+  "status": "arkiv",
   "name": "Nallens hej: nu, lägre (-2/-3/-4) och ElevenLabs"
  },
  "104-stopp-1": {
@@ -19012,7 +19012,7 @@
   "duration": 52.8,
   "rendered": "2026-12-21 23:58 (Fixat: nallen och ryggsäcken i bussen i introt (0:06), mjuk leksaksbroms i stället för den skärande tryckluftsbromsen (0:11 och 0:27), fåglarna flyger hälften så fort med glid (0:51).)",
   "file": "produktion/kritans-resa/stopp/film/vagen-in-och-stopp-1.mp4",
-  "status": "granska",
+  "status": "arkiv",
   "name": "104 Vägen in + Stopp 1 giraffen"
  },
  "104-stopp-1-2": {
@@ -19020,7 +19020,7 @@
   "duration": 82.7,
   "rendered": "2026-12-22 00:46 (Lejonets huvud ligger nu framför kroppen med hela den vita kanten.)",
   "file": "produktion/kritans-resa/stopp/film/vagen-in-och-stopp-1-2.mp4",
-  "status": "granska",
+  "status": "arkiv",
   "name": "104 Bussen till savannen: vägen in, stopp 1 giraffen och stopp 2 lejonet"
  },
  "104-stopp-1-3": {
@@ -19028,7 +19028,7 @@
   "duration": 113.3,
   "rendered": "2026-12-22 01:16 (Nytt: stopp 3 med zebran (från 1:23). Zebran är vänd åt höger, travar med bussen, nallen klappar, zebran skakar på huvudet. Den gula linjen i fönstret är borta.)",
   "file": "produktion/kritans-resa/stopp/film/vagen-in-och-stopp-1-3.mp4",
-  "status": "granska",
+  "status": "arkiv",
   "name": "104 Bussen till savannen: vägen in och stopp 1–3 (giraffen, lejonet, zebran)"
  },
  "gissa-kudde": {
@@ -19076,7 +19076,7 @@
   "duration": 197.7,
   "rendered": "2026-12-22 08:46 (Ny: formleken 1:23–2:14 (solen, trädet, vattnet). Elefanten börjar 2:44.)",
   "file": "produktion/kritans-resa/stopp/film/vagen-in-stopp-1-4-med-formleken.mp4",
-  "status": "granska",
+  "status": "arkiv",
   "name": "104 Bussen till savannen: vägen in, stopp 1–4 och formleken"
  },
  "104": {
