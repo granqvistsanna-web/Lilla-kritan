@@ -1,5 +1,5 @@
 {
- "at": 1797932704,
+ "at": 1797932706,
  "jobb": [
   {
    "text": "foga.sh",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797932703
+   "koad": 1797932703,
+   "start": 1797932703
   }
  ]
 }
