@@ -19113,31 +19113,35 @@
   "duration": 1548.1,
   "rendered": "2026-12-22 19:18 (översatt mix ur godkända filmer, inga nya röster; titel, text och miniatyr klara)",
   "file": "produktion/youtube/mix/farma-mix-pl/farma-mix-pl.mp4",
-  "status": "granska",
-  "name": "Na farmie (polska mixen, 26 min)"
+  "status": "klar",
+  "name": "Na farmie (polska mixen, 26 min)",
+  "approved": 1797965097697
  },
  "MIX-on-the-farm-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-on-the-farm-en-1222-1918.mp4",
   "duration": 1541.7,
   "rendered": "2026-12-22 19:19 (översatt mix ur godkända filmer, inga nya röster; titel, text och miniatyr klara)",
   "file": "produktion/youtube/mix/on-the-farm-mix-en/on-the-farm-mix-en.mp4",
-  "status": "granska",
-  "name": "On the Farm (engelska mixen, 26 min)"
+  "status": "klar",
+  "name": "On the Farm (engelska mixen, 26 min)",
+  "approved": 1797965097697
  },
  "MIX-tiergeschichten-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-tiergeschichten-2-de-1222-1920.mp4",
   "duration": 1570.6,
   "rendered": "2026-12-22 19:21 (översatt mix ur godkända filmer, inga nya röster; titel, text och miniatyr klara)",
   "file": "produktion/youtube/mix/tiergeschichten-2-mix-de/tiergeschichten-2-mix-de.mp4",
-  "status": "granska",
-  "name": "Kleine Tiergeschichten 2 (tyska mixen, 26 min)"
+  "status": "klar",
+  "name": "Kleine Tiergeschichten 2 (tyska mixen, 26 min)",
+  "approved": 1797965097697
  },
  "MIX-zwierzatka-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-zwierzatka-pl-1222-1921.mp4",
   "duration": 2009.6,
   "rendered": "2026-12-22 19:23 (översatt mix ur godkända filmer, inga nya röster; titel, text och miniatyr klara)",
   "file": "produktion/youtube/mix/zwierzatka-mix-pl/zwierzatka-mix-pl.mp4",
-  "status": "granska",
-  "name": "Bajki o zwierzątkach (polska mixen, 33 min)"
+  "status": "klar",
+  "name": "Bajki o zwierzątkach (polska mixen, 33 min)",
+  "approved": 1797965097697
  }
 }
