@@ -1,5 +1,5 @@
 {
- "at": 1797959593,
+ "at": 1797959625,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
@@ -7,14 +7,6 @@
    "koad": 1797958740,
    "start": 1797958740,
    "slut": 1797958959,
-   "kod": 0
-  },
-  {
-   "text": "val_rigg.py",
-   "vad": "render",
-   "koad": 1797958749,
-   "start": 1797958749,
-   "slut": 1797958847,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/skogen/igelkott --de",
    "vad": "render",
    "koad": 1797959575,
-   "start": 1797959575
+   "start": 1797959575,
+   "slut": 1797959625,
+   "kod": 0
   }
  ]
 }
