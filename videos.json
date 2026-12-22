@@ -19131,5 +19131,13 @@
   "file": "produktion/youtube/mix/tiergeschichten-2-mix-de/tiergeschichten-2-mix-de.mp4",
   "status": "granska",
   "name": "Kleine Tiergeschichten 2 (tyska mixen, 26 min)"
+ },
+ "MIX-zwierzatka-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-zwierzatka-pl-1222-1921.mp4",
+  "duration": 2009.6,
+  "rendered": "2026-12-22 19:23 (översatt mix ur godkända filmer, inga nya röster; titel, text och miniatyr klara)",
+  "file": "produktion/youtube/mix/zwierzatka-mix-pl/zwierzatka-mix-pl.mp4",
+  "status": "granska",
+  "name": "Bajki o zwierzątkach (polska mixen, 33 min)"
  }
 }
