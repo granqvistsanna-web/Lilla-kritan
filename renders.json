@@ -1,5 +1,5 @@
 {
- "at": 1797983844,
+ "at": 1797983865,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -85,14 +85,6 @@
    "kod": 0
   },
   {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1797982086,
-   "start": 1797982086,
-   "slut": 1797982318,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/alfabet/abc-r-recept-3",
    "vad": "kort bit",
    "koad": 1797982217,
@@ -136,7 +128,9 @@
    "text": "rendera-rutor.sh",
    "vad": "render",
    "koad": 1797983615,
-   "start": 1797983841
+   "start": 1797983841,
+   "slut": 1797983863,
+   "kod": 1
   },
   {
    "text": "rendera-rutor.sh",
