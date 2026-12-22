@@ -211,3 +211,57 @@ Sanna 21/12: *"improve the story and make it longer, maybe the yellow and pink s
 - **Räkna igen** (`rakna`, `RAK_L` 5,0 s, `RAK_M` 0,9, `RAK_ORD` = orden i `m15-raknar`): efter *"Den är störst!"* visar kameran alla tre stenarna, Malin säger *"Nu räknar vi. En. Två. Tre!"*, stenarna gungar på talen och klistermärkena 1, 2, 3 kommer bredvid varandra i hörnet. Inget *"Tre!"* och inget märke 3 på det sista hoppet, och akt 3 räknar inte igen.
 - **Dinorna vid horisonten, gående 3D** (Sanna 21/12: *"bring dinos … closer"*, sedan *"put dinos further back at horisont and max 3"* och *"dinorna should have walking so maybe need the 3d models? like mom and trip"*): Flow-korten är ersatta av tre av DA-1:s 3D-dinor med Meshys inbakade gång: mamman (`meshy-prov/da1-mamma/mamma-dog-walk.glb`, 3,4 m), triceratopsen Trip (`da1-triceratops/triceratops-cow-walk.glb`, 2,5 m) och långhalsen (`da1-langhals/langhals-cow-walk.glb`, 6 m). Platt färg ur deras texturer, ingen dimma, 62 % täckning så att kullarna lyser igenom som dis. De går långsamt i profil 75–85 m bort (mamman och Trip åt ett håll, långhalsen åt andra) och börjar om utanför bild (`HDINOR`, `vandKort()`). Höjden mäts i gångposen (i den origgade modellen sjönk de ner i marken). **Avstängda 21/12** (Sanna: *"remove them for now"*), liksom fåglarna: `&horisontdinor=1` och `&faglar=1` slår på dem igen.
 - Förhandsvisning: `kritig/akt12-prov6.mp4` (0:00–1:52, 30 bilder/s, med Malins nya röst).
+
+## Klipp 19 och 20 (Sanna 22/12): överhoppat hopp och ett riktigt fall
+
+- **Rosies vändning och hopp upp visas inte** (*"motion here is not great … can it be skipped in the story"*): rakt klipp från ätandet (26,0 s in i akt 3) till hela trappan, där rosa dinon redan står överst och ropar och lilla dinon står vid den lilla stenen. Repliken *"Dinon hoppar högt upp."* är borttagen, eftersom hoppet inte syns. `O3` flyttar allt efter gråten (nu 6,8).
+- **Fallet** (*"doesnt look like dino fall and maybe they fall on the second stone on jump"*, `NY3F`, `forsokK()`, `lillaForsok()`): lilla dinon klarar den lilla stenen, hoppar mot den andra och får bara upp framtassarna. Första gången ramlar hon baklänges och landar på rumpan på den lilla stenen (*"Oj, nästan!"*, *"Upp på stenen, en gång till!"* (`n17`, lekfullare, Sanna 22/12)). Andra gången studsar hon på rumpan över kanten och ner i gräset (*"Hoppsan!"*), sitter kvar och gråter.
+- Kroppen lutar bakåt (`p`), benen fladdrar i luften, svansen böjs uppåt (`SVX`) så att hon landar på rumpan, och kroppen lyfts så att inget går genom stenen eller marken (`ytan3`).
+- Kameran står stilla i helbild genom hoppet och fallet. Närbild när hon bestämmer sig och när hon gråter.
+- **Pausen före gråten** (*"a bit more pause before cry"*): 1,2 s längre (`NY3.grat`), hon sitter förvånad i gräset innan ögonen blir ledsna.
+- **Damm** (*"maybe some dust from ground on fall"*, `damm()`): sandfärgade moln och några grässtrån när hon landar i gräset, lite mindre på stenen.
+- **Gråten byggs upp** (*"polish crying and add some more build up"*, `GR`, `gratFas()`): häpen, tittar upp mot rosa dinon och frukten, tittar ner, blanka ögon, läppen darrar och en tår väller upp, drar efter andan, gråter i två omgångar med hopknipna ögon, huvudet sjunker och hon lugnar sig medan Malin talar. Nytt i `ansikteLilla()`: `knip`, `darr`, `vata`, `valla`, `bryn`. Klipp 20 är nu 150,95–166,85.
+- **Sittande** (*"front feet be more planted on ground"*): lutning 0,3, kroppen 14 cm lägre, sulorna platta (`fotVrid`).
+- **Svansens takt är fast efter 26 s i akt 3:** när takten ändrades mitt i sprang fasen i väg och svansen skakade (klipp 19 v2).
+- **Inga repliker går i varandra** (*"avoid overlapping lines"*): från 144 s ligger ingen replik på en annan replik eller på ett dinoläte.
+
+## Klipp 21 och 22 (godkända av Sanna 22/12)
+
+- Rosa dinon är ledsen med lilla dinon och nickar sedan uppmuntrande. Klipp till lilla dinon (`NY3.titt`): tårarna slutar, hon tittar på den lilla stenen, ler och reser sig. *"Först den lilla stenen."* är borttagen, eftersom hon redan har klarat den.
+- På den andra stenen står hon 9 cm bakåt (`Z_TVA`) och rosa dinon tittar rakt fram, så att nosarna inte går i varandra.
+- `UTL.leende`: en tydlig båge även rakt framifrån, där munnen annars blev ett streck. Öppna ögon innan de vinkar.
+- Ett vink med framtassen provades och togs bort (såg ut som en stump); de vinkar med huvudet.
+
+## Slutputs (Sanna 22/12)
+
+- **Bredare stenar** (*"make all stones wider so the dinos fit well on them"*, `STEN_BRED`, `STEN_MITT`): 1,45 / 1,42 / 1,62 m (förut 1,15 / 1,15 / 1,44), höjden som förut. Sten 1 och 2 växer mest åt vänster, sten 3 åt höger, så att de inte går in i varandra. Kritteckningen, skuggan och `ytan3()` följer med.
+- **Rosa dinon kastar upp klasen, fångar den med munnen och sväljer** (*"throw berries in the air and swallow them on end with mouth"*, `NY3.kast`, `KA`): efter *"Nu är lilla dinon också högt upp!"*, före vinket. Lilla dinon följer klasen med blicken, gapar och skuttar när den är nedsvald. `UT.leende` ger rosa dinon ett tydligt leende framifrån.
+- Tuggljuden (7 s långa filer) kapas när scenen klipper: förut hördes de i klipp 19.
+
+## Klipp 18–19 v6 (Sanna 22/12, efter hela filmen)
+
+- **Ingen överlappning** (*"move yellow back a bit"*): lilla dinon står kvar 0,3 m bakåt när rosa dinon hoppar ner (`GANG_L`), och ögonen och munnen syns hela tiden.
+- **Lugnare och mjukare**: delningen är 17,3–25 s in i akten (`DELA3`, `GLAD3`, `ATA3`), tuggorna 1,35 per sekund (`TUGG3`), och svansen har fast takt (när takten ändrades mitt i ryckte den till).
+- **Glad gul dino** (*"show more clear happy yellow dino when malin comments"*): närbild på *"Lilla dinon blir glad!"*, huvudet lite mot kameran, blundande glada ögon, leende och ett litet skutt.
+- **Hur rosa dinon kommer upp** (*"how did the pink dino get up from 1 to rock 3?"*): bred bild där hon hoppar 1 → 2 → 3 (`UPP3`) till *"Dinon hoppar högt upp."* (n15), sedan närbild på lilla dinon som ser upp (`NAR3`). Vändningen ligger bakom klippen.
+- **Mer sats** (*"mer sats innan hopp"*, `satsHopp`, `SATS`): lilla dinon sjunker ner, vickar till och skjuter ifrån, 0,7 s före varje hopp, även i de två försöken.
+- Allt efter ätandet flyttas med `D4`. Filmen är 202,85 s.
+
+## Slutputs 2 (Sanna 22/12)
+
+- **Introt** (*"have text start directly when music start", "can camera pan down on motion start"*): första bokstaven är på väg i första bilden (`POP0`) och kameran går neråt från första tonen (`DRIFT`), rakt in i den stora rörelsen.
+- **Damm vid stammen** (0:36, *"slight dust puff to the tree on head puff"*): `damm()` vriden 90°, vid båda puttarna.
+- **Stenarna lyser när de räknas** (*"highlight stones more on counting segment"*, `LYS`, `lysTider`): gul kritkant bakom stenen, stenen blir ljusare, sten 1 och 3 växer till på ordet. Även på *"En."* och *"Två."*.
+- **1:51** (*"make more smooth"*): en lugn gungning efter sväljet i stället för skakningen, och huvudet hoppar inte tillbaka när ätandet går över i tacket.
+- **2:20** (*"polish far eye, and avoid it fading in and out"*): lilla dinon tittar rakt mot kameran hela närbilden, båda ögonen syns.
+- **Manuset putsat** (*"nice flow, make sense together, is clear and with some charm"*, `rost-lang-10.txt`, p01–p11): "högt upp" upprepas inte, dinorna heter alltid rosa dinon och lilla dinon, *"En sten i taget, lilla dinon."* förklarar varför det går till slut, och en ny replik när klasen landar i munnen.
+
+**Hela filmen godkänd av Sanna 2026-12-22** (202,85 s, `kritig/dinoland-stenar-till-frukten.mp4`).
+
+**Prenumerera-kortet** (Sanna 22/12 *"Add the card"*): `kritig/dinoland-stenar-till-frukten.mp4` är filmen till 202,2 s (0,6 s svart efter irisen) och sedan `produktion/youtube/prenumerera/prenumerera.mp4` med effekterna +10 dB, 208,9 s. Filmen utan kortet ligger som `kritig/dinoland-stenar-till-frukten-utan-kort.mp4`.
+
+**Miniatyren:** Dinoland har en egen mall (`verktyg/miniatyr-dinoland.html`, skillen `miniatyrer`). Sanna valde B, ryggtaggarna (22/12): `thumbnail/miniatyr-dinoland.png`. Skisserna A–C ligger i `thumbnail/skiss/`, Flow-hjälten i `thumbnail/flow/`.
+
+**Avsnittets titel: "Dinon vill ha frukt"** (Sanna 22/12; "Stenar till frukten" är bara mappnamnet nu). Titlar i Dinoland säger vem som gör eller vill vad, kort och enkelt.
+
+**Miniatyren godkänd av Sanna 2026-12-22** (`thumbnail/miniatyr-dinoland.png`). YouTube-texten ligger i `youtube.md`. Inte uppladdad än.

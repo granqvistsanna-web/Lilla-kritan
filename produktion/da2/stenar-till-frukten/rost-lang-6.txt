@@ -1,0 +1,4 @@
+n10-blir-glad  [happy] Lilla dinon blir glad!
+n11-blev-ledsen  [sad] Oj. Lilla dinon blev ledsen.
+n12-forst-lilla  [warm] Först den lilla stenen.
+n13-hogt-upp  [happy] Nu är lilla dinon också högt upp!

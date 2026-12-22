@@ -21,7 +21,7 @@ Sanna 21/12: receptet med alla förslag (*"Take all your recommendations"*), res
 |---|---|
 | **Titel** | Bussen till savannen (avsnitt 104) |
 | **YouTube-titel (förslag)** | *Bussen till savannen \| Giraff, lejon, zebra och elefant \| Lugn film för små barn \| Lilla Kritan* |
-| **Miniatyr** | [`thumbnail/flow/miniatyr-strimma.png`](thumbnail/flow/miniatyr-strimma.png): Flow-hjälten (giraffen, lejonet och elefanten stora, nallen liten i bussfönstret), "Resa till" med *savannen* i ett märke som byts per resa, "Lär dig djuren" (godkänd av Sanna 2026-12-22). Förlagan: `STOPP=mini` i `produktion/kritans-resa/stopp`, raden `104` i `verktyg/miniatyr.html` |
+| **Miniatyr** | [`thumbnail/flow/miniatyr-strimma.png`](thumbnail/flow/miniatyr-strimma.png): Flow-hjälten (giraffen, lejonet och elefanten stora, nallen liten i bussfönstret), "Resa till" med *savannen* i ett märke som byts per resa, "Lär dig djuren" (godkänd av Sanna 2026-12-22, sedan nedtonad: *"too saturated"*, `mattnad: .74`). Förlagan: `STOPP=mini` i `produktion/kritans-resa/stopp`, raden `104` i `verktyg/miniatyr.html` |
 | **Resenären** | **nallen** ([`produktion/meshy-prov/nalle/`](../../produktion/meshy-prov/nalle/README.md)), 3D, platt med vit kant, lite rörelse (`RORELSE` 0,3), **ingen vinkning** (Sanna 21/12: *"minimal movement, no wave"*). Nallen reagerar med ansiktet, klappar (Sitting Clap, `nalle-sitt.json`) och svarar med brum |
 | **Platser (2)** | utsidan (bussen på savannen) och bussen (fönsterbilden). Planeten är introt, formleken en övergång |
 | **Djuren vid stoppen (4)** | giraffen, lejonet, zebran, elefanten: dockor i profil ([`djurdocka-profil.md`](../../format/djurdocka-profil.md)), klistermärken i fönstret, inte figurer |

@@ -1,0 +1,11 @@
+p01-jatteskutt  [gently] Nej! Rosa dinon når inte. Inte ens med ett jätteskutt!
+p02-jattestor  [happy] Och en jättestor sten!
+p03-vill-smaka  [warm] Lilla dinon vill också smaka.
+p04-delar  [warm] Rosa dinon delar med sig.
+p05-sa-glad  [happy] Åh, så glad lilla dinon blir!
+p06-tillsammans  [happy] Mums! Frukt är godast tillsammans.
+p07-hopp-hopp  [playful] Hopp … hopp … högst upp!
+p08-ledsen  [sad] Åh, nu blev lilla dinon ledsen.
+p09-en-sten  [warm] En sten i taget, lilla dinon.
+p10-munnen  [laughs] Haha! Rakt in i munnen!
+p11-hejda  [warm] Hej då, rosa dinon! Hej då, lilla dinon!

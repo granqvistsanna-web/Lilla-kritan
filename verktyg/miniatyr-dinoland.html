@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Dinolands egen miniatyr (Sanna 2026-12-22: "these need their own type of thumbnails"): filmens titelbokstäver, inte färgstrimman.
+     Mallen "ryggtaggarna" (Sanna valde B 22/12): vänstra fältet är en dinorygg med taggar mot bilden, färgen byts per avsnitt.
+     En rad per avsnitt i DINO. ?id=1 visar en ensam (&titel=En sten|till! provar en annan titel), utan id alla i stort och 168 px. Rendera: node verktyg/miniatyr-dinoland-render.mjs [id …] -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=block">
+<style>
+  body { margin: 0; background: #e9e7e3; font-family: Fredoka, sans-serif; color: #3A2414; }
+  svg { display: block; } .rad { display: flex; gap: 28px; align-items: flex-start; padding: 20px 28px; flex-wrap: wrap; } h2 { margin: 24px 28px 0; font-size: 30px; }
+</style>
+<body><div id="ut"></div>
+<script>
+const T = '/produktion/da2/stenar-till-frukten/thumbnail/';
+// titel: högst två rader, ca 11 tecken per rad. Färgerna tas ur filmen: farg = introts titel, ljus = himlen i introt, tagg och kontur = figurens taggar och kritkontur. zoom: [skala, x, y] flyttar hjälten
+const DINO = [
+  { id: '1', ut: T, bild: T + 'miniatyr-utan-text.png', titel: ['Dinon vill', 'ha frukt'], farg: '#C8364A', ljus: '#F6BCD3', tagg: '#C83B65', kontur: '#6E2245' },
+];
+const GRADDE = '#FFFDF6';
+// krita: taggarnas kanter darrar lite och konturen har små korn, som figurerna i filmen. Bokstäverna är släta som i introt
+const filter = `<filter id="kr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7" result="v"/><feDisplacementMap in="SourceGraphic" in2="v" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="kk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="3" result="v"/><feDisplacementMap in="SourceGraphic" in2="v" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5.6" result="h"/><feComposite in="d" in2="h" operator="in"/></filter>
+  <filter id="mj" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>`;
+const mc = document.createElement('canvas').getContext('2d');
+const bredd = (t, s) => { mc.font = `700 ${s}px Fredoka`; return mc.measureText(t).width; };
+// ord på en våg som i filmens intro: varje bokstav för sig
+const vag = (t, x, y, s, fyll, kant, kb, amp = .05) => [...t].map((c, i) => c === ' ' ? '' : `<text transform="translate(${x + bredd(t.slice(0, i), s) + bredd(c, s) / 2} ${y + s * amp * Math.sin(i * .95 + .4)}) rotate(${3 * Math.sin(i * 1.3)})" text-anchor="middle" font-size="${s}" fill="${fyll}" stroke="${kant}" stroke-width="${kb}" stroke-linejoin="round" paint-order="stroke">${c}</text>`).join('');
+// avsnittets titel som "Avsnitt 1" i introt: gräddvita bokstäver med tunn kant i titelns färg, samma storlek på raderna
+const undertitel = m => { const s = Math.min(90, 362 * 100 / Math.max(...m.titel.map(r => bredd(r, 100)))); return m.titel.map((r, i) => vag(r, 58, 496 + i * s * 1.12, s, GRADDE, m.farg, s * .17, .02)).join(''); };
+// vänstra fältet: dinons rygg med runda taggar och mörk kritkontur, som i filmen
+const kx = y => 452 + 40 * Math.sin(Math.PI * (y + 60) / 840);
+const RYGG = `M-20 -20 L${Array.from({ length: 26 }, (_, i) => { const y = -20 + i * 30.4; return `${kx(y).toFixed(1)} ${y.toFixed(1)}`; }).join(' L')} L-20 740Z`;
+const TAGG = [[-44, 118, 58], [66, 146, 78], [206, 164, 92], [364, 160, 90], [516, 146, 78], [654, 124, 62]].map(([y, h, ut]) => { const a = kx(y) - 14, b = kx(y + h) - 14, mx = (a + b) / 2 + 14 + ut; return { d: `M${a} ${y} C${a + ut * .75} ${y - 4} ${mx} ${y + h * .2} ${mx} ${y + h * .5} C${mx} ${y + h * .8} ${b + ut * .75} ${y + h + 4} ${b} ${y + h}`, l: `M${a + 34} ${y + h * .2} C${mx - 26} ${y + h * .2} ${mx - 20} ${y + h * .36} ${mx - 20} ${y + h * .5}` }; });
+function rita(m) {
+  return `<g filter="url(#kr)">${TAGG.map(t => `<path d="${t.d}Z" fill="${m.tagg}"/>`).join('')}</g><g filter="url(#mj)" opacity=".22">${TAGG.map(t => `<path d="${t.l}" fill="none" stroke="${m.ljus}" stroke-width="16" stroke-linecap="round"/>`).join('')}</g>
+    <g filter="url(#kk)">${TAGG.map(t => `<path d="${t.d}" fill="none" stroke="${m.kontur}" stroke-width="7" stroke-linecap="round"/>`).join('')}</g>
+    <g filter="url(#kr)"><path d="${RYGG}" fill="${m.ljus}"/></g>
+    <mask id="ej"><rect width="1280" height="720" fill="#fff"/><path d="${RYGG}" fill="#000"/></mask><clipPath id="tg"><path d="${TAGG.map(t => t.d + 'Z').join(' ')}"/></clipPath><clipPath id="ry"><path d="${RYGG}"/></clipPath><image href="/verktyg/miniatyr-textur.png" width="1280" height="720" preserveAspectRatio="xMidYMid slice" clip-path="url(#ry)" style="mix-blend-mode:soft-light" opacity=".45"/>
+    <image href="/verktyg/miniatyr-textur.png" width="1280" height="720" preserveAspectRatio="xMidYMid slice" clip-path="url(#tg)" mask="url(#ej)" style="mix-blend-mode:soft-light" opacity=".9"/>
+    <g>${vag('Dino', 54, 200, 164, m.farg, GRADDE, 20)}${vag('land', 72, 344, 164, m.farg, GRADDE, 20)}${undertitel(m)}</g>`;
+}
+const svg = (m, w) => { const [s, x, y] = m.zoom ?? [1, 0, 0]; return `<svg viewBox="0 0 1280 720" width="${w}" height="${w * .5625}" font-family="Fredoka" font-weight="700" style="border-radius:${w < 1280 ? 8 : 0}px"><defs>${filter}</defs><image href="${m.bild}" width="1280" height="720" preserveAspectRatio="xMidYMid slice" transform="translate(${x} ${y}) scale(${s})"/>${rita(m)}</svg>`; };
+const q = new URLSearchParams(location.search);
+document.fonts.load('700 100px Fredoka', 'Dinolandåäö').then(async () => {
+  const ut = document.getElementById('ut');
+  if (q.has('id')) ut.innerHTML = svg({ ...DINO.find(m => m.id === q.get('id')), ...(q.has('titel') && { titel: q.get('titel').split('|') }) }, 1280);
+  else ut.innerHTML = `<div class="rad">${DINO.map(m => svg(m, 700) + svg(m, 168)).join('')}</div>`;
+  await Promise.all([...document.querySelectorAll('image')].map(i => { const b = new Image(); b.src = i.getAttribute('href'); return b.decode().catch(() => {}); }));
+  document.body.dataset.klar = 1;
+});
+</script>

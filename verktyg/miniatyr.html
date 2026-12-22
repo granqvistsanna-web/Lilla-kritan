@@ -247,7 +247,7 @@ const MINIATYRER = [
     sv:{ tid:'2:39', titel:['Blinka','lilla stjärna'], yt:'Blinka lilla stjärna ⭐🌙 | Barnvisa om stjärnan på natthimlen | Lilla Kritan' } },   // bara svenska
   { id:'015', bild:'avsnitt/015-ba-ba-vita-lamm/thumbnail/miniatyr-utan-text.png', farg:'#E05E60',
     sv:{ tid:'1:29', titel:['Bä, bä,','vita lamm'], yt:'Bä, bä, vita lamm 🐑🧦 | Barnvisa om lammet som får strumpor | Lilla Kritan' } },   // bara svenska
-  { id:'104', bild:'avsnitt/104-bussen-till-savannen/thumbnail/miniatyr-utan-text.png', farg:'#4F9A3A', plats:'#D42A20',   // Kritans resa: titeln är alltid Resa till, platsen står i märket (`plats` = märkets färg, `sv.plats` = ordet, Sanna 22/12). Hjälten: STOPP=mini i produktion/kritans-resa/stopp (djuren framför bussen, nallen liten i fönstret); trädets gröna. Tid ur slutfilmen
+  { id:'104', bild:'avsnitt/104-bussen-till-savannen/thumbnail/miniatyr-utan-text.png', farg:'#4F9A3A', plats:'#D42A20', mattnad:.74,   // Kritans resa: titeln är alltid Resa till, platsen står i märket (`plats` = märkets färg, `sv.plats` = ordet, Sanna 22/12). Hjälten: STOPP=mini i produktion/kritans-resa/stopp (djuren framför bussen, nallen liten i fönstret); trädets gröna. Tid ur slutfilmen
     sv:{ tid:'4:06', titel:['Resa','till'], plats:'savannen', lar:'Lär dig djuren', yt:'Bussen till savannen 🚌🦒 | Giraff, lejon, zebra och elefant | Lilla Kritan' } },
   { id:'084', sang:1, bild:'avsnitt/084-ett-tva-tre/thumbnail/miniatyr-utan-text.png', farg:'#4FA83D',   // hjälten: thumbnail/hjalte.mjs (scenen vid 1:41,5 spegelvänd, grodan skrattar med armarna upp och de tre kycklingarna flyttade bredvid, Sanna 17/12); grodans gröna (gult är 083). Tid ur slutfilmen
     sv:{ tid:'2:20', titel:['Ett, två,','tre'], lar:'Lär dig räkna',  yt:'Ett, två, tre 🐣🐸 | Räknesång för barn – tre ägg blir tre kycklingar | Lilla Kritan' } },
@@ -604,8 +604,8 @@ const q = new URLSearchParams(location.search);
 let lang = q.has('en') ? 'en' : q.has('de') ? 'de' : q.has('pl') ? 'pl' : 'sv', medKanal = q.has('kanal');
 const ROT = '../';
 
-function hjalteBild(m) {
-  if (!m.hjalte) return `<image href="${ROT}${m.bild}" width="1280" height="720"/>`;
+function hjalteBild(m) {   // mattnad: hjältebildens färgmättnad, 1 = som den är (104: Sanna 22/12 "too saturated")
+  if (!m.hjalte) return `<image href="${ROT}${m.bild}" width="1280" height="720"${m.mattnad ? ` style="filter:saturate(${m.mattnad})"` : ''}/>`;
   const [s, bx, by] = m.hjalte;
   let tx = 870 - bx * s, ty = 705 - by * s;
   tx = Math.min(0, Math.max(1280 - 1280 * s, tx)); ty = Math.min(0, Math.max(720 - 720 * s, ty));   // bilden täcker alltid rutan
