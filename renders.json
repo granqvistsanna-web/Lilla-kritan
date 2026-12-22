@@ -1,5 +1,5 @@
 {
- "at": 1797951179,
+ "at": 1797951181,
  "jobb": [
   {
    "text": "rendera-nalle.sh",
@@ -136,6 +136,12 @@
    "text": "produktion/kritans-resa/nalle-flow/fika",
    "vad": "render",
    "koad": 1797951175
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1797951179,
+   "start": 1797951179
   }
  ]
 }
