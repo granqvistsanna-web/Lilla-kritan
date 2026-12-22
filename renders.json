@@ -1,5 +1,5 @@
 {
- "at": 1797967577,
+ "at": 1797967739,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1797966644,
    "start": 1797966644,
    "slut": 1797966871,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797966801,
-   "start": 1797966801,
-   "slut": 1797966817,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-outro",
    "vad": "sätter ihop",
    "koad": 1797967574,
-   "start": 1797967574
+   "start": 1797967574,
+   "slut": 1797967738,
+   "kod": 0
   }
  ]
 }
