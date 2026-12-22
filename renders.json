@@ -1,5 +1,5 @@
 {
- "at": 1797976542,
+ "at": 1797976544,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
@@ -134,7 +134,8 @@
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-ny.mp4",
    "vad": "render",
-   "koad": 1797976466
+   "koad": 1797976466,
+   "start": 1797976542
   },
   {
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
