@@ -1,5 +1,5 @@
 {
- "at": 1797983468,
+ "at": 1797983523,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -125,16 +125,6 @@
    "start": 1797982884,
    "slut": 1797983134,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/stopp",
-   "vad": "render",
-   "koad": 1797982898
-  },
-  {
-   "text": "produktion/kritans-resa/stopp",
-   "vad": "render",
-   "koad": 1797982898
   },
   {
    "text": "produktion/youtube/alfabet/abc-r-recept-3",
