@@ -605,10 +605,12 @@ for (let i = MINIATYRER.length - 1; i >= 0; i--) {
 const FLOW = ['104', '054', '057', '061', '023', '024', '020', '021', '026', '027', '028', '049', '058', '004', '012', '014', '031', '007', '033', '003', '019', '030', '013', '052', '017', '055', '005', '006', '008', '011', '022', '029', '037', '053', '056', '059', '060',   // 19/12 kväll: tolv till (Nano Banana 2.1)
   'mix-1', 'mix-3', 'mix-4', 'mix-5', 'mix-6', 'mix-7', 'mix-8', 'mix-9', 'mix-10', 'jul-mix', 'tittut-mix', 'leka-mix',
   'abc-i-p-en', 'abc-a-h-en', 'little-animal-stories-en', 'little-animal-stories-2-en', 'christmas-stories-en', 'gissa-ljudet-mix',
-  'vardagsberattelser-mix', 'tiergeschichten-mix-de', 'mix-2', 'mix-abc-a-d', 'mix-abc-e-h'];   // de sista mixarna 21/12 (Nano Banana 2.1, avsnittets Flow-hjälte eller nuvarande hjälten som referens); gissa-ljudet-mix 21/12 (Nano Banana 2.1, kon ur filmen + tag-v2 som referens)   // engelska mixarna 19/12 (Nano Banana 2.1, nuvarande hjälten som referens + 052:s Flow-bild som stil)   // mixarna 18/12 kväll (Nano Banana 2.1), sparade i mixens egen thumbnail/flow/
+  'vardagsberattelser-mix', 'tiergeschichten-mix-de', 'mix-2', 'mix-abc-a-d', 'mix-abc-e-h',
+  'abc-a-r3', 'abc-a-r3-en', 'abc-b-r3', 'abc-c-r3', 'abc-c-r3-en', 'abc-d-r3', 'abc-e-r3', 'abc-e-r3-en', 'abc-f-r3', 'abc-f-r3-en', 'abc-g-r3-en', 'abc-h-r3', 'abc-h-r3-en', 'abc-i-r3', 'abc-i-r3-en', 'abc-j-r3', 'abc-j-r3-en', 'abc-k-r3', 'abc-k-r3-en', 'abc-l-r3', 'abc-l-r3-en', 'abc-m-r3', 'abc-m-r3-en', 'abc-n-r3', 'abc-n-r3-en', 'abc-o-r3', 'abc-o-r3-en', 'abc-p-r3', 'abc-p-r3-en'];   // 22/12: Kritans ABC via ElevenLabs (Nano Banana 2, produktion/youtube/alfabet/hjaltar-elevenlabs/)
+  //   // de sista mixarna 21/12 (Nano Banana 2.1, avsnittets Flow-hjälte eller nuvarande hjälten som referens); gissa-ljudet-mix 21/12 (Nano Banana 2.1, kon ur filmen + tag-v2 som referens)   // engelska mixarna 19/12 (Nano Banana 2.1, nuvarande hjälten som referens + 052:s Flow-bild som stil)   // mixarna 18/12 kväll (Nano Banana 2.1), sparade i mixens egen thumbnail/flow/
 for (const id of FLOW) {
   const i = MINIATYRER.findIndex(m => m.id === id), a = MINIATYRER[i], ut = (a.ut || a.bild.split('/').slice(0, -1).join('/')) + '/flow';
-  MINIATYRER.splice(i + 1, 0, { ...a, id: `${id}-flow`, bild: `${ut}/miniatyr-utan-text.png`, ut, hjalte: undefined, b: undefined, test: 'Flow-hjälte' });
+  MINIATYRER.splice(i + 1, 0, { ...a, id: `${id}-flow`, bild: `${ut}/miniatyr-utan-text${/^abc-.*-en$/.test(id) && a.bild.includes('/alfabet/') ? '-en' : ''}.png`, ut, hjalte: undefined, b: undefined, test: 'Flow-hjälte' });
 }
 const SPRAK = () => MINIATYRER.filter(m => m[lang]);   // mix-1 finns bara på svenska
 const KANAL = { sv:'lilla kritan', en:'tiny crayon tv', de:'kleine kreide', pl:'mała kredka' }, KANAL_UNDER = { sv:'Lilla Kritan · 1,2 tn visningar', en:'Tiny Crayon TV · 1.2K views', de:'Kleine Kreide · 1200 Aufrufe', pl:'Mała Kredka · 1,2 tys. wyświetleń' };
