@@ -1,5 +1,5 @@
 {
- "at": 1797897638,
+ "at": 1797897677,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -7,14 +7,6 @@
    "koad": 1797896487,
    "start": 1797896578,
    "slut": 1797896825,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/godnatt/kudde",
-   "vad": "render",
-   "koad": 1797896744,
-   "start": 1797896744,
-   "slut": 1797896749,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797897537,
-   "start": 1797897537
+   "start": 1797897537,
+   "slut": 1797897676,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
