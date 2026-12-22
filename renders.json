@@ -1,5 +1,5 @@
 {
- "at": 1797977037,
+ "at": 1797977055,
  "jobb": [
   {
    "text": "riggtest.py",
@@ -15,14 +15,6 @@
    "koad": 1797976328,
    "start": 1797976328,
    "slut": 1797976377,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797976335,
-   "start": 1797976335,
-   "slut": 1797976358,
    "kod": 0
   },
   {
@@ -123,7 +115,9 @@
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-de-jingel-c.mp4",
    "vad": "render",
    "koad": 1797976955,
-   "start": 1797977033
+   "start": 1797977033,
+   "slut": 1797977054,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c.mp4",
