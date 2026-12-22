@@ -1,14 +1,6 @@
 {
- "at": 1797951181,
+ "at": 1797951194,
  "jobb": [
-  {
-   "text": "rendera-nalle.sh",
-   "vad": "render",
-   "koad": 1797948631,
-   "start": 1797948631,
-   "slut": 1797948660,
-   "kod": 0
-  },
   {
    "text": "rendera-nalle.sh",
    "vad": "render",
@@ -141,7 +133,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797951179,
-   "start": 1797951179
+   "start": 1797951179,
+   "slut": 1797951193,
+   "kod": 0
   }
  ]
 }
