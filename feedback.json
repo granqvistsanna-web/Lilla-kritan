@@ -26184,9 +26184,10 @@
   "sec": 18,
   "tags": [],
   "note": "bunny looks very stiff",
-  "fixed": false,
+  "fixed": true,
   "at": 1797953058047,
-  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)"
+  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)",
+  "fixedAt": 1797959798761
  },
  "v0xo5u3g21mxyuu8bs": {
   "ep": "105",
@@ -26194,9 +26195,10 @@
   "sec": 11,
   "tags": [],
   "note": "maybe bunny walk slowly wave and keep walking to the barn",
-  "fixed": false,
+  "fixed": true,
   "at": 1797953076136,
-  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)"
+  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)",
+  "fixedAt": 1797959798761
  },
  "79xwyngzr2mxyuuf8e": {
   "ep": "105",
@@ -26204,9 +26206,10 @@
   "sec": 3,
   "tags": [],
   "note": "make intro a bit faster",
-  "fixed": false,
+  "fixed": true,
   "at": 1797953085086,
-  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)"
+  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)",
+  "fixedAt": 1797959798761
  },
  "vhbbf39t4wmxyuv17l": {
   "ep": "105",
@@ -26214,9 +26217,10 @@
   "sec": 42,
   "tags": [],
   "note": "make moon dance and move more smooth",
-  "fixed": false,
+  "fixed": true,
   "at": 1797953113569,
-  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)"
+  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)",
+  "fixedAt": 1797959798761
  },
  "1va7g5vfksmxyuv7io": {
   "ep": "105",
@@ -26224,9 +26228,10 @@
   "sec": 47,
   "tags": [],
   "note": "make bunny larger",
-  "fixed": false,
+  "fixed": true,
   "at": 1797953121744,
-  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)"
+  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)",
+  "fixedAt": 1797959798761
  },
  "3bcu70ma95mxyuvnj2": {
   "ep": "105",
@@ -26234,9 +26239,10 @@
   "sec": 57,
   "tags": [],
   "note": "on blunda blunda maybe close up on eyes",
-  "fixed": false,
+  "fixed": true,
   "at": 1797953142494,
-  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)"
+  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)",
+  "fixedAt": 1797959798761
  },
  "jthhqjg799mxyuwcw9": {
   "ep": "105",
@@ -26244,9 +26250,10 @@
   "sec": 85,
   "tags": [],
   "note": "closed eyes on teddy",
-  "fixed": false,
+  "fixed": true,
   "at": 1797953175369,
-  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)"
+  "render": "2026-12-22 08:43 (förhandsvisning 4: snabbt byte till sovbilden, hel säng, raka vyer)",
+  "fixedAt": 1797959798761
  },
  "ulkp0kf5kamxyy9m4j": {
   "ep": "105",
@@ -26254,9 +26261,10 @@
   "sec": 48,
   "tags": [],
   "note": "jagged white rim by sheep face on head move",
-  "fixed": false,
+  "fixed": true,
   "at": 1797958832707,
-  "render": "2026-12-22 17:14 (Förhandsvisning 5: ny bild var 3–4 s, kaninen går hem med nallen och vinkar till solen, drömmen med den svävande sängen, tre stjärnor blir nattlampor, mörkare natt)"
+  "render": "2026-12-22 17:14 (Förhandsvisning 5: ny bild var 3–4 s, kaninen går hem med nallen och vinkar till solen, drömmen med den svävande sängen, tre stjärnor blir nattlampor, mörkare natt)",
+  "fixedAt": 1797959798761
  },
  "f3y90x1zz5mxyya9cg": {
   "ep": "105",
@@ -26264,9 +26272,10 @@
   "sec": 97,
   "tags": [],
   "note": "remove moon from window as it shown in the sky - makes it show double which makes no sense",
-  "fixed": false,
+  "fixed": true,
   "at": 1797958862800,
-  "render": "2026-12-22 17:14 (Förhandsvisning 5: ny bild var 3–4 s, kaninen går hem med nallen och vinkar till solen, drömmen med den svävande sängen, tre stjärnor blir nattlampor, mörkare natt)"
+  "render": "2026-12-22 17:14 (Förhandsvisning 5: ny bild var 3–4 s, kaninen går hem med nallen och vinkar till solen, drömmen med den svävande sängen, tre stjärnor blir nattlampor, mörkare natt)",
+  "fixedAt": 1797959798761
  },
  "ky6vxicdeomxyuc5ng": {
   "ep": "dinoland-1",
