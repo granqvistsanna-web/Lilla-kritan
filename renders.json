@@ -1,5 +1,5 @@
 {
- "at": 1797976564,
+ "at": 1797976603,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
@@ -16,11 +16,6 @@
    "start": 1797976176,
    "slut": 1797976213,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797976176
   },
   {
    "text": "riggtest.py",
@@ -107,11 +102,6 @@
    "start": 1797976378,
    "slut": 1797976421,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797976387
   },
   {
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
