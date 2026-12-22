@@ -1,5 +1,5 @@
 {
- "at": 1797976288,
+ "at": 1797976309,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/satt-ihop.sh",
@@ -15,14 +15,6 @@
    "koad": 1797975195,
    "start": 1797975438,
    "slut": 1797976077,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797975215,
-   "start": 1797975216,
-   "slut": 1797975278,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797976286,
-   "start": 1797976286
+   "start": 1797976286,
+   "slut": 1797976308,
+   "kod": 0
   }
  ]
 }
