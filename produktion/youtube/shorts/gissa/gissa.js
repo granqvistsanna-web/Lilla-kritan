@@ -629,6 +629,7 @@ async function kor(g) {
   window.DURATION = DURATION;
   window.seek = rita;
   window.render = rita;
+  window.GISSA = { g, T, VANTA, UT, KRITA_IN, skala: (g.skala ?? 1.2) * (LIGG ? LIGG_SKALA : 1) };   // fframes/exportera.mjs läser den
   window.ready = true;   // render.mjs väntar på den
   if (render) { rita(0); return; }
 

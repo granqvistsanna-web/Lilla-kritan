@@ -30,4 +30,4 @@ python3 -m http.server 8765
 
 Öppna `http://127.0.0.1:8765/produktion/youtube/shorts/gissa/godnatt/bok/` (byt sista ordet för de andra motiven).
 
-Kontrollera gissningspausen, avslöjandet, vit kant och tomt papper i slutet. Slutrendera först när röstfilerna finns. Animationerna har statiskt validerats inklusive spårade konturer. De fyra inspelade är renderade i 16:9 för mixen (`--liggande --mix`). Stående Shorts är inte renderade än.
+Kontrollera gissningspausen, avslöjandet, vit kant och tomt papper i slutet. Slutrendera först när röstfilerna finns. Animationerna har statiskt validerats inklusive spårade konturer. De fyra inspelade är renderade i 16:9 för mixen i fframes (`../fframes/rendera.sh`). Stående Shorts är inte renderade än.

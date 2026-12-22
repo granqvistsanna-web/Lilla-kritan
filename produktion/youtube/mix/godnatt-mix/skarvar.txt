@@ -1,16 +1,16 @@
 9.000 Gissa teckningen: badkaret
-33.233 Gissa teckningen: pyjamasen
-54.466 God natt, bondgården
-249.100 Gissa teckningen: kudden
-269.033 Kaninen och stjärnorna i boken
-502.033 Gissa teckningen: tandkrämen
-526.033 Pussel: badankan, paraplyet, tandborsten
-640.233 Gissa teckningen: hårborsten
-666.133 Blinka lilla stjärna
-812.233 Gissa teckningen: sängen
-833.500 Räven går och lägger sig
-1016.700 Pussel: fåret, hönan, kycklingen
-1122.466 Gissa teckningen: boken
-1146.633 Zebran går och lägger sig
-1376.633 Blunda, blunda
-1549.633 Prenumerera
+33.200 Gissa teckningen: pyjamasen
+54.433 God natt, bondgården
+249.066 Gissa teckningen: kudden
+269.000 Kaninen och stjärnorna i boken
+502.000 Gissa teckningen: tandkrämen
+526.000 Pussel: badankan, paraplyet, tandborsten
+640.200 Gissa teckningen: hårborsten
+666.066 Blinka lilla stjärna
+812.166 Gissa teckningen: sängen
+833.433 Räven går och lägger sig
+1016.633 Pussel: fåret, hönan, kycklingen
+1122.400 Gissa teckningen: boken
+1146.533 Zebran går och lägger sig
+1376.533 Blunda, blunda
+1549.533 Prenumerera
