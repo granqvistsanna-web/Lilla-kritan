@@ -1,5 +1,5 @@
 {
- "at": 1797977361,
+ "at": 1797977364,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-prov-lugn/satt-ihop.sh",
@@ -100,7 +100,8 @@
   {
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
-   "koad": 1797977286
+   "koad": 1797977286,
+   "start": 1797977364
   },
   {
    "text": "okänt jobb",
