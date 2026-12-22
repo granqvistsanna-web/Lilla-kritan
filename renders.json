@@ -1,5 +1,5 @@
 {
- "at": 1797980657,
+ "at": 1797980672,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
@@ -163,16 +163,6 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1797980138
-  },
-  {
-   "text": "plattor.sh",
-   "vad": "render",
-   "koad": 1797980226
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797980285
   },
   {
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
