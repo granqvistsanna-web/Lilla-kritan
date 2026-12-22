@@ -1,0 +1,109 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "arm-hall",
+  "ben-bort",
+  "body",
+  "ben",
+  "ora",
+  "huvud",
+  "arm"
+ ],
+ "kopplad": {
+  "ora": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/apa-svans.png",
+   "vridpunkt": [
+    560,
+    600
+   ]
+  },
+  "arm-hall": {
+   "fil": "cut/apa-arm-hall.png",
+   "vridpunkt": [
+    385,
+    415
+   ]
+  },
+  "ben-bort": {
+   "fil": "cut/apa-ben-bort.png",
+   "vridpunkt": [
+    430,
+    610
+   ]
+  },
+  "body": {
+   "fil": "cut/apa-body.png",
+   "vridpunkt": [
+    481,
+    515
+   ]
+  },
+  "ben": {
+   "fil": "cut/apa-ben.png",
+   "vridpunkt": [
+    535,
+    615
+   ]
+  },
+  "ora": {
+   "fil": "cut/apa-ora.png",
+   "vridpunkt": [
+    548,
+    250
+   ]
+  },
+  "huvud": {
+   "fil": "cut/apa-huvud.png",
+   "vridpunkt": [
+    498,
+    358
+   ]
+  },
+  "arm": {
+   "fil": "cut/apa-arm.png",
+   "vridpunkt": [
+    575,
+    425
+   ]
+  }
+ },
+ "oga": [
+  [
+   420,
+   210,
+   14
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   446,
+   281,
+   24
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "mun": [
+  381,
+  312,
+  52
+ ],
+ "mun_stil": {
+  "farg": "#4A3328",
+  "tjock": 5,
+  "djup": 10,
+  "lyft": 7
+ }
+}

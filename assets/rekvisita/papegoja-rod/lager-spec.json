@@ -1,0 +1,172 @@
+{
+ "ark": "dockark.jpeg",
+ "bitar": {
+  "body": [
+   0.35,
+   0.24
+  ],
+  "huvud": [
+   0.665,
+   0.225
+  ],
+  "nabb": [
+   0.27,
+   0.55
+  ],
+  "nabb-under": [
+   0.465,
+   0.545
+  ],
+  "vinge": [
+   0.685,
+   0.58
+  ],
+  "svans": [
+   0.355,
+   0.79
+  ],
+  "fot-1": [
+   0.53,
+   0.81
+  ],
+  "fot-2": [
+   0.665,
+   0.815
+  ]
+ },
+ "lager": [
+  "svans",
+  "body",
+  "huvud",
+  "nabb-under",
+  "nabb",
+  "vinge",
+  "fot-1",
+  "fot-2"
+ ],
+ "bakom_gren": [
+  "svans"
+ ],
+ "delar": {
+  "svans": {
+   "hojd": 420,
+   "fast": [
+    0.35,
+    0.05
+   ],
+   "plats": [
+    545,
+    545
+   ],
+   "smal": 0.8
+  },
+  "body": {
+   "hojd": 345,
+   "fast": [
+    0.5,
+    0.5
+   ],
+   "plats": [
+    478,
+    458
+   ]
+  },
+  "huvud": {
+   "hojd": 262,
+   "fast": [
+    0.55,
+    0.85
+   ],
+   "plats": [
+    455,
+    298
+   ]
+  },
+  "nabb-under": {
+   "hojd": 78,
+   "fast": [
+    0.9,
+    0.2
+   ],
+   "plats": [
+    358,
+    250
+   ]
+  },
+  "nabb": {
+   "hojd": 165,
+   "fast": [
+    0.9,
+    0.45
+   ],
+   "plats": [
+    345,
+    212
+   ]
+  },
+  "vinge": {
+   "hojd": 300,
+   "fast": [
+    0.25,
+    0.12
+   ],
+   "plats": [
+    515,
+    335
+   ]
+  },
+  "fot-1": {
+   "hojd": 68,
+   "fast": [
+    0.5,
+    0.5
+   ],
+   "plats": [
+    425,
+    602
+   ]
+  },
+  "fot-2": {
+   "hojd": 68,
+   "fast": [
+    0.5,
+    0.5
+   ],
+   "plats": [
+    535,
+    602
+   ]
+  }
+ },
+ "kopplad": {
+  "nabb": "huvud",
+  "nabb-under": "huvud"
+ },
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   0.44,
+   0.42,
+   0.052
+  ],
+  "kind": [
+   0.52,
+   0.7,
+   0.085
+  ]
+ },
+ "prov_gren": 602,
+ "poser": [
+  {},
+  {
+   "huvud": 12,
+   "svans": 5
+  },
+  {
+   "nabb-under": 24,
+   "huvud": -7,
+   "vinge": 10,
+   "svans": -5
+  }
+ ]
+}

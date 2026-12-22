@@ -1,0 +1,102 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "body",
+  "huvud",
+  "nabb-under",
+  "nabb",
+  "vinge",
+  "fot-1",
+  "fot-2"
+ ],
+ "kopplad": {
+  "nabb": "huvud",
+  "nabb-under": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/papegoja-svans.png",
+   "vridpunkt": [
+    545,
+    545
+   ]
+  },
+  "body": {
+   "fil": "cut/papegoja-body.png",
+   "vridpunkt": [
+    478,
+    458
+   ]
+  },
+  "huvud": {
+   "fil": "cut/papegoja-huvud.png",
+   "vridpunkt": [
+    455,
+    298
+   ]
+  },
+  "nabb-under": {
+   "fil": "cut/papegoja-nabb-under.png",
+   "vridpunkt": [
+    358,
+    250
+   ]
+  },
+  "nabb": {
+   "fil": "cut/papegoja-nabb.png",
+   "vridpunkt": [
+    345,
+    212
+   ]
+  },
+  "vinge": {
+   "fil": "cut/papegoja-vinge.png",
+   "vridpunkt": [
+    515,
+    335
+   ]
+  },
+  "fot-1": {
+   "fil": "cut/papegoja-fot-1.png",
+   "vridpunkt": [
+    425,
+    602
+   ]
+  },
+  "fot-2": {
+   "fil": "cut/papegoja-fot-2.png",
+   "vridpunkt": [
+    535,
+    602
+   ]
+  }
+ },
+ "oga": [
+  [
+   425,
+   185,
+   14
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   446,
+   258,
+   23
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [
+  "svans"
+ ]
+}

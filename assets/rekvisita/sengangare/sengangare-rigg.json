@@ -1,0 +1,91 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "arm-bort",
+  "ben-bort",
+  "body",
+  "huvud",
+  "ben",
+  "arm"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "arm-bort": {
+   "fil": "cut/sengangare-arm-bort.png",
+   "vridpunkt": [
+    410,
+    610
+   ]
+  },
+  "ben-bort": {
+   "fil": "cut/sengangare-ben-bort.png",
+   "vridpunkt": [
+    715,
+    610
+   ]
+  },
+  "body": {
+   "fil": "cut/sengangare-body.png",
+   "vridpunkt": [
+    590,
+    645
+   ]
+  },
+  "huvud": {
+   "fil": "cut/sengangare-huvud.png",
+   "vridpunkt": [
+    375,
+    618
+   ]
+  },
+  "ben": {
+   "fil": "cut/sengangare-ben.png",
+   "vridpunkt": [
+    768,
+    618
+   ]
+  },
+  "arm": {
+   "fil": "cut/sengangare-arm.png",
+   "vridpunkt": [
+    490,
+    618
+   ]
+  }
+ },
+ "oga": [
+  [
+   199,
+   576,
+   14
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   226,
+   676,
+   23
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "mun": [
+  159,
+  670,
+  46
+ ],
+ "mun_stil": {
+  "farg": "#4A3328",
+  "tjock": 5,
+  "djup": 10,
+  "lyft": 7
+ }
+}

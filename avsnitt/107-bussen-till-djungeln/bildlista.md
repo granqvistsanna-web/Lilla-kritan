@@ -1,16 +1,16 @@
 # Bildlista – Avsnitt 107 Bussen till djungeln
 
-Det fasta (planeten, bussen, fönstret, kritan, kritövergången, rullgardinen, muggen, prenumerera) finns i 104. Rekvisita görs tillsammans med Sanna; fråga före krediter. Djuren görs efter [`djurdocka-profil.md`](../../format/djurdocka-profil.md), förlagan godkänns före dockarket. Inga bilder är gjorda än.
+Det fasta (planeten, bussen, fönstret, kritan, kritövergången, rullgardinen, muggen, prenumerera) finns i 104. Rekvisita görs tillsammans med Sanna; fråga före krediter. Djuren görs efter [`djurdocka-profil.md`](../../format/djurdocka-profil.md), förlagan godkänns före dockarket. Förlagorna till djuren är gjorda 22/12 och väntar på Sannas val, resten är inte börjat.
 
 | # | Typ | Vad | Finns? | Klar |
 |---|---|---|---|---|
 | 1 | Intro | platsen *djungeln*, ikonen palmen | `palm.png` finns i `nalle-flow/intro/media/`; en `Plats` över Sydamerika behövs | ☐ |
 | 2 | Bakgrund | himmel, trädvägg och mark | ny, prompt nedan | ☐ |
 | 3 | Lager | floden, träd med lianer, stora blad, buskar, bananknippe | nya, prompter nedan | ☐ |
-| 4 | Djur | apan i profil, hänger i lianen, lång svans som egen bit | ny docka | ☐ |
-| 5 | Djur | sengångaren i profil under grenen, den vinkande armen som egen bit | ny docka | ☐ |
-| 6 | Djur | papegojan i profil på gren, undernäbben som egen bit så att den kan öppnas | ny docka | ☐ |
-| 7 | Djur | grodan i profil, sitter och hoppar | ny docka (`groda-abc` och `groda-gron` är andra stilar) | ☐ |
+| 4 | Djur | apan i profil, hänger i lianen, lång svans som egen bit | docka klar, [`apa-brun`](../../rekvisita/apa-brun.md) (förlaga A i [`djur-prov.jpg`](djur-prov.jpg)) | ☑ |
+| 5 | Djur | sengångaren i profil under grenen, den vinkande armen som egen bit | docka klar, [`sengangare`](../../rekvisita/sengangare.md) (förlaga B i [`djur-prov.jpg`](djur-prov.jpg)) | ☑ |
+| 6 | Djur | papegojan i profil på gren, undernäbben som egen bit så att den kan öppnas | docka klar, [`papegoja-rod`](../../rekvisita/papegoja-rod.md) (förlaga B i [`djur-prov.jpg`](djur-prov.jpg)) | ☑ |
+| 7 | Djur | grodan i profil, sitter och hoppar | docka klar, [`groda-tradgroda`](../../rekvisita/groda-tradgroda.md) (förlaga A i [`djur-prov.jpg`](djur-prov.jpg)) (`groda-abc` och `groda-gron` är andra stilar) | ☑ |
 | 8 | Fikapausen | regnmolnet | nytt, i kraftig blågrå ton; kontur med `verktyg/kontur.py` | ☐ |
 | 9 | Fikapausen | bananen | bild i `assets/rekvisita/banan/`; stilen och konturen behöver kollas | ☐ |
 | 10 | Fikapausen | det stora bladet | samma blad som i stopp 1 (rad 3) | ☐ |
@@ -21,72 +21,68 @@ Det fasta (planeten, bussen, fönstret, kritan, kritövergången, rullgardinen, 
 
 ## Prompter till djuren
 
-Flow, Nano Banana 2.1, 0 krediter. Referens: en av Sannas förlagor i den nya stilen. Dockarken skrivs när förlagorna är godkända.
+Körda 2026-12-22 i Flow, Nano Banana 2.1, 0 krediter, 4:3, två varianter, lokal mapp `~/flow-mcp-out/kritans-resa-djungeln-djur/`. Enda referens: `assets/rekvisita/flodhast-fyra/flodhast-forlaga-2.jpg`. Alla åtta i [`djur-prov.jpg`](djur-prov.jpg), A = variant 1 och B = variant 2. Dockarken skrivs när Sanna har valt.
 
-**Apan**
+**Apan** (scene-01)
 
 ```prompt
-Cute cartoon small brown monkey for small children, seen exactly from the side, facing left, hanging calmly from one plain vertical green vine, made like a paper sticker puppet: every part is its own sticker with a thin white sticker rim, and the parts overlap. One long arm reaches up and holds the vine, the other arm hangs relaxed, the two legs are gently bent. The head is in profile with a cream face patch and one small round ear, and has no eyes, no mouth and no cheeks. The body is one soft rounded shape. The far arm and far leg are a little darker and sit behind the body. One very long tail curls softly at the end. Rounded simple hands and feet without separate fingers. Soft wax crayon texture, flat warm colors, thin slightly darker crayon outline, simple big shapes, no small details, plain white background, nothing else in the picture. Same style as the reference.
+Use the reference only for the drawing style, the thick white sticker rims and the simple big rounded shapes. Draw a different animal: a very cute, chubby toddler picture book monkey, warm brown, seen exactly from the side, facing left, hanging calmly from one plain straight vertical green vine. Made like a paper sticker puppet: every part is its own sticker with a white sticker rim, and the parts overlap. A big round head like a ball, almost as big as the body, in profile, with a cream face patch with a short rounded muzzle and one round ear. A small plump round body with a cream tummy. The near arm reaches up and its rounded mitten hand holds the vine; the far arm, a little darker, hangs relaxed behind the body. Two short thick bent legs, the far one a little darker and behind the body. One very long tail hanging down with a soft curl at the end. Hands and feet are simple rounded mittens without separate fingers. The face is blank: no eyes, no mouth, no smile line, no cheeks. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no fur strokes, no small details. Plain light blue background, nothing else in the picture.
 ```
 
-**Sengångaren**
+**Sengångaren** (scene-02)
 
 ```prompt
-Cute cartoon sloth for small children, seen exactly from the side, facing left, hanging calmly upside down under one plain straight horizontal brown branch, made like a paper sticker puppet: every part is its own sticker with a thin white sticker rim, and the parts overlap. Long soft arms and legs hold the branch from below, each ending in a rounded hand with three short, blunt, rounded claws. The head is in profile, turned the right way up, with a cream face patch and one darker brown stripe, and has no eyes, no mouth and no cheeks. The body is one big soft rounded grey-brown shape. The far arm and far leg are a little darker and sit behind the body. Soft wax crayon texture, flat warm colors, thin slightly darker crayon outline, simple big shapes, no small details, plain white background, nothing else in the picture. Same style as the reference.
+Use the reference only for the drawing style, the thick white sticker rims and the simple big rounded shapes. Draw a different animal: a very cute, chubby toddler picture book sloth, warm grey-brown, seen exactly from the side, hanging calmly upside down under one plain straight horizontal brown branch, back towards the ground, the head to the left and facing left. Made like a paper sticker puppet: every part is its own sticker with a white sticker rim, and the parts overlap. A big round head like a ball, in profile, held the right way up, with a cream face patch, one soft darker brown stripe where the eye will be and a small dark rounded nose. A plump round body like a soft loaf. One long thick near arm and one near leg reach straight up and hold the branch, the far arm and far leg are a little darker and behind the body. Each hand and foot ends in three short, blunt, rounded cream claws. The face is blank: no eyes, no mouth, no smile line, no cheeks. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no fur strokes, no small details. Plain light blue background, nothing else in the picture.
 ```
 
-**Papegojan**
+**Papegojan** (scene-03)
 
 ```prompt
-Cute cartoon red parrot for small children, seen exactly from the side, facing left, sitting still on one plain short horizontal brown branch, made like a paper sticker puppet: every part is its own sticker with a thin white sticker rim, and the parts overlap. The head is in profile with a big rounded cream beak, upper and lower beak clearly separate, and has no eyes, no mouth and no cheeks. The body is one soft rounded red shape. One folded wing lies on top of the body in three broad bands of red, yellow and blue. Very long red tail feathers hang straight down below the branch. Two small simple grey feet hold the branch. Soft wax crayon texture, flat strong colors, thin slightly darker crayon outline, simple big shapes, no small details, plain white background, nothing else in the picture. Same style as the reference.
+Use the reference only for the drawing style, the thick white sticker rims and the simple big rounded shapes. Draw a different animal: a very cute, chubby toddler picture book parrot, bright warm red, seen exactly from the side, facing left, sitting still on one plain short straight horizontal brown branch. Made like a paper sticker puppet: every part is its own sticker with a white sticker rim, and the parts overlap. A big round head like a ball in profile, with a cream patch where the eye will be and a big rounded cream beak, the upper beak and the small lower beak clearly two separate parts. A plump egg-shaped red body. One folded wing on top of the body in three broad bands: red, yellow, blue. Two or three very long, rounded red tail feathers hang straight down below the branch. Two small simple rounded grey feet on the branch. The face is blank: no eyes, no smile line, no cheeks. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no small feathers, no small details. Plain light blue background, nothing else in the picture.
 ```
 
-**Grodan**
+**Grodan** (scene-04)
 
 ```prompt
-Cute cartoon bright green tree frog for small children, seen exactly from the side, facing left, sitting still, made like a paper sticker puppet: every part is its own sticker with a thin white sticker rim, and the parts overlap. The head is in profile with one round bump on top where the eye will be, and has no eyes, no mouth and no cheeks. The body is one soft rounded shape with a pale yellow belly. The near front leg and the big folded near hind leg are separate stickers laid on top of the body; the far legs are a little darker and sit behind it. Simple rounded orange feet with three round toes. Soft wax crayon texture, flat warm colors, thin slightly darker crayon outline, simple big shapes, no small details, plain white background, nothing else in the picture. Same style as the reference.
+Use the reference only for the drawing style, the thick white sticker rims and the simple big rounded shapes. Draw a different animal: a very cute, chubby toddler picture book tree frog, bright fresh green, seen exactly from the side, facing left, sitting still. Made like a paper sticker puppet: every part is its own sticker with a white sticker rim, and the parts overlap. A big wide rounded head in profile with one large round bump on top where the eye will be. A plump rounded body with a pale yellow tummy. One short straight near front leg and one big rounded folded near hind leg are separate stickers laid on top of the body; the far legs are a little darker and behind the body. Simple rounded orange feet with three round toes. The face is blank: the eye bump is plain green, no eyes, no mouth, no smile line, no cheeks. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no spots, no small details. Plain light blue background, nothing else in the picture.
 ```
 
 ## Prompter till lagren
 
-**Bakgrunden** (rad 2; referens: savannens bakgrund, för stilen)
+Flow, Nano Banana 2.1, 0 krediter, lokal mapp `~/flow-mcp-out/kritans-resa-djungeln-lager/`. Referens för stilen: `produktion/kritans-resa/stopp/media/isen.jpg` (palmen: introts `palm.png`). Två bakgrunder valdes bort av Claude: `kritans-resa-djungeln-land` såg ut som en svensk äng, och scene-01 nedan blev för mörk och plottrig bakom djuren. En ljusare och enklare version görs i `kritans-resa-djungeln-land2`.
+
+**Bakgrunden** (scene-01)
 
 ```prompt
-Very wide calm jungle landscape for a children's picture book, seen straight from the side, soft wax crayon texture, few big rounded shapes, very few details, bright warm daylight. Pale yellow-green sky at the top. Behind, one soft row of big rounded treetops in light green. In front of it, one lower row of rounded hills of leaves in deeper saturated green. At the bottom, a smooth flat strip of warm green ground. Open and friendly, not dark, not dense. No vines, no flowers, no animals, no people, no text. The left and right edges have the same heights and colors so the picture can repeat.
+Use the reference only for the soft wax crayon texture and the calm flat side view with the ground line a little below the middle. Draw a completely different place: a lush tropical rainforest for a toddler picture book, unmistakably a jungle. The upper part is a tall friendly wall of jungle that reaches almost to the top of the picture: far back a soft pale turquoise-mint layer of tall palm trees with big drooping fan leaves and very tall rounded trees; in front of it a deeper emerald and teal green layer of giant tropical leaves, huge banana leaves and big fern shapes, all as few, large, simple rounded shapes. A small opening of warm pale yellow sky glows in the upper middle between the palms. The ground, the lower third, is one smooth open strip in deep warm teal-green with a few long soft curved crayon strokes, empty so that animals can be placed there. Bright, warm, cheerful daylight, saturated emerald, teal and mint greens, not dark, not scary. No bushes like a park, no meadow, no hanging vines, no flowers, no river, no animals, no people, no text. Fills the whole picture edge to edge.
 ```
 
-Alla lager nedan börjar med samma stycke (referens: den valda bakgrunden) och klipps ut ur det rosa:
+**Träden** (scene-02)
 
 ```prompt
-Same picture-book style and colors as the reference: soft wax crayon texture, simple big rounded shapes, very few details, gentle soft depth, thin darker crayon outline. No white sticker rim, no shadows on the ground, no animals, no people, no text. Seen straight from the side. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture.
+Use the reference only for the soft wax crayon texture and simple picture-book shapes. Simple big rounded shapes, very few details, gentle soft depth, thin slightly darker crayon outline. No white sticker rim, no shadows on the ground, no animals, no people, no text. Seen straight from the side. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture. Two separate tall jungle trees. Left: a thick smooth warm brown trunk with one wide rounded crown of big emerald green leaves. Right: a slimmer warm brown trunk with one long, strong, perfectly straight horizontal bare branch reaching far out to the left at half height, and a rounded crown of big teal green leaves above it. Flat bottoms.
 ```
 
-**Träden** (apans och papegojans gömställen)
+**Bladen** (scene-03)
 
 ```prompt
-Two separate tall jungle trees. Left: a thick smooth brown trunk with one wide rounded crown and two long plain green vines hanging straight down from it. Right: a slimmer trunk with one long, strong, straight horizontal branch reaching out to the left, and a rounded crown above it. Flat bottoms.
+Use the reference only for the soft wax crayon texture and simple picture-book shapes. Simple big rounded shapes, very few details, gentle soft depth, thin slightly darker crayon outline. No white sticker rim, no shadows on the ground, no animals, no people, no text. Seen straight from the side. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture. Three separate jungle plants in deep emerald and teal green. Left: one single huge heart-shaped rounded leaf on a short thick stem, smooth simple outline that is easy to draw in one stroke, one clear lighter middle line and four lighter side lines. Middle: a low plant with one very wide, flat, almost horizontal leaf like a small table, strong enough for a frog to sit on, on a short stem. Right: one low, wide jungle plant with five big broad leaves that lean outwards. Flat bottoms.
 ```
 
-**Bladen** (grodans gömställe och fikapausens tredje sak)
+**Floden** (scene-04)
 
 ```prompt
-Three separate jungle plants. Left: one single huge rounded leaf on a short thick stem, smooth simple outline that is easy to draw in one stroke, one clear middle line and four side lines. Middle: a low plant with three big broad leaves that lean outwards. Right: one low, wide, rounded green bush. Flat bottoms.
+Use the reference only for the soft wax crayon texture and simple picture-book shapes. Simple big rounded shapes, very few details, thin slightly darker crayon outline. No white sticker rim, no shadows, no animals, no people, no text. Seen straight from the side. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture. One very wide, low strip of calm river across the picture, clear warm turquoise blue, with a soft rounded deep green grassy bank along its whole top side and another along its bottom side. The water has only three long, gently curved lighter lines, no small waves, no foam. Both ends close with a soft rounded green shore.
 ```
 
-**Floden** (glider in till *"Titta! Där är floden!"*)
+**Bananen, bananklasen och regnmolnet** (scene-05)
 
 ```prompt
-One very wide, low strip of calm river, warm turquoise green, with a soft rounded green bank along its whole top side and another along its bottom side. The water has only three long, gently curved lighter lines, no small waves, no foam. The left end closes with a soft rounded green shore, the right end is cut straight.
+Use the reference only for the soft wax crayon texture and simple picture-book shapes. Simple big rounded shapes, very few details, gentle soft depth, thin slightly darker crayon outline. No white sticker rim, no shadows, no faces, no animals, no people, no text. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture. Three separate objects in a row. Left: one single big curved yellow banana with a short brown tip and stem, very simple outline that is easy to draw in one stroke. Middle: one bunch of five yellow bananas hanging from a short thick green stem. Right: one big, soft, rounded rain cloud in clear medium blue-grey, simple outline with five round bumps on top and a flat bottom, no raindrops.
 ```
 
-**Bananerna och regnmolnet**
+**Palmen** (scene-06)
 
 ```prompt
-Two separate objects. Left: one bunch of five big yellow bananas hanging from a short thick green stem, simple rounded shapes. Right: one big, soft, rounded rain cloud in clear medium blue-grey, simple outline with five round bumps and a flat bottom, no raindrops.
-```
-
-**Palmen** (rad 11; referens 2: `palm.png`)
-
-```prompt
-The same palm tree as in image 2, with exactly the same silhouette and the same main lines, redrawn taller and cleaner in the colors of image 1. Smooth flat areas, simple big leaves. Flat bottom.
+The same palm tree as in the reference, with the same silhouette, the same number of leaves and the same main lines, redrawn very tall and clean for a picture-book landscape, soft wax crayon texture, thin slightly darker crayon outline, smooth flat areas, simple big emerald green leaves, warm brown trunk. No white sticker rim, no shadow, no ground, no animals, no people, no text. Flat plain bright pink background, the whole tree inside the picture. Flat bottom.
 ```

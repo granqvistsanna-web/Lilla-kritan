@@ -8,8 +8,8 @@ Sanna valde djungeln 2026-12-22 (*"Start with djungeln"*). Berättelsen och rade
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | ☐ väntar på Sanna | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Rekvisita | inte börjad, prompterna är skrivna | [`bildlista.md`](bildlista.md) |
+| 1 · Manus | ✅ godkänt av Sanna 2026-12-22 (*"Approve script"*) | den här filen, `rost-1.txt` … `rost-5.txt` |
+| 2 · Rekvisita | pågår | De fyra djuren är valda av Sanna 2026-12-22 (apan A, sengångaren B, papegojan B, grodan A) och klara som dockor med riggtest. Apan är godkänd. Bakgrunden och lagren görs i Flow ([bildlista.md](bildlista.md)) |
 | 3 · Röst | inte börjad | – |
 | 4 · Ljud | förslag i tabellerna | – |
 | 5 · Stillbilder ur scenen | inte börjad | – |

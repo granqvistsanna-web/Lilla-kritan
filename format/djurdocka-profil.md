@@ -4,6 +4,8 @@ Ett djur som en klistermärkesdocka från sidan: varje del är ett eget klisterm
 
 Används först i Kritans resa (`format/kritans-resa.md`), för djuren som glider förbi bussfönstret, men gäller alla nya djurdockor från sidan.
 
+**Djur som hänger, sitter på en gren eller hoppar** (apan, sengångaren, papegojan och grodan i 107) riggas med `verktyg/djur_lager.py` och en `lager-spec.json` i stället för steg 3 och 4 nedan. Se till exempel `rekvisita/apa-brun.md`.
+
 ## Stilen
 
 Så här ser förlagorna ut, och så ska nya djur se ut:

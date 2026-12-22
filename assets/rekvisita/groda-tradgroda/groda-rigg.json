@@ -1,0 +1,111 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ben-ut-bort",
+  "ben-bort",
+  "arm-bort",
+  "body",
+  "ben-ut",
+  "ben",
+  "arm",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "ben-ut-bort": {
+   "fil": "cut/groda-ben-ut-bort.png",
+   "vridpunkt": [
+    524,
+    715
+   ]
+  },
+  "ben-bort": {
+   "fil": "cut/groda-ben-bort.png",
+   "vridpunkt": [
+    512,
+    732
+   ]
+  },
+  "arm-bort": {
+   "fil": "cut/groda-arm-bort.png",
+   "vridpunkt": [
+    258,
+    686
+   ]
+  },
+  "body": {
+   "fil": "cut/groda-body.png",
+   "vridpunkt": [
+    383,
+    654
+   ]
+  },
+  "ben-ut": {
+   "fil": "cut/groda-ben-ut.png",
+   "vridpunkt": [
+    554,
+    738
+   ]
+  },
+  "ben": {
+   "fil": "cut/groda-ben.png",
+   "vridpunkt": [
+    558,
+    735
+   ]
+  },
+  "arm": {
+   "fil": "cut/groda-arm.png",
+   "vridpunkt": [
+    340,
+    695
+   ]
+  },
+  "huvud": {
+   "fil": "cut/groda-huvud.png",
+   "vridpunkt": [
+    318,
+    572
+   ]
+  }
+ },
+ "oga": [
+  [
+   262,
+   444,
+   19
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   210,
+   566,
+   24
+  ]
+ ],
+ "kind_farg": "#FFB0A0",
+ "dolda": [
+  "ben-ut",
+  "ben-ut-bort"
+ ],
+ "bakom_gren": [],
+ "mun": [
+  129,
+  572,
+  84
+ ],
+ "mun_stil": {
+  "farg": "#3F6B2A",
+  "tjock": 5,
+  "djup": 10,
+  "lyft": 7
+ }
+}

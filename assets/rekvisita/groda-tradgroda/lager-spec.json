@@ -1,0 +1,196 @@
+{
+ "ark": "dockark.jpeg",
+ "bitar": {
+  "body": [
+   0.305,
+   0.25
+  ],
+  "huvud": [
+   0.72,
+   0.26
+  ],
+  "arm-1": [
+   0.175,
+   0.615
+  ],
+  "arm-2": [
+   0.355,
+   0.615
+  ],
+  "ben-1": [
+   0.59,
+   0.605
+  ],
+  "ben-2": [
+   0.81,
+   0.605
+  ],
+  "ben-ut-1": [
+   0.285,
+   0.86
+  ],
+  "ben-ut-2": [
+   0.72,
+   0.86
+  ]
+ },
+ "lager": [
+  "ben-ut-bort",
+  "ben-bort",
+  "arm-bort",
+  "body",
+  "ben-ut",
+  "ben",
+  "arm",
+  "huvud"
+ ],
+ "dolda": [
+  "ben-ut",
+  "ben-ut-bort"
+ ],
+ "delar": {
+  "ben-ut-bort": {
+   "bit": "ben-ut-2",
+   "hojd": 105,
+   "fast": [
+    0.1,
+    0.3
+   ],
+   "plats": [
+    524,
+    715
+   ],
+   "spegla": true,
+   "vrid": -24,
+   "mork": 0.85
+  },
+  "ben-bort": {
+   "bit": "ben-2",
+   "hojd": 218,
+   "fast": [
+    0.6,
+    0.3
+   ],
+   "plats": [
+    512,
+    732
+   ],
+   "mork": 0.85
+  },
+  "arm-bort": {
+   "bit": "arm-1",
+   "hojd": 218,
+   "fast": [
+    0.75,
+    0.1
+   ],
+   "plats": [
+    258,
+    686
+   ],
+   "mork": 0.85
+  },
+  "body": {
+   "hojd": 338,
+   "fast": [
+    0.5,
+    0.5
+   ],
+   "plats": [
+    383,
+    654
+   ]
+  },
+  "ben-ut": {
+   "bit": "ben-ut-1",
+   "hojd": 112,
+   "fast": [
+    0.1,
+    0.3
+   ],
+   "plats": [
+    554,
+    738
+   ],
+   "spegla": true,
+   "vrid": -34
+  },
+  "ben": {
+   "bit": "ben-1",
+   "hojd": 240,
+   "fast": [
+    0.6,
+    0.3
+   ],
+   "plats": [
+    558,
+    735
+   ]
+  },
+  "arm": {
+   "bit": "arm-2",
+   "hojd": 236,
+   "fast": [
+    0.75,
+    0.1
+   ],
+   "plats": [
+    340,
+    695
+   ]
+  },
+  "huvud": {
+   "hojd": 262,
+   "fast": [
+    0.85,
+    0.7
+   ],
+   "plats": [
+    318,
+    572
+   ]
+  }
+ },
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   0.68,
+   0.21,
+   0.058
+  ],
+  "kind": [
+   0.52,
+   0.68,
+   0.075
+  ],
+  "mun": [
+   0.27,
+   0.7,
+   0.26
+  ],
+  "mun_farg": "#3F6B2A",
+  "kind_farg": "#FFB0A0"
+ },
+ "poser": [
+  {},
+  {
+   "dolj": [
+    "ben",
+    "ben-bort"
+   ],
+   "visa": [
+    "ben-ut",
+    "ben-ut-bort"
+   ],
+   "arm": -50,
+   "arm-bort": -45,
+   "huvud": -6,
+   "gl": 1
+  },
+  {
+   "huvud": 8,
+   "bl": 0,
+   "gl": 1
+  }
+ ]
+}

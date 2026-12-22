@@ -337,6 +337,10 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Vita räven (i profil, målade ben) | [rav-vit-fyra.md](rav-vit-fyra.md) | 106 |
 | Sälen (i profil, grå) | [sal-gra.md](sal-gra.md) | Kritans resa (106) |
 | Valen (i profil, blå) | [val-bla.md](val-bla.md) | 106 |
+| Apan (i profil, hänger) | [apa-brun.md](apa-brun.md) | Kritans resa (107) |
+| Sengångaren (i profil, hänger) | [sengangare.md](sengangare.md) | Kritans resa (107) |
+| Papegojan (i profil, röd) | [papegoja-rod.md](papegoja-rod.md) | Kritans resa (107) |
+| Grodan (i profil, trädgroda) | [groda-tradgroda.md](groda-tradgroda.md) | Kritans resa (107) |
 | Lammet (fyra ben, trekvart) | [lamm-fyra.md](lamm-fyra.md) | 075 |
 | Åsnan (fyra ben, trekvart) | [asna-fyra.md](asna-fyra.md) | 076 |
 | Katten (fyra ben, från sidan) | [katt-fyra.md](katt-fyra.md) | 076 |
