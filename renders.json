@@ -1,5 +1,5 @@
 {
- "at": 1797976330,
+ "at": 1797976334,
  "jobb": [
   {
    "text": "rendera-nalle.sh",
@@ -7,14 +7,6 @@
    "koad": 1797975195,
    "start": 1797975438,
    "slut": 1797976077,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797975285,
-   "start": 1797975285,
-   "slut": 1797975825,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797976309,
-   "start": 1797976309
+   "start": 1797976309,
+   "slut": 1797976334,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
