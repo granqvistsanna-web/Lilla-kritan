@@ -1,5 +1,5 @@
 {
- "at": 1797947863,
+ "at": 1797947866,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,12 +124,14 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797947863
+   "koad": 1797947863,
+   "start": 1797947863
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797947863
+   "koad": 1797947863,
+   "start": 1797947863
   }
  ]
 }
