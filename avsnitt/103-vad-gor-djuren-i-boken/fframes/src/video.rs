@@ -130,8 +130,8 @@ impl Boken {
             for i in 0..n {
                 let (av, ner) = (r.s + i as f64 * per + 0.05, r.s + (i + 1) as f64 * per - 0.03);
                 let mut lagg = |namn: &str, nr: usize, t: f64, vol: f64| if t < r.s + r.d - 0.05 { lj.push(serde_json::json!({ "t": t, "fil": format!("assets/ljud/effekter/{namn}/{namn}-{nr}.m4a"), "vol": vol })) };
-                lagg("hopp-mjuk", i % 6 + 1, av, 1.1);
-                lagg("landa-mjuk", i % 4 + 1, ner, 0.8);
+                lagg("hopp-mjuk", i % 6 + 1, av, 3.0);
+                lagg("landa-mjuk", i % 4 + 1, ner, 2.2);
             }
         }
         let ljud = ljud::las(&serde_json::to_string(&lj).unwrap(), ROT);
@@ -212,7 +212,7 @@ impl Boken {
             k.lagg("hel", |_| ([0.0, 0.52, 2.15], [0.0, 0.34, -0.05], 33.));
             // lite högre och vidare, så att öronen inte når överkanten i hoppen (Sanna 21/12 "animals are not clipped heads")
             // högst ±0,6 i x: vid gungorna syntes annars sidans kant uppe till höger (QA 22/12)
-            k.lagg("mid", move |g| { let x = gx(g).clamp(-0.6, 0.6); ([x, 0.43, 1.18], [x, 0.175, 0.2], 27.) });
+            k.lagg("mid", move |g| { let x = gx(g).clamp(-0.6, 0.6); ([x, 0.45, 1.18], [x, 0.21, 0.2], 27.) });
             // högst ±0,34 i x, annars syns sidans kant och bordet vid gungorna (QA 22/12, rad 08 och 20)
             k.lagg("bred", move |g| { let x = gx(g).clamp(-0.34, 0.34); ([x, 0.5, 1.56], [x, 0.17, 0.12], 30.) });
             // högre och lite längre bort, så att huvudet inte klipps (Sanna 21/12 "move up camera", 0:28)
@@ -235,6 +235,7 @@ impl Boken {
             // kameran ställer in sig på djuren i raden (deras x mitt i raden); byts djuret eller platsen glider den dit i stället för att klippa
             let g_vyer = ["mid", "bred", "fig", "fot"];
             let mut forra: Option<(Vec<Djur>, f64)> = None;
+            let mut sist_vy = ("", 0.);
             for (i, (r, rj)) in rader.rad.iter().zip(rv["RAD"].as_array().unwrap()).enumerate() {
                 match r.id.as_str() {
                     "01" => { k.oppning(r.s, s("02") + 0.6, "hel"); }
@@ -251,11 +252,17 @@ impl Boken {
                         // samlingen och raden efter den klipper (de andra djuren står på andra platser där), inget glid
                         let klipp = djur::samling(&r.id).is_some() || (i > 0 && djur::samling(&rader.rad[i - 1].id).is_some());
                         let ny_plats = !klipp && g_vyer.contains(&vy) && forra.as_ref().is_some_and(|(d, x): &(Vec<Djur>, f64)| *d != djuren || (x - gx).abs() > 0.15);
+                        // samma vy på samma plats som raden före: låt den långsamma glidningen fortsätta, annars börjar den om och
+                        // bilden rycker till (22a→22b 1:19, 37→38→39, 54b→54c, QA 22/12)
+                        let samma = !klipp && sist_vy.0 == vy && (!g_vyer.contains(&vy) || (sist_vy.1 - gx).abs() < 0.02);
+                        sist_vy = (vy, gx);
+                        if samma { continue; }
                         if ny_plats { k.glid(r.s, if r.d < 3. { 0.8 } else { 1.1 }, vy, g); } else { k.vy(r.s, vy, g, VyVal::default()); }
                         forra = Some((djuren, if g_vyer.contains(&vy) { gx } else { f64::NAN }));
                         continue;
                     }
                 }
+                sist_vy = ("", 0.);
                 forra = Some((vec![], f64::NAN));   // efter öppningen och helbilden glider nästa vy in
             }
             k.plan(rader.duration);

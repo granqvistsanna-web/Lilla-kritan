@@ -375,15 +375,18 @@ pub fn lage(r: &Rigg, fig: &Fig, rad: &Rad, t: f64, td: &Tid) -> Lage {
         }
         Glad => { h.min("glad", 1.); h.titt(if fig.d == Djur::Kanin { 8. } else if fig.d == Djur::Kyc { -8. } else { 0. }, 0., 1.); }
         Jubel => {
-            h.min("jatteglad", 1.); h.posen("hurra", bump(rad.s + 0.3, re + 0.3, t, 0.35));
+            h.min("jatteglad", 1.); 
+            // landar och tar ner armarna innan raden är slut, så att vinket (54c) börjar i samma läge (Sanna 22/12 "polish animation", 3:00)
+            let slut = 1. - mjuk((tl - rad.d + 0.55) / 0.5);
+            h.posen("hurra", mjuk((tl - 0.3) / 0.35) * slut);
             let fas = match fig.d { Djur::Kanin => 0., Djur::Lamm => 0.25, Djur::Kyc => 0.5 };
-            let (k, _) = hopp(t + fas, 0.9); pos[1] = 0.04 * k * mjuk(tl / 0.4);
+            let (k, _) = hopp(t + fas, 0.9); pos[1] = 0.04 * k * mjuk(tl / 0.4) * slut;
         }
         // vinkar en efter en och gungar lite i takt, i stället för att stå stilla med armen (Sanna 22/12 "polish animation", 3:00)
         Hej => {
             let fas = match fig.d { Djur::Kanin => 0., Djur::Lamm => 0.22, Djur::Kyc => 0.4 };
             h.min("jatteglad", 1.); h.vinka(tl - 0.4 - fas, rad.d + 10.);
-            let g = (2. * PI * (t - fas) / 1.1).sin();
+            let g = (2. * PI * (t - fas) / 1.1).sin() * mjuk(tl / 0.5);
             h.p.luta += 4. * g; h.p.boj += 3. * g;
             let th = tl - 0.1 - fas; if (0. ..0.55).contains(&th) { pos[1] = 0.025 * hopp(th, 0.55).0; }
         }
