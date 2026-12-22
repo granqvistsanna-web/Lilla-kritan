@@ -4,7 +4,20 @@ Görs **en gång** och sparas i `assets/format/`. Varje avsnitt byter bara titel
 
 ## Intro (8,7 sekunder)
 
-Sångintrot är det gemensamma `produktion/youtube/sang-intro/` (8,7 s, engelska 7,75 s): kopiera mappen till `avsnitt/NNN/intro/`. **Hela jingeln spelas, introt kortas inte** (Sanna 2026-12-01, 012 och 008: "dont shorten the intro"). I `satt-ihop.sh`: `-i intro/jingel.m4a` med `atrim=0:8.7,afade=t=out:st=8.35:d=0.35`. Mellan 2026-11-26 och 2026-12-01 användes `jingel-kort.m4a` (7,3 s, två taktslag bortklippta); publicerade avsnitt rörs inte. Fia hoppar lugnt längs bokstäverna (ett hopp per fjärdedel), landar på sista bokstaven och flyger iväg när kritsvepet börjar (8,7 − 0,8 s); inget varv runt kortet. Bilderboksintrot är redan 3,3 s. Tabellen nedan är den första versionen.
+**Sångintro v2 (godkänt av Sanna 2026-12-22)** är `produktion/youtube/sang-intro-v2/` och gäller nya svenska sångavsnitt. Samma 8,7 s och samma jingel som förut, ny bild:
+
+- **Kritan skriver namnet.** LILLA KRITAN i versaler, med `verktyg/kritan-ritar.js` (0,55–4,0 s). Varje bokstav blir ett gräddvitt klistermärke med kant och djup i avsnittets färg: strecket sväller ut med en liten översväng på nästa sextondel efter att draget är klart.
+- **Titeln.** Kritan klottrar fläcken (4,47–4,95 s) och titeln poppar tecken för tecken på "Kom och se!" (4,95 s). En mjuk våg går genom namnet då och på varje halvnot efter.
+- **Fia** (ur `premium/cut-slat/`) hoppar ett hopp per fjärdedel på de färdiga bokstäverna och flyger iväg när kritsvepet börjar.
+- **Bakgrunden.** Himmel, solen utan vit kant (`sol-gul-fyll.png`), moln i tre djup, två rader kullar, suddigt gräs i förgrunden, 3 % inåkning. Tre blommor poppar på slagen efter titeln. Kritsvepet på slutet är det gamla, i avsnittets färg.
+- **Inte med:** kritsmulor (såg ut som smuts), stjärnglimtar på bokstäverna och utropsstreck.
+
+- **Vita avsnittet** (`vit`): kritan, strecket, titelfläcken och kritsvepet är vita; bokstävernas kant är blågrön (`#3f8f7c`) och titeln mörkt blågrön (`#2f6f60`), som i det äldre introt.
+- **Engelska** (`?en`, 7,75 s, jingeln `format/jingel-en.m4a`): kritan skriver TINY CRAYON TV fram till 5,25 s och titeln poppar på "TV!" (6,2 s). Blommorna kommer före titeln (4,44, 5,05 och 5,66 s), för efter "TV!" är det bara 0,75 s till kritsvepet. Kritan stannar på väntplatsen och svepet går över den. Fia håller sig två bokstäver bakom kritan och ligger framför den, så att kritan aldrig täcker henne när den byter rad.
+
+Kopiera mappen till `avsnitt/NNN/intro/`, sätt avsnittets färg och titel som förval i kopians `index.html` (`FARGER`; `?farg=` och `?titel=` fungerar i webbläsaren men går inte genom `render.mjs`) och kör `bash verktyg/rendera-plats.sh bash avsnitt/NNN/intro/render.sh` (engelska: `--en` sist). Det ger `intro.mp4`, `intro-effekter.wav` och `intro-med-ljud.mp4` med jingeln (engelska: `intro-en.mp4`, `intro-en-effekter.wav`, `intro-med-ljud-en.mp4`). Scenen är HTML än så länge; flytten till fframes pågår. Publicerade avsnitt rörs inte.
+
+Det äldre sångintrot är `produktion/youtube/sang-intro/` (8,7 s, engelska 7,75 s); nya avsnitt använder v2. **Hela jingeln spelas, introt kortas inte** (Sanna 2026-12-01, 012 och 008: "dont shorten the intro"). I `satt-ihop.sh`: `-i intro/jingel.m4a` med `atrim=0:8.7,afade=t=out:st=8.35:d=0.35`. Mellan 2026-11-26 och 2026-12-01 användes `jingel-kort.m4a` (7,3 s, två taktslag bortklippta); publicerade avsnitt rörs inte. Fia hoppar lugnt längs bokstäverna (ett hopp per fjärdedel), landar på sista bokstaven och flyger iväg när kritsvepet börjar (8,7 − 0,8 s); inget varv runt kortet. Bilderboksintrot är redan 3,3 s. Tabellen nedan är den första versionen.
 
 | Tid | Bild | Ljud |
 |---|---|---|
