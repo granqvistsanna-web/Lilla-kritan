@@ -26419,5 +26419,25 @@
   "at": 1797969919094,
   "render": "2026-12-22 20:58 (nya siluetter, nya ljud, ny musik; kvar: jetljud, tågets replik, outrots djur)",
   "fixedAt": 1797972451124
+ },
+ "gb04sqq3c6mxxr08oe": {
+  "ep": "tittut-fordon",
+  "time": "0:22",
+  "sec": 22,
+  "tags": [],
+  "note": "make the sky blue a bit more blue saturated",
+  "fixed": false,
+  "at": 1797886171886,
+  "render": "2026-12-21 00:24 (1:25 traktorn kikar längre fram: hela fronten till höger om fyrkanten, vänd fram förbi trekanten, sist från sidan med ett tut)"
+ },
+ "3vng3tcu9imxxr1mnf": {
+  "ep": "tittut-fordon",
+  "time": "0:36",
+  "sec": 36,
+  "tags": [],
+  "note": "make sand fall a bit more natural",
+  "fixed": false,
+  "at": 1797886236651,
+  "render": "2026-12-21 00:24 (1:25 traktorn kikar längre fram: hela fronten till höger om fyrkanten, vänd fram förbi trekanten, sist från sidan med ett tut)"
  }
 }
