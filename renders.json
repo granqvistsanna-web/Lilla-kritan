@@ -1,5 +1,5 @@
 {
- "at": 1797971166,
+ "at": 1797971196,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,22 +23,6 @@
    "koad": 1797970757,
    "start": 1797971088,
    "slut": 1797971099,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797970866,
-   "start": 1797970866,
-   "slut": 1797970935,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797970877,
-   "start": 1797970877,
-   "slut": 1797970948,
    "kod": 0
   },
   {
@@ -135,13 +119,17 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797971164,
-   "start": 1797971164
+   "start": 1797971164,
+   "slut": 1797971195,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797971164,
-   "start": 1797971164
+   "start": 1797971164,
+   "slut": 1797971195,
+   "kod": 0
   }
  ]
 }
