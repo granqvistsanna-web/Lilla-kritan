@@ -1,14 +1,6 @@
 {
- "at": 1797971768,
+ "at": 1797971924,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797971136,
-   "start": 1797971212,
-   "slut": 1797971227,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "rendera-nalle.sh",
    "vad": "render",
    "koad": 1797971763,
-   "start": 1797971764
+   "start": 1797971764,
+   "slut": 1797971923,
+   "kod": 0
   }
  ]
 }
