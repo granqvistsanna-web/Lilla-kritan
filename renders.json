@@ -1,14 +1,6 @@
 {
- "at": 1797958923,
+ "at": 1797958954,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797956286,
-   "start": 1797956287,
-   "slut": 1797956319,
-   "kod": 0
-  },
   {
    "text": "rendera-nalle.sh",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "val_rigg.py",
    "vad": "render",
    "koad": 1797958865,
-   "start": 1797958910
+   "start": 1797958910,
+   "slut": 1797958953,
+   "kod": 0
   },
   {
    "text": "bygg.py",
