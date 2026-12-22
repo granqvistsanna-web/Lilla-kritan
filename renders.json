@@ -1,5 +1,5 @@
 {
- "at": 1797960201,
+ "at": 1797960235,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
@@ -8,14 +8,6 @@
    "start": 1797958740,
    "slut": 1797958959,
    "kod": 0
-  },
-  {
-   "text": "bygg.py",
-   "vad": "render",
-   "koad": 1797958751,
-   "start": 1797958857,
-   "slut": 1797958859,
-   "kod": 1
   },
   {
    "text": "djur_rund_riggtest.py",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/tiergeschichten-2-mix-de/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797959649,
-   "start": 1797959650
+   "start": 1797959650,
+   "slut": 1797960235,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/badkar",
