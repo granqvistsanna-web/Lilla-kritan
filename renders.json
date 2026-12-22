@@ -1,5 +1,5 @@
 {
- "at": 1797956289,
+ "at": 1797956320,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-forra.mp4",
@@ -7,14 +7,6 @@
    "koad": 1797954670,
    "start": 1797954670,
    "slut": 1797954882,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/105-blunda-blunda/scener/natten",
-   "vad": "förhandsvisning",
-   "koad": 1797954863,
-   "start": 1797954863,
-   "slut": 1797954869,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797956286,
-   "start": 1797956287
+   "start": 1797956287,
+   "slut": 1797956319,
+   "kod": 0
   }
  ]
 }
