@@ -1,5 +1,5 @@
 {
- "at": 1797980116,
+ "at": 1797980138,
  "jobb": [
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-de-jingel-c2.mp4",
@@ -182,6 +182,16 @@
    "text": "produktion/youtube/alfabet/abc-q-recept-3",
    "vad": "förhandsvisning",
    "koad": 1797979945
+  },
+  {
+   "text": "produktion/kritans-resa/stopp",
+   "vad": "render",
+   "koad": 1797980138
+  },
+  {
+   "text": "produktion/kritans-resa/stopp",
+   "vad": "render",
+   "koad": 1797980138
   }
  ]
 }
