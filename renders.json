@@ -1,5 +1,5 @@
 {
- "at": 1797898066,
+ "at": 1797898068,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/kudde",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
-   "koad": 1797898066
+   "koad": 1797898066,
+   "start": 1797898066
   }
  ]
 }
