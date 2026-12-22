@@ -19062,5 +19062,13 @@
   "file": "avsnitt/105-blunda-blunda/scener/natten/natten.mp4",
   "status": "granska",
   "name": "105 Blunda, blunda (Kritans musik, vaggvisan)"
+ },
+ "mix-godnatt": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/mix-godnatt-1222-0203.mp4",
+  "duration": 1431.6,
+  "rendered": "2026-12-22 02:04 (23:52. Nyast först: 093, 073, 016, 056, 026 och sist vaggvisan 105 Blunda, blunda (förhandsvisning 960×540). Nya Gissa: pyjamasen, kudden och sängen. Två pussel. Inget 'Vi ses snart' mitt i.)",
+  "file": "produktion/youtube/mix/godnatt-mix/godnatt-mix.mp4",
+  "status": "granska",
+  "name": "God natt-mixen (utkast 3)"
  }
 }
