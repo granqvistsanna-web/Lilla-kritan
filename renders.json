@@ -1,5 +1,5 @@
 {
- "at": 1797933168,
+ "at": 1797933339,
  "jobb": [
   {
    "text": "foga.sh",
@@ -120,6 +120,11 @@
    "start": 1797933117,
    "slut": 1797933168,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/104-bussen-till-savannen/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797933339
   }
  ]
 }
