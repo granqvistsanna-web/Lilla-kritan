@@ -1,18 +1,10 @@
 {
- "at": 1797983395,
+ "at": 1797983466,
  "jobb": [
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797978877
-  },
-  {
-   "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-de-jingel-c-kort.mp4",
-   "vad": "render",
-   "koad": 1797979143,
-   "start": 1797981337,
-   "slut": 1797981364,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c-kort.mp4",
@@ -47,7 +39,9 @@
    "text": "produktion/youtube/alfabet/abc-t-recept-3",
    "vad": "förhandsvisning",
    "koad": 1797980532,
-   "start": 1797983198
+   "start": 1797983198,
+   "slut": 1797983466,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-z-recept-3",
