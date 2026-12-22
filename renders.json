@@ -1,5 +1,5 @@
 {
- "at": 1797964989,
+ "at": 1797964999,
  "jobb": [
   {
    "text": "produktion/youtube/mix/tiergeschichten-2-mix-de/satt-ihop.sh",
@@ -120,6 +120,11 @@
    "start": 1797964972,
    "slut": 1797964989,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797964999
   }
  ]
 }
