@@ -1,5 +1,5 @@
 {
- "at": 1797972178,
+ "at": 1797972185,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/satt-ihop.sh",
@@ -15,14 +15,6 @@
    "koad": 1797971269,
    "start": 1797971359,
    "slut": 1797971425,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797971302,
-   "start": 1797971302,
-   "slut": 1797971320,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "rendera-nalle.sh",
    "vad": "render",
    "koad": 1797972027,
-   "start": 1797972027
+   "start": 1797972027,
+   "slut": 1797972185,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/sang-intro-v2/render.sh --en",
