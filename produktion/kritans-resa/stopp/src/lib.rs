@@ -10,6 +10,7 @@ use kritan::kritan_ritar as kr;
 use serde_json::Value;
 use std::f64::consts::{PI, TAU};
 pub mod formlek;
+pub mod is;
 pub mod miniatyr;
 pub mod slut;
 fframes::include_media_dir!(pub struct Bilder, "media");
@@ -558,12 +559,7 @@ impl StoppFilm {
         let tt = &self.t;
         let u0 = t - tt.plask;
         if !u0.is_finite() || u0 < -FLYG { return Svgr::empty(); }
-        let sl = |i: f64| { let x = (i * 12.9898).sin() * 43758.5453; x - x.floor() };   // fast slump per droppe
-        let (bla, mork) = ("#6CC4EA", "#3A9BC9");
-        let droppe = |x: f64, y: f64, r: f64, lang: f64, op: f64| { let h = r * lang;
-            let d = format!("M{x:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {x:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {x:.1} {:.1} Z", y - h, x + 0.75 * r, y - 0.45 * h, x + 1.25 * r, y + r, y + r, x - 1.25 * r, y + r, x - 0.75 * r, y - 0.45 * h, y - h);
-            fframes::svgr!(<g opacity={op}><path d={d} fill={bla} stroke={mork} stroke-width={(0.12 * r).max(2.)} stroke-linejoin="round" />
-                <ellipse cx={x - 0.32 * r} cy={y + 0.1 * r} rx={0.16 * r} ry={0.28 * r} fill="#FFFFFF" opacity="0.9" /></g>) };
+        let (bla, mork) = (VATTEN, VATTEN_KANT);
         let mut ut: Vec<Svgr<'a>> = vec![];
         // strålen: ca 60 droppar som lämnar spetsen under 0,75 s, flyger FLYG s i en båge och växer
         let fran = self.djur_px(tt.handl + SPRUT, SPETS);
@@ -606,6 +602,17 @@ impl StoppFilm {
     }
 }
 
+const VATTEN: &str = "#6CC4EA";
+const VATTEN_KANT: &str = "#3A9BC9";
+/// fast slump per droppe
+fn sl(i: f64) -> f64 { let x = (i * 12.9898).sin() * 43758.5453; x - x.floor() }
+/// en vattendroppe i krita (elefantens vatten, valens stråle): mitten, radien, hur avlång och opaciteten
+fn droppe<'a>(x: f64, y: f64, r: f64, lang: f64, op: f64) -> Svgr<'a> {
+    let h = r * lang;
+    let d = format!("M{x:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {x:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {x:.1} {:.1} Z", y - h, x + 0.75 * r, y - 0.45 * h, x + 1.25 * r, y + r, y + r, x - 1.25 * r, y + r, x - 0.75 * r, y - 0.45 * h, y - h);
+    fframes::svgr!(<g opacity={op}><path d={d} fill={VATTEN} stroke={VATTEN_KANT} stroke-width={(0.12 * r).max(2.)} stroke-linejoin="round" />
+        <ellipse cx={x - 0.32 * r} cy={y + 0.1 * r} rx={0.16 * r} ry={0.28 * r} fill="#FFFFFF" opacity="0.9" /></g>)
+}
 /// mjuk övergång inåt: 1 vid kanten, 0 ca 30 px in (oskärpan 16 px), bara inom kärnan
 fn tona_in<'a>() -> Svgr<'a> {
     fframes::svgr!(<filter id="tona-in" x="-0.1" y="-0.1" width="1.2" height="1.2" color-interpolation-filters="sRGB">

@@ -327,6 +327,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Lejonet (i profil, målade ben) | [lejon-sida.md](lejon-sida.md) | Kritans resa |
 | Strutsen (två ben, böjbar hals) | [struts-tva.md](struts-tva.md) | Kritans resa |
 | Flodhästen (i profil, målade ben) | [flodhast-fyra.md](flodhast-fyra.md) | Kritans resa |
+| Isbjörnen (i profil, målade ben) | [isbjorn-fyra.md](isbjorn-fyra.md) | Kritans resa (106) |
 | Noshörningen (i profil, målade ben) | [noshorning-fyra.md](noshorning-fyra.md) | Kritans resa |
 | Giraffen (i profil, hals och huvud i en bit) | [giraff-fyra.md](giraff-fyra.md) | 104 |
 | Vattenhålet | [vattenhal.md](vattenhal.md) | 104 |
@@ -334,6 +335,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Den lilla fågeln (två ben, dricker) | [fagel-liten.md](fagel-liten.md) | 104 |
 | Zebran (i profil, målade ben) | [zebra-fyra.md](zebra-fyra.md) | 104 |
 | Vita räven (i profil, målade ben) | [rav-vit-fyra.md](rav-vit-fyra.md) | 106 |
+| Sälen (i profil, grå) | [sal-gra.md](sal-gra.md) | Kritans resa (106) |
 | Valen (i profil, blå) | [val-bla.md](val-bla.md) | 106 |
 | Lammet (fyra ben, trekvart) | [lamm-fyra.md](lamm-fyra.md) | 075 |
 | Åsnan (fyra ben, trekvart) | [asna-fyra.md](asna-fyra.md) | 076 |

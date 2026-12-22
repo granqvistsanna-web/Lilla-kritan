@@ -114,6 +114,9 @@ Gör som lejonet i `produktion/kritans-resa/savann-prov/fframes/src/lib.rs` (`fn
 | Den lilla fågeln | `fagel-liten/` | `fagel-forlaga.jpeg` (förlaga C av fyra) | **godkänd 21/12.** Två korta ben, eget litet skript `verktyg/fagel_liten.py` som ger en rigg i strutsens form (`djur_tva.Fagel`): huvudet vrids helt kring sin botten när den dricker, vingen bakad i kroppen. Se `rekvisita/fagel-liten.md` |
 | Zebran | `zebra-fyra/` | `zebra-forlaga-2.jpg`, ny i Flow med prompten ovan (förlaga A av två) | **godkänd 21/12** (*"nice"*). Följer receptet: delar-prompten gav fyra lika ben, ett av dem mörkare (de bortre benen görs mörkare med `mork` i stället). Huvudet hör ihop med halsen och manen, kroppen utan hals; öronen bakom huvudet med roten i skålens nederkant. Riggtestet med trav och huvudskakning: `RIGG_TRAV=1` |
 | Vita räven | `rav-vit-fyra/` | `rav-forlaga.jpeg`, ny i Flow (förlaga A av två) | **godkänd 22/12** (106). Svagt blågrå, svansen fungerar ensam i bild. **Avviker:** båda bakbenen är arkets ben med lår (som i förlagan), båda frambenen det raka, i stället för fyra lika ben. Ny nyckel `ren_kant: true` i `djur_rund.py` tar bort svarta prickar i vecken på yvig svans och päls. De bortre benen mörkare per färgkanal (`mork` med tre tal), så att de förblir blågrå. Se `rekvisita/rav-vit-fyra.md` |
+| Sälen | `sal-gra/` | förlaga B | **godkänd 22/12** (106). Fenor i stället för ben, eget skript `bygg.py` i mappen. Se `rekvisita/sal-gra.md` |
+| Valen | `val-bla/` | `val-forlaga-a.jpg` | **godkänd 22/12** (106). Fenor, eget skript `val_rigg.py` i mappen, stjärtfenan som egen bit. Se `rekvisita/val-bla.md` |
+| Isbjörnen | `isbjorn-fyra/` | `isbjorn-forlaga.jpg` (förlaga D) | **godkänd 22/12** (106). Två av arkets ben används till alla fyra. Se `rekvisita/isbjorn-fyra.md` |
 
 ## Lärdomar
 

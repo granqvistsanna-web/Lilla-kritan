@@ -1,0 +1,75 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/sal-body.png",
+ "lager": [
+  "bakfena",
+  "fena-1",
+  "body",
+  "fena-2",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/sal-huvud.png",
+   "vridpunkt": [
+    299,
+    654
+   ]
+  },
+  "fena-1": {
+   "fil": "cut/sal-fena-1.png",
+   "vridpunkt": [
+    269,
+    798
+   ]
+  },
+  "fena-2": {
+   "fil": "cut/sal-fena-2.png",
+   "vridpunkt": [
+    442,
+    806
+   ]
+  },
+  "bakfena": {
+   "fil": "cut/sal-bakfena.png",
+   "vridpunkt": [
+    851,
+    813
+   ]
+  }
+ },
+ "mark": 960,
+ "oga": [
+  [
+   144,
+   553,
+   16
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "mun": [
+  113,
+  626,
+  48
+ ],
+ "mun_stil": {
+  "farg": "#454D52",
+  "tjock": 5,
+  "djup": 9,
+  "lyft": 7
+ },
+ "kinder": [
+  [
+   166,
+   615,
+   27
+  ]
+ ],
+ "kind_farg": "#E9A0A4"
+}

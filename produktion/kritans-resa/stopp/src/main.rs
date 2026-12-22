@@ -10,6 +10,7 @@ fn main() -> ExitCode {
     // STOPP=form ger formleken, STOPP=2 lejonet, STOPP=3 zebran, STOPP=4 elefanten; varje stopp börjar där stoppet före slutar (src/lib.rs)
     let val = std::env::var("STOPP").unwrap_or_default();
     if val == "form" { let f = kresa_stopp::formlek::Formlek::new(); if std::env::var("TIDER").is_ok() { f.skriv(); } return kor(&f); }
+    if val == "is" { return kor(&kresa_stopp::is::IsProv); }   // isens effekter (106), src/is.rs
     let mut giraffen = StoppFilm::new(GIRAFFEN, None);
     let mut lejonet = StoppFilm::new(LEJONET, Some(&giraffen));
     let mut zebran = StoppFilm::new(ZEBRAN, Some(&lejonet));

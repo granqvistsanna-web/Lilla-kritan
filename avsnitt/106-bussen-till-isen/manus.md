@@ -9,7 +9,7 @@ Sanna valde isen 2026-12-22. Berättelsen och raderna är Claudes förslag.
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-22 (*"Godkänt"*), med den vita räven och isberget | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Rekvisita | inte börjad | [`bildlista.md`](bildlista.md) |
+| 2 · Rekvisita | djuren byggda 2026-12-22: sälen, vita räven, valen och isbjörnen godkända med riggtest. Effekterna (snöfall, imma, stråle, snöras) finns i `produktion/kritans-resa/stopp/src/is.rs`. Lager och fikapausens saker är kvar | [`bildlista.md`](bildlista.md) |
 | 3 · Röst | inspelad 2026-12-22 (Eleven v4, Malin, stability 0,5, fem tagningar), delad i 61 filer i `assets/ljud/roster/bussen-till-isen/`, toppen −3 dBFS. Whisper: alla rader stämmer. 11 och 12 delades om för hand (*"där"* låg i början av 12). ✅ godkänd av Sanna 2026-12-22 (*"Approve and commit"*) | `produktion/ljud-original/roster/bussen-till-isen/tagning-1.mp3` … `-5.mp3`, [`ljud/provlyssna-106-rost.m4a`](ljud/provlyssna-106-rost.m4a) (alla rader i ordning, 0,7 s emellan) |
 | 4 · Ljud | föreslaget under *Ljud* i tabellerna | – |
 | 5 · Stillbilder ur scenen | inte börjad | – |
@@ -61,8 +61,8 @@ Planeten, bussen landar, kritan ritar vägen, **isberget** poppar på ta-da:t. K
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: landskapet glider. **Ett runt huvud med två ögon syns i ett hål i isen.** Bussen bromsar | – | `blubb` |
-| klipp: detalj på ögonen, som blinkar | 05 *Oj! Vem är det där?* | |
+| helbild: landskapet glider. **Ett runt huvud i profil med ett öga syns i ett hål i isen.** Bussen bromsar | – | `blubb` |
+| klipp: detalj på huvudet, ögat blinkar | 05 *Oj! Vem är det där?* | |
 | gisspaus 3 s: sälen kommer upp på isen, syns hel och ligger still | – | `plask` (litet) |
 | sälen poppar | 06 *En säl!* | `pop`, `glimt`, sälljud (nytt) |
 | **sälen glider på magen** en bit över isen och stannar | 0,6 s in: 07 *Sälen glider på magen.* | `is-glid` |
@@ -125,7 +125,7 @@ Efter stopp 3 och med varm mjölk, som i 104 (Sanna 2026-12-22).
 | Bild | Malin | Ljud |
 |---|---|---|
 | helbild: stora snöflingor faller lugnt. Bussen bromsar vid en stor snödriva | 35 *Titta! Nu snöar det.* | `vinterljud-2` |
-| klipp: detalj på drivan. **En svart nos och två ögon blinkar i det vita** | 36 *En nos! Vem är det där?* | |
+| klipp: detalj på drivan. **En svart nos och ett öga som blinkar syns i det vita** | 36 *En nos! Vem är det där?* | |
 | gisspaus 3 s: drivan rör sig, snön rasar mjukt av, isbjörnen kliver fram och står still | – | `sno-duns` |
 | isbjörnen poppar | 37 *En isbjörn!* | `pop`, `glimt` |
 | nallen tittar på isbjörnen, isbjörnen på nallen. Paus 1 s | 38 *En björn, precis som nallen!* | `nalle-undrar` |

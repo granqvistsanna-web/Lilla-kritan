@@ -1,0 +1,106 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/isbjorn-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "body",
+  "ben-2",
+  "ben-4",
+  "ora-1",
+  "ora-2",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/isbjorn-huvud.png",
+   "vridpunkt": [
+    333,
+    680
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/isbjorn-ora-1.png",
+   "vridpunkt": [
+    190,
+    504
+   ]
+  },
+  "ora-2": {
+   "fil": "cut/isbjorn-ora-2.png",
+   "vridpunkt": [
+    341,
+    523
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/isbjorn-ben-3.png",
+   "vridpunkt": [
+    387,
+    724
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/isbjorn-ben-4.png",
+   "vridpunkt": [
+    475,
+    761
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/isbjorn-ben-1.png",
+   "vridpunkt": [
+    721,
+    765
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/isbjorn-ben-2.png",
+   "vridpunkt": [
+    829,
+    730
+   ]
+  },
+  "svans": {
+   "fil": "cut/isbjorn-svans.png",
+   "vridpunkt": [
+    821,
+    585
+   ]
+  }
+ },
+ "oga": [
+  [
+   190,
+   628,
+   14
+  ]
+ ],
+ "mun": [
+  96,
+  728,
+  64
+ ],
+ "kinder": [
+  [
+   209,
+   696,
+   26
+  ]
+ ],
+ "kind_farg": "#F3B9B2",
+ "oga_hojd": 1.35,
+ "mun_stil": {
+  "farg": "#4A5568",
+  "tjock": 6,
+  "djup": 16,
+  "lyft": 23
+ }
+}
