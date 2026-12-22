@@ -1,14 +1,6 @@
 {
- "at": 1797960896,
+ "at": 1797961006,
  "jobb": [
-  {
-   "text": "djur_rund_riggtest.py",
-   "vad": "render",
-   "koad": 1797958740,
-   "start": 1797958740,
-   "slut": 1797958959,
-   "kod": 0
-  },
   {
    "text": "djur_rund_riggtest.py",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797960200,
-   "start": 1797960847
+   "start": 1797960847,
+   "slut": 1797961005,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/on-the-farm-mix-en/satt-ihop.sh",
