@@ -1,14 +1,6 @@
 {
- "at": 1797954912,
+ "at": 1797954915,
  "jobb": [
-  {
-   "text": "rendera-nalle.sh",
-   "vad": "render",
-   "koad": 1797953355,
-   "start": 1797953355,
-   "slut": 1797953529,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/105-blunda-blunda/scener/natten",
    "vad": "förhandsvisning",
    "koad": 1797954910,
-   "start": 1797954910
+   "start": 1797954910,
+   "slut": 1797954915,
+   "kod": 0
   }
  ]
 }
