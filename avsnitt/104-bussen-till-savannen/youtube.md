@@ -1,0 +1,47 @@
+# YouTube – 104 Bussen till savannen
+
+**Film:** `produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4` (4:28, med prenumerera-kortet). Inte `film/avsnitt-104.mp4`, det är den gamla versionen med 3D-nallen.
+**Miniatyr:** `thumbnail/flow/miniatyr-strimma.png`
+**Målgrupp:** Gjort för barn
+
+**Ljudkrediten måste stå kvar i beskrivningen** (`blubb-1` och `blubb-2`, vattnet i fikapausen). Kapitlen följer filmen, minst 10 s var, första på 0:00.
+
+## Titel
+```
+Bussen till savannen 🚌🦁 | Lär dig djuren | Tecknat för barn på svenska | Lilla Kritan
+```
+
+## Beskrivning
+```
+Tut tut! Nallen åker buss till savannen och tittar ut genom fönstret. Titta, någon gömmer sig bakom trädet! Vem kan det vara?
+
+Gissa vilka djur nallen får se och gör som de gör: sträck på halsen, gäspa stort och klappa händerna. Men se upp för elefanten, den sprutar vatten!
+
+På vägen stannar bussen för en fikapaus. Nallen dricker kakao och kritan ritar. Vad blir det?
+
+En liten resa för små barn, med djur att lära sig och saker att gissa.
+
+0:00 Bussen åker till savannen
+0:25 Vem äter blad? Giraffen!
+0:54 Vem gömmer sig i gräset? Lejonet!
+1:24 Fikapaus med nallen
+1:37 Kritan ritar solen
+1:54 Kritan ritar trädet
+2:09 Kritan ritar vattnet
+2:36 Vem är randig? Zebran!
+3:07 Vem har en snabel? Elefanten!
+3:40 Allt vi har sett på resan
+3:59 Framme! Tack, bussen!
+4:12 Hej då, savannen!
+
+Ljud: Underwater Blub by Department64 (freesound.org), CC BY 4.0.
+
+Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
+
+#djurförbarn #tecknatförbarn #barnprogram
+```
+
+## Taggar
+```
+savannen för barn, djur för barn, lär dig djuren, vilda djur, giraff, lejon, zebra, elefant, buss för barn, bussen, nalle, gissa djuret, tecknat för barn, tecknat på svenska, barnprogram, barnprogram på svenska, berättelse för barn, små barn, lilla kritan
+```
