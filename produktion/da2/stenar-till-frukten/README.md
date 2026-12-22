@@ -1,5 +1,7 @@
 # DA-2: Stenar till frukten – scenen (steg 1, 2026-12-20)
 
+**Receptet för nästa avsnitt:** [`format/dinoland.md`](../../../format/dinoland.md). Hela filmen renderas med `rendera-hel.sh`.
+
 Handlingen och replikerna står i [`plan.md`](plan.md). `index.html` är en kopia av [`../enkel-scen/index.html`](../enkel-scen/index.html) (Rosie i 2D-look, ansiktet, gångarna, riggtestet) med palmen och trappan tillagda längst ner.
 
 - **Palmen:** [`produktion/sculta/da2-kottepalm/`](../../sculta/da2-kottepalm/), en kopia av DA-1-palmen med längre fruktstjälkar (1,05 m ut från toppen i stället för 0,62) och lägre krans som hänger mindre. Annars kommer stammen in i trappan och bladen når Rosies huvud. DA-1-palmen är orörd.

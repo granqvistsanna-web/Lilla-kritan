@@ -1,5 +1,7 @@
 # Recept: 3D-dinor (DA-1 och DA-2)
 
+**Nytt Dinoland-avsnitt?** Börja i [dinoland.md](dinoland.md) (berättelse, repliker, arbetssätt, checklista). Här står tekniken.
+
 Så görs en dino i 3D för Kritans dinoäventyr, som den rosa dinon (`produktion/meshy-prov/da1-dino/`) och mamman (`produktion/meshy-prov/da1-mamma/`). Kroppen är en Meshy-modell med toonljus och kritkontur. Ansiktet ritas i 2D ovanpå, så att det kan röra sig. Filmen byggs i fframes (Rust).
 
 Gjorda hittills, var och en i en egen mapp i `produktion/meshy-prov/` med en `README.md` (task-id, fråga-strängen för ansiktet, krediter, det som är kvar): `da1-dino` (hjälten), `da1-mamma`, `da1-triceratops`, `da1-stegosaurus`, `da1-langhals`, `da1-flygodla`, `da1-syskon-gul`, `da1-syskon-bla`, `da1-skoldpadda` (19–20/12). Läs den figur som liknar den nya mest innan du börjar. Lärdomarna från de sex sista står i avsnitten nedan och i *Vanliga fel* sist.

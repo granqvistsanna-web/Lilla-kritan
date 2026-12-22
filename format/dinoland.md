@@ -1,0 +1,144 @@
+# Recept: Dinoland
+
+Från Dinoland 1 *Dinon vill ha frukt* (`produktion/da2/stenar-till-frukten/`, godkänd av Sanna 2026-12-22, 3:29). Det här är receptet för **nästa avsnitt**: berättelsen, rösten, rörelsen, kameran, ljudet, arbetssättet och det som ska med till YouTube. Tekniken (modell, rigg, ansikte, kritlook, kommandon) står i [3d-dinor.md](3d-dinor.md), och varje beslut med datum och citat i [scenens README](../produktion/da2/stenar-till-frukten/README.md).
+
+"DA-2" och figurernas namn är interna. I bild, tal och text heter de **rosa dinon** och **lilla dinon**.
+
+## Serien i korthet
+
+| | |
+|---|---|
+| Längd | ca 3:20 + prenumerera-kortet (6,7 s) |
+| Figurer | rosa dinon, från mitten lilla dinon, en liten gäst (trollsländan). Högst tre |
+| Plats | en: den olivgröna ängen, mörkgröna kullar, rosa–persika himmel utan moln, ett träd |
+| Berättare | Malin. Dinorna svarar med läten, aldrig med ord |
+| Hjälpen | kritan ritar en sak som behövs, tre gånger |
+| Titel | i filmen *Dinoland* + *Avsnitt N*. Avsnittets namn står bara på YouTube och miniatyren |
+| Look | 3D-riggar med platt färg, 2D-ansikte och mjuk vaxkrita (`&kritig`), ingen line boil |
+
+## Berättelsen
+
+Ett enkelt önskemål, ett hinder, tre steg upp, och sedan en kompis som vill samma sak.
+
+| Tid | Vad händer | Varför det fungerar |
+|---|---|---|
+| 0:00 | Titeln, kameran går ner från himlen, rosa dinon springer in | rörelse från första bilden och första tonen |
+| 0:07 | Hon ser frukten. *"Vill du ha frukterna, rosa dinon?"* | önskan är klar inom 15 s |
+| 0:20 | Skuttar, når inte. Puttar på stammen, en trollslända kommer ut, *"Men ingen frukt."* | två egna försök, ett roligt, innan hjälpen kommer |
+| 1:00 | Kritan ritar en sten, en större och en jättestor, ett hopp på varje | samma sak tre gånger, närmare varje gång |
+| 1:36 | *"Nu räknar vi! En. Två. Tre!"* | räkningen kommer av det som redan hänt |
+| 1:43 | Når, äter, tackar kritan | belöningen, ungefär halvvägs |
+| 2:01 | Lilla dinon kommer, vill också smaka, rosa dinon delar | den andra halvan har ett eget önskemål |
+| 2:32 | Lilla dinon försöker själv, ramlar två gånger, gråter | den enda ledsna stunden, 10–15 s |
+| 3:00 | *"En sten i taget"*: nu går det | repliken säger **varför** det går den här gången |
+| 3:07 | Båda högst upp, rosa dinon kastar upp klasen och fångar den | ett skratt före hej då |
+| 3:15 | De vinkar med huvudet och svansen, cirkeln sluts, kortet | |
+
+- **En orsak till varje händelse.** Går något bättre sista gången ska man se eller höra vad som är annorlunda.
+- **Hoppa över det som inte för berättelsen vidare.** Vändningar, spring och omvägar klipps bort (*"scenes where rosie just run dont add much to the story"*). Men visa hur en figur tar sig till ett nytt ställe: *"how did the pink dino get up from 1 to rock 3?"*
+- **Inget bråk och ingen dans.** Båda byggdes och togs bort. Delandet räcker.
+- **Visa inte en figur i smyg innan den kommer in.**
+
+## Malins repliker
+
+Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. Läs alla repliker i följd utan bild innan inspelning och kolla:
+
+- **Vem?** Från det att det finns två dinor sägs alltid *rosa dinon* eller *lilla dinon*, aldrig bara *dinon*.
+- **Inte samma ord hela tiden.** *"Högt upp"* fanns i fem repliker. Räkna de vanligaste uttrycken och byt ut dem.
+- **En replik säger mer än bilden.** *"Lilla dinon når inte."* blev *"Lilla dinon vill också smaka."*
+- **Lite lek:** *jätteskutt*, *jättestor*, *"Hopp … hopp … högst upp!"*, *"Haha! Rakt in i munnen!"*
+- **Handlingen först**, Malin 0,6–1,5 s efter. Dinon reagerar före henne.
+- **Inga repliker i varandra**, och ingen replik ovanpå ett tydligt dinoläte. Mät det, lyssna inte bara.
+- Vid ändringar spelas **alla ändrade repliker in i en tagning** (v4, en känslotagg var, `verktyg/eleven-tagning.py`, delas med `verktyg/dela-tagning.py`), aldrig en i taget.
+
+## Introt och slutet
+
+- **Titeln och kameran börjar med musiken.** Första bokstaven är på väg i bild 1 och kameran rör sig neråt från första tonen, utan stopp in i den stora rörelsen (*"looks odd when music start and there is no motion"*).
+- Titeln försvinner uppåt när kameran når marken. Dinon springer redan när hon syns.
+- **Slutet:** vink, kritringen, ca 0,6 s svart, prenumerera-kortet. Kortets ljud är mycket tystare än filmen: höj det 10 dB.
+- Öppen fråga: kritringen sluts runt rosa dinon, så lilla dinon försvinner först. Sikta mellan dem om båda är huvudpersoner.
+
+## Kameran
+
+- **Raka klipp, aldrig zoomar eller glidningar.** Ett utsnitt per händelse. Undantag: introt.
+- **Inte för många klipp heller** (*"too many cuts"*). En närbild ska hinna betyda något, minst ca 1,5 s.
+- Kameran står **still i helbild** genom hopp och fall, annars förstår man inte vad som hände.
+- **Närbild på reaktionen** när Malin säger en känsla (*"show more clear happy yellow dino when malin comments"*).
+- Ögonhöjd eller lägre. Ingen vy ovanifrån, och kameran går aldrig genom en figur.
+- I närbild syns **båda ögonen eller ett**, hela klippet. Ett bortre öga som är halvt synligt tonar in och ut: vrid huvudet mot kameran (*"polish far eye"*).
+
+## Rörelsen
+
+- **Sats före varje hopp:** ner i huk, vicka till, skjuta ifrån, ca 0,7 s.
+- **Fall:** baklänges, landa på rumpan, damm och några grässtrån. Först häpen, sedan paus, sedan ledsen.
+- **Gråt byggs upp** i steg: häpen, tittar upp, tittar ner, blanka ögon, läppen darrar, en tår, sedan gråten. Hon lugnar sig medan Malin talar.
+- **Sittande:** framfötterna platt i marken.
+- **Fast takt på svans, tuggor och gung.** Ändras takten mitt i en rörelse hoppar fasen och delen rycker. Tona styrkan eller byt mellan två rörelser i stället, och sluta på ett helt varv.
+- **Inga hopp mellan segment.** Nästa rörelse börjar i vinkeln där den förra slutade. Titta på 12 bilder per sekund över varje skarv.
+- **Lugnt, inte snabbt:** gung och nöjda huvudrörelser runt 1 Hz. 4 Hz såg ut som skak.
+- **Ingen står helt still i mer än 3 s:** andning, svans, en blinkning eller en liten huvudrörelse.
+- **Ingen går i en annan:** flytta isär figurerna 0,1–0,3 m när nosarna möts, och kolla att ögon och mun syns.
+- **Fötterna får plats:** stenen är bredare än dinons fotavtryck med marginal. Räkna det innan den ritas.
+- Vink med framtassen såg ut som en stump. De vinkar med huvudet och svansen.
+- **Små svar i världen:** damm när något landar, ett litet moln från stammen när hon puttar, löv som faller, saft när hon biter. Små: för mycket syns direkt.
+
+## Räkningen
+
+- Räkna bara det som finns i bild och har hänt i berättelsen, en gång ordentligt.
+- **Saken som räknas lyser på ordet:** gul kritkant bakom, ljusare sak, den växer lite, och siffran kommer som klistermärke i hörnet. Tända saker förblir tända tills räkningen är klar (*"highlight stones more"*).
+
+## Saker som kritan ritar
+
+- Kritan ritar **bredvid eller ovanför** dinon, aldrig över ansiktet. Saken faller sedan på plats med en duns och en liten studs.
+- Samma färg i filmen, teckningen och miniatyren. Stenarna är **grå** (färgade stenar togs bort).
+
+## Ljudet
+
+- Jingeln från 0:00, dinobädden lågt under, slutmusiken från vinket. Naturljudet lågt (0,2), annars hörs det som brus.
+- Hela mixen ca −14,7 LUFS, topp −1 dBFS: `volume=9dB,alimiter=limit=0.8:attack=5:release=80:level=false` på scenens ljud (används i `rendera-hel.sh`).
+- Långa ljudfiler (tuggandet är 7 s) kapas när scenen klipper.
+
+## Så arbetar vi
+
+1. **Handlingen och replikerna** godkänns innan något animeras.
+2. **Grov hel film** i 15 bilder/s, med röst och ljud.
+3. **Finputs klipp för klipp i chatten:** ca 10 s per klipp, två klipp åt gången, fyra per session. Rörelse bedöms i 30 bilder/s. Sista svaret slutar med en prompt för nästa fyra klipp.
+4. **Hela filmen** renderas och ses från början till slut. Räkna med två rundor till: helheten visar fel i tempo, manus och skarvar som klippen gömmer.
+5. **Prenumerera-kortet, miniatyren, YouTube-texten.**
+
+Hela filmen (tio delar i två köer, ca 5 minuter), sedan ljud och kontroll:
+```bash
+bash produktion/da2/stenar-till-frukten/rendera-hel.sh
+```
+Ändra aldrig `index.html` medan en rendering går. Är bara en kort bit ändrad: rendera den delen och foga ihop igen.
+
+**Kontroll före varje visning:**
+- `qa-film.sh`: längd, ljudnivå, svart, stillastående mer än 3 s, tystnad.
+- Repliker som går i varandra, ur ljudplanen (`window.LJUD` och filernas längd).
+- Whisper på hela filmen mot manus. Tiderna runt upprepade repliker kan vara fel, orden är det som räknas.
+- Bildkartor: 6 bilder/s runt varje ändring, 12 bilder/s över skarvar.
+- Säg ärligt vad som **inte** är kontrollerat, som hur en ny tagning låter bredvid de gamla.
+
+## Avsnittets namn, miniatyren och YouTube
+
+- **Namnet säger vem som gör eller vill vad**, med ett barns ord: *Dinon vill ha frukt*. *Stenar till frukten* var för stelt. Högst två rader om ca 11 tecken. Avslöja inte slutet.
+- **Miniatyren** har en egen mall, *ryggtaggarna*: skillen `miniatyrer`, `verktyg/miniatyr-dinoland.html`. Filmens färger och bokstäver, bara två titlar, mycket luft. Hjälten görs i Flow med två bilder ur filmen som referens, i filmens mjuka färger (skriv inte *saturated*). Kolla att sakerna har filmens färger.
+- **YouTube-texten** (`youtube.md` i scenmappen): `Namnet 🦕 | Dinoland N | Tecknat för barn på svenska | Lilla Kritan`. Kapitel på minst 10 s, det första på 0:00.
+- **Ljudkrediter:** ta listan ur filmens ljudplan, inte ur koden, och slå upp varje mapp i `assets/ljud/effekter/README.md`. Dinoland 1 måste kreditera `sten-gras` (CC BY 4.0).
+
+## Nästa avsnitt: byt och behåll
+
+**Behåll:** ängen, himlen, introt, Malin, rosa dinon, kritan som hjälper, tre steg, delandet, slutet, miniatyrmallen.
+**Byt:** vad dinon vill, hindret, saken kritan ritar, vem som kommer i mitten, det egna roliga försöket och skrattet före hej då.
+
+Checklista:
+- [ ] Önskan är klar inom 15 s
+- [ ] Två egna försök före kritan
+- [ ] Varje händelse har en orsak som syns eller sägs
+- [ ] Replikerna lästa i följd: vem, upprepade ord, charm
+- [ ] Inga repliker i varandra
+- [ ] Rörelse i första bilden, ingen står still över 3 s
+- [ ] Sats före hopp, fast takt, inga ryck i skarvarna
+- [ ] Båda ögonen i närbilder rakt framifrån
+- [ ] Det som räknas lyser på ordet
+- [ ] Prenumerera-kortet, namnet, miniatyren, ljudkrediterna
