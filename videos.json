@@ -19307,5 +19307,13 @@
   "file": "produktion/youtube/alfabet/abc-w-recept-3/abc-w-recept-3.mp4",
   "status": "granska",
   "name": "Kritans ABC W (recept 3): Wapitin lagar soppa"
+ },
+ "ABC-v3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-v3-1223-0022.mp4",
+  "duration": 269.3,
+  "rendered": "2026-12-23 00:22 (första förhandsvisningen, 960×540)",
+  "file": "produktion/youtube/alfabet/abc-v-recept-3/abc-v-recept-3.mp4",
+  "status": "granska",
+  "name": "Kritans ABC V: valen vattnar sitt frö"
  }
 }
