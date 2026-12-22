@@ -1,0 +1,66 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/val-body.png",
+ "lager": [
+  "stjart",
+  "body",
+  "fena"
+ ],
+ "ansikte_pa": "body",
+ "delar": {
+  "stjart": {
+   "fil": "cut/val-stjart.png",
+   "vridpunkt": [
+    852,
+    310
+   ]
+  },
+  "fena": {
+   "fil": "cut/val-fena.png",
+   "vridpunkt": [
+    436,
+    533
+   ]
+  }
+ },
+ "stjart_stor": "cut/val-stjart-stor.png",
+ "blashal": [
+  288,
+  273
+ ],
+ "vattenlinje": 582,
+ "oga": [
+  [
+   242,
+   474,
+   13
+  ]
+ ],
+ "oga_hojd": 1.3,
+ "kinder": [
+  [
+   302,
+   492,
+   28
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "mun": [
+  210,
+  543,
+  220
+ ],
+ "mun_stil": {
+  "farg": "#1D3557",
+  "tjock": 5,
+  "djup": 34,
+  "lyft": 34,
+  "hak": 18
+ }
+}
