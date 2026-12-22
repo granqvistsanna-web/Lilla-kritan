@@ -1,5 +1,5 @@
 {
- "at": 1797958738,
+ "at": 1797958740,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/scener/natten",
@@ -120,6 +120,12 @@
    "start": 1797958619,
    "slut": 1797958738,
    "kod": 0
+  },
+  {
+   "text": "djur_rund_riggtest.py",
+   "vad": "render",
+   "koad": 1797958740,
+   "start": 1797958740
   }
  ]
 }
