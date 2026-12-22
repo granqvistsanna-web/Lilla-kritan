@@ -1,5 +1,5 @@
 {
- "at": 1797980674,
+ "at": 1797980774,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
@@ -13,14 +13,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797978877
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797978920,
-   "start": 1797978921,
-   "slut": 1797978936,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -181,7 +173,9 @@
    "text": "produktion/youtube/alfabet/abc-r-recept-3",
    "vad": "förhandsvisning",
    "koad": 1797980433,
-   "start": 1797980539
+   "start": 1797980539,
+   "slut": 1797980774,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-t-recept-3",
