@@ -1,5 +1,5 @@
 {
- "at": 1797972806,
+ "at": 1797972808,
  "jobb": [
   {
    "text": "rendera-nalle.sh",
@@ -7,14 +7,6 @@
    "koad": 1797972027,
    "start": 1797972027,
    "slut": 1797972185,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/sang-intro-v2/render.sh --en",
-   "vad": "förhandsvisning",
-   "koad": 1797972152,
-   "start": 1797972167,
-   "slut": 1797972177,
    "kod": 0
   },
   {
@@ -125,7 +117,21 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797972801,
-   "start": 1797972801
+   "start": 1797972801,
+   "slut": 1797972806,
+   "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797972806,
+   "start": 1797972806
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797972806,
+   "start": 1797972807
   }
  ]
 }
