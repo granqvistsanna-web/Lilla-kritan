@@ -1,5 +1,5 @@
 {
- "at": 1797958960,
+ "at": 1797958964,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
@@ -108,7 +108,8 @@
   {
    "text": "djur_rund_riggtest.py",
    "vad": "render",
-   "koad": 1797958753
+   "koad": 1797958753,
+   "start": 1797958964
   },
   {
    "text": "bygg.py",
