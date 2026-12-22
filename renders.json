@@ -1,5 +1,5 @@
 {
- "at": 1797981352,
+ "at": 1797981366,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -34,7 +34,9 @@
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-de-jingel-c-kort.mp4",
    "vad": "render",
    "koad": 1797979143,
-   "start": 1797981337
+   "start": 1797981337,
+   "slut": 1797981364,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c-kort.mp4",
@@ -68,14 +70,6 @@
    "koad": 1797979236,
    "start": 1797981028,
    "slut": 1797981335,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma-en.mp4",
-   "vad": "render",
-   "koad": 1797979330,
-   "start": 1797979330,
-   "slut": 1797979860,
    "kod": 0
   },
   {
