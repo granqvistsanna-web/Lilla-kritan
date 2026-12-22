@@ -7,7 +7,8 @@
 // ?en: tiny crayon tv. Rendering: node avsnitt/004-bussen-badar/scener/render.mjs produktion/youtube/mix/gissa-<tema>-liggande/outro [--en]
 (() => {
 const EN = new URLSearchParams(location.search).has('en');
-const DURATION = 8.0, TITT = [0.3, 3.5], LOGO_T = 3.4;
+const UTAN_LOGO = !!window.UTAN_LOGO;   // sätts i outro/index.html: slutar på tomt papper när figurerna sjunkit ner
+const DURATION = UTAN_LOGO ? 4.3 : 8.0, TITT = [0.3, 3.5], LOGO_T = 3.4;
 const F = { rod: '#df342f', orange: '#f28d3c', gron: '#4fae4a', turkos: '#2fb3b5', lila: '#8e44c9', rosa: '#e93c8f', bla: '#3b8fe0' };
 // logotypens bokstäver och färger, som i introt och 003:s outro (baslinje y 0, x-höjd 100)
 const GLYF = {
@@ -23,7 +24,7 @@ const GLYF = {
   v: { d: 'M6 -98 Q24 -50 42 0 Q60 -50 78 -98', b: 84 },
   y: { d: 'M6 -98 Q22 -60 42 -14 M80 -98 Q58 -40 40 6 Q26 50 4 56', b: 86 },
 };
-const LOGO = EN ? 'tiny crayon tv' : 'lilla kritan', LOGO_S = EN ? 1.3 : 1.5, LOGO_BAS = 640;
+const LOGO = UTAN_LOGO ? '' : EN ? 'tiny crayon tv' : 'lilla kritan', LOGO_S = EN ? 1.3 : 1.5, LOGO_BAS = 640;
 const LOGO_FARG = [F.rod, F.orange, F.gron, F.turkos, F.lila, F.rosa, F.bla, F.rod, F.orange, F.gron, F.lila];
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -108,7 +109,7 @@ window.LJUD = [
   { t: 0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: EN ? 0.4 : 0.55, langd: DURATION, fade: 1.5 },
   ...figurer.map((f, i) => ({ t: TITT[0] + i * 0.25 + 0.2, fil: fx('boing', i + 1), vol: 0.4 })),
   ...bokst.map((b, i) => ({ t: +(LOGO_T + i * 0.2).toFixed(2), fil: fx('pop', i % 4 + 1), vol: 0.45 })),
-  { t: +(LOGO_T + bokst.length * 0.2 + 0.3).toFixed(2), fil: fx('pling', 1), vol: 0.6 },
+  ...(UTAN_LOGO ? [] : [{ t: +(LOGO_T + bokst.length * 0.2 + 0.3).toFixed(2), fil: fx('pling', 1), vol: 0.6 }]),
 ];
 window.DURATION = DURATION;
 window.render = render;

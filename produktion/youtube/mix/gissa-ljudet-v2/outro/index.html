@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa ljudet v2 – outro</title>
+<!-- Samma outro som ../../gissa-ljudet-liggande/outro/ men med filmens egna djur och utan Shortsens musik (musikbädden ligger under hela filmen).
+     node avsnitt/004-bussen-badar/scener/render.mjs produktion/youtube/mix/gissa-ljudet-v2/outro [--en] -->
+<body>
+<script>
+window.UTAN_LOGO = true;   // Sanna 2026-12-22: "this looks ugly remove it" (logotypen)
+window.TITT = [   // bygg-figurer.py: samma gris, ko och får som i filmen
+  { lager: ['produktion/youtube/mix/gissa-ljudet-v2/outro/gris.png'], topp: 173, botten: 851 },
+  { lager: ['produktion/youtube/mix/gissa-ljudet-v2/outro/ko.png'], topp: 161, botten: 863 },
+  { lager: ['produktion/youtube/mix/gissa-ljudet-v2/outro/far.png'], topp: 126, botten: 898 },
+];
+</script>
+<script src="../../gissa-outro.js"></script>
+<script>window.LJUD = window.LJUD.filter(l => !l.fil.includes('/musik/'));</script>

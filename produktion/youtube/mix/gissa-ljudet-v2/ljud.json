@@ -1,0 +1,82 @@
+{
+  "ko": {
+    "fil": "assets/ljud/effekter/gissa-ko/gissa-ko-1.m4a",
+    "langd": 2.27
+  },
+  "gris": {
+    "fil": "assets/ljud/effekter/gissa-gris/gissa-gris-1.m4a",
+    "langd": 2.32
+  },
+  "far": {
+    "fil": "assets/ljud/effekter/gissa-far/gissa-far-1.m4a",
+    "langd": 2.5
+  },
+  "hast": {
+    "fil": "assets/ljud/effekter/gissa-hast/gissa-hast-1.m4a",
+    "langd": 2.5
+  },
+  "hona": {
+    "fil": "assets/ljud/effekter/gissa-hona/gissa-hona-1.m4a",
+    "langd": 2.22
+  },
+  "anka": {
+    "fil": "assets/ljud/effekter/gissa-anka/gissa-anka-1.m4a",
+    "langd": 2.31
+  },
+  "katt": {
+    "fil": "assets/ljud/effekter/gissa-katt/gissa-katt-1.m4a",
+    "langd": 1.76
+  },
+  "hund": {
+    "fil": "assets/ljud/effekter/gissa-hund/gissa-hund-1.m4a",
+    "langd": 1.97
+  },
+  "groda": {
+    "fil": "assets/ljud/effekter/gissa-groda/gissa-groda-1.m4a",
+    "langd": 1.63
+  },
+  "mus": {
+    "fil": "assets/ljud/effekter/gissa-mus/gissa-mus-1.m4a",
+    "langd": 2.07
+  },
+  "bi": {
+    "fil": "assets/ljud/effekter/gissa-bi/gissa-bi-1.m4a",
+    "langd": 2.23
+  },
+  "uggla": {
+    "fil": "assets/ljud/effekter/gissa-uggla/gissa-uggla-1.m4a",
+    "langd": 2.41
+  },
+  "traktor": {
+    "fil": "assets/ljud/effekter/gissa-traktor/gissa-traktor-1.m4a",
+    "langd": 2.4
+  },
+  "bil": {
+    "fil": "assets/ljud/effekter/gissa-bil/gissa-bil-1.m4a",
+    "langd": 1.25
+  },
+  "buss": {
+    "fil": "assets/ljud/effekter/gissa-buss/gissa-buss-1.m4a",
+    "langd": 2.5
+  },
+  "tag": {
+    "fil": "assets/ljud/effekter/gissa-tag/gissa-tag-1.m4a",
+    "langd": 2.5
+  },
+  "bat": {
+    "fil": "assets/ljud/effekter/gissa-bat/gissa-bat-1.m4a",
+    "langd": 2.42
+  },
+  "flygplan": {
+    "fil": "assets/ljud/effekter/gissa-flygplan/gissa-flygplan-3.m4a",
+    "langd": 2.45
+  },
+  "cykel": {
+    "fil": "assets/ljud/effekter/gissa-cykel/gissa-cykel-1.m4a",
+    "langd": 1.6
+  },
+  "buss-kor": {
+    "fil": "assets/ljud/effekter/gissa-buss-kor/gissa-buss-kor-1.m4a",
+    "langd": 4.0
+  }
+}

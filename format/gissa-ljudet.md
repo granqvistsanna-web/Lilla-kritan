@@ -6,7 +6,7 @@ Filen går att ge som den är till Kimi eller Codex. Uppdragen att klistra in li
 
 ## Idén
 
-Barnet hör ett ljud, ser en mörk siluett växa fram, gissar och får svaret. Ljudet kommer alltid först. För barn 1–4 år, 16:9, på svenska (Lilla Kritan) och engelska (Tiny Crayon TV).
+Barnet hör ett ljud, ser en kritsiluett växa fram, gissar och får svaret. Ljudet kommer alltid först. För barn 1–4 år, 16:9, på svenska (Lilla Kritan) och engelska (Tiny Crayon TV).
 
 ## En omgång, ca 25–30 s
 
@@ -14,7 +14,7 @@ Barnet hör ett ljud, ser en mörk siluett växa fram, gissar och får svaret. L
 |---|---|---|
 | 1. Lyssna | Tomt papper, kritan väntar | Ljudet, *"Hör du?"*, ljudet igen |
 | 2. Fråga | Kritan väntar | *"Vem låter så?"* om djur, *"Vad låter så?"* om saker |
-| 3. Rita | Kritan ritar konturen i ett drag och fyller hela formen i samma mörka färg, 5–6 s | Mjukt kritljud |
+| 3. Rita | Kritan ritar konturen i ett drag och fyller hela formen med samma krita, 5–6 s. Fyllningens drag går i **samma riktning som kritstrecken i siluetten (38°)** och har kritig kant (Sanna 2026-12-22) | Mjukt kritljud |
 | 4. Gissa | Siluetten står still, **minst 4 s** | Bara musiken |
 | 5. Svar | Färgbilden tonar fram i exakt samma kontur | *"En ko!"* |
 | 6. Ljudet igen | Ett litet hopp | *"Kon säger muu."*, sedan ljudet |
@@ -26,7 +26,7 @@ Sedan ca 0,6 s tomt papper, och nästa omgång börjar på samma papper.
 
 **Siluetten**
 - Ren profil, huvudet skilt från kroppen, benen isär. Ett tydligt kännetecken per sak (kam, snabel, skorsten).
-- En enda mörk färg, inga linjer eller ögon inuti. Kritan har samma mörka färg, så att den inte avslöjar svaret.
+- Sakens egen färg som en enda krita, med svag skuggning (Sanna 2026-12-22: *"egen färg svag skuggning"*). Fläckar, vinge och öron anas, men ansiktet syns först i svaret. Inte svart. Alltid genom `verktyg/kritsiluett.py` och skillen `kritsiluett`, med samma mått i alla filmer.
 - **Provet:** gör bilden helsvart och 200 px hög. Syns det inte direkt vad det är görs bilden om eller saken byts ut.
 - Bilden görs först, teckningen räknas ur bildens kontur. Då stämmer de alltid.
 
@@ -42,6 +42,7 @@ Sedan ca 0,6 s tomt papper, och nästa omgång börjar på samma papper.
 
 **Övergångar**
 - Inget kritsvep mellan teckningarna. Högst tre i filmen: efter introt, mellan två delar och före outrot.
+- Outrot slutar när figurerna har sjunkit ner och papperet är tomt, **ingen logotyp** (Sanna 2026-12-22: *"this looks ugly remove it"*). `window.UTAN_LOGO = true` i `outro/index.html`.
 
 **Språk och innehåll**
 - Djur kallas vad de är, aldrig vid namn. Säg *"lada"*, inte *"ladugård"*.
@@ -150,7 +151,7 @@ Audience: children aged 1 to 4. Format: 16:9, about 5 to 6 minutes, ten things.
 Each round takes 25 to 30 seconds:
 1. Empty paper. A sound plays. Narrator: "Hör du?" The sound plays again.
 2. Narrator: [QUESTION]
-3. A crayon draws ONE dark silhouette: the outline, then a solid fill. No inner lines.
+3. A crayon draws ONE silhouette in the thing's own main colour: the outline, then a solid crayon fill with only faint shading. No face.
 4. The silhouette stands still for at least 4 seconds while the child guesses.
 5. The colour picture appears in the same outline. Narrator says the answer, e.g. "En klocka!"
 6. Narrator says one short line about it, e.g. "Klockan säger tick tack." The sound plays again.
@@ -199,10 +200,10 @@ Rules for both scripts:
 One complete, self-contained image prompt per thing. Every prompt must contain all of this, written out each time:
 - the single thing, whole and centred. Animals and vehicles: pure side profile facing right, head clearly apart from the body, legs apart. Objects: the angle that gives the clearest outline
 - its telling feature, exaggerated, and any open holes clearly open
-- flat 2D children's picture book style, simple rounded shapes, flat colours, soft wax crayon grain, few details, an even white sticker rim
-- plain flat light grey background, no shadow, no ground, no other objects, no text, letters or numbers
+- flat 2D children's picture book style, simple rounded shapes, flat colours, soft wax crayon grain, few details, no white rim (it is added later)
+- perfectly flat solid violet colour (#8B4DFF) as background, no shadow, no ground, no other objects, no text, letters or numbers
 - objects: no face. Animals: no eyes, cheeks or mouth, they are added later
-- one strong main colour; vary the main colours across the ten things
+- one strong main colour, never violet, because it becomes the silhouette's colour; vary the main colours across the ten things
 After each prompt, add one line in Swedish starting "Siluettprov:" that says what must be visible in solid black at 200 pixels high.
 
 ## 5. ljud.md (prompts in English, headings in Swedish)
@@ -259,7 +260,7 @@ Do:
 4. Build the Swedish and English film with subtitles and chapters.
 
 Accept only if all are true:
-- The silhouette is one dark colour with no inner lines, and the colour picture has the same outline.
+- Every silhouette is made with verktyg/kritsiluett.py, unchanged, in the thing's own colour and without a face, and the colour picture has exactly the same outline.
 - The guessing pause is at least 4.0 s for every thing.
 - The music starts once and never restarts, checked in the finished audio.
 - No crayon sweep between drawings, at most three in the film.
