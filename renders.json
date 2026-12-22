@@ -1,5 +1,5 @@
 {
- "at": 1797960244,
+ "at": 1797960246,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
@@ -136,6 +136,12 @@
    "vad": "sätter ihop",
    "koad": 1797960235,
    "start": 1797960235
+  },
+  {
+   "text": "produktion/youtube/mix/zwierzatka-mix-pl/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797960244,
+   "start": 1797960244
   }
  ]
 }
