@@ -1,5 +1,5 @@
 {
- "at": 1797982899,
+ "at": 1797982905,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -39,7 +39,9 @@
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-pl-jingel-c-kort.mp4",
    "vad": "render",
    "koad": 1797979143,
-   "start": 1797982890
+   "start": 1797982890,
+   "slut": 1797982905,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -99,14 +101,6 @@
    "koad": 1797980674,
    "start": 1797981306,
    "slut": 1797982889,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1797980774,
-   "start": 1797980774,
-   "slut": 1797980922,
    "kod": 0
   },
   {
