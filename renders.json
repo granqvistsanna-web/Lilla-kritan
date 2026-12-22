@@ -1,5 +1,5 @@
 {
- "at": 1797981338,
+ "at": 1797981352,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -192,6 +192,11 @@
    "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument-en.mp4",
    "vad": "render",
    "koad": 1797981315
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1797981351
   }
  ]
 }
