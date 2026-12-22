@@ -1,5 +1,5 @@
 {
- "at": 1797957657,
+ "at": 1797957676,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/scener/natten",
@@ -120,6 +120,11 @@
    "start": 1797957613,
    "slut": 1797957656,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1797957676
   }
  ]
 }
