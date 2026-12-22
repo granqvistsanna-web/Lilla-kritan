@@ -1,14 +1,6 @@
 {
- "at": 1797947320,
+ "at": 1797947575,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797945987,
-   "start": 1797945987,
-   "slut": 1797946055,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "rendera-plattor.sh",
    "vad": "render",
    "koad": 1797947318,
-   "start": 1797947318
+   "start": 1797947318,
+   "slut": 1797947574,
+   "kod": 0
   }
  ]
 }
