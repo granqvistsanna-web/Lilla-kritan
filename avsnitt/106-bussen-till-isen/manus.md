@@ -1,0 +1,178 @@
+# Avsnitt 106 – Bussen till isen
+
+Andra avsnittet i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-resa.md)), byggt som [104 Bussen till savannen](../104-bussen-till-savannen/manus.md): nallen åker buss över isen och tittar ut genom fönstret. Fyra djur vid stoppen, tre saker i fikapausen, ingen sång.
+
+Sanna valde isen 2026-12-22. Berättelsen och raderna är Claudes förslag.
+
+## Status
+
+| Grind | Status | Underlag |
+|---|---|---|
+| 1 · Manus | utkast 2026-12-22, väntar på Sanna | den här filen, `rost-1.txt` … `rost-5.txt` |
+| 2 · Rekvisita | inte börjad | [`bildlista.md`](bildlista.md) |
+| 3 · Röst | inte inspelad | – |
+| 4 · Ljud | föreslaget under *Ljud* i tabellerna | – |
+| 5 · Stillbilder ur scenen | inte börjad | – |
+| 6 · Förhandsvisning | inte börjad | – |
+
+## Kort
+
+| | |
+|---|---|
+| **Titel** | Bussen till isen (avsnitt 106) |
+| **YouTube-titel (förslag)** | *Bussen till isen \| Säl, ren, val och isbjörn \| Lugn film för små barn \| Lilla Kritan* |
+| **Miniatyr** | mallen från 104: isbjörnen stor, nallen i bussfönstret, "Resa till" med *isen* i märket |
+| **Resenären** | nallen ur Flow (2D, ansiktet i kod), `produktion/kritans-resa/nalle-flow/` |
+| **Platser (2)** | utsidan (bussen på isen) och bussen (fönsterbilden, även fikapausen) |
+| **Djuren (4)** | sälen, renen, valen, isbjörnen: klistermärken i profil |
+| **Fikapausens saker (3)** | snöflingan (hur det känns), blomman (vad som växer), isflaket (var djuren är) |
+| **Stora ögonblicket** | isbjörnen och nallen sätter nosen mot rutan från varsitt håll |
+| **Kärna** | Nallen ser fyra djur på isen och gör som de. Det sista djuret är en björn, precis som nallen |
+| **Barnet övar på** | orden (fyra djur, tre saker, *nos*), att gissa, att härma (gunga, skaka på sig, blåsa, nos mot nos) |
+| **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
+| **Musik** | jingeln `resa-jingel-f` i introt och slutet. En egen mjuk melodi under filmen, som i 104; fråga Sanna före krediter |
+| **Längd** | ca 4:30, uppskattad från 104 (4:28, nästan lika många repliker). Räknas ur rösten när den är inspelad |
+
+**Platsen är Arktis:** därför inga pingviner, de bor på andra sidan jorden.
+
+## Avsteg från `format/regler.md`
+
+Samma som i 104: ingen sång, fler än 6 utsnitt (men samma få upprepas), fler än 2 nya saker (djuren är klistermärken) och introt utan titelkort.
+
+## Raderna
+
+Tiderna är ungefärliga, efter 104:s färdiga film. ⚓ = samma i varje avsnitt.
+
+### Intro ⚓ (0:00–0:10)
+
+Planeten, bussen landar, kritan ritar vägen, **isberget** poppar på ta-da:t. Kritövergången i isblått. Ingen röst.
+
+### Vägen in ⚓ (0:10–0:25), `rost-1`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| **utsidan, helbild:** is, snökullar och öppet vatten. Bussen rullar in från vänster och stannar, tut | – | bussen, `leksakstut`, `vinterljud-2` |
+| landskapet syns helt | 01 *Titta! Bussen har kommit till isen.* | |
+| kameran går in mot fönstret, nallen ler och vinkar tillbaka | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-1` |
+| kameran glider in genom fönstret, nallen vänder sig mot rutan | 03 *Vem bor på isen?* | |
+| bussen startar | 04 *Nu åker vi!* | `leksakstut` |
+
+### Stopp 1, sälen (0:25–0:54), `rost-2`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: landskapet glider. **Ett runt huvud med två ögon syns i ett hål i isen.** Bussen bromsar | – | `blubb` |
+| klipp: detalj på ögonen, som blinkar | 05 *Oj! Vem är det där?* | |
+| gisspaus 3 s: sälen kommer upp på isen, syns hel och ligger still | – | `plask` (litet) |
+| sälen poppar | 06 *En säl!* | `pop`, `glimt`, sälljud (nytt) |
+| **sälen glider på magen** en bit över isen och stannar | 0,6 s in: 07 *Sälen glider på magen.* | `is-glid` |
+| klipp: närbild på nallen, som gungar i sidled och fnissar | 08 *Nallen gungar med!* | `nalle-fniss` |
+| klipp: helbild. Sälen nickar | 09 *Hej då, sälen!* | `brum-gullig-8` |
+| tut, landskapet glider | 10 *Nu åker vi!* | `leksakstut` |
+
+### Stopp 2, renen (0:54–1:24), `rost-2`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: **två horn sticker upp bakom en snödriva.** Bussen bromsar | – | `knarr-sno` |
+| klipp: detalj på hornen, som vickar | 11 *Hm … vem är det där?* | |
+| gisspaus 3 s: renen kliver fram med snö på ryggen och hornen, står still | – | `knarr-sno` |
+| renen poppar | 12 *En ren!* | `pop`, renljud (nytt, mjukt) |
+| **renen skakar på sig** och snön yr av | 0,6 s in: 13 *Oj! Renen skakar av sig snön.* | `sno-duns` |
+| klipp: närbild på nallen, som skakar på huvudet så att öronen vajar | 14 *Nu skakar nallen på sig också!* | `nalle-fniss` |
+| klipp: helbild. Renen nickar | 15 *Hej då, renen!* | `brum-gullig-8` |
+| tut, landskapet glider | 16 *Nu åker vi!* | `leksakstut` |
+
+### Fikapausen ⚓ (1:24–2:36), `rost-3-fika`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| bussen stannar, nallen vänder sig mot oss | 17a *Nu tar bussen en paus.* | bussen tystnar |
+| | 17b *Vill du fika och lära dig mer om isen, nallen?* | |
+| nallen blir glad och svarar | 17c *Ja, vad kul!* | `brum-gullig-2` |
+| **blå rullgardin** rullas ner, kritan ritar snöflingan | 17 *Kritan ritar …* | `prassel-tyg`, `krita-ritar` |
+| kritan väntar, gisspaus 3 s | 18 *Hm … vad blir det?* | |
+| snöflingan fylls i | 19 *En snöflinga!* | `pling`, `pop` |
+| flingan dalar ner mot nallen, som huttrar till | 20 *Snön är kall.* | `huttra` |
+| rakt byte: **grön rullgardin**, kritan ritar blomman, gisspaus 3 s | 21 *Vad blir det nu?* | `krita-ritar` |
+| blomman fylls i | 22 *En blomma!* | `pling`, `pop` |
+| en snöfläck runt blomman smälter bort, blomman vajar | 23 *Blomman växer när snön smälter.* | `droppar` |
+| rakt byte: **korallröd rullgardin**, kritan ritar isflaket, gisspaus 3 s | 24 *Och vad blir det nu?* | `krita-ritar` |
+| isflaket fylls i och guppar | 25 *Ett isflak!* | `pling`, `pop`, `blubb` |
+| den lilla sälen hoppar upp, lägger sig och blundar | 26 *Här vilar sälen.* | `plask` (litet) |
+| nallen dricker ur den gula muggen, ånga | 26b *Och nallen dricker varm kakao!* | `slurp-5` |
+| | 27a *Tack, kritan!* | |
+| rullgardinen upp, bussen kör | 27 *Nu åker vi!* | `leksakstut` |
+
+### Stopp 3, valen (2:36–3:07), `rost-4`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: ett isflak glider förbi på vattnet | 28 *Titta! Där är ett isflak!* | |
+| **vatten sprutar upp bakom isen.** Bussen bromsar | – | `slang-spruta` (mjukt) |
+| klipp: detalj på strålen, som sjunker undan och kommer en gång till | 29 *Oj, vatten! Vem är det där?* | |
+| gisspaus 3 s: valen kommer upp ur vattnet, huvudet och ryggen syns, ligger still | – | `plask-stor` (lågt) |
+| valen poppar | 30 *En val!* | `pop`, valljud (nytt) |
+| **valen blåser** en hög stråle, dropparna faller i havet och inte på rutan | 0,6 s in: 31 *Oj, vad valen blåser!* | `pschhh`, `droppar` |
+| klipp: närbild på nallen, som blåser. **En rund imfläck växer på rutan** | 32 *Nu blåser nallen på rutan!* | `puff` |
+| klipp: helbild. Valen dyker, stjärtfenan syns sist | 33 *Hej då, valen!* | `plask` |
+| tut, landskapet glider, imman försvinner | 34 *Nu åker vi!* | `leksakstut` |
+
+### Stopp 4, isbjörnen, det stora ögonblicket (3:07–3:42), `rost-4`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: stora snöflingor faller lugnt. Bussen bromsar vid en stor snödriva | 35 *Titta! Nu snöar det.* | `vinterljud-2` |
+| klipp: detalj på drivan. **En svart nos och två ögon blinkar i det vita** | 36 *En nos! Vem är det där?* | |
+| gisspaus 3 s: drivan rör sig, snön rasar mjukt av, isbjörnen kliver fram och står still | – | `sno-duns` |
+| isbjörnen poppar | 37 *En isbjörn!* | `pop`, `glimt` |
+| nallen tittar på isbjörnen, isbjörnen på nallen. Paus 1 s | 38 *En björn, precis som nallen!* | `nalle-undrar` |
+| **isbjörnen går lugnt fram och sätter nosen på rutan** | 0,6 s in: 39 *Isbjörnen sätter nosen på rutan.* | `knarr-sno`, `duns` (lågt) |
+| klipp: närbild. Nallen lutar sig fram och sätter sin nos på samma ställe. Båda blundar till. **Paus 1,5 s** | 40 *Och nallen också! Nos mot nos!* | `nalle-nojd`, isbjörnens brum (nytt) |
+| klipp: helbild. Isbjörnen backar ett steg och nickar. Ett litet nosavtryck av imma är kvar på rutan | 41 *Hej då, isbjörnen!* | `brum-gullig-8` |
+| tut, landskapet glider | 42 *Nu åker vi!* | `leksakstut` |
+
+### Återblick ⚓ (3:42–4:01), `rost-5`
+
+Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden.
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| bussen åker | 43 *Oj, vad mycket vi har sett!* | |
+| sälen på isen | 44 *Sälen.* | sälljudet, kort |
+| renen vid drivan | 45 *Renen.* | renljudet, kort |
+| valen i vattnet | 46 *Valen.* | valljudet, kort |
+| isbjörnen vid drivan | 47 *Isbjörnen.* | brummet, kort |
+| snöflingor faller | 48 *Snön.* | `glimt` |
+| blomman i en snöfri fläck | 49 *Blomman.* | `glimt` |
+| isflaket guppar | 50 *Och isflaket.* | `blubb` |
+
+### Framme och hej då ⚓ (4:01–4:30), `rost-5`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| samma tagning: bussen stannar vid **det stora isberget**, samma som poppade på planeten i introt | 51 *Nu är bussen framme, vid det stora isberget!* | `pschhh` |
+| bussen tutar tillbaka | 52 *Tack, bussen!* | `leksakstut` |
+| klipp närmare: nallen i fönstret ler | 53 *Åh, vilken fin resa!* | `nalle-nojd` |
+| | 54 *Då säger vi hej då.* | |
+| klipp: helbild, de fyra djuren har samlats vid isberget (valen i vattnet) och svarar | 55 *Hej då, isen!* | |
+| klipp: närbild på nallen, ingen vink | 56 *Och hej då, nallen! Vi ses!* | `brum-gullig-8` |
+| kritirisen runt nallens ansikte, prenumerera-kortet | – | `resa-jingel-f` |
+
+## Rösten
+
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5, som i 104. Hela blocket i en tagning och dela vid pauserna.
+
+## Regelkoll
+
+- Inga djurnamn, aldrig *"Vad kan det vara?"*, inga stödrepliker, inget *"du"* om nallens handling. *"Vill du fika …"* sägs till nallen. ✅
+- Malin efter handlingen, och frågan kommer när delen står still. ✅
+- Namnet högst fyra gånger per djur i stoppen och återblicken. Sälen får en femte i fikapausen (*"Här vilar sälen"*), med flit, eftersom den kommer tillbaka.
+- Inget läskigt: isbjörnen är lugn och går sakta, valen sprutar inte på bussen, och ingen jagar någon. ✅
+- Inget går genom något: nosarna ligger på varsin sida om glaset, dropparna faller i vattnet, sälen kommer upp genom hålet och inte genom isen. Kolla i täta bilder.
+
+## Öppet
+
+1. **Blomman** är vald i stället för mossa, som jag nämnde först: den går att gissa när kritan ritar.
+2. **Isbjörnen vid rutan** får inte bli för stor. Prova storleken i en stillbild först.
+3. **Shorten:** stopp 4, isbjörnen (förslag).

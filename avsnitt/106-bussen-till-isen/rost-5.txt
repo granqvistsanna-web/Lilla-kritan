@@ -1,0 +1,14 @@
+43-vad-mycket-vi-sett  [happy] Oj, vad mycket vi har sett!
+44-salen  [happy] Sälen.
+45-renen  [happy] Renen.
+46-valen  [happy] Valen.
+47-isbjornen  [happy] Isbjörnen.
+48-snon  [warm] Snön.
+49-blomman  [warm] Blomman.
+50-och-isflaket  [warm] Och isflaket.
+51-framme  [happy] Nu är bussen framme, vid det stora isberget!
+52-tack-bussen  [warm] Tack, bussen!
+53-vilken-fin-resa  [happy] Åh, vilken fin resa!
+54-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+55-hej-da-isen  [happy] Hej då, isen!
+56-hej-da-nallen  [happy] Och hej då, nallen! Vi ses!

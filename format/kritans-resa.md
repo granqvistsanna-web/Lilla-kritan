@@ -22,7 +22,7 @@ Sannas val 21/12 (*"Take all your recommendations"*): bussen visas på platsen o
 | 0–10 | **Introt, lilla planeten** ⚓ | träbussen åker över kritplaneten, kritan ritar vägen, platsens ikon poppar, kritövergången tar över (se **Introt, lilla planeten** under Bilder). Ingen logotyp eller titelkort före |
 | 10–23,6 | **Vägen in** ⚓ | utsidan: bussen rullar in på platsen och stannar, tut. Malin säger platsens namn när hela landskapet syns. Kameran går in mot fönstret (1,5 s), nallen vänder sig mot oss och ler, vinkar tillbaka på *"Hej, nallen!"* (tassen bredvid huvudet mot utsikten) och blir glad (ingen klapp, *"clap looks bad"*). Rakt klipp till fönsterbilden, *"Vem bor på …?"*, bussen kör, *"Nu åker vi!"*. Byggd 21/12: [`produktion/kritans-resa/utsidan/`](../produktion/kritans-resa/utsidan/README.md); blev 13,6 s med Malins fyra repliker, så resten flyttas 1,6 s |
 | 22–82 | **Stopp 1–2** | stopprytmen nedan |
-| 82–122 | **Formleken** ⚓ (formen) | tre saker från platsen på ren färg, kritan ritar, barnet gissar formen (se nedan) |
+| 82–155 | **Fikapausen** ⚓ (formen) | bussen tar en paus, en rullgardin rullas ner bakom nallen och kritan ritar tre saker från platsen på den (se nedan). Ersatte formleken 22/12, så tiderna under den här raden ligger senare i filmen |
 | 122–182 | **Stopp 3–4** | det sista stoppet är avsnittets stora ögonblick |
 | 198–215 | **Återblick** ⚓ | utsidan: bussen åker förbi allt en gång till. De fyra djuren står längs vägen och vart och ett poppar på sitt ord (2,15 s mellan orden) med sitt ljud, solen tänds på himlen, sedan kommer trädet och vattnet. Ersatte klistermärkena på ramen (förslag 22/12, väntar på Sanna) |
 | 215–237 | **Framme** ⚓ | samma tagning: bussen stannar under trädet vid vattnet, *pschhh*, *"Tack, bussen!"*, tutet svarar. Klipp närmare på nallen i fönstret, klipp till helbild där de fyra djuren har samlats vid trädet och svarar på *"Hej då, savannen!"*, klipp till nallens ansikte. Ingen klapp och ingen vink |
@@ -55,7 +55,17 @@ Sannas val 21/12 (*"Take all your recommendations"*): bussen visas på platsen o
 - **Det stora ögonblicket** är sista stoppet: elefanten sprutar vatten på rutan, nallen hoppar bakåt, paus, och sedan skrattar den.
 - Savannen: giraffen (äter blad, nallen sträcker på halsen), lejonet (gäspar, nallen gäspar), zebran (springer bredvid bussen), elefanten (sprutar på rutan). I stopp 3 glider akacian förbi igen: *"Där är trädet med platt topp!"*
 
-### Formleken, ca 50 s (en gång, efter stopp 2)
+### Fikapausen, ca 70 s (en gång, efter stopp 2)
+
+Ersatte formleken på ren botten i 104 (godkänd av Sanna 2026-12-22 med hela filmen). Samma tre saker och samma gissning, men kvar i bussen:
+
+1. Bussen stannar, nallen vänder sig mot oss: *"Nu tar bussen en paus."* · *"Vill du fika och lära dig mer om [platsen], nallen?"* · *"Ja, vad kul!"*
+2. En färgad rullgardin rullas ner bakom nallen. Kritan ritar saken på den, gisspaus 3 s, saken fylls i, Malin säger ordet och en enkel sak om det. Rakt byte till en rullgardin i ny färg för nästa sak.
+3. Den tredje saken får besök av ett litet djur, och nallen dricker kakao: *"Och nallen dricker kakao!"* · *"Tack, kritan!"* · *"Nu åker vi!"*
+
+Raderna och tiderna: [`104`](../avsnitt/104-bussen-till-savannen/manus.md). Scenen: `produktion/kritans-resa/nalle-flow/fika/`. Valet av de tre sakerna står under formleken nedan och gäller fortfarande.
+
+### Formleken (gamla versionen, ersatt av fikapausen)
 
 En paus från fönstret: ingen buss och ingen nalle, bara en kraftig ren färg och kritan. Kritan ritar tre saker som hör till platsen och **inte är djur**, helst saker som redan glidit förbi i fönstret utan namn. Formen gissas medan kritan ritar, och ljudet kommer efter. Sättet att rita följer `kritan-ritar` och Gissa teckningen. Kritövergång in från fönstret och ut tillbaka; raka klipp mellan sakerna.
 
@@ -149,9 +159,12 @@ Fyra djur vid stoppen och tre saker i formleken (inte djur). De tre sakerna är 
 | Resa | Saker (förslag) |
 |---|---|
 | Savannen | stoppen: giraff, lejon, zebra, elefant · formleken: solen, trädet med platt topp (akacian), vattenhålet |
-| Australien | känguru, koala i eukalyptus, kakadua, emu, rött berg |
+| Australien (förslag 22/12) | stoppen: koala, emu, kakadua, känguru med unge i pungen · fikapausen: röda sanden, eukalyptusen, vattenhålet |
 | Frankrike | lavendelfält, solros, häst, baguette i fönstret på ett bageri, det höga järntornet (bara formen) |
-| Isen | isbjörn, säl, pingvin på isflak (eller sydpolen separat), val som sprutar |
+| Isen (106, manusutkast) | stoppen: säl, ren, val, isbjörn · fikapausen: snöflingan, blomman, isflaket. Arktis, alltså inga pingviner |
+| Djungeln (förslag 22/12) | stoppen: groda, sengångare, apa, papegoja som härmar tutet · fikapausen: regnet, bananerna, floden |
+| Floden (förslag 22/12) | stoppen: struts, noshörning, flodhäst (dockorna finns), krokodil · fikapausen: leran, vassen, floden |
+| Havet (förslag 22/12) | stoppen: krabba, sköldpadda, delfin, val, bussen åker under vattnet · fikapausen: vågorna, sjögräset, korallrevet |
 
 Djuren görs som dockor i profil med receptet [`djurdocka-profil.md`](djurdocka-profil.md) (Sanna 21/12). Regler: inga djurnamn, bara vad de är. Djur från sidan som ABC-djuren (vanliga djur, inte tvåbenta figurer). Högst 3 figurer gäller **figurer** (resenären + de som vinkar); djuren i fönstret är klistermärken.
 

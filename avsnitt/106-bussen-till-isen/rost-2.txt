@@ -1,0 +1,12 @@
+05-vem-ar-det  [curious] Oj! Vem är det där?
+06-en-sal  [happy] En säl!
+07-salen-glider  [warm] Sälen glider på magen.
+08-nallen-gungar-med  [laughs] Nallen gungar med!
+09-hej-da-salen  [happy] Hej då, sälen!
+10-nu-aker-vi-2  [cheerful] Nu åker vi!
+11-vem-ar-det-2  [curious] Hm … vem är det där?
+12-en-ren  [happy] En ren!
+13-renen-skakar  [surprised] Oj! Renen skakar av sig snön.
+14-nallen-skakar  [laughs] Nu skakar nallen på sig också!
+15-hej-da-renen  [happy] Hej då, renen!
+16-nu-aker-vi-3  [cheerful] Nu åker vi!
