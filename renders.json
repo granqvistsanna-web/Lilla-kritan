@@ -1,14 +1,6 @@
 {
- "at": 1797961862,
+ "at": 1797961916,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/bondgarden/gris --de",
-   "vad": "render",
-   "koad": 1797959474,
-   "start": 1797959474,
-   "slut": 1797959537,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/buss --de",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797961636,
-   "start": 1797961834
+   "start": 1797961834,
+   "slut": 1797961916,
+   "kod": 0
   }
  ]
 }
