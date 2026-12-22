@@ -1,18 +1,10 @@
 {
- "at": 1797983123,
+ "at": 1797983135,
  "jobb": [
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797978877
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
-   "vad": "render",
-   "koad": 1797978962,
-   "start": 1797980177,
-   "slut": 1797981024,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/satt-ihop.sh",
@@ -156,7 +148,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1797982703,
-   "start": 1797982884
+   "start": 1797982884,
+   "slut": 1797983134,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/stopp",
