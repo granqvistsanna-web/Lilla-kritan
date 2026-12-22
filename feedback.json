@@ -26305,9 +26305,10 @@
   "sec": 89,
   "tags": [],
   "note": "lower music",
-  "fixed": false,
+  "fixed": true,
   "at": 1797611527478,
-  "render": "2026-12-18 17:30 (v3 i Rust (fframes): musiken lägre, ny äppelteckning, inget tickande, märket stort först, större korg med sakerna i)"
+  "render": "2026-12-18 17:30 (v3 i Rust (fframes): musiken lägre, ny äppelteckning, inget tickande, märket stort först, större korg med sakerna i)",
+  "fixedAt": 1797968151155
  },
  "h50cc4v629mxt7i427": {
   "ep": "092",
@@ -26315,9 +26316,10 @@
   "sec": 113,
   "tags": [],
   "note": "polish all drawings",
-  "fixed": false,
+  "fixed": true,
   "at": 1797611548687,
-  "render": "2026-12-18 17:30 (v3 i Rust (fframes): musiken lägre, ny äppelteckning, inget tickande, märket stort först, större korg med sakerna i)"
+  "render": "2026-12-18 17:30 (v3 i Rust (fframes): musiken lägre, ny äppelteckning, inget tickande, märket stort först, större korg med sakerna i)",
+  "fixedAt": 1797968151155
  },
  "id8iv2hjummxvvl7nk": {
   "ep": "092",
@@ -26325,9 +26327,10 @@
   "sec": 269,
   "tags": [],
   "note": "dont have the bg change color on egg",
-  "fixed": false,
+  "fixed": true,
   "at": 1797772936448,
-  "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))"
+  "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))",
+  "fixedAt": 1797968151155
  },
  "50cgjr05nxmxvvlzap": {
   "ep": "092",
@@ -26335,9 +26338,10 @@
   "sec": 95,
   "tags": [],
   "note": "avoid banana peeking through at bottom under basket",
-  "fixed": false,
+  "fixed": true,
   "at": 1797772972273,
-  "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))"
+  "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))",
+  "fixedAt": 1797968151155
  },
  "e4g9hkhlzmmxvvns2v": {
   "ep": "092",
@@ -26345,9 +26349,10 @@
   "sec": 155,
   "tags": [],
   "note": "improve eating animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1797773056231,
-  "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))"
+  "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))",
+  "fixedAt": 1797968151155
  },
  "rddroz6uvhmxz1zaz2": {
   "ep": "092",
@@ -26355,9 +26360,10 @@
   "sec": 210,
   "tags": [],
   "note": "add sketches need work and be much more detailed",
-  "fixed": false,
+  "fixed": true,
   "at": 1797965070158,
-  "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))"
+  "render": "2026-12-19 23:26 (ny rendering 19/12 23:19 (rummet omrenderat))",
+  "fixedAt": 1797968151155
  },
  "opw5ydf7g9mxz21ghq": {
   "ep": "dinoland-1",
