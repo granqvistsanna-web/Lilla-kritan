@@ -1,5 +1,5 @@
 {
- "at": 1797977370,
+ "at": 1797977381,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-prov-lugn/satt-ihop.sh",
@@ -98,7 +98,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1797977305
+   "koad": 1797977305,
+   "start": 1797977381
   },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-b.mp4",
