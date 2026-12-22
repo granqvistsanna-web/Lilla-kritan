@@ -1,14 +1,6 @@
 {
- "at": 1797964975,
+ "at": 1797964989,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797961636,
-   "start": 1797961834,
-   "slut": 1797961916,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/tiergeschichten-2-mix-de/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797964972,
-   "start": 1797964972
+   "start": 1797964972,
+   "slut": 1797964989,
+   "kod": 0
   }
  ]
 }
