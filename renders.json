@@ -1,14 +1,6 @@
 {
- "at": 1797964907,
+ "at": 1797964931,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/scenmix.sh",
-   "vad": "render",
-   "koad": 1797961107,
-   "start": 1797961107,
-   "slut": 1797961736,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/tiergeschichten-2-mix-de/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797964906,
-   "start": 1797964906
+   "start": 1797964906,
+   "slut": 1797964930,
+   "kod": 0
   }
  ]
 }
