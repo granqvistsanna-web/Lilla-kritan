@@ -1,5 +1,5 @@
 {
- "at": 1797981336,
+ "at": 1797981338,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -33,7 +33,8 @@
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-de-jingel-c-kort.mp4",
    "vad": "render",
-   "koad": 1797979143
+   "koad": 1797979143,
+   "start": 1797981337
   },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c-kort.mp4",
