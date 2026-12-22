@@ -10,7 +10,7 @@ Sanna valde isen 2026-12-22. Berättelsen och raderna är Claudes förslag.
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-22 (*"Godkänt"*), med den vita räven och isberget | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Rekvisita | inte börjad | [`bildlista.md`](bildlista.md) |
-| 3 · Röst | inte inspelad | – |
+| 3 · Röst | inspelad 2026-12-22 (Eleven v4, Malin, stability 0,5, fem tagningar), delad i 61 filer i `assets/ljud/roster/bussen-till-isen/`, toppen −3 dBFS. Whisper: alla rader stämmer. 11 och 12 delades om för hand (*"där"* låg i början av 12). ✅ godkänd av Sanna 2026-12-22 (*"Approve and commit"*) | `produktion/ljud-original/roster/bussen-till-isen/tagning-1.mp3` … `-5.mp3`, [`ljud/provlyssna-106-rost.m4a`](ljud/provlyssna-106-rost.m4a) (alla rader i ordning, 0,7 s emellan) |
 | 4 · Ljud | föreslaget under *Ljud* i tabellerna | – |
 | 5 · Stillbilder ur scenen | inte börjad | – |
 | 6 · Förhandsvisning | inte börjad | – |
