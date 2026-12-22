@@ -1,14 +1,6 @@
 {
- "at": 1797933341,
+ "at": 1797933391,
  "jobb": [
-  {
-   "text": "foga.sh",
-   "vad": "sätter ihop",
-   "koad": 1797924799,
-   "start": 1797924799,
-   "slut": 1797924916,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/104-bussen-till-savannen/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797933339,
-   "start": 1797933339
+   "start": 1797933339,
+   "slut": 1797933390,
+   "kod": 0
   }
  ]
 }
