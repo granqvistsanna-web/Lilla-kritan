@@ -1,5 +1,5 @@
 {
- "at": 1797981205,
+ "at": 1797981306,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
@@ -31,18 +31,12 @@
    "kod": 0
   },
   {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797979024,
-   "start": 1797979024,
-   "slut": 1797979039,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797979040,
-   "start": 1797981163
+   "start": 1797981163,
+   "slut": 1797981305,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-de-jingel-c-kort.mp4",
