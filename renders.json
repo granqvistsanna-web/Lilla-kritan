@@ -1,5 +1,5 @@
 {
- "at": 1797972299,
+ "at": 1797972383,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/satt-ihop.sh",
@@ -126,6 +126,11 @@
    "start": 1797972281,
    "slut": 1797972298,
    "kod": 0
+  },
+  {
+   "text": "facit.sh",
+   "vad": "render",
+   "koad": 1797972382
   }
  ]
 }
