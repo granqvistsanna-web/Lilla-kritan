@@ -1,5 +1,5 @@
 {
- "at": 1797977318,
+ "at": 1797977331,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-prov-lugn/satt-ihop.sh",
@@ -36,14 +36,6 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1797977010,
-   "start": 1797977010,
-   "slut": 1797977028,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
    "koad": 1797977018,
    "start": 1797977108,
    "slut": 1797977142,
@@ -53,7 +45,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797977018,
-   "start": 1797977304
+   "start": 1797977304,
+   "slut": 1797977330,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
