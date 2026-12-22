@@ -1,5 +1,5 @@
 {
- "at": 1797955338,
+ "at": 1797955494,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -120,6 +120,11 @@
    "start": 1797955167,
    "slut": 1797955179,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/105-blunda-blunda/scener/natten",
+   "vad": "förhandsvisning",
+   "koad": 1797955493
   }
  ]
 }
