@@ -40,10 +40,10 @@ export const ROST = [
   ['31-varsagod', 1.26, 'Varsågod, kaninen!'],
   ['32-knapra', 3.36, 'Knapra, knapra! Den åt kaninen upp.'],
   ['33-pa-golvet', 2.44, 'Oj! Nu ritar kritan på golvet!'],
-  ['34-en-filt', 1.05, 'En filt!'],
-  ['35-farg-filten', 1.61, 'Vilken färg blir filten?'],
-  ['36-bla', 0.74, 'Blå!'],
-  ['37-upp-pa-filten', 3.16, 'En blå filt. Kaninen hoppar upp på filten.'],
+  ['34-sma-bar', 1.55, 'Tre små bär!'],
+  ['35-farg-baren', 1.76, 'Vilken färg blir bären?'],
+  ['36-bla-blabar', 1.61, 'Blå! Blåbär!'],
+  ['37-smakar-ett', 2.55, 'Kaninen smakar ett. Mums!'],
   ['38-strut-och-kula', 3.94, 'Kritan ritar en strut … och en kula … och en kula till!'],
   ['39-en-glass', 0.96, 'En glass!'],
   ['40-farg-glassen', 1.59, 'Vilken färg blir glassen?'],
@@ -93,7 +93,7 @@ const RIT = (n, o, d) => ['krita-ritar/krita-ritar-' + n, o, 1.0, d];
 // Färgerna i ordning (klickarna överst på väggen, i den ordning de fylls)
 export const FARGER = [
   { id: 'rod', sak: 'applet', hex: '#D9412B' }, { id: 'gul', sak: 'banan', hex: '#F2C230' }, { id: 'gron', sak: 'groda', hex: '#5E9E3A' },
-  { id: 'orange', sak: 'morot', hex: '#EE8A2B' }, { id: 'bla', sak: 'filt', hex: '#3C86D0' }, { id: 'rosa', sak: 'glass', hex: '#EE7FA6' },
+  { id: 'orange', sak: 'morot', hex: '#EE8A2B' }, { id: 'bla', sak: 'bar', hex: '#3C86D0' }, { id: 'rosa', sak: 'glass', hex: '#EE7FA6' },
   { id: 'lila', sak: 'druvor', hex: '#8A55B5' }, { id: 'brun', sak: 'nalle', hex: '#9A6237' }, { id: 'vit', sak: 'agg', hex: '#FFFFFF' },
 ];
 const FEL = { banan: '#3C86D0', nalle: '#5E9E3A' };   // kritan skojar: blå banan, grön nalle
@@ -123,12 +123,12 @@ const tillKorg = (s, n = 11, d = 0.75) => rad(s + '-korg', 'tillkorg', Math.max(
   ljud: [['swoosh/swoosh-2', 0.35, 0.45], ['landa-mjuk/landa-mjuk-2', 0.35 + d, 0.5], NY('fniss-' + (1 + RADER.length % 4), 0.55 + d)] });
 
 // --- 1 Äpplet: leken en gång, rakt -------------------------------------------------------------------------------------------
-ritar('applet', 4.6, { malin: [[76, 1.8]] });
+ritar('applet', 6.6, { malin: [[76, 1.8]] });
 vad('applet'); namn('applet', 7, 'fortjust-1'); fraga('applet', 8); fyll('applet', [9, 10]); tillKorg('applet');
 
 // --- 2 Bananen: fel färg! ----------------------------------------------------------------------------------------------------
 rad('banan-in', 'in', 0.4 + L(12) + GLES, { sak: 'banan', malin: [[12, 0.4]] });
-ritar('banan', 4.4); vad('banan'); namn('banan', 13, 'fortjust-2'); fraga('banan', 14);
+ritar('banan', 6.2); vad('banan'); namn('banan', 13, 'fortjust-2'); fraga('banan', 14);
 rad('banan-fel', 'fel', 1.0 + L(15) + 0.3, { sak: 'banan', malin: [[15, 1.0]], ev: [['fyll', 'banan', 0.1, FEL.banan]], ljud: [['pling/pling-2', 0.1, 0.9]] });
 rad('banan-nej', 'nej', 0.9 + L(16) + 0.5, { sak: 'banan', malin: [[16, 0.9]], ljud: [NY('trumpen-2', 0.3)] });
 fraga('banan', 17, '-ska');
@@ -137,7 +137,7 @@ fyll('banan', [18, 19]); tillKorg('banan');
 // --- 3 Grodan: kaninen gissar fel (en boll?) ---------------------------------------------------------------------------------
 ritar('groda', 3.6, { till: 0, malin: [[20, 0.3]] });
 rad('groda-boll', 'boll', 1.2 + L(21) + 2.2, { sak: 'groda', malin: [[21, 1.2]], ljud: [NY('fragande-1', 0.2)] });
-ritar('groda', 4.6, { vy: 'ritar-nara', t0: 0.2, malin: [[22, 1.0]] });
+ritar('groda', 7.2, { vy: 'ritar-nara', t0: 0.2, malin: [[22, 1.0]] });
 namn('groda', 23, 'fortjust-2'); fraga('groda', 24, '-farg2');
 fyll('groda', [25], { efter: 0.4 });
 rad('groda-hopp', 'groda-hopp', 1.8 + L(26) + 1.0, { sak: 'groda', malin: [[26, 1.8]], ev: [['flytt', 'groda', 0.3, 1.3, 'kant', 120]],
@@ -145,41 +145,48 @@ rad('groda-hopp', 'groda-hopp', 1.8 + L(26) + 1.0, { sak: 'groda', malin: [[26, 
 
 // --- 4 Moroten: kaninen vet redan ---------------------------------------------------------------------------------------------
 ritar('morot', 2.4 + L(27) + 2.0, { vy: 'vet-redan', till: 2, t1: 1.9, malin: [[27, 2.4]], ljud: [NY('sniff-1', 1.7, 0.7), NY('jippi-1', 2.2, 0.6)] });
-ritar('morot', 3.0, { t0: 0.2 });
+ritar('morot', 5.4, { t0: 0.2 });
 namn('morot', 28, 'fortjust-1'); fraga('morot', 29, '-farg2'); fyll('morot', [30], { efter: 0.4 });
-rad('morot-ge', 'ge', 0.4 + L(31) + 1.2 + L(32) + 0.8, { sak: 'morot', malin: [[31, 0.4], [32, 0.4 + L(31) + 1.2]], ev: [['flytt', 'morot', 0.2, 0.8, 'hand', 120]],
-  ljud: [['kanin-tack/kanin-tack-1', 0.5 + L(31)], ['knaper-morot/knaper-morot-1', 0.4 + L(31) + 1.2], ['knaper-morot/knaper-morot-1', 0.4 + L(31) + 2.4]] });
+rad('morot-ge', 'ge', 0.4 + L(31) + 1.2, { sak: 'morot', malin: [[31, 0.4]], ev: [['flytt', 'morot', 0.2, 0.8, 'hand', 120]], ljud: [['kanin-tack/kanin-tack-1', 0.5 + L(31)]] });
+// feedback 2:35 "improve eating animation" (2026-12-22): ätandet i en egen närbild. Kaninen håller moroten i tassen framför magen, fyra tuggor
+// (BETT), tuggar emellan och blir jätteglad när den är slut. Första knaprandet före Malin.
+export const BETT = [0.6, 1.7, 2.8, 3.9];
+rad('morot-ata', 'ata', 6.6, { sak: 'morot', malin: [[32, 1.1]], ev: [['bett', 'morot', ...BETT]],
+  ljud: [...BETT.map((t, i) => ['knaper-morot/knaper-morot-' + (1 + i % 3), t]), NY('mmm-2', 5.0, 0.7)] });
 
-// --- 5 Filten: stor, blå, ner på golvet ---------------------------------------------------------------------------------------
-rad('filt-in', 'in', 0.4 + L(12) + GLES, { sak: 'filt', malin: [[12, 0.4]] });
-ritar('filt', 4.6, { malin: [[78, 1.6]] });
-vad('filt'); namn('filt', 34, 'fortjust-2'); fraga('filt', 35); fyll('filt', [36], { efter: 0.4 });
-rad('filt-ner', 'filt-ner', 1.0 + L(37) + 1.2, { sak: 'filt', malin: [[37, 1.0]], ev: [['flytt', 'filt', 0.2, 1.2, 'golv', 120]],
-  ljud: [['swoosh/swoosh-3', 0.2, 0.5], ['prassel-tyg/prassel-tyg-1', 1.2, 0.6], ['hopp-mjuk/hopp-mjuk-2', 2.4, 0.5], ['landa-mjuk/landa-mjuk-1', 2.85, 0.5], NY('jippi-2', 3.2, 0.6)] });
+// --- 5 Blåbären: tre små bär, kaninen smakar ett (Sanna 2026-12-22: "remove the blanket", "blueberries"). Namnet sägs först med färgen --
+rad('bar-in', 'in', 0.4 + L(12) + GLES, { sak: 'bar', malin: [[12, 0.4]] });
+ritar('bar', 7.4, { malin: [[78, 1.6]] });
+vad('bar'); namn('bar', 34, 'fortjust-2'); fraga('bar', 35); fyll('bar', [36], { efter: 0.4 });
+// SMAK: bäret flyger [från, till] in i munnen (s in i raden), sedan är två kvar på papperet
+export const SMAK = [0.3, 1.1];
+rad('bar-smaka', 'smaka', 1.5 + L(37) + 1.0, { sak: 'bar', malin: [[37, 1.5]], ev: [['smaka', 'bar', ...SMAK]],
+  ljud: [['swoosh/swoosh-2', 0.3, 0.4], ['nom/nom-1', SMAK[1]], NY('mmm-2', 1.6 + L(37), 0.7)] });
+tillKorg('bar');
 
 // --- 6 Glassen: strut, kula, kula till ---------------------------------------------------------------------------------------
-rad('glass-rit', 'ritar-nara', 0.3 + L(38) + 2.0, { sak: 'glass', malin: [[38, 0.3]],
-  ev: [['rit', 'glass', 0.5, 1.6, 4], ['rit', 'glass', 2.0, 2.9, 5], ['rit', 'glass', 3.2, 4.2, -1]], ljud: [RIT(4, 0.4, 3.8)] });
+rad('glass-rit', 'ritar-nara', 0.3 + L(38) + 3.0, { sak: 'glass', malin: [[38, 0.3]],
+  ev: [['rit', 'glass', 0.4, 2.0, 2], ['rit', 'glass', 2.1, 3.1, 3], ['rit', 'glass', 3.3, 4.2, 4], ['rit', 'glass', 4.4, 6.6, -1]], ljud: [RIT(4, 0.3, 6.4)] });
 namn('glass', 39, 'fortjust-2'); fraga('glass', 40, '-farg2'); fyll('glass', [41], { efter: 0.4 });
 rad('glass-mmm', 'mmm', 0.3 + L(42) + 0.7, { sak: 'glass', malin: [[42, 0.3]], ljud: [['slick/slick-1', 0.4 + L(42)], NY('mmm-2', 0.9 + L(42), 0.7)] });
 tillKorg('glass');
 
 // --- 7 Druvorna: en ring, två, tre -------------------------------------------------------------------------------------------
-rad('druvor-rit', 'ritar-nara', 0.4 + L(43) + 3.6, { sak: 'druvor', malin: [[43, 0.4]],
-  ev: [['rit', 'druvor', 0.4, 1.0, 0], ['rit', 'druvor', 1.15, 1.75, 1], ['rit', 'druvor', 1.9, 2.5, 2], ['rit', 'druvor', 3.0, 6.0, -1]], ljud: [RIT(6, 0.3, 5.8)] });
+rad('druvor-rit', 'ritar-nara', 0.4 + L(43) + 6.4, { sak: 'druvor', malin: [[43, 0.4]],
+  ev: [['rit', 'druvor', 0.4, 1.0, 0], ['rit', 'druvor', 1.15, 1.75, 1], ['rit', 'druvor', 1.9, 2.5, 2], ['rit', 'druvor', 3.0, 8.8, -1]], ljud: [RIT(6, 0.3, 8.6)] });
 vad('druvor'); namn('druvor', 44, 'fortjust-1'); fraga('druvor', 45); fyll('druvor', [46], { efter: 0.4 }); tillKorg('druvor');
 
 // --- 8 Nallen: grön? Nej, brun som kaninen -------------------------------------------------------------------------------------
-ritar('nalle', 5.0, { malin: [[78, 1.8]] });
+ritar('nalle', 9.0, { malin: [[78, 1.8]] });
 vad('nalle'); namn('nalle', 47, 'fortjust-2'); fraga('nalle', 48);
 rad('nalle-fel', 'fel', 1.0 + L(49) + 0.3, { sak: 'nalle', malin: [[49, 1.0]], ev: [['fyll', 'nalle', 0.1, FEL.nalle]], ljud: [['pling/pling-2', 0.1, 0.9]] });
 rad('nalle-pekar', 'pekar', 0.6 + L(50) + 3.0, { sak: 'nalle', malin: [[50, 0.6]], ljud: [NY('trumpen-3', 0.2)] });
 fyll('nalle', [51]);
-rad('nalle-kram', 'kram', 0.8 + L(52) + 2.0, { sak: 'nalle', malin: [[52, 0.8]], ev: [['flytt', 'nalle', 0.2, 0.7, 'famn', 110], ['flytt', 'nalle', 0.8 + L(52) + 0.8, 0.8, 'filt', 90]],
+rad('nalle-kram', 'kram', 0.8 + L(52) + 2.0, { sak: 'nalle', malin: [[52, 0.8]], ev: [['flytt', 'nalle', 0.2, 0.7, 'famn', 110], ['flytt', 'nalle', 0.8 + L(52) + 0.8, 0.8, 'golv', 90]],
   ljud: [['kanin-gullig/kanin-gullig-4', 0.9 + L(52)], ['landa-mjuk/landa-mjuk-4', 0.8 + L(52) + 1.6, 0.5]] });
 
 // --- 9 Ägget: försiktigt, försiktigt --------------------------------------------------------------------------------------------
-ritar('agg', 4.2, { malin: [[80, 1.6]] });
+ritar('agg', 5.2, { malin: [[80, 1.6]] });
 vad('agg'); namn('agg', 53, 'fortjust-1'); fraga('agg', 54); fyll('agg', [55], { efter: 0.4 });
 tillKorg('agg', 56, 2.0);
 

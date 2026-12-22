@@ -31,10 +31,10 @@
 31-varsagod  [warm] Varsågod, kaninen!
 32-knapra  [laughs] Knapra, knapra! Den åt kaninen upp.
 33-pa-golvet  [surprised] Oj! Nu ritar kritan på golvet!
-34-en-filt  [happy] En filt!
-35-farg-filten  [curious] Vilken färg blir filten?
-36-bla  [happy] Blå!
-37-upp-pa-filten  [warm] En blå filt. Kaninen hoppar upp på filten.
+34-sma-bar  [happy] Tre små bär!
+35-farg-baren  [curious] Vilken färg blir bären?
+36-bla-blabar  [happy] Blå! Blåbär!
+37-smakar-ett  [warm] Kaninen smakar ett. Mums!
 38-strut-och-kula  [curious] Kritan ritar en strut … och en kula … och en kula till!
 39-en-glass  [happy] En glass!
 40-farg-glassen  [curious] Vilken färg blir glassen?

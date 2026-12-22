@@ -222,12 +222,12 @@ fn mjuk_d(e: &Bana) -> String {
     if slut { d + "Z" } else { d }
 }
 
-/// Ett mätt streck (_mat): den mjuka banan, längden, start och slut
-pub struct Drag { pub d: String, pub l: f64, pub a: P, pub b: P, bana: Bana }
+/// Ett mätt streck (_mat): den mjuka banan, längden, start och slut. bred: strecket × linjens bredd (standard 1; 092:s detaljer är tunnare)
+pub struct Drag { pub d: String, pub l: f64, pub a: P, pub b: P, pub bred: f64, bana: Bana }
 /// _mat: dragen mjukade och mätta, och rutan runt alla
 pub fn mat(drag: &[String]) -> (Vec<Drag>, [f64; 4]) {
     let m: Vec<Drag> = drag.iter().map(|d0| { let d = mjuk_d(&Bana::ny(d0)); let bana = Bana::ny(&d);
-        Drag { a: bana.punkt(0.), b: bana.punkt(bana.l), l: bana.l, d, bana } }).collect();
+        Drag { a: bana.punkt(0.), b: bana.punkt(bana.l), l: bana.l, bred: 1., d, bana } }).collect();
     let mut r = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
     for x in &m { let b = x.bana.ruta(); r = [r[0].min(b[0]), r[1].min(b[1]), r[2].max(b[2]), r[3].max(b[3])]; }
     (m, r)
@@ -415,7 +415,7 @@ fn bana_under<'a>(namn: &str, mm: &[Drag], ruta: [f64; 4], farg: &str, k: f64, t
                         let off: f64 = fx(1. - u, 4).parse().unwrap();
                         if let Some(un) = under { upaths.push(fframes::svgr!(<path d={mm[i].d.clone()} fill="none" stroke={un.farg.clone()} stroke-width={f1(w * un.k)} stroke-linecap="round" stroke-linejoin="round"
                             stroke-dasharray={format!("{l} {l}")} stroke-dashoffset={off * l} />)); }
-                        paths.push(fframes::svgr!(<path d={mm[i].d.clone()} fill="none" stroke={farg.to_string()} stroke-width={fx(w, 2)} stroke-linecap="round" stroke-linejoin="round"
+                        paths.push(fframes::svgr!(<path d={mm[i].d.clone()} fill="none" stroke={farg.to_string()} stroke-width={fx(w * mm[i].bred, 2)} stroke-linecap="round" stroke-linejoin="round"
                             stroke-dasharray={format!("{l} {l}")} stroke-dashoffset={off * l} />));
                     }
                     if k >= a && k < b { spets = mm[i].bana.punkt(mm[i].l * u); }

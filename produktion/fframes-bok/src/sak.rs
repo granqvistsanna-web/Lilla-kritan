@@ -26,6 +26,8 @@ pub enum Innehall {
     /// konturen fylls inifrån (kritan-ritar fyllning): bilden visas i en cirkel som växer från bildens mitt (k 0–1),
     /// konturlinjen ovanpå tonas bort (linje_opacitet)
     Fyll { fil: String, w: f64, h: f64, d: String, k: f64 },
+    /// bilden klippt av banan d (det som är kvar av maten), bettkanten ovanpå i färgen farg (092: moroten)
+    Biten { fil: String, w: f64, h: f64, d: String, bett: String, farg: &'static str },
 }
 
 pub struct Sak {
@@ -71,6 +73,12 @@ impl Sak {
                 let streck = format!("{:.1} {:.1}", langd * k, langd);
                 fframes::svgr!(<g transform={tr}><path d={d.clone()} fill="none" stroke="#3a3330" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray={streck} /></g>)
             }
+            Innehall::Biten { fil, w, h, d, bett, farg } => match ctx.get_image(fil) {
+                Some(im) => fframes::svgr!(<g transform={tr}><clipPath id="sakbiten"><path d={d.clone()} /></clipPath>
+                    <g clip-path="url(#sakbiten)"><image href={im.href()} width={*w} height={*h} /></g>
+                    <path d={bett.clone()} fill="none" stroke={*farg} stroke-width="16" stroke-linecap="round" stroke-linejoin="round" /></g>),
+                None => Svgr::empty(),
+            },
             Innehall::Fyll { fil, w, h, d, k } => match ctx.get_image(fil) {
                 Some(im) => {
                     let r = crate::rigg::mjuk(*k) * 0.5 * w.hypot(*h) + 0.5;

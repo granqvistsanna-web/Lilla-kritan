@@ -10,6 +10,7 @@ const KONTUR = Object.fromEntries(Object.entries({
   morot: 'morot/cut/morot-kontur.json', glass: 'glass-rosa/cut/glass-rosa-kontur.json', druvor: 'druvor/cut/druvor-tunn-kontur.json',
   nalle: 'nalle/cut/nalle-v2-ljus-tunn-kontur.json', agg: 'agg-abc/cut/agg-abc-kontur.json',
 }).map(([n, f]) => { const j = JSON.parse(readFileSync(R + f)), [x, y, w, h] = j.bbox; return [n, { d: j.d, bbox: [x, y, x + w, y + h] }]; }));
+KONTUR.bar = { bbox: [14, 14, 835, 746] };   // blabar-klunga (ingen kontur.json: teckningen är ritad i teckningar.py)
 const rader = RADER.filter(r => r.id !== '00').map(({ id, vy, d, sak, malin = [], ljud = [], ev = [] }) => ({ id, vy, d, sak: sak ?? null, malin, ljud, ev }));
 writeFileSync(join(HAR, 'data/rader.json'), JSON.stringify({ RADER: rader, ROST: ROST.map(([f, l]) => [f, l]), ROSTMAPP, FARGER, KONTUR }));
 console.log(`data/rader.json: ${rader.length} rader`);

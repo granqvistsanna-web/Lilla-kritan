@@ -6,18 +6,19 @@
 
 - **Berättelsen:** kaninen ska ha picknick men korgen är tom. Kritan ritar det som ska i korgen.
 - **Övergången:** den färdiga teckningen lossnar som ett klistermärke och flyger i en båge ner i korgen (korg i kod). Inget blad rivs.
-- **Fem sorters block:** vanlig (äpplet), fel färg (blå banan, grön nalle), kaninen gissar fel (en boll? → grodan, delarna avslöjar), kaninen vet redan (morotsblasten, moroten äts upp), stort (filten), bit för bit (glassen, druvorna).
-- **Picknicken** ersätter *Minns du?*: papperet rullas upp, kaninen plockar upp sakerna (*Något rött!*), sist en regnbåge över hela väggen och kritan står med på filten.
+- **Fem sorters block:** vanlig (äpplet), fel färg (blå banan, grön nalle), kaninen gissar fel (en boll? → grodan, delarna avslöjar), kaninen vet redan (morotsblasten, moroten äts upp), smaka (tre blåbär, kaninen äter ett), bit för bit (glassen, druvorna).
+- **Picknicken** ersätter *Minns du?*: papperet rullas upp, kaninen plockar upp sakerna (*Något rött!*), sist en regnbåge över hela väggen och kritan står med på golvet.
 - **Bilden:** kaninen 1,25 × v1 (DS 0,9) och synlig medan kritan ritar, teckningar med 2–6 detaljstreck, färgsken på väggen när färgen kommer, solfläck på golvet.
-- **Avsteg:** kritan ritar filten på papperet och lägger den sedan på golvet (kritan ritar aldrig på en liggande yta, `kritan-ritar`), så replik 33 *"Oj! Nu ritar kritan på golvet!"* används inte; i stället 12 *"Kritan ritar igen."*.
+- **Ingen filt (Sanna 2026-12-22, *"remove the blanket"*, *"blueberries"*):** det blå är tre blåbär. *"Tre små bär!"*, *"Vilken färg blir bären?"*, *"Blå! Blåbär!"*; ordet blåbär sägs först med färgen, annars avslöjar det svaret. Sedan flyger ett bär in i kaninens mun: *"Kaninen smakar ett. Mums!"*. Repliker ur `malin-v2-blabar-2.mp3`, bilden delad med `fframes/dela-bar.py`.
+- **Feedback 2026-12-22:** alla teckningar omritade med skuggstreck och detaljer (`fframes/teckningar.py`), moroten äts bett för bett vid munnen, inget sticker ut under korgen, ägget har samma papper och vägg som de andra, musiken 6 dB lägre.
 - **Rösten:** `assets/ljud/roster/kritan-overraskar-med-farger-v2/`, v4-tagning `produktion/ljud-original/roster/092/malin-v2-tagning-1.mp3`, rad 10, 23, 32, 50 och 75 ur `malin-v2-fix-1.mp3` (whisper hörde "äckle", "gyråvuda" i tagning 1). Alla ljud fanns redan (`korg`, `swoosh`, `landa-mjuk`, `prassel-tyg`, `kanin-ny-trumpen/-sniff/-fragande`).
-- **Tider:** `storyboard/rader.mjs` (v2, 79 rader, 6:05 scen). Animatiken i `storyboard/` är v1:s och inte omgjord.
+- **Tider:** `storyboard/rader.mjs` (v2, 80 rader, 6:23 scen). Animatiken i `storyboard/` är v1:s och inte omgjord.
 
 | Grind v2 | Datum | Sanna |
 |---|---|---|
 | Förslag och manus | 2026-12-18 | ✅ *"Ja, kör v2"* |
 | Rösten | 2026-12-18 | ⏳ |
-| Förhandsvisning | 2026-12-18 | ⏳ |
+| Förhandsvisning | 2026-12-18, ny 2026-12-22 | ⏳ |
 
 ---
 
