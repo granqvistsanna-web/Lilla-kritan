@@ -1,14 +1,6 @@
 {
- "at": 1797953235,
+ "at": 1797953253,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/plattor/lager/ny/vagen-in-1.mp4",
-   "vad": "render",
-   "koad": 1797952719,
-   "start": 1797952720,
-   "slut": 1797952729,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/plattor/lager/ny/vagen-in-",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
    "koad": 1797953233,
-   "start": 1797953234
+   "start": 1797953234,
+   "slut": 1797953252,
+   "kod": 0
   }
  ]
 }
