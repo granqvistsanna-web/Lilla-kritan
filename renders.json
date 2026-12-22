@@ -1,5 +1,5 @@
 {
- "at": 1797959310,
+ "at": 1797959313,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/harborste",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797959308
+   "koad": 1797959308,
+   "start": 1797959308
   }
  ]
 }
