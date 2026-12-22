@@ -33,6 +33,7 @@ Idé: Sanna 2026-12-20 (*"plan video lilla kritan recept for focus on bigger voc
 | **Kärna** | Djuren leker på lekplatsen och gör en sak i taget. Malin frågar vad de gör, barnet gissar, och sedan kommer ordet, meningen och ett nytt ord som bygger ut |
 | **Musik** | ingen ny. Bokens E i intro och slut (`kritans-bok.m4a`), radions låt `stada-radion.m4a` under dansen |
 | **Längd** | 3:05 i animatik 3 |
+| **Miniatyr** | [`thumbnail/flow/miniatyr-bok.png`](thumbnail/flow/miniatyr-bok.png): Flow-hjälten (kaninen hoppar, kycklingen åker rutschkana, lammet vinkar), "Lär dig nya ord", vald av Sanna 2026-12-22 |
 
 ## Så skiljer den sig
 
