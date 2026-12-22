@@ -1,5 +1,5 @@
 {
- "at": 1797980176,
+ "at": 1797980178,
  "jobb": [
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c2.mp4",
@@ -65,7 +65,8 @@
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
    "vad": "render",
-   "koad": 1797978962
+   "koad": 1797978962,
+   "start": 1797980177
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
