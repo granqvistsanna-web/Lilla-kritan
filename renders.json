@@ -1,14 +1,6 @@
 {
- "at": 1797968077,
+ "at": 1797968081,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797966644,
-   "start": 1797966644,
-   "slut": 1797966871,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-outro",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "a.sh",
    "vad": "render",
    "koad": 1797968075,
-   "start": 1797968075
+   "start": 1797968075,
+   "slut": 1797968081,
+   "kod": 1
   }
  ]
 }
