@@ -19086,5 +19086,16 @@
   "file": "avsnitt/104-bussen-till-savannen/film/avsnitt-104.mp4",
   "status": "granska",
   "name": "104 Bussen till savannen: hela avsnittet"
+ },
+ "104-miniatyr": {
+  "stills": [
+   {
+    "label": "miniatyr-strimma",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-miniatyr-1222-1317-1.png"
+   }
+  ],
+  "rendered": "2026-12-22 13:17 (första förslaget)",
+  "status": "granska",
+  "name": "104 Bussen till savannen: miniatyren"
  }
 }
