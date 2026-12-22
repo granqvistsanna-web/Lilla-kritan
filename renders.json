@@ -1,14 +1,6 @@
 {
- "at": 1797972667,
+ "at": 1797972671,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797971389,
-   "start": 1797971389,
-   "slut": 1797971607,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/stopp/../nalle-flow/plattor/salen-utan-nalle.mp4",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/sang-intro-v2/fframes/film/intro-rod.mp4",
    "vad": "render",
    "koad": 1797972618,
-   "start": 1797972648
+   "start": 1797972648,
+   "slut": 1797972670,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/intro-turkos-en.mp4",
