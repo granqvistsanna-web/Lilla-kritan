@@ -26151,9 +26151,10 @@
   "sec": 82,
   "tags": [],
   "note": "polish trasition faster",
-  "fixed": false,
+  "fixed": true,
   "at": 1797924940229,
-  "render": "2026-12-22 08:28 (förhandsvisning 3: nya sången, ny lada, kritan ritar sängen)"
+  "render": "2026-12-22 08:28 (förhandsvisning 3: nya sången, ny lada, kritan ritar sängen)",
+  "fixedAt": 1797925420684
  },
  "5rt3f05hi1mxye3p1a": {
   "ep": "105",
@@ -26161,8 +26162,9 @@
   "sec": 165,
   "tags": [],
   "note": "bed had jagged cut",
-  "fixed": false,
+  "fixed": true,
   "at": 1797924964222,
-  "render": "2026-12-22 08:28 (förhandsvisning 3: nya sången, ny lada, kritan ritar sängen)"
+  "render": "2026-12-22 08:28 (förhandsvisning 3: nya sången, ny lada, kritan ritar sängen)",
+  "fixedAt": 1797925420684
  }
 }
