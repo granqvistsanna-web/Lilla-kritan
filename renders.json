@@ -1,5 +1,5 @@
 {
- "at": 1797976279,
+ "at": 1797976281,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/satt-ihop.sh",
@@ -136,6 +136,12 @@
    "vad": "render",
    "koad": 1797976259,
    "start": 1797976260
+  },
+  {
+   "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
+   "vad": "render",
+   "koad": 1797976278,
+   "start": 1797976279
   }
  ]
 }
