@@ -19070,5 +19070,13 @@
   "file": "produktion/youtube/mix/godnatt-mix/godnatt-mix.mp4",
   "status": "granska",
   "name": "God natt-mixen (utkast 3)"
+ },
+ "104-stopp-1-4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-stopp-1-4-1222-0826.mp4",
+  "duration": 146.6,
+  "rendered": "2026-12-22 08:26 (nytt: stopp 4, elefanten, från 1:53)",
+  "file": "produktion/kritans-resa/stopp/film/vagen-in-och-stopp-1-4.mp4",
+  "status": "granska",
+  "name": "Bussen till savannen, vägen in och stopp 1–4"
  }
 }
