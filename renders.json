@@ -1,5 +1,5 @@
 {
- "at": 1797983873,
+ "at": 1797983889,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -77,14 +77,6 @@
    "kod": 0
   },
   {
-   "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument-en.mp4",
-   "vad": "render",
-   "koad": 1797981315,
-   "start": 1797982323,
-   "slut": 1797982858,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/alfabet/abc-r-recept-3",
    "vad": "kort bit",
    "koad": 1797982217,
@@ -136,7 +128,9 @@
    "text": "rendera-rutor.sh",
    "vad": "render",
    "koad": 1797983615,
-   "start": 1797983872
+   "start": 1797983872,
+   "slut": 1797983889,
+   "kod": 1
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
