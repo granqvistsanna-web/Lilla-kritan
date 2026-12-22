@@ -1,5 +1,5 @@
 {
- "at": 1797977588,
+ "at": 1797977609,
  "jobb": [
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c.mp4",
@@ -31,14 +31,6 @@
    "koad": 1797977036,
    "start": 1797977263,
    "slut": 1797977304,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797977208,
-   "start": 1797977208,
-   "slut": 1797977228,
    "kod": 0
   },
   {
@@ -115,7 +107,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797977436,
-   "start": 1797977588
+   "start": 1797977588,
+   "slut": 1797977609,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
