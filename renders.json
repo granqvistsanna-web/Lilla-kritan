@@ -1,5 +1,5 @@
 {
- "at": 1797980776,
+ "at": 1797980923,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
@@ -13,14 +13,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797978877
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797978937,
-   "start": 1797978937,
-   "slut": 1797978958,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -99,7 +91,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1797979193
+   "koad": 1797979193,
+   "start": 1797980922
   },
   {
    "text": "okänt jobb",
@@ -201,7 +194,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1797980774,
-   "start": 1797980774
+   "start": 1797980774,
+   "slut": 1797980922,
+   "kod": 0
   }
  ]
 }
