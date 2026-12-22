@@ -79,6 +79,11 @@ const STIL2D = new URLSearchParams(location.search).get('stil') !== 'krita';   /
 // (Flow, kritig/bygg.py + kritig/stenar.py). Figurerna behåller sina platta fält (inget korn per sak, avvisat 6/12); de får en mjuk kritig kontur och står
 // på samma fasta kritpapper som allt annat (kritpapperet efter akvarellens papperskorn).
 const KRIT = q.has('kritig') && !q.has('akvarell');
+// &ljus (prov, Sanna 22/12: "explore color tweaks of light … more visually premium"): frisk grön äng (kritig/ang-tex-gron.jpg), morgonsol uppe till vänster på fonden
+// (bakom figurerna), en varm ljuspöl på marken vid stenarna och lite mer mättnad och kontrast i 3D-bilden. &sol= och &pol= ändrar solens och ljuspölens styrka.
+const LJUS = KRIT && q.get('ljus') !== '0';   // standard sedan 22/12 (Sanna: "Gör till standard"); &ljus=0 ger det gamla ljuset (olivgul äng, ingen sol)
+const ljusPol = (farg, a) => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gr.addColorStop(0, `rgba(${farg},${a})`); gr.addColorStop(0.5, `rgba(${farg},${a * 0.45})`); gr.addColorStop(1, `rgba(${farg},0)`); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 const AKV = q.has('akvarell'), BILDER = AKV ? 'akvarell/' : KRIT ? 'kritig/' : 'flow/', STEN_DIR = AKV && LANG ? 'akvarell/' : KRIT && LANG ? 'kritig/' : 'flow/';   // de färgade stenarna i akvarell (akvarell/stenar.py) eller krita (kritig/stenar.py)
 const KONTUR = new THREE.Color(AKV ? '#5a3a2e' : KRIT ? '#8e2f52' : STIL2D ? '#9c2f55' : '#b23a62'), TJOCK = AKV ? 0.009 : KRIT ? 0.011 : STIL2D ? 0.013 : 0.011;
 function konturMaterial(farg = KONTUR) {
@@ -674,6 +679,7 @@ const KORT = [];
 if (FLOW) {
   palm.visible = false; for (const s of STENAR) s.visible = false;
   const M = await (await fetch(BILDER + 'matt.json')).json(), tl = new THREE.TextureLoader();
+  if (LJUS) { M.ang = ['#98b46d', '#90ae67', '#a0b872']; M.ang_tex = 'ang-tex-gron.jpg'; r.domElement.style.filter = 'saturate(1.08) contrast(1.05) brightness(1.02)'; }
   const kort = async (fil, w, h, ankU, ankV, bredM, pos, ordning, hojdM) => {   // ankaret (ank, i bildens andelar 0…1 från vänster/uppifrån) hamnar på pos
     const t = await tl.loadAsync((/^sten/.test(fil) ? STEN_DIR : BILDER) + fil); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy();
     const hM = hojdM ?? bredM * h / w, g = new THREE.PlaneGeometry(bredM, hM); g.translate((0.5 - ankU) * bredM, (ankV - 0.5) * hM, 0);
@@ -726,6 +732,10 @@ if (FLOW) {
   // alla stenar bredare (Sanna 22/12: "make all stones wider so the dinos fit well on them"; sten 3 redan i klipp 16): bredden i m och hur mycket mitten flyttas. Sten 1 och 2 växer mest åt vänster
   // (bakfoten hängde utanför), sten 3 åt höger, så att de inte går in i varandra. Höjden som förut. Provbilderna utan &lang behåller de gamla måtten
   for (const [i, S] of (STEN_DIR === BILDER ? M : await (await fetch(STEN_DIR + 'matt.json')).json()).stenar.entries()) await kort(STEN_FIL(i), S.w, S.h, 0.5, 1, LANG ? STEN_BRED[i] : KORT_BRED, new THREE.Vector3(0, 0, Z[i] + FOTZ), 2 + i, STEG_H * (i + 1));
+  // fyra stenar till (Sanna 22/12: "maybe kritan draw a bunch of stones which then jump around on", "more diffrent height", "all should be wide enough to stand on", "a bit more apart", "change colors slightly",
+  // "making stones in google flow"): kritig/sten-fler-N.png (fler-stenar.py), ordning 1,7 så att de inte hamnar i KORT. Först de tre som ritas i ett svep, från trappan och utåt, sist den höga närmast trappan
+  window.FLER = []; if (KRIT && LANG) { const J = await (await fetch('kritig/sten-fler.json')).json();
+    for (const [z, h, j] of [[-6.22, 0.3, 2], [-8.07, 0.55, 1], [-9.92, 0.2, 0], [-4.42, 0.75, 3]]) { const m = await kort(J[j].fil, J[j].w, J[j].h, 0.5, 1, 1.45, new THREE.Vector3(0, 0, z), 1.7, h); m.visible = false; FLER.push({ m, z, h, S: { ...J[j], href: 'kritig/' + J[j].fil } }); } }
   // Rosie ritas efter korten (genomskinlig med full täckning, högre ordning), skuggytan före, fotskuggan efter stenarna
   kropp.material.transparent = true; kropp.renderOrder = 11; kropp.children.forEach(c => { c.material.transparent = true; c.renderOrder = 10; });
   skuggaF.renderOrder = 6;
@@ -734,6 +744,7 @@ if (FLOW) {
     gr.addColorStop(0, KRIT ? 'rgba(58,54,24,0.45)' : 'rgba(25,80,60,0.3)'); gr.addColorStop(1, KRIT ? 'rgba(58,54,24,0)' : 'rgba(25,80,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); if (AKV) akvPolRita(g, 128, AKV_SKUGGA * 1.1); return new THREE.CanvasTexture(c); })();
   window.KORT_SKUGGOR = [0, 1, 2, 3].map(i => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: pol, transparent: true, depthTest: false, depthWrite: false }));
     m.rotation.x = -Math.PI / 2; m.position.y = 0.002; m.renderOrder = 0.5; scen.add(m); return m; });
+  for (const F of FLER) { F.sk = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), KORT_SKUGGOR[0].material.clone()); F.sk.rotation.x = -Math.PI / 2; F.sk.position.set(0, 0.002, F.z); F.sk.scale.set(1.5, 1.6, 1); F.sk.renderOrder = 0.5; F.sk.visible = false; scen.add(F.sk); }
   // ?bg=… (standard flow/bakgrund.jpg om den finns): Flow-bakgrunden täcker hela bilden, 3D-marken och dimman göms
   const BG = q.get('bg') ?? (M.bakgrund && BILDER + M.bakgrund);
   // Bakgrunden delas vid horisonten (Sanna 20/12: "the bg dont follow so it looks like the assets like stones and dino glide around"):
@@ -743,6 +754,10 @@ if (FLOW) {
     t.repeat.set(1, HOR); t.offset.set(0, 1 - HOR);
     const asp = t.image.width / (t.image.height * HOR), hh = 150 * Math.tan(18 * Math.PI / 180), g = new THREE.PlaneGeometry(hh * asp, hh); g.translate(0, hh / 2, 0);
     window.FOND = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, fog: false, depthWrite: false })); FOND.renderOrder = -1; scen.add(FOND);
+    if (LJUS) { const sol = new THREE.Mesh(new THREE.PlaneGeometry(hh * 1.7, hh * 1.7), new THREE.MeshBasicMaterial({ map: ljusPol('255,226,170', +(q.get('sol') ?? 0.2)), transparent: true, blending: THREE.AdditiveBlending, fog: false, depthTest: false, depthWrite: false }));
+      sol.position.set(-hh * +(q.get('solx') ?? 0.45), hh * 0.8, 0.05); sol.renderOrder = -0.9; FOND.add(sol);
+      const pol = new THREE.Mesh(new THREE.PlaneGeometry(22, 22), new THREE.MeshBasicMaterial({ map: ljusPol('255,246,170', +(q.get('pol') ?? 0.34)), transparent: true, fog: false, depthTest: false, depthWrite: false }));
+      pol.rotation.x = -Math.PI / 2; pol.position.set(0, 0.001, -1.5); pol.renderOrder = 0.4; scen.add(pol); }
     // himlen ovanför bilden, i bildens översta färg, för introt där kameran tittar upp i himlen (Kritans musik: titeln i himlen)
     { const ov = new THREE.Mesh(new THREE.PlaneGeometry(hh * asp * 3, 400), new THREE.MeshBasicMaterial({ color: M.himmel ?? '#F4B9D7', fog: false, depthWrite: false })); ov.position.y = hh + 199.5; ov.renderOrder = -1; FOND.add(ov); }
     // dinor vid horisonten (Sanna 21/12: "add some other dinos in the faraway horisont like a back drop", "bring dinos … closer", "put dinos further back at horisont
@@ -798,6 +813,7 @@ const vandKort = () => { const bak = new THREE.Vector3(); kam.getWorldDirection(
   if (window.KLASE_KORT) { KLASE_KORT.userData.p0 ??= KLASE_KORT.position.clone(); KLASE_KORT.position.copy(KLASE_KORT.userData.p0); if (fot) KLASE_KORT.position.add(fot);
     KLASE_KORT.quaternion.copy(kam.quaternion); if (window.PALM_GUNG || window.KLASE_GUNG) KLASE_KORT.rotateZ((window.PALM_GUNG || 0) + 3 * (window.KLASE_GUNG || 0));   /* stammen står still när hon puttar (Sanna 21/12), bara klasen gungar */ KLASE_KORT.material.map = KLASE_TEX[window.KLASE_AT ? 1 : 0]; KLASE_KORT.material.color.setScalar(1 + 0.05 * (window.KLASE_GLANS || 0)); if (window.KLASE_SVEP) { KLASE_SVEP.value = window.KLASE_SVEP_POS ?? -1; KLASE_SVEP_S.value = 0.75 * (window.KLASE_GLANS || 0); } }   /* glansen: klasen lyser upp mjukt */
   KORT.forEach((k, i) => { k.quaternion.copy(kam.quaternion); if (!i) { k.userData.p0 ??= k.position.clone(); k.position.copy(k.userData.p0); if (gu) { k.rotateZ(gu); if (fot) k.position.add(fot); } } if (i) { k.position.x = bak.x * DJUP * 0.45; k.position.z = Z[i - 1] + STEN_MITT[i - 1] + bak.z * DJUP * 0.45 + (k.userData.fram ?? 0); } });
+  for (const F of window.FLER ?? []) { F.m.quaternion.copy(kam.quaternion); F.m.position.x = bak.x * DJUP * 0.45; F.m.position.z = F.z + bak.z * DJUP * 0.45; }
   if (!window.KORT_SKUGGOR) return;
   const hoger = new THREE.Vector3(1, 0, 0).applyQuaternion(kam.quaternion); hoger.y = 0; hoger.normalize();
   KORT_SKUGGOR.forEach((m, i) => { if (i < 3) { m.position.set(0, 0.002, Z[i] + STEN_MITT[i]); m.scale.set(1.15 * 1.3, STEN_BRED[i] * 1.1, 1); }
@@ -1074,6 +1090,15 @@ const KOM3 = { rop: 26.4 + D4, kan: 27.15 + D4 }, O3 = 8.2 + D4;
 // fors: huk, hopp: lyfter, kant: tassarna på kanten, glid: tappar taget, stot: rumpan i den lilla stenen, nere: där hon blir liggande
 const NY3F = [{ fors: 30.8, hopp: 31.5, kant: 31.9, glid: 32.25, stot: 32.65, nere: 32.65 }, { fors: 36.9, hopp: 37.6, kant: 38.0, glid: 38.5, stot: 38.85, nere: 39.4 }].map(F => Object.fromEntries(Object.entries(F).map(([k, v]) => [k, v + D4])));
 const NY3 = { fors: 29.2 + D4, F: NY3F, nere2: NY3F[1].nere, grat: NY3F[1].nere + 1.2 /* pausen före gråten (Sanna 22/12: "a bit more pause before cry") */, ...Object.fromEntries(Object.entries({ hjalp: 42.0, titt: 44.2 /* klippet till lilla dinon */, upp: 45.7, h1: 47.4, rvand: 48.8, h2: 50.0, glad: 52.3, vand: 53.2, kast: 55.9 /* rosa dinon kastar upp klasen, fångar den och sväljer */, vinka: 60.8, slut: 69.0 }).map(([k, v]) => [k, v + O3])), nick: [43.2 + O3, 43.6 + O3], igen: 34.7 + D4, res: 35.2 + D4 };   // res: reser sig efter första fallet
+// fler stenar (Sanna 22/12): sekunder efter FL.T0, när lilla dinon har rest sig. Kritan ritar tre stenar i ett svep, hon hoppar ut på dem, kritan ritar den höga där hon stod, hon hoppar tillbaka och upp på den.
+// h: [början, längd, från [z, höjd, vridning], till, bågen, ansats]. Allt från h1 flyttas L s
+const FL = { T0: NY3.upp + 1.0, L: 20.8, upp: 17.95, skutt: 18.5,
+  rit: [{ n: [0, 1, 2], T: { in: [0, 0.4], rit: [0.5, 4.7], vanta: [4.9, 5.5], ut: [6.0, 6.8] }, f0: 5.2 }, { n: [3], T: { in: [9.3, 9.7], rit: [9.8, 11.5], vanta: [11.7, 12.2], ut: [12.5, 13.3] }, f0: 11.9 }],
+  h: [[1.0, 1.25, [LZ2, 0, 0], [-4.3, 0, -Math.PI], 0.2], [7.4, 1.15, [-4.3, 0, -Math.PI], [-6.22, 0.3, -Math.PI], 0.4, 1], [8.55, 1.15, [-6.22, 0.3, -Math.PI], [-8.07, 0.55, -Math.PI], 0.4], [9.7, 1.15, [-8.07, 0.55, -Math.PI], [-9.92, 0.2, -Math.PI], 0.4],
+    [11.1, 1.15, [-9.92, 0.2, -Math.PI], [-9.92, 0.2, 0], 0.2], [13.6, 1.15, [-9.92, 0.2, 0], [-8.07, 0.55, 0], 0.4, 1], [14.75, 1.15, [-8.07, 0.55, 0], [-6.22, 0.3, 0], 0.4], [16.7, 1.25, [-6.22, 0.3, 0], [-4.42, 0.75, 0], 0.4, 1]] };
+for (const R of FL.rit) R.n.forEach((n, j) => { const a = R.f0 + 0.3 * j; (FL.sten ??= [])[n] = { fyll: [a, a + 0.5], fall: [a + 0.55, a + 0.9], studs: a + 0.9 }; });
+for (const k of ['h1', 'rvand', 'h2', 'glad', 'vand', 'kast', 'vinka', 'slut']) NY3[k] += FL.L;
+const flerLyft = (n, w) => { const { fall } = FL.sten[n], u = Math.min(1, Math.max(0, (w - fall[0]) / (fall[1] - fall[0]))); return 1.25 * (1 - u * u); };   // ritas 1,25 m upp, faller
 const DELA3 = [19.5, 21.0];   // DELA3: när lilla dinon nappar druvorna ur Rosies klase (akt-sekunder)
 let RAKNA_L = [];   // lilla dinons "En. Två!" på den röda och den gula stenen: klistermärkena
 const BR = { grab: 1.4, drag: 1.5, snap: 4.9, vand: 6.5, sur: 7.4, troll: 11.7, landa: 13.4, ser: 14.6, fniss: 15.1, tillbaka: 16.0, sams: 16.9 };
@@ -1204,6 +1229,11 @@ function lillaPose(t, dir) { window.LILLA_T = t; if (LILLA) { LILLA.grp.rotation
     UTL.darr = G.R(GR.darr, GR.darr + 0.5) * (1 - G.R(GR.andas, GR.andas + 0.2)) + 0.4 * G.R(GR.lugn + 0.2, GR.lugn + 0.5) * (1 - G.R(GR.lugn + 1.2, GR.lugn + 2.0));
     UTL.valla = c < g0 ? G.R(GR.snyft[0], GR.andas + 0.2) : 0; UTL.grat = (c < GR.lugn ? G.R(g0 - 0.05, g0 + 0.15) : 1 - 0.45 * G.R(GR.lugn, GR.lugn + 1.0)) * ut;
     UTL.oppen = 0.9 * (1 - R(s, nr + 0.6, nr + 1.0)) + 0.28 * G.andas + (0.95 + 0.08 * Math.sin(2 * P * 4 * c)) * G.vral + 0.3 * (1 - G.vral) * (UTL.knip && c > g0 ? 1 - G.R(GR.lugn - 0.15, GR.lugn + 0.05) : 0) + 0.22 * G.hick; svans(0.02 + 0.24 * (1 - R(s, nr, nr + 0.8)), 0.5);
+  } else if (s > FL.T0 && s < NY3.h1) {   // fler stenar: följer kritan och stenarna som faller, sedan nästa sten, glad i hoppen, stolt på den höga
+    const w = s - FL.T0, V = (n, y) => new THREE.Vector3(0, y, FLER[n].z), R1 = FL.rit[0].T.rit, rit = (w - R1[0]) / (R1[1] - R1[0]) * 3 - 0.5, i = Math.min(2, Math.max(0, rit)), n0 = Math.min(1, Math.floor(i));
+    const pen = V(n0, FLER[n0].h / 2 + flerLyft(n0, w)).lerp(V(n0 + 1, FLER[n0 + 1].h / 2 + flerLyft(n0 + 1, w)), mjukk(i - n0)), hog = V(3, FLER[3].h / 2 + flerLyft(3, w));
+    lillaSikta(pen, 0.7 * R(w, 1.7, 2.3) * (1 - R(w, 6.4, 7.0))); lillaSikta(hog, 0.6 * R(w, 11.8, 12.4) * (1 - R(w, 13.0, 13.6))); lillaSikta(kamMal, 0.4 * R(w, FL.upp, FL.upp + 0.4) * (1 - R(w, 20.0, 20.5)));
+    const nyf = R(w, 0.2, 0.5) * (1 - R(w, 6.8, 7.2)) + R(w, 11.8, 12.2) * (1 - R(w, 13.0, 13.4)); UTL.leende = 1; UTL.glad = nyf > 0.5 || w > FL.upp && w < FL.upp + 0.4 || w > 20.0 ? 0 : 1; UTL.oppen = 0.3 * R(w, 5.6, 6.0) * (1 - R(w, 6.9, 7.3)) + 0.4 * R(w, 12.4, 12.7) * (1 - R(w, 13.1, 13.4)); svans(0.12, 1.4);
   } else if (s < NY3.h1) {   // tittar upp på Rosie, följer hennes blick till den röda stenen, glad igen, reser sig
     const N = NY3, sten = R(s, N.titt + 0.6, N.titt + 1.0), STEN1 = new THREE.Vector3(0, STEG_H, Z[0]).add(MOT_KAM), torr = R(s, N.titt + 0.1, N.titt + 0.9);
     lillaSikta(lillaOgon().add(new THREE.Vector3(-1.5, -3.6, 5)), 0.9 * (1 - R(s, N.titt - 0.5, N.titt - 0.1))); lillaSikta(tittRosie, 0.5 * R(s, N.titt - 0.5, N.titt) * (1 - sten)); lillaSikta(STEN1, 0.6 * sten);
@@ -1217,23 +1247,28 @@ function lillaPose(t, dir) { window.LILLA_T = t; if (LILLA) { LILLA.grp.rotation
     rullaL(0.25 * v); UTL.glad = s > NY3.vand + 1.2 && c < KA.svalj + 0.35 ? 0 : 1; UTL.leende = 1; svans(0.14, s > NY3.vinka ? 1.6 : 1.0);
   }
   if (s > NAR3 && SATS_L > 0) { vridL('neck1', 0.3 * SATS_L, 0, 0); ['tail_01', 'tail2', 'tail3'].forEach(n => vridL(n, 0.14 * SATS_L, 0, 0)); }   // i satsen sänks huvudet och svansen lyfts
-  BLINK_L = [3.2, 11.0, 16.0, 20.5, SL3 - 0.75, 30.5 + D4, 36.4 + D4, NY3.grat + 0.7, NY3.grat + GR.ner, NY3.grat + GR.lugn + 1.0, NY3.titt + 0.55, NY3.vand + 2.2].some(b => s > b && s < b + 0.13) ? 1 : 0;
+  BLINK_L = [3.2, 11.0, 16.0, 20.5, SL3 - 0.75, 30.5 + D4, 36.4 + D4, NY3.grat + 0.7, NY3.grat + GR.ner, NY3.grat + GR.lugn + 1.0, NY3.titt + 0.55, FL.T0 + 3.4, FL.T0 + 6.2, FL.T0 + 12.9, NY3.vand + 2.2].some(b => s > b && s < b + 0.13) ? 1 : 0;
   L.grp.updateMatrixWorld(true);
   L.skugga.position.set(L.grp.position.x, 0.003, L.grp.position.z);
 }
 // lilla dinon efter ätandet (NY3): kroppen { z, y, rot, mark }, eller null i försöket (lillaForsok)
 // ansatsen före hoppet (Sanna 22/12: "mer sats innan hopp"): från t0 − SATS sjunker kroppen djupt, håller kvar med en liten vickning, och skjuter ifrån i hoppets u = 0,35
 let SATS_L = 0;   // 0–1, huvudet och svansen följer med (lillaPose)
-function satsHopp(s, t0, a, b) { const e = s - (t0 - SATS), slut = SATS + 0.35 * HOPP_T; if (e >= slut) return lillaHopp((s - t0) / HOPP_T, a, b, BAGE);
+function satsHopp(s, t0, a, b, T = HOPP_T, bage = BAGE) { const e = s - (t0 - SATS), slut = SATS + 0.35 * T; if (e >= slut) return lillaHopp((s - t0) / T, a, b, bage);
   const ner = mjukk(e / 0.4) * (1 - mjukk((e - slut + 0.1) / 0.1)), c = ner * (0.85 + 0.15 * Math.sin(2 * Math.PI * 2.2 * (e - 0.4)) * mjukk((e - 0.4) / 0.2)); SATS_L = ner; return { z: a.z, y: a.h - 0.17 * c, rot: a.rot, mark: a.h, huk: c }; }
+function flerHopp(w) {   // hoppen på de fyra nya stenarna (FL.h)
+  const P = ([z, h, rot]) => ({ z, h, rot }), i = FL.h.findLastIndex(H => w >= H[0] - (H[5] ? SATS : 0));
+  if (i < 0) return { z: LZ2, y: 0, rot: 0, mark: 0 };
+  const [t0, T, a, b, bage, sats] = FL.h[i]; if (w >= t0 + T) return { z: b[0], y: b[1], rot: b[2], mark: b[1] };
+  return sats ? satsHopp(w, t0, P(a), P(b), T, bage) : lillaHopp((w - t0) / T, P(a), P(b), bage); }
 function lillaK3(s) { SATS_L = 0;
   const N = NY3, H1 = STEG_H, P = Math.PI, Z_TVA = Z[1] - 0.09;   // en bit bak på den andra stenen, så att nosen inte går in i rosa dinon
   if (s < N.fors - SATS) return { z: LZ2, y: 0, rot: 0, mark: 0 };   // står redan vid den lilla stenen (klippet på 26,0)
   if (s < N.fors + HOPP_T) return satsHopp(s, N.fors, { z: LZ2, h: 0, rot: 0 }, { z: Z[0], h: H1, rot: 0 });
   if (s < N.F[0].fors) return { z: Z[0], y: H1, rot: 0, mark: H1 };
   if (s < N.upp + 0.6) return null;   // försöken, fallen och gråten: lillaForsok
-  if (s < N.h1 - SATS) return { z: LZ2, y: 0, rot: 0, mark: 0 };
-  if (s < N.h1 + HOPP_T) return satsHopp(s, N.h1, { z: LZ2, h: 0, rot: 0 }, { z: Z[0], h: H1, rot: 0 });
+  if (s < N.h1 - SATS) { const k = flerHopp(s - FL.T0), u = (s - FL.T0 - FL.skutt) / 0.45; if (u > 0 && u < 1) { k.y += 0.28 * u * (1 - u); k.luft = Math.sin(P * u); } return k; }   // fler stenar, ett glädjeskutt på den höga
+  if (s < N.h1 + HOPP_T) return satsHopp(s, N.h1, { z: FLER[3].z, h: FLER[3].h, rot: 0 }, { z: Z[0], h: H1, rot: 0 });   // från den höga nya stenen
   if (s < N.h2 - SATS) return { z: Z[0], y: H1, rot: 0, mark: H1 };
   if (s < N.h2 + HOPP_T) return satsHopp(s, N.h2, { z: Z[0], h: H1, rot: 0 }, { z: Z_TVA, h: 2 * H1, rot: 0 });
   if (s < N.vand) return { z: Z_TVA, y: 2 * H1, rot: 0, mark: 2 * H1 };
@@ -1828,7 +1863,7 @@ function kamRa(t) {
       // hela trappan med båda två, stilla genom hoppet och fallet så att man ser det från början till slut; närbild när hon sitter på den lilla stenen; trappan igen; närbild när hon gråter
       [SL3 - 1e-4, new THREE.Vector3(0, 1.54, -1.92), 3.7, 0], [NY3.igen - 0.3 - 1e-4, new THREE.Vector3(0, 1.2, -2.85), 2.05, 0], [NY3.F[1].fors - 0.3 - 1e-4, new THREE.Vector3(0, 1.54, -1.92), 3.7, 0], [NY3.grat + 0.4 - 1e-4, new THREE.Vector3(-0.05, 0.86, -4.0), 2.0, 0],
       [NY3.grat + GR.darr - 1e-4, new THREE.Vector3(0, 1.2, -3.85), 1.3, 0], [NY3.grat + GR.lugn + 0.1 - 1e-4, new THREE.Vector3(-0.05, 0.86, -4.0), 2.0, 0],   /* ansiktet när läppen darrar och hon gråter, sedan hela henne när hon lugnar sig */
-      [NY3.hjalp - 1e-4, new THREE.Vector3(0, 2.0, -0.4), 1.7, 0], [NY3.titt - 1e-4, new THREE.Vector3(-0.05, 0.86, -4.0), 2.0, 0] /* tårarna slutar, hon ler och reser sig */, [NY3.h1 - SATS - 0.25, new THREE.Vector3(0, 1.54, -1.92), 3.7, 0], [NY3.vand - 0.3, new THREE.Vector3(0, 1.75, -0.75), 2.9, 0],
+      [NY3.hjalp - 1e-4, new THREE.Vector3(0, 2.0, -0.4), 1.7, 0], [NY3.titt - 1e-4, new THREE.Vector3(-0.05, 0.86, -4.0), 2.0, 0] /* tårarna slutar, hon ler och reser sig */, [FL.T0 - 1e-4, new THREE.Vector3(0, 1.66, -6.55), 4.75, 0] /* de nya stenarna, stilla genom ritandet och hoppen */, [FL.T0 + FL.upp - 1e-4, new THREE.Vector3(0, 1.5, -4.3), 2.2, 0] /* stolt på den höga */, [NY3.h1 - SATS - 0.25, new THREE.Vector3(0, 1.54, -1.92), 3.7, 0], [NY3.vand - 0.3, new THREE.Vector3(0, 1.75, -0.75), 2.9, 0],
       [NY3.kast - 0.1, new THREE.Vector3(0, 1.98, -0.85), 3.0, 0],   /* luft över huvudet för kastet */
       [NY3.vinka - 1e-4, new THREE.Vector3(0, 1.7, -0.75), 3.1, 0]];   // - 1e-4: klippen börjar här (flyttal)
     let i = -1; A3.kam.forEach((k, j) => { if (t >= A3.T + k[0]) i = j; });
@@ -1937,8 +1972,8 @@ const STEN_R = [], STEN_M = FLOW ? (await (await fetch(STEN_DIR + 'matt.json')).
 for (const [i, S] of STEN_M.entries()) { const k = await (await fetch(`${STEN_DIR}sten${i + 1}-kontur.json`)).json();
   STEN_R.push({ ...S, drag: [k.d, ...k.detaljer], mitt: k.mitt, farg: await linjeFargAv(STEN_DIR + STEN_FIL(i)), href: STEN_DIR + STEN_FIL(i) }); }
 const tillBild = v => { const p = v.clone().project(kam); return [(p.x + 1) / 2 * 1920, (1 - p.y) / 2 * 1080]; };
-function stenAffin(i) {   // bildens px på kortet i+1 → bild (1920 × 1080), affint ur tre punkter (kortet vänder sig mot kameran)
-  const m = KORT[i + 1], S = STEN_R[i], b = (m.geometry.boundingBox ?? (m.geometry.computeBoundingBox(), m.geometry.boundingBox)); m.updateMatrixWorld(true);
+function stenAffin(i, m = KORT[i + 1], S = STEN_R[i]) {   // bildens px på kortet i+1 → bild (1920 × 1080), affint ur tre punkter (kortet vänder sig mot kameran)
+  const b = (m.geometry.boundingBox ?? (m.geometry.computeBoundingBox(), m.geometry.boundingBox)); m.updateMatrixWorld(true);
   const v = (ix, iy) => tillBild(m.localToWorld(new THREE.Vector3(b.min.x + (b.max.x - b.min.x) * ix / S.w, b.max.y - (b.max.y - b.min.y) * iy / S.h, 0)));
   const [x0, y0] = v(0, 0), [x1, y1] = v(S.w, 0), [x2, y2] = v(0, S.h), a = (x1 - x0) / S.w, bb = (y1 - y0) / S.w, c = (x2 - x0) / S.h, e = (y2 - y0) / S.h;
   return { m: [a, bb, c, e, x0, y0], s: Math.sqrt(Math.abs(a * e - bb * c)), p: ([x, y]) => [a * x + c * y + x0, bb * x + e * y + y0] };
@@ -1972,6 +2007,18 @@ function stenSyns(t) {   // korten och skuggorna: en sten finns först när den 
     k.scale.set((1 + d * 0.6) * (1 + vaxer), (1 - d) * (1 + vaxer), 1);
     if (LYS[i]) { const l = lys(t, i); LYS[i].material.opacity = l; LYS[i].visible = l > 0.01; k.material.color.setRGB(1 + 0.16 * l, 1 + 0.13 * l, 1 + 0.02 * l); } });
 }
+function flerSyns(t) { FLER.forEach((F, n) => { if (!A3) return; const w = t - A3.T - FL.T0, { fyll, studs } = FL.sten[n], u = w - studs, l = flerLyft(n, w), d = u >= 0 && u < 0.6 ? Math.sin(Math.PI * u / 0.3) * Math.exp(-u * 5) * 0.13 : 0;
+  F.m.visible = F.sk.visible = w >= fyll[1]; F.m.position.y = l; F.m.scale.set(1 + d * 0.6, 1 - d, 1); F.sk.material.opacity = 1 - 0.65 * l / 1.25; }); }
+// kritan ritar de nya stenarna i ett svep: konturerna och sprickorna räknas om till bildens px (kameran står still), så att en ritBana räcker för alla
+const FLER_FARG = window.FLER?.length ? await linjeFargAv(FLER[0].S.href) : null;
+function ritaFler(t) { if (!A3 || !FLER.length) return ''; const w = t - A3.T - FL.T0; let h = '';
+  FL.rit.forEach(({ n, T, f0 }) => { const slut = f0 + 0.3 * (n.length - 1) + 0.5; if (w < T.in[0] || w > Math.max(T.ut[1], slut)) return;
+    const A = n.map(j => stenAffin(0, FLER[j].m, FLER[j].S)), tal = /(-?[\d.]+)[ ,]+(-?[\d.]+)/g, k = ritfart((w - T.rit[0]) / (T.rit[1] - T.rit[0]));
+    const drag = n.flatMap((j, a) => FLER[j].S.drag.map(d => d.replace(tal, (_, x, y) => A[a].p([+x, +y]).map(v => v.toFixed(1)).join(' ')))), Rb = ritBana(drag, k, { t, farg: FLER_FARG, attr: 'fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"' });
+    n.forEach((j, a) => { const S = FLER[j].S, [g0, g1] = FL.sten[j].fyll, f = (w - g0) / (g1 - g0); if (f > 0 && f < 1) h += `<g transform="matrix(${A[a].m.map(x => x.toFixed(4)).join(' ')})">` + fyllMask('ff' + j, S.mitt[0], S.mitt[1], Math.hypot(S.w, S.h) / 2, f) + `<image href="${S.href}" width="${S.w}" height="${S.h}" preserveAspectRatio="none" clip-path="url(#ff${j})"/></g>`; });
+    const f = (w - f0) / (slut - f0); if (k > 0 && f < 1) h += `<g opacity="${linjeOpacitet(Math.max(0, f)).toFixed(2)}">${Rb.html}</g>`;
+    const kr = kritaFas(w, T, { start: Rb.start, spets: Rb.spets, slut: Rb.slut, vanta: [n.length > 1 ? 900 : 1500, 190], s: KRITAN.SKALA_SCEN }); if (kr) h += kritaBild(kr.x, kr.y, kr); });
+  return h; }
 // damm när lilla dinon landar (Sanna 22/12: "maybe some dust from ground on fall"): sandfärgade kritmoln som rullar ut åt båda hållen längs marken, växer och tonas ut, och några grässtrån
 function damm(x, y, u, skala, n, gras = true) {
   let h = ''; if (u < 0 || u > 1.1) return h; const ut = 1 - (1 - Math.min(1, u / 0.9)) ** 3;
@@ -1994,7 +2041,7 @@ function saft(x, y, u, frö, n, skala) {   // saftdroppar ur munnen: små röda 
   return h;
 }
 function ritaStenar(t) {
-  let h = '';
+  let h = ritaFler(t);
   RUNDA.forEach(({ T, fyll: [f0, f1] }, i) => {
     if (t < T.in[0] || t > Math.max(T.ut[1], f1 + 1.4)) return;
     const S = STEN_R[i], A = stenAffin(i), f = Math.min(1, Math.max(0, (t - f0) / (f1 - f0))), k = ritfart((t - T.rit[0]) / (T.rit[1] - T.rit[0]));
@@ -2049,7 +2096,7 @@ function ritaStenar(t) {
     h += `<path d="M-50 -50H1970V1130H-50Z ${rr > 1 ? ring : ''}" fill="#101010" fill-rule="evenodd"/>` + (rr > 1 ? `<path d="${ring}" fill="none" stroke="#fff8e0" stroke-width="${Math.min(14, rr / 4).toFixed(1)}" stroke-linejoin="round"/>` : ''); }
   ov.innerHTML = h;
 }
-if (RUNDA_FILM) { window.DURATION = window.HOPP_LANGD; window.seek = async t => { stenSyns(t); await hoppFilm(t); ritaStenar(t); };
+if (RUNDA_FILM) { window.DURATION = window.HOPP_LANGD; window.seek = async t => { stenSyns(t); flerSyns(t); await hoppFilm(t); ritaStenar(t); };
   if (q.has('koll')) window.TIDER = { ...window.TIDER, fotkoll: fotKoll(), runda: RUNDA };
   if (q.has('poslogg')) window.TIDER = { ...window.TIDER, pos: q.get('poslogg').split(',').map(x => { hoppFilmPose(+x); hel.updateMatrixWorld(true); const n = nosen(); return [+x, hel.position.toArray().map(v => +v.toFixed(2)), +hel.rotation.y.toFixed(2), n.toArray().map(v => +v.toFixed(2))]; }) };   // felsökning
   if (q.has('kamlogg')) window.TIDER = { ...window.TIDER, kam: q.get('kamlogg').split(',').map(x => { const k = kamGlatt(+x); return [+x, k.mal.toArray().map(v => +v.toFixed(2)), +k.bred.toFixed(2), k.dir.toArray().map(v => +v.toFixed(2))]; }) };   // felsökning: kameran vid scentider
@@ -2065,7 +2112,7 @@ if (HEL_FILM) {
   // den långa versionen: Malins nya tagning (rost-lang.txt); de gamla replikerna har nya filnamn
   const RO2 = 'assets/ljud/roster/stenar-till-frukten-lang-4/', RO3 = 'assets/ljud/roster/stenar-till-frukten-lang-3/', RO6 = 'assets/ljud/roster/stenar-till-frukten-lang-6/', NY = { s01: 'm01-titta', s02: 'm02-hogt', s03: 'm07-ritar', s04: 'm08-sten', s05: 'm09-en', s06: 'm10b-hogre',   /* klipp 10 (Sanna 22/12): "Nä, du behöver komma högre upp än så." i stället för "når inte frukten än" */ s07: 'm11-storre',   /* manus 4 (21/12): rosa/gula dinosaurien */   /* grå stenar: inga färgord ("En röd sten!" → "En sten!", "En större sten!") */
     s08: 'm12-tva', s09: 'm13-nastan', s11: 'm16-nar', s12: 'm17-mums', s13: 'm18-tack', s14: 'm28-hejda' };
-  const malin = (t, f) => L.push({ t, fil: LANG ? (/^l\d/.test(f) ? RO3 + f : /^p\d/.test(f) ? 'assets/ljud/roster/stenar-till-frukten-lang-10/' + f : f.startsWith('n17') ? 'assets/ljud/roster/stenar-till-frukten-lang-9/' + f : /^n1\d/.test(f) ? RO6 + f : RO2 + (NY[f.slice(0, 3)] ?? f)) + '.m4a' : RO + f + '.m4a', vol: 2.5 });
+  const malin = (t, f) => L.push({ t, fil: LANG ? (/^l\d/.test(f) ? RO3 + f : /^q\d/.test(f) ? 'assets/ljud/roster/stenar-till-frukten-lang-11/' + f : /^p\d/.test(f) ? 'assets/ljud/roster/stenar-till-frukten-lang-10/' + f : f.startsWith('n17') ? 'assets/ljud/roster/stenar-till-frukten-lang-9/' + f : /^n1\d/.test(f) ? RO6 + f : RO2 + (NY[f.slice(0, 3)] ?? f)) + '.m4a' : RO + f + '.m4a', vol: 2.5 });
   const ef = (t, f, vol = 0.9) => L.push({ t, fil: EF + f + '.m4a', vol });
   const pa = (seg, u) => seg[0] + u * (seg[1] - seg[0]);
   const ti = H('titta'), fo = H('forsok');
@@ -2125,7 +2172,12 @@ if (HEL_FILM) {
     malin(A + N.F[0].nere + 0.4, 'm13-nastan'); malin(A + N.igen, 'n17-upp-pa-stenen'); malin(A + N.nere2 + 0.35, 'l22-hoppsan');
     const ne = A + N.grat; ef(ne + GR.ner + 0.1, 'pip-dino-trott/pip-dino-trott-1', 0.5); GR.snyft.forEach((x, i) => ef(ne + x, 'snyft/snyft-' + [2, 3][i], 0.35 + 0.15 * i)); ef(ne + GR.andas, 'snyft/snyft-2', 0.4);
     GR.grat.forEach(([a], i) => ef(ne + a, 'dinon-ledsen/dinon-ledsen-' + (i + 1), 0.7 - 0.1 * i)); malin(ne + GR.malin, 'p08-ledsen'); GR.hick.forEach(x => ef(ne + x, 'snyft/snyft-3', 0.25));
-    ef(A + N.nick[0] - 0.1, 'dinon-undrar/dinon-undrar-1', 0.45); ef(A + N.titt + 0.7, 'dinon-undrar/dinon-undrar-2', 0.35); malin(A + N.upp + 0.35, 'p09-en-sten');   /* varför det går den här gången */
+    ef(A + N.nick[0] - 0.1, 'dinon-undrar/dinon-undrar-1', 0.45); ef(A + N.titt + 0.7, 'dinon-undrar/dinon-undrar-2', 0.35); 
+    { const F0 = A + FL.T0; FL.rit.forEach(({ n, T }, i) => { L.push({ t: F0 + T.rit[0], fil: EF + `krita-ritar/krita-ritar-${i + 1}.m4a`, vol: 1.2, langd: T.rit[1] - T.rit[0] + 0.3, loop: true, fade: 0.4 }); ef(F0 + FL.sten[n[0]].fyll[0], `tindra/tindra-${i + 1}`, 0.7); });
+      FL.sten.forEach((x, j) => { ef(F0 + x.studs - 0.02, 'sten-gras/sten-gras-1', 0.8); ef(F0 + x.studs - 0.02, `duns/duns-${j % 3 + 1}`, 0.5); });
+      FL.h.forEach(([t0, T], i) => { ef(F0 + t0 + 0.3 * T, `hopp-mjuk/hopp-mjuk-${i % 4 + 2}`, 0.5); ef(F0 + t0 + 0.85 * T, `landa-mjuk/landa-mjuk-${i % 3 + 5}`, 0.55); });
+      malin(F0 + 0.7, 'q01-fler-stenar'); ef(F0 + 6.75, 'pip-dino/pip-dino-3', 0.6); [1, 2, 3].forEach((i, j) => malin(F0 + FL.h[i][0] + 0.85 * FL.h[i][1] + 0.05, `q02${'abc'[j]}-hopp`));
+      ef(F0 + 12.95, 'dinon-undrar/dinon-undrar-1', 0.45); ef(F0 + FL.upp + 0.1, 'dinon-glad/dinon-glad-2', 0.6); malin(F0 + FL.upp + 0.95, 'q03-vad-kan'); malin(F0 + 20.3 + 0.55, 'p09-en-sten'); }   /* varför det går den här gången: hon har övat */
     [N.h1, N.h2].forEach((h, i) => { ef(A + h + 0.3 * HOPP_T, `hopp-mjuk/hopp-mjuk-${i + 4}`, 0.5); ef(A + h + 0.85 * HOPP_T, `landa-mjuk/landa-mjuk-${i + 6}`, 0.55); });
     RAKNA_L.forEach((rt, i) => { ef(rt - 0.05, 'plopp/plopp-1', 0.35); malin(rt, ['m09-en', 'm12-tva'][i]); });
     ef(A + N.glad, 'pip-dino/pip-dino-2', 0.7); ef(A + N.glad + 0.3, 'dinon-glad/dinon-glad-1', 0.6); malin(A + N.vand + 0.4, 'n13-hogt-upp');
@@ -2134,7 +2186,7 @@ if (HEL_FILM) {
     ef(A + N.vinka + 0.2, 'pip-dino/pip-dino-2', 0.7); malin(A + N.vinka + 0.7, 'p11-hejda'); ef(A + N.vinka + 3.95, 'dinon-hej/dinon-hej-1', 0.8);
     ef(A + N.vinka + 5.1, 'swoosh/swoosh-2', 0.3);
     }
-  L.push({ t: 0, fil: EF + 'dino-natur/dino-natur-1.m4a', vol: 0.2, langd: DUR, loop: true, fadeIn: 1.0, fade: 2.0 });
+  L.push({ t: 0, fil: EF + 'dino-natur/dino-natur-1.m4a', vol: 0.1,   /* uteljudet halverat (Sanna 22/12: "lower outside noise soundtrack"), förut 0,2 */ langd: DUR, loop: true, fadeIn: 1.0, fade: 2.0 });
   L.push({ t: 0, fil: MU + 'dino-jingel-b.m4a', vol: 0.38 });
   L.push({ t: BADD.start, fil: MU + 'dino-badd.m4a', vol: 0.2, langd: hd[0] - BADD.start + 0.5, loop: true, fadeIn: 2.0, fade: 1.5 });
   L.push({ t: hd[0], fil: MU + 'dino-slut.m4a', vol: 0.45, langd: DUR - hd[0], fadeIn: 0.8, fade: 1.5 });
@@ -2160,7 +2212,7 @@ if (HEL_FILM && !q.has('utanintro')) {
     if (!TP) { const p0 = window.PITCH; window.PITCH = PMAX; await s0(0); window.PITCH = p0; }   // titelns plats räknas alltid ur första bilden, även när ett klipp börjar mitt i introt (annars hoppade titeln vid 4,2 s)
     await s0(Math.max(-1.2, tf));   // scenen går 1,2 s före sin nolla, så att hon springer in i bild medan kameran går ner
     if (!TP) { const d = new THREE.Vector3(); kam.getWorldDirection(d); TP = kam.position.clone().addScaledVector(d, 140); }   // titelns plats: mitt i den första bilden, långt bort i himlen
-    if (t < NER[1]) { const [cx, cy0] = tillBild(TP), cy = cy0 - 90 - 260 * mjukk((t - NER[0] - 0.2) / 1.0);   // högre upp, så att titeln ser centrerad ut (Sanna 21/12: "move text up a bit")
+    if (t < NER[1]) { const [cx, cy0] = tillBild(TP), cy = cy0 - 20 - 260 * mjukk((t - NER[0] - 0.2) / 1.0);   // mitt i bild (Sanna 22/12: "place text a bit lower"; förut -90)
       // svaga moln i himlen runt titeln, aldrig bakom bokstäverna (Kritans musik), glider sakta och följer med upp när kameran går ner
       let h = [[-760, -250, 1.0], [690, -190, 0.8], [-610, 330, 0.7], [760, 360, 0.9]].map(([mx, my, k], j) => { const x = cx + mx + 14 * t * (j % 2 ? -1 : 1), y = cy + my;
         return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})" fill="#FFFDF6" opacity="0.38"><ellipse cx="0" cy="10" rx="150" ry="42"/><circle cx="-55" cy="-8" r="48"/><circle cx="20" cy="-26" r="62"/><circle cx="85" cy="0" r="40"/></g>`; }).join('');
@@ -2177,7 +2229,7 @@ if (HEL_FILM && !q.has('utanintro')) {
   BOK.forEach((b, i) => { if (i % 2 === 0) L.push({ t: Math.max(0, POP0 + i * POPD + 0.05), fil: EF + `pop/pop-${1 + (i / 2) % 4}.m4a`, vol: 0.45 }); });
   L.push({ t: NER[0] + 0.1, fil: EF + 'swoosh/swoosh-1.m4a', vol: 0.5 });
   L.push({ t: 0.2, fil: EF + 'fagelkvitter/fagelkvitter-2.m4a', vol: 0.35, langd: INTRO + 1.5, fadeIn: 0.8, fade: 1.2 });
-  L.push({ t: 0, fil: EF + 'dino-natur/dino-natur-1.m4a', vol: 0.2, langd: INTRO + 0.5, fadeIn: 1.0, fade: 0.5 });
+  L.push({ t: 0, fil: EF + 'dino-natur/dino-natur-1.m4a', vol: 0.1,   /* uteljudet halverat (Sanna 22/12: "lower outside noise soundtrack"), förut 0,2 */ langd: INTRO + 0.5, fadeIn: 1.0, fade: 0.5 });
   L.push({ t: POP_U + 0.05, fil: EF + 'pop/pop-2.m4a', vol: 0.45 });
   { const j = L.find(c => c.fil.endsWith('dino-jingel-b.m4a')); if (j) j.t = 0; }   // introts musik från början (Sanna 21/12: "start intro music from start")
   window.LJUD = L.sort((a, b) => a.t - b.t);

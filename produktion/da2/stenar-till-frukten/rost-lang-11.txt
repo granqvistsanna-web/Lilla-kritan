@@ -1,0 +1,5 @@
+q01-fler-stenar  [happy] Titta! Kritan ritar fler stenar.
+q02a-hopp  [playful] Hopp!
+q02b-hopp  [playful] Hopp!
+q02c-hopp  [excited] Hopp!
+q03-vad-kan  [warm] Vad lilla dinon kan!

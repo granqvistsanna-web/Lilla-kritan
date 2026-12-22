@@ -260,7 +260,15 @@ Sanna 21/12: *"improve the story and make it longer, maybe the yellow and pink s
 
 **Hela filmen godkänd av Sanna 2026-12-22** (202,85 s, `kritig/dinoland-stenar-till-frukten.mp4`).
 
+**Nytt ljus** (Sanna 22/12: *"explore color tweaks of light … more visually premium"*, *"Gör till standard"*): frisk grön äng, morgonsol uppe till vänster och en ljuspöl vid stenarna, se *Ljuset och färgen* i `format/dinoland.md`. Hela filmen är renderad om med det nya ljuset och godkänd (Sanna 22/12: *"Godkänd, ersätt"*): `kritig/dinoland-stenar-till-frukten.mp4`. Filmen med det gamla ljuset ligger som `…-forra.mp4` och kan städas bort. Proven: `stills/ljus/`, `kritig/ljus-prov.mp4`.
+
 **Prenumerera-kortet** (Sanna 22/12 *"Add the card"*): `kritig/dinoland-stenar-till-frukten.mp4` är filmen till 202,2 s (0,6 s svart efter irisen) och sedan `produktion/youtube/prenumerera/prenumerera.mp4` med effekterna +10 dB, 208,9 s. Filmen utan kortet ligger som `kritig/dinoland-stenar-till-frukten-utan-kort.mp4`.
+
+**Uteljudet halverat** (Sanna 22/12: *"lower outside noise soundtrack"*): `dino-natur` 0,1 i stället för 0,2, i filmen och i introt (ca 6 dB lägre; röst, effekter och musik är oförändrade). Bara ljudet är gjort om, bilden är densamma. Filmen med kortet har kvar uttoningen 201,7–202,2 s före kortet.
+
+**Titeln lägre** (Sanna 22/12, 0:00: *"place text a bit lower"*): 70 px ner, mitt i bild (`cy0 - 20` i introt, förut `- 90`). Bara 0–5,2 s är omrenderat och infogat i båda filmerna, resten är orört. Filmen före ändringen: `…-fore-titel.mp4`.
+
+**Förslag, inte byggt: fler stenar** (Sanna 22/12, 3:01: *"maybe kritan draw a bunch of stones which then jump around on"*): efter gråten ritar kritan fyra stenar till vänster om trappan, lilla dinon hoppar på dem och sedan upp för trappan. Olika höga (*"more diffrent height to stones"*): 0,22 / 0,55 / 0,30 / 0,75 m, alla 1,45 m breda (*"all should be wide enough to stand on"*), på z −8,65 / −7,15 / −5,65 / −4,1. Kamera: mål (0, 1,75, −4,2), 5,6 m hög bild. Obs: `vandKort()` flyttar alla kort efter sten 3, begränsa till `i < 4`. Skisser: `stills/stenar-skiss.jpg`, `stills/stenar-skiss-star.jpg`. Repliker och handling godkänns först.
 
 **Miniatyren:** Dinoland har en egen mall (`verktyg/miniatyr-dinoland.html`, skillen `miniatyrer`). Sanna valde B, ryggtaggarna (22/12): `thumbnail/miniatyr-dinoland.png`. Skisserna A–C ligger i `thumbnail/skiss/`, Flow-hjälten i `thumbnail/flow/`.
 

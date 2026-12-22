@@ -87,6 +87,15 @@ Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. 
 - Räkna bara det som finns i bild och har hänt i berättelsen, en gång ordentligt.
 - **Saken som räknas lyser på ordet:** gul kritkant bakom, ljusare sak, den växer lite, och siffran kommer som klistermärke i hörnet. Tända saker förblir tända tills räkningen är klar (*"highlight stones more"*).
 
+## Ljuset och färgen
+
+Standard sedan 22/12 (Sanna, efter stillbilder och förhandsvisning: *"Gör till standard"*), blocket `LJUS` i `index.html`:
+- **Frisk grön äng** (`kritig/ang-tex-gron.jpg`, `#98b46d`), inte olivgul. Kullarna vid horisonten och den rosa himlen är som förut.
+- **Morgonsol uppe till vänster** på fonden, bakom figurerna, palmen och kritan (svagt, 0,2: himlen ska behålla sitt rosa).
+- **En varm ljuspöl på marken** där det händer (vid stenarna), 0,34.
+- Lite mer mättnad och kontrast i 3D-bilden (8 % och 5 %). Kritan, siffrorna och titeln ligger över och ändras inte.
+- `&ljus=0` ger det gamla ljuset, `&sol=` och `&pol=` ändrar styrkan. En kvällsvariant (guld och violett) provades och valdes bort.
+
 ## Saker som kritan ritar
 
 - Kritan ritar **bredvid eller ovanför** dinon, aldrig över ansiktet. Saken faller sedan på plats med en duns och en liten studs.
