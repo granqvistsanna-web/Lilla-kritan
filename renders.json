@@ -1,5 +1,5 @@
 {
- "at": 1797923914,
+ "at": 1797924112,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -120,6 +120,11 @@
    "start": 1797923854,
    "slut": 1797923896,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/stopp",
+   "vad": "render",
+   "koad": 1797924112
   }
  ]
 }
