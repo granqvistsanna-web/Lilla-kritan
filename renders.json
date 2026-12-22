@@ -1,5 +1,5 @@
 {
- "at": 1797973482,
+ "at": 1797973484,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/outro",
@@ -7,14 +7,6 @@
    "koad": 1797972909,
    "start": 1797972909,
    "slut": 1797972917,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797972909,
-   "start": 1797972909,
-   "slut": 1797972912,
    "kod": 0
   },
   {
@@ -127,7 +119,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797973459,
-   "start": 1797973459
+   "start": 1797973459,
+   "slut": 1797973483,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -136,6 +130,17 @@
    "start": 1797973459,
    "slut": 1797973482,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797973483,
+   "start": 1797973483
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797973484
   }
  ]
 }
