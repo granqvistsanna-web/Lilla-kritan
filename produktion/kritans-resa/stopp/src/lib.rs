@@ -272,6 +272,7 @@ impl StoppFilm {
         if std::env::var("TIDER").is_ok() { eprintln!("{} vem {:.2} kliv {:.2}-{:.2} pop {:.2} handl {:.2} k2 {:.2} harm {:.2} k3 {:.2} nick {:.2} hejda {:.2} tut {:.2} slut {:.2} rull {:.2}-{:.2}",
             stopp.djur, t.vem, t.kliv[0], t.kliv[1], t.pop, t.handl, t.k2, t.harm, t.k3, t.nick, t.hejda, t.tut, t.slut, t.rull[0], t.rull[1]); }
         let grannar = fore.map(|f| (f.stopp.saker, f.lag_x)).into_iter().collect();
+        if std::env::var("LAGE_UT").is_ok() { eprintln!("LAGE {} t0 {:.4} s0 {:.3} lag_x {:.3}", stopp.djur, start.t0, start.s0, lag_x); }   // till ../nalle-flow/fika/src/lager.rs
         let film = StoppFilm { stopp, start, grannar, t, prov, rigg, vag, lag_x, nalle: (c, h) };
         // KAMERA=fil: kameran och bussens gung per bildruta (t cx cy zoom gung), för nallen ur Flow (../nalle-flow)
         if let Ok(fil) = std::env::var("KAMERA") {

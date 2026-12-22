@@ -13,7 +13,7 @@ Sanna 21/12: receptet med alla förslag (*"Take all your recommendations"*), res
 | 3 · Röst | inspelad 2026-12-21 (Eleven v4, Malin, stability 0,5, fem tagningar med `verktyg/eleven-tagning.py`, 8–24 s var), delad i 55 filer i `assets/ljud/roster/bussen-till-savannen/` (84 s tal), toppen −3 dBFS. Whisper: alla rader stämmer (*gäspar* hörs som "jäspar", det är rätt uttal), inga filer börjar eller slutar mitt i ett ord. 17 och 18 delades om för hand: *"Hm"* hamnade i slutet av 17 och ligger nu i början av 18 (de första filerna i `produktion/ljud-original/roster/bussen-till-savannen/forsta-delningen/`). ✅ godkänd av Sanna 2026-12-21 (*"Approve the voice"*) | `produktion/ljud-original/roster/bussen-till-savannen/tagning-1.mp3` … `-5.mp3`, [`ljud/provlyssna-104-rost.m4a`](ljud/provlyssna-104-rost.m4a) (alla rader i ordning, 0,7 s emellan, 2:03) |
 | 4 · Ljud | föreslaget i kolumnen *Ljud* nedan, nästan allt finns i ljudbanken | – |
 | 5 · Stillbilder ur scenen | hela avsnittet byggt 2026-12-22 (stopp 1–4, formleken, slutet) | `produktion/kritans-resa/stopp/film/stopp-1-utsnitt.jpg` … `stopp-4-utsnitt.jpg` |
-| 6 · Förhandsvisning | **Flow-nallen och fikapausen:** 4:27, `produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4`, 2026-12-22, väntar på Sanna. Före den: hela avsnittet, 4:06, `film/avsnitt-104.mp4` (`film/satt-ihop.sh`), på feedbacksidan 2026-12-22, väntar på Sanna. Återblicken 3:18, framme 3:36, hej då 3:49 | [`produktion/kritans-resa/stopp/`](../../produktion/kritans-resa/stopp/README.md) |
+| 6 · Förhandsvisning | **Flow-nallen, fikapausen och glidet in genom fönstret (0:19,8–0:21,0, Sanna: *"Glide through window"*):** 4:28, `produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4`, **godkänd av Sanna 2026-12-22**. Före den: hela avsnittet, 4:06, `film/avsnitt-104.mp4` (`film/satt-ihop.sh`), på feedbacksidan 2026-12-22, väntar på Sanna. Återblicken 3:18, framme 3:36, hej då 3:49 | [`produktion/kritans-resa/stopp/`](../../produktion/kritans-resa/stopp/README.md) |
 
 ## Kort
 
@@ -31,8 +31,8 @@ Sanna 21/12: receptet med alla förslag (*"Take all your recommendations"*), res
 | **Barnet övar på** | orden (fyra djur, tre saker, *randig*, *snabel* syns), att gissa, att härma (sträcka på sig, gäspa, klappa) |
 | **Vardag och tack** | *"Tack, bussen!"* när bussen är framme |
 | **Musik** | ingen ny. Jingeln `resa-jingel-c` i introt, `savannljud` under hela filmen (lågt) |
-| **Längd** | 4:27 med fikapausen (4:06 med den gamla formleken) |
-| **Kapitel** | 0:00 introt · 0:10 bussen kommer · 0:24 giraffen · 0:53 lejonet · 1:23 fikapausen (solen 1:36, trädet 1:53, vattnet 2:08) · 2:35 zebran · 3:05 elefanten · 3:39 återblicken · 3:57 framme · 4:10 hej då · 4:20 prenumerera |
+| **Längd** | 4:28 med fikapausen och glidet genom fönstret (4:06 med den gamla formleken) |
+| **Kapitel** | 0:00 introt · 0:10 bussen kommer · 0:25 giraffen · 0:54 lejonet · 1:24 fikapausen (solen 1:37, trädet 1:54, vattnet 2:09) · 2:36 zebran · 3:07 elefanten · 3:40 återblicken · 3:59 framme · 4:12 hej då · 4:21 prenumerera |
 
 ## Avsteg från `format/regler.md`
 
@@ -90,33 +90,33 @@ Filmtid enligt planen (de verkliga kapiteltiderna står under *Kapitel*; bara fi
 | 70–75 | klipp: helbild. Klistermärket till ramen. Lejonet lägger sig i gräset | 15 *Hej då, lejonet!* | `pop`, `brum-gullig-8` |
 | 75–82 | tut, landskapet glider. **Kritövergång** (snurran) | 16 *Nu åker vi!* | `leksakstut` |
 
-### Fikapausen ⚓ (82,7–154,8), `rost-3-fika`
+### Fikapausen ⚓ (83,7–156,2), `rost-3-fika`
 
 **Byggd 2026-12-22** (Sanna: *"Yes, build it"*) i stället för formleken på ren botten: bussen tar en paus, en rullgardin rullas ner i fönstret bakom nallen, och kritan ritar samma tre saker på den. Scenen ligger i `produktion/kritans-resa/nalle-flow/fika/`. Tiderna är filmens egna. Rösten är en ny tagning, så de gamla 17–27 används inte. Raka byten, ingen kritövergång.
 
 | Tid | Bild | Malin | Ljud |
 |---|---|---|---|
-| 1:22,7–1:25,1 | bussen bromsar och stannar, nallen vänder sig mot oss | – | bussen, motorn sjunker undan |
-| 1:25,6 | | 17a *Nu tar bussen en paus.* | |
-| 1:27,9 | | 17b *Vill du fika och lära dig mer om savannen, nallen?* | |
-| 1:30,8 | nallen blir glad och svarar | – | `brum-gullig-2` |
-| 1:32,9 | | 17c *Ja, vad kul!* | |
-| 1:34,5–1:36,0 | **orange rullgardin** rullas ner bakom nallen, som vänder sig dit | – | `prassel-tyg` |
-| 1:36,2–1:40,7 | kritan flyger in och ritar solen | 17 *Kritan ritar …* (1:36,6) | `krita-ritar` |
-| 1:41,1 | kritan väntar, sedan gisspaus 3 s | 18 *Hm … vad blir det?* | |
-| 1:45,9 | solen fylls i, kritan flyger ut | 19 *En sol!* (1:47,3) | `pling`, `pop`, `glimt` |
-| 1:49,3 | varma ringar, nallen blundar och njuter | 20 *Solen är varm på savannen.* | |
-| 1:53,0 | **rakt byte: grön rullgardin**, kritan ritar trädet | 21 *Vad blir det nu?* (1:58,1), 3 s | `krita-ritar` |
-| 2:02,0 | trädet fylls i | 22 *Ett träd!* (2:03,5) | `pling`, `pop` |
-| 2:04,8 | nallen tittar upp mot kronan, som gungar | 23 *Trädet har en platt topp.* (2:05,4) | `prassel-lov` |
-| 2:08,2 | **rakt byte: blå rullgardin**, kritan ritar vattnet | 24 *Och vad blir det nu?* (2:13,2), 3 s | `krita-ritar` |
-| 2:17,4 | vattnet fylls i | 25 *Vatten!* (2:18,9) | `pling`, `pop`, `blubb` |
-| 2:20,2 | den lilla fågeln landar och dricker | 26 *Här dricker djuren.* (2:22,4) | `fagel-pip`, `slurp`, `blubb` |
-| 2:23,2–2:28,7 | nallen dricker kakao ur en gul mugg (**klippet `kakao.mp4` saknas än**, nallen sitter lugnt så länge) | 26b *Och nallen dricker kakao!* (2:25,5) | |
-| 2:28,6 | | 27a *Tack, kritan!* | |
-| 2:30,0–2:31,3 | rullgardinen rullas upp, savannen är tillbaka | – | `prassel-tyg` |
-| 2:31,7 | | 27 *Nu åker vi!* | |
-| 2:32,7–2:34,8 | tut, bussen kör, nallen vänder sig mot fönstret | – | `leksakstut` |
+| 1:23,7–1:26,1 | bussen bromsar och stannar, nallen vänder sig mot oss | – | bussen, motorn sjunker undan |
+| 1:26,6 | | 17a *Nu tar bussen en paus.* | |
+| 1:28,9 | | 17b *Vill du fika och lära dig mer om savannen, nallen?* | |
+| 1:31,8 | nallen blir glad och svarar | – | `brum-gullig-2` |
+| 1:33,9 | | 17c *Ja, vad kul!* | |
+| 1:35,5–1:37,0 | **orange rullgardin** rullas ner bakom nallen, som vänder sig dit | – | `prassel-tyg` |
+| 1:37,2–1:41,7 | kritan flyger in och ritar solen | 17 *Kritan ritar …* (1:37,6) | `krita-ritar` |
+| 1:42,1 | kritan väntar, sedan gisspaus 3 s | 18 *Hm … vad blir det?* | |
+| 1:46,9 | solen fylls i, kritan flyger ut | 19 *En sol!* (1:48,3) | `pling`, `pop`, `glimt` |
+| 1:50,3 | varma ringar, nallen blundar och njuter | 20 *Solen är varm på savannen.* | |
+| 1:54,0 | **rakt byte: grön rullgardin**, kritan ritar trädet | 21 *Vad blir det nu?* (1:59,1), 3 s | `krita-ritar` |
+| 2:03,0 | trädet fylls i | 22 *Ett träd!* (2:04,5) | `pling`, `pop` |
+| 2:05,8 | nallen tittar upp mot kronan, som gungar | 23 *Trädet har en platt topp.* (2:06,4) | `prassel-lov` |
+| 2:09,2 | **rakt byte: blå rullgardin**, kritan ritar vattnet | 24 *Och vad blir det nu?* (2:14,2), 3 s | `krita-ritar` |
+| 2:18,4 | vattnet fylls i | 25 *Vatten!* (2:19,9) | `pling`, `pop`, `blubb` |
+| 2:21,2 | den lilla fågeln landar och dricker | 26 *Här dricker djuren.* (2:23,4) | `fagel-pip`, `slurp`, `blubb` |
+| 2:23,7–2:30,2 | nallen tar fram en gul mugg och dricker kakao, efter fågeln (klunken 2:26,2–2:27,9), glada ögon, ånga över ansiktet | 26b *Och nallen dricker kakao!* (2:26,8) | `slurp-5` (lågt) |
+| 2:30,0 | | 27a *Tack, kritan!* | |
+| 2:31,4–2:32,7 | rullgardinen rullas upp, savannen är tillbaka | – | `prassel-tyg` |
+| 2:33,1 | | 27 *Nu åker vi!* | |
+| 2:34,1–2:36,2 | tut, bussen kör, nallen vänder sig mot fönstret | – | `leksakstut` |
 
 ### Stopp 3, zebran (122–152), `rost-4`
 

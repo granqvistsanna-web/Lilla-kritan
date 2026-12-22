@@ -65,7 +65,7 @@ impl Fika {
             let ut = [f0, f0 + 0.8];                                    // kritan är borta när saken är ifylld
             if i == 0 { slut += 0.6; }                                   // nallen njuter av värmen en stund till
             if k.liv == Liv::Dricker {                                   // nallen dricker efter djuren; klunk = muggen vid munnen, dricker = Malins 26b
-                klunk = fakta + k.fakta + 1.0; dricker = klunk + 0.7; tack = dricker + 1.88 + 1.2; slut = 1e9;
+                klunk = fakta + k.fakta + 1.4; dricker = klunk + 0.6; tack = dricker + 1.88 + 1.3; slut = 1e9;
             }
             let (s, [w, h], m) = (k.s, k.wh, k.mitt);
             let a = [s, 0., 0., s, m[0] - s * w / 2., m[1] - s * h / 2.];

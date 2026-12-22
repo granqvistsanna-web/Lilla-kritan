@@ -7,7 +7,7 @@ i=1; for d in giraffen lejonet zebran elefanten; do
 rm -f $P/lage-*.txt
 for m in 1 svart vitt; do
   l=; [ $m = 1 ] && l=$P/lage
-  (cd utsidan && env UTAN_NALLE=$m ${l:+NALLE_LAGE=$l-vagen-in.txt} cargo run --release -q -- render -o $P/lager/vagen-in-$m.mp4 2>/dev/null)
+  (cd utsidan && env GLID=1 UTAN_NALLE=$m ${l:+NALLE_LAGE=$l-vagen-in.txt} cargo run --release -q -- render -o $P/lager/vagen-in-$m.mp4 2>/dev/null)
   (cd stopp && env UTAN_NALLE=$m STOPP=slut ${l:+NALLE_LAGE=$l-slut.txt} cargo run --release -q -- render -o $P/lager/slut-$m.mp4 2>/dev/null)
 done
 for f in $P/lage-*.txt; do sort -n -u -o $f $f; done

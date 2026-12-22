@@ -17,6 +17,12 @@ def titta(n,a,k0,c,ut=1e9,kut=0.,A=1.2):
     def f(t):
         u=k0+t-a; h=u if u<c else c+A*np.sin((u-c)/A); g=mjuk((t-ut+.8)/.8); return n,h*(1-g)+(kut+t-ut)*g
     return f
+def vinka_klart(a,L=.85,varv=2,ner=.8):
+    """vinken före glidet: upp från vila (klippets ruta 24 → 48), `varv` svängar, och armen helt nere igen efter `ner` s, i vila"""
+    def f(t):
+        u=t-a; e=u-1-varv*L
+        return 'arm',1+max(u,0) if u<1 else 2-.19*(1-np.cos(2*np.pi*(u-1)/L)) if e<0 else 2-1.1*mjuk(e/ner)
+    return f
 def vinka(a,k0=.7,varv=2):
     """armen upp (klippet arm, ruta 48), `varv` lugna svängar mellan ruta 48 och 39, och samma väg ner igen"""
     L=1.12
@@ -50,9 +56,9 @@ B0=[1.6,7.9,13.4,19.0,24.2,27.9]
 def travhopp(t,a=16.39,b=20.55): return -9*abs(np.sin(np.pi*1.3*(t-13.24)))*fonster(t,a,b,.3)       # nallen studsar på vartannat hovslag (2,6/s)
 F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-tider.txt'))} if os.path.exists('plattor/fika-tider.txt') else {}      # fikapausens tider
 DELAR=dict(
-  vagen_in=dict(film='lager/vagen-in',ute=9.8,kam=lambda t:(0,960,540,1,2.5*np.sin(2*np.pi*1.7*(t+7.6))*mjuk((t+7.6-19.5)/1.5)),
-    klipp=[(0,titta('buss-3',0,2.4,3.7,4.7,4.4),'klipp'),(6.5,vinka(6.5,.5),'mjuk'),(9.8,lugn(9.8),'klipp'),(11.3,bortat(11.3),'mjuk')],
-    glad=[(9.0,10.6)],blink=[1.2,3.6,6.9,8.4,11.0]),
+  vagen_in=dict(film='lager/vagen-in',ute=11.0,glid=(9.8,11.0),kam=lambda t:(0,960,540,1,2.5*np.sin(2*np.pi*1.7*(t+6.6))*mjuk((t+6.6-19.5)/1.5)),      # glidet genom fönstret: ../utsidan med GLID=1, allt efter 1 s senare
+    klipp=[(0,titta('buss-3',0,2.4,3.7,4.7,4.4),'klipp'),(6.5,vinka_klart(6.5),'mjuk'),(9.75,lugn(9.75),'mjuk'),(12.3,bortat(12.3),'mjuk')],
+    glad=[(8.5,9.95)],blink=[1.2,3.6,6.9,11.6]),
   giraffen=dict(film='giraffen',kam='giraff',nara=(15.44,19.97),
     klipp=[(0,bortat(-2.3),'klipp'),(6.5,titta('buss-1',8.0,.9,4.2),'klipp'),(15.44,fram('stracker',15.44,.7),'klipp'),(19.97,vinka(20.3),'klipp'),(25.3,bortat(25.3),'mjuk')],
     glad=[(10.4,11.7),(20.4,22.2)],blink=[1.6,7.9,13.4,16.0,19.2,24.6]),
@@ -71,13 +77,13 @@ DELAR=dict(
 # fikapausen (fika/): tiderna ur fika/src/main.rs (TIDER). kakao.mp4 används när det är spårat (spara-ansikte.py), annars en lugn klunkfri stund
 if F:
     def franfonstret(t): k=111-24*1.35*t; return ('aker-loop',(k-88)/24) if k>=88 else ('slut-tur',max(k,0)/24)      # vänder sig från fönstret: samma bilder baklänges, från lejonstoppets sista ruta
-    har=os.path.exists('klipp/720/kakao.npz'); K0=F['klunk']-1.6; T0,V0,V1,V2,V3=F['ner0']-.1,F['fakta_0']+.1,F['inn_1']-.2,F['liv_1']-.05,F['inn_2']-.1; N,U=F['tack']+.1,F['upp0']+.2
+    har=os.path.exists('klipp/720/kakao.npz'); K0=F['klunk']-(3. if har else 1.6); T0,V0,V1,V2,V3=F['ner0']-.1,F['fakta_0']+.1,F['inn_1']-.2,F['liv_1']-.05,F['inn_2']-.1; N,U=F['tack']+.1,F['upp0']+.2
     kakao=(lambda t:('kakao',min(max((t-K0)*24,0),191)/24)) if har else andas(K0,N)
     DELAR['fika']=dict(film='fika',kam='fika',                          # alla mjuka byten möts i exakt vila framifrån
       klipp=[(0,franfonstret,'klipp'),(4.2,andas(4.2,T0),'mjuk'),(T0,tittafram(T0,V0),'mjuk'),(V0,andas(V0,V1),'mjuk'),(V1,tittafram(V1,V2),'mjuk'),
              (V2,tidkarta('stracker',(V2,0),(V2+1.05,42),(V2+1.65,56),(F['sakslut_1']-1.5,75),(F['sakslut_1']-1.1,56),(V3,0)),'mjuk'),
              (V3,tittafram(V3,K0),'mjuk'),(K0,kakao,'mjuk'),(N,andas(N,U),'mjuk'),(U,bortat(U),'mjuk')],
-      glad=[(F['brum']-.2,F['ner0']-.1),(F['pop_0'],F['fakta_0']-.1),(F['pop_1'],F['liv_1']-.05),(F['pop_2'],F['liv_2']+.6),(F['dricker'],F['tack']+1.6)],
+      glad=[(F['brum']-.2,F['ner0']-.1),(F['pop_0'],F['fakta_0']-.1),(F['pop_1'],F['liv_1']-.05),(F['pop_2'],F['liv_2']+.6),(F['klunk']-.1,F['klunk']+1.75),(F['tack']-.1,F['tack']+1.6)],
       blunda=[(F['fakta_0'],F['sakslut_0']-.35)],blink=[2.9,F['ner1']+.5,F['fraga_0']+.4,F['fraga_1']+1.2,F['fraga_2']+.8,F['liv_2']+1.7]+([] if har else [K0+1.]))
 def klart(d):
     d.setdefault('nara',(9e9,9e9)); d.setdefault('ute',-1); d.setdefault('hopp',lambda t:0.)
@@ -132,6 +138,8 @@ def ansikte(bild,inne,djup,q,i,namn,M,sk,min_):
     ox,oy=int(o[0]),int(o[1]); a0,b0=max(oy,0),max(ox,0); a1,b1=min(oy+n,H),min(ox+n,W)
     if a1<=a0 or b1<=b0: return
     ruta=bild[a0:a1,b0:b1]; ins=inne[a0:a1,b0:b1]; pals=ins*np.clip((135-ruta[...,2])/20,0,1)     # pals: utan nosplattan
+    munp=None
+    if namn=='kakao': pals=pals*np.clip((178-ruta[...,1])/12,0,1); munp=ins*np.clip((ruta[...,2]-112)/16,0,1)      # muggen och tassarna ligger framför kinderna och munnen
     def pa(mask,f,k=1.,var=None):
         w=(mask[a0-oy:a1-oy,b0-ox:b1-ox]*(ins if var is None else var)*k)[...,None].astype(np.float32); ruta[:]=ruta*(1-w)+np.array(f,np.float32)*w
     egen='j0' in q and i>=int(q['j0']); mun=float(q['mun'][i]) if 'mun' in q else 1.     # slut-tur: Flows ögon, och kind och mun som följer med runt (bygg-slut.py)
@@ -158,15 +166,17 @@ def ansikte(bild,inne,djup,q,i,namn,M,sk,min_):
     Q=lambda x,yy:T(q['n'][i]+nb*(x*u+yy*v))
     g=max(gasp,.5*forv); br=.45*(1.04 if glad else 1); tj=2.1*sk
     def le(x): k=br*(1-.32*max(f,0) if x>0 else 1)*(1 if mun==1 else mun**(2 if x>0 else .7)); return Q(lut+x*k,.38-.22*abs(x)**2.6)
-    pa(pe.linje([Q(0,-.05),Q(lut*.6,.12),Q(lut,.38 if g<.05 else .2)],tj),MUN)
-    if g<.05: pa(pe.linje([le(x) for x in np.linspace(-1,1,21)],tj),MUN)
+    pa(pe.linje([Q(0,-.05),Q(lut*.6,.12),Q(lut,.38 if g<.05 else .2)],tj),MUN,var=munp)
+    if g<.05: pa(pe.linje([le(x) for x in np.linspace(-1,1,21)],tj),MUN,var=munp)
     else:                                                           # runt O (gäspningen, häpen): en öppen mun strax under nosen
         ho=nb*(.06+.36*g)*sk; bb=nb*(.13+.17*g)*sk*(1-.15*max(f,0)); C=Q(lut*1.6,.19+.06+.36*g); mm=pe.ell(C,(bb,ho),q['nr'][i]); pa(mm,MUN)
         if g>.4: pa(np.minimum(mm,pe.ell(C+v*ho*.75,(bb*.72,ho*.55),q['nr'][i])),(226,112,112),mjuk((g-.4)/.3))
 def nalle(d,namn,kt,t):
     x,q=rutor(namn),sparat(namn); k=x.shape[2]/640; i=int(np.clip(round(kt*24),0,len(x)-1)); vrid=0.; ute=t<d['ute']; im=x[i]
     if ute:                                                         # utifrån: huvudet på samma plats och 15 % större och lite längre ner än 3D-nallens (Sanna 22/12: "make bear a bit bigger and move down a bit"; lage-*.txt: halsens punkt och huvudets höjd)
-        _,mx,my,hh,vrid=d['lage'](t); sk=.0108*1.15*hh; M=np.array([mx+(.17 if t>d.get('iris',1e9)-1e-3 else .02)*hh-316*sk,my+.375*hh-205*sk])
+        _,mx,my,hh,vrid=d['lage'](min(t,d['glid'][0]-1/FPS) if 'glid' in d else t); sk=.0108*1.15*hh; M=np.array([mx+(.17 if t>d.get('iris',1e9)-1e-3 else .02)*hh-316*sk,my+.375*hh-205*sk])
+        if 'glid' in d and t>d['glid'][0]:                          # samma nalle hela vägen: huvudet går mjukt från platsen i bussfönstret till platsen inne i bussen
+            a,b=d['glid']; e=mjuk((t-a)/(b-a)); h=np.array([316.,125.]); p=(M+sk*h)*(1-e)+(np.array([X0,Y0])+SK*h)*e; sk=sk*(1-e)+SK*e; M=p-sk*h
     else:
         _,cx,cy,z,g=d['kam'](t); nara=d['nara'][0]-1e-3<=t<d['nara'][1]-1e-3; sk=SK*(1.48 if nara else z)
         M=np.array([900-335*sk,105-28*sk]) if nara else np.array([W/2+z*(X0-cx),H/2+z*(Y0-cy)+g*z])          # närbilden: samma storlek och plats i alla stopp

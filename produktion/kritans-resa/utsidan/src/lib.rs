@@ -51,6 +51,16 @@ const SLUT: f64 = 13.6;
 /// fönsterbilden: provets klocka = delens + PROV_T (bussen står still i provet 13–19,5 och kör igen 19,5)
 const PROV_T: f64 = 19.5 - T_GAS;
 
+// ---- glidet genom fönstret (GLID=1, för nallen ur Flow: ../nalle-flow; Sanna 22/12: "Glide through window") ----
+// i stället för det raka klippet åker kameran rakt fram genom bussen, tills bortre väggens fönster är fönsterbildens ruta. Allt efter kommer GLID_D senare
+const GLID: [f64; 2] = [9.8, 11.0];
+pub const GLID_D: f64 = 1.0;
+/// kamerans slut: bortre fönstrets öppning är 1848 px bred och mitt på y 500, som rutan i fönsterbilden
+const K2: [f32; 3] = [-0.073, 0.1605, 0.0683];
+/// landskapet utanför ligger så här mycket längre åt vänster (helbildens px), så att det är samma kullar som i fönsterbilden
+const GLID_BG: f64 = -657.;
+fn glid() -> bool { std::env::var("GLID").is_ok() }
+
 // ---- bussen och kameran (m, glTF: Y upp, bussen kör mot +X, kameran tittar mot −Z) ----
 const X0: f32 = -1.0;                   // bussens mitt i första bildrutan (utanför bild till vänster)
 const R_HJUL: f32 = 0.05;
@@ -212,13 +222,15 @@ impl VagenIn {
             let bg = std::env::var("NALLE_ENSAM").unwrap_or_default();   // "svart" eller "vitt": två bilder, alfa ur skillnaden
             return fframes::svgr!(<g><rect width="1920" height="1080" fill={if bg == "svart" { "#000" } else { "#FFF" }} /><g transform={tr}>{nalle}</g></g>);
         }
+        // skuggan under bussen lade sig som en brun slöja över hela närbilden: med GLID tonas den ut under åkningen in
+        let (ry, skugga) = if !glid() { (ry, 0.32) } else if k.z <= 0.21 { (1., 0.) } else { (ry, 0.32 * mjuk((k.z as f64 - 0.3) / 0.5)) };
         fframes::svgr!(<g>
             <filter id="bussskugga" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation={(ry * 0.35).to_string()} /></filter>
             <clipPath id="hal-nara-n"><path d={self.hal(k, bt, NALLE_F, B / 2. + LIST_UT)} /></clipPath>
             <clipPath id="hal-mitt-n"><path d={self.hal(k, bt, NALLE_F, B / 2. - VAGG)} /></clipPath>
             <clipPath id="hal-nara-s"><path d={self.hal(k, bt, SACK_F, B / 2. + LIST_UT)} /></clipPath>
             <clipPath id="hal-mitt-s"><path d={self.hal(k, bt, SACK_F, B / 2. - VAGG)} /></clipPath>
-            <ellipse cx={sm[0]} cy={sm[1] - ry * 0.2} rx={(sh[0] - sv[0]) / 2.} ry={ry} fill="#8A5A28" opacity="0.32" filter="url(#bussskugga)" />
+            <ellipse cx={sm[0]} cy={sm[1] - ry * 0.2} rx={(sh[0] - sv[0]) / 2.} ry={ry} fill="#8A5A28" opacity={skugga} filter="url(#bussskugga)" />
             <image href={bild.href()} x="0" y="0" width="1920" height="1080" />
             // nallen och ryggsäcken syns bara genom hålet: klippta till öppningen i bussens mitt och i den närmaste sidan
             <g clip-path="url(#hal-nara-n)"><g clip-path={if mask_n { "none" } else { "url(#hal-mitt-n)" }}><g transform={nalle_tr}>{nalle}</g></g></g>
@@ -227,6 +239,64 @@ impl VagenIn {
     }
     /// nallens huvud i bild (mitten) för kameran k: kritirisen siktar dit
     pub fn nalle_px(&self, k: Vec3, xb: f32) -> [f64; 2] { let (fx, fw) = FONSTER[NALLE_F]; self.px(k, vec3(xb + fx - fw + 0.032, FONSTER_Y - 0.015, Z_INNE)) }
+
+    /// platsens bakgrund i helbildens px. Med GLID flyttad åt vänster, med samma bild spegelvänd efter (som i fönsterbilden)
+    fn bakgrund<'a>(&self, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let Some(im) = ctx.get_image(self.lager.bakgrund) else { return Svgr::empty() };
+        if !glid() { return fframes::svgr!(<image href={im.href()} x="0" y="-20" width="1920" height="1100" preserveAspectRatio="xMidYMid slice" />); }
+        let b = 1100. * 1640. / 923.; let x = GLID_BG - (b - 1920.) / 2.;
+        fframes::svgr!(<g><image transform={format!("translate({:.2} -20) scale(-1 1)", x + 2. * b)} href={im.href()} width={b + 1.5} height="1100" preserveAspectRatio="none" /><image href={im.href()} x={x} y="-20" width={b} height="1100" preserveAspectRatio="none" /></g>)
+    }
+    /// glidet: kameran går fram genom bussen (jämn zoom mot bortre väggen, mjuk start och stopp). Landskapet i bortre fönstret är hela tiden
+    /// fönsterbildens, på den plats där utsidans kullar låg. Fönstrets list byts mot träramen när rörelsen är som snabbast
+    fn glider<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let u = kl((t - GLID[0]) / (GLID[1] - GLID[0]));
+        let e = u * u * u * (u * (6. * u - 15.) + 10.);
+        let bort = -(B / 2. + LIST_UT);
+        let (d0, d1) = (K1[2] - bort, K2[2] - bort);
+        let d = d0 * (d1 / d0).powf(e as f32);
+        let g = (d0 - d) / (d0 - d1);
+        let k = vec3(K1[0] + (K2[0] - K1[0]) * g, K1[1] + (K2[1] - K1[1]) * g, d + bort);
+        // landskapet: i början utsidans skala (1,14 kring bildens mitt), i slutet fönsterbildens
+        let r = 1.1415 + (1. - 1.1415) * e;
+        let land_tr = format!("translate({:.3} {:.3}) scale({r:.5})", 960. * (1. - r), -47.7 * (1. - e));
+        let klocka = t - GLID_D + PROV_T;
+        // öppningen i bortre väggen → rutan i fönsterbilden (36, 30, 1848 × 940)
+        let (a, b) = (self.px(k, vec3(FONSTER[0].0 - 0.0575, FONSTER_Y + 0.0275, bort)), self.px(k, vec3(FONSTER[0].0 + 0.0575, FONSTER_Y - 0.0275, bort)));
+        let sx = (b[0] - a[0]) / 1848.; let sy0 = (b[1] - a[1]) / 940.; let sy = sy0 + (sx - sy0) * e;
+        let sl = mjuk((e - 0.9) / 0.1);                                 // de sista bråkdelarna landar exakt på rutan
+        let (sx, sy) = (sx + (1. - sx) * sl, sy + (1. - sy) * sl);
+        let (cx, cy) = ((a[0] + b[0]) / 2., (a[1] + b[1]) / 2.); let (cx, cy) = (cx + (960. - cx) * sl, cy + (500. - cy) * sl);
+        let ram_tr = format!("translate({cx:.3} {cy:.3}) scale({sx:.5} {sy:.5}) translate(-960 -500)");
+        let w = mjuk((e - 0.32) / 0.36);
+        let delning = self.px(k, vec3(-0.008, 0., bort))[0];            // väggen mellan de två bortre fönstren: till höger syns utsidans egna lager
+        let nos_l = Lage { x: 0., hopp: 0., nos: 0., rull: -X0 };
+        let (bg_tr, _) = self.lager_tr(k, Z_BG); let (sak_tr, _) = self.lager_tr(k, Z_SAKER);
+        let saker: Vec<Svgr<'a>> = self.lager.saker.iter().filter_map(|s| ctx.get_image(s.fil).map(|im|
+            fframes::svgr!(<image href={im.href()} x={s.x - s.h * s.bh / 2.} y={s.y - s.h} width={s.h * s.bh} height={s.h} />))).collect();
+        // nallens mask (svart/vitt) ligger framför ramen: han är närmare än bortre väggen
+        let mask = match std::env::var("UTAN_NALLE").as_deref() {
+            Ok(v @ ("svart" | "vitt")) => { let f = if v == "svart" { "#000" } else { "#FFF" };
+                if k.z < 0.1 { fframes::svgr!(<rect width="1920" height="1080" fill={f} />) }
+                else { fframes::svgr!(<g><clipPath id="hal-glid"><path d={self.hal(k, (Vec3::ZERO, Quat::IDENTITY), NALLE_F, B / 2. + LIST_UT)} /></clipPath><g clip-path="url(#hal-glid)"><rect width="1920" height="1080" fill={f} /></g></g>) } }
+            _ => Svgr::empty(),
+        };
+        fframes::svgr!(<g>
+            <g transform={bg_tr}>{self.bakgrund(ctx)}</g>
+            <g transform={sak_tr}>{saker}</g>
+            <clipPath id="till-vanster"><rect x="-200" y="-200" width={delning + 200.} height="1500" /></clipPath>
+            <g clip-path="url(#till-vanster)"><g transform={land_tr.clone()}>{self.prov.landskap(klocka, ctx)}</g></g>
+            {self.rita_buss(k, t, nos_l, Ute::default(), ctx)}
+            <g opacity={w}>
+                <filter id="vaggkant" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="8" /></filter>
+                <g transform={ram_tr.clone()}><rect x="-125" y="-90" width="2170" height="1180" rx="190" fill="#DC6448" filter="url(#vaggkant)" /><rect x="26" y="20" width="1868" height="960" rx="66" fill="#E9B444" /></g>   // döljer den gamla listen runt träramen
+                <clipPath id="ruta-glid"><rect transform={ram_tr.clone()} x="36" y="30" width="1848" height="940" rx="60" /></clipPath>
+                <g clip-path="url(#ruta-glid)"><g transform={land_tr}>{self.prov.landskap(klocka, ctx)}</g></g>
+                <g transform={ram_tr}>{self.prov.ram(ctx)}</g>
+            </g>
+            {mask}
+        </g>)
+    }
 
     fn utsidan<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let k = kamera_pos(t);
@@ -238,7 +308,7 @@ impl VagenIn {
         let (bg_tr, _) = self.lager_tr(k, Z_BG);
         let (sak_tr, sak_s) = self.lager_tr(k, Z_SAKER);
         let (tuv_tr, tuv_s) = self.lager_tr(k, Z_TUVOR);
-        let bg = ctx.get_image(self.lager.bakgrund).map(|im| fframes::svgr!(<image href={im.href()} x="0" y="-20" width="1920" height="1100" preserveAspectRatio="xMidYMid slice" />));
+        let bg = self.bakgrund(ctx);
         let saker: Vec<Svgr<'a>> = self.lager.saker.iter().filter_map(|s| ctx.get_image(s.fil).map(|im|
             fframes::svgr!(<image href={im.href()} x={s.x - s.h * s.bh / 2.} y={s.y - s.h} width={s.h * s.bh} height={s.h} />))).collect();
         let tuvor: Vec<Svgr<'a>> = self.lager.tuvor.iter().enumerate().map(|(i, &(x, s))| {
@@ -265,7 +335,7 @@ impl VagenIn {
                 <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro + 3} result="brus" />
                 <feDisplacementMap in="SourceGraphic" in2="brus" scale={(2.5 / tuv_s).to_string()} xChannelSelector="R" yChannelSelector="G" />
             </filter>
-            <g transform={bg_tr}>{Svgr::from(bg)}</g>
+            <g transform={bg_tr}>{bg}</g>
             <g transform={sak_tr}><g filter="url(#boil-sak)">{saker}</g></g>
             {buss}
             <g transform={tuv_tr}><g filter="url(#boil-tuva)">{tuvor}</g></g>
@@ -277,7 +347,7 @@ impl Video for VagenIn {
     const FPS: usize = 30;
     const WIDTH: usize = WIDTH;
     const HEIGHT: usize = HEIGHT;
-    fn duration(&self) -> Duration<'_> { Duration::Seconds(SLUT as f32) }
+    fn duration(&self) -> Duration<'_> { Duration::Seconds((SLUT + if glid() { GLID_D } else { 0. }) as f32) }
     fn audio(&self) -> AudioMap<'_> {
         let s = |t: f64| Second(t as f32);
         // savannens platsmatta (assets/ljud/effekter/savannmatta, ElevenLabs 21/12, Sanna: "savanna sound to use as low backdrop"):
@@ -318,9 +388,10 @@ impl Video for VagenIn {
     }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.seconds() as f64;
-        let inne = if t < T_KLIPP { self.utsidan(t, ctx) } else { self.prov.bild(t + PROV_T, false, ctx) };
+        let (klocka, inne) = if glid() && t >= GLID[0] - 1e-3 { let p = t - GLID_D + PROV_T; (p, if t < GLID[1] - 1e-3 { self.glider(t, ctx) } else { self.prov.bild(p, false, ctx) }) }
+            else { (t + PROV_T, if glid() || t < T_KLIPP { self.utsidan(t, ctx) } else { self.prov.bild(t + PROV_T, false, ctx) }) };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-            {self.prov.defs(t + PROV_T)}
+            {self.prov.defs(klocka)}
             <rect width="1920" height="1080" fill="#F6EFE4" />
             {inne}
         </svg>)

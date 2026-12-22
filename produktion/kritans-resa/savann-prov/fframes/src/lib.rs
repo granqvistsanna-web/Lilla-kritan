@@ -1050,6 +1050,21 @@ impl Prov {
         let katt = if std::env::var("UTAN_NALLE").is_ok() { Svgr::empty() } else { self.katt3d(t, false, Some(ute), zoom).0 };
         self.bild_inre(gung, self.utsikt_med(t, s, fri, landskap, ctx), katt, over, zoom, ctx)
     }
+    /// för glidet genom fönstret (../../utsidan, GLID=1): bara landskapet i bildens px, som i `bild` när bussen står still
+    pub fn landskap<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let s = RUTA[2] / FW; let ut = format!("translate({} {}) scale({s:.4})", RUTA[0], RUTA[1]);
+        fframes::svgr!(<g transform={ut}>{self.utsikt(t, ctx)}</g>)
+    }
+    /// för glidet: fönstrets träram (samma bild och plats som i `bild_inre`), med mjuk ytterkant så att den smälter ihop med den röda väggen
+    pub fn ram<'a>(&self, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (x, y, w, h) = (RUTA[0], RUTA[1], RUTA[2], RUTA_H); let (fsx, fsy) = (w / 1661., h / 827.);
+        let (ix, iy, iw, ih) = (x - 129. * fsx, y - 125. * fsy, 1920. * fsx, 1080. * fsy);
+        ctx.get_image("buss-fonster-ny.png").map(|im| fframes::svgr!(<g>
+            <filter id="ramkant" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="16" /></filter>
+            <mask id="ramen" maskUnits="userSpaceOnUse" x={ix} y={iy} width={iw} height={ih}><rect x={ix + 42.} y={iy + 42.} width={iw - 84.} height={ih - 84.} rx="60" fill="#FFFFFF" filter="url(#ramkant)" /></mask>
+            <g mask="url(#ramen)"><image href={im.href()} x={ix} y={iy} width={iw} height={ih} preserveAspectRatio="none" /></g>
+        </g>)).into()
+    }
     /// fönstret i fönstrets px → bild (för stoppen)
     pub fn i_bild(p: [f64; 2]) -> [f64; 2] { let s = RUTA[2] / FW; [RUTA[0] + p[0] * s, RUTA[1] + p[1] * s] }
 
