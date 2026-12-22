@@ -1,5 +1,5 @@
 {
- "at": 1797976911,
+ "at": 1797976920,
  "jobb": [
   {
    "text": "riggtest.py",
@@ -122,7 +122,8 @@
   {
    "text": "riggtest.py",
    "vad": "render",
-   "koad": 1797976663
+   "koad": 1797976663,
+   "start": 1797976920
   },
   {
    "text": "produktion/youtube/mix/gissa-prov-lugn/satt-ihop.sh",
