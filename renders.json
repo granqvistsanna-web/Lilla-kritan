@@ -1,5 +1,5 @@
 {
- "at": 1797983523,
+ "at": 1797983582,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -87,14 +87,6 @@
    "kod": 0
   },
   {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1797981351,
-   "start": 1797981366,
-   "slut": 1797981629,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/alfabet/abc-v-recept-3/abc-v-recept-3.mp4",
    "vad": "render",
    "koad": 1797981630,
@@ -146,7 +138,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1797983466,
-   "start": 1797983466
+   "start": 1797983466,
+   "slut": 1797983581,
+   "kod": 0
   }
  ]
 }
