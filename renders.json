@@ -1,5 +1,5 @@
 {
- "at": 1797977771,
+ "at": 1797977773,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -56,11 +56,6 @@
    "start": 1797977663,
    "slut": 1797977706,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797977455
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/prenumerera/prenumerera-en.mp4",
