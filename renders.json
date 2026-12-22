@@ -1,14 +1,6 @@
 {
- "at": 1797950538,
+ "at": 1797950592,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797948033,
-   "start": 1797948033,
-   "slut": 1797948096,
-   "kod": 0
-  },
   {
    "text": "rendera-nalle.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "sätter ihop",
    "koad": 1797950484,
-   "start": 1797950484
+   "start": 1797950484,
+   "slut": 1797950592,
+   "kod": 0
   }
  ]
 }
