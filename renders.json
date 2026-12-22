@@ -1,14 +1,6 @@
 {
- "at": 1797964749,
+ "at": 1797964750,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/farma-mix-pl/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797959638,
-   "start": 1797959638,
-   "slut": 1797960243,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -23,14 +15,6 @@
    "koad": 1797960235,
    "start": 1797960235,
    "slut": 1797961189,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/zwierzatka-mix-pl/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797960244,
-   "start": 1797960244,
-   "slut": 1797960845,
    "kod": 0
   },
   {
@@ -125,13 +109,17 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797964748,
-   "start": 1797964748
+   "start": 1797964748,
+   "slut": 1797964749,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797964748,
-   "start": 1797964748
+   "start": 1797964748,
+   "slut": 1797964749,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
