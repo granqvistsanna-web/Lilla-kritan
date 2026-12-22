@@ -1,14 +1,6 @@
 {
- "at": 1797958866,
+ "at": 1797958908,
  "jobb": [
-  {
-   "text": "produktion/youtube/prenumerera/prenumerera.mp4",
-   "vad": "sätter ihop",
-   "koad": 1797956170,
-   "start": 1797956170,
-   "slut": 1797956253,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "bygg.py",
    "vad": "render",
    "koad": 1797958864,
-   "start": 1797958864
+   "start": 1797958864,
+   "slut": 1797958907,
+   "kod": 0
   },
   {
    "text": "val_rigg.py",
