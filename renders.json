@@ -1,5 +1,5 @@
 {
- "at": 1797971611,
+ "at": 1797971717,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1797971136,
    "start": 1797971212,
    "slut": 1797971227,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/sang-intro-v2/render.sh",
-   "vad": "render",
-   "koad": 1797971149,
-   "start": 1797971195,
-   "slut": 1797971225,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/stopp/../nalle-flow/plattor/salen-utan-nalle.mp4",
    "vad": "render",
    "koad": 1797971609,
-   "start": 1797971609
+   "start": 1797971609,
+   "slut": 1797971717,
+   "kod": 0
   }
  ]
 }
