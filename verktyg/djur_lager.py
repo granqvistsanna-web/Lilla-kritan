@@ -12,7 +12,8 @@
   "delar": {"body": {"bit": "body", "hojd": px, "fast": [fx, fy], "plats": [x, y], "vrid": grader moturs, "spegla": false, "mork": 1, "smal": 1}}
         fast = vridpunkten i bitens ruta, plats = var den hamnar i riggens 1024; "bit" utelämnas om den heter som delen
   "kopplad": {"nabb-under": "huvud"},   följer en annan dels vridning
-  "sjalvkant": [...]                    delar vars vita kant tas bort där de ligger på en annan del (bara kritlinjen)
+  "sjalvkant": {"huvud": ["ora"]}       delar vars vita kant tas bort där de ligger på andra delar (bara kritlinjen)
+  "ren_kant": ["huvud"]                 delar med fina spetsar: teckningen lämnas helt orörd och kanten läggs utanför
   "bakom_gren": ["svans"]               delar som hänger bakom grenen eller lianen (först i "lager")
   "ansikte": {"pa": "huvud", "oga": [fx, fy, r], "kind": [fx, fy, r], "mun": [fx, fy, bredd], "mun_lyft": 0}   (oga och kind får vara listor av flera) andel av delens ruta, r och bredd av bredden
   "poser": [{}, {"huvud": 8, "bl": 0}]  proven i prov.jpg: grader per del, bl 0 = blundar, "dolj": [delar], "visa": [delar]
@@ -56,10 +57,18 @@ def lagg(im, d):
     return a
 
 
-def kant(a, utan=None):
+def kant_ren(a, utan):
+    """Vit kant utan att röra teckningen, för delar med fina spetsar (apans tofs) som tunn_kant.ny_alfa förstör."""
+    Z = 3; f = np.asarray(Image.fromarray(a[..., 3]).resize((a.shape[1] * Z, a.shape[0] * Z), Image.BICUBIC)) > 127
+    al = np.asarray(Image.fromarray(((ndimage.distance_transform_edt(~f) <= KANT * Z) * 255).astype(np.uint8)).resize((a.shape[1], a.shape[0]), Image.BOX)) / 255
+    if utan is not None: v = np.clip(2 * ndimage.gaussian_filter(utan.astype(float), 2), 0, 1); al = al * (1 - v) + np.minimum(al, a[..., 3] / 255) * v
+    v = a[..., 3:] / 255; return np.dstack([a[..., :3] * v + 255 * (1 - v), al * 255]).astype(np.uint8)
+
+
+def kant(a, utan=None, gor=None):
     """Bara rutan runt delen räknas (mycket snabbare än hela 1024)."""
     ys, xs = np.nonzero(a[..., 3]); r = np.s_[max(0, ys.min() - 32):ys.max() + 33, max(0, xs.min() - 32):xs.max() + 33]
-    ut = np.zeros_like(a); ut[..., :3] = 255; ut[r] = kant_(a[r].copy(), None if utan is None else utan[r]); return ut
+    ut = np.zeros_like(a); ut[..., :3] = 255; ut[r] = (gor or kant_)(a[r].copy(), None if utan is None else utan[r]); return ut
 
 
 def kant_(a, utan):
@@ -76,8 +85,8 @@ def bygg(m, namn):
     for k, f in S.get('egna', {}).items(): b[k] = bitar(m / f, {k: [.5, .5]})[k]
     A = {k: lagg(b[d.get('bit', k)], d) for k, d in S['delar'].items()}
     for k, a in A.items():
-        utan = tunn_kant.fyllning(A[S['sjalvkant'][k]]) if k in S.get('sjalvkant', {}) else None
-        Image.fromarray(kant(a, utan)).save(m / 'cut' / f'{namn}-{k}.png', optimize=True)
+        pa = S.get('sjalvkant', {}).get(k, []); utan = np.any([tunn_kant.fyllning(A[q]) for q in ([pa] if isinstance(pa, str) else pa)], axis=0) if pa else None
+        Image.fromarray(kant(a, utan, kant_ren if k in S.get('ren_kant', []) else None)).save(m / 'cut' / f'{namn}-{k}.png', optimize=True)
         al = a[[0, -1]][..., 3].any() or a[:, [0, -1]][..., 3].any()
         if al: print('OBS: går utanför riggens ruta:', k)
     f = S['ansikte']; ys, xs = np.nonzero(A[f['pa']][..., 3] > 128); x0, y0, w, h = xs.min(), ys.min(), np.ptp(xs), np.ptp(ys)

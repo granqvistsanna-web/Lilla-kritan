@@ -105,14 +105,14 @@
    ]
   },
   "ora": {
-   "hojd": 126,
+   "hojd": 142,
    "fast": [
     0.2,
     0.9
    ],
    "plats": [
-    614,
-    262
+    566,
+    266
    ],
    "vrid": -45
   },
@@ -140,14 +140,14 @@
   },
   "ora-bort": {
    "bit": "ora",
-   "hojd": 126,
+   "hojd": 142,
    "fast": [
     0.8,
     0.9
    ],
    "plats": [
-    386,
-    262
+    434,
+    266
    ],
    "vrid": 45,
    "spegla": true
@@ -211,5 +211,14 @@
  ],
  "egna": {
   "huvud": "huvud-fram.jpeg"
- }
+ },
+ "sjalvkant": {
+  "huvud": [
+   "ora",
+   "ora-bort"
+  ]
+ },
+ "ren_kant": [
+  "huvud"
+ ]
 }

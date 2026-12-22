@@ -11,7 +11,7 @@ import djur_lager
 from djur_lager import mjuk, fonster
 
 W, H, S = 1280, 720, 0.66          # S: riggens 1024 -> bild
-HAND, LX, TOPP = (201, 250), 480, -260               # handen på lianen (rigg), lianens x och fäste i bild
+HAND, LX, TOPP = (203, 184), 480, -260               # handen på lianen (rigg), lianens x och fäste i bild
 theta = lambda t: 8 * fonster(t, 4, 10, 1.2) * np.sin((t - 4) * 2 * np.pi / 3)      # lianens vinkel, en sväng = 3 s
 slap = lambda t, sen, k: k * (theta(t - sen) - theta(t))                              # delen kommer efter lianen
 
@@ -28,7 +28,7 @@ def bild(t):
     im = D.rita(lage(t)).rotate(slap(t, .15, .5), center=HAND, resample=Image.BICUBIC)      # kroppen hänger efter, kring handen
     s = S * (1 + .08 * np.sin(np.pi * min(1, max(0, (t - 3) / .45)))); n = round(1024 * s); im = im.resize((n, n), Image.LANCZOS)
     lag = Image.new('RGBA', (W, H + 120)); d = ImageDraw.Draw(lag); d.rectangle([LX - 8, 0, LX + 8, H + 120], fill='#7FA653', outline='#55743A', width=3)
-    lag.alpha_composite(im, (round(LX - HAND[0] * s), round(200 - HAND[1] * s)))
+    lag.alpha_composite(im, (round(LX - HAND[0] * s), round(150 - HAND[1] * s)))
     f = Image.new('RGBA', (W, H), djur_lager.BOTTEN); f.alpha_composite(lag.rotate(theta(t), center=(LX, TOPP), resample=Image.BICUBIC).crop((0, 0, W, H)))
     return f.convert('RGB')
 
