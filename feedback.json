@@ -26365,9 +26365,10 @@
   "sec": 193,
   "tags": [],
   "note": "start counting here instead of 1 2",
-  "fixed": false,
+  "fixed": true,
   "at": 1797965170622,
-  "render": "2026-12-22 19:01 (3:00: kritan ritar fyra nya stenar (Flow, olika höga, svagt olika färg) och lilla dinon hoppar på dem. Titeln lägre.)"
+  "render": "2026-12-22 19:01 (3:00: kritan ritar fyra nya stenar (Flow, olika höga, svagt olika färg) och lilla dinon hoppar på dem. Titeln lägre.)",
+  "fixedAt": 1797966261628
  },
  "ilxuj1hvypmxz21o4l": {
   "ep": "dinoland-1",
