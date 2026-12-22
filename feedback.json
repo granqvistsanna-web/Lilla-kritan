@@ -26376,8 +26376,9 @@
   "sec": 196,
   "tags": [],
   "note": "polish jump animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1797965180517,
-  "render": "2026-12-22 19:01 (3:00: kritan ritar fyra nya stenar (Flow, olika höga, svagt olika färg) och lilla dinon hoppar på dem. Titeln lägre.)"
+  "render": "2026-12-22 19:01 (3:00: kritan ritar fyra nya stenar (Flow, olika höga, svagt olika färg) och lilla dinon hoppar på dem. Titeln lägre.)",
+  "fixedAt": 1797966265035
  }
 }
