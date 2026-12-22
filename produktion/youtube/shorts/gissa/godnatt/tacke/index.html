@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – täcke</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+const { sick, ruta, FARG:F } = gissa;
+const REK = 'produktion/youtube/shorts/gissa/godnatt/tacke';
+const K = await (await fetch('/'+REK+'/kontur.json')).json();
+const [x,y,w,h] = K.bbox, R = ruta(1254,1254,[x,y,x+w,y+h]);
+const bild = {fil:REK+'/konst.png',x:R.x,y:R.y,skala:R.skala};
+const mitt = R.P(x+w/2,y+h/2);
+// Uppviket och sömmarna är mätta direkt i den nya bilden.
+const vik = 'M284 480 Q234 431 168 468 C89 491 35 654 35 747 Q32 815 106 817 Q129 819 151 806 C139 708 189 565 284 480 Z';
+gissa.kor({
+  rost: 2, svar: 'Ett täcke!', saga: 'Täcket håller oss varma.', fragaFore: 'vik',
+  en: { svar: 'A blanket!', saga: 'The blanket keeps us warm.' },
+  mitt, bild, lat: 'prassel-tyg', latText: 'Prassel',
+  liv: {typ:'falla',sek:4.4},
+  streck: [
+    ['kontur',R.pa(K.d),F.svart,14,2.2],
+    ['korall',R.pa(sick(x,x+w,y,y+h,R.steg)),'#F68472',32,3.2,'kontur'],
+    ['vik',R.pa(vik),'#F5AD95',10,0.9],
+    ['ljus',R.pa(sick(26,288,450,830,R.steg)),'#F5AD95',28,0.9,'vik'],
+    ...['M480 511 Q443 603 418 699 Q409 753 425 799','M715 512 Q681 605 683 700 Q687 761 706 795','M922 514 Q960 622 972 709 Q982 769 974 793'].map((d,i)=>['som'+i,R.pa(d),'#DD705D',10,0.65,'kontur']),
+  ],
+});
+</script>
+</html>

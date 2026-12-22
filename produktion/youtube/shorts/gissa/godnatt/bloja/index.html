@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – blöja</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+const {sick,ruta,FARG:F}=gissa;
+const REK='produktion/youtube/shorts/gissa/godnatt/bloja';
+const K=await(await fetch('/'+REK+'/kontur.json')).json();
+const [x,y,w,h]=K.bbox,R=ruta(1254,1254,[x,y,x+w,y+h]);
+const mitt=R.P(x+w/2,y+h/2),bild={fil:REK+'/konst.png',x:R.x,y:R.y,skala:R.skala};
+// Midjeresåren, benhålen och två mintgröna tejpflikar följer den godkända bilden.
+const flikV='M239 470 Q328 457 376 476 Q424 493 424 539 Q420 604 369 611 L238 608 Q223 540 239 470 Z';
+const flikH='M1017 470 Q928 457 880 476 Q832 493 832 539 Q836 604 887 611 L1018 608 Q1033 540 1017 470 Z';
+const ids=['kontur','gradd','midja','flikV','gronV','flikH','gronH','benV','benH','resor'];
+gissa.kor({
+  rost:3,svar:'En blöja!',saga:'Vi byter blöja innan vi lägger oss.',fragaFore:'flikV',
+  en:{svar:'A diaper!',saga:'We put on a fresh diaper before bed.'},
+  mitt,bild:{x:bild.x,y:bild.y,skala:bild.skala,sving:[bild.fil,R.i1024(627,1120)]},
+  lat:'prassel-tyg',liv:{typ:'gunga',del:ids,vridpunkt:R.P(627,1120),grad:3,period:2.4,sek:4.2},
+  streck:[
+    ['kontur',R.pa(K.d),'#93BEB4',14,2.1],
+    ['gradd',R.pa(sick(x,x+w,y,y+h,R.steg)),'#FBF3DF',30,2.4,'kontur'],
+    ['midja',R.pa('M100 342 Q627 503 1150 342'),'#93BEB4',13,0.65,'kontur'],
+    ['flikV',R.pa(flikV),'#91B9A1',10,0.5],
+    ['gronV',R.pa(sick(227,429,462,618,R.steg)),'#C6E3B7',30,0.45,'flikV'],
+    ['flikH',R.pa(flikH),'#91B9A1',10,0.5],
+    ['gronH',R.pa(sick(827,1029,462,618,R.steg)),'#C6E3B7',30,0.45,'flikH'],
+    ['benV',R.pa('M113 724 Q255 811 287 1053'),'#93BEB4',24,0.65,'kontur'],
+    ['benH',R.pa('M1141 724 Q999 811 967 1053'),'#93BEB4',24,0.65,'kontur'],
+    ['resor',R.pa('M248 242 L236 340 M422 249 L412 353 M624 250 L620 365 M815 251 L826 352 M979 248 L997 339'),'#93BEB4',10,0.5,'kontur'],
+  ],
+});
+</script>
+</html>

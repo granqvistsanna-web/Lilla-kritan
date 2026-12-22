@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – potta</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+const {sick,spiral,ruta,FARG:F} = gissa;
+const REK='produktion/youtube/shorts/gissa/godnatt/potta';
+const K=await(await fetch('/'+REK+'/kontur.json')).json();
+const [x,y,w,h]=K.bbox,R=ruta(1254,1254,[x,y,x+w,y+h]);
+const mitt=R.P(x+w/2,y+h/2),bild={fil:REK+'/konst.png',x:R.x,y:R.y,skala:R.skala};
+const bits=K.d.replace(/ Z$/,'').split(' C'),cubic=bits.slice(1),n=cubic.length;
+const end=i=>i===0?bits[0].slice(1):cubic[i-1].split(' ').slice(-2).join(' ');
+const del=(a,b)=>'M'+end(a-1)+' C'+cubic.slice(a-1,b).join(' C');
+const om=(a,b)=>del(a,n)+' C'+cubic.slice(0,b).join(' C');
+
+const kropp1=del(32,72),kropp2=del(73,111),rygg=om(112,31);
+const sits='M194 581 C190 472 294 425 344 416 C484 383 743 382 877 418 C1024 447 1077 558 1034 642 Q1022 739 627 751 Q232 755 194 581 Z';
+const hal='M322 540 Q343 472 511 452 Q627 440 765 455 Q896 481 911 539 Q908 594 787 614 Q758 619 729 586 Q626 489 525 585 Q490 626 444 613 Q338 593 322 540 Z';
+const ids=['kropp1','kropp2','rygg','rod','sits','korall','hal','ljus'];
+gissa.kor({
+  rost:2,svar:'En potta!',saga:'Vi går på pottan innan vi somnar.',fragaFore:'hal',
+  en:{svar:'A potty!',saga:'We use the potty before bed.'},
+  mitt,klippD:{rygg:R.pa(K.d)},
+  bild:{x:bild.x,y:bild.y,skala:bild.skala,sving:[bild.fil,R.i1024(625,1100)]},
+  lat:'plopp',liv:{typ:'gunga',del:ids,vridpunkt:R.P(625,1100),grad:2,period:2.4,sek:4.0},
+  streck:[
+    ['kropp1',R.pa(kropp1),'#D45D50',14,1.5],
+    ['kropp2',R.pa(kropp2),'#D45D50',14,1.3],
+    ['rygg',R.pa(rygg),'#D45D50',14,1.5],
+    ['rod',R.pa(sick(x,x+w,y,y+h,R.steg)),'#E96050',30,2.2,'rygg'],
+    ['sits',R.pa(sits),'#F18C78',13,0.8],
+    ['korall',R.pa(sick(190,1075,400,760,R.steg)),'#F18C78',27,1.0,'sits'],
+    ['hal',R.pa(hal),'#F8BCAC',10,0.75],
+    ['ljus',R.pa(sick(310,920,438,630,R.steg)),'#F8CCBB',27,0.65,'hal'],
+  ],
+});
+</script>
+</html>

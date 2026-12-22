@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – toalett</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+const {sick,spiral,ruta,FARG:F} = gissa;
+const REK='produktion/youtube/shorts/gissa/godnatt/toalett';
+const K=await(await fetch('/'+REK+'/kontur.json')).json();
+const [x,y,w,h]=K.bbox,R=ruta(1254,1254,[x,y,x+w,y+h]);
+const mitt=R.P(x+w/2,y+h/2),bild={fil:REK+'/konst.png',x:R.x,y:R.y,skala:R.skala};
+const bits=K.d.replace(/ Z$/,'').split(' C'),cubic=bits.slice(1),n=cubic.length;
+const end=i=>i===0?bits[0].slice(1):cubic[i-1].split(' ').slice(-2).join(' ');
+const del=(a,b)=>'M'+end(a-1)+' C'+cubic.slice(a-1,b).join(' C');
+const om=(a,b)=>del(a,n)+' C'+cubic.slice(0,b).join(' C');
+
+const skal1=del(44,82),skal2=del(83,122),tank=om(123,43);
+const lock='M402 650 C377 566 386 445 412 351 Q467 215 589 187 Q718 159 790 262 C890 405 877 550 825 664 Z';
+const sits='M213 780 C206 689 352 641 526 644 Q729 649 821 694 Q918 745 846 813 Q781 893 529 889 Q253 888 213 780 Z';
+const hal='M314 757 Q397 703 531 706 Q682 706 752 755 Q697 809 531 808 Q374 811 314 757 Z';
+gissa.kor({
+  rost:3,svar:'En toalett!',saga:'Vi spolar toaletten.',fragaFore:'tank',
+  en:{svar:'A toilet!',saga:'We flush the toilet.'},
+  mitt,bild,lat:'spolning',klippD:{tank:R.pa(K.d)},
+  liv:{typ:'gunga',del:[],vridpunkt:mitt,grad:0,sek:4.5,vatten:{typ:'spola',mitt:R.P(531,758),rx:205*R.f,ry:45*R.f}},
+  streck:[
+    ['skal1',R.pa(skal1),'#92B2C7',14,1.35],
+    ['skal2',R.pa(skal2),'#92B2C7',14,1.45],
+    ['tank',R.pa(tank),'#92B2C7',14,1.4],
+    ['gradd',R.pa(sick(x,x+w,y,y+h,R.steg)),'#FBF2DC',32,2.25,'tank'],
+    ['cistern',R.pa('M352 234 Q699 303 1024 237 M370 633 Q466 693 528 683 M844 699 Q968 685 1007 642'),'#92B2C7',12,0.55,'tank'],
+    ['lock',R.pa(lock),'#92B2C7',12,0.85],
+    ['sits',R.pa(sits),'#92B2C7',12,0.65],
+    ['hal',R.pa(hal),'#92B2C7',12,0.55],
+    ['knapp',R.pa('M611 91 Q608 55 681 50 Q760 51 768 92 L768 120 Q681 160 611 123 Z'),'#91B5CD',43,0.45,'tank'],
+    ['fot',R.pa('M384 1049 Q552 1088 736 1047'),'#92B2C7',11,0.35,'tank'],
+  ],
+});
+</script>
+</html>

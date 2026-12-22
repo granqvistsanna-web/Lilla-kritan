@@ -262,7 +262,7 @@ async function kor(g) {
   // ritningen: ytor som klipps (klipp: '<id>') läggs först, så att konturen hamnar ovanpå sin fyllnad
   const vax = el('g', { filter: 'url(#vax)' }, ritning), klipp = {};
   for (const id of new Set(S.map(s => s[5]).filter(Boolean))) {
-    el('path', { d: S.find(s => s[0] === id)[1] }, el('clipPath', { id: 'k-' + id }, defs));
+    el('path', { d: g.klippD?.[id] ?? S.find(s => s[0] === id)[1] }, el('clipPath', { id: 'k-' + id }, defs));
     klipp[id] = el('g', { 'clip-path': `url(#k-${id})` }, vax);
   }
   const drag = {};
@@ -287,6 +287,7 @@ async function kor(g) {
     [r, el('ellipse', { cx, cy, rx: r, ry: r, fill }, bildG),
      B.glans && el('circle', { cx: cx + r * 0.3, cy: cy - r * 0.35, r: r * 0.3, fill: '#fff' }, bildG)]);   // glans: vit prick i ögat, borta när det blinkar
   if (B?.ansikte) bildG.insertAdjacentHTML('beforeend', B.ansikte);   // ansikte: nos, mun, kind (SVG i bildens 1024-ruta), ovanpå bilden
+  const VATTEN = g.liv?.vatten, vattenG = VATTEN && el("g", { opacity: 0, "pointer-events": "none" }, ritning);
   let skugga;   // mjuk: en svag skugga på papperet under saken, från svaret
   if (g.mjuk) {
     defs.insertAdjacentHTML('beforeend', '<radialGradient id="markskugga"><stop stop-color="#5B4A36" stop-opacity=".26"/><stop offset="1" stop-color="#5B4A36" stop-opacity="0"/></radialGradient>');
@@ -550,6 +551,25 @@ async function kor(g) {
       const [cx, cy] = g.liv.mitt, a = (L.snurr ?? 0).toFixed(1);
       vax.setAttribute('transform', `rotate(${a} ${cx} ${cy})`);
       B && bildG.setAttribute('transform', `translate(${B.x} ${B.y}) scale(${B.skala}) rotate(${a} ${(cx - B.x) / B.skala} ${(cy - B.y) / B.skala})`);
+    }
+    // Valfritt vatten: deterministiskt även vid seek och bildruterendering.
+    if (vattenG) {
+      const u = t - T.liv[0], a = clamp(u / .45) * clamp((T.liv[1] - t) / .55);
+      vattenG.setAttribute('opacity', a.toFixed(3));
+      if (!a) vattenG.innerHTML = '';
+      else if (VATTEN.typ === 'kran') {
+        const [x0, y0] = VATTEN.fran, [x1, y1] = VATTEN.till;
+        const w = VATTEN.bredd ?? 8, f = Math.sin(u * 11) * 2;
+        vattenG.innerHTML = `<path d="M${x0} ${y0} Q${(x0+x1)/2+f} ${(y0+y1)/2} ${x1} ${y1}" fill="none" stroke="#77BFDF" stroke-width="${w}" stroke-linecap="round"/>`
+          + `<path d="M${x0} ${y0} Q${(x0+x1)/2+f} ${(y0+y1)/2} ${x1} ${y1}" fill="none" stroke="#E3F4FB" stroke-width="${w*.4}" stroke-linecap="round" stroke-dasharray="14 22" stroke-dashoffset="${(-u*110).toFixed(1)}"/>`;   // ljusa stänk som rinner nedåt
+      } else if (VATTEN.typ === 'spola') {
+        const [cx, cy] = VATTEN.mitt, { rx, ry } = VATTEN;
+        const pt = a => [cx+rx*Math.cos(a), cy+ry*Math.sin(a)].join(' ');
+        vattenG.innerHTML = [0, Math.PI].map(o => {
+          const a = u*3+o;
+          return `<path d="M${pt(a)} A${rx} ${ry} 0 0 1 ${pt(a+1.6)}" fill="none" stroke="#8DBDD8" stroke-width="6" stroke-linecap="round"/>`;
+        }).join('');
+      }
     }
     ritning.style.opacity = 1 - del(T.ut, t);
     const k = kritan(t);

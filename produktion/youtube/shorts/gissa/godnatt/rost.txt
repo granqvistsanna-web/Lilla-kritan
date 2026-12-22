@@ -1,0 +1,18 @@
+bok/svar.m4a  [happy] En bok!
+bok/saga.m4a  [gently] Vi läser en saga innan vi somnar.
+tacke/svar.m4a  [happy] Ett täcke!
+tacke/saga.m4a  [gently] Täcket håller oss varma.
+manen/svar.m4a  [happy] Månen!
+manen/saga.m4a  [gently] Månen lyser på natten.
+tandkram/svar.m4a  [happy] Tandkräm!
+tandkram/saga.m4a  [gently] Vi tar lite tandkräm på tandborsten.
+badkar/svar.m4a  [happy] Ett badkar!
+badkar/saga.m4a  [gently] Vi plaskar i badkaret.
+bloja/svar.m4a  [happy] En blöja!
+bloja/saga.m4a  [gently] Vi byter blöja innan vi lägger oss.
+harborste/svar.m4a  [happy] En hårborste!
+harborste/saga.m4a  [gently] Vi borstar håret mjukt.
+potta/svar.m4a  [happy] En potta!
+potta/saga.m4a  [gently] Vi går på pottan innan vi somnar.
+toalett/svar.m4a  [happy] En toalett!
+toalett/saga.m4a  [gently] Vi spolar toaletten.

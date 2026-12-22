@@ -1,9 +1,9 @@
-godnatt-mix längd 1431.633333   I: -14.4 LUFS  Peak: -1.9 dBFS 
- svart: black_start:1424.466667 black_end:1424.9;black_start:1430.933333 black_end:1431.6;
- fryst >3s: freeze_start: 734.033333 freeze_duration: 3.2 
+godnatt-mix längd 1556.333333   I: -14.5 LUFS  Peak: -1.6 dBFS 
+ svart: black_start:1549.166667 black_end:1549.6;black_start:1555.633333 black_end:1556.3;
+ fryst >3s: freeze_start: 26.666667 freeze_duration: 4.6 freeze_start: 808.166667 freeze_duration: 3.2 
  tyst >3s: 
  färgomfång: 
  boil film (median 0.0 px/s, gräns 4.0): 
- röst tvärt vid klipp (113 klipp): 1107.74s 1187.63s
+ röst tvärt vid klipp (149 klipp): 1206.04s 1240.17s 1285.93s
  kontaktark: produktion/youtube/mix/godnatt-mix/godnatt-mix-qa.jpg
  titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

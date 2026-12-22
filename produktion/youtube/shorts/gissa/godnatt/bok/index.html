@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – bok</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+const { sick, ruta, FARG:F } = gissa;
+const REK = 'produktion/youtube/shorts/gissa/godnatt/bok';
+const K = await (await fetch('/'+REK+'/kontur.json')).json();
+const [x,y,w,h] = K.bbox, R = ruta(1254,1254,[x,y,x+w,y+h]);
+const bild = {fil:REK+'/konst.png',x:R.x,y:R.y,skala:R.skala};
+const mitt = R.P(x+w/2,y+h/2);
+// Pärmens yta, sidblocket och månskäran följer det godkända originalets pixlar.
+const man = 'M677 472 C604 449 542 505 542 583 C542 662 626 710 692 671 Q726 651 728 626 C666 649 618 600 627 543 Q638 500 677 472 Z';
+const sidor = 'M250 1080 Q270 1130 324 1136 L954 1136 Q1030 1136 1030 1060 L1030 237 Q1028 185 989 174 L991 1012 Q985 1072 930 1078 Z';
+const ids = ['kontur','teal','rygg','sidblock','papper','mansegel','gul'];
+gissa.kor({
+  rost: 1, svar: 'En bok!', saga: 'Vi läser en saga innan vi somnar.', fragaFore: 'sidblock',
+  en: { svar: 'A book!', saga: 'We read a story before we go to sleep.' },
+  mitt, lat: 'bokblad',
+  bild: {x:bild.x,y:bild.y,skala:bild.skala,sving:[bild.fil,R.i1024(626,1138)]},
+  liv: {typ:'gunga',del:ids,vridpunkt:R.P(626,1138),grad:3,period:2.4,sek:4.2},
+  streck: [
+    ['kontur',R.pa(K.d),F.svart,14,2.1],
+    ['teal',R.pa(sick(x,x+w,y,y+h,R.steg)),'#167789',30,2.7,'kontur'],
+    ['rygg',R.pa('M266 105 L266 1070'),'#126879',48,0.9,'kontur'],
+    ['sidblock',R.pa(sidor),'#F4EBD5',10,0.7],
+    ['papper',R.pa(sick(235,1045,165,1145,R.steg/1.5)),'#F4EBD5',24,0.8,'sidblock'],
+    ['mansegel',R.pa(man),'#F4C34D',9,0.7],
+    ['gul',R.pa(sick(535,735,460,710,R.steg)),'#F4C34D',24,0.7,'mansegel'],
+  ],
+});
+</script>
+</html>

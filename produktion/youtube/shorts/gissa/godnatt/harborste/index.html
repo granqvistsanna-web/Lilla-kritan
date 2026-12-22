@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – hårborste</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+const {sick,spiral,ruta,FARG:F} = gissa;
+const REK='produktion/youtube/shorts/gissa/godnatt/harborste';
+const K=await(await fetch('/'+REK+'/kontur.json')).json();
+const [x,y,w,h]=K.bbox,R=ruta(1254,1254,[x,y,x+w,y+h]);
+const mitt=R.P(x+w/2,y+h/2),bild={fil:REK+'/konst.png',x:R.x,y:R.y,skala:R.skala};
+const bits=K.d.replace(/ Z$/,'').split(' C'),cubic=bits.slice(1),n=cubic.length;
+const end=i=>i===0?bits[0].slice(1):cubic[i-1].split(' ').slice(-2).join(' ');
+const del=(a,b)=>'M'+end(a-1)+' C'+cubic.slice(a-1,b).join(' C');
+const om=(a,b)=>del(a,n)+' C'+cubic.slice(0,b).join(' C');
+
+const kropp1=del(18,65),kropp2=del(66,104),borst=om(105,17);
+const ids=['kropp1','kropp2','borst','rosa','tra','rand',...Array.from({length:9},(_,i)=>'borst'+i)];
+gissa.kor({
+  rost:1,svar:'En hårborste!',saga:'Vi borstar håret mjukt.',fragaFore:'borst',
+  en:{svar:'A hairbrush!',saga:'We gently brush our hair.'},
+  mitt,klippD:{borst:R.pa(K.d)},
+  bild:{x:bild.x,y:bild.y,skala:bild.skala,sving:[bild.fil,R.i1024(1069,690)]},
+  lat:'borsta',liv:{typ:'gunga',del:ids,vridpunkt:R.P(1069,690),grad:7,period:1.55,sek:4.2},
+  streck:[
+    ['kropp1',R.pa(kropp1),'#9E6856',14,1.5],
+    ['kropp2',R.pa(kropp2),'#9E6856',14,1.5],
+    ['borst',R.pa(borst),'#9E6856',14,1.5],
+    ['tra',R.pa(sick(694,1185,575,795,R.steg)),'#E9B674',30,1.4,'borst'],
+    ['rosa',R.pa(sick(70,730,554,840,R.steg)),'#ED91A6',30,2.0,'borst'],
+    ['rand',R.pa('M132 645 Q406 713 686 642'),'#D77F94',12,0.4,'borst'],
+    ...[168,235,297,360,422,485,547,610,666].map((px,i)=>{
+      const top=[517,494,481,475,473,475,481,496,518][i];
+      return ['borst'+i,R.pa('M'+px+' '+top+' Q'+(px-2)+' 590 '+(px+8)+' 625'),'#F8E8BA',23,0.19,'borst'];
+    }),
+  ],
+});
+</script>
+</html>

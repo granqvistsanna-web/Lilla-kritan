@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – månen</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+const { sick, ruta, FARG:F } = gissa;
+const REK = 'produktion/youtube/shorts/gissa/godnatt/manen';
+const K = await (await fetch('/'+REK+'/kontur.json')).json();
+const [x,y,w,h] = K.bbox, R = ruta(1254,1254,[x,y,x+w,y+h]);
+const bild = {fil:REK+'/konst.png',x:R.x,y:R.y,skala:R.skala};
+const mitt = R.P(x+w/2,y+h/2);
+// Den spårade ytterkurvan delas exakt vid spetsarna. Första bågen kan vara en boll;
+// den konkava innerbågen avslöjar månen. Hela slutna banan används som fyllmask utan ett extra kritdrag.
+const bits = K.d.replace(/ Z$/,'').split(' C');
+const cubic = bits.slice(1);
+const end = i => i===0 ? bits[0].slice(1) : cubic[i-1].split(' ').slice(-2).join(' ');
+const del = (a,b) => 'M'+end(a-1)+' C'+cubic.slice(a-1,b).join(' C');
+const n = cubic.length;
+if(n!==174) throw new Error('Månens kontur har ändrats: kontrollera spetsarnas index.');
+const outer1 = del(71,122);
+const outer2 = del(123,n)+' C'+cubic.slice(0,10).join(' C');
+const inner = del(11,70);
+gissa.kor({
+  rost: 3, svar: 'Månen!', saga: 'Månen lyser på natten.', fragaFore: 'inre',
+  en: { svar: 'The moon!', saga: 'The moon shines at night.' },
+  mitt, bild, lat: 'glimt', klippD: {inre:R.pa(K.d)},
+  liv: {typ:'blinka',mitt,bana:[[2.0,0],[2.0,0]]},
+  streck: [
+    ['yttre1',R.pa(outer1),F.svart,14,1.8],
+    ['yttre2',R.pa(outer2),F.svart,14,1.8],
+    ['inre',R.pa(inner),F.svart,14,1.8],
+    ['gul',R.pa(sick(x,x+w,y,y+h,R.steg)),'#F7D773',30,3.3,'inre'],
+  ],
+});
+</script>
+</html>

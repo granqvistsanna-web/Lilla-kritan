@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – tandkräm</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+const {sick,spiral,ruta,FARG:F} = gissa;
+const REK='produktion/youtube/shorts/gissa/godnatt/tandkram';
+const K=await(await fetch('/'+REK+'/kontur.json')).json();
+const [x,y,w,h]=K.bbox,R=ruta(1254,1254,[x,y,x+w,y+h]);
+const mitt=R.P(x+w/2,y+h/2),bild={fil:REK+'/konst.png',x:R.x,y:R.y,skala:R.skala};
+const bits=K.d.replace(/ Z$/,'').split(' C'),cubic=bits.slice(1),n=cubic.length;
+const end=i=>i===0?bits[0].slice(1):cubic[i-1].split(' ').slice(-2).join(' ');
+const del=(a,b)=>'M'+end(a-1)+' C'+cubic.slice(a-1,b).join(' C');
+const om=(a,b)=>del(a,n)+' C'+cubic.slice(0,b).join(' C');
+
+const band='M371 403 L873 402 L837 699 L398 701 Z';
+const kork='M449 950 Q614 998 782 951 Q810 1031 785 1115 Q769 1172 617 1171 Q459 1170 444 1119 Q430 1035 449 950 Z';
+const tand='M615 461 C580 438 557 425 532 447 C505 472 496 507 510 545 L550 649 Q563 685 583 642 Q607 578 621 578 Q639 580 661 642 Q681 689 698 644 L728 545 Q746 482 713 449 C686 425 663 434 641 452 Q628 469 615 461 Z';
+const ids=['kontur','gradd','kork','korall','band','turkos','tand','vit','veck'];
+gissa.kor({
+  rost:4,svar:'Tandkräm!',saga:'Vi tar lite tandkräm på tandborsten.',fragaFore:'tand',
+  en:{svar:'Toothpaste!',saga:'We put a little toothpaste on the toothbrush.'},
+  mitt,bild:{x:bild.x,y:bild.y,skala:bild.skala,sving:[bild.fil,R.i1024(618,1172)]},
+  lat:'plopp',liv:{typ:'gunga',del:ids,vridpunkt:R.P(618,1172),grad:3,period:2.1,sek:4.1},
+  streck:[
+    ['kontur',R.pa(K.d),'#81786D',14,1.8],
+    ['gradd',R.pa(sick(x,x+w,y,y+h,R.steg)),'#FBF3DF',30,2.1,'kontur'],
+    ['kork',R.pa(kork),'#F07862',10,0.65],
+    ['korall',R.pa(sick(428,812,944,1180,R.steg)),'#F16F59',29,0.85,'kork'],
+    ['band',R.pa(band),'#16ABA8',10,0.65],
+    ['turkos',R.pa(sick(365,878,398,706,R.steg)),'#16ABA8',29,1.25,'band'],
+    ['tand',R.pa(tand),'#FFF9ED',10,0.65],
+    ['vit',R.pa(sick(495,750,427,681,R.steg)),'#FFFDF5',27,0.6,'tand'],
+    ['veck',R.pa('M342 160 L903 160 M409 85 L409 160 M519 82 L519 160 M630 82 L630 160 M739 81 L739 160 M848 79 L848 160'),'#DBCEB1',10,0.55,'kontur'],
+  ],
+});
+</script>
+</html>

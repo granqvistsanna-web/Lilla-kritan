@@ -121,6 +121,18 @@ En enda rörelse, som den riktiga saken gör. Samma regel som i avsnitten: urkli
 | pizza, korv med bröd, hamburgare | skuttar ut åt höger |
 | pannkakor, spagetti | står kvar på bordet, vickar lugnt (3°) och tonar bort |
 
+| Godnatt | Blir levande |
+|---|---|
+| bok | vickar lite på plats och tonar bort |
+| täcke | svajar nedåt och ut ur bild |
+| månen | lyser och tonar bort |
+| tandkräm | vickar försiktigt |
+| badkar | vattnet rinner |
+| blöja | vickar försiktigt |
+| hårborste | mjuk borströrelse |
+| potta | vickar och tonar bort |
+| toalett | vattnet virvlar |
+
 ## Godnattsagan
 
 Telefonen blir en bilderbok. Varje **sida** är en stillbild med en kort rad text. **En inläst röst berättar** (en tagning per sida), och texten står kvar i bild så att en förälder kan läsa med eller läsa själv med ljudet av. En liten sak rör sig långsamt och en mjuk instrumental slinga ligger under. Sist släcks ljuset och bilden tonas till svart.
