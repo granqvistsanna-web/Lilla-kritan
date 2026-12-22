@@ -1,5 +1,5 @@
 {
- "at": 1797976389,
+ "at": 1797976423,
  "jobb": [
   {
    "text": "rendera-nalle.sh",
@@ -7,14 +7,6 @@
    "koad": 1797975195,
    "start": 1797975438,
    "slut": 1797976077,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
-   "vad": "render",
-   "koad": 1797975993,
-   "start": 1797975994,
-   "slut": 1797976059,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
    "vad": "render",
    "koad": 1797976377,
-   "start": 1797976378
+   "start": 1797976378,
+   "slut": 1797976421,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
