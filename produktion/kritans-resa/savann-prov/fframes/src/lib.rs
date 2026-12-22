@@ -1038,7 +1038,7 @@ impl Prov {
     /// sätets rygg till vänster, katten i profil framför med tassarna på rutans nedre kant
     pub fn bild<'a>(&self, t: f64, b: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let gung = 2.5 * (TAU * 1.7 * t).sin() * fart(t);
-        let (katt, _, _) = self.katt3d(t, b, None, ([960., 540.], 1.));
+        let katt = if std::env::var("UTAN_NALLE").is_ok() { Svgr::empty() } else { self.katt3d(t, b, None, ([960., 540.], 1.)).0 };
         self.bild_inre(gung, self.utsikt(t, ctx), katt, Svgr::empty(), ([960., 540.], 1.), ctx)
     }
 
@@ -1046,7 +1046,8 @@ impl Prov {
     /// nallen i egen pose, over på ramen (klistermärkena). fart 0–1 ger gungningen. zoom: (punkt i bild, z), 1 = helbild
     pub fn fonsterbild<'a>(&self, t: f64, s: f64, fart: f64, fri: &[(f64, f64)], landskap: Svgr<'a>, ute: Ute, over: Svgr<'a>, zoom: ([f64; 2], f64), ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let gung = 2.5 * (TAU * 1.7 * t).sin() * fart;
-        let (katt, _, _) = self.katt3d(t, false, Some(ute), zoom);
+        // UTAN_NALLE=1: bara plattan, för nallen ur Flow (../../nalle-flow)
+        let katt = if std::env::var("UTAN_NALLE").is_ok() { Svgr::empty() } else { self.katt3d(t, false, Some(ute), zoom).0 };
         self.bild_inre(gung, self.utsikt_med(t, s, fri, landskap, ctx), katt, over, zoom, ctx)
     }
     /// fönstret i fönstrets px → bild (för stoppen)
@@ -1068,22 +1069,7 @@ impl Prov {
                 // Flow-fönstret inifrån (Nano Banana 2.1, scene-63 v1, Sanna 21/12: "generate a new flow image from inside pov window"):
                 // korallröd vägg, list i ljust trä som hjulen med målat 3D-ljus, gul väggkant innanför; öppningen urklippt och sträckt över rutan
                 {fonster}
-                // kritskuggor och kritljus på bussen (Sanna 21/12): breda kritdrag med korn, stilla (ingen boil)
-                <filter id="kritdrag" x="-10%" y="-10%" width="120%" height="120%">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="vag" />
-                    <feDisplacementMap in="SourceGraphic" in2="vag" scale="10" result="ruff" />
-                    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="korn" />
-                    <feColorMatrix in="korn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.55" result="kornmask" />
-                    <feComposite in="ruff" in2="kornmask" operator="in" />
-                </filter>
-                <g filter="url(#kritdrag)" fill="none" stroke-linecap="round">
-                    // väggen: skugga i hörnen och under listen, ljus längs överkanten
-                    <path d="M 10 1075 Q 600 1040 1910 1072" stroke="#8E3326" stroke-width="56" opacity="0.6" />
-                    <path d="M 18 60 L 16 1040" stroke="#963628" stroke-width="40" opacity="0.55" />
-                    <path d="M 1902 60 L 1904 1040" stroke="#963628" stroke-width="40" opacity="0.55" />
-                    <path d="M 90 14 Q 960 4 1830 14" stroke="#FFDCC6" stroke-width="18" opacity="0.75" />
-                    <path d="M 300 1034 Q 900 1026 1600 1032" stroke="#FFCDB4" stroke-width="12" opacity="0.6" />
-                </g>
+                // inga ritade kritdrag över fönstret (Sanna 22/12: "around window, is there some odd texture drawn on?"): Flow-bilden har eget ljus och skugga
                 // inget säte (Sanna 21/12: "remove the seat")
                 <mask id="inte-rutan" maskUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280"><rect x="-100" y="-100" width="2120" height="1280" fill="#FFFFFF" /><rect x={x} y={y} width={w} height={h} rx="60" fill="#000000" /></mask>
                 {over}

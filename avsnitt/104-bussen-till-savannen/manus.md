@@ -1,6 +1,6 @@
 # Avsnitt 104 – Bussen till savannen
 
-Det första avsnittet i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-resa.md)): nallen åker buss till savannen och tittar ut genom fönstret. Fyra djur vid stoppen, tre saker i formleken, ingen sång. Byggt på provet [`produktion/kritans-resa/savann-prov/`](../../produktion/kritans-resa/savann-prov/README.md) och introt [`produktion/kritans-resa/intro/`](../../produktion/kritans-resa/intro/README.md).
+Det första avsnittet i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-resa.md)): nallen åker buss till savannen och tittar ut genom fönstret. Fyra djur vid stoppen, tre saker i fikapausen, ingen sång. Byggt på provet [`produktion/kritans-resa/savann-prov/`](../../produktion/kritans-resa/savann-prov/README.md) och introt [`produktion/kritans-resa/intro/`](../../produktion/kritans-resa/intro/README.md).
 
 Sanna 21/12: receptet med alla förslag (*"Take all your recommendations"*), resenären är **nallen** (*"kör på nallen"*), skriv hela manuset med zebran och elefanten i stopp 3–4. Raderna är Claudes förslag.
 
@@ -13,7 +13,7 @@ Sanna 21/12: receptet med alla förslag (*"Take all your recommendations"*), res
 | 3 · Röst | inspelad 2026-12-21 (Eleven v4, Malin, stability 0,5, fem tagningar med `verktyg/eleven-tagning.py`, 8–24 s var), delad i 55 filer i `assets/ljud/roster/bussen-till-savannen/` (84 s tal), toppen −3 dBFS. Whisper: alla rader stämmer (*gäspar* hörs som "jäspar", det är rätt uttal), inga filer börjar eller slutar mitt i ett ord. 17 och 18 delades om för hand: *"Hm"* hamnade i slutet av 17 och ligger nu i början av 18 (de första filerna i `produktion/ljud-original/roster/bussen-till-savannen/forsta-delningen/`). ✅ godkänd av Sanna 2026-12-21 (*"Approve the voice"*) | `produktion/ljud-original/roster/bussen-till-savannen/tagning-1.mp3` … `-5.mp3`, [`ljud/provlyssna-104-rost.m4a`](ljud/provlyssna-104-rost.m4a) (alla rader i ordning, 0,7 s emellan, 2:03) |
 | 4 · Ljud | föreslaget i kolumnen *Ljud* nedan, nästan allt finns i ljudbanken | – |
 | 5 · Stillbilder ur scenen | hela avsnittet byggt 2026-12-22 (stopp 1–4, formleken, slutet) | `produktion/kritans-resa/stopp/film/stopp-1-utsnitt.jpg` … `stopp-4-utsnitt.jpg` |
-| 6 · Förhandsvisning | hela avsnittet, 4:06, `film/avsnitt-104.mp4` (`film/satt-ihop.sh`), på feedbacksidan 2026-12-22, väntar på Sanna. Återblicken 3:18, framme 3:36, hej då 3:49 | [`produktion/kritans-resa/stopp/`](../../produktion/kritans-resa/stopp/README.md) |
+| 6 · Förhandsvisning | **Flow-nallen och fikapausen:** 4:27, `produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4`, 2026-12-22, väntar på Sanna. Före den: hela avsnittet, 4:06, `film/avsnitt-104.mp4` (`film/satt-ihop.sh`), på feedbacksidan 2026-12-22, väntar på Sanna. Återblicken 3:18, framme 3:36, hej då 3:49 | [`produktion/kritans-resa/stopp/`](../../produktion/kritans-resa/stopp/README.md) |
 
 ## Kort
 
@@ -23,15 +23,16 @@ Sanna 21/12: receptet med alla förslag (*"Take all your recommendations"*), res
 | **YouTube-titel (förslag)** | *Bussen till savannen \| Giraff, lejon, zebra och elefant \| Lugn film för små barn \| Lilla Kritan* |
 | **Miniatyr** | [`thumbnail/flow/miniatyr-strimma.png`](thumbnail/flow/miniatyr-strimma.png): Flow-hjälten (giraffen, lejonet och elefanten stora, nallen liten i bussfönstret), "Resa till" med *savannen* i ett märke som byts per resa, "Lär dig djuren" (godkänd av Sanna 2026-12-22, sedan nedtonad: *"too saturated"*, `mattnad: .74`). Förlagan: `STOPP=mini` i `produktion/kritans-resa/stopp`, raden `104` i `verktyg/miniatyr.html` |
 | **Resenären** | **nallen** ([`produktion/meshy-prov/nalle/`](../../produktion/meshy-prov/nalle/README.md)), 3D, platt med vit kant, lite rörelse (`RORELSE` 0,3), **ingen vinkning** (Sanna 21/12: *"minimal movement, no wave"*). Nallen reagerar med ansiktet, klappar (Sitting Clap, `nalle-sitt.json`) och svarar med brum |
-| **Platser (2)** | utsidan (bussen på savannen) och bussen (fönsterbilden). Planeten är introt, formleken en övergång |
+| **Platser (2)** | utsidan (bussen på savannen) och bussen (fönsterbilden). Planeten är introt, fikapausen är kvar i bussen |
 | **Djuren vid stoppen (4)** | giraffen, lejonet, zebran, elefanten: dockor i profil ([`djurdocka-profil.md`](../../format/djurdocka-profil.md)), klistermärken i fönstret, inte figurer |
-| **Formleken (3)** | solen, trädet med platt topp (akacian), vattnet (vattenhålet) |
+| **Fikapausens saker (3)** | solen, trädet med platt topp (akacian), vattnet (vattenhålet) |
 | **Stora ögonblicket** | elefanten sprutar vatten på rutan |
 | **Kärna** | Nallen åker buss över savannen, ser fyra djur och gör som de, kritan ritar tre saker som hör till savannen, och bussen kommer fram till trädet med platt topp, samma träd som poppade på planeten i introt |
 | **Barnet övar på** | orden (fyra djur, tre saker, *randig*, *snabel* syns), att gissa, att härma (sträcka på sig, gäspa, klappa) |
 | **Vardag och tack** | *"Tack, bussen!"* när bussen är framme |
 | **Musik** | ingen ny. Jingeln `resa-jingel-c` i introt, `savannljud` under hela filmen (lågt) |
-| **Längd** | ca 4:05 planerat. Räkna om ur raderna när rösten finns |
+| **Längd** | 4:27 med fikapausen (4:06 med den gamla formleken) |
+| **Kapitel** | 0:00 introt · 0:10 bussen kommer · 0:24 giraffen · 0:53 lejonet · 1:23 fikapausen (solen 1:36, trädet 1:53, vattnet 2:08) · 2:35 zebran · 3:05 elefanten · 3:39 återblicken · 3:57 framme · 4:10 hej då · 4:20 prenumerera |
 
 ## Avsteg från `format/regler.md`
 
@@ -42,7 +43,7 @@ Sanna 21/12: receptet med alla förslag (*"Take all your recommendations"*), res
 
 ## Raderna
 
-Filmtid. **Malin** är filnamnen i `rost-N.txt`. Nallens ljud står under *Ljud*. ⚓ = samma i varje avsnitt.
+Filmtid enligt planen (de verkliga kapiteltiderna står under *Kapitel*; bara fikapausen har filmens egna tider i tabellen). **Malin** är filnamnen i `rost-N.txt`. Nallens ljud står under *Ljud*. ⚓ = samma i varje avsnitt.
 
 ### Intro ⚓ (0–10)
 
@@ -89,26 +90,33 @@ Filmtid. **Malin** är filnamnen i `rost-N.txt`. Nallens ljud står under *Ljud*
 | 70–75 | klipp: helbild. Klistermärket till ramen. Lejonet lägger sig i gräset | 15 *Hej då, lejonet!* | `pop`, `brum-gullig-8` |
 | 75–82 | tut, landskapet glider. **Kritövergång** (snurran) | 16 *Nu åker vi!* | `leksakstut` |
 
-### Formleken ⚓ (82–122), `rost-3`
+### Fikapausen ⚓ (82,7–154,8), `rost-3-fika`
+
+**Byggd 2026-12-22** (Sanna: *"Yes, build it"*) i stället för formleken på ren botten: bussen tar en paus, en rullgardin rullas ner i fönstret bakom nallen, och kritan ritar samma tre saker på den. Scenen ligger i `produktion/kritans-resa/nalle-flow/fika/`. Tiderna är filmens egna. Rösten är en ny tagning, så de gamla 17–27 används inte. Raka byten, ingen kritövergång.
 
 | Tid | Bild | Malin | Ljud |
 |---|---|---|---|
-| 82 | **ren färg, solgul i orange ton**, solen på en färgad platta. Kritan kommer in | 17 *Kritan ritar …* | `krita-ritar` |
-| 82,3–85,1 | kritan ritar solens rund och strålarna | – | |
-| 85,4 | kritan väntar och svajar | 18 *Hm … vad blir det?* | |
-| 86,5–89,5 | gisspaus 3 s | – | |
-| 89,5–90,8 | solen fylls i inifrån, står still | – | |
-| 90,8 | pop, gnistor, solen strålar | 19 *En sol!* | `pop`, `glimt` |
-| 91,8 | solen blinkar varmt | 20 *Solen är varm på savannen.* | |
-| 95 | **rakt klipp: grön botten.** Kritan ritar trädet (stammen, sedan den platta kronan) | 21 *Vad blir det nu?* (i väntan) | `krita-ritar` |
-| 99–102 | gisspaus 3 s | – | |
-| 102,5 | trädet fylls i, pop | 22 *Ett träd!* | `pop`, `prassel-lov` |
-| 103,5 | kronan gungar lite | 23 *Trädet har en platt topp.* | |
-| 108 | **rakt klipp: blå botten.** Kritan ritar en avlång rund form och små krusningar | 24 *Och vad blir det nu?* (i väntan) | `krita-ritar` |
-| 112–115 | gisspaus 3 s | – | |
-| 115,5 | vattnet fylls i, krusar | 25 *Vatten!* | `blubb`, `plask` |
-| 116,5 | en liten fågel dricker vid kanten | 26 *Här dricker djuren.* | `slurp` |
-| 119–122 | **kritövergång** tillbaka till fönstret, bussen kör | 27 *Nu åker vi!* | `leksakstut` |
+| 1:22,7–1:25,1 | bussen bromsar och stannar, nallen vänder sig mot oss | – | bussen, motorn sjunker undan |
+| 1:25,6 | | 17a *Nu tar bussen en paus.* | |
+| 1:27,9 | | 17b *Vill du fika och lära dig mer om savannen, nallen?* | |
+| 1:30,8 | nallen blir glad och svarar | – | `brum-gullig-2` |
+| 1:32,9 | | 17c *Ja, vad kul!* | |
+| 1:34,5–1:36,0 | **orange rullgardin** rullas ner bakom nallen, som vänder sig dit | – | `prassel-tyg` |
+| 1:36,2–1:40,7 | kritan flyger in och ritar solen | 17 *Kritan ritar …* (1:36,6) | `krita-ritar` |
+| 1:41,1 | kritan väntar, sedan gisspaus 3 s | 18 *Hm … vad blir det?* | |
+| 1:45,9 | solen fylls i, kritan flyger ut | 19 *En sol!* (1:47,3) | `pling`, `pop`, `glimt` |
+| 1:49,3 | varma ringar, nallen blundar och njuter | 20 *Solen är varm på savannen.* | |
+| 1:53,0 | **rakt byte: grön rullgardin**, kritan ritar trädet | 21 *Vad blir det nu?* (1:58,1), 3 s | `krita-ritar` |
+| 2:02,0 | trädet fylls i | 22 *Ett träd!* (2:03,5) | `pling`, `pop` |
+| 2:04,8 | nallen tittar upp mot kronan, som gungar | 23 *Trädet har en platt topp.* (2:05,4) | `prassel-lov` |
+| 2:08,2 | **rakt byte: blå rullgardin**, kritan ritar vattnet | 24 *Och vad blir det nu?* (2:13,2), 3 s | `krita-ritar` |
+| 2:17,4 | vattnet fylls i | 25 *Vatten!* (2:18,9) | `pling`, `pop`, `blubb` |
+| 2:20,2 | den lilla fågeln landar och dricker | 26 *Här dricker djuren.* (2:22,4) | `fagel-pip`, `slurp`, `blubb` |
+| 2:23,2–2:28,7 | nallen dricker kakao ur en gul mugg (**klippet `kakao.mp4` saknas än**, nallen sitter lugnt så länge) | 26b *Och nallen dricker kakao!* (2:25,5) | |
+| 2:28,6 | | 27a *Tack, kritan!* | |
+| 2:30,0–2:31,3 | rullgardinen rullas upp, savannen är tillbaka | – | `prassel-tyg` |
+| 2:31,7 | | 27 *Nu åker vi!* | |
+| 2:32,7–2:34,8 | tut, bussen kör, nallen vänder sig mot fönstret | – | `leksakstut` |
 
 ### Stopp 3, zebran (122–152), `rost-4`
 
@@ -214,6 +222,8 @@ Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin (`zyfJspwEDo0sxPeFmtsn`), `
 [warm] Här dricker djuren.
 [cheerful] Nu åker vi!
 ```
+
+(Blocket ovan är den gamla formleken. Fikapausens tagning: [`rost-3-fika.txt`](rost-3-fika.txt), filerna i `assets/ljud/roster/bussen-till-savannen-fika/`.)
 
 ```
 [happy] Titta! Där är trädet med platt topp!

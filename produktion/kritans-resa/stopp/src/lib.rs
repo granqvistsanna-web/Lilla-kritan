@@ -272,7 +272,14 @@ impl StoppFilm {
         if std::env::var("TIDER").is_ok() { eprintln!("{} vem {:.2} kliv {:.2}-{:.2} pop {:.2} handl {:.2} k2 {:.2} harm {:.2} k3 {:.2} nick {:.2} hejda {:.2} tut {:.2} slut {:.2} rull {:.2}-{:.2}",
             stopp.djur, t.vem, t.kliv[0], t.kliv[1], t.pop, t.handl, t.k2, t.harm, t.k3, t.nick, t.hejda, t.tut, t.slut, t.rull[0], t.rull[1]); }
         let grannar = fore.map(|f| (f.stopp.saker, f.lag_x)).into_iter().collect();
-        StoppFilm { stopp, start, grannar, t, prov, rigg, vag, lag_x, nalle: (c, h) }
+        let film = StoppFilm { stopp, start, grannar, t, prov, rigg, vag, lag_x, nalle: (c, h) };
+        // KAMERA=fil: kameran och bussens gung per bildruta (t cx cy zoom gung), för nallen ur Flow (../nalle-flow)
+        if let Ok(fil) = std::env::var("KAMERA") {
+            let rader: Vec<String> = (0..(film.t.slut * 30.) as usize + 1).map(|i| { let t = i as f64 / 30.; let (k, z) = film.kamera(t);
+                format!("{t:.4} {:.2} {:.2} {z:.4} {:.3}", k[0], k[1], 2.5 * (TAU * 1.7 * (film.start.t0 + t)).sin() * fart(&film.t, t)) }).collect();
+            std::fs::write(format!("{fil}-{}.txt", film.stopp.djur), rader.join("\n")).expect("kamerafilen");
+        }
+        film
     }
     /// nästa stopp: dess saker syns redan när det här slutar (main bygger alla stopp i ordning och sätter detta)
     pub fn satt_nasta(&mut self, n: &StoppFilm) { self.grannar.push((n.stopp.saker, n.lag_x)); }
@@ -531,7 +538,7 @@ impl StoppFilm {
             Harmning::Klappar | Harmning::Fnissar => (0., 0.),
         };
         let (klapp, kbild) = if let Harmning::Klappar = self.stopp.harmning { (fonster(t, tt.harm, tt.k3 - 0.25, 0.3), klapp_bild(t - tt.harm)) } else { (0., 0.) };
-        // fåglarna: nallen tittar efter dem och är tillbaka i vila 1 s före slutet, så att nästa stopp börjar likadant
+        // nallen tittar ut (fåglarna på himlen togs bort, Sanna 22/12) och är tillbaka i vila 1 s före slutet, så att nästa stopp börjar likadant
         let fagel = fonster(t, tt.gas[1] + 0.3, tt.slut - 1.0, 1.0);
         let glad = fonster(t, tt.pop + 0.15, tt.pop + 1.6, 0.2).max(fonster(t, tt.nick - 0.1, tt.nick + 1.8, 0.15)).max(fonster(t, tt.m_harm + 0.3, tt.m_harm + 1.6, 0.15))
             .max(if let Harmning::Klappar = self.stopp.harmning { fonster(t, tt.harm + 0.2, tt.k3 - 0.2, 0.2) } else { 0. });
@@ -595,24 +602,6 @@ impl StoppFilm {
             ut.push(droppe(x, y, r * mjuk(u / 0.12), 1.0 + 0.35 * mjuk((y - y0) / 30.), op));
         }
         fframes::svgr!(<g>{ut}</g>)
-    }
-
-    /// en liten lugn händelse när bussen kört igen: två små fåglar flyger över himlen
-    fn faglar<'a>(&self, t: f64) -> Svgr<'a> {
-        let tt = &self.t;
-        // tonas ut före stoppets slut, så att de inte försvinner i skarven till nästa stopp
-        let u = (t - tt.gas[1] - 0.3) / (tt.slut - tt.gas[1] - 0.35);
-        if !(0. ..=1.).contains(&u) { return Svgr::empty(); }
-        let f: Vec<Svgr<'a>> = [(0., 0.), (70., 30.)].iter().map(|&(dx, dy)| {
-            // lugnare (Sanna 21/12 vid 0:51: "polish bird flying, looks to fast"): ca 95 px/s i stället för 200, vingslag 1,1/s med glid emellan
-            let (x, y) = (760. + 450. * u + dx, 250. - 30. * u + dy + 6. * (TAU * 0.35 * t + dx * 0.02).sin());
-            let slag = (TAU * 0.55 * t + dx * 0.03).sin().max(0.);
-            let v = 9. * slag * (TAU * 1.1 * t + dx).sin();
-            let d = format!("M{:.1} {:.1} Q{:.1} {:.1} {x:.1} {y:.1} Q{:.1} {:.1} {:.1} {:.1}", x - 26., y - 4. - v, x - 12., y - 14. - v, x + 12., y - 14. - v, x + 26., y - 4. - v);
-            fframes::svgr!(<path d={d} stroke="#5A3A2A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />)
-        }).collect();
-        let op = fonster(u, 0.0, 0.88, 0.12);   // helt borta vid u = 1
-        fframes::svgr!(<g opacity={op} filter="url(#boil)">{f}</g>)
     }
 }
 
@@ -729,7 +718,7 @@ impl Video for StoppFilm {
         let landskap = fframes::svgr!(<g>{self.landskap(t, s, ctx)}</g>);
         // krit-gnistor runt djuret när det poppar (kameran är i helbild då)
         let gnistor = kr::glimt(t, tt.pop, self.djur_px(tt.pop, [470., 450.]), 0.55 * self.stopp.hojd, 6, 44.);
-        let over = fframes::svgr!(<g>{gnistor}{self.faglar(t)}{self.vatten(t)}</g>);
+        let over = fframes::svgr!(<g>{gnistor}{self.vatten(t)}</g>);
         let fart = fart(tt, t);
         let bild = self.prov.fonsterbild(self.start.t0 + t, s, fart, &fri, landskap, self.nalle(t), over, zoom, ctx);
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">

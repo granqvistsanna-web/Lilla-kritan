@@ -182,12 +182,24 @@ impl VagenIn {
         // skuggan under bussen på marken
         let (sv, sh, sm) = (self.px(k, vec3(xb - 0.19, 0., 0.)), self.px(k, vec3(xb + 0.19, 0., 0.)), self.px(k, vec3(xb, 0., 0.)));
         let ry = (self.px(k, vec3(xb, 0., 0.09))[1] - sm[1]).abs().max((sh[0] - sv[0]) * 0.05);
-        let (nalle, _, _) = self.prov.nalle_ute(t, ute);
+        // för nallen ur Flow (../nalle-flow): UTAN_NALLE=1 ingen nalle, =svart/=vitt en enfärgad yta i stället (skillnaden är masken:
+        // fönstret, irisen och allt som ligger framför). NALLE_LAGE=fil lägger till nallens läge per bildruta
+        let nalle = match std::env::var("UTAN_NALLE").as_deref() {
+            Err(_) => self.prov.nalle_ute(t, ute).0,
+            Ok(v @ ("svart" | "vitt")) => fframes::svgr!(<rect x="-9000" y="-9000" width="20000" height="20000" fill={if v == "svart" { "#000" } else { "#FFF" }} />),
+            Ok(_) => Svgr::empty(),
+        };
+        // masken går ända ner till fönstrets kant, annars syns en röd remsa under Flow-nallen (Sanna 22/12: större och längre ner)
+        let mask_n = matches!(std::env::var("UTAN_NALLE").as_deref(), Ok("svart" | "vitt"));
         let (fx, fw) = FONSTER[NALLE_F];
         let mal = lok(vec3(fx - fw + 0.032, FONSTER_Y - 0.015, Z_INNE));
         let huvud = (self.f / (k.z - Z_INNE) * self.nalle_h) as f64;   // huvudet ca 2,1 cm i det 5,8 cm höga fönstret, himmel ovanför
         let ns = huvud / self.nalle_vila.1;
         let nalle_tr = format!("{} translate({:.2} {:.2}) scale({ns:.5}) translate({:.2} {:.2})", vrid_tr(mal), mal[0], mal[1], -self.nalle_vila.0[0], -self.nalle_vila.0[1]);
+        if let Ok(fil) = std::env::var("NALLE_LAGE") {   // t, huvudets mitt i vila (x, y), huvudets höjd (px), lutningen (grader)
+            use std::io::Write;
+            if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(fil) { let _ = f.write_all(format!("{t:.4} {:.2} {:.2} {huvud:.3} {:.3}\n", mal[0], mal[1], -(nos as f64).to_degrees()).as_bytes()); }
+        }
         // ryggsäcken i det främre fönstret, botten under listen (den står på sätet)
         let (sh_, sw) = (0.046_f32, 0.046 * 645. / 721.);
         let sm_ = lok(vec3(FONSTER[SACK_F].0 - FONSTER[SACK_F].1 + 0.03, FONSTER_Y - FONSTER_HH - 0.006, Z_INNE));   // ryggsäckens fot, mitt
@@ -209,7 +221,7 @@ impl VagenIn {
             <ellipse cx={sm[0]} cy={sm[1] - ry * 0.2} rx={(sh[0] - sv[0]) / 2.} ry={ry} fill="#8A5A28" opacity="0.32" filter="url(#bussskugga)" />
             <image href={bild.href()} x="0" y="0" width="1920" height="1080" />
             // nallen och ryggsäcken syns bara genom hålet: klippta till öppningen i bussens mitt och i den närmaste sidan
-            <g clip-path="url(#hal-nara-n)"><g clip-path="url(#hal-mitt-n)"><g transform={nalle_tr}>{nalle}</g></g></g>
+            <g clip-path="url(#hal-nara-n)"><g clip-path={if mask_n { "none" } else { "url(#hal-mitt-n)" }}><g transform={nalle_tr}>{nalle}</g></g></g>
             <g clip-path="url(#hal-nara-s)"><g clip-path="url(#hal-mitt-s)">{Svgr::from(sack)}</g></g>
         </g>)
     }
