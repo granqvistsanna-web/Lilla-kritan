@@ -1,5 +1,5 @@
 {
- "at": 1797961109,
+ "at": 1797961141,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
@@ -142,6 +142,11 @@
    "vad": "render",
    "koad": 1797961107,
    "start": 1797961107
+  },
+  {
+   "text": "produktion/youtube/mix/tiergeschichten-2-mix-de/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797961141
   }
  ]
 }
