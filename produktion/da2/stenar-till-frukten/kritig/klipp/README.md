@@ -1,6 +1,6 @@
 # Klipp för klipp i chatten (Dinoland: Stenar till frukten, kritig)
 
-Fyra klipp per session, ca 10 s långa (Sanna 2026-12-22: "update workflow so its 10s and 4 clips per session"; förut två klipp från klipp 7 och ca 10 s från klipp 14): rendera bara de fyra klippen (kön har två platser, de två sista väntar), visa dem i chatten, fixa tills Sanna godkänner alla fyra, och avsluta med en prompt för nästa fyra klipp. Klipp med bara en sak i taget får vara kortare, hellre än att ett klipp slutar mitt i en replik. Tiderna är filmtid i `film=hel&lang&kritig` (med introt).
+Fyra klipp per session, ca 10 s långa, och två åt gången i chatten (Sanna 2026-12-22: "visa 2 klipp åt gången och 4 i samma session"; förut två klipp per session från klipp 7 och ca 10 s från klipp 14): rendera och visa två klipp, fixa tills Sanna godkänner dem, sedan nästa två i samma session, och avsluta med en prompt för nästa fyra klipp. Ett klipp får vara kortare hellre än att det slutar mitt i en replik. Tiderna är filmtid i `film=hel&lang&kritig` (med introt).
 
 | Klipp | Tid | Fil | Status |
 |---|---|---|---|
@@ -16,8 +16,8 @@ Fyra klipp per session, ca 10 s långa (Sanna 2026-12-22: "update workflow so it
 | Rosa dinon når ÄNDÅ inte frukterna | 67,1–75,95 s | `hoppar-sten1-v3.mp4` | ✅ Godkänt av Sanna 2026-12-22 (v3: Malin säger "Nä, du behöver komma högre upp än så." (`m10b-hogre`, v4, 3,3 s) i stället för "Rosa dinosaurien når inte frukten än."; sträckningen på sten 1 är 3,4 s längre så att repliken hinner klart i närbilden, rörelsen räknas på de första 4,2 s; allt efter 72,55 s flyttat 3,4 s) |
 | Kritan ritar den andra stenen | 75,95–83,75 s | `kritan-ritar-sten2-v2.mp4` | ✅ Godkänt av Sanna 2026-12-22 (v2: "En större sten!" 0,8 s efter landningen i stället för 1,0, förut klipptes "sten" vid 83,75) |
 | Hoppar upp på sten 2 och sträcker sig, "nästan" | 83,75–89,2 s | `sten2-nastan-v2.mp4` | ✅ Godkänt av Sanna 2026-12-22 (v2: inget stamp och inga putande kinder på sten 2, det såg ut som att hon skakade på "nästan"; "Nästan" 0,15 s tidigare så att den slutar före 89,2) |
-| Räknar stenarna, hoppar upp på sten 3 och når | 96,6–107,05 s | | Nästa |
-| Äter frukten och tackar | 107,05–118,05 s | | Nästa |
-| Lilla dinon kommer, "lilla", tittar på frukten | 118,05–128,05 s | | Nästa |
-| "Når inte", nyper, vänder och hoppar ner | 128,05–135,35 s | | Nästa |
-| Kritan ritar den tredje stenen | 89,2–96,6 s | `kritan-ritar-sten3-v1.mp4` | ✅ Godkänt av Sanna 2026-12-22 ("Störst" 0,55 s efter landningen i stället för 1,0, förut gick repliken in i rakna; slutar före rakna 96,6) |
+| Kritan ritar den tredje stenen | 89,2–96,6 s | `kritan-ritar-sten3-v2.mp4` | ✅ Godkänt av Sanna 2026-12-22 (v1: "Störst" 0,55 s efter landningen; v2: sten 3 25 % bredare, `STEN3_BRED`, skuggan och kritans kontur följer med; slutar före rakna 96,6) |
+| Räknar stenarna, hoppar upp på sten 3 och når | 96,6–107,05 s | `raknar-sten3-nar-v2.mp4` | ✅ Godkänt av Sanna 2026-12-22 ("Når!" 0,25 s tidigare så att den slutar före 107,05; bredare sten 3) |
+| Äter frukten och tackar | 107,05–118,05 s | `ater-tackar-v6.mp4` | ✅ Godkänt av Sanna 2026-12-22 (blicken på frukten genom gapet och bettet, inget huvudryck i skarven; litet skutt upp i bettet, `bettHopp`; klasen byggd av stjälk och lösa druvor, `klaseRita`, tar över på kameraklippet 0,2 s in, bara de bär hon äter eller tappar försvinner; fötterna mitt på stenen i tack) |
+| Lilla dinon kommer, "lilla", tittar på frukten | 118,05–128,05 s | `lilla-dinon-kommer-v5.mp4` | ✅ Godkänt av Sanna 2026-12-22 (Rosie vrids 35° mot kameran och fötterna centreras på sten 3, `fotterMitt`; bredare sten 3) |
+| "Når inte", nyper, vänder och hoppar ner | 128,05–135,35 s | `nar-inte-nyper-v5.mp4` | ✅ Godkänt av Sanna 2026-12-22 (lilla dinon ett steg bakåt och lugnare blick på Rosie, steget fram igen när Rosie hoppar ner; skutt i nypet; klasen borta från trädet efter nypet, `KLASE_BORT`; slutar där bråket börjar) |
