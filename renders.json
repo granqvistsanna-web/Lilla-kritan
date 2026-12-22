@@ -1,5 +1,5 @@
 {
- "at": 1797925351,
+ "at": 1797925382,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/scener/natten",
@@ -8,14 +8,6 @@
    "start": 1797923634,
    "slut": 1797923913,
    "kod": 130
-  },
-  {
-   "text": "avsnitt/105-blunda-blunda/scener/natten",
-   "vad": "kontroll",
-   "koad": 1797923808,
-   "start": 1797923854,
-   "slut": 1797923896,
-   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/stopp",
@@ -101,7 +93,9 @@
    "text": "avsnitt/105-blunda-blunda/scener/natten",
    "vad": "förhandsvisning",
    "koad": 1797925058,
-   "start": 1797925058
+   "start": 1797925058,
+   "slut": 1797925382,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/stopp",
