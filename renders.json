@@ -1,5 +1,5 @@
 {
- "at": 1797954445,
+ "at": 1797954670,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/fika",
@@ -7,14 +7,6 @@
    "koad": 1797952942,
    "start": 1797953227,
    "slut": 1797953282,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1797953028,
-   "start": 1797953028,
-   "slut": 1797953086,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-utan-kort.mp4",
    "vad": "render",
    "koad": 1797954443,
-   "start": 1797954443
+   "start": 1797954443,
+   "slut": 1797954670,
+   "kod": 0
   }
  ]
 }
