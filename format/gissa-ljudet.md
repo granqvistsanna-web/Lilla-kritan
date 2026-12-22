@@ -1,6 +1,6 @@
 # Gissa ljudet: format och plan för fler filmer
 
-**Status:** utkast 2026-12-22. Formatet bygger på Sannas önskemål om version 2 av *Gissa ljudet: djur och fordon*. Tider, siluettstil och musik låses när hon har godkänt den filmen. Temana nedan är förslag, inget är beslutat.
+**Status:** uppdaterat 2026-12-22 efter bygget av version 2 av *Gissa ljudet: djur och fordon* (19 saker, 9:49 på svenska och 10:21 på engelska). Siluettstilen, musiken, fyllningens riktning och outrot utan logotyp är Sannas beslut. Själva filmen väntar på hennes godkännande. Förlaga: `produktion/youtube/mix/gissa-ljudet-v2/` (README:n där visar hur man bygger). Temana nedan är förslag, om inget annat står.
 
 Filen går att ge som den är till Kimi eller Codex. Uppdragen att klistra in ligger sist.
 
@@ -8,7 +8,7 @@ Filen går att ge som den är till Kimi eller Codex. Uppdragen att klistra in li
 
 Barnet hör ett ljud, ser en kritsiluett växa fram, gissar och får svaret. Ljudet kommer alltid först. För barn 1–4 år, 16:9, på svenska (Lilla Kritan) och engelska (Tiny Crayon TV).
 
-## En omgång, ca 25–30 s
+## En omgång, ca 30 s
 
 | Steg | Bild | Ljud |
 |---|---|---|
@@ -29,15 +29,18 @@ Sedan ca 0,6 s tomt papper, och nästa omgång börjar på samma papper.
 - Sakens egen färg som en enda krita, med svag skuggning (Sanna 2026-12-22: *"egen färg svag skuggning"*). Fläckar, vinge och öron anas, men ansiktet syns först i svaret. Inte svart. Alltid genom `verktyg/kritsiluett.py` och skillen `kritsiluett`, med samma mått i alla filmer.
 - **Provet:** gör bilden helsvart och 200 px hög. Syns det inte direkt vad det är görs bilden om eller saken byts ut.
 - Bilden görs först, teckningen räknas ur bildens kontur. Då stämmer de alltid.
+- Ögon, kinder och mun ritas i koden ur `siluett.json`, bilden görs utan ansikte. Annars syns de i siluetten.
 
 **Ljudet**
+- Ljudet ska passa just den bild som syns. Propellerljud till ett jetplan fick göras om. Skriv sorten i både bildprompten och ljudprompten.
 - 1,2–2,5 s, nära, utan bakgrund, musik eller röst. Snällt, aldrig skarpt eller läskigt.
 - **Provet:** ljudet ska gå att gissa med stängda ögon. En bussdörr som pyser gör det inte.
 - Två saker i samma film får inte låta lika. Undvik till exempel anka och groda direkt efter varandra.
 - Inga ord i ljudprompterna som kan läsas upp. Kontrollera varje tagning med whisper.
 
 **Musiken**
-- Ett enda spår under hela filmen. Det börjar aldrig om vid en ny teckning och sänks mjukt under ljudet och rösten.
+- Ett enda spår under hela filmen. Det börjar aldrig om vid en ny teckning och sänks mjukt, 6 dB, under ljudet och rösten.
+- Nivåer i version 2: hela filmen ca −17 LUFS, musiken ca −23 LUFS i pauserna, gissningsljuden 10–13 dB över musiken, toppen högst −1 dBFS.
 - Ingen ny musik per film. Spåret till version 2 återanvänds (`assets/ljud/musik/gissa-ljudet/`).
 
 **Övergångar**
@@ -51,13 +54,19 @@ Sedan ca 0,6 s tomt papper, och nästa omgång börjar på samma papper.
 - Engelskan skrivs om till naturlig amerikansk engelska, inte ord för ord.
 - Sången, rösten och bilderna får inte kallas "lugna" i YouTube-texter på svenska, och barnen kallas "små barn", inte "bebisar".
 
-**Längd:** 10 saker ger ca 5–6 min. Lätta saker först, den roligaste sist.
+**Längd:** 10 saker ger ca 5–6 min, 19 saker ca 10 min. Lätta saker först, den roligaste sist.
+
+**Miniatyren**
+- Färgstrimman (skillen `miniatyrer`), samma röda strimma i hela serien. En figur ur filmen som tittar rakt fram, stor till höger, och en annan saks kritsiluett på ett pappersark bredvid. Djur från sidan får för litet ansikte i mobilstorlek.
+- Mall: `produktion/youtube/mix/gissa-ljudet-v2/thumbnail/hjalte.py` och raden `gissa-ljudet-v2` i `verktyg/miniatyr.html`. Rätta `tid` efter den färdiga filmen.
 
 ## Fler filmer
 
 I den här ordningen. De tre första är planerade sak för sak, resten är listor att bygga vidare på.
 
 ### 1. Gissa ljudet: hemma
+**Läge 2026-12-22:** filmen är byggd på båda språken i `produktion/youtube/mix/gissa-ljudet-hemma/`.
+
 Barnet känner redan ljuden, och ingen sak finns med i den första filmen.
 
 | Sak | Ljud | Repliken efter svaret | Siluettens kännetecken |
@@ -76,6 +85,8 @@ Barnet känner redan ljuden, och ingen sak finns med i den första filmen.
 **Risker:** Kranen och tvättmaskinen låter båda som vatten, och tandborsten och boken är båda tysta och torra: gör dem tydligt olika och håll isär dem i ordningen. Klockan får bara ticka, aldrig ringa, eftersom telefonen ringer. Tvättmaskinen och boken kan vara svåra att känna igen i svart. Sängen är alltid sist.
 
 ### 2. Gissa ljudet: djur på savannen och i djungeln
+**Läge 2026-12-22:** repliker, prompter och YouTube-texter finns i `produktion/youtube/mix/gissa-ljudet-savannen/`. Bilder och ljud återstår.
+
 Starka siluetter och starka ljud.
 
 | Sak | Ljud | Repliken efter svaret | Siluettens kännetecken |
@@ -94,6 +105,8 @@ Starka siluetter och starka ljud.
 **Risker:** Lejonet och flodhästen är båda djupa, och ormen och syrsan båda ljusa och tunna: håll isär dem. Zebran ser ut som en häst i svart. Krokodilens och giraffens ljud är svåra att gissa. Lejonet och krokodilen får inte bli läskiga.
 
 ### 3. Gissa ljudet: musikinstrument
+**Läge 2026-12-22:** påbörjad, bilderna ligger i `assets/rekvisita/gissa-ljudet-musikinstrument/`.
+
 Barnet kan spela med i luften.
 
 | Sak | Ljud | Repliken efter svaret | Siluettens kännetecken |
@@ -111,7 +124,7 @@ Barnet kan spela med i luften.
 
 **Risker:** Triangeln och xylofonen plingar båda, och gitarren och fiolen har nästan samma form: håll isär dem. Triangeln är en tunn siluett och behöver pinnen och ett tydligt hål.
 
-Musiken under måste vara nästan tyst här, annars går instrumenten inte att höra.
+Musiken under måste vara nästan tyst här, annars går instrumenten inte att höra: `SANK=-18` till `musik.py` i stället för 6 dB.
 
 ### 4–8. Nästa listor
 - **Bygget:** grävmaskin, lastbil som backar, hammare, såg, borr, betongblandare, lyftkran, spade i sand, traktor, tuta. Tar vid efter fordonen.
@@ -131,7 +144,8 @@ Musiken under måste vara nästan tyst här, annars går instrumenten inte att h
 | 3. Bilder i Flow | Claude eller Sanna | Alla klarar siluettprovet |
 | 4. Ljud och röster i ElevenLabs | Claude eller Sanna | Sanna har lyssnat |
 | 5. Mäta bilder, bygga och rendera filmen | **Codex** | Kontrollistan i uppdrag B är grön |
-| 6. Granska | Sanna | Hon säger ja |
+| 6. Miniatyrer, svenska och engelska | Claude | De går att läsa i 168 px |
+| 7. Granska filmen på feedbacksidan | Sanna | Hon säger ja |
 
 Kimi får inte bilder, ljud eller inloggningar. Codex behöver repot på datorn, eftersom bilder och ljud inte alltid finns i git. Ingen av dem laddar upp, publicerar eller committar utan att Sanna ber om det.
 
@@ -210,6 +224,7 @@ After each prompt, add one line in Swedish starting "Siluettprov:" that says wha
 One prompt per thing for a sound effect generator. For each, give the length in seconds (1.2 to 2.5) and the prompt.
 - One sound source, close and dry, clear start, natural ending, friendly, never sharp or frightening.
 - No background, room noise or music. For instruments: only that instrument, a few simple notes, no melody from an existing song.
+- Name the exact kind shown in the picture (jet or propeller plane, steam train or electric train), in both the image prompt and the sound prompt.
 - Describe the material or animal, speed and number of beats, e.g. "three slow knocks on a solid wooden door".
 - Never include a phrase that could be read aloud, and no quotation marks.
 - End every prompt with: absolutely no spoken words in any language
@@ -264,7 +279,9 @@ Accept only if all are true:
 - The guessing pause is at least 4.0 s for every thing.
 - The music starts once and never restarts, checked in the finished audio.
 - No crayon sweep between drawings, at most three in the film.
-- Every guess sound is clearly louder than the music, and no narrator line is cut or overlaps another.
+- The crayon fill runs in the same direction as the strokes in the silhouette (38 degrees), and the outro has no logo.
+- Every sound fits the exact picture shown (a jet picture has a jet sound).
+- Every guess sound is at least 9 dB louder than the music, the film is about -17 LUFS with peaks at -1 dBFS or lower, and no narrator line is cut or overlaps another.
 - bash verktyg/qa-film.sh <film.mp4> gives no unexplained flags.
 
 Limits: run heavy jobs through bash verktyg/rendera-plats.sh, at most two at a time. Check free disk space first. Never overwrite a published film or files used by other films. Do not commit, push, upload or publish.
