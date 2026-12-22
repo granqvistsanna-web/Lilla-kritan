@@ -1,5 +1,5 @@
 {
- "at": 1797983836,
+ "at": 1797983842,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -135,7 +135,8 @@
   {
    "text": "rendera-rutor.sh",
    "vad": "render",
-   "koad": 1797983615
+   "koad": 1797983615,
+   "start": 1797983841
   },
   {
    "text": "rendera-rutor.sh",
