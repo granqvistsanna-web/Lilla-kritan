@@ -1,5 +1,5 @@
 {
- "at": 1797977820,
+ "at": 1797977826,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -7,14 +7,6 @@
    "koad": 1797977286,
    "start": 1797977364,
    "slut": 1797977652,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-hemma/prenumerera/prenumerera.mp4",
-   "vad": "render",
-   "koad": 1797977410,
-   "start": 1797977410,
-   "slut": 1797977535,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797977794,
-   "start": 1797977794
+   "start": 1797977794,
+   "slut": 1797977825,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
