@@ -1,14 +1,6 @@
 {
- "at": 1797953030,
+ "at": 1797953032,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/fika",
-   "vad": "render",
-   "koad": 1797951783,
-   "start": 1797951858,
-   "slut": 1797951908,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "sätter ihop",
@@ -130,13 +122,21 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797952976,
-   "start": 1797952976
+   "start": 1797952976,
+   "slut": 1797953031,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797953028,
    "start": 1797953028
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1797953031,
+   "start": 1797953031
   }
  ]
 }
