@@ -1,5 +1,5 @@
 {
- "at": 1797923475,
+ "at": 1797923482,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/scener/natten",
@@ -142,6 +142,11 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1797923474
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1797923481
   }
  ]
 }
