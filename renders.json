@@ -1,22 +1,6 @@
 {
- "at": 1797967363,
+ "at": 1797967367,
  "jobb": [
-  {
-   "text": "ark.sh",
-   "vad": "render",
-   "koad": 1797966587,
-   "start": 1797966587,
-   "slut": 1797966600,
-   "kod": 0
-  },
-  {
-   "text": "ark.sh",
-   "vad": "render",
-   "koad": 1797966587,
-   "start": 1797966587,
-   "slut": 1797966600,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,13 +109,17 @@
    "text": "ark2.sh",
    "vad": "render",
    "koad": 1797967361,
-   "start": 1797967361
+   "start": 1797967361,
+   "slut": 1797967366,
+   "kod": 0
   },
   {
    "text": "ark2.sh",
    "vad": "render",
    "koad": 1797967361,
-   "start": 1797967361
+   "start": 1797967361,
+   "slut": 1797967366,
+   "kod": 0
   }
  ]
 }
