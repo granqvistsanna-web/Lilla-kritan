@@ -54,7 +54,7 @@
   "duration": 220.4,
   "file": "avsnitt/014-grona-traktorn/film/avsnitt-014-v2-grovklipp.mp4",
   "rendered": "2026-12-06 19:19 (Färgsånger: 008, 012 och 014 v2 – scener, kit och hopsättning uppdaterade)",
-  "status": "schemalagd",
+  "status": "live",
   "youtube": "https://youtu.be/_f_CnfUOhc0",
   "name": "Gröna sången",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/014-1206-1919.mp4",
@@ -764,7 +764,7 @@
   "duration": 185.7,
   "file": "produktion/youtube/shorts/jul/05-grisen-pulka/05-grisen-pulka.mp4",
   "rendered": "2026-11-27 08:21 (QA 26/11 fixad: björnen bär säcken till nosen, björnen bakom pulkan när den knuffar, drivan ur snön, större kullåk, tydligare fast-läge)",
-  "status": "schemalagd",
+  "status": "live",
   "stills": [
    {
     "label": "0:29",
@@ -885,7 +885,7 @@
   "duration": 164.6,
   "rendered": "2026-11-27 15:46 (slutrendering 27/11, line boil 2,5)",
   "file": "produktion/youtube/shorts/jul/07-lammet-julkula/07-lammet-julkula.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Lammet julkula",
   "publish": "2026-12-02 05:00",
   "youtube": "https://youtu.be/PDS61AbBal8"
@@ -963,7 +963,7 @@
   "duration": 129.0,
   "file": "produktion/youtube/shorts/jul/13-tre-pussel/13-tre-pussel.mp4",
   "rendered": "2026-11-27 07:29 (QA 26/11: första biten på Ja!, gissningspauserna orörda)",
-  "status": "schemalagd",
+  "status": "live",
   "stills": [
    {
     "label": "0:32",
@@ -1054,7 +1054,7 @@
   "duration": 272.8,
   "file": "produktion/youtube/shorts/jul/20-kaninen-aker-pulka/20-kaninen-aker-pulka.mp4",
   "rendered": "2026-11-27 11:20 (slutrendering 27/11)",
-  "status": "schemalagd",
+  "status": "live",
   "stills": [
    {
     "label": "0:38",
@@ -1259,7 +1259,7 @@
   "file": "produktion/youtube/tittut/julskogen/grisen-greta/grisen-greta.mp4",
   "name": "Jultittut grisen",
   "rendered": "2026-11-28 11:25 (v3 efter granskning: utan 'Okej vad roligt', kortare promenader, svar medan ansiktet syns, snölinjen i närbild, flingor, upp ur säcken, närmare final, 1:43 + julskogen-plattan)",
-  "status": "schemalagd",
+  "status": "live",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/T-grisen-1128-1125.mp4",
   "approved": 1797191082412,
   "publish": "2026-12-21",
@@ -1390,7 +1390,7 @@
   "name": "Jul (parkerad): Hunden snögubbe – bakgrund"
  },
  "J06": {
-  "status": "schemalagd",
+  "status": "live",
   "name": "Katten hittar julklappar",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J06-1127-1207.mp4",
   "duration": 255.3,
@@ -1401,7 +1401,7 @@
   "youtube": "https://youtu.be/3xo2oE-Uvkw"
  },
  "J03": {
-  "status": "schemalagd",
+  "status": "live",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J03-1127-1118.mp4",
   "duration": 239.7,
   "rendered": "2026-11-27 11:19 (slutrendering 27/11)",
@@ -1416,7 +1416,7 @@
   "duration": 104.5,
   "rendered": "2026-11-28 11:56 (Tittut v3 (bakom/under/i, snö på huvudet, närbilder, final mot kameran) i luckan, 1:44,5, -16,1 LUFS)",
   "file": "produktion/youtube/shorts/jul/12-tittut-grisen/12-tittut-grisen.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Tittut grisen",
   "publish": "2026-12-12 05:00",
   "youtube": "https://youtu.be/L4kWxeWetlA"
@@ -1426,7 +1426,7 @@
   "duration": 235.4,
   "rendered": "2026-11-27 17:57 (slutrendering: glaset bakom ljusstaken, hunden håller glaset, inåkning i letbilden)",
   "file": "produktion/youtube/shorts/jul/07-hunden-ater-julmat/07-hunden-ater-julmat.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Hunden äter julmat",
   "publish": "2026-12-07 05:00",
   "youtube": "https://youtu.be/iG7q7gqFrlk"
@@ -1436,7 +1436,7 @@
   "duration": 218.4,
   "rendered": "2026-11-27 18:15 (Nya Gröna sången (014 v2, slutrenderad): Fia, starkare blå himmel som blir grön, grodans hopp och trafikljuset. 3D-dörren och irisslutet som förut: dörren stänger över traktorn.)",
   "file": "produktion/youtube/shorts/jul/13-grona-sangen/13-grona-sangen.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Gröna sången",
   "approved": 1795804294729,
   "publish": "2026-12-13 05:00",
@@ -1447,7 +1447,7 @@
   "duration": 127.4,
   "rendered": "2026-11-27 09:40 (slutrendering 27/11)",
   "file": "produktion/youtube/shorts/jul/10-tre-pussel-till/10-tre-pussel-till.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Tre pussel till",
   "approved": 1795769794168,
   "publish": "2026-12-10 05:00",
@@ -1458,7 +1458,7 @@
   "duration": 231.6,
   "rendered": "2026-11-27 17:11 (Slutrendering 27/11: 007 v2 renderad i molnet (1920×1080); trädtoppens flisa i vänsterkanten borta (1:31–1:34); grodan åker på 'Åka rutschkana', lammet klättrar efter helt i bild; kolahavet på 'Kolahavet', lammet på 'Uppför trappan'; irisslutet, 3D-dörren stänger över discot, inget svart)",
   "file": "produktion/youtube/shorts/jul/14-bruna-sangen/14-bruna-sangen.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Bruna sången",
   "publish": "2026-12-18 05:00",
   "youtube": "https://youtu.be/g-mQmDT9b1k"
@@ -1468,7 +1468,7 @@
   "duration": 215.6,
   "rendered": "2026-11-27 14:19 (--snabb QA 27/11: ritintrot ritas nu med kritan-ritar.js (kontur + mitten och kronbladens skarvar, fylls inifrån på \"En blomma!\"), krita-ritar-ljud i st.f. skrrrt; irisslutet: 3D-dörren stänger över ballongen, inget svart; nya 3D-introt (tindra). Bara ritintrot omrenderat, resten av 019 som 25/11. Inte slutrenderad.)",
   "file": "produktion/youtube/shorts/jul/18-rosa-sangen/18-rosa-sangen.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Rosa sången",
   "approved": 1795786491821,
   "publish": "2026-12-21 05:00",
@@ -1479,7 +1479,7 @@
   "duration": 157.0,
   "rendered": "2026-11-27 10:24 (slutrendering 27/11 med irisslutet: dörren stänger över scenen, inget svart)",
   "file": "produktion/youtube/shorts/jul/21-blinka-lilla-stjarna/21-blinka-lilla-stjarna.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Blinka lilla stjärna",
   "publish": "2026-12-11 05:00",
   "youtube": "https://youtu.be/onKvKdOnAEc"
@@ -1489,7 +1489,7 @@
   "duration": 161.2,
   "rendered": "2026-11-27 11:07 (slutrendering 27/11)",
   "file": "produktion/youtube/shorts/jul/11-roda-sangen/11-roda-sangen.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Röda sången",
   "approved": 1795781471617,
   "publish": "2026-12-14 05:00",
@@ -1498,7 +1498,7 @@
  "J08": {
   "rendered": "2026-11-27 18:06 (slutrendering 27/11: katten bär påsen och kvistarna, kritan flyger ut i helbilden, klappen som i 053, moroten i bild)",
   "file": "produktion/youtube/shorts/jul/08-katten-snogubbe/08-katten-snogubbe.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Katten gör en snögubbe",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J08-1127-1805.mp4",
   "duration": 273.7,
@@ -1510,7 +1510,7 @@
   "duration": 234.8,
   "rendered": "2026-11-27 11:29 (irisslutet 27/11: dörren stänger över scenen, inget svart)",
   "file": "produktion/youtube/shorts/jul/09-kaninen-badar-varmt/09-kaninen-badar-varmt.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Kaninen badar varmt",
   "approved": 1795781457119,
   "publish": "2026-12-09 05:00",
@@ -1521,7 +1521,7 @@
   "duration": 244.2,
   "rendered": "2026-11-27 11:29 (slutrendering 27/11)",
   "file": "produktion/youtube/shorts/jul/15-lammet-bakar-pepparkakor/15-lammet-bakar-pepparkakor.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Lammet bakar pepparkakor",
   "approved": 1795781461497,
   "publish": "2026-12-15 05:00",
@@ -1532,7 +1532,7 @@
   "duration": 271.2,
   "rendered": "2026-11-27 17:30 (Slutrendering 27/11 (scenen i molnet): fågelholken hel (ny platta, holken speglad och 70 px till vänster), [excited] kvar enligt Sanna, plus QA-rättningarna 27/11)",
   "file": "produktion/youtube/shorts/jul/16-grisen-matar-faglarna/16-grisen-matar-faglarna.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Grisen matar fåglarna",
   "publish": "2026-12-16 05:00",
   "youtube": "https://youtu.be/0Q97GT8Ype0"
@@ -1542,7 +1542,7 @@
   "duration": 239.7,
   "rendered": "2026-11-27 15:49 (Slutrendering 27/11 (molnet, 1080p): alla QA-rättningar från förhandsvisningen, irisslutet med 3D-stängning, 239,7 s, −16,0 LUFS)",
   "file": "produktion/youtube/shorts/jul/17-hunden-gar-pa-pottan/17-hunden-gar-pa-pottan.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Hunden går på pottan",
   "publish": "2026-12-17 05:00",
   "youtube": "https://youtu.be/DCWq-BQ9_EA"
@@ -1562,7 +1562,7 @@
   "duration": 315.8,
   "rendered": "2026-11-27 17:47 (Slutrendering 27/11 (scenen i molnet): kritan ritar bussen via kritan-ritar.js med kritljud hela ritandet, kaninen klipps inte, hoppet in i bussen, utsikten utan katten, kaninen i halvnära, hjärtat, knappen, kramen, bara farmor (ny tagning Farmors hus!))",
   "file": "produktion/youtube/shorts/jul/19-katten-aker-buss/19-katten-aker-buss.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Katten åker buss",
   "publish": "2026-12-19 05:00",
   "youtube": "https://youtu.be/GvR6pmhHoZU"
@@ -1637,7 +1637,7 @@
   "duration": 269.3,
   "rendered": "2026-11-27 16:07 (slutrendering 27/11 (molnet, 1080p): QA 27/11-rättningarna, kritan via kritan-ritar.js, irisslutet utan svart)",
   "file": "produktion/youtube/shorts/jul/22-musen-pyntar-granen/22-musen-pyntar-granen.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Musen pyntar granen",
   "publish": "2026-12-22 05:00",
   "youtube": "https://youtu.be/OX1ma_y3Qt8"
@@ -1691,7 +1691,7 @@
   "duration": 180.4,
   "rendered": "2026-11-28 21:37 (28/11: ljusa ramen runt bilden i kattens munnärbilder borta (bara de två bitarna omrenderade))",
   "file": "produktion/youtube/shorts/jul/17-borsta-borsta-jul/17-borsta-borsta-jul.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Borsta, borsta jul",
   "publish": "2026-12-20 05:00",
   "youtube": "https://youtu.be/7pFNFLrypvY"
@@ -1790,7 +1790,7 @@
   "duration": 262.4,
   "rendered": "2026-12-02 09:15 (hej då i en tagning (3:47–4:22))",
   "file": "avsnitt/062-sommaren-i-boken/film/avsnitt-062.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "062 Sommaren i boken",
   "stills": [
    {
@@ -1801,7 +1801,7 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/062-1202-0915.mp4",
   "approved": 1796069682311,
   "publish": "2026-12-08 12:00",
-  "youtube": "https://youtu.be/KWGymZpJOME"
+  "youtube": "https://youtu.be/oJSPzaZp9DM"
  },
  "ABC-SH-a1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-SH-a1-1127-1518.mp4",
@@ -1824,7 +1824,7 @@
   "duration": 224.6,
   "rendered": "2026-11-30 19:10 (slutrendering: hela öron, går till gropen, spaden i vattnet, fötterna i pölen)",
   "file": "avsnitt/061-tvattbjornen-bygger-i-sanden/film/avsnitt-061.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "061 Tvättbjörnen bygger i sanden",
   "approved": 1795898427773,
   "publish": "2026-12-10 12:00",
@@ -1919,10 +1919,10 @@
   "duration": 328.0,
   "rendered": "2026-12-05 14:40 (Fix 5/12: vinkningen 0:36–0:39 (tassen högt upp vid kinden, armen framför kroppen) och rävens öron i vinden 0:46–0:50 (fladdrar mindre, rötterna syns inte). Resten oförändrat.)",
   "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "063 Hösten i boken",
   "publish": "2026-12-06 12:00",
-  "youtube": "https://youtu.be/KNArjpTz-5I"
+  "youtube": "https://youtu.be/8qcx9wdSv-M"
  },
  "064": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/064-1202-1939.mp4",
@@ -1940,11 +1940,11 @@
   "duration": 294.2,
   "rendered": "2026-12-05 14:54 (1:13 kannan står kvar, ingen fällning. 4:08 ny replik: Åh, vilken fin vårdag, musen! Eller hur? – musen skuttar glatt och viftar på svansen)",
   "file": "avsnitt/065-varen-i-boken/film/avsnitt-065.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "065 Våren i boken",
   "approved": 1796071056488,
   "publish": "2026-12-07 12:00",
-  "youtube": "https://youtu.be/VLI17iFdObM"
+  "youtube": "https://youtu.be/xGBCGVc8wXA"
  },
  "JP-tittut-bjornen": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-tittut-bjornen-1205-1418.mp4",
@@ -1988,7 +1988,7 @@
   "duration": 23.9,
   "rendered": "2026-12-13 20:32 (utan flaggan)",
   "file": "produktion/youtube/shorts/gissa/arstider/snogubbe/snogubbe-staende.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Gissa årstider: snögubbe",
   "approved": 1796068977565,
   "publish": "2026-12-21 12:00",
@@ -2338,7 +2338,7 @@
   "duration": 286.8,
   "rendered": "2026-12-08 17:14 (ny sång säger-h)",
   "file": "produktion/youtube/alfabet/abc-h-recept-3/abc-h-recept-3.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Kritans ABC H – Hunden får en hatt",
   "approved": 1796820526065,
   "publish": "2026-12-21 12:00",
@@ -2349,7 +2349,7 @@
   "duration": 264.6,
   "rendered": "2026-12-08 17:14 (ny sång säger-i)",
   "file": "produktion/youtube/alfabet/abc-i-recept-3/abc-i-recept-3.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "igelkott-armar",
   "approved": 1796820520981,
   "publish": "2026-12-22 12:00",
@@ -2371,7 +2371,7 @@
   "duration": 268.4,
   "rendered": "2026-12-02 07:43 (Nytt hej då (2/12): fin sommardag, grodan ska sova middag, hej då till ankungen, bollen och smultronen, grodan vinkar och lägger sig och sover)",
   "file": "avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-forhandsvisning.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "067 Grodan och badbollen i boken",
   "approved": 1796674682618,
   "publish": "2026-12-16 12:00",
@@ -2382,7 +2382,7 @@
   "duration": 299.8,
   "rendered": "2026-12-13 20:18 (nytt pip, utan Plipp plipp och Hej då kritan)",
   "file": "avsnitt/068-musen-och-moroten-i-boken/film/avsnitt-068.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Musen och moroten i boken",
   "approved": 1796078439275,
   "publish": "2026-12-14 12:00",
@@ -2421,11 +2421,11 @@
   "duration": 186.1,
   "rendered": "2026-12-04 13:39 (Puts 4/12 eftermiddag: blåbären hamnar i munnen. Fågelns bär till räven och bären till pandan och tvättbjörnen flög förut över ögonen och försvann vid pannan; nu sjunker de bredvid ansiktet och glider in i munnen, långsammare, och munnarna öppnas tydligt innan bäret kommer. Allt annat som förra (djup i bakgrunden, kritmoln in och ut ur discot, mjukare gung, tåget andas, lutning vid start och broms).)",
   "file": "avsnitt/012-bla-mopeden/film/avsnitt-012-final.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Blå sången",
   "approved": 1796137929571,
   "publish": "2026-12-03 12:00",
-  "youtube": "https://youtu.be/x8_YyBI5Pps"
+  "youtube": "https://youtu.be/jjcVXJgd1Hk"
  },
  "JP-short-01": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-01-1201-1020.mp4",
@@ -2452,7 +2452,7 @@
   "duration": 36.3,
   "rendered": "2026-12-01 10:21 (Med julkalenderintro (2–3 s): Idag öppnar vi lucka 6!)",
   "file": "produktion/youtube/shorts/jul-luckor/lucka-06-katten-graver-i-snon.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short lucka 6: Katten gräver i snön",
   "youtube": "https://youtube.com/shorts/LZmpCYFLrjE",
   "publish": "2026-12-06 17:00"
@@ -2462,7 +2462,7 @@
   "duration": 38.5,
   "rendered": "2026-12-01 10:21 (Med julkalenderintro (2–3 s): Idag öppnar vi lucka 7!)",
   "file": "produktion/youtube/shorts/jul-luckor/lucka-07-hunden-och-julmaten.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short lucka 7: Hunden och julmaten",
   "youtube": "https://youtube.com/shorts/O1zy3Mf1ReM",
   "publish": "2026-12-07 17:00"
@@ -2472,7 +2472,7 @@
   "duration": 36.9,
   "rendered": "2026-12-01 10:21 (Med julkalenderintro (2–3 s): Idag öppnar vi lucka 8!)",
   "file": "produktion/youtube/shorts/jul-luckor/lucka-08-snogubbens-nasa.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short lucka 8: Snögubbens näsa",
   "youtube": "https://youtube.com/shorts/JuiINAsH1Cs",
   "publish": "2026-12-08 17:00"
@@ -2482,7 +2482,7 @@
   "duration": 28.8,
   "rendered": "2026-12-01 10:21 (Med julkalenderintro (2–3 s): Idag öppnar vi lucka 12!)",
   "file": "produktion/youtube/shorts/jul-luckor/lucka-12-tittut-grisen.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short lucka 12: Tittut grisen",
   "youtube": "https://youtube.com/shorts/qVcTTlJc2hY",
   "publish": "2026-12-12 17:00"
@@ -2492,7 +2492,7 @@
   "duration": 32.0,
   "rendered": "2026-12-01 10:21 (Med julkalenderintro (2–3 s): Idag öppnar vi lucka 15!)",
   "file": "produktion/youtube/shorts/jul-luckor/lucka-15-lammet-bakar-pepparkakor.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short lucka 15: Lammet bakar pepparkakor",
   "youtube": "https://youtube.com/shorts/FX6nptzTQik",
   "publish": "2026-12-15 17:00"
@@ -2502,7 +2502,7 @@
   "duration": 35.8,
   "rendered": "2026-12-01 10:21 (Med julkalenderintro (2–3 s): Idag öppnar vi lucka 16!)",
   "file": "produktion/youtube/shorts/jul-luckor/lucka-16-grisen-matar-faglarna.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short lucka 16: Grisen matar fåglarna",
   "youtube": "https://youtube.com/shorts/iqqhi5-77mo",
   "publish": "2026-12-16 17:00"
@@ -2512,7 +2512,7 @@
   "duration": 33.5,
   "rendered": "2026-12-01 10:21 (Med julkalenderintro (2–3 s): Idag öppnar vi lucka 22!)",
   "file": "produktion/youtube/shorts/jul-luckor/lucka-22-musen-pyntar-granen.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short lucka 22: Musen pyntar granen",
   "youtube": "https://youtube.com/shorts/yyIfmxYWHuA",
   "publish": "2026-12-22 17:00"
@@ -2543,7 +2543,7 @@
   "duration": 36.8,
   "rendered": "2026-12-01 23:58 (ny short)",
   "file": "produktion/youtube/shorts/raven-tander/raven-tander-1-lagom-tandborste.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short 055: En lagom tandborste",
   "youtube": "https://youtube.com/shorts/_sQcWj_l0eo",
   "publish": "2026-12-06 19:00"
@@ -2553,7 +2553,7 @@
   "duration": 27.5,
   "rendered": "2026-12-01 23:58 (ny short)",
   "file": "produktion/youtube/shorts/raven-tander/raven-tander-2-borsta-ett-tva-tre.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short 055: Borsta, ett, två, tre",
   "youtube": "https://youtube.com/shorts/VhFBwPT4oVE",
   "publish": "2026-12-09 19:00"
@@ -2563,7 +2563,7 @@
   "duration": 36.2,
   "rendered": "2026-12-01 23:58 (ny short)",
   "file": "produktion/youtube/shorts/katten-hander/katten-hander-1-skumskagg.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short 057: Ett skumskägg",
   "youtube": "https://youtube.com/shorts/YGNcW-N69mo",
   "publish": "2026-12-07 19:00"
@@ -2573,7 +2573,7 @@
   "duration": 35.6,
   "rendered": "2026-12-01 23:58 (ny short)",
   "file": "produktion/youtube/shorts/katten-hander/katten-hander-2-bla-flacken.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short 057: Var är den blå fläcken?",
   "youtube": "https://youtube.com/shorts/NE-nx4mij8c",
   "publish": "2026-12-10 19:00"
@@ -2583,7 +2583,7 @@
   "duration": 30.8,
   "rendered": "2026-12-01 23:58 (ny short)",
   "file": "produktion/youtube/shorts/raven-blabar/raven-blabar-1-korgen-och-bla-tunga.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short 059: Korgen och den blå tungan",
   "youtube": "https://youtube.com/shorts/kLLHIzy916A",
   "publish": "2026-12-08 12:00"
@@ -2593,7 +2593,7 @@
   "duration": 35.6,
   "rendered": "2026-12-01 23:58 (ny short)",
   "file": "produktion/youtube/shorts/raven-blabar/raven-blabar-2-var-finns-fler.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short 059: Var finns fler blåbär?",
   "youtube": "https://youtube.com/shorts/I4Stn18AgHU",
   "publish": "2026-12-11 12:00"
@@ -2603,7 +2603,7 @@
   "duration": 25.0,
   "rendered": "2026-12-01 23:58 (ny short)",
   "file": "produktion/youtube/shorts/kaninen-pottan/kaninen-pottan-1-du-kissade.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short 060: Du kissade i pottan",
   "youtube": "https://youtube.com/shorts/Iq1eEEDAnTQ",
   "publish": "2026-12-08 19:00"
@@ -2613,7 +2613,7 @@
   "duration": 32.9,
   "rendered": "2026-12-01 23:58 (ny short)",
   "file": "produktion/youtube/shorts/kaninen-pottan/kaninen-pottan-2-var-ar-toarullen.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short 060: Var är toarullen?",
   "youtube": "https://youtube.com/shorts/o1HM2DXzCIw",
   "publish": "2026-12-11 19:00"
@@ -2623,7 +2623,7 @@
   "duration": 36.1,
   "rendered": "2026-12-01 23:59 (ny short)",
   "file": "produktion/youtube/shorts/lila/lila-1-vad-ar-lila.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short Lila sången: Vad är lila?",
   "youtube": "https://youtube.com/shorts/hKzYmL0rDAk",
   "publish": "2026-12-07 12:00"
@@ -2633,7 +2633,7 @@
   "duration": 27.8,
   "rendered": "2026-12-01 23:59 (ny short)",
   "file": "produktion/youtube/shorts/lila/lila-2-nu-dansar-vi.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short Lila sången: Nu dansar vi",
   "youtube": "https://youtube.com/shorts/1zR2O6YSxqQ",
   "publish": "2026-12-10 12:00"
@@ -2643,7 +2643,7 @@
   "duration": 28.5,
   "rendered": "2026-12-01 23:59 (ny short)",
   "file": "produktion/youtube/shorts/bla/bla-1-vad-ar-blatt.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short Blå sången: Vad är blått?",
   "youtube": "https://youtube.com/shorts/QoP3EW6RxIY",
   "publish": "2026-12-06 12:00"
@@ -2653,7 +2653,7 @@
   "duration": 26.1,
   "rendered": "2026-12-01 23:59 (ny short)",
   "file": "produktion/youtube/shorts/bla/bla-2-danspaus.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Short Blå sången: Danspaus",
   "youtube": "https://youtube.com/shorts/4PUp8AHxM2w",
   "publish": "2026-12-09 12:00"
@@ -2869,7 +2869,7 @@
  },
  "060-en": {
   "name": "Kaninen går på pottan (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -3108,7 +3108,7 @@
  },
  "055-en": {
   "name": "Räven borstar tänderna (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -3592,7 +3592,7 @@
  },
  "057-en": {
   "name": "Katten tvättar händerna (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -3831,7 +3831,7 @@
  },
  "059-en": {
   "name": "Räven plockar blåbär (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -4060,7 +4060,7 @@
  },
  "053-en": {
   "name": "Leoparden städar (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -4534,7 +4534,7 @@
  },
  "046-en": {
   "name": "Kaninen går till doktorn (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -5497,7 +5497,7 @@
   "duration": 326.6,
   "rendered": "2026-12-05 00:30 (slutrendering, nytt intro)",
   "file": "avsnitt/065-varen-i-boken/film/avsnitt-065-en.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "065 Spring in the Book (EN)",
   "manus": [
    [
@@ -6041,7 +6041,7 @@
  },
  "067-en": {
   "name": "067 Grodan och badbollen i boken (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-titta-en-bok",
@@ -6321,7 +6321,7 @@
   "duration": 247.0,
   "rendered": "2026-12-13 04:53 (slutrendering med fix 11: lugnare måne, mjukare sken, gäspningar, tassarna gömda bakom stubben)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "073 Kaninen och stjärnorna i boken",
   "stills": [
    {
@@ -6349,7 +6349,7 @@
  },
  "024-en": {
   "name": "Lammet klär på sig (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -6502,7 +6502,7 @@
  },
  "061-en": {
   "name": "061 Tvättbjörnen bygger i sanden (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -7094,7 +7094,7 @@
  },
  "026-en": {
   "name": "026 Zebra Goes to Bed (EN, preview)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -7297,7 +7297,7 @@
  },
  "027-en": {
   "name": "027 Zebra Tidies Up (EN, preview)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -7498,7 +7498,7 @@
   "duration": 328.5,
   "rendered": "2026-12-05 09:01 (förhandsvisning (--snabb, 960×540), Shanny; QA ren. Fråga: slutet är det gamla (Bye, little mouse! → Bye-bye! See you soon!) – göra om till dagens hej då-ordning före slutrenderingen?)",
   "file": "avsnitt/068-musen-och-moroten-i-boken/film/avsnitt-068-en.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "068 Musen och moroten i boken (engelska)",
   "youtube": "https://youtu.be/KR0m8wkqMRg",
   "publish": "2026-12-10 09:00"
@@ -7508,7 +7508,7 @@
   "duration": 319.8,
   "rendered": "2026-12-06 19:23 (EN-QA 062, 063, 064, 066, 058, 028: nya Shanny-tagningar för avklippta repliker (11 st), klick tystade (12 st), 063 eng)",
   "file": "avsnitt/062-sommaren-i-boken/film/avsnitt-062-en.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "approved": 1796674682618,
   "publish": "2026-12-22 09:00",
   "youtube": "https://youtu.be/3Z_8BPFWIQg"
@@ -7518,7 +7518,7 @@
   "duration": 203.4,
   "rendered": "2026-12-13 04:35 (Slutrendering: vantarnas tummar inåt, rundad driva med levande öron och ny duns (1:23), fågeln pickar från höften)",
   "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "072 Kaninen och isen i boken",
   "approved": 1796674682618,
   "publish": "2026-12-17 12:00",
@@ -7529,7 +7529,7 @@
   "duration": 334.7,
   "rendered": "2026-12-06 19:19 (EN-QA 062, 063, 064, 066, 058, 028: nya Shanny-tagningar för avklippta repliker (11 st), klick tystade (12 st), 063 eng)",
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-en.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "approved": 1796674682618,
   "publish": "2026-12-23 17:00",
   "youtube": "https://youtu.be/4ZXdWgWP_9M"
@@ -7539,7 +7539,7 @@
   "duration": 373.9,
   "rendered": "2026-12-06 19:18 (EN-QA 062, 063, 064, 066, 058, 028: nya Shanny-tagningar för avklippta repliker (11 st), klick tystade (12 st), 063 eng)",
   "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063-en.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "approved": 1796674682618,
   "publish": "2026-12-22 17:00",
   "youtube": "https://youtu.be/EhFFp-c2qgE"
@@ -7556,7 +7556,7 @@
  },
  "028-en": {
   "name": "Leoparden bygger i sanden (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -7739,7 +7739,7 @@
  },
  "029-en": {
   "name": "Leoparden plockar äpplen (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -7930,7 +7930,7 @@
   "duration": 136.0,
   "rendered": "2026-12-06 19:24 (Vinkning: armen bakom kroppen men högt så att tassen syns (Sanna 2026-12-05); Kritans bok vink() 100 ± 14, 063 vinkHo)",
   "file": "avsnitt/033-borsta-borsta-dinosaurier/scener/badet/badet-en.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "033 Brush Your Teeth with Dinosaurs (EN)",
   "approved": 1796674682618,
   "publish": "2026-12-17 09:00",
@@ -8638,7 +8638,7 @@
  },
  "049-en": {
   "name": "049 Dentist Visit (EN)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -9138,7 +9138,7 @@
  },
  "051-en": {
   "name": "051-en",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -9386,7 +9386,7 @@
  },
  "ABC-b3-en": {
   "name": "Kritans ABC: B (björnen vill leka) (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "p-hej-hej",
@@ -9679,7 +9679,7 @@
  },
  "ABC-d3-en": {
   "name": "Kritans ABC: D (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "p-hej-hej",
@@ -10916,7 +10916,7 @@
   "duration": 254.7,
   "rendered": "2026-12-06 20:18 (Omrenderad från dagens kod: utan J, j, juice, ny mur och disco på instrumentalen, ingen gul blixt före discot (den förra uppladdningen hade trasig bild))",
   "file": "produktion/youtube/alfabet/abc-o-recept-3/abc-o-recept-3.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Kritans ABC O (recept 3): Ormen bjuder på fika",
   "approved": 1796674682618,
   "publish": "2026-12-15 12:00",
@@ -10935,7 +10935,7 @@
  },
  "041-en": {
   "name": "041 EN: Bunny's Warm Bath",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11164,7 +11164,7 @@
  },
  "044-en": {
   "name": "044-en",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11406,7 +11406,7 @@
   "duration": 194.3,
   "rendered": "2026-12-07 08:40 (Omgång 12 (--snabb, 194,3 s): bokens musik, Då är snögubben klar + huvudskak, Vad många kompisar! Hur många fåglar? Vi räknar!; fnisset går inte längre över klippet i slutet)",
   "file": "produktion/youtube/shorts/rakna/01-snogubbens-knappar/scen/scen.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Räkna 01: Snögubbens knappar",
   "approved": 1796674682618,
   "publish": "2026-12-19 12:00",
@@ -11417,7 +11417,7 @@
   "duration": 272.1,
   "rendered": "2026-12-06 19:18 (036-en: rad 29 \"Look! The crayon is drawing a towel!\" (ny Shanny-tagning v4, utan \"big\"), rostdata-en, QA-rapporten uppd)",
   "file": "avsnitt/036-hunden-ater-julmat/film/avsnitt-036-en.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11607,7 +11607,7 @@
  },
  "035-en": {
   "name": "Katten hittar julklappar (engelska)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11801,7 +11801,7 @@
  },
  "034-en": {
   "name": "034-en Christmas Tree (Musen pyntar granen, EN)",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -12010,7 +12010,7 @@
  },
  "042-en": {
   "name": "042-en",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -12283,7 +12283,7 @@
  },
  "050-en": {
   "name": "050-en",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -12497,7 +12497,7 @@
  },
  "045-en": {
   "name": "045-en",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -12761,7 +12761,7 @@
  },
  "043-en": {
   "name": "043-en",
-  "status": "schemalagd",
+  "status": "live",
   "manus": [
    [
     "01-kritan-ritar",
@@ -13013,7 +13013,7 @@
   "duration": 344.8,
   "rendered": "2026-12-06 12:54 (--snabb: engelska (Shanny), Little Animal Stories-intro, 5:45)",
   "file": "avsnitt/047-katten-aker-buss/film/avsnitt-047-en.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "approved": 1796674682618,
   "publish": "2026-12-21 09:00",
   "youtube": "https://youtu.be/0yuDZ004Sqg"
@@ -13043,7 +13043,7 @@
   "duration": 3291.3,
   "rendered": "2026-12-06 19:27 (Engelska: 006 reggae-tagning, 012 en röst och ny sångtagning, stills-en för 027/031/033/064, 074 A till Ö, fågelbo )",
   "file": "produktion/youtube/mix/little-animal-stories-en/little-animal-stories-en.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Little Animal Stories (EN mix)",
   "approved": 1796674682618,
   "publish": "2026-12-27 09:00",
@@ -13606,7 +13606,7 @@
   "duration": 1406.3,
   "rendered": "2026-12-10 06:52 (börjar med Hej hej! (E från 0 s); kritsvepen efter F och H på sista slaget; gissa-musiken tonas ut)",
   "file": "produktion/youtube/mix/mix-abc-e-h/mix-abc-e-h.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "ABC Mix 2: E–H",
   "publish": "2026-12-21 17:00",
   "youtube": "https://youtu.be/UTlRpKsys6c"
@@ -15186,7 +15186,7 @@
   "duration": 338.1,
   "rendered": "2026-12-13 13:34 (full kvalitet, klar)",
   "file": "avsnitt/064-vintern-i-boken/film/avsnitt-064-de.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "064 Winter im Buch (tyska)",
   "stills": [
    {
@@ -15248,7 +15248,7 @@
   "duration": 26.0,
   "rendered": "2026-12-13 20:20 (utan flaggan)",
   "file": "produktion/youtube/shorts/gissa/arstider/snogubbe/snogubbe-staende-de.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Rate mal: Ein Schneemann (tyska)",
   "approved": 1797529966221,
   "publish": "2026-12-21 17:00",
@@ -15272,7 +15272,9 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/far/far-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Schaf (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/pJuMWSS0qSE",
+  "publish": "2027-01-04 17:00"
  },
  "gissa-gris-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-gris-de-1213-1632.mp4",
@@ -15281,7 +15283,9 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/gris/gris-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Schwein (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/RxCBEEuuZ9U",
+  "publish": "2027-01-16 17:00"
  },
  "gissa-hast-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-hast-de-1213-1632.mp4",
@@ -15290,7 +15294,9 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/hast/hast-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Pferd (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/byWfgQQl6b8",
+  "publish": "2027-01-24 17:00"
  },
  "gissa-hona-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-hona-de-1213-1520.mp4",
@@ -15299,7 +15305,9 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/hona/hona-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Huhn (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/zkoz2pOUqGc",
+  "publish": "2027-01-02 17:00"
  },
  "gissa-hund-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-hund-de-1213-1520.mp4",
@@ -15319,7 +15327,9 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/katt/katt-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Eine Katze (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/Toszzj4Bck4",
+  "publish": "2027-02-01 17:00"
  },
  "gissa-ko-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-ko-de-1213-1521.mp4",
@@ -15328,7 +15338,9 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/ko/ko-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Eine Kuh (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/65pEL33bDJY",
+  "publish": "2027-01-08 17:00"
  },
  "gissa-samling-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-samling-de-1213-1632.mp4",
@@ -15337,14 +15349,16 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/samling/samling-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Wo ist die Kuh? (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/PUjtgtb3E50",
+  "publish": "2027-01-10 17:00"
  },
  "gissa-traktor-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-traktor-de-1213-1521.mp4",
   "duration": 27.1,
   "rendered": "2026-12-13 15:21 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/traktor/traktor-staende-de.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Rate mal: Ein Traktor (tyska)",
   "approved": 1797529966221,
   "publish": "2026-12-19 17:00",
@@ -15357,7 +15371,9 @@
   "file": "produktion/youtube/shorts/gissa/fordon/bat/bat-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Boot (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/8KKjo0eTLDc",
+  "publish": "2027-02-03 17:00"
  },
  "gissa-bil-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-bil-de-1213-1455.mp4",
@@ -15366,7 +15382,9 @@
   "file": "produktion/youtube/shorts/gissa/fordon/bil/bil-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Auto (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/yaSjEo1BYk4",
+  "publish": "2027-01-12 17:00"
  },
  "gissa-brandbil-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-brandbil-de-1213-1521.mp4",
@@ -15386,7 +15404,9 @@
   "file": "produktion/youtube/shorts/gissa/fordon/buss/buss-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Bus (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/IjSSWAk5c7U",
+  "publish": "2027-01-18 17:00"
  },
  "gissa-cykel-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-cykel-de-1213-1633.mp4",
@@ -15406,7 +15426,9 @@
   "file": "produktion/youtube/shorts/gissa/fordon/flygplan/flygplan-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Flugzeug (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/Eg3wKjjnXOY",
+  "publish": "2027-01-26 17:00"
  },
  "gissa-tag-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-tag-de-1213-1521.mp4",
@@ -15426,7 +15448,9 @@
   "file": "produktion/youtube/shorts/gissa/lekplatsen/boll/boll-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Ball (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/nvHdvKedbTQ",
+  "publish": "2027-01-06 17:00"
  },
  "gissa-gunga-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-gunga-de-1213-1632.mp4",
@@ -15435,7 +15459,9 @@
   "file": "produktion/youtube/shorts/gissa/lekplatsen/gunga/gunga-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Eine Schaukel (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/02ZhYUMHtwc",
+  "publish": "2027-01-20 17:00"
  },
  "gissa-gungbrada-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-gungbrada-de-1213-1521.mp4",
@@ -15445,7 +15471,7 @@
   "status": "schemalagd",
   "name": "Rate mal: Eine Wippe (tyska)",
   "approved": 1797529966221,
-  "publish": "2027-02-13_17:00",
+  "publish": "2027-02-13 17:00",
   "youtube": "https://youtube.com/shorts/Qm4pPqkwzfQ"
  },
  "gissa-hink-de": {
@@ -15455,7 +15481,9 @@
   "file": "produktion/youtube/shorts/gissa/lekplatsen/hink/hink-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Eimer (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/Pj7yeJto0Oo",
+  "publish": "2027-02-09 17:00"
  },
  "gissa-rutschkana-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-rutschkana-de-1213-1522.mp4",
@@ -15464,7 +15492,9 @@
   "file": "produktion/youtube/shorts/gissa/lekplatsen/rutschkana/rutschkana-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Eine Rutsche (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/XP74owBmQ0s",
+  "publish": "2027-01-28 17:00"
  },
  "gissa-sandlada-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-sandlada-de-1213-1522.mp4",
@@ -15473,7 +15503,9 @@
   "file": "produktion/youtube/shorts/gissa/lekplatsen/sandlada/sandlada-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Sandkasten (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/dZd3ZzvUePI",
+  "publish": "2027-02-05 17:00"
  },
  "gissa-spade-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-spade-de-1213-1522.mp4",
@@ -15492,7 +15524,7 @@
   "status": "schemalagd",
   "name": "Rate mal: Eine Biene (tyska)",
   "approved": 1797529966221,
-  "publish": "2027-02-15_17:00",
+  "publish": "2027-02-15 17:00",
   "youtube": "https://youtube.com/shorts/UaKjAZzR-Xg"
  },
  "gissa-ekorre-de": {
@@ -15502,7 +15534,9 @@
   "file": "produktion/youtube/shorts/gissa/skogen/ekorre/ekorre-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Eichhörnchen (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/8FRhBA8mAgA",
+  "publish": "2027-01-22 17:00"
  },
  "gissa-groda-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-groda-de-1213-1456.mp4",
@@ -15512,7 +15546,7 @@
   "status": "schemalagd",
   "name": "Rate mal: Ein Frosch (tyska)",
   "approved": 1797529966221,
-  "publish": "2027-02-11_17:00",
+  "publish": "2027-02-11 17:00",
   "youtube": "https://youtube.com/shorts/yUzf1eY2l6w"
  },
  "gissa-igelkott-de": {
@@ -15522,7 +15556,9 @@
   "file": "produktion/youtube/shorts/gissa/skogen/igelkott/igelkott-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Ein Igel (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/eWO1nID47x8",
+  "publish": "2027-01-30 17:00"
  },
  "gissa-mus-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-mus-de-1213-1632.mp4",
@@ -15531,7 +15567,9 @@
   "file": "produktion/youtube/shorts/gissa/skogen/mus/mus-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Eine Maus (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/yiRp7v9O1MY",
+  "publish": "2027-02-07 17:00"
  },
  "gissa-uggla-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-uggla-de-1213-1522.mp4",
@@ -15540,7 +15578,9 @@
   "file": "produktion/youtube/shorts/gissa/skogen/uggla/uggla-staende-de.mp4",
   "status": "schemalagd",
   "name": "Rate mal: Eine Eule (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "youtube": "https://youtube.com/shorts/aA3awrODFoA",
+  "publish": "2027-01-14 17:00"
  },
  "080": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/080-1216-0615.mp4",
@@ -15731,9 +15771,10 @@
   "duration": 173.6,
   "rendered": "2026-12-17 15:58 (slutrendering)",
   "file": "avsnitt/081-lilla-morot-i-boken/film/avsnitt-081.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Lilla morot",
-  "approved": 1797429337789
+  "approved": 1797429337789,
+  "youtube": "https://youtu.be/fStwC7UUbvg"
  },
  "gissa-ko": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-ko-1213-1623.mp4",
@@ -16117,9 +16158,10 @@
   "duration": 139.2,
   "rendered": "2026-12-17 16:04 (slutrendering, toppen sänkt till −2,4 dBTP)",
   "file": "avsnitt/082-traktorn-kor-i-boken/film/avsnitt-082.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Traktorn kör",
-  "approved": 1797231507755
+  "approved": 1797231507755,
+  "youtube": "https://youtu.be/unBwH3WJA5o"
  },
  "023-de": {
   "stills": [
@@ -16206,9 +16248,10 @@
   "duration": 117.6,
   "rendered": "2026-12-17 15:58 (slutrendering)",
   "file": "avsnitt/083-taget-gar/film/avsnitt-083.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Tåget går",
-  "approved": 1797316042956
+  "approved": 1797316042956,
+  "youtube": "https://youtu.be/On7bohWbcUU"
  },
  "gissa-hamburgare-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-hamburgare-pl-1214-0002.mp4",
@@ -16255,7 +16298,7 @@
   "duration": 102.4,
   "rendered": "2026-12-14 00:17 (polska, Julias röst)",
   "file": "produktion/youtube/pussel/pussel-mix-9-pl.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Pussel 1 bondgården: fåret, hönan, kycklingen (polska)",
   "approved": 1797231621652,
   "publish": "2026-12-19 17:00",
@@ -16266,7 +16309,7 @@
   "duration": 133.9,
   "rendered": "2026-12-14 00:17 (polska, Julias röst)",
   "file": "produktion/youtube/pussel/pussel-mix-9b-pl.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Pussel 2 bondgården: fågelskrämman, ladan, traktorn (polska)",
   "approved": 1797231633027,
   "publish": "2026-12-20 17:00",
@@ -16277,9 +16320,10 @@
   "duration": 1569.9,
   "rendered": "2026-12-14 00:26 (full kvalitet, 6 sagor + 5 Rate mal)",
   "file": "produktion/youtube/mix/tiergeschichten-mix-de/tiergeschichten-mix-de.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Kleine Tiergeschichten (tysk mix)",
-  "approved": 1797248747260
+  "approved": 1797248747260,
+  "youtube": "https://youtu.be/nS76BH_buDU"
  },
  "065-pl": {
   "duration": 291.3,
@@ -16318,7 +16362,9 @@
   "file": "avsnitt/084-ett-tva-tre/film/avsnitt-084.mp4",
   "status": "schemalagd",
   "name": "Ett, två, tre",
-  "approved": 1797315454536
+  "approved": 1797315454536,
+  "youtube": "https://youtu.be/KaIsr5gzNi0",
+  "publish": "2026-12-23 17:00"
  },
  "085": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/085-1217-0256.mp4",
@@ -16327,7 +16373,9 @@
   "file": "avsnitt/085-fyrkant-trekant-cirkel/film/avsnitt-085.mp4",
   "status": "schemalagd",
   "name": "Fyrkant, trekant, cirkel",
-  "approved": 1797429494713
+  "approved": 1797429494713,
+  "youtube": "https://youtu.be/KKeusv_AvBk",
+  "publish": "2026-12-31 17:00"
  },
  "066-de": {
   "name": "066 Kaninen och vanten i boken (tyska)",
@@ -16921,7 +16969,8 @@
   "duration": 234.4,
   "rendered": "2026-12-21 02:24 (Slutrenderad i molnet, full kvalitet 1080p. Tyska (Mama), QA ren, tysk-ljudkoll 0 troliga fel, −14,2 LUFS)",
   "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-de.mp4",
-  "approved": 1797575391821
+  "approved": 1797575391821,
+  "final": true
  },
  "073-de": {
   "name": "073 Kaninen och stjärnorna i boken (tyska)",
@@ -17163,7 +17212,9 @@
   "duration": 279.8,
   "rendered": "2026-12-18 04:38 (Färdig film på tyska (4:40), slutrenderad i molnet. Fyra repliker omtagna efter ljudkollen (15b, 19, 31, 32).)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073-de.mp4",
-  "approved": 1797574857678
+  "approved": 1797574857678,
+  "youtube": "https://youtu.be/yS_uQxLkZt0",
+  "publish": "2027-01-13 09:00"
  },
  "MIX-jahreszeiten-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-jahreszeiten-de-1215-1503.mp4",
@@ -17450,7 +17501,9 @@
   "duration": 285.0,
   "rendered": "2026-12-18 03:42 (Tyska, full kvalitet: Mamas röst, rad 05 och 49–53 omtagna, −14,4 LUFS)",
   "file": "avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-de.mp4",
-  "approved": 1797574860003
+  "approved": 1797574860003,
+  "youtube": "https://youtu.be/AAVY1nEBOeE",
+  "publish": "2027-01-15 09:00"
  },
  "068-de": {
   "name": "068 Musen och moroten i boken (tyska)",
@@ -17729,7 +17782,8 @@
   "file": "avsnitt/068-musen-och-moroten-i-boken/film/avsnitt-068-de.mp4",
   "approved": 1797574864653,
   "final": true,
-  "youtube": "https://youtu.be/R9yYpg0Q5nI"
+  "youtube": "https://youtu.be/R9yYpg0Q5nI",
+  "publish": "2027-01-09 09:00"
  },
  "069-de": {
   "name": "069 Räven och äpplena i boken (tyska)",
@@ -17983,7 +18037,8 @@
   "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-de.mp4",
   "approved": 1797574861686,
   "final": true,
-  "youtube": "https://youtu.be/v__hHRR-MCo"
+  "youtube": "https://youtu.be/v__hHRR-MCo",
+  "publish": "2027-01-11 09:00"
  },
  "christmas-stories-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/christmas-stories-en-1215-1526.mp4",
@@ -17999,7 +18054,9 @@
   "rendered": "2026-12-17 22:15 (slutrenderad i molnet, 1080p, ljudet ur den godkända förhandsvisningen, prenumerera-kortet)",
   "file": "avsnitt/087-flygplanet/film/avsnitt-087.mp4",
   "status": "schemalagd",
-  "name": "087 Flygplanet – hela sången (förhandsvisning)"
+  "name": "087 Flygplanet – hela sången (förhandsvisning)",
+  "youtube": "https://youtu.be/4u2KjsbayD8",
+  "publish": "2027-01-04 17:00"
  },
  "seasons-in-the-book-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/seasons-in-the-book-en-1215-1546.mp4",
@@ -18049,7 +18106,9 @@
   "file": "avsnitt/082-traktorn-kor-i-boken/film/avsnitt-082-en.mp4",
   "status": "schemalagd",
   "name": "082 Tractor Song (English)",
-  "approved": 1797520432294
+  "approved": 1797520432294,
+  "youtube": "https://youtu.be/KNaMRFEYQ6c",
+  "publish": "2027-01-09 17:00"
  },
  "081-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/081-en-1217-1558.mp4",
@@ -18058,7 +18117,9 @@
   "file": "avsnitt/081-lilla-morot-i-boken/film/avsnitt-081-en.mp4",
   "status": "schemalagd",
   "name": "081 Little Carrot (EN)",
-  "approved": 1797520423858
+  "approved": 1797520423858,
+  "youtube": "https://youtu.be/9QScWBNyrKU",
+  "publish": "2027-01-09 09:00"
  },
  "073-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/073-pl-1217-1557.mp4",
@@ -18108,7 +18169,9 @@
   "rendered": "2026-12-17 15:51 (slutrendering)",
   "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-pl.mp4",
   "status": "schemalagd",
-  "approved": 1797520430138
+  "approved": 1797520430138,
+  "youtube": "https://youtu.be/JwjmY-TeDDA",
+  "publish": "2027-01-23 17:00"
  },
  "049-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/049-pl-1217-1549.mp4",
@@ -18116,7 +18179,9 @@
   "rendered": "2026-12-17 15:49 (slutrendering)",
   "file": "avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049-pl.mp4",
   "status": "schemalagd",
-  "approved": 1797520433657
+  "approved": 1797520433657,
+  "youtube": "https://youtu.be/kAQjpwZdWbU",
+  "publish": "2027-01-19 17:00"
  },
  "021-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/021-pl-1217-1538.mp4",
@@ -18124,7 +18189,9 @@
   "rendered": "2026-12-17 15:39 (slutrendering)",
   "file": "avsnitt/021-hunden-leker/film/avsnitt-021-pl.mp4",
   "status": "schemalagd",
-  "approved": 1797520434824
+  "approved": 1797520434824,
+  "youtube": "https://youtu.be/sfjDfk5WIsg",
+  "publish": "2027-01-09 17:00"
  },
  "024-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/024-pl-1217-1539.mp4",
@@ -18133,16 +18200,19 @@
   "file": "avsnitt/024-lammet-klar-pa-sig/film/avsnitt-024-pl.mp4",
   "status": "schemalagd",
   "name": "024 Baranek się ubiera (PL)",
-  "approved": 1797520436150
+  "approved": 1797520436150,
+  "youtube": "https://youtu.be/JwBWSZa4w8w",
+  "publish": "2027-01-11 17:00"
  },
  "020-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/020-pl-1217-1538.mp4",
   "duration": 265.2,
   "rendered": "2026-12-17 15:38 (slutrendering)",
   "file": "avsnitt/020-grisen-badar/film/avsnitt-020-pl.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "020 Grisen badar (PL)",
-  "approved": 1797429057348
+  "approved": 1797429057348,
+  "youtube": "https://youtu.be/OGDPZp0Bn4A"
  },
  "076-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/076-pl-1217-0913.mp4",
@@ -18159,7 +18229,9 @@
   "file": "avsnitt/028-leoparden-bygger-i-sanden/film/avsnitt-028-pl.mp4",
   "status": "schemalagd",
   "name": "028 Lamparcik buduje w piasku (polska)",
-  "approved": 1797523217008
+  "approved": 1797523217008,
+  "youtube": "https://youtu.be/vhbF-J9zYgs",
+  "publish": "2027-01-17 17:00"
  },
  "026-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/026-pl-1217-1613.mp4",
@@ -18168,7 +18240,9 @@
   "file": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-pl.mp4",
   "status": "schemalagd",
   "name": "Zebran går och lägger sig (polska)",
-  "approved": 1797523218424
+  "approved": 1797523218424,
+  "youtube": "https://youtu.be/AfcfEgNc7lo",
+  "publish": "2027-01-13 17:00"
  },
  "056-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/056-de-1217-0632.mp4",
@@ -18195,7 +18269,7 @@
   "duration": 270.4,
   "rendered": "2026-12-18 00:32 (slutfilm: repliker 14, 15 och 17 omtagna (Haha struket, quietsch, Huch), tysk-ljudkoll 18/12)",
   "file": "avsnitt/020-grisen-badar/film/avsnitt-020-de.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "approved": 1797450685612,
   "publish": "2026-12-22_09:00",
   "youtube": "https://youtu.be/5SymOTRdLVg"
@@ -18217,7 +18291,9 @@
   "file": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-pl.mp4",
   "status": "schemalagd",
   "name": "027 Zebran plockar undan (PL)",
-  "approved": 1797523219474
+  "approved": 1797523219474,
+  "youtube": "https://youtu.be/S8IQlzq2nys",
+  "publish": "2027-01-15 17:00"
  },
  "058-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/058-pl-1217-1614.mp4",
@@ -18226,7 +18302,9 @@
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-pl.mp4",
   "status": "schemalagd",
   "name": "058 Pandan leker ute (polska)",
-  "approved": 1797523214948
+  "approved": 1797523214948,
+  "youtube": "https://youtu.be/-myxrXbG-tg",
+  "publish": "2027-01-21 17:00"
  },
  "024-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/024-de-1217-0631.mp4",
@@ -18273,7 +18351,7 @@
   "duration": 382.5,
   "rendered": "2026-12-16 21:29 (slutrenderad, tysk-ljudkoll gjord)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-de.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "076 Der Leopard besucht die Tiere (tyska)",
   "approved": 1797458725185,
   "publish": "2026-12-20_09:00",
@@ -18323,15 +18401,17 @@
   "duration": 197.2,
   "rendered": "2026-12-21 02:43 (Slutrenderad i molnet, full kvalitet 1080p, med förhandsvisning 4:s fixar (1:26, 1:50, 2:31, 2:37). QA ren, −14,4 LUFS)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090.mp4",
-  "status": "granska",
-  "name": "Leoparden städar stallet i boken, slutfilm"
+  "status": "klar",
+  "name": "090 Leoparden städar stallet i boken",
+  "approved": 1797881040000,
+  "final": true
  },
  "MIX-10": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-10-1217-2038.mp4",
   "duration": 2187.0,
   "rendered": "2026-12-17 20:40 (utkast 2: färgen i alla Gissa teckningen)",
   "file": "produktion/youtube/mix/mix-10/mix-10-utkast-2.mp4",
-  "status": "schemalagd",
+  "status": "live",
   "name": "Mix 10: Alla färgsångerna",
   "final": true,
   "publish": "2026-12-19 12:00",
@@ -18341,8 +18421,8 @@
   "duration": 203.7,
   "rendered": "2026-12-21 13:29 (Slutrenderad i molnet, full kvalitet 1080p. QA ren, −14,7 LUFS)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093.mp4",
-  "status": "granska",
-  "name": "093 God natt bondgården, slutfilm",
+  "status": "klar",
+  "name": "093 God natt, bondgården",
   "stills": [
    {
     "label": "stillbilder-6a",
@@ -18350,7 +18430,8 @@
    }
   ],
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/093-1221-1329.mp4",
-  "approved": 1797603251984
+  "approved": 1797896100000,
+  "final": true
  },
  "100": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/100-1221-0250.mp4",
@@ -18359,7 +18440,8 @@
   "file": "avsnitt/100-kulan-rullar-i-boken/film/avsnitt-100.mp4",
   "status": "klar",
   "name": "100 Kulan rullar",
-  "approved": 1797542363211
+  "approved": 1797542363211,
+  "final": true
  },
  "086": {
   "stills": [
@@ -18548,12 +18630,14 @@
   "status": "pagar"
  },
  "091": {
-  "name": "Förhandsvisning 3: drömbubbla och telefon",
-  "status": "granska",
+  "name": "091 Hunden bygger en lekplats",
+  "status": "klar",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/091-1219-2358.mp4",
   "duration": 260.3,
   "rendered": "2026-12-19 23:58 (v6: mildare färger, mellan v4 (för blek) och v5 (för färgstark), som andra filmer (19/12))",
-  "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/fframes/film/091-1219-v6.mp4"
+  "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/fframes/film/091-1219-v6.mp4",
+  "approved": 1797721140000,
+  "final": false
  },
  "092": {
   "name": "Kritan överraskar med färger",
@@ -18565,39 +18649,47 @@
  },
  "094": {
   "name": "094 Frukten dansar",
-  "status": "granska",
+  "status": "klar",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/094-1218-2055.mp4",
   "duration": 175.0,
   "rendered": "2026-12-18 20:55 (tom skål i början, frukten faller i; vit kant på prickarna)",
-  "file": "avsnitt/094-frukten-dansar/scener/frukten/frukten.mp4"
+  "file": "avsnitt/094-frukten-dansar/scener/frukten/frukten.mp4",
+  "approved": 1797953340000,
+  "final": false
  },
  "095": {
   "name": "Fruktsallad",
   "status": "pagar"
  },
  "097": {
-  "name": "097 Motsatser i boken 2 – animatik",
-  "status": "granska",
+  "name": "097 Motsatser i boken 2",
+  "status": "klar",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/097-1218-2123.mp4",
   "duration": 251.7,
   "rendered": "2026-12-18 21:23 (v7: svettdroppar under värmen (2:13–2:29), vindstreck från öronen och fladdrande tofs när elefanten fläktar (2:19))",
-  "file": "avsnitt/097-motsatser-i-boken-2/fframes/film/097-v7-musik.mp4"
+  "file": "avsnitt/097-motsatser-i-boken-2/fframes/film/097-v7-musik.mp4",
+  "approved": 1797720720000,
+  "final": false
  },
  "098": {
-  "name": "098 Traktorn drar loss vagnen – animatik",
-  "status": "granska",
+  "name": "098 Traktorn drar loss vagnen",
+  "status": "klar",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/098-1218-1751.mp4",
   "duration": 133.3,
   "rendered": "2026-12-18 17:52 (Hästen stannar bakom blommorna (inget flimmer vid 1:35), hästen som äter (rad 20–21) struken. --snabb.)",
-  "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen/hagen.mp4"
+  "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen/hagen.mp4",
+  "approved": 1797623040000,
+  "final": false
  },
  "099": {
-  "name": "099 slutversion v3b",
-  "status": "granska",
+  "name": "099 Dinon och ägget",
+  "status": "klar",
   "duration": 314.6,
   "rendered": "2026-12-19 00:26 (v6: ingen sol, en flygödla, nytt dammoln när mammas fot landar, mamma svarar med ett rop, huvudet klipps inte i palmen)",
   "file": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099.mp4",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1219-0025.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1219-0025.mp4",
+  "approved": 1797808020000,
+  "final": true
  },
  "088": {
   "name": "Rulla snögubbe (parkerad)",
@@ -18869,7 +18961,7 @@
  "091-sandlada": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/091-sandlada-1219-1138.mp4",
   "duration": 7.0,
-  "rendered": "2026-12-19 11:38 (mättare färger och lite mörkare i hela filmen (som 097))",
+  "rendered": "2026-12-19 11:38 (mättare färger och lite mörkare i hela filmen (som 097)) [ingår i 091]",
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/fframes/prov/sandlada-3-35.mp4",
   "status": "arkiv",
   "name": "091 Sandlådan 3:35–3:42"
@@ -18885,11 +18977,10 @@
  "102": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/102-1219-0954.mp4",
   "duration": 144.2,
-  "rendered": "2026-12-19 09:54 (Svampparaplyet i lammets tass, regnbågsbilderna med mindre träd till vänster (19/12))",
+  "rendered": "2026-12-19 09:54 (Svampparaplyet i lammets tass, regnbågsbilderna med mindre träd till vänster (19/12)) [bara animatiken godkänd, filmen byggs i fframes]",
   "file": "avsnitt/102-tittut-i-skogen/storyboard/animatik.mp4",
-  "status": "klar",
-  "name": "102 Tittut i skogen – animatik",
-  "final": false,
+  "status": "pagar",
+  "name": "102 Tittut i skogen",
   "approved": 1797719265191
  },
  "101-mat-i-tradet": {
@@ -18903,9 +18994,9 @@
  "101": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1220-1424.mp4",
   "duration": 271.8,
-  "rendered": "2026-12-20 14:24 (Brage berättar, mjukare kamera, flygödla i introt, mamma dold tills bladen öppnar sig, förgrundsgräs i världen, kritgräs vid stammarna)",
+  "rendered": "2026-12-20 14:24 (Brage berättar, mjukare kamera, flygödla i introt, mamma dold tills bladen öppnar sig, förgrundsgräs i världen, kritgräs vid stammarna) [DA-1 parkerat 21/12]",
   "file": "avsnitt/101-var-ar-mamma/film/utkast-5.mp4",
-  "status": "granska",
+  "status": "arkiv",
   "name": "101 Var är mamma? (utkast 5)"
  },
  "103": {
@@ -18913,8 +19004,10 @@
   "duration": 195.8,
   "rendered": "2026-12-22 17:02 (2026-12-22 feedback 6: ny sandlåda, kaninen sitter i sanden och gräver (1:52), lammet går längre med tydligare steg (0:33), kaninen springer fram och tillbaka och kameran följer (0:46), lammet gömmer sig bakom rutschkanan och en buske (2:04), kycklingen sitter på kanten med dinglande fötter (2:22))",
   "file": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103.mp4",
-  "status": "granska",
-  "name": "Vad gör djuren? – hela avsnittet"
+  "status": "klar",
+  "name": "103 Vad gör djuren?",
+  "approved": 1797958860000,
+  "final": true
  },
  "resa-savann": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/resa-savann-1221-2007.mp4",
@@ -18951,9 +19044,9 @@
  "resa-intro": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/resa-intro-1221-1937.mp4",
   "duration": 10.0,
-  "rendered": "2026-12-21 19:37 (Ny jingel: F (melodika och banjo), vald av Sanna. Bilden följer den: bussen landar på första slaget, ikonen poppar på ta-da:t (7,66 s) och bussen tutar på sista ackordet (7,92 s), sedan går kameran lugnt in mot ikonen. Ingen text, bakgrundsljuden som förut. Ej lyssnat än.)",
+  "rendered": "2026-12-21 19:37 (Ny jingel: F (melodika och banjo), vald av Sanna. Bilden följer den: bussen landar på första slaget, ikonen poppar på ta-da:t (7,66 s) och bussen tutar på sista ackordet (7,92 s), sedan går kameran lugnt in mot ikonen. Ingen text, bakgrundsljuden som förut. Ej lyssnat än.) [ingår i 104]",
   "file": "produktion/kritans-resa/intro/film/intro-savannen.mp4",
-  "status": "klar",
+  "status": "arkiv",
   "name": "Kritans resa: introt, savannen",
   "approved": 1797873552789
  },
@@ -18984,7 +19077,7 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-vagen-in-1221-2301-2.jpg"
    }
   ],
-  "rendered": "2026-12-21 23:18 (lägre hej (brum-gullig-1d-lag, -3 halvtoner))",
+  "rendered": "2026-12-21 23:18 (lägre hej (brum-gullig-1d-lag, -3 halvtoner)) [ingår i 104]",
   "status": "arkiv",
   "duration": 23.6,
   "file": "produktion/kritans-resa/utsidan/film/intro-och-vagen-in.mp4",
@@ -18994,7 +19087,7 @@
  "104-savannmatta": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-savannmatta-1221-2307.mp4",
   "duration": 81.0,
-  "rendered": "2026-12-21 23:07 (ElevenLabs, vind i torrt gräs, fåglar långt bort, insekter)",
+  "rendered": "2026-12-21 23:07 (ElevenLabs, vind i torrt gräs, fåglar långt bort, insekter) [ingår i 104]",
   "file": "../../../../private/tmp/claude-501/s/716920750795/scratchpad/savannmatta-1.mp4",
   "status": "arkiv",
   "name": "Savannens platsmatta (bara ljudet, 81 s loop)"
@@ -19010,7 +19103,7 @@
  "104-stopp-1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-stopp-1-1221-2358.mp4",
   "duration": 52.8,
-  "rendered": "2026-12-21 23:58 (Fixat: nallen och ryggsäcken i bussen i introt (0:06), mjuk leksaksbroms i stället för den skärande tryckluftsbromsen (0:11 och 0:27), fåglarna flyger hälften så fort med glid (0:51).)",
+  "rendered": "2026-12-21 23:58 (Fixat: nallen och ryggsäcken i bussen i introt (0:06), mjuk leksaksbroms i stället för den skärande tryckluftsbromsen (0:11 och 0:27), fåglarna flyger hälften så fort med glid (0:51).) [ingår i 104]",
   "file": "produktion/kritans-resa/stopp/film/vagen-in-och-stopp-1.mp4",
   "status": "arkiv",
   "name": "104 Vägen in + Stopp 1 giraffen"
@@ -19060,8 +19153,10 @@
   "duration": 173.0,
   "rendered": "2026-12-22 18:50 (Mjukare ögon på kaninen (0:36 och 0:55): runda ögon och en långsam blinkning)",
   "file": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
-  "status": "granska",
-  "name": "105 Blunda, blunda (Kritans musik, vaggvisan)"
+  "status": "klar",
+  "name": "105 Blunda, blunda (Kritans musik, vaggvisan)",
+  "approved": 1797965040000,
+  "final": false
  },
  "mix-godnatt": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/mix-godnatt-1222-1923.mp4",
@@ -19086,7 +19181,8 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
   "status": "klar",
   "name": "104 Bussen till savannen: hela avsnittet",
-  "approved": 1797958993185
+  "approved": 1797958993185,
+  "final": true
  },
  "104-miniatyr": {
   "stills": [
@@ -19095,8 +19191,8 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-miniatyr-1222-1325-1.png"
    }
   ],
-  "rendered": "2026-12-22 13:25 (Flow-hjälte, Resa till + märke)",
-  "status": "klar",
+  "rendered": "2026-12-22 13:25 (Flow-hjälte, Resa till + märke) [ingår i 104]",
+  "status": "arkiv",
   "name": "104 Bussen till savannen: miniatyren",
   "approved": 1797942518019
  },
@@ -19107,7 +19203,8 @@
   "file": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten.mp4",
   "status": "klar",
   "name": "Dinoland 1: Dinon vill ha frukt",
-  "approved": 1797966658339
+  "approved": 1797966658339,
+  "final": true
  },
  "MIX-farma-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-farma-pl-1222-1916.mp4",
@@ -19116,7 +19213,8 @@
   "file": "produktion/youtube/mix/farma-mix-pl/farma-mix-pl.mp4",
   "status": "klar",
   "name": "Na farmie (polska mixen, 26 min)",
-  "approved": 1797965097697
+  "approved": 1797965097697,
+  "final": true
  },
  "MIX-on-the-farm-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-on-the-farm-en-1222-1918.mp4",
@@ -19125,7 +19223,8 @@
   "file": "produktion/youtube/mix/on-the-farm-mix-en/on-the-farm-mix-en.mp4",
   "status": "klar",
   "name": "On the Farm (engelska mixen, 26 min)",
-  "approved": 1797965097697
+  "approved": 1797965097697,
+  "final": true
  },
  "MIX-tiergeschichten-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-tiergeschichten-2-de-1222-1920.mp4",
@@ -19134,7 +19233,8 @@
   "file": "produktion/youtube/mix/tiergeschichten-2-mix-de/tiergeschichten-2-mix-de.mp4",
   "status": "klar",
   "name": "Kleine Tiergeschichten 2 (tyska mixen, 26 min)",
-  "approved": 1797965097697
+  "approved": 1797965097697,
+  "final": true
  },
  "MIX-zwierzatka-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-zwierzatka-pl-1222-1921.mp4",
@@ -19143,7 +19243,8 @@
   "file": "produktion/youtube/mix/zwierzatka-mix-pl/zwierzatka-mix-pl.mp4",
   "status": "klar",
   "name": "Bajki o zwierzątkach (polska mixen, 33 min)",
-  "approved": 1797965097697
+  "approved": 1797965097697,
+  "final": true
  },
  "MIX-gissa-ljudet-v2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-en-1222-2146.mp4",
