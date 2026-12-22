@@ -1,5 +1,5 @@
 {
- "at": 1797977572,
+ "at": 1797977574,
  "jobb": [
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c.mp4",
@@ -141,6 +141,12 @@
    "start": 1797977535,
    "slut": 1797977568,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-hemma/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797977568,
+   "start": 1797977569
   }
  ]
 }
