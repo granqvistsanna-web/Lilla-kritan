@@ -1,14 +1,6 @@
 {
- "at": 1797959577,
+ "at": 1797959593,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797958619,
-   "start": 1797958619,
-   "slut": 1797958738,
-   "kod": 0
-  },
   {
    "text": "djur_rund_riggtest.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/fordon/tag --de",
    "vad": "render",
    "koad": 1797959537,
-   "start": 1797959537
+   "start": 1797959537,
+   "slut": 1797959593,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/skogen/igelkott --de",
