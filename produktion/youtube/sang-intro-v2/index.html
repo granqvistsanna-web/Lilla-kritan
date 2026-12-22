@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sångintro v2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=block">
+<style>
+  html, body { margin:0; background:#222; overflow:hidden; }
+  svg { width:100vw; height:100vh; display:block; }
+</style>
+</head>
+<body>
+<!-- Sångintro v2 (utkast 2026-12-22, inte godkänt): samma 8,7 s och samma jingel (../sang-intro/jingel.m4a) som ../sang-intro/.
+     Kritan skriver "LILLA KRITAN" (verktyg/kritan-ritar.js), varje bokstav blir ett gräddvitt klistermärke på ett lager i avsnittets
+     färg när den är klar, kritan klottrar fram titelfläcken och titeln poppar på "Kom och se!". Fia hoppar ett hopp per fjärdedel
+     på de färdiga bokstäverna. Himmel med sol och moln i tre djup, två rader kullar, lugn inåkning. Kritsvepet på slutet är det gamla.
+     ?farg=turkos|rod|gul|rosa|lila|orange|brun|svart|bla|gron   ?titel=…
+     Stillbilder: ./render.sh 1 3 4.5 5.5    Film: ./render.sh    Med jingeln: ./render.sh ljud
+     Inte gjort: engelska (?en, 7,75 s) och vita avsnittet. -->
+<script src="/verktyg/kritan-ritar.js"></script>
+<svg id="s" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="himmelton" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f8fe4"/><stop offset="0.5" stop-color="#63b8f0"/><stop offset="0.8" stop-color="#b4e1f8"/>
+    </linearGradient>
+    <radialGradient id="solsken" cx="0.07" cy="0.08" r="0.75">
+      <stop offset="0" stop-color="#ffe7a0" stop-opacity="0.6"/><stop offset="0.35" stop-color="#ffe9b0" stop-opacity="0.2"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vinjett" cx="0.5" cy="0.46" r="0.78">
+      <stop offset="0.62" stop-color="#10305a" stop-opacity="0"/><stop offset="1" stop-color="#10305a" stop-opacity="0.26"/>
+    </radialGradient>
+    <linearGradient id="kulle-bak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9adba0"/><stop offset="1" stop-color="#7fcd8a"/></linearGradient>
+    <linearGradient id="kulle-fram" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c064"/><stop offset="1" stop-color="#3f9f4b"/></linearGradient>
+    <!-- line boil: 2,5 px, nytt brus 6 gånger/s (kameran zoomar bara 3 %, så skalan är fast) -->
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280">
+      <feTurbulence class="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+    </filter>
+    <!-- vaxkritan (samma som #krita i ../sang-intro/) -->
+    <filter id="krita" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="11" result="korn"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.6" numOctaves="2" seed="4" result="strak"/>
+      <feComposite in="korn" in2="strak" operator="arithmetic" k2="0.5" k3="0.5" result="mix"/>
+      <feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.2 0 0 0 2.9" result="tand"/>
+      <feComposite in="SourceGraphic" in2="tand" operator="in" result="fyll"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="vag"/>
+      <feDisplacementMap in="fyll" in2="vag" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="klippt" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="vag"/>
+      <feDisplacementMap in="SourceGraphic" in2="vag" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="sk-mjuk" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="sk-nara" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="sk-moln" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="10" dy="18" stdDeviation="14" flood-color="#0f3f7a" flood-opacity="0.22"/></filter>
+    <filter id="sk-sak" filterUnits="userSpaceOnUse" x="-200" y="-400" width="2500" height="1800"><feDropShadow dx="7" dy="12" stdDeviation="9" flood-color="#0f3f7a" flood-opacity="0.3"/></filter>
+    <filter id="sk-kulle" filterUnits="userSpaceOnUse" x="-100" y="0" width="2120" height="1200"><feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="#145a3a" flood-opacity="0.28"/></filter>
+    <filter id="oskarpa" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="dis" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <filter id="papper" x="0" y="0" width="1" height="1">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="2"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0 0.3  1.1 0 0 0 -0.47"/>
+    </filter>
+  </defs>
+
+  <g id="L-himmel">
+    <rect x="-100" y="-100" width="2120" height="1280" fill="url(#himmelton)"/>
+    <rect x="-100" y="-100" width="2120" height="1280" fill="url(#solsken)" style="mix-blend-mode:screen"/>
+    <g id="sol"></g>
+    <g id="moln-bak"></g>
+  </g>
+  <g id="L-bak"></g>
+  <g id="L-moln"></g>
+  <g id="L-fram"><g id="blommor"></g><g id="kullar-fram"></g></g>
+  <g id="L-mitt">
+    <g id="titel-under"></g>
+    <g id="rit"></g>
+    <g filter="url(#boil)"><g id="logo"></g><g id="titel"></g></g>
+    <g id="smatt"></g>
+    <g id="fia" filter="url(#sk-sak)"></g>
+    <g id="kritan"></g>
+  </g>
+  <g id="L-forgrund"></g>
+  <rect width="1920" height="1080" filter="url(#papper)" opacity="0.10" style="mix-blend-mode:multiply"/>
+  <rect width="1920" height="1080" fill="url(#vinjett)"/>
+  <g id="svep"></g>
+</svg>
+<script>
+const Q = new URLSearchParams(location.search);
+const FARGER = {
+  turkos: { f: '#22b3a6', sv: 'Borsta, borsta' },
+  rosa: { f: '#ec5fa0', sv: 'Rosa sången' }, orange: { f: '#f2862e', sv: 'Orangea sången' }, brun: { f: '#9a5a32', sv: 'Bruna sången' },
+  lila: { f: '#8e4fc9', sv: 'Lila sången' }, svart: { f: '#2b2b33', sv: 'Svarta sången' }, gul: { f: '#f6b81f', sv: 'Gula sången' },
+  bla: { f: '#2f6fe0', sv: 'Blå sången' }, rod: { f: '#e2402f', sv: 'Röda sången' }, gron: { f: '#3f9b3c', sv: 'Gröna sången' },
+};
+const EP = FARGER[Q.get('farg')] || FARGER.turkos, FARG = EP.f, TITEL = Q.get('titel') || EP.sv, ORD = 'LILLA KRITAN', GRADDE = '#fff7e6';
+const DURATION = 8.7, STEG = 0.305;   // jingelns klocka: ca 98 bpm, åttondel 0,305 s; sången börjar 1,39, "Kom och se!" 4,95
+const T = {
+  in: [0.12, 0.55],             // kritan kommer in uppifrån höger
+  skriv: [0.55, 4.0],           // kritan skriver namnet
+  flack: [4.47, 4.95],          // kritan klottrar fram titelfläcken (4,0–4,47: tillbaka till vänster, som en hand som byter rad)
+  kom: 4.95,                    // "Kom och se!": titeln poppar, gnistor
+  slag: [1.39, 2.0, 2.61, 3.22, 3.83, 4.44],   // Fia landar på varje fjärdedel
+  blommor: [5.56, 6.17, 6.78],  // en blomma per fjärdedel på slutet
+  kritaUt: [7.05, 7.85],
+  lyft: [DURATION - 0.95, DURATION - 0.1],     // Fia flyger iväg; kritsvepet börjar DURATION − 0,8
+};
+
+const A = '../../../assets/', NS = 'http://www.w3.org/2000/svg', $ = id => document.getElementById(id);
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+const clamp = (k, a = 0, b = 1) => Math.max(a, Math.min(b, k)), lerp = (a, b, k) => a + (b - a) * k;
+const inUt = k => (k = clamp(k), k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2), utEase = k => (k = clamp(k), 1 - Math.pow(1 - k, 3)), inEase = k => (k = clamp(k), k * k * k);
+const del = ([a, b], t) => clamp((t - a) / (b - a));
+const back = (k, o = 1.4) => (k = clamp(k), 1 + (o + 1) * Math.pow(k - 1, 3) + o * Math.pow(k - 1, 2));   // mjuk fjäder: en liten översväng, en gång
+const pop = k => k <= 0 ? 0 : k < 1 ? utEase(k) * (1 + 0.1 * Math.sin(k * Math.PI)) : 1;   // lugn pop, 10 % översväng
+const vax = p => el('g', { transform: 'rotate(28)' }, el('g', { filter: 'url(#krita)' }, el('g', { transform: 'rotate(-28)' }, p)));   // kornet snett, som dragen av en krita
+const hex = h => h.match(/\w\w/g).map(v => parseInt(v, 16));
+const blanda = (a, b, k) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * k).toString(16).padStart(2, '0')).join('');
+const MORK = blanda(FARG, '#0a2238', 0.42), LJUS = blanda(FARG, '#ffffff', 0.35);
+
+// ---------- himlen: solen (utan vit kant, Sanna 2026-12-22), moln i tre djup som driver sakta ----------
+el('image', { href: A + 'rekvisita/sol-gul/cut/sol-gul-fyll.png', x: -140, y: -150, width: 440, height: 441, filter: 'url(#sk-moln)' }, $('sol'));
+const MOLN = [];
+const moln = (g, n, w, h, x, y, sk, fart, op = 1) => MOLN.push({ fart, e: el('g', {}, g) }) && el('image', { href: A + `rekvisita/moln/cut/moln-${n}.png`, x, y, width: w * sk, height: h * sk, opacity: op, filter: 'url(#sk-moln)' }, MOLN.at(-1).e);
+const disig = () => el('g', { filter: 'url(#dis)' }, $('moln-bak'));
+moln(disig(), 'liten', 404, 234, 980, 64, 0.32, 3, 0.92);      // långt bort: små, lite disiga
+moln(disig(), 'lang', 677, 260, 1130, 742, 0.36, 3, 0.92);     // bakom kullen
+moln(disig(), 'liten', 404, 234, 1320, 150, 0.22, 2, 0.85);
+moln($('moln-bak'), 'lang', 677, 260, 1690, 610, 0.52, 5);      // mitten
+moln($('L-moln'), 'stor', 641, 366, 330, -20, 0.6, 8);          // nära: stora, går ut ur bild
+moln($('L-moln'), 'mellan', 514, 292, -170, 520, 0.74, 8);
+
+// ---------- kullar: två rader papper ----------
+const kulle = f => { let d = 'M-80 1160'; for (let x = -80; x <= 2000; x += 20) d += ` L${x} ${f(x).toFixed(1)}`; return d + ' L2000 1160Z'; };
+const kant = f => { let d = ''; for (let x = -80; x <= 2000; x += 20) d += `${d ? ' L' : 'M'}${x} ${f(x).toFixed(1)}`; return d; };
+const BAK = x => 800 + 46 * Math.cos(2 * Math.PI * (x - 960) / 1500) + 8 * Math.sin(x / 130);
+const FRAM = x => 930 - 30 * Math.cos(2 * Math.PI * (x - 620) / 2300) + 5 * Math.sin(x / 90);
+el('path', { d: kulle(BAK), fill: 'url(#kulle-bak)', filter: 'url(#klippt)' }, el('g', { filter: 'url(#sk-kulle)' }, $('L-bak')));
+el('path', { d: kant(x => BAK(x) + 62 + 10 * Math.sin(x / 210)), fill: 'none', stroke: '#b4e6b4', 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.55, filter: 'url(#krita)' }, $('L-bak'));
+{ const kf = $('kullar-fram');
+  el('path', { d: kulle(FRAM), fill: 'url(#kulle-fram)', filter: 'url(#klippt)' }, el('g', { filter: 'url(#sk-kulle)' }, kf));
+  el('path', { d: kant(x => FRAM(x) + 8), fill: 'none', stroke: '#82d27c', 'stroke-width': 10, 'stroke-linecap': 'round', opacity: 0.8, filter: 'url(#krita)' }, kf);
+  el('path', { d: 'M-40 1010 Q420 950 900 1004 T1960 985', fill: 'none', stroke: '#8bd884', 'stroke-width': 10, 'stroke-linecap': 'round', opacity: 0.4, filter: 'url(#krita)' }, kf); }
+// blommor som tittar upp bakom den främre kullen, en i taget på slutet
+const BLOMMOR = [[1, 340, 0.15, -5], [3, 462, 0.12, 4], [2, 248, 0.1, -9]].map(([n, x, sk, rot], i) => {
+  const w = 800 * sk, h = 1060 * sk, by = FRAM(x + 60) + h * 0.28, g = el('g', {}, el('g', { transform: `translate(${x + w / 2} ${by}) rotate(${rot})` }, $('blommor')));
+  el('image', { href: A + `rekvisita/blommor-gula/cut/blomma-gul-${n}.png`, x: -w / 2, y: -h, width: w, height: h, filter: 'url(#sk-moln)' }, g);
+  return { g, t0: T.blommor[i] };
+});
+// förgrunden: rena, mörka grässtrån nära kameran, oskarpa
+{ const fg = el('g', { filter: 'url(#oskarpa)' }, $('L-forgrund'));
+  const stra = (x, y, h, v, c) => { const b = h * 0.13, tx = x + Math.sin(v) * h, ty = y - Math.cos(v) * h, mx = x + Math.sin(v * 0.35) * h * 0.55, my = y - h * 0.55;
+    el('path', { d: `M${x - b} ${y} Q${mx - b * 1.1} ${my} ${tx} ${ty} Q${mx + b * 1.1} ${my} ${x + b} ${y}Z`, fill: c }, fg); };
+  for (const [x0, h0] of [[40, 330], [1880, 300]])
+    [-0.95, -0.55, -0.2, 0.15, 0.5, 0.9].forEach((v, i) => stra(x0 + v * 120, 1130, h0 * (1 - 0.3 * Math.abs(v)) * (i % 2 ? 0.8 : 1), v * 0.8, i % 2 ? '#2a8a44' : '#36994f')); }
+
+// ---------- ordmärket: varje bokstav är ett kritdrag (VERS ur ../sang-intro/, versalhöjd 170); fx = där Fia sitter ----------
+const VERS = {
+  L: { d: 'M14 -168 Q10 -80 14 -4 Q48 -9 84 -2', b: 86, fx: 14 }, I: { d: 'M18 -170 Q22 -84 18 0', b: 36, fx: 18 },
+  A: { d: 'M2 0 Q26 -88 48 -172 Q72 -86 96 0 M24 -60 Q50 -66 76 -58', b: 98, fx: 48 },
+  K: { d: 'M14 -170 Q11 -84 16 0 M88 -168 Q52 -122 20 -82 Q56 -40 92 0', b: 94, fx: 14 },
+  R: { d: 'M14 0 Q12 -86 14 -170 Q90 -178 90 -126 Q88 -86 20 -86 Q58 -44 92 0', b: 96, fx: 46 },
+  T: { d: 'M2 -164 Q50 -172 98 -167 M50 -168 Q47 -84 52 0', b: 100, fx: 50 },
+  N: { d: 'M14 0 Q12 -86 14 -170 Q50 -84 86 0 Q83 -86 88 -170', b: 102, fx: 80 },
+};
+const SP = 22, bokst = [], LX = 960, LY = 478, DRAG = [], ANDAR = [], LANGD = [];   // LY: baslinjen
+{ let x = 0; for (const ch of ORD) { if (ch === ' ') { x += 50; continue; } const n = bokst.length; bokst.push({ ch, x, w: VERS[ch].b, r: (n % 3 - 1) * 2.2, y: (n % 2) * -6 }); x += VERS[ch].b + SP; }
+  bokst.bredd = x - SP; }
+const S = 1400 / bokst.bredd, BRED = 30, KANT = 54;
+{ const logo = el('g', { transform: `translate(${LX} ${LY}) scale(${S.toFixed(4)})` }, $('logo'));
+  const lager = { skugga: el('g', { filter: 'url(#sk-mjuk)', opacity: 0.34, transform: 'translate(9 20)' }, logo), djup: el('g', {}, logo), plan: el('g', {}, logo),
+    nara: el('g', { filter: 'url(#sk-nara)', opacity: 0.3, transform: 'translate(2 4)' }, logo), vax: vax(logo) };
+  const rot = $('s').getCTM().inverse();
+  for (const b of bokst) {
+    b.x -= bokst.bredd / 2;
+    const pos = `translate(${b.x} ${b.y}) rotate(${b.r} 50 -85)`, d = VERS[b.ch].d;
+    const p = (l, c, w, tr) => { const yttre = el('g', { transform: pos }, lager[l]), g = el('g', {}, yttre);   // g: studsen och Fias tyngd
+      return { yttre, g, e: el('path', { d, fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, tr ? el('g', { transform: tr }, g) : g) }; };
+    b.djupG = el('g', {}, (b.dj = p('djup', MORK, KANT)).g); b.djupG.appendChild(b.dj.e);
+    b.lager = [p('skugga', '#0b2a55', KANT), b.dj, p('plan', LJUS, KANT, 'translate(-2 -3)'), p('plan', FARG, KANT), p('nara', MORK, BRED), b.vx = p('vax', GRADDE, BRED)];
+    b.topp = [LX + (b.x + VERS[b.ch].fx) * S, LY + (b.y - 172) * S];
+    // dragen i bildens koordinater, ett per delbana, till ritBana
+    b.forsta = DRAG.length;
+    for (const del1 of d.split(/(?=M)/)) { const e = el('path', { d: del1 }, b.vx.g), L = e.getTotalLength(), m = rot.multiply(e.getCTM()), n = Math.max(8, Math.ceil(L / 5));
+      const P = Array.from({ length: n + 1 }, (_, i) => { const q = e.getPointAtLength(L * i / n).matrixTransform(m); return [q.x, q.y]; }); e.remove();
+      DRAG.push('M' + P.map(q => q.map(v => v.toFixed(1)).join(' ')).join(' L')); ANDAR.push([P[0], P.at(-1)]); LANGD.push(L * S); }
+    b.sista = DRAG.length - 1;
+  }
+}
+
+// ---------- titeln: kritan klottrar fram en fläck i avsnittets färg; texten poppar ett ord i taget ----------
+const TY = 668, PX = 96, ORDEN = [];
+let FLACK_W = 0, UNDER = null, VANTA = [0, 0];
+function byggTitel() {
+  const matt = document.createElement('canvas').getContext('2d'); matt.font = `600 ${PX}px Fredoka`;
+  const tw = matt.measureText(TITEL).width, w = FLACK_W = tw + 120, x0 = -w / 2, x1 = w / 2, steg = 17, n = Math.ceil((x1 - x0) / steg), H = 44, v = -1.5 * Math.PI / 180, P = [];
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + i * steg, j = Math.sin(i * 2.3) * 7, k = clamp(Math.min(x - x0, x1 - x) / 60), r = 20 * (1 - Math.sqrt(k));
+    const [px, py] = i % 2 ? [x + j * 0.5, H - r + Math.cos(i * 0.7) * 4] : [x + j * 0.5 - 20, -H + r + Math.sin(i * 0.9) * 4];
+    P.push([960 + px * Math.cos(v) - py * Math.sin(v), TY + px * Math.sin(v) + py * Math.cos(v)]);
+  }
+  const d = 'M' + P.map(p => p.map(q => q.toFixed(1)).join(' ')).join(' L');
+  DRAG.push(d); ANDAR.push([P[0], P.at(-1)]); LANGD.push(0);
+  // lagren under fläcken (skugga, djup, ljus kant) kommer när fläcken är klar
+  const s = (c, bw) => ({ d, fill: 'none', stroke: c, 'stroke-width': bw, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+  UNDER = el('g', {}, $('titel-under'));
+  UNDER.p = [el('path', s('#0b2a55', 62), el('g', { filter: 'url(#sk-mjuk)', opacity: 0.32, transform: 'translate(8 18)' }, UNDER)),
+    el('path', s(MORK, 62), UNDER.djup = el('g', {}, UNDER)), el('path', s(LJUS, 62), UNDER)];
+  const g = el('g', { transform: `translate(960 ${TY}) rotate(-1.5)` }, $('titel'));
+  let x = -tw / 2;
+  TITEL.split(' ').forEach((ord, i) => {   // ett tecken i taget, 0,035 s isär, orden 0,2 s isär
+    [...ord].forEach((ch, j) => { const fore = matt.measureText(ord.slice(0, j)).width, cw = matt.measureText(ord.slice(0, j + 1)).width - fore;
+      const inre = el('g', {}, el('g', { transform: `translate(${(x + fore + cw / 2).toFixed(1)} ${PX * 0.34})` }, g));
+      for (const [c, dy, o] of [[MORK, 6, 0.75], [GRADDE, 0, 1]]) el('text', { x: 0, y: dy, 'text-anchor': 'middle', 'font-family': 'Fredoka', 'font-weight': 600, 'font-size': PX, fill: c, opacity: o }, inre).textContent = ch;
+      ORDEN.push({ inre, t0: T.kom + i * 0.2 + j * 0.035 }); });
+    x += matt.measureText(ord + ' ').width; });
+  VANTA = [960 + w / 2 + 104, TY + 84];
+}
+
+// ---------- kritans väg: ritBana (delad kod) för alla drag; tiden per del sätts här, så att namnet är klart 4,0 och fläcken på "Kom och se!" ----------
+let VIKT, kA, kB, RIT_ATTR;
+function byggBana() {
+  const R = KRITAN.RESA, n = DRAG.length, resa = i => { if (!i) return 0; const [a, b] = [ANDAR[i - 1][1], ANDAR[i][0]], dist = Math.hypot(b[0] - a[0], b[1] - a[1]); return dist > 4 ? R.bas + dist * R.perPx : 0; };
+  VIKT = LANGD.map((L, i) => i === n - 1 ? 4 : L / 300);
+  let acc = 0; const efter = VIKT.map((w, i) => acc += resa(i) + w), sum = acc;
+  kA = efter[n - 2] / sum; kB = (efter[n - 2] + resa(n - 1)) / sum;
+  bokst.forEach((b, i) => { b.klar = lerp(T.skriv[0], T.skriv[1], efter[b.sista] / efter[n - 2]);   // draget klart
+    b.pop = T.slag[0] + Math.ceil((b.klar - T.slag[0]) / (STEG / 2) - 1e-6) * STEG / 2;             // klistermärket: på nästa sextondel, i takt
+    if (i && b.pop <= bokst[i - 1].pop) b.pop = bokst[i - 1].pop + STEG / 2; });
+  RIT_ATTR = `fill="none" stroke="${FARG}" stroke-width="${Math.round(BRED * S)}" stroke-linecap="round" stroke-linejoin="round"`;
+  // Fia landar på den senast färdiga bokstaven vid varje slag (sista slaget: sista bokstaven)
+  FIA_MAL = T.slag.map((tb, j) => j === T.slag.length - 1 ? bokst.length - 1 : Math.max(0, bokst.findLastIndex(b => b.pop <= tb - 0.1)));
+}
+const kAv = t => t <= T.skriv[0] ? 0 : t < T.skriv[1] ? kA * del(T.skriv, t) : t < T.flack[0] ? lerp(kA, kB, del([T.skriv[1], T.flack[0]], t)) : lerp(kB, 1, del(T.flack, t));
+let FIA_MAL = [];
+
+// kritan i avsnittets färg: rött → färgen, det gräddvita omslaget lämnas orört (matrisen ur ../sang-intro/)
+{ const BAS = [0.878, 0.294, 0.208], c = hex(FARG).map(v => v / 255), dd = c.map((v, i) => (v - BAS[i]) / (BAS[0] - BAS[1]));
+  const m = el('filter', { id: 'kritfarg', 'color-interpolation-filters': 'sRGB' }, document.querySelector('defs'));
+  el('feColorMatrix', { type: 'matrix', values: dd.map((d, i) => `${((i === 0) + d).toFixed(3)} ${((i === 1) - d).toFixed(3)} ${+(i === 2)} 0 0`).join('  ') + '  0 0 0 1 0' }, m); }
+
+// ---------- Fia (premium/cut-slat), ansiktet i kod som i ../sang-intro/ ----------
+const FIA = (() => {
+  const P = A + 'karaktarer/fjarilen-fia/premium/cut-slat/', g = el('g', {}, $('fia'));
+  const vingar = [['wing-l', 440, 557], ['wing-r', 584, 551]].map(([n, px, py]) => ({ px, py, e: el('image', { href: P + `fia-${n}.png`, width: 1024, height: 1024 }, g) }));
+  el('image', { href: P + 'fia-body-ljus.png', width: 1024, height: 1024 }, g);
+  for (const [cx, cy] of [[436, 453], [587, 452]]) el('ellipse', { cx, cy, rx: 24, ry: 15, fill: '#ec8f96' }, g);
+  const ogon = [[457, 411], [566, 410]].map(([x, y]) => { const pos = el('g', { transform: `translate(${x} ${y})` }, g), oppen = el('g', {}, pos);
+    el('ellipse', { rx: 16, ry: 22, fill: '#2a1d1a' }, oppen); el('circle', { cx: -5, cy: -9, r: 5.5, fill: '#fff' }, oppen);
+    return { oppen, glad: el('path', { d: 'M-17 6 Q0 -16 17 6', fill: 'none', stroke: '#2a1d1a', 'stroke-width': 7, 'stroke-linecap': 'round' }, pos) }; });
+  el('path', { d: 'M496 446 Q514 464 532 446', fill: 'none', stroke: '#2a1d1a', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
+  return ({ x, y, s = 0.34, tilt = 0, flax = 1, lage = 'open', blink = 0, titt = 0, tittY = 0 }) => {
+    g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt.toFixed(2)}) scale(${s}) translate(-512 -500)`);
+    for (const v of vingar) v.e.setAttribute('transform', `translate(${v.px} ${v.py}) scale(${flax.toFixed(3)} ${(1 - 0.05 * (1 - flax)).toFixed(3)}) translate(${-v.px} ${-v.py})`);
+    for (const o of ogon) { o.oppen.style.display = lage === 'happy' ? 'none' : ''; o.glad.style.display = lage === 'happy' ? '' : 'none';
+      o.oppen.setAttribute('transform', `translate(${(clamp(titt, -1, 1) * 6).toFixed(2)} ${(clamp(tittY, -1, 1) * 5).toFixed(2)}) scale(1 ${1 - 0.92 * blink})`); }
+  };
+})();
+const flaxa = (t, hz = 2.8) => 0.6 + 0.4 * Math.cos(t * 2 * Math.PI * hz), svava = (t, a = 7) => a * Math.sin(t * 2 * Math.PI * 1.4);
+function bana(P, u) {   // mjuk kurva genom punkter (Catmull-Rom)
+  const n = P.length - 1, f = clamp(u) * n, i = Math.min(Math.floor(f), n - 1), k = f - i, p0 = P[Math.max(i - 1, 0)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(i + 2, n)];
+  return [0, 1].map(j => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * k + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * k * k + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * k * k * k));
+}
+const sitt = i => [bokst[i].topp[0], bokst[i].topp[1] - 58];   // Fias plats på bokstav i
+
+// ---------- kritsvepet in mot kritan-ritar (oförändrat ur ../sang-intro/, i avsnittets färg) ----------
+const svepVax = (id, yta, korn, F1, F2, drag, kant) => `<defs>
+  <pattern id="${id}-korn" patternUnits="userSpaceOnUse" width="890" height="510" patternTransform="rotate(10) scale(1.45)"><image href="${korn}" width="890" height="510"/></pattern>
+  <mask id="${id}-m" maskUnits="userSpaceOnUse" x="-500" y="-500" width="2920" height="2080"><rect x="-500" y="-500" width="2920" height="2080" fill="url(#${id}-korn)"/></mask>
+  <filter id="${id}-rand" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2920" height="2080"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="31"/>
+    <feDisplacementMap in="SourceGraphic" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <clipPath id="${id}-yta"><path d="${yta}"/></clipPath></defs>
+  <g filter="url(#boil)"><g filter="url(#${id}-rand)"><g clip-path="url(#${id}-yta)">
+    <rect x="-400" y="-200" width="2800" height="1500" fill="#FBF7EE"/><rect x="-400" y="-200" width="2800" height="1500" fill="${F1}" opacity="0.3"/>
+    <rect x="-400" y="-200" width="2800" height="1500" fill="${F1}" mask="url(#${id}-m)"/>
+    <g fill="none" stroke="${F2}" stroke-linecap="round" mask="url(#${id}-m)">${drag}</g></g>
+    ${kant ? `<path d="${yta}" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="70 9 26 7" opacity="0.6"/>` : ''}</g></g>`;
+function svepIn(k) {
+  const g = $('svep'); if (k <= 0) { if (g.firstChild) g.innerHTML = ''; return; }
+  const F1 = FARG, F2 = blanda(FARG, '#000000', 0.24), inne = k >= 0.46, u = Math.min(1, k / 0.46);
+  const E = inne ? 2200 : lerp(-260, 2200, 1 - (1 - u) * (1 - u));
+  const kant = []; for (let y = -120; y <= 1200; y += 40) kant.push([E + 30 * Math.sin(y * 0.013) + 14 * Math.sin(y * 0.07 + 1.3) + 6 * Math.sin(y * 0.31), y]);
+  const yta = `M-400 -200 L${kant.map(p => p.join(' ')).join(' L')} L-400 1300Z`;
+  const drag = Array.from({ length: 11 }, (_, i) => { const x = i * 250 - 380 + 30 * Math.sin(i * 2.7), w = 46 + 20 * Math.abs(Math.sin(i * 1.9)), o = 0.22 + 0.12 * Math.abs(Math.sin(i * 3.1)), b = 24 * Math.sin(i * 1.3);
+    return `<path d="M${x.toFixed(0)} -100 Q${(x + 160 + b).toFixed(0)} 540 ${(x + 320).toFixed(0)} 1180" stroke-width="${w.toFixed(0)}" opacity="${o.toFixed(2)}"/>`; }).join('');
+  let h = svepVax('svep', yta, '../../../avsnitt/013-rod-brandbil/storyboard-v2/kritsvep-korn.png', F1, F2, drag, !inne);
+  if (!inne) { const y = 540 + 360 * Math.sin(u * Math.PI * 4), v = 28 + 8 * Math.cos(u * Math.PI * 4);
+    h += `<g filter="url(#boil)" transform="translate(${E} ${y}) rotate(${v}) scale(2.8)">
+      <path d="M-9 -2 Q0 4 9 -2 L19 -46 L19 -262 Q19 -270 11 -270 L-11 -270 Q-19 -270 -19 -262 L-19 -46 Z" fill="${F1}" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/>
+      <path d="M-19 -78 Q0 -84 19 -78 L19 -232 Q0 -238 -19 -232 Z" fill="${F2}"/></g>`; }
+  g.innerHTML = h;
+}
+const gnistaD = (x, y, r) => `M${x} ${y - r} Q${x + r * 0.18} ${y - r * 0.18} ${x + r} ${y} Q${x + r * 0.18} ${y + r * 0.18} ${x} ${y + r} Q${x - r * 0.18} ${y + r * 0.18} ${x - r} ${y} Q${x - r * 0.18} ${y - r * 0.18} ${x} ${y - r}Z`;
+
+// en mjuk våg genom namnet på "Kom och se!" och sedan på varje halvnot: varje bokstav lyfter lite, en i taget från vänster
+const VAGOR = [[T.kom, 7], [T.kom + 4 * STEG, 5], [T.kom + 8 * STEG, 5]];
+const vag = (i, t) => VAGOR.reduce((a, [tv, h]) => { const q = (t - tv - i * 0.045) / 0.5; return a + (q > 0 && q < 1 ? h * Math.sin(q * Math.PI) ** 2 : 0); }, 0);
+
+// ---------- en bildruta ----------
+let byggd = false;
+function render(t) {
+  if (!byggd) return;
+  // kameran åker lugnt in (3 % på mitten); lagren bakom rör sig mindre och de framför mer
+  const kam = (id, z) => $(id).setAttribute('transform', `translate(960 500) scale(${(1 + z * t / DURATION).toFixed(5)}) translate(-960 -500)`);
+  kam('L-himmel', 0.012); kam('L-bak', 0.02); kam('L-moln', 0.022); kam('L-mitt', 0.03); kam('L-fram', 0.04); kam('L-forgrund', 0.09);
+  for (const m of MOLN) m.e.setAttribute('transform', `translate(${(m.fart * t).toFixed(2)} 0)`);
+
+  // kritan skriver; spetsen sitter alltid i linjens ände (ritBana), sedan väntplatsen bredvid titeln (kritaFas)
+  const rb = ritBana(DRAG, kAv(t), { vikt: VIKT, attr: RIT_ATTR, t, under: { farg: FARG, k: 0.9, op: 0.82, blur: 0.03 } });
+  $('rit').innerHTML = rb.html;
+  const kr = kritaFas(t, { in: T.in, rit: T.skriv, vanta: [T.flack[1], T.flack[1] + 0.8], ut: T.kritaUt }, { start: rb.start, spets: rb.spets, slut: rb.slut, vanta: VANTA });
+  $('kritan').innerHTML = kr ? `<g filter="url(#sk-sak)"><g filter="url(#kritfarg)">${kritaBild(kr.x, kr.y, kr)}</g></g>` : '';
+
+  // bokstäverna: när draget är klart blir bokstaven ett klistermärke (kanten växer ut, det gräddvita tonar in, en liten studs)
+  bokst.forEach((b, i) => {
+    const tau = t - b.pop, synlig = tau > 0;
+    for (const l of b.lager) l.yttre.style.display = synlig ? '' : 'none';
+    if (!synlig) return;
+    // kritstrecket blommar ut till ett klistermärke: kanten växer med en liten översväng, det gräddvita växer ur mittlinjen strax efter
+    const e = back(tau / 0.34), ek = Math.max(0, back((tau - 0.06) / 0.32, 1.2)), u = tau / 0.42, h = u < 1 ? Math.sin(u * Math.PI) * (1 - u) : 0;
+    let tyngd = 0; FIA_MAL.forEach((m, j) => { const q = (t - T.slag[j]) / 0.3; if (m === i && q > 0 && q < 1) tyngd = 7 * Math.sin(q * Math.PI) * (1 - q); });
+    const tr = `translate(50 ${(-85 + tyngd - vag(i, t) - 8 * h).toFixed(2)}) rotate(${(-2.5 * h).toFixed(2)}) scale(${(1 + 0.07 * h).toFixed(4)}) translate(-50 85)`;
+    b.lager.forEach((l, j) => { l.g.setAttribute('transform', tr); l.e.setAttribute('stroke-width', (j < 4 ? lerp(BRED, KANT, e) : BRED * ek).toFixed(1)); });
+    b.djupG.setAttribute('transform', `translate(${(5 * clamp(e)).toFixed(2)} ${(13 * clamp(e)).toFixed(2)})`);
+    b.lager[0].e.setAttribute('opacity', clamp(tau / 0.25).toFixed(3));
+  });
+
+  // titeln: lagren under fläcken och orden på "Kom och se!", gnistor (formen ur kritan-ritar)
+  const tk = t - T.kom, tu = back(tk / 0.32), tw = lerp(Math.round(BRED * S), 62, tu).toFixed(1);
+  UNDER.style.display = tk > 0 ? '' : 'none'; UNDER.p.forEach(p => p.setAttribute('stroke-width', tw)); UNDER.djup.setAttribute('transform', `translate(${(3 * clamp(tu)).toFixed(2)} ${(9 * clamp(tu)).toFixed(2)})`);
+  for (const o of ORDEN) { const k = (t - o.t0) / 0.38, e = utEase(k); o.inre.style.display = k > 0 ? '' : 'none';   // varje tecken kommer upp underifrån och sätter sig
+    o.inre.setAttribute('transform', `translate(0 ${(26 * (1 - e) - 30).toFixed(2)}) rotate(${(-6 * (1 - e)).toFixed(2)}) scale(${Math.max(0.01, back(k, 1.7)).toFixed(4)}) translate(0 30)`); }
+  let sm = '';
+  [[-FLACK_W / 2 - 70, -50, 26], [FLACK_W / 2 + 20, -78, 17], [-FLACK_W / 2 - 118, 22, 15]].forEach(([dx, dy, stor], i) => { const u = (t - T.kom - 0.12 * i) / 1.6; if (u <= 0 || u >= 1) return;
+    const r = stor * Math.sin(Math.PI * Math.min(1, u * 1.6)) * (1 - 0.3 * u), x = 960 + dx, y = TY + dy;
+    if (r > 0.5) sm += `<path d="${gnistaD(x, y, +r.toFixed(1))}" fill="#ffd23f" stroke="#fff" stroke-width="${Math.max(3, stor / 7).toFixed(1)}" stroke-linejoin="round" paint-order="stroke" transform="rotate(${(20 * u).toFixed(1)} ${x} ${y})"/>`; });
+  $('smatt').innerHTML = sm;
+  for (const b of BLOMMOR) { const s = pop((t - b.t0) / 0.45); b.g.style.display = s > 0 ? '' : 'none'; b.g.setAttribute('transform', `scale(${s.toFixed(4)})`); }
+
+  // Fia: flyger in från vänster, landar på en färdig bokstav på varje fjärdedel, sitter på sista bokstaven, flyger iväg
+  let x, y, tilt = 0, flax = flaxa(t), lage = 'open', blink = 0, titt, tittY;
+  const SL = T.slag, sista = sitt(FIA_MAL.at(-1));
+  if (t < SL[0]) { const k = inUt(del([0.3, SL[0]], t)), m = sitt(FIA_MAL[0]); [x, y] = bana([[-240, 700], [120, 330], m], k); y += svava(t) * (1 - k); tilt = 10 * (1 - k); }
+  else if (t < SL.at(-1)) { const j = Math.min(SL.length - 2, Math.floor((t - SL[0]) / (2 * STEG))), k = (t - SL[j]) / (2 * STEG), a = sitt(FIA_MAL[j]), b = sitt(FIA_MAL[j + 1]), e = inUt(k);
+    x = lerp(a[0], b[0], e); y = lerp(a[1], b[1], e) - 50 * Math.sin(k * Math.PI); flax = 0.62 + 0.38 * Math.abs(Math.cos(k * Math.PI)); if (j === 1 || j === 2) lage = 'happy'; }   // "två, tre": glad
+  else if (t < T.lyft[0]) { const e = t - SL.at(-1); [x, y] = sista; y += (e < 0.6 ? Math.exp(-e * 8) * Math.sin(e * 30) * 6 : 0) - vag(bokst.length - 1, t) * S; flax = 0.78 + 0.22 * Math.cos(e * 4.2);
+    blink = (e > 1.5 && e < 1.62) || (e > 2.9 && e < 3.02) ? 1 : 0; if (e > 0.51 && e < 1.3) lage = 'happy'; }   // glad på "Kom och se!"
+  else { const k = inEase(del(T.lyft, t)); x = sista[0] + 180 * k; y = lerp(sista[1], -260, k) + svava(t); tilt = 10 * k; }
+  const mal = t < T.kom ? rb.spets : [960, TY];   // hon tittar på kritans spets, sedan på titeln
+  titt = (mal[0] - x) / 260; tittY = (mal[1] - y) / 260;
+  FIA({ x, y, tilt, flax, lage, blink, titt, tittY });
+
+  svepIn(0.5 + (t - DURATION) / 1.6);
+  const seed = 1 + (((Math.floor(Math.round(t * 30) / 5) - Math.floor((DURATION * 30 - 1) / 5)) % 50) + 50) % 50;   // nytt brus 6 gånger/s, sista rutan seed 1
+  for (const b of document.querySelectorAll('.brus')) b.setAttribute('seed', seed);
+}
+
+window.render = render;
+window.seek = t => { window.stilla = true; render(t); };
+window.DURATION = DURATION;
+// ljudeffekter under jingeln (render.mjs → sang-intro-v2-effekter.wav)
+const E = 'assets/ljud/effekter/';
+window.LJUD = [
+  { t: T.in[0], fil: E + 'swoosh/swoosh-1.m4a', vol: 0.5, langd: 0.5, fade: 0.2 },
+  { t: T.skriv[0], fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 0.8, langd: T.flack[1] - T.skriv[0], fade: 0.4, loop: true },
+  { t: T.kom, fil: E + 'tindra/tindra-1.m4a', vol: 0.6 },
+  ...T.blommor.map((t, i) => ({ t: t + 0.05, fil: E + 'plopp/plopp-1.m4a', vol: 0.6 - i * 0.08 })),
+];
+window.ready = document.fonts.load(`600 ${PX}px Fredoka`, TITEL).then(() => document.fonts.ready)
+  .then(() => Promise.all([...document.querySelectorAll('image')].map(i => new Promise(r => { const b = new Image(); b.onload = b.onerror = r; b.src = i.href.baseVal; }))))
+  .then(() => { byggTitel(); byggBana(); byggd = true; render(0); });
+const start = performance.now();
+(function loop() { if (!window.stilla) render(((performance.now() - start) / 1000) % DURATION); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>
