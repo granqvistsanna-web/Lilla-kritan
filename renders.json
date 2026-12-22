@@ -1,14 +1,6 @@
 {
- "at": 1797972870,
+ "at": 1797972874,
  "jobb": [
-  {
-   "text": "produktion/youtube/sang-intro-v2/fframes/film/intro-vit.mp4",
-   "vad": "render",
-   "koad": 1797972618,
-   "start": 1797972618,
-   "slut": 1797972646,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/intro-rod.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797972868,
-   "start": 1797972868
+   "start": 1797972868,
+   "slut": 1797972873,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
