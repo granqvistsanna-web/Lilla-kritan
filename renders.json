@@ -1,14 +1,6 @@
 {
- "at": 1797967175,
+ "at": 1797967191,
  "jobb": [
-  {
-   "text": "ark.sh",
-   "vad": "render",
-   "koad": 1797966562,
-   "start": 1797966562,
-   "slut": 1797966578,
-   "kod": 0
-  },
   {
    "text": "ark.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1797967174,
-   "start": 1797967174
+   "start": 1797967174,
+   "slut": 1797967190,
+   "kod": 0
   }
  ]
 }
