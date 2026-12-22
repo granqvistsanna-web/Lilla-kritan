@@ -1,5 +1,5 @@
 {
- "at": 1797923572,
+ "at": 1797923574,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/scener/natten",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1797923481
+   "koad": 1797923481,
+   "start": 1797923572
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
