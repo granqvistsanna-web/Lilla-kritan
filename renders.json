@@ -1,14 +1,6 @@
 {
- "at": 1797974315,
+ "at": 1797974342,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797973963,
-   "start": 1797973964,
-   "slut": 1797973979,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/stopp/../nalle-flow/plattor/raven-utan-nalle.mp4",
    "vad": "render",
@@ -151,7 +143,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797974314,
-   "start": 1797974314
+   "start": 1797974314,
+   "slut": 1797974341,
+   "kod": 0
   }
  ]
 }
