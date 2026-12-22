@@ -1,5 +1,5 @@
 {
- "at": 1797966685,
+ "at": 1797966699,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -122,7 +122,8 @@
   {
    "text": "ark.sh",
    "vad": "render",
-   "koad": 1797966653
+   "koad": 1797966653,
+   "start": 1797966698
   },
   {
    "text": "ark.sh",
