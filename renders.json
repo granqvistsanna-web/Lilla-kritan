@@ -1,5 +1,5 @@
 {
- "at": 1797976981,
+ "at": 1797977009,
  "jobb": [
   {
    "text": "riggtest.py",
@@ -147,6 +147,11 @@
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c.mp4",
    "vad": "render",
    "koad": 1797976955
+  },
+  {
+   "text": "produktion/kritans-resa/stopp",
+   "vad": "render",
+   "koad": 1797977008
   }
  ]
 }
