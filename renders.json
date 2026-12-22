@@ -1,14 +1,6 @@
 {
- "at": 1797954874,
+ "at": 1797954882,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/fika",
-   "vad": "render",
-   "koad": 1797952942,
-   "start": 1797953227,
-   "slut": 1797953282,
-   "kod": 0
-  },
   {
    "text": "rendera-nalle.sh",
    "vad": "render",
@@ -77,7 +69,9 @@
    "text": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-forra.mp4",
    "vad": "render",
    "koad": 1797954670,
-   "start": 1797954670
+   "start": 1797954670,
+   "slut": 1797954882,
+   "kod": 0
   },
   {
    "text": "avsnitt/105-blunda-blunda/scener/natten",
