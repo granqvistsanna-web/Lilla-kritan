@@ -1,14 +1,6 @@
 {
- "at": 1797951536,
+ "at": 1797951538,
  "jobb": [
-  {
-   "text": "produktion/youtube/prenumerera/prenumerera.mp4",
-   "vad": "sätter ihop",
-   "koad": 1797948990,
-   "start": 1797948990,
-   "slut": 1797949162,
-   "kod": 0
-  },
   {
    "text": "bash rendera-nalle.sh zebran && bash satt-ihop.sh",
    "vad": "sätter ihop",
@@ -93,7 +85,9 @@
    "text": "rendera-nalle.sh",
    "vad": "render",
    "koad": 1797951156,
-   "start": 1797951231
+   "start": 1797951231,
+   "slut": 1797951536,
+   "kod": 0
   },
   {
    "text": "rendera-nalle.sh",
