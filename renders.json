@@ -1,14 +1,6 @@
 {
- "at": 1797958954,
+ "at": 1797958960,
  "jobb": [
-  {
-   "text": "rendera-nalle.sh",
-   "vad": "render",
-   "koad": 1797956320,
-   "start": 1797956320,
-   "slut": 1797956471,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "sätter ihop",
@@ -93,7 +85,9 @@
    "text": "djur_rund_riggtest.py",
    "vad": "render",
    "koad": 1797958740,
-   "start": 1797958740
+   "start": 1797958740,
+   "slut": 1797958959,
+   "kod": 0
   },
   {
    "text": "val_rigg.py",
