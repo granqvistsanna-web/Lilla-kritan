@@ -1,14 +1,6 @@
 {
- "at": 1797973522,
+ "at": 1797973524,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/plattor/valen-utan-nalle.mp4",
-   "vad": "render",
-   "koad": 1797972921,
-   "start": 1797972921,
-   "slut": 1797972948,
-   "kod": 0
-  },
   {
    "text": "rendera-nalle.sh",
    "vad": "render",
@@ -93,7 +85,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797973456,
-   "start": 1797973501
+   "start": 1797973501,
+   "slut": 1797973521,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -141,6 +135,18 @@
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797973509
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797973522,
+   "start": 1797973522
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797973522,
+   "start": 1797973522
   }
  ]
 }
