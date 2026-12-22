@@ -268,6 +268,31 @@ Natt-ljuden på kullen. `syrsor` och `sus` ur Openverse (CC0), resten ElevenLabs
 | `gaspning` | 2 | 3,1 / 1,7 s | 1: en liten söt sömnig gäspning utan ord (*A tiny cute sleepy cartoon yawn, high soft voice, no words, sweet and drowsy.*) – **filen är tyst** (upptäckt 2026-11-25). 2: en riktig gäspning *aaah-mm* ur [yawn-3](https://freesound.org/people/9voltfan/sounds/736452/), 9voltfan, CC0, 0,15–1,75 s, 2 halvtoner upp, tempo 0,85, hög-/lågpass 120 Hz/7 kHz, −21 LUFS (051/J24, 2026-11-25). Originalet i `produktion/ljud-original/effekter/gaspning/` |
 | `gasp` | 2 | 3,7–4 s | ett litet glatt förvånat andetag utan ord (*A tiny soft cartoon gasp of happy surprise, a short breathy intake of air, no words, warm and close, gentle for toddlers.*) |
 
+## Gissa ljudet: hemma
+
+Openverse 2026-12-22. En tagning per sak, klippt till 1,2–2,5 s, mono 48 kHz och topp ca −9 dBFS. Originalen ligger i `produktion/ljud-original/effekter/gissa-hemma-openverse/`. **Inte genomlyssnade än: välj på gehör före rendering.**
+
+| Ljud | Tagningar | Längd | Används när |
+|---|---:|---:|---|
+| `gissa-dorr` | 1 | 1,53 s | dörrknackning. Ur [Wooden Door Knocking](https://freesound.org/people/Cpfcfan10/sounds/667064), Cpfcfan10, **CC BY 4.0** |
+| `gissa-telefon` | 1 | 1,50 s | första gammaldags ringsignalen. Ur [old telephone bell (british version).wav](https://freesound.org/people/FreqMan/sounds/25480), FreqMan, **CC BY 4.0** |
+| `gissa-nycklar` | 1 | 1,35 s | nyckelskrammel. Ur [Keys jingling](https://freesound.org/people/Lightnessko/sounds/390324), Lightnessko, CC0 |
+| `gissa-klocka` | 1 | 2,00 s | klocktickning. Ur [Alarm clock ticking.wav](https://freesound.org/people/straget/sounds/408741), straget, CC0 |
+| `gissa-dammsugare` | 1 | 2,50 s | dammsugare som startar. Ur [Vacuum Cleaner Start the Stop](https://freesound.org/people/iainmccurdy/sounds/726845), iainmccurdy, **CC BY 4.0** |
+| `gissa-kran` | 1 | 2,44 s | tre droppar följda av rinnande vatten. Dropparna är `droppar-1` ur [Single Water Drop](https://freesound.org/people/paespedro/sounds/174718), paespedro, CC0; rinnande vatten ur [Sink_Water_Running.wav](https://freesound.org/people/NigelWright/sounds/405231), NigelWright, CC0 |
+| `gissa-tandborste` | 1 | 1,40 s | tre korta borstdrag. Ur [Brushing_Teeth.wav](https://freesound.org/people/vcspran/sounds/344579), vcspran, CC0 |
+| `gissa-tvattmaskin` | 1 | 2,50 s | måttligt snurrande tvättmaskin. Ur [washing machine Moderate Spin, Wash .wav](https://freesound.org/people/afnan808/sounds/384117), afnan808, CC0 |
+| `gissa-bok` | 1 | 1,20 s | en sidvändning. Ur [Book Page Turn 1](https://freesound.org/people/miksmusic/sounds/497703), miksmusic, **CC BY 3.0** |
+| `gissa-sang` | 1 | 2,40 s | sängknak följt av gäspning. Knak ur [Creaking bed frame.aif](https://freesound.org/people/carroll27/sounds/151886), carroll27, CC0; gäspning ur [Yawning](https://freesound.org/people/ckvoiceover/sounds/401338), ckvoiceover, **CC BY 4.0** |
+
+**Kreditrader för YouTube när respektive CC BY-ljud används:**
+
+- Wooden Door Knocking by Cpfcfan10 (freesound.org), CC BY 4.0
+- old telephone bell (british version) by FreqMan (freesound.org), CC BY 4.0
+- Vacuum Cleaner Start the Stop by iainmccurdy (freesound.org), CC BY 4.0
+- Book Page Turn 1 by miksmusic (freesound.org), CC BY 3.0
+- Yawning by ckvoiceover (freesound.org), CC BY 4.0
+
 ## Gula helikoptern (011)
 
 ElevenLabs SFX 2026-11-10 (v3, prompt influence 30 %), fyra tagningar var, originalen i `produktion/ljud-original/effekter/<namn>/`. Inte genomlyssnade än: välj på gehör.

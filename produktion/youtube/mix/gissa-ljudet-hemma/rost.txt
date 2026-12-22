@@ -1,0 +1,21 @@
+vad-later-sa-1  [curious] Vad låter så?
+dorr-svar  [excited] En dörr!
+dorr-saga  [playful] Någon knackar på dörren.
+telefon-svar  [excited] En telefon!
+telefon-saga  [warm] Telefonen ringer.
+nycklar-svar  [excited] Nycklar!
+nycklar-saga  [playful] Nycklarna skramlar.
+klocka-svar  [excited] En klocka!
+klocka-saga  [warm] Klockan säger tick tack.
+dammsugare-svar  [excited] En dammsugare!
+dammsugare-saga  [playful] Dammsugaren börjar surra.
+kran-svar  [excited] En kran!
+kran-saga  [curious] Först droppar det, sedan rinner vattnet.
+tandborste-svar  [excited] En tandborste!
+tandborste-saga  [playful] Tandborsten rör sig fram och tillbaka.
+tvattmaskin-svar  [excited] En tvättmaskin!
+tvattmaskin-saga  [warm] Tvätten snurrar runt i vattnet.
+bok-svar  [excited] En bok!
+bok-saga  [warm] Sidorna prasslar när vi bläddrar.
+sang-svar  [warm] En säng!
+sang-saga  [warm] Sängen knakar. God natt!

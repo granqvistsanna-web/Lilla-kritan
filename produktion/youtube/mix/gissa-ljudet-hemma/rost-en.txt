@@ -1,0 +1,21 @@
+vad-later-sa-1  [curious] What makes that sound?
+dorr-svar  [excited] A door!
+dorr-saga  [playful] Someone is knocking on the door.
+telefon-svar  [excited] A phone!
+telefon-saga  [warm] The phone is ringing.
+nycklar-svar  [excited] Keys!
+nycklar-saga  [playful] The keys jingle.
+klocka-svar  [excited] A clock!
+klocka-saga  [warm] The clock goes tick-tock.
+dammsugare-svar  [excited] A vacuum!
+dammsugare-saga  [playful] The vacuum hums as it starts.
+kran-svar  [excited] A faucet!
+kran-saga  [curious] First it drips, then water runs.
+tandborste-svar  [excited] A toothbrush!
+tandborste-saga  [playful] The toothbrush moves back and forth.
+tvattmaskin-svar  [excited] A washing machine!
+tvattmaskin-saga  [warm] The clothes spin around in the water.
+bok-svar  [excited] A book!
+bok-saga  [warm] The pages rustle as we turn them.
+sang-svar  [warm] A bed!
+sang-saga  [warm] The bed creaks. Good night!
