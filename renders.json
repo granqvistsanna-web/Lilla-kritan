@@ -1,5 +1,5 @@
 {
- "at": 1797952638,
+ "at": 1797952646,
  "jobb": [
   {
    "text": "produktion/kritans-resa/utsidan",
@@ -7,14 +7,6 @@
    "koad": 1797950972,
    "start": 1797950972,
    "slut": 1797951162,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/fika",
-   "vad": "render",
-   "koad": 1797951095,
-   "start": 1797951095,
-   "slut": 1797951134,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1797952635,
-   "start": 1797952635
+   "start": 1797952635,
+   "slut": 1797952646,
+   "kod": 0
   }
  ]
 }
