@@ -1,5 +1,5 @@
 {
- "at": 1797953283,
+ "at": 1797953355,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/plattor/lager/ny/vagen-in-",
@@ -120,6 +120,11 @@
    "start": 1797953234,
    "slut": 1797953252,
    "kod": 0
+  },
+  {
+   "text": "rendera-nalle.sh",
+   "vad": "render",
+   "koad": 1797953355
   }
  ]
 }
