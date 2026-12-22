@@ -16,6 +16,8 @@
 
 **2026-12-21, feedback 11:55:** traktorn kikar tre gånger i helbilden efter *"Var är traktorn?"* (1:25: *"more peeking and maybe first behind onething and then another and then from side"*): hela fronten med hytten till höger om fyrkanten, sedan vänder den gömd och kikar fram förbi trekanten till vänster (cirkeln vickar), sist en snabb kik från sidan med ett litet tut. Samma dag: kikarna gjorda längre (*"too small, I barely see the tractor"*), x −0,38, −1,13 och −0,36. Inga nya repliker. Ca 2:33.
 
+**2026-12-22, feedback på versionen 21/12:** himlen mer mättad blå (0:22: *"make the sky blue a bit more blue saturated"*, `#45A6EE` i sandladan.js, exporterad om). Sanden på skopan (0:36: *"make sand fall a bit more natural"*) är 2 000 små korn i stället för en slät kupa som krympte: skopan skakar och tippar, sanden rinner nerför framsidan, faller i en stråle och blir en låg hög på marken, som ligger mellan hjulens spår och blir kvar (`sanden()` i `lib.rs`). Rundan blev 0,8 s längre. Inga nya repliker.
+
 Recept v3 i [`format/tittut.md`](../../../../../format/tittut.md): bakom, under, i, ett bus per runda, klipp till närbilder, finalen. Ca 1:25 + 10 s slutkort. Short: runda 1 + finalen (`kort: [0, 'final']`), ca 30 s.
 
 **Skillnad mot de andra tittut-filmerna:** tre fordon gömmer sig, ett per runda, i stället för ett djur. Varje runda börjar med ljudet och en del som sticker fram, som i [`format/kritans-fordon.md`](../../../../../format/kritans-fordon.md), så barnet lär sig namnet. Fordonen är statister (inget ansikte, pratar inte), så regeln om högst 3 figurer håller. Motorn (`tittut.js`) behöver en ny väg för en ny gömmare per runda och för retning med ljud + del i stället för öron.

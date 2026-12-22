@@ -1,0 +1,14 @@
+49-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+50-kon  [warm] Kon.
+51-grisen  [warm] Grisen.
+52-honan  [warm] Hönan.
+53-lammet  [warm] Lammet.
+54-hostacken  [warm] Höstacken.
+55-moroten  [warm] Moroten.
+56-och-ladan  [happy] Och ladan.
+57-framme-vid-ladan  [happy] Nu är bussen framme, vid den röda ladan!
+58-tack-bussen  [cheerful] Tack, bussen!
+59-fin-resa  [warm] Åh, vilken fin resa!
+60-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+61-hej-da-bondgarden  [happy] Hej då, bondgården!
+62-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

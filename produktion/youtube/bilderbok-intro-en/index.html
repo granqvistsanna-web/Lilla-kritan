@@ -51,10 +51,12 @@ const F = val.titel ? { f: val.titel, s: ton(val.titel, -0.3) } : FARGER[val.far
 
 // --- tider (s): jingelns sju slag som det svenska introt, sedan omslaget och kameran --------------------------------------
 const SLAG = [0.05, 0.29, 0.43, 0.86, 1.14, 1.30, 1.57];
-// "sprak": "de" i djur.json: "Kleine Tiergeschichten!" (Kleine Kreide, 2026-12-13), en stavelse per slag
-const DE = val.sprak === 'de';
-const GRUPP = DE ? ['klei', 'ne', 'tier', 'ge', 'schich', 'ten', '!'].map(g => [...g]) : [['l', 'i', 't'], ['t', 'l', 'e'], ['a', 'n', 'i'], ['m', 'a', 'l'], ['s', 't', 'o'], ['r', 'i', 'e', 's'], ['!']];
-const NAR = GRUPP.flatMap((g, i) => g.map((_, j) => SLAG[i] + (DE ? Math.min(0.06, 0.2 / g.length) : 0.06) * j));
+// "sprak" i djur.json, en stavelse per slag, titelns rader [text, baslinje, storlek] och rösten:
+// "de": "Kleine Tiergeschichten!" (Kleine Kreide, 2026-12-13), "pl": "Bajki o zwierzątkach!" (Mała Kredka, 2026-12-22), annars engelska
+const SPR = { de: { grupp: ['klei', 'ne', 'tier', 'ge', 'schich', 'ten', '!'], rader: [['kleine', 146, 0.62], ['tiergeschichten!', 266, 0.39]], rost: 'de/kleine-tiergeschichten' },
+  pl: { grupp: ['baj', 'ki', 'o', 'zwie', 'rząt', 'kach', '!'], rader: [['bajki o', 136, 0.6], ['zwierzątkach!', 272, 0.47]], rost: 'pl/bajki-o-zwierzatkach' } }[val.sprak];
+const GRUPP = SPR ? SPR.grupp.map(g => [...g]) : [['l', 'i', 't'], ['t', 'l', 'e'], ['a', 'n', 'i'], ['m', 'a', 'l'], ['s', 't', 'o'], ['r', 'i', 'e', 's'], ['!']];
+const NAR = GRUPP.flatMap((g, i) => g.map((_, j) => SLAG[i] + (SPR ? Math.min(0.06, 0.2 / g.length) : 0.06) * j));
 const STUDS = SLAG[6] + 0.08;
 // boken landar på första slaget (är redan i bild i första rutan); djuret står på omslaget från början, gungar på slagen och vinkar från utropstecknet
 const LANDAR = SLAG[0];
@@ -168,6 +170,11 @@ const GLYF = {
   g: { d: 'M74 -78 Q58 -106 32 -98 Q2 -88 4 -46 Q6 -2 36 -2 Q64 -2 74 -40 M76 -100 Q74 -40 76 8 Q74 42 40 42 Q18 42 8 30', b: 92 },
   c: { d: 'M74 -82 Q60 -100 42 -98 Q6 -96 6 -50 Q6 -2 44 -2 Q62 -2 76 -18', b: 80 },
   h: { d: 'M16 -182 Q14 -90 16 0 M16 -62 Q28 -104 56 -100 Q80 -96 79 -58 Q78 -30 80 0', b: 96 },
+  b: { d: 'M16 -182 Q14 -90 16 0 M16 -60 Q30 -100 54 -98 Q86 -94 86 -50 Q86 -2 50 -2 Q28 -2 16 -18', b: 92 },   // b och j ur det svenska introt
+  j: { d: 'M26 -98 Q28 -20 26 20 Q24 56 -4 52', b: 38, prick: [26, -150] },
+  w: { d: 'M6 -98 Q18 -46 34 0 Q48 -40 60 -82 Q72 -40 86 0 Q102 -46 114 -98', b: 120 },
+  z: { d: 'M10 -96 Q40 -100 72 -96 Q42 -50 10 -2 Q42 -5 76 -2', b: 82 },
+  ą: { d: 'M74 -78 Q58 -106 32 -98 Q2 -88 4 -46 Q6 -2 36 -2 Q64 -2 74 -40 M76 -100 Q74 -50 78 0 Q58 18 62 34 Q68 44 88 36', b: 92 },
   '!': { d: 'M20 -182 Q17 -120 19 -58', b: 38, prick: [19, -8] },
 };
 const KORN = (() => { const c = duk(256, 256), x = c.getContext('2d'), d = x.createImageData(256, 256);   // jämnt ljust korn
@@ -187,7 +194,7 @@ function glyfDuk(ch, sk) {
 const VRID = [3, -4, 2.5, -3, 4, -2.5, 3.5, -4, 2, -3.5, 3], LYFT = [0, -6, 3, -3, 5, -2];
 const TX = 470 * S, TY0 = 30 * S + (CH - 840 * S) * 0.3;
 let nr = 0;
-const BOKST = (DE ? [['kleine', 146, 0.62], ['tiergeschichten!', 266, 0.39]] : [['little animal', 120, 0.44], ['stories!', 274, 0.62]]).flatMap(([text, bas, s]) => {
+const BOKST = (SPR ? SPR.rader : [['little animal', 120, 0.44], ['stories!', 274, 0.62]]).flatMap(([text, bas, s]) => {
   const sk = s * S; let x = 0; const pos = [];
   for (const ch of text) { if (ch === ' ') { x += 90; continue; } pos.push({ ch, x }); x += GLYF[ch].b + 32; }
   const x0 = TX - (x - 32) / 2 * sk;
@@ -340,7 +347,7 @@ function render(t) {
 // --- ljudet: jingeln, Shanny läser titeln, pop och glitter, boken landar, kritan hoppar, omslaget slår upp ---------------------
 const E = 'assets/ljud/effekter/';
 const finns = async f => { try { return (await fetch('/' + f, { method: 'HEAD' })).ok; } catch { return false; } };
-const ROST = DE ? 'assets/ljud/roster/djuren-hittar-pa/de/kleine-tiergeschichten.m4a' : 'assets/ljud/roster/djuren-hittar-pa/en/little-animal-stories.m4a', ROST_T = 0.10;
+const ROST = `assets/ljud/roster/djuren-hittar-pa/${SPR ? SPR.rost : 'en/little-animal-stories'}.m4a`, ROST_T = 0.10;
 const LJUD = [
   { t: 0, fil: 'assets/ljud/musik/tittut-jingel.m4a', vol: 1 },
   { t: LANDAR, fil: E + 'landa-mjuk/landa-mjuk-2.m4a', vol: 0.35 },

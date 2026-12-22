@@ -1,0 +1,20 @@
+elefant-svar  [excited] An elephant!
+elefant-saga  [warm] The elephant gives a soft trumpet.
+apa-svar  [excited] A monkey!
+apa-saga  [playful] The monkey calls oh-oh, ah-ah.
+papegoja-svar  [excited] A parrot!
+papegoja-saga  [playful] The parrot gives a short squawk.
+lejon-svar  [excited] A lion!
+lejon-saga  [warm] The lion gives a gentle roar.
+zebra-svar  [excited] A zebra!
+zebra-saga  [playful] The zebra barks.
+orm-svar  [excited] A snake!
+orm-saga  [playful] The snake hisses softly.
+flodhast-svar  [excited] A hippo!
+flodhast-saga  [warm] The hippo makes a deep grunt.
+syrsa-svar  [excited] A cricket!
+syrsa-saga  [playful] The cricket chirps softly.
+krokodil-svar  [excited] A crocodile!
+krokodil-saga  [playful] The crocodile's jaws go snap.
+giraff-svar  [warm] A giraffe!
+giraff-saga  [warm] The giraffe munches on leaves.

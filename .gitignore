@@ -42,3 +42,5 @@ target-rust/
 
 # Dolda stillbildsmappar (skrap)
 produktion/da2/.*-stills*/
+# Gissa-mixarnas ljud utan musik (gissa-bygg.sh gör om det)
+produktion/youtube/mix/*/.ljud/

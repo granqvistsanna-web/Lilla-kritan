@@ -395,7 +395,7 @@ impl<'f> Kritan<'f> {
 /// drag och ruta ur `mat`, w = linjens bredd i dragens enheter, namn = kornets id (unikt per teckning i bilden). Också för 2D-scener (092).
 pub fn bana<'a>(namn: &str, mm: &[Drag], ruta: [f64; 4], farg: &str, k: f64, t: f64, w: f64) -> RitBana<'a> { bana_under(namn, mm, ruta, farg, k, t, w, None) }
 #[allow(clippy::too_many_arguments)]
-fn bana_under<'a>(namn: &str, mm: &[Drag], ruta: [f64; 4], farg: &str, k: f64, t: f64, w: f64, under: Option<&Under>) -> RitBana<'a> {
+pub fn bana_under<'a>(namn: &str, mm: &[Drag], ruta: [f64; 4], farg: &str, k: f64, t: f64, w: f64, under: Option<&Under>) -> RitBana<'a> {
         let mut upaths: Vec<Svgr<'a>> = vec![];
         enum Steg { Rita(usize), Resa(usize) }
         let mut steg: Vec<(Steg, f64)> = vec![];

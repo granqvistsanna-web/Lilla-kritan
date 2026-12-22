@@ -260,18 +260,39 @@ Sanna 21/12: *"improve the story and make it longer, maybe the yellow and pink s
 
 **Hela filmen godkänd av Sanna 2026-12-22** (202,85 s, `kritig/dinoland-stenar-till-frukten.mp4`).
 
-**Nytt ljus** (Sanna 22/12: *"explore color tweaks of light … more visually premium"*, *"Gör till standard"*): frisk grön äng, morgonsol uppe till vänster och en ljuspöl vid stenarna, se *Ljuset och färgen* i `format/dinoland.md`. Hela filmen är renderad om med det nya ljuset och godkänd (Sanna 22/12: *"Godkänd, ersätt"*): `kritig/dinoland-stenar-till-frukten.mp4`. Filmen med det gamla ljuset ligger som `…-forra.mp4` och kan städas bort. Proven: `stills/ljus/`, `kritig/ljus-prov.mp4`.
+**Nytt ljus** (Sanna 22/12: *"explore color tweaks of light … more visually premium"*, *"Gör till standard"*): frisk grön äng, morgonsol uppe till vänster och en ljuspöl vid stenarna, se *Ljuset och färgen* i `format/dinoland.md`. Hela filmen är renderad om med det nya ljuset och godkänd (Sanna 22/12: *"Godkänd, ersätt"*): `kritig/dinoland-stenar-till-frukten.mp4`. Proven: `stills/ljus/`, `kritig/ljus-prov.mp4`.
 
 **Prenumerera-kortet** (Sanna 22/12 *"Add the card"*): `kritig/dinoland-stenar-till-frukten.mp4` är filmen till 202,2 s (0,6 s svart efter irisen) och sedan `produktion/youtube/prenumerera/prenumerera.mp4` med effekterna +10 dB, 208,9 s. Filmen utan kortet ligger som `kritig/dinoland-stenar-till-frukten-utan-kort.mp4`.
 
 **Uteljudet halverat** (Sanna 22/12: *"lower outside noise soundtrack"*): `dino-natur` 0,1 i stället för 0,2, i filmen och i introt (ca 6 dB lägre; röst, effekter och musik är oförändrade). Bara ljudet är gjort om, bilden är densamma. Filmen med kortet har kvar uttoningen 201,7–202,2 s före kortet.
 
-**Titeln lägre** (Sanna 22/12, 0:00: *"place text a bit lower"*): 70 px ner, mitt i bild (`cy0 - 20` i introt, förut `- 90`). Bara 0–5,2 s är omrenderat och infogat i båda filmerna, resten är orört. Filmen före ändringen: `…-fore-titel.mp4`.
+**Titeln lägre** (Sanna 22/12, 0:00: *"place text a bit lower"*): 70 px ner, mitt i bild (`cy0 - 20` i introt, förut `- 90`). Bara 0–5,2 s är omrenderat och infogat i båda filmerna, resten är orört.
 
-**Förslag, inte byggt: fler stenar** (Sanna 22/12, 3:01: *"maybe kritan draw a bunch of stones which then jump around on"*): efter gråten ritar kritan fyra stenar till vänster om trappan, lilla dinon hoppar på dem och sedan upp för trappan. Olika höga (*"more diffrent height to stones"*): 0,22 / 0,55 / 0,30 / 0,75 m, alla 1,45 m breda (*"all should be wide enough to stand on"*), på z −8,65 / −7,15 / −5,65 / −4,1. Kamera: mål (0, 1,75, −4,2), 5,6 m hög bild. Obs: `vandKort()` flyttar alla kort efter sten 3, begränsa till `i < 4`. Skisser: `stills/stenar-skiss.jpg`, `stills/stenar-skiss-star.jpg`. Repliker och handling godkänns först.
+**Fler stenar** (Sanna 22/12, 3:01: *"maybe kritan draw a bunch of stones which then jump around on"*, *"Bygg den"*, *"space stones a bit more apart"*, *"change colors slightly"*, *"consider making stones in google flow"*): när lilla dinon har rest sig ritar kritan tre stenar i ett svep, hon hoppar ut på dem, kritan ritar en hög sten där hon stod, hon hoppar tillbaka upp på den och sedan uppför trappan. Filmen blir 20,8 s längre (`FL.L`).
+- **Stenarna:** Flow (0 krediter), `kritig/stenar-fler-flow.jpeg` → `python3 fler-stenar.py` → `kritig/sten-fler-N.png` + `sten-fler.json`. Alla 1,45 m breda, höga 0,25 / 0,62 / 0,38 / 0,8 m, ca 0,4 m mellanrum, svagt olika gråton. Ligger i `FLER`, inte i `KORT`.
+- **Tiderna** (`FL`, sekunder efter att hon rest sig): ritandet, fallen, hoppen, kameran och ljudet räknas därifrån. Kameran står still, raka klipp.
+- **Rösten:** `rost-lang-11.txt`, `assets/ljud/roster/stenar-till-frukten-lang-11/`. *"Hopp!"* är klippta ur en tagning (`ljud/tagning-lang-11b.mp3`).
+
+**Räkningen 1–6 och hoppen** (Sanna 22/12, 3:13: *"start counting here instead of 1 2"*, 3:16: *"polish jump animation"*): räkningen börjar på den platta stenen där lilla dinon vänder och går över alla sex stenarna, även de två i trappan (`RAKNA_FL`). Siffra, ord och gul kant på varje sten.
+- **Rösten:** *"En! … Sex!"* i en tagning (`rost-lang-12.txt`, `…-lang-12/`). *"En sten i taget, lilla dinon."* ligger nu före hoppen (3:04), så att "En" inte hörs mitt i räkningen.
+- **Hoppen** (`flerHopp`, alla tio i `FL.h`): jämn fart i luften, kroppen lutar uppåt i avstampet och nedåt mot landningen, benen släpar och sträcks fram, landningen fjädrar in i nästa sats, huvudet och svansen följer efter. Längden är oförändrad.
+- Bara 181,2–208 s är omrenderat och infogat. **Godkänd av Sanna 2026-12-22.**
 
 **Miniatyren:** Dinoland har en egen mall (`verktyg/miniatyr-dinoland.html`, skillen `miniatyrer`). Sanna valde B, ryggtaggarna (22/12): `thumbnail/miniatyr-dinoland.png`. Skisserna A–C ligger i `thumbnail/skiss/`, Flow-hjälten i `thumbnail/flow/`.
 
 **Avsnittets titel: "Dinon vill ha frukt"** (Sanna 22/12; "Stenar till frukten" är bara mappnamnet nu). Titlar i Dinoland säger vem som gör eller vill vad, kort och enkelt.
 
 **Miniatyren godkänd av Sanna 2026-12-22** (`thumbnail/miniatyr-dinoland.png`). YouTube-texten ligger i `youtube.md`. Inte uppladdad än.
+
+**Nytt ljud, godkänt** (Sanna 22/12: *"Sound first"*): `kritig/dinoland-stenar-till-frukten-nytt-ljud.mp4`, samma bild som den godkända filmen, bara ljudet är nytt (kortet från 3:41 är orört). Den godkända filmen ligger kvar.
+- **Fel rättade:** tuggandet hördes inte eller låg kvar i 10 s (`mums-1–4` har toppen 1,5–3 s in, nu `mums-5–8`, som börjar direkt), dunsen på tredje stenen kom 0,45 s för sent (`duns-3`), snyftningarna, bären som faller och två poppar i titeln var för tysta. Lilla dinons läten låg på *"En!"* och *"Vad …"* i räkningen.
+- **Nytt:** fotsteg när fötterna landar (`fotsteg()` räknar ur gångcykeln, uppmätt på sulorna), pannan mot stammen, olika prassel, stenar som blir djupare (`sten-mark-1–4`), tyngre hopp för den rosa, sten under fötterna, ett saftigt bett, kastet, och egna läten för den gula (`lilla-*`).
+- Exporten: `--bara-ljud`, sedan samma mixkedja som i `rendera-hel.sh`.
+
+**Bilden putsad, godkänd** (Sanna 22/12: *"Yes, fix the picture"*, *"Yes, approved"*): `kritig/dinoland-stenar-till-frukten.mp4` är nu den putsade filmen med det nya ljudet och kortet, 229,7 s. Den förra ligger som `kritig/dinoland-stenar-till-frukten-forra.mp4`. `…-utan-kort.mp4` har kvar den gamla bilden och det gamla ljudet.
+- **Huvuden som hoppade:** vid ca 15 byten vreds ett huvud 10–45° på en bildruta (värst 1:47, 2:11, 2:36 och 3:28). `mjukaByten()` tar skillnaden vid bytet och tonar bort den på 0,35–0,4 s; bara hals och huvud, så fötterna rörs inte. Lilla dinons tider (`LILLA_BYTEN`) är mätta i filmtid: ändras tidslinjen ska de mätas om med `huvudkoll.mjs`. I Rosies hopp släpper huvudet huken mjukt.
+- **Stenarna svävade:** skuggan låg framför stenens mitt men kortet står bakom den. Nu ligger den under kortets nederkant.
+- **Den tredje stenen** ritas 0,6 m lägre, under klasen i stället för över den.
+- **Kameran** följer Rosie jämnt genom hela hoppet. Utsnitten 1:58 och 2:07 är vidare, så att båda dinorna får plats.
+- **Saften** vid fångsten syns först när dropparna lämnat ansiktet. **Kritringen** i slutet sluts runt båda.
+- **Stillbilden på 1:34:** när sten 3 ritas lägre blev bilden för ritandet och bilden för fallet nästan lika, och kameran hackade mellan dem. Nu är det en stilla bild tills stenen landat, sedan ett rakt klipp.

@@ -1,0 +1,21 @@
+vad-later-sa-1  [curious] Vad låter så?
+trumma-svar  [excited] En trumma!
+trumma-saga  [playful] Trumman säger bom, bom, bom.
+piano-svar  [excited] Ett piano!
+piano-saga  [warm] Pianot säger pling plong.
+gitarr-svar  [excited] En gitarr!
+gitarr-saga  [warm] Gitarrens strängar klingar.
+trumpet-svar  [excited] En trumpet!
+trumpet-saga  [playful] Trumpeten säger tu-tu-tuu.
+flojt-svar  [excited] En flöjt!
+flojt-saga  [warm] Det är luften som låter.
+fiol-svar  [excited] En fiol!
+fiol-saga  [warm] Stråken stryker över strängarna.
+triangel-svar  [excited] En triangel!
+triangel-saga  [playful] Triangeln säger pling.
+maracas-svar  [excited] Maracas!
+maracas-saga  [playful] De skramlar när man skakar.
+dragspel-svar  [excited] Ett dragspel!
+dragspel-saga  [playful] Dragspelet drar ut och in.
+xylofon-svar  [excited] En xylofon!
+xylofon-saga  [playful] Tonerna klättrar högre och högre.

@@ -1,6 +1,6 @@
 # YouTube (polska) – Bajki o zwierzątkach, mixen
 
-**Förhandsvisning 22 dec 2026, inte godkänd av Sanna, inte uppladdad.** Kanal: **Mała Kredka** (`@MalaKredkaBajki`). **Kanalen måste vara telefonverifierad först** (över 15 min, som Zima-mixen som avbröts 17/12). Fil: `zwierzatka-mix-pl.mp4` (33:29). Miniatyr: `thumbnail/miniatyr-strimma-pl.png` (lila strimma, "Bajki o zwierzątkach", "33 min", pandan med bollen).
+**Godkänd av Sanna 22 dec 2026, inte uppladdad.** Kanal: **Mała Kredka** (`@MalaKredkaBajki`). **Kanalen måste vara telefonverifierad först** (över 15 min, som Zima-mixen som avbröts 17/12). Fil: `zwierzatka-mix-pl.mp4` (33:29). Miniatyr: `thumbnail/miniatyr-strimma-pl.png` (lila strimma, "Bajki o zwierzątkach", "33 min", pandan med bollen).
 
 Byggd med `satt-ihop.sh` (ordningen i `delar.sh`): de åtta vardagsberättelserna 024, 021, 027, 020, 028, 049, 058 och 026, godnattsagan sist. Inga nya röster. Ingen polsktalande har lyssnat.
 

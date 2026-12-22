@@ -4,7 +4,7 @@
 # Kör: produktion/youtube/mix/gissa-fordon-liggande/satt-ihop.sh
 cd "$(dirname "$0")"
 NAMN=gissa-fordon-liggande
-LIGG=1   # 16:9 med intro, Shortsen i mixläget, kritsvep vid varje skarv och outro, se ../gissa-bygg.sh
+LIGG=1   # 16:9 med intro, Shortsen i mixläget, ett enda musikspår, kritsvep bara mellan delar, och outro, se ../gissa-bygg.sh
 DELAR=(
   "bil|"
   "buss|"

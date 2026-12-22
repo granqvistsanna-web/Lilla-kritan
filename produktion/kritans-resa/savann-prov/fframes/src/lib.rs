@@ -406,7 +406,14 @@ pub struct Prov {
     mat: String,
     /// djuren i fönstret (giraffen, lejonet); false i vägen in (../../utsidan), där fönsterbilden börjar utan djur
     pub djur: bool,
+    /// landskapet i fönstret: SAVANNEN, eller stoppens eget (../../stopp/src/salen.rs: ISEN)
+    pub land: Land,
 }
+
+/// ett landskap: bakgrundsbilden, sakerna i mellanlagret (som TRAD) och det som far förbi närmast (None = grästuvor, annars en bild)
+#[derive(Clone, Copy)]
+pub struct Land { pub bakgrund: &'static str, pub saker: &'static [(&'static str, f64, f64, f64)], pub nara: Option<(&'static str, f64)> }
+pub const SAVANNEN: Land = Land { bakgrund: "savann.jpg", saker: &TRAD, nara: None };
 
 /// nallen sedd utifrån, i bussens fönster (../../utsidan): lugn sittpose, egen min. vrid: huvudet i grader (+ bort från kameran,
 /// som NALLE_TITT), hopp: m uppåt
@@ -430,7 +437,7 @@ impl Prov {
         let stopp = vag[(BROMS[1] * 120.) as usize];
         let lejon_x = FW / 2. + 150. + vag[((BROMS[1] + LEJON_D) * 120.) as usize] * PX_PER;
         let vila_pos = { let mut sc = farg.clone(); katt.sitt(&mut sc); (sc.world_position(katt.ben["Head"]), sc.world_position(katt.ben["Hips"])) };
-        Prov { mat: std::env::var("KATT_MAT").unwrap_or_else(|_| MAT.into()), farg, mask, katt, vila_pos, renderer: kritan::bild::renderer(), vag, giraff_x: FW / 2. + stopp * PX_PER, lejon_x, djur: true }
+        Prov { mat: std::env::var("KATT_MAT").unwrap_or_else(|_| MAT.into()), farg, mask, katt, vila_pos, renderer: kritan::bild::renderer(), vag, giraff_x: FW / 2. + stopp * PX_PER, lejon_x, djur: true, land: SAVANNEN }
     }
     fn s(&self, t: f64) -> f64 { let i = (t * 120.).clamp(0., (self.vag.len() - 2) as f64); let a = i.floor() as usize; self.vag[a] + (self.vag[a + 1] - self.vag[a]) * (i - a as f64) }
 
@@ -843,7 +850,7 @@ impl Prov {
         let _kullar = format!("translate({kx:.1} 0)");
         // bakgrunden: himmel, kullar och slätt i en Flow-bild, 1640 × 922 i fönstrets px
         let bx = (s * BG_FART).rem_euclid(2. * BG_B);
-        let bakgrund: Vec<Svgr<'a>> = match ctx.get_image("savann.jpg") {
+        let bakgrund: Vec<Svgr<'a>> = match ctx.get_image(self.land.bakgrund) {
             Some(im) => (0..3).map(|k| {
                 let x0 = k as f64 * BG_B - bx;
                 // den speglade plattan går 1,5 px in under nästa, så att de två mjuka kanterna inte lämnar en svag skarv
@@ -862,7 +869,7 @@ impl Prov {
             if (x - self.giraff_x).abs() < 330. || (x - self.lejon_x).abs() < 560. || fri.iter().any(|&(fx, fw)| (x - fx).abs() < fw) { continue; }
             let sx = x - s; if sx < -300. || sx > FW + 300. { continue; }
             // Flow-träd och saker (Nano Banana 2.1, 21/12) i tur och ordning, utan vit kant (Sanna 21/12)
-            let (fil, bw, hk, sl) = TRAD[i.rem_euclid(TRAD.len() as i64) as usize];
+            let (fil, bw, hk, sl) = self.land.saker[i.rem_euclid(self.land.saker.len() as i64) as usize];
             let hh = AKACIA_H * hk * (1. + sl * (2. * h(i + 3) - 1.));
             let y = MARK + 8. + 18. * h(i + 7);
             mitt.push(akacia(ctx, fil, bw, sx, y, hh));
@@ -872,6 +879,7 @@ impl Prov {
         let sn = s * 2.2; let j0 = (sn / 170.).floor() as i64;
         for j in j0 - 1..j0 + 12 {
             let x = j as f64 * 170. + 60. * h(j * 3) - sn;
+            if let Some((fil, bh)) = self.land.nara { if j % 4 == 0 { nara.push(akacia(ctx, fil, bh, x, FH + 34., 70. + 40. * h(j * 5))); } continue; }
             nara.push(tuva(x, FH + 6., 0.9 + 0.7 * h(j * 5), if h(j) > 0.5 { "#D9A03C" } else { "#E8B84E" }));
         }
         // giraffen

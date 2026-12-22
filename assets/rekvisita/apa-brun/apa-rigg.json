@@ -12,12 +12,14 @@
   "ben-bort",
   "body",
   "ben",
+  "ora-bort",
   "ora",
   "huvud",
   "arm"
  ],
  "kopplad": {
-  "ora": "huvud"
+  "ora": "huvud",
+  "ora-bort": "huvud"
  },
  "ansikte_pa": "huvud",
  "delar": {
@@ -59,15 +61,15 @@
   "ora": {
    "fil": "cut/apa-ora.png",
    "vridpunkt": [
-    548,
-    250
+    614,
+    262
    ]
   },
   "huvud": {
    "fil": "cut/apa-huvud.png",
    "vridpunkt": [
-    498,
-    358
+    500,
+    372
    ]
   },
   "arm": {
@@ -76,34 +78,52 @@
     575,
     425
    ]
+  },
+  "ora-bort": {
+   "fil": "cut/apa-ora-bort.png",
+   "vridpunkt": [
+    386,
+    262
+   ]
   }
  },
  "oga": [
   [
-   420,
-   210,
-   14
+   449,
+   231,
+   15
+  ],
+  [
+   550,
+   231,
+   15
   ]
  ],
  "oga_hojd": 1.2,
  "kinder": [
   [
-   446,
-   281,
-   24
+   414,
+   292,
+   22
+  ],
+  [
+   585,
+   292,
+   22
   ]
  ],
  "kind_farg": "#EE8C95",
  "dolda": [],
+ "bakom_gren": [],
  "mun": [
-  381,
-  312,
-  52
+  500,
+  326,
+  71
  ],
  "mun_stil": {
   "farg": "#4A3328",
   "tjock": 5,
   "djup": 10,
-  "lyft": 7
+  "lyft": 0
  }
 }

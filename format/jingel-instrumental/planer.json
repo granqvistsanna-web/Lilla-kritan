@@ -1,0 +1,190 @@
+{
+ "a": {
+  "positive_global_styles": [
+   "instrumental toddler TV show intro jingle",
+   "98 BPM",
+   "bright and cheerful",
+   "warm and friendly",
+   "simple hummable melody",
+   "C major",
+   "ukulele",
+   "glockenspiel lead melody",
+   "hand claps",
+   "soft upright bass"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "singing",
+   "humming",
+   "spoken word",
+   "heavy drums",
+   "synth pads",
+   "electronic",
+   "hectic",
+   "dark",
+   "distorted guitar",
+   "slow intro",
+   "ambient"
+  ],
+  "sections": [
+   {
+    "section_name": "Hook",
+    "duration_ms": 3670,
+    "lines": [],
+    "positive_local_styles": [
+     "the melody starts on the very first beat",
+     "one clear melody note per beat",
+     "glockenspiel plays a playful call and answer tune",
+     "ukulele strum and hand claps",
+     "climbs upward into the ending"
+    ],
+    "negative_local_styles": [
+     "quiet start",
+     "slow build",
+     "vocals"
+    ]
+   },
+   {
+    "section_name": "Ta-da ending",
+    "duration_ms": 3000,
+    "lines": [],
+    "positive_local_styles": [
+     "big happy ta-da hit with the whole band on the very first beat",
+     "glockenspiel flourish",
+     "one last ukulele chord that rings out"
+    ],
+    "negative_local_styles": [
+     "vocals",
+     "new melody",
+     "fade into new section"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "positive_global_styles": [
+   "instrumental toddler TV show intro jingle",
+   "98 BPM",
+   "bright and cheerful",
+   "warm and friendly",
+   "simple hummable melody",
+   "G major",
+   "whistled lead melody",
+   "ukulele",
+   "hand claps",
+   "shaker",
+   "bouncy upright bass"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "singing",
+   "humming",
+   "spoken word",
+   "heavy drums",
+   "synth pads",
+   "electronic",
+   "hectic",
+   "dark",
+   "distorted guitar",
+   "slow intro",
+   "ambient"
+  ],
+  "sections": [
+   {
+    "section_name": "Hook",
+    "duration_ms": 3670,
+    "lines": [],
+    "positive_local_styles": [
+     "the melody starts on the very first beat",
+     "one clear melody note per beat",
+     "a catchy whistled tune",
+     "bouncy ukulele, claps on beats two and four",
+     "climbs upward into the ending"
+    ],
+    "negative_local_styles": [
+     "quiet start",
+     "slow build",
+     "vocals"
+    ]
+   },
+   {
+    "section_name": "Ta-da ending",
+    "duration_ms": 3000,
+    "lines": [],
+    "positive_local_styles": [
+     "big happy ta-da hit with the whole band on the very first beat",
+     "short whistled flourish",
+     "one last bright ukulele chord that rings out"
+    ],
+    "negative_local_styles": [
+     "vocals",
+     "new melody",
+     "fade into new section"
+    ]
+   }
+  ]
+ },
+ "c": {
+  "positive_global_styles": [
+   "instrumental toddler TV show intro jingle",
+   "98 BPM",
+   "bright and cheerful",
+   "warm and friendly",
+   "simple hummable melody",
+   "F major",
+   "toy piano lead melody",
+   "marimba",
+   "pizzicato strings",
+   "ukulele",
+   "tambourine"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "singing",
+   "humming",
+   "spoken word",
+   "heavy drums",
+   "synth pads",
+   "electronic",
+   "hectic",
+   "dark",
+   "distorted guitar",
+   "slow intro",
+   "ambient"
+  ],
+  "sections": [
+   {
+    "section_name": "Hook",
+    "duration_ms": 3670,
+    "lines": [],
+    "positive_local_styles": [
+     "the melody starts on the very first beat",
+     "one clear melody note per beat",
+     "skipping toy piano tune",
+     "marimba and pizzicato bass bounce along",
+     "climbs upward into the ending"
+    ],
+    "negative_local_styles": [
+     "quiet start",
+     "slow build",
+     "vocals"
+    ]
+   },
+   {
+    "section_name": "Ta-da ending",
+    "duration_ms": 3000,
+    "lines": [],
+    "positive_local_styles": [
+     "big happy ta-da hit with the whole band on the very first beat",
+     "toy piano and marimba sparkle",
+     "one final warm chord that rings out"
+    ],
+    "negative_local_styles": [
+     "vocals",
+     "new melody",
+     "fade into new section"
+    ]
+   }
+  ]
+ }
+}

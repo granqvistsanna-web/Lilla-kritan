@@ -1,0 +1,52 @@
+{
+  "dorr": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-hemma/ljud/dorr.m4a",
+    "langd": 1.53,
+    "x": 0.716
+  },
+  "telefon": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-hemma/ljud/telefon.m4a",
+    "langd": 1.5,
+    "x": 1.0
+  },
+  "nycklar": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-hemma/ljud/nycklar.m4a",
+    "langd": 2.0,
+    "x": 0.923
+  },
+  "klocka": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-hemma/ljud/klocka.m4a",
+    "langd": 2.0,
+    "x": 0.759
+  },
+  "dammsugare": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-hemma/ljud/dammsugare.m4a",
+    "langd": 2.5,
+    "x": 0.861
+  },
+  "kran": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-hemma/ljud/kran.m4a",
+    "langd": 2.5,
+    "x": 0.977
+  },
+  "tandborste": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-hemma/ljud/tandborste.m4a",
+    "langd": 2.2,
+    "x": 0.944
+  },
+  "tvattmaskin": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-hemma/ljud/tvattmaskin.m4a",
+    "langd": 2.5,
+    "x": 0.977
+  },
+  "bok": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-hemma/ljud/bok.m4a",
+    "langd": 2.1,
+    "x": 0.841
+  },
+  "sang": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-hemma/ljud/sang.m4a",
+    "langd": 2.5,
+    "x": 1.0
+  }
+}

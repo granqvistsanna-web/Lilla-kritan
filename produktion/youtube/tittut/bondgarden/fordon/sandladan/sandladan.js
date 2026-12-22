@@ -38,7 +38,7 @@ for (const [farg, z, hojd, rutaB, a, b, dx, en] of RUM ? [] : EN_KULLE ? [[['#8E
   const rep = BRED / rutaB, BW = Math.min(16384, Math.round(W * rep)), bred = duk(BW, H), bx = bred.getContext('2d');   // speglad upprepning bakad i en bred bild (fframes har ingen MirroredRepeat)
   for (let X = 0; X < BW; X++) { const u = (X + 0.5) / BW * rep + dx, i = Math.floor(u), f = u - i, sx = Math.min(W - 1, Math.floor((i % 2 ? 1 - f : f) * W)); bx.drawImage(q, sx, 0, 1, H, X, 0, 1, H); }
   const t = tex(bred); const m = new THREE.Mesh(new THREE.PlaneGeometry(BRED, hojd), urklipp(t)); m.position.set(0, SIDA + hojd / 2 - 0.02, z); scen.add(m); }
-{ const c = krit(2048, 878, ['#74BDEB', '#88C8EF', '#64B2E6'], 0.5);   // blåare himmel (Sanna 2026-12-19 0:50: "try a more blue sky in bg"; 18/12 0:39 var den blekare, nästan vit)
+{ const c = krit(2048, 878, ['#45A6EE', '#5CB4F2', '#3398E6'], 0.5);   // mer mättad blå (Sanna 2026-12-22 0:22: "make the sky blue a bit more blue saturated"; 19/12 0:50 var den #74BDEB)
   if (SAND) { const x = c.getContext('2d'), g = x.createLinearGradient(0, 878 * (5.4 - 2.3) / 6, 0, 878 * (5.4 - 0.3) / 6); g.addColorStop(0, 'rgba(190,232,255,0)'); g.addColorStop(1, 'rgba(200,236,255,.45)'); x.fillStyle = g; x.fillRect(0, 0, 2048, 878); }   // lite ljusare ner mot kullarna, djup blå högst upp
   const h = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.MeshLambertMaterial({ map: tex(c), emissive: '#8CCBF2', emissiveIntensity: 0.08 })); h.position.set(0, 2.4, -2.35); scen.add(h); }
 const { kort, KSKUGGA } = kortmotor(scen, null, { kskugga: [SAND ? '104,62,22' : '38,58,30', 0.34, 0.2], mjuk: true });

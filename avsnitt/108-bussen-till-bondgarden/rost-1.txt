@@ -1,0 +1,4 @@
+01-bussen-till-bondgarden  [happy] Titta! Bussen har kommit till bondgården.
+02-hej-nallen  [cheerful] Och där är nallen! Hej, nallen!
+03-vem-bor-pa-bondgarden  [curious] Vem bor på bondgården?
+04-nu-aker-vi  [cheerful] Nu åker vi!

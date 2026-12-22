@@ -1,6 +1,6 @@
 # Recept: Dinoland
 
-Från Dinoland 1 *Dinon vill ha frukt* (`produktion/da2/stenar-till-frukten/`, godkänd av Sanna 2026-12-22, 3:29). Det här är receptet för **nästa avsnitt**: berättelsen, rösten, rörelsen, kameran, ljudet, arbetssättet och det som ska med till YouTube. Tekniken (modell, rigg, ansikte, kritlook, kommandon) står i [3d-dinor.md](3d-dinor.md), och varje beslut med datum och citat i [scenens README](../produktion/da2/stenar-till-frukten/README.md).
+Från Dinoland 1 *Dinon vill ha frukt* (`produktion/da2/stenar-till-frukten/`, godkänd av Sanna 2026-12-22 i 3:29; fler stenar tillagda samma dag, 3:49). Det här är receptet för **nästa avsnitt**: berättelsen, rösten, rörelsen, kameran, ljudet, arbetssättet och det som ska med till YouTube. Tekniken (modell, rigg, ansikte, kritlook, kommandon) står i [3d-dinor.md](3d-dinor.md), och varje beslut med datum och citat i [scenens README](../produktion/da2/stenar-till-frukten/README.md).
 
 "DA-2" och figurernas namn är interna. I bild, tal och text heter de **rosa dinon** och **lilla dinon**.
 
@@ -8,7 +8,7 @@ Från Dinoland 1 *Dinon vill ha frukt* (`produktion/da2/stenar-till-frukten/`, g
 
 | | |
 |---|---|
-| Längd | ca 3:20 + prenumerera-kortet (6,7 s) |
+| Längd | ca 3:20–3:45 + prenumerera-kortet (6,7 s) |
 | Figurer | rosa dinon, från mitten lilla dinon, en liten gäst (trollsländan). Högst tre |
 | Plats | en: den olivgröna ängen, mörkgröna kullar, rosa–persika himmel utan moln, ett träd |
 | Berättare | Malin. Dinorna svarar med läten, aldrig med ord |
@@ -30,9 +30,10 @@ Ett enkelt önskemål, ett hinder, tre steg upp, och sedan en kompis som vill sa
 | 1:43 | Når, äter, tackar kritan | belöningen, ungefär halvvägs |
 | 2:01 | Lilla dinon kommer, vill också smaka, rosa dinon delar | den andra halvan har ett eget önskemål |
 | 2:32 | Lilla dinon försöker själv, ramlar två gånger, gråter | den enda ledsna stunden, 10–15 s |
-| 3:00 | *"En sten i taget"*: nu går det | repliken säger **varför** det går den här gången |
-| 3:07 | Båda högst upp, rosa dinon kastar upp klasen och fångar den | ett skratt före hej då |
-| 3:15 | De vinkar med huvudet och svansen, cirkeln sluts, kortet | |
+| 3:00 | Kritan ritar fler stenar, olika höga, och lilla dinon hoppar fram och tillbaka på dem | hon övar, blir glad igen och får egen lek |
+| 3:21 | *"En sten i taget"*: nu går det | repliken säger **varför** det går den här gången |
+| 3:28 | Båda högst upp, rosa dinon kastar upp klasen och fångar den | ett skratt före hej då |
+| 3:36 | De vinkar med huvudet och svansen, cirkeln sluts, kortet | |
 
 - **En orsak till varje händelse.** Går något bättre sista gången ska man se eller höra vad som är annorlunda.
 - **Hoppa över det som inte för berättelsen vidare.** Vändningar, spring och omvägar klipps bort (*"scenes where rosie just run dont add much to the story"*). Men visa hur en figur tar sig till ett nytt ställe: *"how did the pink dino get up from 1 to rock 3?"*
@@ -70,6 +71,7 @@ Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. 
 ## Rörelsen
 
 - **Sats före varje hopp:** ner i huk, vicka till, skjuta ifrån, ca 0,7 s.
+- **Kroppen är aldrig stel i hoppet** (*"polish jump animation"*, `flerHopp`): jämn fart i luften, nosen upp i avstampet och ner mot landningen, benen släpar och sträcks fram, landningen fjädrar in i nästa sats, huvud och svans följer efter.
 - **Fall:** baklänges, landa på rumpan, damm och några grässtrån. Först häpen, sedan paus, sedan ledsen.
 - **Gråt byggs upp** i steg: häpen, tittar upp, tittar ner, blanka ögon, läppen darrar, en tår, sedan gråten. Hon lugnar sig medan Malin talar.
 - **Sittande:** framfötterna platt i marken.
@@ -85,6 +87,7 @@ Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. 
 ## Räkningen
 
 - Räkna bara det som finns i bild och har hänt i berättelsen, en gång ordentligt.
+- **Börja vid första saken, hoppa inte in halvvägs.** Hoppar dinon på sex stenar räknas alla sex, från den hon står på (*"start counting here instead of 1 2"*). Ingen replik med "en" mitt i räkningen.
 - **Saken som räknas lyser på ordet:** gul kritkant bakom, ljusare sak, den växer lite, och siffran kommer som klistermärke i hörnet. Tända saker förblir tända tills räkningen är klar (*"highlight stones more"*).
 
 ## Ljuset och färgen
@@ -106,6 +109,9 @@ Standard sedan 22/12 (Sanna, efter stillbilder och förhandsvisning: *"Gör till
 - Jingeln från 0:00, dinobädden lågt under, slutmusiken från vinket. Naturljudet lågt (0,2), annars hörs det som brus.
 - Hela mixen ca −14,7 LUFS, topp −1 dBFS: `volume=9dB,alimiter=limit=0.8:attack=5:release=80:level=false` på scenens ljud (används i `rendera-hel.sh`).
 - Långa ljudfiler (tuggandet är 7 s) kapas när scenen klipper.
+- **Mät var i filen toppen ligger.** Korta händelser (tugg, duns, bett) behöver ljud med toppen inom 0,1 s: `mums-5–8`, inte `mums-1–4`; `duns-1/2`, inte `duns-3`. Annars kommer ljudet för sent eller klipps bort innan det hörs.
+- **Varje figur har egen röst och tyngd:** rosa `dinon-*`, `dino-steg`, `dino-hopp`, `dino-landa`; gul `lilla-*`, `pip-dino`, `dino-steg-liten`, `hopp-mjuk`. Fotsteg med `fotsteg()` i scenen när någon går eller springer.
+- Varje effekt ska ligga minst några dB över musiken i samma stund, och dinolätena före eller efter Malins ord.
 
 ## Så arbetar vi
 
@@ -151,3 +157,9 @@ Checklista:
 - [ ] Båda ögonen i närbilder rakt framifrån
 - [ ] Det som räknas lyser på ordet
 - [ ] Prenumerera-kortet, namnet, miniatyren, ljudkrediterna
+
+## Bildfel att mäta efter (Dinoland 1, 2026-12-22)
+- **Huvudet mellan två poser:** kör `huvudkoll.mjs` (i Dinoland 1:s mapp). Mer än ca 10° på en bildruta utanför ett klipp syns som ett ryck. Tona bort skillnaden med `mjukaByten()`.
+- **Skuggan** under ett kort ligger vid kortets nederkant, inte vid sakens mitt i golvplanet.
+- **Det kritan ritar** får inte ligga över frukten eller en figur. **Kritringen** i slutet sluts runt alla som är med.
+- **Två nästan lika utsnitt** efter varandra ser ut som ett hack. Håll samma bild, eller klipp till ett tydligt annat utsnitt.

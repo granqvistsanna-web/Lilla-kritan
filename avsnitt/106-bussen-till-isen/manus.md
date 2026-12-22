@@ -9,10 +9,10 @@ Sanna valde isen 2026-12-22. Berättelsen och raderna är Claudes förslag.
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-22 (*"Godkänt"*), med den vita räven och isberget | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Rekvisita | djuren byggda 2026-12-22: sälen, vita räven, valen och isbjörnen godkända med riggtest. Effekterna (snöfall, imma, stråle, snöras) finns i `produktion/kritans-resa/stopp/src/is.rs`. Lager och fikapausens saker är kvar | [`bildlista.md`](bildlista.md) |
+| 2 · Rekvisita | djuren byggda 2026-12-22: sälen, vita räven, valen och isbjörnen godkända med riggtest. Effekterna (snöfall, imma, stråle, snöras) finns i `produktion/kritans-resa/stopp/src/is.rs`. Introt med isberget är renderat och väntar på Sanna. Bakgrunden är vald: A2 (Sanna 22/12). Övriga lager är gjorda och provade i `stopp-prov.jpg`, väntar på Sanna. Kvar: fikapausens konturer och nallens nya härmningar | [`bildlista.md`](bildlista.md) |
 | 3 · Röst | inspelad 2026-12-22 (Eleven v4, Malin, stability 0,5, fem tagningar), delad i 61 filer i `assets/ljud/roster/bussen-till-isen/`, toppen −3 dBFS. Whisper: alla rader stämmer. 11 och 12 delades om för hand (*"där"* låg i början av 12). ✅ godkänd av Sanna 2026-12-22 (*"Approve and commit"*) | `produktion/ljud-original/roster/bussen-till-isen/tagning-1.mp3` … `-5.mp3`, [`ljud/provlyssna-106-rost.m4a`](ljud/provlyssna-106-rost.m4a) (alla rader i ordning, 0,7 s emellan) |
 | 4 · Ljud | föreslaget under *Ljud* i tabellerna | – |
-| 5 · Stillbilder ur scenen | inte börjad | – |
+| 5 · Stillbilder ur scenen | stopp 1–3 (sälen, räven, valen) byggda som klipp, ✅ godkända av Sanna 2026-12-22 (*"Approve all three"*); sälens läte (`sal`, CC0) lades till efteråt, valens läte saknas än. Stopp 4 (isbjörnen) byggt som klipp samma dag, väntar på Sanna | `produktion/kritans-resa/stopp/src/`, `nalle-flow/film/stopp-is-1.mp4` … `-4.mp4`, `nalle-flow/isbjornen-stillbilder/` |
 | 6 · Förhandsvisning | inte börjad | – |
 
 ## Kort
@@ -64,13 +64,15 @@ Planeten, bussen landar, kritan ritar vägen, **isberget** poppar på ta-da:t. K
 | helbild: landskapet glider. **Ett runt huvud i profil med ett öga syns i ett hål i isen.** Bussen bromsar | – | `blubb` |
 | klipp: detalj på huvudet, ögat blinkar | 05 *Oj! Vem är det där?* | |
 | gisspaus 3 s: sälen kommer upp på isen, syns hel och ligger still | – | `plask` (litet) |
-| sälen poppar | 06 *En säl!* | `pop`, `glimt`, sälljud (nytt) |
+| sälen poppar | 06 *En säl!* | `pop`, `glimt`, `sal-1` |
 | **sälen glider på magen** en bit över isen och stannar | 0,6 s in: 07 *Sälen glider på magen.* | `is-glid` |
 | klipp: närbild på nallen, som gungar i sidled och fnissar | 08 *Nallen gungar med!* | `nalle-fniss` |
 | klipp: helbild. Sälen nickar | 09 *Hej då, sälen!* | `brum-gullig-8` |
 | tut, landskapet glider | 10 *Nu åker vi!* | `leksakstut` |
 
 ### Stopp 2, den vita räven (0:54–1:24), `rost-2`
+
+Byggt som klipp, `nalle-flow/film/stopp-is-2.mp4`, godkänt av Sanna 2026-12-22 (*"Approve all three"*).
 
 | Bild | Malin | Ljud |
 |---|---|---|
@@ -84,6 +86,8 @@ Planeten, bussen landar, kritan ritar vägen, **isberget** poppar på ta-da:t. K
 | tut, landskapet glider | 16 *Nu åker vi!* | `leksakstut` |
 
 ### Stopp 3, valen (1:24–1:55), `rost-4`
+
+**Valen ska vara enorm** (Sanna 2026-12-22: *"whale should be massive"*): den fyller nästan hela rutan till höger om nallen, mycket större än de andra djuren. Storleken är vald: B i [`val-prov.jpg`](val-prov.jpg), till höger, där stjärten går utanför rutan (Sanna 2026-12-22: *"Whale B"*). Stoppet är byggt som klipp, `nalle-flow/film/stopp-is-3.mp4`, godkänt av Sanna 2026-12-22 (*"Approve all three"*); nallen har mjuka ögonbryn, men bara när känslan är stark (Sanna 2026-12-22: *"soften eyebrows and only show on heightened emotions"*, `ogonbryn-prov.jpg`).
 
 | Bild | Malin | Ljud |
 |---|---|---|
@@ -105,7 +109,7 @@ Efter stopp 3 och med varm mjölk, som i 104 (Sanna 2026-12-22).
 |---|---|---|
 | bussen stannar, nallen vänder sig mot oss | 17a *Nu tar bussen en paus.* | bussen tystnar |
 | | 17b *Vill du fika och lära dig mer om isen, nallen?* | |
-| nallen blir glad och svarar | 17c *Ja, vad kul!* | `brum-gullig-2` |
+| nallen blir glad och svarar | 17c *Ja, vad kul!* | `nalle-ja-1` (−6,3 dB) |
 | **blå rullgardin** rullas ner, kritan ritar snöflingan | 17 *Kritan ritar …* | `prassel-tyg`, `krita-ritar` |
 | kritan väntar, gisspaus 3 s | 18 *Hm … vad blir det?* | |
 | snöflingan fylls i | 19 *En snöflinga!* | `pling`, `pop` |
@@ -121,6 +125,8 @@ Efter stopp 3 och med varm mjölk, som i 104 (Sanna 2026-12-22).
 | rullgardinen upp, bussen kör | 27 *Nu åker vi!* | `leksakstut` |
 
 ### Stopp 4, isbjörnen, det stora ögonblicket (3:07–3:42), `rost-4`
+
+Byggt som klipp 2026-12-22, `nalle-flow/film/stopp-is-4.mp4` (35,2 s), väntar på Sanna. Nosen och ögat syns genom en glugg i drivan. Vid rutan är isbjörnen 560 fönster-px hög och hela syns i rutan. Isbjörnens brum är `isbjorn-brum-1` (nallens brum 2, tre halvtoner lägre). `vinterljud-2` är inte med: inga vindar eller platsljud (Sanna i 104), och stopp 1–3 har inget heller.
 
 | Bild | Malin | Ljud |
 |---|---|---|
@@ -141,7 +147,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 | Bild | Malin | Ljud |
 |---|---|---|
 | bussen åker | 43 *Oj, vad mycket vi har sett!* | |
-| sälen på isen | 44 *Sälen.* | sälljudet, kort |
+| sälen på isen | 44 *Sälen.* | `sal-2` |
 | räven vid drivan | 45 *Räven.* | `rav-gullig`, kort |
 | valen i vattnet | 46 *Valen.* | valljudet, kort |
 | isbjörnen vid drivan | 47 *Isbjörnen.* | brummet, kort |
@@ -176,5 +182,5 @@ Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5, som i 104. 
 ## Öppet
 
 1. **Vitt på vitt:** räven får en svagt blågrå ton och isbjörnen en gräddvit, så att de syns mot snön och skiljer sig åt.
-2. **Isbjörnen vid rutan** får inte bli för stor. Prova storleken i en stillbild först.
+2. **Isbjörnen vid rutan** får inte bli för stor. Provad i stillbild 2026-12-22 (`nalle-flow/isbjornen-stillbilder/3.jpg`), väntar på Sanna.
 3. **Shorten:** stopp 4, isbjörnen (förslag).

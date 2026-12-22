@@ -225,6 +225,7 @@ Fyra djur vid stoppen och tre saker i fikapausen (inte djur). De tre sakerna är
 | Savannen | stoppen: giraff, lejon, zebra, elefant · fikapausen: solen, trädet med platt topp (akacian), vattenhålet |
 | Frankrike | lavendelfält, solros, häst, baguette i fönstret på ett bageri, det höga järntornet (bara formen) |
 | Isen (106, manus godkänt 22/12) | stoppen: säl, vit räv, val, isbjörn · fikapausen: snöflingan, isberget, isflaket. Havsisen i Arktis: inga pingviner, inget från tundran |
+| Bondgården (108, manus godkänt 22/12) | stoppen: ko, gris, höna med kyckling, lamm som får åka med · fikapausen: höstacken, moroten, ladan |
 
 Djuren görs som dockor i profil med receptet [`djurdocka-profil.md`](djurdocka-profil.md) (Sanna 21/12). Regler: inga djurnamn, bara vad de är. Djur från sidan som ABC-djuren (vanliga djur, inte tvåbenta figurer). Högst 3 figurer gäller **figurer** (resenären + de som vinkar); djuren i fönstret är klistermärken.
 

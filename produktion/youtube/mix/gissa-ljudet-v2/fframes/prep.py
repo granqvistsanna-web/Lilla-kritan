@@ -41,23 +41,57 @@ def vit_kant(mask, bilder, hojd):
         vit = vit or ljust
     return max(4, round(0.015 * hojd))   # en vit sak (ullen): kanten enligt vita-kanter-regeln
 
-def fyllning(mask, hojd, rader=11, lutning=np.radians(-38)):   # -38°: samma riktning som kritdragen i verktyg/kritsiluett.py (Sanna 2026-12-22)
-    """kritans väg fram och tillbaka över ytan i breda lugna drag, aldrig utanför formen; (väg, dragets bredd)"""
-    ys, xs = np.nonzero(mask); c, s = np.cos(lutning), np.sin(lutning)
-    u, v = xs * c + ys * s, -xs * s + ys * c
-    g = np.linspace(v.min(), v.max(), rader + 1); steg = g[1] - g[0]; p = []
-    for i in range(rader):
-        rad = u[(v >= g[i]) & (v <= g[i + 1])]
-        if not len(rad): continue
-        # in från kanten med en del av bredden: dragets runda ände når ut
-        a, b = rad.min(), rad.max(); inn = min(0.45 * steg, 0.3 * (b - a)); a, b = a + inn, b - inn
-        m = (g[i] + g[i + 1]) / 2; p += [(a, m), (b, m)][::1 if i % 2 == 0 else -1]
-    p = np.array(p); d = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]
-    t = np.arange(0, d[-1], 6.); q = np.c_[np.interp(t, d, p[:, 0]), np.interp(t, d, p[:, 1])]
-    n = max(3, int(0.35 * steg / 6)); k = np.hanning(2 * n + 3)[1:-1]; k /= k.sum()   # runda vändningar
-    q = np.c_[[np.convolve(np.pad(q[:, i], n, mode='edge'), k, 'valid') for i in range(2)]].T
-    x, y = q[:, 0] * c - q[:, 1] * s, q[:, 0] * s + q[:, 1] * c
-    return 'M' + ' L'.join(f'{a:.0f} {b:.0f}' for a, b in zip(x, y)), 1.5 * steg
+def fyllning(mask, hojd, lutning=np.radians(-38)):
+    """kritans fyllning bara inne i formen (Sanna 2026-12-22: "the crayon should draw in shape"): del för del i korta drag åt
+    samma håll som kritstrecken, runt hålen. Nytt M = kritan lyfts och flyttas. (väg, dragets bredd)"""
+    c, s = np.cos(lutning), np.sin(lutning); H, W = mask.shape
+    inne = lambda p: mask[np.clip(np.round(p[:, 1]).astype(int), 0, H - 1), np.clip(np.round(p[:, 0]).astype(int), 0, W - 1)] > 0
+    xy = lambda u, v: np.array([u * c - v * s, u * s + v * c])
+    linje = lambda a, b: a + (b - a) * np.linspace(0, 1, max(2, int(np.hypot(*(b - a)) / 4)))[:, None]
+    bredd = max(60., hojd / 11); celler = []
+    n, lab = cv2.connectedComponents(mask.astype(np.uint8))
+    for k in range(1, n):
+        ys, xs = np.nonzero(lab == k)
+        if len(ys) < 400: continue
+        u, v = xs * c + ys * s, -xs * s + ys * c; g = np.linspace(v.min(), v.max(), max(1, round(np.ptp(v) / bredd)) + 1); oppna = []
+        for v0 in (g[:-1] + g[1:]) / 2:
+            t = np.arange(u.min(), u.max(), 2.); q = np.array([xy(x, v0) for x in t]).reshape(-1, 2)
+            i = np.clip(np.round(q).astype(int), 0, [W - 1, H - 1]); m = np.r_[0, lab[i[:, 1], i[:, 0]] == k, 0]
+            d = np.diff(m.astype(int)); runs = [(t[a], t[b - 1]) for a, b in zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1)) if t[b - 1] - t[a] > 12]
+            nasta = []
+            for r in runs:
+                over = [e for e in oppna if min(e[0][1], r[1]) > max(e[0][0], r[0])]
+                ensam = len(over) == 1 and sum(min(over[0][0][1], x[1]) > max(over[0][0][0], x[0]) for x in runs) == 1
+                cell = over[0][1] if ensam else []
+                if not ensam: celler.append(cell)
+                inn = min(.45 * bredd, .3 * (r[1] - r[0])); cell.append((xy(r[0] + inn, v0), xy(r[1] - inn, v0))); nasta.append((r, cell))
+            oppna = nasta
+    # närmaste cell härnäst, från det håll som är närmast
+    def vag(cell, bak, hoger): return [p for i, r in enumerate(cell[::-1] if bak else cell) for p in (r[::-1] if (i + hoger) % 2 else r)]
+    def ordna(forst):
+        """(sammanlagd hoppsträcka, dragen) när cellen `forst` = (i, bakifrån, från höger) fylls först, sedan alltid den närmaste"""
+        kvar, slag, slut, hopp = list(celler), [], None, 0.
+        while kvar:
+            if slut is None: d, i, b, h = (0., *forst)
+            else: d, i, b, h = min((np.hypot(*(vag(e, b, h)[0] - slut)), i, b, h) for i, e in enumerate(kvar) for b in (0, 1) for h in (0, 1))
+            p = vag(kvar.pop(i), b, h); rad = [p[0]]; hopp += d
+            if slag and d < 2.5 * bredd and inne(linje(slut, p[0])).all(): rad = slag.pop() + rad   # nära nog att rita vidare
+            for q in p[1:]:
+                if inne(linje(rad[-1], q)).mean() > .97: rad.append(q)
+                else: slag.append(rad); rad = [q]
+            slag.append(rad); slut = p[-1]
+        return hopp, slag
+    _, slag = min((ordna((i, b, h)) for i in range(len(celler)) for b in (0, 1) for h in (0, 1)), key=lambda x: x[0])
+    ut = []
+    for rad in slag:
+        q = np.vstack([linje(a, b) for a, b in zip(rad, rad[1:])]) if len(rad) > 1 else np.array([rad[0], rad[0] + .1])
+        m = min(7, len(q) // 6)   # runda vändningar
+        if m > 1:
+            k = np.hanning(2 * m + 3)[1:-1]; k /= k.sum(); r = np.c_[[np.convolve(np.pad(q[:, i], m, mode='edge'), k, 'valid') for i in range(2)]].T
+            if inne(r).mean() >= inne(q).mean() - .01: q = r
+        ut.append(q)
+    print(f'   fyllning: {len(ut)} drag, {100 * np.mean(inne(np.vstack(ut))):.1f} % av vägen inne i formen, {sum(np.hypot(*np.diff(q, axis=0).T).sum() for q in ut):.0f} px')
+    return ''.join('M' + ' L'.join(f'{x:.0f} {y:.0f}' for x, y in q[::2]) + ' ' for q in ut).strip(), 1.6 * bredd
 
 def gor(namn, s):
     bilder = [gammal.las(d['fil'], d.get('dx', 0)) for d in s['delar']]

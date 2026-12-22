@@ -2,6 +2,8 @@
 
 Förslag från Claude 2026-12-22, Sanna valde att börja med djungeln 22/12 (*"Start with djungeln"*); resten är inte godkänt än. Formen, stopprytmen, fikapausen och nivåerna står i [`kritans-resa.md`](kritans-resa.md). Här står bara det som byts per resa. Avsnittsnumren sätts när mappen skapas. Djungeln är [107](../avsnitt/107-bussen-till-djungeln/manus.md), och manuset där gäller före tabellen här.
 
+**Bondgården görs före alla fyra** (Sanna 2026-12-22, efter valet av djungeln: *"Farm first"*): [108](../avsnitt/108-bussen-till-bondgarden/manus.md). Kon, grisen, hönan, lammet och kycklingen finns redan. Djungeln (107) kommer efter den.
+
 ## Ordningen
 
 | # | Resa | Stora ögonblicket | Djurdockor att göra | Varför här |

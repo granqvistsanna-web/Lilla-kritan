@@ -1,0 +1,16 @@
+17-bussen-tar-en-paus  [warm] Nu tar bussen en paus.
+18-vill-du-fika  [curious] Vill du fika och lära dig mer om bondgården, nallen?
+19-ja-vad-kul  [happy] Ja, vad kul!
+20-kritan-ritar  [warm] Kritan ritar …
+21-vad-blir-det  [curious] Hm … vad blir det?
+22-en-hostack  [happy] En höstack!
+23-hoet-ar-mjukt  [warm] Höet är mjukt.
+24-vad-blir-det-nu  [curious] Vad blir det nu?
+25-en-morot  [happy] En morot!
+26-moroten-vaxer  [warm] Moroten växer i jorden.
+27-och-vad-blir-det-nu  [curious] Och vad blir det nu?
+28-en-lada  [happy] En lada!
+29-har-sover-djuren  [gently] Här sover djuren.
+30-varm-mjolk  [warm] Och nallen dricker varm mjölk!
+31-tack-kritan  [happy] Tack, kritan!
+32-nu-aker-vi-5  [cheerful] Nu åker vi!

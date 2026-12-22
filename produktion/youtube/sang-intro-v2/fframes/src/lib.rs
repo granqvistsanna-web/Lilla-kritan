@@ -1,33 +1,37 @@
 //! Sångintro v2 i fframes: samma bild och rörelse som den godkända HTML-scenen (../index.html, Sanna 2026-12-22), rad för rad.
 //! Kritan skriver "LILLA KRITAN", varje bokstav blir ett gräddvitt klistermärke, titeln poppar på "Kom och se!", kritsvepet stänger.
-//! In: FARG (FARGER nedan, standard turkos), TITEL (standard färgens egen) och SPRAK=en (TINY CRAYON TV, 7,75 s). Se README.md.
+//! In: FARG (FARGER nedan, standard turkos), TITEL (standard färgens egen), SPRAK=en|de|pl (TINY CRAYON TV, KLEINE KREIDE, MAŁA KREDKA) och JINGEL=a|b|c (nya jinglar, förhandsvisning). Se README.md.
 //! Alla SVG-filter räknar i sRGB: fframes gör annars om förskjutningens brus till sRGB (Chrome gör det inte), och kanterna flyttas.
 use fframes::{AudioMap, AudioTimestamp::{Eof, Second}, AudioTrack, Duration, FFramesContext, FadeCurve, Frame, Svgr, Video, svgr};
 use kritan::kritan_ritar::{self as kr, Bana, Drag, Tider};
 use std::f64::consts::PI;
 
+mod kort;
+pub use kort::Kort;
+
 fframes::include_media_dir!(pub struct Bilder, "media", stereo);
 static FREDOKA: &[u8] = include_bytes!("../media/fredoka-600.ttf");
+static FREDOKA_PL: &[u8] = include_bytes!("../media/fredoka-pl-600.ttf");   // samma font med ą, ł, ż …
 
 pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
 type P = [f64; 2];
 
 /// avsnittets färg och färgsångens titel (som FARGER i ../index.html). Vita avsnittet har också bokstävernas kant och titelns färg, annars syns de inte
-struct Farg { namn: &'static str, f: &'static str, sv: &'static str, en: &'static str, vit: Option<[&'static str; 2]> }
-const fn farg(namn: &'static str, f: &'static str, sv: &'static str, en: &'static str) -> Farg { Farg { namn, f, sv, en, vit: None } }
+struct Farg { namn: &'static str, f: &'static str, sv: &'static str, en: &'static str, de: &'static str, pl: &'static str, vit: Option<[&'static str; 2]> }
+const fn farg(namn: &'static str, f: &'static str, sv: &'static str, en: &'static str, de: &'static str, pl: &'static str) -> Farg { Farg { namn, f, sv, en, de, pl, vit: None } }
 const FARGER: [Farg; 11] = [
-    farg("turkos", "#22b3a6", "Borsta, borsta", "Brush, Brush"),
-    farg("rosa", "#ec5fa0", "Rosa sången", "The Pink Song"),
-    farg("orange", "#f2862e", "Orangea sången", "The Orange Song"),
-    farg("brun", "#9a5a32", "Bruna sången", "The Brown Song"),
-    farg("lila", "#8e4fc9", "Lila sången", "The Purple Song"),
-    farg("svart", "#2b2b33", "Svarta sången", "The Black Song"),
-    farg("gul", "#f6b81f", "Gula sången", "The Yellow Song"),
-    farg("bla", "#2f6fe0", "Blå sången", "The Blue Song"),
-    farg("rod", "#e2402f", "Röda sången", "The Red Song"),
-    farg("gron", "#3f9b3c", "Gröna sången", "The Green Song"),
-    Farg { namn: "vit", f: "#ffffff", sv: "Vita sången", en: "The White Song", vit: Some(["#3f8f7c", "#2f6f60"]) },
+    farg("turkos", "#22b3a6", "Borsta, borsta", "Brush, Brush", "Schrubb, schrubb", "Szoru, szoru"),
+    farg("rosa", "#ec5fa0", "Rosa sången", "The Pink Song", "Das rosa Lied", "Różowa piosenka"),
+    farg("orange", "#f2862e", "Orangea sången", "The Orange Song", "Das orange Lied", "Pomarańczowa piosenka"),
+    farg("brun", "#9a5a32", "Bruna sången", "The Brown Song", "Das braune Lied", "Brązowa piosenka"),
+    farg("lila", "#8e4fc9", "Lila sången", "The Purple Song", "Das lila Lied", "Fioletowa piosenka"),
+    farg("svart", "#2b2b33", "Svarta sången", "The Black Song", "Das schwarze Lied", "Czarna piosenka"),
+    farg("gul", "#f6b81f", "Gula sången", "The Yellow Song", "Das gelbe Lied", "Żółta piosenka"),
+    farg("bla", "#2f6fe0", "Blå sången", "The Blue Song", "Das blaue Lied", "Niebieska piosenka"),
+    farg("rod", "#e2402f", "Röda sången", "The Red Song", "Das rote Lied", "Czerwona piosenka"),
+    farg("gron", "#3f9b3c", "Gröna sången", "The Green Song", "Das grüne Lied", "Zielona piosenka"),
+    Farg { namn: "vit", f: "#ffffff", sv: "Vita sången", en: "The White Song", de: "Das weiße Lied", pl: "Biała piosenka", vit: Some(["#3f8f7c", "#2f6f60"]) },
 ];
 
 /// tiderna, på jingelns klocka: ca 98 bpm, åttondel 0,305 s; sången börjar 1,39
@@ -44,6 +48,25 @@ const SV: Tid = Tid { langd: 8.7, skriv: [0.55, 4.0], flack: [4.47, 4.95], slag:
 /// engelska jingeln: "TV!" 6,2 s. Blommorna kommer före titeln, och kritan stannar på väntplatsen tills svepet går över den
 const EN: Tid = Tid { langd: 7.75, skriv: [0.55, 5.25], flack: [5.72, 6.2], slag: &[1.39, 2.0, 2.61, 3.22, 3.83, 4.44, 5.05, 5.66], blommor: [4.44, 5.05, 5.66], krita_ut: [8.75, 9.75] };
 const STEG: f64 = 0.305;
+
+/// ett språk: namnet kritan skriver, tiderna, jingeln (och hur länge den tonas ut) och titelns typsnitt.
+/// fia_framfor: kritan byter rad tvärs över det långa namnet, så Fia ligger framför den och håller sig två bokstäver bakom
+struct Sprak { ord: &'static str, tid: &'static Tid, jingel: &'static str, tona_ut: f32, font: &'static str, fia_framfor: bool }
+/// De nya jinglarna har tystnad före, så att de går på svenska introts tider (första ordet eller slaget 1,39 s, "Come and see!" eller ta-da ca 5,05 s)
+fn sprak(sprak: &str, jingel: Option<&str>) -> Result<Sprak, String> {
+    let ny = |ord, jingel, font| Sprak { ord, tid: &SV, jingel, tona_ut: 0.35, font, fia_framfor: true };
+    let instr = match jingel { Some("a") => "jingel-instr-a.m4a", Some("b") => "jingel-instr-b.m4a", _ => "jingel-instr-c.m4a" };
+    Ok(match (sprak, jingel) {
+        ("sv", None) => Sprak { ord: "LILLA KRITAN", tid: &SV, jingel: "jingel.m4a", tona_ut: 0.35, font: "Fredoka", fia_framfor: false },
+        ("en", None) => Sprak { ord: "TINY CRAYON TV", tid: &EN, jingel: "jingel-en.m4a", tona_ut: 0.5, font: "Fredoka", fia_framfor: true },
+        ("en", Some("a")) => ny("TINY CRAYON TV", "jingel-en-v2-a.m4a", "Fredoka"),
+        ("en", Some("b")) => ny("TINY CRAYON TV", "jingel-en-v2-b.m4a", "Fredoka"),
+        ("en", Some("c")) => ny("TINY CRAYON TV", "jingel-en-v2-c.m4a", "Fredoka"),
+        ("de", None | Some("a" | "b" | "c")) => ny("KLEINE KREIDE", instr, "Fredoka"),
+        ("pl", None | Some("a" | "b" | "c")) => ny("MAŁA KREDKA", instr, "Fredoka PL"),
+        (s, j) => return Err(format!("SPRAK={s} JINGEL={} finns inte. Språk: sv, en, de, pl. Jingel: a, b eller c (inte svenska)", j.unwrap_or(""))),
+    })
+}
 const T_IN: P = [0.12, 0.55];   // kritan kommer in uppifrån höger
 impl Tid {
     fn kom(&self) -> f64 { self.flack[1] }
@@ -71,6 +94,10 @@ fn blanda(a: &str, b: &str, k: f64) -> String { let (a, b) = (hex(a), hex(b)); l
 // ---------- bokstäverna: varje bokstav är ett kritdrag (versalhöjd 170); b = bredd, fx = där Fia sitter ----------
 fn vers(ch: char) -> (&'static str, f64, f64) {
     match ch {
+        'Ł' => ("M24 -168 Q20 -80 24 -4 Q58 -9 94 -2 M2 -66 Q28 -84 58 -106", 96., 24.),
+        'E' => ("M14 -170 Q10 -84 14 -4 Q48 -9 84 -2 M16 -166 Q50 -172 84 -167 M16 -86 Q44 -92 72 -87", 86., 48.),
+        'D' => ("M14 0 Q12 -86 14 -170 Q98 -172 98 -86 Q98 0 14 -2", 102., 46.),
+        'M' => ("M10 0 Q12 -86 20 -170 Q40 -112 64 -58 Q88 -112 108 -170 Q115 -86 118 0", 128., 20.),
         'L' => ("M14 -168 Q10 -80 14 -4 Q48 -9 84 -2", 86., 14.),
         'I' => ("M18 -170 Q22 -84 18 0", 36., 18.),
         'A' => ("M2 0 Q26 -88 48 -172 Q72 -86 96 0 M24 -60 Q50 -66 76 -58", 98., 48.),
@@ -113,7 +140,7 @@ fn kurva(p: &[P], u: f64) -> P {
 }
 
 pub struct Intro {
-    tid: &'static Tid, en: bool,
+    tid: &'static Tid, sprak: Sprak,
     farg: &'static str, kant: &'static str, mork: String, ljus: String, svepstreck: String,
     /// bokstävernas yta, och titelns text (vita avsnittet: blågrön, utan skugga)
     yta: &'static str, text: &'static str, textskugga: bool,
@@ -125,16 +152,44 @@ pub struct Intro {
     drag: Vec<Drag>, banor: Vec<Bana>, ruta: [f64; 4], vikt: Vec<f64>,
     ka: f64, kb: f64,
     fia_mal: Vec<usize>,
-    kulle_bak: String, kant_bak: String, kulle_fram: String, kant_fram: String,
-    stran: Vec<(String, &'static str)>,
+    varld: Varld,
+}
+
+/// introts värld: himmel, sol, moln i tre djup, två rader kullar, blommor och suddigt gräs i förgrunden. Också prenumerera-kortets (kort.rs)
+struct Varld { kulle_bak: String, kant_bak: String, kulle_fram: String, kant_fram: String, stran: Vec<(String, &'static str)> }
+
+/// kritan i en färg: rött → färgen, det gräddvita omslaget lämnas orört
+fn kritmatris(farg: &str) -> String {
+    let (bas, c) = ([0.878, 0.294, 0.208], hex(farg).map(|v| v / 255.));
+    (0..3).map(|i| { let d = (c[i] - bas[i]) / (bas[0] - bas[1]); let e = |j: usize| (i == j) as u8 as f64;
+        format!("{:.3} {:.3} {} 0 0", e(0) + d, e(1) - d, e(2)) }).collect::<Vec<_>>().join("  ") + "  0 0 0 1 0"
+}
+
+/// Fia i (x, y), skala s; flax = vingarnas bredd, tx/ty = dit pupillerna tittar
+#[allow(clippy::too_many_arguments)]
+fn fia_bild<'a>(ctx: &FFramesContext<'a, '_>, [x, y]: P, s: f64, tilt: f64, flax: f64, glad: bool, blink: bool, [tx, ty]: P) -> Svgr<'a> {
+    let del_ = |namn: &str, tr: String| ctx.get_image(namn).map(|im| svgr!(<g transform={tr}><image href={im.href()} width="1024" height="1024" /></g>));
+    let vinge = |namn: &str, px: f64, py: f64| del_(namn, format!("translate({px} {py}) scale({:.3} {:.3}) translate({} {})", flax, 1. - 0.05 * (1. - flax), -px, -py));
+    let oga = |ox: f64, oy: f64| if glad {
+        svgr!(<path transform={format!("translate({ox} {oy})")} d="M-17 6 Q0 -16 17 6" fill="none" stroke="#2a1d1a" stroke-width="7" stroke-linecap="round" />)
+    } else {
+        svgr!(<g transform={format!("translate({ox} {oy}) translate({} {}) scale(1 {})", f2(tx), f2(ty), if blink { 0.08 } else { 1. })}><ellipse cx="0" cy="0" rx="16" ry="22" fill="#2a1d1a" /><circle cx="-5" cy="-9" r="5.5" fill="#fff" /></g>)
+    };
+    svgr!(<g filter="url(#sk-sak)"><g transform={format!("translate({} {}) rotate({}) scale({s}) translate(-512 -500)", f1(x), f1(y), f2(tilt))}>
+        {vinge("fia-wing-l.png", 440., 557.)}{vinge("fia-wing-r.png", 584., 551.)}{del_("fia-body-ljus.png", "translate(0 0)".into())}
+        <g><ellipse cx="436" cy="453" rx="24" ry="15" fill="#ec8f96" /><ellipse cx="587" cy="452" rx="24" ry="15" fill="#ec8f96" /></g>
+        {oga(457., 411.)}{oga(566., 410.)}
+        <path d="M496 446 Q514 464 532 446" fill="none" stroke="#2a1d1a" stroke-width="6" stroke-linecap="round" />
+    </g></g>)
 }
 
 impl Intro {
-    pub fn new(farg: &str, titel: Option<&str>, en: bool) -> Result<Self, String> {
+    pub fn new(farg: &str, titel: Option<&str>, sprakkod: &str, jingel: Option<&str>) -> Result<Self, String> {
         let Some(ep) = FARGER.iter().find(|f| f.namn == farg) else {
             return Err(format!("FARG={farg} finns inte. Välj en av: {}", FARGER.each_ref().map(|f| f.namn).join(", ")));
         };
-        let (tid, ord, std) = if en { (&EN, "TINY CRAYON TV", ep.en) } else { (&SV, "LILLA KRITAN", ep.sv) };
+        let sprak = sprak(sprakkod, jingel)?;
+        let (tid, ord, std) = (sprak.tid, sprak.ord, match sprakkod { "en" => ep.en, "de" => ep.de, "pl" => ep.pl, _ => ep.sv });
         let (farg, titel, slag) = (ep.f, titel.unwrap_or(std), tid.slag);
         let [kantf, text] = ep.vit.unwrap_or([farg, "#fff7e6"]);
 
@@ -170,7 +225,7 @@ impl Intro {
         }
 
         // titeln: fläcken kritan klottrar, och ett tecken i taget, 0,035 s isär, orden 0,2 s isär
-        let typsnitt = rustybuzz::Face::from_slice(FREDOKA, 0).ok_or("fredoka-600.ttf går inte att läsa")?;
+        let typsnitt = rustybuzz::Face::from_slice(if sprak.font == "Fredoka" { FREDOKA } else { FREDOKA_PL }, 0).ok_or("Fredoka går inte att läsa")?;
         let bredd_av = |text: &str| { let mut b = rustybuzz::UnicodeBuffer::new(); b.push_str(text);
             rustybuzz::shape(&typsnitt, &[], b).glyph_positions().iter().map(|g| g.x_advance as f64).sum::<f64>() * PX / typsnitt.units_per_em() as f64 };
         let tw = bredd_av(titel);
@@ -210,34 +265,20 @@ impl Intro {
             let p = slag[0] + ((klar - slag[0]) / (STEG / 2.) - 1e-6).ceil() * STEG / 2.;
             bokst[i].pop = if i > 0 && p <= bokst[i - 1].pop { bokst[i - 1].pop + STEG / 2. } else { p };
         }
-        // Fia landar på den senast färdiga bokstaven vid varje slag (sista slaget: sista bokstaven); engelska: minst två bokstäver bakom kritan
+        // Fia landar på den senast färdiga bokstaven vid varje slag (sista slaget: sista bokstaven); fia_framfor: minst två bokstäver bakom kritan
         let sist = bokst.len() - 1;
-        let mut fia_mal: Vec<usize> = slag.iter().map(|tb| bokst.iter().rposition(|b| b.pop <= tb - 0.1).unwrap_or(0).min(if en { sist - 2 } else { sist })).collect();
+        let mut fia_mal: Vec<usize> = slag.iter().map(|tb| bokst.iter().rposition(|b| b.pop <= tb - 0.1).unwrap_or(0).min(if sprak.fia_framfor { sist - 2 } else { sist })).collect();
         fia_mal[slag.len() - 1] = sist;
         let (matt, ruta) = kr::mat(&drag);
         let banor = matt.iter().map(|m| Bana::ny(&m.d)).collect();
 
-        // kritan i avsnittets färg: rött → färgen, det gräddvita omslaget lämnas orört
-        let (bas, c) = ([0.878, 0.294, 0.208], hex(farg).map(|v| v / 255.));
-        let kritmatris = (0..3).map(|i| { let d = (c[i] - bas[i]) / (bas[0] - bas[1]); let e = |j: usize| (i == j) as u8 as f64;
-            format!("{:.3} {:.3} {} 0 0", e(0) + d, e(1) - d, e(2)) }).collect::<Vec<_>>().join("  ") + "  0 0 0 1 0";
+        let kritmatris = kritmatris(farg);
 
-        // förgrunden: mörka grässtrån nära kameran
-        let mut stran = vec![];
-        for (gx, h0) in [(40., 330.), (1880., 300.)] {
-            for (i, v) in [-0.95f64, -0.55, -0.2, 0.15, 0.5, 0.9].into_iter().enumerate() {
-                let (x, y, h, vv) = (gx + v * 120., 1130., h0 * (1. - 0.3 * v.abs()) * if i % 2 == 1 { 0.8 } else { 1. }, v * 0.8);
-                let (b, tx, ty, mx, my) = (h * 0.13, x + vv.sin() * h, y - vv.cos() * h, x + (vv * 0.35).sin() * h * 0.55, y - h * 0.55);
-                stran.push((format!("M{} {y} Q{} {my} {tx} {ty} Q{} {my} {} {y}Z", x - b, mx - b * 1.1, mx + b * 1.1, x + b), if i % 2 == 1 { "#2a8a44" } else { "#36994f" }));
-            }
-        }
-        let kulle = |f: fn(f64) -> f64| format!("M-80 1160 L{} L2000 1160Z", kant(f));
-        Ok(Intro { tid, en, farg, kant: kantf, mork: blanda(kantf, "#0a2238", 0.42), ljus: blanda(kantf, "#ffffff", 0.35),
+        Ok(Intro { tid, sprak, farg, kant: kantf, mork: blanda(kantf, "#0a2238", 0.42), ljus: blanda(kantf, "#ffffff", 0.35),
             svepstreck: if ep.vit.is_some() { blanda(farg, kantf, 0.3) } else { blanda(farg, "#000000", 0.24) },
             yta: if ep.vit.is_some() { "#ffffff" } else { "#fff7e6" }, text, textskugga: ep.vit.is_none(), kritmatris,
             s, linje: bred, bokst, tecken, flack_d, flack_w: w, vanta: [960. + w / 2. + 104., TY + 84.], drag: matt, banor, ruta, vikt, ka, kb, fia_mal,
-            kulle_bak: kulle(bak), kant_bak: format!("M{}", kant(|x| bak(x) + 62. + 10. * (x / 210.).sin())),
-            kulle_fram: kulle(fram), kant_fram: format!("M{}", kant(|x| fram(x) + 8.)), stran })
+            varld: Varld::ny() })
     }
 
     /// hur långt kritan har kommit (0–1 av hela vägen)
@@ -339,8 +380,8 @@ impl Intro {
             let k = (t - o.t0) / 0.38; let e = ut_ease(k);
             let tr = format!("translate({} {}) translate(0 {}) rotate({}) scale({}) translate(0 30)", f1(o.x), PX * 0.34, f2(26. * (1. - e) - 30.), f2(-6. * (1. - e)), f4(back(k, 1.7).max(0.01)));
             svgr!(<g transform={tr}>
-                {Svgr::from(self.textskugga.then(|| svgr!(<text x="0" y="6" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size={PX} fill={self.mork.as_str()} opacity="0.75">{o.ch.to_string()}</text>)))}
-                <text x="0" y="0" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size={PX} fill={self.text}>{o.ch.to_string()}</text>
+                {Svgr::from(self.textskugga.then(|| svgr!(<text x="0" y="6" text-anchor="middle" font-family={self.sprak.font} font-weight="600" font-size={PX} fill={self.mork.as_str()} opacity="0.75">{o.ch.to_string()}</text>)))}
+                <text x="0" y="0" text-anchor="middle" font-family={self.sprak.font} font-weight="600" font-size={PX} fill={self.text}>{o.ch.to_string()}</text>
             </g>)
         }).collect();
         if v.is_empty() { return Svgr::empty(); }
@@ -397,19 +438,7 @@ impl Intro {
         };
         let mal = if t < self.tid.kom() { spets } else { [960., TY] };   // hon tittar på kritans spets, sedan på titeln
         let (tx, ty) = (((mal[0] - x) / 260.).clamp(-1., 1.) * 6., ((mal[1] - y) / 260.).clamp(-1., 1.) * 5.);
-        let del_ = |namn: &str, tr: String| ctx.get_image(namn).map(|im| svgr!(<g transform={tr}><image href={im.href()} width="1024" height="1024" /></g>));
-        let vinge = |namn: &str, px: f64, py: f64| del_(namn, format!("translate({px} {py}) scale({:.3} {:.3}) translate({} {})", flax, 1. - 0.05 * (1. - flax), -px, -py));
-        let oga = |ox: f64, oy: f64| if glad {
-            svgr!(<path transform={format!("translate({ox} {oy})")} d="M-17 6 Q0 -16 17 6" fill="none" stroke="#2a1d1a" stroke-width="7" stroke-linecap="round" />)
-        } else {
-            svgr!(<g transform={format!("translate({ox} {oy}) translate({} {}) scale(1 {})", f2(tx), f2(ty), if blink { 0.08 } else { 1. })}><ellipse cx="0" cy="0" rx="16" ry="22" fill="#2a1d1a" /><circle cx="-5" cy="-9" r="5.5" fill="#fff" /></g>)
-        };
-        svgr!(<g filter="url(#sk-sak)"><g transform={format!("translate({} {}) rotate({}) scale(0.34) translate(-512 -500)", f1(x), f1(y), f2(tilt))}>
-            {vinge("fia-wing-l.png", 440., 557.)}{vinge("fia-wing-r.png", 584., 551.)}{del_("fia-body-ljus.png", "translate(0 0)".into())}
-            <g><ellipse cx="436" cy="453" rx="24" ry="15" fill="#ec8f96" /><ellipse cx="587" cy="452" rx="24" ry="15" fill="#ec8f96" /></g>
-            {oga(457., 411.)}{oga(566., 410.)}
-            <path d="M496 446 Q514 464 532 446" fill="none" stroke="#2a1d1a" stroke-width="6" stroke-linecap="round" />
-        </g></g>)
+        fia_bild(ctx, [x, y], 0.34, tilt, flax, glad, blink, [tx, ty])
     }
 
     /// kritsvepet in mot kritan ritar, i avsnittets färg
@@ -467,7 +496,7 @@ impl Video for Intro {
         let Tid { langd, skriv, flack, .. } = *self.tid;
         let krita = skriv[0] + 4.;   // krita-ritar-1 är 4,0 s och går runt en gång till, till fläcken är klar
         let mut v = vec![
-            if self.en { ljud("jingel-en.m4a", 0., langd, 1., 0., 0.5) } else { ljud("jingel.m4a", 0., langd, 1., 0., 0.35) },
+            ljud(self.sprak.jingel, 0., langd, 1., 0., self.sprak.tona_ut),
             ljud("swoosh-1.m4a", T_IN[0], T_IN[0] + 0.5, 0.4 * 0.5, 0.02, 0.2),
             ljud("krita-ritar-1.m4a", skriv[0], krita, 0.4 * 0.8, 0.02, 0.),
             ljud("krita-ritar-1.m4a", krita, flack[1], 0.4 * 0.8, 0., 0.4),
@@ -479,22 +508,6 @@ impl Video for Intro {
 
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (t, langd) = (frame.index as f64 / 30., self.tid.langd);
-        // kameran åker lugnt in (3 % på mitten); lagren bakom rör sig mindre och de framför mer
-        let kam = |z: f64| format!("translate(960 500) scale({:.5}) translate(-960 -500)", 1. + z * t / langd);
-        let bild = |namn: &str| ctx.get_image(namn);
-        let moln = |namn: &str, w: f64, h: f64, x: f64, y: f64, sk: f64, fart: f64, op: f64| bild(namn).map(|im| svgr!(
-            <g transform={format!("translate({} 0)", f2(fart * t))}><image href={im.href()} x={x} y={y} width={w * sk} height={h * sk} opacity={op} filter="url(#sk-moln)" /></g>));
-        let sol = bild("sol-gul-fyll.png").map(|im| svgr!(<image href={im.href()} x="-140" y="-150" width="440" height="441" filter="url(#sk-moln)" />));
-        // blommor som tittar upp bakom den främre kullen, en i taget på slutet
-        let blommor: Vec<Svgr<'a>> = [("blomma-gul-1.png", 340., 0.15, -5), ("blomma-gul-3.png", 462., 0.12, 4), ("blomma-gul-2.png", 248., 0.1, -9)].into_iter().enumerate().filter_map(|(i, (namn, x, sk, rot))| {
-            let s = pop((t - self.tid.blommor[i]) / 0.45);
-            if s <= 0. { return None; }
-            let (w, h, im) = (800. * sk, 1060. * sk, bild(namn)?);
-            let tr = format!("translate({} {}) rotate({rot}) scale({})", x + w / 2., fram(x + 60.) + h * 0.28, f4(s));
-            Some(svgr!(<g transform={tr}><image href={im.href()} x={-w / 2.} y={-h} width={w} height={h} filter="url(#sk-moln)" /></g>))
-        }).collect();
-        let stran: Vec<Svgr<'a>> = self.stran.iter().map(|(d, farg)| svgr!(<path d={d.as_str()} fill={*farg} />)).collect();
-
         // kritan skriver; spetsen sitter alltid i linjens ände, sedan väntplatsen bredvid titeln
         let (rit, spets) = self.rit_bana(t);
         let tider = Tider { inn: T_IN, rit: self.tid.skriv, vanta: [self.tid.kom(), self.tid.kom() + 0.8], ut: self.tid.krita_ut };
@@ -503,9 +516,57 @@ impl Video for Intro {
         // line boil: nytt brus 6 gånger/s, sista rutan seed 1
         let seed = 1 + (frame.index as i64 / 5 - ((langd * 30. - 1.) / 5.) as i64).rem_euclid(50);
 
-        // engelska: kritan byter rad tvärs över hela det långa namnet, så Fia ligger framför kritan och täcks aldrig
+        // Fia ligger framför kritan där den annars täcker henne när den byter rad (se Sprak)
         let (fia, krita) = (self.fia(ctx, t, spets), Svgr::from(krita));
-        let (under, over) = if self.en { (krita, fia) } else { (fia, krita) };
+        let (under, over) = if self.sprak.fia_framfor { (krita, fia) } else { (fia, krita) };
+
+        let mitt = svgr!(<g>
+            {self.titel_under(t)}
+            {rit}
+            <g filter="url(#boil)">{self.logo(t)}{self.titel(t)}</g>
+            {self.gnistor(t)}
+            {under}
+            {over}
+        </g>);
+        self.varld.bild(ctx, t, langd, seed, &self.kritmatris, self.tid.blommor, mitt, self.svep(ctx, 0.5 + (t - langd) / 1.6))
+    }
+}
+
+impl Varld {
+    fn ny() -> Self {
+        // förgrunden: mörka grässtrån nära kameran
+        let mut stran = vec![];
+        for (gx, h0) in [(40., 330.), (1880., 300.)] {
+            for (i, v) in [-0.95f64, -0.55, -0.2, 0.15, 0.5, 0.9].into_iter().enumerate() {
+                let (x, y, h, vv) = (gx + v * 120., 1130., h0 * (1. - 0.3 * v.abs()) * if i % 2 == 1 { 0.8 } else { 1. }, v * 0.8);
+                let (b, tx, ty, mx, my) = (h * 0.13, x + vv.sin() * h, y - vv.cos() * h, x + (vv * 0.35).sin() * h * 0.55, y - h * 0.55);
+                stran.push((format!("M{} {y} Q{} {my} {tx} {ty} Q{} {my} {} {y}Z", x - b, mx - b * 1.1, mx + b * 1.1, x + b), if i % 2 == 1 { "#2a8a44" } else { "#36994f" }));
+            }
+        }
+        let kulle = |f: fn(f64) -> f64| format!("M-80 1160 L{} L2000 1160Z", kant(f));
+        Varld { kulle_bak: kulle(bak), kant_bak: format!("M{}", kant(|x| bak(x) + 62. + 10. * (x / 210.).sin())),
+            kulle_fram: kulle(fram), kant_fram: format!("M{}", kant(|x| fram(x) + 8.)), stran }
+    }
+
+    /// hela bilden: `mitt` ligger i världen (kameran åker in 3 %), `over` ligger överst, utanför kameran (kritsvepet, kritirisen).
+    /// seed = line boilens brus, blomtider = när de tre blommorna poppar
+    #[allow(clippy::too_many_arguments)]
+    fn bild<'a>(&'a self, ctx: &FFramesContext<'a, '_>, t: f64, langd: f64, seed: i64, kritmatris: &'a str, blomtider: [f64; 3], mitt: Svgr<'a>, over: Svgr<'a>) -> Svgr<'a> {
+        // kameran åker lugnt in (3 % på mitten); lagren bakom rör sig mindre och de framför mer
+        let kam = |z: f64| format!("translate(960 500) scale({:.5}) translate(-960 -500)", 1. + z * t / langd);
+        let bild = |namn: &str| ctx.get_image(namn);
+        let moln = |namn: &str, w: f64, h: f64, x: f64, y: f64, sk: f64, fart: f64, op: f64| bild(namn).map(|im| svgr!(
+            <g transform={format!("translate({} 0)", f2(fart * t))}><image href={im.href()} x={x} y={y} width={w * sk} height={h * sk} opacity={op} filter="url(#sk-moln)" /></g>));
+        let sol = bild("sol-gul-fyll.png").map(|im| svgr!(<image href={im.href()} x="-140" y="-150" width="440" height="441" filter="url(#sk-moln)" />));
+        // blommor som tittar upp bakom den främre kullen, en i taget på slutet
+        let blommor: Vec<Svgr<'a>> = [("blomma-gul-1.png", 340., 0.15, -5), ("blomma-gul-3.png", 462., 0.12, 4), ("blomma-gul-2.png", 248., 0.1, -9)].into_iter().enumerate().filter_map(|(i, (namn, x, sk, rot))| {
+            let s = pop((t - blomtider[i]) / 0.45);
+            if s <= 0. { return None; }
+            let (w, h, im) = (800. * sk, 1060. * sk, bild(namn)?);
+            let tr = format!("translate({} {}) rotate({rot}) scale({})", x + w / 2., fram(x + 60.) + h * 0.28, f4(s));
+            Some(svgr!(<g transform={tr}><image href={im.href()} x={-w / 2.} y={-h} width={w} height={h} filter="url(#sk-moln)" /></g>))
+        }).collect();
+        let stran: Vec<Svgr<'a>> = self.stran.iter().map(|(d, farg)| svgr!(<path d={d.as_str()} fill={*farg} />)).collect();
 
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             <defs>
@@ -555,7 +616,7 @@ impl Video for Intro {
                     <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="2" />
                     <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0 0.3  1.1 0 0 0 -0.47" />
                 </filter>
-                <filter id="kritfarg" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={self.kritmatris.as_str()} /></filter>
+                <filter id="kritfarg" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={kritmatris} /></filter>
             </defs>
 
             <g transform={kam(0.012)}>
@@ -581,17 +642,12 @@ impl Video for Intro {
                 <path d="M-40 1010 Q420 950 900 1004 T1960 985" fill="none" stroke="#8bd884" stroke-width="10" stroke-linecap="round" opacity="0.4" filter="url(#krita)" />
             </g>
             <g transform={kam(0.03)}>
-                {self.titel_under(t)}
-                {rit}
-                <g filter="url(#boil)">{self.logo(t)}{self.titel(t)}</g>
-                {self.gnistor(t)}
-                {under}
-                {over}
+                {mitt}
             </g>
             <g transform={kam(0.09)}><g filter="url(#oskarpa)">{stran}</g></g>
             <rect width="1920" height="1080" filter="url(#papper)" opacity="0.10" style="mix-blend-mode:multiply" />
             <rect width="1920" height="1080" fill="url(#vinjett)" />
-            {self.svep(ctx, 0.5 + (t - langd) / 1.6)}
+            {over}
         </svg>)
     }
 }

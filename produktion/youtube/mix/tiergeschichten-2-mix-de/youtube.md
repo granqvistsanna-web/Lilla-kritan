@@ -1,6 +1,6 @@
 # YouTube (tyska) – Kleine Tiergeschichten 2, mixen
 
-**Förhandsvisning 22 dec 2026, inte godkänd av Sanna, inte uppladdad.** Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `tiergeschichten-2-mix-de.mp4` (26:31). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (orange strimma, "Tiergeschichten 2", "27 min", grisen i badet).
+**Godkänd av Sanna 22 dec 2026, inte uppladdad.** Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `tiergeschichten-2-mix-de.mp4` (26:10). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (orange strimma, "Tiergeschichten 2", "26 min", grisen i badet).
 
 Byggd med `satt-ihop.sh` (ordningen i `delar.sh`): 024, 021, 020, 049, 060 och 056 med fem *Rate mal!* emellan, inga nya röster. Inga av berättelserna är med i första Tiergeschichten-mixen. Ingen tysktalande har lyssnat.
 
@@ -26,14 +26,14 @@ Gezeichnete Bilderbuchgeschichten für kleine Kinder ab etwa 2 Jahren, mit kurze
 0:00 Das Lamm zieht sich an
 2:58 Rate mal! Was macht boing, boing?
 3:21 Der Hund spielt Ball
-7:04 Rate mal! Wer macht grunz, grunz?
-7:28 Das Schwein badet
-11:48 Rate mal! Was hält an der Haltestelle?
-12:15 Der Hase geht zum Zahnarzt
-17:27 Rate mal! Was fährt auf Schienen?
-17:52 Der Hase geht aufs Töpfchen
-22:24 Rate mal! Wer hat viele Stacheln?
-22:46 Der Fuchs geht ins Bett
+6:59 Rate mal! Wer macht grunz, grunz?
+7:23 Das Schwein badet
+11:37 Rate mal! Was hält an der Haltestelle?
+12:04 Der Hase geht zum Zahnarzt
+17:11 Rate mal! Was fährt auf Schienen?
+17:36 Der Hase geht aufs Töpfchen
+22:03 Rate mal! Wer hat viele Stacheln?
+22:25 Der Fuchs geht ins Bett
 
 Kleine Kreide: gezeichnete Geschichten für kleine Kinder. Es passiert immer nur eine Sache auf einmal, mit vielen Wiederholungen.
 

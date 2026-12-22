@@ -11,7 +11,11 @@ use serde_json::Value;
 use std::f64::consts::{PI, TAU};
 pub mod formlek;
 pub mod is;
+pub mod isbjornen;
 pub mod miniatyr;
+pub mod raven;
+pub mod salen;
+pub mod valen;
 pub mod slut;
 fframes::include_media_dir!(pub struct Bilder, "media");
 
@@ -31,9 +35,17 @@ pub enum Handling {
     /// snabeln ner i vattnet, suger upp, och sprutar vatten på bussens ruta (elefanten, det stora ögonblicket). Malin väntar:
     /// repliken om handlingen kommer i närbilden, och härmningens replik i helbilden med den blöta rutan
     Sprutar,
+    /// sälen: syns i hålet i isen, hoppar upp på isen och glider på magen (src/salen.rs har läget, hålet och spåren; ljudet i ../nalle-flow/ljud/bygg-is.py)
+    Glider,
+    /// valen: kommer upp ur havet, blåser en hög stråle och dyker (src/valen.rs)
+    Blaser,
+    /// räven: svansen bakom drivan, hoppar och dyker ner i snön (src/raven.rs)
+    Dyker,
+    /// isbjörnen: i en snödriva, snön rasar av, går fram och sätter nosen på rutan (src/isbjornen.rs)
+    NosMotNos,
 }
 /// vad nallen gör i närbilden. Nya: Klappar, Ryggar
-pub enum Harmning { StrackerHals, Gaspar, Klappar, Fnissar }
+pub enum Harmning { StrackerHals, Gaspar, Klappar, Fnissar, Gungar, Imma, Nos }
 /// hur djuret säger hej då: ett nick (giraffen), eller nick och lägger sig ner (lejonet, i gräset)
 pub enum Avsked { Nick, LaggerSig, Skakar, LyfterSnabel }
 pub struct Stopp {
@@ -222,9 +234,12 @@ impl Tider {
 
 /// dockans läge (riggens px och grader)
 #[derive(Default)]
-struct Lage { andas: f64, svans: f64, ora: f64, huvud: f64, ned: f64, ben: [f64; 4], gung: f64, mun: f64, bl: f64, gl: f64, skala: f64,
+struct Lage { bara: &'static str,   // "" = hela djuret, annars bara delarna som hör till huvudet eller svansen
+    andas: f64, svans: f64, ora: f64, huvud: f64, ned: f64, ben: [f64; 4], gung: f64, mun: f64, bl: f64, gl: f64, skala: f64,
     /// gapet 0–1 (gäspningen) och hur långt ner kroppen gått när djuret lägger sig (riggens px; benen trycks ihop mot fötterna)
     gap: f64, ligg: f64,
+    /// 0–1: blundar långsamt; när ögat är nästan stängt ritas ett mjukt ögonlock i stället för strecket (isbjörnen)
+    lock: f64,
     /// snabelns böj i grader (+ upp, − ner)
     snabel: f64 }
 
@@ -253,9 +268,10 @@ impl StoppFilm {
     /// stoppet; `fore` är stoppet före (None för stopp 1, som börjar där vägen in slutar)
     pub fn new(stopp: Stopp, fore: Option<&StoppFilm>) -> Self {
         let rull_v = if let Handling::Springer { fart } = stopp.handling { fart } else { 0. };
-        let t = Tider::ny(&stopp.repliker, stopp.kliv_d, rull_v, matches!(stopp.handling, Handling::Sprutar));
+        let t = if let Handling::NosMotNos = stopp.handling { isbjornen::tider(&stopp.repliker, stopp.kliv_d) } else { Tider::ny(&stopp.repliker, stopp.kliv_d, rull_v, matches!(stopp.handling, Handling::Sprutar)) };
         let mut prov = Prov::new();
         prov.djur = false;
+        if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::NosMotNos = stopp.handling { prov.land = salen::ISEN; }
         let start = match fore {
             None => Start { t0: T_PROV, s0: prov.s_px(T_PROV), matta: 13.6, brum: 13.6, skrammel: 1.7, forst: true },
             Some(f) => { let (sl, g0) = (f.t.slut, f.t.gas[0]);
@@ -336,6 +352,10 @@ impl StoppFilm {
                 l.huvud += -2.5 * (PI * f).sin() * trav;
                 l.svans += 8. * (PI * f).sin() * trav;
             }
+            Handling::Glider => return self.sal_docka(t, l),
+            Handling::Blaser => return self.val_docka(t, l),
+            Handling::Dyker => return self.rav_docka(t, l),
+            Handling::NosMotNos => return self.bjorn_docka(t, l),
             Handling::Sprutar => {
                 let h = tt.handl;
                 // vila: svänger lugnt; gömd och i gisspausen: spetsen uppe och vinkar
@@ -385,9 +405,10 @@ impl StoppFilm {
         let vp = |d: &str| [self.rv(&["delar", d, "vridpunkt", "0"]), self.rv(&["delar", d, "vridpunkt", "1"])];
         let hv = vp("huvud");
         let huvud = format!("translate(0 {:.2}) rotate({:.2} {} {})", l.ned + 0.5 * l.gung, l.huvud, hv[0], hv[1]);
-        let lager: Vec<(String, String)> = self.rigg["lager"].as_array().unwrap().iter().map(|d| {
+        let lager: Vec<(String, String)> = self.rigg["lager"].as_array().unwrap().iter().filter(|d| { let d = d.as_str().unwrap(); l.bara.is_empty() || d == l.bara || (l.bara == "huvud" && d.starts_with("ora")) }).map(|d| {
             let d = d.as_str().unwrap().to_string();
             let tr = match d.as_str() {
+                "stjart" => { let p = vp("stjart"); format!("rotate({:.2} {} {})", l.svans, p[0], p[1]) }
                 "svans" => { let p = vp("svans"); format!("translate(0 {:.2}) rotate({:.2} {} {})", l.ned + 0.5 * l.gung, -l.svans, p[0], p[1]) }
                 "body" => format!("translate(0 {:.2})", l.ned + 0.5 * l.gung),
                 "huvud" => huvud.clone(),
@@ -395,6 +416,7 @@ impl StoppFilm {
                     if l.ligg > 0. { let p = vp(b); let k = (1. - l.ligg / 200.).max(0.2);
                         format!("translate(0 {:.2}) translate({} {}) scale(1 {k:.3}) translate({} {})", -l.ben[i - 1], p[0], p[1], -p[0], -p[1]) }
                     else { format!("translate(0 {:.2})", -l.ben[i - 1]) } }
+                f if f.contains("fena") => { let p = vp(f); let v = match f { "fena-1" => l.ben[0], "fena-2" | "fena" => l.ben[1], _ => l.svans }; format!("rotate({v:.2} {} {})", p[0], p[1]) }
                 o if o.starts_with("ora") => { let p = vp(o); format!("{huvud} rotate({:.2} {} {})", -l.ora, p[0], p[1]) }
                 _ => String::new(),
             };
@@ -431,7 +453,7 @@ impl StoppFilm {
                     <g mask={format!("url(#{inne})")}>{bild(d, tr, &format!("url(#{id}karna)"))}</g>
                 </g>));
             }
-            if d == "huvud" { delar.push(self.ansikte(l, huvud.clone())); }
+            if d == "huvud" || self.rigg["ansikte_pa"].as_str() == Some(d) { delar.push(self.ansikte(l, huvud.clone())); }
         }
         fframes::svgr!(<g>
             <defs>
@@ -454,6 +476,7 @@ impl StoppFilm {
         let oh = r["oga_hojd"].as_f64().unwrap_or(1.12);
         let ogon: Vec<Svgr<'a>> = r["oga"].as_array().unwrap().iter().map(|o| { let (x, y, rr) = (o[0].as_f64().unwrap(), o[1].as_f64().unwrap(), o[2].as_f64().unwrap());
             let ry = (rr * oh * l.bl).max(1.5);
+            if l.lock > 0.75 { return fframes::svgr!(<path d={format!("M{:.1} {:.1} Q{x:.1} {:.1} {:.1} {:.1}", x - 1.25 * rr, y + 1., y + 15., x + 1.25 * rr, y + 1.)} stroke="#2B2523" stroke-width="5.5" stroke-linecap="round" fill="none" />); }
             let glans = if l.bl > 0.5 { fframes::svgr!(<ellipse cx={x - 0.35 * rr} cy={y - 0.4 * rr} rx={0.32 * rr} ry={0.32 * rr} fill="#FFFFFF" opacity="0.84" />) } else { Svgr::empty() };
             fframes::svgr!(<g><ellipse cx={x} cy={y} rx={rr} ry={ry} fill="#2B2523" />{glans}</g>) }).collect();
         let ms = &r["mun_stil"];
@@ -478,6 +501,10 @@ impl StoppFilm {
 
     /// stoppets lager i landskapet (fönstrets px, i lagret): trädet bakom, djuret, gömstället framför
     fn landskap<'a>(&self, t: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        if let Handling::Glider = self.stopp.handling { return self.sal_landskap(t, s, ctx); }
+        if let Handling::Blaser = self.stopp.handling { return self.val_landskap(t, s, ctx); }
+        if let Handling::Dyker = self.stopp.handling { return self.rav_landskap(t, s, ctx); }
+        if let Handling::NosMotNos = self.stopp.handling { return self.bjorn_landskap(t, s, ctx); }
         let sak = |k: &Sak| { let x = self.lag_x + k.dx - s; self.rita_sak(k, x, ctx) };
         let bak: Vec<Svgr<'a>> = self.stopp.saker.iter().filter(|k| !k.fram).filter_map(sak).collect();
         let mut fram: Vec<Svgr<'a>> = self.stopp.saker.iter().filter(|k| k.fram).filter_map(sak).collect();
@@ -496,6 +523,10 @@ impl StoppFilm {
 
     /// djurets punkt p (riggens px) i bildens px vid t (helbild)
     fn djur_px(&self, t: f64, p: [f64; 2]) -> [f64; 2] {
+        if let Handling::Glider = self.stopp.handling { return self.sal_px(t, p); }
+        if let Handling::Blaser = self.stopp.handling { return self.val_px(t, p); }
+        if let Handling::Dyker = self.stopp.handling { return self.rav_px(t, p); }
+        if let Handling::NosMotNos = self.stopp.handling { return self.bjorn_px(t, p); }
         let rs = self.rs();
         Prov::i_bild([self.djur_x(t) - self.s(t) + self.sx() * (p[0] - self.stopp.fot[0]) * rs, MARK + (p[1] - self.stopp.fot[1]) * rs])
     }
@@ -503,7 +534,7 @@ impl StoppFilm {
     /// kameran: (punkt, zoom) per bild; hålls inom plattan
     fn kamera(&self, t: f64) -> ([f64; 2], f64) {
         let tt = &self.t;
-        let (c, z) = if t < tt.k1 || t >= tt.k3 { ([960., 540.], 1.) }
+        let (c, z) = if let Handling::NosMotNos = self.stopp.handling { self.bjorn_kamera(t) } else if t < tt.k1 || t >= tt.k3 { ([960., 540.], 1.) }
         else if t < tt.k2 {
             // detalj på delen, går ut till helbild medan djuret kliver fram och bussen kryper (ett mellanting kapade nallen vid kanten)
             let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4));
@@ -512,6 +543,8 @@ impl StoppFilm {
             ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], z)
         } else {
             // närbild på nallen: huvudet i övre halvan med plats att sträcka på halsen, inget djur halvt vid kanten
+            // sälen är bred: utsnittet slutar strax före nosen (Flow-nallen läggs på i egen storlek)
+            if let Handling::Glider | Handling::Blaser | Handling::Dyker = self.stopp.handling { let v = self.djur_px(tt.k2, [self.stopp.nos_x, 700.])[0] - 30.; return ([v / 2., 560.], 1920. / v); }
             let (c, h) = self.nalle;
             // djuret får inte synas halvt i högerkanten (lejonet står närmare än giraffen): minsta zoom 1,85–2,6 där bilden,
             // flyttad åt vänster så långt det går, slutar före djurets nos och nallens huvud ändå får plats
@@ -537,7 +570,7 @@ impl StoppFilm {
             Harmning::StrackerHals => (fonster(t, tt.harm, tt.k3 - 0.2, 0.6), 0.),
             // gäspar en gång: munnen upp långsamt, håller, stängs (1,9 s)
             Harmning::Gaspar => (0., fonster(t, tt.harm, tt.harm + 1.9, 0.45)),
-            Harmning::Klappar | Harmning::Fnissar => (0., 0.),
+            Harmning::Klappar | Harmning::Fnissar | Harmning::Gungar | Harmning::Imma | Harmning::Nos => (0., 0.),
         };
         let (klapp, kbild) = if let Harmning::Klappar = self.stopp.harmning { (fonster(t, tt.harm, tt.k3 - 0.25, 0.3), klapp_bild(t - tt.harm)) } else { (0., 0.) };
         // nallen tittar ut (fåglarna på himlen togs bort, Sanna 22/12) och är tillbaka i vila 1 s före slutet, så att nästa stopp börjar likadant
@@ -656,6 +689,7 @@ impl Video for StoppFilm {
     const HEIGHT: usize = HEIGHT;
     fn duration(&self) -> Duration<'_> { Duration::Seconds(self.t.slut as f32) }
     fn audio(&self) -> AudioMap<'_> {
+        if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::NosMotNos = self.stopp.handling { return AudioMap::from(vec![]); }
         let tt = &self.t;
         let s = |t: f64| Second(t as f32);
         let r = &self.stopp.repliker;
@@ -666,7 +700,7 @@ impl Video for StoppFilm {
         let [djur, gomme, handl, fniss, glad] = self.stopp.ljud;
         let st = &self.start;
         // nallens härmning: fnisset efter att halsen sträckts, gäspningen när munnen öppnas
-        let harm_t = match self.stopp.harmning { Harmning::StrackerHals => tt.harm + 0.65, Harmning::Gaspar | Harmning::Klappar | Harmning::Fnissar => tt.harm + 0.05 + if let Harmning::Fnissar = self.stopp.harmning { 0. } else { 0.1 } };
+        let harm_t = match self.stopp.harmning { Harmning::StrackerHals => tt.harm + 0.65, Harmning::Gaspar | Harmning::Klappar | Harmning::Fnissar | Harmning::Gungar | Harmning::Imma | Harmning::Nos => tt.harm + 0.05 + if let Harmning::Fnissar = self.stopp.harmning { 0. } else { 0.1 } };
         let b = (tt.broms[1] - tt.broms[0]) as f32;
         let g = (tt.gas[1] - tt.gas[0]) as f32;
         let mut ut = vec![
@@ -721,12 +755,12 @@ impl Video for StoppFilm {
         let t = frame.seconds() as f64;
         let s = self.s(t);
         let tt = &self.t;
-        let fri: Vec<(f64, f64)> = std::iter::once((self.lag_x, 1150.)).chain(self.grannar.iter().map(|g| (g.1, 1150.))).collect();
+        let fri: Vec<(f64, f64)> = std::iter::once(if let Handling::Blaser = self.stopp.handling { self.hav_fri() } else { (self.lag_x, 1150.) }).chain(self.grannar.iter().map(|g| (g.1, 1150.))).collect();
         let zoom = self.kamera(t);
         let landskap = fframes::svgr!(<g>{self.landskap(t, s, ctx)}</g>);
         // krit-gnistor runt djuret när det poppar (kameran är i helbild då)
         let gnistor = kr::glimt(t, tt.pop, self.djur_px(tt.pop, [470., 450.]), 0.55 * self.stopp.hojd, 6, 44.);
-        let over = fframes::svgr!(<g>{gnistor}{self.vatten(t)}</g>);
+        let over = fframes::svgr!(<g>{gnistor}{self.vatten(t)}{match self.stopp.handling { Handling::Blaser => self.val_imma(t), Handling::NosMotNos => self.bjorn_imma(t), _ => Svgr::empty() }}</g>);
         let fart = fart(tt, t);
         let bild = self.prov.fonsterbild(self.start.t0 + t, s, fart, &fri, landskap, self.nalle(t), over, zoom, ctx);
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">

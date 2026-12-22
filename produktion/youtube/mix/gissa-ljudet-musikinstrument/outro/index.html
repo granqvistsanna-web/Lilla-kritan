@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa ljudet: musikinstrument – outro</title>
+<!-- Som ../../gissa-ljudet-hemma/outro/ men med trumman, dragspelet och xylofonen ur filmen.
+     node avsnitt/004-bussen-badar/scener/render.mjs produktion/youtube/mix/gissa-ljudet-musikinstrument/outro [--en] -->
+<body>
+<script>
+window.UTAN_LOGO = true;   // Sanna 2026-12-22: "this looks ugly remove it" (logotypen)
+window.TITT = [
+  { lager: ['produktion/youtube/mix/gissa-ljudet-musikinstrument/outro/trumma.png'], topp: 163, botten: 860 },
+  { lager: ['produktion/youtube/mix/gissa-ljudet-musikinstrument/outro/dragspel.png'], topp: 227, botten: 797 },
+  { lager: ['produktion/youtube/mix/gissa-ljudet-musikinstrument/outro/xylofon.png'], topp: 189, botten: 834 },
+];
+</script>
+<script src="../../gissa-outro.js"></script>
+<script>window.LJUD = window.LJUD.filter(l => !l.fil.includes('/musik/'));</script>

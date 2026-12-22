@@ -1,0 +1,6 @@
+r01-en  [playful] En!
+r02-tva  [playful] Två!
+r03-tre  [happy] Tre!
+r04-fyra  [happy] Fyra!
+r05-fem  [excited] Fem!
+r06-sex  [excited] Sex!

@@ -1,6 +1,6 @@
 # YouTube (polska) – Bajki o farmie w książeczce, mixen
 
-**Förhandsvisning 22 dec 2026, inte godkänd av Sanna, inte uppladdad.** Kanal: **Mała Kredka** (`@MalaKredkaBajki`). **Kanalen måste vara telefonverifierad först** (över 15 min, som Zima-mixen som avbröts 17/12). Fil: `farma-mix-pl.mp4` (25:48). Miniatyr: `thumbnail/miniatyr-strimma-pl.png` (röd strimma, "Na farmie", "26 min", leoparden, kon och hönan).
+**Godkänd av Sanna 22 dec 2026, inte uppladdad.** Kanal: **Mała Kredka** (`@MalaKredkaBajki`). **Kanalen måste vara telefonverifierad först** (över 15 min, som Zima-mixen som avbröts 17/12). Fil: `farma-mix-pl.mp4` (25:48). Miniatyr: `thumbnail/miniatyr-strimma-pl.png` (röd strimma, "Na farmie", "26 min", leoparden, kon och hönan).
 
 Byggd med `satt-ihop.sh` (ordningen i `delar.sh`): bondgårdsböckerna 077, 075, 076 och 080 med två pusselstunder emellan, sedan Subskrybuj-kortet. Inga nya röster. Ingen polsktalande har lyssnat.
 

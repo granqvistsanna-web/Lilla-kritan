@@ -1,0 +1,39 @@
+#[cfg(all(
+    not(test),
+    feature = "dynamic-linking",
+    any(target_os = "macos", target_os = "linux"), not(target_feature = "crt-static"),
+))]
+use fframes_dylib as _;
+use fframes::{EncoderOptions, MediaDirectory, MediaProvider, RenderOptions, cli};
+use fframes_skia_renderer::{SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig, metal::SkiaMetalCtx};
+use gissaljud_musik::{GissaLjud, HEIGHT, WIDTH};
+use std::process::ExitCode;
+
+/// Vilken sak och vilket språk: SAK=trumma [SPRAK=en] [SIST=1] cargo run --release -- render -o ...
+/// (miljövariabler, så att fframes egna flaggor gäller som vanligt). Se README.md.
+fn main() -> ExitCode {
+    let sak = std::env::var("SAK").unwrap_or_else(|_| "trumma".into());
+    let en = std::env::var("SPRAK").as_deref() == Ok("en");
+    let sist = std::env::var("SIST").is_ok_and(|v| !v.is_empty() && v != "0");
+    let video = GissaLjud::new(&sak, en, sist);
+    if let Ok(ut) = std::env::var("SRT") { video.skriv_srt(&ut); return ExitCode::SUCCESS; }
+    // bilderna och ljudet läses vid start ur en mapp med länkar (MediaDirectory läser en platt mapp)
+    let mapp = MediaDirectory::read_folder(video.mediamapp()).expect("mediamappen");
+    let media = mapp.process_media_source().expect("media");
+    let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT).expect("GPU context");
+    cli::new(
+        &video,
+        RenderOptions {
+            media: Some(&media as &dyn MediaProvider),
+            video_encoder_options: EncoderOptions {
+                preferred_encoder: Some("libx264"),
+                codec_params: Some(&[("crf", "20"), ("preset", "medium"), ("tune", "animation")]),
+                ..Default::default()
+            },
+            ..Default::default()
+        },
+    )
+    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::MaxPerformance, ..Default::default() }).expect("skia renderer"))
+    .preview(fframes_native_player::cli_preview)
+    .run()
+}

@@ -1,10 +1,12 @@
 #!/bin/bash
-# Sångintrot i fframes: ./render.sh <färg> ["Titel"] [ut.mp4] [--en]
-# Utan titel: färgens egen ("Röda sången"). Utan fil: intro-<färg>[-en].mp4 i mappen du står i. --en: TINY CRAYON TV, 7,75 s.
+# Sångintrot i fframes: ./render.sh <färg> ["Titel"] [ut.mp4] [--en|--de|--pl] [--jingel a|b|c]
+# Utan titel: färgens egen på språket ("Röda sången"). Utan fil: intro-<färg>[-en][-a].mp4 i mappen du står i.
+# --en: TINY CRAYON TV, 7,75 s med den gamla jingeln; med --jingel den nya, 8,7 s. --de: KLEINE KREIDE, --pl: MAŁA KREDKA, bara instrument (jingel c om inget annat sägs).
 # Ger filmen med jingeln och effekterna. Väntar själv på en ledig renderingsplats (verktyg/rendera-plats.sh).
 set -e -o pipefail
-SPRAK=; A=(); for a in "$@"; do if [ "$a" = --en ]; then SPRAK=en; else A+=("$a"); fi; done
-FARG=${A[0]:-turkos}; TITEL=${A[1]:-}; UT=${A[2]:-intro-$FARG${SPRAK:+-en}.mp4}; case "$UT" in /*) ;; *) UT="$PWD/$UT";; esac
-cd "$(dirname "$0")"; export PATH="$HOME/.cargo/bin:$PATH" FARG TITEL SPRAK
+SPRAK=; JINGEL=; A=()
+while [ $# -gt 0 ]; do case "$1" in --en|--de|--pl) SPRAK=${1#--};; --jingel) JINGEL=$2; shift;; *) A+=("$1");; esac; shift; done
+FARG=${A[0]:-turkos}; TITEL=${A[1]:-}; UT=${A[2]:-intro-$FARG${SPRAK:+-$SPRAK}${JINGEL:+-$JINGEL}.mp4}; case "$UT" in /*) ;; *) UT="$PWD/$UT";; esac
+cd "$(dirname "$0")"; export PATH="$HOME/.cargo/bin:$PATH" FARG TITEL SPRAK JINGEL
 bash ../../../../verktyg/rendera-plats.sh cargo run --release -- render -o "$UT"
 ffprobe -v error -show_entries stream=codec_type,width,height,nb_frames,duration -of compact "$UT"

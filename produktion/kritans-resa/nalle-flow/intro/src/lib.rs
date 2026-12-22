@@ -1,4 +1,4 @@
-//! Kritans resa: introt (format/kritans-resa.md), samma i varje avsnitt. Det enda ett avsnitt byter är `Plats` (PLATS=savannen|havet).
+//! Kritans resa: introt (format/kritans-resa.md), samma i varje avsnitt. Det enda ett avsnitt byter är `Plats` (PLATS=savannen|havet|isen).
 //! Lilla planeten (Sanna 21/12: "Only C"): ett klot med Flow-kartan rullar under träbussen (Sculta, produktion/sculta/resa-buss),
 //! kritan ritar den streckade vägen framför bussen, platsens ikon poppar upp när bussen är framme
 //! och kameran går in mot ikonen. De sista 0,9 s täcks av kritövergången (verktyg/kritovergang/skarv.sh) in i avsnittet.
@@ -15,10 +15,14 @@ pub const HEIGHT: usize = 1080;
 
 /// dagens plats: ikonen (png med vit kant, höjd/bredd) och platsen på kartan (u, v i varldskarta.jpg). Inget namnmärke (Sanna 21/12: "remove the badge with name such as savannen").
 /// Platsen ska ligga minst ca 1,2 rad (70°) från HEMMA, annars får bussen ingen väg att köra (new() säger ifrån).
-pub struct Plats { pub ikon: &'static [u8], pub ikon_hb: f32, pub karta: [f32; 2] }
-pub const SAVANNEN: Plats = Plats { ikon: include_bytes!("../media/akacia.png"), ikon_hb: 485. / 640., karta: [0.575, 0.70] };
-pub const HAVET: Plats = Plats { ikon: include_bytes!("../media/vag.png"), ikon_hb: 454. / 640., karta: [0.70, 0.70] };
-pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, _ => SAVANNEN } }
+pub struct Plats { pub ikon: &'static [u8], pub ikon_hb: f32, pub karta: [f32; 2],
+    /// mjuk skugga bakom ikonen, samma bildstorlek som ikonen. Eget kort, för ikonens kort kastar alfa under 0,5 (vendor/README.md)
+    pub skugga: Option<&'static [u8]> }
+pub const SAVANNEN: Plats = Plats { ikon: include_bytes!("../media/akacia.png"), ikon_hb: 485. / 640., karta: [0.575, 0.70], skugga: None };
+pub const HAVET: Plats = Plats { ikon: include_bytes!("../media/vag.png"), ikon_hb: 454. / 640., karta: [0.70, 0.70], skugga: None };
+/// havsisen i Arktis: på andra sidan Nordpolen, så att bussen kör över polen (rakt norrut är vägen för kort)
+pub const ISEN: Plats = Plats { ikon: include_bytes!("../media/isberg.png"), ikon_hb: 473. / 640., karta: [0.035, 0.165], skugga: Some(include_bytes!("../media/isberg-skugga.png")) };
+pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
 
@@ -52,6 +56,36 @@ fn mellan(a: Vec3, b: Vec3, k: f32) -> Vec3 { a + (b - a) * k }
 /// punkten på enhetsklotet för (u, v) i kartbilden, samma som Geometry::sphere lägger bilden
 fn punkt([u, v]: [f32; 2]) -> Vec3 { let (phi, th) = (u * TAU, v * PI); vec3(-phi.cos() * th.sin(), th.cos(), phi.sin() * th.sin()) }
 
+/// länderna står upp ur havet (Sanna 22/12: "the country stick up a little bit, like it has a slight 3d effect, raised"):
+/// höjden i klotradier, ur data/hojd.bin (hojd.py). Bussen, strecken, kritan och ikonen följer den
+const LAND_H: f32 = 0.022;
+const HB: [usize; 2] = [1536, 768];
+static HOJD: &[u8] = include_bytes!("../data/hojd.bin");
+fn hojd_uv(u: f32, v: f32) -> f32 {
+    let (x, y) = (u.rem_euclid(1.) * HB[0] as f32 - 0.5, (v * HB[1] as f32 - 0.5).clamp(0., HB[1] as f32 - 1.001));
+    let (x0, y0) = (x.floor(), y.floor());
+    let h = |i: f32, j: f32| HOJD[j as usize * HB[0] + (i as i64).rem_euclid(HB[0] as i64) as usize] as f32;
+    let (fx, fy) = (x - x0, y - y0);
+    LAND_H / 255. * ((h(x0, y0) * (1. - fx) + h(x0 + 1., y0) * fx) * (1. - fy) + (h(x0, y0 + 1.) * (1. - fx) + h(x0 + 1., y0 + 1.) * fx) * fy)
+}
+fn hojd(p: Vec3) -> f32 { let p = p.normalize(); hojd_uv(p.z.atan2(-p.x) / TAU, p.y.clamp(-1., 1.).acos() / PI) }
+/// klotet med länderna upphöjda, och normalerna ur ytan så att kanterna får ljus och skugga
+fn klotet() -> Geometry {
+    let mut g = Geometry::sphere(1., HB[0] as u32, HB[1] as u32);
+    let yta = |u: f32, v: f32| punkt([u, v]) * (1. + hojd_uv(u, v));
+    let (du, dv) = (1. / HB[0] as f32, 1. / HB[1] as f32);
+    for i in 0..g.positions.len() {
+        let (u, v) = (g.uvs[i].x, g.uvs[i].y);
+        let p = g.positions[i];
+        g.positions[i] = p * (1. + hojd_uv(u, v));
+        if v > 0.02 && v < 0.98 {
+            let n = (yta(u, v + dv) - yta(u, v - dv)).cross(yta(u + du, v) - yta(u - du, v)).normalize();
+            g.normals[i] = if n.dot(p) < 0. { -n } else { n };
+        }
+    }
+    g
+}
+
 /// vägen hemifrån till platsen längs klotet, s i rad från hemma (går att förlänga åt båda håll), med en mjuk S-sväng
 struct Vag { a: Vec3, b: Vec3, l: f32 }
 impl Vag {
@@ -62,6 +96,14 @@ impl Vag {
     }
     /// (punkt, framåt, uppåt)
     fn ram(&self, s: f32) -> (Vec3, Vec3, Vec3) { let p = self.p(s); let d = self.p(s + 0.01) - self.p(s - 0.01); (p, (d - p * d.dot(p)).normalize(), p) }
+    /// markens höjd vid s: den högsta punkten inom ± halv längd och ± halv bredd, så att inget på vägen sjunker in i landet
+    fn mark(&self, s: f32, halv: f32, bredd: f32) -> f32 {
+        let mut h = 0f32;
+        for i in -2..=2 { let (p, t, n) = self.ram(s + halv * i as f32 / 2.); let b = t.cross(n) * bredd; for q in [p - b, p, p + b] { h = h.max(hojd(q)); } }
+        h
+    }
+    /// höjden under en av bussens axlar, mjukad längs vägen
+    fn axel(&self, s: f32) -> f32 { (-3..=3).map(|i| self.mark(s + 0.01 * i as f32, 0.03, 0.077 * BS)).sum::<f32>() / 7. }
     /// vridningen som ställer något med +X framåt och +Y uppåt (bussen, strecken, ikonen) på vägen
     fn rot(&self, s: f32) -> Quat { let (_, t, n) = self.ram(s); Quat::from_mat3(&Mat3::from_cols(t, n, t.cross(n))) }
 }
@@ -90,7 +132,7 @@ impl Intro {
         let vag = Vag { a, b, l: a.dot(b).clamp(-1., 1.).acos() };
         let klot = sc.add(Node::group());
         let karta = Texture::decode(include_bytes!("../media/varldskarta.jpg")).expect("varldskarta");
-        sc.add_to(klot, Node::mesh(Geometry::sphere(1., 128, 80), Material::standard(Rgb::WHITE).map(karta).roughness(1.).metalness(0.)).shadows(false, true));
+        sc.add_to(klot, Node::mesh(klotet(), Material::standard(Rgb::WHITE).map(karta).roughness(1.).metalness(0.)).shadows(false, true));
         // den streckade kritvägen: ljusa streck som kritan ritar; biten under bussen finns från början
         let vitt = Material::standard(Rgb::hex(0xFFFBF0)).roughness(1.).metalness(0.);
         let slut = vag.l - 0.06 - KORT_H / plats.ikon_hb / 2.;
@@ -104,7 +146,11 @@ impl Intro {
         let mut m = Material::unlit(Rgb::WHITE).map(Texture::decode(plats.ikon).expect("ikon")).transparent();
         m.depth_write = true;
         let ikon = sc.add_to(klot, Node::mesh(Geometry::plane(KORT_H / plats.ikon_hb, KORT_H).translate(0., KORT_H * 0.48, 0.), m).shadows(false, false));
-        sc[ikon].position = vag.p(vag.l); sc[ikon].rotation = vag.rot(vag.l);
+        sc[ikon].position = vag.p(vag.l) * (1. + hojd(vag.p(vag.l))); sc[ikon].rotation = vag.rot(vag.l);
+        if let Some(bild) = plats.skugga {
+            let m = Material::unlit(Rgb::WHITE).map(Texture::decode(bild).expect("skugga")).transparent();
+            sc.add_to(ikon, Node::mesh(Geometry::plane(KORT_H / plats.ikon_hb, KORT_H).translate(0., KORT_H * 0.48, -0.012), m).shadows(false, false));
+        }
         // träbussen: målat trä med svag ådring (längs bussen), hjulen i ljust trä
         let adring = Texture::from_fn(256, 256, |u, v| { let g = 0.965 + 0.035 * (v * TAU * 17. + 2.5 * (u * 9. + v * 5.).sin()).sin() * (0.6 + 0.4 * (v * TAU * 3.3 + u * 4.).sin()); Rgb::linear(g, g, g) });
         let buss = Model::from_gltf(include_bytes!("../data/buss.glb")).expect("buss.glb").add_to(&mut sc, Some(klot));
@@ -159,7 +205,7 @@ impl Intro {
             let k = if s < S_RIT0 { 1. } else { ((sk - (s - STRECK / 2.)) / STRECK).clamp(0., 1.) };
             let (p, tt, n) = v.ram(s);
             sc[id].visible = k > 0.02;
-            sc[id].position = p + n * 0.003 - tt * (STRECK / 2. * (1. - k)); sc[id].rotation = v.rot(s); sc[id].scale = vec3(k.max(0.02), 1., 1.);
+            sc[id].position = p + n * (0.003 + v.mark(s, STRECK / 2., 0.011)) - tt * (STRECK / 2. * (1. - k)); sc[id].rotation = v.rot(s); sc[id].scale = vec3(k.max(0.02), 1., 1.);
         }
         // bussen: små gupp när den kör, nosen upp när den startar och ner när den bromsar, ett glatt hopp när ikonen står där
         let fart = (self.s_buss(t + 0.02) - self.s_buss(t - 0.02)) / 0.04 / ((self.slut - 2. * S0) * 1.5 / (T_KOR[1] - T_KOR[0]) as f32);
@@ -172,7 +218,10 @@ impl Intro {
         let u = (t - T_LAND).max(0.);
         let tryck = if t >= T_LAND { ((-7. * u).exp() * (22. * u).cos()) as f32 } else { 0. };
         let (p, _, n) = v.ram(sb);
-        sc[self.buss].position = p + n * (hopp + fall); sc[self.buss].rotation = v.rot(sb) * Quat::from_rotation_z(nos + 0.08 * (1. - q));
+        // hjulen står på marken: fram- och bakaxeln på var sin höjd, så att bussen lutar mjukt när den kör ner från landet
+        let hjulbas = 0.092 * BS;
+        let (hf, hb) = (v.axel(sb + hjulbas), v.axel(sb - hjulbas));
+        sc[self.buss].position = p + n * (hopp + fall + (hf + hb) / 2.); sc[self.buss].rotation = v.rot(sb) * Quat::from_rotation_z(((hf - hb) / (2. * hjulbas)).atan() + nos + 0.08 * (1. - q));
         sc[self.buss].scale = vec3(BS * (1. + 0.08 * tryck), BS * (1. - 0.14 * tryck), BS * (1. + 0.08 * tryck));
         let varv = Quat::from_rotation_z(-(sb - S0) / (0.05 * BS) - 4. * (1. - (1. - q) * (1. - q)));
         for &(id, p0, mitt) in &self.hjul { sc[id].position = mitt + varv * (p0 - mitt); sc[id].rotation = varv; }
@@ -220,14 +269,14 @@ impl Video for Intro {
         let bild = self.renderer.render(&sc, &kam);
         // en punkt på klotet (eller på ikonen) i bildens px
         let skarm = |nod: NodeId, p: Vec3| kam.project(sc.local_to_world(nod, p), WIDTH as f32, HEIGHT as f32).map_or([2100., 60.], |q| [q.x as f64, q.y as f64]);
-        let pa_vag = |s: f32| skarm(self.klot, self.vag.p(s) * 1.004);
+        let pa_vag = |s: f32| skarm(self.klot, self.vag.p(s) * (1.004 + self.vag.mark(s, 0.02, 0.)));
         // kritan: in uppifrån höger, spetsen i vägens ände medan den ritar, sedan väntar den på fri yta till höger och flyger ut
         let tider = kr::Tider { inn: [T_RIT[0] - 0.45, T_RIT[0]], rit: T_RIT, vanta: [T_RIT[1], T_RIT[1] + 0.8], ut: [T_TUT + 0.1, T_TUT + 0.9] };
         let kritan = kr::krita_fas_fran(t, &tider, pa_vag(S_RIT0), pa_vag(self.s_krita(t)), pa_vag(self.slut), [1700., 330.], [2100., 60.])
             .map(|f| kr::krita_bild(ctx, f.x, f.y, f.v, 0.36));
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width={WIDTH} height={HEIGHT} viewBox="0 0 1920 1080">
             <defs>
-                <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6D6F2" /><stop offset="0.55" stop-color="#CDEAF8" /><stop offset="1" stop-color="#F2F8F4" /></linearGradient>
+                <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74BDEE" /><stop offset="0.55" stop-color="#CDEAF8" /><stop offset="1" stop-color="#F2F8F4" /></linearGradient>
                 <filter id="korn" x="0" y="0" width="1" height="1">
                     <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="5" />
                     <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 0.9" />

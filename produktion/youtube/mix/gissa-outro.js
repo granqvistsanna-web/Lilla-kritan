@@ -106,7 +106,7 @@ function render(t) {
 // ljud i render.mjs format: musiken under (tonas ut), boing när figurerna tittar fram, pop per bokstav, pling på slutet
 const fx = (n, v) => `assets/ljud/effekter/${n}/${n}-${v}.m4a`;
 window.LJUD = [
-  { t: 0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: EN ? 0.4 : 0.55, langd: DURATION, fade: 1.5 },
+  { t: 0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', musik: true, vol: EN ? 0.4 : 0.55, langd: DURATION, fade: 1.5 },
   ...figurer.map((f, i) => ({ t: TITT[0] + i * 0.25 + 0.2, fil: fx('boing', i + 1), vol: 0.4 })),
   ...bokst.map((b, i) => ({ t: +(LOGO_T + i * 0.2).toFixed(2), fil: fx('pop', i % 4 + 1), vol: 0.45 })),
   ...(UTAN_LOGO ? [] : [{ t: +(LOGO_T + bokst.length * 0.2 + 0.3).toFixed(2), fil: fx('pling', 1), vol: 0.6 }]),

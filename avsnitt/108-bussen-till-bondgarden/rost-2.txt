@@ -1,0 +1,12 @@
+05-vem-ar-det  [curious] Oj! Vem är det där?
+06-en-ko  [happy] En ko!
+07-kon-tuggar  [warm] Kon tuggar på gräset.
+08-nallen-tuggar  [laughs] Nallen tuggar också!
+09-hej-da-kon  [happy] Hej då, kon!
+10-nu-aker-vi-2  [cheerful] Nu åker vi!
+11-vem-ar-det-2  [curious] Hm … vem är det där?
+12-en-gris  [happy] En gris!
+13-grisen-hoppar  [surprised] Oj! Grisen hoppar i leran.
+14-nallen-hoppar  [laughs] Nallen hoppar också!
+15-hej-da-grisen  [happy] Hej då, grisen!
+16-nu-aker-vi-3  [cheerful] Nu åker vi!

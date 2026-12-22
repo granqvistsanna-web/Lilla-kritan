@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa ljudet: hemma – outro</title>
+<!-- Som ../../gissa-ljudet-v2/outro/ men med telefonen, klockan och tvättmaskinen ur filmen.
+     node avsnitt/004-bussen-badar/scener/render.mjs produktion/youtube/mix/gissa-ljudet-hemma/outro [--en] -->
+<body>
+<script>
+window.UTAN_LOGO = true;   // Sanna 2026-12-22: "this looks ugly remove it" (logotypen)
+window.TITT = [
+  { lager: ['produktion/youtube/mix/gissa-ljudet-hemma/outro/telefon.png'], topp: 133, botten: 890 },
+  { lager: ['produktion/youtube/mix/gissa-ljudet-hemma/outro/klocka.png'], topp: 126, botten: 898 },
+  { lager: ['produktion/youtube/mix/gissa-ljudet-hemma/outro/tvattmaskin.png'], topp: 126, botten: 898 },
+];
+</script>
+<script src="../../gissa-outro.js"></script>
+<script>window.LJUD = window.LJUD.filter(l => !l.fil.includes('/musik/'));</script>

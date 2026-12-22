@@ -88,7 +88,7 @@ Väntar på godkännande på svenska: 078, 079, 081, 082, 086, 088. 040–051 (j
 - *Kotek* för katten i 077, eller *kotka* om hon uppfattas som kattungarnas mamma.
 - *Ciurk, ciurk* för mjölkstrålen.
 - *Szopik* för tvättbjörnen, och ljudorden *myju, myju* och *szoru, szoru*.
-- Serietitel till introt i 2D-böckerna, förslag *Historyjki o zwierzątkach!*.
+- ~~Serietitel till introt i 2D-böckerna~~ *Bajki o zwierzątkach!*, godkänd av Sanna 2026-12-22. Introt finns för elva djur (`../bilderbok-intro/intro-pl-<djur>.mp4`), och används bara i nya filmer (Sanna 2026-12-22): 020, 021, 024, 026, 027, 028, 049 och 058 släpps utan intro.
 
 ## Per avsnitt
 

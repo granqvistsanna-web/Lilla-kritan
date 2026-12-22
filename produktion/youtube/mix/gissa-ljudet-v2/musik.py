@@ -11,10 +11,10 @@ from pathlib import Path
 import numpy as np
 
 ROT = Path(__file__).resolve().parents[4]
-SPAR = Path(os.environ.get('MUSIK') or ROT / 'assets/ljud/musik/gissa-ljudet/gissa-ljudet-bad.m4a')
+SPAR = Path(os.environ.get('MUSIK') or ROT / 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a')   # Sannas val 2026-12-22
 SR = 48000
 NIVA = -23.5     # LUFS mellan lätena (lätena och rösten ligger kring -14,5)
-SANK = -6.        # dB under lätena och rösten
+SANK = float(os.environ.get('SANK') or -6)   # dB under lätena och rösten (musikinstrument: -18)
 NER, UPP = 0.7, 1.4    # sekunder: sänks klart innan ljudet börjar, stiger långsamt efter
 IHOP = 1.8        # kortare luckor än så hålls nere (annars pumpar musiken)
 IN, UT = 2.0, 3.0      # tonar in vid introts slut, ut under outrot

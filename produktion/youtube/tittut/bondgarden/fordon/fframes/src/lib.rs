@@ -200,6 +200,7 @@ pub struct Tittut {
     fyrkant: NodeId, fyrkant_rot: Quat, cirkel_pos: Vec3, knuff: f64, trill: f64,
     bukt: Vec<f64>, vicka: Vec<f64>, rulla: Vec<f64>,
     klump_t: [f64; 2], skaka: [f64; 2],
+    korn: Vec<Korn>, korn_farg: Vec<Rgb>, korn_nod: NodeId,
     /// titeln i himlen: bokstävernas noder och höjd
     bokstaver: Vec<(NodeId, f32)>,
     /// när kritringen börjar
@@ -248,6 +249,30 @@ fn trilla(p0: Vec3, u: f64) -> (Vec3, f64, f64) {
     (c(x, r + hopp, z), psi_e(v), phi2 + sd / r)
 }
 
+/// sanden på skopan (Sanna 2026-12-22 0:36: "make sand fall a bit more natural"): en liten hög av korn som rinner nerför skopans framsida,
+/// faller från läppen i en stråle och blir en låg hög på marken. Högen ligger mellan hjulen (smalare än hjulens insidor ±0,03), så grävskopan kör över den utan att gå igenom
+struct Korn { p: Vec3, r: f64, ordn: f64, mal: Vec3 }
+const KORN: usize = 2000;
+/// så länge korn släpper från högen (s), glider nerför skopan, och tyngdkraften (m/s², leksaksskala: långsammare än på riktigt så att barnet hinner se)
+const RINN: f64 = 0.95;
+const GLID: f64 = 0.38;
+const TYNGD: f64 = 1.9;
+/// skopans extra lutning framåt när den tömmer (grader)
+const TIPPA: f64 = -24.;
+fn kornen() -> (Vec<Korn>, Vec<Rgb>) {
+    let mut fr = 7u32; let mut sl = || { fr = (fr * 9301 + 49297) % 233280; fr as f64 / 233280. };
+    let ton = ["#D9B077", "#E3BF89", "#CDA068", "#C4965C", "#E8CA98"].map(hex);
+    (0..KORN).map(|_| {
+        let (a, d) = (sl() * 2. * PI, sl().sqrt()); let (x, z) = (d * a.cos(), d * a.sin());
+        let p = v3(0.028 * x, 0.019 * (1. - d * d).sqrt() * (0.85 + 0.15 * sl()), 0.0255 * z);
+        // de främsta (mot läppen) först, lite huller om buller
+        let ordn = 0.55 * sl() + 0.45 * (1. - x) / 2.;
+        let (b, e) = (sl() * 2. * PI, sl().powf(0.6)); let ut = if sl() < 0.12 { 1.5 } else { 1. };   // några rullar längre ut, bara i x-led
+        let mal = v3(0.055 * ut * e * b.cos(), 0.015 * (1. - e * e) * (0.25 + 0.75 * ordn), 0.024 * e * b.sin());
+        (Korn { p, r: 0.0014 + 0.0012 * sl() * sl(), ordn, mal }, ton[(sl() * 4.999) as usize])
+    }).unzip()
+}
+
 impl Tittut {
     pub fn new() -> Self {
         let dir = env!("CARGO_MANIFEST_DIR");
@@ -271,6 +296,8 @@ impl Tittut {
         let (fyrkant_rot, cirkel_pos) = (vl.scen[fyrkant].rotation, vl.scen[cirkel].position);
         let (mut knuff, mut trill) = (f64::MAX, f64::MAX);
         let skopa = grav.skopa.unwrap();
+        let (korn, korn_farg) = kornen();
+        let korn_nod = vl.scen.add(Node::instanced(Geometry::sphere(1., 8, 6), Material::standard(Rgb::linear(1., 1., 1.)).roughness(1.), Instances::default()).named("sandkorn"));
         let (hink_rot, cirkel_rot, hog_skala) = (vl.scen[hink].rotation, vl.scen[cirkel].rotation, vl.scen[hog].scale);
         let mut f = [traktor, grav, tipp];
 
@@ -423,11 +450,11 @@ impl Tittut {
             let mut s = b.sag(fram.max(f0 + b.langd[&tittut]) + 0.25, &format!("dar-ar-du-{n}"));
             f[nr].tut.push(s + 0.2); b.tut(s + 0.2, nr, 0.8);
             s += 0.8;
-            if nr == 1 {   // "Sand på skopan!": skopan skakar, sanden faller, armen ner
+            if nr == 1 {   // "Sand på skopan!": skopan skakar och tippar, sanden rinner av, armen ner
                 s = b.sag(s, "busig-1") + 0.2;
-                skaka = [s, s + 1.0]; klump_t[1] = s + 0.35; b.fx(s + 0.3, "sand", 0.7, json!({}));
-                f[1].arm(s + 1.0, s + 1.6, 0.);
-                s += 1.7;
+                skaka = [s, s + 1.4]; klump_t[1] = s + 0.3; b.fx(s + 0.35, "sand", 0.7, json!({})); b.fx(s + 1.0, "sand", 0.4, json!({}));
+                f[1].arm(s + 1.8, s + 2.4, 0.);
+                s += 2.5;
             }
             // 6. den kör ut ur bild, kameran står kvar; rundan slutar när den är ute (inte medan den syns)
             let ut1 = match nr {
@@ -480,7 +507,7 @@ impl Tittut {
         Tittut {
             rot, ljud, duration, scen: vl.scen, renderer: bild::renderer(), kam, f, hog, hink, cirkel, klump, skopa, hink_rot, cirkel_rot, hog_skala,
             fyrkant, fyrkant_rot, cirkel_pos, knuff, trill,
-            bukt, vicka, rulla, klump_t, skaka, bokstaver, iris,
+            bukt, vicka, rulla, klump_t, skaka, bokstaver, iris, korn, korn_farg, korn_nod,
         }
     }
 
@@ -502,13 +529,8 @@ impl Tittut {
             s[self.cirkel].rotation = q; s[self.cirkel].position = c + q * vec3(0., 0., KLOSS_TJ / 2.); }
         let rl: f64 = self.rulla.iter().map(|&t0| 0.06 * svang(t, t0, 2.4, 3.5)).sum();
         s[self.hink].rotation = self.hink_rot * Quat::from_rotation_x(rl as f32);
-        // sanden på skopan: syns från "ut", skakas av (skopan skakar) och faller
-        let [a0, a1] = self.klump_t;
-        let fall = if t > a1 { (t - a1) / 0.5 } else { 0. };
-        s[self.klump].visible = t >= a0 && fall < 1.;
-        s[self.klump].scale = Vec3::splat((1. - mjuk(fall)).max(0.01) as f32);
-        let sk = if t > self.skaka[0] && t < self.skaka[1] { 0.09 * ((t - self.skaka[0]) * 30.).sin() * (1. - del(self.skaka[0], self.skaka[1], t)) } else { 0. };
-        s[self.skopa].rotation = Quat::from_rotation_z(sk as f32);
+        s[self.skopa].rotation = Quat::from_rotation_z(self.skopvinkel(t) as f32);
+        self.sanden(&mut s, t);
         // titeln: bokstäverna poppar upp en i taget och gungar lite
         for (j, &(id, y0)) in self.bokstaver.iter().enumerate() {
             let e = studs((t - TITEL_T - 0.06 * j as f64) / 0.35);
@@ -518,6 +540,54 @@ impl Tittut {
             s[id].rotation = Quat::from_rotation_z((0.03 * (1.6 * t - 0.5 * j as f64).sin()) as f32);
         }
         self.renderer.render(&s, &self.kamera(t))
+    }
+
+    /// skopans vinkel (rad): skakar lite och tippar framåt medan sanden rinner av
+    fn skopvinkel(&self, t: f64) -> f64 {
+        let [a, b] = self.skaka;
+        let sk = if t > a && t < b { 0.06 * ((t - a) * 26.).sin() * (1. - del(a, b, t)) } else { 0. };
+        sk + TIPPA.to_radians() * (mjuk(del(a, a + 0.45, t)) - mjuk(del(b + 0.4, b + 1.0, t)))
+    }
+
+    /// sanden på skopan vid t: ligger i en hög, glider nerför framsidan, faller från läppen och landar i en låg hög på marken
+    fn sanden(&self, s: &mut Scene, t: f64) {
+        let [a0, a1] = self.klump_t;
+        // högen krymper när kornen släpper
+        let kvar = |t: f64| (1. - clamp((t - a1) / RINN)).powf(0.45);
+        let k = kvar(t);
+        s[self.klump].visible = t >= a0 && k > 0.02;
+        s[self.klump].scale *= (0.93 * k).max(0.01) as f32;
+        s[self.korn_nod].visible = t >= a0;
+        if t < a0 { return; }
+        let bas = s[self.klump].position;
+        let nu = s.world_matrix(self.skopa);
+        // skopans läge när ett korn lämnar läppen (grävskopan står still då)
+        let f = &self.f[1];
+        let da = |t: f64| { let (x, z) = f.pos(t);
+            Mat4::from_translation(v3(x, Y0 + spar(&f.y, t) + 0.12, z)) * Mat4::from_rotation_z(spar(&f.armv, t).to_radians() as f32)
+                * Mat4::from_translation(vec3(0.175, 0., 0.)) * Mat4::from_rotation_z(self.skopvinkel(t) as f32) };
+        // mitten på högen på marken: rakt under läppen när skopan är tippad
+        let mitt = { let l = da(a1 + 0.6).transform_point3(vec3(0.066, -0.056, 0.)); vec3(l.x + 0.03, Y0 as f32 + 0.002, l.z) };
+        let tr = self.korn.iter().map(|g| {
+            let t1 = a1 + RINN * g.ordn;   // släpper
+            let t2 = t1 + GLID;            // vid läppen
+            let start = bas + g.p * kvar(t.min(t1)) as f32;
+            let pos = if t < t2 {
+                let u = clamp((t - t1) / GLID).powf(1.6) as f32; let w = 1. - u;
+                // över hörnet och nerför framsidan, utanpå skopan
+                let (h, l) = (vec3(0.05, 0.014, start.z), vec3(0.066, -0.056, start.z));
+                nu.transform_point3(start * w * w + h * 2. * u * w + l * u * u)
+            } else {
+                let l = da(t2).transform_point3(vec3(0.066, -0.056, start.z)); let m = mitt + g.mal;
+                let (v0, h) = (0.2, (l.y - m.y) as f64);
+                let tid = (-v0 + (v0 * v0 + 2. * TYNGD * h).sqrt()) / TYNGD; let u = t - t2;
+                if u < tid { let q = (u / tid) as f32; vec3(lerp(l.x as f64, m.x as f64, q as f64) as f32, l.y - (v0 * u + TYNGD * u * u / 2.) as f32, l.z + (m.z - l.z) * q) }
+                else { m + vec3(0., (0.007 * g.ordn * (PI * clamp((u - tid) / 0.14)).sin()) as f32, 0.) }   // ett litet studs
+            };
+            Mat4::from_scale_rotation_translation(Vec3::splat(g.r as f32), Quat::IDENTITY, pos)
+        });
+        let inst = Instances::new(tr).colors(self.korn_farg.iter().copied());
+        if let Some(m) = s[self.korn_nod].mesh_mut() { m.instances = Some(inst.into()); }
     }
 
     fn kamera(&self, t: f64) -> Camera {

@@ -1,0 +1,109 @@
+{
+  "trumma": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-musikinstrument/ljud/trumma.m4a",
+    "langd": 2.0,
+    "x": 0.822,
+    "slag": [
+      0.02,
+      0.57,
+      1.12
+    ]
+  },
+  "piano": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-musikinstrument/ljud/piano.m4a",
+    "langd": 2.5,
+    "x": 0.977,
+    "slag": [
+      0.02,
+      0.38,
+      0.74,
+      1.1,
+      1.46
+    ]
+  },
+  "gitarr": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-musikinstrument/ljud/gitarr.m4a",
+    "langd": 5.0,
+    "x": 0.923,
+    "slag": [
+      0.02,
+      1.12,
+      2.22
+    ]
+  },
+  "trumpet": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-musikinstrument/ljud/trumpet.m4a",
+    "langd": 1.9,
+    "x": 1.0,
+    "slag": [
+      0.02,
+      0.34,
+      0.66
+    ]
+  },
+  "flojt": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-musikinstrument/ljud/flojt.m4a",
+    "langd": 2.5,
+    "x": 1.0,
+    "slag": [
+      0.02,
+      0.56,
+      1.1,
+      1.64
+    ]
+  },
+  "fiol": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-musikinstrument/ljud/fiol.m4a",
+    "langd": 2.4,
+    "x": 1.0,
+    "slag": [
+      0.03,
+      1.28,
+      1.68
+    ]
+  },
+  "triangel": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-musikinstrument/ljud/triangel.m4a",
+    "langd": 2.4,
+    "x": 0.881,
+    "slag": [
+      0.02
+    ]
+  },
+  "maracas": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-musikinstrument/ljud/maracas.m4a",
+    "langd": 1.9,
+    "x": 0.923,
+    "slag": [
+      0.02,
+      0.44,
+      0.86,
+      1.03,
+      1.2,
+      1.37
+    ]
+  },
+  "dragspel": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-musikinstrument/ljud/dragspel.m4a",
+    "langd": 4.75,
+    "x": 1.0,
+    "slag": [
+      0.02,
+      1.19,
+      2.12,
+      2.77
+    ]
+  },
+  "xylofon": {
+    "fil": "produktion/youtube/mix/gissa-ljudet-musikinstrument/ljud/xylofon.m4a",
+    "langd": 2.38,
+    "x": 1.0,
+    "slag": [
+      0.0,
+      0.32,
+      0.64,
+      0.96,
+      1.28
+    ]
+  }
+}

@@ -4,7 +4,7 @@
 # Utan argument skrivs …/kritig/dinoland-stenar-till-frukten-utan-kort.mp4 (kortet läggs på efteråt, se README). Ändra inte index.html under tiden.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
-SCEN=produktion/da2/stenar-till-frukten; UT=${1:-$SCEN/kritig/dinoland-stenar-till-frukten-utan-kort.mp4}; SLUT=${2:-202.85}; DEL=${3:-20}; F='film=hel&lang&kritig'
+SCEN=produktion/da2/stenar-till-frukten; UT=${1:-$SCEN/kritig/dinoland-stenar-till-frukten-utan-kort.mp4}; SLUT=${2:-223.65}; DEL=${3:-20}; F='film=hel&lang&kritig'
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 N=$(python3 -c "import math; print(math.ceil($SLUT/$DEL - 1e-6))")
 ko() { for ((i=$1; i<N; i+=2)); do

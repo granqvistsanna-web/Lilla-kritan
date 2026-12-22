@@ -99,7 +99,8 @@ fn sak_info(sak: &str) -> (&'static str, u32, &'static str, Liv) {
 }
 
 // ---------- ett streck: polylinje som kan ritas fram till en andel (som apple-porten) ----------
-struct Linje { p: Vec<(f32, f32)>, s: Vec<f32> }
+/// lyft[i]: kritan är lyft på väg till punkt i (nytt M i banan): inget streck, och den går dit tre gånger så fort
+struct Linje { p: Vec<(f32, f32)>, s: Vec<f32>, lyft: Vec<bool> }
 impl Linje {
     fn las(d: &str) -> Self {
         let mut tok: Vec<String> = vec![];
@@ -112,11 +113,12 @@ impl Linje {
         }
         if !cur.is_empty() { tok.push(cur); }
         let (mut p, mut i, mut cmd, mut start) = (vec![], 0, 'M', (0., 0.));
+        let mut nya = vec![];   // var nya drag börjar
         let num = |i: &mut usize| -> f32 { *i += 1; tok.get(*i - 1).and_then(|x| x.parse().ok()).unwrap_or(0.) };
         while i < tok.len() {
             if tok[i].chars().next().is_some_and(|c| c.is_ascii_alphabetic()) { cmd = tok[i].chars().next().unwrap(); i += 1; }
             match cmd {
-                'M' | 'L' => { let q = (num(&mut i), num(&mut i)); if cmd == 'M' { start = q; cmd = 'L'; } p.push(q); }
+                'M' | 'L' => { let q = (num(&mut i), num(&mut i)); if cmd == 'M' { start = q; cmd = 'L'; nya.push(p.len()); } p.push(q); }
                 'C' => {
                     let a = *p.last().unwrap_or(&(0., 0.));
                     let (b, c, e) = ((num(&mut i), num(&mut i)), (num(&mut i), num(&mut i)), (num(&mut i), num(&mut i)));
@@ -131,8 +133,9 @@ impl Linje {
             }
         }
         let mut s = vec![0.];
-        for w in p.windows(2) { s.push(s.last().unwrap() + (w[1].0 - w[0].0).hypot(w[1].1 - w[0].1)); }
-        Self { p, s }
+        let lyft: Vec<bool> = (0..p.len()).map(|i| i > 0 && nya.contains(&i)).collect();
+        for (i, w) in p.windows(2).enumerate() { s.push(s.last().unwrap() + (w[1].0 - w[0].0).hypot(w[1].1 - w[0].1) * if lyft[i + 1] { 0.33 } else { 1. }); }
+        Self { p, s, lyft }
     }
     fn langd(&self) -> f32 { *self.s.last().unwrap_or(&0.) }
     fn punkt(&self, k: f32) -> (f32, f32) {
@@ -140,14 +143,15 @@ impl Linje {
         let l = clamp(k) * self.langd();
         let i = self.s.partition_point(|&x| x < l).clamp(1, self.p.len() - 1);
         let u = if self.s[i] > self.s[i - 1] { (l - self.s[i - 1]) / (self.s[i] - self.s[i - 1]) } else { 1. };
-        (lerp(self.p[i - 1].0, self.p[i].0, u), lerp(self.p[i - 1].1, self.p[i].1, u))
+        let bage = if self.lyft[i] { 0.18 * (self.p[i].0 - self.p[i - 1].0).hypot(self.p[i].1 - self.p[i - 1].1) * (PI * u).sin() } else { 0. };   // lyft: i en liten båge
+        (lerp(self.p[i - 1].0, self.p[i].0, u), lerp(self.p[i - 1].1, self.p[i].1, u) - bage)
     }
     fn fram_till(&self, k: f32) -> String {
         let l = clamp(k) * self.langd();
         let mut d = format!("M{:.1} {:.1}", self.p[0].0, self.p[0].1);
         for i in 1..self.p.len() {
-            if self.s[i] >= l { let q = self.punkt(k); d += &format!("L{:.1} {:.1}", q.0, q.1); break; }
-            d += &format!("L{:.1} {:.1}", self.p[i].0, self.p[i].1);
+            if self.s[i] >= l { if !self.lyft[i] { let q = self.punkt(k); d += &format!("L{:.1} {:.1}", q.0, q.1); } break; }
+            d += &format!("{}{:.1} {:.1}", if self.lyft[i] { "M" } else { "L" }, self.p[i].0, self.p[i].1);
         }
         d
     }

@@ -113,3 +113,33 @@ Zebran är **vänd åt höger** hela stoppet (`spegel: true`, Sanna 22/12: *"Vä
 - **Nytt land:** `LANGT`, `HOJD`, `SAMLAD`, `LJUD` och replikernas längd i `slut.rs`, djuren i `main.rs`. Platserna räknas ur tiderna, så saken står rätt i bild när ordet kommer.
 - Kärnfiltren (`karna` m.fl.) ligger nu i dockan med dockans id, så att flera djur med olika `nyckel` kan vara i samma bild. Stoppen och vägen in är pixelidentiska med förut (fem jämförda bilder).
 - Hela avsnittet sätts ihop med [`satt-ihop.sh`](../../../avsnitt/104-bussen-till-savannen/film/satt-ihop.sh).
+
+## 106 Bussen till isen, stopp 1, sälen (`src/salen.rs`, `STOPP=salen`, 22/12)
+
+Samma tider och kamera som savannens stopp (`Tider::ny`), men eget landskap (`ISEN`, savannprovets `Prov::land`) och eget läge: sälen följer huvudets vridpunkt, hänger snett ner i hålet, hoppar upp (klippt mot hålets främre kant tills hela kroppen är ovanför) och glider 345 px på magen. Fart, höjd och hålets mått är konstanterna överst i filen.
+
+1. Plattan, här i mappen: `UTAN_NALLE=1 KAMERA=../nalle-flow/plattor/kamera STOPP=salen cargo run --release -q -- render -o ../nalle-flow/plattor/salen-utan-nalle.mp4` (`TIDER=1` skriver tiderna)
+2. Nallen, i `../nalle-flow`: `bash rendera-nalle.sh salen` (`gung` i `lagg-pa.py` vaggar nallen)
+3. Ljudet, i `../nalle-flow`: `python3 ljud/bygg-is.py salen ljud/salen.wav`, sedan läggs det på till `film/stopp-is-1.mp4`
+
+Kvar: sälens eget läte och isens melodi.
+
+### 106 stopp 3, valen (`src/valen.rs`)
+
+Samma steg som sälen, med `STOPP=valen`: plattan `../nalle-flow/plattor/valen-utan-nalle.mp4` (`UTAN_NALLE=1 KAMERA=…/plattor/kamera`), `rendera-nalle.sh valen`, `ljud/bygg-is.py valen` och ihop till `film/stopp-is-3.mp4`. Valen är storlek B (hojd 709) och klipps mot en vågig vattenlinje (`VATTEN`). Imman på rutan ligger i plattan (`val_imma`), pustarna i nallens mun i `lagg-pa.py` (`blas`).
+
+### 106 stopp 2, räven (`src/raven.rs`)
+
+Samma steg med `STOPP=raven`: `plattor/raven-utan-nalle.mp4`, `rendera-nalle.sh raven`, `ljud/bygg-is.py raven`, `film/stopp-is-2.mp4`. Räven klipps vid marken och, i dyket, vid högens form (`ravklipp`), så att den är nere i snön. `Lage::bara` ritar bara svansen eller huvudet. Snön på nosen och mellan öronen ritas i kod.
+
+### 106 stopp 4, isbjörnen (`src/isbjornen.rs`)
+
+Samma steg med `STOPP=isbjornen`: `plattor/isbjornen-utan-nalle.mp4`, `rendera-nalle.sh isbjornen`, `ljud/bygg-is.py isbjornen`, `film/stopp-is-4.mp4`. Egna tider (`tider`), eftersom stoppet har en replik till (38, *"En björn, precis som nallen!"*).
+
+- **Gömd:** innan snön rasar ritas bara en glugg i drivan (`gluggar`) där nosen och ögat syns, på björnens riktiga huvud. Resten av björnen ritas inte alls, så inget kan sticka ut. När snön rasar (`ras`) sjunker drivan ihop framför björnen.
+- **Nos mot nos:** `KONTAKT` är punkten på rutan (bildens px i helbild). Björnens plats räknas baklänges från den, så att nosspetsen hamnar exakt där, och samma tal står i `nos` i `lagg-pa.py`, 18 px till vänster (de vita kanterna får plats emellan), där nallen lutar sig 4 grader tills dess nosspets är i punkten. Ändra båda.
+- **Storleken** vid rutan är `H_RUTA` (560 fönster-px, drivan 340) och när den backat `H_BACK`.
+- **Snöfallet** ligger utanför rutan och följer med landskapet när bussen kör. Flingorna framför björnen tonas bort när den går fram till rutan.
+- **Nosavtrycket** (`bjorn_imma`) ligger på glaset i plattan, bakom nallen, och tonas bort när bussen tutar, innan björnens ansikte glider förbi bakom det.
+
+**Nallens ögonbryn** (Sanna 2026-12-22: *"Yes, keep them"*, sedan mjukare och **bara när känslan är stark**: när nallen är förvånad eller skrattar, annars syns de inte): lägena `av`, `glad` och `hapen` i `BRYN` i `lagg-pa.py`, tiderna per stopp i `bryn=[(från s, läge)]`. Stopp utan `bryn` ritas som förut.

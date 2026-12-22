@@ -14,6 +14,7 @@ pub const HAVET: Plats = Plats { ikon: include_bytes!("../media/vag.png"), ikon_
 
 - `ikon`: en png med vit kant i `media/` (Flow, klippt med `verktyg/egen_kant.py`), `ikon_hb` = höjd / bredd. Klara: `akacia`, `vag`, `gran`, `isberg`, `kaktus`, `palm`.
 - `karta`: platsens punkt i `media/varldskarta.jpg`, u (0–1 från vänster) och v (0–1 uppifrån). Ikonen står på punkten. Minst ca 1,2 rad (70°) från `HEMMA`, annars säger `new()` ifrån.
+- **`isen`** (106, 22/12): rakt norrut från `HEMMA` är vägen för kort, så punkten ligger på andra sidan Nordpolen (u 0,035, v 0,165, ca 1,24 rad) och bussen kör över polen. Isberget har tunn, slät vit kant (6 px av 640) och en mjuk skugga bakom (Sanna 22/12: *"polish white rim of iceberg a bit more polished and thin and shadow behind"*). Skuggan är ett eget kort, `Plats::skugga`, eftersom ikonens kort kastar alfa under 0,5.
 
 ## Rendera
 
@@ -51,6 +52,8 @@ bash ../../../verktyg/kritovergang/skarv.sh film/intro-havet.mp4 <avsnittet.mp4>
 - **Inga gnistor** (Sanna 21/12: *"remove sparkle from intro"*): gnistorna när bussen landar och när ikonen poppar är borttagna, liksom glimtljudet; popet och tutet är kvar.
 
 - **Klotet högre** (Sanna 21/12: *"raise glob a bit in intro and make less blue white space top"*): kameran sänks 0,14 (`KLOT_UPP`), mindre ju närmare ikonen den går, så att slutet är som förut.
-- **Himlen** (Sanna 21/12: *"add a bit of gradient subtle to intro sky"*): övertoning #A6D6F2 upptill, #CDEAF8 i mitten, ljus och lite varm #F2F8F4 vid horisonten.
+- **Himlen** (Sanna 21/12: *"add a bit of gradient subtle to intro sky"*): övertoning #74BDEE upptill (blåare sedan 22/12, Sanna: *"a bit more blue on top"*; förut #A6D6F2), #CDEAF8 i mitten, ljus och lite varm #F2F8F4 vid horisonten.
 
 **Nallen och ryggsäcken i bussen (21/12, Sanna: *"can bear sit inside the bus in intro and backpack too"*):** två platta kort (`media/nalle-sitter.png`, `media/ryggsack-brun.png`) innanför bussens vägg mot kameran, på samma ställen som i Vägen in (nallen till vänster i det bakre fönstret, ryggsäcken i det främre). De är barn till bussen, så de följer guppen och väggarna skymmer dem. `nalle-sitter.png` görs ur utsidan: rendera en bild med `NALLE_ENSAM=svart` och en med `NALLE_ENSAM=vitt` och räkna alfa ur skillnaden.
+
+- **Upphöjda länder** (Sanna 22/12: *"the country stick up a little bit, like it has a slight 3d effect, raised"*): länderna står 0,022 klotradier (`LAND_H`) över havet. Höjden kommer ur `data/hojd.bin`, som `python3 hojd.py` gör av `varldskarta.jpg` (kör om om kartan byts). Bussens axlar, vägstrecken, kritans spets och ikonen följer höjden. Gäller alla platser. 104:s färdiga film har det gamla introt (platt karta, ljusare himmel) tills `film/del-intro.mp4` renderas om.

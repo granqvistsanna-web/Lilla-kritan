@@ -6,9 +6,13 @@ Samma intro som HTML-scenen i mappen ovanför (`../index.html`, godkänd 2026-12
 ./render.sh rod                                   # intro-rod.mp4, titeln "Röda sången"
 ./render.sh turkos "Borsta, borsta" intro.mp4     # egen titel och fil
 ./render.sh turkos "Brush, Brush" intro-en.mp4 --en   # TINY CRAYON TV, 7,75 s
+# förhandsvisning, Sanna har inte valt jingel än:
+./render.sh turkos "Brush, Brush" intro-en.mp4 --en --jingel c   # ny engelsk jingel a, b eller c, 8,7 s
+./render.sh turkos "" intro-de.mp4 --de               # KLEINE KREIDE, bara instrument, 8,7 s (--jingel a|b|c, annars c)
+./render.sh turkos "" intro-pl.mp4 --pl               # MAŁA KREDKA, samma jinglar
 ```
 
-Filmen har jingeln och effekterna färdigmixade (1920×1080, 30 fps, 8,7 s = 261 bildrutor, engelska 233). En rendering tar ca 15 s. Färgerna och deras titlar står i `FARGER` i `src/lib.rs`, tiderna i `SV` och `EN`. Skriptet skickar valen som `FARG`, `TITEL` och `SPRAK`.
+Filmen har jingeln och effekterna färdigmixade (1920×1080, 30 fps, 8,7 s = 261 bildrutor, engelska med gamla jingeln 233). En rendering tar ca 15 s. Färgerna och deras titlar står i `FARGER` i `src/lib.rs`, tiderna i `SV` och `EN`. Skriptet skickar valen som `FARG`, `TITEL`, `SPRAK` och `JINGEL`; `sprak()` i `src/lib.rs` säger vilket namn, vilka tider och vilken jingel det blir. När Sanna har valt en ny engelsk jingel: gör den till `("en", None)` där.
 
 En bild eller ett ark utan att rendera filmen (från den här mappen):
 
@@ -29,3 +33,11 @@ FARG=rod cargo run --release -- strip all -n 12
 - Alla filter räknar i sRGB utom `papper`: fframes gör om bruset i `feDisplacementMap` annars, och då blir line boil sned.
 - `rit_bana` är en egen kopia av kritans ritkod, för att `kritan::kritan_ritar::bana` saknar vikt per streck (`vikt` i `verktyg/kritan-ritar.js`).
 - `media/fredoka-600.ttf` är Fredoka (OFL) låst till vikt 600.
+- `media/fredoka-pl-600.ttf` används bara för de polska titlarna. Fredoka har ó, ł och Ł men inte ą ć ę ń ś ź ż; `fredoka-pl.py` ritar dem på Fredokas egna bokstäver med måtten från `verktyg/miniatyr.js`.
+- Nya jinglar, tyska och polska: Fia ligger framför kritan och håller sig två bokstäver bakom den, som i det engelska introt (`fia_framfor`).
+- De tyska och polska titlarna i `FARGER` är förslag. Tyskan följer reglerna i skillen `tysk-putsning`; ingen tysk- eller polsktalande har läst dem.
+- Tiderna för titel, blommor och kritsvep är de svenska (`SV`). Granskat i rutor 6 gånger/s: kritan täcker aldrig Fia. Med den längsta polska titeln, "Pomarańczowa piosenka", går kritans bakände lite ut ur bild när den väntar.
+
+## Förhandsvisningarna i `film/ny-jingel/`
+
+`intro-turkos-en-jingel-<a|b|c>.mp4`, `intro-turkos-de-jingel-<a|b|c>.mp4` och `intro-turkos-pl-jingel-c.mp4`. Polska med a och b låter likadant som de tyska.

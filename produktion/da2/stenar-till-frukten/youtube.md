@@ -1,6 +1,6 @@
 # YouTube – Dinoland 1: Dinon vill ha frukt
 
-**Film:** `kritig/dinoland-stenar-till-frukten.mp4` (3:29, med prenumerera-kortet)
+**Film:** `kritig/dinoland-stenar-till-frukten.mp4` (3:49, med prenumerera-kortet)
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
 
@@ -28,8 +28,9 @@ En liten berättelse för små barn om att försöka igen, hjälpas åt och dela
 2:01 Titta, där kommer lilla dinon!
 2:15 Dinorna delar på frukten
 2:32 Kan lilla dinon också?
-2:53 En sten i taget
-3:07 Högst upp, båda två!
+3:00 Kritan ritar fler stenar
+3:13 Räkna till sex
+3:28 Högst upp, båda två!
 
 Dinoland är en ny serie från Lilla Kritan, med dinosaurier, kritan och små äventyr.
 

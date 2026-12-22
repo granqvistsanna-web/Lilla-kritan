@@ -1,0 +1,187 @@
+{
+ "a": {
+  "positive_global_styles": [
+   "toddler TV show intro jingle",
+   "98 BPM",
+   "bright and cheerful",
+   "warm and friendly",
+   "catchy singable melody",
+   "C major",
+   "ukulele",
+   "glockenspiel",
+   "hand claps",
+   "soft upright bass",
+   "warm female vocal singing in American English"
+  ],
+  "negative_global_styles": [
+   "heavy drums",
+   "synth pads",
+   "electronic",
+   "hectic",
+   "dark",
+   "distorted guitar",
+   "male vocal",
+   "spoken word",
+   "autotune"
+  ],
+  "sections": [
+   {
+    "section_name": "Sung jingle",
+    "duration_ms": 5000,
+    "lines": [
+     "Wiggle, scribble, one, two, three,",
+     "Tiny Crayon TV! Come and see!"
+    ],
+    "positive_local_styles": [
+     "two beat instrumental pickup, then the vocal",
+     "clear happy vocal, every word easy to hear",
+     "the melody lands on the last word",
+     "ukulele strum and hand claps"
+    ],
+    "negative_local_styles": [
+     "long intro",
+     "humming",
+     "repeated lines"
+    ]
+   },
+   {
+    "section_name": "Instrumental tail",
+    "duration_ms": 4000,
+    "lines": [],
+    "positive_local_styles": [
+     "instrumental only",
+     "glockenspiel answers the melody",
+     "one last ukulele chord that rings out"
+    ],
+    "negative_local_styles": [
+     "vocals",
+     "fade into new section"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "positive_global_styles": [
+   "toddler TV show intro jingle",
+   "98 BPM",
+   "bright and cheerful",
+   "warm and friendly",
+   "catchy singable melody",
+   "G major",
+   "toy piano",
+   "marimba",
+   "pizzicato strings",
+   "shaker",
+   "group of young children singing together in American English"
+  ],
+  "negative_global_styles": [
+   "heavy drums",
+   "synth pads",
+   "electronic",
+   "hectic",
+   "dark",
+   "distorted guitar",
+   "male vocal",
+   "spoken word",
+   "autotune"
+  ],
+  "sections": [
+   {
+    "section_name": "Sung jingle",
+    "duration_ms": 5000,
+    "lines": [
+     "Wiggle, scribble, one, two, three,",
+     "Tiny Crayon TV! Come and see!"
+    ],
+    "positive_local_styles": [
+     "two beat instrumental pickup, then the vocal",
+     "clear happy vocal, every word easy to hear",
+     "the melody lands on the last word",
+     "toy piano and marimba",
+     "children sing in unison"
+    ],
+    "negative_local_styles": [
+     "long intro",
+     "humming",
+     "repeated lines"
+    ]
+   },
+   {
+    "section_name": "Instrumental tail",
+    "duration_ms": 4000,
+    "lines": [],
+    "positive_local_styles": [
+     "instrumental only",
+     "marimba repeats the tune once",
+     "pizzicato ta-da ending"
+    ],
+    "negative_local_styles": [
+     "vocals",
+     "fade into new section"
+    ]
+   }
+  ]
+ },
+ "c": {
+  "positive_global_styles": [
+   "toddler TV show intro jingle",
+   "98 BPM",
+   "bright and cheerful",
+   "warm and friendly",
+   "catchy singable melody",
+   "F major",
+   "melodica",
+   "banjo",
+   "brushes",
+   "upright bass",
+   "bright young female vocal singing in American English, playful"
+  ],
+  "negative_global_styles": [
+   "heavy drums",
+   "synth pads",
+   "electronic",
+   "hectic",
+   "dark",
+   "distorted guitar",
+   "male vocal",
+   "spoken word",
+   "autotune"
+  ],
+  "sections": [
+   {
+    "section_name": "Sung jingle",
+    "duration_ms": 5000,
+    "lines": [
+     "Wiggle, scribble, one, two, three,",
+     "Tiny Crayon TV! Come and see!"
+    ],
+    "positive_local_styles": [
+     "two beat instrumental pickup, then the vocal",
+     "clear happy vocal, every word easy to hear",
+     "the melody lands on the last word",
+     "bouncy banjo and brushes",
+     "the melody climbs step by step on one, two, three"
+    ],
+    "negative_local_styles": [
+     "long intro",
+     "humming",
+     "repeated lines"
+    ]
+   },
+   {
+    "section_name": "Instrumental tail",
+    "duration_ms": 4000,
+    "lines": [],
+    "positive_local_styles": [
+     "instrumental only",
+     "melodica plays the tune once",
+     "banjo ta-da and a last chord that rings out"
+    ],
+    "negative_local_styles": [
+     "vocals",
+     "fade into new section"
+    ]
+   }
+  ]
+ }
+}

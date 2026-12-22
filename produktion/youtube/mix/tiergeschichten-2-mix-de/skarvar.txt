@@ -1,10 +1,10 @@
 178.600 Rate mal: Ball
 201.866 Der Hund spielt
-424.266 Rate mal: Schwein
-448.766 Das Schwein badet
-708.666 Rate mal: Bus
-735.133 Der Hase geht zur Zahnärztin
-1047.633 Rate mal: Zug
-1072.633 Der Hase geht aufs Töpfchen
-1344.433 Rate mal: Igel
-1366.300 Gute Nacht, kleiner Fuchs
+419.066 Rate mal: Schwein
+443.566 Das Schwein badet
+697.966 Rate mal: Bus
+724.433 Der Hase geht zur Zahnärztin
+1031.733 Rate mal: Zug
+1056.733 Der Hase geht aufs Töpfchen
+1323.333 Rate mal: Igel
+1345.200 Gute Nacht, kleiner Fuchs

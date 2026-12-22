@@ -14,7 +14,7 @@ Barnet hör ett ljud, ser en kritsiluett växa fram, gissar och får svaret. Lju
 |---|---|---|
 | 1. Lyssna | Tomt papper, kritan väntar | Ljudet, *"Hör du?"*, ljudet igen |
 | 2. Fråga | Kritan väntar | *"Vem låter så?"* om djur, *"Vad låter så?"* om saker |
-| 3. Rita | Kritan ritar konturen i ett drag och fyller hela formen med samma krita, 5–6 s. Fyllningens drag går i **samma riktning som kritstrecken i siluetten (38°)** och har kritig kant (Sanna 2026-12-22) | Mjukt kritljud |
+| 3. Rita | Kritan ritar konturen i ett drag och fyller hela formen med samma krita, 5–6 s. Fyllningens drag går i **samma riktning som kritstrecken i siluetten (38°)** och har kritig kant. Kritan målar **bara inne i formen**, del för del (kroppen, sedan ett ben i taget, runt hålen), och lyfter i en liten båge mellan delarna (Sanna 2026-12-22: *"the crayon should draw in shape"*). `fyllning()` i v2:s `prep.py` och `Linje` med `lyft` i `lib.rs` | Mjukt kritljud |
 | 4. Gissa | Siluetten står still, **minst 4 s** | Bara musiken |
 | 5. Svar | Färgbilden tonar fram i exakt samma kontur | *"En ko!"* |
 | 6. Ljudet igen | Ett litet hopp | *"Kon säger muu."*, sedan ljudet |
@@ -39,12 +39,16 @@ Sedan ca 0,6 s tomt papper, och nästa omgång börjar på samma papper.
 - Inga ord i ljudprompterna som kan läsas upp. Kontrollera varje tagning med whisper.
 
 **Musiken**
-- Ett enda spår under hela filmen. Det börjar aldrig om vid en ny teckning och sänks mjukt, 6 dB, under ljudet och rösten.
+- Ett enda långt spår under hela filmen, från introts slut till outrots slut. Det spelar vidare över flera teckningar och börjar **aldrig** om vid en ny teckning. Det sänks mjukt, 6 dB, under ljudet och rösten.
+- **Spåret:** `assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a`, glatt men inte för piggt, 76 BPM, 4:13, loopas utan skarv. **Sannas val 2026-12-22, standard i alla Gissa-mixar** (`SPAR` i `gissa-ljudet-v2/musik.py`). `MUSIK=<fil>` väljer ett annat spår för en enda film.
+- Reserver i samma mapp, används inte: `glad/gissa-glad-piano.m4a` (86 BPM), `lugn/gissa-ljudet-lugn.m4a` (70 BPM, glesare) och det första spåret `gissa-ljudet-bad.m4a` (75 BPM).
+- Klippen renderas **utan** musik. Musiken läggs på en gång, när hela filmen är ihopsatt.
 - Nivåer i version 2: hela filmen ca −17 LUFS, musiken ca −23 LUFS i pauserna, gissningsljuden 10–13 dB över musiken, toppen högst −1 dBFS.
-- Ingen ny musik per film. Spåret till version 2 återanvänds (`assets/ljud/musik/gissa-ljudet/`).
+- Ingen ny musik per film. Spåren i `assets/ljud/musik/gissa-ljudet/` återanvänds.
 
 **Övergångar**
-- Inget kritsvep mellan teckningarna. Högst tre i filmen: efter introt, mellan två delar och före outrot.
+- Inget kritsvep mellan teckningarna: rak skarv på samma tomma papper. Högst tre i filmen: efter introt, mellan två delar och före outrot.
+- **Gäller också mixarna i 16:9 med Gissa teckningen** (Sanna 2026-12-22: *"for the mixes"*). `produktion/youtube/mix/gissa-bygg.sh` gör det själv: svep bara där en ny del börjar (en färg i `DELAR`) och ett enda musikspår. Klippens bild återanvänds, bara ljudet blandas om utan deras egen musik. Bygget stoppar om ett klipp eller en undertext är äldre än scenen, och säger vad som ska göras om. Publicerade mixar byggs inte om. ABC-mixarna har en egen ordning och påverkas inte.
 - Outrot slutar när figurerna har sjunkit ner och papperet är tomt, **ingen logotyp** (Sanna 2026-12-22: *"this looks ugly remove it"*). `window.UTAN_LOGO = true` i `outro/index.html`.
 
 **Språk och innehåll**
@@ -279,7 +283,7 @@ Accept only if all are true:
 - The guessing pause is at least 4.0 s for every thing.
 - The music starts once and never restarts, checked in the finished audio.
 - No crayon sweep between drawings, at most three in the film.
-- The crayon fill runs in the same direction as the strokes in the silhouette (38 degrees), and the outro has no logo.
+- The crayon fill runs in the same direction as the strokes in the silhouette (38 degrees) and stays inside the shape: the crayon paints part by part and lifts between parts, never across empty paper. The outro has no logo.
 - Every sound fits the exact picture shown (a jet picture has a jet sound).
 - Every guess sound is at least 9 dB louder than the music, the film is about -17 LUFS with peaks at -1 dBFS or lower, and no narrator line is cut or overlaps another.
 - bash verktyg/qa-film.sh <film.mp4> gives no unexplained flags.

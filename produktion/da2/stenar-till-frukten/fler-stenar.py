@@ -3,11 +3,11 @@
 #   python3 fler-stenar.py
 import importlib.util, json, os, subprocess, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageEnhance
 from scipy import ndimage
 HAR = os.path.dirname(os.path.abspath(__file__)); P = lambda f: os.path.join(HAR, 'kritig', f)
 sys.argv = [sys.argv[0]]; sp = importlib.util.spec_from_file_location('nya', os.path.join(HAR, 'nya-stenar.py')); nya = importlib.util.module_from_spec(sp); sp.loader.exec_module(nya)
-src = Image.open(P('stenar-fler-flow.jpeg')).convert('RGB')
+src = Image.open(P('stenar-fler-flow.jpeg')); src = ImageEnhance.Color(src.convert('RGB')).enhance(0.7)   # svagare ton: sten först, färg sedan
 if src.width < 2000: src = src.resize((src.width * 2, src.height * 2), Image.LANCZOS)
 rgba, mask = nya.klipp(np.asarray(src)); lab, n = ndimage.label(mask)
 st = ndimage.sum(mask, lab, range(1, n + 1)); ids = sorted(np.argsort(-st)[:4] + 1, key=lambda i: ndimage.find_objects(lab == i)[0][1].start); ut = []

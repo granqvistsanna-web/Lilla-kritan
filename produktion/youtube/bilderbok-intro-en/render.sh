@@ -5,6 +5,7 @@
 #   ./render.sh musen-mille jul      → julintrot (rött omslag, snö, paket) → ../bilderbok-intro/intro-en-jul-musen-mille.mp4
 #   ./render.sh raven-rut turkos 0.4 2.6 4.1   → stillbilder i stills/
 #   SPRAK=de ./render.sh raven-rut   → tyska "Kleine Tiergeschichten!": ../bilderbok-intro/intro-de-raven-rut.mp4 + -effekter.wav
+#   SPRAK=pl ./render.sh raven-rut   → polska "Bajki o zwierzątkach!" (Mała Kredka, 2026-12-22): ../bilderbok-intro/intro-pl-raven-rut.mp4 + -effekter.wav
 set -e -o pipefail
 cd "$(dirname "$0")"
 R=../../three-rum/render.mjs   # three.js-versionen (4/12); 2D-versionen: aldre/index-2d.html med 023:s render.mjs

@@ -1,0 +1,16 @@
+33-vem-ar-det-3  [curious] Vem är det där?
+34-en-hona  [happy] En höna!
+35-honan-pickar  [warm] Hönan pickar i gruset.
+36-en-kyckling  [surprised] Oj, och en liten kyckling!
+37-nallen-nickar  [laughs] Nallen nickar med!
+38-hej-da-honan  [happy] Hej då, hönan!
+39-nu-aker-vi-4  [cheerful] Nu åker vi!
+40-bussen-stannar  [surprised] Oj! Nu stannar bussen.
+41-vem-star-dar  [curious] Vem är det där?
+42-ett-lamm  [happy] Ett lamm!
+43-mitt-pa-vagen  [surprised] Oj, mitt på vägen!
+44-vill-lammet-aka-med  [curious] Vill lammet åka med?
+45-lammet-bredvid-nallen  [happy] Nu sitter lammet bredvid nallen.
+46-nallen-blir-glad  [laughs] Nallen blir glad!
+47-de-aker-tillsammans  [warm] De åker tillsammans.
+48-nu-aker-vi-6  [cheerful] Nu åker vi!

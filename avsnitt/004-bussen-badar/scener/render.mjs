@@ -5,6 +5,7 @@
 //   node render.mjs <scenmapp> --en                   -> engelska versionen, tajmad till ../en/sang.m4a via ../en/rader.txt (kit.js ?en):
 //        <scen>-en.mp4, <scen>-en-effekter.wav, stills-en/ (med --staende: <scen>-staende-en.mp4). Utan --en är allt som förut.
 //   node render.mjs <scenmapp> --bara-ljud            -> bara <scen>-effekter.wav (skrivs också efter varje hel rendering)
+//        --bara-ljud --ut <fil.wav> [--utan-musik]    -> samma ljud till en egen fil, för Gissa utan musiken
 //   node render.mjs <scenmapp> --mix [--sist]         -> Gissa i mixarna (?mix, ?sist): <scen>(-liggande)-mix(-sist)(-en).mp4
 //   node render.mjs <scenmapp> --mix --ljudforst      -> Gissa ljudet (?ljudforst): lätet före ritandet, <scen>(-liggande)-mix-ljud(-sist)(-en).mp4
 //   node render.mjs <scenmapp> --liggande             -> Gissa teckningen i 16:9 (1920×1080, ?liggande): <scen>-liggande(-en).mp4, stills-liggande/
@@ -31,6 +32,7 @@ const en = args.includes('--en') && !!args.splice(args.indexOf('--en'), 1);   //
 const de = args.includes('--de') && !!args.splice(args.indexOf('--de'), 1);   // Gissa: ?de, tyska repliker, <scen>-staende-de.mp4
 const pl = args.includes('--pl') && !!args.splice(args.indexOf('--pl'), 1);   // Gissa: ?pl, polska repliker, <scen>-staende-pl.mp4
 const kort = args.includes('--kort') && !!args.splice(args.indexOf('--kort'), 1);   // julkalenderns Shorts: ?kort = mini-kalendern som intro (lucka.js), <scen>-staende-kort.mp4
+const utanMusik = args.includes('--utan-musik') && !!args.splice(args.indexOf('--utan-musik'), 1);   // Gissa: ljudlistans poster med musik: true tas bort (mixarna har ett enda spår, gissa-bygg.sh)
 const baraLjud = args.includes('--bara-ljud') && !!args.splice(args.indexOf('--bara-ljud'), 1);
 // --kvalitet: rutorna som PNG (ingen JPEG-blockighet i kritkornet) och x264 med crf 15, slow, tune animation. Ca dubbelt så långsamt.
 const kvalitet = args.includes('--kvalitet') && !!args.splice(args.indexOf('--kvalitet'), 1);
@@ -71,7 +73,7 @@ if (ts.length) {
   if (LANGD) { console.log(JSON.stringify({ langd: till - fran, fps: FPS, ut, oppen })); process.exit(0); }
   // Ljud: sångbiten (scenens t = 0 är sångens sang[0], tonas ut vid sang[1], sedan tystnad) + effekterna ur kit.ljud,
   // var och en fördröjd till sin tid, −8 dB × vol, loopar kortade med uttoning. Tysta (saknade) effekter hoppas över.
-  const effekter = ljud.filter(c => c.fil && c.t < till && c.t + (c.langd ?? 30) > fran);
+  const effekter = ljud.filter(c => c.fil && !(utanMusik && c.musik) && c.t < till && c.t + (c.langd ?? 30) > fran);
   const effektKedja = (ingang, kedja, namn, forst) => {
     for (const c of effekter) {
       const i = namn.length + forst, borja = +Math.max(0, fran - c.t).toFixed(3), fade = c.fade ?? 0.3;   // avrundat: 1e-14 kan ffmpeg inte läsa (ABC C bit 7, 2026-12-06)
@@ -98,7 +100,7 @@ if (ts.length) {
       '-map', '[a]', '-t', till - fran, '-c:a', 'pcm_s16le', wav].map(String));
   };
   // Bara effekterna (ingen sång), exakt scenens längd: <scen>-effekter.wav, som sammanslagningen lägger under hela sången.
-  const effektWav = () => { const wav = join(dir, `${basename(dir)}${X}-effekter.wav`); ljudWav(false, wav); console.log(wav); };
+  const effektWav = () => { const wav = UT ?? join(dir, `${basename(dir)}${X}-effekter.wav`); ljudWav(false, wav); console.log(wav); };
   if (baraLjud) { effektWav(); await b.close(); server.close(); process.exit(0); }
   const harLjud = sang || effekter.length, tmpWav = ut.replace(/\.mp4$/, '-ljud.tmp.wav');
   if (harLjud) ljudWav(true, tmpWav);

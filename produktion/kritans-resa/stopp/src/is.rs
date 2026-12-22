@@ -27,15 +27,11 @@ pub fn imma<'a>(x: f64, y: f64, r: f64, u: f64, kvar: f64) -> Svgr<'a> {
     if u <= 0. || kvar <= 0. { return Svgr::empty(); }
     // växer klart på 0,9 s; krymper inåt från kanten samtidigt som den tonas bort
     let rr = r * mjuk(u / 0.9) * (0.35 + 0.65 * kvar);
-    let mut ut: Vec<Svgr<'a>> = vec![];
-    for k in 0..7 { let k = k as f64;
-        let rad = rr * (1. - 0.12 * k);
-        let ox = 6. * sl(k + 11.) - 3.;
-        let oy = 6. * sl(k + 19.) - 3.;
-        let o = 0.11 * kvar * (0.8 + 0.4 * sl(k + 31.));
-        ut.push(fframes::svgr!(<circle cx={x + ox} cy={y + oy} r={rad} fill="#EEF6FB" opacity={o} />));
-    }
-    fframes::svgr!(<g>{ut}</g>)
+    // en enda mjuk toning: inga ringar och ingen hård kant mot mörka djur
+    fframes::svgr!(<g opacity={0.72 * kvar}>
+        <radialGradient id="imma"><stop offset="0" stop-color="#EEF6FB" stop-opacity="1" /><stop offset="0.45" stop-color="#EEF6FB" stop-opacity="0.82" /><stop offset="0.75" stop-color="#EEF6FB" stop-opacity="0.32" /><stop offset="1" stop-color="#EEF6FB" stop-opacity="0" /></radialGradient>
+        <circle cx={x} cy={y} r={1.15 * rr} fill="url(#imma)" />
+    </g>)
 }
 
 // ballistisk droppe: None före avfärd och efter landning, annan (x, y)

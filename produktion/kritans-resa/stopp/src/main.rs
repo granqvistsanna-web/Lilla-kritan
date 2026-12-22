@@ -11,6 +11,10 @@ fn main() -> ExitCode {
     let val = std::env::var("STOPP").unwrap_or_default();
     if val == "form" { let f = kresa_stopp::formlek::Formlek::new(); if std::env::var("TIDER").is_ok() { f.skriv(); } return kor(&f); }
     if val == "is" { return kor(&kresa_stopp::is::IsProv); }   // isens effekter (106), src/is.rs
+    if val == "salen" { return kor(&StoppFilm::new(kresa_stopp::salen::SALEN, None)); }   // 106 stopp 1, src/salen.rs
+    if val == "raven" { return kor(&StoppFilm::new(kresa_stopp::raven::RAVEN, None)); }   // 106 stopp 2, src/raven.rs
+    if val == "valen" { return kor(&StoppFilm::new(kresa_stopp::valen::VALEN, None)); }   // 106 stopp 3, src/valen.rs
+    if val == "isbjornen" { return kor(&StoppFilm::new(kresa_stopp::isbjornen::ISBJORNEN, None)); }   // 106 stopp 4, src/isbjornen.rs
     let mut giraffen = StoppFilm::new(GIRAFFEN, None);
     let mut lejonet = StoppFilm::new(LEJONET, Some(&giraffen));
     let mut zebran = StoppFilm::new(ZEBRAN, Some(&lejonet));

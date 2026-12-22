@@ -7,13 +7,14 @@
 <mapp>/lager-spec.json:
   "ark": "dockark.jpeg",                klistermärken med vit kant på ljusblå botten
   "bitar": {"body": [fx, fy], ...},     bitens ungefärliga mitt på arket (andel)
+  "egna": {"huvud": "huvud-fram.jpeg"}  bitar som ligger ensamma på en egen bild
   "lager": ["svans", ..., "huvud"],     bakifrån och fram
   "delar": {"body": {"bit": "body", "hojd": px, "fast": [fx, fy], "plats": [x, y], "vrid": grader moturs, "spegla": false, "mork": 1, "smal": 1}}
         fast = vridpunkten i bitens ruta, plats = var den hamnar i riggens 1024; "bit" utelämnas om den heter som delen
   "kopplad": {"nabb-under": "huvud"},   följer en annan dels vridning
   "sjalvkant": [...]                    delar vars vita kant tas bort där de ligger på en annan del (bara kritlinjen)
   "bakom_gren": ["svans"]               delar som hänger bakom grenen eller lianen (först i "lager")
-  "ansikte": {"pa": "huvud", "oga": [fx, fy, r], "kind": [fx, fy, r], "mun": [fx, fy, bredd]}   andel av delens ruta, r och bredd av bredden
+  "ansikte": {"pa": "huvud", "oga": [fx, fy, r], "kind": [fx, fy, r], "mun": [fx, fy, bredd], "mun_lyft": 0}   (oga och kind får vara listor av flera) andel av delens ruta, r och bredd av bredden
   "poser": [{}, {"huvud": 8, "bl": 0}]  proven i prov.jpg: grader per del, bl 0 = blundar, "dolj": [delar], "visa": [delar]
   "prov_lian": x / "prov_gren": y       ritar en lian eller gren bakom djuret i provbilderna (scenen har sin egen)
 """
@@ -72,6 +73,7 @@ def kant_(a, utan):
 
 def bygg(m, namn):
     S = json.load(open(m / 'lager-spec.json')); (m / 'cut').mkdir(exist_ok=True); b = bitar(m / S['ark'], S['bitar'])
+    for k, f in S.get('egna', {}).items(): b[k] = bitar(m / f, {k: [.5, .5]})[k]
     A = {k: lagg(b[d.get('bit', k)], d) for k, d in S['delar'].items()}
     for k, a in A.items():
         utan = tunn_kant.fyllning(A[S['sjalvkant'][k]]) if k in S.get('sjalvkant', {}) else None
@@ -80,11 +82,12 @@ def bygg(m, namn):
         if al: print('OBS: går utanför riggens ruta:', k)
     f = S['ansikte']; ys, xs = np.nonzero(A[f['pa']][..., 3] > 128); x0, y0, w, h = xs.min(), ys.min(), np.ptp(xs), np.ptp(ys)
     q = lambda t: [round(x0 + t[0] * w), round(y0 + t[1] * h), round(t[2] * w)]
+    fl = lambda v: [q(t) for t in (v if isinstance(v[0], list) else [v])]
     R = {'storlek': N, 'skugga': SKUGGA, 'lager': S['lager'], 'kopplad': S.get('kopplad', {}), 'ansikte_pa': f['pa'],
          'delar': {k: {'fil': f'cut/{namn}-{k}.png', 'vridpunkt': d['plats']} for k, d in S['delar'].items()},
-         'oga': [q(f['oga'])], 'oga_hojd': 1.2, 'kinder': [q(f['kind'])] if 'kind' in f else [], 'kind_farg': f.get('kind_farg', '#EE8C95'),
+         'oga': fl(f['oga']), 'oga_hojd': 1.2, 'kinder': fl(f['kind']) if 'kind' in f else [], 'kind_farg': f.get('kind_farg', '#EE8C95'),
          'dolda': S.get('dolda', []), 'bakom_gren': S.get('bakom_gren', [])}
-    if 'mun' in f: R |= {'mun': q(f['mun']), 'mun_stil': {'farg': f.get('mun_farg', '#4A3328'), 'tjock': 5, 'djup': 10, 'lyft': 7}}
+    if 'mun' in f: R |= {'mun': q(f['mun']), 'mun_stil': {'farg': f.get('mun_farg', '#4A3328'), 'tjock': 5, 'djup': 10, 'lyft': f.get('mun_lyft', 7)}}
     json.dump(R, open(m / f'{namn}-rigg.json', 'w'), indent=1)
     return S
 

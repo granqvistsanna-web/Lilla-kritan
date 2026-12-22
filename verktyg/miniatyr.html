@@ -392,11 +392,14 @@ const MINIATYRER = [
   { id:'gissa-ljudet-v2', ut:'produktion/youtube/mix/gissa-ljudet-v2/thumbnail', bild:'produktion/youtube/mix/gissa-ljudet-v2/thumbnail/miniatyr-utan-text.png', farg:'#D9452B',   // 2026-12-22: Gissa ljudet v2, ugglan och kons kritsiluett ur gissa-siluett (thumbnail/hjalte.py)
     sv:{ tid:'9:49', lar:'Lär dig djurljud', titel:['Gissa','ljudet!'], yt:'Gissa ljudet! 🦉🚂 Lär dig djurljud och fordon för små barn | lilla kritan' },
     en:{ tid:'10:21', lar:'Animal Sounds', titel:['Guess the','Sound!'], yt:'Guess the Animal Sound! 🦉🚂 Learn Animal and Vehicle Sounds for Toddlers | Tiny Crayon TV' } },
+  { id:'gissa-ljudet-musik', ut:'produktion/youtube/mix/gissa-ljudet-musikinstrument/thumbnail', bild:'produktion/youtube/mix/gissa-ljudet-musikinstrument/thumbnail/miniatyr-utan-text.png', farg:'#7A4BB5',   // 2026-12-22: Gissa ljudet: musikinstrument, trumman och gitarrens kritsiluett (thumbnail/hjalte.py)
+    sv:{ tid:'5:29', lar:'Lär dig instrument', titel:['Gissa','ljudet!'], yt:'Gissa ljudet: musikinstrument – 10 ljud för små barn 🥁🎺' },
+    en:{ tid:'5:46', lar:'Learn Instruments', titel:['Guess the','Sound!'], yt:'Guess the Sound: Musical Instruments – 10 Sounds for Toddlers 🥁🎺' } },
   { id:'tiergeschichten-mix-de', ut:'produktion/youtube/mix/tiergeschichten-mix-de/thumbnail', bild:'avsnitt/052-zebran-klar-pa-sig/thumbnail/miniatyr-utan-text.png', farg:'#2E9E8F',   // 2026-12-13: tyska mixen (Kleine Kreide), zebran ler i mössan; turkos strimma mot den korallröda väggen (052 själv är gul). Bara tyska. tid = mixens längd
     de:{ tid:'26:10', titel:['Tier-','geschichten'], yt:'Kleine Tiergeschichten 📖 6 Geschichten für Kleinkinder: Baden und Zähneputzen | Kleine Kreide' } },
   // 2026-12-22: fyra översatta mixar. Hjältarna är färdiga Flow-bilder (020, 058 och mix 9), inget nytt i Flow. tid = mixens längd ur bygget
   { id:'tiergeschichten-2-mix-de', ut:'produktion/youtube/mix/tiergeschichten-2-mix-de/thumbnail', bild:'avsnitt/020-grisen-badar/thumbnail/flow/miniatyr-utan-text.png', farg:'#F28D3C', del:'2',   // orange strimma mot kaklet (första mixen: turkos, zebran), 2:an som klistermärke
-    de:{ tid:'26:31', titel:['Tier-','geschichten'], yt:'Kleine Tiergeschichten 2 📖 Geschichten für Kinder ab 2 Jahren: Baden, Zahnarzt | Kleine Kreide' } },
+    de:{ tid:'26:10', titel:['Tier-','geschichten'], yt:'Kleine Tiergeschichten 2 📖 Geschichten für Kinder ab 2 Jahren: Baden, Zahnarzt | Kleine Kreide' } },
   { id:'zwierzatka-mix-pl', ut:'produktion/youtube/mix/zwierzatka-mix-pl/thumbnail', bild:'avsnitt/058-pandan-leker-ute/thumbnail/flow/miniatyr-utan-text.png', farg:'#8E44C9',   // lila strimma som Little Animal Stories 2 med samma panda
     pl:{ tid:'33:29', titel:['Bajki','o zwierzątkach'], yt:'MIX 30 MINUT 📖🐼 Bajki o zwierzątkach | Spokojne bajki dla maluchów | Mała Kredka' } },
   { id:'farma-mix-pl', ut:'produktion/youtube/mix/farma-mix-pl/thumbnail', bild:'produktion/youtube/mix/mix-9/thumbnail/flow/miniatyr-utan-text.png', farg:'#D9452B',   // ladans röda
@@ -612,6 +615,11 @@ const FLOW = ['015', '070', '083', '016', '040', '046', '047', '050', '071', '08
 for (const id of FLOW) {
   const i = MINIATYRER.findIndex(m => m.id === id), a = MINIATYRER[i], ut = (a.ut || a.bild.split('/').slice(0, -1).join('/')) + '/flow';
   MINIATYRER.splice(i + 1, 0, { ...a, id: `${id}-flow`, bild: `${ut}/miniatyr-utan-text${/^abc-.*-en$/.test(id) && a.bild.includes('/alfabet/') ? '-en' : ''}.png`, ut, hjalte: undefined, b: undefined, test: 'Flow-hjälte' });
+}
+// Mixhjältar via ElevenLabs (Sanna 2026-12-22, lugna miner: "make sure they dont look too hyper"): produktion/youtube/mix/hjaltar-elevenlabs/, sparade i mixens thumbnail/elevenlabs/.
+for (const id of ['mix-abc-a-d', 'mix-abc-e-h', 'mix-abc-a-j', 'abc-a-h-en', 'abc-i-p-en', 'christmas-stories-en', 'gissa-bondgarden', 'gissa-fordon', 'gissa-lekplatsen']) {
+  const i = MINIATYRER.findIndex(m => m.id === id), a = MINIATYRER[i], ut = (a.ut || a.bild.split('/').slice(0, -1).join('/')) + '/elevenlabs';
+  MINIATYRER.splice(i + 1, 0, { ...a, id: `${id}-el`, bild: `${ut}/miniatyr-utan-text.png`, ut, hjalte: undefined, b: undefined, test: 'ElevenLabs-hjälte' });
 }
 const SPRAK = () => MINIATYRER.filter(m => m[lang]);   // mix-1 finns bara på svenska
 const KANAL = { sv:'lilla kritan', en:'tiny crayon tv', de:'kleine kreide', pl:'mała kredka' }, KANAL_UNDER = { sv:'Lilla Kritan · 1,2 tn visningar', en:'Tiny Crayon TV · 1.2K views', de:'Kleine Kreide · 1200 Aufrufe', pl:'Mała Kredka · 1,2 tys. wyświetleń' };

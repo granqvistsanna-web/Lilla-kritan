@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Nio mixhjältar till ../../alfabet/hjaltar-elevenlabs/gen.py. Kör: jobb.py && gen.py jobb.json v1 <id …>, så att gamla prompter aldrig skickas."""
+import json, os, sys
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../..'))
+M = 'produktion/youtube/mix'; A = 'produktion/youtube/alfabet'
+def h(l, en=''): return f'{A}/abc-{l}-recept-3/thumbnail/flow/miniatyr-utan-text{en}.png'
+# Lugnt, inte uppspelt (Sanna 2026-12-22: "make sure they dont look too hyper as this might make parents dont like it")
+LUGN = ('The mood is calm, cosy and gentle, like a quiet bedtime picture book, never hyper or wild: soft small friendly smiles, relaxed bodies, no big open laughing mouths, no jumping, no sparkles, no confetti. ')
+SLUT = LUGN + ('The LEFT 42 percent of the image is completely empty background: everything stays entirely in the right 58 percent, fully inside the picture and never cut off at the right edge. '
+  'The bottom right corner has nothing important. Soft waxy crayon picture-book look, thick soft white paper-sticker border around each thing, simple big shapes, few details, gentle soft depth, soft colours like in the references. ')
+def abc(bok, farg, djur, refs, klossmix, bg):
+    n = len(refs)
+    return {'prompt': f'Images 1 to {n} show the three characters: keep each exactly on-model ({djur}), but WITHOUT the things they hold there and without their backgrounds. '
+      f'Image {n+1} shows the wooden toy alphabet block design: keep the wood, the coloured frame and the rounded letter, but the letter has NO face. '
+      f'A calm, friendly picture-book illustration for toddlers: ONE big wooden toy block with the {farg} letter {bok} stands at the bottom centre of the group, the letter large and perfectly readable. '
+      'The three characters are close up and large around it: one on the left side, one on the right side, and one popping up behind the block in the middle, a little higher. They smile gently with small soft closed-mouth smiles (even if the references laugh), friendly open eyes that are simple small solid black dots with one tiny white highlight (no iris, no brown, no eyelashes, no eyebrows), round pink cheeks, and rest calmly close together; those with arms rest them on the block or keep them down, and only one of them gives a small quiet wave. Their faces are big and none is covered. Each keeps the simple flat egg shape of its reference, facing the viewer, with short plain stump arms with rounded ends and NO fingers, NO claws and NO toes. '
+      f'Background: {bg}, only faint crayon strokes, nothing else in it. {SLUT}No other text, letters or numbers than the one {bok}, no other animals.',
+      'bilder': [*refs, f'{M}/{klossmix}/thumbnail/flow/miniatyr-utan-text.png']}
+def gissa(vad, extra, bild, bg, *extrabilder):
+    return {'prompt': f'Image 1 is the drawing: keep exactly this simple hand-drawn wax crayon drawing ({vad}), its colours and its visible crayon texture, like a child-friendly crayon sticker with a white paper border. '
+      f'An illustration for toddlers: {extra} Background: {bg}, with only faint crayon strokes. {SLUT}No text, no letters, no numbers, no characters other than described.', 'bilder': [bild, *extrabilder]}
+J = {
+ 'mix-abc-a-d': abc('A', 'red', 'brown egg-shaped monkey with a peach face; brown egg-shaped bear with a cream tummy; lavender egg-shaped dinosaur with small purple spikes', [h('a'), h('b'), h('d')], 'mix-abc-a-d', 'a calm plain soft muted warm yellow wall'),
+ 'mix-abc-e-h': abc('E', 'green', 'grey-blue egg-shaped elephant with big pink-lined ears; purple butterfly with a dark plum body and no arms; orange-yellow egg-shaped dog with brown ears and a yellow sun hat, without the bee', [h('e'), h('f'), h('h')], 'mix-abc-e-h', 'a calm plain soft peach wall'),
+ 'mix-abc-a-j': abc('A', 'red', 'brown egg-shaped bunny with a small golden crown; red strawberry in an open blue jacket; grey-blue egg-shaped elephant with big pink-lined ears', [h('k'), h('j'), h('e')], 'mix-abc-a-d', 'a calm plain soft mint green wall'),
+ 'abc-a-h-en': abc('A', 'red', 'green egg-shaped alligator without teeth; white egg-shaped cow with black patches, small yellow horns and a golden bell; light pink egg-shaped pig', [h('a', '-en'), h('c', '-en'), h('g', '-en')], 'abc-a-h-en', 'a calm plain soft muted warm yellow wall'),
+ 'abc-i-p-en': abc('I', 'soft salmon red', 'black egg-shaped cat with white whiskers; orange-brown egg-shaped owl with cream face discs; white egg-shaped panda with black ears and eye patches', [h('k', '-en'), h('o', '-en'), h('p', '-en')], 'abc-i-p-en', 'a calm plain soft peach-pink wall'),
+ 'christmas-stories-en': {'prompt': 'Image 1 shows the character and the scene: keep the grey egg-shaped mouse exactly on-model (big round ears with pink insides, light muzzle, pink nose, pink cheeks). '
+   'A cosy quiet Christmas picture-book illustration for toddlers: the mouse is very large and close up, cropped at the bottom edge so only the upper body shows, with a small soft contented smile and eyes gently closed in curved arcs, holding one red Christmas bauble carefully with both paws in front of its tummy, well below the face. The mouse face is about a third of the image height at about 62 percent of the width. Behind it on the right a green Christmas tree with softly glowing warm yellow lights and a few baubles, partly visible. '
+   f'Background: a calm plain warm deep teal-blue wall lit by the soft golden glow of the tree, cosy and bright, not dark. {SLUT}Exactly two arms. No text, no letters, no other animals.', 'bilder': [f'{M}/christmas-stories-en/thumbnail/flow/miniatyr-utan-text.png']},
+ 'gissa-bondgarden': gissa('a cream cow with black patches, small yellow horns and a pink muzzle, seen from the side', 'the crayon-drawn cow stands whole and large, with a small gentle smile, open friendly round eyes and pink cheeks, on a simple soft green crayon meadow along the bottom.', f'{M}/gissa-bondgarden-liggande/thumbnail/miniatyr-utan-text.png', 'a calm clear soft sky blue'),
+ 'gissa-fordon': gissa('a red fire engine with a grey ladder on the roof, a blue light, a light blue window and black wheels, seen from the side', 'the crayon-drawn fire engine is large and shown whole, from bumper to bumper, filling the right 55 percent of the image width, standing on a simple light grey crayon road that runs evenly along the whole bottom edge from the left side to the right side. No face, no driver.', f'{M}/gissa-fordon-liggande/thumbnail/miniatyr-utan-text.png', 'a calm plain soft muted warm yellow'),
+ 'gissa-lekplatsen': gissa('a round red ball with yellow stripes', 'the crayon-drawn ball lies very large, about 60 percent of the image height, at about 62 percent of the image width, on a simple soft green crayon meadow that runs evenly along the whole bottom edge from the left side to the right side. Far behind it to the right, small, stands the whole playground slide from image 2 (brown ladder, yellow slide) on the same meadow, NOT touching or overlapping the ball. The background colour covers the whole sky evenly from edge to edge.', f'{M}/gissa-lekplatsen-liggande/thumbnail/miniatyr-utan-text.png', 'a calm clear soft peach sky', f'{M}/hjaltar-elevenlabs/ref/rutschkana.jpg'),
+}
+s = [p for j in J.values() for p in j['bilder'] if not os.path.exists(p)]
+if s: sys.exit(f'saknas: {s}')
+json.dump(J, open(f'{M}/hjaltar-elevenlabs/jobb.json', 'w'), ensure_ascii=False, indent=1); print(len(J), 'jobb')

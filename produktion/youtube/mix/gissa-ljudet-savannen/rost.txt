@@ -1,0 +1,20 @@
+elefant-svar  [excited] En elefant!
+elefant-saga  [warm] Elefanten trumpetar mjukt.
+apa-svar  [excited] En apa!
+apa-saga  [playful] Apan ropar oh-oh, ah-ah.
+papegoja-svar  [excited] En papegoja!
+papegoja-saga  [playful] Papegojan säger kraa.
+lejon-svar  [excited] Ett lejon!
+lejon-saga  [warm] Lejonet ryter mjukt.
+zebra-svar  [excited] En zebra!
+zebra-saga  [playful] Zebran ropar kva-ha.
+orm-svar  [excited] En orm!
+orm-saga  [playful] Ormen väser mjukt.
+flodhast-svar  [excited] En flodhäst!
+flodhast-saga  [warm] Flodhästen grymtar djupt.
+syrsa-svar  [excited] En syrsa!
+syrsa-saga  [playful] Syrsan spelar mjukt.
+krokodil-svar  [excited] En krokodil!
+krokodil-saga  [playful] Krokodilens käftar säger klapp.
+giraff-svar  [warm] En giraff!
+giraff-saga  [warm] Giraffen mumsar på löv.

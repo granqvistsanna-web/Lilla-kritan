@@ -363,6 +363,8 @@ Lerfläckarna ritas i kod i riggen och följer ansiktet och öronen (`leraIn()`)
 
 **Från 021: det gemensamma introt *"Djuren hittar på!"*** i `produktion/youtube/bilderbok-intro/` (intro.mp4 + intro-effekter.wav, ca 3,3 s), byggt på Tittuts kort. Serien heter *Djuren hittar på!* på kanalen (Sanna 2026-11-11). Scenen börjar på tomt papper, inget kritsvep. `satt-ihop.sh` läser introts längd ur filen. Det som står nedan gäller 020.
 
+**Andra språk:** engelska, tyska och polska har en 3D-bok med avsnittets djur på omslaget (5,2 s), `produktion/youtube/bilderbok-intro-en/render.sh <djur>` med `SPRAK=de` eller `SPRAK=pl` → `bilderbok-intro/intro-<språk>-<djur>.mp4` + `-effekter.wav`. Titlarna är *Little Animal Stories!*, *Kleine Tiergeschichten!* och *Bajki o zwierzątkach!* (polska godkänd av Sanna 2026-12-22, används från nästa nya polska film; 020, 021, 024, 026, 027, 028, 049 och 058 släpps utan intro).
+
 Kopiera ett färdigt intro (020 kopierade 011:s, `intro/index.html`) och ändra bara `FARGER`: `{ f: '<avsnittets färg>', sv: '<Titel>', en: '<English title>' }`. Ändra också `svepIn`:s två färger (ljus, mörk). 9,0 s. Introt slutar med kritsvepet i avsnittets färg, och scenen börjar med samma svep som glider undan åt höger på 1,0 s (`svepUt`). Samma två färger i båda (020: `#F2A0B8`, `#E07898`).
 
 ### Ritintrot

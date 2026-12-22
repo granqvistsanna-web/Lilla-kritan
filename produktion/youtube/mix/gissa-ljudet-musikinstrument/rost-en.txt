@@ -1,0 +1,21 @@
+vad-later-sa-1  [curious] What makes that sound?
+trumma-svar  [excited] A drum!
+trumma-saga  [playful] The drum goes boom, boom, boom.
+piano-svar  [excited] A piano!
+piano-saga  [warm] The piano goes plink, plonk.
+gitarr-svar  [excited] A guitar!
+gitarr-saga  [warm] Listen to those guitar strings.
+trumpet-svar  [excited] A trumpet!
+trumpet-saga  [playful] The trumpet goes toot-toot-toot!
+flojt-svar  [excited] A recorder!
+flojt-saga  [warm] It sings when you blow.
+fiol-svar  [excited] A violin!
+fiol-saga  [warm] The bow slides across the strings.
+triangel-svar  [excited] A triangle!
+triangel-saga  [playful] The triangle goes ding!
+maracas-svar  [excited] Maracas!
+maracas-saga  [playful] Shake, shake, shake!
+dragspel-svar  [excited] An accordion!
+dragspel-saga  [playful] It squeezes out and in.
+xylofon-svar  [excited] A xylophone!
+xylofon-saga  [playful] The notes climb higher and higher.
