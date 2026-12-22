@@ -25975,9 +25975,10 @@
   "sec": 53,
   "tags": [],
   "note": "remove the tree by rutchana and the shade it brings",
-  "fixed": false,
+  "fixed": true,
   "at": 1797893596184,
-  "render": "2026-12-21 23:40 (2026-12-21 sent: feedback 2 – alla djur står kvar på sina platser och går dit (ingen försvinner), mörkare ljus, större skugga, benen i hoppet, högre närbild)"
+  "render": "2026-12-21 23:40 (2026-12-21 sent: feedback 2 – alla djur står kvar på sina platser och går dit (ingen försvinner), mörkare ljus, större skugga, benen i hoppet, högre närbild)",
+  "fixedAt": 1797924179423
  },
  "y9o44kzpu7mxxvfr88": {
   "ep": "103",
@@ -25985,9 +25986,10 @@
   "sec": 55,
   "tags": [],
   "note": "polish bunny legs you see roots peek out on run",
-  "fixed": false,
+  "fixed": true,
   "at": 1797893614232,
-  "render": "2026-12-21 23:40 (2026-12-21 sent: feedback 2 – alla djur står kvar på sina platser och går dit (ingen försvinner), mörkare ljus, större skugga, benen i hoppet, högre närbild)"
+  "render": "2026-12-21 23:40 (2026-12-21 sent: feedback 2 – alla djur står kvar på sina platser och går dit (ingen försvinner), mörkare ljus, större skugga, benen i hoppet, högre närbild)",
+  "fixedAt": 1797924179423
  },
  "t88o5bced5mxxvgiaf": {
   "ep": "103",
@@ -25995,9 +25997,10 @@
   "sec": 95,
   "tags": [],
   "note": "polish flicker overlap arms",
-  "fixed": false,
+  "fixed": true,
   "at": 1797893649302,
-  "render": "2026-12-21 23:40 (2026-12-21 sent: feedback 2 – alla djur står kvar på sina platser och går dit (ingen försvinner), mörkare ljus, större skugga, benen i hoppet, högre närbild)"
+  "render": "2026-12-21 23:40 (2026-12-21 sent: feedback 2 – alla djur står kvar på sina platser och går dit (ingen försvinner), mörkare ljus, större skugga, benen i hoppet, högre närbild)",
+  "fixedAt": 1797924179423
  },
  "jrr942h4l1mxxvgqin": {
   "ep": "103",
@@ -26005,9 +26008,10 @@
   "sec": 100,
   "tags": [],
   "note": "camera follow chick",
-  "fixed": false,
+  "fixed": true,
   "at": 1797893659967,
-  "render": "2026-12-21 23:40 (2026-12-21 sent: feedback 2 – alla djur står kvar på sina platser och går dit (ingen försvinner), mörkare ljus, större skugga, benen i hoppet, högre närbild)"
+  "render": "2026-12-21 23:40 (2026-12-21 sent: feedback 2 – alla djur står kvar på sina platser och går dit (ingen försvinner), mörkare ljus, större skugga, benen i hoppet, högre närbild)",
+  "fixedAt": 1797924179423
  },
  "y94k98ez38mxxvhbcn": {
   "ep": "103",
@@ -26015,9 +26019,10 @@
   "sec": 115,
   "tags": [],
   "note": "raise camera and place bunny more in sandbox",
-  "fixed": false,
+  "fixed": true,
   "at": 1797893686967,
-  "render": "2026-12-21 23:40 (2026-12-21 sent: feedback 2 – alla djur står kvar på sina platser och går dit (ingen försvinner), mörkare ljus, större skugga, benen i hoppet, högre närbild)"
+  "render": "2026-12-21 23:40 (2026-12-21 sent: feedback 2 – alla djur står kvar på sina platser och går dit (ingen försvinner), mörkare ljus, större skugga, benen i hoppet, högre närbild)",
+  "fixedAt": 1797924179423
  },
  "v558p1u0wzmxxvhsaq": {
   "ep": "103",
@@ -26025,9 +26030,10 @@
   "sec": 173,
   "tags": [],
   "note": "raise vamera make sure animals are not clipped heads",
-  "fixed": false,
+  "fixed": true,
   "at": 1797893708930,
-  "render": "2026-12-21 23:40 (2026-12-21 sent: feedback 2 – alla djur står kvar på sina platser och går dit (ingen försvinner), mörkare ljus, större skugga, benen i hoppet, högre närbild)"
+  "render": "2026-12-21 23:40 (2026-12-21 sent: feedback 2 – alla djur står kvar på sina platser och går dit (ingen försvinner), mörkare ljus, större skugga, benen i hoppet, högre närbild)",
+  "fixedAt": 1797924179423
  },
  "dr72jh77jcmxxws7d4": {
   "ep": "103",
@@ -26035,9 +26041,10 @@
   "sec": 36,
   "tags": [],
   "note": "polish arms for walking, not both to one side",
-  "fixed": false,
+  "fixed": true,
   "at": 1797895874631,
-  "render": "2026-12-22 00:21 (2026-12-22 feedback 3: trädet vid rutschkanan och dess skugga borta (0:53), lugnare löpsteg utan rötter (0:55), djuren i olika djup så att armarna inte flimrar (1:35), kameran följer kycklingen upp och ner för rutschkanan (1:40), kaninen mitt i sandlådan och högre kameror (1:55), högre närbilder så att inga huvuden klipps (2:53))"
+  "render": "2026-12-22 00:21 (2026-12-22 feedback 3: trädet vid rutschkanan och dess skugga borta (0:53), lugnare löpsteg utan rötter (0:55), djuren i olika djup så att armarna inte flimrar (1:35), kameran följer kycklingen upp och ner för rutschkanan (1:40), kaninen mitt i sandlådan och högre kameror (1:55), högre närbilder så att inga huvuden klipps (2:53))",
+  "fixedAt": 1797924179423
  },
  "ab7xfobcxlmxxwsrmq": {
   "ep": "103",
@@ -26045,9 +26052,10 @@
   "sec": 44,
   "tags": [],
   "note": "more slow walk",
-  "fixed": false,
+  "fixed": true,
   "at": 1797895900898,
-  "render": "2026-12-22 00:21 (2026-12-22 feedback 3: trädet vid rutschkanan och dess skugga borta (0:53), lugnare löpsteg utan rötter (0:55), djuren i olika djup så att armarna inte flimrar (1:35), kameran följer kycklingen upp och ner för rutschkanan (1:40), kaninen mitt i sandlådan och högre kameror (1:55), högre närbilder så att inga huvuden klipps (2:53))"
+  "render": "2026-12-22 00:21 (2026-12-22 feedback 3: trädet vid rutschkanan och dess skugga borta (0:53), lugnare löpsteg utan rötter (0:55), djuren i olika djup så att armarna inte flimrar (1:35), kameran följer kycklingen upp och ner för rutschkanan (1:40), kaninen mitt i sandlådan och högre kameror (1:55), högre närbilder så att inga huvuden klipps (2:53))",
+  "fixedAt": 1797924179423
  },
  "d4u9heth34mxxwtkfb": {
   "ep": "103",
@@ -26055,9 +26063,10 @@
   "sec": 119,
   "tags": [],
   "note": "polsh bunny inside sand. dig feed down in sand",
-  "fixed": false,
+  "fixed": true,
   "at": 1797895938215,
-  "render": "2026-12-22 00:21 (2026-12-22 feedback 3: trädet vid rutschkanan och dess skugga borta (0:53), lugnare löpsteg utan rötter (0:55), djuren i olika djup så att armarna inte flimrar (1:35), kameran följer kycklingen upp och ner för rutschkanan (1:40), kaninen mitt i sandlådan och högre kameror (1:55), högre närbilder så att inga huvuden klipps (2:53))"
+  "render": "2026-12-22 00:21 (2026-12-22 feedback 3: trädet vid rutschkanan och dess skugga borta (0:53), lugnare löpsteg utan rötter (0:55), djuren i olika djup så att armarna inte flimrar (1:35), kameran följer kycklingen upp och ner för rutschkanan (1:40), kaninen mitt i sandlådan och högre kameror (1:55), högre närbilder så att inga huvuden klipps (2:53))",
+  "fixedAt": 1797924179423
  },
  "9gh0npwggbmxxwupw5": {
   "ep": "103",
@@ -26065,9 +26074,10 @@
   "sec": 180,
   "tags": [],
   "note": "polish animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1797895991957,
-  "render": "2026-12-22 00:21 (2026-12-22 feedback 3: trädet vid rutschkanan och dess skugga borta (0:53), lugnare löpsteg utan rötter (0:55), djuren i olika djup så att armarna inte flimrar (1:35), kameran följer kycklingen upp och ner för rutschkanan (1:40), kaninen mitt i sandlådan och högre kameror (1:55), högre närbilder så att inga huvuden klipps (2:53))"
+  "render": "2026-12-22 00:21 (2026-12-22 feedback 3: trädet vid rutschkanan och dess skugga borta (0:53), lugnare löpsteg utan rötter (0:55), djuren i olika djup så att armarna inte flimrar (1:35), kameran följer kycklingen upp och ner för rutschkanan (1:40), kaninen mitt i sandlådan och högre kameror (1:55), högre närbilder så att inga huvuden klipps (2:53))",
+  "fixedAt": 1797924179423
  },
  "25ny08pptimxycxo3m": {
   "ep": "103",
@@ -26075,9 +26085,10 @@
   "sec": 14,
   "tags": [],
   "note": "sound fefct on jump",
-  "fixed": false,
+  "fixed": true,
   "at": 1797923003458,
-  "render": "2026-12-22 01:13 (2026-12-22 QA 2: vid- och halvbilderna vid gungorna (0:18–0:27, 1:02–1:08, samlingen) går inte längre ut över sidans kant, så bordet och bokens kant syns inte)"
+  "render": "2026-12-22 01:13 (2026-12-22 QA 2: vid- och halvbilderna vid gungorna (0:18–0:27, 1:02–1:08, samlingen) går inte längre ut över sidans kant, så bordet och bokens kant syns inte)",
+  "fixedAt": 1797924179423
  },
  "xcf647c5yzmxychq7y": {
   "ep": "105",
