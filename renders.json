@@ -1,5 +1,5 @@
 {
- "at": 1797982886,
+ "at": 1797982889,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -78,14 +78,6 @@
    "kod": 0
   },
   {
-   "text": "produktion/youtube/alfabet/abc-r-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1797980433,
-   "start": 1797980539,
-   "slut": 1797980774,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/alfabet/abc-t-recept-3",
    "vad": "förhandsvisning",
    "koad": 1797980532
@@ -104,7 +96,9 @@
    "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1797980674,
-   "start": 1797981306
+   "start": 1797981306,
+   "slut": 1797982889,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
