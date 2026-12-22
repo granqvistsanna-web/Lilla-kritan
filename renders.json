@@ -1,14 +1,6 @@
 {
- "at": 1797980337,
+ "at": 1797980364,
  "jobb": [
-  {
-   "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c2.mp4",
-   "vad": "render",
-   "koad": 1797978113,
-   "start": 1797978866,
-   "slut": 1797978882,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
    "vad": "render",
@@ -155,7 +147,9 @@
    "text": "produktion/youtube/alfabet/abc-u-recept-3",
    "vad": "förhandsvisning",
    "koad": 1797979558,
-   "start": 1797980116
+   "start": 1797980116,
+   "slut": 1797980363,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
