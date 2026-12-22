@@ -1,5 +1,5 @@
 {
- "at": 1797971212,
+ "at": 1797971214,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -100,7 +100,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1797971136
+   "koad": 1797971136,
+   "start": 1797971212
   },
   {
    "text": "produktion/youtube/sang-intro-v2/render.sh",
@@ -131,6 +132,11 @@
    "start": 1797971196,
    "slut": 1797971212,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1797971213
   }
  ]
 }
