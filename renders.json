@@ -1,5 +1,5 @@
 {
- "at": 1797959125,
+ "at": 1797959189,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/badkar",
@@ -15,14 +15,6 @@
    "koad": 1797957568,
    "start": 1797957613,
    "slut": 1797957654,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/godnatt/tandkram",
-   "vad": "render",
-   "koad": 1797957568,
-   "start": 1797957568,
-   "slut": 1797957608,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797959123,
-   "start": 1797959123
+   "start": 1797959123,
+   "slut": 1797959188,
+   "kod": 0
   }
  ]
 }
