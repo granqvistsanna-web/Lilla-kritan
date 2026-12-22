@@ -186,6 +186,22 @@ impl Rigg {
         p.fram[i] *= 1. - k;
         (f, p)
     }
+    /// ARMROR.hojd: posens armvinkel A (f.armar + p.armar) → höjden i bild
+    pub fn hojd(&self, i: usize, a: f64) -> f64 { a + self.vila_vinkel(i) }
+    /// ARMROR.tass: tassens mitt i figurens ruta när armen i har höjden h
+    pub fn tass(&self, i: usize, h: f64) -> [f64; 2] {
+        let n = if i == 1 { "r" } else { "l" };
+        let ([px, py], [hx, hy]) = (par(&self.d["RIGG"][format!("arm-{n}")]), par(&self.d["HAND"][n]));
+        let (l, s, a) = ((hx - px).hypot(hy - py), if i == 1 { 1. } else { -1. }, h.to_radians());
+        [px + s * l * a.cos(), py - l * a.sin()]
+    }
+    /// ARMROR.bara vid sidan (k 1): armen HAND.bara (standard 10°) ut från vilan, saken i handen (hall)
+    pub fn bara(&self, f: &Ansikte, p: &Pose, i: usize) -> (Ansikte, Pose) {
+        let ut = self.d["HAND"]["bara"].as_f64().unwrap_or(10.);
+        let (f, mut p) = self.satt(f, p, i, self.vila_vinkel(i) + self.neutral().armar[i] + ut, 1.);
+        p.hall[i] = 1.;
+        (f, p)
+    }
     /// nicka(f, p, tl, d, ggr)
     pub fn nicka(&self, f: &Ansikte, p: &Pose, tl: f64, d: f64, ggr: f64) -> (Ansikte, Pose) {
         let ut = kl(0., 1., tl / d);

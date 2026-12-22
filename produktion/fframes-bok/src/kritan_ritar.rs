@@ -270,7 +270,13 @@ pub struct Teckning<'f> {
     pub gnista: f64,
     /// o.fran = förra teckningens sista spets (uppslag.js: fran: () => KR.RIT[i - 1].spets), annars FRAN
     pub fran_forra: bool,
+    /// o.under: ljust underlag bakom linjen på mörk botten, o.bred: linjens bredd × BRED_BOK (105:s säng i natten). Sätts efter teckning()
+    pub under: Option<Under>,
+    pub bred: f64,
 }
+/// ritBana under: { farg, k, op, blur }: ett mjukt underlag, k × linjens bredd, oskärpa blur × bredden
+#[derive(Clone, Debug)]
+pub struct Under { pub farg: String, pub k: f64, pub op: f64, pub blur: f64 }
 
 /// staende(): teckningen står på sakens fotpunkt i sakens storlek, utan lutning. Ger (m, s).
 fn staende(a: [f64; 6], r: &Ruta) -> ([f64; 6], f64) {
@@ -343,7 +349,7 @@ impl<'f> Kritan<'f> {
     #[allow(clippy::too_many_arguments)]
     pub fn teckning(&mut self, namn: &str, bild: &str, drag: &[String], r: Ruta, affin: impl Fn(f64) -> [f64; 6] + Send + Sync + 'f, t: Tider, fyll: [f64; 2], vanta: [f64; 2], farg: &str) {
         let (drag, ruta) = mat(drag);
-        self.rit.push(Teckning { namn: namn.into(), bild: bild.into(), r, t, fyll, vanta, tona: 0.2, farg: farg_hex(farg), affin: Box::new(affin), drag, ruta, gnista: 44., fran_forra: false });
+        self.rit.push(Teckning { namn: namn.into(), bild: bild.into(), r, t, fyll, vanta, tona: 0.2, farg: farg_hex(farg), affin: Box::new(affin), drag, ruta, gnista: 44., fran_forra: false, under: None, bred: 1. });
     }
 
     /// rita(t): #ov:s innehåll (1920 × 1080) för alla teckningar
@@ -358,7 +364,7 @@ impl<'f> Kritan<'f> {
             let (m, s) = staende((dd.affin)(t), r);
             let f = kl((t - f0) / (f1_ - f0));
             let k = ritfart((t - tt.rit[0]) / (tt.rit[1] - tt.rit[0]));
-            let w: f64 = fx(BRED_BOK / s, 2).parse().unwrap();   // linjens bredd i bildens px, avrundad som i JS
+            let w: f64 = fx(BRED_BOK * dd.bred / s, 2).parse().unwrap();   // linjens bredd i bildens px, avrundad som i JS
             let (cx, cy) = (r.W / 2., r.H / 2.);
             let op = 1. - kl((t - f1_) / dd.tona);
             let mm = format!("matrix({})", m.iter().map(|x| fx(*x, 4)).collect::<Vec<_>>().join(" "));
@@ -382,12 +388,15 @@ impl<'f> Kritan<'f> {
     }
 
     /// ritBana för en teckning i boken (linjeFarg, kornet i teckningens namn)
-    fn rit_bana<'a>(&self, dd: &Teckning, k: f64, t: f64, w: f64) -> RitBana<'a> { bana(&dd.namn, &dd.drag, dd.ruta, &dd.farg, k, t, w) }
+    fn rit_bana<'a>(&self, dd: &Teckning, k: f64, t: f64, w: f64) -> RitBana<'a> { bana_under(&dd.namn, &dd.drag, dd.ruta, &dd.farg, k, t, w, dd.under.as_ref()) }
 }
 
 /// ritBana(drag, k, { t, attr }): linjen ritad streck för streck fram till k, med vaxkornet; spetsen där kritan är.
 /// drag och ruta ur `mat`, w = linjens bredd i dragens enheter, namn = kornets id (unikt per teckning i bilden). Också för 2D-scener (092).
-pub fn bana<'a>(namn: &str, mm: &[Drag], ruta: [f64; 4], farg: &str, k: f64, t: f64, w: f64) -> RitBana<'a> {
+pub fn bana<'a>(namn: &str, mm: &[Drag], ruta: [f64; 4], farg: &str, k: f64, t: f64, w: f64) -> RitBana<'a> { bana_under(namn, mm, ruta, farg, k, t, w, None) }
+#[allow(clippy::too_many_arguments)]
+fn bana_under<'a>(namn: &str, mm: &[Drag], ruta: [f64; 4], farg: &str, k: f64, t: f64, w: f64, under: Option<&Under>) -> RitBana<'a> {
+        let mut upaths: Vec<Svgr<'a>> = vec![];
         enum Steg { Rita(usize), Resa(usize) }
         let mut steg: Vec<(Steg, f64)> = vec![];
         for i in 0..mm.len() {
@@ -404,6 +413,8 @@ pub fn bana<'a>(namn: &str, mm: &[Drag], ruta: [f64; 4], farg: &str, k: f64, t: 
                     if u > 0. {
                         let l = mm[i].l;
                         let off: f64 = fx(1. - u, 4).parse().unwrap();
+                        if let Some(un) = under { upaths.push(fframes::svgr!(<path d={mm[i].d.clone()} fill="none" stroke={un.farg.clone()} stroke-width={f1(w * un.k)} stroke-linecap="round" stroke-linejoin="round"
+                            stroke-dasharray={format!("{l} {l}")} stroke-dashoffset={off * l} />)); }
                         paths.push(fframes::svgr!(<path d={mm[i].d.clone()} fill="none" stroke={farg.to_string()} stroke-width={fx(w, 2)} stroke-linecap="round" stroke-linejoin="round"
                             stroke-dasharray={format!("{l} {l}")} stroke-dashoffset={off * l} />));
                     }
@@ -422,7 +433,13 @@ pub fn bana<'a>(namn: &str, mm: &[Drag], ruta: [f64; 4], farg: &str, k: f64, t: 
             let (q, sd) = (14. / w, 1 + n);
             let bf1 = p4(0.08 * q).to_string();
             let bf2 = format!("{} {}", p4(0.22 * q), p4(0.5 * q));
+            let ub = under.map(|un| { let (uid, up) = (format!("{id}u"), w * un.k + 3. * w * un.blur);
+                fframes::svgr!(<g>
+                    <defs><filter id={uid.clone()} filterUnits="userSpaceOnUse" x={f1(x0 - up)} y={f1(y0 - up)} width={f1(x1 - x0 + 2. * up)} height={f1(y1 - y0 + 2. * up)}><feGaussianBlur stdDeviation={f1(w * un.blur)} /></filter></defs>
+                    <g filter={format!("url(#{uid})")} opacity={un.op}>{upaths}</g>
+                </g>) });
             Some(fframes::svgr!(<g>
+                {Svgr::from(ub)}
                 <defs>
                     <filter id={id.clone()} filterUnits="userSpaceOnUse" x={f1(x0 - p)} y={f1(y0 - p)} width={f1(x1 - x0 + 2. * p)} height={f1(y1 - y0 + 2. * p)} color-interpolation-filters="sRGB">
                         <feTurbulence type="fractalNoise" baseFrequency={bf1} numOctaves="2" seed={sd} result="b" />

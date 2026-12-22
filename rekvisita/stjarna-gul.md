@@ -26,3 +26,9 @@ Plattare (bild 1 = tagningen ovan):
 ```prompt
 Edit Image 1. Keep the yellow star EXACTLY the same: same chubby five-pointed shape, same position and size in the frame, same warm egg yellow grainy wax-crayon fill with fine paper grain, same faint darker golden crayon edge, same thick clean white sticker border, same pure white background. ONLY change: make it FLATTER. Remove every light shine streak and highlight mark (the pale streaks near the tips of the points and along the edges), and continue the same even yellow crayon texture there seamlessly. The whole star becomes one even, calm, flat yellow crayon fill, like a flat cut-paper sticker drawn in crayon. No rounded 3D look, no glow, no face, no eyes, no mouth, no dots, no other changes, no shadow, no text.
 ```
+
+**Stjärna v2 (2026-12-22, Sanna om 105: *"image flow stars"*):** tre mjuka, kuddiga gula stjärnor, lite olika varandra. `original/stjarna-v2-ark.jpeg` (Google Flow, Nano Banana 2.1, 0 krediter, månen och v1 som stilreferens), urklipp `cut/stjarna-v2-a.png`, `-b`, `-c` (`avsnitt/105-blunda-blunda/kod/klipp.py`, vit kant 1 %). Används i 105 Blunda, blunda (himlen och stjärndansen).
+
+```prompt
+Images 1 and 2 are the reference for STYLE and COLOUR only: soft warm yellow wax crayon with fine paper grain, a gentle lighter highlight, a soft slightly darker golden edge and a clean even white sticker border. Draw a sheet with THREE separate chubby five-pointed stars for a toddler bedtime picture book, in one row with wide empty space between them, all the same size: plump, puffy, very rounded points like a soft little cushion, each star slightly different and a little uneven as if cut by hand. Soft gentle depth with a lighter glow in the middle and warmer honey yellow towards the points. Very simple, cosy and kind. No faces, no eyes, no sparkles, no rays, no glow outside the border, no text, no ground, no shadow, no 3D shine. Plain pure white background.
+```

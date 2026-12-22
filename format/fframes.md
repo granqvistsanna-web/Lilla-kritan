@@ -76,4 +76,8 @@ För en 3D-scen i `produktion/three-rum/`-stil (som DA-2 Stenar till frukten) ge
 | Kritans streck blev 0,6 px korta | kurvorna mäts som Chrome i `kritan_ritar.rs` |
 | `render_frame` körs på flera trådar | inga filläsningar eller panik där; allt läses i `new()` |
 | fframes är låst till `=1.5.0` med en lappad `fframes_three_d` | en uppgradering kräver att lapparna läggs på igen (`produktion/fframes-bok/vendor/README.md`) |
+| En three.js-scen med Lambert-ljus (Kritans musik, ingen bok) | allt `Material::unlit`, ljuset räknas i Rust: `karta · (färg · ljus/π + eget)`, lyktans punktljus som hörnfärger. Då behövs ingen graderingsmatris. Kod: `avsnitt/105-blunda-blunda/fframes/src/ljus.rs` (105: medelfel ca 1 av 255) |
+| Ingen `renderOrder` för genomskinliga kort | de sorteras på geometrins mitt: flytta gränsboxens mitt (`ordna(g, dz)` i 105:s `ljus.rs`) |
+| `MirroredRepeatWrapping` finns inte | spegla uv i geometrin, med en rutlinje vid varje vändning (`spegel`, `vandlinjer`) |
+| `Kamera` är inte `Sync` (closures) | räkna ut kameran per bildruta i `new()` och spara den i en vektor |
 | `cargo` hittas inte i ett nytt skal | `export PATH="$HOME/.cargo/bin:$PATH"` |

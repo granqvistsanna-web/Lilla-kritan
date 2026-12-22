@@ -1,9 +1,10 @@
 //! Kaninen (Kanel) ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/kaninen-kanel/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) ur verktyg/rigg-motor.js. DOM:en i JS är tillståndsfull (rita() sätter attribut på befintliga
 //! element); här byggs hela figuren varje bildruta ur [ansikte, pose]. Det som aldrig syns i bokavsnitten är utelämnat:
-//! skuggan (figurKort döljer den), gången (gang), tänderna och tungan (tand 0), tårarna, borsten, sakerna och kläderna i motorn.
+//! skuggan (figurKort döljer den), gången (gang, bara i `rita_vb`), tänderna och tungan (tand 0), tårarna, borsten, sakerna och kläderna i motorn.
 //! Avsnittets egna saker på figuren (pannband, skridskor, vantar, snö) läggs in genom `tillagg` på samma platser som i boken.js.
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2, mjuk};
+use crate::sak::Sak;
 use fframes::{FFramesContext, Svgr};
 
 /// #kort:s viewBox i uppslag.js (VB)
@@ -11,6 +12,7 @@ pub const VB: (f64, f64, f64, f64) = (-150., -200., 1324., 1200.);
 pub const FOTTER: f64 = 947.;
 pub const TOPP: f64 = 31.;
 const RIGG_ARM: [(f64, f64); 2] = [(212., 567.), (799., 566.)];
+const HAND: [(f64, f64); 2] = [(135., 643.), (875., 642.)];
 const RIGG_ORA: [(f64, f64); 2] = [(350., 300.), (675., 305.)];
 const RIGG_BEN: [(f64, f64); 2] = [(435., 839.), (601., 835.)];
 const RIGG_SVANS: (f64, f64) = (739., 741.);
@@ -35,9 +37,19 @@ pub struct Tillagg<'t, 'a> { pub lagg: &'t dyn Fn(Plats) -> Svgr<'a>, pub byt_be
 
 fn f1(x: f64) -> String { format!("{:.3}", x) }
 
+/// Tillvalen i `rita_vb` (105). Standard = `rita`: VB, vita kanten 3 px i bild, ingen gång, ingen sak.
+/// gang: p.gang och p.sving ritas som i uttryck.html (bakre armen framför kroppen, den främre tittar fram). Av i `rita`, så att de äldre filmerna inte ändras.
+/// sak: i handen där posens hall är störst, i armens lager. ponytail: utan den vita kanten runt saken (sakIn), som är ca 1 px när sakens egen kant räcker.
+pub struct Ritning<'s> { pub vb: (f64, f64, f64, f64), pub kant: f64, pub gang: bool, pub sak: Option<&'s Sak> }
+impl Default for Ritning<'_> { fn default() -> Self { Self { vb: VB, kant: 3., gang: false, sak: None } } }
+
 /// Figurens SVG i #kort:s viewBox. s: px i bild per riggpixel (vita kanten 3 px och boilen 2,5 px i bild räknas mot den, som
 /// figurKort.textur), t: sekunder (brusbilden byts 6 gånger/s).
 pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>) -> Svgr<'a> {
+    rita_vb(ctx, f, p, s, t, tl, &Ritning::default())
+}
+/// `rita` med egen viewBox, kant, gång och en sak i handen
+pub fn rita_vb<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>, o: &Ritning) -> Svgr<'a> {
     let tillagg = tl.lagg;
     let bild = |namn: &str, transform: String, opacity: f64| -> Svgr<'a> {
         match ctx.get_image(&format!("kanel-{namn}.png")) {
@@ -76,6 +88,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let mut arm_tr = [String::new(), String::new()];
     let mut arm2_tr = [String::new(), String::new()];
     let (mut arm_op, mut arm2_op) = ([[0.; 3]; 2], [0.; 2]);
+    let mut arm_lage = [(0., 0., 0.); 2];   // (grader, dx, dy) som del() fick: handens plats för saken
     for i in 0..2 {
         let sg = if i == 1 { -1. } else { 1. };
         let fa = NEUTRAL_ARMAR[i] + (f.armar[i] - NEUTRAL_ARMAR[i]) * (1. - p.armar[i].abs() / 30.).max(0.);
@@ -83,6 +96,16 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y;
         let klapp = if p.klapp != 0. { p.klapp } else { 70. * p.fram[i] };
         let dx = sg * (klapp + 200. * p.gom[i]);
+        arm_lage[i] = (vinkel, dx, y0);
+        if o.gang && p.gang > 0. {   // gången: bakre armen framför kroppen ut över kanten, den främre tittar fram, de pendlar i otakt
+            let (sd, g) = (if sida != 0. { sida } else { 1. }, p.gang);
+            let bak = (i == 0) == (sd > 0.);
+            let (tv, tdx, tdy) = if bak { (sd * (-18. + 14. * p.sving), sd * 55., 20.) } else { (sd * (-10. - 14. * p.sving), -sd * 60., 10.) };
+            arm_lage[i] = (mix(vinkel, tv, g), mix(dx, tdx, g), y0 + tdy * g);
+            arm_tr[i] = del(RIGG_ARM[i], arm_lage[i].0, arm_lage[i].1, arm_lage[i].2, [1., 1.]);
+            arm_op[i][if bak && g > 0.5 { 1 } else { 0 }] = 1.;
+            continue;
+        }
         const IN: f64 = 200.;
         if nara(i) {
             arm_tr[i] = del(RIGG_ARM[i], vinkel, dx, y0 - 45. * aa, [1., 1.]);
@@ -101,6 +124,15 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         fframes::svgr!(<g transform={tr.clone()}>{im}{tillagg(Plats::Arm(i))}</g>)
     };
     let al = |i: usize| if i == 1 { "arm-r" } else { "arm-l" };
+    // saken i handen (sakRita, hall 1): handen ur armens läge, samma lager som armen
+    let sak_i = if p.hall[1] > p.hall[0] { 1 } else { 0 };
+    let sak = |fram: bool| -> Svgr<'a> {
+        let Some(sak) = o.sak.filter(|_| p.hall[sak_i] > 0. && (arm_op[sak_i][0] < 0.5) == fram) else { return Svgr::empty() };
+        let ((v, dx, dy), (ax, ay), (hx, hy)) = (arm_lage[sak_i], RIGG_ARM[sak_i], HAND[sak_i]);
+        let (si, co) = v.to_radians().sin_cos();
+        let (qx, qy) = (hx - ax, hy - ay);
+        sak.svg(ctx, sak.transform((ax + (sx - 1.) * (ax - 512.) + dx + qx * co - qy * si, ay + dy + qx * si + qy * co), v, 0.))
+    };
 
     // benen: bakom kroppen, eller framför (benFram)
     let ben_tr = |i: usize| if i == 0 { del(RIGG_BEN[0], p.ben[0], 0., sank + p.ben_y[0], [1., 1. + p.ben_s[0]]) }
@@ -185,17 +217,19 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     } else { vec![] };
 
     // vita kanten (verktyg/kant.js, grundkanten 3 px i bild) och line boil (2,5 px i bild, ny brusbild 6 gånger/s), som figurKort.textur
-    let ru = 3. / s;
+    let ru = o.kant / s;
     let seed = (t * 6.).floor() as i64 % 50 + 1;
+    let vb = o.vb;
+    let (rx0, rw) = if vb == VB { (-400., 2000.) } else { (vb.0 - 100., vb.2 + 276.) };   // filtrens ruta
     let mage_tr = format!("translate({} {})", f1(0.4 * fx), f1(0.4 * fy));
-    fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" viewBox={format!("{} {} {} {}", VB.0, VB.1, VB.2, VB.3)} width={VB.2} height={VB.3}>
+    fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" viewBox={format!("{} {} {} {}", vb.0, vb.1, vb.2, vb.3)} width={vb.2} height={vb.3}>
         <defs>
             <clipPath id="orrot"><rect width="1024" height="308" /></clipPath>
-            <filter id="boil" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800">
+            <filter id="boil" filterUnits="userSpaceOnUse" x={rx0} y="-400" width={rw} height="1800">
                 <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed={seed} />
                 <feDisplacementMap in="SourceGraphic" scale={f1(2.5 / s)} />
             </filter>
-            <filter id="kant" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800" color-interpolation-filters="sRGB">
+            <filter id="kant" filterUnits="userSpaceOnUse" x={rx0} y="-400" width={rw} height="1800" color-interpolation-filters="sRGB">
                 <feMorphology in="SourceAlpha" operator="dilate" radius={f1(ru)} result="d" />
                 <feTurbulence type="fractalNoise" baseFrequency={format!("{:.5}", 0.05 * s)} numOctaves="2" seed="8" result="b" />
                 <feDisplacementMap in="d" in2="b" scale={f1(0.35 * ru)} xChannelSelector="R" yChannelSelector="G" result="dd" />
@@ -212,6 +246,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             {bild("tail", del(RIGG_SVANS, p.svans, 0., lyft(741.), [1., 1.]), 1.)}
             {ben(0, false)}{ben(1, false)}
             {arm(0, "arm-l", &arm2_tr[0], arm2_op[0])}{arm(1, "arm-r", &arm2_tr[1], arm2_op[1])}
+            {sak(false)}
             {arm(0, al(0), &arm_tr[0], arm_op[0][0])}{arm(1, al(1), &arm_tr[1], arm_op[1][0])}
             <g transform={kropp_tr}>
                 {bild("body-tom", String::new(), 1.)}
@@ -232,6 +267,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 </g>
             </g>
             {ben(0, true)}{ben(1, true)}
+            {sak(true)}
             {arm(0, al(0), &arm_tr[0], arm_op[0][1])}{arm(1, al(1), &arm_tr[1], arm_op[1][1])}
             {arm(0, "arm-l-klapp", &arm_tr[0], arm_op[0][2])}{arm(1, "arm-r-klapp", &arm_tr[1], arm_op[1][2])}
             {gnistor}
