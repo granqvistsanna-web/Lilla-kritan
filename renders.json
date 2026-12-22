@@ -1,5 +1,5 @@
 {
- "at": 1797958848,
+ "at": 1797958857,
  "jobb": [
   {
    "text": "rendera-nalle.sh",
@@ -130,7 +130,8 @@
   {
    "text": "bygg.py",
    "vad": "render",
-   "koad": 1797958751
+   "koad": 1797958751,
+   "start": 1797958857
   },
   {
    "text": "djur_rund_riggtest.py",
