@@ -1,0 +1,14 @@
+33-dar-ar-floden  [happy] Titta! Där är floden!
+34-en-arm-vem-ar-det  [curious] Oj, en lång arm! Vem är det där?
+35-en-sengangare  [happy] En sengångare!
+36-sengangaren-vinkar  [warm] Sengångaren vinkar … jättesakta.
+37-nallen-vinkar-sakta  [chuckles] Nallen vinkar också … jättesakta!
+38-hej-da-sengangaren  [happy] Hej då, sengångaren!
+39-nu-aker-vi-5  [cheerful] Nu åker vi!
+40-nu-regnar-det  [happy] Titta! Nu regnar det.
+41-en-fjader-vem-ar-det  [curious] En röd fjäder! Vem är det där?
+42-en-papegoja  [happy] En papegoja!
+43-papegojan-tutar  [surprised] Oj! Papegojan tutar som bussen!
+44-nallen-skrattar  [laughs] Nu skrattar nallen!
+45-hej-da-papegojan  [happy] Hej då, papegojan!
+46-nu-aker-vi-6  [cheerful] Nu åker vi!

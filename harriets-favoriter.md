@@ -8,7 +8,7 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 |---|---|---|
 | 🦋 Fjäril | Fjärilen Fia | 001 (B), 003 (B), 004 (B), 005 (B), 006 (S, plan), 007 (B, plan), 008 (S, plan), 011 (B, plan), 014 (S) |
 | 🐝 Humla | Humlan Humle | 001 (B), 005 (S), 008 (S, plan), 009 (S, plan), 010 (S, plan), 011 (S, plan) |
-| 🚌 Buss | Bussen Bettan | 001, 002, 003, 004, 013 (S, plan), 104 (träbussen, plan), 106 (träbussen, plan) |
+| 🚌 Buss | Bussen Bettan | 001, 002, 003, 004, 013 (S, plan), 104 (träbussen, plan), 106 (träbussen, plan), 107 (träbussen, plan) |
 | ✈️ Flygplan | Flygplanet Pella | 003 (B), 004 (B), 009 (B, plan), 010 (B, plan), 011 (B, plan), 012 (S, plan), 013 (B, plan), 014 (B), 087 (plan) |
 | 🚜 Traktor | Traktorn Tuff, Gröna traktorn (sak) | 002 (S), 003 (S), 004 (S), 008 (B, plan), 012 (S, plan), 014 (Gröna traktorn), 093 (sak, plan) |
 | 🐭 Mus | Musen Mille | 001, 002, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 019 (plan), 083 (plan), 095 (plan) |
@@ -18,14 +18,14 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 | 🍦 Glass | rekvisita | 001, 005, 019 (glassberget, plan) |
 | 🐰 Kanin | Kaninen Kanel | 003, 005 (S), 008 (S, plan), 012 (plan), 013 (S, plan), 018 (plan), 019 (plan), 022 (plan), 030 (plan), 037, 038 (plan), 039 (plan), 041, 066 (manusplan), 072 (plan), 073 (plan), 088 (parkerad), 095 (plan), 103 (plan) |
 | 🦕 Dinosaurie | Dinon Disa, Dinon Tuta | 005 (S), 006 (plan), 012 (S, plan), 033 (plan), 099 (plan), 101 (plan) |
-| 🐸 Groda | Grodan Gurra | 004, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 011 (plan), 012 (S, plan), 014, 095 (plan) |
+| 🐸 Groda | Grodan Gurra | 004, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 011 (plan), 012 (S, plan), 014, 095 (plan), 107 (klistermärke i fönstret, plan) |
 | 🐯 Tiger | (ingen figur än) | |
 | 🦝 Tvättbjörn | (ingen figur än) | |
 | 🐶 Hund | Hunden Hugo | 008 (plan), 013 (S, plan), 021 (plan), 087 (plan) |
 | 🐱 Katt | Katten Kaj | 009 (S, plan), 012 (plan), 025 (plan), 030 (plan), 038 (plan) |
 | 🦓 Zebra | Zebran Zebbe | 026 (plan), 027 (plan), 104 (klistermärke i fönstret, plan) |
 | 🧸 Gosedjur | Gosekaninen, nallen (rekvisita) | 007, 008 (plan), 010 (plan), 013 (plan), 016 (B, plan), 026 (plan), 027 (plan), 037 |
-| 🍌 Banan | rekvisita | 006, 011 (plan), 022 (plan), 094 (plan), 095 (plan) |
+| 🍌 Banan | rekvisita | 006, 011 (plan), 022 (plan), 094 (plan), 095 (plan), 107 (plan) |
 | 🧦 Strumpor | i kod på figuren, Strumporna (sak) | 008 (plan), 013 (plan), 015 (sak, plan), 024 (plan) |
 | 🧥 Jacka | i kod på figuren | 014 |
 | ☀️ Solen | i bakgrunden | 010 (B, plan), 011 (plan) |

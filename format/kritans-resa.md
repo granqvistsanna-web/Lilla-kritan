@@ -216,17 +216,15 @@ Figuren vänds aldrig runt i bild som ett urklipp: vridningarna är Flow-klipp. 
 
 ## Per land: 4 djur och 3 saker
 
+**Nästa fyra resor** (floden, djungeln, havet, Australien) står stopp för stopp i [`kritans-resa-plan.md`](kritans-resa-plan.md), förslag 22/12.
+
 Fyra djur vid stoppen och tre saker i fikapausen (inte djur). De tre sakerna är alltid **hur det känns, vad som växer och var djuren är** (se Fikapausen). Raderna nedan utom savannen är äldre förslag och delas upp så när avsnittet skrivs.
 
 | Resa | Saker (förslag) |
 |---|---|
 | Savannen | stoppen: giraff, lejon, zebra, elefant · fikapausen: solen, trädet med platt topp (akacian), vattenhålet |
-| Australien (förslag 22/12) | stoppen: koala, emu, kakadua, känguru med unge i pungen · fikapausen: röda sanden, eukalyptusen, vattenhålet |
 | Frankrike | lavendelfält, solros, häst, baguette i fönstret på ett bageri, det höga järntornet (bara formen) |
 | Isen (106, manus godkänt 22/12) | stoppen: säl, vit räv, val, isbjörn · fikapausen: snöflingan, isberget, isflaket. Havsisen i Arktis: inga pingviner, inget från tundran |
-| Djungeln (förslag 22/12) | stoppen: groda, sengångare, apa, papegoja som härmar tutet · fikapausen: regnet, bananerna, floden |
-| Floden (förslag 22/12) | stoppen: struts, noshörning, flodhäst (dockorna finns), krokodil · fikapausen: leran, vassen, floden |
-| Havet (förslag 22/12) | stoppen: krabba, sköldpadda, delfin, val, bussen åker under vattnet · fikapausen: vågorna, sjögräset, korallrevet |
 
 Djuren görs som dockor i profil med receptet [`djurdocka-profil.md`](djurdocka-profil.md) (Sanna 21/12). Regler: inga djurnamn, bara vad de är. Djur från sidan som ABC-djuren (vanliga djur, inte tvåbenta figurer). Högst 3 figurer gäller **figurer** (resenären + de som vinkar); djuren i fönstret är klistermärken.
 

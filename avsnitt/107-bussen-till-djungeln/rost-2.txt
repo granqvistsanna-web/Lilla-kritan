@@ -1,0 +1,12 @@
+05-vem-ar-det  [curious] Oj! Vem är det där?
+06-en-groda  [happy] En groda!
+07-grodan-hoppar  [surprised] Oj, vad grodan hoppar högt!
+08-nallen-hoppar  [laughs] Nallen hoppar till!
+09-hej-da-grodan  [happy] Hej då, grodan!
+10-nu-aker-vi-2  [cheerful] Nu åker vi!
+11-en-svans-vem-ar-det  [curious] Hm … en svans! Vem är det där?
+12-en-apa  [happy] En apa!
+13-apan-gungar  [warm] Apan gungar i lianen.
+14-nallen-gungar-med  [laughs] Nallen gungar med!
+15-hej-da-apan  [happy] Hej då, apan!
+16-nu-aker-vi-3  [cheerful] Nu åker vi!

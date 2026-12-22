@@ -1,0 +1,16 @@
+17-bussen-tar-paus  [warm] Nu tar bussen en paus.
+18-vill-du-fika  [curious] Vill du fika och lära dig mer om djungeln, nallen?
+19-ja-vad-kul  [happy] Ja, vad kul!
+20-kritan-ritar  [warm] Kritan ritar …
+21-vad-blir-det  [curious] Hm … vad blir det?
+22-ett-regnmoln  [happy] Ett regnmoln!
+23-regnet-ar-varmt  [warm] Regnet är varmt i djungeln.
+24-vad-blir-det-nu  [curious] Vad blir det nu?
+25-en-banan  [happy] En banan!
+26-bananerna-vaxer  [warm] Bananerna växer högt upp.
+27-och-vad-blir-det-nu  [curious] Och vad blir det nu?
+28-ett-stort-blad  [happy] Ett stort blad!
+29-har-sitter-grodan  [warm] Här sitter grodan.
+30-nallen-dricker-varm-mjolk  [chuckles] Och nallen dricker varm mjölk!
+31-tack-kritan  [warm] Tack, kritan!
+32-nu-aker-vi-4  [cheerful] Nu åker vi!

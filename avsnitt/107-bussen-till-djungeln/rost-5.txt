@@ -1,0 +1,14 @@
+47-vad-mycket-vi-sett  [happy] Oj, vad mycket vi har sett!
+48-grodan  [happy] Grodan.
+49-apan  [happy] Apan.
+50-sengangaren  [happy] Sengångaren.
+51-papegojan  [happy] Papegojan.
+52-regnet  [warm] Regnet.
+53-bananerna  [warm] Bananerna.
+54-och-bladet  [warm] Och det stora bladet.
+55-framme  [happy] Nu är bussen framme, vid den höga palmen!
+56-tack-bussen  [warm] Tack, bussen!
+57-vilken-fin-resa  [happy] Åh, vilken fin resa!
+58-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+59-hej-da-djungeln  [happy] Hej då, djungeln!
+60-hej-da-nallen  [happy] Och hej då, nallen! Vi ses!
