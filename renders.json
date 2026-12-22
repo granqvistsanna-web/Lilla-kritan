@@ -1,18 +1,10 @@
 {
- "at": 1797974489,
+ "at": 1797974508,
  "jobb": [
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797974052
-  },
-  {
-   "text": "produktion/youtube/prenumerera/ny/prenumerera.mp4",
-   "vad": "render",
-   "koad": 1797974080,
-   "start": 1797974262,
-   "slut": 1797974282,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -108,7 +100,9 @@
    "text": "produktion/youtube/prenumerera/ny/prenumerera-de.mp4",
    "vad": "render",
    "koad": 1797974396,
-   "start": 1797974488
+   "start": 1797974488,
+   "slut": 1797974508,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
