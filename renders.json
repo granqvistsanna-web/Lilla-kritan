@@ -1,5 +1,5 @@
 {
- "at": 1797977411,
+ "at": 1797977413,
  "jobb": [
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/prenumerera/prenumerera.mp4",
    "vad": "render",
-   "koad": 1797977410
+   "koad": 1797977410,
+   "start": 1797977410
   }
  ]
 }
