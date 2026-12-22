@@ -1,5 +1,5 @@
 {
- "at": 1797967173,
+ "at": 1797967175,
  "jobb": [
   {
    "text": "ark.sh",
@@ -120,6 +120,12 @@
    "start": 1797967159,
    "slut": 1797967173,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1797967174,
+   "start": 1797967174
   }
  ]
 }
