@@ -19144,5 +19144,13 @@
   "status": "klar",
   "name": "Bajki o zwierzątkach (polska mixen, 33 min)",
   "approved": 1797965097697
+ },
+ "MIX-gissa-ljudet-v2-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-en-1222-2058.mp4",
+  "duration": 624.8,
+  "rendered": "2026-12-22 20:58 (nya siluetter, nya ljud, ny musik; kvar: jetljud, outrots djur)",
+  "file": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
+  "status": "granska",
+  "name": "Guess the Animal Sound v2 (engelska)"
  }
 }
