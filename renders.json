@@ -1,5 +1,5 @@
 {
- "at": 1797899255,
+ "at": 1797899534,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -7,14 +7,6 @@
    "koad": 1797898066,
    "start": 1797898066,
    "slut": 1797898276,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/stopp",
-   "vad": "render",
-   "koad": 1797898183,
-   "start": 1797898183,
-   "slut": 1797898244,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/105-blunda-blunda/scener/natten",
    "vad": "förhandsvisning",
    "koad": 1797898890,
-   "start": 1797898891
+   "start": 1797898891,
+   "slut": 1797899534,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
