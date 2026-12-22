@@ -1,5 +1,5 @@
 {
- "at": 1797980285,
+ "at": 1797980301,
  "jobb": [
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c2.mp4",
@@ -182,11 +182,6 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1797980138
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1797980153
   },
   {
    "text": "plattor.sh",
