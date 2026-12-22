@@ -1,14 +1,6 @@
 {
- "at": 1797959477,
+ "at": 1797959519,
  "jobb": [
-  {
-   "text": "avsnitt/105-blunda-blunda/scener/natten",
-   "vad": "kort bit",
-   "koad": 1797957909,
-   "start": 1797957909,
-   "slut": 1797957915,
-   "kod": 0
-  },
   {
    "text": "avsnitt/105-blunda-blunda/scener/natten",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/lekplatsen/boll --de",
    "vad": "render",
    "koad": 1797959474,
-   "start": 1797959474
+   "start": 1797959474,
+   "slut": 1797959518,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/gris --de",
