@@ -1,5 +1,5 @@
 {
- "at": 1797970948,
+ "at": 1797970950,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -146,6 +146,12 @@
    "text": "produktion/youtube/sang-intro-v2/render.sh",
    "vad": "förhandsvisning",
    "koad": 1797970935
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1797970948,
+   "start": 1797970948
   }
  ]
 }
