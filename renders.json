@@ -1,5 +1,5 @@
 {
- "at": 1797958964,
+ "at": 1797958968,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "bygg.py",
    "vad": "render",
-   "koad": 1797958922
+   "koad": 1797958922,
+   "start": 1797958967
   }
  ]
 }
