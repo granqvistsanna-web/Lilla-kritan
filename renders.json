@@ -1,5 +1,5 @@
 {
- "at": 1797950961,
+ "at": 1797950972,
  "jobb": [
   {
    "text": "rendera-nalle.sh",
@@ -120,6 +120,11 @@
    "start": 1797950917,
    "slut": 1797950961,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/utsidan",
+   "vad": "render",
+   "koad": 1797950972
   }
  ]
 }
