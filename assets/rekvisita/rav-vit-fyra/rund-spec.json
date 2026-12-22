@@ -1,0 +1,19 @@
+{
+ "ark": "dockark.jpeg",
+ "bitar": {"body": [0.214, 0.307], "huvud": [0.797, 0.31], "ora-1": [0.468, 0.208], "ora-2": [0.583, 0.208], "svans": [0.8, 0.77],
+  "ben-a": [0.092, 0.78], "ben-b": [0.235, 0.78], "ben-c": [0.374, 0.78], "ben-d": [0.51, 0.76]},
+ "kropp_hojd": 1.0, "kropp_bredd": 1.05, "hoger": 3.45,
+ "huvud": {"hojd": 1.04, "plats": [-1.9, -0.59]},
+ "nacke": [0.8, 0.75],
+ "oron": [{"plats": [0.42, 0.07], "vrid": 6, "skala": 0.42, "rot": [0.5, 0.7]},
+          {"plats": [0.74, 0.11], "vrid": -14, "skala": 0.42, "rot": [0.5, 0.7]}],
+ "oga": [[0.36, 0.47, 0.039]], "oga_hojd": 1.3,
+ "kinder": [[0.46, 0.68, 0.065]], "kind_farg": "#EE8C95",
+ "mun": [0.2, 0.79, 0.12],
+ "mun_stil": {"farg": "#4F5F6E", "tjock": 5, "djup": 0.04, "lyft": 0.03},
+ "ben": {"sort": "bild", "ordning": [3, 3, 0, 0], "mork": [[0.7, 0.755, 0.79], 1, [0.7, 0.755, 0.79], 1], "inne": [0.8, 0.95, 0.6, 0.6], "langd": 0.71, "bredd": 0.5,
+  "platser": [-1.0, -0.5, 0.45, 0.98]},
+ "ben_fram": true,
+ "svans": {"sort": "ark", "plats": [0.8, -0.15], "skala": 2.7, "vrid": 22},
+ "kant": 7, "ren_kant": true, "skugga": [7, 3, 6, 0.35]
+}

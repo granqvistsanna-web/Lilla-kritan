@@ -1,0 +1,106 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/rav-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "body",
+  "ben-2",
+  "ben-4",
+  "ora-1",
+  "ora-2",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/rav-huvud.png",
+   "vridpunkt": [
+    318,
+    700
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/rav-ora-1.png",
+   "vridpunkt": [
+    182,
+    494
+   ]
+  },
+  "ora-2": {
+   "fil": "cut/rav-ora-2.png",
+   "vridpunkt": [
+    297,
+    506
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/rav-ben-3.png",
+   "vridpunkt": [
+    342,
+    778
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/rav-ben-4.png",
+   "vridpunkt": [
+    415,
+    802
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/rav-ben-1.png",
+   "vridpunkt": [
+    554,
+    772
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/rav-ben-2.png",
+   "vridpunkt": [
+    631,
+    731
+   ]
+  },
+  "svans": {
+   "fil": "cut/rav-svans.png",
+   "vridpunkt": [
+    605,
+    688
+   ]
+  }
+ },
+ "oga": [
+  [
+   161,
+   615,
+   14
+  ]
+ ],
+ "mun": [
+  104,
+  712,
+  43
+ ],
+ "kinder": [
+  [
+   197,
+   679,
+   23
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "oga_hojd": 1.3,
+ "mun_stil": {
+  "farg": "#4F5F6E",
+  "tjock": 5,
+  "djup": 12,
+  "lyft": 9
+ }
+}

@@ -26,6 +26,7 @@ Savanndjur (lejonet 2026-12-21, rekvisita/lejon-fyra.md): kroppen en mjuk rektan
 Ansiktet (flodhästen 21/12): "malat": {"farg", "tjock", "naborrar": [[fx, fy, rx, ry]], "bryn": [[fx, fy, bredd, grader, båge]]}
 målas in i huvudbiten; "oga_hojd" (ögonens höjd/bredd, 1,12); "mun_stil": {"farg", "tjock", "djup", "lyft", "hak"} (djup och lyft
 i huvudets höjd, hak = liten båge i munnens högra ände i huvudets bredd) går till riggen och ritas av riggtestet.
+"ren_kant": true (vita räven 22/12) tar bort svarta prickar i veck (yvig svans, päls).
 Skriver cut/<namn>-*.png, <namn>-rigg.json (samma form som docka_fyra.py + kodben.py läser i 075:s djurRigg,
 plus "kinder" och "kind_farg") och prov.jpg (vila, gå med lyfta diagonala benpar, äta med sänkt huvud).
 """
@@ -94,7 +95,7 @@ def duk(a, skala, mitt, vrid=0, fast=None):
         im = st.rotate(vrid, center=(w + fx, h + fy), resample=Image.BICUBIC); fx, fy = fx + w, fy + h
     sx, sy = skala if isinstance(skala, tuple) else (skala, skala)
     im = im.resize((max(1, round(im.width * sx)), max(1, round(im.height * sy))), Image.LANCZOS)
-    ut = Image.new('RGBA', (1024, 1024)); ut.paste(im, (round(mitt[0] - fx * sx), round(mitt[1] - fy * sy)), im)
+    ut = Image.new('RGBA', (1024, 1024)); ut.paste(im, (round(mitt[0] - fx * sx), round(mitt[1] - fy * sy)), None if S.get('ren_kant') else im)   # ren_kant: halvgenomskinliga kantpixlar blandas inte med svart
     a = np.asarray(ut).copy(); a[a[..., 3] == 0, :3] = 255
     return a
 
