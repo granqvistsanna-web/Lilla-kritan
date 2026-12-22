@@ -1,14 +1,6 @@
 {
- "at": 1797953253,
+ "at": 1797953283,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/plattor/lager/ny/vagen-in-",
-   "vad": "render",
-   "koad": 1797952769,
-   "start": 1797952769,
-   "slut": 1797952790,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/plattor/lager/ny/vagen-in-",
    "vad": "render",
@@ -45,7 +37,9 @@
    "text": "produktion/kritans-resa/nalle-flow/fika",
    "vad": "render",
    "koad": 1797952942,
-   "start": 1797953227
+   "start": 1797953227,
+   "slut": 1797953282,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
