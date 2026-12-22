@@ -1,5 +1,5 @@
 {
- "at": 1797961016,
+ "at": 1797961107,
  "jobb": [
   {
    "text": "djur_rund_riggtest.py",
@@ -7,14 +7,6 @@
    "koad": 1797958753,
    "start": 1797958964,
    "slut": 1797959212,
-   "kod": 0
-  },
-  {
-   "text": "bygg.py",
-   "vad": "render",
-   "koad": 1797958922,
-   "start": 1797958967,
-   "slut": 1797959030,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "produktion/youtube/shorts/gissa/fframes/rendera.sh",
    "vad": "render",
    "koad": 1797960895,
-   "start": 1797961016
+   "start": 1797961016,
+   "slut": 1797961107,
+   "kod": 0
   }
  ]
 }
