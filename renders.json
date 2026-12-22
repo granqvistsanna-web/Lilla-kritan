@@ -1,5 +1,5 @@
 {
- "at": 1797979042,
+ "at": 1797979144,
  "jobb": [
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-de-jingel-c2.mp4",
@@ -147,6 +147,21 @@
    "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797979040
+  },
+  {
+   "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-de-jingel-c-kort.mp4",
+   "vad": "render",
+   "koad": 1797979143
+  },
+  {
+   "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-en-jingel-c-kort.mp4",
+   "vad": "render",
+   "koad": 1797979143
+  },
+  {
+   "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-pl-jingel-c-kort.mp4",
+   "vad": "render",
+   "koad": 1797979143
   }
  ]
 }
