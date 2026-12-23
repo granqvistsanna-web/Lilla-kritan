@@ -1,10 +1,11 @@
 {
- "at": 1798024502,
+ "at": 1798024504,
  "jobb": [
   {
    "text": "klipp.mjs",
    "vad": "render",
-   "koad": 1798021979
+   "koad": 1798021979,
+   "start": 1798024504
   },
   {
    "text": "bash rendera-is.sh salen raven valen fika-is isbjornen && bash rendera-slut-is.sh",
