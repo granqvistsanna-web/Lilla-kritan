@@ -1,5 +1,5 @@
 {
- "at": 1798034082,
+ "at": 1798034084,
  "jobb": [
   {
    "text": "rendera-is.sh",
@@ -76,7 +76,8 @@
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
    "vad": "render",
-   "koad": 1798033221
+   "koad": 1798033221,
+   "start": 1798034082
   },
   {
    "text": "produktion/youtube/alfabet/abc-aa-recept-3/../satt-ihop.sh",
