@@ -1,5 +1,5 @@
 {
- "at": 1798068797,
+ "at": 1798068799,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -120,6 +120,12 @@
    "start": 1798068788,
    "slut": 1798068797,
    "kod": 0
+  },
+  {
+   "text": "qa-film.sh",
+   "vad": "sätter ihop",
+   "koad": 1798068797,
+   "start": 1798068798
   }
  ]
 }
