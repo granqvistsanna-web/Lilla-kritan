@@ -1,5 +1,5 @@
 {
- "at": 1798070193,
+ "at": 1798070195,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -135,7 +135,8 @@
   {
    "text": "ruta.sh",
    "vad": "render",
-   "koad": 1798070192
+   "koad": 1798070192,
+   "start": 1798070192
   }
  ]
 }
