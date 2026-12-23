@@ -1,5 +1,5 @@
 {
- "at": 1798028143,
+ "at": 1798028159,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -15,14 +15,6 @@
    "koad": 1798023851,
    "start": 1798027069,
    "slut": 1798027280,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix",
-   "vad": "sätter ihop",
-   "koad": 1798024043,
-   "start": 1798024536,
-   "slut": 1798025958,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798027974,
-   "start": 1798027974
+   "start": 1798027974,
+   "slut": 1798028159,
+   "kod": 0
   }
  ]
 }
