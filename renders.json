@@ -1,14 +1,6 @@
 {
- "at": 1798069054,
+ "at": 1798069063,
  "jobb": [
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "render",
-   "koad": 1798068773,
-   "start": 1798068773,
-   "slut": 1798068782,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/god-natt-dinon",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "render",
    "koad": 1798069052,
-   "start": 1798069052
+   "start": 1798069052,
+   "slut": 1798069063,
+   "kod": 0
   }
  ]
 }
