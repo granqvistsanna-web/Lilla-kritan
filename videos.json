@@ -18401,7 +18401,7 @@
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090.mp4",
   "status": "klar",
   "name": "090 Leoparden städar stallet i boken",
-  "approved": 1797881040000,
+  "approved": 1797881059681,
   "final": true
  },
  "MIX-10": {
@@ -18428,7 +18428,7 @@
    }
   ],
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/093-1221-1329.mp4",
-  "approved": 1797896100000,
+  "approved": 1797896146631,
   "final": true
  },
  "100": {
@@ -18634,7 +18634,7 @@
   "duration": 260.3,
   "rendered": "2026-12-19 23:58 (v6: mildare färger, mellan v4 (för blek) och v5 (för färgstark), som andra filmer (19/12))",
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/fframes/film/091-1219-v6.mp4",
-  "approved": 1797721140000,
+  "approved": 1797721159780,
   "final": false
  },
  "092": {
@@ -18652,7 +18652,7 @@
   "duration": 175.0,
   "rendered": "2026-12-18 20:55 (tom skål i början, frukten faller i; vit kant på prickarna)",
   "file": "avsnitt/094-frukten-dansar/scener/frukten/frukten.mp4",
-  "approved": 1797953340000,
+  "approved": 1797953379751,
   "final": false
  },
  "095": {
@@ -18666,7 +18666,7 @@
   "duration": 251.7,
   "rendered": "2026-12-18 21:23 (v7: svettdroppar under värmen (2:13–2:29), vindstreck från öronen och fladdrande tofs när elefanten fläktar (2:19))",
   "file": "avsnitt/097-motsatser-i-boken-2/fframes/film/097-v7-musik.mp4",
-  "approved": 1797720720000,
+  "approved": 1797720758284,
   "final": false
  },
  "098": {
@@ -18676,7 +18676,7 @@
   "duration": 133.3,
   "rendered": "2026-12-18 17:52 (Hästen stannar bakom blommorna (inget flimmer vid 1:35), hästen som äter (rad 20–21) struken. --snabb.)",
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen/hagen.mp4",
-  "approved": 1797623040000,
+  "approved": 1797623056575,
   "final": false
  },
  "099": {
@@ -18686,7 +18686,7 @@
   "rendered": "2026-12-19 00:26 (v6: ingen sol, en flygödla, nytt dammoln när mammas fot landar, mamma svarar med ett rop, huvudet klipps inte i palmen)",
   "file": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099.mp4",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1219-0025.mp4",
-  "approved": 1797808020000,
+  "approved": 1797808061160,
   "final": true
  },
  "088": {
@@ -18753,7 +18753,7 @@
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/02-en-bla-och-en-rod-fagel-staende.mp4",
   "status": "klar",
   "name": "Leoparden odlar morötter i boken: En blå och en röd fågel",
-  "approved": 1797625493533
+  "approved": 1797623119360
  },
  "JP-short-082-1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-082-1-1217-2351.mp4",
@@ -18822,7 +18822,7 @@
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/01-vattna-vattna-staende.mp4",
   "status": "klar",
   "name": "Leoparden odlar morötter i boken: Vattna, vattna!",
-  "approved": 1797625493533
+  "approved": 1797623116143
  },
  "JP-short-081-1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-081-1-1217-2353.mp4",
@@ -18863,7 +18863,7 @@
   "file": "avsnitt/081-lilla-morot-i-boken/shorts/01-refrangen-staende.mp4",
   "status": "klar",
   "name": "Lilla morot i boken: refrängen (stående)",
-  "approved": 1797625493533
+  "approved": 1797623142318
  },
  "MIX-gissa-ljudet": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-1218-1856.mp4",
@@ -18910,7 +18910,7 @@
   "file": "avsnitt/085-fyrkant-trekant-cirkel/shorts/01-formerna-staende.mp4",
   "status": "klar",
   "name": "Fyrkant, trekant, cirkel: formerna (stående)",
-  "approved": 1797625493533
+  "approved": 1797623151381
  },
  "JP-short-084-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-084-1-staende-1218-0811.mp4",
@@ -18937,7 +18937,7 @@
   "file": "avsnitt/083-taget-gar/shorts/01-refrangen-staende.mp4",
   "status": "klar",
   "name": "Tåget går: refrängen (stående)",
-  "approved": 1797625493533
+  "approved": 1797623138693
  },
  "072-fframes": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/072-fframes-1218-1036.mp4",
@@ -18986,8 +18986,9 @@
   "duration": 34.0,
   "rendered": "2026-12-19 23:25 (3D-dinor i ängen, mamman står på marken, Malins 16 repliker (v4), ljud: tassteg, kritan ritar, tuggan)",
   "file": "produktion/meshy-prov/da1-dino/mat-i-tradet.mp4",
-  "status": "granska",
-  "name": "DA-1 Mat i trädet"
+  "status": "arkiv",
+  "name": "DA-1 Mat i trädet",
+  "approved": null
  },
  "101": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/101-1220-1424.mp4",
@@ -19004,7 +19005,7 @@
   "file": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103.mp4",
   "status": "klar",
   "name": "103 Vad gör djuren?",
-  "approved": 1797958860000,
+  "approved": 1797958912782,
   "final": true
  },
  "resa-savann": {
@@ -19012,8 +19013,9 @@
   "duration": 48.5,
   "rendered": "2026-12-21 20:08 (Bussens brum går ner när bussen stannar (vid giraffen och lejonet) och upp igen när den kör, så att stoppen blir stilla. Allt annat som förut. Ej lyssnat än.)",
   "file": "produktion/kritans-resa/savann-prov/savann-prov.mp4",
-  "status": "granska",
-  "name": "Kritans resa: Bussen till savannen (prov)"
+  "status": "arkiv",
+  "name": "Kritans resa: Bussen till savannen (prov)",
+  "approved": null
  },
  "da2-stenar": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/da2-stenar-1221-1322.mp4",
@@ -19095,8 +19097,9 @@
   "duration": 18.2,
   "rendered": "2026-12-21 23:18 (C vald på vinken)",
   "file": "../../../../private/tmp/claude-501/s/716920750795/scratchpad/hej/hej-ab.mp4",
-  "status": "arkiv",
-  "name": "Nallens hej: nu, lägre (-2/-3/-4) och ElevenLabs"
+  "status": "live",
+  "name": "Nallens hej: nu, lägre (-2/-3/-4) och ElevenLabs",
+  "approved": null
  },
  "104-stopp-1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-stopp-1-1221-2358.mp4",
@@ -19153,7 +19156,7 @@
   "file": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
   "status": "klar",
   "name": "105 Blunda, blunda (Kritans musik, vaggvisan)",
-  "approved": 1797965040000,
+  "approved": 1797965047841,
   "final": false
  },
  "mix-godnatt": {
@@ -19211,7 +19214,7 @@
   "file": "produktion/youtube/mix/farma-mix-pl/farma-mix-pl.mp4",
   "status": "klar",
   "name": "Na farmie (polska mixen, 26 min)",
-  "approved": 1797965097697,
+  "approved": 1797964826375,
   "final": true
  },
  "MIX-on-the-farm-en": {
@@ -19221,7 +19224,7 @@
   "file": "produktion/youtube/mix/on-the-farm-mix-en/on-the-farm-mix-en.mp4",
   "status": "klar",
   "name": "On the Farm (engelska mixen, 26 min)",
-  "approved": 1797965097697,
+  "approved": 1797964884263,
   "final": true
  },
  "MIX-tiergeschichten-2-de": {
@@ -19231,7 +19234,7 @@
   "file": "produktion/youtube/mix/tiergeschichten-2-mix-de/tiergeschichten-2-mix-de.mp4",
   "status": "klar",
   "name": "Kleine Tiergeschichten 2 (tyska mixen, 26 min)",
-  "approved": 1797965097697,
+  "approved": 1797964852008,
   "final": true
  },
  "MIX-zwierzatka-pl": {
@@ -19241,7 +19244,7 @@
   "file": "produktion/youtube/mix/zwierzatka-mix-pl/zwierzatka-mix-pl.mp4",
   "status": "klar",
   "name": "Bajki o zwierzątkach (polska mixen, 33 min)",
-  "approved": 1797965097697,
+  "approved": 1797964845212,
   "final": true
  },
  "MIX-gissa-ljudet-v2-en": {
