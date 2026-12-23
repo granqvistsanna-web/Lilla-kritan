@@ -1,14 +1,6 @@
 {
- "at": 1798015198,
+ "at": 1798015209,
  "jobb": [
-  {
-   "text": "rendera-rutor.sh",
-   "vad": "render",
-   "koad": 1798013047,
-   "start": 1798013197,
-   "slut": 1798013262,
-   "kod": 0
-  },
   {
    "text": "film.mjs",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "sakfilm.mjs",
    "vad": "render",
    "koad": 1798015196,
-   "start": 1798015196
+   "start": 1798015196,
+   "slut": 1798015209,
+   "kod": 0
   }
  ]
 }
