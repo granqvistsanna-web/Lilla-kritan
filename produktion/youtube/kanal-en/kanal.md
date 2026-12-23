@@ -40,9 +40,8 @@ Förra sökorden (6 nov–17 dec): kids songs, toddler songs, songs for toddlers
 
 ## Kanalbilder
 
-- Banner: `kanalbanner.png` (2560×1440), samma nya design som lilla kritans (himmel, gräs, Fia, kritan), ordet "TINY CRAYON" utan tv (Sanna 2026-12-04). Renderas med `node verktyg/youtube-kanal.mjs produktion/youtube/kanal-en en`. Uppladdad på YouTube 5 dec 2026.
-  (Den gamla lila bannern "tiny crayon tv" kom från `../kanal/render.mjs` / `kanal.js#en`; kör inte den, den skriver över den nya.)
-- Profilbild och vattenstämpel: samma som lilla kritan, `../kanal/profilbild.png` och `../kanal/vattenstampel.png` (kritan, ingen text).
+- Banner: `kanalbanner.png` (2560×1440). Ny design ur sångintro v2, godkänd av Sanna 2026-12-23, **inte uppladdad på YouTube än**. Renderas med `node verktyg/youtube-kanal-v2.mjs <utmapp> rod en` (ger `banner-en.png`, kopieras hit). Kör inte de äldre skripten (`verktyg/youtube-kanal.mjs`, `../kanal/render.mjs`), de ger den gamla designen.
+- Profilbild och vattenstämpel: samma som lilla kritan, `../kanal/profilbild.png` och `../kanal/vattenstampel.png` (introts röda krita, nya 2026-12-23, inte uppladdade än).
 
 ## Avsnitten
 

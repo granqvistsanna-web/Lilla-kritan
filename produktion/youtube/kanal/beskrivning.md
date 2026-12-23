@@ -14,3 +14,8 @@ Alla sånger är egna och på svenska. Bra för förskolan, i bilen eller hemma 
 Prenumerera så missar du inga nya avsnitt.
 lillakritan.se
 ```
+
+## Kanalbilder
+
+- Banner: `kanalbanner.png` (2560×1440). Ny design ur sångintro v2, godkänd av Sanna 2026-12-23, **inte uppladdad på YouTube än**. Renderas med `node verktyg/youtube-kanal-v2.mjs <utmapp> rod sv` (ger `banner-sv.png`, kopieras hit). Kör inte de äldre skripten (`verktyg/youtube-kanal.mjs`, `../kanal/render.mjs`), de ger den gamla designen.
+- Profilbild: `profilbild.png` (800×800), samma skript med `avatar`. Vattenstämpel: `vattenstampel.png` (300×300, genomskinlig), `krita-rod-tunn.png` vriden 130°. Samma bilder på alla fyra kanalerna.

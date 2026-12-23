@@ -31,8 +31,8 @@ Alle Geschichten sind selbst gemacht. Neue Folgen kommen regelmäßig.
 
 ## Kanalbilder
 
-- Banner: `kanalbanner.png` (2560×1440). Renderas med `node verktyg/youtube-kanal.mjs produktion/youtube/kanal-de "kleine kreide"`.
-- Profilbild och vattenstämpel: samma som lilla kritan (`../kanal/`).
+- Banner: `kanalbanner.png` (2560×1440). Ny design ur sångintro v2, godkänd av Sanna 2026-12-23, **inte uppladdad på YouTube än**. Renderas med `node verktyg/youtube-kanal-v2.mjs <utmapp> rod de` (ger `banner-de.png`, kopieras hit). Kör inte de äldre skripten (`verktyg/youtube-kanal.mjs`, `../kanal/render.mjs`), de ger den gamla designen.
+- Profilbild och vattenstämpel: samma som lilla kritan, `../kanal/profilbild.png` och `../kanal/vattenstampel.png` (introts röda krita, nya 2026-12-23, inte uppladdade än).
 
 ## Läge 18 dec 2026
 
