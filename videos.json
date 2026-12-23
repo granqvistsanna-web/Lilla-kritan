@@ -18944,9 +18944,11 @@
   "duration": 26.2,
   "rendered": "2026-12-18 08:34",
   "file": "avsnitt/089-baten-guppar/shorts/01-refrangen-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Båten guppar: refrängen (stående)",
-  "approved": 1797589962257
+  "approved": 1797589962257,
+  "publish": "2027-01-15 17:00",
+  "youtube": "https://youtube.com/shorts/A7NKM9j6DT8"
  },
  "JP-short-083-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-083-1-staende-1218-1522.mp4",
