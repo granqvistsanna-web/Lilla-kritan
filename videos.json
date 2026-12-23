@@ -18926,9 +18926,11 @@
   "duration": 26.0,
   "rendered": "2026-12-18 15:30 (alla tre formerna i bild i raden (0:03 och 0:13–0:17))",
   "file": "avsnitt/085-fyrkant-trekant-cirkel/shorts/01-formerna-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Fyrkant, trekant, cirkel: formerna (stående)",
-  "approved": 1797623151381
+  "approved": 1797623151381,
+  "publish": "2027-01-17 17:00",
+  "youtube": "https://youtube.com/shorts/hmk_xmbVVZk"
  },
  "JP-short-084-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-084-1-staende-1218-0811.mp4",
