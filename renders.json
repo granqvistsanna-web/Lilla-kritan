@@ -1,5 +1,5 @@
 {
- "at": 1798068854,
+ "at": 1798068855,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
    "vad": "render",
-   "koad": 1798068853
+   "koad": 1798068853,
+   "start": 1798068853
   }
  ]
 }
