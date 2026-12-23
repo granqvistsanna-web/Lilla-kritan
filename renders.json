@@ -1,5 +1,5 @@
 {
- "at": 1798058468,
+ "at": 1798058470,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -150,7 +150,8 @@
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/pyjamas",
    "vad": "kort bit",
-   "koad": 1798057234
+   "koad": 1798057234,
+   "start": 1798058468
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
