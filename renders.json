@@ -1,5 +1,5 @@
 {
- "at": 1798020772,
+ "at": 1798020774,
  "jobb": [
   {
    "text": "bit.mjs",
@@ -7,14 +7,6 @@
    "koad": 1798019898,
    "start": 1798020199,
    "slut": 1798020204,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1798020011,
-   "start": 1798020011,
-   "slut": 1798020050,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs",
    "vad": "förhandsvisning",
    "koad": 1798020517,
-   "start": 1798020517
+   "start": 1798020517,
+   "slut": 1798020772,
+   "kod": 0
   },
   {
    "text": "ledfilm.sh",
@@ -136,6 +130,18 @@
    "text": "bash rendera-nalle.sh fika-is && bash satt-ihop-is.sh",
    "vad": "sätter ihop",
    "koad": 1798020668
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1798020772,
+   "start": 1798020772
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1798020772,
+   "start": 1798020772
   }
  ]
 }
