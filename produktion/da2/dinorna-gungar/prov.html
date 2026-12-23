@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dinoland 4 – prov av gungan</title>
+<!-- Stillbildsprov av gungan. Läser avsnitt 2:s frusna scen (bas.html: dinorna, ansiktena, ängen, ljuset) och lägger in gung-prov.js sist i dess modul.
+     Från repots rot:  bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/da2/dinorna-gungar 0 1 2 3 4 5 --sida prov.html
+     Bilden = tiden: 0 vågrätt, 1 rosa dinon nere, 2 lilla dinon nere, 3–5 samma lägen nära lilla dinon. Mätningen: --tider --fraga matt i stället för siffrorna. -->
+<script>
+Promise.all(['../dinon-sitter-fast/bas.html', 'gung-prov.js'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod]) => {
+  if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
+  document.open(); document.write(html.replace('/*FILM*/', () => kod)); document.close();
+});
+</script>

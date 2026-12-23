@@ -27,3 +27,9 @@ bash produktion/da2/dinon-sitter-fast/rendera-snabb.sh
 ```
 
 **Efter Sannas 13 punkter 23/12** (allt i `film.js`): låg kamera på hoppen, hela fallet syns, jord att skaka av sig, rosa dinon hakar fast framtassarna i kanten och har oroliga bryn, lilla dinon är 16 % mindre (`LS`) och går, grön frukt hämtas utanför bild, stockar med bark och årsringar som kritan ritar i samma form (`stockLinjer`), den bakre dinons ansikte döljs av den främre kroppen (`bara`), jättedinon är täckande och har ansikte.
+
+**Efter genomgången 24/12** (allt i `film.js`, längd 3:54):
+- **Rättat:** nosarna möts i *"Nos mot nos igen"* (`NOS_G`), trollsländan sitter på nosen, hela fotspåret syns i översikten (`OVER`), lilla dinon är i bild när rosa dinon kommer upp och när hon puttar, båda ögonen syns i närbilderna (`vand` 40–44), och väntan innan lilla dinon kommer och innan frukten är kortare.
+- **Nytt:** jordklumpen som pustas bort (`FNYS`), studsen i marken vid varje dunk (`STUDS`), kritan som ritar runt fotspåret (`RUNT`, `runtKrita`), grästuvorna som svajar (`TUVOR`), titten åt fel håll i tittut, och trollsländan på lilla dinons huvud i hejdået (`LKRONA`).
+- I översikten står dinorna en bit från kanten, så att kritan aldrig går över ett ansikte.
+- `strip.mjs` gör täta bildremsor direkt ur scenen, utan rendering: `node strip.mjs namn "a:b:steg" [kolumner] [bredd]`, till `st/` i mappen där den körs.

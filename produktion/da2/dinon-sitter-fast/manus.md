@@ -27,7 +27,7 @@ Rosa dinon springer efter trollsländan, tittar inte på marken och ramlar ner i
 | 0:00 | Titeln, kameran går ner från himlen. Rosa dinon springer in efter trollsländan, med nosen i vädret | **"Titta! En trollslända. Rosa dinon vill leka."** |
 | 0:10 | Helbild: gropen syns i gräset framför henne, och längre bort två likadana gropar på rad mot kullarna. Hon tittar bara uppåt | **"Oj! Akta gropen, rosa dinon!"** |
 | 0:14 | Framfötterna kliver i luften, hon tippar ner. Damm. Trollsländan flyger sin väg | **"Hoppsan! Rakt ner."** |
-| 0:18 | Huvudet kommer upp över kanten, häpet. Hon skakar av sig lite jord | **"Gick det bra, rosa dinon?"** · hon svarar med ett litet läte och nickar · **"Vilken tur. Det var mjukt där nere."** |
+| 0:18 | Huvudet kommer upp över kanten, häpet. Hon skakar av sig lite jord. En klump ligger kvar på huvudet, och hon pustar bort den | **"Gick det bra, rosa dinon?"** · hon svarar med ett litet läte och nickar · **"Vilken tur. Det var mjukt där nere."** |
 | 0:26 | Hon tittar upp mot kanten, åt båda håll | **"Men hur ska rosa dinon komma upp?"** |
 | 0:30 | Eget försök 1: sats och hopp. Huvud och axlar kommer upp över kanten, sedan ner igen | **"Rosa dinon hoppar … men kanten är för hög."** |
 | 0:38 | En gång till, större sats. Hon landar på rumpan, damm | **"Ner på rumpan igen!"** |
@@ -65,13 +65,13 @@ Räkningen är invävd: varje stock får sitt tal när den landar i gräset och 
 | Tid | I bild | Malin |
 |---|---|---|
 | 2:50 | Lilla dinon kikar ner i gropen och vickar på svansen | **"Vill du också ner i gropen, lilla dinon?"** · hon piper |
-| 2:55 | Hon hoppar ner på stockarna, tre hopp, och försvinner. Bara svansspetsen sticker upp. Rosa dinon tittar efter henne | **"Var är lilla dinon?"** |
+| 2:55 | Hon hoppar ner på stockarna, tre hopp, och försvinner. Bara svansspetsen sticker upp. Rosa dinon tittar åt fel håll först, sedan åt andra hållet, och till sist mot svansen | **"Var är lilla dinon?"** |
 | 3:02 | Hon poppar upp över kanten. Rosa dinon hoppar till och skrattar | **"Tittut!"** |
 | 3:06 | Lilla dinon hoppar upp igen, tre hopp, ut i gräset | **"Stockarna är en trappa. Lilla dinon klarar det alldeles själv."** |
 | 3:14 | Dunk … dunk. Småstenarna på kanten hoppar till och blommorna skakar. Båda dinorna vänder huvudet mot kullarna | **"Hör! Det dunkar i marken."** |
-| 3:19 | Långt borta går en jättedino förbi. Dinorna tittar på den och sedan ner i gropen. Översikt snett uppifrån: en rund häl och tre tår, och spåren som leder bort mot kullarna | **"En jättedino! Och gropen är ett jättefotspår!"** |
+| 3:19 | Långt borta går en jättedino förbi. Dinorna tittar på den och sedan ner i gropen. Översikt snett uppifrån: en rund häl och tre tår, och spåren som leder bort mot kullarna. Kritan ritar en gul linje runt fotspåret, och sedan lyser de andra spåren upp | **"En jättedino! Och gropen är ett jättefotspår!"** |
 | 3:26 | Trollsländan kommer tillbaka. Rosa dinon följer den med nosen i vädret, lilla dinon piper, och rosa dinon stannar precis vid kanten och tittar ner. Trollsländan landar på hennes nos | **"Haha! Inte en gång till."** |
-| 3:34 | De vinkar med huvudet och svansen. Kritringen, svart, kortet | **"Hej då, rosa dinon! Hej då, lilla dinon!"** |
+| 3:34 | De vinkar med huvudet och svansen. Trollsländan är med och landar på lilla dinons huvud. Kritringen, svart, kortet | **"Hej då, rosa dinon! Hej då, lilla dinon!"** |
 
 ## Malins repliker (till `rost.txt` när de är godkända)
 

@@ -1,0 +1,140 @@
+# Dinoland: planen för nästa avsnitt
+
+Förslag från Claude 2026-12-24. **Inget av avsnitt 3–6 är godkänt av Sanna.** Receptet (berättelsen, replikerna, rörelsen, kameran, ljudet, arbetssättet) står i [`dinoland.md`](dinoland.md). Här står bara det som byts per avsnitt.
+
+## Läget 2026-12-24
+
+| Avsnitt | Läge |
+|---|---|
+| 1 [Dinon vill ha frukt](../produktion/da2/stenar-till-frukten/README.md) | godkänd, schemalagd 8 januari. Engelskt manus och provlyssning finns i `en/` |
+| 2 [Dinon sitter fast](../produktion/da2/dinon-sitter-fast/manus.md) | alla 37 repliker godkända och inspelade, grov hel film från 24/12 väntar på Sanna. Sedan finputs klipp för klipp |
+
+Avsnitt 2 gick från idé till grov film på ett dygn, eftersom det laddar avsnitt 1:s scen (`bas.html`) och bara lägger till en egen `film.js`. Avsnitt 3–6 byggs på samma sätt.
+
+## Ordningen (förslag)
+
+| # | Namn | Rosa dinon vill | Kritan ritar | Det nya mot förra | Nytt att bygga |
+|---|---|---|---|---|---|
+| 3 | **Dinon gömmer sig** | gömma sig, men hon är för stor | tre buskar | en lek i stället för ett hinder, lilla dinon är med från början | lite: buskar som kritkort, en pose där hon ligger platt |
+| 4 | **Dinorna gungar** | gunga på stocken, men ingen sitter på andra änden | tre stenar som vikt | de två behöver varandra, tyngd går att se | mellan: gungbrädan, fötter som står kvar på en bräda som lutar |
+| 5 | **Dinon vill bada** | svalka sig, men fotspåret är torrt | tre regnmoln | vädret är med, fotspåret från avsnitt 2 kommer tillbaka | mest: vatten och regn i den platta looken |
+| 6 | **God natt, dinon** | (lilla dinon) sova, men marken är hård | tre stora blad | kväll, lilla dinon har önskan och rosa dinon hjälper | mest: kvällsljus, sovposer |
+
+**Varför den här ordningen:** billigast först. Avsnitt 3 behöver nästan ingenting nytt och är en tittutlek, som går bra hos små barn. Avsnitt 4 använder stenarna och stocken som redan finns. Avsnitt 5 och 6 behöver var sitt stillbildsprov (vattnet, kvällsljuset) innan manuset skrivs, och de kan vänta tills vi har sett hur avsnitt 1 går.
+
+**Stanna till efter avsnitt 4.** Serien har inga tittarsiffror än: avsnitt 1 går ut 8 januari. När det har legat ute i ungefär två veckor ser vi hur länge barnen tittar, och då bestäms om 5 och 6 görs.
+
+**Så skiljer sig avsnitten åt:** saken kritan ritar är aldrig densamma (stenar, stockar, buskar, stenar som vikt, moln, blad), och skrattet före hej då är en ny sorts händelse varje gång (kasta och fånga, trollsländan på nosen, två huvuden som tittar upp, trollsländan som väger över, skaka sig torr, en nysning som hålls inne).
+
+**Världen växer lite i taget.** Det som har ritats får ligga kvar: stenarna vid palmen, fotspåret och stockarna finns på ängen i senare avsnitt, om de inte stör bilden.
+
+## Utgivning (förslag)
+
+Ett avsnitt varannan fredag efter avsnitt 1: **22 januari** (2), **5 februari** (3), **19 februari** (4), sedan 5 och 19 mars om 5 och 6 görs. 22 januari är nästa lediga dag i [uppladdningsplanen](../produktion/youtube/uppladdning-2026-12-24.md).
+
+**Mixen:** när avsnitt 4 är klart blir 1–4 en mix på ca 15 minuter, och med 5 och 6 ca 22 minuter. Långa mixar ger mest tittartid mot kravet på 8 000 timmar. Mixen får hela introt, avsnitten har bara *Dinoland* och *Avsnitt N*.
+
+**Engelska:** bara godkända avsnitt översätts. Avsnitt 1 har manus och provlyssning. *God natt, dinon* passar en sökning som redan är stor på engelska.
+
+---
+
+## 3. Dinon gömmer sig
+
+Rosa dinon och lilla dinon leker kurragömma. Rosa dinon är för stor för alla gömställen, och lilla dinon hittar henne varje gång.
+
+| | |
+|---|---|
+| Önskan (0:10) | Lilla dinon trycker nosen mot palmen och blundar. Rosa dinon vill gömma sig |
+| Eget försök 1 | bakom palmens stam: magen syns på ena sidan och svansen på den andra |
+| Eget försök 2 | platt i gräset: ryggtaggarna sticker upp som en rad små kullar |
+| Kritan ritar | en liten buske (bara huvudet är gömt), en större (taggarna syns över kanten), en jättebuske (hela dinon får plats). Varje buske får sitt tal när den landar |
+| Vändningen | bakom jättebusken hittar lilla dinon henne inte. Då landar trollsländan på svansspetsen som sticker ut, svansen viftar, och rosa dinon fnissar |
+| Den ledsna stunden | efter tredje gången hon blir hittad hänger rosa dinon med huvudet (ca 8 s, ingen gråt) |
+| Andra halvan | lilla dinons tur. Hon får plats bakom den **lilla** busken. Rosa dinon letar bakom de stora. *"Var är lilla dinon?"*, 4 s paus där en gul svanstipp sticker fram, sedan *"Tittut!"* |
+| Skrattet | båda gömmer sig bakom jättebusken, och två huvuden tittar upp samtidigt |
+| Orsaken | det som är för litet för den stora är precis lagom för den lilla |
+
+- **Klipp till gömstället.** Hon står redan där när bilden börjar, enligt regeln om scener där figurerna bara flyttar sig. Lilla dinons letande är berättelsen och får synas.
+- **Barnet ser mer än lilla dinon.** Kameran visar alltid det som sticker fram, så barnet hinner peka före henne.
+- **Ingen räkning medan hon blundar.** Bara buskarna räknas, en gång, när de landar.
+- **Nytt att bygga:** buskarna (kritkort som i avsnitt 1:s stenar, de står i ögonhöjd), prassel i stället för duns, posen där hon ligger platt (prova i stillbild mot riggens gränser först).
+
+## 4. Dinorna gungar
+
+En stock ligger tvärs över en sten, kvar från förra äventyret. Rosa dinon kliver upp på ena änden och den åker ner. Hon vill gunga, men det går inte ensam.
+
+| | |
+|---|---|
+| Önskan (0:10) | hon kliver upp, änden åker ner med en duns, den andra pekar upp i luften |
+| Eget försök 1 | hon går längs stocken: när hon passerar mitten tippar den över åt andra hållet |
+| Eget försök 2 | hon lägger en frukt på andra änden och hoppar upp. Frukten flyger iväg och hon fångar den i munnen |
+| Lilla dinon (ca 0:50) | hoppar upp på andra änden. Ingenting händer: hon är för lätt och sitter högt uppe med benen i luften |
+| Kritan ritar | tre stenar på lilla dinons ände, en i taget: stocken rör sig lite, sedan nästan, och med den tredje väger det jämnt. Stenarna får sina tal |
+| Gunget | upp och ner i lugn takt, ca 1 Hz, kameran still i helbild |
+| Andra halvan | trollsländan vill också vara med. Hon landar på lilla dinons ände, och den änden åker ner med en duns: rosa dinon blir sittande högst upp |
+| Skrattet | *"Haha! Trollsländan väger över."* Hon lyfter, och gunget börjar om |
+| Orsaken | tyngd. Varje sten syns göra skillnad, och det minsta djuret gör den sista |
+
+- **Tidigt möte:** lilla dinon kommer före första minuten, som i avsnitt 2.
+- **Risk:** fötterna ska stå kvar på en stock som lutar. Dinorna fästs i stocken och följer med den, och glidkollen körs på hela gunget.
+- **Nytt att bygga:** gungbrädan (stocken finns efter avsnitt 2, stenarna sedan avsnitt 1), en pose där lilla dinon sitter med benen dinglande. Fötterna ska synas hela tiden.
+
+## 5. Dinon vill bada
+
+En varm dag. Rosa dinon flämtar och lägger sig i jättefotspåret, men det är torrt.
+
+| | |
+|---|---|
+| Önskan (0:10) | hon ligger i fotspåret med tungan ute. *"Det är varmt. Rosa dinon vill bada."* |
+| Eget försök 1 | hon puttar på palmen: en enda droppe faller på nosen |
+| Eget försök 2 | hon gräver i botten: bara damm, och hon nyser |
+| Kritan ritar | ett litet moln (några droppar, en pöl som räcker till tårna), ett större (vatten till knäna), ett jättemoln (fotspåret blir fullt). Molnen räknas |
+| Belöningen | hon plaskar, doppar nosen och sprutar en liten stråle |
+| Andra halvan | lilla dinon kommer och vill också bada, men vattnet är för djupt: bara nosen kommer över ytan, och hon backar upp igen |
+| Lösningen | rosa dinon lägger sig ner, så att ryggen blir en ö. Lilla dinon klättrar upp och plaskar med svansen |
+| Skrattet | rosa dinon kliver upp och skakar sig torr. Lilla dinon och trollsländan blir blöta |
+| Orsaken | regnet kommer av molnen, och djupet som är lagom för den stora är för mycket för den lilla |
+
+- **Milt regn, inget åskväder.** Molnen är kritans teckningar och försvinner när de har regnat klart, så att himlen är ren igen.
+- **Lilla dinon är aldrig i fara:** hon står på kanten, känner efter med en fot och backar själv.
+- **Före manuset:** ett stillbildsprov av vattnet i fotspåret (platt kritblå yta med ringar, sedd snett uppifrån som gropen i avsnitt 2). Blir vattnet inte bra görs avsnittet inte.
+- **Nytt att bygga:** vattenytan i tre nivåer, regnstreck, stänk, molnkorten, en våt dino som skakar sig.
+
+## 6. God natt, dinon
+
+Det blir kväll på ängen. Lilla dinon gäspar men kan inte somna.
+
+| | |
+|---|---|
+| Önskan (0:10) | lilla dinon lägger sig, vrider sig och reser sig igen. *"Lilla dinon är trött. Men marken är hård."* |
+| Eget försök 1 | rosa dinon krafsar ihop gräs till en hög: den blåser bort |
+| Eget försök 2 | lilla dinon lägger huvudet på rosa dinons svans: svansen viftar till och hon vaknar |
+| Kritan ritar | tre stora blad: ett att ligga på, ett till kudde, ett till täcke. Bladen räknas |
+| Belöningen | lilla dinon lägger sig på sidan och blundar |
+| Andra halvan | rosa dinon gäspar och vill också sova, men bladen räcker inte till henne. Lilla dinon vaknar till, makar på sig och lyfter på täcket: rosa dinon lägger sig bredvid med nosen under bladet |
+| Skrattet | trollsländan landar på rosa dinons nos. Hon håller på att nysa, håller emot, och trollsländan somnar där |
+| Slutet | *"God natt, rosa dinon. God natt, lilla dinon."* Ingen vink. Kritringen sluts långsamt |
+| Orsaken | det mjuka är det som saknas, och det räcker till två om man delar |
+
+- **Rollerna är ombytta:** lilla dinon har önskan och rosa dinon hjälper, som en spegling av avsnitt 2.
+- **Sovande dinor ligger på sidan och blundar helt**, och ingen vila är längre än ca 4 s utan en liten händelse.
+- **Före manuset:** ett stillbildsprov av kvällsljuset. Kvällsvarianten i guld och violett valdes bort som standard 22/12. Här gäller frågan en enda film, och Sanna väljer mellan två eller tre stillbilder.
+- **Musiken:** jingeln som vanligt i början, sedan dinobädden lägre. Ingen ny musik görs.
+- **Nytt att bygga:** kvällsljuset, bladen, gäspen, sovposen på sidan för båda dinorna.
+
+---
+
+## Parkerade idéer
+
+| Idé | Varför den väntar |
+|---|---|
+| Ägget i gräset som kläcks (en liten sköldpadda) | sköldpaddan finns som 3D-modell, men namnet krockar med 099 *Dinon och ägget* |
+| Över bäcken på stockar | för likt avsnitt 1 och 2: hoppa på saker som kritan ritar |
+| Tornet av stenar som rasar | för likt avsnitt 1, och inget tydligt önskemål |
+| En ny dino som gäst (triceratopsen, långhalsen) | modellerna finns med gång, men serien håller sig till tre figurer. Bäst som en händelse långt borta, som jättedinon i avsnitt 2 |
+
+## Nästa steg
+
+1. Sanna ser grovfilmen av avsnitt 2 och säger ja till finputsen.
+2. Sanna väljer bland avsnitt 3–6, eller ändrar ordningen.
+3. Manus för det valda avsnittet skrivs som `produktion/da2/<namn>/manus.md`, med alla repliker, och godkänns innan något animeras.
