@@ -1,5 +1,5 @@
 {
- "at": 1798015785,
+ "at": 1798015827,
  "jobb": [
   {
    "text": "rendera-nalle-djungel.sh",
@@ -7,14 +7,6 @@
    "koad": 1798014731,
    "start": 1798014974,
    "slut": 1798015136,
-   "kod": 0
-  },
-  {
-   "text": "lekfilm.mjs",
-   "vad": "render",
-   "koad": 1798015058,
-   "start": 1798015073,
-   "slut": 1798015091,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1798015783,
-   "start": 1798015783
+   "start": 1798015783,
+   "slut": 1798015826,
+   "kod": 0
   }
  ]
 }
