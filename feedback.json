@@ -26708,9 +26708,10 @@
   "sec": 372,
   "tags": [],
   "note": "dont say vem är det for fordon should be vad",
-  "fixed": false,
+  "fixed": true,
   "at": 1798022313842,
-  "render": "2026-12-23 00:11 (nytt intro, prenumerera-kort, jämn låg musik (Plucky), kritan målar inne i formen)"
+  "render": "2026-12-23 00:11 (nytt intro, prenumerera-kort, jämn låg musik (Plucky), kritan målar inne i formen)",
+  "fixedAt": 1798028176456
  },
  "rknhlzimd5my003kuz": {
   "ep": "MIX-gissa-ljudet-hemma-en",
