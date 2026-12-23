@@ -20113,5 +20113,162 @@
    ]
   ],
   "manusAt": "2026-12-23 22:01"
+ },
+ "100-en": {
+  "name": "100 Kulan rullar (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "02-en-lang-bana",
+    "Titta, en lång bana!",
+    "[happy] Look, a long, long track!"
+   ],
+   [
+    "03-kritan-ritar-runt",
+    "Kritan ritar något runt. Vad blir det?",
+    "[curious] The crayon is drawing something round. What's it going to be?"
+   ],
+   [
+    "04-en-rod-kula",
+    "En kula! En röd kula.",
+    "[happy] A ball! A little red ball."
+   ],
+   [
+    "05-var-ska-kulan-rulla",
+    "Var ska kulan rulla?",
+    "[curious] Where's it going to roll?"
+   ],
+   [
+    "06-putt",
+    "Putt!",
+    "[playful] Push!"
+   ],
+   [
+    "07-ner-for-rutschkanan",
+    "Ner för rutschkanan. Wiii!",
+    "[playful] Down the slide! Wheee!"
+   ],
+   [
+    "08-stannade-vid-backen",
+    "Oj! Kulan stannade vid bäcken.",
+    "[surprised] Uh-oh! It stopped at the water."
+   ],
+   [
+    "09-hur-kommer-den-over",
+    "Hm … hur kommer kulan över?",
+    "[curious] Hmm… how can the ball get across?"
+   ],
+   [
+    "10-kritan-ritar-langt",
+    "Titta! Kritan ritar något långt.",
+    "[curious] Look! The crayon is drawing something long."
+   ],
+   [
+    "11-en-bro",
+    "En bro!",
+    "[happy] A bridge!"
+   ],
+   [
+    "12-tack-kritan",
+    "Tack, kritan!",
+    "[warm] Thank you, crayon!"
+   ],
+   [
+    "13-over-bron",
+    "Kulan rullar över bron.",
+    "[happy] Over the bridge it goes!"
+   ],
+   [
+    "14-vad-hander-nu",
+    "Vad händer nu?",
+    "[curious] What's going to happen now?"
+   ],
+   [
+    "15-alla-ramlade",
+    "Oj! Alla ramlade!",
+    "[surprised] Whoa! They all fell down!"
+   ],
+   [
+    "16-ska-vi-rakna",
+    "Ska vi räkna?",
+    "[happy] Let's count them!"
+   ],
+   [
+    "17-ett-till-fem",
+    "Ett, två, tre, fyra, fem!",
+    "[playful] One, two, three, four, five!"
+   ],
+   [
+    "18-fem-brickor",
+    "Fem brickor!",
+    "[happy] Five dominoes!"
+   ],
+   [
+    "19-bollen-flog",
+    "Oj! Bollen flög!",
+    "[surprised] Whoa! There goes the blue ball!"
+   ],
+   [
+    "21-hor-du",
+    "Hör du?",
+    "[curious] Do you hear that?"
+   ],
+   [
+    "22-klockan-ringer",
+    "Klockan ringer! Ding, ding!",
+    "[happy] It's the bell! Ding, ding!"
+   ],
+   [
+    "23-en-gang-till",
+    "En gång till? Sakta …",
+    "[playful] One more time? Nice and slow."
+   ],
+   [
+    "24-den-roda-kulan",
+    "Den röda kulan.",
+    "[warm] The red ball."
+   ],
+   [
+    "25-den-gula-rutschkanan",
+    "Den gula rutschkanan.",
+    "[warm] The yellow slide."
+   ],
+   [
+    "26-brickornas-farger",
+    "Röd, orange, gul, grön … blå!",
+    "[playful] Red, orange, yellow, green… blue!"
+   ],
+   [
+    "27-den-bla-bollen",
+    "Och den blå bollen.",
+    "[warm] And the blue ball."
+   ],
+   [
+    "28-vilken-rolig-bana",
+    "Åh, vilken rolig bana!",
+    "[happy] That was so much fun!"
+   ],
+   [
+    "29-hej-da",
+    "Då säger vi hej då.",
+    "[warm] Let's say goodbye."
+   ],
+   [
+    "30-hej-da-brickorna",
+    "Hej då, brickorna!",
+    "[warm] Bye, dominoes!"
+   ],
+   [
+    "31-hej-da-bollen",
+    "Hej då, bollen!",
+    "[happy] Bye, blue ball!"
+   ],
+   [
+    "32-hej-da-kulan",
+    "Och hej då, kulan! Vi ses!",
+    "[warm] And bye-bye, little red ball! See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-23 22:01"
  }
 }
