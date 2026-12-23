@@ -1,5 +1,5 @@
 {
- "at": 1798024537,
+ "at": 1798024782,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -15,14 +15,6 @@
    "koad": 1798021989,
    "start": 1798022425,
    "slut": 1798024383,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1798022219,
-   "start": 1798022219,
-   "slut": 1798022425,
    "kod": 0
   },
   {
@@ -151,7 +143,9 @@
    "text": "produktion/youtube/bilderbok-outro",
    "vad": "sätter ihop",
    "koad": 1798024384,
-   "start": 1798024535
+   "start": 1798024535,
+   "slut": 1798024782,
+   "kod": 0
   },
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
