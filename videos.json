@@ -20310,5 +20310,13 @@
   "status": "klar",
   "name": "ABC Q och W: quichen och wienerbrödet, riggprov",
   "approved": 1798064194878
+ },
+ "dinoland-2": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-2-1223-2341.mp4",
+  "duration": 229.8,
+  "rendered": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "file": "produktion/da2/dinon-sitter-fast/dinon-sitter-fast-snabb.mp4",
+  "status": "granska",
+  "name": "Dinoland 2: Dinon sitter fast"
  }
 }
