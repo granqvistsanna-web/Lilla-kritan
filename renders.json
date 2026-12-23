@@ -1,5 +1,5 @@
 {
- "at": 1798028476,
+ "at": 1798028791,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -120,6 +120,11 @@
    "start": 1798028373,
    "slut": 1798028444,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/resa-mix/intro/intro.mp4",
+   "vad": "render",
+   "koad": 1798028791
   }
  ]
 }
