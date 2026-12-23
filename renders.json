@@ -1,5 +1,5 @@
 {
- "at": 1798060068,
+ "at": 1798060209,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -53,14 +53,6 @@
    "text": "produktion/youtube/alfabet/abc-s-recept-3/../satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798056055
-  },
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798056185,
-   "start": 1798057270,
-   "slut": 1798057483,
-   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -158,7 +150,9 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798058138,
-   "start": 1798059481
+   "start": 1798059481,
+   "slut": 1798060208,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
