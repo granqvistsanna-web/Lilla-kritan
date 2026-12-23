@@ -1,14 +1,6 @@
 {
- "at": 1798069027,
+ "at": 1798069028,
  "jobb": [
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "render",
-   "koad": 1798068704,
-   "start": 1798068704,
-   "slut": 1798068714,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/god-natt-dinon",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "render",
    "koad": 1798068981,
-   "start": 1798069011
+   "start": 1798069011,
+   "slut": 1798069027,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar",
