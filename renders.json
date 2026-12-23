@@ -1,5 +1,5 @@
 {
- "at": 1798013657,
+ "at": 1798013660,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-x-recept-3",
@@ -7,14 +7,6 @@
    "koad": 1797988016,
    "start": 1797988016,
    "slut": 1797988242,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-ae-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1797988016,
-   "start": 1797988016,
-   "slut": 1797988204,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "ae.mjs",
    "vad": "render",
    "koad": 1798013655,
-   "start": 1798013655
+   "start": 1798013655,
+   "slut": 1798013660,
+   "kod": 1
   },
   {
    "text": "film2.mjs",
