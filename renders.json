@@ -1,5 +1,5 @@
 {
- "at": 1798056722,
+ "at": 1798057038,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -52,14 +52,6 @@
    "koad": 1798053830,
    "start": 1798053981,
    "slut": 1798054237,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/058-pandan-leker-ute/scener/lekplatsen",
-   "vad": "kort bit",
-   "koad": 1798053836,
-   "start": 1798053896,
-   "slut": 1798053947,
    "kod": 0
   },
   {
@@ -146,7 +138,8 @@
   {
    "text": "produktion/youtube/mix/godnatt-mix/intro/intro-kvall.mp4",
    "vad": "render",
-   "koad": 1798055634
+   "koad": 1798055634,
+   "start": 1798057038
   },
   {
    "text": "okänt jobb",
@@ -196,7 +189,9 @@
    "text": "produktion/youtube/alfabet/abc-aa-recept-3",
    "vad": "sätter ihop",
    "koad": 1798056484,
-   "start": 1798056665
+   "start": 1798056665,
+   "slut": 1798057037,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
