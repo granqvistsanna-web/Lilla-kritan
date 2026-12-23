@@ -1,5 +1,5 @@
 {
- "at": 1798053453,
+ "at": 1798053483,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -31,14 +31,6 @@
    "koad": 1798033484,
    "start": 1798033754,
    "slut": 1798033769,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798033648,
-   "start": 1798033648,
-   "slut": 1798033750,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/lekplatsen/sandlada",
    "vad": "render",
    "koad": 1798053452,
-   "start": 1798053452
+   "start": 1798053452,
+   "slut": 1798053483,
+   "kod": 0
   }
  ]
 }
