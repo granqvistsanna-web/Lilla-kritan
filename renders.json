@@ -1,14 +1,6 @@
 {
- "at": 1798031124,
+ "at": 1798031129,
  "jobb": [
-  {
-   "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
-   "vad": "render",
-   "koad": 1798028194,
-   "start": 1798028450,
-   "slut": 1798028475,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/resa-mix/intro/intro.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798031115,
-   "start": 1798031115
+   "start": 1798031115,
+   "slut": 1798031128,
+   "kod": 0
   }
  ]
 }
