@@ -1,5 +1,5 @@
 {
- "at": 1797984237,
+ "at": 1797984327,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -31,14 +31,6 @@
    "koad": 1797980564,
    "start": 1797983802,
    "slut": 1797984030,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-s-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1797980656,
-   "start": 1797983006,
-   "slut": 1797983221,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "rendera-rutor.sh",
    "vad": "render",
    "koad": 1797984112,
-   "start": 1797984233
+   "start": 1797984233,
+   "slut": 1797984326,
+   "kod": 0
   },
   {
    "text": "rendera-rutor.sh",
