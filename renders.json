@@ -1,14 +1,6 @@
 {
- "at": 1798033864,
+ "at": 1798034082,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-w-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1798031395,
-   "start": 1798031907,
-   "slut": 1798032133,
-   "kod": 0
-  },
   {
    "text": "rendera-is.sh",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798033862,
-   "start": 1798033862
+   "start": 1798033862,
+   "slut": 1798034082,
+   "kod": 0
   }
  ]
 }
