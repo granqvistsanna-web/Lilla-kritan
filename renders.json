@@ -1,5 +1,5 @@
 {
- "at": 1798022071,
+ "at": 1798022073,
  "jobb": [
   {
    "text": "ledfilm.sh",
@@ -136,6 +136,12 @@
    "text": "bash rendera-is.sh salen raven valen fika-is isbjornen && bash rendera-slut-is.sh",
    "vad": "render",
    "koad": 1798021989
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1798022071,
+   "start": 1798022071
   }
  ]
 }
