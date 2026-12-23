@@ -1,14 +1,6 @@
 {
- "at": 1798070155,
+ "at": 1798070157,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798069367,
-   "start": 1798069368,
-   "slut": 1798069572,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
@@ -107,7 +99,9 @@
    "text": "remsa.sh",
    "vad": "render",
    "koad": 1798070140,
-   "start": 1798070155
+   "start": 1798070155,
+   "slut": 1798070156,
+   "kod": 0
   },
   {
    "text": "remsa.sh",
