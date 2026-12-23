@@ -18689,13 +18689,15 @@
  },
  "099": {
   "name": "099 Dinon och ägget",
-  "status": "klar",
+  "status": "schemalagd",
   "duration": 314.6,
   "rendered": "2026-12-19 00:26 (v6: ingen sol, en flygödla, nytt dammoln när mammas fot landar, mamma svarar med ett rop, huvudet klipps inte i palmen)",
   "file": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099.mp4",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-1219-0025.mp4",
   "approved": 1797808061160,
-  "final": true
+  "final": true,
+  "publish": "2027-01-18 12:00",
+  "youtube": "https://youtu.be/ACwnr3V3c2g"
  },
  "088": {
   "name": "Rulla snögubbe (parkerad)",
