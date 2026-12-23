@@ -1,5 +1,5 @@
 {
- "at": 1798015490,
+ "at": 1798015492,
  "jobb": [
   {
    "text": "rendera-slut-is.sh",
@@ -126,6 +126,12 @@
    "start": 1798015441,
    "slut": 1798015489,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1798015490,
+   "start": 1798015490
   }
  ]
 }
