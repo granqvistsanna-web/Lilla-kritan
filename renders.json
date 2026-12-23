@@ -1,5 +1,5 @@
 {
- "at": 1798057418,
+ "at": 1798057432,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -212,11 +212,6 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1798057273
-  },
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger",
-   "vad": "sätter ihop",
-   "koad": 1798057418
   }
  ]
 }
