@@ -1,5 +1,5 @@
 {
- "at": 1798055733,
+ "at": 1798055735,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/kudde",
@@ -192,6 +192,11 @@
    "text": "produktion/fframes-bok/prov/disa/Cargo.toml",
    "vad": "render",
    "koad": 1798055638
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow",
+   "vad": "sätter ihop",
+   "koad": 1798055734
   }
  ]
 }
