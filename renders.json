@@ -1,5 +1,5 @@
 {
- "at": 1798027857,
+ "at": 1798027859,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "klipp2.mjs",
    "vad": "render",
-   "koad": 1798026652
+   "koad": 1798026652,
+   "start": 1798027857
   },
   {
    "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
