@@ -1,5 +1,5 @@
 {
- "at": 1798019720,
+ "at": 1798019788,
  "jobb": [
   {
    "text": "rendera-is.sh",
@@ -147,6 +147,16 @@
    "text": "bit.mjs",
    "vad": "render",
    "koad": 1798019719
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1798019787
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1798019787
   }
  ]
 }
