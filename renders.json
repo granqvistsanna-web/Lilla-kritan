@@ -1,5 +1,5 @@
 {
- "at": 1798059458,
+ "at": 1798059481,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -42,14 +42,6 @@
    "text": "lane.sh",
    "vad": "render",
    "koad": 1798055940,
-   "start": 1798057057,
-   "slut": 1798057269,
-   "kod": 0
-  },
-  {
-   "text": "lane.sh",
-   "vad": "render",
-   "koad": 1798055940,
    "start": 1798058563,
    "slut": 1798058674,
    "kod": 0
@@ -58,7 +50,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2/outro --en",
    "vad": "render",
    "koad": 1798055961,
-   "start": 1798059457
+   "start": 1798059457,
+   "slut": 1798059481,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-s-recept-3/../satt-ihop.sh",
