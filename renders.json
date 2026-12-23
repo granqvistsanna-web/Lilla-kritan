@@ -1,5 +1,5 @@
 {
- "at": 1798053821,
+ "at": 1798053824,
  "jobb": [
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-5.mp4",
@@ -152,6 +152,11 @@
    "start": 1798053817,
    "slut": 1798053817,
    "kod": 1
+  },
+  {
+   "text": "rendera-is.sh",
+   "vad": "render",
+   "koad": 1798053823
   }
  ]
 }
