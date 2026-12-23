@@ -1,5 +1,5 @@
 {
- "at": 1798027068,
+ "at": 1798027070,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -60,7 +60,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
-   "koad": 1798023851
+   "koad": 1798023851,
+   "start": 1798027069
   },
   {
    "text": "produktion/youtube/mix",
