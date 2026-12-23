@@ -1,5 +1,5 @@
 {
- "at": 1798058564,
+ "at": 1798058675,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -58,7 +58,9 @@
    "text": "lane.sh",
    "vad": "render",
    "koad": 1798055940,
-   "start": 1798058563
+   "start": 1798058563,
+   "slut": 1798058674,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/outro --en",
@@ -84,14 +86,6 @@
    "koad": 1798056287,
    "start": 1798056634,
    "slut": 1798058226,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-aa-recept-3",
-   "vad": "sätter ihop",
-   "koad": 1798056484,
-   "start": 1798056665,
-   "slut": 1798057037,
    "kod": 0
   },
   {
