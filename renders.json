@@ -1,5 +1,5 @@
 {
- "at": 1798027282,
+ "at": 1798027339,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -23,14 +23,6 @@
    "koad": 1798022701,
    "start": 1798024383,
    "slut": 1798024501,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798022793,
-   "start": 1798024121,
-   "slut": 1798024352,
    "kod": 0
   },
   {
@@ -98,7 +90,9 @@
    "text": "film.mjs",
    "vad": "render",
    "koad": 1798025186,
-   "start": 1798027280
+   "start": 1798027280,
+   "slut": 1798027338,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/fframes",
