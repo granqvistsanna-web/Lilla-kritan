@@ -1,14 +1,6 @@
 {
- "at": 1798067630,
+ "at": 1798067645,
  "jobb": [
-  {
-   "text": "avsnitt/105-blunda-blunda/fframes",
-   "vad": "render",
-   "koad": 1798063196,
-   "start": 1798065970,
-   "slut": 1798066090,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
@@ -109,7 +101,9 @@
    "text": "produktion/da2/dinon-sitter-fast/rost",
    "vad": "render",
    "koad": 1798067570,
-   "start": 1798067570
+   "start": 1798067570,
+   "slut": 1798067644,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
