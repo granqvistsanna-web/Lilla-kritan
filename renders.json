@@ -1,5 +1,5 @@
 {
- "at": 1798053520,
+ "at": 1798053540,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -120,6 +120,11 @@
    "start": 1798053483,
    "slut": 1798053520,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/godnatt/kudde",
+   "vad": "render",
+   "koad": 1798053539
   }
  ]
 }
