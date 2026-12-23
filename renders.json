@@ -1,5 +1,5 @@
 {
- "at": 1798035049,
+ "at": 1798035051,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-5.mp4",
    "vad": "förhandsvideo",
-   "koad": 1798035049
+   "koad": 1798035049,
+   "start": 1798035049
   }
  ]
 }
