@@ -1,5 +1,5 @@
 {
- "at": 1798031765,
+ "at": 1798031769,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -84,7 +84,8 @@
   {
    "text": "tre2.sh",
    "vad": "render",
-   "koad": 1798031186
+   "koad": 1798031186,
+   "start": 1798031768
   },
   {
    "text": "produktion/youtube/alfabet/abc-z-recept-3",
