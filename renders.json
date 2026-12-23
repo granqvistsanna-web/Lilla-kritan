@@ -1,5 +1,5 @@
 {
- "at": 1798034353,
+ "at": 1798034372,
  "jobb": [
   {
    "text": "rendera-is.sh",
@@ -39,14 +39,6 @@
    "koad": 1798032906,
    "start": 1798033057,
    "slut": 1798033080,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-oe-recept-3/abc-oe-recept-3.mp4",
-   "vad": "render",
-   "koad": 1798033017,
-   "start": 1798033017,
-   "slut": 1798033057,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798034095,
-   "start": 1798034351
+   "start": 1798034351,
+   "slut": 1798034372,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma-en.mp4",
