@@ -1,5 +1,5 @@
 {
- "at": 1798020213,
+ "at": 1798020231,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -132,6 +132,11 @@
    "vad": "sätter ihop",
    "koad": 1798020211,
    "start": 1798020211
+  },
+  {
+   "text": "sista.sh",
+   "vad": "render",
+   "koad": 1798020231
   }
  ]
 }
