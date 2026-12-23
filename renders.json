@@ -1,5 +1,5 @@
 {
- "at": 1798033362,
+ "at": 1798033380,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -47,14 +47,6 @@
    "koad": 1798031498,
    "start": 1798031784,
    "slut": 1798032047,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-t-recept-3/../satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798031506,
-   "start": 1798031507,
-   "slut": 1798031578,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "produktion/youtube/alfabet/abc-aa-recept-3/../satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798033301,
-   "start": 1798033301
+   "start": 1798033301,
+   "slut": 1798033380,
+   "kod": 0
   },
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
