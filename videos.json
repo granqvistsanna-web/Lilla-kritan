@@ -19547,5 +19547,242 @@
   "rendered": "2026-12-23 21:50 (provansikten, välj en av varje)",
   "status": "granska",
   "name": "ABC Q och W: välj bilder"
+ },
+ "080-en": {
+  "name": "080 Leoparden odlar morötter i boken (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-en-bok",
+    "En bok!",
+    "[warm] A book!"
+   ],
+   [
+    "02-ett-stort-falt",
+    "Titta, ett stort fält!",
+    "[happy] Look, a great big field!"
+   ],
+   [
+    "03-hej-leoparden",
+    "Hej, leoparden! Hej, hej!",
+    "[happy] There's the leopard! Hello, little leopard!"
+   ],
+   [
+    "04-full-skottkarra",
+    "Leoparden har en skottkärra full med saker.",
+    "[curious] Ooh, what's in the wheelbarrow?"
+   ],
+   [
+    "04b-en-spade",
+    "En spade …",
+    "[happy] A shovel!"
+   ],
+   [
+    "04c-en-kratta",
+    "en kratta …",
+    "[happy] A rake!"
+   ],
+   [
+    "04d-en-vattenkanna",
+    "och en vattenkanna!",
+    "[happy] And a watering can!"
+   ],
+   [
+    "05-vad-vaxer-har",
+    "Titta på skylten! Vad växer här?",
+    "[curious] Look at the sign! What's growing here?"
+   ],
+   [
+    "06-morotter",
+    "Morötter! Här växer morötter.",
+    "[happy] Carrots! Carrots are growing here!"
+   ],
+   [
+    "07-ska-du-vattna",
+    "Ska du vattna morötterna, leoparden?",
+    "[curious] Are you going to water the carrots, little leopard?"
+   ],
+   [
+    "08-vattna-med",
+    "Vad ska leoparden vattna med?",
+    "[curious] Hmm… what do we need to water them?"
+   ],
+   [
+    "09-vattenkannan",
+    "Ja! Med vattenkannan!",
+    "[happy] Yes! The watering can!"
+   ],
+   [
+    "10-vattna-vattna",
+    "Vattna, vattna!",
+    "[playful] Sprinkle, sprinkle!"
+   ],
+   [
+    "11-nu-vaxer-de",
+    "Nu växer morötterna lite till.",
+    "[warm] Look! The carrots are getting bigger!"
+   ],
+   [
+    "12-en-fagel",
+    "Oj! Här kommer en blå fågel! Hej, hej, fågeln!",
+    "[happy] Oh! Here comes a blue bird! Hi, little bird!"
+   ],
+   [
+    "13-fageln-ater",
+    "Oj! Nu äter fågeln på morötterna!",
+    "[surprised] Uh-oh! The bird is eating the carrots!"
+   ],
+   [
+    "14-nej-bort",
+    "Nej, nej, fågeln! Bort, bort!",
+    "[playful] No, no, little bird! Shoo, shoo!"
+   ],
+   [
+    "15-fageln-ar-borta",
+    "Så! Nu är fågeln borta.",
+    "[warm] There. The bird flew away."
+   ],
+   [
+    "16-tva-faglar",
+    "Åh, nej! Nu är det två fåglar!",
+    "[surprised] Oh no! Now there are two birds!"
+   ],
+   [
+    "16a-bla-och-rod",
+    "En blå fågel … och en röd fågel!",
+    "[curious] A blue bird… and a red bird!"
+   ],
+   [
+    "16b-nej-bort-faglarna",
+    "Nej, nej, fåglarna! Bort, bort!",
+    "[playful] No, no, little birds! Shoo, shoo!"
+   ],
+   [
+    "17-varje-gang",
+    "Varje gång leoparden vänder sig om, kommer fåglarna!",
+    "[playful] Every time the leopard looks away, the birds come back!"
+   ],
+   [
+    "18-hinner-inte-vaxa",
+    "Om fåglarna äter på morötterna, då hinner morötterna inte växa sig stora.",
+    "[warm] If the birds eat the carrots, the carrots can't grow big."
+   ],
+   [
+    "19-vad-gor-vi-nu",
+    "Hm … vad gör vi nu?",
+    "[curious] Hmm… what can we do now?"
+   ],
+   [
+    "20-nagot-med-hatt",
+    "Titta, kritan ritar något med en stor hatt. Vad blir det?",
+    "[curious] Look, the crayon is drawing something with a big hat. What's it going to be?"
+   ],
+   [
+    "21-en-fagelskramma",
+    "En fågelskrämma! Varsågod, leoparden.",
+    "[happy] A scarecrow! Here you go, little leopard."
+   ],
+   [
+    "22-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "23-haller-sig-borta",
+    "Nu håller fåglarna sig borta!",
+    "[happy] Now the birds are staying away!"
+   ],
+   [
+    "24-faglarna-ar-hungriga",
+    "Men fåglarna är hungriga.",
+    "[warm] Aww, the birds are hungry."
+   ],
+   [
+    "25-ritar-i-tradet",
+    "Kritan ritar något i trädet. Vad blir det?",
+    "[curious] The crayon is drawing something in the tree. Can you guess?"
+   ],
+   [
+    "26-en-talgboll",
+    "En talgboll med frön! Varsågod, fåglarna.",
+    "[happy] A birdseed ball! Here you go, little birds."
+   ],
+   [
+    "27-ater-fron-i-stallet",
+    "Nu äter fåglarna frön i stället. Vad bra!",
+    "[happy] Now the birds have their own food. Yummy seeds!"
+   ],
+   [
+    "28-god-natt",
+    "Nu går solen ner. God natt, leoparden!",
+    "[warm] The sun is going down. Good night, little leopard!"
+   ],
+   [
+    "29-nasta-dag",
+    "Nästa dag! God morgon, leoparden!",
+    "[happy] It's a new day! Good morning, little leopard!"
+   ],
+   [
+    "30-vad-de-har-vaxt",
+    "Oj! Vad morötterna har växt!",
+    "[surprised] Whoa! Look how big the carrots are!"
+   ],
+   [
+    "31-dags-att-skorda",
+    "Nu är det dags att skörda!",
+    "[happy] Time to pick the carrots!"
+   ],
+   [
+    "32-upp-och-ner",
+    "Upp med moroten … och ner i skottkärran!",
+    "[playful] Up comes the carrot… and into the wheelbarrow!"
+   ],
+   [
+    "33-karran-ar-full",
+    "Nu är skottkärran full!",
+    "[happy] Look, it's full!"
+   ],
+   [
+    "34-fem-morotter",
+    "Vi räknar! En, två, tre, fyra, fem. Fem morötter!",
+    "[happy] Let's count! One, two, three, four, five. Five carrots!"
+   ],
+   [
+    "35-rolig-dag",
+    "Åh, vilken rolig dag på bondgården!",
+    "[warm] Oh, what a fun day on the farm!"
+   ],
+   [
+    "36-kora-hem",
+    "Vad sa du, leoparden? Ska du köra hem morötterna nu?",
+    "[curious] What's that, little leopard? Time to take the carrots home?"
+   ],
+   [
+    "37-bra-ide",
+    "Ja, bra idé!",
+    "[happy] Yes, good idea!"
+   ],
+   [
+    "38-da-sager-vi-hej-da",
+    "Då säger vi hej då.",
+    "[warm] Let's say goodbye."
+   ],
+   [
+    "39-hej-da-fagelskramman",
+    "Hej då, fågelskrämman!",
+    "[warm] Bye, scarecrow!"
+   ],
+   [
+    "40-hej-da-faglarna",
+    "Hej då, fåglarna!",
+    "[warm] Bye, little birds!"
+   ],
+   [
+    "41-hej-da-leoparden",
+    "Och hej då, leoparden! Vi ses!",
+    "[happy] And bye-bye, little leopard! See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-23 22:01"
  }
 }
