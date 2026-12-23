@@ -1,5 +1,5 @@
 {
- "at": 1798033484,
+ "at": 1798033649,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -23,14 +23,6 @@
    "koad": 1798031395,
    "start": 1798031907,
    "slut": 1798032133,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798031403,
-   "start": 1798031583,
-   "slut": 1798031598,
    "kod": 0
   },
   {
@@ -98,7 +90,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
    "vad": "render",
    "koad": 1798032278,
-   "start": 1798033288
+   "start": 1798033288,
+   "slut": 1798033648,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/../../mix/godnatt-mix/intro/intro-v2.mp4",
