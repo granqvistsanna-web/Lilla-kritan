@@ -19253,8 +19253,9 @@
   "duration": 625.8,
   "rendered": "2026-12-23 13:16 (Fordonen (från 6:28) frågar nu med 'what', djuren med 'who'. 'I wonder' borta, nu: 'What do you think it is?' 0:56, 3:36, 5:40, 8:54 och 'Can you guess?' 2:02, 5:08, 6:44.)",
   "file": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
-  "status": "granska",
-  "name": "Guess the Animal Sound v2 (engelska)"
+  "status": "klar",
+  "name": "Guess the Animal Sound v2 (engelska)",
+  "approved": 1798054923710
  },
  "MIX-gissa-ljudet-v2": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-1223-1314.mp4",
@@ -19333,8 +19334,9 @@
   "duration": 283.7,
   "rendered": "2026-12-23 14:19 (Renen går på riktigt nu: en hov i taget, hovarna står still på golvet, kroppen väger över dem, och huvud, öron, svans och ring följer efter. Mjukt stopp, litet hopp med ansats. Från ca 2:30. Repliker och tider som förut.)",
   "file": "produktion/youtube/alfabet/abc-r-recept-3/abc-r-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC R: Räven vill snurra rockring"
+  "status": "klar",
+  "name": "Kritans ABC R: Räven vill snurra rockring",
+  "approved": 1798054438576
  },
  "ABC-s3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-s3-1223-1152.mp4",
@@ -19365,8 +19367,9 @@
   "duration": 267.1,
   "rendered": "2026-12-23 14:17 (Z-märket säger s, s i alla toner (Malin säger Säta). Rosett på paketets lock, och locket landar rättvänt bredvid. Lyssna: låter s-ljuden bra?)",
   "file": "produktion/youtube/alfabet/abc-z-recept-3/abc-z-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC Z (recept 3): Zebran får ett paket"
+  "status": "klar",
+  "name": "Kritans ABC Z (recept 3): Zebran får ett paket",
+  "approved": 1798054476189
  },
  "ABC-y3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-y3-1223-1156.mp4",
@@ -19389,8 +19392,9 @@
   "duration": 269.0,
   "rendered": "2026-12-23 13:21 (ny ödla på fyra ben (nr 6), badbollen är det nya felet, ny musik)",
   "file": "produktion/youtube/alfabet/abc-oe-recept-3/abc-oe-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC Ö – recept 3"
+  "status": "klar",
+  "name": "Kritans ABC Ö – recept 3",
+  "approved": 1798054612317
  },
  "ABC-ae3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-ae3-1223-1108.mp4",
@@ -19421,16 +19425,18 @@
   "duration": 127.3,
   "rendered": "2026-12-23 11:55 (Prov med ljud, inte hela avsnittet. Utan apans nya gungande)",
   "file": "avsnitt/107-bussen-till-djungeln/film/prov-fyra-stopp-ljud.mp4",
-  "status": "granska",
-  "name": "107 Bussen till djungeln: de fyra stoppen (prov)"
+  "status": "arkiv",
+  "name": "107 Bussen till djungeln: de fyra stoppen (prov)",
+  "approved": null
  },
  "104-namnskylt": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-namnskylt-1223-1154.mp4",
   "duration": 268.4,
   "rendered": "2026-12-23 11:55 (Nytt sedan den godkända: skylten Savannen i introt. Ljudet är samma)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
-  "status": "granska",
-  "name": "104 Bussen till savannen: med platsens namn i introt"
+  "status": "arkiv",
+  "name": "104 Bussen till savannen: med platsens namn i introt",
+  "approved": null
  },
  "109": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/109-1223-1321.mp4",
