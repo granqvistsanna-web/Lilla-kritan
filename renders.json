@@ -1,5 +1,5 @@
 {
- "at": 1798033080,
+ "at": 1798033082,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-t-recept-3",
@@ -111,7 +111,8 @@
   {
    "text": "produktion/youtube/alfabet/abc-aa-recept-3",
    "vad": "förhandsvisning",
-   "koad": 1798032086
+   "koad": 1798032086,
+   "start": 1798033081
   },
   {
    "text": "produktion/youtube/alfabet/abc-ae-recept-3/abc-ae-recept-3.mp4",
@@ -146,6 +147,11 @@
    "text": "produktion/youtube/alfabet/abc-q-recept-3/abc-q-recept-3.mp4",
    "vad": "render",
    "koad": 1798033057
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1798033081
   }
  ]
 }
