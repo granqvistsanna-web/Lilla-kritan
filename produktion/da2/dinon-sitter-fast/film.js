@@ -123,9 +123,11 @@ const LS = 0.84; LILLA.S *= LS; for (const n in LILLA.FOT0) LILLA.FOT0[n].multip
 // hon går (Sanna 23/12: "can yellow dino walk not only jump"): gångens fötter ur avsnitt 1 (IK, foten står still på marken, kroppen glider fram), åt båda hållen. ga(...) = [[t0, t1, z0, z1], …] → z(t)
 const ga = S => t => { let z = S[0][2]; for (const [a, b, z0, z1] of S) if (t >= a) z = z0 + (z1 - z0) * _ramp(Math.min(1, (t - a) / (b - a)), 0.16); return z; };
 function gaFot(t, zf, per, rot, x = 0) { const L = LILLA, v = Math.abs(zf(t + 0.03) - zf(t - 0.03)) / 0.06, ut = Math.min(1, v / 0.25), cr = Math.cos(rot), sr = Math.sin(rot), fas = 2 * PI * t / per;
-  vridL('hips', 0, 0, 0.025 * ut * Math.sin(fas)); const mal = (f, p) => { const q2 = t / per + p, n = Math.floor(q2), del = q2 - n, F = L.FOT0[f], plant = c => zf((c - p + 0.275) * per); let z, l = 0;
+  vridL('hips', 0, 0, 0.008 * ut * Math.sin(fas)); const mal = (f, p) => { const q2 = t / per + p, n = Math.floor(q2), del = q2 - n, F = L.FOT0[f], plant = c => zf((c - p + 0.275) * per); let z, l = 0;
     if (del < 0.55) z = plant(n); else { const u = (del - 0.55) / 0.45, a0 = plant(n), b0 = plant(n + 1); z = a0 + (b0 - a0) * mjukk(u); l = 0.075 * LS * Math.sin(PI * u) * Math.min(1, Math.abs(b0 - a0) / 0.25); }
-    return new THREE.Vector3(x + F.x * cr + F.z * sr, F.y + l, Z0 + z - F.x * sr + F.z * cr); };
+    // når benet inte fram lyfter foten rakt upp i stället för att släpas efter kroppen (Sanna 24/12: "fix the last foot slides")
+    const m = new THREE.Vector3(x + F.x * cr + F.z * sr, F.y + l, Z0 + z - F.x * sr + F.z * cr), [o, n2] = L.BEN_L.find(b => b[2] === f), h = VARLD(L.B[o]), k = VARLD(L.B[n2]), R2 = (0.985 * (h.distanceTo(k) + k.distanceTo(VARLD(L.B[f])))) ** 2, dz = m.z - h.z;
+    if (dz * dz < R2) m.y = Math.max(m.y, h.y - Math.sqrt(R2 - dz * dz)); return m; };
   for (let k = 0; k < 2; k++) { lillaIK(mal); L.grp.position.y -= Math.min(...L.BEN_L.map(([, , , ta]) => VARLD(L.B[ta]).y - L.FOT0[ta].y)); } L.grp.position.y += 0.022 * LS * ut * Math.sin(2 * fas + 0.6); L.grp.updateMatrixWorld(true); lillaIK(mal); lillaSula(0); return { ut, fas }; }
 const stegLjud = (zf, a, b, per, vol = 0.4) => { let n = 0; for (let t = Math.ceil(a / (per / 2)) * per / 2; t < b; t += per / 2) if (Math.abs(zf(t + 0.03) - zf(t - 0.03)) / 0.06 > 0.25) lj(t, `dino-steg-liten-${n++ % 4 + 1}`, vol); };
 
@@ -248,9 +250,9 @@ let ZR;
 // 9. Lilla dinon går in, ser ett rosa huvud i gräset, hoppar till, går fram till kanten och kikar ner
 const LZK = EH + 0.62;   // där hon står vid kanten
 { const a = T, zm = LZK + 1.05, s = a + 2.6, H = [{ z: zm, rot: PI }, { t: s, T: 0.38, z: zm, rot: PI, bage: 0.17, sats: 0.12, vikt: 0.7 }], zf = ga([[a - 0.6, s - 0.2, LZK + 3.7, zm], [s + 0.9, s + 2.4, zm, LZK]]); sag(a + 0.95, 'a11'); const b = s + 3.7, ki = s + 2.55, hop = t => t > s - 0.13 && t < s + 0.9;
-  scenen({ a, b, kam: [[a, ogon(1.75, 3.5, 0.85)], [ki + 0.05, ogon(EH - 0.1, 2.1, 0.7)]], r: t => lage([{ z: ZR + 0.4, y: BOTTEN }], t), l: t => hop(t) ? lage(H, t) : { ...lage([{ z: zf(t), rot: PI }], t) }, er: t => ({ vift: 0.8, nick: -6, vand: 10 }), el: t => ({ ga: hop(t) ? null : zf, per: 0.46, nick: 30 * R(t, ki, ki + 0.5), vift: 0.4 * R(t, s, s + 0.2), tip: 0.1 * R(t, ki, ki + 0.5), vand: 0 }),
+  scenen({ a, b, kam: [[a, ogon(1.75, 3.5, 0.85)], [ki + 0.05, ogon(EH - 0.1, 2.1, 0.7)]], r: t => lage([{ z: ZR + 0.4, y: BOTTEN }], t), l: t => hop(t) ? lage(H, t) : { ...lage([{ z: zf(t), rot: PI }], t) }, er: t => ({ vift: 0.8, nick: -6, vand: 10 }), el: t => ({ ga: hop(t) ? null : zf, per: 0.4, nick: 30 * R(t, ki, ki + 0.5), vift: 0.4 * R(t, s, s + 0.2), tip: 0.1 * R(t, ki, ki + 0.5), vand: 0 }),
     br: [[-9, PÅ.l, 0.75]], bl: [[-9, P(-0.4, 1.0, -3), 0.3], [s - 0.2, PÅ.r, 0.75]], ur: t => { UT.glad = 0.45; UT.leende = 1; }, ul: t => { UTL.leende = 1; UTL.oppen = 0.75 * pl(t, s - 0.05, s + 0.8, 0.12); }, blinkL: [s + 0.95, ki + 0.6], blinkR: [a + 1.2, s + 1.4] });
-  hoppLjud(H, 'l', 0.7); stegLjud(zf, a, ki, 0.46); lj(a + 0.1, 'pip-dino-1', 0.55); lj(s + 0.02, 'lilla-oj-1', 0.8); lj(ki + 0.45, 'lilla-undrar-1', 0.7); T = b; }
+  hoppLjud(H, 'l', 0.7); stegLjud(zf, a, ki, 0.4); lj(a + 0.1, 'pip-dino-1', 0.55); lj(s + 0.02, 'lilla-oj-1', 0.8); lj(ki + 0.45, 'lilla-undrar-1', 0.7); T = b; }
 
 // 10. De ser på varandra. Malin frågar lilla dinon, som piper och nickar
 const RZ1 = 0.05;
@@ -276,7 +278,7 @@ const NOS_R = 1.01;   // rosa dinons plats så att nosarna precis möts (justera
 
 // 14. Lilla dinon får en idé: hoppar runt, går ur bild och kommer tillbaka med en grön frukt i munnen (Sanna 23/12). Hon slänger ner den, rosa dinon fångar den. 15. Tuggar, glad, tittar upp igen
 let FRUKT_;
-{ const a = T, LZF = LZK + 0.55, UTE = 5.7, ser = a + 0.5, hv = a + 1.35, g0 = hv + 0.55, g1 = g0 + 1.75, h0 = g1 + 0.5, h1 = h0 + 1.95, pu = h1 + 1.0, fa = pu + 0.8, RF = 0.35, PER = 0.44, m = sag(h0 + 1.0, 'a16'), c = fa + 1.35, sv = c + 2.6, m2 = sag(sv - 0.9, 'a17'), b = m2 + 0.45, men = m2 - 1.5; FRUKT_ = { a, pu, fa };
+{ const a = T, LZF = LZK + 0.55, UTE = 5.7, ser = a + 0.5, hv = a + 1.35, g0 = hv + 0.55, g1 = g0 + 1.75, h0 = g1 + 0.5, h1 = h0 + 1.95, pu = h1 + 1.0, fa = pu + 0.8, RF = 0.35, PER = 0.4, m = sag(h0 + 1.0, 'a16'), c = fa + 1.35, sv = c + 2.6, m2 = sag(sv - 0.9, 'a17'), b = m2 + 0.45, men = m2 - 1.5; FRUKT_ = { a, pu, fa };
   const HV = [{ z: LZF, rot: PI }, { t: hv, T: 0.42, z: LZF + 0.1, rot: 0, bage: 0.2, sats: 0.3, vikt: 0.6 }], zU = ga([[g0, g1, LZF + 0.1, UTE]]), zH = ga([[h0, h1, UTE, LZF]]), gU = t => t > g0 - 0.02 && t < h0 - 0.3, gH = t => t >= h0 - 0.3 && t < h1 + 0.1;
   scenen({ a, b, kam: [[a, ogon(1.6, 2.9, 0.75)], [c, ogon(RF + 0.62, 1.45, 0.3, 0.45)]], r: t => lage([{ z: RF, y: BOTTEN }], t), l: t => gU(t) ? lage([{ z: zU(t), rot: 0 }], t) : t >= h0 - 0.3 ? lage([{ z: zH(t), rot: PI }], t) : lage(HV, t),
     er: t => ({ nick: t < fa ? 14 * (1 - R(t, ser + 0.2, ser + 0.6)) - 12 * R(t, pu, fa) : -16 * (1 - R(t, fa, fa + 0.3)) + 4 * Math.max(0, Math.sin(2 * PI * 1.35 * (t - c))) * pl(t, c, sv - 0.6, 0.3), ner: -0.09 * pl(t, pu + 0.1, fa + 0.3, 0.3) - 0.13 * pl(t, g1 - 0.45, h0 + 0.7, 0.3), sned: 12 * pl(t, g1 - 0.5, h0 + 0.5, 0.3), vand: t > c ? 44 : 12, vift: 0.6 * pl(t, h0 + 0.6, pu, 0.3) + R(t, fa, fa + 0.3) * (1 - R(t, men, men + 0.4)) }),
@@ -317,7 +319,7 @@ for (let i = 0; i < 3; i++) {
 
   // putten: stocken rullar över kanten, dunsar i botten och rullar på plats. Malin är tyst
   { const a = T, z0 = ll + (i ? 0.12 : 0.12), fart = i === 2; let p, H, kam_, back = null, PER_B = null;
-    if (fart) { const zb = ll + 1.6; p = a + 3.75; back = ga([[a + 0.35, a + 2.15, ll, zb], [a + 2.95, p, zb, ll - 0.02]]); PER_B = t => t < a + 2.5 ? 0.5 : 0.3; H = t => lage([{ z: back(t), rot: PI }], t); stegLjud(back, a, a + 2.4, 0.5); stegLjud(back, a + 2.9, p, 0.3, 0.55); }
+    if (fart) { const zb = ll + 1.6; p = a + 3.75; back = ga([[a + 0.35, a + 2.15, ll, zb], [a + 2.95, p, zb, ll - 0.02]]); PER_B = t => t < a + 2.5 ? 0.42 : 0.3; H = t => lage([{ z: back(t), rot: PI }], t); stegLjud(back, a, a + 2.4, 0.42); stegLjud(back, a + 2.9, p, 0.3, 0.55); }
     else { p = a + 1.05; H = [{ z: ll + [0.34, 0.25][i], rot: PI }]; }
     S.putt = p; const vila_ = p + RULL[i].T, ko = fart ? p + 0.42 : a, hoppA = vila_ + 0.9;
     kam_ = fart ? [[a, ogon(3.0, 4.0, 1.08)], [ko, sida(1.95, 1.12, 32, 0.12)]] : [[a, sida([1.75, 1.8][i], [1.1, 1.12][i], 32, 0.12)]];
@@ -536,5 +538,5 @@ for (const s of SC) if (s.stomm) { const [a, b, x] = s.stomm; let n = 0; for (le
 window.LJUD = L_.filter(c => c.t < T && c.vol > 0.001).sort((a, b) => a.t - b.t);
 window.TIDER = { langd: +T.toFixed(2), malin: MALIN.map(([t, k, l]) => [k, +t.toFixed(2), +(t + l).toFixed(2)]), scener: SC.map((s, i) => [i + 1, +s.a.toFixed(2), +s.b.toFixed(2), s.kam.map(k => +k[0].toFixed(2))]), stockar: STK.map(S => ({ duns: S.duns, ord: S.ord, putt: S.putt })), ZS, LZ, EH, EV };
 { const F = FRUKT_; figurer(F.pu); F.p0 = munL(); }
-window.FILM = { figurer, stockar, stockP, RAD, SC, MALIN, STK, RULL, V3, G, EH, EV, STOCK, get akt() { return AKT; }, matt: t => { const s = figurer(t); return { rn: nosen(), ln: s.l ? lillaNos() : null, ro: ogonMitt(), lo: s.l ? lillaOgon() : null, rosie: hel.position.clone(), lilla: s.l ? LILLA.grp.position.clone() : null }; } };   // för mätningarna (koll.mjs)
+window.FILM = { BENR, figurer, stockar, stockP, RAD, SC, MALIN, STK, RULL, V3, G, EH, EV, STOCK, get akt() { return AKT; }, matt: t => { const s = figurer(t); return { rn: nosen(), ln: s.l ? lillaNos() : null, ro: ogonMitt(), lo: s.l ? lillaOgon() : null, rosie: hel.position.clone(), lilla: s.l ? LILLA.grp.position.clone() : null }; } };   // för mätningarna (koll.mjs)
 }
