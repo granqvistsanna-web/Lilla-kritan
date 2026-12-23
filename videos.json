@@ -1899,8 +1899,9 @@
   "duration": 364.9,
   "rendered": "2026-12-23 22:58 (Pinnen och äpplet hålls i tassen hela tiden, med hel, rak arm. Nya prenumerera-kortet.)",
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058.mp4",
-  "status": "granska",
-  "name": "058 Pandan leker ute (ny version, aldrig uppladdad)"
+  "status": "klar",
+  "name": "058 Pandan leker ute (ny version, aldrig uppladdad)",
+  "approved": 1798064877552
  },
  "060": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/060-1202-0750.mp4",
@@ -18436,9 +18437,9 @@
   "duration": 120.3,
   "rendered": "2026-12-21 02:50 (Slutrenderad i molnet, full kvalitet 1080p, samma version som den godkända förhandsvisningen 17/12. QA ren, −14,7 LUFS)",
   "file": "avsnitt/100-kulan-rullar-i-boken/film/avsnitt-100.mp4",
-  "status": "klar",
+  "status": "granska",
   "name": "100 Kulan rullar",
-  "approved": 1797542363211,
+  "approved": null,
   "final": true
  },
  "086": {
@@ -18639,11 +18640,12 @@
  },
  "092": {
   "name": "Kritan överraskar med färger",
-  "status": "granska",
+  "status": "klar",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/092-1223-1259.mp4",
   "duration": 404.7,
   "rendered": "2026-12-23 13:00 (nytt intro (sångintro v2) och nytt prenumerera-kort)",
-  "file": "avsnitt/092-kritan-overraskar-med-farger/film/avsnitt-092-forhandsvisning.mp4"
+  "file": "avsnitt/092-kritan-overraskar-med-farger/film/avsnitt-092-forhandsvisning.mp4",
+  "approved": 1798062320165
  },
  "094": {
   "name": "094 Frukten dansar",
@@ -18970,8 +18972,9 @@
   "duration": 2609.4,
   "rendered": "2026-12-23 23:12 (Vad blir det? i stället för Vad kan det vara? vid sandlådan (0:14) och gungan (37:18). Lila sången slutar utan cirkel (37:10). Samma ordning.)",
   "file": "produktion/youtube/mix/leka-mix/leka-mix-utkast-4.mp4",
-  "status": "granska",
-  "name": "Mix: Leka med djuren (utkast 4)"
+  "status": "klar",
+  "name": "Mix: Leka med djuren (utkast 4)",
+  "approved": 1798064060614
  },
  "102": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/102-1219-0954.mp4",
@@ -19181,9 +19184,9 @@
   "duration": 268.4,
   "rendered": "2026-12-23 22:50 (Senaste filmen: skylten Savannen i introt, annars som den godkända)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
-  "status": "klar",
+  "status": "granska",
   "name": "104 Bussen till savannen: hela avsnittet",
-  "approved": 1797958993185,
+  "approved": null,
   "final": true
  },
  "104-miniatyr": {
@@ -19278,8 +19281,9 @@
   "duration": 328.4,
   "rendered": "2026-12-23 23:01 (Tvättmaskinen: luckan stängs, vattnet stiger och kläderna snurrar (4:05–4:13). Resten som förut.)",
   "file": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma-en.mp4",
-  "status": "granska",
-  "name": "Guess the Sound: At Home (engelska)"
+  "status": "klar",
+  "name": "Guess the Sound: At Home (engelska)",
+  "approved": 1798063534857
  },
  "MIX-gissa-ljudet-musikinstrument": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-musikinstrument-1223-1306.mp4",
@@ -19302,24 +19306,27 @@
   "duration": 272.7,
   "rendered": "2026-12-23 21:36 (Uttern rör sig mjukt nu: kroppen böjer sig, huvudet nickar för sig och benen går var för sig. Samma utseende, repliker och tider som förut.)",
   "file": "produktion/youtube/alfabet/abc-u-recept-3/abc-u-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC U – recept 3"
+  "status": "klar",
+  "name": "Kritans ABC U – recept 3",
+  "approved": 1798062285021
  },
  "ABC-w3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-w3-1223-2253.mp4",
   "duration": 295.3,
   "rendered": "2026-12-23 22:55 (Wapitin har hela öron och ben och ren svans i hela filmen. Prenumerera-kortet är tillbaka sist, och ljudnivån är rättad. Orden på W är inte bytta i den här versionen.)",
   "file": "produktion/youtube/alfabet/abc-w-recept-3/abc-w-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC W (recept 3): Wapitin lagar soppa"
+  "status": "arkiv",
+  "name": "Kritans ABC W (recept 3): Wapitin lagar soppa",
+  "approved": null
  },
  "ABC-v3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-v3-1223-2252.mp4",
   "duration": 269.3,
   "rendered": "2026-12-23 22:53 (Valen ser mer ut som en riktig val i hela filmen. Den automatiska kontrollen är inte klar.)",
   "file": "produktion/youtube/alfabet/abc-v-recept-3/abc-v-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC V (recept 3): Valen vattnar sitt frö"
+  "status": "klar",
+  "name": "Kritans ABC V (recept 3): Valen vattnar sitt frö",
+  "approved": 1798063088086
  },
  "ABC-x3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-x3-1223-1156.mp4",
@@ -19343,8 +19350,9 @@
   "duration": 278.2,
   "rendered": "2026-12-23 22:50 (Sälen tittar, gäspar och blundar helt (1:29–1:34). S-tonerna är INTE bytta än, de kommer i nästa version.)",
   "file": "produktion/youtube/alfabet/abc-s-recept-3/abc-s-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC S: Sälen vill sola"
+  "status": "klar",
+  "name": "Kritans ABC S: Sälen vill sola",
+  "approved": 1798064676757
  },
  "ABC-t3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-t3-1223-1414.mp4",
@@ -19359,42 +19367,45 @@
   "duration": 273.3,
   "rendered": "2026-12-23 22:52 (Gnistorna vid svansen ligger framför klossen (0:10). Quinoa och quiche är inte bytta i den här versionen.)",
   "file": "produktion/youtube/alfabet/abc-q-recept-3/abc-q-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC Q – recept 3"
+  "status": "arkiv",
+  "name": "Kritans ABC Q – recept 3",
+  "approved": null
  },
  "ABC-z3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-z3-1223-2255.mp4",
   "duration": 273.9,
   "rendered": "2026-12-23 22:57 (Prenumerera-kortet är tillbaka sist, och ljudnivån är rättad. Resten som förut.)",
   "file": "produktion/youtube/alfabet/abc-z-recept-3/abc-z-recept-3.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "Kritans ABC Z (recept 3): Zebran får ett paket",
-  "approved": 1798054476189
+  "approved": 1798063560661
  },
  "ABC-y3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-y3-1223-2144.mp4",
   "duration": 295.5,
   "rendered": "2026-12-23 21:44 (Ny berättelse: leoparden gör yoga, äter yoghurt och vilar under en yllefilt. Nya röster, nya Y-toner. Lyssna extra på Y: 0:08, 0:11, 0:14, 0:40, 1:29, 2:04, 2:50, 3:59, 4:44)",
   "file": "produktion/youtube/alfabet/abc-y-recept-3/abc-y-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC Y – recept 3"
+  "status": "klar",
+  "name": "Kritans ABC Y – recept 3",
+  "approved": 1798062268747
  },
  "ABC-aa3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-aa3-1223-2119.mp4",
   "duration": 278.9,
   "rendered": "2026-12-23 21:20 (Större åsna i hela filmen, mindre mule och mun, kritstreck på pälsen (0:29–0:39). Ångbåt i alla repliker (0:43, 0:49, 0:52, 1:00, 1:44, 2:07, 2:12, 2:40, 2:44), ny replik Ångbåt börjar också på Å! (0:46). Större åsna i discot (4:05–4:16). Nya å-toner för märket (0:08, 0:10, 0:14, 0:33, 1:25, 2:00, 2:30, 3:45, 4:27).)",
   "file": "produktion/youtube/alfabet/abc-aa-recept-3/abc-aa-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC Å – recept 3"
+  "status": "klar",
+  "name": "Kritans ABC Å – recept 3",
+  "approved": 1798062288914
  },
  "ABC-oe3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-oe3-1223-2251.mp4",
   "duration": 269.0,
   "rendered": "2026-12-23 22:52 (Örnen flyger med riktiga vingslag och landar (2:08–2:20). Grästuvan på ön är borttagen (2:01–2:33).)",
   "file": "produktion/youtube/alfabet/abc-oe-recept-3/abc-oe-recept-3.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "Kritans ABC Ö – recept 3",
-  "approved": 1798054612317
+  "approved": 1798063103142
  },
  "ABC-ae3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-ae3-1223-2250.mp4",
@@ -19417,8 +19428,9 @@
   "duration": 286.5,
   "rendered": "2026-12-23 23:21 (Dina fem noter: nallens närbild vid sälen borta, fakta om rävens päls, inget konstigt ja-ljud, mjölken direkt efter fikafrågan, mindre räv)",
   "file": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
-  "status": "granska",
-  "name": "106 Bussen till Nordpolen: hela avsnittet"
+  "status": "klar",
+  "name": "106 Bussen till Nordpolen: hela avsnittet",
+  "approved": 1798064866240
  },
  "107-stopp": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/107-stopp-1223-1154.mp4",
@@ -19474,8 +19486,9 @@
    }
   ],
   "rendered": "2026-12-23 21:05 (Välj val 1, 2 eller 3. Filmen byggs om när du har valt.)",
-  "status": "granska",
-  "name": "ABC V: vilken val?"
+  "status": "klar",
+  "name": "ABC V: vilken val?",
+  "approved": 1798058208411
  },
  "ABC-qw-val": {
   "stills": [
@@ -19545,8 +19558,9 @@
    }
   ],
   "rendered": "2026-12-23 21:50 (provansikten, välj en av varje)",
-  "status": "granska",
-  "name": "ABC Q och W: välj bilder"
+  "status": "klar",
+  "name": "ABC Q och W: välj bilder",
+  "approved": 1798062213722
  },
  "080-en": {
   "name": "080 Leoparden odlar morötter i boken (engelska)",
@@ -20276,8 +20290,9 @@
   "duration": 28.5,
   "rendered": "2026-12-23 23:02 (Ny short, förhandsvisning i låg upplösning.)",
   "file": "produktion/youtube/shorts/algen-rutschkana/algen-rutschkana-forhandsvisning.mp4",
-  "status": "granska",
-  "name": "Short: Älgen och rutschkanan (förhandsvisning)"
+  "status": "klar",
+  "name": "Short: Älgen och rutschkanan (förhandsvisning)",
+  "approved": 1798063516483
  },
  "ABC-qw-riggar": {
   "stills": [
