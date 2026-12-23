@@ -1,14 +1,6 @@
 {
- "at": 1798021518,
+ "at": 1798021614,
  "jobb": [
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1798020209,
-   "start": 1798020209,
-   "slut": 1798020266,
-   "kod": 0
-  },
   {
    "text": "avsnitt/104-bussen-till-savannen/film/avsnitt-104.mp4",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs",
    "vad": "förhandsvisning",
    "koad": 1798021394,
-   "start": 1798021394
+   "start": 1798021394,
+   "slut": 1798021613,
+   "kod": 0
   },
   {
    "text": "k.sh",
