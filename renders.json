@@ -1,5 +1,5 @@
 {
- "at": 1798059481,
+ "at": 1798059484,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -162,7 +162,8 @@
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798058138
+   "koad": 1798058138,
+   "start": 1798059481
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -196,6 +197,11 @@
    "text": "produktion/youtube/shorts/algen-rutschkana/render.mjs",
    "vad": "render",
    "koad": 1798059432
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-v2",
+   "vad": "render",
+   "koad": 1798059482
   }
  ]
 }
