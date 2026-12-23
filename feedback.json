@@ -26937,9 +26937,10 @@
   "sec": 161,
   "tags": [],
   "note": "better animation of bird",
-  "fixed": false,
+  "fixed": true,
   "at": 1798025404466,
-  "render": "2026-12-23 11:55 (kudden är det nya felet, ny musik, tempot som förut)"
+  "render": "2026-12-23 11:55 (kudden är det nya felet, ny musik, tempot som förut)",
+  "fixedAt": 1798032093859
  },
  "5rt3ajeld8my022icn": {
   "ep": "ABC-u3",
