@@ -1,5 +1,5 @@
 {
- "at": 1797987547,
+ "at": 1797987548,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-x-recept-3",
@@ -7,14 +7,6 @@
    "koad": 1797986702,
    "start": 1797986703,
    "slut": 1797986978,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-y-recept-3",
-   "vad": "kort bit",
-   "koad": 1797986914,
-   "start": 1797986914,
-   "slut": 1797986930,
    "kod": 0
   },
   {
@@ -125,7 +117,21 @@
    "text": "produktion/youtube/alfabet/abc-q-recept-3",
    "vad": "förhandsvisning",
    "koad": 1797987358,
-   "start": 1797987358
+   "start": 1797987358,
+   "slut": 1797987548,
+   "kod": 0
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1797987547,
+   "start": 1797987547
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1797987548,
+   "start": 1797987548
   }
  ]
 }
