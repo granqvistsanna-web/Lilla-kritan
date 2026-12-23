@@ -26896,9 +26896,10 @@
   "sec": 111,
   "tags": [],
   "note": "make boat more look like ångboat",
-  "fixed": false,
+  "fixed": true,
   "at": 1798024683426,
-  "render": "2026-12-23 11:57 (pulkan är det nya felet, ny musik, tempot som förut)"
+  "render": "2026-12-23 11:57 (pulkan är det nya felet, ny musik, tempot som förut)",
+  "fixedAt": 1798033825211
  },
  "lgqgkhm9r5my01hfrj": {
   "ep": "ABC-aa3",
@@ -26906,9 +26907,10 @@
   "sec": 161,
   "tags": [],
   "note": "need to show more of eel ro see it as a ål",
-  "fixed": false,
+  "fixed": true,
   "at": 1798024702735,
-  "render": "2026-12-23 11:57 (pulkan är det nya felet, ny musik, tempot som förut)"
+  "render": "2026-12-23 11:57 (pulkan är det nya felet, ny musik, tempot som förut)",
+  "fixedAt": 1798033825211
  },
  "ldkj2mqlpemy01pht2": {
   "ep": "ABC-x3",
