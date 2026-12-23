@@ -122,12 +122,12 @@ const landar = H => H.slice(1).map(h => [h.t, h.t + h.T, h]);
 const LS = 0.84; LILLA.S *= LS; for (const n in LILLA.FOT0) LILLA.FOT0[n].multiplyScalar(LS); LILLA.skugga.scale.setScalar(LS);
 // hon går (Sanna 23/12: "can yellow dino walk not only jump"): gångens fötter ur avsnitt 1 (IK, foten står still på marken, kroppen glider fram), åt båda hållen. ga(...) = [[t0, t1, z0, z1], …] → z(t)
 const ga = S => t => { let z = S[0][2]; for (const [a, b, z0, z1] of S) if (t >= a) z = z0 + (z1 - z0) * _ramp(Math.min(1, (t - a) / (b - a)), 0.16); return z; };
+// når benet inte fram till m lyfter foten rakt upp i stället för att släpas efter kroppen (Sanna 24/12: "fix the last foot slides")
+function naNer(f, m) { const L = LILLA, [o, n] = L.BEN_L.find(b => b[2] === f), h = VARLD(L.B[o]), k = VARLD(L.B[n]), R2 = (0.985 * (h.distanceTo(k) + k.distanceTo(VARLD(L.B[f])))) ** 2, dz = m.z - h.z; if (dz * dz < R2) m.y = Math.max(m.y, h.y - Math.sqrt(R2 - dz * dz)); return m; }
 function gaFot(t, zf, per, rot, x = 0) { const L = LILLA, v = Math.abs(zf(t + 0.03) - zf(t - 0.03)) / 0.06, ut = Math.min(1, v / 0.25), cr = Math.cos(rot), sr = Math.sin(rot), fas = 2 * PI * t / per;
   vridL('hips', 0, 0, 0.008 * ut * Math.sin(fas)); const mal = (f, p) => { const q2 = t / per + p, n = Math.floor(q2), del = q2 - n, F = L.FOT0[f], plant = c => zf((c - p + 0.275) * per); let z, l = 0;
     if (del < 0.55) z = plant(n); else { const u = (del - 0.55) / 0.45, a0 = plant(n), b0 = plant(n + 1); z = a0 + (b0 - a0) * mjukk(u); l = 0.075 * LS * Math.sin(PI * u) * Math.min(1, Math.abs(b0 - a0) / 0.25); }
-    // når benet inte fram lyfter foten rakt upp i stället för att släpas efter kroppen (Sanna 24/12: "fix the last foot slides")
-    const m = new THREE.Vector3(x + F.x * cr + F.z * sr, F.y + l, Z0 + z - F.x * sr + F.z * cr), [o, n2] = L.BEN_L.find(b => b[2] === f), h = VARLD(L.B[o]), k = VARLD(L.B[n2]), R2 = (0.985 * (h.distanceTo(k) + k.distanceTo(VARLD(L.B[f])))) ** 2, dz = m.z - h.z;
-    if (dz * dz < R2) m.y = Math.max(m.y, h.y - Math.sqrt(R2 - dz * dz)); return m; };
+    return naNer(f, new THREE.Vector3(x + F.x * cr + F.z * sr, F.y + l, Z0 + z - F.x * sr + F.z * cr)); };
   for (let k = 0; k < 2; k++) { lillaIK(mal); L.grp.position.y -= Math.min(...L.BEN_L.map(([, , , ta]) => VARLD(L.B[ta]).y - L.FOT0[ta].y)); } L.grp.position.y += 0.022 * LS * ut * Math.sin(2 * fas + 0.6); L.grp.updateMatrixWorld(true); lillaIK(mal); lillaSula(0); return { ut, fas }; }
 const stegLjud = (zf, a, b, per, vol = 0.4) => { let n = 0; for (let t = Math.ceil(a / (per / 2)) * per / 2; t < b; t += per / 2) if (Math.abs(zf(t + 0.03) - zf(t - 0.03)) / 0.06 > 0.25) lj(t, `dino-steg-liten-${n++ % 4 + 1}`, vol); };
 
@@ -152,7 +152,7 @@ function poseL(t, k, E) { const L = LILLA; L.grp.visible = L.skugga.visible = tr
   const fx = Math.sin(k.rot), fz = Math.cos(k.rot), fram = E.fram ?? 0;   // fram: kroppen skjuts fram över fötterna (putten), fötterna står kvar
   L.grp.position.set(k.x + fx * fram, k.y - 0.15 * huk - (E.ner ?? 0), Z0 + k.z + fz * fram); L.grp.updateMatrixWorld(true); const tuck = 0.07 * k.luft; const G_ = E.ga ? gaFot(t, E.ga, E.per ?? 0.5, k.rot, k.x) : null;
   if (!G_) lillaIK(f => { const F = L.FOT0[f], fr = F.z > 0, dz = k.ben ? (fr ? 0.1 * Math.sin(PI * k.s) * (2 * k.s - 0.6) : -0.13 * Math.sin(PI * k.s) * (1.4 - 2 * k.s)) * k.ben : 0;
-    const r0 = new THREE.Vector3(F.x, 0, F.z + dz).applyAxisAngle(new THREE.Vector3(0, 1, 0), k.rot); r0.x += k.x; r0.z += Z0 + k.z; r0.y = (k.mark !== null ? k.mark - (E.ner ?? 0) : k.y + tuck) + F.y; if (E.krats) { const u = 2 * PI * (3.1 * t + (fr === F.x > 0 ? 0.5 : 0)), dz2 = 0.075 * E.krats * Math.cos(u); r0.y += 0.06 * E.krats * Math.max(0, Math.sin(u)); r0.x -= Math.sin(k.rot) * dz2; r0.z -= Math.cos(k.rot) * dz2; } return r0; }, () => -tip);
+    const r0 = new THREE.Vector3(F.x, 0, F.z + dz).applyAxisAngle(new THREE.Vector3(0, 1, 0), k.rot); r0.x += k.x; r0.z += Z0 + k.z; r0.y = (k.mark !== null ? k.mark - (E.ner ?? 0) : k.y + tuck) + F.y; if (E.krats) { const u = 2 * PI * (3.1 * t + (fr === F.x > 0 ? 0.5 : 0)), dz2 = 0.075 * E.krats * Math.cos(u); r0.y += 0.06 * E.krats * Math.max(0, Math.sin(u)); r0.x -= Math.sin(k.rot) * dz2; r0.z -= Math.cos(k.rot) * dz2; } return k.mark !== null && !E.krats && Math.abs(fx) < 0.3 ? naNer(f, r0) : r0; }, () => -tip);
   if (!G_ && k.mark !== null && !E.ner) lillaSula(k.mark);
   const gn = G_ ? 0.06 * G_.ut * Math.sin(2 * G_.fas - 0.5) : 0; vridL('neck_01', 0.5 * ((E.nick ?? 0) * RG + gn + 0.12 * huk + k.hal), 0, 0); vridL('neck1', 0.5 * ((E.nick ?? 0) * RG + gn + 0.12 * huk + k.hal), (E.vand ?? 0) * RG, 0);
   SVL.forEach((n, i) => vridL(n, k.sva + (E.svUpp ?? 0), 0.07 * Math.sin(2 * PI * t / 2.1 - 0.6 * i) + (E.vift ?? 0) * 0.22 * Math.sin(2 * PI * 1.35 * t - 0.6 * i) + (G_ ? 0.12 * G_.ut * Math.sin(G_.fas - 0.6 * i) : 0), 0));
