@@ -26468,9 +26468,10 @@
   "sec": 95,
   "tags": [],
   "note": "a bit flashy by horse and flower overlap",
-  "fixed": false,
+  "fixed": true,
   "at": 1797611470536,
-  "render": "2026-12-18 17:25 (Äpplet: närmare bild med klipp när det trillar (1:19), likadana vita blommor, äpplet i full storlek. --snabb.)"
+  "render": "2026-12-18 17:25 (Äpplet: närmare bild med klipp när det trillar (1:19), likadana vita blommor, äpplet i full storlek. --snabb.)",
+  "fixedAt": 1798022644180
  },
  "513pphghh7mxt7gths": {
   "ep": "098",
@@ -26478,9 +26479,10 @@
   "sec": 103,
   "tags": [],
   "note": "skip this scene of horse eating",
-  "fixed": false,
+  "fixed": true,
   "at": 1797611488336,
-  "render": "2026-12-18 17:25 (Äpplet: närmare bild med klipp när det trillar (1:19), likadana vita blommor, äpplet i full storlek. --snabb.)"
+  "render": "2026-12-18 17:25 (Äpplet: närmare bild med klipp när det trillar (1:19), likadana vita blommor, äpplet i full storlek. --snabb.)",
+  "fixedAt": 1798022644180
  },
  "k5cl5rdut6mxtl5r6k": {
   "ep": "101",
@@ -26508,9 +26510,10 @@
   "sec": -1,
   "tags": [],
   "note": "rremove video",
-  "fixed": false,
+  "fixed": true,
   "at": 1797808047919,
-  "render": "2026-12-19 23:25 (3D-dinor i ängen, mamman står på marken, Malins 16 repliker (v4), ljud: tassteg, kritan ritar, tuggan)"
+  "render": "2026-12-19 23:25 (3D-dinor i ängen, mamman står på marken, Malins 16 repliker (v4), ljud: tassteg, kritan ritar, tuggan)",
+  "fixedAt": 1798022644180
  },
  "j59os8egovmxx8zdo9": {
   "ep": "da2-stenar",
