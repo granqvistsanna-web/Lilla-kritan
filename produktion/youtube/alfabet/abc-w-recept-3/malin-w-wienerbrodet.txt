@@ -1,0 +1,59 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-w  [happy] Bokstaven Dubbel-ve!
+n-tva-v  [curious] Den ser ut som två V bredvid varandra!
+n-hej-w  [warm] Hej på dig, Dubbel-ve!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Dubbel-ve?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-wienerbrod  [happy] Ett wienerbröd!
+p-wienerbrod-w  [warm] Wienerbröd börjar på Dubbel-ve!
+n-hej-wienerbrodet  [warm] Hej hej, wienerbrödet!
+n-vill-laga  [happy] Wienerbrödet vill laga mat!
+n-ingen-panna  [curious] Men det har ingen panna.
+n-rita-mat  [playful] Kritan, kan du rita något att laga mat i?
+n-vad-sa-du  [curious] Vad säger du, wienerbrödet?
+n-maste-w  [curious] Ska det börja på Dubbel-ve?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-vante  [curious] Vante?
+p-en-vante  [surprised] Oj, en vante!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-vante-mat  [laughs] Man kan inte laga mat i en vante!
+n-vante-v  [warm] Vante börjar på Ve, inte på Dubbel-ve.
+p-hej-da-vanten  [warm] Hej då, vanten!
+p-engang  [happy] Vi provar igen!
+n-mat-w  [playful] Något att laga mat i, på Dubbel-ve, tack!
+p-wok  [happy] En wok!
+p-ocksa-wok  [warm] Wok börjar också på Dubbel-ve!
+n-morot  [happy] En morot!
+n-broccoli  [happy] En broccoli!
+n-paprika  [happy] Och en paprika!
+n-doftar  [warm] Åh, det doftar gott!
+n-tack  [happy] Tack, kritan!
+n-klar  [happy] Maten är klar!
+n-vem-komma  [curious] Men vem vill komma?
+n-rita-ropa  [playful] Kritan, kan du rita något att ropa i?
+p-walkie  [happy] En våki-tåki!
+p-ocksa-walkie  [warm] Våki-tåki börjar också på Dubbel-ve!
+n-halla  [playful] Hallå, hallå! Maten är klar!
+n-det-var-w  [surprised] Det var ju Dubbel-ve!
+n-ocksa-med  [happy] Dubbel-ve vill också vara med!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på wienerbrödet.
+n-var-ar-wienerbrodet  [curious] Var är wienerbrödet nu?
+n-dar-ar-den  [happy] Där är wienerbrödet!
+n-tre-pa-w  [warm] Wienerbröd, wok, våki-tåki.
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
+n-kritan-vanten  [laughs] Ha ha! Kritan släppte ner vanten!
+m-wienerbrod  [happy] Wienerbröd!
+m-wok  [happy] Wok!
+m-walkie  [happy] Våki-tåki!
+p-inte-w  [curious] Vilken börjar inte på Dubbel-ve?
+p-vante-ve  [warm] Vante börjar på Ve.
+p-alla-w  [happy] Alla tre börjar på Dubbel-ve!
+p-nu-dansar  [happy] Nu blir det disco!
+n-wienerbrodet-dansar  [happy] Titta, wienerbrödet dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

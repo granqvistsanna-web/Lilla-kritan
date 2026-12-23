@@ -1,0 +1,59 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-q  [happy] Bokstaven Ku!
+n-svans  [curious] Den ser ut som ett O med en liten svans!
+n-hej-q  [warm] Hej på dig, Ku!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Ku?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-quiche  [happy] En kisch!
+p-quiche-q  [warm] Kisch börjar på Ku!
+n-paj  [warm] En kisch är en paj.
+n-hej-quichen  [warm] Hej hej, kischen!
+n-picknick  [happy] Kischen ska ha picknick!
+n-hart  [surprised] Oj! Golvet är hårt.
+n-vill-sitta  [warm] Kischen vill sitta mjukt.
+n-rita-mjukt  [playful] Kritan, kan du rita något mjukt?
+n-vad-sa-du  [curious] Vad säger du, kischen?
+n-maste-q  [curious] Ska det börja på Ku?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-kudde  [curious] Kudde?
+p-en-kudde  [surprised] Oj, en kudde!
+n-for-liten  [warm] Kudden är för liten!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-kudde-later  [curious] Kudde låter nästan som Ku!
+p-kudde-inte  [warm] Men kudde börjar på Kå.
+p-hej-da-kudden  [warm] Hej då, kudden!
+p-engang  [happy] Vi provar igen!
+n-mjukt-q  [playful] Något mjukt, på Ku, tack!
+p-quilt  [happy] En quilt!
+p-ocksa-quilt  [warm] Quilt börjar också på Ku!
+n-tacke  [warm] Ett täcke i många färger!
+n-mjukt  [happy] Mjukt! Nu sitter kischen mjukt.
+n-tack  [happy] Tack, kritan!
+n-vad-mer  [curious] Vad mer ska vara med på picknicken?
+n-rita-q  [playful] Kritan, rita något på Ku!
+p-quinoa  [happy] Kinåa!
+p-ocksa-quinoa  [warm] Kinåa börjar också på Ku!
+n-manga-korn  [happy] Så många små korn!
+n-kornen-hoppar  [surprised] Titta, kornen hoppar!
+n-kittlar  [laughs] Ha ha! Kornet kittlar!
+n-pa-quilten  [warm] Kischen har picknick på quilten!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på kischen.
+n-var-ar-quichen  [curious] Var är kischen nu?
+n-dar-ar-den  [happy] Där är kischen!
+n-tre-pa-q  [warm] Kisch, quilt, kinåa.
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
+n-kritan-kudde  [laughs] Ha ha! Kritan släppte ner kudden!
+m-quiche  [happy] Kisch!
+m-quilt  [happy] Quilt!
+p-inte-q  [curious] Vilken börjar inte på Ku?
+p-kudde-k  [warm] Kudde börjar på Kå.
+p-alla-q  [happy] Alla tre börjar på Ku!
+p-nu-dansar  [happy] Nu blir det disco!
+n-quichen-dansar  [happy] Titta, kischen dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!
