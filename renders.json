@@ -1,5 +1,5 @@
 {
- "at": 1798065970,
+ "at": 1798066090,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,14 +23,6 @@
    "koad": 1798056721,
    "start": 1798064852,
    "slut": 1798065043,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798058138,
-   "start": 1798059481,
-   "slut": 1798060208,
    "kod": 0
   },
   {
@@ -61,7 +53,9 @@
    "text": "avsnitt/105-blunda-blunda/fframes",
    "vad": "render",
    "koad": 1798063196,
-   "start": 1798065970
+   "start": 1798065970,
+   "slut": 1798066090,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
