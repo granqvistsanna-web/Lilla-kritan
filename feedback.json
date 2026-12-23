@@ -26946,9 +26946,10 @@
   "sec": 65,
   "tags": [],
   "note": "dont draw sunrays they grow themselfs",
-  "fixed": false,
+  "fixed": true,
   "at": 1798025685863,
-  "render": "2026-12-23 11:07 (förhandsvisning, ny musik)"
+  "render": "2026-12-23 11:07 (förhandsvisning, ny musik)",
+  "fixedAt": 1798031624610
  },
  "lvd2wcctulmy023re2": {
   "ep": "ABC-w3",
