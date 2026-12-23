@@ -27323,9 +27323,10 @@
   "sec": 9,
   "tags": [],
   "note": "when letter ä says ä sounds like ah - fix",
-  "fixed": false,
+  "fixed": true,
   "at": 1798055396764,
-  "render": "2026-12-23 11:08 (förhandsvisning, ny musik)"
+  "render": "2026-12-23 11:08 (förhandsvisning, ny musik)",
+  "fixedAt": 1798070177726
  },
  "49jfz6z4twmy0jrp4q": {
   "ep": "ABC-v3",
