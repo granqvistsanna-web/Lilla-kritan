@@ -1,5 +1,5 @@
 {
- "at": 1798024782,
+ "at": 1798024784,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -129,7 +129,8 @@
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
-   "koad": 1798024283
+   "koad": 1798024283,
+   "start": 1798024782
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
