@@ -15,10 +15,12 @@ Filer i `kanalbilder-att-ladda-upp/`: en banner per kanal, samma profilbild och 
 
 | Kanal | Banner | Profilbild | Vattenstämpel |
 |---|---|---|---|
-| Lilla Kritan | | | |
-| Tiny Crayon TV | | | |
-| Kleine Kreide | | | |
-| Mała Kredka | | | |
+| Lilla Kritan | uppe (låg redan där) | uppe (låg redan där) | bytt 23/12 |
+| Tiny Crayon TV | bytt 23/12 | bytt 23/12 | bytt 23/12 |
+| Kleine Kreide | bytt 24/12 | bytt 24/12 | bytt 24/12 |
+| Mała Kredka | bytt 24/12 | bytt 24/12 | bytt 24/12 |
+
+Kontrollerat i Studio efter omladdning. Vattenstämpelns tid är oförändrad på alla fyra: *I slutet av videon*.
 
 ## 2. Videor som är klara (27)
 
@@ -59,6 +61,16 @@ Sanna 23/12: *"from planned videos i dont want to upload just gissateckningen 1 
 - **Tas av schemat, Lilla Kritan 16:9 kl. 09:00, 28 dec–10 jan (14):** pizza, apelsin, spagetti, banan, hamburgare, melon, pumpa, potatis, lök, ärtskida, aubergine, rödbeta, sol, blomma. Tiden 09:00 blir ledig.
 - **Ligger kvar** (Sanna: *"Keep the shorts"*): alla redan schemalagda shorts, de svenska (blomma 25 dec, löv 26 dec, pulka 29 dec) och de tyska Rate mal! (25 dec–15 feb).
 
+### Kontroll i Studio natten till 24/12 (bara läst)
+
+- **Inget i avsnitt 2 ligger uppe än**, och alla föreslagna tider är lediga på alla fyra kanaler.
+- **Zimowe bajki:** den gamla uppladdningen (`lU6zYVyQ-cc`) ligger kvar i Studio på 3 jan 17:00 men är misslyckad: *"Bearbetningen avbröts. Videon är för lång."* Filmen måste laddas upp på nytt. Radera den gamla först efter Sannas ja.
+- **Mała Kredka är verifierad:** *Funktioner på mellannivå* (videor över 15 min, egna miniatyrer) är Aktiverad. *Avancerade funktioner* (fler uppladdningar per dygn) är inte påslagna.
+- **Guess the Sound v2:** den äldre *Guess the Animal Sound!* är offentlig sedan 21/12 (https://youtu.be/Hu53ZnAEX5k, 11:24) och får vara kvar. Den nya är en annan film med en annan titel.
+- **040-en Christmas Bedtime** (`fZjfybrk-eo`): Privat, inget datum, har aldrig varit offentlig. Enligt `avsnitt/040-…/film/qa-en-rapport.md` är det dessutom versionen före stjärnfixen den 5/12, så den ska laddas upp på nytt om den ska ut.
+- **Kritans ABC G finns inte på Lilla Kritan** som egen video, och det finns ingen svensk ny miniatyr för G.
+- **Sju tyska videor visar en bild utan titel**, inte vår miniatyr: 020 (`5SymOTRdLVg`), 021 (`GeSUvohI3lY`), 024 (`Yl62Ao8upLQ`), 049 (`3KQJ_ZeMNRk`), 056 (`I-N6ND0-Ozc`), 060 (`DALRAsr26ao`), 076 (`fpB1FmayxaE`). Färdig tysk miniatyr finns för 024, 056 och 060.
+
 ## 3. Nya miniatyrer på videor som redan ligger uppe
 
 Bara bilden byts. Studio-sessionen jämför först med det som ligger uppe och skriver listan här.
@@ -66,6 +78,112 @@ Bara bilden byts. Studio-sessionen jämför först med det som ligger uppe och s
 - **Godkända:** Kritans ABC A–P, svenska och engelska (`alfabet/abc-*-recept-3/thumbnail/flow/`).
 - **Godkända av Sanna** (*"Yes, all of them"*): 015, 016, 040, 046, 047, 050, 070, 071, 081–085 (`thumbnail/flow/`), Gissa-mixarna, ABC-mixarna och Christmas Stories (`mix/*/thumbnail/elevenlabs/`), Djuren hittar på, Tiergeschichten och Alla sångerna (`mix/*/thumbnail/flow/`), bokavsnitten 065, 067, 068, 069, 073, 078 (`thumbnail/flow/miniatyr-bok*.png`), 053 och 056.
 - **Rörs inte:** Färgsånger 1 (mix-4). A/B-testet pågår, och bild B ska upp 24 dec enligt `miniatyr-test.md`.
+
+### Jämförelse med det som ligger uppe (natten till 24/12)
+
+Varje miniatyr i Studio är hämtad och jämförd med filerna i repot. **70 att byta**, 8 har redan den nya bilden. Alla sökvägar utan `avsnitt/` börjar i `produktion/youtube/`.
+
+**Först ut:** ABC K (24 dec 12:00), 056 engelska (24 dec 17:00), ABC L (25 dec), ABC M och engelska A (26 dec).
+
+**Inget att byta, videon finns inte på kanalen:** Gissa-mixarna bondgården, fordon och lekplatsen (sv och en), ABC A till J, Alla sångerna (mix-2) och engelska 078. De svenska luckorna 040, 047 och 050 har julkalenderns egen design och ingen ny svensk bild.
+
+#### Lilla Kritan: 35 att byta, 2 redan uppe
+
+| Del | Video | Läge | Ny fil | Uppe? |
+|---|---|---|---|---|
+| ABC A | [Kritans ABC: Bokstaven A](https://youtu.be/VrvVvaZdgXY) | offentlig | `alfabet/abc-a-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC B | [Kritans ABC: Bokstaven B](https://youtu.be/ICHa597AIiE) | offentlig | `alfabet/abc-b-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC C | [Kritans ABC: Bokstaven C](https://youtu.be/Es0RHPjSU6o) | offentlig | `alfabet/abc-c-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC D | [Kritans ABC: Bokstaven D](https://youtu.be/Y3_8ANXx-SQ) | offentlig | `alfabet/abc-d-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC E | [Kritans ABC: Bokstaven E](https://youtu.be/om7-TshsNGE) | offentlig | `alfabet/abc-e-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC F | [Kritans ABC: Bokstaven F](https://youtu.be/5RWMx_d4Ow0) | offentlig | `alfabet/abc-f-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC H | [Kritans ABC: Bokstaven H](https://youtu.be/QNXR6UDBivE) | offentlig | `alfabet/abc-h-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC I | [Kritans ABC: Bokstaven I](https://youtu.be/ZaR_1Rzp9gk) | offentlig | `alfabet/abc-i-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC J | [Kritans ABC: Bokstaven J](https://youtu.be/6cdjvVWxoZM) | offentlig | `alfabet/abc-j-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC K | [Kritans ABC: Bokstaven K](https://youtu.be/B7QhZFNVMv4) | 24 dec 12:00 | `alfabet/abc-k-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC L | [Kritans ABC: Bokstaven L](https://youtu.be/8rD_o0dZIk8) | 25 dec 12:00 | `alfabet/abc-l-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC M | [Kritans ABC: Bokstaven M](https://youtu.be/2khEr0WG3XY) | 26 dec 12:00 | `alfabet/abc-m-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC N | [Kritans ABC: Bokstaven N](https://youtu.be/HnimctAtivE) | 27 dec 12:00 | `alfabet/abc-n-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC O | [Kritans ABC: Bokstaven O](https://youtu.be/t_jZx2JOFJQ) | offentlig | `alfabet/abc-o-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| ABC P | [Kritans ABC: Bokstaven P](https://youtu.be/qCNgpefyM28) | 28 dec 12:00 | `alfabet/abc-p-recept-3/thumbnail/flow/miniatyr-strimma.png` | nej |
+| 015 | [Bä, bä, vita lamm 🐑🧦](https://youtu.be/T4rOmKyDu9g) | offentlig | `avsnitt/015-ba-ba-vita-lamm/thumbnail/flow/miniatyr-strimma.png` | nej |
+| 016 | [Blinka lilla stjärna ⭐🌙](https://youtu.be/JC6coV6B3O0) | offentlig | `avsnitt/016-blinka-lilla-stjarna/thumbnail/flow/miniatyr-strimma.png` | nej |
+| 046 | [Kaninen går till doktorn 🐰🩺](https://youtu.be/kihH0sYVS30) | offentlig | `avsnitt/046-kaninen-gar-till-doktorn/thumbnail/flow/miniatyr-strimma.png` | nej |
+| 053 | [Leoparden städar 🐆🔺](https://youtu.be/zBMx7D2r3Jw) | offentlig | `avsnitt/053-leoparden-stadar/thumbnail/flow/miniatyr-strimma.png` | nej |
+| 056 | [Räven går och lägger sig 🦊🧸](https://youtu.be/L_FBP0kAXxw) | offentlig | `avsnitt/056-raven-gar-och-lagger-sig/thumbnail/flow/miniatyr-strimma.png` | nej |
+| 065 | [Lär dig årstiderna: vår 🌷🐭](https://youtu.be/xGBCGVc8wXA) | offentlig | `avsnitt/065-varen-i-boken/thumbnail/flow/miniatyr-bok.png` | nej |
+| 067 | [Lär dig årstiderna: sommar 🐸🏐](https://youtu.be/7gfKXaslk-s) | offentlig | `avsnitt/067-grodan-och-badbollen-i-boken/thumbnail/flow/miniatyr-bok.png` | nej |
+| 068 | [Lär dig årstiderna: vår 🥕🐭](https://youtu.be/LMmbDs6Lb5g) | offentlig | `avsnitt/068-musen-och-moroten-i-boken/thumbnail/flow/miniatyr-bok.png` | nej |
+| 070 | [Turkosa sången 🌊🩵](https://youtu.be/4sjxZsn6w_Q) | offentlig | `avsnitt/070-turkosa-ubaten/thumbnail/flow/miniatyr-strimma.png` | nej |
+| 071 | [Silversången 🚀🌙](https://youtu.be/gIzLMLZhw3k) | offentlig | `avsnitt/071-silverraketen/thumbnail/flow/miniatyr-strimma.png` | nej |
+| 073 | [Lär dig årstiderna: vinter 🌙⭐🐰](https://youtu.be/oFwU5Qjd1YQ) | offentlig | `avsnitt/073-kaninen-och-stjarnorna-i-boken/thumbnail/flow/miniatyr-bok.png` | nej |
+| 078 | [Lär dig om hösten och regnet ☔🦊](https://youtu.be/C5UrmFWnk3U) | 3 jan 12:00 | `avsnitt/078-raven-och-paraplyet-i-boken/thumbnail/flow/miniatyr-bok.png` | nej |
+| 081 | [Lilla morot 🥕🐰](https://youtu.be/fStwC7UUbvg) | offentlig | `avsnitt/081-lilla-morot-i-boken/thumbnail/flow/miniatyr-strimma.png` | nej |
+| 082 | [Traktorn kör 🚜🥕](https://youtu.be/unBwH3WJA5o) | offentlig | `avsnitt/082-traktorn-kor-i-boken/thumbnail/flow/miniatyr-strimma.png` | nej |
+| 083 | [Tåget går 🚂🐑](https://youtu.be/On7bohWbcUU) | offentlig | `avsnitt/083-taget-gar/thumbnail/flow/miniatyr-strimma.png` | nej |
+| 084 | [Ett, två, tre 🐣🐸](https://youtu.be/KaIsr5gzNi0) | offentlig | `avsnitt/084-ett-tva-tre/thumbnail/flow/miniatyr-strimma.png` | nej |
+| 085 | [Fyrkant, trekant, cirkel 🟦🔺🟡](https://youtu.be/KKeusv_AvBk) | 31 dec 17:00 | `avsnitt/085-fyrkant-trekant-cirkel/thumbnail/flow/miniatyr-strimma.png` | nej |
+| gissa-ljudet-liggande | [Gissa ljudet! 🐄🚂 Lär dig djurljud och fordon för små barn](https://youtu.be/BI2A7oQV9D8) | offentlig | `mix/gissa-ljudet-liggande/thumbnail/flow/miniatyr-strimma.png` | ja |
+| mix-abc-a-d | [Lär dig bokstäverna A till D 🔤 23 min tecknat barnprogram på svenska](https://youtu.be/8cbpPkPwwLY) | offentlig | `mix/mix-abc-a-d/thumbnail/elevenlabs/miniatyr-strimma.png` | nej |
+| mix-abc-e-h | [Lär dig bokstäverna E till H 🔤 23 min tecknat barnprogram på svenska](https://youtu.be/UTlRpKsys6c) | offentlig | `mix/mix-abc-e-h/thumbnail/elevenlabs/miniatyr-strimma.png` | nej |
+| vardagsberattelser-mix | [Sagor för barn på svenska 📖 Tio vardagssagor – bada, äta, klä på sig och sova](https://youtu.be/m8vnWgYNNVU) | offentlig | `mix/vardagsberattelser-mix/thumbnail/flow/miniatyr-strimma.png` | nej |
+| mix-10 | [Alla färgsångerna 🎨 Lär dig färger på svenska – 10 färgsånger och Gissa teckningen](https://youtu.be/u9iVuheMvVs) | offentlig | `mix/mix-10/thumbnail/flow/miniatyr-strimma.png` | ja |
+
+#### Tiny Crayon TV: 30 att byta, 1 redan uppe
+
+| Del | Video | Läge | Ny fil | Uppe? |
+|---|---|---|---|---|
+| ABC A | [Crayon's ABC: The Letter A](https://youtu.be/CiVY-BbpgZA) | 26 dec 09:00 | `alfabet/abc-a-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC B | [Crayon's ABC: The Letter B](https://youtu.be/GEaQQVSG_uk) | offentlig | `alfabet/abc-b-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC C | [Crayon's ABC: The Letter C](https://youtu.be/Rwwl0pagN7w) | 30 dec 17:00 | `alfabet/abc-c-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC D | [Crayon's ABC: The Letter D](https://youtu.be/7ZwqjMQoI3A) | offentlig | `alfabet/abc-d-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC E | [Crayon's ABC: The Letter E](https://youtu.be/sUwSPr0JeQQ) | 31 dec 17:00 | `alfabet/abc-e-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC F | [Crayon's ABC: The Letter F](https://youtu.be/d1ZReNPm9ZI) | 1 jan 17:00 | `alfabet/abc-f-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC G | [Crayon's ABC: The Letter G](https://youtu.be/aNVirMceoXs) | 2 jan 17:00 | `alfabet/abc-g-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC H | [Crayon's ABC: The Letter H](https://youtu.be/G-hkrlacT3c) | 3 jan 17:00 | `alfabet/abc-h-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC I | [Crayon's ABC: The Letter I](https://youtu.be/_1tfZXs0c4c) | 4 jan 09:00 | `alfabet/abc-i-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC J | [Crayon's ABC: The Letter J](https://youtu.be/nmGuUAsdC74) | 4 jan 17:00 | `alfabet/abc-j-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC K | [Crayon's ABC: The Letter K](https://youtu.be/G4izFAOSFNg) | 29 dec 09:00 | `alfabet/abc-k-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC L | [Crayon's ABC: The Letter L](https://youtu.be/tehd6N_EA0w) | 5 jan 17:00 | `alfabet/abc-l-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC M | [Crayon's ABC: The Letter M](https://youtu.be/oYUx0yb6cr0) | 30 dec 09:00 | `alfabet/abc-m-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC N | [Crayon's ABC: The Letter N](https://youtu.be/3Oe8Vf9Cvwk) | 8 jan 17:00 | `alfabet/abc-n-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC O | [Crayon's ABC: The Letter O](https://youtu.be/iqDshZwK5-k) | 6 jan 09:00 | `alfabet/abc-o-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| ABC P | [Crayon's ABC: The Letter P](https://youtu.be/w9S5L65QA_8) | 6 jan 17:00 | `alfabet/abc-p-recept-3/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| 040 | [Christmas Bedtime with the Leopard 🐆⭐](https://youtu.be/fZjfybrk-eo) | privat | `avsnitt/040-leoparden-gar-och-lagger-sig/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| 046 | [Doctor Visit with the Bunny 🐰🩺](https://youtu.be/2t_pGhvv33g) | offentlig | `avsnitt/046-kaninen-gar-till-doktorn/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| 047 | [Bus Ride to Grandma's with the Kitty 🐱🚌](https://youtu.be/0yuDZ004Sqg) | offentlig | `avsnitt/047-katten-aker-buss/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| 050 | [Snow Tower with the Bunny 🐰❄️](https://youtu.be/dHqzXlNMKkA) | offentlig | `avsnitt/050-kaninen-bygger-torn/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| 053 | [Tidy Up with the Leopard 🐆🔺](https://youtu.be/F8rCyimMsyY) | offentlig | `avsnitt/053-leoparden-stadar/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| 056 | [Good Night with the Fox 🦊🧸](https://youtu.be/g4KRWSyxbbM) | 24 dec 17:00 | `avsnitt/056-raven-gar-och-lagger-sig/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| 065 | [Spring in the Book 🌷](https://youtu.be/LRHVVpH7jqs) | offentlig | `avsnitt/065-varen-i-boken/thumbnail/flow/miniatyr-bok-en.png` | nej |
+| 067 | [The Beach Ball in the Book 🐸🏖️](https://youtu.be/USQIumbWVlk) | offentlig | `avsnitt/067-grodan-och-badbollen-i-boken/thumbnail/flow/miniatyr-bok-en.png` | nej |
+| 068 | [The Carrot in the Book 🥕🐭](https://youtu.be/KR0m8wkqMRg) | offentlig | `avsnitt/068-musen-och-moroten-i-boken/thumbnail/flow/miniatyr-bok-en.png` | nej |
+| 081 | [Little Carrot 🥕🐰](https://youtu.be/9QScWBNyrKU) | 9 jan 09:00 | `avsnitt/081-lilla-morot-i-boken/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| 082 | [Tractor Song 🚜🥕](https://youtu.be/KNaMRFEYQ6c) | 9 jan 17:00 | `avsnitt/082-traktorn-kor-i-boken/thumbnail/flow/miniatyr-strimma-en.png` | nej |
+| gissa-ljudet-liggande | [Guess the Animal Sound! 🐄🚂 Learn Animal and Vehicle Sounds for Toddlers](https://youtu.be/Hu53ZnAEX5k) | offentlig | `mix/gissa-ljudet-liggande/thumbnail/flow/miniatyr-strimma-en.png` | ja |
+| abc-a-h-en | [Crayon's ABC! Letters A to H 🖍️ Learn the Alphabet for Toddlers](https://youtu.be/nWhbEMQwc_g) | offentlig | `mix/abc-a-h-en/thumbnail/elevenlabs/miniatyr-strimma-en.png` | nej |
+| abc-i-p-en | [Crayon's ABC! Letters I to P 🖍️ Learn the Alphabet for Toddlers](https://youtu.be/LmNomeKVxDE) | offentlig | `mix/abc-i-p-en/thumbnail/elevenlabs/miniatyr-strimma-en.png` | nej |
+| christmas-stories-en | [Christmas Stories! 🎄 13 Cozy Christmas Stories for Toddlers](https://youtu.be/TIVEFpxGPCM) | offentlig | `mix/christmas-stories-en/thumbnail/elevenlabs/miniatyr-strimma-en.png` | nej |
+
+#### Kleine Kreide: 3 att byta, 4 redan uppe
+
+| Del | Video | Läge | Ny fil | Uppe? |
+|---|---|---|---|---|
+| 056 | [Der Fuchs geht ins Bett 🦊🧸](https://youtu.be/I-N6ND0-Ozc) | 3 jan 09:00 | `avsnitt/056-raven-gar-och-lagger-sig/thumbnail/flow/miniatyr-strimma-de.png` | nej |
+| 065 | [Frühling im Buch 🌷](https://youtu.be/KZrpmyW9Bic) | 28 feb 09:00 | `avsnitt/065-varen-i-boken/thumbnail/flow/miniatyr-bok-de.png` | nej |
+| 067 | [Ballspiel am Teich 🐸☀️](https://youtu.be/AAVY1nEBOeE) | 15 jan 09:00 | `avsnitt/067-grodan-och-badbollen-i-boken/thumbnail/flow/miniatyr-bok-de.png` | ja |
+| 068 | [Die Maus und die Möhre 🥕🐭](https://youtu.be/R9yYpg0Q5nI) | 9 jan 09:00 | `avsnitt/068-musen-och-moroten-i-boken/thumbnail/flow/miniatyr-bok-de.png` | ja |
+| 069 | [Der Fuchs und die Äpfel 🍎🦊](https://youtu.be/v__hHRR-MCo) | 11 jan 09:00 | `avsnitt/069-raven-och-applena-i-boken/thumbnail/flow/miniatyr-bok-de.png` | ja |
+| 073 | [Spuren und Sterne 🌙⭐🐰](https://youtu.be/yS_uQxLkZt0) | 13 jan 09:00 | `avsnitt/073-kaninen-och-stjarnorna-i-boken/thumbnail/flow/miniatyr-bok-de.png` | ja |
+| tiergeschichten-mix-de | [Kleine Tiergeschichten 📖 6 Geschichten für Kleinkinder: Baden und Zähneputzen](https://youtu.be/nS76BH_buDU) | offentlig | `mix/tiergeschichten-mix-de/thumbnail/flow/miniatyr-strimma-de.png` | nej |
+
+#### Mała Kredka: 2 att byta, 1 redan uppe
+
+| Del | Video | Läge | Ny fil | Uppe? |
+|---|---|---|---|---|
+| 065 | [Bajka o wiośnie 🌷🐭 Wiosna w książeczce](https://youtu.be/2IKc_YigaZk) | offentlig | `avsnitt/065-varen-i-boken/thumbnail/flow/miniatyr-bok-pl.png` | nej |
+| 069 | [Jesienna bajka 🍎🦊 Jabłka w książeczce](https://youtu.be/JwjmY-TeDDA) | 23 jan 17:00 | `avsnitt/069-raven-och-applena-i-boken/thumbnail/flow/miniatyr-bok-pl.png` | ja |
+| 073 | [Bajka o gwiazdach 🌙⭐🐰 Gwiazdki w książeczce](https://youtu.be/NtTCXGOZ1uI) | offentlig | `avsnitt/073-kaninen-och-stjarnorna-i-boken/thumbnail/flow/miniatyr-bok-pl.png` | nej |
 
 ## 4. Inte med än
 

@@ -40,8 +40,8 @@ Alla `pl/youtube.md` följer mallen `Bajka o kąpieli 🐷🛁 Świnka się kąp
 
 ## Kanalbilder
 
-- Banner: `kanalbanner.png` (2560×1440). Ny design ur sångintro v2, godkänd av Sanna 2026-12-23, **inte uppladdad på YouTube än**. Renderas med `node verktyg/youtube-kanal-v2.mjs <utmapp> rod pl` (ger `banner-pl.png`, kopieras hit). Kör inte de äldre skripten (`verktyg/youtube-kanal.mjs`, `../kanal/render.mjs`), de ger den gamla designen.
-- Profilbild och vattenstämpel: samma som lilla kritan, `../kanal/profilbild.png` och `../kanal/vattenstampel.png` (introts röda krita, nya 2026-12-23, inte uppladdade än).
+- Banner: `kanalbanner.png` (2560×1440). Ny design ur sångintro v2, godkänd av Sanna 2026-12-23, uppladdad på YouTube 2026-12-24. Renderas med `node verktyg/youtube-kanal-v2.mjs <utmapp> rod pl` (ger `banner-pl.png`, kopieras hit). Kör inte de äldre skripten (`verktyg/youtube-kanal.mjs`, `../kanal/render.mjs`), de ger den gamla designen.
+- Profilbild och vattenstämpel: samma som lilla kritan, `../kanal/profilbild.png` och `../kanal/vattenstampel.png` (introts röda krita, nya 2026-12-23, uppladdade 2026-12-24).
 
 ## Första filmerna (förslag)
 
