@@ -1,5 +1,5 @@
 {
- "at": 1798067442,
+ "at": 1798067481,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,14 +23,6 @@
    "koad": 1798063196,
    "start": 1798065970,
    "slut": 1798066090,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-sitter-fast",
-   "vad": "förhandsvisning",
-   "koad": 1798064734,
-   "start": 1798065065,
-   "slut": 1798065258,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "rorelsekoll.mjs",
    "vad": "render",
    "koad": 1798067440,
-   "start": 1798067440
+   "start": 1798067440,
+   "slut": 1798067481,
+   "kod": 0
   }
  ]
 }
