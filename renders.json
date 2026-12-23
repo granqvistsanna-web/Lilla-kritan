@@ -1,5 +1,5 @@
 {
- "at": 1798026652,
+ "at": 1798026745,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -67,14 +67,6 @@
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1798023807,
-   "start": 1798023837,
-   "slut": 1798023843,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
    "koad": 1798023851
   },
@@ -132,7 +124,9 @@
    "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1798025369,
-   "start": 1798026526
+   "start": 1798026526,
+   "slut": 1798026744,
+   "kod": 0
   },
   {
    "text": "jobb.sh",
