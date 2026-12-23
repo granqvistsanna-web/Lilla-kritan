@@ -1,5 +1,5 @@
 {
- "at": 1798034963,
+ "at": 1798035041,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -31,14 +31,6 @@
    "koad": 1798033081,
    "start": 1798033382,
    "slut": 1798033666,
-   "kod": 0
-  },
-  {
-   "text": "rendera-slut-is.sh",
-   "vad": "render",
-   "koad": 1798033114,
-   "start": 1798033114,
-   "slut": 1798033286,
    "kod": 0
   },
   {
@@ -85,7 +77,9 @@
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-5.mp4",
    "vad": "render",
    "koad": 1798033673,
-   "start": 1798033794
+   "start": 1798033794,
+   "slut": 1798035041,
+   "kod": 0
   },
   {
    "text": "avsnitt/107-bussen-till-djungeln/film/prov-fyra-stopp-ljud.mp4",
