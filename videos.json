@@ -19190,10 +19190,12 @@
   "duration": 268.4,
   "rendered": "2026-12-23 22:50 (Senaste filmen: skylten Savannen i introt, annars som den godkända)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "104 Bussen till savannen: hela avsnittet",
   "approved": null,
-  "final": true
+  "final": true,
+  "publish": "2027-01-06 12:00",
+  "youtube": "https://youtu.be/vXkGK-5lSx8"
  },
  "104-miniatyr": {
   "stills": [
