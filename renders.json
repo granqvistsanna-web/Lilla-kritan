@@ -1,5 +1,5 @@
 {
- "at": 1798012289,
+ "at": 1798012342,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
@@ -7,14 +7,6 @@
    "koad": 1797986978,
    "start": 1797986978,
    "slut": 1797987052,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-ae-recept-3",
-   "vad": "kort bit",
-   "koad": 1797987021,
-   "start": 1797987022,
-   "slut": 1797987037,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798012286,
-   "start": 1798012286
+   "start": 1798012286,
+   "slut": 1798012342,
+   "kod": 0
   }
  ]
 }
