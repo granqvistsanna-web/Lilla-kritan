@@ -1,5 +1,5 @@
 {
- "at": 1798023851,
+ "at": 1798023949,
  "jobb": [
   {
    "text": "k.sh",
@@ -128,11 +128,6 @@
    "vad": "render",
    "koad": 1798023438,
    "start": 1798023848
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798023549
   },
   {
    "text": "klipp.mjs",
