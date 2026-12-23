@@ -1,14 +1,6 @@
 {
- "at": 1798070143,
+ "at": 1798070145,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-v-recept-3",
-   "vad": "kort bit",
-   "koad": 1798069328,
-   "start": 1798069328,
-   "slut": 1798069343,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -136,7 +128,9 @@
    "text": "remsa.sh",
    "vad": "render",
    "koad": 1798070143,
-   "start": 1798070143
+   "start": 1798070143,
+   "slut": 1798070145,
+   "kod": 0
   }
  ]
 }
