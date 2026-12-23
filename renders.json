@@ -1,14 +1,6 @@
 {
- "at": 1798020075,
+ "at": 1798020086,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798019564,
-   "start": 1798019564,
-   "slut": 1798019573,
-   "kod": 0
-  },
   {
    "text": "lekfilm.mjs",
    "vad": "render",
@@ -130,7 +122,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1798020050,
-   "start": 1798020050
+   "start": 1798020050,
+   "slut": 1798020085,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
