@@ -1,14 +1,6 @@
 {
- "at": 1798033060,
+ "at": 1798033080,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798031115,
-   "start": 1798031115,
-   "slut": 1798031128,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-t-recept-3",
    "vad": "förhandsvisning",
@@ -138,7 +130,9 @@
    "text": "produktion/youtube/sang-intro-v2/fframes/../../mix/godnatt-mix/intro/intro-v2.mp4",
    "vad": "render",
    "koad": 1798032906,
-   "start": 1798033057
+   "start": 1798033057,
+   "slut": 1798033080,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-oe-recept-3/abc-oe-recept-3.mp4",
