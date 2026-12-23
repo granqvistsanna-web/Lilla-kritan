@@ -26926,9 +26926,10 @@
   "sec": 158,
   "tags": [],
   "note": "imporve motion for ren",
-  "fixed": false,
+  "fixed": true,
   "at": 1798025113268,
-  "render": "2026-12-23 11:56 (halsduken är det nya felet, ny musik, tempot som förut)"
+  "render": "2026-12-23 11:56 (halsduken är det nya felet, ny musik, tempot som förut)",
+  "fixedAt": 1798031953500
  },
  "86spvlzw52my01wh82": {
   "ep": "ABC-q3",
