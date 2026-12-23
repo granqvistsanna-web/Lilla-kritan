@@ -1,5 +1,5 @@
 {
- "at": 1798063259,
+ "at": 1798063744,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -77,7 +77,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798056562,
-   "start": 1798060209
+   "start": 1798060209,
+   "slut": 1798063743,
+   "kod": 0
   },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
@@ -95,14 +97,6 @@
    "koad": 1798057234,
    "start": 1798058468,
    "slut": 1798058478,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/scenmix.sh",
-   "vad": "render",
-   "koad": 1798057273,
-   "start": 1798057484,
-   "slut": 1798057872,
    "kod": 0
   },
   {
