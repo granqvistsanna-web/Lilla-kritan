@@ -1,5 +1,5 @@
 {
- "at": 1798064263,
+ "at": 1798064399,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -202,11 +202,6 @@
    "vad": "kontroll",
    "koad": 1798062594,
    "start": 1798063747
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798062624
   },
   {
    "text": "avsnitt/105-blunda-blunda/fframes",
