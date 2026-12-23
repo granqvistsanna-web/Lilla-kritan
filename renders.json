@@ -1,5 +1,5 @@
 {
- "at": 1798023844,
+ "at": 1798023846,
  "jobb": [
   {
    "text": "k.sh",
@@ -7,14 +7,6 @@
    "koad": 1798021517,
    "start": 1798021714,
    "slut": 1798021937,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1798021613,
-   "start": 1798021613,
-   "slut": 1798021682,
    "kod": 0
   },
   {
@@ -157,7 +149,10 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
-   "koad": 1798023723
+   "koad": 1798023723,
+   "start": 1798023844,
+   "slut": 1798023844,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
