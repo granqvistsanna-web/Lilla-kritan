@@ -1,5 +1,5 @@
 {
- "at": 1797984868,
+ "at": 1797984968,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -16,14 +16,6 @@
    "start": 1797983802,
    "slut": 1797984030,
    "kod": 0
-  },
-  {
-   "text": "rendera-rutor.sh",
-   "vad": "render",
-   "koad": 1797983615,
-   "start": 1797983872,
-   "slut": 1797983889,
-   "kod": 1
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -117,7 +109,9 @@
    "text": "rendera-rutor.sh",
    "vad": "render",
    "koad": 1797984561,
-   "start": 1797984862
+   "start": 1797984862,
+   "slut": 1797984967,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
