@@ -19346,5 +19346,13 @@
   "file": "produktion/youtube/alfabet/abc-t-recept-3/abc-t-recept-3.mp4",
   "status": "granska",
   "name": "Kritans ABC T: Tvättbjörnen vill spela"
+ },
+ "ABC-q3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-q3-1223-0101.mp4",
+  "duration": 274.7,
+  "rendered": "2026-12-23 01:02 (förhandsvisning)",
+  "file": "produktion/youtube/alfabet/abc-q-recept-3/abc-q-recept-3.mp4",
+  "status": "granska",
+  "name": "Kritans ABC Q: Quokkan vill sitta mjukt"
  }
 }
