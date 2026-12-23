@@ -18402,10 +18402,12 @@
   "duration": 197.2,
   "rendered": "2026-12-21 02:43 (Slutrenderad i molnet, full kvalitet 1080p, med förhandsvisning 4:s fixar (1:26, 1:50, 2:31, 2:37). QA ren, −14,4 LUFS)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "090 Leoparden städar stallet i boken",
   "approved": 1797881059681,
-  "final": true
+  "final": true,
+  "publish": "2027-01-10 12:00",
+  "youtube": "https://youtu.be/anErbb2fhtA"
  },
  "MIX-10": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-10-1217-2038.mp4",
