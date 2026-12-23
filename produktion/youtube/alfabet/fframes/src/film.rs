@@ -115,6 +115,7 @@ impl Sak {
     }
     pub fn lat(mut self, fil: &'static str, vol: f64) -> Sak { self.lat = (fil, vol); self }
     pub fn skugga(mut self, b: f64) -> Sak { self.skugga = b; self }
+    pub fn van(mut self, andel: f64) -> Sak { self.van = andel; self }
     /// quilten: platsen på golvet
     pub fn matta(mut self, golv: [f64; 3]) -> Sak { self.matta = Some(Matta { golv, lagg: [f64::INFINITY; 2], lyfts: [f64::INFINITY; 2], puff: vec![] }); self.skugga = 0.; self }
     /// platsen utan att röra sig (JS lageKf)
@@ -175,8 +176,8 @@ impl Film {
         self.sag(u, n) + paus
     }
     pub fn toner(&self, n: &str) -> Option<[P2; 2]> { self.b.toner.iter().find(|x| x.0 == n).map(|x| x.1) }
-    /// när de två tonerna i x-ja börjar (märket hoppar på dem)
-    fn ja(&self) -> P2 { self.toner("x-ja").map_or([0.05, 0.5], |p| p.map(|x| x[0])) }
+    /// när de två tonerna i x-ja börjar (märket hoppar på dem), annars 0,05 s och `andra`
+    fn ja(&self, andra: f64) -> P2 { self.toner("x-ja").map_or([0.05, andra], |p| p.map(|x| x[0])) }
     /// en effekt: "pop" är pop/pop-1, "mapp/fil" är filen själv
     pub fn fx(&mut self, t: f64, n: &str, vol: f64) { self.fx_rad(t, n, vol, Rad::default()); }
     /// effekten klippt till langd och uttonad de sista `fade` s
@@ -198,6 +199,10 @@ impl Film {
     }
     pub fn hela(&mut self, t0: f64, sek: f64) { self.kam_till(t0, [960., 540., 1.], sek); }
     pub fn flytta(&mut self, s: usize, t: f64, till: [f64; 3], sek: f64) -> f64 { let s = &mut self.s[s]; let nu = s.plats(t); s.kf.extend([(t, nu), (t + sek, till)]); t + sek }
+    /// quilten fladdrar ner från a och ligger på golvet vid b, lyfts igen, ger efter när någon kliver på
+    pub fn lagg_ner(&mut self, s: usize, a: f64, b: f64) { let q = self.s[s].matta.as_mut().expect("matta"); q.lagg = [a, b]; q.puff.push(b); let g = q.golv; self.liv(s, a, G::Still, None); self.flytta(s, a, g, b - a); }
+    pub fn lyft_upp(&mut self, s: usize, a: f64, b: f64, till: [f64; 3]) { self.s[s].matta.as_mut().expect("matta").lyfts = [a, b]; self.flytta(s, a, till, b - a); }
+    pub fn puff(&mut self, s: usize, t: f64) { self.s[s].matta.as_mut().expect("matta").puff.push(t); }
     pub fn flytta_k(&mut self, s: usize, t: f64, p: [f64; 3], sd: f64, sek: f64, bage: f64) -> f64 { flytta_spar(&mut self.s[s].k, t, p, sd, sek, bage) }
     pub fn flytta_a(&mut self, t: f64, p: [f64; 3], sd: f64, sek: f64) { flytta_spar(&mut self.a.k, t, p, sd, sek, 0.); }
     pub fn liv(&mut self, s: usize, t0: f64, g: G, t1: impl Into<Option<f64>>) { self.s[s].liv.push(Liv { t0, g, t1: t1.into() }); }
@@ -249,7 +254,7 @@ impl Film {
     pub fn e_ton(&mut self, a: f64, toner: &[&'static str]) -> f64 {
         self.fx(a, "pop", 0.3); self.stort_marke(a - 0.25, 0.45);
         let mut u = a + 0.35;
-        for n in toner { if *n == "x-ja" { let j = self.ja(); self.a.k.hopp.extend(j.map(|x| u + x)); } else { self.a.k.vick.push(u); } u = self.sag_e(u, n, 0.25); }
+        for n in toner { if *n == "x-ja" { let j = self.ja(0.5); self.a.k.hopp.extend(j.map(|x| u + x)); } else { self.a.k.vick.push(u); } u = self.sag_e(u, n, 0.25); }
         self.a.ansikten.push([a, u + 0.2]); self.flytta_a(u + 0.2, AHORN, AHS, 0.5);
         u
     }
@@ -289,7 +294,7 @@ impl Film {
         u = self.sag(u, hej) + 0.25;
         self.a.k.vick.push(u); u = self.sag_e(u, "x-halsar", 0.3);
         u = self.sag(u, "n-ska-vi-leka") + 0.25;
-        for x in self.ja() { self.a.k.hopp.push(u + x); self.fx(u + x + if self.toner("x-ja").is_some() { 0.1 } else if x < 0.1 { 0.1 } else { 0.15 }, "dunk", 0.35); }
+        for x in self.ja(0.55) { self.a.k.hopp.push(u + x); self.fx(u + x + 0.1, "dunk", 0.35); }
         u = self.sag_e(u, "x-ja", 0.2);
         let t = self.sag(u, "n-ja-vad-kul") + 0.1;
         self.a.ansikten.push([a + 0.3, t + 1.2]);

@@ -5,7 +5,7 @@
 05-hej-asnan  [happy] Und ein Esel! Hallo, kleiner Esel!
 06-brum-hej-leoparden  [playful] Brumm, brumm! Hallo, kleiner Leopard!
 07-gamla-hoet  [surprised] Oje! Das Heu ist ja ganz alt.
-08-vill-inte-ata  [warm] Das mögen das Pferd und der Esel nicht.
+08-vill-inte-ata  [warm] Das wollen die beiden nicht fressen.
 09-stada-stallet  [curious] Willst du den Stall sauber machen, kleiner Leopard?
 10-hur-lyfta  [curious] Hm… aber wie heben wir das ganze Heu hoch?
 11-langa-pinnar  [curious] Schau mal, der Malstift malt was mit langen Zacken. Was wird das wohl?

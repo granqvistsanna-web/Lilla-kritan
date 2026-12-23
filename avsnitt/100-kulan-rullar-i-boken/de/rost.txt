@@ -17,7 +17,7 @@
 18-fem-brickor  [happy] Fünf Bausteine!
 19-bollen-flog  [surprised] Oh! Der Ball fliegt!
 21-hor-du  [curious] Hörst du das?
-22-klockan-ringer  [happy] Die Glocke läutet! Ding, dong!
+22-klockan-ringer  [happy] Die Glocke läutet! Ding, ding!
 23-en-gang-till  [playful] Noch mal? Aber ganz langsam.
 24-den-roda-kulan  [warm] Die rote Kugel.
 25-den-gula-rutschkanan  [warm] Die gelbe Rutsche.
