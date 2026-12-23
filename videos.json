@@ -18907,9 +18907,11 @@
   "duration": 26.7,
   "rendered": "2026-12-18 07:59",
   "file": "avsnitt/082-traktorn-kor-i-boken/shorts/01-refrangen-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Traktorn kör i boken: refrängen (stående)",
-  "approved": 1797590029906
+  "approved": 1797590029906,
+  "publish": "2027-01-06 17:00",
+  "youtube": "https://youtube.com/shorts/9ygHelSUiyo"
  },
  "JP-short-085-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-085-1-staende-1218-1530.mp4",
