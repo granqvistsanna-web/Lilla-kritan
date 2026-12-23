@@ -26978,9 +26978,10 @@
   "sec": 53,
   "tags": [],
   "note": "add bow to paket",
-  "fixed": false,
+  "fixed": true,
   "at": 1798025898272,
-  "render": "2026-12-23 11:08 (förhandsvisning, ny musik)"
+  "render": "2026-12-23 11:08 (förhandsvisning, ny musik)",
+  "fixedAt": 1798031849316
  },
  "v6xju3ektrmy027rmt": {
   "ep": "ABC-z3",
@@ -26988,9 +26989,10 @@
   "sec": 159,
   "tags": [],
   "note": "letter z should say s s",
-  "fixed": false,
+  "fixed": true,
   "at": 1798025931173,
-  "render": "2026-12-23 11:08 (förhandsvisning, ny musik)"
+  "render": "2026-12-23 11:08 (förhandsvisning, ny musik)",
+  "fixedAt": 1798031849316
  },
  "ez21lkixbamy02d2id": {
   "ep": "MIX-leka",
