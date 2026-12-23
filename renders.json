@@ -1,5 +1,5 @@
 {
- "at": 1798057234,
+ "at": 1798057270,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -44,14 +44,6 @@
    "koad": 1798053823,
    "start": 1798054381,
    "slut": 1798055451,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-w-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1798053830,
-   "start": 1798053981,
-   "slut": 1798054237,
    "kod": 0
   },
   {
@@ -152,7 +144,9 @@
    "text": "lane.sh",
    "vad": "render",
    "koad": 1798055940,
-   "start": 1798057057
+   "start": 1798057057,
+   "slut": 1798057269,
+   "kod": 0
   },
   {
    "text": "lane.sh",
