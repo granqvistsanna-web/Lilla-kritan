@@ -1,4 +1,6 @@
-# Savannens melodi (avsnitt 104)
+# Savannens melodi (avsnitt 104, och fast melodi i alla resor)
+
+**B är melodin i alla avsnitt av Kritans resa** (Sanna 2026-12-23).
 
 Egen mjuk bädd till *Bussen till savannen*, inte byggd på jingeln (Sanna 22/12: *"but create new tune for this video"*). ElevenLabs Music via API:t, 2 tagningar à 90 s, G-dur som jingeln, bara instrument. Prompterna ligger i `gor.py`.
 

@@ -400,6 +400,8 @@ pub struct Prov {
     giraff_x: f64,
     /// lejonets mitt i lagret, mitt i fönstret (lite till höger, katten sitter nere till vänster) vid andra stoppet
     lejon_x: f64,
+    /// 106: var i lagret inga lösa saker får stå i `bild` och `landskap` (vägen in), som i första stoppet
+    pub fri: Vec<(f64, f64)>,
     /// huvudets och höftens plats i den sittande grundposen (kamerorna står still när huvudet rör sig)
     vila_pos: (Vec3, Vec3),
     /// kattens material (Sanna 21/12 "try all"): kanter, sammet, ao, varm, glans, skugga; KATT_MAT=… väljer för prov
@@ -437,7 +439,7 @@ impl Prov {
         let stopp = vag[(BROMS[1] * 120.) as usize];
         let lejon_x = FW / 2. + 150. + vag[((BROMS[1] + LEJON_D) * 120.) as usize] * PX_PER;
         let vila_pos = { let mut sc = farg.clone(); katt.sitt(&mut sc); (sc.world_position(katt.ben["Head"]), sc.world_position(katt.ben["Hips"])) };
-        Prov { mat: std::env::var("KATT_MAT").unwrap_or_else(|_| MAT.into()), farg, mask, katt, vila_pos, renderer: kritan::bild::renderer(), vag, giraff_x: FW / 2. + stopp * PX_PER, lejon_x, djur: true, land: SAVANNEN }
+        Prov { mat: std::env::var("KATT_MAT").unwrap_or_else(|_| MAT.into()), farg, mask, katt, vila_pos, renderer: kritan::bild::renderer(), vag, giraff_x: FW / 2. + stopp * PX_PER, lejon_x, fri: vec![], djur: true, land: SAVANNEN }
     }
     fn s(&self, t: f64) -> f64 { let i = (t * 120.).clamp(0., (self.vag.len() - 2) as f64); let a = i.floor() as usize; self.vag[a] + (self.vag[a + 1] - self.vag[a]) * (i - a as f64) }
 
@@ -839,7 +841,7 @@ impl Prov {
     }
 
     /// utsikten genom fönstret i fönstrets egna px (FW × FH), förskjuten s
-    fn utsikt<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { self.utsikt_med(t, self.s(t) * PX_PER, &[], Svgr::empty(), ctx) }
+    fn utsikt<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { self.utsikt_med(t, self.s(t) * PX_PER, &self.fri, Svgr::empty(), ctx) }
     /// bussens sträcka i fönstrets px vid t på provets klocka (stoppen fortsätter härifrån)
     pub fn s_px(&self, t: f64) -> f64 { self.s(t) * PX_PER }
     /// utsikten vid sträckan s (fönstrets px). fri: (x, halva bredden) i lagret där inga träd ställs; extra ritas i mellanlagret

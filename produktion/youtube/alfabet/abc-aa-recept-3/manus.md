@@ -14,6 +14,14 @@ Handlingen är *Få tillbaka något som glidit iväg*, som ingen bokstav har haf
 - **Åsna, åra, åtta:** i stället för ålen kommer åtta ankungar simmande efter båten, och Malin räknar till åtta (siffran blir ett klistermärke, skillen `klistermarken`; ankungen finns, `rekvisita/ankunge-gul`). Ingen ny djurbild, men *åtta* har kort å.
 - **Åsna, åra, ål utan båt:** åran läggs som en bro över en smal bäck, och åsnan går över. Vatten som rinner är svårare att göra lugnt, och en åra som bro är en omväg.
 
+## Nytt fel (2026-12-23, gäller före texten nedan)
+
+**Kritan ritar fel: pulka i stället för bil** (Sanna: *"Swap all six"*, så att samma fel inte kommer i flera bokstäver). Den glider fram till dammens kant två gånger: den kan inte åka på vattnet. Den glider ut åt höger. I muren är den udda klossen pulkan. Där bilen nämns längre ner gäller pulkan.
+
+Nya repliker (Malin, v4): Pulka? · Oj, en pulka! · Pulkan kan inte åka på vattnet! · Pulka börjar inte på Å. · Hej då, pulkan! · Ha ha! Kritan släppte ner pulkan!
+
+Bädden är `gissa-glad-plockig` (Sannas val 2026-12-23). Tempot är som förut. Den förra filmen och scenen ligger i `aldre/` (`…-fore-pulka`).
+
 ## Figurer och bilder
 
 | Roll | Vad | Finns |

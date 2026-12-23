@@ -10,6 +10,14 @@ Orden är **yllenystan, yllemössa, yllevantar**. Glassen är den udda både i b
 
 Handlingen är *Göra någon annan fin*, som ingen bokstav har haft (H och K fick något på sitt eget huvud, J frös själv).
 
+## Nytt fel (2026-12-23, gäller före texten nedan)
+
+**Kritan ritar fel: hink i stället för glass** (Sanna: *"Swap all six"*, så att samma fel inte kommer i flera bokstäver). Den landar uppochner på snögubbens huvud, med handtaget under hakan. Den hoppar ner och glider ut. I muren är den udda klossen hinken. Där glassen nämns längre ner gäller hinken.
+
+Nya repliker (Malin, v4): Hink? · Oj, en hink! · En hink på huvudet! · Hink börjar inte på Y. · Hej då, hinken! · Ha ha! Kritan släppte ner hinken!
+
+Bädden är `gissa-glad-plockig` (Sannas val 2026-12-23). Tempot är som förut. Den förra filmen och scenen ligger i `aldre/` (`…-fore-hink`).
+
 ## Figurer och bilder
 
 | Roll | Vad | Finns |

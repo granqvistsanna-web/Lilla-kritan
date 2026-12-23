@@ -12,6 +12,14 @@ Handlingen är *Snurra rockring*, som ingen bokstav har haft. Bollen är ett bra
 - *ring* i stället för *rockring* (kortare, men *ring* är också en fingerring).
 - **räv, ros, ren:** räven vill lukta på en blomma, rosen ritas, renen tittar in och nosar också. Lättare att animera (ingen ring i kod), men viljan är tunnare och slutet svagare.
 
+## Nytt fel (2026-12-23, gäller före texten nedan)
+
+**Kritan ritar fel: halsduk i stället för boll** (Sanna: *"Swap all six"*, så att samma fel inte kommer i flera bokstäver). Den svävar till räven och lägger sig runt magen, men den bara hänger. Den svävar ut åt höger. I muren är den udda klossen halsduken. Där bollen nämns längre ner gäller halsduken.
+
+Nya repliker (Malin, v4): Halsduk? · Oj, en halsduk! · Halsduken snurrar inte! · Halsduk börjar inte på Ärr. · Hej då, halsduken! · Ha ha! Kritan släppte ner halsduken!
+
+Bädden är `gissa-glad-plockig` (Sannas val 2026-12-23). Tempot är som förut. Den förra filmen och scenen ligger i `aldre/` (`…-fore-halsduk`).
+
 ## Figurer och bilder
 
 | Roll | Vad | Finns |

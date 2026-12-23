@@ -9,10 +9,10 @@
 <script src="/produktion/youtube/alfabet/abc-e/klossar.js"></script>
 <script>
 // Kritans ABC Ö efter recept 3 (2026-12-23), byggd ur abc-s-recept-3/ (muren som Z, UDDA 1): ödlan leker att golvet är havet och behöver något att stå på.
-// Kritan ritar fel (grisen, som simmar i väg), sedan ön (holme i koden). En örn flyger in och landar på ön. Den udda i muren är grisen.
+// Kritan ritar fel (badbollen, som simmar i väg), sedan ön (holme i koden). En örn flyger in och landar på ön. Den udda i muren är badbollen.
 // Lekhavet är golvet som blir turkost i ett svep (kuliss()), och sveps bort igen. Ö är den sista bokstaven: "Från A till Ö!" före discot.
 // Manus: manus.md, repliker: malin-oe-recept-3.txt och olivia-oe-recept-3.txt. Ödlans rigg: assets/karaktarer/odlan-orjan/premium/uttryck.html.
-// Förhandsvisning som film: node avsnitt/020-grisen-badar/scener/render.mjs produktion/youtube/alfabet/abc-oe-recept-3 --snabb
+// Förhandsvisning som film: node avsnitt/020-badbollen-badar/scener/render.mjs produktion/youtube/alfabet/abc-oe-recept-3 --snabb
 (async () => {
 if (document.readyState === 'loading') await new Promise(r => addEventListener('DOMContentLoaded', r));
 const { spiral, sick, FARG: F, streck, DEFS } = gissa;
@@ -57,16 +57,16 @@ const ifyllt = (cx, cy, r, sy) => spiral(cx, cy, r, 3).replace(/(-?[\d.]+) (-?[\
 const passa = (f, w, h, y0, y1, H) => [f, w, h, h * H / (y1 - y0), 250 + h * H / (y1 - y0) - y1 * H / (y1 - y0)];
 // Ödlan: riggen odlan-orjan (FOTTER 921), i skalan VQ: figuren 131–921 blir 430 hög i plattan, som de andra kompisarna.
 const VQ = 0.544, ODL = [1024, 1024, 1024 * VQ, 252 + (1024 - 921) * VQ];
-const GQ = 300 / 632, GRIS = ['gris-rosa/cut/gris-rosa-rund', 1024, 1024, 1024 * GQ, 250 + (1024 - 838) * GQ];
+const BADBOLL = passa('badboll/cut/badboll', 785, 779, 0, 779, 300);   // rekvisita/badboll
 const HOLME = passa('o-abc/cut/o-abc', 882, 680, 13, 667, 621);   // 838 bred: plats för två djur. Mitten −60 i teckningens mått
 const ORN = passa('orn-abc/cut/orn-abc-body', 1024, 1024, 106, 919, 430);   // vingen är en egen del framför kroppen, leden vid axeln (404, 390)
-const od = d => iTeckning(d, ...ODL), gr = d => iTeckning(d, ...GRIS.slice(1)), ho = d => iTeckning(d, ...HOLME.slice(1));
+const od = d => iTeckning(d, ...ODL), gr = d => iTeckning(d, ...BADBOLL.slice(1)), ho = d => iTeckning(d, ...HOLME.slice(1));
 const SAKER = {
-  // grisen är den som kritan ritar fel
-  gris: { platta: ['#A98BDB', 102, 360, 0.09, '#E9DFFA'], fragaVid: 'tryne', fraga: 'p-vad-blir', lang: 'p-gris', bild: GRIS, ogon: [[(770 - 512) * GQ, 250 - 838 * GQ + 439 * GQ, 8]], skuggaFran: 1e9, skuggaB: 200,
-    streck: [['kontur', await kontur('rekvisita/gris-rosa/cut/gris-rosa-rund', ...GRIS.slice(1)), '#B0467A', 15, 6],
-      ['tryne', gr(ell(880, 512, 50, 56)), '#8A2E55', 13, 0.8],
-      ['oga', gr(ifyllt(770, 439, 9, 1.2)), '#3B3431', 11, 0.4]] },
+  // badbollen är den som kritan ritar fel
+  badboll: { platta: ['#A98BDB', 100, 390, 0.09, '#E9DFFA'], fragaVid: 'falt-1', fraga: 'p-vad-blir', lang: 'p-badboll', bild: BADBOLL, skuggaFran: 1e9, skuggaB: 130,
+    streck: [['kontur', await kontur('rekvisita/badboll/cut/badboll', ...BADBOLL.slice(1)), '#8A7F74', 15, 5.0],
+      ['knopp', gr(ell(438, 230, 66, 64)), '#8A7F74', 12, 0.8],
+      ...['M497 279 Q654 423 681 634', 'M430 306 Q407 540 322 760', 'M369 258 Q183 365 38 523', 'M370 203 Q228 150 79 171', 'M441 157 Q438 80 399 12', 'M509 203 Q617 173 725 204'].map((d, i) => ['falt-' + (i + 1), gr(d), ['#C99A1E', '#2A5FB0', '#2A5FB0', '#C4221C', '#C4221C', '#C99A1E'][i], 12, 0.5])] },
   // ön: konturen, sandens kant, tuvan, trädet sist (frågan på trädet)
   holme: { platta: ['#F2B632', -60, 730, 0.08, '#CDEBF2'], fraga: 'p-vad-blir', fragaVid: 'trad', lang: 'p-o', berom: 'p-ocksa-o', bild: HOLME, skuggaB: 400, skuggaFran: 1e9, hmitt: -60,
     streck: [['kontur', await kontur('rekvisita/o-abc/cut/o-abc', ...HOLME.slice(1)), '#A8742E', 15, 5.5],
@@ -175,7 +175,7 @@ for (const s of Object.values(SAKER)) if (s.rigg) {   // riggarna (elefanten, ka
   s.fig.querySelector('.skugga').style.display = 'none';   // scenens markskugga i stället (den åker inte med när scenen lyfter figuren)
   s.P = (bas = 'neutral', extra = {}) => ({ ...s.R.blandaPose('neutral', bas, 1), ...extra });
 }
-const { odla: kompis, holme, orn, gris } = SAKER;
+const { odla: kompis, holme, orn, badboll } = SAKER;
 const kfv = (L, t) => { const i = L.findIndex(k => k[0] > t); if (i === -1) return L.at(-1)[1]; if (i === 0) return L[0][1];
   const [a, va0] = L[i - 1], [b, vb] = L[i]; return lerp(va0, vb, inUt(clamp((t - a) / (b - a)))); };
 const vrid = (x, y, g) => { const r = g * Math.PI / 180; return [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
@@ -190,7 +190,7 @@ el('path', { d: `M-20 ${GOLV + 262} Q480 ${GOLV + 240} 960 ${GOLV + 258} T1940 $
 const vagbagar = [[110, 800], [420, 786], [700, 812], [1010, 790], [1330, 806], [1640, 788], [1840, 826], [60, 906], [560, 884], [1480, 890], [1760, 928], [250, 1000], [610, 986], [960, 1012], [1300, 992], [1580, 1016], [1850, 1010], [90, 1050]].map(([x, y]) => {
   const s = 0.7 + (y - 780) / 500; return el('path', { d: `M${x - 44 * s} ${y} q${22 * s} ${-17 * s} ${44 * s} 0 t${44 * s} 0`, fill: 'none', stroke: '#fff', 'stroke-width': (7 * s).toFixed(1), 'stroke-linecap': 'round', opacity: 0.85 }, havG); });
 const havKant = [0, 1, 2].map(i => el('path', { fill: 'none', stroke: ['#3FB3B8', '#8ADADB', '#fff'][i], 'stroke-width': [26, 12, 7][i], 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); havKant.forEach(e => havG.after(e));
-// vita ringar vid fötterna på den som står i havet (ödlan, grisen och ön), så att det syns att golvet är vatten
+// vita ringar vid fötterna på den som står i havet (ödlan, badbollen och ön), så att det syns att golvet är vatten
 const PLASK = [], ringar = Array.from({ length: 3 }, () => [0, 1].map(() => el('ellipse', { fill: 'none', stroke: '#fff', 'stroke-width': 5, opacity: 0 }))); ringar.flat().forEach(e => document.getElementById('sakskuggor').after(e));
 const fast = (s, M) => M;
 function kuliss(t) {
@@ -215,7 +215,7 @@ const oval_ = (cx, cy, rx, ry, n) => Array.from({ length: n }, (_, i) => [i, i +
 const A_DRAG = [...w_(oval_(0, 88, 176, 162, 26), 0.9), ...w_([...oval_(-86, -262, 7, 7, 4), ...oval_(86, -262, 7, 7, 4)], 0.72)];
 const GEMEN = [...w_(oval_(0, 152, 118, 102, 22), 0.82), ...w_([...oval_(-62, -118, 6, 6, 4), ...oval_(62, -118, 6, 6, 4)], 0.6)];
 const HUVUD_M = [0, -94, 34, 44], HUVUD_G = [0, 40, 23, 32];   // högt upp på ringen, så att munnen inte hamnar i hålet
-const BILDKLOSS = ['odla', 'holme', 'orn', 'gris'];
+const BILDKLOSS = ['odla', 'holme', 'orn', 'badboll'];
 const K = await bokstavsklossar(document.getElementById('klossar'), [{ fram: 'Ö', farg: A_ROD, drag: A_DRAG, rund: 0.12, platta: A_ROD, skala: A_SKALA, klister: true, bubbla: true, djup: 0.02 },
   ...BILDKLOSS.map(n => ({ platta: SAKER[n].platta[0], bakgrund: SAKER[n].platta[4], rund: 0.12, tra: 'mer' }))]);
 BILDKLOSS.forEach((n, i) => { SAKER[n].ki = i + 1; SAKER[n].snett = SAKER[n].platta[3]; });
@@ -246,13 +246,13 @@ const TAL = {
   'n-maste-oe': 'Ska det börja på Ö?',
   'n-kan-du-kritan': 'Hörde du det, kritan?',
   'p-vad-blir': 'Vad blir det?',
-  'p-gris': 'Gris?',
-  'p-en-gris': 'Oj, en gris!',
+  'p-badboll': 'Badboll?',
+  'p-en-badboll': 'Oj, en badboll!',
   'n-busiga': 'Ha ha! Busiga kritan!',
-  'n-simmar': 'Grisen simmar!',
-  'n-ingen-o': 'Men en gris är ingen ö.',
-  'p-gris-inte': 'Gris börjar inte på Ö.',
-  'p-hej-da-grisen': 'Hej då, grisen!',
+  'n-guppar': 'Badbollen guppar!',
+  'n-badboll-ingen-o': 'Men en badboll är ingen ö.',
+  'p-badboll-inte': 'Badboll börjar inte på Ö.',
+  'p-hej-da-badbollen': 'Hej då, badbollen!',
   'p-engang': 'Vi provar igen!',
   'n-sta-oe': 'Något att stå på, på Ö, tack!',
   'p-o': 'En ö!',
@@ -270,7 +270,7 @@ const TAL = {
   'n-titta-noga-1': 'Titta noga på ödlan.',
   'n-var-ar-odlan': 'Var är ödlan nu?',
   'n-dar-ar-den': 'Där är ödlan!',
-  'n-kritan-gris': 'Ha ha! Kritan släppte ner grisen!',
+  'n-kritan-badboll': 'Ha ha! Kritan släppte ner badbollen!',
   'p-inte-oe': 'Vilken börjar inte på Ö?',
   'n-tre-pa-oe': 'Ödla, ö, örn.',
   'p-alla-oe': 'Alla tre börjar på Ö!',
@@ -287,18 +287,18 @@ const TAL = {
 };
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från −21,5 dB (mätt 2026-12-23): tysta repliker lyfts och starka sänks. Filerna är orörda; render.mjs har toppbegränsare.
-const LYFT_DB = { 'p-hej-hej-kort': -4.1, 'p-kritan-ritar': 2.0, 'p-bokstaven-oe': -2.2, 'n-hej-oe': -1.8, 'n-ja-vad-kul': -4.5, 'n-vad-ritar-nu': 2.4, 'p-hmm': 5.9, 'p-vem': 2.5, 'p-odla': -3.5, 'p-odla-oe': -1.5, 'n-hej-odlan': -2.8, 'n-i-havet': -3.3, 'n-vad-sa-du': 3.3, 'n-maste-oe': 5.3, 'n-kan-du-kritan': -1.8, 'p-vad-blir': 3.7, 'p-gris': 6, 'p-en-gris': -4.5, 'n-busiga': -1.4, 'n-simmar': -1.9, 'n-ingen-o': 1.7, 'p-gris-inte': 3.7, 'p-engang': -2.2, 'p-o': -2.2, 'n-hopp-on': -1.5, 'n-nagon-flyger': 1.4, 'p-orn': -1.9, 'p-ocksa-orn': -1.6, 'n-hej-ornen': -1.3, 'n-havet-borta': 3.6, 'p-nuleker': -2.4, 'n-titta-noga-1': 2.4, 'n-var-ar-odlan': 2.6, 'n-dar-ar-den': -4.5, 'n-tre-pa-oe': 3.9, 'p-alla-oe': -2.9, 'n-a-till-oe': -1.7, 'p-nu-dansar': -2.4, 'n-odlan-dansar': -3.3, 'p-hej-da-slut': -1.5, 'x-ja': -3.1, 'x-hejda': -2.7 };
+const LYFT_DB = { 'p-hej-hej-kort': -4.1, 'p-kritan-ritar': 2, 'p-bokstaven-oe': -2.2, 'n-hej-oe': -1.8, 'n-ja-vad-kul': -4.5, 'n-vad-ritar-nu': 2.4, 'p-hmm': 5.9, 'p-vem': 2.5, 'p-odla': -3.5, 'p-odla-oe': -1.5, 'n-hej-odlan': -2.8, 'n-i-havet': -3.3, 'n-vad-sa-du': 3.3, 'n-maste-oe': 5.3, 'n-kan-du-kritan': -1.8, 'p-vad-blir': 3.7, 'n-busiga': -1.4, 'p-engang': -2.2, 'p-o': -2.2, 'n-hopp-on': -1.5, 'n-nagon-flyger': 1.4, 'p-orn': -1.9, 'p-ocksa-orn': -1.6, 'n-hej-ornen': -1.3, 'n-havet-borta': 3.6, 'p-nuleker': -2.4, 'n-titta-noga-1': 2.4, 'n-var-ar-odlan': 2.6, 'n-dar-ar-den': -4.5, 'n-tre-pa-oe': 3.9, 'p-alla-oe': -2.9, 'n-a-till-oe': -1.7, 'p-nu-dansar': -2.4, 'n-odlan-dansar': -3.3, 'p-hej-da-slut': -1.5, 'x-ja': -3.1, 'x-hejda': -2.7, 'n-kritan-badboll': -1.8, 'p-badboll': 6.1, 'n-guppar': -2.3, 'p-hej-da-badbollen': -2.1, 'p-badboll-inte': -0.8, 'p-en-badboll': -3.2, 'n-badboll-ingen-o': 2 };
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
 // sakernas egna ljud (Sanna 2026-11-19: "more sound effects from the things"): efter ordet, när klossen snurrar i dansen, björnens brum i närbilderna
 const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol: vol, ...mer });
 const BRUM = k => ['lilla-glad/lilla-glad-1', 'lilla-glad/lilla-glad-2', 'lilla-fniss/lilla-fniss-1', 'lilla-glad/lilla-glad-1', 'lilla-oj/lilla-oj-1', 'lilla-undrar/lilla-undrar-1', 'lilla-undrar/lilla-undrar-2', 'lilla-glad/lilla-glad-2'][(k - 1) % 8];   // ödlans små läten (ordlösa)
-const LAT = { odla: [BRUM(1), 0.6], gris: ['noff-glad/noff-glad-1', 0.7], holme: ['plask/plask-3', 0.3], orn: ['fagel-pip/fagel-pip-1', 0.5] };
+const LAT = { odla: [BRUM(1), 0.6], badboll: ['studs/studs-1', 0.5], holme: ['plask/plask-3', 0.3], orn: ['fagel-pip/fagel-pip-1', 0.5] };
 const latFx = (s, t, langd = 0.85) => { const [p, v] = LAT[s.namn]; fxf(t, p, v, { langd, fade: 0.25 }); };
 const TEMPO = 0.8, MELLAN = 0.12, PAUS = 3.3, FYLL = 0.7;   // PAUS 4 → 3,3 (som E, Sanna 2026-11-25: snabbare tempo)
 const MITT = [960, 590, 1.2], NARA = [960, 640, 1.35];   // där teckningen ritas: mitt i bild (Sanna 2026-11-18), och "närbilden": saken kliver fram på "En kompis!"
-kompis.tempo = 0.4; gris.tempo = holme.tempo = orn.tempo = 0.5;
+kompis.tempo = 0.4; badboll.tempo = holme.tempo = orn.tempo = 0.5;
 for (const s of Object.values(SAKER)) { s.bagar = []; s.luta = []; }   // bagar: [från, till, px] hopp i en båge; luta: [från, till, grader] riggen lutar kring fötterna
 // Klossarnas lägen: kk = [t, x, y, z, sidan, båge, fall] (mitten i px, z mot kameran; båge = lyft på vägen dit, fall = faller dit)
 const GB = 875, golvY = sd => GB - sd / 2;   // klossarnas nederkant på golvet
@@ -369,7 +369,7 @@ t = flyttaK(A, t + 0.3, AHORN, AHS, 1.0, 40); fx(t - 1.0, 'swoosh', 0.6);
 
 // RECEPT 3: KOMPISEN VILL NÅGOT. Slagen per ord är desamma som förut (kritan ritar, "Hmm …", frågan, pausen, svaret, närbilden,
 // saken gör sitt, "… börjar på E"), men saken blir ingen kloss efteråt: den står kvar i bilden tills leken börjar.
-const RITA = [1590, 420, 1.0], RITA_O = [1010, 691, 1.0];   // grisen uppe till höger; ön ritas där den ska stå, på lekhavet till höger om ödlan
+const RITA = [1590, 420, 1.0], RITA_O = [1010, 691, 1.0];   // badbollen uppe till höger; ön ritas där den ska stå, på lekhavet till höger om ödlan
 const KVISA = [], KSVAR = [];   // när kritan kommer fram och väntar i bild (ett tal: tills nästa streck; [från, till]: ett kort besök)
 // Kritan svarar utan ord när Malin frågar eller säger något till den (Sanna 2026-11-26, som E): 'ja' nickar två gånger, 'hopp' ett litet
 // glatt hopp, 'busig' vickar blygt. Varje svar får ett kort krit-ljud som kritans röst. Lugnt, inte studsigt.
@@ -454,28 +454,28 @@ const OX = RITA_O[0], TOPP = 728, ODLA_O = [OX - 232, TOPP - 252 * 0.95, 0.95], 
   t += 0.9; kamTill(t - 0.1, 960, 540, 1, 0.9);
   t = sag(t + 0.9, 'n-kan-du-kritan') + 0.3; kSvar(t - 0.1, 'ja'); t += 0.5; }
 
-// 4. Kritan ritar fel: grisen. Den hoppar i havet, guppar och simmar ut åt höger.
+// 4. Kritan ritar fel: badbollen. Den hoppar i havet, guppar och simmar ut åt höger.
 { titta(t + 1.2, t + 7, 'nyfiken', { upp: 0.4 });
-  let u = ritaOchGissa(gris, RITA);
-  gris.levande.push([gris.svar + 0.4, 'vicka']);
-  u = sag(Math.max(u + 0.3, gris.svar + 1.6), 'p-en-gris');
+  let u = ritaOchGissa(badboll, RITA);
+  badboll.levande.push([badboll.svar + 0.4, 'vicka']);
+  u = sag(Math.max(u + 0.3, badboll.svar + 1.6), 'p-en-badboll');
   u = eTon(u + 0.2, 'x-undrar', 'x-nej');
   const MARK = 939 - 250 * 0.9, f = u + 0.2, l = f + 0.9;
-  flytta(gris, f, 1420, MARK, 0.9, 0.9); gris.bagar.push([f, l, 70]); fx(f, 'hopp-mjuk', 0.5); fxf(l - 0.05, 'plask/plask-1', 0.5, { langd: 1.2, fade: 0.4 }); gris.skuggaFran = l - 0.15;
-  PLASK.push([l, l + 30, tt => lage(gris, tt)[0], 936, 210]);
-  gris.levande.push([l, 'gunga', l + 20]); for (let i = 0; i < 9; i++) gris.hopp.push(l + 0.3 + i * 0.75);   // guppar som om den simmar
+  flytta(badboll, f, 1420, MARK, 0.9, 0.9); badboll.bagar.push([f, l, 70]); fx(f, 'hopp-mjuk', 0.5); fxf(l - 0.05, 'plask/plask-1', 0.5, { langd: 1.2, fade: 0.4 }); badboll.skuggaFran = l - 0.15;
+  PLASK.push([l, l + 30, tt => lage(badboll, tt)[0], 936, 210]);
+  badboll.levande.push([l, 'gunga', l + 20]); for (let i = 0; i < 9; i++) badboll.hopp.push(l + 0.3 + i * 0.75);   // guppar som om den simmar
   for (let i = 0; i < 4; i++) fxf(l + 0.4 + i * 1.5, `simma/simma-${i + 1}`, 0.3, { langd: 1.2, fade: 0.4 });
-  fxf(l + 0.7, 'noff-glad/noff-glad-1', 0.6);
+  fxf(l + 0.7, 'studs/studs-2', 0.4);
   titta(f, l + 1.0, 'forvanad', { upp: 0 });
-  u = sag(l + 0.9, 'n-simmar') + 0.3;
-  kanner(u, u + D['n-busiga'] + D['n-ingen-o'] + 0.9, 'skrattar'); kompis.hopp.push(u + 0.3, u + 0.8); fxf(u + 0.1, BRUM(3), 0.7);
+  u = sag(l + 0.9, 'n-guppar') + 0.3;
+  kanner(u, u + D['n-busiga'] + D['n-badboll-ingen-o'] + 0.9, 'skrattar'); kompis.hopp.push(u + 0.3, u + 0.8); fxf(u + 0.1, BRUM(3), 0.7);
   KVISA.push([u - 0.7, u + D['n-busiga'] + 1.4]); kSvar(u + D['n-busiga'] - 0.3, 'busig');
   u = sag(u + 0.2, 'n-busiga') + 0.6;
-  u = sag(u, 'n-ingen-o') + 0.5;
-  kompis.levande.push([u - 0.2, 'skaka']); u = sag(u, 'p-gris-inte') + 0.4;
-  flytta(gris, u, 2300, MARK, 0.9, 2.6); fxf(u + 0.2, 'noff-glad/noff-glad-2', 0.5); fxf(u + 0.1, 'simma/simma-2', 0.35, { langd: 1.8, fade: 0.6 });
+  u = sag(u, 'n-badboll-ingen-o') + 0.5;
+  kompis.levande.push([u - 0.2, 'skaka']); u = sag(u, 'p-badboll-inte') + 0.4;
+  flytta(badboll, u, 2300, MARK, 0.9, 2.6); fxf(u + 0.1, 'simma/simma-2', 0.35, { langd: 1.8, fade: 0.6 });
   kompis.levande.push([u + 0.1, 'vinka', u + 2.4]);
-  sag(u + 0.6, 'p-hej-da-grisen'); t = u + 2.8; }
+  sag(u + 0.6, 'p-hej-da-badbollen'); t = u + 2.8; }
 
 // 5. Ord 2: ön. Kritan ritar den i havet bredvid ödlan, och ödlan hoppar i en båge upp på sanden.
 t = sag(t + 0.2, 'p-engang');
@@ -613,7 +613,7 @@ function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [kompis, holme, o
     fx(u, 'duns', 1.0); fx(u + 0.35, lat, 1.0);
     u = reaktion(u + 0.7, { ansikte: 'forvanad', ljud: 5, mot: MUR[UDDA], zoom: UDDA === 2 ? 1.65 : 1.9, tillbaka: UDDA === 1 ? [960, 540, 1] : [MURX, 600, 1.3] });   // björnen ser den nya: oj, vem är det?
     if (UDDA === 1) { flyttaK(ord3, u, MUR[3], MS, 1.2, 220); fx(u, 'swoosh', 0.4); fx(u + 1.15, 'duns', 0.4); ord3.landa.push(u + 1.2); ord3.toppT.push([u + 1.2, 1e9]); kamTill(u + 1.2, MURX, 600, 1.3, 1.0); u += 1.4; }   // ord 3 hoppar upp på den udda
-    if (forst) { KVISA.push([kv0, kd + 2.6, KRIT_MUR], [u - 0.2, u + D['n-kritan-gris'] + 1.2, KRIT_MUR]); kSvar(u + D['n-kritan-gris'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-kritan-gris') + 0.7; }   // ett besök från "Oj! Vad gör kritan?": kritan står kvar medan klossen faller och vickar blygt på "Kritan släppte ner grisen!"
+    if (forst) { KVISA.push([kv0, kd + 2.6, KRIT_MUR], [u - 0.2, u + D['n-kritan-badboll'] + 1.2, KRIT_MUR]); kSvar(u + D['n-kritan-badboll'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-kritan-badboll') + 0.7; }   // ett besök från "Oj! Vad gör kritan?": kritan står kvar medan klossen faller och vickar blygt på "Kritan släppte ner badbollen!"
     else u += 0.4;
   } else kamTill(u - 1.2, MURX, 600, 1.3, 1.2);   // nära muren under leken
   // alla ord sägs först i varje runda, så att barnet hör hur de låter innan det gissar (Sanna 2026-11-18); efter ordet låter saken och hoppar till
@@ -652,9 +652,9 @@ function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [kompis, holme, o
   A.hopp.push(u + 0.1); fx(u, 'jippi', 0.5); GN.push([u, MURX, 590, 500, 360]);
   u = reaktion(u + 1.2, { ansikte: 'jatteglad', pose: 'hurra', ljud: 2, tillbaka: [960, 540, 1] }) + 0.1;   // björnen i närbild: så glad!
 }
-// Den udda är grisen igen: kritans felritade gris dunsar ner på muren. Samma repliker som i del 4.
-runda(gris, { lat: 'noff-glad', ord: 'p-gris', inte: 'p-gris-inte', forst: true,
-  ut: (a, b) => (kompis.levande.push([a + 0.9, 'vinka', b + 0.3]), kompis.fram.push([a + 0.8, b + 0.3]), sag(a + 1.5, 'p-hej-da-grisen')) });
+// Den udda är badbollen igen: kritans felritade badboll dunsar ner på muren. Samma repliker som i del 4.
+runda(badboll, { lat: 'studs', ord: 'p-badboll', inte: 'p-badboll-inte', forst: true,
+  ut: (a, b) => (kompis.levande.push([a + 0.9, 'vinka', b + 0.3]), kompis.fram.push([a + 0.8, b + 0.3]), sag(a + 1.5, 'p-hej-da-badbollen')) });
 t = u;
 
 // 6. Alla tillsammans: alla sex bildklossarna i en rad på golvet, A-märket i hörnet.
@@ -683,7 +683,7 @@ t = sag(t + 0.3, 'p-nu-dansar') + 0.1;
 // fraser om 8 slag på 0,10 / 4,98 / 9,86 / 14,74 s och sista slaget 20,13 s. Tiderna står i instrumentalens egna sekunder (DISCO_TAKT i receptet).
 // Discot är EN bild utan klipp (bara kameran rör sig); bokstäverna kommer först i slutet, i lila, från fjärde frasen.
 const B = 60 / 98.35, b = k => +(0.1 + k * B).toFixed(3);   // instrumentalens slag k → sekunder
-const SANG = { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol: 0.75,
+const SANG = { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol: 0.55,
   intro: b(7), gunga: [b(8), b(13)], paus: b(15), hopp: [b(17), b(18), b(22)],   // närbild med huk-dansen, klossarna snurrar, hoppar, kompisen in, pyramiden
   eko: [b(8), b(16)], lila: 48, bokstav: b(25), gemen: b(26), heja: [b(28), b(30), b(32)], sist: 20.13, slut: 20.76 };   // märket hoppar på fraserna; lila i halvslag (= b(24))
 const SANG_FINNS = true;
@@ -757,14 +757,13 @@ const HEJDA_HOPP = [];
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
-const LEKMUSIK = Math.max(NULEKER, LEKSLUT - 64);   // slingan är 64 s och går aldrig om: skarven hördes grumlig (Sanna 2026-11-30, 0:03)
 // Två musiker ligger aldrig över varandra (Sanna 2026-11-30 "some music overlapping"): den ena har tonat ut när nästa börjar.
-LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.38, loop: true, langd: LEKMUSIK, fade: 1.2 },   // 0.5 → 0.38 (Sanna 2026-11-25, 0:33: sänk musiken lite)
-  { t: LEKMUSIK, fil: 'assets/ljud/musik/stada-radion-slinga.m4a', vol: 0.42, langd: LEKSLUT - LEKMUSIK, fade: 1.8, fadeIn: 1.0 },
+// Ett enda spår från introt genom klossleken (Sannas val 2026-12-23: gissa-glad-plockig, 4:13, sömlös), sedan discot.
+LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a', vol: 0.52, loop: true, langd: LEKSLUT, fade: 1.8 },
   { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fade: 0.6, fadeIn: 0.12 });   // instrumentalen, tonas mjukt i sitt tvära slut
 // Efter discomusiken ligger introts bädd kvar lågt under hej då och tonas ut med bilden, så slutet inte blir tyst (Sanna 2026-12-08, ABC D 4:09: "music can play on low on ending too and then fade out").
 { const m = LJUD.find(c => c.t === MUSIK_DISCO && c.fil.includes('/musik/')), t0 = m.t + m.langd - 0.6;
-  LJUD.push({ t: t0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.2, loop: true, langd: DURATION - t0, fade: 2.2, fadeIn: 1.0 }); }
+  LJUD.push({ t: t0, fil: 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a', vol: 0.3, loop: true, langd: DURATION - t0, fade: 2.2, fadeIn: 1.0 }); }
 const STRECK = [];   // alla streck i tidsordning, för kritan
 for (const s of Object.values(SAKER)) for (const x of s.streck) STRECK.push([s, x[0], ...s.T[x[0]], x[2]]);
 STRECK.sort((a, b) => a[2] - b[2]);

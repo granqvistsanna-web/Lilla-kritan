@@ -9,7 +9,7 @@
 <script src="/produktion/youtube/alfabet/abc-e/klossar.js"></script>
 <script>
 // Kritans ABC Q efter recept 3 (2026-12-22), kopierad ur abc-p-recept-3/ med leken och slutet ur abc-n-recept-3/ (UDDA 1): quokkan sätter sig
-// på golvet, men det är hårt. Kritan ritar fel (en ko, som också vill vila), sedan quilten (fladdrar ner på golvet, quokkan sitter mjukt på den)
+// på golvet, men det är hårt. Kritan ritar fel (en kudde, som också vill vila), sedan quilten (fladdrar ner på golvet, quokkan sitter mjukt på den)
 // och quetzalen tittar in vid kanten (gissas på tofsen och näbben, kritan ritar den inte). Dess stjärt kittlar quokkan. Manus: manus.md,
 // repliker: malin-q-recept-3.txt och olivia-q-recept-3.txt. Discot går på instrumentalen (se SANG).
 // Förhandsvisning som film: node avsnitt/020-grisen-badar/scener/render.mjs produktion/youtube/alfabet/abc-q-recept-3 --snabb
@@ -54,23 +54,21 @@ const kontur = async (f, ...matt) => iTeckning((await (await fetch(`/assets/${f}
 const passa = (f, w, h, y0, y1, H) => [f, w, h, h * H / (y1 - y0), 250 + h * H / (y1 - y0) - y1 * H / (y1 - y0)];
 // Quokkan: riggen quokkan-quinn (FOTTER 928), i skalan QQ. Strecken i riggens 1024-ruta (måtten ur uttryck.html).
 const QQ = 0.56, QUOKKA = [1024, 1024, 1024 * QQ, 252 + (1024 - 928) * QQ];
-// Kon ur B (rekvisita/ko-abc, vänd åt höger, ögonen finns i bilden).
-const KO = ['ko-abc/cut/ko-abc', 938, 759, 759 * 360 / 742, 250 + 759 * 360 / 742 - 750 * 360 / 742];
+// Kudden (rekvisita/kudde). Den ritas liten bredvid quokkan: för liten att sitta på.
+const KUDDE = passa('kudde/cut/kudde-v2', 829, 643, 10, 633, 300);
 // Quilten, mitten på y 0 (rekvisita/quilt). Bilden är redan sedd snett framifrån: på golvet blir den bredare och plattare (LAGG, quiltLage).
 const QUILT = ['quilt/cut/quilt', 998, 389, 800 * 389 / 998, 400 * 389 / 998];
 const QUETZAL = passa('quetzal/cut/quetzal-kropp', 810, 822, 15, 680, 340);   // rekvisita/quetzal, vänd åt vänster, ögat i kod, stjärten som egen del bakom kroppen
 const ifyllt = (cx, cy, r, sy) => spiral(cx, cy, r, 3).replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => `${x} ${(cy + (y - cy) * sy).toFixed(1)}`);   // en fylld oval fläck
-const pa = d => iTeckning(d, ...QUOKKA), kop = d => iTeckning(d, ...KO.slice(1)), qu = d => iTeckning(d, ...QUILT.slice(1)),
+const pa = d => iTeckning(d, ...QUOKKA), kop = d => iTeckning(d, ...KUDDE.slice(1)), qu = d => iTeckning(d, ...QUILT.slice(1)),
   qz = (x, y) => [(x - QUETZAL[1] / 2) * QUETZAL[3] / QUETZAL[2], QUETZAL[4] - QUETZAL[3] + y * QUETZAL[3] / QUETZAL[2]];
 const SAKER = {
-  // kon är den som kritan ritar fel (bilden och strecken ur B); först i listan, så att quokkan står framför den
-  ko: { platta: ['#F2C53D', 60, 400, 0.09, '#CFE6BC'], fragaVid: 'flack1', fraga: 'p-vad-blir', lang: 'p-ko', bild: KO, skuggaB: 200, smil: ['M788 326 Q809 339 830 326', '#5A2E14', 6],
-    streck: [['kontur', await kontur('rekvisita/ko-abc/cut/ko-abc', ...KO.slice(1)), '#8A7A60', 15, 6.5],
-      ['flack1', await kontur('rekvisita/ko-abc/cut/ko-abc-flack1', ...KO.slice(1)), '#3B3431', 12, 1.2],
-      ['flack2', await kontur('rekvisita/ko-abc/cut/ko-abc-flack2', ...KO.slice(1)), '#3B3431', 12, 1.0],
-      ['mule', kop(ell(815, 279, 100, 78)), '#D9788A', 12, 0.8],
-      ['oga1', kop(ifyllt(770, 187, 8, 1.1)), '#3B3431', 10, 0.3],
-      ['oga2', kop(ifyllt(838, 177, 8, 1.1)), '#3B3431', 10, 0.3]] },
+  // kudden är den som kritan ritar fel (bilden och strecken ur B); först i listan, så att quokkan står framför den
+  kudde: { platta: ['#F2C53D', 100, 400, 0.09, '#CFE6BC'], fragaVid: 'prick1', fraga: 'p-vad-blir', lang: 'p-kudde', bild: KUDDE, skuggaB: 190,
+    streck: [['kontur', await kontur('rekvisita/kudde/cut/kudde-v2', ...KUDDE.slice(1)), '#3F6FA3', 15, 5.5],
+      ['prick1', kop([[181, 187], [414, 181], [648, 188]].map(([x, y]) => ifyllt(x, y, 20, 1)).join(' ')), '#D9A92E', 12, 1.0],
+      ['prick2', kop([[292, 320], [537, 320]].map(([x, y]) => ifyllt(x, y, 20, 1)).join(' ')), '#D9A92E', 12, 0.7],
+      ['prick3', kop([[181, 456], [414, 461], [648, 456]].map(([x, y]) => ifyllt(x, y, 20, 1)).join(' ')), '#D9A92E', 12, 1.0]] },
   quokka: { rigg: 'quokkan-quinn', riggSkala: QQ, platta: ['#8CC7D6', 35, 470, -0.08], fragaVid: 'mun', fraga: 'p-vem', lang: 'p-quokka', berom: 'p-quokka-q',
     streck: [['kontur', await kontur('karaktarer/quokkan-quinn/premium/cut-tunn/quinn-faceless', ...QUOKKA), '#8A5A34', 15, 6.0],
       ['oron', pa(ifyllt(362, 222, 34, 1) + ' ' + ifyllt(658, 222, 34, 1)), '#A9683A', 12, 0.9],
@@ -179,10 +177,10 @@ for (const s of Object.values(SAKER)) if (s.rigg) {   // riggarna (elefanten, ka
   s.P = (bas = 'neutral', extra = {}) => ({ ...s.R.blandaPose('neutral', bas, 1), ...extra });
 }
 const GOLVF0 = 939;
-const { ko, quokka: kompis, quilt, quetzal } = SAKER;
-// lägen (scenens px): quokkans fötter på 939, kon och quetzalen med teckningens nederkant (250 · skalan) på golvet
+const { kudde, quokka: kompis, quilt, quetzal } = SAKER;
+// lägen (scenens px): quokkans fötter på 939, kudden och quetzalen med teckningens nederkant (250 · skalan) på golvet
 const KOMPIS = [400, 700, 0.95];
-const RITA_KO = [1040, GOLVF0 - 250 * 0.92, 0.92];     // kon ritas till höger om quokkan
+const RITA_KUDDE = [1040, GOLVF0 - 250 * 0.6, 0.6];     // kudden ritas liten på golvet till höger om quokkan
 const RITA_QUILT = [1290, 600, 0.95];                  // quilten ritas i luften ovanför golvet
 const QUILT_GOLV = [1080, 906, 1.25], PLATT = 0.68;    // på golvet: 1000 px bred, och höjden gånger PLATT (ligger ner)
 const PA_QUILT = [1262, 700, 0.95];                    // quokkan sitter på quiltens högra ände, quetzalen på den vänstra, så att stjärten når quokkans fötter
@@ -214,7 +212,7 @@ const A_DRAG = [...ovalDrag(0, 0, 205, 255, 26), ...bit([80, 95], [225, 262], 5)
 // Gemenen (ringen och stapeln ner på höger sida), och var ansiktet sitter: [x, y, ögonradie, halvt ögonavstånd]
 const GEMEN = [...ovalDrag(-10, 25, 95, 95, 16, 0, -360), ...bit([85, -70], [85, 255], 7)];
 const HUVUD_M = [-60, -220, 46, 62], HUVUD_G = [-10, -78, 33, 48];   // högt upp på ringen, så att munnen inte hamnar i hålet (som O)
-const BILDKLOSS = ['quokka', 'quilt', 'quetzal', 'ko'];
+const BILDKLOSS = ['quokka', 'quilt', 'quetzal', 'kudde'];
 const K = await bokstavsklossar(document.getElementById('klossar'), [{ fram: 'Q', farg: A_ROD, drag: A_DRAG, rund: 0.12, platta: A_ROD, skala: A_SKALA, klister: true, bubbla: true, djup: 0.02 },
   ...BILDKLOSS.map(n => ({ platta: SAKER[n].platta[0], bakgrund: SAKER[n].platta[4], rund: 0.12, tra: 'mer' }))]);
 BILDKLOSS.forEach((n, i) => { SAKER[n].ki = i + 1; SAKER[n].snett = SAKER[n].platta[3]; });
@@ -243,13 +241,13 @@ const TAL = {
   'n-maste-q': 'Ska det börja på Ku?',
   'n-kan-du-kritan': 'Hörde du det, kritan?',
   'p-vad-blir': 'Vad blir det?',
-  'p-ko': 'Ko?',
-  'p-en-ko': 'Oj, en ko!',
+  'p-kudde': 'Kudde?',
+  'p-en-kudde': 'Oj, en kudde!',
   'n-busiga': 'Ha ha! Busiga kritan!',
-  'n-ko-vilar': 'Kon vill också vila!',
-  'n-ko-later': 'Ko låter nästan som Ku!',
-  'p-ko-inte': 'Men ko börjar på Kå.',
-  'p-hej-da-kon': 'Hej då, kon!',
+  'n-for-liten': 'Kudden är för liten!',
+  'n-kudde-later': 'Kudde låter nästan som Ku!',
+  'p-kudde-inte': 'Men kudde börjar på Kå.',
+  'p-hej-da-kudden': 'Hej då, kudden!',
   'p-engang': 'Vi provar igen!',
   'n-mjukt-q': 'Något mjukt, på Ku, tack!',
   'p-quilt': 'En quilt!',
@@ -281,23 +279,22 @@ const TAL = {
   'x-undrar': 'Ku?',
   'x-hejda': 'Ku! Ku!',
   'n-vad-gor-kritan': 'Oj! Vad gör kritan?',
-  'n-kritan-kon': 'Ha ha! Kritan släppte ner kon!',
+  'n-kritan-kudde': 'Ha ha! Kritan släppte ner kudden!',
 };
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från medianen (dB, mätt 2026-11-30): tysta repliker lyfts och starka sänks. Filerna är orörda; render.mjs har toppbegränsare.
-const LYFT_DB = { 'p-ko': 6.0, 'p-hmm': 4.0, 'x-nej': 4.0, 'x-undrar': 4.0, 'p-vad-blir': 3.8, 'n-ko-later': 3.5, 'n-vad-sa-du': 3.4, 'n-hart': 3.1, 'n-maste-q': 3.1, 'n-tre-pa-q': 3.0, 'p-ko-inte': 2.5, 'n-tack': 2.0, 'n-hej-quetzalen': 2.0, 'n-var-ar-quokkan': 2.0,
-  'n-ja-vad-kul': -4.0, 'p-engang': -3.2, 'p-hej-hej-kort': -2.8, 'p-nuleker': -2.5, 'p-nu-dansar': -2.5 };   // mätt 2026-12-22 mot medianen −20,5 (p-ko: taket 6)
+const LYFT_DB = { 'p-hmm': 4, 'x-nej': 4, 'x-undrar': 4, 'p-vad-blir': 3.8, 'n-vad-sa-du': 3.4, 'n-hart': 3.1, 'n-maste-q': 3.1, 'n-tre-pa-q': 3, 'n-tack': 2, 'n-hej-quetzalen': 2, 'n-var-ar-quokkan': 2, 'n-ja-vad-kul': -4, 'p-engang': -3.2, 'p-hej-hej-kort': -2.8, 'p-nuleker': -2.5, 'p-nu-dansar': -2.5, 'p-kudde-inte': 2.6, 'n-kritan-kudde': -1.2, 'n-for-liten': 0.8, 'n-kudde-later': 1.2, 'p-hej-da-kudden': -2.6, 'p-en-kudde': -2.9, 'p-kudde': 6 };   // mätt 2026-12-22 mot medianen −20,5 (p-kudde: taket 6)
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
 // sakernas egna ljud (Sanna 2026-11-19: "more sound effects from the things"): efter ordet, när klossen snurrar i dansen, björnens brum i närbilderna
 const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol, ...mer });
 const BRUM = k => `brum-glad/brum-glad-${(k - 1) % 6 + 1}`;   // quokkans glada brum (1–6)
-const LAT = { quokka: ['brum-glad/brum-glad-1', 0.6], ko: ['mu/mu-1', 0.6], quilt: ['prassel-tyg/prassel-tyg-1', 0.8], quetzal: ['fagel-pip/fagel-pip-1', 0.5] };
+const LAT = { quokka: ['brum-glad/brum-glad-1', 0.6], kudde: ['prassel-tyg/prassel-tyg-1', 0.8], quilt: ['prassel-tyg/prassel-tyg-1', 0.8], quetzal: ['fagel-pip/fagel-pip-1', 0.5] };
 const latFx = (s, t, langd = 0.85) => { const [p, v] = LAT[s.namn]; fxf(t, p, v, { langd, fade: 0.25 }); };
 const TEMPO = 0.8, MELLAN = 0.12, PAUS = 3.3, FYLL = 0.7;   // PAUS 4 → 3,3 (som E, Sanna 2026-11-25: snabbare tempo)
 const MITT = [960, 590, 1.2], NARA = [960, 640, 1.35];   // där teckningen ritas: mitt i bild (Sanna 2026-11-18), och "närbilden": saken kliver fram på "En mus!"
-kompis.tempo = 0.4; ko.tempo = 0.42; quilt.tempo = 0.5;
+kompis.tempo = 0.4; kudde.tempo = 0.42; quilt.tempo = 0.5;
 for (const s of Object.values(SAKER)) { s.bagar = []; s.luta = []; }   // bagar: [från, till, px] hopp i en båge; luta: [från, till, grader] riggen lutar kring fötterna
 // Klossarnas lägen: kk = [t, x, y, z, sidan, båge, fall] (mitten i px, z mot kameran; båge = lyft på vägen dit, fall = faller dit)
 const GB = 875, golvY = sd => GB - sd / 2;   // klossarnas nederkant på golvet
@@ -446,26 +443,28 @@ kompis.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-quokkan'] + 0.4]); fxf
   t += 0.9; kamTill(t - 0.1, 960, 540, 1, 0.9);
   t = sag(t + 0.9, 'n-kan-du-kritan') + 0.3; kSvar(t - 0.1, 'ja'); t += 0.5; }
 
-// 4. Kritan ritar fel: en ko, till höger om quokkan. Den lutar sig och myser, den vill också vila. Quokkan skakar på huvudet,
-//    och kon tassar ut åt höger (den är vänd åt höger och vänds aldrig).
-{ let u = ritaOchGissa(ko, RITA_KO);
-  ko.levande.push([ko.svar + 0.4, 'vicka']); fx(ko.svar + 1.0, 'mu', 0.7, { langd: 1.8, fade: 0.3 });
-  u = sag(Math.max(u + 0.3, ko.svar + 2.6), 'p-en-ko');
+// 4. Kritan ritar fel: en kudde (2026-12-23, var en kudde), på golvet till höger om quokkan. Den är mjuk men för liten. Quokkan skakar på huvudet,
+//    och kudden hoppar ut åt höger i tre mjuka skutt.
+{ kamTill(t + 0.2, 860, 720, 1.28, 1.2);   // nära: kudden är liten
+  let u = ritaOchGissa(kudde, RITA_KUDDE);
+  kudde.levande.push([kudde.svar + 0.4, 'vicka']); fxf(kudde.svar + 0.8, 'prassel-tyg/prassel-tyg-1', 0.7);
+  u = sag(Math.max(u + 0.3, kudde.svar + 1.7), 'p-en-kudde');
+  kamTill(u, 960, 540, 1, 0.8);
   u = eTon(u + 0.2, 'x-undrar', 'x-nej');
   u = narbild(u + 0.2, { ansikte: 'forvanad', ljud: 2 });
   kanner(u, u + D['n-busiga'] + 0.3, 'skrattar');
   KVISA.push([u - 0.6, u + D['n-busiga'] + 1.4, [1560, 330]]); kSvar(u + D['n-busiga'] - 0.3, 'busig');   // kritan tittar in och vickar blygt: oj!
   u = sag(u, 'n-busiga') + 0.4;
   kamTill(u, 800, 720, 1.28, 0.7);   // båda i bild
-  ko.levande.push([u + 0.1, 'luta', u + 2.6 + D['n-ko-vilar'], 5]); fxf(u + 0.4, 'mu/mu-2', 0.5, { langd: 1.6, fade: 0.4 });   // lutar sig bakåt och myser
-  u = sag(u + 1.7, 'n-ko-vilar') + 0.5; kamTill(u - 0.3, 960, 540, 1, 0.8);
-  kanner(u, u + D['n-ko-later'] + 0.2, 'tanker', 'lyssnar');
-  u = sag(u + 0.4, 'n-ko-later') + 0.2;
+  kompis.levande.push([u + 0.2, 'titta', u + 1.4 + D['n-for-liten'], 'nyfiken', { rikt: 0.7, upp: -1 }]); kudde.levande.push([u + 0.6, 'vicka']); fxf(u + 0.7, 'prassel-tyg/prassel-tyg-1', 0.5);
+  u = sag(u + 1.2, 'n-for-liten') + 0.5; kamTill(u - 0.3, 960, 540, 1, 0.8);
+  kanner(u, u + D['n-kudde-later'] + 0.2, 'tanker', 'lyssnar');
+  u = sag(u + 0.4, 'n-kudde-later') + 0.2;
   kompis.levande.push([u, 'skaka']); fxf(u + 0.1, BRUM(5), 0.5, { langd: 0.9, fade: 0.3 });   // skakar på huvudet: nej, inte på Q
-  u = sag(u + 0.5, 'p-ko-inte') + 0.6;
-  const ut1 = flytta(ko, u, 2300, RITA_KO[1], RITA_KO[2], 2.6); ko.levande.push([u, 'ga', ut1]); fxf(u + 0.2, 'tass/tass-1', 0.4);
-  kompis.levande.push([u, 'vinka', ut1 + 0.2]);
-  sag(u + 0.5, 'p-hej-da-kon'); t = ut1 + 0.3; }
+  u = sag(u + 0.5, 'p-kudde-inte') + 0.6;
+  let k = u; for (const x of [1430, 1850, 2300]) { const k1 = flytta(kudde, k, x, RITA_KUDDE[1], RITA_KUDDE[2], 0.8); kudde.bagar.push([k, k1, 70]); fx(k, 'hopp-mjuk', 0.4); fxf(k1 - 0.05, 'prassel-tyg/prassel-tyg-1', 0.4, { langd: 0.4, fade: 0.2 }); k = k1 + 0.12; }
+  kompis.levande.push([u, 'vinka', k + 0.4]);
+  sag(u + 0.5, 'p-hej-da-kudden'); t = k + 0.5; }
 
 // 5. Ord 2: quilten. Den ritas i luften, fladdrar ner i en lugn båge och lägger sig platt på golvet. Quokkan kliver upp på den och sätter sig: mjukt!
 t = sag(t + 0.2, 'p-engang');
@@ -610,7 +609,7 @@ function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [kompis, quilt, q
     fx(u, 'duns', 1.0); fx(u + 0.35, lat, 1.0);
     u = reaktion(u + 0.7, { ansikte: 'forvanad', ljud: 5, mot: MUR[UDDA], zoom: UDDA === 2 ? 1.65 : 1.9, tillbaka: UDDA === 1 ? [960, 540, 1] : [MURX, 600, 1.3] });   // björnen ser den nya: oj, vem är det?
     if (UDDA === 1) { flyttaK(ord3, u, MUR[3], MS, 1.2, 220); fx(u, 'swoosh', 0.4); fx(u + 1.15, 'duns', 0.4); ord3.landa.push(u + 1.2); ord3.toppT.push([u + 1.2, 1e9]); kamTill(u + 1.2, MURX, 600, 1.3, 1.0); u += 1.4; }   // ord 3 hoppar upp på den udda
-    if (forst) { KVISA.push(...(UDDA === 1 ? [[kv0, kd + 2.6, KVID], [u - 0.2, u + D['n-kritan-kon'] + 1.2, KVID]] : [[kv0, u + D['n-kritan-kon'] + 1.2, KVID]])); kSvar(u + D['n-kritan-kon'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-kritan-kon') + 0.7; }   // ett besök från "Oj! Vad gör kritan?": kritan står kvar medan klossen faller och vickar blygt på "Kritan släppte ner bilen!"; UDDA 1: kritan glider undan i närbilden på kompisen, före ord 3:s hopp genom platsen, och kommer tillbaka när ord 3 har landat
+    if (forst) { KVISA.push(...(UDDA === 1 ? [[kv0, kd + 2.6, KVID], [u - 0.2, u + D['n-kritan-kudde'] + 1.2, KVID]] : [[kv0, u + D['n-kritan-kudde'] + 1.2, KVID]])); kSvar(u + D['n-kritan-kudde'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-kritan-kudde') + 0.7; }   // ett besök från "Oj! Vad gör kritan?": kritan står kvar medan klossen faller och vickar blygt på "Kritan släppte ner bilen!"; UDDA 1: kritan glider undan i närbilden på kompisen, före ord 3:s hopp genom platsen, och kommer tillbaka när ord 3 har landat
     else u += 0.4;
   } else kamTill(u - 1.2, MURX, 600, 1.3, 1.2);   // nära muren under leken
   // alla ord sägs först i varje runda, så att barnet hör hur de låter innan det gissar (Sanna 2026-11-18); efter ordet låter saken och hoppar till
@@ -650,8 +649,8 @@ function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [kompis, quilt, q
   u = reaktion(u + 1.2, { ansikte: 'jatteglad', pose: 'hurra', ljud: 2, tillbaka: [960, 540, 1] }) + 0.1;   // björnen i närbild: så glad!
 }
 // Den udda är katten igen: kritans felritade bil dunsar ner på muren. Samma repliker som i del 4.
-runda(ko, { lat: 'mu', ord: 'p-ko', svar: 'p-en-ko', inte: 'p-ko-inte', forst: true,
-  ut: (a, b) => (kompis.levande.push([a + 0.9, 'vinka', b + 0.3]), kompis.fram.push([a + 0.8, b + 0.3]), sag(a + 1.5, 'p-hej-da-kon')) });
+runda(kudde, { lat: 'prassel-tyg', ord: 'p-kudde', svar: 'p-en-kudde', inte: 'p-kudde-inte', forst: true,
+  ut: (a, b) => (kompis.levande.push([a + 0.9, 'vinka', b + 0.3]), kompis.fram.push([a + 0.8, b + 0.3]), sag(a + 1.5, 'p-hej-da-kudden')) });
 t = u;
 
 // 6. Alla tillsammans: alla sex bildklossarna i en rad på golvet, A-märket i hörnet.
@@ -679,7 +678,7 @@ t = sag(t + 0.3, 'p-nu-dansar') + 0.1;
 // fraser om 8 slag på 0,10 / 4,98 / 9,86 / 14,74 s och sista slaget 20,13 s. Tiderna står i instrumentalens egna sekunder (DISCO_TAKT i receptet).
 // Discot är EN bild utan klipp (bara kameran rör sig); bokstäverna kommer först i slutet, i lila, från fjärde frasen.
 const B = 60 / 98.35, b = k => +(0.1 + k * B).toFixed(3);   // instrumentalens slag k → sekunder
-const SANG = { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol: 0.75,
+const SANG = { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol: 0.55,
   intro: b(7), gunga: [b(8), b(13)], paus: b(15), hopp: [b(17), b(18), b(22)],   // närbild med huk-dansen, klossarna snurrar, hoppar, kompisen in, pyramiden
   eko: [b(8), b(16)], lila: 48, bokstav: b(25), gemen: b(26), heja: [b(28), b(30), b(32)], sist: 20.13, slut: 20.76 };   // märket hoppar på fraserna; lila i halvslag (= b(24))
 const SANG_FINNS = true;
@@ -754,14 +753,13 @@ const HEJDA_HOPP = [];
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
-const LEKMUSIK = Math.max(NULEKER, LEKSLUT - 64);   // slingan är 64 s och går aldrig om: skarven hördes grumlig (Sanna 2026-11-30, 0:03)
 // Två musiker ligger aldrig över varandra (Sanna 2026-11-30 "some music overlapping"): den ena har tonat ut när nästa börjar.
-LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.38, loop: true, langd: LEKMUSIK, fade: 1.2 },   // 0.5 → 0.38 (Sanna 2026-11-25, 0:33: sänk musiken lite)
-  { t: LEKMUSIK, fil: 'assets/ljud/musik/stada-radion-slinga.m4a', vol: 0.42, langd: LEKSLUT - LEKMUSIK, fade: 1.8, fadeIn: 1.0 },
+// Ett enda spår från introt genom klossleken (Sannas val 2026-12-23: gissa-glad-plockig, 4:13, sömlös), sedan discot.
+LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a', vol: 0.52, loop: true, langd: LEKSLUT, fade: 1.8 },
   { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fade: 0.6, fadeIn: 0.12 });   // instrumentalen, tonas mjukt i sitt tvära slut
 // Efter discomusiken ligger introts bädd kvar lågt under hej då och tonas ut med bilden, så slutet inte blir tyst (Sanna 2026-12-08, ABC D 4:09: "music can play on low on ending too and then fade out").
 { const m = LJUD.find(c => c.t === MUSIK_DISCO && c.fil.includes('/musik/')), t0 = m.t + m.langd - 0.6;
-  LJUD.push({ t: t0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.2, loop: true, langd: DURATION - t0, fade: 2.2, fadeIn: 1.0 }); }
+  LJUD.push({ t: t0, fil: 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a', vol: 0.3, loop: true, langd: DURATION - t0, fade: 2.2, fadeIn: 1.0 }); }
 const STRECK = [];   // alla streck i tidsordning, för kritan
 for (const s of Object.values(SAKER)) for (const x of s.streck) STRECK.push([s, x[0], ...s.T[x[0]], x[2]]);
 STRECK.sort((a, b) => a[2] - b[2]);
@@ -1190,7 +1188,7 @@ function ansikte(t, ut) {
 }
 const framsida = i => { const [ox, oy] = skarmV(i, 0, 0), [ux, uy] = skarmV(i, 0.5, 0), [vx, vy] = skarmV(i, 0, -0.5);
   return [2 * (ux - ox), 2 * (uy - oy), 2 * (vx - ox), 2 * (vy - oy), ox, oy]; };
-const BILDHOJD = 0.6;   // saken på plattan: ca 60 % av klossens sida (kon och bilen lite mer, de är låga och breda)
+const BILDHOJD = 0.6;   // saken på plattan: ca 60 % av klossens sida (kudden och bilen lite mer, de är låga och breda)
 function rita(t) {
   // klossarna först, så att sakerna kan läggas på plattorna
   KN = kamLage(t); const [cx, cy, z] = KN;

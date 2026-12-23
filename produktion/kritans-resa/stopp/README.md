@@ -156,3 +156,20 @@ Alla fyra stoppen ligger i `src/djungeln.rs`: `STOPP=grodan`, `apan`, `sengangar
 - **Replikernas längder är uppskattade** tills rösten är inspelad. Byt dem i konstanterna överst.
 - Djungelns horisont ligger lägre än savannens, så mellanlagrets saker är avstängda och varje stopp ställer ut egna träd.
 - **Rendera ruta för ruta:** `bash ../../../verktyg/rendera-plats.sh bash rendera-rutor.sh <stopp> <ut.mp4> [skala]`. Med vanliga `render` fick dockornas delar ibland fel bild (armen ritades med huvudets bild), medan samma rutor med `frame` blev rätt (2026-12-23). Skriptet stannar om en ruta saknas.
+
+**Fallgrop i fframes 1.5 (23/12):** en bild som ritas i under halva sin storlek går via renderarens krympta kopior, och i en hel rendering kan den bytas ut mot en annan bild med samma mått (i 106:s fikapaus blev små snöflingor bitar av sälen). En ensam ruta (`frame`) visar inte felet. Gör en egen liten bild (`form-snoflinga-liten.png`) eller rita i minst 0,5, och titta på täta bilder ur den färdiga filmen.
+
+## Isens slut (`src/slut_isen.rs`, `STOPP=slut-isen`, 106, 44,2 s, 2026-12-23)
+
+Samma kamera, buss och takt som savannens slut, utan ljud (det läggs i `../nalle-flow/ljud/bygg-is.py`). `TIDER=<mapp>` skriver `slut-is.json`, som nallen (`DELAR['slut_is']` i `lagg-pa.py`) läser.
+
+- **Valen** är störst av alla: 3,3 s eget utrymme före och efter, klippt vid vattenlinjen som i stopp 3. I hejdå-bilden är den mindre (`VAL_HEL`), så att hela syns bredvid sälen på isflaket.
+- **Isberget** står långt bort (z −3,2) och glider sakta in, så att bussen är framme vid det när den stannar.
+- **Små kopior** (`salliten-*`, `ravliten-*`, `isbjornliten-*`, `form-isflak-liten.png`) används där djuren ritas under halva storleken (se fällan med hopblandade bilder).
+- Stillbilder för godkännande: `../nalle-flow/film/slut-isen-stillbilder/`. Renderad med `../nalle-flow/rendera-slut-is.sh`, godkänd av Sanna 2026-12-23.
+
+## Isens skarvar och hela 106 (`src/isen.rs`, 2026-12-23)
+
+- De fyra stoppen ligger på samma sträcka och klocka: varje stopp börjar där det förra slutar och ritar också grannstoppens landskap (`rita(t, fore, efter)`), så att berg, moln, drivor och hav är desamma på båda sidor om klippet. Fikapausen (`../nalle-flow/fika`, `PLATS=isen`) ligger mellan valen och isbjörnen. Dess längd och sträcka står i `FIKA`, och fikan stannar med rätt värden om de inte stämmer.
+- Vägen in: `STOPP=vagen-in-isen GLID=1`. `Prov::fri` håller undan lösa saker där sälens stopp har sina.
+- Rendera: `../nalle-flow/rendera-is.sh` (allt eller namngivna delar), ljudet `AVSNITT=isen python3 ljud/bygg-gard.py ljud/is-mix.wav ../../../assets/ljud/musik/kritans-resa/isen/isen-badd-a-lang.m4a -15.9`, ihop med `satt-ihop-is.sh`.

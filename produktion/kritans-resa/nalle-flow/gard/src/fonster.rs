@@ -170,7 +170,20 @@ impl FonsterFilm {
         let kyckling = if ku > -0.1 { docka::kyckling(1085. + 205. * kv, MARK + 12. - 10. * bump(ku, 0.95, 0.35), 172., vagg - knick, bl, ctx) } else { Svgr::empty() };
         let korg = self.bild("gard-korg.png", 314. / 158., 1440., MARK + 14., 285., ctx);
         let grus = ctx.get_image("gard-grus.png").map(|im| fframes::svgr!(<image href={im.href()} x="610" y={MARK - 34.} width="440" height="82" preserveAspectRatio="none" />));
-        fframes::svgr!(<g>{self.bild("gard-hostack.png", 1100. / 887., -420., MARK - 34., 330., ctx)}{Svgr::from(grus)}{if ku > -0.1 { fframes::svgr!(<g>{korg}{kyckling}{djur}</g>) } else { fframes::svgr!(<g>{djur}{korg}</g>) }}</g>)
+        fframes::svgr!(<g>{self.bild("gard-hostack.png", 1100. / 887., -195., MARK - 34., 290., ctx)}{Svgr::from(grus)}{if ku > -0.1 { fframes::svgr!(<g>{korg}{kyckling}{djur}</g>) } else { fframes::svgr!(<g>{djur}{korg}</g>) }}</g>)
+    }
+    /// den röda traktorn långt bort på fältet, mellan grisen och hönan: möter bussen (kör åt vänster) och är borta innan Malin frågar.
+    /// g = 0 i skarven mellan de två delarna
+    fn traktorn<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let g = match self.del { Grisen => t - self.t[1].slut, Honan => t, _ => return Svgr::empty() };
+        const S: f64 = 0.19; const FART: f64 = 200.; let x = 960. - FART * g; if !(-160. ..1800.).contains(&x) { return Svgr::empty(); }
+        let hjul = |fil: &str, c: [f64; 2], r: f64| { let v = (FART * g / (r * S)).to_degrees(); ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("rotate({v:.1} {} {})", c[0], c[1])} width="1152" height="864" />)) };
+        let skak = 5. * (TAU * 2.3 * g).sin();
+        fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({} {S}) translate(-576 -776)", 505. + 3. * (TAU * g / 4.1).sin(), -S)}>
+            <ellipse cx="600" cy="778" rx="430" ry="22" fill="#3F6B2A" opacity="0.35" />
+            <g transform={format!("translate(0 {skak:.1})")}>{Svgr::from(ctx.get_image("gard-traktor-kropp.png").map(|im| fframes::svgr!(<image href={im.href()} width="1152" height="864" />)))}</g>
+            {Svgr::from(hjul("gard-traktor-hjul-1.png", [336., 577.], 199.))}{Svgr::from(hjul("gard-traktor-hjul-2.png", [884.5, 644.5], 130.5))}
+        </g>)
     }
     fn varld<'a>(&self, t: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let i = self.i(); let ut: Vec<Svgr<'a>> = (0..3).filter_map(|j| {
@@ -179,7 +192,7 @@ impl FonsterFilm {
             let d = match j { 0 => self.kon(u, ctx), 1 => self.grisen(u, ctx), _ => self.honan(u, ctx) };
             let q = &self.t[j]; let gl = kr::glimt(u, q.pop, [[985., 480.], [1205., 540.], [985., 530.]][j], 330., 6, 44.);
             Some(fframes::svgr!(<g transform={format!("translate({x:.1} 0)")}>{d}{gl}</g>)) }).collect();
-        fframes::svgr!(<g>{ut}</g>)
+        fframes::svgr!(<g>{self.traktorn(t, ctx)}{ut}</g>)
     }
 
     /// kameran: (punkt, zoom), hålls inom plattan
@@ -267,7 +280,7 @@ impl FonsterFilm {
                 e.extend([(q.pop, "pop/pop-2", -3.1), (q.pop + 0.05, "glimt/glimt-1", -7.), (q.hejda + l(r[4]) + 0.05, "brum-gullig/brum-gullig-8", -12.4), (q.tut, "leksakstut/leksakstut-2", -6.)]);
                 match self.del {
                     Kon => e.extend([(q.late, "mu/mu-1", -9.), (q.kliv[0] + 0.1, "prassel-lov/prassel-lov-1", -9.), (q.handl + 0.75, "prassel-gras/prassel-gras-1", -9.), (q.handl + 2.0, "triceratops-tugg/triceratops-tugg-1", -14.), (q.k2 + 0.2, "nalle-mums/nalle-mums-1", -11.), (q.m_harm + l("08") + 0.1, "nalle-mums/nalle-mums-1", -13.)]),
-                    Grisen => e.extend([(q.late, "noff-gullig/noff-gullig-3", -9.), (q.kliv[0] + 0.2, "prassel-gras/prassel-gras-1", -11.), (q.handl + 0.98, "lera/lera-1", -7.), (q.handl + 1.0, "plask/plask-3", -17.), (q.handl + 2.25, "lera/lera-2", -11.), (q.k2 + 0.8, "nalle-fniss/nalle-fniss-4", -13.)]),
+                    Grisen => e.extend([(q.late, "noff-gullig/noff-gullig-3", -9.), (q.kliv[0] + 0.2, "prassel-gras/prassel-gras-1", -11.), (q.handl + 0.98, "lera/lera-1", -7.), (q.handl + 1.0, "plask/plask-3", -17.), (q.handl + 2.25, "lera/lera-2", -11.), (q.slut - 4.2, "tuff-tuff/tuff-tuff-3", -5.), (q.k2 + 0.8, "nalle-fniss/nalle-fniss-4", -13.)]),
                     _ => { m.push((q.kyck + 0.6, "36")); e.extend([(q.late, "kluck/kluck-2", -9.), (q.late + 0.8, "kluck/kluck-3", -9.), (q.handl + PICK[0] - 0.06, "pick/pick-1", -10.), (q.kyck, "pip/pip-1", -11.), (q.kyck + 0.35, "pop/pop-2", -7.), (q.m_harm + l("37"), "nalle-glad/nalle-glad-1", -12.), (q.nick + 0.2, "pip/pip-1", -15.)]); }
                 }
             }
@@ -287,7 +300,8 @@ impl Video for FonsterFilm {
     fn audio(&self) -> fframes::AudioMap<'_> { fframes::AudioMap(None) }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.seconds() as f64; let s = self.s(t); let zoom = self.kamera(t);
-        let fri: Vec<(f64, f64)> = [0, 1, 2, 5].iter().map(|&j| (self.s_stopp(j) + 850., 930.)).collect();
+        // och ingen buske där traktorn kör (mellan staketet och höstacken)
+        let fri: Vec<(f64, f64)> = [0, 1, 2, 5].iter().map(|&j| (self.s_stopp(j) + 850., 930.)).chain([(self.s_stopp(2) - 470., 150.)]).collect();
         let over = match self.del { Fika => self.fika_over(t, ctx), LammB => self.lamm_over(t, ctx), _ => Svgr::empty() };
         let bild = self.prov.fonsterbild(t, s, self.fart(t), &fri, self.varld(t, s, ctx), Ute::default(), over, zoom, ctx);
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">

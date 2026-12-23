@@ -157,7 +157,7 @@ impl Video for Slut {
         // lammet sitter i det främre fönstret tills djuren har samlats
         let buss = (if hel { &self.tom } else { &self.ute }).rita_buss(k, t, Bussen { x: xb as f32, hopp: hopp as f32, nos: nos as f32, rull: xb as f32 }, Ute { glad: 0.6, ..Default::default() }, ctx);
         let pop = |i: usize| 1. + 0.09 * bump(t, ord(i) - 0.25, 0.45);
-        let langt: Vec<Svgr<'a>> = [(TRAD, -0.35, 0.33), (BUSKE, 0.45, 0.09), (TRAD, 1.15, 0.28), (STAKET, 1.75, 0.09), (TRAD, 2.4, 0.33), (BUSKE, 2.95, 0.09), (TRAD, 3.5, 0.3), (STAKET, 4.0, 0.09), (TRAD, 5.55, 0.33), (TRAD, 6.0, 0.28)].iter().map(|&(f, x, hh)| r.sak(f, x, Z_LANGT, hh, 1., ctx)).collect();
+        let langt: Vec<Svgr<'a>> = [(TRAD, -0.35, 0.33), (BUSKE, 0.45, 0.09), (TRAD, 1.15, 0.28), (STAKET, 1.75, 0.09), (TRAD, 2.4, 0.33), (BUSKE, 2.95, 0.09), (TRAD, 3.5, 0.3), (TRAD, 5.55, 0.33), (TRAD, 6.0, 0.28)].iter().map(|&(f, x, hh)| r.sak(f, x, Z_LANGT, hh, 1., ctx)).collect();
         // vid djuren står deras saker: konens buske, grisens lera och staket, hönans grus
         let vid: Vec<Svgr<'a>> = if hel { vec![] } else { vec![r.sak(BUSKE, self.x[0] + 0.2, -0.36, 0.14, 1., ctx), r.sak(STAKET, self.x[1] + 0.3, -0.42, 0.1, 1., ctx), r.sak(("gard-lera.png", 9.), self.x[1], -0.28, 0.035, 1., ctx), r.sak(("gard-grus.png", 6.), self.x[2] - 0.08, -0.29, 0.035, 1., ctx)] };
         let lada = r.sak(LADA, self.x[6], Z_LADA, 0.5, pop(6), ctx);

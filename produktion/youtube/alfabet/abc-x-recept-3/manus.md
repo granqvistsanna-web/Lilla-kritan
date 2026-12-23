@@ -12,6 +12,14 @@ Alla tre orden har samma ljud, *ks*: ta**x**, va**x**krita, ke**x**. *Xylofon* f
 
 Handlingen är *Vill rita*, som ingen bokstav har haft. Det passar i Lilla Kritan: kompisen vill göra det kritan gör, och det taxen ritar blir på riktigt, precis som kritans teckningar.
 
+## Nytt fel (2026-12-23, gäller före texten nedan)
+
+**Kritan ritar fel: pensel i stället för potta** (Sanna: *"Swap all six"*, så att samma fel inte kommer i flera bokstäver). Den ligger på golvet, taxen nosar på den: man målar med den, men den har inget Eks. Den glider ut åt höger. Rättat samtidigt: kexet på klossen är helt igen (bitmärket satt kvar i hela leken). I muren är den udda klossen penseln. Där pottan nämns längre ner gäller penseln.
+
+Nya repliker (Malin, v4): Pensel? · Oj, en pensel! · Man målar med en pensel! · Pensel har inget Eks. · Hej då, penseln! · Ha ha! Kritan släppte ner penseln!
+
+Bädden är `gissa-glad-plockig` (Sannas val 2026-12-23). Tempot är som förut. Den förra filmen och scenen ligger i `aldre/` (`…-fore-pensel`).
+
 ## Figurer och bilder
 
 | Roll | Vad | Finns |

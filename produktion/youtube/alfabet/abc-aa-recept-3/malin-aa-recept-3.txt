@@ -19,12 +19,12 @@ n-vad-sa-du  [curious] Vad säger du, åsnan?
 n-maste-aa  [curious] Ska det börja på Å?
 n-kan-du-kritan  [playful] Hörde du det, kritan?
 p-vad-blir  [curious] Vad blir det?
-p-bil  [curious] Bil?
-p-en-bil  [surprised] Oj, en bil!
+p-pulka  [curious] Pulka?
+p-en-pulka  [surprised] Oj, en pulka!
+n-pulka-vatten  [warm] Pulkan kan inte åka på vattnet!
+p-pulka-inte  [warm] Pulka börjar inte på Å.
+p-hej-da-pulkan  [warm] Hej då, pulkan!
 n-busiga  [laughs] Ha ha! Busiga kritan!
-n-inte-vatten  [warm] Bilen kan inte åka på vattnet!
-p-bil-inte  [warm] Bil börjar inte på Å.
-p-hej-da-bilen  [warm] Hej då, bilen!
 p-engang  [happy] Vi provar igen!
 n-till-baten  [playful] Något till båten, på Å, tack!
 p-ara  [happy] En åra!
@@ -42,7 +42,7 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på åsnan.
 n-var-ar-asnan  [curious] Var är åsnan nu?
 n-dar-ar-den  [happy] Där är åsnan!
-n-kritan-bil  [laughs] Ha ha! Kritan släppte ner bilen!
+n-kritan-pulka  [laughs] Ha ha! Kritan släppte ner pulkan!
 p-inte-aa  [curious] Vilken börjar inte på Å?
 n-tre-pa-aa  [warm] Åsna, åra, ål.
 p-alla-aa  [happy] Alla tre börjar på Å!

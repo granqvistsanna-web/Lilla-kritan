@@ -1,0 +1,59 @@
+01-hej-algen  [happy] Titta! En älg. Hej, älgen!
+02-vad-gor-algen-i-dag  [curious] Vad gör älgen i dag?
+03-vad-gor-algen-1  [curious] Vad gör älgen?
+04-gar  [happy] Jag vet! Går!
+05-algen-gar  [warm] Älgen går.
+06-gar-langsamt  [warm] Älgen går långsamt.
+07-vad-gor-algen-2  [curious] Vad gör älgen?
+08-ater  [happy] Jag vet! Äter!
+09-algen-ater  [warm] Älgen äter.
+10-ater-ett-apple  [happy] Älgen äter ett äpple!
+11-vad-gor-algen-3  [curious] Vad gör älgen?
+12-ater-algen  [curious] Äter älgen?
+13-nej-1  [playful] Nej!
+14-klattrar  [happy] Klättrar!
+15-algen-klattrar  [warm] Älgen klättrar.
+16-klattrar-upp  [happy] Älgen klättrar upp!
+17-vad-gor-algen-4  [curious] Vad gör älgen?
+18-aker  [happy] Jag vet! Åker!
+19-algen-aker  [warm] Älgen åker.
+20-aker-rutschkana  [playful] Älgen åker rutschkana!
+21-aker-igen  [happy] Älgen åker igen!
+22-vad-gor-algen-5  [curious] Vad gör älgen?
+23-gungar  [happy] Jag vet! Gungar!
+24-algen-gungar  [warm] Älgen gungar.
+25-gungar-hogt  [playful] Älgen gungar högt!
+26-titta-kaninen  [happy] Titta, kaninen! Hej, kaninen!
+27-vad-gor-kaninen  [curious] Vad gör kaninen?
+28-gungar-kaninen  [curious] Gungar kaninen?
+29-nej-2  [playful] Nej!
+30-graver  [happy] Gräver!
+31-kaninen-graver  [warm] Kaninen gräver.
+32-algen-graver-ocksa  [happy] Älgen gräver också!
+33-graver-i-sanden  [warm] De gräver i sanden.
+34-vad-gor-algen-6  [curious] Och nu? Vad gör älgen?
+35-hoppar  [happy] Jag vet! Hoppar!
+36-algen-hoppar  [warm] Älgen hoppar.
+37-hoppar-tillsammans  [happy] Älgen och kaninen hoppar tillsammans!
+38-hej-da-kaninen  [warm] Hej då, kaninen!
+39-vad-gor-algen-7  [curious] Vad gör älgen?
+40-gaspar  [happy] Jag vet! Gäspar!
+41-algen-gaspar  [warm] Älgen gäspar.
+42-algen-ar-trott  [warm] Älgen är trött.
+43-vad-gor-algen-8  [curious] Vad gör älgen?
+44-hoppar-algen  [curious] Hoppar älgen?
+45-nej-3  [playful] Nej!
+46-sover  [warm] Sover.
+47-algen-sover  [warm] Älgen sover.
+48-sov-gott  [warm] Sov gott, älgen.
+49-en-gang-till  [happy] En gång till!
+50-m-gar  [happy] Går!
+51-m-ater  [happy] Äter!
+52-m-klattrar  [happy] Klättrar!
+53-m-aker  [happy] Åker!
+54-m-gungar  [happy] Gungar!
+55-m-graver  [happy] Gräver!
+56-m-hoppar  [happy] Hoppar!
+57-m-gaspar  [warm] Gäspar.
+58-m-sover  [warm] Sover.
+59-hej-da  [warm] Hej då, älgen. Vi ses!

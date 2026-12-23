@@ -18,9 +18,14 @@ for ark, namn in ARK.items():
     for k, i in zip(namn, sorted(ids, key=lambda i: ndimage.center_of_mass(lab == i)[1])):
         m = lab == i; karna = ndimage.binary_erosion(m, iterations=3); _, (y, x) = ndimage.distance_transform_edt(~karna, return_indices=True)
         rgb = np.where((m & ~karna | ~m)[..., None], J[y, x], J)          # kantens färg inifrån, ingen rosa rand
+        # lager utan kontur: det rosa som blött in i kanten dras bort, mätt mot färgen 7 px in (smala lianer hoppas över)
+        av, (y, x) = ndimage.distance_transform_edt(~ndimage.binary_erosion(m, iterations=7), return_indices=True); djup = ndimage.gaussian_filter(J, (1.5, 1.5, 0))[y, x]; mot = botten - djup
+        t = np.clip(((rgb - djup) * mot).sum(2) / np.maximum((mot ** 2).sum(2), 1), 0, 1) * ((av > 0) & (av < 12)); rgb = rgb - t[..., None] * mot
         if ark in ('blad', 'flod'): rgb[..., 0] = np.minimum(rgb[..., 0], rgb[..., 1])          # rosa skimmer på gröna blad
         rosa = (rgb[..., 0] > rgb[..., 1] + 4) & (rgb[..., 2] > rgb[..., 1] + 4)          # rosa rester mellan bladen får närmaste rena färg
         if rosa.any() and k != 'regnmoln': _, (y, x) = ndimage.distance_transform_edt(ndimage.binary_dilation(rosa) | ~m, return_indices=True); rgb = rgb[y, x]
+        if k == 'blad-platt': rgb = rgb * [.6, .98, 1]; rgb[..., 2] = rgb[..., 1] * .9          # turkost i stället för limegrönt, så att den gröna grodan syns mot bladet
+        if k in ('planta', 'blad-stort', 'blad-platt'): rgb[..., 0] = np.minimum(rgb[..., 0], rgb[..., 1] * .62)          # gråröda fläckar i turkosa blad
         r = ndimage.find_objects(ndimage.binary_dilation(m, iterations=3).astype(int))[0]; Z = SKALA.get(k, 1); b, h = m[r].shape[1] * Z, m[r].shape[0] * Z
         a = Image.fromarray((ndimage.gaussian_filter(ndimage.binary_erosion(m).astype(float), 1.3)[r] * 255).astype(np.uint8)).resize((b, h), Image.BICUBIC)
         a = np.clip((np.asarray(a) / 255 - .5) * 2.2 * Z / 2 + .5, 0, 1) * 255          # slät, skarp kant även när lagret förstoras

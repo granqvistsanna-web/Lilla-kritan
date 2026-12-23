@@ -14,12 +14,13 @@ pub const SAKER: [Sak; 3] = [
 
 /// små flingor som dalar över rullgardinen, även bakom nallen: samma flinga som den stora
 pub fn flingor<'a>(t: f64, fran: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    // egen liten bild: en bild som ritas i under halva sin storlek går via renderarens krympta kopior, och där blandades den ihop med sälens delar (23/12)
     let r: Vec<Svgr<'a>> = (0..14).filter_map(|i| {
         let i = i as f64; let u = t - fran - 0.16 * i; if u < 0. { return None; }
         let b = 74. + 14. * ((i * 5.).rem_euclid(4.));
         let x = 110. + (i * 773.).rem_euclid(1700.) + 26. * (TAU * u / 3.4 + i).sin();
         let y = -70. + (150. + 0.9 * b) * u;
-        ctx.get_image("form-snoflinga.png").map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({x:.1} {y:.1}) rotate({:.1})", 14. * (TAU * u / 4.6 + i).sin())} x={-b / 2.} y={-b / 2.} width={b} height={b} />))
+        ctx.get_image("form-snoflinga-liten.png").map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({x:.1} {y:.1}) rotate({:.1})", 14. * (TAU * u / 4.6 + i).sin())} x={-b / 2.} y={-b / 2.} width={b} height={b} />))
     }).collect();
     fframes::svgr!(<g>{r}</g>)
 }
@@ -33,8 +34,8 @@ pub const VILAR: f64 = HOPP + 1.6;
 /// sälen (assets/rekvisita/sal-gra, läget "lägger sig och blundar" ur bygg.py): hoppar upp från höger i en båge, lägger sig och blundar
 pub fn salen<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let u = (t - liv) / HOPP; if u <= 0. { return Svgr::empty(); }
-    let k = u.min(1.); let s = 0.48;
-    let x = 1360. + 700. * (1. - k); let y = 588. + 330. * (1. - k) - 330. * 4. * k * (1. - k) * 0.8 + gupp(t, liv);
+    let k = u.min(1.); let s = 0.52;   // aldrig under 0,5: se flingor()
+    let x = 1360. + 700. * (1. - k); let y = 592. + 330. * (1. - k) - 330. * 4. * k * (1. - k) * 0.8 + gupp(t, liv);
     let lut = 26. * (1. - k) * (1. - 1.7 * k) ;
     let sov = mjuk((t - liv - HOPP - 0.35) / 1.2);
     let bl = 1. - mjuk((t - liv - HOPP - 1.15) / 0.4);

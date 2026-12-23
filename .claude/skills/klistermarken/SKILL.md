@@ -53,7 +53,7 @@ klistermarke(t, { x, y, d, t0, t1, bild: url, hb: h / w, skiva: '#FCE4E2', tilt:
 
 - **Siffror:** räkna till tre (fyra–fem bara om manuset gör det). Nya siffror skrivs som banor i samma 100 × 140-ruta som `MARKE_SIFFROR` och läggs till där, inte i avsnittet.
 - **Bokstav:** samma banor som bokstaven kritan ritar i avsnittet, i 100 × 140-rutan. **ABC-avsnitten** har sitt eget bokstavsmärke (klossen med `klister: true` i `produktion/youtube/alfabet/abc-e/klossar.js`, märket i hörnet) och sina ordmärken (`format/abc-recept-2-stora-bokstaven.md`, *Klistermärkena och tallrikarna*); de byts inte ut. Märket **säger bara sin bokstav** i toner (*"E!"*, *"E-e!"*), inga ord och inget utdraget.
-- **Sak:** urklipp med tunn kant (mät den: ca 1 % av höjden, `tunn_kant.py`). Bara saken, inga figurer på märket.
+- **Sak:** urklipp med tunn kant (mät den: ca 1 % av höjden, `tunn_kant.py`). Bara saken, inga figurer på märket. **Undantag:** handlingsord i `format/kritans-ord-pa-papperet.md` får djuret som gör handlingen på märket (Sanna 2026-12-23).
 
 ## Så anropas den
 

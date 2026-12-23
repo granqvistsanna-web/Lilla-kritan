@@ -10,9 +10,9 @@ Sanna valde djungeln 2026-12-22 (*"Start with djungeln"*). Berättelsen och rade
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-22 (*"Approve script"*) | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Rekvisita | ✅ godkänt av Sanna 2026-12-22 | De fyra djuren (apan med huvudet framifrån, *"Approve monkey"*), bakgrunden och lagren (*"Approve jungle"*, *"Approve trees"*). Konturerna till fikapausens tre saker återstår ([bildlista.md](bildlista.md)) |
-| 3 · Röst | inte börjad | – |
-| 4 · Ljud | förslag i tabellerna | – |
-| 5 · Stillbilder ur scenen | pågår | De fyra stoppen rör sig utan nalle, röst och ljud: `produktion/kritans-resa/stopp/src/djungeln.rs` |
+| 3 · Röst | inspelad 2026-12-23 (Eleven v4, Malin, stability 0,5, fem tagningar), delad i 60 filer i `assets/ljud/roster/bussen-till-djungeln/`, toppen −3 dBFS. Whisper: alla rader stämmer. ✅ godkänd av Sanna 2026-12-23 (*"Godkänn rösten"*) | `produktion/ljud-original/roster/bussen-till-djungeln/tagning-1.mp3` … `-5.mp3`, [`ljud/provlyssna-107-rost.m4a`](ljud/provlyssna-107-rost.m4a) (alla rader i ordning, 0,7 s emellan) |
+| 4 · Ljud | påbörjat. Papegojans tut: ✅ `papegoja-tut-1` (förslag A) vald av Sanna 2026-12-23. Apan (`apa-1`, `-2`) och sengångaren (`sengangare-suck-1`, `-2`): ✅ godkända av Sanna 2026-12-23. Melodin: ✅ savannens, samma i alla resor (Sanna 2026-12-23). Ljudet ska mixas när scenerna är klara | [`ljud/provlyssna-107-papegoja-tut.m4a`](ljud/provlyssna-107-papegoja-tut.m4a), [`ljud/provlyssna-107-apa-sengangare.m4a`](ljud/provlyssna-107-apa-sengangare.m4a) |
+| 5 · Stillbilder ur scenen | ✅ djungeln och de fyra stoppen godkända 2026-12-23 (*"Approve jungle"*) | Nallen på plats i alla fyra stoppen, godkänt 2026-12-23 (*"Approve stops"*): `nalle-flow/lagg-pa-djungel.py`. Ljudet återstår, och landskapet ska skarvas mellan stoppen: `produktion/kritans-resa/stopp/src/djungeln.rs` Nallens gung vid apan är Flow-klippet `gungar`, ✅ godkänt av Sanna 2026-12-23 (*"Approve sway"*). |
 | 6 · Förhandsvisning | inte börjad | – |
 
 ## Kort
@@ -30,7 +30,7 @@ Sanna valde djungeln 2026-12-22 (*"Start with djungeln"*). Berättelsen och rade
 | **Kärna** | Alla härmar: nallen härmar djuren, och till sist härmar papegojan bussen |
 | **Barnet övar på** | orden (fyra djur, tre saker, *svans*, *arm*, *fjäder*), att gissa, att härma snabbt och jättesakta |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet. En egen mjuk melodi under filmen; fråga Sanna före krediter |
+| **Musik** | `resa-jingel-f` i introt och slutet. Under filmen seriens fasta melodi, savannens (Sanna 2026-12-23): `assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a`, −13,9 dB |
 | **Längd** | ca 4:30, uppskattad från 104 (4:28, ungefär lika många repliker). Räknas ur rösten när den är inspelad |
 
 **Platsen är regnskogen i Sydamerika.** Alla fyra djuren hör hemma där. Inga tigrar, elefanter eller gorillor.

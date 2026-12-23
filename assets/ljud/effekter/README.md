@@ -53,7 +53,7 @@ Lägger du till ett ljud: ny mapp med filerna numrerade från 1, en rad i tabell
 |---|---|---|---|
 | `brum` | 7 | 5 s | bussens och bilens motor, loopas medan de kör |
 | `tuta-tut` | 5 | 3 s | bussen tutar och hälsar |
-| `leksakstut` | 4 | 0,5–0,8 s | ett leksaksfordon tutar; används i stället för `tuta-tut`, som låter som en fågel (tittut med fordonen 2026-12-18). 4 = 1 en ters lägre (gaffeltrucken i 091) |
+| `leksakstut` | 5 | 0,2–0,8 s | ett leksaksfordon tutar; används i stället för `tuta-tut`, som låter som en fågel (tittut med fordonen 2026-12-18). 4 = 1 en ters lägre (gaffeltrucken i 091). 5 = ett enda tut ur 2 (107) |
 | `gravskopa-motor` | 2 | 4,6 s | grävskopan går på tomgång, jämn låg mjuk dieseltuff; kan klippas var som helst och loopas (ElevenLabs Sound Effects 2026-12-18 för 091, Sanna 1:19 *"create better sounds for all fordon, custom sounds"*, prompterna i `produktion/ljud-original/effekter/fordon/prompter-sfx-091.py`, mapp `fordon/`, toppen −9 dBFS) |
 | `gravskopa-grav` | 2 | 1,5 s | ett grävtag: mjukt hydraulsurr, skopan skrapar i lös jord (ElevenLabs Sound Effects 2026-12-18 för 091, Sanna 1:19 *"create better sounds for all fordon, custom sounds"*, prompterna i `produktion/ljud-original/effekter/fordon/prompter-sfx-091.py`, mapp `fordon/`, toppen −9 dBFS) |
 | `gravskopa-tom` | 2 | 0,9–1,0 s | skopan tömmer jord på högen: mjukt rassel och en dov duns (ElevenLabs Sound Effects 2026-12-18 för 091, Sanna 1:19 *"create better sounds for all fordon, custom sounds"*, prompterna i `produktion/ljud-original/effekter/fordon/prompter-sfx-091.py`, mapp `fordon/`, toppen −9 dBFS) |
@@ -277,6 +277,9 @@ Natt-ljuden på kullen. `syrsor` och `sus` ur Openverse (CC0), resten ElevenLabs
 | `nalle-mums` | 1 | 0,9 s | nallen säger "Mums!". ElevenLabs 2026-12-22, låg gosig nalle till Kritans resa. dB i mixen, när och prompter: [nallens ljudkarta](nalle-brum/README.md). Godkända av Sanna 2026-12-22 |
 | `nalle-brr` | 1 | 1,0 s | nallen fryser lite, "brrr". ElevenLabs 2026-12-22, låg gosig nalle till Kritans resa. dB i mixen, när och prompter: [nallens ljudkarta](nalle-brum/README.md). Godkända av Sanna 2026-12-22 |
 | `isbjorn-brum` | 1 | 2,0 s | isbjörnens mjuka brum, mörkare än nallens: `nalle-brum-2` sänkt 3 halvtoner med samma längd (ffmpeg asetrate + atempo), 2026-12-22 för 106 Bussen till isen, nos mot nos. Inte lyssnad av Sanna än |
+| `papegoja-tut` | 3 | 0,24–0,34 s | papegojan härmar bussens tut: `leksakstut-2` en kvint upp med glid och raspig röst (3 = kort hej då), byggd av `produktion/ljud-original/effekter/djungel/gor-ljud.py`, 2026-12-23 för 107 Bussen till djungeln. 1 vald av Sanna 2026-12-23 |
+| `apa` | 2 | 0,5–0,8 s | apans mjuka *oo-oo-ooh* (2 = kort hej då), ur `ooh-1`, byggd av `produktion/ljud-original/effekter/djungel/gor-ljud.py`, 2026-12-23 för 107 Bussen till djungeln. Godkänd av Sanna 2026-12-23 |
+| `sengangare-suck` | 2 | 1,1–1,6 s | sengångarens långa mjuka suck (2 = kort hej då), `vov-suck-1` sänkt och långsammare, byggd av `produktion/ljud-original/effekter/djungel/gor-ljud.py`, 2026-12-23 för 107 Bussen till djungeln. Godkänd av Sanna 2026-12-23 |
 | `nalle-hopp` | 2 | 3,6–3,8 s | nallen hoppar ur korgen och landar (*A soft plush teddy bear bouncing out of a basket and landing on grass, a light fluffy boing and a cushioned thud, cute cartoon.*) |
 | `lagga-sig` | 1 | 2,5 s | någon lägger sig på filten (*A small soft body settling down onto a fluffy picnic blanket, a gentle cloth rustle and a tiny cushioned puff, cozy and quiet.*) |
 | `smasteg` | 2 | 4 s | små snabba steg i gräset, nyckelpigan (*Tiny soft quick footsteps on grass, a little cartoon bug's pitter-patter, light and cute.*) |

@@ -7,6 +7,8 @@ use kritan::kritan_ritar::{self as kr, Bana, Drag, Tider};
 use std::f64::consts::PI;
 
 mod kort;
+/// botten till Kritans resas prenumerera-kort, annars None
+pub(crate) fn resa() -> Option<&'static str> { match std::env::var("RESA").as_deref() { Ok("svart") => Some("#000000"), Ok("vitt") => Some("#ffffff"), _ => None } }
 pub use kort::Kort;
 
 fframes::include_media_dir!(pub struct Bilder, "media", stereo);
@@ -577,6 +579,37 @@ impl Varld {
         }).collect();
         let stran: Vec<Svgr<'a>> = self.stran.iter().map(|(d, farg)| svgr!(<path d={d.as_str()} fill={*farg} />)).collect();
 
+        // Kritans resas kort (RESA=svart|vitt): bara knappen, klockan och kritan på en slät botten, planeten läggs bakom (kritans-resa/nalle-flow/kort/)
+        let varld = if let Some(botten) = resa() { svgr!(<g><rect width="1920" height="1080" fill={botten} /><g transform={kam(0.03)}>{mitt}</g></g>) } else { svgr!(<g>
+            <g transform={kam(0.012)}>
+                <rect x="-100" y="-100" width="2120" height="1280" fill="url(#himmelton)" />
+                <rect x="-100" y="-100" width="2120" height="1280" fill="url(#solsken)" style="mix-blend-mode:screen" />
+                {Svgr::from(sol)}
+                // långt bort: små, lite disiga; mitten
+                <g filter="url(#dis)">{moln("moln-liten.png", 404., 234., 980., 64., 0.32, 3., 0.92)}</g>
+                <g filter="url(#dis)">{moln("moln-lang.png", 677., 260., 1130., 742., 0.36, 3., 0.92)}</g>
+                <g filter="url(#dis)">{moln("moln-liten.png", 404., 234., 1320., 150., 0.22, 2., 0.85)}</g>
+                {moln("moln-lang.png", 677., 260., 1690., 610., 0.52, 5., 1.)}
+            </g>
+            <g transform={kam(0.02)}>
+                <g filter="url(#sk-kulle)"><path d={self.kulle_bak.as_str()} fill="url(#kulle-bak)" filter="url(#klippt)" /></g>
+                <path d={self.kant_bak.as_str()} fill="none" stroke="#b4e6b4" stroke-width="9" stroke-linecap="round" opacity="0.55" filter="url(#krita)" />
+            </g>
+            // nära moln: stora, går ut ur bild
+            <g transform={kam(0.022)}>{moln("moln-stor.png", 641., 366., 330., -20., 0.6, 8., 1.)}{moln("moln-mellan.png", 514., 292., -170., 520., 0.74, 8., 1.)}</g>
+            <g transform={kam(0.04)}>
+                <g>{blommor}</g>
+                <g filter="url(#sk-kulle)"><path d={self.kulle_fram.as_str()} fill="url(#kulle-fram)" filter="url(#klippt)" /></g>
+                <path d={self.kant_fram.as_str()} fill="none" stroke="#82d27c" stroke-width="10" stroke-linecap="round" opacity="0.8" filter="url(#krita)" />
+                <path d="M-40 1010 Q420 950 900 1004 T1960 985" fill="none" stroke="#8bd884" stroke-width="10" stroke-linecap="round" opacity="0.4" filter="url(#krita)" />
+            </g>
+            <g transform={kam(0.03)}>
+                {mitt}
+            </g>
+            <g transform={kam(0.09)}><g filter="url(#oskarpa)">{stran}</g></g>
+            <rect width="1920" height="1080" filter="url(#papper)" opacity="0.10" style="mix-blend-mode:multiply" />
+            <rect width="1920" height="1080" fill="url(#vinjett)" />
+        </g>) };
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             <defs>
                 <linearGradient id="himmelton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fe4" /><stop offset="0.5" stop-color="#63b8f0" /><stop offset="0.8" stop-color="#b4e1f8" /></linearGradient>
@@ -627,35 +660,7 @@ impl Varld {
                 </filter>
                 <filter id="kritfarg" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={kritmatris} /></filter>
             </defs>
-
-            <g transform={kam(0.012)}>
-                <rect x="-100" y="-100" width="2120" height="1280" fill="url(#himmelton)" />
-                <rect x="-100" y="-100" width="2120" height="1280" fill="url(#solsken)" style="mix-blend-mode:screen" />
-                {Svgr::from(sol)}
-                // långt bort: små, lite disiga; mitten
-                <g filter="url(#dis)">{moln("moln-liten.png", 404., 234., 980., 64., 0.32, 3., 0.92)}</g>
-                <g filter="url(#dis)">{moln("moln-lang.png", 677., 260., 1130., 742., 0.36, 3., 0.92)}</g>
-                <g filter="url(#dis)">{moln("moln-liten.png", 404., 234., 1320., 150., 0.22, 2., 0.85)}</g>
-                {moln("moln-lang.png", 677., 260., 1690., 610., 0.52, 5., 1.)}
-            </g>
-            <g transform={kam(0.02)}>
-                <g filter="url(#sk-kulle)"><path d={self.kulle_bak.as_str()} fill="url(#kulle-bak)" filter="url(#klippt)" /></g>
-                <path d={self.kant_bak.as_str()} fill="none" stroke="#b4e6b4" stroke-width="9" stroke-linecap="round" opacity="0.55" filter="url(#krita)" />
-            </g>
-            // nära moln: stora, går ut ur bild
-            <g transform={kam(0.022)}>{moln("moln-stor.png", 641., 366., 330., -20., 0.6, 8., 1.)}{moln("moln-mellan.png", 514., 292., -170., 520., 0.74, 8., 1.)}</g>
-            <g transform={kam(0.04)}>
-                <g>{blommor}</g>
-                <g filter="url(#sk-kulle)"><path d={self.kulle_fram.as_str()} fill="url(#kulle-fram)" filter="url(#klippt)" /></g>
-                <path d={self.kant_fram.as_str()} fill="none" stroke="#82d27c" stroke-width="10" stroke-linecap="round" opacity="0.8" filter="url(#krita)" />
-                <path d="M-40 1010 Q420 950 900 1004 T1960 985" fill="none" stroke="#8bd884" stroke-width="10" stroke-linecap="round" opacity="0.4" filter="url(#krita)" />
-            </g>
-            <g transform={kam(0.03)}>
-                {mitt}
-            </g>
-            <g transform={kam(0.09)}><g filter="url(#oskarpa)">{stran}</g></g>
-            <rect width="1920" height="1080" filter="url(#papper)" opacity="0.10" style="mix-blend-mode:multiply" />
-            <rect width="1920" height="1080" fill="url(#vinjett)" />
+            {varld}
             {over}
         </svg>)
     }

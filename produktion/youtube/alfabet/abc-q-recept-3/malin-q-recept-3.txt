@@ -18,13 +18,13 @@ n-vad-sa-du  [curious] Vad säger du, quokkan?
 n-maste-q  [curious] Ska det börja på Ku?
 n-kan-du-kritan  [playful] Hörde du det, kritan?
 p-vad-blir  [curious] Vad blir det?
-p-ko  [curious] Ko?
-p-en-ko  [surprised] Oj, en ko!
+p-kudde  [curious] Kudde?
+p-en-kudde  [surprised] Oj, en kudde!
+n-for-liten  [warm] Kudden är för liten!
+n-kudde-later  [curious] Kudde låter nästan som Ku!
+p-kudde-inte  [warm] Men kudde börjar på Kå.
+p-hej-da-kudden  [warm] Hej då, kudden!
 n-busiga  [laughs] Ha ha! Busiga kritan!
-n-ko-vilar  [warm] Kon vill också vila!
-n-ko-later  [curious] Ko låter nästan som Ku!
-p-ko-inte  [warm] Men ko börjar på Kå.
-p-hej-da-kon  [warm] Hej då, kon!
 p-engang  [happy] Vi provar igen!
 n-mjukt-q  [playful] Något mjukt, på Ku, tack!
 p-quilt  [happy] En quilt!
@@ -51,3 +51,4 @@ p-alla-q  [happy] Alla tre börjar på Ku!
 p-nu-dansar  [happy] Nu blir det disco!
 n-quokkan-dansar  [happy] Titta, quokkan dansar!
 p-hej-da-slut  [warm] Hej då! Vi ses!
+n-kritan-kudde  [laughs] Ha ha! Kritan släppte ner kudden!

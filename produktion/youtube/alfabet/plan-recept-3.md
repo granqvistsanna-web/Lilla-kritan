@@ -84,6 +84,17 @@ De nya bokstäverna börjar efter A–E, en i taget i alfabetisk ordning, samma 
 
 **R–Ö planerades 2026-12-05 i fyra sessioner samtidigt, och fyra handlingar blev dubbla** (baka i U och Ä, sola i S och Ö, vattna i V och Z, spela musik i T och W). Sanna 2026-12-06 ("Ja, skriv om dem"): U, S, V och T behåller sina, och W, Z, Ä och Ö har fått nya (laga soppa, hämta ett paket med luften, åka rutschkana, golvet är havet). Solen ritas fel bara i U och är ord 2 i S; bollen ritas fel bara i R. Vid nya bokstäver eller omskrivningar: läs den här tabellen först, så att handlingen och det som ritas fel inte finns redan.
 
+**Det som ritas fel, godkänt av Sanna 2026-12-23 (*"Swap all six"*), byggt samma dag.** Sex av Q–Ö hade ett fel som redan finns i en annan bokstav. Alla nya har bild och kontur i `rekvisita/` och fanns inte i någon annan ABC-film.
+
+| | Förut | Nu | Varför det är fel |
+|---|---|---|---|
+| Q | ko | kudde | mjuk, men för liten; låter som *Ku* men börjar på Kå |
+| R | boll | halsduk | går runt magen men snurrar inte |
+| X | potta | pensel | taxen vill rita, men penseln har inget Eks |
+| Y | glass | hink | uppochner på snögubbens huvud |
+| Å | bil | pulka | kan inte åka på vattnet |
+| Ö | gris | badboll | guppar iväg, är ingen ö |
+
 **F, G och H (Sanna 2026-11-28: "Looks good, start F").** Den felritade är ett djur som redan finns (kon ur B, katten ur E, grisen ur D), så bara ord 2 och 3 kan behöva nya bilder. Olika viljor i varje bokstav.
 
 | | Kompisen | Viljan | Ritas fel | Ord 2 | Ord 3 | Mur | Nya bilder |

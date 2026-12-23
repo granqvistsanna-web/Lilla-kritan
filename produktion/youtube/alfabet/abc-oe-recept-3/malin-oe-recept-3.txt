@@ -19,13 +19,13 @@ n-vad-sa-du  [curious] Vad säger du, ödlan?
 n-maste-oe  [curious] Ska det börja på Ö?
 n-kan-du-kritan  [playful] Hörde du det, kritan?
 p-vad-blir  [curious] Vad blir det?
-p-gris  [curious] Gris?
-p-en-gris  [surprised] Oj, en gris!
+p-badboll  [curious] Badboll?
+p-en-badboll  [surprised] Oj, en badboll!
+n-guppar  [happy] Badbollen guppar!
+n-badboll-ingen-o  [warm] Men en badboll är ingen ö.
+p-badboll-inte  [warm] Badboll börjar inte på Ö.
+p-hej-da-badbollen  [warm] Hej då, badbollen!
 n-busiga  [laughs] Ha ha! Busiga kritan!
-n-simmar  [happy] Grisen simmar!
-n-ingen-o  [warm] Men en gris är ingen ö.
-p-gris-inte  [warm] Gris börjar inte på Ö.
-p-hej-da-grisen  [warm] Hej då, grisen!
 p-engang  [happy] Vi provar igen!
 n-sta-oe  [playful] Något att stå på, på Ö, tack!
 p-o  [happy] En ö!
@@ -43,7 +43,7 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på ödlan.
 n-var-ar-odlan  [curious] Var är ödlan nu?
 n-dar-ar-den  [happy] Där är ödlan!
-n-kritan-gris  [laughs] Ha ha! Kritan släppte ner grisen!
+n-kritan-badboll  [laughs] Ha ha! Kritan släppte ner badbollen!
 p-inte-oe  [curious] Vilken börjar inte på Ö?
 n-tre-pa-oe  [warm] Ödla, ö, örn.
 p-alla-oe  [happy] Alla tre börjar på Ö!

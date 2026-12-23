@@ -19,12 +19,12 @@ n-vad-sa-du  [curious] Vad säger du, yllenystanet?
 n-maste-y  [curious] Ska det börja på Y?
 n-kan-du-kritan  [playful] Hörde du det, kritan?
 p-vad-blir  [curious] Vad blir det?
-p-glass  [curious] Glass?
-p-en-glass  [surprised] Oj, en glass!
+p-hink  [curious] Hink?
+p-en-hink  [surprised] Oj, en hink!
+n-hink-huvud  [laughs] En hink på huvudet!
+p-hink-inte  [warm] Hink börjar inte på Y.
+p-hej-da-hinken  [warm] Hej då, hinken!
 n-busiga  [laughs] Ha ha! Busiga kritan!
-n-glass-huvud  [laughs] En glass på huvudet!
-p-glass-inte  [warm] Glass börjar inte på Y.
-p-hej-da-glassen  [warm] Hej då, glassen!
 p-engang  [happy] Vi provar igen!
 n-fint-y  [playful] Något fint, på Y, tack!
 p-yllemossa  [happy] En yllemössa!
@@ -42,7 +42,7 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på yllenystanet.
 n-var-ar-yllenystanet  [curious] Var är yllenystanet nu?
 n-dar-ar-den  [happy] Där är yllenystanet!
-n-kritan-glass  [laughs] Ha ha! Kritan släppte ner glassen!
+n-kritan-hink  [laughs] Ha ha! Kritan släppte ner hinken!
 p-inte-y  [curious] Vilken börjar inte på Y?
 n-tre-pa-y  [warm] Yllenystan, yllemössa, yllevantar.
 p-alla-y  [happy] Alla tre börjar på Y!

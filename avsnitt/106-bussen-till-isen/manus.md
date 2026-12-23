@@ -1,4 +1,4 @@
-# Avsnitt 106 – Bussen till isen
+# Avsnitt 106 – Bussen till Nordpolen
 
 Andra avsnittet i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-resa.md)), byggt som [104 Bussen till savannen](../104-bussen-till-savannen/manus.md): nallen åker buss över isen och tittar ut genom fönstret. Fyra djur vid stoppen, tre saker i fikapausen, ingen sång.
 
@@ -10,18 +10,18 @@ Sanna valde isen 2026-12-22. Berättelsen och raderna är Claudes förslag.
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-22 (*"Godkänt"*), med den vita räven och isberget | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Rekvisita | djuren byggda 2026-12-22: sälen, vita räven, valen och isbjörnen godkända med riggtest. Effekterna (snöfall, imma, stråle, snöras) finns i `produktion/kritans-resa/stopp/src/is.rs`. Introt med isberget är renderat och väntar på Sanna. Bakgrunden är vald: A2 (Sanna 22/12). Övriga lager är gjorda och provade i `stopp-prov.jpg`, väntar på Sanna. Kvar: fikapausens konturer och nallens nya härmningar | [`bildlista.md`](bildlista.md) |
-| 3 · Röst | inspelad 2026-12-22 (Eleven v4, Malin, stability 0,5, fem tagningar), delad i 61 filer i `assets/ljud/roster/bussen-till-isen/`, toppen −3 dBFS. Whisper: alla rader stämmer. 11 och 12 delades om för hand (*"där"* låg i början av 12). ✅ godkänd av Sanna 2026-12-22 (*"Approve and commit"*) | `produktion/ljud-original/roster/bussen-till-isen/tagning-1.mp3` … `-5.mp3`, [`ljud/provlyssna-106-rost.m4a`](ljud/provlyssna-106-rost.m4a) (alla rader i ordning, 0,7 s emellan) |
+| 3 · Röst | **01, 03, 17b och 55 är inspelade om 2026-12-23** (`tagning-6-nordpolen.mp3`) och ligger i filmen, ✅ godkända av Sanna 2026-12-23 (*"Approve both"*): de säger *Nordpolen* i stället för *isen*, som namnmärket i introt. Filnamnen är kvar. Resten inspelad 2026-12-22 (Eleven v4, Malin, stability 0,5, fem tagningar), delad i 61 filer i `assets/ljud/roster/bussen-till-isen/`, toppen −3 dBFS. Whisper: alla rader stämmer. 11 och 12 delades om för hand (*"där"* låg i början av 12). ✅ godkänd av Sanna 2026-12-22 (*"Approve and commit"*) | `produktion/ljud-original/roster/bussen-till-isen/tagning-1.mp3` … `-5.mp3`, [`ljud/provlyssna-106-rost.m4a`](ljud/provlyssna-106-rost.m4a) (alla rader i ordning, 0,7 s emellan) |
 | 4 · Ljud | föreslaget under *Ljud* i tabellerna | – |
-| 5 · Stillbilder ur scenen | stopp 1–3 (sälen, räven, valen) byggda som klipp, ✅ godkända av Sanna 2026-12-22 (*"Approve all three"*); sälens läte (`sal`, CC0) är också godkänt, valens läte (`val`, CC0) likaså. Stopp 4 (isbjörnen) byggt som klipp samma dag, ✅ godkänt av Sanna 2026-12-22 (*"Approve stop 4"*) | `produktion/kritans-resa/stopp/src/`, `nalle-flow/film/stopp-is-1.mp4` … `-4.mp4`, `nalle-flow/isbjornen-stillbilder/` |
-| 6 · Förhandsvisning | inte börjad | – |
+| 5 · Stillbilder ur scenen | stopp 1–3 (sälen, räven, valen) byggda som klipp, ✅ godkända av Sanna 2026-12-22 (*"Approve all three"*); sälens läte (`sal`, CC0) är också godkänt, valens läte (`val`, CC0) likaså. Stopp 4 (isbjörnen) byggt som klipp samma dag, ✅ godkänt av Sanna 2026-12-22 (*"Approve stop 4"*) Nallens gung vid sälen är sedan 2026-12-23 ett eget Flow-klipp (`gungar`), ✅ godkänt av Sanna 2026-12-23 (*"Approve sway"*); hela filmen är inte hopsatt med det än, den väntar på hoppet vid räven. | `produktion/kritans-resa/stopp/src/`, `nalle-flow/film/stopp-is-1.mp4` … `-4.mp4`, `nalle-flow/isbjornen-stillbilder/` |
+| 6 · Förhandsvisning | hela avsnittet hopsatt 2026-12-23 (4:35 med prenumerera-kortet), väntar på Sanna. Landskapet fortsätter mellan stoppen och genom fikapausen. Slutet ✅ godkänt av Sanna 2026-12-23 (*"Approve the ending"*). Melodin är savannens, samma i alla resor (Sanna 2026-12-23: *"så att kritans resa alltid har samma"*, *"Savannens"*), `assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a`; ersätter isens melodi A | `film/avsnitt-106-forhandsvisning.mp4`, `nalle-flow/satt-ihop-is.sh` |
 
 ## Kort
 
 | | |
 |---|---|
-| **Titel** | Bussen till isen (avsnitt 106) |
-| **YouTube-titel (förslag)** | *Bussen till isen \| Säl, räv, val och isbjörn \| Lugn film för små barn \| Lilla Kritan* |
-| **Miniatyr** | klar, vald av Sanna 2026-12-22: `thumbnail/elevenlabs/miniatyr-strimma.png` (isbjörnen stor, nallen i bussfönstret, "Resa till" med *isen* i märket). Kolla längden i cirkeln när filmen är klar |
+| **Titel** | Bussen till Nordpolen (avsnitt 106; hette *Bussen till isen* till 2026-12-23, mappen och filnamnen är kvar) |
+| **YouTube-titel (förslag)** | *Bussen till Nordpolen \| Säl, räv, val och isbjörn \| Lugn film för små barn \| Lilla Kritan* |
+| **Miniatyr** | klar, vald av Sanna 2026-12-22: `thumbnail/elevenlabs/miniatyr-strimma.png` (isbjörnen stor, nallen i bussfönstret, "Resa till" med *Nordpolen* i märket sedan 2026-12-23, 5 min i cirkeln för 4:35; ✅ godkänd av Sanna 2026-12-23) |
 | **Resenären** | nallen ur Flow (2D, ansiktet i kod), `produktion/kritans-resa/nalle-flow/` |
 | **Platser (2)** | utsidan (bussen på isen) och bussen (fönsterbilden, även fikapausen) |
 | **Djuren (4)** | sälen, den vita räven, valen, isbjörnen: klistermärken i profil |
@@ -30,7 +30,7 @@ Sanna valde isen 2026-12-22. Berättelsen och raderna är Claudes förslag.
 | **Kärna** | Nallen ser fyra djur på isen och gör som de. Det sista djuret är en björn, precis som nallen |
 | **Barnet övar på** | orden (fyra djur, tre saker, *nos*), att gissa, att härma (gunga, hoppa, blåsa, nos mot nos) |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | jingeln `resa-jingel-f` i introt och slutet. En egen mjuk melodi under filmen, som i 104; fråga Sanna före krediter |
+| **Musik** | jingeln `resa-jingel-f` i introt och slutet. Savannens melodi B under filmen, samma i alla resor |
 | **Längd** | ca 4:30, uppskattad från 104 (4:28, nästan lika många repliker). Räknas ur rösten när den är inspelad |
 
 **Platsen är havsisen i Arktis,** och allt ska höra hemma där: säl, vit räv (fjällräven går ut på isen), val och isbjörn. Inga pingviner, de bor på andra sidan jorden. Renen och blomman i första utkastet hör till tundran och byttes ut (Sanna 2026-12-22: *"these animals might not all belong at north pole"*).
@@ -52,9 +52,9 @@ Planeten, bussen landar, kritan ritar vägen, **isberget** poppar på ta-da:t. K
 | Bild | Malin | Ljud |
 |---|---|---|
 | **utsidan, helbild:** is, snökullar och öppet vatten. Bussen rullar in från vänster och stannar, tut | – | bussen, `leksakstut`, `vinterljud-2` |
-| landskapet syns helt | 01 *Titta! Bussen har kommit till isen.* | |
+| landskapet syns helt | 01 *Titta! Bussen har kommit till Nordpolen.* | |
 | kameran går in mot fönstret, nallen ler och vinkar tillbaka | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-1` |
-| kameran glider in genom fönstret, nallen vänder sig mot rutan | 03 *Vem bor på isen?* | |
+| kameran glider in genom fönstret, nallen vänder sig mot rutan | 03 *Vem bor på Nordpolen?* | |
 | bussen startar | 04 *Nu åker vi!* | `leksakstut` |
 
 ### Stopp 1, sälen (0:25–0:54), `rost-2`
@@ -105,10 +105,12 @@ Byggt som klipp, `nalle-flow/film/stopp-is-2.mp4`, godkänt av Sanna 2026-12-22 
 
 Efter stopp 3 och med varm mjölk, som i 104 (Sanna 2026-12-22).
 
+Byggt som klipp 2026-12-23, `produktion/kritans-resa/nalle-flow/film/fika-is.mp4` (73,9 s), godkänt av Sanna 2026-12-23 (*"Approve it"*). Stillbilderna godkända 2026-12-23. Kod: `nalle-flow/fika/src/isen.rs` (`PLATS=isen`), nallen `lagg-pa.py fika-is`, ljudet `ljud/bygg-is.py fika`. Börjar i valens sista ruta (havet syns) och slutar i isbjörnens första.
+
 | Bild | Malin | Ljud |
 |---|---|---|
 | bussen stannar, nallen vänder sig mot oss | 17a *Nu tar bussen en paus.* | bussen tystnar |
-| | 17b *Vill du fika och lära dig mer om isen, nallen?* | |
+| | 17b *Vill du fika och lära dig mer om Nordpolen, nallen?* | |
 | nallen blir glad och svarar | 17c *Ja, vad kul!* | `nalle-ja-1` (−6,3 dB) |
 | **blå rullgardin** rullas ner, kritan ritar snöflingan | 17 *Kritan ritar …* | `prassel-tyg`, `krita-ritar` |
 | kritan väntar, gisspaus 3 s | 18 *Hm … vad blir det?* | |
@@ -163,8 +165,8 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 | bussen tutar tillbaka | 52 *Tack, bussen!* | `leksakstut` |
 | klipp närmare: nallen i fönstret ler | 53 *Åh, vilken fin resa!* | `nalle-nojd` |
 | | 54 *Då säger vi hej då.* | |
-| klipp: helbild, de fyra djuren har samlats vid isberget (valen i vattnet) och svarar | 55 *Hej då, isen!* | |
-| klipp: närbild på nallen, ingen vink | 56 *Och hej då, nallen! Vi ses!* | `brum-gullig-8` |
+| klipp: helbild, de fyra djuren har samlats vid isberget (valen i vattnet) och svarar | 55 *Hej då, Nordpolen!* | |
+| klipp: närbild på nallen, som vinkar (som i 104 och 108; godkänt av Sanna 2026-12-23) | 56 *Och hej då, nallen! Vi ses!* | `brum-gullig-8` |
 | kritirisen runt nallens ansikte, prenumerera-kortet | – | `resa-jingel-f` |
 
 ## Rösten

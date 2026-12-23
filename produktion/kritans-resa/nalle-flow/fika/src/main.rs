@@ -9,6 +9,7 @@ use fframes::{cli, Duration, EncoderOptions, FFramesContext, Frame, RenderOption
 use fframes_skia_renderer::{metal::SkiaMetalCtx, SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig};
 use kresa_savann::{Prov, Ute};
 use kresa_stopp::{Bilder, HEIGHT, WIDTH};
+use kresa_stopp::gulkrita;
 use kritan::kritan_ritar::{self as kr, Kritan, Ruta, Tider};
 use std::{f64::consts::{PI, TAU}, process::ExitCode};
 
@@ -44,7 +45,8 @@ const MARK: f64 = 790.;
 const BROMS: [f64; 2] = [0.4, 2.4];
 
 struct Tid { t0: f64, inn: f64, rit: [f64; 2], fraga: f64, fyll: [f64; 2], pop: f64, namn: f64, liv: f64, fakta: f64, slut: f64 }
-struct Fika { saker: &'static [Sak; 3], is: bool, tid: Vec<Tid>, kritan: Kritan<'static>, prov: Prov, paus: f64, vill: f64, brum: f64, kul: f64, ner: [f64; 2], klunk: f64, dricker: f64, tack: f64, upp: [f64; 2], aker: f64, tut: f64, slut: f64, vag: Vec<f64> }
+/// grannar (106): valens och isbjörnens stopp, så att landskapet fortsätter genom pausen
+struct Fika { saker: &'static [Sak; 3], is: bool, grannar: Option<[kresa_stopp::StoppFilm; 2]>, tid: Vec<Tid>, kritan: Kritan<'static>, prov: Prov, paus: f64, vill: f64, brum: f64, kul: f64, ner: [f64; 2], klunk: f64, dricker: f64, tack: f64, upp: [f64; 2], aker: f64, tut: f64, slut: f64, vag: Vec<f64> }
 
 impl Fika {
     fn new(is: bool) -> Self {
@@ -78,16 +80,18 @@ impl Fika {
         }
         let upp = [tack + 1.4, tack + 2.7];
         let aker = upp[1] + 0.4; let tut = aker + 0.83 + 0.15; let slut = ((tut + 2.1) * 30.).round() / 30.;
-        let mut f = Fika { saker, is, tid, kritan, prov: Prov::new(), paus, vill, brum, kul, ner, klunk, dricker, tack, upp, aker, tut, slut, vag: vec![0.] };
+        let grannar = is.then(|| { let [_, _, val, bjorn] = kresa_stopp::isen::stoppen(); [val, bjorn] });
+        let mut f = Fika { saker, is, grannar, tid, kritan, prov: Prov::new(), paus, vill, brum, kul, ner, klunk, dricker, tack, upp, aker, tut, slut, vag: vec![0.] };
         f.prov.djur = false;
         if is { f.prov.land = kresa_stopp::salen::ISEN; }
         for i in 1..(slut * 120.) as usize + 2 { let v = f.vag[i - 1] + PX_PER * f.fart(i as f64 / 120.) / 120.; f.vag.push(v); }
+        if is { let (k, n) = (kresa_stopp::isen::FIKA, [f.slut, *f.vag.last().unwrap()]); assert!((k[0] - n[0]).abs() < 0.002 && (k[1] - n[1]).abs() < 1., "FIKA i ../../stopp/src/isen.rs ska vara {n:?}"); }
         f
     }
     fn fart(&self, t: f64) -> f64 { if t < BROMS[1] { 1. - mjuk((t - BROMS[0]) / (BROMS[1] - BROMS[0])) } else { mjuk((t - self.tut - 0.1) / 1.5) } }
     /// efter rullgardinen räknas sträckan bakifrån, så att sista rutan är elefantstoppets första
-    fn s(&self, t: f64) -> f64 { let v = |t: f64| self.vag[((t * 120.).round() as usize).min(self.vag.len() - 1)]; S0 + v(t) - if t > self.ner[1] { v(self.slut) } else { 0. } }
-    fn klocka(&self, t: f64) -> f64 { T0 + t - if t > self.ner[1] { self.slut } else { 0. } }
+    fn s(&self, t: f64) -> f64 { let v = |t: f64| self.vag[((t * 120.).round() as usize).min(self.vag.len() - 1)]; if let Some([val, _]) = &self.grannar { return val.klocka(val.slut())[1] + v(t); } S0 + v(t) - if t > self.ner[1] { v(self.slut) } else { 0. } }
+    fn klocka(&self, t: f64) -> f64 { if let Some([val, _]) = &self.grannar { return val.klocka(val.slut())[0] + t; } T0 + t - if t > self.ner[1] { self.slut } else { 0. } }
     /// rullgardinen: 0 uppe, 1 nere
     fn gardin(&self, t: f64) -> f64 { mjuk((t - self.ner[0]) / (self.ner[1] - self.ner[0])) - mjuk((t - self.upp[0]) / (self.upp[1] - self.upp[0])) }
 
@@ -110,7 +114,9 @@ impl Fika {
         let (w, h, m) = (k.wh[0], k.wh[1], k.mitt);
         let fot = match k.liv { Liv::Gungar => 0.955 * h, Liv::Vaxer => h - 14., _ => h / 2. };
         let tr = format!("translate({:.1} {:.1}) skewX({:.3}) rotate({vrid:.2}) scale({s:.4}) translate({} {})", m[0], m[1] + dy + k.s * (fot - h / 2.), skev, -w / 2., -fot);
-        ctx.get_image(k.bild).map(|im| fframes::svgr!(<image href={im.href()} transform={tr} width={w} height={h} />)).into()
+        let bild = || ctx.get_image(k.bild).map(|im| fframes::svgr!(<image href={im.href()} width={w} height={h} />));
+        let gul = if gulkrita::pa() && t > d.pop { gulkrita::kontur("sak", bild().into_iter().collect(), t - d.pop, 17. / k.s, [w / 2., h / 2.], [0., 0., w, h]) } else { Svgr::empty() };
+        fframes::svgr!(<g transform={tr}>{gul}{bild()}</g>)
     }
 
     /// värmen: ljusa ringar som växer lugnt ut från solen
@@ -183,7 +189,8 @@ impl Video for Fika {
         let s = self.s(t);
         let saker: Vec<Svgr<'a>> = LAGER.iter().filter_map(|&(fil, bh, x, h)| { let x = x - s; if !(-1400. ..3300.).contains(&x) { return None; }
             ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x - h * bh / 2.} y={MARK + 6. - h} width={h * bh} height={h} preserveAspectRatio="none" />)) }).collect();
-        let fri: Vec<(f64, f64)> = FRI.iter().map(|&x| (x, 1150.)).collect();
+        let fri: Vec<(f64, f64)> = if let Some(g) = &self.grannar { g.iter().map(|f| f.fri()).collect() } else { FRI.iter().map(|&x| (x, 1150.)).collect() };
+        let hav = if let Some([val, bjorn]) = &self.grannar { fframes::svgr!(<g>{val.landskapet(val.slut() + t, s, ctx)}{bjorn.landskapet(t - self.slut, s, ctx)}</g>) } else { Svgr::empty() };
         let g = self.gardin(t);
         let over = if g <= 0. { Svgr::empty() } else {
             let i = self.tid.iter().rposition(|d| t >= d.t0).unwrap_or(0);
@@ -197,7 +204,7 @@ impl Video for Fika {
                 fframes::svgr!(<g>{extra}{self.sak(i, t, ctx)}{ovan}</g>)
             };
             let fonster = ctx.get_image("buss-fonster-ny.png").map(|im| { let (fx, fy) = (1848. / 1661., 940. / 827.); fframes::svgr!(<image href={im.href()} x={36. - 129. * fx} y={30. - 125. * fy} width={1920. * fx} height={1080. * fy} preserveAspectRatio="none" />) });
-            let krita = if nere { fframes::svgr!(<g>{self.kritan.rita(ctx, t)}{kr::glimt(t, self.tid[i].pop, k.mitt, 0.5 * k.s * k.wh[0], 6, 44.)}</g>) } else { Svgr::empty() };
+            let krita = if nere { fframes::svgr!(<g>{self.kritan.rita(ctx, t)}{if gulkrita::pa() { Svgr::empty() } else { kr::glimt(t, self.tid[i].pop, k.mitt, 0.5 * k.s * k.wh[0], 6, 44.) }}</g>) } else { Svgr::empty() };
             fframes::svgr!(<g>
                 <clipPath id="gardinen"><rect x="36" y="30" width="1848" height="940" rx="60" /></clipPath>
                 <g clip-path="url(#gardinen)"><g transform={format!("translate(0 {dy:.1})")}>
@@ -210,7 +217,7 @@ impl Video for Fika {
                 {fonster}{krita}
             </g>)
         };
-        let bild = self.prov.fonsterbild(self.klocka(t), s, self.fart(t), &fri, fframes::svgr!(<g>{saker}</g>), Ute::default(), over, ([960., 540.], 1.), ctx);
+        let bild = self.prov.fonsterbild(self.klocka(t), s, self.fart(t), &fri, fframes::svgr!(<g>{hav}{saker}</g>), Ute::default(), over, ([960., 540.], 1.), ctx);
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {self.prov.defs_z(self.klocka(t), 1.)}
             <rect width="1920" height="1080" fill="#F6EFE4" />

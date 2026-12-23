@@ -10,5 +10,5 @@
 52-tack-bussen  [warm] Tack, bussen!
 53-vilken-fin-resa  [happy] Åh, vilken fin resa!
 54-da-sager-vi-hej-da  [warm] Då säger vi hej då.
-55-hej-da-isen  [happy] Hej då, isen!
+55-hej-da-isen  [happy] Hej då, Nordpolen!
 56-hej-da-nallen  [happy] Och hej då, nallen! Vi ses!

@@ -168,7 +168,7 @@ impl StoppFilm {
                 fframes::svgr!(<g>
                     {planta(x0 + 420., 790., 170.)}
                     <g transform={format!("rotate({:.3} {x:.1} {TOPP})", -th)}>
-                        <path d={lian} fill="#7FA653" stroke="#55743A" stroke-width="3.5" />
+                        <path d={lian} fill="#83A04C" />
                         <g transform={kring(slap(0.15, 0.5), l.skala, l.skala)}>{docka}</g>
                     </g>
                     {trad(x0 - 450., -510., 2.2)}{trad(x0 + 720., -560., 2.05)}
@@ -184,7 +184,8 @@ impl StoppFilm {
                 let sakta = (TAU * t / 3.4).sin();
                 let ror = [("arm-bort", 55. * upp + vink * upp + steg, [-105. * upp, -8. * upp]), ("arm", -steg, [0.; 2]), ("ben", steg, [0.; 2]), ("ben-bort", -steg, [0.; 2]),
                     ("huvud", 1.2 * sakta - 5. * upp + 7. * nick, [0.; 2]), ("body", 0.5 * sakta, [0.; 2])];
-                let docka = if x < 2000. { self.lager_docka(&l, "dj", &ror, |_| true, ctx) } else { Svgr::empty() };
+                // i nallens närbild skulle bara den vinkande handen sticka in vid kanten
+                let docka = if x < 2000. && !(tt.k2..tt.k3).contains(&t) { self.lager_docka(&l, "dj", &ror, |_| true, ctx) } else { Svgr::empty() };
                 // den långa armen ur bladen: håller om grenen, två klor lyfts lite, dras sedan in
                 let kant = x0 + FRAM_DX[0];
                 let inne = mjuk((t - tt.kliv[0]) / 0.45);

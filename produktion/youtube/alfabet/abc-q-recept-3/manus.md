@@ -10,6 +10,14 @@ Q har nästan inga ord som små barn känner, så filmen lär ut det som Q fakti
 
 Handlingen är *Sitta mjukt* (vila), som ingen bokstav har haft.
 
+## Nytt fel (2026-12-23, gäller före texten nedan)
+
+**Kritan ritar fel: kudde i stället för ko** (Sanna: *"Swap all six"*, så att samma fel inte kommer i flera bokstäver). Den ritas liten på golvet bredvid quokkan: mjuk, men för liten att sitta på. Den skuttar ut åt höger. I muren är den udda klossen kudden. Där kon nämns längre ner gäller kudden.
+
+Nya repliker (Malin, v4): Kudde? · Oj, en kudde! · Kudden är för liten! · Kudde låter nästan som Ku! · Men kudde börjar på Kå. · Hej då, kudden! · Ha ha! Kritan släppte ner kudden!
+
+Bädden är `gissa-glad-plockig` (Sannas val 2026-12-23). Tempot är som förut. Den förra filmen och scenen ligger i `aldre/` (`…-fore-kudde`).
+
 ## Figurer och bilder
 
 | Roll | Vad | Finns |

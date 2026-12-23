@@ -82,19 +82,19 @@ DELAR=dict(
   elefanten=dict(film='elefanten',kam='elefant',nara=(15.70,20.54),stot=14.5,
     klipp=[(0,bortat(26.0-30.6),'klipp'),(6.0,titta('buss-1',6.4,.9,4.2),'klipp'),(15.70,tidkarta('fnissar',(15.73,28),(17.4,50),(18.3,66),(19.04,74),(20.6,111)),'klipp'),(20.54,titta('buss-1',20.54,2.8,4.0,23.0,6.6),'klipp'),(24.4,vinka(24.4),'mjuk'),(29.6,bortat(29.6),'mjuk')],
     glad=[(9.45,10.9),(17.75,22.7),(23.8,25.7)],blink=[8.6,12.6,23.3,28.3],forv=(14.5,17.6)),
-  # 106 stopp 1: nallen gungar i sidled med sälen (gung: från, till)
-  salen=dict(film='salen',kam='sal',undan=780,nara=(15.89,20.43),gung=(16.2,20.2),
-    klipp=[(0,bortat(-2.3),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),(15.89,lugn(15.89),'klipp'),(20.43,titta('buss-3',20.43,2.6,3.7,23.1,4.9),'klipp'),(24.6,lugn(24.6),'mjuk'),(25.9,bortat(25.9),'mjuk')],
+  # 106 stopp 1: nallen gungar i sidled med sälen (Flow-klippet gungar, i sälens takt: 1,86 s per sving)
+  salen=dict(film='salen',kam='sal',undan=780,nara=(15.89,20.43),
+    klipp=[(0,bortat(-2.3),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),(15.89,fram('gungar',15.89,.17,1.12),'klipp'),(20.43,titta('buss-3',20.43,2.6,3.7,23.1,4.9),'klipp'),(24.6,lugn(24.6),'mjuk'),(25.9,bortat(25.9),'mjuk')],
     glad=[(10.35,11.9),(16.5,20.43),(20.95,22.9)],blink=[7.3,9.4,13.2,15.0,24.9],
     bryn=[(7.6,'hapen'),(9.8,'av'),(16.5,'glad'),(18.6,'av')]),
   # 106 stopp 2: häpen när räven dyker, ett litet skutt i närbilden och sedan fniss
   raven=dict(film='raven',kam='rav',undan=780,nara=(16.68,20.84),fniss=(18.0,20.6),hopp=lambda t:-38*np.sin(np.pi*np.clip((t-17.3)/.46,0,1))+7*np.sin(np.pi*np.clip((t-17.76)/.24,0,1)),
-    klipp=[(0,bortat(-2.3),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),(16.68,lugn(16.68),'klipp'),(20.84,titta('buss-3',20.84,2.6,3.7,23.5,4.9),'klipp'),(25.0,lugn(25.0),'mjuk'),(26.3,bortat(26.3),'mjuk')],
+    klipp=[(0,bortat(25.9-29.58),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),(16.68,lugn(16.68),'klipp'),(20.84,titta('buss-3',20.84,2.6,3.7,23.5,4.9),'klipp'),(25.0,lugn(25.0),'mjuk'),(26.3,bortat(26.3),'mjuk')],
     glad=[(10.5,12.1),(15.6,16.68),(17.95,20.84),(21.4,23.3)],blink=[7.4,9.5,12.7,16.95,25.3],forv=(13.45,15.35),
     bryn=[(13.3,'hapen'),(15.4,'av'),(17.2,'hapen'),(17.9,'glad'),(19.5,'av')]),
   # 106 stopp 3: häpen när valen kommer upp, blåser två gånger på rutan (imman ligger i plattan)
   valen=dict(film='valen',kam='val',undan=780,nara=(16.47,21.38),
-    klipp=[(0,bortat(-2.3),'klipp'),(7.0,titta('buss-1',7.4,.9,4.2),'klipp'),(16.47,lambda t:('buss-1',4+.35*np.sin((t-16.47)*1.3)),'klipp'),(21.38,titta('buss-3',21.38,2.6,3.7,24.2,4.9),'klipp'),(25.6,lugn(25.6),'mjuk'),(26.8,bortat(26.8),'mjuk')],
+    klipp=[(0,bortat(26.3-29.94),'klipp'),(7.0,titta('buss-1',7.4,.9,4.2),'klipp'),(16.47,lambda t:('buss-1',4+.35*np.sin((t-16.47)*1.3)),'klipp'),(21.38,titta('buss-3',21.38,2.6,3.7,24.2,4.9),'klipp'),(25.6,lugn(25.6),'mjuk'),(26.8,bortat(26.8),'mjuk')],
     glad=[(10.95,12.7),(19.15,21.38),(22.2,24.1)],blink=[8.1,14.9,17.75,25.8],forv=(8.75,10.75),blas=[(16.98,17.62),(18.05,18.95)],
     bryn=[(8.7,'hapen'),(10.8,'av'),(13.2,'hapen'),(14.7,'av'),(19.0,'glad'),(20.8,'av')]),
   # 106 stopp 4: häpen när isbjörnen kommer, lutar sig fram i närbilden så att nosspetsen når rutan mitt för isbjörnens (KONTAKT i isbjornen.rs, 18 px till höger: de vita kanterna får plats emellan) (nos: börjar luta, framme, klippet till helbild, punkten på rutan)
@@ -106,21 +106,29 @@ DELAR=dict(
     klipp=[(0,titta('buss-3',0,2.6,3.7),'klipp'),(25.38,titta('buss-1',25.38,3.0,4.0,26.2,6.6),'klipp'),(27.6,lugn(27.6),'mjuk'),(31.8,lugn(31.8),'klipp'),(35.65,vinka(36.0),'klipp')],iris=35.65,
     glad=[(.4,2.6),(24.18,25.3),(28.0-.23,29.6),(36.9,41.3)],blink=[3.1,8.2,14.0,26.5,30.3,36.0]))
 # fikapausen (fika/): tiderna ur fika/src/main.rs (TIDER), en fil per plats: 104 är `fika`, 106 (PLATS=isen) `fika_is`. kakao.mp4 används när det är spårat (spara-ansikte.py), annars en lugn klunkfri stund
-def fikan(F,namn,k0,**extra):
-    """k0: slingans ruta där stoppet före slutar"""
+def fikan(F,namn,k0,ut=None,**extra):
+    """k0: slingans ruta där stoppet före slutar. ut: så långt före slutet vänder sig nallen mot fönstret (som nästa stopp börjar), annars när rullgardinen går upp"""
     def franfonstret(t): k=k0-24*1.35*t; return ('aker-loop',(k-88)/24) if k>=88 else ('slut-tur',max(k,0)/24)      # vänder sig från fönstret: samma bilder baklänges, från förra stoppets sista ruta
-    har=os.path.exists('klipp/720/kakao.npz'); K0=F['klunk']-(3. if har else 1.6); T0,V0,V1,V2,V3=F['ner0']-.1,F['fakta_0']+.1,F['inn_1']-.2,F['liv_1']-.05,F['inn_2']-.1; N,U=F['tack']+.1,F['upp0']+.2
+    har=os.path.exists('klipp/720/kakao.npz'); K0=F['klunk']-(3. if har else 1.6); T0,V0,V1,V2,V3=F['ner0']-.1,F['fakta_0']+.1,F['inn_1']-.2,F['liv_1']-.05,F['inn_2']-.1; N,U=F['tack']+.1,F['slut']-ut if ut else F['upp0']+.2
     kakao=(lambda t:('kakao',min(max((t-K0)*24,0),191)/24)) if har else andas(K0,N)
     return {**dict(film=namn,kam=namn,                          # alla mjuka byten möts i exakt vila framifrån
       klipp=[(0,franfonstret,'klipp'),(4.2,andas(4.2,T0),'mjuk'),(T0,tittafram(T0,V0),'mjuk'),(V0,andas(V0,V1),'mjuk'),(V1,tittafram(V1,V2),'mjuk'),
-             (V2,tidkarta('stracker',(V2,0),(V2+1.05,42),(V2+1.65,56),(F['sakslut_1']-1.5,75),(F['sakslut_1']-1.1,56),(V3,0)),'mjuk'),
+             (V2,tidkarta('stracker',(V2,0),(V2+1.25,38),((V2+F['sakslut_1'])/2,45),(F['sakslut_1']-1.1,38),(V3,0)),'mjuk'),      # högst ruta 45: längre bak trängs det bortre ögat mot nosen (Sanna 23/12: "when nalle look up the eyes move a bit odd")
              (V3,tittafram(V3,K0),'mjuk'),(K0,kakao,'mjuk'),(N,andas(N,U),'mjuk'),(U,bortat(U),'mjuk')],
       glad=[(F['brum']-.2,F['ner0']-.1),(F['pop_0'],F['fakta_0']-.1),(F['pop_1'],F['liv_1']-.05),(F['pop_2'],F['liv_2']+.6),(F['klunk']-.1,F['klunk']+1.75),(F['tack']-.1,F['tack']+1.6)],
       blunda=[(F['fakta_0'],F['sakslut_0']-.35)],blink=[2.9,F['ner1']+.5,F['fraga_0']+.4,F['fraga_1']+1.2,F['fraga_2']+.8,F['liv_2']+1.7]+([] if har else [K0+1.])),**extra}
 if F: DELAR['fika']=fikan(F,'fika',111)
 FI={a:float(b) for a,b in (r.split() for r in open('plattor/fika-is-tider.txt'))} if os.path.exists('plattor/fika-is-tider.txt') else {}
-if FI: DELAR['fika_is']=fikan(FI,'fika-is',90,blunda=(),huttra=(FI['fakta_0']-.1,FI['fakta_0']+1.9),blas=[(FI['fakta_0']-.1,FI['fakta_0']+1.7)],      # huttrar när flingorna faller
-    bryn=[(FI['brum']-.1,'glad'),(FI['brum']+1.5,'av'),(FI['fakta_0']-.1,'hapen'),(FI['fakta_0']+1.8,'av')])
+if FI: DELAR['fika_is']=fikan(FI,'fika-is',90,ut=2.3,blunda=(),huttra=(FI['liv_0']+.1,FI['liv_0']+2.1),blas=[(FI['liv_0']+.1,FI['liv_0']+1.9)],      # huttrar när flingorna faller
+    bryn=[(FI['brum']-.1,'glad'),(FI['brum']+1.5,'av'),(FI['liv_0']+.1,'hapen'),(FI['liv_0']+2.,'av')])
+# 106 slutet (../stopp/src/slut_isen.rs, tiderna ur TIDER): som 104, nallen vinkar på hej då
+if os.path.exists('plattor/slut-is.json'):
+    import json
+    T=json.load(open('plattor/slut-is.json')); a_,h_,c_=T['nara'],T['hel'],T['nalle']
+    DELAR['slut_is']=dict(film='lager/slut-is',ute=1e9,iris=c_,
+      klipp=[(0,titta('buss-3',0,2.6,3.7),'klipp'),(a_,titta('buss-1',a_,3.0,4.0,a_+.82,6.6),'klipp'),(a_+2.22,lugn(a_+2.22),'mjuk'),(h_,lugn(h_),'klipp'),(c_,vinka(c_+.35),'klipp')],
+      glad=[(.4,2.6),(T['ord'][2]-.2,T['ord'][2]+1.4),(T['tut'],a_-.1),(T['brum']-.2,T['brum']+1.4),(h_+.3,h_+2.),(c_+1.25,99)],blink=[3.1,7.2,14.,a_+1.1,T['da']+.8,c_+.35])
+DELAR['vagen_in_is']={**DELAR['vagen_in'],'film':'lager/vagen-in-is'}
 def klart(d):
     d.setdefault('nara',(9e9,9e9)); d.setdefault('ute',-1); d.setdefault('hopp',lambda t:0.)
     if isinstance(d.get('kam'),str): k=np.loadtxt(f"plattor/kamera-{d['kam']}.txt"); d['kam']=lambda t,k=k:k[min(round(t*FPS),len(k)-1)]
@@ -135,13 +143,17 @@ def klart(d):
 # klipp/720/ används när filen finns där, annars klipp/ (360p). Spårningen (npz) är alltid i 640 x 360-px
 def hitta(n): return next(f'{d}{n}' for d in ('klipp/720/','klipp/') if os.path.exists(f'{d}{n}.mp4') and (n in UTAN or os.path.exists(f'{d}{n}.npz')))
 @functools.lru_cache(None)
-def sparat(n): return None if n in UTAN else dict(np.load(hitta(n)+'.npz'))
+def sparat(n):
+    if n in UTAN: return None
+    q=dict(np.load(hitta(n)+'.npz'))
+    if n in ('gungar','tuggar'): q['roll']=q['nr']      # öronens linje lutar mer än ansiktet när huvudet tippar: ögonen och kinderna följer nosen
+    return q
 @functools.lru_cache(4)
 def rutor(n): return S.las(hitta(n)+'.mp4',*((1280,720) if '/720/' in hitta(n) else (640,360)))
 
 # stracker: huvudet lutas uppåt och bakåt, så ögon och kinder är satta för hand mot nosplattans mitt (640-px) och följs åt däremellan:
 # ruta, nära ögat, bortre ögat, nära kinden, bortre ögats bredd, bortre kindens bredd
-STRACK=np.array([[16,-42,-27, 41,-27, -57,6, 1,1],[22,-42,-28,37,-32,-55,5,.85,.7],[28,-41,-31,24,-41,-52,3,.65,0],[36,-39,-34,5,-45,-49,1,.55,0],[46,-39,-34,3,-45,-49,2,.55,0],
+STRACK=np.array([[16,-42,-27, 41,-27, -57,6, 1,1],[22,-42,-28,37,-32,-55,5,.85,.7],[28,-41,-31,24,-41,-52,3,.65,0],[34,-39,-34,5,-45,-49,1,.55,0],[46,-39,-34,3,-45,-49,2,.55,0],
     [51,-42,-27,-13,-39,-50,8,.5,0],[56,-45,-17,-20,-35,-51,15,.5,0],[126,-45,-17,-20,-35,-51,15,.5,0]],float)
 def nyckla(x):
     a=x.astype(np.float32); m=np.maximum(a[...,0],a[...,2]); al=np.clip(1-(a[...,1]-m-8)/70,0,1); a[...,1]=np.minimum(a[...,1],m); return a,al
@@ -169,7 +181,8 @@ def drag(q,i,namn):
     return og,ki,q['roll'][i]
 def ansikte(bild,inne,djup,q,i,namn,M,sk,min_):
     """bild: nallen (float), inne: masken innanför huvudets kontur, djup: px in till konturen, M: klippets px → bild, sk: skalan, min_: minen"""
-    R=float(q['R']); bl,glad,gasp,forv,bryn=min_
+    R=float(q['R']); bl,glad,gasp,forv,bryn,tugg=min_      # tugg: (styrka, varv): stängd mun som mal runt, och kinderna putar ut varannan gång
+    tk,tv=tugg; tx,ty=.15*tk*np.sin(2*np.pi*tv),.09*tk*(1-np.cos(2*np.pi*tv)); puta=[1+.34*tk*np.sin(np.pi*tv)**2*(int(tv)%2==s) for s in (0,1)]
     T=lambda p:np.asarray(M)+sk*np.asarray(p); c=T(q['m'][i]); n=int(2.6*R*sk); o=np.round(c-n/2); pe=Pensel(o,n)
     ox,oy=int(o[0]),int(o[1]); a0,b0=max(oy,0),max(ox,0); a1,b1=min(oy+n,bild.shape[0]),min(ox+n,bild.shape[1])
     if a1<=a0 or b1<=b0: return
@@ -183,8 +196,8 @@ def ansikte(bild,inne,djup,q,i,namn,M,sk,min_):
         if q['kind'][i][2]>.05 and i<58: kx,ky,kb=q['kind'][i]; kb*=min((58-i)/6,1); pa(pe.ell(T((kx,ky)),(11.3*sk*kb,10.4*sk),0),KIND,.84,pals)
     else:
         og,ki,gr=drag(q,i,namn); ro=np.radians(gr); u=np.array([np.cos(ro),np.sin(ro)]); v=np.array([-u[1],u[0]])
-        for p,b in ki:
-            if b>.05: pa(pe.ell(T(p),(11.3*sk*b,10.4*sk*min(1,.5+b)),gr),KIND,.84*min(1,3*b),pals)
+        for (p,b),pu in zip(ki,puta):
+            if b>.05: pa(pe.ell(T(p),(11.3*sk*b*pu,10.4*sk*min(1,.5+b)*pu),gr),KIND,.84*min(1,3*b),pals)
         for s,(p,b) in enumerate(og):
             br=6.4*sk*b*(1+.22*forv); ho=8.1*sk*(1+.26*forv); C=T(p)
             for _ in range(60 if s else 0):                          # hela det bortre ögat innanför konturen: flyttas in mot nosen tills det får plats (Sanna 22/12)
@@ -207,9 +220,9 @@ def ansikte(bild,inne,djup,q,i,namn,M,sk,min_):
     # munnen hänger i nosen (mått i nosbredder ur ref/nalle-ref.png): strecket från nosens underkant, leendets lägsta punkt i streckets ände
     yw=np.radians(min(q['yaw'][i],40)); nb=1.13*q['nb'][i]; f=np.sin(yw); lut=-.05*f; rn=np.radians(q['nr'][i]); u=np.array([np.cos(rn),np.sin(rn)]); v=np.array([-u[1],u[0]])   # lut: strecket följer plattans rundning en aning inåt i vridningen
     Q=lambda x,yy:T(q['n'][i]+nb*(x*u+yy*v))
-    g=max(gasp,.5*forv); br=.45*(1.04 if glad else 1); tj=2.1*sk
-    def le(x): k=br*(1-.32*max(f,0) if x>0 else 1)*(1 if mun==1 else mun**(2 if x>0 else .7)); return Q(lut+x*k,.38-.22*abs(x)**2.6)
-    pa(pe.linje([Q(0,-.05),Q(lut*.6,.12),Q(lut,.38 if g<.05 else .2)],tj),MUN,var=munp)
+    g=max(gasp,.5*forv); br=.45*(1.04 if glad else 1)*(1-.3*tk); tj=2.1*sk
+    def le(x): k=br*(1-.32*max(f,0) if x>0 else 1)*(1 if mun==1 else mun**(2 if x>0 else .7)); return Q(lut+tx+x*k,.38+ty-(.22-.1*tk)*abs(x)**2.6)
+    pa(pe.linje([Q(0,-.05),Q(lut*.6,.12),Q(lut+tx,.38+ty if g<.05 else .2)],tj),MUN,var=munp)
     if g<.05: pa(pe.linje([le(x) for x in np.linspace(-1,1,21)],tj),MUN,var=munp)
     else:                                                           # runt O (gäspningen, häpen): en öppen mun strax under nosen
         ho=nb*(.06+.36*g)*sk; bb=nb*(.13+.17*g)*sk*(1-.15*max(f,0)); C=Q(lut*1.6,.19+.06+.36*g); mm=pe.ell(C,(bb,ho),q['nr'][i]); pa(mm,MUN)
@@ -229,7 +242,7 @@ def nalle(d,namn,kt,t):
         if 'fniss' in d: dy-=9*np.sin(np.pi*2.3*(t-d['fniss'][0]))**2*fonster(t,*d['fniss'],.2)
         if 'stot' in d: s=mjuk((t-d['stot'])/.14)-mjuk((t-d['stot']-.35)/.9); dx-=26*s; dy-=10*s; vrid=-3.2*s     # rycker till bakåt när vattnet träffar rutan
         if 'huttra' in d: dx+=5*np.sin(2*np.pi*6.5*t)*fonster(t,*d['huttra'],.3)      # små snabba darrningar i sidled
-        if 'gung' in d: s=np.sin(2*np.pi*.55*(t-d['gung'][0]))*fonster(t,*d['gung'],.5); dx+=17*s; vrid+=5.5*s      # hela nallen vaggar mjukt från sida till sida
+        if 'gung' in d: s=np.sin(2*np.pi*d.get('takt',.55)*(t-d['gung'][0]))*fonster(t,*d['gung'],.5); dx+=17*s; vrid+=5.5*s      # hela nallen vaggar mjukt från sida till sida
         M+=np.array([dx,dy])*(sk/SK)
         if luta:                                                    # nosspetsen går från vila till punkten på rutan, hela nallen lutar sig 4 grader
             pad=160; a,b,_,P=d['nos']; e=mjuk((t-a)/(b-a)); vrid=4*e; w=np.radians(vrid); rn=np.radians(q['nr'][i])
@@ -249,7 +262,7 @@ def nalle(d,namn,kt,t):
         if 'gasp' in d: ga=fonster(t,*d['gasp'],.45); bl=max(bl,mjuk((ga-.2)/.3))
         if 'blas' in d: ga=max(ga,.3*max(fonster(t,a,b,.16) for a,b in d['blas']))      # liten rund mun, ögonen öppna
         fo=fonster(t,*d['forv'],.14) if 'forv' in d else 0.
-        ansikte(rgb,inne,djup,q,i,namn,M,sk,(bl,any(a<=t<=b for a,b in d['glad']) and ga<.05 and fo<.05,ga,fo,bryn_vid(d,t) if 'bryn' in d else None))
+        ansikte(rgb,inne,djup,q,i,namn,M,sk,(bl,any(a<=t<=b for a,b in d['glad']) and ga<.05 and fo<.05,ga,fo,bryn_vid(d,t) if 'bryn' in d else None,(fonster(t,*d['tugg'][:2],.2),max(t-d['tugg'][0],0)/d['tugg'][2]) if 'tugg' in d else (0.,0.)))
     r=min(3+.01*360*sk,.03*360*sk); kant=np.clip(r-cv2.distanceTransform(1-hel,cv2.DIST_L2,5)+.5,0,1)      # 3 px + 1 % av höjden; tunnare när nallen är pytteliten
     if vrid or ('gung' in d and nara): c=(d['lage'](t)[1],d['lage'](t)[2]) if ute else (M[0]+316*sk,M[1]+360*sk); Rm=cv2.getRotationMatrix2D(c,-vrid,1); Rm[1,2]+=LYFT if 'gung' in d and nara else 0; rgb,al,kant=(cv2.warpAffine(x,Rm,B,flags=cv2.INTER_LINEAR) for x in (rgb,al,kant))
     if pad: rgb,al,kant=(x[pad:-pad,pad:-pad] for x in (rgb,al,kant))

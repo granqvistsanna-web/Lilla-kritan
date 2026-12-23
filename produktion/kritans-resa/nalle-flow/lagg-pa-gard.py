@@ -13,8 +13,9 @@ def stopp(namn,fore,mer):
 def delen(n):
     if n=='vagen-in': return {**L.DELAR['vagen_in'],'film':'lager/gard-vagen-in'}
     nasta=lambda f:J(f)['tid']['k3']+5.45-J(f)['slut']
-    if n=='kon':        # nallen tuggar också: munnen öppnas och stängs i lugn takt och huvudet gungar lite
-        return stopp(n,-2.3,mer=lambda T,a,b:dict(blas=[(u,u+.3) for u in np.arange(a+.35,b-.75,.62)],hopp=lambda t:-5*np.sin(np.pi*(t-a-.35)/.62)**2*L.fonster(t,a+.35,b-.5,.2),glad=[(T['pop']+.1,T['pop']+1.6),(b-.5,b),(b+.5,b+2.4)],bryn=[(b-.5,'glad'),(b+1.,'av')]))
+    if n=='kon':        # nallen tuggar också: Flow-klippet tuggar (huvudet vickar), och munnen mal och kinderna putar ut i kod
+        def mer(T,a,b): return dict(tugg=(a+.25,b-.35,.62),glad=[(T['pop']+.1,T['pop']+1.6),(b-.5,b),(b+.5,b+2.4)],bryn=[(b-.5,'glad'),(b+1.,'av')])
+        d=stopp(n,-2.3,mer); a=d['nara'][0]; d['klipp'][2]=(a,L.fram('tuggar',a,14/24),'klipp'); return d
     if n=='grisen':     # nallen skuttar två gånger på sätet
         return stopp(n,nasta('kon'),mer=lambda T,a,b:dict(hopp=lambda t:skutt(t,a+.65)+skutt(t,a+1.45,32),fniss=(a+2.2,b-.1),glad=[(T['pop']+.1,T['pop']+1.6),(a+1.2,b),(b+.5,b+2.4)],forv=(T['handl']+.9,T['handl']+2.3),bryn=[(T['handl']+.8,'hapen'),(T['handl']+2.3,'av'),(a+1.2,'glad'),(b-.6,'av')]))
     if n=='honan':      # nallen nickar i samma takt som hönan pickar

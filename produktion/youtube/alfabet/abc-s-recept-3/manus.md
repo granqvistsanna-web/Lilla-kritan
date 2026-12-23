@@ -119,3 +119,7 @@ Scenen `index.html` är kopierad ur V (muren, discot på instrumentalen `disco-f
 - **Muren:** *"Kritan släppte ner månen!"* (`n-kritan-mane`) i stället för *"Busiga kritan!"*, som sägs i del 4.
 - **Gemenen s** ritas med smalare streck (0,72), annars täpps hålen till och den liknar en åtta.
 - **Svanens läte** är ett befintligt mjukt läte (`kvack-glad-3`), svanljud saknas i ljudbanken. Sälens läten är `sal/sal-1` och `sal-2`.
+
+## Ny musik (2026-12-23)
+
+Bädden är `gissa-glad-plockig` (Sannas val) i stället för `abc-bad-lang` och `stada-radion-slinga`. En lugnare och längre version provades samma dag och togs bort (*"revert calmer pace"*).

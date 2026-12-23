@@ -76,7 +76,9 @@ const SAKER = {
   // äpplet gissas utan teckning
   apple: { platta: ['#7CC48F', 35, 470, -0.06, '#DDF3E1'], fraga: 'p-vad-blir', lang: 'p-apple', berom: 'p-ocksa-apple', bild: APPLE, skuggaFran: 1e9, hmitt: 35, streck: [] },
   alg: { rigg: 'algen-ella', riggSkala: VQ, skuggaB: 165, platta: ['#6FB7E0', 35, 480, -0.08, '#DCEFFA'], fragaVid: 'horn', fraga: 'p-vem', lang: 'p-alg', berom: 'p-alg-ae',
-    streck: [['kontur', await kontur('karaktarer/algen-ella/premium/cut-tunn/ella-faceless', ...ALG), '#6B3018', 15, 6.0],
+    streck: [['kontur', await kontur('karaktarer/algen-ella/premium/cut-tunn/ella-faceless', ...ALG), '#6B3018', 15, 5.2],
+      // svansen, ur ella-tail.png (det som syns utanför kroppen). Konturen är 0,8 kortare, så att inget efter teckningen flyttas (2026-12-23)
+      ['svans', al('M744 691 L758 696 L768 699 L777 703 L783 708 L789 716 L793 724 L797 734 L801 743 L804 752 L809 761 L813 769 L810 778 L801 781 L792 777 L783 774 L773 770 L762 768 L752 766 L743 761 L737 755 L731 749 L724 742 L714 733'), '#6B3018', 15, 0.5],
       ['mage', al('M358 764 C354 640 420 552 512 550 C604 552 670 640 666 764'), '#B98A5E', 11, 0.9],
       ['nos', al(ell(509, 468, 100, 64)), '#B98A5E', 11, 0.8],
       ['borr', al(ifyllt(476, 436, 8, 1) + ' ' + ifyllt(542, 436, 8, 1)), '#4A2414', 8, 0.35],
@@ -687,7 +689,7 @@ t = sag(t + 0.3, 'p-nu-dansar') + 0.1;
 // fraser om 8 slag på 0,10 / 4,98 / 9,86 / 14,74 s och sista slaget 20,13 s. Tiderna står i instrumentalens egna sekunder (DISCO_TAKT i receptet).
 // Discot är EN bild utan klipp (bara kameran rör sig); bokstäverna kommer först i slutet, i lila, från fjärde frasen.
 const B = 60 / 98.35, b = k => +(0.1 + k * B).toFixed(3);   // instrumentalens slag k → sekunder
-const SANG = { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol: 0.75,
+const SANG = { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol: 0.55,
   intro: b(7), gunga: [b(8), b(13)], paus: b(15), hopp: [b(17), b(18), b(22)],   // närbild med huk-dansen, klossarna snurrar, hoppar, kompisen in, pyramiden
   eko: [b(8), b(16)], lila: 48, bokstav: b(25), gemen: b(26), heja: [b(28), b(30), b(32)], sist: 20.13, slut: 20.76 };   // märket hoppar på fraserna; lila i halvslag (= b(24))
 const SANG_FINNS = true;
@@ -761,14 +763,13 @@ const HEJDA_HOPP = [];
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
-const LEKMUSIK = Math.max(NULEKER, LEKSLUT - 64);   // slingan är 64 s och går aldrig om: skarven hördes grumlig (Sanna 2026-11-30, 0:03)
 // Två musiker ligger aldrig över varandra (Sanna 2026-11-30 "some music overlapping"): den ena har tonat ut när nästa börjar.
-LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.38, loop: true, langd: LEKMUSIK, fade: 1.2 },   // 0.5 → 0.38 (Sanna 2026-11-25, 0:33: sänk musiken lite)
-  { t: LEKMUSIK, fil: 'assets/ljud/musik/stada-radion-slinga.m4a', vol: 0.42, langd: LEKSLUT - LEKMUSIK, fade: 1.8, fadeIn: 1.0 },
+// Ett enda spår från introt genom klossleken (Sannas val 2026-12-23: gissa-glad-plockig, 4:13, sömlös), sedan discot.
+LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a', vol: 0.52, loop: true, langd: LEKSLUT, fade: 1.8 },
   { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fade: 0.6, fadeIn: 0.12 });   // instrumentalen, tonas mjukt i sitt tvära slut
 // Efter discomusiken ligger introts bädd kvar lågt under hej då och tonas ut med bilden, så slutet inte blir tyst (Sanna 2026-12-08, ABC D 4:09: "music can play on low on ending too and then fade out").
 { const m = LJUD.find(c => c.t === MUSIK_DISCO && c.fil.includes('/musik/')), t0 = m.t + m.langd - 0.6;
-  LJUD.push({ t: t0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.2, loop: true, langd: DURATION - t0, fade: 2.2, fadeIn: 1.0 }); }
+  LJUD.push({ t: t0, fil: 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a', vol: 0.3, loop: true, langd: DURATION - t0, fade: 2.2, fadeIn: 1.0 }); }
 const STRECK = [];   // alla streck i tidsordning, för kritan
 for (const s of Object.values(SAKER)) for (const x of s.streck) STRECK.push([s, x[0], ...s.T[x[0]], x[2]]);
 STRECK.sort((a, b) => a[2] - b[2]);

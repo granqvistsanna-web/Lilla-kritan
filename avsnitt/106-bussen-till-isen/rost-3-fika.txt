@@ -1,5 +1,5 @@
 17a-bussen-tar-paus  [warm] Nu tar bussen en paus.
-17b-vill-du-fika  [curious] Vill du fika och lära dig mer om isen, nallen?
+17b-vill-du-fika  [curious] Vill du fika och lära dig mer om Nordpolen, nallen?
 17c-ja-vad-kul  [happy] Ja, vad kul!
 17-kritan-ritar  [warm] Kritan ritar …
 18-vad-blir-det  [curious] Hm … vad blir det?

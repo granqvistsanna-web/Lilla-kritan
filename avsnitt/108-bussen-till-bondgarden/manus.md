@@ -11,7 +11,7 @@ Sanna valde bondgården 2026-12-22 (*"The farm"*), som nästa resa efter isen. S
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-22 (*"farm script approved"*), med lammet som åker med och djurens ansikten mot oss | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Rekvisita | bakgrunden, lagren, höstacken och ladan gjorda i ElevenLabs 2026-12-22 (Sanna: *"use elevenlabs to make images"*), väntar på Sannas ok | [`bildlista.md`](bildlista.md) |
 | 3 · Röst | inspelad och delad, 62 repliker. Lyssna på *kon* i 06, 07 och 09: whisper hörde "korn" | `assets/ljud/roster/bussen-till-bondgarden/` |
-| 4 · Ljud | mixen byggs ur scenernas tider. **Ingen melodi än**, fråga Sanna före krediter | `nalle-flow/ljud/bygg-gard.py` |
+| 4 · Ljud | mixen byggs ur scenernas tider. Melodin är savannens, samma i alla resor (Sanna 2026-12-23), inte inlagd än | `nalle-flow/ljud/bygg-gard.py` |
 | 5 · Stillbilder ur scenen | gjorda 2026-12-23, väntar på Sannas ok | [`stillbilder-prov.jpg`](stillbilder-prov.jpg) |
 | 6 · Förhandsvisning | klar 2026-12-23, 4:32, QA utan anmärkning, väntar på Sannas ok. Byggs om med `nalle-flow/bygg-108.sh` | `film/avsnitt-108-forhandsvisning.mp4` |
 
@@ -30,7 +30,7 @@ Sanna valde bondgården 2026-12-22 (*"The farm"*), som nästa resa efter isen. S
 | **Kärna** | På bondgården känner barnet igen alla. Djuren låter innan de syns, så barnet kan svara före Malin |
 | **Barnet övar på** | djuren och deras läten, tre nya ord (höstack, morot, lada), att härma (tugga, hoppa, nicka) |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet. En egen mjuk melodi under filmen; fråga Sanna före krediter |
+| **Musik** | `resa-jingel-f` i introt och slutet. Under filmen seriens fasta melodi, savannens (Sanna 2026-12-23): `assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a`, −13,9 dB |
 | **Längd** | ca 4:30–4:45, uppskattad från 104 (4:28). Räknas ur rösten när den är inspelad |
 
 **Det som skiljer den från savannen och isen:** barnet kan redan djuren. Därför hörs **lätet först**, i gisspausen, och Malin svarar efter barnet. Allt är sommargrönt, med en röd lada, gula fält och en grusväg.
@@ -173,6 +173,6 @@ Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. Hela blocke
 ## Öppet
 
 1. **Lammet bredvid nallen** är nytt för serien. Prova i två stillbilder först: lammet framför bussen, och lammet i fönsterbilden.
-2. **Tuggandet** är nallens enda nya min och görs i kod, utan nytt Flow-klipp.
+2. **Tuggandet** är Flow-klippet `tuggar` (huvudet vickar) med munnen och kinderna i kod, ✅ godkänt av Sanna 2026-12-23 (*"Approve chew"*). Hela filmen är inte hopsatt med det än, den väntar på hoppet vid grisen.
 3. **Shorten:** stopp 4, lammet som får åka med (förslag).
 4. **Ordningen på 47 och 48:** i filmen säger Malin *Nu åker vi!* före *De åker tillsammans.*, så att orden passar bilden (bussen kör när hon säger det).

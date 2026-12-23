@@ -21,6 +21,7 @@ const T_RITA: P = [0.95, 2.0];             // klottret; när det är klart poppa
 const T_KLOCKA: f64 = 2.45;
 const T_FIA: P = [2.2, 3.15];
 const T_TRYCK: f64 = 3.15;                 // Fia landar: knappen trycks ner, klockan ringer
+const T_RESA: f64 = 4.46;                  // Kritans resa: klockan ringer på jingelns sista ackord
 const T_BLOMMOR: [f64; 3] = [3.45, 3.7, 3.95];
 const T_IRIS: [f64; 4] = [4.3, 5.4, 5.75, 6.25];   // irisen runt Fias ansikte: 1400 → 240, står, → 0; sedan svart
 const KLOCKA: &str = "M-50 98 Q-52 20 -40 -2 Q-24 -28 0 -30 Q24 -28 40 -2 Q52 20 50 98 Q66 104 66 116 L-66 116 Q-66 104 -50 98Z";
@@ -140,6 +141,8 @@ impl Video for Kort {
     fn audio(&self) -> AudioMap<'_> {
         let ljud = |fil, fran: f64, till: f64, vol: f64, tona_ut: f32| AudioTrack::new(fil, Second(fran as f32)..if till > 0. { Second(till as f32) } else { Eof })
             .volume(0.4 * vol as f32).fade_in(0.02).fade_out(tona_ut).fade_curve(FadeCurve::Linear);
+        if resa().is_some() { return AudioMap::from(vec![ljud("swoosh-1.m4a", T_KRITA[0], T_KRITA[0] + 0.5, 0.5, 0.2), ljud("krita-ritar-1.m4a", T_RITA[0], T_RITA[1], 0.8, 0.2), ljud("tindra-1.m4a", T_RITA[1], 0., 0.6, 0.),
+            ljud("pop-2.m4a", T_KLOCKA, 0., 0.6, 0.), ljud("ringklocka-1.m4a", T_RESA, T_RESA + 1.2, 0.55, 0.4)]); }
         let mut v = vec![
             ljud("swoosh-1.m4a", T_KRITA[0], T_KRITA[0] + 0.5, 0.5, 0.2),
             ljud("krita-ritar-1.m4a", T_RITA[0], T_RITA[1], 0.8, 0.2),
@@ -155,7 +158,8 @@ impl Video for Kort {
 
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.index as f64 / 30.;
-        let e = t - T_TRYCK;
+        let pa_resa = resa().is_some();
+        let e = t - if pa_resa { T_RESA } else { T_TRYCK };
         let tryck = if e > 0. { (-e * 6.).exp() * (e * 14.).cos() } else { 0. };
 
         let rit = kr::bana_under("knapp", &self.drag, self.ruta, FARG, del(T_RITA, t), t, LIN, Some(&self.under));
@@ -174,10 +178,11 @@ impl Video for Kort {
             let glad = (e > 0.15 && e < 0.9) || t > T_IRIS[1];   // glad igen när irisen stannar runt ansiktet
             fia_bild(ctx, [landa[0] + 3. * tryck, landa[1] + 9. * tryck], FIA_S, 0., 0.78 + 0.22 * (e * 4.2).cos(), glad, e > 1.25 && e < 1.37, if e < 0.9 { [6., 1.] } else { [0., 0.] })
         };
+        let fia = if pa_resa { Svgr::empty() } else { fia };
         let gnistor = if e > 0.05 { kr::gnistor(self.klocka[0], self.klocka[1] + 40., 150., e - 0.05, 5, 30.) } else { Svgr::empty() };
 
         let seed = 1 + (frame.index as i64 / 5 - ((LANGD * 30. - 1.) / 5.) as i64).rem_euclid(50);
         let mitt = svgr!(<g>{self.knapp(t, rit.html, tryck)}{self.klocka(t, e)}{gnistor}{fia}{Svgr::from(krita)}</g>);
-        self.varld.bild(ctx, t, LANGD, seed, &self.kritmatris, T_BLOMMOR, mitt, self.iris(t))
+        self.varld.bild(ctx, t, LANGD, seed, &self.kritmatris, T_BLOMMOR, mitt, if pa_resa { Svgr::empty() } else { self.iris(t) })
     }
 }

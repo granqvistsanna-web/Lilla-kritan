@@ -11,10 +11,10 @@ fn main() -> ExitCode {
     let val = std::env::var("STOPP").unwrap_or_default();
     if val == "form" { let f = kresa_stopp::formlek::Formlek::new(); if std::env::var("TIDER").is_ok() { f.skriv(); } return kor(&f); }
     if val == "is" { return kor(&kresa_stopp::is::IsProv); }   // isens effekter (106), src/is.rs
-    if val == "salen" { return kor(&StoppFilm::new(kresa_stopp::salen::SALEN, None)); }   // 106 stopp 1, src/salen.rs
-    if val == "raven" { return kor(&StoppFilm::new(kresa_stopp::raven::RAVEN, None)); }   // 106 stopp 2, src/raven.rs
-    if val == "valen" { return kor(&StoppFilm::new(kresa_stopp::valen::VALEN, None)); }   // 106 stopp 3, src/valen.rs
-    if val == "isbjornen" { return kor(&StoppFilm::new(kresa_stopp::isbjornen::ISBJORNEN, None)); }   // 106 stopp 4, src/isbjornen.rs
+    // 106: stoppen hänger ihop (src/isen.rs), och vägen in (med GLID=1)
+    if let Some(i) = ["salen", "raven", "valen", "isbjornen"].iter().position(|n| *n == val) { return kor(&kresa_stopp::isen::Isen::new(i)); }
+    if val == "vagen-in-isen" { return kor(&kresa_stopp::isen::VagenInIsen::new()); }
+    if val == "slut-isen" { let f = kresa_stopp::slut_isen::SlutIsen::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }   // 106 återblick och hej då, src/slut_isen.rs
     // 107, src/djungeln.rs
     if let Some(s) = match val.as_str() { "grodan" => Some(kresa_stopp::djungeln::GRODAN), "apan" => Some(kresa_stopp::djungeln::APAN), "sengangaren" => Some(kresa_stopp::djungeln::SENGANGAREN), "papegojan" => Some(kresa_stopp::djungeln::PAPEGOJAN), _ => None } { return kor(&StoppFilm::new(s, None)); }
     let mut giraffen = StoppFilm::new(GIRAFFEN, None);

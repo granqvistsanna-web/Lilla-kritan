@@ -1,4 +1,4 @@
-# Bildlista – Avsnitt 106 Bussen till isen
+# Bildlista – Avsnitt 106 Bussen till Nordpolen
 
 Det fasta (planeten, bussen, fönstret, kritan, kritövergången, rullgardinen, muggen, prenumerera) finns i 104. Rekvisita görs tillsammans med Sanna; fråga före krediter. Djuren görs efter [`djurdocka-profil.md`](../../format/djurdocka-profil.md), förlagan godkänns före dockarket.
 

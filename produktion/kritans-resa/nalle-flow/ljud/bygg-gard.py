@@ -1,9 +1,12 @@
 """Hela ljudet till avsnitt 108 Bussen till bondgården: Malin och effekterna ur plattor/gard-<del>.json, introt och vägen in ur ljudlista.md, bussljud C som i bygg-ljud.py.
-python3 ljud/bygg-gard.py ut.wav [melodi.m4a dB]     (från nalle-flow/)  → mastrad −14 LUFS. Ingen melodi förrän Sanna har godkänt en."""
+python3 ljud/bygg-gard.py ut.wav [melodi.m4a dB]     (från nalle-flow/)  → mastrad −14 LUFS. Ingen melodi förrän Sanna har godkänt en.
+AVSNITT=isen ger 106 Bussen till isen, med stoppens tider ur bygg-is.py."""
 import re,subprocess,sys,json,os,numpy as np
 from scipy.signal import butter,sosfiltfilt
 SR=48000; R='../../..'; ef=R+'/assets/ljud/effekter/'; ro=R+'/assets/ljud/roster/bussen-till-bondgarden/'; o=R+'/produktion/ljud-original/047-buss/'; KORT=R+'/produktion/youtube/prenumerera/prenumerera.mp4'
 DELAR=['kon','grisen','honan','fika','lamm-a','lamm-ute','lamm-b','slut']; D=os.environ.get('TIDER','plattor'); J={d:json.load(open(f'{D}/gard-{d}.json')) for d in DELAR}
+if os.environ.get('AVSNITT')=='isen':
+    q={}; exec(open('ljud/bygg-is.py').read().split('\ndef las(')[0],q); ro=q['ro']; DELAR=['salen','raven','valen','fika','isbjornen','slut']; J={d:q['STOPP'][d] for d in DELAR}; J['slut']['tid']=q['Z']; KORT='kort/kort-resa.mp4'   # resans eget prenumerera-kort (kort/bygg.sh)
 db=lambda x:10**(x/20); tid=lambda s:int(s.split(':')[0])*60+float(s.split(':')[1]); tal=lambda s:float(s.replace('−','-').replace(',','.'))
 def las(f,a=0,d=None):
     r=subprocess.run(['ffmpeg','-v','error','-ss',str(a)]+(['-t',str(d)] if d else [])+['-i',f,'-vn','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
@@ -27,14 +30,15 @@ for rad in open('ljud/ljudlista.md').read().splitlines():
     if 'brum-hej-1' in f: f,c[5]=ef+'brum-hej/brum-hej-2.m4a','-5,4'
     a=tid(c[0]); lagg(ovr,las(f,tal(c[4]),None if c[1]=='filens slut' else min(tid(c[1]),VI+14.6)-a),a,tal(c[5]),tal(c[6]),tal(c[7])); tidslista.append((a,'  '+os.path.basename(f)))
 import glob
-def malin(f,a): lagg(rost,las(f),a); tidslista.append((a,'MALIN '+os.path.basename(f)))
+def malin(f,a,g=0.): lagg(rost,las(f),a,g); tidslista.append((a,'MALIN '+os.path.basename(f)))
 for a,nr in ((2.2,'01'),(5.9,'02'),(11.1,'03'),(13.2,'04')): malin(glob.glob(ro+nr+'-*.m4a')[0],VI+a)
 for d in DELAR:
-    for a,f in J[d]['malin']: malin(f'{ro}{f}.m4a',ST[d]+a)
-    for a,f,g in J[d]['eff']: lagg(ovr,las(f'{ef}{f}.m4a'),ST[d]+a,g); tidslista.append((ST[d]+a,'  '+f))
+    for a,f,*g in J[d]['malin']: malin(f'{ro}{f}.m4a',ST[d]+a,*g)
+    for a,f,g,*l in J[d]['eff']: 'jingel' in f or lagg(ovr,las(f'{ef}{f}.m4a',0,*l),ST[d]+a,g,0.,.4 if l else 0.); tidslista.append((ST[d]+a,'  '+f))
 for i,x in enumerate((0,.185,.37,.555),1): lagg(ovr,las(f'{ef}skrrrrt-kort/skrrrrt-kort-{i}.m4a'),VI-.9+x,-10)
 lagg(ovr,las(ef+'swoosh/swoosh-1.m4a'),VI+.08,-14.4)
-IR=ST['slut']+J['slut']['tid']['iris']; j=las(R+'/assets/ljud/musik/kritans-resa/resa-jingel-f.m4a'); lagg(ovr,j[:int((SLUT-IR+1.)*SR)],IR-1.,-9,.2,.5); lagg(ovr,las(KORT),SLUT)
+IR=ST['slut']+J['slut']['tid']['iris']; j=las(R+'/assets/ljud/musik/kritans-resa/resa-jingel-f.m4a'); jt=SLUT+4.46-7.52 if 'resa' in KORT else IR-1.; lagg(ovr,j if 'resa' in KORT else j[:int((SLUT-IR+1.)*SR)],jt,-9,.2,.5);   # resans kort: jingeln går hela vägen, sista slaget (7,52 s) på klockan (4,46 s in i kortet)
+lagg(ovr,las(KORT),SLUT)
 # bussen: fart och gas
 pf=[(0,0),(1.2,0),(2,.6),(6.9,.6),(7.5,0),(VI,.7),(VI+1.8,0)]; pg=[(0,.1),(1.2,.1),(1.6,.8),(6.5,.6),(7.2,.1),(VI,.4),(VI+.6,.1)]; TUT=[VI+12.9]; BR=[VI+1.8]
 for d in DELAR:
@@ -53,7 +57,7 @@ buss=(np.interp(np.cumsum(varv)%(len(diesel)-1),np.arange(len(diesel)),diesel)*(
 luft=bp(mono(o+'broms-801435.mp3',1.5),300,4500); luft/=abs(luft).max()
 for a in BR: i=int((a-.4)*SR); buss[i:i+len(luft)]+=luft*.24
 buss=np.repeat(buss[:,None],2,1)*db(-13)
-if len(sys.argv)>2: m=las(sys.argv[2]); m=np.concatenate([m]*int(np.ceil((IR-9.9)*SR/len(m)))); lagg(mel,m[:int((IR-.5-9.9)*SR)],9.9,float(sys.argv[3]),1.2,3.5)
+if len(sys.argv)>2: m=las(sys.argv[2]); m=np.concatenate([m]*int(np.ceil((IR-9.9)*SR/len(m)))); lagg(mel,m[:int((jt+.5-9.9)*SR)],9.9,float(sys.argv[3]),1.2,3.5)
 h=480; e=np.sqrt((rost[:n//h*h].mean(1).reshape(-1,h)**2).mean(1)); y=0.; du=np.zeros(len(e))
 for i,v in enumerate(np.clip((20*np.log10(e+1e-6)+42)/14,0,1)): y+=(v-y)*(.16 if v>y else .018); du[i]=y
 du=np.interp(np.arange(n),np.arange(len(du))*h,du)[:,None]; mix=rost+ovr+buss*db(-5*du)+mel*db(-2.5*du); k=int(.5*SR); mix[-k:]*=np.linspace(1,0,k)[:,None]

@@ -3,27 +3,27 @@
 //! kritan ritar den streckade vägen framför bussen, platsens ikon poppar upp när bussen är framme
 //! och kameran går in mot ikonen. De sista 0,9 s täcks av kritövergången (verktyg/kritovergang/skarv.sh) in i avsnittet.
 //! Sanna 21/12: ljusblå botten ("light blue bg not white stark"), inget hus ("remove house from scene"), bussen som träleksak,
-//! ingen text alls ("intro text is not needed") och mer rörelse i början ("start is a bit too still"): bussen landar på första slaget.
+//! ingen titel ("intro text is not needed"; platsens namnmärke är tillbaka sedan 23/12) och mer rörelse i början ("start is a bit too still"): bussen landar på första slaget.
 use fframes::three_d::*;
 fframes::include_media_dir!(pub struct Bilder, "media");
-use fframes::{AudioMap, AudioTimestamp::{Eof, Second}, AudioTrack, Duration, FFramesContext, Frame, Svgr, Video};
+use fframes::{AudioMap, AudioTimestamp::{Eof, Second}, AudioTrack, Duration, FFramesContext, FontQuery, Frame, Svgr, Video};
 use kritan::kritan_ritar as kr;
 use std::f32::consts::{PI, TAU};
 
 pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
 
-/// dagens plats: ikonen (png med vit kant, höjd/bredd) och platsen på kartan (u, v i varldskarta.jpg). Inget namnmärke (Sanna 21/12: "remove the badge with name such as savannen").
+/// dagens plats: ikonen (png med vit kant, höjd/bredd) och platsen på kartan (u, v i varldskarta.jpg). `namn` är märket ovanför ikonen (borta 21/12, tillbaka 23/12, Sanna: "add back the badge with the place … above the image").
 /// Platsen ska ligga minst ca 1,2 rad (70°) från HEMMA, annars får bussen ingen väg att köra (new() säger ifrån).
-pub struct Plats { pub ikon: &'static [u8], pub ikon_hb: f32, pub karta: [f32; 2],
+pub struct Plats { pub namn: &'static str, pub ikon: &'static [u8], pub ikon_hb: f32, pub karta: [f32; 2],
     /// mjuk skugga bakom ikonen, samma bildstorlek som ikonen. Eget kort, för ikonens kort kastar alfa under 0,5 (vendor/README.md)
     pub skugga: Option<&'static [u8]> }
-pub const SAVANNEN: Plats = Plats { ikon: include_bytes!("../media/akacia.png"), ikon_hb: 485. / 640., karta: [0.575, 0.70], skugga: None };
-pub const HAVET: Plats = Plats { ikon: include_bytes!("../media/vag.png"), ikon_hb: 454. / 640., karta: [0.70, 0.70], skugga: None };
+pub const SAVANNEN: Plats = Plats { namn: "Savannen", ikon: include_bytes!("../media/akacia.png"), ikon_hb: 485. / 640., karta: [0.575, 0.70], skugga: None };
+pub const HAVET: Plats = Plats { namn: "Havet", ikon: include_bytes!("../media/vag.png"), ikon_hb: 454. / 640., karta: [0.70, 0.70], skugga: None };
 /// havsisen i Arktis: på andra sidan Nordpolen, så att bussen kör över polen (rakt norrut är vägen för kort)
-pub const ISEN: Plats = Plats { ikon: include_bytes!("../media/isberg.png"), ikon_hb: 473. / 640., karta: [0.035, 0.165], skugga: Some(include_bytes!("../media/isberg-skugga.png")) };
+pub const ISEN: Plats = Plats { namn: "Nordpolen", ikon: include_bytes!("../media/isberg.png"), ikon_hb: 473. / 640., karta: [0.035, 0.165], skugga: Some(include_bytes!("../media/isberg-skugga.png")) };
 /// bondgården (108): den röda ladan i Nordamerika, så att bussen kör över havet
-pub const BONDGARDEN: Plats = Plats { ikon: include_bytes!("../media/lada.png"), ikon_hb: 560. / 640., karta: [0.215, 0.27], skugga: None };
+pub const BONDGARDEN: Plats = Plats { namn: "Bondgården", ikon: include_bytes!("../media/lada.png"), ikon_hb: 560. / 640., karta: [0.215, 0.27], skugga: None };
 pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
@@ -40,6 +40,7 @@ const T_RIT: [f64; 2] = [0.96, 6.96];   // kritan ritar vägen (förut 0,96–5,
 const T_KOR: [f64; 2] = [1.46, 7.46];   // bussen kör, framme ett slag före ta-da:t (förut 1,46–5,96)
 const T_IKON: f64 = 7.66;               // ta-da:t (jingel C: 7,96)
 const T_TUT: f64 = 7.92;                // sista ackordet (jingel C: 8,46)
+const T_NAMN: f64 = T_TUT;            // namnmärket poppar på sista ackordet, strax efter ikonen (inget eget ljud: tutan ligger där)
 const T_ZOOM: [f64; 2] = [T_TUT, 9.96]; // in mot ikonen, lugnt, sista delen under kritövergången (jingel C: 8,46–9,96)
 const SLUT: f64 = 10.0;                 // 9,1–10,0 täcks av kritövergången; ikonen syns fri 7,66–9,1
 
@@ -121,9 +122,14 @@ pub struct Intro {
     /// vägstrecken: noden och var på vägen strecket har sin mitt
     streck: Vec<(NodeId, f32)>,
     ikon: NodeId,
+    namn: &'static str,
     /// vägens slut (rad från hemma): strax före ikonen, som står på platsens punkt
     slut: f32,
+    /// botten till prenumerera-kortet (KORT=1): bara planeten och bussen, som rullar lugnt; kameran högre, så att himlen får plats för knappen
+    kort: bool,
 }
+const KORT_LANGD: f64 = 6.7;
+const KORT_HOPP: f64 = 4.46;            // bussen skuttar när klockan ringer (T_RESA i sang-intro-v2/kort.rs)
 
 impl Intro {
     pub fn new(plats: Plats) -> Self {
@@ -184,21 +190,25 @@ impl Intro {
         kort(&mut sc, include_bytes!("../media/nalle-sitter.png"), 711. * m_px, 815. * m_px, vec3(-0.073 - 0.059 + 0.032 - 15.5 * m_px, 0.163 - 0.015 + 27.5 * m_px, z_kort));
         kort(&mut sc, include_bytes!("../media/ryggsack-brun.png"), 0.046 * 645. / 721., 0.046, vec3(0.057 - 0.055 + 0.03, 0.163 - 0.029 - 0.006 + 0.023, z_kort));
         sc[buss.root].scale = Vec3::splat(BS);
-        Intro { scen: sc, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).exposure(1.0), vag, klot, buss: buss.root, hjul, streck, ikon, slut }
+        Intro { scen: sc, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).exposure(1.0), vag, klot, buss: buss.root, hjul, streck, ikon, namn: plats.namn, slut, kort: std::env::var("KORT").is_ok() }
     }
 
     /// var bussens mitt är på vägen
-    fn s_buss(&self, t: f64) -> f32 { S0 + (self.slut - 2. * S0) * mjuk((t - T_KOR[0]) / (T_KOR[1] - T_KOR[0])) as f32 }
+    fn s_buss(&self, t: f64) -> f32 { if self.kort { return S0 - 0.12 + (0.085 * t - 0.03 * (t - 3.).max(0.).min(2.).powi(2) * 0.7) as f32; }
+        S0 + (self.slut - 2. * S0) * mjuk((t - T_KOR[0]) / (T_KOR[1] - T_KOR[0])) as f32 }
     /// var kritans spets är på vägen
-    fn s_krita(&self, t: f64) -> f32 { S_RIT0 + (self.slut - S_RIT0) * mjuk((t - T_RIT[0]) / (T_RIT[1] - T_RIT[0])) as f32 }
+    fn s_krita(&self, t: f64) -> f32 { if self.kort { return self.slut + 1.; }
+        S_RIT0 + (self.slut - S_RIT0) * mjuk((t - T_RIT[0]) / (T_RIT[1] - T_RIT[0])) as f32 }
 
     /// scenen och kameran vid tiden t
     fn stall(&self, t: f64) -> (Scene, Camera) {
         let (mut sc, v) = (self.scen.clone(), &self.vag);
-        let (sb, sk, z) = (self.s_buss(t), self.s_krita(t), mjuk((t - T_ZOOM[0]) / (T_ZOOM[1] - T_ZOOM[0])).powf(1.3) as f32);
+        let (sb, sk, z) = (self.s_buss(t), self.s_krita(t), if self.kort { 0. } else { mjuk((t - T_ZOOM[0]) / (T_ZOOM[1] - T_ZOOM[0])).powf(1.3) as f32 });
+        // klockan som bussens hopp, ikonen och starten går på: i kortet kör bussen redan, och skuttar på KORT_HOPP
+        let (kt, t) = (t, if self.kort { if t > KORT_HOPP - 0.5 { T_TUT + t - KORT_HOPP } else { 4. } } else { t });
         // klotet rullas så att vägen går från vänster till höger över toppen, lutad 8° mot kameran. Mitt på toppen: lite framför bussen
         // medan den kör (mer ju närmare målet, så att ikonen får plats), och ikonen själv när kameran går in
-        let framfor = 0.1 + 0.2 * mjuk((t - T_KOR[0]) / (T_KOR[1] - T_KOR[0])) as f32;
+        let framfor = if self.kort { 0.02 } else { 0.1 + 0.2 * mjuk((t - T_KOR[0]) / (T_KOR[1] - T_KOR[0])) as f32 };
         let (_, ft, fnn) = v.ram(sb + framfor + (v.l - sb - framfor) * z);
         let f = vec3(0., deg(8.).cos(), deg(8.).sin());
         sc[self.klot].rotation = Quat::from_mat3(&(Mat3::from_cols(Vec3::X, f, Vec3::X.cross(f)) * Mat3::from_cols(ft, fnn, ft.cross(fnn)).transpose()));
@@ -210,8 +220,8 @@ impl Intro {
             sc[id].position = p + n * (0.003 + v.mark(s, STRECK / 2., 0.011)) - tt * (STRECK / 2. * (1. - k)); sc[id].rotation = v.rot(s); sc[id].scale = vec3(k.max(0.02), 1., 1.);
         }
         // bussen: små gupp när den kör, nosen upp när den startar och ner när den bromsar, ett glatt hopp när ikonen står där
-        let fart = (self.s_buss(t + 0.02) - self.s_buss(t - 0.02)) / 0.04 / ((self.slut - 2. * S0) * 1.5 / (T_KOR[1] - T_KOR[0]) as f32);
-        let hopp = 0.006 * fart * (TAU * 2. * t as f32).sin().abs() + 0.05 * bump(t, T_TUT, 0.42) as f32;
+        let fart = (self.s_buss(kt + 0.02) - self.s_buss(kt - 0.02)) / 0.04 / ((self.slut - 2. * S0) * 1.5 / (T_KOR[1] - T_KOR[0]) as f32);
+        let hopp = 0.006 * fart * (TAU * 2. * kt as f32).sin().abs() + 0.05 * bump(t, T_TUT, 0.42) as f32;
         let nos = 0.05 * bump(t, T_KOR[0], 0.7) as f32 - 0.045 * bump(t, T_KOR[1] - 0.55, 0.8) as f32 + 0.06 * bump(t, T_TUT, 0.42) as f32;
         // början: bussen faller ner på vägen (redan i rörelse i första bildrutan), hjulen snurrar i luften och stannar, nosen lite upp;
         // den landar på T_LAND, trycks ihop mjukt och dallrar ut (inget studsande)
@@ -228,18 +238,32 @@ impl Intro {
         let varv = Quat::from_rotation_z(-(sb - S0) / (0.05 * BS) - 4. * (1. - (1. - q) * (1. - q)));
         for &(id, p0, mitt) in &self.hjul { sc[id].position = mitt + varv * (p0 - mitt); sc[id].rotation = varv; }
         // ikonen poppar upp ur marken
-        let ip = popp(t, T_IKON) as f32;
+        let ip = if self.kort { 0. } else { popp(t, T_IKON) as f32 };
         sc[self.ikon].visible = ip > 0.; sc[self.ikon].scale = Vec3::splat(ip.max(0.001));
         // kameran: nära horisonten, och in mot ikonen på slutet. I början står den lite närmare och högre och glider mjukt
         // tillbaka till sin plats (klar 1,6 s), så att bilden rör sig från första bildrutan
         let borja = 1. - mjuk(t / 1.6) as f32;
         // klotet högre i bild, mindre tom himmel ovanför (Sanna 21/12: "raise glob a bit in intro and make less blue white space top"):
         // kameran sänks KLOT_UPP m, och mindre ju närmare ikonen den går, så att slutet är som förut
-        let ned = vec3(0., -KLOT_UPP * (1. - z), 0.);
+        let ned = vec3(0., if self.kort { 0.17 } else { -KLOT_UPP * (1. - z) }, 0.);
         let kam = Camera::perspective(28.).position(mellan(vec3(0.02, 1.34, 2.3), vec3(0.14, 1.33, 1.3), z) + vec3(0.04, 0.08, -0.32) * borja + ned).look_at(mellan(vec3(0.12, 1.17, 0.), vec3(0.14, 1.23, 0.), z) + vec3(0., 0.04, 0.) * borja + ned);
         (sc, kam)
     }
 
+    /// namnmärket: gul klistermärksbricka med vit kant och brun Fredoka, lite på sned, mitt ovanför ikonen (x, y = ikonens topp i px)
+    fn marke<'a>(&self, frame: &mut Frame, ctx: &FFramesContext<'a, '_>, t: f64, [x, y]: [f64; 2]) -> Svgr<'a> {
+        let k = popp(t, T_NAMN);
+        if k < 0.01 { return Svgr::empty(); }
+        let (ts, h) = (76., 116.);
+        let b = frame.text_width(ctx, FontQuery { family: "Fredoka", size: ts as _, weight: 700, ..Default::default() }, self.namn).unwrap_or(0) as f64 + 92.;
+        let tr = format!("translate({x:.1} {:.1}) rotate(-4) scale({k:.3})", (y - h / 2. - 14.).max(h / 2. + 34.));
+        fframes::svgr!(<g transform={tr}>
+            <rect x={-b / 2. - 9.} y={-h / 2. - 3.} width={b + 18.} height={h + 18.} rx={h / 2. + 9.} fill="#2B4A5E" opacity="0.14" />
+            <rect x={-b / 2. - 9.} y={-h / 2. - 9.} width={b + 18.} height={h + 18.} rx={h / 2. + 9.} fill="#FFFDF6" />
+            <rect x={-b / 2.} y={-h / 2.} width={b} height={h} rx={h / 2.} fill="#F6DB8C" />
+            <text x={-b / 2. + 46.} y={0.35 * ts} font-family="Fredoka" font-size={ts} font-weight="700" fill="#6B3A1E">{self.namn}</text>
+        </g>)
+    }
 
 }
 
@@ -247,7 +271,7 @@ impl Video for Intro {
     const FPS: usize = 30;
     const WIDTH: usize = WIDTH;
     const HEIGHT: usize = HEIGHT;
-    fn duration(&self) -> Duration<'_> { Duration::Seconds(SLUT as f32) }
+    fn duration(&self) -> Duration<'_> { Duration::Seconds(if self.kort { KORT_LANGD } else { SLUT } as f32) }
     fn audio(&self) -> AudioMap<'_> {
         AudioMap::from([
             // jingeln: resa-jingel-f (ElevenLabs Music, bara instrument, vald av Sanna 21/12: "f"); 1,3 dB starkare än C, så lite lägre
@@ -266,6 +290,7 @@ impl Video for Intro {
         ])
     }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let mut frame = frame;
         let t = frame.seconds() as f64;
         let (sc, kam) = self.stall(t);
         let bild = self.renderer.render(&sc, &kam);
@@ -276,6 +301,9 @@ impl Video for Intro {
         let tider = kr::Tider { inn: [T_RIT[0] - 0.45, T_RIT[0]], rit: T_RIT, vanta: [T_RIT[1], T_RIT[1] + 0.8], ut: [T_TUT + 0.1, T_TUT + 0.9] };
         let kritan = kr::krita_fas_fran(t, &tider, pa_vag(S_RIT0), pa_vag(self.s_krita(t)), pa_vag(self.slut), [1700., 330.], [2100., 60.])
             .map(|f| kr::krita_bild(ctx, f.x, f.y, f.v, 0.36));
+        let (kritan, namn_pa) = if self.kort { (None, false) } else { (kritan, true) };
+        if self.kort { let p = skarm(self.buss, vec3(-0.1, 0.2, 0.06)); println!("NALLEN {} {:.1} {:.1}", frame.index, p[0], p[1]); }   // irisens mitt
+        let marke = if !namn_pa { Svgr::empty() } else { self.marke(&mut frame, ctx, t, skarm(self.ikon, vec3(0., KORT_H * 0.98, 0.))) };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width={WIDTH} height={HEIGHT} viewBox="0 0 1920 1080">
             <defs>
                 <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74BDEE" /><stop offset="0.55" stop-color="#CDEAF8" /><stop offset="1" stop-color="#F2F8F4" /></linearGradient>
@@ -288,6 +316,7 @@ impl Video for Intro {
             <rect width="1920" height="1080" fill="url(#himmel)" />
             <rect width="1920" height="1080" filter="url(#korn)" opacity="0.16" />
             <image href={bild.href()} x="0" y="0" width="1920" height="1080" />
+            {marke}
             {Svgr::from(kritan)}
         </svg>)
     }

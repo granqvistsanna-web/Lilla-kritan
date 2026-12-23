@@ -71,6 +71,19 @@ Sanna 2026-11-20: *"outline, then picture"*. Det är ritintrots sätt (`ritintro
 
 **Konturen görs av sig själv.** `python3 produktion/youtube/alfabet/kontur-bild.py <bild> <bild>-kontur.json` spårar färgytan i bilden (det vita räknas bort) och skriver banan i bildens pixlar. Pälsdjur med spetsiga öron (katten) får en kontur som följer pälsen, inte den vita kanten: `kontur.py --krymp 28 --slat 2 --max 70` (E, 2026-11-25), annars blir öronen runda och djuret svårt att gissa. Scenen läser den med `kontur()` och räknar om den med samma mått som bilden (`bild: [fil, bredd, höjd, höjd i teckningens mått, nederkant]`). En ny bild behöver alltså inga handgjorda streck, och teckningen har alltid samma form som bilden (minnet *Teckningen som bilden*). För en riggad figur spåras den hela bilden som riggen är delad ur (`elsa-faceless.png`).
 
+## Musiken från Q, och lugnare tempo som togs bort (Sanna 2026-12-23)
+
+- **Musiken (Sannas val 2026-12-23, alla nya filmer, Q–Ö har den):** ett enda spår, `gissa-ljudet/glad/gissa-glad-plockig.m4a` (4:13, 76 BPM, sömlös), från introt genom klossleken på 0,52 (samma nivå som den gamla bädden på 0,26) och under hej då på 0,3. Ersätter `abc-bad-lang` (62 s, började om 3–4 gånger) och `stada-radion-slinga`. Discot är kvar: `disco-funkig` på 0,55 (var 0,75; *"disco is ok"*).
+- **Tempot är oförändrat.** Ett lugnare och längre tempo (0,5 s luft efter varje replik, 4 s tänkpaus, effekter × 0,8, mindre jubel, två lugna stunder utan Malin, ca 35 s längre) provades i Q, R, S, X, Y, Å och Ö och togs bort samma dag: *"revert calmer pace"*. Lägg inte in det igen utan att Sanna ber om det.
+
+## Det som ritas fel: nytt varje gång (Sanna 2026-12-23)
+
+*"Wrong animals such as ko are not overused, different wrong things every time in new videos."* **Välj en sak som ingen annan bokstav har som fel**, och kolla listan först:
+
+gris D H K P · katt E G M O · ko B F L · bil A N · boll C · glass J · potta I · kudde Q · halsduk R · måne S · groda T · sol U · badanka V · vante W · pensel X · hink Y · såpbubbla Z · pulka Å · ballong Ä · badboll Ö
+
+(Q, R, X, Y, Å och Ö byttes 2026-12-23, de hade ko, boll, potta, glass, bil och gris.)
+
 ## Djurbilderna
 
 Djur som inte är kompisen (ekorren, katten) är **vanliga små djur från sidan**, i samma stil som emun, enhörningen och duvan: knubbiga, platt kritfyllning, vit klistermärkskant, inget öga i bilden. Inte figurer på två ben (Sanna 2026-11-20: *"en liten ekorre som vanligt"*, *"samma sak med katt"*). Ögat ritas i kod och blinkar, och kritan ritar det efter konturen. **Djuren ska kunna röra sig lite** (Sanna 2026-11-20): be Flow om en version av samma bild utan svans och ben ("ONLY REMOVE the tail and the legs, close the body with its own outline"), klipp delarna med `verktyg/delar_diff.py <mapp> <namn> <kant> del@x,y …` (varje del är skillnaden mellan bilden med och utan delar, så de blir hela och utan flisor av kroppens kant; `<X`/`>X` delar ett benpar, `!fram` för delar framför kroppen som ekorrens arm och närmsta fot; långa rötter och jämn kant görs automatiskt) och lägg in dem som `delar: [[del, ledx, ledy, 'svans' | 'tass' | 'fot' | 'benA' | 'benB']]` (se `ledder()` i E). Små vinklar: svans ±3°, tassar och ben ±7°. Katten går med benen i diagonala par (`benA`/`benB`). **Svansen ska svänga in i kroppen som i bilden:** klipp den ända ner till kroppen (inte rakt av högre upp, då blir roten en vågrät fot) och ge den rot längs sin egen axel (`langre_rot.py … --axel`); leden där den möter kroppen (katten 240, 492). **Munnen ritas i kod** (Sanna 2026-11-21): `smil: [path i bildens pixlar, färg, bredd]`, ett litet leende under nosen från sidan, mörkbrun på ljusa djur och krämvit på svarta (katten). Använd de andra ABC-djuren som stilreferenser i Flow (Nano Banana, 0 krediter). Den som ska titta mot kompisen spegelvänds innan den klipps ut.
@@ -198,7 +211,7 @@ Malins repliker och ordningen hon säger orden i är desamma. Scenen blir ca 1,5
 
 **Små bilder blir suddiga i närbild.** D:s dörr var ett urklipp på 600 px och såg suddig ut (ABC-d3 2:14). Enkla saker ritas i kod i stället (`DORR_KOD`, `kod:` i `SAKER`): samma form och mått som urklippet, så att kritans kontur stämmer, skarpa kanter, vit klistermärkeskant, lätta kritdrag och ett svagt korn. Vaxfiltret (`#vax`) blev för brusigt på stora ytor.
 
-**Bädden** är `abc-bad-lang.m4a` (62 s, ersätter `gissa-bad.m4a`), på 0,38 i introt och berättelsen (var 0,5; Sanna 2026-11-25, E 0:33: musiken för hög under Malin).
+**Bädden** (förut, se *Musiken från Q* för den nya) är `abc-bad-lang.m4a` (62 s, ersätter `gissa-bad.m4a`), på 0,38 i introt och berättelsen (var 0,5; Sanna 2026-11-25, E 0:33: musiken för hög under Malin).
 
 **Ljud.** Kompisar utan eget läte i ljudbanken (elefanten, dinon) låter med björnens `brum-glad` tills vidare.
 

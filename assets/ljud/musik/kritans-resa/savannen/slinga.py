@@ -1,8 +1,9 @@
 """savann-badd-X.mp3 → savann-badd-X-lang.m4a: jämn nivå och loopad på taktslaget, 5:00. python3 slinga.py a|b"""
 import subprocess,os,sys,numpy as np
 from scipy.ndimage import gaussian_filter1d
-os.chdir(os.path.dirname(os.path.abspath(__file__))); SR=44100; X=sys.argv[1]; SLAG={'a':60/80,'b':60/84}[X]; LANGD=300
-x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'savann-badd-{X}.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float)
+os.chdir(os.path.dirname(os.path.abspath(__file__))); SR=44100; X=sys.argv[1]; SLAG={'a':60/80,'b':60/84}[X]; NAMN=sys.argv[2] if len(sys.argv)>2 else 'savann-badd';      # ../isen/isen-badd för 106
+LANGD=300
+x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{NAMN}-{X}.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float)
 h=441; m=x.mean(1); E=np.sqrt((m[:len(m)//h*h].reshape(-1,h)**2).mean(1)); on=np.maximum(np.diff(np.log(E+1e-4),prepend=0),0); on[0]=0; on=gaussian_filter1d(on,1.5)      # anslag, 100/s
 # skarven: slutet av slingan (a) ska låta som början (b): jämför klang och anslag 3 s runt varje kandidat
 F=2048; hop=h; fr=lambda t0,n:np.array([np.abs(np.fft.rfft(m[int(t0*SR)+i*hop*4:][:F]*np.hanning(F)))[:400] for i in range(n)])
@@ -23,7 +24,7 @@ skarvar=[]
 while len(ut)<LANGD*SR+n:
     s=len(ut)-n; skarvar.append(round(s/SR,2)); ny=y[ib:ia+n].copy(); ut[s:]=ut[s:]*np.cos(w)+ny[:n]*np.sin(w); ut=np.vstack([ut,ny[n:]])
 ut=ut[:LANGD*SR]; ut*=.8/abs(ut).max(); print('skarvar vid',skarvar)
-subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','aac','-b:a','256k',f'savann-badd-{X}-lang.m4a'],input=ut.astype(np.float32).tobytes(),check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','aac','-b:a','256k',f'{NAMN}-{X}-lang.m4a'],input=ut.astype(np.float32).tobytes(),check=True)
 u=ut.mean(1); k=len(u)//(3*SR); print('dB per 3 s',*(20*np.log10(np.sqrt((u[:k*3*SR].reshape(k,-1)**2).mean(1))+1e-6)).round().astype(int))
 e=np.sqrt((u[:len(u)//4410*4410].reshape(-1,4410)**2).mean(1)); 
 for s in skarvar: i=int(s*10); print('runt',s,(20*np.log10(e[i-8:i+12])).round().astype(int))
