@@ -1,5 +1,5 @@
 {
- "at": 1797984115,
+ "at": 1797984118,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -47,14 +47,6 @@
    "koad": 1797981315,
    "start": 1797983394,
    "slut": 1797983801,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-r-recept-3",
-   "vad": "kort bit",
-   "koad": 1797982217,
-   "start": 1797982925,
-   "slut": 1797983006,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797984030,
-   "start": 1797984030
+   "start": 1797984030,
+   "slut": 1797984117,
+   "kod": 0
   },
   {
    "text": "rendera-rutor.sh",
