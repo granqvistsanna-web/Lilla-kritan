@@ -1,5 +1,5 @@
 {
- "at": 1798028051,
+ "at": 1798028141,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -31,14 +31,6 @@
    "koad": 1798024283,
    "start": 1798024782,
    "slut": 1798026437,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/bilderbok-outro",
-   "vad": "sätter ihop",
-   "koad": 1798024384,
-   "start": 1798024535,
-   "slut": 1798024782,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1798026830,
-   "start": 1798028051
+   "start": 1798028051,
+   "slut": 1798028141,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs",
