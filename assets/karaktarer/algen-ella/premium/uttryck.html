@@ -17,7 +17,7 @@
   <defs>
     <filter id="boil" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280">
       <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
-      <feDisplacementMap in="SourceGraphic" scale="5"/>
+      <feDisplacementMap id="boilskala" in="SourceGraphic" scale="2.5"/>
     </filter>
   </defs>
   <rect width="1920" height="1080" fill="#f6efe3"/>
@@ -28,6 +28,7 @@
 <script src="../../../../verktyg/rigg-motor.js"></script>
 <script src="../../../../verktyg/rigg-three.js"></script>
 <script>
+// Bilderna i cut-krita/ är cut-tunn/ med mjuka kritskuggor och kritljus målade i vaxstreck (Sannas val "soft" 2026-12-23), gjorda med skript/kritskugga.py.
 // Vridpunkter ur ella-rigg.json (verktyg/rund_delar.py ella). Öron, svans och ben är konstens egna delar med lång rundad rot i samma krita;
 // armarna är ritade i ett stycke med konstens bruna kontur, vridpunkten 12 px innanför kroppens kant.
 // Armar flyger inte (art-direction-v2): mellan vila och uppe (GOM.fran–GOM.till grader) glider armen in bakom kroppen
@@ -104,9 +105,10 @@ const UTTRYCK = {
 // lyft hela figuren upp (−) i px, skuggan krymper · svans svansens vinkel i grader · x hela figuren åt sidan i px
 // boj kroppen böjer sig från fötterna i grader (+ åt höger): huvudet lutar sig dit, fötterna står kvar platt (luta vrider hela figuren)
 // bada 0–1: båda armarna ut på riktningens sida (riktningsposerna, håller, når); utan den vänder rikt bara ansiktet, magen och öronen
-const POSE0 = { luta: 0, rikt: 0, upp: 0, bred: 0, strack: 0, sank: 0, armar: [0, 0], fram: [0, 0], oron: [0, 0],
-  benFram: 0, ben: [0, 0], benY: [0, 0], benS: [0, 0], lyft: 0, svans: 0, x: 0, klapp: 0, gang: 0, sving: 0, armY: 0, hand: 0, gnista: 0, skak: [0, 0], nick: [0, 0], boj: 0, bada: 0,
-  borste: 0, borstV: 0, borstX: -1, borstY: 0, borstNer: 0, skum: 0 };
+const POSE0 = { hand2: [0, 0], luta: 0, rikt: 0, upp: 0, bred: 0, strack: 0, sank: 0, armar: [0, 0], fram: [0, 0], oron: [0, 0],
+  benFram: 0, ben: [0, 0], benY: [0, 0], benX: [0, 0], benS: [0, 0], lyft: 0, svans: 0, x: 0, klapp: 0, gang: 0, sving: 0, armY: 0, hand: 0, gnista: 0, skak: [0, 0], nick: [0, 0], boj: 0, bada: 0,
+  borste: 0, borstV: 0, borstX: -1, borstY: 0, borstNer: 0, skum: 0, ligg: 0, golv: [0, 0],
+  hall: [0, 0], rack: [0, 0], sakV: 0, sakGrepp: 0, sakLager: 1, sakFri: [512, FOTTER, 0], sakMun: 0, sakBett: 0, sakPa: 0, jord: 0, kast: 0, hog: 0 };   // saker i handen (verktyg/rigg-motor.js) · jord 0–1 jord på spaden, kast 0–1 jorden flyger till högen, hog högens storlek
 // borste 0–1 tandborsten i vänstra handen (bildens vänster) · borstV borstens vinkel, vickar · borstX −1 … 1 borsthuvudet över munnens
 // bredd (−1 = mungipan) · borstY −1 övre raden … 1 nedre · borstNer px borsten och handen sänkta · skum 0–1 (verktyg/rigg-motor.js)
 const POSER = {
@@ -123,8 +125,8 @@ const POSER = {
   hurra:     { namn: 'hurra', armar: [80, 80], strack: 0.03, oron: [-6, -6] },   // + jätteglad 20 = 100°: uppe, utanför kroppen (UT)
   magen:     { namn: 'händer på magen', armar: [-72, -72], fram: [1, 1], klapp: 40 },   // händerna vid magens kanter (korta armar)
   blyg:      { namn: 'blyg', armar: [-25, -25], bred: -0.03, strack: -0.03, luta: -1.5, boj: -3.5, upp: -0.4, oron: [8, 4] },
-  // sitter: rumpan ner på golvet, benen kvar där de står och snett utåt, så att fötterna tittar fram vid sidorna; svansen ligger på golvet
-  sitter:    { namn: 'sitter', ben: [14, 14], benY: [-84, -84], sank: 84, bred: 0.05, strack: -0.02, armar: [6, 6], svans: -16 },
+  // sitter: rumpan ner på golvet, benen snett utåt, så att klövarna sticker ut vid sidorna och vilar på golvet (fötterna göms aldrig helt, Sanna 2026-12-23); svansen ligger på golvet
+  sitter:    { namn: 'sitter', ben: [32, 32], benY: [-75, -75], benX: [-25, 25], sank: 84, bred: 0.05, strack: -0.02, armar: [6, 6], svans: -16 },
   strack:    { namn: 'sträcker på sig', strack: 0.04, sank: -6, benS: [0.06, 0.06], armar: [95, 95], oron: [-5, -5] },
   huka:      { namn: 'hukar (före hopp)', strack: -0.08, bred: 0.05, ben: [6, 6], armar: [-10, -10], oron: [6, 6] },
   stampar:   { namn: 'stampar', ben: [0, 8], benY: [0, -16], luta: -2 },
@@ -151,16 +153,36 @@ const blanda = blandare(NEUTRAL, UTTRYCK), blandaPose = blandare(POSE0, POSER), 
 // Tandborsten: armens vilovinkel och längd (klapparm.py) och borstens lutning (grader, snett upp mot munnen).
 const BORSTE = '../../../rekvisita/tandborsten/cut/tandborsten.png', BORSTARM = { axel: 130, L: 125, lut: -20 };
 
+// Leder (Sanna 2026-12-23): benet böjs i knät (åtta smala skivor, så att böjen blir rund) och hoven vrids i ankeln, handhoven i handleden.
+// Skivorna är samma målade bild, klippt tvärs över delen; varje skiva ligger i den förra och vrids kring sin egen skarv.
+// Armen själv är fortfarande ett rakt målat stycke.
+const KNA = 848, ANKEL = 880, LAR = KNA - 806, VAD = ANKEL - KNA;
+const KNASNITT = [833, 837, 841, 845, 849, 853, 857, 861].map(y => [y, 'kna']), ANKELSNITT = [867, 871, 875, 879, 883].map(y => [y, 'ankel']);
+const LED = { 'leg-l': { p: [434, 0], v: 0, snitt: [...KNASNITT, ...ANKELSNITT] },
+  'leg-r': { p: [604, 0], v: 0, snitt: [...KNASNITT, ...ANKELSNITT] },
+  'arm-l': { p: [257, 560], v: 54, snitt: [[54, 'hand'], [59, 'hand'], [64, 'hand']] }, 'arm-r': { p: [758, 560], v: -54, snitt: [[54, 'hand'], [59, 'hand'], [64, 'hand']] } };
+const ledBild = (n, fil, id) => { const L = LED[n], bild = `<image href="cut-krita/ella-${fil}.png" width="1024" height="1024"/>`, ks = [-3000, ...L.snitt.map(s => s[0]), 3000];
+  const bit = i => `<g clip-path="url(#led-${id}-${n}-${i})">${bild}</g>` + (i < L.snitt.length ? `<g class="${L.snitt[i][1]}-${n.slice(-1)}" data-x="${L.p[0]}" data-y="${L.p[1]}" data-v="${L.v}" data-s="${L.snitt[i][0]}">${bit(i + 1)}</g>` : '');
+  return bit(0); };
+const ledKlipp = id => Object.entries(LED).map(([n, L]) => { const ks = [-3000, ...L.snitt.map(s => s[0]), 3000];
+  return ks.slice(0, -1).map((a, i) => `<clipPath id="led-${id}-${n}-${i}"><rect x="-1500" y="${a - (i ? 0.7 : 0)}" width="3000" height="${ks[i + 1] - a + 6}" transform="translate(${L.p[0]} ${L.p[1]}) rotate(${L.v})"/></clipPath>`).join(''); }).join('');
+const ledVrid = (fig, klass, grader) => { const e = fig.querySelectorAll('.' + klass), per = klass.startsWith('kna') ? KNASNITT.length : klass.startsWith('hand') ? 3 : ANKELSNITT.length;
+  e.forEach(g => { const { x, y, v, s } = g.dataset, a = v * Math.PI / 180, px = +x - Math.sin(a) * s, py = +y + Math.cos(a) * s; g.setAttribute('transform', `rotate(${grader / per} ${px} ${py})`); }); };
+
+// Sovställningen på sidan (Sanna 2026-12-23): benens lår, knä och ankel (grader), benens höjd (px), ansiktets vridning, tyngden [bredare, lägre], golvets y
+// arm: den undre armen [grader upp, x, y] bakom kroppen, som en kudde under huvudet
+const SOVLIGG = { lar: [4, 8], kna: [24, 34], ankel: 12, benY: [-24, -14], ansikte: 34, tyngd: [0.04, 0.1], golv: 909, arm: [112, 34, -80] };
+
 function figur(x, y, skala) {                 // en älg med fötterna i (x, y)
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), id = document.querySelectorAll('#figurer > g').length;
-  const del = (n, fil = n) => `<image class="${n}" href="cut-tunn/ella-${fil}.png" width="1024" height="1024"/>`;
+  const del = (n, fil = n) => /^(arm|leg)-/.test(n) ? `<g class="${n}">${ledBild(fil.slice(0, 5), fil, id)}</g>` : `<image class="${n}" href="cut-krita/ella-${fil}.png" width="1024" height="1024"/>`;
   g.setAttribute('transform', `translate(${x} ${y}) scale(${skala}) translate(-512 ${-FOTTER})`);
   // arm-l2/arm-r2: kopior av armarna för riktningsposen (båda armarna ut på samma sida, den ena under den andra).
-  g.innerHTML = `<ellipse class="skugga" cx="512" cy="${FOTTER - 18}" rx="300" ry="34" fill="#000" opacity="0.1"/>
+  g.innerHTML = `<defs>${ledKlipp(id)}</defs><ellipse class="skugga" cx="512" cy="${FOTTER - 18}" rx="300" ry="34" fill="#000" opacity="0.1"/>
     <g class="figuren">${['horn-l', 'horn-r', 'ear-l', 'ear-r', 'leg-l', 'leg-r'].map(n => del(n)).join('')}
     ${del('arm-l2', 'arm-l')}${del('arm-r2', 'arm-r')}${del('arm-l')}${del('arm-r')}
-    <g class="kropp"><image href="cut-tunn/ella-body-tom.png" width="1024" height="1024"/>
-    <g><g class="drag"><image href="cut-tunn/ella-nos.png" width="1024" height="1024"/>
+    <g class="kropp"><image href="cut-krita/ella-body-tom.png" width="1024" height="1024"/>
+    <g><g class="drag"><image href="cut-krita/ella-nos.png" width="1024" height="1024"/>
     ${KINDER.map(([x, y]) => `<ellipse class="kind" cx="${x}" cy="${y}" rx="34" ry="22" fill="${KIND}"/>`).join('')}
     ${OGON.map((_, i) => `<g class="oga">
       <clipPath id="lock-${id}-${i}"><path class="lockklipp" d="M-40 -26 H40 V60 H-40Z"/></clipPath>
@@ -188,7 +210,10 @@ function figur(x, y, skala) {                 // en älg med fötterna i (x, y)
 function rita(fig, f, p = POSE0) {
   const q = s => fig.querySelector(s), alla = s => [...fig.querySelectorAll(s)];
   const r = Math.max(-1, Math.min(1, p.rikt + (fig.riktning || 0))), a = Math.abs(r), sida = Math.sign(r);   // −1 vänster, 1 höger
-  const u = p.upp, sx = 1 + p.bred, sy = f.strack + p.strack, sank = p.sank;
+  // Knäna: när kroppen trycks ihop (huk, landning) sjunker höften kna px och knäna går utåt, fötterna står kvar platt
+  const lagt = Math.max(0, Math.min(1, Math.max(Math.abs(p.ligg) / 20, -p.benY[0] / 40, -p.benY[1] / 40)));   // sitter, ligger eller lyfter foten: ingen huk
+  const knaPx = Math.min(3.5, 45 * Math.max(0, -p.strack)) * (1 - lagt);
+  const u = p.upp, sx = 1 + p.bred, sy = f.strack + p.strack, sank = p.sank + knaPx;
   // Kroppen sträcks från fötterna och breddas kring mitten, så öron och armar flyttas med.
   const lyft = y => -(sy - 1) * (FOTTER - y) + sank;
   // Borsten leds av munnen: borsthuvudets plats (mal) och handens (grepp) i figurens ruta, med ansiktets glidning och kroppens sträckning.
@@ -217,8 +242,10 @@ function rita(fig, f, p = POSE0) {
   ['l', 'r'].forEach((n, i) => { const s = i ? -1 : 1, A = f.armar[i] + p.armar[i], vinkel = s * A;
     const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, bak = 1 - p.fram[i];
     const gom = bak * sm((A - GOM.fran) / GOM.ramp) * sm((GOM.till - A) / GOM.ramp), ut = bak * sm((A - UT.fran) / (UT.till - UT.fran));
-    let y0 = lyft(RIGG['arm-' + n][1]) + 20 * p.fram[i] + p.armY - UT.upp * ut;
-    let dx = s * (p.klapp || 70 * p.fram[i]) + s * GOM.in * gom - s * UT.ut * ut;
+    const ledig = p.hall[1 - i] > 0 && !p.hall[i] && !p.fram[i];   // den lediga armen följer inte med in när den andra bär en sak framför magen
+    let y0 = lyft(RIGG['arm-' + n][1]) + 20 * p.fram[i] + (ledig ? 0 : p.armY) - UT.upp * ut;
+    let dx = s * (ledig ? 0 : p.klapp || 70 * p.fram[i]) + s * GOM.in * gom - s * UT.ut * ut;
+    if (i) { dx += p.hand2[0]; y0 += p.hand2[1]; }   // höger hand flyttad längs skaftet (gräva)
     if (!i && p.borste) [dx, y0] = borstArm(p, grepp, BORSTARM, vinkel, RIGG['arm-l'], sx, dx, y0);   // borstarmen följer borsten    // framför kroppen: händerna in på magen (eller ihop, klapp)
     if (p.gang > 0) {     // gången (som förebilden): bakre armen framför kroppen ut över kanten, främre armen tittar fram, de pendlar i otakt
       const sd = sida || 1, bak = (n === 'l') === (sd > 0), g = p.gang;
@@ -233,7 +260,7 @@ function rita(fig, f, p = POSE0) {
     else del('arm-' + n, vinkel, dx + s * IN * aa, y0);
     const syns = nara(n) || aa < 0.98 ? 1 : 0;
     // Armen framför kroppen (rot utan kant) först när den nästan är på plats, annars syns roten när den glider ut över kanten.
-    const vis = p.fram[i] > 0.85 ? (p.hand > 0.5 ? 2 : 1) : 0;   // 0 bakom kroppen, 1 framför, 2 framför med bara handen (riktiga klappen)
+    const vis = p.fram[i] > 0.85 ? (p.hand > 0.5 && !p.hall[i] ? 2 : 1) : 0;   // 0 bakom kroppen, 1 framför, 2 framför med bara handen (riktiga klappen)
     alla('.arm-' + n).forEach((e, j) => e.setAttribute('opacity', (vis === j ? 1 : 0) * syns));
     q('.arm-' + n + '2').setAttribute('opacity', nara(n) && aa > 0 ? 1 : 0); });
   // Klappgnistan: fyra korta kritstreck ut från händerna där de möts, i 0,25 s efter varje klapp (p.gnista 0–1, 0 = ingen).
@@ -244,12 +271,24 @@ function rita(fig, f, p = POSE0) {
     e.setAttribute('opacity', g > 0 && g < 1 ? Math.min(1, 3 * Math.sin(Math.PI * g)) : 0); });
   const lager = (n, fram) => alla('.' + n).forEach((e, j) => e.setAttribute('opacity', (fram > 0.5) === (j === 1) ? 1 : 0));
   lager('leg-l', p.benFram); lager('leg-r', p.benFram);
-  del('leg-l', p.ben[0], 0, sank + p.benY[0], [1, 1 + p.benS[0]]);
-  del('leg-r', -p.ben[1], 0, sank + p.benY[1], [1, 1 + p.benS[1]]);
+  // Ligger på sidan (SOVLIGG): benen glider fram ur kroppen när den tippar och kurar ihop sig, ansiktet vrids lite tillbaka mot tittaren
+  const L0 = Math.max(0, Math.min(1, (Math.abs(p.ligg) / 90 - 0.45) / 0.55)), L = L0 * L0 * (3 - 2 * L0);
+  const D = LAR + VAD - knaPx, t1 = knaPx ? Math.acos((LAR ** 2 + D ** 2 - VAD ** 2) / (2 * LAR * D)) * 180 / Math.PI : 0, t2 = knaPx ? Math.acos((VAD ** 2 + D ** 2 - LAR ** 2) / (2 * VAD * D)) * 180 / Math.PI : 0;
+  const lutning = f.luta + p.luta + 2 * r, sitter = Math.max(0, Math.min(1, (Math.max(...p.ben) - 16) / 8, 1)) || (p.benY[0] < -50 ? 1 : 0);
+  ['l', 'r'].forEach((n, i) => { const s = i ? -1 : 1, lyfts = !p.ligg ? Math.max(0, Math.min(1, -p.benY[i] / 40)) * (1 - sitter) : 0;   // s: + = knät utåt
+    const g = p.gang > 0 ? -Math.sign(r || 1) : s;                                    // i gången går knät framåt i gångriktningen, annars utåt
+    const lar = s * p.ben[i] + s * t1 + g * 12 * lyfts, kna = -s * (t1 + t2) - g * 32 * lyfts;
+    del('leg-' + n, mix(lar, SOVLIGG.lar[i], L), p.benX[i] * (1 - L), sank + mix(p.benY[i], SOVLIGG.benY[i], L), [1, 1 + p.benS[i]]);
+    ledVrid(fig, 'kna-' + n, mix(kna, SOVLIGG.kna[i], L));
+    const platt = -(lar + kna + lutning), slapp = g * 14 * lyfts;                      // foten i golvet står platt, en lyft fot hänger lite
+    ledVrid(fig, 'ankel-' + n, p.ligg || sitter ? SOVLIGG.ankel * L : Math.max(-32, Math.min(32, platt * (1 - lyfts) + slapp)));
+    const A = f.armar[i] + p.armar[i], upp = Math.max(0, Math.min(1, (A - UT.fran) / (UT.till - UT.fran))), kl2 = (a, b, x) => Math.max(a, Math.min(b, x));
+    if (L && !i) { const [g, x, y] = SOVLIGG.arm; del('arm-l', g * L, x + 60 * (1 - L), lyft(RIGG['arm-l'][1]) + y * L); }
+    ledVrid(fig, 'hand-' + n, p.ligg || p.hall[i] || p.rack[i] ? 0 : p.gang > 0 ? 9 * p.sving : s * (1 - p.fram[i]) * (upp * kl2(-18, 18, (A - 90) * 1.4) + (1 - upp) * kl2(-10, 14, (A - 6) * 0.7))); });
 
   // Hela ansiktet (med quinn-nos.png, och nosen) glider med riktningen och blicken.
   const fx = 36 * r, fy = 4 * a - 10 * u;
-  q('.drag').setAttribute('transform', `translate(${fx} ${fy}) rotate(${5 * r} 512 430) translate(512 430) scale(${1 - 0.08 * a} 1) translate(-512 -430)`);
+  q('.drag').setAttribute('transform', `translate(${fx} ${fy}) rotate(${5 * r} 512 430) translate(512 430) scale(${1 - 0.08 * a} 1) translate(-512 -430)${L ? ` rotate(${SOVLIGG.ansikte * L} 512 430)` : ''}`);
   const K = Math.max(0, Math.min(1, f.kawaii)), OG = mix(OGON, KAWAII.ogon, K), OS = mix([1, 1], KAWAII.skala, K);
   const ogon = alla('.oga'), lock = alla('.lock'), klipp = alla('.lockklipp'), glad = alla('.glad'), sov = alla('.sov'), bryn = alla('.bryn');
   alla('.glans').forEach(e => e.setAttribute('opacity', 1 - K)); alla('.glans-k').forEach(e => e.setAttribute('opacity', K));
@@ -288,7 +327,12 @@ function rita(fig, f, p = POSE0) {
   tandmunRita(fig, f, cx, [rx, ry, d, my]);
   borsteRita(fig, p, grepp, mal);   // borsten: handen i greppet, huvudet i målet (stilla posen: mungipan, skymmer högst två tänder)
   kansloRita(fig, f);   // tungan och tårarna (Känslor i verktyg/rigg-motor.js)
-  huvud(fig, p);   // skakar på huvudet / nickar: skak och nick i posen (verktyg/rigg-motor.js)
+  kroppRita(fig, f, p);
+  // tyngden: den liggande kroppen sjunker ihop lite mot golvet (bredare och lägre), så att den vilar i stället för att balansera
+  if (L) { const e = q('.figuren'), y = SOVLIGG.golv; e.setAttribute('transform', `translate(${512 + p.x} ${y}) scale(${1 + SOVLIGG.tyngd[0] * L} ${1 - SOVLIGG.tyngd[1] * L}) translate(${-512 - p.x} ${-y}) ${e.getAttribute('transform')}`); }
+  huvud(fig, p);
+  sakRita(fig, p);   // en sak i handen, bara när figuren har fått en med sakIn
+  if (fig.jord) jordRita(fig, p);   // skakar på huvudet / nickar: skak och nick i posen (verktyg/rigg-motor.js)
 }
 
 const blinka = skapaBlinka(37);   // verktyg/blinka.js, eget frö per figur
@@ -304,11 +348,123 @@ const KLAPP = { v: -105, dv: 30, in: 50, din: 22, ner: 10 };   // som Nickes: ko
 const KLAPPTYP = new URLSearchParams(location.search).get('klapp') === 'kant' ? 'kant' : 'ny';
 const KLAPPNY = { kontakt: [-144, 148], oppen: [-126, 110], y: -10, spets: 32, gnista: [50, 22] };
 // Figurens egna tal för rörelserna i verktyg/rigg-motor.js (det som inte står här är motorns standard).
-const RORELSE = { hopp: { ora: [12, 0.5] }, boj: true, blick: 37 };
+const RORELSE = { trappa: { h: 125, djup: 312, takt: 1.1 }, lagga: { kropp: [511, 525, 268, 300], vinkel: -90, pose: { armar: [0, -84], fram: [0, 1], hand: 1, klapp: 78, armY: -6, upp: -0.3, oron: [-14, 6] } }, hopp: { ora: [12, 0.5] }, boj: true, blick: 37 };
+// Händerna (hovarnas mitt i cut-krita/), greppet framför magen och munnen, för saker i handen (verktyg/rigg-motor.js)
+const HAND = { l: [196, 606], r: [820, 606], kant: 10, byte: [105, -73], fram: [-130, 118, 22], utanpa: true, mun: [511, 492], golv: { luta: -5, boj: -7, strack: -0.1, bred: 0.05, armar: -22 } };
+const PROVSAKER = {
+  apple: () => sakBild('../../../rekvisita/applet-rott/cut/applet-rott-v3-tunn.png', 729, 836, { grepp: [430, 330], greppFram: [110, 600], fot: [360, 805], skala: 0.19, folj: 0, kant: 13,
+    mat: true, mun: [560, 330], bett: [[690, 330, 165], [660, 580, 165]] }),
+  // spaden (rekvisita/spade): båda händerna om D-greppet; jordklumpen ligger på bladet (posens jord)
+  spade: () => sakKod(`<image href="../../../rekvisita/spade/cut/spade.png" width="1024" height="1371"/><g class="jordklump" opacity="0">${jordSvg(512, 1085, 190, 130, 4)}</g>`,
+    { grepp: [505, 200], fot: [511, 1257], skala: 0.36, folj: 0, kant: 12 }),
+};
+// Jord ritad i kod: en ojämn rund klump med några mörka och ljusa kritstreck (prov, ingen rekvisita)
+const jordSvg = (cx, cy, rx, ry, fro, platt = 0) => { let s = fro * 7919 % 233280; const sl = () => (s = (s * 9301 + 49297) % 233280) / 233280, N = 14, pt = [];
+  for (let i = 0; i < N; i++) { const a = i / N * 2 * Math.PI, k = 0.93 + 0.14 * sl(), y = Math.sin(a) * ry * k; pt.push([cx + Math.cos(a) * rx * k, cy + (platt && y > 0 ? y * 0.35 : y)]); }
+  const m = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], st = m(pt[N - 1], pt[0]);
+  const d = `M${st} ` + pt.map((p, i) => `Q${p} ${m(p, pt[(i + 1) % N])}`).join(' ') + 'Z';
+  const streck = Array.from({ length: 12 }, (_, i) => { const a = sl() * 2 * Math.PI, k = 0.7 * Math.sqrt(sl()), x = cx + Math.cos(a) * rx * k, y0 = Math.sin(a) * ry * k, y = cy + (platt && y0 > 0 ? y0 * 0.3 : y0), l = rx * (0.1 + 0.12 * sl());
+    return `<path d="M${x - l} ${y + l * 0.35} L${x + l} ${y - l * 0.35}" stroke="${i % 3 ? '#4f3020' : '#a87650'}" stroke-width="${rx * 0.045}" stroke-linecap="round" opacity="0.6"/>`; }).join('');
+  return `<path d="${d}" fill="#6f4630"/>${streck}`; };
+// Lägger marken runt spaden i figuren: gropen bakom, kanten av jord framför (döljer bladets spets), högen åt höger och klumpen som flyger
+const JORD = { x: 512, y: 962, hog: [905, 948] };
+const jordIn = fig => { const inre = fig.querySelector(':scope > .figuren'), kant = s => `<g stroke="#fff" stroke-width="18" stroke-linejoin="round" paint-order="stroke">${s.split('/>')[0]}/></g>${s}`;
+  inre.insertAdjacentHTML('beforebegin', `<g class="jord-bak"><ellipse cx="${JORD.x}" cy="${JORD.y - 8}" rx="118" ry="24" fill="#3d2519"/></g>`);
+  inre.insertAdjacentHTML('afterend', `<g class="jord-hog">${kant(jordSvg(0, 0, 120, 78, 9, 1))}</g><g class="jord-flyg">${kant(jordSvg(0, 0, 52, 36, 4))}</g><g class="jord-fram">${kant(jordSvg(JORD.x, JORD.y + 14, 138, 34, 6, 1))}</g>`);
+  // det av bladet som är nere i jorden syns inte
+  const id = 'jordklipp' + SAKNR++; inre.insertAdjacentHTML('afterbegin', `<clipPath id="${id}"><rect x="-1000" y="-1000" width="3000" height="${1000 + JORD.y + 8}"/></clipPath>`);
+  fig.querySelectorAll('.sak-plats').forEach(e => e.setAttribute('clip-path', `url(#${id})`));
+  fig.jord = true; };
+const jordRita = (fig, p) => { fig.querySelectorAll('.jordklump').forEach(e => e.setAttribute('opacity', p.jord > 0.5 ? 1 : 0));
+  const h = fig.querySelector('.jord-hog'), f = fig.querySelector('.jord-flyg'), k = p.kast, s = 0.45 + 0.55 * Math.min(1, p.hog);
+  h.setAttribute('transform', `translate(${JORD.hog}) scale(${s})`); h.setAttribute('opacity', p.hog > 0 ? 1 : 0);
+  f.setAttribute('opacity', k > 0 && k < 1 ? 1 : 0);
+  if (k > 0 && k < 1) { const a = fig.kastFran || [760, 760]; f.setAttribute('transform', `translate(${a[0] + (JORD.hog[0] - a[0]) * k} ${a[1] + (JORD.hog[1] - 30 - a[1]) * k * k - 50 * 4 * k * (1 - k) * 0.5}) rotate(${40 * k})`); } };
+// Gräver (4,4 s per tag): lyfter spaden, trycker ner den med knäna, bänder loss, lyfter med jord, svänger åt höger och tippar av, tittar glatt
+const GRAV = { armar: [-123, -88], klapp: 162, y: -20, ner: 40 };   // båda armarna växer ut ur pälsen: vänster hand om greppet, höger ner px längre ner på skaftet
+const gravDel = (tl, n = 0, d = 4.4) => { const T = 4.4 * tl / d, e = (a, b) => mjuk(kl(0, 1, (T - a) / (b - a)));
+  const lyft = e(0.1, 0.65) * (1 - e(0.7, 0.98)), ner = e(0.7, 0.98) * (1 - e(1.75, 2.3)), band = Math.sin(Math.PI * kl(0, 1, (T - 1.15) / 0.6)), upp = e(1.75, 2.3) * (1 - e(3.2, 3.8)), sv = e(2.15, 2.75) * (1 - e(3.2, 3.8)), tipp = e(2.75, 2.98) * (1 - e(3.2, 3.7));
+  const kast = kl(0, 1, (T - 2.88) / 0.36), glad = e(3.1, 3.4) * (1 - e(4.1, 4.4));
+  let f = blanda('neutral', 'glad', 0.45); f = blanda(f, 'jatteglad', glad > 0.5 ? kl(0, 1, (glad - 0.5) * 4) : 0);
+  const titt = mix([0, 12], [11, 8], sv), sakV = 7 * band - 46 * sv - 22 * tipp;
+  return [{ ...f, titt: mix(titt, [0, 0], glad), armar: NEUTRAL.armar }, P({ hall: [1, 0], fram: [1, 1], armar: GRAV.armar, klapp: GRAV.klapp, hand2: [-47 - GRAV.ner * Math.sin(sakV * Math.PI / 180), -36 + GRAV.ner * Math.cos(sakV * Math.PI / 180)],
+    armY: GRAV.y - 16 * lyft - 4 * ner - 8 * upp, sakV, strack: 0.025 * lyft - 0.095 * ner + 0.02 * upp, bred: 0.035 * ner, upp: -0.35 * ner,
+    boj: 1.5 * band * -1 + 4 * sv, luta: 1.5 * sv, rikt: 0.35 * sv, oron: [5 * ner - 4 * upp, 5 * ner - 4 * upp],
+    jord: T > 1.7 && T < 2.88 ? 1 : 0, kast, hog: (n + (T > 3.2 ? mjuk(kl(0, 1, (T - 3.2) / 0.25)) : 0)) / 3 })]; };
+// Äpplet: plockar upp det från marken, tar det framför magen, två tuggor
+const appleSlinga = t => { const T = t % 13.6, o = { fri: [150, FOTTER, 0], boj: HAND.golv };
+  if (T < 2.2) return plockaDel('upp', T, 2.2, o);
+  if (T < 3.2) { const v = sakFramVag(T - 2.2), [f] = plockaDel('upp', 2.2, 2.2, o); return [{ ...f, titt: mix(f.titt, [-6, 9], mjuk(T - 2.2)) }, P({ hall: [1, 0], armar: [v.armar, 0], fram: [v.fram, 0], hand: 1, klapp: v.klapp, armY: v.armY, sakGrepp: v.sakGrepp })]; }
+  if (T < 7.8) return ataDel('bit', T - 3.2, 4.6, { bett: 0 });
+  return ataDel('bit', Math.min(T - 7.8, 4.6), 4.6, { bett: 1 }); };
+// ---- Rutschkanan med stegen, och gungan ----
+// Både rörelsen (ROR, [f, p]) och hur hela figuren flyttas (flytt(t) → [dx, dy, grader, skala] i scenens px) räknas här; sidan
+// (?rorelse=rutschkana | gunga) ritar sakerna. Hela rekvisita/rutschkana-gul-v2 används, speglad (stegen till vänster): x bildens vänsterkant,
+// golv marken, K bildens skala, S figurens. Mått i bildens px: pinnar = stegpinnarnas överkant nerifrån och plattformen, mitt = stegens mitt, w = skarven ränna/plattform.
+const LEK = { S: 0.4, K: 0.64, x: 180, golv: 1015, R: 262, takt: 1.1, fram: 50, w: 1340, bredd: 1863, fot: 1133, mitt: 1582, pinnar: [951, 775, 601, 426, 236] };
+{ const L = LEK, X = x => L.x + (L.bredd - x) * L.K, Y = y => L.golv - (L.fot - y) * L.K;
+  L.steg = [-L.fram, ...L.pinnar.map(y => (L.fot - y) * L.K / L.S - 6)]; L.H = L.steg[5]; L.start = X(L.mitt); L.sid = 85;   // sid: två små steg åt höger på plattformen (scenens px)
+  // rännans överkant uppmätt i bilden; baken ligger 16 px bakom kanten
+  const bad = [[1255, 138], [1140, 161], [1040, 209], [940, 287], [840, 405], [740, 555], [640, 704], [540, 819], [440, 893], [340, 929], [240, 939], [140, 942]].map(([x, y]) => [X(x), Y(y) + 16]), r = L.S * L.R;
+  // kroppens mitt: en cirkel (magen nertill) som rullar längs rännan, alltid ovanpå botten; jämnad och delad i lika långa bitar
+  let c = bad.map((p, i) => { const a = bad[Math.max(0, i - 1)], b = bad[Math.min(bad.length - 1, i + 1)], v = Math.atan2(b[1] - a[1], b[0] - a[0]); return [p[0] + Math.sin(v) * r, p[1] - Math.cos(v) * r, v * 180 / Math.PI]; });
+  for (let n = 0; n < 4; n++) c = c.flatMap((p, i) => i ? [mix(c[i - 1], p, 0.25), mix(c[i - 1], p, 0.75)] : [p]).concat([c[c.length - 1]]);
+  const s = [0]; for (let i = 1; i < c.length; i++) s.push(s[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]));
+  L.vag = u => { const S1 = u * s[s.length - 1]; let i = s.findIndex(v => v >= S1); i = Math.max(1, i); return mix(c[i - 1], c[i], (S1 - s[i - 1]) / ((s[i] - s[i - 1]) || 1)); }; }
+const RT = (() => { const upp = 0.6 + 5 * LEK.takt, ga = upp + 0.3, sitt = ga + 1, ak = sitt + 1.3, slut = ak + 2.5, res = slut + 0.5, hopp = res + 0.4; return { upp, ga, sitt, ak, slut, res, hopp, LANGD: hopp + 0.6 + 1.6 }; })();
+// Klättrar på stegen, en pinne per takt: ena handen sträcks upp längs stolpen, motsatta klöven kliver ut åt sidan och upp på nästa pinne,
+// älgen drar sig upp med armarna och andra klöven följer efter (den hänger högst 40 px, benen är korta och pinnarna långt isär).
+const klattraUpp = (f, p, tl) => { const L = LEK, n = 5, T = kl(0, n * L.takt, tl), k = Math.min(n - 1, Math.floor(T / L.takt)), u = T / L.takt - k, e = (a, b) => mjuk(kl(0, 1, (u - a) / (b - a)));
+  const a = L.steg[k], b = L.steg[k + 1], s = k % 2, Y = mix(a, b, e(0.24, 0.86)), hF = mix(a, b, e(0.1, 0.56)), hB = Math.max(mix(a, b, e(0.46, 0.94)), Y - 40), by = [0, 0], sid = s ? 1 : -1;
+  by[1 - s] = Y - hF; by[s] = Y - hB;
+  const lyft = by.map(v => kl(0, 1, -v / 160)), ner = k === n - 1 ? 1 - e(0.7, 1) : 1, in0 = k ? 1 : e(0, 0.3);
+  const arm = [0, 1].map(j => (j === s ? mix(k ? KLATTER.grepp : 0, KLATTER.upp, e(0, 0.3)) : k ? mix(KLATTER.upp, KLATTER.grepp, e(0.2, 0.8)) : KLATTER.grepp * in0) * ner);
+  const sd = mix(k ? -sid : 0, sid, e(0, 0.35)) * ner, res = puls(u, 0.24, 0.86);
+  return [{ ...f, titt: [3 * sd, -8 * ner] }, { ...p, golv: [Y, L.steg[0], 1 - mjuk(kl(0, 1, (Y - L.steg[0]) / 200))], benY: by, benX: [-80 * lyft[0], 80 * lyft[1]], ben: lyft.map(v => 24 * v), armar: arm,
+    strack: 0.014 * res - 0.018 * puls(u, 0.12, 0.34), boj: 1.5 * sd, oron: [5 * res, 5 * res] }]; };
+const KLATTER = { upp: 112, grepp: 84 };
+// sittande ben: klövarna sticker ut ur kroppens kant i vinkeln v och h (grader från rakt ner), så att de alltid syns
+const sittBen = (v, h, R = 226) => ({ ben: [v, h], benX: [v, h].map((g, i) => (i ? -1 : 1) * (78 - R * Math.sin(g * Math.PI / 180))), benY: [v, h].map(g => -240 + R * Math.cos(g * Math.PI / 180)) });
+const rutschU = T => 1 - (1 - kl(0, 1, (T - RT.ak) / 2.5) ** 1.9) ** 1.7;
+const rutschSlinga = t => { const T = t % RT.LANGD, L = LEK, e = (a, b) => mjuk(kl(0, 1, (T - a) / (b - a)));
+  const f0 = blanda('neutral', 'glad', 0.5), b = P({ golv: [L.steg[0], L.steg[0], 1] }), topp = P({ golv: [L.H, L.H, 0] });
+  if (T < 0.6) return [blinka({ ...f0, titt: [0, -8 * e(0.15, 0.45)] }, t), b];
+  if (T < RT.upp) { const [f, p] = klattraUpp(f0, b, T - 0.6); return [blinka(f, t), p]; }
+  if (T < RT.ak) { const f = { ...blanda(f0, 'jatteglad', puls(T, RT.sitt + 0.5, RT.ak - 0.1)), titt: [10 * e(RT.upp, RT.upp + 0.3), 6 * e(RT.upp, RT.upp + 0.3)] }, [g, q] = sattaSig(f, topp, T - RT.sitt, 0.9), st = i => 34 * puls(T, RT.ga + 0.4 * i, RT.ga + 0.4 + 0.4 * i);
+    const s = e(RT.sitt + 0.1, RT.sitt + 0.6), sb = sittBen(46 + 8 * s, 46), lagg = (a, b) => mix(a, b, s);
+    return [blinka(g, t), { ...q, ben: lagg(q.ben, sb.ben), benX: lagg(q.benX, sb.benX), benY: lagg([q.benY[0] - st(1), q.benY[1] - st(0)], sb.benY), strack: q.strack - 0.04 * puls(T, RT.sitt - 0.18, RT.sitt + 0.12) - 0.03 * puls(T, RT.sitt + 0.55, RT.sitt + 0.95) }]; }
+  if (T < RT.res) { const k = e(RT.ak + 0.35, RT.ak + 0.75) * (1 - e(RT.slut, RT.slut + 0.45)), [g, q] = sattaSig({ ...f0, titt: mix([10, 8], [0, 0], e(RT.ak + 0.4, RT.ak + 0.8)) }, topp, 9, 1.4), fart = Math.sin(Math.PI * kl(0, 1, (T - RT.ak) / 2.5));
+    return [blanda(g, 'jatteglad', k), { ...q, golv: [L.H, L.H, 0], ...(b => sittBen(54 - 4 * b + 1.05 * LEK.vag(rutschU(T))[2] * b, 46 + 4 * b, 226 + 0.8 * LEK.vag(rutschU(T))[2] * b))(e(RT.ak, RT.ak + 0.4)),   // klövarna ovanför rännans kant, den övre högre i backen
+      armar: mix(q.armar, [80 + 0.75 * LEK.vag(rutschU(T))[2], 80], k), oron: [-10 * fart, -10 * fart], boj: -3 * fart, strack: q.strack - 0.02 * puls(T, RT.slut - 0.35, RT.slut + 0.3) }]; }
+  const [g, q] = sattaSig(f0, topp, T - RT.res, 1.1, true), lu = kl(0, 1, (T - RT.hopp) / 0.6), land = puls(T, RT.hopp + 0.55, RT.hopp + 0.95), huk = puls(T, RT.hopp - 0.25, RT.hopp + 0.1);
+  const ut = 1 - e(RT.res, RT.hopp + 0.35);
+  return [blinka(blanda(g, 'jatteglad', e(RT.hopp + 0.3, RT.hopp + 0.6)), t), { ...q, ben: q.ben.map(v => v + 18 * ut), benY: q.benY.map(v => v - 38 * ut), benX: [q.benX[0] - 45 * ut, q.benX[1] + 45 * ut], golv: [L.H, L.H, e(RT.hopp + 0.4, RT.hopp + 0.6)], strack: q.strack - 0.05 * huk - 0.06 * land + 0.03 * Math.sin(Math.PI * lu), bred: q.bred + 0.035 * land }]; };
+rutschSlinga.flytt = t => { const T = t % RT.LANGD, L = LEK, hem = [L.start, L.golv - L.S * (L.H + L.R)]; if (T < RT.ga) return [0, 0, 0, 1];
+  const gick = L.sid * (mjuk(kl(0, 1, (T - RT.ga) / 0.4)) + mjuk(kl(0, 1, (T - RT.ga - 0.4) / 0.4))) / 2, upp = kl(0, 1, (T - RT.sitt) / 0.65), v0 = L.vag(0);   // hoppar upp på rännans början
+  if (T < RT.ak) return [mix(gick, v0[0] - hem[0], mjuk(upp)), mix(0, v0[1] - hem[1], mjuk(upp)) - 26 * Math.sin(Math.PI * upp), 0.35 * v0[2] * mjuk(upp), 1];
+  const c = L.vag(rutschU(T)), hu = kl(0, 1, (T - RT.hopp) / 0.6), h = mjuk(hu);
+  return [c[0] - hem[0] + 200 * h, mix(c[1] - hem[1], L.S * L.H, h) - 75 * Math.sin(Math.PI * hu), 0.35 * c[2] * (1 - mjuk(kl(0, 1, (T - RT.slut + 0.4) / 0.5))), 1]; };
+// Gungan framifrån (rekvisita/gungstallning, den röda gungan, B gånger så bred, BY så tjock, lägre och mitt i ställningen; i bilden ligger sitsen på y 906): den gungar mot tittaren (större, benen fram) och bort (mindre). Allt räknas ur
+// repets vinkel v. Måtten är bildens px: repen fästa i bommen (y0), sitsens mitt (x, sits), händerna om repen.
+const GUNGA = { x: 909, B: 2.07, BY: 1.5, y0: 170, sits: 985, L: 815, S: 0.84, bas: 830, max: 30, T: 2.6, delay: 0.8 };
+const gungaLage = t => { const T = t % 15.6, ut = mjuk(kl(0, 1, (T - 0.6) / 5)) * (1 - mjuk(kl(0, 1, (T - 11.4) / 4))), w = 2 * Math.PI * (T - 0.6) / GUNGA.T, v = -GUNGA.max * ut * Math.sin(w), r = v * Math.PI / 180;
+  return { v: v / GUNGA.max, ut, k: 1 / (1 - Math.sin(r) / 4), y: GUNGA.sits - GUNGA.L * (1 - Math.cos(r)) }; };   // v + = fram mot tittaren
+const gungSlinga = t => { const { v, ut } = gungaLage(t), fr = Math.max(0, v), ba = Math.max(0, -v);
+  return [blinka(blanda('glad', 'jatteglad', kl(0, 1, (ut - 0.75) / 0.2) * kl(0, 1, (v + 0.2) * 2.5)), t), P({ armar: [86, 86], golv: [0, 0, 0], upp: 0.35 * fr - 0.3 * ba, ben: [4 + 10 * fr, 4 + 10 * fr], benY: [14 - 20 * fr, 14 - 20 * fr], benS: [0.1 * fr - 0.25 * ba, 0.1 * fr - 0.25 * ba],
+    strack: 0.02 * fr - 0.02 * ba, oron: [-7 * v, -7 * v] })]; };
+// En fot som lyfts högt (trappan) går ut åt sidan om kroppen, så att den aldrig göms helt; den går tillbaka när kroppen kommer efter
+const fotUt = ([f, p]) => { const l = p.benY.map(v => kl(0, 1, (-v - 25) / 100)); return [f, { ...p, benX: [-125 * l[0], 125 * l[1]], ben: p.ben.map((v, i) => v + 30 * l[i]) }]; };
 const ROR = {
   ...kanslorRorelser(),
   ...rorelser(),
   borsta,
+  lagga: t => laggaSlinga(t),
+  halla: hallaSak,
+  apple: appleSlinga,   // plockar upp ett äpple och äter
+  rutschkana: rutschSlinga,   // klättrar uppför stegen, hoppar upp och sätter sig, åker rutschkana, hoppar av
+  gunga: gungSlinga,
+  trappa: t => { const [f, p] = fotUt(trappaSlinga(t)), { x0, mitt } = trappaPlats(); return [f, { ...p, golv: [p.golv[0], 0, 1 - mjuk(kl(0, 1, (p.x - x0 + mitt) / 22))] }]; },   // skuggan hör till marken: den följer inte med upp
+  grava: t => gravDel(t % 4.4, Math.floor(t / 4.4) % 3),   // gräver med spade, tre tag
 };
 Object.assign(window, { UTTRYCK, NEUTRAL, POSER, POSE0, blanda, blandaPose, ansikte, pose, riktning, rorelse, ROR, param });
 
@@ -321,6 +477,8 @@ const sok = new URLSearchParams(location.search), bara = sok.get('bara'), enPose
 const etikett = (x, y, s, storlek) => document.getElementById('etiketter').insertAdjacentHTML('beforeend',
   `<text x="${x}" y="${y}" font-size="${storlek}">${s}</text>`);
 const medTander = u => u === 'gapar' || u === 'flinar' ? { ...param(u), tander: TANDMUN.prov } : u;   // arken visar två matta tänder
+// Line boil: 2,5 px i bild delat med zoomen, ny brusbild 6 gånger/s (CLAUDE.md)
+const boil = (t, z = 1) => { document.getElementById('boilskala').setAttribute('scale', 2.5 / z); document.getElementById('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1); };
 let render;
 if (sok.get('prov') === 'borsta') { if (sok.get('lut')) BORSTARM.lut = +sok.get('lut'); render = provBorsta(sok.get('zoom'), sok.get('rorelse')); }   // 030: provbilden i badrummet (verktyg/rigg-motor.js)
 else if ((bara && UTTRYCK[bara]) || (enPose && POSER[enPose])) {
@@ -328,14 +486,33 @@ else if ((bara && UTTRYCK[bara]) || (enPose && POSER[enPose])) {
   const fig = figur(960, 1000, 0.92), u = UTTRYCK[bara] ? bara : 'neutral', po = POSER[enPose] ? enPose : 'neutral';
   etikett(1500, 120, [POSER[po].namn, UTTRYCK[u].namn].filter(n => n !== 'neutral').join(' · ') || 'neutral', 56);
   render = t => { const T = t % 4, k = mjuk(T < 0.6 ? 0 : T < 1.2 ? (T - 0.6) / 0.6 : T < 2.8 ? 1 : T < 3.4 ? 1 - (T - 2.8) / 0.6 : 0);
-    ansikte(medTander(u), k, fig); pose(po, k, fig); document.getElementById('brus').setAttribute('seed', Math.floor(t * 10) % 50 + 1); };
+    ansikte(medTander(u), k, fig); pose(po, k, fig); boil(t); };
 } else if (ROR[sok.get('rorelse')] || sok.get('rorelse') === 'alla') {
   // ?rorelse=klappa|hoppa|dansa: en stor panda. ?rorelse=alla: alla tre bredvid varandra.
   const namn = sok.get('rorelse') === 'alla' ? ['klappa', 'hoppa', 'dansa'] : [sok.get('rorelse')];
-  const NAMN = { mumsa: 'mums', skratta: 'skrattar', usch: 'usch', grata: 'gråter', stolt: 'stolt', ledsen: 'ledsen och suckar', arg: 'sur och stampar', klappa: 'klappar händerna', hoppa: 'hoppar', dansa: 'dansar', ga: 'går', skaka: 'skakar på huvudet', nicka: 'nickar', sova: 'sover', ligga: 'ligger och sover', borsta: 'borstar tänderna' };
+  const NAMN = { mumsa: 'mums', skratta: 'skrattar', usch: 'usch', grata: 'gråter', stolt: 'stolt', ledsen: 'ledsen och suckar', arg: 'sur och stampar', klappa: 'klappar händerna', hoppa: 'hoppar', dansa: 'dansar', ga: 'går', skaka: 'skakar på huvudet', nicka: 'nickar', sova: 'sover', ligga: 'ligger och sover', borsta: 'borstar tänderna', lagga: 'lägger sig och sover', halla: 'håller', apple: 'plockar upp och äter', grava: 'gräver', trappa: 'går i trappa', rutschkana: '', gunga: '' };
   const figs = namn.map((n, i) => { const x = namn.length > 1 ? 330 + 630 * i : 960;
-    etikett(x, 1060, NAMN[n], 40); return figur(x, 1000, namn.length > 1 ? 0.62 : 0.75); });
-  render = t => { namn.forEach((n, i) => rorelse(n, t, figs[i])); document.getElementById('brus').setAttribute('seed', Math.floor(t * 10) % 50 + 1); };
+    if (n !== 'grava' && NAMN[n]) etikett(x, 1060, NAMN[n], 40); return figur(x, 1000, namn.length > 1 ? 0.62 : 0.75); });
+  if (namn[0] === 'halla' || namn[0] === 'apple') sakIn(figs[0], PROVSAKER.apple());
+  if (namn[0] === 'grava') { sakIn(figs[0], PROVSAKER.spade()); jordIn(figs[0]); }
+  render = t => { namn.forEach((n, i) => rorelse(n, t, figs[i])); boil(t); };
+  const REK = '../../../rekvisita/', el = id => document.getElementById(id), stall = (x, y, v, s) => figs[0].setAttribute('transform', `translate(${x} ${y}) rotate(${v} 0 ${-s * LEK.R}) scale(${s}) translate(-512 ${-FOTTER})`);
+  const mark = '<rect y="930" width="1920" height="150" fill="#e6dcc6"/>', bild = (fil, w, h) => `<image href="${REK}${fil}" width="${w}" height="${h}"/>`;
+  if (namn[0] === 'trappa') { const { n, mitt } = trappaPlats(); el('scen').innerHTML = trappaSvg(960 - 0.75 * mitt, 1000, 0.75, n); }
+  if (namn[0] === 'rutschkana') { const { golv, S, K, w } = LEK;
+    // stegen och plattformen bakom älgen, rännan framför
+    const halva = (id, x0, x1) => `<clipPath id="${id}"><rect x="${x0}" y="0" width="${x1 - x0}" height="1158"/></clipPath><g transform="translate(${LEK.x + LEK.bredd * K} ${golv - LEK.fot * K}) scale(${-K} ${K})" clip-path="url(#${id})">${bild('rutschkana-gul-v2/cut/rutschkana-gul-v2.png', 1863, 1158)}</g>`;
+    el('scen').innerHTML = mark + halva('stegen', w - 1, 1863); el('forgrund').innerHTML = halva('ranna', 0, w);
+    render = t => { const p = rutschSlinga(t)[1]; rorelse('rutschkana', t, figs[0]); const [dx, dy, v] = rutschSlinga.flytt(t), px = LEK.start + p.x * S;
+      figs[0].setAttribute('transform', `translate(${dx} ${dy}) rotate(${v} ${px} ${golv - S * (p.golv[0] + LEK.R)}) translate(${LEK.start} ${golv}) scale(${S}) translate(-512 ${-FOTTER})`); boil(t); }; }
+  if (namn[0] === 'gunga') { const G = GUNGA, Q = 0.86, plats = `translate(${960 - 906 * Q} ${1000 - 1175 * Q}) scale(${Q})`, stl = bild('gungstallning/cut/gungstallning.png', 1818, 1187);
+    const u0 = 634; el('scen').innerHTML = mark.replace('930', '870').replace('150', '210') + `<filter id="smalkant" x="0" y="0" width="1" height="1"><feMorphology in="SourceAlpha" operator="erode" radius="12" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter><clipPath id="rep-l"><rect x="459" y="170" width="60" height="631"/></clipPath><clipPath id="rep-r"><rect x="751" y="170" width="60" height="631"/></clipPath><clipPath id="sits"><rect x="419" y="800" width="430" height="210"/></clipPath>
+      <clipPath id="ram"><path clip-rule="evenodd" d="M0 0H1818V1187H0Z M417 188H1400V1010H417Z"/></clipPath><g transform="${plats}"><g clip-path="url(#ram)">${stl}</g>${[489, 781, 1035, 1327].map(x => `<rect x="${x - 12}" y="169" width="24" height="20" fill="#fffdf5"/>`).join('')}${['rep-l', 'rep-r', 'sits'].map(i => `<g class="${i}"><g clip-path="url(#${i})"><g filter="url(#smalkant)">${stl}</g></g></g>`).join('')}</g>`;
+    render = t => { const { k, y } = gungaLage(t), B = G.B * k, BY = G.BY * k, yR = y + (800 - 906) * BY; rorelse('gunga', t, figs[0]);
+      [['rep-l', 489], ['rep-r', 781]].forEach(([i, x]) => { const sy = (yR - G.y0) / (800 - G.y0), x0 = G.x + (x - u0) * G.B, sh = (x - u0) * (B - G.B) / (yR - G.y0) * sy; document.querySelector('.' + i).setAttribute('transform', `translate(${x0} ${G.y0}) matrix(1.7 0 ${sh} ${sy} 0 0) translate(${-x} ${-G.y0})`); });
+      document.querySelector('.sits').setAttribute('transform', `translate(${G.x} ${y}) scale(${B} ${BY}) translate(${-u0} -906)`);
+      figs[0].setAttribute('transform', `${plats} translate(${G.x} ${y + 6}) scale(${G.S * k}) translate(-512 ${-G.bas})`); 
+      const Z = sok.get('zoom') ? 1.15 : 1; el('kamera').setAttribute('transform', Z > 1 ? `translate(960 540) scale(${Z}) translate(-962 -562)` : ''); boil(t, Z); }; }
 } else if (sok.get('film')) {
   // ?film=1: testfilm i v2-skogen (som rigg-test.html, zoom 2, kameran följer). Avsnitt efter varandra, 0,5 s mjuk övergång mellan dem.
   const S = '../../../stiltest-premium/', MARK = 915, Z = 2;
@@ -345,36 +522,13 @@ else if ((bara && UTTRYCK[bara]) || (enPose && POSER[enPose])) {
     <image href="${S}cut/egen/gras.png" x="-1420" y="790" height="180" width="202" transform="scale(-1 1)"/>`;
   // Quokkan står på två ben och är lika stor som de andra tvåbenta: SKALA 0,5 (art direction v2 "Storlek i världen").
   const SK = 0.5, fig = figur(960, MARK, SK);
-  // Sovbilden (Sannas val C, som Zebbes och Ruts): den ritade sovande pandan i en egen grupp i figuren, skalad kring (cx, FOTTER),
-  // och tre z i kod. Bilden: original/pim-sover-flow.jpg (Pims; quokkan har ingen egen än, riggen sover i stället. Flow, 2026-11-10, ligger på magen med tassarna under hakan), klippt med
-  // cut-tunn/ (2026-11-27, för 058): rigg_tunn.py med varm.py före, originalets färger + ny alfa, vit kant 6,5 px = 1 % av kroppen.
-  // sovbild.py-stegen till cut/pim-sover.png och tunn_kant.py 10,5 (krämen värmd före med Zebbes skript/varm.py, annars räknas
-  // den som vit). Utan bild (fil: null) ligger riggen kvar och byter i hoppets topp till uttrycket och posen 'sover'.
-  // Skala 0,95: den liggande Pims huvud är ritat mindre än det stående ägget, så han får vara lite bredare (817 px) än stående (690)
-  // för att se lika stor ut. Kanten 10,5 × 0,95 = 10 px som riggen.
-  const SOV = { fil: null, cx: 524, botten: 838, skala: 0.95 };
-  fig.insertAdjacentHTML('beforeend', `<g class="sovbild" opacity="0">${SOV.fil ? `<image href="${SOV.fil}" width="1024" height="1024" y="${FOTTER - SOV.botten}"/>` : ''}</g>
-    <g class="zzz">${[0, 1, 2].map(() => `<path class="z" d="M-22 -22 H22 L-22 22 H22" fill="none" stroke="#7a4a32" stroke-width="9"
+  fig.insertAdjacentHTML('beforeend', `<g class="zzz">${[0, 1, 2].map(() => `<path class="z" d="M-22 -22 H22 L-22 22 H22" fill="none" stroke="#7a4a32" stroke-width="9"
       stroke-linecap="round" stroke-linejoin="round" opacity="0"/>`).join('')}</g>`);
   filmZzzKant(fig);
-  // Sovavsnittet (6,4 s): huk 0–0,3 s, hopp 0,3–1,2 s (70 px), bytet till sovbilden i toppen (0,75 s), landar och studsar
-  // in 1,2–1,8 s, andas och zzz, hoppar upp ur sovbilden 5,0–5,9 s (riggen tar över i toppen, 5,45 s) och landar stående.
-  const SOVD = 6.4, H = 70, hopp = (tl, t0) => { const h = kl(0, 1, (tl - t0) / 0.9); return h > 0 && h < 1 ? -4 * H * h * (1 - h) : 0; };
-  // stracket tonar in och ut över hoppets första och sista tiondel (inte av och på): hukad −0,08 → sträckt 0,04 i luften → 0 vid landningen
-  const sovRigg = tl => { const hs = kl(0, 1, (tl - (tl < 4 ? 0.3 : 5.0)) / 0.9), luft = mjuk(kl(0, 1, hs / 0.1)) * mjuk(kl(0, 1, (1 - hs) / 0.1));
-    const lyft = tl < 4 ? hopp(tl, 0.3) : hopp(tl, 5.0), land = mjuk(kl(0, 1, (tl - 5.9) / 0.15)) * (1 - mjuk(kl(0, 1, (tl - 6.05) / 0.3)));
-    return [tl < 4 ? { ...param('somnig'), streck: 0 } : blanda('sover', 'somnig', mjuk(kl(0, 1, (tl - 5.2) / 0.4))),
-      P({ lyft, armar: [0, 0], strack: tl < 0.3 ? -0.08 * mjuk(tl / 0.3) : 0.04 * luft - (tl < 4 ? 0.08 * (1 - mjuk(kl(0, 1, hs / 0.1))) : 0) - 0.06 * land }), ]; };
-  const sovbild = ts => {                   // ts = tid i sovavsnittet; ger [sover, kropp [sx, sy], dy] eller null
-    if (ts < 0.75 || ts > 5.45) return null;
-    const a = (1 - Math.cos(2 * Math.PI * Math.max(0, ts - 1.8) / 4)) / 2, andas = [1 + 0.012 * a, 1 + 0.022 * a];
-    if (ts < 1.2) return [[0.97, 1.03], -4 * H * (0.5 + (ts - 0.75) / 0.9) * (0.5 - (ts - 0.75) / 0.9)];
-    if (ts > 5.0) { const h = (ts - 5.0) / 0.9; return [[0.97, 1.03], -4 * H * h * (1 - h)]; }
-    const u = fjader(kl(0, 1, (ts - 1.2) / 0.6));
-    return [[andas[0] * (1.1 - 0.1 * u), andas[1] * (0.85 + 0.15 * u)], 0]; };
   // Svansen: liten rund tofs, lugn gungning och en liten viftning (±6°) i 0,6 s var 4,5:e sekund.
   const svans = t => Math.sin(t * 3) * 3 + ((t % 4.5) > 3.6 && (t % 4.5) < 4.2 ? Math.sin((t % 4.5 - 3.6) / 0.6 * 2 * Math.PI) * 6 : 0);
   const { gang, vinka, stilla, ror } = filmHjalp({ svans: t => svans(t) });   // verktyg/rigg-motor.js
+  const sovNy = tl => { const f0 = blanda('somnig', 'glad', mjuk(kl(0, 1, (tl - 7.6) / 1))), b = P({ armar: [0, 0] }); return tl < 7.6 ? laggaSig(f0, b, tl, 4) : laggaSig(f0, b, tl - 7.6, 3.6, true); };
   const AVSNITT = [
     [3.2, gang(-2300, 0, 3.2)],
     [2.6, vinka(2.6)],
@@ -387,31 +541,24 @@ else if ((bara && UTTRYCK[bara]) || (enPose && POSER[enPose])) {
     [3, ror('klappa')],
     [4.8, ror('hoppa')],
     [4, ror('dansa')],
-    // somnar: sömnig och gäspar, hoppar till sovbilden och sover (6,4 s), sträcker på sig, vinkar
+    // somnar: sömnig och gäspar, lägger sig och sover, sträcker på sig, vinkar
     [3, tl => { const s = blanda('glad', 'somnig', mjuk(kl(0, 1, (tl - 0.6) / 0.8))), gap = Math.sin(Math.PI * kl(0, 1, (tl - 1.6) / 0.9));
       return [{ ...s, lock: s.lock.map(v => Math.min(1, v + 0.3 * Math.max(0, Math.sin(tl * 2.2)))), mun: mix(s.mun, [16, 20, 0, 470], gap) },
         P({ armar: [0, 0], svans: svans(tl) })]; }],
-    // somnar (C): litet hopp, den ritade sovbilden landar liggande, andas, zzz; hoppar upp igen (se sovbild)
-    [SOVD, sovRigg],
-    [1.8, tl => [blanda('somnig', 'glad', mjuk(kl(0, 1, (tl - 1.1) / 0.5))), { ...blandaPose('neutral', 'strack', Math.sin(Math.PI * kl(0, 1, tl / 1.6))), svans: svans(tl) }]],
+    // lägger sig på sidan och sover (laggaSig i verktyg/rigg-motor.js), reser sig och sträcker på sig
+    [11.4, sovNy],
+    [1.8, tl => [param('glad'), { ...blandaPose('neutral', 'strack', Math.sin(Math.PI * kl(0, 1, tl / 1.6))), svans: svans(tl) }]],
     [2.4, vinka(2.4)],
     [3, gang(0, 2600, 3)],
   ];
   const LANGD = AVSNITT.reduce((s, [d]) => s + d, 0), lage = filmSekvens(AVSNITT, LANGD);
   window.LANGD = LANGD;
   render = t => { const [f, p] = lage(t); fig.ansikte = f; fig.pose = p; rita(fig, f, p);
-    // sovbilden tar över riggen i sovavsnittet
-    const T0 = AVSNITT.slice(0, AVSNITT.findIndex(([, fn]) => fn === sovRigg)).reduce((s, [d]) => s + d, 0), ts = t - T0;
-    const sb = sovbild(ts), sbg = fig.querySelector('.sovbild');
-    fig.querySelector('.figuren').setAttribute('opacity', sb && SOV.fil ? 0 : 1); sbg.setAttribute('opacity', sb ? 1 : 0);
-    if (sb && !SOV.fil) { const [[sx, sy], dy] = sb, so = blandaPose('neutral', 'sover', 1);   // platshållaren: riggen sover
-      rita(fig, param('sover'), { ...so, lyft: dy, strack: so.strack + sy - 1, bred: so.bred + sx - 1, armar: [-6, -6], fram: [0, 0], klapp: 0 }); }
-    if (sb) { const [[sx, sy], dy] = sb;
-      sbg.setAttribute('transform', `translate(0 ${dy}) translate(${SOV.cx} ${FOTTER}) scale(${SOV.skala * sx} ${SOV.skala * sy}) translate(${-SOV.cx} ${-FOTTER})`); }
-    // zzz: tre z flyter upp ovanför huvudet (till vänster i sovbilden) och tonar, 0,7 s isär, när han har landat och sover
-    filmZzz(fig, ts, [300, 360]);
+    const T0 = AVSNITT.slice(0, AVSNITT.findIndex(([, fn]) => fn === sovNy)).reduce((s, [d]) => s + d, 0), ts = t - T0;
+    // zzz: tre z flyter upp ovanför huvudet och tonar, 0,7 s isär, när han har landat och sover
+    filmZzz(fig, ts - 2.4, [330, 330]);
     filmKamera(t, lage, p, SK, MARK, Z);
-    document.getElementById('brus').setAttribute('seed', Math.floor(t * 10) % 50 + 1); };
+    boil(t, Z); };
 } else if (sok.get('ark') === 'kawaii') {
   // ?ark=kawaii: neutral → kawaii (k 0, 0,5, 1).
   [0, 0.5, 1].forEach((k, i) => { const x = 400 + 560 * i, fig = figur(x, 820, 0.62); ansikte('kawaii', k, fig);

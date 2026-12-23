@@ -3,6 +3,14 @@
 **Art:** älg · **Favoritsak:** – · **Status:** ⏳ Flow-bilden vald (Sanna 2026-12-06), riggen klar 2026-12-23 och väntar på Sannas godkännande (visas i förhandsvisningen av Kritans ABC Ä)
 
 > **Art direction v2 (2026-12-23, för Kritans ABC Ä, *Älgen och rutschkanan*):** riggen ligger i [`assets/karaktarer/algen-ella/premium/`](../assets/karaktarer/algen-ella/premium/): delarna i 1024-rutan i `cut-tunn/`, vridpunkter i `ella-rigg.json`; hornen är egna delar (`ella-horn-l`, `-r`), öronen har efterhäng. Fötterna står på 919. Uttryck, poser och rörelser: [`premium/uttryck.html`](../assets/karaktarer/algen-ella/premium/uttryck.html), samma API som de andra riggarna. Ansiktet är i kod.
+>
+> **Uppdaterad 2026-12-23 (Sanna):** delarna som visas ligger i `cut-krita/`: `cut-tunn/` med **mjuka kritskuggor och kritljus** i vaxstreck (Sannas val *"soft"*, görs om med `premium/skript/kritskugga.py`). Benen böjs i **knät** och hoven i ankeln, och handhoven vrids i **handleden**; armen är fortfarande ett rakt målat stycke. Älgen **sover liggande på sidan** med huvudet på armen (`laggaSig`, talen i `SOVLIGG` och `RORELSE.lagga`, `?rorelse=lagga`). Line boil i testet följer regeln 2,5 px i bild, 6 gånger/s.
+
+**Saker och lek (2026-12-23, rörelserna godkända av Sanna: "motion good"):** `uttryck.html?rorelse=apple` (plockar upp ett äpple och äter, två tuggor), `grava` (gräver med `rekvisita/spade`, tre tag, jorden ritad i kod), `rutschkana` (klättrar pinne för pinne på stegen i `rutschkana-gul-v2`, speglad och i sina riktiga proportioner, hoppar upp på rännan, åker, hoppar av; aldrig en trappa till rutschkanan, Sanna 2026-12-23: *"should be stege"*), `trappa` (skuggan stannar på marken och följer inte med upp) och `gunga` (`gungstallning`, den röda gungan gungar mot tittaren och bort; `&zoom=1` närmare). Måtten ligger i `HAND`, `GRAV`, `LEK` och `GUNGA`. När älgen gräver syns båda armarna: vänster hand om greppet, höger längre ner på skaftet (`GRAV`, posens `hand2`). Äpplet går framför kroppen hela vägen till munnen och göms aldrig (`HAND.utanpa` i `verktyg/rigg-motor.js`). Gungan är en enda bred gunga mitt i ställningen (`GUNGA.B`), så att älgen kan vara stor.
+
+**Fötterna göms aldrig helt (Sanna 2026-12-23):** sittande, i rännan och på trappan sticker klövarna ut vid kroppens kant (`sittBen`, `fotUt`, posens `benX`). Posen `liggMage` är äldre och visar inga fötter; använd den inte.
+
+**Kritan (Sanna 2026-12-23: "keep the previous crayon texture"):** den mjuka varianten med streck bara i skuggan nere till höger och ljuset uppe till vänster gäller. Streck över större ytor provades och valdes bort.
 
 Heter alltid bara **"älgen"** i det som sägs och sjungs. *Ella* är bara filnamnet.
 

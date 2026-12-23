@@ -536,6 +536,8 @@ const sakRita = (fig, p) => { const sak = fig.sak; if (!sak) return;
 // i stället för under handens tonade rot (en brun smet), och tonar sedan fram med handen.
 // Ger armens värden { armar, fram, klapp, armY } och sakGrepp för den armen; lägg dem på index 0 (vänster) eller 1 (höger) i posen.
 const sakFramVag = u => { const [fv, fin, fner] = HAND.fram || [-124, 70, 40], [bin, bv] = HAND.byte || [110, -73], a = mjuk(kl(0, 1, u / 0.4)), sw = mjuk(kl(0, 1, (u - 0.36) / 0.18)), b = mjuk(kl(0, 1, (u - 0.54) / 0.46));
+  // HAND.utanpa: hela vägen framför kroppen (armen med tonad rot, -fram), saken göms aldrig: armen svänger ner och in i en båge
+  if (HAND.utanpa) { const w = mjuk(kl(0, 1, u)), f = u > 0.04 ? 1 : 0; return { armar: fv * w, fram: f, klapp: Math.max(0.01, fin * mjuk(kl(0, 1, (u - 0.1) / 0.9))), armY: -20 * f + fner * w, sakGrepp: mjuk(kl(0, 1, (u - 0.25) / 0.6)) }; }
   return { armar: mix(bv * a, fv, b), fram: sw, klapp: Math.max(0.01, mix(bin * a, fin, b)), armY: -20 * sw + fner * b, sakGrepp: mjuk(kl(0, 1, (u - 0.2) / 0.22)) }; };
 // ?rorelse=halla (8 s): en sak i vänster hand. Står med den vid sidan och tittar på den (ögonen först), lyfter ut den åt sidan
 // och visar den (lutar sig dit), tar in den framför magen (sakFramVag), ett litet glatt hopp med saken, tillbaka till sidan,
