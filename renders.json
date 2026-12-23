@@ -1,14 +1,6 @@
 {
- "at": 1798068416,
+ "at": 1798068419,
  "jobb": [
-  {
-   "text": "rorelsekoll.mjs",
-   "vad": "render",
-   "koad": 1798067440,
-   "start": 1798067440,
-   "slut": 1798067481,
-   "kod": 0
-  },
   {
    "text": "ljud.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "render",
    "koad": 1798068407,
-   "start": 1798068407
+   "start": 1798068407,
+   "slut": 1798068418,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
