@@ -1,5 +1,5 @@
 {
- "at": 1798054380,
+ "at": 1798054382,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
@@ -113,7 +113,8 @@
   {
    "text": "rendera-is.sh",
    "vad": "render",
-   "koad": 1798053823
+   "koad": 1798053823,
+   "start": 1798054381
   },
   {
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
