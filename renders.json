@@ -1,5 +1,5 @@
 {
- "at": 1798025367,
+ "at": 1798025370,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -162,6 +162,11 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2/fframes",
    "vad": "sätter ihop",
    "koad": 1798025337
+  },
+  {
+   "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
+   "vad": "render",
+   "koad": 1798025369
   }
  ]
 }
