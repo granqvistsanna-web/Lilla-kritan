@@ -53,7 +53,7 @@ Frukten gör två saker: den tröstar, och den visar att lilla dinon kan få ner
 | 2:10 | Kritan ritar igen. En större stock, den lyser, siffran 2 | **"Stock nummer två!"** |
 | 2:15 | Putt, rullar, duns. Rosa dinon hoppar upp: nu syns ryggen och taggarna | **"Nu syns hela ryggen!"** |
 | 2:23 | Kritan ritar en jättestock, den lyser, siffran 3 | **"Stock nummer tre. Oj, vilken jättestock!"** |
-| 2:29 | Lilla dinon puttar. Den rör sig inte. Hon flämtar och piper | **"Den är tung. Den rör sig inte."** |
+| 2:29 | Lilla dinon puttar. Fötterna krafsar i gräset, men den rör sig inte. Hon flämtar och piper | **"Den är tung. Den rör sig inte."** |
 | 2:35 | Hon backar två steg, tar sats, springer och puttar. Stocken rullar ner. Stor duns | **"Med lite fart går det!"** |
 | 2:41 | Rosa dinon hoppar upp på jättestocken och sedan ut i gräset | **"Rosa dinon är uppe!"** |
 | 2:45 | Nos mot nos igen, nu lätt. Glada skutt. Båda ser upp mot kritan | **"Nos mot nos igen. Tack, lilla dinon!"** · **"Tack, kritan!"** |
@@ -68,7 +68,7 @@ Räkningen är invävd: varje stock får sitt tal när den landar i gräset och 
 | 2:55 | Hon hoppar ner på stockarna, tre hopp, och försvinner. Bara svansspetsen sticker upp. Rosa dinon tittar åt fel håll först, sedan åt andra hållet, och till sist mot svansen | **"Var är lilla dinon?"** |
 | 3:02 | Hon poppar upp över kanten. Rosa dinon hoppar till och skrattar | **"Tittut!"** |
 | 3:06 | Lilla dinon hoppar upp igen, tre hopp, ut i gräset | **"Stockarna är en trappa. Lilla dinon klarar det alldeles själv."** |
-| 3:14 | Dunk … dunk. Småstenarna på kanten hoppar till och blommorna skakar. Båda dinorna vänder huvudet mot kullarna | **"Hör! Det dunkar i marken."** |
+| 3:14 | Dunk … dunk. Småstenarna på kanten hoppar till och blommorna skakar. Båda dinorna tittar upp med öppen mun (närmare bild), sedan mot kullarna | **"Hör! Det dunkar i marken."** |
 | 3:19 | Långt borta går en jättedino förbi. Dinorna tittar på den och sedan ner i gropen. Översikt snett uppifrån: en rund häl och tre tår, och spåren som leder bort mot kullarna. Kritan ritar en gul linje runt fotspåret, och sedan lyser de andra spåren upp | **"En jättedino! Och gropen är ett jättefotspår!"** |
 | 3:26 | Trollsländan kommer tillbaka. Rosa dinon följer den med nosen i vädret, lilla dinon piper, och rosa dinon stannar precis vid kanten och tittar ner. Trollsländan landar på hennes nos | **"Haha! Inte en gång till."** |
 | 3:34 | De vinkar med huvudet och svansen. Trollsländan är med och landar på lilla dinons huvud. Kritringen, svart, kortet | **"Hej då, rosa dinon! Hej då, lilla dinon!"** |

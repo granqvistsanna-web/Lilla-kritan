@@ -44,12 +44,15 @@
   const lagst = (ix) => { km.skeleton.update(); let m = 9; for (const i of ix) { km.getVertexPosition(i, w); m = Math.min(m, w.applyMatrix4(km.matrixWorld).y); } return m; };
   { L.grp.rotation.set(0, 0, 0); L.grp.position.set(0, 0, 0); L.grp.scale.setScalar(LS); L.grp.updateMatrixWorld(true); km.skeleton.update(); const F = L.BEN_L.map(b => b[3]); for (const f of F) DELAR.fot[f] = [];
     for (const j of L.SULOR) { km.getVertexPosition(j, w); w.applyMatrix4(km.matrixWorld); DELAR.fot[F.reduce((a, f) => Math.hypot(L.FOT0[f].x - w.x, L.FOT0[f].z - w.z) < Math.hypot(L.FOT0[a].x - w.x, L.FOT0[a].z - w.z) ? f : a)].push(j); } }
-  function sitt() { const P = n_('lut', 0.5), Y = PI + n_('vrid', 0.4), fr = n_('fram', 0), bk = n_('bak', 0.42), ta = n_('ta', 0.9), sv = n_('svans', 0.12);
-    for (const n in L.B) L.B[n].quaternion.copy(L.V[n]); L.grp.visible = true; L.grp.rotation.order = 'YXZ'; L.grp.rotation.set(-P, Y, 0); L.grp.scale.setScalar(LS); L.grp.position.copy(V(0, TOPP, ZL)); L.grp.updateMatrixWorld(true);
-    ['tail_01', 'tail2', 'tail3', 'tail4', 'tail_05'].forEach(n => vridL(n, sv, 0, 0)); L.grp.updateMatrixWorld(true);
+  function sitt() { const P = n_('lut', 0.35), Y = PI + n_('vrid', 0.6), fr = n_('fram', 0), frr = n_('framr', fr), bk = n_('bak', 0.3), bkr = n_('bakr', bk), ta = n_('ta', 0.9), ut = n_('ut', 0.6), utr = n_('utr', ut), dy = {}; let sv = n_('svans', 0.2);
+    for (const n in L.B) L.B[n].quaternion.copy(L.V[n]); L.grp.visible = true; L.grp.rotation.order = 'YXZ'; L.grp.rotation.set(-P, Y, 0); L.grp.scale.setScalar(LS); L.grp.position.copy(V(n_('sidx', 0), TOPP, ZL)); L.grp.updateMatrixWorld(true);
     L.grp.position.y += TOPP + KANT * 0.9 - lagst(DELAR.kropp); L.grp.updateMatrixWorld(true);   // rumpan på stocken
-    lillaIK(f => { const F = L.FOT0[f], fram = f.startsWith('front'); return new THREE.Vector3(F.x, 0, F.z + (fram ? fr : bk)).applyAxisAngle(new THREE.Vector3(0, 1, 0), Y).add(V(0, TOPP + F.y + (fram ? 0 : n_('baky', 0.03)), ZL)); }, f => P - (f.startsWith('front') ? 0 : ta));
-    const ut = n_('ut', 0.3); for (const [n, s] of [['rearLwrL', 1], ['rearLwrR', -1]]) { const b = L.B[n], a = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), s * ut); b.getWorldQuaternion(_p); const ny = a.multiply(_p); b.parent.getWorldQuaternion(_p); b.quaternion.copy(_p.invert().multiply(ny)); } L.grp.updateMatrixWorld(true); }   // bakbenen isär, runt lodlinjen genom höften
+    for (let k = 0; k < 4; k++) { ['tail_01', 'tail2', 'tail3', 'tail4', 'tail_05'].forEach(n => { L.B[n].quaternion.copy(L.V[n]); vridL(n, sv, 0, 0); }); L.grp.updateMatrixWorld(true); if (lagst(DELAR.svans) > TOPP + 0.004) break; sv += 0.06; }   // svansen fri från stocken
+    for (let k = 0; k < 4; k++) {   // fötterna: ställ, mät sulan mot stocken, rätta höjden
+      for (const n of L.BEN_L.flat()) if (L.B[n]) L.B[n].quaternion.copy(L.V[n]); L.grp.updateMatrixWorld(true);
+      lillaIK(f => { const F = L.FOT0[f], fram = f.startsWith('front'), h = f.endsWith('R'); return new THREE.Vector3(F.x, 0, F.z + (fram ? (h ? frr : fr) : h ? bkr : bk)).applyAxisAngle(new THREE.Vector3(0, 1, 0), Y).add(V(n_('sidx', 0), TOPP + F.y + (dy[f] ?? 0), ZL)); }, f => P - (f.startsWith('front') ? 0 : ta));
+      for (const [n, v] of [['rearLwrL', ut], ['rearLwrR', -utr]]) { const b = L.B[n], a = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), v), w0 = b.getWorldQuaternion(new THREE.Quaternion()); b.quaternion.copy(b.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(a.multiply(w0))); }   // bakbenen isär, runt lodlinjen genom höften
+      L.grp.updateMatrixWorld(true); for (const f in DELAR.fot) dy[f] = (dy[f] ?? 0) + TOPP + KANT * 0.9 - lagst(DELAR.fot[f]); } }
 
   const LAGEN = [[0, true], [MAXV, false], [-MAXV, true]];   // vågrätt med tre stenar, rosa dinon nere (1:09), lilla dinon nere (2:49)
   function stall(i) { const [v, vikt] = LAGEN[i];
@@ -73,12 +76,17 @@
     r.render(scen, kam); ctx.clearRect(0, 0, W, H); ansikte(); ansikteLilla(); };
 
   // ---- mätningen (--tider): i stockens eget rum, så att den gäller i alla lägen ----
-  const matt = i => { const M = stall(i).clone().invert(), u = {}, lok = (k, j) => { k.getVertexPosition(j, w); return w.applyMatrix4(k.matrixWorld).applyMatrix4(M); }, cm = x => +(100 * x).toFixed(1); km.skeleton.update(); kropp.skeleton.update();
+  // syns fötterna? varje fot i egen färg, resten av kroppen svart: fotens bildpunkter med kroppen i vägen delat med foten ensam
+  const synligt = (() => { const F = L.BEN_L.map(b => [b[3], b[2]]), rt = new THREE.WebGLRenderTarget(960, 540), px = new Uint8Array(960 * 540 * 4), sc = new THREE.Scene(), g0 = km.geometry, ix = g0.index ? [...g0.index.array] : [...Array(si.count).keys()];
+    const fotI = j => { let b = 0; for (let k = 1; k < 4; k++) if (sw.getComponent(j, k) > sw.getComponent(j, b)) b = k; const n = km.skeleton.bones[si.getComponent(j, b)].name; return F.findIndex(f => f.includes(n)); };
+    const del = [[], [], [], [], []]; for (let k = 0; k < ix.length; k += 3) del[fotI(ix[k]) + 1].push(ix[k], ix[k + 1], ix[k + 2]);
+    const M = del.map((d, k) => { const g = g0.clone(); g.clearGroups(); g.setIndex(d); const m = new THREE.SkinnedMesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(k & 1, (k >> 1) & 1, (k >> 2) & 1), side: THREE.DoubleSide, fog: false, toneMapped: false })); m.bind(km.skeleton, km.bindMatrix); m.frustumCulled = false; m.matrixAutoUpdate = false; m.matrixWorldAutoUpdate = false; sc.add(m); return m; });
+    const rakna = vis => { M.forEach((m, k) => { m.visible = vis.includes(k); m.matrixWorld.copy(km.matrixWorld); }); r.setRenderTarget(rt); r.setClearColor(0, 1); r.clear(); r.render(sc, kam); r.readRenderTargetPixels(rt, 0, 0, 960, 540, px); r.setRenderTarget(null); const n = [0, 0, 0, 0, 0]; for (let k = 0; k < px.length; k += 4) { const c = (px[k] > 99) + 2 * (px[k + 1] > 99) + 4 * (px[k + 2] > 99); if (c < 5) n[c]++; } return n; };
+    return () => { const alla = rakna([0, 1, 2, 3, 4]); return Object.fromEntries(F.map(([f], k) => [f, Math.round(100 * alla[k + 1] / Math.max(1, rakna([k + 1])[k + 1]))])); }; })();
+  const matt = (i, snabb) => { const M = stall(i).clone().invert(), u = {}, lok = (k, j) => { k.getVertexPosition(j, w); return w.applyMatrix4(k.matrixWorld).applyMatrix4(M); }, cm = x => +(100 * x).toFixed(1); km.skeleton.update(); kropp.skeleton.update();
     const box = (k, ix) => { let y = 9, x0 = 9, x1 = -9, z0 = 99, z1 = -99; for (const j of ix) { const p = lok(k, j); y = Math.min(y, p.y); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); z0 = Math.min(z0, p.z - Z0); z1 = Math.max(z1, p.z - Z0); } return { over_cm: cm(y - TOPP), x_cm: [cm(x0), cm(x1)], z_cm: [cm(z0), cm(z1)] }; };
     for (const f in DELAR.fot) u['lilla ' + f] = box(km, DELAR.fot[f]); for (const f in SULA_FOT) u['rosa ' + f] = box(kropp, SULA_FOT[f]); u['lilla kropp'] = box(km, DELAR.kropp); u['lilla svans'] = box(km, DELAR.svans); u.ande_rosa_cm = cm(STEN - LANGD / 2 * Math.sin(LAGEN[i][0])); 
-    // syns fötterna? andelen av fotens punkter som kameran ser fritt (en fot som syns helt ger ca 50 %, baksidan syns aldrig)
-    const rc = new THREE.Raycaster(), s = new THREE.Vector3(); km.computeBoundingSphere(); L.grp.updateMatrixWorld(true); gunga.updateMatrixWorld(true); kamera_(i);
-    for (const f in DELAR.fot) { const ix = DELAR.fot[f], st = Math.max(1, Math.floor(ix.length / 24)); let n = 0, sy = 0; for (let k = 0; k < ix.length; k += st) { km.getVertexPosition(ix[k], s); s.applyMatrix4(km.matrixWorld); const d = s.clone().sub(kam.position), l = d.length(); rc.set(kam.position, d.normalize()); const h = rc.intersectObjects([km, under, ovan], false)[0]; n++; if (!h || h.distance > l - 0.012) sy++; } u['lilla ' + f].syns_procent = Math.round(100 * sy / n); }
+    kamera_(i + 3); L.grp.updateMatrixWorld(true); const s = synligt(); for (const f in s) u['lilla ' + f].syns_procent = s[f]; if (snabb) return u;
     return u; };
   window.GUNG = { q, matt };
   window.TIDER = !q.has('matt') ? {} : { FOT0: Object.fromEntries(Object.entries(L.FOT0).map(([k, p]) => [k, p.toArray().map(x => +x.toFixed(2))])), vagratt: matt(0), rosa_nere: matt(1), lilla_nere: matt(2) };
