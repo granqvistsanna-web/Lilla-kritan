@@ -19317,11 +19317,12 @@
   "name": "Kritans ABC V (recept 3): Valen vattnar sitt frö"
  },
  "ABC-x3": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-x3-1223-0046.mp4",
-  "duration": 272.5,
-  "rendered": "2026-12-23 00:46 (förhandsvisning)",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-x3-1223-0205.mp4",
+  "duration": 272.9,
+  "rendered": "2026-12-23 02:05",
   "file": "produktion/youtube/alfabet/abc-x-recept-3/abc-x-recept-3.mp4",
-  "status": "granska"
+  "status": "granska",
+  "name": "Kritans ABC X – recept 3"
  },
  "ABC-r3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-r3-1223-0048.mp4",
