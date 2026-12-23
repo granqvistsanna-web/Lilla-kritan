@@ -1,5 +1,5 @@
 {
- "at": 1798020231,
+ "at": 1798020267,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798019694,
    "start": 1798019876,
    "slut": 1798019963,
-   "kod": 0
-  },
-  {
-   "text": "bit.mjs",
-   "vad": "render",
-   "koad": 1798019719,
-   "start": 1798019871,
-   "slut": 1798019880,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1798020209,
-   "start": 1798020209
+   "start": 1798020209,
+   "slut": 1798020266,
+   "kod": 0
   },
   {
    "text": "avsnitt/104-bussen-till-savannen/film/avsnitt-104.mp4",
