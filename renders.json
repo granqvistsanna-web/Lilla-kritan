@@ -1,5 +1,5 @@
 {
- "at": 1798027895,
+ "at": 1798027969,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -39,14 +39,6 @@
    "koad": 1798024283,
    "start": 1798024782,
    "slut": 1798026437,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798024372,
-   "start": 1798024372,
-   "slut": 1798024532,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "jobb.sh",
    "vad": "render",
    "koad": 1798025571,
-   "start": 1798026752
+   "start": 1798026752,
+   "slut": 1798027969,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/mesh-prov/zebra-mesh.py",
