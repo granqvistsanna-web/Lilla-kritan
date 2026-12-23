@@ -1,5 +1,5 @@
 {
- "at": 1798053819,
+ "at": 1798053821,
  "jobb": [
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-5.mp4",
@@ -116,7 +116,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
-   "koad": 1798053638
+   "koad": 1798053638,
+   "start": 1798053819
   },
   {
    "text": "okänt jobb",
