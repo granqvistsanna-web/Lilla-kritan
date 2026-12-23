@@ -1,19 +1,11 @@
 {
- "at": 1798070213,
+ "at": 1798070214,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798069797,
    "start": 1798069797
-  },
-  {
-   "text": "remsa.sh",
-   "vad": "render",
-   "koad": 1798070070,
-   "start": 1798070100,
-   "slut": 1798070104,
-   "kod": 0
   },
   {
    "text": "remsa.sh",
@@ -136,7 +128,14 @@
    "text": "ruta.sh",
    "vad": "render",
    "koad": 1798070212,
-   "start": 1798070212
+   "start": 1798070212,
+   "slut": 1798070213,
+   "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
+   "vad": "render",
+   "koad": 1798070213
   }
  ]
 }
