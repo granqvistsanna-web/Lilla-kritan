@@ -26441,5 +26441,285 @@
   "at": 1797886236651,
   "render": "2026-12-21 00:24 (1:25 traktorn kikar längre fram: hela fronten till höger om fyrkanten, vänd fram förbi trekanten, sist från sidan med ett tut)",
   "fixedAt": 1797977149194
+ },
+ "79ydsgf7dpmxt2d93g": {
+  "ep": "093",
+  "time": "0:07",
+  "sec": 7,
+  "tags": [],
+  "note": "polish how text fade out. look at how kritans musik text gets animated",
+  "fixed": false,
+  "at": 1797602923852,
+  "render": "2026-12-18 14:38 (Klicket vid ladan och ljuset vid 2:07 fixade)"
+ },
+ "xv238onlogmxt7et62": {
+  "ep": "094",
+  "time": "2:51",
+  "sec": 171,
+  "tags": [],
+  "note": "polish outro",
+  "fixed": false,
+  "at": 1797611394602,
+  "render": "2026-12-18 17:06 (ny sång (tagning 2), bilden tajmad om)"
+ },
+ "eq0uewjl9lmxt7gfrc": {
+  "ep": "098",
+  "time": "1:35",
+  "sec": 95,
+  "tags": [],
+  "note": "a bit flashy by horse and flower overlap",
+  "fixed": false,
+  "at": 1797611470536,
+  "render": "2026-12-18 17:25 (Äpplet: närmare bild med klipp när det trillar (1:19), likadana vita blommor, äpplet i full storlek. --snabb.)"
+ },
+ "513pphghh7mxt7gths": {
+  "ep": "098",
+  "time": "1:43",
+  "sec": 103,
+  "tags": [],
+  "note": "skip this scene of horse eating",
+  "fixed": false,
+  "at": 1797611488336,
+  "render": "2026-12-18 17:25 (Äpplet: närmare bild med klipp när det trillar (1:19), likadana vita blommor, äpplet i full storlek. --snabb.)"
+ },
+ "k5cl5rdut6mxtl5r6k": {
+  "ep": "101",
+  "time": "0:39",
+  "sec": 39,
+  "tags": [],
+  "note": "scene is a bit cluttered. find a way to make many ormbunkar but cleaner, maybe a green hill bg or more levels.",
+  "fixed": false,
+  "at": 1797634486748,
+  "render": "2026-12-18 23:47 (Grind 5: animatik, 4:09. Platta kort utan poser; mamma görs om i egen session.)"
+ },
+ "sf949gv9hgmxw3jy5p": {
+  "ep": "MIX-leka",
+  "time": "21:50",
+  "sec": 1310,
+  "tags": [],
+  "note": "place the newer videos first and old last. remove hunden leker. panda playing last.",
+  "fixed": false,
+  "at": 1797786314413,
+  "render": "2026-12-18 22:06 (47:27. Hunden leker slutar före de stilla 10 s, Gissa tåget i stället för cykeln)"
+ },
+ "kawh2r04jimxwghru8": {
+  "ep": "101-mat-i-tradet",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "rremove video",
+  "fixed": false,
+  "at": 1797808047919,
+  "render": "2026-12-19 23:25 (3D-dinor i ängen, mamman står på marken, Malins 16 repliker (v4), ljud: tassteg, kritan ritar, tuggan)"
+ },
+ "j59os8egovmxx8zdo9": {
+  "ep": "da2-stenar",
+  "time": "2:00",
+  "sec": 120,
+  "tags": [],
+  "note": "more open eyes",
+  "fixed": false,
+  "at": 1797855898617,
+  "render": "2026-12-21 13:22 (kritgräs, vingel och stamp, blick i kameran vid 1:00, ny vinkel vid 1:49, putsad överlämning, ingen dans)"
+ },
+ "4rsqpj24fymxx8zp2p": {
+  "ep": "da2-stenar",
+  "time": "1:31",
+  "sec": 91,
+  "tags": [],
+  "note": "need to stand on legs to actually reach fruit here",
+  "fixed": false,
+  "at": 1797855913393,
+  "render": "2026-12-21 13:22 (kritgräs, vingel och stamp, blick i kameran vid 1:00, ny vinkel vid 1:49, putsad överlämning, ingen dans)"
+ },
+ "72vabjdgh3mxx935nz": {
+  "ep": "resa-savann",
+  "time": "0:10",
+  "sec": 10,
+  "tags": [],
+  "note": "remove",
+  "fixed": false,
+  "at": 1797856074863,
+  "render": "2026-12-21 12:37 (kritan ritar vägen på kartan, savannen glider förbi, bussen stannar vid giraffen, katten vinkar; katten med rena linjer)"
+ },
+ "6frlhid6sbmxxn1wnq": {
+  "ep": "da2-stenar-kritig",
+  "time": "2:26",
+  "sec": 146,
+  "tags": [],
+  "note": "looks very bad when character just spin on place. looks like a computer game and i want to avoid that kind of motion",
+  "fixed": false,
+  "at": 1797879531158,
+  "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)"
+ },
+ "qr6ekqywlrmxxn2ki2": {
+  "ep": "da2-stenar-kritig",
+  "time": "2:30",
+  "sec": 150,
+  "tags": [],
+  "note": "charcters just moving around getting in to position is not great storytelling and lets avoid such scenes",
+  "fixed": false,
+  "at": 1797879562058,
+  "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)"
+ },
+ "itqz1zrzshmxxry8my": {
+  "ep": "104-vagen-in",
+  "time": "0:20",
+  "sec": 20,
+  "tags": [],
+  "note": "consider how to improve this transition? ot crayon transition maybe more like bear turning or something, please help me",
+  "fixed": false,
+  "at": 1797887758138,
+  "render": "2026-12-21 22:13 (breda fönster, trälist som hjulen, ny Flow-bild inifrån)"
+ },
+ "qoka0651ynmxxxirqy": {
+  "ep": "104-stopp-1-2",
+  "time": "1:22",
+  "sec": 82,
+  "tags": [],
+  "note": "remove birds",
+  "fixed": false,
+  "at": 1797897114106,
+  "render": "2026-12-22 00:46 (Lejonets huvud ligger nu framför kroppen med hela den vita kanten.)"
+ },
+ "lcgcwi2utnmxxy0mjl": {
+  "ep": "104-stopp-1-2",
+  "time": "0:20",
+  "sec": 20,
+  "tags": [],
+  "note": "maybe make a pause like hmmm thinking and sound effect and then malin say nu åker vi",
+  "fixed": false,
+  "at": 1797897947169,
+  "render": "2026-12-22 00:46 (Lejonets huvud ligger nu framför kroppen med hela den vita kanten.)"
+ },
+ "u2vuujvr2wmxycuhnp": {
+  "ep": "104-stopp-1-3",
+  "time": "1:41",
+  "sec": 101,
+  "tags": [],
+  "note": "nallen kan inte klappa remove that",
+  "fixed": false,
+  "at": 1797922855141,
+  "render": "2026-12-22 01:16 (Nytt: stopp 3 med zebran (från 1:23). Zebran är vänd åt höger, travar med bussen, nallen klappar, zebran skakar på huvudet. Den gula linjen i fönstret är borta.)"
+ },
+ "lg1dkd0zbomxycuu0y": {
+  "ep": "104-stopp-1-3",
+  "time": "1:44",
+  "sec": 104,
+  "tags": [],
+  "note": "remove zebra sweet baby sound",
+  "fixed": false,
+  "at": 1797922871170,
+  "render": "2026-12-22 01:16 (Nytt: stopp 3 med zebran (från 1:23). Zebran är vänd åt höger, travar med bussen, nallen klappar, zebran skakar på huvudet. Den gula linjen i fönstret är borta.)"
+ },
+ "zktttpb688mxyebszr": {
+  "ep": "104-stopp-1-4",
+  "time": "1:18",
+  "sec": 78,
+  "tags": [],
+  "note": "remove birds",
+  "fixed": false,
+  "at": 1797925342599,
+  "render": "2026-12-22 08:26 (nytt: stopp 4, elefanten, från 1:53)"
+ },
+ "it2k3rp7npmxyec7u9": {
+  "ep": "104-stopp-1-4",
+  "time": "1:38",
+  "sec": 98,
+  "tags": [],
+  "note": "improve running animation look at horse",
+  "fixed": false,
+  "at": 1797925361841,
+  "render": "2026-12-22 08:26 (nytt: stopp 4, elefanten, från 1:53)"
+ },
+ "wer9m4ko58mxz9padw": {
+  "ep": "tittut-fordon",
+  "time": "1:23",
+  "sec": 83,
+  "tags": [],
+  "note": "can we make a slower version of this soundtrack and use?",
+  "fixed": false,
+  "at": 1797978039764,
+  "render": "2026-12-22 23:05 (0:22 himlen mer mättad blå, 0:36 sanden rinner av skopan i små korn och blir en hög)"
+ },
+ "akkaj9m391mxza8vti": {
+  "ep": "dinoland-1",
+  "time": "3:48",
+  "sec": 228,
+  "tags": [],
+  "note": "update outro",
+  "fixed": false,
+  "at": 1797978954006,
+  "render": "2026-12-22 22:44 (Godkänd slutversion: nytt ljud och putsad bild, med prenumerera-kortet)"
+ },
+ "xp96dr23ubmxza9cpu": {
+  "ep": "dinoland-1",
+  "time": "3:28",
+  "sec": 208,
+  "tags": [],
+  "note": "yellow dino dont glide o turn jump or walk",
+  "fixed": false,
+  "at": 1797978975906,
+  "render": "2026-12-22 22:44 (Godkänd slutversion: nytt ljud och putsad bild, med prenumerera-kortet)"
+ },
+ "eyex2rmjchmxzvujb9": {
+  "ep": "ABC-oe3",
+  "time": "0:41",
+  "sec": 41,
+  "tags": [],
+  "note": "make this ödla character look more like a lizard",
+  "fixed": false,
+  "at": 1798015236165,
+  "render": "2026-12-23 01:38"
+ },
+ "yzsavqt9qhmy000x34": {
+  "ep": "MIX-gissa-ljudet-musikinstrument",
+  "time": "1:29",
+  "sec": 89,
+  "tags": [],
+  "note": "a bit higher musc backdrop bed",
+  "fixed": false,
+  "at": 1798022252416,
+  "render": "2026-12-23 00:57 (nytt intro, prenumerera-kort, jämn låg musik, längre gitarr och dragspel)"
+ },
+ "punkzosxnnmy0028he": {
+  "ep": "MIX-gissa-ljudet-v2",
+  "time": "6:12",
+  "sec": 372,
+  "tags": [],
+  "note": "dont say vem är det for fordon should be vad",
+  "fixed": false,
+  "at": 1798022313842,
+  "render": "2026-12-23 00:11 (nytt intro, prenumerera-kort, jämn låg musik (Plucky), kritan målar inne i formen)"
+ },
+ "rknhlzimd5my003kuz": {
+  "ep": "MIX-gissa-ljudet-hemma-en",
+  "time": "1:04",
+  "sec": 64,
+  "tags": [],
+  "note": "very old timey phone, make more modern",
+  "fixed": false,
+  "at": 1798022376539,
+  "render": "2026-12-22 23:53 (new intro, six new sounds, even low music (Plucky), crayon stays inside the shape)"
+ },
+ "y3fbfocclrmy0040mk": {
+  "ep": "MIX-gissa-ljudet-hemma-en",
+  "time": "1:53",
+  "sec": 113,
+  "tags": [],
+  "note": "i wonder lines are a bit odd sounding, maybe another phrase",
+  "fixed": false,
+  "at": 1798022396972,
+  "render": "2026-12-22 23:53 (new intro, six new sounds, even low music (Plucky), crayon stays inside the shape)"
+ },
+ "3vmgastj6nmy004bpa": {
+  "ep": "092",
+  "time": "0:02",
+  "sec": 2,
+  "tags": [],
+  "note": "new intro",
+  "fixed": false,
+  "at": 1798022411326,
+  "render": "2026-12-22 20:35 (Blåbär i stället för filten, alla teckningar omritade med detaljer och skuggor, moroten äts bett för bett, inget sticker ut under korgen, samma papper och vägg för ägget, lägre musik)"
  }
 }
