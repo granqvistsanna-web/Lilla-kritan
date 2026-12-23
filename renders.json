@@ -1,5 +1,5 @@
 {
- "at": 1798056636,
+ "at": 1798056666,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -13,14 +13,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798053680
-  },
-  {
-   "text": "produktion/youtube/alfabet",
-   "vad": "kort bit",
-   "koad": 1798053687,
-   "start": 1798053687,
-   "slut": 1798053894,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -134,7 +126,9 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1798055189,
-   "start": 1798056574
+   "start": 1798056574,
+   "slut": 1798056665,
+   "kod": 0
   },
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
