@@ -1,19 +1,11 @@
 {
- "at": 1798070211,
+ "at": 1798070213,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798069797,
    "start": 1798069797
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-ae-recept-3",
-   "vad": "kort bit",
-   "koad": 1798070061,
-   "start": 1798070061,
-   "slut": 1798070098,
-   "kod": 0
   },
   {
    "text": "remsa.sh",
@@ -136,7 +128,15 @@
    "text": "ruta.sh",
    "vad": "render",
    "koad": 1798070210,
-   "start": 1798070210
+   "start": 1798070210,
+   "slut": 1798070212,
+   "kod": 0
+  },
+  {
+   "text": "ruta.sh",
+   "vad": "render",
+   "koad": 1798070212,
+   "start": 1798070212
   }
  ]
 }
