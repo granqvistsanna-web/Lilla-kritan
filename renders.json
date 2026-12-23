@@ -1,5 +1,5 @@
 {
- "at": 1798015702,
+ "at": 1798015703,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -135,7 +135,8 @@
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
-   "koad": 1798015701
+   "koad": 1798015701,
+   "start": 1798015702
   }
  ]
 }
