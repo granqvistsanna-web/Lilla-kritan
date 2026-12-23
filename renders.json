@@ -1,5 +1,5 @@
 {
- "at": 1798057413,
+ "at": 1798057415,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -53,11 +53,6 @@
    "start": 1798055474,
    "slut": 1798056536,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/godnatt/kudde/kudde-staende.mp4",
-   "vad": "render",
-   "koad": 1798054197
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
