@@ -1,5 +1,5 @@
 {
- "at": 1798014975,
+ "at": 1798015024,
  "jobb": [
   {
    "text": "rendera-rutor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798013047,
    "start": 1798013122,
    "slut": 1798013209,
-   "kod": 0
-  },
-  {
-   "text": "rendera-rutor.sh",
-   "vad": "render",
-   "koad": 1798013047,
-   "start": 1798013047,
-   "slut": 1798013121,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798014712,
-   "start": 1798014712
+   "start": 1798014712,
+   "slut": 1798015024,
+   "kod": 0
   },
   {
    "text": "rendera-nalle-djungel.sh",
