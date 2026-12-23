@@ -1,5 +1,5 @@
 {
- "at": 1798064261,
+ "at": 1798064263,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -231,6 +231,11 @@
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen --en",
    "vad": "kort bit",
+   "koad": 1798064261
+  },
+  {
+   "text": "bygg-en.sh",
+   "vad": "render",
    "koad": 1798064261
   }
  ]
