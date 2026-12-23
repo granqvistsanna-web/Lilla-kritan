@@ -1,14 +1,6 @@
 {
- "at": 1798023808,
+ "at": 1798023811,
  "jobb": [
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1798021115,
-   "start": 1798021356,
-   "slut": 1798021394,
-   "kod": 0
-  },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs",
    "vad": "förhandsvisning",
@@ -128,7 +120,9 @@
    "text": "produktion/youtube/alfabet/abc-ae-recept-3",
    "vad": "sätter ihop",
    "koad": 1798022460,
-   "start": 1798022641
+   "start": 1798022641,
+   "slut": 1798023811,
+   "kod": 0
   },
   {
    "text": "plat.sh",
