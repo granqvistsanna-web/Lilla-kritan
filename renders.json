@@ -1,5 +1,5 @@
 {
- "at": 1797986115,
+ "at": 1797986254,
  "jobb": [
   {
    "text": "rendera-rutor.sh",
@@ -15,14 +15,6 @@
    "koad": 1797984112,
    "start": 1797984233,
    "slut": 1797984327,
-   "kod": 0
-  },
-  {
-   "text": "rendera-rutor.sh",
-   "vad": "render",
-   "koad": 1797984112,
-   "start": 1797984127,
-   "slut": 1797984227,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1797986104,
-   "start": 1797986104
+   "start": 1797986104,
+   "slut": 1797986253,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
