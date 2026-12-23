@@ -1,14 +1,6 @@
 {
- "at": 1798024353,
+ "at": 1798024372,
  "jobb": [
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1798021683,
-   "start": 1798021683,
-   "slut": 1798022071,
-   "kod": 0
-  },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs",
    "vad": "förhandsvisning",
@@ -109,7 +101,9 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2.mp4",
    "vad": "render",
    "koad": 1798023083,
-   "start": 1798024352
+   "start": 1798024352,
+   "slut": 1798024371,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes",
