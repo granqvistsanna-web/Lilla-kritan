@@ -18867,9 +18867,11 @@
   "duration": 38.6,
   "rendered": "2026-12-18 07:48",
   "file": "avsnitt/081-lilla-morot-i-boken/shorts/01-refrangen-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Lilla morot i boken: refrängen (stående)",
-  "approved": 1797623142318
+  "approved": 1797623142318,
+  "publish": "2027-01-03 17:00",
+  "youtube": "https://youtube.com/shorts/pw0QIOWOvEM"
  },
  "MIX-gissa-ljudet": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-1218-1856.mp4",
