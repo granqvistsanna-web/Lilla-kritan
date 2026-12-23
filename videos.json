@@ -18981,9 +18981,11 @@
   "duration": 153.8,
   "rendered": "2026-12-23 12:11 (långsammare musik (85 BPM i stället för 100))",
   "file": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Tittut med fordonen i sandlådan (fframes, trä-leksaker)",
-  "approved": 1798024479725
+  "approved": 1798024479725,
+  "publish": "2027-01-20 12:00",
+  "youtube": "https://youtu.be/CPaMtvIvQTY"
  },
  "091-sandlada": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/091-sandlada-1219-1138.mp4",
