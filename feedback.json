@@ -27246,9 +27246,10 @@
   "sec": 14,
   "tags": [],
   "note": "make trees a bit darker for better contrast",
-  "fixed": false,
+  "fixed": true,
   "at": 1798055213763,
-  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)"
+  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)",
+  "fixedAt": 1798059532789
  },
  "b5jybsid1jmy0jnue6": {
   "ep": "108",
@@ -27256,9 +27257,10 @@
   "sec": 40,
   "tags": [],
   "note": "make busha bit darker for better contrast",
-  "fixed": false,
+  "fixed": true,
   "at": 1798055234718,
-  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)"
+  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)",
+  "fixedAt": 1798059532790
  },
  "zpewev0uw9my0jowmb": {
   "ep": "108",
@@ -27266,9 +27268,10 @@
   "sec": 106,
   "tags": [],
   "note": "nallen nickar med - this dont add much valeu",
-  "fixed": false,
+  "fixed": true,
   "at": 1798055284259,
-  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)"
+  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)",
+  "fixedAt": 1798059532790
  },
  "r1kqz3xmrpmy0jppyt": {
   "ep": "108",
@@ -27276,9 +27279,10 @@
   "sec": 196,
   "tags": [],
   "note": "make new bush assets and trees shall have brown stam",
-  "fixed": false,
+  "fixed": true,
   "at": 1798055322293,
-  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)"
+  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)",
+  "fixedAt": 1798059532790
  },
  "tqrc6n5avumy0jq8of": {
   "ep": "108",
@@ -27286,9 +27290,10 @@
   "sec": 243,
   "tags": [],
   "note": "use the lada from bondgård besök videp",
-  "fixed": false,
+  "fixed": true,
   "at": 1798055346543,
-  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)"
+  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)",
+  "fixedAt": 1798059532790
  },
  "t09pavt1mpmy0jqsdt": {
   "ep": "ABC-s3",
