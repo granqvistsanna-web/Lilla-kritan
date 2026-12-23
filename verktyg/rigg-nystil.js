@@ -48,17 +48,24 @@ async function v2riggNy(mapp) {
 
   // Sitter: fötterna ett steg utåt, så att de aldrig göms helt (Sanna 2026-12-23). benX läggs på här för riggar som saknar det
   const harBenX = 'benX' in K.POSE0; K.POSE0.benX ??= [0, 0];
+  // Lekarnas nycklar (verktyg/rigg-lek.js): hand2 höger hand flyttad i px · svansV 0–1 svansen på vänster sida · armMax högsta armhöjden (0 = figurens egen)
+  const harHand2 = 'hand2' in K.POSE0, harSvansV = 'svansV' in K.POSE0; K.POSE0.hand2 ??= [0, 0]; K.POSE0.svansV ??= 0; K.POSE0.armMax ??= 0;
+  for (const n in NY.poser || {}) K.POSER[n] = { ...K.POSER[n], ...NY.poser[n] };
   K.POSER.sitter = { ...K.POSER.sitter, ...(K.POSER.sitter.benY[0] < -60 ? { ben: [32, 32], benY: [-75, -75], benX: [-25, 25] } : { benX: [-24, 24] }), ...NY.sitter };
   // Sover på sidan (älgens SOVLIGG): ben och knän kurar ihop sig, ansiktet vrids lite mot tittaren, kroppen sjunker mot golvet
   // sov.arm [grader upp, x, y]: den undre armen bakom kroppen, som en kudde under huvudet · sov.pose: det som ändras i sittposen innan den lägger sig (motorns lagga.pose)
   const SOV = { lar: [4, 8], kna: [24, 34], ankel: 12, benY: [4, 6], ansikte: 34, tyngd: [0.04, 0.1], ...NY.sov };
   if (SOV.pose && K.RORELSE) K.RORELSE.lagga = { ...K.RORELSE.lagga, pose: SOV.pose };
   // Lyft arm (arm: { max, in }): höjden över vågrätt bromsas mjukt mot max, och armen glider in så långt att den runda roten göms bakom kroppen.
-  // in: [[höjd, px], …] ur figurens egna bilder (verktyg/nystil-arm.py). Armen är fortfarande bakom kroppen och ett rakt målat stycke
+  // in: [[höjd, px], …] ur figurens egna bilder (minsta förskjutning som gömmer rotens rundning bakom kroppen). Armen är fortfarande bakom kroppen och ett rakt målat stycke
   const ARM = NY.arm, armIn = h => { const T = ARM.in; let i = 1; while (i < T.length - 1 && h > T[i][0]) i++; const [a, x] = T[i - 1], [b, y] = T[i]; return mix(x, y, kl(0, 1, (h - a) / (b - a))); };
-  const rita = (fig, f, p = K.POSE0) => { fig.senast = [f, p]; K.rita(fig, f, p);
+  const broms = (A, n, p) => { const h = A + Math.abs(NY['arm-' + n].v) - 90, B0 = (p.armMax || ARM.max) - 18; return h > B0 ? B0 + 18 * Math.tanh((h - B0) / 18) - h : 0; };   // grader som en lyft arm hålls tillbaka
+  // vink: true – en rigg som gömmer armen på väg upp och sedan skjuter ut den (GOM och UT) vrider i stället armen kring axeln hela vägen, som när den vinkar
+  const rita = (fig, f, p = K.POSE0) => {
+    if (ARM?.vink) p = { ...p, vink: Math.max(p.vink || 0, mjuk(kl(0, 1, (Math.max(f.armar[0] + p.armar[0], f.armar[1] + p.armar[1]) - 14) / 10)) * (1 - (p.bada || 0)) * (1 - (p.gang || 0))),
+      armar: p.armar.map((v, i) => p.fram[i] || p.hall?.[i] || p.rack?.[i] || p.borste ? v : v + broms(f.armar[i] + v, i ? 'r' : 'l', p)) };
+    fig.senast = [f, p]; K.rita(fig, f, p);
     if (fig.nat) NAT.meshRita(fig.nat, { oraBoj: (p.bojOra || [0, 0]).map(v => [v, 0.25]), svansBoj: p.bojSvans || 0 });
-   
     const q = s => fig.querySelector(s), r = kl(-1, 1, p.rikt + (fig.riktning || 0)), ligg = p.ligg || 0, benY = p.benY || [0, 0], L = mjuk(kl(0, 1, (Math.abs(ligg) / 90 - 0.45) / 0.55));
     const vinkel = (e, sist) => { const m = [...(e?.getAttribute('transform') || '').matchAll(/rotate\(\s*(-?[\d.e-]+)/g)]; return m.length ? +m[sist ? m.length - 1 : 0][1] : 0; };
     const lutning = vinkel(q('.figuren'), true), sitter = mjuk(kl(0, 1, (p.sank - 8) / 30)), klad = fig.klad ? 0 : 1;   // byxor och stövlar ritas ovanpå raka ben
@@ -70,15 +77,26 @@ async function v2riggNy(mapp) {
       const t1 = kp > 0.01 ? Math.acos((LAR ** 2 + D ** 2 - VAD ** 2) / (2 * LAR * D)) * 180 / Math.PI : 0, t2 = kp > 0.01 ? Math.acos((VAD ** 2 + D ** 2 - LAR ** 2) / (2 * VAD * D)) * 180 / Math.PI : 0;
       const g = p.gang > 0 ? -Math.sign(r || 1) : s, extra = s * t1 + g * 12 * mk * lyfts, kna = -s * (t1 + t2) - g * 32 * mk * lyfts, T = ben[0].getAttribute('transform') || '', bas = vinkel(ben[0]);
       const platt = -(bas + extra + kna + lutning), slapp = g * 14 * mk * lyfts, max = lang ? 14 : 32;
-      ben.forEach(e => e.setAttribute('transform', `translate(${harBenX ? 0 : (p.benX?.[i] || 0) * (1 - L)} ${kp + SOV.benY[i] * L}) ${T} rotate(${mix(extra, SOV.lar[i] - bas, L)} ${K.RIGG['leg-' + n].join(' ')})`));
+      ben.forEach(e => e.setAttribute('transform', `translate(${harBenX ? 0 : (p.benX?.[i] || 0) * (1 - L)} ${kp + SOV.benY[i] * L - (i === +(ligg > 0) ? SOV.lyft || 0 : 0) * puls(Math.abs(ligg) / 90, 0.03, 0.75)}) ${T} rotate(${mix(extra, SOV.lar[i] - bas, L)} ${K.RIGG['leg-' + n].join(' ')})`));
       ledVrid(fig, 'leg-' + n, { kna: mix(kna, SOV.kna[i] * mk, L), ankel: ligg || sitter ? SOV.ankel * L : kl(-max, max, platt * (1 - lyfts) + slapp) * klad });
       // handen vrids lite i handleden: släpar när armen är uppe, följer med i gången. Armen är fortfarande ett rakt målat stycke
       const A = f.armar[i] + p.armar[i], fri = (1 - p.fram[i]) * (1 - (p.bada || 0)) * (1 - (p.gang || 0)) * (1 - L);
-      if (ARM && fri > 0 && !p.borste && !p.hall?.[i] && !p.rack?.[i]) { const h = A + Math.abs(NY['arm-' + n].v) - 90, B0 = ARM.max - 18, h2 = h > B0 ? B0 + 18 * Math.tanh((h - B0) / 18) : h;
+      if (ARM && fri > 0 && !p.borste && !p.hall?.[i] && !p.rack?.[i]) { const h = A + Math.abs(NY['arm-' + n].v) - 90, h2 = ARM.vink ? h : h + broms(A, n, p);
         fig.querySelectorAll('.arm-' + n).forEach(e => e.setAttribute('transform', `translate(${s * armIn(h2) * fri} 0) ${e.getAttribute('transform')} rotate(${s * (h2 - h) * fri} ${K.RIGG['arm-' + n].join(' ')})`)); }
       if (SOV.arm && L && !i) { const [g, x, y] = SOV.arm; fig.querySelectorAll('.arm-l').forEach((e, j) => { e.setAttribute('transform', `translate(${x + 60 * (1 - L)} ${y * L}) rotate(${g * L} ${K.RIGG['arm-l'].join(' ')})`); }); }
-      const upp = kl(0, 1, (A - 68) / 22), still = ligg || p.borste || p.hall?.[i] || p.rack?.[i];
+      // en fri arm följer inte med in när den andra bär en sak framför magen, och handen som håller syns hel (-fram, inte bara handen)
+      if (p.hall?.[1 - i] > 0 && !p.hall[i] && !p.fram[i]) fig.querySelectorAll('.arm-' + n).forEach(e => e.setAttribute('transform', `translate(${-s * (p.klapp || 0)} ${-(p.armY || 0)}) ${e.getAttribute('transform')}`));
+      if (i && !harHand2 && (p.hand2[0] || p.hand2[1])) fig.querySelectorAll('.arm-r').forEach(e => e.setAttribute('transform', `translate(${p.hand2.join(' ')}) ${e.getAttribute('transform')}`));
+      if (K.HAND?.utanpa && p.hall?.[i] > 0 && p.fram[i] > 0.85 && p.hand > 0.5 && p.hand < 1.5) { const a = [...fig.querySelectorAll(':scope > g > .arm-' + n)]; if (a.length > 2 && a[2].getAttribute('opacity') !== '0') { a[1].setAttribute('opacity', a[2].getAttribute('opacity')); a[2].setAttribute('opacity', 0); } }
+      const upp = kl, still = ligg || p.borste || p.hall?.[i] || p.rack?.[i];
       ledVrid(fig, 'arm-' + n, { hand: still ? 0 : p.gang > 0 ? 9 * p.sving : s * (1 - p.fram[i]) * (upp * kl(-18, 18, (A - 90) * 1.4) + (1 - upp) * kl(-10, 14, (A - 6) * 0.7)) }); });
+    // Svansen (svans i nystil.json): i gången på sidan den går ifrån, i lekarna där posen vill (svansV). Den glider in bakom kroppen, byter sida gömd och glider ut
+    const sv = !harSvansV && NY.svans && q('.tail'); if (sv) { const sg = Math.max(p.svansV, r > 0 ? mjuk(kl(0, 1, ((p.gang || 0) - 0.2) / 0.6)) : 0), inne = 130 * (1 - Math.abs(2 * sg - 1));
+      if (sg > 0) sv.setAttribute('transform', `${sg > 0.5 ? `translate(${2 * (NY.svans.mitt || 512)} 0) scale(-1 1) ` : ''}translate(${-0.86 * inne} ${-0.51 * inne}) ${sv.getAttribute('transform')}`); }
+    // Ögat är alltid helt svart eller helt borta (Sanna 2026-11-09): det kläms ihop och byts mot bågen vid 0,5 i stället för att tonas
+    if (NY.byt) f.glad.forEach((gl, i) => { const st = Math.max(gl, f.sov), byt = st >= 0.5, oga = fig.querySelectorAll('.oga')[i];
+      oga.setAttribute('opacity', byt ? 0 : 1); oga.setAttribute('transform', `${oga.getAttribute('transform')} scale(1 ${1 - 0.5 * Math.min(1, st / 0.5)})`);
+      fig.querySelectorAll('.sov')[i]?.setAttribute('opacity', byt && f.sov >= gl ? 1 : 0); fig.querySelectorAll('.glad')[i].setAttribute('opacity', byt && gl > f.sov ? 1 : 0); });
     // Ansiktet: brynen lutar var för sig (brynV2) och munnen går att dra på sned (sned px, + = höger mungipa upp)
     if (f.brynV2) fig.querySelectorAll('.bryn').forEach((e, i) => f.brynV2[i] && e.setAttribute('transform', `${e.getAttribute('transform')} rotate(${(i ? 1 : -1) * f.brynV2[i]})`));
     const le = q('.le'); if (f.sned && le) { const d = le.getAttribute('d'), xs = [...d.matchAll(/(-?[\d.]+)[ ,](-?[\d.]+)/g)].map(m => +m[1]), a = Math.min(...xs), b = Math.max(...xs);
@@ -121,7 +139,7 @@ async function v2riggNy(mapp) {
     mallig: t => { const T = t % 4.8, k = stund(T, 3.7), b = k(0.4, 0.55), v = Math.sin(Math.PI * (T - 1)) * b, f = blanda('neutral', 'mallig', k(0.2, 0.18));
       return [blinka({ ...f, titt: mix([0, 0], [0, -8], k(0, 0.2)) }, t), { ...blandaPose('neutral', 'stolt', b), strack: 0.06 * b, bred: 0.03 * b, boj: 2.6 * v, oron: ora([-3 * b + 2 * v, -3 * b - 2 * v]), svans: sv(-12 * k(0.6, 0.4)) }]; },
     fnissar: t => { const T = t % 5, e = tid(T), k = stund(T, 4), b = k(0.35, 0.5), kik = e(2.05, 2.2) * (1 - e(2.85, 3)), sk = Math.sin(2 * Math.PI * 3.5 * T) * (puls(T, 0.95, 2.05) + puls(T, 3, 3.95));
-      const blyg = { ...blanda('neutral', 'glad', 0.6), kind: 1, lock: [0.18, 0.18] }, f = blanda(blanda('neutral', blyg, k(0.15)), { ...param('fnissig'), mun: stor(fn, 1.6) }, e(0.75, 0.9) * (1 - kik) * (1 - e(3.95, 4.1)));
+      const blyg = { ...blanda('neutral', 'glad', 0.6), kind: 1, lock: [0.18, 0.18] }, f = blanda(blanda('neutral', blyg, k(0.15)), { ...param('fnissig'), mun: NY.mun?.fnissar || stor(fn, 1.6) }, e(0.75, 0.9) * (1 - kik) * (1 - e(3.95, 4.1)));
       return [blinka({ ...f, titt: mix(mix([0, 0], [-9, 9], k(0, 0.2)), [3, -2], kik), oron: [0, 0], luta: 0 }, t), { ...blandaPose('neutral', 'magen', b), boj: -3.5 * b + 1.5 * kik, luta: -b, upp: -0.3 * b * (1 - kik), strack: -0.02 * b + 0.009 * sk, oron: ora([8 * b + 2.5 * sk, 8 * b - 2.5 * sk]) }]; },
     suckar: t => { const T = t % 5.4, k = stund(T, 4.4), e = tid(T), inn = e(1.2, 2) * (1 - e(2.1, 2.6)), ut = e(2.1, 2.7) * (1 - e(4.4, 4.9)), pys = e(2.05, 2.2) * (1 - e(2.95, 3.2)), f = blanda('neutral', 'uttrakad', k(0.2, 0.4));
       return [blinka({ ...f, titt: mix(mix([0, 0], [8, -5], k(0, 0.35)), [7, 6], ut), lock: f.lock.map(v => v + 0.1 * ut), streck: 1 - pys, mun: [oj[0] * 1.1 * pys, oj[1] * 1.1 * pys, 0, oj[3]], oron: [0, 0] }, t),
@@ -132,7 +150,14 @@ async function v2riggNy(mapp) {
   };
   const PERSON = [['gladhopp', 4.8], ['klurig', 4.4], ['skeptisk', 4.6], ['overraskad', 4.4], ['mallig', 4.8], ['fnissar', 5], ['suckar', 5.4], ['busig', 4.6]];
   R.personlighet = t => { let T = t % 38, i = 0; while (T >= PERSON[i][1]) T -= PERSON[i++][1]; return R[PERSON[i][0]](T); };
-  const ALLA = { ...K.ROR, ...R };
+  // Svansen och öronen lever i alla rörelser (älgens medSvans), på figurens eget sätt: svans { vila: [grader, ggr/s], glad: [grader, ggr/s], slap: styrka }, ora { slap: styrka }.
+  // Eftersläpet läser kroppens fart 0,04–0,2 s bakåt (öronen 0,08–0,26 s). Gången och dansen har sin egen svans i takt med stegen
+  const S = NY.svans, O = NY.ora, lev = fn => (t, ...mer) => { const ut = fn(t, ...mer); if (typeof t !== 'number' || mer.length) return ut; const [f, p] = ut, vaken = 1 - f.sov;
+    const lage = u => { const q = fn(Math.max(0, t - u))[1]; return [(q.golv?.[0] || 0) - q.lyft + 300 * q.strack, q.luta + (q.boj || 0)]; }, fart = (u, v) => { const a = lage(u), b = lage(v), d = a[0] - b[0]; return [Math.abs(d) > 250 ? 0 : d, a[1] - b[1]]; };
+    const q = { ...p }; if (S) { const [d, v] = fart(0.04, 0.2); q.svans = p.svans + kl(-20, 20, S.slap * (0.15 * d - 1.2 * v)) + vaken * S.vila[0] * Math.sin(2 * Math.PI * S.vila[1] * t) + S.glad[0] * Math.min(...f.glad) * vaken * Math.sin(2 * Math.PI * S.glad[1] * t); }
+    if (O) { const [d, v] = fart(0.08, 0.26), a = kl(-9, 9, 0.07 * O.slap * d), b = kl(-7, 7, 0.9 * O.slap * v); q.oron = [p.oron[0] + a + b, p.oron[1] + a - b]; }
+    return [f, q]; };
+  const ALLA = { ...K.ROR, ...R }; if (S || O) for (const n in ALLA) if (!['ga', 'dansa', 'personlighet'].includes(n)) ALLA[n] = lev(ALLA[n]); Object.assign(R, S || O ? ALLA : {});
   // Spetsen efter roten: en dämpad fjäder (1,6 Hz, som rigg-mesh.js folj) följer huvudet, och delens egen vridning når spetsen 0,12 s senare. Räknas om ur de senaste
   // 1,6 s av rörelsen varje bild (inget sparas) och jämnas ut över 0,3 s, så att en landning inte ger ett ryck
   const mjukt = fn => !MJ ? fn : (t, ...mer) => { const ut = fn(t, ...mer); if (typeof t !== 'number' || mer.length) return ut;
@@ -146,5 +171,5 @@ async function v2riggNy(mapp) {
     return [f, { ...p, bojOra: o.map(e => (MJ.ora || 0) * still * e / W), bojSvans: (MJ.svans || 0) * still * (s / W + 8 * Math.sin(2.1 * t - 0.8)) }]; };
   if (MJ) for (const n in ALLA) ALLA[n] = mjukt(ALLA[n]);
   const vila = (f, p, t) => { const [g, q] = K.vila(f, p, t); return [g, MJ?.svans ? { ...q, bojSvans: (q.bojSvans || 0) + 8 * MJ.svans * (1 - f.sov) * Math.sin(2.1 * t - 0.8) } : q]; };
-  return { ...K, figur, rita, vila, ROR: ALLA, PERSON, NY, mjukt };
+  return { ...K, figur, rita, vila, ROR: ALLA, PERSON, NY, lev: fn => mjukt(S || O ? lev(fn) : fn), mjukt };
 }
