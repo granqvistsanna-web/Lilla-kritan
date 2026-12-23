@@ -26959,9 +26959,10 @@
   "sec": 18,
   "tags": [],
   "note": "letter might just say v v and not dubbelv",
-  "fixed": false,
+  "fixed": true,
   "at": 1798025744234,
-  "render": "2026-12-23 11:07 (förhandsvisning, ny musik)"
+  "render": "2026-12-23 11:07 (förhandsvisning, ny musik)",
+  "fixedAt": 1798032381015
  },
  "4gkkqx2g2smy024qtn": {
   "ep": "ABC-t3",
