@@ -1,5 +1,5 @@
 {
- "at": 1798069837,
+ "at": 1798069852,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -132,6 +132,11 @@
    "vad": "sätter ihop",
    "koad": 1798069833,
    "start": 1798069834
+  },
+  {
+   "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
+   "vad": "render",
+   "koad": 1798069851
   }
  ]
 }
