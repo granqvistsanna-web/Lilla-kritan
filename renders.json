@@ -1,14 +1,6 @@
 {
- "at": 1798056563,
+ "at": 1798056574,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/leka-mix/kallor/008-utan-iris.sh",
-   "vad": "render",
-   "koad": 1798053612,
-   "start": 1798053612,
-   "slut": 1798053686,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -176,7 +168,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798055634,
-   "start": 1798056536
+   "start": 1798056536,
+   "slut": 1798056574,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
