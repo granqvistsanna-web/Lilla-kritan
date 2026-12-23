@@ -1,5 +1,5 @@
 {
- "at": 1798057986,
+ "at": 1798057997,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -212,6 +212,11 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798057947
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/godnatt/badkar",
+   "vad": "kort bit",
+   "koad": 1798057996
   }
  ]
 }
