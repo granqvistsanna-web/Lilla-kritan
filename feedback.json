@@ -26996,8 +26996,9 @@
   "sec": -1,
   "tags": [],
   "note": "update intro and outro",
-  "fixed": false,
+  "fixed": true,
   "at": 1798026178549,
-  "render": "2026-12-18 22:06 (47:27. Hunden leker slutar före de stilla 10 s, Gissa tåget i stället för cykeln)"
+  "render": "2026-12-18 22:06 (47:27. Hunden leker slutar före de stilla 10 s, Gissa tåget i stället för cykeln)",
+  "fixedAt": 1798030817733
  }
 }
