@@ -1,5 +1,5 @@
 {
- "at": 1798021029,
+ "at": 1798021031,
  "jobb": [
   {
    "text": "bit.mjs",
@@ -135,7 +135,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798020850
+   "koad": 1798020850,
+   "start": 1798021031
   },
   {
    "text": "film.mjs",
