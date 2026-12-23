@@ -1,5 +1,5 @@
 {
- "at": 1798033302,
+ "at": 1798033303,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -146,6 +146,12 @@
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
    "vad": "render",
    "koad": 1798033221
+  },
+  {
+   "text": "produktion/youtube/alfabet/abc-aa-recept-3/../satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798033301,
+   "start": 1798033301
   }
  ]
 }
