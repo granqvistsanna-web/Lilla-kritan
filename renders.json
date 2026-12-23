@@ -1,14 +1,6 @@
 {
- "at": 1798015913,
+ "at": 1798015954,
  "jobb": [
-  {
-   "text": "lekfilm.mjs",
-   "vad": "render",
-   "koad": 1798015196,
-   "start": 1798015196,
-   "slut": 1798015210,
-   "kod": 0
-  },
   {
    "text": "sakfilm.mjs",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1798015911,
-   "start": 1798015911
+   "start": 1798015911,
+   "slut": 1798015953,
+   "kod": 0
   }
  ]
 }
