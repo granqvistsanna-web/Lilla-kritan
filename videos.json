@@ -19414,5 +19414,13 @@
   "file": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
   "status": "granska",
   "name": "106 Bussen till Nordpolen: hela avsnittet"
+ },
+ "107-stopp": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/107-stopp-1223-1154.mp4",
+  "duration": 127.3,
+  "rendered": "2026-12-23 11:55 (Prov med ljud, inte hela avsnittet. Utan apans nya gungande)",
+  "file": "avsnitt/107-bussen-till-djungeln/film/prov-fyra-stopp-ljud.mp4",
+  "status": "granska",
+  "name": "107 Bussen till djungeln: de fyra stoppen (prov)"
  }
 }
