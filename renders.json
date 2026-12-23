@@ -1,5 +1,5 @@
 {
- "at": 1798053613,
+ "at": 1798053620,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798053612,
    "start": 1798053612
+  },
+  {
+   "text": "produktion/youtube/alfabet/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798053619
   }
  ]
 }
