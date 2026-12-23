@@ -19406,5 +19406,13 @@
   "file": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4",
   "status": "granska",
   "name": "108 Bussen till bondgården: hela avsnittet"
+ },
+ "106": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/106-1223-1151.mp4",
+  "duration": 274.7,
+  "rendered": "2026-12-23 11:54 (Hela filmen med nytt slut och prenumerera-kort. Har än isens gamla melodi, savannens melodi kommer i nästa version)",
+  "file": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
+  "status": "granska",
+  "name": "106 Bussen till Nordpolen: hela avsnittet"
  }
 }
