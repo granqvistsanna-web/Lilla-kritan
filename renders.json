@@ -1,5 +1,5 @@
 {
- "at": 1798061003,
+ "at": 1798061006,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -197,6 +197,16 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken --en",
    "vad": "sätter ihop",
    "koad": 1798061001
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden --en",
+   "vad": "sätter ihop",
+   "koad": 1798061002
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken --en",
+   "vad": "sätter ihop",
+   "koad": 1798061005
   }
  ]
 }
