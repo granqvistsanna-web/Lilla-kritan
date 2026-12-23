@@ -1,5 +1,5 @@
 {
- "at": 1798026206,
+ "at": 1798026439,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -15,14 +15,6 @@
    "koad": 1798021989,
    "start": 1798022425,
    "slut": 1798024383,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1798022425,
-   "start": 1798022455,
-   "slut": 1798022568,
    "kod": 0
   },
   {
@@ -119,7 +111,9 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1798024283,
-   "start": 1798024782
+   "start": 1798024782,
+   "slut": 1798026437,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
