@@ -1,5 +1,5 @@
 {
- "at": 1798029415,
+ "at": 1798029435,
  "jobb": [
   {
    "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
@@ -15,14 +15,6 @@
    "koad": 1798027223,
    "start": 1798028142,
    "slut": 1798028373,
-   "kod": 0
-  },
-  {
-   "text": "hp.sh",
-   "vad": "render",
-   "koad": 1798027879,
-   "start": 1798027894,
-   "slut": 1798028049,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798029316,
-   "start": 1798029316
+   "start": 1798029316,
+   "slut": 1798029434,
+   "kod": 0
   }
  ]
 }
