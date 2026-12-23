@@ -1,5 +1,5 @@
 {
- "at": 1797988204,
+ "at": 1797988206,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-x-recept-3",
@@ -126,6 +126,12 @@
    "start": 1797988016,
    "slut": 1797988204,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1797988204,
+   "start": 1797988204
   }
  ]
 }
