@@ -1,14 +1,6 @@
 {
- "at": 1798065780,
+ "at": 1798065796,
  "jobb": [
-  {
-   "text": "lane.sh",
-   "vad": "render",
-   "koad": 1798055940,
-   "start": 1798058563,
-   "slut": 1798058674,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/outro --en",
    "vad": "render",
@@ -161,7 +153,9 @@
    "text": "produktion/da2/dinon-sitter-fast/dinon-sitter-fast-snabb.mp4",
    "vad": "render",
    "koad": 1798065282,
-   "start": 1798065778
+   "start": 1798065778,
+   "slut": 1798065796,
+   "kod": 0
   },
   {
    "text": "ark.mjs",
