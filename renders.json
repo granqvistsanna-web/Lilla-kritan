@@ -1,5 +1,5 @@
 {
- "at": 1797984048,
+ "at": 1797984051,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,7 +124,8 @@
   {
    "text": "rendera-rutor.sh",
    "vad": "render",
-   "koad": 1797983975
+   "koad": 1797983975,
+   "start": 1797984050
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
