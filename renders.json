@@ -1,5 +1,5 @@
 {
- "at": 1798027341,
+ "at": 1798027699,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -23,14 +23,6 @@
    "koad": 1798022701,
    "start": 1798024383,
    "slut": 1798024501,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2.mp4",
-   "vad": "render",
-   "koad": 1798023083,
-   "start": 1798024352,
-   "slut": 1798024371,
    "kod": 0
   },
   {
@@ -85,7 +77,9 @@
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798024388,
-   "start": 1798027340
+   "start": 1798027340,
+   "slut": 1798027698,
+   "kod": 0
   },
   {
    "text": "film.mjs",
