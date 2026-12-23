@@ -1,5 +1,5 @@
 {
- "at": 1798054238,
+ "at": 1798054240,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument-en.mp4",
@@ -166,6 +166,12 @@
    "text": "produktion/youtube/shorts/gissa/godnatt/kudde/kudde-staende.mp4",
    "vad": "render",
    "koad": 1798054197
+  },
+  {
+   "text": "produktion/youtube/alfabet/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798054237,
+   "start": 1798054238
   }
  ]
 }
