@@ -1,5 +1,5 @@
 {
- "at": 1798026745,
+ "at": 1798026753,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -131,7 +131,8 @@
   {
    "text": "jobb.sh",
    "vad": "render",
-   "koad": 1798025571
+   "koad": 1798025571,
+   "start": 1798026752
   },
   {
    "text": "produktion/kritans-resa/mesh-prov/zebra-mesh.py",
