@@ -1,5 +1,5 @@
 {
- "at": 1798022794,
+ "at": 1798023084,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
@@ -147,6 +147,11 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798022793
+  },
+  {
+   "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2.mp4",
+   "vad": "render",
+   "koad": 1798023083
   }
  ]
 }
