@@ -1,14 +1,6 @@
 {
- "at": 1798033752,
+ "at": 1798033754,
  "jobb": [
-  {
-   "text": "tre2.sh",
-   "vad": "render",
-   "koad": 1798031186,
-   "start": 1798031768,
-   "slut": 1798031780,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
    "vad": "förhandsvisning",
@@ -127,7 +119,9 @@
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798033338,
-   "start": 1798033669
+   "start": 1798033669,
+   "slut": 1798033753,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-aa-recept-3",
