@@ -1,5 +1,5 @@
 {
- "at": 1798065778,
+ "at": 1798065780,
  "jobb": [
   {
    "text": "lane.sh",
@@ -160,7 +160,8 @@
   {
    "text": "produktion/da2/dinon-sitter-fast/dinon-sitter-fast-snabb.mp4",
    "vad": "render",
-   "koad": 1798065282
+   "koad": 1798065282,
+   "start": 1798065778
   },
   {
    "text": "ark.mjs",
