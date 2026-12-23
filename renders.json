@@ -1,14 +1,6 @@
 {
- "at": 1798070070,
+ "at": 1798070098,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "render",
-   "koad": 1798069052,
-   "start": 1798069052,
-   "slut": 1798069063,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-ae-recept-3",
    "vad": "kort bit",
    "koad": 1798070061,
-   "start": 1798070061
+   "start": 1798070061,
+   "slut": 1798070098,
+   "kod": 0
   },
   {
    "text": "remsa.sh",
