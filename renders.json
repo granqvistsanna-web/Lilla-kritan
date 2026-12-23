@@ -1,5 +1,5 @@
 {
- "at": 1798068500,
+ "at": 1798068510,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast/rost",
@@ -126,6 +126,11 @@
    "start": 1798068482,
    "slut": 1798068500,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/god-natt-dinon",
+   "vad": "render",
+   "koad": 1798068509
   }
  ]
 }
