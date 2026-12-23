@@ -1,5 +1,5 @@
 {
- "at": 1798029435,
+ "at": 1798030716,
  "jobb": [
   {
    "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
@@ -120,6 +120,16 @@
    "start": 1798029316,
    "slut": 1798029434,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/pussel/pussel-prov.py",
+   "vad": "render",
+   "koad": 1798030716
+  },
+  {
+   "text": "produktion/youtube/pussel/pussel-prov.py",
+   "vad": "render",
+   "koad": 1798030716
   }
  ]
 }
