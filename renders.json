@@ -1,5 +1,5 @@
 {
- "at": 1798030945,
+ "at": 1798030947,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
@@ -15,14 +15,6 @@
    "koad": 1798028194,
    "start": 1798028450,
    "slut": 1798028475,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1798028373,
-   "start": 1798028373,
-   "slut": 1798028444,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798030780,
-   "start": 1798030781
+   "start": 1798030781,
+   "slut": 1798030946,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
