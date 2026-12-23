@@ -27503,5 +27503,75 @@
   "at": 1798065910021,
   "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
   "fixedAt": 1798067420260
+ },
+ "p284xloj15my0nsaya": {
+  "ep": "108",
+  "time": "2:22",
+  "sec": 142,
+  "tags": [],
+  "note": "add more facts to these sections",
+  "fixed": false,
+  "at": 1798062161265,
+  "render": "2026-12-23 21:58 (Mörkare träd med brun stam, nya buskar, ladan från Leoparden hälsar på djuren (även i introt), nickningen borttagen, nytt glatt läte i stället för nallens ja i fikapausen)"
+ },
+ "kgb8kdllwumy0oaheb": {
+  "ep": "MIX-gissa-ljudet-musikinstrument",
+  "time": "1:41",
+  "sec": 101,
+  "tags": [],
+  "note": "better line here",
+  "fixed": false,
+  "at": 1798063009426,
+  "render": "2026-12-23 13:07 (Musiken under är 2,5 dB starkare i hela mixen. Allt annat är som förut.)"
+ },
+ "94oy6zk4rsmy0oarrx": {
+  "ep": "MIX-gissa-ljudet-musikinstrument",
+  "time": "2:16",
+  "sec": 136,
+  "tags": [],
+  "note": "improve animation",
+  "fixed": false,
+  "at": 1798063022877,
+  "render": "2026-12-23 13:07 (Musiken under är 2,5 dB starkare i hela mixen. Allt annat är som förut.)"
+ },
+ "b34xf9ed85my0obb12": {
+  "ep": "MIX-gissa-ljudet-musikinstrument",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "improve animation s of instrument playing music overall",
+  "fixed": false,
+  "at": 1798063047830,
+  "render": "2026-12-23 13:07 (Musiken under är 2,5 dB starkare i hela mixen. Allt annat är som förut.)"
+ },
+ "sd7a2r2c8kmy0obwg2": {
+  "ep": "ABC-v3",
+  "time": "2:01",
+  "sec": 121,
+  "tags": [],
+  "note": "this line stril makes no sense, remove",
+  "fixed": false,
+  "at": 1798063075585,
+  "render": "2026-12-23 22:53 (Valen ser mer ut som en riktig val i hela filmen. Den automatiska kontrollen är inte klar.)"
+ },
+ "k2753sem1wmy0pa0zn": {
+  "ep": "ABC-ae3",
+  "time": "0:59",
+  "sec": 59,
+  "tags": [],
+  "note": "bigger elk",
+  "fixed": false,
+  "at": 1798064667778,
+  "render": "2026-12-23 22:51 (Äpplet vaggar lugnt tills det rullar in (2:11). Ä-tonerna är INTE bytta än, de kommer i nästa version.)"
+ },
+ "sis5f63qbjmy0pzst5": {
+  "ep": "dinoland-2",
+  "time": "2:31",
+  "sec": 151,
+  "tags": [],
+  "note": "Feedback dinoland-2 Dinoland 2: Dinon sitter fast (renderad 2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar))\n- 0:09 polsih runing and jumping, maybe add another camera angle\n- 0:16 polish fall and improve\n- 0:22 add some dirt to shake off\n- 0:35 improve trying efforts to jump up and climb up\n- 0:35 a bit more distressed look on face\n- 1:00 cab yellow dino walk not only jump?\n- 1:22 yellow move out of frame and come back with green frut in mouth\n- 1:33 make sure grass dont overlay assets\n\n```lk-lokal\n{\"feedback\":{\"l24txoik3omy0pwqc6\":{\"ep\":\"dinoland-2\",\"time\":\"0:09\",\"sec\":9,\"tags\":[],\"note\":\"polsih runing and jumping, maybe add another camera angle\",\"fixed\":false,\"at\":1798065727062,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"3c658fbd00my0px21x\":{\"ep\":\"dinoland-2\",\"time\":\"0:16\",\"sec\":16,\"tags\":[],\"note\":\"polish fall and improve\",\"fixed\":false,\"at\":1798065742245,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"r5duhvmhrdmy0pxcq9\":{\"ep\":\"dinoland-2\",\"time\":\"0:22\",\"sec\":22,\"tags\":[],\"note\":\"add some dirt to shake off\",\"fixed\":false,\"at\":1798065756081,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"9nfm1agxk3my0pxxwc\":{\"ep\":\"dinoland-2\",\"time\":\"0:35\",\"sec\":35,\"tags\":[],\"note\":\"improve trying efforts to jump up and climb up\",\"fixed\":false,\"at\":1798065783516,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"n5ax1udsyfmy0py40y\":{\"ep\":\"dinoland-2\",\"time\":\"0:35\",\"sec\":35,\"tags\":[],\"note\":\"a bit more distressed look on face\",\"fixed\":false,\"at\":1798065791458,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"a81y6kmex1my0pyjer\":{\"ep\":\"dinoland-2\",\"time\":\"1:00\",\"sec\":60,\"tags\":[],\"note\":\"cab yellow dino walk not only jump?\",\"fixed\":false,\"at\":1798065811395,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"kzme3cxlwsmy0pz4k0\":{\"ep\":\"dinoland-2\",\"time\":\"1:22\",\"sec\":82,\"tags\":[],\"note\":\"yellow move out of frame and come back with green frut in mouth\",\"fixed\":false,\"at\":1798065838800,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"8jajwsjt2ymy0pzg1p\":{\"ep\":\"dinoland-2\",\"time\":\"1:33\",\"sec\":93,\"tags\":[],\"note\":\"make sure grass dont overlay assets\",\"fixed\":false,\"at\":1798065853693,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"}},\"videos\":{}}\n```",
+  "fixed": false,
+  "at": 1798065870233,
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
  }
 }
