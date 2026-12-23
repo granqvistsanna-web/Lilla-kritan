@@ -1,5 +1,5 @@
 {
- "at": 1798033770,
+ "at": 1798033775,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
@@ -28,7 +28,8 @@
   {
    "text": "tre2.sh",
    "vad": "render",
-   "koad": 1798031802
+   "koad": 1798031802,
+   "start": 1798033775
   },
   {
    "text": "produktion/youtube/alfabet/abc-aa-recept-3",
