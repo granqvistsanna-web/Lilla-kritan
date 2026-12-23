@@ -1,5 +1,5 @@
 {
- "at": 1798027223,
+ "at": 1798027281,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -42,14 +42,6 @@
    "kod": 0
   },
   {
-   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes",
-   "vad": "render",
-   "koad": 1798023438,
-   "start": 1798023848,
-   "slut": 1798024120,
-   "kod": 0
-  },
-  {
    "text": "klipp.mjs",
    "vad": "render",
    "koad": 1798023569,
@@ -61,7 +53,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
    "koad": 1798023851,
-   "start": 1798027069
+   "start": 1798027069,
+   "slut": 1798027280,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix",
