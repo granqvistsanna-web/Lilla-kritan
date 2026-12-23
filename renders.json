@@ -1,5 +1,5 @@
 {
- "at": 1798032908,
+ "at": 1798032930,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -147,11 +147,6 @@
    "text": "avsnitt/058-pandan-leker-ute/film/avsnitt-058.mp4",
    "vad": "render",
    "koad": 1798032144
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-t-recept-3/abc-t-recept-3.mp4",
-   "vad": "render",
-   "koad": 1798032147
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
