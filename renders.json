@@ -1,14 +1,6 @@
 {
- "at": 1798013102,
+ "at": 1798013119,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-oe-recept-3",
-   "vad": "kort bit",
-   "koad": 1797987053,
-   "start": 1797987053,
-   "slut": 1797987068,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-u-recept-3",
    "vad": "förhandsvisning",
@@ -151,7 +143,9 @@
    "text": "film.mjs",
    "vad": "render",
    "koad": 1798013086,
-   "start": 1798013101
+   "start": 1798013101,
+   "slut": 1798013119,
+   "kod": 0
   }
  ]
 }
