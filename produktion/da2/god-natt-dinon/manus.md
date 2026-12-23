@@ -1,8 +1,10 @@
 # Dinoland 6: God natt, dinon (manus 1, utkast 2026-12-24)
 
-**Väntar på Sannas godkännande.** Inget är animerat, inspelat eller renderat. Namnet är ett förslag. Andra förslag: *Dinon vill sova*, *Dinon kan inte sova*. Följer [format/dinoland.md](../../../format/dinoland.md) och bygger på avsnitt 6 i [format/dinoland-plan.md](../../../format/dinoland-plan.md).
+**Kritikerns elva replikändringar godkändes av Sanna 24/12** (*"approve all the critics' line changes in scripts 3–6"*), **och de som sover ska synas** (*"keep visible sleepers in episode 6"*). Bilderna i övrigt väntar på henne. Sanna godkände den första versionen 24/12 (*"Approved, build the still-image test of the evening light"*). Handlingen skrevs om efter det, så den här versionen är inte godkänd än. Kvällsljuset är provat i stillbilder, se *Öppet* 1. Inget är animerat eller inspelat. Namnet är ett förslag. Andra förslag: *Dinon vill sova*, *Dinon kan inte sova*. Följer [format/dinoland.md](../../../format/dinoland.md) och bygger på avsnitt 6 i [format/dinoland-plan.md](../../../format/dinoland-plan.md).
 
-Granskat av kritikern och kontrollerat för animering samma dag (24/12). Handlingen är omskriven så att inget tyg behövs, ingen dino ligger synlig på sidan och två kroppar bara rör vid varandra i täta närbilder.
+Granskat av kritikern och kontrollerat för animering samma dag (24/12). Handlingen är omskriven så att inget tyg behövs och ingen lägger sig i bild.
+
+**De som sover syns** (Sanna 24/12: *"keep visible sleepers in episode 6"*). I de färdiga sovbilderna ligger dinorna synliga på sidan på bladet, med huvudet på kudden och täcket över kroppen, som i stillbildsprovet (`stills/prov/sheet.jpg`, högra kolumnen). Att någon lägger sig visas aldrig: det är ett rakt klipp till den färdiga bilden.
 
 Ett stillbildsprov av kvällsljuset ska godkännas innan något annat byggs, se *Öppet*.
 
@@ -56,7 +58,7 @@ Det blir kväll på ängen. Lilla dinon är trött, men marken är för hård at
 | 2:02 | Helbild: lilla dinon sitter på sängen och huttrar lite. Kritan ritar det största bladet, högt uppe, större än lilla dinon. Båda följer det med blicken | |
 | 2:07 | Bladet singlar ner och lägger sig över lilla dinon som en rund kulle. Hela hon försvinner. Kullen sjunker ihop lite, som en suck. Det lyser, siffran 3 | **"Tre blad! Det största blir ett täcke."** |
 | 2:12 | Paus, ca 2 s: en liten gul svansspets sticker ut under kanten och viftar, så att barnet hittar henne först. Rosa dinon tittar åt fel håll, sedan på svansen | **"Oj, hela lilla dinon försvann!"** |
-| 2:17 | Klipp: lilla dinons huvud ligger på kudden, kroppen är under täcket. Hon ler. Rosa dinon ser upp mot kritan, som svajar till och flyger ut | **"Tack, kritan!"** |
+| 2:17 | Klipp till färdig bild: lilla dinon ligger på sidan på bladet, med huvudet på kudden och täcket över kroppen. Ansiktet och svansspetsen syns. Hon ler. Rosa dinon ser upp mot kritan, som svajar till och flyger ut | **"Tack, kritan!"** |
 | 2:21 | Närbild: lilla dinon blundar. Tyst i 2 s. Far ögonen upp? Nej. En lång suck, och täcket går upp och ner | **"Äntligen sover lilla dinon."** |
 
 Bladen räknas invävt: varje blad får sitt tal när det landar och lyser, en gång. Varje blad löser det som fattas just då: marken är hård, huvudet har ingenstans att vila, det blåser.
@@ -66,12 +68,12 @@ Bladen räknas invävt: varje blad får sitt tal när det landar och lyser, en g
 | Tid | I bild | Malin |
 |---|---|---|
 | 2:28 | Himlen har blivit violett. Halvnära: rosa dinon ser på lilla dinon och ler. Sedan gäspar hon stort | **"En jättegäspning till! Nu är rosa dinon trött."** |
-| 2:35 | Tvåbild: rosa dinon tittar på sängen. Täcket med lilla dinon ligger mitt på bladet, och det finns ingen plats bredvid | **"Men sängen är full. Var ska rosa dinon ligga?"** |
+| 2:35 | Tvåbild: rosa dinon tittar på sängen. Lilla dinon ligger mitt på bladet under täcket, och det finns ingen plats bredvid | **"Men sängen är full. Var ska rosa dinon ligga?"** |
 | 2:41 | Samma bild: rosa dinon sätter sig i gräset med en duns på rumpan, precis som lilla dinon gjorde. Hela sängen hoppar till | **"Dunk! Marken är lika hård som förut."** |
 | 2:47 | Närbild: lilla dinon vaknar av hoppet, öppnar ögonen och ser åt rosa dinons håll | **"Får rosa dinon plats hos dig, lilla dinon?"** · hon piper och nickar |
-| 2:53 | Tvåbild: täcket, kudden och lilla dinons huvud gör två små hopp åt sidan på bladet. Hopp … hopp | |
+| 2:53 | Tvåbild: lilla dinon makar på sig utan att resa sig. Hon, kudden och täcket gör två små hopp åt sidan på bladet. Hopp … hopp | |
 | 2:56 | Närbild, bara lilla dinons huvud och täckets kant: hon puttar med nosen, och kanten fälls upp som ett lock | **"Kom in under täcket, rosa dinon!"** |
-| 3:00 | Klipp till färdig bild: båda huvudena på kudden, ett stort runt täcke över båda. Två svansspetsar sticker ut, en gul och en rosa. Den rosa viftar | **"Täcket räcker till två, när de ligger nära."** |
+| 3:00 | Klipp till färdig bild, som i stillbildsprovet: båda ligger synliga på sidan, lilla dinon framför och rosa dinon bakom, med huvudena på kudden och täcket över båda. Två svansspetsar sticker ut, en gul och en rosa. Den rosa viftar | **"Täcket räcker till två, när de ligger nära."** |
 | 3:07 | Trollsländan kommer sakta och letar en plats. Den landar på täcket, som häver sig när de andas, och lyfter igen. Sedan landar den på rosa dinons nos och fäller ner vingarna | **"Trollsländan vill också sova."** |
 | 3:14 | Närbild, samma utsnitt som 0:39: rosa dinons ögon blir stora, kinderna runda. Hon drar in luft … och håller emot | **"Det kittlar rosa dinon i nosen igen …"** |
 | 3:20 | Hon blåser ut långsamt. Trollsländans vingar darrar i luften. Den sitter kvar. Lilla dinon fnissar tyst | **"Puh! Inget atjo. Sängen ligger kvar."** |
@@ -148,7 +150,7 @@ c12-natt-rosa     [quietly] God natt, rosa dinon.
 - Bladen slutar lysa efter ca 2 s, i stället för att vara tända tills allt är räknat. En säng som lyser stör sömnen och bilden.
 - Sovande figurer rör sig mindre än regeln om 3 s, men andningen syns alltid i täcket.
 - Kameran får titta 10–15° ner på sängen. I ögonhöjd syns bladet bara som en kant, och över 15° försvinner himlen och kvällen med den.
-- **De ligger, men det visas inte i helfigur.** Den som sover har huvudet på kudden och kroppen under täcket. Att någon lägger sig visas aldrig, det är ett rakt klipp. Att lilla dinon nickar till sittande vid 1:39 är inte sömn: ögonen far upp direkt.
+- **De som sover syns liggande på sidan** (Sanna 24/12), med huvudet på kudden och täcket över kroppen. Att någon lägger sig visas aldrig, det är ett rakt klipp till den färdiga bilden. Att lilla dinon nickar till sittande vid 1:39 är inte sömn: ögonen far upp direkt.
 
 ## Roligt och tydligt
 
@@ -227,15 +229,15 @@ Kontrollerat 24/12 mot riggarna och scenkoden, på papper. **A** finns, **B** ä
 | 0:39, 0:46 | Strået, nysningen, högen flyger | B | B | strå på nosen, runda kinder (`FNYS`, `UT.full`), tussar. Ingen rynkad nos |
 | 1:00, 1:05 | Huvudet på svansen | C | B | tät närbild på bara svans och huvud. Huvudet följer svansens höjd, ca 1 Hz |
 | 1:28, 1:46, 2:07 | Bladen landar | B | B | tre styva 3D-former med målad bladbild |
-| 1:33, 1:39 | Säng utan täcke | C | B | sitter på bladet (finns), bladet fjädrar, huvudet sjunker och åker upp. Hon ligger aldrig synlig |
+| 1:33, 1:39 | Säng utan täcke | C | B | sitter på bladet (finns), bladet fjädrar, huvudet sjunker och åker upp. Hon ligger inte än |
 | 1:54 | Huvudet på kudden, vinden | B | B | tät närbild på bara huvud och kudde, `PALM_GUNG`, liten skakning |
 | 2:07 | Täcket över henne | **D** | B | en styv kupol faller uppifrån och skalas ner lite. Kroppen sänks (`ner`) när den är dold. Svansspetsen placeras vid kanten |
-| 2:17, 2:21 | Huvudet på kudden, täcket andas | C | B | klipp till färdig bild. Kroppen är sänkt under kupolen, så att huvudet når ner till kudden. Kupolen skalas sakta |
-| 2:35, 2:47 | Full säng, lilla dinon vaknar | B | B | kupolen mitt på bladet, ögon som öppnas |
+| 2:17, 2:21 | Huvudet på kudden, täcket andas | C | B | klipp till färdig bild: sovposen på sidan ur stillbildsprovet, med täcket som en färdig form över kroppen (inget tyg). Täcket skalas sakta, som andning |
+| 2:35, 2:47 | Full säng, lilla dinon vaknar | B | B | samma sovbild mitt på bladet, ögon som öppnas |
 | 2:41 | Rosa dinon på marken | C | B | duns på rumpan (finns). Säng, kudde, täcke och huvud studsar som en grupp |
-| 2:53 | Makar på sig | C | B | täcke, kudde och huvud gör två små hopp i sidled, som en grupp |
+| 2:53 | Makar på sig | C | B | lilla dinon i sovposen, kudden och täcket gör två små hopp i sidled, som en grupp |
 | 2:56 | Lyfter på täcket | C | B | tät närbild. Kanten vrids ca 20° på ett gångjärn, med nosen bredvid. Under kanten syns bara mörkgrön skugga |
-| 3:00 | Båda under täcket | C | B | klipp till färdig bild med en bredare kupol och en kudde som är bred nog för två huvuden |
+| 3:00 | Båda under täcket | C | B | klipp till färdig bild: båda sovposerna ur stillbildsprovet, ett bredare täcke och en kudde som är bred nog för två huvuden |
 | 3:07–3:34 | Trollsländan, nysningen, ögonen | B | B | `trNos` och ansikten |
 | 3:38 | Svansspetsarna, ringen | C | B | samma färdiga bild, två svansspetsar som rör sig var för sig |
 
@@ -245,9 +247,9 @@ Kontrollerat 24/12 mot riggarna och scenkoden, på papper. **A** finns, **B** ä
 
 1. **Stillbild: kvällen.** Kritans linje, de gröna bladen mot gräset och båda ansiktena i varje färg. Sanna godkänner.
 2. **Mätning: lilla dinons rigg.** Den har inga uppmätta gränser. Mät hals, huvud och sittande innan något annat görs med henne.
-3. **Stillbild: kupolen** över huvud, hals och ryggtaggar. Taggarna får inte sticka igenom, halsen ska komma ut under kanten utan att skära den, och huvudet ska ligga *på* kudden. En dino och två.
+3. **Stillbild: sovbilderna,** en dino och två, liggande på sidan med täcket över. Alla tre tillsammans är provade (`stills/prov/sheet.jpg`). Kvar att se: lilla dinon ensam (2:17), att huvudena ligger *på* kudden, att ingenting går genom täcket, och kupolen som faller över den sittande lilla dinon vid 2:07.
 4. **Stillbild: sovögonen,** en lugn båge neråt, som går till helt stängd på ca 0,15 s.
-5. **Rörelse: kupolen andas,** och sjunker ihop vid 2:07. Den ska se ut som ett täcke och inte som ett skal.
+5. **Rörelse: täcket andas** i sovbilderna, och kupolen sjunker ihop vid 2:07. Det ska se ut som ett täcke och inte som ett skal.
 
 ## Bilder att göra i ElevenLabs
 
@@ -310,9 +312,20 @@ One soft round heap of loose cut grass seen from the side, and next to it, well 
    - **B, rosa och violett skymning** hela filmen: solen har gått ner, ängen dämpad, dinorna fortfarande klara i färgen.
    - **C, från A till B:** guld i akt 1, rosa i akt 2 och violett i akt 3, bytt vid klippen 1:20 och 2:28. **Mitt förslag:** då syns det att kvällen går, utan måne och stjärnor.
 
-   Ett prov är påbörjat i `ljus-prov.js`. Där färgas dagens fond om i koden, utan nya bilder. Ser det bra ut behövs kanske inte bild 1–4 från ElevenLabs. Jämför innan något beställs. Blir ingen variant bra görs filmen i standardljuset, eller inte alls.
-2. **Kupolen och huvudet på kudden** är det svåraste som är kvar. Provbilden av alla tre (`stills/prov/2.jpg`, natten till 24/12) bygger på det förra manuset, med ett draperat täcke och båda dinorna synliga på sidan. Den styva kupolen och den sänkta kroppen är inte provade än. Når huvudet inte kudden görs kudden tjockare.
-3. **Räcker det att man ser huvudet och täcket?** Regeln är att den som sover ligger på sidan. Här är kroppen dold. Sanna avgör på stillbilden om det läses som att de ligger. I det pågående provet ligger lilla dinon synlig på sidan i en stillbild. Vill Sanna hellre ha det kan den bilden användas som färdig bild efter ett klipp, men animeringskollen avråder tills riggen är uppmätt.
+   **Provet är klart (24/12) och väntar på Sannas val.** Alla nio bilder: `stills/prov/jamfor-ljus.jpg`. Samma tre bilder i seriens vanliga ljus: `stills/prov/jamfor-vanligt.jpg` (stillbilderna ligger inte i git). Koden är `prov.html` + `ljus-prov.js`, från repots rot:
+
+   ```bash
+   bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/da2/god-natt-dinon 0 1 2 3 4 5 6 7 8 9 10 11 --sida prov.html
+   ```
+
+   - Dagens fond och mark färgas om i koden. Det räcker i provet, så **bild 1–4 från ElevenLabs behövs troligen inte.**
+   - Ansiktena syns i alla tre ljusen. I C är första bilden samma som i A.
+   - Kritans gröna linje försvann nästan mot skymningsängen. Den får det ljusa underlaget som finns i `kritan-ritar.js` (`under`), och bladen är lite ljusare än i guld. Båda är med i bilderna.
+   - Ängen blir grumligt brun om den tonas rosa eller lila. Den tonas mot blågrönt, och himlen bär det rosa och violetta.
+
+   Blir ingen variant bra görs filmen i standardljuset, eller inte alls.
+2. **Sovbilderna: avgjort 24/12.** Sanna valde synliga sovare (*"keep visible sleepers in episode 6"*). Provbilden av alla tre finns (`stills/prov/sheet.jpg`, högra kolumnen). Täcket är en färdig form och inget tyg: det ligger still och andas bara med skalning. Lilla dinons rigg är inte uppmätt, så sovposerna gäller som färdiga bilder efter ett klipp, inte som rörelse. Når ett huvud inte kudden görs kudden tjockare.
+3. **Avgjort 24/12:** de som sover syns liggande på sidan, se punkt 2.
 4. **De nya sakerna** (tre blad, gräshögen) bestäms tillsammans med Sanna. ElevenLabs kostar krediter: ja och kostnad först.
 5. **Ljud:** lilla dinons gäspning finns (`pip-dino-trott`), liksom prassel, huttrande och trollsländans surr. Det finns ingen nysning och ingen gäspning i rosa dinons röst. De kan göras i ElevenLabs Sound Effects när Sanna har sagt ja.
 6. **Taggarna:** beställningen föreslog *[gentle]* och *[soft]*. Här används *[warm]* och *[quietly]*, eftersom Sanna sagt nej till *[gently]* och *[softly]* för Malin (2/12) och *[quietly]* användes i 093.

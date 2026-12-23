@@ -1,11 +1,11 @@
 // Dinoland 4: stillbildsprov av gungan i avsnitt 1:s scen. Körs sist i bas.html:s modul (se prov.html), så scenens egna namn (hel, LILLA, kam …) gäller.
 // Allt på stocken ställs när den är VÅGRÄT och tippas sedan runt stenens topp i ett enda steg (tippa), så ingen fot kan glida mot stocken.
-{ const Z0 = -1.5, LANGD = 7, BR = 0.8, TJ = +(q.get('tj') ?? 0.2), STEN = +(q.get('sten') ?? 0.45), TOPP = STEN + TJ, ZR = -2.5, ZL = 2.6, LS = 0.84 /* som avsnitt 2 */, MAXV = Math.asin(STEN / (LANGD / 2)), PI = Math.PI;
+{ const Z0 = -1.5, LANGD = 7, BR = 1.0, TJ = 0.18, STEN = 0.45, TOPP = STEN + TJ, ZR = -2.5, ZL = 2.6, LS = 0.84 /* som avsnitt 2 */, MAXV = Math.asin(STEN / (LANGD / 2)), PI = Math.PI;
   const n_ = (k, d) => +(q.get(k) ?? d), V = (x, y, z) => new THREE.Vector3(x, y, Z0 + z);
   LILLA.S *= LS; for (const n in LILLA.FOT0) LILLA.FOT0[n].multiplyScalar(LS);
   for (const k of KORT.slice(1)) k.visible = false; KORT_SKUGGOR.forEach((m, i) => { if (i < 3) m.visible = false; }); for (const F of FLER) F.m.visible = F.sk.visible = false; if (TROLL) TROLL.grupp.visible = false;
-  // palmen bakom gungan (x = bort från kameran), långt från rosa dinons huvud
-  for (const k of [KORT[0], window.KLASE_KORT]) if (k) (k.userData.p0 ??= k.position.clone()).add(new THREE.Vector3(n_('palmx', 6), 0, n_('palmz', -3.7)));
+  // palmen utanför helbilden: korten ritas utan djuptest, så stammen hamnade framför stockens ände när den stod bakom
+  for (const k of [KORT[0], window.KLASE_KORT]) if (k) (k.userData.p0 ??= k.position.clone()).add(new THREE.Vector3(n_('palmx', 6), 0, n_('palmz', -14)));
   for (const o of scen.children) if (o.isSprite) { o.material.depthTest = true; if (Math.abs(o.position.z - Z0) < 4.2 && Math.abs(o.position.x) < 1.6) o.visible = false; }
 
   // ---- stocken: kluven, platt ljus ovansida, rund bark under ----
@@ -26,13 +26,13 @@
   const J = await (await fetch('kritig/sten-fler.json')).json(), tl = new THREE.TextureLoader();
   const stenKort = async (j, b, h, x, z, y = 0) => { const t = await tl.loadAsync('kritig/' + J[j].fil); t.colorSpace = THREE.SRGBColorSpace; const g = new THREE.PlaneGeometry(b, h); g.translate(0, h / 2, 0);
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false })); m.userData = { p: V(x, y, z) }; m.renderOrder = 5; scen.add(m); return m; };
-  const FAST = [await stenKort(1, 1.5, STEN + 0.06, 0, 0), await stenKort(0, 0.85, 0.3, -0.85, -1.35)], VIKT = []; for (const [i, z] of [1.6, 1.15, 0.7].entries()) VIKT.push(await stenKort([1, 3, 2][i], 0.4, 0.35, -0.05, z, TOPP));
-  const pol = (b, d, x, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), KORT_SKUGGOR[0].material.clone()); m.rotation.x = -PI / 2; m.scale.set(d, b, 1); m.position.copy(V(x, 0.002, z)); m.renderOrder = 0.5; scen.add(m); }; pol(1.9, 1.3, 0, 0); pol(1.05, 0.6, -0.85, -1.35);
+  const FAST = [await stenKort(1, 1.5, STEN + 0.06, 0, 0), await stenKort(0, 0.8, 0.3, -1.0, 1.3)], VIKT = []; for (const [i, z] of [1.6, 1.15, 0.7].entries()) VIKT.push(await stenKort([1, 3, 2][i], 0.4, 0.35, -0.05, z, TOPP));
+  const pol = (b, d, x, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), KORT_SKUGGOR[0].material.clone()); m.rotation.x = -PI / 2; m.scale.set(d, b, 1); m.position.copy(V(x, 0.002, z)); m.renderOrder = 0.5; scen.add(m); }; pol(1.9, 1.3, 0, 0); pol(1.0, 0.6, -1.0, 1.3);
   const KONT = [[0.95, ZR + 0.02], [0.75, ZL - 0.08]].map(([l, z]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), KORT_SKUGGOR[0].material.clone()); m.rotation.x = -PI / 2; m.scale.set(0.72, l, 1); m.position.set(0, TJ + 0.004, z); m.renderOrder = 6; m.material.depthTest = true; gunga.add(m); return m; });   // kontaktskuggor på stocken
   // den gula blomman vid rosa dinons ände (blomman ur avsnitt 2)
   const blomT = duk(128, 256, (g, w, h) => { g.strokeStyle = '#6f9149'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(w / 2, h - 4); g.quadraticCurveTo(w / 2 - 14, h * 0.6, w / 2, h * 0.3); g.stroke(); g.fillStyle = '#7da055'; g.beginPath(); g.ellipse(w / 2 + 18, h * 0.68, 20, 9, -0.6, 0, 2 * PI); g.fill();
     g.fillStyle = '#ffd43b'; for (let i = 0; i < 5; i++) { const a = i / 5 * 2 * PI - 0.3; g.beginPath(); g.ellipse(w / 2 + 26 * Math.cos(a), h * 0.3 + 26 * Math.sin(a), 24, 18, a, 0, 2 * PI); g.fill(); } g.fillStyle = '#e58a2b'; g.beginPath(); g.arc(w / 2, h * 0.3, 14, 0, 2 * PI); g.fill(); });
-  const blomma = new THREE.Sprite(new THREE.SpriteMaterial({ map: blomT, transparent: true, depthWrite: false })); blomma.scale.set(0.2, 0.4, 1); blomma.center.set(0.5, 0.02); blomma.position.copy(V(-0.5, 0, -3.15)); scen.add(blomma);
+  const blomma = new THREE.Sprite(new THREE.SpriteMaterial({ map: blomT, transparent: true, depthWrite: false })); blomma.scale.set(0.27, 0.54, 1); blomma.center.set(0.5, 0.02); blomma.position.copy(V(-0.62, 0, -3.15)); scen.add(blomma);
 
   Object.assign(sol.shadow.camera, { left: -5.5, right: 5.5, top: 5.5, bottom: -5.5 }); sol.shadow.camera.updateProjectionMatrix();
 
@@ -63,12 +63,12 @@
     gunga.position.set(0, STEN, Z0); gunga.rotation.set(0, 0, 0); skuggaF.rotation.set(-PI / 2, 0, 0); skuggaF.position.copy(V(0, TOPP + 0.004, ZR)); L.skugga.visible = true; L.skugga.rotation.set(-PI / 2, 0, 0); L.skugga.position.copy(V(0, TOPP + 0.004, ZL)); L.skugga.scale.setScalar(LS);
     const M = tippa(v, gunga, hel, L.grp, skuggaF, L.skugga);
     VIKT.forEach(m => { m.visible = vikt; m.position.copy(m.userData.p).applyMatrix4(M); }); FAST.forEach(m => m.position.copy(m.userData.p));
-    const mot = x => x.add(new THREE.Vector3(-1.1, 0, 0));   // ansiktet lite mot kameran
+    const mot = x => x.add(new THREE.Vector3(-n_('mot', 3), 0, 0));   // ansiktet lite mot kameran
     for (let k = 0; k < 2; k++) { sikta(mot(lillaOgon()), 0.75); lillaSikta(mot(ogonMitt()), 0.75); }
     blomma.material.rotation = i === 1 ? 1.25 : 0; if (i === 0) UT.leende = UTL.leende = 1; if (i === 2) { UT.forv = 1; UTL.leende = 1; } return M; }
 
   function kamera_(n) { const nara = n > 2;
-    const mal = nara ? L.grp.position.clone().add(new THREE.Vector3(0, 0.5, -0.1)) : V(0, n_('maly', 1.05), 0.05), dir = new THREE.Vector3(-1, n_('kamy', 0.13), 0).normalize(), hojd = nara ? 2.1 : n_('hojd', 4.5);
+    const mal = nara ? L.grp.position.clone().add(new THREE.Vector3(0, 0.5, -0.1)) : V(0, n_('maly', 1.05), 0.05), dir = new THREE.Vector3(-1, n_('kamy', 0.13), 0).normalize(), hojd = nara ? 2.1 : n_('hojd', 4.6);
     kam.position.copy(mal).addScaledVector(dir, hojd / (2 * Math.tan(15 * RG))); kam.lookAt(mal); kam.clearViewOffset(); kam.updateMatrixWorld(); }
   window.DURATION = 9;
   window.seek = async t => { const n = Math.round(t), i = n % 3; stall(i);

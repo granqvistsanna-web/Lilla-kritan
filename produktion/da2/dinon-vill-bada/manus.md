@@ -221,12 +221,12 @@ Efter Sannas ord: *"make sure they are engaging and fun yet clear and make sense
 
 ## Vattnet i siffror: tårna, magen, ryggen
 
-Provat i stillbild i dammen, utom det större molnet, som är räknat. Dammen är 0,75 m djup på mitten.
+Alla nivåer är provade i stillbild i dammen. Dammen är 0,75 m djup på mitten.
 
 | Nivå | Djup på mitten | Vad som syns |
 |---|---|---|
 | Litet moln | 0,05 m | en pöl runt tårna, ca 3 × 2 m |
-| Större moln | 0,35 m | magen är i, ryggen och taggarna är torra (inte provat) |
+| Större moln | 0,35 m | magen är i, ryggen, taggarna och svansspetsen är torra ([bild](stills/prov/5-magen.jpg)) |
 | Jättemoln | 0,62 m | bara ryggen, halsen och huvudet sticker upp. Runt dammen är det en smal torr strand |
 
 - **Ön fungerar.** När rosa dinon ligger ner sticker ryggen upp ca 14 cm. Då måste hon ligga där det är ca 0,48 m djupt, alltså en bit upp på sluttningen. I stillbilden ligger hon nära mitten, 14 cm över botten, vilket inte syns genom vattnet. I filmen flyttas hon närmare stranden.
@@ -261,10 +261,10 @@ Bedömt mot riggarna och scenkoden 2026-12-24, inget är provat i rörelse. B = 
 **Kameran:** med sluttande stränder skymmer ingen kant längre vattnet. Det som gäller fortfarande är att en kamera som tittar ner mer än ca 15° inte ser någon himmel, och att vattnet i ögonhöjd bara är en smal rand. Därför hänger molnen lågt mot gräset när det regnar. Fungerar inte det klipper vi mellan moln och vatten.
 
 **Stillbilder före animering:**
-1. Dammen i sin slutliga form på alla tre nivåer, även vattnet till magen.
+1. Dammen i sin slutliga form på alla tre nivåer, även vattnet till magen. *(Gjord: [bild](stills/prov/5-magen.jpg).)*
 2. Jättemolnet lågt mot gräset, med viken och rosa dinon i bild. Hela dammen (13 m) i bild gör henne för liten.
 3. Stranden i ögonhöjd vid 0:07: syns det verkligen inte att dammen är tom?
-4. Den torra, spruckna botten.
+4. Den torra, spruckna botten. *(Gjord: [bild](stills/prov/6-torr-botten.jpg).)*
 5. Tankebubblan bredvid huvudet.
 
 **Rörelseprov före animering:** skakningen, jätteplasket, och vattnet som stiger medan strandlinjen växer.
@@ -278,7 +278,7 @@ Bara saker och platser. Dinorna och trollsländan är alltid de riggade 3D-figur
 Three separate fluffy rain clouds in one row with wide empty space between them: a tiny one, a medium one and a giant one, clearly the same family. Soft wax crayon texture, flat colour, very pale blue with a slightly deeper blue belly, few large round simple shapes, no outlines, friendly and light, no faces, no rain. Children's picture book cut-out look. Plain white background, nothing else in the picture, no text.
 ```
 
-**2. Torr, sprucken jord** (0:15–1:11): dammens botten.
+**2. Torr, sprucken jord** (0:15–1:11): dammens botten. **Behövs inte om Sanna godkänner [bilden ritad i kod](stills/prov/6-torr-botten.jpg).**
 ```prompt
 Seamless tileable texture of dry cracked earth seen straight from above. Warm light sandy brown, a few wide soft cracks in a slightly darker brown, soft wax crayon strokes, flat colour, few simple shapes, no outlines, even lighting, no shadows, no stones, no plants, no text.
 ```
@@ -307,7 +307,7 @@ Wide simple landscape background: soft rounded dark green hills along a straight
 
 ## Öppet
 
-0. **Vattnet och dammens form: godkända av Sanna 2026-12-24.** Så ska det se ut i filmen. Provet är byggt i [vatten-prov.js](vatten-prov.js) och visas av [prov.html](prov.html): platt kritblå yta, ljus rand vid stranden och ringar som följer kroppens form. Kvar att pröva i stillbild: det större molnets nivå (magen) och den torra, spruckna botten. **Stillbildsprovet av vattnet ska vara godkänt av Sanna innan något annat byggs, och avsnittet görs inte om vattnet inte blir fint.** Kvar är alltså de två bilderna.
+0. **Vattnet och dammens form: godkända av Sanna 2026-12-24.** Så ska det se ut i filmen. Provet är byggt i [vatten-prov.js](vatten-prov.js) och visas av [prov.html](prov.html): platt kritblå yta, ljus rand vid stranden och ringar som följer kroppens form. De två sista bilderna är gjorda 2026-12-24 och väntar på hennes ja: [magen](stills/prov/5-magen.jpg) och [torr botten](stills/prov/6-torr-botten.jpg). **Stillbildsprovet av vattnet ska vara godkänt av Sanna innan något annat byggs, och avsnittet görs inte om vattnet inte blir fint.** 
 1. **Nytt att bygga:**
    - **vattenytan i tre nivåer** som stiger mjukt medan strandlinjen växer utåt, med ringar där kropparna bryter ytan (ytan, stranden och ringarna finns i provet, rörelsen inte)
    - **molnkorten** (tre storlekar, ljusa, vita med svagt blått, som kritan ritar och som krymper medan de regnar), och **regnstrecken**

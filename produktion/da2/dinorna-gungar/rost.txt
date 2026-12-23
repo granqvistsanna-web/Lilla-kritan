@@ -1,0 +1,33 @@
+a01-gungbrada     [happy] En stock och en sten … det blir en gungbräda!
+a02-vill-du       [curious] Vill du gunga, rosa dinon?
+a03-duns          [playful] Vilken duns! Rosa dinon är tung.
+a04-inte-upp      [curious] Gungan åker inte upp igen. Ingen sitter på andra sidan.
+a05-tom           [surprised] Oj! Den andra sidan blev tom.
+a06-bada-sidorna  [giggly] Rosa dinon kan inte sitta på båda sidorna.
+a07-frukt         [curious] Kanske kan en frukt sitta på andra sidan?
+a08-flygande      [giggly] Hoppsan! En flygande frukt!
+a09-vem           [warm] Mums! Men vem kan gunga med rosa dinon?
+a10-lilla         [happy] Hej, lilla dinon! Vill du också gunga?
+a11-varje-sida    [happy] Nu sitter det en på varje sida!
+a12-i-luften      [curious] Men lilla dinon sitter kvar uppe i luften.
+a13-tung-latt     [warm] Rosa dinon är stor och tung. Lilla dinon är liten och lätt.
+a14-ingen-tur     [sad] Åh. Ingen gungtur för lilla dinon.
+b01-kritan        [curious] Titta, kritan! Kritan ritar något tungt …
+b02-en-sten       [happy] En sten!
+b03-lyfter        [surprised] Oj! Rosa dinon lyfter en liten bit.
+b04-tva           [happy] Två stenar!
+b05-narmare       [curious] Lilla dinon kommer närmare gräset. Bara lite kvar!
+b06-tre           [happy] Tre stenar!
+b07-lika          [proud] Nu väger båda sidorna lika mycket!
+b08-antligen      [happy] Äntligen blev det en gungtur!
+b08b-kittlar      [giggly] Det kittlar i lilla dinons mage!
+b09-tack          [warm] Tack för stenarna, kritan!
+c01-ocksa         [curious] Trollsländan vill också gunga.
+c02-rosa-upp      [surprised] Oj! Rosa dinon åkte högst upp!
+c03-racker        [playful] Det vägde precis lika. Då räcker det med en liten trollslända!
+c04-lilla-upp     [giggly] Och nu sitter lilla dinon högst upp!
+c05-var           [curious] Var ska trollsländan sitta?
+c06-mitt-pa       [proud] Mitt på! Då tippar gungan inte.
+c07-alla-tre      [warm] Nu får alla tre gunga!
+c08-igen          [laughs] Haha! Trollsländan gjorde det igen!
+c09-hejda         [warm] Hej då, rosa dinon! Hej då, lilla dinon! Hej då, trollsländan!

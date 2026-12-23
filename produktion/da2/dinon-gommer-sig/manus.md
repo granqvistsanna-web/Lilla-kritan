@@ -1,6 +1,6 @@
 # Dinoland 3: Dinon gömmer sig (manus 2, utkast 2026-12-24)
 
-Följer [format/dinoland.md](../../../format/dinoland.md) och bygger på avsnitt 3 i [format/dinoland-plan.md](../../../format/dinoland-plan.md). **Manus 1 med alla 34 repliker och namnet *Dinon gömmer sig* godkändes av Sanna 24/12** (ligger i git, `9d015d0e2`). Manus 2 är samma berättelse, putsad efteråt. **Det som är ändrat väntar på Sannas godkännande:** två repliker och några bilder, se *Ändrat efter godkännandet*. Inget är animerat eller inspelat.
+Följer [format/dinoland.md](../../../format/dinoland.md) och bygger på avsnitt 3 i [format/dinoland-plan.md](../../../format/dinoland-plan.md). **Manus 1 med alla 34 repliker och namnet *Dinon gömmer sig* godkändes av Sanna 24/12** (ligger i git, `9d015d0e2`). Manus 2 är samma berättelse, putsad efteråt. **De två ändrade replikerna godkändes av Sanna 24/12** (*"approve all the critics' line changes in scripts 3–6"*). Ändringarna i bild väntar på hennes ja, se *Ändrat efter godkännandet*. Inget är animerat eller inspelat.
 
 Granskat av barnvideokritikern och kontrollerat mot riggarna och scenkoden (animeringskollen) samma dag, 2026-12-24.
 
