@@ -1,5 +1,5 @@
 {
- "at": 1798022149,
+ "at": 1798022151,
  "jobb": [
   {
    "text": "ledfilm.sh",
@@ -136,6 +136,12 @@
    "vad": "förhandsvisning",
    "koad": 1798022141,
    "start": 1798022142
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1798022149,
+   "start": 1798022149
   }
  ]
 }
