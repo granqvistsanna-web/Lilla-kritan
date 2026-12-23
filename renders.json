@@ -1,5 +1,5 @@
 {
- "at": 1798025370,
+ "at": 1798025572,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -167,6 +167,11 @@
    "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1798025369
+  },
+  {
+   "text": "jobb.sh",
+   "vad": "render",
+   "koad": 1798025571
   }
  ]
 }
