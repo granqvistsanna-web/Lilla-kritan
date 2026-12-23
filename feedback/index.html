@@ -159,9 +159,10 @@ a.rrow { cursor: pointer; } div.rrow:hover { background: none; }
 .kcard h3, .kcols h3 { margin: 0; font: 500 15px/1.4 var(--font-ui); color: var(--ink); }
 .kcard h3 a { color: inherit; text-decoration: none; } .kcard h3 a:hover { text-decoration: underline; }
 .kwhen { font: 500 26px/1.2 var(--font-ui); letter-spacing: -.01em; color: var(--ink); }
-.kwhen small { display: block; font: 400 13px/1.5 var(--font-ui); letter-spacing: 0; color: var(--ink-4); margin-top: var(--s-2); }
+.ktext { margin: calc(-1 * var(--s-3)) 0 0; font-size: 14px; color: var(--ink-2); }
+.kintro { margin-bottom: var(--s-7); }
 .kgoal { display: grid; grid-template-columns: 1fr auto; gap: var(--s-2) var(--s-4); font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.kgoal b { font-weight: 500; color: var(--ink); }
+.kgoal b { font-weight: 500; color: var(--ink); } .kgoal > :last-child { grid-column: 1 / -1; }
 .kbar { grid-column: 1 / -1; height: 6px; border-radius: var(--r-pill); background: var(--wash-2); overflow: hidden; }
 .kbar i { display: block; height: 100%; min-width: 3px; border-radius: inherit; background: var(--ink); }
 .kcard label { margin-top: auto; font-size: 13px; color: var(--ink-4); display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); }
@@ -324,7 +325,8 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
 
   <section class="view" id="v-statistik" hidden>
     <div class="vhead"><div><h1>Statistik</h1><p class="lead" id="statLead"></p></div></div>
-    <h2 class="sec">Vägen till intäkter</h2>
+    <h2 class="sec">När kan kanalen börja tjäna pengar?</h2>
+    <p class="lead kintro" id="statKrav"></p>
     <div class="kgrid" id="statKan"></div>
     <p class="lead knote" id="statNote"></p>
     <h2 class="sec">Bäst innehåll</h2>
@@ -702,7 +704,7 @@ async function loadRend() {
 }
 // Statistik: statistik.json på grenen data, skriven varje morgon av verktyg/kanalstatistik.py. Bara öppna siffror.
 // Visningstiden syns bara i Studio: den uppskattas, eller skrivs in för hand och stannar då i den här webbläsaren.
-const stat = { d: null, at: 0, err: "", kanal: "alla", sort: "dag" };
+const stat = { d: null, at: 0, err: "", kanal: "alla", sort: "dag", alla: false };
 const DAG = 864e5, KRAV_FOLJ = 1000, KRAV_NYTT = +new Date("2027-02-01");   // nya kanaler: 4 000 timmar före den dagen, 8 000 från och med den
 const SEDD = 0.3;   // ponytail: antagen andel av filmen som ses, samma för alla filmer; Studios siffra i rutan går före
 const nr = (n, d = 0) => n.toLocaleString("sv", { maximumFractionDigits: d });
@@ -719,7 +721,7 @@ function takt(dagar, i, start) {
 function dagarKvar(x, gang, krav) {
   const f = x.folj >= KRAV_FOLJ ? 0 : (KRAV_FOLJ - x.folj) / (x.foljDag * gang);
   const h = x.tim >= krav ? 0 : x.timDag * gang * 365 < krav ? Infinity : (krav - x.tim) / (x.timDag * gang);
-  return { n: Math.max(f, h), folj: f >= h };
+  return { n: Math.max(f, h), f, h, folj: f >= h };
 }
 function prognos(x, gang = 1, nu = Date.now()) {
   const tidig = dagarKvar(x, gang, 4000);
@@ -733,21 +735,28 @@ function kanalTal(k) {
   return { c, visn, egna, tim, folj: s[1], foljDag: takt(c.dagar, 1, c.start), timDag: s[2] ? tim * takt(c.dagar, 2, c.start) / s[2] : 0 };
 }
 function kurva(dagar) {
-  if (dagar.length < 2) return `<div class="kline"><span>Kurvan över följare börjar när två dagar är mätta.</span></div>`;
+  if (dagar.length < 2) return `<div class="kline"><span>Här kommer en kurva över följarna i morgon.</span></div>`;
   const xs = dagar.slice(-90), t = xs.map(d => +new Date(d[0])), v = xs.map(d => d[1]), lo = Math.min(...v), hi = Math.max(...v), w = 300 / xs.length;
   const X = i => (t[i] - t[0]) / (t[t.length - 1] - t[0]) * 300, Y = n => hi === lo ? 28 : 52 - (n - lo) / (hi - lo) * 48;
   return `<div class="kline"><svg viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="Följare från ${lo} till ${hi}"><polyline points="${xs.map((d, i) => X(i).toFixed(1) + "," + Y(d[1]).toFixed(1)).join(" ")}"/>${
     xs.map((d, i) => `<rect x="${(X(i) - w / 2).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="56"><title>${esc(d[0])}: ${nr(d[1])} följare</title></rect>`).join("")}</svg><span>Följare sedan ${esc(when(new Date(xs[0][0]), true))}: ${nr(v[0])} → ${nr(v[v.length - 1])}</span></div>`;
 }
+const tidKvar = n => n < 60 ? `ungefär ${nr(Math.ceil(n))} ${plural(Math.ceil(n), "dag", "dagar")}` : n < 548 ? `ungefär ${nr(n / 30.4)} månader` : `ungefär ${nr(n / 365)} år`;
 function kanalKort(k) {
-  const x = kanalTal(k), p = prognos(x), q = prognos(x, 2), klar = !p.n, tidigt = x.folj < 20;
-  const mal = (namn, nu, krav, ca) => `<div class="kgoal"><span>${namn}</span><span><b>${ca}${nr(nu)}</b> av ${nr(krav)}</span><div class="kbar"><i style="width:${Math.min(100, nu / krav * 100).toFixed(1)}%"></i></div></div>`;
+  const x = kanalTal(k), p = prognos(x), q = prognos(x, 2), klar = !p.n, tidigt = x.folj < 20, ca = x.egna == null ? "ca " : "";
+  const vecka = p.folj ? x.foljDag * 7 : x.timDag * 7, sak = p.folj ? "följare" : "timmar";
+  // Ett krav: hur långt man kommit, och när just det blir klart
+  const krav = (namn, nu, mal, enhet, n, c) => `<div class="kgoal"><b>${namn}</b><span>${n ? tidigt ? "" : !isFinite(n) ? "räcker inte i dagens takt" : n > 5 * 365 ? "klart om mer än 5 år" : "klart " + manad(n).toLowerCase() : "✓ klart"}</span><div class="kbar"><i style="width:${Math.min(100, nu / mal * 100).toFixed(1)}%"></i></div><span>${c}${nr(nu)} av ${nr(mal)} ${enhet}</span></div>`;
+  const text = klar ? "Båda kraven ser ut att vara nådda. Kontrollera i Studio och ansök."
+    : tidigt ? `Kanalen har ${nr(x.folj)} följare. Det är för få för en rimlig gissning. Datumet kommer när den har 20.`
+    : !p.folj && !isFinite(p.n) ? `Tittandet räcker inte till ${nr(p.krav)} timmar på ett år i dagens takt.`
+    : `Det saknas ${nr(p.folj ? KRAV_FOLJ - x.folj : p.krav - x.tim)} ${sak}. Det kommer ungefär ${dagTal(vecka)} nya i veckan, så det tar ${tidKvar(p.n)}.`;
   return `<article class="kcard"><h3><a href="https://www.youtube.com/channel/${esc(x.c.id)}" target="_blank" rel="noopener">${esc(x.c.namn)}</a></h3>
-    <div class="kwhen">${klar ? "Redo att ansöka" : tidigt ? "För tidigt att säga" : manad(p.n)}<small>${klar ? "Båda kraven ser ut att vara nådda. Kontrollera i Studio." : tidigt ? "Prognosen visas från 20 följare." : `Med dubbel takt: ${manad(q.n).toLowerCase()}. ${p.folj ? "Följarna" : "Timmarna"} avgör.`}</small></div>
-    ${mal("Följare", x.folj, KRAV_FOLJ, "")}${mal("Timmar, 12 månader", x.tim, p.krav, x.egna == null ? "ca " : "")}
-    <div class="sub" style="font-size:13px;color:var(--ink-4)">+${dagTal(x.foljDag)} följare och ${dagTal(takt(x.c.dagar, 2, x.c.start))} visningar per dag. ${nr(x.visn)} visningar totalt.</div>
+    <div class="kwhen">${klar ? "Dags att ansöka" : tidigt ? "Går inte att säga än" : manad(p.n).replace("Mer än 5 år bort", "Om mer än 5 år")}</div>
+    <p class="ktext">${text}${klar || tidigt || !isFinite(q.n) || q.n > 5 * 365 ? "" : ` Kommer det dubbelt så många blir det ${manad(q.n).toLowerCase()}.`}</p>
+    ${krav("Följare", x.folj, KRAV_FOLJ, "följare", p.f, "")}${krav("Tittande senaste året", x.tim, p.krav, "timmar", p.h, ca)}
     ${kurva(x.c.dagar)}
-    <label>Timmar i Studio <input type="number" min="0" inputmode="numeric" data-tim="${k}" value="${x.egna ?? ""}" placeholder="fyll i"></label></article>`;
+    <label>Riktiga timmar från Studio <input type="number" min="0" inputmode="numeric" data-tim="${k}" value="${x.egna ?? ""}" placeholder="fyll i"></label></article>`;
 }
 const median = a => { a = [...a].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
 function renderStat() {
@@ -755,7 +764,8 @@ function renderStat() {
   const ks = Object.keys(stat.d.kanaler), nu = stat.d.at * 1000, gammal = Date.now() - nu > 2 * DAG;
   $("#statLead").textContent = `Hämtat från YouTube ${when(new Date(nu))}.${gammal ? " Den dagliga hämtningen verkar ha stannat." : ""} ${stat.err}`;
   if (!$("#statKan").contains(document.activeElement)) put($("#statKan"), ks.map(kanalKort).join(""));   // skriv inte över rutan medan hon fyller i den
-  $("#statNote").textContent = `Annonser kräver 1 000 följare och 4 000 timmar visningstid på 12 månader. Från 1 februari 2027 höjs kravet till 8 000 timmar för kanaler som inte redan är med. Tid i Shorts-flödet räknas inte. YouTube granskar sedan kanalen innan pengarna börjar komma. Timmar med "ca" antar att ${SEDD * 100} % av varje film ses. Siffran du fyller i från Studio (Intäkter) sparas bara i den här webbläsaren.`;
+  $("#statKrav").textContent = "YouTube betalar först när en kanal har både 1 000 följare och tillräckligt mycket tittande. Datumet visar när båda är klara, om det fortsätter som nu.";
+  $("#statNote").textContent = `Tittandet ska vara 4 000 timmar på ett år, men 8 000 från 1 februari 2027. Shorts räknas inte. Efter det granskar YouTube kanalen innan pengarna börjar komma. "Ca" betyder att timmarna är gissade: jag räknar med att ${SEDD * 100} % av varje film ses. Den riktiga siffran står i Studio under Intäkter. Fyller du i den sparas den bara i den här webbläsaren.`;
   const chip = (typ, v, namn, pa) => `<button class="chip" type="button" data-${typ}="${v}" aria-pressed="${pa}">${esc(namn)}</button>`;
   put($("#statK"), chip("sk", "alla", "Alla kanaler", stat.kanal === "alla") + ks.map(k => chip("sk", k, stat.d.kanaler[k].namn, stat.kanal === k)).join(""));
   put($("#statS"), chip("ss", "dag", "Per dag", stat.sort === "dag") + chip("ss", "tot", "Totalt", stat.sort === "tot"));
@@ -765,7 +775,8 @@ function renderStat() {
   vs.forEach(v => (typer[v.typ] ||= []).push(v.tal));
   const rad = Object.entries(typer).map(([t, a]) => ({ t, n: a.length, m: median(a) })).sort((a, b) => b.m - a.m), max = Math.max(...rad.map(r => r.m), 0.001);
   put($("#statTyp"), `<h3>Typ av innehåll</h3><p class="hint">En vanlig video i varje grupp (medianen), visningar${per}.</p>` + (rad.map(r => `<div class="krow"><span>${esc(r.t)} <span class="sub">${r.n} ${plural(r.n, "video", "videor")}</span></span><b style="font-weight:500">${dagTal(r.m)}</b><div class="kbar" style="grid-column:1/-1"><i style="width:${(r.m / max * 100).toFixed(1)}%"></i></div></div>`).join("") || `<div class="empty">Inga videor äldre än tre dagar.</div>`));
-  put($("#statTop"), `<h3>De 15 bästa videorna</h3><p class="hint">Visningar${per}. Videor yngre än tre dagar är inte med.</p>` + (vs.sort((a, b) => b.tal - a.tal).slice(0, 15).map((v, i) => `<a class="ktop" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="sub">${i + 1}</span><span style="min-width:0"><span class="name">${esc(v.t)}</span><span class="sub">${esc([stat.kanal === "alla" ? stat.d.kanaler[v.k].namn : "", v.typ, v.s ? fmt(v.s) : "", "ute " + when(new Date(v.d), true)].filter(Boolean).join(", "))}</span></span><span>${dagTal(v.tal)}<span class="sub">${per ? nr(v.v) + " totalt" : ""}</span></span></a>`).join("") || `<div class="empty">Inga videor äldre än tre dagar.</div>`));
+  put($("#statTop"), `<h3>${stat.alla ? `Alla ${vs.length} videor` : "De 15 bästa videorna"}</h3><p class="hint">Visningar${per}. Videor yngre än tre dagar är inte med.</p>` + (vs.sort((a, b) => b.tal - a.tal).slice(0, stat.alla ? vs.length : 15).map((v, i) => `<a class="ktop" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="sub">${i + 1}</span><span style="min-width:0"><span class="name">${esc(v.t)}</span><span class="sub">${esc([stat.kanal === "alla" ? stat.d.kanaler[v.k].namn : "", v.typ, v.s ? fmt(v.s) : "", "ute " + when(new Date(v.d), true)].filter(Boolean).join(", "))}</span></span><span>${dagTal(v.tal)}<span class="sub">${per ? nr(v.v) + " totalt" : ""}</span></span></a>`).join("") || `<div class="empty">Inga videor äldre än tre dagar.</div>`)
+    + (vs.length > 15 ? `<button class="btn ghost small" type="button" data-salla style="margin-top:var(--s-6)">${stat.alla ? "Visa bara de 15 bästa" : `Visa alla ${vs.length} videor`}</button>` : ""));
 }
 async function loadStat() {
   if (Date.now() - stat.at < 10 * 60000) return;
@@ -773,7 +784,7 @@ async function loadStat() {
   try { stat.d = (await ghGet("statistik.json")).data; stat.err = ""; } catch (e) { stat.err = "Kunde inte läsa statistiken."; stat.at = 0; }
   if (view === "statistik") renderStat();
 }
-$("#v-statistik").addEventListener("click", e => { const b = e.target.closest("[data-sk],[data-ss]"); if (!b) return; if (b.dataset.sk) stat.kanal = b.dataset.sk; else stat.sort = b.dataset.ss; renderStat(); });
+$("#v-statistik").addEventListener("click", e => { const b = e.target.closest("[data-sk],[data-ss],[data-salla]"); if (!b) return; if ("salla" in b.dataset) stat.alla = !stat.alla; else if (b.dataset.sk) stat.kanal = b.dataset.sk; else stat.sort = b.dataset.ss; renderStat(); });
 $("#v-statistik").addEventListener("change", e => { const k = e.target.dataset.tim; if (!k) return; const d = readTim(), n = parseFloat(e.target.value);
   if (n >= 0) d[k] = n; else delete d[k]; try { localStorage.setItem("lk-timmar", JSON.stringify(d)); } catch (err) { toast("Webbläsaren sparar inte"); } e.target.blur(); renderStat(); });
 
