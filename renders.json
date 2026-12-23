@@ -1,14 +1,6 @@
 {
- "at": 1797985617,
+ "at": 1797985618,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797978877,
-   "start": 1797983893,
-   "slut": 1797983950,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-z-recept-3",
    "vad": "förhandsvisning",
@@ -125,12 +117,21 @@
    "text": "produktion/youtube/alfabet/abc-aa-recept-3",
    "vad": "förhandsvisning",
    "koad": 1797985425,
-   "start": 1797985425
+   "start": 1797985425,
+   "slut": 1797985617,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-ae-recept-3",
    "vad": "förhandsvisning",
-   "koad": 1797985616
+   "koad": 1797985616,
+   "start": 1797985616
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1797985617,
+   "start": 1797985617
   }
  ]
 }
