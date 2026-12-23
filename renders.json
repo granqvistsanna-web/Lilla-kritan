@@ -1,14 +1,6 @@
 {
- "at": 1798053620,
+ "at": 1798053632,
  "jobb": [
-  {
-   "text": "tre2.sh",
-   "vad": "render",
-   "koad": 1798031802,
-   "start": 1798033775,
-   "slut": 1798033784,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/godnatt/pyjamas",
    "vad": "render",
    "koad": 1798053578,
-   "start": 1798053579
+   "start": 1798053579,
+   "slut": 1798053631,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/leka-mix/kallor/008-utan-iris.sh",
