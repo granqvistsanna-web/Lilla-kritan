@@ -70,7 +70,7 @@ export async function byggVarlden({ scen, cam, R }) {
     const h = 0.1, a = new THREE.Mesh(new THREE.PlaneGeometry(bredd(B.apple, h), h), urklipp(B.apple)); a.customDepthMaterial = djup(B.apple); a.position.set((u - 0.5) * k.w, (1 - v) * k.h, 0.006); k.m.add(a); }
 
   // ---- titeln i himlen och Fia fjäril (082:s: kroppen med ansiktet, vingarna fladdrar; alltid cut-slat) ----
-  const TITEL = await Promise.all([['Traktorn drar', 3.42], ['loss vagnen', 2.88]].map(async ([s, y]) => { const T = await titeln(scen, s, 0.4, '#EE4B3B', 3); T.G.position.set(-0.2, y, -3); return T; }));
+  const TITEL = await Promise.all((new URLSearchParams(location.search).has('en') ? [['Tractor Pulls', 3.42], ['the Stuck Wagon', 2.88]] : [['Traktorn drar', 3.42], ['loss vagnen', 2.88]]).map(async ([s, y]) => { const T = await titeln(scen, s, 0.4, '#EE4B3B', 3); T.G.position.set(-0.2, y, -3); return T; }));
   const FD = '/assets/karaktarer/fjarilen-fia/premium/cut-slat/', rand = i => { const c = duk(1024, 1024), x = c.getContext('2d'); for (let k = 0; k < 24; k++) x.drawImage(i, 12 * Math.cos(k * PI / 12), 12 * Math.sin(k * PI / 12)); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#FFFDF6'; x.fillRect(0, 0, 1024, 1024); x.globalCompositeOperation = 'source-over'; x.drawImage(i, 0, 0); return c; };
   const [FV, FH, FK] = (await Promise.all(['fia-wing-l', 'fia-wing-r', 'fia-body-ljus'].map(n => bild(FD + n + '.png')))).map(rand);
   { const x = FK.getContext('2d'); x.lineCap = 'round';

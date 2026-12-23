@@ -6,7 +6,9 @@ use fframes_skia_renderer::{SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, 
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-    let video = Intro::new(kresa_intro::plats(&std::env::var("PLATS").unwrap_or_default()));
+    let mut plats = kresa_intro::plats(&std::env::var("PLATS").unwrap_or_default());
+    if let Ok(n) = std::env::var("NAMN") { plats.namn = n.leak(); }   // platsens namn på andra språk, t.ex. NAMN=Savanna
+    let video = Intro::new(plats);
     let bilder = Bilder::new().expect("media");
     let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT).expect("GPU context");
     cli::new(&video, RenderOptions { media: Some(&bilder), video_encoder_options: EncoderOptions { preferred_encoder: Some("libx264"),

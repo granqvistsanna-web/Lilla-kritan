@@ -1,0 +1,63 @@
+01-titta-en-bok  [warm] Look! A book.
+02-host-i-boken  [happy] Oh! It's fall in the book!
+03-roda-och-gula-lov  [warm] Red leaves, yellow leaves. So pretty!
+04-hej-raven  [happy] Hello, little fox!
+05-pa-promenad  [curious] Are you going for a walk, little fox?
+06-hor-du  [curious] Do you hear that? Drip, drop, drip. What is it?
+07-det-regnar  [happy] Oh, it's raining!
+08-blota-oron  [surprised] Uh-oh! What happened, little fox? Did you get wet?
+09-alldeles-blota  [warm] Aww, two soaking wet ears.
+10-kritan-ritar-tak  [curious] Look, the crayon is drawing something round, like a little roof. What's it going to be?
+11-ett-paraply  [happy] An umbrella! Here you go, little fox.
+12-tack-kritan  [happy] Thank you, crayon!
+13-dropp-pa-paraplyet  [playful] Plip, plop, plip, plop on the umbrella!
+14-oronen-ar-torra  [warm] There! Nice, dry ears.
+15a-ett-lov-som-gar  [surprised] Oh! What's that?
+15b-ett-lov-som-gar  [happy] A walking leaf!
+16-vem-ar-under-lovet  [curious] Who's under that leaf?
+17-hej-musen  [happy] A little mouse! Hello, little mouse!
+18-fryser-du  [curious] Are you chilly, little mouse?
+19-far-musen-plats  [curious] Can the mouse fit under the umbrella, little fox?
+20-kom-in-1  [playful] Come on in, come on in… there!
+21-vad-skont  [happy sigh] Ahh, that's better!
+22b-vad-ar-det-som-later  [curious] Who's making that sound?
+23-hej-igelkotten  [happy] A hedgehog! Hello, little hedgehog!
+24-vad-blot-du-ar  [surprised] Oh my, you're dripping wet!
+25-far-igelkotten-plats  [curious] Is there room for the hedgehog too, little fox?
+26-kom-in-2  [playful] Come on in, come on in… there!
+27a-taggarna-sticks  [surprised] Whoa! What happened?
+27b-taggarna-sticks  [chuckles] Oh, I see! Hedgehogs are prickly!
+28-flyttar-sig-lite  [warm] Scoot over just a little. There we go!
+29-alla-under-paraplyet  [warm] Now everyone is under the umbrella.
+30-vad-ar-det-som-droppar  [surprised] Uh-oh! What's that dripping?
+31-svansen-far-inte-plats  [chuckles] It's the fox's tail! It doesn't fit!
+32-for-litet  [curious] Hmm… the umbrella is too small. What can we do now?
+33-kritan-ritar-stort  [curious] The crayon is drawing something great big. Can you guess?
+34-en-koja  [happy] Wow, a leaf fort! Here you go, little fox.
+35-tack-for-kojan  [happy] Thank you for the fort, crayon!
+36-musen-gar-in  [playful] First, in goes the mouse.
+37-igelkotten-gar-in  [playful] Next, in goes the hedgehog.
+38-kom-in-raven  [playful] Your turn, little fox. Come on in!
+39a-far-svansen-plats  [curious] Hmm… what about that tail?
+39b-far-svansen-plats  [curious] Will it fit?
+40-hela-svansen  [happy] Yes! The whole tail fits!
+41-tre-djur  [warm] One… two… three. Three friends in the fort!
+42-torrt-och-varmt  [warm] Outside, it's raining. But in the fort, it's nice and warm.
+43-dropp-pa-taket  [playful] Plip, plop, plip, plop on the roof. So cozy!
+44a-nu-ar-det-tyst  [curious] Shh. Listen.
+44b-nu-ar-det-tyst  [curious] What happened? It's so quiet.
+45-regnet-har-slutat  [happy] Oh! The rain stopped! And there's the sun!
+46-alla-gar-ut  [cheerful] Everybody can come back out!
+47a-en-regnbage  [surprised] Oh, look up! What's that?
+47b-en-regnbage  [happy] A rainbow!
+48-sol-och-regn  [warm] Rainbows come out when the sun shines on the rain.
+49-fargerna  [warm] Red… yellow… green… and blue.
+50-mysig-hostdag  [warm] Oh, what a cozy fall day!
+51-torka-svansen  [curious] What did you say, little fox? Time to go home and dry your tail?
+52-bra-ide  [cheerful] Yes, good idea!
+53-da-sager-vi-hej-da  [warm] Let's say goodbye.
+54-hej-da-musen  [warm] Bye, little mouse!
+55-hej-da-igelkotten  [happy] Bye, little hedgehog!
+56-hej-da-kojan  [warm] Bye, leaf fort!
+57-hej-da-regnbagen  [warm] Bye, rainbow!
+58-hej-da-raven  [happy] And bye-bye, little fox! See you soon!

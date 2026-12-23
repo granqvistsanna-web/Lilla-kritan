@@ -2,10 +2,12 @@
 // d = längd i s. malin = [[replikens nr i ROST, s in]]. ljud = [[fil under assets/ljud/effekter/, s in, volym, { langd, fade, fadeIn, loop }]].
 // s = läget (scen.js). Bara det nya skrivs, resten ärvs. Malins fart ändras aldrig.
 import { HEM, KOJA, UNDER, INNE, UTE } from './matt.js';
-export const TITEL = 'Räven och paraplyet i boken', ROSTMAPP = 'raven-och-paraplyet-i-boken', UPPSKATTAD = false, EN = false;
+export const TITEL = 'Räven och paraplyet i boken', ROSTMAPP = 'raven-och-paraplyet-i-boken', UPPSKATTAD = false;
+// EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs ur en/rost.txt), 2026-12-23
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 export const MATTA = ['skog-lugn/skog-lugn-1', 0.06];   // knappt hörbar, så att det aldrig blir helt digitalt tyst
 // 59–63 är andra halvan av 15, 27, 39, 44 och 47: samma tagning, delad i tystnaden så att svaret kan vänta
-export const ROST = [
+const ROST_SV = [
   ['01-titta-en-bok', 1.84, 'Titta! En bok.'],
   ['02-host-i-boken', 2.22, 'Oj! Det är höst i boken!'],
   ['03-roda-och-gula-lov', 2.83, 'Löven på träden är röda och gula.'],
@@ -70,13 +72,28 @@ export const ROST = [
   ['44b-nu-ar-det-tyst', 2.27, 'Vad hände? Det är alldeles tyst.'],
   ['47b-en-regnbage', 1.40, 'En regnbåge!'],
 ];
-export const L = n => ROST[n - 1][1];
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const L = n => ROST[n - 1][1], LSV = n => ROST_SV[n - 1][1];
+// ordens tider inne i replikerna (whisper + silencedetect): talen i 41, färgerna i 49, "i kojan"/"in the fort" i 42
+export const ORD = EN ? { tal: [0.03, 0.97, 1.83], farg: [0, 0.99, 2.13, 3.67], kojan: 2.23 } : { tal: null, farg: [0, 0.86, 1.59, 2.41], kojan: 1.0 };
+// EN: tiderna i en rad är skrivna efter Malins längder. Före repliken ligger de kvar, inne i den flyttas de i proportion, efter den med skillnaden.
+// TID(id, x): Malins tid i raden -> den här versionens; TILLBAKA(id, x) åt andra hållet. På svenska ändras inget.
+const KARTA = {};
+const flytta = (k, x) => { let d = 0; for (const [a, b, c, e] of k ?? []) { if (x < a) break; if (x < b) return c + (x - a) * (e - c) / (b - a); d = e - b; } return x + d; };
+export const TID = (id, x) => EN ? flytta(KARTA[id], x) : x;
+export const TILLBAKA = (id, x) => EN ? flytta(KARTA[id]?.map(([a, b, c, e]) => [c, e, a, b]), x) : x;
+// de engelska hej-tagningarna är starkare än de svenska: ner till samma nivå (räven som i 069, musen mätt med volumedetect)
+const EN_VOL = { 'rav-gullig/rav-gullig-1': 0.47, 'rav-gullig/rav-gullig-8': 0.27, 'mus-hej/mus-hej-1': 0.67, 'mus-hejda/mus-hejda-1': 0.72 };
 export const GLES = 1.0, GISS = 3.0, SVAR = 1.0;   // luften i radens slut, gisspausen, pausen före Malins eget svar
 const START = { vy: 'bord', parm: 0, kort: 0, fig: null, gra: 0, regn: 0, sol: true, bage: 0, para: null, koja: false, mus: null, ig: null, lov: null, droppar: null, kontur: null, siffra: null, glimt: null };
 const ENG = { droppar: null, siffra: null, glimt: null };   // gäller bara sin rad
+const ORDLJUD = { 41: x => 1.0 + ORD.tal[[1.0, 1.45, 2.4].indexOf(x)], 49: x => x };   // ljuden på orden: egna tider
 function R(id, plats, rep, svans, bild, s = {}, ljud = []) {
-  let t = 0; const malin = rep.map(([n, fore]) => { t += fore; const m = [n, +t.toFixed(2)]; t += L(n); return m; });
-  return { id, plats, bild, malin, ljud, ljudtext: ljud.map(l => l[0].split('/').pop()).filter((x, i, a) => a.indexOf(x) === i).join(', ') || '–', d: +(t + svans).toFixed(2), s: { ...ENG, ...s } };
+  let t = 0, ts = 0; KARTA[id] = [];
+  const malin = rep.map(([n, fore]) => { t += fore; ts += fore; const m = [n, +t.toFixed(2)]; KARTA[id].push([ts, ts + LSV(n), t, t + L(n)]); t += L(n); ts += LSV(n); return m; });
+  if (EN) ljud = ljud.map(([f, x, v, o]) => [f, +(ORDLJUD[id]?.(x) ?? TID(id, x)).toFixed(2), +((v ?? 0.5) * (EN_VOL[f] ?? 1)).toFixed(3), ...(o ? [{ ...o, langd: +(TID(id, x + o.langd) - TID(id, x)).toFixed(2) }] : [])]);
+  const enPaus = rep.some(([n]) => L(n) < LSV(n)) ? 0.6 : 0;   // extra luft bara där Shanny är kortare än Malin (som 069)
+  return { id, plats, bild, malin, ljud, ljudtext: ljud.map(l => l[0].split('/').pop()).filter((x, i, a) => a.indexOf(x) === i).join(', ') || '–', d: +(t + svans).toFixed(2), s: { ...ENG, ...s }, enPaus };
 }
 const F = (p, e = 'glad', po = {}) => ({ p, e, po }), HALL = { armar: [92, 0] }, H = (e, po = {}) => F(HEM, e, { ...HALL, ...po });   // H: räven håller paraplyet
 const rav = n => `rav-gullig/rav-gullig-${n}`, fniss = n => `rav-fniss/rav-fniss-${n}`, tass = (t, n, v = 0.2) => Array.from({ length: n }, (_, i) => [`tass/tass-${1 + i % 6}`, +(t + 0.45 * i).toFixed(2), v]);
@@ -131,7 +148,7 @@ export const RADER = [
   R('47', 'Himlen', [[47, 1.2]], SVAR, 'Kameran glider upp mot kullen, bågen börjar växa', { vy: 'himmel', bage: 1, fig: F(UTE.rav, 'forvanad', { upp: 0.7 }) }),
   R('47b', 'Himlen', [[63, 0]], 1.8, 'Hela bågen på ordet', { bage: 4, fig: F(UTE.rav, 'jatteglad', { upp: 0.7 }) }, [['tindra/tindra-3', 0, 0.35], [rav('2d'), 1.9, 0.8]]),
   R('48', 'Hela uppslaget', [[48, 0.8]], GLES, 'Solen och de sista dropparna i luften, bågen mitt emot', { vy: 'himmel', regn: 0.25, fig: F(UTE.rav) }, [['glimt/glimt-1', 0.3, 0.4]]),
-  R('49', 'Regnbågen, närbild', [[49, 0.8]], 1.4, 'Varje band glimtar på sitt ord', { vy: 'bage', regn: 0, glimt: [[0.3, 1.17, -0.8]] }, [0, 0.86, 1.59, 2.41].map(x => ['glimt/glimt-1', 0.8 + x, 0.4])),
+  R('49', 'Regnbågen, närbild', [[49, 0.8]], 1.4, 'Varje band glimtar på sitt ord', { vy: 'bage', regn: 0, glimt: [[0.3, 1.17, -0.8]] }, ORD.farg.map(x => ['glimt/glimt-1', 0.8 + x, 0.4])),
   R('50', 'Alla under regnbågen', [[50, 0.8]], 1.6, 'Alla tre under regnbågen', { vy: 'alla', fig: F(UTE.rav, 'jatteglad') }),
   R('51', 'Halvbild', [[51, 2.2]], 2.2, 'Räven tittar på sin blöta svans och skakar den först. Nickar', { vy: 'halv', fig: F(UTE.rav, 'forvanad', { rikt: 0.6 }), droppar: [[UTE.rav[0] + 0.23, 0.09, 0.44, -0.9], [UTE.rav[0] + 0.21, 0.14, 0.44, -0.5], [UTE.rav[0] + 0.15, 0.15, 0.44, 0.2]] }, [['skaka-vatten/skaka-vatten-1', 0.1, 0.5], [rav('7c'), 4.9, 0.75]]),
   R('52', 'Halvbild', [[52, 0.5]], GLES, 'Räven nickar', { fig: F(UTE.rav, 'glad') }),
@@ -143,7 +160,7 @@ export const RADER = [
   R('58', 'Halvbild', [[58, 0.8]], 2.2, 'Räven vinkar', { vy: 'slut', fig: F(UTE.rav, 'jatteglad', { armar: [100, 0] }) }, [[rav('8'), 3.1, 0.75]]),
   R('59', 'Skrivbordet', [], 3.05, 'Kameran ut, korten ner, pärmen stängs, kritiris', { ...START }, [['prassel-tyg/prassel-tyg-1', 0.8, 0.5], ['landa-mjuk/landa-mjuk-1', 1.3, 0.5]]),
 ];
-{ let s = {}, t = 0; for (const r of RADER) { r.s = s = { ...s, ...r.s }; r.t0 = t; t += r.d; }   // läget ärvs från raden före
+{ let s = {}, t = 0; for (const r of RADER) { r.s = s = { ...s, ...r.s }; r.t0 = t; t += r.d + (EN ? r.enPaus : 0); }   // läget ärvs från raden före
   const A = id => RADER.find(r => r.id === id);
   A('07').ljud.push(['regn/regn-4', 0, 1.8, { langd: +(A('44').t0 + 1.3 - A('07').t0).toFixed(2), fadeIn: 2, fade: 1.3, loop: true }]); A('07').ljudtext = 'regn-4 (till rad 44)';   // regnmattan, sedan 1,5 s helt tyst
   A('45').ljud[1][3].langd = +(A('59').t0 - A('45').t0 + 1).toFixed(2); }

@@ -239,7 +239,7 @@ fn main() -> ExitCode {
     let f = Fika::new(std::env::var("PLATS").as_deref() == Ok("isen")); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); }
     let bilder = Bilder::new().expect("media");
     let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT).expect("GPU context");
-    cli::new(&f, RenderOptions { media: Some(&bilder), video_encoder_options: EncoderOptions { preferred_encoder: Some("libx264"),
+    cli::new(&kresa_savann::en::EnTid(&f), RenderOptions { media: Some(&bilder), video_encoder_options: EncoderOptions { preferred_encoder: Some("libx264"),
         codec_params: Some(&[("crf", "16"), ("preset", "medium"), ("tune", "animation")]), ..Default::default() }, ..Default::default() })
     .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::MaxPerformance, ..Default::default() }).expect("skia renderer"))
     .preview(fframes_native_player::cli_preview)

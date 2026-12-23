@@ -11,12 +11,14 @@
 //   node avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/render.mjs avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen [--snabb] [tider …]
 import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
+import { engelska } from '/verktyg/en-tid.mjs';
 import { $, k01, lerp, mjuk, bump, v3, rader, scenen, bild, urklipp, djup, figurKort, renaOgon, djupskarpa, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
 import { byggVarlden } from '../../storyboard/varlden.js';
 import * as RM from '../../storyboard/rader.mjs';
 import { VAGN, HAST as HASTP, HASTSIDA, TRAK, TRAKIN, PUFF } from '../../storyboard/platser.mjs';
 import { hastRigg } from './hasten.js';
 
+const EN_L = new URLSearchParams(location.search).has('en') && await (await fetch(new URL('../../en/langder.json', import.meta.url))).json();   // ?en: Shannys längder (verktyg/en-tid.mjs)
 const NIV = await (await fetch(new URL('./nivaer.json', import.meta.url))).json();
 const RD = rader(RM), { RADER, L, ROSTMAPP, MATTA, FIA } = RM, DURATION = RD.DURATION, RR = Object.fromEntries(RADER.map(r => [r.id, r])), S = id => RR[id].t;
 const SC = scenen(), { scen, cam } = SC, O = await byggVarlden(SC), DOF = djupskarpa(SC), PI = Math.PI, GR = PI / 180;
@@ -335,8 +337,11 @@ async function bildruta(t) {
 }
 
 // ---- ljudet: rösten, ljuden ur raderna (nivåerna som animatiken: vol × förstärkningen till −6 dBFS), gårdsljudet från 3 s ----
-const VOL = f => 0.7 * (NIV[f] ?? 1) / 0.4, EF = 'assets/ljud/effekter/';
+const VOL = f => 0.7 * (NIV[f.replace('-en/', '/')] ?? 1) / 0.4, EF = 'assets/ljud/effekter/';
 const EXTRA = RD.RAD.flatMap(r => (r.ljud || []).filter(l => l[3]).map(([f, o, v, x]) => ({ t: r.s + o, fil: `${EF}${f}.m4a`, vol: VOL(f) * v / 0.7, ...x })));
 EXTRA.push({ t: 3, fil: `${EF}${MATTA[0]}.mp3`, vol: VOL(MATTA[0]) * MATTA[1] / 0.7, langd: DURATION - 3, loop: true, fadeIn: 1, fade: 2 });
 starta({ ...RD, RAD: RD.RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => !l[3]) })) }, { ljud: [], rita: (t, b) => b() }, bildruta, { rost: ROSTMAPP, vol: VOL, matta: [MATTA[0], 0], RIT: [], extra: EXTRA });
 window.LJUD = window.LJUD.filter(c => c.vol > 0);   // mattan är en mp3 och ligger i EXTRA; starta() lägger sin egen (m4a) med volym 0
+// ?en: samma bild vid omräknade tider, så att hästen, traktorn och kaninen följer Shannys ord ("it's out!" när hjulet lossnar)
+if (EN_L) { const ORD = { '17-dra-dra-loss': [[1.85, 1.7]] };
+  engelska(f => { const n = f.match(/roster\/.*\/(.+)\.m4a$/)?.[1]; return n && EN_L[n] && { sv: EN_L[n][0], en: EN_L[n][1], fil: f, ord: ORD[n] }; }); }

@@ -1,0 +1,28 @@
+02-vag-vid-hagen  [happy] Look, a little road on the farm!
+03-hej-hasten  [happy] Hello, horse!
+04-vagn-med-applen  [happy] What a big load! A wagon full of apples!
+05-fastnade-i-leran  [surprised] Uh-oh! The wheel is stuck in the mud.
+06-drar-och-drar  [curious] The horse pulls and pulls.
+07-sitter-fast  [warm] But the wagon won't budge.
+08-hor-du  [curious] Do you hear that?
+09-vem-puffar  [curious] Who's going chug, chug, chug?
+10-en-traktor  [happy] A tractor!
+11-hej-kaninen  [happy] And there's the bunny! Hello, little bunny!
+12-kan-du-dra-loss  [warm] Tractor, can you pull the wagon out?
+13-fram-med-repet  [playful] Let's get the rope!
+14-traktorn-drar  [playful] Here we go. Pull, pull!
+15-lite-till  [curious] A little more?
+16-dra-dra  [playful] Pull, pull!
+17-dra-dra-loss  [playful] Pull, pull… it's out!
+18-lera-pa-nosen  [surprised] Oh! Mud on the bunny's nose!
+19-bra-traktorn  [happy] Good job, tractor!
+04b-applet-trillade  [surprised] Whoops! An apple fell off.
+04c-var-ar-applet  [curious] Where did it go?
+04d-bland-blommorna  [happy] There it is! In the flowers!
+04e-lagger-tillbaka  [warm] Back in the wagon it goes!
+22-tack  [happy] Thank you, tractor! Thank you, little bunny!
+23-hem-till-stallet  [playful] Vroom, vroom… home to the stable!
+25-bra-att-du-hjalpte  [warm] You were such a big help, little bunny!
+27-da-sager-vi-hej-da  [warm] Let's say goodbye.
+28-hej-da-traktorn  [warm] Bye, tractor! Bye, horse!
+29-hej-da-kaninen  [happy] And bye-bye, little bunny! See you soon!

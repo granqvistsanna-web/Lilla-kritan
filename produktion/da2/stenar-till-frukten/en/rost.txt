@@ -1,0 +1,44 @@
+m01-titta  [curious] Look! Red fruit!
+n01-vill-du  [warm] Do you want some fruit, pink dino?
+n02-hogt-upp  [curious] It's way up high in the tree. Can you reach it?
+p01-jatteskutt  [warm] Nope! Can't reach. Not even with a great big jump!
+m04b-puttar  [laughs] Ha-ha, oh my! Are you pushing with your head?
+m05-trollslanda  [happy] Oh, a dragonfly!
+m06-ingen-frukt  [curious] But still no fruit.
+m07-ritar  [curious] The crayon is drawing something.
+m08-sten  [happy] A rock!
+m09-en  [happy] One.
+m10b-hogre  [warm] Not yet. You need to go a little higher!
+m11-storre  [happy] A bigger rock!
+m12-tva  [happy] Two.
+m13-nastan  [curious] Oh! So close!
+p02-jattestor  [happy] And a great big giant rock!
+m15-raknar  [happy] Let's count. One. Two. Three!
+m16-nar  [happy] Now the pink dino can reach!
+m17-mums  [happy] Yummy!
+m18-tack  [warm] Thank you, crayon!
+l19-lilla  [curious] Look who's here! It's the little dino!
+p03-vill-smaka  [warm] The little dino wants a taste too.
+p04-delar  [warm] Aww, the pink dino is sharing.
+p05-sa-glad  [happy] Oh, look at that happy little dino!
+p06-tillsammans  [happy] Yum! Fruit tastes even better together.
+p07-hopp-hopp  [playful] Hop… hop… all the way to the top!
+n16-kan-lilla  [curious] Can the little dino do it too?
+n17-upp-pa-stenen  [playful] Up on the rock, one more time!
+l22-hoppsan  [curious] Whoopsie!
+p08-ledsen  [warm] Aww, little dino. Are you sad?
+q01-fler-stenar  [happy] Look! The crayon is drawing more rocks.
+p09-en-sten  [warm] One rock at a time, little dino.
+q02a-hopp  [playful] Hop!
+q02b-hopp  [playful] Hop!
+q02c-hopp  [happy] Hop!
+r01-en  [playful] One!
+r02-tva  [playful] Two!
+r03-tre  [happy] Three!
+r04-fyra  [happy] Four!
+q03-vad-kan  [warm] Look at you go!
+r05-fem  [happy] Five!
+r06-sex  [happy] Six!
+n13-hogt-upp  [happy] Now the little dino is way up high too!
+p10-munnen  [laughs] Ha-ha! Right into your mouth!
+p11-hejda  [warm] Bye, pink dino! And bye-bye, little dino!
