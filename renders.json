@@ -1,5 +1,5 @@
 {
- "at": 1798056546,
+ "at": 1798056563,
  "jobb": [
   {
    "text": "produktion/youtube/mix/leka-mix/kallor/008-utan-iris.sh",
@@ -227,6 +227,11 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798056545
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow",
+   "vad": "sätter ihop",
+   "koad": 1798056562
   }
  ]
 }
