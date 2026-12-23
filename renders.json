@@ -1,5 +1,5 @@
 {
- "at": 1798069414,
+ "at": 1798069443,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -7,14 +7,6 @@
    "koad": 1798068917,
    "start": 1798068947,
    "slut": 1798068967,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "render",
-   "koad": 1798068930,
-   "start": 1798068930,
-   "slut": 1798068945,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-s-recept-3/abc-s-recept-3.mp4",
    "vad": "render",
    "koad": 1798069412,
-   "start": 1798069412
+   "start": 1798069412,
+   "slut": 1798069442,
+   "kod": 0
   }
  ]
 }
