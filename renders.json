@@ -1,5 +1,5 @@
 {
- "at": 1798067226,
+ "at": 1798067235,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -48,14 +48,6 @@
    "start": 1798064684,
    "slut": 1798064850,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/078-raven-och-paraplyet-i-boken/film/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1798064604,
-   "start": 1798064604,
-   "slut": 1798064604,
-   "kod": 254
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen --en",
@@ -136,7 +128,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798067225,
-   "start": 1798067225
+   "start": 1798067225,
+   "slut": 1798067234,
+   "kod": 0
   }
  ]
 }
