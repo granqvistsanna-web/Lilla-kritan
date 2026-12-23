@@ -1,5 +1,5 @@
 {
- "at": 1798034382,
+ "at": 1798034669,
  "jobb": [
   {
    "text": "rendera-is.sh",
@@ -31,14 +31,6 @@
    "koad": 1798032278,
    "start": 1798033288,
    "slut": 1798033648,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/sang-intro-v2/fframes/../../mix/godnatt-mix/intro/intro-v2.mp4",
-   "vad": "render",
-   "koad": 1798032906,
-   "start": 1798033057,
-   "slut": 1798033080,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma-en.mp4",
    "vad": "render",
    "koad": 1798034351,
-   "start": 1798034381
+   "start": 1798034381,
+   "slut": 1798034668,
+   "kod": 0
   }
  ]
 }
