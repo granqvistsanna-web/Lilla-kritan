@@ -76,7 +76,8 @@ if (process.argv.includes('--animatik')) {
   await writeFile(join(tmpdir(), '109-lista.txt'), rutor.map(([s, f], i) => `file '${f}'\nduration ${((rutor[i + 1]?.[0] ?? LANGD) - s).toFixed(3)}`).join('\n') + `\nfile '${rutor.at(-1)[1]}'\n`);
   const TOPP = {}, jamn = f => TOPP[f] ??= 10 ** ((-6 - parseFloat(/max_volume: ([-0-9.]+)/.exec(spawnSync('ffmpeg', ['-hide_banner', '-i', f, '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8' }).stderr)[1])) / 20);   // topp −6 dBFS, så att vol betyder samma sak för alla
   const ljud = [];
-  for (const r of RADER) { for (const [n, o] of r.malin) ljud.push([`${ROT}assets/ljud/roster/${ROSTMAPP}/${ROST[nr(n)][0]}.m4a`, r.t + o, 1]);
+  // 46, 57 och 58 är de lugnaste orden och lyfts lite
+  for (const r of RADER) { for (const [n, o] of r.malin) ljud.push([`${ROT}assets/ljud/roster/${ROSTMAPP}/${ROST[nr(n)][0]}.m4a`, r.t + o, { 46: 1.4, 57: 1.4, 58: 1.6 }[n] ?? 1]);
     for (const [f, o, v = 0.4, x] of r.ljud) { const fil = `${EFF}${f}.m4a`; if (!existsSync(fil)) throw new Error('saknas ' + fil); ljud.push([fil, r.t + o, v * jamn(fil), x]); } }
   const sov = RADER.find(r => r.id === '43').t, ark = RADER.find(r => r.id === '49').t, hej = RADER.find(r => r.id === '59').t;
   const fil = ljud.map(([, s, v, x], i) => `[${i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,${x ? `atrim=0:${x.langd},afade=t=out:st=${x.langd - 0.3}:d=0.3,` : ''}adelay=${Math.round(s * 1000)}:all=1,volume=${v.toFixed(4)}[a${i}]`).join(';')

@@ -6,7 +6,7 @@ SR=48000; EF='../../../assets/ljud/effekter/'; UT='ljud/nalle-prov/'
 FILER=['brum-hej/brum-hej-2','nalle-ooo/nalle-ooo-1','nalle-hmm/nalle-hmm-1','nalle-wow/nalle-wow-2','nalle-oj/nalle-oj-4','nalle-ja/nalle-ja-1','nalle-glad/nalle-glad-1','nalle-glad/nalle-glad-2','nalle-undrar/nalle-undrar-1','nalle-nojd/nalle-nojd-1','nalle-fniss/nalle-fniss-4','nalle-hejda/nalle-hejda-1','nalle-hejda/nalle-hejda-2']
 def ff(arg,x=None): return np.frombuffer(subprocess.run(['ffmpeg','-v','error',*arg,'-ac','1','-ar',str(SR),'-f','f32le','-'],input=None if x is None else x.astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).astype(float)
 las=lambda f:ff(['-i',f'{EF}{f}.m4a'])
-def styrka(x): p=np.convolve(x**2,np.ones(int(.4*SR))/int(.4*SR),'same'); return np.sqrt(p.max())
+def styrka(x): n=int(.4*SR); c=np.cumsum(np.r_[np.zeros(n),x**2,np.zeros(n)]); return np.sqrt((c[n:]-c[:-n]).max()/n)
 def ton(x,st):
     """spela med tonhöjden st(u) halvtoner (u 0-1 genom ljudet), och sträck sedan tillbaka till nästan samma längd"""
     n=len(x); r=2**(st(np.arange(n)/n)/12); pos=np.cumsum(r); pos=pos[pos<n-1]; y=np.interp(pos,np.arange(n),x); k=max(.5,len(y)/n*1.0)

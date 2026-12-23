@@ -52,7 +52,7 @@ Gjord av `bygg.mjs` ur `rader.mjs`: ändra där, inte här. 65 rader, 279 stillb
 | [40](frames/40-2.jpg) | 2:39.9 | 2.9 s | Halvnära. Märket *gäspar* | *"Jag vet! Gäspar!"* (2:40.1) | `pop-2` |
 | [41](frames/41-0.jpg) | 2:42.8 | 2.7 s | Närbild mulen, handen framför | *"Älgen gäspar."* (2:43.2) | `gaspning-2` |
 | [42](frames/42-0.jpg) | 2:45.5 | 3.3 s | Tunga ögonlock, älgen sjunker ihop lite | *"Älgen är trött."* (2:46.0) | `brum-gullig-4b` |
-| [43](frames/43-3.jpg) | 2:48.8 | 5.6 s | Älgen lägger sig på sidan med huvudet på armen och blundar. Gisspaus | *"Vad gör älgen?"* (2:50.8) | `lagga-sig-1` |
+| [43](frames/43-2.jpg) | 2:48.8 | 5.6 s | Älgen lägger sig på sidan med huvudet på armen och blundar. Gisspaus | *"Vad gör älgen?"* (2:50.8) | `lagga-sig-1` |
 | [44](frames/44-0.jpg) | 2:54.4 | 2.3 s | Halvnära, älgen ligger stilla | *"Hoppar älgen?"* (2:54.7) | – |
 | [45](frames/45-1.jpg) | 2:56.7 | 3.4 s | Älgen svarar med en snarkning, ett öra rycker | *"Nej!"* (2:58.4) | `snark-katt-1` |
 | [46](frames/46-1.jpg) | 3:00.1 | 2.7 s | Märket *sover* faller in mjukt | *"Sover."* (3:00.5) | `pop-3` |

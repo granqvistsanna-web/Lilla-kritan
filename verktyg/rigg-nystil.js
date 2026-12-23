@@ -93,10 +93,13 @@ async function v2riggNy(mapp) {
     // Svansen (svans i nystil.json): i gången på sidan den går ifrån, i lekarna där posen vill (svansV). Den glider in bakom kroppen, byter sida gömd och glider ut
     const sv = !harSvansV && NY.svans && q('.tail'); if (sv) { const sg = Math.max(p.svansV, r > 0 ? mjuk(kl(0, 1, ((p.gang || 0) - 0.2) / 0.6)) : 0), inne = 130 * (1 - Math.abs(2 * sg - 1));
       if (sg > 0) sv.setAttribute('transform', `${sg > 0.5 ? `translate(${2 * (NY.svans.mitt || 512)} 0) scale(-1 1) ` : ''}translate(${-0.86 * inne} ${-0.51 * inne}) ${sv.getAttribute('transform')}`); }
-    // Ögat är alltid helt svart eller helt borta (Sanna 2026-11-09): det kläms ihop och byts mot bågen vid 0,5 i stället för att tonas
-    if (NY.byt) f.glad.forEach((gl, i) => { const st = Math.max(gl, f.sov), byt = st >= 0.5, oga = fig.querySelectorAll('.oga')[i];
-      oga.setAttribute('opacity', byt ? 0 : 1); oga.setAttribute('transform', `${oga.getAttribute('transform')} scale(1 ${1 - 0.5 * Math.min(1, st / 0.5)})`);
-      fig.querySelectorAll('.sov')[i]?.setAttribute('opacity', byt && f.sov >= gl ? 1 : 0); fig.querySelectorAll('.glad')[i].setAttribute('opacity', byt && gl > f.sov ? 1 : 0); });
+    // Ögat är alltid helt svart eller helt borta (Sanna 2026-11-09 och 2026-12-23): där den gamla riggen tonar mellan öga och båge kläms ögat ihop till ett streck
+    // och bågen fälls ut ur det, som hos kaninen
+    const alla = c => fig.querySelectorAll(c), kram = (e, k) => e.setAttribute('transform', `${e.getAttribute('transform')} scale(1 ${k})`);
+    alla('.oga').forEach((oga, i) => { const o = +(oga.getAttribute('opacity') ?? 1); if (!(o > 0 && o < 1)) return;
+      const gl = f.glad?.[i] || 0, so = [f.sov].flat()[Array.isArray(f.sov) ? i : 0] || 0, st = Math.max(gl, so), byt = st >= 0.5, visa = so >= gl ? 'sov' : 'glad';
+      oga.setAttribute('opacity', byt ? 0 : 1); if (!byt) kram(oga, 1 - 0.88 * mjuk(st / 0.5));
+      [['glad', alla('.glad')[i]], ['sov', alla('.sov, .sovoga')[i]]].forEach(([n, e]) => { if (!e) return; const pa = byt && n === visa; e.setAttribute('opacity', pa ? 1 : 0); if (pa) kram(e, 0.15 + 0.85 * mjuk((st - 0.5) / 0.5)); }); });
     // Ansiktet: brynen lutar var för sig (brynV2) och munnen går att dra på sned (sned px, + = höger mungipa upp)
     if (f.brynV2) fig.querySelectorAll('.bryn').forEach((e, i) => f.brynV2[i] && e.setAttribute('transform', `${e.getAttribute('transform')} rotate(${(i ? 1 : -1) * f.brynV2[i]})`));
     const le = q('.le'); if (f.sned && le) { const d = le.getAttribute('d'), xs = [...d.matchAll(/(-?[\d.]+)[ ,](-?[\d.]+)/g)].map(m => +m[1]), a = Math.min(...xs), b = Math.max(...xs);
@@ -148,6 +151,8 @@ async function v2riggNy(mapp) {
       return [{ ...blinka(f, t), titt: mix([0, 0], [0, -3], k(0, 0.18)), ...(f.tungan ? { tungan: [f.tungan[0], -0.25 * v * a, -14 * v + 7 * slick] } : {}), oron: [0, 0] },
         P({ boj: -4 * v, luta: -1.5 * v, skak: [-0.2 * v, -0.15 * v], strack: -0.02 * puls(T, 1.9, 2.45), armar: [10 * a, 10 * a], oron: ora([-7 * v, 7 * v]), svans: sv(10 * Math.sin(4 * Math.PI * T) * k(0.6)) })]; },
   };
+  // Ankans kvack håller 40 % glad i 1,3 s i den gamla riggen: ett öga som varken är öppet eller båge. Här är ögonen öppna (kinder och näbb som förut)
+  if (K.ROR.kvacka) R.kvacka = t => { const [f, p] = K.ROR.kvacka(t); return [{ ...f, glad: [0, 0] }, p]; };
   const PERSON = [['gladhopp', 4.8], ['klurig', 4.4], ['skeptisk', 4.6], ['overraskad', 4.4], ['mallig', 4.8], ['fnissar', 5], ['suckar', 5.4], ['busig', 4.6]];
   R.personlighet = t => { let T = t % 38, i = 0; while (T >= PERSON[i][1]) T -= PERSON[i++][1]; return R[PERSON[i][0]](T); };
   // Svansen och öronen lever i alla rörelser (älgens medSvans), på figurens eget sätt: svans { vila: [grader, ggr/s], glad: [grader, ggr/s], slap: styrka }, ora { slap: styrka }.

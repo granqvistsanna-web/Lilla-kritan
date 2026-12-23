@@ -1,5 +1,7 @@
 # Ödlan Örjan
 
+> **Ersatt 2026-12-23 av [`odlan`](odlan.md)** på fyra ben, efter Sannas feedback att den inte såg ut som en ödla. Används inte längre.
+
 **Art:** ödla · **Favoritsak:** – · **Status:** ⏳ Flow-bilden vald (Sanna 2026-12-06), riggen klar 2026-12-23 och väntar på Sannas godkännande (visas i förhandsvisningen av Kritans ABC Ö)
 
 > **Art direction v2 (2026-12-23, för Kritans ABC Ö, *Golvet är havet*):** riggen ligger i [`assets/karaktarer/odlan-orjan/premium/`](../assets/karaktarer/odlan-orjan/premium/): delarna i 1024-rutan i `cut-tunn/`, vridpunkter i `orjan-rigg.json`; den stora svansen till höger viftar några grader. Fötterna står på 921. Uttryck, poser och rörelser: [`premium/uttryck.html`](../assets/karaktarer/odlan-orjan/premium/uttryck.html), samma API som de andra riggarna. Ansiktet är i kod.

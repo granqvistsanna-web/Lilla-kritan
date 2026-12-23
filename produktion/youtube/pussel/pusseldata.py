@@ -251,6 +251,21 @@ NYA = [
                   (7, None, None), (4, None, None), (1, 'traktorn-ratt', '[excited] Titta, en ratt!'),
                   (8, None, None), (3, None, None), (6, 'traktorn-stort-hjul', '[excited] Och ett stort hjul!')],
          svar=('en-traktor', '[excited] En traktor!'), levande='kora', ljud='tuff-tuff'),
+    # ---------- Resa-mixen, savannen (2026-12-23): dockorna i vila (verktyg/djur_rund_riggtest.py, rita(0)). Båda tittar åt vänster ----------
+    dict(namn='noshorningen', bild=B + 'noshorning.png', bg=(246, 228, 170), hojd=1.0, yfast=0.5, bredd=0.97,
+         snitt=dict(y=0.57, topp=0.45, botten=(0.36, 0.62)),
+         # 3: frambenet (grått)  4: bakbenet  1: ryggen och svansen  2: munnen (tyst)  0: hornen, ögat och öronen (avgör)
+         ordning=[(3, 'noshorningen-gratt', '[curious] Något grått.'), (4, 'noshorningen-ben', '[curious] Stora ben.'),
+                  (1, 'kon-svans', '[curious] En svans.'), (2, None, None),
+                  (0, 'noshorningen-horn', '[happy] Ett stort horn!')],
+         svar=('en-noshorning', '[happy] En noshörning!'), levande='skutta', ljud='fnys', riktning=-1),
+    dict(namn='strutsen', bild=B + 'struts.png', bg=(200, 226, 238), hojd=1.12, yfast=0.0,   # fötterna beskurna, annars blir två bitar nästan tomma
+         snitt=dict(y=0.52, topp=0.43, botten=(0.43, 0.62), agare=dict(h0=2, h2=1)),
+         # 2: kroppen till vänster (brunt)  4: vingens vita fjädrar  3: benen  1: ryggen (tyst)  0: huvudet och halsen (avgör)
+         ordning=[(2, 'kaninen-brunt', '[curious] Något brunt.'), (4, 'honan-fjadrar', '[curious] Vita fjädrar.'),
+                  (3, 'strutsen-ben', '[curious] Långa ben.'), (1, None, None),
+                  (0, 'strutsen-hals', '[happy] En lång hals!')],
+         svar=('en-struts', '[happy] En struts!'), levande='skutta', ljud='vingflax', riktning=-1),
 ]
 
 FILMER = {
@@ -270,6 +285,7 @@ FILMER = {
     'pussel-bauernhof-3': ['fagelskramman', 'ladugarden'],
     'pussel-zima-1': ['snoflingan'],   # polska vintermixen Zima w książeczce (2026-12-16), före 072
     'pussel-zima-2': ['vanten'],   # samma mix, före 066 (vanten)
+    **{f'pussel-resa-{i + 1}': [n] for i, n in enumerate(['hunden', 'katten', 'noshorningen', 'strutsen', 'kalken', 'vanten'])},   # resa-mixen (2026-12-23): ett pussel per film, varvas med Gissa ljudet
     'pussel-lucka-10': ['julgranen', 'snogubben', 'julklappen'],   # julkalenderns lucka 10 (Sanna 2026-11-19: ett till julpussel)   # julkalenderns lucka 13 (Sanna 2026-11-17: tre pussel i stället för Lucia)
 }
 

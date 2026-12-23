@@ -123,6 +123,6 @@ function riggLek(K) {
   const plats = t => { const p = rutsch(t)[1], [dx, dy] = flytt(t); return [M.start + dx, M.golv - M.S * (p.golv[0] + M.R) + dy]; };
   const kamera = (namn, t) => { if (namn === 'gunga') return [960 - 1920 / 2.3, 560 - 1080 / 2.3, 1920 / 1.15, 1080 / 1.15]; if (namn !== 'rutschkana') return [0, 0, 1920, 1080];
     const B = 1920 / M.zoom, H = 1080 / M.zoom; let x = 0, y = 0; t %= RT.LANGD; for (let i = 0; i < 15; i++) { const q = plats(kl(0, RT.LANGD - 0.01, t + (i - 7) * 0.1)); x += q[0] / 15; y += q[1] / 15; } return [kl(0, 1920 - B, x + 90 - B / 2), kl(0, 1080 - H, y - H * 0.52), B, H]; };
-  for (const [n, fn] of Object.entries({ apple, grava, rutschkana, gunga })) K.ROR[n] = K.NY.svans || K.NY.ora ? K.lev(fn) : fn;
+  for (const [n, fn] of Object.entries({ apple, grava, rutschkana, gunga })) K.ROR[n] = K.lev(fn);
   return { scen, saker, rita, kamera, sittBen, RT, LANGD: { apple: 13.6, grava: 13.2, rutschkana: RT.LANGD, gunga: 15.6 } };
 }

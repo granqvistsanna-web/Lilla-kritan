@@ -12,7 +12,7 @@ Idé: Sanna 2026-12-23 (*"simpler approach"*, *"clean off white paper bg"*, *"ki
 | 2 · Rekvisita | ingen ny sak | *Saker på papperet* nedan |
 | 3 · Röst | inspelad 2026-12-23 (Eleven v4, Malin, hela manuset i en tagning, 84,4 s), delad i 59 filer i `assets/ljud/roster/vad-gor-algen/`, 80,2 s tal. Whisper och en fonemmodell: rätt ord i alla, ä-orden uttalas rätt (whisper skriver *Jesper* för *gäspar*, ljuden är rätt: *jespar*). Ingen fil börjar eller slutar mitt i ett ord. **Omgjorda med grannraderna:** 21 och 31 (otydliga i tagningen), 42 och 58 (nästan viskade). Tretton svaga rader är höjda 0,4–6 dB. Ingen har lyssnat: 57 *Gäspar.* är fortfarande luftig. **Väntar på Sanna** | `produktion/ljud-original/roster/vad-gor-algen/` (`tagning-1.mp3`, `omtagningar/`, `ersatta/`), [`ljud/provlyssna-109-rost.m4a`](ljud/provlyssna-109-rost.m4a) (2:19) |
 | 4 · Ljud | genomgången 2026-12-23: **allt finns i ljudbanken, inga nya ljud**. Bytt ur första förslaget: `brum` (är bussens motor) → `brum-gullig-4b`, `gaspning-1` (tyst fil) → `gaspning-2`, `brum-glad-1`, `-3`, `-5` och `-6` (säger *hello* och *hej*) → bara `-2` och `-4`, `kanin-gullig` → bara `-2` och `-3b` (aldrig `kanin-hej`, `kanin-hejda`), `steg` på stegen → `tra-knarr`. **Musik (förslag):** `gissa-ljudet/glad/gissa-glad-plockig.m4a` lågt under hela filmen (4:13, 76 BPM, räcker utan skarv), halverad när älgen sover. **Väntar på Sanna** | kolumnen *Ljud* under Rader |
-| 5 · Animatik | – | – |
+| 5 · Animatik | ✅ godkänd av Sanna 2026-12-23 (*"Godkänn animatiken"*). Byggd 2026-12-23, 3:41, 65 rader och 279 stillbilder ur riggarna, med Malin, ljuden och musiken (ca 18 dB under rösten). På feedbacksidan: [animatik 1](https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/109-1223-1321.mp4). Att veta inför grind 6: *gäspar* är en ny pose av delar som redan finns, sandhögen är lånad från 103, märkena har fem pastellfärger (gult, persika, mint, ljusblått, lila), äpplet ligger framför älgen så att den går fram till det. | [`storyboard/`](storyboard/storyboard.md) (`rader.mjs`, `bygg.mjs --animatik`, `animatik.mp4`, [`kontaktark.jpg`](storyboard/kontaktark.jpg)) |
 | 6 · Scenen | – | – |
 
 ## Kort
@@ -92,11 +92,11 @@ Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → 
 | 29 | Kaninen ruskar på öronen, älgen fnissar | Nej! | `kanin-gullig-3b`, `brum-fniss-1` |
 | 30 | Kaninen gräver vidare. Märket *gräver* | Gräver! | `pop`, `grav` |
 | 31 | Närbild spaden och sanden | Kaninen gräver. | `sand` |
-| 32 | Älgen tar en spade och gräver bredvid, bakom sandlådans kant | Älgen gräver också! | `grav` |
+| 32 | Älgen tar en spade och gräver bredvid, uppe i sandlådan bakom en sandhög | Älgen gräver också! | `grav` |
 | 33 | Helbild, båda gräver i takt | De gräver i sanden. | `grav`, `sand` |
 | | Svar: de tittar på varandra och ler | | `brum-gullig-2b`, `kanin-gullig-3b` |
 | **7 · hoppar** | | | |
-| 34 | Båda står framför sandlådan. Älgen hoppar. Gisspaus | Och nu? Vad gör älgen? | `hopp-mjuk`, `landa-mjuk` |
+| 34 | Båda står bredvid sandlådan. Älgen hoppar. Gisspaus | Och nu? Vad gör älgen? | `hopp-mjuk`, `landa-mjuk` |
 | 35 | Helbild. Märket *hoppar* | Jag vet! Hoppar! | `pop`, `landa-mjuk` |
 | 36 | Närbild klövarna som lämnar marken | Älgen hoppar. | `hopp-mjuk`, `landa-mjuk` |
 | 37 | Båda hoppar, lugnt och i takt | Älgen och kaninen hoppar tillsammans! | `hopp-mjuk`, `landa-mjuk` |
@@ -134,7 +134,7 @@ Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → 
 - **Gissa (nio gånger, 2,5 s):** frågan kommer medan handlingen pågår.
 - **Lära:** nio handlingsord, vart och ett fyra gånger (ordet, meningen, utbyggnaden, arket) och åtta utbyggnadsord. Felgissningarna repeterar *äter*, *gungar* och *hoppar*.
 - **Visa, vänta, säg:** handlingen först, Malin efter.
-- **Lugnt:** lugna hopp, inget går genom något (älgen gräver bakom sandlådans kant, äpplet går framför kroppen), ingen figur vänds runt, klövarna syns alltid, inga stödrepliker, ingen rörelsefråga till barnet.
+- **Lugnt:** lugna hopp, inget går genom något (älgen gräver bakom en sandhög, äpplet går framför kroppen), ingen figur vänds runt, klövarna syns alltid, inga stödrepliker, ingen rörelsefråga till barnet.
 
 ## Öppet
 

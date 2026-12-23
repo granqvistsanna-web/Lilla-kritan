@@ -15,6 +15,10 @@ Handlingen är *Leka att golvet är havet*, en låtsaslek som ingen bokstav har 
 **Andra val för orden:**
 - **Örnen som kompis** (planens förslag): örnen vill landa på ön, och ödlan tittar fram som överraskning. Samma ord, men örnen blir en ny rigg (som ugglan `ugglan-ulla`, med vingarna som armar). Örnens bild i `rekvisita/orn-abc` är från sidan och kan inte riggas framifrån.
 
+## Ny ödla (2026-12-23, gäller före texten nedan)
+
+Sanna om 0:41: *"make this ödla character look more like a lizard"*. Ödlan är nu en liten ödla på fyra ben från sidan (`karaktarer/odlan.md`, hennes val nr 6). Den viftar på svansen och nickar där den förut vinkade. På ön står den till vänster och örnen längre åt höger. Den förra filmen och scenen ligger i `aldre/` (`…-fore-odla`).
+
 ## Nytt fel (2026-12-23, gäller före texten nedan)
 
 **Kritan ritar fel: badboll i stället för gris** (Sanna: *"Swap all six"*, så att samma fel inte kommer i flera bokstäver). Den hoppar i havet och guppar, men den är ingen ö. Den guppar ut åt höger. I muren är den udda klossen badbollen. Där grisen nämns längre ner gäller badbollen.

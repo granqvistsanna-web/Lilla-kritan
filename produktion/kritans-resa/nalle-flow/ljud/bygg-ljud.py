@@ -5,6 +5,7 @@ from scipy.signal import butter,sosfiltfilt
 SR=48000; R='../../..'; BUSS,MEL=-13.,-13.9; TOT=8051/30; n=int(TOT*SR)
 ef=R+'/assets/ljud/effekter/'; o=R+'/produktion/ljud-original/047-buss/'
 def las(f,a=0,d=None):
+    g=glob.glob(f'{ef}nallerost-a/*/{os.path.basename(f)}'); f=g[0] if g else f   # nallens ljud alltid i röst A, som i bygg-gard.py (Sanna 23/12)
     r=subprocess.run(['ffmpeg','-v','error','-ss',str(a)]+(['-t',str(d)] if d else [])+['-i',f,'-vn','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
     return np.frombuffer(r,np.float32).reshape(-1,2).astype(float)
 db=lambda x:10**(x/20)

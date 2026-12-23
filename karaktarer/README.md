@@ -76,7 +76,8 @@ För gamla visor som handlar om barn. Sången får säga deras namn, eftersom de
 | Yllenystanet | [yllenystanet.md](yllenystanet.md) (v2-rigg utan armar i `assets/karaktarer/yllenystanet/premium/`, Kritans ABC Y; heter "yllenystanet") |
 | Hönan Hedda | [honan-hedda.md](honan-hedda.md) (Flow-bilden vald 2026-12-06, statist i 075; heter "hönan") |
 | Älgen Ella | [algen-ella.md](algen-ella.md) (v2-rigg i `assets/karaktarer/algen-ella/premium/`, Kritans ABC Ä; heter "älgen") |
-| Ödlan Örjan | [odlan-orjan.md](odlan-orjan.md) (v2-rigg i `assets/karaktarer/odlan-orjan/premium/`, Kritans ABC Ö; heter "ödlan") |
+| Ödlan | [odlan.md](odlan.md) (från sidan på fyra ben, nät-rigg som taxen i `assets/karaktarer/odlan/premium/`, Kritans ABC Ö; heter "ödlan") |
+| Ödlan Örjan | [odlan-orjan.md](odlan-orjan.md) (ersatt 2026-12-23 av `odlan`, används inte) |
 | Jordgubben Jossan | [jordgubben-jossan.md](jordgubben-jossan.md) (stående jordgubbe utan armar, Kritans ABC J; heter "jordgubben") |
 
 ## Fordon

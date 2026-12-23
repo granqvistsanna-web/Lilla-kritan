@@ -252,7 +252,7 @@ def nalle(d,namn,kt,t):
             M+=pad
         if 'gung' in d and nara: M[1]-=LYFT      # ritas högre upp och flyttas ner efter vridningen, annars kapas magen snett i underkanten
     if M[0]+480*sk<0 or M[0]>W: return None
-    if namn=='hoppar': M[1]-=60*sk-(.47*max(q['m'][0,1]-q['m'][i,1],0)*sk if nara else 0)                                   # klippet har 120 px mer luft uppåt (laga-hopp.py)
+    if namn=='hoppar': M[1]-=60*sk-(.6*max(q['m'][0,1]-q['m'][i,1],0)*sk if nara else 0)                                   # klippet har 120 px mer luft uppåt (laga-hopp.py)
     B=(W+2*pad,H+2*pad)                                             # luften runt om när nallen lutar sig, annars kapas örat och ärmen vid bildkanten
     while sk/k<.55: im=cv2.resize(im,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); k/=2
     s1=sk/k; A=np.array([[s1,0,M[0]+(s1-1)/2],[0,s1,M[1]+(s1-1)/2]])

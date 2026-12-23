@@ -46,6 +46,10 @@ Ca 37:40 med böckernas stängningar, och ca 36 min utan dem.
 
 Sanna 18/12: *"also some play songs?"* och *"former och fordon är väl också lite leka?"*. In: Lila sången (008, efter Gissa cykeln), Fyrkant, trekant, cirkel (085), Frukten dansar (094) och Båten guppar (089, efter Gissa båten). Stor och liten (086, gungbrädan) läggs in när den är klar. Fler fordonssånger väntar till fordonsmixen. Ordningen i `leka-mix/delar.sh` gäller före tabellen ovan: bollen → 021 → hinken → 028 → cykeln → 008 → gungan → 067 → 085 → gungbrädan → 100 → sandlådan → tittut med fordonen → 058 → 094 → 091 → båten → 061 → 089 → 062 → prenumerera. Ca 48 min.
 
+### Utkast 3 (23/12), nyast först
+
+Sanna 23/12: *"place the newer videos first and old last. remove hunden leker. panda playing last."* Ordning och klipptider: `leka-mix/delar.sh`. Hunden leker (021), Gissa hinken och Gissa gungbrädan är ute: hinken och sandlådan syns båda redan i första filmen, bollen och gungbrädan båda i den andra. Sångintro v2, 43:30. Miniatyren: pandan med bollen ur 058.
+
 **Att kolla när mixen byggs:**
 - 021 nämner sandlådan en gång och rutschkanan fyra gånger. Syns sandlådan i bild, flytta Gissa sandlådan till plats 2 och bollen till plats 4. Hinken tas då bort.
 - Tittut med fordonen visar en lila hink. Det gör inget, eftersom Gissa hinken ligger långt före.

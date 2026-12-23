@@ -46,7 +46,7 @@ for k,x in enumerate(f):
             t=cv2.warpAffine(f[cand],W,(w,h+P),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderValue=[int(v) for v in f[cand][2,2]])
             v=np.clip((np.arange(h+P)-P-3)/14,0,1)[:,None,None]; o=np.where(np.arange(h+P)[:,None,None]<P+17,t*(1-v)+o*v,o).astype(np.uint8)
     ut.append(o)
-def tassar(x):
+def tassar(x,extra=()):
     """trampdynorna och tumstrecken i händerna målas bort (fotsulorna är kvar): ljusa fläckar i pälsen, och mörka streck nära dem innanför konturen"""
     a=x.astype(int); b,g,r=a[...,0],a[...,1],a[...,2]
     inne=cv2.distanceTransform(mask(x).astype(np.uint8),cv2.DIST_L2,5)
@@ -61,6 +61,8 @@ def tassar(x):
         hittat.append((int(cx),int(cy),int(A))); lagt=348<cx<908      # armen nere vid tröjan: bara fläcken, aldrig konturen
         q=cv2.dilate((l==i).astype(np.uint8),np.ones((9,9),np.uint8)); fyll|=q&(r>135).astype(np.uint8)&(r-g<100).astype(np.uint8) if lagt else q
         if not lagt: fyll|=cv2.dilate(((np.hypot(xx-cx,yy-cy)<62)&(r<158)&(inne>9)).astype(np.uint8),np.ones((9,9),np.uint8))&(inne>6).astype(np.uint8)
+    for cx,cy in extra:                                                # en suddig bildruta där dynan inte syns tydligt: platsen räknas ur de två nästa
+        fyll|=((np.hypot(xx-cx,yy-cy)<30)&(inne>6)).astype(np.uint8); hittat.append((int(cx),int(cy),0))
     if not hittat: return x,hittat
     # mjuk fyllning: pälsens färg runt om, utjämnad, så att handen får samma jämna skuggning
     pals=((r-g>38)&(r-g<92)&(r>140)&(inne>8)&(cv2.dilate(fyll,np.ones((5,5),np.uint8))==0)).astype(np.float32)
@@ -71,6 +73,9 @@ def tassar(x):
         w=cv2.GaussianBlur(fyll[R].astype(np.float32),(0,0),1.6)[...,None]*np.clip((inne[R]-4)/3,0,1)[...,None]; ut[R]=np.clip(X*(1-w)+y*w,0,255).astype(np.uint8)
     return ut,hittat
 with ThreadPoolExecutor(4) as e: r=list(e.map(tassar,ut))
+for k in range(len(ut)-2):
+    v=[[h[:2] for h in r[k+n][1] if h[0]<420] for n in (0,1,2)]
+    if not v[0] and v[1] and v[2]: r[k]=tassar(ut[k],[tuple(2*np.array(v[1][0])-v[2][0])])
 ut=[a for a,_ in r]; print('tassar',{k:h for k,(_,h) in enumerate(r) if h})
 import subprocess
 e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h+P}','-r','24','-i','-','-c:v','libx264','-crf','12','-pix_fmt','yuv420p','klipp/720/hoppar.mp4'],stdin=subprocess.PIPE)

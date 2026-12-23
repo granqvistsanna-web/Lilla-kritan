@@ -1,0 +1,16 @@
+# Resa-mixen: Malins nya repliker (Eleven v4, stability 0,5). En tagning, dela vid pauserna.
+# Pussel -> assets/ljud/roster/pussel/
+noshorningen-gratt  [curious] Något grått.
+noshorningen-ben    [curious] Stora ben.
+noshorningen-horn   [happy] Ett stort horn!
+en-noshorning       [happy] En noshörning!
+strutsen-ben        [curious] Långa ben.
+strutsen-hals       [happy] En lång hals!
+en-struts           [happy] En struts!
+# Gissa ljudet -> assets/ljud/roster/gissa-ljudet-savannen/ (orden ur gissa-ljudet-savannen/rost.txt)
+orm-svar            [happy] En orm!
+orm-saga            [playful] Ormen väser mjukt.
+flodhast-svar       [happy] En flodhäst!
+flodhast-saga       [warm] Flodhästen grymtar djupt.
+valross-svar        [happy] En valross!
+valross-saga        [warm] Valrossen brummar.

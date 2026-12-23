@@ -1,5 +1,6 @@
 {
  "mal_lufs": -23,
+ "rost": "Kritans resa: rost A, assets/ljud/effekter/nallerost-a/<samma namn> (Sanna 2026-12-23), byggs av produktion/kritans-resa/nalle-flow/ljud/nallerost.py. Nya nalleljud: kor skriptet igen.",
  "reaktioner": [
   {"namn": "Hej", "nar": "nallen vinkar på \"Hej, nallen!\"", "filer": ["brum-hej/brum-hej-2", "nalle-hej/nalle-hej-1", "nalle-hej/nalle-hej-2"]},
   {"namn": "Hej då", "nar": "avsked: djuret nickar, slutet av filmen", "filer": ["nalle-hejda/nalle-hejda-1", "nalle-hejda/nalle-hejda-2", "nalle-hejda/nalle-hejda-3"]},
