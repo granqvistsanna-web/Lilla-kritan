@@ -1,5 +1,5 @@
 {
- "at": 1798026451,
+ "at": 1798026526,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -23,14 +23,6 @@
    "koad": 1798022460,
    "start": 1798022641,
    "slut": 1798023811,
-   "kod": 0
-  },
-  {
-   "text": "plat.sh",
-   "vad": "render",
-   "koad": 1798022516,
-   "start": 1798022576,
-   "slut": 1798022632,
    "kod": 0
   },
   {
@@ -166,7 +158,9 @@
    "text": "produktion/mesh-prov.mp4",
    "vad": "render",
    "koad": 1798026173,
-   "start": 1798026450
+   "start": 1798026450,
+   "slut": 1798026525,
+   "kod": 0
   },
   {
    "text": "hp.sh",
