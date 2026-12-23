@@ -1,14 +1,6 @@
 {
- "at": 1798014703,
+ "at": 1798014705,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798012738,
-   "start": 1798012738,
-   "slut": 1798012800,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/fika-is.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "ae2.mjs",
    "vad": "render",
    "koad": 1798014701,
-   "start": 1798014701
+   "start": 1798014701,
+   "slut": 1798014704,
+   "kod": 0
   }
  ]
 }
