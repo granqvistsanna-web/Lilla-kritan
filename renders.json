@@ -1,14 +1,6 @@
 {
- "at": 1798064659,
+ "at": 1798064673,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-y-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1798054791,
-   "start": 1798058226,
-   "slut": 1798058451,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -158,7 +150,9 @@
    "text": "produktion/youtube/alfabet/abc-v-recept-3/abc-v-recept-3.mp4",
    "vad": "render",
    "koad": 1798064621,
-   "start": 1798064651
+   "start": 1798064651,
+   "slut": 1798064672,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/algen-rutschkana/render.mjs",
