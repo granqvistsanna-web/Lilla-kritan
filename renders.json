@@ -1,5 +1,5 @@
 {
- "at": 1798058482,
+ "at": 1798058483,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -57,7 +57,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798055741
+   "koad": 1798055741,
+   "start": 1798058482
   },
   {
    "text": "lane.sh",
