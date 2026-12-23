@@ -1,6 +1,6 @@
 #!/bin/bash
 # Gissa ljudet: musikinstrument (16:9, sv + en), kopia av ../gissa-ljudet-v2/satt-ihop.sh. DJUR och FORDON är här första och andra halvan. Kritsvep bara efter introt, mitt i och
-# före outrot, och ett enda musikspår under hela filmen (musik.py, här jämnt och nästan tyst: NIVA). Mellan teckningarna: raka skarvar på samma tomma papper.
+# före outrot, och ett enda musikspår under hela filmen (musik.py, här jämnt och lägre än i de andra: NIVA). Mellan teckningarna: raka skarvar på samma tomma papper.
 # Först: bash fframes/rendera.sh    Sedan, från repots rot:
 #   bash verktyg/rendera-plats.sh bash produktion/youtube/mix/gissa-ljudet-musikinstrument/satt-ihop.sh
 # Prov: DJUR="trumma piano" FORDON="dragspel xylofon" SPRAKEN=sv NAMN=prov/musik-prov (MUSIK=<annan fil>)
@@ -96,7 +96,7 @@ open(srt, 'w', encoding='utf-8').write('\n'.join(rader)); open(kap, 'w').write('
 open(f'{D}/tyst.txt', 'w').write(''.join(tyst)); open(f'{D}/tider.txt', 'w').write(f'{start:.3f} {j:.3f} ' + ' '.join(str(round(x * 1000)) for x in svep))
 PY
   read -r START SLUT SVEP <<< "$(cat $D/tider.txt)"
-  NIVA=-36 python3 ../gissa-ljudet-v2/musik.py $D/tyst.txt $START $SLUT $D/musik.wav
+  NIVA=-33.5 python3 ../gissa-ljudet-v2/musik.py $D/tyst.txt $START $SLUT $D/musik.wav
   k=0; x=""; a=""; s=""; for m in $SVEP; do k=$((k+1)); x="$x[x$k]"; a="$a[x$k]adelay=$m:all=1[s$k];"; s="$s[s$k]"; done
   # NED: hela mixen ner till ca -17 LUFS (receptets nivå), musiken och lätena lika mycket
   ffmpeg -nostdin -loglevel error -y -f concat -safe 0 -i $D/mp4.txt -i $D/hel.wav -i $D/musik.wav -i $T/svep.wav -filter_complex \

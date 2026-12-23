@@ -12,7 +12,8 @@ def delen(n):
       klipp=[(0,bortat(f['k3']+5.45-f['slut'] if f else -2.3),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),(a,lugn(a),'klipp'),(b,titta('buss-3',b,2.6,3.7,b+2.7,4.9),'klipp'),(b+4.15,lugn(b+4.15),'mjuk'),(b+5.45,bortat(b+5.45),'mjuk')],
       glad=[(T['pop']+.1,T['pop']+1.6),(b+.5,b+2.4)],blink=[7.4,9.4,h+.2,b-.9,b+4.5])
     if n=='grodan':          # häpen när grodan hoppar, ett eget litet hopp i närbilden och sedan fniss
-        d.update(forv=(h+.6,h+1.9),hopp=lambda t:skutt(t,a+.65),fniss=(a+1.4,b-.1),glad=d['glad']+[(a+1.25,b)],bryn=[(h+.5,'hapen'),(h+1.9,'av'),(a+.6,'hapen'),(a+1.2,'glad'),(b-.6,'av')])
+        d.update(forv=(h+.6,h+1.9),fniss=(a+2.1,b-.1),glad=d['glad']+[(a+1.25,b)],bryn=[(h+.5,'hapen'),(h+1.9,'av'),(a+.6,'hapen'),(a+1.2,'glad'),(b-.6,'av')])
+        d['klipp'][2:3]=L.ett_hopp(a)
     if n=='apan':            # gungar i sidled i apans takt (Flow-klippet gungar, 2,8 s per sving)
         d['klipp'][2]=(a,L.fram('gungar',a,.25,.744),'klipp'); d.update(glad=d['glad']+[(a+.7,b)],bryn=[(a+.7,'glad'),(b-.8,'av')])
     if n=='sengangaren':     # vinkar i halv fart, och armen är fortfarande uppe vid klippet

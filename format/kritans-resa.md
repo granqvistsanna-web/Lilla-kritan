@@ -79,7 +79,7 @@ Ersatte formleken på ren botten i 104: samma tre saker och samma gissning, men 
 | 0–2,4 | bussen bromsar och stannar, nallen vänder sig mot oss | – |
 | 2,9 | | *"Nu tar bussen en paus."* |
 | 5,2 | | *"Vill du fika och lära dig mer om savannen, nallen?"* |
-| 8,1 | nallen blir glad och svarar *"Jaa!"* (`nalle-ja-1`; 104 har `brum-gullig-2`) | – |
+| 8,1 | nallen blir glad och svarar *"Jaa!"* (`nalle-ja-3`, samma i alla resor) | – |
 | 10,1 | | *"Ja, vad kul!"* |
 | 11,8–13,3 | färgad **rullgardin** ner i fönstret bakom nallen, som vänder sig dit | – |
 | 13,5–62 | tre saker, ca 15 s var (nedan). Rullgardinen får en ny färg för varje sak, i en **mjuk övergång** (se nedan) | |
@@ -89,7 +89,7 @@ Ersatte formleken på ren botten i 104: samma tre saker och samma gissning, men 
 | 68,0–69,3 | rullgardinen upp, landskapet är tillbaka | *"Nu åker vi!"* |
 | 70,7 | tut, bussen kör, nallen vänder sig mot fönstret | – |
 
-**En sak:** kritan flyger in och ritar i 4 s, *"Hm … vad blir det?"*, gisspaus 3 s, bilden fylls i inifrån, pop, *"En sol!"*, en liten rörelse och en enkel sak om den. Nallen tittar på kritan medan den ritar och reagerar sedan på varje sak: blundar i solvärmen, tittar upp mot trädkronan, dricker som djuren. Ljuden: *Ooo* när kritan börjar, *Hmm* mitt i, tyst i gisspausen, *Åh* eller *Wow* när bilden fylls i, *Aaa* efter Malins ord; två eller tre av dem per sak (se nallens ljudkarta). Nallens ord (*ja*, *oj*) ska låta som en **gullig, låg, tecknad nalle** (Sanna 23/12: *"more like cartoon cute teddy low voice"*): mjuk och rund, aldrig ljus och aldrig som en vanlig vuxen röst.
+**En sak:** kritan flyger in och ritar i 4 s, *"Hm … vad blir det?"*, gisspaus 3 s, bilden fylls i inifrån, pop, *"En sol!"*, en liten rörelse och en enkel sak om den. Nallen tittar på kritan medan den ritar och reagerar sedan på varje sak: blundar i solvärmen, tittar upp mot trädkronan, dricker som djuren. Ljuden: *Ooo* när kritan börjar, *Hmm* mitt i, tyst i gisspausen, *Åh* eller *Wow* när bilden fylls i, *Aaa* efter Malins ord; två eller tre av dem per sak (se nallens ljudkarta). Nallens ord (*ja*, *oj*) ska låta som en **gullig, låg, tecknad nalle** (Sanna 23/12: *"more like cartoon cute teddy low voice"*): mjuk och rund, aldrig ljus och aldrig som en vanlig vuxen röst. De görs med **ElevenLabs Sound Effects**, inte med en röst (Sanna 23/12: *"made for teddy cartoon"*, *"use sound effects"*). Prompten som blev djup nog: *Big chubby cartoon teddy bear, very deep low cute voice, one short happy Swedish yes: "Jaa!", open round aaa sound, plush and smiling, close dry recording, no music, no background* (*oj*: *one short surprised "oj!" (sounds like "oy!"), round and plush*). Skriv *"Jaa!"*, inte *"sounds like yah"*, som blir ett engelskt "yeah". Välj tagning med whisper och tonhöjd (runt 100–190 Hz). Tagningarna: `produktion/ljud-original/effekter/nalle-reaktioner/sfx-ja-oj-3/`. **Nallens fasta är `nalle-ja-3` och `nalle-oj-5`** (par 2, "deep", vald av Sanna 23/12).
 
 **De tre sakerna berättar om platsen** (Sanna 22/12: *"tänker tre saker som typ finns i landet, typ på savannen är det varmt"*). De är **inte djur**, helst saker som redan glidit förbi i fönstret utan namn, och kommer alltid i samma ordning:
 
@@ -98,7 +98,7 @@ Ersatte formleken på ren botten i 104: samma tre saker och samma gissning, men 
 3. **Var djuren är** – savannen: vattnet, *"Här dricker djuren."*
 
 - Teckningen ligger till höger om nallen, på en ljusare platta i rullgardinens ton. Kritan ska vara helt i bild när den ritar och väntar, och helt borta när bilden är ifylld. Sättet att rita följer `kritan-ritar`.
-- **Mjukt färgbyte mellan sakerna** (Sanna 23/12: *"the transitions of colors in guessing could be softer"*): aldrig ett rakt byte. På 1,3 s tonas den förra saken bort, duken går via en ljus gräddton (aldrig grå på vägen) till nästa färg, och den ljusa plattan glider till sin nya form. Bytet börjar när Malin har pratat klart och är klart innan kritan sätter an, så tiderna och ljudet ändras inte. Koden: `nalle-flow/fika-prov/src/farg.rs` (prov 23/12; läggs in i `fika/` och `gard/` när Sanna har godkänt).
+- **Mjukt färgbyte mellan sakerna** (Sanna 23/12: *"the transitions of colors in guessing could be softer"*): aldrig ett rakt byte. På 1,3 s tonas den förra saken bort, duken går via en ljus gräddton (aldrig grå på vägen) till nästa färg, och den ljusa plattan glider till sin nya form. Bytet börjar när Malin har pratat klart och är klart innan kritan sätter an, så tiderna och ljudet ändras inte. **Godkänt av Sanna 23/12** (*"Yes, use them"*), gäller alla resor. Koden: `nalle-flow/fika/src/farg.rs`, samma fil i `fika/` (104, 106) och `gard/` (108); en ny resa använder den också.
 - Ljusa saker får tunnare vit kant (solen fick halva, Sanna 22/12: *"reduce white outline of sun"*).
 - Nallen dricker **varm mjölk**, inte kakao (Sanna 22/12: *"instead of kakao say varm mjölk"*), och drycken i muggen är vit (Flow-klippet har kakao, `kakao.py` målar om den).
 - Aldrig *"Vad kan det vara?"*, ingen räkning, ett reaktionsslag efter varje avslöjande.

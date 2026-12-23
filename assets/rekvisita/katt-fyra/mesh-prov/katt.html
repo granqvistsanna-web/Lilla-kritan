@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Katten – prov med böjda bilder</title>
+<style>body{margin:0;background:#222;display:grid;place-items:center;min-height:100vh} svg{width:min(100vw,1280px);height:auto;display:block}</style></head><body>
+<!-- Katten i ett nät (prov 2026-12-23), efter taxens rigg. Samma godkända katt som i 076, speglad åt höger. Bilderna: bilder.py, böjningen: verktyg/boj-nat.js.
+     Alla kanter ritas först och färgen sedan, så att den vita kanten bara går runt hela katten. render(t) räknas bara ur t. ?t=<sek> = stillbild. -->
+<svg viewBox="0 0 1920 1080">
+  <defs><filter id="boil" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter></defs>
+  <rect width="1920" height="1080" fill="#BFE0D2"/><rect y="800" width="1920" height="280" fill="#F6EBD6"/>
+  <ellipse id="skugga" cy="938" ry="24" fill="#000"/>
+  <g filter="url(#boil)"><foreignObject width="1920" height="1080"><canvas xmlns="http://www.w3.org/1999/xhtml" width="1920" height="1080" style="display:block"></canvas></foreignObject><g id="ansikte"></g></g>
+</svg>
+<script src="../../../../verktyg/blinka.js"></script><script src="../../../../verktyg/boj-nat.js"></script>
+<script>
+const kl = (a, b, x) => Math.max(a, Math.min(b, x)), mjuk = k => k * k * (3 - 2 * k), stig = (a, b, x) => mjuk(kl(0, 1, (x - a) / (b - a))), lerp = (a, b, k) => a + (b - a) * k, TAU = 2 * Math.PI, sin = Math.sin;
+const till = (t, a, b, inn = 0.4, ut = inn) => stig(a, a + inn, t) * (1 - stig(b - ut, b, t));   // 0 → 1 vid a, 1 → 0 fram till b
+const GOLV = 919, SK = 1.0, MARK = 940, HALS = [776, 600], VRID = [776, 640], SVANS = [330, 560];
+const BEN = { 'ben-bort': [[338, 2], [652, 3]], 'ben-nara': [[404, 0], [722, 1]] };   // [fotens x, benets nummer]: 0 bak nära, 1 fram nära, 2 bak bort, 3 fram bort
+const LINJE = '#2a1d1a', OGON = [[702, 520], [850, 520]], KINDER = [[656, 590], [896, 590]], MUN = [776, 594];
+const NOLL = { x: 0, lyft: 0, fram: 0, bak: 0, skjut: 0, gung: 0, sy: 0, rygg: 0, fot: [[0, 0], [0, 0], [0, 0], [0, 0]], huv: [0, 0], vrid: 0, vand: [0, 0], oron: [0, 0], svans: [0, 0, 0], titt: [0, 0], glad: 0, mun: 0, bryn: 0 };
+
+const vrid = (x, y, [px, py], g) => { const a = g * Math.PI / 180, c = Math.cos(a), s = sin(a), u = x - px, v = y - py; return [px + u * c - v * s, py + u * s + v * c]; };
+// Kroppen: fram/bak = framkroppen/rumpan sjunker, rygg = ryggen skjuter upp, gung = kroppen gungar i sidled. Fötterna står kvar.
+const kropp = p => ([x0, y0]) => { const h = Math.max(0, GOLV - y0), k = 1 - stig(800, GOLV - 20, y0), l = stig(290, 760, x0);
+  return [x0 + k * p.skjut + p.gung * h / 200 - 0.4 * p.sy * (x0 - 530) * k, y0 - p.sy * h + k * (p.fram * l + p.bak * (1 - l) - p.rygg * sin(Math.PI * kl(0, 1, (x0 - 270) / 530)) * stig(850, 560, y0))]; };
+const ben = (p, namn) => { const K = kropp(p); return ([x, y]) => { const [, i] = BEN[namn].reduce((a, b) => Math.abs(b[0] - x) < Math.abs(a[0] - x) ? b : a), [dx, dy] = p.fot[i], q = stig(770, 885, y), [X, Y] = K([x, y]);
+  return [X + dx * q + (i % 2 ? 1 : -1) * 0.35 * -dy * 4 * q * (1 - q), Y + dy * q]; }; };   // fram böjs knät framåt, bak hasen bakåt
+// Svansen: böjs längs sin egen mittlinje, med en våg som växer ut mot spetsen. Tjockleken är alltid densamma, och roten inne i kroppen vrids inte.
+const MITT = (() => { const n = [[420, 590], [372, 562], [320, 537], [265, 518], [225, 492], [197, 455], [183, 415], [185, 375], [191, 345]], ut = [];
+  for (let i = 0; i < n.length - 1; i++) { const [a, b, c, d] = [n[Math.max(0, i - 1)], n[i], n[i + 1], n[Math.min(n.length - 1, i + 2)]];
+    for (let k = 0; k < 8; k++) { const u = k / 8; ut.push([0, 1].map(j => 0.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u ** 3))); } }
+  return [...ut, n.at(-1)]; })();
+const svans = p => { const K = kropp(p), [RX, RY] = K(SVANS), ny = [MITT[0]], vinkel = i => { const u = i / (MITT.length - 1); return stig(0.12, 0.3, u) * (p.svans[0] + p.svans[1] * u + p.svans[2] * u * u); };
+  for (let i = 1; i < MITT.length; i++) { const [dx, dy] = vrid(MITT[i][0] - MITT[i - 1][0], MITT[i][1] - MITT[i - 1][1], [0, 0], vinkel(i)); ny.push([ny[i - 1][0] + dx, ny[i - 1][1] + dy]); }
+  return ([x, y]) => { let W = 0, X = 0, Y = 0, m = 1e9; const d = MITT.map(([a, b]) => { const q = Math.hypot(x - a, y - b); m = Math.min(m, q); return q; });
+    d.forEach((q, i) => { const w = Math.exp(-(((q - m) / 7) ** 2)), [a, b] = vrid(x - MITT[i][0], y - MITT[i][1], [0, 0], vinkel(i)); W += w; X += w * (ny[i][0] + a); Y += w * (ny[i][1] + b); });
+    return [X / W + RX - SVANS[0], Y / W + RY - SVANS[1]]; }; };
+// Huvudet: öronen böjs vid roten, ansiktet skjuts mitt i huvudet (vand) så att det ser ut att vända sig, sedan följer hela huvudet halsen
+const huvud = p => { const [HX, HY] = kropp(p)(HALS); return ([x, y]) => {
+  const s = x < 776 ? 0 : 1, o = stig(440, 350, y) * stig(12, 70, Math.abs(x - 776)); if (o) [x, y] = vrid(x, y, s ? [856, 425] : [696, 425], (s ? 1 : -1) * p.oron[s] * o);
+  const r = 1 - kl(0, 1, ((x - 776) / 172) ** 2 + ((y - 540) / 140) ** 2); x += p.vand[0] * mjuk(r); y += p.vand[1] * mjuk(r);
+  [x, y] = vrid(x, y, VRID, p.vrid); return [x + HX - HALS[0] + p.huv[0], y + HY - HALS[1] + p.huv[1]]; }; };
+
+const ctx = document.querySelector('canvas').getContext('2d'), LAGER = ['svans', 'ben-bort', 'ben-nara', 'kropp', 'huvud'], bild = {}, blinka = skapaBlinka(31);
+function rita(p, t) {
+  const ox = p.x - 530 * SK, oy = MARK - GOLV * SK + p.lyft, F = { svans: svans(p), 'ben-bort': ben(p, 'ben-bort'), 'ben-nara': ben(p, 'ben-nara'), kropp: kropp(p), huvud: huvud(p) };
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 1920, 1080); ctx.setTransform(SK, 0, 0, SK, ox, oy);
+  for (const s of ['-kant', '']) for (const l of LAGER) bojRita(ctx, bild[l + s], F[l]);
+  const sk = document.getElementById('skugga'), h = kl(0, 1, -p.lyft / 200); sk.setAttribute('cx', p.x + 40); sk.setAttribute('rx', 340 * (1 - 0.3 * h)); sk.setAttribute('opacity', 0.1 * (1 - 0.35 * h));
+  const f = blinka({ lock: [0, 0], ogonS: [1, 1], glad: [p.glad, p.glad] }, t), H = F.huvud, vid = ([x, y], inre, extra = '') => { const [a, b] = H([x, y]); return `<g transform="translate(${a} ${b}) rotate(${p.vrid})"${extra}>${inre}</g>`; };
+  const [tx, ty] = p.titt, stang = Math.max(0.06, 1 - f.lock[0]);
+  const oga = o => vid(o, p.glad > 0.5 ? `<path d="M-24 8 Q0 -22 24 8" fill="none" stroke="${LINJE}" stroke-width="9" stroke-linecap="round"/>`
+    : `<g transform="translate(${tx} ${ty}) scale(${1 + 0.06 * p.bryn} ${(1 + 0.08 * p.bryn) * stang * (1 - p.glad)})"><ellipse rx="25" ry="30" fill="${LINJE}"/><circle cx="8" cy="-12" r="8.5" fill="#fff"/><circle cx="-8" cy="13" r="3.5" fill="#fff" opacity="0.8"/></g>`);
+  const m = p.mun, le = `<path d="M-28 -3 Q-14 15 0 0 Q14 15 28 -3" fill="none" stroke="${LINJE}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  document.getElementById('ansikte').innerHTML = `<g transform="translate(${ox} ${oy}) scale(${SK})">` + KINDER.map(k => vid(k, `<ellipse rx="30" ry="21" fill="#EFA3A8" opacity="${0.5 + 0.3 * p.glad}"/>`)).join('') + OGON.map(oga).join('')
+    + vid(MUN, (m > 0.05 ? `<path d="M-17 5 Q0 13 17 5 Q15 ${9 + 27 * m} 0 ${9 + 29 * m} Q-15 ${9 + 27 * m} -17 5Z" fill="#7a2a1c"/>` : '') + le) + '</g>';
+}
+
+// ---------- filmen ----------
+const LANGD = 18.3, IN = 6.5, X0 = -420, X1 = 900, STA = 0.64;   // går in på IN s; ett varv = 4 fotsättningar, foten står still STA av varvet
+const VARV = 7, AVST = (X1 - X0) / VARV;                                 // kroppens väg per varv; foten rör sig AVST·STA under kroppen medan den står
+const vag = t => { const u = kl(0, 1, t / IN), r = 0.22, v = 1 / (1 - r / 2); return u < 1 - r ? v * u : 1 - v * (1 - u) ** 2 / (2 * r); };   // jämn fart, saktar in på slutet
+const FAS = [0, 0.25, 0.5, 0.75];                                         // bak nära, fram nära, bak bort, fram bort: kattens gång i fyrtakt
+function lage(t) {
+  const p = structuredClone(NOLL), s = vag(t), n = s * VARV, x = lerp(X0, X1, s), g = 1 - stig(IN - 0.35, IN + 0.1, t); p.x = x;
+  // gången: varje fot sätts ner i världen och står still där tills den lyfts igen
+  if (t < IN + 0.15) { const amp = AVST * STA / 2;
+    p.fot = FAS.map(f => { const u = (((n + f) % 1) + 1) % 1; if (u < STA) return [lerp(amp, -amp, u / STA) * g, 0]; const v = (u - STA) / (1 - STA); return [lerp(-amp, amp, mjuk(v)) * g, -34 * sin(Math.PI * v) * g]; });
+    p.fram = 5 * g * sin(TAU * 2 * n + 0.8); p.bak = 5 * g * sin(TAU * 2 * n + 2.4); p.huv = [3 * g * sin(TAU * n), -0.6 * p.fram]; p.vrid = 1.2 * g * sin(TAU * n); }
+  // alltid: andas, svansen svänger lugnt med spetsen efter
+  const vila = 1 - g; p.sy += 0.009 * sin(TAU * t / 3.4); p.svans = [4 * sin(1.9 * t), 9 * sin(1.9 * t - 0.8), 12 * sin(1.9 * t - 1.7)];
+  t -= IN - 4.2;   // resten räknas från att katten har stannat (tiderna nedan: 4,2 = stannar)
+  // 4,4–6,4: stannar, tittar på oss, lägger huvudet på sned, örat rycker
+  { const k = till(t, 4.5, 6.5, 0.5); p.vrid += -7 * k; p.vand[0] += -10 * k; p.huv[1] += 4 * k; p.oron[1] += 16 * (till(t, 5.0, 5.22, 0.08) + till(t, 5.32, 5.54, 0.08)); }
+  p.vand[0] += 12 * (1 - stig(4.0, 4.6, t)); p.titt[0] += 5 * (1 - stig(3.8, 4.2, t));
+  // 6,5–9,9: något på golvet: ögonen först, sedan ner med framkroppen, nosar, kikar upp
+  { const o = till(t, 6.3, 9.7, 0.3), k = till(t, 6.6, 9.9, 0.9, 0.7), nos = k * till(t, 7.4, 9.1, 0.3) * sin(TAU * 2.3 * t);
+    p.titt = [p.titt[0] + 4 * o, 8 * o]; p.vand[1] += 20 * k; p.vand[0] += 10 * k; p.fram += 68 * k; p.bak += -14 * k; p.skjut += 16 * k; p.huv[1] += 122 * k + 5 * nos; p.huv[0] += 22 * k + 2 * nos; p.vrid += 7 * k + 1.2 * nos; p.oron = p.oron.map(v => v - 8 * k);
+    p.svans[0] += 16 * k; p.svans[1] += 14 * k; }
+  // 9,9–10,5: förvånad och glad, 10,6–12: ett lugnt skutt, framtassarna först
+  p.bryn = till(t, 9.7, 10.7, 0.2); p.oron = p.oron.map(v => v + 7 * p.bryn);
+  const glad = stig(10.75, 10.95, t) * (1 - stig(15.2, 15.4, t)); p.glad = glad; p.mun = glad * (0.75 + 0.15 * sin(TAU * t));
+  { const T0 = 10.95, L = 0.62, l = kl(0, 1, (t - T0) / L), hang = 4 * l * (1 - l), v = (1 - 2 * l) * stig(0, 0.28, l) * (1 - stig(0.72, 1, l)), ner = till(t, T0 - 0.42, T0 + 0.06, 0.3, 0.12) + till(t, T0 + L - 0.04, T0 + L + 0.42, 0.1, 0.32);
+    p.lyft = -115 * hang; p.fram += 30 * ner - 26 * v; p.bak += 30 * ner + 26 * v; p.huv[1] += 14 * ner - 6 * v; p.rygg += 10 * hang; p.oron = p.oron.map(a => a - 14 * v + 5 * ner);
+    p.fot = p.fot.map(([a, b], i) => [a + (i % 2 ? 16 : -16) * hang, b - (i % 2 ? 16 : 10) * hang]); p.svans[1] -= 22 * v; p.svans[2] -= 20 * v; }
+  // 12–15,3: glad: gungar lugnt, lyfter tassarna i tur och ordning, svansen viftar
+  { const k = till(t, 12.0, 15.3, 0.5), fi = TAU * 0.8 * (t - 12), s1 = sin(fi); p.gung += 7 * k * s1; p.vrid += 4 * k * sin(fi - 0.5); p.sy -= 0.016 * k * Math.abs(Math.cos(fi)); p.oron = p.oron.map((v, i) => v + (i ? -5 : 5) * k * sin(fi - 1));
+    p.fot[1][1] -= 26 * k * Math.max(0, -s1) ** 1.5; p.fot[3][1] -= 26 * k * Math.max(0, s1) ** 1.5;
+    p.svans = p.svans.map((v, i) => v + k * [9, 16, 20][i] * sin(TAU * 1.6 * t - [0, 0.8, 1.7][i])); }
+  return p;
+}
+const klar = Promise.all(LAGER.flatMap(l => [l, l + '-kant']).map(async n => bild[n] = await bojLager(n + '.png', n.startsWith('kropp') ? 20 : 14))).then(() => window.redo = true);
+function render(t) { if (!window.redo) return; rita(lage(t), t); document.getElementById('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1); }
+Object.assign(window, { render, LANGD, lage, klar, former: p => ({ svans: svans(p), 'ben-bort': ben(p, 'ben-bort'), 'ben-nara': ben(p, 'ben-nara'), kropp: kropp(p), huvud: huvud(p) }), BEN });
+const fast = new URLSearchParams(location.search).get('t'), start = performance.now();
+klar.then(function loop() { if (!window.stilla) render(fast !== null ? +fast : (performance.now() - start) / 1000 % LANGD); requestAnimationFrame(loop); });
+</script></body></html>

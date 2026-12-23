@@ -172,4 +172,4 @@ Samma kamera, buss och takt som savannens slut, utan ljud (det läggs i `../nall
 
 - De fyra stoppen ligger på samma sträcka och klocka: varje stopp börjar där det förra slutar och ritar också grannstoppens landskap (`rita(t, fore, efter)`), så att berg, moln, drivor och hav är desamma på båda sidor om klippet. Fikapausen (`../nalle-flow/fika`, `PLATS=isen`) ligger mellan valen och isbjörnen. Dess längd och sträcka står i `FIKA`, och fikan stannar med rätt värden om de inte stämmer.
 - Vägen in: `STOPP=vagen-in-isen GLID=1`. `Prov::fri` håller undan lösa saker där sälens stopp har sina.
-- Rendera: `../nalle-flow/rendera-is.sh` (allt eller namngivna delar), ljudet `AVSNITT=isen python3 ljud/bygg-gard.py ljud/is-mix.wav ../../../assets/ljud/musik/kritans-resa/isen/isen-badd-a-lang.m4a -15.9`, ihop med `satt-ihop-is.sh`.
+- Rendera: `../nalle-flow/rendera-is.sh` (allt eller namngivna delar), ljudet `AVSNITT=isen python3 ljud/bygg-gard.py ljud/is-mix.wav ../../../assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a -13.9`, ihop med `satt-ihop-is.sh`.

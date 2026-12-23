@@ -13,8 +13,8 @@
 | **Åh** | bilden fylls i, något poppar fram | `nalle-ah-1` −6,4 · `nalle-ah-2` −10,0 |
 | **Aaa** | nallen förstår: "aha, en sol!" (efter Malins ord) | `nalle-aaa-1` −16,2 · `nalle-aaa-2` −14,7 · `nalle-aaa-3` −7,7 |
 | **Wow** | det stora: ett berg, en val, en vacker teckning | `nalle-wow-1` −15,9 · `nalle-wow-2` −8,6 |
-| **Oj** | nallen rycker till, vatten på rutan | `nalle-oj-4` −7,6 · `nalle-oj-1` −15,2 · `nalle-oj-2` −18,7 · `nalle-oj-3` −15,4 |
-| **Ja** | nallen svarar på en fråga: "Vill du fika?" | `nalle-ja-1` −6,3 · `nalle-ja-2` −9,0 |
+| **Oj** | nallen rycker till, vatten på rutan | `nalle-oj-5` −7,6 · `nalle-oj-4` −7,6 · `nalle-oj-1` −15,2 · `nalle-oj-2` −18,7 · `nalle-oj-3` −15,4 |
+| **Ja** | nallen svarar på en fråga: "Vill du fika?" | `nalle-ja-3` −6,3 · `nalle-ja-1` −6,3 · `nalle-ja-2` −9,0 |
 | **Glad** | nallen ler eller gungar, utan ord | `nalle-glad-1` −10,1 · `nalle-glad-2` −15,0 |
 | **Fniss** | något roligt, efter det stora ögonblicket | `nalle-fniss-4` −2,7 · `nalle-fniss-5` −2,2 · `nalle-fniss-1` −12,4 · `nalle-fniss-2` −15,1 · `nalle-fniss-3` −12,9 |
 | **Tack** | efter Malins "Tack, kritan!" | `nalle-tack-1` 0,2 · `nalle-tack-2` −3,4 · `nalle-tack-3` −1,7 |
@@ -39,6 +39,10 @@
 Sanna: *"low cute teddy sound lik hej ooo hmm aaa wwow"*, *"map them collect them so they are easy to use consistant for all videos"*. 12 nya mappar och nya tagningar i `nalle-oj` (4) och `nalle-fniss` (4–5). Orden och utropen är **en fast röst**: Bengt i ElevenLabs v4 (`kkwvaJeTPw4KK0sBdyvD`), taggen `[cute cartoon teddy bear voice]`, stability 0,4. Hummandet är ElevenLabs Sound Effects, influence 0,55. Vill du ha ett nytt ord till nallen, gör det med samma röst och tagg. Prompterna och alla tagningar ligger i `produktion/ljud-original/effekter/nalle-reaktioner/` (bara lokalt, inte i git); `valj.py` visar vilken tagning som blev vilken fil. Valda på tonhöjd, whisper och blindlyssning med Gemini 4 Hydrogen. **Godkända av Sanna 2026-12-22** (*"Sounds good"*).
 
 Lärdomar: "small and cute" i en SFX-prompt ger en ljus barnröst (300–600 Hz), "deep bass" ger morr. `[softly]` i v4 ger viskning. Kolla alltid *Tack*: två tagningar lät som ett engelskt svärord och är bortvalda.
+
+## Nya ja och oj 2026-12-23
+
+Sanna: *"nallens ja and oj should sound more like cartoon cute teddy low voice"*, *"made for teddy cartoon"*, *"use sound effects"*, och valde par 2 (*"deep"*). `nalle-ja-3` och `nalle-oj-5` är nallens fasta ja och oj i alla resor. ElevenLabs Sound Effects (`eleven_text_to_sound_v2`, influence 0,55, 1,2 s), lika starka som `nalle-ja-1` och `nalle-oj-4`. Tonhöjd ca 155 och 137 Hz (de gamla ca 220). Prompterna: *Big chubby cartoon teddy bear, very deep low cute voice, one short happy Swedish yes: "Jaa!", open round aaa sound, plush and smiling, close dry recording, no music, no background* och *… one short surprised "oj!" (sounds like "oy!"), round and plush, …*. Originalen: `produktion/ljud-original/effekter/nalle-reaktioner/sfx-ja-oj-3/r2-ja-rund6.mp3` och `oj-stor3.mp3`.
 
 ## Kartläggningen 21/12
 

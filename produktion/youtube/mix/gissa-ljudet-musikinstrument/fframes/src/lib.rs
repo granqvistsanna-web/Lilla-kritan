@@ -60,6 +60,12 @@ enum Liv {
 }
 const EGET: &str = "";
 
+/// engelskan när kritan fyller (hmm-4 "Mmm. I wonder." lät konstigt, Sanna 2026-12-23): inspelningarna roster/en/undrar-<n>
+const UNDRAR: [&str; 3] = ["Hmm, what could it be?", "Can you guess?", "What do you think it is?"];
+fn undrar(sak: &str) -> Option<usize> {
+    match sak { "piano" | "dragspel" => Some(1), "trumpet" => Some(2), "triangel" => Some(3), _ => None }
+}
+
 /// röst-nr (1–5, varianterna av hör du och hmm) och livet, per sak
 fn sak_info(sak: &str) -> (u32, Liv) {
     let vag = |steg: &[(f32, f32, f32, f32)], skak, ljud| Liv::Vag { steg: steg.to_vec(), skak, iris: false, ljud };
@@ -215,6 +221,8 @@ impl GissaLjud {
         // röster (gissa.js KOMBO, ljudforst: hör du / vem låter så i två varianter efter röst-nr)
         let r = if en { "assets/ljud/roster/en" } else { "assets/ljud/roster" };
         let hmm = ["hmm-3", "hmm-4", "hmm-1", "hmm-4", if en { "hmm-5" } else { "hmm-3" }][nr as usize - 1];
+        let hmm = if en { undrar(sak_namn).map(|n| format!("undrar-{n}")) } else { None }.unwrap_or(hmm.to_string());
+        for n in 1..=3 { niva[&format!("assets/ljud/roster/en/undrar-{n}.m4a")] = serde_json::json!({ "x": 0.75 }); }   // lite svagare än frågan, som de andra hmm
         let hejda = ["hej-da-2", "hej-da-1", "hej-da-1", "hej-da-2", "hej-da-3"][nr as usize - 1];
         let v = 1;   // hor-du-2 säger "Vem är det?" och passar bara djur
         let (hmm, hejda, hor, vem) = (format!("{r}/{hmm}.m4a"), format!("{r}/{hejda}.m4a"), format!("{r}/hor-du-{v}.m4a"), format!("{r}/vad-later-sa-1.m4a"));
@@ -320,6 +328,7 @@ impl GissaLjud {
         let sak = self.namn.trim_start_matches("gissaljud-musik-").trim_end_matches("-en");
         // vad hör du- och hmm-filerna säger, per röst-nr (ur v2:s undertexter)
         let (hor, hmm) = if en { [("Do you hear that?", "Ooh! Look!"), ("Do you hear that?", "Mmm. I wonder."), ("Do you hear that?", "Hmm."), ("Do you hear that?", "Mmm. I wonder."), ("Do you hear that?", "Hmm. Drawing, drawing.")] } else { [("Hör du?", "Oj! Titta…"), ("Hör du?", "Mmm… jag undrar…"), ("Hör du?", "Hmm…"), ("Hör du?", "Mmm… jag undrar…"), ("Hör du?", "Oj! Titta…")] }[sak_info(sak).0 as usize - 1];
+        let hmm = if en { undrar(sak).map(|n| UNDRAR[n - 1]) } else { None }.unwrap_or(hmm);
         // i tidsordning: hör du, frågan, hmm, svaret, sagan
         let mut texter = vec![hor.to_string(), rad("vad-later-sa-1".into()), hmm.to_string(), rad(format!("{sak}-svar")), rad(format!("{sak}-saga"))];
         if self.roster.len() == 6 { texter.push(if en { "Bye-bye! See you soon!" } else { "Hej då! Vi ses snart." }.into()); }   // hej-da-3 sist

@@ -109,7 +109,7 @@ Filmens lugnaste stopp, och en vila före det roliga.
 |---|---|---|
 | bussen stannar, nallen vänder sig mot oss | 17 *Nu tar bussen en paus.* | bussen tystnar |
 | | 18 *Vill du fika och lära dig mer om djungeln, nallen?* | |
-| nallen blir glad och svarar | 19 *Ja, vad kul!* | `nalle-ja-1` |
+| nallen blir glad och svarar | 19 *Ja, vad kul!* | `nalle-ja-3` |
 | **blå rullgardin** rullas ner, kritan ritar regnmolnet | 20 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` |
 | kritan väntar, gisspaus 3 s | 21 *Hm … vad blir det?* | |
 | regnmolnet fylls i | 22 *Ett regnmoln!* | `pling`, `pop` |
@@ -133,7 +133,7 @@ Filmens lugnaste stopp, och en vila före det roliga.
 | gisspaus 3 s: papegojan går fram på grenen, syns hel och sitter still | – | `vingflax` (lågt) |
 | papegojan poppar | 42 *En papegoja!* | `pop`, `glimt` |
 | **bussen tutar: tut!** Papegojan lägger huvudet på sned. Paus 1 s | – | `leksakstut-2` |
-| **papegojan öppnar näbben: tut!** Nallen rycker till. Paus 1 s | 43 *Oj! Papegojan tutar som bussen!* | papegojans tut (nytt), `nalle-oj-4` |
+| **papegojan öppnar näbben: tut!** Nallen rycker till. Paus 1 s | 43 *Oj! Papegojan tutar som bussen!* | papegojans tut (nytt), `nalle-oj-5` |
 | bussen: tut, tut! Papegojan: tut, tut! Nallen tittar fram och tillbaka | – | båda tuten |
 | klipp: närbild på nallen, som fnissar | 44 *Nu skrattar nallen!* | `nalle-fniss-5` |
 | klipp: helbild. Papegojan svarar med ett litet tut | 45 *Hej då, papegojan!* | papegojans tut |

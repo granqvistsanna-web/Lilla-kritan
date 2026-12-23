@@ -1,36 +1,12 @@
-<!doctype html><html lang="sv"><meta charset="utf-8"><title>Prov: mjuka öron och svansar (mesh)</title>
-<!-- Prov 2026-12-23, inte godkänt: rigg-mesh.js på nya stilen (v2riggNy) och på taxens öra. Överst som i dag, nederst med mjuka öron och svans.
-     Rör inga riggar: böjningen läggs på utifrån. ?stilla=1: render(t) bild för bild, window.LANGD s. -->
+<!doctype html><html lang="sv"><meta charset="utf-8"><title>Mjuka öron och svansar</title>
+<!-- Godkänt av Sanna 2026-12-23 och inbyggt i verktyg/rigg-nystil.js (mjuk i nystil.json). Överst stela, nederst mjuka. ?figur=<mapp>,<mapp>  ?stilla=1: render(t) bild för bild, window.LANGD s. -->
 <style>body{margin:0;background:#f6efe3;overflow:hidden}svg{display:block;width:100vw;height:100vh}text{font:600 44px system-ui;fill:#5a3b2e;text-anchor:middle}</style>
-<svg id="s" viewBox="0 0 3840 2160"><text x="1920" y="60">as today: stiff ears and tail</text><text x="1920" y="1140">test: soft ears and tail</text><g id="g"></g></svg>
-<script>const kl = (a, b, x) => Math.max(a, Math.min(b, x)), mjuk = k => k * k * (3 - 2 * k), FOTTER = 900, P0 = { oraBoj: [[0, 0.2], [0, 0.2]], svansBoj: 0, bula: 0, armForm: [[1, 0], [1, 0]] };</script>
-<script src="/verktyg/rigg-mesh.js"></script><script src="/verktyg/blinka.js"></script><script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script><script src="/verktyg/rigg-nystil.js"></script>
+<svg id="s" viewBox="0 0 3840 2160"><text x="1920" y="60">before: stiff</text><text x="1920" y="1140">now: soft ears and tails</text><g id="g"></g></svg>
+<script src="/verktyg/blinka.js"></script><script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script><script src="/verktyg/rigg-nystil.js"></script>
 <script type="module">
-const mix = (a, b, k) => typeof a === 'number' && typeof b === 'number' ? a + (b - a) * k : Array.isArray(a) && Array.isArray(b) ? a.map((v, i) => mix(v, b[i], k)) : a && b && typeof a === 'object' && typeof b === 'object' ? Object.fromEntries(Object.keys({ ...a, ...b }).map(n => [n, n in a && n in b ? mix(a[n], b[n], k) : (n in a ? a : b)[n]])) : k < 0.5 ? a : b;
-// rörelserna efter varandra med 0,6 s mjuk övergång
-const film = D => { const L = D.reduce((s, d) => s + d[0], 0); return [t => { t = Math.min(t, L - 1e-6); let i = 0, s = 0; while (t >= s + D[i][0]) s += D[i++][0]; const tl = t - s, ut = D[i][1](tl), k = i ? mjuk(kl(0, 1, tl / 0.6)) : 1; if (k === 1) return ut; const fore = D[i - 1][1](D[i - 1][0] + tl); return [mix(fore[0], ut[0], k), mix(fore[1], ut[1], k)]; }, L]; };
-const g = document.getElementById('g'), par = [], ladda = [];
-// Böjningen jämnas ut över de senaste 0,2 s, så att en landning inte ger ett ryck
-const jamn = fn => (lage, t) => { const N = 7, V = Array.from({ length: N }, (_, i) => fn(lage, Math.max(0, t - 0.2 * i / (N - 1)))[1]), w = V.map((_, i) => Math.sin(Math.PI * (i + 0.5) / N)), W = w.reduce((a, b) => a + b), med = h => V.reduce((a, v, i) => a + w[i] * h(v), 0) / W;
-  const [f, p] = lage(t); return [f, { ...p, ...P0, oraBoj: [0, 1].map(i => [med(v => v.oraBoj[i][0]), 0.25]), svansBoj: med(v => v.svansBoj) }]; };
-const parti = (K, x, lage, delar, mjukt) => [0, 1].forEach(ny => { const fig = K.figur(x, 985 + 1080 * ny, 0.8, g); if (ny) ladda.push(meshIn(fig, delar(fig))); par.push([K, fig, ny ? t => jamn(mjukt)(lage, t) : lage, ny]); });
-// Spetsen släpar efter roten: fjädern (folj) följer kroppen, och örats och svansens egen vridning får 0,12 s eftersläp ut i spetsen
-const slap = (lage, t) => { const [f, p] = lage(t), [f0, q] = lage(Math.max(0, t - 0.12)), d = i => f.oron[i] + p.oron[i] - f0.oron[i] - q.oron[i];
-  const b = folj((s) => lage(s), t, { ...p, ...P0 }, { ora: 0.6, oraMax: [-20, 40], svansMax: 32, svans: 0.6, sida: 0.55 });
-  return [f, { ...b, oraBoj: b.oraBoj.map(([v, s], i) => [v - 1.8 * kl(-14, 14, d(i)), s]), svansBoj: b.svansBoj + kl(-20, 20, 1.8 * (p.svans - q.svans)) + 8 * Math.sin(2.1 * t - 0.8) }]; };
-const NY = K => film([[2.4, t => K.vila(K.param('glad'), { ...K.POSE0, svans: 5 * Math.sin(2.1 * t) }, t)], [3.4, K.ROR.gladhopp], [2.4, K.ROR.nicka], [3, K.ROR.skaka], [3, K.ROR.dansa]]);
-const delar = () => ({ 'ear-l': { typ: 'ora' }, 'ear-r': { typ: 'ora' }, tail: { typ: 'svans' } });
-const [kanin, rav, tax] = await Promise.all([v2riggNy('kaninen-kanel'), v2riggNy('raven-rut'), v2rigg('taxen')]);
-const med = (K, extra = {}) => fig => Object.fromEntries(Object.entries(delar()).map(([n, o]) => [n, { ...o, rot: K.RIGG[n], ...extra[n] }]));
-const [lk, LANGD] = NY(kanin); parti(kanin, 640, lk, med(kanin, { tail: { rot: [712, 728], spets: [776, 777] } }), slap); parti(rav, 1800, NY(rav)[0], fig => ({ tail: med(rav)(fig).tail }), slap);
-// Rävens korta öron är kvar stela: böjda får de ett platt hörn i spetsen.
-// Taxen: kroppen, halsen, svansen och benen är redan ett nät; här får bara örat en mjuk spets. Huvudets lutning (huv) flyttar örat, så den driver fjädern
-const [lt] = film([[2.4, t => tax.ROR.vifta(t)], [3.4, tax.ROR.hoppa], [3.2, tax.ROR.nosa], [2.4, tax.ROR.nicka], [2.8, tax.ROR.dansa]]);
-const huv = (f, p) => f.huv + p.huv + 11 * p.nick[0];
-parti(tax, 3060, lt, fig => { fig.querySelectorAll('.ear image').forEach(e => e.setAttribute('class', 'ora')); return { ora: { typ: 'ora', rot: tax.RIGG['ear-l'] } }; },
-  (lage, t) => { const [f, p] = lage(t), b = folj(s => { const [f, p] = lage(s), h = huv(f, p); return [f, { ...p, boj: 0.35 * h, sank: 3 * h }]; }, t, { ...p, ...P0 }, { ora: 0.2, sida: 1, oraMax: [-32, 32] }); return [f, { ...p, ...P0, oraBoj: b.oraBoj }]; });
-await Promise.all([...ladda, ...par.map(([, fig]) => fig.klar)]);
-window.LANGD = LANGD; window.par = par;
-window.render = t => par.forEach(([K, fig, lage, ny]) => { const [f, p] = lage(t); K.rita(fig, f, p); if (ny) meshRita(fig, p); });
-render(0); window.klar = true; const t0 = performance.now(); if (!new URLSearchParams(location.search).get('stilla')) (function loop() { render(((performance.now() - t0) / 1000) % LANGD); requestAnimationFrame(loop); })();
+const sok = new URLSearchParams(location.search), F = (sok.get('figur') || 'kaninen-kanel,hunden-hugo,elefanten-elsa,katten-kaj').split(','), g = document.getElementById('g'), par = [], DEL = [['vila', 2.4], ['gladhopp', 4.8], ['nicka', 2.4], ['dansa', 3]];
+for (const [i, m] of F.entries()) { const K = await v2riggNy(m); for (const ny of [0, 1]) par.push([K, K.figur(3840 * (i + 0.5) / F.length, 985 + 1080 * ny, 0.8, g), ny]); }
+await Promise.all(par.map(p => p[1].klar)); window.LANGD = DEL.reduce((s, d) => s + d[1], 0);
+window.render = t => { let i = 0; while (i < DEL.length - 1 && t >= DEL[i][1]) t -= DEL[i++][1]; const n = DEL[i][0]; par.forEach(([K, fig, ny]) => { const [f, p] = n === 'vila' ? K.vila(K.param('glad'), K.POSE0, t) : K.ROR[n](t); K.rita(fig, f, ny ? p : { ...p, bojOra: [0, 0], bojSvans: 0 }); }); };
+render(0); window.klar = true; const t0 = performance.now(); if (!sok.get('stilla')) (function loop() { render(((performance.now() - t0) / 1000) % LANGD); requestAnimationFrame(loop); })();
 </script></html>

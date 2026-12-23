@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bilderna till Gissa ljudet: hemma. original/<sak>.png (Codex, 2026-12-22) -> cut/, siluett/ och siluett.json.
+"""Bilderna till Gissa ljudet: hemma. original/<sak>.png (Codex, 2026-12-22; telefonen Flow, 2026-12-23) -> cut/, siluett/ och siluett.json.
 
   python3 bygg.py [klocka bok …]
 
@@ -14,7 +14,7 @@ HAR = Path(__file__).resolve().parent
 sys.path[:0] = [str(HAR.parent / 'gissa-siluett'), str(HAR.parents[2] / 'verktyg')]; sys.dont_write_bytecode = True
 from bygg import KANT, banor, fyll, kantad
 from kritsiluett import kritsiluett
-FARG = dict(dorr='D9A520', telefon='2F7F80', nycklar='DE7F2E', klocka='CC4B3E', dammsugare='8A5FB0', kran='4C9BCB', tandborste='D9598C',
+FARG = dict(dorr='D9A520', telefon='2A7F95', nycklar='DE7F2E', klocka='CC4B3E', dammsugare='8A5FB0', kran='4C9BCB', tandborste='D9598C',
             tvattmaskin='64A03A', bok='4468B8', sang='B9743C')   # sakens egen färg som mjuk kritton
 STOR = 1000   # sakens storlek i px (medel av bredd och höjd), så att kritdragen blir lika grova på alla
 
@@ -24,9 +24,6 @@ def gor(n):
         d = np.linalg.norm(a[..., :3] - np.median(a[:15, :, :3].reshape(-1, 3), 0), axis=-1); l, k = nd.label(d < 14)
         st = nd.sum(l > 0, l, range(1, k + 1)); al = 1. - np.isin(l, 1 + np.flatnonzero(st > 4000)); al = nd.binary_opening(al > .5, iterations=2).astype(np.float32)
     a, al = np.pad(a[..., :3], ((60, 60), (60, 60), (0, 0)), mode='edge'), np.pad(al, 60)
-    if n == 'telefon':   # hålen i fingerskivan är målade, inte riktiga hål
-        l, k = nd.label(al < .5); st = nd.sum(l > 0, l, range(1, k + 1)); hal = nd.binary_dilation(np.isin(l, 1 + np.flatnonzero(st < 6000)), iterations=3)
-        a[hal] = (20, 88, 92); al = np.where(hal, 1, al)
     # den vita kanten: vitt som hänger ihop med luften, högst 5 % in
     vit = (a.min(-1) > 226) & (np.ptp(a, axis=-1) < 16) & (al > .02); ute = al < .5
     djup = nd.distance_transform_edt(~ute); vit &= djup < .035 * max(al.shape)

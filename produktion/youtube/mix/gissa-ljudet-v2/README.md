@@ -23,4 +23,6 @@ Ger `gissa-ljudet-v2.mp4` och `-en.mp4`, `.srt` och `kapitel(-en).txt`. Bara nå
 | `rost/tag-saga.m4a` | *"Tåget säger tuff tuff."* (bara svenska), kopplad i `EGEN_SAGA` i `lib.rs` |
 | `klipp/` | klippen utan musik, med `.srt` och `.tyst` (när ljuden och rösten hörs) |
 
+**Vem eller vad** (Sanna 2026-12-23): djuren får *"Vem låter så?"*, fordonen *"Vad låter så?"*, *"Hör du? Vad är det?"* (`roster/hor-du-3`) och *"Hmm … vad låter så?"* (`roster/vad-later-sa-2`), samma på engelska (*who* / *what*). Listan är `FORDON` i `lib.rs`. På engelska är *"Mmm. I wonder."* bytt mot *"Can you guess?"* och *"What do you think it is?"* (`undrar()` i `lib.rs`).
+
 **Siluettens stil:** sakens egen färg med svag skuggning (Sanna 2026-12-22: *"egen färg svag skuggning"*). `gissa-siluett/siluett/<sak>.png` (skillen `kritsiluett`) visas som den är genom kritans mask, och kritan får samma färg. En sak som ännu saknar kritsiluett får en mörk reserv, och `prep.py` skriver `OBS` för den.

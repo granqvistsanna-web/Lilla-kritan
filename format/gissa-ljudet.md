@@ -13,7 +13,7 @@ Barnet hör ett ljud, ser en kritsiluett växa fram, gissar och får svaret. Lju
 | Steg | Bild | Ljud |
 |---|---|---|
 | 1. Lyssna | Tomt papper, kritan väntar | Ljudet, *"Hör du?"*, ljudet igen |
-| 2. Fråga | Kritan väntar | *"Vem låter så?"* om djur, *"Vad låter så?"* om saker |
+| 2. Fråga | Kritan väntar | *"Vem låter så?"* om djur, *"Vad låter så?"* om saker och fordon (Sanna 2026-12-23) |
 | 3. Rita | Kritan ritar konturen i ett drag och fyller hela formen med samma krita, 5–6 s. Fyllningens drag går i **samma riktning som kritstrecken i siluetten (38°)** och har kritig kant. Kritan målar **bara inne i formen**, del för del (kroppen, sedan ett ben i taget, runt hålen), och lyfter i en liten båge mellan delarna (Sanna 2026-12-22: *"the crayon should draw in shape"*). `fyllning()` i v2:s `prep.py` och `Linje` med `lyft` i `lib.rs` | Mjukt kritljud |
 | 4. Gissa | Siluetten står still, **minst 4 s** | Bara musiken |
 | 5. Svar | Färgbilden tonar fram i exakt samma kontur | *"En ko!"* |
@@ -54,7 +54,7 @@ Sedan ca 0,6 s tomt papper, och nästa omgång börjar på samma papper.
 
 **Språk och innehåll**
 - Djur kallas vad de är, aldrig vid namn. Säg *"lada"*, inte *"ladugård"*.
-- Använd inte *"Vad kan det vara?"* på svenska.
+- Använd inte *"Vad kan det vara?"* på svenska, och inte *"I wonder"* på engelska (Sanna 2026-12-23). Engelskan när kritan fyller: `roster/en/undrar-1`–`3`.
 - Nämn inga serier, figurer eller varumärken, inte heller i prompter.
 - Engelskan skrivs om till naturlig amerikansk engelska, inte ord för ord.
 - Sången, rösten och bilderna får inte kallas "lugna" i YouTube-texter på svenska, och barnen kallas "små barn", inte "bebisar".
@@ -78,7 +78,7 @@ Barnet känner redan ljuden, och ingen sak finns med i den första filmen.
 |---|---|---|---|
 | Klockan | Långsamt tick tack | Klockan säger tick tack. | Rund väckarklocka med två klockor och ben |
 | Dörren | Knack knack knack | Någon knackar på dörren. | Dörr på glänt med handtag |
-| Telefonen | Snäll ringsignal | Telefonen ringer. | Gammaldags lur på gaffel |
+| Telefonen | Snäll mobilsignal | Telefonen ringer. | Mobiltelefon med ringstreck (inte gammaldags, Sanna 2026-12-23) |
 | Dammsugaren | Mjukt brum som startar | Dammsugaren brummar. | Slang och hjul |
 | Kranen | Droppar, sedan rinnande vatten | Vattnet rinner. | Böjd kran med en droppe |
 | Tvättmaskinen | Skvalp som snurrar | Tvätten snurrar runt. | Fyrkant med rund lucka (hål) |
@@ -129,7 +129,7 @@ Barnet kan spela med i luften.
 
 **Risker:** Triangeln och xylofonen plingar båda, och gitarren och fiolen har nästan samma form: håll isär dem. Triangeln är en tunn siluett och behöver pinnen och ett tydligt hål.
 
-Musiken under måste vara nästan tyst här, annars går instrumenten inte att höra: jämnt −36 LUFS hela filmen, `NIVA=-36` till `musik.py`.
+Musiken under måste vara lägre här, annars går instrumenten inte att höra: jämnt −33,5 LUFS hela filmen, `NIVA=-33.5` till `musik.py` (var −36, höjd av Sanna 2026-12-23).
 
 ### 4–8. Nästa listor
 - **Bygget:** grävmaskin, lastbil som backar, hammare, såg, borr, betongblandare, lyftkran, spade i sand, traktor, tuta. Tar vid efter fordonen.

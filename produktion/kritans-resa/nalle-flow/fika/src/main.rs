@@ -5,6 +5,7 @@
 #[cfg(all(not(test), feature = "dynamic-linking", any(target_os = "macos", target_os = "linux"), not(target_feature = "crt-static")))]
 use fframes_dylib as _;
 mod isen;
+mod farg;
 use fframes::{cli, Duration, EncoderOptions, FFramesContext, Frame, RenderOptions, Svgr, Video};
 use fframes_skia_renderer::{metal::SkiaMetalCtx, SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig};
 use kresa_savann::{Prov, Ute};
@@ -196,12 +197,18 @@ impl Video for Fika {
             let i = self.tid.iter().rposition(|d| t >= d.t0).unwrap_or(0);
             let k = &self.saker[i];
             let nere = t >= self.tid[0].t0;
+            // färgbytet: före t0 är förra saken kvar och tonas bort, efter t0 är den nya framme (farg.rs)
+            let (fran, till, u, kvar) = if i + 1 < self.tid.len() && t > self.tid[i + 1].t0 - farg::FORE { let t0 = self.tid[i + 1].t0; (i, i + 1, farg::byte(t, t0), farg::kvar(t, t0)) }
+                else if i > 0 && t < self.tid[i].t0 + farg::EFTER { (i - 1, i, farg::byte(t, self.tid[i].t0), 1.) } else { (i, i, 0., 1.) };
+            let (a, b) = (&self.saker[fran], &self.saker[till]);
+            let (botten, platta) = (farg::blanda(a.botten, b.botten, u), farg::blanda(a.platta, b.platta, u));
+            let [cx, cy, rx, ry] = [[a.mitt[0], b.mitt[0]], [a.mitt[1], b.mitt[1]], [a.plr[0], b.plr[0]], [a.plr[1], b.plr[1]]].map(|[x, y]| x + (y - x) * u);
             // teckningen sitter på duken: den följer med upp när gardinen rullas upp. Listen i ljust trä är fönsterlistens färg
             let dy = -922. * (1. - g);
             let lagd = if !nere { Svgr::empty() } else {
                 let extra = if k.liv == Liv::Varm { self.varme(t) } else { Svgr::empty() };
                 let ovan = match k.liv { Liv::Dricker => fframes::svgr!(<g>{self.ringar(t, NABB)}{self.fagel(t, ctx)}</g>), Liv::Dalar => isen::flingor(t, self.tid[i].liv - 0.3, ctx), Liv::Vilar => isen::salen(t, self.tid[i].liv, ctx), _ => Svgr::empty() };
-                fframes::svgr!(<g>{extra}{self.sak(i, t, ctx)}{ovan}</g>)
+                fframes::svgr!(<g opacity={kvar}>{extra}{self.sak(i, t, ctx)}{ovan}</g>)
             };
             let fonster = ctx.get_image("buss-fonster-ny.png").map(|im| { let (fx, fy) = (1848. / 1661., 940. / 827.); fframes::svgr!(<image href={im.href()} x={36. - 129. * fx} y={30. - 125. * fy} width={1920. * fx} height={1080. * fy} preserveAspectRatio="none" />) });
             let krita = if nere { fframes::svgr!(<g>{self.kritan.rita(ctx, t)}{if gulkrita::pa() { Svgr::empty() } else { kr::glimt(t, self.tid[i].pop, k.mitt, 0.5 * k.s * k.wh[0], 6, 44.) }}</g>) } else { Svgr::empty() };
@@ -209,8 +216,8 @@ impl Video for Fika {
                 <clipPath id="gardinen"><rect x="36" y="30" width="1848" height="940" rx="60" /></clipPath>
                 <g clip-path="url(#gardinen)"><g transform={format!("translate(0 {dy:.1})")}>
                     <rect x="36" y="966" width="1848" height="12" fill="#5A3A22" opacity="0.16" />
-                    <rect x="36" y="-900" width="1848" height="1840" fill={k.botten} />
-                    <ellipse cx={k.mitt[0]} cy={k.mitt[1]} rx={k.plr[0]} ry={k.plr[1]} fill={k.platta} />
+                    <rect x="36" y="-900" width="1848" height="1840" fill={botten} />
+                    <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={platta} />
                     {lagd}
                     <rect x="36" y="936" width="1848" height="30" fill="#E8CFA4" /><rect x="36" y="958" width="1848" height="8" fill="#CFAE7C" />
                 </g></g>

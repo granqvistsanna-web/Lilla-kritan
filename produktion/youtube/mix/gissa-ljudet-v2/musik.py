@@ -14,7 +14,7 @@ import numpy as np
 ROT = Path(__file__).resolve().parents[4]
 SPAR = Path(os.environ.get('MUSIK') or ROT / 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a')   # Sannas val 2026-12-22
 SR = 48000
-NIVA = float(os.environ.get('NIVA') or -29.5)   # LUFS hela filmen (lätena och rösten ligger kring -14,5; musikinstrument: -36)
+NIVA = float(os.environ.get('NIVA') or -29.5)   # LUFS hela filmen (lätena och rösten ligger kring -14,5; musikinstrument: -33,5)
 SANK = float(os.environ.get('SANK') or 0)   # extra dB under lätena och rösten; 0 = jämn nivå
 NER, UPP = 0.7, 1.4    # sekunder: sänks klart innan ljudet börjar, stiger långsamt efter
 IHOP = 1.8        # kortare luckor än så hålls nere (annars pumpar musiken)

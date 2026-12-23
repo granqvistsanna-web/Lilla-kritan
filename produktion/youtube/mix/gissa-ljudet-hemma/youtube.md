@@ -10,18 +10,17 @@ Barnet får gissa vad som låter och sedan se färgbilden bakom varje siluett. I
 
 0:09 Dörren
 0:35 Telefonen
-1:02 Nycklarna
-1:29 Klockan
-1:58 Dammsugaren
-2:29 Kranen
-2:58 Tandborsten
-3:27 Tvättmaskinen
-3:57 Boken
-4:26 Sängen
+1:03 Nycklarna
+1:31 Klockan
+2:00 Dammsugaren
+2:30 Kranen
+3:00 Tandborsten
+3:28 Tvättmaskinen
+3:58 Boken
+4:27 Sängen
 
 Ljudkrediter:
 Wooden Door Knocking by Cpfcfan10 (freesound.org), CC BY 4.0
-old telephone bell (british version) by FreqMan (freesound.org), CC BY 4.0
 Vacuum Cleaner Start the Stop by iainmccurdy (freesound.org), CC BY 4.0
 
 Prenumerera på lilla kritan för fler sånger och små berättelser för de minsta.
@@ -38,18 +37,17 @@ Your child can guess ten everyday sounds, watch the crayon draw each silhouette,
 
 0:08 Door
 0:36 Telephone
-1:05 Keys
-1:34 Alarm clock
-2:05 Vacuum cleaner
-2:38 Faucet
-3:09 Toothbrush
-3:40 Washing machine
-4:12 Book
-4:43 Bed
+1:07 Keys
+1:36 Alarm clock
+2:07 Vacuum cleaner
+2:40 Faucet
+3:11 Toothbrush
+3:42 Washing machine
+4:14 Book
+4:45 Bed
 
 Sound credits:
 Wooden Door Knocking by Cpfcfan10 (freesound.org), CC BY 4.0
-old telephone bell (british version) by FreqMan (freesound.org), CC BY 4.0
 Vacuum Cleaner Start the Stop by iainmccurdy (freesound.org), CC BY 4.0
 
 Subscribe to Tiny Crayon TV for more songs and little stories for young children.

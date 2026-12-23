@@ -296,3 +296,12 @@ Sanna 21/12: *"improve the story and make it longer, maybe the yellow and pink s
 - **Kameran** följer Rosie jämnt genom hela hoppet. Utsnitten 1:58 och 2:07 är vidare, så att båda dinorna får plats.
 - **Saften** vid fångsten syns först när dropparna lämnat ansiktet. **Kritringen** i slutet sluts runt båda.
 - **Stillbilden på 1:34:** när sten 3 ritas lägre blev bilden för ritandet och bilden för fallet nästan lika, och kameran hackade mellan dem. Nu är det en stilla bild tills stenen landat, sedan ett rakt klipp.
+
+## Feedback 23/12: hopp i stället för snurr, ny slutring och nytt prenumerera-kort
+
+- **3:28 (207,6–210,0 s)**, Sanna: *"yellow dino dont glide o turn jump or walk"*. Lilla dinon gör ett litet hopp runt mot kameran på den sista stenen (en rad till i `FL.h`, med sats och landning), förut vreds hon runt med fötterna kvar.
+- **Kritringen (220,4–223,0 s)** siktar mitt emellan huvudenas ytterkanter (`cx0 + 40`, `cy0 - 20`, mätt i bild), är 460 px i stället för 440 och står 0,1 s längre.
+- **Prenumerera-kortet** (*"update outro"*) är det nya (22/12: sol, kullar, blommor), effekterna +10 dB, från 223,0 s.
+- **Ljudet** är blandat om med samma kedja. Nytt är bara hoppets avstamp och landning.
+- **Infogningen:** filmen har en nyckelbild var 0,4 s och samma kodare som `render.mjs`, så bitar som börjar och slutar på jämna 0,4 s läggs in med `-c copy`. Resten av bilden är exakt den godkända. Förra filmen: `kritig/dinoland-stenar-till-frukten-forra.mp4`.
+- `glidkoll.mjs` + `glidkoll.py` listar glidande fötter och kroppar som vrids på marken (se `format/dinoland.md`).

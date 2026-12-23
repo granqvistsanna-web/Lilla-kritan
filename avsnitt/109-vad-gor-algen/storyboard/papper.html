@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>109 – papperet, stillbilderna till animatiken (grind 5)</title>
+<!-- Sätter ihop en stillbild: benvitt papper, marklinje, grästuvor, lager (bilderna ur riggarna, kort/*.png), titel och klistermärken.
+     window.visa(spec) ritar, spec kommer ur rader.mjs. Serveras från repots rot av bygg.mjs. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=block"><style>html,body{margin:0;background:transparent}svg{display:block;width:1920px;height:1080px}</style>
+<script src="/verktyg/kritan-ritar.js"></script><script src="/verktyg/klistermarke.js"></script></head><body>
+<svg id="s" viewBox="0 0 1920 1080"><defs>
+  <filter id="krita" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.1" result="m"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d"/><feComposite in="d" in2="m" operator="in"/></filter>
+  <clipPath id="rund"><circle cx="960" cy="540" r="540"/></clipPath></defs>
+  <g id="papper"><rect width="1920" height="1080" fill="#FAF8F2"/><image href="/verktyg/papper-textur.png" width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light"/></g>
+  <g id="varld"></g><g id="over"></g></svg>
+<script>
+const MARK = 900, LINJE = '#D9CDB6', $ = id => document.getElementById(id);
+const slump = n => { const x = Math.sin(n * 127.1) * 43758.5; return x - Math.floor(x); };
+// marklinjen och tuvorna: ljus krita, fasta i världen, så att de glider förbi när kameran följer med
+function mark(x0, x1, utom) {
+  let d = '', h = ''; for (let x = Math.floor(x0 / 60) * 60; x <= x1 + 60; x += 60) d += `${d ? 'L' : 'M'}${x} ${(MARK + 4 * (slump(x) - 0.5)).toFixed(1)}`;
+  h += `<path d="${d}" fill="none" stroke="${LINJE}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for (let i = Math.floor(x0 / 430) - 1; i * 430 < x1 + 430; i++) { const x = i * 430 + 170 * slump(i + 3), k = 0.8 + 0.5 * slump(i + 9);
+    if (utom.some(([a, b]) => x > a && x < b)) continue;
+    h += [-26, -9, 9, 27].map((dx, j) => `<path d="M${x + dx * 0.5 * k} ${MARK} Q${x + dx * 0.6 * k} ${MARK - 24 * k} ${x + dx * 1.25 * k} ${MARK - (j % 3 ? 52 : 36) * k}" fill="none" stroke="${LINJE}" stroke-width="7" stroke-linecap="round"/>`).join(''); }
+  return `<g filter="url(#krita)">${h}</g>`; }
+const lager = l => { const s = l.s || 1, sp = l.spegel ? -1 : 1, y = l.y ?? MARK;
+  if (l.bild) return `<image href="${l.bild}" x="${l.x - l.w / 2}" y="${y - l.h}" width="${l.w}" height="${l.h}"/>`;
+  if (l.svg) return l.svg;
+  return `<g transform="translate(${l.x} ${y}) scale(${s * sp} ${s}) translate(-960 ${-l.gy})"><image href="${l.fil}" width="1920" height="1080"/></g>`; };
+window.visa = async (S, marke) => {
+  const { x, y, z } = S.kam || { x: 0, y: 540, z: 1 }, b = 960 / z;
+  $('papper').style.display = marke ? 'none' : ''; $('varld').setAttribute('clip-path', marke ? 'url(#rund)' : 'none');
+  $('varld').innerHTML = `<g transform="translate(960 540) scale(${z}) translate(${-x} ${-y})">${marke || S.tomt ? '' : mark(x - b, x + b, S.utom || [])}${(S.lager || []).map(lager).join('')}</g>`;
+  MARKE.BILD = 0.98;   // märkets bild är redan rund (marke = true ovan)
+  $('over').innerHTML = (S.titel ? `<text x="960" y="580" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold" font-weight="600" font-size="170" fill="#8A5E3F" filter="url(#krita)">${S.titel}</text>` : '')
+    + (S.marken || []).map(m => klistermarke(m.t ?? 0.3, { x: m.x, y: m.y, d: m.d, t0: 0, bild: m.bild, skiva: m.skiva, tilt: m.tilt, gung: false })).join('');
+  await Promise.all([...document.querySelectorAll('image')].map(i => { const im = new Image(); im.src = i.getAttribute('href'); return im.decode().catch(() => console.error('saknas ' + im.src)); })); await document.fonts.ready; };
+window.klar = true;
+</script></body></html>

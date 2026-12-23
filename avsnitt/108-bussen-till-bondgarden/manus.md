@@ -109,7 +109,7 @@ En höstack glider förbi före stoppet utan att Malin säger vad det är.
 |---|---|---|
 | bussen stannar, nallen vänder sig mot oss | 17 *Nu tar bussen en paus.* | bussen tystnar |
 | | 18 *Vill du fika och lära dig mer om bondgården, nallen?* | |
-| nallen blir glad och svarar | 19 *Ja, vad kul!* | `nalle-ja-1` |
+| nallen blir glad och svarar | 19 *Ja, vad kul!* | `nalle-ja-3` |
 | **blå rullgardin**, kritan ritar höstacken | 20 *Kritan ritar …* | `prassel-tyg`, `krita-ritar` |
 | kritan väntar, gisspaus 3 s | 21 *Hm … vad blir det?* | |
 | höstacken fylls i | 22 *En höstack!* | `pling`, `pop` |

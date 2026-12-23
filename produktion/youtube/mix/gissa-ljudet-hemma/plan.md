@@ -3,7 +3,7 @@
 | Nummer | Filnamn | Sak | Ljud | Siluettens kännetecken | Så lämnar den bilden | Kan förväxlas med |
 |---:|---|---|---|---|---|---|
 | 1 | dorr | Dörr | Tre vänliga knackningar | Dörr på glänt i sin karm, med handtag | Dörren svänger långsamt runt gångjärnet och ut ur bild. | Skåp eller fönster |
-| 2 | telefon | Telefon | Mjuk, gammaldags ringning | Stor lur på ett tydligt telefonstativ | Telefonen glider långsamt ut åt höger. | Cykelringklocka eller dörrklocka |
+| 2 | telefon | Telefon | Mjuk mobilsignal, två gånger | Mobiltelefon på lut med ringstreck på båda sidor (var en gammal telefon med lur, ändrad 2026-12-23) | Telefonen glider långsamt ut åt höger. | Cykelringklocka eller dörrklocka |
 | 3 | nycklar | Nycklar | Två små skrammelstötar | Ring med två nycklar med tydliga tänder | Nycklarna faller rakt ner ur bild, samlade i sin ring. | Liten bjällra |
 | 4 | klocka | Väckarklocka | Långsamt tickande, aldrig ringning | Rund klocka med två klockor och två ben | Klockan går ut åt vänster på sina två ben. | Metronom eller droppande vatten |
 | 5 | dammsugare | Dammsugare | Mjuk motor som startar | Lång slang och två tydliga hjul | Dammsugaren rullar långsamt bakåt ur bild. | Hårtork |

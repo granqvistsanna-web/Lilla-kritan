@@ -10,7 +10,7 @@ Det fasta (planeten, bussen, fönstret, kritan, rullgardinen, muggen, nallen, pr
 | 4 | Fikapausen | höstacken, ladan (stora bilder), moroten (fanns) | `hostack-stor.png`, `lada-stor.png` | gjord |
 | 5 | Djur | kon, grisen, hönan, lammet, kycklingen | `ko-fyra`, `gris-fyra`, `hona-fyra`, `lamm-fyra`, `kyckling-tre` | fanns |
 | 6 | Intro | ladan på planeten, Nordamerika | `PLATS=bondgarden` i `produktion/kritans-resa/nalle-flow/intro/` | gjord |
-| 7 | Bakgrund | röd traktor långt bort på fältet, mellan grisen och hönan (Sanna 2026-12-23: *"maybe a tractor driving in bg of a farm scene"*). Möter bussen, borta innan Malin frågar. Ljud: `tuff-tuff-3` lågt | [`lager/traktor.py`](lager/traktor.py) ur Gissa siluettens traktor, `traktorn` i `gard/src/fonster.rs` | ✅ godkänd av Sanna 2026-12-23 (*"Approve tractor and hay"*), även höstacken som flyttades fri från staketet |
+| 7 | Bakgrund | röd traktor långt bort på fältet, mellan grisen och hönan (Sanna 2026-12-23: *"maybe a tractor driving in bg of a farm scene"*). Möter bussen, borta innan Malin frågar. Ljud: `tuff-tuff-3` lågt | [`lager/traktor.py`](lager/traktor.py) ur Gissa siluettens traktor, `traktorn` i `gard/src/fonster.rs` | ✅ godkänd av Sanna 2026-12-23 (*"Approve tractor and hay"*), ljudet också (*"Approve tractor sound"*), även höstacken som flyttades fri från staketet |
 
 Koden: `produktion/kritans-resa/nalle-flow/gard/` (fönstret, fikapausen, utsidan, slutet), `lagg-pa-gard.py` (nallens spel), `ljud/bygg-gard.py`, `satt-ihop-gard.sh`.
 

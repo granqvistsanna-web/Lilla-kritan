@@ -8,10 +8,10 @@ Idé: Sanna 2026-12-23 (*"simpler approach"*, *"clean off white paper bg"*, *"ki
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | utkast 2026-12-23, väntar på Sanna | den här filen, [`rost.txt`](rost.txt) |
+| 1 · Manus | ✅ godkänt av Sanna 2026-12-23 (*"Approve, record"*). Förslagen under *Öppet* gäller tills Sanna säger annat | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | ingen ny sak | *Saker på papperet* nedan |
-| 3 · Röst | – | – |
-| 4 · Ljud | förslag i kolumnen *Ljud*, allt ur ljudbanken | – |
+| 3 · Röst | inspelad 2026-12-23 (Eleven v4, Malin, hela manuset i en tagning, 84,4 s), delad i 59 filer i `assets/ljud/roster/vad-gor-algen/`, 80,2 s tal. Whisper och en fonemmodell: rätt ord i alla, ä-orden uttalas rätt (whisper skriver *Jesper* för *gäspar*, ljuden är rätt: *jespar*). Ingen fil börjar eller slutar mitt i ett ord. **Omgjorda med grannraderna:** 21 och 31 (otydliga i tagningen), 42 och 58 (nästan viskade). Tretton svaga rader är höjda 0,4–6 dB. Ingen har lyssnat: 57 *Gäspar.* är fortfarande luftig. **Väntar på Sanna** | `produktion/ljud-original/roster/vad-gor-algen/` (`tagning-1.mp3`, `omtagningar/`, `ersatta/`), [`ljud/provlyssna-109-rost.m4a`](ljud/provlyssna-109-rost.m4a) (2:19) |
+| 4 · Ljud | genomgången 2026-12-23: **allt finns i ljudbanken, inga nya ljud**. Bytt ur första förslaget: `brum` (är bussens motor) → `brum-gullig-4b`, `gaspning-1` (tyst fil) → `gaspning-2`, `brum-glad-1`, `-3`, `-5` och `-6` (säger *hello* och *hej*) → bara `-2` och `-4`, `kanin-gullig` → bara `-2` och `-3b` (aldrig `kanin-hej`, `kanin-hejda`), `steg` på stegen → `tra-knarr`. **Musik (förslag):** `gissa-ljudet/glad/gissa-glad-plockig.m4a` lågt under hela filmen (4:13, 76 BPM, räcker utan skarv), halverad när älgen sover. **Väntar på Sanna** | kolumnen *Ljud* under Rader |
 | 5 · Animatik | – | – |
 | 6 · Scenen | – | – |
 
@@ -27,8 +27,8 @@ Idé: Sanna 2026-12-23 (*"simpler approach"*, *"clean off white paper bg"*, *"ki
 | **Utbyggnaderna** | långsamt, ett äpple, upp, rutschkana, högt, i sanden, tillsammans, trött |
 | **Felgissningar (3)** | *Äter älgen?* (klättrar), *Gungar kaninen?* (gräver), *Hoppar älgen?* (sover). Varje felord har filmen redan lärt ut |
 | **Klistermärken (9)** | djuret i handlingen, en stillbild ur riggen per ord |
-| **Musik** | ingen ny. Ett befintligt lugnt spår lågt under, väljs vid grind 4 |
-| **Längd** | ca 3:40 (se *Längden*) |
+| **Musik** | ingen ny. Förslag: `gissa-glad-plockig` lågt under (grind 4) |
+| **Längd** | 3:41 före prenumerera-kortet och outrot, räknat ur röstfilerna (se *Längden*) |
 
 ## Saker på papperet
 
@@ -48,76 +48,76 @@ Ny rörelse: **gäspar** (munnen öppen, handen mot mulen, ögonen kniper). Allt
 
 Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → Malins gissning → ordet (klistermärket slås upp) → meningen → utbyggnaden → älgens svar → älgen ser nästa sak och går dit.
 
-| # | Bild | Malin säger | Ljud (förslag) |
+| # | Bild | Malin säger | Ljud |
 |---|---|---|---|
 | – | Tomt papper. Titeln *Vad gör älgen?* står på papperet i 3 s och tonas bort | – | `glimt` |
-| 01 | Älgen går in från vänster, stannar, vinkar (armen bakom kroppen) | Titta! En älg. Hej, älgen! | `steg`, `brum-glad` |
+| 01 | Älgen går in från vänster, stannar, vinkar (armen bakom kroppen) | Titta! En älg. Hej, älgen! | `steg`, `brum-glad-2` |
 | 02 | Halvnära, älgen ser klurig ut | Vad gör älgen i dag? | – |
 | **1 · går** | | | |
 | 03 | Älgen går åt höger, kameran följer, grästuvorna glider förbi. Gisspaus | Vad gör älgen? | `steg` |
-| 04 | Helbild. Märket *går* | Jag vet! Går! | `steg`, `pop` |
+| 04 | Helbild. Märket *går* | Jag vet! Går! | `pop`, `steg` |
 | 05 | Närbild klövarna | Älgen går. | `steg` |
-| 06 | Långsamma, höga steg | Älgen går långsamt. | `steg` glest |
-| | Svar: älgen nickar mallig. Den ser äpplet längre fram | | `brum-glad` |
+| 06 | Långsamma, höga steg | Älgen går långsamt. | `steg` |
+| | Svar: älgen nickar mallig. Den ser äpplet längre fram | | `brum-glad-4`, `steg` |
 | **2 · äter** | | | |
-| 07 | Älgen plockar upp äpplet och tar en tugga. Gisspaus | Vad gör älgen? | `mums` |
+| 07 | Älgen plockar upp äpplet och tar en tugga. Gisspaus | Vad gör älgen? | `bett-saftigt`, `mums-6` |
 | 08 | Halvnära. Märket *äter* | Jag vet! Äter! | `pop` |
-| 09 | Närbild mulen, en tugga till | Älgen äter. | `mums` |
-| 10 | Älgen håller upp äpplet, sista tuggan | Älgen äter ett äpple! | `mums` |
-| | Svar: älgen klappar sig på magen. Den ser rutschkanan | | `brum-gullig` |
+| 09 | Närbild mulen, en tugga till | Älgen äter. | `bett-saftigt`, `mums-5` |
+| 10 | Älgen håller upp äpplet, sista tuggan | Älgen äter ett äpple! | `mums-7` |
+| | Svar: älgen klappar sig på magen. Den ser rutschkanan | | `brum-gullig-4`, `steg` |
 | **3 · klättrar** | | | |
-| 11 | Helbild. Älgen klättrar på stegen, pinne för pinne. Gisspaus | Vad gör älgen? | `steg` på trä |
+| 11 | Helbild. Älgen klättrar på stegen, pinne för pinne. Gisspaus | Vad gör älgen? | `tra-knarr` |
 | 12 | Älgen stannar på stegen och tittar på tittaren | Äter älgen? | – |
-| 13 | Älgen ser skeptisk ut, vaggar nej, fnissar | Nej! | `brum-fniss` |
-| 14 | Den klättrar vidare. Märket *klättrar* | Klättrar! | `steg`, `pop` |
-| 15 | Närbild klövarna på pinnarna | Älgen klättrar. | `steg` |
-| 16 | Kameran följer älgen upp till toppen | Älgen klättrar upp! | `brum-glad` |
+| 13 | Älgen ser skeptisk ut, vaggar nej, fnissar | Nej! | `brum-fniss-1` |
+| 14 | Den klättrar vidare. Märket *klättrar* | Klättrar! | `pop`, `tra-knarr` |
+| 15 | Närbild klövarna på pinnarna | Älgen klättrar. | `tra-knarr` |
+| 16 | Kameran följer älgen upp till toppen | Älgen klättrar upp! | `tra-knarr`, `brum-gullig-2b` |
 | **4 · åker** | | | |
-| 17 | Älgen sätter sig och åker ner, klövarna först. Gisspaus medan den sitter nere och ler | Vad gör älgen? | `wiii` |
+| 17 | Älgen sätter sig och åker ner, klövarna först. Gisspaus medan den sitter nere och ler | Vad gör älgen? | `wiii`, `landa-mjuk` |
 | 18 | Helbild. Märket *åker* | Jag vet! Åker! | `pop` |
 | 19 | Halvnära, älgen sitter kvar nere | Älgen åker. | – |
 | 20 | Älgen reser sig, ser tillbaka mot stegen och **går åt vänster** dit | Älgen åker rutschkana! | `steg` |
 | 21 | Klipp: älgen på toppen, åker en gång till | Älgen åker igen! | `wiii`, `landa-mjuk` |
-| | Svar: glada hoppet. Den ser gungan | | `brum-glad` |
+| | Svar: glada hoppet. Den ser gungan | | `hopp-mjuk`, `brum-glad-2`, `landa-mjuk`, `steg` |
 | **5 · gungar** | | | |
 | 22 | Helbild. Älgen sitter på gungan och gungar, klövarna sticker ut. Gisspaus | Vad gör älgen? | `gung-knarr` |
-| 23 | Märket *gungar* | Jag vet! Gungar! | `pop` |
+| 23 | Märket *gungar* | Jag vet! Gungar! | `pop`, `gung-knarr` |
 | 24 | Halvnära | Älgen gungar. | `gung-knarr` |
-| 25 | Gungan går högre, öronen släpar efter | Älgen gungar högt! | `gung-knarr`, `brum-fniss` |
-| | Svar: älgen fnissar. Den hör något till höger och blir överraskad | | `sand` |
+| 25 | Gungan går högre, öronen släpar efter | Älgen gungar högt! | `gung-knarr`, `brum-fniss-2` |
+| | Svar: älgen fnissar. Den hör något till höger och blir överraskad | | `brum-fniss-1`, `sand`, `steg` |
 | **6 · gräver** | | | |
-| 26 | Sandlådan glider in. Kaninen sitter i sanden och gräver. Älgen stannar i kanten | Titta, kaninen! Hej, kaninen! | `kanin-gullig` |
+| 26 | Sandlådan glider in. Kaninen sitter i sanden och gräver. Älgen stannar i kanten | Titta, kaninen! Hej, kaninen! | `kanin-gullig-2` |
 | 27 | Halvnära kaninen, den gräver. Gisspaus | Vad gör kaninen? | `grav`, `sand` |
 | 28 | Kaninen stannar med spaden i luften | Gungar kaninen? | – |
-| 29 | Kaninen ruskar på öronen, älgen fnissar | Nej! | `kanin-gullig`, `brum-fniss` |
-| 30 | Kaninen gräver vidare. Märket *gräver* | Gräver! | `grav`, `pop` |
+| 29 | Kaninen ruskar på öronen, älgen fnissar | Nej! | `kanin-gullig-3b`, `brum-fniss-1` |
+| 30 | Kaninen gräver vidare. Märket *gräver* | Gräver! | `pop`, `grav` |
 | 31 | Närbild spaden och sanden | Kaninen gräver. | `sand` |
 | 32 | Älgen tar en spade och gräver bredvid, bakom sandlådans kant | Älgen gräver också! | `grav` |
 | 33 | Helbild, båda gräver i takt | De gräver i sanden. | `grav`, `sand` |
-| | Svar: de tittar på varandra och ler | | `brum-glad`, `kanin-gullig` |
+| | Svar: de tittar på varandra och ler | | `brum-gullig-2b`, `kanin-gullig-3b` |
 | **7 · hoppar** | | | |
 | 34 | Båda står framför sandlådan. Älgen hoppar. Gisspaus | Och nu? Vad gör älgen? | `hopp-mjuk`, `landa-mjuk` |
-| 35 | Helbild. Märket *hoppar* | Jag vet! Hoppar! | `pop` |
-| 36 | Närbild klövarna som lämnar marken | Älgen hoppar. | `hopp-mjuk` |
-| 37 | Båda hoppar, lugnt och i takt | Älgen och kaninen hoppar tillsammans! | `hopp-mjuk` × 2 |
-| 38 | Kaninen vinkar och stannar kvar, älgen vinkar och går vidare åt höger | Hej då, kaninen! | `kanin-gullig` |
+| 35 | Helbild. Märket *hoppar* | Jag vet! Hoppar! | `pop`, `landa-mjuk` |
+| 36 | Närbild klövarna som lämnar marken | Älgen hoppar. | `hopp-mjuk`, `landa-mjuk` |
+| 37 | Båda hoppar, lugnt och i takt | Älgen och kaninen hoppar tillsammans! | `hopp-mjuk`, `landa-mjuk` |
+| 38 | Kaninen vinkar och stannar kvar, älgen vinkar och går vidare åt höger | Hej då, kaninen! | `kanin-gullig-2`, `steg` |
 | **8 · gäspar** | | | |
-| 39 | Älgen går långsammare, stannar och gäspar stort. Gisspaus, en gäspning till | Vad gör älgen? | `gaspning` |
-| 40 | Halvnära. Märket *gäspar* | Jag vet! Gäspar! | `pop` lågt |
-| 41 | Närbild mulen, handen framför | Älgen gäspar. | `gaspning` |
-| 42 | Tunga ögonlock, älgen sjunker ihop lite | Älgen är trött. | `brum` lågt |
+| 39 | Älgen går långsammare, stannar och gäspar stort. Gisspaus, en gäspning till | Vad gör älgen? | `steg`, `gaspning-2` |
+| 40 | Halvnära. Märket *gäspar* | Jag vet! Gäspar! | `pop` |
+| 41 | Närbild mulen, handen framför | Älgen gäspar. | `gaspning-2` |
+| 42 | Tunga ögonlock, älgen sjunker ihop lite | Älgen är trött. | `brum-gullig-4b` |
 | **9 · sover** | | | |
-| 43 | Älgen lägger sig på sidan med huvudet på armen och blundar. Gisspaus | Vad gör älgen? | `landa-mjuk` |
+| 43 | Älgen lägger sig på sidan med huvudet på armen och blundar. Gisspaus | Vad gör älgen? | `lagga-sig` |
 | 44 | Halvnära, älgen ligger stilla | Hoppar älgen? | – |
-| 45 | Älgen svarar med en snarkning, ett öra rycker | Nej! | `snark-katt` lågt |
-| 46 | Märket *sover* faller in mjukt | Sover. | `pop` lågt |
-| 47 | Närbild ansiktet, lugna andetag | Älgen sover. | snarkning |
+| 45 | Älgen svarar med en snarkning, ett öra rycker | Nej! | `snark-katt` |
+| 46 | Märket *sover* faller in mjukt | Sover. | `pop` |
+| 47 | Närbild ansiktet, lugna andetag | Älgen sover. | `snark-katt` |
 | 48 | Helbild | Sov gott, älgen. | – |
 | **Klistermärkesarket** | | | |
-| 49 | Kameran glider upp till tomt papper. Nio märken faller in i två rader | En gång till! | `glimt`, `pop` × 9 |
+| 49 | Kameran glider upp till tomt papper. Nio märken faller in i två rader | En gång till! | `glimt`, `pop` |
 | 50–58 | Ett märke i taget studsar till på sitt ord, ca 2,5 s var. De två sista lugnt | Går! Äter! Klättrar! Åker! Gungar! Gräver! Hoppar! Gäspar. Sover. | handlingens ljud lågt |
 | **Hej då** | | | |
-| 59 | Kameran glider ner till älgen som sover | Hej då, älgen. Vi ses! | snarkning lågt |
+| 59 | Kameran glider ner till älgen som sover | Hej då, älgen. Vi ses! | `snark-katt` |
 | – | Prenumerera-kortet, outrot | – | – |
 
 ## Avvikelser från receptet
@@ -127,7 +127,7 @@ Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → 
 
 ## Längden
 
-Nio slingor à ca 15 s (135 s), tre felgissningar à ca 3 s (9 s), åtta vandringar à ca 3 s (24 s), åket en gång till (8 s), mötet med kaninen och hej då till den (8 s), början (10 s), arket (25 s), hej då (5 s): **ca 3:40** före prenumerera-kortet och outrot. Räknas om ur röstfilerna vid grind 3.
+**3:41** (220,9 s) före prenumerera-kortet och outrot, räknat ur de 59 röstfilerna (80,2 s tal) och pauserna i animatiken: början 12,2 s, går 16,7 s, äter 17,4 s, klättrar 18,4 s, åker 23,5 s, gungar 18,4 s, gräver 28,7 s, hoppar 19,4 s, gäspar 14,0 s, sover 20,4 s, arket 26,3 s, hej då 5,4 s. Uppskattningen före inspelningen var ca 3:40.
 
 ## Gissa, lära, lugnt
 
@@ -142,4 +142,4 @@ Nio slingor à ca 15 s (135 s), tre felgissningar à ca 3 s (9 s), åtta vandrin
 2. ***"Jag vet!"*** före varje rätt gissning (sex gånger): behåll, eller bara ordet?
 3. **Åket en gång till** (rad 20–21) är filmens enda vandring åt vänster. Behåll eller stryk (−8 s)?
 4. **Slutet:** älgen sover kvar (förslaget), eller vaknar och vinkar?
-5. **Musik:** vilket befintligt lugnt spår.
+5. **Musik:** förslaget är `gissa-glad-plockig` lågt under, som i animatiken. Godkänn eller välj ett annat befintligt spår.

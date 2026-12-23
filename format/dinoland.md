@@ -57,7 +57,7 @@ Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. 
 - **Titeln och kameran börjar med musiken.** Första bokstaven är på väg i bild 1 och kameran rör sig neråt från första tonen, utan stopp in i den stora rörelsen (*"looks odd when music start and there is no motion"*).
 - Titeln försvinner uppåt när kameran når marken. Dinon springer redan när hon syns.
 - **Slutet:** vink, kritringen, ca 0,6 s svart, prenumerera-kortet. Kortets ljud är mycket tystare än filmen: höj det 10 dB.
-- Öppen fråga: kritringen sluts runt rosa dinon, så lilla dinon försvinner först. Sikta mellan dem om båda är huvudpersoner.
+- **Kritringen siktar mitt emellan huvudenas ytterkanter**, mätt i bild, så att båda dinorna skärs samtidigt och syns så länge som möjligt (2026-12-23). Mitt emellan ögonen räcker inte: då försvann rosa dinon först.
 
 ## Kameran
 
@@ -70,6 +70,11 @@ Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. 
 
 ## Rörelsen
 
+- **Ingen snurrar på stället och inga fötter glider** (Sanna 2026-12-23: *"looks very bad when character just spin on place. looks like a computer game and i want to avoid that kind of motion"*, *"yellow dino dont glide o turn jump or walk"*). Små trippsteg medan kroppen vrids räcker inte. En figur som ska stå åt ett annat håll gör ett av två:
+  1. **Rakt klipp:** hon står redan vänd när nästa bild börjar. Förstahandsvalet.
+  2. **Ett litet hopp runt:** sats, alla fötter i luften medan kroppen vrids, landning (`flerHopp`, `hoppa` med vridning). När vändningen måste synas.
+  Det gäller också små vridningar på 15–35° mot kameran.
+- **Inga scener där figurerna bara flyttar sig till sina platser** (Sanna 2026-12-23: *"charcters just moving around getting in to position is not great storytelling and lets avoid such scenes"*). Klipp till när de står där. En förflyttning får synas om den själv är berättelsen: hoppen på stenarna, någon som kommer in och ser något nytt.
 - **Sats före varje hopp:** ner i huk, vicka till, skjuta ifrån, ca 0,7 s.
 - **Kroppen är aldrig stel i hoppet** (*"polish jump animation"*, `flerHopp`): jämn fart i luften, nosen upp i avstampet och ner mot landningen, benen släpar och sträcks fram, landningen fjädrar in i nästa sats, huvud och svans följer efter.
 - **Fall:** baklänges, landa på rumpan, damm och några grässtrån. Först häpen, sedan paus, sedan ledsen.
@@ -154,11 +159,13 @@ Checklista:
 - [ ] Inga repliker i varandra
 - [ ] Rörelse i första bilden, ingen står still över 3 s
 - [ ] Sats före hopp, fast takt, inga ryck i skarvarna
+- [ ] Ingen snurrar på stället, inga glidande fötter, inga scener där de bara går till sina platser
 - [ ] Båda ögonen i närbilder rakt framifrån
 - [ ] Det som räknas lyser på ordet
 - [ ] Prenumerera-kortet, namnet, miniatyren, ljudkrediterna
 
 ## Bildfel att mäta efter (Dinoland 1, 2026-12-22)
+- **Snurr och glid:** kör `glidkoll.mjs` och `glidkoll.py` (i Dinoland 1:s mapp). De listar tider där alla fötter som står på ytan flyttas i sidled eller kroppen vrids på marken. Spring och landningar kan flaggas fel, titta på dem (2026-12-23).
 - **Huvudet mellan två poser:** kör `huvudkoll.mjs` (i Dinoland 1:s mapp). Mer än ca 10° på en bildruta utanför ett klipp syns som ett ryck. Tona bort skillnaden med `mjukaByten()`.
 - **Skuggan** under ett kort ligger vid kortets nederkant, inte vid sakens mitt i golvplanet.
 - **Det kritan ritar** får inte ligga över frukten eller en figur. **Kritringen** i slutet sluts runt alla som är med.

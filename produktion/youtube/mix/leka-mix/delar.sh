@@ -1,34 +1,35 @@
-# Leka-mixen, "Leka med djuren" (2026-12-18, UTKAST 2: Sanna "Klipp bort de 10 stilla sekunderna i slutet av Hunden leker och byt Gissa cykeln mot en annan Gissa"): ordningen i ../lara-och-leka-plan.md, plus lekssånger (Sanna 18/12: "also some play songs?",
-# "former och fordon är väl också lite leka?"): Lila sången (008), Frukten dansar (094), Fyrkant, trekant, cirkel (085) och Båten guppar (089).
+# Leka-mixen, "Leka med djuren" (2026-12-23, UTKAST 3: Sanna "place the newer videos first and old last. remove hunden leker. panda playing last."). Utkast 1 och 2 (18/12): se git och ../lara-och-leka-plan.md.
 # typ | scen (utan .mp4) eller film | övergång in i delen | bilden slutar (s) | ljudet slutar (s) | uttoning (s) | kapitel | delens början i filmen (s)
-# Varje Gissa ligger före den första video där saken syns. Sluttiderna (18/12): verktyg/iris-start.py och bilder var 0,2 s.
-#  - 021, 028: gamla bilderböcker, hela filmen efter kortet (3,3 s) till irisen (212,33 / 236,23). Deras hej då är kvar.
-#  - 058: slutar efter "Hej då, gunganden!", före "Hej då! Vi ses snart!" (rad 29). 067: före stängningen (som Mix 9). 061: som Mix 7.
-#  - 100: bara förhandsvisningen (960×540, --snabb 17/12), till irisen 110,87. 062 sist, hel med hej då och bokens slutmusik.
-#  - 091: fframes v4 (18/12 20:53, granska) till irisen 258,0. Tittut med fordonen (granska) till kritringen 143,17. 094 (granska) till 173,8.
-#  - 085, 089: kallor/*-fryst.mp4 (frys.sh), sången spelar klart på fryst bild, slutar före prenumerera-kortet i filmen.
+# Nyast först: tittut med fordonen, 100, 094, 091, 089, 085, 067, 062, 061, 028, 008 och sist 058. 021 Hunden leker är borttagen.
+# Varje Gissa ligger före den första video där saken syns, och aldrig två i rad (kollat i bilder var 9 s, 23/12):
+#  - Sandlådan och hinken syns båda redan i tittut med fordonen, bollen och gungbrädan båda i 100. Bara två av dem får plats, så Gissa hinken och Gissa gungbrädan är borttagna.
+#  - Båten före 089. Tåget syns ingen annanstans. Gungan (ingen gunga syns i de andra) före 058.
+# Intro: sångintro v2 (sang-intro-v2/fframes/render.sh gul "Leka med djuren", 8,7 s), typ kort = filens eget ljud, orört. Det slutar i sitt eget gula kritsvep,
+#   så första Gissa har ingen övergång här: kallor/sandlada-oppnad.mp4 (oppna.sh) börjar helt gul och öppnas.
+# Slut (23/12, verktyg/iris-start.py, whisper och bilder):
+#  - 091 v6 (19/12) irisen 258,0. 100 (slutrendering 21/12) irisen 110,83. 094 irisen 173,8. Tittut med fordonen (23/12, långsammare musik): kritringen 152,6.
+#  - "Hej då! Vi ses snart!" klipps mitt i mixen: 061 slutar 206,5, 028 slutar 228,4 i filmen (repliken börjar 230,05). 062 slutar före stängningen, 259,1 (som Mix 7). 067: 258,5 (som Mix 9).
+#  - 058 ligger sist och spelas till sitt eget "Hej då! Vi ses snart!" och sin kritiris; prenumerera-kortet öppnas ur svart.
+#  - 085, 089: kallor/*-fryst.mp4 (frys.sh), sången spelar klart på fryst bild. Sångerna är hela.
 KA=kallor; TT=$R/produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4
 DELAR=(
-  "intro|$INTROMAPP/intro.mp4|||||Intro"
+  "kort|intro/intro-v2.mp4|||||Intro"
+  "gissa|$KA/sandlada-oppnad.mp4|||||Gissa teckningen: sandlådan"
+  "sang|$TT|a-4fae4a|152.6|152.6|0.5|Tittut med fordonen i sandlådan"
   "gissa|$G/lekplatsen/boll/boll-liggande-mix.mp4|a-de4b2b||||Gissa teckningen: bollen"
-  "sang|$A/021-hunden-leker/film/avsnitt-021.mp4|a-8e44c9|197.0|197.0|0.5|Hunden leker|3.3"   # utkast 2: slutar 200,3 i filmen, före närbilden där hunden står still i 10 s
-  "gissa|$G/lekplatsen/hink/hink-liggande-mix.mp4|a-3b8fe0||||Gissa teckningen: hinken"
-  "sang|$A/028-leoparden-bygger-i-sanden/film/avsnitt-028.mp4|a-f2c230-h|232.93|232.93|0.5|Leoparden bygger i sanden|3.3"
-  "gissa|$G/fordon/tag/tag-liggande-mix.mp4|a-2fb5a8||||Gissa teckningen: tåget"   # utkast 2: i stället för cykeln (008 ritar själv en cykel direkt efter); tåget syns ingen annanstans i mixen
+  "bok|$A/100-kulan-rullar-i-boken/scener/boken/boken|b-3b8fe0|110.8|110.8|0.5|Kulan rullar"
+  "sang|$A/094-frukten-dansar/scener/frukten/frukten.mp4|a-de4b2b-h|173.8|173.8|0.5|Frukten dansar"
+  "sang|$A/091-leoparden-bygger-en-lekplats-i-boken/fframes/film/091-1219-v6.mp4|b-f28d3c|258.0|258.0|0.5|Hunden bygger en lekplats"
+  "gissa|$G/fordon/bat/bat-liggande-mix.mp4|a-3b8fe0-h||||Gissa teckningen: båten"
+  "sang|$KA/089-fryst.mp4|a-f7c225-h|118.3|118.3|0.5|Båten guppar"
+  "sang|$KA/085-fryst.mp4|a-f3a1bb-h|153.0|153.0|0.5|Fyrkant, trekant, cirkel"
+  "bok|$A/067-grodan-och-badbollen-i-boken/scener/boken/boken|b-4fae4a|258.50|258.50|0.4|Grodan och badbollen i boken"
+  "gissa|$G/fordon/tag/tag-liggande-mix.mp4|a-2fb5a8||||Gissa teckningen: tåget"
+  "bok|$A/062-sommaren-i-boken/scener/boken/boken|b-f28d3c|259.1|259.1|0.5|Sommaren i boken"
+  "djur|$A/061-tvattbjornen-bygger-i-sanden/scener/stranden/stranden|a-2fb5a8-h|206.5|206.5|0.5|Tvättbjörnen bygger i sanden"
+  "sang|$A/028-leoparden-bygger-i-sanden/film/avsnitt-028.mp4|a-f2c230-h|225.1|225.1|0.5|Leoparden bygger i sanden|3.3"
   "sang|$A/008-lila-cykeln/film/avsnitt-008-final.mp4|a-8e44c9-h|225.0|225.0|0.3|Lila sången|9.0"
   "gissa|$G/lekplatsen/gunga/gunga-liggande-mix.mp4|a-f28d3c||||Gissa teckningen: gungan"
-  "bok|$A/067-grodan-och-badbollen-i-boken/scener/boken/boken|b-4fae4a|258.50|258.50|0.4|Grodan och badbollen i boken"
-  "sang|$KA/085-fryst.mp4|a-f3a1bb-h|153.0|153.0|0.5|Fyrkant, trekant, cirkel"
-  "gissa|$G/lekplatsen/gungbrada/gungbrada-liggande-mix.mp4|a-2fb5a8||||Gissa teckningen: gungbrädan"
-  "bok|$A/100-kulan-rullar-i-boken/scener/boken/boken|b-3b8fe0|110.8|110.8|0.5|Kulan rullar i boken"
-  "gissa|$G/lekplatsen/sandlada/sandlada-liggande-mix.mp4|a-f7c225||||Gissa teckningen: sandlådan"
-  "sang|$TT|a-e5302a|143.1|143.1|0.5|Tittut med fordonen i sandlådan"
-  "djur|$A/058-pandan-leker-ute/scener/lekplatsen/lekplatsen|a-f7c225-h|340.6|340.6|0.5|Pandan leker ute"
-  "sang|$A/094-frukten-dansar/scener/frukten/frukten.mp4|a-de4b2b-h|173.8|173.8|0.5|Frukten dansar"
-  "sang|$A/091-leoparden-bygger-en-lekplats-i-boken/fframes/film/091-1218-v4.mp4|b-f28d3c|258.0|258.0|0.5|Hunden bygger en lekplats"
-  "gissa|$G/fordon/bat/bat-liggande-mix.mp4|a-3b8fe0-h||||Gissa teckningen: båten"
-  "djur|$A/061-tvattbjornen-bygger-i-sanden/scener/stranden/stranden|a-2fb5a8-h|206.5|206.5|0.5|Tvättbjörnen bygger i sanden"
-  "sang|$KA/089-fryst.mp4|a-43aad5-h|118.3|118.3|0.5|Båten guppar"
-  "bok|$A/062-sommaren-i-boken/scener/boken/boken|b-4fae4a||||Sommaren i boken"
+  "djur|$A/058-pandan-leker-ute/scener/lekplatsen/lekplatsen|a-f7c225-h|348.6|348.6|0.3|Pandan leker ute"
   "kort|$R/produktion/youtube/prenumerera/prenumerera.mp4|||||Prenumerera"
 )

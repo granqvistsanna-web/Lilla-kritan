@@ -497,7 +497,7 @@ impl Tittut {
         let iris = sist + 0.4;
         let duration = iris + 3.35;
         b.ljud.insert(0, json!({ "t": 0, "fil": "assets/ljud/effekter/fagelkvitter/fagelkvitter-1-stark.m4a", "vol": 0.05, "loop": true, "langd": duration, "fade": 1.5 }));
-        b.ljud.insert(0, json!({ "t": 0, "fil": "assets/ljud/musik/abc-bad-lang.m4a", "vol": 0.18, "loop": true, "langd": duration, "fade": 2.5, "fadeIn": 1.2 }));   // introt är aldrig tyst
+        b.ljud.insert(0, json!({ "t": 0, "fil": "assets/ljud/musik/abc-bad-lang-langsam.m4a", "vol": 0.18, "loop": true, "langd": duration, "fade": 2.5, "fadeIn": 1.2 }));   // introt är aldrig tyst
 
         k.plan(duration);
         let n = (duration * FPS as f64) as usize;

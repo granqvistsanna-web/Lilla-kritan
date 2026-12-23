@@ -12,7 +12,7 @@ STOPP=dict(salen=dict(slut=29.58,broms=(3,5),tut=23.10,
 STOPP['raven']=dict(slut=29.94,broms=(3,5),tut=23.45,
   malin=[(5.35,'11-vem-ar-det-2'),(11.09,'12-en-vit-rav'),(13.43,'13-raven-dyker'),(18.58,'14-nallen-hoppar'),(21.94,'15-hej-da-raven'),(24.15,'16-nu-aker-vi-3')],
   eff=[(7.72,'sno-duns/sno-duns-1',-14),(8.55,'knarr-sno/knarr-sno-3',-9),(10.39,'pop/pop-2',-3.1),(10.44,'glimt/glimt-1',-7),(10.42,'rav-gullig/rav-gullig-1',-7),(14.12,'sno-dyk/sno-dyk-1',-7),(15.42,'sno-duns/sno-duns-2',-11),(15.98,'rav-gullig/rav-gullig-2',-7),
-       (17.28,'nalle-oj/nalle-oj-4',-11),(20.3,'nalle-fniss/nalle-fniss-4',-14),(23.0,'rav-gullig/rav-gullig-3',-9),(23.45,'leksakstut/leksakstut-2',-6)])
+       (17.28,'nalle-oj/nalle-oj-5',-11),(20.3,'nalle-fniss/nalle-fniss-4',-14),(23.0,'rav-gullig/rav-gullig-3',-9),(23.45,'leksakstut/leksakstut-2',-6)])
 STOPP['valen']=dict(slut=30.56,broms=(3,5),tut=23.99,
   malin=[(1.9,'28-dar-ar-havet'),(5.35,'29-vatten-vem-ar-det'),(11.63,'30-en-val'),(13.80,'31-valen-blaser'),(18.37,'32-nallen-blaser'),(22.48,'33-hej-da-valen'),(24.69,'34-nu-aker-vi-5')],
   eff=[(0.4,'vagor/vagor-1',4),(3.35,'slang-spruta/slang-spruta-1',-22),(5.72,'slang-spruta/slang-spruta-1',-20),(6.6,'vagor/vagor-3',4),(8.55,'plask-stor/plask-stor-3',-13),(9.2,'nalle-wow/nalle-wow-2',-13),
@@ -30,7 +30,7 @@ STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['t
   malin=[(F['paus'],'17a-bussen-tar-paus'),(F['vill'],'17b-vill-du-fika'),(F['kul'],'17c-ja-vad-kul'),(F['rit0_0']-.1,'17-kritan-ritar'),(F['fraga_0'],'18-vad-blir-det'),(F['namn_0'],'19-en-snoflinga'),(F['fakta_0'],'20-snon-ar-kall'),
          (F['fraga_1'],'21-vad-blir-det-nu'),(F['namn_1'],'22-ett-isberg'),(F['fakta_1'],'23-isberget-ar-stort'),(F['fraga_2'],'24-och-vad-blir-det-nu'),(F['namn_2'],'25-ett-isflak'),(F['fakta_2'],'26-har-vilar-salen'),
          (F['dricker'],'26b-nallen-dricker-varm-mjolk',2),(F['tack'],'27a-tack-kritan'),(F['aker'],'27-nu-aker-vi-4')],
-  eff=[(F['brum'],'nalle-ja/nalle-ja-1',-6.3),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
+  eff=[(F['brum'],'nalle-ja/nalle-ja-3',-6.3),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (F['liv_0']+.15,'huttra/huttra-1',-13),(F['liv_1']+.3,'glimt/glimt-1',-7),(F['pop_2']+.05,'blubb/blubb-1',-2),(F['liv_2']-.05,'plask/plask-1',-14),(F['liv_2']+1.1,'landa-mjuk/landa-mjuk-1',-10),(F['liv_2']+1.2,'blubb/blubb-2',-6),(F['klunk'],'slurp/slurp-5',-14)]
       +[e for i in range(3) for e in ((F[f'rit0_{i}'],f'krita-ritar/krita-ritar-{i+1}',1.6,F[f'rit1_{i}']-F[f'rit0_{i}']),(F[f'fyll_{i}'],'pling/pling-1',-.9),(F[f'pop_{i}'],'pop/pop-2',-3.1))]+[(F['pop_0']+.05,'glimt/glimt-1',-7)])
 # slutet: tiderna ur plattor/slut-is.json (../stopp/src/slut_isen.rs), nivåerna som 108:s slut. Motorn stängs av när bussen är framme (av)

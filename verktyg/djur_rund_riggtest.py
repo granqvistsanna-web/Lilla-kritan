@@ -133,14 +133,15 @@ def ny(d, n, fas):   # fågel på två ben med hals (strutsen 21/12): djur_tva.F
     sys.path.insert(0, str(Path(__file__).parent)); from djur_tva import Fagel; return Fagel(d, n, fas)
 
 
-djur = [ny(sys.argv[1], sys.argv[2], 0)] + ([] if ETT else [ny(sys.argv[3], sys.argv[4], 0.15)])
-W, H = 640 * len(djur), 640
-ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                       '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', str(UT)], stdin=subprocess.PIPE)
-bg = Image.new('RGB', (W, H), (205, 232, 168)); ImageDraw.Draw(bg).rectangle([0, 600, W, H], fill=(186, 214, 150))
-for i in range(int(T * FPS)):
-    t = i / FPS; f = bg.copy()
-    for j, dj in enumerate(djur):
-        im = dj.rita(t).resize((640, 640), Image.LANCZOS); f.paste(im, (j * 640, -10), im)
-    ff.stdin.write(f.tobytes())
-ff.stdin.close(); ff.wait(); print(UT)
+if __name__ == '__main__':
+    djur = [ny(sys.argv[1], sys.argv[2], 0)] + ([] if ETT else [ny(sys.argv[3], sys.argv[4], 0.15)])
+    W, H = 640 * len(djur), 640
+    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                           '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', str(UT)], stdin=subprocess.PIPE)
+    bg = Image.new('RGB', (W, H), (205, 232, 168)); ImageDraw.Draw(bg).rectangle([0, 600, W, H], fill=(186, 214, 150))
+    for i in range(int(T * FPS)):
+        t = i / FPS; f = bg.copy()
+        for j, dj in enumerate(djur):
+            im = dj.rita(t).resize((640, 640), Image.LANCZOS); f.paste(im, (j * 640, -10), im)
+        ff.stdin.write(f.tobytes())
+    ff.stdin.close(); ff.wait(); print(UT)

@@ -12,6 +12,7 @@
 - **Ingen filt (Sanna 2026-12-22, *"remove the blanket"*, *"blueberries"*):** det blå är tre blåbär. *"Tre små bär!"*, *"Vilken färg blir bären?"*, *"Blå! Blåbär!"*; ordet blåbär sägs först med färgen, annars avslöjar det svaret. Sedan flyger ett bär in i kaninens mun: *"Kaninen smakar ett. Mums!"*. Repliker ur `malin-v2-blabar-2.mp3`, bilden delad med `fframes/dela-bar.py`.
 - **Feedback 2026-12-22:** alla teckningar omritade med skuggstreck och detaljer (`fframes/teckningar.py`), moroten äts bett för bett vid munnen, inget sticker ut under korgen, ägget har samma papper och vägg som de andra, musiken 6 dB lägre.
 - **Rösten:** `assets/ljud/roster/kritan-overraskar-med-farger-v2/`, v4-tagning `produktion/ljud-original/roster/092/malin-v2-tagning-1.mp3`, rad 10, 23, 32, 50 och 75 ur `malin-v2-fix-1.mp3` (whisper hörde "äckle", "gyråvuda" i tagning 1). Alla ljud fanns redan (`korg`, `swoosh`, `landa-mjuk`, `prassel-tyg`, `kanin-ny-trumpen/-sniff/-fragande`).
+- **Intro (Sanna 2026-12-23, *"new intro"*):** sångintro v2 (sol, kullar, kritan skriver bokstäverna), titeln på skylten: `intro/intro-v2.mp4` (`produktion/youtube/sang-intro-v2/fframes`, färg turkos), med jingeln och effekterna i samma fil. Nya prenumerera-kortet (22/12) är med. Sätts ihop med `bash verktyg/rendera-plats.sh bash avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh`; scenen är oförändrad. Förhandsvisningen före bytet: `film/aldre/`.
 - **Tider:** `storyboard/rader.mjs` (v2, 80 rader, 6:23 scen). Animatiken i `storyboard/` är v1:s och inte omgjord.
 
 | Grind v2 | Datum | Sanna |
@@ -98,7 +99,7 @@ Saken som kritan fyllt flyttas till golvet eller bordet bredvid kaninen och stå
 
 | Del | Rader | Ca |
 |---|---|---|
-| Intro | sångintrot (8,7 s), titelkort | 0:00–0:12 |
+| Intro | sångintro v2 (8,7 s), titelkort | 0:00–0:12 |
 | Hej | 01–04: kaninen hoppar in till ritytan | 0:12–0:25 |
 | Tio färger … nio saker | 05–59 (röd → vit) | 0:25–6:10 |
 | Minns du? | 60–69: kameran åker längs klistermärkesraden; "Vad var rött?" 3 s, sedan saken i närbild och dess svarsrad igen (09, 16, 22, 28, 36, 42, 47, 52, 58) | 6:10–7:50 |

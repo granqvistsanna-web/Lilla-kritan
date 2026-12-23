@@ -111,7 +111,7 @@ Byggt som klipp 2026-12-23, `produktion/kritans-resa/nalle-flow/film/fika-is.mp4
 |---|---|---|
 | bussen stannar, nallen vänder sig mot oss | 17a *Nu tar bussen en paus.* | bussen tystnar |
 | | 17b *Vill du fika och lära dig mer om Nordpolen, nallen?* | |
-| nallen blir glad och svarar | 17c *Ja, vad kul!* | `nalle-ja-1` (−6,3 dB) |
+| nallen blir glad och svarar | 17c *Ja, vad kul!* | `nalle-ja-3` (−6,3 dB) |
 | **blå rullgardin** rullas ner, kritan ritar snöflingan | 17 *Kritan ritar …* | `prassel-tyg`, `krita-ritar` |
 | kritan väntar, gisspaus 3 s | 18 *Hm … vad blir det?* | |
 | snöflingan fylls i | 19 *En snöflinga!* | `pling`, `pop` |

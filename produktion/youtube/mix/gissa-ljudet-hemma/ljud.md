@@ -6,7 +6,7 @@ Length: 1.8 seconds. Close, dry sound of three slow, friendly knocks on a solid 
 
 ## 2. Telefonen (`telefon`)
 
-Length: 2.4 seconds. Close, dry sound of two gentle rings from an old-fashioned mechanical telephone bell, with a rounded metallic tone, slow regular spacing, a clear start, and a natural ending. One sound source only, friendly and never sharp or frightening, with no background, room noise, or music; absolutely no spoken words in any language
+Ingen prompt: en mobilsignal gjord i kod, `ringsignal.py` (2026-12-23, Sanna: *"very old timey phone, make more modern"*). Sex mjuka marimbatoner två gånger och telefonens vibration, 2,4 s. ElevenLabs sex försök samma dag lät i spektrogrammet som en gammal klocka och användes inte.
 
 ## 3. Nycklarna (`nycklar`)
 

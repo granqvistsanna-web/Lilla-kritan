@@ -9,7 +9,8 @@ Handinställda tal står i figurens "egna" i json-filen. De rörs aldrig här oc
 "skugga", "sitter", "sov", "arm", "uttryck"). Två av dem gäller bilderna, och kräver att skriptet körs om:
   "rot":  {"leg-l": [y0, y1]}            roten byggs om från raden y0 (allt därunder är orört) med kritan i raderna y0–y1
   "rena": {"tail": [x0, y0, x1, y1]}     svarta prickar i rutan byts mot färgen bredvid
-  "tofs": {"tail": [x, y, r]}            rund svans: bara tofsen inom r px blir kvar, och rester av kroppens mörka kant på den blir tofsens färg"""
+  "tofs": {"tail": [x, y, r]}            rund svans: bara tofsen inom r px blir kvar, och rester av kroppens mörka kant på den blir tofsens färg
+  "klapp": 60                            handens kopia (-klapp) tonas ut precis före handen, så många px från axeln, så att armens vita kant inte syns på magen"""
 import json, re, shutil, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -64,6 +65,9 @@ def bygg(m, gammal):
         for s, (y0, y1) in rot.items(): Image.fromarray(forlang(las(bild(f'{ben}-{s}')), y0, y1)).save(Path(tmp) / f'{namn}-{ben}-{s}.png')
         for d, ruta in egna.get('rena', {}).items(): f = Path(tmp) / f'{namn}-{d}.png'; Image.fromarray(rena(las(f), *ruta)).save(f)
         for d, c in egna.get('tofs', {}).items(): f = Path(tmp) / f'{namn}-{d}.png'; Image.fromarray(tofs(las(f), *c)).save(f)
+        for s in 'lr' if 'klapp' in egna else '':
+            f = Path(tmp) / f'{namn}-arm-{s}-klapp.png'; a = las(f).copy(); px, py = pkt(f'arm-{s}'); yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]
+            v = np.radians(t[f'arm-{s}']['v']); d = -(xx - px) * np.sin(v) + (yy - py) * np.cos(v); a[..., 3] = a[..., 3] * np.clip((d - egna['klapp']) / 12 + 1, 0, 1); Image.fromarray(a).save(f)
         skugga(tmp, P / 'cut-krita', namn, egna.get('skugga', t['skugga']))
     return m, t, sorted(rot)
 

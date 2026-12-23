@@ -1,7 +1,7 @@
 //! Fönsterdelarna i 108 Bussen till bondgården: kon, grisen, hönan, fikapausen och lammet bredvid nallen. Allt står i en enda värld (px längs vägen),
 //! så att landskapet går vidare i de raka klippen. Bara plattan: nallen ur Flow läggs på med ../lagg-pa-gard.py och ljudet med ../ljud/bygg-gard.py,
 //! båda ur tiderna som skrivs med TIDER=mapp (gard-<del>.json, kamera-gard-<del>.txt).
-use crate::{docka::{self, Docka, Lage}, l, bump, fonster, mjuk};
+use crate::{docka::{self, Docka, Lage}, farg, l, bump, fonster, mjuk};
 use fframes::{Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::{Land, Prov, Ute};
 use kresa_utsidan::{HEIGHT, WIDTH};
@@ -232,14 +232,20 @@ impl FonsterFilm {
     fn fika_over<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (f, g) = (&self.fika, self.gardin(t)); if g <= 0. { return Svgr::empty(); }
         let i = f.tid.iter().rposition(|d| t >= d.t0).unwrap_or(0); let k = &SAKER[i]; let nere = t >= f.tid[0].t0; let dy = -922. * (1. - g);
+        // mjukt färgbyte mellan sakerna, samma som i 104 och 106 (../../fika/src/farg.rs)
+        let (fran, till, u, kvar) = if i + 1 < f.tid.len() && t > f.tid[i + 1].t0 - farg::FORE { let t0 = f.tid[i + 1].t0; (i, i + 1, farg::byte(t, t0), farg::kvar(t, t0)) }
+            else if i > 0 && t < f.tid[i].t0 + farg::EFTER { (i - 1, i, farg::byte(t, f.tid[i].t0), 1.) } else { (i, i, 0., 1.) };
+        let (a, b) = (&SAKER[fran], &SAKER[till]);
+        let (botten, platta) = (farg::blanda(a.botten, b.botten, u), farg::blanda(a.platta, b.platta, u));
+        let [cx, cy, rx, ry] = [[a.mitt[0], b.mitt[0]], [a.mitt[1], b.mitt[1]], [a.plr[0], b.plr[0]], [a.plr[1], b.plr[1]]].map(|[x, y]| x + (y - x) * u);
         let fonster = self.fonstret(ctx);
         let krita = if nere { fframes::svgr!(<g>{self.kritan.rita(ctx, t)}{kr::glimt(t, f.tid[i].pop, k.mitt, 0.5 * k.s * k.wh[0].max(k.wh[1]), 6, 44.)}</g>) } else { Svgr::empty() };
         fframes::svgr!(<g>
             <clipPath id="gardinen"><rect x="36" y="30" width="1848" height="940" rx="60" /></clipPath>
             <g clip-path="url(#gardinen)"><g transform={format!("translate(0 {dy:.1})")}>
                 <rect x="36" y="966" width="1848" height="12" fill="#5A3A22" opacity="0.16" />
-                <rect x="36" y="-900" width="1848" height="1840" fill={k.botten} /><ellipse cx={k.mitt[0]} cy={k.mitt[1]} rx={k.plr[0]} ry={k.plr[1]} fill={k.platta} />
-                {if nere { self.sak(i, t, ctx) } else { Svgr::empty() }}
+                <rect x="36" y="-900" width="1848" height="1840" fill={botten} /><ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={platta} />
+                <g opacity={kvar}>{if nere { self.sak(i, t, ctx) } else { Svgr::empty() }}</g>
                 <rect x="36" y="936" width="1848" height="30" fill="#E8CFA4" /><rect x="36" y="958" width="1848" height="8" fill="#CFAE7C" />
             </g></g>
             {fonster}{krita}
@@ -262,7 +268,7 @@ impl FonsterFilm {
         match self.del {
             Fika => {
                 m.extend([(f.paus, "17"), (f.vill, "18"), (f.kul, "19"), (f.tid[0].rit[0] + 0.3, "20"), (f.dricker, "30"), (f.tack, "31"), (f.aker, "32")]);
-                e.extend([(f.brum, "nalle-ja/nalle-ja-1", -10.), (f.ner[0], "prassel-tyg/prassel-tyg-1", -10.), (f.upp[0], "prassel-tyg/prassel-tyg-1", -10.), (f.klunk, "slurp/slurp-5", -14.), (f.tack + 1.0, "nalle-nojd/nalle-nojd-2", -14.), (f.tut, "leksakstut/leksakstut-2", -6.)]);
+                e.extend([(f.brum, "nalle-ja/nalle-ja-3", -10.), (f.ner[0], "prassel-tyg/prassel-tyg-1", -10.), (f.upp[0], "prassel-tyg/prassel-tyg-1", -10.), (f.klunk, "slurp/slurp-5", -14.), (f.tack + 1.0, "nalle-nojd/nalle-nojd-2", -14.), (f.tut, "leksakstut/leksakstut-2", -6.)]);
                 for (j, d) in f.tid.iter().enumerate() {
                     m.extend([(d.fraga, SAKER[j].r[0]), (d.namn, SAKER[j].r[1]), (d.fakta, SAKER[j].r[2])]);
                     e.extend([(d.rit[0], ["krita-ritar/krita-ritar-1", "krita-ritar/krita-ritar-2", "krita-ritar/krita-ritar-3"][j], -7.), (d.fyll[0] + 0.2, "pling/pling-1", -12.), (d.pop, "pop/pop-2", -5.)]);
@@ -271,7 +277,7 @@ impl FonsterFilm {
                 e.extend([(f.tid[0].fakta + 0.9, "nalle-nojd/nalle-nojd-1", -13.), (f.tid[1].liv + 1.5, "glimt/glimt-1", -10.), (f.tid[1].liv + 0.6, "prassel-tyg/prassel-tyg-1", -20.), (f.tid[2].liv + 0.4, "pip/pip-1", -14.), (f.tid[2].liv + 1.4, "pip/pip-1", -17.)]);
                 for (a, b) in [("paus", f.paus), ("vill", f.vill), ("brum", f.brum), ("kul", f.kul), ("ner0", f.ner[0]), ("ner1", f.ner[1]), ("klunk", f.klunk), ("dricker", f.dricker), ("tack", f.tack), ("upp0", f.upp[0]), ("upp1", f.upp[1]), ("aker", f.aker), ("tut", f.tut)] { tid.push((a.into(), b)); }
             }
-            LammA => { m.push((q.namn, "40")); e.push((q.broms[1] - 0.5, "nalle-oj/nalle-oj-4", -13.)); }
+            LammA => { m.push((q.namn, "40")); e.push((q.broms[1] - 0.5, "nalle-oj/nalle-oj-5", -13.)); }
             LammB => { m.extend([(q.namn, "45"), (q.m_harm, "46"), (q.aker, "48"), (q.handl, "47")]);
                 e.extend([(q.pop, "pop/pop-2", -3.1), (q.pop + 0.25, "ba-fniss/ba-fniss-3", -12.), (q.m_harm + l("46") + 0.1, "nalle-nojd/nalle-nojd-2", -13.), (q.tut, "leksakstut/leksakstut-2", -6.), (q.handl + l("47") + 0.4, "ba-gullig/ba-gullig-2", -14.)]); }
             _ => {

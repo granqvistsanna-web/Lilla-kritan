@@ -14,9 +14,9 @@
 6:10 gissa-traktor
 6:43 gissa-bil
 7:15 gissa-buss
-7:45 gissa-tag
-8:14 gissa-bat
+7:44 gissa-tag
+8:13 gissa-bat
 8:45 gissa-flygplan
-9:14 gissa-cykel
-9:44 prenumerera
-9:51 outro
+9:13 gissa-cykel
+9:43 prenumerera
+9:50 outro

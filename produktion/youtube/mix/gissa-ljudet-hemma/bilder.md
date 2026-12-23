@@ -8,9 +8,11 @@ Siluettprov: Vid 200 pixlars höjd ska karmen, dörrens sneda ytterkant, den fri
 
 ## 2. Telefonen (`telefon`)
 
-A single old-fashioned telephone, whole and centered, seen from the front and slightly from the side. Its telling feature is an exaggerated large curved handset resting unmistakably on a broad cradle, with a clearly open space beneath the handset's arch. Flat 2D children's picture-book style, simple rounded shapes, flat colors, soft wax-crayon grain, few details, and an even white sticker rim. One strong main color: deep teal. Plain flat light gray background, no shadow, no ground, no other objects, no text, letters, or numbers, and no face.
+Ny 2026-12-23 (Sanna: *"very old timey phone, make more modern"*). Flow, Nano Banana, 1:1, `original/kran.png` som stilreferens:
 
-Siluettprov: Vid 200 pixlars höjd ska den bågformade luren, de två stöden och telefonens breda bas avgränsas tydligt i helt svart.
+A single modern mobile phone that is ringing, whole and centered, standing upright and tilted about 12 degrees to the right, seen directly from the front. The phone is a tall rounded rectangle with a thick deep teal frame, a large plain pale sky-blue screen with only one big round leaf-green circle in its lower part and nothing else on the screen, and one tiny dark teal speaker slot at the top. On each side of the phone, two short thick curved deep teal lines, like sound waves, with a clear gap to the phone and to each other, showing that it rings and vibrates. Flat 2D children's picture-book style, simple rounded shapes, flat colors, soft wax-crayon grain, few details, and an even white sticker rim. One strong main color: deep teal. Plain flat light gray background, no shadow, no ground, no hand, no other objects, no text, letters, numbers, icons or logos, and no face.
+
+Siluettprov: Vid 200 pixlars höjd ska den lutande, rundade telefonen och två ringstreck på var sida synas tydligt i helt svart.
 
 ## 3. Nycklarna (`nycklar`)
 

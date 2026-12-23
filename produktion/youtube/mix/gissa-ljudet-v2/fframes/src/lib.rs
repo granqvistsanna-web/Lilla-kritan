@@ -69,6 +69,14 @@ enum Liv {
     Flyta { bana: Vec<(f32, f32)>, ljud: &'static str },
 }
 
+/// om saker frågar rösten "vad", om djuren "vem" (Sanna 2026-12-23)
+const FORDON: [&str; 7] = ["traktor", "bil", "buss", "tag", "bat", "flygplan", "cykel"];
+/// engelskan när kritan fyller (hmm-4 "Mmm. I wonder." lät konstigt, Sanna 2026-12-23): inspelningarna roster/en/undrar-<n>
+const UNDRAR: [&str; 3] = ["Hmm, what could it be?", "Can you guess?", "What do you think it is?"];
+fn undrar(sak: &str) -> Option<usize> {
+    match sak { "hast" | "mus" | "traktor" => Some(2), "gris" | "katt" | "bi" | "bat" => Some(3), _ => None }
+}
+
 /// mappen i shorts/gissa, röst-nr (1–5, varianterna), lätet, livet
 fn sak_info(sak: &str) -> (&'static str, u32, &'static str, Liv) {
     use Liv::*;
@@ -232,9 +240,12 @@ impl GissaLjud {
         // röster (gissa.js KOMBO, ljudforst: hör du / vem låter så i två varianter efter röst-nr)
         let r = if en { "assets/ljud/roster/en" } else { "assets/ljud/roster" };
         let hmm = ["hmm-3", "hmm-4", "hmm-1", "hmm-4", if en { "hmm-5" } else { "hmm-3" }][nr as usize - 1];
+        let hmm = if en { undrar(sak_namn).map(|n| format!("undrar-{n}")) } else { None }.unwrap_or(hmm.to_string());
+        for n in 1..=3 { niva[&format!("assets/ljud/roster/en/undrar-{n}.m4a")] = serde_json::json!({ "x": 0.75 }); }   // lite svagare än frågan, som de andra hmm
         let hejda = ["hej-da-2", "hej-da-1", "hej-da-1", "hej-da-2", "hej-da-3"][nr as usize - 1];
         let v = (nr - 1) % 2 + 1;
-        let (hmm, hejda, hor, vem) = (format!("{r}/{hmm}.m4a"), format!("{r}/{hejda}.m4a"), format!("{r}/hor-du-{v}.m4a"), format!("{r}/vem-later-sa-{v}.m4a"));
+        let fordon = FORDON.contains(&sak_namn);   // hor-du-2 säger "Vem är det?", hor-du-3 "Vad är det?"
+        let (hmm, hejda, hor, vem) = (format!("{r}/{hmm}.m4a"), format!("{r}/{hejda}.m4a"), format!("{r}/hor-du-{}.m4a", if v == 2 && fordon { 3 } else { v }), format!("{r}/{}-later-sa-{v}.m4a", if fordon { "vad" } else { "vem" }));
         let egen = if en { format!("{GISSA}/{mapp}/en") } else { format!("{GISSA}/{mapp}") };
         let mut saga = format!("{egen}/saga.m4a");
         let svar = format!("{egen}/svar.m4a");
@@ -349,6 +360,19 @@ impl GissaLjud {
         let gammal = std::fs::read_to_string(format!("{ROT}/{}", self.srt)).expect("undertexterna (srt.mjs --mix --ljudforst) saknas");
         let mut texter: Vec<&str> = gammal.split("\n\n").filter_map(|b| { let r: Vec<&str> = b.trim().lines().collect(); (r.len() >= 3).then(|| r[2]) }).collect();
         if let Some(t) = self.egen_text { texter.insert(4, t); }   // efter svaret
+        // det som är nytt mot den gamla filmens undertexter: "vad" om fordonen, och engelskans fraser
+        let en = self.namn.ends_with("-en");
+        let sak = self.namn.trim_start_matches("gissaljud-v2-").trim_end_matches("-en");
+        let (fordon, tva) = (FORDON.contains(&sak), sak_info(sak).1 % 2 == 0);
+        match (en, fordon, tva) {
+            (false, true, false) => texter[1] = "Vad låter så?",
+            (false, true, true) => { texter[0] = "Hör du? Vad är det?"; texter[1] = "Hmm … vad låter så?"; }
+            (true, true, false) => texter[1] = "What makes that sound?",
+            (true, true, true) => { texter[0] = "Do you hear that? What is it?"; texter[1] = "Hmm… what makes that sound?"; }
+            (true, false, true) => { texter[0] = "Do you hear it? Who is that?"; texter[1] = "Hmm… who makes that sound?"; }
+            _ => {}
+        }
+        if let (true, Some(n)) = (en, undrar(sak)) { texter[2] = UNDRAR[n - 1]; }
         assert_eq!(texter.len(), self.roster.len(), "{}: {} rader i srt, {} röster", self.srt, texter.len(), self.roster.len());
         let tid = |s: f32| { let ms = (s * 1000.).round() as u64; format!("{:02}:{:02}:{:02},{:03}", ms / 3_600_000, ms / 60_000 % 60, ms / 1000 % 60, ms % 1000) };
         let rader: Vec<String> = self.roster.iter().zip(&texter).enumerate().map(|(i, ((a, e), t))| format!("{}\n{} --> {}\n{t}\n", i + 1, tid(*a), tid(*e))).collect();

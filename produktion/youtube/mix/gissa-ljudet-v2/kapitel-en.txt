@@ -14,9 +14,9 @@
 6:28 gissa-traktor-en
 7:02 gissa-bil-en
 7:35 gissa-buss-en
-8:08 gissa-tag-en
+8:07 gissa-tag-en
 8:38 gissa-bat-en
-9:12 gissa-flygplan-en
-9:43 gissa-cykel-en
-10:15 prenumerera
-10:22 outro
+9:11 gissa-flygplan-en
+9:42 gissa-cykel-en
+10:11 prenumerera
+10:19 outro

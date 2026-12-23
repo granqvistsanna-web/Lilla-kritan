@@ -2,6 +2,8 @@
 //! TIDER=mapp skriver delens tider, ljud och kamera dit (gard-<del>.json, kamera-gard-<del>.txt). UTAN_NALLE=1 som i ../../stopp.
 #[cfg(all(not(test), feature = "dynamic-linking", any(target_os = "macos", target_os = "linux"), not(target_feature = "crt-static")))]
 use fframes_dylib as _;
+#[path = "../../fika/src/farg.rs"]
+mod farg;
 mod docka; mod fonster; mod rost; mod ute;
 use fframes::{cli, EncoderOptions, RenderOptions, Video};
 use fframes_skia_renderer::{metal::SkiaMetalCtx, SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig};

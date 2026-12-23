@@ -13,7 +13,7 @@ STOPP=dict(
     (T['handl']+.4,'gung-knarr/gung-knarr-1',-16),(T['k2']+.75,'nalle-glad/nalle-glad-1',-12),(T['nick']+.1,'apa/apa-2',-6)]),
   sengangaren=stopp('sengangaren',lambda T:[(.4,'porl/porl-1',-2),(2.2,'porl/porl-1',-4),(8.5,'prassel-lov/prassel-lov-1',-7),(T['pop']+.25,'sengangare-suck/sengangare-suck-1',-5),(T['k2']+2.2,'nalle-nojd/nalle-nojd-1',-14),(T['nick']+.1,'sengangare-suck/sengangare-suck-2',-7)]),
   papegojan=stopp('papegojan',lambda T:(lambda h,b:[(0,'regn-lovtak/regn-lovtak-1',-9,5.2),(8.0,'vingflax/vingflax-3',-10),
-    (h,'leksakstut/leksakstut-5',-6),(h+1.35,'papegoja-tut/papegoja-tut-1',0),(h+1.6,'nalle-oj/nalle-oj-4',-11),(b,'leksakstut/leksakstut-5',-6),(b+.6,'leksakstut/leksakstut-5',-6),(b+1.6,'papegoja-tut/papegoja-tut-1',0),(b+2.2,'papegoja-tut/papegoja-tut-2',0),
+    (h,'leksakstut/leksakstut-5',-6),(h+1.35,'papegoja-tut/papegoja-tut-1',0),(h+1.6,'nalle-oj/nalle-oj-5',-11),(b,'leksakstut/leksakstut-5',-6),(b+.6,'leksakstut/leksakstut-5',-6),(b+1.6,'papegoja-tut/papegoja-tut-1',0),(b+2.2,'papegoja-tut/papegoja-tut-2',0),
     (T['k2']+.25,'nalle-fniss/nalle-fniss-5',-14),(T['nick']+.12,'papegoja-tut/papegoja-tut-3',-3)])(T['handl'],T['k2']-3.2)))
 kod=open('ljud/bygg-is.py').read(); kod=kod[kod.index('def las('):]; assert 'loudnorm=I=-15:TP=-1.5:LRA=11' in kod
 exec(kod if STOPP[sys.argv[1]]['malin'] else kod.replace('loudnorm=I=-15:TP=-1.5:LRA=11','volume=8dB,alimiter=limit=.84:level=0'))

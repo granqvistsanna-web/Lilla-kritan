@@ -56,6 +56,7 @@ def andas(a,ut):
     """som lugn, men börjar och slutar i exakt vila"""
     A=min(1.6,(ut-a)*.5); return lambda t:('andas',A*np.sin(np.pi*np.clip((t-a)/(ut-a),0,1))**2)
 fram=lambda n,a,k0=0.,v=1.:(lambda t:(n,k0+v*(t-a)))
+ett_hopp=lambda a:[(a,fram('hoppar',a,14/24),'klipp'),(a+2.1,lugn(a+2.1),'mjuk')]      # upp a+0,5, högst a+0,9, ner a+1,6
 lugn=lambda a:(lambda t:('andas',4-4*np.cos((t-a)*np.pi/16) if t>a else 0.))      # stilla framifrån: andningen i halv fart
 KLAPP=[(16.307,83.6),(17.077,93.6),(17.847,102.6),(18.617,113.6),(19.387,124.6),(19.9,128),(20.6,139)]      # stopptid, klippets ruta: tassarna möts på hovslagen (zebrans klapp-1 i ljudlista.md)
 def klappar(t): return 'klappar',float(np.interp(t,*zip(*KLAPP)))/24
@@ -88,8 +89,8 @@ DELAR=dict(
     glad=[(10.35,11.9),(16.5,20.43),(20.95,22.9)],blink=[7.3,9.4,13.2,15.0,24.9],
     bryn=[(7.6,'hapen'),(9.8,'av'),(16.5,'glad'),(18.6,'av')]),
   # 106 stopp 2: häpen när räven dyker, ett litet skutt i närbilden och sedan fniss
-  raven=dict(film='raven',kam='rav',undan=780,nara=(16.68,20.84),fniss=(18.0,20.6),hopp=lambda t:-38*np.sin(np.pi*np.clip((t-17.3)/.46,0,1))+7*np.sin(np.pi*np.clip((t-17.76)/.24,0,1)),
-    klipp=[(0,bortat(25.9-29.58),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),(16.68,lugn(16.68),'klipp'),(20.84,titta('buss-3',20.84,2.6,3.7,23.5,4.9),'klipp'),(25.0,lugn(25.0),'mjuk'),(26.3,bortat(26.3),'mjuk')],
+  raven=dict(film='raven',kam='rav',undan=780,nara=(16.68,20.84),fniss=(18.8,20.6),
+    klipp=[(0,bortat(25.9-29.58),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),*ett_hopp(16.68),(20.84,titta('buss-3',20.84,2.6,3.7,23.5,4.9),'klipp'),(25.0,lugn(25.0),'mjuk'),(26.3,bortat(26.3),'mjuk')],
     glad=[(10.5,12.1),(15.6,16.68),(17.95,20.84),(21.4,23.3)],blink=[7.4,9.5,12.7,16.95,25.3],forv=(13.45,15.35),
     bryn=[(13.3,'hapen'),(15.4,'av'),(17.2,'hapen'),(17.9,'glad'),(19.5,'av')]),
   # 106 stopp 3: häpen när valen kommer upp, blåser två gånger på rutan (imman ligger i plattan)
@@ -149,7 +150,7 @@ def sparat(n):
     if n in ('gungar','tuggar'): q['roll']=q['nr']      # öronens linje lutar mer än ansiktet när huvudet tippar: ögonen och kinderna följer nosen
     return q
 @functools.lru_cache(4)
-def rutor(n): return S.las(hitta(n)+'.mp4',*((1280,720) if '/720/' in hitta(n) else (640,360)))
+def rutor(n): return S.las(hitta(n)+'.mp4',*((1280,840) if n=='hoppar' else (1280,720) if '/720/' in hitta(n) else (640,360)))
 
 # stracker: huvudet lutas uppåt och bakåt, så ögon och kinder är satta för hand mot nosplattans mitt (640-px) och följs åt däremellan:
 # ruta, nära ögat, bortre ögat, nära kinden, bortre ögats bredd, bortre kindens bredd
@@ -251,6 +252,7 @@ def nalle(d,namn,kt,t):
             M+=pad
         if 'gung' in d and nara: M[1]-=LYFT      # ritas högre upp och flyttas ner efter vridningen, annars kapas magen snett i underkanten
     if M[0]+480*sk<0 or M[0]>W: return None
+    if namn=='hoppar': M[1]-=60*sk-(.47*max(q['m'][0,1]-q['m'][i,1],0)*sk if nara else 0)                                   # klippet har 120 px mer luft uppåt (laga-hopp.py)
     B=(W+2*pad,H+2*pad)                                             # luften runt om när nallen lutar sig, annars kapas örat och ärmen vid bildkanten
     while sk/k<.55: im=cv2.resize(im,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); k/=2
     s1=sk/k; A=np.array([[s1,0,M[0]+(s1-1)/2],[0,s1,M[1]+(s1-1)/2]])

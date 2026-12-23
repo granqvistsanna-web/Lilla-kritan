@@ -18,13 +18,15 @@
 
 **2026-12-22, feedback på versionen 21/12:** himlen mer mättad blå (0:22: *"make the sky blue a bit more blue saturated"*, `#45A6EE` i sandladan.js, exporterad om). Sanden på skopan (0:36: *"make sand fall a bit more natural"*) är 2 000 små korn i stället för en slät kupa som krympte: skopan skakar och tippar, sanden rinner nerför framsidan, faller i en stråle och blir en låg hög på marken, som ligger mellan hjulens spår och blir kvar (`sanden()` i `lib.rs`). Rundan blev 0,8 s längre. Inga nya repliker.
 
+**2026-12-23, feedback 1:23** (*"can we make a slower version of this soundtrack and use?"*): musiken är `abc-bad-lang-langsam.m4a`, samma musik i 85 BPM i stället för 100, samma tonhöjd och volym. Bilden är oförändrad.
+
 Recept v3 i [`format/tittut.md`](../../../../../format/tittut.md): bakom, under, i, ett bus per runda, klipp till närbilder, finalen. Ca 1:25 + 10 s slutkort. Short: runda 1 + finalen (`kort: [0, 'final']`), ca 30 s.
 
 **Skillnad mot de andra tittut-filmerna:** tre fordon gömmer sig, ett per runda, i stället för ett djur. Varje runda börjar med ljudet och en del som sticker fram, som i [`format/kritans-fordon.md`](../../../../../format/kritans-fordon.md), så barnet lär sig namnet. Fordonen är statister (inget ansikte, pratar inte), så regeln om högst 3 figurer håller. Motorn (`tittut.js`) behöver en ny väg för en ny gömmare per runda och för retning med ljud + del i stället för öron.
 
 - **Plats:** ängen (`assets/bakgrunder/angen/angen.png`) med ladugården, höet och tunneln som saker. Bondgårdens platta är v1 (en gul ladugårdsvägg med målad höstack) och passade inte; ändrat av Claude 2026-12-17.
 - **Byggt utan tittut.js:** fordonen är inga riggade djur, så `index.html` har en egen liten tidslinje på `kit.js` och kortet kopierat ur `tittut.js`. Fordonen kör alltid bakom sakerna (fast djup). Grävskopan sänker armen bakom höet så att den ryms, och rullar fram en bit på "ut" så att skopan med hö syns. Sakerna poppar bort före finalen, så att "Så nära!" och tutet händer på den tomma ängen.
-- **Musik:** tittut-jingeln och kortet i introt, `abc-bad-lang.m4a` lågt (ca 0,15–0,2) under. Ingen ny musik.
+- **Musik:** tittut-jingeln och kortet i introt, `abc-bad-lang.m4a` (sedan 23/12 `abc-bad-lang-langsam.m4a`) lågt (ca 0,15–0,2) under. Ingen ny musik.
 
 ## Rundorna
 

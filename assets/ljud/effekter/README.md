@@ -272,7 +272,7 @@ Natt-ljuden på kullen. `syrsor` och `sus` ur Openverse (CC0), resten ElevenLabs
 | `nalle-wow` | 2 | 1,0–1,1 s | nallen är imponerad, "wow". ElevenLabs 2026-12-22, låg gosig nalle till Kritans resa. dB i mixen, när och prompter: [nallens ljudkarta](nalle-brum/README.md). Godkända av Sanna 2026-12-22 |
 | `nalle-ah` | 2 | 0,6–0,8 s | nallen blir glatt överraskad, "åh!". ElevenLabs 2026-12-22, låg gosig nalle till Kritans resa. dB i mixen, när och prompter: [nallens ljudkarta](nalle-brum/README.md). Godkända av Sanna 2026-12-22 |
 | `nalle-glad` | 2 | 1,0 s | nallen nynnar glatt, utan ord. ElevenLabs 2026-12-22, låg gosig nalle till Kritans resa. dB i mixen, när och prompter: [nallens ljudkarta](nalle-brum/README.md). Godkända av Sanna 2026-12-22 |
-| `nalle-ja` | 2 | 0,7–0,8 s | nallen svarar "Jaa!". ElevenLabs 2026-12-22, låg gosig nalle till Kritans resa. dB i mixen, när och prompter: [nallens ljudkarta](nalle-brum/README.md). Godkända av Sanna 2026-12-22 |
+| `nalle-ja` | 3 | 0,7–0,8 s | nallen svarar "Jaa!". ElevenLabs 2026-12-22, låg gosig nalle till Kritans resa. dB i mixen, när och prompter: [nallens ljudkarta](nalle-brum/README.md). Godkända av Sanna 2026-12-22 |
 | `nalle-tack` | 3 | 0,7 s | nallen säger "Tack!". ElevenLabs 2026-12-22, låg gosig nalle till Kritans resa. dB i mixen, när och prompter: [nallens ljudkarta](nalle-brum/README.md). Godkända av Sanna 2026-12-22 |
 | `nalle-mums` | 1 | 0,9 s | nallen säger "Mums!". ElevenLabs 2026-12-22, låg gosig nalle till Kritans resa. dB i mixen, när och prompter: [nallens ljudkarta](nalle-brum/README.md). Godkända av Sanna 2026-12-22 |
 | `nalle-brr` | 1 | 1,0 s | nallen fryser lite, "brrr". ElevenLabs 2026-12-22, låg gosig nalle till Kritans resa. dB i mixen, när och prompter: [nallens ljudkarta](nalle-brum/README.md). Godkända av Sanna 2026-12-22 |
@@ -294,6 +294,7 @@ Openverse 2026-12-22. En tagning per sak, klippt till 1,2–2,5 s, mono 48 kHz o
 |---|---:|---:|---|
 | `gissa-dorr` | 1 | 1,53 s | dörrknackning. Ur [Wooden Door Knocking](https://freesound.org/people/Cpfcfan10/sounds/667064), Cpfcfan10, **CC BY 4.0** |
 | `gissa-telefon` | 1 | 1,50 s | första gammaldags ringsignalen. Ur [old telephone bell (british version).wav](https://freesound.org/people/FreqMan/sounds/25480), FreqMan, **CC BY 4.0** |
+| `gissa-telefon-4` | 1 | 2,40 s | mobiltelefon som ringer två gånger, mjuka marimbatoner och vibration. Gjord i kod, `produktion/youtube/mix/gissa-ljudet-hemma/ringsignal.py`. **Används i Gissa ljudet: hemma sedan 2026-12-23** |
 | `gissa-nycklar` | 1 | 1,35 s | nyckelskrammel. Ur [Keys jingling](https://freesound.org/people/Lightnessko/sounds/390324), Lightnessko, CC0 |
 | `gissa-klocka` | 1 | 2,00 s | klocktickning. Ur [Alarm clock ticking.wav](https://freesound.org/people/straget/sounds/408741), straget, CC0 |
 | `gissa-dammsugare` | 1 | 2,50 s | dammsugare som startar. Ur [Vacuum Cleaner Start the Stop](https://freesound.org/people/iainmccurdy/sounds/726845), iainmccurdy, **CC BY 4.0** |

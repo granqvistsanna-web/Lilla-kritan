@@ -27,7 +27,9 @@ for rad in lista.splitlines():
     if c[2]=='B' or c[3].startswith('`savann'): continue          # inget savannljud (Sanna 22/12: "remove savanna sound")
     hej='brum-hej-1' in c[3]                                        # kvickare hej (Sanna 22/12: "use another hej hej less slow"): tagning 2, 5,4 dB lägre = samma styrka
     if hej: c[5]='-5,4'
-    f=next(p for m in ('../stopp/media/','../utsidan/media/','../intro/media/',R+'/assets/ljud/roster/bussen-till-savannen-fika/',ef+'brum-gullig/',ef+'prassel-tyg/') for p in [m+c[3].strip('`')] if os.path.exists(p)); f=ef+'brum-hej/brum-hej-2.m4a' if hej else f; t=tid(c[0]); slut=None if c[1]=='filens slut' else tid(c[1])
+    NY={'`brum-gullig-2.m4a`':('nalle-ja/nalle-ja-3','-8,4'),'`nalle-oj-1.m4a`':('nalle-oj/nalle-oj-5','-6,4')}.get(c[3])     # nallens fasta ja och oj (par 2, vald av Sanna 23/12: "deep"), lika starka som de gamla
+    if NY: c[5]=NY[1]
+    f=next(p for m in ('../stopp/media/','../utsidan/media/','../intro/media/',R+'/assets/ljud/roster/bussen-till-savannen-fika/',ef+'brum-gullig/',ef+'prassel-tyg/') for p in [m+c[3].strip('`')] if os.path.exists(p)); f=ef+'brum-hej/brum-hej-2.m4a' if hej else ef+NY[0]+'.m4a' if NY else f; t=tid(c[0]); slut=None if c[1]=='filens slut' else tid(c[1])
     if 'savannmatta' in f:                                          # mattan är 81 s: loopas, annars tyst från zebran (så var det i originalet)
         if 'matta' not in globals(): q=las(f); k=SR; w=np.linspace(0,np.pi/2,k)[:,None]; matta=q[:-k].copy(); matta[:k]=q[:k]*np.sin(w)+q[-k:]*np.cos(w)
         x=matta[(int(tal(c[4])*SR)+np.arange(int((slut-t)*SR)))%len(matta)]
