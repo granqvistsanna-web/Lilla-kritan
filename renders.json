@@ -1,5 +1,5 @@
 {
- "at": 1798033794,
+ "at": 1798033863,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
@@ -23,14 +23,6 @@
    "koad": 1798031802,
    "start": 1798033775,
    "slut": 1798033784,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-aa-recept-3",
-   "vad": "kort bit",
-   "koad": 1798031927,
-   "start": 1798032048,
-   "slut": 1798032076,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "avsnitt/107-bussen-till-djungeln/film/prov-fyra-stopp-ljud.mp4",
    "vad": "render",
    "koad": 1798033750,
-   "start": 1798033750
+   "start": 1798033750,
+   "slut": 1798033862,
+   "kod": 0
   }
  ]
 }
