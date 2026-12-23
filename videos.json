@@ -19358,11 +19358,11 @@
   "approved": null
  },
  "ABC-v3": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-v3-1223-2252.mp4",
-  "duration": 269.3,
-  "rendered": "2026-12-23 22:53 (Valen ser mer ut som en riktig val i hela filmen. Den automatiska kontrollen är inte klar.)",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-v3-1224-0047.mp4",
+  "duration": 267.7,
+  "rendered": "2026-12-24 00:47 (2:02: Malins replik \"Stril, stril! Nu får grodden vatten.\" är borttagen, utan ny replik. Kannan vattnar, svävar bort och grodden växer lite tätare än förut (2:01–2:09), och Malin säger \"Titta! Grodden växer!\" vid 2:08. Resten av filmen är som förut men kommer 1,6 s tidigare.)",
   "file": "produktion/youtube/alfabet/abc-v-recept-3/abc-v-recept-3.mp4",
-  "status": "klar",
+  "status": "granska",
   "name": "Kritans ABC V (recept 3): Valen vattnar sitt frö",
   "approved": 1798063088086
  },
