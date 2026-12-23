@@ -1,14 +1,6 @@
 {
- "at": 1798021622,
+ "at": 1798021683,
  "jobb": [
-  {
-   "text": "sista.sh",
-   "vad": "render",
-   "koad": 1798020231,
-   "start": 1798020306,
-   "slut": 1798020314,
-   "kod": 0
-  },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
@@ -130,7 +122,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1798021613,
-   "start": 1798021613
+   "start": 1798021613,
+   "slut": 1798021682,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
