@@ -27325,5 +27325,35 @@
   "fixed": false,
   "at": 1798055414522,
   "render": "2026-12-23 11:07 (förhandsvisning, ny musik)"
+ },
+ "yirlbx918omy0nmkx2": {
+  "ep": "mix-godnatt",
+  "time": "23:49",
+  "sec": 1429,
+  "tags": [],
+  "note": "more smooth animation",
+  "fixed": false,
+  "at": 1798061894245,
+  "render": "2026-12-23 22:29 (26:10. Ny ordning, räven och zebran sover i slutet, kvällsintro och kvällskort, mjuk skarv vid 0:09, vaggvisan lägre i ljud, Gissa hårborsten och pyjamasen rör sig i pausen. Nya badkaret kommer i nästa bygge.)"
+ },
+ "2bsrd3p53xmy0nn26p": {
+  "ep": "mix-godnatt",
+  "time": "24:05",
+  "sec": 1445,
+  "tags": [],
+  "note": "more smooth bludna animation",
+  "fixed": false,
+  "at": 1798061916625,
+  "render": "2026-12-23 22:29 (26:10. Ny ordning, räven och zebran sover i slutet, kvällsintro och kvällskort, mjuk skarv vid 0:09, vaggvisan lägre i ljud, Gissa hårborsten och pyjamasen rör sig i pausen. Nya badkaret kommer i nästa bygge.)"
+ },
+ "dg53ty2ntlmy0nndhb": {
+  "ep": "mix-godnatt",
+  "time": "24:12",
+  "sec": 1452,
+  "tags": [],
+  "note": "use last updated bunny rig",
+  "fixed": false,
+  "at": 1798061931262,
+  "render": "2026-12-23 22:29 (26:10. Ny ordning, räven och zebran sover i slutet, kvällsintro och kvällskort, mjuk skarv vid 0:09, vaggvisan lägre i ljud, Gissa hårborsten och pyjamasen rör sig i pausen. Nya badkaret kommer i nästa bygge.)"
  }
 }
