@@ -1,5 +1,5 @@
 {
- "at": 1798053681,
+ "at": 1798053687,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
@@ -15,14 +15,6 @@
    "koad": 1798033673,
    "start": 1798033794,
    "slut": 1798035041,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/107-bussen-till-djungeln/film/prov-fyra-stopp-ljud.mp4",
-   "vad": "render",
-   "koad": 1798033750,
-   "start": 1798033750,
-   "slut": 1798033862,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/leka-mix/kallor/008-utan-iris.sh",
    "vad": "render",
    "koad": 1798053612,
-   "start": 1798053612
+   "start": 1798053612,
+   "slut": 1798053686,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
