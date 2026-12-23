@@ -1,5 +1,5 @@
 {
- "at": 1798031616,
+ "at": 1798031747,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -147,6 +147,11 @@
    "start": 1798031599,
    "slut": 1798031612,
    "kod": 0
+  },
+  {
+   "text": "rendera-is.sh",
+   "vad": "render",
+   "koad": 1798031746
   }
  ]
 }
