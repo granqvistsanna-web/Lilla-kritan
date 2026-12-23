@@ -1,14 +1,6 @@
 {
- "at": 1798015416,
+ "at": 1798015431,
  "jobb": [
-  {
-   "text": "ae.mjs",
-   "vad": "render",
-   "koad": 1798013695,
-   "start": 1798013695,
-   "slut": 1798013704,
-   "kod": 0
-  },
   {
    "text": "rendera-slut-is.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "lekfilm.mjs",
    "vad": "render",
    "koad": 1798015413,
-   "start": 1798015413
+   "start": 1798015413,
+   "slut": 1798015430,
+   "kod": 0
   }
  ]
 }
