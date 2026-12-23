@@ -1,14 +1,6 @@
 {
- "at": 1798065966,
+ "at": 1798065968,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/outro --en",
-   "vad": "render",
-   "koad": 1798055961,
-   "start": 1798059457,
-   "slut": 1798059481,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -42,14 +34,6 @@
    "kod": 0
   },
   {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798058329,
-   "start": 1798058675,
-   "slut": 1798059455,
-   "kod": 0
-  },
-  {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798058504,
@@ -61,12 +45,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2",
    "vad": "render",
    "koad": 1798059482,
-   "start": 1798065258
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798061022
+   "start": 1798065258,
+   "slut": 1798065966,
+   "kod": 0
   },
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken --en",
@@ -130,25 +111,12 @@
    "kod": 0
   },
   {
-   "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798064785
-  },
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798065082
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798065238
-  },
-  {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798065238,
-   "start": 1798065796
+   "start": 1798065796,
+   "slut": 1798065966,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-sitter-fast/dinon-sitter-fast-snabb.mp4",
@@ -157,11 +125,6 @@
    "start": 1798065778,
    "slut": 1798065796,
    "kod": 0
-  },
-  {
-   "text": "ark.mjs",
-   "vad": "render",
-   "koad": 1798065423
   }
  ]
 }
