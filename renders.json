@@ -1,5 +1,5 @@
 {
- "at": 1798035051,
+ "at": 1798035103,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -7,14 +7,6 @@
    "koad": 1798031802,
    "start": 1798033775,
    "slut": 1798033784,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-aa-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1798032086,
-   "start": 1798033081,
-   "slut": 1798033301,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-5.mp4",
    "vad": "förhandsvideo",
    "koad": 1798035049,
-   "start": 1798035049
+   "start": 1798035049,
+   "slut": 1798035103,
+   "kod": 0
   }
  ]
 }
