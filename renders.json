@@ -1,5 +1,5 @@
 {
- "at": 1798056666,
+ "at": 1798056669,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -195,7 +195,8 @@
   {
    "text": "produktion/youtube/alfabet/abc-aa-recept-3",
    "vad": "sätter ihop",
-   "koad": 1798056484
+   "koad": 1798056484,
+   "start": 1798056665
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
