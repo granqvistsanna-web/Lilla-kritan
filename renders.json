@@ -1,5 +1,5 @@
 {
- "at": 1798025737,
+ "at": 1798025959,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -15,14 +15,6 @@
    "koad": 1798021989,
    "start": 1798022425,
    "slut": 1798024383,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1798022370,
-   "start": 1798022370,
-   "slut": 1798022453,
    "kod": 0
   },
   {
@@ -119,7 +111,9 @@
    "text": "produktion/youtube/mix",
    "vad": "sätter ihop",
    "koad": 1798024043,
-   "start": 1798024536
+   "start": 1798024536,
+   "slut": 1798025958,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
