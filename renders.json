@@ -1,14 +1,6 @@
 {
- "at": 1798015703,
+ "at": 1798015743,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798014712,
-   "start": 1798014712,
-   "slut": 1798015024,
-   "kod": 0
-  },
   {
    "text": "rendera-nalle-djungel.sh",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1798015701,
-   "start": 1798015702
+   "start": 1798015702,
+   "slut": 1798015742,
+   "kod": 0
   }
  ]
 }
