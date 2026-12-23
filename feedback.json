@@ -27085,9 +27085,10 @@
   "sec": 31,
   "tags": [],
   "note": "make åsna bigger, smaller mouth, add a bit crayon texture highlight",
-  "fixed": false,
+  "fixed": true,
   "at": 1798054130596,
-  "render": "2026-12-23 14:50 (Båten är nu en ångbåt med hög randig skorsten, däckshus, runda fönster och ångpuffar. Hela den långa ålen simmar upp och slingrar sig innan Malin frågar (ca 2:21), hoppar i en båge ner i båten och åker med. Samma ål på klossarna.)"
+  "render": "2026-12-23 14:50 (Båten är nu en ångbåt med hög randig skorsten, däckshus, runda fönster och ångpuffar. Hela den långa ålen simmar upp och slingrar sig innan Malin frågar (ca 2:21), hoppar i en båge ner i båten och åker med. Samma ål på klossarna.)",
+  "fixedAt": 1798057235552
  },
  "bk5gvxgnhzmy0j0o6z": {
   "ep": "ABC-aa3",
@@ -27095,9 +27096,10 @@
   "sec": 47,
   "tags": [],
   "note": "should be ångbåt, edit lines",
-  "fixed": false,
+  "fixed": true,
   "at": 1798054153595,
-  "render": "2026-12-23 14:50 (Båten är nu en ångbåt med hög randig skorsten, däckshus, runda fönster och ångpuffar. Hela den långa ålen simmar upp och slingrar sig innan Malin frågar (ca 2:21), hoppar i en båge ner i båten och åker med. Samma ål på klossarna.)"
+  "render": "2026-12-23 14:50 (Båten är nu en ångbåt med hög randig skorsten, däckshus, runda fönster och ångpuffar. Hela den långa ålen simmar upp och slingrar sig innan Malin frågar (ca 2:21), hoppar i en båge ner i båten och åker med. Samma ål på klossarna.)",
+  "fixedAt": 1798057235552
  },
  "soasyl6ti9my0j1dap": {
   "ep": "ABC-aa3",
@@ -27105,9 +27107,10 @@
   "sec": 244,
   "tags": [],
   "note": "bigger ddonkey",
-  "fixed": false,
+  "fixed": true,
   "at": 1798054186129,
-  "render": "2026-12-23 14:50 (Båten är nu en ångbåt med hög randig skorsten, däckshus, runda fönster och ångpuffar. Hela den långa ålen simmar upp och slingrar sig innan Malin frågar (ca 2:21), hoppar i en båge ner i båten och åker med. Samma ål på klossarna.)"
+  "render": "2026-12-23 14:50 (Båten är nu en ångbåt med hög randig skorsten, däckshus, runda fönster och ångpuffar. Hela den långa ålen simmar upp och slingrar sig innan Malin frågar (ca 2:21), hoppar i en båge ner i båten och åker med. Samma ål på klossarna.)",
+  "fixedAt": 1798057235552
  },
  "e02ybnq3gsmy0j1qv1": {
   "ep": "ABC-aa3",
@@ -27115,9 +27118,10 @@
   "sec": 267,
   "tags": [],
   "note": "improve louse å å sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1798054203709,
-  "render": "2026-12-23 14:50 (Båten är nu en ångbåt med hög randig skorsten, däckshus, runda fönster och ångpuffar. Hela den långa ålen simmar upp och slingrar sig innan Malin frågar (ca 2:21), hoppar i en båge ner i båten och åker med. Samma ål på klossarna.)"
+  "render": "2026-12-23 14:50 (Båten är nu en ångbåt med hög randig skorsten, däckshus, runda fönster och ångpuffar. Hela den långa ålen simmar upp och slingrar sig innan Malin frågar (ca 2:21), hoppar i en båge ner i båten och åker med. Samma ål på klossarna.)",
+  "fixedAt": 1798057235552
  },
  "fn8k9esafrmy0j38w8": {
   "ep": "ABC-w3",
