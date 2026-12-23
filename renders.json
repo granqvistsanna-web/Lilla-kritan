@@ -1,5 +1,5 @@
 {
- "at": 1798024504,
+ "at": 1798024532,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -21,14 +21,6 @@
    "koad": 1798022141,
    "start": 1798022142,
    "slut": 1798022370,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1798022149,
-   "start": 1798022149,
-   "slut": 1798022219,
    "kod": 0
   },
   {
@@ -156,7 +148,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798024372,
-   "start": 1798024372
+   "start": 1798024372,
+   "slut": 1798024532,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-outro",
