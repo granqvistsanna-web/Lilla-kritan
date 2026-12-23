@@ -1,5 +1,5 @@
 {
- "at": 1798035759,
+ "at": 1798035761,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -120,6 +120,12 @@
    "start": 1798035274,
    "slut": 1798035758,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
+   "vad": "render",
+   "koad": 1798035759,
+   "start": 1798035759
   }
  ]
 }
