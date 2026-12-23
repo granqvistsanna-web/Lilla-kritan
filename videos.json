@@ -19268,11 +19268,11 @@
   "youtube": "https://youtu.be/v2x-F5PtbSE"
  },
  "MIX-gissa-ljudet-v2-en": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-en-1223-1315.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-en-1224-0037.mp4",
   "duration": 625.8,
-  "rendered": "2026-12-23 13:16 (Fordonen (från 6:28) frågar nu med 'what', djuren med 'who'. 'I wonder' borta, nu: 'What do you think it is?' 0:56, 3:36, 5:40, 8:54 och 'Can you guess?' 2:02, 5:08, 6:44.)",
+  "rendered": "2026-12-24 00:38 (musen, fåret och katten har två ögon, kattens och musens ögon längre isär)",
   "file": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
-  "status": "klar",
+  "status": "granska",
   "name": "Guess the Animal Sound v2 (engelska)",
   "approved": 1798054923710
  },
