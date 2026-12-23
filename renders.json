@@ -1,5 +1,5 @@
 {
- "at": 1798068823,
+ "at": 1798068841,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -7,14 +7,6 @@
    "koad": 1798068459,
    "start": 1798068459,
    "slut": 1798068684,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "förhandsvisning",
-   "koad": 1798068538,
-   "start": 1798068553,
-   "slut": 1798068565,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "render",
    "koad": 1798068817,
-   "start": 1798068817
+   "start": 1798068817,
+   "slut": 1798068840,
+   "kod": 0
   }
  ]
 }
