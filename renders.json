@@ -1,5 +1,5 @@
 {
- "at": 1797986650,
+ "at": 1797986665,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-y-recept-3",
@@ -7,14 +7,6 @@
    "koad": 1797984560,
    "start": 1797984560,
    "slut": 1797984776,
-   "kod": 0
-  },
-  {
-   "text": "rendera-rutor.sh",
-   "vad": "render",
-   "koad": 1797984561,
-   "start": 1797984666,
-   "slut": 1797984759,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-r-recept-3",
    "vad": "kort bit",
    "koad": 1797986648,
-   "start": 1797986648
+   "start": 1797986648,
+   "slut": 1797986664,
+   "kod": 0
   }
  ]
 }
