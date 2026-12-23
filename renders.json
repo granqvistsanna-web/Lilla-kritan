@@ -1,5 +1,5 @@
 {
- "at": 1798029012,
+ "at": 1798029050,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798024388,
    "start": 1798027340,
    "slut": 1798027698,
-   "kod": 0
-  },
-  {
-   "text": "film.mjs",
-   "vad": "render",
-   "koad": 1798025186,
-   "start": 1798027280,
-   "slut": 1798027338,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798028989,
-   "start": 1798028989
+   "start": 1798028989,
+   "slut": 1798029050,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
