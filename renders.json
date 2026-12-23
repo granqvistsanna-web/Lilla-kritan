@@ -1,14 +1,6 @@
 {
- "at": 1798034670,
+ "at": 1798034961,
  "jobb": [
-  {
-   "text": "rendera-is.sh",
-   "vad": "render",
-   "koad": 1798031746,
-   "start": 1798032077,
-   "slut": 1798033114,
-   "kod": 0
-  },
   {
    "text": "tre2.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument.mp4",
    "vad": "render",
    "koad": 1798034668,
-   "start": 1798034668
+   "start": 1798034668,
+   "slut": 1798034960,
+   "kod": 0
   }
  ]
 }
