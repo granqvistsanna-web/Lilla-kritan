@@ -19430,5 +19430,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
   "status": "granska",
   "name": "104 Bussen till savannen: med platsens namn i introt"
+ },
+ "109": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/109-1223-1321.mp4",
+  "duration": 220.9,
+  "rendered": "2026-12-23 13:21 (animatik)",
+  "file": "avsnitt/109-vad-gor-algen/storyboard/animatik.mp4",
+  "status": "granska",
+  "name": "Vad gör älgen?"
  }
 }
