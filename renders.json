@@ -1,5 +1,5 @@
 {
- "at": 1798069363,
+ "at": 1798069368,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -126,6 +126,11 @@
    "vad": "sätter ihop",
    "koad": 1798069363,
    "start": 1798069363
+  },
+  {
+   "text": "produktion/youtube/alfabet/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798069367
   }
  ]
 }
