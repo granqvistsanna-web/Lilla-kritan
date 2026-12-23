@@ -1,14 +1,6 @@
 {
- "at": 1797985888,
+ "at": 1797986104,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797984030,
-   "start": 1797984030,
-   "slut": 1797984117,
-   "kod": 0
-  },
   {
    "text": "rendera-rutor.sh",
    "vad": "render",
@@ -125,13 +117,20 @@
    "text": "produktion/youtube/alfabet/abc-oe-recept-3",
    "vad": "förhandsvisning",
    "koad": 1797985880,
-   "start": 1797985880
+   "start": 1797985880,
+   "slut": 1797986104,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-ae-recept-3",
    "vad": "förhandsvisning",
    "koad": 1797985886,
    "start": 1797985886
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1797986104
   }
  ]
 }
