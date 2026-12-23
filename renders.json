@@ -1,14 +1,6 @@
 {
- "at": 1798069231,
+ "at": 1798069260,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
-   "vad": "render",
-   "koad": 1798068853,
-   "start": 1798068853,
-   "slut": 1798068922,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "render",
    "koad": 1798069229,
-   "start": 1798069229
+   "start": 1798069229,
+   "slut": 1798069259,
+   "kod": 0
   }
  ]
 }
