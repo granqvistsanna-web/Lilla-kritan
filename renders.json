@@ -1,14 +1,6 @@
 {
- "at": 1798015074,
+ "at": 1798015092,
  "jobb": [
-  {
-   "text": "rendera-rutor.sh",
-   "vad": "render",
-   "koad": 1798013047,
-   "start": 1798013122,
-   "slut": 1798013209,
-   "kod": 0
-  },
   {
    "text": "rendera-rutor.sh",
    "vad": "render",
@@ -123,7 +115,9 @@
    "text": "lekfilm.mjs",
    "vad": "render",
    "koad": 1798015058,
-   "start": 1798015073
+   "start": 1798015073,
+   "slut": 1798015091,
+   "kod": 0
   },
   {
    "text": "ae2.mjs",
