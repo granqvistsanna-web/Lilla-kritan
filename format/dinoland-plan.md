@@ -1,6 +1,8 @@
 # Dinoland: planen för nästa avsnitt
 
-Förslag från Claude 2026-12-24. **Inget av avsnitt 3–6 är godkänt av Sanna.** Receptet (berättelsen, replikerna, rörelsen, kameran, ljudet, arbetssättet) står i [`dinoland.md`](dinoland.md). Här står bara det som byts per avsnitt.
+Förslag från Claude 2026-12-24. Receptet (berättelsen, replikerna, rörelsen, kameran, ljudet, arbetssättet) står i [`dinoland.md`](dinoland.md). Här står bara det som byts per avsnitt.
+
+**Manusen för avsnitt 3–6 är skrivna (24/12) och gäller före tabellerna längre ner**, som är den första idén. Varje manus är granskat av en barnvideokritiker och kontrollerat mot vad riggarna och scenkoden klarar, och har avsnitten *Går det att animera?* och *Bilder att göra i ElevenLabs*.
 
 ## Läget 2026-12-24
 
@@ -8,6 +10,11 @@ Förslag från Claude 2026-12-24. **Inget av avsnitt 3–6 är godkänt av Sanna
 |---|---|
 | 1 [Dinon vill ha frukt](../produktion/da2/stenar-till-frukten/README.md) | godkänd, schemalagd 8 januari. Engelskt manus och provlyssning finns i `en/` |
 | 2 [Dinon sitter fast](../produktion/da2/dinon-sitter-fast/manus.md) | alla 37 repliker godkända och inspelade, grov hel film från 24/12 väntar på Sanna. Sedan finputs klipp för klipp |
+
+| 3 [Dinon gömmer sig](../produktion/da2/dinon-gommer-sig/manus.md) | manus 1 och namnet godkända 24/12. Kritikerns puts (manus 2: två repliker och några bilder) väntar på Sanna. Buskar och gräs provade i stillbild |
+| 4 [Dinorna gungar](../produktion/da2/dinorna-gungar/manus.md) | manus putsat, väntar på Sanna. Gungan provad i tre stillbilder, som görs om med bredare stock |
+| 5 [Dinon vill bada](../produktion/da2/dinon-vill-bada/manus.md) | manus 1 och vattnet godkända 24/12. Flyttad från fotspåret till en damm (Sanna: *"lets use another bigger pond not a massive footstep"*). Dammens form och kritikerns puts väntar på Sanna |
+| 6 [God natt, dinon](../produktion/da2/god-natt-dinon/manus.md) | manus putsat och omskrivet för att gå att animera, väntar på Sanna. Kvällsljuset provat i stillbild |
 
 Avsnitt 2 gick från idé till grov film på ett dygn, eftersom det laddar avsnitt 1:s scen (`bas.html`) och bara lägger till en egen `film.js`. Avsnitt 3–6 byggs på samma sätt.
 
@@ -17,10 +24,16 @@ Avsnitt 2 gick från idé till grov film på ett dygn, eftersom det laddar avsni
 |---|---|---|---|---|---|
 | 3 | **Dinon gömmer sig** | gömma sig, men hon är för stor | tre buskar | en lek i stället för ett hinder, lilla dinon är med från början | lite: buskar som kritkort, en pose där hon ligger platt |
 | 4 | **Dinorna gungar** | gunga på stocken, men ingen sitter på andra änden | tre stenar som vikt | de två behöver varandra, tyngd går att se | mellan: gungbrädan, fötter som står kvar på en bräda som lutar |
-| 5 | **Dinon vill bada** | svalka sig, men fotspåret är torrt | tre regnmoln | vädret är med, fotspåret från avsnitt 2 kommer tillbaka | mest: vatten och regn i den platta looken |
-| 6 | **God natt, dinon** | (lilla dinon) sova, men marken är hård | tre stora blad | kväll, lilla dinon har önskan och rosa dinon hjälper | mest: kvällsljus, sovposer |
+| 5 | **Dinon vill bada** | bada, men dammen är torr | tre regnmoln | vädret är med, det kritan ritar tar slut och försvinner | mest: vattenytan i tre nivåer, regn och stänk (vattnet är godkänt i stillbild) |
+| 6 | **God natt, dinon** | (lilla dinon) sova, men marken är hård | tre stora blad | kväll, lilla dinon har önskan och rosa dinon hjälper | mellan: kvällsfärgen, ett styvt kupat blad som täcke, huvuden på kudden |
 
 **Varför den här ordningen:** billigast först. Avsnitt 3 behöver nästan ingenting nytt och är en tittutlek, som går bra hos små barn. Avsnitt 4 använder stenarna och stocken som redan finns. Avsnitt 5 och 6 behöver var sitt stillbildsprov (vattnet, kvällsljuset) innan manuset skrivs, och de kan vänta tills vi har sett hur avsnitt 1 går.
+
+**Animeringskollen 24/12** (läst ur riggarna och koden, inget provat i rörelse) rankar arbetet mot avsnitt 2 så här: 3 lite mindre, 4 ungefär lika, 6 lite mer, 5 ungefär en och en halv gång. Med ändringarna i manuset är alltså 6 billigare än 5, och de två kan byta plats.
+
+**Det riggen inte kan**, och som manusen därför undviker: ligga platt på magen (hasen behöver 126°, riggen ger 110°), sitta med dinglande ben, ha något draperat över sig, och gå på något som lutar. Lösningarna: sjunka ner bakom gräs eller i ogenomskinligt vatten, ett styvt kupat blad i stället för ett täcke, klipp till färdig bild, och dino och stock som vrids ihop som en grupp. Lilla dinons rigg är inte mätt: gör det före avsnitt 4 och 6.
+
+**Bilder i ElevenLabs** (Sanna 24/12: *"for assets such as tree, background or something else"*): bara saker och platser, som stillbilder. Dinorna och trollsländan är alltid de riggade figurerna. Inga klipp: de saknar genomskinlighet och stämmer inte med scenen. De fyra manusen har 26 bildprompter, varav 14 behövs säkert. Inget görs utan Sannas ja.
 
 **Stanna till efter avsnitt 4.** Serien har inga tittarsiffror än: avsnitt 1 går ut 8 januari. När det har legat ute i ungefär två veckor ser vi hur länge barnen tittar, och då bestäms om 5 och 6 görs.
 
@@ -39,6 +52,8 @@ Ett avsnitt varannan fredag efter avsnitt 1: **22 januari** (2), **5 februari** 
 ---
 
 ## 3. Dinon gömmer sig
+
+*Första idén. [Manuset](../produktion/da2/dinon-gommer-sig/manus.md) gäller.*
 
 Rosa dinon och lilla dinon leker kurragömma. Rosa dinon är för stor för alla gömställen, och lilla dinon hittar henne varje gång.
 
@@ -61,6 +76,8 @@ Rosa dinon och lilla dinon leker kurragömma. Rosa dinon är för stor för alla
 
 ## 4. Dinorna gungar
 
+*Första idén. [Manuset](../produktion/da2/dinorna-gungar/manus.md) gäller.*
+
 En stock ligger tvärs över en sten, kvar från förra äventyret. Rosa dinon kliver upp på ena änden och den åker ner. Hon vill gunga, men det går inte ensam.
 
 | | |
@@ -80,6 +97,8 @@ En stock ligger tvärs över en sten, kvar från förra äventyret. Rosa dinon k
 - **Nytt att bygga:** gungbrädan (stocken finns efter avsnitt 2, stenarna sedan avsnitt 1), en pose där lilla dinon sitter med benen dinglande. Fötterna ska synas hela tiden.
 
 ## 5. Dinon vill bada
+
+*Första idén, med fotspåret. [Manuset](../produktion/da2/dinon-vill-bada/manus.md) gäller: en damm, och lilla dinon är aldrig ute på djupt vatten.*
 
 En varm dag. Rosa dinon flämtar och lägger sig i jättefotspåret, men det är torrt.
 
@@ -101,6 +120,8 @@ En varm dag. Rosa dinon flämtar och lägger sig i jättefotspåret, men det är
 - **Nytt att bygga:** vattenytan i tre nivåer, regnstreck, stänk, molnkorten, en våt dino som skakar sig.
 
 ## 6. God natt, dinon
+
+*Första idén. [Manuset](../produktion/da2/god-natt-dinon/manus.md) gäller: ingen dino ligger synlig på sidan, och täcket är ett styvt blad.*
 
 Det blir kväll på ängen. Lilla dinon gäspar men kan inte somna.
 
@@ -136,5 +157,6 @@ Det blir kväll på ängen. Lilla dinon gäspar men kan inte somna.
 ## Nästa steg
 
 1. Sanna ser grovfilmen av avsnitt 2 och säger ja till finputsen.
-2. Sanna väljer bland avsnitt 3–6, eller ändrar ordningen.
-3. Manus för det valda avsnittet skrivs som `produktion/da2/<namn>/manus.md`, med alla repliker, och godkänns innan något animeras.
+2. Sanna säger ja eller nej till kritikerns ändringar i varje manus (de står överst i manus 3 och 5, och under *Roligt och tydligt* eller *Öppet* i 4 och 6).
+3. Sanna säger ja till bilderna i ElevenLabs, per avsnitt, efter kostnaden.
+4. Stillbildsproven som står under *Går det att animera?* i varje manus görs före animeringen.

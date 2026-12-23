@@ -1,0 +1,33 @@
+a01-varmt         [warm] Vad varmt det är idag!
+a02-dammen        [happy] Titta, en damm! Där vill rosa dinon bada.
+a03-var-plask     [curious] Men … var är plasket?
+a04-torrt         [surprised] Dammen är alldeles torr.
+a05-graver        [curious] Rosa dinon gräver efter vatten …
+a06-prosit        [giggly] Bara jord! Prosit, rosa dinon!
+a07-droppe        [curious] Ser du vattendroppen på bladet?
+a09-racker-inte   [warm] En enda droppe. Det räcker inte till ett bad.
+b01-himlen        [curious] Titta upp! Kritan ritar på himlen …
+b02-ett-moln      [happy] Ett moln! Ett litet moln.
+b03-tarna         [happy] Det räcker till tårna!
+b04-magen-torr    [curious] Men magen är fortfarande torr.
+b05-tva           [happy] Moln nummer två. Det är större!
+b06-magen-badar   [giggly] Nu badar magen med!
+b07-pyttelitet    [curious] Men plasket blev pyttelitet.
+b08-tre           [surprised] Moln nummer tre. Oj, ett jättemoln!
+b10-full          [proud] Hela dammen är full!
+b09-hoppa-i       [playful] Nu vill rosa dinon hoppa i!
+b11-plasket       [happy] Där kom plasket!
+b12-fontan        [laughs] Haha! Rosa dinon är en fontän!
+c01-tack-kritan   [warm] Äntligen ett bad! Tack, kritan!
+c02-ocksa-varm    [warm] Hej, lilla dinon! Är du också varm?
+c04-kittlar       [giggly] Först tårna. Det kittlar!
+c05-klokt         [warm] Det blev för djupt. Klokt att backa, lilla dinon!
+c06-sa-garna      [sad] Åh. Lilla dinon ville så gärna plaska.
+c07-tanker        [curious] Hm … vad tänker rosa dinon på?
+c08-en-o          [surprised] Oj! Ryggen blev en ö!
+c09-badar-med     [happy] Nu badar lilla dinon med!
+c10-plasksvans    [giggly] Vilken plasksvans!
+c11-hogst-upp     [playful] Trollsländan sitter högst upp. Där är det torrt!
+c12-fardigbadat   [warm] Färdigbadat för idag!
+c13-blot          [laughs] Haha! Till och med trollsländan blev blöt.
+c14-hejda         [warm] Hej då, rosa dinon! Hej då, lilla dinon!

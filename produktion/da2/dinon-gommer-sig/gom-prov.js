@@ -10,7 +10,7 @@
   const ZP = KORT[0].position.z;
 
   // ---- buskarna: [bredd, höjd, mitt z]. &b1=1.2,0.8 osv. ändrar måtten ----
-  const M = [[1.4, 0.95], [2.3, 1.1], [2.8, 1.9]].map((d, i) => q.get(`b${i + 1}`)?.split(',').map(Number) ?? d), GL = 1.1, BZ = [ZP + 1.5 + M[0][0] / 2], BX = -0.62; for (const i of [1, 2]) BZ[i] = BZ[i - 1] + M[i - 1][0] / 2 + GL + M[i][0] / 2;
+  const M = [[1.4, 0.85], [2.3, 1.0], [2.8, 1.9]].map((d, i) => q.get(`b${i + 1}`)?.split(',').map(Number) ?? d), GL = 1.1, BZ = [ZP + 1.5 + M[0][0] / 2], BX = -0.62; for (const i of [1, 2]) BZ[i] = BZ[i - 1] + M[i - 1][0] / 2 + GL + M[i][0] / 2;
   const buskBild = (b, h, fro) => { const sl = () => (fro = (fro * 16807) % 2147483647) / 2147483647, m = 460, c = document.createElement('canvas'), g = c.getContext('2d'); c.width = b * m; c.height = h * m; const W_ = c.width, H_ = c.height;
     const lob = []; const n = Math.round(5 + 3.2 * b); for (let i = 0; i <= n; i++) { const a = PI * i / n, r0 = m * (0.15 + 0.06 * sl()) * Math.min(1.35, 0.75 + 0.35 * h); lob.push([W_ / 2 - (W_ / 2 - r0 - 8) * Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.62, H_ - r0 - (H_ - 2 * r0 - 8) * Math.sin(a) ** 0.62, r0]); }
     const form = (d, f) => { g.fillStyle = f; g.beginPath(); for (const [x, y, r0] of lob) { g.moveTo(x + r0 + d, y); g.arc(x, y, r0 + d, 0, 2 * PI); } g.fill(); g.beginPath(); lob.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.fill(); g.beginPath(); for (let x = lob[0][0]; x <= lob.at(-1)[0]; x += m * 0.13) { g.rect(x - m * 0.07, H_ * 0.45, m * 0.14, H_ * 0.55 - m * 0.1); const r1 = m * (0.1 + 0.025 * Math.sin(9 * x)); g.moveTo(x + r1 + d, H_ - r1 - 7); g.arc(x, H_ - r1 - 7, r1 + d, 0, 2 * PI); } g.fill(); };
@@ -51,7 +51,7 @@
     { gras: 1, r: () => HUK(GZ), mal: [0.62, GZ, 2.7] }, { r: () => HUK(GZ), mal: [0.62, GZ, 2.7] },
     { b: [0], l: DUCK, mal: [0.6, BZ[0], 2.1] }, { l: DUCK, mal: [0.6, BZ[0], 2.1] },
     { b: [0], r: RUMPA, mal: [0.75, BZ[0] - 0.6, 2.7] },
-    { b: [1], r: () => rosa(BZ[1], { vand: 30, nick: n_('n5', -20) }), mal: [0.85, BZ[1], 2.9] },
+    { b: [1], r: () => rosa(BZ[1], { vand: 30, nick: n_('n5', -12) }), mal: [0.85, BZ[1], 2.9] },
     { b: [2], r: () => { rosa(BZ[2], { rot: PI }); tillKant(hel, kropp, RI, 1, kantH(2), 0.2); }, mal: [1.0, BZ[2], 3.4] },
     { b: [0, 1, 2], l: DUCK, r: () => { rosa(BZ[1], { rot: PI, nick: 45, tip: 12, fram: 0.7 }); tillKant(hel, kropp, RI, -1, kantH(1), 0.7); }, mal: [1.15, (kantV(0) + kantH(2)) / 2 - 0.1, 5.6] },
     { b: [0, 1, 2], l: () => lilla(kantV(0) - 1.0, {}), r: () => rosa(kantH(2) + 1.2, {}), mal: [1.25, (kantV(0) + kantH(2)) / 2 + 0.1, 7.6] },

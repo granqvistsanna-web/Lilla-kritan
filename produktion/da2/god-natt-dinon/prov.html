@@ -5,6 +5,6 @@
 <script>
 Promise.all(['../dinon-sitter-fast/bas.html', 'ljus-prov.js'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod]) => {
   if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
-  document.open(); document.write(html.replace('/*FILM*/', () => kod)); document.close();
+  document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replace('/*FILM*/', () => kod)); document.close();
 });
 </script>
