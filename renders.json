@@ -1,5 +1,5 @@
 {
- "at": 1798060209,
+ "at": 1798060212,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -76,7 +76,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
-   "koad": 1798056562
+   "koad": 1798056562,
+   "start": 1798060209
   },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
