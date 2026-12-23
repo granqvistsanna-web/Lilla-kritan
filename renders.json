@@ -1,14 +1,6 @@
 {
- "at": 1798055190,
+ "at": 1798055452,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
-   "vad": "render",
-   "koad": 1798035274,
-   "start": 1798035274,
-   "slut": 1798035758,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
    "vad": "render",
@@ -114,7 +106,9 @@
    "text": "rendera-is.sh",
    "vad": "render",
    "koad": 1798053823,
-   "start": 1798054381
+   "start": 1798054381,
+   "slut": 1798055451,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
