@@ -18381,10 +18381,12 @@
   "duration": 1223.6,
   "rendered": "2026-12-17 06:27 (064, Zgadnij sanki, pussel śnieżynka, 072, Zgadnij bałwanek, 073, pussel rękawiczka, 066; 20:24)",
   "file": "produktion/youtube/mix/zima-mix-pl/zima-mix-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Zimowe bajki w książeczce (polska vintermixen)",
   "final": true,
-  "approved": 1797494164090
+  "approved": 1797494164090,
+  "publish": "2027-01-03 17:00",
+  "youtube": "https://youtu.be/kVyVM36b1So"
  },
  "kedja-prov": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/kedja-prov-1217-2034.mp4",
