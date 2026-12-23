@@ -18,5 +18,5 @@
 8:38 gissa-bat-en
 9:11 gissa-flygplan-en
 9:42 gissa-cykel-en
-10:11 prenumerera
-10:19 outro
+10:14 prenumerera
+10:22 outro

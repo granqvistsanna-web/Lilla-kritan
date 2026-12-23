@@ -377,3 +377,7 @@ A bike!
 95
 00:10:05,649 --> 00:10:08,129
 Ding, ding goes the bike bell!
+
+96
+00:10:11,729 --> 00:10:13,769
+Bye-bye! See you soon!
