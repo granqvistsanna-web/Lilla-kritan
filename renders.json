@@ -1,5 +1,5 @@
 {
- "at": 1798069172,
+ "at": 1798069185,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
@@ -120,6 +120,11 @@
    "start": 1798069152,
    "slut": 1798069171,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-gommer-sig",
+   "vad": "render",
+   "koad": 1798069185
   }
  ]
 }
