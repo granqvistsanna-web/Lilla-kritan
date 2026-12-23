@@ -1,5 +1,5 @@
 {
- "at": 1798058480,
+ "at": 1798058482,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -31,14 +31,6 @@
    "koad": 1798054894,
    "start": 1798057873,
    "slut": 1798057919,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/godnatt/harborste",
-   "vad": "render",
-   "koad": 1798054894,
-   "start": 1798056536,
-   "slut": 1798056592,
    "kod": 0
   },
   {
@@ -175,7 +167,9 @@
    "text": "produktion/youtube/shorts/algen-rutschkana/render.mjs",
    "vad": "förhandsvisning",
    "koad": 1798057910,
-   "start": 1798058451
+   "start": 1798058451,
+   "slut": 1798058480,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
