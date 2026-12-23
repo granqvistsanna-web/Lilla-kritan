@@ -1,5 +1,5 @@
 {
- "at": 1798015439,
+ "at": 1798015441,
  "jobb": [
   {
    "text": "rendera-slut-is.sh",
@@ -124,7 +124,8 @@
   {
    "text": "rendera-is.sh",
    "vad": "render",
-   "koad": 1798015438
+   "koad": 1798015438,
+   "start": 1798015438
   }
  ]
 }
