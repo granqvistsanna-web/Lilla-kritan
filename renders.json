@@ -1,5 +1,5 @@
 {
- "at": 1798057873,
+ "at": 1798057875,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -62,7 +62,8 @@
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/badkar",
    "vad": "render",
-   "koad": 1798054894
+   "koad": 1798054894,
+   "start": 1798057873
   },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/harborste",
