@@ -19784,5 +19784,167 @@
    ]
   ],
   "manusAt": "2026-12-23 22:01"
+ },
+ "090-en": {
+  "name": "090 Leoparden städar stallet i boken (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-en-bok",
+    "En bok!",
+    "[warm] A book!"
+   ],
+   [
+    "02-ett-stall",
+    "Titta, ett stall!",
+    "[happy] Look, a stable!"
+   ],
+   [
+    "03-vem-later-sa",
+    "Hör du? Vem låter så?",
+    "[curious] Do you hear that? Who's in there?"
+   ],
+   [
+    "04-hej-hasten",
+    "Hästen! Hej, hästen!",
+    "[happy] A horse! Hello, horse!"
+   ],
+   [
+    "05-hej-asnan",
+    "Och åsnan! Hej, åsnan!",
+    "[happy] And a donkey! Hi, donkey!"
+   ],
+   [
+    "06-brum-hej-leoparden",
+    "Brum, brum! Hej, leoparden!",
+    "[playful] Vroom, vroom! Hello, little leopard!"
+   ],
+   [
+    "07-gamla-hoet",
+    "Oj! Titta på det gamla höet.",
+    "[surprised] Uh-oh! Look at all that old hay."
+   ],
+   [
+    "08-vill-inte-ata",
+    "Hästen och åsnan vill inte äta det.",
+    "[warm] Yuck! The horse and the donkey don't want that."
+   ],
+   [
+    "09-stada-stallet",
+    "Ska du städa stallet, leoparden?",
+    "[curious] Are you going to clean the stable, little leopard?"
+   ],
+   [
+    "10-hur-lyfta",
+    "Hm … hur ska leoparden lyfta allt höet?",
+    "[curious] Hmm… how do we pick up all that hay?"
+   ],
+   [
+    "11-langa-pinnar",
+    "Titta, kritan ritar något med långa pinnar. Vad blir det?",
+    "[curious] Look, the crayon is drawing something with long, pointy ends. What's it going to be?"
+   ],
+   [
+    "12-en-hogaffel",
+    "En högaffel! Varsågod, leoparden.",
+    "[happy] A pitchfork! Here you go, little leopard."
+   ],
+   [
+    "13-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "14-lyft-lyft",
+    "Lyft, lyft … i släpet!",
+    "[playful] Scoop, scoop… into the trailer!"
+   ],
+   [
+    "16x-asnan-ater",
+    "Oj! Åsnan äter det gamla höet!",
+    "[surprised] Oh! The donkey is eating the old hay!"
+   ],
+   [
+    "17-nej-nej-asnan",
+    "Nej, nej, åsnan! Det är gammalt hö.",
+    "[playful] No, no, silly donkey! That hay is old."
+   ],
+   [
+    "20-slapet-fullt",
+    "Nu är släpet fullt!",
+    "[happy] The trailer is full!"
+   ],
+   [
+    "20b-hasten-bajsade",
+    "Oj! Hästen bajsade!",
+    "[happy] Oh my! The horse pooped!"
+   ],
+   [
+    "20c-ocksa-i-slapet",
+    "Det ska också i släpet.",
+    "[warm] That goes in the trailer too."
+   ],
+   [
+    "22-stallet-rent",
+    "Nu är stallet rent!",
+    "[happy] All clean! What a nice, clean stable!"
+   ],
+   [
+    "23-hungriga",
+    "Men hästen och åsnan är hungriga.",
+    "[warm] Aww, hear those rumbly tummies? Somebody's hungry."
+   ],
+   [
+    "24-stort-fyrkantigt",
+    "Kritan ritar något stort och fyrkantigt. Vad blir det?",
+    "[curious] The crayon is drawing something big and square. Can you guess?"
+   ],
+   [
+    "25-en-hobal",
+    "En höbal! Nytt hö till hästen och åsnan.",
+    "[happy] A hay bale! Fresh hay for the horse and the donkey."
+   ],
+   [
+    "27-lite-ho",
+    "Lite hö till hästen … och lite hö till åsnan!",
+    "[happy] Some hay for the horse… and some hay for the donkey!"
+   ],
+   [
+    "28-mums-mums",
+    "Mums, mums! Nytt hö är gott.",
+    "[happy] Munch, munch! Yummy fresh hay!"
+   ],
+   [
+    "30-rolig-dag",
+    "Åh, vilken rolig dag i stallet!",
+    "[warm] Oh, what a fun day at the stable!"
+   ],
+   [
+    "31-kora-igen",
+    "Vad sa du, leoparden? Ska du köra traktorn igen?",
+    "[curious] What's that, little leopard? Another tractor ride?"
+   ],
+   [
+    "32-bra-ide",
+    "Ja, bra idé!",
+    "[happy] Yes, good idea!"
+   ],
+   [
+    "33-da-sager-vi-hej-da",
+    "Då säger vi hej då.",
+    "[warm] Let's say goodbye."
+   ],
+   [
+    "34-hej-da-hasten-asnan",
+    "Hej då, hästen! Hej då, åsnan!",
+    "[warm] Bye, horse! Bye, donkey!"
+   ],
+   [
+    "35-hej-da-leoparden",
+    "Och hej då, leoparden! Vi ses!",
+    "[happy] And bye-bye, little leopard! See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-23 22:01"
  }
 }
