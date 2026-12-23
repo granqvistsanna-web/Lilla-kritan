@@ -1,5 +1,5 @@
 {
- "at": 1798056592,
+ "at": 1798056634,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -45,14 +45,6 @@
    "start": 1798054351,
    "slut": 1798054379,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-w-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1798053817,
-   "start": 1798053817,
-   "slut": 1798053817,
-   "kod": 1
   },
   {
    "text": "rendera-is.sh",
@@ -121,7 +113,9 @@
    "text": "produktion/youtube/shorts/gissa/godnatt/pyjamas",
    "vad": "render",
    "koad": 1798054894,
-   "start": 1798056592
+   "start": 1798056592,
+   "slut": 1798056633,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/badkar",
