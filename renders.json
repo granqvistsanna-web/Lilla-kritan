@@ -1,5 +1,5 @@
 {
- "at": 1798027702,
+ "at": 1798027857,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -7,14 +7,6 @@
    "koad": 1798021979,
    "start": 1798024504,
    "slut": 1798024533,
-   "kod": 0
-  },
-  {
-   "text": "bash rendera-is.sh salen raven valen fika-is isbjornen && bash rendera-slut-is.sh",
-   "vad": "render",
-   "koad": 1798021989,
-   "start": 1798022425,
-   "slut": 1798024383,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "hp.sh",
    "vad": "render",
    "koad": 1798026205,
-   "start": 1798027702
+   "start": 1798027702,
+   "slut": 1798027856,
+   "kod": 0
   },
   {
    "text": "klipp2.mjs",
