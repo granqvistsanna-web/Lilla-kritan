@@ -19354,5 +19354,13 @@
   "file": "produktion/youtube/alfabet/abc-q-recept-3/abc-q-recept-3.mp4",
   "status": "granska",
   "name": "Kritans ABC Q (recept 3): Quokkan vill sitta mjukt"
+ },
+ "ABC-z3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-z3-1223-0104.mp4",
+  "duration": 279.6,
+  "rendered": "2026-12-23 01:05 (förhandsvisning)",
+  "file": "produktion/youtube/alfabet/abc-z-recept-3/abc-z-recept-3.mp4",
+  "status": "granska",
+  "name": "Kritans ABC Z (recept 3): Zebran får ett paket"
  }
 }
