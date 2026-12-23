@@ -26697,9 +26697,10 @@
   "sec": 89,
   "tags": [],
   "note": "a bit higher musc backdrop bed",
-  "fixed": false,
+  "fixed": true,
   "at": 1798022252416,
-  "render": "2026-12-23 00:57 (nytt intro, prenumerera-kort, jämn låg musik, längre gitarr och dragspel)"
+  "render": "2026-12-23 00:57 (nytt intro, prenumerera-kort, jämn låg musik, längre gitarr och dragspel)",
+  "fixedAt": 1798027673928
  },
  "punkzosxnnmy0028he": {
   "ep": "MIX-gissa-ljudet-v2",
