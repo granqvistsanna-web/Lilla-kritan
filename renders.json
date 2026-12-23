@@ -1,18 +1,13 @@
 {
- "at": 1798057982,
+ "at": 1798057984,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798053638,
-   "start": 1798053819,
-   "slut": 1798055471,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798053680
+   "koad": 1798053680,
+   "start": 1798057983,
+   "slut": 1798057983,
+   "kod": 127
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
