@@ -850,6 +850,15 @@
   "mapp": "cut-tunn",
   "namn": "kanel",
   "skugga": 0.6,
+  "egna": {
+   "tofs": {
+    "tail": [
+     740,
+     742,
+     56
+    ]
+   }
+  },
   "leg-l": {
    "kna": [
     814,

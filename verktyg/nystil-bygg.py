@@ -8,7 +8,8 @@ och skriver talen till assets/karaktarer/nystil.json, som verktyg/rigg-nystil.js
 Handinställda tal står i figurens "egna" i json-filen. De rörs aldrig här och vinner över de uppmätta (samma nycklar, t.ex. "leg-l": {"kna": …},
 "skugga", "sitter", "sov", "arm", "uttryck"). Två av dem gäller bilderna, och kräver att skriptet körs om:
   "rot":  {"leg-l": [y0, y1]}            roten byggs om från raden y0 (allt därunder är orört) med kritan i raderna y0–y1
-  "rena": {"tail": [x0, y0, x1, y1]}     svarta prickar i rutan byts mot färgen bredvid"""
+  "rena": {"tail": [x0, y0, x1, y1]}     svarta prickar i rutan byts mot färgen bredvid
+  "tofs": {"tail": [x, y, r]}            rund svans: bara tofsen inom r px blir kvar, och rester av kroppens mörka kant på den blir tofsens färg"""
 import json, re, shutil, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -25,6 +26,11 @@ UTAN = {'algen-ella', 'fjarilen-fia', 'ormen-olle', 'taxen', 'salen-selma', 'val
 def rena(a, x0, y0, x1, y1):
     a = a.copy(); s = a[y0:y1, x0:x1]; svart = binary_dilation((s[..., :3].max(-1) < 90) & (s[..., 3] > 0), iterations=2) & (s[..., 3] > 0)
     iy, ix = distance_transform_edt(svart | (s[..., 3] < 200), return_distances=False, return_indices=True); s[svart, :3] = s[iy[svart], ix[svart], :3]
+    return a
+
+def tofs(a, x, y, r):
+    a = a.copy(); yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]; ljus = (a[..., 3] > 250) & (a[..., 0] > 230) & (a[..., 2] < 235) & (a[..., 2] > 190)
+    a[binary_dilation((a[..., 3] > 0) & (a[..., 0] < 180), iterations=3) & (a[..., 3] > 0) & (a[..., 2] < 235), :3] = np.median(a[ljus][:, :3], axis=0); a[..., 3] = a[..., 3] * np.clip(r + .5 - np.hypot(xx - x, yy - y), 0, 1)
     return a
 
 def bygg(m, gammal):
@@ -57,6 +63,7 @@ def bygg(m, gammal):
         for f in (P / mapp).glob(f'{namn}-*.png'): shutil.copy(f, tmp)
         for s, (y0, y1) in rot.items(): Image.fromarray(forlang(las(bild(f'{ben}-{s}')), y0, y1)).save(Path(tmp) / f'{namn}-{ben}-{s}.png')
         for d, ruta in egna.get('rena', {}).items(): f = Path(tmp) / f'{namn}-{d}.png'; Image.fromarray(rena(las(f), *ruta)).save(f)
+        for d, c in egna.get('tofs', {}).items(): f = Path(tmp) / f'{namn}-{d}.png'; Image.fromarray(tofs(las(f), *c)).save(f)
         skugga(tmp, P / 'cut-krita', namn, egna.get('skugga', t['skugga']))
     return m, t, sorted(rot)
 
