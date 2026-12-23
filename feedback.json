@@ -26718,9 +26718,10 @@
   "sec": 64,
   "tags": [],
   "note": "very old timey phone, make more modern",
-  "fixed": false,
+  "fixed": true,
   "at": 1798022376539,
-  "render": "2026-12-22 23:53 (new intro, six new sounds, even low music (Plucky), crayon stays inside the shape)"
+  "render": "2026-12-22 23:53 (new intro, six new sounds, even low music (Plucky), crayon stays inside the shape)",
+  "fixedAt": 1798028053441
  },
  "y3fbfocclrmy0040mk": {
   "ep": "MIX-gissa-ljudet-hemma-en",
@@ -26728,9 +26729,10 @@
   "sec": 113,
   "tags": [],
   "note": "i wonder lines are a bit odd sounding, maybe another phrase",
-  "fixed": false,
+  "fixed": true,
   "at": 1798022396972,
-  "render": "2026-12-22 23:53 (new intro, six new sounds, even low music (Plucky), crayon stays inside the shape)"
+  "render": "2026-12-22 23:53 (new intro, six new sounds, even low music (Plucky), crayon stays inside the shape)",
+  "fixedAt": 1798028053441
  },
  "3vmgastj6nmy004bpa": {
   "ep": "092",
