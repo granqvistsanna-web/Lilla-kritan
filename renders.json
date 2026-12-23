@@ -1,5 +1,5 @@
 {
- "at": 1798057919,
+ "at": 1798057921,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -210,7 +210,8 @@
   {
    "text": "produktion/youtube/alfabet/abc-u-recept-3/abc-u-recept-3.mp4",
    "vad": "render",
-   "koad": 1798057494
+   "koad": 1798057494,
+   "start": 1798057919
   },
   {
    "text": "produktion/youtube/shorts/algen-rutschkana/render.mjs",
