@@ -1,14 +1,6 @@
 {
- "at": 1798031803,
+ "at": 1798031905,
  "jobb": [
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py",
-   "vad": "render",
-   "koad": 1798029316,
-   "start": 1798029316,
-   "slut": 1798029434,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
@@ -106,7 +98,9 @@
    "text": "produktion/youtube/alfabet/abc-r-recept-3",
    "vad": "sätter ihop",
    "koad": 1798031435,
-   "start": 1798031616
+   "start": 1798031616,
+   "slut": 1798031904,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-u-recept-3/../satt-ihop.sh",
