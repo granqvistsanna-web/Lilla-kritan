@@ -18951,9 +18951,11 @@
   "duration": 28.6,
   "rendered": "2026-12-18 15:23 (ljudet ur scenfilmen, sången bara en gång (inget burkljud))",
   "file": "avsnitt/083-taget-gar/shorts/01-refrangen-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Tåget går: refrängen (stående)",
-  "approved": 1797623138693
+  "approved": 1797623138693,
+  "publish": "2027-01-11 17:00",
+  "youtube": "https://youtube.com/shorts/Vl489bvaH9Q"
  },
  "072-fframes": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/072-fframes-1218-1036.mp4",
