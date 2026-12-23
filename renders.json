@@ -1,5 +1,5 @@
 {
- "at": 1798024386,
+ "at": 1798024389,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs",
@@ -167,6 +167,11 @@
    "text": "produktion/youtube/bilderbok-outro",
    "vad": "sätter ihop",
    "koad": 1798024384
+  },
+  {
+   "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
+   "vad": "sätter ihop",
+   "koad": 1798024388
   }
  ]
 }
