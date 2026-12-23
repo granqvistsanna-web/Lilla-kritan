@@ -1,5 +1,5 @@
 {
- "at": 1798033755,
+ "at": 1798033770,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
@@ -7,14 +7,6 @@
    "koad": 1798031395,
    "start": 1798031907,
    "slut": 1798032133,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-r-recept-3",
-   "vad": "sätter ihop",
-   "koad": 1798031435,
-   "start": 1798031616,
-   "slut": 1798031904,
    "kod": 0
   },
   {
@@ -127,7 +119,9 @@
    "text": "produktion/youtube/alfabet/abc-aa-recept-3",
    "vad": "kort bit",
    "koad": 1798033484,
-   "start": 1798033754
+   "start": 1798033754,
+   "slut": 1798033769,
+   "kod": 0
   },
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
