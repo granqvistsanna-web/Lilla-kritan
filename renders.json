@@ -1,14 +1,6 @@
 {
- "at": 1798031119,
+ "at": 1798031124,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
-   "vad": "render",
-   "koad": 1798028178,
-   "start": 1798028178,
-   "slut": 1798028450,
-   "kod": 0
-  },
   {
    "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "tre.sh",
    "vad": "render",
    "koad": 1798030954,
-   "start": 1798030954
+   "start": 1798030954,
+   "slut": 1798031123,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
