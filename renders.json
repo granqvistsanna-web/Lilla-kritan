@@ -1,14 +1,6 @@
 {
- "at": 1798070147,
+ "at": 1798070149,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798069363,
-   "start": 1798069363,
-   "slut": 1798069399,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -136,7 +128,15 @@
    "text": "remsa.sh",
    "vad": "render",
    "koad": 1798070145,
-   "start": 1798070145
+   "start": 1798070145,
+   "slut": 1798070147,
+   "kod": 0
+  },
+  {
+   "text": "remsa.sh",
+   "vad": "render",
+   "koad": 1798070147,
+   "start": 1798070147
   }
  ]
 }
