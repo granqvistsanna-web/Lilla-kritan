@@ -14,9 +14,9 @@
 
 **Kritan (Sanna 2026-12-23: "keep the previous crayon texture"):** den mjuka varianten med streck bara i skuggan nere till höger och ljuset uppe till vänster gäller. Streck över större ytor provades och valdes bort.
 
-**Svansen (2026-12-23, Sanna: *"elk should have tail also"*, ⏳ väntar på Sannas godkännande):** en kort, knubbig brun svans som en droppe, i kroppens egen krita med lång rot (`cut-krita/ella-tail.png`, görs med `premium/skript/svans.py`, ingen genererad bild). Den sitter bakom kroppen nere till höger. `medSvans` i `uttryck.html` lägger den på alla rörelser: lugn vilsvans, mjukt eftersläp och en glad vift när ögonen är glada bågar. I gången sitter den på sidan älgen går ifrån, i rutschkanan på sidan uppför backen (posens `svansV`), och den lyfts när en fot kliver ut på dess sida. Posens `svans`: + ner, − upp.
+**Svansen (2026-12-23, Sanna: *"elk should have tail also"*, ✅ godkänt av Sanna 2026-12-23):** en kort, knubbig brun svans som en droppe, i kroppens egen krita med lång rot (`cut-krita/ella-tail.png`, görs med `premium/skript/svans.py`, ingen genererad bild). Den sitter bakom kroppen nere till höger. `medSvans` i `uttryck.html` lägger den på alla rörelser: lugn vilsvans, mjukt eftersläp och en glad vift när ögonen är glada bågar. I gången sitter den på sidan älgen går ifrån, i rutschkanan på sidan uppför backen (posens `svansV`), och den lyfts när en fot kliver ut på dess sida. Posens `svans`: + ner, − upp.
 
-**Rörelser med personlighet (2026-12-23, ⏳ väntar på Sannas godkännande):** alla efter varandra i `uttryck.html?rorelse=personlighet`, eller en i taget. Ögonen går först, sedan ansiktet, kroppen och sist öronen och svansen. Nya uttryck med samma namn: `klurig`, `skeptisk`, `overraskad`, `mallig`, `uttrakad`, `busig` (sneda bryn `brynV2`, sned mun `sned`).
+**Rörelser med personlighet (2026-12-23, ✅ godkänt av Sanna 2026-12-23):** alla efter varandra i `uttryck.html?rorelse=personlighet`, eller en i taget. Ögonen går först, sedan ansiktet, kroppen och sist öronen och svansen. Nya uttryck med samma namn: `klurig`, `skeptisk`, `overraskad`, `mallig`, `uttrakad`, `busig` (sneda bryn `brynV2`, sned mun `sned`).
 
 | `?rorelse=` | Vad den gör | Längd |
 |---|---|---|
