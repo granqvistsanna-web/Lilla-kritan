@@ -1,5 +1,5 @@
 {
- "at": 1798021614,
+ "at": 1798021615,
  "jobb": [
   {
    "text": "avsnitt/104-bussen-till-savannen/film/avsnitt-104.mp4",
@@ -131,6 +131,12 @@
    "text": "k.sh",
    "vad": "render",
    "koad": 1798021517
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1798021613,
+   "start": 1798021613
   }
  ]
 }
