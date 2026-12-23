@@ -3,12 +3,12 @@
 //! Närmare på nallen i fönstret, helbild där djuren har samlats vid vattnet, närbild och kritirisen till svart.
 //! Bussen och kameran är utsidans (`kresa_utsidan::VagenIn::rita_buss`), djuren stoppens dockor. Ett nytt land byter `SAKER`, djuren i
 //! main och replikerna. Kameran tittar rakt fram, så allt i 2D står på ett djup z och bara skalas och flyttas.
-use crate::{blink, bump, fonster, matta, mjuk, tona_in, Lage, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, fonster, gulkrita, matta, mjuk, tona_in, Lage, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, AudioTimestamp::{Eof, Second}, AudioTrack, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
 use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
-use kritan::{bild::kritiris, kritan_ritar as kr};
+use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
 type Rad = (&'static str, f64);
@@ -69,6 +69,8 @@ const TRAD_H: f64 = 0.53;
 const LANGT: [(&str, f64, f64, f64); 7] = [("baobab.png", 916. / 650., 0.1, 0.22), ("buske.png", 1286. / 507., 1.0, 0.08), ("akacia-smal.png", 458. / 665., 1.7, 0.31),
     ("sten.png", 1259. / 661., 2.35, 0.055), ("baobab.png", 916. / 650., 3.05, 0.2), ("buske.png", 1286. / 507., 3.75, 0.08), ("buske.png", 1286. / 507., 6.05, 0.08)];
 const SOL: [f64; 2] = [1500., 200.];
+/// den gula kritkonturen på återblickens ord: s sedan den började, halvannan gång så snabb
+fn gul(i: usize, t: f64) -> f64 { 1.5 * (t - ord(i) + 0.25) }
 
 /// bussens x: jämn fart, mjuk inbromsning från T_BROMS till T_STOPP
 fn buss_x(t: f64) -> f64 {
@@ -122,7 +124,8 @@ impl SlutFilm {
             let ringar: Vec<Svgr<'a>> = (0..2).filter_map(|i| { let v = (u - 0.3 - 0.6 * i as f64) / 1.8; if !(0. ..1.).contains(&v) { return None; }
                 Some(fframes::svgr!(<circle cx={SOL[0]} cy={SOL[1]} r={115. + 130. * v} fill="none" stroke="#FFE08A" stroke-width={34. * (1. - 0.6 * v)} opacity={0.7 * (PI * v).sin()} />)) }).collect();
             let tr = format!("translate({} {}) scale({sk:.4}) translate(-115 -115)", SOL[0], SOL[1]);
-            fframes::svgr!(<g>{ringar}{ctx.get_image("form-sol.png").map(|im| fframes::svgr!(<image transform={tr} href={im.href()} width="230" height="230.8" />))}</g>)
+            let bild = || Svgr::from(ctx.get_image("form-sol.png").map(|im| fframes::svgr!(<image href={im.href()} width="230" height="230.8" />)));
+            fframes::svgr!(<g>{ringar}<g transform={tr}>{gulkrita::kontur("ord4", vec![bild()], gul(4, t), 12., [115., 115.], [0., 0., 230., 231.])}{bild()}</g></g>)
         } else { Svgr::empty() };
         fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{plattor}{sol}</g>)
     }
@@ -149,8 +152,9 @@ impl SlutFilm {
         let (d, st) = (&self.djur[i], &self.djur[i].stopp);
         let (x, y, m) = self.plats(k, if t < K_HEL { self.djur_x[i] } else { self.samlad_x[i] }, Z_DJUR);
         if !(-400. ..2320.).contains(&x) { return Svgr::empty(); }
-        let l = self.lage(i, t);
+        let mut l = self.lage(i, t);
         let s = m * HOJD[i] / st.rigg_h;
+        if t < K_HEL { l.gul = [gul(i, t), 12. / s]; }
         let id = ["giraff", "lejon", "zebra", "elefant"][i];
         let tr = format!("translate({x:.1} {y:.1}) scale({:.4} {:.4}) translate({} {})", d.sx() * s * l.skala, s * l.skala * (1. + l.andas), -st.fot[0], -st.fot[1]);
         fframes::svgr!(<g transform={tr}>{d.docka(&l, id, ctx)}</g>)
@@ -162,6 +166,12 @@ impl SlutFilm {
         if sx + w < -100. || sx - w > 2020. { return Svgr::empty(); }
         let tr = format!("translate({sx:.1} {:.1}) skewX({skev:.3}) scale({skala:.4})", sy + 0.01 * hp);
         ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={tr} href={im.href()} x={-w / 2.} y={-hp} width={w} height={hp} preserveAspectRatio="none" />)).into()
+    }
+    /// saken med gul kritkontur på sitt ord, som i slut_isen.rs
+    #[allow(clippy::too_many_arguments)]
+    fn sak_ord<'a>(&self, i: usize, t: f64, k: Vec3, fil: &str, bh: f64, x: f64, z: f32, h: f64, skala: f64, skev: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (sx, sy, m) = self.plats(k, x, z); let hp = h * m; let w = hp * bh; let bild = || self.sak(k, fil, bh, x, z, h, skala, skev, ctx);
+        fframes::svgr!(<g>{gulkrita::kontur(&format!("ord{i}"), vec![bild()], gul(i, t), 12., [sx, sy - hp / 2.], [sx - w / 2., sy - hp, w, hp])}{bild()}</g>)
     }
     fn tuvor<'a>(&self, k: Vec3, z: f32, steg: f64, st: f64) -> Vec<Svgr<'a>> {
         let halv = 1100. * (k.z - z) as f64 / self.ute.f as f64;
@@ -223,21 +233,9 @@ impl Video for SlutFilm {
         let langt: Vec<Svgr<'a>> = LANGT.iter().map(|&(f, bh, x, hh)| self.sak(k, f, bh, x, Z_LANGT, hh, 1., 0., ctx)).collect();
         // trädet och vattnet poppar på sina ord som djuren, kronan gungar lite
         let u5 = t - ord(5) + 0.25;
-        let trad = self.sak(k, "akacia-1.png", 1844. / 1396., self.trad_x, Z_TRAD, TRAD_H, 1. + 0.05 * bump(u5, 0., 0.45), 0.9 * (TAU * u5 / 2.4).sin() * fonster(u5, 0.1, 3.4, 0.6), ctx);
-        let vatten = self.sak(k, "vattenhal.png", 3.3, self.vatten_x, Z_VATTEN, 0.085, 1. + 0.09 * bump(t, ord(6) - 0.25, 0.45), 0., ctx);
+        let trad = self.sak_ord(5, t, k, "akacia-1.png", 1844. / 1396., self.trad_x, Z_TRAD, TRAD_H, 1. + 0.05 * bump(u5, 0., 0.45), 0.9 * (TAU * u5 / 2.4).sin() * fonster(u5, 0.1, 3.4, 0.6), ctx);
+        let vatten = self.sak_ord(6, t, k, "vattenhal.png", 3.3, self.vatten_x, Z_VATTEN, 0.085, 1. + 0.09 * bump(t, ord(6) - 0.25, 0.45), 0., ctx);
         let djur: Vec<Svgr<'a>> = (0..4).map(|i| self.djuret(i, t, k, ctx)).collect();
-        // gnistor runt det som poppar
-        let mut gnistor: Vec<Svgr<'a>> = vec![];
-        for i in 0..7 {
-            let t0 = ord(i) - 0.25; if t < t0 || t > t0 + 1.2 { continue; }
-            let (mitt, r) = match i {
-                0..=3 => { let p = self.plats(k, self.djur_x[i], Z_DJUR); ([p.0, p.1 - 0.5 * HOJD[i] * p.2], 0.55 * HOJD[i].max(0.3) * p.2) }
-                4 => (SOL, 170.),
-                5 => { let p = self.plats(k, self.trad_x, Z_TRAD); ([p.0, p.1 - 0.72 * TRAD_H * p.2], 0.5 * TRAD_H * p.2) }
-                _ => { let p = self.plats(k, self.vatten_x, Z_VATTEN); ([p.0, p.1 - 40.], 190.) }
-            };
-            gnistor.push(kr::glimt(t, t0, mitt, r, 6, 40.));
-        }
         let c = self.ute.nalle_px(k, xb as f32);
         let iris = kritiris(t, T_IRIS - 2.0, [c[0] + 40., c[1] - 130.]);   // mitt i ansiktet
         let fro = (t * 6.).floor() as i64 % 97 + 1;
@@ -255,7 +253,6 @@ impl Video for SlutFilm {
             <g filter="url(#boil-slut)">{langt}{self.tuvor(k, -0.7, 0.33, 0.8)}{trad}{djur}{vatten}</g>
             {buss}
             <g filter="url(#boil-slut)">{self.tuvor(k, 0.16, 0.17, 1.)}</g>
-            {gnistor}
             {iris}
         </svg>)
     }

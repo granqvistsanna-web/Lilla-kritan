@@ -33,7 +33,7 @@ impl Video for Prov {
     }
 }
 
-const SITTER: usize = 6;
+const SITTER: usize = 8;
 
 fn bygg(r: &Frukt, g: &Value) -> (Ansikte, Pose) {
     let (typ, a) = (g[0].as_str().unwrap(), g[1].as_f64().unwrap_or(0.));
@@ -70,14 +70,14 @@ fn main() -> ExitCode {
     let (mut fall, mut varst) = (vec![], 0f64);
     for c in j["fall"].as_array().expect("fall") {
         let (f, p) = bygg(&frukt, &c["gen"]);
-        let d = skill(&json!(f), &c["f"]).max(skill(&json!(p.bas), &c["p"]));
+        let d = skill(&json!(f.bas), &c["f"]).max(skill(&json!({ "tar": f.tar }), &c["f"])).max(skill(&json!(p.bas), &c["p"]));
         if d > 1e-9 { eprintln!("TAL SKILJER {}: {d}", c["n"]); }
         varst = varst.max(d);
         fall.push((f, p));
     }
     eprintln!("tal: {} fall, största skillnad {varst:.1e}", fall.len());
     for u in ["glad", "forvanad"] {
-        for k in [0., 0.5, 1.] { fall.push((frukt.uttryck(u), frukt.blanda_pose(&frukt.pose0(), &frukt.pose("sitter"), k))); }
+        for k in [0., 0.2, 0.5, 1.] { fall.push((frukt.uttryck(u), frukt.blanda_pose(&frukt.pose0(), &frukt.pose("sitter"), k))); }
     }
     let video = Prov { frukt, fall };
     let media = FruktMedia::new().expect("media");

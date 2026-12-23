@@ -4,6 +4,8 @@
 use fframes_dylib as _;
 #[path = "../../fika/src/farg.rs"]
 mod farg;
+#[path = "../../../stopp/src/gulkrita.rs"]
+mod gulkrita;
 mod docka; mod fonster; mod rost; mod ute;
 use fframes::{cli, EncoderOptions, RenderOptions, Video};
 use fframes_skia_renderer::{metal::SkiaMetalCtx, SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig};

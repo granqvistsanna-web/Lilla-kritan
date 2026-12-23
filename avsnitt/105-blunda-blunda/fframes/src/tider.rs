@@ -10,8 +10,13 @@ pub fn bump(a: f64, b: f64, t: f64, r: f64) -> f64 { mjuk((t - a) / r) * mjuk((b
 pub fn reser(k: f64) -> f64 { let k = k01(k) - 1.; 1. + 1.9 * k.powi(3) + 0.9 * k * k }
 /// en halv sinusbåge: 0 → 1 → 0 på d s från a
 pub fn bage(t: f64, a: f64, d: f64) -> f64 { (PI * k01((t - a) / d)).sin() }
-/// tyngden på slaget: ±1, varannat slag
-pub fn tyngd(x: f64) -> f64 { (PI / 2. * (PI * x).cos()).sin() }
+/// tyngden på slaget: ±1, varannat slag. En ren våg (förut nästan fyrkantig: den stod still och kastade sig över, Sanna 2026-12-23 "more smooth animation")
+pub fn tyngd(x: f64) -> f64 { (PI * x).cos() }
+/// 0 → 1 från a på inn s, 1 → 0 från b på ut s
+pub fn lucka(t: f64, a: f64, inn: f64, b: f64, ut: f64) -> f64 { mjuk((t - a) / inn) * (1. - mjuk((t - b) / ut)) }
+/// refrängernas blundande [börjar sluta sig, börjar öppna sig]: ögonen sluts mjukt på första "blunda" och är slutna genom det andra (då lutar huvudet).
+/// 40,45 och 89,75 är strax efter ett klipp, så att ögonen aldrig klipps halvöppna; 149,55 likaså
+const BLUND: [[f64; 2]; 6] = [[37.85, 40.45], [50.15, 52.35], [87.15, 89.75], [99.45, 101.65], [136.9, 139.17], [149.55, 151.55]];
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -42,11 +47,13 @@ impl Takt {
     pub fn narmast(&self, s: f64) -> f64 { self.slag.iter().copied().reduce(|a, b| if (b - s).abs() < (a - s).abs() { b } else { a }).unwrap() }
 
     // refrängens koreografi (samma varje gång): blunda → blundar, blunda → blundar och lutar huvudet, god natt → månen ler och nickar
-    pub fn blundar(&self, t: f64) -> bool { self.refr.iter().any(|r| r.blunda.iter().any(|a| t > a - 0.05 && t < a + 0.85)) }
-    pub fn lutar(&self, t: f64) -> f64 { self.refr.iter().flat_map(|r| [r.blunda[1], r.blunda[3]]).map(|a| bump(a - 0.35, a + 1.55, t, 0.7)).sum::<f64>().min(1.) }
+    /// hur slutna ögonen är, 0–1: ögonlocken glider ner på 0,45 s och upp på 0,6 s
+    pub fn blundar(&self, t: f64) -> f64 { BLUND.iter().map(|&[a, b]| lucka(t, a, 0.45, b, 0.6)).fold(0., f64::max) }
+    pub fn lutar(&self, t: f64) -> f64 { self.refr.iter().flat_map(|r| [r.blunda[1], r.blunda[3]]).map(|a| bump(a - 0.5, a + 2.2, t, 1.)).sum::<f64>().min(1.) }
     pub fn godnatt(&self, t: f64) -> f64 { self.refr.iter().flat_map(|r| r.godnatt).map(|a| bump(a - 0.2, a + 2., t, 0.5)).sum::<f64>().min(1.) }
 }
-pub fn blink(t: f64, f: f64) -> bool { (t + f) % 3.7 < 0.13 || (t + f) % 9.1 > 8.97 }
+/// en mjuk blinkning, 0–1: ner på 0,15 s, upp på 0,22 s
+pub fn blink(t: f64, f: f64) -> f64 { [(t + f) % 3.7, (t + f) % 9.1 - 8.68].map(|u| if (0. ..0.42).contains(&u) { mjuk(u / 0.15).min(mjuk((0.42 - u) / 0.22)) } else { 0. }).into_iter().fold(0., f64::max) }
 /// örat rycker till: ut, in, ut
 pub fn ryck(t: f64, tt: &[f64]) -> f64 { tt.iter().filter(|&&a| t > a && t < a + 0.8).map(|a| bage(t, *a, 0.8) * (3. * PI * (t - a) / 0.8).sin()).sum() }
 

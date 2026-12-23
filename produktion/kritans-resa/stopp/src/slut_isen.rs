@@ -6,7 +6,7 @@ use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
 use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
-use kritan::{bild::kritiris, kritan_ritar as kr};
+use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
 /// Malins repliker 43–56, längden (s)
@@ -54,7 +54,7 @@ const VAL_HEL: f64 = 0.4;
 /// hejdå-bilden: bussens plats i bild, och djurens fötter
 const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 850.;
-const SAMLAD: [f64; 4] = [0., 105., 1590., 440.];
+const SAMLAD: [f64; 4] = [0., 124., 1590., 440.];
 /// havet: bredd och höjd (m), vattenlinjens läge under överkanten; vid stoppet börjar det till höger om bussen
 const HAV: [f64; 2] = [1.5, 0.125];
 const HAV2_X: f64 = 0.91;
@@ -77,7 +77,7 @@ fn hel_x(f: f64) -> f64 { buss_x(SLUT) + (960. - HEL_X) * HEL_D as f64 / f }
 pub struct SlutIsen { ute: VagenIn, djur: [StoppFilm; 4], bjorn_liten: StoppFilm, x: [f64; 4], samlad: [f64; 4], hav: [f64; 2], flak: f64, berg: f64 }
 
 /// gul kritkontur på ordet: orden ligger tätt, så den går en och en halv gång så fort och är borta till nästa. s: skalan
-fn gul(i: usize, t: f64, s: f64) -> [f64; 2] { if gulkrita::pa() { [1.5 * (t - ORD[i] + 0.25), 12. / s] } else { [0.; 2] } }
+fn gul(i: usize, t: f64, s: f64) -> [f64; 2] { [1.5 * (t - ORD[i] + 0.25), 12. / s] }
 
 impl SlutIsen {
     pub fn new() -> Self {
@@ -241,15 +241,6 @@ impl Video for SlutIsen {
         // drivorna vid räven och isbjörnen
         let drivor = if t < K_HEL { fframes::svgr!(<g>{self.sak(k, "isen-driva-hog.png", 579. / 468., self.x[1] - 0.17, -0.42, 0.17, ctx)}{self.sak(k, "isen-driva-lag.png", 601. / 212., self.x[3] + 0.26, -0.42, 0.15, ctx)}</g>) } else { Svgr::empty() };
         let djur: Vec<Svgr<'a>> = [0, 3, 1].iter().map(|&i| self.djuret(i, t, k, ctx)).collect();
-        let gnistor: Vec<Svgr<'a>> = (0..7).filter(|_| !gulkrita::pa()).filter(|&i| t >= ORD[i] - 0.25 && t < ORD[i] + 1.).map(|i| {
-            let (mitt, r) = match i {
-                0 | 1 | 3 => { let p = self.plats(k, self.x[i], Z_DJUR); ([p.0, p.1 - 0.5 * HOJD[i] * p.2], 0.6 * HOJD[i].max(0.3) * p.2) }
-                2 => { let p = self.plats(k, self.x[2], Z_HAV); ([p.0, p.1 - 0.2 * p.2], 400.) }
-                4 => ([1330., 250.], 260.),
-                5 => ([bp[0], bp[1] - 0.55 * bh], 0.6 * bh),
-                _ => { let p = self.plats(k, self.flak, Z_HAV); ([p.0, p.1 - 20.], 230.) }
-            };
-            kr::glimt(t, ORD[i] - 0.25, mitt, r, 6, 40.) }).collect();
         let c = self.ute.nalle_px(k, xb as f32);
         let iris = kritiris(t, T_IRIS - 2.0, [c[0] + 40., c[1] - 130.]);
         // i närbilderna snöar det bakom bussen, utanför rutorna
@@ -270,7 +261,6 @@ impl Video for SlutIsen {
             {buss}
             <g filter="url(#boil-slut)">{self.hogar(k, 0.2, 0.36, 0.036, ctx)}</g>
             {if nara { Svgr::empty() } else { self.sno(t, ctx) }}
-            {gnistor}
             {iris}
         </svg>)
     }

@@ -171,21 +171,25 @@ pub struct Boken {
 }
 
 impl Boken {
-    pub fn new() -> Self {
+    /// `sprak`: None = svenska, annars data/*-<sprak>.json (fframes/rader-v2.mjs --sprak)
+    pub fn new(sprak: Option<&str>) -> Self {
+        let x = sprak.map_or(String::new(), |s| format!("-{s}"));
         let dir = env!("CARGO_MANIFEST_DIR");
         let data = format!("{dir}/data");
         let las = |f: &str| std::fs::read_to_string(format!("{data}/{f}")).unwrap_or_else(|_| panic!("data/{f}"));
-        let (rader, mal) = (las("rader.json"), las("mal.json"));
+        let (rader, mal) = (las(&format!("rader{x}.json")), las(&format!("mal{x}.json")));
         let td = Tider::las(&rader, &mal);
-        let ljud = ljud::las(&ljud_lista(&td, &rader, &mal), ROT);
+        let ljud = ljud::las(&ljud_lista(&td, &rader, &mal, sprak), ROT);
         let mut v = Varld::las(&data);
         let dal = Dal::ny(&mut v, &data);
         if let Some(b) = v.json["bakgrund"].as_str() { v.scen.background = Background::Color(hex(b)); }
         // v6 (Sanna: "remove sun"): solen och dess strimmor är borta hela filmen
         for n in ["solen", "strimma 0", "strimma 1", "strimma 2"] { if let Some(id) = v.finns(n) { v.scen[id].visible = false; } }
+        let ny_titel = sprak.map(|_| v.byt_titel(&format!("{data}/titel{x}"), &["titel"])[0]);
         let h = |n: &str| v.hitta(n);
         let (titel, bron, aggskugga, kontakt, blad, molnskugga, boet, kant) =
             (h("titel"), h("bron"), h("äggets skugga"), h("lila dinons skugga"), h("bladet"), h("molnskuggan"), h("boet"), h("boets kant"));
+        let titel = ny_titel.unwrap_or(titel);
         let bokstaver = v.scen[titel].children().to_vec();
         let bron_flik = v.scen[bron].children().iter().copied().find(|&c| v.scen[c].as_mesh().is_some());
         let ringar = [h("vattenring 0"), h("vattenring 0.35")];
@@ -475,7 +479,7 @@ fn oga(o: Oga) -> fyrben::Oga { match o { Oga::Oppen => fyrben::Oga::Oppen, Oga:
 fn mun(m: Mun) -> fyrben::Mun { match m { Mun::Le => fyrben::Mun::Le, Mun::O => fyrben::Mun::O, Mun::Gap => fyrben::Mun::Gap } }
 /// GLIMT: [vilket sken, när]
 fn glimtar(td: &Tider) -> [(&'static str, f64); 6] {
-    [("agg", td.aggfyll[1] + 0.05), ("bo", td.s("09") + 0.1), ("bro", td.brofyll[1] + 0.05), ("bo", td.s("16") + 0.1), ("bro", td.s("30") + 0.3), ("bo", td.s("30") + 1.3)]
+    [("agg", td.aggfyll[1] + 0.05), ("bo", td.s("09") + 0.1), ("bro", td.brofyll[1] + 0.05), ("bo", td.s("16") + 0.1), ("bro", td.s("30") + 0.3), ("bo", td.s("30") + td.bo30)]
 }
 fn gplats(td: &Tider, n: &str) -> Vec3 {
     match n { "agg" => v3(XE0, Y0 + EB, ZE + 0.02), "bo" => v3(BO.0, Y0 + 0.17, BO.1 + 0.06), _ => v3(BL.0, Y0 + td.dack * 0.6, BL.1 + 0.02) }
@@ -525,9 +529,9 @@ fn kritan_099(td: &Tider, v: &Varld, mal: &str, kam: &[Kam]) -> Kritan<'static> 
 }
 
 /// ljudet (boken.js): raderna utan de ljud som följer rörelsen här (BORT), ritljudet per teckning och EXTRA (hopp, rull, knarr, duns, pip, pop, mattan)
-fn ljud_lista(td: &Tider, rader: &str, mal: &str) -> String {
+fn ljud_lista(td: &Tider, rader: &str, mal: &str, sprak: Option<&str>) -> String {
     use serde_json::json;
-    let niv: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/data/nivaer.json")).expect("data/nivaer.json (rader-v2.mjs)")).unwrap();
+    let niv: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(format!("{}/data/nivaer{}.json", env!("CARGO_MANIFEST_DIR"), sprak.map_or(String::new(), |s| format!("-{s}")))).expect("data/nivaer.json (rader-v2.mjs)")).unwrap();
     let vol = |f: &str| 0.7 * niv[f].as_f64().unwrap_or(1.) / 0.4;
     let bort = |id: &str, f: &str| { let p: &[&str] = match id { "05" => &["hopp-mjuk/", "rar-hej/"], "07" => &["rull/"], "14" => &["rull/", "tra-knarr/"], "15" => &["duns/"],
         "21b" => &["pip-dino/"], "24a" | "24b" => &["pop/"], "33" => &["hopp-mjuk/"], _ => &[] }; p.iter().any(|x| f.starts_with(x)) };
@@ -558,7 +562,7 @@ fn ljud_lista(td: &Tider, rader: &str, mal: &str) -> String {
     extra.extend(td.tal.iter().enumerate().map(|(i, &t)| e_(t, &format!("pop/pop-{}", i % 4 + 1), 0.3)));
     let matta = rj["MATTA"][0].as_str().unwrap().trim_end_matches(".m4a").to_string();
     extra.push(med(e_(s("02"), &matta, m_vol(rader)), json!({ "langd": td.duration - s("02"), "loop": true, "fadeIn": 2, "fade": 2.5 })));
-    let ut = ljud::ur_rader(&rj.to_string(), None, &vol, &rit, extra);
+    let ut = ljud::ur_rader(&rj.to_string(), sprak, &vol, &rit, extra);
     // mattan med volym 0 (starta får matta [fil, 0]) behövs inte
     let mut v: Vec<serde_json::Value> = serde_json::from_str(&ut).unwrap();
     v.retain(|x| x["vol"].as_f64().unwrap() > 0.);
@@ -568,12 +572,12 @@ fn ljud_lista(td: &Tider, rader: &str, mal: &str) -> String {
 pub fn ljud_json() -> String {
     let d = concat!(env!("CARGO_MANIFEST_DIR"), "/data");
     let (r, m) = (std::fs::read_to_string(format!("{d}/rader.json")).unwrap(), std::fs::read_to_string(format!("{d}/mal.json")).unwrap());
-    ljud_lista(&Tider::las(&r, &m), &r, &m)
+    ljud_lista(&Tider::las(&r, &m), &r, &m, None)
 }
 /// MATTA[1] i rader.json (mattans volym i EXTRA)
 fn m_vol(rader: &str) -> f64 { let v: serde_json::Value = serde_json::from_str(rader).unwrap(); v["MATTA"][1].as_f64().unwrap() }
 
-impl Default for Boken { fn default() -> Self { Self::new() } }
+impl Default for Boken { fn default() -> Self { Self::new(None) } }
 impl std::fmt::Debug for Boken { fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { f.write_str("Boken") } }
 
 impl Video for Boken {

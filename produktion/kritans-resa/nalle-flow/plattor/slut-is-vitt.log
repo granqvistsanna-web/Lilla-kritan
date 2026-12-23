@@ -19,15 +19,15 @@ warning: linker stderr: ld: ignoring file '/Applications/Xcode.app/Contents/Deve
   = note: `#[warn(linker_messages)]` on by default
 
 rendering 1325 frames
-frames 133/1325 (10%) 1.0s
-frames 265/1325 (20%) 1.9s
-frames 398/1325 (30%) 3.5s
-frames 530/1325 (40%) 4.5s
-frames 663/1325 (50%) 5.6s
-frames 795/1325 (60%) 7.1s
-frames 928/1325 (70%) 8.1s
-frames 1060/1325 (80%) 9.2s
-frames 1193/1325 (90%) 11.5s
-frames 1325/1325 (100%) 12.5s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/slut-is-vitt.mp4 in 15.2s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/slut-is-vitt.mp4 frames 0..1325 (0.00s..44.17s) 1920x1080 in 15.2s
+frames 133/1325 (10%) 5.7s
+frames 265/1325 (20%) 7.2s
+frames 398/1325 (30%) 8.5s
+frames 530/1325 (40%) 12.2s
+frames 663/1325 (50%) 16.3s
+frames 795/1325 (60%) 20.4s
+frames 928/1325 (70%) 23.8s
+frames 1060/1325 (80%) 26.7s
+frames 1193/1325 (90%) 29.6s
+frames 1325/1325 (100%) 33.1s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/slut-is-vitt.mp4 in 40.1s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/slut-is-vitt.mp4 frames 0..1325 (0.00s..44.17s) 1920x1080 in 40.1s

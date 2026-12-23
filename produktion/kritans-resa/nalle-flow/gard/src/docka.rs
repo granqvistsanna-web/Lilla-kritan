@@ -1,5 +1,6 @@
 //! Bondgårdens djur (108): dockorna ur assets/rekvisita/{ko,gris,hona,lamm}-fyra, ansiktet mot oss. Delarna har egen vit kant och läggs hela
 //! ovanpå varandra med stoppens skugga (`hela` i ../../../stopp). Huvudet kan också sänkas (kon äter) och kroppen luta över benen (hönan pickar).
+use crate::gulkrita;
 use fframes::{FFramesContext, Svgr};
 use serde_json::Value;
 
@@ -8,8 +9,10 @@ pub struct Lage { pub andas: f64, pub skala: f64, pub huvud: f64, pub hdx: f64, 
     /// ögonen 1 öppna, 0 blundar
     pub bl: f64, pub glad: f64, pub gap: f64, pub mdx: f64,
     /// grästussen i munnen 0–1, leran på nosen 0–1
-    pub tuss: f64, pub prick: f64 }
-impl Default for Lage { fn default() -> Self { Lage { andas: 0., skala: 1., huvud: 0., hdx: 0., hdy: 0., ora: 0., svans: 0., ben: [0.; 4], lut: 0., ned: 0., bl: 1., glad: 0., gap: 0., mdx: 0., tuss: 0., prick: 0. } } }
+    pub tuss: f64, pub prick: f64,
+    /// gul kritkontur på ordet: s sedan den började, och bredden i bildens px (../../../stopp/src/gulkrita.rs)
+    pub gul: [f64; 2] }
+impl Default for Lage { fn default() -> Self { Lage { andas: 0., skala: 1., huvud: 0., hdx: 0., hdy: 0., ora: 0., svans: 0., ben: [0.; 4], lut: 0., ned: 0., bl: 1., glad: 0., gap: 0., mdx: 0., tuss: 0., prick: 0., gul: [-1., 17.] } } }
 
 pub struct Docka { pub namn: &'static str, rigg: Value,
     /// mitten mellan fötterna (riggens px), nosens vänsterkant och högerkanten, höjden över marken
@@ -48,7 +51,7 @@ impl Docka {
         let bild = |d: &str, tr: &str, f: &str| ctx.get_image(&format!("{}-{d}.png", self.namn)).map(|im| fframes::svgr!(<image href={im.href()} transform={tr.to_string()} width="1024" height="1024" filter={f.to_string()} />));
         let mid = format!("{}-mask", self.namn);
         let mask: Vec<Svgr<'a>> = lager.iter().filter_map(|(d, tr)| bild(d, tr, "")).collect();
-        let mut delar: Vec<Svgr<'a>> = vec![];
+        let mut delar: Vec<Svgr<'a>> = vec![gulkrita::kontur(self.namn, lager.iter().filter_map(|(d, tr)| bild(d, tr, "")).collect(), l.gul[0], l.gul[1] / s, [512., 560.], [0., 0., 1024., 1024.])];
         for (i, (d, tr)) in lager.iter().enumerate() {
             if i > 0 && d != "vinge" { delar.push(fframes::svgr!(<g mask={format!("url(#{mid})")}>{bild(d, tr, "url(#lskugga)")}</g>)); }
             if let Some(b) = bild(d, tr, "") { delar.push(b); }

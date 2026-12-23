@@ -36,6 +36,8 @@ En omgång efter engelskan, med samma filmer och samma växel i koden. 080 är r
 - **Polska:** Julia, `kanal-pl/ordlista.md`, fristående granskning, `qa-uttal.py --sprak pl`.
 - **Äldre att ta igen:** 066 har tyskt manus och inspelad röst men ingen film. På polska finns manus utan film till 022, 023, 029, 052–057, 059–063, 067 och 068. De är billigare att börja med än nya manus.
 
+**Engelska titlar:** valda av Sanna 23 dec: 099 *The Dino and the Egg*, 091 *The Puppy Builds a Playground*, miniatyren till 103 *Learn 10 Action Words*. Förslag i förhandsvisningarna, inte godkända än: 093 *Good Night, Farm*, 100 *The Rolling Ball*.
+
 **Uppdelning 23 dec:** de äldre luckorna (polska 022–068 och 046, tyska 066 och 022–059) görs i sessionen *Translated video versions workflow*. Filmerna i tabellen ovan görs härifrån. Delade filer får bara små tillägg och läses precis före ändring.
 
 ## Väntar

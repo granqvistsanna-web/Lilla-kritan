@@ -2,7 +2,7 @@
 02-vad-blir-det  [curious] Hmm… co to będzie?
 03-en-tandborste  [happy] Och! Szczoteczka do zębów!
 04-hej-raven  [happy] Cześć, lisku!
-05-hur-mar-du  [cheerful] Jak się masz?
+05-hur-mar-du  [cheerful] Co słychać?
 06-vad-roligt  [happy] Dobrze? To się cieszę!
 07-bla-bar  [surprised] Ojej! Masz niebieskie ząbki!
 08-atit-blabar  [curious] Jadłeś jagody?

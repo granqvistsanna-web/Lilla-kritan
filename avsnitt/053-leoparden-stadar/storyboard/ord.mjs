@@ -9,4 +9,6 @@ export const ORD = {
   // 31 / 34 / 39 (längd 2,93 / 2,84 / 2,72 + pausen 0,6), "Oh!" 1,88 s in i 35, circle / square / triangle 0,08 / 0,78 / 1,55 s in i 41
   // (glimten 0,15 s efter ordets början, som på svenska)
   en: { plopp: { 31: 1.10, 34: 1.11, 39: 1.07 }, oj: 1.88, glimt: [0.53, 1.23, 2.0] },
+  // tyska: inte mätt än. Byt gettern mot { plopp, oj, glimt } när rösten finns (whisper -ml 1 + silencedetect)
+  get de() { throw new Error('053: tyska ordtider saknas i storyboard/ord.mjs (ORD.de)'); },
 };

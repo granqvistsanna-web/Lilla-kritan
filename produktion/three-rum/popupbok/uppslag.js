@@ -378,7 +378,7 @@ export const iFov = ([pos, mal, fov], ny) => !ny || ny === fov ? [pos, mal, fov]
 export const BOKVYER = { bord: () => [v3(-0.3, 2.55, 4.1), v3(0, 0.25, -0.1), 32], slut: () => [v3(-0.15, 1.45, 2.45), v3(0, 0.2, -0.1), 32] };   // den stängda boken; boken stängs
 // fovGlid: en glidning går mjukt över till nästa vys egen fov (dolly-zoom: kameran flyttas längs blicken så att målet behåller sin storlek,
 // inget zoomhopp i första rutan). Utan den behåller nästa vy förra vyns fov hela vyn (063:s trädvy fov 21 blev 32).
-export function kamera(cam, vyerna, { blur, lyft = () => 0, fovGlid = false, kort = {} }) {
+export function kamera(cam, vyerna, { blur, lyft = () => 0, fovGlid = false, kort = {}, sikte = [] }) {
   const VY = { ...BOKVYER, ...vyerna };
   // kort: { vy: [dx, bak] } bara i ?short (stående): målet och kameran i sidled dx, och kameran bak × längre från målet, så att figuren och saken ryms (081, Sanna 2026-12-18)
   if (SHORT) for (const [n, [dx = 0, bak = 1]] of Object.entries(kort)) { const f = VY[n]; VY[n] = g => { const v = f(g); v[0].sub(v[1]).multiplyScalar(bak).add(v[1]); v[0].x += dx; v[1].x += dx; return v; }; }
@@ -404,6 +404,17 @@ export function kamera(cam, vyerna, { blur, lyft = () => 0, fovGlid = false, kor
     const ny = lerp(v.fov, v.fovTill, mjuk((t - v.t) / (v.fovSlut - v.t))), dir = cam.getWorldDirection(v3()), d = v.mal.clone().sub(cam.position).dot(dir);
     cam.position.addScaledVector(dir, d * (1 - Math.tan(v.fov * Math.PI / 360) / Math.tan(ny * Math.PI / 360)));
     cam.fov = ny; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  }
+  // sikte: [[filmtid, x, bak], …] bara i ?short (kräver fovGlid): det som ska stå mitt i den stående bilden, x = andel av 16:9-bildens bredd (0,5 = mitten,
+  // läs av den i filmen), bak × längre från målet (den stående bilden visar 0,316 × bak av bredden). Mjukt mellan raderna, rakt byte där filmen klipper (075–078, 2026-12-23).
+  function sikta(t) {
+    if (!SHORT || !sikte.length) return;
+    const i = sikte.findLastIndex(r => r[0] <= t), a = sikte[Math.max(0, i)], b = sikte[i + 1] ?? a;
+    const klipp = VYER.findLast((w, j) => w.t > a[0] && w.t <= b[0] && w.rorelse !== 'glid' && VYER[j - 1]?.rorelse !== 'glid');
+    const e = b === a || i < 0 ? 0 : klipp ? +(t >= klipp.t) : mjuk((t - a[0]) / (b[0] - a[0])), x = lerp(a[1], b[1], e), bak = lerp(a[2], b[2], e);
+    const v = VYER[Math.max(0, VYER.findLastIndex(w => w.t <= t))], dir = cam.getWorldDirection(v3()), d = v.mal.clone().sub(cam.position).dot(dir);
+    cam.position.addScaledVector(v3().setFromMatrixColumn(cam.matrixWorld, 0), (x - 0.5) * 2 * d * Math.tan(cam.fov * Math.PI / 360) * 16 / 9).addScaledVector(dir, d * (1 - bak));
+    cam.updateMatrixWorld();
   }
   return { VY, VYER, platser, vy, glid, P0,
     // skärpan vid t (till djupskarpa().fokus): vyns mål och oskärpa, i en glidning tonade från förra vyns (annars ett skärpehopp i första rutan)
@@ -444,7 +455,7 @@ export function kamera(cam, vyerna, { blur, lyft = () => 0, fovGlid = false, kor
     // kritirisen sluter sig runt C från t (prov ?slut=ut: figuren vinkar framför den stängda boken, Sanna 2026-12-06)
     irisVid(t, C, ring, o) { IRIS = { t: t - (o?.iris ?? SLUTET.iris)[0], C, ring, o }; },   // ring: radien, när två figurer ska få plats, o: egna tider och len ring (082)
     plan(langd) { LANGD = langd; VYER.sort((a, b) => a.t - b.t); const pk = kameraplan({ cam, canvas: $('bild'), platser, vyer: VYER, langd });
-      const pk2 = fovGlid ? { ...pk, rita: (t, bild) => pk.rita(t, () => { fovJustera(t); return bild(); }) } : pk;
+      const pk2 = fovGlid ? { ...pk, rita: (t, bild) => pk.rita(t, () => { fovJustera(t); sikta(t); return bild(); }) } : pk;
       return IRIS ? { ...pk2, rita: async (t, bild) => { const r = await pk2.rita(t, bild); kritiris(t - IRIS.t, IRIS.C, cam, t, IRIS.ring, IRIS.o); return r; } } : pk2; } };
 }
 

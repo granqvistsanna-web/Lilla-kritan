@@ -1,0 +1,37 @@
+02-stor-grasmatta  [happy] Look at all that green grass!
+03-hej-hunden  [happy] Hi there, little puppy!
+04-bygga-nagot  [curious] What's that, puppy? Are you going to build something?
+05-hunden-tanker  [curious] Hmm… what's the puppy thinking about?
+06-en-lekplats  [happy] A playground! With a sandbox and a slide!
+07-hur-bygga  [curious] Wow! How can one little puppy build all that?
+t1-kritan-ritar  [curious] Look! The crayon is drawing something for the puppy!
+t2-en-telefon  [happy] A phone! Thank you, crayon!
+t3-hunden-ringer  [happy] Good idea! Let's call for help!
+08-hor-du  [curious] Do you hear that?
+09-stor-skopa  [curious] Who has a great big scoop?
+10-en-gravskopa  [happy] An excavator!
+11-hej-gravskopan  [warm] Hi, excavator! We need a hole for the sandbox. Can you dig right here?
+15-bra-gravskopan  [happy] What a nice big hole! Good job, excavator!
+g2-langa-gafflar  [curious] Who has two long forks?
+g3-en-gaffeltruck  [happy] A forklift!
+g4-hej-gaffeltrucken  [warm] Hi, forklift! Can you put the frame around the hole?
+g6-bra-gaffeltrucken  [happy] A perfect fit! Thank you, forklift!
+16-vem-piper  [curious] Listen! Who's going beep-beep?
+17-stort-flak  [curious] Who's bringing a big load of sand?
+18-en-lastbil  [happy] A dump truck!
+21-en-sandlada  [happy] Ta-da! A sandbox!
+22-bra-lastbilen  [happy] So much sand! Good job, dump truck!
+23-sa-tung  [warm] Oof! That slide is so heavy!
+25-lang-arm  [curious] Who has a long arm and a hook?
+26-en-kran  [happy] A crane!
+27-hej-kranen  [warm] Hi, crane! Can you lift the slide?
+31-bra-kranen  [happy] Just the right spot! Thank you, crane!
+32-lekplatsen-klar  [happy] The playground is all done!
+33-ska-hunden-aka  [curious] Want to go down the slide, puppy?
+36-en-tva-tre-fyra  [happy] One, two, three, four! Excavator, forklift, dump truck, and crane!
+37-rolig-dag  [warm] What a fun day!
+38-en-gang-till  [curious] What's that, puppy? You want to slide again?
+39-vad-kul  [happy] Yay! One more slide!
+40-da-sager-vi-hej-da  [warm] First, let's say goodbye.
+41-hej-da-fordonen  [warm] Bye, excavator! Bye, forklift! Bye, dump truck! Bye, crane!
+42-hej-da-hunden  [happy] And bye-bye, little puppy! See you soon!

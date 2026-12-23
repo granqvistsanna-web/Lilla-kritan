@@ -9,11 +9,21 @@
 //   node avsnitt/091-leoparden-bygger-en-lekplats-i-boken/fframes/rader-v2.mjs   → data/rader.json, data/nivaer.json
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { RADER as V1, ROST as V1ROST, MATTA, ROSTMAPP, LUCKA, VID_RUTSCH } from '../storyboard/rader.mjs';
 const HAR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname;
 const langd = f => +(+spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }).stdout).toFixed(2);
-const ROST = readFileSync(HAR + '../rost.txt', 'utf8').split('\n').filter(r => r.trim()).map(r => {
-  const [fil, ...t] = r.trim().split(/\s+/); return [fil, langd(`${ROT}assets/ljud/roster/${ROSTMAPP}/${fil}.m4a`), t.join(' ').replace(/^\[[a-z]+\] /, '')]; });
+// --sprak en: det språkets rost.txt, röster (<ROSTMAPP>-en) och ordtider → data/*-en.json. Utan flaggan skrivs den svenska filmens filer
+const SPRAK = process.argv.includes('--sprak') ? process.argv[process.argv.indexOf('--sprak') + 1] : null, X = SPRAK ? `-${SPRAK}` : '';
+const ROSTMAPP = 'hunden-bygger-en-lekplats';
+// orden som bilden väntar på, s in i ljudfilen (whisper + ansatserna, 2026-12-23): sandlådan och rutschkanan (06), ett–fyra (36), fordonens namn (41)
+const ORDTID = { en: { DROM: [1.85, 3.10], TAL: [0.06, 0.68, 1.28, 1.82], HEJDA: [0.4, 2.1, 3.65, 5.1] } };
+const DROM = SPRAK ? ORDTID[SPRAK].DROM : [1.41, 2.29];
+// hundens ljud som säger ord på svenska (vov-ja hörs som "Yeah!" och står kvar, som 042)
+const HUNDLJUD = { en: { 'vov-hej/vov-hej-1': 'vov-hej-en/vov-hej-3', 'vov-hej/vov-hej-4': 'vov-hej-en/vov-hej-3', 'vov-hejda/vov-hejda-1': 'vov-hejda-en/vov-hejda-1' } };
+const ROST = readFileSync(HAR + (SPRAK ? `../${SPRAK}/rost.txt` : '../rost.txt'), 'utf8').split('\n').filter(r => r.trim()).map(r => {
+  const [fil, ...t] = r.trim().split(/\s+/); return [fil, langd(`${ROT}assets/ljud/roster/${ROSTMAPP}${X}/${fil}.m4a`), t.join(' ').replace(/^\[[a-z]+\] /, '')]; });
+if (SPRAK && !ORDTID[SPRAK]) throw new Error('ordtider saknas för ' + SPRAK);
+globalThis.SPRAKET = SPRAK ? { langd: Object.fromEntries(ROST.map(r => [r[0], r[1]])), ...ORDTID[SPRAK] } : undefined;
+const { RADER: V1, ROST: V1ROST, MATTA, LUCKA, VID_RUTSCH } = await import('../storyboard/rader.mjs');
 const N = nr => { const i = ROST.findIndex(r => r[0].startsWith(nr + '-')); if (i < 0) throw new Error('ingen replik ' + nr); return i + 1; };
 const L = nr => ROST[N(nr) - 1][1], M = (nr, s) => [N(nr), s];
 const GLES = 1.1, GISS = 3.0, FX = (n, i = 1) => `${n}/${n}-${i}`, F = n => `fordon/${n}-1`;
@@ -46,7 +56,7 @@ const RADER = [
   { id: '05', d: 1.7 + L('05') + GISS, malin: [M('05', 1.7)], ljud: [[FX('pop', 2), 0.3, 0.3], [FX('pop', 3), 0.55, 0.3], [FX('moln-puff', 1), 0.8, 0.4]],
     st: { ...stat('05'), ritning: 0, sand: null, kritan: 0, vy: 'drom', leo: hund('tanker') } },
   // teckningarna i bubblan blir riktiga på orden (sandlåda 1,41, rutschkana 2,29 in i repliken)
-  v1('06', { ljud: [[FX('pop', 1), 0.8 + 1.41, 0.4], [FX('pop', 4), 0.8 + 2.29, 0.4], ['vov-pip/vov-pip-1', 0.8 + L('06') + 0.1, 0.7]], st: { vy: 'drom', leo: hund('glad'), kritan: 0 } }),
+  v1('06', { ljud: [[FX('pop', 1), 0.8 + DROM[0], 0.4], [FX('pop', 4), 0.8 + DROM[1], 0.4], ['vov-pip/vov-pip-1', 0.8 + L('06') + 0.1, 0.7]], st: { vy: 'drom', leo: hund('glad'), kritan: 0 } }),
   v1('07', { ljud: [[FX('pop', 2), 0.05, 0.3], ['vov-gullig/vov-gullig-5', 0.3, 0.7]], st: { vy: 'nara', leo: hund('undrar') } }),
   // kritan ritar en telefon bredvid hunden (ritljudet läggs av Rust, i loop under ritandet)
   { id: 't1', d: 0.5 + L('t1') + 3.3, malin: [M('t1', 0.5)], ljud: [], st: { ...stat('07'), ritning: 0, sand: null, vy: 'telefon', leo: hund('tittar'), kritan: 1 } },
@@ -96,10 +106,11 @@ const RADER = [
 // i sandlådan: mitt i lådan och framför kortet, framkanten (video.rs) skymmer fötterna (Sanna 2026-12-18 091-sandlada "dog is behind the sandlåda, should be inside it")
 for (const r of RADER) { const l = r.st.leo; if (l && l[1] === -0.42 && l[2] === 0.095) r.st = { ...r.st, leo: [l[0], ...SANDPLATS] }; }
 for (const r of RADER) { const l = r.st.leo; if (l && l[1] === 0.52) r.st = { ...r.st, leo: [l[0], 0.42, ...l.slice(2)] }; else if (l && l[1] === 0.42 && r.id > '22' && r.id !== 'r4') r.st = { ...r.st, leo: [l[0], 0.3, ...l.slice(2)] }; }
+if (SPRAK) for (const r of RADER) r.ljud = r.ljud.map(([f, ...x]) => [HUNDLJUD[SPRAK]?.[f] ?? f, ...x]);
 let acc = 0; const RAD = RADER.map(r => { const s = acc; acc += r.d; return { id: r.id, s, d: r.d, malin: r.malin, ljud: r.ljud, vy: r.st.vy ?? null, st: r.st }; });
 const DURATION = acc;
 const v1data = JSON.parse(readFileSync(HAR + 'data/rader-v1.json', 'utf8'));
-writeFileSync(HAR + 'data/rader.json', JSON.stringify({ RAD, ROST, ORD: {}, ROSTMAPP, MATTA, DURATION, RM: { ...v1data.RM, GRAV, NER, SANDEN } }));
+writeFileSync(HAR + `data/rader${X}.json`, JSON.stringify({ RAD, ROST, ORD: {}, ROSTMAPP, MATTA, DURATION, RM: { ...v1data.RM, GRAV, NER, SANDEN, ...ORDTID[SPRAK] } }));
 
 // ljudnivåerna (som scener/boken/nivaer.mjs: −6 dBFS topp vid vol 1)
 const niv = {};
@@ -107,6 +118,6 @@ for (const f of new Set(RADER.flatMap(r => r.ljud.map(l => l[0])))) {
   const s = spawnSync('ffmpeg', ['-hide_banner', '-i', `${ROT}assets/ljud/effekter/${f}.m4a`, '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
   const m = /max_volume: ([-0-9.]+)/.exec(s); if (!m) { console.log('saknas:', f); continue; }
   niv[f] = +(10 ** ((-6 - parseFloat(m[1])) / 20)).toFixed(3); }
-writeFileSync(HAR + 'data/nivaer.json', JSON.stringify(niv, null, 1));
+writeFileSync(HAR + `data/nivaer${X}.json`, JSON.stringify(niv, null, 1));
 console.log(`${RAD.length} rader, ${ROST.length} repliker, ${Math.floor(DURATION / 60)}:${(DURATION % 60).toFixed(1).padStart(4, '0')}`);
 for (const r of RAD) console.log(r.id.padEnd(4), r.s.toFixed(2).padStart(7), r.d.toFixed(2).padStart(6), (r.vy ?? '').padEnd(9), r.malin.map(m => ROST[m[0] - 1][0]).join(' '));

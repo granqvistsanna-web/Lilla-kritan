@@ -20,7 +20,7 @@ const BILDER: [(&str, &str, f64, f64, f64, f64, f64); 2] = [
 pub struct Drom { pub puff: [f64; 3], pub ut: f64, pub kontur: [f64; 2], pub bild: [f64; 2] }
 impl Drom {
     pub fn ny(td: &Tider) -> Self { let (a, b) = (td.s("05"), td.s("06"));
-        Drom { puff: [a + 0.3, a + 0.55, a + 0.8], ut: td.s("07") + 0.05, kontur: [a + 1.25, a + 1.7], bild: [b + 2.21, b + 3.09] } }
+        Drom { puff: [a + 0.3, a + 0.55, a + 0.8], ut: td.s("07") + 0.05, kontur: [a + 1.25, a + 1.7], bild: td.drom_ord().map(|w| b + w) } }
     /// bildens mitt i bild (för glimtarna)
     pub fn mitt(&self, i: usize) -> [f64; 2] { [MOLN[0] + BILDER[i].4, MOLN[1] + BILDER[i].5] }
 }

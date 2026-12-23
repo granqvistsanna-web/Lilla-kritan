@@ -315,6 +315,10 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Yllemössan (ABC) | [yllemossa.md](yllemossa.md) | Kritans ABC: Y (recept 3) |
 | Yllevantarna (ABC) | [yllevante.md](yllevante.md) | Kritans ABC: Y (recept 3) |
 | Yoghurten (ABC) | [yoghurt.md](yoghurt.md) | Kritans ABC: Y (recept 3) |
+| Quinoaskålen | [quinoa.md](quinoa.md) | Kritans ABC: Q (recept 3) |
+| Walkie-talkien | [walkie-talkie.md](walkie-talkie.md) | Kritans ABC: W (recept 3) |
+| Broccolin | [broccoli.md](broccoli.md) | Kritans ABC: W (recept 3) |
+| Paprikan | [paprika.md](paprika.md) | Kritans ABC: W (recept 3) |
 | Yllefilten (ABC) | [yllefilt.md](yllefilt.md) | Kritans ABC: Y (recept 3) |
 | Zeppelinaren (ABC) | [zeppelinare.md](zeppelinare.md) | Kritans ABC: Z (recept 3) |
 | Zucchinin (ABC) | [zucchini.md](zucchini.md) | Kritans ABC: Z (recept 3) |

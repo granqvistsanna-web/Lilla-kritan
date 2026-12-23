@@ -1,0 +1,58 @@
+01-en-bok  [happy] Look! A book!
+02-vad-gor-djuren  [curious] What are the animals doing today?
+03-vad-gor-kaninen  [curious] What's the bunny doing?
+04-hoppar  [happy] Hopping!
+05-kaninen-hoppar  [warm] The bunny is hopping.
+06-hoppar-hogt  [playful] The bunny is hopping so high!
+07-vad-gor-kycklingen  [curious] What's the chick doing?
+08-vinkar  [happy] Waving!
+09-kycklingen-vinkar  [warm] The chick is waving.
+10-vinkar-till-kaninen  [happy] The chick is waving to the bunny!
+11-vad-gor-lammet  [curious] What's the lamb doing?
+12-gar  [happy] Walking!
+13-lammet-gar  [warm] The lamb is walking.
+14-gar-langsamt  [warm] The lamb is walking nice and slow.
+15-vad-gor-kaninen-2  [curious] And the bunny? What's the bunny doing now?
+16-springer  [happy] Running!
+17-kaninen-springer  [warm] The bunny is running.
+18-springer-fort  [playful] The bunny is running so fast!
+19-vad-gor-kycklingen-2  [curious] What's the chick doing?
+20-klappar  [happy] Clapping!
+21-kycklingen-klappar  [warm] The chick is clapping.
+22-klappar-med-vingarna  [playful] The chick is clapping with its wings!
+22a-ritar-nagot  [curious] The crayon is drawing something. What's it going to be?
+22b-en-radio  [happy] A radio! Let's play some music!
+23-vad-gor-lammet-2  [curious] What's the lamb doing?
+24-dansar  [happy] Dancing!
+25-lammet-dansar  [warm] The lamb is dancing.
+26-dansar-med-kaninen  [happy] The lamb is dancing with the bunny!
+27-vad-gor-kycklingen-3  [curious] And the chick? What's the chick doing now?
+28-aker  [happy] Sliding!
+29-kycklingen-aker  [warm] The chick is sliding.
+30-aker-rutschkana  [playful] The chick is sliding down the slide!
+31-vad-gor-kaninen-3  [curious] What's the bunny doing?
+32-grav  [happy] Digging!
+33-kaninen-grav  [warm] The bunny is digging.
+34-grav-i-sandladan  [playful] The bunny is digging in the sandbox!
+35-vad-gor-lammet-3  [curious] What's the lamb doing?
+36-gommer-sig  [happy] Hiding!
+37-lammet-gommer-sig  [warm] The lamb is hiding.
+38-gommer-sig-bakom  [playful] The lamb is hiding behind the slide!
+39-vad-gor-kycklingen-4  [curious] What's the chick doing?
+40-sitter  [happy] Sitting!
+41-kycklingen-sitter  [warm] The chick is sitting.
+42-sitter-pa-rutschkanan  [warm] The chick is sitting at the top of the slide.
+43-en-gang-till  [happy] One more time!
+44-s-hoppar  [happy] Hopping!
+45-s-vinkar  [happy] Waving!
+46-s-gar  [happy] Walking!
+47-s-springer  [happy] Running!
+48-s-klappar  [happy] Clapping!
+49-s-dansar  [happy] Dancing!
+50-s-aker  [happy] Sliding!
+51-s-grav  [happy] Digging!
+52-s-gommer-sig  [happy] Hiding!
+53-s-sitter  [happy] Sitting!
+54a-oj-vad-mycket  [happy] Wow! We did so many things!
+54b-bra-jobbat  [warm] Great job, animals!
+54c-vi-ses  [warm] See you next time. Bye-bye!

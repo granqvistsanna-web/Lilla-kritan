@@ -1,7 +1,7 @@
 //! 107 Bussen till djungeln: de fyra stoppen (grodan, apan, sengångaren, papegojan). Dockorna är gjorda med verktyg/djur_lager.py,
 //! så de ritas av `lager_docka` här och inte av `StoppFilm::docka`; rörelserna är riggtestens (assets/rekvisita/<djur>/riggtest.py).
 //! Riggens grader är moturs i riggtesten = minus här. Alla mått i fönstrets px, från djurets slutplats (`lag_x`).
-use crate::{bump, droppe, fonster, mjuk, sl, Avsked, Handling, Harmning, Lage, Stopp, StoppFilm, Tider};
+use crate::{bump, droppe, fonster, gulkrita, mjuk, sl, Avsked, Handling, Harmning, Lage, Stopp, StoppFilm, Tider};
 use fframes::{FFramesContext, Svgr};
 use kresa_savann::{Land, Prov};
 use std::f64::consts::{PI, TAU};
@@ -98,7 +98,7 @@ impl StoppFilm {
             .map(|d| (d, format!("{} {}", self.rigg["kopplad"][d].as_str().map(&vrid).unwrap_or_default(), vrid(d)))).collect();
         let bild = |d: &str, tr: &str, filter: &str| ctx.get_image(&format!("{}-{d}.png", self.stopp.djur)).map(|im|
             fframes::svgr!(<image href={im.href()} transform={tr.to_string()} width="1024" height="1024" filter={filter.to_string()} />));
-        let mut ut: Vec<Svgr<'a>> = vec![];
+        let mut ut: Vec<Svgr<'a>> = vec![gulkrita::kontur(id, lager.iter().filter_map(|(d, tr)| bild(d, tr, "")).collect(), l.gul[0], l.gul[1], [512.; 2], [0., 0., 1024., 1024.])];
         for (i, (d, tr)) in lager.iter().enumerate() {
             if i > 0 { let mid = format!("{id}{i}");
                 ut.push(fframes::svgr!(<g><mask id={mid.clone()} maskUnits="userSpaceOnUse" x="-50" y="-50" width="1124" height="1124"><g filter="url(#vitt)">{lager[..i].iter().filter_map(|(d, tr)| bild(d, tr, "")).collect::<Vec<_>>()}</g></mask>

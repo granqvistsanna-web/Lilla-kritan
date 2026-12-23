@@ -1040,7 +1040,9 @@ U.VY.lada3 = () => [v3(0.08, 0.5, 1.95), v3(0.08, 0.27, -0.12), 32];
 U.VY.nos = () => [v3(NOS41[0] - 0.03, 0.16, NOS41[1] + 0.45), v3(NOS41[0] - 0.03, 0.08, NOS41[1]), 28];
 U.VY['hej-hink'] = () => [v3(B38[0], 0.22, B38[1] + 0.55), v3(B38[0], 0.09, B38[1]), 30];
 U.VY['hej-leo'] = () => [v3(P38[0], 0.3, P38[1] + 0.75), v3(P38[0], 0.22, P38[1]), 30];
-const KAM = kamera(cam, U.VY, { fovGlid: true, lyft: () => 0, blur: n => /nara|Nara|nos/.test(n) ? 0.008 : /halv|katt|ungar|hink|lucka|ko|skal|hej|dricka|mjolka/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
+// shortsen i helskärm (bara ?short): vad som står mitt i den stående bilden, se sikte i uppslag.js. Klippen: avsnitt/gor-shorts-ur-srt.py
+const SIKTE = [[23.9,0.5,1.45], [28,0.5,1.45], [28.6,0.2,1.4], [34,0.2,1.4], [34.9,0.4,1.4], [35.9,0.58,1.5], [36.9,0.54,1.65], [41,0.54,1.65], [42,0.58,1.45], [45.2,0.58,1.45], [46,0.33,2.1], [57.8,0.33,2.1], [58.4,0.45,2.0], [60,0.4,2.15], [73.2,0.63,1.7], [76.1,0.63,1.7], [77,0.47,2.65], [81,0.47,2.65], [81.6,0.56,1.85], [82.3,0.6,1.85], [83.3,0.56,1.9], [84.3,0.48,1.9], [88.3,0.46,1.9], [89.2,0.62,2.0], [90.3,0.61,2.0], [92.3,0.52,1.9], [93.3,0.39,1.85], [96.3,0.36,1.85], [98.8,0.34,1.85], [99.3,0.68,1.75], [100.3,0.53,2.45], [104.3,0.55,2.45], [105,0.35,2.6]];
+const KAM = kamera(cam, U.VY, { fovGlid: true, sikte: SIKTE, lyft: () => 0, blur: n => /nara|Nara|nos/.test(n) ? 0.008 : /halv|katt|ungar|hink|lucka|ko|skal|hej|dricka|mjolka/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '03': [0.2, 1.2], '07': [0.2, 1.6], '13': [1.0, 2.0], '28': [ING3 + 0.3, 1.6], '38a': [-0.8, 1.6], '43': [0, 1.0], '44': [0, 1.2] };   // 28: glid in mot luckan när hon gått in (fix 1)
 let forra = '';
 const G0 = v3(0, SIDA, 0);

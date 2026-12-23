@@ -24,10 +24,11 @@ await p.waitForFunction(() => window.exportera, null, { timeout: 120000 });
 const { glb, uppslag, rader, omatt } = await p.evaluate(() => window.exportera());
 const ut = join(ROT, AV, 'fframes/data'); await mkdir(ut, { recursive: true });
 const buf = Buffer.from(glb, 'base64');
-await writeFile(join(ut, 'bok.glb'), buf); await writeFile(join(ut, 'uppslag.json'), uppslag); await writeFile(join(ut, SPRAK ? `rader-${SPRAK}.json` : 'rader.json'), rader);
+if (!SPRAK) { await writeFile(join(ut, 'bok.glb'), buf); await writeFile(join(ut, 'uppslag.json'), uppslag); }   // med --sprak rörs inte den svenska filmens bok
+await writeFile(join(ut, SPRAK ? `rader-${SPRAK}.json` : 'rader.json'), rader);
 // kontroll: namnen i GLB:ns JSON-bit
 const jl = buf.readUInt32LE(12), J = JSON.parse(buf.subarray(20, 20 + jl).toString()), antal = {};
 for (const n of J.nodes) if (n.name) antal[n.name] = (antal[n.name] ?? 0) + 1;
-console.log('bok.glb', Math.round(buf.length / 1024), 'kB; uv-bakade:', omatt.join(', '));
+console.log(SPRAK ? `rader-${SPRAK}.json skriven, boken orörd;` : 'bok.glb', Math.round(buf.length / 1024), 'kB; uv-bakade:', omatt.join(', '));
 console.log(JSON.stringify(antal));
 await b.close(); server.close();

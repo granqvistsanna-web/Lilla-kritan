@@ -71,7 +71,7 @@ Filmtid enligt planen (de verkliga kapiteltiderna står under *Kapitel*; bara fi
 | 22–27 | helbild: landskapet glider, **halsen syns över akacian**. Nallen rycker till bakåt, lutar sig fram. Bussen bromsar | – | `buss-broms` |
 | 27 | klipp: **detalj** på halsen | 05 *Oj! Vem är det där?* | |
 | 28–31 | gisspaus 3 s: huvudet vickar, bussen kryper sista biten, giraffen syns hel och står still | – | `prassel-lov` |
-| 31,5 | giraffen poppar, gnistor | 06 *En giraff!* | `pop`, `glimt` |
+| 31,5 | giraffen poppar, gul kritkontur runt den | 06 *En giraff!* | `pop`, `glimt` |
 | 33–36,5 | giraffen böjer halsen och äter ur akacian | 0,6 s in: 07 *Giraffen äter blad.* | `prassel-lov` (giraffen tuggar tyst) |
 | 36,5–40 | klipp: **närbild på nallen.** Nallen sträcker på sig och tittar upp (liten rörelse). Paus ca 1 s | 08 *Nallen sträcker på halsen!* | `brum-gullig-3` (fniss) |
 | 40–45 | klipp: helbild. Giraffen nickar, nallen blir glad (inga klistermärken på ramen, Sanna 21/12) | 09 *Hej då, giraffen!* | `brum-gullig-8` |

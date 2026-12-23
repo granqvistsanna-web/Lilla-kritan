@@ -79,6 +79,8 @@ För gamla visor som handlar om barn. Sången får säga deras namn, eftersom de
 | Ödlan | [odlan.md](odlan.md) (från sidan på fyra ben, nät-rigg som taxen i `assets/karaktarer/odlan/premium/`, Kritans ABC Ö; heter "ödlan") |
 | Ödlan Örjan | [odlan-orjan.md](odlan-orjan.md) (ersatt 2026-12-23 av `odlan`, används inte) |
 | Jordgubben Jossan | [jordgubben-jossan.md](jordgubben-jossan.md) (stående jordgubbe utan armar, Kritans ABC J; heter "jordgubben") |
+| Quichen | [quichen.md](quichen.md) (stående quiche utan armar, Kritans ABC Q, rigg i fframes; heter "quichen") |
+| Wienerbrödet | [wienerbrodet.md](wienerbrodet.md) (stående wienerbröd utan armar, Kritans ABC W, rigg i fframes; heter "wienerbrödet") |
 
 ## Fordon
 

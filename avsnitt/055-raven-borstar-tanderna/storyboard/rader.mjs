@@ -9,8 +9,10 @@
 export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
 export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
-export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const X = DE ? '-de' : EN ? '-en' : '';   // DE=1: tyska versionen (Mama, 2026-12-13), samma rytm som den engelska (PAUS, SLAG) med egna ordtider
+// PL=1 eller ?pl: polska versionen (Julia, rostdata-pl.mjs, 2026-12-23), samma rytm som den engelska med egna ordtider
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // DE=1: tyska versionen (Mama, 2026-12-13), samma rytm som den engelska (PAUS, SLAG) med egna ordtider
 // Engelska: Shanny var för snabb (Sanna 4/12). Rösten saktas inte ner; i stället PAUS efter varje replik (räknas in i längden, så att bild,
 // ljud och scenens LN() följer med) och SLAG, ett reaktionsslag i slutet av raden efter frågor och händelser (som 066, minnet malin-taltempo).
 const PAUS = 0.6;

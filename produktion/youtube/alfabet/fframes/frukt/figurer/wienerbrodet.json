@@ -1,0 +1,13 @@
+{
+  "storlek": 1024,
+  "kropp": "wienerbrodet-body.png",
+  "ben_v": { "bild": "wienerbrodet-leg-l.png", "led": [420, 806] },
+  "ben_h": { "bild": "wienerbrodet-leg-r.png", "led": [604, 806] },
+  "fotter": 918,
+  "ogon": [[444, 462], [580, 462]],
+  "kinder": [[400, 510], [624, 510]],
+  "mun_y": 514,
+  "mun_bredd": 1.0,
+  "sula": "wienerbrodet-sula.png",
+  "sitter": { "sank": 58, "vrid": 32, "ut": 40, "y": 22, "langd": 0.72 }
+}

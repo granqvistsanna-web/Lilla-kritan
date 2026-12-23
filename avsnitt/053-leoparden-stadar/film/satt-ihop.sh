@@ -9,10 +9,14 @@ set -e
 cd "$(dirname "$0")/.."
 # --en: engelska versionen (introt med leoparden om det finns, annars intro-en; sovrummet-en, prenumerera-en) → film/avsnitt-053-en.mp4 (2026-12-04, som 054/055)
 X=""; [ "$1" = --en ] && X=-en && shift
+# --pl / --de: polska och tyska versionen (intro-pl|de-leoparden-lova, sovrummet-pl|de, prenumerera-pl|de), 2026-12-23
+[ "$1" = --pl ] && X=-pl && shift
+[ "$1" = --de ] && X=-de && shift
 UT=${1:-film/avsnitt-053$X.mp4}   # annan utfil för förhandsvisningen
 INTRO=../../produktion/youtube/bilderbok-intro
 PREN=../../produktion/youtube/prenumerera
-I=$INTRO/intro$X; [ -n "$X" ] && [ -f $INTRO/intro-en-leoparden-lova.mp4 ] && I=$INTRO/intro-en-leoparden-lova
+I=$INTRO/intro$X; [ "$X" = -en ] && [ -f $INTRO/intro-en-leoparden-lova.mp4 ] && I=$INTRO/intro-en-leoparden-lova
+[ "$X" = -pl ] || [ "$X" = -de ] && I=$INTRO/intro$X-leoparden-lova   # saknas den tyska så stannar skriptet här
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 T=film/.tmp; mkdir -p $T
 V="-c:v libx264 -pix_fmt yuv420p -r 30 -an"

@@ -4,7 +4,21 @@ Nallen åker buss till ett nytt land eller en ny natur och tittar ut genom föns
 
 **Bilden i bussen:** en stor ruta nästan över hela bilden i bussens korallröda innervägg, med en list i ljust trä som hjulen (Flow-bilden `buss-fonster-ny.png`, samma buss inifrån som utifrån). Nallen sitter nere till vänster, stor och klippt av bildens underkant. När bussen kör är den vänd mot rutan, bortåt från oss. När något händer vänder den sig så att ansiktet syns. Ingen ratt, inget säte, inga kritdrag över fönstret (Sanna 22/12: *"is there some odd texture drawn on?"*) och inga fåglar som flyger över himlen.
 
-**Mål:** ordförråd och en första känsla för att världen ser olika ut. Inte fakta, inga flaggor, inga folk i dräkter (inga stereotyper): bara natur, djur, mat och ett eller två kända byggen.
+## Nytt 23/12: reglerna från 106 och 108
+
+Sannas noter på 106, godkända för hela serien. De går före det som står i äldre avsnitt.
+
+1. **Varje närbild på nallen ska betyda något.** Malin har en replik om det nallen gör, eller så hoppas bilden över och vi stannar i helbild på djuret (*"scip this nalle scene is makes no sense"* om gunget vid sälen; 108 har ingen närbild vid hönan).
+2. **En liten sann sak om djuret**, en kort mening vid högst två eller tre av stoppen, efter namnet och före handlingen. Klipp till närbild på djuret, som rör det Malin talar om (*"maybe add a little fact about räven"* → *"Räven fryser inte. Den har tjock, varm päls!"*, räven ruskar på pälsen).
+3. **Mjölken direkt efter fikafrågan**, inte sist i pausen (*"nalle should take a zip earlier"*).
+4. **Nallen säger inte "ja"** (*"this ja sound effect sound very odd"*). `nalle-glad-1` i stället, och Malin säger *"Ja, vad kul!"*.
+5. **Avfärden varieras** (se Upprepning).
+6. **Djuret syns helt bredvid nallen**, och i återblicken och på gruppbilden är djuren rätt stora mot varandra: räven är liten (*"make räven smaller"*). Kolla gruppbilden igen när en storlek ändras, ingen nos in bakom grannen och ingen svans i bildkanten.
+7. **Gul kritkontur på ordet**, inga gnistor. Kräver en botten som inte är gul: ingen gul rullgardin i fikapausen (108:s lada fick turkos). Sakerna får gärna vara gula.
+8. **Resans eget prenumerera-kort** och hela jingeln till slut.
+9. **Kritan väntar helt i bild** i fikapausen, inte halvt utanför kanten.
+
+**Mål:** ordförråd och en första känsla för att världen ser olika ut. Inga faktagenomgångar (en liten sann sak om ett djur går bra, regel 2), inga flaggor, inga folk i dräkter (inga stereotyper): bara natur, djur, mat och ett eller två kända byggen.
 
 ## Titlar (förslag)
 
@@ -30,7 +44,7 @@ Tiderna är 104:s, med fikapausen efter stopp 3:
 | 3:40–3:59 | **Återblick** ⚓ | utsidan: bussen åker förbi allt en gång till. De fyra djuren står längs vägen och vart och ett poppar på sitt ord (2,15 s mellan orden) med sitt ljud, sedan de tre sakerna |
 | 3:59–4:19 | **Framme och hej då** ⚓ | samma tagning: bussen stannar, *pschhh*, *"Tack, bussen!"*, tutet svarar. Klipp närmare på nallen i fönstret, klipp till helbild där de fyra djuren har samlats och svarar på *"Hej då, savannen!"*, klipp till nallen, som vinkar |
 | 4:19–4:22 | Kritirisen ⚓ | runt nallens ansikte, till svart. Resans jingel (F) kommer tillbaka lågt och klingar ut med kortet |
-| 4:22–4:28 | Prenumerera ⚓ | kortet avslutar filmen, som i Kritans bok |
+| 4:22–4:28 | Prenumerera ⚓ | resans eget kort (`nalle-flow/kort/`): introts planet med bussen, knappen ritas i himlen, jingelns sista slag på klockan |
 
 ⚓ = samma i varje avsnitt. **Byts per avsnitt:** platsen och ikonen, övergångens färg, 2D-lagren (himmel, kullar, mellanlagrets saker, gräs), de fyra djuren och delen som syns först, djurets handling och nallens härmning, fikapausens tre saker och färger, djurljuden, det stora ögonblicket.
 
@@ -45,9 +59,10 @@ Tiderna är 104:s, med fikapausen efter stopp 3:
 | 0–5 | helbild, fönstret | landskapet glider. **En del syns först** (halsen över akacian, manen i gräset, flodhästens ögon över vattnet). Nallen rycker till bakåt, lutar sig sedan fram. Bussen bromsar | – |
 | 5 | klipp: **detalj** på delen | står still | *"Vem är det där?"* |
 | 6–9 | | gisspaus 3 s. Delen vickar, bussen kryper sista biten och parallaxen visar hela djuret, som står still minst 0,4 s | – |
-| 9,5 | | djuret poppar med krit-gnistor, djurets ljud | *"En giraff!"* |
+| 9,5 | | djuret poppar, en gul kritkontur ritas runt det, djurets ljud | *"En giraff!"* |
+| (+4) | klipp: närbild på djuret, bara vid vissa stopp | **en liten sann sak** (räven ruskar på pälsen) | *"Räven fryser inte. Den har tjock, varm päls!"* |
 | 11–14,5 | | **djuret gör en sak** (äter, gäspar, springer, blåser bubblor) | 0,6 s in: *"Giraffen äter blad."* |
-| 14,5–18 | klipp: **närbild på nallen** | **nallen härmar** (sträcker på halsen, gäspar). Chock och paus ca 1 s. Barnet kan härma också | *"Nallen sträcker på halsen!"* |
+| 14,5–18 | klipp: **närbild på nallen**, bara när Malin har en replik om den | **nallen härmar** (sträcker på halsen, gäspar). Chock och paus ca 1 s. Barnet kan härma också | *"Nallen sträcker på halsen!"* |
 | 18–23 | klipp: helbild | djuret nickar, nallen blir glad eller vinkar (i 104 vid giraffen och elefanten). Inga klistermärken på ramen (Sanna 21/12) | *"Hej då, giraffen!"* |
 | 23–30 | helbild | tut, landskapet glider, nallen vänder sig mot rutan igen. Inga fåglar på himlen (Sanna 22/12) | en avfärdsreplik, ny vid varje stopp (se **Upprepning**) |
 
@@ -70,7 +85,7 @@ Alla stopp ligger på **en och samma väg**: bussens sträcka och klocka börjar
 - **Kolla:** sista bilden i varje del bredvid första i nästa, sida vid sida, både i plattorna och i den färdiga filmen. Bara bussens små steg får skilja.
 - Klippet till utsidan efter stopp 4 är ett riktigt platsbyte och behöver inte stämma.
 
-### Fikapausen, ca 73 s (en gång, efter stopp 3)
+### Fikapausen, ca 76 s (en gång, efter stopp 3)
 
 Ersatte formleken på ren botten i 104: samma tre saker och samma gissning, men kvar i bussen med nallen, så att leken får ett skäl (Sanna 22/12: *"maybe the bear has a fika break and kritan ritar and the bear react"*). Raka byten in, mellan sakerna och ut, inga kritövergångar.
 
@@ -79,17 +94,19 @@ Ersatte formleken på ren botten i 104: samma tre saker och samma gissning, men 
 | 0–2,4 | bussen bromsar och stannar, nallen vänder sig mot oss | – |
 | 2,9 | | *"Nu tar bussen en paus."* |
 | 5,2 | | *"Vill du fika och lära dig mer om savannen, nallen?"* |
-| 8,1 | nallen blir glad (`nalle-glad-1`, −10,1 dB). **Inget "ja" från nallen** (Sanna 23/12 om `nalle-ja-3`: *"this ja sound effect sound very odd"*), Malin säger *"Ja, vad kul!"* | – |
-| 10–18 | **nallen dricker ur sin gula mugg direkt efter fikafrågan**, innan rullgardinen går ner (Sanna 23/12: *"nalle should take a zip earlier"*). Klunken först, Malin 0,6 s senare. Tiderna nedan flyttas ca 6,5 s framåt (`is` i `fika/src/main.rs`, `tidigt` i `lagg-pa.py`) | *"Mm! Nallen dricker varm mjölk."* |
+| 8,1 | nallen blir glad (`nalle-glad-1`, −10,1 dB), inget "ja" | – |
 | 10,1 | | *"Ja, vad kul!"* |
-| 11,8–13,3 | färgad **rullgardin** ner i fönstret bakom nallen, som vänder sig dit | – |
-| 13,5–62 | tre saker, ca 15 s var (nedan). Rullgardinen får en ny färg för varje sak, i en **mjuk övergång** (se nedan) | |
-| 59,6 | ett litet djur kommer till den tredje saken | *"Här dricker djuren."* |
-| 66,6 | muggen är borta | *"Tack, kritan!"* |
-| 68,0–69,3 | rullgardinen upp, landskapet är tillbaka | *"Nu åker vi!"* |
-| 70,7 | tut, bussen kör, nallen vänder sig mot fönstret | – |
+| 13,2 | **nallen dricker ur sin gula mugg**, klunken först, Malin 0,6 s senare | *"Mm! Nallen dricker varm mjölk."* |
+| 18,3–19,8 | muggen är borta. Färgad **rullgardin** ner i fönstret bakom nallen, som vänder sig dit | – |
+| 19,5–70 | tre saker, ca 15 s var (nedan). Rullgardinen får en ny färg för varje sak, aldrig gul, i en **mjuk övergång** (se nedan) | |
+| ca 66 | ett litet djur kommer till den tredje saken | *"Här dricker djuren."* |
+| 70,3 | | *"Tack, kritan!"* |
+| 71,7–73,0 | rullgardinen upp, landskapet är tillbaka | *"Nu åker vi!"* |
+| 74,4 | tut, bussen kör, nallen vänder sig mot fönstret | – |
 
-**En sak:** kritan flyger in och ritar i 4 s, *"Hm … vad blir det?"*, gisspaus 3 s, bilden fylls i inifrån, pop, *"En sol!"*, en liten rörelse och en enkel sak om den. Nallen tittar på kritan medan den ritar och reagerar sedan på varje sak: blundar i solvärmen, tittar upp mot trädkronan, dricker som djuren. Ljuden: *Ooo* när kritan börjar, *Hmm* mitt i, tyst i gisspausen, *Åh* eller *Wow* när bilden fylls i, *Aaa* efter Malins ord; två eller tre av dem per sak (se nallens ljudkarta). Nallens ord (*ja*, *oj*) ska låta som en **gullig, låg, tecknad nalle** (Sanna 23/12: *"more like cartoon cute teddy low voice"*): mjuk och rund, aldrig ljus och aldrig som en vanlig vuxen röst. De görs med **ElevenLabs Sound Effects**, inte med en röst (Sanna 23/12: *"made for teddy cartoon"*, *"use sound effects"*). Prompten som blev djup nog: *Big chubby cartoon teddy bear, very deep low cute voice, one short happy Swedish yes: "Jaa!", open round aaa sound, plush and smiling, close dry recording, no music, no background* (*oj*: *one short surprised "oj!" (sounds like "oy!"), round and plush*). Skriv *"Jaa!"*, inte *"sounds like yah"*, som blir ett engelskt "yeah". Välj tagning med whisper och tonhöjd (runt 100–190 Hz). Tagningarna: `produktion/ljud-original/effekter/nalle-reaktioner/sfx-ja-oj-3/`. **Nallens fasta är `nalle-ja-3` och `nalle-oj-5`** (par 2, "deep", vald av Sanna 23/12), och i filmen hörs de i röst A (`nallerost-a/`, `ljud/nallerost.py`): *"ja"* är höjt till samma ton som *"hej hej"*, ca 130 Hz (Sanna 23/12, efter "deep": *"fix ja to sound more pitch as hej hej"*).
+Tiderna är 106:s. 104 och 108 har den äldre ordningen med mjölken sist.
+
+**En sak:** kritan flyger in och ritar i 4 s, *"Hm … vad blir det?"*, gisspaus 3 s, bilden fylls i inifrån, pop, *"En sol!"*, en liten rörelse och en enkel sak om den. Nallen tittar på kritan medan den ritar och reagerar sedan på varje sak: blundar i solvärmen, tittar upp mot trädkronan, dricker som djuren. Ljuden: *Ooo* när kritan börjar, *Hmm* mitt i, tyst i gisspausen, *Åh* eller *Wow* när bilden fylls i, *Aaa* efter Malins ord; två eller tre av dem per sak (se nallens ljudkarta). Nallens korta utrop (*oj*; *ja* används inte längre, se regel 4) ska låta som en **gullig, låg, tecknad nalle** (Sanna 23/12: *"more like cartoon cute teddy low voice"*): mjuk och rund, aldrig ljus och aldrig som en vanlig vuxen röst. De görs med **ElevenLabs Sound Effects**, inte med en röst (Sanna 23/12: *"made for teddy cartoon"*, *"use sound effects"*). Prompten som blev djup nog: *Big chubby cartoon teddy bear, very deep low cute voice, one short happy Swedish yes: "Jaa!", open round aaa sound, plush and smiling, close dry recording, no music, no background* (*oj*: *one short surprised "oj!" (sounds like "oy!"), round and plush*). Skriv *"Jaa!"*, inte *"sounds like yah"*, som blir ett engelskt "yeah". Välj tagning med whisper och tonhöjd (runt 100–190 Hz). Tagningarna: `produktion/ljud-original/effekter/nalle-reaktioner/sfx-ja-oj-3/`. **Nallens fasta oj är `nalle-oj-5`**, i röst A (`nallerost-a/`, `ljud/nallerost.py`). `nalle-ja-3` valdes först men lät konstigt i filmen, även höjt, och togs bort samma dag.
 
 **De tre sakerna berättar om platsen** (Sanna 22/12: *"tänker tre saker som typ finns i landet, typ på savannen är det varmt"*). De är **inte djur**, helst saker som redan glidit förbi i fönstret utan namn, och kommer alltid i samma ordning:
 
@@ -163,13 +180,15 @@ Sanna gör klippen själv i Google Flow: nallen utan ansikte på grön botten. V
 
 **Bygga** (från `nalle-flow/`, tunga steg genom `verktyg/rendera-plats.sh`): `rendera-plattor.sh` (scenerna utan nalle) → `spara-ansikte.py` på nya klipp → `rendera-nalle.sh <del>` → `satt-ihop.sh` (bilden) → `python3 ljud/bygg-ljud.py ljud/ny-mix.wav` → `LJUD=ljud/ny-mix.wav bash satt-ihop.sh ljud`. Kör aldrig `satt-ihop.sh` utan `LJUD=`, då kommer det gamla ljudet tillbaka. Bild och ljud är skilda steg, så en ljudändring tar en halv minut och en bildfix renderar bara sin del.
 
-**Bygga en ny resa, 106 som förlaga** (från `nalle-flow/`): `rendera-is.sh [del …]` (plattorna och nallen till vägen in, stoppen och fikapausen) → `rendera-slut-is.sh` (slutet) → `AVSNITT=isen python3 ljud/bygg-gard.py ljud/is-mix.wav <melodi-lang.m4a> <dB>` (hela ljudet) → `satt-ihop-is.sh` (introt med kritövergången, alla delar och prenumerera-kortet; med `ljud` bara nytt ljud). Stoppens Malin och effekter står i `ljud/bygg-is.py`. Melodin skickas alltid med, annars blir filmen utan. **Prenumerera-kortet (godkänt i 106, 23/12, gäller alla resor):** resan har ett eget kort, `kort/kort-resa.mp4` (byggs med `kort/bygg.sh`): introts lilla planet med bussen, knappen ritas i himlen och irisen stängs runt nallen. `resa-jingel-f` spelas hel från nallens hej då och över kortet, med sista slaget på klockan. **Nallens röst är röst A** (Sanna 23/12: *"a a bit rounder"*): alla nallens ljud +3 halvtoner, *ja* höjt till samma ton som *hej hej*. Ligger i `assets/ljud/effekter/nallerost-a/` (byggs med `ljud/nallerost.py`), och `bygg-gard.py` byter till dem själv. **Gul kritkontur på ordet (godkänd i 106, 23/12, gäller alla resor):** `GULKRITA=1` ger en gul kritkontur runt djuret eller saken i stället för krit-gnistor när Malin säger ordet (`stopp/src/gulkrita.rs`).
+**Bygga en ny resa, 106 som förlaga** (från `nalle-flow/`): `rendera-is.sh [del …]` (plattorna och nallen till vägen in, stoppen och fikapausen) → `rendera-slut-is.sh` (slutet) → `AVSNITT=isen python3 ljud/bygg-gard.py ljud/is-mix.wav <melodi-lang.m4a> <dB>` (hela ljudet) → `satt-ihop-is.sh` (introt med kritövergången, alla delar och prenumerera-kortet; med `ljud` bara nytt ljud). Stoppens Malin och effekter står i `ljud/bygg-is.py`. Melodin skickas alltid med, annars blir filmen utan. **Prenumerera-kortet (godkänt i 106, 23/12, gäller alla resor):** resan har ett eget kort, `kort/kort-resa.mp4` (byggs med `kort/bygg.sh`): introts lilla planet med bussen, knappen ritas i himlen och irisen stängs runt nallen. `resa-jingel-f` spelas hel från nallens hej då och över kortet, med sista slaget på klockan. **Nallens röst är röst A** (Sanna 23/12: *"a a bit rounder"*): alla nallens ljud +3 halvtoner, aldrig något *ja*. Ligger i `assets/ljud/effekter/nallerost-a/` (byggs med `ljud/nallerost.py`), och `bygg-gard.py` byter till dem själv. **Gul kritkontur på ordet (godkänd i 106, 23/12, gäller alla resor):** `GULKRITA=1` ger en gul kritkontur runt djuret eller saken i stället för krit-gnistor när Malin säger ordet (`stopp/src/gulkrita.rs`; samma fil i `stopp/`, `fika/` och `gard/`).
 
 - **Vägen in** behöver bara platsens lager (`UTE` i `stopp/src/isen.rs`): samma bakgrund som fönstret, 4–5 saker bakom bussen, och något över bakgrundens spegelskarv om den syns som en fjäril (106: en snöhög). Visa inte det som Malin avslöjar senare (106: havet kommer först vid *"Där är havet!"*).
 - **Slutet:** det som faller framför bussen (snö, löv) får inte gå över nallens ansikte i fönstret.
 - **Små bilder:** en bild som ritas i under halva sin storlek kan bytas ut mot en annan i fframes. Gör en liten kopia (se `stopp/README.md`).
 
 ### Malin, savannen (vägen in, stopp 1–2, fikapausen)
+
+Mönstret för nya resor: 104:s repliker, med avfärden varierad och mjölken flyttad enligt 23/12-reglerna.
 
 En tagning per block, v4:
 
@@ -186,20 +205,21 @@ En tagning per block, v4:
 [warm] Giraffen äter blad.
 [laughs] Nallen sträcker på halsen!
 [happy] Hej då, giraffen!
-[cheerful] Nu åker vi!
+[cheerful] Vi åker vidare!
 
 [curious] Hm … vem är det där?
 [happy] Ett lejon!
 [surprised] Oj! Lejonet gäspar.
 [laughs] Nu gäspar nallen också!
 [happy] Hej då, lejonet!
-[cheerful] Nu åker vi!
+[cheerful] Bussen rullar igen!
 ```
 
 ```
 [warm] Nu tar bussen en paus.
 [curious] Vill du fika och lära dig mer om savannen, nallen?
 [happy] Ja, vad kul!
+[warm] Mm! Nallen dricker varm mjölk.
 [warm] Kritan ritar …
 [curious] Hm … vad blir det?
 [happy] En sol!
@@ -210,7 +230,6 @@ En tagning per block, v4:
 [curious] Och vad blir det nu?
 [happy] Vatten!
 [warm] Här dricker djuren.
-[chuckles] Och nallen dricker varm mjölk!
 [warm] Tack, kritan!
 [cheerful] Nu åker vi!
 ```
@@ -222,7 +241,7 @@ En tagning per block, v4:
 - **Moduler:** introt (`nalle-flow/intro/`, en ny `Plats`), stoppen (`stopp/`), utsidan med glidet (`utsidan/`), fikapausen (`nalle-flow/fika/`), nallen (`nalle-flow/lagg-pa.py`), allt i fframes (skillen `fframes-video`), `kritovergang` efter introt (snurran i platsens färg), djuren med `djurdocka-profil.md`, `vita-kanter`, `kritan-ritar`.
 - **Nytt varje gång:** Flow-bilder till platsens lager (ca 6–8 saker) och fyra djur, 1–2 saker till fikapausen (konturer med `verktyg/kontur.py`), ikonen om den inte finns; nya Flow-klipp bara för nya härmningar; Malin i hela tagningar; djurljud (Openverse först). Melodin är alltid savannens, ingen ny.
 - **Grindar:** manus (stopptabell) → lager och djur i ett kontaktark → Flow-klippen (Sanna) → röst → ljud → stillbilder ur scenen, fikapausen för sig → hela filmen → YouTube-texten med kapitel ur den **färdiga** filmen.
-- **Kolla:** `qa-film.sh`; djuret står still 0,4 s före namnet; frågan kommer när det man frågar om står still; Malin efter handlingen; inget går genom något; bildkanten skär inte genom nallens ansikte; båda ögonen syns; det Malin säger syns (klappar nallen när hon säger det?); bild och ljud är lika långa; medianbilden högst ca 5,6 s; landskapet och nallen stämmer över varje klipp mellan stoppen; längden räknad ur raderna.
+- **Kolla:** `qa-film.sh`; den gula konturen syns mot varje botten; ingen närbild på nallen utan replik; gruppbilden (nos, svans, storlekar); djuret står still 0,4 s före namnet; frågan kommer när det man frågar om står still; Malin efter handlingen; inget går genom något; bildkanten skär inte genom nallens ansikte; båda ögonen syns; det Malin säger syns (klappar nallen när hon säger det?); bild och ljud är lika långa; medianbilden högst ca 5,6 s; landskapet och nallen stämmer över varje klipp mellan stoppen; längden räknad ur raderna.
 
 ## Bilder
 

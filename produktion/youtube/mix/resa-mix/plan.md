@@ -50,7 +50,7 @@ Summa ca 24:45. Pusseltiden är räknad ur filmerna med två och tre pussel, dju
 ## Att göra, i ordning
 
 1. Gör klart 106, 107 och 108 (hoppet, hopsättning av 107, Sannas ok).
-2. ✅ Nya spel: pusslen noshörningen och strutsen, Gissa ljudet ormen, flodhästen och valrossen (klara och godkända av Sanna 2026-12-23: röst, ljud och bild). Replikerna står i [`rost.txt`](rost.txt).
+2. ✅ Nya spel: pusslen noshörningen och strutsen, Gissa ljudet ormen, flodhästen och valrossen (klara och godkända av Sanna 2026-12-23: röst, ljud och bild; flodhästens och valrossens nya ansikten med två ögon och näsborrar godkända samma dag). Replikerna står i [`rost.txt`](rost.txt).
 3. Pusslen är sex egna filmer, `pussel-resa-1` … `-6` (hunden, katten, noshörningen, strutsen, kälken, vanten). Alla sex är renderade.
 4. Introt, `delar.sh`, bygget och QA.
 5. Rätta minuterna på miniatyren och skriv kapitlen.

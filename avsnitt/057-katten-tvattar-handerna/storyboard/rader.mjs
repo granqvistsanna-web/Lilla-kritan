@@ -9,8 +9,10 @@
 export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
 export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
-export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const X = DE ? '-de' : EN ? '-en' : '';   // DE=1: tyska versionen (Mama, 2026-12-13), samma rytm som den engelska (PAUS, SLAG) med egna ordtider
+// PL=1 eller ?pl: polska versionen (Julia, rostdata-pl.mjs, 2026-12-23), samma rytm som den engelska med egna ordtider
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // DE=1: tyska versionen (Mama, 2026-12-13), samma rytm som den engelska (PAUS, SLAG) med egna ordtider
 export const ROST = EN ? (await import(`./rostdata${X}.mjs`)).ROST : [
   ['01-kritan-ritar', 1.93, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.88, 'Hm … vad blir det nu?'],
@@ -67,7 +69,11 @@ export const L = n => ROST[n - 1][1];
 // skum = "Oj!"/"Whoa" i 23 (skummet växer), klipp = rad 19a:s längd (klippet till örat vid andra frågan i 31),
 // tackpaus = pausen efter 21 (svenska: barnet säger tack; engelska: Malin tackar själv, receptändring 7).
 // Engelska 2026-12-04: whisper -ml 1 + silencedetect −35 dB på Shannys filer. I 35 spricker den blå bubblan på "Pop!".
-export const ORD = DE
+// Polska 2026-12-23 (Julia): whisper -ml 1 + silencedetect −35 dB. I 35 spricker den blå bubblan på "Pyk!".
+export const ORD = PL
+  ? { borta: { 26: 3.04, 27: 2.66, 33: 2.29 }, farg: { 7: [1.76, 3.12], 35: [0.15, 1.05, 2.88], 40: [1.23, 2.06, 2.95] },
+      skum: { 23: 1.25 }, klipp: { 31: 1.45 }, tackpaus: 1.2 }
+  : DE
   ? { borta: { 26: 2.72, 27: 2.72, 33: 2.40 }, farg: { 7: [0.96, 2.64], 35: [0.38, 1.46, 3.54], 40: [1.58, 2.50, 3.68] },   // Mama, mätt med fonemen i qa-uttal.py 2026-12-13
       skum: { 23: 1.22 }, klipp: { 31: 1.63 }, tackpaus: 1.2 }
   : EN
@@ -77,7 +83,7 @@ export const ORD = DE
       skum: { 23: 2.42 }, klipp: { 31: 2.0 }, tackpaus: 2.5 };
 export const BORTA = ORD.borta, FARG = ORD.farg;
 
-const MJAU = (n, o, v) => [EN && [1, 8].includes(n) ? `mjau-gullig${X}/mjau-gullig-${n}` : `mjau-gullig/mjau-gullig-${n}`, o, v];   // engelska "Hi!"/"Bye-bye!"   // 1 hej, 2 förtjust/glatt svar, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då
+const MJAU = (n, o, v) => PL && n === 8 ? ['mjau-gullig/mjau-gullig-2', o, v] : [EN && !PL && [1, 8].includes(n) ? `mjau-gullig${X}/mjau-gullig-${n}` : `mjau-gullig/mjau-gullig-${n}`, o, v];   // engelska "Hi!"/"Bye-bye!"; polska: "Hej" (1) får vara kvar, "Hej då" (8) blir det ordlösa 2   // 1 hej, 2 förtjust/glatt svar, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då
 const BADRUM = ['badrumsljud/badrumsljud-2', 0, 0.25];
 
 export const RADER = [

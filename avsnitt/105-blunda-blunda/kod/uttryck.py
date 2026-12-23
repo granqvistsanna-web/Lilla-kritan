@@ -21,6 +21,7 @@ nalle.save(D + '-sov.png')
 a = np.asarray(nalle).astype(float).copy()
 for cx, cy in OGON: fyll(a, cx, cy, (cx - 14, cy - 110, cx + 14, cy - 80), 84, 56, 58, 5)
 bas = a.clip(0, 255).astype('uint8')
+Image.fromarray(bas).save('avsnitt/105-blunda-blunda/fframes/media/kanin-sov-utan-ogon.png')   # fframes-filmen ritar ögonen i kod, så att de sluts mjukt (Sanna 2026-12-23)
 for namn in ('vaken', 'upp', 'glad'):
     ut = Image.fromarray(bas.copy()); d = ImageDraw.Draw(ut)
     for cx, cy in OGON:

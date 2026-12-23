@@ -15,6 +15,7 @@ En vaggvisa i **Kritans musik** ([`format/kritans-musik.md`](../../format/kritan
 | Feedback 3 | ✅ byggd som förhandsvisning 5 2026-12-22 efter **bildplan 5** nedan, godkänd. Sanna 2026-12-22 om förhandsvisning 4: *"a bit too slow and boring"*, *"visual variation and story telling"*, och sju punkter: *"make intro a bit faster"* (0:03), *"maybe bunny walk slowly wave and keep walking to the barn"* (0:11), *"bunny looks very stiff"* (0:18), *"make moon dance and move more smooth"* (0:42), *"make bunny larger"* (0:47), *"on blunda blunda maybe close up on eyes"* (0:57), *"closed eyes on teddy"* (1:25). Hon valde hela förslaget (*"Build all of it"*) |
 | Feedback 4 | ✅ inlagd i fframes-filmen 2026-12-22, väntar på Sannas titt. Två nya anteckningar på förhandsvisning 5: *"jagged white rim by sheep face on head move"* (0:48, kanten runt huvudet går nu hela vägen runt, bakom kroppen, `kod/lammhuvud.py`) och *"remove moon from window as it shown in the sky"* (1:37, månen finns bara på himlen, fönstret visar stjärnor, och närbilden på fönstret vid 1:33 är nu månen på himlen). Dessutom: stjärnorna bakom kaninen i drömmen (1:54) låg i varandra och flimrade, nu är de jämnt fördelade |
 | Ögonen | ✅ inlagt 2026-12-22 (*"Soften the eyes"*): kaninens trötta blick vid 0:36 och 0:55 såg sur ut (ett ritat ögonlock). Nu är ögonen runda och hon blinkar långsamt en gång på varje ställe |
+| Feedback 5 | ⏳ 2026-12-23, tre noter på 105 i God natt-mixen utkast 6: *"more smooth animation"* (0:39), *"more smooth bludna animation"* (0:55) och *"use last updated bunny rig"* (1:02). Ögonen (kaninen, sovbilden, månen, lammet, nallen) sluts och öppnas nu mjukt i stället för på en bildruta, är slutna genom båda *blunda* i paret, gungningen är en ren våg, och kaninen är nya stilens rigg (`kanel::rita_ny`, bilderna ur `premium/cut-krita`, mjuka öron och svans) i hela filmen |
 | 3 · Slutrendering | ⏳ hela filmen i fframes 2026-12-22, `film/blunda-blunda.mp4` (1920 × 1080, 30 bilder/s, 2:53), väntar på Sannas godkännande. Före feedback 4 jämförd med förhandsvisning 5 i 55 bilder: medelfel 0,2–2,1 av 255 |
 
 ## Kort
@@ -22,7 +23,7 @@ En vaggvisa i **Kritans musik** ([`format/kritans-musik.md`](../../format/kritan
 | | |
 |---|---|
 | **Sort** | saken växer: världen står still, natten växer. Från bildplan 5 raka klipp på slaget i stället för en kamera som glider |
-| **Figur** | kaninen ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md), v2-riggen; i sängen Flow-bilden `tacke/kanin-tacke-nalle.png` med tre uttryck) med nallen |
+| **Figur** | kaninen ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md), nya stilens rigg; i sängen Flow-bilden `tacke/kanin-tacke-nalle.png` med tre uttryck) med nallen |
 | **Vän** | lammet (093:s levande rigg `lamm-fyra`), i höet inne i ladan |
 | **Saken** | natten: solen, stjärnorna, månen med ansikte |
 | **Plats** | den stora ladan med öppna dörrar på kullen, 093:s himmel, kullar och mark |

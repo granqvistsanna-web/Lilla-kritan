@@ -8,7 +8,7 @@ if [ "$1" != ljud ]; then
   [ -f film/del-intro.mp4 ] || { (cd intro && CARGO_TARGET_DIR=$T/mal cargo run --release -q -- render -o $T/intro.mp4 2>/dev/null); cp $T/intro.mp4 film/del-intro.mp4; }     # introt byggs om om filen tas bort
   bash $SK film/del-intro.mp4 film/del-vagen-in.mp4 b-f28d3c $T/a.mp4
   F=scale=1920:1080:out_range=tv:out_color_matrix=smpte170m,fps=30,setsar=1,format=yuv420p; I=; G=; n=0
-  for f in $T/a.mp4 film/del-giraffen.mp4 film/del-lejonet.mp4 film/del-zebran.mp4 film/del-fika.mp4 film/del-elefanten.mp4 film/del-slut.mp4 $R/produktion/youtube/prenumerera/prenumerera.mp4; do I="$I -i $f"; G="$G[$n:v]$F[v$n];"; n=$((n+1)); done
+  for f in $T/a.mp4 film/del-giraffen.mp4 film/del-lejonet.mp4 film/del-zebran.mp4 film/del-fika.mp4 film/del-elefanten.mp4 film/del-slut.mp4 kort/kort-resa.mp4; do I="$I -i $f"; G="$G[$n:v]$F[v$n];"; n=$((n+1)); done
   for ((i=0;i<n;i++)); do G="$G[v$i]"; done
   ffmpeg -v error -y $I -filter_complex "${G}concat=n=$n:v=1,setparams=range=tv:colorspace=smpte170m:color_primaries=smpte170m:color_trc=smpte170m[v]" -map "[v]" -an -c:v libx264 -preset medium -crf 17 film/bild.mp4
 fi

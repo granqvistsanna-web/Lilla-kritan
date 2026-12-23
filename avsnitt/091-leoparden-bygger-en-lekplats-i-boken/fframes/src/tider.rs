@@ -132,6 +132,8 @@ impl Tider {
     }
     fn rmv(&self, n: &str) -> Vec<f64> { self.rm[n].as_array().unwrap().iter().map(|x| x.as_f64().unwrap()).collect() }
     pub fn tal(&self) -> Vec<f64> { self.rmv("TAL") }
+    /// "sandlåda" och "rutschkana" i rad 06, från radens början (svenska om språket inte har egna)
+    pub fn drom_ord(&self) -> [f64; 2] { [0, 1].map(|i| 0.8 + self.rm["DROM"][i].as_f64().unwrap_or([1.41, 2.29][i])) }
     pub fn hejda(&self) -> Vec<f64> { self.rmv("HEJDA") }
     pub fn sanden(&self) -> f64 { self.rm["SANDEN"].as_f64().unwrap() }
     pub fn ner_ord(&self) -> Vec<f64> { self.rmv("NER") }

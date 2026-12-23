@@ -24,4 +24,4 @@ def ark(bilder, kol, fil):
     for i, b in enumerate(bilder): a.paste(b, (w * (i % kol), h * (i // kol)))
     a.save(fil)
 for k in range(0, len(rader), 20): ark(rader[k:k + 20], 2, f'ark-{k // 20 + 1}.png')
-ark([Image.fromarray(vit(f'rust/{len(namn) + i}.png').astype(np.uint8)).resize((662, 650)) for i in range(6)], 3, 'sitter.png')
+ark([Image.fromarray(vit(f'rust/{len(namn) + i}.png').astype(np.uint8)).resize((662, 650)) for i in range(8)], 4, 'sitter.png')

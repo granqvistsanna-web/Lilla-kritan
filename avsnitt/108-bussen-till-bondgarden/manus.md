@@ -31,6 +31,7 @@ Sanna valde bondgården 2026-12-22 (*"The farm"*), som nästa resa efter isen. S
 | **Barnet övar på** | djuren och deras läten, tre nya ord (höstack, morot, lada), att härma (tugga, hoppa, nicka) |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet. Under filmen seriens fasta melodi, savannens (Sanna 2026-12-23): `assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a`, −13,9 dB |
+| **Ordet markeras** | gul kritkontur runt djuret eller saken (Sanna 2026-12-23), samma kod som i 106 (`stopp/src/gulkrita.rs`), inga gnistor |
 | **Längd** | ca 4:30–4:45, uppskattad från 104 (4:28). Räknas ur rösten när den är inspelad |
 
 **Det som skiljer den från savannen och isen:** barnet kan redan djuren. Därför hörs **lätet först**, i gisspausen, och Malin svarar efter barnet. Allt är sommargrönt, med en röd lada, gula fält och en grusväg.
@@ -116,7 +117,7 @@ En höstack glider förbi före stoppet utan att Malin säger vad det är.
 | rakt byte: **grön rullgardin**, kritan ritar moroten med blasten uppåt, gisspaus 3 s | 24 *Vad blir det nu?* | `krita-ritar` |
 | moroten fylls i | 25 *En morot!* | `pling`, `pop` |
 | moroten sjunker ner i jorden, så att bara blasten syns | 26 *Moroten växer i jorden.* | `glimt` |
-| rakt byte: **gul rullgardin**, kritan ritar ladan, gisspaus 3 s | 27 *Och vad blir det nu?* | `krita-ritar` |
+| rakt byte: **turkos rullgardin** (inte gul, då syns inte den gula konturen), kritan ritar ladan, gisspaus 3 s | 27 *Och vad blir det nu?* | `krita-ritar` |
 | ladan fylls i | 28 *En lada!* | `pling`, `pop` |
 | kycklingen tultar fram till ladan, lägger sig och blundar | 29 *Här sover djuren.* | `pip` (lågt) |
 | nallen dricker ur den gula muggen | 30 *Och nallen dricker varm mjölk!* | `slurp-5` |
@@ -163,7 +164,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 | | 60 *Då säger vi hej då.* | |
 | klipp: helbild, djuren har samlats vid ladan, även lammet, och svarar | 61 *Hej då, bondgården!* | |
 | klipp: närbild på nallen | 62 *Och hej då, nallen! Vi ses!* | `brum-gullig-8` |
-| kritirisen, prenumerera-kortet | – | `resa-jingel-f` |
+| kritirisen, resans eget prenumerera-kort (`nalle-flow/kort/`) | – | `resa-jingel-f`, hela vägen ut |
 
 ## Rösten
 

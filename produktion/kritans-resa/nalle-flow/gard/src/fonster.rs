@@ -1,7 +1,7 @@
 //! Fönsterdelarna i 108 Bussen till bondgården: kon, grisen, hönan, fikapausen och lammet bredvid nallen. Allt står i en enda värld (px längs vägen),
 //! så att landskapet går vidare i de raka klippen. Bara plattan: nallen ur Flow läggs på med ../lagg-pa-gard.py och ljudet med ../ljud/bygg-gard.py,
 //! båda ur tiderna som skrivs med TIDER=mapp (gard-<del>.json, kamera-gard-<del>.txt).
-use crate::{docka::{self, Docka, Lage}, farg, l, bump, fonster, mjuk};
+use crate::{docka::{self, Docka, Lage}, farg, gulkrita, l, bump, fonster, mjuk};
 use fframes::{Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::{Land, Prov, Ute};
 use kresa_utsidan::{HEIGHT, WIDTH};
@@ -44,7 +44,7 @@ pub struct Sak { bild: &'static str, kontur: &'static str, wh: [f64; 2], s: f64,
 const SAKER: [Sak; 3] = [
     Sak { bild: "form-hostack.png", kontur: include_str!("../data/hostack.json"), wh: [1100., 887.], s: 0.8, mitt: [1215., 520.], botten: "#3F86D4", platta: "#5F9FE0", plr: [600., 430.], linje: "hsl(32 75% 26%)", rit: 4.2, vanta: [375., -230.], r: ["21", "22", "23"] },
     Sak { bild: "form-morot.png", kontur: include_str!("../data/morot.json"), wh: [556., 937.], s: 0.8, mitt: [1215., 480.], botten: "#A9D46C", platta: "#C6E594", plr: [520., 430.], linje: "hsl(20 80% 27%)", rit: 4.4, vanta: [400., 60.], r: ["24", "25", "26"] },
-    Sak { bild: "form-lada.png", kontur: include_str!("../data/lada.json"), wh: [890., 874.], s: 0.82, mitt: [1190., 498.], botten: "#F5C13D", platta: "#FAD568", plr: [610., 430.], linje: "hsl(6 62% 27%)", rit: 4.8, vanta: [400., -200.], r: ["27", "28", "29"] },
+    Sak { bild: "form-lada.png", kontur: include_str!("../data/lada.json"), wh: [890., 874.], s: 0.82, mitt: [1190., 498.], botten: "#4DB8B4", platta: "#7ACFC9", plr: [610., 430.], linje: "hsl(6 62% 27%)", rit: 4.8, vanta: [400., -200.], r: ["27", "28", "29"] },
 ];
 struct Tid { t0: f64, inn: f64, rit: [f64; 2], fraga: f64, fyll: [f64; 2], pop: f64, namn: f64, liv: f64, fakta: f64, slut: f64 }
 struct FikaT { tid: Vec<Tid>, paus: f64, vill: f64, brum: f64, kul: f64, ner: [f64; 2], klunk: f64, dricker: f64, tack: f64, upp: [f64; 2], aker: f64, tut: f64, slut: f64 }
@@ -113,7 +113,7 @@ impl FonsterFilm {
     fn bas(&self, q: &T, t: f64, f: f64) -> Lage {
         let blink = [q.kliv[1] + 0.25, q.pop + 1.6, q.pop + 4.7, q.kyck + 2.3, q.k3 + 0.5, q.tut + 0.4, q.tut + 3.1].iter().map(|&b| { let u = (t - b) / 0.2; if (0. ..=1.).contains(&u) { (PI * u).sin() } else { 0. } }).fold(0., f64::max);
         Lage { andas: 0.01 * (TAU * t / 2.7 + f).sin(), svans: 7. * (TAU * t / 2.2 + f).sin(), ora: 4. * (TAU * t / 3.1 + f).sin() + 10. * bump(t, q.pop, 0.5), skala: 1. + 0.07 * bump(t, q.pop, 0.45),
-            bl: 1. - blink, glad: fonster(t, q.pop, q.handl, 0.3).max(mjuk((t - q.k3) / 0.3)), hdy: 34. * bump(t, q.nick, 0.6) + 26. * bump(t, q.nick + 0.65, 0.55), ..Default::default() }
+            bl: 1. - blink, glad: fonster(t, q.pop, q.handl, 0.3).max(mjuk((t - q.k3) / 0.3)), hdy: 34. * bump(t, q.nick, 0.6) + 26. * bump(t, q.nick + 0.65, 0.55), gul: [t - q.pop, 17.], ..Default::default() }
     }
     fn bild<'a>(&self, fil: &str, bh: f64, x: f64, y: f64, h: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x - h * bh / 2.} y={y - h} width={h * bh} height={h} preserveAspectRatio="none" />)).into() }
 
@@ -191,8 +191,7 @@ impl FonsterFilm {
             let x = self.s_stopp(j) - s; if !(-1900. ..2300.).contains(&x) { return None; }
             let u = if j == i { t } else if j < i { self.t[j].slut } else { 0. };
             let d = match j { 0 => self.kon(u, ctx), 1 => self.grisen(u, ctx), _ => self.honan(u, ctx) };
-            let q = &self.t[j]; let gl = kr::glimt(u, q.pop, [[985., 480.], [1205., 540.], [985., 530.]][j], 330., 6, 44.);
-            Some(fframes::svgr!(<g transform={format!("translate({x:.1} 0)")}>{d}{gl}</g>)) }).collect();
+            Some(fframes::svgr!(<g transform={format!("translate({x:.1} 0)")}>{d}</g>)) }).collect();
         fframes::svgr!(<g>{self.traktorn(t, ctx)}{ut}</g>)
     }
 
@@ -215,17 +214,20 @@ impl FonsterFilm {
     fn sak<'a>(&self, i: usize, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (k, d) = (&SAKER[i], &self.fika.tid[i]); if t < d.fyll[1] { return Svgr::empty(); }
         let u = t - d.liv; let s = k.s * (1. + 0.07 * bump(t, d.pop, 0.45)); let ([w, h], m) = (k.wh, k.mitt); let fot = m[1] + k.s * h / 2.;
+        // gul kritkontur när barnet får svaret, bakom saken och i samma rörelse
+        let bild = || ctx.get_image(k.bild).map(|im| fframes::svgr!(<image href={im.href()} width={w} height={h} />));
+        let bild = || fframes::svgr!(<g>{gulkrita::kontur("sak", bild().into_iter().collect(), t - d.pop, 17. / k.s, [w / 2., h / 2.], [0., 0., w, h])}{Svgr::from(bild())}</g>);
         match i {
             0 => { let e = mjuk(u / 0.4) * (0.5 - 0.5 * (TAU * u / 1.9).cos()) * 0.055;
-                ctx.get_image(k.bild).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({} {fot:.1}) scale({:.4} {:.4}) translate({} {})", m[0], s * (1. + 0.7 * e), s * (1. - e), -w / 2., -h)} width={w} height={h} />)).into() }
+                fframes::svgr!(<g transform={format!("translate({} {fot:.1}) scale({:.4} {:.4}) translate({} {})", m[0], s * (1. + 0.7 * e), s * (1. - e), -w / 2., -h)}>{bild()}</g>) }
             1 => { // jorden kommer upp underifrån, sedan sjunker moroten: bara blasten syns. Allt under jordens överkant döljs av jorden
                 let jord = mjuk(u / 0.6); let ner = mjuk((u - 0.55) / 1.1); let (jw, jh) = (1120., 425.); let jy = 936. - jh * jord + 60.;
                 let y = m[1] + 322. * ner - 26. * bump(u, 0.35, 0.3);
-                fframes::svgr!(<g><clipPath id="over-listen"><rect x="0" y="-100" width="1920" height="1042" /></clipPath><g clip-path="url(#over-listen)">{Svgr::from(ctx.get_image(k.bild).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({} {y:.1}) rotate({:.2}) scale({s:.4}) translate({} {})", m[0], 2.5 * (TAU * 2.2 * u).sin() * bump(u, 0.55, 1.1), -w / 2., -h / 2.)} width={w} height={h} />)))}
+                fframes::svgr!(<g><clipPath id="over-listen"><rect x="0" y="-100" width="1920" height="1042" /></clipPath><g clip-path="url(#over-listen)"><g transform={format!("translate({} {y:.1}) rotate({:.2}) scale({s:.4}) translate({} {})", m[0], 2.5 * (TAU * 2.2 * u).sin() * bump(u, 0.55, 1.1), -w / 2., -h / 2.)}>{bild()}</g>
                     {Svgr::from(ctx.get_image("gard-jord.png").map(|im| fframes::svgr!(<image href={im.href()} x={m[0] - jw / 2.} y={jy} width={jw} height={jh} opacity={if u > 0. { 1. } else { 0. }} preserveAspectRatio="none" />)))}</g></g>) }
             _ => { let v = (u / 1.9).clamp(0., 1.); let ner = mjuk((u - 2.0) / 0.6); let x = 1870. + (1560. - 1870.) * mjuk(v); let gar = if v < 1. && v > 0. { 1. } else { 0. };
                 let y = fot + 22. - 12. * gar * (TAU * 2.4 * u).sin().abs() + 34. * ner; let bl = 1. - mjuk((u - 2.3) / 0.35);
-                fframes::svgr!(<g>{Svgr::from(ctx.get_image(k.bild).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({} {}) scale({s:.4}) translate({} {})", m[0], m[1], -w / 2., -h / 2.)} width={w} height={h} />)))}
+                fframes::svgr!(<g><g transform={format!("translate({} {}) scale({s:.4}) translate({} {})", m[0], m[1], -w / 2., -h / 2.)}>{bild()}</g>
                     <clipPath id="pa-marken"><rect x="0" y="0" width="1920" height={fot + 24.} /></clipPath>
                     {if u > 0. { fframes::svgr!(<g clip-path="url(#pa-marken)">{docka::kyckling(x, y, 200. * (1. + 0.02 * ner * (TAU * u / 2.6).sin()), 5. * gar * (TAU * 2.4 * u).sin() - 5. * ner, bl, ctx)}</g>) } else { Svgr::empty() }}</g>) }
         }
@@ -240,7 +242,7 @@ impl FonsterFilm {
         let (botten, platta) = (farg::blanda(a.botten, b.botten, u), farg::blanda(a.platta, b.platta, u));
         let [cx, cy, rx, ry] = [[a.mitt[0], b.mitt[0]], [a.mitt[1], b.mitt[1]], [a.plr[0], b.plr[0]], [a.plr[1], b.plr[1]]].map(|[x, y]| x + (y - x) * u);
         let fonster = self.fonstret(ctx);
-        let krita = if nere { fframes::svgr!(<g>{self.kritan.rita(ctx, t)}{kr::glimt(t, f.tid[i].pop, k.mitt, 0.5 * k.s * k.wh[0].max(k.wh[1]), 6, 44.)}</g>) } else { Svgr::empty() };
+        let krita = if nere { fframes::svgr!(<g>{self.kritan.rita(ctx, t)}</g>) } else { Svgr::empty() };
         fframes::svgr!(<g>
             <clipPath id="gardinen"><rect x="36" y="30" width="1848" height="940" rx="60" /></clipPath>
             <g clip-path="url(#gardinen)"><g transform={format!("translate(0 {dy:.1})")}>
@@ -258,7 +260,7 @@ impl FonsterFilm {
         let q = &self.t[5]; let f = self.fart(t); let mut l = self.bas(q, t, 0.5);
         l.glad = 1.; l.huvud = -5. * fonster(t, 1.2, 3.2, 0.5) + 2.5 * (TAU * t / 3.4).sin() * (1. + f); l.ora += 5. * f * (TAU * 1.1 * t).sin(); l.svans *= 1.6;
         let vagg = 1.6 * f * (TAU * 0.55 * t).sin(); let y = LAMM_Y - 16. * bump(t, 0.55, 0.35) + 2.5 * f * (TAU * 1.7 * t).sin();
-        fframes::svgr!(<g><g transform={format!("rotate({vagg:.2} {LAMM_X} {LAMM_Y})")}>{self.lamm.rita(&l, LAMM_X, y, LAMM_S, ctx)}</g>{kr::glimt(t, q.pop, [LAMM_X - 60., 620.], 420., 6, 44.)}</g>)
+        fframes::svgr!(<g><g transform={format!("rotate({vagg:.2} {LAMM_X} {LAMM_Y})")}>{self.lamm.rita(&l, LAMM_X, y, LAMM_S, ctx)}</g></g>)
     }
 
     /// Malins repliker och effekterna (tid, fil, dB), bussens inbromsning och tut, och nallens tider: allt ljudet och nallen behöver

@@ -32,4 +32,4 @@
 32-kritan-ritar-igen  [happy] Zobacz! Kredka znowu rysuje!
 33-pall-varsagod  [happy] Schodki! Proszę, lamparciku.
 34-tack-kritan  [happy] Dziękujemy, kredko!
-35-upp-pa-pallen-hopp  [cheerful] Wchodzimy po schodkach! Hop, hop!
+35-upp-pa-pallen-hopp  [cheerful] Wchodzimy na schodki! Hop, hop!

@@ -1,0 +1,13 @@
+{
+  "storlek": 1024,
+  "kropp": "quichen-body.png",
+  "ben_v": { "bild": "quichen-leg-l.png", "led": [422, 823] },
+  "ben_h": { "bild": "quichen-leg-r.png", "led": [602, 823] },
+  "fotter": 937,
+  "ogon": [[438, 452], [586, 452]],
+  "kinder": [[390, 502], [634, 502]],
+  "mun_y": 508,
+  "mun_bredd": 1.0,
+  "sula": "quichen-sula.png",
+  "sitter": { "sank": 66, "vrid": 32, "ut": 40, "y": 22, "langd": 0.72 }
+}

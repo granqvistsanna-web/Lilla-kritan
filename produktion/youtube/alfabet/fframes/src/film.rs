@@ -44,6 +44,8 @@ pub struct Bokstav {
 #[derive(Clone, Copy, Debug)]
 pub enum G {
     Hoppa, Svava, Vicka, Gunga, Still,
+    /// woken skakar om det som ligger i den: ett varv i sekunden, ±5,5°
+    Skumpa,
     Nicka, Skaka, Vinka, Gnugga, Dansa,
     /// uttryck, pose
     Reagera(&'static str, &'static str),
@@ -72,8 +74,13 @@ impl Spar {
 }
 
 /// ett streck: id, bana i teckningens mått, färg, bredd, sekunder
-pub struct Streck { pub id: &'static str, pub d: String, pub farg: &'static str, pub bredd: f64, pub sek: f64, pub bana: Bana, pub t: P2 }
-pub fn streck(id: &'static str, d: String, farg: &'static str, bredd: f64, sek: f64) -> Streck { Streck { id, bana: Bana::ny(&d), d, farg, bredd, sek, t: [f64::INFINITY; 2] } }
+pub struct Streck { pub id: &'static str, pub d: String, pub farg: &'static str, pub bredd: f64, pub sek: f64, pub bana: Bana, pub t: P2,
+    pub bitar: Vec<(String, f64, f64)> }           // banans delar mellan varje M: [bana, var i strecket den börjar, längd]
+
+pub fn streck(id: &'static str, d: String, farg: &'static str, bredd: f64, sek: f64) -> Streck {
+    let mut l = 0.; let bitar = d.split('M').filter(|x| !x.trim().is_empty()).map(|x| { let (b, a) = (format!("M{x}"), l); let n = Bana::ny(&b).l; l += n; (b, a, n) }).collect();
+    Streck { id, bana: Bana::ny(&d), d, farg, bredd, sek, t: [f64::INFINITY; 2], bitar }
+}
 
 /// Quilten som fladdrar ner och ligger platt på golvet, och lyfts igen inför leken
 pub struct Matta { pub golv: [f64; 3], pub lagg: P2, pub lyfts: P2, pub puff: Vec<f64> }
@@ -85,7 +92,7 @@ pub type Eget = fn(&Film, f64) -> Svgr<'static>;
 pub struct Sak {
     pub namn: &'static str,                        // också för DOLJ
     pub ki: usize,                                 // klossens nummer i klossar/bokstaver/<id>.mjs (0 = ingen kloss)
-    pub platta: [f64; 3],                          // saken på plattan: mitten y, höjden, vridningen
+    pub platta: [f64; 3],                          // saken på plattan: mitten y och höjden i teckningens mått, och hur snett klossen står
     pub van: f64,                                  // andel av klossen i slutet
     pub streck: Vec<Streck>, pub fraga_vid: &'static str, pub fraga: &'static str,
     pub lang: &'static str, pub berom: &'static str, pub mur: &'static str,   // svaret, "… börjar på Q", ordet i muren
@@ -97,12 +104,15 @@ pub struct Sak {
     pub syns: f64, pub svar: Option<f64>, pub vagga: P2, pub mitt: P2,
     pub pa: Option<P2>, pub av: Option<[f64; 4]>, // [från, till] in på sin platta; ur klossen och tillbaka i discot
     pub matta: Option<Matta>,
+    pub folj: Option<usize>,                       // framkanten av en annan sak (woken): ligger som den, framför det som är i den
+    pub i_kar: Option<(usize, f64)>,               // ligger i den saken från t och gungar med den
+    pub bort: P2,                                  // tonar bort
     pub k: Spar,
 }
 impl Sak {
     pub fn ny(namn: &'static str, ki: usize, platta: [f64; 3], bild: Option<Bild>) -> Sak {
         Sak { namn, ki, platta, van: 0.66, streck: vec![], fraga_vid: "", fraga: "p-vad-blir", lang: "", berom: "", mur: "", lat: ("", 0.), bild, inre: None, framkant: None, tempo: TEMPO, skugga: 150.,
-            kf: vec![], bagar: vec![], liv: vec![], syns: f64::INFINITY, svar: None, vagga: [f64::INFINITY; 2], mitt: [0.; 2], pa: None, av: None, matta: None, k: Spar::default() }
+            kf: vec![], bagar: vec![], liv: vec![], syns: f64::INFINITY, svar: None, vagga: [f64::INFINITY; 2], mitt: [0.; 2], pa: None, av: None, matta: None, folj: None, i_kar: None, bort: [f64::INFINITY; 2], k: Spar { snett: platta[2], ..Default::default() } }
     }
     /// svaret, "… börjar på Q", ordet i muren
     pub fn ord(mut self, lang: &'static str, berom: &'static str, mur: &'static str) -> Sak { (self.lang, self.berom, self.mur) = (lang, berom, mur); self }
@@ -122,8 +132,8 @@ impl Sak {
     pub fn plats(&self, t: f64) -> [f64; 3] { let i = self.kf.iter().position(|k| k.0 > t); (match i { None => self.kf[self.kf.len() - 1], Some(i) => self.kf[i.max(1) - 1] }).1 }
 }
 
-/// Kompisen (ord 1): frukt-riggen, skalan i teckningens mått, dess glada läte (mapp/namn utan nummer, antal)
-pub struct Kompis { pub sak: usize, pub rigg: Frukt, pub skala: f64, pub lat: (&'static str, usize), pub sitt: Vec<P2> }
+/// Kompisen (ord 1): frukt-riggen, skalan i teckningens mått, dess glada läte (mapp/namn utan nummer, första numret, antal)
+pub struct Kompis { pub sak: usize, pub rigg: Frukt, pub skala: f64, pub lat: (&'static str, usize, usize), pub sitt: Vec<P2> }
 
 /// Bokstavsmärket: klossen och ansiktet
 #[derive(Default)]
@@ -148,17 +158,20 @@ pub struct Film {
     pub drag: Vec<(usize, usize)>,                 // alla streck i tidsordning (sak, streck), för kritan
     pub mur_tid: P2, pub disco: crate::lek::Disco, pub slut: f64,
     pub delar: Vec<(&'static str, f64)>,
-    starter: HashMap<String, f64>, langder: HashMap<&'static str, f64>,
+    pub tider: HashMap<&'static str, f64>,         // bokstavens egna händelser, för det den ritar själv (`inre`)
+    langder: HashMap<&'static str, f64>,
 }
 
 impl Film {
-    /// saker i ritordning (bakifrån). starter: {"4": 65.7} lägger en del på en bestämd tid (jämförelsen med JS), annars tom
-    pub fn ny(b: Bokstav, s: Vec<Sak>, kompis: Kompis, starter: HashMap<String, f64>) -> Film {
+    /// saker i ritordning (bakifrån)
+    pub fn ny(b: Bokstav, s: Vec<Sak>, kompis: Kompis) -> Film {
         Film { b, t: 0., s, kompis, a: Marke::default(), ljud: vec![], kam: vec![(0., [960., 540., 1.])], gn: vec![], kvisa: vec![], ksvar: vec![], drag: vec![],
-            mur_tid: [f64::INFINITY; 2], disco: Default::default(), slut: 0., delar: vec![], starter, langder: HashMap::new() }
+            mur_tid: [f64::INFINITY; 2], disco: Default::default(), slut: 0., delar: vec![], tider: HashMap::new(), langder: HashMap::new() }
     }
     /// här börjar en del av filmen
-    pub fn del(&mut self, namn: &'static str) { if let Some(t) = self.starter.get(namn) { self.t = *t; } self.delar.push((namn, self.t)); }
+    pub fn del(&mut self, namn: &'static str) { self.delar.push((namn, self.t)); }
+    /// när händelsen är, aldrig om den inte är satt
+    pub fn nar(&self, n: &str) -> f64 { self.tider.get(n).copied().unwrap_or(f64::INFINITY) }
 
     // ---------- ljudet ----------
     /// replikens längd, 1,5 s tills den är inspelad
@@ -188,7 +201,7 @@ impl Film {
     }
     /// kompisens läte nr k
     pub fn brum(&mut self, t: f64, k: usize, vol: f64, langd: f64) { self.brum_fade(t, k, vol, langd, 0.3); }
-    pub fn brum_fade(&mut self, t: f64, k: usize, vol: f64, langd: f64, fade: f64) { let (f, n) = self.kompis.lat; self.fxl(t, &format!("{f}{}", (k - 1) % n + 1), vol, langd, fade); }
+    pub fn brum_fade(&mut self, t: f64, k: usize, vol: f64, langd: f64, fade: f64) { let (f, a, n) = self.kompis.lat; self.fxl(t, &format!("{f}{}", (k - 1) % n + a), vol, langd, fade); }
     pub fn lat(&mut self, s: usize, t: f64, langd: f64) { let (f, v) = self.s[s].lat; self.fxl(t, f, v, langd, 0.25); }
 
     // ---------- kameran, sakerna, klossarna ----------
@@ -199,6 +212,14 @@ impl Film {
     }
     pub fn hela(&mut self, t0: f64, sek: f64) { self.kam_till(t0, [960., 540., 1.], sek); }
     pub fn flytta(&mut self, s: usize, t: f64, till: [f64; 3], sek: f64) -> f64 { let s = &mut self.s[s]; let nu = s.plats(t); s.kf.extend([(t, nu), (t + sek, till)]); t + sek }
+    /// i n hopp till platsen, h px höga. Ger när den landar sist
+    pub fn skutta(&mut self, s: usize, mut t: f64, till: [f64; 3], n: usize, sek: f64, h: f64, ljud: &str) -> f64 {
+        let a = self.s[s].plats(t);
+        for i in 1..=n { let u = self.flytta(s, t, std::array::from_fn(|j| lerp(a[j], till[j], i as f64 / n as f64)), sek); self.s[s].bagar.push([t, u, h]); self.fx(u - 0.05, ljud, 0.35); t = u + 0.08; }
+        t - 0.08
+    }
+    /// en sak som inte ritas av kritan: står på sin plats från t
+    pub fn stall(&mut self, s: usize, t: f64, plats: [f64; 3]) { let s = &mut self.s[s]; s.kf.push((0., plats)); (s.syns, s.svar) = (t, Some(t - 2.)); }
     /// quilten fladdrar ner från a och ligger på golvet vid b, lyfts igen, ger efter när någon kliver på
     pub fn lagg_ner(&mut self, s: usize, a: f64, b: f64) { let q = self.s[s].matta.as_mut().expect("matta"); q.lagg = [a, b]; q.puff.push(b); let g = q.golv; self.liv(s, a, G::Still, None); self.flytta(s, a, g, b - a); }
     pub fn lyft_upp(&mut self, s: usize, a: f64, b: f64, till: [f64; 3]) { self.s[s].matta.as_mut().expect("matta").lyfts = [a, b]; self.flytta(s, a, till, b - a); }
@@ -270,6 +291,32 @@ impl Film {
         if ljud > 0 { self.brum(t0 + 0.55, ljud, 0.9, 1.7); }
         self.hela(t0 + sek, 0.8);
         t0 + sek + 0.8
+    }
+
+    /// ett hopp (G::Hoppa) som hörs
+    pub fn hopp_ljud(&mut self, t: f64) { self.fx(t + 0.35, "hopp-mjuk", 0.45); self.fx(t + 1.35, "dunk", 0.35); }
+    /// ord 1 är kompisen: "Vad ritar kritan nu?" medan märket flyger, och kompisen ritas mitt i bild. Flyttar t
+    pub fn kompis_ritas(&mut self) {
+        self.t = self.sag(self.t - 0.6, "n-vad-ritar-nu") - 0.5; let k = self.kompis.sak;
+        self.gissning(k, G::Hoppa, G::Vinka, 1.7, MITT, NARA); let s = self.s[k].svar.unwrap(); self.hopp_ljud(s + 0.4);
+    }
+    /// kompisen lutar sig fram och "viskar": "Vad säger du?" "Ska det börja på …?" Ja! "Hörde du det, kritan?" Ger när kritan har nickat
+    pub fn viskar(&mut self, t: f64, maste: &'static str) -> f64 {
+        let k = self.kompis.sak; let [x, y, _] = self.s[k].plats(t); let d = self.d("n-vad-sa-du");
+        self.kanner(t, t + 2.1 + d, "nyfiken", "lyssnar"); self.kam_till(t - 0.2, [x + 140., y - 40., 1.5], 0.9); self.brum(t + 0.35, 3, 0.5, 1.2);
+        let t = self.sag(t + 1.7, "n-vad-sa-du") + 0.5; let t = self.sag(t, maste);
+        self.liv(k, t, G::Hoppa, None); self.hopp_ljud(t); self.brum(t + 0.3, 4, 0.7, 1.2); self.hela(t + 0.9, 0.9);
+        let t = self.sag(t + 1.8, "n-kan-du-kritan") + 0.3; self.k_svar(t - 0.1, Svar::Ja); t + 0.5
+    }
+    /// "Ha ha! Busiga kritan!" Kompisen skrattar i närbild, kritan vickar
+    pub fn busig(&mut self, u: f64) -> f64 {
+        let d = self.d("n-busiga"); self.kanner(u, u + d + 0.3, "skrattar", "neutral"); self.brum(u, 2, 0.5, 1.4);
+        self.besok(u - 0.6, u + d + 1.4, [1560., 330.]); self.k_svar(u + d - 0.3, Svar::Busig); self.sag(u + 0.4, "n-busiga") + 0.4
+    }
+    /// "Tack, kritan!" Kompisen nickar, kritan nickar två gånger. Ger när den är klar
+    pub fn tack(&mut self, t: f64) -> f64 {
+        let d = self.d("n-tack"); self.besok(t, t + 2.3 + d, [1610., 420.]); let k = self.kompis.sak; self.liv(k, t + 0.3, G::Nicka, None);
+        let t = self.sag(t + 0.7, "n-tack") + 0.2; self.k_svar(t, Svar::Ja); t + 1.3
     }
 
     // ---------- 1. introt, samma i varje film ----------

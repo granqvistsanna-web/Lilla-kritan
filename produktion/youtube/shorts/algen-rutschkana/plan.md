@@ -43,7 +43,7 @@
 
 1. ✅ Bakgrunden vald, scenen byggd.
 2. ✅ Förhandsvisningen godkänd: `node produktion/youtube/shorts/algen-rutschkana/render.mjs --snabb` (genom `verktyg/rendera-plats.sh`).
-3. ✅ Slutrendering (utan `--snabb`), texter och SRT.
+3. Texter och SRT klara. **Slutrenderingen är pausad** (Sanna 2026-12-23: fframes-renderingar först), kör utan `--snabb` när Sanna säger till.
 4. ⏳ Uppladdning när 109 är publikt.
 
 ## Sedan, samma recept

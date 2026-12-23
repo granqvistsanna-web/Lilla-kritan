@@ -10,7 +10,7 @@
 12-saga-tack  [happy] Dziękujemy, kredko!
 13-tack  [warm] Och, jaki wielki przytulas!
 15-upp-pa-britsen  [cheerful] Wskakujemy na leżankę! Hop… i hop!
-16-ett-stetoskop  [curious] Zobacz, stetoskop! Pani doktor nim słucha.
+16-ett-stetoskop  [curious] Zobacz, stetoskop! Pani doktor słucha nim brzuszka.
 18-nu-kaninen-lyssna  [happy] Teraz króliczek. Słuchamy, słuchamy… bum, bum!
 19-horde-magen  [cheerful] Super! Pani doktor posłuchała brzuszka.
 20-var-ar-magen  [warm] A gdzie jest twój brzuszek?
@@ -46,6 +46,6 @@
 58-dar-ar-du-leoparden  [happy] Tu jesteś, lamparciku!
 59-till-leoparden  [laughs] I jedna dla lamparcika!
 60-hejda-kaninen-leoparden  [happy] Pa, pa, króliczku! Pa, pa, lamparciku!
-61-lite-kallt  [surprised] Och! Trochę zimne?
+61-lite-kallt  [surprised] Och! Zimny ten stetoskop?
 62-det-kittlas  [laughs] I łaskocze! Ha, ha!
 63-vad-duktig  [warm] Świetnie ci idzie, króliczku!

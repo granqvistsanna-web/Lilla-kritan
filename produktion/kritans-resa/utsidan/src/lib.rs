@@ -114,6 +114,8 @@ pub struct VagenIn {
     nalle_vila: ([f64; 2], f64),
     /// det som står i det främre fönstret (108: lammet på hemvägen), samma mått som ryggsäcken
     pub sack: &'static str,
+    /// ritas bakom det som sitter i det främre fönstret (bilden, tiden, rutan x y b h): lammets gula kontur i 108
+    pub sack_bak: Option<for<'a> fn(Svgr<'a>, f64, [f64; 4]) -> Svgr<'a>>,
 }
 
 /// bussens läge: mitten i x, hoppet, nosens lutning (rad) och hur långt den rullat (hjulen)
@@ -147,7 +149,7 @@ impl VagenIn {
         let kam = Camera::perspective(FOV).position(Vec3::ZERO).look_at(-Vec3::Z);
         let f = kam.project(vec3(0., 1., -10.), WIDTH as f32, HEIGHT as f32).map_or(2166., |q| (540. - q.y) * 10.);
         VagenIn { lager, scen: sc, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).exposure(1.0),
-            buss: buss.root, hjul, prov, f, nalle_h: 0.021, nalle_vila: (c, h), sack: "ryggsack-brun.png" }
+            buss: buss.root, hjul, prov, f, nalle_h: 0.021, nalle_vila: (c, h), sack: "ryggsack-brun.png", sack_bak: None }
     }
 
     fn kamera(&self, p: Vec3) -> Camera { Camera::perspective(FOV).position(p).look_at(p - Vec3::Z).clip(0.02, 60.) }
@@ -217,7 +219,8 @@ impl VagenIn {
         let sm_ = lok(vec3(FONSTER[SACK_F].0 - FONSTER[SACK_F].1 + 0.03, FONSTER_Y - FONSTER_HH - 0.006, Z_INNE));   // ryggsäckens fot, mitt
         let (sbw, sbh) = ((self.f / (k.z - Z_INNE) * sw) as f64, (self.f / (k.z - Z_INNE) * sh_) as f64);
         let sack_tr = vrid_tr(sm_);
-        let sack = ctx.get_image(self.sack).map(|im| fframes::svgr!(<image transform={sack_tr} href={im.href()} x={sm_[0] - sbw / 2.} y={sm_[1] - sbh} width={sbw} height={sbh} />));
+        let sack = || Svgr::from(ctx.get_image(self.sack).map(|im| fframes::svgr!(<image transform={sack_tr.clone()} href={im.href()} x={sm_[0] - sbw / 2.} y={sm_[1] - sbh} width={sbw} height={sbh} />)));
+        let bak = self.sack_bak.map(|f| f(sack(), t, [sm_[0] - sbw / 2., sm_[1] - sbh, sbw, sbh]));
         // NALLE_ENSAM=1: bara nallen, stor och utan bakgrund (bilden till introbussens fönster, ../intro/media/nalle-sitter.png)
         if std::env::var("NALLE_ENSAM").is_ok() {
             let tr = format!("translate(960 700) scale({:.5}) translate({:.2} {:.2})", 260. / self.nalle_vila.1, -self.nalle_vila.0[0], -self.nalle_vila.0[1]);
@@ -236,7 +239,7 @@ impl VagenIn {
             <image href={bild.href()} x="0" y="0" width="1920" height="1080" />
             // nallen och ryggsäcken syns bara genom hålet: klippta till öppningen i bussens mitt och i den närmaste sidan
             <g clip-path="url(#hal-nara-n)"><g clip-path={if mask_n { "none" } else { "url(#hal-mitt-n)" }}><g transform={nalle_tr}>{nalle}</g></g></g>
-            <g clip-path="url(#hal-nara-s)"><g clip-path="url(#hal-mitt-s)">{Svgr::from(sack)}</g></g>
+            <g clip-path="url(#hal-nara-s)"><g clip-path="url(#hal-mitt-s)">{Svgr::from(bak)}{sack()}</g></g>
         </g>)
     }
     /// nallens huvud i bild (mitten) för kameran k: kritirisen siktar dit

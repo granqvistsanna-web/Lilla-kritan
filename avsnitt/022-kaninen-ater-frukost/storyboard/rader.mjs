@@ -6,7 +6,12 @@
 // (normaliserade till −3 dBFS, 2026-11-11), texterna ur ../rost.txt. Byts en tagning: mät om och klistra in här.
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
+// PL=1 eller ?pl: polska versionen (Julia, rostdata-pl.mjs), DE=1 eller ?de: tyska (rostdata-de.mjs). Samma pauser och
+// reaktionsslag som EN (2026-12-23). SPR = '' (svenska), 'en', 'pl' eller 'de': röstmappen, filnamnen och pauserna följer den.
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const SPR = PL ? 'pl' : DE ? 'de' : EN ? 'en' : '';
+export const ROST = SPR ? (await import(`./rostdata-${SPR}.mjs`)).ROST : [
   ['01-kritan-ritar', 1.95, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.91, 'Hm … vad blir det nu?'],
   ['03-kanin', 1.77, 'Oj! En kanin!'],
@@ -45,7 +50,13 @@ export const L = n => ROST[n - 1][1];
 // 24 (runda 4): "klunk" och "mums!" i 18-och-mjolken.
 // hej: skuttet i rad 1 på "Hej, hej!" / "Good morning!" (s in i replik 4).
 // Engelska (Shanny 2026-12-04, silencedetect −35 dB): "Chomp"/"Gulp" och "yum" i 19, 20 och 18-och-mjolken, "Good morning" i 04.
-export const ORD = EN
+// Polska (Julia 2026-12-23, whisper -ml 1 + silencedetect −35 dB): hej = "Dzień dobry", tugga = "Am", mums = "mniam", "Łyk" i 18-och-mjolken.
+const ORD_PL = { hej: 0.8, 19: { tugga: 1.25, mums: 1.79 }, 20: { tugga: 1.1, mums: 1.9 }, 24: { tugga: 1.19, mums: 1.83 } };
+// ⚠ TYSKA ORDTIDER SAKNAS: mät på rösterna i roster/kaninen-ater-frukost-de/ och fyll i samma nycklar som ORD_PL
+// (hej = hälsningen i 04, tugga/mums i 19, 20 och 18-och-mjolken = 24). Ingen reserv: ?de kastar fel tills tabellen är ifylld.
+const ORD_DE = null;
+if (DE && !ORD_DE) throw new Error('022: ORD_DE (tyska ordtider) är inte ifylld i storyboard/rader.mjs');
+export const ORD = PL ? ORD_PL : DE ? ORD_DE : EN
   ? { hej: 1.6, 19: { tugga: 1.8, mums: 2.56 }, 20: { tugga: 1.5, mums: 2.28 }, 24: { tugga: 1.54, mums: 2.28 } }
   : { hej: 1.1, 19: { tugga: 2.3, mums: 3.35 }, 20: { tugga: 2.2, mums: 3.27 }, 24: { tugga: 1.45, mums: 2.25 } };
 
@@ -132,8 +143,8 @@ for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLE
 // Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
 // aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
 // händelser, där kaninens svar, öronen, skuttet eller leendet hinner synas före nästa replik. Läggs sist i raden, så att allt inne i
-// raden (ljuden, ORD, rörelserna) står kvar på sina tider. Inte i ritintrot och inte i 16a (letpausen fortsätter i 16b). Bara EN.
+// raden (ljuden, ORD, rörelserna) står kvar på sina tider. Inte i ritintrot och inte i 16a (letpausen fortsätter i 16b). EN, PL och DE.
 export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.5, '2': 0.6, '3': 0.6, '4c': 0.4, '5': 0.4, '6': 0.4, '7b': 0.4, '8b': 0.4, '9': 0.4, '11': 0.6, '12': 0.6,
   '13': 0.6, '14': 0.6, '15': 0.6, '17': 0.8, '18': 0.6, '19': 0.6, '20': 1.0, '21': 0.4, '22': 0.4 };
-if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c', '16a'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
+if (SPR) for (const r of RADER) if (r.malin && !['01a', '01b', '01c', '16a'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

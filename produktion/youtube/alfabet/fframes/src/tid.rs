@@ -52,6 +52,11 @@ impl Bild {
         self.pa(j["d"].as_str().expect("d"))
     }
 }
+/// en oval i ett drag, från toppen medurs
+pub fn oval(cx: f64, cy: f64, rx: f64, ry: f64) -> String {
+    let (a, b) = (rx * 0.55, ry * 0.55); let (v, h, u, n) = (cx - rx, cx + rx, cy - ry, cy + ry);
+    format!("M{cx} {u} C{} {u} {h} {} {h} {cy} C{h} {} {} {n} {cx} {n} C{} {n} {v} {} {v} {cy} C{v} {} {} {u} {cx} {u}", cx + a, cy - b, cy + b, cx + a, cx - a, cy + b, cy - b, cx - a)
+}
 /// en fylld oval fläck, inifrån och ut som en krita gör (gissa.js spiral, tre varv, höjden gånger sy)
 pub fn flack(cx: f64, cy: f64, r: f64, sy: f64) -> String {
     (0..=120).map(|i| { let u = i as f64 / 120.; let th = 6. * PI * u; let rr = r * (0.08 + 0.92 * u) * (1. + 0.06 * (3. * th).sin());

@@ -64,7 +64,7 @@
 <script type="module">
 import { RADER, ROST, L as LANGD, REN, TASSDROPP, ORD } from '/avsnitt/023-bjornen-tvattar-handerna/storyboard/rader.mjs';
 // ?en: engelska versionen (rader.mjs läser Shannys repliker ur rostdata-en.mjs, rösterna i roster/bjornen-tvattar-handerna-en/), 2026-12-04
-const DE = new URLSearchParams(location.search).has('de'), EN = DE || new URLSearchParams(location.search).has('en'), X = DE ? '-de' : EN ? '-en' : '';   // ?de: tyska (2026-12-13), samma rytm som ?en
+const PL = new URLSearchParams(location.search).has('pl'), DE = new URLSearchParams(location.search).has('de'), EN = PL || DE || new URLSearchParams(location.search).has('en'), X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // ?de: tyska (2026-12-13), samma rytm som ?en
 const $ = id => document.getElementById(id);
 const A = '/assets/';
 const PLATTA = A + 'bakgrunder/badrummet/badrummet-v1.jpeg';
@@ -654,7 +654,7 @@ function ljud() {
       if (f === null) { const k = String(v).replace('brum-gullig: ', ''), n = BRUM_N[k], i = (BRUM_I[k] = (BRUM_I[k] ?? -1) + 1);
         // hej: 1 och 1b låter som engelskt "hello", så de svenska "hej"-brummen 1c (och 1d som alternativ) används (2026-11-11)
         // ?en: tvärtom, 1 och 1b ("hello"-brummen) på engelska (whisper 4/12: 1/1b "Hello!", 1c/1d "Hej!")
-        const fil = DE && (n === 1 || n === 8) ? E + `brum-gullig-de/brum-gullig-${n}.m4a` : E + `brum-gullig/brum-gullig-${n}${n === 1 ? (EN ? (i % 2 ? 'b' : '') : i % 2 ? 'd' : 'c') : i % 2 ? 'b' : ''}.m4a`;
+        const fil = DE && (n === 1 || n === 8) ? E + `brum-gullig-de/brum-gullig-${n}.m4a` : E + `brum-gullig/brum-gullig-${n}${n === 1 ? (EN && !PL ? (i % 2 ? 'b' : '') : i % 2 ? 'd' : 'c') : i % 2 ? 'b' : ''}.m4a`;
         // jämn nivå: varje tagning till −13,7 LUFS i mixen, 3,5 dB under Malin (−18,2 LUFS × vol 2,5 ≈ −10,2). Uppmätt 2026-11-11 (ebur128 I).
         const vol = 10 ** ((-13.7 - (BRUM_LUFS[fil.match(/gullig-(\w+)\./)[1]] ?? -12.4)) / 20);
         ut.push({ t: r.s + o, fil, vol, langd: 1.8, fade: 0.35, text: k }); continue; }   // Sanna 2026-11-11: "turn down bear sounds a bit"

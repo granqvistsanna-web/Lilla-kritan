@@ -118,7 +118,7 @@ impl Fika {
         let fot = match k.liv { Liv::Gungar => 0.955 * h, Liv::Vaxer => h - 14., _ => h / 2. };
         let tr = format!("translate({:.1} {:.1}) skewX({:.3}) rotate({vrid:.2}) scale({s:.4}) translate({} {})", m[0], m[1] + dy + k.s * (fot - h / 2.), skev, -w / 2., -fot);
         let bild = || ctx.get_image(k.bild).map(|im| fframes::svgr!(<image href={im.href()} width={w} height={h} />));
-        let gul = if gulkrita::pa() && t > d.pop { gulkrita::kontur("sak", bild().into_iter().collect(), t - d.pop, 17. / k.s, [w / 2., h / 2.], [0., 0., w, h]) } else { Svgr::empty() };
+        let gul = if t > d.pop { gulkrita::kontur("sak", bild().into_iter().collect(), t - d.pop, 17. / k.s, [w / 2., h / 2.], [0., 0., w, h]) } else { Svgr::empty() };
         fframes::svgr!(<g transform={tr}>{gul}{bild()}</g>)
     }
 
@@ -213,7 +213,7 @@ impl Video for Fika {
                 fframes::svgr!(<g opacity={kvar}>{extra}{self.sak(i, t, ctx)}{ovan}</g>)
             };
             let fonster = ctx.get_image("buss-fonster-ny.png").map(|im| { let (fx, fy) = (1848. / 1661., 940. / 827.); fframes::svgr!(<image href={im.href()} x={36. - 129. * fx} y={30. - 125. * fy} width={1920. * fx} height={1080. * fy} preserveAspectRatio="none" />) });
-            let krita = if nere { fframes::svgr!(<g>{self.kritan.rita(ctx, t)}{if gulkrita::pa() { Svgr::empty() } else { kr::glimt(t, self.tid[i].pop, k.mitt, 0.5 * k.s * k.wh[0], 6, 44.) }}</g>) } else { Svgr::empty() };
+            let krita = if nere { fframes::svgr!(<g>{self.kritan.rita(ctx, t)}</g>) } else { Svgr::empty() };
             fframes::svgr!(<g>
                 <clipPath id="gardinen"><rect x="36" y="30" width="1848" height="940" rx="60" /></clipPath>
                 <g clip-path="url(#gardinen)"><g transform={format!("translate(0 {dy:.1})")}>

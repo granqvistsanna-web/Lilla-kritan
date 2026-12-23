@@ -54,13 +54,15 @@ export const ROST = [
   ['41-hej-da-fordonen', 5.65, 'Hej då, grävskopan! Hej då, gaffeltrucken! Hej då, lastbilen! Hej då, kranen!'],
   ['42-hej-da-hunden', 2.18, 'Och hej då, hunden! Vi ses!'],
 ];
+// --sprak i fframes/rader-v2.mjs lägger det språkets längder här innan filen läses; annars Malins
+for (const r of ROST) r[1] = globalThis.SPRAKET?.langd[r[0]] ?? r[1];
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1;
 export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
 const GLES = 1.1, GISS = 3.0, GISS4 = 4.0;
 // orden (whisper -ml 1 och tystnaden i Malins filer 2026-12-18): "Gräv, gräv … töm!" (0,11 0,82 1,63), "En, två, tre, fyra!" (0,06 0,5 1,0 1,54),
 // "Wiii … i sanden!" (sanden 1,05), "Hej då, grävskopan! … gaffeltrucken! … lastbilen! … kranen!" (0,45 1,85 3,39 5,05), "Ner, ner … där!" (0,08 0,76 1,72)
-export const GRAV = [0.11, 0.82, 1.63], TAL = [0.06, 0.5, 1.0, 1.54], SANDEN = 1.05, HEJDA = [0.45, 1.85, 3.39, 5.05], NER = [0.08, 0.76, 1.72];
+export const GRAV = [0.11, 0.82, 1.63], TAL = globalThis.SPRAKET?.TAL ?? [0.06, 0.5, 1.0, 1.54], SANDEN = 1.05, HEJDA = globalThis.SPRAKET?.HEJDA ?? [0.45, 1.85, 3.39, 5.05], NER = [0.08, 0.76, 1.72];
 // hundens platser [x, z]: i luckan mellan sandlådan och rutschkanan så att ritningen syns (Sanna 2026-12-18 0:30 "dont have leo stand in the way"),
 // till höger om lastbilen när den backar, och till höger om rutschkanan när kranen sänker den
 export const LUCKA = [-0.16, 0.24], HOGRA = [0.52, 0.27], VID_RUTSCH = [0.42, 0.26], UTANFOR = [0.7, 0.27];

@@ -3,10 +3,10 @@ python3 ljud/bygg-gard.py ut.wav [melodi.m4a dB]     (från nalle-flow/)  → ma
 AVSNITT=isen ger 106 Bussen till isen, med stoppens tider ur bygg-is.py."""
 import re,subprocess,sys,json,os,glob,numpy as np
 from scipy.signal import butter,sosfiltfilt
-SR=48000; R='../../..'; ef=R+'/assets/ljud/effekter/'; ro=R+'/assets/ljud/roster/bussen-till-bondgarden/'; o=R+'/produktion/ljud-original/047-buss/'; KORT=R+'/produktion/youtube/prenumerera/prenumerera.mp4'
+SR=48000; R='../../..'; ef=R+'/assets/ljud/effekter/'; ro=R+'/assets/ljud/roster/bussen-till-bondgarden/'; o=R+'/produktion/ljud-original/047-buss/'; KORT='kort/kort-resa.mp4'   # resans eget prenumerera-kort (kort/bygg.sh)
 DELAR=['kon','grisen','honan','fika','lamm-a','lamm-ute','lamm-b','slut']; D=os.environ.get('TIDER','plattor'); J={d:json.load(open(f'{D}/gard-{d}.json')) for d in DELAR}
 if os.environ.get('AVSNITT')=='isen':
-    q={}; exec(open('ljud/bygg-is.py').read().split('\ndef las(')[0],q); ro=q['ro']; DELAR=['salen','raven','valen','fika','isbjornen','slut']; J={d:q['STOPP'][d] for d in DELAR}; J['slut']['tid']=q['Z']; KORT='kort/kort-resa.mp4'   # resans eget prenumerera-kort (kort/bygg.sh)
+    q={}; exec(open('ljud/bygg-is.py').read().split('\ndef las(')[0],q); ro=q['ro']; DELAR=['salen','raven','valen','fika','isbjornen','slut']; J={d:q['STOPP'][d] for d in DELAR}; J['slut']['tid']=q['Z']
 db=lambda x:10**(x/20); tid=lambda s:int(s.split(':')[0])*60+float(s.split(':')[1]); tal=lambda s:float(s.replace('−','-').replace(',','.'))
 def las(f,a=0,d=None):
     g=glob.glob(f'{ef}nallerost-a/*/{os.path.basename(f)}'); f=g[0] if g else f   # nallens ljud alltid i röst A (ljud/nallerost.py, Sanna 23/12)

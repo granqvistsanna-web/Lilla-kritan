@@ -161,10 +161,11 @@ impl Klossar {
                 geo.colors = cs;
                 let fram = j == 4 && d.sidor[4].is_none();
                 let mut m = Material::unlit(Rgb::WHITE).map(if fram { d.framsida(o, tr) } else { d.sidor[j].clone().unwrap() });
-                // märket är genomskinligt runt om, och träet tonar fram med tra
+                // märket är genomskinligt runt om, och träet tonar fram med tra. Utan djupskrivning: annars kastar vendor-lapp 1
+                // bildpunkter med alfa under 0,5 (märkets skugga, det halvt framtonade träet). Klossens synliga sidor överlappar inte.
                 if d.klister && (j == 4 || tr < 1.) {
                     m = m.transparent().opacity(if j == 4 { 1. } else { tr as f32 });
-                    m.depth_write = true;
+                    m.depth_write = false;
                 }
                 scen.add(Node::mesh(geo, m).shadows(false, false));
             }
@@ -182,3 +183,6 @@ impl Klossar {
         fframes::svgr!(<image href={bild.href()} x="0" y="0" width="1920" height="1080" />)
     }
 }
+
+// videon ritar på flera trådar
+const _: fn() = || { fn s<T: Send + Sync>() {} s::<Klossar>(); };

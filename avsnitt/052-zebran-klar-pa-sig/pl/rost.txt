@@ -38,7 +38,7 @@
 42-sa-fin  [happy] Ślicznie wyglądasz!
 43-ar-du-fardig  [cheerful] To co, gotowa?
 44-ga-ut-i-snon  [happy] No to na śnieg!
-45-hej-da-zebran  [warm] Pa, pa, zeberko! Pa, pa, żółta czapko!
+45-hej-da-zebran  [warm] Pa, pa, zebro! Pa, pa, żółta czapko!
 46-roligt-i-snon  [warm] Baw się dobrze na śniegu!
 47-hej-da-ses-snart  [warm] Do zobaczenia!
 48-dar-ar-jackan  [happy] A tu wisi kurtka!

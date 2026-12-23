@@ -6,13 +6,20 @@
 // Röstfilerna heter som i ../rost.txt och mäts med ffprobe. d = bildens längd i s, malin = [[replik, s in]], ljud = [[fil, s in, vol]].
 import { readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { RADER as V1, ROST as V1ROST, MATTA, ROSTMAPP } from '../storyboard/rader.mjs';
 const HAR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname;
 const langd = f => +(+spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }).stdout).toFixed(2);
 
 // Malins repliker i v2 (rost.txt), längderna mätta
-const ROST = readFileSync(HAR + '../rost.txt', 'utf8').split('\n').filter(r => r.trim()).map(r => {
-  const [fil, ...t] = r.trim().split(/\s+/); return [fil, langd(`${ROT}assets/ljud/roster/${ROSTMAPP}/${fil}.m4a`), t.join(' ').replace(/^\[[a-z]+\] /, '')]; });
+// --sprak en: det språkets rost.txt, röster (<ROSTMAPP>-en) och ordtider → data/*-en.json. Utan flaggan skrivs den svenska filmens filer
+const SPRAK = process.argv.includes('--sprak') ? process.argv[process.argv.indexOf('--sprak') + 1] : null, X = SPRAK ? `-${SPRAK}` : '';
+const ROSTMAPP = 'dinon-och-agget-i-boken';
+// orden som bilden väntar på, s in i ljudfilen (whisper + ansatserna, 2026-12-23): ett–fem (24), hopp (25), boet (30)
+const ORDTID = { en: { tal: [0.06, 0.80, 1.58, 2.27, 2.83], hopp: [1.84, 2.19, 2.50], bo: 1.5 } };
+const ROST = readFileSync(HAR + (SPRAK ? `../${SPRAK}/rost.txt` : '../rost.txt'), 'utf8').split('\n').filter(r => r.trim()).map(r => {
+  const [fil, ...t] = r.trim().split(/\s+/); return [fil, langd(`${ROT}assets/ljud/roster/${ROSTMAPP}${X}/${fil}.m4a`), t.join(' ').replace(/^\[[a-z]+\] /, '')]; });
+if (SPRAK && !ORDTID[SPRAK]) throw new Error('ordtider saknas för ' + SPRAK);
+globalThis.SPRAKET = SPRAK ? { langd: Object.fromEntries(ROST.map(r => [r[0], r[1]])), ...ORDTID[SPRAK] } : undefined;
+const { RADER: V1, ROST: V1ROST, MATTA } = await import('../storyboard/rader.mjs');
 const N = nr => { const i = ROST.findIndex(r => r[0].startsWith(nr + '-')); if (i < 0) throw new Error('ingen replik ' + nr); return i + 1; };
 const L = nr => ROST[N(nr) - 1][1], M = (nr, s) => [N(nr), s];
 const GLES = 1.1, GISS = 3.0, FX = (n, i = 1) => `${n}/${n}-${i}`;
@@ -20,6 +27,10 @@ const GLES = 1.1, GISS = 3.0, FX = (n, i = 1) => `${n}/${n}-${i}`;
 const v1 = id => { const r = V1.find(r => r.id === id); return { id, d: r.d, malin: (r.malin || []).map(([n, s]) => [ROST.findIndex(q => q[0] === V1ROST[n - 1][0]) + 1, s]), ljud: r.ljud || [], vy: r.s.vy }; };
 // en rad som förut men med ny längd, replik och ljud där v2 säger det
 const rad = (id, d, s, ljud = [], vy) => ({ id, d, malin: s == null ? [] : [M(id, s)], ljud, vy });
+
+// 24a och 24b på ett annat språk: klippet 0,3 s efter "five", jublet när repliken är slut (svenskan har fasta tal i storyboarden)
+const rakna = () => { const a = v1('24a'), b = v1('24b'), d = 0.4 + ORDTID[SPRAK].tal[4] + 0.65, slut = 0.4 + L('24') - d;
+  return [{ ...a, d }, { ...b, d: slut + 0.2 + GLES + 0.4, ljud: b.ljud.map(([f, , v]) => [f, slut - 0.1, v]) }]; };
 
 const RADER = [
   v1('01'), v1('02'), v1('03'), v1('04'),
@@ -64,9 +75,9 @@ const RADER = [
   rad('18b', 1.8 + L('18b') + GLES + 0.4, 1.8, [[FX('knack', 3), 0.2, 0.5], [FX('knack', 2), 0.95, 0.3]]),
   // 19: skalet öppnas, ungen sträcker på sig, piper; hon studsar bakåt och ler
   rad('19', 1.6 + L('19') + GLES, 1.6, [[FX('pop'), 0.4, 0.4], [FX('pip-dino'), 0.9, 0.5], [FX('rar-oj', 2), 1.05, 0.35]]),
-  v1('20'), v1('21'), v1('21b'), v1('22'), v1('23'), v1('24a'), v1('24b'),
+  v1('20'), v1('21'), v1('21b'), v1('22'), v1('23'), ...(SPRAK ? rakna() : [v1('24a'), v1('24b')]),
   // 25: promenaden får plats i raden (förut gick den in i 26)
-  { ...v1('25'), d: v1('25').d + 2.9 },
+  { ...v1('25'), d: v1('25').d + 2.9, ...(SPRAK && { ljud: v1('25').ljud.map(([f, , v], i) => [f, 0.6 + ORDTID[SPRAK].hopp[i], v]) }) },
   // 25b: ✱ de små trycker sig mot henne och piper. Pausen: hon skakar på huvudet, litet rar
   rad('25b', 1.5 + L('25b') + 0.3 + 2.0, 1.5, [[FX('pip-dino'), 0.7, 0.4], [FX('pip-dino', 2), 0.95, 0.4], [FX('pip-dino', 3), 1.2, 0.4], [FX('rar-svar'), 1.5 + L('25b') + 0.3, 0.55]], 'rader'),
   rad('25c', 0.8 + L('25c') + GLES, 0.8, [[FX('pip-dino', 2), 0.6, 0.35]]),
@@ -103,7 +114,7 @@ const RADER = [
   rad('27', 1.4 + L('27') + 1.6, 1.4, [[FX('gaspning'), 0.1, 0.4], [FX('pip-dino-trott'), 0.8, 0.45]], 'mammabo'),
   // 28: mamma lägger sig runt boet, de små kryper in mot henne och somnar på sidan
   rad('28', 0.6 + L('28') + GLES + 1.6, 0.6, [[FX('duns', 2), 1.45, 0.2], [FX('pip-dino-trott', 2), 1.6, 0.4]]),
-  v1('29'), v1('30'), v1('31'),
+  v1('29'), SPRAK ? { ...v1('30'), ljud: v1('30').ljud.map(([f, t, v]) => [f, f.startsWith('glimt') ? 0.3 + ORDTID[SPRAK].bo : t, v]) } : v1('30'), v1('31'),
   // 31b: mamma blinkar sömnigt
   rad('31b', 0.6 + L('31b') + GLES + 0.3, 0.6, [], 'mammasover'),
   v1('32'), v1('33'),
@@ -112,7 +123,7 @@ const RADER = [
 let vy = null; for (const r of RADER) { r.vy = r.vy ?? vy; vy = r.vy; }
 let acc = 0; const RAD = RADER.map(r => { const s = acc; acc += r.d; return { ...r, s }; });
 const DURATION = acc;
-writeFileSync(HAR + 'data/rader.json', JSON.stringify({ RAD, ROST, ORD: {}, ROSTMAPP, MATTA, DURATION }));
+writeFileSync(HAR + `data/rader${X}.json`, JSON.stringify({ RAD, ROST, ORD: {}, ROSTMAPP, MATTA, DURATION, ...(SPRAK && { ORDTID: ORDTID[SPRAK] }) }));
 
 // kritans teckningar: tiderna i mal-v1.json gäller v1:s rader; flytta dem lika mycket som deras rad flyttats
 const v1rad = JSON.parse(readFileSync(HAR + 'data/rader-v1.json', 'utf8')).RAD, mal = JSON.parse(readFileSync(HAR + 'data/mal-v1.json', 'utf8'));
@@ -120,7 +131,7 @@ const S2 = id => RAD.find(r => r.id === id).s, S1 = id => v1rad.find(r => r.id =
 for (const d of mal.RIT) { const dt = S2(d.namn === 'agg' ? '03' : '11') - S1(d.namn === 'agg' ? '03' : '11');
   for (const k of Object.keys(d.T)) d.T[k] = d.T[k].map(x => x + dt); d.fyll = d.fyll.map(x => x + dt); }
 for (const k of ['KLACK', 'TAL', 'PUTT', 'LYFT', 'RULL', 'BANT', 'SOV']) delete mal[k];   // v1:s tider, Rust räknar v2:s själv
-writeFileSync(HAR + 'data/mal.json', JSON.stringify(mal, null, 1));
+writeFileSync(HAR + `data/mal${X}.json`, JSON.stringify(mal, null, 1));
 
 // ljudnivåerna: radernas ljud, mattan och rörelseljuden i video.rs (EXTRA)
 const EGNA = ['hopp-mjuk/hopp-mjuk-1', 'hopp-mjuk/hopp-mjuk-2', 'hopp-mjuk/hopp-mjuk-3', 'rar-hej/rar-hej-1', 'rull/rull-1', 'rull/rull-2', 'tra-knarr/tra-knarr-1', 'tra-knarr/tra-knarr-2',
@@ -130,7 +141,7 @@ for (const f of new Set([MATTA[0].replace(/\.m4a$/, ''), ...EGNA, ...RADER.flatM
   const s = spawnSync('ffmpeg', ['-hide_banner', '-i', `${ROT}assets/ljud/effekter/${f}.m4a`, '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
   const m = /max_volume: ([-0-9.]+)/.exec(s); if (!m) { console.log('saknas:', f); continue; }
   niv[f] = +(10 ** ((-6 - parseFloat(m[1])) / 20)).toFixed(3); }
-writeFileSync(HAR + 'data/nivaer.json', JSON.stringify(niv, null, 1));
+writeFileSync(HAR + `data/nivaer${X}.json`, JSON.stringify(niv, null, 1));
 const mm = Math.floor(DURATION / 60), ss = (DURATION % 60).toFixed(1);
 console.log(`${RAD.length} rader, ${ROST.length} repliker, ${mm}:${ss.padStart(4, '0')}`);
 for (const r of RAD) console.log(r.id.padEnd(4), r.s.toFixed(2).padStart(7), r.d.toFixed(2).padStart(6), r.vy ?? '', r.malin.map(m => ROST[m[0] - 1][0]).join(' '));

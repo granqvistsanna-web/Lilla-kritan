@@ -110,5 +110,19 @@
    "assets/rekvisita/citron-kompis/original/citron-kompis-fotter.jpg"
   ],
   "format": "1:1"
+ },
+ "quichen-1-utan": {
+  "prompt": "Edit this image. ONLY REMOVE the two feet. Close the bottom of the quiche with its own scalloped pastry crust and its own white sticker border. Keep everything else exactly the same: same size, same position, same colours, same pieces in the filling, same crayon texture, same background.",
+  "bilder": [
+   "produktion/youtube/alfabet/abc-qw-bilder/v1/quichen-1.png"
+  ],
+  "format": "1:1"
+ },
+ "wienerbrodet-4-utan": {
+  "prompt": "Edit this image. ONLY REMOVE the two feet. Close the bottom of the pastry with its own soft brown fold and its own white sticker border. Keep everything else exactly the same: same size, same position, same colours, same icing, same crayon texture, same background.",
+  "bilder": [
+   "produktion/youtube/alfabet/abc-qw-bilder/v1/wienerbrodet-4.png"
+  ],
+  "format": "1:1"
  }
 }

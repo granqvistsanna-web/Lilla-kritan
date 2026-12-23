@@ -28,8 +28,11 @@ impl Ritare {
     }
     pub fn dold(&self, namn: &str) -> bool { self.dolj.iter().any(|d| d == namn) }
 
+    /// allt vid t, med märkets djup ur klossarnas definition
+    pub fn ruta(&self, f: &Film, t: f64) -> Ruta { let mut r = f.ruta(t); let o = &mut r.kloss[0].o; o.sz = self.klossar.sz(0, o.tra); r }
+
     pub fn rita<'a>(&'a self, ctx: &FFramesContext<'a, '_>, f: &'a Film, t: f64) -> Svgr<'a> {
-        let r = f.ruta(t); let [cx, cy, z] = r.kam;
+        let r = self.ruta(f, t); let [cx, cy, z] = r.kam;
         let kam = format!("translate(960 540) scale({z}) translate({} {})", -cx, -cy);
         // line boil: 2,5 px i bild i alla zoomar, ny brusbild 6 gånger/s
         let (fro, boil) = (1 + (t * 6.).floor() as i64 % 4, 2.5 / z);
@@ -106,7 +109,7 @@ impl Ritare {
                 {gnistor(f, t, false)}
                 {Svgr::from(smulor)}
                 {krita}
-                <rect width="1920" height="1080" fill="#FFB36B" opacity={0.05 + 0.03 * inn} />
+                <rect width="1920" height="1080" fill="#FFB36B" opacity={0.05 + 0.03 * inn} style="mix-blend-mode:soft-light" />
                 <rect width="1920" height="1080" fill="url(#vinjett-g)" />
             </g>
             {market}
@@ -118,13 +121,13 @@ impl Ritare {
     /// en sak: strecken, och på svaret bilden som fylls i inifrån
     fn sak<'a>(&'a self, ctx: &FFramesContext<'a, '_>, f: &'a Film, i: usize, s: &'a Sak, l: &SakLage, t: f64) -> Svgr<'a> {
         if self.dold(s.namn) { return Svgr::empty(); }
-        let drag: Vec<Svgr<'a>> = s.streck.iter().filter_map(|x| { let k = in_ut(del(x.t, t)); let langd = x.bana.l;
-            (k > 0. && l.linje > 0.).then(|| svgr!(<path d={x.d.clone()} fill="none" stroke={x.farg} stroke-width={x.bredd} stroke-linecap="round" stroke-linejoin="round" stroke-dasharray={format!("{langd} {}", langd + 1.)} stroke-dashoffset={langd * (1. - k)} />)) }).collect();
+        let drag: Vec<Svgr<'a>> = s.streck.iter().flat_map(|x| { let nu = in_ut(del(x.t, t)) * x.bana.l; x.bitar.iter().filter_map(move |(d, fran, langd)| { let k = kl((nu - fran) / langd);
+            (k > 0. && l.linje > 0.).then(|| svgr!(<path d={d.clone()} fill="none" stroke={x.farg} stroke-width={x.bredd} stroke-linecap="round" stroke-linejoin="round" stroke-dasharray={format!("{langd} {}", langd + 1.)} stroke-dashoffset={langd * (1. - k)} />)) }) }).collect();
         let linje = if drag.is_empty() { Svgr::empty() } else { svgr!(<g opacity={l.linje} transform={format!("rotate({:.3} {:.1} {:.1})", l.vagga, s.mitt[0], s.mitt[1])}><g filter="url(#boil)"><g filter="url(#vax)">{drag}</g></g></g>) };
         let bild = if l.b <= 0. { Svgr::empty() } else {
             let inne = if i == f.kompis.sak { kompis(ctx, f, t) } else { svgr!(<g transform={l.liv.clone()}>{bilden(ctx, f, s, t)}</g>) };
             if l.b < 1. { let id = format!("fyll-{}", s.namn); svgr!(<g><clipPath id={id.clone()}><circle r={l.fyll.max(0.5)} /></clipPath><g clip-path={format!("url(#{id})")}>{inne}</g></g>) } else { inne } };
-        svgr!(<g transform={mat(&l.m)}>{linje}{bild}</g>)
+        svgr!(<g transform={mat(&l.m)} opacity={l.op}>{linje}{bild}</g>)
     }
 
     /// kritan på klossen medan bokstaven ritas, in uppifrån höger

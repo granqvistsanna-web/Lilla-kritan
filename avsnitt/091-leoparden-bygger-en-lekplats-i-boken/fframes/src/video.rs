@@ -149,18 +149,20 @@ pub struct Boken {
 
 
 impl Boken {
-    pub fn new() -> Self {
+    /// `sprak`: None = svenska, annars data/*-<sprak>.json (fframes/rader-v2.mjs --sprak)
+    pub fn new(sprak: Option<&str>) -> Self {
+        let x = sprak.map_or(String::new(), |s| format!("-{s}"));
         let dir = env!("CARGO_MANIFEST_DIR");
         let data = format!("{dir}/data");
         let las = |f: &str| std::fs::read_to_string(format!("{data}/{f}")).unwrap_or_else(|_| panic!("data/{f}"));
-        let (rader, mal) = (las("rader.json"), las("mal.json"));
+        let (rader, mal) = (las(&format!("rader{x}.json")), las("mal.json"));
         let riggar = ["gravskopa", "gaffeltruck", "tippbil", "kran"].map(|n| { let r = FRigg::las(ROT, n); if n == "gravskopa" { r.skala(GS) } else { r } });
         let td = Tider::las(&rader, &mal, riggar);
-        let ljud = ljud::las(&ljud_lista(&td, &rader), ROT);
+        let ljud = ljud::las(&ljud_lista(&td, &rader, sprak), ROT);
         let mut v = Varld::las(&data);
         if let Some(b) = v.json["bakgrund"].as_str() { v.scen.background = Background::Color(hex(b)); }
         let h = |v: &Varld, n: &str| v.hitta(n);
-        let titel_g = vec![h(&v, "titel 1"), h(&v, "titel 2")];
+        let titel_g = if sprak.is_some() { v.byt_titel(&format!("{data}/titel{x}"), &["titel 1", "titel 2"]) } else { vec![h(&v, "titel 1"), h(&v, "titel 2")] };
         let titel = titel_g.iter().map(|&g| v.scen[g].children().to_vec()).collect();
         let moln = (0..6).map(|i| h(&v, &format!("moln {i}"))).collect();
         let sol = h(&v, "solen");
@@ -381,9 +383,9 @@ fn kritan_091(kam: &[Kam], tt: kr::Tider, fyll: [f64; 2]) -> Kritan<'static> {
 }
 
 /// ljudet (boken.js starta): radernas ljud utan de tonade (fjärde fältet { langd, fade }: motorerna), som läggs som extra, ritljudet per teckning och mattan
-fn ljud_lista(td: &Tider, rader: &str) -> String {
+fn ljud_lista(td: &Tider, rader: &str, sprak: Option<&str>) -> String {
     use serde_json::json;
-    let niv: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/data/nivaer.json")).expect("nivaer.json")).unwrap();
+    let niv: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(format!("{}/data/nivaer{}.json", env!("CARGO_MANIFEST_DIR"), sprak.map_or(String::new(), |s| format!("-{s}")))).expect("nivaer.json")).unwrap();
     let vol = |f: &str| 0.7 * niv[f].as_f64().unwrap_or(1.) / 0.4;
     let mut rj: serde_json::Value = serde_json::from_str(rader).unwrap();
     let mut extra = vec![];
@@ -399,10 +401,10 @@ fn ljud_lista(td: &Tider, rader: &str) -> String {
         }
     }
     let rit = vec![tel_tider(td).0.rit];
-    ljud::ur_rader(&rj.to_string(), None, &vol, &rit, extra)
+    ljud::ur_rader(&rj.to_string(), sprak, &vol, &rit, extra)
 }
 
-impl Default for Boken { fn default() -> Self { Self::new() } }
+impl Default for Boken { fn default() -> Self { Self::new(None) } }
 impl std::fmt::Debug for Boken { fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { f.write_str("Boken") } }
 
 impl Video for Boken {

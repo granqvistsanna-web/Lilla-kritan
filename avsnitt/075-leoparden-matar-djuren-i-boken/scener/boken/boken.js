@@ -1105,7 +1105,9 @@ U.satt(PARM[1]); scen.updateMatrixWorld(true);
 // fix 14 (Sanna 8/12 "förbättra kameravinklar och overall flow, ungefär som kritans bok sommar eller höst"): kameran lite högre i
 // figurernas bilder och tittar ner på marken som en scen (062:s lyft), mindre himmel och mer gräs runt djuren
 const KLYFT = /^(nara|naraKo|grisNara|karra1|karraNara|karraLeo|leoKom|hej-|gom)/, KLYFT2 = /^(halv$|mata$|djur$)/;
-const KAM = kamera(cam, U.VY, { fovGlid: true, lyft: n => KLYFT2.test(n) ? 0.11 : KLYFT.test(n) ? 0.06 : 0, blur: n => /nara|agg/.test(n) ? 0.008 : /halv|djur|mata|gom|leo6|hej|karra/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
+// shortsen i helskärm (bara ?short): vad som står mitt i den stående bilden, se sikte i uppslag.js. Klippen: avsnitt/gor-shorts-ur-srt.py
+const SIKTE = [[6.5,0.5,1.45], [22,0.5,1.45], [23,0.54,1.25], [30,0.55,1.2], [69.6,0.72,1.7], [80.2,0.75,1.75], [81.2,0.68,1.7], [81.9,0.52,1.6], [82.6,0.355,2.0], [83.8,0.355,2.0], [84.6,0.48,1.9], [85.6,0.625,2.2], [87.6,0.62,2.25], [88.6,0.6,2.35], [89.8,0.6,2.35], [90.6,0.7,2.0], [111.9,0.74,1.45], [122.9,0.78,1.5], [123.5,0.76,1.5], [124.1,0.71,1.6], [124.9,0.5,1.55], [127,0.5,1.55], [127.9,0.63,2.25], [129.9,0.62,2.35], [130.9,0.6,2.5], [132,0.61,2.45], [132.9,0.735,1.85]];
+const KAM = kamera(cam, U.VY, { fovGlid: true, sikte: SIKTE, lyft: n => KLYFT2.test(n) ? 0.11 : KLYFT.test(n) ? 0.06 : 0, blur: n => /nara|agg/.test(n) ? 0.008 : /halv|djur|mata|gom|leo6|hej|karra/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '11': [0, 0.9], '21': [0, 0.9], '26': [0, 0.9], '31': [0, 0.9], '23b': [0.1, 1.0], '23c': [0, 1.2], '03': [0, 1.6], '12': [0.1, 1.0], '21b': [0.1, 1.0], '26b': [0.1, 1.0], '31b': [0.1, 1.0], '33': [0, 0.8], '36': [0, 1.2], '39': [0, 1.0], '16': [0, 0.8] };
 let forra = '';
 const G0 = v3(0, SIDA, 0);

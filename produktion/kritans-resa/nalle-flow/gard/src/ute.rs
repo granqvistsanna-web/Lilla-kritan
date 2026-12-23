@@ -1,11 +1,11 @@
 //! 108 utifrån: lammet framför bussen (stopp 4) och slutet (återblicken, framme vid den röda ladan, hej då). Vägen in är ../../../utsidan med
 //! `UTE` och `GARDEN`. Slutet följer ../../../stopp/src/slut.rs: samma tider, kamera och buss, med bondgårdens djur och saker.
-use crate::{docka::{self, Docka, Lage}, bump, fonster, l, mjuk};
+use crate::{docka::{self, Docka, Lage}, gulkrita, bump, fonster, l, mjuk};
 use fframes::three_d::*;
 use fframes::{Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
 use kresa_utsidan::{Lager, Lage as Bussen, Sak, VagenIn, HEIGHT, K0, K1, WIDTH};
-use kritan::{bild::kritiris, kritan_ritar as kr};
+use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
 const VAG_BH: f64 = 3840. / 112.;
@@ -30,6 +30,12 @@ impl Rit<'_> {
     fn sak<'a>(&self, (fil, bh): (&str, f64), x: f64, z: f32, hojd: f64, skala: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (sx, sy, m) = self.plats(x, z); let hp = hojd * m; let w = hp * bh; if sx + w < -100. || sx - w > 2020. { return Svgr::empty(); }
         ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={format!("translate({sx:.1} {:.1}) scale({skala:.4})", sy + 0.01 * hp)} href={im.href()} x={-w / 2.} y={-hp} width={w} height={hp} preserveAspectRatio="none" />)).into()
+    }
+    /// saken med gul kritkontur på sitt ord (u: s sedan den började), som i ../../../stopp/src/slut_isen.rs
+    #[allow(clippy::too_many_arguments)]
+    fn sak_ord<'a>(&self, u: f64, sak: (&str, f64), x: f64, z: f32, hojd: f64, skala: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (sx, sy, m) = self.plats(x, z); let hp = hojd * m; let w = hp * sak.1; let bild = || self.sak(sak, x, z, hojd, skala, ctx);
+        fframes::svgr!(<g>{gulkrita::kontur(&sak.0[..sak.0.len() - 4], vec![bild()], u, 12., [sx, sy - hp / 2.], [sx - w / 2., sy - hp, w, hp])}{bild()}</g>)
     }
     fn djur<'a>(&self, d: &Docka, l: &Lage, x: f64, z: f32, hojd: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (sx, sy, m) = self.plats(x, z); if !(-500. ..2420.).contains(&sx) { return Svgr::empty(); } d.rita(l, sx, sy, m * hojd / d.h(), ctx)
@@ -90,7 +96,7 @@ impl Video for LammUte {
         let b = |f: f64| 36. * gar * (v + f).sin().max(0.);
         let li = Lage { andas: 0.01 * (TAU * t / 2.6).sin() - 0.09 * (bump(t, self.skutt - 0.12, 0.2) + bump(t, self.skutt + 0.42, 0.2)), svans: 14. * (TAU * t / 0.9).sin() * (1. - g) + 9. * (TAU * t / 1.4).sin(), ora: 5. * (TAU * t / 2.9).sin() + 26. * luft, ben: [b(0.), b(PI), b(PI), b(0.)], ned: -9. * gar * v.sin().abs(),
             // tittar upp mot bussen när Malin frågar
-            huvud: 9. * titt, hdy: -10. * titt, skala: 1. + 0.07 * bump(t, self.pop, 0.45), bl: 1. - blink(t, &[self.kliv[1] + 0.3, self.hel + 1.4, self.vill + 0.5]), glad: fonster(t, self.pop, self.hel, 0.3).max(mjuk((t - self.skutt) / 0.2)), ..Default::default() };
+            huvud: 9. * titt, hdy: -10. * titt, skala: 1. + 0.07 * bump(t, self.pop, 0.45), bl: 1. - blink(t, &[self.kliv[1] + 0.3, self.hel + 1.4, self.vill + 0.5]), glad: fonster(t, self.pop, self.hel, 0.3).max(mjuk((t - self.skutt) / 0.2)), gul: [t - self.pop, 17.], ..Default::default() };
         let (x, z) = (BUSKE_X - 0.03 + (0.40 - BUSKE_X + 0.03) * g, -0.33 + 0.34 * g as f32); let hojd = LAMM_H * (0.62 + 0.38 * g);
         let gomd = t < self.kliv[0] + 0.3;
         // rumpan: bara kroppen och svansen, till höger ur busken, vickar. Den dras in bakom busken innan lammet går fram
@@ -99,10 +105,9 @@ impl Video for LammUte {
         let (sx, sy, m) = r.plats(x, z); let lamm = if gomd { Svgr::empty() } else { self.lamm.rita(&li, sx, sy - 0.05 * luft * m, m * hojd / self.lamm.h(), ctx) };
         let glad = 0.4; let buss = self.ute.rita_buss(k, t, Bussen { x: 0., hopp: 0., nos: 0., rull: 0. }, Ute { glad, ..Default::default() }, ctx);
         let langt: Vec<Svgr<'a>> = [(TRAD, -0.62, 0.34), (STAKET, -0.1, 0.09), (TRAD, 1.12, 0.3), (HO, 0.36, 0.12)].iter().map(|&(f, x, hh)| r.sak(f, x, -1.0, hh, 1., ctx)).collect();
-        let ga = |t0: f64, y: f64| kr::glimt(t, t0, [sx, sy - y * m], 0.17 * m, 6, 44.);
         ram(&self.ute, t, fframes::svgr!(<g>{r.bakgrund(ctx)}
             <g filter="url(#boil-ute)">{langt}{r.tuvor(-0.7, 0.33, 0.8)}{r.vag(ctx)}{rumpa}{if g < 1. { lamm.clone() } else { Svgr::empty() }}{r.sak(("gard-buske-nara.png", BUSKE.1), BUSKE_X, -0.32, 0.15, 1., ctx)}</g>
-            {buss}<g filter="url(#boil-ute)">{if g >= 1. { lamm } else { Svgr::empty() }}{r.tuvor(0.16, 0.17, 1.)}</g>{ga(self.pop, 0.09)}{ga(self.skutt + 0.1, 0.12)}</g>))
+            {buss}<g filter="url(#boil-ute)">{if g >= 1. { lamm } else { Svgr::empty() }}{r.tuvor(0.16, 0.17, 1.)}</g></g>))
     }
 }
 
@@ -118,7 +123,7 @@ const HEL_D: f32 = 1.75; const HEL_X: f64 = 700.; const SAMLAD: [f64; 4] = [1620
 pub struct Slut { ute: VagenIn, tom: VagenIn, djur: [Docka; 4], x: [f64; 7], samlad: [f64; 4], framme: f64, tack: f64, tut: f64, nara: f64, fin: f64, brum: f64, da: f64, hel: f64, plats: f64, nick: f64, nalle: f64, hejda: f64, iris: f64, slut: f64 }
 impl Slut {
     pub fn new() -> Self {
-        let mut ute = VagenIn::new(UTE); ute.sack = "lamm-fonster.png"; let f = ute.f as f64;
+        let mut ute = VagenIn::new(UTE); ute.sack = "lamm-fonster.png"; ute.sack_bak = Some(|b, t, r| gulkrita::kontur("lammet", vec![b], gul(3, t), 9., [r[0] + r[2] / 2., r[1] + r[3] / 2.], r)); let f = ute.f as f64;
         let vid = |t: f64, px: f64, z: f32| kam_x(t) + (px - 960.) * (K0[2] - z) as f64 / f;
         let framme = T_STOPP + 0.6; let tack = framme + l("57") + 0.6; let tut = tack + l("58") + 0.2; let nara = tut + 1.2; let fin = nara + 0.5; let brum = fin + l("59") + 0.1; let da = brum + 1.7; let hel = da + l("60") + 0.6;
         let plats = hel + 0.7; let nick = plats + l("61") + 0.15; let nalle = nick + 1.7; let hejda = nalle + 0.5; let iris = hejda + l("62") + 1.6;
@@ -143,9 +148,11 @@ impl Slut {
     fn lage(&self, i: usize, t: f64) -> Lage {
         let f = i as f64 * 0.7; let a = ord(i) - 0.25; let n = self.nick + 0.14 * i as f64;
         Lage { andas: 0.012 * (TAU * t / 2.6 + f).sin(), svans: 7. * (TAU * t / 2.2 + f).sin(), ora: 4. * (2.1 * t + f).sin() + 12. * bump(t, a, 0.5), skala: 1. + 0.09 * bump(t, a, 0.45), bl: 1. - blink(t, &[2.6 + f, 7.1 + f, 12.4 + f, self.hel + 0.6 + 0.3 * f, self.hel + 3. + 0.2 * f]),
-            glad: mjuk((t - a) / 0.3), hdy: 34. * bump(t, a + 0.6, 0.6) + 36. * bump(t, n, 0.6) + 26. * bump(t, n + 0.6, 0.5), prick: if i == 1 { 1. } else { 0. }, ..Default::default() }
+            glad: mjuk((t - a) / 0.3), hdy: 34. * bump(t, a + 0.6, 0.6) + 36. * bump(t, n, 0.6) + 26. * bump(t, n + 0.6, 0.5), prick: if i == 1 { 1. } else { 0. }, gul: [if t < self.nara { gul(i, t) } else { -1. }, 12.], ..Default::default() }
     }
 }
+/// den gula kritkonturen på återblickens ord: halvannan gång så snabb, samma som i 106
+fn gul(i: usize, t: f64) -> f64 { 1.5 * (t - ord(i) + 0.25) }
 impl Video for Slut {
     const FPS: usize = 30; const WIDTH: usize = WIDTH; const HEIGHT: usize = HEIGHT;
     fn duration(&self) -> Duration<'_> { Duration::Seconds(self.slut as f32) }
@@ -160,18 +167,18 @@ impl Video for Slut {
         let langt: Vec<Svgr<'a>> = [(TRAD, -0.35, 0.33), (BUSKE, 0.45, 0.09), (TRAD, 1.15, 0.28), (STAKET, 1.75, 0.09), (TRAD, 2.4, 0.33), (BUSKE_2, 2.95, 0.09), (TRAD, 3.5, 0.3), (TRAD, 5.55, 0.33), (TRAD, 6.0, 0.28)].iter().map(|&(f, x, hh)| r.sak(f, x, Z_LANGT, hh, 1., ctx)).collect();
         // vid djuren står deras saker: konens buske, grisens lera och staket, hönans grus
         let vid: Vec<Svgr<'a>> = if hel { vec![] } else { vec![r.sak(BUSKE, self.x[0] + 0.2, -0.36, 0.14, 1., ctx), r.sak(STAKET, self.x[1] + 0.3, -0.42, 0.1, 1., ctx), r.sak(("gard-lera.png", 9.), self.x[1], -0.28, 0.035, 1., ctx), r.sak(("gard-grus.png", 6.), self.x[2] - 0.08, -0.29, 0.035, 1., ctx)] };
-        let lada = r.sak(LADA, self.x[6], Z_LADA, 0.5, pop(6), ctx);
-        let ho = r.sak(HO, self.x[4], Z_DJUR, 0.24, pop(4), ctx);
+        let lada = r.sak_ord(gul(6, t), LADA, self.x[6], Z_LADA, 0.5, pop(6), ctx);
+        let ho = r.sak_ord(gul(4, t), HO, self.x[4], Z_DJUR, 0.24, pop(4), ctx);
         // moroten tittar upp ur landet på sitt ord
         let (mx, my, mm) = r.plats(self.x[5], Z_DJUR); let upp = 0.055 + 0.075 * mjuk((t - ord(5) + 0.25) / 0.3) + 0.012 * bump(t, ord(5), 0.4); let mh = 0.21 * mm;
-        let morot = if t < self.nara && (-600. ..2500.).contains(&mx) { fframes::svgr!(<g><clipPath id="i-landet"><rect x={mx - 500.} y={my - 900.} width="1000" height={900. - 0.02 * mm} /></clipPath><g clip-path="url(#i-landet)">{Svgr::from(ctx.get_image("form-morot.png").map(|im| fframes::svgr!(<image href={im.href()} x={mx - mh * 556. / 937. / 2.} y={my - (0.045 + upp) * mm} width={mh * 556. / 937.} height={mh} />)))}</g>{r.sak(("gard-jord.png", 4.6), self.x[5], Z_DJUR + 0.02, 0.075, 1., ctx)}</g>) } else { Svgr::empty() };
+        let (rw, ry) = (mh * 556. / 937., my - (0.045 + upp) * mm); let rot = || ctx.get_image("form-morot.png").map(|im| fframes::svgr!(<image href={im.href()} x={mx - rw / 2.} y={ry} width={rw} height={mh} />));
+        let morot = if t < self.nara && (-600. ..2500.).contains(&mx) { fframes::svgr!(<g><clipPath id="i-landet"><rect x={mx - 500.} y={my - 900.} width="1000" height={900. - 0.02 * mm} /></clipPath><g clip-path="url(#i-landet)">{gulkrita::kontur("morot", rot().into_iter().collect(), gul(5, t), 12., [mx, ry + mh / 2.], [mx - rw / 2., ry, rw, mh])}{Svgr::from(rot())}</g>{r.sak(("gard-jord.png", 4.6), self.x[5], Z_DJUR + 0.02, 0.075, 1., ctx)}</g>) } else { Svgr::empty() };
         let djur: Vec<Svgr<'a>> = if hel { [0, 1, 3, 2].iter().map(|&i| r.djur(&self.djur[i], &self.lage(i, t), self.samlad[i], Z_DJUR, HOJD[i], ctx)).collect() } else { (0..3).map(|i| r.djur(&self.djur[i], &self.lage(i, t), self.x[i], Z_DJUR, HOJD[i], ctx)).collect() };
         let kx = if hel { self.samlad[2] + 0.12 } else { self.x[2] + 0.13 }; let (cx, cy, cm) = r.plats(kx, Z_DJUR + 0.02); let kyck = if (-200. ..2100.).contains(&cx) { docka::kyckling(cx, cy, 0.08 * cm * pop(2), -10. * bump(t, self.nick + 0.4, 0.5), 1. - blink(t, &[9.4, self.hel + 1.7]), ctx) } else { Svgr::empty() };
-        let gnistor: Vec<Svgr<'a>> = (0..7).filter(|&i| t >= ord(i) - 0.25 && t < ord(i) + 1.).map(|i| { let (p, rr) = if i == 3 { (self.ute.px(k, vec3(xb as f32 + 0.06, 0.165, 0.065)), 120.) } else { let q = r.plats(self.x[i], if i == 6 { Z_LADA } else { Z_DJUR }); ([q.0, q.1 - [0.15, 0.11, 0.1, 0., 0.12, 0.08, 0.25][i] * q.2], [230., 200., 190., 0., 200., 170., 380.][i]) }; kr::glimt(t, ord(i) - 0.25, p, rr, 6, 40.) }).collect();
         let c = self.ute.nalle_px(k, xb as f32); let iris = kritiris(t, self.iris - 2.0, [c[0] + 40., c[1] - 130.]);
         ram(&self.ute, t, fframes::svgr!(<g>{r.bakgrund(ctx)}
             <g filter="url(#boil-ute)">{langt}{r.tuvor(-0.7, 0.33, 0.8)}{lada}{r.vag(ctx)}{vid}{ho}{morot}{djur}{kyck}</g>
-            {buss}<g filter="url(#boil-ute)">{r.tuvor(0.16, 0.17, 1.)}</g>{gnistor}{iris}</g>))
+            {buss}<g filter="url(#boil-ute)">{r.tuvor(0.16, 0.17, 1.)}</g>{iris}</g>))
     }
 }
 

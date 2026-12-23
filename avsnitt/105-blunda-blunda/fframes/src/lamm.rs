@@ -2,6 +2,7 @@
 use crate::ljus::p;
 use fframes::three_d::*;
 use fframes::{FFramesContext, Svgr, svgr};
+use kritan::rigg::mjuk;
 use std::f64::consts::PI;
 
 pub const W: f64 = 1304.;
@@ -20,7 +21,7 @@ const MUN: [f64; 3] = [338., 505., 30.];
 
 /// k: 0 står, 1 ligger · gap: gäspningen · oron, svans, huvud, luta i grader
 #[derive(Clone, Copy, Default)]
-pub struct Satt { pub x: f64, pub z: f64, pub k: f64, pub huvud: f64, pub oron: [f64; 2], pub svans: f64, pub blund: bool, pub gap: f64, pub andas: f64, pub luta: f64 }
+pub struct Satt { pub x: f64, pub z: f64, pub k: f64, pub huvud: f64, pub oron: [f64; 2], pub svans: f64, pub blund: f64, pub gap: f64, pub andas: f64, pub luta: f64 }
 
 /// mark: hovarnas underkant, kb: kroppens underkant (mätta i bilderna)
 pub struct Lamm { pub mark: f64, kb: f64 }
@@ -32,10 +33,20 @@ fn flytt(x: f64, y: f64) -> [f64; 6] { [1., 0., 0., 1., x, y] }
 fn skala(x: f64, y: f64) -> [f64; 6] { [x, 0., 0., y, 0., 0.] }
 fn vrid([x, y]: [f64; 2], grader: f64) -> [f64; 6] { let (s, c) = grader.to_radians().sin_cos(); mul(mul(flytt(x, y), [c, s, -s, c, 0., 0.]), flytt(-x, -y)) }
 fn tr(m: [f64; 6]) -> String { format!("matrix({:.5} {:.5} {:.5} {:.5} {:.3} {:.3})", m[0], m[1], m[2], m[3], m[4], m[5]) }
-/// en ellipsbåge från a° till b° (medurs i bild)
-pub fn bage_d(cx: f64, cy: f64, rx: f64, ry: f64, a: f64, b: f64) -> String {
-    let q = |v: f64| { let v = v * PI / 180.; (cx + rx * v.cos(), cy + ry * v.sin()) };
-    let ((x0, y0), (x1, y1)) = (q(a), q(b)); format!("M{x0:.2} {y0:.2} A{rx} {ry} 0 0 1 {x1:.2} {y1:.2}")
+
+/// en form som glider mellan en fylld ellips [cx, cy, rx, ry] (k 0) och en båge längs ellipsen b från a° till c° (k 1), utan byte och utan toning:
+/// ögat som sluts, munnen som öppnas. Ritas med fyllning och en linje som växer till bågens bredd.
+pub fn form_d(e: [f64; 4], b: [f64; 4], [a, c]: [f64; 2], k: f64) -> String {
+    const N: usize = 24;
+    let q = |i: usize, s: f64| { let u = i as f64 / N as f64; let (w, v) = (PI * u, (a + (c - a) * u).to_radians());
+        let l = |x: f64, y: f64| x + (y - x) * k; format!("{:.2} {:.2}", l(e[0] - e[2] * w.cos(), b[0] + b[2] * v.cos()), l(e[1] - s * e[3] * w.sin(), b[1] + b[3] * v.sin())) };
+    format!("M{}Z", (0..=N).map(|i| q(i, 1.)).chain((0..=N).rev().map(|i| q(i, -1.))).collect::<Vec<_>>().join("L"))
+}
+/// ett öga som sluts: glansen [dx, dy, r] krymper och följer ögats övre kant ner, linjen växer till bredden w
+pub fn oga<'a>(e: [f64; 4], b: [f64; 4], v: [f64; 2], k: f64, w: f64, farg: &'a str, [gx, gy, gr]: [f64; 3]) -> Svgr<'a> {
+    let r = gr * (1. - k / 0.6).max(0.);
+    svgr!(<g><path d={form_d(e, b, v, k)} fill={farg} stroke={farg} stroke-width={w * k} stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx={e[0] + gx} cy={e[1] + gy * (1. - k) + (b[1] + b[3] - e[1]) * k} r={r} fill="#fff" /></g>)
 }
 
 impl Lamm {
@@ -64,12 +75,10 @@ impl Lamm {
             let m = mul(mul(mul(mul(flytt(0., d), vrid([px, mage], 90. * k)), flytt(0., mage)), skala(1., 1. - 0.5 * k)), flytt(0., -mage));
             svgr!(<g transform={tr(m)}>{bild(n)}</g>) }).collect();
         let oron: Vec<Svgr<'a>> = ORA.iter().enumerate().map(|(i, &(n, v))| { let s = if i == 1 { 1. } else { -1. }; svgr!(<g transform={tr(vrid(v, a.oron[i] * s + s * 5. * k))}>{bild(n)}</g>) }).collect();
-        let ogon: Vec<Svgr<'a>> = OGA.iter().map(|&[x, y, r]| if a.blund {
-            svgr!(<path d={bage_d(x, y, r * 1.1, r * 0.8, 15., 165.)} fill="none" stroke="#2a1d1a" stroke-width={(r * 0.42).max(5.)} stroke-linecap="round" />)
-        } else { svgr!(<g><ellipse cx={x} cy={y} rx={r} ry={r * 1.15} fill="#2a1d1a" /><circle cx={x - 0.35 * r} cy={y - 0.4 * r} r={0.35 * r} fill="#fff" /></g>) }).collect();
+        let ogon: Vec<Svgr<'a>> = OGA.iter().map(|&[x, y, r]| oga([x, y, r, r * 1.15], [x, y, r * 1.1, r * 0.8], [165., 15.], a.blund, (r * 0.42).max(5.), "#2a1d1a", [-0.35 * r, -0.4 * r, 0.35 * r])).collect();
         let [mx, my, mw] = MUN;
-        let mun = if a.gap > 0.05 { svgr!(<ellipse cx={mx} cy={my + 4.} rx={mw * (0.24 + 0.16 * a.gap)} ry={mw * (0.08 + 0.46 * a.gap)} fill="#5A2E24" stroke="#4A2A1E" stroke-width="5" />) }
-            else { svgr!(<path d={bage_d(mx, my, mw / 2., mw * 0.35, 20., 160.)} fill="none" stroke="#4A2A1E" stroke-width="6" stroke-linecap="round" />) };
+        let mk = mjuk(a.gap / 0.5);
+        let mun = svgr!(<path d={form_d([mx, my + 4., mw * (0.24 + 0.16 * a.gap), mw * (0.08 + 0.46 * a.gap)], [mx, my, mw / 2., mw * 0.35], [160., 20.], 1. - mk)} fill="#5A2E24" fill-opacity={mk} stroke="#4A2A1E" stroke-width={6. - mk} stroke-linecap="round" stroke-linejoin="round" />);
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" viewBox={format!("{} {} {W} {H}", -OX, -OY)} width={W} height={H}>
             <defs><clipPath id="marken"><rect x={-OX} y={-OY} width={W} height={self.mark + 2. + OY} /></clipPath></defs>
             <g transform={tr(mul(kropp, vrid(SVANS, a.svans)))}>{bild("svans")}</g>

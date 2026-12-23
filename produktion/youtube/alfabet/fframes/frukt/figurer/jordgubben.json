@@ -8,5 +8,5 @@
   "kinder": [[408, 409], [616, 409]],
   "mun_y": 412,
   "mun_bredd": 0.85,
-  "sitter": { "sank": 52, "vrid": 58, "ut": 30, "y": 8 }
+  "sitter": { "sank": 42, "vrid": 25, "ut": 45, "y": 29, "langd": 0.8 }
 }

@@ -102,7 +102,7 @@ const SVART = 0.6;
 
 let LF, L, G, BLINKA, KN, KL, TT = 0, ZOOM = 1, RAD = [], RR = {}, ROSTER = [], DURATION = 0, VID;
 let T_RIT, T_L1, T_L2, T_L3, TID = {};
-const DE = new URLSearchParams(location.search).has('de'), EN = DE || new URLSearchParams(location.search).has('en'), X = DE ? '-de' : EN ? '-en' : '';   // ?de: tyska (2026-12-16), samma som ?en med rader-de.json och Mamas röst;   // ?en: engelska (rader-en.json, Shannys röst, rävens engelska hej/hej då), 2026-12-04
+const DE = new URLSearchParams(location.search).has('de'), PL = new URLSearchParams(location.search).has('pl'), EN = DE || PL || new URLSearchParams(location.search).has('en'), X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // ?pl: polska (2026-12-23), rader-pl.json och -pl-ljud;   // ?de: tyska (2026-12-16), samma som ?en med rader-de.json och Mamas röst;   // ?en: engelska (rader-en.json, Shannys röst, rävens engelska hej/hej då), 2026-12-04
 const LN = n => ROSTER[n - 1][1];
 const M = (id, n) => RR[id].malin.find(x => x[0] === n)[1];
 const iFig = ([x, fot], [px, py], s = GS) => [x + (px - 512) * s, fot + (py - L.FOTTER) * s];

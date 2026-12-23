@@ -1,10 +1,9 @@
 //! Ordet markeras med en gul kritkontur runt djuret eller saken i stället för krit-gnistor (Sanna 23/12: "instead of sparkle on highlight word use
-//! yellow crayon outline"). Prov: slås på med GULKRITA=1 tills den är godkänd, så att andra resor renderas som förut.
+//! yellow crayon outline"). Godkänd i 106 och gäller alla resor (Sanna 23/12).
 use crate::mjuk;
 use fframes::Svgr;
 use std::f64::consts::{PI, TAU};
 
-pub fn pa() -> bool { std::env::var("GULKRITA").is_ok() }
 const RITA: f64 = 0.75;   // kritan går ett varv
 const KVAR: f64 = 2.3;    // sedan tonas den bort på 0,4 s
 

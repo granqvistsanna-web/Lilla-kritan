@@ -15,7 +15,7 @@
 15-tittut  [laughs] Kuckuck!
 16-var-ar-zebran  [playful] Wo ist das Zebra?
 17-tittut  [happy] Kuckuck! Da bist du ja!
-18-gaspning-trott  [surprised] Oh, so ein großes Gähnen! Bist du jetzt müde?
+18-gaspning-trott  [surprised] Oh, da gähnt aber jemand! Bist du jetzt müde?
 19-forst-lampan  [warm] Erst die Lampe. Gähn… gute Nacht, Lampe!
 20-och-manen  [warm] Und jetzt der Mond. Gähn… gute Nacht!
 21-nallen-zebran-vet  [curious] Hm… wo ist denn der Teddy?
@@ -29,8 +29,8 @@
 29-inget-tacke  [warm] Oje. Hast du keine Decke?
 30-kritan-ritar-igen  [happy] Schau mal, der Malstift malt noch was!
 31-tacke-varsagod  [happy] Eine Decke! Bitte schön, kleines Zebra.
-32-vatten-vill-du  [curious] Erst noch ein Schluck Wasser?
-33-gott-vatten  [happy] Ahh! Das Wasser tut gut!
+32-vatten-vill-du  [curious] Erst noch einen Schluck Wasser?
+33-gott-vatten  [happy] Ahh! Das tut gut!
 34-vad-letar-du  [curious] Was suchst du denn?
 35-jaha-nallen  [happy] Ach so! Deinen Teddy!
 36-hittar-inte-hjalpa  [warm] Oje, er ist weg! Hilfst du dem Zebra?

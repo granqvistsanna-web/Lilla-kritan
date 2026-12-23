@@ -20,9 +20,9 @@ import * as R from '/avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet/rum.
 const { $, lagg, A, kl, lerp, mjuk, del, bump, f1 } = R;
 const lerp2 = (P, Q, k) => [lerp(P[0], Q[0], k), lerp(P[1], Q[1], k)];
 const HAR = '/avsnitt/053-leoparden-stadar/scener/sovrummet/';
-const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst, leopardens engelska hej/hej då), 2026-12-04
+const SPR = ['pl', 'de', 'en'].find(s => new URLSearchParams(location.search).has(s)), X = SPR ? '-' + SPR : '';   // ?pl, ?de: polska och tyska (2026-12-23), som ?en med egna rader-json och ord   // ?en: engelska (rader-en.json, Shannys röst, leopardens engelska hej/hej då), 2026-12-04
 import { ORD as ORDEN } from '/avsnitt/053-leoparden-stadar/storyboard/ord.mjs';
-const ORD = ORDEN[EN ? 'en' : 'sv'];   // tiderna inne i replikerna (plopp, "Oj!", glimten), svenska och engelska
+const ORD = ORDEN[SPR || 'sv'];   // tiderna inne i replikerna (plopp, "Oj!", glimten), svenska och engelska
 
 // --- Saker (som storyboarden) ----------------------------------------------------------------------------------------------
 let LF;

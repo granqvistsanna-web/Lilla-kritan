@@ -14,7 +14,7 @@
 | **Aaa** | nallen förstår: "aha, en sol!" (efter Malins ord) | `nalle-aaa-1` −16,2 · `nalle-aaa-2` −14,7 · `nalle-aaa-3` −7,7 |
 | **Wow** | det stora: ett berg, en val, en vacker teckning | `nalle-wow-1` −15,9 · `nalle-wow-2` −8,6 |
 | **Oj** | nallen rycker till, vatten på rutan | `nalle-oj-5` −7,6 · `nalle-oj-4` −7,6 · `nalle-oj-1` −15,2 · `nalle-oj-2` −18,7 · `nalle-oj-3` −15,4 |
-| **Ja** | nallen svarar på en fråga: "Vill du fika?" | `nalle-ja-3` −6,3 · `nalle-ja-1` −6,3 · `nalle-ja-2` −9,0 |
+| **Ja** | ANVÄNDS INTE (Sanna 23/12: "sound very odd"). Ta Glad när nallen svarar på en fråga | `nalle-ja-3` −6,3 · `nalle-ja-1` −6,3 · `nalle-ja-2` −9,0 |
 | **Glad** | nallen ler eller gungar, utan ord | `nalle-glad-1` −10,1 · `nalle-glad-2` −15,0 |
 | **Fniss** | något roligt, efter det stora ögonblicket | `nalle-fniss-4` −2,7 · `nalle-fniss-5` −2,2 · `nalle-fniss-1` −12,4 · `nalle-fniss-2` −15,1 · `nalle-fniss-3` −12,9 |
 | **Tack** | efter Malins "Tack, kritan!" | `nalle-tack-1` 0,2 · `nalle-tack-2` −3,4 · `nalle-tack-3` −1,7 |
@@ -31,7 +31,7 @@
 - **Första filen i raden är förstahandsvalet.** Ta nästa när reaktionen kommer igen, aldrig samma fil två gånger i rad.
 - **En reaktion per händelse**, och aldrig ovanpå Malin: 0,4 s efter hennes replik eller innan den börjar. Nallen säger aldrig svaret före barnet.
 - **När kritan ritar** (en sak i fikapausen): *Ooo* när kritan börjar → *Hmm* mitt i ritandet → tyst i gisspausen → *Åh* eller *Wow* när bilden fylls i → Malin säger ordet → *Aaa* eller *Glad*. Välj två eller tre av dem per sak och byt mellan sakerna. *Tack* kommer efter Malins *"Tack, kritan!"*.
-- **Rösten är låg och mjuk** (ca 100–300 Hz). `brum-gullig` 2, 3, 5 och 7 är en ljusare björnunge. De finns kvar i 104, som är godkänd, men tas inte i nya resor: använd *Glad*, *Fniss*, *Hmm* och *Ja*.
+- **Rösten är låg och mjuk** (ca 100–300 Hz). `brum-gullig` 2, 3, 5 och 7 är en ljusare björnunge. De finns kvar i 104, som är godkänd, men tas inte i nya resor: använd *Glad*, *Fniss* och *Hmm*.
 - `nalle-ledsen-1` och `nalle-undrar-4` är också ljusa och är inte med i kartan.
 
 ## Nya ljud 2026-12-22
@@ -42,7 +42,7 @@ Lärdomar: "small and cute" i en SFX-prompt ger en ljus barnröst (300–600 Hz)
 
 ## Nya ja och oj 2026-12-23
 
-Sanna: *"nallens ja and oj should sound more like cartoon cute teddy low voice"*, *"made for teddy cartoon"*, *"use sound effects"*, och valde par 2 (*"deep"*). `nalle-ja-3` och `nalle-oj-5` är nallens fasta ja och oj i alla resor; i filmerna spelas de i röst A (`nallerost-a/`), där "ja" är höjt till ca 130 Hz som "hej hej" (Sanna 23/12). ElevenLabs Sound Effects (`eleven_text_to_sound_v2`, influence 0,55, 1,2 s), lika starka som `nalle-ja-1` och `nalle-oj-4`. Tonhöjd ca 155 och 137 Hz (de gamla ca 220). Prompterna: *Big chubby cartoon teddy bear, very deep low cute voice, one short happy Swedish yes: "Jaa!", open round aaa sound, plush and smiling, close dry recording, no music, no background* och *… one short surprised "oj!" (sounds like "oy!"), round and plush, …*. Originalen: `produktion/ljud-original/effekter/nalle-reaktioner/sfx-ja-oj-3/r2-ja-rund6.mp3` och `oj-stor3.mp3`.
+Sanna: *"nallens ja and oj should sound more like cartoon cute teddy low voice"*, *"made for teddy cartoon"*, *"use sound effects"*, och valde par 2 (*"deep"*). `nalle-oj-5` är nallens fasta oj i alla resor. `nalle-ja-3` var det fasta ja:et men togs bort samma kväll (*"this ja sound effect sound very odd"*), ta `nalle-glad-1`; i filmerna spelas de i röst A (`nallerost-a/`), där "ja" är höjt till ca 130 Hz som "hej hej" (Sanna 23/12). ElevenLabs Sound Effects (`eleven_text_to_sound_v2`, influence 0,55, 1,2 s), lika starka som `nalle-ja-1` och `nalle-oj-4`. Tonhöjd ca 155 och 137 Hz (de gamla ca 220). Prompterna: *Big chubby cartoon teddy bear, very deep low cute voice, one short happy Swedish yes: "Jaa!", open round aaa sound, plush and smiling, close dry recording, no music, no background* och *… one short surprised "oj!" (sounds like "oy!"), round and plush, …*. Originalen: `produktion/ljud-original/effekter/nalle-reaktioner/sfx-ja-oj-3/r2-ja-rund6.mp3` och `oj-stor3.mp3`.
 
 ## Kartläggningen 21/12
 

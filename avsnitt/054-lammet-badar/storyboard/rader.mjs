@@ -7,10 +7,11 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 // EN=1: engelska versionen (en/rost.txt, Shannys filer i roster/lammet-badar-en/, engelska ordtider), 2026-12-04
-export const DE = process.env.DE === '1', EN = DE || process.env.EN === '1';
-export const X = DE ? '-de' : EN ? '-en' : '';   // DE=1: tyska versionen (Mama, 2026-12-13), samma rytm som den engelska (PAUS, SLAG) med egna ordtider
+// PL=1: polska versionen (pl/rost.txt, Julia i roster/lammet-badar-pl/, polska ordtider), 2026-12-23, samma rytm som den engelska
+export const DE = process.env.DE === '1', PL = process.env.PL === '1', EN = DE || PL || process.env.EN === '1';
+export const X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // DE=1: tyska versionen (Mama, 2026-12-13), samma rytm som den engelska (PAUS, SLAG) med egna ordtider
 const HAR = new URL('./', import.meta.url).pathname, ROSTER = new URL(`../../../assets/ljud/roster/lammet-badar${X}/`, import.meta.url).pathname;
-const rader = readFileSync(HAR + (DE ? '../de/rost.txt' : EN ? '../en/rost.txt' : '../rost.txt'), 'utf8').trim().split('\n').map(l => l.match(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/).slice(1));
+const rader = readFileSync(HAR + ('..' + (X && '/' + X.slice(1)) + '/rost.txt'), 'utf8').trim().split('\n').map(l => l.match(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/).slice(1));
 const langd = namn => +(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ROSTER + namn + '.m4a'])).toFixed(2);
 // Engelska: Shanny var för snabb (Sanna 4/12). Rösten saktas inte ner; i stället PAUS efter varje replik (räknas in i längden, så att bild,
 // ljud och scenens LN() följer med) och SLAG, ett reaktionsslag i slutet av raden efter frågor och händelser (som 055, minnet malin-taltempo).
@@ -153,11 +154,11 @@ export const RADER = [
   { id: '25', d: 3.9, plats: 'Halvnära',
     ljud: [['glid/glid-1', 0.4], ['swoosh/swoosh-1', 1.25], [B(1, 'b'), 2.7]],
     bild: 'Lammet sträcker sig mot pallen. Borsten glider ut bakom pallen, hoppar upp och glider i en båge till lammets tass (som handduken)', ljudtext: '`glid`, `swoosh`, förtjust (2b)', ansikte: 'nyfiken → jätteglad' },
-  { id: '26a', d: 0.6 + L(49) + 0.8, plats: 'Halvnära', malin: [[49, 0.6]], ljud: [['borsta/borsta-1', 0.6 + (DE ? ORD.borsta[49][0] + 0.05 : 1.92)], [B(4), 0.7 + L(49)]],
+  { id: '26a', d: 0.6 + L(49) + 0.8, plats: 'Halvnära', malin: [[49, 0.6]], ljud: [['borsta/borsta-1', 0.6 + (DE || PL ? ORD.borsta[49][0] + 0.05 : 1.92)], [B(4), 0.7 + L(49)]],
     bild: 'Borsten går lugnt över öronen, ulltussarna blir släta och runda', ljudtext: '`borsta`', ansikte: 'blundar nöjt' },
-  { id: '26b', d: 0.6 + L(50) + 0.8, plats: 'Närbild magen → ansiktet', malin: [[50, 0.6]], ljud: [['borsta/borsta-2', 0.6 + (DE ? ORD.borsta[50][0] + 0.05 : 2.14)], [FNISS(5), 0.8 + L(50)]],
+  { id: '26b', d: 0.6 + L(50) + 0.8, plats: 'Närbild magen → ansiktet', malin: [[50, 0.6]], ljud: [['borsta/borsta-2', 0.6 + (DE || PL ? ORD.borsta[50][0] + 0.05 : 2.14)], [FNISS(5), 0.8 + L(50)]],
     bild: 'Borsten går över magen, ullen blir slät. Närbild på det nöjda ansiktet', ljudtext: '`borsta`, mysig suck (4)', ansikte: 'mysig' },
-  { id: '26c', d: 0.6 + L(51) + 1.2, plats: 'Halvnära', malin: [[51, 0.6]], ljud: [['borsta/borsta-3', 0.6 + (DE ? ORD.borsta[51][0] + 0.05 : 3.01)], ['tindra/tindra-3', 0.6 + L(51) - 0.3], [B(2), 0.7 + L(51)]],
+  { id: '26c', d: 0.6 + L(51) + 1.2, plats: 'Halvnära', malin: [[51, 0.6]], ljud: [['borsta/borsta-3', 0.6 + (DE || PL ? ORD.borsta[51][0] + 0.05 : 3.01)], ['tindra/tindra-3', 0.6 + L(51) - 0.3], [B(2), 0.7 + L(51)]],
     bild: 'Borsten går runt hela lammet: ullmolnet blir slätt, runt och fint. Krit-gnistor', ljudtext: '`borsta`, `tindra`', ansikte: 'jätteglad' },
   { id: '26d', d: 0.3 + L(38) + 0.6 + L(39) + SVAR + L(40) + 0.7, plats: 'Halvnära → närbild', malin: [[38, 0.3], [39, 0.3 + L(38) + 0.6], [40, 0.3 + L(38) + 0.6 + L(39) + SVAR]],
     ljud: [[B(3, 'b'), 0.5 + L(38) + 0.6 + L(39)]],

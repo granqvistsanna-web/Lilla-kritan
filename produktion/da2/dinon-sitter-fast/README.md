@@ -1,0 +1,29 @@
+# Dinoland 2: Dinon sitter fast
+
+Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manuset ligger i [manus.md](manus.md).
+
+| Fil | Vad |
+|---|---|
+| `film.js` | hela filmen: gropen, stockarna, tidslinjen, rörelserna, kamerorna, kritan och ljuden |
+| `bas.html` | frusen kopia av avsnitt 1:s scen (2026-12-23). Dinorna, ansiktena, ängen och ljuset. Ändras inte |
+| `index.html` | laddar `bas.html` med `film.js`. Bilder och modeller läses från `../stenar-till-frukten/`, som aldrig ändras |
+| `rost.txt`, `rost-langd.json` | Malins repliker och deras längder. Hela tidslinjen räknas ur längderna, så efter inspelningen räcker det att byta siffrorna |
+| `rendera-snabb.sh` | förhandsvisningen med effekter |
+| `rorelsekoll.mjs` | avsnitt 1:s glidkoll och huvudkoll för den här filmen |
+| `prov.html`, `grop-prov.js`, `grop-form.html`, `grop-form.js` | stillbildsproven av gropen |
+
+## Rattar
+
+- `&form=fot` (standard, jättedinons fotspår, Sannas val 23/12), `&form=org` (ojämn grävd grop) eller `&form=rund`. Stockarna, hoppen och kamerorna räknas från gropens kanter.
+- Gropens storlek: `1.3` i `P` och `FOT` (fotspåret), `A_` och `B` (de andra formerna), överst i `film.js`. Större sedan 23/12 (Sanna: *"make the grop more large"*): fotspåret ca 5,8 × 3,1 m, i stillbildsprovet 4,5 × 2,4. Djupet är kvar på 1 m, så att rosa dinons huvud syns.
+- `SPAR`: de tre andra fotspåren på rad mot kullarna.
+- `&jatte=0` tar bort dunket och jättedinon. Då finns bara översikten över spåren kvar, utan replik (de två ersättningsreplikerna i manuset är inte med i `rost.txt`). `&jattehojd=24` är hennes höjd i meter, 110 m bort.
+- `&rost` lägger på Malin ur `rost/<replik>.m4a`. `&text` visar replikerna som text, bara för granskning utan röst.
+
+## Kommandon
+
+```bash
+bash produktion/da2/dinon-sitter-fast/rendera-snabb.sh
+```
+
+**Efter Sannas 13 punkter 23/12** (allt i `film.js`): låg kamera på hoppen, hela fallet syns, jord att skaka av sig, rosa dinon hakar fast framtassarna i kanten och har oroliga bryn, lilla dinon är 16 % mindre (`LS`) och går, grön frukt hämtas utanför bild, stockar med bark och årsringar som kritan ritar i samma form (`stockLinjer`), den bakre dinons ansikte döljs av den främre kroppen (`bara`), jättedinon är täckande och har ansikte.

@@ -38,6 +38,12 @@ impl Varld {
         }
         Varld { scen, modell, json }
     }
+    /// titeln på ett annat språk: läser {mapp}/scen.glb (bara titelns bokstäver, exportera-scen.mjs), gömmer den svenska och ger de nya grupperna
+    pub fn byt_titel(&mut self, mapp: &str, namn: &[&str]) -> Vec<NodeId> {
+        let glb = std::fs::read(format!("{mapp}/scen.glb")).unwrap_or_else(|_| panic!("{mapp}/scen.glb"));
+        let ny = Model::from_gltf(&glb).expect("titelns scen.glb").add_to(&mut self.scen, None);
+        namn.iter().map(|n| { let gammal = self.hitta(n); self.scen[gammal].visible = false; ny.find(&self.scen, n).unwrap_or_else(|| panic!("{n} saknas i {mapp}")) }).collect()
+    }
     /// en bild ur data/ (scen.json: maskade, extra)
     pub fn bild(data: &str, fil: &str) -> image::RgbaImage { image::open(format!("{data}/{fil}")).unwrap_or_else(|e| panic!("{data}/{fil}: {e}")).to_rgba8() }
     /// de maskade (alphaMap i three.js), redo att ritas om med en ny förskjutning

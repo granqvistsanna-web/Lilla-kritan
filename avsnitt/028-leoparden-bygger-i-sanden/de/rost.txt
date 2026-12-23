@@ -21,10 +21,10 @@
 21-klapp-sandkaka  [happy] Klopf, klopf… tada!
 22-tre-sandkakor  [surprised] Wow! Drei Sandkuchen!
 23-sma-vagor-hopp  [happy] Schau mal, kleine Wellen! Hopp!
-24-kan-du-hoppa  [playful] Oh, da kommt noch eine Welle! Bist du bereit?
+24-kan-du-hoppa  [playful] Oh, da kommt die nächste Welle! Hüpfst du noch mal?
 25-hopp  [cheerful] Hopp!
 26-hej-da-leoparden-hinken  [happy] Tschüss, kleiner Leopard! Tschüss, Eimer!
-27-hej-ses-snart  [warm] Viel Spaß am Strand! Bis bald!
+27-hej-ses-snart  [warm] Viel Spaß noch am Strand! Bis bald!
 28-plask-plask-badar  [laughs] Platsch, platsch! Jetzt wird gebadet!
 29-vattnet-sa-stort  [surprised] Oh! Ist das viel Wasser!
 30-vill-bada-vagar-inte  [warm] Och. Traust du dich noch nicht?

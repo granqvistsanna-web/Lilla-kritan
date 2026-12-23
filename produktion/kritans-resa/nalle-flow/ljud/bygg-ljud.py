@@ -2,7 +2,11 @@
 python3 ljud/bygg-ljud.py ljud/ny-mix.wav   → mastrad −14 LUFS. Sedan LJUD=ljud/ny-mix.wav bash satt-ihop.sh ljud   (från nalle-flow/)"""
 import re,subprocess,sys,json,glob,os,numpy as np
 from scipy.signal import butter,sosfiltfilt
-SR=48000; R='../../..'; BUSS,MEL=-13.,-13.9; TOT=8051/30; n=int(TOT*SR)
+SR=48000; R='../../..'; BUSS,MEL=-13.,-13.9; TOT=8051/30
+# EN=1: den engelska versionen (../en-karta.mjs): Shannys repliker, alla tider omräknade, kortet på engelska
+EN=json.load(open('plattor/en/karta.json')) if os.environ.get('EN') else None; fram=till=lambda t:t
+if EN: TOT=EN['rutor']/30; KS,KE=zip(*EN['P']); fram=lambda t:np.interp(t,KS,KE); till=lambda t:np.interp(t,KE,KS)
+n=int(TOT*SR)
 ef=R+'/assets/ljud/effekter/'; o=R+'/produktion/ljud-original/047-buss/'
 def las(f,a=0,d=None):
     g=glob.glob(f'{ef}nallerost-a/*/{os.path.basename(f)}'); f=g[0] if g else f   # nallens ljud alltid i röst A, som i bygg-gard.py (Sanna 23/12)
@@ -19,7 +23,7 @@ def lagg(ut,x,t,g=0.,fi=0.,fu=0.):
     x=x*db(g); L=len(x); k=np.arange(L)/SR
     if fi: x*=np.minimum(1,k/fi)[:,None]
     if fu: x*=np.clip((L/SR-k)/fu,0,1)[:,None]
-    a=int(t*SR); e=min(n,a+L); ut[a:e]+=x[:e-a]
+    a=int(fram(t)*SR); e=min(n,a+L); ut[a:e]+=x[:e-a]
 tid=lambda s:int(s.split(':')[0])*60+float(s.split(':')[1]); tal=lambda s:float(s.replace('−','-').replace(',','.'))
 rost,ovr=np.zeros((n,2)),np.zeros((n,2)); lista=open('ljud/ljudlista.md').read(); rader=0
 for rad in lista.splitlines():
@@ -28,9 +32,10 @@ for rad in lista.splitlines():
     if c[2]=='B' or c[3].startswith('`savann'): continue          # inget savannljud (Sanna 22/12: "remove savanna sound")
     hej='brum-hej-1' in c[3]                                        # kvickare hej (Sanna 22/12: "use another hej hej less slow"): tagning 2, 5,4 dB lägre = samma styrka
     if hej: c[5]='-5,4'
-    NY={'`brum-gullig-2.m4a`':('nalle-ja/nalle-ja-3','-8,4'),'`nalle-oj-1.m4a`':('nalle-oj/nalle-oj-5','-6,4')}.get(c[3])     # nallens fasta ja och oj (par 2, vald av Sanna 23/12: "deep"), lika starka som de gamla
+    NY={'`brum-gullig-2.m4a`':('nalle-glad/nalle-glad-1','-12,2'),'`nalle-oj-1.m4a`':('nalle-oj/nalle-oj-5','-6,4')}.get(c[3])     # inget "ja" från nallen (Sanna 23/12: "sound very odd"), glad i stället, och nallens fasta oj; lika starka som de gamla
     if NY: c[5]=NY[1]
-    f=next(p for m in ('../stopp/media/','../utsidan/media/','../intro/media/',R+'/assets/ljud/roster/bussen-till-savannen-fika/',ef+'brum-gullig/',ef+'prassel-tyg/') for p in [m+c[3].strip('`')] if os.path.exists(p)); f=ef+'brum-hej/brum-hej-2.m4a' if hej else ef+NY[0]+'.m4a' if NY else f; t=tid(c[0]); slut=None if c[1]=='filens slut' else tid(c[1])
+    f=next(p for m in ('../stopp/media/','../utsidan/media/','../intro/media/',R+'/assets/ljud/roster/bussen-till-savannen-fika/',ef+'brum-gullig/',ef+'prassel-tyg/') for p in [m+c[3].strip('`')] if os.path.exists(p)); f=ef+'brum-hej/brum-hej-2.m4a' if hej else ef+NY[0]+'.m4a' if NY else f; t=tid(c[0]); slut=None if c[1]=='filens slut' else t+fram(tid(c[1]))-fram(t) if EN else tid(c[1])
+    if EN and c[2]=='Malin': f=f"{R}/assets/ljud/roster/bussen-till-savannen-en/{EN['malin'].pop(0)}.m4a"; c[5]='0'
     if 'savannmatta' in f:                                          # mattan är 81 s: loopas, annars tyst från zebran (så var det i originalet)
         if 'matta' not in globals(): q=las(f); k=SR; w=np.linspace(0,np.pi/2,k)[:,None]; matta=q[:-k].copy(); matta[:k]=q[:k]*np.sin(w)+q[-k:]*np.cos(w)
         x=matta[(int(tal(c[4])*SR)+np.arange(int((slut-t)*SR)))%len(matta)]
@@ -40,8 +45,8 @@ for rad in lista.splitlines():
 for t in (10.-.9,):
     for i,d in enumerate((0,.185,.37,.555),1): lagg(ovr,las(f'{ef}skrrrrt-kort/skrrrrt-kort-{i}.m4a'),t+d,-10)
     lagg(ovr,las(ef+'swoosh/swoosh-1.m4a'),t+.98,-14.4)
-lagg(ovr,las(R+'/assets/ljud/musik/kritans-resa/resa-jingel-f.m4a'),ny(256.93),-9,.2)
-lagg(ovr,las(R+'/produktion/youtube/prenumerera/prenumerera.mp4'),ny(259.90))
+lagg(ovr,las(R+'/assets/ljud/musik/kritans-resa/resa-jingel-f.m4a'),ny(259.90)+4.46-7.52,-9,.2,.5)      # sista slaget på kortets klocka, som i bygg-gard.py
+lagg(ovr,las('kort/kort-resa-en.mp4' if EN else 'kort/kort-resa.mp4'),ny(259.90))
 # bussen: farten och gasen ur tabellen "När bussen kör och står"
 pf,pg=[],[]                                                       # brytpunkter (t, fart), (t, gas)
 F=lambda *p:pf.extend(p); G=lambda *p:pg.extend(p)
@@ -55,7 +60,7 @@ F((83.13,1),(85.13,0),(152.75,0),(154.25,1)); G((82.73,.7),(83.03,.7),(83.33,.1)
 F((154.763,1),(157.763,1),(159.763,0),(162.863,0),(163.333,.22),(164.633,.22),(165.063,0),(168.003,0),(168.803,.4),(175.513,.4),(176.313,0),(178.883,0),(182.083,1),(185.313,1)); G((154.763,.7),(157.633,.7),(157.933,.1),(162.733,.1),(163.233,.5),(164.433,.4),(164.933,.1),(167.933,.1),(168.333,.7),(169.333,.5),(175.433,.5),(175.733,.1),(178.833,.1),(179.233,1),(181.933,1),(182.533,.7),(185.313,.7))
 stopp(185.363,188.363,190.363,191.863,194.263,212.183,218.583)
 F((218.633,1),(234.683,1),(237.183,0)); G((218.633,.7),(234.533,.7),(234.833,.1))
-T=np.arange(n)/SR; pf,pg=(sorted((ny(a),b) for a,b in q) for q in (pf,pg)); fart=np.interp(T,*zip(*pf)); gas=np.interp(T,*zip(*pg))
+T=till(np.arange(n)/SR); pf,pg=(sorted((ny(a),b) for a,b in q) for q in (pf,pg)); fart=np.interp(T,*zip(*pf)); gas=np.interp(T,*zip(*pg))
 varv=1+.42*fart                                                   # växlar upp en gång när den kör i väg
 for tut in map(ny,(21.9,46.52,76.46,152.75,178.883,212.183)): varv+=np.interp(T,(tut,tut+1.35,tut+1.6,tut+3.45,tut+3.7,tut+5),(0,.42,.0,.16,0,0))
 pa=np.interp(T,[*map(ny,(0,1.2,1.7,7.2,8.,9.95,10.1,85.2,87.2,152.2,152.7,237.6,238.2))],(0,0,.8,.8,0,0,1,1,.12,.12,1,1,0))          # motorn nästan tyst i fikapausen, av vid framkomsten
@@ -65,9 +70,9 @@ def slinga(x,t=1.):
 diesel=norm(bp(slinga(mono(o+'brum-540398.mp3',1,18)),65,3200)); vag=norm(bp(slinga(mono(o+'brum-453419.mp3',10,120),2.),110,1800))
 p=np.cumsum(varv)%(len(diesel)-1); buss=np.interp(p,np.arange(len(diesel)),diesel)*(.35+.65*gas)*.07+np.resize(vag,n)*fart*.035; buss*=pa
 luft=bp(mono(o+'broms-801435.mp3',1.5),300,4500); luft/=abs(luft).max()
-for t in map(ny,(11.5,28.2,57.4,84.73,159.363,189.963,237.233)): a=int(t*SR); buss[a:a+len(luft)]+=luft*.24
+for t in map(ny,(11.5,28.2,57.4,84.73,159.363,189.963,237.233)): a=int(fram(t)*SR); buss[a:a+len(luft)]+=luft*.24
 buss=np.repeat(buss[:,None],2,1)*db(BUSS)
-mel=np.zeros((n,2)); m=las(R+'/assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a',0,250.); lagg(mel,m,9.9,MEL,1.2,3.5)    # efter introjingeln, ut före slutjingeln (4:17)
+mel=np.zeros((n,2)); m=las(R+'/assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a',0,250.+TOT-8051/30); lagg(mel,m,9.9,MEL,1.2,3.5)    # efter introjingeln, ut före slutjingeln (4:17)
 # bussen och melodin ger plats åt Malin
 h=480; e=np.sqrt((rost[:n//h*h].mean(1).reshape(-1,h)**2).mean(1)); y=0.; du=np.zeros(len(e))
 for i,v in enumerate(np.clip((20*np.log10(e+1e-6)+42)/14,0,1)): y+=(v-y)*(.16 if v>y else .018); du[i]=y

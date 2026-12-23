@@ -22,7 +22,7 @@
 23-plocka-fler  [cheerful] Wollen wir noch mehr Beeren für den Korb pflücken?
 24-ja-bra-ide  [happy] Ja! Gute Idee!
 25-lilla-busken  [cheerful] Erst mal der kleine Busch. Zupf, zupf… rein in den Korb!
-26-sitter-hogt  [surprised] Oh! Ganz weit oben am großen Busch!
+26-sitter-hogt  [surprised] Oh! Die Beeren hängen ja ganz weit oben!
 27-nar-du-inte  [curious] Kommst du nicht ran, kleiner Fuchs?
 28-for-hogt  [warm] Nein… zu hoch.
 29-kritan-ritar-igen  [happy] Schau mal, der Malstift malt noch was!

@@ -26,6 +26,8 @@ export const ROST = [
   ['27-ska-ni-sova', 2.53, 'Vad sa du, lila dinon? Ska ni sova nu?'], ['28-bra-ide', 1.49, 'Ja, bra idé!'], ['29-da-sager-vi-hej-da', 1.11, 'Då säger vi hej då.'],
   ['30-hej-da-bron-boet', 2.16, 'Hej då, bron! Hej då, boet!'], ['31-hej-da-sma-dinosaurier', 1.70, 'Hej då, små dinosaurier!'], ['32-hej-da-lila-dinon', 2.51, 'Och hej då, lila dinon! Vi ses!'],
 ];
+// --sprak i fframes/rader-v2.mjs lägger det språkets längder här innan filen läses; annars Malins
+for (const r of ROST) r[1] = globalThis.SPRAKET?.langd[r[0]] ?? r[1];
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1;
 export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];

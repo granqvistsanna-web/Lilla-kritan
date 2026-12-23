@@ -91,7 +91,7 @@ Image 1 is a STYLE reference only: copy its drawing technique exactly (simple so
 
 - **Malin:** en hel tagning av alla repliker (v4, `zyfJspwEDo0sxPeFmtsn`, `language_code sv`), delad vid pauserna. Det som är nytt mot dagens film är raderna med quichen, picknicken och quinoan.
 - **Q-märkets toner** är kvar som de är.
-- **Uttal att lyssna på:** *quiche* ska låta *kisch* och *quinoa* *kinåa*, inte engelskt *kw-*. Stava om i replikfilen om rösten säger fel.
+- **Uttal att lyssna på:** *quiche* ska låta *kisch* och *quinoa* *kinåa*, inte engelskt *kw-*. I replikfilen står *Kisch* och *Quinoa*: stavningen *Kinåa* gav tj-ljud (*tjinåa*) och är omtagen 2026-12-23.
 
 Nya repliker:
 

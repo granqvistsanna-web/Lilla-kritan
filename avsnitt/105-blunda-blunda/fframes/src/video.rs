@@ -3,7 +3,7 @@
 //! Rendera (härifrån): bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../film/blunda-blunda.mp4
 //! Titta: cargo run --release -- frame 12s,40s -o prov · cargo run --release -- preview
 use crate::kanin::{ENHET, KBX, KH, Kanin, SITT};
-use crate::lamm::{self, Lamm, Satt, bage_d};
+use crate::lamm::{self, Lamm, Satt, form_d, oga};
 use crate::ljus::*;
 use crate::tider::*;
 use fframes::three_d::*;
@@ -49,8 +49,8 @@ const FLUGOR: [[f64; 3]; 5] = [[-0.98, 0.5, 0.12], [1.62, 0.62, 0.1], [-1.95, 0.
 const DSTJ: [[f64; 2]; 5] = [[-0.9, -0.02], [-0.66, 0.46], [0.02, 0.6], [0.66, 0.46], [0.9, -0.02]];
 const DMANP: [[f64; 2]; 5] = [[-1.05, 0.52], [-0.66, 0.36], [-0.3, 0.66], [1.05, 0.62], [0.98, 0.1]];
 const LAMPOR: [[f64; 2]; 3] = [[BX - 0.03, SIDA + 0.69], [FX, SIDA + 0.715], [LX + 0.1, SIDA + 0.69]];
-/// sovbildens ögon; annars blundar hon
-const VAKEN: [[f64; 2]; 2] = [[86.0, 108.2], [122.1, 131.0]]; const UPPSER: [f64; 2] = [122.6, 131.0]; const GLADA: [[f64; 2]; 2] = [[83.3, 86.0], [131.0, 132.4]];
+/// sovbildens ögon i kod (samma mått som kod/uttryck.py; bågarna mätta i Flow-bilden): [ögats mitt], [bågens mitt, radier]
+const SOVOGA: [([f64; 2], [f64; 4]); 2] = [([172., 862.], [172., 840., 49., 57.]), ([519., 896.], [519., 874., 54., 56.])];
 
 /// ett stående kort med foten i pos (uppslag.js kort) och sin kontaktskugga
 struct Kort { t: Arc<Texture>, g: Arc<Geometry>, pos: Vec3, skugga: Option<(Arc<Geometry>, Vec3)> }
@@ -77,8 +77,8 @@ pub struct Natten {
     stb: [Bild; 3], stjarnor: Vec<Stjarna>, sma: Vec<Prick>, sken: Sken, strimma: Arc<Texture>, strale: Arc<Texture>,
     saker: Vec<(Kort, f64, f64)>, lada: Kort, inne: (Arc<Geometry>, Vec3), golv: (Arc<Texture>, Arc<Geometry>), ho: Vec<Kort>, lykta: Kort, lyg: Vec3,
     fonster: Arc<Texture>, fonster_pos: Vec3, fonster_r: f64, ring: Arc<Texture>, skivor: [Arc<Geometry>; 2],
-    sangen: Kort, sangfram: Arc<Geometry>, nalle: [Arc<Texture>; 2], nalle_g: Arc<Geometry>, nalle_w: f64, sak: [Sak; 2],
-    tacke: Kort, sov: [Arc<Texture>; 4], sov_g: Geometry, kskugga: Arc<Texture>, titel: Vec<Bokstav>, xg: f64,
+    sangen: Kort, sangfram: Arc<Geometry>, nalle_g: Arc<Geometry>, nalle_w: f64, sak: [Sak; 2],
+    tacke: Kort, sov: Arc<Texture>, sov_g: Geometry, kskugga: Arc<Texture>, titel: Vec<Bokstav>, xg: f64,
     enhet: Arc<Geometry>, kanin_g: Arc<Geometry>, kanin_sk: Arc<Geometry>, lamm_g: Arc<Geometry>, lamm_sk: Arc<Geometry>,
     d: Drom, rit0: f64, klar: f64, iris0: f64, lnick: f64, somnar: f64, nickar: Vec<f64>,
 }
@@ -159,11 +159,11 @@ impl Natten {
         let sb = b(rq("sangen/cut/sangen.png")); let sw = sb.bredd(SH);
         let sangen = Kort::ny(&sb, SH, BX, SZ, SIDA - 0.004, true, 12);
         let sangfram = nat(sw, SH * FRAM, &delat(12), &delat(6), |x, y| [x, 1. - FRAM * (1. - y)]).translate(0., (SH * FRAM / 2.) as f32, 0.);
-        let nb = ["nalle-oppen", "nalle-blund"].map(|n| Bild::hel(&db(n))); let nalle_w = nb[0].bredd(NH);
+        let nalle_w = NH * 773. / 777.;
         let (nw, nh) = image::image_dimensions(format!("{DIR}/media/nalle-i-handen.png")).map(|(a, b)| (a as f64, b as f64)).expect("nalle-i-handen.png");
         let sak = NGREPP.map(|g| { let mut s = Sak::bild("nalle-i-handen.png", nw, nh, [g[0] * nw, g[1] * nh], NH / ENHET / nh, 0.); s.folj = 0.25; s });
         let tb = b(rq("tacket/cut/tacket.png")); let tacke = Kort::ny(&tb, TH, 0., 0., 0., false, 10);
-        let sov = ["sov", "vaken", "upp", "glad"].map(|n| b(format!("{ROT}/assets/karaktarer/kaninen-kanel/tacke/kanin-tacke-nalle-{n}.png")).t);
+        let sov = Bild::hel(&format!("{ROT}/assets/karaktarer/kaninen-kanel/tacke/kanin-tacke-nalle-sov.png")).t;
         let kskugga = { let i = image::RgbaImage::from_fn(256, 128, |u, y| { let e = ((u as f64 - 127.5) / 127.).hypot((y as f64 - 63.5) / 63.);
             image::Rgba([34, 40, 52, (1.2 * 255. * (0.2 * mjuk(1. - e) + 0.16 * mjuk(1. - 1.7 * e))).round() as u8]) }); Arc::new(Texture::from_rgba8(256, 128, i.as_raw(), true)) };
         let scen: serde_json::Value = serde_json::from_str(include_str!("../data/scen.json")).expect("data/scen.json");
@@ -235,7 +235,7 @@ impl Natten {
             solen: b(pb("sol-bok-skiva.png")).t, moln, stb: ["a", "b", "c"].map(|n| b(rq(&format!("stjarna-gul/cut/stjarna-v2-{n}.png")))), stjarnor, sma, sken, strimma: hel("strimma"), strale: hel("strale"),
             saker, lada, inne, golv: (hel("golv"), Arc::new(ordna(golv, -0.22))), ho, lykta: Kort::ny(&lyb, lyh, LYX, LZ + 0.02, SIDA - 0.004, true, 6), lyg,
             fonster, fonster_pos: p(LAX + 0.005 * ladw, lady + (1. - 0.304) * LADH, LAZ + 0.004), fonster_r: 0.053 * ladw, ring: hel("ring"), skivor: [FR + 0.017, FR].map(|r| Arc::new(Geometry::circle(r as f32, 64))),
-            sangen, sangfram: Arc::new(sangfram), nalle: nb.map(|b| b.t), nalle_g: Arc::new(stak(nalle_w, NH, 4, 4)), nalle_w, sak, tacke, sov, sov_g: ruta(SOVW, SOVH, 28, 20), kskugga, titel, xg, enhet,
+            sangen, sangfram: Arc::new(sangfram), nalle_g: Arc::new(stak(nalle_w, NH, 4, 4)), nalle_w, sak, tacke, sov, sov_g: ruta(SOVW, SOVH, 28, 20), kskugga, titel, xg, enhet,
             kanin_g: Arc::new(ruta(VB.2 * ENHET, VB.3 * ENHET, 16, 12).translate(((VB.0 + VB.2 / 2. - 512.) * ENHET) as f32, ((FOTTER - (VB.1 + VB.3 / 2.)) * ENHET) as f32, 0.)), kanin_sk: Arc::new(liggande(0.22, 0.065)),
             lamm_g: Arc::new(ruta(lw, lh, 10, 10).translate(lmx as f32, lmy as f32, 0.)), lamm_sk: Arc::new(liggande(lamm::HOJD * 1.25, lamm::HOJD * 0.36)),
             d, rit0, klar, iris0: langd - 2.35, lnick, somnar: o.still - 0.2, nickar, kanin: kn, lamm, tk }
@@ -265,17 +265,35 @@ impl Natten {
             *q = p((nx / 1853. - 0.5) * SOVW, (1. - ny / 1354.) * SOVH, 0.); }
         g.update_bounds(); g
     }
-    fn sovbild(&self, t: f64) -> &Arc<Texture> {
-        let i = |l: &[[f64; 2]]| l.iter().any(|q| t >= q[0] && t < q[1]);
-        &self.sov[if i(&GLADA) { 3 } else if !i(&VAKEN) || self.tk.blundar(t) || blink(t, 1.7) { 0 } else if self.tk.godnatt(t) > 0.5 { 3 } else if i(&[UPPSER]) { 2 } else { 1 }]
+    /// sovbilden med ögonen: vaken 83,5–108,2 och 122,3–132,4 (glada bågar 83,5–86, på god natt och 131–132,4, tittar upp från 122,6), annars Flow-bilden som blundar
+    fn sovbild(&self, ctx: &FFramesContext<'_, '_>, t: f64) -> Arc<Texture> {
+        let vaken = lucka(t, 83.55, 0.4, 108.2, 0.6).max(lucka(t, 122.25, 0.5, 132.4, 0.6));
+        let glad = (1. - mjuk((t - 86.) / 0.4)).max(self.tk.godnatt(t)).max(mjuk((t - 131.) / 0.4));
+        let slutna = (1. - vaken).max(self.tk.blundar(t)).max(blink(t, 1.7) * (1. - glad));
+        let Some(im) = ctx.get_image("kanin-sov-utan-ogon.png").filter(|_| slutna < 0.999) else { return self.sov.clone() };
+        let upp = mjuk((t - 122.6) / 0.5); let f = "#2A1D1A";
+        let ogon: Vec<Svgr<'_>> = SOVOGA.iter().map(|&([x, y], b)| { let k = slutna; let (x1, y1) = (x + 9. * upp, y + 4. - 20. * upp);
+            // de öppna ögonen blir glada bågar, och det blir den blundande bågen: tre former, två blandningar
+            if glad > 0.001 && k < 0.001 { oga([x1, y1, 31., 44.], [x, y + 14., 38., 32.], [195., 345.], glad, 16., f, [lerp(-11., 8., upp), lerp(-23., -26., upp), lerp(11., 12., upp)]) }
+            else if glad > 0.5 { svgr!(<path d={glad_till_sov(x, y, b, k)} fill="none" stroke={f} stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />) }
+            else { oga([x1, y1, 31., 44.], b, [180., 0.], k, 15.5, f, [lerp(-11., 8., upp), lerp(-23., -26., upp), lerp(11., 12., upp)]) } }).collect();
+        ctx.render_svgr(svgr!(<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1853 1354" width="1853" height="1354"><image href={im.href()} width="1853" height="1354" />{ogon}</svg>), 1853, 1354).map_or_else(|| self.sov.clone(), |i| Arc::new(Texture::from_image(&i)))
     }
-    /// månen med ansiktet: öppna ögon eller blundande bågar (aldrig halva), munnen ler eller gäspar
-    fn manen<'a>(&self, ctx: &FFramesContext<'a, '_>, blund: bool, le: f64, gap: f64) -> Option<Arc<Texture>> {
+    /// nallen i sängen, ansiktet i kod (026): blundar k 0–1
+    fn nallebild(&self, ctx: &FFramesContext<'_, '_>, k: f64) -> Option<Arc<Texture>> {
+        let im = ctx.get_image("nalle-utan-ansikte.png")?;
+        let ogon: Vec<Svgr<'_>> = [352., 498.].iter().map(|&x| oga([x, 246., 20., 27.], [x, 246., 20., 9.], [180., 0.], k, 9., "#140c08", [-6., -10., 7.5])).collect();
+        ctx.render_svgr(svgr!(<svg xmlns="http://www.w3.org/2000/svg" viewBox="38 41 773 777" width="773" height="777"><image href={im.href()} width="848" height="856" />
+            <ellipse cx="425" cy="314" rx="70" ry="52" fill="#F1DFC1" /><ellipse cx="425" cy="300" rx="20" ry="14" fill="#3a1d12" />
+            <path d="M425 312 V326 M403 332 Q414 344 425 334 Q436 344 447 332" fill="none" stroke="#3a2a22" stroke-width="6" stroke-linecap="round" />
+            <ellipse cx="306" cy="304" rx="28" ry="17" fill="#ec8f96" opacity="0.8" /><ellipse cx="544" cy="304" rx="28" ry="17" fill="#ec8f96" opacity="0.8" />{ogon}</svg>), 773, 777).map(|i| Arc::new(Texture::from_image(&i)))
+    }
+    /// månen med ansiktet: ögonen glider mellan öppna (blund 0) och blundande bågar (1), munnen mellan leendet och gäspningen
+    fn manen<'a>(&self, ctx: &FFramesContext<'a, '_>, blund: f64, le: f64, gap: f64) -> Option<Arc<Texture>> {
         let im = ctx.get_image("manen.png")?; let f = "#5A3A22";
-        let ogon: Vec<Svgr<'a>> = [196., 300.].iter().map(|&x| if blund { svgr!(<path d={bage_d(x, 214., 24., 24., 27., 153.)} fill="none" stroke={f} stroke-width="13" stroke-linecap="round" />) }
-            else { svgr!(<g><ellipse cx={x} cy="222" rx="17" ry="21" fill={f} /><circle cx={x - 6.} cy="213" r="6.5" fill="#fff" /></g>) }).collect();
-        let mun = if gap > 0.04 { svgr!(<ellipse cx="250" cy={284. + 12. * gap} rx={14. + 14. * gap} ry={4. + 34. * gap} fill="#7A3A2A" stroke="#7A3A2A" stroke-width="8" />) }
-            else { let r = 30. + 12. * le; svgr!(<path d={bage_d(250., 262., r, r, 36. - 10.8 * le, 144. + 10.8 * le)} fill="none" stroke={f} stroke-width="12" stroke-linecap="round" />) };
+        let ogon: Vec<Svgr<'a>> = [196., 300.].iter().map(|&x| oga([x, 222., 17., 21.], [x, 214., 24., 24.], [153., 27.], blund, 13., f, [-6., -9., 6.5])).collect();
+        let (r, g) = (30. + 12. * le, mjuk(gap / 0.4));
+        let mun = svgr!(<path d={form_d([250., 284. + 12. * gap, 14. + 14. * gap, 4. + 34. * gap], [250., 262., r, r], [144. + 10.8 * le, 36. - 10.8 * le], 1. - g)} fill="#7A3A2A" fill-opacity={g} stroke={if g > 0.5 { "#7A3A2A" } else { f }} stroke-width={12. - 4. * g} stroke-linecap="round" stroke-linejoin="round" />);
         ctx.render_svgr(svgr!(<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024"><image href={im.href()} width="512" height="512" preserveAspectRatio="none" />
             {ogon}<ellipse cx="166" cy="272" rx="26" ry="17" fill="#F08C82" opacity="0.45" /><ellipse cx="334" cy="272" rx="26" ry="17" fill="#F08C82" opacity="0.45" />{mun}</svg>), 1024, 1024).map(|i| Arc::new(Texture::from_image(&i)))
     }
@@ -307,12 +325,12 @@ impl Natten {
         let lugn = 1. - 0.6 * mjuk((t - sista) / 3.); let mgasp = tk.refr[2].igen[0] - 0.45; let gap = bump(mgasp, mgasp + 2., t, 0.6);
         let (vag, vrid, dipp) = (tk.v4(t, 0.) * lugn, 0.075 * tk.v4(t, -0.09) * lugn + 0.13 * tk.lutar(t) - 0.09 * nick(0.18), nick(0.));
         let (upp, lys) = (mjuk((t - o.manen + 1.) / 2.), mjuk((t - o.lyser) / 1.2));
-        let mane = if upp > 0.01 { self.manen(ctx, tk.blundar(t) || t > sista || gap > 0.3 || blink(t, 0.6), gn, gap) } else { None };
+        let mane = if upp > 0.01 { self.manen(ctx, tk.blundar(t).max(mjuk((t - sista) / 0.9)).max(mjuk(gap / 0.7)).max(blink(t, 0.6)), gn, gap) } else { None };
         let manbild = |op: f64| mane.as_ref().map(|m| { let mut a = Material::unlit(Rgb(blanda(c("#C9C0D6"), vit, 0.4 + 0.6 * lys))).map(m.clone()).transparent(); a.opacity = op as f32; a });
 
         let mut fig = None; let kl = (t < self.kanin.sov0).then(|| self.kanin.laget(tk, t));
         if drom {
-            self.drommen(&mut s, &lj, t, x, manbild(1.)); faller(&mut s, self.d.fall, 2.2, [DX - 1.15, DY + 0.92], [DX + 0.15, DY + 0.35], -0.6);
+            self.drommen(ctx, &mut s, &lj, t, x, manbild(1.)); faller(&mut s, self.d.fall, 2.2, [DX - 1.15, DY + 0.92], [DX + 0.15, DY + 0.35], -0.6);
         } else {
             // himlen
             let ned = mjuk((t - o.ner + 0.75) / 2.3); let folj = foljer(vy) || vy == "titel";
@@ -366,9 +384,9 @@ impl Natten {
             let e = reser((t - self.klar) / 0.45);
             if t > self.klar && e > 0.01 && t < self.kanin.sov0 { let (b, a) = (self.kanin.baddad(t), sovpunkt(1235., 1290.)); let (kx, ky) = (e * lerp(0.76, 0.75, b), e * lerp(0.66, 1.32, b) * (1. + 0.012 * tk.v4(t, 0.)));
                 s.add(belyst(&lj, &self.tacke.g, urklipp(&self.tacke.t), &Lage { pos: p(lerp(KBX, a.x as f64, b), lerp(MADR - 0.05, a.y as f64, b) + 0.02 * (PI * b).sin(), SZ + 0.03), rot: 0., skala: [kx as f32, ky as f32] }, Yta::figur())); }
-            if t >= self.kanin.nara && t < self.kanin.sov0 { s.add(belyst(&lj, &self.nalle_g, urklipp(&self.nalle[(t > o.varm || blink(t, 2.2)) as usize]), &self.nalle_lage(t), Yta::figur())); }
+            if t >= self.kanin.nara && t < self.kanin.sov0 { if let Some(m) = self.nallebild(ctx, mjuk((t - o.varm) / 0.5).max(blink(t, 2.2))) { s.add(belyst(&lj, &self.nalle_g, urklipp(&m), &self.nalle_lage(t), Yta::figur())); } }
             if t >= self.kanin.sov0 { let u = t - self.kanin.sov0; let fj = (-9. * u).exp() * (15. * u).cos();   // fjädrar till när täcket landar
-                s.add(belyst(&lj, &Arc::new(self.sovform(t)), urklipp(self.sovbild(t)), &Lage { pos: p(SOVX, SOVY, SZ + 0.036), rot: 0., skala: [(1. + 0.04 * fj) as f32, (1. - 0.16 * fj) as f32] }, Yta::figur())); }
+                s.add(belyst(&lj, &Arc::new(self.sovform(t)), urklipp(&self.sovbild(ctx, t)), &Lage { pos: p(SOVX, SOVY, SZ + 0.036), rot: 0., skala: [(1. + 0.04 * fj) as f32, (1. - 0.16 * fj) as f32] }, Yta::figur())); }
 
             // lammet
             if !matches!(vy, "titel" | "himlen" | "mane" | "tre" | "natthimmel") { let a = lammet(tk, self.lnick, t);
@@ -378,7 +396,7 @@ impl Natten {
                 if !["mane", "himlen", "solen", "titel", "lammnara", "lammsov"].contains(&vy) {
                     let d = (p(l.x, l.y + KH / 2., l.z) - pos).dot((v(kam.mal) - pos).normalize()) as f64; let px = 540. / (d * (kam.fov / 2.).to_radians().tan()) * ENHET;   // px i bild per px i riggen
                     let r = Ritning { vb: VB, kant: 1., gang: true, sak: (t < self.kanin.nara).then_some(&self.sak[l.hand]) };
-                    let svg = kanel::rita_vb(ctx, &l.f, &l.p, px, t, &Tillagg { lagg: &|_| Svgr::empty(), byt_ben: [t > self.kanin.uppe - 0.12; 2] }, &r);   // benen är under täcket
+                    let svg = kanel::rita_ny(ctx, &l.f, &l.p, px, t, &Tillagg { lagg: &|_| Svgr::empty(), byt_ben: [t > self.kanin.uppe - 0.12; 2] }, &r, &self.kanin.mjuka(tk, t));   // benen är under täcket
                     if let Some(i) = ctx.render_svgr(svg, VB.2 as u32, VB.3 as u32) { s.add(belyst(&lj, &self.kanin_g, urklipp(&Arc::new(Texture::from_image(&i))), &Lage { pos: p(l.x, l.y, l.z), rot: 0., skala: [l.skala as f32; 2] }, Yta::figur())); }
                     if l.skugga { skugga(&mut s, &self.kanin_sk, p(l.x, SIDA + 0.0014, l.z + 0.004), 1. - 0.35 * l.luft); }
                 } }
@@ -394,7 +412,7 @@ impl Natten {
         (self.renderer.render(&s, &cam), svgr!(<g>{ov}</g>))
     }
 
-    fn drommen(&self, s: &mut Scene, lj: &Ljus, t: f64, x: f64, man: Option<Material>) {
+    fn drommen(&self, ctx: &FFramesContext<'_, '_>, s: &mut Scene, lj: &Ljus, t: f64, x: f64, man: Option<Material>) {
         let (tk, d) = (&self.tk, &self.d); let g0 = p(DX, DY, 0.);
         let (sv, luft, hopp, nara, mane) = (tyngd(x), (1. - (2. * PI * (x - 0.08)).cos()) / 2., bage(t, d.hopp, d.ner - d.hopp).powi(2), t >= d.nara && t < d.mane, t >= d.mane);   // tyngden på slaget, stjärnorna lättar mellan slagen
         let mut b = Material::unlit(Rgb(c("#2B3D8A"))); b.map = None; s.add(nod(&self.enhet, b, &Lage { pos: g0 - vec3(0., 0., 1.5), rot: 0., skala: [6., 3.5] }));
@@ -403,7 +421,7 @@ impl Natten {
         let q = g0 + p(if mane { lerp(-0.66, 0.1, k01((t - d.mane) / (d.d1 - d.mane))) } else { 0.02 * sv }, if mane { -0.58 } else if nara { -0.2 } else { -0.42 } + 0.03 * tk.v4(t, 0.) + 0.014 * luft - 1.05 * (1. - mjuk((t - d.d0 + 0.1) / 2.3)) - 0.95 * mjuk((t - d.ner) / (d.d1 - d.ner)).powf(1.5), 0.);
         let barn = |a: f64, b: f64, z: f64| { let (si, co) = rot.sin_cos(); Lage { pos: q + p(k * (a * co - b * si), k * (a * si + b * co), k * z), rot: rot as f32, skala: [k as f32; 2] } };
         s.add(belyst(lj, &self.sangen.g, urklipp(&self.sangen.t), &barn(0., 0., 0.), Yta::ny(Vec3::ONE)));
-        s.add(belyst(lj, &Arc::new(self.sovform(t)), urklipp(self.sovbild(t)), &barn(SOVX - BX, SOVY - SIDA + 0.004, 0.036), Yta::figur()));
+        s.add(belyst(lj, &Arc::new(self.sovform(t)), urklipp(&self.sovbild(ctx, t)), &barn(SOVX - BX, SOVY - SIDA + 0.004, 0.036), Yta::figur()));
         if let (true, Some(m)) = (mane, man) { s.add(nod(&self.enhet, m, &Lage { pos: g0 + p(0.34, 0.5 + 0.02 * tk.v4(t, 0.), -0.3), rot: (0.06 * tk.v4(t, -0.1)) as f32, skala: [0.33; 2] })); }
         for (i, &[x0, y0]) in DSTJ.iter().enumerate() { let n = i as f64; let (mut a, mut b, mut z, mut k) = (x0, y0, 0.05, 1.);
             if nara { a = -0.62 + (n * 0.26 + 0.1 - 0.075 * (t - d.nara) + 5.2) % 1.3; b = 0.12 + 0.19 * (i % 2) as f64; z = -0.35; k = 0.55; }   // glider förbi bakom hennes ansikte
@@ -452,6 +470,12 @@ impl Natten {
 }
 
 const SOLX: f64 = -1.55;
+/// sovbildens glada båge (k 0) som vänds till den blundande bågen b (k 1), punkt för punkt
+fn glad_till_sov(x: f64, y: f64, b: [f64; 4], k: f64) -> String {
+    let q = |i: usize| { let u = i as f64 / 24.; let (v, w) = (lerp(195., 345., u).to_radians(), lerp(180., 0., u).to_radians());
+        format!("{:.2} {:.2}", lerp(x + 38. * v.cos(), b[0] + b[2] * w.cos(), k), lerp(y + 14. + 32. * v.sin(), b[1] + b[3] * w.sin(), k)) };
+    format!("M{}", (0..=24).map(q).collect::<Vec<_>>().join("L"))
+}
 /// den svaga inkörningen går rakt fram, utan att vrida bilden (före varje glidning, som börjar där förra vyn slutar)
 fn rakt_fram(k: &mut Kamera) { for r in &mut k.rader { if r.rorelse.is_none() { r.till[0] = r.fran[0]; } } }
 fn nvila() -> Vec3 { p(KBX + 0.2, MADR - 0.032, SZ + 0.008) }
@@ -461,7 +485,7 @@ fn kamera_vid(kam: &[(Kam, Skarpa)], t: f64) -> Camera { let k = kam[((t * FPS a
 fn lammet(tk: &Takt, lnick: f64, t: f64) -> Satt {
     let l0 = tk.ord.lagger - 0.25; let k = mjuk((t - l0) / 1.5); let sov = t > l0 + 1.2; let (vaken, x) = (1. - k, tk.takt(t));
     let (g, nick, ora, bet) = (bump(47.75, 49.3, t, 0.5), bage(t, lnick - 0.2, 1.5), ryck(t, &[67.2, 96.6, 100.4, 130.2, 142.2, 164.6]), vaken * bump(29.5, 33.6, t, 0.8));
-    Satt { x: LX, z: LZ, k, andas: if sov { 0.02 } else { 0.01 } * tk.v4(t, 0.), blund: sov || g > 0.3 || nick > 0.55 || blink(t, 4.1), gap: if g > 0.05 { 1.7 * g } else { 0. },
+    Satt { x: LX, z: LZ, k, andas: if sov { 0.02 } else { 0.01 } * tk.v4(t, 0.), blund: mjuk((t - l0 - 0.9) / 0.6).max(mjuk(g / 0.6)).max(mjuk((nick - 0.3) / 0.5)).max(blink(t, 4.1)), gap: 1.7 * g,
         huvud: -14. * bet - 9. * nick + 7. * g + vaken * 1.8 * tyngd(x - 0.22) + if sov { 1.2 * tk.v4(t, -0.1) } else { 0. }, oron: [0., 1.].map(|i: f64| vaken * 3. * (2. * PI * x / 4. + i).sin() + if i > 0. { 0. } else { 16. * ora } - 5. * g),
         svans: 8. * (PI * (x - 0.4)).sin() * if sov { 0.25 } else { 0.7 }, luta: vaken * 0.9 * tyngd(x) }
 }

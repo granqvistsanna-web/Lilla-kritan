@@ -36,8 +36,8 @@ n-mjukt  [happy] Mjukt! Nu sitter kischen mjukt.
 n-tack  [happy] Tack, kritan!
 n-vad-mer  [curious] Vad mer ska vara med på picknicken?
 n-rita-q  [playful] Kritan, rita något på Ku!
-p-quinoa  [happy] Kinåa!
-p-ocksa-quinoa  [warm] Kinåa börjar också på Ku!
+p-quinoa  [happy] Quinoa!
+p-ocksa-quinoa  [warm] Quinoa börjar också på Ku!
 n-manga-korn  [happy] Så många små korn!
 n-kornen-hoppar  [surprised] Titta, kornen hoppar!
 n-kittlar  [laughs] Ha ha! Kornet kittlar!
@@ -46,7 +46,7 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på kischen.
 n-var-ar-quichen  [curious] Var är kischen nu?
 n-dar-ar-den  [happy] Där är kischen!
-n-tre-pa-q  [warm] Kisch, quilt, kinåa.
+n-tre-pa-q  [warm] Kisch, quilt, quinoa.
 n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
 n-kritan-kudde  [laughs] Ha ha! Kritan släppte ner kudden!
 m-quiche  [happy] Kisch!

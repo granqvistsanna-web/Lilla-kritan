@@ -19,18 +19,18 @@ warning: linker stderr: ld: ignoring file '/Applications/Xcode.app/Contents/Deve
   = note: `#[warn(linker_messages)]` on by default
 
 stoppet före: djurets högerkant i fönstret vid start -521 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -300 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -735 (ska vara < 0)
-rendering 1000 frames
-frames 100/1000 (10%) 2.9s
-frames 200/1000 (20%) 4.4s
-frames 300/1000 (30%) 5.5s
-frames 400/1000 (40%) 13.2s
-frames 500/1000 (50%) 15.7s
-frames 600/1000 (60%) 17.0s
-frames 700/1000 (70%) 18.5s
-frames 800/1000 (80%) 25.6s
-frames 900/1000 (90%) 27.3s
-frames 1000/1000 (100%) 31.6s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/salen-utan-nalle.mp4 in 45.7s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/salen-utan-nalle.mp4 frames 0..1000 (0.00s..33.33s) 1920x1080 in 45.7s
+stoppet före: djurets högerkant i fönstret vid start -301 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -710 (ska vara < 0)
+rendering 890 frames
+frames 89/890 (10%) 4.9s
+frames 178/890 (20%) 6.2s
+frames 267/890 (30%) 7.7s
+frames 356/890 (40%) 8.6s
+frames 445/890 (50%) 19.6s
+frames 534/890 (60%) 22.0s
+frames 623/890 (70%) 24.6s
+frames 712/890 (80%) 27.2s
+frames 801/890 (90%) 38.9s
+frames 890/890 (100%) 40.3s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/salen-utan-nalle.mp4 in 53.9s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/salen-utan-nalle.mp4 frames 0..890 (0.00s..29.67s) 1920x1080 in 53.9s

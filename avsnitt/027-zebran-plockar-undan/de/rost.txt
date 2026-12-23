@@ -27,7 +27,7 @@
 27-hej-da-zebran-korgen  [warm] Tschüss, kleines Zebra! Tschüss, Korb!
 28-hej-ses-snart  [warm] Danke fürs Helfen! Bis bald!
 29-kritan-ritar-igen  [surprised] Oh! Da ist der Malstift wieder!
-30-radio-lyssna  [happy] Ein Radio! Hören wir ein Lied?
+30-radio-lyssna  [happy] Ein Radio! Wollen wir Musik hören?
 31-hittar-du-inte  [surprised] Huch! Wo ist denn der Ball? Findest du ihn nicht?
 32-forst-bilen-ankan  [happy] Erst das Auto und die Ente.
 33-ett  [cheerful] Eins,

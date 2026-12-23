@@ -24,8 +24,8 @@ SHORTS = {
     '073': [(1, 'var-ar-manen', 7.5, 38.4), (2, 'hopp-hopp-blink', 69.9, 97.2),
             (3, 'vems-spar-ar-det', 116.6, 157.5), (4, 'ett-tacke', 190.9, 222.3)],
     # Bondgården i boken 075–080 (bilderböcker), 2026-12-17. 075–077 fick sin .sv.srt ur röstfilerna (korrelerade mot filmens ljud), 078 och 080 hade en.
-    '075': [(1, 'en-rod-lada', 6.5, 30.0), (2, 'vem-sager-mu', 69.64, 91.2), (3, 'vem-sager-noff', 111.93, 133.6)],
-    '076': [(1, 'tre-kattungar', 91.68, 126.7), (2, 'vad-ska-hunden-leka-med', 167.1, 193.55)],
+    '075': [(1, 'en-rod-lada', 6.5, 30.0), (2, 'vem-sager-mu', 69.64, 91.08), (3, 'vem-sager-noff', 111.93, 133.4)],
+    '076': [(1, 'tre-kattungar', 91.68, 126.7), (2, 'vad-ska-hunden-leka-med', 167.1, 193.35)],
     '077': [(1, 'skalen-ar-tom', 23.95, 61.6), (2, 'kon-vill-ata-forst', 73.28, 110.3)],
     '078': [(1, 'dropp-dropp', 25.25, 63.3), (2, 'ett-lov-som-gar', 75.07, 108.8)],
     '080': [(1, 'vattna-vattna', 23.7, 62.3), (2, 'en-bla-och-en-rod-fagel', 64.3, 102.0)],

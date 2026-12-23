@@ -4,15 +4,15 @@
 05-dar-ar-doktorn  [cheerful] Schau mal, da ist die Ärztin! Hallo, Frau Doktor!
 06-hos-doktorn  [warm] Heute bist du bei der Ärztin, stimmt's?
 07-lite-osaker  [warm] Och. Ein bisschen schüchtern?
-08-vaxer-och-mar-bra  [warm] Die Ärztin schaut nur mal, wie groß und stark du wirst.
+08-vaxer-och-mar-bra  [warm] Die Ärztin schaut nur mal, wie groß und stark du schon bist.
 09-vad-gor-vi  [curious] Hm… was machen wir denn da?
 10-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
 12-saga-tack  [happy] Danke, lieber Malstift!
 13-tack  [warm] Ooh, ganz fest drücken!
 15-upp-pa-britsen  [cheerful] Rauf auf die Liege! Hopp… und hopp!
-16-ett-stetoskop  [curious] Schau mal, das Stethoskop! Damit horcht die Ärztin.
+16-ett-stetoskop  [curious] Schau mal, das Stethoskop! Damit horcht die Ärztin an deinem Bauch.
 18-nu-kaninen-lyssna  [happy] Jetzt der Hase. Horch, horch… bumm, bumm!
-19-horde-magen  [cheerful] Prima! Die Ärztin hat deinen Bauch gehört.
+19-horde-magen  [cheerful] Prima! Die Ärztin hat deinen Bauch abgehört.
 20-var-ar-magen  [warm] Wo ist denn dein Bauch?
 21-dar-magen  [happy] Da ist er ja!
 22-en-lampa  [curious] Und hier ist eine kleine Lampe. Damit schauen wir in die Ohren.

@@ -6,7 +6,6 @@
 //! samma sträcka och nallens pose blandas över från provets under första sekunden), så att filmerna kan fogas ihop med ett rakt klipp.
 use fframes::{AudioMap, AudioTimestamp::{Eof, Second}, AudioTrack, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::{Prov, Ute};
-use kritan::kritan_ritar as kr;
 use serde_json::Value;
 use std::f64::consts::{PI, TAU};
 pub mod gulkrita;
@@ -335,7 +334,7 @@ impl StoppFilm {
 
     fn lage(&self, t: f64) -> Lage {
         let tt = &self.t;
-        let mut l = Lage { andas: 0.012 * (TAU * t / 2.6).sin(), svans: 6. * (TAU * t / 2.4).sin(), ora: 4. * (2.1 * t).sin(), bl: 1. - blink(t, &[2.0, 6.4, 11.3, 16.0, 22.6, 27.0]), skala: 1., gul: if gulkrita::pa() { [t - self.t.pop, 17. / self.rs()] } else { [0.; 2] }, ..Default::default() };
+        let mut l = Lage { andas: 0.012 * (TAU * t / 2.6).sin(), svans: 6. * (TAU * t / 2.4).sin(), ora: 4. * (2.1 * t).sin(), bl: 1. - blink(t, &[2.0, 6.4, 11.3, 16.0, 22.6, 27.0]), skala: 1., gul: [t - self.t.pop, 17. / self.rs()], ..Default::default() };
         // gisspausen: delen vickar lite innan djuret kliver fram
         l.huvud = 3.5 * (TAU * 0.9 * (t - tt.vem)).sin() * fonster(t, tt.vem + 0.8, tt.kliv[0] + 0.3, 0.3);
         // gömd: huvudet nere (betar), lyfts när djuret kliver fram
@@ -799,8 +798,7 @@ impl StoppFilm {
         let runt = |g: &[(&StoppFilm, f64)]| g.iter().map(|(f, u)| f.landskap(*u, s, ctx)).collect::<Vec<_>>();
         let landskap = fframes::svgr!(<g>{runt(fore)}{self.landskap(t, s, ctx)}{runt(efter)}</g>);
         // krit-gnistor runt djuret när det poppar (kameran är i helbild då)
-        let gnistor = if gulkrita::pa() { Svgr::empty() } else { kr::glimt(t, tt.pop, self.djur_px(tt.pop, [470., 450.]), 0.55 * self.stopp.hojd, 6, 44.) };
-        let over = fframes::svgr!(<g>{gnistor}{self.vatten(t)}{match self.stopp.handling { Handling::Blaser => self.val_imma(t), Handling::NosMotNos => self.bjorn_imma(t), _ => Svgr::empty() }}</g>);
+        let over = fframes::svgr!(<g>{self.vatten(t)}{match self.stopp.handling { Handling::Blaser => self.val_imma(t), Handling::NosMotNos => self.bjorn_imma(t), _ => Svgr::empty() }}</g>);
         let fart = fart(tt, t);
         let bild = self.prov.fonsterbild(self.start.t0 + t, s, fart, &fri, landskap, self.nalle(t), over, zoom, ctx);
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">

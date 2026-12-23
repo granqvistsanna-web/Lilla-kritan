@@ -172,6 +172,8 @@ pub struct Tider {
     /// v2: putten stannar [från, till] (14b); stenen: plockas upp [från, till], släpps [från, landar]
     pub paus: [f64; 2], pub sten_upp: [f64; 2], pub sten_ner: [f64; 2],
     pub klack: [[f64; 2]; 5], pub vag: Vec<usize>, pub pip: Vec<f64>, pub tal: [f64; 5],
+    /// "boet" i rad 30, från radens början
+    pub bo30: f64,
     pub bana: Kurva, pub bl_: f64, pub bant: [f64; 2], pub s0: f64, pub bak_: [f64; 5],
     pub seg: Vec<(f64, f64, [f64; 2], [f64; 2], Typ)>,
     pub hoppland: Vec<f64>,
@@ -215,7 +217,9 @@ impl Tider {
         vag.sort_by(|a, b| ibo[*a][0].total_cmp(&ibo[*b][0]));
         for (j, &q) in vag.iter().enumerate() { let h = s("21b") + 0.5 + j as f64 * 0.75; klack[q] = [h, h + 0.2]; }
         let mut pip = vec![s("19") + 0.9, s("20") + 0.6]; pip.extend(vag.iter().map(|&q| klack[q][1] + 0.25));
-        let tal = [0.06, 0.57, 1.17, 1.88, 2.54].map(|o| ms("24a") + o);
+        let ordtid = &rj["ORDTID"];   // bara på andra språk (rader-v2.mjs --sprak)
+        let bo30 = ordtid["bo"].as_f64().map_or(1.3, |b| 0.3 + b);
+        let tal = std::array::from_fn(|i| ordtid["tal"][i].as_f64().unwrap_or([0.06, 0.57, 1.17, 1.88, 2.54][i])).map(|o: f64| ms("24a") + o);
         // promenaden: längs raden, runt och tillbaka till DV
         let mut pk = vec![[rad2(ANTAL - 1)[0] + 0.14, rad2(0)[1]]];
         pk.extend((0..ANTAL).rev().map(rad2));
@@ -264,7 +268,7 @@ impl Tider {
         let aggfyll = [s("04") - 0.65, s("04") - 0.05];
         let brofyll = [s("12") - 0.65, s("12") - 0.05];
         Tider { bro0: BL.0 - brow / 2., bro1: BL.0 + brow / 2., brow, bh, dack, bc, byc, bry, ibo, sovp, rull, ta, ned, putt, lyft, plock, lagg, bitar, atit, paus, sten_upp, sten_ner,
-            klack, vag, pip, tal, bana, bl_, bant, s0, bak_, seg, hoppland, aggfyll, brofyll, vy, r }
+            klack, vag, pip, tal, bo30, bana, bl_, bant, s0, bak_, seg, hoppland, aggfyll, brofyll, vy, r }
     }
 
     /// v2 (Sanna: "more anticipation on mama dino arriving"): mammas steg [tid, styrka 0–1], från ett tyst steg långt bort i 26e

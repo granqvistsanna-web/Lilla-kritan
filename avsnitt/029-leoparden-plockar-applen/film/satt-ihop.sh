@@ -7,8 +7,9 @@ set -e
 cd "$(dirname "$0")/.."
 # --en: engelska versionen (som 024): introt "Little Animal Stories!" med leoparden (intro-en-leoparden-lova), appeltradet-en och sist
 # prenumerera-kortet på engelska (prenumerera-en; den svenska filmen har inget kort och är orörd) → film/avsnitt-029-en.mp4 (2026-12-05)
-X=""; IN0=intro; R=""; [ "$1" = --en ] && X=-en && IN0=intro-en-leoparden-lova && R=:out_range=tv && shift   # R: allt i tv-omfång som 027 (introt och kortet är pc, qa: färgomfång blandat, 2026-12-05)
-LIM=0.75; [ -n "$X" ] && LIM=0.66   # EN: limitern som 054/058 (−2,5 dBTP); svenska orörd
+# --pl, --de: samma sak på polska och tyska → film/avsnitt-029-pl.mp4 / -de.mp4 (2026-12-23)
+X=""; IN0=intro; R=""; case "$1" in --en|--pl|--de) X=-${1#--}; IN0=intro-${1#--}-leoparden-lova; R=:out_range=tv; shift;; esac   # R: allt i tv-omfång som 027 (introt och kortet är pc, qa: färgomfång blandat, 2026-12-05)
+LIM=0.75; [ -n "$X" ] && LIM=0.66   # EN/PL/DE: limitern som 054/058 (−2,5 dBTP); svenska orörd
 UT=${UT:-film/avsnitt-029$X.mp4}   # förhandsvisning: UT=film/forhands-029.mp4
 INTRO=../../produktion/youtube/bilderbok-intro
 PREN=../../produktion/youtube/prenumerera

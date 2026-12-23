@@ -92,6 +92,7 @@
     { id: '072', arstid: 'vinter', ut: 'avsnitt/072-kaninen-och-isen-i-boken/thumbnail', hjalte: '/avsnitt/072-kaninen-och-isen-i-boken/thumbnail/hjalte-skridskor.png', hojd: 640, x: 985, y: 702, utanSno: [1, 2, 10], is: 1,
       lar: 'Lär dig om vintern', ord: 'Åka<br>skridskor', stor: 142,
       pl: { lar: 'Poznaj zimę', ord: 'Jazda<br>na łyżwach', stor: 120 },   // polska 2026-12-17 (Mała Kredka)
+      de: { lar: 'Wintergeschichte', ord: 'Schlittschuh<br>laufen', stor: 104 },   // tyska 2026-12-23 (Kleine Kreide), med Flow-bilden (072-flow-de), godkänd av Sanna 24/12
       en: { lar: 'Learn About Winter', ord: 'Ice<br>Skating', stor: 165 } },   // engelska 12/12
     // 073: samma kanin och årstid som 064/066/072, kvällsboken, så titeln och märket är stjärnorna (2026-12-08); 064:s kanin bredvid den glada månen.
     { id: '073', arstid: 'vinter', ut: 'avsnitt/073-kaninen-och-stjarnorna-i-boken/thumbnail', hjalte: '/avsnitt/064-vintern-i-boken/thumbnail/hjalte-klipp.png', hojd: 580, x: 1040, y: 700,
@@ -156,6 +157,7 @@
     // 103 Vad gör djuren? (2026-12-22, första Kritans ord): kaninen (pärmens siluett) i mitten med lammet och kycklingen, alla jätteglada med armarna upp (figur-klipp hurra)
     { id: '103', arstid: 'sommar', ut: 'avsnitt/103-vad-gor-djuren-i-boken/thumbnail', hjalte: '/avsnitt/103-vad-gor-djuren-i-boken/thumbnail/kanin.png', hojd: 440, x: 890, y: 700,
       lar: 'Lär dig 10 verb', ord: 'Vad gör<br>djuren?', stor: 120,
+      en: { lar: 'Learn 10 Action Words', ord: 'What<br>Are They<br>Doing?', stor: 112 },   // engelska 23/12
       sak: [{ bild: '/avsnitt/103-vad-gor-djuren-i-boken/thumbnail/lamm.png', h: 300, x: 615, y: 690 },
             { bild: '/avsnitt/103-vad-gor-djuren-i-boken/thumbnail/kyckling.png', h: 310, x: 1140, y: 684 }] },
     // Räkna 01 Snögubbens knappar (2026-12-08): 064:s kanin bredvid snögubben, titeln är knapparna.
@@ -196,8 +198,9 @@
     const i = BOK.findIndex(r => r.id === id), a = BOK[i];
     BOK.splice(i + 1, 0, { ...a, id: `${id}-flow`, ut: `${a.ut}/flow`, flow: `/${a.ut}/flow/miniatyr-utan-text.png`, en: undefined, de: undefined });
   }
+  BOK.find(r => r.id === '103-flow').en = BOK.find(r => r.id === '103').en;   // Sanna valde Flow-hjälten, engelskan får samma bild
   // Flow-hjältar på tyska (2026-12-19, Kleine Kreide): de publicerade tyska böckerna, samma sätt. Renderas till <ut>/flow/miniatyr-bok-de.png.
-  for (const id of ['062', '063', '064', '077', '075', '080', '069', '068', '073']) {
+  for (const id of ['062', '063', '064', '077', '075', '080', '069', '068', '073', '072']) {
     const i = BOK.findIndex(r => r.id === id), a = BOK[i];
     BOK.splice(i + 1, 0, { ...a, id: `${id}-flow-de`, ut: `${a.ut}/flow`, flow: `/${a.ut}/flow/miniatyr-utan-text.png`, en: undefined, pl: undefined });
   }

@@ -11,7 +11,10 @@ cd "$(dirname "$0")/.."
 X=""; [ "$1" = --en ] && X=-en
 IN_NAMN=intro; [ -n "$X" ] && IN_NAMN=intro-en-katten-kaj   # engelska: kattens eget intro (Little Animal Stories!, 4,8 s), 2026-12-04
 [ "$1" = --de ] && X=-de && IN_NAMN=intro-de-katten-kaj && shift   # tyska: Kleine Tiergeschichten! (2026-12-13)
-UT=film/avsnitt-057$X.mp4
+# --pl [--snabb]: polska versionen (intro-pl-katten-kaj, badet-pl, prenumerera-pl) → film/avsnitt-057-pl[-snabb].mp4 (2026-12-23)
+[ "$1" = --pl ] && X=-pl && IN_NAMN=intro-pl-katten-kaj && shift
+SN=""; [ "$1" = --snabb ] && SN=-snabb
+UT=film/avsnitt-057$X$SN.mp4
 INTRO=../../produktion/youtube/bilderbok-intro
 PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }

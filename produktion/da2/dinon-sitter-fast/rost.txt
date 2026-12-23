@@ -31,5 +31,7 @@ c01-ocksa-ner     [curious] Vill du också ner i gropen, lilla dinon?
 c02-var           [playful] Var är lilla dinon?
 c03-tittut        [happy] Tittut!
 c04-trappa        [proud] Stockarna är en trappa. Lilla dinon klarar det alldeles själv.
+c04b-dunkar       [curious] Hör! Det dunkar i marken.
+c04c-fotspar      [surprised] En jättedino! Och gropen är ett jättefotspår!
 c05-inte-igen     [laughs] Haha! Inte en gång till.
 c06-hejda         [warm] Hej då, rosa dinon! Hej då, lilla dinon!

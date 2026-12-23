@@ -3,14 +3,21 @@
 //! Utelämnat: jackan, `fryser`, gången (bara armar), klappgnistan och riggens markskugga (ABC-scenen har en egen).
 //! Den vita kanten är inbakad i bilderna, som i ABC-scenen: inget filter här, och ingen line boil.
 use fframes::{FFramesContext, Svgr};
-use kritan::rigg::{self, Blinka, Rigg, kl, mix, mjuk};
-pub use kritan::rigg::Ansikte;
+use kritan::rigg::{self, Blinka, Rigg, kl, mix, mix2, mjuk};
 use serde_json::Value;
 use std::f64::consts::PI;
 use std::ops::{Deref, DerefMut};
 
 pub const JORDGUBBEN: &str = include_str!("../figurer/jordgubben.json");
+pub const QUICHEN: &str = include_str!("../figurer/quichen.json");
+pub const WIENERBRODET: &str = include_str!("../figurer/wienerbrodet.json");
 const RIGG: &str = include_str!("../rigg.json");
+
+/// Riggens ansikte (alla fält nås direkt: f.lock …) och tårarna [styrka, fas], som kritans Ansikte saknar
+#[derive(Clone, Debug)]
+pub struct Ansikte { pub bas: rigg::Ansikte, pub tar: [f64; 2] }
+impl Deref for Ansikte { type Target = rigg::Ansikte; fn deref(&self) -> &rigg::Ansikte { &self.bas } }
+impl DerefMut for Ansikte { fn deref_mut(&mut self) -> &mut rigg::Ansikte { &mut self.bas } }
 
 /// Riggens pose (alla fält nås direkt: p.luta …) och det nya `sitter` 0–1
 #[derive(Clone, Debug)]
@@ -19,8 +26,9 @@ impl Deref for Pose { type Target = rigg::Pose; fn deref(&self) -> &rigg::Pose {
 impl DerefMut for Pose { fn deref_mut(&mut self) -> &mut rigg::Pose { &mut self.bas } }
 
 struct Ben { bild: String, led: (f64, f64) }
-/// hur figuren sitter vid sitter 1: kroppen ner (px), benen vridna utåt (grader), isär (px) och deras höjd (px, + ner)
-struct Sitt { sank: f64, vrid: f64, ut: f64, y: f64 }
+/// hur figuren sitter vid sitter 1: kroppen ner (px), benen vridna utåt (grader), isär (px), deras höjd (px, + ner; sulorna
+/// ska landa på golvet) och längd (1 = som stående, mindre = förkortade, pekar framåt)
+struct Sitt { sank: f64, vrid: f64, ut: f64, y: f64, langd: f64 }
 
 pub struct Frukt {
     rigg: Rigg,
@@ -29,6 +37,7 @@ pub struct Frukt {
     pub fotter: f64,
     kropp: String,
     ben: [Ben; 2],
+    sula: Option<String>,   // sittande: fotsulan mot tittaren (mitt i sin bild) i stället för benet, som annars visar sin rot
     ogon: [[f64; 2]; 2],
     kinder: [[f64; 2]; 2],
     mun_y: f64,
@@ -58,36 +67,39 @@ impl Frukt {
             fotter: tal(&d["fotter"]),
             kropp: text(&d["kropp"]),
             ben: [ben(&d["ben_v"]), ben(&d["ben_h"])],
+            sula: d["sula"].as_str().map(String::from),
             ogon: [par(&d["ogon"][0]), par(&d["ogon"][1])],
             kinder: [par(&d["kinder"][0]), par(&d["kinder"][1])],
             mun_y: tal(&d["mun_y"]),
             mun_bredd: tal(&d["mun_bredd"]),
-            sitt: Sitt { sank: tal(&s["sank"]), vrid: tal(&s["vrid"]), ut: tal(&s["ut"]), y: tal(&s["y"]) },
+            sitt: Sitt { sank: tal(&s["sank"]), vrid: tal(&s["vrid"]), ut: tal(&s["ut"]), y: tal(&s["y"]), langd: tal(&s["langd"]) },
         }
     }
 
     // ---------- uttryck och poser ----------
-    pub fn uttryck(&self, namn: &str) -> Ansikte { self.rigg.uttryck(namn) }
+    pub fn uttryck(&self, namn: &str) -> Ansikte {
+        let tar = self.rigg.d["UTTRYCK"][namn].get("tar").unwrap_or(&self.rigg.d["NEUTRAL"]["tar"]);
+        Ansikte { bas: self.rigg.uttryck(namn), tar: par(tar) }
+    }
     pub fn pose0(&self) -> Pose { Pose { bas: self.rigg.pose0(), sitter: 0. } }
     pub fn pose(&self, namn: &str) -> Pose { Pose { bas: self.rigg.pose(namn), sitter: self.rigg.d["POSER"][namn]["sitter"].as_f64().unwrap_or(0.) } }
-    pub fn blanda(&self, a: &Ansikte, b: &Ansikte, k: f64) -> Ansikte { self.rigg.blanda(a, b, k) }
+    pub fn blanda(&self, a: &Ansikte, b: &Ansikte, k: f64) -> Ansikte { Ansikte { bas: self.rigg.blanda(&a.bas, &b.bas, k), tar: mix2(a.tar, b.tar, kl(0., 1., k)) } }
     pub fn blanda_pose(&self, a: &Pose, b: &Pose, k: f64) -> Pose { Pose { bas: self.rigg.blanda_rak(&a.bas, &b.bas, k), sitter: mix(a.sitter, b.sitter, kl(0., 1., k)) } }
-    pub fn blinka(&self, f: &Ansikte, t: f64) -> Ansikte { self.blink.bl(f, t) }
+    pub fn blinka(&self, f: &Ansikte, t: f64) -> Ansikte { Ansikte { bas: self.blink.bl(&f.bas, t), tar: f.tar } }
 
     // ---------- rörelser ----------
     /// ROR.hoppa: 2,4 s (huk, i luften 0,35–1,35, landning)
     pub fn hoppa(&self, t: f64) -> (Ansikte, Pose) {
         let k = t % 2.4;
         let l = if k > 0.35 && k < 1.35 { k - 0.35 } else { -1. };
-        let (mut lyft, mut sy, mut sx, mut arm, mut fot, mut glad) = (0., 0., 0., 0., 0., 0.);
-        if l >= 0. {
+        let (lyft, sy, sx, arm, fot, glad) = if l >= 0. {
             let kant = mjuk(kl(0., 1., l / 0.1)) * mjuk(kl(0., 1., (1. - l) / 0.1));
             let fart = (1. - 2. * l).abs() * kant;
-            lyft = -4. * 220. * l * (1. - l); sy = 0.1 * fart; sx = -0.075 * fart; arm = 4. * (PI * l).sin() * kant; fot = -30. * kant; glad = kant;
+            (-4. * 220. * l * (1. - l), 0.1 * fart, -0.075 * fart, 4. * (PI * l).sin() * kant, -30. * kant, kant)
         } else {
             let tryck = if k <= 0.35 { (k / 0.35 * PI).sin() } else { (kl(0., 1., (k - 1.35) / 0.3) * PI).sin() };
-            sy = -0.12 * tryck; sx = 0.1 * tryck; arm = -12. * tryck;
-        }
+            (0., -0.12 * tryck, 0.1 * tryck, -12. * tryck, 0., 0.)
+        };
         let mut p = self.pose0();
         p.lyft = lyft; p.strack = sy; p.bred = sx; p.armar = [arm, arm]; p.ben_y = [fot, fot];
         (self.blinka(&self.blanda(&self.uttryck("glad"), &self.uttryck("jatteglad"), glad), t), p)
@@ -120,18 +132,30 @@ impl Frukt {
     }
     /// två nick, tl 0–1,6 s
     pub fn nicka(&self, f: &Ansikte, p: &Pose, tl: f64) -> (Ansikte, Pose) {
-        let (f, bas) = self.rigg.nicka(f, &p.bas, tl, 1.6, 2.);
-        (f, Pose { bas, sitter: p.sitter })
+        let (bas, pose) = self.rigg.nicka(&f.bas, &p.bas, tl, 1.6, 2.);
+        (Ansikte { bas, tar: f.tar }, Pose { bas: pose, sitter: p.sitter })
     }
     /// skakar på huvudet, tl 0–2,6 s
     pub fn skaka_huvud(&self, f: &Ansikte, p: &Pose, tl: f64) -> (Ansikte, Pose) {
-        let (f, bas) = self.rigg.skaka_huvud(f, &p.bas, tl, 2.6, 2.5);
-        (f, Pose { bas, sitter: p.sitter })
+        let (bas, pose) = self.rigg.skaka_huvud(&f.bas, &p.bas, tl, 2.6, 2.5);
+        (Ansikte { bas, tar: f.tar }, Pose { bas: pose, sitter: p.sitter })
     }
     /// liv i en figur som väntar: blickar åt sidan (t = scenens tid)
     pub fn vila(&self, f: &Ansikte, p: &Pose, t: f64) -> (Ansikte, Pose) {
-        let (f, bas) = self.rigg.vila(f, &p.bas, t);
-        (f, Pose { bas, sitter: p.sitter })
+        let (bas, pose) = self.rigg.vila(&f.bas, &p.bas, t);
+        (Ansikte { bas, tar: f.tar }, Pose { bas: pose, sitter: p.sitter })
+    }
+
+    /// en punkt på ansiktet (riggens 1024-ruta) flyttad som ansiktet: samma led som `drag`, `kropp_tr` och `figuren` i `rita`, utan skak och nick
+    pub fn punkt(&self, f: &Ansikte, p: &Pose, [x, y]: [f64; 2]) -> [f64; 2] {
+        let vrid = |x: f64, y: f64, cx: f64, cy: f64, v: f64| { let (s, k) = v.to_radians().sin_cos(); (cx + (x - cx) * k - (y - cy) * s, cy + (x - cx) * s + (y - cy) * k) };
+        let (c, r, sitt) = (self.mitt, p.rikt.clamp(-1., 1.), kl(0., 1., p.sitter));
+        let (mx, my) = ((self.ogon[0][0] + self.ogon[1][0]) / 2., (self.ogon[0][1] + self.ogon[1][1]) / 2. + 20.);
+        let (x, y) = vrid(mx + (x - mx) * (1. - 0.08 * r.abs()), y, mx, my, 5. * r); let (x, y) = (x + 30. * r, y + 4. * r.abs() - 10. * p.upp);
+        let (x, y) = (c + (1. + p.bred) * (x - c), self.fotter + (f.strack + p.strack) * (y - self.fotter) + mix(p.sank, self.sitt.sank, sitt));
+        let x = x - (y - self.fotter) * p.boj.to_radians().tan();
+        let (x, y) = vrid(x, y, c, self.fotter, f.luta + p.luta + 2. * r);
+        [x + p.x, y + p.lyft]
     }
 
     // ---------- bilden ----------
@@ -154,18 +178,25 @@ impl Frukt {
         let figuren = format!("translate({} {}) rotate({} {c} {fotter}){boj}", f3(p.x), f3(p.lyft), f3(f.luta + p.luta + 2. * r));
         let kropp_tr = format!("translate(0 {}) translate({c} {fotter}) scale({} {}) translate({} {})", f3(sank), f3(sx), f3(sy), -c, -fotter);
 
-        // benen: bakom kroppen; sittande (och benFram) tonar en kopia fram framför den
-        let fram = if p.ben_fram > 0.5 { 1. } else { mjuk(kl(0., 1., (sitt - 0.15) / 0.5)) };
+        // benen: bakom kroppen; sittande (och benFram) framför den. Bytet är ett klipp mitt i rörelsen: tonat blev benen genomskinliga
+        let fram = if p.ben_fram > 0.5 || sitt >= 0.5 { 1. } else { 0. };
         let ben_tr = |i: usize| {
             let s = if i == 0 { 1. } else { -1. };
             let (x, y) = self.ben[i].led;
             let v = mix(s * p.ben[i], s * self.sitt.vrid, sitt);
             let dx = (sx - 1.) * (x - c) - s * self.sitt.ut * sitt;
-            let dy = mix(sank + p.ben_y[i], self.sitt.y, sitt);
-            format!("translate({} {}) rotate({} {x} {y}) translate({x} {y}) scale(1 {}) translate({} {})", f3(dx), f3(dy), f3(v), f3(1. + p.ben_s[i]), -x, -y)
+            let dy = mix(p.sank + p.ben_y[i], self.sitt.y, sitt);
+            let langd = (1. + p.ben_s[i]) * mix(1., self.sitt.langd, sitt);
+            format!("translate({} {}) rotate({} {x} {y}) translate({x} {y}) scale(1 {}) translate({} {})", f3(dx), f3(dy), f3(v), f3(langd), -x, -y)
         };
-        let ben = |i: usize, op: f64| bild(&self.ben[i].bild, ben_tr(i), op);
-        let bak = if p.ben_fram > 0.5 { 0. } else { 1. };
+        let ben = |i: usize, op: f64| match &self.sula {
+            Some(n) if sitt >= 0.5 => {
+                let s = if i == 0 { 1. } else { -1. };
+                bild(n, format!("translate({} {}) rotate({} {c} {c})", f3(self.ben[i].led.0 - s * self.sitt.ut - c), f3(fotter - 82. - c), f3(-14. * s)), op)
+            }
+            _ => bild(&self.ben[i].bild, ben_tr(i), op),
+        };
+        let bak = 1. - fram;
 
         // ansiktet glider med riktningen och blicken; skak och nick (huvud() i rigg-motor.js) framför
         let mx = (self.ogon[0][0] + self.ogon[1][0]) / 2.;

@@ -64,7 +64,7 @@ pub fn hunden(rg: &Rigg, td: &Tider, t: f64, gang: Option<Gang>) -> (Ansikte, Po
             else { p = vinkar(&f, p, if id == "03" { t - td.in_[1] + 0.1 } else { tl - m0 }, if id == "42" { 3.0 } else { 2.6 }, 0, if id == "42" { 110. } else { 86. }); }
         }
         // glad: han strålar till (blundar) när raden börjar och när Malin säger sin replik, annars öppna glada ögon
-        "glad" => { let m = td.m(id); let k = match id { "06" => [2.21, 3.09].iter().map(|w| bump(r.s + w + 0.05, r.s + w + 0.75, t, 0.15)).fold(0., f64::max),
+        "glad" => { let m = td.m(id); let k = match id { "06" => td.drom_ord().iter().map(|w| bump(r.s + w + 0.05, r.s + w + 0.75, t, 0.15)).fold(0., f64::max),
                 "t2" => bump(r.s + 0.2, r.s + 1.4, t, 0.2).max(bump(r.s + TEL_HOPP + TEL_FLYG, slut(id), t, 0.15)),
                 _ => bump(r.s + 0.2, (r.s + 1.5).min(slut(id)), t, 0.2).max(if r.malin.is_empty() { 0. } else { bump(m, (m + 1.3).min(slut(id)), t, 0.2) }) };
             min(&mut f, "jatteglad", k); if id == "04" || id == "38" { (f, p) = rg.nick(&f, &p, t - td.m(id) - td.ln(id) - 0.1); } }

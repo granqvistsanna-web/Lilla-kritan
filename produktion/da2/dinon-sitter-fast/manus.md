@@ -32,15 +32,15 @@ Rosa dinon springer efter trollsländan, tittar inte på marken och ramlar ner i
 | 0:30 | Eget försök 1: sats och hopp. Huvud och axlar kommer upp över kanten, sedan ner igen | **"Rosa dinon hoppar … men kanten är för hög."** |
 | 0:38 | En gång till, större sats. Hon landar på rumpan, damm | **"Ner på rumpan igen!"** |
 | 0:44 | Eget försök 2: hon sträcker halsen och ropar. Tyst en sekund. Ett pip svarar långt bort | **"Rosa dinon ropar på hjälp."** · pipet · **"Hör! Någon svarar."** |
-| 0:54 | Lilla dinon kommer springande, ser ett rosa huvud i gräset, hoppar till och kikar sedan ner | **"Där kommer lilla dinon!"** |
+| 0:54 | Lilla dinon kommer gående, ser ett rosa huvud i gräset, hoppar till och kikar sedan ner | **"Där kommer lilla dinon!"** |
 | 1:02 | Tvåbild: de ser på varandra | **"Rosa dinon sitter fast. Kan du hjälpa till, lilla dinon?"** · lilla dinon piper och nickar |
 | 1:08 | Lilla dinon böjer ner huvudet, rosa dinon sträcker sig upp. Nosarna möts. Båda fnissar till | **"Nos mot nos!"** |
 | 1:14 | De sträcker sig allt de kan. Det går inte | **"Längre når de inte."** |
 | 1:18 | Närbild: rosa dinon sjunker ihop, huvudet hänger, blanka ögon. Ingen gråt. Lilla dinon hänger också med huvudet | **"Åh. Nu blir rosa dinon ledsen."** |
-| 1:28 | Lilla dinon ser en frukt som ligger i gräset. Hon puttar den över kanten med nosen. Rosa dinon fångar den i munnen | **"En frukt! Lilla dinon delar med sig."** |
+| 1:28 | Lilla dinon får en idé, går ut ur bild och kommer tillbaka med en grön frukt i munnen. Hon slänger ner den och rosa dinon fångar den i munnen (Sanna 23/12) | **"En frukt! Lilla dinon delar med sig."** |
 | 1:36 | Rosa dinon tuggar, saft, glada ögon. Sedan tittar hon upp mot kanten igen | **"Mums! Mätt och glad … men kvar i gropen."** |
 
-Frukten gör två saker: den tröstar, och den visar att lilla dinon kan putta ner saker i gropen. Det är därför stockarna sedan går att förstå.
+Frukten gör två saker: den tröstar, och den visar att lilla dinon kan få ner saker i gropen. Det är därför stockarna sedan går att förstå.
 
 ### Akt 2: Kritan ritar stockar (1:44–2:50)
 
@@ -120,7 +120,7 @@ c06-hejda         [warm] Hej då, rosa dinon! Hej då, lilla dinon!
 ## Mot checklistan
 
 - **Två egna försök före hjälpen:** hoppet och ropet. Lilla dinon gör två till: nosen och frukten.
-- **Orsak till varje händelse:** hon ramlar för att hon tittar upp, stockarna går att putta för att frukten gick att putta, jättestocken rullar för att lilla dinon tar fart, och i slutet stannar rosa dinon för att hon tittar ner. Gropen finns för att en jättedino har gått där: spåren syns från början, och förklaringen kommer när jättedinon går förbi.
+- **Orsak till varje händelse:** hon ramlar för att hon tittar upp, stockarna går att få ner för att frukten gick att få ner, jättestocken rullar för att lilla dinon tar fart, och i slutet stannar rosa dinon för att hon tittar ner. Gropen finns för att en jättedino har gått där: spåren syns från början, och förklaringen kommer när jättedinon går förbi.
 - **Vem:** alltid *rosa dinon* eller *lilla dinon*.
 - **Upprepade ord:** *gropen* 4 gånger, *men* 3, *nos mot nos* 2 (med flit), *hör* 2 (med flit: ropet i akt 1 och dunket i slutet), *upp/uppe* 2, *kanten* 1.
 - **Inga stödrepliker:** Malin är tyst medan stockarna rullar och under hoppen.

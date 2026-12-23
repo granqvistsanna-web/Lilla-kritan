@@ -12,13 +12,12 @@ pub type M = [f64; 6];
 pub struct KlossLage { pub o: Kloss, pub luft: f64 }
 /// En sak i bilden: matrisen, svaret (b 0–1), strecken och figurens egen rörelse, och skuggorna [cx, cy, rx, opacitet]
 #[derive(Clone)]
-pub struct SakLage { pub m: M, pub syns: bool, pub b: f64, pub fyll: f64, pub linje: f64, pub vagga: f64, pub liv: String, pub mark: [[f64; 4]; 2], pub matta: f64 }
+pub struct SakLage { pub m: M, pub syns: bool, pub b: f64, pub fyll: f64, pub linje: f64, pub vagga: f64, pub liv: String, pub mark: [[f64; 4]; 2], pub matta: f64, pub op: f64 }
 pub struct KritLage { pub syns: bool, pub p: P2, pub v: f64, pub s: f64, pub ritar: Option<&'static str> }
 /// Allt i en bildruta
 pub struct Ruta { pub t: f64, pub kam: [f64; 3], pub ut: f64, pub kloss: Vec<KlossLage>, pub sak: Vec<SakLage>, pub krita: KritLage }
 
 const BILDHOJD: f64 = 0.6;   // saken på plattan: ca 60 % av klossens sida
-const DJUP: f64 = 0.02;      // märket är platt på väggen (klossar/bokstaver/<id>.mjs djup)
 const VILA: P2 = [2060., 420.];
 const DOLD: KlossLage = KlossLage { o: Kloss { x: 0., y: 0., z: 0., s: 0., rx: 0., ry: 0., rz: 0., sx: 1., sy: 1., sz: 1., syns: false, k: 1., form: 1., tra: 0. }, luft: 0. };
 
@@ -40,7 +39,8 @@ impl Film {
     pub fn ruta(&self, t: f64) -> Ruta {
         let kam = self.kam_vid(t);
         let kloss: Vec<KlossLage> = std::iter::once(self.marke(t, kam)).chain((1..=self.s.iter().map(|s| s.ki).max().unwrap_or(0)).map(|ki| self.s.iter().position(|s| s.ki == ki).map_or(DOLD, |s| self.kloss(s, t)))).collect();
-        let sak = (0..self.s.len()).map(|i| self.sak(i, t, kam, &kloss)).collect();
+        let mut sak: Vec<SakLage> = (0..self.s.len()).map(|i| self.sak(i, t, kam, &kloss)).collect();
+        for (i, s) in self.s.iter().enumerate() { if let Some(j) = s.folj { let mut l = sak[j].clone(); l.syns &= l.b >= 1. && self.s[j].pa.is_none_or(|p| t < p[0]); l.mark = [[0.; 4]; 2]; sak[i] = l; } }
         Ruta { t, kam, ut: 1. - del(self.disco.ut, t), krita: self.krita(t, kam[2]), kloss, sak }
     }
 
@@ -60,7 +60,7 @@ impl Film {
         let las = in_ut(del([a.vrid, a.vrid + 0.5], t)); let [wx, wy] = varld(kam, [px, py - lyft]);
         let snurr = 2. * PI * (1. - (1. - del(SNURR, t)).powi(3)); let tra = 1. - in_ut(del([a.vrid - 0.3, a.vrid + 0.35], t));
         KlossLage { luft: 0., o: Kloss { x: lerp(px, wx, las), y: lerp(py - lyft, wy, las), z, s: sd * pop / lerp(1., kam[2], las), rx: RX * tra, ry: vrid + RY * tra - snurr,
-            rz: gung - 0.05 * (1. - tra) - 0.05 * self.blick(t)[0], sx: 1., sy: 1., sz: DJUP + (1. - DJUP) * tra, syns: pop > 0.001, k: del(a.rita, t), form: las, tra } }
+            rz: gung - 0.05 * (1. - tra) - 0.05 * self.blick(t)[0], sx: 1., sy: 1., sz: 1., syns: pop > 0.001, k: del(a.rita, t), form: las, tra } }
     }
     /// En saks kloss: poppar fram, hoppar på golvet men nickar fram mot kameran i muren
     fn kloss(&self, i: usize, t: f64) -> KlossLage {
@@ -76,7 +76,8 @@ impl Film {
         let m = self.mur_tid[1];
         let slut = if x.slut_vrid == 0. { 0. } else { x.slut_av.map_or(1., |p| 1. - in_ut(del(p, t))) * x.slut_vrid * in_ut(del(if kompis { [m + 0.5, m + 1.5] } else { [m, m + 1.] }, t)) };
         let vrid = slut + x.spinn.iter().map(|p| 2. * PI * in_ut(del(*p, t))).sum::<f64>() + x.vand.iter().map(|a| PI * in_ut(del([*a, a + VANDSEK], t))).sum::<f64>();
-        KlossLage { luft: GB - (y + sd / 2.) + lyft, o: Kloss { x: px, y: y + (sd - s) / 2. - lyft + s * tr / 2., z: z + if mur { 30. * hopp + 50. * fram } else { 0. }, s,
+        let d = if mur { 30. * hopp + 50. * fram } else { 0. };   // rakt ut ur muren längs klossens egen lutning, aldrig upp i den som står ovanpå
+        KlossLage { luft: GB - (y + sd / 2.) + lyft, o: Kloss { x: px, y: y + (sd - s) / 2. - lyft + s * tr / 2. + d * RX.sin(), z: z + d * RX.cos(), s,
             rx: RX, ry: RY + x.snett + vrid, rz: Self::vick(x, t), sx: 1. + tr * 0.6, sy: 1. - tr, sz: 1., syns: pop > 0.001, ..Kloss::default() } }
     }
 
@@ -89,6 +90,7 @@ impl Film {
         let hopp = -s.k.hopp.iter().map(|h| 30. / sk * bage((t - h) / 0.45)).sum::<f64>() - s.bagar.iter().map(|&[a, b, px]| px / sk * bage(del([a, b], t))).sum::<f64>();
         let mut m = [st, 0., 0., st, x, y + st * hopp];
         let mut matta = 0.;
+        if let Some((j, _)) = s.i_kar.filter(|k| t >= k.1) { let k = &self.s[j]; let [x, y, sk] = k.plats(t); m = vrid(m, [x, y + 250. * sk], skump(&k.liv, t)); }
         if let Some(q) = &s.matta { if t >= q.lagg[0] { m = q.lage(t, x, y, st); if t < q.lyfts[1] { matta = in_ut(del(q.lagg, t)) * (1. - in_ut(del(q.lyfts, t))) + 1e-9; } } }
         let avb = s.av.map_or(0., |v| bage(del([v[0], v[1]], t)) + bage(del([v[2], v[3]], t)));
         let mut w = s.pa.map_or(0., |p| in_ut(del(p, t)));
@@ -99,7 +101,8 @@ impl Film {
             m = std::array::from_fn(|j| lerp(m[j], p[j], w));
         }
         m[5] -= 220. * avb;
-        let syns = t >= s.syns && !(w > 0. && (!o.syns || bak));
+        let op = if t < s.bort[0] { 1. } else { 1. - in_ut(del(s.bort, t)) };
+        let syns = t >= s.syns && op > 0. && !(w > 0. && (!o.syns || bak));
         // på svaret fylls bilden i inifrån och strecken tonar bort
         let b = kl((t - svar) / FYLL);
         let vagga = if t >= s.vagga[0] && t <= s.vagga[1] { let (k, l) = (t - s.vagga[0], s.vagga[1] - s.vagga[0]);
@@ -108,9 +111,9 @@ impl Film {
         // markskuggan ligger kvar på golvet när saken lyfter
         let ritad = s.streck.first().map_or(1., |x| in_ut(del(x.t, t)));
         let h = (-st * hopp + st * lyfts + 220. * avb).max(0.); let k = kl(1. - h / 380.);
-        let bas = if syns && s.skugga > 0. { (0.75 * ritad * (1. - b) + b) * (1. - w) } else { 0. }; let (golv, rx) = (y + st * 250., s.skugga * sk);
+        let bas = op * if syns && s.skugga > 0. { (0.75 * ritad * (1. - b) + b) * (1. - w) } else { 0. }; let (golv, rx) = (y + st * 250., s.skugga * sk);
         let mark = [(rx * (0.7 + 0.3 * k), bas * (0.55 + 0.45 * k)), (rx * 0.62 * (0.45 + 0.55 * k), bas * k * k)].map(|(r, op)| [x, golv - r * 0.03, r, op]);
-        SakLage { m, syns, b, fyll: 560. * in_ut(b).powf(1.2), linje: 1. - kl((t - svar - 0.15) / (FYLL + 0.05)), vagga, liv, mark, matta }
+        SakLage { m, syns, b, fyll: 560. * in_ut(b).powf(1.2), linje: 1. - kl((t - svar - 0.15) / (FYLL + 0.05)), vagga, liv, mark, matta, op }
     }
 
     // ---------- kompisen ----------
@@ -197,6 +200,11 @@ impl Matta {
     }
 }
 
+/// hur många grader en sak som skakar om lutar vid t
+fn skump(liv: &[Liv], t: f64) -> f64 { liv.iter().filter(|l| matches!(l.g, G::Skumpa) && l.t0 <= t).map(|l| 5.5 * (2. * PI * (t - l.t0)).sin() * fonster(t, l.t0, l.t1.unwrap(), 0.3, 0.3)).sum() }
+/// matrisen vriden `v` grader kring p
+fn vrid([a, b, c, d, e, f]: M, p: P2, v: f64) -> M { let (s, k) = v.to_radians().sin_cos(); let r = |x: f64, y: f64| [x * k - y * s, x * s + y * k]; let ([a, b], [c, d], [e, f]) = (r(a, b), r(c, d), r(e - p[0], f - p[1])); [a, b, c, d, e + p[0], f + p[1]] }
+
 /// en sak som gör sitt: transformen kring marken (0, 250) och hur högt den lyfter
 fn liv_sak(liv: &[Liv], t: f64) -> (String, f64) {
     let Some(l) = liv.iter().rfind(|l| l.t0 <= t) else { return (String::new(), 0.) };
@@ -207,6 +215,7 @@ fn liv_sak(liv: &[Liv], t: f64) -> (String, f64) {
         G::Svava => { let h = 60. * in_ut(kl(d / 0.9)) * (1. - in_ut(kl((d - 1.1) / 0.9))); (format!("translate(0 {}) rotate({} 0 250)", -h, 4. * (d * 2. * PI / 1.2).sin() * (1. - kl(d / 2.2))), h) }
         G::Vicka => (format!("rotate({} 0 250)", 7. * (d * 2. * PI / 0.6).sin() * (1. - kl(d / 1.8))), 0.),
         G::Gunga => (format!("rotate({} 0 250)", 2.5 * (d * 2. * PI / 1.4).sin() * inom), 0.),
+        G::Skumpa => (format!("rotate({} 0 250)", skump(liv, t)), 0.),
         _ => (String::new(), 0.),
     }
 }

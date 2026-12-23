@@ -7,6 +7,6 @@
 <script>
 Promise.all(['bas.html', 'film.js', 'rost-langd.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost]) => {
   if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
-  document.open(); document.write(html.replace('/*FILM*/', () => `const ROST_L = ${rost};\n${kod}`)); document.close();
+  document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replace('/*FILM*/', () => `const ROST_L = ${rost};\n${kod}`)); document.close();
 });
 </script>

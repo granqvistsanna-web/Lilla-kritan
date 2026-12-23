@@ -1,6 +1,6 @@
 # QA: mixarna (sektion 5)
 
-Granskat 2026-12-23. Bara granskat, inget rättat. Ingen av de åtta filerna har ändrats under granskningen.
+Granskat 2026-12-23, felen rättade samma kväll.
 
 ## Rättat
 Alla fyra felen i listan är rättade 2026-12-23. Inget är committat och inga krediter är använda.
@@ -15,7 +15,7 @@ Alla fyra felen i listan är rättade 2026-12-23. Inget är committat och inga k
 **Kontrollerat**
 - Leka: 6 bilder/s runt introt till sandlådan, slutet av *Lila sången* till gungan och 4 bilder/s från gungan till pandan. En bild var 25:e sekund i hela filmen. −14,3 LUFS som utkast 3, topp −1,2 dBFS (utkast 3: −2,1) i sandlådans sandljud vid 0:24. Filmen är 0,8 s kortare, eftersom *"Vad blir det?"* är en kortare replik. Ordningen är densamma och prenumerera-kortet är kvar.
 - Hemma: 6 bilder/s (sv) och 3 bilder/s (en) runt tvättmaskinen. Jämfört med de gamla filmerna, 2 bilder/s, skiljer sig bara 3:50–3:57 (sv) och 4:05–4:13 (en). Samma längd, undertexter, kapitel och ljudnivå som förut.
-@QA@
+- `qa-film.sh` på alla tre: inget svart utom slutet, inget fryst, tyst eller blandat färgomfång. Boil flaggas i samma sorts stilla siluetter som före rättningen i hemma (3:47 och 4:45 sv, 4:32 en), och i Leka vid 29:49–29:51 (*Leoparden bygger i sanden*, en del som inte är ändrad: bild för bild samma som i utkast 3). Röstflaggorna i Leka (20:45, 31:20, 31:27, 31:57) är desamma som i utkast 3 och är inga fel.
 
 **Andra filer**
 - `leka-mix/delar.sh`, `kapitel.txt`, `skarvar.txt` och kapitlen i `youtube.md` följer utkast 4. Utkast 3 ligger kvar.

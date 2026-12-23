@@ -10,8 +10,10 @@ export const UPPSKATTAD = false;
 // scenens LN() följer med) och SLAG, ett reaktionsslag i slutet av raden efter frågor och händelser (som 055, minnet malin-taltempo).
 // DE=1 / ?de: tyska versionen (Mama, 2026-12-16), samma rytm som den engelska (PAUS, SLAG) med egna ordtider (ORD) och rostdata-de.mjs.
 export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
-export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const X = DE ? '-de' : EN ? '-en' : '';
+// PL=1 eller ?pl: polska versionen (Julia, rostdata-pl.mjs, 2026-12-23), samma rytm som den engelska med egna ordtider
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';
 const PAUS = 0.6;
 export const ROST = EN ? (await import(`./rostdata${X}.mjs`)).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
   ['01-kritan-ritar', 1.92, 'Kritan ritar …'],
@@ -67,8 +69,8 @@ export const ORD = DE ? { klick: { 14: 1.58, 21: 0.05, 23: 0.05, 26: 0.05 } }   
 
 // Rävens röst (grind 4, Sanna 2026-11-25 "Pick the first takes"): rav-gullig-N, N = 1 hej, 2 förtjust, 3 kort fniss, 4 mysig suck,
 // 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då. Långt fniss: rav-fniss-1 och -3. Aldrig samma rävljud två bilder i rad.
-const RAV = (n, o) => [(EN && (n === 1 || n === 8) ? `rav-gullig${X}/rav-gullig-` : 'rav-gullig/rav-gullig-') + n, o];   // engelska: "Hi!"/"Bye-bye!" ur rav-gullig-en
-const FNISS = (n, o) => ['rav-fniss/rav-fniss-' + (DE && n === 3 ? 4 : n), o];   // tyska: rav-fniss-3 hörs som "hej hej" → -4
+const RAV = (n, o) => [(EN && (n === 8 || n === 1 && !PL) ? `rav-gullig${X}/rav-gullig-` : 'rav-gullig/rav-gullig-') + n, o];   // engelska: "Hi!"/"Bye-bye!" ur rav-gullig-en
+const FNISS = (n, o) => ['rav-fniss/rav-fniss-' + ((DE || PL) && n === 3 ? 4 : n), o];   // tyska: rav-fniss-3 hörs som "hej hej" → -4
 const KLICK = o => ['lampa-klick/lampa-klick-1', o];
 const SVAR = 1.6;       // rävens svar i pausen mellan Malins fråga och reaktion (snabbare: 2,0 → 1,6)
 const R = 0.8;          // reaktionsslaget i närbild (0,6–1 s)

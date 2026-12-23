@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>091 titel, engelska</title>
+<!-- bara den engelska titelns bokstäver, så att den svenska scen.glb inte exporteras om (Rust: Varld::byt_titel)
+     node produktion/fframes-bok/exportera-scen.mjs avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/titel-en avsnitt/091-leoparden-bygger-en-lekplats-i-boken/fframes/data/titel-en -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=block">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
+const scen = window.SCEN = new THREE.Scene(); window.seek = () => {};
+window.ready = (async () => {
+  // samma höjd, färg och plats som den svenska (boken.js)
+  let n = 1; for (const [s, y] of [['The Puppy Builds', 2.0], ['a Playground', 1.84]]) { const { G } = await titeln(scen, s, 0.11, '#E3A92B', 3); G.name = `titel ${n++}`; G.position.set(0, y, 0); }
+})();
+</script></body></html>

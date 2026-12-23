@@ -1,0 +1,55 @@
+02-stora-blad  [happy] Look! Big green leaves and a blue lake!
+03-ritar-nagot-runt  [curious] The crayon is drawing something round. What's it going to be?
+04-ett-agg  [happy] An egg! A great big spotted egg!
+05a-vem-kommer  [curious] Rustle, rustle. Who's in the bushes?
+05-oj-titta-lila-dinon  [happy] Oh, look! Here comes the purple dino! Hi there, purple dino!
+05b-ser-forvanad-ut  [surprised] Whoa! Where did that egg come from?
+07-agget-rullar  [surprised] Uh-oh! The egg is rolling!
+07b-puh  [happy] Phew! Nice catch!
+07c-hjalpa-agget-hem  [curious] Can you help the egg get home, purple dino?
+07d-vill-hjalpa  [happy] Yay! Let's help the egg!
+08-var-hor-agget-hemma  [curious] Where does the egg go? Can you see a nest?
+09-dar-ar-boet  [happy] There it is! A nest, across the water!
+10-kan-du-simma  [curious] Can you swim, purple dino?
+10b-kan-inte-simma  [warm] No? You can't swim? That's okay!
+10c-kan-du-hoppa  [playful] Maybe you can jump! How far can you jump?
+10d-inte-langt  [warm] Hmm. That wasn't very far.
+10e-vad-ska-vi-gora  [curious] What should we do? How can the egg get to the nest?
+11-ritar-nagot-langt  [curious] The crayon is drawing something long. Can you guess?
+12-en-bro  [happy] A bridge! Here you go, purple dino.
+13-tack-kritan  [happy] Thank you, crayon!
+14-rulla-rulla  [playful] Roll, roll… nice and slow.
+14b-nastan  [surprised] Whoa! That was close!
+15-framme  [happy] You made it! The egg is home in the nest!
+16-sa-manga-agg  [surprised] Oh my! So many eggs!
+17-agget-ror-sig  [surprised] Look! The egg is wiggling!
+18-hor-du  [curious] Do you hear that? Who's in there?
+18b-ett-litet-oga  [curious] I see a tiny little eye!
+19-en-dinosaurieunge  [happy] A baby dinosaur! Hi there, little one!
+20-en-till  [surprised] Oh! Another one!
+21-alla-ror-sig  [surprised] Whoa! Now all the eggs are wiggling!
+22-dinosaurieungar  [warm] Aww, so many baby dinosaurs! So cute!
+23-hur-manga  [curious] How many are there?
+24-fem-sma  [happy] One, two, three, four, five! Five baby dinosaurs!
+25-foljer-lila-dinon  [playful] Follow the purple dino! Hop, hop, hop!
+25b-tror-de-mamma  [playful] Do they think the purple dino is their mommy?
+25c-en-kompis  [warm] Nope! Just a really good friend!
+26a-vad-ater-de  [curious] Aww, hungry little tummies! What do baby dinosaurs eat?
+26b-vill-inte-ha-sten  [playful] A rock? No, thank you! Rocks aren't yummy!
+26c-hogt-upp  [happy] Look up there! Green leaves, way up in the tree!
+26d-kan-du-na  [curious] Can you reach the leaves, purple dino?
+26d2-for-hogt  [warm] Oh no. Too high!
+26e-vem-nar-sa-hogt  [curious] Who can reach that high? Where's Mommy?
+26f-vem-kommer  [curious] Listen! Who's coming?
+26g-en-stor-fot  [surprised] Whoa! A great big foot!
+26h-det-ar-mamma  [warm] It's Mommy! Hi, Mommy!
+26i-mamma-nar  [happy] Mommy can reach the leaves!
+26j-mums-bladen  [playful] Munch, munch! Yummy green leaves!
+26k-mamma-ar-glad  [warm] Mommy is so happy. You brought the egg home, purple dino!
+27-ska-de-sova  [curious] Aww, sleepy babies. Is it time for bed, Mommy?
+28-bra-ide  [warm] Yes! Night-night, little ones.
+29-da-sager-vi-hej-da  [warm] Let's say goodbye.
+30-hej-da-bron-boet  [warm] Bye, bridge! Bye, nest!
+31-hej-da-sma-dinosaurier  [warm] Bye, baby dinosaurs!
+31b-hej-da-mamma  [warm] Bye, Mommy!
+32-hej-da-lila-dinon  [happy] And bye-bye, purple dino! See you soon!

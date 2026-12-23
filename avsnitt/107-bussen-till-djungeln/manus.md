@@ -109,7 +109,7 @@ Filmens lugnaste stopp, och en vila före det roliga.
 |---|---|---|
 | bussen stannar, nallen vänder sig mot oss | 17 *Nu tar bussen en paus.* | bussen tystnar |
 | | 18 *Vill du fika och lära dig mer om djungeln, nallen?* | |
-| nallen blir glad och svarar | 19 *Ja, vad kul!* | `nalle-ja-3` |
+| nallen blir glad | 19 *Ja, vad kul!* | `nalle-glad-1` (inget "ja" från nallen, Sanna 23/12) |
 | **blå rullgardin** rullas ner, kritan ritar regnmolnet | 20 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` |
 | kritan väntar, gisspaus 3 s | 21 *Hm … vad blir det?* | |
 | regnmolnet fylls i | 22 *Ett regnmoln!* | `pling`, `pop` |
@@ -184,3 +184,10 @@ Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5, som i 104 o
 1. **Papegojans tut** måste låta som bussen men ändå som en fågel. Gör det först av alla ljud, för hela stopp 4 hänger på det.
 2. **Apan och sengångaren hänger**, och djurreceptet är gjort för djur som står. Prova dem i riggen före grodan och papegojan.
 3. **Shorten:** stopp 4, papegojan och bussen (förslag).
+
+## Inlagt 23/12 (Sanna: "add the yellow crayon outline and the Kritans resa card to 104 and 107 too")
+
+- **Gul kritkontur** runt djuret på dess ord i de fyra stoppen (`stopp/src/djungeln.rs`), inga gnistor.
+- **Kritans resa-kortet** (`nalle-flow/kort/kort-resa.mp4`) läggs sist när filmen får sitt slut, med jingeln hela vägen som i `ljud/bygg-gard.py`.
+- Mjölken kommer direkt efter fikafrågan, som i 106.
+- Rullgardinen vid det stora bladet kan inte vara gul (konturen är gul), välj en annan färg när fikapausen byggs.

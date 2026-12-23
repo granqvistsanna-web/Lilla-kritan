@@ -294,7 +294,9 @@ async function bildruta(t) {
 // ---- kameran ----
 U.satt(PARM[1]); scen.updateMatrixWorld(true);
 const VY = { ...U.VY, slutvink: U.VY.slut, slut: () => [v3(-0.28, 2.75, 4.65), v3(0, 0.25, -0.1), 32] };
-const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /nara|oron|lov|musen|igel|svans|ig2|mus2/.test(n) ? 0.005 : /halv|under|duk|koja-in|tak|slutvink/.test(n) ? 0.004 : 0.002 }), { vy, glid } = KAM;
+// shortsen i helskärm (bara ?short): vad som står mitt i den stående bilden, se sikte i uppslag.js. Klippen: avsnitt/gor-shorts-ur-srt.py
+const SIKTE = [[25.2,0.49,1.25], [31.1,0.49,1.25], [31.8,0.45,1.0], [35.6,0.45,1.0], [36.3,0.515,1.65], [46.1,0.515,1.65], [46.8,0.53,1.4], [55,0.53,1.4], [56.3,0.5,1.4], [59.3,0.45,1.45], [61,0.405,1.45], [75,0.2,1.2], [77.1,0.22,1.25], [77.7,0.27,1.25], [78.2,0.47,1.25], [79.4,0.5,1.3], [80.6,0.5,1.55], [85.2,0.5,1.55], [86.1,0.46,1.6], [87.1,0.52,1.3], [95.7,0.52,1.3], [96.4,0.57,2.15], [100.9,0.57,2.15], [101.6,0.46,1.7], [103,0.485,1.65]];
+const KAM = kamera(cam, VY, { fovGlid: true, sikte: SIKTE, blur: n => /nara|oron|lov|musen|igel|svans|ig2|mus2/.test(n) ? 0.005 : /halv|under|duk|koja-in|tak|slutvink/.test(n) ? 0.004 : 0.002 }), { vy, glid } = KAM;
 const GLID = { '03': [0, 1.6], '05': [0, 1.2], '11': [0.6, 1.4], '22': [0, 0.9], '29': [0, 1.2], '30': [0, 1.0], '32': [0, 1.2], '40': [0, 1.0], '47': [0, 1.8], '49': [0, 1.0], '53': [0, 1.2] };
 let forra = '';
 for (const r of RAD) {
