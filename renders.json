@@ -1,14 +1,6 @@
 {
- "at": 1798028452,
+ "at": 1798028476,
  "jobb": [
-  {
-   "text": "klipp.mjs",
-   "vad": "render",
-   "koad": 1798023569,
-   "start": 1798026588,
-   "slut": 1798026640,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1798028194,
-   "start": 1798028450
+   "start": 1798028450,
+   "slut": 1798028475,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
