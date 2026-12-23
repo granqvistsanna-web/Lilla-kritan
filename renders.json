@@ -1,5 +1,5 @@
 {
- "at": 1798063744,
+ "at": 1798063748,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -200,7 +200,8 @@
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken --en",
    "vad": "kontroll",
-   "koad": 1798062594
+   "koad": 1798062594,
+   "start": 1798063747
   },
   {
    "text": "okänt jobb",
