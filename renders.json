@@ -1,14 +1,6 @@
 {
- "at": 1798027976,
+ "at": 1798028049,
  "jobb": [
-  {
-   "text": "klipp.mjs",
-   "vad": "render",
-   "koad": 1798021979,
-   "start": 1798024504,
-   "slut": 1798024533,
-   "kod": 0
-  },
   {
    "text": "klipp.mjs",
    "vad": "render",
@@ -135,7 +127,9 @@
    "text": "hp.sh",
    "vad": "render",
    "koad": 1798027879,
-   "start": 1798027894
+   "start": 1798027894,
+   "slut": 1798028049,
+   "kod": 0
   },
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
