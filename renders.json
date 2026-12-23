@@ -1,14 +1,6 @@
 {
- "at": 1798069547,
+ "at": 1798069573,
  "jobb": [
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "render",
-   "koad": 1798068917,
-   "start": 1798068947,
-   "slut": 1798068967,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798069367,
-   "start": 1798069368
+   "start": 1798069368,
+   "slut": 1798069572,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-s-recept-3/abc-s-recept-3.mp4",
