@@ -1,5 +1,5 @@
 {
- "at": 1798024534,
+ "at": 1798024536,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -149,7 +149,8 @@
   {
    "text": "produktion/youtube/bilderbok-outro",
    "vad": "sätter ihop",
-   "koad": 1798024384
+   "koad": 1798024384,
+   "start": 1798024535
   },
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
