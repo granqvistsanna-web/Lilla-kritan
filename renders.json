@@ -1,14 +1,6 @@
 {
- "at": 1798069799,
+ "at": 1798069825,
  "jobb": [
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "render",
-   "koad": 1798068980,
-   "start": 1798068980,
-   "slut": 1798069006,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinorna-gungar",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-ae-recept-3",
    "vad": "kort bit",
    "koad": 1798069753,
-   "start": 1798069753
+   "start": 1798069753,
+   "slut": 1798069825,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
