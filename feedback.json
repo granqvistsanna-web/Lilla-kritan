@@ -26492,9 +26492,10 @@
   "sec": 39,
   "tags": [],
   "note": "scene is a bit cluttered. find a way to make many ormbunkar but cleaner, maybe a green hill bg or more levels.",
-  "fixed": false,
+  "fixed": true,
   "at": 1797634486748,
-  "render": "2026-12-18 23:47 (Grind 5: animatik, 4:09. Platta kort utan poser; mamma görs om i egen session.)"
+  "render": "2026-12-18 23:47 (Grind 5: animatik, 4:09. Platta kort utan poser; mamma görs om i egen session.)",
+  "fixedAt": 1798023069320
  },
  "sf949gv9hgmxw3jy5p": {
   "ep": "MIX-leka",
@@ -26523,9 +26524,10 @@
   "sec": 120,
   "tags": [],
   "note": "more open eyes",
-  "fixed": false,
+  "fixed": true,
   "at": 1797855898617,
-  "render": "2026-12-21 13:22 (kritgräs, vingel och stamp, blick i kameran vid 1:00, ny vinkel vid 1:49, putsad överlämning, ingen dans)"
+  "render": "2026-12-21 13:22 (kritgräs, vingel och stamp, blick i kameran vid 1:00, ny vinkel vid 1:49, putsad överlämning, ingen dans)",
+  "fixedAt": 1798023069320
  },
  "4rsqpj24fymxx8zp2p": {
   "ep": "da2-stenar",
@@ -26533,9 +26535,10 @@
   "sec": 91,
   "tags": [],
   "note": "need to stand on legs to actually reach fruit here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797855913393,
-  "render": "2026-12-21 13:22 (kritgräs, vingel och stamp, blick i kameran vid 1:00, ny vinkel vid 1:49, putsad överlämning, ingen dans)"
+  "render": "2026-12-21 13:22 (kritgräs, vingel och stamp, blick i kameran vid 1:00, ny vinkel vid 1:49, putsad överlämning, ingen dans)",
+  "fixedAt": 1798023069320
  },
  "72vabjdgh3mxx935nz": {
   "ep": "resa-savann",
@@ -26554,9 +26557,10 @@
   "sec": 146,
   "tags": [],
   "note": "looks very bad when character just spin on place. looks like a computer game and i want to avoid that kind of motion",
-  "fixed": false,
+  "fixed": true,
   "at": 1797879531158,
-  "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)"
+  "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)",
+  "fixedAt": 1798023069320
  },
  "qr6ekqywlrmxxn2ki2": {
   "ep": "da2-stenar-kritig",
@@ -26564,9 +26568,10 @@
   "sec": 150,
   "tags": [],
   "note": "charcters just moving around getting in to position is not great storytelling and lets avoid such scenes",
-  "fixed": false,
+  "fixed": true,
   "at": 1797879562058,
-  "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)"
+  "render": "2026-12-21 18:34 (raka klipp i stället för zoomar, egna vinklar per sten, ny förhistorisk bakgrund utan moln, fruktdelar: klasen går isär, druvor lossnar när hon nappar)",
+  "fixedAt": 1798023069320
  },
  "itqz1zrzshmxxry8my": {
   "ep": "104-vagen-in",
@@ -26596,9 +26601,10 @@
   "sec": 20,
   "tags": [],
   "note": "maybe make a pause like hmmm thinking and sound effect and then malin say nu åker vi",
-  "fixed": false,
+  "fixed": true,
   "at": 1797897947169,
-  "render": "2026-12-22 00:46 (Lejonets huvud ligger nu framför kroppen med hela den vita kanten.)"
+  "render": "2026-12-22 00:46 (Lejonets huvud ligger nu framför kroppen med hela den vita kanten.)",
+  "fixedAt": 1798023069320
  },
  "u2vuujvr2wmxycuhnp": {
   "ep": "104-stopp-1-3",
@@ -26606,9 +26612,10 @@
   "sec": 101,
   "tags": [],
   "note": "nallen kan inte klappa remove that",
-  "fixed": false,
+  "fixed": true,
   "at": 1797922855141,
-  "render": "2026-12-22 01:16 (Nytt: stopp 3 med zebran (från 1:23). Zebran är vänd åt höger, travar med bussen, nallen klappar, zebran skakar på huvudet. Den gula linjen i fönstret är borta.)"
+  "render": "2026-12-22 01:16 (Nytt: stopp 3 med zebran (från 1:23). Zebran är vänd åt höger, travar med bussen, nallen klappar, zebran skakar på huvudet. Den gula linjen i fönstret är borta.)",
+  "fixedAt": 1798023069320
  },
  "lg1dkd0zbomxycuu0y": {
   "ep": "104-stopp-1-3",
@@ -26616,9 +26623,10 @@
   "sec": 104,
   "tags": [],
   "note": "remove zebra sweet baby sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1797922871170,
-  "render": "2026-12-22 01:16 (Nytt: stopp 3 med zebran (från 1:23). Zebran är vänd åt höger, travar med bussen, nallen klappar, zebran skakar på huvudet. Den gula linjen i fönstret är borta.)"
+  "render": "2026-12-22 01:16 (Nytt: stopp 3 med zebran (från 1:23). Zebran är vänd åt höger, travar med bussen, nallen klappar, zebran skakar på huvudet. Den gula linjen i fönstret är borta.)",
+  "fixedAt": 1798023069320
  },
  "zktttpb688mxyebszr": {
   "ep": "104-stopp-1-4",
@@ -26637,9 +26645,10 @@
   "sec": 98,
   "tags": [],
   "note": "improve running animation look at horse",
-  "fixed": false,
+  "fixed": true,
   "at": 1797925361841,
-  "render": "2026-12-22 08:26 (nytt: stopp 4, elefanten, från 1:53)"
+  "render": "2026-12-22 08:26 (nytt: stopp 4, elefanten, från 1:53)",
+  "fixedAt": 1798023069320
  },
  "wer9m4ko58mxz9padw": {
   "ep": "tittut-fordon",
