@@ -1,14 +1,6 @@
 {
- "at": 1798056576,
+ "at": 1798056592,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798053619,
-   "start": 1798053635,
-   "slut": 1798053816,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
@@ -128,7 +120,8 @@
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/pyjamas",
    "vad": "render",
-   "koad": 1798054894
+   "koad": 1798054894,
+   "start": 1798056592
   },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/badkar",
@@ -139,7 +132,9 @@
    "text": "produktion/youtube/shorts/gissa/godnatt/harborste",
    "vad": "render",
    "koad": 1798054894,
-   "start": 1798056536
+   "start": 1798056536,
+   "slut": 1798056592,
+   "kod": 0
   },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
