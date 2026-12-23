@@ -1,5 +1,5 @@
 {
- "at": 1798021023,
+ "at": 1798021029,
  "jobb": [
   {
    "text": "bit.mjs",
@@ -97,7 +97,8 @@
   {
    "text": "bash rendera-nalle.sh fika-is && bash satt-ihop-is.sh",
    "vad": "sätter ihop",
-   "koad": 1798020668
+   "koad": 1798020668,
+   "start": 1798021029
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
