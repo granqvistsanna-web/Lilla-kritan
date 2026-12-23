@@ -1,5 +1,5 @@
 {
- "at": 1798057272,
+ "at": 1798057275,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -217,6 +217,11 @@
    "text": "produktion/youtube/shorts/gissa/godnatt/pyjamas",
    "vad": "kort bit",
    "koad": 1798057234
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1798057273
   }
  ]
 }
