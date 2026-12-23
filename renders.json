@@ -1,5 +1,5 @@
 {
- "at": 1798058478,
+ "at": 1798058480,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -190,7 +190,8 @@
   {
    "text": "riggtest.py",
    "vad": "render",
-   "koad": 1798058103
+   "koad": 1798058103,
+   "start": 1798058479
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
