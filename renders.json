@@ -1,5 +1,5 @@
 {
- "at": 1798024374,
+ "at": 1798024384,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs",
@@ -18,14 +18,8 @@
    "text": "bash rendera-is.sh salen raven valen fika-is isbjornen && bash rendera-slut-is.sh",
    "vad": "render",
    "koad": 1798021989,
-   "start": 1798022425
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1798022071,
-   "start": 1798022071,
-   "slut": 1798022141,
+   "start": 1798022425,
+   "slut": 1798024383,
    "kod": 0
   },
   {
@@ -87,7 +81,8 @@
   {
    "text": "tr.sh",
    "vad": "render",
-   "koad": 1798022701
+   "koad": 1798022701,
+   "start": 1798024383
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
