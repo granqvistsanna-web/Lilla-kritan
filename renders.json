@@ -1,5 +1,5 @@
 {
- "at": 1798059433,
+ "at": 1798059456,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -29,14 +29,6 @@
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798055464
-  },
-  {
-   "text": "produktion/youtube/mix/godnatt-mix/intro/intro-kvall.mp4",
-   "vad": "render",
-   "koad": 1798055634,
-   "start": 1798057038,
-   "slut": 1798057056,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -181,7 +173,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798058329,
-   "start": 1798058675
+   "start": 1798058675,
+   "slut": 1798059455,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
