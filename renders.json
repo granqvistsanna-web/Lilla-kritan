@@ -1,5 +1,5 @@
 {
- "at": 1798028375,
+ "at": 1798028445,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -66,14 +66,6 @@
    "kod": 0
   },
   {
-   "text": "produktion/mesh-prov.mp4",
-   "vad": "render",
-   "koad": 1798026173,
-   "start": 1798026450,
-   "slut": 1798026525,
-   "kod": 0
-  },
-  {
    "text": "hp.sh",
    "vad": "render",
    "koad": 1798026205,
@@ -136,7 +128,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1798028373,
-   "start": 1798028373
+   "start": 1798028373,
+   "slut": 1798028444,
+   "kod": 0
   }
  ]
 }
