@@ -103,7 +103,8 @@ def kanal(kid):
 
 
 def publicerad(vid):
-    """Exakt publiceringsdag. Går den inte att läsa blir det dagens datum: filmen syns här första gången i dag."""
+    """Exakt publiceringsdag. GitHubs maskiner får inte svaret av YouTube (2026-12-24); då blir det dagens datum, högst en dag fel
+    för en ny film. Skapas statistik.json om från början måste den därför köras från datorn, annars får alla videor samma dag."""
     try:
         m = api("player", videoId=vid)["microformat"]["playerMicroformatRenderer"]
         return m["publishDate"][:10]
