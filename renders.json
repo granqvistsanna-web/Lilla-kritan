@@ -1,14 +1,6 @@
 {
- "at": 1798013697,
+ "at": 1798013705,
  "jobb": [
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1797988204,
-   "start": 1797988204,
-   "slut": 1797988265,
-   "kod": 0
-  },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "ae.mjs",
    "vad": "render",
    "koad": 1798013695,
-   "start": 1798013695
+   "start": 1798013695,
+   "slut": 1798013704,
+   "kod": 0
   }
  ]
 }
