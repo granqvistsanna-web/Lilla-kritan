@@ -1,22 +1,6 @@
 {
- "at": 1798070195,
+ "at": 1798070197,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-sitter-fast",
-   "vad": "förhandsvisning",
-   "koad": 1798069546,
-   "start": 1798069546,
-   "slut": 1798069754,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-ae-recept-3",
-   "vad": "kort bit",
-   "koad": 1798069753,
-   "start": 1798069753,
-   "slut": 1798069825,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
@@ -136,7 +120,28 @@
    "text": "ruta.sh",
    "vad": "render",
    "koad": 1798070192,
-   "start": 1798070192
+   "start": 1798070192,
+   "slut": 1798070194,
+   "kod": 0
+  },
+  {
+   "text": "ruta.sh",
+   "vad": "render",
+   "koad": 1798070194,
+   "start": 1798070194,
+   "slut": 1798070196,
+   "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
+   "vad": "render",
+   "koad": 1798070196,
+   "start": 1798070196
+  },
+  {
+   "text": "ruta.sh",
+   "vad": "render",
+   "koad": 1798070196
   }
  ]
 }
