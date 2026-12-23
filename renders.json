@@ -1,5 +1,5 @@
 {
- "at": 1798032076,
+ "at": 1798032078,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -122,7 +122,8 @@
   {
    "text": "rendera-is.sh",
    "vad": "render",
-   "koad": 1798031746
+   "koad": 1798031746,
+   "start": 1798032077
   },
   {
    "text": "tre2.sh",
