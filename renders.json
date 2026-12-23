@@ -1,5 +1,5 @@
 {
- "at": 1798021338,
+ "at": 1798021348,
  "jobb": [
   {
    "text": "bit.mjs",
@@ -8,14 +8,6 @@
    "start": 1798020199,
    "slut": 1798020204,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798020063,
-   "start": 1798020184,
-   "slut": 1798020184,
-   "kod": 1
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
@@ -77,7 +69,9 @@
    "text": "ledfilm.sh",
    "vad": "render",
    "koad": 1798020614,
-   "start": 1798021337
+   "start": 1798021337,
+   "slut": 1798021348,
+   "kod": 0
   },
   {
    "text": "bash rendera-nalle.sh fika-is && bash satt-ihop-is.sh",
