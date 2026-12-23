@@ -26667,9 +26667,10 @@
   "sec": 228,
   "tags": [],
   "note": "update outro",
-  "fixed": false,
+  "fixed": true,
   "at": 1797978954006,
-  "render": "2026-12-22 22:44 (Godkänd slutversion: nytt ljud och putsad bild, med prenumerera-kortet)"
+  "render": "2026-12-22 22:44 (Godkänd slutversion: nytt ljud och putsad bild, med prenumerera-kortet)",
+  "fixedAt": 1798028312703
  },
  "xp96dr23ubmxza9cpu": {
   "ep": "dinoland-1",
@@ -26677,9 +26678,10 @@
   "sec": 208,
   "tags": [],
   "note": "yellow dino dont glide o turn jump or walk",
-  "fixed": false,
+  "fixed": true,
   "at": 1797978975906,
-  "render": "2026-12-22 22:44 (Godkänd slutversion: nytt ljud och putsad bild, med prenumerera-kortet)"
+  "render": "2026-12-22 22:44 (Godkänd slutversion: nytt ljud och putsad bild, med prenumerera-kortet)",
+  "fixedAt": 1798028312703
  },
  "eyex2rmjchmxzvujb9": {
   "ep": "ABC-oe3",
