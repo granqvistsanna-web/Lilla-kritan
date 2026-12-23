@@ -1,5 +1,5 @@
 {
- "at": 1797984032,
+ "at": 1797984048,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1797979143,
    "start": 1797982906,
    "slut": 1797982917,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/sang-intro-v2/fframes/film/ny-jingel/intro-turkos-pl-jingel-c-kort.mp4",
-   "vad": "render",
-   "koad": 1797979143,
-   "start": 1797982890,
-   "slut": 1797982905,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797983843,
-   "start": 1797983963
+   "start": 1797983963,
+   "slut": 1797984047,
+   "kod": 0
   },
   {
    "text": "rendera-rutor.sh",
