@@ -1,5 +1,5 @@
 {
- "at": 1798021715,
+ "at": 1798021718,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs",
@@ -108,7 +108,8 @@
   {
    "text": "k.sh",
    "vad": "render",
-   "koad": 1798021517
+   "koad": 1798021517,
+   "start": 1798021714
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
@@ -131,6 +132,11 @@
    "vad": "förhandsvisning",
    "koad": 1798021683,
    "start": 1798021683
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs",
+   "vad": "förhandsvisning",
+   "koad": 1798021714
   }
  ]
 }
