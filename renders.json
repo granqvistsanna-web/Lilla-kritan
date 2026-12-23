@@ -1,5 +1,5 @@
 {
- "at": 1798067012,
+ "at": 1798067038,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798056545,
    "start": 1798058504,
    "slut": 1798065778,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798056562,
-   "start": 1798060209,
-   "slut": 1798063743,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
    "koad": 1798067010,
-   "start": 1798067010
+   "start": 1798067010,
+   "slut": 1798067038,
+   "kod": 0
   }
  ]
 }
