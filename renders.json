@@ -1,14 +1,6 @@
 {
- "at": 1798070100,
+ "at": 1798070105,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "render",
-   "koad": 1798069091,
-   "start": 1798069091,
-   "slut": 1798069102,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "remsa.sh",
    "vad": "render",
    "koad": 1798070070,
-   "start": 1798070100
+   "start": 1798070100,
+   "slut": 1798070104,
+   "kod": 0
   },
   {
    "text": "remsa.sh",
