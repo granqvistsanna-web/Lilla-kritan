@@ -1,5 +1,5 @@
 {
- "at": 1798064734,
+ "at": 1798064786,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -162,6 +162,11 @@
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
    "koad": 1798064734
+  },
+  {
+   "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798064785
   }
  ]
 }
