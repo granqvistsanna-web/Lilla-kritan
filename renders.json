@@ -1,14 +1,6 @@
 {
- "at": 1798055465,
+ "at": 1798055472,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
-   "vad": "render",
-   "koad": 1798035759,
-   "start": 1798035759,
-   "slut": 1798036267,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/lekplatsen/sandlada",
    "vad": "render",
@@ -85,7 +77,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798053809,
-   "start": 1798055452
+   "start": 1798055452,
+   "slut": 1798055471,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
