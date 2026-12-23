@@ -1,5 +1,5 @@
 {
- "at": 1798032147,
+ "at": 1798032159,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -152,6 +152,11 @@
    "text": "produktion/youtube/alfabet/abc-t-recept-3/abc-t-recept-3.mp4",
    "vad": "render",
    "koad": 1798032147
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
+   "vad": "render",
+   "koad": 1798032156
   }
  ]
 }
