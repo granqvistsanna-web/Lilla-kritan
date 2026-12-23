@@ -19422,5 +19422,13 @@
   "file": "avsnitt/107-bussen-till-djungeln/film/prov-fyra-stopp-ljud.mp4",
   "status": "granska",
   "name": "107 Bussen till djungeln: de fyra stoppen (prov)"
+ },
+ "104-namnskylt": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-namnskylt-1223-1154.mp4",
+  "duration": 268.4,
+  "rendered": "2026-12-23 11:55 (Nytt sedan den godkända: skylten Savannen i introt. Ljudet är samma)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
+  "status": "granska",
+  "name": "104 Bussen till savannen: med platsens namn i introt"
  }
 }
