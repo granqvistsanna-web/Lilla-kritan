@@ -1,14 +1,6 @@
 {
- "at": 1798013119,
+ "at": 1798013121,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-u-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1797987077,
-   "start": 1797987077,
-   "slut": 1797987273,
-   "kod": 0
-  },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
@@ -122,7 +114,9 @@
    "text": "rendera-rutor.sh",
    "vad": "render",
    "koad": 1798013047,
-   "start": 1798013047
+   "start": 1798013047,
+   "slut": 1798013121,
+   "kod": 0
   },
   {
    "text": "rendera-rutor.sh",
