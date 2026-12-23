@@ -1,7 +1,7 @@
 //! Lila dinon (Disa) ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/dinon-disa/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) ur verktyg/rigg-motor.js. Byggd som kanel.rs: hela figuren byggs varje bildruta ur [ansikte, pose].
-//! Disa har inga öron, ingen nosfläck och ingen lös mage (magen och ryggtaggarna sitter i kroppen). Armarna göms bakom kroppen
-//! mellan vila och uppe (GOM), glider ut när de är uppe (UT) och sitter kvar i kroppen när hon vinkar (vink).
+//! Disa har inga öron, ingen nosfläck och ingen lös mage (magen och ryggtaggarna sitter i kroppen). Lyfta armar sitter kvar i
+//! kroppen hela vägen upp (ARM_IN, som i nya stilen), även när hon vinkar (vink). GOM och UT gäller bara riktningsposerna (bada).
 //! Det som aldrig syns i bokavsnitten är utelämnat: skuggan (figurKort döljer den), gången (gang), tandmunnen (tand, tunga, glimt:
 //! uttrycken gapar och flinar), tandborsten (borste), tungan och tårarna (kansloRita) och sakerna och kläderna i motorn.
 //! Avsnittets egna saker på figuren läggs in genom `tillagg`, som i kanel.rs.
@@ -18,10 +18,16 @@ pub const KANT: f64 = 1.5;
 const RIGG_ARM: [(f64, f64); 2] = [(210., 576.), (807., 570.)];
 const RIGG_BEN: [(f64, f64); 2] = [(432., 836.), (606., 831.)];
 const RIGG_SVANS: (f64, f64) = (748., 730.);
-// GOM { fran, till, ramp, in }, UT { fran, till, ut, upp }, VINK
+// GOM { fran, till, ramp, in }, UT { fran, till }, VINK
 const GOM: (f64, f64, f64, f64) = (26., 80., 12., 110.);
-const UT: (f64, f64, f64, f64) = (68., 90., 36., 20.);
+const UT: (f64, f64) = (68., 90.);
 const VINK: f64 = 24.;
+// Lyft arm som i nya stilen (egna.arm i assets/karaktarer/nystil.json, verktyg/rigg-nystil.js): armen göms inte halvvägs och skjuts
+// inte ut bredvid kroppen, den vrids kring axeln hela vägen, bromsas mjukt mot ARM_MAX grader över vågrätt och glider in ARM_IN px
+// så att den runda roten göms bakom kroppen (Sanna 2026-12-23). En riktig vinkning (p.vink) är redan rätt och lämnas i fred.
+const ARM_V: [f64; 2] = [45.8, 45.];
+const ARM_MAX: f64 = 42.;
+const ARM_IN: [[f64; 2]; 8] = [[-32., 0.], [-22., 14.], [-10., 6.], [0., 2.], [18., 2.], [34., 8.], [50., 13.], [60., 17.]];
 const OGON: [[f64; 2]; 2] = [[418., 403.], [603., 402.]];
 const OGONR: [f64; 2] = [19., 27.];
 const KINDER: [[f64; 2]; 2] = [[383., 455.], [639., 454.]];
@@ -51,6 +57,13 @@ pub struct Tillagg<'t, 'a> { pub lagg: &'t dyn Fn(Plats) -> Svgr<'a>, pub byt_be
 
 fn f1(x: f64) -> String { format!("{:.3}", x) }
 fn sm(x: f64) -> f64 { let x = x.clamp(0., 1.); x * x * (3. - 2. * x) }
+
+/// px in bakom kroppen vid höjden h grader över vågrätt
+fn arm_in(h: f64) -> f64 {
+    let i = (1..ARM_IN.len() - 1).find(|&i| h <= ARM_IN[i][0]).unwrap_or(ARM_IN.len() - 1);
+    let ([a, x], [b, y]) = (ARM_IN[i - 1], ARM_IN[i]);
+    x + (y - x) * ((h - a) / (b - a)).clamp(0., 1.)
+}
 
 /// Figurens SVG i #kort:s viewBox. s: px i bild per riggpixel (vita kanten KANT px och boilen 2,5 px i bild räknas mot den, som
 /// figurKort.textur), t: sekunder (brusbilden byts 6 gånger/s).
@@ -83,18 +96,24 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let mut arm_tr = [String::new(), String::new()];
     let mut arm2_tr = [String::new(), String::new()];
     let (mut arm_op, mut arm2_op) = ([[0.; 3]; 2], [0.; 2]);
+    let hogst = (f.armar[0] + p.armar[0]).max(f.armar[1] + p.armar[1]);
+    let vink = p.vink.max(sm((hogst - 14.) / 10.) * (1. - p.bada));
     for i in 0..2 {
         let sg = if i == 1 { -1. } else { 1. };
-        let aa_ = f.armar[i] + p.armar[i];
+        let mut aa_ = f.armar[i] + p.armar[i];
+        let (h, b0) = (aa_ + ARM_V[i] - 90., ARM_MAX - 18.);
+        if h > b0 && p.fram[i] == 0. { aa_ += (1. - p.vink) * (b0 + 18. * ((h - b0) / 18.).tanh() - h); }
         let vinkel = sg * aa_;
         let bak = 1. - p.fram[i];
-        let vk = p.vink * bak;
+        let vk = vink * bak;
         let gom = (1. - vk) * bak * sm((aa_ - GOM.0) / GOM.2) * sm((GOM.1 - aa_) / GOM.2);
         let ut = (1. - vk) * bak * sm((aa_ - UT.0) / (UT.1 - UT.0));
+        let inn = arm_in(aa_ + ARM_V[i] - 90.) * bak * (1. - p.bada * (1. - ut)) * (1. - p.vink);
+        let glid = VINK * (vk + ut);   // px ut längs armen, när hon vinkar och när hon sträcker sig (ut)
         let ra = aa_.to_radians();
-        let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y - UT.3 * ut - VINK * vk * ra.sin();
+        let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y - glid * ra.sin();
         let klapp = if p.klapp != 0. { p.klapp } else { 70. * p.fram[i] };
-        let dx = sg * klapp + sg * GOM.3 * gom - sg * UT.2 * ut - sg * VINK * vk * ra.cos() - sg * p.vink_ut * vk * sm((aa_ - 60.) / 30.);
+        let dx = sg * klapp + sg * GOM.3 * gom - sg * glid * ra.cos() - sg * p.vink_ut * vk * sm((aa_ - 60.) / 30.) + sg * inn;
         const IN: f64 = 200.;
         let v2 = aa * (1. - ut);
         if nara(i) {

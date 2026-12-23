@@ -1,0 +1,12 @@
+{
+  "storlek": 1024,
+  "kropp": "jossan-body.png",
+  "ben_v": { "bild": "jossan-leg-l.png", "led": [420, 826] },
+  "ben_h": { "bild": "jossan-leg-r.png", "led": [604, 826] },
+  "fotter": 946,
+  "ogon": [[450, 365], [574, 365]],
+  "kinder": [[408, 409], [616, 409]],
+  "mun_y": 412,
+  "mun_bredd": 0.85,
+  "sitter": { "sank": 52, "vrid": 58, "ut": 30, "y": 8 }
+}

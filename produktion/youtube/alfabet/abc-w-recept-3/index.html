@@ -349,12 +349,12 @@ const TAL = {
   'p-nu-dansar': 'Nu blir det disco!',
   'n-wapitin-dansar': 'Titta, wapitin dansar!',
   'p-hej-da-slut': 'Hej då! Vi ses!',
-  'x-glad': 'Dubbel-ve!',
-  'x-halsar': 'Dubbel-ve-e!',
-  'x-ja': 'Dubbel-ve!',
-  'x-nej': 'Dubbel-ve-e!',
-  'x-undrar': 'Dubbel-ve?',
-  'x-hejda': 'Dubbel-ve!',
+  'x-glad': 'V! V!',
+  'x-halsar': 'V, v!',
+  'x-ja': 'V! V!',
+  'x-nej': 'V, v.',
+  'x-undrar': 'V, v?',
+  'x-hejda': 'V! V!',
   'n-kritan-vanten': 'Ha ha! Kritan släppte ner vanten!',
   'n-en': 'En',
   'n-tva': 'två',
@@ -366,7 +366,9 @@ const LYFT_DB = { 'n-doftar': 6.0, 'n-var-ar-wapitin': 4.8, 'p-vad-blir': 4.3, '
   'p-inte-w': 2.4, 'n-hjort': 2.4, 'n-tack': 2.4, 'n-rora': -4.8, 'p-hej-hej-kort': -4.2, 'p-wallaby': -3.6, 'n-rora-hopp': -3.2, 'p-wapiti': -3.2, 'p-engang': -3.0, 'n-vad-gor-kritan': -2.8,
   'n-tre-pa-w': -2.5, 'n-kritan-vanten': -2.5, 'n-ocksa-med': -2.4, 'n-ja-vad-kul': -2.6 };   // mätt 2026-12-22 mot medianen −22,6 (LUFS)
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
-const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
+// Märket säger bokstavens ljud, "v, v" (Sanna 2026-12-23), inte namnet: två ljud per ton, [från, till] i klippet, och munnen öppnas på båda
+const TON = { 'x-glad': [[0.03, 0.56], [0.7, 1.22]], 'x-halsar': [[0.03, 0.49], [0.63, 1.09]], 'x-ja': [[0.03, 0.54], [0.65, 1.17]], 'x-nej': [[0.03, 0.31], [0.45, 0.77]], 'x-undrar': [[0.03, 0.43], [0.57, 0.97]], 'x-hejda': [[0.03, 0.52], [0.66, 1.18]] };
+const sagE = (u, n, paus = 0.3) => { A.mun.push(...TON[n].map(p => p.map(x => u + x))); sag(u, n); return u + D[n] + paus; };
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
 // sakernas egna ljud (Sanna 2026-11-19: "more sound effects from the things"): efter ordet, när klossen snurrar i dansen, björnens brum i närbilderna
 const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol, ...mer });
@@ -439,7 +441,7 @@ A.hopp.push(t + 1.0, t + 1.5); t = sag(t, 'n-tva-v') + 0.5;   // två små hopp:
   u = sag(u, 'n-hej-w') + 0.25;                       // Hej, C!
   A.vick.push(u); u = sagE(u, 'x-halsar');            // C-c! (hälsar, vickar)
   u = sag(u, 'n-ska-vi-leka') + 0.25;                 // Ska vi leka, C?
-  A.hopp.push(u + 0.05, u + 0.55); fx(u + 0.15, 'dunk', 0.35); fx(u + 0.65, 'dunk', 0.35);
+  for (const [x] of TON['x-ja']) { A.hopp.push(u + x); fx(u + x + 0.1, 'dunk', 0.35); }
   u = sagE(u, 'x-ja', 0.2);                           // C! C! (ivrigt ja, två hopp)
   u = sag(u, 'n-ja-vad-kul') + 0.1;                   // Ja! Vad kul!
   A.ansikten.push([a + 0.3, u + 1.2]); t = u; }       // ansiktet är kvar en stund på väg till hörnet
@@ -484,7 +486,7 @@ function gissning(s, levande, vanta, livSek, rit = RITA, nara = [rit[0], 640, 1.
 function eTon(a, ...toner) {
   fx(a, 'pop', 0.3); flyttaK(A, a - 0.25, [AHORN[0] + 45, AHORN[1] + 40, 0], AHS * 1.45, 0.45);
   let u = a + 0.35;
-  for (const n of toner) { n === 'x-ja' ? A.hopp.push(u + 0.05, u + 0.5) : A.vick.push(u); u = sagE(u, n, 0.25); }
+  for (const n of toner) { n === 'x-ja' ? A.hopp.push(...TON[n].map(p => u + p[0])) : A.vick.push(u); u = sagE(u, n, 0.25); }
   A.ansikten.push([a, u + 0.2]); flyttaK(A, u + 0.2, AHORN, AHS, 0.5);
   return u;
 }
@@ -845,8 +847,8 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; const [m1, m2] = [[0.0, 0.3], [0.33, 0.8]];   // Olivias "Dubbel-ve!": dub- och -ve, mätt i x-hejda
-  A.mun.push([a + m1[0], a + m1[1]], [a + m2[0], a + m2[1]]); HEJDA_HOPP.push(a + m1[0] + 0.04 - MUSIK_DISCO, a + m2[0] + 0.04 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; const [m1, m2] = TON['x-hejda'];
+  A.mun.push(...[m1, m2].map(p => p.map(x => a + 0.1 + x))); HEJDA_HOPP.push(a + m1[0] + 0.14 - MUSIK_DISCO, a + m2[0] + 0.14 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.

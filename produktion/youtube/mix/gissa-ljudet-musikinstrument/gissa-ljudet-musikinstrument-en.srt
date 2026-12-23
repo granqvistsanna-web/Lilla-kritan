@@ -200,4 +200,4 @@ The notes climb higher and higher.
 
 51
 00:05:51,435 --> 00:05:54,155
-Bye-bye! See you soon!
+Thanks for guessing! Bye-bye!

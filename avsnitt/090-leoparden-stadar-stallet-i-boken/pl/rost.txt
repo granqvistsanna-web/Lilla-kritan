@@ -1,0 +1,31 @@
+01-en-bok  [warm] Książeczka!
+02-ett-stall  [happy] Zobacz, stajnia!
+03-vem-later-sa  [curious] Słyszysz? Kto tam jest?
+04-hej-hasten  [happy] Konik! Cześć, koniku!
+05-hej-asnan  [happy] I osiołek! Cześć, osiołku!
+06-brum-hej-leoparden  [playful] Brum, brum! Cześć, lamparciku!
+07-gamla-hoet  [surprised] Ojej! To sianko jest już stare.
+08-vill-inte-ata  [warm] Konik i osiołek nie chcą go jeść.
+09-stada-stallet  [curious] Posprzątasz stajnię, lamparciku?
+10-hur-lyfta  [curious] Hmm… czym podniesiemy tyle siana?
+11-langa-pinnar  [curious] Patrz, kredka rysuje coś z długimi ząbkami. Co to będzie?
+12-en-hogaffel  [happy] Widły! Proszę, lamparciku.
+13-tack-kritan  [happy] Dziękujemy, kredko!
+14-lyft-lyft  [playful] Podnosimy… i hop, na przyczepę!
+16x-asnan-ater  [surprised] Oj! Osiołek zjada stare sianko!
+17-nej-nej-asnan  [playful] Nie, nie, osiołku! To stare sianko.
+20-slapet-fullt  [happy] Przyczepa już pełna!
+20b-hasten-bajsade  [surprised] Ups! Konik zrobił kupkę!
+20c-ocksa-i-slapet  [warm] Kupka też na przyczepę!
+22-stallet-rent  [happy] Gotowe! Stajnia jest czysta!
+23-hungriga  [warm] Ale konik i osiołek są głodne.
+24-stort-fyrkantigt  [curious] Kredka rysuje coś dużego i kwadratowego. Co to będzie?
+25-en-hobal  [happy] Kostka siana! Świeże sianko dla konika i osiołka.
+27-lite-ho  [happy] Sianko dla konika… i sianko dla osiołka!
+28-mums-mums  [happy] Mniam, mniam! Świeże sianko jest pyszne.
+30-rolig-dag  [warm] Och, jak fajnie było w stajni!
+31-kora-igen  [curious] Co mówisz, lamparciku? Znowu chcesz pojeździć traktorem?
+32-bra-ide  [happy] Tak, dobry pomysł!
+33-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+34-hej-da-hasten-asnan  [warm] Pa, pa, koniku! Pa, pa, osiołku!
+35-hej-da-leoparden  [happy] Pa, pa, lamparciku! Do zobaczenia!

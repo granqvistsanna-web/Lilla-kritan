@@ -2,6 +2,8 @@
 
 Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och raden för T i `plan-recept-3.md`. Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: meningen, orden, replikerna och Flow-prompterna godkända av Sanna 2026-12-06 ("Approve all three", R, S och T samtidigt). Bilderna gjorda i Flow 2026-12-06; Sanna valde trumma 2 och tupp 2 ("Take your picks"), urklippta och konturerna gjorda samma dag. Malin och Olivia inspelade 2026-12-22. Scenen byggd 2026-12-23 ur W (se *Bygget*). Förhandsvisningen (4:47 med prenumerera-kortet, `--snabb`) ligger under Att granska som `ABC-t3` och väntar på Sannas granskning. Slutrenderingen i 1080p är inte gjord.**
 
+**Feedback 2026-12-23** (Sanna, 2:52: *"polish notes they look filled"*): notens flagga fylldes med färg till en trekant, och den tjocka vita kanten täppte till resten. Nu är skaft, flagga och balk öppna linjer och bara huvudena fyllda (`NOTFORM`: en not med flagga, ett par med balk). Noterna är 20 % större, har tunn vit kant (4 px) och ligger mer isär när tuppen galar. Den förra filmen: `aldre/abc-t-recept-3-fore-feedback.mp4`.
+
 **Meningen:** Tvättbjörnen klappar i tassarna och vill spela musik, men det låter så lite. Malin ber kritan rita något att spela på, på T. Kritan ritar fel (en groda, som också vill spela: kvack, kvack! hej då!). Kritan ritar en trumma, och tvättbjörnen trummar: bom, bom! Någon hörde trumman: en röd kam tittar in vid kanten. Det är tuppen! Den sjunger med: kuckeliku!
 
 Orden är **tvättbjörn, trumma, tupp**, alla med ett hårt t (tv-, tr-, tu-; inget *tj-*). Grodan är den udda både i berättelsen och i muren.

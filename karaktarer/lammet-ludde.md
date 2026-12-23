@@ -48,3 +48,11 @@ Bara koden i `premium/uttryck.html` och uppmätta tal; konsten är orörd, och i
 
 ## Tänder och tandborste (2026-11-12, borstasången 030)
 Lammet har nu samma tandmun som katten, kaninen, pandan och dinosaurierna (`tandmun`/`tandmunRita` i `verktyg/rigg-motor.js`): **`gapar`** (mun `[60, 50, 0.55, 468]`, gapet 120 × 80 px under nosen, båda raderna, stor tunga) och **`flinar`** (mun `[56, 30, 1, 448]`, bara övre raden, glada slutna ögon). Munnen sitter direkt på den vita ullen, så den har en mörk rosaröd kontur (`#8e3440`) som håller isär de vita tänderna och ullen. Posen **`borstar`** (som Kanels: vänstra armen rakt upp, bara klöven syns och håller borsten, `BORSTARM { axel: 135, L: 137 }`) och `ROR.borsta` ger hela borstningen; provbilden är `?prov=borsta&zoom=2.8&rorelse=borsta` (eller `zoom=4`), stillbilder i `premium/lammet-borstar-stills.jpg`. Pallen hon står på i filmen läggs i scenen, inte i riggen. Uttrycksarket är nu åtta i bredd.
+
+## Finputs i nya stilen (2026-12-23, ✅ godkänt av Sanna: *"Yes, lamb approved"*)
+Gäller bara `v2riggNy('lammet-ludde')`; `uttryck.html`, `cut/` och gamla filmer är orörda. Klipp: `premium/lamm-prov.mp4`, bild: `premium/lamm-fore-efter.jpg`. Talen ligger under `egna` i `assets/karaktarer/nystil.json`.
+- **Armar i hurra och glada hoppet:** högst 38° över vågrätt och lite inskjutna, så att de sitter fast vid kroppen. Fortfarande bakom kroppen.
+- **Sitter på golvet** med hovarna framåt, **sover på sidan** med alla synliga hovar framme och en arm framför sig.
+- **Ansikten:** större mun i överraskad, busig och fnissar, ett tydligt halvstängt öga i skeptisk.
+- **Svans och öron** är mjuka och följer efter rörelsen.
+- **Lekar** (`verktyg/rigg-lek.js`): äpple, gräva, rutschkana med stege, gunga. Äpplet täcker munnen när lammet tuggar, och i rännan syns bara hovarna av benen. Sanna har sett båda och inte bett om någon ändring.

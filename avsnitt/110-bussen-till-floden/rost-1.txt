@@ -1,0 +1,4 @@
+01-bussen-till-floden  [happy] Titta! Bussen har kommit till floden.
+02-hej-nallen  [warm] Och där är nallen! Hej, nallen!
+03-vem-bor-vid-floden  [curious] Vem bor vid floden?
+04-nu-aker-vi  [cheerful] Nu åker vi!

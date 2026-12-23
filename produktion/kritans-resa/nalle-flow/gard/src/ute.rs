@@ -10,9 +10,9 @@ use std::f64::consts::{PI, TAU};
 
 const VAG_BH: f64 = 3840. / 112.;
 const TRAD: (&str, f64) = ("gard-trad.png", 408. / 595.);
-const BUSKE: (&str, f64) = ("gard-buske.png", 527. / 290.);
+const BUSKE: (&str, f64) = ("gard-buske.png", 527. / 290.); const BUSKE_2: (&str, f64) = ("gard-buske-2.png", 527. / 290.);
 const STAKET: (&str, f64) = ("gard-staket.png", 1231. / 324.);
-const LADA: (&str, f64) = ("gard-lada.png", 1100. / 963.);
+const LADA: (&str, f64) = ("gard-lada.png", 890. / 874.);
 const HO: (&str, f64) = ("gard-hostack.png", 1100. / 887.);
 pub const UTE: Lager = Lager { bakgrund: "gard-ute.jpg",
     saker: &[Sak { fil: TRAD.0, bh: TRAD.1, x: 250., y: 742., h: 330. }, Sak { fil: STAKET.0, bh: STAKET.1, x: 620., y: 744., h: 92. }, Sak { fil: BUSKE.0, bh: BUSKE.1, x: 1330., y: 744., h: 96. },
@@ -101,7 +101,7 @@ impl Video for LammUte {
         let langt: Vec<Svgr<'a>> = [(TRAD, -0.62, 0.34), (STAKET, -0.1, 0.09), (TRAD, 1.12, 0.3), (HO, 0.36, 0.12)].iter().map(|&(f, x, hh)| r.sak(f, x, -1.0, hh, 1., ctx)).collect();
         let ga = |t0: f64, y: f64| kr::glimt(t, t0, [sx, sy - y * m], 0.17 * m, 6, 44.);
         ram(&self.ute, t, fframes::svgr!(<g>{r.bakgrund(ctx)}
-            <g filter="url(#boil-ute)">{langt}{r.tuvor(-0.7, 0.33, 0.8)}{r.vag(ctx)}{rumpa}{if g < 1. { lamm.clone() } else { Svgr::empty() }}{r.sak(BUSKE, BUSKE_X, -0.32, 0.15, 1., ctx)}</g>
+            <g filter="url(#boil-ute)">{langt}{r.tuvor(-0.7, 0.33, 0.8)}{r.vag(ctx)}{rumpa}{if g < 1. { lamm.clone() } else { Svgr::empty() }}{r.sak(("gard-buske-nara.png", BUSKE.1), BUSKE_X, -0.32, 0.15, 1., ctx)}</g>
             {buss}<g filter="url(#boil-ute)">{if g >= 1. { lamm } else { Svgr::empty() }}{r.tuvor(0.16, 0.17, 1.)}</g>{ga(self.pop, 0.09)}{ga(self.skutt + 0.1, 0.12)}</g>))
     }
 }
@@ -157,7 +157,7 @@ impl Video for Slut {
         // lammet sitter i det främre fönstret tills djuren har samlats
         let buss = (if hel { &self.tom } else { &self.ute }).rita_buss(k, t, Bussen { x: xb as f32, hopp: hopp as f32, nos: nos as f32, rull: xb as f32 }, Ute { glad: 0.6, ..Default::default() }, ctx);
         let pop = |i: usize| 1. + 0.09 * bump(t, ord(i) - 0.25, 0.45);
-        let langt: Vec<Svgr<'a>> = [(TRAD, -0.35, 0.33), (BUSKE, 0.45, 0.09), (TRAD, 1.15, 0.28), (STAKET, 1.75, 0.09), (TRAD, 2.4, 0.33), (BUSKE, 2.95, 0.09), (TRAD, 3.5, 0.3), (TRAD, 5.55, 0.33), (TRAD, 6.0, 0.28)].iter().map(|&(f, x, hh)| r.sak(f, x, Z_LANGT, hh, 1., ctx)).collect();
+        let langt: Vec<Svgr<'a>> = [(TRAD, -0.35, 0.33), (BUSKE, 0.45, 0.09), (TRAD, 1.15, 0.28), (STAKET, 1.75, 0.09), (TRAD, 2.4, 0.33), (BUSKE_2, 2.95, 0.09), (TRAD, 3.5, 0.3), (TRAD, 5.55, 0.33), (TRAD, 6.0, 0.28)].iter().map(|&(f, x, hh)| r.sak(f, x, Z_LANGT, hh, 1., ctx)).collect();
         // vid djuren står deras saker: konens buske, grisens lera och staket, hönans grus
         let vid: Vec<Svgr<'a>> = if hel { vec![] } else { vec![r.sak(BUSKE, self.x[0] + 0.2, -0.36, 0.14, 1., ctx), r.sak(STAKET, self.x[1] + 0.3, -0.42, 0.1, 1., ctx), r.sak(("gard-lera.png", 9.), self.x[1], -0.28, 0.035, 1., ctx), r.sak(("gard-grus.png", 6.), self.x[2] - 0.08, -0.29, 0.035, 1., ctx)] };
         let lada = r.sak(LADA, self.x[6], Z_LADA, 0.5, pop(6), ctx);

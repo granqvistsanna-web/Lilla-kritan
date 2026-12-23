@@ -29,7 +29,8 @@ Sedan ca 0,6 s tomt papper, och nästa omgång börjar på samma papper.
 - Sakens egen färg som en enda krita, med svag skuggning (Sanna 2026-12-22: *"egen färg svag skuggning"*). Fläckar, vinge och öron anas, men ansiktet syns först i svaret. Inte svart. Alltid genom `verktyg/kritsiluett.py` och skillen `kritsiluett`, med samma mått i alla filmer.
 - **Provet:** gör bilden helsvart och 200 px hög. Syns det inte direkt vad det är görs bilden om eller saken byts ut.
 - Bilden görs först, teckningen räknas ur bildens kontur. Då stämmer de alltid.
-- Ögon, kinder och mun ritas i koden ur `siluett.json`, bilden görs utan ansikte. Annars syns de i siluetten.
+- Ögon, näsborrar, kinder och mun ritas i koden ur `siluett.json`, bilden görs utan ansikte. Annars syns de i siluetten.
+- **Varje djur har ögon, nos eller näsborrar och mun** (Sanna 2026-12-23: *"add nostrils, check eyes, mouth and noses all animals"*). Näsborrarna (`nasa`, `nas_farg`) är små ovaler i en mörkare ton av nosen eller näbben, aldrig svarta. Munnen ligger helt inne i nosen, minst en linjebredd från konturen.
 
 **Ljudet**
 - Ljudet ska passa just den bild som syns. Propellerljud till ett jetplan fick göras om. Skriv sorten i både bildprompten och ljudprompten.

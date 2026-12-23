@@ -11,6 +11,7 @@ for sak in ('gris', 'ko', 'far'):
     lager = Image.new('RGBA', (bild.width * Q, bild.height * Q)); d = ImageDraw.Draw(lager)
     def rund(x, y, r, farg): d.ellipse([(x - r) * Q, (y - r) * Q, (x + r) * Q, (y + r) * Q], fill=farg)
     for x, y, r in s.get('kinder', []): rund(x, y, r, (*ImageColor.getrgb(s.get('kind_farg') or '#EFA3A8'), 191))
+    for x, y, rx, ry in s.get('nasa', []): d.ellipse([(x - rx) * Q, (y - ry) * Q, (x + rx) * Q, (y + ry) * Q], fill=s.get('nas_farg', '#6B3A2E'))   # näsborrarna
     for x, y, r in s['ogon']: rund(x, y, r, '#2B2523'); rund(x + r * .3, y - r * .35, r * .32, '#fff')
     if s.get('mun'):
         x, y, b = s['mun']

@@ -83,44 +83,44 @@ DELAR=dict(
   elefanten=dict(film='elefanten',kam='elefant',nara=(15.70,20.54),stot=14.5,
     klipp=[(0,bortat(26.0-30.6),'klipp'),(6.0,titta('buss-1',6.4,.9,4.2),'klipp'),(15.70,tidkarta('fnissar',(15.73,28),(17.4,50),(18.3,66),(19.04,74),(20.6,111)),'klipp'),(20.54,titta('buss-1',20.54,2.8,4.0,23.0,6.6),'klipp'),(24.4,vinka(24.4),'mjuk'),(29.6,bortat(29.6),'mjuk')],
     glad=[(9.45,10.9),(17.75,22.7),(23.8,25.7)],blink=[8.6,12.6,23.3,28.3],forv=(14.5,17.6)),
-  # 106 stopp 1: nallen gungar i sidled med sälen (Flow-klippet gungar, i sälens takt: 1,86 s per sving)
-  salen=dict(film='salen',kam='sal',undan=780,nara=(15.89,20.43),
-    klipp=[(0,bortat(-2.3),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),(15.89,fram('gungar',15.89,.17,1.12),'klipp'),(20.43,titta('buss-3',20.43,2.6,3.7,23.1,4.9),'klipp'),(24.6,lugn(24.6),'mjuk'),(25.9,bortat(25.9),'mjuk')],
-    glad=[(10.35,11.9),(16.5,20.43),(20.95,22.9)],blink=[7.3,9.4,13.2,15.0,24.9],
-    bryn=[(7.6,'hapen'),(9.8,'av'),(16.5,'glad'),(18.6,'av')]),
+  # 106 stopp 1: nallen tittar på sälen hela tiden, ingen närbild (Sanna 23/12: "scip this nalle scene")
+  salen=dict(film='salen',kam='sal',undan=780,
+    klipp=[(0,bortat(-2.3),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2,23.21,6.6),'klipp'),(24.71,lugn(24.71),'mjuk'),(26.01,bortat(26.01),'mjuk')],
+    glad=[(10.35,11.9),(15.6,17.75),(21.06,23.01)],blink=[7.3,9.4,13.2,15.0,19.15,25.01],
+    bryn=[(7.6,'hapen'),(9.8,'av'),(15.7,'glad'),(17.5,'av')]),
   # 106 stopp 2: häpen när räven dyker, ett litet skutt i närbilden och sedan fniss
-  raven=dict(film='raven',kam='rav',undan=780,nara=(16.68,20.84),fniss=(18.8,20.6),
-    klipp=[(0,bortat(25.9-29.58),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),*ett_hopp(16.68),(20.84,titta('buss-3',20.84,2.6,3.7,23.5,4.9),'klipp'),(25.0,lugn(25.0),'mjuk'),(26.3,bortat(26.3),'mjuk')],
-    glad=[(10.5,12.1),(15.6,16.68),(17.95,20.84),(21.4,23.3)],blink=[7.4,9.5,12.7,16.95,25.3],forv=(13.45,15.35),
-    bryn=[(13.3,'hapen'),(15.4,'av'),(17.2,'hapen'),(17.9,'glad'),(19.5,'av')]),
+  raven=dict(film='raven',kam='rav',undan=780,nara=(21.01,25.17),fniss=(23.13,24.93),
+    klipp=[(0,bortat(25.9-29.58),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),*ett_hopp(21.01),(25.17,titta('buss-3',25.17,2.6,3.7,27.83,4.9),'klipp'),(29.33,lugn(29.33),'mjuk'),(30.63,bortat(30.63),'mjuk')],
+    glad=[(10.5,12.1),(13.2,16.6),(19.93,21.01),(22.28,25.17),(25.73,27.63)],blink=[7.4,9.5,17.03,21.28,29.63],forv=(17.78,19.68),
+    bryn=[(17.63,'hapen'),(19.73,'av'),(21.53,'hapen'),(22.23,'glad'),(23.83,'av')]),
   # 106 stopp 3: häpen när valen kommer upp, blåser två gånger på rutan (imman ligger i plattan)
-  valen=dict(film='valen',kam='val',undan=780,nara=(16.47,21.38),
-    klipp=[(0,bortat(26.3-29.94),'klipp'),(7.0,titta('buss-1',7.4,.9,4.2),'klipp'),(16.47,lambda t:('buss-1',4+.35*np.sin((t-16.47)*1.3)),'klipp'),(21.38,titta('buss-3',21.38,2.6,3.7,24.2,4.9),'klipp'),(25.6,lugn(25.6),'mjuk'),(26.8,bortat(26.8),'mjuk')],
-    glad=[(10.95,12.7),(19.15,21.38),(22.2,24.1)],blink=[8.1,14.9,17.75,25.8],forv=(8.75,10.75),blas=[(16.98,17.62),(18.05,18.95)],
-    bryn=[(8.7,'hapen'),(10.8,'av'),(13.2,'hapen'),(14.7,'av'),(19.0,'glad'),(20.8,'av')]),
+  valen=dict(film='valen',kam='val',undan=780,nara=(20.05,24.96),
+    klipp=[(0,bortat(26.3-29.94),'klipp'),(7.0,titta('buss-1',7.4,.9,4.2),'klipp'),(20.05,lambda t:('buss-1',4+.35*np.sin((t-20.05)*1.3)),'klipp'),(24.96,titta('buss-3',24.96,2.6,3.7,27.78,4.9),'klipp'),(29.18,lugn(29.18),'mjuk'),(30.38,bortat(30.38),'mjuk')],
+    glad=[(10.95,12.7),(18.00,19.70),(22.73,24.96),(25.78,27.68)],blink=[8.1,14.9,21.33,29.38],forv=(8.75,10.75),blas=[(20.56,21.20),(21.63,22.53)],
+    bryn=[(8.7,'hapen'),(10.8,'av'),(13.2,'hapen'),(14.7,'av'),(22.58,'glad'),(24.38,'av')]),
   # 106 stopp 4: häpen när isbjörnen kommer, lutar sig fram i närbilden så att nosspetsen når rutan mitt för isbjörnens (KONTAKT i isbjornen.rs, 18 px till höger: de vita kanterna får plats emellan) (nos: börjar luta, framme, klippet till helbild, punkten på rutan)
-  isbjornen=dict(film='isbjornen',kam='isbjorn',undan=780,nos=(20.12,21.12,25.77,(752,556)),
-    klipp=[(0,bortat(-2.3),'klipp'),(6.5,titta('buss-3',7.6,1.2,3.7),'klipp'),(19.82,lambda t:('buss-3',3.7+.2*np.sin((t-19.82)*1.1)),'klipp'),(25.77,titta('buss-3',25.77,2.6,3.7,29.14,4.9),'klipp'),(30.6,lugn(30.6),'mjuk'),(31.6,bortat(31.6),'mjuk')],
-    glad=[(10.85,12.4),(15.0,16.4),(23.0,25.77),(26.9,28.9)],blink=[7.4,13.2,17.2,30.9],blunda=[(21.47,22.22)],forv=(8.75,10.3),
-    bryn=[(8.7,'hapen'),(10.4,'av'),(17.9,'hapen'),(19.3,'av'),(23.0,'glad'),(25.0,'av')]),
+  isbjornen=dict(film='isbjornen',kam='isbjorn',undan=780,nos=(21.32,22.32,26.97,(752,556)),
+    klipp=[(0,bortat(-2.3),'klipp'),(6.5,titta('buss-3',7.6,1.2,3.7),'klipp'),(21.02,lambda t:('buss-3',3.7+.2*np.sin((t-21.02)*1.1)),'klipp'),(26.97,titta('buss-3',26.97,2.6,3.7,30.34,4.9),'klipp'),(31.80,lugn(31.80),'mjuk'),(32.80,bortat(32.80),'mjuk')],
+    glad=[(12.05,13.60),(16.20,17.60),(24.20,26.97),(28.10,30.10)],blink=[7.4,14.40,18.40,32.10],blunda=[(22.67,23.42)],forv=(8.35,11.00),
+    bryn=[(8.3,'hapen'),(11.10,'av'),(19.10,'hapen'),(20.50,'av'),(24.20,'glad'),(26.20,'av')]),
   slut=dict(film='lager/slut',ute=1e9,
     klipp=[(0,titta('buss-3',0,2.6,3.7),'klipp'),(25.38,titta('buss-1',25.38,3.0,4.0,26.2,6.6),'klipp'),(27.6,lugn(27.6),'mjuk'),(31.8,lugn(31.8),'klipp'),(35.65,vinka(36.0),'klipp')],iris=35.65,
     glad=[(.4,2.6),(24.18,25.3),(28.0-.23,29.6),(36.9,41.3)],blink=[3.1,8.2,14.0,26.5,30.3,36.0]))
 # fikapausen (fika/): tiderna ur fika/src/main.rs (TIDER), en fil per plats: 104 är `fika`, 106 (PLATS=isen) `fika_is`. kakao.mp4 används när det är spårat (spara-ansikte.py), annars en lugn klunkfri stund
-def fikan(F,namn,k0,ut=None,**extra):
-    """k0: slingans ruta där stoppet före slutar. ut: så långt före slutet vänder sig nallen mot fönstret (som nästa stopp börjar), annars när rullgardinen går upp"""
+def fikan(F,namn,k0,ut=None,tidigt=False,**extra):
+    """tidigt: mjölken direkt efter fikafrågan, innan rullgardinen går ner (106). k0: slingans ruta där stoppet före slutar. ut: så långt före slutet vänder sig nallen mot fönstret (som nästa stopp börjar), annars när rullgardinen går upp"""
     def franfonstret(t): k=k0-24*1.35*t; return ('aker-loop',(k-88)/24) if k>=88 else ('slut-tur',max(k,0)/24)      # vänder sig från fönstret: samma bilder baklänges, från förra stoppets sista ruta
     har=os.path.exists('klipp/720/kakao.npz'); K0=F['klunk']-(3. if har else 1.6); T0,V0,V1,V2,V3=F['ner0']-.1,F['fakta_0']+.1,F['inn_1']-.2,F['liv_1']-.05,F['inn_2']-.1; N,U=F['tack']+.1,F['slut']-ut if ut else F['upp0']+.2
     kakao=(lambda t:('kakao',min(max((t-K0)*24,0),191)/24)) if har else andas(K0,N)
     return {**dict(film=namn,kam=namn,                          # alla mjuka byten möts i exakt vila framifrån
-      klipp=[(0,franfonstret,'klipp'),(4.2,andas(4.2,T0),'mjuk'),(T0,tittafram(T0,V0),'mjuk'),(V0,andas(V0,V1),'mjuk'),(V1,tittafram(V1,V2),'mjuk'),
+      klipp=[(0,franfonstret,'klipp'),*([(4.2,andas(4.2,K0),'mjuk'),(K0,kakao,'mjuk')] if tidigt else [(4.2,andas(4.2,T0),'mjuk')]),(T0,tittafram(T0,V0),'mjuk'),(V0,andas(V0,V1),'mjuk'),(V1,tittafram(V1,V2),'mjuk'),
              (V2,tidkarta('stracker',(V2,0),(V2+1.25,38),((V2+F['sakslut_1'])/2,45),(F['sakslut_1']-1.1,38),(V3,0)),'mjuk'),      # högst ruta 45: längre bak trängs det bortre ögat mot nosen (Sanna 23/12: "when nalle look up the eyes move a bit odd")
-             (V3,tittafram(V3,K0),'mjuk'),(K0,kakao,'mjuk'),(N,andas(N,U),'mjuk'),(U,bortat(U),'mjuk')],
+             *([(V3,tittafram(V3,N),'mjuk')] if tidigt else [(V3,tittafram(V3,K0),'mjuk'),(K0,kakao,'mjuk')]),(N,andas(N,U),'mjuk'),(U,bortat(U),'mjuk')],
       glad=[(F['brum']-.2,F['ner0']-.1),(F['pop_0'],F['fakta_0']-.1),(F['pop_1'],F['liv_1']-.05),(F['pop_2'],F['liv_2']+.6),(F['klunk']-.1,F['klunk']+1.75),(F['tack']-.1,F['tack']+1.6)],
       blunda=[(F['fakta_0'],F['sakslut_0']-.35)],blink=[2.9,F['ner1']+.5,F['fraga_0']+.4,F['fraga_1']+1.2,F['fraga_2']+.8,F['liv_2']+1.7]+([] if har else [K0+1.])),**extra}
 if F: DELAR['fika']=fikan(F,'fika',111)
 FI={a:float(b) for a,b in (r.split() for r in open('plattor/fika-is-tider.txt'))} if os.path.exists('plattor/fika-is-tider.txt') else {}
-if FI: DELAR['fika_is']=fikan(FI,'fika-is',90,ut=2.3,blunda=(),huttra=(FI['liv_0']+.1,FI['liv_0']+2.1),blas=[(FI['liv_0']+.1,FI['liv_0']+1.9)],      # huttrar när flingorna faller
+if FI: DELAR['fika_is']=fikan(FI,'fika-is',90,ut=2.3,tidigt=True,blunda=(),huttra=(FI['liv_0']+.1,FI['liv_0']+2.1),blas=[(FI['liv_0']+.1,FI['liv_0']+1.9)],      # huttrar när flingorna faller
     bryn=[(FI['brum']-.1,'glad'),(FI['brum']+1.5,'av'),(FI['liv_0']+.1,'hapen'),(FI['liv_0']+2.,'av')])
 # 106 slutet (../stopp/src/slut_isen.rs, tiderna ur TIDER): som 104, nallen vinkar på hej då
 if os.path.exists('plattor/slut-is.json'):

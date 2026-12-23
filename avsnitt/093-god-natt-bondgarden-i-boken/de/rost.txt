@@ -1,0 +1,32 @@
+02-solen-gar-ner-pa-garden  [warm] Schau mal, auf dem Bauernhof geht die Sonne unter.
+03-nu-ska-alla-sova  [warm] Jetzt wollen alle schlafen.
+04-kritan-hjalper  [warm] Der Malstift sagt mit uns Gute Nacht.
+05-hor-du-brum  [curious] Hörst du das? Brumm, brumm.
+06-traktorn-kor-hem  [warm] Da ist der Traktor. Er fährt nach Hause.
+07-motorn-tyst  [warm] Der Traktor hält an. Jetzt ist der Motor ganz still.
+08-kritan-slacker  [warm] Der Malstift macht das Licht aus.
+09-god-natt-traktorn  [warm] Gute Nacht, Traktor.
+10-hej-kon  [warm] Da ist die Kuh. Hallo, liebe Kuh.
+11-kon-gaspar  [warm] Oh, wie die Kuh gähnt! Sie ist müde.
+12-kon-lagger-sig  [warm] Die Kuh legt sich ins Stroh.
+13-god-natt-kon  [warm] Gute Nacht, liebe Kuh. Schlaf schön.
+14-hej-grisen  [warm] Und da ist das Schwein. Hallo, kleines Schwein.
+15-grisen-boll  [playful] Das Schwein rollt sich zusammen. Wie ein kleiner Ball.
+16-god-natt-grisen  [warm] Gute Nacht, kleines Schwein. Schlaf schön.
+17-hej-lammet  [warm] Und da ist das Lamm. Hallo, kleines Lamm.
+18-lammet-gaspar  [warm] Das Lamm gähnt auch. Aber nur ein bisschen.
+19-bredvid-kon  [warm] Das Lamm will bei der Kuh schlafen. Schön kuschelig.
+20-god-natt-lammet  [warm] Gute Nacht, kleines Lamm. Schlaf schön.
+41-hej-honan  [warm] Und da ist das Huhn. Hallo, liebes Huhn.
+42-kycklingarna  [happy] Und da sind die Küken. Piep, piep!
+43-under-vingen  [warm] Die Küken kuscheln sich unter Mamas Flügel. Schön warm.
+44-god-natt-honan  [warm] Gute Nacht, liebes Huhn. Gute Nacht, ihr Küken.
+21-bara-ladan  [warm] Jetzt fehlt nur noch die Scheune.
+23-god-natt-ladan  [warm] Gute Nacht, Scheune.
+24-stjarnorna-lyser  [warm] Schau mal, die Sterne leuchten.
+25-atta-stjarnor  [warm] Eins… zwei… drei… vier… fünf… sechs… sieben… acht. Acht Sterne!
+26-var-och-en  [warm] Ein Stern für jeden, der schläft.
+27-alla-sover  [warm] Jetzt schlafen alle auf dem Bauernhof.
+28-manen-lyser  [warm] Und der Mond leuchtet die ganze Nacht.
+29-god-natt-garden  [warm] Gute Nacht, Bauernhof.
+30-sov-gott  [warm] Schlaf schön.

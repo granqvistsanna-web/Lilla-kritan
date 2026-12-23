@@ -1,0 +1,16 @@
+17-en-stock  [curious] Titta, en stock i vattnet.
+18-stocken-blinkar  [surprised] Oj! Stocken blinkar!
+19-vem-ar-det-2  [curious] Vem är det där?
+20-en-krokodil  [happy] En krokodil!
+21-krokodilen-lagger-sig  [warm] Krokodilen lägger sig i solen.
+22-krokodilen-blundar  [warm] Nu blundar krokodilen.
+23-nallen-blundar  [laughs] Nallen blundar också!
+24-hej-da-krokodilen  [happy] Hej då, krokodilen!
+25-vi-aker-lite-till  [cheerful] Då åker vi lite till!
+42-tva-oron-vem-ar-det  [curious] Oj, två små öron! Vem är det där?
+43-en-flodhast  [happy] En flodhäst!
+44-flodhasten-blaser-bubblor  [warm] Flodhästen blåser bubblor.
+45-en-stor-bubbla  [amazed] Oj, vilken stor bubbla!
+46-nallen-skrattar  [laughs] Nu skrattar nallen!
+47-hej-da-flodhasten  [happy] Hej då, flodhästen!
+48-snart-framme  [cheerful] Snart är vi framme!

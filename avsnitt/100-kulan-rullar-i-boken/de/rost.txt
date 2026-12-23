@@ -1,0 +1,30 @@
+02-en-lang-bana  [happy] Schau mal, was hier alles aufgebaut ist!
+03-kritan-ritar-runt  [curious] Der Malstift malt was Rundes. Was wird das wohl?
+04-en-rod-kula  [happy] Eine Kugel! Eine rote Kugel.
+05-var-ska-kulan-rulla  [curious] Wo rollt die Kugel denn hin?
+06-putt  [playful] Schubs!
+07-ner-for-rutschkanan  [playful] Die Rutsche runter. Hui!
+08-stannade-vid-backen  [surprised] Huch! Die Kugel bleibt am Bach liegen.
+09-hur-kommer-den-over  [curious] Hm… wie kommt die Kugel da rüber?
+10-kritan-ritar-langt  [curious] Schau mal! Der Malstift malt was Langes.
+11-en-bro  [happy] Eine Brücke!
+12-tack-kritan  [warm] Danke, lieber Malstift!
+13-over-bron  [happy] Die Kugel rollt über die Brücke.
+14-vad-hander-nu  [curious] Und was passiert jetzt?
+15-alla-ramlade  [surprised] Ups! Alle umgefallen!
+16-ska-vi-rakna  [happy] Wollen wir zählen?
+17-ett-till-fem  [playful] Eins… zwei… drei… vier… fünf!
+18-fem-brickor  [happy] Fünf Bausteine!
+19-bollen-flog  [surprised] Oh! Der Ball fliegt!
+21-hor-du  [curious] Hörst du das?
+22-klockan-ringer  [happy] Die Glocke läutet! Ding, dong!
+23-en-gang-till  [playful] Noch mal? Aber ganz langsam.
+24-den-roda-kulan  [warm] Die rote Kugel.
+25-den-gula-rutschkanan  [warm] Die gelbe Rutsche.
+26-brickornas-farger  [playful] Rot… orange… gelb… grün… blau!
+27-den-bla-bollen  [warm] Und der blaue Ball.
+28-vilken-rolig-bana  [happy] Das war eine tolle Kugelbahn!
+29-hej-da  [warm] Jetzt sagen wir Tschüss.
+30-hej-da-brickorna  [warm] Tschüss, Bausteine!
+31-hej-da-bollen  [happy] Tschüss, Ball!
+32-hej-da-kulan  [warm] Tschüss, Kugel! Bis bald!

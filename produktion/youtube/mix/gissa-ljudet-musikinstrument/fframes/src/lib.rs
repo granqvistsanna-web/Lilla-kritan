@@ -331,7 +331,7 @@ impl GissaLjud {
         let hmm = if en { undrar(sak).map(|n| UNDRAR[n - 1]) } else { None }.unwrap_or(hmm);
         // i tidsordning: hör du, frågan, hmm, svaret, sagan
         let mut texter = vec![hor.to_string(), rad("vad-later-sa-1".into()), hmm.to_string(), rad(format!("{sak}-svar")), rad(format!("{sak}-saga"))];
-        if self.roster.len() == 6 { texter.push(if en { "Bye-bye! See you soon!" } else { "Hej då! Vi ses snart." }.into()); }   // hej-da-3 sist
+        if self.roster.len() == 6 { texter.push(if en { "Thanks for guessing! Bye-bye!" } else { "Tack för att du gissade! Hej då!" }.into()); }   // hej-da-3 sist
         assert_eq!(texter.len(), self.roster.len(), "{sak}: röster");
         let tid = |s: f32| { let ms = (s * 1000.).round() as u64; format!("{:02}:{:02}:{:02},{:03}", ms / 3_600_000, ms / 60_000 % 60, ms / 1000 % 60, ms % 1000) };
         let rader: Vec<String> = self.roster.iter().zip(&texter).enumerate().map(|(i, ((a, e), t))| format!("{}\n{} --> {}\n{t}\n", i + 1, tid(*a), tid(*e))).collect();

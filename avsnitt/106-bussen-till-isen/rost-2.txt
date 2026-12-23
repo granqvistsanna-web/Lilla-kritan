@@ -1,12 +1,14 @@
 05-vem-ar-det  [curious] Oj! Vem är det där?
 06-en-sal  [happy] En säl!
 07-salen-glider  [warm] Sälen glider på magen.
-08-nallen-gungar-med  [laughs] Nallen gungar med!
+08a-vad-sot-salen-ar  [warm] Åh, vad söt sälen är!
+08b-vatten-och-land  [happy] Den kan vara både i vattnet och på land.
 09-hej-da-salen  [happy] Hej då, sälen!
-10-nu-aker-vi-2  [cheerful] Nu åker vi!
+10-nu-aker-vi-2  [cheerful] Vi åker vidare!
 11-vem-ar-det-2  [curious] Hm … vem är det där?
 12-en-vit-rav  [happy] En vit räv!
+12b-raven-fryser-inte  [warm] [happy] Räven fryser inte. Den har tjock, varm päls!
 13-raven-dyker  [surprised] Oj! Räven dyker ner i snön.
 14-nallen-hoppar  [laughs] Nallen hoppar till!
 15-hej-da-raven  [happy] Hej då, räven!
-16-nu-aker-vi-3  [cheerful] Nu åker vi!
+16-nu-aker-vi-3  [happy] Bussen rullar igen!

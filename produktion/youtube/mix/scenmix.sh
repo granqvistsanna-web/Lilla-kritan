@@ -2,6 +2,7 @@
 # Bygger en mix ur scenerna (16:9, från Mix 6): ett intro, kritövergång i varje skarv (skillen kritovergang), prenumerera-kortet sist.
 # Delarna står i <mix>/delar.sh, se mix-6/delar.sh. Motorn är Mix 5:s, men delarna tas ur scenerna (inga egna intron och outron).
 # Kör: bash produktion/youtube/mix/scenmix.sh mix-6   (UT=… annan utfil, P=… delar samtidigt)
+# Valfritt i delar.sh: nionde fältet = delens mål i LUFS (t.ex. -17, tomt = -15; gäller inte intro och kort), SVEP=-18 = svepljudets nivå i dB (standard -10), SVEPDRAG=0 = bara swooshet, inga kritdrag.
 set -e
 cd "$(dirname "$0")/$1"; MIX=$(basename "$PWD"); [ -f delar.sh ] || { echo "saknas: $1/delar.sh" >&2; exit 1; }
 R=../../../..; A=$R/avsnitt; G=$R/produktion/youtube/shorts/gissa; PU=$R/produktion/youtube/pussel; E=$R/assets/ljud/effekter; KO=$R/verktyg/kritovergang
@@ -9,6 +10,7 @@ UT=${UT:-$MIX.mp4}; P=${P:-3}; T=.tmp; rm -rf $T; mkdir -p $T
 F=aformat=sample_rates=48000:channel_layouts=stereo
 AU="-ar 48000 -ac 2 -c:a pcm_s16le -vn"
 INTRO=9; INTROMAPP=../mix-6/intro; [ -d intro ] && INTROMAPP=intro   # mixens eget intro (färg och titel), annars mix 6:s
+SVEP=-10; SVEPDRAG=1
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 lufs() { ffmpeg -nostats -i "$1" -vn -af ebur128 -f null - 2>&1 | grep -E "^ +I:" | tail -1 | awk '{print $2}'; }
 
@@ -21,12 +23,12 @@ OV=(); for d in "${DELAR[@]}"; do IFS='|' read -r _ f o _ <<< "$d"; OV+=("$o")
 i=0; for d in "${DELAR[@]}"; do
   [ $i -gt 0 ] && [ $((i % P)) -eq 0 ] && wait
   (
-  IFS='|' read -r typ f ov slut aslut ton namn start <<< "$d"; n=$(printf %02d $i); nasta=${OV[$((i+1))]:-}; B=$(fil "$f")
+  IFS='|' read -r typ f ov slut aslut ton namn start mal <<< "$d"; n=$(printf %02d $i); nasta=${OV[$((i+1))]:-}; B=$(fil "$f")
   VL=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$B" | tr -d ',')
   ss=(); [ -n "$start" ] && { ss=(-ss $start); VL=$(awk "BEGIN{print $VL-$start}"); }   # åttonde fältet: delen börjar så många s in i filmen (slut och aslut räknas därifrån)
   [ $typ = intro ] && VL=$INTRO   # introt har inget eget svep, första delens övergång läggs över dess slut som i alla skarvar
   N=$(awk "BEGIN{printf \"%d\", ${slut:-$VL}*30+0.5}"); L=$(awk "BEGIN{printf \"%.6f\", $N/30}")
-  # ljudet, sedan till −15 LUFS (bara nivå, limiter för topparna)
+  # ljudet, sedan till −15 LUFS eller delens mål (bara nivå, limiter för topparna)
   case $typ in
     intro) ffmpeg -loglevel error -y -i $INTROMAPP/jingel.m4a -i $INTROMAPP/intro-effekter.wav -filter_complex \
         "[0:a]$F,atrim=0:9,afade=t=out:st=8.6:d=0.4,apad[j];[1:a]$F,atrim=0:9,afade=t=out:st=8.6:d=0.4,volume=6dB[ie];[j][ie]amix=inputs=2:duration=longest:normalize=0,atrim=0:$INTRO[a]" -map "[a]" $AU $T/$n.wav ;;
@@ -41,7 +43,7 @@ i=0; for d in "${DELAR[@]}"; do
       [ $i -gt 0 ] && af="$af,afade=t=in:d=0.1"
       ffmpeg -loglevel error -y "${ss[@]}" -i "$K" -af "$af" -ar 48000 -c:a pcm_f32le -vn $T/$n-r.wav
       # loudnorm i ett pass är ojämnt: mät, lyft, mät om efter limitern
-      g=$(awk "BEGIN{print -15-($(lufs $T/$n-r.wav))}")
+      g=$(awk "BEGIN{print ${mal:--15}-($(lufs $T/$n-r.wav))}")
       ffmpeg -loglevel error -y -i $T/$n-r.wav -af "volume=${g}dB,alimiter=limit=0.84:level=false" $AU $T/$n.wav
       rm -f $T/$n-r.wav $T/$n-m.wav ;;
   esac
@@ -68,7 +70,7 @@ ffmpeg -loglevel error -y -f concat -safe 0 -i $T/bild.txt -c copy $T/hel.mp4; r
 
 # övergångens ljud: fyra kritdrag medan bilden färgläggs och ett swoosh när den öppnas (som verktyg/kritovergang/skarv.sh)
 ffmpeg -loglevel error -y -i $E/skrrrrt-kort/skrrrrt-kort-1.m4a -i $E/skrrrrt-kort/skrrrrt-kort-2.m4a -i $E/skrrrrt-kort/skrrrrt-kort-3.m4a -i $E/skrrrrt-kort/skrrrrt-kort-4.m4a -i $E/swoosh/swoosh-1.m4a -filter_complex \
- "[1]adelay=185:all=1[b];[2]adelay=370:all=1[c];[3]adelay=555:all=1[d];[4]adelay=980:all=1,volume=0.6[h];[0][b][c][d][h]amix=inputs=5:normalize=0,volume=-10dB,$F" $AU $T/svep.wav
+ "[1]adelay=185:all=1[b];[2]adelay=370:all=1[c];[3]adelay=555:all=1[d];[4]adelay=980:all=1,volume=0.6[h];[0][b][c][d][h]amix=inputs=5:normalize=0:weights=$SVEPDRAG $SVEPDRAG $SVEPDRAG $SVEPDRAG 1,volume=${SVEP}dB,$F" $AU $T/svep.wav
 afk=""; x=""; sm=""; m=0; j=0; : > kapitel.txt; : > skarvar.txt
 while IFS='|' read -r typ namn ov N; do
   t=$((j/30)); printf "%d:%02d %s\n" $((t/60)) $((t%60)) "$namn" >> kapitel.txt

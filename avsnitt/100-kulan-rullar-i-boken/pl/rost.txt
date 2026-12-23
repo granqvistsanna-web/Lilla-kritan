@@ -1,0 +1,30 @@
+02-en-lang-bana  [happy] Zobacz, ile tu wszystkiego!
+03-kritan-ritar-runt  [curious] Kredka rysuje coś okrągłego. Co to będzie?
+04-en-rod-kula  [happy] Kulka! Czerwona kulka.
+05-var-ska-kulan-rulla  [curious] Dokąd poturla się kulka?
+06-putt  [playful] Pchamy!
+07-ner-for-rutschkanan  [playful] Zjeżdżalnią w dół! Ziuu!
+08-stannade-vid-backen  [surprised] Ojej! Kulka zatrzymała się przy strumyku.
+09-hur-kommer-den-over  [curious] Hmm… jak kulka dostanie się na drugą stronę?
+10-kritan-ritar-langt  [curious] Patrz! Kredka rysuje coś długiego.
+11-en-bro  [happy] Mostek!
+12-tack-kritan  [warm] Dziękujemy, kredko!
+13-over-bron  [happy] Kulka turla się przez mostek.
+14-vad-hander-nu  [curious] I co teraz?
+15-alla-ramlade  [surprised] Oj! Wszystkie się przewróciły!
+16-ska-vi-rakna  [happy] Policzymy klocki?
+17-ett-till-fem  [playful] Jeden, dwa, trzy, cztery, pięć!
+18-fem-brickor  [happy] Pięć klocków!
+19-bollen-flog  [surprised] Och! Piłka leci!
+21-hor-du  [curious] Słyszysz?
+22-klockan-ringer  [happy] Dzwonek dzwoni! Dzyń, dzyń!
+23-en-gang-till  [playful] Jeszcze raz? Powolutku.
+24-den-roda-kulan  [warm] Czerwona kulka.
+25-den-gula-rutschkanan  [warm] Żółta zjeżdżalnia.
+26-brickornas-farger  [playful] Czerwony, pomarańczowy, żółty, zielony, niebieski!
+27-den-bla-bollen  [warm] I niebieska piłka.
+28-vilken-rolig-bana  [happy] Ale fajna zabawa!
+29-hej-da  [warm] No to robimy pa, pa!
+30-hej-da-brickorna  [warm] Pa, pa, klocki!
+31-hej-da-bollen  [happy] Pa, pa, piłko!
+32-hej-da-kulan  [warm] Pa, pa, kulko! Do zobaczenia!

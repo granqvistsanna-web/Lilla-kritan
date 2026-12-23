@@ -18,4 +18,5 @@ bash produktion/youtube/mix/gissa-ljudet-hemma/fframes/rendera.sh && bash verkty
 - `prep.py` och `musik.py` läses från v2: ändras de där gäller det också här. `lib.rs` och `satt-ihop.sh` är kopior.
 - Engelskan när kritan fyller (Sanna 2026-12-23: *"i wonder lines are a bit odd sounding"*): *"Hmm, what could it be?"*, *"Can you guess?"* eller *"What do you think it is?"* (`roster/en/undrar-1`–`3`, Shanny v4) i stället för *"Mmm. I wonder."*. Vilken sak som får vilken står i `undrar()` i `lib.rs`.
 - `hor-du-2` säger "Hör du? Vem är det?" och används därför inte om saker.
+- Tvättmaskinen (QA 2026-12-23): bilden är delad i lager i `tvatt/` (`bygg.py`), så att luckan stängs efter svaret och tvätten snurrar i vattnet när Malin säger det (`tvattmaskin()` i `lib.rs`). Siluetten är oförändrad.
 - Avviker från `plan.md`: boken glider ut öppen (ingen bild på stängd bok), dörren glider ut i stället för att svänga, dammsugaren åker ut åt höger, tandborsten borstar fram och tillbaka och lyfter ut uppåt. Efter sängens "God natt!" sägs inget "Hej då!".

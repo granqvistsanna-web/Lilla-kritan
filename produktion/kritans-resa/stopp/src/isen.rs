@@ -6,7 +6,7 @@ use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_utsidan::{Lager, Sak, VagenIn};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [73.93333333333334, 798.4999962962969];
+pub const FIKA: [f64; 2] = [76.5, 794.5000074074126];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let sal = StoppFilm::new(SALEN, None);

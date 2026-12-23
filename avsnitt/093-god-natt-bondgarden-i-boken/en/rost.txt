@@ -1,0 +1,32 @@
+02-solen-gar-ner-pa-garden  [warm] Look, the sun is going down on the farm.
+03-nu-ska-alla-sova  [warm] It's time for everyone to go to sleep.
+04-kritan-hjalper  [warm] The crayon is here to help us say good night.
+05-hor-du-brum  [curious] Do you hear that? Vroom, vroom.
+06-traktorn-kor-hem  [warm] It's the tractor, on its way home.
+07-motorn-tyst  [warm] The tractor stops. Now the engine is nice and quiet.
+08-kritan-slacker  [warm] The crayon turns off the light.
+09-god-natt-traktorn  [warm] Good night, tractor.
+10-hej-kon  [warm] There's the cow. Hello, cow.
+11-kon-gaspar  [warm] Oh, what a big yawn! Such a sleepy cow.
+12-kon-lagger-sig  [warm] Down in the soft, cozy straw.
+13-god-natt-kon  [warm] Good night, cow. Sleep tight.
+14-hej-grisen  [warm] And there's the pig. Hello, pig.
+15-grisen-boll  [playful] All curled up in the hay, just like a little ball.
+16-god-natt-grisen  [warm] Good night, pig. Sleep tight.
+17-hej-lammet  [warm] And who's this? Hello, little lamb.
+18-lammet-gaspar  [warm] Aww, a teeny tiny yawn.
+19-bredvid-kon  [warm] The lamb wants to sleep next to the cow. So snuggly.
+20-god-natt-lammet  [warm] Good night, little lamb. Sleep tight.
+41-hej-honan  [warm] And there's the hen. Hello, hen.
+42-kycklingarna  [happy] And her little chicks! Peep, peep!
+43-under-vingen  [warm] Under Mama's wing they go. Nice and warm.
+44-god-natt-honan  [warm] Good night, hen. Good night, little chicks.
+21-bara-ladan  [warm] Now there's just the barn.
+23-god-natt-ladan  [warm] Good night, barn.
+24-stjarnorna-lyser  [warm] Look, the stars are shining.
+25-atta-stjarnor  [warm] One, two, three, four, five, six, seven, eight. Eight stars!
+26-var-och-en  [warm] One star for each sleepy friend.
+27-alla-sover  [warm] Shh. Everyone on the farm is asleep.
+28-manen-lyser  [warm] And the moon will shine all night long.
+29-god-natt-garden  [warm] Good night, farm.
+30-sov-gott  [warm] Sweet dreams.

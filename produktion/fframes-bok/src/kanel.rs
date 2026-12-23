@@ -27,6 +27,86 @@ const MUNFARG: &str = "#7a2a1c";
 const KIND: &str = "#ec8f96";
 const NEUTRAL_ARMAR: [f64; 2] = [8., 8.];
 
+/// Nya stilen (verktyg/rigg-nystil.js, Sanna 2026-12-23) i `rita_ny`: knän och fötter som står platt, mjuka öron och svans, och de nya
+/// uttrycken (`ny_uttryck`). Bilderna i avsnittets media/ ska vara premium/cut-krita (kritskugga, längre benrötter, svansens tofs).
+/// boj_ora: öronen böjs utåt (+) / inåt (−) i grader, boj_svans: svansen upp (+) / ner (−); `folj` räknar dem ur rörelsen.
+/// ponytail: handleden (böjs bara i gången), sitta med fötterna utåt och sova på sidan är inte med. Lägg till dem när en fframes-film behöver dem.
+#[derive(Clone, Copy, Default)]
+pub struct Ny { pub boj_ora: [f64; 2], pub boj_svans: f64 }
+/// kaninen-kanel i assets/karaktarer/nystil.json: (knä, ankel) som y i benets bild; fötterna är långa (fot > 125: mk 0,55, ankeln högst 14°)
+const NY_BEN: [([f64; 2], [f64; 2]); 2] = [([814., 846.], [830., 856.]), ([812., 839.], [823., 849.])];
+/// öronens spetsar (langst() i rigg-mesh.js på cut-krita) och svansens rot och spets (mjuk.delar.tail)
+const NY_ORA_SPETS: [(f64, f64); 2] = [(309., 31.), (715., 31.)];
+const NY_SVANS: [(f64, f64); 2] = [(712., 728.), (776., 777.)];
+
+/// En del böjd längs en axel (lederna och näten i rigg-nystil.js): delen delas i band tvärs över axeln från p i riktningen d, och varje
+/// band vrids vinkel(avståndet från p) radianer kring axeln, så att konturen löper utan skarv (banden överlappar 1,5 px). fran..till: där
+/// böjen sker, steg: bandens höjd. bild(transform) ger delens bild. id: unikt i figuren (klippens namn).
+#[allow(clippy::too_many_arguments)]
+fn bojd<'a>(id: &str, bild: &dyn Fn(String) -> Svgr<'a>, p: (f64, f64), d: (f64, f64), fran: f64, till: f64, steg: f64, vinkel: &dyn Fn(f64) -> f64) -> Svgr<'a> {
+    let v = (-d.0).atan2(d.1).to_degrees();   // ramen: axeln längs +y
+    let inne = format!("rotate({}) translate({} {})", f1(-v), -p.0, -p.1);
+    let band = |i: usize, a: f64, b: f64, m: String| -> Svgr<'a> {
+        let kid = format!("{id}-{i}");
+        fframes::svgr!(<g transform={m}><clipPath id={kid.clone()}><rect x="-1500" y={f1(a)} width="3000" height={f1(b - a)} /></clipPath>
+            <g clip-path={format!("url(#{kid})")}>{bild(inne.clone())}</g></g>)
+    };
+    let mut ut = vec![band(0, -3000., fran + 1.5, String::new())];
+    let (mut x, mut y, mut s) = (0., fran, fran);
+    loop {
+        let (nasta, sista) = ((s + steg).min(till), s >= till);
+        let (si, co) = vinkel(if sista { s } else { (s + nasta) / 2. }).sin_cos();
+        ut.push(band(ut.len(), s, if sista { 3000. } else { nasta + 1.5 }, format!("matrix({co:.5} {si:.5} {:.5} {co:.5} {:.3} {:.3})", -si, x + si * s, y - co * s)));
+        if sista { break; }
+        x -= si * (nasta - s); y += co * (nasta - s); s = nasta;
+    }
+    fframes::svgr!(<g transform={format!("translate({} {}) rotate({})", p.0, p.1, f1(v))}>{ut}</g>)
+}
+
+/// Spetsen efter roten (mjukt i rigg-nystil.js): en dämpad fjäder (1,6 Hz) följer huvudet genom de senaste 1,6 s av lage(t), och delens
+/// egen vridning når spetsen 0,12 s senare. lage(t) → (ansikte, pose, [x, y]): det sista är figurens förflyttning i riggpx utöver posen
+/// (ett hopp som scenen gör med figurens plats; y uppåt är minus, som lyft). Inget sparas mellan bilderna.
+pub fn folj(lage: &dyn Fn(f64) -> (Ansikte, Pose, [f64; 2]), t: f64) -> Ny {
+    const DT: f64 = 1. / 50.;
+    const N: usize = 80;
+    const M: usize = 16;
+    const D: usize = 6;
+    let w = 2. * std::f64::consts::PI * 1.6;
+    let tak = |max: f64, x: f64| max * (x / max).tanh();
+    let h: Vec<([f64; 2], [f64; 2], f64)> = (0..N + 2).map(|k| {
+        let (f, p, q) = lage((t + (k as f64 - N as f64) * DT).max(0.));
+        ([p.x + 10. * (p.luta + p.boj) + q[0], p.lyft + p.sank - 600. * (f.strack - 1. + p.strack) + q[1]], [f.oron[0] + p.oron[0], f.oron[1] + p.oron[1]], p.svans)
+    }).collect();
+    let (mut u, mut v, mut vikt, mut o, mut s) = ([0.; 2], [0.; 2], 0., [0.; 2], 0.);
+    for k in 1..=N {
+        for j in 0..2 {
+            let a = ((h[k + 1].0[j] - 2. * h[k].0[j] + h[k - 1].0[j]) / (DT * DT)).clamp(-20000., 20000.);
+            v[j] += (-w * w * u[j] - 1.4 * w * v[j] - a) * DT; u[j] += v[j] * DT;
+        }
+        if k > N - M {
+            let g = (std::f64::consts::PI * ((N - k) as f64 + 0.5) / M as f64).sin();
+            vikt += g;
+            for i in 0..2 { o[i] += g * (tak(30., 0.6 * u[1] + (if i == 1 { 0.55 } else { -0.55 }) * u[0]) - 1.8 * (h[k].1[i] - h[k - D].1[i]).clamp(-14., 14.)); }
+            s += g * (tak(28., -0.6 * u[1]) + 1.8 * (h[k].2 - h[k - D].2).clamp(-12., 12.));
+        }
+    }
+    Ny { boj_ora: [o[0] / vikt, o[1] / vikt], boj_svans: s / vikt + 8. * (2.1 * t - 0.8).sin() }
+}
+
+/// Nya stilens uttryck (NYA i rigg-nystil.js): klurig, skeptisk, overraskad och mallig; andra namn är riggens egna.
+/// ponytail: uttrakad och busig (tungan) är inte med.
+pub fn ny_uttryck(r: &crate::rigg::Rigg, namn: &str) -> Ansikte {
+    let mut f = r.neutral();
+    match namn {
+        "klurig" => { f.titt = [12., 1.]; f.lock = [0.34; 2]; f.bryn = 0.9; f.bryn_y = [3., -9.]; f.bryn_v2 = [-8., 6.]; f.kind = 1.; f.le = 0.85; f.le_bred = 0.78; f.le_x = 6.; f.sned = 8.; f.oron = [4., -6.]; }
+        "skeptisk" => { f.titt = [-7., 1.]; f.lock = [0.42, 0.06]; f.bryn = 1.; f.bryn_y = [12., -17.]; f.bryn_v2 = [-18., 6.]; f.le = -0.1; f.le_bred = 0.55; f.le_x = 5.; f.sned = -7.; f.oron = [12., -3.]; }
+        "overraskad" => { let oj = r.uttryck("forvanad").mun; f.ogon_s = [1.3, 1.26]; f.bryn = 1.; f.bryn_y = [-15.; 2]; f.kind = 0.7; f.streck = 0.; f.mun = [oj[0] * 1.5, oj[1] * 1.5, oj[2], oj[3]]; f.oron = [-13.; 2]; f.armar = [22.; 2]; f.strack = 1.02; }
+        "mallig" => { f.glad = [1.; 2]; f.bryn = 0.9; f.bryn_y = [-6.; 2]; f.bryn_v = 8.; f.kind = 1.; f.le = 1.05; f.le_bred = 1.12; f.sned = 4.; f.oron = [-7.; 2]; }
+        _ => return r.uttryck(namn),
+    }
+    f
+}
+
 /// Platserna där avsnittet lägger sina egna saker (boken.js: pannbandet och snötussen efter magen, skridskon i benets grupp,
 /// snötussen i örats grupp, vanten i armens grupp). i: 0 vänster, 1 höger. Arm: alla fyra armkopiorna får samma sak.
 #[derive(Clone, Copy)]
@@ -50,6 +130,15 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
 }
 /// `rita` med egen viewBox, kant, gång och en sak i handen
 pub fn rita_vb<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>, o: &Ritning) -> Svgr<'a> {
+    rita_alla(ctx, f, p, s, t, tl, o, None)
+}
+/// `rita_vb` i nya stilen (se `Ny`)
+#[allow(clippy::too_many_arguments)]
+pub fn rita_ny<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>, o: &Ritning, ny: &Ny) -> Svgr<'a> {
+    rita_alla(ctx, f, p, s, t, tl, o, Some(ny))
+}
+#[allow(clippy::too_many_arguments)]
+fn rita_alla<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>, o: &Ritning, ny: Option<&Ny>) -> Svgr<'a> {
     let tillagg = tl.lagg;
     let bild = |namn: &str, transform: String, opacity: f64| -> Svgr<'a> {
         match ctx.get_image(&format!("kanel-{namn}.png")) {
@@ -79,8 +168,18 @@ pub fn rita_vb<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, 
         let rot = (if i == 1 { 1. } else { -1. }) * (f.oron[i] + p.oron[i]) + sida * a * (if nara(i) { 10. } else { 3. });
         let ut = (if i == 1 { rot } else { -rot }).max(0.);
         let tr = format!("{huvud_ora}{}", del(RIGG_ORA[i], rot, (if i == 1 { -0.9 } else { 0.9 }) * ut, lyft(RIGG_ORA[i].1) + a * (if nara(i) { -14. } else { 2. }) + 0.7 * ut, [1., 1.]));
-        let im = ctx.get_image(if i == 1 { "kanel-ear-r.png" } else { "kanel-ear-l.png" });
-        let im = match im { Some(im) => fframes::svgr!(<image href={im.href()} width="1024" height="1024" clip-path="url(#orrot)" />), None => Svgr::empty() };
+        let fil = if i == 1 { "ear-r" } else { "ear-l" };
+        let im = match ny.map(|n| n.boj_ora[i]).filter(|g| g.abs() > 0.05) {
+            // mjukt öra: böjs i en jämn båge från en fjärdedel upp till spetsen (bojFn i rigg-mesh.js, start 0,25); vänstra örat utåt = moturs
+            Some(g) => {
+                let (pp, ss) = (RIGG_ORA[i], NY_ORA_SPETS[i]);
+                let l = (ss.0 - pp.0).hypot(ss.1 - pp.1);
+                let th = (if i == 1 { g } else { -g }).to_radians();
+                let b = bojd(&format!("ora{i}"), &|tr| bild(fil, tr, 1.), pp, ((ss.0 - pp.0) / l, (ss.1 - pp.1) / l), 0.25 * l, l, 3., &|s| th * kl(0., 1., (s - 0.25 * l) / (0.75 * l)));
+                fframes::svgr!(<g clip-path="url(#orrot)">{b}</g>)
+            }
+            None => match ctx.get_image(&format!("kanel-{fil}.png")) { Some(im) => fframes::svgr!(<image href={im.href()} width="1024" height="1024" clip-path="url(#orrot)" />), None => Svgr::empty() },
+        };
         fframes::svgr!(<g transform={tr}>{im}{tillagg(Plats::Ora(i))}</g>)
     };
 
@@ -139,8 +238,41 @@ pub fn rita_vb<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, 
         else { del(RIGG_BEN[1], -p.ben[1], 0., sank + p.ben_y[1], [1., 1. + p.ben_s[1]]) };
     let ben = |i: usize, fram: bool| -> Svgr<'a> {
         if (p.ben_fram > 0.5) != fram { return Svgr::empty(); }
-        let im = if tl.byt_ben[i] { Svgr::empty() } else { bild(if i == 1 { "leg-r" } else { "leg-l" }, String::new(), 1.) };
-        fframes::svgr!(<g transform={ben_tr(i)}>{im}{tillagg(Plats::Ben(i))}</g>)
+        let fil = if i == 1 { "leg-r" } else { "leg-l" };
+        if ny.is_none() || tl.byt_ben[i] {
+            let im = if tl.byt_ben[i] { Svgr::empty() } else { bild(fil, String::new(), 1.) };
+            return fframes::svgr!(<g transform={ben_tr(i)}>{im}{tillagg(Plats::Ben(i))}</g>);
+        }
+        // nya stilen (rita i rigg-nystil.js): höften sjunker i en huk och knät viker sig, ett lyft ben böjs, och foten står platt mot golvet
+        let (sg, (kna, ankel), (bx, by)) = (if i == 1 { -1. } else { 1. }, NY_BEN[i], RIGG_BEN[i]);
+        const MK: f64 = 0.55;
+        let sitter = mjuk((p.sank - 8.) / 30.);
+        let lagt = kl(0., 1., (-p.ben_y[0] / 40.).max(-p.ben_y[1] / 40.));
+        let lyfts = kl(0., 1., -p.ben_y[i] / 40.) * (1. - sitter) * (1. - 0.5 * kl(0., 1., -p.lyft / 40.));
+        let kn = (kna[0] + kna[1]) / 2.;
+        let (lar, vad) = ((kn - by).max(12.), (ankel[1] - kn).max(12.));
+        let kp = (0.11 * vad).min(3.5) * (kl(0., 1., -p.strack / 0.11) * (1. - lagt)).powi(2);
+        let dd = lar + vad - kp;
+        let (t1, t2) = if kp > 0.01 { (((lar * lar + dd * dd - vad * vad) / (2. * lar * dd)).acos().to_degrees(), ((vad * vad + dd * dd - lar * lar) / (2. * vad * dd)).acos().to_degrees()) } else { (0., 0.) };
+        let g = if p.gang > 0. { if r < 0. { 1. } else { -1. } } else { sg };
+        let (extra, v_kna) = (sg * t1 + g * 12. * MK * lyfts, -sg * (t1 + t2) - g * 32. * MK * lyfts);
+        let bas = if i == 1 { -p.ben[1] } else { p.ben[0] };
+        let platt = -(bas + extra + v_kna + f.luta + p.luta + 2. * r);
+        let v_ankel = if sitter > 0. { 0. } else { (platt * (1. - lyfts) + g * 14. * MK * lyfts).clamp(-14., 14.) };
+        let tr = format!("translate(0 {}) {} rotate({} {bx} {by})", f1(kp), ben_tr(i), f1(extra));
+        let im = if v_kna.abs() < 0.05 && v_ankel.abs() < 0.05 { bild(fil, String::new(), 1.) } else {
+            let zon = |s: f64, [a, b]: [f64; 2]| { let u = kl(0., 1., (s - a) / (b - a)); 0.7 * u + 0.3 * mjuk(u) };
+            bojd(&format!("ben{i}"), &|tr| bild(fil, tr, 1.), (bx, 0.), (0., 1.), kna[0].min(ankel[0]), kna[1].max(ankel[1]), 1., &|s| (v_kna * zon(s, kna) + v_ankel * zon(s, ankel)).to_radians())
+        };
+        fframes::svgr!(<g transform={tr}>{im}{tillagg(Plats::Ben(i))}</g>)
+    };
+    // svansen: mjuk i nya stilen, böjs från roten strax innanför kroppens kant (bojFn, start 0)
+    let svans = || -> Svgr<'a> {
+        let tr = del(RIGG_SVANS, p.svans, 0., lyft(741.), [1., 1.]);
+        let Some(b) = ny.map(|n| n.boj_svans).filter(|b| b.abs() > 0.05) else { return bild("tail", tr, 1.) };
+        let (pp, ss) = (NY_SVANS[0], NY_SVANS[1]);
+        let l = (ss.0 - pp.0).hypot(ss.1 - pp.1);
+        fframes::svgr!(<g transform={tr}>{bojd("svans", &|tr| bild("tail", tr, 1.), pp, ((ss.0 - pp.0) / l, (ss.1 - pp.1) / l), 0., l, 3., &|s| -b.to_radians() * kl(0., 1., s / l))}</g>)
     };
 
     // ansiktet glider med riktningen och blicken, magen följer 40 %
@@ -167,7 +299,7 @@ pub fn rita_vb<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, 
         let sov_tr = format!("translate({} {}) scale({})", f1(x), f1(y + dy), if stora { "1.3 1.15" } else { "1" });
         let glad_tr = format!("translate({} {}) scale({} {})", f1(x), f1(y + dy), if stora { 1.25 } else { 1. }, f1(bage));
         let sg = if i == 1 { 1. } else { -1. };
-        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - (52. + 14. * kw) + f.bryn_y[i] + dy), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - (52. + 14. * kw) + f.bryn_y[i] + dy), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         let id = format!("lock-{i}");
         let url = format!("url(#lock-{i})");
         fframes::svgr!(<g>
@@ -192,7 +324,9 @@ pub fn rita_vb<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, 
     let oppen = kl(0., 1., rx / 30.);
     let mun_topp = my - ry * (1. - d);
     let nos_d = format!("M512 {} L{} {}", f1(mix(440., 447., oppen)), f1(cx), f1(mix(446. + 8. * f.streck, (mun_topp - 3.).max(448.), oppen)));
-    let le_d = format!("M{} {} Q{} {} {} 454 Q{} {} {} {}", f1(cx - 28. * b), f1(ey), f1(cx - 14. * b), f1(454. + 14. * le), f1(cx), f1(cx + 14. * b), f1(454. + 14. * le), f1(cx + 28. * b), f1(ey));
+    // sned (nya stilen): munnen dras på sned, + = höger mungipa upp
+    let sn = f.sned;
+    let le_d = format!("M{} {} Q{} {} {} 454 Q{} {} {} {}", f1(cx - 28. * b), f1(ey + sn), f1(cx - 14. * b), f1(454. + 14. * le + 0.5 * sn), f1(cx), f1(cx + 14. * b), f1(454. + 14. * le - 0.5 * sn), f1(cx + 28. * b), f1(ey - sn));
     let le_op = f.streck * (1. - kl(0., 1., (rx - 4.) / 10.));   // tandmunRita: leendet försvinner när munnen öppnas
     let h = ry * 4. / 3.;
     let topp = h * (1. - d);
@@ -222,6 +356,7 @@ pub fn rita_vb<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, 
     let vb = o.vb;
     let (rx0, rw) = if vb == VB { (-400., 2000.) } else { (vb.0 - 100., vb.2 + 276.) };   // filtrens ruta
     let mage_tr = format!("translate({} {})", f1(0.4 * fx), f1(0.4 * fy));
+    let no = if ny.is_some() { 1. } else { 0. };   // nya stilen: nosfläckens två halvor överlappar 1 px, annars syns en hårfin skarv
     fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" viewBox={format!("{} {} {} {}", vb.0, vb.1, vb.2, vb.3)} width={vb.2} height={vb.3}>
         <defs>
             <clipPath id="orrot"><rect width="1024" height="308" /></clipPath>
@@ -238,12 +373,12 @@ pub fn rita_vb<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, 
                 <feComposite in="kk" in2="dd" operator="in" result="vit" />
                 <feMerge><feMergeNode in="vit" /><feMergeNode in="SourceGraphic" /></feMerge>
             </filter>
-            <clipPath id="nosinre"><rect x="470" y="412" width="84" height="68" /></clipPath>
+            <clipPath id="nosinre"><rect x={470. - no} y={412. - no} width={84. + 2. * no} height={68. + 2. * no} /></clipPath>
             <clipPath id="nosyttre"><path d="M0 0H1024V1024H0Z M480 412h58v40h-58Z" clip-rule="evenodd" /></clipPath>
         </defs>
         <g filter="url(#boil)"><g filter="url(#kant)"><g transform={kanel}>
             {ora(0)}{ora(1)}
-            {bild("tail", del(RIGG_SVANS, p.svans, 0., lyft(741.), [1., 1.]), 1.)}
+            {svans()}
             {ben(0, false)}{ben(1, false)}
             {arm(0, "arm-l", &arm2_tr[0], arm2_op[0])}{arm(1, "arm-r", &arm2_tr[1], arm2_op[1])}
             {sak(false)}

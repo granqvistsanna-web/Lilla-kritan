@@ -1,4 +1,4 @@
 01-bussen-pa-isen  [happy] Titta! Bussen har kommit till Nordpolen.
 02-hej-nallen  [warm] Och där är nallen! Hej, nallen!
 03-vem-bor-pa-isen  [curious] Vem bor på Nordpolen?
-04-nu-aker-vi  [cheerful] Nu åker vi!
+04-nu-aker-vi  [warm] [happy] Nu åker vi!

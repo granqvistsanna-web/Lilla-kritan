@@ -13,7 +13,7 @@
 - Line boil 2,5 px och ny brusbild 6 gånger/s, som regeln säger.
 
 ```bash
-bash produktion/youtube/prenumerera/render.sh sv      # eller en, de, pl; en mapp som andra argument (standard ny/)
+bash produktion/youtube/prenumerera/render.sh sv      # eller en, de, pl; en mapp som andra argument (standard ny/); --kvall ger kvällsljus (prenumerera-kvall.mp4, God natt-mixen)
 ```
 
 Skriptet lägger filmen och effektfilen i `ny/`; flytta dem hit när de är godkända. `index.html` är den äldre HTML-scenen (2026-11-25, gräs och moln ur sångintro v1) och ligger kvar som förlaga; de äldre filmerna ligger i iCloud (`Flytt/Lilla Kritan/Repo-filmer/produktion/youtube/prenumerera/`). Publicerade avsnitt rörs inte.

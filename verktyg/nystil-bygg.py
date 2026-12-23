@@ -10,13 +10,16 @@ Handinställda tal står i figurens "egna" i json-filen. De rörs aldrig här oc
   "rot":  {"leg-l": [y0, y1]}            roten byggs om från raden y0 (allt därunder är orört) med kritan i raderna y0–y1
   "rena": {"tail": [x0, y0, x1, y1]}     svarta prickar i rutan byts mot färgen bredvid
   "tofs": {"tail": [x, y, r]}            rund svans: bara tofsen inom r px blir kvar, och rester av kroppens mörka kant på den blir tofsens färg
+  "lagg": {"arm-l": [[x0, y0, x1, y1, …]]}  rester av prickar och skarvar i rutan täcks med lemmens egen krita: … = dx (samma rad, dx px åt sidan, konturen
+                                         ritas om) eller x, y, n (en ren ruta på n px). Gäller också -fram och -klapp
+  "bort": {"tail": [[x0, y0, x1, y1]]}   en rest av kroppens kant i rutan tas bort ur delen
   "klapp": 60                            handens kopia (-klapp) tonas ut precis före handen, så många px från axeln, så att armens vita kant inte syns på magen"""
 import json, re, shutil, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from scipy.ndimage import binary_dilation, distance_transform_edt
+from scipy.ndimage import binary_dilation, distance_transform_edt, gaussian_filter
 sys.path.insert(0, str(Path(__file__).parent))
 from benrot import forlang
 from kritskugga import main as skugga
@@ -32,6 +35,19 @@ def rena(a, x0, y0, x1, y1):
 def tofs(a, x, y, r):
     a = a.copy(); yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]; ljus = (a[..., 3] > 250) & (a[..., 0] > 230) & (a[..., 2] < 235) & (a[..., 2] > 190)
     a[binary_dilation((a[..., 3] > 0) & (a[..., 0] < 180), iterations=3) & (a[..., 3] > 0) & (a[..., 2] < 235), :3] = np.median(a[ljus][:, :3], axis=0); a[..., 3] = a[..., 3] * np.clip(r + .5 - np.hypot(xx - x, yy - y), 0, 1)
+    return a
+
+def lagg(a, ruta, form):
+    """Lagar en ruta inne i en lem. form = hela delens bild (alfa och vit kant): bara färgen innanför kanten ändras, så -fram och -klapp får samma lagning"""
+    x0, y0, x1, y1, *kalla = ruta; a = a.copy(); H, W = a.shape[:2]; yy, xx = np.mgrid[y0:y1, x0:x1]; ute = form[..., 3] < 128
+    kant = ute | ((form[..., :3].min(-1) > 215) & (distance_transform_edt(~ute) < 13)); djup = distance_transform_edt(~kant); inne = djup > 0; f = a[..., :3].astype(float)
+    if len(kalla) == 1: ny = f[yy, xx + kalla[0]]                                                             # samma rad, dx px åt sidan
+    else: px, py, n = kalla; ny = f[py + np.abs((yy - y0) % (2 * n) - n), px + np.abs((xx - x0) % (2 * n) - n)]   # en ren ruta n px, speglad
+    if len(kalla) == 1:                                                                                       # konturen ritas om i lemmens egen färg
+        ram = (djup > 1) & (djup < 5); ram[y0:y1, x0:x1] = False; ram[:y0] = ram[y1:] = False; k = np.clip((6.5 - djup[y0:y1, x0:x1]) / 3, 0, 1)[..., None] * .8
+        if ram.any(): ny = ny * (1 - k) + np.median(f[ram], 0) * k
+    w = np.zeros((H, W)); w[y0 + 3:y1 - 3, x0 + 3:x1 - 3] = 1; w = (gaussian_filter(w, 1.5) * inne)[y0:y1, x0:x1, None]
+    a[y0:y1, x0:x1, :3] = a[y0:y1, x0:x1, :3] * (1 - w) + ny * w
     return a
 
 def bygg(m, gammal):
@@ -65,6 +81,16 @@ def bygg(m, gammal):
         for s, (y0, y1) in rot.items(): Image.fromarray(forlang(las(bild(f'{ben}-{s}')), y0, y1)).save(Path(tmp) / f'{namn}-{ben}-{s}.png')
         for d, ruta in egna.get('rena', {}).items(): f = Path(tmp) / f'{namn}-{d}.png'; Image.fromarray(rena(las(f), *ruta)).save(f)
         for d, c in egna.get('tofs', {}).items(): f = Path(tmp) / f'{namn}-{d}.png'; Image.fromarray(tofs(las(f), *c)).save(f)
+        for d, rutor in egna.get('bort', {}).items():
+            f = Path(tmp) / f'{namn}-{d}.png'; b = las(f).copy()
+            for x0, y0, x1, y1 in rutor: b[y0:y1, x0:x1, 3] = 0
+            Image.fromarray(b).save(f)
+        for d, rutor in egna.get('lagg', {}).items():
+            form = las(Path(tmp) / f'{namn}-{d}.png')
+            for f in Path(tmp).glob(f'{namn}-{d}*.png'):
+                b = las(f)
+                for r in rutor: b = lagg(b, r, form)
+                Image.fromarray(b).save(f)
         for s in 'lr' if 'klapp' in egna else '':
             f = Path(tmp) / f'{namn}-arm-{s}-klapp.png'; a = las(f).copy(); px, py = pkt(f'arm-{s}'); yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]
             v = np.radians(t[f'arm-{s}']['v']); d = -(xx - px) * np.sin(v) + (yy - py) * np.cos(v); a[..., 3] = a[..., 3] * np.clip((d - egna['klapp']) / 12 + 1, 0, 1); Image.fromarray(a).save(f)

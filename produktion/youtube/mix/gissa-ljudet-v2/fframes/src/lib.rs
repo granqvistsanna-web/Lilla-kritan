@@ -50,7 +50,7 @@ struct DelData { fil: String, roll: String, vrid: Option<[f32; 2]>, #[serde(defa
 #[derive(Deserialize)]
 struct SakData {
     storlek: [f32; 2], bbox: [f32; 4], form: String, kontur: String, bredd: f32, fyll: String, fyllbredd: f32, delar: Vec<DelData>,
-    #[serde(default)] ogon: Vec<[f32; 3]>, #[serde(default)] ogonvita: bool, mun: Option<[f32; 3]>, #[serde(default)] kinder: Vec<[f32; 3]>, kind_farg: Option<String>,
+    #[serde(default)] ogon: Vec<[f32; 3]>, #[serde(default)] ogonvita: bool, mun: Option<[f32; 3]>, #[serde(default)] nasa: Vec<[f32; 4]>, nas_farg: Option<String>, #[serde(default)] kinder: Vec<[f32; 3]>, kind_farg: Option<String>,
     siluett: Option<String>, siluettfarg: Option<String>,
     riktning: f32, #[serde(default)] hjulklipp: Vec<[f32; 3]>, propeller: Option<[f32; 3]>,
 }
@@ -102,6 +102,10 @@ fn sak_info(sak: &str) -> (&'static str, u32, &'static str, Liv) {
         "tag" => ("fordon/tag", 3, "tag-tjoff", Kor { bana: vec![(4.0, 1150.)].into_iter().map(|(a, b)| (a, b, None, false)).collect(), ljud: Some("tuff-tuff") }),
         "bat" => ("fordon/bat", 4, "bat-tut", Flyta { bana: vec![(1.8, 0.), (3.0, 1100.)], ljud: "vagor" }),
         "cykel" => ("fordon/cykel", 1, "cykelklocka", Kor { bana: vec![(3.4, 1100., None, false)], ljud: None }),
+        // resa-mixen (../resa-mix/plan.md)
+        "orm" => ("savannen/orm", 3, "gissa-orm", ga(1.6, 3., 1.5, 4.5, 0, "glid")),
+        "flodhast" => ("savannen/flodhast", 2, "gissa-flodhast", ga(1.9, 10., 3., 5., 0, "steg-stor")),
+        "valross" => ("savannen/valross", 5, "gissa-valross", ga(1.7, 16., 3., 5., 0, "steg-stor")),
         _ => panic!("okänd sak {sak}"),
     }
 }
@@ -515,6 +519,9 @@ impl GissaLjud {
         }).collect();
         let kind_farg = self.sak.kind_farg.clone().unwrap_or("#EFA3A8".into());
         let kinder: Vec<Svgr<'a>> = self.sak.kinder.iter().map(|&[x, y, r]| fframes::svgr!(<circle cx={x} cy={y} r={r} fill={kind_farg.clone()} opacity="0.75" />)).collect();
+        // näsborrarna: [x, y, rx, ry]
+        let nas_farg = self.sak.nas_farg.clone().unwrap_or("#6B3A2E".into());
+        let nasa: Vec<Svgr<'a>> = self.sak.nasa.iter().map(|&[x, y, a, b]| fframes::svgr!(<ellipse cx={x} cy={y} rx={a} ry={b} fill={nas_farg.clone()} />)).collect();
         let mun = self.sak.mun.map(|[x, y, b]| fframes::svgr!(<path d={format!("M{} {y} Q{x} {} {} {y}", x - b / 2., y + b * 0.42, x + b / 2.)}
             fill="none" stroke={if self.sak.ogonvita { "#FFFDF7" } else { "#2B1D1D" }} stroke-width={b * 0.13} stroke-linecap="round" />)).unwrap_or(Svgr::empty());
         // planets propeller: två grå blad som trycks ihop när de snurrar, navet framför
@@ -524,7 +531,7 @@ impl GissaLjud {
             fframes::svgr!(<g><rect x={px - 16.} y={py - hh} width="32" height={2. * hh} rx="16" fill="#8F9198" stroke="#fff" stroke-width="12" paint-order="stroke" />
                 <circle cx={px} cy={py} r="30" fill="#C9CBD0" stroke="#fff" stroke-width="10" paint-order="stroke" /></g>)
         }).unwrap_or(Svgr::empty());
-        fframes::svgr!(<g>{delar}{hjulklipp}{kinder}{ogon}{mun}{prop}</g>)
+        fframes::svgr!(<g>{delar}{hjulklipp}{kinder}{nasa}{ogon}{mun}{prop}</g>)
     }
 }
 

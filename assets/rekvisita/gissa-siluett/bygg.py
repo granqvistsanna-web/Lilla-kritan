@@ -18,14 +18,15 @@ HAR = Path(__file__).resolve().parent
 sys.path.insert(0, str(HAR.parents[2] / 'verktyg')); sys.dont_write_bytecode = True
 from kritsiluett import kritsiluett, farg_for   # utseendet är låst där (skill: kritsiluett)
 KANT = 0.016   # vit kant, andel av sakens storlek (medel av bredd och höjd)
-ORDNING = 'ko gris far hast hona anka katt hund groda mus bi uggla traktor bil buss tag bat flygplan cykel'.split()
+ORDNING = 'ko gris far hast hona anka katt hund groda mus bi uggla traktor bil buss tag bat flygplan cykel orm flodhast valross'.split()
 
 def klipp(f, rand=3.5):
     """violett botten -> (rgb, alfa). Kantens färg tas rand px in, så inget violett blir kvar."""
     a = np.asarray(Image.open(f).convert('RGB')).astype(np.float32)
     K = np.median(np.concatenate([a[:15].reshape(-1, 3), a[-15:].reshape(-1, 3)]), 0)
     d = np.linalg.norm(a - K, axis=-1)
-    spill = (a[..., 2] - a[..., 1] > 55) & (a[..., 0] - a[..., 1] > 15) & (d < 130)   # violett i smala glipor
+    gron = K[1] > K[2]   # grön botten för lila djur (flodhästen)
+    spill = (a[..., 1] - a[..., [0, 2]].max(-1) > 25 if gron else (a[..., 2] - a[..., 1] > 55) & (a[..., 0] - a[..., 1] > 15)) & (d < 130)   # bottnens färg i smala glipor
     bg = nd.binary_opening(d < 45); bg |= spill & nd.binary_dilation(bg, iterations=10); l, n = nd.label(bg)
     bg = np.isin(l, 1 + np.flatnonzero(nd.sum(bg, l, range(1, n + 1)) > 150))
     al = np.where(nd.binary_dilation(bg, iterations=4), np.clip((d - 28) / 67, 0, 1), 1.); al[bg] = 0
@@ -36,6 +37,7 @@ def klipp(f, rand=3.5):
     med = np.dstack([cv2.medianBlur(a[..., i].clip(0, 255).astype(np.uint8), 11) for i in range(3)]).astype(np.float32)
     x = a - med; lila = (al > 0) & (x[..., 2] > 14) & (x[..., 1] < 4) & (a[..., 2] - a[..., 1] > -60)   # violetta stänk från botten: blåare och mindre gröna än omgivningen
     lila |= (al > 0) & (a[..., 2] > a[..., 0] - 4) & (a[..., 2] - a[..., 1] > 22) & (a[..., 0] - a[..., 1] > 8)
+    if gron: lila = (al > 0) & (a[..., 1] > a[..., [0, 2]].max(-1) + 4)
     lila = nd.binary_dilation(lila, iterations=1) & (al > 0)
     return fyll(a, (al > .5) & ~lila, lila), al
 
@@ -140,7 +142,7 @@ def gor(namn, s):
     fel = np.abs(a[..., :3] * a[..., 3:] / 255 - b[..., :3] * b[..., 3:] / 255).max(-1) > 60
     print(f'{namn}: {W}x{H}, kant {r:.1f} px, {1 + len(bakom) + len(hjul) + len(fram)} lager, {fel.sum()} px skiljer', flush=True)
     ut = dict(delar=bakom + [k] + hjul + fram, storlek=[W, H], hel=f'gissa-siluett/cut/{namn}.png', siluett=f'gissa-siluett/siluett/{namn}.png', kant=round(r, 1), kontur=banor(al))
-    return {**ut, **{k: s[k] for k in ['ogon', 'ogonvita', 'mun', 'kinder', 'kind_farg', 'detaljer', 'propeller', 'oglock'] if k in s}, 'riktning': 1}
+    return {**ut, **{k: s[k] for k in ['ogon', 'ogonvita', 'mun', 'nasa', 'nas_farg', 'kinder', 'kind_farg', 'detaljer', 'propeller', 'oglock'] if k in s}, 'riktning': 1}
 
 def oversikt():
     """per sak: siluetten, färgbilden"""
@@ -162,6 +164,7 @@ def rita(im, s):
     """ansiktet, ungefär som filmen ritar det"""
     d = ImageDraw.Draw(im)
     for x, y, r in s.get('kinder', []): d.ellipse([x - r, y - r * .8, x + r, y + r * .8], fill=s.get('kind_farg', '#EE8C95'))
+    for x, y, a, b in s.get('nasa', []): d.ellipse([x - a, y - b, x + a, y + b], fill=s.get('nas_farg', '#6B3A2E'))
     for x, y, r in s.get('ogon', []):
         if s.get('ogonvita'): d.ellipse([x - r * 1.7, y - r * 1.7, x + r * 1.7, y + r * 1.7], fill='white')
         d.ellipse([x - r * .85, y - r, x + r * .85, y + r], fill='#2A2421'); d.ellipse([x + r * .05, y - r * .65, x + r * .5, y - r * .2], fill='white')

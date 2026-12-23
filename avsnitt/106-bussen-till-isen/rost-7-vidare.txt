@@ -1,0 +1,4 @@
+10-nu-aker-vi-2  [cheerful] Vi åker vidare!
+16-nu-aker-vi-3  [happy] Bussen rullar igen!
+34-nu-aker-vi-5  [warm] [cheerful] Då åker vi lite till!
+42-nu-aker-vi-6  [excited] [warm] Snart är vi framme!

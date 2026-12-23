@@ -61,8 +61,9 @@ const ui = d => iTeckning(d, ...UL), so = d => iTeckning(d, ...SOL.slice(1)), ug
 const solK = await (await fetch('/assets/rekvisita/sol-gul/cut/sol-gul-kontur.json')).json();
 const SAKER = {
   // solen är den som kritan ritar fel, högt till höger på väggen (ingen markskugga); först i listan, så att den hamnar längst bak
-  sol: { platta: ['#8FC5EA', 30, 430, 0.09], fragaVid: 'stralar', fraga: 'p-vad-blir', lang: 'p-sol', bild: SOL, ingenSkugga: true,
-    streck: [['kontur', so(solK.d), '#E39A12', 15, 4.0], ['stralar', so(solK.detaljer.join(' ')), '#E39A12', 20, 4.2]] },
+  sol: { platta: ['#8FC5EA', 30, 430, 0.09], fragaVid: 'stral-0', fraga: 'p-vad-blir', lang: 'p-sol', bild: SOL, ingenSkugga: true,
+    streck: [['kontur', so(solK.d), '#E39A12', 15, 4.0], // kritan ritar bara cirkeln; strålarna växer ut av sig själva medurs när kritan har gått (Sanna 2026-12-23). Sjunde värdet = växer själv
+      ...solK.detaljer.map((d, i) => ['stral-' + i, so(d), '#E39A12', 20, 1.1, undefined, true])] },
   uggla: { rigg: 'ugglan-ulla', riggSkala: UQ, platta: ['#9ED6B8', -15, 600, -0.08], fragaVid: 'skivor', fraga: 'p-vem', lang: 'p-uggla', berom: 'p-uggla-u',
     streck: [['kontur', await kontur('karaktarer/ugglan-ulla/premium/cut/ulla-faceless', ...UL), '#9A5A2A', 15, 5.5],
       ['vingar', ui('M292 520 Q205 555 185 612 Q240 602 292 592 M732 520 Q819 555 839 612 Q784 602 732 592'), '#9A5A2A', 12, 0.8],
@@ -182,9 +183,9 @@ const KOMPIS = [345, 700, 0.95];                                  // ugglan till
 const RITA_SOL = [1250, 375, 0.95], SOL_UPP = -420;                // solen högt till höger, går upp ur bild
 const UGN_P = [1000, GOLVF0 - 250, 1.0], UGQ = 440 / 878, ugnY = y => GOLVF0 - (888 - y) * UGQ, GALLER = 645;   // ugnens px → scenens; gallret i ugnen
 const PLAT_P = [672, 954, 1], PLAT_FRAMFOR = [UGN_P[0], ugnY(712), 1], PLAT_INNE = [UGN_P[0], ugnY(GALLER), 0.88];
-const UTTER_P = [1634, GOLVF0 - 250, 1.0], UTTER_AT = [1588, GOLVF0 - 250, 1.0], UTTER_TITT = 2010, UTTER_GOMD = 2320;   // titt: nosen och ansiktet syns vid högra kanten
+const UTTER_P = [1634, GOLVF0 - 250, 1.0], UTTER_AT = [1556, GOLVF0 - 250, 1.0], UTTER_TITT = 2030, UTTER_GOMD = 2225;   // titt: nosen och ansiktet syns vid högra kanten
 const LUTA_FRAM = { luta: 3, boj: 6 };   // ugglan böjer sig fram över plåten
-const BULLE_UTTER = [1266, 962];         // där utterns bulle landar: på golvet mellan ugnen och uttern, under nosen
+const BULLE_UTTER = [1290, 962];         // där utterns bulle landar: på golvet mellan ugnen och uttern, under nosen
 const plat = { kf: [], bagar: [] }, BULLX = [195, 480, 765], BULLY = 226, BULLB = 292;   // bullarnas mitt och nederkant i plåtens bild, och bredden
 await Promise.all(['bakplat/cut/bakplat', 'kanelbulle/cut/kanelbulle-v3', 'ugn/cut/ugn-utan-lucka', 'ugn/cut/ugn-lucka'].map(f => ladda(`assets/rekvisita/${f}.png`)));
 const DEG = await (async () => {   // degbullen: samma bild ljust tonad (samma form, så att den kan tona över till den gyllene)
@@ -355,7 +356,10 @@ const lageKf = (s, t) => { const kf = s.kf, i = kf.findIndex(k => k[0] > t); ret
 const ritaSak = (s, t, lage = MITT) => {   // strecken i följd från t; returnerar när sista strecket är klart
   s.kf.push([0, ...lage]); s.syns = t - 0.1;
   const tempo = s.tempo ?? TEMPO;
-  for (const x of s.streck) { s.T[x[0]] = [t, t + x[4] * tempo]; t += x[4] * tempo + MELLAN; }
+  for (const x of s.streck) if (!x[6]) { s.T[x[0]] = [t, t + x[4] * tempo]; t += x[4] * tempo + MELLAN; }
+  const sj = s.streck.filter(x => x[6]), v = t - MELLAN + 0.9;   // strecken som växer själva: börjar när kritan har glidit ut ur bild
+  sj.forEach((x, i) => { s.T[x[0]] = [v + i * 0.09, v + i * 0.09 + x[4]]; });
+  if (sj.length) { fxf(v, 'glitter/glitter-1', 0.35); return v + (sj.length - 1) * 0.09 + sj[0][4]; }
   return t - MELLAN;
 };
 
@@ -527,38 +531,131 @@ t = sag(t + 1.1, 'n-tack') + 0.2; kSvar(t, 'ja'); t += 1.4;
 
 // 6. Ord 3: uttern. Snus, snus utanför bild. Nosen tittar in vid högra kanten, drar sig tillbaka och tittar in igen (frågan och pausen, kritan ritar inte).
 //    Sedan tassar uttern in åt vänster och stannar till höger om ugnen. Ugglan bjuder på en bulle, som hoppar i en båge ÖVER ugnen.
+
+// ---------- uttern som mesh (Sanna 2026-12-23: "improve mesh animation od utter") ----------
+// Kroppen (huvud, rygg och svans i ett stycke) och fyra ben (rekvisita/utter/delar.py) ritas i ett nät på en canvas: varje punkt i bilden flyttas av
+// kroppens form (uForm), och benen glider mjukt över från kroppen till tassen, som står still på golvet. Den vita kanten läggs runt den färdiga formen.
+// Allt i utterns egna bildpixlar (987 × 585, vänd åt vänster) och räknat ur t, så att render(t) alltid ger samma bild.
+const UM = [-150, -170, 1290, 800], UKANT = 15, uQ = UTTER[3] / UTTER[2], uTR = new DOMMatrix().translate(-UTTER[1] * uQ / 2, UTTER[4] - UTTER[3]).scale(uQ), uTRI = uTR.inverse();
+const mjukt = k => { k = clamp(k); return k * k * (3 - 2 * k); };
+const vridP = ([x, y], v, px, py) => { const a = v * Math.PI / 180, c = Math.cos(a), n = Math.sin(a), dx = x - px, dy = y - py; return [px + dx * c - dy * n, py + dx * n + dy * c]; };
+const uBild = Object.fromEntries(await Promise.all(['ff', 'fb', 'kropp', 'bf', 'bb'].map(async n => { const im = new Image(); im.src = `/assets/rekvisita/utter/cut/utter-${n}.png`; await im.decode();
+  const c = document.createElement('canvas'); c.width = 987; c.height = 585; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); const a = x.getImageData(0, 0, 987, 585).data, S = n === 'kropp' ? 24 : 15, rutor = [];
+  for (let j = 0; j * S < 585; j++) for (let i = 0; i * S < 987; i++) { let har = false;   // bara rutor med något i
+    for (let yy = j * S; yy < Math.min(585, (j + 1) * S) && !har; yy += 2) for (let xx = i * S; xx < Math.min(987, (i + 1) * S); xx += 2) if (a[(yy * 987 + xx) * 4 + 3] > 0) { har = true; break; }
+    if (har) rutor.push([i, j]); }
+  return [n, { c, S, rutor }]; })));
+// En triangel (som meshTri i verktyg/rigg-mesh.js): klipp till målet, 0,7 px större så att inga sömmar syns, och avbilda källan dit.
+const uTri = (ctx, img, s0, s1, s2, d0, d1, d2) => {
+  const cx = (d0[0] + d1[0] + d2[0]) / 3, cy = (d0[1] + d1[1] + d2[1]) / 3, ut = ([x, y]) => { const l = Math.hypot(x - cx, y - cy) || 1; return [x + 0.7 * (x - cx) / l, y + 0.7 * (y - cy) / l]; };
+  const u1 = [s1[0] - s0[0], s1[1] - s0[1]], u2 = [s2[0] - s0[0], s2[1] - s0[1]], v1 = [d1[0] - d0[0], d1[1] - d0[1]], v2 = [d2[0] - d0[0], d2[1] - d0[1]], det = u1[0] * u2[1] - u2[0] * u1[1];
+  const a = (v1[0] * u2[1] - v2[0] * u1[1]) / det, c = (v2[0] * u1[0] - v1[0] * u2[0]) / det, b = (v1[1] * u2[1] - v2[1] * u1[1]) / det, d = (v2[1] * u1[0] - v1[1] * u2[0]) / det;
+  ctx.save(); ctx.beginPath(); ctx.moveTo(...ut(d0)); ctx.lineTo(...ut(d1)); ctx.lineTo(...ut(d2)); ctx.closePath(); ctx.clip();
+  ctx.transform(a, b, c, d, d0[0] - a * s0[0] - c * s0[1], d0[1] - b * s0[0] - d * s0[1]); ctx.drawImage(img, 0, 0); ctx.restore(); };
+const uNat = (ctx, { c, S, rutor }, form) => { const V = {}, p = (i, j) => V[i + ',' + j] ??= form([i * S, j * S]), k = (i, j) => [i * S, j * S];
+  for (const [i, j] of rutor) { uTri(ctx, c, k(i, j), k(i + 1, j), k(i + 1, j + 1), p(i, j), p(i + 1, j), p(i + 1, j + 1)); uTri(ctx, c, k(i, j), k(i + 1, j + 1), k(i, j + 1), p(i, j), p(i + 1, j + 1), p(i, j + 1)); } };
+// Kroppens form ur läget L: nosen, hakan och öronen för sig, huvudet runt nacken, svansen i en båge, ryggen som en våg, och hela kroppen.
+const klocka = (x, y, px, py, s) => Math.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * s * s));
+const uForm = L => ([x, y]) => {
+  const n = klocka(x, y, 66, 160, 34), h = klocka(x, y, 92, 252, 40), o = klocka(x, y, 320, 58, 24) + klocka(x, y, 98, 42, 20);
+  let p = [x - 0.4 * L.nos * n + L.ora * o, y - L.nos * n + L.haka * h];
+  const w = mjukt((-0.594 * (x - 255) - 0.805 * (y - 222) + 115) / 150);   // 0 vid bogen, 1 från kinden och framåt: halsen böjs mjukt däremellan
+  p = vridP(p, L.hv * w, 320, 250); p[0] += L.hx * w; p[1] += L.hy * w;
+  { const d = [0.864, 0.504], P = [772, 388], LS = 208, th = L.sv * Math.PI / 180, vx = p[0] - P[0], vy = p[1] - P[1], s = vx * d[0] + vy * d[1], q = -vx * d[1] + vy * d[0];
+    if (s > 0 && x > 700 && Math.abs(th) > 1e-4) { const ph = th * Math.min(s, LS) / LS, R = LS / th, ex = Math.max(0, s - LS), c = Math.cos(ph), si = Math.sin(ph), a = R * si + ex * c - q * si, b = R * (1 - c) + ex * si + q * c;
+      p = [P[0] + a * d[0] - b * d[1], P[1] + a * d[1] + b * d[0]]; } }
+  p[1] += L.vag * Math.sin(L.fas - x * 0.0085) - L.rygg * Math.exp(-(((x - 540) / 175) ** 2)) * clamp((500 - y) / 340) + L.bog * mjukt((560 - x) / 330);
+  p = vridP(p, L.v, 500, 560); return [p[0] + L.dx, p[1] + L.dy]; };
+const UBEN = { ff: [432, 505], fb: [432, 502], bf: [440, 515], bb: [440, 515] }, UTASS = { ff: [262, 535], fb: [575, 530], bf: [350, 555], bb: [665, 550] };   // var benet börjar följa tassen, och tassens häl
+// Ett exemplar av uttern i gruppen g: canvasen och ansiktets delar (flyttas med huvudet)
+const uArk = document.createElement('canvas'), uVit = document.createElement('canvas'); for (const c of [uArk, uVit]) { c.width = UM[2]; c.height = UM[3]; }
+function utterMesh(g, delar) {
+  const fo = el('foreignObject', { x: UM[0], y: UM[1], width: UM[2], height: UM[3], transform: `matrix(${[uTR.a, uTR.b, uTR.c, uTR.d, uTR.e, uTR.f].join(' ')})` }, g), cv = document.createElement('canvas'); cv.width = UM[2]; cv.height = UM[3]; cv.style.display = 'block'; fo.appendChild(cv);
+  const ansikte = [el('g', {}, g), el('g', {}, g)]; delar.forEach((e, i) => ansikte[i < 5 ? 0 : 1].appendChild(e));   // 0: prickarna, munnen och morrhåren, 1: ögonen
+  const ctx = cv.getContext('2d'), a = uArk.getContext('2d'), v = uVit.getContext('2d');
+  return P => { const F = uForm(P.L);
+    a.setTransform(1, 0, 0, 1, 0, 0); a.clearRect(0, 0, UM[2], UM[3]); a.setTransform(1, 0, 0, 1, -UM[0], -UM[1]);
+    for (const n of ['ff', 'fb', 'kropp', 'bf', 'bb']) uNat(a, uBild[n], n === 'kropp' ? F : p => { const [y0, y1] = UBEN[n], k = mjukt((p[1] - y0) / (y1 - y0)), A = F(p); if (!k) return A;
+      const [dx, upp, lut] = P.fot[n], T = vridP(p, lut, ...UTASS[n]); return [lerp(A[0], T[0] + dx, k), lerp(A[1], T[1] - upp, k)]; });
+    v.globalCompositeOperation = 'source-over'; v.clearRect(0, 0, UM[2], UM[3]); v.drawImage(uArk, 0, 0); v.globalCompositeOperation = 'source-in'; v.fillStyle = '#fff'; v.fillRect(0, 0, UM[2], UM[3]);
+    ctx.clearRect(0, 0, UM[2], UM[3]); for (let i = 0; i < 32; i++) ctx.drawImage(uVit, UKANT * Math.cos(i * Math.PI / 16), UKANT * Math.sin(i * Math.PI / 16)); for (let i = 0; i < 12; i++) ctx.drawImage(uVit, 7 * Math.cos(i * Math.PI / 6), 7 * Math.sin(i * Math.PI / 6));
+    ctx.drawImage(uArk, 0, 0);
+    [[[80, 195], [180, 195], [110, 235]], [[108, 112], [192, 114], [150, 160]]].forEach(([p, q, r], i) => { const [p1, q1, r1] = [p, q, r].map(F);   // den rörelse huvudet har just där
+      const S = new DOMMatrix([q[0] - p[0], q[1] - p[1], r[0] - p[0], r[1] - p[1], p[0], p[1]]).inverse(), M = uTR.multiply(new DOMMatrix([q1[0] - p1[0], q1[1] - p1[1], r1[0] - p1[0], r1[1] - p1[1], p1[0], p1[1]])).multiply(S).multiply(uTRI);
+      ansikte[i].setAttribute('transform', `matrix(${[M.a, M.b, M.c, M.d, M.e, M.f].map(k => k.toFixed(4)).join(' ')})`); }); };
+}
+const uAnsikte = [...utter.liv.children].filter(e => e.tagName !== 'image'); utter.liv.replaceChildren(); utter.delEl = [];
+const utterNat = utterMesh(utter.liv, uAnsikte);
+
+// Gången (som renens i R): tassarna sätts i en i taget (bak, fram, andra sidan bak, fram) och står still på golvet tills de lyfts igen, kroppen glider över dem.
+const UGANG = [], USTEG = { bb: [], bf: [], fb: [], ff: [] };
+const jamn = (k, r = 0.2) => { k = clamp(k); return k < r ? k * k / (2 * r * (1 - r)) : k > 1 - r ? 1 - (1 - k) ** 2 / (2 * r * (1 - r)) : (k - r / 2) / (1 - r); };
+const uX = (g, t) => lerp(g[2], g[3], jamn((t - g[0]) / (g[1] - g[0]))), utterLage = t => { const l = lage(utter, t), g = UGANG.find(g => t >= g[0] && t < g[1]); return g ? [uX(g, t), l[1], l[2]] : l; };
+function utterGang(a, b, x1, cykel) {
+  const g = [a, b, lageKf(utter, a)[0], x1, cykel], sving = 0.42 * cykel; UGANG.push(g); flytta(utter, a, x1, UTTER_P[1], 1, b - a);
+  Object.values(USTEG).forEach((steg, i) => { let fot = g[2], t0 = a + 0.02 + i * cykel / 4;
+    for (; Math.abs(fot - x1) > 0.5; t0 += cykel) { const till = t0 + cykel > b + 0.1 ? x1 : uX(g, Math.min(b, t0 + sving + (cykel - sving) / 2)); steg.push([t0, t0 + sving, fot, till]); fot = till; } });
+  return b; }
+const utterFot = (n, t) => { const steg = USTEG[n], i = steg.findLastIndex(s => s[0] <= t), x = utterLage(t)[0];   // [avstånd från platsen under kroppen, lyft, tassens lutning], i bildens px och grader
+  const g = UGANG.findLast(g => t >= g[0]); if (!g) return [0, 0, 0];
+  if (i < 0 || steg[i][0] < g[0]) return [(g[2] - x) / uQ, 0, 0];
+  const [a, b, x0, x1] = steg[i], k = clamp((t - a) / (b - a)); return [(lerp(x0, x1, inUt(k)) - x) / uQ, 24 * Math.sin(Math.PI * k), -Math.sign(x1 - x0) * -16 * Math.sin(2 * Math.PI * k) * (k < 0.5 ? 1 : 0.5)]; };
+function utterLut(t) {   // läget: allt i bildens px och grader (hv − = nosen ner, sv − = svansen upp)
+  const S = (sek, f = 0) => Math.sin(t * 2 * Math.PI / sek + f), L = { dx: 0, dy: -1.5 * S(3.6), v: 0, hv: 1.3 * S(4.3), hx: 0, hy: 0, sv: 4 * S(2.6), nos: 0, haka: 0, ora: 0, vag: 0, fas: 0, rygg: 3 * S(3.6, 0.6), bog: 0 };
+  for (const [a, b, x0, x1, cy] of UGANG) { if (t < a - 0.3 || t > b + 0.8) continue;
+    const e = inUt(clamp((t - a) / 0.3)) * inUt(clamp((b - t) / 0.35)), f = 2 * Math.PI * (t - a) / cy, r = Math.sign(x0 - x1);   // r: 1 framåt, −1 när den backar
+    L.fas = r * f; L.vag += 9 * e; L.dy += 4 * e * Math.sin(2 * f) + 7 * bage((t - a + 0.25) / 0.4); L.rygg += 7 * e * Math.sin(f + 0.8);
+    L.hy -= 5 * e * Math.sin(r * f - 2.2); L.hv += 2.2 * e * Math.sin(2 * f - 1.2) - r * 4 * bage((t - b + 0.1) / 0.6); L.dx -= r * 9 * bage((t - b + 0.12) / 0.55);   // huvudet hålls stilla över vågen; mjukt stopp
+    L.sv += -5 * e + 9 * e * Math.sin(f - 2.4) - 7 * bage((t - b) / 0.7); }
+  for (const [t0, typ, t1] of utter.levande) { const d = t - t0; if (d < 0) continue;
+    const e = t1 === undefined ? 0 : inUt(clamp(d / 0.5)) * inUt(clamp((t1 - t) / 0.5));
+    if (typ === 'nosa' && t < t1) { L.hv += 5 * e + 1.6 * e * Math.sin(d * 2 * Math.PI / 1.1); L.nos += 9 * e * Math.max(0, Math.sin(d * 2 * Math.PI / 0.36)); L.hy -= 5 * e; L.ora += 3 * e * Math.sin(d * 2 * Math.PI / 0.72); }   // nosen upp och ner i luften
+    if (typ === 'vicka' && d < 1.8) { const n = clamp(d / 0.2) * (1 - inUt(clamp(d / 1.7))); L.hv += 5 * n * Math.sin(d * 2 * Math.PI / 0.7); L.sv += -8 * n + 14 * n * Math.sin(d * 2 * Math.PI / 0.36); L.rygg += 7 * n * Math.sin(d * 2 * Math.PI / 0.7 - 1); }   // glad: nickar och viftar på svansen
+    if (typ === 'gunga') { const x = (t - MUSIK_DISCO - 0.1) / B, s = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), ner = (1 + Math.cos(2 * Math.PI * x)) / 2;   // discot: tyngden på slaget, huvudet och svansen följer efter
+      L.dx += 13 * e * s; L.dy += 9 * e * ner; L.rygg += 9 * e * (0.5 - ner); L.hv += 5 * e * Math.sin(Math.PI / 2 * Math.cos(Math.PI * (x - 0.22))); L.sv += 12 * e * Math.sin(Math.PI / 2 * Math.cos(Math.PI * (x - 0.4))); }
+    if (typ === 'at') { const k = mjukt(d / 0.65) * mjukt((t1 - t) / 0.7); let bett = 0, tugg = 0;   // äter: frambenen böjs, huvudet ner till bullen, upp en bit och tuggar
+      TUGGOR.forEach(([a], i) => { const slut = i < 2 ? TUGGOR[i + 1][0] - 0.55 : a + 1.0; bett = Math.max(bett, mjukt((t - a + 0.45) / 0.4) * (1 - mjukt((t - a - 0.1) / 0.45))); tugg += t > a + 0.2 && t < slut ? mjukt((t - a - 0.2) / 0.2) * mjukt((slut - t) / 0.3) * Math.max(0, Math.sin((t - a - 0.2) * 2 * Math.PI / 0.4)) : 0; });
+      const n = t < TUGGOR[0][0] ? 0 : t < TUGGOR[1][0] ? 1 : 2; L.bog += k * (34 + (24 + 6 * n) * bett); L.hv -= k * (22 + (14 + 4 * n) * bett) - 1.5 * k * tugg; L.hy += k * (4 + 20 * n) * bett; L.haka += 9 * k * tugg; L.rygg += 9 * k; L.sv -= k * (6 - 4 * bett); L.dx -= 8 * k; } }
+  for (const h of utter.hopp) { const d = t - h; if (d < -0.25 || d > 1) continue;   // hoppet: niger, ryggen sträcks i luften, landar mjukt
+    L.dy += 15 * bage((d + 0.24) / 0.27) + 13 * bage((d - 0.42) / 0.34); L.rygg += 14 * bage(d / 0.45) - 8 * bage((d - 0.42) / 0.4); L.hv += 5 * bage(d / 0.4) - 6 * bage((d - 0.44) / 0.42); L.sv += -10 * bage((d - 0.05) / 0.45) + 9 * bage((d - 0.45) / 0.4); }
+  return L; }
+function utterPose(t) {
+  const L = utterLut(t), fore = utterLut(t - 0.13), ryck = d => 5 * Math.sin(Math.PI * clamp(d / 0.16)) * (d < 0.16 ? 1 : 0); L.sv += clamp(0.5 * (fore.dy - L.dy) + 0.5 * (fore.v - L.v), -8, 8); L.ora += clamp(0.5 * (fore.hv - L.hv), -5, 5) + ryck(t % 4.3 - 1.4);   // svansen och öronen kommer lite efter
+  const luft = utter.hopp.reduce((v, h) => v + bage((t - h) / 0.45), 0), fot = {};
+  for (const n of ['ff', 'fb', 'bf', 'bb']) { const [x, u, l] = utterFot(n, t), fram = n === 'ff' || n === 'bf'; fot[n] = [x, u + (fram ? 10 : -4) * luft, l + (fram ? 10 : -8) * luft]; }
+  return { L, fot }; }
 const munSkutt = t => TUGGOR.reduce((v, [a]) => Math.max(v, bage(clamp((t - a + 0.4) / 0.8))), 0);   // bullen skuttar upp till munnen vid varje tugga, högst på tuggan
 const BULLHOPP = [1e9, 1e9], TUGGOR = [], SMUL = [];   // TUGGOR: [t, storlek] för utterns och ugglans bulle
 { const a = t; fxf(a, 'nos/nos-1', 0.9); fxf(a + 0.9, 'nos/nos-2', 0.9);
   utter.syns = a; utter.svar = a - 0.02; utter.kf.push([0, UTTER_GOMD, UTTER_P[1], 1]);   // uttern ritas inte: bilden finns hela tiden, utanför bild
-  flytta(utter, a + 0.9, UTTER_TITT, UTTER_P[1], 1, 0.6);
+  utterGang(a + 0.55, a + 1.7, UTTER_TITT, 0.42);   // smyger in på små tassar och nosar
   kamTill(a + 0.5, 1047, 600, 1.1, 0.9);   // ugglan och högra kanten i samma bild
   kompis.levande.push([a + 1.2, 'titta', a + 3.4, 'forvanad', { rikt: 1 }]); kompis.hopp.push(a + 1.3); fx(a + 1.35, 'dunk', 0.3);
   t = sag(a + 1.6, 'n-nagon-kommer') + 0.2;
-  flytta(utter, t, UTTER_GOMD, UTTER_P[1], 1, 0.5); t = sag(t + 0.3, 'p-vem') + 0.3;
-  flytta(utter, t + 0.6, UTTER_TITT, UTTER_P[1], 1, 0.5); fxf(t + 0.9, 'nos/nos-1', 0.8);   // ledtråd: nosen igen
+  utter.levande.push([a + 1.3, 'nosa', t + 0.1]); utterGang(t, t + 1.1, UTTER_GOMD, 0.42); t = sag(t + 0.3, 'p-vem') + 0.3;
+  utterGang(t + 0.4, t + 1.5, UTTER_TITT, 0.42); utter.levande.push([t + 1.1, 'nosa', t + PAUS + 0.3]); fxf(t + 0.9, 'nos/nos-1', 0.8);   // ledtråd: nosen igen
   t += PAUS;
   fx(t, 'pop', 0.7); fx(t + 0.1, 'pling', 0.5); A.hopp.push(t + 0.2);
-  const inne = flytta(utter, t, ...UTTER_P, 1.8); utter.levande.push([t, 'ga', inne]); utter.hopp.push(t + 0.15, t + 0.7, t + 1.25);   // tre små skutt
-  for (const k of [0.55, 1.1, 1.65]) fxf(t + k, 'tass/tass-1', 0.5);
+  const inne = t + 1.8, framme = utterGang(t, t + 2.6, UTTER_P[0], 0.5);   // inne: resten av tiderna räknas härifrån, som förut; själva gången tar 2,6 s
+  for (const [, l] of USTEG.bf.filter(x => x[0] >= t)) fxf(l - 0.05, 'tass/tass-1', 0.4);   // när den närmre framtassen sätts i
   kamTill(t + 0.2, 960, 540, 1, 1.0);
   sag(t + 0.3, 'p-utter');
-  utter.levande.push([inne + 0.1, 'vicka']); fxf(inne + 0.3, 'nos/nos-2', 0.8);
+  utter.levande.push([framme - 0.3, 'nosa', framme + 0.75]); fxf(inne + 0.3, 'nos/nos-2', 0.8);
   kamTill(inne + 0.3, UTTER_P[0] - 100, 660, 1.4, 0.8);
   let u = eTon(inne + 1.3, 'x-ja') + 0.1; fx(u + 0.1, 'jippi', 0.5); utter.hopp.push(u + 0.1); kompis.levande.push([u + 0.1, 'hoppa']);
   t = sag(u + 0.6, 'p-ocksa-utter') + 0.4; kamTill(t - 0.3, 960, 540, 1, 0.9); }
 kompis.levande.push([t, 'vinka', t + 0.3 + D['n-hej-uttern'] + 0.6]); fxf(t - 0.1, BRUM(2), 0.45, { langd: 1.0, fade: 0.3 });
 t = sag(t + 0.5, 'n-hej-uttern') + 0.4; utter.levande.push([t - 0.2, 'vicka']);
-fxf(t, 'nos/nos-1', 0.8); t = sag(t + 0.9, 'n-doftade') + 0.4;
+fxf(t, 'nos/nos-1', 0.8); utter.levande.push([t - 0.1, 'nosa', t + 1.7]); t = sag(t + 0.9, 'n-doftade') + 0.4;
 { BULLHOPP[0] = t; BULLHOPP[1] = t + 1.7; fx(t, 'hopp-mjuk', 0.6); fx(BULLHOPP[1] - 0.05, 'dunk', 0.4);
   kompis.levande.push([t - 0.2, 'titta', t + 2.4, 'jatteglad', { rikt: 1, upp: 0.6 }]);
   t = Math.max(sag(t + 0.5, 'n-varsagod'), BULLHOPP[1]) + 0.4;
-  // båda äter: tre tuggor, bullen blir mindre (smulor, nom). Uttern böjer sig över sin bulle, ugglan över plåten. Ingen mun går in i bullen.
+  // båda äter: tre tuggor, bullen blir mindre (smulor, nom). Uttern böjer frambenen och tar sin bulle på golvet, ugglan lutar sig över plåten (dess bulle skuttar upp till näbben).
   kamTill(t - 0.2, 960, 600, 1.06, 1.0);
-  flytta(utter, t - 0.1, ...UTTER_AT, 0.45); utter.hopp.push(t - 0.1); fxf(t + 0.3, 'tass/tass-1', 0.4);   // ett litet skutt fram till bullen
+  utterGang(t - 0.35, t + 0.5, UTTER_AT[0], 0.45); fxf(t, 'tass/tass-1', 0.4);   // ett par steg fram till bullen
   const a0 = t + 0.9, a1 = a0 + 1.5, mums = a0 + 0.6, ater = Math.max(a1 + 0.7, mums + D['n-mums'] + 0.6), a2 = ater + D['n-ater-bullar'] + 0.4;
-  utter.levande.push([t + 0.4, 'at', a2 + 0.5]); kompis.levande.push([t, 'titta', a2 + 0.4, 'glad', { rikt: 0.8, upp: -1, ...LUTA_FRAM }]);
-  for (const [a, sk] of [[a0, 0.74], [a1, 0.48], [a2, 0]]) { TUGGOR.push([a, sk]); fxf(a, 'nom/nom-2', 0.9); SMUL.push([a, BULLE_UTTER[0], BULLE_UTTER[1] - 185], [a + 0.12, PLAT_P[0] + (BULLX[0] - 480) * PQ - 150, PLAT_P[1] - 285]); }
+  utter.levande.push([t + 0.2, 'at', a2 + 0.75]); kompis.levande.push([t, 'titta', a2 + 0.4, 'glad', { rikt: 0.8, upp: -1, ...LUTA_FRAM }]);
+  for (const [a, sk] of [[a0, 0.74], [a1, 0.48], [a2, 0]]) { TUGGOR.push([a, sk]); fxf(a, 'nom/nom-2', 0.9); SMUL.push([a, BULLE_UTTER[0], BULLE_UTTER[1] - 70], [a + 0.12, PLAT_P[0] + (BULLX[0] - 480) * PQ - 150, PLAT_P[1] - 285]); }
   sag(mums, 'n-mums'); sag(ater, 'n-ater-bullar');
   t = a2 + 0.7; kanner(t, t + 1.6, 'jatteglad', 'hurra'); utter.levande.push([t + 0.1, 'vicka']); fx(t + 0.1, 'jippi', 0.4);
   t += 1.7; kamTill(t - 0.6, 960, 540, 1, 1.0); }
@@ -793,7 +890,7 @@ LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plocki
 { const m = LJUD.find(c => c.t === MUSIK_DISCO && c.fil.includes('/musik/')), t0 = m.t + m.langd - 0.6;
   LJUD.push({ t: t0, fil: 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a', vol: 0.3, loop: true, langd: DURATION - t0, fade: 2.2, fadeIn: 1.0 }); }
 const STRECK = [];   // alla streck i tidsordning, för kritan
-for (const s of Object.values(SAKER)) for (const x of s.streck) STRECK.push([s, x[0], ...s.T[x[0]], x[2]]);
+for (const s of Object.values(SAKER)) for (const x of s.streck) if (!x[6]) STRECK.push([s, x[0], ...s.T[x[0]], x[2]]);
 STRECK.sort((a, b) => a[2] - b[2]);
 for (const [, , a, b] of STRECK) { fxf(a, 'krita-ritar/krita-ritar-1', 1.6, { langd: Math.min(3.4, b - a), fade: 0.5 });
   if (b - a > 3.4) fxf(a + 2.9, 'krita-ritar/krita-ritar-2', 1.6, { langd: b - a - 2.9, fade: 0.3, fadeIn: 0.5 }); }
@@ -881,6 +978,8 @@ vanFig.querySelector('.skugga').style.display = 'none';
 const vanKopia = n => { const s = VAN[n], k = vanPlats[n].appendChild(s.liv.cloneNode(true)), fran = [...s.liv.querySelectorAll('*')], till = k.querySelectorAll('*'), m = e => till[fran.indexOf(e)];
   return { k, delar: (s.delEl ?? []).map(([, e, x, y]) => [m(e), x, y]), ogon: (s.blink ?? []).map(([o, g, r]) => [m(o), m(g), r]) }; };
 const vanSidor = [0, 2].map(vanKopia);
+// uttern på slutet: ett eget nät (en canvas går inte att kopiera), med samma ansikte
+const vanUtter = (() => { const S = vanSidor[0], k = el('g', {}, vanPlats[0]), delar = [...S.k.querySelectorAll('circle, path, ellipse')]; S.k.remove(); S.k = k; return utterMesh(k, delar); })();
 const vanIn = u => slat(clamp((u - VAN_T) / 1.3)), vanDy = u => 480 * (1 - vanIn(u)), vanHem = u => slat(clamp((u - VAN_T) / 0.8));
 function vanStart() {   // en gång: klossarna renderas på sina platser, och plattornas avbildning läses av
   const L = KLOSSAR.map(X => VAN.includes(X) ? { x: VAN_X[VAN.indexOf(X)], y: VAN_Y, z: 0, s: VAN_S, rx: RX, ry: 0, rz: 0, k: 1, sx: 1, sy: 1 } : { syns: false });
@@ -895,7 +994,7 @@ function vannerRita(u, t) {
   vanLyft.setAttribute('transform', `translate(0 ${vanDy(u).toFixed(1)})`);
   const P = kompis.P; R.rita(vanFig, R.blinka(R.param('jatteglad'), t), R.blandaPose(P(), P('hurra', { armar: [0, 70 + 6 * Math.sin(k * 2 * Math.PI * 1.3)], luta: -(1.5 + 1.2 * Math.sin(k * 2 * Math.PI * 1.3)) }), vk));   // vinkar som i 'vinka'
   // grodan trycker ihop sig mjukt på slaget, glassen gungar lite kring strutens spets och kulan guppar
-  vanSidor[0].k.setAttribute('transform', `translate(0 250) scale(${(1 + 0.02 * sv).toFixed(4)} ${(1 - 0.035 * sv).toFixed(4)}) translate(0 -250)`);
+  { const P = utterPose(t), s2 = Math.sin(2 * Math.PI * k / (2 * SLAG) - 0.7); P.L.dy += 6 * sv; P.L.rygg -= 7 * sv; P.L.hv += 4 * s2; P.L.sv += 9 * s2; vanUtter(P); }
   vanSidor[1].k.setAttribute('transform', `rotate(${(3 * sv).toFixed(2)} 0 260)`);
   for (const { ogon } of vanSidor) for (const [o, g, r] of ogon) { const bl = (t + 1.3) % 3.1 < 0.15; o.setAttribute('ry', r * 1.12 * (bl ? 0.1 : 1)); g.setAttribute('opacity', bl ? 0 : 1); }
   VAN_X.forEach((x, i) => { for (const [n, w] of Object.entries({ cx: x, cy: VAN_Y + 0.62 * VAN_S, rx: 205, ry: 26, opacity: 0.8 * vanIn(u) ** 4 })) vanSk[i].setAttribute(n, w.toFixed(2)); });
@@ -1028,7 +1127,7 @@ function ugnRita(t) {
   // utterns bulle: rakt upp från plåten, i en båge över ugnen och rakt ner framför uttern (aldrig genom ugnen)
   syns(bullUte, t >= BULLHOPP[0] && tugga(t) > 0.01);
   if (t >= BULLHOPP[0]) { const d = del(BULLHOPP, t), fx0 = PLAT_P[0] + (BULLX[2] - 480) * PQ, fy0 = PLAT_P[1] + (BULLY - 331) * PQ, sid = inUt(clamp((d - 0.24) / 0.52)), upp = d < 0.3 ? inUt(d / 0.3) : d > 0.7 ? inUt((1 - d) / 0.3) : 1;
-    bulleRita(flygBulle, lerp(fx0, BULLE_UTTER[0], sid), lerp(fy0, BULLE_UTTER[1], sid) - 485 * upp - 40 * bage(clamp((d - 0.24) / 0.52)) - 142 * munSkutt(t), BULLB * PQ * lerp(1, 1.2, sid) * tugga(t), 1); }
+    bulleRita(flygBulle, lerp(fx0, BULLE_UTTER[0], sid), lerp(fy0, BULLE_UTTER[1], sid) - 485 * upp - 40 * bage(clamp((d - 0.24) / 0.52)), BULLB * PQ * lerp(1, 1.2, sid) * tugga(t), 1); }
   // doften: tre mjuka gula streck som stiger och tonar bort
   const [da, db] = DOFT, dk = inUt(clamp((t - da) / 0.6)) * inUt(clamp((db - t) / 0.7));
   doftG.innerHTML = dk > 0 ? [-62, 0, 62].map((dx, i) => { const f = ((t - da) / 2.4 + i * 0.33) % 1, yy = PLAT_P[1] - 120 - 70 * f, v = 8 * Math.sin(t * 2 + i);
@@ -1147,6 +1246,7 @@ function levande(s, t) {
     const v = hoppen.reduce((v, h0) => t < h0 ? v : v + 7 * Math.sin(2 * Math.PI * (t - h0) / 0.55) * Math.exp(-(t - h0) / 0.7), 0);
     s.kronaEl.setAttribute('transform', `rotate(${v.toFixed(2)} ${s.krona[1]} ${s.krona[2]})`);
   }
+  if (s === utter) return utterNat(utterPose(t));
   const bit = s.levande.filter(([t0]) => t0 <= t).at(-1);
   if (s.delEl?.length) ledder(s, t, bit);
   if (!bit) return s.liv.setAttribute('transform', '');
@@ -1271,7 +1371,7 @@ function rita(t) {
   });
   for (const s of Object.values(SAKER)) {
     for (const [id] of s.streck) s.drag[id].rita(inUt(del(s.T[id], t)));
-    const [x, y, sk] = s.kf.length ? lage(s, t) : [0, 0, 1], pop = s.svar !== undefined && t > s.svar ? 1 + 0.08 * Math.sin(Math.PI * clamp((t - s.svar) / 0.5)) : 1;
+    const [x, y, sk] = s.kf.length ? (s === utter ? utterLage(t) : lage(s, t)) : [0, 0, 1], pop = s.svar !== undefined && t > s.svar ? 1 + 0.08 * Math.sin(Math.PI * clamp((t - s.svar) / 0.5)) : 1;
     const hopp = s.hopp.reduce((h, h0) => h - 30 / sk * bage((t - h0) / 0.45), 0) - s.bagar.reduce((h, [a, b, px]) => h + px / sk * bage(del([a, b], t)), 0), S = sk * pop;   // bagar: hopp i en båge (in i lövhögen)
     let M = [S, 0, 0, S, x, y + S * hopp];
     let w = s.pa ? inUt(del(s.pa, t)) : 0;   // fri i bilden (0) eller på sin klossplatta (1)

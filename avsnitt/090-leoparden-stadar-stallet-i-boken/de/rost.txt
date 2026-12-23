@@ -1,0 +1,31 @@
+01-en-bok  [warm] Ein Buch!
+02-ett-stall  [happy] Schau mal, ein Stall!
+03-vem-later-sa  [curious] Hörst du das? Wer ist denn da drin?
+04-hej-hasten  [happy] Ein Pferd! Hallo, liebes Pferd!
+05-hej-asnan  [happy] Und ein Esel! Hallo, kleiner Esel!
+06-brum-hej-leoparden  [playful] Brumm, brumm! Hallo, kleiner Leopard!
+07-gamla-hoet  [surprised] Oje! Das Heu ist ja ganz alt.
+08-vill-inte-ata  [warm] Das mögen das Pferd und der Esel nicht.
+09-stada-stallet  [curious] Willst du den Stall sauber machen, kleiner Leopard?
+10-hur-lyfta  [curious] Hm… aber wie heben wir das ganze Heu hoch?
+11-langa-pinnar  [curious] Schau mal, der Malstift malt was mit langen Zacken. Was wird das wohl?
+12-en-hogaffel  [happy] Eine Heugabel! Bitte schön, kleiner Leopard.
+13-tack-kritan  [happy] Danke, lieber Malstift!
+14-lyft-lyft  [playful] Hau ruck… und rein in den Anhänger!
+16x-asnan-ater  [surprised] Huch! Der Esel frisst ja das alte Heu!
+17-nej-nej-asnan  [playful] Nein, nein, kleiner Esel! Das Heu ist doch alt.
+20-slapet-fullt  [happy] Jetzt ist der Anhänger voll!
+20b-hasten-bajsade  [surprised] Ups! Das Pferd hat Kacka gemacht!
+20c-ocksa-i-slapet  [warm] Das kommt auch in den Anhänger.
+22-stallet-rent  [happy] Geschafft! Der Stall ist sauber!
+23-hungriga  [warm] Aber das Pferd und der Esel haben Hunger.
+24-stort-fyrkantigt  [curious] Der Malstift malt was Großes, Eckiges. Was wird das wohl?
+25-en-hobal  [happy] Ein Heuballen! Frisches Heu für das Pferd und den Esel.
+27-lite-ho  [happy] Heu für das Pferd… und Heu für den Esel!
+28-mums-mums  [happy] Mmm, lecker! Frisches Heu!
+30-rolig-dag  [warm] Ach, war das schön im Stall!
+31-kora-igen  [curious] Was sagst du, kleiner Leopard? Du willst noch mal Traktor fahren?
+32-bra-ide  [happy] Ja, gute Idee!
+33-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+34-hej-da-hasten-asnan  [warm] Tschüss, liebes Pferd! Tschüss, kleiner Esel!
+35-hej-da-leoparden  [happy] Tschüss, kleiner Leopard! Bis bald!

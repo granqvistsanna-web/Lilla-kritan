@@ -1,0 +1,83 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "kropp": "cut/krokodil-body.png",
+ "lager": [
+  "ben-1",
+  "ben-3",
+  "body",
+  "ben-2",
+  "ben-4",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/krokodil-huvud.png",
+   "vridpunkt": [
+    337,
+    742
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/krokodil-ben-3.png",
+   "vridpunkt": [
+    357,
+    816
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/krokodil-ben-4.png",
+   "vridpunkt": [
+    448,
+    829
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/krokodil-ben-1.png",
+   "vridpunkt": [
+    620,
+    830
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/krokodil-ben-2.png",
+   "vridpunkt": [
+    697,
+    779
+   ]
+  }
+ },
+ "oga": [
+  [
+   324,
+   631,
+   11
+  ]
+ ],
+ "mun": [
+  166,
+  746,
+  164
+ ],
+ "kinder": [
+  [
+   315,
+   703,
+   22
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "oga_hojd": 1.25,
+ "mun_stil": {
+  "farg": "#5F6B45",
+  "tjock": 5,
+  "djup": 22,
+  "lyft": 35,
+  "hak": 19
+ }
+}

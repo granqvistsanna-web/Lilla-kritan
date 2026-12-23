@@ -14,6 +14,24 @@ Handlingen är *Få tillbaka något som glidit iväg*, som ingen bokstav har haf
 - **Åsna, åra, åtta:** i stället för ålen kommer åtta ankungar simmande efter båten, och Malin räknar till åtta (siffran blir ett klistermärke, skillen `klistermarken`; ankungen finns, `rekvisita/ankunge-gul`). Ingen ny djurbild, men *åtta* har kort å.
 - **Åsna, åra, ål utan båt:** åran läggs som en bro över en smal bäck, och åsnan går över. Vatten som rinner är svårare att göra lugnt, och en åra som bro är en omväg.
 
+## Feedback 2 den 23 december 2026 (gäller före allt nedan)
+
+- **Åsnan är större i hela filmen** (Sanna, 0:31 *"make åsna bigger"* och 4:04 *"bigger ddonkey"*): `MITT` 1,5 och `NARA` 1,62 (var 1,2 och 1,35), vid dammen `KOMPIS` och `NARAK` 1,25 (var 0,95), i discot 1,5 (var 1,15). I närbilderna vid dammen glider Å-märket upp ur bild (`markeUt`, `markeIn`), annars går öronen in under det.
+- **Klossarna i discot är hela i bild** (Sanna: *"Ja, flytta in dem"*): de är lite mindre (`PS` 210, var 230) och står längre in (`LX` 425, `RX0` 1375, ålens kloss först 1622). Åsnan är lika stor men står 45 px längre åt vänster, och närbilden följer med, så att arm och svans går fria från tornet. Klappens små streck sitter vid tassarna, inte över munnen. Förra filmen: `aldre/abc-aa-recept-3-fore-klossar-in.mp4`.
+- **Mindre mule och mun, och krita på pälsen** (0:31 *"smaller mouth, add a bit crayon texture highlight"*): mulen är 76 % och munnen 72 % av förut (`NOS`, `MUN` i `asnaRigg`). Kroppen är `asna-krita/ake-body-tom.png`, gjord med `verktyg/kritskugga.py` med starkare ljusa streck. Bara i den här filmen, figurens egna filer är orörda. Riggen är nya stilen (`verktyg/rigg-nystil.js`), med mjuka öron och svans.
+- **Ögonen vid 0:31** hade inte fastnat, det var en vanlig blinkning som hamnade på landningen. Åsnan blinkar inte längre i hoppet.
+- **Ångbåt i alla repliker** (0:47 *"should be ångbåt, edit lines"*). Nya: Titta, en ångbåt! · **Ångbåt börjar också på Å!** (ny, `n-angbat-aa`, märket hoppar till) · Åsnan vill leka med ångbåten. · Oj! Ångbåten är långt ute. · Kritan, kan du rita något, så att ångbåten kommer hit? · Något till ångbåten, på Å, tack! · Åran ror ångbåten! · Nu når åsnan ångbåten. · Ålen vill också åka ångbåt! · Åsnan och ålen leker med ångbåten. De tre orden (åsna, åra, ål) och klossleken är som förut. *Ångbåt* har kort å, så den är ett extra ord och inte ett av de tre.
+- **Å-märkets toner är nya** (4:27 *"improve louse å å sound"*): alla sex (`x-glad`, `x-halsar`, `x-ja`, `x-nej`, `x-undrar`, `x-hejda`) är ett långt å som i *åsna*. De gamla lät som ett öppet "ah" (F2 1 316–2 936 Hz), de nya har F2 910–1 110 Hz (Malins å i *Å*: 907). Rösten är Olivia, märkets röst sedan 24 november. De är klippta ur tagningarna `olivia-6`, `-7` och `-11` i `produktion/ljud-original/roster/abc-aa-recept-3/`: ord som *blå* och *grå* före tonen håller vokalen rätt.
+- **Plask och bubblor i ålens del** hörs nu (Sanna: *"Slå på ljuden"*): tre ljud vid skuggan och när ålen simmar upp låg bakom kommentarer i koden och spelades aldrig.
+- Gamla ljud: `assets/ljud/roster/alfabet/abc-aa-recept-3/aldre/*-fore-angbat.m4a`. Förra filmen och scenen: `aldre/abc-aa-recept-3-fore-storre-asna.mp4` och `aldre/index-fore-storre-asna.html`.
+
+## Feedback 2026-12-23 (gäller före texten nedan)
+
+- **Båten är en ångbåt** (Sanna, 1:51: *"make boat more look like ångboat"*): `rekvisita/angbat` med hög marinblå skorsten med röd och gräddvit rand, däckshus i två våningar, tre runda fönster och öppet däck i fören och aktern. Mjuka ångpuffar stiger ur skorstenen (kod, `puffar`). Kritan ritar aldrig båten, den glider in med dammen. Den ersätter badbåten i hela berättelsen.
+- **Hela ålen syns** (Sanna, 2:41: *"need to show more of eel"*): den raka bilden `al-lang.png` ligger som ett band av smala remsor längs en kurva (`AT`, `alSim`), så att hela kroppen slingrar sig. Först en svag, lång skugga djupt nere, sedan simmar hela ålen upp till ytan **före** *"Vem är det?"* och slingrar sig genom hela pausen. Den hoppar i en båge i sitt eget spår (`alSparet`) och ligger sedan i ångbåten med huvudet i fören och svansen i aktern, mellan däckshuset och relingen.
+- **På klossen, i muren och i discot** är det samma ål i en S-kurva (`al-slingrar.png`, gjord av `al-kloss.py`).
+- Dammen är lite större åt höger, så att hela ålen får plats, och pulkan stannar därför lite längre åt höger. Inga nya repliker. Den förra filmen: `aldre/abc-aa-recept-3-fore-feedback.mp4`.
+
 ## Nytt fel (2026-12-23, gäller före texten nedan)
 
 **Kritan ritar fel: pulka i stället för bil** (Sanna: *"Swap all six"*, så att samma fel inte kommer i flera bokstäver). Den glider fram till dammens kant två gånger: den kan inte åka på vattnet. Den glider ut åt höger. I muren är den udda klossen pulkan. Där bilen nämns längre ner gäller pulkan.

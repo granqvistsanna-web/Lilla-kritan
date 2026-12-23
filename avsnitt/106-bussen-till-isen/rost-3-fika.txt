@@ -11,6 +11,6 @@
 24-och-vad-blir-det-nu  [curious] Och vad blir det nu?
 25-ett-isflak  [happy] Ett isflak!
 26-har-vilar-salen  [warm] Här vilar sälen.
-26b-nallen-dricker-varm-mjolk  [chuckles] Och nallen dricker varm mjölk!
+26b-nallen-dricker-varm-mjolk  [warm] Mm! Nallen dricker varm mjölk.
 27a-tack-kritan  [warm] Tack, kritan!
 27-nu-aker-vi-4  [cheerful] Nu åker vi!

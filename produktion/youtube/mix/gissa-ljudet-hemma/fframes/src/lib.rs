@@ -184,6 +184,9 @@ fn lufs(fil: &str) -> f32 {
 fn finns(fil: &str) -> bool { std::path::Path::new(&format!("{ROT}/{fil}")).exists() }
 fn effekt(n: &str) -> String { format!("assets/ljud/effekter/{n}/{n}-1.m4a") }
 fn lank(fil: &str) -> String { fil.replace('/', "_") }
+/// tvättmaskinens lager (../tvatt/)
+const TVATT: [&str; 10] = ["kropp", "trumma", "lucka-oppen", "lucka-kant", "lucka-stangd", "gangjarn", "vatten", "troja", "strumpa-rosa", "strumpa-gul"];
+fn tvattlank(n: &str) -> String { format!("tvatt_{n}.png") }
 
 impl GissaLjud {
     pub fn new(sak_namn: &str, en: bool, sist: bool) -> Self {
@@ -290,6 +293,7 @@ impl GissaLjud {
         for l in &mut ljud { l.fil = lank(&l.fil); }
         for dl in &sak.delar { filer.push((lank(&dl.fil), dl.fil.clone())); }
         if let Some(f) = &sak.siluett { filer.push((lank(f), f.clone())); }
+        if sak_namn == "tvattmaskin" { for n in TVATT { filer.push((tvattlank(n), format!("{HEMMA}/tvatt/{n}.png"))); } }
         filer.sort(); filer.dedup();
 
         let mut v = Self { kontur: Linje::las(&sak.kontur), fyll: Linje::las(&sak.fyll), s, ox, oy, fot, liv, ljud, filer, roster, srt, tyst, namn: format!("gissaljud-hemma-{sak_namn}{}", if en { "-en" } else { "" }),
@@ -392,8 +396,42 @@ impl GissaLjud {
         (u < 1.).then(|| glid(p, UT, u, 0.))
     }
 
+    /// tvättmaskinen i lager (../tvatt/bygg.py): luckan svänger igen kring gångjärnet strax efter svaret, vattnet stiger och tvätten snurrar
+    /// när Malin säger det, tills maskinen är ute ur bild
+    fn tvattmaskin<'a>(&self, ctx: &FFramesContext<'a, '_>, t: f32) -> Svgr<'a> {
+        let (cx, cy, gx) = (713., 736., 447.);   // hålets mitt, gångjärnet
+        let bild = |n: &str, w: f32, h: f32, tr: String| ctx.get_image(&tvattlank(n)).map_or(Svgr::empty(), |im| fframes::svgr!(<image href={im.href()} width={w} height={h} transform={tr} />));
+        let hel = |n: &str| bild(n, 1304., 1304., String::new());
+        // luckan: bredden är cosinus av vinkeln, 0 = öppen, 1 = stängd (mitt i, på högkant, byter den sida)
+        let stang = (self.t.svar + TONA + 0.05, self.t.saga - 0.1);
+        let k = (PI * in_ut(del(stang, t))).cos();
+        let sving = |b: f32| format!("translate({gx} 0) scale({:.4} 1) translate({} 0)", b.max(0.001), -gx);
+        let (kant, lucka) = if k > 0. { (bild("lucka-kant", 1304., 1304., sving(k)), bild("lucka-oppen", 1304., 1304., sving(k))) } else { (Svgr::empty(), bild("lucka-stangd", 1304., 1304., sving(-k))) };
+        // farten ökar mjukt under 0,8 s: ett varv på 2,6 s
+        let tt = (t - self.t.saga + 0.1).max(0.);
+        let v = 360. / 2.6 * if tt < 0.8 { tt * tt / 1.6 } else { tt - 0.4 };
+        // stilla ligger tvätten i en hög nere i trumman, sedan sprids den ut i ringen
+        let sprid = in_ut(clamp(tt / 0.8));
+        let plagg: Vec<Svgr<'a>> = [("troja", 235., 197., 200., 0.), ("strumpa-rosa", 150., 215., 82., 60.), ("strumpa-gul", 150., 215., 318., -40.)].iter().map(|&(n, w, h, vila, vrid)| {
+            let a = (lerp(90. + (vila - 200.) * 0.45, vila, sprid) + v).to_radians();
+            let r = lerp(118., 100., sprid);
+            let (x, y) = (cx + r * a.cos(), cy + r * a.sin());
+            bild(n, w, h, format!("translate({x:.1} {y:.1}) rotate({:.1}) translate({} {})", vrid + v, -w / 2., -h / 2.))
+        }).collect();
+        let niva = lerp(1010., 745., in_ut(del((stang.1 - 0.1, stang.1 + 0.9), t))) + 5. * (t * 4.).sin() * sprid;
+        let vag = -((t * 110.) % 240.);
+        let vatten = bild("vatten", 960., 520., format!("translate({:.1} {niva:.1})", cx - 360. + vag));
+        fframes::svgr!(<g>
+            <defs><clipPath id="trumma"><ellipse cx={cx} cy={cy} rx="225" ry="237" /></clipPath></defs>
+            {kant}{hel("kropp")}{hel("trumma")}
+            <g clip-path="url(#trumma)">{plagg}<g opacity="0.55">{vatten}</g></g>
+            {lucka}{hel("gangjarn")}
+        </g>)
+    }
+
     /// bilden: delarna i lager, benen och hjulen vridna, ögon, kinder och mun i kod
     fn bild<'a>(&self, ctx: &FFramesContext<'a, '_>, t: f32, ben: f32, rull: f32) -> Svgr<'a> {
+        if self.namn.contains("tvattmaskin") { return self.tvattmaskin(ctx, t); }
         let [w, h] = self.sak.storlek;
         let rull_grad = |r: f32| rull / self.s / r * 180. / PI;
         // delarna ligger i siluettens läge när bilden tonar fram, sedan börjar öronen, svansen och huvudet röra sig

@@ -18,20 +18,255 @@ warning: linker stderr: ld: ignoring file '/Applications/Xcode.app/Contents/Deve
   |
   = note: `#[warn(linker_messages)]` on by default
 
-stoppet före: djurets högerkant i fönstret vid start -522 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -521 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -300 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -736 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -714 (ska vara < 0)
 rendering 898 frames
 WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
-frames 90/898 (10%) 0.8s
-frames 180/898 (20%) 1.2s
-frames 270/898 (30%) 1.6s
-frames 360/898 (40%) 2.3s
-frames 449/898 (50%) 6.8s
-frames 539/898 (60%) 8.1s
-frames 629/898 (70%) 8.7s
-frames 719/898 (80%) 11.2s
-frames 809/898 (90%) 14.2s
-frames 898/898 (100%) 17.7s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/raven-utan-nalle.mp4 in 22.2s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/raven-utan-nalle.mp4 frames 0..898 (0.00s..29.93s) 1920x1080 in 22.2s
+frames 90/898 (10%) 1.5s
+frames 180/898 (20%) 2.0s
+frames 270/898 (30%) 2.5s
+frames 360/898 (40%) 3.6s
+frames 449/898 (50%) 5.7s
+frames 539/898 (60%) 7.7s
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct Inputs {
+   8	    float4 radii_selector  [[attribute(0)]];
+   9	    float4 corner_and_radius_outsets  [[attribute(1)]];
+  10	    float4 aa_bloat_and_coverage  [[attribute(2)]];
+  11	    float4 radii_x  [[attribute(3)]];
+  12	    float4 radii_y  [[attribute(4)]];
+  13	    float4 skew  [[attribute(5)]];
+  14	    float2 translate_and_localrotate  [[attribute(6)]];
+  15	    half4 color  [[attribute(7)]];
+  16	};
+  17	struct Outputs {
+  18	    float4 sk_Position [[position]];
+  19	    half4 vcolor_S0 [[user(locn0) flat]];
+  20	    float2 varccoord_S0 [[user(locn1)]];
+  21	    float sk_PointSize [[point_size]];
+  22	};
+  23	struct uniformBuffer {
+  24	float4 sk_RTAdjust;
+  25	float4 urectUniform_S1_c0;
+  26	};
+  27	struct Globals {
+  28	    constant uniformBuffer* _anonInterface0;
+  29	};
+  30	vertex Outputs vertexMain(Inputs _in [[stage_in]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], uint sk_VertexID [[vertex_id]], uint sk_InstanceID [[instance_id]]) {
+  31	Globals _globals{&_anonInterface0};
+  32	(void)_globals;
+  33	Outputs _out;
+  34	(void)_out;
+  35	_out.vcolor_S0 = _in.color;
+  36	float aa_bloat_multiplier = 1.0;
+  37	float2 corner = _in.corner_and_radius_outsets.xy;
+  38	float2 radius_outset = _in.corner_and_radius_outsets.zw;
+  39	float2 aa_bloat_direction = _in.aa_bloat_and_coverage.xy;
+  40	float is_linear_coverage = _in.aa_bloat_and_coverage.w;
+  41	float2 pixellength = rsqrt(float2(dot(_in.skew.xz, _in.skew.xz), dot(_in.skew.yw, _in.skew.yw)));
+  42	float4 normalized_axis_dirs = _in.skew * pixellength.xyxy;
+  43	float2 axiswidths = abs(normalized_axis_dirs.xy) + abs(normalized_axis_dirs.zw);
+  44	float2 aa_bloatradius = (axiswidths * pixellength) * 0.5;
+  45	float4 radii_and_neighbors = _in.radii_selector * float4x4(_in.radii_x, _in.radii_y, _in.radii_x.yxwz, _in.radii_y.wzyx);
+  46	float2 radii = radii_and_neighbors.xy;
+  47	float2 neighbor_radii = radii_and_neighbors.zw;
+  48	float coverage_multiplier = 1.0;
+  49	if (any((aa_bloatradius > float2(1.0)))) {
+  50	corner = max(abs(corner), aa_bloatradius) * sign(corner);
+  51	coverage_multiplier = 1.0 / (max(aa_bloatradius.x, 1.0) * max(aa_bloatradius.y, 1.0));
+  52	radii = float2(0.0);
+  53	}
+  54	float coverage = _in.aa_bloat_and_coverage.z;
+  55	if (any((radii < aa_bloatradius * 1.5))) {
+  56	radii = float2(0.0);
+  57	aa_bloat_direction = sign(corner);
+  58	if (coverage > 0.5) {
+  59	aa_bloat_direction = -aa_bloat_direction;
+  60	}
+  61	is_linear_coverage = 1.0;
+  62	} else {
+  63	radii = clamp(radii, pixellength * 1.5, 2.0 - pixellength * 1.5);
+  64	neighbor_radii = clamp(neighbor_radii, pixellength * 1.5, 2.0 - pixellength * 1.5);
+  65	float2 spacing = (2.0 - radii) - neighbor_radii;
+  66	float2 extra_pad = max(pixellength * 0.0625 - spacing, float2(0.0));
+  67	radii -= extra_pad * 0.5;
+  68	}
+  69	float2 aa_outset = (aa_bloat_direction * aa_bloatradius) * aa_bloat_multiplier;
+  70	float2 vertexpos = (corner + radius_outset * radii) + aa_outset;
+  71	if (coverage > 0.5) {
+  72	if (aa_bloat_direction.x != 0.0 && vertexpos.x * corner.x < 0.0) {
+  73	float backset = abs(vertexpos.x);
+  74	vertexpos.x = 0.0;
+  75	vertexpos.y = vertexpos.y + ((backset * sign(corner.y)) * pixellength.y) / pixellength.x;
+  76	coverage = ((coverage - 0.5) * abs(corner.x)) / (abs(corner.x) + backset) + 0.5;
+  77	}
+  78	if (aa_bloat_direction.y != 0.0 && vertexpos.y * corner.y < 0.0) {
+  79	float backset = abs(vertexpos.y);
+  80	vertexpos.y = 0.0;
+  81	vertexpos.x = vertexpos.x + ((backset * sign(corner.x)) * pixellength.x) / pixellength.y;
+  82	coverage = ((coverage - 0.5) * abs(corner.y)) / (abs(corner.y) + backset) + 0.5;
+  83	}
+  84	}
+  85	float2x2 skewmatrix = float2x2(_in.skew.xy, _in.skew.zw);
+  86	float2 devcoord = vertexpos * skewmatrix + _in.translate_and_localrotate;
+  87	if (0.0 != is_linear_coverage) {
+  88	_out.varccoord_S0 = float2(0.0, coverage * coverage_multiplier);
+  89	} else {
+  90	float2 arccoord = (1.0 - abs(radius_outset)) + (aa_outset / radii) * corner;
+  91	_out.varccoord_S0 = float2(arccoord.x + 1.0, arccoord.y);
+  92	}
+  93	_out.sk_Position = float4(devcoord, 0.0, 1.0);
+  94	_out.sk_Position = float4(_out.sk_Position.xy * _globals._anonInterface0->sk_RTAdjust.xz + _out.sk_Position.ww * _globals._anonInterface0->sk_RTAdjust.yw, 0.0, _out.sk_Position.w);
+  95	return _out;
+  96	}
+  97	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct Inputs {
+   8	    float2 position  [[attribute(0)]];
+   9	    half4 color  [[attribute(1)]];
+  10	    float2 localCoord  [[attribute(2)]];
+  11	};
+  12	struct Outputs {
+  13	    float4 sk_Position [[position]];
+  14	    half4 vcolor_S0 [[user(locn0)]];
+  15	    float2 vlocalCoord_S0 [[user(locn1)]];
+  16	    float sk_PointSize [[point_size]];
+  17	};
+  18	struct uniformBuffer {
+  19	float4 sk_RTAdjust;
+  20	};
+  21	struct Globals {
+  22	    constant uniformBuffer* _anonInterface0;
+  23	};
+  24	vertex Outputs vertexMain(Inputs _in [[stage_in]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], uint sk_VertexID [[vertex_id]], uint sk_InstanceID [[instance_id]]) {
+  25	Globals _globals{&_anonInterface0};
+  26	(void)_globals;
+  27	Outputs _out;
+  28	(void)_out;
+  29	_out.vcolor_S0 = _in.color;
+  30	_out.vlocalCoord_S0 = _in.localCoord;
+  31	_out.sk_Position = float4(_in.position, 0.0, 1.0);
+  32	_out.sk_Position = float4(_out.sk_Position.xy * _globals._anonInterface0->sk_RTAdjust.xz + _out.sk_Position.ww * _globals._anonInterface0->sk_RTAdjust.yw, 0.0, _out.sk_Position.w);
+  33	return _out;
+  34	}
+  35	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct Inputs {
+   8	    half4 vcolor_S0 [[user(locn0) flat]];
+   9	    float2 varccoord_S0 [[user(locn1)]];
+  10	};
+  11	struct Outputs {
+  12	    half4 sk_FragColor [[color(0)]];
+  13	};
+  14	struct uniformBuffer {
+  15	float4 sk_RTAdjust;
+  16	float4 urectUniform_S1_c0;
+  17	float2 u_skRTFlip;
+  18	};
+  19	struct Globals {
+  20	    constant uniformBuffer* _anonInterface0;
+  21	};
+  22	fragment Outputs fragmentMain(Inputs _in [[stage_in]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+  23	Globals _globals{&_anonInterface0};
+  24	(void)_globals;
+  25	Outputs _out;
+  26	(void)_out;
+  27	half4 outputColor_S0 = _in.vcolor_S0;
+  28	float x_plus_1 = _in.varccoord_S0.x;
+  29	float y = _in.varccoord_S0.y;
+  30	half coverage;
+  31	if (0.0 == x_plus_1) {
+  32	coverage = half(y);
+  33	} else {
+  34	float fn = x_plus_1 * (x_plus_1 - 2.0);
+  35	fn = fma(y, y, fn);
+  36	float fnwidth = fwidth(fn);
+  37	coverage = 0.5h - half(fn / fnwidth);
+  38	coverage = clamp(coverage, 0.0h, 1.0h);
+  39	}
+  40	half4 outputCoverage_S0 = half4(coverage);
+  41	half _5_coverage;
+  42	{
+  43	half4 _6_dists4 = saturate(half4(1.0h, 1.0h, -1.0h, -1.0h) * half4(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xyxy - _globals._anonInterface0->urectUniform_S1_c0));
+  44	half2 _7_dists2 = (_6_dists4.xy + _6_dists4.zw) - 1.0h;
+  45	_5_coverage = _7_dists2.x * _7_dists2.y;
+  46	}
+  47	half4 output_S1 = half4(_5_coverage) * outputCoverage_S0;
+  48	{
+  49	_out.sk_FragColor = outputColor_S0 * output_S1;
+  50	}
+  51	return _out;
+  52	}
+  53	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct sampler2D {texture2d<half> tex;sampler smp;};half4 sample(sampler2D i, float2 p, float b=-0.475) { return i.tex.sample(i.smp, p, bias(b)); }half4 sample(sampler2D i, float3 p, float b=-0.475) { return i.tex.sample(i.smp, p.xy / p.z, bias(b)); }half4 sampleLod(sampler2D i, float2 p, float lod) { return i.tex.sample(i.smp, p, level(lod)); }half4 sampleLod(sampler2D i, float3 p, float lod) {return i.tex.sample(i.smp, p.xy / p.z, level(lod));}half4 sampleGrad(sampler2D i, float2 p, float2 dPdx, float2 dPdy) {return i.tex.sample(i.smp, p, gradient2d(dPdx, dPdy));}struct Inputs {
+   8	    half4 vcolor_S0 [[user(locn0)]];
+   9	    float2 vlocalCoord_S0 [[user(locn1)]];
+  10	};
+  11	struct Outputs {
+  12	    half4 sk_FragColor [[color(0)]];
+  13	};
+  14	struct uniformBuffer {
+  15	float4 sk_RTAdjust;
+  16	};
+  17	struct Globals {
+  18	    sampler2D uTextureSampler_0_S0;
+  19	    constant uniformBuffer* _anonInterface0;
+  20	};
+  21	fragment Outputs fragmentMain(Inputs _in [[stage_in]], texture2d<half> uTextureSampler_0_S0_Tex [[texture(0)]], sampler uTextureSampler_0_S0_Smplr [[sampler(0)]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+  22	Globals _globals{{uTextureSampler_0_S0_Tex, uTextureSampler_0_S0_Smplr}, &_anonInterface0};
+  23	(void)_globals;
+  24	Outputs _out;
+  25	(void)_out;
+  26	half4 outputColor_S0 = _in.vcolor_S0;
+  27	float2 texCoord = _in.vlocalCoord_S0;
+  28	outputColor_S0 = sample(_globals.uTextureSampler_0_S0, texCoord) * outputColor_S0;
+  29	{
+  30	_out.sk_FragColor = outputColor_S0;
+  31	}
+  32	return _out;
+  33	}
+  34	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+frames 629/898 (70%) 11.4s
+frames 719/898 (80%) 14.4s
+frames 809/898 (90%) 22.0s
+frames 898/898 (100%) 23.0s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/raven-utan-nalle.mp4 in 31.7s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/raven-utan-nalle.mp4 frames 0..898 (0.00s..29.93s) 1920x1080 in 31.7s

@@ -13,7 +13,10 @@ Sanna valde isen 2026-12-22. Berättelsen och raderna är Claudes förslag.
 | 3 · Röst | **01, 03, 17b och 55 är inspelade om 2026-12-23** (`tagning-6-nordpolen.mp3`) och ligger i filmen, ✅ godkända av Sanna 2026-12-23 (*"Approve both"*): de säger *Nordpolen* i stället för *isen*, som namnmärket i introt. Filnamnen är kvar. Resten inspelad 2026-12-22 (Eleven v4, Malin, stability 0,5, fem tagningar), delad i 61 filer i `assets/ljud/roster/bussen-till-isen/`, toppen −3 dBFS. Whisper: alla rader stämmer. 11 och 12 delades om för hand (*"där"* låg i början av 12). ✅ godkänd av Sanna 2026-12-22 (*"Approve and commit"*) | `produktion/ljud-original/roster/bussen-till-isen/tagning-1.mp3` … `-5.mp3`, [`ljud/provlyssna-106-rost.m4a`](ljud/provlyssna-106-rost.m4a) (alla rader i ordning, 0,7 s emellan) |
 | 4 · Ljud | föreslaget under *Ljud* i tabellerna | – |
 | 5 · Stillbilder ur scenen | stopp 1–3 (sälen, räven, valen) byggda som klipp, ✅ godkända av Sanna 2026-12-22 (*"Approve all three"*); sälens läte (`sal`, CC0) är också godkänt, valens läte (`val`, CC0) likaså. Stopp 4 (isbjörnen) byggt som klipp samma dag, ✅ godkänt av Sanna 2026-12-22 (*"Approve stop 4"*) Nallens gung vid sälen är sedan 2026-12-23 ett eget Flow-klipp (`gungar`), ✅ godkänt av Sanna 2026-12-23 (*"Approve sway"*); hela filmen är inte hopsatt med det än, den väntar på hoppet vid räven. | `produktion/kritans-resa/stopp/src/`, `nalle-flow/film/stopp-is-1.mp4` … `-4.mp4`, `nalle-flow/isbjornen-stillbilder/` |
-| 6 · Förhandsvisning | hela avsnittet hopsatt 2026-12-23 (4:35 med prenumerera-kortet), väntar på Sanna. Landskapet fortsätter mellan stoppen och genom fikapausen. Slutet ✅ godkänt av Sanna 2026-12-23 (*"Approve the ending"*). Melodin är savannens, samma i alla resor (Sanna 2026-12-23: *"så att kritans resa alltid har samma"*, *"Savannens"*), `assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a`; ersätter isens melodi A. Nallens röst A (Sanna 2026-12-23: *"a a bit rounder but fix ja to sound more pitch as hej hej"*). Med gul kritkontur på orden och resans eget prenumerera-kort, som väntar på Sannas godkännande | `film/avsnitt-106-forhandsvisning.mp4`, `nalle-flow/satt-ihop-is.sh` |
+| 6 · Förhandsvisning | hela avsnittet hopsatt 2026-12-23 (4:43 med prenumerera-kortet). Landskapet fortsätter mellan stoppen och genom fikapausen. Slutet ✅ godkänt av Sanna 2026-12-23 (*"Approve the ending"*). Melodin är savannens, samma i alla resor (Sanna 2026-12-23: *"så att kritans resa alltid har samma"*, *"Savannens"*), `assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a`; ersätter isens melodi A. Nallens röst A (Sanna 2026-12-23: *"a a bit rounder but fix ja to sound more pitch as hej hej"*). Gul kritkontur på orden och resans eget prenumerera-kort. ✅ filmen från 14:49 godkänd av Sanna 2026-12-23 (*"approve"*), med konturen, nallens röst och kortet | `film/avsnitt-106-forhandsvisning.mp4`, `nalle-flow/satt-ihop-is.sh` |
+| 6b · Sannas feedback | nio punkter 2026-12-23: 04 varmare, 08 ny (sälen), fakta om blåshålet, lägre rävsvans, blåshål på ryggen, finare vattendroppar, isbjörnen ur snön, mindre räv i återblicken. ✅ godkända 2026-12-23 | `rost-6-feedback.txt`, `tagning-7-feedback.mp3`, `film/avsnitt-106-forhandsvisning.mp4` |
+| 6c · Efter godkännandet | 2026-12-23, väntar på Sanna: avfärdsreplikerna varierade (*"nu åker vi! is a bit repetative, maybe it could be phrased with some variation"*), valen fri från nallen (*"the whale is a bit hidden by nalle"*), kritan helt i bild i gisspauserna vid isberget och isflaket (QA), snöhögen bakom isbjörnens huvud flyttad. Filnamnen `…-nu-aker-vi-2`, `-3`, `-5`, `-6` är kvar, fast de säger något annat | `rost-7-vidare.txt`, `tagning-8-vidare.mp3` |
+| 6d · Sannas fem noter | 2026-12-23 kväll, väntar på Sanna: närbilden på nallen vid sälen borttagen, fakta om räven (12b), nallens *ja* bytt mot `nalle-glad-1` (*"this ja sound effect sound very odd"*), mjölken direkt efter fikafrågan, räven mindre i återblicken (0,178 → 0,145) | `rost-8-raven-mjolk.txt`, `tagning-9-raven-mjolk.mp3` |
 
 ## Kort
 
@@ -66,9 +69,9 @@ Planeten, bussen landar, kritan ritar vägen, **isberget** poppar på ta-da:t. K
 | gisspaus 3 s: sälen kommer upp på isen, syns hel och ligger still | – | `plask` (litet) |
 | sälen poppar | 06 *En säl!* | `pop`, `glimt`, `sal-1` |
 | **sälen glider på magen** en bit över isen och stannar | 0,6 s in: 07 *Sälen glider på magen.* | `is-glid` |
-| klipp: närbild på nallen, som gungar i sidled och fnissar | 08 *Nallen gungar med!* | `nalle-fniss` |
+| sälen tittar upp och viftar med fenan bredvid hålet | 08 *Åh, vad söt sälen är! Den kan vara både i vattnet och på land.* | |
 | klipp: helbild. Sälen nickar | 09 *Hej då, sälen!* | `brum-gullig-8` |
-| tut, landskapet glider | 10 *Nu åker vi!* | `leksakstut` |
+| tut, landskapet glider | 10 *Vi åker vidare!* | `leksakstut` |
 
 ### Stopp 2, den vita räven (0:54–1:24), `rost-2`
 
@@ -80,10 +83,11 @@ Byggt som klipp, `nalle-flow/film/stopp-is-2.mp4`, godkänt av Sanna 2026-12-22 
 | klipp: detalj på svansen, som viftar | 11 *Hm … vem är det där?* | |
 | gisspaus 3 s: räven kliver fram, syns hel och står still | – | `knarr-sno` |
 | räven poppar | 12 *En vit räv!* | `pop`, `rav-gullig` |
+| klipp: närbild på räven, svansen viftar och räven ruskar på pälsen. Klipp tillbaka till helbild | 12b *Räven fryser inte. Den har tjock, varm päls!* | |
 | **räven hoppar högt och dyker med nosen före ner i drivan**, svansen sticker upp, sedan tittar huvudet fram med snö på nosen | 0,6 s in: 13 *Oj! Räven dyker ner i snön.* | `sno-dyk` |
 | klipp: närbild på nallen, som gör ett litet hopp och fnissar | 14 *Nallen hoppar till!* | `nalle-hopp`, `nalle-fniss` |
 | klipp: helbild. Räven nickar | 15 *Hej då, räven!* | `brum-gullig-8` |
-| tut, landskapet glider | 16 *Nu åker vi!* | `leksakstut` |
+| tut, landskapet glider | 16 *Bussen rullar igen!* | `leksakstut` |
 
 ### Stopp 3, valen (1:24–1:55), `rost-4`
 
@@ -96,10 +100,10 @@ Byggt som klipp, `nalle-flow/film/stopp-is-2.mp4`, godkänt av Sanna 2026-12-22 
 | klipp: detalj på strålen, som sjunker undan och kommer en gång till | 29 *Oj, vatten! Vem är det där?* | |
 | gisspaus 3 s: valen kommer upp ur vattnet, huvudet och ryggen syns, ligger still | – | `plask-stor` (lågt) |
 | valen poppar | 30 *En val!* | `pop`, `val-1` |
-| **valen blåser** en hög stråle, dropparna faller i havet och inte på rutan | 0,6 s in: 31 *Oj, vad valen blåser!* | `pschhh`, `droppar` |
+| **valen blåser** en hög stråle, dropparna faller i havet och inte på rutan | 0,6 s in: 31 *Oj, vad valen blåser! Valen andas genom ett litet hål, högst upp.* Blåshålet syns på ryggen, och en stråle till kommer på *hål* | `pschhh`, `droppar` |
 | klipp: närbild på nallen, som blåser. **En rund imfläck växer på rutan** | 32 *Nu blåser nallen på rutan!* | `puff` |
 | klipp: helbild. Valen dyker, stjärtfenan syns sist | 33 *Hej då, valen!* | `plask` |
-| tut, landskapet glider, imman försvinner | 34 *Nu åker vi!* | `leksakstut` |
+| tut, landskapet glider, imman försvinner | 34 *Då åker vi lite till!* | `leksakstut` |
 
 ### Fikapausen ⚓ (1:55–3:07), `rost-3-fika`
 
@@ -111,7 +115,8 @@ Byggt som klipp 2026-12-23, `produktion/kritans-resa/nalle-flow/film/fika-is.mp4
 |---|---|---|
 | bussen stannar, nallen vänder sig mot oss | 17a *Nu tar bussen en paus.* | bussen tystnar |
 | | 17b *Vill du fika och lära dig mer om Nordpolen, nallen?* | |
-| nallen blir glad och svarar | 17c *Ja, vad kul!* | `nalle-ja-3` (−6,3 dB) |
+| nallen blir glad | 17c *Ja, vad kul!* | `nalle-glad-1` (−10,1 dB) |
+| nallen dricker ur den gula muggen, ånga | 26b *Mm! Nallen dricker varm mjölk.* | `slurp-5` |
 | **blå rullgardin** rullas ner, kritan ritar snöflingan | 17 *Kritan ritar …* | `prassel-tyg`, `krita-ritar` |
 | kritan väntar, gisspaus 3 s | 18 *Hm … vad blir det?* | |
 | snöflingan fylls i | 19 *En snöflinga!* | `pling`, `pop` |
@@ -122,7 +127,6 @@ Byggt som klipp 2026-12-23, `produktion/kritans-resa/nalle-flow/film/fika-is.mp4
 | rakt byte: **korallröd rullgardin**, kritan ritar isflaket, gisspaus 3 s | 24 *Och vad blir det nu?* | `krita-ritar` |
 | isflaket fylls i och guppar | 25 *Ett isflak!* | `pling`, `pop`, `blubb` |
 | den lilla sälen hoppar upp, lägger sig och blundar | 26 *Här vilar sälen.* | `plask` (litet) |
-| nallen dricker ur den gula muggen, ånga | 26b *Och nallen dricker varm mjölk!* | `slurp-5` |
 | | 27a *Tack, kritan!* | |
 | rullgardinen upp, bussen kör | 27 *Nu åker vi!* | `leksakstut` |
 
@@ -134,13 +138,13 @@ Byggt som klipp 2026-12-22, `nalle-flow/film/stopp-is-4.mp4` (35,2 s), godkänt 
 |---|---|---|
 | helbild: stora snöflingor faller lugnt. Bussen bromsar vid en stor snödriva | 35 *Titta! Nu snöar det.* | `vinterljud-2` |
 | klipp: detalj på drivan. **En svart nos och ett öga som blinkar syns i det vita** | 36 *En nos! Vem är det där?* | |
-| gisspaus 3 s: drivan rör sig, snön rasar mjukt av, isbjörnen kliver fram och står still | – | `sno-duns` |
+| gisspaus 4,5 s: drivan darrar, gluggen växer runt ansiktet, drivan sjunker ihop, isbjörnen skakar av sig snön, kliver fram och står still | – | `sno-duns` |
 | isbjörnen poppar | 37 *En isbjörn!* | `pop`, `glimt` |
 | nallen tittar på isbjörnen, isbjörnen på nallen. Paus 1 s | 38 *En björn, precis som nallen!* | `nalle-undrar` |
 | **isbjörnen går lugnt fram och sätter nosen på rutan** | 0,6 s in: 39 *Isbjörnen sätter nosen på rutan.* | `knarr-sno`, `duns` (lågt) |
 | klipp: närbild. Nallen lutar sig fram och sätter sin nos på samma ställe. Båda blundar till. **Paus 1,5 s** | 40 *Och nallen också! Nos mot nos!* | `nalle-nojd`, isbjörnens brum (nytt) |
 | klipp: helbild. Isbjörnen backar ett steg och nickar. Ett litet nosavtryck av imma är kvar på rutan | 41 *Hej då, isbjörnen!* | `brum-gullig-8` |
-| tut, landskapet glider | 42 *Nu åker vi!* | `leksakstut` |
+| tut, landskapet glider | 42 *Snart är vi framme!* | `leksakstut` |
 
 ### Återblick ⚓ (3:42–4:01), `rost-5`
 

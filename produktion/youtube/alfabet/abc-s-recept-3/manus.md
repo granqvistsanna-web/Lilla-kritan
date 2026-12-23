@@ -70,7 +70,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 - **Inför leken:** solen sjunker lugnt ner till golvet framför väggen innan den hoppar in på sin kloss. Den går inte genom golvet.
 - **Läten:** sälen har inget eget läte i ljudbanken: sök ett mjukt, glatt sälläte på Openverse först, annars `brum-glad` tills vidare. `maansken` och `gaspning` för månen, `gasp` eller `mmm` när sälen solar, `klapp` för fenorna, några mjuka steg och ett litet glatt svanläte (Openverse, CC0/BY) för svanen. Inga ljud ovanpå Malin.
 - **Gömlekens slutplats:** P mitten, Q vänster, R höger, S **mitten**: `START = [sälen, solen, svanen]`, bytena `[0,1], [1,2], [1,2]` (som M och P). Kör `krock.mjs`.
-- **Uttal:** *Ess* i Malins manus är bokstavsnamnet. Olivias *Ess!* är kort, aldrig ett långt *sss* (*inga utdragna ord*). Olivia får `language_code sv` från början.
+- **Uttal:** *Ess* i Malins manus är bokstavsnamnet. **Märket säger ljudet, *sss*, i alla sex toner, inte *Ess*** (Sanna 2026-12-23: *"s should säg sss not ess"*), ca 0,4–0,6 s per ljud. Tonerna är gjorda ur `olivia-2-ljud.mp3` och `olivia-3-ljud.mp3` (stavningen `Sssss`), bara de mjukaste s-ljuden (tyngdpunkt 6,5–7,2 kHz, över 9 kHz dämpat), samma nivå som Z:s och exakt lika långa filer som de gamla, så bilden är oförändrad. De gamla ligger i röstmappens `aldre/bokstavsnamnet/`. Olivia får `language_code sv` från början.
 - **Danssången** `hej-s.m4a` är Sannas egen tagning när den finns; tills dess befintlig disco som i I och L–Q.
 
 ## Nya bilder (Flow, 0 krediter)
@@ -103,7 +103,7 @@ Sälen får en ansiktslös bild direkt, och `lk-figur` delar den i kropp, fenor 
 ## Röster (när manus är godkänt)
 
 - **Malin:** `malin-s-recept-3.txt`, en tagning via API som i N–Q: röst `zyfJspwEDo0sxPeFmtsn`, Eleven v4, `language_code sv`. Mån-replikerna är nya.
-- **Olivia:** `olivia-s-recept-3.txt` (9 klipp: fem toner, `x-hejda`, `p-s-s-sal`, `p-s-s-sol`, `p-s-s-svan`), röst `cLAH1kXlkAivJHxCW601`, v4, `language_code sv`.
+- **Olivia:** `olivia-s-recept-3.txt` (sex toner; ingen ljudning före orden, regeln 2026-12-06), röst `cLAH1kXlkAivJHxCW601`, v4, `language_code sv`.
 
 ## Grindar
 

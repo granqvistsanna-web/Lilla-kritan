@@ -34,8 +34,8 @@ Bädden är `gissa-glad-plockig` (Sannas val 2026-12-23). Tempot är som förut.
 | Kompisen (ord 1) | ödlan, en v2-figur (`karaktarer/odlan-orjan`, internt namn), som står på två ben, framifrån, med lång svans. Riggas med `lk-figur` **som grodan** `grodan-gurra` (kroppen med huvudet, armar, ben) och med **kaninens svanskod** för den långa svansen (en del, lång rot längs sin axel, `langre_rot.py --axel`, högst ±4°). Inga öron och inga horn | bilden vald (nr 3), rigg inte gjord |
 | Lekhavet | hela golvet blir turkost (`#3FB3B8`) i ett kritsvep från vänster till höger, med några vita vågbågar i krita utspridda över det, ända fram till väggen. Ingen kant, ingen oval, inga glitter, ingen båt (så det inte ser ut som Å:s ljusblå damm). Det ligger stilla. I del 6 sveps det bort åt andra hållet och golvet är vanligt igen | i kod |
 | Kritan ritar fel, och den udda i muren | grisen `rekvisita/gris-rosa` från sidan (D, H, K, P), med kontur | ja |
-| Ord 2 | ön `rekvisita/o-abc`: sandig topp, grästuva framme till vänster, ett litet runt träd bak till höger, rak underkant som står på det turkosa golvet. Bred nog för två djur. Kontur med `kontur-bild.py` | ja: urklipp `cut/o-abc.png` och kontur 2026-12-06 |
-| Ord 3 | örnen `rekvisita/orn-abc` (E på engelska), ett vanligt djur från sidan, redan **vänd åt vänster**, vingen som egen del (`cut/orn-abc-vinge.png`, lyft högst ca 30°), konturer finns. Ögat i kod | ja |
+| Ord 2 | ön `rekvisita/o-abc`, i filmen utan grästuvan (`orn-flyg/o-utan-tuva.png`, den såg ut som en fena på ödlan, QA 2026-12-23): sandig topp, ett litet runt träd bak till höger, rak underkant som står på det turkosa golvet. Bred nog för två djur. Kontur med `kontur-bild.py` | ja: urklipp `cut/o-abc.png` och kontur 2026-12-06 |
+| Ord 3 | örnen `rekvisita/orn-abc` (E på engelska), ett vanligt djur från sidan, redan **vänd åt vänster**, vingen som egen del (`cut/orn-abc-vinge.png`). I luften flyger den med vingslag, båda vingarna, av delarna i `orn-flyg/` (QA 2026-12-23), konturer finns. Ögat i kod | ja |
 
 **Bokstaven Ö:** ockra `#C9872B` (ingen bokstav har haft den; O fick olivgrön i stället). Den syns bra mot det turkosa havet. **`UDDA = 1`**: grisen nere till höger i muren.
 
@@ -56,11 +56,11 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 | | Ödlan lutar sig fram och "viskar" (kameran närmare), hoppar till: ja! Kritan nickar två gånger | Vad säger du, ödlan? · Ska det börja på Ö? · Hörde du det, kritan? | |
 | 4 Fel | Kritan ritar grisen i havet till höger: konturen, svansen, öronen (frågan på öronen) | Hmm … · Vad blir det? · Gris? · Oj, en gris! | `x-undrar`, `x-nej` |
 | | Grisen guppar och sprattlar med benen som om den simmar, *plask*, *nöff*. Ödlan skrattar och skakar på huvudet. Kritan vickar blygt. Grisen simmar ut åt höger | Ha ha! Busiga kritan! · Grisen simmar! · Men en gris är ingen ö. · Gris börjar inte på Ö. · Hej då, grisen! | |
-| 5 Ön | Kritan ritar ön till höger om ödlan: konturen, sanden, tuvan och trädet sist (frågan på trädet) | Vi provar igen! · Något att stå på, på Ö, tack! · Hmm … · Vad blir det? · En ö! · Ön heter precis som bokstaven! | `p-oe-oe-o`, `x-ja` |
+| 5 Ön | Kritan ritar ön till höger om ödlan: konturen, sanden och trädet sist (frågan på trädet) | Vi provar igen! · Något att stå på, på Ö, tack! · Hmm … · Vad blir det? · En ö! · Ön heter precis som bokstaven! | `p-oe-oe-o`, `x-ja` |
 | | Ödlan tar sats och hoppar i en båge upp på ön och landar på sanden. Den studsar nöjd, svansen svänger | Hopp! Nu står ödlan på ön. | |
 | | Ödlan vinkar till kritan | Tack, kritan! | |
 | 6 Örnen | Ett sus uppe till höger. Ett vitt huvud med en gul näbb tittar in vid högra kanten högt uppe, drar sig tillbaka, tittar in igen (frågan, paus 3 s) | Oj! Någon flyger där. · Vem är det? | |
-| | Örnen glider in över havet med vingen lyft och landar på ön bredvid ödlan, ett litet hopp | En örn! · Örn börjar också på Ö! · Hej, örnen! | `p-oe-oe-orn`, `x-ja` |
+| | Örnen flyger in över havet med lugna vingslag, bromsar och landar på ön bredvid ödlan, ett litet hopp | En örn! · Örn börjar också på Ö! · Hej, örnen! | `p-oe-oe-orn`, `x-ja` |
 | | Örnen fäller in vingen. Ödlan och örnen studsar lite tillsammans på ön | Örnen flyger över havet. · Nu är de två på ön! | |
 | | Havet sveps bort åt vänster, golvet är vanligt igen. Ödlan hoppar ner från ön och tittar på golvet, glad | Nu är havet borta! | |
 | 7 Leken | Ön och örnen glider ut åt höger. Ön och örnen poppar fram på sina klossar (som den udda, de har redan synts). Gömleken: ödlans kloss slutar **till vänster**. Muren: `UDDA` 1, grisens kloss nere till höger, och örnen hoppar upp på den | Nu leker vi med klossarna! · Titta noga på ödlan. · Var är ödlan nu? · Där är ödlan! · Här kommer en kloss till! · Vilken kloss ska bort? · Vilken börjar inte på Ö? *(paus)* · Gris? · Oj, en gris! · Gris börjar inte på Ö. · Hej då, grisen! | `x-nej` |

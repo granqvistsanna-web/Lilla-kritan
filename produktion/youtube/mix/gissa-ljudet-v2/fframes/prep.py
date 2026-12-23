@@ -114,7 +114,7 @@ def gor(namn, s):
     fyll, fyllbredd = fyllning(inne, hojd)
     ut = dict(storlek=[W, H], bbox=bbox, form=form, kontur=ytter, bredd=0.05 * hojd, fyll=fyll, fyllbredd=fyllbredd,
               delar=[{**{k: v for k, v in d.items() if k != 'dx'}, 'fil': f'assets/rekvisita/{d["fil"]}', 'dx': d.get('dx', 0)} for d in s['delar']],
-              **{k: s[k] for k in ['ogon', 'ogonvita', 'mun', 'kinder', 'kind_farg', 'riktning', 'hjulklipp', 'propeller'] if s.get(k) is not None})
+              **{k: s[k] for k in ['ogon', 'ogonvita', 'mun', 'nasa', 'nas_farg', 'kinder', 'kind_farg', 'riktning', 'hjulklipp', 'propeller'] if s.get(k) is not None})
     f = gammal.REK / s.get('siluett', '-')   # den färdiga kritsiluetten i färg och kritans färg till den
     if f.is_file():
         im = cv2.imread(str(f), cv2.IMREAD_UNCHANGED); px = im[im[..., 3] > 200][:, 2::-1]

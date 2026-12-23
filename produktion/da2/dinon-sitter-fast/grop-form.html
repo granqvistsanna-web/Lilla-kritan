@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dinoland 2 – gropens form</title>
+<!-- Prov av gropen (stillbilder före godkännande, därför three.js). Läser avsnitt 1:s scen som den är och lägger till grop-prov.js
+     före window.ready: scenens delar ligger i modulens eget rum och nås inte utifrån, och den godkända filmens fil ska inte röras.
+     node produktion/three-rum/render.mjs produktion/da2/dinon-sitter-fast 0 4 6 7 --sida grop-form.html --fraga 'film=hel&lang&kritig&utanintro&form=org'   (tiden = bildens nummer, se grop-prov.js) -->
+<script>
+Promise.all(['../stenar-till-frukten/index.html', 'grop-form.js'].map(f => fetch(f).then(r => r.text()))).then(([html, kod]) => {
+  const krok = 'window.ready = Promise.resolve();';
+  if (!html.includes(krok)) throw new Error('kroken saknas i avsnitt 1:s scen');
+  document.open(); document.write(html.replace('<head>', '<head><base href="../stenar-till-frukten/">').replace(krok, kod + '\n' + krok)); document.close();
+});
+</script>

@@ -53,9 +53,10 @@ impl Fika {
     fn new(is: bool) -> Self {
         let saker: &'static [Sak; 3] = if is { &isen::SAKER } else { &SAKER };
         let paus = 2.9; let vill = paus + 1.95 + 0.35; let brum = vill + 2.75 + 0.15; let kul = brum + 1.83 + 0.2;
-        let ner = [kul + 1.45 + 0.2, kul + 1.45 + 1.7];
+        // 106: mjölken kommer direkt efter fikafrågan (Sanna 23/12: "nalle should take a zip earlier"), muggen är nere igen innan rullgardinen går ner
+        let (mut klunk, mut dricker, mut tack) = (kul + 3.1, kul + 3.7, 0.);
+        let ner = if is { [klunk + 5.1, klunk + 6.6] } else { [kul + 1.45 + 0.2, kul + 1.45 + 1.7] };
         let (mut t0, mut tid, mut kritan) = (ner[1] - 0.35, vec![], Kritan::new());
-        let (mut klunk, mut dricker, mut tack) = (0., 0., 0.);
         for (i, k) in saker.iter().enumerate() {
             let inn = t0 + if i == 0 { 0.55 } else { 0.15 };
             let rit = [inn + 0.5, inn + 0.5 + k.rit];
@@ -69,7 +70,8 @@ impl Fika {
             let mut slut = fakta + k.fakta + 0.9;
             let ut = [f0, f0 + 0.8];                                    // kritan är borta när saken är ifylld
             if i == 0 { slut += 0.6; }                                   // nallen njuter av värmen en stund till
-            if i == 2 {                                                 // nallen dricker efter djuren; klunk = muggen vid munnen, dricker = Malins 26b
+            if i == 2 && is { tack = fakta + k.fakta + 1.6; slut = 1e9; }
+            else if i == 2 {                                                 // nallen dricker efter djuren; klunk = muggen vid munnen, dricker = Malins 26b
                 klunk = fakta + k.fakta + 1.4; dricker = klunk + 0.6; tack = dricker + 2.67 + 0.9; slut = 1e9;
             }
             let (s, [w, h], m) = (k.s, k.wh, k.mitt);

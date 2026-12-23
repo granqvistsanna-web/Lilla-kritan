@@ -1,51 +1,58 @@
 p-hej-hej-kort  [warm] Hej hej!
 p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
 p-bokstaven-y  [happy] Bokstaven Y!
-n-armar  [happy] Den sträcker upp armarna!
 n-hej-y  [warm] Hej på dig, Y!
 n-ska-vi-leka  [curious] Ska vi leka tillsammans, Y?
 n-ja-vad-kul  [happy] Ja! Då börjar vi!
 n-vad-ritar-nu  [curious] Vad ritar kritan nu?
 p-hmm  [curious] Hmm …
 p-vem  [curious] Vem är det?
-p-yllenystan  [happy] Ett yllenystan!
-p-yllenystan-y  [warm] Yllenystan börjar på Y!
-n-hej-yllenystanet  [warm] Hej hej, yllenystanet!
-n-snogubbe  [happy] Titta, en snögubbe!
-n-ingenting  [curious] Snögubben har ingenting på huvudet.
-n-gora-fin  [warm] Yllenystanet vill göra snögubben fin.
-n-rita-fint  [playful] Kritan, kan du rita något fint till snögubben?
-n-vad-sa-du  [curious] Vad säger du, yllenystanet?
+p-leopard  [happy] En leopard!
+n-vad-gor-leoparden  [curious] Vad gör leoparden?
+n-gor-yoga  [happy] Leoparden gör yoga!
+p-yoga-y  [warm] Yoga börjar på Y!
+n-hogt-upp  [happy] Leoparden sträcker sig högt upp!
+n-ena-sidan  [warm] Åt ena sidan.
+n-andra-sidan  [playful] Och åt andra sidan!
+n-magen  [surprised] Oj! Magen kurrar.
+n-hungrig  [warm] Leoparden är hungrig.
+n-rita-gott  [playful] Kritan, kan du rita något gott?
+n-vad-sa-du  [curious] Vad säger du, leoparden?
 n-maste-y  [curious] Ska det börja på Y?
 n-kan-du-kritan  [playful] Hörde du det, kritan?
 p-vad-blir  [curious] Vad blir det?
 p-hink  [curious] Hink?
 p-en-hink  [surprised] Oj, en hink!
-n-hink-huvud  [laughs] En hink på huvudet!
+n-hink-tom  [curious] Hinken är tom!
+n-busiga  [laughs] Ha ha! Busiga kritan!
 p-hink-inte  [warm] Hink börjar inte på Y.
 p-hej-da-hinken  [warm] Hej då, hinken!
-n-busiga  [laughs] Ha ha! Busiga kritan!
 p-engang  [happy] Vi provar igen!
-n-fint-y  [playful] Något fint, på Y, tack!
-p-yllemossa  [happy] En yllemössa!
-p-ocksa-yllemossa  [warm] Yllemössa börjar också på Y!
-n-nu-fin  [happy] Nu är snögubben fin!
+n-gott-y  [playful] Något gott, på Y, tack!
+p-yoghurt  [happy] En yoghurt!
+p-ocksa-yoghurt  [warm] Yoghurt börjar också på Y!
+n-later-som-j  [curious] Y kan låta som J!
+n-varsagod  [warm] Varsågod, leoparden!
+n-mums  [happy] Mums!
 n-tack  [happy] Tack, kritan!
-n-pinnarna  [curious] Titta! Snögubben rör på pinnarna!
-n-vill-vinka  [warm] Snögubben vill vinka.
-n-rita-pinnarna  [playful] Kritan, rita något till pinnarna!
-p-yllevantar  [happy] Yllevantar!
-p-ocksa-yllevantar  [warm] Yllevantar börjar också på Y!
-n-vinkar  [happy] Snögubben vinkar!
-n-sager-hej  [warm] Snögubben säger hej till yllenystanet!
+n-vilar  [softly] Efter yogan vilar leoparden.
+n-rita-mjukt  [softly] Kritan, rita något mjukt och varmt!
+p-yllefilt  [happy] En yllefilt!
+p-ocksa-yllefilt  [warm] Yllefilt börjar också på Y!
+n-sa-mjuk  [softly] Åh, så mjuk och varm!
+n-vilat-klart  [warm] Hej hej, leoparden! Har du vilat klart?
 p-nuleker  [happy] Nu leker vi med klossarna!
-n-titta-noga-1  [curious] Titta noga på yllenystanet.
-n-var-ar-yllenystanet  [curious] Var är yllenystanet nu?
-n-dar-ar-den  [happy] Där är yllenystanet!
+n-titta-noga-1  [curious] Titta noga på leoparden.
+n-var-ar-leoparden  [curious] Var är leoparden nu?
+n-dar-ar-den  [happy] Där är leoparden!
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
 n-kritan-hink  [laughs] Ha ha! Kritan släppte ner hinken!
+n-tre-pa-y  [warm] Yoga, yoghurt, yllefilt.
+p-yoga  [happy] Yoga!
+n-yoghurt  [happy] Yoghurt!
+n-yllefilt  [happy] Yllefilt!
 p-inte-y  [curious] Vilken börjar inte på Y?
-n-tre-pa-y  [warm] Yllenystan, yllemössa, yllevantar.
 p-alla-y  [happy] Alla tre börjar på Y!
 p-nu-dansar  [happy] Nu blir det disco!
-n-yllenystanet-dansar  [happy] Titta, yllenystanet dansar!
+n-leoparden-dansar  [happy] Titta, leoparden dansar!
 p-hej-da-slut  [warm] Hej då! Vi ses!

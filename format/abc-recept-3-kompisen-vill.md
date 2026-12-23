@@ -253,7 +253,7 @@ Förlagan är `produktion/youtube/alfabet/abc-e-recept-3/` (se *Förslag 2026-11
 | `x-nej` | *E-e.* (ner–ner, mjukt) | nej | vickar |
 | `x-undrar` | *E?* (uppåt, frågande) | va? | vickar |
 
-Bokstavens röst är **Olivia** (*Bright, Youthful and Engaging*, ElevenLabs v4; Sanna 2026-11-24: *"use olivia instead"*), en tagning med alla fem toner som klipps efter tonhöjden. E:s klipp och tider står i E:s `manus.md` (*Byggt*).
+Bokstavens röst är **Olivia** (*Bright, Youthful and Engaging*, ElevenLabs v4; Sanna 2026-11-24: *"use olivia instead"*), en tagning med alla fem toner som klipps efter tonhöjden. E:s klipp och tider står i E:s `manus.md` (*Byggt*). **S och Z säger ljudet, inte namnet** (*sss*, *s, s*, Sanna 2026-12-23); Malin säger *Ess* och *Säta*. **Ä och Y mäts innan de läggs in:** ett ensamt *Ä!* blev *ah* och *Y!* blev *i*, så de läses in direkt efter riktiga ord (se Ä:s och Y:s manus).
 
 **Introt är ett samtal** efter *"Hej hej!"* (ersätter *"Det är ju E!"*, *"Hur låter E?"* och *"Kritan ritar något på bokstaven E."*):
 

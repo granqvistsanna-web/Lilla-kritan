@@ -197,6 +197,8 @@ const PKQ = 190 / 796, PK_BAS = 830, PK_X = 735, PK_RAND = GOLVF0 - (PK_BAS - 20
 const bakG = el('g', {}, paketG), zucKlipp = el('g', {}, paketG), framG = el('g', {}, paketG), lockG = el('g', {}, paketG);
 el('ellipse', { cx: 512, cy: 222, rx: 368, ry: 66, fill: '#7E1D17', stroke: '#fff', 'stroke-width': 22, 'paint-order': 'stroke' }, bakG);   // öppningens bakre kant, syns när locket är av
 await bildEl('paket/cut/paket', 1024, 1024, '', framG); await bildEl('../../produktion/youtube/alfabet/abc-z-recept-3/paketets-lock', 1024, 572, '', lockG);
+// rosetten (rekvisita/rosett, kanten gjord för den här storleken) sitter på locket (Sanna 2026-12-23): knuten på lockets överkant, snibbarna slutar vid lockets nederkant, så att den följer med locket och går fri från golvet
+await bildEl('../../produktion/youtube/alfabet/abc-z-recept-3/paketets-rosett', 1024, 1024, 'translate(512 92) scale(0.5) translate(-511.6 -458.1)', lockG);
 el('rect', { x: 0, y: -900, width: 1920, height: 900 + GOLVF0 - 14 }, el('clipPath', { id: 'k-ipaket' }, defs));
 const zucG = el('g', {}, zucKlipp); await bildEl('zucchini/cut/zucchini', 962, 492, 'translate(-480 -246)', zucG);
 const ZQ = ZUC[3] / 492, ZUC_MITT = ZUC[4] - ZUC[3] + 246 * ZQ;   // zucchinins skala och mitt i teckningens mått
@@ -219,7 +221,7 @@ const zeppTopp = t => {   // ballongens översta punkt i scenens px, och lutning
   return [x + sk * (px * Math.cos(r) - py * Math.sin(r)), y + sk * (zepp.mittY + dy + px * Math.sin(r) + py * Math.cos(r)), v]; };
 function paketLage(t) {   // [mitten x, undersidan y, lutning]
   if (t < HOPP1[1]) { const [mx, my] = molnLage(Math.min(t, HOPP1[0])), P0 = [mx, my + VILA_I]; if (t < HOPP1[0]) return [...P0, 0];
-    const M = zeppTopp(HOPP1[1]), k = del(HOPP1, t); return [...bez([P0, [P0[0] - 90, 172], [M[0] + 60, 172], M], k), lerp(0, M[2], k) - 7 * bage(k)]; }
+    const M = zeppTopp(HOPP1[1]), k = del(HOPP1, t); return [...bez([P0, [P0[0] - 90, 196], [M[0] + 60, 196], M], k), lerp(0, M[2], k) - 7 * bage(k)]; }
   if (t < HOPP2[0]) return zeppTopp(t);
   const M = zeppTopp(HOPP2[0]), k = del(HOPP2, t);
   return [...bez([M, [M[0] - 100, M[1] - 200], [PK_X, M[1] - 200], [PK_X, GOLVF0]], k), lerp(M[2], 0, k) - 7 * bage(k)];
@@ -234,10 +236,10 @@ function paketRita(t, ut) {
   for (const a of SKAK) { const d = t - a; if (d > 0 && d < 0.8) v += 2.6 * Math.sin(d * 2 * Math.PI / 0.27) * (1 - d / 0.8); }
   const M = `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${v.toFixed(3)}) scale(${(PKQ * bort * (1 + land * 0.6)).toFixed(5)} ${(PKQ * bort * (1 - land)).toFixed(5)}) translate(-512 ${-PK_BAS})`;
   bakG.setAttribute('transform', M); framG.setAttribute('transform', M); bakG.style.display = t > LOCK[0] ? '' : 'none';
-  // locket: upp, ett halvt varv och ner på golvet bredvid paketet
+  // locket: upp, vippar till och ner på golvet bredvid paketet, rättvänt (rosetten sitter ovanpå och skulle annars hamna i golvet)
   const kl = del(LOCK, t), L0 = [PK_X, GOLVF0 - (PK_BAS - LOCK_MITT) * PKQ], L1 = [LOCK_X, GOLVF0 - 17];
   if (kl > 0) { const [lx, ly] = bez([L0, [PK_X + 20, 500], [LOCK_X, 470], L1], kl), tr = 0.12 * bage((t - LOCK[1]) / 0.2);
-    lockG.setAttribute('transform', `translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${(180 * inUt(clamp(kl * 1.15 - 0.05))).toFixed(2)}) scale(${(PKQ * bort).toFixed(5)} ${(PKQ * bort * (1 - tr)).toFixed(5)}) translate(-512 -186)`); }
+    lockG.setAttribute('transform', `translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${(16 * bage(clamp((kl - 0.15) / 0.8))).toFixed(2)}) scale(${(PKQ * bort).toFixed(5)} ${(PKQ * bort * (1 - tr)).toFixed(5)}) translate(-512 -186)`); }
   else lockG.setAttribute('transform', `${M} translate(0 ${LOCK_DY})`);
   // zucchinin: står på högkant i paketet med bladen upp, stiger rakt upp ur öppningen och hoppar sedan i en båge ner på golvet, där den blir saken zucchini
   const inne = t >= BLAD[0] && t < ZUT[1]; zucKlipp.style.display = inne ? '' : 'none';
@@ -324,21 +326,23 @@ const TAL = {
   'p-nu-dansar': 'Nu blir det disco!',
   'n-zebran-dansar': 'Titta, zebran dansar!',
   'p-hej-da-slut': 'Hej då! Vi ses!',
-  'x-glad': 'Säta!',
-  'x-halsar': 'Sä-ta!',
-  'x-ja': 'Säta! Säta!',
-  'x-nej': 'Sä-ta!',
-  'x-undrar': 'Säta?',
-  'x-hejda': 'Säta! Säta!',
+  'x-glad': 'S! S!',
+  'x-halsar': 'S, s!',
+  'x-ja': 'S! S!',
+  'x-nej': 'S, s.',
+  'x-undrar': 'S, s?',
+  'x-hejda': 'S! S!',
   'n-vad-gor-kritan': 'Oj! Vad gör kritan?',
 };
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från medianen (dB, mätt 2026-11-30): tysta repliker lyfts och starka sänks. Filerna är orörda; render.mjs har toppbegränsare.
 const LYFT_DB = { 'n-vad-i-paketet': 6.5, 'p-sapbubbla': 6, 'p-vad-blir': 4.8, 'p-hmm': 4.5, 'n-for-hogt': 4.5, 'n-later-som': 4.2, 'n-var-ar-zebran': 4.2, 'n-vad-ritar-nu': 3.7, 'n-maste-z': 2.6, 'p-vem': 2.6,
-  'n-tre-pa-z': 2.5, 'n-fin': 2.4, 'p-sapbubbla-inte': 2.4, 'x-nej': 2.2, 'x-undrar': 2.2, 'n-vad-sa-du': 1.6, 'n-inte-bara': 1.3, 'n-ja-vad-kul': -3.5, 'n-upp': -3, 'n-kritan-sapbubbla': -2.8, 'p-hej-hej-kort': -2.4, 'n-busiga': -2.3,
-  'p-en-sapbubbla': -2, 'p-nu-dansar': -1.8, 'x-ja': -1.8, 'p-engang': -1.7, 'x-glad': -1.6 };   // mätt 2026-12-22 mot medianen −20,5 (LUFS)
+  'n-tre-pa-z': 2.5, 'n-fin': 2.4, 'p-sapbubbla-inte': 2.4, 'n-vad-sa-du': 1.6, 'n-inte-bara': 1.3, 'n-ja-vad-kul': -3.5, 'n-upp': -3, 'n-kritan-sapbubbla': -2.8, 'p-hej-hej-kort': -2.4, 'n-busiga': -2.3,
+  'p-en-sapbubbla': -2, 'p-nu-dansar': -1.8, 'p-engang': -1.7 };   // mätt 2026-12-22 mot medianen −20,5 (LUFS)
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
-const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
+// Märket säger bokstavens ljud, "s, s" (Sanna 2026-12-23), inte namnet: två ljud per ton, [från, till] i klippet, och munnen öppnas på båda
+const TON = { 'x-glad': [[0.03, 0.41], [0.55, 0.93]], 'x-halsar': [[0.03, 0.45], [0.59, 0.97]], 'x-ja': [[0.03, 0.36], [0.47, 0.8]], 'x-nej': [[0.03, 0.33], [0.47, 0.83]], 'x-undrar': [[0.03, 0.41], [0.55, 0.93]], 'x-hejda': [[0.03, 0.41], [0.55, 0.93]] };
+const sagE = (u, n, paus = 0.3) => { A.mun.push(...TON[n].map(p => p.map(x => u + x))); sag(u, n); return u + D[n] + paus; };
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
 // sakernas egna ljud (Sanna 2026-11-19: "more sound effects from the things"): efter ordet, när klossen snurrar i dansen, björnens brum i närbilderna
 const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol, ...mer });
@@ -411,7 +415,7 @@ A.hopp.push(t + 1.0, t + 1.5); t = sag(t, 'n-sicksack') + 0.5;   // två små ho
   u = sag(u, 'n-hej-z') + 0.25;                       // Hej, C!
   A.vick.push(u); u = sagE(u, 'x-halsar');            // C-c! (hälsar, vickar)
   u = sag(u, 'n-ska-vi-leka') + 0.25;                 // Ska vi leka, C?
-  A.hopp.push(u + 0.05, u + 0.55); fx(u + 0.15, 'dunk', 0.35); fx(u + 0.65, 'dunk', 0.35);
+  for (const [x] of TON['x-ja']) { A.hopp.push(u + x); fx(u + x + 0.1, 'dunk', 0.35); }
   u = sagE(u, 'x-ja', 0.2);                           // C! C! (ivrigt ja, två hopp)
   u = sag(u, 'n-ja-vad-kul') + 0.1;                   // Ja! Vad kul!
   A.ansikten.push([a + 0.3, u + 1.2]); t = u; }       // ansiktet är kvar en stund på väg till hörnet
@@ -456,7 +460,7 @@ function gissning(s, levande, vanta, livSek, rit = RITA, nara = [rit[0], 640, 1.
 function eTon(a, ...toner) {
   fx(a, 'pop', 0.3); flyttaK(A, a - 0.25, [AHORN[0] + 45, AHORN[1] + 40, 0], AHS * 1.45, 0.45);
   let u = a + 0.35;
-  for (const n of toner) { n === 'x-ja' ? A.hopp.push(u + 0.05, u + 0.5) : A.vick.push(u); u = sagE(u, n, 0.25); }
+  for (const n of toner) { n === 'x-ja' ? A.hopp.push(...TON[n].map(p => u + p[0])) : A.vick.push(u); u = sagE(u, n, 0.25); }
   A.ansikten.push([a, u + 0.2]); flyttaK(A, u + 0.2, AHORN, AHS, 0.5);
   return u;
 }
@@ -795,8 +799,8 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; const [m1, m2] = [[0.07, 0.75], [1.03, 1.69]];   // Olivias "Säta! Säta!", mätt i x-hejda
-  A.mun.push([a + m1[0], a + m1[1]], [a + m2[0], a + m2[1]]); HEJDA_HOPP.push(a + m1[0] + 0.04 - MUSIK_DISCO, a + m2[0] + 0.04 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; const [m1, m2] = TON['x-hejda'];
+  A.mun.push(...[m1, m2].map(p => p.map(x => a + 0.1 + x))); HEJDA_HOPP.push(a + m1[0] + 0.14 - MUSIK_DISCO, a + m2[0] + 0.14 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.

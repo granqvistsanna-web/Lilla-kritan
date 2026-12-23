@@ -18,19 +18,19 @@ warning: linker stderr: ld: ignoring file '/Applications/Xcode.app/Contents/Deve
   |
   = note: `#[warn(linker_messages)]` on by default
 
-stoppet före: djurets högerkant i fönstret vid start -522 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -521 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -300 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -736 (ska vara < 0)
-rendering 1057 frames
-frames 106/1057 (10%) 3.8s
-frames 212/1057 (20%) 5.6s
-frames 318/1057 (30%) 7.6s
-frames 423/1057 (40%) 14.6s
-frames 529/1057 (50%) 17.5s
-frames 635/1057 (60%) 19.2s
-frames 740/1057 (70%) 21.3s
-frames 846/1057 (80%) 24.9s
-frames 952/1057 (90%) 26.6s
-frames 1057/1057 (100%) 27.8s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/isbjornen-utan-nalle.mp4 in 36.7s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/isbjornen-utan-nalle.mp4 frames 0..1057 (0.00s..35.23s) 1920x1080 in 36.7s
+stoppet före: djurets högerkant i fönstret vid start -714 (ska vara < 0)
+rendering 1093 frames
+frames 110/1093 (10%) 2.4s
+frames 219/1093 (20%) 4.5s
+frames 328/1093 (30%) 6.0s
+frames 438/1093 (40%) 8.7s
+frames 547/1093 (50%) 9.8s
+frames 656/1093 (60%) 10.8s
+frames 766/1093 (70%) 13.7s
+frames 875/1093 (80%) 15.1s
+frames 984/1093 (90%) 17.8s
+frames 1093/1093 (100%) 21.3s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/isbjornen-utan-nalle.mp4 in 28.3s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/isbjornen-utan-nalle.mp4 frames 0..1093 (0.00s..36.43s) 1920x1080 in 28.3s

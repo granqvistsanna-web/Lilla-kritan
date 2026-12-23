@@ -1,0 +1,53 @@
+# Bildlista – Avsnitt 110 Bussen till floden
+
+Det fasta (planeten, bussen, fönstret, kritan, rullgardinen, muggen, nallen, prenumerera) finns i 104 och 106. Fråga Sanna före krediter.
+
+| # | Typ | Vad | Finns? | Klar |
+|---|---|---|---|---|
+| 1 | Intro | platsen *floden* (en `Plats` över södra Afrika, Zambezi som förebild, inte samma ställe som savannen), ikonen vassknippet | görs, samma bild som nr 4 | ☐ |
+| 2 | Bakgrund | kvällsgul himmel, låga kullar, floden, strand | prompt nedan | ☐ |
+| 3 | Lager | buske, träd med tjock stam, stenar | prompt nedan | ☐ |
+| 4 | Lager | vassknippet, lerpölen, den lilla ön (även fikapausen, konturer med `verktyg/kontur.py`) | prompt nedan | ☐ |
+| 5 | Djur | strutsen | [`struts-tva`](../../rekvisita/struts-tva.md), godkänd | ☑ |
+| 6 | Djur | noshörningen | [`noshorning-fyra`](../../rekvisita/noshorning-fyra.md) | ☑ |
+| 7 | Djur | flodhästen | [`flodhast-fyra`](../../rekvisita/flodhast-fyra.md), godkänd | ☑ |
+| 8 | Djur | krokodilen i profil | [`krokodil-fyra`](../../rekvisita/krokodil-fyra.md), förlaga A vald av Sanna 23/12 ([`krokodil-prov.jpg`](krokodil-prov.jpg)), riggad, godkänd 23/12 | ☑ |
+| 9 | Nallen | kliar sig på magen | nytt Flow-klipp (prompt nedan) | ☐ |
+| 10 | Nallen | skakar, blundar, skrattar, vinkar | `gungar`, `andas`, `fnissar`, `arm` finns, blundandet i kod | ☑ |
+| 11 | Kod | bubblan, vattenytan framför krokodilen och flodhästen, löven och fjädrarna | i `produktion/kritans-resa/stopp/` | ☐ |
+
+## Krokodilen, förlagan
+
+Körd 2026-12-23 i Flow, 0 krediter, två varianter, 4:3 (`original/krokodil-a.jpeg`, `-b.jpeg`). Enda referens: `assets/rekvisita/flodhast-fyra/flodhast-forlaga-2.jpg`. Sanna väljer före dockarket.
+
+```prompt
+Use the reference only for the drawing style, the thin white sticker rims and the simple big rounded shapes. Draw a different animal: a very cute, chubby, friendly toddler picture book crocodile, soft olive green, seen exactly from the side, facing left, standing still. Made like a paper sticker puppet: every part is its own sticker with a white sticker rim, and the parts overlap. A big rounded head in profile with a long, wide, soft rounded snout, the mouth completely closed, no teeth, one small round nostril bump at the tip and one round bump on top where the eye will be. A long, low, plump body with a pale yellow tummy and a row of five soft rounded bumps along the back. Two short thick near legs are separate stickers laid on top of the body; the two far legs are a little darker and behind the body. One long thick tail that gets narrower towards a rounded tip. Feet are simple and rounded without claws. The face is blank: the eye bump is plain green, no eyes, no mouth line, no smile, no cheeks. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no scales, no small details. Plain light blue background, nothing else in the picture.
+```
+
+## Nallen kliar sig på magen
+
+Sanna gör klippet i Flow. Samma stillbild i båda rutorna: `start-framifran.jpg`. 16:9, 720p.
+
+```prompt
+2D picture-book cartoon of a seated teddy bear in a red striped t-shirt, facing the viewer. The bear lifts one paw to the middle of its tummy and scratches it gently, moving the paw slowly from side to side on the striped t-shirt in a steady, even rhythm, eight soft strokes, then lowers the arm and ends in exactly the same pose as it started. The other arm stays still. The paw stays on the tummy and never covers the face. The arms stay short and thick, the same length as at the start. The face is smooth plain brown fur with only the cream muzzle and brown nose. The paws are smooth, simple round shapes. Same drawing, outlines, colors and stripes throughout. Locked camera, no zoom. Flat plain green background, no shadows. Silent.
+```
+
+## Lagren
+
+**Bakgrunden** (16:9, referens `produktion/kritans-resa/stopp/media/isen.jpg`)
+
+```prompt
+Same picture as the reference in composition, crayon texture and calm flat side view: the same horizon height and the same open sky with a few small soft clouds. Change the place to a calm, wide African river in warm early evening light. Soft warm yellow sky, bright and friendly, never dark. A few very low, wide, rounded hills in yellow green far away. One broad, calm river in soft brown green runs horizontally across the whole width in the middle of the picture, with only three or four long soft curved crayon strokes on the water. In front of the river one smooth, even bank in warm sandy yellow, empty so that animals can be placed there. Very minimal, large simple shapes, no outlines, subtle crayon grain. No trees, no reeds, no bushes, no animals, no people, no buildings, no text. The left and right edges match so the picture can repeat. Fills the whole picture edge to edge.
+```
+
+**Växter och stenar**
+
+```prompt
+Use the reference only for the soft wax crayon texture and simple picture-book shapes. Simple big rounded shapes, very few details, flat colors, no outlines, subtle crayon grain. No white sticker rim, no shadows on the ground, no animals, no people, no faces, no text. Seen straight from the side. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture. Three separate objects. Left: one wide, dense, rounded leafy bush in warm olive green, no gaps to see through. Middle: one sturdy tree with a thick, straight, smooth warm brown trunk and one large round leafy crown in fresh green. Right: two low, smooth, rounded stones in warm grey. Flat bottoms.
+```
+
+**Vassen, leran och ön**
+
+```prompt
+Use the reference only for the soft wax crayon texture and simple picture-book shapes. Simple big rounded shapes, very few details, flat colors, no outlines, subtle crayon grain. No white sticker rim, no shadows on the ground, no animals, no people, no faces, no text. Seen straight from the side. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture. Three separate objects. Left: one tall bunch of river reeds, seven thick upright green stems with a few long simple leaves, and three stems topped with a rounded brown cattail, clear simple shape that is easy to draw. Middle: one wide, low mud puddle in warm chocolate brown, seen from a low side angle, with a soft wavy rounded edge and two lighter curved lines. Right: one small round sandy island, a low soft dome in sandy yellow with one small tuft of green grass on top and a thin ring of blue green water around its base.
+```

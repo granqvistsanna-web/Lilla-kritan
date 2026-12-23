@@ -10,11 +10,12 @@ p-vem  [curious] Vem är det?
 p-asna  [happy] En åsna!
 p-asna-aa  [warm] Åsna börjar på Å!
 n-hej-asnan  [warm] Hej hej, åsnan!
-n-en-bat  [happy] Titta, en båt!
-n-vill-leka  [warm] Åsnan vill leka med båten.
-n-langt-ute  [curious] Oj! Båten är långt ute.
+n-en-bat  [happy] Titta, en ångbåt!
+n-angbat-aa  [warm] Ångbåt börjar också på Å!
+n-vill-leka  [warm] Åsnan vill leka med ångbåten.
+n-langt-ute  [curious] Oj! Ångbåten är långt ute.
 n-nar-inte  [warm] Åsnan når inte.
-n-rita-hit  [playful] Kritan, kan du rita något, så att båten kommer hit?
+n-rita-hit  [playful] Kritan, kan du rita något, så att ångbåten kommer hit?
 n-vad-sa-du  [curious] Vad säger du, åsnan?
 n-maste-aa  [curious] Ska det börja på Å?
 n-kan-du-kritan  [playful] Hörde du det, kritan?
@@ -26,18 +27,18 @@ p-pulka-inte  [warm] Pulka börjar inte på Å.
 p-hej-da-pulkan  [warm] Hej då, pulkan!
 n-busiga  [laughs] Ha ha! Busiga kritan!
 p-engang  [happy] Vi provar igen!
-n-till-baten  [playful] Något till båten, på Å, tack!
+n-till-baten  [playful] Något till ångbåten, på Å, tack!
 p-ara  [happy] En åra!
 p-ocksa-ara  [warm] Åra börjar också på Å!
-n-ror  [happy] Åran ror båten!
-n-nu-nar  [happy] Nu når åsnan båten.
+n-ror  [happy] Åran ror ångbåten!
+n-nu-nar  [happy] Nu når åsnan ångbåten.
 n-tack  [happy] Tack, kritan!
 n-nagon-bor  [curious] Oj! Någon bor i vattnet.
 p-al  [happy] En ål!
 p-ocksa-al  [warm] Ål börjar också på Å!
 n-hej-alen  [warm] Hej, ålen!
-n-al-aka  [warm] Ålen vill också åka båt!
-n-tillsammans  [warm] Åsnan och ålen leker med båten.
+n-al-aka  [warm] Ålen vill också åka ångbåt!
+n-tillsammans  [warm] Åsnan och ålen leker med ångbåten.
 p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på åsnan.
 n-var-ar-asnan  [curious] Var är åsnan nu?

@@ -20,13 +20,13 @@
 16a-bla-och-rod  [curious] A blue bird… and a red bird!
 16b-nej-bort-faglarna  [playful] No, no, little birds! Shoo, shoo!
 17-varje-gang  [playful] Every time the leopard looks away, the birds come back!
-18-hinner-inte-vaxa  [warm] Nibble, nibble! Now the carrots can't grow big.
+18-hinner-inte-vaxa  [warm] If the birds eat the carrots, the carrots can't grow big.
 19-vad-gor-vi-nu  [curious] Hmm… what can we do now?
 20-nagot-med-hatt  [curious] Look, the crayon is drawing something with a big hat. What's it going to be?
 21-en-fagelskramma  [happy] A scarecrow! Here you go, little leopard.
 22-tack-kritan  [happy] Thank you, crayon!
 23-haller-sig-borta  [happy] Now the birds are staying away!
-24-faglarna-ar-hungriga  [warm] Aww, but the birds are hungry.
+24-faglarna-ar-hungriga  [warm] Aww, the birds are hungry.
 25-ritar-i-tradet  [curious] The crayon is drawing something in the tree. Can you guess?
 26-en-talgboll  [happy] A birdseed ball! Here you go, little birds.
 27-ater-fron-i-stallet  [happy] Now the birds have their own food. Yummy seeds!
@@ -35,7 +35,7 @@
 30-vad-de-har-vaxt  [surprised] Whoa! Look how big the carrots are!
 31-dags-att-skorda  [happy] Time to pick the carrots!
 32-upp-och-ner  [playful] Up comes the carrot… and into the wheelbarrow!
-33-karran-ar-full  [happy] The wheelbarrow is full!
+33-karran-ar-full  [happy] Look, it's full!
 34-fem-morotter  [happy] Let's count! One, two, three, four, five. Five carrots!
 35-rolig-dag  [warm] Oh, what a fun day on the farm!
 36-kora-hem  [curious] What's that, little leopard? Time to take the carrots home?

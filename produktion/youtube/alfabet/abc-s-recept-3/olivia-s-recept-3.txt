@@ -1,6 +1,6 @@
-x-glad  [happy] Ess!
-x-halsar  [warm] Ess-ess!
-x-ja  [happy] Ess! Ess!
-x-nej  [surprised] Ess-ess!
-x-undrar  [curious] Ess?
-x-hejda  [cheerful] Ess! Ess!
+x-glad  [happy] Sssss!
+x-halsar  [warm] Sssss, sssss!
+x-ja  [happy] Sssss! Sssss!
+x-nej  [surprised] Sssss, sssss!
+x-undrar  [curious] Sssss?
+x-hejda  [cheerful] Sssss! Sssss!

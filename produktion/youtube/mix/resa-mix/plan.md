@@ -15,15 +15,15 @@ Tolkat så här: ett Lilla Kritan-intro först och ett outro sist, varje resa be
 | 5 | Pussel: katten | 0:36 | ✅ renderat 23/12 i 1080p utan musik |
 | 6 | Gissa ljudet: ankan | 0:30 | klar |
 | 7 | **Bussen till savannen** (104) med bussintrot | 4:21 | godkänd |
-| 8 | Pussel: noshörningen | 0:36 | bild och snitt klara 23/12, Malins repliker kvar |
-| 9 | Gissa ljudet: ormen | 0:31 | **nytt**, repliker och prompter finns i `gissa-ljudet-savannen/` |
-| 10 | Pussel: strutsen | 0:36 | bild och snitt klara 23/12, Malins repliker kvar |
-| 11 | Gissa ljudet: flodhästen | 0:31 | **nytt**, repliker och prompter finns i `gissa-ljudet-savannen/` |
+| 8 | Pussel: noshörningen | 0:36 | ✅ renderat 23/12 i 1080p utan musik |
+| 9 | Gissa ljudet: ormen | 0:31 | ✅ renderat 23/12, `gissa-ljudet-v2/klipp/` |
+| 10 | Pussel: strutsen | 0:36 | ✅ renderat 23/12 i 1080p utan musik |
+| 11 | Gissa ljudet: flodhästen | 0:31 | ✅ renderat 23/12, `gissa-ljudet-v2/klipp/` |
 | 12 | **Bussen till Nordpolen** (106) med bussintrot | 4:28 | förhandsvisning finns, väntar på hoppet och Sannas ok |
 | 13 | Pussel: kälken | 0:36 | ✅ renderat 23/12 i 1080p utan musik |
 | 14 | Gissa ljudet: båten | 0:31 | klar |
 | 15 | Pussel: vanten | 0:36 | ✅ renderat 23/12 i 1080p utan musik |
-| 16 | Gissa ljudet: valrossen | 0:31 | **nytt**: bild, ljud och två repliker |
+| 16 | Gissa ljudet: valrossen | 0:31 | ✅ renderat 23/12, `gissa-ljudet-v2/klipp/` |
 | 17 | **Bussen till djungeln** (107) med bussintrot, sist | ca 4:25 | inte hopsatt än |
 | 18 | Prenumerera-kortet | 0:07 | klart |
 | 19 | Outro | ca 0:07 | finns |
@@ -50,8 +50,8 @@ Summa ca 24:45. Pusseltiden är räknad ur filmerna med två och tre pussel, dju
 ## Att göra, i ordning
 
 1. Gör klart 106, 107 och 108 (hoppet, hopsättning av 107, Sannas ok).
-2. Nya spel: pusslen noshörningen och strutsen, Gissa ljudet ormen, flodhästen och valrossen. Kräver tre siluettbilder, tre ljud ([`nya-gissa.md`](nya-gissa.md)) och 13 korta repliker ([`rost.txt`](rost.txt)). **Fråga före krediter.**
-3. Pusslen är sex egna filmer, `pussel-resa-1` … `-6` (hunden, katten, noshörningen, strutsen, kälken, vanten). `-3` och `-4` renderas när rösten finns.
+2. ✅ Nya spel: pusslen noshörningen och strutsen, Gissa ljudet ormen, flodhästen och valrossen (klara och godkända av Sanna 2026-12-23: röst, ljud och bild). Replikerna står i [`rost.txt`](rost.txt).
+3. Pusslen är sex egna filmer, `pussel-resa-1` … `-6` (hunden, katten, noshörningen, strutsen, kälken, vanten). Alla sex är renderade.
 4. Introt, `delar.sh`, bygget och QA.
 5. Rätta minuterna på miniatyren och skriv kapitlen.
 

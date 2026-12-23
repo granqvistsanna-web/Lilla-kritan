@@ -78,5 +78,17 @@
   "buss-kor": {
     "fil": "assets/ljud/effekter/gissa-buss-kor/gissa-buss-kor-1.m4a",
     "langd": 4.0
+  },
+  "orm": {
+    "fil": "assets/ljud/effekter/gissa-orm/gissa-orm-1.m4a",
+    "langd": 1.85
+  },
+  "flodhast": {
+    "fil": "assets/ljud/effekter/gissa-flodhast/gissa-flodhast-1.m4a",
+    "langd": 1.43
+  },
+  "valross": {
+    "fil": "assets/ljud/effekter/gissa-valross/gissa-valross-1.m4a",
+    "langd": 1.85
   }
 }

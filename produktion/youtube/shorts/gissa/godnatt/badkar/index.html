@@ -4,6 +4,7 @@
 <title>Gissa teckningen – badkar</title>
 <script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
 <script src="/verktyg/kant.js"></script>
+<script src="/produktion/youtube/shorts/gissa/godnatt/andas.js"></script>
 <script type="module">
 const {sick,spiral,ruta,FARG:F} = gissa;
 const REK='produktion/youtube/shorts/gissa/godnatt/badkar';
@@ -17,7 +18,7 @@ const om=(a,b)=>del(a,n)+' C'+cubic.slice(0,b).join(' C');
 
 const balja1=del(15,76),balja2=del(77,134),kran=om(135,14);
 const kranYta='M844 408 C857 346 895 311 939 313 C1005 313 1044 358 1044 421 L1054 536 L984 536 L983 421 Q981 371 938 370 Q902 371 887 415 Q879 435 855 428 Z';
-gissa.kor({
+await gissa.kor({
   rost:5,svar:'Ett badkar!',saga:'Vi plaskar i badkaret.',fragaFore:'kran',
   en:{svar:'A bathtub!',saga:'We splash in the bathtub.'},
   mitt,bild,lat:'plask',klippD:{kran:R.pa(K.d)},
@@ -30,8 +31,9 @@ gissa.kor({
     ['kant',R.pa('M110 585 L1146 585'),'#B5D9F0',58,0.85,'kran'],
     ['kranyta',R.pa(kranYta),'#C5CCD2',10,0.65],
     ['silver',R.pa(sick(840,1060,302,544,R.steg)),'#C5CCD2',28,0.8,'kranyta'],
-    ['ratt',R.pa(spiral(1051,499,31,3)),'#F17E6D',22,0.35,'kran'],
+    ['ratt',R.pa(spiral(1051,499,31,3)),'#F17E6D',22,0.35,'ratt'],   // klippt av sig själv = överst, framför kranen som i bilden
   ],
 });
+andas();
 </script>
 </html>

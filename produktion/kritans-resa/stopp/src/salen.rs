@@ -16,7 +16,7 @@ pub const SALEN: Stopp = Stopp {
     hela: &["fena-1", "body", "fena-2", "huvud"], nyckel: "0 0 -6 1 4.6", gom_huvud: 0., forst: None,
     handling: Handling::Glider, harmning: Harmning::Gungar, avsked: Avsked::Nick,
     ljud: [("", 0.); 5],   // ljudet läggs i ../nalle-flow/ljud/bygg-is.py
-    repliker: [("05-vem-ar-det.m4a", 1.83), ("06-en-sal.m4a", 1.11), ("07-salen-glider.m4a", 2.10), ("08-nallen-gungar-med.m4a", 2.14), ("09-hej-da-salen.m4a", 1.07), ("10-nu-aker-vi-2.m4a", 0.98)],
+    repliker: [("05-vem-ar-det.m4a", 1.83), ("06-en-sal.m4a", 1.11), ("07-salen-glider.m4a", 2.10), ("08-vad-sot-salen-ar.m4a", 5.05), ("09-hej-da-salen.m4a", 1.07), ("10-nu-aker-vi-2.m4a", 0.98)],
 };
 
 /// huvudets vridpunkt i riggen, och hålet: mitten från slutplatsen, bredd, vattnets mitt, radier och främre kant (fönstrets px)
@@ -63,12 +63,13 @@ impl StoppFilm {
         let (mage, luft) = (self.pa_magen(t), (PI * q).sin());
         let titt = 5. * (TAU * 0.35 * (t - tt.vem)).sin() * (1. - mjuk((t - tt.kliv[0]) / 0.3));
         let nick = bump(t, tt.nick, 1.1);
+        let sot = tt.m_harm + 0.5;                // Malin säger att sälen är söt: tittar upp och viftar med fenan
         let landat = bump(t, tt.kliv[0] + DYK + HOPP, 0.4);
         Lage { bl: bas.bl, gl: bas.gl.max(mage), skala: bas.skala, andas: bas.andas - 0.05 * landat,
             // huvudet hålls vågrätt i hålet och följer kroppen i luften
-            huvud: -lut * (1. - 0.3 * luft) + titt + 5. * mage - 5. * bump(t, tt.pop + 0.1, 0.6) - 12. * nick, ned: 10. * nick + 8. * landat,
+            huvud: -lut * (1. - 0.3 * luft) + titt + 5. * mage - 5. * bump(t, tt.pop + 0.1, 0.6) - 12. * nick - 8. * bump(t, sot, 1.0), ned: 10. * nick + 8. * landat,
             // skjuter ifrån med den närmre fenan, sedan ligger fenorna bakåt
-            ben: [14. * mage + 18. * luft, -22. * mage - 26. * luft + 26. * bump(t, tt.handl - 0.1, 0.45), 0., 0.],
+            ben: [14. * mage + 18. * luft, -22. * mage - 26. * luft + 26. * bump(t, tt.handl - 0.1, 0.45) + 16. * (TAU * 1.6 * (t - sot)).sin() * fonster(t, sot + 0.1, sot + 1.5, 0.25), 0., 0.],
             svans: 5. * (TAU * t / 2.4).sin() * (1. - mage) - 10. * mage + 9. * (TAU * 2. * q).sin() * luft, ..Default::default() }
     }
     /// riggens punkt i bildens px (helbild)

@@ -48,13 +48,13 @@ const BERG: ([f32; 2], f64) = ([-0.1, -3.2], 1.15);
 const FORE: [f64; 2] = [0.27, 0.15];
 const ORD_X: f64 = 1330.;
 /// sälens, rävens, valens och isbjörnens höjd (m)
-const HOJD: [f64; 4] = [0.2, 0.215, 0.56, 0.28];
+const HOJD: [f64; 4] = [0.2, 0.145, 0.56, 0.28];
 /// valen i hejdå-bilden, så att hela syns bredvid isflaket
 const VAL_HEL: f64 = 0.4;
 /// hejdå-bilden: bussens plats i bild, och djurens fötter
 const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 850.;
-const SAMLAD: [f64; 4] = [0., 155., 1590., 440.];
+const SAMLAD: [f64; 4] = [0., 105., 1590., 440.];
 /// havet: bredd och höjd (m), vattenlinjens läge under överkanten; vid stoppet börjar det till höger om bussen
 const HAV: [f64; 2] = [1.5, 0.125];
 const HAV2_X: f64 = 0.91;
@@ -186,13 +186,13 @@ impl SlutIsen {
             let klipp = format!("M{} L{:.1} -900 L{:.1} -900 Z", vag(0.), hx + halv, hx - halv);
             let band = format!("M{} L{:.1} {:.1} L{:.1} {:.1} Z", vag(-6.), hx + halv, vy + 40., hx - halv, vy + 40.);
             let d = |id: &str| self.djur[2].docka(&l, id, ctx);
-            let hal = [vx + (288. - st.fot[0]) * s, vy + djup + (273. - LINJE) * s];
+            let hal = [vx + (288. - st.fot[0]) * s, vy + djup + (289. - LINJE) * s];
             let t0 = if hel { T_NICK + 0.25 } else { ORD[2] - 0.45 };
             fframes::svgr!(<g>
                 <clipPath id="vattenlinje"><path d={klipp} /></clipPath><clipPath id="skumband"><path d={band} /></clipPath>
                 <g clip-path="url(#vattenlinje)"><g transform={tr.clone()}>{d("isval")}</g>
                     <g clip-path="url(#skumband)" opacity="0.85"><g filter="url(#vitt)"><g transform={tr}>{d("isskum")}</g></g></g></g>
-                <g transform={format!("translate({:.1} {:.1}) scale({:.3})", hal[0], hal[1] + 3., 0.8 * m / 1122.)}>{is::strale(0., 0., t - t0)}</g>
+                <g transform={format!("translate({:.1} {:.1}) scale({:.3})", hal[0], hal[1], 0.8 * m / 1122.)}>{is::strale(0., 0., t - t0)}</g>
             </g>)
         } else { Svgr::empty() };
         let flak = if n == 1 { let (fx, _, _) = self.plats(k, self.flak, Z_HAV); let b = FLAK_B * m;

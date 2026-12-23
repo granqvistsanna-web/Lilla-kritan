@@ -1,0 +1,47 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8">
+<style>#kort { position: absolute; left: -99999px; visibility: hidden; }</style></head><body>
+<svg id="kort" xmlns="http://www.w3.org/2000/svg" viewBox="-150 -250 1324 1300" width="1324" height="1300"><defs></defs><g id="figurer"></g></svg>
+<script src="/verktyg/blinka.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script type="module">
+// JS-facit: samma figur som ABC-scenen (v2-riggen ur uttryck.html, utan markskugga, jacka och filter)
+const L = await v2rigg('jordgubben-jossan'), G = L.figur(512, L.FOTTER, 1, document.getElementById('figurer'));
+G.querySelector('.skugga').setAttribute('display', 'none'); G.querySelectorAll('.jacka').forEach(e => e.setAttribute('display', 'none'));
+const dataUrl = async src => { const b = await (await fetch(src)).blob(); return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); };
+for (const im of document.querySelectorAll('#kort image')) im.setAttribute('href', await dataUrl(im.getAttribute('href')));
+const P = () => ({ ...L.POSE0 }), po = n => L.blandaPose('neutral', n, 1);
+const inUt = k => k * k * (3 - 2 * k);
+let blinkT = 0.6; while (L.blinka(L.param('glad'), blinkT).lock[0] < 0.75) blinkT += 0.005;
+// gen: hur fallet byggs, [typ, ...]; src/main.rs bygger samma sak ur Rust-riggen
+const GEN = [
+  ...Object.keys(L.UTTRYCK).map(u => [u, 'u', u, 'neutral']),
+  ...['lutaV', 'lutaH', 'vanster', 'hoger', 'haller', 'nar', 'upp', 'ner', 'pekar', 'hurra', 'magen', 'blyg', 'strack', 'huka', 'stampar', 'lyssnar', 'stolt', 'sover', 'liggMage']
+    .map(p => ['pose-' + p, 'u', p === 'sover' || p === 'liggMage' ? 'sover' : p === 'lyssnar' ? 'nyfiken' : 'glad', p]),
+  ...[0.2, 0.6, 0.85, 1.5].map(t => ['hoppa-' + t, 'hoppa', t]),
+  ...[0.25, 1.3, 2.75, 3.8].map(t => ['dansa-' + t, 'dansa', t]),
+  ...[0.2, 0.75].map(t => ['vinka-' + t, 'vinka', t]),
+  ['nicka-0.4', 'nicka', 0.4], ['skaka-0.6', 'skaka', 0.6], ['skaka-1.3', 'skaka', 1.3],
+  ['vila-2', 'vila', 2], ['vila-5.2', 'vila', 5.2], ['blink', 'blink', blinkT],
+  ['blanda', 'blanda', 0.4], ['titta', 'titta', 0.7],
+];
+const bygg = ([n, typ, a, b]) => {
+  if (typ === 'u') return [L.param(a), po(b)];
+  if (typ === 'hoppa' || typ === 'dansa') return L.ROR[typ](a);
+  if (typ === 'vinka') return [L.blanda(L.param('glad'), 'jatteglad', 1), { ...P(), luta: 4 * Math.sin(a * 2 * Math.PI * 1.1), boj: 3 * Math.sin(a * 2 * Math.PI * 1.1 - 0.6) }];
+  if (typ === 'nicka') return L.nicka(L.param('glad'), P(), a);
+  if (typ === 'skaka') return L.skakaHuvud(L.param('ledsen'), P(), a);
+  if (typ === 'vila') return L.vila(L.param('glad'), P(), a);
+  if (typ === 'blink') return [L.blinka(L.param('glad'), a), P()];
+  if (typ === 'blanda') return [L.blanda('jatteglad', 'ledsen', a), L.blandaPose('hurra', 'blyg', a)];
+  if (typ === 'titta') return [L.param('nyfiken'), { ...P(), rikt: a, bada: 1, upp: -1 }];
+};
+window.fall = GEN.map(g => { const [f, p] = bygg(g); return { n: g[0], gen: g.slice(1), f, p }; });
+window.rita = async i => {
+  const { f, p } = window.fall[i]; L.rita(G, f, p);
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(document.getElementById('kort'))], { type: 'image/svg+xml' }));
+  const im = new Image(); im.src = url; await im.decode(); URL.revokeObjectURL(url);
+  const c = document.createElement('canvas'); c.width = 1324; c.height = 1300; c.getContext('2d').drawImage(im, 0, 0);
+  return c.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>

@@ -11,6 +11,7 @@
 #  - "Hej då! Vi ses snart!" klipps mitt i mixen: 061 slutar 206,5, 028 slutar 228,4 i filmen (repliken börjar 230,05). 062 slutar före stängningen, 259,1 (som Mix 7). 067: 258,5 (som Mix 9).
 #  - 058 ligger sist och spelas till sitt eget "Hej då! Vi ses snart!" och sin kritiris; prenumerera-kortet öppnas ur svart.
 #  - 085, 089: kallor/*-fryst.mp4 (frys.sh), sången spelar klart på fryst bild. Sångerna är hela.
+# UTKAST 4 (23/12, QA): sandlådan och gungan omrenderade ("Vad blir det?" i stället för "Vad kan det vara?"), 008 utan sin egen kritiris (kallor/008-utan-iris.sh).
 KA=kallor; TT=$R/produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4
 DELAR=(
   "kort|intro/intro-v2.mp4|||||Intro"
@@ -28,7 +29,7 @@ DELAR=(
   "bok|$A/062-sommaren-i-boken/scener/boken/boken|b-f28d3c|259.1|259.1|0.5|Sommaren i boken"
   "djur|$A/061-tvattbjornen-bygger-i-sanden/scener/stranden/stranden|a-2fb5a8-h|206.5|206.5|0.5|Tvättbjörnen bygger i sanden"
   "sang|$A/028-leoparden-bygger-i-sanden/film/avsnitt-028.mp4|a-f2c230-h|225.1|225.1|0.5|Leoparden bygger i sanden|3.3"
-  "sang|$A/008-lila-cykeln/film/avsnitt-008-final.mp4|a-8e44c9-h|225.0|225.0|0.3|Lila sången|9.0"
+  "sang|$KA/008-utan-iris.mp4|a-8e44c9-h|225.0|225.0|0.3|Lila sången|9.0"
   "gissa|$G/lekplatsen/gunga/gunga-liggande-mix.mp4|a-f28d3c||||Gissa teckningen: gungan"
   "djur|$A/058-pandan-leker-ute/scener/lekplatsen/lekplatsen|a-f7c225-h|348.6|348.6|0.3|Pandan leker ute"
   "kort|$R/produktion/youtube/prenumerera/prenumerera.mp4|||||Prenumerera"

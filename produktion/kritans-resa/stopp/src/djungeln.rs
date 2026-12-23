@@ -50,7 +50,7 @@ pub(crate) fn tut(t: &Tider, r2: f64) -> [(bool, f64); 6] {
 /// tiderna som inte är de vanliga: sengångaren vinkar en enda lång gång, och papegojan och bussen tutar i tur och ordning
 pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
     let r = &stopp.repliker;
-    let mut t = Tider::ny(r, stopp.kliv_d, 0., false);
+    let mut t = Tider::ny(r, stopp.kliv_d, 0., false, false, 0.);
     let k2 = match djur { Groda | Apa => t.k2, Sengangare => t.handl + 4.9, Papegoja => { t.m_handl = t.handl + 2.35; tut(&t, r[2].1)[5].1 + 1.0 } };
     let d = k2 - t.k2;
     for v in [&mut t.k2, &mut t.harm, &mut t.m_harm, &mut t.k3, &mut t.nick, &mut t.hejda, &mut t.tut, &mut t.aker, &mut t.slut].into_iter().chain(&mut t.gas) { *v += d; }

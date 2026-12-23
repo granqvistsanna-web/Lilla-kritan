@@ -28,7 +28,7 @@
 47-grodan-badar  [happy] Pływamy sobie w stawku!
 48-ar-vattnet-svalt  [curious] Chłodna ta woda?
 49-plask-plask  [playful] Chlup, chlup, chlup!
-27-sval-och-glad  [happy] I już nie jest gorąco!
+27-sval-och-glad  [happy] I od razu chłodniej!
 28-vad-mer-finns  [curious] A co jeszcze mamy latem?
 40-ser-du-blommor  [curious] Widzisz kwiatki?
 32-ja-dar-blommorna  [happy] Tak, tu są!

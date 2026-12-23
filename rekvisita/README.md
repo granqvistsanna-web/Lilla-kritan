@@ -307,12 +307,15 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Quetzalen (ABC) | [quetzal.md](quetzal.md) | Kritans ABC: Q (recept 3) |
 | Åran (ABC) | [ara.md](ara.md) | Kritans ABC: Å (recept 3) |
 | Ålen (ABC) | [al-abc.md](al-abc.md) | Kritans ABC: Å (recept 3) |
+| Ångbåten | [angbat.md](angbat.md) | Kritans ABC: Å (recept 3) |
 | Äppelkakan (ABC) | [appelkaka.md](appelkaka.md) | Kritans ABC: Ä (recept 3) |
 | Ön (ABC) | [o-abc.md](o-abc.md) | Kritans ABC: Ö (recept 3) |
 | Vaxkritan (ABC) | [vaxkrita.md](vaxkrita.md) | Kritans ABC: X (recept 3) |
 | Kexet (ABC) | [kex.md](kex.md) | Kritans ABC: X (recept 3) |
 | Yllemössan (ABC) | [yllemossa.md](yllemossa.md) | Kritans ABC: Y (recept 3) |
 | Yllevantarna (ABC) | [yllevante.md](yllevante.md) | Kritans ABC: Y (recept 3) |
+| Yoghurten (ABC) | [yoghurt.md](yoghurt.md) | Kritans ABC: Y (recept 3) |
+| Yllefilten (ABC) | [yllefilt.md](yllefilt.md) | Kritans ABC: Y (recept 3) |
 | Zeppelinaren (ABC) | [zeppelinare.md](zeppelinare.md) | Kritans ABC: Z (recept 3) |
 | Zucchinin (ABC) | [zucchini.md](zucchini.md) | Kritans ABC: Z (recept 3) |
 | Ladugården | [ladugard.md](ladugard.md) | 075 |
@@ -329,6 +332,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Flodhästen (i profil, målade ben) | [flodhast-fyra.md](flodhast-fyra.md) | Kritans resa |
 | Isbjörnen (i profil, målade ben) | [isbjorn-fyra.md](isbjorn-fyra.md) | Kritans resa (106) |
 | Noshörningen (i profil, målade ben) | [noshorning-fyra.md](noshorning-fyra.md) | Kritans resa |
+| Krokodilen (i profil, målade ben) | [krokodil-fyra.md](krokodil-fyra.md) | Kritans resa (110) |
 | Giraffen (i profil, hals och huvud i en bit) | [giraff-fyra.md](giraff-fyra.md) | 104 |
 | Vattenhålet | [vattenhal.md](vattenhal.md) | 104 |
 | Den bruna ryggsäcken (regnbågsmärke) | [ryggsack-brun.md](ryggsack-brun.md) | Kritans resa, utsidan (104) |

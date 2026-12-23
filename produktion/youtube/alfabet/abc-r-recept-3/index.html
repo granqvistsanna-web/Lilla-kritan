@@ -184,6 +184,22 @@ const KOMPIS = [480, 700, 0.95];                                 // räven till 
 const RITA_HALSDUK = [1240, 520, 1.15], HALS_P = [480, 738, 0.85];   // ritas i luften till höger om räven; och på rävens mage
 const RING_P = [1000, GOLVF0 - 250, 1];                          // ringen står på golvet, som bilden
 const REN_P = [1560, GOLVF0 - 250, 1], REN_TITT = 1985, REN_GOMD = 2480;   // titt: hornen med ringen och nosen syns vid högra kanten
+// En rörlig figur av delar ur bilden (rekvisita/ren/delar.py): alla vita kanter underst, färgerna ovanpå. Delarnas matriser är i bildens px,
+// satt(namn, M) räknar om dem till teckningens mått. Ögonen och munnen följer huvudet.
+const RM = () => new DOMMatrix(), vridM = (v, x, y) => RM().translate(x, y).rotate(v).translate(-x, -y);
+async function delRigg(s, mapp, ordning) {
+  const [, w, h, H, botten] = s.bild, q = H / h, TR = RM().translate(-w * q / 2, botten - H).scale(q), TRI = TR.inverse(), tr = `translate(${-w * q / 2} ${botten - H}) scale(${q})`;
+  const ansikte = [...s.liv.children].filter(e => e.tagName !== 'image'); s.liv.replaceChildren(); s.delEl = [];
+  const D = {};
+  for (const kant of ['-kant', '']) for (const n of ordning) { if (kant && n === 'skugga') continue;
+    const g = el('g', {}, s.liv); await bildEl(`${mapp}/cut/${mapp}-${n}${kant}`, w, h, tr, g); (D[n] ??= []).push(g); }
+  ansikte.forEach(e => D.huvud.at(-1).appendChild(e));
+  return { q, TR, D, satt: (n, M) => { const m = TR.multiply(M).multiply(TRI), a = `matrix(${[m.a, m.b, m.c, m.d, m.e, m.f].map(v => v.toFixed(4)).join(' ')})`; for (const g of D[n]) g.setAttribute('transform', a); } };
+}
+// Ett ben från höften (följer kroppen, matrisen T) till foten (står still på golvet): skevas och kortas, så att hoven alltid ligger plant.
+const benM = (T, [hx, hy], [fx, fy], dx, lyft) => { const h = T.transformPoint(new DOMPoint(hx, hy)), k = (dx + hx - h.x) / (fy - hy), sy = (fy - lyft - h.y) / (fy - hy);
+  return new DOMMatrix([1, 0, k, sy, h.x - hx - k * hy, h.y - sy * hy]); };
+const RENR = await delRigg(ren, 'ren', ['ff', 'fb', 'svans', 'ora-bort', 'kropp', 'bf', 'bb', 'huvud', 'ora']);
 // Rockringen i kod: två lager, hela ringen bakom alla figurer och den främre halvan framför dem
 document.querySelector('#topp defs').insertAdjacentHTML('beforeend', '<clipPath id="k-ringfram"><rect x="-400" y="0" width="800" height="500"/></clipPath>');
 const ringBak = el('g', { style: 'display:none' }), ringFram = el('g', { style: 'display:none' });
@@ -469,9 +485,53 @@ const TOPPY = 366, PLATT = 0.2, MIDJA = 640;   // höjden där ringen går fri f
 const vidGolv = () => ({ x: RING_P[0], y: GOLVF0 - 220, k: 1, rull: 0 });
 const vidMidja = t => { const p = kompis.pNu ?? {}, f = hulaFas(t), a = hulAmp(t), h = (925 - MIDJA) * RQ * KOMPIS[2];   // följer höfterna, och trycks lite efter dem
   return { x: KOMPIS[0] + (p.x ?? 0) * RQ * KOMPIS[2] + h * Math.sin((p.luta ?? 0) * Math.PI / 180) - 8 * a * Math.sin(f), y: GOLVF0 - h + 5 * a * Math.cos(f), k: PLATT, rull: 3.2 * a * Math.cos(f) }; };
-const HORN = [255, 112];   // mitt mellan hornen i renens bild
-const vidHorn = t => { const [x, y] = lage(ren, t), [hx, hy] = rep(...HORN), hopp = ren.hopp.reduce((h, h0) => h - 30 * bage((t - h0) / 0.45), 0), v = (ren.vinkel ?? 0) * Math.PI / 180, dx = hx - 30 - (ren.led ?? 0), dy = hy - 250;   // hänger lite snett på det högra hornet
-  const f = hulaFas(t), a = hornAmp(t); return { x: x + (ren.led ?? 0) + dx * Math.cos(v) - dy * Math.sin(v) + 10 * a * Math.sin(f), y: y + 250 + dx * Math.sin(v) + dy * Math.cos(v) + hopp, k: PLATT, rull: -9 * (1 - 0.6 * a) + (ren.vinkel ?? 0) + 3 * a * Math.cos(f) }; };
+const HORN = [203, 112];   // vid det vänstra hornets fot i renens bild: ringen hänger lite snett runt båda hornen
+const vidHorn = t => { const [x, y] = renLage(t), P = renPose(t), p = RENR.TR.transformPoint(P.H.transformPoint(new DOMPoint(...HORN))), hopp = ren.hopp.reduce((h, h0) => h - 30 * bage((t - h0) / 0.45), 0);   // följer huvudet
+  const f = hulaFas(t), a = hornAmp(t); return { x: x + p.x + 10 * a * Math.sin(f), y: y + p.y + hopp, k: PLATT, rull: -9 * (1 - 0.6 * a) + P.lut + 3 * a * Math.cos(f) }; };
+// ---------- renens rörelse (Sanna 2026-12-23: "improve motion for ren") ----------
+// Allt räknas ur t. Gången: hovarna sätts i en i taget (bak, fram, andra sidan bak, fram), står still på golvet tills de lyfts igen, och kroppen
+// åker över dem med mjuk start och mjukt stopp. Huvudet följer kroppen lite efter, öronen och svansen följer huvudet.
+const GANGSEK = 3.0, CYKEL = 0.74, SVING = 0.3, RGANG = [], RSTEG = { bb: [], bf: [], fb: [], ff: [] };
+const jamn = (k, r = 0.2) => { k = clamp(k); return k < r ? k * k / (2 * r * (1 - r)) : k > 1 - r ? 1 - (1 - k) ** 2 / (2 * r * (1 - r)) : (k - r / 2) / (1 - r); };
+const renX = t => { const g = RGANG[0]; return lerp(g[2], g[3], jamn((t - g[0]) / (g[1] - g[0]))); };
+const renLage = t => { const l = lage(ren, t), g = RGANG[0]; return g && t >= g[0] && t < g[1] ? [renX(t), l[1], l[2]] : l; };
+function renGang(a, b, x0, x1) {
+  RGANG.push([a, b, x0, x1]);
+  Object.values(RSTEG).forEach((steg, i) => { let fot = x0, t0 = a + 0.05 + i * CYKEL / 4;   // var hov ställs där kroppen är mitt i nästa stånd, den sista där renen stannar
+    for (; Math.abs(fot - x1) > 0.5; t0 += CYKEL) { const mitt = renX(Math.min(b, t0 + SVING + (CYKEL - SVING) / 2)), till = t0 + CYKEL > b + 0.1 ? x1 : mitt; steg.push([t0, t0 + SVING, fot, till]); fot = till; } });
+}
+const renFot = (n, t) => {   // [hovens avstånd från sin plats under kroppen, lyft], i teckningens mått
+  const steg = RSTEG[n], g = RGANG[0]; if (!g || t < g[0] || t > steg.at(-1)[1]) return [0, 0];
+  const i = steg.findLastIndex(x => x[0] <= t); if (i < 0) return [g[2] - renLage(t)[0], 0];
+  const [a, b, x0, x1] = steg[i], k = clamp((t - a) / (b - a)); return [lerp(x0, x1, inUt(k)) - renLage(t)[0], 17 * Math.sin(Math.PI * k)]; };
+function renLut(t) {   // kroppen (dx, dy, v), huvudet (hv, hy) och svansen, i bildens px och grader
+  let dx = 0, dy = -2 * Math.sin(t * 2 * Math.PI / 3.6), v = 0, hv = 0.9 * Math.sin(t * 2 * Math.PI / 4.3), hy = 0, sv = 2.5 * Math.sin(t * 2 * Math.PI / 2.4);
+  const g = RGANG[0];
+  if (g && t > g[0] - 0.3 && t < g[1] + 0.6) {   // tyngden: sjunker till innan den går, gungar två gånger per steg, niger när den stannar
+    const e = inUt(clamp((t - g[0]) / 0.5)) * inUt(clamp((g[1] - t) / 0.5)), f = 2 * Math.PI * (t - g[0]) / CYKEL;
+    dy += 9 * bage((t - g[0] + 0.3) / 0.45) + 9 * bage((t - g[1] + 0.25) / 0.6) - 5 * e * Math.sin(2 * f); v += 0.9 * e * Math.sin(2 * f - 0.8);
+    hv += 2.6 * e * Math.sin(2 * f - 1.5) - 3.5 * bage((t - g[1] + 0.12) / 0.7); sv += 5 * e * Math.sin(f); }
+  for (const [t0, typ, t1] of ren.levande) { const d = t - t0; if (d < 0) continue;
+    const e = t1 === undefined ? 0 : inUt(clamp(d / 0.5)) * inUt(clamp((t1 - t) / 0.5)), f = hulaFas(t);
+    if (typ === 'gunga') { dx += 13 * e * Math.sin(f); dy += 7 * e * (1 - Math.cos(2 * f)) / 2; v += 0.9 * e * Math.sin(f);   // väger över från frambenen till bakbenen, hovarna står still
+      hv += 5.5 * e * Math.sin(f - 0.7); hy += 6 * e * (1 - Math.cos(2 * f - 1)) / 2; sv += 9 * e * Math.sin(2 * f - 1); }
+    if (typ === 'vicka' && d < 1.8) { const n = clamp(d / 0.2) * (1 - inUt(clamp(d / 1.6))); hv -= 5 * n * Math.sin(d * 2 * Math.PI / 0.8); sv += 13 * n * Math.sin(d * 2 * Math.PI / 0.34); }   // nickar glatt och viftar på svansen
+    if (typ === 'luta') { dx -= 12 * e; dy += 10 * e; v -= 1.6 * e; hv -= 8 * e; } }   // böjer sig fram: räcker ringen
+  for (const h of ren.hopp) { const d = t - h; if (d < -0.25 || d > 1) continue;   // hoppet: niger, i luften, landar mjukt
+    dy += 16 * bage((d + 0.24) / 0.27) + 14 * bage((d - 0.42) / 0.34); hv += -3.5 * bage((d + 0.2) / 0.3) + 3 * bage(d / 0.45) - 4.5 * bage((d - 0.46) / 0.42); sv += 10 * bage((d - 0.05) / 0.5); }
+  return { dx, dy, v, hv, hy, sv };
+}
+function renPose(t) { const L = renLut(t), T = RM().translate(L.dx, L.dy).multiply(vridM(L.v, 520, 640)); return { L, T, H: T.multiply(RM().translate(0, L.hy)).multiply(vridM(L.hv, 350, 395)), lut: L.v + L.hv }; }
+function renRita(t) {
+  const { L, T, H } = renPose(t), fore = renLut(t - 0.14), slap = 1.5 * (fore.hv - L.hv) + 0.8 * (fore.dy - L.dy), ryck = d => 11 * Math.sin(Math.PI * clamp(d / 0.16)) * (d < 0.16 ? 1 : 0) - 5 * bage((d - 0.16) / 0.2);   // öronen kommer lite efter, och rycker till ibland
+  ren.lyft = 0; ren.liv.setAttribute('transform', '');
+  RENR.satt('kropp', T); RENR.satt('huvud', H); RENR.satt('svans', T.multiply(vridM(L.sv, 752, 415)));
+  RENR.satt('ora', H.multiply(vridM(slap + ryck(t % 4.1 - 1.2), 366, 236))); RENR.satt('ora-bort', H.multiply(vridM(-0.7 * slap - 0.7 * ryck(t % 5.3 - 3.1), 118, 205)));
+  const f = hulaFas(t), jamnt = Math.floor(f / (2 * Math.PI)) % 2 === 0, tramp = ren.levande.reduce((v, [a, typ, b]) => typ === 'gunga' ? v + inUt(clamp((t - a - 0.4) / 0.4)) * inUt(clamp((b - t) / 0.4)) : v, 0) * 13 * Math.max(0, Math.sin(f)) ** 2;   // tyngden bak: den ena framhoven lyfts lite och sätts ner på samma ställe, varannan gång
+  const luft = ren.hopp.reduce((v, h) => v + bage((t - h) / 0.45), 0);
+  for (const [n, hoft, fot, up] of [['ff', [306, 600], [300, 812], 12], ['fb', [640, 600], [617, 806], 4], ['bf', [398, 600], [394, 836], 5], ['bb', [700, 590], [710, 826], 12]]) {
+    const [x, g0] = renFot(n, t), ly = g0 + tramp * (n === (jamnt ? 'bf' : 'ff')); RENR.satt(n, benM(T, hoft, fot, x / RENR.q, (ly + up * luft) / RENR.q)); }
+}
 const HORNS = [1e9, 1e9], hornAmp = t => inUt(clamp((t - HORNS[0]) / 0.6)) * inUt(clamp((HORNS[1] - t) / 0.6));
 // En flytt: rakt upp till TOPPY, i sidled där uppe, rakt ner. Aldrig genom räven eller renen.
 const ringFlytt = (t0, sek, fran, till) => { RINGV.push([t0, t0 + sek, t => { const d = (t - t0) / sek, a = fran(t), b = till(t), sid = inUt(clamp((d - 0.24) / 0.42)), upp = inUt(clamp(d / 0.36)), ner = inUt(clamp((d - 0.62) / 0.38));
@@ -519,11 +579,12 @@ const RSEK = 2.7;
   kompis.levande.push([t + 0.8, 'titta', t + PAUS - 0.1, 'tanker', { rikt: 0.9 }]);
   t += PAUS;
   fx(t, 'pop', 0.7); fx(t + 0.1, 'pling', 0.5); A.hopp.push(t + 0.2);
-  const inne = flytta(ren, t, ...REN_P, 2.0); ren.levande.push([t, 'ga', inne]);
-  for (const k of [0.3, 0.75, 1.2, 1.65]) fxf(t + k, `steg/steg-${1 + Math.round(k / 0.45) % 4}`, 0.5);
+  const inne = flytta(ren, t, ...REN_P, 2.0);   // resten av tiderna räknas härifrån; själva gången tar GANGSEK, så att stegen blir lugna
+  renGang(t, t + GANGSEK, REN_TITT, REN_P[0]);
+  RSTEG.ff.concat(RSTEG.bf).sort((a, b) => a[1] - b[1]).forEach(([, l], i) => fxf(l - 0.05, `steg/steg-${1 + i % 4}`, 0.4));   // ljudet när framhovarna sätts i
   kamTill(t + 0.2, 960, 540, 1, 1.0);
   sag(t + 0.5, 'p-ren'); kanner(t + 0.6, inne + 1.0, 'jatteglad');
-  ren.levande.push([inne + 0.1, 'vicka']); fxf(inne + 0.3, 'fnys-sot/fnys-sot-1', 0.7);
+  ren.levande.push([t + GANGSEK + 0.1, 'vicka']); fxf(inne + 0.3, 'fnys-sot/fnys-sot-1', 0.7);
   kamTill(inne + 0.3, 1355, 650, 1.7, 0.8);   // räven helt utanför bild, inte kapad av kanten
   let u = eTon(inne + 1.3, 'x-ja') + 0.1; fx(u + 0.1, 'jippi', 0.5); ren.hopp.push(u + 0.1); kompis.levande.push([u + 0.1, 'hoppa']);
   t = sag(u + 0.6, 'p-ocksa-ren') + 0.4;
@@ -538,7 +599,7 @@ let RINGSLUT;
   kamTill(a, 1355, 650, 1.7, 1.0); sag(a + 0.9, 'n-renen-snurrar'); kanner(a + 0.4, b, 'jatteglad');
   kamTill(b - 0.3, 960, 540, 1, 0.9);
   // renen böjer sig fram, ringen lyfter av hornen och lägger sig runt räven igen
-  const c = b + 0.5; ren.levande.push([c - 0.5, 'luta', c + 0.9, -3.5]);
+  const c = b + 0.5; ren.levande.push([c - 0.7, 'luta', c + 0.9]);
   ringVid(RINGV.at(-1)[1], c, vidHorn);
   const h = ringFlytt(c, RSEK + 0.3, vidHorn, vidMidja); fx(c, 'swoosh', 0.5); fx(h - 1.0, 'swoosh', 0.35);
   sag(c + 0.6, 'n-ger-tillbaka');
@@ -1127,6 +1188,7 @@ function levande(s, t) {
     s.lyft = -(p.lyft ?? 0) * (s.riggSkala ?? RIGG_SKALA);
     return;
   }
+  if (s === ren) return renRita(t);
   if (s.hjulEl) {   // bilen: hjulen rullar med sträckan när den kör
     const [x, , sk] = lage(s, t);   // hjulets radie i px: hr · bildens skala · sakens skala
     for (const [im, hx, hy, hr] of s.hjulEl) { const a = x / (hr * s.bild[3] / s.bild[2] * sk) * 180 / Math.PI; im.setAttribute('transform', `rotate(${a.toFixed(1)} ${hx} ${hy})`); }
@@ -1262,7 +1324,7 @@ function rita(t) {
   if ((ringFram.previousSibling === halsduk.o) !== (t >= HALSV[0] && t < HALSV[1])) sakerG.insertBefore(halsduk.o, t >= HALSV[0] && t < HALSV[1] ? ringFram : ringBak.nextSibling);   // halsduken framför räven medan den ligger på magen
   for (const s of Object.values(SAKER)) {
     for (const [id] of s.streck) s.drag[id].rita(inUt(del(s.T[id], t)));
-    const [x, y, sk] = s.kf.length ? lage(s, t) : [0, 0, 1], pop = s.svar !== undefined && t > s.svar ? 1 + 0.08 * Math.sin(Math.PI * clamp((t - s.svar) / 0.5)) : 1;
+    const [x, y, sk] = s.kf.length ? (s === ren ? renLage(t) : lage(s, t)) : [0, 0, 1], pop = s.svar !== undefined && t > s.svar ? 1 + 0.08 * Math.sin(Math.PI * clamp((t - s.svar) / 0.5)) : 1;
     const hopp = s.hopp.reduce((h, h0) => h - 30 / sk * bage((t - h0) / 0.45), 0) - s.bagar.reduce((h, [a, b, px]) => h + px / sk * bage(del([a, b], t)), 0), S = sk * pop;   // bagar: hopp i en båge (in i lövhögen)
     let M = [S, 0, 0, S, x, y + S * hopp];
     let w = s.pa ? inUt(del(s.pa, t)) : 0;   // fri i bilden (0) eller på sin klossplatta (1)

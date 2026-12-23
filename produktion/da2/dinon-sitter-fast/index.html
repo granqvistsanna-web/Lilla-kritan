@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dinoland 2 – Dinon sitter fast</title>
+<!-- Dinoland 2. bas.html är en frusen kopia av avsnitt 1:s scen (2026-12-23): dinorna, ansiktena, ängen, palmen, trollsländan, ljuset. Avsnitt 1:s bilder och
+     modeller läses på plats (base href), dess fil läses eller ändras aldrig. film.js är hela avsnitt 2 och läggs in sist i basens modul, så att basens namn
+     (hel, LILLA, sikta, UT …) gäller där. Kommandona står i README.md. Stillbildsprovet av gropen: prov.html + grop-prov.js. -->
+<script>
+Promise.all(['bas.html', 'film.js', 'rost-langd.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost]) => {
+  if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
+  document.open(); document.write(html.replace('/*FILM*/', () => `const ROST_L = ${rost};\n${kod}`)); document.close();
+});
+</script>

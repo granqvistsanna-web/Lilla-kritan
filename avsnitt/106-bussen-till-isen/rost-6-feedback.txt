@@ -1,0 +1,5 @@
+04-nu-aker-vi  [warm] [happy] Nu åker vi!
+04-nu-aker-vi-b  [excited] [warm] Nu åker vi!
+08a-vad-sot-salen-ar  [warm] Åh, vad söt sälen är!
+08b-vatten-och-land  [happy] Den kan vara både i vattnet och på land.
+31b-valen-andas  [curious] Valen andas genom ett litet hål, högst upp.

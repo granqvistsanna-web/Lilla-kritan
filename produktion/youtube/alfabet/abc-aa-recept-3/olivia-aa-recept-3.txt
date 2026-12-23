@@ -1,6 +1,6 @@
-x-glad  [happy] Å!
-x-halsar  [warm] Å-å!
-x-ja  [happy] Å! Å!
-x-nej  [surprised] Å-å!
-x-undrar  [curious] Å?
-x-hejda  [cheerful] Å! Å!
+x-glad  [happy] Blå! Åå! Grå! Åå! Två! Åå!
+x-halsar  [warm] Blå. Åå-åå! Grå. Åå-åå!
+x-ja  [cheerful] Blå! Åå! Åå! Grå! Åå! Åå!
+x-nej  [warm] Blå. Åå-åå! Grå. Åå-åå!
+x-undrar  [curious] Blå? Två? Åå?
+x-hejda  [cheerful] Blå! Två! Åå! Åå!

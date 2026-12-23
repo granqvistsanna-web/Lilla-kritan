@@ -20,6 +20,10 @@ Nya repliker (Malin, v4): Halsduk? · Oj, en halsduk! · Halsduken snurrar inte!
 
 Bädden är `gissa-glad-plockig` (Sannas val 2026-12-23). Tempot är som förut. Den förra filmen och scenen ligger i `aldre/` (`…-fore-halsduk`).
 
+## Renens rörelse (2026-12-23, gäller före texten nedan)
+
+Sanna: *"improve motion for ren"*. Renen är delad i kropp, huvud, två öron, fyra ben och svans (`assets/rekvisita/ren/delar.py`; färg och vit kant i var sin fil, alla kanter underst). Hovarna sätts i en i taget och står still på golvet (`renGang`, `renFot`), kroppen väger över dem och ringen följer huvudet (`renPose`, `vidHorn`). Gången in tar 3,0 s i stället för 2,0; repliker och tider är som förut. Den förra filmen och scenen: `aldre/…-fore-rorelse`.
+
 ## Figurer och bilder
 
 | Roll | Vad | Finns |

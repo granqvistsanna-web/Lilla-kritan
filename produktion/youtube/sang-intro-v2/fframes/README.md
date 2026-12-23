@@ -8,6 +8,8 @@ Samma intro som HTML-scenen i mappen ovanför (`../index.html`, godkänd 2026-12
 ./render.sh turkos "Brush, Brush" intro-en.mp4 --en   # TINY CRAYON TV, 7,75 s
 # förhandsvisning (Sanna 22/12: kort och instrumentalt för en, de och pl; svenska som förut), 5,5 s:
 ./render.sh turkos "Brush, Brush" intro-en.mp4 --en --kort   # också --de och --pl
+# kvällsljus, för God natt-mixen (också prenumerera/render.sh sv <mapp> --kvall):
+./render.sh morkbla "God natt" intro-kvall.mp4 --kvall
 # tidigare prov, 8,7 s:
 ./render.sh turkos "Brush, Brush" intro-en.mp4 --en --jingel c2   # ny engelsk jingel a, b, c eller c2 (c med upptakt), 8,7 s
 ./render.sh turkos "" intro-de.mp4 --de               # KLEINE KREIDE, bara instrument, 8,7 s (--jingel a|b|c|c2, annars c2)
@@ -32,6 +34,7 @@ FARG=rod cargo run --release -- strip all -n 12
 
 ## Bra att veta
 
+- Kvällen (`LJUS=kvall`) är färguppsättningen `KVALL` bredvid `DAG` i `src/lib.rs`: himlen ur 105 *Blunda, blunda*, 105:s måne (`media/manen.png`), stilla stjärnor, tre dova moln, och en ljusare kant runt kritstrecken och bokstäverna så att nattblått syns mot himlen. Utan `LJUS` är bilden pixelidentisk med förut.
 - Alla filter räknar i sRGB utom `papper`: fframes gör om bruset i `feDisplacementMap` annars, och då blir line boil sned.
 - `rit_bana` är en egen kopia av kritans ritkod, för att `kritan::kritan_ritar::bana` saknar vikt per streck (`vikt` i `verktyg/kritan-ritar.js`).
 - `media/fredoka-600.ttf` är Fredoka (OFL) låst till vikt 600.

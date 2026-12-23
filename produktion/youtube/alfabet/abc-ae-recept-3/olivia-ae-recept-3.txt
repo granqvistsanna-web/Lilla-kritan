@@ -1,6 +1,6 @@
-x-glad  [happy] Ä!
-x-halsar  [warm] Ä-ä!
-x-ja  [happy] Ä!
-x-nej  [surprised] Ä-ä!
-x-undrar  [curious] Ä?
-x-hejda  [cheerful] Ä!
+x-glad  [happy] Säl, läs, väg. Ä!
+x-halsar  [warm] Säl, näsa, läsa. Ä, ä!
+x-ja  [happy] Säl, läs, väg. Ä! Ä!
+x-nej  [surprised] Säl, näsa, läsa. Ä, ä!
+x-undrar  [curious] Knä? Trä? Ä?
+x-hejda  [cheerful] Säl, läs, väg. Ä! Ä!

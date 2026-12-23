@@ -1,5 +1,7 @@
 # Kritans ABC Y – recept 3: Yllenystanet gör snögubben fin
 
+> **2026-12-23:** ersatt av [manus-yoga.md](manus-yoga.md), godkänt av Sanna och byggt. Det här är den gamla berättelsen.
+
 Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md`. Förlagan är Q (`abc-q-recept-3/`) och P (`abc-p-recept-3/`); kompisen är en sak med ansikte som citronen i C och jordgubben i J. **Status: godkänt av Sanna 2026-12-06 ("Approve all three", i recept 3). Bilderna är valda (Claude, på Sannas uppdrag "Take your picks") och klippta, snögubbens pinnarmar riggade; nystanets rigg väntar på Sannas godkännande.** **Scenen är byggd och förhandsvisningen (4:45 med prenumerera-kortet, `--snabb`, instrumentalt disco) ligger under Att granska som ABC-y3 sedan 2026-12-23. Väntar på Sannas granskning av filmen och riggen, sedan slutrendering i 1080p.**
 
 **Meningen:** En snögubbe glider in. Den har ingenting på huvudet. Yllenystanet vill göra snögubben fin. Malin ber kritan rita något fint, på Y. Kritan ritar fel (en glass, som hamnar på snögubbens huvud, hej då!). Kritan ritar en yllemössa, och snögubben blir fin. Då rör snögubben på sina pinnar: den vill vinka! Kritan ritar yllevantar, och snögubben vinkar till yllenystanet.

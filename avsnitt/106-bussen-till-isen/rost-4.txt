@@ -2,9 +2,10 @@
 29-vatten-vem-ar-det  [curious] Oj, vatten! Vem är det där?
 30-en-val  [happy] En val!
 31-valen-blaser  [surprised] Oj, vad valen blåser!
+31b-valen-andas  [curious] Valen andas genom ett litet hål, högst upp.
 32-nallen-blaser  [laughs] Nu blåser nallen på rutan!
 33-hej-da-valen  [happy] Hej då, valen!
-34-nu-aker-vi-5  [cheerful] Nu åker vi!
+34-nu-aker-vi-5  [warm] [cheerful] Då åker vi lite till!
 35-nu-snoar-det  [happy] Titta! Nu snöar det.
 36-en-nos-vem-ar-det  [curious] En nos! Vem är det där?
 37-en-isbjorn  [happy] En isbjörn!
@@ -12,4 +13,4 @@
 39-isbjornen-nosen  [curious] Isbjörnen sätter nosen på rutan.
 40-nos-mot-nos  [chuckles] Och nallen också! Nos mot nos!
 41-hej-da-isbjornen  [happy] Hej då, isbjörnen!
-42-nu-aker-vi-6  [cheerful] Nu åker vi!
+42-nu-aker-vi-6  [excited] [warm] Snart är vi framme!

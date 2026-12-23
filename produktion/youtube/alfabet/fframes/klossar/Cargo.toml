@@ -1,0 +1,25 @@
+[package]
+name = "abc_klossar"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Kritans ABC:s träklossar (abc-e/klossar.js) i fframes. Texturerna målas av JS-originalet (exportera.mjs).
+[dependencies]
+fframes = { version = "=1.5.0", features = ["compile-time-svgtree", "3d", "wgpu"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[lib]
+doctest = false
+
+[patch.crates-io]
+# samma lappade 3D som Kritans bok, se produktion/fframes-bok/vendor/README.md
+fframes_three_d = { path = "../../../../fframes-bok/vendor/fframes_three_d" }
+
+[workspace]
+
+[profile.release]
+incremental = true
+codegen-units = 16

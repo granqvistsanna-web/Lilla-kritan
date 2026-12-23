@@ -2,14 +2,14 @@
 02-var-i-boken  [happy] Och! W książeczce jest wiosna!
 03-odlingsladan-ar-tom  [curious] Grządka jest pusta. Co tu urośnie?
 04-vad-blir-det  [curious] Hmm… co to będzie?
-05-en-morot  [happy] Marchewka! A w środku są nasionka.
+05-en-morot  [happy] Marchewka! A w torebce są nasionka.
 06-hej-musen  [happy] Cześć, myszko!
 07-ska-du-odla  [curious] Posiejemy marchewkę?
 08-varsagod-frona  [warm] Proszę, myszko. Nasionka dla ciebie!
 09-tack-kritan  [happy] Dziękujemy, kredko!
 10-ett-fro-1  [playful] Jedno nasionko… pyk!
-11-ett-fro-2  [playful] Jedno nasionko… pyk!
-12-ett-fro-3  [playful] Jedno nasionko… pyk!
+11-ett-fro-2  [playful] I jeszcze jedno… pyk!
+12-ett-fro-3  [playful] I ostatnie… pyk!
 13-klapp-klapp  [warm] Klep, klep. Nasionka są już w ziemi.
 14-frona-ar-torstiga  [curious] Jeszcze nic nie rośnie. Nasionkom chce się pić!
 15-kritan-ritar-igen  [curious] Patrz, kredka znowu rysuje!
@@ -43,11 +43,11 @@
 43-hej-da-mullvaden  [warm] Pa, pa, marchewko! Pa, pa, kreciku!
 44-hej-da-kritan  [warm] Pa, pa, kredko! Dziękujemy za pomoc!
 45-hej-da-musen  [warm] Pa, pa, myszko!
-46-vi-ses-snart  [warm] Pa, pa! Do zobaczenia!
+46-vi-ses-snart  [warm] Do zobaczenia!
 47-en-spade  [happy] Patrz, łopatka! Kopiemy?
-48-grav-1  [playful] Kopiemy, kopiemy… jedna dziurka!
-49-grav-2  [playful] Kopiemy, kopiemy… dwie dziurki!
-50-grav-3  [happy] Kopiemy, kopiemy… trzy dziurki!
+48-grav-1  [playful] Kopiemy, kopiemy… jeden dołek!
+49-grav-2  [playful] Kopiemy, kopiemy… dwa dołki!
+50-grav-3  [happy] Kopiemy, kopiemy… trzy dołki!
 51-knack  [surprised] Trach! Dwa kawałki.
 52-en-odlingslada  [warm] To jest grządka. Tu sadzimy roślinki.
 53-vad-kul-det-var  [happy] Ale fajnie było!

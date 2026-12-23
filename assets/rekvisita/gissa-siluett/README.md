@@ -1,4 +1,4 @@
-# Gissa ljudet: 19 djur och fordon med tydlig siluett
+# Gissa ljudet: 22 djur och fordon med tydlig siluett
 
 Bilderna till *Gissa ljudet: djur och fordon* (v2, 2026-12-22). Barnet ser först sakens **kritsiluett** (egen färg, svag skuggning) och gissar på formen och ljudet. Sedan tonar färgbilden fram på samma plats. Utseendet är låst i `verktyg/kritsiluett.py`, och skillen `kritsiluett` beskriver hela vägen.
 
@@ -12,11 +12,13 @@ Bilderna till *Gissa ljudet: djur och fordon* (v2, 2026-12-22). Barnet ser förs
 | Måtten jag mätt per sak | `matt.json` |
 | Alla på en bild | `oversikt.jpg` |
 
-`delar` ligger i ritordning, bakifrån och fram. Alla vänder nosen åt höger (`riktning: 1`), utom ugglan som är sedd framifrån. Ögon, mun och kinder ritas i koden. Fönster och andra riktiga hål är genomskinliga.
+`delar` ligger i ritordning, bakifrån och fram. Alla vänder nosen åt höger (`riktning: 1`), utom ugglan som är sedd framifrån. Ögon, näsborrar (`nasa`, `nas_farg`), mun och kinder ritas i koden. Fönster och andra riktiga hål är genomskinliga.
+
+**Ansiktena 2026-12-23** (Sanna: *"add nostrils, check eyes, mouth and noses all animals"*): ko, gris, får, häst, höna, anka och groda fick näsborrar, katten nos och musen mun (de saknade det). Munnen flyttades in från kanten på hästen, katten, hunden och biet. Gamla munnen: hast `[950, 300, 40]`, katt `[905, 398, 40]`, hund `[895, 325, 46]`, bi `[872, 545, 40]`. Bilderna i `cut/` och `siluett/` är oförändrade. Delas av *Gissa ljudet v2* (sv och en, klippen och outrot) och *Resa med bussen* (`resa-mix`, hästen och ankan ur v2:s `klipp/`).
 
 Bygg om: `python3 bygg.py` (alla), `python3 bygg.py ko bil` (några) eller `python3 bygg.py --oversikt`. "N px skiljer" jämför lagren ihop med hela bilden och ska vara under ungefär 50. Traktorn ger mer, eftersom däckets klossar är bortstädade ur karossen så att hjulet kan rulla.
 
-Rörliga delar: ben och svans på djuren, vingar på biet och ugglan, fötter på hönan och ankan, hjul på traktorn, bilen, bussen och cykeln (cykelns hjul ligger bakom ramen). Grodan, båten, flygplanet och tåget är ett enda lager. Tågets drivhjul sitter ihop med stängerna och snurrar inte, så låt hela tåget åka och guppa.
+Rörliga delar: ben och svans på djuren, vingar på biet och ugglan, fötter på hönan och ankan, hjul på traktorn, bilen, bussen och cykeln (cykelns hjul ligger bakom ramen). Grodan, ormen, flodhästen, valrossen, båten, flygplanet och tåget är ett enda lager. Tågets drivhjul sitter ihop med stängerna och snurrar inte, så låt hela tåget åka och guppa.
 
 ## Prompter (Flow, bild, 2 varianter)
 
@@ -172,4 +174,28 @@ Format 4:3, referens `tag-v2.jpeg`
 
 ```prompt
 Image 1 is a STYLE reference only: same flat toddler picture-book look, chunky simplified shapes, flat colour fields with soft wax-crayon grain, a thin soft outline in a darker tone of each colour. Do not copy its subject or its white border. Draw ONE simple bicycle in PURE SIDE VIEW facing right. Its black silhouette alone must be instantly recognisable to a two year old: two large equal round wheels, perfect circles, each a thick dark tyre ring with a small hub and only six thin straight spokes and open background between them, a thick simple open diamond frame with large open gaps, a curved handlebar with a grip and a round bell, a clear saddle on a post, one round chainring with one pedal. Red frame, dark grey tyres, light grey spokes, brown saddle, yellow bell. The wheels do not overlap each other. No rider. Whole bicycle in frame with generous margin. Background: one perfectly flat solid violet colour (#8B4DFF), also through the wheels and the frame. No white border, no shadow, no ground, no text, no other objects.
+```
+
+### orm
+
+Format 4:3, referens `anka-v2.jpeg` (2026-12-23, till resa-mixen).
+
+```prompt
+Image 1 is a STYLE reference only: same flat toddler picture-book look, chunky rounded simplified shapes, flat colour fields with soft wax-crayon grain, a thin soft outline in a darker tone of each colour. Do not copy its subject or its white border. Draw ONE cute simplified cartoon snake in PURE SIDE PROFILE facing right, few details, not realistic. Its black silhouette alone must be instantly recognisable to a two year old: a smooth rounded head held up high on a raised neck, a small forked tongue sticking out to the right, and a thick body resting low in two big open wavy humps behind it with wide gaps of background under each hump, ending in a tapered pointed tail to the left. No legs. Fresh leaf green snake with a few big soft lighter green spots. Friendly, not scary, no fangs. The face is BLANK: no eyes, no mouth line, no cheeks. Whole animal in frame with generous margin. Background: one perfectly flat solid violet colour (#8B4DFF), also in every gap. No white border, no shadow, no ground, no text, no other objects.
+```
+
+### flodhast
+
+Format 4:3, referens `anka-v2.jpeg` (2026-12-23, till resa-mixen). Grön botten i stället för violett, för att djuret är lila (`klipp` i `bygg.py` känner igen den). Benen är så korta att snitten syns när de svänger, därför ett lager.
+
+```prompt
+Image 1 is a STYLE reference only: same flat toddler picture-book look, chunky rounded simplified shapes, flat colour fields with soft wax-crayon grain, a thin soft outline in a darker tone of each colour. Do not copy its subject or its white border. Draw ONE cute simplified cartoon hippopotamus in PURE SIDE PROFILE facing right, few details, not realistic. Its black silhouette alone must be instantly recognisable to a two year old: a very big heavy head with a huge broad square boxy muzzle that is larger than the forehead, a round nostril bump on top of the muzzle, the mouth closed, two tiny round ears on top of the head, a big round barrel body, a very short little tail. Four short thick straight legs in one row, all four standing apart with wide gaps of background between every leg. Soft dusty purple hippo with a lighter pinkish muzzle. The face is BLANK: no eyes, no mouth line, no cheeks. Whole animal in frame with generous margin. Background: one perfectly flat solid pure green colour (#00D040), also in every gap. No white border, no shadow, no ground, no text, no other objects.
+```
+
+### valross
+
+Format 4:3, referens `anka-v2.jpeg` (2026-12-23, till resa-mixen).
+
+```prompt
+Image 1 is a STYLE reference only: same flat toddler picture-book look, chunky rounded simplified shapes, flat colour fields with soft wax-crayon grain, a thin soft outline in a darker tone of each colour. Do not copy its subject or its white border. Draw ONE cute simplified cartoon walrus in PURE SIDE PROFILE facing right, few details, not realistic. Its black silhouette alone must be instantly recognisable to a two year old: a round head held high with a bulging whiskery muzzle, two long thick cream tusks with soft rounded tips hanging straight down from the muzzle, clearly in front of the chest with a wide gap of background between the tusks and the chest, a big heavy body sloping down to the left, propped up on one front flipper with a gap of background under the chest, and a split tail flipper turned up at the far left. Warm reddish brown walrus with a lighter tan muzzle. The face is BLANK: no eyes, no mouth line, no cheeks. Whole animal in frame with generous margin. Background: one perfectly flat solid violet colour (#8B4DFF), also in every gap. No white border, no shadow, no ground, no text, no other objects.
 ```

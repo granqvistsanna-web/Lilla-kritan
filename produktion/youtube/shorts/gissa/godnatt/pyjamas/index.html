@@ -3,26 +3,53 @@
 <title>Gissa teckningen – pyjamas</title>
 <script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
 <script src="/verktyg/kant.js"></script>
+<script src="/produktion/youtube/shorts/gissa/godnatt/andas.js"></script>
 <script type="module">
-// God natt: en mörkblå pyjamas (skjorta och byxor) med vita stjärnor. Först kläderna (en tröja och byxor?) som fylls mörkblå, och frågan kommer
+// God natt: en mörkblå pyjamas (skjorta och byxor) med vita stjärnor. Först tröjan och byxorna som fylls mörkblå, krage, muddar och midja, och frågan kommer
 // före stjärnorna, som gör den till en pyjamas. Ritat i bildens px (pyjamas och dess kontur-fil). Sist skuttar den ut åt höger.
 const { sick, ruta, FARG: F } = gissa;
+const LJUS = '#5F80C2';
 const REK = 'assets/rekvisita/pyjamas/cut/pyjamas';
-const K = await (await fetch('/' + REK + '-kontur.json')).json();
 const R = ruta(676, 892, [2, 2, 674, 890], 680);
+// tröjan och byxorna mätta ur bilden var för sig, så att teckningen har samma delar som den (QA 23/12)
+const TROJA = 'M247 32 C215 48 150 80 115 120 C85 155 60 190 28 250 L90 306 L118 285 C108 340 112 420 135 485 Q138 515 160 525 Q250 544 338 544 Q430 544 518 525 Q538 515 543 483 C566 420 572 340 558 285 L588 306 L648 250 C616 190 590 155 560 120 C525 80 462 48 430 32 Q338 52 247 32 Z';
+const BYXOR = 'M155 526 C142 590 128 690 134 740 Q138 790 152 820 L158 857 Q215 868 273 857 L280 833 C305 780 312 700 338 650 C364 700 371 780 395 833 L402 857 Q460 868 520 857 L525 820 Q540 790 544 740 C550 690 536 590 523 526';
 const stjarna = (x, y, r = 30) => 'M' + Array.from({ length: 10 }, (_, i) => {
-  const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r;
+  const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.42 : r;
   return `${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`;
 }).join(' L') + ' Z';
-gissa.kor({
+// God natt-mixen: samma teckning i den förra mixfilmens tider (16 streck), så att delens längd och ljud är oförändrade: byxorna och tröjan
+// i ett drag, åtta stjärnor, och det ljusblå sist så att kritan väntar i en färg som syns. Den går också lugnare ut (riktning).
+const MIX = new URLSearchParams(location.search).has('mix');
+const HELA = BYXOR + ' L518 525 Q538 515 543 483 C566 420 572 340 558 285 L588 306 L648 250 C616 190 590 155 560 120 C525 80 462 48 430 32 Q338 52 247 32 C215 48 150 80 115 120 C85 155 60 190 28 250 L90 306 L118 285 C108 340 112 420 135 485 Q138 515 160 525 Q250 544 338 544 Q430 544 518 525';
+const MIXSTRECK = [
+  ['trojan', R.pa(HELA), F.svart, 13, 1.4],
+  ['bla', R.pa(sick(0, 676, 0, 892, R.steg)), '#2E3F7A', 30, 1.2, 'trojan'],
+  ...[[227, 131], [454, 128], [344, 210], [208, 288], [482, 292], [342, 370], [192, 586], [487, 567]]
+    .map(([x, y], i) => ['st' + (i + 1), R.pa(stjarna(x, y, 27) + ' ' + stjarna(x, y, 13)), '#F7F4EC', 6, 0.2]),
+  ...[['krage', 'M247 32 Q262 100 338 100 Q414 100 430 32', 20], ['armmudd1', 'M50 214 L118 278', 34], ['armmudd2', 'M626 214 L558 278', 34],
+    ['midja', 'M128 500 Q338 545 550 500', 34], ['benmudd1', 'M140 836 Q216 850 290 838', 38], ['benmudd2', 'M386 838 Q460 850 536 836', 38]]
+    .map(([id, d, b]) => [id, R.pa(d), LJUS, b, 0.2, 'trojan']),
+];
+await gissa.kor({
   svar: 'En pyjamas!', saga: 'Pyjamasen är mjuk.', lat: 'klad-sus', latText: 'Svisch', fragaFore: 'st1',
   bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },
-  liv: { typ: 'ga', ben: [], studs: 26, takt: 1.8, vagga: 3, sek: 4 },
-  streck: [
-    ['trojan', R.pa(K.d), F.svart, 14, 1.4],
-    ['bla', R.pa(sick(0, 676, 0, 892, R.steg)), '#2E3F7A', 30, 1.2, 'trojan'],
+  klippD: { trojan: R.pa(TROJA + ' ' + BYXOR + ' Z') },
+  liv: { typ: 'ga', ben: [], studs: 26, takt: 1.8, vagga: 3, sek: 4, riktning: MIX ? 0.62 : 1 },
+  streck: MIX ? MIXSTRECK : [
+    ['trojan', R.pa(TROJA), F.svart, 13, 1.1],
+    ['byxor', R.pa(BYXOR), F.svart, 13, 0.8],
+    ['bla', R.pa(sick(0, 676, 0, 892, R.steg)), '#2E3F7A', 30, 1.0, 'trojan'],
+    ['krage', R.pa('M247 32 Q262 100 338 100 Q414 100 430 32'), LJUS, 20, 0.3, 'trojan'],
+    ['armmudd1', R.pa('M50 214 L118 278'), LJUS, 34, 0.15, 'trojan'],
+    ['armmudd2', R.pa('M626 214 L558 278'), LJUS, 34, 0.15, 'trojan'],
+    ['midja', R.pa('M128 500 Q338 545 550 500'), LJUS, 34, 0.35, 'trojan'],
+    ['som', R.pa('M338 556 L338 648'), LJUS, 7, 0.15, 'trojan'],
+    ['benmudd1', R.pa('M140 836 Q216 850 290 838'), LJUS, 38, 0.15, 'trojan'],
+    ['benmudd2', R.pa('M386 838 Q460 850 536 836'), LJUS, 38, 0.15, 'trojan'],
     ...[[227, 131], [454, 128], [344, 210], [208, 288], [482, 292], [131, 373], [342, 370], [542, 373], [277, 566], [487, 567], [192, 586], [426, 678], [178, 769], [496, 783]]
-      .map(([x, y], i) => ['st' + (i + 1), R.pa(stjarna(x, y, 24)), '#F7F4EC', 12, 0.2]),
+      .map(([x, y], i) => ['st' + (i + 1), R.pa(stjarna(x, y, 27) + ' ' + stjarna(x, y, 13)), '#F7F4EC', 6, 0.15]),
   ],
 });
+andas();
 </script>

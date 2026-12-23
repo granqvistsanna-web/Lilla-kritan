@@ -7,17 +7,17 @@ use std::f64::consts::{PI, TAU};
 
 pub const VALEN: Stopp = Stopp {
     djur: "val", spegel: false, rigg: include_str!("../../../../assets/rekvisita/val-bla/val-rigg.json"), rigg_h: 554., fot: [470., 560.], nos_x: 47.,
-    hojd: 709., x: 1070., del: [288., 470.], kliv: 0., kliv_d: 2.3, kryp: 30., saker: &[],
+    hojd: 640., x: 1160., del: [288., 470.], kliv: 0., kliv_d: 2.3, kryp: 30., saker: &[],
     hela: &["body", "fena"], nyckel: "0 0 -6 1 4.6", gom_huvud: 0., forst: Some(("28-dar-ar-havet.m4a", 1.89)),
     handling: Handling::Blaser, harmning: Harmning::Imma, avsked: Avsked::Nick,
     ljud: [("", 0.); 5],   // ljudet läggs i ../nalle-flow/ljud/bygg-is.py
-    repliker: [("29-vatten-vem-ar-det.m4a", 2.58), ("30-en-val.m4a", 1.07), ("31-valen-blaser.m4a", 1.97), ("32-nallen-blaser.m4a", 2.51), ("33-hej-da-valen.m4a", 1.01), ("34-nu-aker-vi-5.m4a", 1.07)],
+    repliker: [("29-vatten-vem-ar-det.m4a", 2.58), ("30-en-val.m4a", 1.07), ("31-valen-blaser-fakta.m4a", 5.55), ("32-nallen-blaser.m4a", 2.51), ("33-hej-da-valen.m4a", 1.01), ("34-nu-aker-vi-5.m4a", 1.07)],
 };
 
 /// vattenlinjen i fönstrets px, och i riggen när valen ligger still
 const VATTEN: f64 = 770.;
 const LINJE: f64 = 582.;
-const BLAS: [f64; 2] = [288., 273.];
+const BLAS: [f64; 2] = [288., 289.];
 /// havet: vänsterkanten från valens mitt, överkant, bredd och höjd (fönstrets px)
 const HAV: [f64; 4] = [-1130., 498., 3130., 376.];
 /// när vattnet sprutar innan valen syns (stoppets klocka)
@@ -70,7 +70,7 @@ impl StoppFilm {
                 <g clip-path="url(#skumband)" opacity="0.85"><g filter="url(#vitt)"><g transform={tr}>{d("skum")}</g></g></g></g>) } else { Svgr::empty() };
         let hal = [mx + (BLAS[0] - fot[0]) * self.rs(), VATTEN + (BLAS[1] - LINJE) * self.rs() + djup];
         let mut vatten: Vec<Svgr<'a>> = SPRUT.iter().map(|&t0| is::strale(hal[0], VATTEN, t - t0)).collect();
-        for d in [0.1, 1.1] { vatten.push(is::strale(hal[0], hal[1] + 4., t - tt.handl - d)); }
+        for d in [0.1, 1.1, 4.5] { vatten.push(is::strale(hal[0], hal[1], t - tt.handl - d)); }   // den sista på "hål, högst upp"
         // ringar på vattnet där det sprutar, tills valen är uppe
         let ring = fonster(t, SPRUT[0], tt.kliv[0] + 0.6, 0.4);
         let ringar: Vec<Svgr<'a>> = (0..4).map(|k| { let u = (t / 2.6 + k as f64 / 4.).fract(); let r = 40. + 190. * u;

@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { lad, mat } from '/produktion/three-rum/popupbok/uppslag.js';
 
-const PI = Math.PI, P = '/produktion/three-rum/popupbok/bilder/', KRAM = '#FFFDF6';
+const PI = Math.PI, P = '/produktion/three-rum/popupbok/bilder/', KRAM = '#FFFDF6', PAPPER = '#FAF6EC', BOTTEN = ['#E6E2DB', '#EBE7E0', '#E0DBD2'];
 export const krit = (w, h, f, n = 0.7) => { const c = duk(w, h); kritYta(c.getContext('2d'), w, h, ...f, n); return c; };
 const upprep = c => { const t = tex(c); t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; return t; };
 
@@ -22,11 +22,25 @@ function band(ut) {   // ett band längs bäcken, uv: u tvärs över (0–1), v 
 }
 
 // kort: kortmotor(scen, null, …).kort. Ger { HIMMEL, SOL, MOLN, TRAD, lev(t) }
-export async function landet(scen, kort, { back = false } = {}) {
+// neutral (Sanna 2026-12-23 om 100: "no green nature bg, just a plain off white bg, something very neutral like beige horisont"): bara en beige
+// botten som tonar bort i en benvit himmel, och bäcken utan vit kant. Inga kullar, träd, blommor, sol eller moln
+export async function landet(scen, kort, { back = false, neutral = false } = {}) {
+  let HIMMEL, SOL, MOLN = [], TRAD = [], BLOM = [];
+  if (neutral) { scen.background = new THREE.Color(PAPPER); scen.fog = new THREE.Fog(PAPPER, 4.5, 10.5);
+    const t = upprep(krit(2048, 1600, BOTTEN, 0.2)); t.repeat.set(40 / 3.2, 30 / 2.5);
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(40, 30), mat(t)); g.rotation.x = -PI / 2; g.position.set(0, SIDA, -8); g.receiveShadow = true; scen.add(g);
+    // en svag, lång beige kulle vid horisonten, för djupet (Sanna 2026-12-23: "a slight horisont hill beige element for some slight depth"):
+    // ingen kant, krönet beige och foten i disets färg, så att kullen stiger ur diset utan linje mot marken. [z, krönets färg, höjden vid x]
+    for (const [z, farg, h] of [[-10.5, '#E8DDC9', x => 0.62 * Math.exp(-(((x - 5.5) / 6.5) ** 2)) + 0.4 * Math.exp(-(((x + 7.5) / 5) ** 2))]]) {
+      const k = new THREE.PlaneGeometry(44, 1, 176, 1), p = k.attributes.position, c = new Float32Array(p.count * 3), F = [new THREE.Color(PAPPER), new THREE.Color(farg)];
+      for (let i = 0; i < p.count; i++) { const uppe = p.getY(i) > 0; p.setY(i, uppe ? h(p.getX(i)) : 0); F[+uppe].toArray(c, 3 * i); }
+      k.setAttribute('color', new THREE.BufferAttribute(c, 3));
+      const m = new THREE.Mesh(k, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })); m.position.set(0, SIDA, z); scen.add(m); }
+  } else {
   scen.background = new THREE.Color('#8CC8EE');
   scen.fog = new THREE.Fog('#CDEBEF', 5.2, 15);
   // himlen: mättat blå uppåt, ljus och lite varm vid horisonten där bäcken försvinner, slät (Sanna om 087: "odd texture to blue sky")
-  const HIMMEL = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.ShaderMaterial({ depthWrite: false,
+  HIMMEL = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.ShaderMaterial({ depthWrite: false,
     vertexShader: 'varying vec2 p; void main() { vec4 w = modelMatrix * vec4(position, 1.0); p = w.xy; gl_Position = projectionMatrix * viewMatrix * w; }',
     fragmentShader: `varying vec2 p; vec3 c(float r, float g, float b) { return pow(vec3(r, g, b) / 255.0, vec3(2.2)); }
       void main() { vec3 k = mix(c(226., 244., 244.), c(140., 208., 242.), smoothstep(0.5, 1.7, p.y)); k = mix(k, c(66., 160., 228.), smoothstep(1.4, 4.2, p.y));
@@ -35,8 +49,8 @@ export async function landet(scen, kort, { back = false } = {}) {
   const platta = (map, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(h * map.image.width / map.image.height, h), new THREE.MeshBasicMaterial({ map, alphaTest: 0.5, alphaToCoverage: true, fog: false }));
     m.position.set(x, y, z); scen.add(m); return m; };
   const [SOLB, M1, M2, M3, T1, T2, T3, ROD, LILA] = await Promise.all(['sol-bok', 'moln-stor', 'moln-mellan', 'moln-liten', 'trad-var-1', 'trad-var-2', 'trad-var-3', 'tulpan-rod', 'tulpan-lila'].map(n => lad(P + n + '.png')));
-  const SOL = platta(SOLB, 0.78, -2.3, 1.5, -8.2);
-  const MOLN = [[M1, 0.42, 1.0, 1.62], [M2, 0.3, 3.6, 1.72], [M3, 0.24, -4.2, 1.62], [M1, 0.55, -4.5, 3.3], [M2, 0.45, 3.6, 4.4], [M3, 0.34, -2.9, 4.7]].map(([b, h, x, y], i) => platta(b, h, x, y, -8.1 - 0.004 * i));
+  SOL = platta(SOLB, 0.78, -2.3, 1.5, -8.2);
+  MOLN = [[M1, 0.42, 1.0, 1.62], [M2, 0.3, 3.6, 1.72], [M3, 0.24, -4.2, 1.62], [M1, 0.55, -4.5, 3.3], [M2, 0.45, 3.6, 4.4], [M3, 0.34, -2.9, 4.7]].map(([b, h, x, y], i) => platta(b, h, x, y, -8.1 - 0.004 * i));
 
   // gräsmattan, ända bort till horisonten
   { const t = upprep(krit(2048, 1600, ['#6CC04A', '#8ED46A', '#56A83A'])); t.repeat.set(26 / 3.2, 14 / 2.5);
@@ -56,17 +70,18 @@ export async function landet(scen, kort, { back = false } = {}) {
   for (const K of KULLAR) form(x => topp(K, x), K[0], K[5], 0.012 + 0.0017 * (3.4 - K[0]));
 
   // träden: två bakom banan som förut, två som fyller kanterna, och små som följer bäcken bort över kullarna
-  const TRAD = [[T1, 0.62, -1.1, -0.32], [T2, 0.56, 2.0, -0.45], [T3, 0.7, -2.35, -0.9], [T1, 0.66, 2.5, -1.0], [T3, 0.5, 0.62, -1.75], [T2, 0.46, 1.05, -2.1]].map(([b, h, x, z]) => kort(b, h, x, z));
+  TRAD = [[T1, 0.62, -1.1, -0.32], [T2, 0.56, 2.0, -0.45], [T3, 0.7, -2.35, -0.9], [T1, 0.66, 2.5, -1.0], [T3, 0.5, 0.62, -1.75], [T2, 0.46, 1.05, -2.1]].map(([b, h, x, z]) => kort(b, h, x, z));
   for (const [b, h, x, n] of [[T2, 0.44, -1.75, 0], [T1, 0.4, -2.3, 0], [T1, 0.46, 1.5, 1], [T3, 0.42, 2.1, 1], [T1, 0.46, -1.2, 2], [T3, 0.5, 1.3, 3]])
     TRAD.push(kort(b, h, x, KULLAR[n][0] - 0.02, { y: SIDA + topp(KULLAR[n], x) - 0.05, flik: false }));
   // tulpaner i små klungor vid stranden
-  const BLOM = [[ROD, 0.15, -0.74, -0.78], [ROD, 0.12, -0.82, -0.72], [LILA, 0.14, 0.16, -0.9], [LILA, 0.11, 0.24, -0.96], [ROD, 0.15, 1.0, -0.95], [ROD, 0.12, 1.08, -1.02]]
+  BLOM = [[ROD, 0.15, -0.74, -0.78], [ROD, 0.12, -0.82, -0.72], [LILA, 0.14, 0.16, -0.9], [LILA, 0.11, 0.24, -0.96], [ROD, 0.15, 1.0, -0.95], [ROD, 0.12, 1.08, -1.02]]
     .map(([b, h, x, z]) => kort(b, h, x, z));
+  }
 
   // bäcken: vit kant, ljus strand, blått vatten med långa vågstreck som flyter med strömmen
   let STROM = null, SPEGEL = [];
   if (back) { const lager = (ut, y, M) => { const m = new THREE.Mesh(band(ut), M); m.position.y = SIDA + y; m.receiveShadow = true; scen.add(m); };
-    lager(0.022, 0.0008, new THREE.MeshLambertMaterial({ color: KRAM })); lager(0, 0.0014, new THREE.MeshLambertMaterial({ color: '#A5E1F2' }));
+    if (!neutral) lager(0.022, 0.0008, new THREE.MeshLambertMaterial({ color: KRAM })); lager(0, 0.0014, new THREE.MeshLambertMaterial({ color: '#A5E1F2' }));
     const c = krit(512, 2048, ['#4FB0E6', '#68C0EE', '#3F9FD8'], 0.4), x = c.getContext('2d'); x.lineCap = 'round';
     for (const [u, v, l, b] of [[130, 120, 300, 46], [360, 420, 340, -50], [190, 830, 280, 40], [390, 1130, 300, -44], [140, 1480, 320, 48], [340, 1790, 200, -36]]) for (const [q, w, a] of [[0, 13, 0.85], [34, 7, 0.45]]) {
       x.strokeStyle = `rgba(255,255,255,${a})`; x.lineWidth = w; x.beginPath(); x.moveTo(u + q, v + q); x.bezierCurveTo(u + q + b, v + l / 3, u + q - b, v + 2 * l / 3, u + q, v + l - q); x.stroke(); }

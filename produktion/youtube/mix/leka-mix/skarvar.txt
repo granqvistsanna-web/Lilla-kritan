@@ -1,18 +1,18 @@
 8.700 Gissa teckningen: sandlådan
-27.466 Tittut med fordonen i sandlådan
-180.066 Gissa teckningen: bollen
-201.100 Kulan rullar
-311.900 Frukten dansar
-485.700 Hunden bygger en lekplats
-743.700 Gissa teckningen: båten
-766.266 Båten guppar
-884.566 Fyrkant, trekant, cirkel
-1037.566 Grodan och badbollen i boken
-1296.066 Gissa teckningen: tåget
-1317.500 Sommaren i boken
-1576.600 Tvättbjörnen bygger i sanden
-1783.100 Leoparden bygger i sanden
-2008.200 Lila sången
-2233.200 Gissa teckningen: gungan
-2254.866 Pandan leker ute
-2603.466 Prenumerera
+27.066 Tittut med fordonen i sandlådan
+179.666 Gissa teckningen: bollen
+200.700 Kulan rullar
+311.500 Frukten dansar
+485.300 Hunden bygger en lekplats
+743.300 Gissa teckningen: båten
+765.866 Båten guppar
+884.166 Fyrkant, trekant, cirkel
+1037.166 Grodan och badbollen i boken
+1295.666 Gissa teckningen: tåget
+1317.100 Sommaren i boken
+1576.200 Tvättbjörnen bygger i sanden
+1782.700 Leoparden bygger i sanden
+2007.800 Lila sången
+2232.800 Gissa teckningen: gungan
+2254.100 Pandan leker ute
+2602.700 Prenumerera

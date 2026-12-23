@@ -1,0 +1,35 @@
+a01-trollslanda   [happy] Titta! En trollslända. Rosa dinon vill leka.
+a02-akta          [surprised] Oj! Akta gropen, rosa dinon!
+a03-hoppsan       [surprised] Hoppsan! Rakt ner.
+a04-gick-det-bra  [warm] Gick det bra, rosa dinon?
+a05-vilken-tur    [warm] Vilken tur. Det var mjukt där nere.
+a06-hur           [curious] Men hur ska rosa dinon komma upp?
+a07-hoppar        [curious] Rosa dinon hoppar … men kanten är för hög.
+a08-rumpan        [giggly] Ner på rumpan igen!
+a09-ropar         [warm] Rosa dinon ropar på hjälp.
+a10-svarar        [curious] Hör! Någon svarar.
+a11-lilla         [happy] Där kommer lilla dinon!
+a12-hjalpa        [warm] Rosa dinon sitter fast. Kan du hjälpa till, lilla dinon?
+a13-nos           [playful] Nos mot nos!
+a14-nar-inte      [curious] Längre når de inte.
+a15-ledsen        [sad] Åh. Nu blir rosa dinon ledsen.
+a16-delar         [warm] En frukt! Lilla dinon delar med sig.
+a17-mums          [playful] Mums! Mätt och glad … men kvar i gropen.
+b01-kritan        [curious] Där är kritan! Kritan ritar något …
+b02-en-stock      [happy] En stock!
+b03-ide           [curious] Lilla dinon får en idé.
+b04-hogre         [happy] Rosa dinon kommer högre. Inte hela vägen än.
+b05-tva           [happy] Stock nummer två!
+b06-ryggen        [playful] Nu syns hela ryggen!
+b07-tre           [surprised] Stock nummer tre. Oj, vilken jättestock!
+b08-tung          [curious] Den är tung. Den rör sig inte.
+b09-fart          [proud] Med lite fart går det!
+b10-uppe          [happy] Rosa dinon är uppe!
+b11-tack-lilla    [warm] Nos mot nos igen. Tack, lilla dinon!
+b12-tack-kritan   [warm] Tack, kritan!
+c01-ocksa-ner     [curious] Vill du också ner i gropen, lilla dinon?
+c02-var           [playful] Var är lilla dinon?
+c03-tittut        [happy] Tittut!
+c04-trappa        [proud] Stockarna är en trappa. Lilla dinon klarar det alldeles själv.
+c05-inte-igen     [laughs] Haha! Inte en gång till.
+c06-hejda         [warm] Hej då, rosa dinon! Hej då, lilla dinon!

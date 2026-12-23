@@ -15,7 +15,7 @@
 15-bollen-ar-liten  [warm] Mała piłka.
 16-lite-storre  [warm] Trochę większa.
 17-bollen-ar-stor  [happy] A teraz jest duża!
-18-dar-flog-bollen  [surprised] Hop! Piłka odleciała!
+18-dar-flog-bollen  [surprised] Ups! Piłka odleciała!
 19-platt-som-pannkaka  [laughs] Ha, ha! Płaska jak naleśnik… na główce!
 20-bollen-behover-propp  [warm] Potrzebna jest zatyczka!
 21-en-gang-till-puh  [playful] Jeszcze raz. Dmuch, dmuch… puf!

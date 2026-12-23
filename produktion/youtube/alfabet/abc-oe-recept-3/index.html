@@ -58,7 +58,8 @@ const passa = (f, w, h, y0, y1, H) => [f, w, h, h * H / (y1 - y0), 250 + h * H /
 // Ödlan: riggen odlan (FOTTER 812) från sidan, vänd åt höger, inga armar, i skalan VQ som taxen. Den viftar på svansen i stället för att vinka.
 const VQ = 0.64, ODL = [1024, 1024, 1024 * VQ, 252 + (1024 - 812) * VQ];
 const BADBOLL = passa('badboll/cut/badboll', 785, 779, 0, 779, 300);   // rekvisita/badboll
-const HOLME = passa('o-abc/cut/o-abc', 882, 680, 13, 667, 621);   // 838 bred: plats för två djur. Mitten −60 i teckningens mått
+const FLYGMAPP = '../../produktion/youtube/alfabet/abc-oe-recept-3/orn-flyg/';   // egna bilder för filmen (orn-flyg/delar.py): örnens flygdelar och ön utan grästuva, som såg ut som en fena på ödlan (QA 2026-12-23)
+const HOLME = passa(FLYGMAPP + 'o-utan-tuva', 882, 680, 13, 667, 621);   // 838 bred: plats för två djur. Mitten −60 i teckningens mått
 const ORN = passa('orn-abc/cut/orn-abc-body', 1024, 1024, 106, 919, 430);   // vingen är en egen del framför kroppen, leden vid axeln (404, 390)
 const od = d => iTeckning(d, ...ODL), gr = d => iTeckning(d, ...BADBOLL.slice(1)), ho = d => iTeckning(d, ...HOLME.slice(1));
 const SAKER = {
@@ -67,11 +68,10 @@ const SAKER = {
     streck: [['kontur', await kontur('rekvisita/badboll/cut/badboll', ...BADBOLL.slice(1)), '#8A7F74', 15, 5.0],
       ['knopp', gr(ell(438, 230, 66, 64)), '#8A7F74', 12, 0.8],
       ...['M497 279 Q654 423 681 634', 'M430 306 Q407 540 322 760', 'M369 258 Q183 365 38 523', 'M370 203 Q228 150 79 171', 'M441 157 Q438 80 399 12', 'M509 203 Q617 173 725 204'].map((d, i) => ['falt-' + (i + 1), gr(d), ['#C99A1E', '#2A5FB0', '#2A5FB0', '#C4221C', '#C4221C', '#C99A1E'][i], 12, 0.5])] },
-  // ön: konturen, sandens kant, tuvan, trädet sist (frågan på trädet)
+  // ön: konturen, sandens kant, trädet sist (frågan på trädet)
   holme: { platta: ['#F2B632', -60, 730, 0.08, '#CDEBF2'], fraga: 'p-vad-blir', fragaVid: 'trad', lang: 'p-o', berom: 'p-ocksa-o', bild: HOLME, skuggaB: 400, skuggaFran: 1e9, hmitt: -60,
-    streck: [['kontur', await kontur('rekvisita/o-abc/cut/o-abc', ...HOLME.slice(1)), '#A8742E', 15, 5.5],
-      ['sand', ho('M82 371 C110 519 772 519 800 371'), '#A8742E', 12, 1.0],
-      ['tuva', ho('M198 414 Q190 350 166 318 Q206 322 230 368 Q228 280 216 234 Q254 266 268 340 Q286 262 326 226 Q320 300 308 364 Q336 320 388 306 Q362 356 354 410 Z'), '#4E8A3C', 12, 1.6],
+    streck: [['kontur', await kontur('rekvisita/' + FLYGMAPP + 'o-utan-tuva', ...HOLME.slice(1)), '#A8742E', 15, 6.64],
+      ['sand', ho('M82 371 C110 519 772 519 800 371'), '#A8742E', 12, 1.7],
       ['trad', ho('M604 326 L608 244 M650 326 L646 244 M598 324 Q626 338 656 324 ' + ell(625, 139, 104, 104)), '#3F7A34', 13, 1.6]] },
   // örnen gissas utan teckning
   orn: { platta: ['#7CC48F', 35, 480, -0.06, '#DDF3E1'], fraga: 'p-vem', lang: 'p-orn', berom: 'p-ocksa-orn', bild: ORN, delar: [['vinge', 404, 390, 'vinge', 'fram']], ogon: [[(305 - 512) * 430 / 813, 250 - (919 - 228) * 430 / 813, 10]], skuggaFran: 1e9, skuggaB: 130, streck: [] },
@@ -167,6 +167,26 @@ for (const [namn, s] of Object.entries(SAKER)) {
   }
   s.kf = []; s.hopp = []; s.T = {}; s.levande = []; s.fram = []; s.kk = []; s.toppT = []; s.landa = []; s.spinn = []; s.vick = [];
 }
+// Örnen flyger med vingslag (QA 2026-12-23): FLYGER = [från, landat]. I luften lutar kroppen framåt, benen är indragna och båda vingarna slår
+// från axeln; när den landar fälls allt ihop och den vanliga bilden tar vid. Bara den stående örnen syns utanför FLYGER.
+const FLYGER = [];
+const ornFlyg = await (async s => {
+  const G = 'g', g = el(G, {}), stand = el(G, {}, g), bak = el(G, {}, g), kropp = el(G, {}, g), ogon = el(G, {}, g), fram = el(G, {}, g), [f, w, h, H, botten] = s.bild, q = H / h, tr = `translate(${-w * q / 2} ${botten - H}) scale(${q})`;
+  for (const e of [...s.liv.children]) (s.blink.some(b => b.includes(e)) ? ogon : stand).appendChild(e);
+  s.liv.appendChild(g); const D = {}, del_ = async (n, fil, i) => { const x = el(G, { transform: tr }, i); D[n] = await bildEl(FLYGMAPP + fil, w, h, '', x); };
+  await del_('bortKant', 'vinge-kant', bak); await del_('framKant', 'vinge-kant', bak); await del_('bort', 'vinge', bak); D.bort.style.filter = 'brightness(.82)'; await del_('ben', 'ben', bak);
+  await del_('kropp', 'kropp', kropp); await del_('fram', 'vinge', fram);
+  for (const e of [bak, kropp, fram]) e.style.display = 'none';
+  return t => { const F = FLYGER.find(([a, b]) => t >= a && t < b + 0.45), luft = !!F;
+    stand.style.display = luft ? 'none' : ''; for (const e of [bak, kropp, fram]) e.style.display = luft ? '' : 'none';
+    if (!luft) return g.removeAttribute('transform');
+    const [a, b] = F, o = 1 - inUt(clamp((t - b + 0.05) / 0.5)), fas = ((t - a) * 1.7) % 1, c = fas < 0.42 ? Math.cos(Math.PI * fas / 0.42) : -Math.cos(Math.PI * (fas - 0.42) / 0.58);   // c: 1 uppe, −1 nere; nedslaget lite snabbare
+    const broms = bage((t - b + 0.75) / 1.1), v = -24 * o + 20 * broms, gung = -9 * c * o;   // bromsar med kroppen upprätt, kroppen stiger på nedslaget
+    g.setAttribute('transform', `translate(0 ${gung.toFixed(2)}) rotate(${v.toFixed(2)} 0 60)`);
+    const slag = (-38 - 45 * c - 8 * broms) * o - v * 0.35, V = 33, vinge = (x, y, r) => `translate(${430 + 40 * o + x} ${430 + y}) rotate(${(r + V).toFixed(2)}) scale(${(1 + (0.5 - 0.1 * Math.max(0, -c)) * o).toFixed(3)} ${(1 + 0.05 * o).toFixed(3)}) rotate(${-V}) translate(-430 -430)`;
+    for (const n of ['fram', 'framKant']) D[n].setAttribute('transform', vinge(0, 0, slag));
+    for (const n of ['bort', 'bortKant']) D[n].setAttribute('transform', vinge(-40 * o, -25 * o, slag - 12 * o));
+    const ben = inUt(clamp((b - 0.1 - t) / 0.5)); D.ben.setAttribute('transform', `translate(455 790) rotate(${(-46 * ben).toFixed(2)}) scale(1 ${(1 - 0.95 * ben).toFixed(3)}) translate(-455 -790)`); }; })(SAKER.orn);
 // kompisen blir riggen: fötterna på teckningens mark
 for (const s of Object.values(SAKER)) if (s.rigg) {   // riggarna (elefanten, katten, hunden): fötterna på teckningens mark
   s.R = await v2rigg(s.rigg); s.fig = s.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${s.riggSkala ?? RIGG_SKALA})` }, s.liv)); await s.fig.klar;
@@ -505,6 +525,7 @@ kanner(holme.svar + 0.3, holme.svar + 2.4, 'jatteglad', 'hurra'); fxf(holme.svar
   const svar = t + 3.0; fxf(t + 1.3, 'fagel-pip/fagel-pip-1', 0.4);
   // glider i en lugn båge ner till ön
   VINGE.at(-1)[1] = svar + 0.3; VINGE.push([svar, svar + 3.6, 16, 11]);
+  FLYGER.push([a, svar + 3.4]);
   orn.kf.push([svar, ...lageKf(orn, svar)], [svar + 1.9, 1500, 300, ORNS], [svar + 3.4, ...ORN_O]); fxf(svar + 0.1, 'vingflax/vingflax-3', 0.35, { langd: 1.6, fade: 0.5 }); fxf(svar + 1.8, 'vingflax/vingflax-4', 0.3, { langd: 1.4, fade: 0.5 }); fxf(svar + 3.35, 'dunk/dunk-1', 0.35);
   fx(svar + 0.1, 'pling', 0.5); A.hopp.push(svar + 0.6);
   let u = sag(svar + 0.7, 'p-orn') + 0.3;
@@ -1082,7 +1103,7 @@ function levande(s, t) {
     s.kronaEl.setAttribute('transform', `rotate(${v.toFixed(2)} ${s.krona[1]} ${s.krona[2]})`);
   }
   const bit = s.levande.filter(([t0]) => t0 <= t).at(-1);
-  if (s.delEl?.length) ledder(s, t, bit);
+  if (s.delEl?.length) ledder(s, t, bit); if (s === orn) ornFlyg(t);
   if (!bit) return s.liv.setAttribute('transform', '');
   const [t0, typ, t1] = bit, d = t - t0, inom = t1 === undefined ? 1 : inUt(clamp(d / 0.4)) * inUt(clamp((t1 - t) / 0.4));
   if (typ === 'hoppa') {   // två hopp, tryck ihop vid landningarna

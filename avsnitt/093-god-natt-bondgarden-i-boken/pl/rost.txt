@@ -1,0 +1,32 @@
+02-solen-gar-ner-pa-garden  [warm] Zobacz, słoneczko zachodzi nad farmą.
+03-nu-ska-alla-sova  [warm] Teraz wszyscy idą spać.
+04-kritan-hjalper  [warm] Kredka pomoże nam powiedzieć dobranoc.
+05-hor-du-brum  [curious] Słyszysz? Brum, brum.
+06-traktorn-kor-hem  [warm] To traktor. Traktor wraca do domu.
+07-motorn-tyst  [warm] Traktor się zatrzymał. Silnik już ucichł.
+08-kritan-slacker  [warm] Kredka gasi lampkę.
+09-god-natt-traktorn  [warm] Dobranoc, traktorku.
+10-hej-kon  [warm] A tu jest krówka. Cześć, krówko.
+11-kon-gaspar  [warm] Och, jak krówka ziewa! Chce jej się spać.
+12-kon-lagger-sig  [warm] Krówka kładzie się na słomie.
+13-god-natt-kon  [warm] Dobranoc, krówko. Słodkich snów.
+14-hej-grisen  [warm] A tu jest świnka. Cześć, świnko.
+15-grisen-boll  [playful] Świnka zwija się w kłębuszek. Jak mała piłeczka.
+16-god-natt-grisen  [warm] Dobranoc, świnko. Słodkich snów.
+17-hej-lammet  [warm] A tu jest baranek. Cześć, baranku.
+18-lammet-gaspar  [warm] Baranek też ziewa. Tak cichutko.
+19-bredvid-kon  [warm] Baranek chce spać przy krówce. Jak miło.
+20-god-natt-lammet  [warm] Dobranoc, baranku. Słodkich snów.
+41-hej-honan  [warm] A tu jest kurka. Cześć, kurko.
+42-kycklingarna  [happy] I są kurczaczki. Pi, pi, pi!
+43-under-vingen  [warm] Kurczaczki chowają się mamie pod skrzydełko. Jak cieplutko.
+44-god-natt-honan  [warm] Dobranoc, kurko. Dobranoc, kurczaczki.
+21-bara-ladan  [warm] Została już tylko stodoła.
+23-god-natt-ladan  [warm] Dobranoc, stodoło.
+24-stjarnorna-lyser  [warm] Zobacz, gwiazdki świecą.
+25-atta-stjarnor  [warm] Jedna, dwie, trzy, cztery, pięć, sześć, siedem, osiem. Osiem gwiazdek!
+26-var-och-en  [warm] Dla każdego śpioszka jedna gwiazdka.
+27-alla-sover  [warm] Cała farma już śpi.
+28-manen-lyser  [warm] A księżyc świeci całą noc.
+29-god-natt-garden  [warm] Dobranoc, farmo.
+30-sov-gott  [warm] Słodkich snów.

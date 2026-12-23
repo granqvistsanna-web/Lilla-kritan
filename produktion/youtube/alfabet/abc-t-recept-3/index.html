@@ -253,13 +253,18 @@ function tuppRita(t) {
   tupp.gap.setAttribute('d', o > 0.02 ? `M${lx} ${ly - 4}L40 303Q${(tx + 34).toFixed(1)} ${((303 + ty) / 2).toFixed(1)} ${(tx + 8).toFixed(1)} ${ty.toFixed(1)}L${lx} ${ly + 6}Z` : '');
 }
 // Toner i krita som stiger ur trumman och tuppens näbb när de spelar: [tid, x, y, sidled, färg]
+// en not med flagga och ett par med balk: [linjer, balk, huvuden]
+const NOTFORM = [['M13 -4V-70C14 -50 44 -48 38 -20', '', [[0, 0]]], ['M-15 0V-62M43 -8V-70', 'M-15 -62L43 -70', [[-28, 4], [30, -4]]]];
 const NOTER = [], NOTF = ['#3E6FD8', '#E5483A', '#F0A928', '#4FA66B'];
 const notG = el('g', { filter: 'url(#boil)' }); sakerG.insertBefore(notG, null);
-const not = (t0, x, y, dx, i) => NOTER.push([t0, x, y, dx, NOTF[i % 4], el('g', { style: 'display:none' }, notG)]);
+const not = (t0, x, y, dx, i, form = 0) => NOTER.push([t0, x, y, dx, NOTF[i % 4], el('g', { style: 'display:none' }, notG), form]);
 function noterRita(t, ut) {
-  for (const [t0, x, y, dx, farg, g] of NOTER) { const k = (t - t0) / 1.9; g.style.display = k > 0 && k < 1 ? '' : 'none'; if (k <= 0 || k >= 1) continue;
-    if (!g.firstChild) for (const [f, b] of [['#fff', 17], [farg, 7]]) el('path', { d: 'M12 -4V-52Q16 -34 33 -30M12 -4A13 9 -20 1 1 -12 4A13 9 -20 1 1 12 -4Z', fill: f, stroke: f, 'stroke-width': b, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
-    g.setAttribute('transform', `translate(${(x + dx * k + 9 * Math.sin(k * 7)).toFixed(1)} ${(y - 150 * k).toFixed(1)}) rotate(${(7 * Math.sin(k * 6)).toFixed(1)}) scale(${(0.95 * inUt(clamp(k / 0.15))).toFixed(3)})`);
+  for (const [t0, x, y, dx, farg, g, form] of NOTER) { const k = (t - t0) / 1.9; g.style.display = k > 0 && k < 1 ? '' : 'none'; if (k <= 0 || k >= 1) continue;
+    if (!g.firstChild) { const [linjer, balk, huv] = NOTFORM[form];   // skaft och flagga är öppna linjer utan fyllning, bara huvudena är fyllda (Sanna 2026-12-23: "they look filled")
+      for (const [f, kant] of [['#fff', 8], [farg, 0]]) {
+        for (const [d, b] of [[linjer, 7], [balk, 12]]) if (d) el('path', { d, fill: 'none', stroke: f, 'stroke-width': b + kant, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+        for (const [cx, cy] of huv) el('ellipse', { cx, cy, rx: 16 + kant / 2, ry: 11.5 + kant / 2, transform: `rotate(-20 ${cx} ${cy})`, fill: f }, g); } }
+    g.setAttribute('transform', `translate(${(x + dx * k + 9 * Math.sin(k * 7)).toFixed(1)} ${(y - 150 * k).toFixed(1)}) rotate(${(7 * Math.sin(k * 6)).toFixed(1)}) scale(${(1.15 * inUt(clamp(k / 0.15))).toFixed(3)})`);
     g.setAttribute('opacity', (ut * (1 - inUt(clamp((k - 0.65) / 0.35)))).toFixed(3)); }
 }
 function musikRita(t, ut) {   // efter att alla saker är ritade: armarna framför trumman i kompisens läge och pose
@@ -491,7 +496,7 @@ kompis.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-tvattbjornen'] + 0.4])
 
 const TIDER = { kompis: t };   // hållpunkter för stillbilderna
 // slå på trumman: ljudets ansats ligger 20 ms in i filen, så att den hörs exakt när tassen ligger på skinnet
-const bom = (h, arm, vol = 1.5, n = 0) => { SLAGEN.push([h, arm]); fxf(h - 0.02, `trumma-bom/trumma-bom-${1 + SLAGEN.length % 3}`, vol); if (n) not(h + 0.05, KOMPIS[0] + (arm ? 215 : -215), 720, arm ? 60 : -50, SLAGEN.length); return h; };
+const bom = (h, arm, vol = 1.5, n = 0) => { SLAGEN.push([h, arm]); fxf(h - 0.02, `trumma-bom/trumma-bom-${1 + SLAGEN.length % 3}`, vol); if (n) not(h + 0.05, KOMPIS[0] + (arm ? 215 : -225), 720, arm ? 60 : -40, SLAGEN.length, arm); return h; };
 
 // 3. Viljan: tvättbjörnen klappar i tassarna, det hörs nästan inget. Den lyssnar, och blir lite ledsen.
 { const KL = 8; kompis.levande.push([t, 'klappar', KL]); kamTill(t - 0.1, 480, 690, 1.45, 1.0);
@@ -568,7 +573,7 @@ t = sag(t + 0.7, 'n-tack') + 0.2; kSvar(t, 'ja'); t += 1.3;
 kompis.levande.push([t, 'nicka']); fxf(t + 0.1, BRUM(4), 0.45, { langd: 0.7, fade: 0.25 }); NICKT.push([t + 0.9, t + 2.3, 0.7]);   // tassarna är på trumman: den nickar hej, tuppen nickar tillbaka
 t = sag(t + 0.8, 'n-hej-tuppen') + 0.7;
 // bom, bom, bom, bom – och tuppen sträcker på halsen och galar med
-const kuckeliku = (g, vol = 0.6) => { GAL.push(g); fxf(g, 'tupp-gal/tupp-gal-1', vol); for (let i = 0; i < 3; i++) not(g + 0.15 + i * 0.6, TUPP_P - 215, 470, -60 - 25 * i, i + 1); };
+const kuckeliku = (g, vol = 0.6) => { GAL.push(g); fxf(g, 'tupp-gal/tupp-gal-1', vol); for (let i = 0; i < 3; i++) not(g + 0.15 + i * 0.6, TUPP_P - 195 - 120 * i, 480 - 10 * i, -20, i + 1, i % 2); };
 { kamTill(t - 0.2, 790, 650, 1.35, 1.0); const a = t + 0.5; kanner(a - 0.3, a + 2.2, 'jatteglad');
   for (let i = 0; i < 4; i++) bom(a + i * 0.55, i % 2, 1.4, i % 2 === 0); NICKT.push([a, a + 1.65, 0.55]);
   const g = a + 2.6; kuckeliku(g); TIDER.galar = g + 1.3; kompis.levande.push([g - 0.2, 'titta', g + 2.6, 'jatteglad', { rikt: 1 }]);

@@ -99,8 +99,7 @@ En höstack glider förbi före stoppet utan att Malin säger vad det är.
 | hönan poppar | 34 *En höna!* | `pop`, `glimt` |
 | **hönan pickar i gruset**, tre gånger | 0,6 s in: 35 *Hönan pickar i gruset.* | `pick` |
 | **en gul kyckling tittar fram bakom hönan** och ställer sig bredvid. Paus 1 s | 36 *Oj, och en liten kyckling!* | `pip`, `pop` |
-| klipp: närbild på nallen, som nickar i pickandets takt | 37 *Nallen nickar med!* | `nalle-glad` |
-| klipp: helbild. Hönan och kycklingen nickar | 38 *Hej då, hönan!* | `brum-gullig-8` |
+| samma helbild (närbilden med *Nallen nickar med!* är borttagen, Sanna 2026-12-23). Hönan och kycklingen nickar | 38 *Hej då, hönan!* | `brum-gullig-8` |
 | tut, landskapet glider | 39 *Nu åker vi!* | `leksakstut` |
 
 ### Fikapausen ⚓, `rost-3-fika`
@@ -109,7 +108,7 @@ En höstack glider förbi före stoppet utan att Malin säger vad det är.
 |---|---|---|
 | bussen stannar, nallen vänder sig mot oss | 17 *Nu tar bussen en paus.* | bussen tystnar |
 | | 18 *Vill du fika och lära dig mer om bondgården, nallen?* | |
-| nallen blir glad och svarar | 19 *Ja, vad kul!* | `nalle-ja-3` |
+| nallen blir glad och svarar | 19 *Ja, vad kul!* | `nalle-glad-1` |
 | **blå rullgardin**, kritan ritar höstacken | 20 *Kritan ritar …* | `prassel-tyg`, `krita-ritar` |
 | kritan väntar, gisspaus 3 s | 21 *Hm … vad blir det?* | |
 | höstacken fylls i | 22 *En höstack!* | `pling`, `pop` |

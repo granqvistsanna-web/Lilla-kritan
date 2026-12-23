@@ -1,0 +1,14 @@
+49-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+50-strutsen  [warm] Strutsen.
+51-noshorningen  [warm] Noshörningen.
+52-krokodilen  [warm] Krokodilen.
+53-flodhasten  [warm] Flodhästen.
+54-leran  [warm] Leran.
+55-vassen  [warm] Vassen.
+56-och-den-lilla-on  [happy] Och den lilla ön.
+57-framme-vid-vassen  [happy] Nu är bussen framme, vid den höga vassen!
+58-tack-bussen  [cheerful] Tack, bussen!
+59-fin-resa  [warm] Åh, vilken fin resa!
+60-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+61-hej-da-floden  [happy] Hej då, floden!
+62-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

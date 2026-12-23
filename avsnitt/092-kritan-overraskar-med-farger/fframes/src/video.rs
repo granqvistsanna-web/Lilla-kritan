@@ -24,6 +24,9 @@
 //!   "remove the blanket", "blueberries": filten är borta, det blå är tre blåbär (dela-bar.py delar bilden så att kaninen kan smaka ett).
 //!   4:29 "dont have the bg change color on egg": samma papper och vägg hela filmen.
 //!
+//! QA 2026-12-23: 3:38 och 4:47 kaninen blundar glatt i stället för halvt; 4:47 armarna runt nallen (kram_armar);
+//!   5:09 ägget vitt med grå skugga (vitt-agg.py).
+//!
 //! Rendera (härifrån): bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../scener/rummet/rummet.mp4
 //!   och cargo run --release -- audio render -o ../scener/rummet/rummet-effekter.wav   (samma filnamn som Playwright-scenen)
 use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video, include_media_dir, svgr};
@@ -315,7 +318,7 @@ impl Rummet {
             "korg" => { let &(_, dx, st, r) = I_KORG.iter().find(|x| x.0 == n).unwrap(); [KORG[0] + dx, KORG_TOPP + KORG_RY * 1.1 + st / 2., st, r] }
             "kant" => [KORG[0] + 0.36 * KORG_W, KORG_TOPP - 66., 150., 0.],
             "hand" => { let h = self.i_fig(KAN0, [870., 600.]); [h[0] + 20., h[1] - 10., 230., -22.] }
-            "famn" => { let k = KAN0; [k[0] + 20., GOLV - 200., 240., 0.] }
+            "famn" => { let k = KAN0; [k[0], GOLV - 222., 240., 0.] }
             "golv" => [NALLE_GOLV[0], NALLE_GOLV[1], 210., 0.],
             "visa" => { let h = self.i_fig(KAN0, [880., 560.]); [h[0] + 60., h[1] - 40., if n == "banan" { 230. } else { 190. }, if n == "banan" { -20. } else { 0. }] }
             _ => [PAP_MITT[0], PAP_MITT[1], SAK_STOR, 0.],
@@ -341,7 +344,15 @@ impl Rummet {
     fn landat(&self, n: &str, t: f64) -> f64 { let mut s = -1.; for (a, d, _, _) in self.ev(n).map_or(&[][..], |e| &e.flytt[..]) { if t >= a + d { s = a + d; } } s }
 
     // ---- kaninens rörelser ----
-    fn ff(&self, n: &str) -> Ansikte { let mut f = self.rigg.uttryck(n); if GLADA.contains(&n) { f.glad = [0., 0.]; } f }
+    fn ff(&self, n: &str) -> Ansikte { let mut f = kanel::ny_uttryck(&self.rigg, n); if GLADA.contains(&n) { f.glad = [0., 0.]; } f }
+    /// kaninen vid t: (fötterna, ansiktet, posen, i luften), med andningen (liv) när den står
+    fn kanin_lage(&self, t: f64) -> (P, Ansikte, Pose, bool) {
+        let r = &self.rader[self.rader.iter().rposition(|x| x.s <= t).unwrap_or(0)];
+        let (pos, f, p, luft) = self.kanin_vy(r, t - r.s, t, KAN0);
+        (pos, f, if luft { p } else { liv(&p, t) }, luft)
+    }
+    /// när rätt färg börjar fyllas i raden (s in i raden), eller när fel färg gör det
+    fn fyll_tl(&self, r: &Rad, fel: bool) -> f64 { self.ev(&r.sak).and_then(|e| e.fyll.iter().find(|x| x.1.is_some() == fel && x.0 >= r.s - 0.01)).map_or(0., |x| x.0 - r.s) }
     fn fft(&self, n: &str, titt: P) -> Ansikte { let mut f = self.ff(n); f.titt = titt; f }
     fn pp(&self) -> Pose { self.rigg.pose0() }
     fn vink(&self, tl: f64, rikt: f64) -> Pose { let mut p = self.pp(); p.luta = -3.; p.rikt = rikt; p.armar = [0., 86. + 14. * (2. * PI * 1.1 * tl).sin()]; p }
@@ -365,7 +376,8 @@ impl Rummet {
             "tom" => [1.55, kan[0] + 260., GOLV - 330.],
             "kritan-kommer" | "in" => [1.04, 1000., 520.],
             "ritar" | "boll" | "vet-redan" => [1.08, 1010., 530.],
-            "ritar-nara" | "fyll" | "fel" => pz(1.42),
+            "ritar-nara" | "fyll" => pz(1.42),
+            "fel" => [1.18, 900., 458.],   // tvåbild: kaninens min syns när fel färg kommer (rycker till, blir skeptisk)
             "vanta" => pz(lerp(1.42, 1.55, del(0., r.d, tl))),
             "fraga" => pz(lerp(1.42, 1.52, del(0., r.d, tl))),
             "namn" | "mmm" | "hejda-nara" => nara,
@@ -457,7 +469,10 @@ impl Rummet {
                     }
                     if let Some(tf) = e.fyll.iter().filter(|x| t >= x.0).last() { if t < tf.0 + 1.8 { l.krita.push(kr::gnistor(q.x, q.y, SAK_STOR * 0.55, t - tf.0, 5, 44.)); } }
                 }
-                "famn" => { self.sak(ctx, &mut l, Lag::Saker, n, q.x, q.y, q.stor, SakOpt { rot: q.rot, ..OPT }, t, zoom); }
+                "famn" => {   // vaggar med kaninen
+                    let mut f = Lager::default(); self.sak(ctx, &mut f, Lag::Saker, n, q.x, q.y, q.stor, SakOpt { rot: q.rot, ..OPT }, t, zoom);
+                    l.saker.push(svgr!(<g transform={format!("rotate({:.3} {} {GOLV})", self.kram(t)[1], KAN0[0])}>{f.saker}</g>));
+                }
                 "luft" => {
                     // feedback 0:54: på väg ner i korgen (eller upp ur den) ritas saken bakom korgens framsida när den är under kanten,
                     // så att den åker över kanten och ner, aldrig genom sidan
@@ -471,6 +486,9 @@ impl Rummet {
                 _ => {}
             }
         }
+        if r.vy == "kram" { let [k, luta] = self.kram(t); if k > 0. {
+            l.saker.push(svgr!(<g transform={format!("rotate({luta:.3} {} {GOLV})", KAN0[0])}>{self.kram_armar(ctx, k)}</g>));
+        } }
         // grodan på korgkanten (studsar när den kväkar i picknicken), nallen på filten, moroten i handen
         { let q = self.sak_lage("groda", t); if q.var == "kant" {
             let b = if r.vy == "plocka-groda" { bump(0.1, 0.5, tl) + bump(0.75, 1.15, tl) } else { 0. };
@@ -486,12 +504,14 @@ impl Rummet {
         } }
 
         // kaninen
-        let (pos, f, p, luft) = self.kanin_vy(r, tl, t, kan);
-        let p = if luft { p } else { liv(&p, t) };
+        let (pos, f, p, luft) = self.kanin_lage(t);
+        // nya stilen (Sanna 2026-12-23, "update to latest kanel"): öronens och svansens spetsar följer efter rörelsen, hoppen räknas med
+        let ny = kanel::folj(&|u| { let (q, f, p, _) = self.kanin_lage(u); (f, p, [(q[0] - KAN0[0]) / DS, (q[1] - GOLV) / DS]) }, t);
+        l.platta.push(svgr!(<ellipse cx={f1(pos[0] + 46.)} cy={f1(pos[1] - 372.)} rx="262" ry="330" fill="#1f4a78" opacity="0.13" filter="url(#vaggskugga)" clip-path="url(#vaggklipp)" />));
         if !luft { l.golv.push(skugga(pos[0], pos[1], 300. * DS, 0.22)); }
         let f = if r.vy == "smaka" && tl < self.smak[1] { f } else { self.blink.bl(&f, t) };   // ingen blinkning när bäret kommer (ögonen blev arga)
         let morot = if r.vy == "ata" { self.morot_kvar(tl) } else { None };
-        let fig = kanel::rita_vb(ctx, &f, &p, DS * zoom, t, &kanel::Tillagg { lagg: &|_| Svgr::empty(), byt_ben: [false, false] }, &kanel::Ritning { sak: morot.as_ref(), ..Default::default() });
+        let fig = kanel::rita_ny(ctx, &f, &p, DS * zoom, t, &kanel::Tillagg { lagg: &|_| Svgr::empty(), byt_ben: [false, false] }, &kanel::Ritning { sak: morot.as_ref(), ..Default::default() }, &ny);
         let ftr = format!("translate({} {}) scale({DS}) translate({} {})", f1(pos[0]), f1(pos[1]), -(512. - kanel::VB.0), -(kanel::FOTTER - kanel::VB.1));
         l.figurer.push(svgr!(<g transform={ftr}>{fig}</g>));
         if r.vy == "smaka" { l.figurer.push(self.baret(ctx, tl, self.i_fig(pos, MUN))); }
@@ -540,6 +560,12 @@ impl Rummet {
                 <radialGradient id="vinjett" cx="50%" cy="50%" r="75%"><stop offset="0.55" stop-color="#3a2410" stop-opacity="0" /><stop offset="1" stop-color="#3a2410" stop-opacity="0.14" /></radialGradient>
                 <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B6D8F2" /><stop offset="1" stop-color="#9CC8EC" /></linearGradient>
                 <linearGradient id="golvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBCB94" /><stop offset="1" stop-color="#F4DDB0" /></linearGradient>
+                <clipPath id="vaggklipp"><rect x="-100" y="-100" width="2120" height="912" /></clipPath>
+                <filter id="vaggskugga" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="34" /></filter>
+                <filter id="ljusmjuk" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16" /></filter>
+                <pattern id="tapet" width="150" height="150" patternUnits="userSpaceOnUse">
+                    <circle cx="38" cy="38" r="9" fill="#fff" opacity="0.16" /><circle cx="113" cy="113" r="9" fill="#fff" opacity="0.16" />
+                </pattern>
                 <radialGradient id="sol" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF6D8" stop-opacity="0.55" /><stop offset="1" stop-color="#FFF6D8" stop-opacity="0" /></radialGradient>
                 {tint("#3C86D0")}{tint("#5E9E3A")}
             </defs>
@@ -573,20 +599,35 @@ impl Rummet {
             <rect x="-100" y="-100" width="2120" height="920" fill="url(#vagg)" /><rect x="-100" y="820" width="2120" height="360" fill="url(#golvg)" />
             <rect x="-100" y="812" width="2120" height="10" fill="#fff" /><rect x="-100" y="821" width="2120" height="3" fill="#7fb0d8" opacity=".6" />
         </g>));
-        l.platta.push(svgr!(<ellipse cx={f1(1450. + 20. * (t * 0.07).sin())} cy="960" rx="520" ry="95" fill="url(#sol)" />));
+        // bildlyft 2026-12-23 ("more visually engaging and stunning"): tapet ton i ton och ljuset från ett fönster snett över väggen ner på golvet
+        let dx = 14. * (t * 0.07).sin();
+        let ruta = |x: f64| format!("M{} -100 L{} -100 L{} 812 L{} 812 Z", f1(x), f1(x + 430.), f1(x + 790.), f1(x + 360.));
+        l.platta.push(svgr!(<g>
+            <rect x="-100" y="-100" width="2120" height="912" fill="url(#tapet)" />
+            <g clip-path="url(#vaggklipp)"><g filter="url(#ljusmjuk)" opacity="0.15"><path d={ruta(270. + dx)} fill="#FFF8E2" /></g></g>
+            <ellipse cx={f1(1010. + dx)} cy="950" rx="470" ry="92" fill="url(#sol)" />
+        </g>));
+        // färgfältet: när rätt färg kommit blommar ett stort kritfält i färgen ut bakom papperet (det tar vid där fyllningen i saken
+        // slutar) och ligger kvar tills saken lämnar papperet. Lugnt, en gång per sak; inte för fel färg och inte för det vita ägget (4:29)
         for (sak, e) in &self.ev {
             if sak == "regn" { continue; }
-            for (tf, fel) in &e.fyll {
-                if fel.is_some() { continue; }
-                let u = t - tf; if !(0. ..=4.5).contains(&u) { continue; }
-                let op = 0.5 * mjuk(u / 0.5) * (1. - mjuk((u - 1.2) / 3.3));
-                let Some(hex) = self.hex(sak) else { continue };
-                if hex == "#FFFFFF" { continue; }   // feedback 4:29: inget sken på väggen för ägget
-                let id = format!("sken-{sak}");
-                l.platta.push(svgr!(<g>
-                    <radialGradient id={id.clone()}><stop offset="0" stop-color={hex.to_string()} stop-opacity={f3(op)} /><stop offset="1" stop-color={hex.to_string()} stop-opacity="0" /></radialGradient>
-                    <ellipse cx={PAP_MITT[0]} cy={PAP_MITT[1]} rx={f1(560. + 120. * mjuk(u / 2.))} ry={f1(420. + 90. * mjuk(u / 2.))} fill={format!("url(#{id})")} />
-                </g>));
+            let Some(hex) = self.hex(sak).filter(|h| *h != "#FFFFFF") else { continue };
+            for (tf, _) in e.fyll.iter().filter(|x| x.1.is_none()) {
+                let slut = e.flytt.iter().map(|x| x.0).find(|a| a >= tf).unwrap_or(tf + 4.5);
+                let u = t - tf - 0.35; if u < 0. || t > slut + 1. { continue; }
+                let k = 1. - (1. - kl(u / 1.1)).powi(3);
+                let op = 0.94 * kl(u / 0.25) * (1. - del(slut - 0.15, slut + 0.9, t));
+                let (rx, ry) = (lerp(430., 700., k), lerp(280., 520., k));
+                let d = falt_d(PAP_MITT[0], PAP.1 + PAP.3 / 2., rx, ry, t);
+                let id = format!("falt-{sak}");
+                // ren yta i en färg (inget korn, inga ränder): ljusare närmast papperet, och kanten ritad med en mörkare kritlinje
+                l.platta.push(svgr!(<g clip-path="url(#vaggklipp)"><g opacity={f3(op)}>
+                    <radialGradient id={id.clone()} gradientUnits="userSpaceOnUse" cx={PAP_MITT[0]} cy={PAP.1 + PAP.3 / 2.} r={f1(rx)}>
+                        <stop offset="0.45" stop-color="#fff" stop-opacity="0.2" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
+                    <path d={d.clone()} fill={hex.to_string()} />
+                    <path d={d.clone()} fill={format!("url(#{id})")} />
+                    <path d={d} fill="none" stroke="#2a1608" stroke-opacity="0.2" stroke-width="9" stroke-linejoin="round" />
+                </g></g>));
             }
         }
     }
@@ -704,6 +745,24 @@ impl Rummet {
         Some([tr.i(rb.start), tr.i(rb.spets), tr.i(rb.slut)])
     }
 
+    // ---- kramen (QA 23/12: armarna runt nallen) ----
+    /// [k, luta]: k 0–1 armarna runt nallen, luta = kaninen och nallen vaggar en gång tillsammans medan den hålls
+    fn kram(&self, t: f64) -> [f64; 2] {
+        let e = self.ev("nalle").unwrap(); let (a, b) = (e.flytt[0].0 + e.flytt[0].1, e.flytt[1].0);
+        [del(a - 0.12, a + 0.18, t) * (1. - del(b - 0.24, b + 0.06, t)), if t > a && t < b { 2.4 * (2. * PI * (t - a) / (b - a)).sin() * bump(a, b, t) } else { 0. }]
+    }
+    /// armarna framför kroppen och nallen, tassarna på nallens sidor (samma tonade armbilder som när moroten hålls)
+    fn kram_armar<'a>(&'a self, ctx: &FFramesContext<'a, '_>, k: f64) -> Svgr<'a> {
+        let arm = |hoger: bool| -> Svgr<'a> {
+            let Some(im) = ctx.get_image(if hoger { "kanel-arm-r-klapp.png" } else { "kanel-arm-l-klapp.png" }) else { return Svgr::empty() };
+            let sg = if hoger { -1. } else { 1. };
+            let [x, y] = self.i_fig(KAN0, [512. - sg * lerp(236., 112., k), lerp(735., 702., k)]);
+            let tr = format!("translate({} {}) scale({DS}) rotate({}) translate({} -632)", f1(x), f1(y), f1(sg * lerp(-56., -124., k)), if hoger { -877. } else { -147. });
+            svgr!(<image href={im.href()} width="1024" height="1024" transform={tr} opacity={f3((k * 6.).min(1.))} />)
+        };
+        svgr!(<g filter="url(#boil)">{arm(false)}{arm(true)}</g>)
+    }
+
     // ---- moroten äts (feedback 2:35) ----
     /// var i moroten den är avbiten just nu (bildens x; None = slut) och hur många tuggor som tagits
     fn biten(&self, tl: f64) -> (Option<f64>, usize) { let n = self.bett.iter().filter(|&&b| tl >= b).count(); (MOROT_X.get(n).copied(), n) }
@@ -815,11 +874,12 @@ impl Rummet {
                 let mut p = pp(0.5); p.luta = 3. * (tl * 1.4).sin(); p.oron = [-8. * perk, -8. * perk];
                 (kan, self.fft(if perk > 0.5 { "ivrig" } else { "nyfiken" }, titt_pap), p, false)
             }
-            "boll" => { let mut p = pp(0.45); p.luta = 6. * (tl * 1.1).sin(); let a = 24. * del(0.3, 0.8, tl); p.armar = [a, a]; (kan, self.fft("tanker", [14., -8.]), p, false) }
+            "boll" => { let mut p = pp(0.45); p.luta = 6. * (tl * 1.1).sin(); let a = 24. * del(0.3, 0.8, tl); p.armar = [a, a]; (kan, self.fft(if tl > 1.6 { "klurig" } else { "tanker" }, [14., -8.]), p, false) }
             "vet-redan" => {
                 let s = hoppa(tl, &[kan, kan, kan], &[2.35, 2.85], 0.38, 45.); let perk = del(1.5, 1.8, tl);
-                let f = if tl > 2.0 { self.fft("jatteglad", titt_pap) } else { self.fft(if perk > 0. { "ivrig" } else { "nyfiken" }, titt_pap) };
-                let mut p = pp(0.5); p.strack = s.strack; p.oron = [-12. * perk, -12. * perk];
+                // efter hoppet är kaninen mallig en stund (den visste!), sedan tittar den på när blasten ritas
+                let f = if tl > 3.3 && tl < 5.1 { self.ff("mallig") } else if tl > 2.0 { self.fft("jatteglad", titt_pap) } else { self.fft(if perk > 0. { "ivrig" } else { "nyfiken" }, titt_pap) };
+                let mut p = pp(0.5); p.strack = s.strack + 0.04 * del(3.3, 3.7, tl) * (1. - del(4.8, 5.2, tl)); p.oron = [-12. * perk, -12. * perk];
                 (s.pos, f, hopp(&s, p), s.luft)
             }
             "namn" => {
@@ -845,7 +905,7 @@ impl Rummet {
                 let (f, p) = self.ater(tl);
                 (kan, f, p, false)
             }
-            "mmm" => { let mut f = self.ff("somnig"); f.le = 1.; f.lock = [0.55, 0.55]; let mut p = self.pp(); p.luta = 3. * (tl * 1.2).sin(); (kan, f, p, false) }
+            "mmm" => { let mut f = self.ff("glad"); f.glad = [1., 1.]; let mut p = self.pp(); p.luta = 3. * (tl * 1.2).sin(); (kan, f, p, false) }
             "tillkorg" => {
                 let ld = self.landat(&r.sak, t);
                 let s = if ld > 0. { hippa(kan, t - ld, 0.5, 34.) } else { Skutt { pos: kan, luft: false, u: 0., strack: 0. } };
@@ -853,10 +913,10 @@ impl Rummet {
                 (s.pos, self.fft(if ld > 0. { "fnissig" } else { "nyfiken" }, [14., if ld > 0. { 8. } else { -6. }]), hopp(&s, p), s.luft)
             }
             "kram" => {
-                let e = self.ev("nalle").unwrap(); let (a, d, b) = (e.flytt[0].0, e.flytt[0].1, e.flytt[1].0);
-                let k = del(a + d - 0.3, a + d, t) * (1. - del(b - 0.1, b + 0.3, t));
-                let f = if k > 0.5 { let mut f = self.ff("somnig"); f.le = 1.; f.lock = [0.6, 0.6]; f } else { self.ff("jatteglad") };
-                let mut p = self.pp(); p.armar = [80. * k, 80. * k];
+                let ([k, luta], e) = (self.kram(t), self.ev("nalle").unwrap());
+                let (a, b) = (e.flytt[0].0 + e.flytt[0].1, e.flytt[1].0);
+                let mut f = self.ff("jatteglad"); f.glad = [del(a, a + 0.15, t) * (1. - del(b - 0.15, b, t)); 2];   // blundar glatt, helt (inte halvt)
+                let mut p = self.pp(); p.gom = [k; 2]; p.luta = luta;   // riggens armar in bakom kroppen; kramens armar ritas framför nallen
                 (kan, f, p, false)
             }
             "picknick" => { let s = hippa(kan, tl, 0.5 + ln(57) + 0.3, 60.); let mut p = self.pp(); p.strack = s.strack; (s.pos, self.ff("jatteglad"), hopp(&s, p), s.luft) }
@@ -880,7 +940,21 @@ impl Rummet {
                 (kan, f, p, false)
             }
             "hejda" => (kan, self.ff("jatteglad"), if tl > 0.3 { self.vink(tl - 0.3, 0.) } else { self.pp() }, false),
-            "vanta" | "fraga" | "fyll" | "fel" => (kan, self.fft("nyfiken", titt_pap), pp(0.45), false),
+            "fel" => {   // fel färg: kaninen rycker till (överraskad) och blir sedan skeptisk, med ett ögonbryn uppe
+                let tf = self.fyll_tl(r, true);
+                let (a, b) = (del(tf + 0.2, tf + 0.4, tl), del(tf + 1.5, tf + 1.9, tl));
+                let f = self.rigg.blanda(&self.rigg.blanda(&self.fft("nyfiken", titt_pap), &self.fft("overraskad", titt_pap), a), &self.fft("skeptisk", [12., -3.]), b);
+                let mut p = pp(0.45); p.strack = 0.035 * bump(tf + 0.2, tf + 0.8, tl); p.luta = -3.5 * b;
+                (kan, f, p, false)
+            }
+            "fyll" => {   // rätt färg: öronen upp och stora ögon, sedan jätteglad med armarna lite upp
+                let tf = self.fyll_tl(r, false);
+                let (a, b) = (del(tf + 0.15, tf + 0.35, tl), del(tf + 0.9, tf + 1.2, tl));
+                let f = self.rigg.blanda(&self.rigg.blanda(&self.fft("nyfiken", titt_pap), &self.fft("overraskad", titt_pap), a), &self.fft("jatteglad", titt_pap), b);
+                let mut p = pp(0.45); p.strack = 0.03 * bump(tf + 0.15, tf + 0.7, tl); p.armar = [18. * b, 18. * b]; p.luta = 2.5 * b * ((tl - tf) * 2.2).sin();
+                (kan, f, p, false)
+            }
+            "vanta" | "fraga" => (kan, self.fft("nyfiken", titt_pap), pp(0.45), false),
             _ => (kan, self.fft("glad", [14., -6.]), pp(0.45), false),
         }
     }
@@ -916,6 +990,17 @@ fn liv(p: &Pose, t: f64) -> Pose {
     p.strack += 0.012 * a;
     p.oron = [p.oron[0] - 1.5 * a + 1.2 * (t * 1.3).sin(), p.oron[1] - 1.5 * a - 1.2 * (t * 1.3 + 2.).sin()];
     p
+}
+
+/// färgfältets form bakom papperet: en rundad ruta (superellips) med en mjuk, handklippt kant som rör sig mycket sakta
+fn falt_d(cx: f64, cy: f64, rx: f64, ry: f64, t: f64) -> String {
+    let p: Vec<String> = (0..96).map(|i| {
+        let v = i as f64 / 96. * 2. * PI;
+        let k = 1. + 0.03 * (5. * v + 0.6 + 0.22 * t).sin() + 0.018 * (9. * v + 2.1 - 0.16 * t).sin();
+        let (c, si) = (v.cos(), v.sin());
+        format!("{} {}", f1(cx + rx * k * c.signum() * c.abs().powf(0.72)), f1(cy + ry * k * si.signum() * si.abs().powf(0.72)))
+    }).collect();
+    format!("M{}Z", p.join("L"))
 }
 
 // ---- småsaker ----

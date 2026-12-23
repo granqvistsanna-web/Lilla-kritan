@@ -1,0 +1,6 @@
+x-glad  [happy] Y!
+x-halsar  [warm] Y-y!
+x-ja  [happy] Y! Y!
+x-nej  [surprised] Y-y!
+x-undrar  [curious] Y?
+x-hejda  [cheerful] Y! Y!

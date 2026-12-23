@@ -19,15 +19,15 @@ warning: linker stderr: ld: ignoring file '/Applications/Xcode.app/Contents/Deve
   = note: `#[warn(linker_messages)]` on by default
 
 rendering 1325 frames
-frames 133/1325 (10%) 5.5s
-frames 265/1325 (20%) 8.8s
-frames 398/1325 (30%) 19.0s
-frames 530/1325 (40%) 30.1s
-frames 663/1325 (50%) 36.9s
-frames 795/1325 (60%) 47.5s
-frames 928/1325 (70%) 63.8s
-frames 1060/1325 (80%) 74.9s
-frames 1193/1325 (90%) 84.8s
-frames 1325/1325 (100%) 96.6s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/slut-is-svart.mp4 in 117.6s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/slut-is-svart.mp4 frames 0..1325 (0.00s..44.17s) 1920x1080 in 117.6s
+frames 133/1325 (10%) 1.8s
+frames 265/1325 (20%) 3.7s
+frames 398/1325 (30%) 6.7s
+frames 530/1325 (40%) 10.8s
+frames 663/1325 (50%) 13.1s
+frames 795/1325 (60%) 16.1s
+frames 928/1325 (70%) 18.4s
+frames 1060/1325 (80%) 20.5s
+frames 1193/1325 (90%) 23.8s
+frames 1325/1325 (100%) 26.1s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/slut-is-svart.mp4 in 31.1s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/slut-is-svart.mp4 frames 0..1325 (0.00s..44.17s) 1920x1080 in 31.1s

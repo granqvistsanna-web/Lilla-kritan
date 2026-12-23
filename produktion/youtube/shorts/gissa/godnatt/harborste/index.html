@@ -4,6 +4,7 @@
 <title>Gissa teckningen – hårborste</title>
 <script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
 <script src="/verktyg/kant.js"></script>
+<script src="/produktion/youtube/shorts/gissa/godnatt/andas.js"></script>
 <script type="module">
 const {sick,spiral,ruta,FARG:F} = gissa;
 const REK='produktion/youtube/shorts/gissa/godnatt/harborste';
@@ -17,7 +18,7 @@ const om=(a,b)=>del(a,n)+' C'+cubic.slice(0,b).join(' C');
 
 const kropp1=del(18,65),kropp2=del(66,104),borst=om(105,17);
 const ids=['kropp1','kropp2','borst','rosa','tra','rand',...Array.from({length:9},(_,i)=>'borst'+i)];
-gissa.kor({
+await gissa.kor({
   rost:1,svar:'En hårborste!',saga:'Vi borstar håret mjukt.',fragaFore:'borst',
   en:{svar:'A hairbrush!',saga:'We gently brush our hair.'},
   mitt,klippD:{borst:R.pa(K.d)},
@@ -36,5 +37,6 @@ gissa.kor({
     }),
   ],
 });
+andas();
 </script>
 </html>

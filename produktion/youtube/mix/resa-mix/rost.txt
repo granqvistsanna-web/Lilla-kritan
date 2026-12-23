@@ -1,4 +1,4 @@
-# Resa-mixen: Malins nya repliker (Eleven v4, stability 0,5). En tagning, dela vid pauserna.
+# Resa-mixen: Malins nya repliker (Eleven v4, stability 0,5). En tagning, dela vid pauserna. Inspelad 2026-12-23, nivåad till -18 (pussel) och -16 LUFS (gissa).
 # Pussel -> assets/ljud/roster/pussel/
 noshorningen-gratt  [curious] Något grått.
 noshorningen-ben    [curious] Stora ben.
@@ -7,7 +7,7 @@ en-noshorning       [happy] En noshörning!
 strutsen-ben        [curious] Långa ben.
 strutsen-hals       [happy] En lång hals!
 en-struts           [happy] En struts!
-# Gissa ljudet -> assets/ljud/roster/gissa-ljudet-savannen/ (orden ur gissa-ljudet-savannen/rost.txt)
+# Gissa ljudet -> produktion/youtube/shorts/gissa/savannen/<djur>/{svar,saga}.m4a
 orm-svar            [happy] En orm!
 orm-saga            [playful] Ormen väser mjukt.
 flodhast-svar       [happy] En flodhäst!

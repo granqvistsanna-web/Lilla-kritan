@@ -19,7 +19,7 @@ Sedan 2026-12-18 görs nya videor i fframes (Rust, GPU) i stället för three.js
 | `ljud` | ljudlistan ur raderna (`ur_rader`, som `uppslag.js starta()`, med de engelska, tyska och polska djurljuden), `las` (nivåerna som render.mjs), `ljudmapp`, `audio_map` |
 | `kamera` | vyerna, glid, push, hold, öppningen, slutet, skärpan per bildruta |
 | `bok` | pärmen och fallningen (korten upp och ner) |
-| `rigg`, `kanel` | riggmotorn och kaninen som SVG |
+| `rigg`, `kanel` | riggmotorn och kaninen som SVG. Nya stilen (knän, platta fötter, mjuka öron och svans, nya miner): `kanel::rita_ny`, `folj` och `ny_uttryck`, med delarna ur `premium/cut-krita/` (092) |
 | `kritan_ritar`, `klistermarke`, `fagel` | kritan ritar, siffrorna 1–3, fågeln |
 
 En effekt flyttas till `kritan` när ett andra avsnitt använder den likadant. Byggen delar `target-rust/` i repots rot (`.cargo/config.toml`).

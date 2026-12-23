@@ -26,6 +26,14 @@ Idé: research 2026-12-17. Sanna valde variant A (*"Vi kör variant A, Kulan rul
 | 1:27 | *"generate new bucket in 3d too"* | Ny hink i 3D (Sculta, `produktion/sculta/hink/`), rosa så att den skiljer sig från den gula klockan och den blå bollen. Låg (0,1 m) så att bollen syns i den, handtaget fällt bakåt så att bollen faller rakt ner |
 | 1:44 | *"maybe the clock should be big and center or change to a bell thats ringing trigger somehow on ball going in bucket, maybe ball press a button which trigger clock - idk"* | **Förslag:** hinken står på knappen. Bollen landar i hinken, hinken trycker ner knappen (klick) och den stora klockan svänger och ringer direkt, ett ding varje gång kolven slår. Klockan ringer *innan* Malin säger *"Hör du?"*, och i närbild på *"Klockan ringer! Ding, ding!"*. *"Plopp! Rakt i hinken."* (20) utgår, eftersom klockan ringer i samma ögonblick som bollen landar. *"Oj! Bollen flög!"* sägs medan bollen flyger |
 
+## Feedback 2026-12-23 (scenen, grind 6, omgång 3)
+
+| Sanna | Gjort |
+|---|---|
+| *"maybe we should try less white outline and no green nature bg, just a plain off white bg, something very neutral like beige horisont?"* | **Prov, väntar på Sanna.** Ingen grön dal: `landet(…, { neutral: true })` ger en ljus beige botten med svagt kritkorn som tonar bort i en benvit himmel (`#FAF6EC`). Inga kullar, träd, tulpaner, sol eller moln. Bäcken är kvar (den är kulans problem) men utan vit kant, bara den ljusblå stranden. De vita kanterna är halverade (`kant3d(DOF, 0.5)`, ringen runt kulan och bollen, brickornas ram), kulans radie mot banan (`RK`) och kritans kulbild följer den tunnare kanten. Skuggorna neutralt gråbruna, vinjetten grå och 0,08. `--kontroll`: inga fel. Den gröna dalen finns kvar i `landet.js` (`neutral: false`) |
+| *"may draw a slight horisont hill beige element for some slight depth?"* | En lång, låg beige kulle vid horisonten (`landet.js`, neutral): ingen kant, krönet beige (`#E8DDC9`) och foten i disets färg, så att den stiger ur diset utan linje mot marken |
+| *"polish textures of items"* | Sakerna är **målat trä** som träleksakerna i sandlådan (godkänt 2026-12-18): kritfärg med svag ådring (0,07), lagd från sidan (`traUv`), i stället för de randiga kritstrecken. Gäller rutschkanan, brickorna (framsida och kanter i samma skala), gungbrädan, hinken och klockstolpen (klockan och stolpen hade ingen yta alls). Klockans profil är rundad i Sculta (26 punkter i stället för 8, `klockstolpe.sculta`), så att konturen inte är kantig i närbild |
+
 ## Kort
 
 | | |

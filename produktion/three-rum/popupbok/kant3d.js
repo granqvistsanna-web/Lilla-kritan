@@ -22,7 +22,7 @@ function riktning(g) {
   return ut;
 }
 
-export function kant3d(dof) {
+export function kant3d(dof, k = 1) {   // k: kantens bredd gånger regeln (100 har 0,5 mot den neutrala botten, Sanna 2026-12-23: "less white outline")
   for (const rt of [dof.komp.renderTarget1, dof.komp.renderTarget2]) rt.stencilBuffer = true;
   const saker = [];
   // skalets hörn flyttas w px ut i bild, längs hörnets riktning ut (ut) projicerad i bilden; djupet blir konturens eget
@@ -46,7 +46,7 @@ export function kant3d(dof) {
   const v = new THREE.Vector3();
   function satt(cam) {   // 3 px + 1 % av sakens höjd i bild (i en 1080-bild), räknat ur kamerans avstånd
     for (const s of saker) { const d = cam.position.distanceTo(s.grupp.getWorldPosition(v)), pxEnhet = 1080 / (2 * d * Math.tan(cam.fov * Math.PI / 360));
-      s.w.value = Math.max(s.min * pxEnhet, BAS + ANDEL * s.hojd * pxEnhet); }
+      s.w.value = Math.max(s.min * pxEnhet, k * (BAS + ANDEL * s.hojd * pxEnhet)); }
   }
   return { lagg, satt };
 }

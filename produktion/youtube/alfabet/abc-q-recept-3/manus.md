@@ -20,6 +20,10 @@ Nya repliker (Malin, v4): Kudde? · Oj, en kudde! · Kudden är för liten! · K
 
 Bädden är `gissa-glad-plockig` (Sannas val 2026-12-23). Tempot är som förut. Den förra filmen och scenen ligger i `aldre/` (`…-fore-kudde`).
 
+## Quetzalen flyger (2026-12-23, gäller före texten nedan)
+
+Sanna: *"better animation of bird"*. Quetzalen kliver inte längre, den flyger: in från höger i en låg båge, och sedan **över** quokkan till quiltens vänstra ände (`qzRita`, `FLYG`). Den är delad i kropp, huvud, två vingar, två ben och en stjärt i fyra bitar (`assets/rekvisita/quetzal/delar.py`; färg och vit kant i var sin fil, alla kanter underst). Repliker och tider är som förut. Den förra filmen och scenen: `aldre/…-fore-rorelse`.
+
 ## Figurer och bilder
 
 | Roll | Vad | Finns |

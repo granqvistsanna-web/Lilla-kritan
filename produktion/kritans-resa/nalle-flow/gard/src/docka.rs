@@ -27,7 +27,7 @@ impl Docka {
     fn vp(&self, d: &str) -> [f64; 2] { let v = &self.rigg["delar"][d]["vridpunkt"]; [v[0].as_f64().unwrap(), v[1].as_f64().unwrap()] }
     /// en ensam del med vridpunkten i (0, 0): svansen eller knorren som sticker fram före djuret
     pub fn del<'a>(&self, d: &str, vrid: f64, x: f64, y: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let p = if d == "body" { self.fot } else { self.vp(d) };
+        let p = if d == "body" { self.fot } else { self.vp(d.trim_end_matches("-nara")) };      // -nara: samma del med tunnare vit kant till närbilden
         let tr = format!("translate({x:.1} {y:.1}) rotate({vrid:.2}) scale({s:.4}) translate({} {})", -p[0], -p[1]);
         ctx.get_image(&format!("{}-{d}.png", self.namn)).map(|im| fframes::svgr!(<image href={im.href()} transform={tr} width="1024" height="1024" />)).into()
     }

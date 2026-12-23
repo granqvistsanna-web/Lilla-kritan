@@ -9,7 +9,7 @@ use kritan::kritan_ritar::{self as kr, Kritan, Ruta, Tider as Rit};
 use std::f64::consts::{PI, TAU};
 
 pub const GARDEN: Land = Land { bakgrund: "gard.jpg", nara: Some(("gard-gras.png", 498. / 253.)),
-    saker: &[("gard-trad.png", 408. / 595., 1.0, 0.12), ("gard-buske.png", 527. / 290., 0.36, 0.15), ("gard-trad.png", 408. / 595., 0.8, 0.1), ("gard-buske.png", 527. / 290., 0.42, 0.1)] };
+    saker: &[("gard-trad.png", 408. / 595., 1.0, 0.12), ("gard-buske.png", 527. / 290., 0.36, 0.15), ("gard-trad.png", 408. / 595., 0.8, 0.1), ("gard-buske-2.png", 527. / 290., 0.42, 0.1)] };
 const PX_PER: f64 = 300.;
 /// marken där djuren står, i fönstrets px (1640 × 830)
 const MARK: f64 = 776.;
@@ -33,7 +33,8 @@ fn stopp(d: Del) -> T {
     let m_handl = handl + match d { Kon => 1.95, Grisen => 1.05, _ => 0.7 };
     let kyck = if d == Honan { m_handl + l("35") + 0.9 } else { INGEN };
     let k2 = if d == Honan { kyck + 0.6 + l("36") + 1.1 } else { m_handl + l(r[2]) + 0.8 };
-    let m_harm = k2 + 0.9; let k3 = m_harm + l(r[3]) + 1.0;
+    // hönan: ingen närbild på nallen (Sanna 2026-12-23: "nallen nickar med - this dont add much value"), helbilden går vidare till hejdå
+    let (m_harm, k3) = if d == Honan { (INGEN, k2) } else { (k2 + 0.9, k2 + 0.9 + l(r[3]) + 1.0) };
     let nick = k3 + 0.9; let hejda = nick + 0.4; let tut = hejda + l(r[4]) + 0.75; let aker = tut + 0.7;
     T { broms: [3., 5.], k1: 5., vem, late: giss + 0.55, kliv: [giss + 1.2, giss + 2.75], pop, namn, handl, m_handl, kyck, k2, m_harm, k3, nick, hejda, tut, aker, slut: rut(aker + l(r[5]) + 3.6) }
 }
@@ -41,9 +42,9 @@ fn rut(t: f64) -> f64 { (t * 30.).round() / 30. }
 
 pub struct Sak { bild: &'static str, kontur: &'static str, wh: [f64; 2], s: f64, mitt: [f64; 2], botten: &'static str, platta: &'static str, plr: [f64; 2], linje: &'static str, rit: f64, vanta: [f64; 2], r: [&'static str; 3] }
 const SAKER: [Sak; 3] = [
-    Sak { bild: "form-hostack.png", kontur: include_str!("../data/hostack.json"), wh: [1100., 887.], s: 0.8, mitt: [1215., 520.], botten: "#3F86D4", platta: "#5F9FE0", plr: [600., 430.], linje: "hsl(32 75% 26%)", rit: 4.2, vanta: [470., -230.], r: ["21", "22", "23"] },
+    Sak { bild: "form-hostack.png", kontur: include_str!("../data/hostack.json"), wh: [1100., 887.], s: 0.8, mitt: [1215., 520.], botten: "#3F86D4", platta: "#5F9FE0", plr: [600., 430.], linje: "hsl(32 75% 26%)", rit: 4.2, vanta: [375., -230.], r: ["21", "22", "23"] },
     Sak { bild: "form-morot.png", kontur: include_str!("../data/morot.json"), wh: [556., 937.], s: 0.8, mitt: [1215., 480.], botten: "#A9D46C", platta: "#C6E594", plr: [520., 430.], linje: "hsl(20 80% 27%)", rit: 4.4, vanta: [400., 60.], r: ["24", "25", "26"] },
-    Sak { bild: "form-lada.png", kontur: include_str!("../data/lada.json"), wh: [1100., 963.], s: 0.74, mitt: [1190., 500.], botten: "#F5C13D", platta: "#FAD568", plr: [610., 430.], linje: "hsl(6 62% 27%)", rit: 4.8, vanta: [480., -200.], r: ["27", "28", "29"] },
+    Sak { bild: "form-lada.png", kontur: include_str!("../data/lada.json"), wh: [890., 874.], s: 0.82, mitt: [1190., 498.], botten: "#F5C13D", platta: "#FAD568", plr: [610., 430.], linje: "hsl(6 62% 27%)", rit: 4.8, vanta: [400., -200.], r: ["27", "28", "29"] },
 ];
 struct Tid { t0: f64, inn: f64, rit: [f64; 2], fraga: f64, fyll: [f64; 2], pop: f64, namn: f64, liv: f64, fakta: f64, slut: f64 }
 struct FikaT { tid: Vec<Tid>, paus: f64, vill: f64, brum: f64, kul: f64, ner: [f64; 2], klunk: f64, dricker: f64, tack: f64, upp: [f64; 2], aker: f64, tut: f64, slut: f64 }
@@ -128,7 +129,7 @@ impl FonsterFilm {
         let djur = if t >= q.kliv[0] + 0.3 { self.ko.rita(&l, x, y, s, ctx) } else { self.ko.del("svans", 9. * (TAU * t / 1.5).sin(), 1498. - 120. * gomd, MARK - 172., 0.78, ctx) };
         // tuvan kon äter av: lägre när en tuss är borta
         let tuva = self.bild("gard-gras.png", 498. / 253., 805., MARK + 22., 96. - 26. * mjuk((u - 1.2) / 0.3), ctx);
-        fframes::svgr!(<g>{djur}{self.bild("gard-buske.png", 527. / 290., 1262., MARK + 14., 318., ctx)}{tuva}</g>)
+        fframes::svgr!(<g>{djur}{self.bild("gard-buske-nara.png", 527. / 290., 1262., MARK + 14., 318., ctx)}{tuva}</g>)
     }
     fn gris_plats(&self, t: f64) -> (f64, f64, f64, f64) {      // x, höjd över marken, skala, gång
         let q = &self.t[1]; let (k, _, _) = self.gang(q, t, 1.9, 30.); let u = t - q.handl;
@@ -143,7 +144,7 @@ impl FonsterFilm {
         let lan = [0.98, 2.25]; let platt = bump(u, 0., 0.3) + bump(u, lan[0], 0.32) + 0.6 * bump(u, lan[1], 0.3);
         l.andas -= 0.12 * platt; l.ora += 0.09 * luft; l.prick = mjuk((u - lan[0] - 0.05) / 0.12); if u > lan[0] { l.glad = 1.; } l.gap = 0.8 * fonster(u, 0.35, 1.5, 0.15);
         let djur = if t >= q.kliv[0] + 0.3 { self.gris.rita(&l, x, MARK - 22. * (1. - k) - luft, s, ctx) }
-            else { self.gris.del("svans", 14. * (TAU * t / 0.9).sin() * fonster(t, 5.0, q.kliv[0], 0.3) + 4. * (TAU * t / 2.).sin(), 1455., MARK - 222. + 130. * mjuk((t - q.kliv[0]) / 0.35), 0.85, ctx) };
+            else { self.gris.del("svans-nara", 14. * (TAU * t / 0.9).sin() * fonster(t, 5.0, q.kliv[0], 0.3) + 4. * (TAU * t / 2.).sin(), 1455., MARK - 222. + 130. * mjuk((t - q.kliv[0]) / 0.35), 0.85, ctx) };
         let (lx, lw, lh) = (905., 640., 104.);
         let lera = |id: &str, y0: f64| ctx.get_image("gard-lera.png").map(|im| fframes::svgr!(<g><clipPath id={id.to_string()}><rect x="0" y={y0} width="1640" height="900" /></clipPath><g clip-path={format!("url(#{id})")}><image href={im.href()} x={lx - lw / 2.} y={MARK - lh / 2. - 4.} width={lw} height={lh} preserveAspectRatio="none" /></g></g>));
         // lerstänk åt sidorna, i en båge ner i pölen och gräset
@@ -152,7 +153,7 @@ impl FonsterFilm {
             Some(fframes::svgr!(<ellipse cx={930. + sida * (120. + bred * v)} cy={MARK - 6. - hog * 4. * v * (1. - v)} rx={(15. - 0.6 * g) * (1. - 0.3 * v)} ry={(12. - 0.4 * g) * (1. - 0.3 * v)} fill="#7B4526" />)) })).collect();
         fframes::svgr!(<g>{Svgr::from(lera("lera-hel", 0.))}{djur}
             {if u > lan[0] - 0.02 && luft < 5. { Svgr::from(lera("lera-fram", MARK - 9.)) } else { Svgr::empty() }}{stank}
-            {self.bild("gard-buske.png", 527. / 290., 1530., MARK + 4., 292., ctx)}{self.bild("gard-staket.png", 1231. / 324., 1668., MARK + 18., 226., ctx)}</g>)
+            {self.bild("gard-buske-nara.png", 527. / 290., 1530., MARK + 4., 292., ctx)}{self.bild("gard-staket.png", 1231. / 324., 1668., MARK + 18., 226., ctx)}</g>)
     }
     /// stopp 3: kammen bakom korgen, hönan går fram och pickar tre gånger, och kycklingen tittar fram
     fn honan<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -268,7 +269,7 @@ impl FonsterFilm {
         match self.del {
             Fika => {
                 m.extend([(f.paus, "17"), (f.vill, "18"), (f.kul, "19"), (f.tid[0].rit[0] + 0.3, "20"), (f.dricker, "30"), (f.tack, "31"), (f.aker, "32")]);
-                e.extend([(f.brum, "nalle-ja/nalle-ja-3", -10.), (f.ner[0], "prassel-tyg/prassel-tyg-1", -10.), (f.upp[0], "prassel-tyg/prassel-tyg-1", -10.), (f.klunk, "slurp/slurp-5", -14.), (f.tack + 1.0, "nalle-nojd/nalle-nojd-2", -14.), (f.tut, "leksakstut/leksakstut-2", -6.)]);
+                e.extend([(f.brum, "nalle-glad/nalle-glad-1", -10.1), (f.ner[0], "prassel-tyg/prassel-tyg-1", -10.), (f.upp[0], "prassel-tyg/prassel-tyg-1", -10.), (f.klunk, "slurp/slurp-5", -14.), (f.tack + 1.0, "nalle-nojd/nalle-nojd-2", -14.), (f.tut, "leksakstut/leksakstut-2", -6.)]);
                 for (j, d) in f.tid.iter().enumerate() {
                     m.extend([(d.fraga, SAKER[j].r[0]), (d.namn, SAKER[j].r[1]), (d.fakta, SAKER[j].r[2])]);
                     e.extend([(d.rit[0], ["krita-ritar/krita-ritar-1", "krita-ritar/krita-ritar-2", "krita-ritar/krita-ritar-3"][j], -7.), (d.fyll[0] + 0.2, "pling/pling-1", -12.), (d.pop, "pop/pop-2", -5.)]);
@@ -282,12 +283,13 @@ impl FonsterFilm {
                 e.extend([(q.pop, "pop/pop-2", -3.1), (q.pop + 0.25, "ba-fniss/ba-fniss-3", -12.), (q.m_harm + l("46") + 0.1, "nalle-nojd/nalle-nojd-2", -13.), (q.tut, "leksakstut/leksakstut-2", -6.), (q.handl + l("47") + 0.4, "ba-gullig/ba-gullig-2", -14.)]); }
             _ => {
                 let r: [&str; 6] = match self.del { Kon => ["05", "06", "07", "08", "09", "10"], Grisen => ["11", "12", "13", "14", "15", "16"], _ => ["33", "34", "35", "37", "38", "39"] };
-                m.extend([(q.vem, r[0]), (q.namn, r[1]), (q.m_handl, r[2]), (q.m_harm, r[3]), (q.hejda, r[4]), (q.aker, r[5])]);
+                m.extend([(q.vem, r[0]), (q.namn, r[1]), (q.m_handl, r[2]), (q.hejda, r[4]), (q.aker, r[5])]);
                 e.extend([(q.pop, "pop/pop-2", -3.1), (q.pop + 0.05, "glimt/glimt-1", -7.), (q.hejda + l(r[4]) + 0.05, "brum-gullig/brum-gullig-8", -12.4), (q.tut, "leksakstut/leksakstut-2", -6.)]);
+                if q.m_harm < INGEN { m.push((q.m_harm, r[3])); }
                 match self.del {
                     Kon => e.extend([(q.late, "mu/mu-1", -9.), (q.kliv[0] + 0.1, "prassel-lov/prassel-lov-1", -9.), (q.handl + 0.75, "prassel-gras/prassel-gras-1", -9.), (q.handl + 2.0, "triceratops-tugg/triceratops-tugg-1", -14.), (q.k2 + 0.2, "nalle-mums/nalle-mums-1", -11.), (q.m_harm + l("08") + 0.1, "nalle-mums/nalle-mums-1", -13.)]),
                     Grisen => e.extend([(q.late, "noff-gullig/noff-gullig-3", -9.), (q.kliv[0] + 0.2, "prassel-gras/prassel-gras-1", -11.), (q.handl + 0.98, "lera/lera-1", -7.), (q.handl + 1.0, "plask/plask-3", -17.), (q.handl + 2.25, "lera/lera-2", -11.), (q.slut - 4.2, "tuff-tuff/tuff-tuff-3", -5.), (q.k2 + 0.8, "nalle-fniss/nalle-fniss-4", -13.)]),
-                    _ => { m.push((q.kyck + 0.6, "36")); e.extend([(q.late, "kluck/kluck-2", -9.), (q.late + 0.8, "kluck/kluck-3", -9.), (q.handl + PICK[0] - 0.06, "pick/pick-1", -10.), (q.kyck, "pip/pip-1", -11.), (q.kyck + 0.35, "pop/pop-2", -7.), (q.m_harm + l("37"), "nalle-glad/nalle-glad-1", -12.), (q.nick + 0.2, "pip/pip-1", -15.)]); }
+                    _ => { m.push((q.kyck + 0.6, "36")); e.extend([(q.late, "kluck/kluck-2", -9.), (q.late + 0.8, "kluck/kluck-3", -9.), (q.handl + PICK[0] - 0.06, "pick/pick-1", -10.), (q.kyck, "pip/pip-1", -11.), (q.kyck + 0.35, "pop/pop-2", -7.), (q.nick + 0.2, "pip/pip-1", -15.)]); }
                 }
             }
         }
@@ -307,7 +309,8 @@ impl Video for FonsterFilm {
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.seconds() as f64; let s = self.s(t); let zoom = self.kamera(t);
         // och ingen buske där traktorn kör (mellan staketet och höstacken)
-        let fri: Vec<(f64, f64)> = [0, 1, 2, 5].iter().map(|&j| (self.s_stopp(j) + 850., 930.)).chain([(self.s_stopp(2) - 470., 150.)]).collect();
+        let fri: Vec<(f64, f64)> = [0, 1, 2, 5].iter().map(|&j| (self.s_stopp(j) + 850., 930.)).chain([(self.s_stopp(2) - 470., 150.), (self.s_stopp(3) + 530., 330.)])   // den sista: inget träd bakom nallens huvud i fikapausen
+            .collect();
         let over = match self.del { Fika => self.fika_over(t, ctx), LammB => self.lamm_over(t, ctx), _ => Svgr::empty() };
         let bild = self.prov.fonsterbild(t, s, self.fart(t), &fri, self.varld(t, s, ctx), Ute::default(), over, zoom, ctx);
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">

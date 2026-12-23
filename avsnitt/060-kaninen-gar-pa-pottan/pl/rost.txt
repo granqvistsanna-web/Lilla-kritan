@@ -5,7 +5,7 @@
 05-vad-gor-du  [warm] Co robisz?
 06-leker-med-bollen  [happy] Bawisz się piłką! Jak fajnie!
 07-behover-du-kissa  [curious] Ojej! Ale się wiercisz! Chce ci się siusiu?
-08-leka-mer  [chuckles] Nie? No to gramy dalej!
+08-leka-mer  [chuckles] Nie? No to bawimy się dalej!
 09-vickar-annu-mer  [warm] Oj, oj! I znowu się wiercisz!
 10-du-behover-kissa  [warm] Aha! Jednak siusiu! Chodź, króliczku, idziemy na nocniczek.
 11-bollen-kan-vanta  [cheerful] Piłka obok nocniczka. O! Tu poczeka na ciebie.

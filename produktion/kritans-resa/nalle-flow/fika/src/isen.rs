@@ -7,9 +7,9 @@ pub const SAKER: [Sak; 3] = [
     Sak { bild: "form-snoflinga.png", kontur: include_str!("../../../../../assets/rekvisita/snoflinga/cut/snoflinga-kontur-skarp.json"), wh: [1024., 1024.], s: 0.84, mitt: [1220., 495.],
         botten: "#3F86D4", platta: "#5F9FE0", plr: [430., 430.], linje: "hsl(214 75% 22%)", rit: 4.4, vanta: [410., 160.], liv: Liv::Dalar, fraga: 1.62, namn: 1.26, fakta: 1.69 },
     Sak { bild: "form-isberg.png", kontur: include_str!("../data/form-isberg-kontur.json"), wh: [1047., 688.], s: 0.84, mitt: [1310., 535.],
-        botten: "#F28D3C", platta: "#F7A654", plr: [550., 430.], linje: "hsl(200 60% 24%)", rit: 4.0, vanta: [470., -250.], liv: Liv::Vaxer, fraga: 0.97, namn: 1.22, fakta: 2.23 },
+        botten: "#F28D3C", platta: "#F7A654", plr: [550., 430.], linje: "hsl(200 60% 24%)", rit: 4.0, vanta: [300., -215.], liv: Liv::Vaxer, fraga: 0.97, namn: 1.22, fakta: 2.23 },
     Sak { bild: "form-isflak.png", kontur: include_str!("../data/form-isflak-kontur.json"), wh: [1062., 369.], s: 0.87, mitt: [1325., 590.],
-        botten: "#EE6C5F", platta: "#F48B7E", plr: [550., 430.], linje: "hsl(200 60% 24%)", rit: 3.6, vanta: [470., -300.], liv: Liv::Vilar, fraga: 1.05, namn: 1.35, fakta: 1.56 },
+        botten: "#EE6C5F", platta: "#F48B7E", plr: [550., 430.], linje: "hsl(200 60% 24%)", rit: 3.6, vanta: [270., -260.], liv: Liv::Vilar, fraga: 1.05, namn: 1.35, fakta: 1.56 },
 ];
 
 /// små flingor som dalar över rullgardinen, även bakom nallen: samma flinga som den stora

@@ -87,7 +87,7 @@ const SAKER = {
       ['rutor', qu('M248 26 Q205 180 134 362 M334 24 Q300 180 264 362 M418 24 Q404 180 382 364 M500 22 L500 366 M586 22 Q604 180 620 362 M668 24 Q712 180 740 362 M752 26 Q822 180 868 360'), '#E0A02E', 11, 1.8]] },
   // quetzalen ritas inte: den tittar in vid högra kanten och gissas på tofsen och näbben (streck: [])
   quetzal: { platta: ['#F4A7B9', 80, 410, -0.06], fraga: 'p-vem', lang: 'p-quetzal', berom: 'p-ocksa-quetzal', bild: QUETZAL, skuggaB: 140,
-    delar: [['quetzal-stjart', 438, 540, 'svans']], ogon: [[...qz(172, 176), 9]], streck: [] },
+    ogon: [[...qz(172, 176), 9]], streck: [] },
 };
 const RIGG_SKALA = QQ;
 
@@ -114,6 +114,7 @@ document.body.innerHTML = `<div id="scen"><svg id="botten" viewBox="0 0 1920 108
   <svg id="topp" viewBox="0 0 1920 1080" xmlns="${NS}"><defs></defs><g id="saker"></g><g id="gnistor"></g><g id="smulor"></g><g filter="url(#boil)" id="krita"></g>
   <rect width="1920" height="1080" fill="#FFB36B" opacity=".05" style="mix-blend-mode:soft-light"/><rect width="1920" height="1080" fill="url(#vinjett-g)"/></svg>
   <canvas id="bokstav" width="1920" height="1080"></canvas>
+  <svg id="framfor" viewBox="0 0 1920 1080" xmlns="${NS}"></svg>
   <svg id="ansikte" viewBox="0 0 1920 1080" xmlns="${NS}"></svg></div>`;
 const defs = document.querySelector('defs'), sakerG = document.getElementById('saker'), kritaG = document.getElementById('krita');
 const ladda = f => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = '/' + f; });
@@ -187,11 +188,77 @@ const PA_QUILT = [1262, 700, 0.95];                    // quokkan sitter på qui
 const QZ_Y = GOLVF0 - 250, QZ_TITT = 2008, QZ_GOMD = 2250, QZ_IN = 1712, QZ_P = 985;   // titt: tofsen och näbben syns vid högra kanten
 const LAGG = [1e9, 1e9], LYFTS = [1e9, 1e9], PUFF = [];   // quilten fladdrar ner [från, ligger], lyfts [från, uppe] inför leken; PUFF: tyget ger efter lite när någon kliver på
 const SITT = [];                                        // [från, till]: quokkan sitter, ovanpå det uttryck och den gest den har just då
-const BAKOM = [1e9, 1e9], KITTLA = [1e9, 1e9];          // quetzalen går bakom quokkan (längre in på golvet); stjärten sveper
+const KITTLA = [1e9, 1e9];                                  // stjärten sveper
 const toppSvg = document.getElementById('topp'), bottenSvg = document.getElementById('botten');
 const filtG = el('g', {}); bottenSvg.insertBefore(filtG, document.getElementById('klosskuggor'));   // quilten på golvet: under alla skuggor och saker
 const filtSk = el('path', { d: SAKER.quilt.streck[0][1], fill: '#4a3a2e', filter: 'url(#mjuk)', opacity: 0 }, filtG);
-sakerG.insertBefore(quilt.o, sakerG.firstChild); sakerG.insertBefore(quetzal.o, kompis.o);
+sakerG.insertBefore(quilt.o, sakerG.firstChild); sakerG.appendChild(quetzal.o);   // quetzalen närmast: den flyger över quokkan och landar framför
+// En rörlig figur av delar ur bilden (rekvisita/quetzal/delar.py): alla vita kanter underst, färgerna ovanpå. Delarnas matriser är i bildens px,
+// satt(namn, M) räknar om dem till teckningens mått. Ögonen och munnen följer huvudet.
+const RM = () => new DOMMatrix(), vridM = (v, x, y) => RM().translate(x, y).rotate(v).translate(-x, -y);
+async function delRigg(s, mapp, ordning) {
+  const [, w, h, H, botten] = s.bild, q = H / h, TR = RM().translate(-w * q / 2, botten - H).scale(q), TRI = TR.inverse(), tr = `translate(${-w * q / 2} ${botten - H}) scale(${q})`;
+  const ansikte = [...s.liv.children].filter(e => e.tagName !== 'image'); s.liv.replaceChildren(); s.delEl = [];
+  const D = {};
+  for (const kant of ['-kant', '']) for (const n of ordning) { if (kant && n === 'skugga') continue;
+    const g = el('g', {}, s.liv); await bildEl(`${mapp}/cut/${mapp}-${n}${kant}`, w, h, tr, g); (D[n] ??= []).push(g); }
+  ansikte.forEach(e => D.huvud.at(-1).appendChild(e));
+  return { q, TR, D, satt: (n, M) => { const m = TR.multiply(M).multiply(TRI), a = `matrix(${[m.a, m.b, m.c, m.d, m.e, m.f].map(v => v.toFixed(4)).join(' ')})`; for (const g of D[n]) g.setAttribute('transform', a); } };
+}
+// Ett ben från höften (följer kroppen, matrisen T) till foten (står still på golvet): skevas och kortas, så att hoven alltid ligger plant.
+const benM = (T, [hx, hy], [fx, fy], dx, lyft) => { const h = T.transformPoint(new DOMPoint(hx, hy)), k = (dx + hx - h.x) / (fy - hy), sy = (fy - lyft - h.y) / (fy - hy);
+  return new DOMMatrix([1, 0, k, sy, h.x - hx - k * hy, h.y - sy * hy]); };
+const QZR = await delRigg(quetzal, 'quetzal', ['vinge-bort', 's3', 's2', 's1', 's0', 'ben1', 'ben2', 'kropp', 'skugga', 'huvud', 'vinge']);
+// ---------- quetzalens rörelse (Sanna 2026-12-23: "better animation of bird") ----------
+// Allt räknas ur t. FLYG: [ansats, landat, x0, x1, höjd]. Den hukar, lyfter med vingslag från vingfästet (kroppen stiger på nedslaget), bromsar
+// med vingarna uppe, landar mjukt och fäller ihop dem. Stjärten är fyra bitar som följer farten, var och en lite efter den förra.
+const FLYG = [], HUK = 0.36, SATT = 0.4;   // sekunder för ansatsen, och från att fötterna tar i tills den står
+const flygK = (t, [a, b]) => clamp((t - a - HUK) / (b - a - HUK - SATT));
+const slatt = k => { k = clamp(k); return k * k * k * (k * (6 * k - 15) + 10); };
+const qzHojd = t => { let h = 0; for (const F of FLYG) { const k = flygK(t, F); h += F[4] * slatt(k / 0.4) * (1 - slatt((k - 0.59) / 0.41)); }
+  const kf = quetzal.kf, i = kf.findIndex(k => k[0] > t); if (i > 0 && !(FLYG[0] && t >= FLYG[0][0]) && Math.abs(kf[i][1] - kf[i - 1][1]) > 5) h += 24 * bage((2 * del([kf[i - 1][0], kf[i][0]], t)) % 1);   // tittar fram: två små skutt
+  return h; };
+const qzLage = t => { const l = lage(quetzal, t), F = FLYG.find(([a, b]) => t >= a && t < b);
+  if (F) return [lerp(F[2], F[3], slatt((flygK(t, F) - 0.08) / 0.68)), l[1], l[2]];
+  const kf = quetzal.kf, i = kf.findIndex(k => k[0] > t); if (i > 0 && !(FLYG[0] && t >= FLYG[0][0])) { const k = 2 * del([kf[i - 1][0], kf[i][0]], t), n = Math.min(1, Math.floor(k)); return [lerp(kf[i - 1][1], kf[i][1], (n + slatt(k - n)) / 2), l[1], l[2]]; }
+  return l; };
+function qzVinge(t) {   // [öppen 0–1, vinkel, kroppens gung]: −125° är rakt upp bakåt, −30° nedslagets slut
+  for (const F of FLYG) { const [a, b] = F, upp = a + HUK, ner = b - SATT; if (t < a || t > b + 0.25) continue;
+    const n = Math.round((ner - upp) * 2.7), s = ((clamp((t - upp) / (ner - upp)) * n) % 1 + 1) % 1, f = s < 0.42 ? Math.PI * s / 0.42 : Math.PI + Math.PI * (s - 0.42) / 0.58;
+    const o = inUt(clamp((t - a - 0.12) / 0.26)) * (1 - inUt(clamp((t - ner - 0.05) / 0.5))), luft = clamp((t - upp) / 0.15) * clamp((ner - t) / 0.15);
+    return [o, o * (-78 - 47 * Math.cos(f)), 13 * luft * Math.cos(f)]; }
+  let o = 0, v = 0;   // små lyft med vingarna när den hoppar till eller är glad
+  for (const h of quetzal.hopp) { const k = bage((t - h + 0.06) / 0.56); o += 0.4 * k; v -= 58 * k; }
+  for (const [t0, typ, t1] of quetzal.levande) { const d = t - t0; if (typ === 'vicka') for (const x of [0.1, 0.5]) { const k = bage((d - x) / 0.38); o += 0.15 * k; v -= 24 * k; }
+    if (typ === 'gunga' && d > 0 && t < t1) { const k = inUt(clamp(d / 0.5)) * inUt(clamp((t1 - t) / 0.5)) * (1 - Math.cos(d * 2 * Math.PI / 1.4 * 2)) / 2; o += 0.1 * k; v -= 14 * k; } }
+  return [Math.min(1, o), v, 0]; }
+const NICK = [0, -5, 3, 0, 6, -2, -6, 2];   // huvudet på sned, som fåglar gör: ett litet snabbt ryck och sedan stilla
+const qzNick = t => { const i = Math.floor(t / 1.7), k = slatt((t - i * 1.7) / 0.28); return lerp(NICK[(i + 7) % 8], NICK[i % 8], k); };
+const qzSlap = t => { const e = 0.04, vx = (qzLage(t + e)[0] - qzLage(t - e)[0]) / (2 * e), vh = Math.max(0, (qzHojd(t + e) - qzHojd(t - e)) / (2 * e));   // stjärten: släpar bakåt i farten, hänger ner när den stiger och när den bromsar
+  const br = FLYG.reduce((v, F) => { const k = flygK(t, F); return v + (F[4] > 200 ? 40 : 14) * slatt((k - 0.52) / 0.18) * (1 - slatt((k - 0.74) / 0.24)); }, 0);   // före landningen: hängande, så att den går fri från quokkans ansikte
+  return 34 * Math.tanh((0.06 * vx + 0.045 * vh) / 34) + br + 2 * qzVinge(t)[2] / 13; };
+function qzRita(t) {
+  const h = qzHojd(t), [o, vv, gung] = qzVinge(t); let dx = 0, dy = -1.5 * Math.sin(t * 2 * Math.PI / 3.1), v = 0, hv = 0, sv = 0, flyg = 0;
+  for (const F of FLYG) { const [a, b] = F, d = t - a, l = t - (b - SATT); if (d < 0 || l > 1.2) continue; const k = flygK(t, F), H = F[4] > 200 ? 1 : 0.6;
+    dy += 24 * bage(d / (HUK + 0.1)) + 22 * bage((l + 0.03) / 0.42) - 4 * bage((l - 0.38) / 0.4);   // hukar före, fjädrar mjukt när den landar
+    v += H * (-5 * bage(d / HUK) + 9 * bage(k / 0.36) - 10 * bage((k - 0.22) / 0.55) + 13 * bage((k - 0.66) / 0.42) * (1 - inUt(clamp(l / 0.7)))) - 4 * bage(l / 0.5);
+    flyg = Math.max(flyg, inUt(clamp((d - HUK) / 0.22)) * inUt(clamp(-l / 0.28))); }
+  for (const x of quetzal.hopp) { const d = t - x; if (d < -0.25 || d > 1) continue; dy += 15 * bage((d + 0.22) / 0.26) + 13 * bage((d - 0.42) / 0.32); v += 3 * bage(d / 0.45); hv -= 4 * bage((d - 0.42) / 0.36); sv += 7 * bage((d - 0.1) / 0.5); }
+  for (const [t0, typ, t1] of quetzal.levande) { const d = t - t0; if (d < 0) continue;
+    if (typ === 'vicka' && d < 1.6) { hv += 5 * bage((d - 0.05) / 0.4) - 5 * bage((d - 0.5) / 0.45); sv += 5 * (1 - d / 1.6) * Math.sin(d * 2 * Math.PI / 0.5) * clamp(d / 0.15); }
+    if (typ === 'gunga') { const k = inUt(clamp(d / 0.5)) * inUt(clamp((t1 - t) / 0.5)), f = d * 2 * Math.PI / 1.4; dx += 12 * k * Math.sin(f); dy += 7 * k * (1 - Math.cos(2 * f)) / 2; v += 2.2 * k * Math.sin(f); hv += 3 * k * Math.sin(f - 0.7); sv += 3 * k * Math.sin(f - 1); } }
+  hv += (1 - flyg) * qzNick(t) - 0.6 * v;   // huvudet hålls stilla när kroppen lutar
+  const T = RM().translate(dx, dy + gung - h / QZR.q).multiply(vridM(v, 270, 480)), P = [322, 332], V0 = 68;
+  quetzal.lyft = h; quetzal.liv.setAttribute('transform', '');
+  const vinge = (x, y, w) => T.translate(P[0] + x, P[1] + y).rotate(w).rotate(V0).scale(1 + 0.72 * o, 1 + 0.3 * o).rotate(-V0).translate(-P[0], -P[1]);
+  QZR.satt('kropp', T); QZR.satt('skugga', T); QZR.D.skugga[0].setAttribute('opacity', clamp(1 - 2.5 * o).toFixed(3));
+  QZR.satt('huvud', T.multiply(vridM(hv, 235, 290))); QZR.satt('vinge', vinge(0, 0, vv)); QZR.satt('vinge-bort', vinge(-30 * o, -8 * o, vv - 9 * o));
+  let S = T; [[430, 535, 0.5], [475, 622, 0.2], [525, 700, 0.2], [600, 752, 0.2]].forEach(([x, y, del_], i) => { const u = t - 0.05 - 0.09 * i;
+    S = S.multiply(vridM(del_ * qzSlap(u) + (i ? 0.35 : 0.8) * (sv + 1.4 * Math.sin(u * 2 * Math.PI / 2.8)) + (i ? 0.75 : 0.45) * KITTLASV(u), x, y)); QZR.satt('s' + i, S); });
+  for (const [n, hoft, fot, w] of [['ben1', [209, 590], [186, 672], 1], ['ben2', [296, 590], [280, 680], 0.85]]) {   // står still på golvet, dras in bakåt i luften
+    const A = benM(T, hoft, fot, 0, 0), B = T.multiply(RM().translate(...hoft).rotate(-42 * w).scale(1, 0.8).translate(-hoft[0], -hoft[1])), m = k => lerp(A[k], B[k], flyg);
+    QZR.satt(n, new DOMMatrix(['a', 'b', 'c', 'd', 'e', 'f'].map(m))); }
+}
 const vinkArm = (s, t, t0) => { const w = 70 + 6 * Math.sin((t - t0) * 2 * Math.PI * 1.3); return { armar: [0, w], luta: -(1.5 + 1.2 * Math.sin((t - t0) * 2 * Math.PI * 1.3)) }; };
 // quiltens matris: i luften som bilden, på golvet plattare; den fladdrar ner i en lugn båge med en liten skevning
 function quiltLage(t, x, y, sk) {
@@ -350,7 +417,7 @@ A.svar = A.rita[1] + 0.4; fx(A.svar, 'pling', 0.5); A.hopp.push(A.svar + 0.1); G
 // Introt (Sanna 2026-11-18): "Det är ju A! Bokstaven A. A säger ah. Kan du säga ah?" och en paus för barnet.
 // d-* är platshållare med datorrösten (abc-prov/platshallare/) tills de spelas in med Malin.
 t = sag(A.svar + 0.2, 'p-bokstaven-q'); A.spinn = [[t - 0.7, t + 0.3]]; fx(t - 0.7, 'swoosh', 0.4);   // ett varv på "Bokstaven Ku!"
-{ const a = t + 0.4; kamTill(a - 0.1, 1040, 600, 1.2, 0.9); t = sag(a, 'n-svans') + 0.5; A.vick.push(a + 1.6); fx(a + 1.6, 'pling', 0.35); GN.push([a + 1.6, AV[0] + 170, AV[1] + 185, 110, 95]); kamTill(t - 0.4, 960, 540, 1, 0.8); }   // svansen glittrar när Malin säger den
+{ const a = t + 0.4; kamTill(a - 0.1, 1040, 600, 1.2, 0.9); t = sag(a, 'n-svans') + 0.5; A.vick.push(a + 1.6); fx(a + 1.6, 'pling', 0.35); GN.push([a + 1.6, AV[0] + 170, AV[1] + 185, 110, 95, 'framfor']); kamTill(t - 0.4, 960, 540, 1, 0.8); }   // svansen glittrar när Malin säger den
 // Samtalet med C (E:s riktning, Sanna 2026-11-24): klossen puffar upp, får ögon och mun, och C pratar bara med sin bokstav i toner. Malin säger vad C menar.
 { const a = t - 0.1; fx(a, 'pop', 0.6); flyttaK(A, a, AV, AS * 1.25, 0.45); A.hopp.push(a + 0.4);
   let u = sagE(a + 0.6, 'x-glad');                    // C!
@@ -488,8 +555,8 @@ kanner(quilt.svar + 0.3, quilt.svar + 2.4, 'jatteglad', 'hurra'); fxf(quilt.svar
 KVISA.push([t, t + 0.7 + D['n-tack'] + 1.6, [1610, 420]]); kompis.levande.push([t + 0.3, 'nicka']);
 t = sag(t + 0.7, 'n-tack') + 0.2; kSvar(t, 'ja'); t += 1.3;
 
-// 6. Ord 3: quetzalen. Fågelkvitter utanför bild, tofsen och näbben tittar in vid högra kanten, drar sig tillbaka och tittar in igen (frågan och
-//    pausen, kritan ritar inte). Sedan kliver den in. Den går bakom quokkan till quiltens vänstra ände: då ligger stjärten vid quokkans fötter.
+// 6. Ord 3: quetzalen (rörelsen ligger i qzRita, 2026-12-23: den flyger i stället för att kliva). Fågelkvitter utanför bild, tofsen och näbben tittar in vid högra kanten, drar sig tillbaka och tittar in igen (frågan och
+//    pausen, kritan ritar inte). Sedan flyger den in. Den flyger över quokkan till quiltens vänstra ände: då ligger stjärten vid quokkans fötter.
 { const a = t; fxf(a, 'fagelkvitter/fagelkvitter-1', 0.45, { langd: 2.2, fade: 0.6 });
   quetzal.syns = a; quetzal.svar = a - 0.75; quetzal.kf.push([0, QZ_GOMD, QZ_Y, 1]);   // ritas inte: bilden finns hela tiden, utanför bild
   flytta(quetzal, a + 1.0, QZ_TITT, QZ_Y, 1, 0.6);
@@ -501,10 +568,11 @@ t = sag(t + 0.7, 'n-tack') + 0.2; kSvar(t, 'ja'); t += 1.3;
   flytta(quetzal, t + 0.6, QZ_TITT, QZ_Y, 1, 0.5); fxf(t + 0.7, 'fagel-pip/fagel-pip-2', 0.35, { langd: 0.8, fade: 0.3 });   // ledtråd: tofsen igen och ett litet pip
   t += PAUS;
   fx(t, 'pop', 0.7); fx(t + 0.1, 'pling', 0.5); A.hopp.push(t + 0.2);
-  const inne = flytta(quetzal, t, QZ_IN, QZ_Y, 1, 1.6); quetzal.levande.push([t, 'ga', inne]); fxf(t + 0.3, 'tass/tass-1', 0.3);
+  const inne = flytta(quetzal, t, QZ_IN, QZ_Y, 1, 1.6);   // flyger in i en låg båge och landar
+  FLYG.push([t, inne + 0.4, QZ_TITT, QZ_IN, 130]); fxf(t + HUK, 'vingflax/vingflax-1', 0.4, { langd: 1.1, fade: 0.3 }); fxf(inne - 0.02, 'tass/tass-1', 0.35);
   kamTill(t + 0.2, 960, 540, 1, 1.0);
   sag(t + 0.4, 'p-quetzal');
-  quetzal.levande.push([inne + 0.1, 'vicka']); fxf(inne + 0.4, 'fagel-pip/fagel-pip-1', 0.5, { langd: 1.2, fade: 0.3 });
+  quetzal.levande.push([inne + 0.5, 'vicka']); fxf(inne + 0.4, 'fagel-pip/fagel-pip-1', 0.5, { langd: 1.2, fade: 0.3 });
   kamTill(inne + 0.3, 1560, 660, 1.35, 0.8);
   let u = inne + 1.7;
   u = eTon(u, 'x-ja') + 0.1; fx(u + 0.1, 'jippi', 0.5); quetzal.hopp.push(u + 0.1);
@@ -512,15 +580,16 @@ t = sag(t + 0.7, 'n-tack') + 0.2; kSvar(t, 'ja'); t += 1.3;
 kompis.levande.push([t, 'vinka', t + 0.6 + D['n-hej-quetzalen'] + D['n-plats-for-tva'] + 1.2]); fxf(t + 0.1, BRUM(1), 0.6, { langd: 1.0, fade: 0.3 });   // vinkar: kom hit!
 t = sag(t + 0.6, 'n-hej-quetzalen') + 0.2; quetzal.hopp.push(t); fxf(t, 'fagel-pip/fagel-pip-3', 0.45, { langd: 0.8, fade: 0.3 });
 t = sag(t + 0.7, 'n-plats-for-tva') + 0.4;
-{ const in2 = flytta(quetzal, t, QZ_P, QZ_Y, 1, 3.4); quetzal.levande.push([t, 'ga', in2]); BAKOM[0] = t; BAKOM[1] = in2; PUFF.push(in2 - 0.2);
-  for (const h of [0.6, 1.2, 1.8, 2.4]) fxf(t + h, 'prassel-tyg/prassel-tyg-1', 0.25, { langd: 0.35, fade: 0.15 });
-  kompis.levande.push([t + 0.2, 'titta', t + 1.5, 'glad', { rikt: 1 }]); kompis.levande.push([in2 - 1.3, 'titta', in2 + 0.5, 'glad', { rikt: -1 }]);
-  kamTill(in2 - 1.4, 1080, 690, 1.35, 1.5);
-  t = in2 + 0.3; quetzal.levande.push([t, 'vicka']); fxf(t + 0.1, 'fagel-pip/fagel-pip-4', 0.5, { langd: 1.0, fade: 0.3 });
+{ const in2 = flytta(quetzal, t, QZ_P, QZ_Y, 1, 3.4); const ner = in2 + 0.4 - SATT; FLYG.push([t, in2 + 0.4, QZ_IN, QZ_P, 455]); PUFF.push(ner);   // flyger över quokkan och landar på quiltens vänstra ände
+  fxf(t + HUK, 'vingflax/vingflax-1', 0.45, { langd: 1.15, fade: 0.25 }); fxf(t + HUK + 1.1, 'vingflax/vingflax-2', 0.4, { langd: 1.0, fade: 0.25 }); fxf(ner - 0.75, 'vingflax/vingflax-3', 0.35, { langd: 0.7, fade: 0.3 });
+  fxf(ner, 'prassel-tyg/prassel-tyg-1', 0.35, { langd: 0.45, fade: 0.2 });
+  kompis.levande.push([t + 0.3, 'titta', t + 1.3, 'glad', { rikt: 0.9, upp: 0.6 }], [t + 1.3, 'titta', in2 - 1.0, 'forvanad', { rikt: 0, upp: 1 }]); kompis.levande.push([in2 - 1.0, 'titta', in2 + 0.7, 'glad', { rikt: -1 }]);
+  kamTill(in2 - 0.6, 1080, 690, 1.35, 1.3);
+  t = in2 + 0.3; quetzal.levande.push([t + 0.5, 'vicka']); fxf(t + 0.1, 'fagel-pip/fagel-pip-4', 0.5, { langd: 1.0, fade: 0.3 });
   kanner(t + 0.3, t + D['n-pa-quilten'] + 1.0, 'jatteglad');
   t = sag(t + 0.5, 'n-pa-quilten') + 0.7; }
 // stjärten sveper lugnt vid quokkans fötter: det kittlar, och quokkan skrattar
-{ const a = t; quetzal.levande.push([a, 'still']); KITTLA[0] = a; KITTLA[1] = a + 1.6 + D['n-kittlar'] + 0.8;
+{ const a = t; KITTLA[0] = a; KITTLA[1] = a + 1.6 + D['n-kittlar'] + 0.8;
   kamTill(a, 1160, 760, 1.6, 0.9);
   kompis.levande.push([a + 0.3, 'titta', a + 1.0, 'forvanad', { rikt: -0.6, upp: -1 }]);
   kanner(a + 1.1, KITTLA[1], 'skrattar'); kompis.levande.push([a + 1.1, 'gnugga', KITTLA[1]]); fxf(a + 1.0, 'brum-fniss/brum-fniss-1', 0.8, { langd: 1.6, fade: 0.3 });
@@ -769,8 +838,9 @@ for (const [, , a, b] of STRECK) { fxf(a, 'krita-ritar/krita-ritar-1', 1.6, { la
 // ---------- finputsen ovanpå: krit-gnistorna ----------
 const gnistG = document.getElementById('gnistor');
 const STJARNA = 'M0 -34 Q6 -6 34 0 Q6 6 0 34 Q-6 6 -34 0 Q-6 -6 0 -34Z';
-const gnistor = GN.flatMap(([t0, x, y, rx, ry]) => [[-1, -0.75, 1.5], [1, -0.9, 1.2], [-0.95, 0.7, 1.1], [0.9, 0.6, 1.6]].map(([dx, dy, sk], i) =>
-  [t0 + i * 0.12, x + dx * rx, y + dy * ry, sk, el('path', { d: STJARNA, fill: '#FFD23F', stroke: '#fff', 'stroke-width': 8, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, gnistG)]));
+const framforG = document.getElementById('framfor');   // gnistorna vid Q:ets svans ligger framför klossen (QA 2026-12-23)
+const gnistor = GN.flatMap(([t0, x, y, rx, ry, fram]) => [[-1, -0.75, 1.5], [1, -0.9, 1.2], [-0.95, 0.7, 1.1], [0.9, 0.6, 1.6]].map(([dx, dy, sk], i) =>
+  [t0 + i * 0.12, x + dx * rx, y + dy * ry, sk, el('path', { d: STJARNA, fill: '#FFD23F', stroke: '#fff', 'stroke-width': 8, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, fram ? framforG : gnistG)]));
 function bakRita(t) {
   const ut = 1 - del(UT, t);
   for (const [t0, x, y, sk, e] of gnistor) {   // poppar fram en i taget, vrider sig lite och krymper bort efter drygt en sekund
@@ -1073,6 +1143,7 @@ function levande(s, t) {
     s.lyft = -(p.lyft ?? 0) * (s.riggSkala ?? RIGG_SKALA);
     return;
   }
+  if (s === quetzal) return qzRita(t);
   if (s.hjulEl) {   // bilen: hjulen rullar med sträckan när den kör
     const [x, , sk] = lage(s, t);   // hjulets radie i px: hr · bildens skala · sakens skala
     for (const [im, hx, hy, hr] of s.hjulEl) { const a = x / (hr * s.bild[3] / s.bild[2] * sk) * 180 / Math.PI; im.setAttribute('transform', `rotate(${a.toFixed(1)} ${hx} ${hy})`); }
@@ -1095,9 +1166,6 @@ function levande(s, t) {
   } else if (typ === 'vicka') {   // vickar kring botten, lugnar sig
     const v = 7 * Math.sin(d * 2 * Math.PI / 0.6) * (1 - clamp(d / 1.8));
     s.liv.setAttribute('transform', `rotate(${v.toFixed(2)} 0 250)`);
-  } else if (typ === 'ga' && s === quetzal) {   // quetzalen kliver: väger över från fot till fot (vridpunkten på foten som står), lyfter lite i varje steg, som pingvinen i P
-    const f = Math.sin(d * 2 * Math.PI / 0.56), v = 4 * f * inom, lyft = 6 * Math.abs(f) * inom, px = f > 0 ? -53 : -101;   // fötterna (teckningens px)
-    s.liv.setAttribute('transform', `translate(0 ${(-lyft).toFixed(1)}) rotate(${v.toFixed(2)} ${px} 250)`);
   } else if (typ === 'gunga' || typ === 'ga') {   // gungar lugnt medan den väntar på barnet / vaggar när den går
     const v = (typ === 'ga' ? 3 : 2.5) * Math.sin(d * 2 * Math.PI / (typ === 'ga' ? 0.6 : 1.4)) * inom;
     s.liv.setAttribute('transform', `rotate(${v.toFixed(2)} 0 250)`);
@@ -1114,7 +1182,7 @@ function ledder(s, t, bit) {
   if (typ === 'hoppa') h += bage(d / 0.5) + 0.7 * bage((d - 0.55) / 0.45);
   const vila = typ === 'vicka' || typ === 'gunga' ? (t1 === undefined ? 1 - clamp(d / 1.8) : inUt(clamp(d / 0.4)) * inUt(clamp((t1 - t) / 0.4))) : 0;
   const ga = typ === 'ga' ? (t1 === undefined ? 1 : inUt(clamp(d / 0.4)) * inUt(clamp((t1 - t) / 0.4))) * Math.sin(d * 2 * Math.PI / 0.6) : 0;   // benen i takt med gungningen
-  const v = { svans: 1.2 * Math.sin(t * 2 * Math.PI / 2.8) + 3 * h + 1.5 * ga + KITTLASV(t), tass: -14 * h + 7 * vila * Math.sin(d * 2 * Math.PI / 0.7), fot: -12 * h,
+  const v = { svans: 1.2 * Math.sin(t * 2 * Math.PI / 2.8) + 3 * h + 1.5 * ga, tass: -14 * h + 7 * vila * Math.sin(d * 2 * Math.PI / 0.7), fot: -12 * h,
     benA: 7 * ga - 6 * h, benB: -7 * ga + 6 * h };   // katten: bakbenen och frambenen i otakt, och isär i luften
   for (const [n, im, px, py] of s.delEl) im.setAttribute('transform', `rotate(${(v[n] ?? 0).toFixed(2)} ${px} ${py})`);
 }
@@ -1155,7 +1223,7 @@ function klossO(X, t) {
 // framsidans avbildning i skärmen som en SVG-matris (u åt höger, v nedåt, −0,5 … 0,5)
 let KN = [960, 540, 1];   // kameran i den här bildrutan; skarm() ger punkter i bilden, varld() gör om dem till scenens px
 const varld = ([x, y]) => [KN[0] + (x - 960) / KN[2], KN[1] + (y - 540) / KN[2]], skarmV = (i, u, v) => varld(K.skarm(i, u, v));
-const SVGER = [document.getElementById('botten'), document.getElementById('topp'), document.getElementById('ansikte')];
+const SVGER = [document.getElementById('botten'), document.getElementById('topp'), framforG, document.getElementById('ansikte')];
 // E-klossens ansikte (3:54): ögonen i gapet mellan översta och mellersta armen, munnen mellan mellersta och nedersta
 const ansG = el('g', { style: 'display:none' }, document.getElementById('ansikte'));
 const aOgon = [0, 1].map(() => [el('ellipse', { fill: '#231A16' }, ansG), el('circle', { fill: '#fff' }, ansG)]);   // pärlögon (Sanna 2026-11-22)
@@ -1207,8 +1275,7 @@ function rita(t) {
   });
   for (const s of Object.values(SAKER)) {
     for (const [id] of s.streck) s.drag[id].rita(inUt(del(s.T[id], t)));
-    let [x, y, sk] = s.kf.length ? lage(s, t) : [0, 0, 1];
-    if (s === quetzal) y -= 74 * inUt(clamp(1.7 * bage(del(BAKOM, t))));   // längre in på golvet medan den går förbi bakom quokkan
+    let [x, y, sk] = s.kf.length ? (s === quetzal ? qzLage(t) : lage(s, t)) : [0, 0, 1];
     const pop = s.svar !== undefined && t > s.svar ? 1 + 0.08 * Math.sin(Math.PI * clamp((t - s.svar) / 0.5)) : 1;
     const hopp = s.hopp.reduce((h, h0) => h - 30 / sk * bage((t - h0) / 0.45), 0) - s.bagar.reduce((h, [a, b, px]) => h + px / sk * bage(del([a, b], t)), 0), S = sk * pop;   // bagar: hopp i en båge (in i lövhögen)
     let M = [S, 0, 0, S, x, y + S * hopp];
@@ -1217,7 +1284,6 @@ function rita(t) {
       filtSk.setAttribute('transform', `matrix(${[M[0], 0, 0, QUILT_GOLV[2] * PLATT, M[4], QUILT_GOLV[1] + 9].map(v => v.toFixed(4)).join(' ')})`);
       filtSk.setAttribute('opacity', (0.3 * inUt(del(LAGG, t)) * (1 - inUt(del(LYFTS, t))) * ut).toFixed(3)); }
     else if (s === quilt) { if (s.o.parentNode !== sakerG) sakerG.insertBefore(s.o, sakerG.firstChild); filtSk.setAttribute('opacity', 0); }
-    if (s === quetzal) { const fram = t >= BAKOM[1] - 0.05, sist = sakerG.lastChild === s.o; if (fram !== sist) fram ? sakerG.appendChild(s.o) : sakerG.insertBefore(s.o, kompis.o); }   // framför quokkan när den har kommit förbi: stjärten ligger framför fötterna
     let w = s.pa ? inUt(del(s.pa, t)) : 0;   // fri i bilden (0) eller på sin klossplatta (1)
     if (s.av) w *= 1 - inUt(del(s.av.slice(0, 2), t)) + inUt(del(s.av.slice(2), t));   // björnen hoppar ur klossen i dansen och tillbaka
     if (w > 0 && L[s.ki].syns) {
@@ -1267,7 +1333,7 @@ function rita(t) {
 vanStart();
 await Promise.all(LJUD.map(async c => { if (!(await fetch('/' + c.fil, { method: 'HEAD' }).catch(() => ({}))).ok) c.fil = null; }));
 KAM.forEach((k, i) => i && k[0] < KAM[i - 1][0] - 1e-6 && console.warn('KAM ur ordning', i, KAM[i - 1][0], k[0]));
-Object.assign(window, { LJUD: LJUD.filter(c => c.fil && (SANG_FINNS || c.t < MUSIK_DISCO - 0.2)), DURATION, TIDER: { LAGG, LYFTS, SITT, BAKOM, KITTLA, NULEKER, MURTID, MUSIK_DISCO, svar: Object.fromEntries(Object.values(SAKER).map(s => [s.namn, s.svar])) }, seek: rita, render: rita, ready: true });
+Object.assign(window, { LJUD: LJUD.filter(c => c.fil && (SANG_FINNS || c.t < MUSIK_DISCO - 0.2)), DURATION, TIDER: { LAGG, LYFTS, SITT, FLYG, KITTLA, NULEKER, MURTID, MUSIK_DISCO, svar: Object.fromEntries(Object.values(SAKER).map(s => [s.namn, s.svar])) }, seek: rita, render: rita, ready: true });
 rita(0);
 if (render) return;
 

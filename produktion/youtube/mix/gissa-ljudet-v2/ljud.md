@@ -168,5 +168,9 @@ Whisper hittar på text när det inte finns något tal ("Svensktextning.nu", "Ta
 - Bearbetning: 2,45 s runt förbiflygningen, lång in- och uttoning, basen dämpad och mellanregistret lyft.
 - Prompt `flygplan3` (4 s): A passenger jet airplane passing by at a comfortable distance: one smooth, soft, airy rushing whoosh that gently swells, passes and falls away with a slight drop in pitch. Turbine jet air, steady and friendly, no propeller, no buzzing, no rattling, not harsh, no sonic boom. Clean isolated recording, silent background, no music, absolutely no spoken words in any language, only the aircraft sound.
 
+### Ormen, flodhästen, valrossen (`gissa-orm`, `gissa-flodhast`, `gissa-valross`), 2026-12-23
+- Till resa-mixen. En tagning var, original i `produktion/ljud-original/effekter/resa-mix/`. Klippta i kanterna, annars orörda.
+- Prompterna: `../gissa-ljudet-savannen/ljud.md` (nr 6 och 7) och `../resa-mix/nya-gissa.md`.
+
 ## Röst
 - `rost/tag-saga.m4a`: Malin, eleven_v4, *"[playful] Tåget säger tuff tuff."*, 2,15 s, −18,0 LUFS (de andra fordonens repliker ligger på −15,7 till −20,1). Första av tre tagningar, whisper hör rätt ord. Ligger inte i `shorts/gissa/fordon/tag/`, eftersom andra filmer läser den mappen.

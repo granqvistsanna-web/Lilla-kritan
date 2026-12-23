@@ -1,0 +1,38 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-zebra  [happy] Oh! Ein Zebra!
+04-hej-zebran  [happy] Hallo, kleines Zebra!
+05-kvall-manen  [warm] Es ist schon Abend. Da oben ist der Mond!
+06-val-lagga-dig  [warm] Na, ab ins Bett, kleines Zebra?
+07-zebran-vill-visst  [chuckles] Nanu? Noch gar nicht müde?
+08-vad-gor  [curious] Hm… was machen wir denn da?
+09-titta-kritan-ritar  [happy] Schau mal, der Malstift malt was!
+10-kudde-varsagod-zebran  [happy] Ein Kissen! Bitte schön, kleines Zebra.
+11-saga-tack  [happy] Danke, lieber Malstift!
+12-tack  [cheerful] Juhu!
+13-mjuk-kudde  [warm] Mmm… so ein schönes, weiches Kissen!
+14-var-ar-zebran  [playful] Huch! Wo ist denn das Zebra?
+15-tittut  [laughs] Kuckuck!
+16-var-ar-zebran  [playful] Wo ist das Zebra?
+17-tittut  [happy] Kuckuck! Da bist du ja!
+18-gaspning-trott  [surprised] Oh, so ein großes Gähnen! Bist du jetzt müde?
+19-forst-lampan  [warm] Erst die Lampe. Gähn… gute Nacht, Lampe!
+20-och-manen  [warm] Und jetzt der Mond. Gähn… gute Nacht!
+21-nallen-zebran-vet  [curious] Hm… wo ist denn der Teddy?
+22-hjalpa-zebran-se  [warm] Hilfst du dem Zebra? Siehst du den Teddy?
+23-dar-bakom-kudden  [happy] Ja, da! Hinter dem Kissen!
+24-gasp-god-natt  [happy sigh] Gähn… gute Nacht, Teddy!
+25-ocksa-gaspa  [playful] Oh… musst du schon wieder gähnen?
+26-gaasp  [warm] Gäähn. So müde.
+27-hej-da-zebran-kudden  [warm] Gute Nacht, kleines Zebra! Gute Nacht, Kissen!
+28-hej-ses-snart  [warm] Schlaf schön! Bis bald!
+29-inget-tacke  [warm] Oje. Hast du keine Decke?
+30-kritan-ritar-igen  [happy] Schau mal, der Malstift malt noch was!
+31-tacke-varsagod  [happy] Eine Decke! Bitte schön, kleines Zebra.
+32-vatten-vill-du  [curious] Erst noch ein Schluck Wasser?
+33-gott-vatten  [happy] Ahh! Das Wasser tut gut!
+34-vad-letar-du  [curious] Was suchst du denn?
+35-jaha-nallen  [happy] Ach so! Deinen Teddy!
+36-hittar-inte-hjalpa  [warm] Oje, er ist weg! Hilfst du dem Zebra?
+37-dar-ar-nallen  [happy] Ja, da ist er! Da ist der Teddy!
+38-var-ar-nallen-kan-du-se  [curious] Wo ist der Teddy? Siehst du ihn?

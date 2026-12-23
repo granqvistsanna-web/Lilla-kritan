@@ -18,8 +18,8 @@ def delen(n):
         d=stopp(n,-2.3,mer); a=d['nara'][0]; d['klipp'][2]=(a,L.fram('tuggar',a,14/24),'klipp'); return d
     if n=='grisen':     # nallen hoppar två gånger på sätet (Flow-klippet hoppar)
         d=stopp(n,nasta('kon'),mer=lambda T,a,b:dict(glad=[(T['pop']+.1,T['pop']+1.6),(a+1.2,b),(b+.5,b+2.4)],forv=(T['handl']+.9,T['handl']+2.3),bryn=[(T['handl']+.8,'hapen'),(T['handl']+2.3,'av'),(a+1.2,'glad'),(b-.6,'av')])); a=d['nara'][0]; d['klipp'][2]=(a,L.fram('hoppar',a,14/24,1.25),'klipp'); return d
-    if n=='honan':      # nallen nickar i samma takt som hönan pickar
-        return stopp(n,nasta('grisen'),mer=lambda T,a,b:dict(hopp=lambda t:20*np.sin(np.pi*(t-a-.6)/.62)**2*(a+.6<=t<=a+.6+4*.62),glad=[(T['pop']+.1,T['pop']+1.6),(T['kyck']+.8,a),(a+3.1,b),(b+.5,b+2.4)],bryn=[(T['kyck']+.5,'glad'),(a,'av')]))
+    if n=='honan':      # ingen närbild (k2 = k3): nallen är glad åt kycklingen och vinkar av hönan
+        return stopp(n,nasta('grisen'),mer=lambda T,a,b:dict(glad=[(T['pop']+.1,T['pop']+1.6),(T['kyck']+.8,b+2.4)],bryn=[(T['kyck']+.5,'glad'),(a,'av')]))
     if n=='fika':
         q=J(n); F={**q['tid'],'sakslut_2':q['tid']['klunk']}; d=L.fikan(F,'gard-fika',round(-nasta('honan')*24)); V2,V3=F['liv_1']-.05,F['inn_2']-.1
         d['klipp']=[(V2,tittafram(V2,V3),'mjuk') if abs(a-V2)<1e-6 else (a,g,m) for a,g,m in d['klipp']]; return d

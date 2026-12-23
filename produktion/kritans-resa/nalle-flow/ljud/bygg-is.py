@@ -4,33 +4,33 @@ import re,subprocess,sys,json,os,numpy as np
 from scipy.signal import butter,sosfiltfilt
 SR=48000; R='../../..'; ef=R+'/assets/ljud/effekter/'; ro=R+'/assets/ljud/roster/bussen-till-isen/'; o=R+'/produktion/ljud-original/047-buss/'
 db=lambda x:10**(x/20)
-STOPP=dict(salen=dict(slut=29.58,broms=(3,5),tut=23.10,
-  malin=[(5.35,'05-vem-ar-det'),(10.88,'06-en-sal'),(13.09,'07-salen-glider'),(17.79,'08-nallen-gungar-med'),(21.53,'09-hej-da-salen'),(23.80,'10-nu-aker-vi-2')],
+STOPP=dict(salen=dict(slut=29.69,broms=(3,5),tut=23.21,
+  malin=[(5.35,'05-vem-ar-det'),(10.88,'06-en-sal'),(13.09,'07-salen-glider'),(15.49,'08-vad-sot-salen-ar'),(21.64,'09-hej-da-salen'),(23.91,'10-nu-aker-vi-2')],
   # tid, fil, dB
   eff=[(2.3,'blubb/blubb-3',-6),(7.80,'plask/plask-1',-12),(8.80,'landa-mjuk/landa-mjuk-1',-10),(10.18,'pop/pop-2',-3.1),(10.23,'glimt/glimt-1',-7),(10.34,'sal/sal-1',-9),
-       (12.60,'is-glid/is-glid-3',0),(16.35,'nalle-glad/nalle-glad-1',-12),(20.0,'nalle-fniss/nalle-fniss-4',-14),(22.65,'brum-gullig/brum-gullig-8',-12.4),(23.10,'leksakstut/leksakstut-2',-6)]))
-STOPP['raven']=dict(slut=29.94,broms=(3,5),tut=23.45,
-  malin=[(5.35,'11-vem-ar-det-2'),(11.09,'12-en-vit-rav'),(13.43,'13-raven-dyker'),(18.58,'14-nallen-hoppar'),(21.94,'15-hej-da-raven'),(24.15,'16-nu-aker-vi-3')],
-  eff=[(7.72,'sno-duns/sno-duns-1',-14),(8.55,'knarr-sno/knarr-sno-3',-9),(10.39,'pop/pop-2',-3.1),(10.44,'glimt/glimt-1',-7),(10.42,'rav-gullig/rav-gullig-1',-7),(14.12,'sno-dyk/sno-dyk-1',-7),(15.42,'sno-duns/sno-duns-2',-11),(15.98,'rav-gullig/rav-gullig-2',-7),
-       (17.28,'nalle-oj/nalle-oj-5',-11),(20.3,'nalle-fniss/nalle-fniss-4',-14),(23.0,'rav-gullig/rav-gullig-3',-9),(23.45,'leksakstut/leksakstut-2',-6)])
-STOPP['valen']=dict(slut=30.56,broms=(3,5),tut=23.99,
-  malin=[(1.9,'28-dar-ar-havet'),(5.35,'29-vatten-vem-ar-det'),(11.63,'30-en-val'),(13.80,'31-valen-blaser'),(18.37,'32-nallen-blaser'),(22.48,'33-hej-da-valen'),(24.69,'34-nu-aker-vi-5')],
+       (12.60,'is-glid/is-glid-3',0),(22.76,'brum-gullig/brum-gullig-8',-12.4),(23.21,'leksakstut/leksakstut-2',-6)]))
+STOPP['raven']=dict(slut=34.27,broms=(3,5),tut=27.78,
+  malin=[(5.35,'11-vem-ar-det-2'),(11.09,'12-en-vit-rav'),(12.73,'12b-raven-fryser-inte'),(17.76,'13-raven-dyker'),(22.91,'14-nallen-hoppar'),(26.27,'15-hej-da-raven'),(28.48,'16-nu-aker-vi-3')],
+  eff=[(7.72,'sno-duns/sno-duns-1',-14),(8.55,'knarr-sno/knarr-sno-3',-9),(10.39,'pop/pop-2',-3.1),(10.44,'glimt/glimt-1',-7),(10.42,'rav-gullig/rav-gullig-1',-7),(18.45,'sno-dyk/sno-dyk-1',-7),(19.75,'sno-duns/sno-duns-2',-11),(20.31,'rav-gullig/rav-gullig-2',-7),
+       (21.61,'nalle-oj/nalle-oj-5',-11),(24.63,'nalle-fniss/nalle-fniss-4',-14),(27.33,'rav-gullig/rav-gullig-3',-9),(27.78,'leksakstut/leksakstut-2',-6)])
+STOPP['valen']=dict(slut=34.14,broms=(3,5),tut=27.57,
+  malin=[(1.9,'28-dar-ar-havet'),(5.35,'29-vatten-vem-ar-det'),(11.63,'30-en-val'),(13.80,'31-valen-blaser-fakta'),(21.95,'32-nallen-blaser'),(26.06,'33-hej-da-valen'),(28.27,'34-nu-aker-vi-5')],
   eff=[(0.4,'vagor/vagor-1',4),(3.35,'slang-spruta/slang-spruta-1',-22),(5.72,'slang-spruta/slang-spruta-1',-20),(6.6,'vagor/vagor-3',4),(8.55,'plask-stor/plask-stor-3',-13),(9.2,'nalle-wow/nalle-wow-2',-13),
-       (10.93,'pop/pop-2',-3.1),(10.98,'glimt/glimt-1',-7),(10.84,'val/val-1',-10),(13.28,'pschhh/pschhh-2',8),(13.32,'slang-spruta/slang-spruta-2',-17),(16.99,'puff/puff-1',0),(18.07,'puff/puff-3',1),(20.55,'nalle-glad/nalle-glad-2',-13),
-       (22.75,'plask-stor/plask-stor-2',-15),(23.99,'leksakstut/leksakstut-2',-6),(24.6,'vagor/vagor-2',5)])
+       (10.93,'pop/pop-2',-3.1),(10.98,'glimt/glimt-1',-7),(10.84,'val/val-1',-10),(13.28,'pschhh/pschhh-2',8),(13.32,'slang-spruta/slang-spruta-2',-17),(17.68,'pschhh/pschhh-2',3),(17.72,'slang-spruta/slang-spruta-2',-20),(20.57,'puff/puff-1',0),(21.65,'puff/puff-3',1),(24.13,'nalle-glad/nalle-glad-2',-13),
+       (26.33,'plask-stor/plask-stor-2',-15),(27.57,'leksakstut/leksakstut-2',-6),(28.18,'vagor/vagor-2',5)])
 # ingen vind (Sanna 22/12: inga platsljud, stopp 1-3 har inga). isbjorn-brum-1 = nalle-brum-2 sänkt 3 halvtoner
-STOPP['isbjornen']=dict(slut=35.25,broms=(3,5),tut=29.09,
-  malin=[(1.9,'35-nu-snoar-det'),(5.35,'36-en-nos-vem-ar-det'),(11.38,'37-en-isbjorn'),(13.81,'38-precis-som-nallen'),(17.07,'39-isbjornen-nosen'),(22.62,'40-nos-mot-nos'),(27.47,'41-hej-da-isbjornen'),(29.79,'42-nu-aker-vi-6')],
-  eff=[(7.72,'knarr-sno/knarr-sno-3',-16),(8.35,'sno-duns/sno-duns-1',-10),(8.75,'sno-duns/sno-duns-2',-12),(8.85,'knarr-sno/knarr-sno-1',-8),(10.68,'pop/pop-2',-3.1),(10.73,'glimt/glimt-1',-7),
-       (12.95,'nalle-undrar/nalle-undrar-1',-18.3),(16.5,'knarr-sno/knarr-sno-2',-8),(18.55,'duns/duns-1',-20),(20.75,'nalle-nojd/nalle-nojd-1',-14),(21.6,'isbjorn-brum/isbjorn-brum-1',-11),
-       (26.0,'knarr-sno/knarr-sno-4',-12),(28.75,'brum-gullig/brum-gullig-8',-14),(29.09,'leksakstut/leksakstut-2',-6)])
+STOPP['isbjornen']=dict(slut=36.45,broms=(3,5),tut=30.29,
+  malin=[(1.9,'35-nu-snoar-det'),(5.35,'36-en-nos-vem-ar-det'),(12.58,'37-en-isbjorn'),(15.01,'38-precis-som-nallen'),(18.27,'39-isbjornen-nosen'),(23.82,'40-nos-mot-nos'),(28.67,'41-hej-da-isbjornen'),(30.99,'42-nu-aker-vi-6')],
+  eff=[(7.72,'knarr-sno/knarr-sno-3',-16),(8.55,'sno-duns/sno-duns-1',-10),(9.05,'sno-duns/sno-duns-2',-12),(9.75,'sno-duns/sno-duns-2',-18),(10.15,'knarr-sno/knarr-sno-1',-8),(11.88,'pop/pop-2',-3.1),(11.93,'glimt/glimt-1',-7),
+       (14.15,'nalle-undrar/nalle-undrar-1',-18.3),(17.7,'knarr-sno/knarr-sno-2',-8),(19.75,'duns/duns-1',-20),(21.95,'nalle-nojd/nalle-nojd-1',-14),(22.8,'isbjorn-brum/isbjorn-brum-1',-11),
+       (27.2,'knarr-sno/knarr-sno-4',-12),(29.95,'brum-gullig/brum-gullig-8',-14),(30.29,'leksakstut/leksakstut-2',-6)])
 # fikapausen: tiderna ur plattor/fika-is-tider.txt (fika/src/main.rs, PLATS=isen), nivåerna som 104:s fikapaus
 F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-is-tider.txt'))}
 STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['tut']-.5,F['tut']),
   malin=[(F['paus'],'17a-bussen-tar-paus'),(F['vill'],'17b-vill-du-fika'),(F['kul'],'17c-ja-vad-kul'),(F['rit0_0']-.1,'17-kritan-ritar'),(F['fraga_0'],'18-vad-blir-det'),(F['namn_0'],'19-en-snoflinga'),(F['fakta_0'],'20-snon-ar-kall'),
          (F['fraga_1'],'21-vad-blir-det-nu'),(F['namn_1'],'22-ett-isberg'),(F['fakta_1'],'23-isberget-ar-stort'),(F['fraga_2'],'24-och-vad-blir-det-nu'),(F['namn_2'],'25-ett-isflak'),(F['fakta_2'],'26-har-vilar-salen'),
          (F['dricker'],'26b-nallen-dricker-varm-mjolk',2),(F['tack'],'27a-tack-kritan'),(F['aker'],'27-nu-aker-vi-4')],
-  eff=[(F['brum'],'nalle-ja/nalle-ja-3',-6.3),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
+  eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (F['liv_0']+.15,'huttra/huttra-1',-13),(F['liv_1']+.3,'glimt/glimt-1',-7),(F['pop_2']+.05,'blubb/blubb-1',-2),(F['liv_2']-.05,'plask/plask-1',-14),(F['liv_2']+1.1,'landa-mjuk/landa-mjuk-1',-10),(F['liv_2']+1.2,'blubb/blubb-2',-6),(F['klunk'],'slurp/slurp-5',-14)]
       +[e for i in range(3) for e in ((F[f'rit0_{i}'],f'krita-ritar/krita-ritar-{i+1}',1.6,F[f'rit1_{i}']-F[f'rit0_{i}']),(F[f'fyll_{i}'],'pling/pling-1',-.9),(F[f'pop_{i}'],'pop/pop-2',-3.1))]+[(F['pop_0']+.05,'glimt/glimt-1',-7)])
 # slutet: tiderna ur plattor/slut-is.json (../stopp/src/slut_isen.rs), nivåerna som 108:s slut. Motorn stängs av när bussen är framme (av)

@@ -4,8 +4,8 @@
 <script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
 <script src="/verktyg/kant.js"></script>
 <script type="module">
-// God natt: en ljusblå kudde med gula prickar. Först en blå fyrkant (en filt? ett paket?) med prickar, och frågan kommer
-// före konturen med de puffiga hörnen. Ritat i bildens px (kudde-v2 och dess kontur-fil). Sist puffar kudden upp sig två gånger och tonar bort.
+// God natt: en ljusblå kudde med gula prickar. Först det blå tyget med kuddens form (klippt av konturen) och prickar, och frågan kommer
+// före konturen och vecken i de puffiga hörnen. Ritat i bildens px (kudde-v2 och dess kontur-fil). Sist puffar kudden upp sig två gånger och tonar bort.
 const { sick, spiral, ruta, FARG: F } = gissa;
 const REK = 'assets/rekvisita/kudde/cut/kudde-v2';
 const K = await (await fetch('/' + REK + '-kontur.json')).json();
@@ -16,9 +16,10 @@ gissa.kor({
   bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },
   liv: { typ: 'blinka', mitt: R.P(414, 322), bana: [[1.2, 0, 'puff'], [1.2, 0], [1.2, 0, 'puff']] },
   streck: [
-    ['bla', R.pa(sick(80, 750, 70, 575, R.steg)), '#9DCDEB', 30, 1.4],
+    ['bla', R.pa(sick(0, 829, 0, 643, R.steg)), '#9DCDEB', 30, 1.4, 'kudde'],   // klipps av kuddens kontur (QA 23/12)
     ...[[184, 189], [414, 182], [646, 188], [292, 321], [537, 321], [181, 456], [414, 462], [647, 456]].map(prick),
     ['kudde', R.pa(K.d), F.svart, 14, 1.4],
+    ['veck', R.pa('M190 52 Q150 64 126 82 M75 130 Q58 158 52 190 M637 52 Q677 64 701 82 M752 130 Q769 158 775 190 M52 455 Q58 488 75 515 M126 565 Q150 582 190 592 M775 455 Q769 488 752 515 M701 565 Q677 582 637 592'), F.svart, 9, 0.6],
   ],
 });
 </script>

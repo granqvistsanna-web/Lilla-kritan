@@ -1,0 +1,30 @@
+02-en-lang-bana  [happy] Look, a long, long track!
+03-kritan-ritar-runt  [curious] The crayon is drawing something round. What's it going to be?
+04-en-rod-kula  [happy] A ball! A little red ball.
+05-var-ska-kulan-rulla  [curious] Where's it going to roll?
+06-putt  [playful] Push!
+07-ner-for-rutschkanan  [playful] Down the slide! Wheee!
+08-stannade-vid-backen  [surprised] Uh-oh! It stopped at the water.
+09-hur-kommer-den-over  [curious] Hmm… how can the ball get across?
+10-kritan-ritar-langt  [curious] Look! The crayon is drawing something long.
+11-en-bro  [happy] A bridge!
+12-tack-kritan  [warm] Thank you, crayon!
+13-over-bron  [happy] Over the bridge it goes!
+14-vad-hander-nu  [curious] What's going to happen now?
+15-alla-ramlade  [surprised] Whoa! They all fell down!
+16-ska-vi-rakna  [happy] Let's count them!
+17-ett-till-fem  [playful] One, two, three, four, five!
+18-fem-brickor  [happy] Five dominoes!
+19-bollen-flog  [surprised] Whoa! There goes the blue ball!
+21-hor-du  [curious] Do you hear that?
+22-klockan-ringer  [happy] It's the bell! Ding, ding!
+23-en-gang-till  [playful] One more time? Nice and slow.
+24-den-roda-kulan  [warm] The red ball.
+25-den-gula-rutschkanan  [warm] The yellow slide.
+26-brickornas-farger  [playful] Red, orange, yellow, green… blue!
+27-den-bla-bollen  [warm] And the blue ball.
+28-vilken-rolig-bana  [happy] That was so much fun!
+29-hej-da  [warm] Let's say goodbye.
+30-hej-da-brickorna  [warm] Bye, dominoes!
+31-hej-da-bollen  [happy] Bye, blue ball!
+32-hej-da-kulan  [warm] And bye-bye, little red ball! See you soon!

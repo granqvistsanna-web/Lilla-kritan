@@ -15,6 +15,9 @@ pub const RAVEN: Stopp = Stopp {
     repliker: [("11-vem-ar-det-2.m4a", 2.04), ("12-en-vit-rav.m4a", 1.24), ("13-raven-dyker.m4a", 2.55), ("14-nallen-hoppar.m4a", 1.76), ("15-hej-da-raven.m4a", 1.01), ("16-nu-aker-vi-3.m4a", 0.99)],
 };
 
+/// 12b "Räven fryser inte. Den har tjock, varm päls!" (s): närbild på pälsen, räven viftar med svansen och burrar upp sig
+pub(crate) const FAKTA: f64 = 3.93;
+
 /// kroppens mitt i riggen (vridpunkten i hoppet), svansens rot och halsen
 const MITT: [f64; 2] = [490., 710.];
 const ROT: [f64; 2] = [605., 688.];
@@ -42,9 +45,11 @@ impl StoppFilm {
         let nick = bump(t, tt.nick, 1.1);
         let vift = 13. * (TAU * 1.1 * t).sin() * fonster(t, tt.vem - 1.6, tt.kliv[0], 0.3);
         let i_snon = fonster(t, tt.handl + HUK + LUFT, tt.handl + SVANS_NER, 0.15);
-        Lage { bl: bas.bl, gl: bas.gl.max(fonster(t, tt.handl + HUVUD_UPP + 0.5, tt.nick + 1.5, 0.15)), skala: bas.skala, andas: bas.andas - 0.05 * huk, ora: 4. * (TAU * t / 2.9).sin() + 14. * bump(t, tt.handl + HUVUD_UPP + 0.35, 0.5),
-            huvud: 3. * (TAU * t / 4.1).sin() - 7. * huk - 11. * nick, ned: 16. * huk + 4. * (TAU * 6.4 * ut).sin() * (4. * ut * (1. - ut)).min(1.) + 8. * nick,
-            svans: if t < tt.kliv[0] + 0.5 { 52. + 5. * (TAU * t / 2.6).sin() + vift } else { 6. * (TAU * t / 2.2).sin() + 16. * bump(t, tt.pop, 0.6) + 14. * huk + 15. * (TAU * 2.6 * u).sin() * i_snon },
+        let pals = fonster(t, tt.fakta[0] + 0.2, tt.fakta[1] + 0.1, 0.4);
+        let burr = fonster(t, tt.fakta[0] + 2.0, tt.fakta[0] + 2.9, 0.25);      // på "tjock, varm päls": ruskar på sig
+        Lage { bl: bas.bl, gl: bas.gl.max(pals).max(fonster(t, tt.handl + HUVUD_UPP + 0.5, tt.nick + 1.5, 0.15)), skala: bas.skala, andas: bas.andas - 0.05 * huk, ora: 4. * (TAU * t / 2.9).sin() + 14. * bump(t, tt.handl + HUVUD_UPP + 0.35, 0.5),
+            huvud: 5. * (TAU * 2.6 * t).sin() * burr + 3. * (TAU * t / 4.1).sin() - 7. * huk - 11. * nick, ned: 16. * huk + 4. * (TAU * 6.4 * ut).sin() * (4. * ut * (1. - ut)).min(1.) + 8. * nick,
+            svans: if t < tt.kliv[0] + 0.5 { 52. + 5. * (TAU * t / 2.6).sin() + vift } else { 6. * (TAU * t / 2.2).sin() + 16. * bump(t, tt.pop, 0.6) + 14. * huk + 12. * (TAU * 0.9 * t).sin() * pals + 15. * (TAU * 2.6 * u).sin() * i_snon },
             ben: [steg(0.), steg(PI), steg(PI), steg(0.)],
             bara: if t < tt.kliv[0] + 0.4 { "svans" } else if u > SVANS_NER + 0.22 { "huvud" } else { "" }, ..Default::default() }
     }
@@ -68,7 +73,7 @@ impl StoppFilm {
         let sist = tt.handl + HUK + LUFT;
         // var räven är: riggens punkt `ank` hamnar på (x, y), vriden lut grader (− = nosen ner)
         let (ank, x, y, lut) = if t < tt.kliv[0] + 0.4 {                    // bara svansen bakom drivan, duckar när räven vänder sig
-            (ROT, dx - 80., d_topp + 26. + 200. * mjuk((t - tt.kliv[0]) / 0.36), 0.)
+            (ROT, dx - 80., d_topp + 66. + 200. * mjuk((t - tt.kliv[0]) / 0.36), 0.)
         } else if u < HUK {                                                 // tittar upp bakom drivan och kliver fram
             let upp = mjuk((t - tt.kliv[0] - 0.42) / 0.5);
             (fot, dx - 40. + (mx - dx + 40.) * self.rav_ut(t), MARK + 285. * (1. - upp), 0.)

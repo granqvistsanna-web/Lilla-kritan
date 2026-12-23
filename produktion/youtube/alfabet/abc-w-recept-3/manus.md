@@ -29,12 +29,12 @@ Handlingen är *laga soppa och röra om*. Den var ledig för W (samordningen hö
 
 ## Uppslagen
 
-Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på samma ställen som i F–Q, ljudningen är Olivia.
+Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner (Olivia, *"v, v"*) på samma ställen som i F–Q.
 
 | Del | Bild (en rörelse) | Malin | W-märket |
 |---|---|---|---|
 | 1 Introt | Kritan börjar rita på *"Titta"*: först ett V, sedan ett V till bredvid, och det blir ett W. Det fylls i, puffar upp och får ansikte | Hej hej! · Titta! Kritan ritar en bokstav. · Bokstaven Dubbel-ve! · Den ser ut som två V bredvid varandra! · Hej på dig, Dubbel-ve! · Ska vi leka tillsammans, Dubbel-ve? · Ja! Då börjar vi! · Vad ritar kritan nu? | `x-glad`, `x-halsar`, `x-ja` |
-| 2 Wapitin | Konturen, öronen, hornen, mulen (frågan på hornen), paus 3,3 s | Hmm … · Vem är det? · En wapiti! · Wapiti börjar på Dubbel-ve! · En wapiti är en stor hjort. | `p-w-w-wapiti`, `x-ja` |
+| 2 Wapitin | Konturen, öronen, hornen, mulen (frågan på hornen), paus 3,3 s | Hmm … · Vem är det? · En wapiti! · Wapiti börjar på Dubbel-ve! · En wapiti är en stor hjort. | `x-ja` |
 | | Wapitin tassar åt vänster och vinkar | Hej hej, wapitin! | |
 | 3 Viljan | Wapitin har sleven i tassen. Tre små morötter ligger på golvet bredvid. Wapitin tittar på dem | Wapitin har tre morötter. | |
 | | Wapitin rör i luften med sleven, nickar | Wapitin vill laga soppa. | |
@@ -44,13 +44,13 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 | 4 Fel | Kritan ritar vanten på golvet till höger om wapitin: konturen, tummen, mudden (frågan på tummen) | Hmm … · Vad blir det? · Vante? · Oj, en vante! | `x-undrar`, `x-nej` |
 | | Wapitin rör i vanten med sleven: *duff*. Vanten är platt, ingenting händer. Wapitin lutar huvudet. Kritan vickar blygt | Ha ha! Busiga kritan! · Man kan inte laga soppa i en vante! | |
 | | Wapitin skakar på huvudet. Vanten glider ut åt höger | Vante börjar på Ve, inte på Dubbel-ve. · Hej då, vanten! | |
-| 5 Woken | Kritan ritar woken på golvet till höger om wapitin: konturen, kanten, handtagen sist (frågan på handtagen) | Vi provar igen! · Något att laga soppa i, på Dubbel-ve, tack! · Hmm … · Vad blir det? · En wok! · Wok börjar också på Dubbel-ve! · En wok är en stor stekpanna. | `p-w-w-wok`, `x-ja` |
+| 5 Woken | Kritan ritar woken på golvet till höger om wapitin: konturen, kanten, handtagen sist (frågan på handtagen) | Vi provar igen! · Något att laga soppa i, på Dubbel-ve, tack! · Hmm … · Vad blir det? · En wok! · Wok börjar också på Dubbel-ve! · En wok är en stor stekpanna. | `x-ja` |
 | | Wapitin lägger morötterna i woken, en i taget: *plopp, plopp, plopp*. De försvinner bakom kanten | En, två, tre morötter! | |
 | | Wapitin rör i woken med sleven, lugnt runt, runt. Små ljusa doftslingor i krita stiger upp | Röra, röra, röra! | |
 | | Wapitin sniffar, blundar och myser | Åh, det doftar gott! | |
 | | Wapitin nickar till kritan | Tack, kritan! | |
 | 6 Wallabyn | Två långa öron hoppar upp över högra kanten och försvinner, upp igen. Doftslingorna drar åt höger (frågan, paus 3 s) | Titta! Någon känner doften. · Vem är det? | |
-| | Wallabyn hoppar in från höger och stannar till höger om woken | En wallaby! · Wallaby börjar också på Dubbel-ve! · Den är som en liten känguru. | `p-w-w-wallaby`, `x-ja` |
+| | Wallabyn hoppar in från höger och stannar till höger om woken | En wallaby! · Wallaby börjar också på Dubbel-ve! · Den är som en liten känguru. | `x-ja` |
 | | Wapitin vinkar med den lediga tassen. Wallabyn sniffar mot woken | Hej, wallabyn! · Wallabyn vill också vara med. | |
 | | Wapitin rör ett varv, wallabyn hoppar ett lugnt hopp på stället, om igen. Sista varvet, och båda myser | Röra, hopp! Röra, hopp! · Wapitin och wallabyn lagar soppa! | |
 | 7 Leken | Woken och wallabyn hoppar in på sina klossar där de står (ingen vänder sig). Gömleken: wapitins kloss slutar **till vänster**. Muren: `UDDA` 1, vantens kloss nere till höger, wallabyn väntar på golvet till höger och hoppar upp på den. Muren replik för replik som i L (receptet 2026-12-06) | Nu leker vi med klossarna! · Titta noga på wapitin. · Var är wapitin nu? · Där är wapitin! · *(muren byggs)* Wapiti, wok, wallaby. · Oj! Vad gör kritan? *(kritan knuffar, klossen dunsar ner)* · Ha ha! Busiga kritan! · En wapiti! · En wok! · En wallaby! · Vante? · Vilken börjar inte på Dubbel-ve? *(paus, sedan `x-nej`)* · Vante börjar på Ve. · Hej då, vanten! | `x-nej` |
@@ -76,7 +76,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 
 - **Vanten finns också i Y**, där snögubben får yllevantar (rätt, för *ylle-* börjar på Y). I W är vanten fel. Det är två olika bilder och två olika ord, men samma sak. Vill Sanna hålla isär dem kan kritan i stället rita fel med vällingflaskan (`rekvisita/vallingflaska`, *"Man kan inte laga soppa i en vällingflaska!"*), som finns.
 - **Nära U:s bakning** (se handlingen ovan).
-- **Olivias toner:** *Dubbel-ve* är långt. *E! E!* (`x-ja`) blir *Dubbel-ve! Dubbel-ve!*, nästan 2 s. Förslag: `x-ja` och `x-hejda` säger det en gång, ivrigt, och märket hoppar på *dub-* och *-ve*.
+- **Olivias toner:** märket säger bokstavens ljud, *"v, v"*, inte *Dubbel-ve* (Sanna 2026-12-23: *"letter might just say v v and not dubbelv"*). Malin säger *Dubbel-ve*. Två ljud per ton, munnen öppnas och märket hoppar på båda (`TON` i scenen).
 
 ## Nya bilder (Flow, 0 krediter)
 
@@ -114,23 +114,21 @@ Wapitin får en ansiktslös bild direkt (som quokkan), och `lk-figur` delar den.
 ## Röster
 
 - **Malin:** `malin-w-recept-3.txt` (ca 62 repliker), en tagning via API som i N–Q: röst `zyfJspwEDo0sxPeFmtsn`, Eleven v4, `language_code sv`. Skrivs när manuset är godkänt.
-- **Olivia:** `olivia-w-recept-3.txt` (9 klipp), röst `cLAH1kXlkAivJHxCW601`, v4, `language_code sv`:
+- **Olivia:** `olivia-w-recept-3.txt` (6 toner; ingen ljudning före orden, regeln 2026-12-06), röst `cLAH1kXlkAivJHxCW601`, v4, `language_code sv`:
 
 ```
-x-glad  [happy] Dubbel-ve!
-x-halsar  [warm] Dubbel-ve-e!
-x-ja  [happy] Dubbel-ve!
-x-nej  [surprised] Dubbel-ve-e!
-x-undrar  [curious] Dubbel-ve?
-x-hejda  [cheerful] Dubbel-ve!
-p-w-w-wapiti  [playful] Dubbel-ve, wapiti!
-p-w-w-wok  [playful] Dubbel-ve, wok!
-p-w-w-wallaby  [playful] Dubbel-ve, wallaby!
+x-glad  [happy] Vvvv! Vvvv!
+x-halsar  [warm] Vvvv! Vvvv!
+x-ja  [happy] Vvvv! Vvvv!
+x-nej  [surprised] Vvvv! Vvvv!
+x-undrar  [curious] Vvvv? Vvvv?
+x-hejda  [cheerful] Vvvv! Vvvv!
 ```
 
 - **Gjort 2026-12-06:** tagningarna i `produktion/ljud-original/roster/abc-w-recept-3/` (`malin-1.mp3`, 102,6 s; `olivia-1.mp3`, 12,3 s), röst, modell och inställningar som ovan (stability 0,5, similarity 0,75, en tom rad mellan replikerna). 67 klipp i `assets/ljud/roster/alfabet/abc-w-recept-3/` (Malin 58 i `malin-1/`, Olivia 9 i `olivia-1/`, alla kopierade till röstmappen). Malin delad med `dela-tagning.py` mot en lista där *Dubbel-ve* är bytt mot "W" (det är så Whisper skriver det; med *Dubbel-ve* tappade delningen takten). `p-hmm` och `p-vem` klipptes om för hand (14,95–16,00 och 16,00–17,00 s). Lyssna på `p-vante-ve` (Whisper hör "Vante börjar på W", ska vara *Ve*), `n-soppa-w` och `n-tre-pa-w` (wok och wallaby). **Talnivån** (LUFS mot medianen −22,5): `n-doftar` −7,3, `n-var-ar-wapitin` −5,0, `n-tre-pa-w` −4,9, `p-vad-blir` −4,5, `p-hmm` −4,4, `p-vilken` −4,3; starkast `n-rora` +5,1, `p-hej-hej-kort` +4,5. Olivia delad för hand vid pauserna (s): x-glad 0–1,11, x-halsar 1,37–2,68, x-ja 2,90–3,81, x-nej 4,23–5,12, x-undrar 5,61–6,15, x-hejda 6,54–7,29, p-w-w-wapiti 7,57–8,96, p-w-w-wok 9,28–10,45, p-w-w-wallaby 10,72–12,15. Mot medianen −18,9 LUFS är `x-nej` −10,6 och `x-undrar` −4,1. **Efter receptet 2026-12-06:** `p-entill` och `p-vilken` används inte längre (inspelade, ligger kvar); `n-vad-gor-kritan` är L:s klipp, kopierat som i F–P.
 
 - **Gjort 2026-12-22 (bygget):** fyra nya klipp i samma röster (v4), originalen i samma originalmapp: `n-kritan-vanten` (*Ha ha! Kritan släppte ner vanten!*, för nya muren), `p-vante-ve` (den gamla var avklippt), `n-tre-pa-w` (otydlig och för svag) och `x-nej`. De gamla ligger i röstmappens `aldre/`. `n-en-tva-tre` är delad i `n-en`, `n-tva` och `n-tre-m`, så att varje ord kommer när moroten plumsar i. `p-w-w-*` används inte.
+- **Gjort 2026-12-23 (Sannas feedback):** Olivias toner omgjorda till *"v, v"*, en ny tagning (`olivia-2-ljud.mp3`, stavningen `Vvvv`; ett ensamt `V` blev *ve*). De förvånade och undrande raderna lät som *ve*, så `x-nej` är den fallande delen och `x-undrar` den stigande delen av rena v-ljud i samma tagning. Hela ljuden är 1,35 gånger snabbare, ca 0,5 s styck, −21 LUFS. De gamla ligger i röstmappens `aldre/bokstavsnamnet/`.
 
 ## Bygget (2026-12-22)
 

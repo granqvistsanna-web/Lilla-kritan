@@ -200,16 +200,19 @@ struct Tider { broms: [f64; 2], k1: f64, vem: f64, kliv: [f64; 2], pop: f64, nam
     /// bussen rullar sakta under travet: upp på 0,8 s från rull[0], ner på 0,8 s från rull[1]; rull_v = 0 om inte
     rull: [f64; 2], rull_v: f64,
     /// vattnet träffar rutan (oändligt långt bort om djuret inte sprutar)
-    plask: f64 }
+    plask: f64,
+    /// Malins fakta om djuret mellan namnet och handlingen, i närbild på djuret: från, till (räven i 106)
+    fakta: [f64; 2] }
 impl Tider {
-    fn ny(r: &[(&str, f64); 6], kliv_d: f64, rull_v: f64, sprutar: bool) -> Self {
+    fn ny(r: &[(&str, f64); 6], kliv_d: f64, rull_v: f64, sprutar: bool, glider: bool, fakta: f64) -> Self {
         let (broms, k1) = ([3.0, 5.0], 5.0);
         let vem = k1 + 0.35;                     // frågan när delen står still i detaljbilden
         let giss = vem + r[0].1;                 // gisspausen 3 s efter frågan
         let kliv = [giss + 0.3, giss + 0.3 + kliv_d];   // djuret kliver fram, står sedan still till poppet
         let pop = giss + 3.0;
         let namn = pop + 0.7;                    // efter poppet och djurets ljud
-        let handl = namn + r[1].1 + 0.5;
+        let fakta = if fakta > 0. { let f = namn + r[1].1 + 0.4; [f, f + fakta] } else { [f64::INFINITY; 2] };
+        let handl = if fakta[1].is_finite() { fakta[1] } else { namn + r[1].1 } + 0.5;
         let plask = if sprutar { handl + SPRUT + FLYG } else { f64::INFINITY };
         let (m_handl, k2, harm, m_harm, k3) = if sprutar {
             // vattnet på rutan, chock 1,2 s i helbilden, närbild: Malin, nallen fnissar, helbild med den blöta rutan: Malin
@@ -223,18 +226,21 @@ impl Tider {
             let k2 = m_handl + r[2].1 + 0.7;         // närbild på nallen
             let harm = k2 + 0.3;
             let m_harm = harm + 0.6 + 1.0;           // härmningen, paus ca 1 s, sedan Malin
-            (m_handl, k2, harm, m_harm, m_harm + r[3].1 + 0.5)   // k3: helbild
+            if glider {     // sälen: ingen närbild på nallen (Sanna 23/12: "scip this nalle scene"), Malin pratar om sälen när den har glidit klart
+                let k3 = handl + 2.8;
+                (m_handl, k3, k3, k3 + 0.2, k3)
+            } else { (m_handl, k2, harm, m_harm, m_harm + r[3].1 + 0.5) }   // k3: helbild
         };
         // inga klistermärken på ramen (Sanna 21/12: "i dont want to log stickers of animals bottom of screen"):
         // djuret nickar och nallen blir glad, sedan hej då
         // springer: bussen stannar i helbilden (0,8 s), zebran stannar med den och skakar sedan på huvudet
         let rull = [handl - 0.1, k3 + 0.2];
-        let nick = if rull_v > 0. { rull[1] + 1.0 } else if sprutar { m_harm + r[3].1 + 0.5 } else { k3 + 0.5 };
+        let nick = if rull_v > 0. { rull[1] + 1.0 } else if sprutar || glider { m_harm + r[3].1 + 0.5 } else { k3 + 0.5 };
         let hejda = nick + if sprutar { 1.1 } else { 0.6 };   // elefantens trut först
         let tut = hejda + r[4].1 + 0.5;
         let gas = [tut + 0.1, tut + 1.6];
         let aker = tut + 0.7;
-        Tider { broms, k1, vem, kliv, pop, namn, handl, m_handl, k2, harm, m_harm, k3, nick, hejda, tut, gas, aker, slut: aker + r[5].1 + 4.8, rull, rull_v, plask }
+        Tider { broms, k1, vem, kliv, pop, namn, handl, m_handl, k2, harm, m_harm, k3, nick, hejda, tut, gas, aker, slut: aker + r[5].1 + 4.8, rull, rull_v, plask, fakta }
     }
 }
 
@@ -278,7 +284,7 @@ impl StoppFilm {
     /// som `new`, med en paus mellan stoppen (106: fikan): så lång tid och sträcka (fönstrets px)
     pub fn efter(stopp: Stopp, fore: Option<&StoppFilm>, paus: [f64; 2]) -> Self {
         let rull_v = if let Handling::Springer { fart } = stopp.handling { fart } else { 0. };
-        let t = if let Handling::NosMotNos = stopp.handling { isbjornen::tider(&stopp.repliker, stopp.kliv_d) } else if let Handling::Djungel(d) = stopp.handling { djungeln::tider(d, &stopp) } else { Tider::ny(&stopp.repliker, stopp.kliv_d, rull_v, matches!(stopp.handling, Handling::Sprutar)) };
+        let t = if let Handling::NosMotNos = stopp.handling { isbjornen::tider(&stopp.repliker, stopp.kliv_d) } else if let Handling::Djungel(d) = stopp.handling { djungeln::tider(d, &stopp) } else { Tider::ny(&stopp.repliker, stopp.kliv_d, rull_v, matches!(stopp.handling, Handling::Sprutar), matches!(stopp.handling, Handling::Glider), if let Handling::Dyker = stopp.handling { raven::FAKTA } else { 0. }) };
         let mut prov = Prov::new();
         prov.djur = false;
         if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::NosMotNos = stopp.handling { prov.land = salen::ISEN; }
@@ -468,6 +474,7 @@ impl StoppFilm {
                     <g mask={format!("url(#{inne})")}>{bild(d, tr, &format!("url(#{id}karna)"))}</g>
                 </g>));
             }
+            if namn == "val" && d == "body" { delar.push(is::blashal()); }
             if d == "huvud" || self.rigg["ansikte_pa"].as_str() == Some(d) { delar.push(self.ansikte(l, huvud.clone())); }
         }
         fframes::svgr!(<g>
@@ -552,7 +559,9 @@ impl StoppFilm {
     /// kameran: (punkt, zoom) per bild; hålls inom plattan
     fn kamera(&self, t: f64) -> ([f64; 2], f64) {
         let tt = &self.t;
-        let (c, z) = if let Handling::NosMotNos = self.stopp.handling { self.bjorn_kamera(t) } else if t < tt.k1 || t >= tt.k3 { ([960., 540.], 1.) }
+        let (c, z) = if let Handling::NosMotNos = self.stopp.handling { self.bjorn_kamera(t) }
+            else if (tt.fakta[0] - 0.2..tt.fakta[1] + 0.2).contains(&t) { (self.djur_px(t, [470., 700.]), 1.9) }
+            else if t < tt.k1 || t >= tt.k3 { ([960., 540.], 1.) }
         else if t < tt.k2 {
             // detalj på delen, går ut till helbild medan djuret kliver fram och bussen kryper (ett mellanting kapade nallen vid kanten)
             let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4));

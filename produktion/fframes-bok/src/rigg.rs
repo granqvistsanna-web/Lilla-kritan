@@ -21,6 +21,8 @@ pub struct Ansikte {
     pub mun: [f64; 4], pub oron: [f64; 2], pub armar: [f64; 2], pub luta: f64, pub strack: f64, pub sov: f64,
     /// kawaii saknas hos Pip; glans (större glans i ögonen) och tungan [k, x, vinkel] bara hos Pip (kansloRita: tungan, inte tårarna)
     #[serde(default)] pub kawaii: f64, #[serde(default)] pub glans: f64, #[serde(default)] pub tungan: [f64; 3],
+    /// nya stilen (rigg-nystil.js): brynen lutar var för sig (grader) och munnen dras på sned (px, + = höger mungipa upp). Bara kanel.rs ritar dem än.
+    #[serde(default)] pub bryn_v2: [f64; 2], #[serde(default)] pub sned: f64,
 }
 
 /// Posen (POSE0). Saker i handen, borsten, kläderna, ligga och golv finns inte här (används inte i bokavsnitten).

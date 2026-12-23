@@ -3,7 +3,7 @@
 // Kulans mitt ligger alltid exakt RK ovanför banan: höjden räknas som det högsta av alla ytans punkter inom RK (rutschkanans bädd,
 // marken och brons däck), så kulan rullar runt kanter och upp på bron utan att gå in i något. Farten är energi med friktion
 // (v² = v0² + 2g(h0 − h) − 2μs), och tiden skalas så att rullningen börjar och slutar på radernas tider.
-export const RK = 0.035 * 1.09;                 // kulans radie med den vita kanten (den ligger an)
+export const RK = 0.035 * 1.045;                // kulans radie med den vita kanten (den ligger an)
 export const RX0 = -1.31, RX1 = -1.05, RXE = -0.99, RH = 0.3, RY1 = 0.016;   // rutschkanan (som storyboardens scen.js)
 export const rutschY = x => x <= RX0 ? RH : x >= RX1 ? RY1 : RY1 + (RH - RY1) * (1 + Math.cos(Math.PI * (x - RX0) / (RX1 - RX0))) / 2;
 // bron (bro-tra, 1673 × 752 px efter beskärning, 0,36 m bred): däckets bakkant mätt i bilden, px 837 → y 337 mitt på,

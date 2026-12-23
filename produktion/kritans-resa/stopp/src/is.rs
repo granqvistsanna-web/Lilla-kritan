@@ -1,6 +1,6 @@
 //! Isens effekter till 106 Bussen till isen: snöfall, imma på rutan, valens stråle och snö som rasar. Rena funktioner av tiden.
 //! STOPP=is visar alla fyra (IsProv). Utkast av Kimi 2026-12-22, granskat och rättat.
-use crate::{droppe, mjuk, sl, HEIGHT, WIDTH};
+use crate::{mjuk, sl, HEIGHT, WIDTH};
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use std::f64::consts::PI;
 
@@ -50,34 +50,89 @@ fn strale_droppe(x: f64, y: f64, i: f64, u: f64) -> Option<(f64, f64)> {
     Some((x + dx, y - dy))
 }
 
+/// en droppe som pekar dit den far, rund när den vänder: ljus uppifrån, tunn kant
+fn vattendroppe<'a>(x: f64, y: f64, r: f64, v: [f64; 2], op: f64) -> Svgr<'a> {
+    let fart = (v[0].hypot(v[1]) / 900.).min(1.);
+    let (h, vr) = (r * (1.05 + 0.75 * fart), (-v[0]).atan2(v[1]).to_degrees());
+    let d = format!("M0 {:.1} C{:.1} {:.1} {r:.1} {:.1} {r:.1} 0 A{r:.1} {r:.1} 0 0 1 {:.1} 0 C{:.1} {:.1} {:.1} {:.1} 0 {:.1} Z", -h, 0.3 * r, -h, -0.6 * r, -r, -r, -0.6 * r, -0.3 * r, -h, -h);
+    fframes::svgr!(<g opacity={op} transform={format!("translate({x:.1} {y:.1})")}>
+        <path transform={format!("rotate({vr:.1})")} d={d} fill="#8FD6F2" stroke="#4BA9D3" stroke-width={(0.1 * r).max(1.4)} stroke-linejoin="round" />
+        <ellipse cx={-0.3 * r} cy={-0.25 * r} rx={0.24 * r} ry={0.32 * r} fill="#FFFFFF" opacity="0.85" /></g>)
+}
+
+/// valens blåshål, i riggens px
+pub fn blashal<'a>() -> Svgr<'a> {
+    fframes::svgr!(<g transform="rotate(-2 290 292)"><ellipse cx="290" cy="294" rx="37" ry="13" fill="#7FA9C0" /><ellipse cx="290" cy="292" rx="31" ry="9" fill="#17354A" /></g>)
+}
+
 pub fn strale<'a>(x: f64, y: f64, u: f64) -> Svgr<'a> {
     if !(0. ..2.4).contains(&u) { return Svgr::empty(); }
+    // själva strålen: mjuka band ur hålet som böjer sig utåt som en fontän, smalnar när den tar slut
+    let kraft = mjuk(u / 0.25) * (1. - mjuk((u - 1.05) / 0.55));
+    let band: Vec<Svgr<'a>> = [(-0.62, 0.86), (0.62, 0.86), (-0.3, 0.96), (0.3, 0.96), (0., 1.)].iter().enumerate().map(|(i, &(k, hh))| {
+        let topp = 285. * hh * (0.25 + 0.75 * mjuk(u / 0.45)) * (0.35 + 0.65 * kraft) * (1. + 0.03 * (17. * u + 2. * i as f64).sin());
+        let ut = 120. * k * (0.4 + 0.6 * mjuk(u / 0.5));
+        let (b0, b1) = (11. * kraft, 24. * kraft);   // halva bredden vid hålet och uppe
+        let f = if i == 4 { "strale3" } else if i > 1 { "strale2" } else { "strale1" };
+        fframes::svgr!(<path d={format!("M{:.1} {y:.1} C{:.1} {:.1} {:.1} {:.1} {:.1} {:.1} A{b1:.1} {b1:.1} 0 0 1 {:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {:.1} {y:.1} Z", x + 0.3 * ut - b0,
+            x + 0.3 * ut - b0, y - 0.6 * topp, x + 0.55 * ut - b1, y - topp, x + ut - b1, y - topp, x + ut + b1, y - topp, x + 0.55 * ut + b1, y - 0.9 * topp, x + 0.3 * ut + b0, y - 0.5 * topp, x + 0.3 * ut + b0)} fill={format!("url(#{f})")} opacity={kraft} />)
+    }).collect();
     let mut ut: Vec<Svgr<'a>> = vec![];
     for i in 0..70 { let i = i as f64;
         let Some((px, py)) = strale_droppe(x, y, i, u) else { continue };
+        let Some((qx, qy)) = strale_droppe(x, y, i, u + 0.004).or(strale_droppe(x, y, i, u - 0.004).map(|(a, b)| (2. * px - a, 2. * py - b))) else { continue };
         let t = u - 1.1 * sl(i + 1.);
         let tid = 0.9 + 0.35 * sl(i + 2.);
-        let r = (7. + 13. * sl(i + 5.)) * (1. - 0.45 * mjuk((t / tid - 0.65) / 0.35));
-        let op = mjuk(t / 0.1) * (1. - mjuk((t / tid - 0.7) / 0.3));
-        ut.push(droppe(px, py, r, 1.2, op));
+        let r = (6. + 13. * sl(i + 5.).powi(2)) * (1. - 0.35 * mjuk((t / tid - 0.65) / 0.35));
+        let op = mjuk((t / tid - 0.12) / 0.15) * (1. - mjuk((t / tid - 0.75) / 0.25));
+        ut.push(vattendroppe(px, py, r, [(qx - px) / 0.004, (qy - py) / 0.004], op));
+    }
+    let (y0, y1) = (y - 290., y);
+    let ton: Vec<Svgr<'a>> = [("strale1", "#8FD0EE"), ("strale2", "#A9DFF5"), ("strale3", "#DDF4FC")].iter().map(|&(id, f)| fframes::svgr!(<linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y0} y2={y1}>
+        <stop offset="0" stop-color={f} stop-opacity="0" /><stop offset="0.45" stop-color={f} stop-opacity="0.75" /><stop offset="1" stop-color={f} stop-opacity="0.95" /></linearGradient>)).collect();
+    fframes::svgr!(<g>{ton}{band}{ut}</g>)
+}
+
+/// en mjuk snöklump, lite ojämn, med blå undersida
+fn klump<'a>(x: f64, y: f64, r: f64, i: f64, vr: f64, op: f64) -> Svgr<'a> {
+    let d = (0..=20).map(|k| { let v = 2. * PI * k as f64 / 20.; let q = r * (1. + 0.09 * (3. * v + i).sin() + 0.06 * (5. * v + 2. * i).sin()); format!("{}{:.1} {:.1}", if k == 0 { "M" } else { "L" }, 1.12 * q * v.cos(), 0.88 * q * v.sin()) }).collect::<String>();
+    fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1})")} opacity={op}>
+        <path d={d.clone()} transform={format!("rotate({vr:.1})")} fill="#C6DDEB" /><path d={d} transform={format!("translate({:.1} {:.1}) rotate({vr:.1}) scale(0.86)", -0.05 * r, -0.13 * r)} fill="#FDFEFF" /></g>)
+}
+/// snön glider av drivan: klumpar som släpper från dess kant där den är just då, rullar utåt och faller till marken.
+/// driva(u) = (mitten, bredden, toppen) u s efter start, golv = marken; klart efter 2,6 s
+pub fn snoras<'a>(driva: impl Fn(f64) -> (f64, f64, f64), golv: f64, u: f64) -> Svgr<'a> {
+    if !(0. ..2.6).contains(&u) { return Svgr::empty(); }
+    let mut ut: Vec<Svgr<'a>> = vec![];
+    for i in 0..46 { let i = i as f64;
+        let k = 2. * ((i * 0.618) % 1.) - 1.;
+        let fran = 1.35 * (0.35 * (1. - k.abs()) + 0.65 * sl(i + 9.));
+        let w = u - fran; if w < 0. { continue; }
+        let (x, b, topp) = driva(fran);
+        let r = 9. + 17. * sl(i + 2.).powi(2);
+        let y0 = (topp + (golv - topp) * k.powi(2) * 0.8 + 20.).min(golv - 0.5 * r);
+        let tid = (2. * (golv - 0.5 * r - y0).max(1.) / 1150.).sqrt();
+        let x1 = x + 0.5 * b * k + k * 120. * w.min(tid);
+        ut.push(klump(x1, (y0 + 575. * w * w).min(golv - 0.5 * r + 8. * sl(i + 6.)), r * mjuk(w / 0.12), i, 200. * k * w.min(tid), 1. - mjuk((w - tid - 0.15) / 0.5)));
     }
     fframes::svgr!(<g>{ut}</g>)
 }
-
-/// snön rasar av en rygg: b = ryggens bredd, y = ryggens högsta punkt, u = s sedan start, klart efter 1,4 s
-pub fn snoyr<'a>(x: f64, y: f64, b: f64, u: f64) -> Svgr<'a> {
-    if !(0. ..1.4).contains(&u) { return Svgr::empty(); }
-    let mut ut: Vec<Svgr<'a>> = vec![];
-    for i in 0..44 { let i = i as f64;
-        let w = u - 0.55 * sl(i + 9.); if w < 0. { continue; }   // klumparna släpper olika tidigt, annars faller de som ett band
-        let k = 2. * ((i * 0.618) % 1.) - 1.;   // plats längs ryggen, -1..1
-        let q = w / 0.85; if q >= 1. { continue; }
-        let r = (8. + 16. * sl(i + 2.)) * mjuk(w / 0.08) * (1. - 0.45 * q);
-        let cx = x + 0.5 * b * k + k * (40. + 50. * sl(i + 4.)) * q;
-        let cy = y + 0.16 * b * k * k - 60. * sl(i + 5.) * q + (190. + 80. * sl(i + 3.)) * q * q;
-        ut.push(fframes::svgr!(<circle cx={cx} cy={cy} r={r} fill="#FFFFFF" stroke="#C9DCEB" stroke-width="2" opacity={1. - mjuk((q - 0.6) / 0.4)} />));
-    }
+/// björnen skakar av sig: små klumpar som far ut från huvudet och ryggen i bågar (1 s)
+pub fn skaksno<'a>(x: f64, y: f64, b: f64, golv: f64, u: f64) -> Svgr<'a> {
+    let ut: Vec<Svgr<'a>> = (0..26).filter_map(|i| { let i = i as f64; let w = u - 0.45 * sl(i + 9.); if !(0. ..0.85).contains(&w) { return None; }
+        let k = 2. * ((i * 0.618) % 1.) - 1.;
+        let (px, py) = (x + 0.5 * b * k + (230. * k + 60. * (sl(i + 4.) - 0.5)) * w, y + 0.12 * b * k * k - (170. + 150. * sl(i + 5.)) * w + 520. * w * w);
+        if py > golv { return None; }
+        Some(klump(px, py, (4. + 7. * sl(i + 2.)) * mjuk(w / 0.08), i, 260. * k * w, 1. - mjuk((w - 0.5) / 0.35))) }).collect();
     fframes::svgr!(<g>{ut}</g>)
+}
+/// pudersnö: mjuka vita moln som väller ut och tonas bort (1,1 s)
+pub fn puder<'a>(x: f64, y: f64, b: f64, u: f64) -> Svgr<'a> {
+    if !(0. ..1.1).contains(&u) { return Svgr::empty(); }
+    let ut: Vec<Svgr<'a>> = (0..9).map(|i| { let i = i as f64; let k = (i - 4.) / 4.; let q = mjuk(u / 1.1).sqrt();
+        fframes::svgr!(<circle cx={x + 0.5 * b * k * (0.75 + 0.35 * q)} cy={y - (14. + 30. * sl(i + 3.)) * q} r={(0.17 + 0.08 * sl(i)) * b * (0.55 + 0.6 * q)} fill="url(#puder)" />) }).collect();
+    fframes::svgr!(<g opacity={0.95 * mjuk(u / 0.12) * (1. - mjuk((u - 0.3) / 0.8))}>
+        <radialGradient id="puder"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95" /><stop offset="0.55" stop-color="#F7FBFD" stop-opacity="0.6" /><stop offset="1" stop-color="#F7FBFD" stop-opacity="0" /></radialGradient>{ut}</g>)
 }
 
 pub struct IsProv;
@@ -93,7 +148,7 @@ impl Video for IsProv {
         <rect y="760" width="1920" height="320" fill="#F4F8FB" />
         {snofall(t, 0.9)}
         {strale(1400., 700., t - 0.5)}
-        {snoyr(900., 480., 420., t - 1.0)}
+        {snoras(|_| (900., 420., 480.), 800., t - 1.0)}
         {imma(380., 520., 150., t - 0.8, 1. - mjuk((t - 4.) / 1.5))}
     </svg>) }
 }

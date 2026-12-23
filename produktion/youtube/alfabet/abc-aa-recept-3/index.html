@@ -6,6 +6,7 @@
 <script src="/verktyg/kritan-ritar.js"></script>
 <script src="/verktyg/blinka.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script src="/verktyg/rigg-nystil.js"></script>
 <script src="/produktion/youtube/alfabet/abc-e/klossar.js"></script>
 <script>
 // Kritans ABC Å efter recept 3 (2026-12-23), byggd ur abc-s-recept-3/ (muren som R, UDDA 3): åsnan vill leka med båten, men den är långt ute på dammen.
@@ -59,7 +60,7 @@ const passa = (f, w, h, y0, y1, H) => [f, w, h, h * H / (y1 - y0), 250 + h * H /
 const VQ = 0.49, ASN = [1024, 1024, 1024 * VQ, 252 + (1024 - 918) * VQ];
 const PULKA = passa('pulka/cut/pulka', 1024, 572, 173, 400, 121);   // rekvisita/pulka, uppsvängen åt höger
 const ARA = passa('ara/cut/ara', 915, 919, 9, 909, 430);     // mitten 35 i teckningens mått
-const AL = passa('al-abc/cut/al-abc', 958, 488, 10, 478, 210);   // mitten 145
+const AL = passa('al-abc/cut/al-slingrar', 1099, 500, 0, 500, 200);   // mitten 150; samma långa ål som simmar, böjd av al-kloss.py
 const as = d => iTeckning(d, ...ASN), ar = d => iTeckning(d, ...ARA.slice(1));
 const SAKER = {
   // pulkan är den som kritan ritar fel
@@ -68,22 +69,22 @@ const SAKER = {
       ['sits', iTeckning('M112 276 L722 276 M112 244 L722 244', ...PULKA.slice(1)), '#A31F1A', 12, 1.4],
       ['ben', iTeckning('M205 280 L205 350 M248 280 L248 330 M590 280 L590 330 M633 280 L633 350', ...PULKA.slice(1)), '#7A4420', 11, 1.2]] },
   // ålen gissas utan teckning; i berättelsen ritas den i kuliss(), här bara på klossen
-  al: { platta: ['#7CC48F', 145, 430, -0.06, '#DDF3E1'], fraga: 'p-vem', lang: 'p-al', berom: 'p-ocksa-al', bild: AL, skuggaFran: 1e9, hmitt: 145, streck: [], ogon: [[-148, 112, 9]], smil: ['M42 262 Q84 292 128 268', '#2B3A32', 8] },
+  al: { platta: ['#7CC48F', 150, 430, -0.06, '#DDF3E1'], fraga: 'p-vem', lang: 'p-al', berom: 'p-ocksa-al', bild: AL, skuggaFran: 1e9, hmitt: 150, streck: [], ogon: [[-181, 109, 9]], smil: ['M40 207 Q78 235 116 213', '#2B3A32', 9] },
   // åran: konturen, bladets färgkant, skaftets handtag sist (frågan på handtaget)
   ara: { platta: ['#E88F6A', 35, 450, 0.08, '#FBE0D3'], fraga: 'p-vad-blir', fragaVid: 'grepp', lang: 'p-ara', berom: 'p-ocksa-ara', bild: ARA, skuggaFran: 1e9, hmitt: 35,
     streck: [['kontur', await kontur('rekvisita/ara/cut/ara', ...ARA.slice(1)), '#8A5420', 15, 5.5],
       ['blad', ar('M44 736 L190 874'), '#B8362C', 12, 0.7], ['blad-2', ar('M120 690 Q190 610 262 588 M232 790 Q300 720 330 640'), '#8A5420', 9, 0.9],
       ['skaft', ar('M372 548 L700 220'), '#8A5420', 9, 0.8],
       ['grepp', ar('M716 150 L768 200 M770 128 L846 52 M800 156 L872 82'), '#6B3F18', 11, 1.1]] },
-  asna: { rigg: 'asnan-ake', riggSkala: VQ, skuggaB: 165, platta: ['#6FB7E0', 35, 480, -0.08, '#DCEFFA'], fragaVid: 'oron', fraga: 'p-vem', lang: 'p-asna', berom: 'p-asna-aa',
+  asna: { rigg: 'asnan-ake', riggSkala: VQ, skuggaB: 165, platta: ['#6FB7E0', 35, 385, -0.08, '#DCEFFA'], fragaVid: 'oron', fraga: 'p-vem', lang: 'p-asna', berom: 'p-asna-aa',
     streck: [['kontur', await kontur('karaktarer/asnan-ake/premium/cut-tunn/ake-faceless', ...ASN), '#5E544E', 15, 6.0],
       ['mage', as('M360 768 C356 660 420 570 512 568 C604 570 668 660 664 768'), '#8A7F76', 11, 0.9],
-      ['nos', as(ell(510, 474, 104, 64)), '#8A7F76', 11, 0.8],
-      ['borr', as(ifyllt(478, 438, 7, 1) + ' ' + ifyllt(540, 438, 7, 1)), '#5E544E', 8, 0.35],
+      ['nos', as(ell(510, 474, 79, 49)), '#8A7F76', 11, 0.8],
+      ['borr', as(ifyllt(486, 447, 5, 1) + ' ' + ifyllt(533, 447, 5, 1)), '#5E544E', 8, 0.35],
       ['lugg', as('M470 262 Q486 226 474 204 M494 268 Q506 222 500 194 M516 270 Q518 222 522 192 M538 266 Q540 226 552 206'), '#3E3835', 12, 0.7],
       ['oga-l', as(ifyllt(404, 362, 16, 1.4)), '#231A16', 11, 0.45],
       ['oga-r', as(ifyllt(614, 362, 16, 1.4)), '#231A16', 11, 0.45],
-      ['mun', as('M480 478 Q510 506 540 478'), '#4A1418', 9, 0.4],
+      ['mun', as('M486 478 Q510 502 534 478'), '#4A1418', 8, 0.4],
       ['oron', as('M396 262 C360 230 318 160 314 110 C330 84 376 150 396 262 M628 262 C664 230 704 160 708 110 C692 84 646 150 628 262'), '#D98A80', 12, 1.5],
       ['kind-l', as(ifyllt(338, 452, 20, 0.8)), '#EC9D92', 12, 0.35],
       ['kind-r', as(ifyllt(680, 452, 20, 0.8)), '#EC9D92', 12, 0.35]] },
@@ -173,9 +174,20 @@ for (const [namn, s] of Object.entries(SAKER)) {
   }
   s.kf = []; s.hopp = []; s.T = {}; s.levande = []; s.fram = []; s.kk = []; s.toppT = []; s.landa = []; s.spinn = []; s.vick = [];
 }
+// Åsnan i nya stilen (v2riggNy: kritskugga, mjuka öron och svans) med mindre nos och mun och ljusare kritdrag på kroppen (Sanna 2026-12-23, 0:31: "make åsna bigger,
+// smaller mouth, add a bit crayon texture highlight"). Bara i den här filmen: riggen och dess bilder är orörda, kroppen med ljusdragen ligger i asna-krita/.
+const NOS = 0.76, MUN = 0.72, NOSM = [510, 474];   // andel av riggens storlek, kring nosens mitt
+async function asnaRigg(namn) { const R = await v2riggNy(namn), figur = (...a) => { const g = R.figur(...a);
+    g.querySelector('image[href$="ake-body-tom.png"]').setAttribute('href', '/produktion/youtube/alfabet/abc-aa-recept-3/asna-krita/ake-body-tom.png');
+    for (const [val, k] of [['image[href$="ake-nos.png"]', NOS], ['.munnen', MUN], ['.nasa', NOS]]) { const e = g.querySelector(val), q = el('g', { transform: `translate(${NOSM}) scale(${k}) translate(${NOSM.map(v => -v)})` }); e.replaceWith(q); q.appendChild(e); }
+    g.querySelector('.gnista').setAttribute('transform', 'translate(0 60)');   // klappens små streck vid tassarna, inte över munnen
+    klara.push(g.klar); return g; };
+  const hoppa = (...a) => { const [f, p] = R.ROR.hoppa(...a); return [{ ...f, lock: [0, 0] }, { ...p, lyft: p.lyft * 0.8 }]; };   // ingen blinkning i landningen: ögonen såg halvslutna ut (0:31)
+  return { ...R, figur, ROR: { ...R.ROR, hoppa } }; }
+const klara = [];   // öronens och svansens nät är klara
 // kompisen blir riggen: fötterna på teckningens mark
 for (const s of Object.values(SAKER)) if (s.rigg) {   // riggarna (elefanten, katten, hunden): fötterna på teckningens mark
-  s.R = await v2rigg(s.rigg); s.fig = s.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${s.riggSkala ?? RIGG_SKALA})` }, s.liv));
+  s.R = await asnaRigg(s.rigg); s.fig = s.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${s.riggSkala ?? RIGG_SKALA})` }, s.liv));
   s.fig.querySelector('.skugga').style.display = 'none';   // scenens markskugga i stället (den åker inte med när scenen lyfter figuren)
   s.P = (bas = 'neutral', extra = {}) => ({ ...s.R.blandaPose('neutral', bas, 1), ...extra });
 }
@@ -187,7 +199,7 @@ const vrid = (x, y, g) => { const r = g * Math.PI / 180; return [x * Math.cos(r)
 // Dammen är en platt, ljusblå form på golvet som glider in som en kuliss med båten på. Allt inuti ligger i dammens egna px (DAMM.x = hur långt åt höger den är skjuten).
 // Lager bakifrån: dammen, ålen i vattnet (klippt vid ytan), båten (med ålens huvud bakom relingen), och framför teckningarna främre halvan av vattnet, så att
 // båtens botten och årans blad sitter i vattnet. Åsnan står framför allt.
-const DX = 945, DY = 905, DRX = 468, DRY = 104, VL = 908, DAMM = { x: [[0, 1700]] }, BATX = { x: [[0, 1040]] }, BATS = 0.56, RO = [];   // RO: [från, till] när åran ror
+const DX = 967, DY = 905, DRX = 490, DRY = 104, VL = 908, DAMM = { x: [[0, 1700]] }, BATX = { x: [[0, 1040]] }, BATS = 0.49, RO = [];   // RO: [från, till] när åran ror. BAT: ångbåten (rekvisita/angbat), [w, h, mitten x, vattenlinjen y] i bildens px
 const dammO = el('g', { style: 'display:none' }), dammF = el('g', { style: 'display:none' }); sakerG.prepend(dammO);
 SAKER.asna.o.before(dammF);
 const dammD = (dx = 0, dy = 0, k = 1) => { const P = [[-1, 0.05], [-0.93, -0.55], [-0.62, -0.88], [-0.2, -0.97], [0.25, -1], [0.66, -0.86], [0.95, -0.5], [1, 0.02], [0.92, 0.55], [0.6, 0.9], [0.18, 0.96], [-0.24, 1], [-0.66, 0.86], [-0.94, 0.52]].map(([x, y]) => [DX + dx + x * DRX * k, DY + dy + y * DRY * k]);
@@ -196,27 +208,48 @@ el('path', { d: dammD(0, 8), fill: '#fff', stroke: '#fff', 'stroke-width': 14, '
 el('path', { d: dammD(0, 5), fill: '#7FBFDC' }, dammO); el('path', { d: dammD(), fill: '#A6DCF0' }, dammO);
 el('path', { d: dammD(0, -6, 0.86), fill: '#B9E6F5' }, dammO);
 const glitter = [[620, 850], [760, 958], [905, 838], [1130, 960], [1235, 846], [1318, 930], [560, 925], [1010, 975]].map(([x, y]) => el('path', { d: `M${x - 24} ${y} q12 -7 24 0 t24 0`, fill: 'none', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round' }, dammO));
-// ålen i vattnet: AL_V = [t, x, y, grader] för huvudets mitt; klippt vid ytan
-const ALYTA = 884, ALS = 0.34, AL_V = [[0, 1140, 1010, 60]], ALHUV = [120, 235], ALB = { upp: [[0, 0]] }, ALHOPP = [1e9, 1e9];
-const alRect = el('rect', { x: 400, y: 0, width: 1200, height: ALYTA }, el('clipPath', { id: 'k-al-vatten' }, defs));
-const alVag = el('g', { 'clip-path': 'url(#k-al-vatten)' }, dammO), alG = el('g', {}, alVag);
-const alBild = async g => { await bildEl('al-abc/cut/al-abc', 958, 488, '', g); const o = [el('ellipse', { cx: 150, cy: 178, rx: 19, ry: 21, fill: '#231A16' }, g), el('circle', { cx: 144, cy: 170, r: 6.5, fill: '#fff' }, g)];
-  el('path', { d: 'M42 262 Q84 292 128 268', fill: 'none', stroke: '#2B3A32', 'stroke-width': 9, 'stroke-linecap': 'round' }, g); return o; };
-const alOga = await alBild(alG), alRing = [0, 1].map(() => el('ellipse', { fill: 'none', stroke: '#fff', 'stroke-width': 5 }, dammO));
+const BAT = [883, 703, 441, 640], INVID = 728;   // INVID: båtens x när den ligger vid åsnans kant
+// Ålen är ett långt band: den raka bilden (al-lang.png) i smala remsor längs en kurva, så att hela kroppen slingrar sig (Sanna 2026-12-23: "need to show more of eel").
+// AT: bildens mått, mittlinjen, det styva huvudet, skalan och hur mycket kroppen dras ut. ALP: huvudets läge i vattnet. AL_OP: hur mycket den syns (djupt nere = svagt).
+const AT = { w: 1363, h: 233, my: 125, huv: 240, s: 0.32, st: 1.1 }, ALP = [1010, 862], AL_OP = [[0, 0]], AL_Y = [[0, 0]], ALHOPP = [1e9, 1e9];
+const alS = u => u < AT.huv ? u * AT.s : (AT.huv + (u - AT.huv) * AT.st) * AT.s, AL_L = alS(AT.w), AL_N = 96;
+const batBakG = el('g', {}, dammO), alRing = [0, 1].map(() => el('ellipse', { fill: 'none', stroke: '#fff', 'stroke-width': 5 }, dammO)), alG = el('g', { style: 'display:none' }, dammO);
+await ladda('assets/rekvisita/al-abc/cut/al-lang.png');
+const alRemsor = Array.from({ length: AL_N + 1 }, (_, i) => i ? [AT.huv + (AT.w - AT.huv) * (i - 1) / AL_N, AT.huv + (AT.w - AT.huv) * i / AL_N] : [0, AT.huv]).reverse().map(([a, b]) => {
+  const g = el('g', {}, alG), w = Math.min(AT.w, b + (a ? 14 : 34)) - a, v = el('svg', { x: 0, y: 0, width: w, height: AT.h, viewBox: `${a} 0 ${w} ${AT.h}`, preserveAspectRatio: 'none' }, g);
+  el('image', { href: '/assets/rekvisita/al-abc/cut/al-lang.png', width: AT.w, height: AT.h }, v); return [g, a, b]; });
+const alAnsikte = alRemsor.at(-1)[0], alOga = [el('ellipse', { cx: 98, cy: 100, rx: 17, ry: 19, fill: '#231A16' }, alAnsikte), el('circle', { cx: 92, cy: 92, r: 6, fill: '#fff' }, alAnsikte)];
+el('path', { d: 'M40 160 Q78 188 118 166', fill: 'none', stroke: '#2B3A32', 'stroke-width': 9, 'stroke-linecap': 'round' }, alAnsikte);
+const alVatten = el('path', { fill: '#A6DCF0', opacity: 0.62 }, alG), alKant = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.8 }, alG);   // buken under ytan
+// Simmar: vinkeln svänger längs kroppen (lite vid huvudet, mer bakåt), huvudet hålls över ytan. Punkter var 6:e px från nosen till svansen.
+const ALD = 6, alSim = (hx, hy, t) => { const P = [[hx, hy]]; for (let s = 0; s < AL_L; s += ALD) { const m = inUt(clamp((s - 40) / 150)), v = 0.42 * Math.exp(-(((s - 70) / 55) ** 2)) * (1 - m * 0.4) + 0.74 * m * Math.cos(2 * Math.PI * (s / 236 - t / 1.9));
+  const [x, y] = P.at(-1); P.push([x + ALD * Math.cos(v), y + ALD * Math.sin(v)]); } return P; };
+// Hoppet: hela ålen följer huvudets spår, upp ur vattnet, i en båge och ner bakom båtens reling. Slutet av spåret är hur den ligger i båten: svansen upp i aktern, halsen och huvudet upp i fören.
+const ALBAGE = [[976, 826], [972, 750], [958, 668], [914, 618], [874, 652], [866, 726], [866, 784], [842, 832], [790, 838], [735, 834], [682, 838], [640, 814], [626, 766], [604, 726], [560, 712], [512, 722]].map(([x, y]) => [x + INVID - 716, y]), ALIN = 6;   // ALIN: här är den över relingen och följer båten
+let alSpar;
+function alSparet() { const P = [...alSim(...ALP, ALHOPP[0]).reverse()], n = P.length - 1, Q = [P[n - 4], P[n], ...ALBAGE, [468, 734]]; let blir;
+  for (let i = 1; i < Q.length - 2; i++) { if (i === ALIN + 1) blir = P.length; const [a, b, c, d] = [Q[i - 1], Q[i], Q[i + 1], Q[i + 2]];
+    for (let k = 1; k <= 24; k++) { const u = k / 24, f = j => 0.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u ** 3); P.push([f(0), f(1)]); } }
+  const l = [0]; for (let i = 1; i < P.length; i++) l.push(l[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  return { P, l, vatten: l[n], iBat: l[blir] }; }
 const bubblor = [[-26, 0], [18, 0.5], [-4, 1.0], [30, 1.5], [-34, 1.9]].map(([dx, f]) => [dx, f, el('circle', { fill: 'none', stroke: '#fff', 'stroke-width': 4.5 }, dammO)]), BUBBEL = [];
-const batSkugga = el('ellipse', { fill: '#6FB2D2', opacity: 0.55, ry: 20, rx: 205, cy: VL + 20 }, dammO), batG = el('g', {}, dammO);
-el('rect', { x: -400, y: -500, width: 700, height: 440 }, el('clipPath', { id: 'k-al-bat' }, defs));
-const alBG = el('g', {}, el('g', { 'clip-path': 'url(#k-al-bat)' }, batG)), alBOga = await alBild(alBG);
-await bildEl('badbat/cut/badbat-tunn', 708, 600, `scale(${BATS}) translate(-354 -556)`, batG);
+const batSkugga = el('ellipse', { fill: '#6FB2D2', opacity: 0.55, ry: 20, rx: 205, cy: VL + 20 }, dammO), batG = el('g', {}, dammO); dammO.insertBefore(batSkugga, batBakG);
+// Ångbåten i två lager med ålen emellan: hela båten bakom, och skrovets närmaste sida framför
+{ const tr = `scale(${BATS}) translate(${-BAT[2]} ${-BAT[3]})`; await bildEl('angbat/cut/angbat', BAT[0], BAT[1], tr, batBakG);
+  el('path', { d: 'M0 400L30 409L60 414L155 432L246 442L269 464L292 482L324 484L455 490L560 491L724 487L824 482L854 479L883 470V703H0Z' }, el('clipPath', { id: 'k-skrov' }, defs));
+  await bildEl('angbat/cut/angbat', BAT[0], BAT[1], '', el('g', { 'clip-path': 'url(#k-skrov)', transform: tr }, batG)); }
+// Ångan: mjuka puffar ur skorstenen, en var 1,5 s, som stiger, växer och tonas bort. De driver åt höger, bakåt från fören.
+const PUFF = 1.5, PUFFTID = 3.6, puffar = Array.from({ length: 3 }, () => { const g = el('g', {}); dammO.insertBefore(g, batBakG); const f = (fill, k) => { for (const [x, y, r] of [[-20, 5, 14], [-5, -8, 18], [14, -4, 17], [25, 7, 11], [3, 8, 14]]) el('circle', { cx: x, cy: y, r: r + k, fill }, g); }; f('#fff', 5); f('#DCE6EC', 0); return g; });
 // främre halvan av vattnet
-el('rect', { x: 0, y: VL, width: 1920, height: 200 }, el('clipPath', { id: 'k-damm-fram' }, defs));
-{ const g = el('g', { 'clip-path': 'url(#k-damm-fram)' }, dammF); el('path', { d: dammD(), fill: '#A6DCF0' }, g); el('path', { d: dammD(0, -6, 0.86), fill: '#B9E6F5' }, g); }
+const framRect = el('rect', { x: 0, y: VL, width: 440, height: 200 }, el('clipPath', { id: 'k-damm-fram' }, defs));
+{ const g = el('g', { 'clip-path': 'url(#k-damm-fram)' }, dammF);   // bara framför båten: ålen simmar i hela dammen
+  el('path', { d: dammD(), fill: '#A6DCF0' }, g); el('path', { d: dammD(0, -6, 0.86), fill: '#B9E6F5' }, g); }
 const vagor = [-1, 1].map(s => el('path', { d: s < 0 ? 'M-206 4 q-16 14 -40 12 M-190 20 q50 14 110 12' : 'M196 4 q16 14 40 12 M176 20 q-40 13 -90 12', fill: 'none', stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round' }, dammF));
 const roRing = [0, 1].map(() => el('ellipse', { fill: 'none', stroke: '#fff', 'stroke-width': 5 }, dammF)), framGlitter = glitter.filter((_, i) => [1, 3, 5, 6, 7].includes(i)).map(g => { dammF.appendChild(g); return g; });
 const roK = t => RO.reduce((v, [a, b]) => Math.max(v, inUt(clamp((t - a) / 0.4)) * inUt(clamp((b - t) / 0.4))), 0), ROT = 1.5;   // ett årtag per 1,5 s
 const roF = t => { const i = RO.findLastIndex(([a]) => t >= a); return i < 0 ? 0 : 2 * Math.PI * (t - RO[i][0]) / ROT; };
 const batL = t => { const k = roK(t); return { x: kfv(DAMM.x, t) + kfv(BATX.x, t), y: VL + 4 * Math.sin(t * 2 * Math.PI / 3.1), g: 1.1 * Math.sin(t * 2 * Math.PI / 3.7) + 1.4 * k * Math.sin(roF(t)) }; };
-const PIV = [-8, -96], ARAC = [44, -84];   // årans stöd på relingen och årans mitt, räknat från båtens mitt vid vattenlinjen
+const PIV = [-8, -78], ARAC = [44, -66];   // årans stöd på relingen och årans mitt, räknat från båtens mitt vid vattenlinjen
 // Åran i båten: vrids kring stödet på relingen (bladet fram och tillbaka och lite upp mellan tagen) och följer båten
 function fast(s, M, t) { if (!s.fast || t < s.fast[0] || t >= s.fast[1]) return M;
   const L = batL(t), k = roK(t), f = roF(t), sk = Math.hypot(M[0], M[1]), v = 15 * k * Math.sin(f), up = -14 * k * Math.max(0, Math.cos(f)), [cx, cy] = vrid(ARAC[0] - PIV[0], ARAC[1] - PIV[1], v), [mx, my] = vrid(PIV[0] + cx, PIV[1] + cy + up, L.g), [a, c] = vrid(sk, 0, v + L.g), h = s.hmitt;
@@ -225,22 +258,30 @@ function kuliss(t) {
   const dx = kfv(DAMM.x, t), syns = dx < 1650; dammO.style.display = dammF.style.display = syns ? '' : 'none'; if (!syns) return;
   dammO.setAttribute('transform', `translate(${dx.toFixed(2)} 0)`); dammF.setAttribute('transform', `translate(${dx.toFixed(2)} 0)`);
   glitter.forEach((g, i) => g.setAttribute('opacity', (0.55 + 0.4 * Math.sin(t * 2 * Math.PI / 2.8 + i * 1.7)).toFixed(3)));
-  const L = batL(t), bx = L.x - dx; batG.setAttribute('transform', `translate(${bx.toFixed(2)} ${L.y.toFixed(2)}) rotate(${L.g.toFixed(3)})`); batSkugga.setAttribute('cx', bx.toFixed(1));
+  const L = batL(t), bx = L.x - dx; for (const g of [batG, batBakG]) g.setAttribute('transform', `translate(${bx.toFixed(2)} ${L.y.toFixed(2)}) rotate(${L.g.toFixed(3)})`); framRect.setAttribute('x', (bx - 220).toFixed(1));
+  puffar.forEach((g, i) => { const n = Math.floor(t / PUFF) - i, t0 = n * PUFF, k = (t - t0) / PUFFTID; if (t0 < 0 || k >= 1) return g.setAttribute('opacity', 0); const x0 = kfv(BATX.x, t0) + 58;
+    g.setAttribute('transform', `translate(${(x0 + 46 * k + 5 * Math.sin(t * 1.4 + n)).toFixed(2)} ${(VL - 292 - 150 * k).toFixed(2)}) scale(${(0.55 + 0.75 * inUt(k)).toFixed(3)})`); g.setAttribute('opacity', (0.95 * inUt(clamp(k / 0.12)) * (1 - inUt(clamp((k - 0.45) / 0.55)))).toFixed(3)); }); batSkugga.setAttribute('cx', bx.toFixed(1));
   vagor.forEach((e, i) => { e.setAttribute('transform', `translate(${(bx + 3 * Math.sin(t * 2.1 + i)).toFixed(2)} ${VL})`); e.setAttribute('opacity', 0.85); });
   // årtagen: ringar där bladet går i vattnet
   roRing.forEach((e, i) => { const k = roK(t), f = (roF(t) / (2 * Math.PI) + 0.3 + i * 0.35) % 1; e.setAttribute('cx', (bx - 78).toFixed(1)); e.setAttribute('cy', VL + 30); e.setAttribute('rx', (18 + 52 * f).toFixed(1)); e.setAttribute('ry', (6 + 13 * f).toFixed(1)); e.setAttribute('opacity', (k * (1 - f) * 0.9).toFixed(3)); });
-  // ålen i vattnet och i luften
-  const j = AL_V.findIndex(k => k[0] > t), [p, q] = j === -1 ? [AL_V.at(-1), AL_V.at(-1)] : j === 0 ? [AL_V[0], AL_V[0]] : [AL_V[j - 1], AL_V[j]], kk = q[0] > p[0] ? inUt(clamp((t - p[0]) / (q[0] - p[0]))) : 1;
-  let [hx, hy, g] = [1, 2, 3].map(n => lerp(p[n], q[n], kk)); const h = clamp((t - ALHOPP[0]) / (ALHOPP[1] - ALHOPP[0]));
-  if (h > 0) { hx = lerp(ALHOPP[2], ALHOPP[3], h); hy = lerp(ALHOPP[4], 1090, h * h) - 760 * h * (1 - h); g = lerp(60, -84, inUt(clamp(h * 1.15 - 0.05))); }
-  else g += 3 * Math.sin(t * 2 * Math.PI / 2.3);
-  alRect.setAttribute('height', h > 0 && h < 0.5 ? lerp(ALYTA, VL + 6, h * 2) : h ? VL + 6 : ALYTA);
-  alVag.style.display = h < 1 ? '' : 'none'; alG.setAttribute('transform', `translate(${hx.toFixed(2)} ${hy.toFixed(2)}) rotate(${g.toFixed(2)}) scale(${ALS}) translate(${-ALHUV[0]} ${-ALHUV[1]})`);
-  const uppe = clamp((ALYTA + 30 - hy) / 60) * (h > 0 ? clamp(1 - h * 5) : 1); alRing.forEach((e, i) => { const f = (t / 1.8 + i * 0.5) % 1; e.setAttribute('cx', (hx + 34).toFixed(1)); e.setAttribute('cy', ALYTA + 2); e.setAttribute('rx', (52 + 34 * f).toFixed(1)); e.setAttribute('ry', (10 + 7 * f).toFixed(1)); e.setAttribute('opacity', (uppe * (1 - f) * 0.9).toFixed(3)); });
-  bubblor.forEach(([x, f0, e]) => { const b = BUBBEL.find(([a, z]) => t >= a + f0 && t < z), d = b ? (t - b[0] - f0) % 1.6 / 1.1 : 2; e.setAttribute('cx', 1140 + x); e.setAttribute('cy', (ALYTA + 26 - 42 * d).toFixed(1)); e.setAttribute('r', (5 + 9 * clamp(d)).toFixed(1)); e.setAttribute('opacity', d < 1 ? (bage(d) * 0.95).toFixed(3) : 0); });
-  // ålens huvud i fören, bakom relingen
-  const u = kfv(ALB.upp, t); alBG.style.display = u > 0.01 ? '' : 'none'; alBG.setAttribute('transform', `translate(${(-128).toFixed(1)} ${lerp(-96, -200, u).toFixed(2)}) rotate(${(44 + 4 * Math.sin(t * 2 * Math.PI / 2.6)).toFixed(2)}) scale(${ALS}) translate(${-ALHUV[0]} ${-ALHUV[1]})`);
-  const blundar = (t + 1.3) % 3.4 < 0.15; for (const [o, gl] of [alOga, alBOga]) { o.setAttribute('ry', blundar ? 2.5 : 21); gl.setAttribute('opacity', blundar ? 0 : 1); }
+  // ålen: simmar, hoppar i sitt eget spår och ligger sedan i båten
+  const op = kfv(AL_OP, t), h = clamp((t - ALHOPP[0]) / (ALHOPP[1] - ALHOPP[0])); alG.style.display = op > 0.01 ? '' : 'none'; alG.setAttribute('opacity', op.toFixed(3));
+  if (op > 0.01) { let P, ute = 0;   // ute: så många punkter från nosen har lämnat vattnet
+    if (h <= 0) P = alSim(ALP[0], ALP[1] + kfv(AL_Y, t), t);
+    else { alSpar ??= alSparet(); const { P: S, l, vatten, iBat } = alSpar, a = AL_L, hu = lerp(a, l.at(-1), inUt(h)), r = L.g * Math.PI / 180, n = Math.ceil(a / ALD) + 1; let j = l.length - 1; P = [];
+      const vaj = inUt(clamp((t - ALHOPP[1]) / 0.8));
+      for (let i = 0; i < n; i++) { const m = clamp(hu - i * ALD, 0, l.at(-1)); while (j > 1 && l[j - 1] > m) j--; const k = (m - l[j - 1]) / (l[j] - l[j - 1] || 1); let x = lerp(S[j - 1][0], S[j][0], k), y = lerp(S[j - 1][1], S[j][1], k);
+        if (m > vatten) ute = i + 1;
+        const w = inUt(clamp((m - vatten) / (iBat - vatten))), px = x - INVID, py = y - VL; x += w * (bx + px * Math.cos(r) - py * Math.sin(r) - x); y += w * (L.y + px * Math.sin(r) + py * Math.cos(r) - y);
+        const hals = Math.exp(-(((i * ALD) / 90) ** 2)), stj = clamp((i * ALD - a + 70) / 70) ** 2; x += vaj * 7 * stj * Math.sin(t * 3.1); y += vaj * 5 * hals * Math.sin(t * 2.3); P.push([x, y]); } }
+    const pa = s => { const i = Math.min(P.length - 2, Math.floor(s / ALD)), k = s / ALD - i; return [0, 1].map(q => lerp(P[i][q], P[i + 1][q], k)); }, nv = s => { const a = pa(Math.max(0, s - 9)), b = pa(Math.min(AL_L, s + 9)), d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / d, (b[0] - a[0]) / d]; };
+    for (const [g, a, b] of alRemsor) { const sa = alS(a), sb = alS(b), p = pa(sa), q = pa(sb), n = nv((sa + sb) / 2), S = AT.s;
+      g.setAttribute('transform', `matrix(${((q[0] - p[0]) / (b - a)).toFixed(5)} ${((q[1] - p[1]) / (b - a)).toFixed(5)} ${(n[0] * S).toFixed(5)} ${(n[1] * S).toFixed(5)} ${(p[0] - n[0] * AT.my * S).toFixed(2)} ${(p[1] - n[1] * AT.my * S).toFixed(2)})`); }
+    const O = [], I = []; for (let s = Math.max(84, ute * ALD); s <= AL_L - 14; s += ALD) { const p = pa(s), n = nv(s), k = Math.min(1, (AL_L - s) / 160) * inUt(clamp((s - Math.max(78, ute * ALD - 6)) / 50)); I.push([p[0] + n[0] * lerp(28, 9, k), p[1] + n[1] * lerp(28, 9, k)]); O.push([p[0] + n[0] * 33, p[1] + n[1] * 33]); }
+    const D = Q => Q.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L'); alVatten.setAttribute('d', I.length > 2 ? `M${D(I)}L${D(O.reverse())}Z` : ''); alKant.setAttribute('d', I.length > 2 ? `M${D(I)}` : ''); }
+  alRing.forEach((e, i) => { const f = (t / 1.8 + i * 0.5) % 1; e.setAttribute('cx', ALP[0] + 60); e.setAttribute('cy', ALP[1] + 34); e.setAttribute('rx', (70 + 44 * f).toFixed(1)); e.setAttribute('ry', (14 + 9 * f).toFixed(1)); e.setAttribute('opacity', (clamp(op * 2 - 1) * (1 - clamp(h * 4)) * (1 - f) * 0.9).toFixed(3)); });
+  bubblor.forEach(([x, f0, e]) => { const b = BUBBEL.find(([a, z]) => t >= a + f0 && t < z), d = b ? (t - b[0] - f0) % 1.6 / 1.1 : 2; e.setAttribute('cx', ALP[0] + 40 + x); e.setAttribute('cy', (ALP[1] + 40 - 42 * d).toFixed(1)); e.setAttribute('r', (5 + 9 * clamp(d)).toFixed(1)); e.setAttribute('opacity', d < 1 ? (bage(d) * 0.95).toFixed(3) : 0); });
+  const blundar = (t + 1.3) % 3.4 < 0.15; alOga[0].setAttribute('ry', blundar ? 2.5 : 19); alOga[1].setAttribute('opacity', blundar ? 0 : 1);
 }
 await ladda(KRITAN.BILD.slice(1));   // den delade kritan (verktyg/kritan-ritar.js, skillen kritan-ritar), Sanna 2026-11-25
 // Klossarna (klossar.js): A-klossen med målad platta och ett tjockt A i tre drag (bara trä på sidorna, Sanna: inget B),
@@ -277,11 +318,12 @@ const TAL = {
   'p-asna': 'En åsna!',
   'p-asna-aa': 'Åsna börjar på Å!',
   'n-hej-asnan': 'Hej hej, åsnan!',
-  'n-en-bat': 'Titta, en båt!',
-  'n-vill-leka': 'Åsnan vill leka med båten.',
-  'n-langt-ute': 'Oj! Båten är långt ute.',
+  'n-en-bat': 'Titta, en ångbåt!',
+  'n-angbat-aa': 'Ångbåt börjar också på Å!',
+  'n-vill-leka': 'Åsnan vill leka med ångbåten.',
+  'n-langt-ute': 'Oj! Ångbåten är långt ute.',
   'n-nar-inte': 'Åsnan når inte.',
-  'n-rita-hit': 'Kritan, kan du rita något, så att båten kommer hit?',
+  'n-rita-hit': 'Kritan, kan du rita något, så att ångbåten kommer hit?',
   'n-vad-sa-du': 'Vad säger du, åsnan?',
   'n-maste-aa': 'Ska det börja på Å?',
   'n-kan-du-kritan': 'Hörde du det, kritan?',
@@ -293,18 +335,18 @@ const TAL = {
   'p-pulka-inte': 'Pulka börjar inte på Å.',
   'p-hej-da-pulkan': 'Hej då, pulkan!',
   'p-engang': 'Vi provar igen!',
-  'n-till-baten': 'Något till båten, på Å, tack!',
+  'n-till-baten': 'Något till ångbåten, på Å, tack!',
   'p-ara': 'En åra!',
   'p-ocksa-ara': 'Åra börjar också på Å!',
-  'n-ror': 'Åran ror båten!',
-  'n-nu-nar': 'Nu når åsnan båten.',
+  'n-ror': 'Åran ror ångbåten!',
+  'n-nu-nar': 'Nu når åsnan ångbåten.',
   'n-tack': 'Tack, kritan!',
   'n-nagon-bor': 'Oj! Någon bor i vattnet.',
   'p-al': 'En ål!',
   'p-ocksa-al': 'Ål börjar också på Å!',
   'n-hej-alen': 'Hej, ålen!',
-  'n-al-aka': 'Ålen vill också åka båt!',
-  'n-tillsammans': 'Åsnan och ålen leker med båten.',
+  'n-al-aka': 'Ålen vill också åka ångbåt!',
+  'n-tillsammans': 'Åsnan och ålen leker med ångbåten.',
   'p-nuleker': 'Nu leker vi med klossarna!',
   'n-titta-noga-1': 'Titta noga på åsnan.',
   'n-var-ar-asnan': 'Var är åsnan nu?',
@@ -325,7 +367,7 @@ const TAL = {
 };
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från −21,5 dB (mätt 2026-12-23): tysta repliker lyfts och starka sänks. Filerna är orörda; render.mjs har toppbegränsare.
-const LYFT_DB = { 'p-hej-hej-kort': -4.3, 'p-bokstaven-aa': -3.3, 'n-ja-vad-kul': -4.5, 'n-vad-ritar-nu': 2, 'p-hmm': 4.6, 'p-asna': -2.9, 'p-asna-aa': -1.6, 'n-hej-asnan': -2.1, 'n-vad-sa-du': 2.7, 'n-maste-aa': 2.7, 'n-kan-du-kritan': -1.6, 'p-vad-blir': 4.3, 'n-busiga': -2.3, 'p-engang': -3.5, 'p-ara': -2.3, 'p-ocksa-ara': -1.4, 'n-ror': -3.6, 'n-tack': 1.4, 'n-hej-alen': -2, 'p-nuleker': -2.1, 'n-titta-noga-1': 2.5, 'n-var-ar-asnan': 3, 'n-dar-ar-den': -3.8, 'n-tre-pa-aa': 2.5, 'p-alla-aa': -2.9, 'n-asnan-dansar': -2.2, 'x-glad': -4.2, 'x-ja': -4.5, 'x-nej': -2.7, 'x-undrar': 3.7, 'x-hejda': -4.5, 'p-hej-da-pulkan': -4.4, 'n-pulka-vatten': -2.5, 'p-pulka': 3.7, 'p-en-pulka': -3.7, 'n-kritan-pulka': -3.1, 'p-pulka-inte': 0.3 };
+const LYFT_DB = { 'p-hej-hej-kort': -4.3, 'p-bokstaven-aa': -3.3, 'n-ja-vad-kul': -4.5, 'n-vad-ritar-nu': 2, 'p-hmm': 4.6, 'p-asna': -2.9, 'p-asna-aa': -1.6, 'n-hej-asnan': -2.1, 'n-vad-sa-du': 2.7, 'n-maste-aa': 2.7, 'n-kan-du-kritan': -1.6, 'p-vad-blir': 4.3, 'n-busiga': -2.3, 'p-engang': -3.5, 'p-ara': -2.3, 'p-ocksa-ara': -1.4, 'n-ror': -5.7, 'n-tack': 1.4, 'n-hej-alen': -2, 'p-nuleker': -2.1, 'n-titta-noga-1': 2.5, 'n-var-ar-asnan': 3, 'n-dar-ar-den': -3.8, 'n-tre-pa-aa': 2.5, 'p-alla-aa': -2.9, 'n-asnan-dansar': -2.2, 'x-glad': -1.4, 'x-ja': -2.4, 'x-nej': -3, 'x-undrar': 0.5, 'x-hejda': -4.4, 'p-hej-da-pulkan': -4.4, 'n-pulka-vatten': -2.5, 'p-pulka': 3.7, 'p-en-pulka': -3.7, 'n-kritan-pulka': -3.1, 'p-pulka-inte': 0.3, 'n-al-aka': -0.2, 'n-angbat-aa': -3.2, 'n-en-bat': -4.5, 'n-langt-ute': -2, 'n-nu-nar': -4.2, 'n-rita-hit': -3.7, 'n-till-baten': -4.3, 'n-tillsammans': -2.1, 'n-vill-leka': -2.5, 'x-halsar': -1.5 };
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
@@ -335,7 +377,7 @@ const BRUM = k => ['i-a/i-a-glad-4', 'i-a/i-a-glad-4', 'fniss/fniss-3', 'fniss/f
 const LAT = { asna: [BRUM(1), 0.6], pulka: ['pulka-glid/pulka-glid-1', 0.5], ara: ['knack/knack-1', 0.4], al: ['blubb/blubb-2', 0.6] };
 const latFx = (s, t, langd = 0.85) => { const [p, v] = LAT[s.namn]; fxf(t, p, v, { langd, fade: 0.25 }); };
 const TEMPO = 0.8, MELLAN = 0.12, PAUS = 3.3, FYLL = 0.7;   // PAUS 4 → 3,3 (som E, Sanna 2026-11-25: snabbare tempo)
-const MITT = [960, 590, 1.2], NARA = [960, 640, 1.35];   // där teckningen ritas: mitt i bild (Sanna 2026-11-18), och "närbilden": saken kliver fram på "En kompis!"
+const MITT = [960, 560, 1.5], NARA = [960, 580, 1.62];   // där teckningen ritas: mitt i bild (Sanna 2026-11-18), och "närbilden": saken kliver fram på "En kompis!"
 kompis.tempo = 0.4; pulka.tempo = ara.tempo = al.tempo = 0.5;
 for (const s of Object.values(SAKER)) { s.bagar = []; s.luta = []; }   // bagar: [från, till, px] hopp i en båge; luta: [från, till, grader] riggen lutar kring fötterna
 // Klossarnas lägen: kk = [t, x, y, z, sidan, båge, fall] (mitten i px, z mot kameran; båge = lyft på vägen dit, fall = faller dit)
@@ -416,7 +458,7 @@ const kSvarY = t => KSVAR.reduce((n, [t0, typ]) => n + (typ === 'ja' ? 26 * (bag
   : typ === 'hopp' ? -35 * bage(clamp((t - t0) / 0.5)) : typ === 'busig' ? 10 * bage(clamp((t - t0) / 1.2)) : 0), 0);
 const kSvarV = t => KSVAR.reduce((v, [t0, typ]) => v + (typ === 'busig' ? 8 * Math.sin((t - t0) * Math.PI * 5) * bage(clamp((t - t0) / 1.2))
   : typ === 'hopp' ? -6 * bage(clamp((t - t0) / 0.5)) : 0), 0);
-const KOMPIS = [320, 700, 0.95], NARAK = [346, 700, 0.95];   // åsnan på land till vänster (y + 252 · skalan = 939), sedan intill dammens kant
+const KOMPIS = [264, 670, 1.25], NARAK = [288, 670, 1.25];   // åsnan på land till vänster, stor (Sanna 2026-12-23) och lite närmare tittaren än båten (y + 252 · skalan = 985), sedan intill dammens kant
 const hoppLjud = t0 => { fx(t0 + 0.35, 'hopp-mjuk', 0.8); fx(t0 + 1.33, 'dunk', 0.5); };   // grisens hopp: tar sats 0,35 s, landar 1,35 s
 function ritaOchGissa(s, rit) {   // kritan ritar, "Hmm …", frågan, pausen och svaret: teckningen blir bilden
   const start = t + 0.6, klar = ritaSak(s, start, rit), hmm = sag(start + 0.8, 'p-hmm');
@@ -466,29 +508,31 @@ kompis.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-asnan'] + 0.4]); fxf(t
 
 // 3. Viljan: dammen glider in från höger med båten på. Åsnan hoppar till av glädje, går fram till kanten och sträcker sig, men båten är långt ute.
 const titta = (t0, t1, ansikte = 'nyfiken', mer = {}) => kompis.levande.push([t0, 'titta', t1, ansikte, { rikt: 0.8, upp: -0.2, ...mer }]);
+// I närbilderna på åsnan glider märket upp ur bild, annars går öronen in under det (åsnan är större sedan 2026-12-23)
+const markeUt = t0 => flyttaK(A, t0, [AHORN[0], -160, 0], AHS, 0.4), markeIn = t0 => flyttaK(A, t0, AHORN, AHS, 0.5);
 const skutt = (t0, mal) => { const e = flytta(kompis, t0, ...mal, 0.6); kompis.hopp.push(t0 + 0.05); fx(t0 + 0.45, 'dunk', 0.35); return e; };
 const bat = (t0, x, sek) => { BATX.x.push([t0, kfv(BATX.x, t0)], [t0 + sek, x]); return t0 + sek; };
 const ro = (a, b) => { RO.push([a, b]); for (let k = a + 0.35; k < b - 0.3; k += ROT) fxf(k, `plask/plask-${k % 2 < 1 ? 3 : 4}`, 0.22, { langd: 0.8, fade: 0.4 }); };
 { const a = t + 0.4;
   DAMM.x.push([a, 1700], [a + 2.8, 0]); fxf(a + 0.2, 'glid/glid-1', 0.3); fxf(a + 2.5, 'plask/plask-3', 0.2, { langd: 1.0, fade: 0.4 });
-  titta(a + 0.7, a + 4.2); fxf(a + 1.0, BRUM(7), 0.45, { langd: 1.2, fade: 0.3 });
-  t = sag(a + 2.4, 'n-en-bat') + 0.2;
+  titta(a + 0.7, a + 2.4 + D['n-en-bat'] + D['n-angbat-aa'] + 0.4); fxf(a + 1.0, BRUM(7), 0.45, { langd: 1.2, fade: 0.3 });
+  t = sag(a + 2.4, 'n-en-bat') + 0.3; A.hopp.push(t + 0.1); t = sag(t, 'n-angbat-aa') + 0.2;   // båten är en ångbåt, och den börjar också på Å (Sanna 2026-12-23, 0:47)
   kompis.levande.push([t, 'hoppa']); hoppLjud(t); fxf(t + 0.1, BRUM(2), 0.6, { langd: 1.2, fade: 0.3 });
   t = sag(t + 0.7, 'n-vill-leka') + 0.5;
   skutt(t, NARAK); kompis.levande.push([t + 0.6, 'reagera', t + 3.1, 'nyfiken', 'nar']);   // sträcker sig efter båten
   t = sag(t + 1.2, 'n-langt-ute') + 0.5;
-  kamTill(t - 0.3, 560, 700, 1.7, 1.0);   // närbild: åsnan når inte
+  markeUt(t - 0.4); kamTill(t - 0.3, 560, 700, 1.7, 1.0);   // närbild: åsnan når inte
   kompis.levande.push([t + 0.1, 'reagera', t + 3.4, 'ledsen', 'nar']); fxf(t + 0.3, 'fnys-sot/fnys-sot-1', 0.4, { langd: 0.9, fade: 0.3 });
   t = sag(t + 0.8, 'n-nar-inte') + 1.0;
-  kamTill(t, 960, 540, 1, 1.0);
+  kamTill(t, 960, 540, 1, 1.0); markeIn(t + 0.6);
   KVISA.push(t + 0.2);   // kritan kommer fram när Malin pratar med den och står kvar tills den ritar
   kanner(t + 1.0, t + 1.0 + D['n-rita-hit'] + 0.4, 'nyfiken'); t = sag(t + 0.9, 'n-rita-hit') + 0.5; kSvar(t - 0.4, 'hopp');
   kanner(t, t + 1.9 + D['n-vad-sa-du'] + 0.4, 'nyfiken', 'lyssnar');   // lutar sig och "viskar"
-  kamTill(t - 0.2, NARAK[0] + 160, NARAK[1] - 10, 1.5, 0.9);
+  markeUt(t - 0.4); kamTill(t - 0.2, NARAK[0] + 160, NARAK[1] - 10, 1.5, 0.9);
   fxf(t + 0.35, BRUM(6), 0.5, { langd: 1.2, fade: 0.3 }); kompis.hopp.push(t + 0.7, t + 1.15);
   t = sag(t + 1.9, 'n-vad-sa-du') + 0.5;
   t = sag(t, 'n-maste-aa'); kompis.levande.push([t, 'nicka']); kompis.hopp.push(t + 0.1); fxf(t + 0.15, BRUM(4), 0.6);
-  t += 0.9; kamTill(t - 0.1, 960, 540, 1, 0.9);
+  t += 0.9; kamTill(t - 0.1, 960, 540, 1, 0.9); markeIn(t + 0.4);
   t = sag(t + 0.9, 'n-kan-du-kritan') + 0.3; kSvar(t - 0.1, 'ja'); t += 0.5; }
 
 // 4. Kritan ritar fel: pulkan. Den rullar baklänges till dammens kant, stannar, försöker en gång till och kör sedan ut åt höger.
@@ -498,9 +542,9 @@ const ro = (a, b) => { RO.push([a, b]); for (let k = a + 0.35; k < b - 0.3; k +=
   u = sag(Math.max(u + 0.3, pulka.svar + 1.6), 'p-en-pulka');
   u = eTon(u + 0.2, 'x-undrar', 'x-nej');
   const MARK = 939 - 250 * 0.8, f = u + 0.2, l = f + 0.9;
-  flytta(pulka, f, 1690, MARK, 0.8, 0.9); pulka.bagar.push([f, l, 60]); fx(f, 'hopp-mjuk', 0.5); fx(l - 0.03, 'dunk', 0.5); pulka.skuggaFran = l - 0.15;
-  let k = flytta(pulka, l + 0.4, 1622, MARK, 0.8, 0.9); fxf(l + 0.4, 'pulka-glid/pulka-glid-2', 0.5, { langd: 1.0, fade: 0.3 });   // fram till kanten: stopp!
-  k = flytta(pulka, k + 0.4, 1670, MARK, 0.8, 0.5); k = flytta(pulka, k + 0.2, 1622, MARK, 0.8, 0.6); fxf(k - 0.6, 'pulka-glid/pulka-glid-3', 0.45, { langd: 0.8, fade: 0.3 });
+  flytta(pulka, f, 1712, MARK, 0.8, 0.9); pulka.bagar.push([f, l, 60]); fx(f, 'hopp-mjuk', 0.5); fx(l - 0.03, 'dunk', 0.5); pulka.skuggaFran = l - 0.15;
+  let k = flytta(pulka, l + 0.4, 1666, MARK, 0.8, 0.9); fxf(l + 0.4, 'pulka-glid/pulka-glid-2', 0.5, { langd: 1.0, fade: 0.3 });   // fram till kanten: stopp!
+  k = flytta(pulka, k + 0.4, 1704, MARK, 0.8, 0.5); k = flytta(pulka, k + 0.2, 1666, MARK, 0.8, 0.6); fxf(k - 0.6, 'pulka-glid/pulka-glid-3', 0.45, { langd: 0.8, fade: 0.3 });
   titta(f, k + 0.4, 'forvanad'); fxf(l + 0.6, BRUM(5), 0.6, { langd: 1.3, fade: 0.3 });
   u = k + 0.3; kanner(u, u + D['n-busiga'] + D['n-pulka-vatten'] + 1.6, 'skrattar'); kompis.hopp.push(u + 0.3, u + 0.8); fxf(u + 0.1, BRUM(3), 0.7, { langd: 1.3, fade: 0.3 });
   u = sag(u + 0.5, 'n-pulka-vatten') + 0.5;
@@ -512,7 +556,7 @@ const ro = (a, b) => { RO.push([a, b]); for (let k = a + 0.35; k < b - 0.3; k +=
   sag(u + 0.6, 'p-hej-da-pulkan'); t = u + 2.6; }
 
 // 5. Ord 2: åran. Den hoppar ner i båten, doppar bladet och ror båten till åsnans kant.
-const ARAS = 0.6, INVID = 716;
+const ARAS = 0.6;
 t = sag(t + 0.2, 'p-engang');
 t = sag(t + 0.3, 'n-till-baten') - 0.2;
 titta(t + 0.8, t + 6, 'nyfiken', { upp: 0.4 });
@@ -523,45 +567,46 @@ kanner(ara.svar + 0.3, ara.svar + 2.4, 'jatteglad', 'hurra'); fxf(ara.svar + 0.6
   ara.fast = [l, 1e9];
   titta(f, l + 0.8, 'nyfiken', { upp: 0 });
   const r = l + 0.7, e = bat(r + 0.3, INVID, 4.6); ro(r, e + 0.2);   // tre årtag
-  titta(r, e, 'glad'); t = sag(r + 0.8, 'n-ror') + 0.4; kamTill(r + 0.4, 800, 620, 1.25, 1.4);
+  titta(r, e, 'glad'); t = sag(r + 0.8, 'n-ror') + 0.4; kamTill(r + 0.4, 800, 622, 1.18, 1.4);
   t = Math.max(t, e + 0.1);
   kompis.levande.push([t, 'reagera', t + 2.4, 'jatteglad', 'nar']); fxf(t + 0.1, BRUM(1), 0.6, { langd: 1.2, fade: 0.3 }); GN.push([t + 0.3, INVID + 20, 720, 240, 190]); fx(t + 0.25, 'pling', 0.4);
-  t = sag(t + 0.5, 'n-nu-nar') + 0.6;
+  t = sag(t + 0.5, 'n-nu-nar') + 0.6; kamTill(t - 0.7, 960, 540, 1, 0.9);   // ut före hoppet, så att öronen går fria från bokstavsmärket
   kompis.levande.push([t, 'hoppa']); hoppLjud(t); fxf(t + 0.1, BRUM(8), 0.6, { langd: 1.2, fade: 0.3 }); t += 1.5;
-  kamTill(t - 0.3, 960, 540, 1, 1.0);
   const k1 = t + 0.9 + D['n-tack'] + 0.9; KVISA.push([t, k1]); kompis.levande.push([t + 0.3, 'nicka']);
   kSvar(sag(t + 0.8, 'n-tack') + 0.2, 'ja'); t = k1 + 0.2; }
 
-// 6. Ord 3: ålen. Bubblor i vattnet, huvudet tittar upp, försvinner och kommer igen (frågan och pausen). Sedan hoppar ålen ner i båten bakom hytten,
-//    huvudet tittar upp i fören, och åran ror en liten sväng.
-{ const a = t + 0.3, NER = 1010, UPP = 806, X = 1140;
+// 6. Ord 3: ålen. Bubblor och en lång skugga i vattnet, sedan simmar hela ålen upp till ytan och slingrar sig (frågan och pausen). Sedan hoppar den i en båge
+//    ner i ångbåten, med huvudet i fören och svansen i aktern, och åran ror en liten sväng.
+{ const a = t + 0.3, X = ALP[0] + 190;   // mitt på ålen
   BUBBEL.push([a, a + 4.6]); fxf(a + 0.1, 'blubb/blubb-1', 0.5); fxf(a + 1.6, 'blubb/blubb-3', 0.45); kamTill(a + 0.2, 1078, 760, 1.7, 1.4);
   fxf(a + 1.0, BRUM(5), 0.45, { langd: 1.2, fade: 0.3 });
-  const kf = (t0, y0, t1, y1) => AL_V.push([t0, X, y0, 60], [t1, X, y1, 60]);
-  kf(a + 1.0, NER, a + 1.8, UPP + 22); kf(a + 2.7, UPP + 22, a + 3.3, NER); fxf(a + 1.1, 'plask/plask-4', 0.2, { langd: 0.7, fade: 0.3 }); fxf(a + 2.9, 'blubb/blubb-4', 0.4);
+  const syn = (t0, v, sek) => AL_OP.push([t0, kfv(AL_OP, t0)], [t0 + sek, v]), lyft = (t0, y, sek) => AL_Y.push([t0, kfv(AL_Y, t0)], [t0 + sek, y]);
+  syn(a + 0.9, 0.34, 0.9); syn(a + 3.0, 0, 0.7);   // först bara en svag, lång skugga djupt nere som slingrar förbi
+  fxf(a + 1.1, 'plask/plask-4', 0.8, { langd: 0.5, fade: 0.2 }); fxf(a + 3.7, 'blubb/blubb-4', 0.4, { langd: 1.2, fade: 0.3 });   // efter Malins replik (låg bakom en kommentar till 2026-12-23; plask-4 är en tyst fil)
   t = sag(a + 1.5, 'n-nagon-bor');
-  const c = Math.max(a + 4.2, t + 0.3); kf(c, NER, c + 0.9, UPP + 14); fxf(c + 0.1, 'plask/plask-4', 0.2, { langd: 0.7, fade: 0.3 });
+  const c = Math.max(a + 4.2, t + 0.3); syn(c, 1, 1.0);   // hela ålen simmar upp till ytan före frågan
+  fxf(c + 0.1, 'plask/plask-4', 0.8, { langd: 0.5, fade: 0.2 });
   t = sag(c + 0.7, 'p-vem') + 0.3;
   const svar = t + 3.0; fxf(t + 1.2, 'blubb/blubb-2', 0.4);
-  kf(svar, UPP + 14, svar + 0.5, UPP - 14); fx(svar + 0.05, 'pling', 0.5); A.hopp.push(svar + 0.6); GN.push([svar + 0.3, X + 10, 780, 210, 140]);
+  lyft(svar, -8, 0.4); fx(svar + 0.05, 'pling', 0.5); A.hopp.push(svar + 0.6); GN.push([svar + 0.3, X, 800, 270, 140]);
   let u = sag(svar + 0.4, 'p-al') + 0.3;
   kamTill(u + 0.2, 900, 600, 1.1, 1.2);
   u = eTon(u, 'x-ja') + 0.1; fx(u + 0.1, 'jippi', 0.5);
-  kf(u, UPP - 14, u + 0.25, UPP - 36); kf(u + 0.25, UPP - 36, u + 0.55, UPP - 8);
+  lyft(u, -22, 0.25); lyft(u + 0.25, 0, 0.35);
   kanner(u, u + 2.0, 'jatteglad', 'hurra'); fxf(u + 0.2, BRUM(2), 0.6);
   t = sag(u + 0.6, 'p-ocksa-al') + 0.4;
   kompis.levande.push([t, 'vinka', t + 0.5 + D['n-hej-alen'] + 0.9]); t = sag(t + 0.5, 'n-hej-alen') + 0.9;
   kamTill(t - 0.3, 960, 540, 1, 1.0);
-  // hoppet: upp ur vattnet, över i en båge och ner bakom båtens hytt
-  const h0 = t + 0.5, y0 = UPP - 8; kf(h0 - 0.35, y0, h0, y0 + 26); Object.assign(ALHOPP, [h0, h0 + 1.5, X, INVID + 24, y0 + 26]);
-  fxf(h0, 'plask/plask-1', 0.4, { langd: 1.0, fade: 0.4 }); fx(h0 + 0.05, 'swoosh', 0.35); fxf(h0 + 1.35, 'dunk/dunk-1', 0.4);
-  titta(h0, h0 + 1.6, 'forvanad', { upp: 0.6 });
-  ALB.upp.push([h0 + 1.7, 0], [h0 + 2.2, 1]); fxf(h0 + 1.75, 'plopp/plopp-1', 0.6);
+  // hoppet: upp ur vattnet, över i en båge och ner bakom båtens reling, hela ålen i huvudets spår
+  const h0 = t + 0.5; Object.assign(ALHOPP, [h0, h0 + 2.4]);
+  fxf(h0, 'plask/plask-1', 0.4, { langd: 1.0, fade: 0.4 }); fx(h0 + 0.05, 'swoosh', 0.35); 
+  titta(h0, h0 + 2.2, 'forvanad', { upp: 0.6 });
+  fxf(h0 + 1.9, 'plopp/plopp-1', 0.6);
   kanner(h0 + 2.2, h0 + 4.0, 'skrattar'); kompis.hopp.push(h0 + 2.3, h0 + 2.8); fxf(h0 + 2.3, BRUM(3), 0.6, { langd: 1.3, fade: 0.3 });
   t = sag(h0 + 2.6, 'n-al-aka') + 0.5;
-  const r = t; bat(r + 0.3, 960, 3.2); const e = bat(r + 3.7, INVID, 3.2); ro(r, e + 0.2); titta(r, e - 0.6, 'glad'); kamTill(r, 760, 620, 1.25, 1.4);
+  const r = t; bat(r + 0.3, 960, 3.2); const e = bat(r + 3.7, INVID, 3.2); ro(r, e + 0.2); titta(r, e - 0.6, 'glad'); kamTill(r, 814, 622, 1.18, 1.4);
   t = sag(r + 2.0, 'n-tillsammans') + 0.4; t = Math.max(t, e);
-  kompis.levande.push([e - 0.2, 'reagera', e + 2.0, 'jatteglad', 'hurra']); fxf(e, BRUM(8), 0.6, { langd: 1.2, fade: 0.3 }); GN.push([e + 0.1, 640, 720, 330, 210]); fx(e, 'jippi', 0.4);
+  kompis.levande.push([e - 0.2, 'reagera', e + 2.0, 'jatteglad', 'hurra']); fxf(e, BRUM(8), 0.6, { langd: 1.2, fade: 0.3 }); GN.push([e + 0.1, 790, 720, 260, 210]); fx(e, 'jippi', 0.4);
   // dammen glider ut med båten, åran och ålen, och åsnan vinkar
   const ut = e + 2.3; kamTill(ut - 0.8, 960, 540, 1, 1.0); DAMM.x.push([ut, 0], [ut + 2.6, 1700]); fxf(ut, 'glid/glid-1', 0.3);
   kompis.levande.push([ut + 0.1, 'vinka', ut + 2.4]);
@@ -739,15 +784,16 @@ const slag = k => MUSIK_DISCO + 0.1 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
 // Feedback 2026-11-19 (3:26 "bigger bear", 3:35 "more stacking of blocks", "improved disco scene"): björnen dansar stor mitt i
 // bild, klossarna bygger två torn bredvid den, en i taget (varje sak med sitt ljud), och när björnen har hoppat tillbaka bygger
 // alla en pyramid mitt i bild med björnens kloss överst. Inga klistermärken vid kulan (feedback 2026-11-19 3:27).
-{ const PS = 230, g = PS * 1.3, h = [g * Math.cos(RY), -g * Math.sin(RY) * Math.sin(RX), -g * Math.sin(RY) * Math.cos(RX)], o = [0, -PS * Math.cos(RX), PS * Math.sin(RX)];
+{ const PS = 210, g = PS * 1.3, h = [g * Math.cos(RY), -g * Math.sin(RY) * Math.sin(RX), -g * Math.sin(RY) * Math.cos(RX)], o = [0, -PS * Math.cos(RX), PS * Math.sin(RX)];
   const torn = (x, k) => [x + k * o[0], golvY(PS) + k * o[1], k * o[2]];   // k klossar upp
   const B = [960 - h[0], golvY(PS), 0], pp = (a, b) => [0, 1, 2].map(j => B[j] + a * h[j] + b * o[j]);   // pyramiden: a åt höger, b upp
-  const lb = ara, c1 = al, LX = 330, RX0 = 1400;   // fjarilens tomma kloss vid 1320 och flaggaet längst ut, så att ingen går igenom en annan (feedback 2026-11-21 3:24)
-  const START = new Map([[lb, LX], [kompis, RX0], [c1, 1700]]);
+  const lb = ara, c1 = al, LX = 425, RX0 = 1375;   // PS 230 → 210 och klossarna längre in: hela i bild också i hoppen och i närbilden (Sanna 2026-12-23)
+  // fjarilens tomma kloss vid 1320 och flaggaet längst ut, så att ingen går igenom en annan (feedback 2026-11-21 3:24)
+  const START = new Map([[lb, LX], [kompis, RX0], [c1, 1622]]);
   for (const s of RADEN) s.slutAv = [slag(1), slag(1) + 0.9, 1e9, 1e9 + 1];   // rak i tornen och pyramiden, annars går de in i varandra (ABC-b3)
   RADEN.forEach(s => flyttaK(s, slag(1), torn(START.get(s), 0), PS, 0.9, s === kompis && Math.abs(START.get(s) - 960) > 400 ? 330 : 0)); fx(slag(1), 'swoosh', 0.5);   // kompisens kloss hoppar över den andra (klosskrockar 2026-11-22)
   const UR = [slag(0), slag(1)], IN = [sang(SANG.hopp[1]) - 0.6, sang(SANG.hopp[1])];   // hoppet ut i introt, och in på andra "hopp"
-  kompis.av = [...UR, ...IN]; kompis.kf.push([UR[0] - 0.01, ...NARAK], [UR[0], 960, 694, 1.15]);   // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
+  kompis.av = [...UR, ...IN]; kompis.kf.push([UR[0] - 0.01, ...NARAK], [UR[0], 905, 624, 1.5]);   // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
   fx(UR[0] - 0.1, 'nalle-hopp', 0.7, { langd: 1.4, fade: 0.4 }); fxf(UR[0], BRUM(2), 0.9, { langd: 0.7, fade: 0.25 });   // jublar i hoppet, före Malins replik
   kompis.levande.push([UR[1], 'dansa', IN[0] - 0.2]); kamTill(slag(4), 960, 620, 1.15, 2.4); kamTill(sang(SANG.intro), 960, 540, 1, 0.5);   // lugn inåkning i det långa introt
   sag(UR[1] + 0.1, 'n-asnan-dansar');   // i introt, före sången
@@ -758,8 +804,8 @@ const slag = k => MUSIK_DISCO + 0.1 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
     flyttaK(s, t0, mal, PS, 0.9, s === c1 ? 240 : 130);   // upp på en kloss: högt nog att gå fri när den snurrar
     s.spinn.push([t0, t0 + 0.9]); s.landa.push(t0 + 0.9);
     latFx(s, t0 + 0.15); fx(t0 + 0.9, 'duns', 0.35); });
-  { const [a, e] = SANG.gunga.map(sang); kamTill(a, 960, 690, 1.5, 0.8); kamTill(e - 0.3, 960, 540, 1, 0.8);   // kortare: instrumentalen är snabbare än J:s sång   // närbild på den som dansar: "vi gungar hit, vi gungar dit"
-    GN.push([a + 1.2, 960, 640, 300, 250], [e - 0.9, 960, 640, 300, 250]); }   // stjärnregn runt den som dansar
+  { const [a, e] = SANG.gunga.map(sang); kamTill(a, 915, 660, 1.3, 0.8); kamTill(e - 0.3, 960, 540, 1, 0.8);   // kortare: instrumentalen är snabbare än J:s sång   // närbild på den som dansar: "vi gungar hit, vi gungar dit"
+    GN.push([a + 1.2, 905, 640, 300, 250], [e - 0.9, 905, 640, 300, 250]); }   // stjärnregn runt den som dansar
   [[lb, torn(LX, 0), sang(SANG.paus) - 1.0], [c1, torn(RX0, 1), sang(SANG.paus)]].forEach(([s, mal, t0]) => {   // klossarna snurrar en i taget mellan vers och refräng
     flyttaK(s, t0, mal, PS, 0.9, s === c1 ? 240 : 130); s.spinn.push([t0, t0 + 0.9]); s.landa.push(t0 + 0.9); });
   for (const s of [lb, c1]) s.hopp.push(sang(SANG.hopp[0]) - 0.2);   // första "hopp"
@@ -791,7 +837,7 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.06, a + 0.37], [a + 0.58, a + 0.99]); HEJDA_HOPP.push(a + 0.1 - MUSIK_DISCO, a + 0.63 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.1, a + 0.36], [a + 0.53, a + 0.9]); HEJDA_HOPP.push(a + 0.1 - MUSIK_DISCO, a + 0.56 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
@@ -881,7 +927,7 @@ const fdFig = [0, 1].map(n => { const typ = fdTyp[n], sk = el('ellipse', { fill:
 // Slutet: de tre g-klossarna åker upp underifrån som en scen på sista tonen, G och g står på dem och alla säger hej då
 // (Sanna 2026-11-30: "in the final purple maybe use blocks so they are easier to see", "composition dont look great"). Klossarna är de riktiga, tagna som en bild ur K en gång.
 const VAN_S1S = [0.8, 0.64], VAN_S1 = VAN_S1S[0];   // versalens och gemenens storlek på klossarna
-const VAN_T = SANG.sist, VAN_S = 290, VAN_X = [654, 960, 1266], VAN_Y = 852, VAN_TOPP = VAN_Y - 0.48 * VAN_S, VAN_BILD = [0.6, 0.5, 0.6], VAN = [ara, kompis, al];
+const VAN_T = SANG.sist, VAN_S = 290, VAN_X = [654, 960, 1266], VAN_Y = 852, VAN_TOPP = VAN_Y - 0.48 * VAN_S, VAN_BILD = [0.6, 0.62, 0.6], VAN = [ara, kompis, al];
 const vanG = el('g', {}), vanSk = VAN.map(() => el('ellipse', { fill: 'url(#sakskugga-g)' }, vanG)), vanLyft = el('g', {}, vanG), vanBild = el('image', { width: 1920, height: 1080 }, vanLyft);
 fdG.insertBefore(vanG, fdG.firstChild);
 const vanPlats = VAN.map(() => el('g', {}, vanLyft));   // var sak på sin platta
@@ -1099,6 +1145,7 @@ function levande(s, t) {
           klapp: { ...R.ROR.klappa(1 + ((((x + 0.5) % 3) + 3) % 3 - 0.5) * 0.5)[1], x: 20 * sv, luta: 3 * sv, lyft: -10 * (1 - ner), strack: -0.02 * ner },   // händerna möts på slaget
           upp: { ...bas, armar: [56 + 6 * sv, 56 - 6 * sv], vink: 1 } };   // båda armarna upp (56–62°, bakom kroppen)
         let pp = steg.gung; for (const [a, n] of DANS_STEG) if (u >= a) pp = R.blandaPose(pp, steg[n], inUt(clamp((u - a) / 0.4)));   // byten glider över 0,4 s
+        if (!(pp.fram?.[0] > 0.9)) pp = { ...pp, gnista: 0 };   // klappens streck först när tassarna är framme
         p = R.blandaPose(p, pp, k); f = R.blanda(f, fd, kAns('jatteglad', t, t0, t1, k));
       }
       if (typ === 'vinka' && t >= t0 && t < t1 + 0.35) {
@@ -1302,8 +1349,10 @@ function rita(t) {
 }
 
 vanStart();
+await Promise.all(klara);
 await Promise.all(LJUD.map(async c => { if (!(await fetch('/' + c.fil, { method: 'HEAD' }).catch(() => ({}))).ok) c.fil = null; }));
 KAM.forEach((k, i) => i && k[0] < KAM[i - 1][0] - 1e-6 && console.warn('KAM ur ordning', i, KAM[i - 1][0], k[0]));
+window.AL_T = { HOPP: ALHOPP, OP: AL_OP };
 Object.assign(window, { LJUD: LJUD.filter(c => c.fil && (SANG_FINNS || c.t < MUSIK_DISCO - 0.2)), DURATION, seek: rita, render: rita, ready: true });
 rita(0);
 if (render) return;

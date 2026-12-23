@@ -55,14 +55,15 @@ const kontur = async (f, ...matt) => iTeckning((await (await fetch(`/assets/${f}
 const ifyllt = (cx, cy, r, sy) => spiral(cx, cy, r, 3).replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => `${x} ${(cy + (y - cy) * sy).toFixed(1)}`);   // en fylld oval fläck
 // ett urklipp passat så att färgytan (y0–y1 i bildens px) blir H hög med nederkanten på teckningens mark (250), som P
 const passa = (f, w, h, y0, y1, H) => [f, w, h, h * H / (y1 - y0), 250 + h * H / (y1 - y0) - y1 * H / (y1 - y0)];
-// Valen: riggen valen-vilma (FOTTER 932), i skalan VQ: kroppen 179–942 blir ca 430 hög i plattan, som de andra kompisarna.
-// Strecken i riggens 1024-ruta: ögonen och kinderna ur uttryck.html (OGON, KINDER), magen, ränderna och blåshålet mätta i vilma-faceless.png.
-const VQ = 0.56, VAL = [1024, 1024, 1024 * VQ, 252 + (1024 - 932) * VQ];
+// Valen från sidan (Sannas val 2026-12-23: "make whale look more like real whale", förslag 3 "står på stjärten"): sida/cut/valen-sida-c (1606 × 1435),
+// VALW bred i teckningens mått och speglad, så att nosen pekar åt vänster mot krukan. Strecken är mätta i bilden (två tredjedelar stor, därför v23).
+// Uttrycken, poserna och tiderna kommer fortfarande ur riggen valen-vilma (VQ), se valPose.
+const VQ = 0.56, VALW = 520, VAL = [1606, 1435, 1435 * VALW / 1606, 254];
 const ANKA = passa('badanka/cut/badanka', 716, 661, 0, 661, 300);              // rekvisita/badanka (020), vänd åt vänster mot valen, ögat i kod (020:s ANKA_OGA)
 const KANNA = passa('vattenkanna/cut/vattenkanna', 388, 339, 16, 323, 260);    // rekvisita/vattenkanna (Kritans bok), lite större
 const KRUKA = passa('kruka-tom/cut/kruka-tom', 736, 724, 11, 713, 220);       // rekvisita/kruka-tom, lika hög som valens mage
 const MELON = passa('vattenmelon/cut/vattenmelon', 921, 743, 13, 731, 215);   // rekvisita/vattenmelon, ungefär halva valens höjd
-const va = d => iTeckning(d, ...VAL), an = d => iTeckning(d, ...ANKA.slice(1)), ka = d => iTeckning(d, ...KANNA.slice(1));
+const spegla = d => { let i = 0; return d.replace(/-?\d+(\.\d+)?/g, v => i++ % 2 ? v : (-v).toFixed(1)); }, va = d => spegla(iTeckning(d, ...VAL)), v23 = d => va(d.replace(/-?\d+(\.\d+)?/g, v => (v * 1.5).toFixed(1))), an = d => iTeckning(d, ...ANKA.slice(1)), ka = d => iTeckning(d, ...KANNA.slice(1));
 const iBild = (B, x, y) => [(x - B[1] / 2) * B[3] / B[2], B[4] - B[3] + y * B[3] / B[2]];   // en punkt i bildens px → teckningens mått
 const SAKER = {
   // badankan är den som kritan ritar fel; först i listan, så att allt annat står framför den
@@ -80,16 +81,16 @@ const SAKER = {
       ['stril', ka(ell(328, 116, 30, 40)), '#1F6FB0', 12, 0.7]] },
   // krukan: ingen teckning och ingen kloss, den glider in med grodden
   kruka: { bild: KRUKA, skuggaB: 135, streck: [] },
-  val: { rigg: 'valen-vilma', riggSkala: VQ, platta: ['#F6C08A', 40, 460, -0.08], fragaVid: 'blashal', fraga: 'p-vem', lang: 'p-val', berom: 'p-val-v',
-    streck: [['kontur', await kontur('karaktarer/valen-vilma/premium/cut-tunn/vilma-faceless', ...VAL), '#2F5E96', 15, 6.0],
-      ['mage', va('M512 453 C640 453 715 540 715 640 C715 740 630 818 512 818 C394 818 309 740 309 640 C309 540 384 453 516 451'), '#7FA6CC', 12, 1.0],
-      ['oga-l', va(ifyllt(421, 382, 13, 1.3)), '#1F2433', 11, 0.45],
-      ['oga-r', va(ifyllt(603, 382, 13, 1.3)), '#1F2433', 11, 0.45],
-      ['mun', va('M478 432 Q512 458 546 432'), '#233A5C', 9, 0.45],
-      ['kind-l', va(ifyllt(384, 432, 16, 0.8)), '#F4A7AD', 12, 0.3],
-      ['kind-r', va(ifyllt(640, 432, 16, 0.8)), '#F4A7AD', 12, 0.3],
-      ['blashal', va(ifyllt(506, 209, 10, 0.7)), '#1F2433', 10, 0.35],
-      ['ranker', va('M360 534 Q512 552 665 534 M325 612 Q512 632 700 612 M318 696 Q512 716 706 696 M355 774 Q512 792 670 774'), '#7FA6CC', 9, 1.2]] },
+  val: { rigg: 'valen-vilma', riggSkala: VQ, platta: ['#F6C08A', 22, 480, -0.08], fragaVid: 'blashal', fraga: 'p-vem', lang: 'p-val', berom: 'p-val-v', skuggaB: 215, skuggaX: 151,
+    streck: [['kontur', spegla(await kontur('karaktarer/valen-vilma/sida/cut/valen-sida-c', ...VAL)), '#2F5E96', 15, 6.0],
+      ['mage', v23('M1026 420 C960 455 800 462 740 420 C690 446 660 478 602 483 M424 516 C330 545 246 640 250 746'), '#2F5E96', 12, 1.0],
+      ['fena', v23('M490 440 C446 462 440 498 428 526 C404 566 410 584 446 584 C520 580 586 520 600 456'), '#2F5E96', 12, 0.45],
+      ['oga', va(ifyllt(1156, 453, 34, 1.35)), '#1F2433', 11, 0.45],
+      ['mun', va('M1089 599 Q1117 647 1195 657'), '#233A5C', 9, 0.45],
+      ['kind', va(ifyllt(1045, 557, 46, 0.7)), '#F4A7AD', 12, 0.3],
+      ['stjart', v23('M166 737 Q175 744 178 753 M281 740 Q271 750 268 763'), '#2F5E96', 10, 0.3],
+      ['blashal', va(ifyllt(1017, 81, 36, 0.45)), '#1F2433', 10, 0.35],
+      ['ranker', v23('M774 446 C720 500 640 534 562 540 M842 460 C760 560 640 588 540 597 C430 600 350 616 300 676 M918 456 C860 580 720 636 480 639'), '#7FA6CC', 9, 1.2]] },
   // vattenmelonen gissas utan teckning (som pingvinen i P): den sväller fram längst ut på rankan och poppar
   melon: { platta: ['#F4A0B0', 140, 320, -0.06], fraga: 'p-vad-blir', lang: 'p-vattenmelon', berom: 'p-ocksa-vattenmelon', bild: MELON, skuggaB: 170, streck: [] },
 };
@@ -174,8 +175,7 @@ for (const [namn, s] of Object.entries(SAKER)) {
 }
 // kompisen blir riggen: fötterna på teckningens mark
 for (const s of Object.values(SAKER)) if (s.rigg) {   // riggarna (elefanten, katten, hunden): fötterna på teckningens mark
-  s.R = await v2rigg(s.rigg); s.fig = s.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${s.riggSkala ?? RIGG_SKALA})` }, s.liv));
-  s.fig.querySelector('.skugga').style.display = 'none';   // scenens markskugga i stället (den åker inte med när scenen lyfter figuren)
+  s.R = await v2rigg(s.rigg);   // valen: bara uttrycken och poserna ur riggen, bilden är valen från sidan (valMesh)
   s.P = (bas = 'neutral', extra = {}) => ({ ...s.R.blandaPose('neutral', bas, 1), ...extra });
 }
 const { val: kompis, anka, kanna, kruka, melon } = SAKER;   // kompis = kompisen (valen); namnet görs om till kompis nedan
@@ -259,7 +259,7 @@ function vaxtRita(t, ut) {
   let h = '';
   const aktiv = PUFF.filter(([t0]) => t >= t0 && t < t0 + 2);
   if (aktiv.length) {
-    const m = sakerG.getCTM().inverse().multiply(kompis.fig.querySelector('.kropp').getCTM()), p = new DOMPoint(506, 205).matrixTransform(m);
+    const m = sakerG.getCTM().inverse().multiply(kompis.liv.getCTM()), p = valBlas(kompis.L).matrixTransform(m);
     for (const [t0, typ] of aktiv) { const a = t - t0;
       if (typ === 'luft') for (const [ox, oy, dt] of [[-22, 0, 0], [24, -12, 0.08], [-6, -32, 0.16], [30, -44, 0.24]]) { const k = clamp((a - dt) / 1.1); if (k <= 0 || k >= 1) continue;
         h += `<circle cx="${(p.x + ox * (1 + k)).toFixed(1)}" cy="${(p.y - 22 + oy - 90 * (1 - (1 - k) ** 2)).toFixed(1)}" r="${(16 + 24 * k).toFixed(1)}" fill="#F3F6F9" stroke="#9DB3C6" stroke-width="5" opacity="${(0.95 * (1 - k ** 1.5)).toFixed(2)}"/>`; }
@@ -269,6 +269,85 @@ function vaxtRita(t, ut) {
         h += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="12" fill="#A8D6F2" stroke="#5E9CCB" stroke-width="3.5" opacity="${(clamp((1 - k) / 0.3)).toFixed(2)}"/>`; } } }
   luftG.innerHTML = h; luftG.style.opacity = ut;
 }
+
+// ---------- valen från sidan som mesh (Sanna 2026-12-23) ----------
+// Kroppen är EN bild i ett nät på en canvas, med fenan som egen del (sida/delar-c.py): stjärtfenan står på golvet och kroppen böjer sig över den, huvudet
+// nickar för sig, fenan vinkar. Mått i bildens egna pixlar (1606 × 1435, nosen åt höger); hela gruppen speglas. Allt räknas ur t.
+const VS = 0.6, VM = [-170, -190, 1946, 1800], vQ = VALW / 1606, vTR = new DOMMatrix().translate(VALW / 2, 254 - 1435 * vQ).scale(-vQ, vQ), vTRI = vTR.inverse();
+const mjukt = k => { k = clamp(k); return k * k * (3 - 2 * k); };
+const vridP = ([x, y], v, px, py) => { const a = v * Math.PI / 180, c = Math.cos(a), n = Math.sin(a), dx = x - px, dy = y - py; return [px + dx * c - dy * n, py + dx * n + dy * c]; };
+const vBild = Object.fromEntries(await Promise.all(['kropp', 'fena'].map(async n => { const im = new Image(); im.src = `/assets/karaktarer/valen-vilma/sida/cut/valen-sida-c-${n}.png`; await im.decode();
+  const c = document.createElement('canvas'), w = c.width = Math.round(1606 * VS), h = c.height = Math.round(1435 * VS), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, w, h);
+  const a = x.getImageData(0, 0, w, h).data, S = n === 'kropp' ? 30 : 15, rutor = [];
+  for (let j = 0; j * S < h; j++) for (let i = 0; i * S < w; i++) { let har = false;   // bara rutor med något i
+    for (let yy = j * S; yy < Math.min(h, (j + 1) * S) && !har; yy += 2) for (let xx = i * S; xx < Math.min(w, (i + 1) * S); xx += 2) if (a[(yy * w + xx) * 4 + 3] > 0) { har = true; break; }
+    if (har) rutor.push([i, j]); }
+  return [n, { c, S, rutor }]; })));
+const vTri = (ctx, img, s0, s1, s2, d0, d1, d2) => {   // som uTri i U: klipp till målet, 0,7 px större så att inga sömmar syns, och avbilda källan dit
+  const cx = (d0[0] + d1[0] + d2[0]) / 3, cy = (d0[1] + d1[1] + d2[1]) / 3, ut = ([x, y]) => { const l = Math.hypot(x - cx, y - cy) || 1; return [x + 0.7 * (x - cx) / l, y + 0.7 * (y - cy) / l]; };
+  const u1 = [s1[0] - s0[0], s1[1] - s0[1]], u2 = [s2[0] - s0[0], s2[1] - s0[1]], v1 = [d1[0] - d0[0], d1[1] - d0[1]], v2 = [d2[0] - d0[0], d2[1] - d0[1]], det = u1[0] * u2[1] - u2[0] * u1[1];
+  const a = (v1[0] * u2[1] - v2[0] * u1[1]) / det, c = (v2[0] * u1[0] - v1[0] * u2[0]) / det, b = (v1[1] * u2[1] - v2[1] * u1[1]) / det, d = (v2[1] * u1[0] - v1[1] * u2[0]) / det;
+  ctx.save(); ctx.beginPath(); ctx.moveTo(...ut(d0)); ctx.lineTo(...ut(d1)); ctx.lineTo(...ut(d2)); ctx.closePath(); ctx.clip();
+  ctx.transform(a, b, c, d, d0[0] - a * s0[0] - c * s0[1], d0[1] - b * s0[0] - d * s0[1]); ctx.drawImage(img, 0, 0); ctx.restore(); };
+const vNat = (ctx, { c, S, rutor }, form) => { const V = {}, p = (i, j) => V[i + ',' + j] ??= form([i * S / VS, j * S / VS]).map(v => v * VS), k = (i, j) => [i * S, j * S];
+  for (const [i, j] of rutor) { vTri(ctx, c, k(i, j), k(i + 1, j), k(i + 1, j + 1), p(i, j), p(i + 1, j), p(i + 1, j + 1)); vTri(ctx, c, k(i, j), k(i + 1, j + 1), k(i, j + 1), p(i, j), p(i + 1, j + 1), p(i, j + 1)); } };
+// Kroppens form ur läget L (grader medurs i bilden: hv + = nosen ner; v + = kroppen lutar åt höger i filmen, bort från krukan)
+const vForm = L => ([x, y]) => {
+  const w = mjukt((1240 - y) / 560), h = mjukt((x - 540) / 620) * mjukt((1120 - y) / 260), d = Math.abs(x - 338), fl = mjukt((d - 50) / 260) * mjukt((y - 1090) / 130);   // w: 0 i stjärtfenan, 1 i kroppen
+  let p = [x, y - fl * (L.stj + Math.sign(x - 338) * L.stjv)];
+  p = vridP(p, L.hv * h, 640, 620);
+  p = [p[0] + L.bred * (p[0] - 640) * w, p[1] - L.strack * (1330 - p[1]) * w];
+  p = vridP(p, -L.v * w, 338, 1190);
+  return [p[0] - L.dx * (0.15 + 0.85 * w), p[1]]; };
+const FENLED = [818, 672], vFena = L => ([x, y]) => vForm(L)(vridP([x, y], L.fena + L.fenb * mjukt(Math.hypot(x - FENLED[0], y - FENLED[1]) / 230), ...FENLED));   // spetsen kommer lite efter roten
+const vArk = document.createElement('canvas'); vArk.width = Math.round(VM[2] * VS); vArk.height = Math.round(VM[3] * VS);
+// Ett exemplar av valen i gruppen g: canvasen och ansiktet i kod ovanpå (följer huvudet)
+function valMesh(ytter) {
+  const g = el('g', {}, ytter);   // lyfts i hoppen, så att nätets canvas inte klipper av valen
+  const fo = el('foreignObject', { x: VM[0], y: VM[1], width: VM[2], height: VM[3], transform: `matrix(${[vTR.a, vTR.b, vTR.c, vTR.d, vTR.e, vTR.f].join(' ')})` }, g), cv = document.createElement('canvas');
+  cv.width = vArk.width; cv.height = vArk.height; Object.assign(cv.style, { display: 'block', position: 'static', width: VM[2] + 'px', height: VM[3] + 'px' }); fo.appendChild(cv);
+  const ctx = cv.getContext('2d'), a = vArk.getContext('2d'), an = el('g', {}, g), X = 1111, Y = 633, lin = (w, farg) => el('path', { fill: 'none', stroke: farg, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, an);
+  const kind = el('ellipse', { cx: X - 66, cy: Y - 76, rx: 60, ry: 42, fill: '#F496A5' }, an), oga = el('ellipse', { fill: '#1f2433' }, an), glimt = el('circle', { fill: '#fff' }, an), bage_ = lin(17, '#1f2433'), bryn = lin(14, '#2F5E96'), gap = el('path', { fill: '#7a2e3a' }, an), mun = lin(13, '#233a5c');
+  const satt = (e, o) => { for (const k in o) e.setAttribute(k, typeof o[k] === 'number' ? o[k].toFixed(2) : o[k]); };
+  return ({ L, f }) => {
+    g.setAttribute('transform', `translate(0 ${(L.dy * vQ).toFixed(2)})`);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(1, 0, 0, 1, -VM[0] * VS, -VM[1] * VS); vNat(ctx, vBild.kropp, vForm(L));
+    // fenans svaga skugga på magen, sedan fenan
+    a.setTransform(1, 0, 0, 1, 0, 0); a.globalCompositeOperation = 'source-over'; a.clearRect(0, 0, cv.width, cv.height); a.setTransform(1, 0, 0, 1, -VM[0] * VS, -VM[1] * VS); vNat(a, vBild.fena, vFena(L));
+    ctx.setTransform(1, 0, 0, 1, 0, 0); const F0 = vForm(L)(FENLED);
+    a.setTransform(1, 0, 0, 1, 0, 0); a.globalCompositeOperation = 'source-in'; a.fillStyle = '#4a7099'; a.fillRect(0, 0, cv.width, cv.height);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, (F0[1] - VM[1] - 10) * VS, cv.width, cv.height); ctx.clip(); ctx.globalCompositeOperation = 'source-atop'; ctx.globalAlpha = 0.16; ctx.drawImage(vArk, 12, 13); ctx.restore();
+    ctx.setTransform(1, 0, 0, 1, -VM[0] * VS, -VM[1] * VS); vNat(ctx, vBild.fena, vFena(L));
+    // ansiktet, i bildens px: samma uttryck som riggens (f)
+    const tx = 1.7 * -f.titt[0] + L.bx, ty = 1.5 * f.titt[1] + L.by + 2 * f.ogonY, ex = X + 45 + tx, ey = Y - 180 + ty, gl = f.glad[0], opp = (1 - f.lock[0]) * (gl < 0.5 ? 1 - 1.7 * gl : 0), ry = 52 * f.ogonS[1] * Math.max(0.1, opp);
+    satt(kind, { opacity: 0.62 * f.kind + 0.24 });
+    satt(oga, { cx: ex, cy: ey, rx: 38 * f.ogonS[0], ry, opacity: gl < 0.5 ? 1 : 0 }); satt(glimt, { cx: ex + 13 - 0.25 * tx, cy: ey - 0.42 * ry, r: 14, opacity: gl < 0.5 && opp > 0.45 ? 1 : 0 });
+    const bh = 58 * clamp((gl - 0.5) * 2); satt(bage_, { d: `M${ex - 42} ${ey + 14} Q${ex} ${(ey + 14 - bh * 1.05).toFixed(1)} ${ex + 42} ${ey + 14}`, opacity: gl >= 0.5 ? 1 : 0 });
+    satt(bryn, { d: `M${ex - 36} ${ey - 92} Q${ex} ${ey - 108} ${ex + 36} ${ey - 92}`, transform: `translate(0 ${(2.2 * f.brynY[0]).toFixed(1)}) rotate(${(-0.8 * f.brynV).toFixed(1)} ${ex} ${ey - 96})`, opacity: clamp(f.bryn) });
+    const le = clamp((f.le + 1) / 2), o = clamp(f.mun[1] / 20, 0, 1.3), ax = X - 22 + 4 * (1 - le), ay = Y + lerp(52, -34, le), kx = X + 6, ky = Y + lerp(4, 14, le), bx = X + 84, by = Y + 24;
+    satt(mun, { d: `M${ax.toFixed(1)} ${ay.toFixed(1)} Q${kx} ${ky.toFixed(1)} ${bx} ${by}` });
+    satt(gap, { d: `M${ax.toFixed(1)} ${ay.toFixed(1)} Q${kx} ${ky.toFixed(1)} ${bx} ${by} Q${(kx + 30).toFixed(1)} ${(ky + 105 * o).toFixed(1)} ${ax.toFixed(1)} ${ay.toFixed(1)}Z`, opacity: o > 0.03 ? 1 : 0 });
+    const T = [[X - 40, Y - 20], [X + 120, Y - 20], [X + 40, Y - 200]], [p, q, r] = T, [p1, q1, r1] = T.map(vForm(L)), M0 = new DOMMatrix([q[0] - p[0], q[1] - p[1], r[0] - p[0], r[1] - p[1], p[0], p[1]]).inverse();
+    const M = vTR.multiply(new DOMMatrix([q1[0] - p1[0], q1[1] - p1[1], r1[0] - p1[0], r1[1] - p1[1], p1[0], p1[1]])).multiply(M0);
+    an.setAttribute('transform', `matrix(${[M.a, M.b, M.c, M.d, M.e, M.f].map(k => k.toFixed(5)).join(' ')})`); };
+}
+// Riggens ansikte och pose [f, p] → valens läge. Fenan: armarnas vinkel (vila 8°), i vinkningen en egen, lugn rörelse.
+function valLut(f, p, t) {
+  const S = (sek, fas = 0) => Math.sin(t * 2 * Math.PI / sek + fas), k = VQ / vQ, arm = ((f.armar[0] + p.armar[0]) + (f.armar[1] + p.armar[1])) / 2 - 8, sk = p.skak[0], ni = p.nick[0];
+  return { v: clamp(0.8 * (f.luta + p.luta) + 0.7 * p.boj + (p.rikt > 0 ? 4 : 1.5) * p.rikt + 2.2 * sk + 0.7 * S(4.7), -8, 8), hv: 1.2 * S(4.1, 1) - 8 * p.upp + (p.rikt < 0 ? -2 : -4) * p.rikt + 12 * ni + 5 * sk,
+    strack: 0.65 * (f.strack - 1 + p.strack) + 0.008 * S(3.6), bred: p.bred - 0.005 * S(3.6), dx: p.x * k, dy: p.lyft * k, fena: clamp(0.72 * arm, -22, 74) + 4 * S(3.6, 0.8), fenb: 0, stj: 5 * S(2.9) - 0.12 * Math.max(0, -p.lyft - 20) * k, stjv: 4 * S(3.7, 1),
+    bx: -18 * p.rikt - 14 * sk, by: -13 * p.upp + 4 * ni }; }
+function valPose(fp, vinkar, hopp, t) {
+  const ett = t => { const [f, p] = fp(t), L = valLut(f, p, t);
+    for (const [a, b] of vinkar) { const e = inUt(clamp((t - a) / 0.35)) * inUt(clamp((b + 0.35 - t) / 0.35)), d = t - a; if (e > 0) { L.fena = lerp(L.fena, 36 + 30 * Math.sin(d * 2 * Math.PI * 1.15 - 0.6), e); L.v += 1.8 * e * Math.sin(d * 2 * Math.PI * 1.15); } }   // vinkar hej
+    for (const h of hopp) { const d = t - h; if (d > -0.3 && d < 1) { L.strack -= 0.035 * bage((d + 0.24) / 0.27) + 0.035 * bage((d - 0.42) / 0.3); L.fena += 24 * bage(d / 0.5); L.stj -= 26 * bage(d / 0.45); } }   // de små hoppen
+    return [f, L]; };
+  const [f, L] = ett(t), [, F] = ett(t - 0.13);   // huvudet, fenan och stjärtfenans spetsar kommer lite efter kroppen
+  L.fenb = clamp(0.8 * (F.fena - L.fena), -22, 22); L.hv += clamp(0.7 * (L.v - F.v), -4, 4); L.stjv += clamp(5 * (L.v - F.v), -16, 16); L.stj += clamp(0.1 * (L.dy - F.dy), -18, 18);
+  return { L, f }; }
+const vinkarI = l => l.filter(x => x[1] === 'vinka').map(x => [x[0], x[2]]);
+const valNat = valMesh(kompis.liv);
+const valBlas = L => { const [x, y] = vForm(L)([1017, 78]), q = vTR.transformPoint(new DOMPoint(x, y)); q.y += L.dy * vQ; return q; };   // blåshålet i teckningens mått
 
 await ladda(KRITAN.BILD.slice(1));   // den delade kritan (verktyg/kritan-ritar.js, skillen kritan-ritar), Sanna 2026-11-25
 // Klossarna (klossar.js): A-klossen med målad platta och ett tjockt A i tre drag (bara trä på sidorna, Sanna: inget B),
@@ -441,7 +520,7 @@ const kSvarY = t => KSVAR.reduce((n, [t0, typ]) => n + (typ === 'ja' ? 26 * (bag
   : typ === 'hopp' ? -35 * bage(clamp((t - t0) / 0.5)) : typ === 'busig' ? 10 * bage(clamp((t - t0) / 1.2)) : 0), 0);
 const kSvarV = t => KSVAR.reduce((v, [t0, typ]) => v + (typ === 'busig' ? 8 * Math.sin((t - t0) * Math.PI * 5) * bage(clamp((t - t0) / 1.2))
   : typ === 'hopp' ? -6 * bage(clamp((t - t0) / 0.5)) : 0), 0);
-const KOMPIS = [660, 700, 0.95];   // valen står lite till vänster med stjärtfenan på golvet (y + 252 · skalan = 939); krukan får plats till vänster, rankan bakom den
+const KOMPIS = [690, 700, 0.95];   // valen står lite till vänster med stjärtfenan på golvet (y + 252 · skalan = 939); krukan får plats till vänster, rankan bakom den
 const hoppLjud = t0 => { fx(t0 + 0.35, 'hopp-mjuk', 0.8); fx(t0 + 1.33, 'dunk', 0.5); };   // grisens hopp: tar sats 0,35 s, landar 1,35 s
 function ritaOchGissa(s, rit) {   // kritan ritar, "Hmm …", frågan, pausen och svaret: teckningen blir bilden
   const start = t + 0.6, klar = ritaSak(s, start, rit), hmm = sag(start + 0.8, 'p-hmm');
@@ -476,7 +555,7 @@ function eTon(a, ...toner) {
 const kanner = (t0, t1, ansikte, pose = 'neutral') => kompis.levande.push([t0, 'reagera', t1, ansikte, pose]);
 function narbild(t0, { ansikte, pose = 'neutral', ljud, sek = 1.9, zoom = 1.7 }) {
   const [x, y] = lageKf(kompis, t0);
-  kamTill(t0, x + 60, y - 40, zoom, 0.6);
+  kamTill(t0, x - 30, y - 40, zoom, 0.6);   // valens huvud är till vänster om dess mitt
   kanner(t0 + 0.4, t0 + sek, ansikte, pose); kompis.hopp.push(t0 + 0.55);
   if (ljud) fxf(t0 + 0.55, BRUM(ljud), 0.9, { langd: 1.7, fade: 0.3 });
   kamTill(t0 + sek, 960, 540, 1, 0.8);
@@ -546,7 +625,7 @@ kompis.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-valen'] + 0.4]); fxf(t
 t = sag(t + 0.2, 'p-engang');
 t = sag(t + 0.3, 'n-vatten-v') - 0.2;
 kanner(t + 0.8, t + 5, 'nyfiken', 'lyssnar');
-const RITA_KANNA = [200, 430, 1.0], HALL_P = [180, 436, 1.0], KANNA_SIDA = [330, 420, 1.0], KANNA_GOLV = [1720, 925 - 250 * 0.9, 0.9];
+const RITA_KANNA = [200, 430, 1.0], HALL_P = [180, 436, 1.0], KANNA_SIDA = [318, 385, 1.0], KANNA_GOLV = [1720, 925 - 250 * 0.9, 0.9];
 gissning(kanna, 'vicka', 'gunga', 1.4, RITA_KANNA, [RITA_KANNA[0], RITA_KANNA[1] - 5, 1.04]); fxf(kanna.svar + 0.5, 'droppar/droppar-1', 0.5);
 kanner(kanna.svar + 0.3, kanna.svar + 2.4, 'jatteglad', 'hurra'); fxf(kanna.svar + 0.6, BRUM(2), 0.8, { langd: 1.6, fade: 0.3 });
 { const a = t + 0.2, b = a + 0.9;   // kannan lutar sig över krukan, pipen ner mot jorden
@@ -559,7 +638,7 @@ kanner(kanna.svar + 0.3, kanna.svar + 2.4, 'jatteglad', 'hurra'); fxf(kanna.svar
   // kannan rätar upp sig och svävar över valen till golvet till höger, innan grodden växer: annars växer den in i strilmunstycket
   HALLA[2] = b + 2.9; kamTill(b + 2.5, 960, 540, 1, 1.0);
   const c0 = flytta(kanna, b + 2.7, ...KANNA_SIDA, 0.7), c1 = flytta(kanna, c0, ...KANNA_GOLV, 2.0);   // först lite åt höger (fri från bokstavsmärket), sedan i en båge över valen
-  kanna.bagar.push([c0, c1, 300]); kanna.skuggaFran = c1 - 0.5; kanna.levande.push([c0, 'gunga', c1]); fx(c0, 'swoosh', 0.4); fxf(c1 - 0.05, 'duns/duns-2', 0.35);
+  kanna.bagar.push([c0, c1, 365]); kanna.skuggaFran = c1 - 0.5; kanna.levande.push([c0, 'gunga', c1]); fx(c0, 'swoosh', 0.4); fxf(c1 - 0.05, 'duns/duns-2', 0.35);
   kompis.levande.push([c0 + 0.2, 'titta', c1 + 0.2, 'glad', { rikt: 1, bada: 1, upp: 0.6 }]);
   // grodden reser sig och bladen blir större, valen jublar
   const g0 = Math.max(t, c1 + 0.8); kamTill(c1 + 0.1, 430, 650, 1.45, 0.9); VX.hang.push([g0, 1.25], [g0 + 1.2, 0]); VX.stor.push([g0, 1], [g0 + 1.4, 1.8]);
@@ -574,7 +653,7 @@ kanner(kanna.svar + 0.3, kanna.svar + 2.4, 'jatteglad', 'hurra'); fxf(kanna.svar
 
 // 6. Ord 3: vattenmelonen. Rankan slingrar sig ut ur krukan och längs golvet bakom valen, bladen poppar fram ett i taget, och längst ut
 //    sväller något runt och grönt, en rand i taget. Frågan och pausen, sedan poppar det till en stor randig melon (gissas utan teckning).
-const MELON_FODD = [KNOPP[0], KNOPP[1] - 250 * 0.95, 0.95], MELON_P = [1010, 985 - 250, 1.0];   // längst ut på rankan; vid valen, närmare kameran
+const MELON_FODD = [KNOPP[0], KNOPP[1] - 250 * 0.95, 0.95], MELON_P = [1082, 985 - 250, 1.0];   // längst ut på rankan; vid valens stjärtfena, närmare kameran
 { const a = t + 0.2; VX.rank = [a, a + 3.6];
   fxf(a, 'fro-prassel/fro-prassel-2', 0.7); fxf(a + 1.6, 'prassel-gras/prassel-gras-1', 0.45, { langd: 2.0, fade: 0.6 });
   BLADK.forEach(k => fx(a + 3.6 * k + 0.15, 'pop', 0.25));
@@ -782,7 +861,7 @@ const slag = k => MUSIK_DISCO + 0.1 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
   for (const s of RADEN) s.slutAv = [slag(1), slag(1) + 0.9, 1e9, 1e9 + 1];   // rak i tornen och pyramiden, annars går de in i varandra (ABC-b3)
   RADEN.forEach(s => flyttaK(s, slag(1), torn(START.get(s), 0), PS, 0.9, s === kompis && Math.abs(START.get(s) - 960) > 400 ? 330 : 0)); fx(slag(1), 'swoosh', 0.5);   // kompisens kloss hoppar över den andra (klosskrockar 2026-11-22)
   const UR = [slag(0), slag(1)], IN = [sang(SANG.hopp[1]) - 0.6, sang(SANG.hopp[1])];   // hoppet ut i introt, och in på andra "hopp"
-  kompis.av = [...UR, ...IN]; kompis.kf.push([UR[0] - 0.01, ...KOMPIS], [UR[0], 960, 694, 1.15]);   // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
+  kompis.av = [...UR, ...IN]; kompis.kf.push([UR[0] - 0.01, ...KOMPIS], [UR[0], 912, 694, 1.15]);   // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
   fx(UR[0] - 0.1, 'nalle-hopp', 0.7, { langd: 1.4, fade: 0.4 }); fxf(UR[0], BRUM(2), 0.9, { langd: 0.7, fade: 0.25 });   // jublar i hoppet, före Malins replik
   kompis.levande.push([UR[1], 'dansa', IN[0] - 0.2]); kamTill(slag(4), 960, 620, 1.15, 2.4); kamTill(sang(SANG.intro), 960, 540, 1, 0.5);   // lugn inåkning i det långa introt
   sag(UR[1] + 0.1, 'n-valen-dansar');   // i introt, före sången
@@ -921,8 +1000,7 @@ const vanG = el('g', {}), vanSk = VAN.map(() => el('ellipse', { fill: 'url(#saks
 fdG.insertBefore(vanG, fdG.firstChild);
 const vanPlats = VAN.map(() => el('g', {}, vanLyft));   // var sak på sin platta
 // i mitten riggen; sakerna på sidorna är kopior av sina egna bilder (ansiktet och delarna följer med)
-const vanFig = kompis.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${RIGG_SKALA})` }, vanPlats[1]));
-vanFig.querySelector('.skugga').style.display = 'none';
+const vanVal = valMesh(vanPlats[1]);
 const vanKopia = n => { const s = VAN[n], k = vanPlats[n].appendChild(s.liv.cloneNode(true)), fran = [...s.liv.querySelectorAll('*')], till = k.querySelectorAll('*'), m = e => till[fran.indexOf(e)];
   return { k, delar: (s.delEl ?? []).map(([, e, x, y]) => [m(e), x, y]), ogon: (s.blink ?? []).map(([o, g, r]) => [m(o), m(g), r]) }; };
 const vanSidor = [0, 2].map(vanKopia);
@@ -938,7 +1016,7 @@ function vannerRita(u, t) {
   const k = u - VAN_T; vanG.style.display = k > 0 ? '' : 'none'; if (k <= 0) return;
   const R = kompis.R, sv = Math.sin(2 * Math.PI * k / (2 * SLAG)), vk = inUt(clamp((k - 1.2) / 0.4));
   vanLyft.setAttribute('transform', `translate(0 ${vanDy(u).toFixed(1)})`);
-  const P = kompis.P; R.rita(vanFig, R.blinka(R.param('jatteglad'), t), R.blandaPose(P(), P('hurra', { armar: [0, 70 + 6 * Math.sin(k * 2 * Math.PI * 1.3)], luta: -(1.5 + 1.2 * Math.sin(k * 2 * Math.PI * 1.3)) }), vk));   // vinkar som i 'vinka'
+  vanVal(valPose(t => [R.blinka(R.param('jatteglad'), t), kompis.P('neutral', { x: 14 * Math.sin(2 * Math.PI * (t - MUSIK_DISCO - VAN_T) / (4 * SLAG)) })], [[MUSIK_DISCO + VAN_T + 1.2, 1e9]], [], t));   // vinkar som i 'vinka'
   // grodan trycker ihop sig mjukt på slaget, glassen gungar lite kring strutens spets och kulan guppar
   vanSidor[0].k.setAttribute('transform', `translate(0 250) scale(${(1 + 0.02 * sv).toFixed(4)} ${(1 - 0.035 * sv).toFixed(4)}) translate(0 -250)`);
   vanSidor[1].k.setAttribute('transform', `rotate(${(3 * sv).toFixed(2)} 0 260)`);
@@ -1101,7 +1179,7 @@ function levande(s, t) {
   s.lyft = 0;   // hur högt riggen eller bilden lyfter sig själv (teckningens mått), för markskuggan
   if (s.R) {   // en rigg: elefanten, katten eller hunden
     const R = s.R, P = s.P;
-    let f = R.param('glad'), p = P();
+    const fp = t => { let f = R.param('glad'), p = P();
     [f, p] = R.vila(f, p, t);
     for (const [t0, typ, t1, ansikte, pose] of s.levande) {
       if (typ === 'hoppa' && t >= t0 && t < t0 + 1.68) [f, p] = R.ROR.hoppa(t - t0);
@@ -1139,8 +1217,8 @@ function levande(s, t) {
         f = R.blanda(f, R.param('jatteglad'), k);
       }
     }
-    if (typeof f === 'string') f = R.param(f);
-    R.rita(s.fig, R.blinka(f, t), p);
+    return [R.blinka(typeof f === 'string' ? R.param(f) : f, t), p]; };
+    const p = fp(t)[1], ut = valPose(fp, vinkarI(s.levande), s.hopp, t); s.L = ut.L; valNat(ut);
     const lv = s.luta.reduce((v, [a, b, g]) => v + g * inUt(clamp((t - a) / 0.35)) * inUt(clamp((b - t) / 0.35)), 0);   // tittar fram bakom lådan: lutar sig kring fötterna
     s.liv.setAttribute('transform', Math.abs(lv) > 0.01 ? `rotate(${lv.toFixed(2)} 0 252)` : '');
     s.lyft = -(p.lyft ?? 0) * (s.riggSkala ?? RIGG_SKALA);
@@ -1303,7 +1381,7 @@ function rita(t) {
       const h = Math.max(0, golv - (y + S * (s.markY ?? 250)) + lyft), k = clamp(1 - h / 380), bas = syns && !(s.skuggaFran > t) ? (0.75 * ritad * (1 - b) + b) * (1 - w) : 0;
       const rx = (s.skuggaB ?? (s.R ? 185 : 150)) * sk, [mj, ka] = s.mark;
       for (const [e, r, op] of [[mj, rx * (0.7 + 0.3 * k), bas * (0.55 + 0.45 * k)], [ka, rx * 0.62 * (0.45 + 0.55 * k), bas * k * k]])
-        for (const [a, v] of Object.entries({ cx: x, cy: golv - r * 0.03, rx: r, ry: r * 0.2, opacity: op })) e.setAttribute(a, v.toFixed(3));
+        for (const [a, v] of Object.entries({ cx: x + S * (s.skuggaX ?? 0) * (e === mj ? 0.5 : 1), cy: golv - r * 0.03, rx: r, ry: r * 0.2, opacity: op })) e.setAttribute(a, v.toFixed(3));
     }
     for (const [oga, glimt, r] of s.blink ?? []) { const blundar = (t + 10 + s.ki * 0.9) % 3 < 0.15;   // var tredje sekund, var sin fas
       oga.setAttribute('ry', r * 1.12 * (blundar ? 0.1 : 1)); glimt.setAttribute('opacity', blundar ? 0 : 1); }
