@@ -1,5 +1,5 @@
 {
- "at": 1798028445,
+ "at": 1798028450,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -31,14 +31,6 @@
    "koad": 1798025186,
    "start": 1798027280,
    "slut": 1798027338,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/fframes",
-   "vad": "sätter ihop",
-   "koad": 1798025337,
-   "start": 1798025961,
-   "slut": 1798026587,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
    "vad": "render",
    "koad": 1798028178,
-   "start": 1798028178
+   "start": 1798028178,
+   "slut": 1798028450,
+   "kod": 0
   },
   {
    "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
