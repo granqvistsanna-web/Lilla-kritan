@@ -20278,5 +20278,36 @@
   "file": "produktion/youtube/shorts/algen-rutschkana/algen-rutschkana-forhandsvisning.mp4",
   "status": "granska",
   "name": "Short: Älgen och rutschkanan (förhandsvisning)"
+ },
+ "ABC-qw-riggar": {
+  "stills": [
+   {
+    "label": "Står",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-riggar-1223-2315-1.png"
+   },
+   {
+    "label": "Vinkar, jätteglad",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-riggar-1223-2315-2.png"
+   },
+   {
+    "label": "Sitter",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-riggar-1223-2315-3.png"
+   },
+   {
+    "label": "Sitter, jätteglad",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-riggar-1223-2315-4.png"
+   },
+   {
+    "label": "Förvånad",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-riggar-1223-2315-5.png"
+   },
+   {
+    "label": "Ledsen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-riggar-1223-2315-6.png"
+   }
+  ],
+  "rendered": "2026-12-23 23:15 (stillbilder, filmen med rörelserna väntar i renderingskön)",
+  "status": "granska",
+  "name": "ABC Q och W: quichen och wienerbrödet, riggprov"
  }
 }
