@@ -1,5 +1,5 @@
 {
- "at": 1798067271,
+ "at": 1798067439,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798056545,
    "start": 1798058504,
    "slut": 1798065778,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798058504,
-   "start": 1798065048,
-   "slut": 1798065065,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798067269,
-   "start": 1798067269
+   "start": 1798067269,
+   "slut": 1798067438,
+   "kod": 0
   }
  ]
 }
