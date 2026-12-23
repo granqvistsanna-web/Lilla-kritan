@@ -1,5 +1,5 @@
 {
- "at": 1798023673,
+ "at": 1798023675,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
@@ -172,6 +172,11 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1798023670
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1798023672
   }
  ]
 }
