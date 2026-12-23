@@ -18824,9 +18824,11 @@
   "duration": 38.6,
   "rendered": "2026-12-18 15:56 (stående över hela skärmen ur boken (?short): tätare, kärran med kannan och leoparden ihop)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/01-vattna-vattna-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Leoparden odlar morötter i boken: Vattna, vattna!",
-  "approved": 1797623116143
+  "approved": 1797623116143,
+  "publish": "2027-01-01 17:00",
+  "youtube": "https://youtube.com/shorts/ZWR1fltg250"
  },
  "JP-short-081-1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-081-1-1217-2353.mp4",
