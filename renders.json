@@ -1,14 +1,6 @@
 {
- "at": 1798054354,
+ "at": 1798054380,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument-en.mp4",
-   "vad": "render",
-   "koad": 1798034961,
-   "start": 1798034961,
-   "slut": 1798035274,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
    "vad": "render",
@@ -106,7 +98,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798053809,
-   "start": 1798054351
+   "start": 1798054351,
+   "slut": 1798054379,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
