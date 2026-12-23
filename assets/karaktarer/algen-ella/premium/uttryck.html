@@ -401,7 +401,7 @@ const appleSlinga = t => { const T = t % 13.6, o = { fri: [150, FOTTER, 0], boj:
 // Både rörelsen (ROR, [f, p]) och hur hela figuren flyttas (flytt(t) → [dx, dy, grader, skala] i scenens px) räknas här; sidan
 // (?rorelse=rutschkana | gunga) ritar sakerna. Hela rekvisita/rutschkana-gul-v2 används, speglad (stegen till vänster): x bildens vänsterkant,
 // golv marken, K bildens skala, S figurens. Mått i bildens px: pinnar = stegpinnarnas överkant nerifrån och plattformen, mitt = stegens mitt, w = skarven ränna/plattform.
-const LEK = { S: 0.4, K: 0.64, x: 180, golv: 1015, R: 262, takt: 1.1, fram: 50, w: 1340, bredd: 1863, fot: 1133, mitt: 1582, pinnar: [951, 775, 601, 426, 236] };
+const LEK = { S: 0.5, K: 0.62, zoom: 1.6, x: 150, golv: 1045, R: 262, takt: 1.1, fram: 50, w: 1340, bredd: 1863, fot: 1133, mitt: 1582, pinnar: [951, 775, 601, 426, 236] };
 { const L = LEK, X = x => L.x + (L.bredd - x) * L.K, Y = y => L.golv - (L.fot - y) * L.K;
   L.steg = [-L.fram, ...L.pinnar.map(y => (L.fot - y) * L.K / L.S - 6)]; L.H = L.steg[5]; L.start = X(L.mitt); L.sid = 85;   // sid: två små steg åt höger på plattformen (scenens px)
   // rännans överkant uppmätt i bilden; baken ligger 16 px bakom kanten
@@ -420,7 +420,7 @@ const klattraUpp = (f, p, tl) => { const L = LEK, n = 5, T = kl(0, n * L.takt, t
   const lyft = by.map(v => kl(0, 1, -v / 160)), ner = k === n - 1 ? 1 - e(0.7, 1) : 1, in0 = k ? 1 : e(0, 0.3);
   const arm = [0, 1].map(j => (j === s ? mix(k ? KLATTER.grepp : 0, KLATTER.upp, e(0, 0.3)) : k ? mix(KLATTER.upp, KLATTER.grepp, e(0.2, 0.8)) : KLATTER.grepp * in0) * ner);
   const sd = mix(k ? -sid : 0, sid, e(0, 0.35)) * ner, res = puls(u, 0.24, 0.86);
-  return [{ ...f, titt: [3 * sd, -8 * ner] }, { ...p, golv: [Y, L.steg[0], 1 - mjuk(kl(0, 1, (Y - L.steg[0]) / 200))], benY: by, benX: [-80 * lyft[0], 80 * lyft[1]], ben: lyft.map(v => 24 * v), armar: arm,
+  return [{ ...f, titt: [3 * sd, -8 * ner] }, { ...p, golv: [Y, L.steg[0], 1 - mjuk(kl(0, 1, (Y - L.steg[0]) / 200))], benY: by, benX: [-125 * lyft[0], 125 * lyft[1]], ben: lyft.map(v => 30 * v), armar: arm, klapp: Math.max(0.01, 46 * in0 * ner),   // händerna på stolparna
     strack: 0.014 * res - 0.018 * puls(u, 0.12, 0.34), boj: 1.5 * sd, oron: [5 * res, 5 * res] }]; };
 const KLATTER = { upp: 112, grepp: 84 };
 // sittande ben: klövarna sticker ut ur kroppens kant i vinkeln v och h (grader från rakt ner), så att de alltid syns
@@ -443,7 +443,7 @@ rutschSlinga.flytt = t => { const T = t % RT.LANGD, L = LEK, hem = [L.start, L.g
   const gick = L.sid * (mjuk(kl(0, 1, (T - RT.ga) / 0.4)) + mjuk(kl(0, 1, (T - RT.ga - 0.4) / 0.4))) / 2, upp = kl(0, 1, (T - RT.sitt) / 0.65), v0 = L.vag(0);   // hoppar upp på rännans början
   if (T < RT.ak) return [mix(gick, v0[0] - hem[0], mjuk(upp)), mix(0, v0[1] - hem[1], mjuk(upp)) - 26 * Math.sin(Math.PI * upp), 0.35 * v0[2] * mjuk(upp), 1];
   const c = L.vag(rutschU(T)), hu = kl(0, 1, (T - RT.hopp) / 0.6), h = mjuk(hu);
-  return [c[0] - hem[0] + 200 * h, mix(c[1] - hem[1], L.S * L.H, h) - 75 * Math.sin(Math.PI * hu), 0.35 * c[2] * (1 - mjuk(kl(0, 1, (T - RT.slut + 0.4) / 0.5))), 1]; };
+  return [c[0] - hem[0] + 215 * h, mix(c[1] - hem[1], L.S * (L.H + 14), h) - 75 * Math.sin(Math.PI * hu), 0.35 * c[2] * (1 - mjuk(kl(0, 1, (T - RT.slut + 0.4) / 0.5))), 1]; };
 // Gungan framifrån (rekvisita/gungstallning, den röda gungan, B gånger så bred, BY så tjock, lägre och mitt i ställningen; i bilden ligger sitsen på y 906): den gungar mot tittaren (större, benen fram) och bort (mindre). Allt räknas ur
 // repets vinkel v. Måtten är bildens px: repen fästa i bommen (y0), sitsens mitt (x, sits), händerna om repen.
 const GUNGA = { x: 909, B: 2.07, BY: 1.5, y0: 170, sits: 985, L: 815, S: 0.84, bas: 830, max: 30, T: 2.6, delay: 0.8 };
@@ -503,8 +503,12 @@ else if ((bara && UTTRYCK[bara]) || (enPose && POSER[enPose])) {
     // stegen och plattformen bakom älgen, rännan framför
     const halva = (id, x0, x1) => `<clipPath id="${id}"><rect x="${x0}" y="0" width="${x1 - x0}" height="1158"/></clipPath><g transform="translate(${LEK.x + LEK.bredd * K} ${golv - LEK.fot * K}) scale(${-K} ${K})" clip-path="url(#${id})">${bild('rutschkana-gul-v2/cut/rutschkana-gul-v2.png', 1863, 1158)}</g>`;
     el('scen').innerHTML = mark + halva('stegen', w - 1, 1863); el('forgrund').innerHTML = halva('ranna', 0, w);
-    render = t => { const p = rutschSlinga(t)[1]; rorelse('rutschkana', t, figs[0]); const [dx, dy, v] = rutschSlinga.flytt(t), px = LEK.start + p.x * S;
-      figs[0].setAttribute('transform', `translate(${dx} ${dy}) rotate(${v} ${px} ${golv - S * (p.golv[0] + LEK.R)}) translate(${LEK.start} ${golv}) scale(${S}) translate(-512 ${-FOTTER})`); boil(t); }; }
+    // Kameran följer älgen mjukt (medelvärdet av dess plats 0,7 s före och efter) och stannar inom bilden
+    const plats = t => { const p = rutschSlinga(t)[1], [dx, dy] = rutschSlinga.flytt(t); return [LEK.start + dx, golv - S * (p.golv[0] + LEK.R) + dy]; }, Z = LEK.zoom, B = 1920 / Z, H = 1080 / Z;
+    const kam = t => { let x = 0, y = 0; for (let i = 0; i < 15; i++) { const q = plats(kl(0, RT.LANGD - 0.01, t + (i - 7) * 0.1)); x += q[0] / 15; y += q[1] / 15; } return [kl(0, 1920 - B, x + 90 - B / 2), kl(0, 1080 - H, y - H * 0.52)]; };
+    render = t => { const p = rutschSlinga(t)[1]; rorelse('rutschkana', t, figs[0]); const [dx, dy, v] = rutschSlinga.flytt(t), px = LEK.start;
+      figs[0].setAttribute('transform', `translate(${dx} ${dy}) rotate(${v} ${px} ${golv - S * (p.golv[0] + LEK.R)}) translate(${LEK.start} ${golv}) scale(${S}) translate(-512 ${-FOTTER})`);
+      el('scen').ownerSVGElement.setAttribute('viewBox', `${kam(t % RT.LANGD)} ${B} ${H}`); boil(t, Z); }; }
   if (namn[0] === 'gunga') { const G = GUNGA, Q = 0.86, plats = `translate(${960 - 906 * Q} ${1000 - 1175 * Q}) scale(${Q})`, stl = bild('gungstallning/cut/gungstallning.png', 1818, 1187);
     const u0 = 634; el('scen').innerHTML = mark.replace('930', '870').replace('150', '210') + `<filter id="smalkant" x="0" y="0" width="1" height="1"><feMorphology in="SourceAlpha" operator="erode" radius="12" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter><clipPath id="rep-l"><rect x="459" y="170" width="60" height="631"/></clipPath><clipPath id="rep-r"><rect x="751" y="170" width="60" height="631"/></clipPath><clipPath id="sits"><rect x="419" y="800" width="430" height="210"/></clipPath>
       <clipPath id="ram"><path clip-rule="evenodd" d="M0 0H1818V1187H0Z M417 188H1400V1010H417Z"/></clipPath><g transform="${plats}"><g clip-path="url(#ram)">${stl}</g>${[489, 781, 1035, 1327].map(x => `<rect x="${x - 12}" y="169" width="24" height="20" fill="#fffdf5"/>`).join('')}${['rep-l', 'rep-r', 'sits'].map(i => `<g class="${i}"><g clip-path="url(#${i})"><g filter="url(#smalkant)">${stl}</g></g></g>`).join('')}</g>`;
