@@ -27312,9 +27312,10 @@
   "sec": 12,
   "tags": [],
   "note": "s should säg sss not ess",
-  "fixed": false,
+  "fixed": true,
   "at": 1798055372081,
-  "render": "2026-12-23 11:54 (ny musik, tempot som förut igen)"
+  "render": "2026-12-23 11:54 (ny musik, tempot som förut igen)",
+  "fixedAt": 1798069477942
  },
  "lqyxuynf84my0jrbfg": {
   "ep": "ABC-ae3",
