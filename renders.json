@@ -1,5 +1,5 @@
 {
- "at": 1798057275,
+ "at": 1798057413,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -45,11 +45,6 @@
    "start": 1798054381,
    "slut": 1798055451,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798054126
   },
   {
    "text": "avsnitt/058-pandan-leker-ute",
