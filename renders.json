@@ -1,5 +1,5 @@
 {
- "at": 1798027880,
+ "at": 1798027895,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -7,14 +7,6 @@
    "koad": 1798021979,
    "start": 1798024504,
    "slut": 1798024533,
-   "kod": 0
-  },
-  {
-   "text": "tr.sh",
-   "vad": "render",
-   "koad": 1798022701,
-   "start": 1798024383,
-   "slut": 1798024501,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "klipp2.mjs",
    "vad": "render",
    "koad": 1798026652,
-   "start": 1798027857
+   "start": 1798027857,
+   "slut": 1798027894,
+   "kod": 0
   },
   {
    "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
@@ -146,7 +140,8 @@
   {
    "text": "hp.sh",
    "vad": "render",
-   "koad": 1798027879
+   "koad": 1798027879,
+   "start": 1798027894
   }
  ]
 }
