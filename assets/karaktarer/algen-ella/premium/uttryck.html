@@ -153,21 +153,27 @@ const blanda = blandare(NEUTRAL, UTTRYCK), blandaPose = blandare(POSE0, POSER), 
 // Tandborsten: armens vilovinkel och längd (klapparm.py) och borstens lutning (grader, snett upp mot munnen).
 const BORSTE = '../../../rekvisita/tandborsten/cut/tandborsten.png', BORSTARM = { axel: 130, L: 125, lut: -20 };
 
-// Leder (Sanna 2026-12-23): benet böjs i knät (åtta smala skivor, så att böjen blir rund) och hoven vrids i ankeln, handhoven i handleden.
-// Skivorna är samma målade bild, klippt tvärs över delen; varje skiva ligger i den förra och vrids kring sin egen skarv.
-// Armen själv är fortfarande ett rakt målat stycke.
-const KNA = 848, ANKEL = 880, LAR = KNA - 806, VAD = ANKEL - KNA;
-const KNASNITT = [833, 837, 841, 845, 849, 853, 857, 861].map(y => [y, 'kna']), ANKELSNITT = [867, 871, 875, 879, 883].map(y => [y, 'ankel']);
-const LED = { 'leg-l': { p: [434, 0], v: 0, snitt: [...KNASNITT, ...ANKELSNITT] },
-  'leg-r': { p: [604, 0], v: 0, snitt: [...KNASNITT, ...ANKELSNITT] },
-  'arm-l': { p: [257, 560], v: 54, snitt: [[54, 'hand'], [59, 'hand'], [64, 'hand']] }, 'arm-r': { p: [758, 560], v: -54, snitt: [[54, 'hand'], [59, 'hand'], [64, 'hand']] } };
-const ledBild = (n, fil, id) => { const L = LED[n], bild = `<image href="cut-krita/ella-${fil}.png" width="1024" height="1024"/>`, ks = [-3000, ...L.snitt.map(s => s[0]), 3000];
-  const bit = i => `<g clip-path="url(#led-${id}-${n}-${i})">${bild}</g>` + (i < L.snitt.length ? `<g class="${L.snitt[i][1]}-${n.slice(-1)}" data-x="${L.p[0]}" data-y="${L.p[1]}" data-v="${L.v}" data-s="${L.snitt[i][0]}">${bit(i + 1)}</g>` : '');
-  return bit(0); };
-const ledKlipp = id => Object.entries(LED).map(([n, L]) => { const ks = [-3000, ...L.snitt.map(s => s[0]), 3000];
-  return ks.slice(0, -1).map((a, i) => `<clipPath id="led-${id}-${n}-${i}"><rect x="-1500" y="${a - (i ? 0.7 : 0)}" width="3000" height="${ks[i + 1] - a + 6}" transform="translate(${L.p[0]} ${L.p[1]}) rotate(${L.v})"/></clipPath>`).join(''); }).join('');
-const ledVrid = (fig, klass, grader) => { const e = fig.querySelectorAll('.' + klass), per = klass.startsWith('kna') ? KNASNITT.length : klass.startsWith('hand') ? 3 : ANKELSNITT.length;
-  e.forEach(g => { const { x, y, v, s } = g.dataset, a = v * Math.PI / 180, px = +x - Math.sin(a) * s, py = +y + Math.cos(a) * s; g.setAttribute('transform', `rotate(${grader / per} ${px} ${py})`); }); };
+// Leder (Sanna 2026-12-23): benet böjs i knät, hoven vrids i ankeln och handhoven i handleden. Den målade bilden böjs mjukt: genom ledens zon
+// är den delad i 1 px smala band tvärs över delen, och vinkeln växer jämnt band för band, så att konturen och den vita kanten löper utan skarv.
+// Zonen slutar ovanför hoven, som alltid är hel. En rak del ritas som hela bilden. Armen själv är fortfarande ett rakt målat stycke.
+const KNA = 848, ANKEL = 880, LAR = KNA - 806, VAD = ANKEL - KNA, BAND = 1;
+// p, v: delens mittlinje (startpunkt och lutning) · zon: [från, till] längs mittlinjen där leden böjs
+const BENZON = { kna: [816, 870], ankel: [856, 884] }, HANDZON = { hand: [38, 82] };
+const LED = { 'leg-l': { p: [434, 0], v: 0, zon: BENZON }, 'leg-r': { p: [604, 0], v: 0, zon: BENZON }, 'arm-l': { p: [257, 560], v: 54, zon: HANDZON }, 'arm-r': { p: [758, 560], v: -54, zon: HANDZON } };
+for (const L of Object.values(LED)) { const z = Object.values(L.zon).flat(), a = Math.min(...z); L.s = Array.from({ length: Math.ceil((Math.max(...z) - a) / BAND) + 1 }, (_, i) => a + i * BAND); }
+// band 0 är allt ovanför zonen, det sista allt nedanför; varje band går in under nästa, så att utsidan av böjen inte glipar
+const ledBild = (n, fil, id) => { const L = LED[n], bild = `<image href="cut-krita/ella-${fil}.png" width="1024" height="1024" transform="rotate(${-L.v}) translate(${-L.p[0]} ${-L.p[1]})"/>`;
+  return `<g transform="translate(${L.p[0]} ${L.p[1]}) rotate(${L.v})"><g class="led-hel">${bild}</g><g class="led-nat led-${n}" display="none">${[...L.s, 0].map((_, i) => `<g><g clip-path="url(#led-${id}-${n}-${i})">${bild}</g></g>`).join('')}</g></g>`; };
+const ledKlipp = id => Object.entries(LED).map(([n, L]) => [...L.s, 0].map((_, i) => { const a = i ? L.s[i - 1] : -3000, b = i < L.s.length ? L.s[i] + 1.5 : 3000;
+  return `<clipPath id="led-${id}-${n}-${i}"><rect x="-1500" y="${a}" width="3000" height="${b - a}"/></clipPath>`; }).join('')).join('');
+const ledVrid = (fig, klass, grader) => { const [led, sida] = klass.split('-'), n = (led === 'hand' ? 'arm-' : 'leg-') + sida, L = LED[n], v = ((fig.led ??= {})[n] ??= {});
+  v[led] = grader; const rak = Object.values(v).every(g => Math.abs(g) < 0.05), M = [];
+  const vid = s => { let a = 0; for (const [k, [fran, till]] of Object.entries(L.zon)) { const u = Math.max(0, Math.min(1, (s - fran) / (till - fran))); a += (v[k] || 0) * Math.PI / 180 * (0.7 * u + 0.3 * u * u * (3 - 2 * u)); } return a; };   // jämn böj med mjuk början och slut
+  let x = 0, y = L.s[0];                                                               // mittlinjens punkt vid bandets överkant
+  const lagg = (a, s) => { const c = Math.cos(a), d = Math.sin(a); M.push(`matrix(${[c, d, -d, c, x + d * s, y - c * s].map(q => q.toFixed(5)).join(' ')})`); x -= d * BAND; y += c * BAND; };
+  if (!rak) { M.push('translate(0 0)'); L.s.forEach((s, i) => lagg(vid(i < L.s.length - 1 ? s + BAND / 2 : s), s)); }
+  fig.querySelectorAll('.led-' + n).forEach(g => { g.setAttribute('display', rak ? 'none' : 'inline'); g.previousElementSibling.setAttribute('display', rak ? 'inline' : 'none');
+    M.forEach((m, i) => g.children[i].setAttribute('transform', m)); }); };
 
 // Sovställningen på sidan (Sanna 2026-12-23): benens lår, knä och ankel (grader), benens höjd (px), ansiktets vridning, tyngden [bredare, lägre], golvets y
 // arm: den undre armen [grader upp, x, y] bakom kroppen, som en kudde under huvudet
