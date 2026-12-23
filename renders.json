@@ -1,14 +1,6 @@
 {
- "at": 1798054197,
+ "at": 1798054238,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-5.mp4",
-   "vad": "render",
-   "koad": 1798033673,
-   "start": 1798033794,
-   "slut": 1798035041,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument-en.mp4",
    "vad": "render",
@@ -140,7 +132,9 @@
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
    "vad": "förhandsvisning",
    "koad": 1798053830,
-   "start": 1798053981
+   "start": 1798053981,
+   "slut": 1798054237,
+   "kod": 0
   },
   {
    "text": "avsnitt/058-pandan-leker-ute/scener/lekplatsen",
