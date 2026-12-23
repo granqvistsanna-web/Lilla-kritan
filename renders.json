@@ -1,11 +1,13 @@
 {
- "at": 1798024532,
+ "at": 1798024534,
  "jobb": [
   {
    "text": "klipp.mjs",
    "vad": "render",
    "koad": 1798021979,
-   "start": 1798024504
+   "start": 1798024504,
+   "slut": 1798024533,
+   "kod": 0
   },
   {
    "text": "bash rendera-is.sh salen raven valen fika-is isbjornen && bash rendera-slut-is.sh",
@@ -13,14 +15,6 @@
    "koad": 1798021989,
    "start": 1798022425,
    "slut": 1798024383,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1798022141,
-   "start": 1798022142,
-   "slut": 1798022370,
    "kod": 0
   },
   {
