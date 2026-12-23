@@ -1,14 +1,6 @@
 {
- "at": 1798024389,
+ "at": 1798024502,
  "jobb": [
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1798021714,
-   "start": 1798021941,
-   "slut": 1798022149,
-   "kod": 0
-  },
   {
    "text": "klipp.mjs",
    "vad": "render",
@@ -82,7 +74,9 @@
    "text": "tr.sh",
    "vad": "render",
    "koad": 1798022701,
-   "start": 1798024383
+   "start": 1798024383,
+   "slut": 1798024501,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
