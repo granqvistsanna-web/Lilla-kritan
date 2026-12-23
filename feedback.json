@@ -26448,9 +26448,10 @@
   "sec": 7,
   "tags": [],
   "note": "polish how text fade out. look at how kritans musik text gets animated",
-  "fixed": false,
+  "fixed": true,
   "at": 1797602923852,
-  "render": "2026-12-18 14:38 (Klicket vid ladan och ljuset vid 2:07 fixade)"
+  "render": "2026-12-18 14:38 (Klicket vid ladan och ljuset vid 2:07 fixade)",
+  "fixedAt": 1798022871198
  },
  "xv238onlogmxt7et62": {
   "ep": "094",
@@ -26458,9 +26459,10 @@
   "sec": 171,
   "tags": [],
   "note": "polish outro",
-  "fixed": false,
+  "fixed": true,
   "at": 1797611394602,
-  "render": "2026-12-18 17:06 (ny sång (tagning 2), bilden tajmad om)"
+  "render": "2026-12-18 17:06 (ny sång (tagning 2), bilden tajmad om)",
+  "fixedAt": 1798022871198
  },
  "eq0uewjl9lmxt7gfrc": {
   "ep": "098",
@@ -26541,9 +26543,10 @@
   "sec": 10,
   "tags": [],
   "note": "remove",
-  "fixed": false,
+  "fixed": true,
   "at": 1797856074863,
-  "render": "2026-12-21 12:37 (kritan ritar vägen på kartan, savannen glider förbi, bussen stannar vid giraffen, katten vinkar; katten med rena linjer)"
+  "render": "2026-12-21 12:37 (kritan ritar vägen på kartan, savannen glider förbi, bussen stannar vid giraffen, katten vinkar; katten med rena linjer)",
+  "fixedAt": 1798022871198
  },
  "6frlhid6sbmxxn1wnq": {
   "ep": "da2-stenar-kritig",
@@ -26571,9 +26574,10 @@
   "sec": 20,
   "tags": [],
   "note": "consider how to improve this transition? ot crayon transition maybe more like bear turning or something, please help me",
-  "fixed": false,
+  "fixed": true,
   "at": 1797887758138,
-  "render": "2026-12-21 22:13 (breda fönster, trälist som hjulen, ny Flow-bild inifrån)"
+  "render": "2026-12-21 22:13 (breda fönster, trälist som hjulen, ny Flow-bild inifrån)",
+  "fixedAt": 1798022871198
  },
  "qoka0651ynmxxxirqy": {
   "ep": "104-stopp-1-2",
@@ -26581,9 +26585,10 @@
   "sec": 82,
   "tags": [],
   "note": "remove birds",
-  "fixed": false,
+  "fixed": true,
   "at": 1797897114106,
-  "render": "2026-12-22 00:46 (Lejonets huvud ligger nu framför kroppen med hela den vita kanten.)"
+  "render": "2026-12-22 00:46 (Lejonets huvud ligger nu framför kroppen med hela den vita kanten.)",
+  "fixedAt": 1798022871198
  },
  "lcgcwi2utnmxxy0mjl": {
   "ep": "104-stopp-1-2",
@@ -26621,9 +26626,10 @@
   "sec": 78,
   "tags": [],
   "note": "remove birds",
-  "fixed": false,
+  "fixed": true,
   "at": 1797925342599,
-  "render": "2026-12-22 08:26 (nytt: stopp 4, elefanten, från 1:53)"
+  "render": "2026-12-22 08:26 (nytt: stopp 4, elefanten, från 1:53)",
+  "fixedAt": 1798022871198
  },
  "it2k3rp7npmxyec7u9": {
   "ep": "104-stopp-1-4",
