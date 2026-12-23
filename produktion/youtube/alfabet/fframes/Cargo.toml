@@ -5,7 +5,7 @@ edition = "2024"
 publish = false
 default-run = "abc"
 
-# Kritans ABC (recept 3) i fframes: motorn för Q och W. En bokstav = en fil i src/bokstaver/. Se README.md.
+# Kritans ABC (recept 3) i fframes: motorn för Q och W. En bokstav = en fil i src/bokstaver/.
 [dependencies]
 fframes = { version = "=1.5.0", features = ["compile-time-svgtree", "cli", "3d", "wgpu"] }
 serde_json = "1"
@@ -30,6 +30,7 @@ dynamic-linking = ["dep:fframes-dylib"]
 fframes_three_d = { path = "../../../fframes-bok/vendor/fframes_three_d" }
 
 [workspace]
+exclude = ["klossar", "frukt"]
 
 [profile.dev]
 opt-level = 1
