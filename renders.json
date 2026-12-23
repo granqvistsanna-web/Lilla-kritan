@@ -1,5 +1,5 @@
 {
- "at": 1798020186,
+ "at": 1798020199,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
@@ -52,7 +52,8 @@
   {
    "text": "bit.mjs",
    "vad": "render",
-   "koad": 1798019898
+   "koad": 1798019898,
+   "start": 1798020199
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
