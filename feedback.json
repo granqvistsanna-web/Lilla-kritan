@@ -27179,9 +27179,10 @@
   "sec": 148,
   "tags": [],
   "note": "improve mesh animation od utter",
-  "fixed": false,
+  "fixed": true,
   "at": 1798054517093,
-  "render": "2026-12-23 14:13 (Kritan ritar bara solens cirkel och åker ut. Sedan växer strålarna fram av sig själva, och Malins fråga kommer när den första strålen växer (1:07).)"
+  "render": "2026-12-23 14:13 (Kritan ritar bara solens cirkel och åker ut. Sedan växer strålarna fram av sig själva, och Malins fråga kommer när den första strålen växer (1:07).)",
+  "fixedAt": 1798058164111
  },
  "kswu845nnlmy0ji794": {
   "ep": "MIX-gissa-ljudet-v2",
