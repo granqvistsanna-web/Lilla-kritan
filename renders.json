@@ -1,5 +1,5 @@
 {
- "at": 1798065048,
+ "at": 1798065065,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -48,14 +48,6 @@
    "kod": 0
   },
   {
-   "text": "produktion/youtube/shorts/algen-rutschkana/render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1798057910,
-   "start": 1798058451,
-   "slut": 1798058480,
-   "kod": 0
-  },
-  {
    "text": "riggtest.py",
    "vad": "render",
    "koad": 1798058103,
@@ -83,7 +75,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798058504,
-   "start": 1798065048
+   "start": 1798065048,
+   "slut": 1798065065,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2",
@@ -151,7 +145,8 @@
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
-   "koad": 1798064734
+   "koad": 1798064734,
+   "start": 1798065065
   },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
