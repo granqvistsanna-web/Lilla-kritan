@@ -1,14 +1,6 @@
 {
- "at": 1798013269,
+ "at": 1798013280,
  "jobb": [
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1797987547,
-   "start": 1797987547,
-   "slut": 1797987607,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-x-recept-3",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "film.mjs",
    "vad": "render",
    "koad": 1798013267,
-   "start": 1798013267
+   "start": 1798013267,
+   "slut": 1798013279,
+   "kod": 0
   }
  ]
 }
