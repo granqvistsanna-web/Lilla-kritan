@@ -1,0 +1,17 @@
+# Hämtar kanalernas öppna siffror varje morgon till fliken Statistik på feedbacksidan (statistik.json på grenen data).
+# För hand: gh workflow run statistik.yml
+name: Statistik
+on:
+  schedule: [{ cron: '17 4 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+
+jobs:
+  statistik:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, filter: 'blob:none', sparse-checkout: "/verktyg/kanalstatistik.py\n/verktyg/feedback.py", sparse-checkout-cone-mode: false }
+      - run: python3 verktyg/kanalstatistik.py

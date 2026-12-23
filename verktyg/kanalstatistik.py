@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Öppen statistik för de fyra YouTube-kanalerna till fliken Statistik på feedbacksidan (statistik.json på grenen `data`).
+Körs varje morgon av .github/workflows/statistik.yml. Läser bara det alla ser på youtube.com, ingen nyckel eller inloggning.
+
+  python3 verktyg/kanalstatistik.py              hämta och lägg upp
+  python3 verktyg/kanalstatistik.py --till FIL   hämta till en lokal fil (för prov, rör inte GitHub)
+  python3 verktyg/kanalstatistik.py --test       kontrollera tolkningen utan nät
+
+Visningstid syns bara i YouTube Studio och hämtas inte: sidan är offentlig. YouTube avrundar visningar över 1 000 per video."""
+import concurrent.futures, datetime, json, os, re, subprocess, sys, urllib.request
+
+KANALER = {"sv": ("Lilla Kritan", "UCF3--6fXWdcy4gETy3GiQjQ"), "en": ("Tiny Crayon TV", "UCCAv9FC6qpGIYhHSB6xFi6w"),
+           "de": ("Kleine Kreide", "UCfMCEVQQx9KNGpcgjaOSPLw"), "pl": ("Mała Kredka", "UCn-yaEQjr-ELkY5qx-bT2Fw")}
+FLIKAR = {"video": "EgZ2aWRlb3PyBgQKAjoA", "short": "EgZzaG9ydHPyBgUKA5oBAA%3D%3D"}
+HUVUD = {"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en", "Cookie": "SOCS=CAI"}
+
+
+def hamta(url, data=None):
+    body = data and json.dumps({"context": {"client": {"clientName": "WEB", "clientVersion": "2.20261201.00.00", "hl": "en", "gl": "US"}}, **data}).encode()
+    req = urllib.request.Request(url, body, {**HUVUD, **({"Content-Type": "application/json"} if data else {})})
+    return urllib.request.urlopen(req, timeout=30).read().decode()
+
+
+def api(namn, **data):
+    return json.loads(hamta(f"https://www.youtube.com/youtubei/v1/{namn}?prettyPrint=false", data))
+
+
+def alla(o, nyckel):
+    """Alla värden under `nyckel`, hur djupt de än ligger (YouTube flyttar runt dem)."""
+    if isinstance(o, dict):
+        if nyckel in o:
+            yield o[nyckel]
+        o = list(o.values())
+    if isinstance(o, list):
+        for v in o:
+            yield from alla(v, nyckel)
+
+
+def tal(s):
+    """"5.4K views" → 5400, "49,567 views" → 49567, "No views" → 0"""
+    if re.match(r"no ", s, re.I):
+        return 0
+    m = re.match(r"([\d.,]+)\s*([KMB]?)", s)
+    if not m:
+        raise ValueError(f"inget tal: {s!r}")
+    return round(float(m[1].replace(",", "")) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m[2]])
+
+
+def sekunder(s):
+    n = 0
+    for x in s.split(":"):
+        n = n * 60 + int(x)
+    return n
+
+
+def typ(titel, sek, short=False):
+    """Innehållstypen ur titel och längd. Ordningen avgör: en mix med sånger är en mix, en lucka med en sång är jul."""
+    if short:
+        return "Shorts"
+    if sek >= 12 * 60:
+        return "Långa mixar"
+    for namn, r in (("Jul", r"^lucka|julkalender|julpussel|christmas"), ("ABC", r"\babc\b|bokstaven|alfabet"),
+                    ("Tittut", r"tittut|peekaboo"), ("Pussel och gissa", r"pussel|puzzle|gissa|guess|rate mal"),
+                    ("Sånger", r"sång|sangen|\bsong|visa\b|lied\b|piosenka")):
+        if re.search(r, titel, re.I):
+            return namn
+    return "Sagor och bilderböcker"
+
+
+def tolka(d):
+    """Videorna på en sida av fliken Videor eller Shorts."""
+    ut = []
+    for x in alla(d, "lockupViewModel"):
+        texter = [t for t in alla(x.get("metadata"), "content") if isinstance(t, str)]
+        v = next((t for t in texter if re.search(r"\bviews?$", t)), None)
+        tid = next((b["text"] for b in alla(x, "thumbnailBadgeViewModel") if re.fullmatch(r"[\d:]+", b.get("text", ""))), None)
+        if v and tid:   # schemalagda och direktsända saknar visningar eller längd
+            ut.append({"id": x["contentId"], "t": texter[0], "v": tal(v), "s": sekunder(tid), "typ": typ(texter[0], sekunder(tid))})
+    for x in alla(d, "shortsLockupViewModel"):
+        titel, v = re.match(r"(.*), ([^,]+(?:,\d+)* views?) - play Short$", x["accessibilityText"], re.S).groups()   # overlayMetadata saknar ofta visningarna
+        ut.append({"id": next(alla(x, "reelWatchEndpoint"))["videoId"], "t": titel, "v": tal(v), "s": 0, "typ": "Shorts"})
+    return ut
+
+
+def kanal(kid):
+    sida = json.loads(re.search(r"var ytInitialData = (\{.*?\});</script>", hamta(f"https://www.youtube.com/channel/{kid}/about?hl=en"))[1])
+    om = next(a for a in alla(sida, "aboutChannelViewModel") if "subscriberCountText" in a)
+    videor = {}
+    for param in FLIKAR.values():
+        d = api("browse", browseId=kid, params=param)
+        # en kanal utan Shorts svarar med sin startsida: läs bara fliken som bad om att vara vald
+        vald = next((t for t in alla(d, "tabRenderer") if t.get("selected")), {})
+        if vald.get("title") != ("Videos" if param == FLIKAR["video"] else "Shorts"):
+            continue
+        d = vald
+        while True:
+            videor.update((v["id"], v) for v in tolka(d))
+            nasta = next((c["continuationCommand"]["token"] for i in alla(d, "continuationItemRenderer") for c in alla(i, "continuationEndpoint")), None)
+            if not nasta:
+                break
+            d = api("browse", continuation=nasta)
+    return tal(om["subscriberCountText"]), tal(om.get("viewCountText", "0")), list(videor.values())
+
+
+def publicerad(vid):
+    """Exakt publiceringsdag. Går den inte att läsa blir det dagens datum: filmen syns här första gången i dag."""
+    try:
+        m = api("player", videoId=vid)["microformat"]["playerMicroformatRenderer"]
+        return m["publishDate"][:10]
+    except (KeyError, OSError):
+        return datetime.date.today().isoformat()
+
+
+def uppdatera(gammal, hamtat, idag, datum=publicerad):
+    kand = {v["id"]: v["d"] for v in gammal.get("videor", [])}
+    nya = [v["id"] for _, _, vs in hamtat.values() for v in vs if v["id"] not in kand]
+    with concurrent.futures.ThreadPoolExecutor(6) as p:
+        kand.update(zip(nya, p.map(datum, nya)))
+    ut = {"at": int(datetime.datetime.now().timestamp()), "kanaler": {}, "videor": []}
+    for k, (folj, visn, videor) in hamtat.items():
+        fore = sum(v["k"] == k for v in gammal.get("videor", []))
+        if len(videor) < fore / 2:   # YouTube har bytt format: behåll hellre gårdagens siffror
+            raise SystemExit(f"{k}: bara {len(videor)} av {fore} videor lästes, sparar inget")
+        dagar = [d for d in gammal.get("kanaler", {}).get(k, {}).get("dagar", []) if d[0] != idag] + [[idag, folj, visn]]
+        ut["videor"] += [{**v, "k": k, "d": kand[v["id"]]} for v in videor]
+        ut["kanaler"][k] = {"namn": KANALER[k][0], "id": KANALER[k][1], "start": min([kand[v["id"]] for v in videor] or [idag]), "dagar": dagar}
+    return ut
+
+
+def test():
+    assert [tal(x) for x in ("5.4K views", "49,567 views", "No views", "1 view", "117 subscribers")] == [5400, 49567, 0, 1, 117]
+    assert [sekunder(x) for x in ("2:21", "1:08:48")] == [141, 4128]
+    for t, s, r in (("Lucka 14 ❤️ Röda sången | Julkalender", 150, "Jul"), ("Kritans ABC: Bokstaven J", 250, "ABC"), ("Bruna sången | Barnsång", 200, "Sånger"),
+                    ("Färgsånger 1", 1578, "Långa mixar"), ("Das Schwein badet | Bilderbuch", 271, "Sagor och bilderböcker"), ("Guess the Animal Sound!", 684, "Pussel och gissa")):
+        assert typ(t, s) == r, (t, typ(t, s))
+    sh = lambda n: tolka({"shortsLockupViewModel": {"accessibilityText": f"Hej, hopp, {n} views - play Short", "reelWatchEndpoint": {"videoId": "x"}}})[0]
+    assert (sh("1,234")["v"], sh("1,234")["t"], sh("No")["v"]) == (1234, "Hej, hopp", 0)
+    v = {"id": "a", "t": "A", "v": 1, "s": 1, "typ": "ABC"}
+    ett = uppdatera({}, {"sv": (5, 50, [v])}, "2026-12-01", lambda _: "2026-11-09")
+    tva = uppdatera(ett, {"sv": (7, 90, [v])}, "2026-12-02", lambda _: 1 / 0)
+    assert tva["kanaler"]["sv"]["dagar"] == [["2026-12-01", 5, 50], ["2026-12-02", 7, 90]] and tva["videor"][0]["d"] == "2026-11-09"
+    assert len(uppdatera(tva, {"sv": (8, 95, [v])}, "2026-12-02")["kanaler"]["sv"]["dagar"]) == 2   # två körningar samma dag = en punkt
+    try:
+        uppdatera(tva, {"sv": (8, 95, [])}, "2026-12-03")
+    except SystemExit:
+        return print("ok")
+    raise AssertionError("tom hämtning skulle ha stoppats")
+
+
+def main():
+    if "--test" in sys.argv:
+        return test()
+    with concurrent.futures.ThreadPoolExecutor(4) as p:
+        hamtat = dict(zip(KANALER, p.map(lambda k: kanal(k[1]), KANALER.values())))
+    idag = datetime.date.today().isoformat()
+    for k, (f, v, vs) in hamtat.items():
+        print(f"{KANALER[k][0]:<15} {f:>5} följare {v:>7} visningar {len(vs):>4} videor")
+    if "--till" in sys.argv:
+        fil = sys.argv[sys.argv.index("--till") + 1]
+        gammal = json.load(open(fil)) if os.path.exists(fil) else {}
+        return json.dump(uppdatera(gammal, hamtat, idag), open(fil, "w"), ensure_ascii=False)
+    from feedback import REPO, mutate
+    if subprocess.run(["gh", "api", f"repos/{REPO}/contents/statistik.json?ref=data"], capture_output=True).returncode:   # första gången
+        subprocess.run(["gh", "api", "-X", "PUT", f"repos/{REPO}/contents/statistik.json", "-f", "message=statistik.json", "-f", "branch=data", "-f", "content=e30K"], check=True, capture_output=True)
+
+    def skriv(d):
+        ny = uppdatera(d, hamtat, idag)
+        d.clear()
+        d.update(ny)
+    mutate("statistik", skriv, f"statistik {idag}")
+
+
+if __name__ == "__main__":
+    main()
