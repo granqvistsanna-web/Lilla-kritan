@@ -1,14 +1,6 @@
 {
- "at": 1798033222,
+ "at": 1798033287,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-t-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1798031169,
-   "start": 1798031169,
-   "slut": 1798031506,
-   "kod": 0
-  },
   {
    "text": "tre2.sh",
    "vad": "render",
@@ -151,7 +143,9 @@
    "text": "rendera-slut-is.sh",
    "vad": "render",
    "koad": 1798033114,
-   "start": 1798033114
+   "start": 1798033114,
+   "slut": 1798033286,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
