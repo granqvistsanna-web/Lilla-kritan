@@ -1,5 +1,5 @@
 {
- "at": 1798065065,
+ "at": 1798065083,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -152,6 +152,11 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798064785
+  },
+  {
+   "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798065082
   }
  ]
 }
