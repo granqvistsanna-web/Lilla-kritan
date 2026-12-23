@@ -19262,10 +19262,12 @@
   "duration": 1541.7,
   "rendered": "2026-12-22 19:19 (översatt mix ur godkända filmer, inga nya röster; titel, text och miniatyr klara)",
   "file": "produktion/youtube/mix/on-the-farm-mix-en/on-the-farm-mix-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "On the Farm (engelska mixen, 26 min)",
   "approved": 1797964884263,
-  "final": true
+  "final": true,
+  "publish": "2027-01-10 09:00",
+  "youtube": "https://youtu.be/ukd9CxqY3Sk"
  },
  "MIX-tiergeschichten-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-tiergeschichten-2-de-1222-1920.mp4",
