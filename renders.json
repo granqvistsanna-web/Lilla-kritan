@@ -1,5 +1,5 @@
 {
- "at": 1798026527,
+ "at": 1798026588,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -15,14 +15,6 @@
    "koad": 1798021989,
    "start": 1798022425,
    "slut": 1798024383,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-ae-recept-3",
-   "vad": "sätter ihop",
-   "koad": 1798022460,
-   "start": 1798022641,
-   "slut": 1798023811,
    "kod": 0
   },
   {
@@ -137,7 +129,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2/fframes",
    "vad": "sätter ihop",
    "koad": 1798025337,
-   "start": 1798025961
+   "start": 1798025961,
+   "slut": 1798026587,
+   "kod": 0
   },
   {
    "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
