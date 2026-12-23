@@ -1,5 +1,5 @@
 {
- "at": 1798033339,
+ "at": 1798033362,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -123,11 +123,6 @@
    "start": 1798033017,
    "slut": 1798033057,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-q-recept-3/abc-q-recept-3.mp4",
-   "vad": "render",
-   "koad": 1798033057
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
