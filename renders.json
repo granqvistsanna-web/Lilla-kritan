@@ -1,5 +1,5 @@
 {
- "at": 1798058194,
+ "at": 1798058226,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -68,14 +68,6 @@
    "koad": 1798055464
   },
   {
-   "text": "produktion/youtube/mix/gissa-ljudet-hemma/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798055472,
-   "start": 1798055472,
-   "slut": 1798055602,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/mix/godnatt-mix/intro/intro-kvall.mp4",
    "vad": "render",
    "koad": 1798055634,
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798056287,
-   "start": 1798056634
+   "start": 1798056634,
+   "slut": 1798058226,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-aa-recept-3",
