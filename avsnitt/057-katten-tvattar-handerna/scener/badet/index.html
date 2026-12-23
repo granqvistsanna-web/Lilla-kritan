@@ -79,7 +79,7 @@ const HANDDUK_POS = [HX + 520, 170, 300];
 let VID, PALL_KS, PALL_X0, PALL_Y0, STEG1;
 
 let L, G, BLINKA, TT = 0, ZOOM = 1, RAD = [], RR = {}, IDX = {}, ROSTER = [], BORTA = {}, FARG = {}, ORD = {}, DURATION = 0, PK;
-const DE = new URLSearchParams(location.search).has('de'), EN = DE || new URLSearchParams(location.search).has('en'), X = DE ? '-de' : EN ? '-en' : '';   // ?de: tyska (2026-12-13), samma som ?en med rader-de.json och -de-ljud
+const DE = new URLSearchParams(location.search).has('de'), PL = new URLSearchParams(location.search).has('pl'), EN = DE || PL || new URLSearchParams(location.search).has('en'), X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // ?de: tyska (2026-12-13), ?pl: polska (2026-12-23), samma som ?en med egna rader-json och ljud
     // ?en: engelska (rader-en.json, Shannys röst), 2026-12-04
 const SVART = 0.6;
 const LN = n => ROSTER[n - 1][1];
