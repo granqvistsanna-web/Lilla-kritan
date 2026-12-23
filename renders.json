@@ -1,5 +1,5 @@
 {
- "at": 1798021331,
+ "at": 1798021338,
  "jobb": [
   {
    "text": "bit.mjs",
@@ -76,7 +76,8 @@
   {
    "text": "ledfilm.sh",
    "vad": "render",
-   "koad": 1798020614
+   "koad": 1798020614,
+   "start": 1798021337
   },
   {
    "text": "bash rendera-nalle.sh fika-is && bash satt-ihop-is.sh",
