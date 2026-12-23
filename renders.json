@@ -1,14 +1,6 @@
 {
- "at": 1798013086,
+ "at": 1798013094,
  "jobb": [
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1797986978,
-   "start": 1797986978,
-   "slut": 1797987052,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-oe-recept-3",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film/fika-is.mp4",
    "vad": "render",
    "koad": 1798013031,
-   "start": 1798013031
+   "start": 1798013031,
+   "slut": 1798013094,
+   "kod": 0
   },
   {
    "text": "rendera-rutor.sh",
