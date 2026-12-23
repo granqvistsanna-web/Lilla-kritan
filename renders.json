@@ -1,5 +1,5 @@
 {
- "at": 1798068371,
+ "at": 1798068391,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
@@ -120,6 +120,11 @@
    "start": 1798068350,
    "slut": 1798068370,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada",
+   "vad": "förhandsvisning",
+   "koad": 1798068390
   }
  ]
 }
