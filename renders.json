@@ -1,5 +1,5 @@
 {
- "at": 1798031171,
+ "at": 1798031187,
  "jobb": [
   {
    "text": "produktion/youtube/mix/resa-mix/intro/intro.mp4",
@@ -132,6 +132,11 @@
    "vad": "förhandsvisning",
    "koad": 1798031170,
    "start": 1798031170
+  },
+  {
+   "text": "tre2.sh",
+   "vad": "render",
+   "koad": 1798031186
   }
  ]
 }
