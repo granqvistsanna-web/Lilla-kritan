@@ -1,5 +1,5 @@
 {
- "at": 1798065796,
+ "at": 1798065798,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/outro --en",
@@ -147,7 +147,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
-   "koad": 1798065238
+   "koad": 1798065238,
+   "start": 1798065796
   },
   {
    "text": "produktion/da2/dinon-sitter-fast/dinon-sitter-fast-snabb.mp4",
