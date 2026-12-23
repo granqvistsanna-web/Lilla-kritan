@@ -19445,5 +19445,36 @@
   "file": "avsnitt/109-vad-gor-algen/storyboard/animatik.mp4",
   "status": "pagar",
   "name": "Vad gör älgen?"
+ },
+ "ABC-v3-val": {
+  "stills": [
+   {
+    "label": "1 Rund: vid krukan",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-v3-val-1223-2105-1.jpg"
+   },
+   {
+    "label": "1 Rund: discot",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-v3-val-1223-2105-2.jpg"
+   },
+   {
+    "label": "2 Lång: vid krukan",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-v3-val-1223-2105-3.jpg"
+   },
+   {
+    "label": "2 Lång: discot",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-v3-val-1223-2105-4.jpg"
+   },
+   {
+    "label": "3 Står på stjärten: vid krukan",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-v3-val-1223-2105-5.jpg"
+   },
+   {
+    "label": "3 Står på stjärten: discot",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-v3-val-1223-2105-6.jpg"
+   }
+  ],
+  "rendered": "2026-12-23 21:05 (Välj val 1, 2 eller 3. Filmen byggs om när du har valt.)",
+  "status": "granska",
+  "name": "ABC V: vilken val?"
  }
 }
