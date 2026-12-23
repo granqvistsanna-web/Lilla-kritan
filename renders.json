@@ -1,14 +1,6 @@
 {
- "at": 1798068393,
+ "at": 1798068406,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798067269,
-   "start": 1798067269,
-   "slut": 1798067438,
-   "kod": 0
-  },
   {
    "text": "rorelsekoll.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "förhandsvisning",
    "koad": 1798068390,
-   "start": 1798068391
+   "start": 1798068391,
+   "slut": 1798068405,
+   "kod": 0
   }
  ]
 }
