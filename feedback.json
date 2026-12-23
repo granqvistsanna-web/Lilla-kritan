@@ -27141,9 +27141,10 @@
   "sec": 144,
   "tags": [],
   "note": "man lagar ju ofta inte soppa i en wokpanna",
-  "fixed": false,
+  "fixed": true,
   "at": 1798054273736,
-  "render": "2026-12-23 14:26 (W-märket säger v, v i alla toner (Malin säger Dubbel-ve). Lyssna: låter det som v och inte ve?)"
+  "render": "2026-12-23 14:26 (W-märket säger v, v i alla toner (Malin säger Dubbel-ve). Lyssna: låter det som v och inte ve?)",
+  "fixedAt": 1798069106940
  },
  "gnalu3tzwamy0j3kof": {
   "ep": "ABC-w3",
@@ -27151,9 +27152,10 @@
   "sec": 165,
   "tags": [],
   "note": "polish eyepalcement",
-  "fixed": false,
+  "fixed": true,
   "at": 1798054289007,
-  "render": "2026-12-23 14:26 (W-märket säger v, v i alla toner (Malin säger Dubbel-ve). Lyssna: låter det som v och inte ve?)"
+  "render": "2026-12-23 14:26 (W-märket säger v, v i alla toner (Malin säger Dubbel-ve). Lyssna: låter det som v och inte ve?)",
+  "fixedAt": 1798069106940
  },
  "2lrzleat06my0j3sxr": {
   "ep": "ABC-w3",
@@ -27161,9 +27163,10 @@
   "sec": 165,
   "tags": [],
   "note": "are there more common words on w?",
-  "fixed": false,
+  "fixed": true,
   "at": 1798054299711,
-  "render": "2026-12-23 14:26 (W-märket säger v, v i alla toner (Malin säger Dubbel-ve). Lyssna: låter det som v och inte ve?)"
+  "render": "2026-12-23 14:26 (W-märket säger v, v i alla toner (Malin säger Dubbel-ve). Lyssna: låter det som v och inte ve?)",
+  "fixedAt": 1798069106940
  },
  "uiabh2ow8nmy0j4w3g": {
   "ep": "ABC-w3",
@@ -27171,9 +27174,10 @@
   "sec": 165,
   "tags": [],
   "note": "maybe wienerbröd, wasabi, windsurfing",
-  "fixed": false,
+  "fixed": true,
   "at": 1798054350460,
-  "render": "2026-12-23 14:26 (W-märket säger v, v i alla toner (Malin säger Dubbel-ve). Lyssna: låter det som v och inte ve?)"
+  "render": "2026-12-23 14:26 (W-märket säger v, v i alla toner (Malin säger Dubbel-ve). Lyssna: låter det som v och inte ve?)",
+  "fixedAt": 1798069106940
  },
  "w3uj9k4hzhmy0j5ykr": {
   "ep": "ABC-q3",
@@ -27181,9 +27185,10 @@
   "sec": 70,
   "tags": [],
   "note": "• Quinoa\n• Quiche\n\nmaybe more commor words the bird and animals are very rare",
-  "fixed": false,
+  "fixed": true,
   "at": 1798054400331,
-  "render": "2026-12-23 14:21 (Fågeln flyger på riktigt nu: hukar, lyfter med vingslag, flyger i en lugn båge över quokkan och landar mjukt på quilten med vingarna ihop. Den långa stjärten följer efter. Från ca 2:21. Repliker och tider som förut.)"
+  "render": "2026-12-23 14:21 (Fågeln flyger på riktigt nu: hukar, lyfter med vingslag, flyger i en lugn båge över quokkan och landar mjukt på quilten med vingarna ihop. Den långa stjärten följer efter. Från ca 2:21. Repliker och tider som förut.)",
+  "fixedAt": 1798069106940
  },
  "db0xozjc8amy0j8go5": {
   "ep": "ABC-u3",
@@ -27327,9 +27332,10 @@
   "sec": 113,
   "tags": [],
   "note": "make whale look more like real whale",
-  "fixed": false,
+  "fixed": true,
   "at": 1798055414522,
-  "render": "2026-12-23 11:07 (förhandsvisning, ny musik)"
+  "render": "2026-12-23 11:07 (förhandsvisning, ny musik)",
+  "fixedAt": 1798069106940
  },
  "yirlbx918omy0nmkx2": {
   "ep": "mix-godnatt",
@@ -27570,8 +27576,9 @@
   "sec": 151,
   "tags": [],
   "note": "Feedback dinoland-2 Dinoland 2: Dinon sitter fast (renderad 2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar))\n- 0:09 polsih runing and jumping, maybe add another camera angle\n- 0:16 polish fall and improve\n- 0:22 add some dirt to shake off\n- 0:35 improve trying efforts to jump up and climb up\n- 0:35 a bit more distressed look on face\n- 1:00 cab yellow dino walk not only jump?\n- 1:22 yellow move out of frame and come back with green frut in mouth\n- 1:33 make sure grass dont overlay assets\n\n```lk-lokal\n{\"feedback\":{\"l24txoik3omy0pwqc6\":{\"ep\":\"dinoland-2\",\"time\":\"0:09\",\"sec\":9,\"tags\":[],\"note\":\"polsih runing and jumping, maybe add another camera angle\",\"fixed\":false,\"at\":1798065727062,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"3c658fbd00my0px21x\":{\"ep\":\"dinoland-2\",\"time\":\"0:16\",\"sec\":16,\"tags\":[],\"note\":\"polish fall and improve\",\"fixed\":false,\"at\":1798065742245,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"r5duhvmhrdmy0pxcq9\":{\"ep\":\"dinoland-2\",\"time\":\"0:22\",\"sec\":22,\"tags\":[],\"note\":\"add some dirt to shake off\",\"fixed\":false,\"at\":1798065756081,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"9nfm1agxk3my0pxxwc\":{\"ep\":\"dinoland-2\",\"time\":\"0:35\",\"sec\":35,\"tags\":[],\"note\":\"improve trying efforts to jump up and climb up\",\"fixed\":false,\"at\":1798065783516,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"n5ax1udsyfmy0py40y\":{\"ep\":\"dinoland-2\",\"time\":\"0:35\",\"sec\":35,\"tags\":[],\"note\":\"a bit more distressed look on face\",\"fixed\":false,\"at\":1798065791458,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"a81y6kmex1my0pyjer\":{\"ep\":\"dinoland-2\",\"time\":\"1:00\",\"sec\":60,\"tags\":[],\"note\":\"cab yellow dino walk not only jump?\",\"fixed\":false,\"at\":1798065811395,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"kzme3cxlwsmy0pz4k0\":{\"ep\":\"dinoland-2\",\"time\":\"1:22\",\"sec\":82,\"tags\":[],\"note\":\"yellow move out of frame and come back with green frut in mouth\",\"fixed\":false,\"at\":1798065838800,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"},\"8jajwsjt2ymy0pzg1p\":{\"ep\":\"dinoland-2\",\"time\":\"1:33\",\"sec\":93,\"tags\":[],\"note\":\"make sure grass dont overlay assets\",\"fixed\":false,\"at\":1798065853693,\"render\":\"2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)\"}},\"videos\":{}}\n```",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065870233,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798069106940
  }
 }
