@@ -1,5 +1,5 @@
 {
- "at": 1798061023,
+ "at": 1798061148,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -177,11 +177,6 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2",
    "vad": "render",
    "koad": 1798059482
-  },
-  {
-   "text": "ark.mjs",
-   "vad": "render",
-   "koad": 1798060067
   },
   {
    "text": "produktion/youtube/alfabet/abc-v-recept-3/abc-v-recept-3.mp4",
