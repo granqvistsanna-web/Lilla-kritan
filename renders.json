@@ -1,14 +1,6 @@
 {
- "at": 1798014478,
+ "at": 1798014578,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798012286,
-   "start": 1798012286,
-   "slut": 1798012342,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "rendera-slut-is.sh",
    "vad": "render",
    "koad": 1798014364,
-   "start": 1798014364
+   "start": 1798014364,
+   "slut": 1798014577,
+   "kod": 0
   },
   {
    "text": "sakfilm.mjs",
