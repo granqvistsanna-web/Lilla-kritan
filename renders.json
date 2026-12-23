@@ -1,5 +1,5 @@
 {
- "at": 1798021621,
+ "at": 1798021622,
  "jobb": [
   {
    "text": "sista.sh",
@@ -131,6 +131,12 @@
    "vad": "sätter ihop",
    "koad": 1798021613,
    "start": 1798021613
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1798021620,
+   "start": 1798021620
   }
  ]
 }
