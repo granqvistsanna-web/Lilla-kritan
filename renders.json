@@ -1,5 +1,5 @@
 {
- "at": 1798068917,
+ "at": 1798068923,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -7,14 +7,6 @@
    "koad": 1798068459,
    "start": 1798068459,
    "slut": 1798068684,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "render",
-   "koad": 1798068561,
-   "start": 1798068591,
-   "slut": 1798068603,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
    "vad": "render",
    "koad": 1798068853,
-   "start": 1798068853
+   "start": 1798068853,
+   "slut": 1798068922,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
