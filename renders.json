@@ -1,5 +1,5 @@
 {
- "at": 1798033750,
+ "at": 1798033752,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -146,6 +146,12 @@
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-5.mp4",
    "vad": "render",
    "koad": 1798033673
+  },
+  {
+   "text": "avsnitt/107-bussen-till-djungeln/film/prov-fyra-stopp-ljud.mp4",
+   "vad": "render",
+   "koad": 1798033750,
+   "start": 1798033750
   }
  ]
 }
