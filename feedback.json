@@ -26866,9 +26866,10 @@
   "sec": 19,
   "tags": [],
   "note": "improve y y sound by louise, dont sound like y",
-  "fixed": false,
+  "fixed": true,
   "at": 1798024530419,
-  "render": "2026-12-23 11:57 (hinken är det nya felet, ny musik, tempot som förut)"
+  "render": "2026-12-23 11:57 (hinken är det nya felet, ny musik, tempot som förut)",
+  "fixedAt": 1798058862253
  },
  "5gc4mv26damy01ef0s": {
   "ep": "ABC-y3",
