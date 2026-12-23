@@ -1,5 +1,5 @@
 {
- "at": 1798025572,
+ "at": 1798025702,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -152,11 +152,6 @@
    "text": "film.mjs",
    "vad": "render",
    "koad": 1798025186
-  },
-  {
-   "text": "produktion/mesh-prov.mp4",
-   "vad": "render",
-   "koad": 1798025278
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/fframes",
