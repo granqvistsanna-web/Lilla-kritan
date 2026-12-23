@@ -1,5 +1,5 @@
 {
- "at": 1798035276,
+ "at": 1798035759,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -7,14 +7,6 @@
    "koad": 1798031802,
    "start": 1798033775,
    "slut": 1798033784,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
-   "vad": "render",
-   "koad": 1798032278,
-   "start": 1798033288,
-   "slut": 1798033648,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
    "vad": "render",
    "koad": 1798035274,
-   "start": 1798035274
+   "start": 1798035274,
+   "slut": 1798035758,
+   "kod": 0
   }
  ]
 }
