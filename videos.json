@@ -18898,9 +18898,11 @@
   "duration": 26.2,
   "rendered": "2026-12-18 07:58",
   "file": "avsnitt/087-flygplanet/shorts/01-refrangen-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Flygplanet: refrängen (stående)",
-  "approved": 1797590051056
+  "approved": 1797590051056,
+  "publish": "2027-01-08 17:00",
+  "youtube": "https://youtube.com/shorts/ACQ7hH2QMys"
  },
  "JP-short-082-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-082-1-staende-1218-0759.mp4",
