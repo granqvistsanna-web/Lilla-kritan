@@ -1,14 +1,6 @@
 {
- "at": 1798024284,
+ "at": 1798024353,
  "jobb": [
-  {
-   "text": "k.sh",
-   "vad": "render",
-   "koad": 1798021517,
-   "start": 1798021714,
-   "slut": 1798021937,
-   "kod": 0
-  },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs",
    "vad": "förhandsvisning",
@@ -109,12 +101,15 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798022793,
-   "start": 1798024121
+   "start": 1798024121,
+   "slut": 1798024352,
+   "kod": 0
   },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2.mp4",
    "vad": "render",
-   "koad": 1798023083
+   "koad": 1798023083,
+   "start": 1798024352
   },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes",
