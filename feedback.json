@@ -26855,9 +26855,10 @@
   "sec": 16,
   "tags": [],
   "note": "remove sträcker upp armarna",
-  "fixed": false,
+  "fixed": true,
   "at": 1798024509886,
-  "render": "2026-12-23 11:57 (hinken är det nya felet, ny musik, tempot som förut)"
+  "render": "2026-12-23 11:57 (hinken är det nya felet, ny musik, tempot som förut)",
+  "fixedAt": 1798058680832
  },
  "mk4gsg1xqbmy01dqsz": {
   "ep": "ABC-y3",
@@ -26875,9 +26876,10 @@
   "sec": 39,
   "tags": [],
   "note": "yllenystan säger man ju inte riktigt",
-  "fixed": false,
+  "fixed": true,
   "at": 1798024561804,
-  "render": "2026-12-23 11:57 (hinken är det nya felet, ny musik, tempot som förut)"
+  "render": "2026-12-23 11:57 (hinken är det nya felet, ny musik, tempot som förut)",
+  "fixedAt": 1798058680832
  },
  "sms1x8c73qmy01f2t7": {
   "ep": "ABC-y3",
@@ -26885,9 +26887,10 @@
   "sec": 54,
   "tags": [],
   "note": "snögubbe börjar ju inte på y?",
-  "fixed": false,
+  "fixed": true,
   "at": 1798024592635,
-  "render": "2026-12-23 11:57 (hinken är det nya felet, ny musik, tempot som förut)"
+  "render": "2026-12-23 11:57 (hinken är det nya felet, ny musik, tempot som förut)",
+  "fixedAt": 1798058680832
  },
  "fbm8z8l4vhmy01fxdf": {
   "ep": "ABC-y3",
@@ -26895,9 +26898,10 @@
   "sec": 121,
   "tags": [],
   "note": "man brukar väl säga ullmössa",
-  "fixed": false,
+  "fixed": true,
   "at": 1798024632243,
-  "render": "2026-12-23 11:57 (hinken är det nya felet, ny musik, tempot som förut)"
+  "render": "2026-12-23 11:57 (hinken är det nya felet, ny musik, tempot som förut)",
+  "fixedAt": 1798058680832
  },
  "gnoyoml5xxmy01h0v6": {
   "ep": "ABC-aa3",
