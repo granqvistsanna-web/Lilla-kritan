@@ -1,5 +1,5 @@
 {
- "at": 1798013047,
+ "at": 1798013049,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
@@ -135,7 +135,8 @@
   {
    "text": "rendera-rutor.sh",
    "vad": "render",
-   "koad": 1798013047
+   "koad": 1798013047,
+   "start": 1798013047
   },
   {
    "text": "rendera-rutor.sh",
