@@ -1,5 +1,5 @@
 {
- "at": 1798053950,
+ "at": 1798053980,
  "jobb": [
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-5.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798033673,
    "start": 1798033794,
    "slut": 1798035041,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument.mp4",
-   "vad": "render",
-   "koad": 1798034668,
-   "start": 1798034668,
-   "slut": 1798034960,
    "kod": 0
   },
   {
@@ -161,7 +153,9 @@
    "text": "avsnitt/058-pandan-leker-ute/scener/lekplatsen",
    "vad": "kort bit",
    "koad": 1798053948,
-   "start": 1798053948
+   "start": 1798053948,
+   "slut": 1798053980,
+   "kod": 0
   }
  ]
 }
