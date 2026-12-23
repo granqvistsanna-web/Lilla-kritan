@@ -27367,9 +27367,10 @@
   "sec": 9,
   "tags": [],
   "note": "polsih runing and jumping, maybe add another camera angle",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065727062,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  },
  "3c658fbd00my0px21x": {
   "ep": "dinoland-2",
@@ -27377,9 +27378,10 @@
   "sec": 16,
   "tags": [],
   "note": "polish fall and improve",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065742245,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  },
  "r5duhvmhrdmy0pxcq9": {
   "ep": "dinoland-2",
@@ -27387,9 +27389,10 @@
   "sec": 22,
   "tags": [],
   "note": "add some dirt to shake off",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065756081,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  },
  "9nfm1agxk3my0pxxwc": {
   "ep": "dinoland-2",
@@ -27397,9 +27400,10 @@
   "sec": 35,
   "tags": [],
   "note": "improve trying efforts to jump up and climb up",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065783516,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  },
  "n5ax1udsyfmy0py40y": {
   "ep": "dinoland-2",
@@ -27407,9 +27411,10 @@
   "sec": 35,
   "tags": [],
   "note": "a bit more distressed look on face",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065791458,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  },
  "a81y6kmex1my0pyjer": {
   "ep": "dinoland-2",
@@ -27417,9 +27422,10 @@
   "sec": 60,
   "tags": [],
   "note": "cab yellow dino walk not only jump?",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065811395,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  },
  "kzme3cxlwsmy0pz4k0": {
   "ep": "dinoland-2",
@@ -27427,9 +27433,10 @@
   "sec": 82,
   "tags": [],
   "note": "yellow move out of frame and come back with green frut in mouth",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065838800,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  },
  "8jajwsjt2ymy0pzg1p": {
   "ep": "dinoland-2",
@@ -27437,9 +27444,10 @@
   "sec": 93,
   "tags": [],
   "note": "make sure grass dont overlay assets",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065853693,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  },
  "hymnb8kilimy0q15yq": {
   "ep": "dinoland-2",
@@ -27447,9 +27455,10 @@
   "sec": 124,
   "tags": [],
   "note": "improve drawing stock",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065933938,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  },
  "kjtl65x0mimy0q0xud": {
   "ep": "dinoland-2",
@@ -27457,9 +27466,10 @@
   "sec": 161,
   "tags": [],
   "note": "polish stockar make look more real",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065923413,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  },
  "ggpbx74u3dmy0q06bu": {
   "ep": "dinoland-2",
@@ -27467,9 +27477,10 @@
   "sec": 178,
   "tags": [],
   "note": "make sure mouth dont overlay yellow dino",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065887754,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  },
  "f9vyklz8dimy0q0cak": {
   "ep": "dinoland-2",
@@ -27477,9 +27488,10 @@
   "sec": 178,
   "tags": [],
   "note": "should yellow dino be a bit smaller",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065895484,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  },
  "tcs5rzdva5my0q0nid": {
   "ep": "dinoland-2",
@@ -27487,8 +27499,9 @@
   "sec": 208,
   "tags": [],
   "note": "improve dino no opacity",
-  "fixed": false,
+  "fixed": true,
   "at": 1798065910021,
-  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)"
+  "render": "2026-12-23 23:41 (grovfilm, snabbrenderad, QA inte klar)",
+  "fixedAt": 1798067420260
  }
 }
