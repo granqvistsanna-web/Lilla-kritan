@@ -1,5 +1,5 @@
 {
- "at": 1798035103,
+ "at": 1798035274,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -31,14 +31,6 @@
    "koad": 1798033221,
    "start": 1798034082,
    "slut": 1798034351,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-aa-recept-3/../satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798033301,
-   "start": 1798033301,
-   "slut": 1798033380,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument-en.mp4",
    "vad": "render",
    "koad": 1798034961,
-   "start": 1798034961
+   "start": 1798034961,
+   "slut": 1798035274,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-5.mp4",
