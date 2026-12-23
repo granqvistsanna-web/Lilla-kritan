@@ -1,14 +1,6 @@
 {
- "at": 1798055526,
+ "at": 1798055602,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/lekplatsen/gunga",
-   "vad": "render",
-   "koad": 1798053483,
-   "start": 1798053483,
-   "slut": 1798053520,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/kudde",
    "vad": "render",
@@ -181,7 +173,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798055472,
-   "start": 1798055472
+   "start": 1798055472,
+   "slut": 1798055602,
+   "kod": 0
   },
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4",
