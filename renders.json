@@ -1,14 +1,6 @@
 {
- "at": 1797988244,
+ "at": 1797988265,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-aa-recept-3",
-   "vad": "kort bit",
-   "koad": 1797986975,
-   "start": 1797986975,
-   "slut": 1797986990,
-   "kod": 0
-  },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1797988204,
-   "start": 1797988204
+   "start": 1797988204,
+   "slut": 1797988265,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
