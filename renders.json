@@ -1,5 +1,5 @@
 {
- "at": 1798064485,
+ "at": 1798064600,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -173,11 +173,6 @@
    "koad": 1798059482
   },
   {
-   "text": "produktion/youtube/alfabet/abc-v-recept-3/abc-v-recept-3.mp4",
-   "vad": "render",
-   "koad": 1798060211
-  },
-  {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798060564
@@ -207,11 +202,6 @@
    "text": "avsnitt/105-blunda-blunda/fframes",
    "vad": "render",
    "koad": 1798063196
-  },
-  {
-   "text": "produktion/da2/dinon-sitter-fast",
-   "vad": "förhandsvisning",
-   "koad": 1798063257
   },
   {
    "text": "still2.sh",
