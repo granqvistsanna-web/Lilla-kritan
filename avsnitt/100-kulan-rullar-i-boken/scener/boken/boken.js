@@ -46,7 +46,7 @@ const traUv = rot => { rot.updateMatrixWorld(true); const inv = rot.matrixWorld.
 const { kort } = kortmotor(scen, null, { kskugga: ['70,52,30', 0.34, 0.12], mjuk: true });
 const LAND_ = await landet(scen, kort, { back: true, neutral: true });   // neutral botten och horisont, inget grönt (Sanna 2026-12-23)   // bäcken slingrar sig från kameran under bron (XB) till horisonten
 const TX = -0.12, TY = Y0 + 2.25, TZ = -3.0;
-const TITEL = await titeln(scen, 'Kulan rullar', 0.44, '#E5302A', 3); TITEL.G.position.set(TX, TY, TZ);
+const TITEL = await titeln(scen, RM.ENG ? 'The Rolling Ball' : 'Kulan rullar', 0.44, '#E5302A', 3); TITEL.G.position.set(TX, TY, TZ);
 
 // ---- 3D-sakerna ----
 // rutschkanan (gul, en färg, ingen vit kant): stege, plattform, en ränna som böjer ner till en kort fot. Kulan rullar i rännan (z = KZ)

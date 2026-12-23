@@ -12,11 +12,16 @@ const NYA = { 2: ['02-solen-gar-ner-pa-garden', 2.92, 'Titta, solen går ner på
 // hönan och kycklingarna (Sanna 2026-12-17 kväll: "add another animal a höna with chicks and more stars to count"), en tagning (v4) i produktion/ljud-original/roster/god-natt-bondgarden-i-boken/honan/
 const HONAN = [['41-hej-honan', 2.80, 'Och där är hönan. Hej, hönan.'], ['42-kycklingarna', 2.20, 'Och där är kycklingarna. Pip, pip!'],
   ['43-under-vingen', 3.97, 'Kycklingarna kryper in under hönans vinge. Så varmt.'], ['44-god-natt-honan', 2.52, 'God natt, hönan. God natt, kycklingarna.']];
-export const ROST = [...R0.map(r => NYA[+r[0].slice(0, 2)] ?? r), ...HONAN];
+const ROST_SV = [...R0.map(r => NYA[+r[0].slice(0, 2)] ?? r), ...HONAN];
+// EN: engelska (?en i sidan, EN=1 i node): Shannys längder i rostdata-en.mjs (samma ordning, ur en/rost.txt), 2026-12-23
+const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+const LUFT = nr => EN && L(nr) < ROST_SV[N(nr) - 1][1] ? 0.3 : 0;   // lite mer luft där Shanny är kortare än Malin (0,3: godnattsagan ska inte få långa pauser)
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1, L = nr => ROST[N(nr) - 1][1];
-export const TAL = [0.34, 0.66, 1.50, 2.06, 2.70, 3.30, 3.90, 4.46];   // en … åtta i 25-atta-stjarnor (teckentiderna i honan/tagning-1.json)
+export const ENG = EN;   // inte EN: uppslag.js lägger annars på sin egen luft (PAUS_EN) en gång till
+export const TAL = EN ? [0.05, 0.84, 1.70, 2.65, 3.57, 4.25, 4.80, 5.50] : [0.34, 0.66, 1.50, 2.06, 2.70, 3.30, 3.90, 4.46];   // en … åtta i 25-atta-stjarnor (teckentiderna i honan/tagning-1.json)
 // rad(id, replikens start, luften efter, ljud, nr): längden följer repliken
-const rad = (id, s, luft, ljud = [], nr = id) => ({ id, d: s + L(nr) + luft, malin: [[N(nr), s]], ljud });
+const rad = (id, s, luft, ljud = [], nr = id) => ({ id, d: s + L(nr) + luft + LUFT(nr), malin: [[N(nr), s]], ljud });
 const tyst = (id, d, ljud = []) => ({ id, d, ljud });
 // inget klickljud när lampan släcks, och Malin säger inte "Klick." (Sanna 2026-12-18: "remove klick")
 const TINDRA = ['tindra/tindra-2', 0.2, 0.4];

@@ -14,6 +14,7 @@ export const KORTEN = ['star', 'hej', 'kanna', 'vattna', 'bort', 'vand', 'ga', '
 export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
 export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
 export const EN = DE || PL || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ENG = EN && !DE && !PL;   // engelska: Shannys längder i rostdata-en.mjs, 2026-12-23
 // Malins repliker: [fil, längd i s, text], uppmätta med ffprobe (v4, 2026-12-13; tretton omtagna i tagning 4 efter feedback 1). 10 och 32 används två gånger
 const ROST_SV = [
   ['01-en-bok', 1.03, 'En bok!'],
@@ -63,7 +64,7 @@ const ROST_SV = [
   ['40-hej-da-faglarna', 1.15, 'Hej då, fåglarna!'],
   ['41-hej-da-leoparden', 2.29, 'Och hej då, leoparden! Vi ses!'],
 ];
-export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : DE ? (await import('./rostdata-de.mjs')).ROST : ROST_SV;
+export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : DE ? (await import('./rostdata-de.mjs')).ROST : ENG ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1;
 export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
@@ -78,9 +79,11 @@ const S = 'spinn-gullig/spinn-gullig-', LEO = (n, s, v = 0.7) => ['leo/leo-' + n
 // "Policzmy! Jedna, dwie, trzy, cztery, pięć." (talens början efter varje paus: 0,91 1,73 2,51 3,19 3,94)
 // DE (silencedetect + whisper på Mamas filer, 2026-12-16): "Raus mit der Möhre … und rein in die Schubkarre!" (ner = "und rein" 1,43);
 // "Wir zählen! Eins… zwei… drei… vier… fünf!" (talen 1,26 2,26 3,38 4,35 5,25)
-export const ORD32 = DE ? { upp: 0.05, ner: 1.43 } : PL ? { upp: 0.05, ner: 1.64 } : { upp: 0.04, ner: 1.23 }, TAL = DE ? [1.26, 2.26, 3.38, 4.35, 5.25] : PL ? [0.91, 1.73, 2.51, 3.19, 3.94] : [1.12, 1.69, 2.32, 2.87, 3.42];
+// ENG (whisper dtw + silencedetect på Shannys filer, 2026-12-23): "Up comes the carrot… and into the wheelbarrow!" (ner = "into" 1,6),
+// "Let's count! One, two, three, four, five.", "blue" 0,25, "red" 1,7, "can't grow big" 2,8
+export const ORD32 = DE ? { upp: 0.05, ner: 1.43 } : PL ? { upp: 0.05, ner: 1.64 } : ENG ? { upp: 0.05, ner: 1.6 } : { upp: 0.04, ner: 1.23 }, TAL = DE ? [1.26, 2.26, 3.38, 4.35, 5.25] : PL ? [0.91, 1.73, 2.51, 3.19, 3.94] : ENG ? [1.30, 2.17, 3.07, 3.78, 4.46] : [1.12, 1.69, 2.32, 2.87, 3.42];
 // rad 16a: när fåglarna skuttar på sin färg (blå, röd) och rad 18: när blasten börjar sjunka ("hinner inte växa" / "nie urosną"); PL: "czerwony" börjar 1,42, "nie urosną" ca 1,85
-export const NAMN16 = DE ? [0.28, 1.62] : PL ? [0.25, 1.45] : [0.25, 1.6], ORD18 = DE ? 2.0 : PL ? 1.7 : 2.3;   // DE: "blauer" 0,28, "roter" 1,62, "nicht groß" 2,0
+export const NAMN16 = DE ? [0.28, 1.62] : PL ? [0.25, 1.45] : ENG ? [0.25, 1.7] : [0.25, 1.6], ORD18 = DE ? 2.0 : PL ? 1.7 : ENG ? 2.8 : 2.3;   // DE: "blauer" 0,28, "roter" 1,62, "nicht groß" 2,0
 // rad 04: när spaden, krattan och kannan lyfts fram, s in i raden (Sanna 2026-12-13, 0:15)
 export const SAK = [3.6, 5.6, 7.6];
 const PICK = (s, v = 0.45) => ['pick/pick-1', s, v];
@@ -149,5 +152,8 @@ export const RADER = [
   { id: '42', d: 7.75, plats: 'Boken stängs', ljud: [['prassel-tyg/prassel-tyg-1', 0.8, 0.5], ['landa-mjuk/landa-mjuk-1', 1.3, 0.35], ...[1, 2, 3].map(i => [`hopp-mjuk/hopp-mjuk-${i}`, 1.8 + 0.45 * i, 0.35]), [S + '7', 3.7, 0.8]],
     ljudtext: 'prassel-tyg, landa-mjuk, hopp-mjuk × 3, spinn-gullig-7, musik E', bild: 'Som 077: korten ner, pärmen stängs, leoparden skuttar in framför boken och vinkar, kritirisen', s: { vy: 'bord', parm: 0, kort: 0, leo: null, fagel: null } },
 ];
+// ENG: bara engelska (inte tyska och polska): 0,6 s extra luft bara där Shannys replik är kortare än Malins (som 077), 2026-12-23
+if (ENG) for (const r of RADER) { r.enPaus = (r.malin || []).some(([n]) => ROST[n - 1][1] < ROST_SV[n - 1][1]) ? 0.6 : 0;
+  r.ljud = r.ljud?.map(([f, ...v]) => [f === S + '8c' ? 'spinn-gullig-en/spinn-gullig-8c' : f, ...v]); }   // "Bye-bye!"
 // arv: varje rad tar det förra lägets värden och ändrar bara sina egna
 for (let i = 0, f = {}; i < RADER.length; i++) { RADER[i].s = f = { ...f, ...RADER[i].s }; }

@@ -200,7 +200,7 @@ function bubblan(t) { const u = t - S('16v') - 0.3; BUBBLA.visible = u > 0 && u 
 
 // ---- himlen vid t ----
 const studs = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2;   // Kritans musiks inkomst (087)
-const TITEL = await Promise.all([['God natt,', 3.15], ['bondgården', 2.6]].map(async ([s, y]) => { const T = await titeln(scen, s, 0.44, '#4B4BB0', 3); T.G.position.set(-0.2, y, -3); return T; }));
+const TITEL = await Promise.all((RM.ENG ? [['Good Night,', 3.15], ['Farm', 2.6]] : [['God natt,', 3.15], ['bondgården', 2.6]]).map(async ([s, y]) => { const T = await titeln(scen, s, 0.44, '#4B4BB0', 3); T.G.position.set(-0.2, y, -3); return T; }));
 const BAS = C3('#fff');
 function natten(t) { const s = steg(t);
   mellan(HIMMEL, s, (p, q, k) => ['a', 'b', 'c'].forEach((n, i) => HMAT.uniforms[n].value.copy(p[i]).lerp(q[i], k)));

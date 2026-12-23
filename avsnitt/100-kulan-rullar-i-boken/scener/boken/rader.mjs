@@ -7,7 +7,7 @@
 //       "Klockan ringer! Ding, ding!" i närbild. "Plopp! Rakt i hinken." (20) utgår: klockan kommer i samma ögonblick som bollen landar
 //   34  kritringen sluter sig runt kulan i stället för att boken stängs
 import * as SB from '../../storyboard/rader.mjs';
-export const { TITEL, ROSTMAPP, UPPSKATTAD, MATTA, ROST, N, L, TAL, FARG } = SB;
+export const { TITEL, ROSTMAPP, UPPSKATTAD, MATTA, ROST, N, L, TAL, FARG, EN: ENG } = SB;   // ENG, inte EN: uppslag.js lägger annars på sin egen luft (PAUS_EN) en gång till
 const M = (nr, s) => [N(nr), s], GLES = 1.1;
 const R = SB.RADER.map(r => ({ ...r }));
 const byt = (id, ny) => { const i = R.findIndex(r => r.id === id); R.splice(i, 1, ...[].concat(ny)); };
@@ -24,5 +24,6 @@ byt('28', { ...R.find(r => r.id === '28'), ljud: [], ljudtext: 'boing, plopp, kl
 byt('29', { ...R.find(r => r.id === '29'), ljud: [], bild: 'Hela banan, klockan klingar ut' });
 byt('33', { ...R.find(r => r.id === '33'), s: { vy: 'kulan' } });
 byt('34', { id: '34', d: 3.0, plats: 'Kulan, kritringen', ljud: [], bild: 'Kritringen sluter sig runt kulan, till svart' });
+for (const r of R) r.d += Math.max(0, ...(r.malin || []).map(([n]) => SB.LUFT(n)));   // luften ligger i radens d, så att satt-ihop.sh räknar rätt
 let s0 = {}; for (const r of R) r.s = s0 = { ...s0, ...r.s };   // vyn ärvs från raden före
 export const RADER = R;

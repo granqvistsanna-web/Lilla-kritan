@@ -6,7 +6,7 @@ export const ROSTMAPP = 'kulan-rullar-i-boken';
 export const UPPSKATTAD = false;
 export const MATTA = ['skog-lugn/skog-lugn-1', 0.12];   // mattan under hela banan, lågt (manus: Lugnt)
 // Malins repliker: [fil, längd i s, text], uppmätta med ffprobe (v4, tagning 1, 06–08 omklippta 2026-12-17). 06 (Putt!) används två gånger
-export const ROST = [
+const ROST_SV = [
   ['01-en-bok', 1.01, 'En bok!'],
   ['02-en-lang-bana', 2.14, 'Titta, en lång bana!'],
   ['03-kritan-ritar-runt', 2.98, 'Kritan ritar något runt. Vad blir det?'],
@@ -40,11 +40,17 @@ export const ROST = [
   ['31-hej-da-bollen', 1.02, 'Hej då, bollen!'],
   ['32-hej-da-kulan', 2.12, 'Och hej då, kulan! Vi ses!'],
 ];
+// EN: engelska (?en i sidan, EN=1 i node): Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs ur en/rost.txt), 2026-12-23
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+// extra luft (s) efter replik n (platsen i ROST) på engelska: 0,6 där Shanny är kortare än Malin (som 077)
+export const LUFT = n => EN && ROST[n - 1][1] < ROST_SV[n - 1][1] ? 0.6 : 0;
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1;
 export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
 // orden (whisper -ml 1 och tystnaderna, 2026-12-17)
-export const TAL = [0.06, 0.64, 1.29, 1.85, 2.50], FARG = [0.07, 0.78, 1.55, 2.25, 3.03];
+// EN: "One, two, three, four, five!" och "Red, orange, yellow, green… blue!" (whisper dtw + silencedetect, 2026-12-23)
+export const TAL = EN ? [0.05, 0.87, 1.62, 2.33, 2.95] : [0.06, 0.64, 1.29, 1.85, 2.50], FARG = EN ? [0.06, 0.81, 1.51, 2.18, 3.05] : [0.07, 0.78, 1.55, 2.25, 3.03];
 const GLES = 1.1, GISS = 3.0;   // manus: GLES 1,1 s, gisspaus 3 s
 const K = n => [`knack/knack-${n % 3 + 1}`, 0, 0.5];
 
