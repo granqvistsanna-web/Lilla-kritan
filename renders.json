@@ -1,5 +1,5 @@
 {
- "at": 1798070149,
+ "at": 1798070151,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -7,14 +7,6 @@
    "koad": 1798069367,
    "start": 1798069368,
    "slut": 1798069572,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-s-recept-3/abc-s-recept-3.mp4",
-   "vad": "render",
-   "koad": 1798069412,
-   "start": 1798069412,
-   "slut": 1798069442,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "remsa.sh",
    "vad": "render",
    "koad": 1798070147,
-   "start": 1798070147
+   "start": 1798070147,
+   "slut": 1798070149,
+   "kod": 0
   }
  ]
 }
