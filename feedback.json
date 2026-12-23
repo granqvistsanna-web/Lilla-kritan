@@ -26689,9 +26689,10 @@
   "sec": 41,
   "tags": [],
   "note": "make this ödla character look more like a lizard",
-  "fixed": false,
+  "fixed": true,
   "at": 1798015236165,
-  "render": "2026-12-23 01:38"
+  "render": "2026-12-23 01:38",
+  "fixedAt": 1798028505998
  },
  "yzsavqt9qhmy000x34": {
   "ep": "MIX-gissa-ljudet-musikinstrument",
