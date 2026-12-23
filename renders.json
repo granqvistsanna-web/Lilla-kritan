@@ -1,5 +1,5 @@
 {
- "at": 1798053837,
+ "at": 1798053895,
  "jobb": [
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-5.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798033673,
    "start": 1798033794,
    "slut": 1798035041,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798034095,
-   "start": 1798034351,
-   "slut": 1798034372,
    "kod": 0
   },
   {
@@ -128,7 +120,9 @@
    "text": "produktion/youtube/alfabet",
    "vad": "kort bit",
    "koad": 1798053687,
-   "start": 1798053687
+   "start": 1798053687,
+   "slut": 1798053894,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
