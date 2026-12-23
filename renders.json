@@ -1,5 +1,5 @@
 {
- "at": 1798019788,
+ "at": 1798019856,
  "jobb": [
   {
    "text": "rendera-is.sh",
@@ -15,14 +15,6 @@
    "koad": 1798015494,
    "start": 1798015961,
    "slut": 1798016201,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1798015783,
-   "start": 1798015783,
-   "slut": 1798015826,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798019694,
-   "start": 1798019694
+   "start": 1798019694,
+   "slut": 1798019855,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
