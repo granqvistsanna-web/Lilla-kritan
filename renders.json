@@ -1,14 +1,6 @@
 {
- "at": 1798068419,
+ "at": 1798068429,
  "jobb": [
-  {
-   "text": "ljud.mjs",
-   "vad": "render",
-   "koad": 1798067529,
-   "start": 1798067529,
-   "slut": 1798067540,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798068414,
-   "start": 1798068414
+   "start": 1798068414,
+   "slut": 1798068429,
+   "kod": 0
   }
  ]
 }
