@@ -1,5 +1,5 @@
 {
- "at": 1798062596,
+ "at": 1798062620,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -207,11 +207,6 @@
    "text": "produktion/youtube/bilderbok-intro-en/render.sh",
    "vad": "render",
    "koad": 1798061626
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798062483
   },
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken --en",
