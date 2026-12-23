@@ -1,5 +1,5 @@
 {
- "at": 1798067658,
+ "at": 1798067660,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -120,6 +120,12 @@
    "start": 1798067648,
    "slut": 1798067658,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798067659,
+   "start": 1798067659
   }
  ]
 }
