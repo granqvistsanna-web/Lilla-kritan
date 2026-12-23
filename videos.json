@@ -18933,9 +18933,11 @@
   "duration": 26.9,
   "rendered": "2026-12-18 08:11",
   "file": "avsnitt/084-ett-tva-tre/shorts/01-rakningen-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Ett, två, tre: räkningen (stående)",
-  "approved": 1797589994231
+  "approved": 1797589994231,
+  "publish": "2027-01-13 17:00",
+  "youtube": "https://youtube.com/shorts/_sH0LXmTlTA"
  },
  "JP-short-089-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-089-1-staende-1218-0834.mp4",
