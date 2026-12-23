@@ -1,5 +1,5 @@
 {
- "at": 1798053809,
+ "at": 1798053817,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
@@ -15,14 +15,6 @@
    "koad": 1798033673,
    "start": 1798033794,
    "slut": 1798035041,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798033862,
-   "start": 1798033862,
-   "slut": 1798034082,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798053619,
-   "start": 1798053635
+   "start": 1798053635,
+   "slut": 1798053816,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
