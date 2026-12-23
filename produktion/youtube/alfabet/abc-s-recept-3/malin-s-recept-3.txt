@@ -1,0 +1,53 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-s  [happy] Bokstaven Ess!
+n-hej-s  [warm] Hej på dig, Ess!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Ess?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-sal  [happy] En säl!
+p-sal-s  [warm] Säl börjar på Ess!
+n-hej-salen  [warm] Hej hej, sälen!
+n-tittar-upp  [curious] Titta, sälen tittar upp.
+n-vill-sola  [warm] Sälen vill sola.
+n-ingen-sol  [curious] Men här finns ingen sol.
+n-rita-lyser  [playful] Kritan, kan du rita något som lyser?
+n-vad-sa-du  [curious] Vad säger du, sälen?
+n-maste-s  [curious] Ska det börja på Ess?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-mane  [curious] Måne?
+p-en-mane  [surprised] Oj, en måne!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-natt  [curious] Nu blir det ju natt!
+n-somnig  [warm] Sälen blir sömnig.
+p-mane-inte  [warm] Måne börjar inte på Ess.
+p-hej-da-manen  [warm] Hej då, månen!
+p-engang  [happy] Vi provar igen!
+n-lyser-s  [playful] Något som lyser, på Ess, tack!
+p-sol  [happy] En sol!
+p-ocksa-sol  [warm] Sol börjar också på Ess!
+n-varmt  [warm] Mmm! Varmt och mysigt.
+n-solar  [warm] Nu solar sälen.
+n-tack  [happy] Tack, kritan!
+n-nagon-kommer  [curious] Titta! Någon kommer.
+p-svan  [happy] En svan!
+p-ocksa-svan  [warm] Svan börjar också på Ess!
+n-hej-svanen  [warm] Hej, svanen!
+n-hals  [curious] Titta, svanens hals!
+n-som-s  [happy] Den ser ut som ett Ess!
+n-svan-sola  [warm] Svanen vill också sola.
+n-tillsammans  [warm] Sälen och svanen solar tillsammans.
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på sälen.
+n-var-ar-salen  [curious] Var är sälen nu?
+n-dar-ar-den  [happy] Där är sälen!
+n-kritan-mane  [laughs] Ha ha! Kritan släppte ner månen!
+p-inte-s  [curious] Vilken börjar inte på Ess?
+n-tre-pa-s  [warm] Säl, sol, svan.
+p-alla-s  [happy] Alla tre börjar på Ess!
+p-nu-dansar  [happy] Nu blir det disco!
+n-salen-dansar  [happy] Titta, sälen dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

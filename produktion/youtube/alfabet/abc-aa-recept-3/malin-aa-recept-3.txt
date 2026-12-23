@@ -1,0 +1,51 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-aa  [happy] Bokstaven Å!
+n-hej-aa  [warm] Hej på dig, Å!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Å?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-asna  [happy] En åsna!
+p-asna-aa  [warm] Åsna börjar på Å!
+n-hej-asnan  [warm] Hej hej, åsnan!
+n-en-bat  [happy] Titta, en båt!
+n-vill-leka  [warm] Åsnan vill leka med båten.
+n-langt-ute  [curious] Oj! Båten är långt ute.
+n-nar-inte  [warm] Åsnan når inte.
+n-rita-hit  [playful] Kritan, kan du rita något, så att båten kommer hit?
+n-vad-sa-du  [curious] Vad säger du, åsnan?
+n-maste-aa  [curious] Ska det börja på Å?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-bil  [curious] Bil?
+p-en-bil  [surprised] Oj, en bil!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-inte-vatten  [warm] Bilen kan inte åka på vattnet!
+p-bil-inte  [warm] Bil börjar inte på Å.
+p-hej-da-bilen  [warm] Hej då, bilen!
+p-engang  [happy] Vi provar igen!
+n-till-baten  [playful] Något till båten, på Å, tack!
+p-ara  [happy] En åra!
+p-ocksa-ara  [warm] Åra börjar också på Å!
+n-ror  [happy] Åran ror båten!
+n-nu-nar  [happy] Nu når åsnan båten.
+n-tack  [happy] Tack, kritan!
+n-nagon-bor  [curious] Oj! Någon bor i vattnet.
+p-al  [happy] En ål!
+p-ocksa-al  [warm] Ål börjar också på Å!
+n-hej-alen  [warm] Hej, ålen!
+n-al-aka  [warm] Ålen vill också åka båt!
+n-tillsammans  [warm] Åsnan och ålen leker med båten.
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på åsnan.
+n-var-ar-asnan  [curious] Var är åsnan nu?
+n-dar-ar-den  [happy] Där är åsnan!
+n-kritan-bil  [laughs] Ha ha! Kritan släppte ner bilen!
+p-inte-aa  [curious] Vilken börjar inte på Å?
+n-tre-pa-aa  [warm] Åsna, åra, ål.
+p-alla-aa  [happy] Alla tre börjar på Å!
+p-nu-dansar  [happy] Nu blir det disco!
+n-asnan-dansar  [happy] Titta, åsnan dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

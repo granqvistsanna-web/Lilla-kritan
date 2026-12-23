@@ -73,14 +73,14 @@ const SAKER = {
       ['nabb', an(ell(88, 200, 80, 48)), '#D9581A', 12, 0.8],
       ['oga', an(ifyllt(228, 122, 15, 1.3)), '#3B3431', 11, 0.4]] },
   // vattenkannan: konturen, handtaget, pipen och strilmunstycket sist (frågan på strilmunstycket)
-  kanna: { platta: ['#F2C53D', 115, 400, 0.08], fraga: 'p-vad-blir', fragaVid: 'stril', lang: 'p-vattenkanna', kort: 'p-v-v-vattenkanna', berom: 'p-ocksa-vattenkanna', bild: KANNA, skuggaB: 160, skuggaFran: 1e9,
+  kanna: { platta: ['#F2C53D', 115, 360, 0.08], fraga: 'p-vad-blir', fragaVid: 'stril', lang: 'p-vattenkanna', berom: 'p-ocksa-vattenkanna', bild: KANNA, skuggaB: 160, skuggaFran: 1e9,
     streck: [['kontur', await kontur('rekvisita/vattenkanna/cut/vattenkanna', ...KANNA.slice(1)), '#1F6FB0', 15, 4.5],
       ['handtag', ka('M95 104 C92 32 192 32 190 104'), '#1F6FB0', 12, 0.7],
       ['pip', ka('M246 172 L294 136'), '#1F6FB0', 11, 0.5],
       ['stril', ka(ell(328, 116, 30, 40)), '#1F6FB0', 12, 0.7]] },
   // krukan: ingen teckning och ingen kloss, den glider in med grodden
   kruka: { bild: KRUKA, skuggaB: 135, streck: [] },
-  val: { rigg: 'valen-vilma', riggSkala: VQ, platta: ['#F6C08A', 40, 540, -0.08], fragaVid: 'blashal', fraga: 'p-vem', lang: 'p-val', kort: 'p-v-v-val', berom: 'p-val-v',
+  val: { rigg: 'valen-vilma', riggSkala: VQ, platta: ['#F6C08A', 40, 460, -0.08], fragaVid: 'blashal', fraga: 'p-vem', lang: 'p-val', berom: 'p-val-v',
     streck: [['kontur', await kontur('karaktarer/valen-vilma/premium/cut-tunn/vilma-faceless', ...VAL), '#2F5E96', 15, 6.0],
       ['mage', va('M512 453 C640 453 715 540 715 640 C715 740 630 818 512 818 C394 818 309 740 309 640 C309 540 384 453 516 451'), '#7FA6CC', 12, 1.0],
       ['oga-l', va(ifyllt(421, 382, 13, 1.3)), '#1F2433', 11, 0.45],
@@ -91,7 +91,7 @@ const SAKER = {
       ['blashal', va(ifyllt(506, 209, 10, 0.7)), '#1F2433', 10, 0.35],
       ['ranker', va('M360 534 Q512 552 665 534 M325 612 Q512 632 700 612 M318 696 Q512 716 706 696 M355 774 Q512 792 670 774'), '#7FA6CC', 9, 1.2]] },
   // vattenmelonen gissas utan teckning (som pingvinen i P): den sväller fram längst ut på rankan och poppar
-  melon: { platta: ['#F4A0B0', 140, 380, -0.06], fraga: 'p-vad-blir', lang: 'p-vattenmelon', kort: 'p-v-v-vattenmelon', berom: 'p-ocksa-vattenmelon', bild: MELON, skuggaB: 170, streck: [] },
+  melon: { platta: ['#F4A0B0', 140, 320, -0.06], fraga: 'p-vad-blir', lang: 'p-vattenmelon', berom: 'p-ocksa-vattenmelon', bild: MELON, skuggaB: 170, streck: [] },
 };
 const RIGG_SKALA = VQ;
 
@@ -215,7 +215,7 @@ function rosen(t) { const [x, y, sk] = lage(kanna, t), a = hallaV(t) * Math.PI /
   return [x + sk * (KANNA_LED[0] + dx * Math.cos(a) - dy * Math.sin(a)), y + sk * (KANNA_LED[1] + dx * Math.sin(a) + dy * Math.cos(a))]; }
 // melonen rullar ett halvt varv längs golvet; mitten lyfts så mycket att ovalen aldrig går ner genom golvet
 function rullRita(s, t) {
-  const [r0, , x0, x1] = s.rull; if (t < r0) return s.b.removeAttribute('transform');
+  const [r0, , x0, x1] = s.golvrull; if (t < r0) return s.b.removeAttribute('transform');
   const [x] = lage(s, t), k = clamp((x0 - x) / (x0 - x1)), th = -Math.PI * k, A = 134, Bb = 107.5, h = Math.hypot(A * Math.sin(th), Bb * Math.cos(th));
   s.b.setAttribute('transform', `translate(0 ${(-(h - Bb)).toFixed(2)}) rotate(${(th * 180 / Math.PI).toFixed(2)} 0 142.5)`);
 }
@@ -239,7 +239,8 @@ function vaxtRita(t, ut) {
   // knoppen sväller längst ut, en rand i taget, och vaggar lite medan barnet gissar; den syns inte när melonen har poppat
   const kk = inUt(del(VX.knopp, t)), kSyns = kk > 0 && t < VX.pop + 0.4;
   knoppG.style.display = kSyns ? '' : 'none';
-  if (kSyns) { const ry = 98 * kk, rx = 122 * kk, cx = KNOPP[0] + dx, cy = KNOPP[1] - ry, v = 1.6 * Math.sin((t - VX.knopp[1]) * 2 * Math.PI / 1.7) * clamp((t - VX.knopp[1]) / 0.6);
+  if (kSyns) { const ry = 98 * kk, rx = 122 * kk, cx = 1258 + rx + dx, cy = 818 - 6 * kk, v =   // sitter fast i rankans spets (1252, 818) och når golvet när den är stor
+      1.6 * Math.sin((t - VX.knopp[1]) * 2 * Math.PI / 1.7) * clamp((t - VX.knopp[1]) / 0.6);
     knoppG.setAttribute('transform', `rotate(${v.toFixed(2)} ${cx} ${KNOPP[1]})`); knoppG.style.opacity = 1 - del([VX.pop + 0.1, VX.pop + 0.4], t);
     for (const [n, w] of Object.entries({ cx, cy, rx, ry })) knoppEl.setAttribute(n, w.toFixed(1));
     randEl.forEach((e, j) => { const yy = cy + (j - 1) * ry * 0.52, w = rx * Math.sqrt(1 - ((j - 1) * 0.52) ** 2) * 0.86, q = ry * 0.09;
@@ -249,21 +250,23 @@ function vaxtRita(t, ut) {
   let d = '';
   if (t > DROPPAR[0] && t < DROPPAR[1] + 0.6) {
     const [rx0, ry0] = rosen(t);
-    for (let i = 0; i < 40; i++) { const fodd = DROPPAR[0] + i * 0.05, a = t - fodd; if (fodd > DROPPAR[1] || a < 0) continue;
-      const x = rx0 - 4 + (slumpD(i) - 0.5) * 34, slut = by - 5 + slumpD(i + 0.3) * 10, y1 = Math.min(ry0 + 10 + 560 * a, slut), y0 = Math.max(ry0 + 6, y1 - 18);
-      if (y0 >= slut - 1) continue;
+    for (let i = 0; i < 80; i++) { const fodd = DROPPAR[0] + i * 0.025, a = t - fodd; if (fodd > DROPPAR[1] || a < 0) continue;
+      const x = rx0 - 4 + (slumpD(i) - 0.5) * 34, slut = by - 5 + slumpD(i + 0.3) * 10, y = ry0 + 10 + 560 * a, y1 = Math.min(y, slut), y0 = Math.max(ry0 + 6, y - 18);
+      if (y0 >= slut - 1) continue;   // droppen försvinner ner i jorden
       d += `M${x.toFixed(1)} ${y0.toFixed(1)}L${x.toFixed(1)} ${y1.toFixed(1)}`; } }
   droppG.innerHTML = d ? `<path d="${d}"/>` : ''; droppG.style.opacity = ut;
   // valens puffar ur blåshålet: luft (ljusa små moln) i del 3, en glad liten fontän av ljusblå kritdroppar i del 6
   let h = '';
-  const aktiv = PUFF.filter(([t0]) => t >= t0 && t < t0 + 1.4);
+  const aktiv = PUFF.filter(([t0]) => t >= t0 && t < t0 + 2);
   if (aktiv.length) {
     const m = sakerG.getCTM().inverse().multiply(kompis.fig.querySelector('.kropp').getCTM()), p = new DOMPoint(506, 205).matrixTransform(m);
     for (const [t0, typ] of aktiv) { const a = t - t0;
-      if (typ === 'luft') for (const [ox, oy, dt] of [[-12, 0, 0], [14, -8, 0.08], [-4, -18, 0.16], [18, -26, 0.24]]) { const k = clamp((a - dt) / 0.9); if (k <= 0 || k >= 1) continue;
-        h += `<circle cx="${(p.x + ox * (1 + k)).toFixed(1)}" cy="${(p.y - 14 + oy - 70 * (1 - (1 - k) ** 2)).toFixed(1)}" r="${(9 + 15 * k).toFixed(1)}" fill="#F3F6F9" stroke="#B9C6D2" stroke-width="4" opacity="${(0.95 * (1 - k ** 1.5)).toFixed(2)}"/>`; }
-      else for (let i = 0; i < 11; i++) { const k = a / 1.25; if (k >= 1) continue; const v = (i / 10 - 0.5) * 1.3, sp = 330 + 90 * slumpD(i + 4.2), x = p.x + Math.sin(v) * sp * a, y = p.y - 8 - Math.cos(v) * sp * a + 420 * a * a;
-        h += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7" ry="9" fill="#A8D6F2" stroke="#5E9CCB" stroke-width="3" opacity="${(clamp((1 - k) / 0.35)).toFixed(2)}"/>`; } } }
+      if (typ === 'luft') for (const [ox, oy, dt] of [[-22, 0, 0], [24, -12, 0.08], [-6, -32, 0.16], [30, -44, 0.24]]) { const k = clamp((a - dt) / 1.1); if (k <= 0 || k >= 1) continue;
+        h += `<circle cx="${(p.x + ox * (1 + k)).toFixed(1)}" cy="${(p.y - 22 + oy - 90 * (1 - (1 - k) ** 2)).toFixed(1)}" r="${(16 + 24 * k).toFixed(1)}" fill="#F3F6F9" stroke="#9DB3C6" stroke-width="5" opacity="${(0.95 * (1 - k ** 1.5)).toFixed(2)}"/>`; }
+      else for (let i = 0; i < 44; i++) {   // fontänen: droppar i 1,1 s, upp ur blåshålet och ut åt båda sidor; de bleknar innan de når ansiktet
+        const d = a - i * 0.025, k = d / 0.85; if (k <= 0 || k >= 1) continue;
+        const vx = (i % 2 ? 1 : -1) * (50 + 170 * slumpD(i + 4.2)), vy = 560 + 90 * slumpD(i + 9.7), x = p.x + vx * d, y = p.y - 8 - vy * d + 760 * d * d;
+        h += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="12" fill="#A8D6F2" stroke="#5E9CCB" stroke-width="3.5" opacity="${(clamp((1 - k) / 0.3)).toFixed(2)}"/>`; } } }
   luftG.innerHTML = h; luftG.style.opacity = ut;
 }
 
@@ -343,20 +346,17 @@ const TAL = {
   'x-nej': 'Ve-e.',
   'x-undrar': 'Ve?',
   'x-hejda': 'Ve! Ve!',
-  'p-v-v-val': 'V, v, val!',
-  'p-v-v-vattenkanna': 'V, v, vattenkanna!',
-  'p-v-v-vattenmelon': 'V, v, vattenmelon!',
 };
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från medianen (dB, mätt 2026-11-30): tysta repliker lyfts och starka sänks. Filerna är orörda; render.mjs har toppbegränsare.
 const LYFT_DB = { 'x-nej': 8.9, 'p-hmm': 6.2, 'x-undrar': 5.9, 'p-badanka': 5.0, 'p-vad-blir': 4.8, 'n-tre-pa-v': 3.5, 'n-vad-ritar-nu': 3.2, 'p-vem': 2.9, 'n-tack': 2.8, 'n-rankan': 2.6,
-  'p-hej-hej-kort': -4.9, 'p-v-v-val': -4.1, 'p-v-v-vattenkanna': -2.8 };   // mätt 2026-12-06 mot medianen −21,0 (Malin) och −19,5 (Olivia), manus.md Röster
+  'p-hej-hej-kort': -4.9 };   // mätt 2026-12-06 mot medianen −21,0 (Malin) och −19,5 (Olivia), manus.md Röster
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
 // sakernas egna ljud (Sanna 2026-11-19: "more sound effects from the things"): efter ordet, när klossen snurrar i dansen, björnens brum i närbilderna
-const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol, ...mer });
-const BRUM = k => `brum-gullig/brum-gullig-${(k - 1) % 8 + 1}`;   // valens mjuka brum (1 hej, 2 förtjust, 3 fniss, 4 suck, 5 nyfiken, 6 trumpen, 7 frågande, 8 hej då); valen har inget eget läte än
+const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol: p.startsWith('val/') ? vol * 0.55 : vol, ...mer });   // valens rop är ca 5 dB starkare än brummen
+const BRUM = k => k <= 2 ? `val/val-${k}` : `brum-gullig/brum-gullig-${(k - 1) % 8 + 1}`;   // 1 hej och 2 förtjust: valens eget rop (effekter/val, ur 106, Sanna 2026-12-22); 3 fniss, 4 suck, 5 nyfiken, 6 trumpen, 7 frågande, 8 hej då
 const LAT = { val: [BRUM(1), 0.7], kanna: ['droppar/droppar-1', 0.7], melon: ['rull/rull-1', 0.6], anka: ['kvack-glad/kvack-glad-1', 0.8] };
 const latFx = (s, t, langd = 0.85) => { const [p, v] = LAT[s.namn]; fxf(t, p, v, { langd, fade: 0.25 }); };
 const TEMPO = 0.8, MELLAN = 0.12, PAUS = 3.3, FYLL = 0.7;   // PAUS 4 → 3,3 (som E, Sanna 2026-11-25: snabbare tempo)
@@ -546,30 +546,31 @@ kompis.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-valen'] + 0.4]); fxf(t
 t = sag(t + 0.2, 'p-engang');
 t = sag(t + 0.3, 'n-vatten-v') - 0.2;
 kanner(t + 0.8, t + 5, 'nyfiken', 'lyssnar');
-const RITA_KANNA = [200, 430, 1.0], HALL_P = [182, 452, 1.0], KANNA_SIDA = [330, 420, 1.0], KANNA_GOLV = [1720, 925 - 250 * 0.9, 0.9];
+const RITA_KANNA = [200, 430, 1.0], HALL_P = [180, 436, 1.0], KANNA_SIDA = [330, 420, 1.0], KANNA_GOLV = [1720, 925 - 250 * 0.9, 0.9];
 gissning(kanna, 'vicka', 'gunga', 1.4, RITA_KANNA, [RITA_KANNA[0], RITA_KANNA[1] - 5, 1.04]); fxf(kanna.svar + 0.5, 'droppar/droppar-1', 0.5);
 kanner(kanna.svar + 0.3, kanna.svar + 2.4, 'jatteglad', 'hurra'); fxf(kanna.svar + 0.6, BRUM(2), 0.8, { langd: 1.6, fade: 0.3 });
 { const a = t + 0.2, b = a + 0.9;   // kannan lutar sig över krukan, pipen ner mot jorden
   flytta(kanna, a, ...HALL_P, 0.9); HALLA[0] = a; kanna.levande.push(HALLA);
-  kamTill(a, 430, 650, 1.45, 1.0);
+  kamTill(a, 430, 614, 1.45, 1.0);   // handtaget går fritt under V-märket
   kompis.levande.push([a + 0.2, 'titta', b + 2.4, 'nyfiken', { rikt: -1, bada: 1, upp: -0.4 }]);
   DROPPAR[0] = b; DROPPAR[1] = b + 2.0; fxf(b, 'droppar/droppar-1', 0.7); fxf(b + 0.6, 'regn-droppar/regn-droppar-2', 0.45, { langd: 1.6, fade: 0.5 });
   VX.torr.push([b + 0.2, 1], [b + 2.0, 0]);   // jorden mörknar: den får vatten
   t = sag(b + 0.5, 'n-stril') + 0.3;
+  // kannan rätar upp sig och svävar över valen till golvet till höger, innan grodden växer: annars växer den in i strilmunstycket
+  HALLA[2] = b + 2.9; kamTill(b + 2.5, 960, 540, 1, 1.0);
+  const c0 = flytta(kanna, b + 2.7, ...KANNA_SIDA, 0.7), c1 = flytta(kanna, c0, ...KANNA_GOLV, 2.0);   // först lite åt höger (fri från bokstavsmärket), sedan i en båge över valen
+  kanna.bagar.push([c0, c1, 300]); kanna.skuggaFran = c1 - 0.5; kanna.levande.push([c0, 'gunga', c1]); fx(c0, 'swoosh', 0.4); fxf(c1 - 0.05, 'duns/duns-2', 0.35);
+  kompis.levande.push([c0 + 0.2, 'titta', c1 + 0.2, 'glad', { rikt: 1, bada: 1, upp: 0.6 }]);
   // grodden reser sig och bladen blir större, valen jublar
-  const g0 = Math.max(t, b + 2.3); VX.hang.push([g0, 1.25], [g0 + 1.2, 0]); VX.stor.push([g0, 1], [g0 + 1.4, 1.8]);
+  const g0 = Math.max(t, c1 + 0.8); kamTill(c1 + 0.1, 430, 650, 1.45, 0.9); VX.hang.push([g0, 1.25], [g0 + 1.2, 0]); VX.stor.push([g0, 1], [g0 + 1.4, 1.8]);
+  kompis.levande.push([c1 + 0.5, 'titta', g0 + 0.8, 'nyfiken', { rikt: -1, bada: 1, upp: -0.4 }]);
   fxf(g0 + 0.1, 'fro-prassel/fro-prassel-1', 0.7); fx(g0 + 1.2, 'pling', 0.4); GN.push([g0 + 1.2, KRUKA_P[0], 640, 110, 80]);
   kanner(g0 + 0.9, g0 + 1.5 + D['n-vaxer'] + 0.5, 'jatteglad', 'hurra'); fxf(g0 + 1.0, BRUM(2), 0.8, { langd: 1.6, fade: 0.3 });
   t = sag(g0 + 1.6, 'n-vaxer') + 0.4; kamTill(t - 0.2, 960, 540, 1, 1.0); }
-// valen nickar till kritan, kannan rätar upp sig; när kritan har gått svävar kannan över valen och landar på golvet till höger
+// valen nickar till kritan: tack!
 { const a = t + 0.2, k1 = a + 0.7 + D['n-tack'] + 0.8;
-  HALLA[2] = a + 0.6;
   KVISA.push([a, k1]); kompis.levande.push([a + 0.3, 'nicka']);
-  t = sag(a + 0.7, 'n-tack') + 0.2; kSvar(t, 'ja');
-  const c0 = flytta(kanna, k1 + 0.1, ...KANNA_SIDA, 0.7), c1 = flytta(kanna, c0, ...KANNA_GOLV, 2.0);   // först lite åt höger (fri från bokstavsmärket), sedan i en båge över valen
-  kanna.bagar.push([c0, c1, 300]); kanna.skuggaFran = c1 - 0.5; kanna.levande.push([c0, 'gunga', c1]); fx(c0, 'swoosh', 0.4); fxf(c1 - 0.05, 'duns/duns-2', 0.35);
-  kompis.levande.push([c0 + 0.2, 'titta', c1 + 0.3, 'glad', { rikt: 1, bada: 1, upp: 0.6 }]);
-  t = c1 + 0.4; }
+  kSvar(sag(a + 0.7, 'n-tack') + 0.2, 'ja'); t = k1; }
 
 // 6. Ord 3: vattenmelonen. Rankan slingrar sig ut ur krukan och längs golvet bakom valen, bladen poppar fram ett i taget, och längst ut
 //    sväller något runt och grönt, en rand i taget. Frågan och pausen, sedan poppar det till en stor randig melon (gissas utan teckning).
@@ -588,12 +589,11 @@ const MELON_FODD = [KNOPP[0], KNOPP[1] - 250 * 0.95, 0.95], MELON_P = [1010, 985
   fx(svar, 'pop', 0.7); fx(svar + 0.1, 'pling', 0.5); GN.push([svar + 0.15, KNOPP[0], KNOPP[1] - 110, 260, 180]); A.hopp.push(svar + 0.2);
   let u = sag(svar, 'p-vattenmelon') + 0.3;
   melon.levande.push([svar + 0.5, 'vicka']);
-  u = sag(u + 0.3, 'p-v-v-vattenmelon');
   u = eTon(u + 0.4, 'x-ja') + 0.1; fx(u + 0.1, 'jippi', 0.5); melon.hopp.push(u + 0.1);
   kanner(u, u + 2.0, 'jatteglad', 'hurra'); fxf(u + 0.2, BRUM(2), 0.7, { langd: 1.4, fade: 0.3 });
   t = sag(u + 0.6, 'p-ocksa-vattenmelon') + 0.4; kamTill(t - 0.3, 960, 540, 1, 1.0); }
 // melonen lossnar och rullar lugnt fram till valen (ett halvt varv, närmare kameran än krukan och rankan) och stannar
-{ const r0 = t + 0.4, r1 = flytta(melon, r0, ...MELON_P, 2.6); melon.rull = [r0, r1, MELON_FODD[0], MELON_P[0]];
+{ const r0 = t + 0.4, r1 = flytta(melon, r0, ...MELON_P, 2.6); melon.golvrull = [r0, r1, MELON_FODD[0], MELON_P[0]];
   fxf(r0 + 0.1, 'rull/rull-1', 0.6, { langd: 2.4, fade: 0.5 });
   kompis.levande.push([r1 - 0.3, 'reagera', r1 + 0.5 + D['n-sa-stor'] + 0.4, 'forvanad']); fxf(r1, BRUM(5), 0.6, { langd: 1.2, fade: 0.3 });
   t = sag(r1 + 0.5, 'n-sa-stor') + 0.4; }
@@ -675,6 +675,7 @@ function tittaMot(a, t0, t1, ansikte = 'nyfiken') {
 // A-märket tittar på klossen som Malin säger, också i tänkpausen (F, Sanna 2026-11-30)
 const blickMot = (a, t0, t1) => { const [x, y] = klossLage(a.kk, t0), dx = x - (960 + (AHORN[0] - 960) / 1.3), dy = y - (600 + (AHORN[1] - 540) / 1.3), l = Math.hypot(dx, dy); A.blick.push([t0, t1, dx / l, dy / l]); };
 const blickAt = t => A.blick.reduce(([x, y], [a, b, dx, dy]) => { const k = inUt(clamp((t - a) / 0.3)) * inUt(clamp((b - t) / 0.3)); return [x + k * dx, y + k * dy]; }, [0, 0]);
+const KRIT_MUR = [MUR[3][0] + 290, MUR[3][1] - 40];   // kritan vid muren (UDDA 2, som P): till höger om muren, inte framför valens kloss
 function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [kompis, kanna, melon, s], redan = false, vag }) {
   const [x3, y3, z3] = MUR[UDDA], ord3 = ordning[2]; let kv0;
   s.svar ??= 0; s.pa = [u - 0.46, u - 0.45];   // katten har redan svarat och synts i del 4: den hoppar in på sin platta först nu (som C)
@@ -686,7 +687,7 @@ function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [kompis, kanna, m
     fx(u, 'duns', 1.0); fx(u + 0.35, lat, 1.0);
     u = reaktion(u + 0.7, { ansikte: 'forvanad', ljud: 5, mot: MUR[UDDA], zoom: UDDA === 2 ? 1.65 : 1.9, tillbaka: UDDA === 1 ? [960, 540, 1] : [MURX, 600, 1.3] });   // björnen ser den nya: oj, vem är det?
     if (UDDA === 1) { flyttaK(ord3, u, MUR[3], MS, 1.2, 220); fx(u, 'swoosh', 0.4); fx(u + 1.15, 'duns', 0.4); ord3.landa.push(u + 1.2); ord3.toppT.push([u + 1.2, 1e9]); kamTill(u + 1.2, MURX, 600, 1.3, 1.0); u += 1.4; }   // ord 3 hoppar upp på den udda
-    if (forst) { KVISA.push([kv0, u + D['n-busiga'] + 1.2, [x3 + 280, y3 - 40]]); kSvar(u + D['n-busiga'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-busiga') + 0.7; }   // ett besök från "Oj! Vad gör kritan?": kritan står kvar medan klossen faller och vickar blygt på "Busiga kritan!"
+    if (forst) { KVISA.push([kv0, u + D['n-busiga'] + 1.2, KRIT_MUR]); kSvar(u + D['n-busiga'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-busiga') + 0.7; }   // ett besök från "Oj! Vad gör kritan?": kritan står kvar medan klossen faller och vickar blygt på "Busiga kritan!"
     else u += 0.4;
   } else kamTill(u - 1.2, MURX, 600, 1.3, 1.2);   // nära muren under leken
   // alla ord sägs först i varje runda, så att barnet hör hur de låter innan det gissar (Sanna 2026-11-18); efter ordet låter saken och hoppar till
@@ -893,7 +894,7 @@ await ladda(KULA_F);
 // klipps inte i korta bitar ("too many short cuts gets to flashy"). Ingen snurrar, inget blinkar.
 // [från, till (sångens tid), färg, [versalen, gemenen] som [x, y (foten), skala, när den kommer, x efter första hoppet], hopp, poppar]
 const FDANS = [
-  [-2, -1, '#FFD468', [], [], []],   // ponytail: den gula bilden mitt i discot är borta (2026-12-06); tom plats kvar så att lila är FDANS[1], som fdans räknar med
+  [-1e9, -1e9, '#FFD468', [], [], []],   // ponytail: den gula bilden mitt i discot är borta (2026-12-06); tom plats kvar så att lila är FDANS[1], som fdans räknar med
   [slag(SANG.lila) - MUSIK_DISCO, 1e9, '#C9B2F4', [[960, 900, 1.0, 0, 640], [1330, 900, 0.95, SANG.gemen]], [SANG.bokstav, SANG.heja[0], SANG.sist, ...HEJDA_HOPP], [SANG.gemen]]];   // från "Bokstaven …" till slutet, utan klipp
 for (const x of FDANS.flatMap(v => v[5])) fx(sang(x), 'pop', 0.35);
 const fdSvg = el('svg', { viewBox: '0 0 1920 1080', style: 'display:none' }, document.getElementById('scen'));
@@ -1118,7 +1119,7 @@ function levande(s, t) {
       }
       if (typ === 'titta' && t >= t0 && t < t1 + 0.3) {   // vänder sig och tittar mot en annan kloss: ansikte = uttrycket, pose = { rikt, bada, upp }
         const k = inUt(clamp((t - t0) / 0.3)) * inUt(clamp((t1 + 0.3 - t) / 0.3));
-        p = R.blandaPose(p, P('neutral', pose), k); f = R.blanda(f, R.param(ansikte), k);
+        p = R.blandaPose(p, P('neutral', { ...pose, bada: 0 }), k); f = R.blanda(f, R.param(ansikte), k);   // bada 0: valens fenor stannar på var sin sida (båda på samma sida såg ut som ett fel, 2026-12-22)
       }
       if (typ === 'dansa' && t >= t0 && t < t1 + 0.4) {   // flytande dans i takt (lk-figur 3c, 006 v2): tyngden på slaget, ett nytt steg per fras (DANS_STEG)
         const k = inUt(clamp((t - t0) / 0.4)) * inUt(clamp((t1 + 0.4 - t) / 0.4)), u = t - MUSIK_DISCO, x = (u - 0.1) / B;   // x: instrumentalens slag
@@ -1294,7 +1295,7 @@ function rita(t) {
     s.kg.style.opacity = s.svar === undefined ? 1 : 1 - del([s.svar + 0.15, s.svar + FYLL + 0.2], t); s.b.setAttribute('opacity', b > 0 ? 1 : 0);
     s.fyll.setAttribute('r', (560 * inUt(b) ** 1.2).toFixed(1)); b > 0 && b < 1 ? s.b.setAttribute('mask', `url(#fyll-${s.namn})`) : s.b.removeAttribute('mask');
     if (b > 0) levande(s, t); else s.lyft = 0;
-    if (s.rull) rullRita(s, t);
+    if (s.golvrull) rullRita(s, t);
     { // markskuggan: golvet under saken (fötterna, nederkanten 250 i teckningens mått), saken lyfter sig ovanför den
       const syns = s.o.style.display !== 'none', ritad = s.streck.length ? inUt(del(s.T[s.streck[0][0]], t)) : 1;   // växer fram med kroppen
       const lyft = -S * hopp + S * (s.lyft ?? 0) + (s.av ? 220 * (bage(del(s.av.slice(0, 2), t)) + bage(del(s.av.slice(2), t))) : 0);

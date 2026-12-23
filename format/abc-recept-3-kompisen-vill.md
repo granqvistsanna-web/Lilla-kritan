@@ -8,6 +8,8 @@
 
 **F:s tillägg (2026-11-30), i alla nya bokstäver:** danssången, frågan sent i teckningen, närbild på viskningen, märket som tittar på klossarna i muren, discokulan som snurrar och slutet där versalen och gemenen står på klossarna. Vad som redan finns i G och vad som tas ur F står i *Kopiera ur F*.
 
+**Sannas beslut 2026-12-22: instrumental dans i alla nya filmer** (*"instrumental dance for all videos"*). Q–Ö dansar till `disco-funkig.m4a` efter *Discot på instrumentalen*, också de bokstäver som har en `sager-<b>.m4a`. Bokstavssången nedan gäller bara filmer som redan är byggda med den.
+
 **Sannas ändring 2026-12-06 kväll: bokstavssången "X säger …" (förlaga: B och C).** Discot kan gå på en kort sång med bokstavens ljud och de tre orden, *"B säger be, B säger be, björnen, bollen och ballongen"*, som tonas ut när bokstäverna står på klossarna. Den ersätter instrumentalen när det finns en sång för bokstaven. Se *Bokstavssången "X säger …"*.
 
 **Sannas ändringar 2026-12-06, i alla nya bokstäver (förlaga: L):** muren har en tydligare väg in för den udda (se *Muren, replik för replik*), och discot går på instrumentalen utan sång, i en enda bild med bokstäverna först i slutet, och kompisen dansar ett nytt steg per fras (se *Discot på instrumentalen*). A–J behåller sina sånger.

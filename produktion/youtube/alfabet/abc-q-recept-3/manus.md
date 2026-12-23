@@ -1,6 +1,6 @@
 # Kritans ABC Q – recept 3: Quokkan vill sitta mjukt
 
-Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och Q-förslaget i `plan-recept-3.md`, som Sanna godkände 2026-12-05 ("Ja, skriv Q"). Förlagan är P (`abc-p-recept-3/`). **Status: godkänt 2026-12-05 ("Godkänt, gör bilderna"). Flow-bilderna gjorda, väntar på Sannas val.**
+Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och Q-förslaget i `plan-recept-3.md`, som Sanna godkände 2026-12-05 ("Ja, skriv Q"). Förlagan är P (`abc-p-recept-3/`). Manuset godkänt 2026-12-05 ("Godkänt, gör bilderna"). **Status: förhandsvisning klar 2026-12-23 (`abc-q-recept-3.mp4`, 4:35 med prenumerera-kortet), ligger under Att granska som ABC-q3. Quokkans rigg visas i filmen och väntar på Sannas godkännande. Slutrendering i 1080p när filmen är godkänd.**
 
 **Meningen:** Quokkan sätter sig på golvet, men det är hårt. Malin ber kritan rita något mjukt, på Q. Kritan ritar fel (en ko, som också vill vila; *ko* låter nästan som *Q*, men börjar på K, hej då!). Kritan ritar en quilt, ett lapptäcke i många färger, och quokkan sitter mjukt. En grön tofs tittar in vid kanten. Det är quetzalen! Den får också sitta på quilten, och dess långa stjärt kittlar quokkan.
 

@@ -2,6 +2,8 @@
 
 Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och raden *Å, Ä, Ö* i `plan-recept-3.md` (*"förslag: älgen (Ä)"*). Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: ny handling godkänd av Sanna 2026-12-06 ("Ja, båda").** Sanna bestämde 2026-12-06 att Ä får en ny handling ("Ja, skriv om dem"): *baka* krockade med U (ugglan bakar bullar), och bollen ritas redan fel i R. Det gamla manuset (*Älgen bakar*, godkänt 2026-12-06) ligger i `aldre/manus-baka.md`. Orden och älgens bild är kvar: älgen 2 (`assets/karaktarer/algen-ella/algen-ella.jpeg`), figurfilen `karaktarer/algen-ella.md`. **Äppelkakan behövs inte längre** (`assets/rekvisita/appelkaka/`, `rekvisita/appelkaka.md`); Sanna bestämmer om den sparas eller tas bort.
 
+**Scenen är byggd och förhandsvisningen (4:28 med prenumerera-kortet, `--snabb`, instrumentalt disco) ligger under Att granska som ABC-ae3 sedan 2026-12-23. Väntar på Sannas granskning av filmen och riggen, sedan slutrendering i 1080p.**
+
 **Meningen:** Älgen vill åka rutschkana, men rutschkanan är för liten för en älg. Malin ber kritan rita något som kan åka, på Ä. Kritan ritar fel (en ballong, som flyger iväg i stället för att åka, hej då!). Kritan ritar ett ägg, som åker ner: wiii! Sedan rullar något rött in vid kanten. Det är ett äpple! Det hoppar uppför stegen och åker också, och sedan åker ägget och äpplet tillsammans en gång till.
 
 Orden är **älg, ägg, äpple**, alla med **kort ä** (som i *älg*, samma ä i alla tre). Ä före r låter öppnare (*ärta*, *ärm*) och långt ä (*äta*) låter annorlunda, så de tas inte med. Ballongen är den udda både i berättelsen och i muren.
@@ -76,4 +78,4 @@ Inga nya bilder behövs om den gula rutschkanan passar: älgen är vald, och bal
 
 1. Sanna godkänner den nya meningen och replikerna. 2. Rutschkanan i en stillbild bredvid älgen (befintlig bild eller kod); äpplets kontur. 3. Älgens rigg (`lk-figur`), Sanna godkänner. 4. Malins och Olivias tagningar. 5. Bygget ur Q:s scen (älgens rigg i stället för quokkans, rutschkanan i stället för quilten).
 
-**Sången (2026-12-08):** `assets/ljud/musik/abc-sang/sager-ae.m4a` ("Ä säger …" med de tre orden två gånger). Tempo, första slaget och ordens tider står i `abc-sang/sangtexter-v2.md`. Scenen byggs med den sången efter *Lärdomar från D* i receptet.
+**Dansen (Sanna 2026-12-22: *"instrumental dance for all videos"*):** instrumentalen `disco-funkig.m4a` efter *Discot på instrumentalen* i receptet. Sången `sager-ae.m4a` används inte.

@@ -231,7 +231,9 @@ function rita(fig, f, p = POSE0) {
   // Hela ansiktet (med mulen och nosen) glider med riktningen och blicken. Manen och ränderna sitter kvar på kroppen.
   const fx = 36 * r, fy = 4 * a - 10 * u;
   q('.drag').setAttribute('transform', `translate(${fx} ${fy}) rotate(${5 * r} 512 400) translate(512 400) scale(${1 - 0.08 * a} 1) translate(-512 -400)`);
-  q('.mage').setAttribute('transform', `translate(${0.4 * fx} ${0.4 * fy})`);   // magen följer ansiktet 40 % (lk-figur)
+  // Magen följer ansiktet 40 % upptill och 0 nertill: vilma-mage.png är bara magens övre del (slutar vid tredje randen, y ca 665),
+  // så den skevas från skarven. Flyttades hela biten sprack magen när valen vände sig (ABC V, 2026-12-22).
+  { const S = 665, H = 215, d = 1 - 0.4 * fy / H, c = -0.4 * fx / H; q('.mage').setAttribute('transform', `matrix(1 0 ${c} ${d} ${-c * S} ${S * (1 - d)})`); }
   const K = Math.max(0, Math.min(1, f.kawaii)), OG = mix(OGON, KAWAII.ogon, K), OS = mix([1, 1], KAWAII.skala, K);
   const ogon = alla('.oga'), lock = alla('.lock'), klipp = alla('.lockklipp'), glad = alla('.glad'), sov = alla('.sov'), bryn = alla('.bryn');
   alla('.glans').forEach(e => e.setAttribute('opacity', 1 - K)); alla('.glans-k').forEach(e => e.setAttribute('opacity', K));

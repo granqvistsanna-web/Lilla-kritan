@@ -9,11 +9,11 @@ Sanna valde bondgården 2026-12-22 (*"The farm"*), som nästa resa efter isen. S
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-22 (*"farm script approved"*), med lammet som åker med och djurens ansikten mot oss | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Rekvisita | inte börjad. Kon, grisen, lammet och hönan finns som dockor (se *Djuren*) | – |
-| 3 · Röst | inte börjad | – |
-| 4 · Ljud | föreslaget i tabellerna, djurens ljud finns | – |
-| 5 · Stillbilder ur scenen | inte börjad | – |
-| 6 · Förhandsvisning | inte börjad | – |
+| 2 · Rekvisita | bakgrunden, lagren, höstacken och ladan gjorda i ElevenLabs 2026-12-22 (Sanna: *"use elevenlabs to make images"*), väntar på Sannas ok | [`bildlista.md`](bildlista.md) |
+| 3 · Röst | inspelad och delad, 62 repliker. Lyssna på *kon* i 06, 07 och 09: whisper hörde "korn" | `assets/ljud/roster/bussen-till-bondgarden/` |
+| 4 · Ljud | mixen byggs ur scenernas tider. **Ingen melodi än**, fråga Sanna före krediter | `nalle-flow/ljud/bygg-gard.py` |
+| 5 · Stillbilder ur scenen | gjorda 2026-12-23, väntar på Sannas ok | [`stillbilder-prov.jpg`](stillbilder-prov.jpg) |
+| 6 · Förhandsvisning | klar 2026-12-23, 4:32, QA utan anmärkning, väntar på Sannas ok. Byggs om med `nalle-flow/bygg-108.sh` | `film/avsnitt-108-forhandsvisning.mp4` |
 
 ## Kort
 
@@ -21,7 +21,7 @@ Sanna valde bondgården 2026-12-22 (*"The farm"*), som nästa resa efter isen. S
 |---|---|
 | **Titel** | Bussen till bondgården (avsnitt 108) |
 | **YouTube-titel (förslag)** | *Bussen till bondgården \| Ko, gris, höna och lamm \| Lugn film för små barn \| Lilla Kritan* |
-| **Miniatyr** | mallen från 104: kon stor, nallen i bussfönstret, "Resa till" med *bondgården* i märket |
+| **Miniatyr** | klar, vald av Sanna 2026-12-22: `thumbnail/elevenlabs/miniatyr-strimma.png` (kon stor, nallen i bussfönstret, "Resa till" med *bondgården* i märket). Kolla längden i cirkeln när filmen är klar |
 | **Resenären** | nallen ur Flow, med ögonbryn |
 | **Platser (2)** | utsidan (bussen på grusvägen) och bussen (fönsterbilden, även fikapausen) |
 | **Djuren (4)** | kon, grisen, hönan (med en kyckling), lammet |
@@ -175,3 +175,4 @@ Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. Hela blocke
 1. **Lammet bredvid nallen** är nytt för serien. Prova i två stillbilder först: lammet framför bussen, och lammet i fönsterbilden.
 2. **Tuggandet** är nallens enda nya min och görs i kod, utan nytt Flow-klipp.
 3. **Shorten:** stopp 4, lammet som får åka med (förslag).
+4. **Ordningen på 47 och 48:** i filmen säger Malin *Nu åker vi!* före *De åker tillsammans.*, så att orden passar bilden (bussen kör när hon säger det).

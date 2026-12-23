@@ -1,6 +1,8 @@
 # Åsnan Åke
 
-**Art:** åsna · **Favoritsak:** – · **Status:** ⏳ Flow-bilden vald (Sanna 2026-12-06), inte riggad än. Kritans ABC Å (recept 3)
+**Art:** åsna · **Favoritsak:** – · **Status:** ⏳ Flow-bilden vald (Sanna 2026-12-06), riggen klar 2026-12-23 och väntar på Sannas godkännande (visas i förhandsvisningen av Kritans ABC Å)
+
+> **Art direction v2 (2026-12-23, för Kritans ABC Å, *Åsnan och båten*):** riggen ligger i [`assets/karaktarer/asnan-ake/premium/`](../assets/karaktarer/asnan-ake/premium/): delarna i 1024-rutan i `cut-tunn/`, vridpunkter i `ake-rigg.json`; kaninens öronkod (långa öron med efterhäng). Uttryck, poser och rörelser: [`premium/uttryck.html`](../assets/karaktarer/asnan-ake/premium/uttryck.html), samma API som de andra riggarna. Ansiktet är i kod.
 
 Heter alltid bara **"åsnan"** i det som sägs och sjungs. *Åke* är bara filnamnet.
 
@@ -21,7 +23,7 @@ Heter alltid bara **"åsnan"** i det som sägs och sjungs. *Åke* är bara filna
 - Ljud: ett mjukt, glatt *i-a* (inget skri), Openverse först.
 
 ## Cut out-delar
-Riggas med `lk-figur` **som kaninen** `kaninen-kanel`: samma delar och samma öronkod (långa öron med efterhäng, lång rot i egen färg med `langre_rot.py`). Luggen sitter i huvudets bild och är ingen egen del. Mulfläcken lyfts ut som egen yta. Ansiktet (ögon, näsborrar, mun) i kod. Inget är klippt eller riggat än.
+Riggas med `lk-figur` **som kaninen** `kaninen-kanel`: samma delar och samma öronkod (långa öron med efterhäng, lång rot i egen färg med `langre_rot.py`). Luggen sitter i huvudets bild och är ingen egen del. Mulfläcken lyfts ut som egen yta. Ansiktet (ögon, näsborrar, mun) i kod. Så blev riggen också byggd (2026-12-23).
 
 ```delar
 head-and-body, front ear, back ear, front arm, back arm, front leg, back leg, tail, muzzle patch, eyes closed, mouth open

@@ -1,0 +1,51 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-y  [happy] Bokstaven Y!
+n-armar  [happy] Den sträcker upp armarna!
+n-hej-y  [warm] Hej på dig, Y!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Y?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-yllenystan  [happy] Ett yllenystan!
+p-yllenystan-y  [warm] Yllenystan börjar på Y!
+n-hej-yllenystanet  [warm] Hej hej, yllenystanet!
+n-snogubbe  [happy] Titta, en snögubbe!
+n-ingenting  [curious] Snögubben har ingenting på huvudet.
+n-gora-fin  [warm] Yllenystanet vill göra snögubben fin.
+n-rita-fint  [playful] Kritan, kan du rita något fint till snögubben?
+n-vad-sa-du  [curious] Vad säger du, yllenystanet?
+n-maste-y  [curious] Ska det börja på Y?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-glass  [curious] Glass?
+p-en-glass  [surprised] Oj, en glass!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-glass-huvud  [laughs] En glass på huvudet!
+p-glass-inte  [warm] Glass börjar inte på Y.
+p-hej-da-glassen  [warm] Hej då, glassen!
+p-engang  [happy] Vi provar igen!
+n-fint-y  [playful] Något fint, på Y, tack!
+p-yllemossa  [happy] En yllemössa!
+p-ocksa-yllemossa  [warm] Yllemössa börjar också på Y!
+n-nu-fin  [happy] Nu är snögubben fin!
+n-tack  [happy] Tack, kritan!
+n-pinnarna  [curious] Titta! Snögubben rör på pinnarna!
+n-vill-vinka  [warm] Snögubben vill vinka.
+n-rita-pinnarna  [playful] Kritan, rita något till pinnarna!
+p-yllevantar  [happy] Yllevantar!
+p-ocksa-yllevantar  [warm] Yllevantar börjar också på Y!
+n-vinkar  [happy] Snögubben vinkar!
+n-sager-hej  [warm] Snögubben säger hej till yllenystanet!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på yllenystanet.
+n-var-ar-yllenystanet  [curious] Var är yllenystanet nu?
+n-dar-ar-den  [happy] Där är yllenystanet!
+n-kritan-glass  [laughs] Ha ha! Kritan släppte ner glassen!
+p-inte-y  [curious] Vilken börjar inte på Y?
+n-tre-pa-y  [warm] Yllenystan, yllemössa, yllevantar.
+p-alla-y  [happy] Alla tre börjar på Y!
+p-nu-dansar  [happy] Nu blir det disco!
+n-yllenystanet-dansar  [happy] Titta, yllenystanet dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

@@ -1,0 +1,6 @@
+x-glad  [happy] Eks!
+x-halsar  [warm] E-eks!
+x-ja  [happy] Eks! Eks!
+x-nej  [surprised] E-eks!
+x-undrar  [curious] Eks?
+x-hejda  [cheerful] Eks! Eks!

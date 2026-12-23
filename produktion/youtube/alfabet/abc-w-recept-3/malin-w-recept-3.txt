@@ -55,3 +55,4 @@ p-alla-w  [happy] Alla tre börjar på Dubbel-ve!
 p-nu-dansar  [happy] Nu blir det disco!
 n-wapitin-dansar  [happy] Titta, wapitin dansar!
 p-hej-da-slut  [warm] Hej då! Vi ses!
+n-kritan-vanten  [laughs] Ha ha! Kritan släppte ner vanten!

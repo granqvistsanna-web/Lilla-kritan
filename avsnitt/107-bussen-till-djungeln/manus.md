@@ -9,10 +9,10 @@ Sanna valde djungeln 2026-12-22 (*"Start with djungeln"*). Berättelsen och rade
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-22 (*"Approve script"*) | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Rekvisita | pågår | De fyra djuren är valda av Sanna 2026-12-22 (apan A, sengångaren B, papegojan B, grodan A) och klara som dockor med riggtest. Apan är godkänd. Bakgrunden och lagren görs i Flow ([bildlista.md](bildlista.md)) |
+| 2 · Rekvisita | ✅ godkänt av Sanna 2026-12-22 | De fyra djuren (apan med huvudet framifrån, *"Approve monkey"*), bakgrunden och lagren (*"Approve jungle"*, *"Approve trees"*). Konturerna till fikapausens tre saker återstår ([bildlista.md](bildlista.md)) |
 | 3 · Röst | inte börjad | – |
 | 4 · Ljud | förslag i tabellerna | – |
-| 5 · Stillbilder ur scenen | inte börjad | – |
+| 5 · Stillbilder ur scenen | pågår | De fyra stoppen rör sig utan nalle, röst och ljud: `produktion/kritans-resa/stopp/src/djungeln.rs` |
 | 6 · Förhandsvisning | inte börjad | – |
 
 ## Kort
@@ -21,7 +21,7 @@ Sanna valde djungeln 2026-12-22 (*"Start with djungeln"*). Berättelsen och rade
 |---|---|
 | **Titel** | Bussen till djungeln (avsnitt 107) |
 | **YouTube-titel (förslag)** | *Bussen till djungeln \| Groda, apa, sengångare och papegoja \| Lugn film för små barn \| Lilla Kritan* |
-| **Miniatyr** | mallen från 104: papegojan stor, nallen i bussfönstret, "Resa till" med *djungeln* i märket |
+| **Miniatyr** | klar, vald av Sanna 2026-12-22: `thumbnail/elevenlabs/miniatyr-strimma.png` (papegojan stor, nallen i bussfönstret, "Resa till" med *djungeln* i märket). Kolla längden i cirkeln när filmen är klar |
 | **Resenären** | nallen ur Flow, med ögonbryn som i 106 |
 | **Platser (2)** | utsidan (bussen i djungeln) och bussen (fönsterbilden, även fikapausen) |
 | **Djuren (4)** | grodan, apan, sengångaren, papegojan: klistermärken i profil |

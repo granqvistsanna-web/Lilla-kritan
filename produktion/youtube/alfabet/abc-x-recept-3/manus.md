@@ -1,6 +1,6 @@
 # Kritans ABC X – recept 3: Taxen vill rita
 
-Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md`. Förlagan är Q (`abc-q-recept-3/`) och P (`abc-p-recept-3/`). **Status: godkänt av Sanna 2026-12-06 ("Approve all three", i recept 3). Bilderna är valda (Claude, på Sannas uppdrag "Take your picks") och klippta; taxens rigg väntar på Sannas godkännande. Inga röster eller scener än.**
+Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md`. Förlagan är Q (`abc-q-recept-3/`) och P (`abc-p-recept-3/`). **Status: godkänt av Sanna 2026-12-06 ("Approve all three", i recept 3). Scenen är byggd och förhandsvisningen (4:32 med prenumerera-kortet, `--snabb`) ligger under Att granska som ABC-x3 sedan 2026-12-23. Väntar på Sannas granskning av filmen och taxens rigg, sedan slutrendering i 1080p.** Bilderna är valda av Claude på Sannas uppdrag ("Take your picks"). Se *Bygget* sist.
 
 **Meningen:** Taxen ser kritan rita och vill också rita. Malin ber kritan rita något att rita med, med Eks. Kritan ritar fel (en potta, man kan inte rita med en potta, hej då!). Kritan ritar en vaxkrita. Taxen knuffar den med nosen, och vaxkritan ritar ett kryss: det ser ut som bokstaven Eks! Sedan ritar taxen ett kex, och kexet blir på riktigt. Mums!
 
@@ -125,3 +125,12 @@ Images 1 and 2 are STYLE references only: copy their drawing technique exactly (
 ## Grindar
 
 1. Sanna godkänner berättelsen, orden, replikerna och Flow-prompterna (eller väljer kort film). 2. Taxen, vaxkritan och kexet i Flow, Sanna väljer; urklipp och konturer. 3. Taxens rigg, Sanna godkänner. 4. Malins och Olivias tagningar. 5. Bygget ur Q:s scen.
+
+## Bygget (2026-12-23)
+
+- **Förlaga:** U:s scen. Dansen går på `disco-funkig.m4a`, ingen sång. `UDDA` 3 (uppe till höger), färg `#C7308A`.
+- **Taxen** har inga armar: den viftar på svansen, nickar och skuttar i stället för att vinka och klappa. Den står alltid vänd åt höger och tassar baklänges när den går åt vänster.
+- **Krysset:** taxen knuffar vaxkritan två gånger, ett streck per knuff. Mellan strecken glider kritan tillbaka till nosen utan att rita.
+- **Kexet** ritas platt på golvet av vaxkritan (kontur, kant, nio prickar), blir på riktigt och reser sig. Taxen äter det i två tuggor.
+- **Pottan** är v3-bilden, samma som i I.
+- **Rösterna:** tagningen var delad på fel ställe. "Tax" låg sist i `p-inte-x` och saknades i `n-tre-pa-x`; ordet är flyttat (gamla filer i röstmappens `aldre/`).

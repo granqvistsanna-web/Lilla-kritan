@@ -1,6 +1,6 @@
 # Kritans ABC T – recept 3: Tvättbjörnen vill spela
 
-Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och raden för T i `plan-recept-3.md`. Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: meningen, orden, replikerna och Flow-prompterna godkända av Sanna 2026-12-06 ("Approve all three", R, S och T samtidigt). Bilderna gjorda i Flow 2026-12-06; Sanna valde trumma 2 och tupp 2 ("Take your picks"), urklippta och konturerna gjorda samma dag. Inga röster, riggar eller scener är gjorda än.**
+Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och raden för T i `plan-recept-3.md`. Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: meningen, orden, replikerna och Flow-prompterna godkända av Sanna 2026-12-06 ("Approve all three", R, S och T samtidigt). Bilderna gjorda i Flow 2026-12-06; Sanna valde trumma 2 och tupp 2 ("Take your picks"), urklippta och konturerna gjorda samma dag. Malin och Olivia inspelade 2026-12-22. Scenen byggd 2026-12-23 ur W (se *Bygget*). Förhandsvisningen (4:47 med prenumerera-kortet, `--snabb`) ligger under Att granska som `ABC-t3` och väntar på Sannas granskning. Slutrenderingen i 1080p är inte gjord.**
 
 **Meningen:** Tvättbjörnen klappar i tassarna och vill spela musik, men det låter så lite. Malin ber kritan rita något att spela på, på T. Kritan ritar fel (en groda, som också vill spela: kvack, kvack! hej då!). Kritan ritar en trumma, och tvättbjörnen trummar: bom, bom! Någon hörde trumman: en röd kam tittar in vid kanten. Det är tuppen! Den sjunger med: kuckeliku!
 
@@ -100,3 +100,12 @@ Tuppens öga mäts i bilden. Tuppen får en andra bild utan huvud och hals om de
 ## Grindar
 
 1. Sanna godkänner meningen, replikerna och Flow-prompterna. 2. Trumman och tuppen i Flow, Sanna väljer; urklipp och konturer; grodans spegelvända kopia. 3. Malins och Olivias tagningar. 4. Bygget ur Q:s scen (tvättbjörnens rigg, trumman framför).
+
+## Bygget (2026-12-23)
+
+- **Scenen** är `index.html`, kopierad ur W (muren med `UDDA` 1, kompisen slutar till vänster i gömleken). Discot går på instrumentalen `disco-funkig`.
+- **Trummandet:** listan `SLAGEN` styr både bilden och ljudet. Tassen ligger på skinnet exakt på slaget (ljudet uppmätt 0,02 s efter i filmen), och mellan slagen är båda tassarna uppe. Armarna ligger i ett eget lager framför trumman (`armG`), hela och utan böj. `armar/` har putsade kopior av riggens främre armar (de ljusa kantpixlarna runt roten är borta); figuren är inte ändrad.
+- **Trumman** ritas i luften, går först ner och sedan in framför magen, så att den aldrig täcker ansiktet.
+- **Tuppen** är en bild i två lager: halsen sträcks när den galar, och näbben öppnas på varje stavelse (undre näbben i kod).
+- **Grodan** är G:s groda spegelvänd (`groda-hoger/`), med G:s hopp.
+- **Ljud:** `trumma-bom-1..3` (ur `gissa-trumma-1`, CC0) och `tupp-gal-1` (freesound 510906, CC0). Källorna står i `assets/ljud/effekter/README.md`. Trumman och tuppen ligger aldrig ovanpå Malin.

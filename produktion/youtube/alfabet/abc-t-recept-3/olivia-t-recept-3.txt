@@ -1,0 +1,6 @@
+x-glad  [happy] Te!
+x-halsar  [warm] Te-te!
+x-ja  [happy] Te! Te!
+x-nej  [surprised] Te-te!
+x-undrar  [curious] Te?
+x-hejda  [cheerful] Te! Te!

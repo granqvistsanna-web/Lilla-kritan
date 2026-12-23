@@ -1,0 +1,50 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-ae  [happy] Bokstaven Ä!
+n-hej-ae  [warm] Hej på dig, Ä!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Ä?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-alg  [happy] En älg!
+p-alg-ae  [warm] Älg börjar på Ä!
+n-hej-algen  [warm] Hej hej, älgen!
+n-rutschkana  [happy] Titta, en rutschkana!
+n-vill-aka  [warm] Älgen vill åka rutschkana.
+n-for-liten  [curious] Oj! Rutschkanan är för liten för älgen.
+n-rita-aka  [playful] Kritan, kan du rita något som kan åka rutschkana?
+n-vad-sa-du  [curious] Vad säger du, älgen?
+n-maste-ae  [curious] Ska det börja på Ä?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-ballong  [curious] Ballong?
+p-en-ballong  [surprised] Oj, en ballong!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-flyger  [warm] Ballongen åker inte, den flyger!
+p-ballong-inte  [warm] Ballong börjar inte på Ä.
+p-hej-da-ballongen  [warm] Hej då, ballongen!
+p-engang  [happy] Vi provar igen!
+n-aka-ae  [playful] Något som kan åka rutschkana, på Ä, tack!
+p-agg  [happy] Ett ägg!
+p-ocksa-agg  [warm] Ägg börjar också på Ä!
+n-wiii  [happy] Wii! Ägget åker rutschkana!
+n-tack  [happy] Tack, kritan!
+n-vad-rullar  [curious] Oj! Vad rullar där?
+p-apple  [happy] Ett äpple!
+p-ocksa-apple  [warm] Äpple börjar också på Ä!
+n-apple-aka  [warm] Äpplet vill också åka!
+n-wiii-2  [happy] Wii!
+n-en-gang-till  [happy] En gång till!
+n-wiii-3  [happy] Wii!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på älgen.
+n-var-ar-algen  [curious] Var är älgen nu?
+n-dar-ar-den  [happy] Där är älgen!
+n-kritan-ballong  [laughs] Ha ha! Kritan släppte ner ballongen!
+p-inte-ae  [curious] Vilken börjar inte på Ä?
+n-tre-pa-ae  [warm] Älg, ägg, äpple.
+p-alla-ae  [happy] Alla tre börjar på Ä!
+p-nu-dansar  [happy] Nu blir det disco!
+n-algen-dansar  [happy] Titta, älgen dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

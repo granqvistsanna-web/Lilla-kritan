@@ -1,0 +1,41 @@
+{
+  "storlek": 1024,
+  "kropp": "cut-tunn/orjan-body.png",
+  "delar": {
+    "tail": {
+      "fil": "cut-tunn/orjan-tail.png",
+      "vridpunkt": [
+        712,
+        740
+      ]
+    },
+    "leg-l": {
+      "fil": "cut-tunn/orjan-leg-l.png",
+      "vridpunkt": [
+        423,
+        806
+      ]
+    },
+    "leg-r": {
+      "fil": "cut-tunn/orjan-leg-r.png",
+      "vridpunkt": [
+        618,
+        806
+      ]
+    },
+    "arm-l": {
+      "fil": "cut-tunn/orjan-arm-l.png",
+      "vridpunkt": [
+        255,
+        560
+      ]
+    },
+    "arm-r": {
+      "fil": "cut-tunn/orjan-arm-r.png",
+      "vridpunkt": [
+        771,
+        560
+      ]
+    }
+  }
+}

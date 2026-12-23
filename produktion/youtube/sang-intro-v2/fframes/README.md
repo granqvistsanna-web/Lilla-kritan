@@ -6,13 +6,15 @@ Samma intro som HTML-scenen i mappen ovanför (`../index.html`, godkänd 2026-12
 ./render.sh rod                                   # intro-rod.mp4, titeln "Röda sången"
 ./render.sh turkos "Borsta, borsta" intro.mp4     # egen titel och fil
 ./render.sh turkos "Brush, Brush" intro-en.mp4 --en   # TINY CRAYON TV, 7,75 s
-# förhandsvisning, Sanna har inte valt jingel än:
-./render.sh turkos "Brush, Brush" intro-en.mp4 --en --jingel c   # ny engelsk jingel a, b eller c, 8,7 s
-./render.sh turkos "" intro-de.mp4 --de               # KLEINE KREIDE, bara instrument, 8,7 s (--jingel a|b|c, annars c)
+# förhandsvisning (Sanna 22/12: kort och instrumentalt för en, de och pl; svenska som förut), 5,5 s:
+./render.sh turkos "Brush, Brush" intro-en.mp4 --en --kort   # också --de och --pl
+# tidigare prov, 8,7 s:
+./render.sh turkos "Brush, Brush" intro-en.mp4 --en --jingel c2   # ny engelsk jingel a, b, c eller c2 (c med upptakt), 8,7 s
+./render.sh turkos "" intro-de.mp4 --de               # KLEINE KREIDE, bara instrument, 8,7 s (--jingel a|b|c|c2, annars c2)
 ./render.sh turkos "" intro-pl.mp4 --pl               # MAŁA KREDKA, samma jinglar
 ```
 
-Filmen har jingeln och effekterna färdigmixade (1920×1080, 30 fps, 8,7 s = 261 bildrutor, engelska med gamla jingeln 233). En rendering tar ca 15 s. Färgerna och deras titlar står i `FARGER` i `src/lib.rs`, tiderna i `SV` och `EN`. Skriptet skickar valen som `FARG`, `TITEL`, `SPRAK` och `JINGEL`; `sprak()` i `src/lib.rs` säger vilket namn, vilka tider och vilken jingel det blir. När Sanna har valt en ny engelsk jingel: gör den till `("en", None)` där.
+Filmen har jingeln och effekterna färdigmixade (1920×1080, 30 fps, 8,7 s = 261 bildrutor, engelska med gamla jingeln 233). En rendering tar ca 15 s. Färgerna och deras titlar står i `FARGER` i `src/lib.rs`, tiderna i `SV` och `EN`. Skriptet skickar valen som `FARG`, `TITEL`, `SPRAK` och `JINGEL`; `sprak()` i `src/lib.rs` säger vilket namn, vilka tider och vilken jingel det blir. När Sanna har godkänt den korta varianten: gör den till standard för `en`, `de` och `pl` där (`None`).
 
 En bild eller ett ark utan att rendera filmen (från den här mappen):
 
@@ -40,4 +42,4 @@ FARG=rod cargo run --release -- strip all -n 12
 
 ## Förhandsvisningarna i `film/ny-jingel/`
 
-`intro-turkos-en-jingel-<a|b|c>.mp4`, `intro-turkos-de-jingel-<a|b|c>.mp4` och `intro-turkos-pl-jingel-c.mp4`. Polska med a och b låter likadant som de tyska.
+**Gäller nu:** `intro-turkos-<en|de|pl>-jingel-c-kort.mp4`, 5,5 s (165 bildrutor), tiderna i `TID_KORT`, jingeln `jingel-instr-c-kort.m4a`. Resten är tidigare prov: `intro-turkos-en-jingel-<a|b|c>.mp4`, `intro-turkos-de-jingel-<a|b|c>.mp4` och `intro-turkos-pl-jingel-c.mp4`. **`…-jingel-c2.mp4`** (en, de, pl) är C med två slags upptakt, så att musiken hörs från ca 0,1 s; de gamla C ligger kvar för jämförelse. Polska med a och b låter likadant som de tyska.

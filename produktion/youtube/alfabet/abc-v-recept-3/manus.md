@@ -1,6 +1,6 @@
 # Kritans ABC V – recept 3: Valen vattnar sitt frö
 
-Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och planen i `plan-recept-3.md` (V: ingen rigg, förslag valen). Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: meningen, orden, replikerna och Flow-prompterna godkända av Sanna 2026-12-06 ("Ja, alla tre"). Valen är kompisen. Malins och Olivias repliker skrivna (`malin-v-recept-3.txt`, `olivia-v-recept-3.txt`). Flow-bilderna gjorda 2026-12-06, väntar på Sannas val. Malin och Olivia inspelade och delade 2026-12-06 (se *Röster*). Bygget återstår.**
+Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och planen i `plan-recept-3.md` (V: ingen rigg, förslag valen). Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: meningen, orden, replikerna och Flow-prompterna godkända av Sanna 2026-12-06 ("Ja, alla tre"). Valen är kompisen. Malins och Olivias repliker skrivna (`malin-v-recept-3.txt`, `olivia-v-recept-3.txt`). Flow-bilderna gjorda 2026-12-06, väntar på Sannas val. Malin och Olivia inspelade och delade 2026-12-06 (se *Röster*). Scenen byggd och rättad 2026-12-22 (se *Bygget*). Förhandsvisningen (`abc-v-recept-3.mp4`, 4:29, 960×540, med prenumerera-kortet) ligger under Att granska som `ABC-v3` sedan 2026-12-23. Återstår: Sannas godkännande, sedan slutrenderingen i 1080p.**
 
 **Meningen:** Valen har en liten kruka med ett frö som just har tittat upp. Den lilla grodden hänger, jorden är torr. Valen försöker spruta vatten, men det kommer bara en liten puff luft. Malin ber kritan rita något med vatten, på V. Kritan ritar fel (en badanka: den vill också bada, men det finns inget vatten i den, hej då!). Kritan ritar en vattenkanna, som lutar sig och strilar på grodden. Grodden reser sig och växer till en lång ranka över golvet, och längst ut sväller något runt och grönt. Det är en vattenmelon! Valen har odlat en vattenmelon.
 
@@ -133,6 +133,16 @@ p-v-v-vattenmelon  [playful] V, v, vattenmelon!
 ```
 
 - **Gjort 2026-12-06:** tagningarna i `produktion/ljud-original/roster/abc-v-recept-3/` (`malin-1.mp3`, 90,0 s; `olivia-1.mp3`, 13,0 s), röst, modell och inställningar som ovan (stability 0,5, similarity 0,75, en tom rad mellan replikerna). 60 klipp i `assets/ljud/roster/alfabet/abc-v-recept-3/` (Malin 51 i `malin-1/`, Olivia 9 i `olivia-1/`, alla kopierade till röstmappen). Malin delad med `dela-tagning.py`; `p-hmm` klipptes om för hand (12,00–13,02 s), eftersom den automatiska delningen kapade humningen. Whisper hör *Ve* som "V" och `n-ska-vi-leka` som "…tillsammans med?": lyssna. **Talnivån** (LUFS mot medianen −21,0): `p-hmm` −6,2, `p-badanka` −5,0, `p-vad-blir` −4,8, `p-vilken` −4,3; starkast `p-hej-hej-kort` +4,9. Olivia delad för hand vid pauserna (s): x-glad 0–0,63, x-halsar 0,91–2,49, x-ja 2,73–3,89, x-nej 4,22–5,46, x-undrar 5,95–6,33, x-hejda 6,64–7,77, p-v-v-val 7,99–9,13, p-v-v-vattenkanna 9,32–10,86, p-v-v-vattenmelon 11,05–12,68. Mot medianen −19,5 LUFS är `x-nej` −8,9 och `x-undrar` −5,9, `p-v-v-val` +4,1. **Efter receptet 2026-12-06:** `p-entill` och `p-vilken` används inte längre (inspelade, ligger kvar); `n-vad-gor-kritan` är L:s klipp, kopierat som i F–P.
+
+## Bygget (2026-12-22)
+
+- **Klosskrockarna** kom av ett namn: `melon.rull` (rullningen på golvet) är också klossarnas egen kvartsvarvsrullning i `klossO`, så melonens kloss lyftes 78 px och vreds. Rullningen på golvet heter nu `golvrull`. `krock.mjs`: inga krockar.
+- **Ordningen i del 5:** kannan rätar upp sig och svävar över valen till golvet **innan** grodden växer. Förut växte grodden in i strilmunstycket och kannan svepte genom den. *"Tack, kritan!"* kommer efter *"Grodden växer!"* som i tabellen.
+- **Dropparna** försvinner ner i jorden (de låg kvar som en blå klump), **knoppen** sitter i rankans spets medan den sväller, **luftpuffen** är större och tydligare, kritan står till höger om muren (`KRIT_MUR`, som P) och bilderna på klossarna är större.
+- **Magen i riggen** (`valen-vilma/premium/uttryck.html`) sprack vid tredje randen när valen vände sig. Den skevas nu från skarven; utseendet är detsamma.
+- **Fontänen** i del 6 är en riktig stråle i 1,1 s som bleknar innan den når ansiktet. **Fenorna** stannar på var sin sida när valen tittar åt sidan (`bada: 0` i `titta`). Den gula cirkeln före discot är borta (`FDANS[0]`).
+- ***"V, v, …!"*** sägs inte (receptet 2026-12-06); de tre klippen ligger kvar oanvända.
+- **Valens läte:** `val-1` (hej) och `val-2` (förtjust) ur 106. Fniss, suck, nyfiken, trumpen och frågande är kvar på `brum-gullig`.
 
 ## Grindar
 

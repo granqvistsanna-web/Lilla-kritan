@@ -1,8 +1,0 @@
-plats 2: /Users/sannagranqvist/Documents/Lilla-kritan/target-rust/release/gissaljud-hemma render -o ../klipp/tandborste.mp4
-rendering 855 frames
-WARN  usvgr::parser::filter: Filter 'boil' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-WARN  usvgr::parser::filter: Filter 'kritkant' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 86/855 (10%) 0.5s
-frames 171/855 (20%) 0.9s
-frames 257/855 (30%) 1.6s
-frames 342/855 (40%) 2.6s

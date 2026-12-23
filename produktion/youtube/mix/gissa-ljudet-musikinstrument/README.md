@@ -13,7 +13,7 @@ bash produktion/youtube/mix/gissa-ljudet-musikinstrument/fframes/rendera.sh && b
 | Ljuden | `ljud.py` och `toner.py` (fria inspelningar, CC0, och två ur ElevenLabs i `kallor/`): se `ljud.md` |
 | Hur instrumenten spelar och lämnar bilden | `spel` och `sak_info` i `fframes/src/lib.rs`, tonernas tider i `ljud.json` |
 
-Skiljer sig från hemma: instrumentet spelar klart innan det lämnar bilden, kritan ritar också de lösa delarnas kontur, musiken sänks 18 dB under ljuden och rösten (`SANK=-18` till `musik.py`), och Malin säger hej då efter xylofonen.
+Skiljer sig från hemma: instrumentet spelar klart innan det lämnar bilden, kritan ritar också de lösa delarnas kontur, musiken ligger jämnt på −36 LUFS, lägre än i de andra filmerna så att instrumenten hörs (`NIVA=-36` till `musik.py`), och Malin säger hej då efter xylofonen.
 
 ## Kritan ritar inne i formen
 Sanna 2026-12-22: *"the crayon should draw in shape"*. `fyllning()` i `fframes/prep.py` målar en del i taget, runt hålen, och kritan lyfts mellan delarna (`lyft` i `fframes/src/lib.rs`). Konturen tar med lösa delar och större hål (`alla_konturer()`). `prep.py` skriver ut hur stor del av vägen som ligger inne i formen: ska vara 100 %.

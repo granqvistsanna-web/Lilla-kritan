@@ -22,7 +22,9 @@ pub const SAVANNEN: Plats = Plats { ikon: include_bytes!("../media/akacia.png"),
 pub const HAVET: Plats = Plats { ikon: include_bytes!("../media/vag.png"), ikon_hb: 454. / 640., karta: [0.70, 0.70], skugga: None };
 /// havsisen i Arktis: på andra sidan Nordpolen, så att bussen kör över polen (rakt norrut är vägen för kort)
 pub const ISEN: Plats = Plats { ikon: include_bytes!("../media/isberg.png"), ikon_hb: 473. / 640., karta: [0.035, 0.165], skugga: Some(include_bytes!("../media/isberg-skugga.png")) };
-pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, _ => SAVANNEN } }
+/// bondgården (108): den röda ladan i Nordamerika, så att bussen kör över havet
+pub const BONDGARDEN: Plats = Plats { ikon: include_bytes!("../media/lada.png"), ikon_hb: 560. / 640., karta: [0.215, 0.27], skugga: None };
+pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
 

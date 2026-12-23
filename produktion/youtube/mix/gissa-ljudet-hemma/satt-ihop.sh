@@ -100,8 +100,9 @@ PY
   read -r START SLUT SVEP <<< "$(cat $D/tider.txt)"
   python3 ../gissa-ljudet-v2/musik.py $D/tyst.txt $START $SLUT $D/musik.wav
   k=0; x=""; a=""; s=""; for m in $SVEP; do k=$((k+1)); x="$x[x$k]"; a="$a[x$k]adelay=$m:all=1[s$k];"; s="$s[s$k]"; done
+  # NED: hela mixen ner till ca -17 LUFS (receptets nivå), musiken och lätena lika mycket
   ffmpeg -nostdin -loglevel error -y -f concat -safe 0 -i $D/mp4.txt -i $D/hel.wav -i $D/musik.wav -i $T/svep.wav -filter_complex \
-    "[3]asplit=$k$x;$a[1][2]${s}amix=inputs=$((k+2)):duration=first:normalize=0,alimiter=limit=0.80:level=disabled[a]" \
+    "[3]asplit=$k$x;$a[1][2]${s}amix=inputs=$((k+2)):duration=first:normalize=0,alimiter=limit=0.80:level=disabled,volume=${NED:--1.5}dB[a]" \
     -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart $UT
   echo "$UT $(langd $UT) s, $k svep + introts, $(lufs $UT) LUFS, förstärkning per del (dB): $(cut -d'|' -f1,4 $D/delar.txt | tr '\n' ' ')"
   [ -n "$BEHALL" ] && cp $D/hel.wav $D/musik.wav $D/tyst.txt "$(dirname "$NAMN")/" || true

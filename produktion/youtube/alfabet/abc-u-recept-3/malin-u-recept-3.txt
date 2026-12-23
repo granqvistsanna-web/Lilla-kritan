@@ -52,3 +52,4 @@ p-alla-u  [happy] Alla tre börjar på U!
 p-nu-dansar  [happy] Nu blir det disco!
 n-ugglan-dansar  [happy] Titta, ugglan dansar!
 p-hej-da-slut  [warm] Hej då! Vi ses!
+n-kritan-solen  [laughs] Ha ha! Kritan släppte ner solen!

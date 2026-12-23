@@ -39,6 +39,9 @@ Alla figurer följer stilguiden: mjuka runda former framifrån, prickögon i vit
 | Pandan Pim | [pandan-pim.md](pandan-pim.md) (v2-rigg i `assets/karaktarer/pandan-pim/premium/`) |
 | Tvättbjörnen Tilda | [tvattbjornen-tilda.md](tvattbjornen-tilda.md) (v2-rigg i `assets/karaktarer/tvattbjornen-tilda/premium/`) |
 | Valen Vilma | [valen-vilma.md](valen-vilma.md) (v2-rigg i `assets/karaktarer/valen-vilma/premium/`, Kritans ABC V; heter "valen") |
+| Sälen Selma | [salen-selma.md](salen-selma.md) (v2-rigg i `assets/karaktarer/salen-selma/premium/`, Kritans ABC S; heter "sälen"; väntar på Sannas godkännande) |
+| Quokkan Quinn | [quokkan-quinn.md](quokkan-quinn.md) (v2-rigg i `assets/karaktarer/quokkan-quinn/premium/`, Kritans ABC Q; heter "quokkan") |
+| Taxen | [taxen.md](taxen.md) (v2-rigg i `assets/karaktarer/taxen/premium/`, Kritans ABC X; heter "taxen") |
 | Wapitin Wille | [wapitin-wille.md](wapitin-wille.md) (v2-rigg i `assets/karaktarer/wapitin-wille/premium/`, Kritans ABC W; heter "wapitin") |
 | Blå dinon | [dinon-bla.md](dinon-bla.md) (v2-rigg i `assets/karaktarer/dinon-bla/premium/`; inget eget namn, heter "blå dinon") |
 | Röda dinon | [dinon-rod.md](dinon-rod.md) (v2-rigg i `assets/karaktarer/dinon-rod/premium/`; inget eget namn, heter "röda dinon") |
@@ -69,10 +72,11 @@ För gamla visor som handlar om barn. Sången får säga deras namn, eftersom de
 | Clownen Kalle | [clownen-kalle.md](clownen-kalle.md) (mjuk tygclown, Kritans ABC C; heter "clownen") |
 | Citronen Cilla | [citronen-cilla.md](citronen-cilla.md) (stående citron utan armar, Kritans ABC C sedan 2026-11-25; heter "citronen") |
 | Ormen Olle | [ormen-olle.md](ormen-olle.md) (riggen godkänd 2026-12-05, Kritans ABC O; heter "ormen") |
-| Åsnan Åke | [asnan-ake.md](asnan-ake.md) (Flow-bilden vald 2026-12-06, Kritans ABC Å; heter "åsnan") |
+| Åsnan Åke | [asnan-ake.md](asnan-ake.md) (v2-rigg i `assets/karaktarer/asnan-ake/premium/`, Kritans ABC Å; heter "åsnan") |
+| Yllenystanet | [yllenystanet.md](yllenystanet.md) (v2-rigg utan armar i `assets/karaktarer/yllenystanet/premium/`, Kritans ABC Y; heter "yllenystanet") |
 | Hönan Hedda | [honan-hedda.md](honan-hedda.md) (Flow-bilden vald 2026-12-06, statist i 075; heter "hönan") |
-| Älgen Ella | [algen-ella.md](algen-ella.md) (Flow-bilden vald 2026-12-06, Kritans ABC Ä; heter "älgen") |
-| Ödlan Örjan | [odlan-orjan.md](odlan-orjan.md) (Flow-bilden vald 2026-12-06, Kritans ABC Ö; heter "ödlan") |
+| Älgen Ella | [algen-ella.md](algen-ella.md) (v2-rigg i `assets/karaktarer/algen-ella/premium/`, Kritans ABC Ä; heter "älgen") |
+| Ödlan Örjan | [odlan-orjan.md](odlan-orjan.md) (v2-rigg i `assets/karaktarer/odlan-orjan/premium/`, Kritans ABC Ö; heter "ödlan") |
 | Jordgubben Jossan | [jordgubben-jossan.md](jordgubben-jossan.md) (stående jordgubbe utan armar, Kritans ABC J; heter "jordgubben") |
 
 ## Fordon

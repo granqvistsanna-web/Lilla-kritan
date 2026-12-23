@@ -1,7 +1,7 @@
 x-glad  [happy] Dubbel-ve!
 x-halsar  [warm] Dubbel-ve-e!
 x-ja  [happy] Dubbel-ve!
-x-nej  [gently] Dubbel-ve-e.
+x-nej  [surprised] Dubbel-ve-e!
 x-undrar  [curious] Dubbel-ve?
 x-hejda  [cheerful] Dubbel-ve!
 p-w-w-wapiti  [playful] Dubbel-ve, wapiti!

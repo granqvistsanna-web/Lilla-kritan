@@ -1,0 +1,54 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-r  [happy] Bokstaven Ärr!
+n-hej-r  [warm] Hej på dig, Ärr!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Ärr?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-rav  [happy] En räv!
+p-rav-r  [warm] Räv börjar på Ärr!
+n-hej-raven  [warm] Hej hej, räven!
+n-gungar  [happy] Titta, räven gungar!
+n-vill-snurra  [warm] Räven vill snurra något runt magen.
+n-inget-snurra  [curious] Men räven har inget att snurra med.
+n-rita-snurra  [playful] Kritan, kan du rita något att snurra med?
+n-vad-sa-du  [curious] Vad säger du, räven?
+n-maste-r  [curious] Ska det börja på Ärr?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-boll  [curious] Boll?
+p-en-boll  [surprised] Oj, en boll!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-inget-hal  [warm] Bollen har inget hål!
+p-boll-inte  [warm] Boll börjar inte på Ärr.
+p-hej-da-bollen  [warm] Hej då, bollen!
+p-engang  [happy] Vi provar igen!
+n-snurra-r  [playful] Något att snurra med, på Ärr, tack!
+p-rockring  [happy] En rockring!
+p-ocksa-rockring  [warm] Rockring börjar också på Ärr!
+n-ska-snurra  [happy] Nu ska räven snurra!
+n-runt  [playful] Runt, runt, runt!
+n-snurrar  [happy] Räven snurrar rockring!
+n-tack  [happy] Tack, kritan!
+n-flog  [surprised] Oj! Rockringen flög iväg!
+n-nagon-kommer  [curious] Titta! Någon kommer.
+p-ren  [happy] En ren!
+p-ocksa-ren  [warm] Ren börjar också på Ärr!
+n-hittade  [happy] Renen hittade rockringen!
+n-hej-renen  [warm] Hej, renen!
+n-renen-snurrar  [happy] Nu snurrar renen också!
+n-ger-tillbaka  [warm] Renen ger tillbaka rockringen.
+n-tillsammans  [warm] Räven och renen snurrar tillsammans.
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på räven.
+n-var-ar-raven  [curious] Var är räven nu?
+n-dar-ar-den  [happy] Där är räven!
+n-kritan-boll  [laughs] Ha ha! Kritan släppte ner bollen!
+p-inte-r  [curious] Vilken börjar inte på Ärr?
+n-tre-pa-r  [warm] Räv, rockring, ren.
+p-alla-r  [happy] Alla tre börjar på Ärr!
+p-nu-dansar  [happy] Nu blir det disco!
+n-raven-dansar  [happy] Titta, räven dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

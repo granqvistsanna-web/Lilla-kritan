@@ -1,0 +1,6 @@
+x-glad  [happy] Säta!
+x-halsar  [warm] Sä-ta!
+x-ja  [happy] Säta! Säta!
+x-nej  [surprised] Sä-ta!
+x-undrar  [curious] Säta?
+x-hejda  [cheerful] Säta! Säta!

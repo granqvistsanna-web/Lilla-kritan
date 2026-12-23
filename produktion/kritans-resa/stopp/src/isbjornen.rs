@@ -27,7 +27,7 @@ const H_RUTA: f64 = 560.;
 const H_BACK: f64 = 470.;
 const LYFT: f64 = 10.;
 /// drivan: mitten från björnens plats, bredd, höjd, hur långt nedanför marken; full och när snön rasat
-const FULL: [f64; 4] = [350., 800., 410., 38.];
+const FULL: [f64; 4] = [350., 880., 452., 38.];   // täcker hela björnen, öronen också (mätt mot dockans kontur: minst 860 × 440)
 const RASAD: [f64; 4] = [600., 540., 140., 38.];
 /// efter tt.kliv[0]: snön börjar rasa, har rasat, björnen börjar gå. Efter tt.handl: nosen når rutan. Efter tt.harm: nallens nos når rutan
 const RAS: [f64; 2] = [0.3, 1.15];

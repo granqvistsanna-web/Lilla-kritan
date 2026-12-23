@@ -2,6 +2,8 @@
 
 Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och raden *Å, Ä, Ö* i `plan-recept-3.md` (*"Å svårt"*). Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: meningen, orden, replikerna och Flow-prompterna godkända av Sanna 2026-12-06 ("Ja, alla tre"). Flow-bilderna gjorda 2026-12-06 (4 varianter var i `bilder/`, med `*-jamforelse.jpg`), valda av Sanna 2026-12-06: åsnan 3 (`assets/karaktarer/asnan-ake/asnan-ake.jpeg`), åran 3 (`assets/rekvisita/ara/ara.jpeg`), ålen 4 (`assets/rekvisita/al-abc/al-abc.jpeg`); alla fyra varianter i `original/`. Figur- och rekvisitafilerna skrivna 2026-12-06 (`karaktarer/asnan-ake.md`, `rekvisita/ara.md`, `rekvisita/al-abc.md`). Nästa: urklipp, kontur och åsnans rigg.**
 
+**Scenen är byggd och förhandsvisningen (4:33 med prenumerera-kortet, `--snabb`, instrumentalt disco) ligger under Att granska som ABC-aa3 sedan 2026-12-23. Väntar på Sannas granskning av filmen och riggen, sedan slutrendering i 1080p.**
+
 **Meningen:** Åsnans lilla båt har glidit ut på dammen och stannat mitt på vattnet. Åsnan når inte. Malin ber kritan rita något, på Å, så att båten kommer tillbaka. Kritan ritar fel (en bil, som inte kan åka på vattnet, hej då!). Kritan ritar en åra, som hoppar ner i båten och ror den hem till åsnan. Plask: ett litet huvud tittar upp ur vattnet. Det är ålen! Den vill också åka båt.
 
 Orden är **åsna, åra, ål**, alla med **långt å** (som i *på*, samma å som Olivia och danssången säger). *Åtta* och *ånga* har kort å och tas inte med; *åska* är för läskigt. Bilen är den udda både i berättelsen och i muren.
@@ -97,4 +99,4 @@ Images 1 and 2 are STYLE references only: copy their drawing technique exactly (
 
 1. Sanna godkänner meningen, orden, replikerna och Flow-prompterna. 2. Åsnan, åran och ålen i Flow, Sanna väljer; urklipp och konturer. 3. Åsnans rigg (`lk-figur`), Sanna godkänner. 4. Malins och Olivias tagningar. 5. Bygget ur Q:s scen (åsnans rigg i stället för quokkans, dammen och båten i stället för quilten).
 
-**Sången (2026-12-08):** `assets/ljud/musik/abc-sang/sager-aa.m4a` ("Å säger …" med de tre orden två gånger). Tempo, första slaget och ordens tider står i `abc-sang/sangtexter-v2.md`. Scenen byggs med den sången efter *Lärdomar från D* i receptet.
+**Dansen (Sanna 2026-12-22: *"instrumental dance for all videos"*):** instrumentalen `disco-funkig.m4a` efter *Discot på instrumentalen* i receptet. Sången `sager-aa.m4a` används inte.

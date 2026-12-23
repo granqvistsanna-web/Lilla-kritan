@@ -1,0 +1,6 @@
+x-glad  [happy] Ö!
+x-halsar  [warm] Ö-ö!
+x-ja  [happy] Ö! Ö!
+x-nej  [surprised] Ö-ö!
+x-undrar  [curious] Ö?
+x-hejda  [cheerful] Ö! Ö!

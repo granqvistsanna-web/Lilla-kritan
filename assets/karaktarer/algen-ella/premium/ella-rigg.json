@@ -1,0 +1,62 @@
+{
+  "storlek": 1024,
+  "kropp": "cut-tunn/ella-body.png",
+  "delar": {
+    "ear-l": {
+      "fil": "cut-tunn/ella-ear-l.png",
+      "vridpunkt": [
+        330,
+        312
+      ]
+    },
+    "ear-r": {
+      "fil": "cut-tunn/ella-ear-r.png",
+      "vridpunkt": [
+        690,
+        312
+      ]
+    },
+    "horn-l": {
+      "fil": "cut-tunn/ella-horn-l.png",
+      "vridpunkt": [
+        392,
+        262
+      ]
+    },
+    "horn-r": {
+      "fil": "cut-tunn/ella-horn-r.png",
+      "vridpunkt": [
+        628,
+        262
+      ]
+    },
+    "leg-l": {
+      "fil": "cut-tunn/ella-leg-l.png",
+      "vridpunkt": [
+        434,
+        806
+      ]
+    },
+    "leg-r": {
+      "fil": "cut-tunn/ella-leg-r.png",
+      "vridpunkt": [
+        604,
+        806
+      ]
+    },
+    "arm-l": {
+      "fil": "cut-tunn/ella-arm-l.png",
+      "vridpunkt": [
+        257,
+        560
+      ]
+    },
+    "arm-r": {
+      "fil": "cut-tunn/ella-arm-r.png",
+      "vridpunkt": [
+        758,
+        560
+      ]
+    }
+  }
+}

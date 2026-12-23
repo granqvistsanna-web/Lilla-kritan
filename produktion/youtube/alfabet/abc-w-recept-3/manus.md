@@ -1,6 +1,6 @@
 # Kritans ABC W – recept 3: Wapitin lagar soppa
 
-Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och planen i `plan-recept-3.md` (W: ingen kompis; *"få ord som små barn känner"*). Förlagan är Q (`abc-q-recept-3/`), som också är en bokstav nästan utan svenska ord. **Status: orden och bilderna godkända av Sanna 2026-12-06 ("Ja, alla tre", "Ja, dina förslag"). W görs i recept 3, som Q. Handlingen omskriven 2026-12-06: musik och dans krockade med T (tvättbjörnen spelar musik), och Sanna bad om en ny handling för W ("Ja, skriv om dem"). Den nya meningen och Malins repliker godkända av Sanna 2026-12-06 ("Ja, soppan"), vanten kvar. Den gamla versionen (dansen) är `malin-w-recept-3.txt` före 2026-12-06 i git. Malin och Olivia inspelade och delade 2026-12-06 (se *Röster*). Bygget återstår.**
+Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och planen i `plan-recept-3.md` (W: ingen kompis; *"få ord som små barn känner"*). Förlagan är Q (`abc-q-recept-3/`), som också är en bokstav nästan utan svenska ord. **Status: orden och bilderna godkända av Sanna 2026-12-06 ("Ja, alla tre", "Ja, dina förslag"). W görs i recept 3, som Q. Handlingen omskriven 2026-12-06: musik och dans krockade med T (tvättbjörnen spelar musik), och Sanna bad om en ny handling för W ("Ja, skriv om dem"). Den nya meningen och Malins repliker godkända av Sanna 2026-12-06 ("Ja, soppan"), vanten kvar. Den gamla versionen (dansen) är `malin-w-recept-3.txt` före 2026-12-06 i git. Malin och Olivia inspelade och delade 2026-12-06 (se *Röster*). Förhandsvisning byggd 2026-12-22 (960×540, `index.html`), ligger under Att granska som ABC-w3. Kvar: Sannas granskning, sedan slutrendering i 1080p.**
 
 **Meningen:** Wapitin har en slev och tre morötter och vill laga soppa, men den har ingen panna. Malin ber kritan rita något att laga soppa i, på Dubbel-ve. Kritan ritar fel (en vante: wapitin rör i den med sleven, och det säger bara *duff*. Man kan inte laga soppa i en vante! Vante börjar på Ve, inte på Dubbel-ve, hej då!). Kritan ritar en wok. Wapitin lägger i morötterna, *plopp, plopp, plopp*, och rör om. Det doftar gott. Två långa öron hoppar upp vid kanten: det är wallabyn, som har känt doften och vill vara med.
 
@@ -118,7 +118,7 @@ Wapitin får en ansiktslös bild direkt (som quokkan), och `lk-figur` delar den.
 x-glad  [happy] Dubbel-ve!
 x-halsar  [warm] Dubbel-ve-e!
 x-ja  [happy] Dubbel-ve!
-x-nej  [gently] Dubbel-ve-e.
+x-nej  [surprised] Dubbel-ve-e!
 x-undrar  [curious] Dubbel-ve?
 x-hejda  [cheerful] Dubbel-ve!
 p-w-w-wapiti  [playful] Dubbel-ve, wapiti!
@@ -127,6 +127,12 @@ p-w-w-wallaby  [playful] Dubbel-ve, wallaby!
 ```
 
 - **Gjort 2026-12-06:** tagningarna i `produktion/ljud-original/roster/abc-w-recept-3/` (`malin-1.mp3`, 102,6 s; `olivia-1.mp3`, 12,3 s), röst, modell och inställningar som ovan (stability 0,5, similarity 0,75, en tom rad mellan replikerna). 67 klipp i `assets/ljud/roster/alfabet/abc-w-recept-3/` (Malin 58 i `malin-1/`, Olivia 9 i `olivia-1/`, alla kopierade till röstmappen). Malin delad med `dela-tagning.py` mot en lista där *Dubbel-ve* är bytt mot "W" (det är så Whisper skriver det; med *Dubbel-ve* tappade delningen takten). `p-hmm` och `p-vem` klipptes om för hand (14,95–16,00 och 16,00–17,00 s). Lyssna på `p-vante-ve` (Whisper hör "Vante börjar på W", ska vara *Ve*), `n-soppa-w` och `n-tre-pa-w` (wok och wallaby). **Talnivån** (LUFS mot medianen −22,5): `n-doftar` −7,3, `n-var-ar-wapitin` −5,0, `n-tre-pa-w` −4,9, `p-vad-blir` −4,5, `p-hmm` −4,4, `p-vilken` −4,3; starkast `n-rora` +5,1, `p-hej-hej-kort` +4,5. Olivia delad för hand vid pauserna (s): x-glad 0–1,11, x-halsar 1,37–2,68, x-ja 2,90–3,81, x-nej 4,23–5,12, x-undrar 5,61–6,15, x-hejda 6,54–7,29, p-w-w-wapiti 7,57–8,96, p-w-w-wok 9,28–10,45, p-w-w-wallaby 10,72–12,15. Mot medianen −18,9 LUFS är `x-nej` −10,6 och `x-undrar` −4,1. **Efter receptet 2026-12-06:** `p-entill` och `p-vilken` används inte längre (inspelade, ligger kvar); `n-vad-gor-kritan` är L:s klipp, kopierat som i F–P.
+
+- **Gjort 2026-12-22 (bygget):** fyra nya klipp i samma röster (v4), originalen i samma originalmapp: `n-kritan-vanten` (*Ha ha! Kritan släppte ner vanten!*, för nya muren), `p-vante-ve` (den gamla var avklippt), `n-tre-pa-w` (otydlig och för svag) och `x-nej`. De gamla ligger i röstmappens `aldre/`. `n-en-tva-tre` är delad i `n-en`, `n-tva` och `n-tre-m`, så att varje ord kommer när moroten plumsar i. `p-w-w-*` används inte.
+
+## Bygget (2026-12-22)
+
+Scenen är P:s (`abc-p-recept-3/`) med N:s mur och pyramid (`UDDA` 1, gömleken slutar till vänster). Val: vanten ligger ner (`vante-ligger.png`, tumvanten vriden 80°). Woken använder en egen kopia, `assets/rekvisita/wok/cut/wok-ren.png`, med vita hål i handtagen. Woken ritas till höger och glider fram till wapitin. Morötterna kastas från vänstra tassen i en båge över huvudet. I woken finns en soppyta (ritad i kod, klippt mot öppningen) som breder ut sig när den första moroten landar, med två bitar per morot som gungar när sleven rör; den tonar bort med krit-gnistorna före leken. Wallabyn tar två små skutt åt sidan före leken, så att klossarna får plats.
 
 ## Grindar
 

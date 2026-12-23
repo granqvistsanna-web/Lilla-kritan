@@ -105,13 +105,15 @@ pub struct VagenIn {
     renderer: Renderer,
     buss: NodeId,
     hjul: Vec<(NodeId, Vec3, Vec3)>,
-    prov: Prov,
+    pub prov: Prov,
     /// brännvidden i px (bildens halva höjd / tan(FOV/2)), samma som kameran projicerar med
     pub f: f32,
     /// nallens huvud i det bakre fönstret (m): ca 2,1 cm i det 5,8 cm höga fönstret, himmel ovanför (miniatyren har den större)
     pub nalle_h: f32,
     /// nallens huvud i nallebilden i vila (mitt och höjd i px): nallen läggs i fönstret efter vilan, så att hoppet syns
     nalle_vila: ([f64; 2], f64),
+    /// det som står i det främre fönstret (108: lammet på hemvägen), samma mått som ryggsäcken
+    pub sack: &'static str,
 }
 
 /// bussens läge: mitten i x, hoppet, nosens lutning (rad) och hur långt den rullat (hjulen)
@@ -145,7 +147,7 @@ impl VagenIn {
         let kam = Camera::perspective(FOV).position(Vec3::ZERO).look_at(-Vec3::Z);
         let f = kam.project(vec3(0., 1., -10.), WIDTH as f32, HEIGHT as f32).map_or(2166., |q| (540. - q.y) * 10.);
         VagenIn { lager, scen: sc, renderer: Renderer::new(WIDTH as u32, HEIGHT as u32).tone_mapping(ToneMapping::Linear).exposure(1.0),
-            buss: buss.root, hjul, prov, f, nalle_h: 0.021, nalle_vila: (c, h) }
+            buss: buss.root, hjul, prov, f, nalle_h: 0.021, nalle_vila: (c, h), sack: "ryggsack-brun.png" }
     }
 
     fn kamera(&self, p: Vec3) -> Camera { Camera::perspective(FOV).position(p).look_at(p - Vec3::Z).clip(0.02, 60.) }
@@ -215,7 +217,7 @@ impl VagenIn {
         let sm_ = lok(vec3(FONSTER[SACK_F].0 - FONSTER[SACK_F].1 + 0.03, FONSTER_Y - FONSTER_HH - 0.006, Z_INNE));   // ryggsäckens fot, mitt
         let (sbw, sbh) = ((self.f / (k.z - Z_INNE) * sw) as f64, (self.f / (k.z - Z_INNE) * sh_) as f64);
         let sack_tr = vrid_tr(sm_);
-        let sack = ctx.get_image("ryggsack-brun.png").map(|im| fframes::svgr!(<image transform={sack_tr} href={im.href()} x={sm_[0] - sbw / 2.} y={sm_[1] - sbh} width={sbw} height={sbh} />));
+        let sack = ctx.get_image(self.sack).map(|im| fframes::svgr!(<image transform={sack_tr} href={im.href()} x={sm_[0] - sbw / 2.} y={sm_[1] - sbh} width={sbw} height={sbh} />));
         // NALLE_ENSAM=1: bara nallen, stor och utan bakgrund (bilden till introbussens fönster, ../intro/media/nalle-sitter.png)
         if std::env::var("NALLE_ENSAM").is_ok() {
             let tr = format!("translate(960 700) scale({:.5}) translate({:.2} {:.2})", 260. / self.nalle_vila.1, -self.nalle_vila.0[0], -self.nalle_vila.0[1]);

@@ -1,6 +1,6 @@
 //! Sångintro v2 i fframes: samma bild och rörelse som den godkända HTML-scenen (../index.html, Sanna 2026-12-22), rad för rad.
 //! Kritan skriver "LILLA KRITAN", varje bokstav blir ett gräddvitt klistermärke, titeln poppar på "Kom och se!", kritsvepet stänger.
-//! In: FARG (FARGER nedan, standard turkos), TITEL (standard färgens egen), SPRAK=en|de|pl (TINY CRAYON TV, KLEINE KREIDE, MAŁA KREDKA) och JINGEL=a|b|c (nya jinglar, förhandsvisning). Se README.md.
+//! In: FARG (FARGER nedan, standard turkos), TITEL (standard färgens egen), SPRAK=en|de|pl (TINY CRAYON TV, KLEINE KREIDE, MAŁA KREDKA) och JINGEL=a|b|c|c2|c-kort (nya jinglar, förhandsvisning). Se README.md.
 //! Alla SVG-filter räknar i sRGB: fframes gör annars om förskjutningens brus till sRGB (Chrome gör det inte), och kanterna flyttas.
 use fframes::{AudioMap, AudioTimestamp::{Eof, Second}, AudioTrack, Duration, FFramesContext, FadeCurve, Frame, Svgr, Video, svgr};
 use kritan::kritan_ritar::{self as kr, Bana, Drag, Tider};
@@ -37,6 +37,8 @@ const FARGER: [Farg; 11] = [
 /// tiderna, på jingelns klocka: ca 98 bpm, åttondel 0,305 s; sången börjar 1,39
 struct Tid {
     langd: f64,
+    krita_in: P,                // kritan kommer in uppifrån höger
+    fia_in: f64,                // Fia börjar flyga in
     skriv: P,                   // kritan skriver namnet
     flack: P,                   // kritan klottrar fram titelfläcken; när den är klar (flack[1]) poppar titeln
     slag: &'static [f64],       // Fia landar på varje fjärdedel
@@ -44,30 +46,37 @@ struct Tid {
     krita_ut: P,
 }
 /// "Kom och se!" 4,95 s
-const SV: Tid = Tid { langd: 8.7, skriv: [0.55, 4.0], flack: [4.47, 4.95], slag: &[1.39, 2.0, 2.61, 3.22, 3.83, 4.44], blommor: [5.56, 6.17, 6.78], krita_ut: [7.05, 7.85] };
+const SV: Tid = Tid { langd: 8.7, krita_in: [0.12, 0.55], fia_in: 0.3, skriv: [0.55, 4.0], flack: [4.47, 4.95], slag: &[1.39, 2.0, 2.61, 3.22, 3.83, 4.44], blommor: [5.56, 6.17, 6.78], krita_ut: [7.05, 7.85] };
 /// engelska jingeln: "TV!" 6,2 s. Blommorna kommer före titeln, och kritan stannar på väntplatsen tills svepet går över den
-const EN: Tid = Tid { langd: 7.75, skriv: [0.55, 5.25], flack: [5.72, 6.2], slag: &[1.39, 2.0, 2.61, 3.22, 3.83, 4.44, 5.05, 5.66], blommor: [4.44, 5.05, 5.66], krita_ut: [8.75, 9.75] };
+const EN: Tid = Tid { langd: 7.75, krita_in: [0.12, 0.55], fia_in: 0.3, skriv: [0.55, 5.25], flack: [5.72, 6.2], slag: &[1.39, 2.0, 2.61, 3.22, 3.83, 4.44, 5.05, 5.66], blommor: [4.44, 5.05, 5.66], krita_ut: [8.75, 9.75] };
 const STEG: f64 = 0.305;
 
 /// ett språk: namnet kritan skriver, tiderna, jingeln (och hur länge den tonas ut) och titelns typsnitt.
 /// fia_framfor: kritan byter rad tvärs över det långa namnet, så Fia ligger framför den och håller sig två bokstäver bakom
 struct Sprak { ord: &'static str, tid: &'static Tid, jingel: &'static str, tona_ut: f32, font: &'static str, fia_framfor: bool }
-/// De nya jinglarna har tystnad före, så att de går på svenska introts tider (första ordet eller slaget 1,39 s, "Come and see!" eller ta-da ca 5,05 s)
+/// De nya jinglarna har tystnad (c2: två slags upptakt) före, så att de går på svenska introts tider (första ordet eller slaget 1,39 s, "Come and see!" eller ta-da ca 5,05 s)
 fn sprak(sprak: &str, jingel: Option<&str>) -> Result<Sprak, String> {
     let ny = |ord, jingel, font| Sprak { ord, tid: &SV, jingel, tona_ut: 0.35, font, fia_framfor: true };
-    let instr = match jingel { Some("a") => "jingel-instr-a.m4a", Some("b") => "jingel-instr-b.m4a", _ => "jingel-instr-c.m4a" };
+    let instr = match jingel { Some("a") => "jingel-instr-a.m4a", Some("b") => "jingel-instr-b.m4a", Some("c") => "jingel-instr-c.m4a", _ => "jingel-instr-c2.m4a" };
+    let kort = |ord, font| Sprak { ord, tid: &TID_KORT, jingel: "jingel-instr-c-kort.m4a", tona_ut: 0.45, font, fia_framfor: true };
     Ok(match (sprak, jingel) {
+        ("en", Some("c-kort")) => kort("TINY CRAYON TV", "Fredoka"),
+        ("de", Some("c-kort")) => kort("KLEINE KREIDE", "Fredoka"),
+        ("pl", Some("c-kort")) => kort("MAŁA KREDKA", "Fredoka PL"),
         ("sv", None) => Sprak { ord: "LILLA KRITAN", tid: &SV, jingel: "jingel.m4a", tona_ut: 0.35, font: "Fredoka", fia_framfor: false },
         ("en", None) => Sprak { ord: "TINY CRAYON TV", tid: &EN, jingel: "jingel-en.m4a", tona_ut: 0.5, font: "Fredoka", fia_framfor: true },
         ("en", Some("a")) => ny("TINY CRAYON TV", "jingel-en-v2-a.m4a", "Fredoka"),
         ("en", Some("b")) => ny("TINY CRAYON TV", "jingel-en-v2-b.m4a", "Fredoka"),
         ("en", Some("c")) => ny("TINY CRAYON TV", "jingel-en-v2-c.m4a", "Fredoka"),
-        ("de", None | Some("a" | "b" | "c")) => ny("KLEINE KREIDE", instr, "Fredoka"),
-        ("pl", None | Some("a" | "b" | "c")) => ny("MAŁA KREDKA", instr, "Fredoka PL"),
-        (s, j) => return Err(format!("SPRAK={s} JINGEL={} finns inte. Språk: sv, en, de, pl. Jingel: a, b eller c (inte svenska)", j.unwrap_or(""))),
+        ("en", Some("c2")) => ny("TINY CRAYON TV", "jingel-en-v2-c2.m4a", "Fredoka"),   // c med två slags upptakt
+        ("de", None | Some("a" | "b" | "c" | "c2")) => ny("KLEINE KREIDE", instr, "Fredoka"),
+        ("pl", None | Some("a" | "b" | "c" | "c2")) => ny("MAŁA KREDKA", instr, "Fredoka PL"),
+        (s, j) => return Err(format!("SPRAK={s} JINGEL={} finns inte. Språk: sv, en, de, pl. Jingel: a, b, c, c2 eller c-kort (inte svenska)", j.unwrap_or(""))),
     })
 }
-const T_IN: P = [0.12, 0.55];   // kritan kommer in uppifrån höger
+/// korta varianten (Sanna 2026-12-22: "can it be around 5s max"), instrumentala jingel c från sin egen början: slagen 0,065 + 0,612 k, ta-da 3,7 s,
+/// slutackordet 4,93 s. 5,5 s: med 5,0 täcker kritsvepet titeln så fort den är framme, och slutackordet kapas
+const TID_KORT: Tid = Tid { langd: 5.5, krita_in: [0., 0.25], fia_in: 0.15, skriv: [0.25, 2.8], flack: [3.1, 3.63], slag: &[1.29, 1.9, 2.51, 3.13], blommor: [2.41, 3.03, 3.64], krita_ut: [6.5, 7.5] };
 impl Tid {
     fn kom(&self) -> f64 { self.flack[1] }
     /// Fia flyger iväg; kritsvepet börjar langd − 0,8
@@ -423,7 +432,7 @@ impl Intro {
         let (sist, lyft) = (sitt(self.fia_mal[n]), self.tid.lyft());
         let (mut tilt, mut flax, mut glad, mut blink) = (0., 0.6 + 0.4 * (t * 2. * PI * 2.8).cos(), false, false);
         let [x, y] = if t < sl[0] {
-            let k = in_ut(del([0.3, sl[0]], t)); let p = kurva(&[[-240., 700.], [120., 330.], sitt(self.fia_mal[0])], k);
+            let k = in_ut(del([self.tid.fia_in, sl[0]], t)); let p = kurva(&[[-240., 700.], [120., 330.], sitt(self.fia_mal[0])], k);
             tilt = 10. * (1. - k); [p[0], p[1] + svava * (1. - k)]
         } else if t < sl[n] {
             let j = (((t - sl[0]) / (2. * STEG)) as usize).min(n - 1); let k = (t - sl[j]) / (2. * STEG); let (a, b, e) = (sitt(self.fia_mal[j]), sitt(self.fia_mal[j + 1]), in_ut(k));
@@ -493,15 +502,15 @@ impl Video for Intro {
     fn audio(&self) -> AudioMap<'_> {
         let ljud = |fil, fran: f64, till: f64, vol: f64, tona_in: f32, tona_ut: f32| AudioTrack::new(fil, Second(fran as f32)..if till > 0. { Second(till as f32) } else { Eof })
             .volume(vol as f32).fade_in(tona_in).fade_out(tona_ut).fade_curve(FadeCurve::Linear);
-        let Tid { langd, skriv, flack, .. } = *self.tid;
+        let Tid { langd, skriv, flack, krita_in, .. } = *self.tid;
         let krita = skriv[0] + 4.;   // krita-ritar-1 är 4,0 s och går runt en gång till, till fläcken är klar
         let mut v = vec![
             ljud(self.sprak.jingel, 0., langd, 1., 0., self.sprak.tona_ut),
-            ljud("swoosh-1.m4a", T_IN[0], T_IN[0] + 0.5, 0.4 * 0.5, 0.02, 0.2),
-            ljud("krita-ritar-1.m4a", skriv[0], krita, 0.4 * 0.8, 0.02, 0.),
-            ljud("krita-ritar-1.m4a", krita, flack[1], 0.4 * 0.8, 0., 0.4),
+            ljud("swoosh-1.m4a", krita_in[0], krita_in[0] + 0.5, 0.4 * 0.5, 0.02, 0.2),
+            ljud("krita-ritar-1.m4a", skriv[0], krita.min(flack[1]), 0.4 * 0.8, 0.02, if krita < flack[1] { 0. } else { 0.4 }),
             ljud("tindra-1.m4a", flack[1], 0., 0.4 * 0.6, 0.02, 0.),
         ];
+        if krita < flack[1] { v.push(ljud("krita-ritar-1.m4a", krita, flack[1], 0.4 * 0.8, 0., 0.4)); }
         v.extend(self.tid.blommor.iter().enumerate().map(|(i, t)| ljud("plopp-1.m4a", t + 0.05, 0., 0.4 * (0.6 - i as f64 * 0.08), 0.02, 0.)));
         AudioMap::from(v)
     }
@@ -510,7 +519,7 @@ impl Video for Intro {
         let (t, langd) = (frame.index as f64 / 30., self.tid.langd);
         // kritan skriver; spetsen sitter alltid i linjens ände, sedan väntplatsen bredvid titeln
         let (rit, spets) = self.rit_bana(t);
-        let tider = Tider { inn: T_IN, rit: self.tid.skriv, vanta: [self.tid.kom(), self.tid.kom() + 0.8], ut: self.tid.krita_ut };
+        let tider = Tider { inn: self.tid.krita_in, rit: self.tid.skriv, vanta: [self.tid.kom(), self.tid.kom() + 0.8], ut: self.tid.krita_ut };
         let krita = kr::krita_fas(t, &tider, self.drag[0].a, spets, self.drag[self.drag.len() - 1].b, self.vanta)
             .map(|f| svgr!(<g filter="url(#sk-sak)"><g filter="url(#kritfarg)">{kr::krita_bild(ctx, f.x, f.y, f.v, 0.42)}</g></g>));
         // line boil: nytt brus 6 gånger/s, sista rutan seed 1

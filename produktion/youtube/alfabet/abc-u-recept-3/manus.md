@@ -1,6 +1,6 @@
 # Kritans ABC U – recept 3: Ugglan bakar bullar
 
-Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och planen i `plan-recept-3.md` (U: ugglan `ugglan-ulla` ✅). Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: meningen, orden, replikerna och Flow-prompterna godkända av Sanna 2026-12-06 ("Ja, alla tre"). Malins och Olivias repliker skrivna (`malin-u-recept-3.txt`, `olivia-u-recept-3.txt`). Flow-bilderna gjorda 2026-12-06, väntar på Sannas val. Malin och Olivia inspelade och delade 2026-12-06 (se *Röster*). Bygget återstår.**
+Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och planen i `plan-recept-3.md` (U: ugglan `ugglan-ulla` ✅). Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: scenen är byggd och förhandsvisningen (4:32 med prenumerera-kortet, `--snabb`) ligger under Att granska som ABC-u3 sedan 2026-12-23. Väntar på Sannas granskning, sedan slutrendering i 1080p.** Meningen, orden, replikerna och Flow-prompterna godkändes av Sanna 2026-12-06 ("Ja, alla tre"), och Flow-bilderna valdes samma dag. Se *Bygget* sist.
 
 **Meningen:** En bakplåt med tre små degbullar glider in till ugglan. Ugglan vill baka, men bullarna måste bli varma. Malin ber kritan rita något varmt, på U. Kritan ritar fel (en sol: den är varm, men den kan inte baka, hej då!). Kritan ritar en ugn. Plåten glider in, det lyser varmt i fönstret, och *pling!* bullarna är klara. Då tittar en liten nos in vid kanten: uttern har känt att det luktar gott. Ugglan bjuder uttern på en bulle.
 
@@ -110,7 +110,7 @@ Utterns öga mäts i bilden. Uttern behöver bara svans och ben som delar om den
 x-glad  [happy] U!
 x-halsar  [warm] U-u!
 x-ja  [happy] U! U!
-x-nej  [gently] U-u.
+x-nej  [surprised] U-u!
 x-undrar  [curious] U?
 x-hejda  [cheerful] U! U!
 p-u-u-uggla  [playful] U, u, uggla!
@@ -125,3 +125,11 @@ Lyssna så att *U!* inte blir engelskt *you*.
 ## Grindar
 
 1. Sanna godkänner meningen, orden, replikerna och Flow-prompterna. 2. Ugnen (med och utan lucka) och uttern i Flow, Sanna väljer; urklipp, kanter och konturer. 3. Malins och Olivias tagningar. 4. Bygget ur L:s scen (receptet 2026-12-06: nya muren och discot på instrumentalen) (ugglans rigg i stället för quokkans).
+
+## Bygget 2026-12-22
+
+- `index.html` bygger på O:s scen (ny mur, disco på `disco-funkig.m4a`, `UDDA` 3). Ugglans kloss slutar till höger, `START = [ugglan, ugnen, uttern]`. `p-u-u-*` används inte (regeln om *U, u, uggla*).
+- **Nya klipp (v4):** `n-kritan-solen` (Malin, *"Ha ha! Kritan släppte ner solen!"*, som i L) och ny `x-nej` (Olivia, förvånat *"U-u!"* i stället för det mjuka). Den gamla `x-nej` ligger i röstmappens `aldre/`. Originalen ligger i `produktion/ljud-original/roster/abc-u-recept-3/`.
+- **Ögonen:** jätteglad blandas in och ut på 0,15 s (`kAns`), och ugglan blinkar inte medan den lutar sig och äter.
+- **Kontroll:** `krock.mjs` utan krockar, `qa-film.sh` utan anmärkning, whisper på talet före leken och på muren. Line boil mäts först i 30 fps-filmen.
+- **Att titta på:** ugnen syns i bild (se *Öppet*), och uttern äter bullen på golvet utan att munnen når ända ner.

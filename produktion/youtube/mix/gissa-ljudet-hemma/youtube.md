@@ -11,13 +11,13 @@ Barnet får gissa vad som låter och sedan se färgbilden bakom varje siluett. I
 0:09 Dörren
 0:35 Telefonen
 1:02 Nycklarna
-1:28 Klockan
-1:57 Dammsugaren
-2:28 Kranen
-2:57 Tandborsten
-3:24 Tvättmaskinen
-3:54 Boken
-4:21 Sängen
+1:29 Klockan
+1:58 Dammsugaren
+2:29 Kranen
+2:58 Tandborsten
+3:27 Tvättmaskinen
+3:57 Boken
+4:26 Sängen
 
 Ljudkrediter:
 Wooden Door Knocking by Cpfcfan10 (freesound.org), CC BY 4.0
@@ -36,16 +36,16 @@ Prenumerera på lilla kritan för fler sånger och små berättelser för de min
 
 Your child can guess ten everyday sounds, watch the crayon draw each silhouette, and discover the colorful object. Made for ages 1 to 4, the film includes knocking, ringing, jingling, dripping, brushing, and other home sounds.
 
-0:09 Door
-0:38 Telephone
-1:06 Keys
+0:08 Door
+0:36 Telephone
+1:05 Keys
 1:34 Alarm clock
 2:05 Vacuum cleaner
 2:38 Faucet
 3:09 Toothbrush
-3:38 Washing machine
-4:11 Book
-4:40 Bed
+3:40 Washing machine
+4:12 Book
+4:43 Bed
 
 Sound credits:
 Wooden Door Knocking by Cpfcfan10 (freesound.org), CC BY 4.0

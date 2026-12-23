@@ -1,0 +1,20 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/selma-body.png",
+  "delar": {
+    "arm-l": {
+      "fil": "cut/selma-arm-l.png",
+      "vridpunkt": [
+        197,
+        592
+      ]
+    },
+    "arm-r": {
+      "fil": "cut/selma-arm-r.png",
+      "vridpunkt": [
+        827,
+        592
+      ]
+    }
+  }
+}

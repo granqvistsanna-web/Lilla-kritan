@@ -18,6 +18,7 @@ Mixarnas intron (`mix/mix-1` … `mix-10`, `leka-mix`, `jul-mix`, `godnatt-mix`,
 - **Outrot används alltid, och outrot är prenumerera-kortet** (*"however always use the outro"*; på frågan vilket: *"Prenumerera-kortet"*). Det görs inget nytt outro med logotyp.
 - **Bilderbokens papperskort behålls** (svenska introt, julintrot, outrot per djur, Gissa ljudets outro): byggs inte om.
 - **Sångintro på tyska och polska görs**, med instrumental jingel. Engelska får en ny jingel. Arbetet går i en egen session; förhandsvisningar hamnar i `sang-intro-v2/fframes/film/ny-jingel/`, jinglarna i `format/jingel-en-v2/` och `format/jingel-instrumental/`.
+- **Engelska, tyska och polska sångintrot kortas till ca 5 s** med jingel C (*"c is ok but it starts too late"*, *"can it be around 5s max"*). Det svenska är kvar på 8,7 s. Korta förhandsvisningar: `sang-intro-v2/fframes/film/ny-jingel/…-jingel-c-kort.mp4`.
 - **Polskt bilderboksintro görs** (3D-boken per djur, `SPRAK=pl` i `bilderbok-intro-en/render.sh`), i en egen session.
 
 ## Kvar att fråga

@@ -1,6 +1,8 @@
 # Älgen Ella
 
-**Art:** älg · **Favoritsak:** – · **Status:** ⏳ Flow-bilden vald (Sanna 2026-12-06), inte riggad än. Kritans ABC Ä (recept 3)
+**Art:** älg · **Favoritsak:** – · **Status:** ⏳ Flow-bilden vald (Sanna 2026-12-06), riggen klar 2026-12-23 och väntar på Sannas godkännande (visas i förhandsvisningen av Kritans ABC Ä)
+
+> **Art direction v2 (2026-12-23, för Kritans ABC Ä, *Älgen och rutschkanan*):** riggen ligger i [`assets/karaktarer/algen-ella/premium/`](../assets/karaktarer/algen-ella/premium/): delarna i 1024-rutan i `cut-tunn/`, vridpunkter i `ella-rigg.json`; hornen är egna delar (`ella-horn-l`, `-r`), öronen har efterhäng. Fötterna står på 919. Uttryck, poser och rörelser: [`premium/uttryck.html`](../assets/karaktarer/algen-ella/premium/uttryck.html), samma API som de andra riggarna. Ansiktet är i kod.
 
 Heter alltid bara **"älgen"** i det som sägs och sjungs. *Ella* är bara filnamnet.
 
@@ -21,7 +23,7 @@ Heter alltid bara **"älgen"** i det som sägs och sjungs. *Ella* är bara filna
 - Ljud: ett djupt, mjukt brummande *mmh* och glada fnysningar (inget bölande), Openverse först.
 
 ## Cut out-delar
-Riggas med `lk-figur` **som hunden** `hunden-hugo` och björnen: kroppen med huvudet, två små öron med efterhäng, armar, ben, mulfläcken som egen yta. **Hornen sitter i huvudets bild** och är ingen egen del: de behöver ingen led, kan inte svänga in i något och följer huvudet när det lutar. Ansiktet i kod. Inget är klippt eller riggat än.
+Riggas med `lk-figur` **som hunden** `hunden-hugo` och björnen: kroppen med huvudet, två små öron med efterhäng, armar, ben, mulfläcken som egen yta. **Hornen sitter i huvudets bild** och är ingen egen del: de behöver ingen led, kan inte svänga in i något och följer huvudet när det lutar. Ansiktet i kod. I den färdiga riggen (2026-12-23) ligger hornen som egna delar.
 
 ```delar
 head-and-body with antlers, front ear, back ear, front arm, back arm, front leg, back leg, muzzle patch, eyes closed, mouth open

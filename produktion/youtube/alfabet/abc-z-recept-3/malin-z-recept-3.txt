@@ -1,0 +1,53 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-z  [happy] Bokstaven Säta!
+n-sicksack  [happy] Den går sicksack!
+n-hej-z  [warm] Hej på dig, Säta!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Säta?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-zebra  [happy] En zebra!
+p-zebra-z  [warm] Zebra börjar på Säta!
+n-hej-zebran  [warm] Hej hej, zebran!
+n-ett-paket  [surprised] Titta, där uppe! Ett paket!
+n-vill-ha  [warm] Zebran vill ha paketet.
+n-for-hogt  [curious] Men det är för högt upp.
+n-rita-hamtar  [playful] Kritan, kan du rita något som hämtar paketet?
+n-vad-sa-du  [curious] Vad säger du, zebran?
+n-maste-z  [curious] Ska det börja på Säta?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-sapbubbla  [curious] Såpbubbla?
+p-en-sapbubbla  [surprised] Oj, en såpbubbla!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-inte-bara  [warm] En såpbubbla kan inte bära paket!
+n-later-som  [curious] Såpbubbla låter som Säta!
+p-sapbubbla-inte  [warm] Men såpbubbla börjar på Ess.
+p-hej-da-sapbubblan  [warm] Hej då, såpbubblan!
+p-engang  [happy] Vi provar igen!
+n-flyger-z  [playful] Något som flyger, på Säta, tack!
+p-zeppelinare  [happy] En zeppelinare!
+p-ocksa-zeppelinare  [warm] Zeppelinare börjar också på Säta!
+n-upp  [happy] Upp till molnet!
+n-hoppar-pa  [happy] Hopp! Paketet hoppar på!
+n-till-zebran  [warm] Ett paket till zebran!
+n-tack  [happy] Tack, kritan!
+n-tittar-upp  [curious] Titta! Något tittar upp!
+n-vad-i-paketet  [curious] Vad finns i paketet?
+p-zucchini  [happy] En zucchini!
+p-ocksa-zucchini  [warm] Zucchini börjar också på Säta!
+n-fin  [happy] Vilken fin zucchini!
+n-tack-zepp  [warm] Tack, zeppelinaren!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på zebran.
+n-var-ar-zebran  [curious] Var är zebran nu?
+n-dar-ar-den  [happy] Där är zebran!
+n-kritan-sapbubbla  [laughs] Ha ha! Kritan släppte ner såpbubblan!
+p-inte-z  [curious] Vilken börjar inte på Säta?
+n-tre-pa-z  [warm] Zebra, zeppelinare, zucchini.
+p-alla-z  [happy] Alla tre börjar på Säta!
+p-nu-dansar  [happy] Nu blir det disco!
+n-zebran-dansar  [happy] Titta, zebran dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

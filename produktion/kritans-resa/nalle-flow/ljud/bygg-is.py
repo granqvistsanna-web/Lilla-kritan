@@ -16,7 +16,7 @@ STOPP['raven']=dict(slut=29.94,broms=(3,5),tut=23.45,
 STOPP['valen']=dict(slut=30.56,broms=(3,5),tut=23.99,
   malin=[(1.9,'28-dar-ar-havet'),(5.35,'29-vatten-vem-ar-det'),(11.63,'30-en-val'),(13.80,'31-valen-blaser'),(18.37,'32-nallen-blaser'),(22.48,'33-hej-da-valen'),(24.69,'34-nu-aker-vi-5')],
   eff=[(0.4,'vagor/vagor-1',4),(3.35,'slang-spruta/slang-spruta-1',-22),(5.72,'slang-spruta/slang-spruta-1',-20),(6.6,'vagor/vagor-3',4),(8.55,'plask-stor/plask-stor-3',-13),(9.2,'nalle-wow/nalle-wow-2',-13),
-       (10.93,'pop/pop-2',-3.1),(10.98,'glimt/glimt-1',-7),(13.28,'pschhh/pschhh-2',8),(13.32,'slang-spruta/slang-spruta-2',-17),(16.99,'puff/puff-1',0),(18.07,'puff/puff-3',1),(20.55,'nalle-glad/nalle-glad-2',-13),
+       (10.93,'pop/pop-2',-3.1),(10.98,'glimt/glimt-1',-7),(10.84,'val/val-1',-10),(13.28,'pschhh/pschhh-2',8),(13.32,'slang-spruta/slang-spruta-2',-17),(16.99,'puff/puff-1',0),(18.07,'puff/puff-3',1),(20.55,'nalle-glad/nalle-glad-2',-13),
        (22.75,'plask-stor/plask-stor-2',-15),(23.99,'leksakstut/leksakstut-2',-6),(24.6,'vagor/vagor-2',5)])
 # ingen vind (Sanna 22/12: inga platsljud, stopp 1-3 har inga). isbjorn-brum-1 = nalle-brum-2 sänkt 3 halvtoner
 STOPP['isbjornen']=dict(slut=35.25,broms=(3,5),tut=29.09,

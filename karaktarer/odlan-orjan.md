@@ -1,6 +1,8 @@
 # Ödlan Örjan
 
-**Art:** ödla · **Favoritsak:** – · **Status:** ⏳ Flow-bilden vald (Sanna 2026-12-06), inte riggad än. Kritans ABC Ö (recept 3)
+**Art:** ödla · **Favoritsak:** – · **Status:** ⏳ Flow-bilden vald (Sanna 2026-12-06), riggen klar 2026-12-23 och väntar på Sannas godkännande (visas i förhandsvisningen av Kritans ABC Ö)
+
+> **Art direction v2 (2026-12-23, för Kritans ABC Ö, *Golvet är havet*):** riggen ligger i [`assets/karaktarer/odlan-orjan/premium/`](../assets/karaktarer/odlan-orjan/premium/): delarna i 1024-rutan i `cut-tunn/`, vridpunkter i `orjan-rigg.json`; den stora svansen till höger viftar några grader. Fötterna står på 921. Uttryck, poser och rörelser: [`premium/uttryck.html`](../assets/karaktarer/odlan-orjan/premium/uttryck.html), samma API som de andra riggarna. Ansiktet är i kod.
 
 Heter alltid bara **"ödlan"** i det som sägs och sjungs. *Örjan* är bara filnamnet.
 
@@ -21,7 +23,7 @@ Heter alltid bara **"ödlan"** i det som sägs och sjungs. *Örjan* är bara fil
 - Ljud: ett litet nöjt *hm-hm* och tassande fötter (inget väsande), Openverse först.
 
 ## Cut out-delar
-Riggas med `lk-figur` **som grodan** `grodan-gurra` (kroppen med huvudet, armar, ben) och med **kaninens svanskod** för den långa svansen (en del, lång rot längs sin axel, `langre_rot.py --axel`, högst ±4°). Inga öron och inga horn. Ansiktet i kod. Inget är klippt eller riggat än.
+Riggas med `lk-figur` **som grodan** `grodan-gurra` (kroppen med huvudet, armar, ben) och med **kaninens svanskod** för den långa svansen (en del, lång rot längs sin axel, `langre_rot.py --axel`, högst ±4°). Inga öron och inga horn. Ansiktet i kod. Så blev riggen också byggd (2026-12-23).
 
 ```delar
 head-and-body, front arm, back arm, front leg, back leg, long tail, eyes closed, mouth open

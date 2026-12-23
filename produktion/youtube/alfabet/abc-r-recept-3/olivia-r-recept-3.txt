@@ -1,0 +1,6 @@
+x-glad  [happy] Ärr!
+x-halsar  [warm] Ärr-ärr!
+x-ja  [happy] Ärr! Ärr!
+x-nej  [surprised] Ärr-ärr!
+x-undrar  [curious] Ärr?
+x-hejda  [cheerful] Ärr! Ärr!

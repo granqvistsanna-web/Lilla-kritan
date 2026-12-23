@@ -143,3 +143,16 @@ Samma steg med `STOPP=isbjornen`: `plattor/isbjornen-utan-nalle.mp4`, `rendera-n
 - **Nosavtrycket** (`bjorn_imma`) ligger på glaset i plattan, bakom nallen, och tonas bort när bussen tutar, innan björnens ansikte glider förbi bakom det.
 
 **Nallens ögonbryn** (Sanna 2026-12-22: *"Yes, keep them"*, sedan mjukare och **bara när känslan är stark**: när nallen är förvånad eller skrattar, annars syns de inte): lägena `av`, `glad` och `hapen` i `BRYN` i `lagg-pa.py`, tiderna per stopp i `bryn=[(från s, läge)]`. Stopp utan `bryn` ritas som förut.
+
+## 107 Bussen till djungeln (2026-12-22)
+
+Alla fyra stoppen ligger i `src/djungeln.rs`: `STOPP=grodan`, `apan`, `sengangaren` och `papegojan`. Lagren och dockorna kommer till `media/` med `python3 klipp-djungeln.py` (källor: `avsnitt/107-bussen-till-djungeln/lager/` och `assets/rekvisita/`).
+
+- **Dockorna** är gjorda med `verktyg/djur_lager.py` och har sina vita kanter i bilderna. De ritas av `lager_docka`, inte av `docka`. Rörelserna är riggtestens. Riggens grader är moturs, minus i koden.
+- **Gömstället:** grodan sitter bakom bladet, apan ovanför kronorna (bara svansen hänger ner, den dras in först), sengångaren och papegojan bakom det närmsta trädet. Sengångarens arm är en egen bild som dras in innan djuret kommer.
+- **Lianen** sänks med apan, så att handen håller samma ställe hela tiden.
+- **Floden** är med hos sengångaren, inte hos grodan: *"Titta! Där är floden!"* kommer först i stopp 3.
+- **Tiderna** är vanliga hos grodan och apan. Sengångaren har en längre handling (en enda lång vink), papegojan och bussen tutar i den ordning `tut()` ger. Ljudet ska läggas efter `tut()`.
+- **Replikernas längder är uppskattade** tills rösten är inspelad. Byt dem i konstanterna överst.
+- Djungelns horisont ligger lägre än savannens, så mellanlagrets saker är avstängda och varje stopp ställer ut egna träd.
+- **Rendera ruta för ruta:** `bash ../../../verktyg/rendera-plats.sh bash rendera-rutor.sh <stopp> <ut.mp4> [skala]`. Med vanliga `render` fick dockornas delar ibland fel bild (armen ritades med huvudets bild), medan samma rutor med `frame` blev rätt (2026-12-23). Skriptet stannar om en ruta saknas.

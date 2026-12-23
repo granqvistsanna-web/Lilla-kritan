@@ -1,14 +1,18 @@
 # Engelsk introjingel (tiny crayon tv)
 
-## Ny jingel, tre tagningar (förhandsvisning, Sanna har inte valt än)
+## Beslut 2026-12-22: engelska får den instrumentala jingeln
 
-Sanna 2026-12-22: *"create new sound for the eng intro"*. Den gamla jingeln (nedan) saknar *"Come and see!"*. De nya sjunger hela texten och går på det svenska introts tider: 8,7 s, titeln poppar på *"Come and see!"*. **Den gamla gäller tills en ny är vald**, och används fortfarande av `render.sh --en` utan `--jingel`.
+Sanna: *"use intrumental for all"*, *"keep swedish as is"*, och introt *"around 5s max"*. Det engelska introt ska alltså gå på den instrumentala C, 5,5 s: se `jingel-instrumental/README.md` och `render.sh --en --kort`. Förhandsvisning tills hon har godkänt filmen; tills dess ger `--en` utan flaggor det gamla introt. De sjungna tagningarna nedan används inte, men ligger kvar.
+
+## Sjungna tagningar (används inte)
+
+Sanna 2026-12-22: *"create new sound for the eng intro"*. Den gamla jingeln (nedan) saknar *"Come and see!"*. De nya sjunger hela texten och går på det svenska introts tider: 8,7 s, titeln poppar på *"Come and see!"*. Den gamla används fortfarande av `render.sh --en` utan `--jingel`.
 
 | Fil i `jingel-en-v2/` | Klang (som den beställdes) | Hur texten hörs |
 |---|---|---|
 | `jingel-en-v2-a.mp3` | ukulele, klockspel, handklapp, varm kvinnoröst, C-dur | allt hörs; *"Crayon"* sjungs snabbt, som *"cran"*, och whisper hör *"grand"* |
 | `jingel-en-v2-b.mp3` | leksakspiano, marimba, barnkör, G-dur | svagast: whisper hör *"cranky"* för *"Crayon TV"*, och *"TV"* går knappt att hitta |
-| `jingel-en-v2-c.mp3` | melodika, banjo, borstar, ung kvinnoröst, F-dur (**rekommenderas**) | tydligast: *"Crayon"* får två stavelser och *"TV, come and see"* hörs rätt |
+| `jingel-en-v2-c.mp3` | melodika, banjo, borstar, ung kvinnoröst, F-dur (tydligast text) | *"Crayon"* får två stavelser och *"TV, come and see"* hörs rätt |
 
 Gjorda 2026-12-22 med ElevenLabs Music (`music_v1`, `mp3_44100_192`) med `jingel-en-v2/gor.py`. Song-id sparades inte. `.mp3` är originalen. I introt ligger de som `produktion/youtube/sang-intro-v2/fframes/media/jingel-en-v2-*.m4a`, med tystnad före och sänkta till ca −15 LUFS, inget klippt:
 
@@ -32,6 +36,15 @@ Mätt med ffmpeg ebur128, librosa och ordtider (rösten skild ut med demucs, sed
 | Topp, originalet | −1,4 dBFS | −1,1 dBFS | −1,2 dBFS | −3,1 dBFS |
 
 Tystnaden i A är 1,10 s för att slagen, inte ordets början, ska ligga på introts rutnät; *"Wiggle"* kommer där strax före slaget.
+
+### C2: C med upptakt
+
+Sanna 22/12 om C: *"c is ok but it starts too late"*. Klangen är alltså vald, men introt var tyst den första dryga sekunden, medan det svenska har musik från början. **`jingel-en-v2-c2` är C med två slags upptakt före** (0,11–1,33 s), ersatt av den instrumentala korta varianten.
+
+- Klippt, ingen ny tagning. Upptakten är C:s egna första två slag (0–1,2445 s i filen) **utan röst**: kompet skildes ut med demucs (htdemucs, mixen minus rösten) och ligger i `jingel-en-v2/upptakt-c.wav`. Kompet växlar F–C på slagen, så upptakten leder in i insatsen på F.
+- Upptakten tonas ut 1,315–1,35 s, där kompet redan klingat av. C ligger hel och orörd från 1,33 s, så sången och alla tider i tabellen är desamma.
+- Mätt: ljud från 0,12 s (−40 dB). Upptakten ligger på ca −19 till −34 dB per 0,1 s, den svenska på −17 till −30. Whisper hör ingen text i den.
+- Byggs med `uv run format/jingel-instrumental/upptakt.py`.
 
 ### Prompterna, exakt som de skickades
 
@@ -68,7 +81,7 @@ Tystnaden i A är 1,10 s för att slagen, inte ordets början, ska ligga på int
   - positive: `instrumental only`, `melodica plays the tune once`, `banjo ta-da and a last chord that rings out`
   - negative: `vocals`, `fade into new section`
 
-## Den gamla jingeln (gäller tills en ny är vald)
+## Den gamla jingeln (gäller tills det korta introt är godkänt)
 
 Samma roll som den svenska jingeln (*"Rita, rita, ett, två, tre – lilla kritan! Kom och se!"*, se `intro-outro.md`): egen text och melodi, sjungs över introts kort i himlen. Används i de engelska filmerna (Tiny Crayon TV).
 

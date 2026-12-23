@@ -1,0 +1,53 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-oe  [happy] Bokstaven Ö!
+n-hej-oe  [warm] Hej på dig, Ö!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Ö?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-odla  [happy] En ödla!
+p-odla-oe  [warm] Ödla börjar på Ö!
+n-hej-odlan  [warm] Hej hej, ödlan!
+n-en-lek  [warm] Ödlan vill leka en lek.
+n-golvet-havet  [playful] Vi leker att golvet är havet!
+n-i-havet  [surprised] Oj! Nu står ödlan i havet!
+n-behover  [curious] Ödlan behöver något att stå på.
+n-rita-sta  [playful] Kritan, kan du rita något som ödlan kan stå på?
+n-vad-sa-du  [curious] Vad säger du, ödlan?
+n-maste-oe  [curious] Ska det börja på Ö?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-gris  [curious] Gris?
+p-en-gris  [surprised] Oj, en gris!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-simmar  [happy] Grisen simmar!
+n-ingen-o  [warm] Men en gris är ingen ö.
+p-gris-inte  [warm] Gris börjar inte på Ö.
+p-hej-da-grisen  [warm] Hej då, grisen!
+p-engang  [happy] Vi provar igen!
+n-sta-oe  [playful] Något att stå på, på Ö, tack!
+p-o  [happy] En ö!
+p-ocksa-o  [warm] Ön heter precis som bokstaven!
+n-hopp-on  [happy] Hopp! Nu står ödlan på ön.
+n-tack  [happy] Tack, kritan!
+n-nagon-flyger  [curious] Oj! Någon flyger där.
+p-orn  [happy] En örn!
+p-ocksa-orn  [warm] Örn börjar också på Ö!
+n-hej-ornen  [warm] Hej, örnen!
+n-over-havet  [warm] Örnen flyger över havet.
+n-de-tva  [happy] Nu är de två på ön!
+n-havet-borta  [curious] Nu är havet borta!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på ödlan.
+n-var-ar-odlan  [curious] Var är ödlan nu?
+n-dar-ar-den  [happy] Där är ödlan!
+n-kritan-gris  [laughs] Ha ha! Kritan släppte ner grisen!
+p-inte-oe  [curious] Vilken börjar inte på Ö?
+n-tre-pa-oe  [warm] Ödla, ö, örn.
+p-alla-oe  [happy] Alla tre börjar på Ö!
+n-a-till-oe  [happy] Ö är den sista bokstaven. Från A till Ö!
+p-nu-dansar  [happy] Nu blir det disco!
+n-odlan-dansar  [happy] Titta, ödlan dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

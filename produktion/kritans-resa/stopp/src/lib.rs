@@ -9,6 +9,7 @@ use kresa_savann::{Prov, Ute};
 use kritan::kritan_ritar as kr;
 use serde_json::Value;
 use std::f64::consts::{PI, TAU};
+pub mod djungeln;
 pub mod formlek;
 pub mod is;
 pub mod isbjornen;
@@ -43,6 +44,8 @@ pub enum Handling {
     Dyker,
     /// isbjörnen: i en snödriva, snön rasar av, går fram och sätter nosen på rutan (src/isbjornen.rs)
     NosMotNos,
+    /// 107: grodan, apan, sengångaren eller papegojan (src/djungeln.rs)
+    Djungel(djungeln::Djur),
 }
 /// vad nallen gör i närbilden. Nya: Klappar, Ryggar
 pub enum Harmning { StrackerHals, Gaspar, Klappar, Fnissar, Gungar, Imma, Nos }
@@ -268,10 +271,11 @@ impl StoppFilm {
     /// stoppet; `fore` är stoppet före (None för stopp 1, som börjar där vägen in slutar)
     pub fn new(stopp: Stopp, fore: Option<&StoppFilm>) -> Self {
         let rull_v = if let Handling::Springer { fart } = stopp.handling { fart } else { 0. };
-        let t = if let Handling::NosMotNos = stopp.handling { isbjornen::tider(&stopp.repliker, stopp.kliv_d) } else { Tider::ny(&stopp.repliker, stopp.kliv_d, rull_v, matches!(stopp.handling, Handling::Sprutar)) };
+        let t = if let Handling::NosMotNos = stopp.handling { isbjornen::tider(&stopp.repliker, stopp.kliv_d) } else if let Handling::Djungel(d) = stopp.handling { djungeln::tider(d, &stopp) } else { Tider::ny(&stopp.repliker, stopp.kliv_d, rull_v, matches!(stopp.handling, Handling::Sprutar)) };
         let mut prov = Prov::new();
         prov.djur = false;
         if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::NosMotNos = stopp.handling { prov.land = salen::ISEN; }
+        if let Handling::Djungel(_) = stopp.handling { prov.land = djungeln::DJUNGELN; }
         let start = match fore {
             None => Start { t0: T_PROV, s0: prov.s_px(T_PROV), matta: 13.6, brum: 13.6, skrammel: 1.7, forst: true },
             Some(f) => { let (sl, g0) = (f.t.slut, f.t.gas[0]);
@@ -356,6 +360,7 @@ impl StoppFilm {
             Handling::Blaser => return self.val_docka(t, l),
             Handling::Dyker => return self.rav_docka(t, l),
             Handling::NosMotNos => return self.bjorn_docka(t, l),
+            Handling::Djungel(_) => {}   // delarna rör sig i src/djungeln.rs
             Handling::Sprutar => {
                 let h = tt.handl;
                 // vila: svänger lugnt; gömd och i gisspausen: spetsen uppe och vinkar
@@ -485,6 +490,7 @@ impl StoppFilm {
         let (ly, tj, hak) = (ms["lyft"].as_f64().unwrap_or(0.), ms["tjock"].as_f64().unwrap_or(5.), ms["hak"].as_f64().unwrap_or(0.));
         let le = ms["djup"].as_f64().unwrap_or(6.) + l.gl * 8.;
         let (a, c) = ([mx - w / 2., my - 3. + ly / 2.], [mx + w / 2., my - 3. - ly / 2.]);
+        if r["mun"].is_null() { return fframes::svgr!(<g transform={tr}>{kinder}{ogon}</g>); }   // papegojan har näbb
         let mun = format!("M{:.1} {:.1} Q{mx:.1} {:.1} {:.1} {:.1}", a[0], a[1], my + le + l.mun * 1.6, c[0], c[1]);
         let fyll = if l.mun > 1. { mf.clone() } else { "none".to_string() };
         // gäspningen: ett stort runt gap under nosen, leendet försvinner medan det är öppet
@@ -505,6 +511,7 @@ impl StoppFilm {
         if let Handling::Blaser = self.stopp.handling { return self.val_landskap(t, s, ctx); }
         if let Handling::Dyker = self.stopp.handling { return self.rav_landskap(t, s, ctx); }
         if let Handling::NosMotNos = self.stopp.handling { return self.bjorn_landskap(t, s, ctx); }
+        if let Handling::Djungel(d) = self.stopp.handling { return self.dj_landskap(d, t, s, ctx); }
         let sak = |k: &Sak| { let x = self.lag_x + k.dx - s; self.rita_sak(k, x, ctx) };
         let bak: Vec<Svgr<'a>> = self.stopp.saker.iter().filter(|k| !k.fram).filter_map(sak).collect();
         let mut fram: Vec<Svgr<'a>> = self.stopp.saker.iter().filter(|k| k.fram).filter_map(sak).collect();
@@ -527,6 +534,7 @@ impl StoppFilm {
         if let Handling::Blaser = self.stopp.handling { return self.val_px(t, p); }
         if let Handling::Dyker = self.stopp.handling { return self.rav_px(t, p); }
         if let Handling::NosMotNos = self.stopp.handling { return self.bjorn_px(t, p); }
+        if let Handling::Djungel(d) = self.stopp.handling { return self.dj_px(d, t, p); }
         let rs = self.rs();
         Prov::i_bild([self.djur_x(t) - self.s(t) + self.sx() * (p[0] - self.stopp.fot[0]) * rs, MARK + (p[1] - self.stopp.fot[1]) * rs])
     }
@@ -544,7 +552,7 @@ impl StoppFilm {
         } else {
             // närbild på nallen: huvudet i övre halvan med plats att sträcka på halsen, inget djur halvt vid kanten
             // sälen är bred: utsnittet slutar strax före nosen (Flow-nallen läggs på i egen storlek)
-            if let Handling::Glider | Handling::Blaser | Handling::Dyker = self.stopp.handling { let v = self.djur_px(tt.k2, [self.stopp.nos_x, 700.])[0] - 30.; return ([v / 2., 560.], 1920. / v); }
+            if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::Djungel(_) = self.stopp.handling { let v = self.djur_px(tt.k2, [self.stopp.nos_x, 700.])[0] - 30.; return ([v / 2., 560.], 1920. / v); }
             let (c, h) = self.nalle;
             // djuret får inte synas halvt i högerkanten (lejonet står närmare än giraffen): minsta zoom 1,85–2,6 där bilden,
             // flyttad åt vänster så långt det går, slutar före djurets nos och nallens huvud ändå får plats
@@ -689,7 +697,7 @@ impl Video for StoppFilm {
     const HEIGHT: usize = HEIGHT;
     fn duration(&self) -> Duration<'_> { Duration::Seconds(self.t.slut as f32) }
     fn audio(&self) -> AudioMap<'_> {
-        if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::NosMotNos = self.stopp.handling { return AudioMap::from(vec![]); }
+        if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::NosMotNos | Handling::Djungel(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         let tt = &self.t;
         let s = |t: f64| Second(t as f32);
         let r = &self.stopp.repliker;

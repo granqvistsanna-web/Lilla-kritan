@@ -15,6 +15,8 @@ fn main() -> ExitCode {
     if val == "raven" { return kor(&StoppFilm::new(kresa_stopp::raven::RAVEN, None)); }   // 106 stopp 2, src/raven.rs
     if val == "valen" { return kor(&StoppFilm::new(kresa_stopp::valen::VALEN, None)); }   // 106 stopp 3, src/valen.rs
     if val == "isbjornen" { return kor(&StoppFilm::new(kresa_stopp::isbjornen::ISBJORNEN, None)); }   // 106 stopp 4, src/isbjornen.rs
+    // 107, src/djungeln.rs
+    if let Some(s) = match val.as_str() { "grodan" => Some(kresa_stopp::djungeln::GRODAN), "apan" => Some(kresa_stopp::djungeln::APAN), "sengangaren" => Some(kresa_stopp::djungeln::SENGANGAREN), "papegojan" => Some(kresa_stopp::djungeln::PAPEGOJAN), _ => None } { return kor(&StoppFilm::new(s, None)); }
     let mut giraffen = StoppFilm::new(GIRAFFEN, None);
     let mut lejonet = StoppFilm::new(LEJONET, Some(&giraffen));
     let mut zebran = StoppFilm::new(ZEBRAN, Some(&lejonet));

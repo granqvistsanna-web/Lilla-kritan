@@ -12,7 +12,7 @@ Sanna valde isen 2026-12-22. Berättelsen och raderna är Claudes förslag.
 | 2 · Rekvisita | djuren byggda 2026-12-22: sälen, vita räven, valen och isbjörnen godkända med riggtest. Effekterna (snöfall, imma, stråle, snöras) finns i `produktion/kritans-resa/stopp/src/is.rs`. Introt med isberget är renderat och väntar på Sanna. Bakgrunden är vald: A2 (Sanna 22/12). Övriga lager är gjorda och provade i `stopp-prov.jpg`, väntar på Sanna. Kvar: fikapausens konturer och nallens nya härmningar | [`bildlista.md`](bildlista.md) |
 | 3 · Röst | inspelad 2026-12-22 (Eleven v4, Malin, stability 0,5, fem tagningar), delad i 61 filer i `assets/ljud/roster/bussen-till-isen/`, toppen −3 dBFS. Whisper: alla rader stämmer. 11 och 12 delades om för hand (*"där"* låg i början av 12). ✅ godkänd av Sanna 2026-12-22 (*"Approve and commit"*) | `produktion/ljud-original/roster/bussen-till-isen/tagning-1.mp3` … `-5.mp3`, [`ljud/provlyssna-106-rost.m4a`](ljud/provlyssna-106-rost.m4a) (alla rader i ordning, 0,7 s emellan) |
 | 4 · Ljud | föreslaget under *Ljud* i tabellerna | – |
-| 5 · Stillbilder ur scenen | stopp 1–3 (sälen, räven, valen) byggda som klipp, ✅ godkända av Sanna 2026-12-22 (*"Approve all three"*); sälens läte (`sal`, CC0) lades till efteråt, valens läte saknas än. Stopp 4 (isbjörnen) byggt som klipp samma dag, väntar på Sanna | `produktion/kritans-resa/stopp/src/`, `nalle-flow/film/stopp-is-1.mp4` … `-4.mp4`, `nalle-flow/isbjornen-stillbilder/` |
+| 5 · Stillbilder ur scenen | stopp 1–3 (sälen, räven, valen) byggda som klipp, ✅ godkända av Sanna 2026-12-22 (*"Approve all three"*); sälens läte (`sal`, CC0) är också godkänt, valens läte (`val`, CC0) likaså. Stopp 4 (isbjörnen) byggt som klipp samma dag, ✅ godkänt av Sanna 2026-12-22 (*"Approve stop 4"*) | `produktion/kritans-resa/stopp/src/`, `nalle-flow/film/stopp-is-1.mp4` … `-4.mp4`, `nalle-flow/isbjornen-stillbilder/` |
 | 6 · Förhandsvisning | inte börjad | – |
 
 ## Kort
@@ -21,7 +21,7 @@ Sanna valde isen 2026-12-22. Berättelsen och raderna är Claudes förslag.
 |---|---|
 | **Titel** | Bussen till isen (avsnitt 106) |
 | **YouTube-titel (förslag)** | *Bussen till isen \| Säl, räv, val och isbjörn \| Lugn film för små barn \| Lilla Kritan* |
-| **Miniatyr** | mallen från 104: isbjörnen stor, nallen i bussfönstret, "Resa till" med *isen* i märket |
+| **Miniatyr** | klar, vald av Sanna 2026-12-22: `thumbnail/elevenlabs/miniatyr-strimma.png` (isbjörnen stor, nallen i bussfönstret, "Resa till" med *isen* i märket). Kolla längden i cirkeln när filmen är klar |
 | **Resenären** | nallen ur Flow (2D, ansiktet i kod), `produktion/kritans-resa/nalle-flow/` |
 | **Platser (2)** | utsidan (bussen på isen) och bussen (fönsterbilden, även fikapausen) |
 | **Djuren (4)** | sälen, den vita räven, valen, isbjörnen: klistermärken i profil |
@@ -95,7 +95,7 @@ Byggt som klipp, `nalle-flow/film/stopp-is-2.mp4`, godkänt av Sanna 2026-12-22 
 | **vatten sprutar upp bakom isen.** Bussen bromsar | – | `slang-spruta` (mjukt) |
 | klipp: detalj på strålen, som sjunker undan och kommer en gång till | 29 *Oj, vatten! Vem är det där?* | |
 | gisspaus 3 s: valen kommer upp ur vattnet, huvudet och ryggen syns, ligger still | – | `plask-stor` (lågt) |
-| valen poppar | 30 *En val!* | `pop`, valljud (nytt) |
+| valen poppar | 30 *En val!* | `pop`, `val-1` |
 | **valen blåser** en hög stråle, dropparna faller i havet och inte på rutan | 0,6 s in: 31 *Oj, vad valen blåser!* | `pschhh`, `droppar` |
 | klipp: närbild på nallen, som blåser. **En rund imfläck växer på rutan** | 32 *Nu blåser nallen på rutan!* | `puff` |
 | klipp: helbild. Valen dyker, stjärtfenan syns sist | 33 *Hej då, valen!* | `plask` |
@@ -126,7 +126,7 @@ Efter stopp 3 och med varm mjölk, som i 104 (Sanna 2026-12-22).
 
 ### Stopp 4, isbjörnen, det stora ögonblicket (3:07–3:42), `rost-4`
 
-Byggt som klipp 2026-12-22, `nalle-flow/film/stopp-is-4.mp4` (35,2 s), väntar på Sanna. Nosen och ögat syns genom en glugg i drivan. Vid rutan är isbjörnen 560 fönster-px hög och hela syns i rutan. Isbjörnens brum är `isbjorn-brum-1` (nallens brum 2, tre halvtoner lägre). `vinterljud-2` är inte med: inga vindar eller platsljud (Sanna i 104), och stopp 1–3 har inget heller.
+Byggt som klipp 2026-12-22, `nalle-flow/film/stopp-is-4.mp4` (35,2 s), godkänt av Sanna 2026-12-22 (*"Approve stop 4"*). Nosen och ögat syns genom en glugg i drivan. Vid rutan är isbjörnen 560 fönster-px hög och hela syns i rutan. Isbjörnens brum är `isbjorn-brum-1` (nallens brum 2, tre halvtoner lägre). `vinterljud-2` är inte med: inga vindar eller platsljud (Sanna i 104), och stopp 1–3 har inget heller.
 
 | Bild | Malin | Ljud |
 |---|---|---|
@@ -149,7 +149,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 | bussen åker | 43 *Oj, vad mycket vi har sett!* | |
 | sälen på isen | 44 *Sälen.* | `sal-2` |
 | räven vid drivan | 45 *Räven.* | `rav-gullig`, kort |
-| valen i vattnet | 46 *Valen.* | valljudet, kort |
+| valen i vattnet | 46 *Valen.* | `val-2` |
 | isbjörnen vid drivan | 47 *Isbjörnen.* | brummet, kort |
 | snöflingor faller | 48 *Snön.* | `glimt` |
 | isberget långt bort, dit bussen är på väg | 49 *Isberget.* | `glimt` |
@@ -182,5 +182,5 @@ Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5, som i 104. 
 ## Öppet
 
 1. **Vitt på vitt:** räven får en svagt blågrå ton och isbjörnen en gräddvit, så att de syns mot snön och skiljer sig åt.
-2. **Isbjörnen vid rutan** får inte bli för stor. Provad i stillbild 2026-12-22 (`nalle-flow/isbjornen-stillbilder/3.jpg`), väntar på Sanna.
+2. **Isbjörnen vid rutan** får inte bli för stor. Provad i stillbild 2026-12-22 (`nalle-flow/isbjornen-stillbilder/3.jpg`), klart: storleken godkänd med klippet (Sanna 2026-12-22: *"Approve stop 4"*).
 3. **Shorten:** stopp 4, isbjörnen (förslag).

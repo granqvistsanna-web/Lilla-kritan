@@ -12,14 +12,14 @@ Barnet hör ett instrument, ser kritan rita en siluett och får gissa vad det ä
 
 0:09 Trumman
 0:39 Pianot
-1:11 Gitarren
-1:43 Trumpeten
-2:13 Flöjten
-2:45 Fiolen
-3:17 Triangeln
-3:48 Maracas
-4:18 Dragspelet
-4:51 Xylofonen
+1:10 Gitarren
+1:50 Trumpeten
+2:20 Flöjten
+2:52 Fiolen
+3:24 Triangeln
+3:55 Maracas
+4:24 Dragspelet
+5:05 Xylofonen
 
 Prenumerera på lilla kritan för fler sånger och små berättelser för de minsta.
 
@@ -33,16 +33,16 @@ Prenumerera på lilla kritan för fler sånger och små berättelser för de min
 
 Your child hears an instrument, watches the crayon draw its silhouette, and guesses what it is. Then the colorful picture appears, and it's time to play along in the air with the drum, the piano, the violin, and seven more. Made for ages 1 to 4 years.
 
-0:09 Drum
-0:41 Piano
-1:15 Guitar
-1:48 Trumpet
-2:20 Recorder
-2:53 Violin
-3:27 Triangle
-4:01 Maracas
-4:31 Accordion
-5:06 Xylophone
+0:08 Drum
+0:40 Piano
+1:13 Guitar
+1:55 Trumpet
+2:26 Recorder
+2:59 Violin
+3:33 Triangle
+4:07 Maracas
+4:37 Accordion
+5:19 Xylophone
 
 Subscribe to Tiny Crayon TV for more songs and little stories for young children.
 

@@ -85,7 +85,8 @@ async function bokstavsklossar(cv, def) {
     const sm = 146 * (1 - tunn); kant -= sm;
     const t = tjockDuk.getContext('2d'), h = glansDuk.getContext('2d'), r = slump(5), s = TRAV * liten, n = drag.length;
     const drag_ = (c, b, f, dx = 0, dy = 0) => { c.save(); c.translate(PX / 2, PX / 2); c.scale(s, s); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = f; c.lineWidth = b;
-      drag.forEach(([a, e], i) => { const u = Math.min(1, Math.max(0, k * n - i)); if (u <= 0) return; c.beginPath(); c.moveTo(a[0] + dx, a[1] + dy); c.lineTo(a[0] + (e[0] - a[0]) * u + dx, a[1] + (e[1] - a[1]) * u + dy); c.stroke(); });
+      drag.forEach(([a, e, w = 1], i) => { const u = Math.min(1, Math.max(0, k * n - i)); if (u <= 0) return; c.lineWidth = b > 100 ? b - 146 * (1 - w) : b * w;   // w: smalare drag i samma bokstav (Å:s ring, Ä:s och Ö:s prickar)
+        c.beginPath(); c.moveTo(a[0] + dx, a[1] + dy); c.lineTo(a[0] + (e[0] - a[0]) * u + dx, a[1] + (e[1] - a[1]) * u + dy); c.stroke(); });
       c.restore(); };
     t.clearRect(0, 0, PX, PX); drag_(t, 164 - sm, fargMix(farg, 0, 0.38)); drag_(t, 146 - sm, farg);
     h.clearRect(0, 0, PX, PX); h.filter = `blur(${(9 * s).toFixed(1)}px)`; drag_(h, 60 * tunn, fargMix(farg, 255, 0.4), -14 * tunn, -26 * tunn); h.filter = 'none';   // kudden

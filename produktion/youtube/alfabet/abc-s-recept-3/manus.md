@@ -1,6 +1,6 @@
 # Kritans ABC S – recept 3: Sälen vill sola
 
-Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och raden för S i `plan-recept-3.md`. Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: meningen, orden och valet av sälen, replikerna och Flow-prompterna godkända av Sanna 2026-12-06 ("Approve all three", R, S och T samtidigt). Bilderna gjorda i Flow 2026-12-06; Sanna valde säl 3 ("Take your picks"), urklippt samma dag. **Sanna 2026-12-06: "no snail please, something else": snigeln gick bort, Sanna valde svanen som nytt ord 3 samma dag. Del 6 omskriven; Sanna valde svan 3, urklippt med kontur och riggad (hals, ben, vinge).** Inga röster, riggar eller scener är gjorda än.**
+Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och raden för S i `plan-recept-3.md`. Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: meningen, orden och valet av sälen, replikerna och Flow-prompterna godkända av Sanna 2026-12-06 ("Approve all three", R, S och T samtidigt). Bilderna gjorda i Flow 2026-12-06; Sanna valde säl 3 ("Take your picks"), urklippt samma dag. **Sanna 2026-12-06: "no snail please, something else": snigeln gick bort, Sanna valde svanen som nytt ord 3 samma dag. Del 6 omskriven; Sanna valde svan 3, urklippt med kontur och riggad (hals, ben, vinge).** Malin och Olivia inspelade 2026-12-22. Sälen riggad och scenen byggd 2026-12-23 (se *Bygget*). Förhandsvisningen (4:38 med prenumerera-kortet, `--snabb`) ligger under Att granska som `ABC-s3`, väntar på Sannas granskning, sedan slutrendering i 1080p.**
 
 **Meningen:** Sälen sträcker nosen uppåt och blundar, men här finns ingen sol. Malin ber kritan rita något som lyser, på S. Kritan ritar fel (månen: den lyser också, men då blir det natt och sälen gäspar, hej då!). Kritan ritar solen, och sälen solar. En lång hals och en orange näbb tittar in vid kanten. Det är svanen! Den vill också sola, och den vaggar fram till sälen.
 
@@ -108,3 +108,14 @@ Sälen får en ansiktslös bild direkt, och `lk-figur` delar den i kropp, fenor 
 ## Grindar
 
 1. Sanna godkänner meningen, valet av sälen, replikerna och Flow-prompterna. 2. Sälen och svanen i Flow, Sanna väljer; urklipp, delar och konturer. 3. Sälens rigg (`lk-figur`), Sanna godkänner. 4. Malins och Olivias tagningar. 5. Bygget ur P:s scen (P har vädret: molnet blir månen och solen, regnet blir ljuset).
+
+## Bygget (2026-12-23)
+
+Scenen `index.html` är kopierad ur V (muren, discot på instrumentalen `disco-funkig.m4a`, slutet) med delarna 3–6 nya. Val som gjordes utan att fråga:
+
+- **Sälen:** `karaktarer/salen-selma.md`. Ingen ny Flow-bild behövdes för kroppen utan fenor.
+- **Natten och solskenet:** det mesta av tonen ligger på väggen och golvet, bara en svag del över figurerna, så att sälen är blå hela tiden. Mjuk glöd bakom månen och solen, en ljus oval på golvet.
+- **Solen inför leken** sjunker rakt ner på sin kloss i mitten, efter att svanen har hoppat in på sin. Den läggs inte på golvet: där står svanen.
+- **Muren:** *"Kritan släppte ner månen!"* (`n-kritan-mane`) i stället för *"Busiga kritan!"*, som sägs i del 4.
+- **Gemenen s** ritas med smalare streck (0,72), annars täpps hålen till och den liknar en åtta.
+- **Svanens läte** är ett befintligt mjukt läte (`kvack-glad-3`), svanljud saknas i ljudbanken. Sälens läten är `sal/sal-1` och `sal-2`.

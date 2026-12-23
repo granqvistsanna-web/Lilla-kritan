@@ -1,0 +1,55 @@
+{
+  "storlek": 1024,
+  "kropp": "cut-tunn/ake-body.png",
+  "delar": {
+    "ear-l": {
+      "fil": "cut-tunn/ake-ear-l.png",
+      "vridpunkt": [
+        397,
+        270
+      ]
+    },
+    "ear-r": {
+      "fil": "cut-tunn/ake-ear-r.png",
+      "vridpunkt": [
+        625,
+        270
+      ]
+    },
+    "tail": {
+      "fil": "cut-tunn/ake-tail.png",
+      "vridpunkt": [
+        712,
+        742
+      ]
+    },
+    "leg-l": {
+      "fil": "cut-tunn/ake-leg-l.png",
+      "vridpunkt": [
+        431,
+        806
+      ]
+    },
+    "leg-r": {
+      "fil": "cut-tunn/ake-leg-r.png",
+      "vridpunkt": [
+        610,
+        806
+      ]
+    },
+    "arm-l": {
+      "fil": "cut-tunn/ake-arm-l.png",
+      "vridpunkt": [
+        257,
+        560
+      ]
+    },
+    "arm-r": {
+      "fil": "cut-tunn/ake-arm-r.png",
+      "vridpunkt": [
+        758,
+        560
+      ]
+    }
+  }
+}

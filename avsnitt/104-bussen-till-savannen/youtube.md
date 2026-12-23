@@ -1,7 +1,7 @@
 # YouTube – 104 Bussen till savannen
 
 **Film:** `produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4` (4:28, med prenumerera-kortet). Inte `film/avsnitt-104.mp4`, det är den gamla versionen med 3D-nallen.
-**Miniatyr:** `thumbnail/flow/miniatyr-strimma.png`
+**Miniatyr:** `thumbnail/elevenlabs/miniatyr-strimma.png` (ett djur, vald av Sanna 2026-12-22)
 **Målgrupp:** Gjort för barn
 
 **Ljudkrediten måste stå kvar i beskrivningen** (`blubb-1` och `blubb-2`, vattnet i fikapausen). Kapitlen följer filmen, minst 10 s var, första på 0:00.

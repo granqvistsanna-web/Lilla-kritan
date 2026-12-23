@@ -1,6 +1,6 @@
 # Kritans ABC R – recept 3: Räven vill snurra rockring
 
-Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och raden för R i `plan-recept-3.md`. Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: meningen, orden, replikerna och Flow-prompterna godkända av Sanna 2026-12-06 ("Approve all three", R, S och T samtidigt). Bilderna gjorda i Flow 2026-12-06; Sanna valde rockring 1 och ren 2 ("Take your picks"), urklippta och konturerna gjorda samma dag. Inga röster, riggar eller scener är gjorda än.**
+Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och raden för R i `plan-recept-3.md`. Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: meningen, orden, replikerna och Flow-prompterna godkända av Sanna 2026-12-06 ("Approve all three", R, S och T samtidigt). Bilderna gjorda i Flow 2026-12-06; Sanna valde rockring 1 och ren 2 ("Take your picks"), urklippta och konturerna gjorda samma dag. Malin och Olivia inspelade 2026-12-22. Scenen byggd 2026-12-22 (se *Bygget*), förhandsvisning på feedbacksidan (`ABC-r3`), väntar på Sannas granskning.**
 
 **Meningen:** Räven lyfter armarna och gungar på höfterna, men det finns inget som snurrar. Malin ber kritan rita något att snurra med, på R. Kritan ritar fel (en boll: den är rund, men den har inget hål, hej då!). Kritan ritar en rockring, och räven snurrar: runt, runt! Räven gungar för mycket, och ringen flyger iväg ut ur bild. Två mjuka horn tittar in vid kanten, med rockringen på hornet. Det är renen! Den ger tillbaka ringen, och räven och renen snurrar tillsammans.
 
@@ -51,7 +51,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 | | Renen kliver in från höger med ringen på hornet och stannar | En ren! · Ren börjar också på Ärr! · Renen hittade rockringen! | `p-r-r-ren`, `x-ja` |
 | | Räven hoppar till och vinkar. Renen nickar lugnt, och ringen snurrar ett varv runt hornet | Hej, renen! · Nu snurrar renen också! | |
 | | Renen böjer huvudet, ringen lyfter av hornet i en båge och sjunker ner runt räven igen. Räven gungar, renen gungar på huvudet i samma takt | Renen ger tillbaka rockringen. · Räven och renen snurrar tillsammans. | |
-| 7 Leken | Ringen lyfter av räven och landar på golvet. Rockringen och renen hoppar in på sina klossar där de står (ingen vänder sig). Gömleken: rävens kloss slutar **till höger**. Muren: `UDDA` 3, bollens kloss uppe till höger | Nu leker vi med klossarna! · Titta noga på räven. · Var är räven nu? · Där är räven! · Här kommer en kloss till! · Vilken kloss ska bort? · Vilken börjar inte på Ärr? *(paus)* · Boll? · Oj, en boll! · Boll börjar inte på Ärr. · Hej då, bollen! | `x-nej` |
+| 7 Leken | Ringen lyfter av räven och landar på golvet. Rockringen och renen hoppar in på sina klossar där de står (ingen vänder sig). Gömleken: rävens kloss slutar **till höger**. Muren: `UDDA` 3, bollens kloss uppe till höger | Nu leker vi med klossarna! · Titta noga på räven. · Var är räven nu? · Där är räven! · Räv, rockring, ren. · Ha ha! Kritan släppte ner bollen! · Vilken börjar inte på Ärr? *(paus)* · Boll? · Boll börjar inte på Ärr. · Hej då, bollen! · Alla tre börjar på Ärr! | `x-nej` |
 | 8 Disco och slut | Klossarna hoppar på sina ord. Danssången, slutet som F–Q | Räv, rockring, ren. · Alla tre börjar på Ärr! · Nu blir det disco! · Titta, räven dansar! · Hej då! Vi ses! | `x-hejda` |
 
 ## Att tänka på i bygget
@@ -98,6 +98,16 @@ Renens öga och mun mäts i bilden. Rockringens hål: kolla att `kontur-bild.py`
 
 - **Malin:** `malin-r-recept-3.txt`, en tagning via API som i N–Q: röst `zyfJspwEDo0sxPeFmtsn`, Eleven v4, `language_code sv`. Boll-replikerna säger *Ärr* och spelas in på nytt.
 - **Olivia:** `olivia-r-recept-3.txt` (9 klipp: fem toner, `x-hejda`, `p-r-r-rav`, `p-r-r-rockring`, `p-r-r-ren`), röst `cLAH1kXlkAivJHxCW601`, v4, `language_code sv`.
+
+## Bygget (2026-12-22)
+
+- **Ringen** är bilden `rockring.png` när kritan ritar och på klossen, och kod när den rör sig: en ring i perspektiv i två lager, hela ringen bakom räven och den främre halvan framför (`ringBak`, `ringFram`). När ringen ligger platt är röret tunnare, så att räven får plats i hålet.
+- **Genom ringen:** ringen åker rakt upp, åt sidan och rakt ner. Armarna göms bakom kroppen medan den passerar och är uppe under dansen, och svansen fälls ner så att ringen går fri.
+- **Ringen ritas på golvet** till höger om räven, inte ovanför den. Räven står på x 480, så att bollen får plats runt fötterna.
+- **Renen** har ringen runt båda hornen, lite på sned.
+- **R:ets ansikte** är mindre än P:s och sitter högre upp på bågen, annars hamnar munnen i hålet.
+- **Närbilderna på renen** har zoom 1,7, så att räven är helt utanför bild i stället för kapad av kanten. Renen gungar lugnt medan den är ensam.
+- **Dansen** går till `disco-funkig`, utan sång.
 
 ## Grindar
 

@@ -2,6 +2,8 @@
 
 Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och raden *Å, Ä, Ö* i `plan-recept-3.md` (*"förslag: örnen (Ö)"*). Förlagan är P och Q (`abc-p-recept-3/`, `abc-q-recept-3/`). **Status: ny handling godkänd av Sanna 2026-12-06 ("Ja, båda").** Sanna bestämde 2026-12-06 att Ö får en ny handling ("Ja, skriv om dem"): *sola* krockade med S (sälen vill sola, sol är S:s ord 2). Det gamla manuset (*Ödlan solar på ön*, godkänt 2026-12-06) ligger i `aldre/manus-sola.md`. Orden och bilderna är kvar: ödlan 3 (`assets/karaktarer/odlan-orjan/odlan-orjan.jpeg`) och ön 3 (`assets/rekvisita/o-abc/o-abc.jpeg`), figurfilerna `karaktarer/odlan-orjan.md` och `rekvisita/o-abc.md`. Solen behövs inte längre. Det här är den sista filmen i serien.
 
+**Scenen är byggd och förhandsvisningen (4:25 med prenumerera-kortet, `--snabb`, instrumentalt disco) ligger under Att granska som ABC-oe3 sedan 2026-12-23. Väntar på Sannas granskning av filmen och riggen, sedan slutrendering i 1080p.**
+
 **Meningen:** Ödlan vill leka att golvet är havet. Golvet blir blått, och nu står ödlan mitt i havet! Malin ber kritan rita något att stå på, på Ö. Kritan ritar fel (en gris, som simmar i havet; en gris är ingen ö, hej då!). Kritan ritar en ö, och ödlan hoppar upp på den. Något flyger förbi uppe vid kanten. Det är örnen! Den flyger över havet och landar på ön, och sedan är havet borta igen.
 
 Orden är **ödla, ö, örn**. *Ödla* och *ö* har **slutet, långt ö** (som i *söt*, samma ö som Olivia och danssången säger). *Örn* har det öppnare ö som kommer före r. Det finns inget tredje ord med det slutna ö som små barn känner och som passar (*öga* är ingen sak att rita fel om, *öken* känner de inte), så örnen får vara med: barnet hör ändå ett ö, och örnen finns redan som bild. Grisen är den udda både i berättelsen och i muren.
@@ -78,4 +80,4 @@ Inga nya bilder behövs: ödlan och ön är valda och passar den nya berättelse
 
 1. Sanna godkänner den nya meningen och replikerna. 2. Urklipp och kontur av ön; en stillbild av lekhavet bredvid Å:s damm. 3. Ödlans rigg (`lk-figur`), Sanna godkänner. 4. Malins och Olivias tagningar. 5. Bygget ur Q:s scen (ödlans rigg i stället för quokkans, lekhavet och ön i stället för quilten).
 
-**Sången (2026-12-08):** `assets/ljud/musik/abc-sang/sager-oe.m4a` ("Ö säger …" med de tre orden två gånger). Tempo, första slaget och ordens tider står i `abc-sang/sangtexter-v2.md`. Scenen byggs med den sången efter *Lärdomar från D* i receptet.
+**Dansen (Sanna 2026-12-22: *"instrumental dance for all videos"*):** instrumentalen `disco-funkig.m4a` efter *Discot på instrumentalen* i receptet. Sången `sager-oe.m4a` används inte.

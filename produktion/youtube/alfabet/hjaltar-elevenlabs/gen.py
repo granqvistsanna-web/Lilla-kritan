@@ -26,7 +26,7 @@ def kor(id):
     if os.path.exists(fil): return f'{id}: finns redan'
     t = time.time(); j = jobb[id]
     try:
-        g = anrop(URL, {'model_id': 'gemini-3.1-flash-image', 'prompt': j['prompt'], 'aspect_ratio': '16:9', 'resolution': '1K', 'images': [ref(p) for p in j['bilder']]})['id']
+        g = anrop(URL, {'model_id': 'gemini-3.1-flash-image', 'prompt': j['prompt'], 'aspect_ratio': '16:9', 'resolution': j.get('storlek', '1K'), 'images': [ref(p) for p in j['bilder']]})['id']
         while (r := anrop(f'{URL}/{g}'))['status'] in ('pending', 'generating'):
             if time.time() - t > 300: return f'{id}: väntar fortfarande, generation {g}'
             time.sleep(3)

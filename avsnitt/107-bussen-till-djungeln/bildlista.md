@@ -5,16 +5,16 @@ Det fasta (planeten, bussen, fönstret, kritan, kritövergången, rullgardinen, 
 | # | Typ | Vad | Finns? | Klar |
 |---|---|---|---|---|
 | 1 | Intro | platsen *djungeln*, ikonen palmen | `palm.png` finns i `nalle-flow/intro/media/`; en `Plats` över Sydamerika behövs | ☐ |
-| 2 | Bakgrund | himmel, trädvägg och mark | ny, prompt nedan | ☐ |
-| 3 | Lager | floden, träd med lianer, stora blad, buskar, bananknippe | nya, prompter nedan | ☐ |
-| 4 | Djur | apan i profil, hänger i lianen, lång svans som egen bit | docka klar, [`apa-brun`](../../rekvisita/apa-brun.md) (förlaga A i [`djur-prov.jpg`](djur-prov.jpg)) | ☑ |
+| 2 | Bakgrund | himmel, trädvägg och mark | klar, [`lager/djungeln.jpeg`](lager/djungeln.jpeg), godkänd av Sanna 2026-12-22 (*"Approve jungle"*) | ☑ |
+| 3 | Lager | floden, träd med lianer, stora blad, buskar, bananknippe | klippta i [`lager/`](lager/) (`flod`, `trad-stort`, `trad-gren`, `blad-platt`, `blad-stort`, `planta`, `bananklase`), godkända av Sanna 2026-12-22; lianen ritas i kod | ☑ |
+| 4 | Djur | apan med huvudet framifrån, hänger i lianen, lång svans som egen bit | docka klar, [`apa-brun`](../../rekvisita/apa-brun.md) (förlaga A i [`djur-prov.jpg`](djur-prov.jpg)) | ☑ |
 | 5 | Djur | sengångaren i profil under grenen, den vinkande armen som egen bit | docka klar, [`sengangare`](../../rekvisita/sengangare.md) (förlaga B i [`djur-prov.jpg`](djur-prov.jpg)) | ☑ |
 | 6 | Djur | papegojan i profil på gren, undernäbben som egen bit så att den kan öppnas | docka klar, [`papegoja-rod`](../../rekvisita/papegoja-rod.md) (förlaga B i [`djur-prov.jpg`](djur-prov.jpg)) | ☑ |
 | 7 | Djur | grodan i profil, sitter och hoppar | docka klar, [`groda-tradgroda`](../../rekvisita/groda-tradgroda.md) (förlaga A i [`djur-prov.jpg`](djur-prov.jpg)) (`groda-abc` och `groda-gron` är andra stilar) | ☑ |
-| 8 | Fikapausen | regnmolnet | nytt, i kraftig blågrå ton; kontur med `verktyg/kontur.py` | ☐ |
-| 9 | Fikapausen | bananen | bild i `assets/rekvisita/banan/`; stilen och konturen behöver kollas | ☐ |
-| 10 | Fikapausen | det stora bladet | samma blad som i stopp 1 (rad 3) | ☐ |
-| 11 | Slutet | den höga palmen i landskapets storlek | ny, samma form som ikonen | ☐ |
+| 8 | Fikapausen | regnmolnet | [`lager/regnmoln.png`](lager/regnmoln.png), konturen ur `verktyg/kontur.py` kvar | ☐ |
+| 9 | Fikapausen | bananen | [`lager/banan.png`](lager/banan.png) i djungelns stil, konturen kvar | ☐ |
+| 10 | Fikapausen | det stora bladet | [`lager/blad-stort.png`](lager/blad-stort.png), konturen kvar | ☐ |
+| 11 | Slutet | den höga palmen i landskapets storlek | [`lager/palm.png`](lager/palm.png), samma form som ikonen | ☑ |
 | 12 | Nallen | hoppa till, gunga, vinka i halv fart, fnissa | hoppa och gunga ur 106 om de godkänns; `arm` och `fnissar` finns. **Inget nytt Flow-klipp** | ☐ |
 | 13 | Kod | nya handlingar: hoppar i båge, gungar i lian, vinkar sakta, tutar med näbben | i `produktion/kritans-resa/stopp/` | ☐ |
 | 14 | Ljud | papegojans tut, apan (mjukt), sengångarens suck | nya, Openverse först; tutet byggs på `leksakstut-2` | ☐ |
@@ -49,7 +49,7 @@ Use the reference only for the drawing style, the thick white sticker rims and t
 
 ## Prompter till lagren
 
-Flow, Nano Banana 2.1, 0 krediter, lokal mapp `~/flow-mcp-out/kritans-resa-djungeln-lager/`. Referens för stilen: `produktion/kritans-resa/stopp/media/isen.jpg` (palmen: introts `palm.png`). Två bakgrunder valdes bort av Claude: `kritans-resa-djungeln-land` såg ut som en svensk äng, och scene-01 nedan blev för mörk och plottrig bakom djuren. En ljusare och enklare version görs i `kritans-resa-djungeln-land2`.
+Flow, Nano Banana 2.1, 0 krediter, lokal mapp `~/flow-mcp-out/kritans-resa-djungeln-lager/`. Referens för stilen: `produktion/kritans-resa/stopp/media/isen.jpg` (palmen: introts `palm.png`). Två bakgrunder valdes bort av Claude: `kritans-resa-djungeln-land` såg ut som en svensk äng, och scene-01 nedan blev för mörk och plottrig bakom djuren. Vald: `kritans-resa-djungeln-land2/scene-02-v1` (ljusare och enklare, gjord ur scene-01-v1), sparad som [`lager/djungeln.jpeg`](lager/djungeln.jpeg). Lagren klipps med [`lager/klipp.py`](lager/klipp.py) och de fyra stoppen provas med [`lager/prov.py`](lager/prov.py) ([`lager/prov.jpg`](lager/prov.jpg)). `trad-stort` och `trad-gren` är omgjorda 2026-12-22 (Sanna: *"the trees we have should be like jungle"*, *"a bit more clean"*): stora hängande blad, breda rötter och lianer, `kritans-resa-djungeln-trad-tva/scene-01-v1`. De runda träden ligger i `original/trad-forra.jpeg`.
 
 **Bakgrunden** (scene-01)
 
