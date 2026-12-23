@@ -1,14 +1,6 @@
 {
- "at": 1797985618,
+ "at": 1797985681,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-z-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1797980564,
-   "start": 1797983802,
-   "slut": 1797984030,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1797985617,
-   "start": 1797985617
+   "start": 1797985617,
+   "slut": 1797985681,
+   "kod": 0
   }
  ]
 }
