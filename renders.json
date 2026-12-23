@@ -1,14 +1,6 @@
 {
- "at": 1798028991,
+ "at": 1798029009,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "render",
-   "koad": 1798023851,
-   "start": 1798027069,
-   "slut": 1798027280,
-   "kod": 0
-  },
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798028846,
-   "start": 1798028846
+   "start": 1798028846,
+   "slut": 1798029009,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
