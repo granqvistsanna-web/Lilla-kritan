@@ -1,5 +1,5 @@
 {
- "at": 1798026831,
+ "at": 1798027068,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -55,14 +55,6 @@
    "koad": 1798023569,
    "start": 1798026588,
    "slut": 1798026640,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "render",
-   "koad": 1798023723,
-   "start": 1798023844,
-   "slut": 1798023844,
    "kod": 0
   },
   {
@@ -138,7 +130,9 @@
    "text": "produktion/kritans-resa/mesh-prov/zebra-mesh.py",
    "vad": "render",
    "koad": 1798025736,
-   "start": 1798026646
+   "start": 1798026646,
+   "slut": 1798027067,
+   "kod": 0
   },
   {
    "text": "produktion/mesh-prov.mp4",
