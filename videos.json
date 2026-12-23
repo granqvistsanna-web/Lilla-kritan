@@ -19023,10 +19023,12 @@
   "duration": 195.8,
   "rendered": "2026-12-22 17:02 (2026-12-22 feedback 6: ny sandlåda, kaninen sitter i sanden och gräver (1:52), lammet går längre med tydligare steg (0:33), kaninen springer fram och tillbaka och kameran följer (0:46), lammet gömmer sig bakom rutschkanan och en buske (2:04), kycklingen sitter på kanten med dinglande fötter (2:22))",
   "file": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "103 Vad gör djuren?",
   "approved": 1797958912782,
-  "final": true
+  "final": true,
+  "publish": "2027-01-12 12:00",
+  "youtube": "https://youtu.be/htPoOCsjqJ4"
  },
  "resa-savann": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/resa-savann-1221-2007.mp4",
