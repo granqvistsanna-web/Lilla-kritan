@@ -1,5 +1,5 @@
 {
- "at": 1798019676,
+ "at": 1798019677,
  "jobb": [
   {
    "text": "rendera-is.sh",
@@ -124,12 +124,14 @@
   {
    "text": "bit.mjs",
    "vad": "render",
-   "koad": 1798019675
+   "koad": 1798019675,
+   "start": 1798019675
   },
   {
    "text": "bit.mjs",
    "vad": "render",
-   "koad": 1798019675
+   "koad": 1798019675,
+   "start": 1798019675
   }
  ]
 }
