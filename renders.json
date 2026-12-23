@@ -1,5 +1,5 @@
 {
- "at": 1798020267,
+ "at": 1798020268,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -131,6 +131,12 @@
    "text": "sista.sh",
    "vad": "render",
    "koad": 1798020231
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1798020266,
+   "start": 1798020266
   }
  ]
 }
