@@ -27018,5 +27018,295 @@
   "at": 1798026178549,
   "render": "2026-12-18 22:06 (47:27. Hunden leker slutar före de stilla 10 s, Gissa tåget i stället för cykeln)",
   "fixedAt": 1798030817733
+ },
+ "vhusjn3mnvmy0ipwd9": {
+  "ep": "mix-godnatt",
+  "time": "0:09",
+  "sec": 9,
+  "tags": [],
+  "note": "texture change abrupt in the transiton, polish",
+  "fixed": false,
+  "at": 1798053650973,
+  "render": "2026-12-23 15:11 (25:56. Nytt intro (sångintro v2 i nattblått), nya prenumerera-kortet, Blunda, blunda i färdig 1080p. Övriga delar är oförändrade.)"
+ },
+ "gddw300tbumy0itff3": {
+  "ep": "106",
+  "time": "0:40",
+  "sec": 40,
+  "tags": [],
+  "note": "scip this nalle scene is makes no sense",
+  "fixed": false,
+  "at": 1798053815631,
+  "render": "2026-12-23 14:53 (Dina nio punkter: varmare Nu åker vi, ny replik om sälen, lägre rävsvans, blåshål och finare droppar, fakta om blåshålet, isbjörnen ur snön, mindre räv i slutet)"
+ },
+ "ukuvwibopimy0iuii7": {
+  "ep": "106",
+  "time": "1:21",
+  "sec": 81,
+  "tags": [],
+  "note": "maybe add a little fact about räven",
+  "fixed": false,
+  "at": 1798053866287,
+  "render": "2026-12-23 14:53 (Dina nio punkter: varmare Nu åker vi, ny replik om sälen, lägre rävsvans, blåshål och finare droppar, fakta om blåshålet, isbjörnen ur snön, mindre räv i slutet)"
+ },
+ "l17unqrcl9my0ivv52": {
+  "ep": "106",
+  "time": "2:11",
+  "sec": 131,
+  "tags": [],
+  "note": "this ja sound effect sound very odd",
+  "fixed": false,
+  "at": 1798053929318,
+  "render": "2026-12-23 14:53 (Dina nio punkter: varmare Nu åker vi, ny replik om sälen, lägre rävsvans, blåshål och finare droppar, fakta om blåshålet, isbjörnen ur snön, mindre räv i slutet)"
+ },
+ "hbm4n7k3bomy0ixv4y": {
+  "ep": "106",
+  "time": "3:06",
+  "sec": 186,
+  "tags": [],
+  "note": "this part with nalle drinks mjölk feels a bit random. we mention fika earlier so i feel nalle should take a zip earlier",
+  "fixed": false,
+  "at": 1798054022626,
+  "render": "2026-12-23 14:53 (Dina nio punkter: varmare Nu åker vi, ny replik om sälen, lägre rävsvans, blåshål och finare droppar, fakta om blåshålet, isbjörnen ur snön, mindre räv i slutet)"
+ },
+ "u0073mv0romy0iyo6j": {
+  "ep": "106",
+  "time": "3:59",
+  "sec": 239,
+  "tags": [],
+  "note": "make räven smaller",
+  "fixed": false,
+  "at": 1798054060267,
+  "render": "2026-12-23 14:53 (Dina nio punkter: varmare Nu åker vi, ny replik om sälen, lägre rävsvans, blåshål och finare droppar, fakta om blåshålet, isbjörnen ur snön, mindre räv i slutet)"
+ },
+ "s87sa75dekmy0j06g4": {
+  "ep": "ABC-aa3",
+  "time": "0:31",
+  "sec": 31,
+  "tags": [],
+  "note": "make åsna bigger, smaller mouth, add a bit crayon texture highlight",
+  "fixed": false,
+  "at": 1798054130596,
+  "render": "2026-12-23 14:50 (Båten är nu en ångbåt med hög randig skorsten, däckshus, runda fönster och ångpuffar. Hela den långa ålen simmar upp och slingrar sig innan Malin frågar (ca 2:21), hoppar i en båge ner i båten och åker med. Samma ål på klossarna.)"
+ },
+ "bk5gvxgnhzmy0j0o6z": {
+  "ep": "ABC-aa3",
+  "time": "0:47",
+  "sec": 47,
+  "tags": [],
+  "note": "should be ångbåt, edit lines",
+  "fixed": false,
+  "at": 1798054153595,
+  "render": "2026-12-23 14:50 (Båten är nu en ångbåt med hög randig skorsten, däckshus, runda fönster och ångpuffar. Hela den långa ålen simmar upp och slingrar sig innan Malin frågar (ca 2:21), hoppar i en båge ner i båten och åker med. Samma ål på klossarna.)"
+ },
+ "soasyl6ti9my0j1dap": {
+  "ep": "ABC-aa3",
+  "time": "4:04",
+  "sec": 244,
+  "tags": [],
+  "note": "bigger ddonkey",
+  "fixed": false,
+  "at": 1798054186129,
+  "render": "2026-12-23 14:50 (Båten är nu en ångbåt med hög randig skorsten, däckshus, runda fönster och ångpuffar. Hela den långa ålen simmar upp och slingrar sig innan Malin frågar (ca 2:21), hoppar i en båge ner i båten och åker med. Samma ål på klossarna.)"
+ },
+ "e02ybnq3gsmy0j1qv1": {
+  "ep": "ABC-aa3",
+  "time": "4:27",
+  "sec": 267,
+  "tags": [],
+  "note": "improve louse å å sound",
+  "fixed": false,
+  "at": 1798054203709,
+  "render": "2026-12-23 14:50 (Båten är nu en ångbåt med hög randig skorsten, däckshus, runda fönster och ångpuffar. Hela den långa ålen simmar upp och slingrar sig innan Malin frågar (ca 2:21), hoppar i en båge ner i båten och åker med. Samma ål på klossarna.)"
+ },
+ "fn8k9esafrmy0j38w8": {
+  "ep": "ABC-w3",
+  "time": "2:24",
+  "sec": 144,
+  "tags": [],
+  "note": "man lagar ju ofta inte soppa i en wokpanna",
+  "fixed": false,
+  "at": 1798054273736,
+  "render": "2026-12-23 14:26 (W-märket säger v, v i alla toner (Malin säger Dubbel-ve). Lyssna: låter det som v och inte ve?)"
+ },
+ "gnalu3tzwamy0j3kof": {
+  "ep": "ABC-w3",
+  "time": "2:45",
+  "sec": 165,
+  "tags": [],
+  "note": "polish eyepalcement",
+  "fixed": false,
+  "at": 1798054289007,
+  "render": "2026-12-23 14:26 (W-märket säger v, v i alla toner (Malin säger Dubbel-ve). Lyssna: låter det som v och inte ve?)"
+ },
+ "2lrzleat06my0j3sxr": {
+  "ep": "ABC-w3",
+  "time": "2:45",
+  "sec": 165,
+  "tags": [],
+  "note": "are there more common words on w?",
+  "fixed": false,
+  "at": 1798054299711,
+  "render": "2026-12-23 14:26 (W-märket säger v, v i alla toner (Malin säger Dubbel-ve). Lyssna: låter det som v och inte ve?)"
+ },
+ "uiabh2ow8nmy0j4w3g": {
+  "ep": "ABC-w3",
+  "time": "2:45",
+  "sec": 165,
+  "tags": [],
+  "note": "maybe wienerbröd, wasabi, windsurfing",
+  "fixed": false,
+  "at": 1798054350460,
+  "render": "2026-12-23 14:26 (W-märket säger v, v i alla toner (Malin säger Dubbel-ve). Lyssna: låter det som v och inte ve?)"
+ },
+ "w3uj9k4hzhmy0j5ykr": {
+  "ep": "ABC-q3",
+  "time": "1:10",
+  "sec": 70,
+  "tags": [],
+  "note": "• Quinoa\n• Quiche\n\nmaybe more commor words the bird and animals are very rare",
+  "fixed": false,
+  "at": 1798054400331,
+  "render": "2026-12-23 14:21 (Fågeln flyger på riktigt nu: hukar, lyfter med vingslag, flyger i en lugn båge över quokkan och landar mjukt på quilten med vingarna ihop. Den långa stjärten följer efter. Från ca 2:21. Repliker och tider som förut.)"
+ },
+ "db0xozjc8amy0j8go5": {
+  "ep": "ABC-u3",
+  "time": "2:28",
+  "sec": 148,
+  "tags": [],
+  "note": "improve mesh animation od utter",
+  "fixed": false,
+  "at": 1798054517093,
+  "render": "2026-12-23 14:13 (Kritan ritar bara solens cirkel och åker ut. Sedan växer strålarna fram av sig själva, och Malins fråga kommer när den första strålen växer (1:07).)"
+ },
+ "kswu845nnlmy0ji794": {
+  "ep": "MIX-gissa-ljudet-v2",
+  "time": "2:06",
+  "sec": 126,
+  "tags": [],
+  "note": "add nostrils, check eyes, mouth and noses all animals",
+  "fixed": false,
+  "at": 1798054971447,
+  "render": "2026-12-23 13:15 (Fordonen (6:10–9:40) frågar nu med 'vad': 'Hör du? Vad är det?' och 'Hmm … vad låter så?'. Djuren har kvar 'vem'.)"
+ },
+ "n36sohmsa5my0jj6dq": {
+  "ep": "MIX-gissa-ljudet-hemma",
+  "time": "0:44",
+  "sec": 44,
+  "tags": [],
+  "note": "mroe classic ring tone rrrr",
+  "fixed": false,
+  "at": 1798055016974,
+  "render": "2026-12-23 13:13 (Ny modern mobiltelefon med ny ringsignal: siluett, bild och ljud 0:35–1:03, och i slutet 5:05. Resten som förut.)"
+ },
+ "j3jmw89xrfmy0jk0hc": {
+  "ep": "MIX-gissa-ljudet-hemma",
+  "time": "4:23",
+  "sec": 263,
+  "tags": [],
+  "note": "add more text placeholder to book open",
+  "fixed": false,
+  "at": 1798055055984,
+  "render": "2026-12-23 13:13 (Ny modern mobiltelefon med ny ringsignal: siluett, bild och ljud 0:35–1:03, och i slutet 5:05. Resten som förut.)"
+ },
+ "evzn0c92tkmy0jkb6r": {
+  "ep": "MIX-gissa-ljudet-hemma",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "add more animation to objects overall",
+  "fixed": false,
+  "at": 1798055069859,
+  "render": "2026-12-23 13:13 (Ny modern mobiltelefon med ny ringsignal: siluett, bild och ljud 0:35–1:03, och i slutet 5:05. Resten som förut.)"
+ },
+ "fhi4q1pqgxmy0jl336": {
+  "ep": "MIX-gissa-ljudet-musikinstrument-en",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "any ideas to add more motion to items when they come alive overall",
+  "fixed": false,
+  "at": 1798055106018,
+  "render": "2026-12-23 13:10 (Musiken under är 2,5 dB starkare i hela mixen. \"I wonder\" är bytt: \"Hmm, what could it be?\" (0:55, 4:57), \"Can you guess?\" (2:09), \"What do you think it is?\" (3:48).)"
+ },
+ "p8s3kapinpmy0jne84": {
+  "ep": "108",
+  "time": "0:14",
+  "sec": 14,
+  "tags": [],
+  "note": "make trees a bit darker for better contrast",
+  "fixed": false,
+  "at": 1798055213763,
+  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)"
+ },
+ "b5jybsid1jmy0jnue6": {
+  "ep": "108",
+  "time": "0:40",
+  "sec": 40,
+  "tags": [],
+  "note": "make busha bit darker for better contrast",
+  "fixed": false,
+  "at": 1798055234718,
+  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)"
+ },
+ "zpewev0uw9my0jowmb": {
+  "ep": "108",
+  "time": "1:46",
+  "sec": 106,
+  "tags": [],
+  "note": "nallen nickar med - this dont add much valeu",
+  "fixed": false,
+  "at": 1798055284259,
+  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)"
+ },
+ "r1kqz3xmrpmy0jppyt": {
+  "ep": "108",
+  "time": "3:16",
+  "sec": 196,
+  "tags": [],
+  "note": "make new bush assets and trees shall have brown stam",
+  "fixed": false,
+  "at": 1798055322293,
+  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)"
+ },
+ "tqrc6n5avumy0jq8of": {
+  "ep": "108",
+  "time": "4:03",
+  "sec": 243,
+  "tags": [],
+  "note": "use the lada from bondgård besök videp",
+  "fixed": false,
+  "at": 1798055346543,
+  "render": "2026-12-23 11:54 (Hela filmen. Utan kons nya tuggande och savannens melodi, de kommer i nästa version)"
+ },
+ "t09pavt1mpmy0jqsdt": {
+  "ep": "ABC-s3",
+  "time": "0:12",
+  "sec": 12,
+  "tags": [],
+  "note": "s should säg sss not ess",
+  "fixed": false,
+  "at": 1798055372081,
+  "render": "2026-12-23 11:54 (ny musik, tempot som förut igen)"
+ },
+ "lqyxuynf84my0jrbfg": {
+  "ep": "ABC-ae3",
+  "time": "0:09",
+  "sec": 9,
+  "tags": [],
+  "note": "when letter ä says ä sounds like ah - fix",
+  "fixed": false,
+  "at": 1798055396764,
+  "render": "2026-12-23 11:08 (förhandsvisning, ny musik)"
+ },
+ "49jfz6z4twmy0jrp4q": {
+  "ep": "ABC-v3",
+  "time": "1:53",
+  "sec": 113,
+  "tags": [],
+  "note": "make whale look more like real whale",
+  "fixed": false,
+  "at": 1798055414522,
+  "render": "2026-12-23 11:07 (förhandsvisning, ny musik)"
  }
 }
