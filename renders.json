@@ -1,5 +1,5 @@
 {
- "at": 1798058562,
+ "at": 1798058564,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -57,7 +57,8 @@
   {
    "text": "lane.sh",
    "vad": "render",
-   "koad": 1798055940
+   "koad": 1798055940,
+   "start": 1798058563
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/outro --en",
