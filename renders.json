@@ -1,14 +1,6 @@
 {
- "at": 1798019969,
+ "at": 1798020012,
  "jobb": [
-  {
-   "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798016126,
-   "start": 1798016126,
-   "slut": 1798016280,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1798019956,
-   "start": 1798019956
+   "start": 1798019956,
+   "slut": 1798020011,
+   "kod": 0
   }
  ]
 }
