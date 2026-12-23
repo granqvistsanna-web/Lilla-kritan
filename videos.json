@@ -18757,9 +18757,11 @@
   "duration": 37.7,
   "rendered": "2026-12-18 15:42 (stående över hela skärmen ur boken (?short), som 080-1)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/02-en-bla-och-en-rod-fagel-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Leoparden odlar morötter i boken: En blå och en röd fågel",
-  "approved": 1797623119360
+  "approved": 1797623119360,
+  "publish": "2027-01-10 17:00",
+  "youtube": "https://youtube.com/shorts/fLm4eX5dx-c"
  },
  "JP-short-082-1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-082-1-1217-2351.mp4",
