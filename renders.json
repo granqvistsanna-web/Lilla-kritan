@@ -1,14 +1,6 @@
 {
- "at": 1797988206,
+ "at": 1797988243,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-x-recept-3",
-   "vad": "förhandsvisning",
-   "koad": 1797986702,
-   "start": 1797986703,
-   "slut": 1797986978,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-aa-recept-3",
    "vad": "kort bit",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/alfabet/abc-x-recept-3",
    "vad": "förhandsvisning",
    "koad": 1797988016,
-   "start": 1797988016
+   "start": 1797988016,
+   "slut": 1797988242,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-ae-recept-3",
