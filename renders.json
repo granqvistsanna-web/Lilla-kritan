@@ -1,14 +1,6 @@
 {
- "at": 1798065239,
+ "at": 1798065258,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798055741,
-   "start": 1798058482,
-   "slut": 1798058503,
-   "kod": 0
-  },
   {
    "text": "lane.sh",
    "vad": "render",
@@ -146,7 +138,9 @@
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
    "koad": 1798064734,
-   "start": 1798065065
+   "start": 1798065065,
+   "slut": 1798065258,
+   "kod": 0
   },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
