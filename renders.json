@@ -1,14 +1,6 @@
 {
- "at": 1798020205,
+ "at": 1798020210,
  "jobb": [
-  {
-   "text": "produktion/youtube/prenumerera/prenumerera.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798019694,
-   "start": 1798019694,
-   "slut": 1798019868,
-   "kod": 0
-  },
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1798020170,
-   "start": 1798020170
+   "start": 1798020170,
+   "slut": 1798020209,
+   "kod": 0
   }
  ]
 }
