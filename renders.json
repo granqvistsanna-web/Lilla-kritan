@@ -1,14 +1,6 @@
 {
- "at": 1798069125,
+ "at": 1798069138,
  "jobb": [
-  {
-   "text": "qa-film.sh",
-   "vad": "sätter ihop",
-   "koad": 1798068797,
-   "start": 1798068798,
-   "slut": 1798068822,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/god-natt-dinon",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "render",
    "koad": 1798069123,
-   "start": 1798069123
+   "start": 1798069123,
+   "slut": 1798069138,
+   "kod": 0
   }
  ]
 }
