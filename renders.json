@@ -1,5 +1,5 @@
 {
- "at": 1798019632,
+ "at": 1798019634,
  "jobb": [
   {
    "text": "rendera-is.sh",
@@ -124,12 +124,14 @@
   {
    "text": "lekfilm.mjs",
    "vad": "render",
-   "koad": 1798019631
+   "koad": 1798019631,
+   "start": 1798019631
   },
   {
    "text": "sakfilm.mjs",
    "vad": "render",
-   "koad": 1798019631
+   "koad": 1798019631,
+   "start": 1798019631
   }
  ]
 }
