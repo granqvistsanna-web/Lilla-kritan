@@ -27569,9 +27569,10 @@
   "sec": 59,
   "tags": [],
   "note": "bigger elk",
-  "fixed": false,
+  "fixed": true,
   "at": 1798064667778,
-  "render": "2026-12-23 22:51 (Äpplet vaggar lugnt tills det rullar in (2:11). Ä-tonerna är INTE bytta än, de kommer i nästa version.)"
+  "render": "2026-12-23 22:51 (Äpplet vaggar lugnt tills det rullar in (2:11). Ä-tonerna är INTE bytta än, de kommer i nästa version.)",
+  "fixedAt": 1798070181078
  },
  "sis5f63qbjmy0pzst5": {
   "ep": "dinoland-2",
