@@ -26932,9 +26932,10 @@
   "sec": 53,
   "tags": [],
   "note": "tax börjar ju inte på x, kan man ha den ändå?",
-  "fixed": false,
+  "fixed": true,
   "at": 1798025078630,
-  "render": "2026-12-23 11:56 (penseln är det nya felet, kexet helt på klossen, ny musik, tempot som förut)"
+  "render": "2026-12-23 11:56 (penseln är det nya felet, kexet helt på klossen, ny musik, tempot som förut)",
+  "fixedAt": 1798058903374
  },
  "64z0hfobgtmy01q8j8": {
   "ep": "ABC-r3",
