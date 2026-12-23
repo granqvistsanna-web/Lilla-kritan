@@ -1,14 +1,6 @@
 {
- "at": 1798064628,
+ "at": 1798064630,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798053680,
-   "start": 1798057983,
-   "slut": 1798057983,
-   "kod": 127
-  },
   {
    "text": "produktion/youtube/alfabet/abc-y-recept-3",
    "vad": "förhandsvisning",
@@ -161,7 +153,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen --en",
    "vad": "kort bit",
    "koad": 1798064604,
-   "start": 1798064604
+   "start": 1798064604,
+   "slut": 1798064628,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-sitter-fast",
