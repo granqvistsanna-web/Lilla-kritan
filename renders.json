@@ -1,5 +1,5 @@
 {
- "at": 1798064642,
+ "at": 1798064643,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-y-recept-3",
@@ -31,14 +31,6 @@
    "koad": 1798055961,
    "start": 1798059457,
    "slut": 1798059481,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798056287,
-   "start": 1798056634,
-   "slut": 1798058226,
    "kod": 0
   },
   {
@@ -176,12 +168,9 @@
    "text": "produktion/youtube/shorts/algen-rutschkana/render.mjs",
    "vad": "render",
    "koad": 1798064629,
-   "start": 1798064629
-  },
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798064634
+   "start": 1798064629,
+   "slut": 1798064643,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/badkar",
