@@ -1,5 +1,5 @@
 {
- "at": 1798058505,
+ "at": 1798058562,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,14 +23,6 @@
    "koad": 1798054894,
    "start": 1798057873,
    "slut": 1798057919,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1798055189,
-   "start": 1798056574,
-   "slut": 1798056665,
    "kod": 0
   },
   {
@@ -181,7 +173,9 @@
    "text": "riggtest.py",
    "vad": "render",
    "koad": 1798058103,
-   "start": 1798058479
+   "start": 1798058479,
+   "slut": 1798058562,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
