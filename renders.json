@@ -1,5 +1,5 @@
 {
- "at": 1798064637,
+ "at": 1798064639,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-y-recept-3",
@@ -166,11 +166,6 @@
    "text": "produktion/youtube/alfabet/abc-v-recept-3/abc-v-recept-3.mp4",
    "vad": "render",
    "koad": 1798064621
-  },
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798064623
   },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
