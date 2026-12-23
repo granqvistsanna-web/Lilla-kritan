@@ -1,5 +1,5 @@
 {
- "at": 1798023846,
+ "at": 1798023849,
  "jobb": [
   {
    "text": "k.sh",
@@ -126,7 +126,8 @@
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes",
    "vad": "render",
-   "koad": 1798023438
+   "koad": 1798023438,
+   "start": 1798023848
   },
   {
    "text": "okänt jobb",
