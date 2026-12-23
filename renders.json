@@ -1,5 +1,5 @@
 {
- "at": 1798021683,
+ "at": 1798021685,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
@@ -131,6 +131,12 @@
    "vad": "sätter ihop",
    "koad": 1798021620,
    "start": 1798021620
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs",
+   "vad": "förhandsvisning",
+   "koad": 1798021683,
+   "start": 1798021683
   }
  ]
 }
