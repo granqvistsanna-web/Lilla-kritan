@@ -1,5 +1,5 @@
 {
- "at": 1798060214,
+ "at": 1798060367,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -167,11 +167,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798058504
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798059386
   },
   {
    "text": "produktion/youtube/shorts/algen-rutschkana/render.mjs",
