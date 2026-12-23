@@ -19476,5 +19476,76 @@
   "rendered": "2026-12-23 21:05 (Välj val 1, 2 eller 3. Filmen byggs om när du har valt.)",
   "status": "granska",
   "name": "ABC V: vilken val?"
+ },
+ "ABC-qw-val": {
+  "stills": [
+   {
+    "label": "Quichen 1",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-1.jpg"
+   },
+   {
+    "label": "Quichen 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-2.jpg"
+   },
+   {
+    "label": "Quichen 3",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-3.jpg"
+   },
+   {
+    "label": "Quichen 4",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-4.jpg"
+   },
+   {
+    "label": "Wienerbrödet 1",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-5.jpg"
+   },
+   {
+    "label": "Wienerbrödet 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-6.jpg"
+   },
+   {
+    "label": "Wienerbrödet 3",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-7.jpg"
+   },
+   {
+    "label": "Wienerbrödet 4",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-8.jpg"
+   },
+   {
+    "label": "Quinoa 1",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-9.jpg"
+   },
+   {
+    "label": "Quinoa 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-10.jpg"
+   },
+   {
+    "label": "Walkie-talkie 1",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-11.jpg"
+   },
+   {
+    "label": "Walkie-talkie 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-12.jpg"
+   },
+   {
+    "label": "Broccoli 1",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-13.jpg"
+   },
+   {
+    "label": "Broccoli 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-14.jpg"
+   },
+   {
+    "label": "Paprika 1",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-15.jpg"
+   },
+   {
+    "label": "Paprika 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-qw-val-1223-2150-16.jpg"
+   }
+  ],
+  "rendered": "2026-12-23 21:50 (provansikten, välj en av varje)",
+  "status": "granska",
+  "name": "ABC Q och W: välj bilder"
  }
 }
