@@ -1,14 +1,6 @@
 {
- "at": 1798016201,
+ "at": 1798016281,
  "jobb": [
-  {
-   "text": "lekfilm.mjs",
-   "vad": "render",
-   "koad": 1798015413,
-   "start": 1798015413,
-   "slut": 1798015430,
-   "kod": 0
-  },
   {
    "text": "rendera-is.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798016126,
-   "start": 1798016126
+   "start": 1798016126,
+   "slut": 1798016280,
+   "kod": 0
   }
  ]
 }
