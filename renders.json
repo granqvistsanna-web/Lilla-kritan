@@ -1,14 +1,6 @@
 {
- "at": 1798020184,
+ "at": 1798020186,
  "jobb": [
-  {
-   "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798019694,
-   "start": 1798019694,
-   "slut": 1798019855,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "sätter ihop",
@@ -98,7 +90,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798020063,
-   "start": 1798020184
+   "start": 1798020184,
+   "slut": 1798020184,
+   "kod": 1
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
