@@ -1,5 +1,5 @@
 {
- "at": 1798028793,
+ "at": 1798028804,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -23,14 +23,6 @@
    "koad": 1798025186,
    "start": 1798027280,
    "slut": 1798027338,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
-   "vad": "render",
-   "koad": 1798025369,
-   "start": 1798026526,
-   "slut": 1798026744,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/resa-mix/intro/intro.mp4",
    "vad": "render",
    "koad": 1798028791,
-   "start": 1798028791
+   "start": 1798028791,
+   "slut": 1798028804,
+   "kod": 0
   }
  ]
 }
