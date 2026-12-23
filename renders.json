@@ -1,14 +1,6 @@
 {
- "at": 1798022522,
+ "at": 1798022569,
  "jobb": [
-  {
-   "text": "ledfilm.sh",
-   "vad": "render",
-   "koad": 1798020614,
-   "start": 1798021337,
-   "slut": 1798021348,
-   "kod": 0
-  },
   {
    "text": "bash rendera-nalle.sh fika-is && bash satt-ihop-is.sh",
    "vad": "sätter ihop",
@@ -136,7 +128,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1798022425,
-   "start": 1798022455
+   "start": 1798022455,
+   "slut": 1798022568,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-ae-recept-3",
