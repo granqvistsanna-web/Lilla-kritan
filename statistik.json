@@ -1,5 +1,5 @@
 {
- "at": 1798066771,
+ "at": 1798066838,
  "kanaler": {
   "sv": {
    "namn": "Lilla Kritan",
@@ -468,7 +468,7 @@
   {
    "id": "xGBCGVc8wXA",
    "t": "Lär dig årstiderna: vår 🌷🐭 | Barnprogram på svenska | Lilla Kritan",
-   "v": 793,
+   "v": 798,
    "s": 292,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -567,7 +567,7 @@
   {
    "id": "gkSWr9khcrA",
    "t": "Katten tvättar händerna 🐱🧼 | Tvätta händerna – barnprogram på svenska | Lilla Kritan",
-   "v": 237,
+   "v": 236,
    "s": 241,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -585,7 +585,7 @@
   {
    "id": "9p2nvHSxhh0",
    "t": "Lär dig årstiderna: vinter ❄️🐰 | Barnprogram på svenska | Lilla Kritan",
-   "v": 342,
+   "v": 339,
    "s": 324,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -2457,7 +2457,7 @@
   {
    "id": "EhFFp-c2qgE",
    "t": "Fall in the Book 🍂🦊 | Little Animal Stories – keep the little fox warm | Tiny Crayon TV",
-   "v": 290,
+   "v": 287,
    "s": 374,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2475,7 +2475,7 @@
   {
    "id": "dHqzXlNMKkA",
    "t": "Snow Tower with the Bunny 🐰❄️ | Little Animal Stories – build a tower in the snow | Tiny Crayon TV",
-   "v": 227,
+   "v": 230,
    "s": 231,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2502,7 +2502,7 @@
   {
    "id": "3qc0XOCnQQw",
    "t": "Feed the Birds with the Piggy 🐷🐦 | Little Animal Stories – birds in the snow | Tiny Crayon TV",
-   "v": 59,
+   "v": 61,
    "s": 338,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2529,7 +2529,7 @@
   {
    "id": "x1M992JqGRc",
    "t": "Christmas Presents with the Kitty 🐱🎁 | Little Animal Stories – presents in the snow | Tiny Crayon TV",
-   "v": 17,
+   "v": 15,
    "s": 278,
    "typ": "Jul",
    "k": "en",
@@ -2547,7 +2547,7 @@
   {
    "id": "a72-ZAC9Fpg",
    "t": "Brush Your Teeth with Dinosaurs 🦕🪥 | Toothbrushing Song for Kids | Tiny Crayon TV",
-   "v": 220,
+   "v": 218,
    "s": 149,
    "typ": "Sånger",
    "k": "en",
@@ -2556,7 +2556,7 @@
   {
    "id": "7ZwqjMQoI3A",
    "t": "Crayon's ABC: The Letter D | The Dino Knocks on the Door 🦕 Learn the Alphabet | Tiny Crayon TV",
-   "v": 154,
+   "v": 149,
    "s": 274,
    "typ": "ABC",
    "k": "en",
@@ -2565,7 +2565,7 @@
   {
    "id": "GEaQQVSG_uk",
    "t": "Crayon's ABC: The Letter B | The Bear Wants to Play 🐻 Learn the Alphabet | Tiny Crayon TV",
-   "v": 295,
+   "v": 292,
    "s": 277,
    "typ": "ABC",
    "k": "en",
@@ -2583,7 +2583,7 @@
   {
    "id": "XiKEpjekE1I",
    "t": "Christmas Potty with the Puppy 🐶🎄 | Little Animal Stories – potty time for toddlers | Tiny Crayon TV",
-   "v": 63,
+   "v": 65,
    "s": 309,
    "typ": "Jul",
    "k": "en",
@@ -2592,7 +2592,7 @@
   {
    "id": "TIVEFpxGPCM",
    "t": "Christmas Stories! 🎄 13 Cozy Christmas Stories for Toddlers | Tiny Crayon TV",
-   "v": 672,
+   "v": 666,
    "s": 3648,
    "typ": "Långa mixar",
    "k": "en",
@@ -2610,7 +2610,7 @@
   {
    "id": "nWhbEMQwc_g",
    "t": "Crayon's ABC! Letters A to H 🖍️ Learn the Alphabet for Toddlers | Tiny Crayon TV",
-   "v": 2200,
+   "v": 2100,
    "s": 2154,
    "typ": "Långa mixar",
    "k": "en",
@@ -2619,7 +2619,7 @@
   {
    "id": "Q-CUuaC9X6s",
    "t": "Color Songs! 🌈 Learn Colors with Cars, Boats and Tractors for Toddlers | Tiny Crayon TV",
-   "v": 52,
+   "v": 54,
    "s": 1457,
    "typ": "Långa mixar",
    "k": "en",
@@ -2637,7 +2637,7 @@
   {
    "id": "-XspU0_5JYg",
    "t": "Little Animal Stories! 📖 12 Stories for Toddlers – Bath Time, Breakfast, Bedtime | Tiny Crayon TV",
-   "v": 38,
+   "v": 37,
    "s": 3292,
    "typ": "Långa mixar",
    "k": "en",
@@ -2646,7 +2646,7 @@
   {
    "id": "Q4kKSU9-77o",
    "t": "Beach Day with the Raccoon 🦝🏖️ | Little Animal Stories – find the bucket | Tiny Crayon TV",
-   "v": 7,
+   "v": 6,
    "s": 277,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2709,7 +2709,7 @@
   {
    "id": "AaqrZoQ-3vc",
    "t": "The Apples in the Book 🍎🦊 | Little Animal Stories – the crayon draws a wheelbarrow",
-   "v": 332,
+   "v": 333,
    "s": 273,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2718,7 +2718,7 @@
   {
    "id": "5ktW2zuB7Ls",
    "t": "Potty Time with the Bunny 🐰🚽 | Little Animal Stories – find the toilet paper | Tiny Crayon TV",
-   "v": 64,
+   "v": 60,
    "s": 288,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2727,7 +2727,7 @@
   {
    "id": "fQl83r8NTOg",
    "t": "Tidy Up with the Zebra 🦓🧸 | Little Animal Stories – help the zebra find the ball | Tiny Crayon TV",
-   "v": 51,
+   "v": 53,
    "s": 284,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2736,7 +2736,7 @@
   {
    "id": "BCVqmf8YYNw",
    "t": "Blueberry Picking with the Fox 🦊🫐 | Little Animal Stories – help the fox find more blueberries",
-   "v": 18,
+   "v": 16,
    "s": 264,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2745,7 +2745,7 @@
   {
    "id": "KR0m8wkqMRg",
    "t": "The Carrot in the Book 🥕🐭 | Little Animal Stories – grow, little seeds | Tiny Crayon TV",
-   "v": 87,
+   "v": 84,
    "s": 329,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2754,7 +2754,7 @@
   {
    "id": "Pd5hpCq-zsg",
    "t": "Washing Paws with the Kitty 🐱🧼 | Little Animal Stories – find the blue spot | Tiny Crayon TV",
-   "v": 36,
+   "v": 34,
    "s": 292,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2763,7 +2763,7 @@
   {
    "id": "ipRRDBWUlA8",
    "t": "Bedtime with the Zebra 🦓🌙 | Little Animal Stories – help the zebra find the teddy | Tiny Crayon TV",
-   "v": 8,
+   "v": 7,
    "s": 288,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2781,7 +2781,7 @@
   {
    "id": "jKu2j8TiPOY",
    "t": "Christmas Snowman with the Kitty 🐱⛄ | Little Animal Stories – build a snowman | Tiny Crayon TV",
-   "v": 123,
+   "v": 122,
    "s": 322,
    "typ": "Jul",
    "k": "en",
@@ -2808,7 +2808,7 @@
   {
    "id": "USQIumbWVlk",
    "t": "The Beach Ball in the Book 🐸🏖️ | Little Animal Stories – blow it up, puff! | Tiny Crayon TV",
-   "v": 31,
+   "v": 30,
    "s": 290,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2817,7 +2817,7 @@
   {
    "id": "F8rCyimMsyY",
    "t": "Tidy Up with the Leopard 🐆🔺 | Little Animal Stories – help the leopard find the triangle",
-   "v": 26,
+   "v": 25,
    "s": 259,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2835,7 +2835,7 @@
   {
    "id": "LRHVVpH7jqs",
    "t": "Spring in the Book 🌷 | Little Animal Stories – help the little flowers grow | Tiny Crayon TV",
-   "v": 179,
+   "v": 178,
    "s": 327,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2844,7 +2844,7 @@
   {
    "id": "YrDqpV1DOPs",
    "t": "Breakfast Time with the Bunny 🐰🍌 | Little Animal Stories – help the bunny find the milk",
-   "v": 16,
+   "v": 15,
    "s": 211,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2862,7 +2862,7 @@
   {
    "id": "v_jkmKM5HFw",
    "t": "Play Time with the Puppy 🐶⚽ | Little Animal Stories – help the puppy find the ball | Tiny Crayon TV",
-   "v": 9,
+   "v": 8,
    "s": 243,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2871,7 +2871,7 @@
   {
    "id": "kCz-ICmDOek",
    "t": "Let's Go Swimming! 🚌💦 | Bus Song for Kids – swim with the frog and the duck | Tiny Crayon TV",
-   "v": 12,
+   "v": 11,
    "s": 257,
    "typ": "Sånger",
    "k": "en",
@@ -2880,7 +2880,7 @@
   {
    "id": "Rzbb1gUDE0Q",
    "t": "The Bus Goes Visiting 🚌 | Bus Song for Kids – toot-toot with the bunny and the lamb | Tiny Crayon TV",
-   "v": 9,
+   "v": 8,
    "s": 200,
    "typ": "Sånger",
    "k": "en",
@@ -2889,7 +2889,7 @@
   {
    "id": "Is6FrzpEACw",
    "t": "The Brown Song 🚚🤎 | Color Song for Kids – the bear looks for brown | Tiny Crayon TV",
-   "v": 6,
+   "v": 5,
    "s": 201,
    "typ": "Sånger",
    "k": "en",
@@ -3285,7 +3285,7 @@
   {
    "id": "fpB1FmayxaE",
    "t": "Der Leopard besucht die Tiere 🐴🐱 | Bilderbuch für Kleinkinder: Auf dem Bauernhof | Kleine Kreide",
-   "v": 809,
+   "v": 815,
    "s": 383,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3294,7 +3294,7 @@
   {
    "id": "pHzvR7PrgIg",
    "t": "Auf dem Bauernhof 🐄 4 Bilderbuchgeschichten für Kleinkinder: Kuh, Pferd und Möhren | Kleine Kreide",
-   "v": 221,
+   "v": 223,
    "s": 1666,
    "typ": "Långa mixar",
    "k": "de",
@@ -3312,7 +3312,7 @@
   {
    "id": "yraSGg6iVNU",
    "t": "Der Leopard pflanzt Möhren 🥕 | Bilderbuch für Kleinkinder: Auf dem Bauernhof | Kleine Kreide",
-   "v": 90,
+   "v": 84,
    "s": 309,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3321,7 +3321,7 @@
   {
    "id": "tAlbtLY7GnU",
    "t": "Die vier Jahreszeiten im Buch 🍂 Bilderbuch für Kleinkinder: Frühling bis Winter | Kleine Kreide",
-   "v": 194,
+   "v": 190,
    "s": 1523,
    "typ": "Långa mixar",
    "k": "de",
@@ -3330,7 +3330,7 @@
   {
    "id": "nS76BH_buDU",
    "t": "Kleine Tiergeschichten 📖 6 Geschichten für Kleinkinder: Baden und Zähneputzen | Kleine Kreide",
-   "v": 243,
+   "v": 244,
    "s": 1570,
    "typ": "Långa mixar",
    "k": "de",
@@ -3339,7 +3339,7 @@
   {
    "id": "agAOYNkG5ZI",
    "t": "Herbst im Buch 🍂 | Bilderbuch für Kleinkinder: Blätter, Regen und Pfützen | Kleine Kreide",
-   "v": 128,
+   "v": 111,
    "s": 348,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3348,7 +3348,7 @@
   {
    "id": "lO4t9GvLcbI",
    "t": "Winter im Buch ❄️ | Bilderbuch für Kleinkinder: Wir bauen einen Schneemann | Kleine Kreide",
-   "v": 72,
+   "v": 64,
    "s": 339,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3357,7 +3357,7 @@
   {
    "id": "ZGqbWM-b_e0",
    "t": "Sommer im Buch ☀️ | Bilderbuch für Kleinkinder: Eis und eine Sandburg | Kleine Kreide",
-   "v": 49,
+   "v": 50,
    "s": 300,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3366,7 +3366,7 @@
   {
    "id": "7cVnawWVTeI",
    "t": "Der Waschbär buddelt im Sand 🦝🏖️ | Bilderbuch für Kleinkinder: Wo ist der Eimer? | Kleine Kreide",
-   "v": 105,
+   "v": 102,
    "s": 257,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3384,7 +3384,7 @@
   {
    "id": "vR6Ue7U6I9U",
    "t": "Der Fuchs putzt sich die Zähne 🦊🪥 | Bilderbuch für Kleinkinder: Zähne putzen | Kleine Kreide",
-   "v": 42,
+   "v": 41,
    "s": 244,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3393,7 +3393,7 @@
   {
    "id": "ZeqA_OsLOtQ",
    "t": "Das Lamm badet 🐑🛁 | Bilderbuch für Kleinkinder: Wo ist die Bürste? | Kleine Kreide",
-   "v": 54,
+   "v": 45,
    "s": 274,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3402,7 +3402,7 @@
   {
    "id": "wr7kCLBrOWc",
    "t": "Das Zebra zieht sich an 🦓🧣 | Bilderbuch für Kleinkinder: Wo ist die Socke? | Kleine Kreide",
-   "v": 37,
+   "v": 35,
    "s": 264,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3411,7 +3411,7 @@
   {
    "id": "33viLaITRjw",
    "t": "Wir melken die Kuh 🐄🥛 | Bilderbuch für Kleinkinder: Auf dem Bauernhof | Kleine Kreide",
-   "v": 85,
+   "v": 87,
    "s": 286,
    "typ": "Sagor och bilderböcker",
    "k": "de",
