@@ -27031,9 +27031,10 @@
   "sec": 9,
   "tags": [],
   "note": "texture change abrupt in the transiton, polish",
-  "fixed": false,
+  "fixed": true,
   "at": 1798053650973,
-  "render": "2026-12-23 15:11 (25:56. Nytt intro (sångintro v2 i nattblått), nya prenumerera-kortet, Blunda, blunda i färdig 1080p. Övriga delar är oförändrade.)"
+  "render": "2026-12-23 15:11 (25:56. Nytt intro (sångintro v2 i nattblått), nya prenumerera-kortet, Blunda, blunda i färdig 1080p. Övriga delar är oförändrade.)",
+  "fixedAt": 1798061394366
  },
  "gddw300tbumy0itff3": {
   "ep": "106",
