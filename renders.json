@@ -1,5 +1,5 @@
 {
- "at": 1798015783,
+ "at": 1798015785,
  "jobb": [
   {
    "text": "rendera-nalle-djungel.sh",
@@ -131,6 +131,12 @@
    "start": 1798015743,
    "slut": 1798015783,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
+   "vad": "sätter ihop",
+   "koad": 1798015783,
+   "start": 1798015783
   }
  ]
 }
