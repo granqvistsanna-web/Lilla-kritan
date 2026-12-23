@@ -1,5 +1,5 @@
 {
- "at": 1798068820,
+ "at": 1798068823,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -7,14 +7,6 @@
    "koad": 1798068459,
    "start": 1798068459,
    "slut": 1798068684,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "render",
-   "koad": 1798068533,
-   "start": 1798068533,
-   "slut": 1798068551,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798068797,
-   "start": 1798068798
+   "start": 1798068798,
+   "slut": 1798068822,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
