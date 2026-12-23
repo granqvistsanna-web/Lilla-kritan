@@ -1,5 +1,5 @@
 {
- "at": 1798060565,
+ "at": 1798061003,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -192,6 +192,11 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798060564
+  },
+  {
+   "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken --en",
+   "vad": "sätter ihop",
+   "koad": 1798061001
   }
  ]
 }
