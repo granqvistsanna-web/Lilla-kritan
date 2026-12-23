@@ -1,5 +1,5 @@
 {
- "at": 1798031781,
+ "at": 1798031784,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -119,7 +119,8 @@
   {
    "text": "produktion/youtube/alfabet/abc-q-recept-3",
    "vad": "sätter ihop",
-   "koad": 1798031498
+   "koad": 1798031498,
+   "start": 1798031784
   },
   {
    "text": "produktion/youtube/alfabet/abc-t-recept-3/../satt-ihop.sh",
