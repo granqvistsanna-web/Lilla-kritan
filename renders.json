@@ -1,5 +1,5 @@
 {
- "at": 1798058329,
+ "at": 1798058452,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -8,14 +8,6 @@
    "start": 1798057983,
    "slut": 1798057983,
    "kod": 127
-  },
-  {
-   "text": "produktion/youtube/mix/scenmix.sh",
-   "vad": "render",
-   "koad": 1798053719,
-   "start": 1798055603,
-   "slut": 1798056534,
-   "kod": 0
   },
   {
    "text": "avsnitt/058-pandan-leker-ute",
@@ -29,7 +21,9 @@
    "text": "produktion/youtube/alfabet/abc-y-recept-3",
    "vad": "förhandsvisning",
    "koad": 1798054791,
-   "start": 1798058226
+   "start": 1798058226,
+   "slut": 1798058451,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/pyjamas",
