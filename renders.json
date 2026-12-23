@@ -1,19 +1,11 @@
 {
- "at": 1798070208,
+ "at": 1798070209,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798069797,
    "start": 1798069797
-  },
-  {
-   "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
-   "vad": "render",
-   "koad": 1798069851,
-   "start": 1798069942,
-   "slut": 1798069979,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet",
@@ -106,7 +98,10 @@
   {
    "text": "ruta.sh",
    "vad": "render",
-   "koad": 1798070192
+   "koad": 1798070192,
+   "start": 1798070207,
+   "slut": 1798070209,
+   "kod": 0
   },
   {
    "text": "ruta.sh",
