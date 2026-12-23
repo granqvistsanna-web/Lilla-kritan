@@ -1,5 +1,5 @@
 {
- "at": 1798053690,
+ "at": 1798053720,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4",
@@ -142,6 +142,11 @@
    "vad": "kort bit",
    "koad": 1798053687,
    "start": 1798053687
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1798053719
   }
  ]
 }
