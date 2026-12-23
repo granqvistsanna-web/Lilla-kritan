@@ -1,5 +1,5 @@
 {
- "at": 1798024536,
+ "at": 1798024537,
  "jobb": [
   {
    "text": "klipp.mjs",
@@ -126,7 +126,8 @@
   {
    "text": "produktion/youtube/mix",
    "vad": "sätter ihop",
-   "koad": 1798024043
+   "koad": 1798024043,
+   "start": 1798024536
   },
   {
    "text": "avsnitt/109-vad-gor-algen/storyboard/bygg.mjs",
