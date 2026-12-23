@@ -1,5 +1,5 @@
 {
- "at": 1798014735,
+ "at": 1798014962,
  "jobb": [
   {
    "text": "rendera-rutor.sh",
@@ -39,14 +39,6 @@
    "koad": 1798013086,
    "start": 1798013221,
    "slut": 1798013238,
-   "kod": 0
-  },
-  {
-   "text": "film.mjs",
-   "vad": "render",
-   "koad": 1798013086,
-   "start": 1798013101,
-   "slut": 1798013119,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "rendera-nalle-djungel.sh",
    "vad": "render",
    "koad": 1798014731,
-   "start": 1798014732
+   "start": 1798014732,
+   "slut": 1798014961,
+   "kod": 0
   },
   {
    "text": "rendera-nalle-djungel.sh",
