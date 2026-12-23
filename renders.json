@@ -1,5 +1,5 @@
 {
- "at": 1798020199,
+ "at": 1798020205,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
@@ -15,14 +15,6 @@
    "koad": 1798019694,
    "start": 1798019876,
    "slut": 1798019963,
-   "kod": 0
-  },
-  {
-   "text": "bit.mjs",
-   "vad": "render",
-   "koad": 1798019719,
-   "start": 1798019856,
-   "slut": 1798019867,
    "kod": 0
   },
   {
@@ -53,7 +45,9 @@
    "text": "bit.mjs",
    "vad": "render",
    "koad": 1798019898,
-   "start": 1798020199
+   "start": 1798020199,
+   "slut": 1798020204,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
