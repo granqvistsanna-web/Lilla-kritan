@@ -1,5 +1,5 @@
 {
- "at": 1798035761,
+ "at": 1798036268,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -7,14 +7,6 @@
    "koad": 1798031802,
    "start": 1798033775,
    "slut": 1798033784,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/scenmix.sh",
-   "vad": "render",
-   "koad": 1798033081,
-   "start": 1798033382,
-   "slut": 1798033666,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
    "vad": "render",
    "koad": 1798035759,
-   "start": 1798035759
+   "start": 1798035759,
+   "slut": 1798036267,
+   "kod": 0
   }
  ]
 }
