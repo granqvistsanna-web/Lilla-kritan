@@ -8,9 +8,26 @@
 
 **Saker och lek (2026-12-23, rörelserna godkända av Sanna: "motion good"):** `uttryck.html?rorelse=apple` (plockar upp ett äpple och äter, två tuggor), `grava` (gräver med `rekvisita/spade`, tre tag, jorden ritad i kod), `rutschkana` (älgen stor i bild, kameran följer den, `LEK.S` och `LEK.zoom`; klättrar pinne för pinne på stegen i `rutschkana-gul-v2`, speglad och i sina riktiga proportioner, hoppar upp på rännan, åker, hoppar av; aldrig en trappa till rutschkanan, Sanna 2026-12-23: *"should be stege"*), `trappa` (skuggan stannar på marken och följer inte med upp) och `gunga` (`gungstallning`, den röda gungan gungar mot tittaren och bort; `&zoom=1` närmare). Måtten ligger i `HAND`, `GRAV`, `LEK` och `GUNGA`. När älgen gräver syns båda armarna: vänster hand om greppet, höger längre ner på skaftet (`GRAV`, posens `hand2`). Äpplet går framför kroppen hela vägen till munnen och göms aldrig (`HAND.utanpa` i `verktyg/rigg-motor.js`). Gungan är en enda bred gunga mitt i ställningen (`GUNGA.B`), så att älgen kan vara stor.
 
+**Benen i rutschkanan (Sanna 2026-12-23: *"the left leg should not swing up, should face more right"*):** båda benen pekar framåt nerför backen, nertill på kroppen (`rutschBen`).
+
 **Fötterna göms aldrig helt (Sanna 2026-12-23):** sittande, i rännan och på trappan sticker klövarna ut vid kroppens kant (`sittBen`, `fotUt`, posens `benX`). Posen `liggMage` är äldre och visar inga fötter; använd den inte.
 
 **Kritan (Sanna 2026-12-23: "keep the previous crayon texture"):** den mjuka varianten med streck bara i skuggan nere till höger och ljuset uppe till vänster gäller. Streck över större ytor provades och valdes bort.
+
+**Svansen (2026-12-23, Sanna: *"elk should have tail also"*, ⏳ väntar på Sannas godkännande):** en kort, knubbig brun svans som en droppe, i kroppens egen krita med lång rot (`cut-krita/ella-tail.png`, görs med `premium/skript/svans.py`, ingen genererad bild). Den sitter bakom kroppen nere till höger. `medSvans` i `uttryck.html` lägger den på alla rörelser: lugn vilsvans, mjukt eftersläp och en glad vift när ögonen är glada bågar. I gången sitter den på sidan älgen går ifrån, i rutschkanan på sidan uppför backen (posens `svansV`), och den lyfts när en fot kliver ut på dess sida. Posens `svans`: + ner, − upp.
+
+**Rörelser med personlighet (2026-12-23, ⏳ väntar på Sannas godkännande):** alla efter varandra i `uttryck.html?rorelse=personlighet`, eller en i taget. Ögonen går först, sedan ansiktet, kroppen och sist öronen och svansen. Nya uttryck med samma namn: `klurig`, `skeptisk`, `overraskad`, `mallig`, `uttrakad`, `busig` (sneda bryn `brynV2`, sned mun `sned`).
+
+| `?rorelse=` | Vad den gör | Längd |
+|---|---|---|
+| `gladhopp` | tittar upp, hukar, hoppar högt med armarna uppe och benen ut, ett litet hopp till, gungar glatt (gladare än `hoppa`) | 4,8 s |
+| `klurig` | tittar i ögonvrån, ler snett, ena brynet åker upp två gånger | 4,4 s |
+| `skeptisk` | lutar sig, ena brynet högt och andra ögat smalt, synar en gång till | 4,6 s |
+| `overraskad` | stora ögon, ett litet skutt bort, ser att det inte var farligt, ler och skuttar tillbaka | 4,4 s |
+| `mallig` | stolt: sträcker på sig, blundar nöjt, vaggar långsamt | 4,8 s |
+| `fnissar` | blyg: tittar bort, händerna på magen, fnissar, kikar upp och fnissar igen | 5 s |
+| `suckar` | har tråkigt: tunga lock, djupt andetag, sjunker ihop i en suck | 5,4 s |
+| `busig` | blinkar med ena ögat, tungan ute, huvudet på sned åt båda hållen | 4,6 s |
 
 Heter alltid bara **"älgen"** i det som sägs och sjungs. *Ella* är bara filnamnet.
 
@@ -19,7 +36,7 @@ Heter alltid bara **"älgen"** i det som sägs och sjungs. *Ella* är bara filna
 **Bild (2026-12-06, Google Flow, Nano Banana, 0 krediter, gjord av Claude):** fyra tagningar i `assets/karaktarer/algen-ella/original/algen-ella-1…4.jpeg`, sida vid sida i `original/jamforelse.jpg`. **Sanna valde nr 2** (`assets/karaktarer/algen-ella/algen-ella.jpeg`). Stilreferenser: `assets/karaktarer/hunden-hugo/hunden-hugo-faceless.png` och `assets/karaktarer/kaninen-kanel/kanel-faceless.png`. Bilden är redan utan ansikte.
 
 ## Utseende
-- Form: en knubbig älg på två korta ben, sedd framifrån: en rund äggformad kropp med huvudet i samma bit, en stor rundad ljus mulfläck, två små runda öron på sidorna, två små mjuka horn upptill som vantar med tre runda knölar (inga spetsar), korta armar med mörka spetsar och korta ben med små mörka hovar.
+- Form: en knubbig älg på två korta ben, sedd framifrån: en rund äggformad kropp med huvudet i samma bit, en stor rundad ljus mulfläck, två små runda öron på sidorna, två små mjuka horn upptill som vantar med tre runda knölar (inga spetsar), korta armar med mörka spetsar, korta ben med små mörka hovar och en kort brun svans.
 - Färger: varmt chokladbrun (`#8A5E3F`), ljust beige mage och mule (`#E8D2B0`), gräddvita horn (`#EFE2C4`).
 - Kännetecken: de mjuka, vantformade hornen och den stora ljusa mulen.
 
@@ -31,7 +48,7 @@ Heter alltid bara **"älgen"** i det som sägs och sjungs. *Ella* är bara filna
 - Ljud: ett djupt, mjukt brummande *mmh* och glada fnysningar (inget bölande), Openverse först.
 
 ## Cut out-delar
-Riggas med `lk-figur` **som hunden** `hunden-hugo` och björnen: kroppen med huvudet, två små öron med efterhäng, armar, ben, mulfläcken som egen yta. **Hornen sitter i huvudets bild** och är ingen egen del: de behöver ingen led, kan inte svänga in i något och följer huvudet när det lutar. Ansiktet i kod. I den färdiga riggen (2026-12-23) ligger hornen som egna delar.
+Riggas med `lk-figur` **som hunden** `hunden-hugo` och björnen: kroppen med huvudet, två små öron med efterhäng, armar, ben, svans, mulfläcken som egen yta. **Hornen sitter i huvudets bild** och är ingen egen del: de behöver ingen led, kan inte svänga in i något och följer huvudet när det lutar. Ansiktet i kod. I den färdiga riggen (2026-12-23) ligger hornen som egna delar.
 
 ```delar
 head-and-body with antlers, front ear, back ear, front arm, back arm, front leg, back leg, muzzle patch, eyes closed, mouth open
