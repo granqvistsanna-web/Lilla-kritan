@@ -1,5 +1,5 @@
 {
- "at": 1798053541,
+ "at": 1798053579,
  "jobb": [
   {
    "text": "tre2.sh",
@@ -15,14 +15,6 @@
    "koad": 1798033221,
    "start": 1798034082,
    "slut": 1798034351,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-aa-recept-3",
-   "vad": "kort bit",
-   "koad": 1798033484,
-   "start": 1798033754,
-   "slut": 1798033769,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/godnatt/kudde",
    "vad": "render",
    "koad": 1798053539,
-   "start": 1798053539
+   "start": 1798053539,
+   "slut": 1798053578,
+   "kod": 0
   }
  ]
 }
