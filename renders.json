@@ -1,5 +1,5 @@
 {
- "at": 1798022569,
+ "at": 1798022577,
  "jobb": [
   {
    "text": "bash rendera-nalle.sh fika-is && bash satt-ihop-is.sh",
@@ -140,7 +140,8 @@
   {
    "text": "plat.sh",
    "vad": "render",
-   "koad": 1798022516
+   "koad": 1798022516,
+   "start": 1798022576
   }
  ]
 }
