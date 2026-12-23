@@ -1,14 +1,6 @@
 {
- "at": 1798067605,
+ "at": 1798067620,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2",
-   "vad": "render",
-   "koad": 1798059482,
-   "start": 1798065258,
-   "slut": 1798065966,
-   "kod": 0
-  },
   {
    "text": "avsnitt/105-blunda-blunda/fframes",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798067604,
-   "start": 1798067604
+   "start": 1798067604,
+   "slut": 1798067619,
+   "kod": 0
   }
  ]
 }
