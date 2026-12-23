@@ -1,5 +1,5 @@
 {
- "at": 1798055962,
+ "at": 1798056057,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/godnatt/kudde",
@@ -212,6 +212,11 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2/outro --en",
    "vad": "render",
    "koad": 1798055961
+  },
+  {
+   "text": "produktion/youtube/alfabet/abc-s-recept-3/../satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798056055
   }
  ]
 }
