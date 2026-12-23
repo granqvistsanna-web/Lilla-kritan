@@ -1,5 +1,5 @@
 {
- "at": 1798020846,
+ "at": 1798020848,
  "jobb": [
   {
    "text": "bit.mjs",
@@ -7,14 +7,6 @@
    "koad": 1798019898,
    "start": 1798020199,
    "slut": 1798020204,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
-   "vad": "sätter ihop",
-   "koad": 1798020050,
-   "start": 1798020050,
-   "slut": 1798020085,
    "kod": 0
   },
   {
@@ -127,7 +119,9 @@
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
    "vad": "sätter ihop",
    "koad": 1798020772,
-   "start": 1798020772
+   "start": 1798020772,
+   "slut": 1798020847,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/render.mjs --en",
@@ -147,6 +141,12 @@
    "vad": "förhandsvisning",
    "koad": 1798020844,
    "start": 1798020844
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/render.mjs",
+   "vad": "förhandsvisning",
+   "koad": 1798020847,
+   "start": 1798020847
   }
  ]
 }
