@@ -45,3 +45,12 @@ Bara koden i `premium/uttryck.html` och uppmätta tal; konsten är orörd. Hugo 
 ## Kläder (lager)
 
 - **Flygglasögon** (`assets/karaktarer/hunden-hugo/klader/hugo-glasogon-lager.png`, 087 Flygplanet, Sanna 2026-12-15: *"generate a layer on to the dog"*). Hugos utseende är oförändrat: glasögonen är ett eget lager i riggens 1024-ruta, uppskjutna högt i pannan så att ögonen (y ≈ 402) är fria, med vit kant där de sticker upp över huvudet. Gjort i Flow (tagning 2 av fyra, `klader/original/hugo-glasogon-v2-2.jpeg`) med `premium/hugo-faceless.png` som referens, inpassat på riggens bild och utskuret som skillnaden mot den. Läggs in i kroppsgruppen före ansiktet: `G.querySelector('.drag').insertAdjacentHTML('beforebegin', '<image href="/assets/karaktarer/hunden-hugo/klader/hugo-glasogon-lager.png" width="1024" height="1024"/>')`.
+
+## Finputs i nya stilen (2026-12-23, ✅ godkänt av Sanna: *"Approve all three"*)
+Gäller bara `v2riggNy('hunden-hugo')`; `uttryck.html`, `cut/` och gamla filmer är orörda. Klipp: `assets/karaktarer/leopard-hund-gris-prov.mp4`, bild: `assets/karaktarer/leopard-hund-gris-fore-efter.jpg`. Talen ligger under `egna` i `assets/karaktarer/nystil.json`.
+- **Armar uppåt:** högst 30° över vågrätt och inskjutna, så att de sitter fast vid kroppen. De är korta och hängöronen ligger över dem, så i hurra syns bara tassarna.
+- **Renare delar:** de mörka fläckarna på benen är borta (`lagg`, bara i `cut-krita/`).
+- **Sitter på golvet** med fötterna framåt och **sover på sidan** med en arm framför sig.
+- **Ansikten:** tydligare skeptisk (ett öga halvstängt), överraskad, busig och fnissar.
+- **Svans och hängöron** är mjuka och följer efter rörelsen, svansen viftar när hunden är glad.
+- **Lekar** (`verktyg/rigg-lek.js`): äpple, gräva, rutschkana med stege, gunga. Äpplet täcker en del av munnen när hunden tuggar.

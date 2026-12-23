@@ -52,3 +52,12 @@ Image 1 is Lova the leopard: keep her EXACTLY the same character and drawing sty
 ## Bondgårdskläder (075, Sanna 2026-12-06)
 
 *"maybe leo should have some form clothes"*: blå hängselbyxor (`#4F86C6`) med en liten bröstficka och en liten halmhatt (`#E8C46A`) med rött band (`#D2453B`) mellan öronen. **Figuren ändras inte:** kläderna blir egna urklipp som läggs ovanpå riggen i kod (som pannbandet i 064). Förlagan är Flow-bilden `assets/karaktarer/leoparden-lova/klader/lova-klader.png` (tagning 2 av 4 i `klader/original/`, vald 2026-12-06, *"Yes, suggestions"*). Byxorna täcker magfläcken helt. Kläderna klipps ut i grind 6 i 075.
+
+## Finputs i nya stilen (2026-12-23, ✅ godkänt av Sanna: *"Approve all three"*)
+Gäller bara `v2riggNy('leoparden-lova')`; `uttryck.html`, `cut/` och gamla filmer är orörda. Klipp: `assets/karaktarer/leopard-hund-gris-prov.mp4`, bild: `assets/karaktarer/leopard-hund-gris-fore-efter.jpg`. Talen ligger under `egna` i `assets/karaktarer/nystil.json`.
+- **Armar uppåt:** högst 46° över vågrätt och lite inskjutna, så att de sitter fast vid kroppen. Fortfarande bakom kroppen.
+- **Renare delar:** de ljusa och mörka fläckarna på armarna, en rest vid svansroten och en mörk prick vid örat är borta (`lagg` och `bort`, bara i `cut-krita/`).
+- **Sitter på golvet** med fötterna framåt och **sover på sidan** med en arm framför sig.
+- **Ansikten:** tydligare skeptisk (ett öga halvstängt), överraskad, busig och fnissar.
+- **Svansen** är mjuk och följer efter rörelsen, öronen följer med lite.
+- **Lekar** (`verktyg/rigg-lek.js`): äpple, gräva, rutschkana med stege, gunga. Äpplet täcker en del av munnen när leoparden tuggar.

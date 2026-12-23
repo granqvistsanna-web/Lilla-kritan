@@ -41,3 +41,12 @@ body without arms and legs, left arm, right arm, left leg, right leg, tail, left
 ```prompt
 Greta the pig, ONE smooth, slightly lopsided egg-shaped body (head and body in one), pink (#F4A7B9) wax crayon with grainy streaky texture and paper grain, no black outline, a thin uneven white rim. A round darker pink (#E38AA0) snout with two nostrils in the middle of the face, two small floppy triangle ears, a curly tail, darker pink hooves, tiny arm nubs, two short stubby legs. Face directly on the body: two round white eyes ringed in black with small black pupils and a big happy smile. Very minimal.
 ```
+
+## Finputs i nya stilen (2026-12-23, ✅ godkänt av Sanna: *"Approve all three"*)
+Gäller bara `v2riggNy('grisen-greta')`; `uttryck.html`, `cut/` och gamla filmer är orörda. Klipp: `assets/karaktarer/leopard-hund-gris-prov.mp4`, bild: `assets/karaktarer/leopard-hund-gris-fore-efter.jpg`. Talen ligger under `egna` i `assets/karaktarer/nystil.json`.
+- **Händer (nytt):** grisen kan hålla saker, plocka upp, sätta sig och lägga sig. Det kommer från `egna.kropp`, för `uttryck.html` saknar det.
+- **Armar uppåt:** högst 64° över vågrätt. Den gamla riggen gömmer armen bakom kroppen på vägen upp, så att armarna försvann ett ögonblick i glada hoppet. `arm.gom` tar bort det i nya stilen.
+- **Sitter på golvet** med fötterna framåt och **sover på sidan** med en arm framför sig.
+- **Ansikten:** tydligare skeptisk (ett öga halvstängt), överraskad, busig och fnissar.
+- **Svans och öron** är mjuka och följer efter rörelsen.
+- **Lekar** (`verktyg/rigg-lek.js`): äpple, gräva, rutschkana med stege, gunga. Äpplet täcker en del av munnen när grisen tuggar. På stegen syns bara klövarna vid sidorna.
