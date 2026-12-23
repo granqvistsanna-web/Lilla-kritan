@@ -1,5 +1,5 @@
 {
- "at": 1798033775,
+ "at": 1798033785,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-w-recept-3",
@@ -7,14 +7,6 @@
    "koad": 1798031395,
    "start": 1798031907,
    "slut": 1798032133,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-q-recept-3",
-   "vad": "sätter ihop",
-   "koad": 1798031498,
-   "start": 1798031784,
-   "slut": 1798032047,
    "kod": 0
   },
   {
@@ -29,7 +21,9 @@
    "text": "tre2.sh",
    "vad": "render",
    "koad": 1798031802,
-   "start": 1798033775
+   "start": 1798033775,
+   "slut": 1798033784,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-aa-recept-3",
