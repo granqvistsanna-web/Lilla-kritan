@@ -1,5 +1,5 @@
 {
- "at": 1798082977,
+ "at": 1798082980,
  "jobb": [
   {
    "text": "slutkoll.sh",
@@ -23,14 +23,6 @@
    "koad": 1798081468,
    "start": 1798081979,
    "slut": 1798082107,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-en.mp4",
-   "vad": "render",
-   "koad": 1798081712,
-   "start": 1798081712,
-   "slut": 1798081951,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "ord.sh",
    "vad": "render",
    "koad": 1798082757,
-   "start": 1798082967
+   "start": 1798082967,
+   "slut": 1798082980,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
