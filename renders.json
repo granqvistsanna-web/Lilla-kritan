@@ -1,5 +1,5 @@
 {
- "at": 1798152494,
+ "at": 1798152509,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -7,14 +7,6 @@
    "koad": 1798151178,
    "start": 1798151693,
    "slut": 1798152277,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/pl/rost.txt",
-   "vad": "render",
-   "koad": 1798151462,
-   "start": 1798151751,
-   "slut": 1798151838,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
    "koad": 1798152087,
-   "start": 1798152493
+   "start": 1798152493,
+   "slut": 1798152509,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden --de",
