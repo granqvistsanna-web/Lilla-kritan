@@ -1,5 +1,5 @@
 {
- "at": 1798153178,
+ "at": 1798153180,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
-   "koad": 1798152682
+   "koad": 1798152682,
+   "start": 1798153179
   },
   {
    "text": "produktion/da2/dinon-gommer-sig/bild-dal.mp4",
