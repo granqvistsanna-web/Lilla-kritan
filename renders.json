@@ -1,5 +1,5 @@
 {
- "at": 1798080312,
+ "at": 1798080315,
  "jobb": [
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh --en",
@@ -65,7 +65,8 @@
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103.mp4",
    "vad": "render",
-   "koad": 1798079217
+   "koad": 1798079217,
+   "start": 1798080314
   },
   {
    "text": "avsnitt/022-kaninen-ater-frukost",
