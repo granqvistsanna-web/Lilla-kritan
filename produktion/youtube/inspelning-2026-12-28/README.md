@@ -58,4 +58,13 @@ Alla: `qa-film.sh` och `qa-uttal.py --sprak <l>` på filmen, svenska filmens md5
 
 ## 3. Omtagningar i det som redan är inspelat
 
-Fylls på efter röstkollen av 103 de/pl, 099 de/pl och 091 de. En film som behöver en omtagning laddas inte upp.
+En film som behöver en omtagning laddas inte upp. Tre tagningar per rad, i samma tagning som grannraderna, sedan `qa-uttal.py` på de nya filerna.
+
+| Film | Rad | Text | Varför |
+|---|---|---|---|
+| 099 de | 03-ritar-nagot-runt | Der Malstift malt was Rundes. Was wird das wohl? | *Malstift* har tyngden på *stift*: MAL 69 dB, stift 77 dB (−12,4, tyska röster −2,6 till 4,8). I rad 11 och 13 mäter samma ord rätt |
+| 099 de | 32-hej-da-lila-dinon | Tschüss, lila Dino! Bis bald! | *ü* låter som *i* (−5,8), samma fel som gjordes om i 075. Ta den i samma omgång |
+
+Efter omtagningen av 099 de: `node avsnitt/099-dinon-och-agget-i-boken/fframes/rader-v2.mjs --sprak de` (längderna mäts om), sedan rendering, `film/satt-ihop.sh --de` och QA. Filmen är inte renderad än.
+
+Kollat och lämnat i 099 de: 05 *Dino* (tonen toppar på DI), 27 *Schlafenszeit* (vanlig frågemelodi), 25c (slutet på *Freund* återställt ur tagningen 24/12). 099 pl: inga omtagningar, osäkrast är *robimy* i rad 29.
