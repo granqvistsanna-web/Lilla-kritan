@@ -1,5 +1,5 @@
 {
- "at": 1798101680,
+ "at": 1798101698,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -26,7 +26,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken --de",
    "vad": "render",
    "koad": 1798099512,
-   "start": 1798101678
+   "start": 1798101678,
+   "slut": 1798101698,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -74,14 +76,6 @@
    "text": "ord3d.sh",
    "vad": "render",
    "koad": 1798100144
-  },
-  {
-   "text": "rendera-djungel.sh",
-   "vad": "render",
-   "koad": 1798100300,
-   "start": 1798100421,
-   "slut": 1798100486,
-   "kod": 1
   },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh --de",
