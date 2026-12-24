@@ -1,5 +1,5 @@
 {
- "at": 1798087235,
+ "at": 1798087236,
  "jobb": [
   {
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
@@ -129,7 +129,8 @@
   {
    "text": "om-mat.sh",
    "vad": "render",
-   "koad": 1798087234
+   "koad": 1798087234,
+   "start": 1798087235
   }
  ]
 }
