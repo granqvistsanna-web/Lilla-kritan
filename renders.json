@@ -1,18 +1,10 @@
 {
- "at": 1798113837,
+ "at": 1798113976,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
    "koad": 1798099504
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken --de",
-   "vad": "render",
-   "koad": 1798099512,
-   "start": 1798101678,
-   "slut": 1798101698,
-   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh",
@@ -170,7 +162,9 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "förhandsvisning",
    "koad": 1798113359,
-   "start": 1798113646
+   "start": 1798113646,
+   "slut": 1798113975,
+   "kod": 0
   },
   {
    "text": "job2.sh --de",
