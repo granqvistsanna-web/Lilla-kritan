@@ -1,14 +1,6 @@
 {
- "at": 1798128750,
+ "at": 1798128754,
  "jobb": [
-  {
-   "text": "produktion/ljud-original/roster/sommaren-i-boken-pl/julia-tagning-1.mp3",
-   "vad": "render",
-   "koad": 1798127615,
-   "start": 1798127615,
-   "slut": 1798127824,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-pl.mp4",
    "vad": "render",
    "koad": 1798128557,
-   "start": 1798128738
+   "start": 1798128738,
+   "slut": 1798128753,
+   "kod": 0
   },
   {
    "text": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-en.mp4",
