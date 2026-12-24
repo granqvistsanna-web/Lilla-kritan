@@ -13,6 +13,7 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 | `index.html` | laddar avsnitt 2:s frusna `../dinon-sitter-fast/bas.html` med de fyra filerna. Basen läses bara, den ändras aldrig |
 | `rost/`, `rost.txt`, `rost-langd.json` | Malins 32 repliker och deras längder. Hela tidslinjen räknas ur längderna |
 | `bilder/` | himlarna, bladet, kudden, täcket, gräshögen och tussarna. `original/` ur ElevenLabs, `jobb.json` prompterna, `frilagg.py` friläggningen, `boet.py` friläggningen av palmerna och bladbusken ur Flow (`boet-*.webp`), `*-kontur.json` konturerna som kritan ritar |
+| `bilder/mynning.*`, `bilder/mynning-inne.png` | grottans mynning i närbild (akt 2 och 3 med `&dal`): originalet ur Flow, friläggningen och masken för insidan |
 | `ljud-original/` | tagningarna till gäspningen och nysningen |
 | `rendera-snabb.sh` | förhandsvisningen |
 | `strip.mjs` | bildremsor direkt ur scenen till `st/`: `node strip.mjs namn "a:b:steg,t,t" [kolumner] [bredd]`, eller `--js uttryck` |
@@ -145,6 +146,76 @@ Första försöket den här dagen lånade skogen ur avsnitt 3. Sanna tyckte att 
 - `qa-film.sh` på hela förhandsvisningen: inget fryst, tyst eller avklippt, ingen för stark line boil, −16,1 LUFS. Svart bara i slutet av kritringen och efter kortet.
 - Täta bilder (6/s) runt nysningen, bladen som landar och kvällen i sängen: inget går synligt igenom något.
 
+## Omgång 4: dalen (24/12)
+
+Med `&dal` i adressen utspelar sig avsnittet vid **Klippan, framför grottan**, i den långa dalen (`../platser/README-dalen.md`). Utan `&dal` är filmen som förut. Repliker, tider, ljud, poser, säng och händelser är orörda. **Ingen kamera är flyttad.**
+
+**Utbytt med `&dal`:** palmgruppen, bladbusken och de lösa tuvorna är borta. **Kvar:** nysgräset, sängen, kudden, täcket, dinorna, trollsländan, kritan och himlens tre bilder.
+
+### Så är platsen löst
+
+- **Akt 1** ser dalen från sidan, vid 46,3 m. Klippan står bakom och till höger. Till vänster är det öppet mot dammen, fräkenväggen och den låga solen.
+- **Akt 2 och 3** tittar åt ett annat håll. Därför vrids hela dalen ett kvarts varv runt sängen (`dalen()` sist i `plats.js`), så att grottan står bakom sängen. Kameran, sängen och poserna står stilla.
+- **Mynningen** är en egen närbild i akt 2 och 3 (`bilder/mynning.png`), eftersom klippans grotta blev suddig nära kameran. Valvet är breddat i `mynning.py`, så att båda huvudena ligger inne i det och ingen stenkant går rakt bakom ett ansikte.
+
+### Tonerna
+
+Dalen färgas av `DALEN.farga` med ängens färg. Stenen har en egen ton (`sten` i `GULD`, `ROSA`, `VIOL`), delad i ljusa sidor, skuggor och grottans insida:
+
+| Akt | Ljusa sidor | Skuggor | Grottans insida |
+|---|---|---|---|
+| 1, guld | varmt guld | mjukt brun | som stenen |
+| 2, rosa | rosa persika | grålila | ljus grädde |
+| 3, violett | dov violett | djupare blåviolett | varm sand, ljusare än stenen runt om |
+
+### Val
+
+- **Solen** är flyttad åt vänster och fräkenväggen 11 m åt vänster, så att solen är fri och inga strån står bakom lilla dinons huvud.
+- **Dalens horisontband** är gömt. Himlens bilder har egna kullar i aktens färg, och två horisonter blev för mycket.
+- **De rosa blommorna** är gömda, och inga tuvor står mellan kameran och sängen.
+- **Fyra av stjärnorna** i akt 3 är flyttade till den himmel som syns till vänster om klippan. De tänds på samma tider.
+- **Ett av introts fyra moln** är borttaget, eftersom det låg framför klippan.
+- **Kritan ritar** mot sten i stället för himmel. Den gröna linjen syns tydligt, men valvets mjuka linjer går bakom teckningarna.
+
+### Det som saknades i `DALEN`
+
+- `stall()` räknar bara i dalens egen riktning. Kameran vrids därför tillfälligt tillbaka medan den körs.
+- `farga()` har en enda färg. Den kan inte skilja ljus från skugga eller hålla grottan varm i violett.
+- Dammens vatten räknar fel när dalen är vriden. Den syns inte i akt 2 och 3.
+- Fondens egna barn (stjärnorna) ritades ovanpå klippan och fick flyttas i ritordningen.
+
+### Kommandon
+
+```bash
+FRAGA='&dal' node strip.mjs dal-prov "18.5,101,150" 3 640
+```
+
+```bash
+python3 bilder/mynning.py
+```
+
+`&dal` finns bara i adressen. `rendera-snabb.sh` renderar fortfarande den gamla platsen.
+
+### Bilder
+
+- `st/dal-fore-efter-1.jpg`, `-2`, `-3`: en akt per ark, alla kameror, i dag till vänster och dalen till höger.
+- `st/dal-tre-ljus.jpg`: en helbild och en närbild per akt.
+- `st/dal-bredvid-dinoland-1.jpg`: två rutor ur Dinoland 1 bredvid två härifrån.
+
+Mynningen är gjord i Google Flow (Nano Banana 2.1, **0 krediter**), med klippans källbild som referens. Prompten ligger i `bilder/jobb-plats.json` under `mynning`.
+
+### Kontroll
+
+- **Alla 37 scener** är sedda med `&dal`, minst en stillbild var (44 bilder).
+- **Utan `&dal`:** åtta tider jämförda med koden före omgången, plus tre i introt. Sex av de åtta är exakt lika minst en körning av den gamla koden. 2:30 och 3:25 skiljer 108–283 av 518 400 bildpunkter i sista körningen, men var exakt lika i körningen före. Den gamla koden skiljer lika mycket från sig själv mellan två körningar.
+
+**Inte kontrollerat:**
+
+- Ingen film är renderad med `&dal`. Vinden i dalen, klippen mellan akterna och kritans rörelse mot stenen är inte sedda i rörelse.
+- Inget är sett i 1920 × 1080.
+- Vid 1:18 går valvets kant bakom lilla dinons nos, och vid 2:42–2:48 snuddar rosa dinons ryggtaggar vid den.
+- I akt 3 är kudden ljusast, men grottans insida ligger nära i ljus.
+
 ## Att putsa härnäst
 
-Inget kvar på listan. Nästa steg är att Sanna ser filmen, och sedan slutrendering i 1920 × 1080.
+Bestäm om avsnittet ska ligga i dalen (`&dal`). Sedan en förhandsvisning i rörelse, och slutrendering i 1920 × 1080.

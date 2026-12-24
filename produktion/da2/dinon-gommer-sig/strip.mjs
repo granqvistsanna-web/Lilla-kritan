@@ -6,7 +6,7 @@ const s = createServer(async (q, r) => { try { const p = decodeURIComponent(new 
 const A = process.argv.slice(2), ji = A.indexOf('--js'), js = ji >= 0 ? A.splice(ji, 2)[1] : null;
 const b = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 960, height: 540 } }); p.setDefaultTimeout(90000);
 p.on('pageerror', e => { console.error('SIDFEL', e.stack); process.exit(1); }); p.on('console', m => m.type() === 'error' && !/404/.test(m.text()) && console.error('KONSOL', m.text()));
-await p.goto(`http://localhost:${s.address().port}/produktion/da2/dinon-gommer-sig/index.html?snabb&rost`); await p.waitForFunction(() => window.FILM, null, { polling: 200 }); await p.evaluate(() => window.ready);
+await p.goto(`http://localhost:${s.address().port}/produktion/da2/dinon-gommer-sig/index.html?snabb&rost${process.env.FRAGA ?? ''}`); await p.waitForFunction(() => window.FILM, null, { polling: 200 }); await p.evaluate(() => window.ready);
 if (js) console.log(JSON.stringify(await p.evaluate(x => eval(x), js)));
 const jobb = []; for (let i = 0; i < A.length; ) { const n = A[i++], sp = A[i++], k = /^\d+$/.test(A[i] ?? '') ? +A[i++] : 5, w = /^\d+$/.test(A[i] ?? '') ? +A[i++] : 380; jobb.push([n, sp, k, w]); }
 for (const [n, sp, k, w] of jobb) { const T = sp.split(',').flatMap(x => { const [a, c, d] = x.split(':').map(Number); if (c === undefined) return [a]; const u = []; for (let t = a; t <= c + 1e-6; t += d) u.push(+t.toFixed(3)); return u; });

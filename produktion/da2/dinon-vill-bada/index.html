@@ -4,8 +4,9 @@
 <!-- Dinoland 5. bas.html (dinorna, ansiktena, ängen, palmen, trollsländan, ljuset) läses ur avsnitt 2:s mapp och ändras aldrig. film.js är hela avsnitt 5 och läggs in
      sist i basens modul, så att basens namn (hel, LILLA, sikta, UT …) gäller där. Kommandona står i README.md. Stillbildsprovet av vattnet: prov.html + vatten-prov.js. -->
 <script>
-Promise.all(['../dinon-sitter-fast/bas.html', 'film.js', 'rost-langd.json', 'rost-niva.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost, niva]) => {
+const DAL = new URLSearchParams(location.search).has('dal');   // &dal: platsen är Dammen i den långa dalen (../platser/README-dalen.md), utan: den gamla platsen
+Promise.all(['../dinon-sitter-fast/bas.html', 'film.js', 'rost-langd.json', 'rost-niva.json', ...(DAL ? ['../platser/dal.js'] : [])].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost, niva, dal = '']) => {
   if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
-  document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replace('/*FILM*/', () => `const ROST_L = ${rost}, ROST_V = ${niva};\n${kod}`)); document.close();
+  document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replace('/*FILM*/', () => `${dal}\nconst ROST_L = ${rost}, ROST_V = ${niva};\n${kod}`)); document.close();
 });
 </script>

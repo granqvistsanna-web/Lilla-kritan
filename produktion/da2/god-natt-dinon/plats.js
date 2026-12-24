@@ -3,7 +3,7 @@
 // De står vid bildens kanter, så att det är öppet och lugnt bakom huvudena och där kritan ritar. Akt 1 ser platsen från sidan (mot +x), akt 2 och 3 framifrån (mot −z).
 const BOET = await (await fetch(BI + 'boet.json')).json(), BOT = { palmer: await laddaTex('boet-palmer.webp'), blad: await laddaTex('boet-blad.webp') };
 // [bild, djup, fotens plats i sidled, höjd m, spegelvänd]
-const GRUPPER = { sida: [['palmer', 5, -5.5, 4.6, 0], ['blad', 4.4, 4.45, 1.4, 0]], fram: [['palmer', -7, -4.25, 4.8, 0], ['blad', -5.5, 7.15, 1.45, 0]] };
+const GRUPPER = window.DALEN ? {} : { sida: [['palmer', 5, -5.5, 4.6, 0], ['blad', 4.4, 4.45, 1.4, 0]], fram: [['palmer', -7, -4.25, 4.8, 0], ['blad', -5.5, 7.15, 1.45, 0]] };
 const GRUPPK = Object.entries(GRUPPER).flatMap(([vy, L]) => L.map(([n, d, u0, h, sp], i) => { const b = h * BOET[n].kv, g = new THREE.PlaneGeometry(b, h, 16, 12), f = sp ? 1 - BOET[n].fot : BOET[n].fot; g.translate(b * (0.5 - f), h * 0.49, 0); if (sp) { const u = g.attributes.uv; for (let j = 0; j < u.count; j++) u.setX(j, 1 - u.getX(j)); }
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: BOT[n], transparent: true, depthWrite: false, fog: false })); if (vy === 'sida') { m.position.copy(V3(d, 0, u0)); m.rotation.y = -PI / 2; } else m.position.copy(V3(u0, 0, d)); m.renderOrder = 0.6 + 0.01 * i; scen.add(m); return { m, n, vy, h, b, fas: 1.7 * i, bas: g.attributes.position.array.slice() }; }));
 // en mjuk skugga på ängen under varje grupp, så att de står på marken
@@ -14,14 +14,37 @@ const TUV = await Promise.all([1, 2, 3, 4, 5, 6].map(async i => { const t = awai
 const tuva = (vy, x, z, h, i, o) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: TUV[i % 6], transparent: true, depthWrite: false })); s.scale.set(h * 1.45, h, 1); s.center.set(0.5, 0.06); s.position.copy(V3(x, 0, z)); s.renderOrder = o; s.userData.vy = vy; scen.add(s); tuvor.push(s); return s; };
 for (const [vy, L] of Object.entries(GRUPPER)) L.forEach(([n, d, u0, h], k) => { const b = 0.5 * h * (n === 'blad' ? BOET[n].kv : 0.45); for (let i = 0; i < 9; i++) { const u = u0 + b * (i / 4 - 1) + 0.2 * slu(i, k), dj = 0.1 + 0.35 * slu(i, k + 3), hh = 0.2 + 0.16 * slu(i, k + 5); vy === 'sida' ? tuva(vy, d - dj, u, hh, i, 0.7) : tuva(vy, u, d + dj, hh, i, 0.7); } });
 // runt sängen (ellipsen SB): tätare vid kanterna, glest mitt fram där ansiktena och kudden ligger
-for (let i = 0; i < 30; i++) { const a = 2 * PI * (i + 0.6 * slu(i, 1)) / 30, fram = Math.sin(a), q2 = 1.03 + 0.14 * slu(i, 2), h = (0.12 + 0.1 * slu(i, 4)) * (fram > 0 ? 1 : 1.25); if (fram > 0.35 && Math.abs(Math.cos(a)) < 0.45 && i % 2) continue; const o = tuva('fram', SB[0] + SB[2] / 2 * q2 * Math.cos(a), SB[1] + SB[3] / 2 * q2 * fram, h, i, fram > 0 ? 8.6 : 7.5); o.userData.h = h; }
+for (let i = 0; i < (window.DALEN ? 0 : 30); i++) { const a = 2 * PI * (i + 0.6 * slu(i, 1)) / 30, fram = Math.sin(a), q2 = 1.03 + 0.14 * slu(i, 2), h = (0.12 + 0.1 * slu(i, 4)) * (fram > 0 ? 1 : 1.25); if (fram > 0.35 && Math.abs(Math.cos(a)) < 0.45 && i % 2) continue; const o = tuva('fram', SB[0] + SB[2] / 2 * q2 * Math.cos(a), SB[1] + SB[3] / 2 * q2 * fram, h, i, fram > 0 ? 8.6 : 7.5); o.userData.h = h; }
 // små klungor i förgrunden framifrån, vid bildens nedre hörn
-[[1.35, 2.05, 0.2], [2.1, 1.8, 0.25], [2.4, 2.1, 0.17], [-2.3, 1.6, 0.27], [-1.95, 1.9, 0.19], [-2.6, 1.95, 0.22]].forEach(([x, z, h], i) => tuva('fram', x, z, h, i, 12));
+if (!window.DALEN) [[1.35, 2.05, 0.2], [2.1, 1.8, 0.25], [2.4, 2.1, 0.17], [-2.3, 1.6, 0.27], [-1.95, 1.9, 0.19], [-2.6, 1.95, 0.22]].forEach(([x, z, h], i) => tuva('fram', x, z, h, i, 12));
 // ängens slumpade tuvor bort där sängen ligger och dinorna står
 for (const o of tuvor) if (!o.userData.vy) { const z = o.position.z - Z0, x = o.position.x; o.material.depthTest = true; o.material.map = TUV.find(u => u.userData.src === o.material.map.image.src) ?? o.material.map; if (Math.abs(x) < 2.3 && Math.abs(z) < 1.7) o.userData.bort = true; }
 // palmerna och bladen svajar långsamt i toppen, mer när vinden kommer (k)
 function platsen(t, s) { const vy = s.L === GULD ? 'sida' : 'fram'; if (vy === 'fram') POL.position.set(SB[0] + 0.5, 0.001, Z0 + SB[1]); const k = 1 + (s.stra?.t ? 1.6 * pl(t, s.stra.t - 0.5, s.stra.t + 1.8, 0.6) : 0); const bo = R(t, BL[0].land - 0.05, BL[0].land + 0.35);   // tuvorna runt sängen reser sig när bladet landar
-  for (const o of tuvor) { o.visible = !o.userData.bort && (o.userData.vy ?? vy) === vy && (!o.userData.h || bo > 0); if (o.userData.h) o.scale.y = o.userData.h * bo; }
+  for (const o of tuvor) { o.visible = !window.DALEN && !o.userData.bort && (o.userData.vy ?? vy) === vy && (!o.userData.h || bo > 0); if (o.userData.h) o.scale.y = o.userData.h * bo; }
   for (const S of GRUPPK) { S.m.visible = S.sk.visible = S.vy === vy; if (S.m.visible && S.n === 'blad') { const q = S.m.position.clone(); if (S.vy === 'sida') q.z -= 0.18 * S.b; else q.x -= 0.18 * S.b; kam.updateMatrixWorld(); S.m.visible = S.sk.visible = q.project(kam).x < 1; }   // busken är med när minst en tredjedel syns, aldrig bara ett blad i kanten
     if (!S.m.visible) continue; S.m.material.color.copy(blad(s.L)).multiply(VARM.set(s.L === GULD ? '#fff3c4' : '#ffffff')); S.sk.material.color.set(s.L.skugga[0]); S.sk.material.opacity = s.L.skugga[1];
     const p = S.m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = S.bas[3 * i], y = Math.max(0, S.bas[3 * i + 1] / S.h); p.setX(i, x + 0.045 * k * y ** 1.5 * (Math.sin(2 * PI * t / 5.5 + 0.35 * x + S.fas) + 0.4 * Math.sin(2 * PI * t / 3.4 + 0.8 * x))); } p.needsUpdate = true; } }
+
+// ---- Klippan i den långa dalen (&dal, ../platser/README-dalen.md) ----
+// Akt 1 ser dalen från sidan, som den är målad. I akt 2 och 3 tittar kameran längs −z: då vrids hela dalen ett kvarts varv runt sängen, så att klippan står bakom den.
+// stall() räknar i dalens egna riktningar, så den körs med kameran tillfälligt vriden tillbaka. V: [meter i dalen som hamnar mitt för, så långt bort skjuts dalen, vridning]
+const VY = { sida: [46.3, 3.5, 0], fram: [50.2, -2.2, PI / 2 - 0.17] }, YAX = new THREE.Vector3(0, 1, 0), STEN = [];
+// stenens ljus per akt (linjära tal som bildens färg gångas med): [ljusa sidor, skuggor, grottans insida]. Insidan är varm och ljus även i violett
+GULD.sten = [[1.14, 0.98, 0.72], [1.0, 0.80, 0.70], [1.14, 0.98, 0.72]]; ROSA.sten = [[1.10, 0.88, 0.86], [0.80, 0.64, 0.84], [1.10, 1.02, 0.95]]; VIOL.sten = [[0.56, 0.52, 0.88], [0.38, 0.37, 0.76], [0.96, 0.84, 0.82]];
+const stenljus = (m, mask = null) => { const f = m.onBeforeCompile, k = m.customProgramCacheKey(), U = { uLj: { value: new THREE.Color() }, uSk: { value: new THREE.Color() }, uIn: { value: new THREE.Color() }, uMa: { value: mask } }; m.customProgramCacheKey = () => `${k} sten ${!!mask}`; m.needsUpdate = true; STEN.push({ m, U });
+  m.onBeforeCompile = (sh, r2) => { f.call(m, sh, r2); Object.assign(sh.uniforms, U); sh.fragmentShader = 'uniform vec3 uLj, uSk, uIn; uniform sampler2D uMa;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    { float l = smoothstep(.15, .55, dot(diffuseColor.rgb, vec3(.3, .59, .11))); diffuseColor.rgb *= ${mask ? 'mix(mix(uSk, uLj, l), uIn, texture2D(uMa, vMapUv).r)' : 'mix(uSk, uLj, l)'}; }`); }; };
+if (window.DALEN) { [[-54, 15.6], [-64, 14.6], [-58.5, 19.4], [-48, 18.6]].forEach(([x, y], i) => STJARNOR[i].position.set(x, y, 0.1));   // i den himmel som syns till vänster om klippan
+  for (const m of STJARNOR) { m.renderOrder = -0.95; Object.assign(m.material, { transparent: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor }); }   // stjärnorna ritas före klippan, som dalens egna kort
+  DALEN.band.visible = false; GULD.tex.offset.x += 0.18;   // himlens bilder har egna kullar vid horisonten, i aktens färg. Solen flyttas åt vänster, där det är öppet
+  DALEN.flyttaForm('fraken-vagg', -11); for (const o of DALEN.blommor) o.visible = false; for (const n of ['klippa', 'klippa-2']) stenljus(DALEN.former[n].material); }
+// grottans mynning i närbild (Flow, bilder/mynning.py) står i klippans ställe i akt 2 och 3: den är skarp nära sängen, och insidan har en egen ton
+const MYNNING = window.DALEN && await (async () => { const K = DALEN.former.klippa, t = await laddaTex('mynning.png'), B = t.image.width / 317, h = B * t.image.height / t.image.width, mat = K.material.clone(); mat.map = t; stenljus(mat, await TL.loadAsync(BI + 'mynning-inne.png'));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(B, h), mat); m.rotation.y = -PI / 2; m.position.set(K.position.x, h * 0.48, 45.7 + B / 2); m.renderOrder = K.renderOrder; DALEN.grupp.add(m); return m; })();
+function dalen(t, s) { const G = DALEN.grupp, fram = s.L !== GULD, [m, bort, vr] = fram ? VY.fram : VY.sida, M0 = fram ? V3(SB[0], 0, SB[1]) : V3(0, 0, 0), kp = kam.position.clone(), kq = kam.quaternion.clone();
+  if (fram) { kam.position.sub(M0).applyAxisAngle(YAX, -vr).add(M0); kam.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(YAX, -vr)); kam.updateMatrixWorld(); }
+  G.rotation.y = 0; G.position.set(M0.x + bort, 0, M0.z - m); DALEN.stall(t);
+  if (fram) { kam.position.copy(kp); kam.quaternion.copy(kq); kam.updateMatrixWorld(); G.position.sub(M0).applyAxisAngle(YAX, vr).add(M0); G.rotation.y = vr; vandKort(); }
+  MYNNING.visible = fram; for (const n of ['klippa', 'klippa-2']) DALEN.former[n].visible = !fram; for (const o of DALEN.tuvor) o.visible = !fram || Math.abs(o.position.x + bort + 0.9) > 1.8;   // inga tuvor runt sängen
+  DALEN.farga(mark.material.color); for (const { m: a, U } of STEN) { a.color.copy(a.userData.f0 ?? a.color); s.L.sten.forEach((f, i) => U[['uLj', 'uSk', 'uIn'][i]].value.setRGB(...f).multiply(TON)); } }

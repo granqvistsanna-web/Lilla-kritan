@@ -97,7 +97,7 @@
       F.ogon([2.9, 8.9].some(b => t > b && t < b + 0.13) ? 0.08 : 1, 0, 1 + 0.12 * k); FG.position.y += 0.004 * sin(2 * Math.PI * t / 2.6);
     }
     // C: landningen på stenen (7,5 s). Hon glider in från höger, bromsar med ett stort vingslag, tar hyllan med fötterna, fäller vingarna och tittar ner
-    const LSTART = new THREE.Vector3(0.9, HYLLA + 1.55, ZF + 3.4), LMAL = new THREE.Vector3(0, HYLLA + F.MARK_Y * FS, ZF), ROT0 = Math.atan2(LMAL.x - LSTART.x, LMAL.z - LSTART.z), ROT1 = -PI * 0.86, TNER = 3.4, LM = 0.22;
+    const LSTART = new THREE.Vector3(0.9, HYLLA + 1.0, ZF + 3.0), LMAL = new THREE.Vector3(0, HYLLA + F.MARK_Y * FS, ZF), ROT0 = Math.atan2(LMAL.x - LSTART.x, LMAL.z - LSTART.z), ROT1 = -PI * 0.86, TNER = 3.4, LM = 0.22;
     function landningen(t) {
       rosa(ZF - 3.3, { nick: -26 + 6 * mj((t - 2.2) / 1.5), vand: 10 }); andas(t); UT.forv = 0.5 * (1 - mj((t - 4.6) / 0.6)); UT.leende = 0.3 + 0.6 * mj((t - 4.6) / 0.6); blink = [1.4, 5.4].some(b => t > b && t < b + 0.13) ? 1 : 0;
       FG.visible = true; fSk.visible = false; F.nollst(); const u = Math.min(1, t / TNER), ux = 1 - (1 - u) ** 2, uy = u ** 1.6;
@@ -120,7 +120,7 @@
       if (i === 0) { p.set(0.5, 0, MZ + RAK - s); rot = Math.PI; } else if (i === 1) { p.set(-0.2 + RAD * Math.cos(a), 0, MZ - RAD * sin(a)); rot = Math.PI + a; bank = 1; } else { p.set(-0.9, 0, MZ + (s - RAK - Math.PI * RAD)); rot = 2 * Math.PI; }
       bank = 0.3 * mj((s - RAK + 0.5) / 0.7) * (1 - mj((s - RAK - Math.PI * RAD + 0.2) / 0.7)); const styrka = 1 - 0.85 * mj((s - RAK + 0.9) / 0.6) + 0.85 * mj((s - RAK - Math.PI * RAD + 0.1) / 0.6), fas = 2 * Math.PI * t / 2.0;
       p.y = 1.55 - 0.05 * FS * styrka * sin(fas - 0.5) + 0.04 * sin(2 * Math.PI * t / 8);
-      FG.visible = true; fSk.visible = false; F.nollst(); F.hel.rotation.order = 'YXZ'; F.hel.rotation.set(0.9, 0, 0); FG.rotation.order = 'YXZ'; FG.rotation.set(0, rot, q.has('bankfel') ? -bank : bank); FG.position.copy(p);
+      FG.visible = true; fSk.visible = false; F.nollst(); F.hel.rotation.order = 'YXZ'; F.hel.rotation.set(0.9, 0, 0); FG.rotation.order = 'YXZ'; FG.rotation.set(0, rot, -bank);   /* minus: hon svänger åt vänster och lutar inåt i svängen, vänster vinge ned */ FG.position.copy(p);
       F.vingar(0.42 * styrka * sin(fas) + 0.12 * (1 - styrka) + 0.04, 0.22 * styrka * sin(fas - 0.8) + 0.03); F.vrid('huvud', -0.6 + 0.04 * styrka * sin(fas - 1.2), 0, 0);
       for (const b of ['benV', 'benH']) F.vrid(b, 0.5 + 0.08 * sin(fas - 1.6), 0, 0); F.vrid('svans', 0.12 * sin(fas - 1.4), 0, 0); F.mun({ le: 0.9 }); F.ogon([2.2, 6.4].some(b => t > b && t < b + 0.13) ? 0.08 : 1);
       // rosa dinon följer henne med huvudet: upp mot henne när hon kommer, mot kameran när hon svänger där

@@ -1,6 +1,6 @@
 # Dinoland 7: Dinon och flygdinon (plan och manus 1, utkast 2026-12-24)
 
-Sannas idé 24/12: *"plan a dinoland video with the flying dino, pink dino and flying dino meet"*. Följer [format/dinoland.md](../../../format/dinoland.md). **Inget är godkänt**: varken handlingen, replikerna, namnet eller ordet *flygdinon*. Inget är inspelat eller animerat. Sex stillbilder är gjorda 24/12 ([README.md](README.md), `stills/prov/`): flygdinon i kritlooken, helbilden med stenen och svamparna, studsen, skuggan och flygningen. De väntar på granskning. Arbetsnamn. Andra förslag: *Dinon vill säga hej*, *Dinon jagar skuggan*.
+Sannas idé 24/12: *"plan a dinoland video with the flying dino, pink dino and flying dino meet"*. Följer [format/dinoland.md](../../../format/dinoland.md). **Inget är godkänt**: varken handlingen, replikerna, namnet eller ordet *flygdinon*. Inget är inspelat. Sex stillbilder och ett rörelseprov på 28 s (`rorelseprov-snabb.mp4`: studsen, landningen på stenen, vingslagen) är gjorda 24/12 i three.js ([README.md](README.md)). De väntar på granskning. Filmen ska byggas i fframes. Arbetsnamn. Andra förslag: *Dinon vill säga hej*, *Dinon jagar skuggan*.
 
 Flygdinon är flygödlan som redan finns som 3D-modell med godkänt ansikte ([`produktion/meshy-prov/da1-flygodla/`](../../meshy-prov/da1-flygodla/README.md), figurbladet [`karaktarer/flygodlan.md`](../../../karaktarer/flygodlan.md)).
 
@@ -112,8 +112,8 @@ Läst ur modellens README, inget är provat i Dinolands scen.
 
 | Flygdinon ska | Finns | Kvar att göra |
 |---|---|---|
-| flyga och glida | `?flyg`, 8 s loop | en låg, långsam variant bredvid rosa dinon (2:43) |
-| landa och fälla vingarna | `?landa`, 7 s | kortare version, och landning på stenens topp |
+| flyga och glida | `?flyg`, 8 s loop, och en låg sväng runt rosa dinon med krängning i rörelseprovet (24/12) | tempot i filmen |
+| landa och fälla vingarna | `?landa`, 7 s, och landningen på stenens topp i rörelseprovet (24/12) | kortare version |
 | stå och byta min | `?uttryck`: glad, jätteglad, skratt, förvånad | titta upp, åt sidorna och ner över kanten (bara huvudet) |
 | lyfta | nej | landningen baklänges med sats |
 | gå | nej, och det behövs inte | manuset låter henne alltid flyga mellan sina platser |

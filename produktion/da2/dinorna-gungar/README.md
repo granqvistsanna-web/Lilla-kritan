@@ -105,6 +105,39 @@ Rörelsen: lilla dinon går in med avsnitt 3:s nya gång (`gaFot`). Hon springer
 - **Ljudplanen:** 279 ljud, repliker och längd lika som före omgången.
 - **Bilden:** alla 61 kameror i stillbild, och täta bilder (6/s) runt lilla dinons entré och hopp till trappsteget.
 
+## Omgång 4: dalen (24/12)
+
+Sedan 24/12 står gungan vid **klippans kant** i den långa dalen (`../platser/README-dalen.md`), vid 43,5 m. Sanna valde platsen bland tre: Stenbacken, mitt framför grottan och klippans kant. Dammen och vassen ligger bakom rosa dinon, klippan bakom lilla, och himlen är öppen där kritan ritar.
+
+Dalen är standard. `&utandal` i adressen visar den gamla platsen, för jämförelse.
+
+**Utbytt:** avsnittets två stengrupper, de lösa tuvorna, himlen och horisonten är dalens. De små tuvorna vid stenarna under gungan står kvar men har dalens gräsbilder.
+**Orört:** gungan, trappstegsstenen, viktstenarna, blomman, dinorna, kritan, alla tider, repliker och ljud. Ingen kamera är flyttad, utom starten i introt.
+
+### Val (i `film.js`, blocket `if (window.DALEN)`)
+
+- **Vassen** är flyttad 6 m åt vänster, så att den slutar bakom rosa dinons rygg och inte står bakom ansiktet. Dammen ligger kvar.
+- **Gömt:** slänterna och Stenbacken (de syns bara bakifrån i 1.4, på kant, som spetsiga toppar) och de rosa blommorna vid trappstegsstenen.
+- **En ormbunke på klippans avsats** är suddad ur bilden när scenen laddas, eftersom den såg ut att sväva. Den delade bilden är orörd.
+- **Introt börjar 5° högre upp** i himlen (`PMAX` 31° i stället för 26°). Annars stack klippan upp bakom titeln, och ett moln gled framför den.
+- **Stocken** är lite mörkare och rödare än förut, eftersom solens sken inte längre läggs över den.
+
+### Kommandon
+
+```bash
+LK_FPS=30 UT=produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4 bash produktion/da2/dinorna-gungar/rendera-snabb.sh
+```
+
+Från repots rot. `dinorna-gungar-snabb.mp4` är filmen med den gamla platsen.
+
+### Kontroller
+
+- **Med `&utandal`:** sex jämförda bilder är exakt lika filmen före omgången.
+- **`dinorna-gungar-dalen.mp4`:** samma längd (3:26) och exakt samma ljud som `dinorna-gungar-snabb.mp4`. `qa-film.sh` flaggar bara den svarta bilden före prenumerera-kortet och kortets slut, som ska vara där.
+- **Bilden:** alla 61 kameror bredvid den gamla platsen (`st/dal-fore-efter-1.jpg` till `-3.jpg`). Täta bilder på introt, 1.4, lilla dinons entré och slutet.
+
+**Inte kontrollerat:** vinden och vattnet är inte sedda uppspelade, och filmen är inte sedd i 1920 × 1080.
+
 ## Lilla dinons gränser (mätta 24/12)
 
 | Led | Går bra | Här slutar det |

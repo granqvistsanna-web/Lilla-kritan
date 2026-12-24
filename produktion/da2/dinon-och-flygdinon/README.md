@@ -2,7 +2,7 @@
 
 Rosa dinon ser en skugga på gräset, hittar flygdinon uppe på Utsiktsstenen och vill säga hej. Kritan ritar tre svampar att studsa på. Planen och manus 1 (utkast) står i `manus.md`.
 
-**Läget 24/12:** planen och sex stillbilder finns. Inget är godkänt: inte berättelsen, replikerna, ordet *flygdinon* eller bilderna. Inget är inspelat eller animerat.
+**Läget 24/12:** planen, sex stillbilder och ett rörelseprov finns. Inget är godkänt: inte berättelsen, replikerna, ordet *flygdinon* eller bilderna. Inget är inspelat. Rörelsen är bara provad i three.js, inte byggd i fframes.
 
 ## Stillbildsprovet
 
@@ -23,10 +23,28 @@ Bilderna hamnar i `stills/prov/`. `stills/jamfor-dinoland-1.jpg` har två av dem
 
 `prov.html` läser avsnitt 2:s frusna scen (`../dinon-sitter-fast/bas.html`, ändras inte) och lägger in `prov.js` sist i den. Three.js används här för att scenen redan har rosa dinon och kritlooken; filmen ska byggas i fframes.
 
+## Rörelseprovet
+
+```
+LK_FPS=30 bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/da2/dinon-och-flygdinon --sida prov.html --fraga rorelse --snabb --ut produktion/da2/dinon-och-flygdinon/rorelseprov-snabb.mp4
+```
+
+28 s, raka klipp, samma scen med `&rorelse`:
+
+| Tid | Vad |
+|---|---|
+| 0:00–0:08 | studsen i helbild: tre hopp uppför svamparna, sedan höga studsar på jättesvampen. Hatten sviktar under henne. |
+| 0:08–0:12 | samma studsar halvnära: nosen når näbben högst upp |
+| 0:12–0:20 | flygdinon glider in från höger, bromsar med ett vingslag, landar på hyllan, fäller vingarna och tittar ner |
+| 0:20–0:28 | vingslagen: hon kommer lågt, svänger runt framför rosa dinon med krängning och flyger ut. Skuggan följer med på gräset. |
+
+Rosa dinons hopp är avsnitt 1:s `hoppPose`. Flygdinons flykt och landning är portade ur `da1-flygodla/index.html` till scenens mått.
+
 ## Filerna
 
 - `flygdino.js` är flygödlans rigg och ansikte som modul, portad ur `produktion/meshy-prov/da1-flygodla/index.html`. Modellen och texturen läses därifrån.
-- `bilder/original/` är Flow-bilderna (Nano Banana, 0 krediter, med Dinoland 1:s stenar och palm som stilreferens). `python3 bilder/frilagg.py` gör `svamp1–3.png`, `sten.png` och `matt.json`.
+- `bilder/original/` är Flow-bilderna (Nano Banana, 0 krediter, med Dinoland 1:s stenar och palm som stilreferens). `python3 bilder/frilagg.py` gör `svamp1–3.png`, `sten.png` och `matt.json`. `svampar-tunn.jpg` och `sten-tunn.jpg` är första omgången med tunnare linje (kan tas bort när de nya är godkända).
+- `python3 bilder/konturer.py` gör `bilder/teckning.json`: det kritan ritar för varje svamp (konturen i ett drag, hattens underkant och två eller tre prickar, i bildens pixlar, för `ritBana` i `verktyg/kritan-ritar.js`). `bilder/teckning-koll.jpg` visar strecken över bilderna.
 - `prov.js` ställer upp de sex bilderna. Rattar i adressen: `fs` (flygdinons storlek), `sh` (stenens höjd), `glapp` (nos till näbb), `ra` (texturen oplattad).
 
 ## Mått i provet
@@ -48,10 +66,13 @@ Bilderna hamnar i `stills/prov/`. `stills/jamfor-dinoland-1.jpg` har två av dem
 - **Flygdinons mun i studsen:** glad och öppen. Den runda förvånade munnen såg ut som en näsborre på näbben.
 - **Skuggan** är scenens riktiga skugga av 3D-modellen, inte en ritad fläck. Den får därför flygdinons form.
 
+## Rättat efter första omgången (24/12)
+
+- **Kraftigare krita:** svamparna och stenen är omritade i Flow med palmen som stilreferens och första omgången som formreferens. Samma former och mått, men tjock mörk kritlinje och synliga kritstreck som palmen i Dinoland 1.
+- **Vingfliken vid halsen:** stående håller hon vingarna längre bak mot ryggen (0,9 i stället för modulens 0,5). Då göms den bortre vingen bakom kroppen.
+
 ## Inte kontrollerat
 
-- Bara stillbilder. Ingen rörelse är provad: studsen, landningen på stenen och vingslagen i den här looken återstår.
+- Rörelsen är provad i förhandsvisning (960×540), inte i full storlek och inte i fframes. Ljuden i provet (boing, vingflax, landa-mjuk) är valda på namnet, inte avlyssnade.
+- Kritan som ritar svamparna är inte animerad. Strecken finns, ritscenen återstår.
 - Flygdinon kan inte gå och har ingen start från marken. Manuset kräver inget av det, men det är inte provat i scenen.
-- Svamparna och stenen har tunnare kontur och mjukare krita än palmen i Dinoland 1. De ligger nära Dinoland 1:s stenar, men palmen är kraftigare.
-- Flygdinons bortre vinge syns som en ljus flik vid halsen i bild 0.
-- Svamparna i kritans teckning (konturerna till ritscenen) är inte gjorda.

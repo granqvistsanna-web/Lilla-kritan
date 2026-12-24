@@ -3,8 +3,9 @@
 <title>Dinoland 3 – Dinon gömmer sig</title>
 <!-- Dinoland 3. Scenen (dinorna, ängen, palmen, ljuset) är avsnitt 2:s frusna ../dinon-sitter-fast/bas.html, som bara läses. film.js är hela avsnitt 3 och läggs in sist i basens modul. Kommandona står i README.md. -->
 <script>
-Promise.all(['../dinon-sitter-fast/bas.html', 'film.js', 'rost-langd.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost]) => {
+const DAL = new URLSearchParams(location.search).has('dal');   // &dal: platsen är Skogsbrynet i den långa dalen (../platser/README-dalen.md)
+Promise.all(['../dinon-sitter-fast/bas.html', 'film.js', 'rost-langd.json', ...(DAL ? ['../platser/dal.js'] : [])].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost, dal = '']) => {
   if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
-  document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replace('/*FILM*/', () => `const ROST_L = ${rost};\n${kod}`)); document.close();
+  document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replace('/*FILM*/', () => `${dal}\nconst ROST_L = ${rost};\n${kod}`)); document.close();
 });
 </script>

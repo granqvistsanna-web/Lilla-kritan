@@ -3,19 +3,21 @@
 //   bash verktyg/rendera-plats.sh node produktion/da2/intro/rendera.mjs <film.mp4> --har-intro [-o ut.mp4]   en film som redan har det gamla introt (Dinoland 1):
 //       det nya läggs över på samma tider, filmens ljud (med jingeln från 0:00) och längd rörs inte
 //   bash verktyg/rendera-plats.sh node produktion/da2/intro/rendera.mjs                      prov: introt över en stillbild (dinoland-intro-prov.mp4)
+//   … --flyg flyg/variant-b.mp4   ett annat färdigt flygklipp ur varianter.py (1920 × 1080, 30 bilder/s, redan i introts takt) i stället för flyg/flygturen.mp4
+// Flygklippet är variant F (Sanna 24/12: "Use F, with the flying dino over the title"): rosa dinon går mot fruktpalmen, flygdinon ovanför titeln. Görs om med: uv run varianter.py flow flygdino -o flyg/flygturen.mp4
 // Avsnittet ska vara renderat utan egen titel (Dinoland 1: &utanintro) och ha sitt färdiga ljud. Raden under titeln: --avsnitt "Episode 2", "Folge 2", "Odcinek 2".
 import { createServer } from 'node:http'; import { readFile, mkdtemp, rm } from 'node:fs/promises'; import { existsSync } from 'node:fs'; import { execFileSync } from 'node:child_process';
 import { join, extname, dirname, resolve } from 'node:path'; import { homedir, tmpdir } from 'node:os'; import { fileURLToPath } from 'node:url';
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 const HAR = dirname(fileURLToPath(import.meta.url)), ROT = join(HAR, '../../..');
 const A = process.argv.slice(2), flagga = n => { const i = A.indexOf(n); return i >= 0 ? A.splice(i, 2)[1] : null; };
-const HAR_INTRO = A.includes('--har-intro') && !!A.splice(A.indexOf('--har-intro'), 1), UT_ARG = flagga('-o'), UNDER = flagga('--avsnitt') ?? 'Avsnitt 1', AVSNITT = A[0] ? resolve(A[0]) : null;
+const HAR_INTRO = A.includes('--har-intro') && !!A.splice(A.indexOf('--har-intro'), 1), UT_ARG = flagga('-o'), UNDER = flagga('--avsnitt') ?? 'Avsnitt 1', FLYG_ARG = flagga('--flyg'), AVSNITT = A[0] ? resolve(A[0]) : null;
 const UT = UT_ARG ? resolve(UT_ARG) : AVSNITT ? AVSNITT.replace(/\.mp4$/, '-med-intro.mp4') : join(HAR, 'dinoland-intro-prov.mp4');
-const FLYG = join(HAR, 'flyg/flygtur-veo.mp4'), JINGEL = join(ROT, 'assets/ljud/musik/dino/dino-jingel-b.m4a'), PROVBILD = join(HAR, 'avsnitt-prov.jpg');
+const FLYG = resolve(FLYG_ARG ?? join(HAR, 'flyg/flygturen.mp4')), JINGEL = join(ROT, 'assets/ljud/musik/dino/dino-jingel-b.m4a'), PROVBILD = join(HAR, 'avsnitt-prov.jpg');
 for (const f of [FLYG, JINGEL, AVSNITT ?? PROVBILD]) if (!existsSync(f)) { console.error('saknas:', f); process.exit(1); }
 if (HAR_INTRO && !AVSNITT) { console.error('--har-intro behöver en film'); process.exit(1); }
 if (AVSNITT === UT) { console.error('ut-filen är samma som avsnittet'); process.exit(1); }
-// skissens tider (index.html har samma): flygklippets första 6,6 s spelas på 3,9 s, kameran går ner 5,15–6,25 s. Avsnittet börjar på bildruta 155
+// skissens tider (index.html har samma): flygklippet är redan i introts takt (himmel från 3,9 s), kameran går ner 5,15–6,25 s. Avsnittet börjar på bildruta 155
 const FPS = 30, START = HAR_INTRO ? 0 : 155, RULL = `(pow(clip((t-5.15)/1.1,0,1),2)*(3-2*clip((t-5.15)/1.1,0,1)))`;
 const harLjud = AVSNITT && execFileSync('ffprobe', ['-v', '0', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', AVSNITT]).toString().trim() !== '';
 
@@ -36,7 +38,7 @@ await b.close(); s.close();
 const filter = [
   `[0:v]fps=${FPS},scale=1920:1080,setsar=1${START ? `,tpad=start=${START}:start_mode=clone` : ''}[e]`, `color=c=0xfdd5c0:s=1920x1080:r=${FPS}[bg]`,
   `[bg][e]overlay=y='round(1080*(1-${RULL}))':shortest=1[a]`,
-  `[1:v]trim=0:6.6,setpts=PTS*3.9/6.6,fps=${FPS},scale=1920:1080:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=3[f]`,
+  `[1:v]fps=${FPS},setsar=1,tpad=stop_mode=clone:stop_duration=3[f]`,
   `[a][f]overlay=y='-round(1080*${RULL})':eof_action=pass[b]`, `[b][2:v]overlay=eof_action=pass,format=yuv420p[v]`,
   ...(HAR_INTRO ? [] : [`[3:a]volume=-6dB,afade=t=out:st=6.2:d=0.6,aresample=48000[j]`,
     `[4:a]aresample=48000,adelay=${Math.round(START / FPS * 1000)}:all=1[ea]`, `[j][ea]amix=inputs=2:normalize=0:duration=longest[au]`]),

@@ -31,6 +31,8 @@ Alla fyra är förhandsvisningar i 960 × 540 och 30 bilder/s. Ingen av filmerna
 
 **Manusen har gått om planen.** Avsnittens beskrivningar längre ner är det första förslaget. Kritikerna och animeringskollen ändrade en del 24/12 (dammen i stället för fotspåret, kupolen i stället för ett draperat täcke, trollsländans nya platser på gungan), och det som gäller står i varje avsnitts `manus.md`.
 
+**Platserna (utkast 24/12, väntar på Sanna):** avsnitt 3–6 flyttas in i den långa dalen, en plats per avsnitt: Skogsbrynet (3), Stenbacken (4), Dammen (5), Klippan med grottan (6). Planen står i [`produktion/da2/plats-3-6.md`](../produktion/da2/plats-3-6.md).
+
 ## Ordningen (förslag)
 
 | # | Namn | Rosa dinon vill | Kritan ritar | Det nya mot förra | Nytt att bygga |
