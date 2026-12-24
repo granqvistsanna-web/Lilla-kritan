@@ -1,5 +1,5 @@
 {
- "at": 1798085622,
+ "at": 1798085623,
  "jobb": [
   {
    "text": "render.mjs",
@@ -130,6 +130,12 @@
    "start": 1798085542,
    "slut": 1798085622,
    "kod": 0
+  },
+  {
+   "text": "produktion/ljud-original/roster/",
+   "vad": "render",
+   "koad": 1798085622,
+   "start": 1798085622
   }
  ]
 }
