@@ -1,14 +1,6 @@
 {
- "at": 1798099400,
+ "at": 1798099414,
  "jobb": [
-  {
-   "text": "avsnitt/056-raven-gar-och-lagger-sig",
-   "vad": "render",
-   "koad": 1798091791,
-   "start": 1798091791,
-   "slut": 1798092896,
-   "kod": 0
-  },
   {
    "text": "avsnitt/029-leoparden-plockar-applen/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -115,7 +107,9 @@
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
    "vad": "render",
    "koad": 1798099354,
-   "start": 1798099399
+   "start": 1798099399,
+   "slut": 1798099414,
+   "kod": 0
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
