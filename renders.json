@@ -1,14 +1,6 @@
 {
- "at": 1798082683,
+ "at": 1798082693,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798080759,
-   "start": 1798080759,
-   "slut": 1798080965,
-   "kod": 0
-  },
   {
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet",
    "vad": "render",
@@ -127,7 +119,9 @@
    "text": "dela-tagning.py",
    "vad": "render",
    "koad": 1798082367,
-   "start": 1798082683
+   "start": 1798082683,
+   "slut": 1798082692,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-r-recept-3/abc-r-recept-3.mp4",
