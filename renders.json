@@ -1,5 +1,5 @@
 {
- "at": 1798100827,
+ "at": 1798100857,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -7,14 +7,6 @@
    "koad": 1798099283,
    "start": 1798099283,
    "slut": 1798099719,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
-   "vad": "render",
-   "koad": 1798099330,
-   "start": 1798099331,
-   "slut": 1798099375,
    "kod": 0
   },
   {
@@ -201,7 +193,9 @@
    "text": "wh.sh",
    "vad": "render",
    "koad": 1798100825,
-   "start": 1798100825
+   "start": 1798100825,
+   "slut": 1798100856,
+   "kod": 0
   }
  ]
 }
