@@ -1,5 +1,5 @@
 {
- "at": 1798138744,
+ "at": 1798138770,
  "jobb": [
   {
    "text": "klar-inne.sh",
@@ -7,14 +7,6 @@
    "koad": 1798130963,
    "start": 1798131023,
    "slut": 1798131603,
-   "kod": 0
-  },
-  {
-   "text": "hel.sh",
-   "vad": "render",
-   "koad": 1798131047,
-   "start": 1798131093,
-   "slut": 1798131171,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
    "koad": 1798138500,
-   "start": 1798138741
+   "start": 1798138741,
+   "slut": 1798138769,
+   "kod": 0
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-pl.mp4",
