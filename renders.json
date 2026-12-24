@@ -1,14 +1,6 @@
 {
- "at": 1798090622,
+ "at": 1798090676,
  "jobb": [
-  {
-   "text": "dump.mjs",
-   "vad": "render",
-   "koad": 1798089084,
-   "start": 1798089084,
-   "slut": 1798089086,
-   "kod": 0
-  },
   {
    "text": "dump.mjs",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798090396,
-   "start": 1798090622
+   "start": 1798090622,
+   "slut": 1798090676,
+   "kod": 0
   },
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna",
