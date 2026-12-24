@@ -1,5 +1,5 @@
 {
- "at": 1798128453,
+ "at": 1798128460,
  "jobb": [
   {
    "text": "produktion/da2/dinon-och-flygdinon",
@@ -141,6 +141,11 @@
    "text": "produktion/youtube/alfabet/abc-e-recept-3/abc-e-recept-3-en.mp4",
    "vad": "render",
    "koad": 1798128392
+  },
+  {
+   "text": "produktion/da2/platser",
+   "vad": "förhandsvisning",
+   "koad": 1798128459
   }
  ]
 }
