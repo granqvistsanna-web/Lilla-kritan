@@ -1,14 +1,6 @@
 {
- "at": 1798150785,
+ "at": 1798150832,
  "jobb": [
-  {
-   "text": "strip.mjs",
-   "vad": "render",
-   "koad": 1798149931,
-   "start": 1798149931,
-   "slut": 1798149948,
-   "kod": 0
-  },
   {
    "text": "strip.mjs",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/de/rost.txt",
    "vad": "render",
    "koad": 1798150783,
-   "start": 1798150783
+   "start": 1798150783,
+   "slut": 1798150829,
+   "kod": 0
   }
  ]
 }
