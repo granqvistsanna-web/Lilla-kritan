@@ -1,5 +1,5 @@
 {
- "at": 1798083056,
+ "at": 1798083062,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798081981,
    "start": 1798082987,
    "slut": 1798083011,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798082295,
-   "start": 1798082355,
-   "slut": 1798082433,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "render.mjs",
    "vad": "render",
    "koad": 1798083054,
-   "start": 1798083054
+   "start": 1798083054,
+   "slut": 1798083061,
+   "kod": 0
   }
  ]
 }
