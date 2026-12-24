@@ -1,5 +1,5 @@
 {
- "at": 1798075045,
+ "at": 1798075218,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
@@ -14,14 +14,6 @@
    "vad": "render",
    "koad": 1798073879,
    "start": 1798074105
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798073885,
-   "start": 1798073885,
-   "slut": 1798073900,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -146,7 +138,9 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
    "koad": 1798075043,
-   "start": 1798075043
+   "start": 1798075043,
+   "slut": 1798075218,
+   "kod": 0
   }
  ]
 }
