@@ -1,14 +1,6 @@
 {
- "at": 1798142199,
+ "at": 1798142248,
  "jobb": [
-  {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798141211,
-   "start": 1798141362,
-   "slut": 1798141478,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798142137,
-   "start": 1798142198
+   "start": 1798142198,
+   "slut": 1798142247,
+   "kod": 0
   },
   {
    "text": "produktion/da2/platser",
