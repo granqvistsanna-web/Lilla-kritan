@@ -22923,5 +22923,13 @@
   "file": "../../../../private/tmp/claude-501/s/459137844713/scratchpad/resa-fframes-jamforelse.mp4",
   "status": "granska",
   "name": "Kritans resa i fframes: jämförelse"
+ },
+ "104-en-fframes": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/104-en-fframes-1224-1715.mp4",
+  "duration": 284.3,
+  "rendered": "2026-12-24 17:16",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-fframes.mp4",
+  "status": "granska",
+  "name": "104 engelska, ny rendering utan trasiga rutor"
  }
 }
