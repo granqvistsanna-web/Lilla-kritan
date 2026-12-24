@@ -1,5 +1,5 @@
 {
- "at": 1798090523,
+ "at": 1798090525,
  "jobb": [
   {
    "text": "dump.mjs",
@@ -125,6 +125,12 @@
    "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798090396
+  },
+  {
+   "text": "avsnitt/023-bjornen-tvattar-handerna",
+   "vad": "render",
+   "koad": 1798090523,
+   "start": 1798090523
   }
  ]
 }
