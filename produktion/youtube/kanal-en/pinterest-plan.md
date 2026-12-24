@@ -450,6 +450,231 @@ How Do Carrots Grow? | Spring Story for Toddlers (5 min)
 Dig a hole, drop a seed, wait for the rain. See how a carrot grows with the little mouse, one small step at a time. A slow paced spring story in a pop-up book, good before you plant seeds together.
 ```
 
+## Vecka 8–10: 15 nya pins ur de mest sedda videorna (byggda 2026-12-24, väntar på Sanna)
+
+Sanna 24/12: *"plan more pinterest pins for tiny crayon, can be diffrent aspects of popular video"*. Samma dag: *"Build them"*. **De 13 stillbilderna (`pinterest/pin-37.png` … `pin-53.png`) och de 4 klippen (`pinterest/klipp/klipp-39.mp4`, `-43`, `-45`, `-49`) är gjorda och väntar på Sannas granskning. Inget är upplagt eller schemalagt på Pinterest.** Alla 17 på ett ark: `pinterest/pins-omgang-3.jpg`. Raderna ligger i `verktyg/pin.html` (PINS) och `pinterest/klipp.html` (KLIPP). Texterna är lästa mot de engelska manusen (`en/rost.txt`), kapitellistorna och undertexterna 24/12.
+
+Tanken: varje pin tar **en ny sida av en video som redan går bra**. En bokstav ur mixen, en lek, ett lärmoment (storlek, färger, räkna) eller en vardagssituation, med eget sökord och egen bild. Videorna är valda efter visningar den 24/12:
+
+| Video | Visningar | Pins förut | Nya här | Nya sidor |
+|---|---|---|---|---|
+| ABC A till H (36 min) | 2 600 | 3 | 3 | bokstaven A, bokstaven H, leken *Which one doesn't start with C?* |
+| ABC I till P (36 min) | 917 | 2 | 3 | bokstaven K, bokstaven M, tittut med lammet (L) |
+| Bus Ride to Grandma's (6 min) | 581 | 0 | 2 | bussvideo, första bussresan |
+| Guess the Animal Sound (11 min) | 544 | 3 | 2 | ugglan, bondgårdens djur |
+| Learn the Seasons (50 min) | 522 | 2 | 2 | lugn stund, saker att göra efteråt |
+| Summer in the Book (5 min) | 505 | 0 | 1 | blommornas färger |
+| Winter in the Book (6 min) | 355 | 1 | 1 | snögubben: stor, mellan, liten |
+| Brush Your Teeth with Dinosaurs (2½ min) | 240 | 1 | 1 | dinosång |
+
+Julmixen (696) och höstvideorna (328, 335) är också bland de mest sedda men hör till en annan årstid, se [Sparat till rätt årstid](#sparat-till-rätt-årstid).
+
+**Nytt i den här omgången:**
+
+- **Länk rakt in i mixen.** Pins om en enda bokstav eller ett enda djur länkar till stället i mixen där den delen börjar (`&t=529s`), så att föräldern hamnar på det pinnen lovade. Det är fortfarande en full YouTube-länk. Inte provat: se under [Obekräftat](#obekräftat). Fungerar det inte används länken utan tid, som i pin 33.
+- **Minutcirkeln visar hela videons längd** även när länken går in mitt i mixen (36 min, inte 4).
+- **Ny bild för varje pin** gäller som förut. Bokstäverna har egna hjältebilder som inte använts på Pinterest (`alfabet/abc-<x>-recept-3/thumbnail/miniatyr-utan-text-en.png`). Sju pins fick en ny stillbild ur filmen (`pinterest/bilder/037-alligator.jpg`, `040-dinos`, `041-snogubbe`, `044-bondgard`, `046-sovsack`, `048-blommor`, `050-morot`), det står vid varje pin.
+- **Klippen:** varje bit börjar och slutar i en paus i rösten (röstbandets nivå mätt var 0,1 s, och de färdiga klippen lästa med whisper: alla repliker hela). Nytt i `klipp.html`: `ut` gör filmen mindre i rutan när det som ska synas är bredare än rutan (45 och 49), och väggen dras ut i luckan ovanför.
+- Tavlorna växlar som förut, och fre 5/2 (tavla C) följs av tavla A. Tavla A får flest (6 av 15), eftersom alfabetet står för drygt en tredjedel av kanalens visningar. Vintern ligger först, blommorna sist.
+
+| Dag, kl. 21 | Pin | Tavla | Typ | Video |
+|---|---|---|---|---|
+| mån 8/2 | 37 A Is for Alligator | A | stillbild | ABC A till H |
+| tis 9/2 | 38 Bus Video for Toddlers | C | stillbild | Bus Ride to Grandma's |
+| ons 10/2 | 39 What Does the Owl Say? | D | klipp | Guess the Animal Sound |
+| tors 11/2 | 40 Dinosaur Song for Toddlers | B | stillbild | Brush Your Teeth with Dinosaurs |
+| fre 12/2 | 41 Build a Snowman Story | C | stillbild | Winter in the Book |
+| mån 15/2 | 42 K Is for Kitty | A | stillbild | ABC I till P |
+| tis 16/2 | 43 First Bus Ride with a Toddler | B | klipp | Bus Ride to Grandma's |
+| ons 17/2 | 44 Farm Animal Sounds for Toddlers | D | stillbild | Guess the Animal Sound |
+| tors 18/2 | 45 Beginning Sounds Game | A | klipp | ABC A till H |
+| fre 19/2 | 46 Quiet Time Video for Toddlers | C | stillbild | Learn the Seasons |
+| mån 22/2 | 47 M Is for Mouse, Moon and Milk | A | stillbild | ABC I till P |
+| tis 23/2 | 48 Learn Colors with Flowers | D | stillbild | Summer in the Book |
+| ons 24/2 | 49 Peekaboo Video for Toddlers | A | klipp | ABC I till P |
+| tors 25/2 | 50 Four Seasons Activities | D | stillbild | Learn the Seasons |
+| fre 26/2 | 51 H Is for Horse | A | stillbild | ABC A till H |
+
+Kalendern släpper in 8/2 från den 10 januari och 26/2 från den 28 januari.
+
+### Vecka 8 (8–12 februari)
+
+**37. Stillbild, tavla A** · mån 8/2 · `https://www.youtube.com/watch?v=nWhbEMQwc_g`
+Fjärde pinnen till A till H (1, 5, 33). Bokstaven A börjar 0:00, så länken behöver ingen tid. Bild: ny stillbild ur A-filmen (1:49), alligatorn och äpplet.
+```
+A Is for Alligator | Letter A Video for Toddlers and Preschoolers (36 min)
+```
+```
+Alligator, apple, avocado: they all start with A! The alligator is hungry, so the crayon draws something to eat. First a car (silly crayon!), then an apple. The first of eight letter stories in one video, A to H.
+```
+
+**38. Stillbild, tavla C** · tis 9/2 · `https://www.youtube.com/watch?v=0yuDZ004Sqg`
+Första pinnen till bussresan, kanalens fjärde mest sedda video. Bild: hjältebilden till 047 utan text. I beskrivningen nämns inte julgranen i stan, så pinnen håller hela vintern.
+```
+Bus Video for Toddlers | Bus Ride to Grandma's with the Kitty (6 min)
+```
+```
+The kitty and the teddy bear take the bus to Grandma's. Look out the window together: snow, red houses, a snowman and a snowplow. A slow paced little story for toddlers who love buses.
+```
+
+**39. Klipp 12,9 s, tavla D** · ons 10/2 · `https://www.youtube.com/watch?v=Hu53ZnAEX5k&t=383s`
+Klipp (`klipp-39.mp4`, en bit, 6:41,6–6:54,5 i filmen): kritan ritar klart ugglan, teckningen blir den riktiga ugglan, *"An owl! The owl says hoot, hoot."* och ett hoande. Text i bandet: *Who Says Hoot?*, under *Guess the animal sound*. Tredje klippet ur ljudleken (7 kon, 36 traktorn).
+```
+What Does the Owl Say? | Animal Sounds Guessing Game for Toddlers
+```
+```
+Who says hoot, hoot? The crayon draws it, and your toddler guesses. Twelve animals and six vehicles in one 11 minute guessing game, with a pause before every answer.
+```
+
+**40. Stillbild, tavla B** · tors 11/2 · `https://www.youtube.com/watch?v=a72-ZAC9Fpg`
+Andra pinnen till tandborstsången (första: 11). Nytt sökord: dinosaurier. Bild: ny stillbild ur filmen (1:48) där alla tre dinorna borstar tänderna, inte miniatyrens hjälte som pin 11 har.
+```
+Dinosaur Song for Toddlers | Three Dinos Brush Their Teeth (2½ min)
+```
+```
+A purple dino, a red dino and a blue dino all open wide. Brush the top, brush the bottom, one more time! A toothbrushing song for toddlers who love dinosaurs, to brush along to morning and night.
+```
+
+**41. Stillbild, tavla C** · fre 12/2 · `https://www.youtube.com/watch?v=o01k6M3g4Dw`
+Andra pinnen till Winter in the Book (klipp 18 går 13/1). Ny sida: storleksord och räkning. Bild: ny stillbild ur filmen (5:30), kaninen bredvid den färdiga snögubben.
+```
+Build a Snowman Story for Toddlers | Big, Middle and Little Snowballs (6 min)
+```
+```
+Roll, roll, snowball! The bunny rolls a big one, a middle one and a little one, and counts them: one, two, three. Then two eyes, a carrot nose and a red scarf. A slow paced winter story in a pop-up book, with size words and counting.
+```
+
+### Vecka 9 (15–19 februari)
+
+**42. Stillbild, tavla A** · mån 15/2 · `https://www.youtube.com/watch?v=LmNomeKVxDE&t=543s`
+Tredje pinnen till I till P (2, 21). Bokstaven K börjar 9:03. Bild: K-filmens hjältebild (katten).
+```
+K Is for Kitty | Letter K Video for Toddlers and Preschoolers (36 min)
+```
+```
+Kitty, kazoo, kite: they all start with K! The kitty is having a party, so the crayon draws a kazoo to toot and a kite that flies up, up, up. One of eight letter stories in one video, I to P.
+```
+
+**43. Klipp 12,0 s, tavla B** · tis 16/2 · `https://www.youtube.com/watch?v=0yuDZ004Sqg`
+Klipp (`klipp-43.mp4`, tre bitar): *"Is it time now? Yes! Now you can push it, kitty!"* (4:24,5), katten trycker på den röda knappen, *"Ding!"* (4:36,6), och *"Grandma's house!"* utanför fönstret (4:52,5). Text i bandet: *Push the Button!*, under *A first bus ride story*. Ny sida: förbereda första bussresan, som läkar- och tandläkarbesöken på tavla B.
+```
+First Bus Ride with a Toddler | A Bus Story to Watch Before You Go
+```
+```
+Wait at the stop, take one big step up, find a seat by the window, and push the red button when you are almost there. Ding! The kitty rides the bus to Grandma's, one small step at a time. Watch it together before your own bus trip.
+```
+
+**44. Stillbild, tavla D** · ons 17/2 · `https://www.youtube.com/watch?v=Hu53ZnAEX5k`
+Femte pinnen till ljudleken (6, 7, 36, 39). Nytt sökord: bondgårdens djur. Bild: grisen, fåret och hästen ur filmen (1:14, 1:47 och 2:26) satta ihop på filmens eget papper, eftersom filmen visar ett djur i taget (kon har klipp 7).
+```
+Farm Animal Sounds for Toddlers | Cow, Pig, Sheep, Horse, Hen and Duck (11 min)
+```
+```
+Who says moo? Twelve animals make their sounds, starting on the farm with the cow, the pig, the sheep and the horse. Listen first, guess, then see who it was. The vehicles come last: tractor, car, bus, train, boat and airplane.
+```
+
+**45. Klipp 14,4 s, tavla A** · tors 18/2 · `https://www.youtube.com/watch?v=nWhbEMQwc_g&t=529s`
+Klipp (`klipp-45.mp4`, två bitar ur C-filmen): de fyra klossarna, *"A cow! A car! A cookie! A ball! Which one doesn't start with C?"* och pausen (3:17,4), sedan svaret *"C-c! Ball doesn't start with C!"* (3:32). Det är bollen som inte hör dit; beskrivningen säger inte vilken, så leken finns kvar för den som läser. Text i bandet: *Which Doesn't Start with C?*, under *A letter game, A to H*. Bokstaven C börjar 8:49.
+```
+Beginning Sounds Game for Toddlers | Which One Doesn't Start with C?
+```
+```
+Cow, car, cookie, and one that doesn't belong. Which one doesn't start with C? A little guessing game at the end of every letter story, with a pause so your toddler can answer. Eight letters in one video, A to H.
+```
+
+**46. Stillbild, tavla C** · fre 19/2 · `https://www.youtube.com/watch?v=nVvQ1SD1Bck`
+Tredje pinnen till årstidsmixen (8, 32). Ny sida: en lång lugn stund, för föräldern som söker något att sätta på i 50 minuter. Bild: ny stillbild ur mixens sista del (The Stars in the Book, 4:14 i 073), kaninen som sover i sovsäcken.
+```
+Quiet Time Video for Toddlers | 50 Minutes of Slow Paced Pop-Up Book Stories
+```
+```
+For the part of the day when everyone needs to slow down. Ten little stories in a pop-up book, one season after another: a mouse grows a carrot, a frog cools off in the pond, a fox picks apples and a bunny builds a snowman. One thing happens at a time. Nothing is scary.
+```
+
+### Vecka 10 (22–26 februari)
+
+**47. Stillbild, tavla A** · mån 22/2 · `https://www.youtube.com/watch?v=LmNomeKVxDE&t=1103s`
+Bokstaven M börjar 18:23. Bild: M-filmens hjältebild (musen). Pinnen säljs inte som godnattsaga: delen slutar med lek och dans som de andra bokstäverna.
+```
+M Is for Mouse, Moon and Milk | Letter M Video for Toddlers (36 min)
+```
+```
+Mouse, moon, milk: they all start with M! The mouse is sleepy, but it's so dark, so the crayon draws a glowing moon and some warm milk. Sip, sip, sip. One of eight letter stories in one video, I to P.
+```
+
+**48. Stillbild, tavla D** · tis 23/2 · `https://www.youtube.com/watch?v=3Z_8BPFWIQg`
+Första pinnen till Summer in the Book, den sjunde mest sedda. Ny sida: färger, som går bra före sommaren. Sommarpinsen med glassen och sandslottet väntar till april. Bild: ny stillbild (3:18) med grodan och de fyra blommorna, flyttad 80 px uppåt med gräset utdraget under så att blommorna hamnar ovanför bandet.
+```
+Learn Colors with Flowers | Red, Yellow, Purple and Pink for Toddlers (5 min)
+```
+```
+A red flower, a yellow flower, a purple one and a pink one. Which is your favorite? The little frog likes the yellow one. A slow paced pop-up book story about a summer day, with flower colors, an ice cream cone and a sandcastle.
+```
+
+**49. Klipp 9,2 s, tavla A** · ons 24/2 · `https://www.youtube.com/watch?v=LmNomeKVxDE&t=819s`
+Klipp (`klipp-49.mp4`, två bitar ur L-filmen): *"Quick, little lamb, hide!"* och lammet springer bakom stocken (1:57,6), sedan *"Where's the lamb? … Peekaboo! There you are!"* när det tittar fram (2:01). Text i bandet: *Peekaboo with the Lamb*, under *Letters I to P in one video*. Bokstaven L börjar 13:39. Tittut är ett eget sökord bland föräldrar till de minsta.
+```
+Peekaboo Video for Toddlers | Where Is the Lamb Hiding?
+```
+```
+Where's the lamb? First a log to hide by, then a big pile of leaves. I see two ears… Peekaboo! A letter L story for toddlers: lamb, log, leaves. One of eight letter stories in one video, I to P.
+```
+
+**50. Stillbild, tavla D** · tors 25/2 · `https://www.youtube.com/watch?v=nVvQ1SD1Bck`
+Fjärde pinnen till årstidsmixen. Ny sida: saker att göra tillsammans efteråt (*educational activities for kids* ökade 280 % i trendrapporten). Bild: ny stillbild ur 068 (3:33), musen med moroten.
+```
+Four Seasons Activities for Toddlers | Watch a Story, Then Do It Together (50 min)
+```
+```
+Ten little season stories, each with something to try afterwards: plant a seed in spring, build a sandcastle in summer, jump in the leaves in fall and roll a snowball in winter. A slow paced pop-up book for toddlers who are learning the seasons.
+```
+
+**51. Stillbild, tavla A** · fre 26/2 · `https://www.youtube.com/watch?v=nWhbEMQwc_g&t=1851s`
+Bokstaven H börjar 30:51. Bild: H-filmens hjältebild (hästen).
+```
+H Is for Horse | Letter H Video for Toddlers and Preschoolers (36 min)
+```
+```
+Horse, hat, honeybee: they all start with H! The horse is hot, so the crayon draws a hat for some shade. Then a honeybee lands on the flower on the hat, and the hat starts to wobble. The last of eight letter stories in one video, A to H.
+```
+
+### Två nya mixar i januari
+
+Regeln under *Löpande* säger en stillbild samma vecka som en ny lång video blir offentlig. Två engelska mixar är schemalagda på YouTube i januari, och vardagarna är fulla till 5/2, så de får en helgdag var, valda så att tavla D inte kommer två dagar i rad. Bilderna är miniatyrernas hjältebilder utan text (`pin-52.png` och `pin-53.png`, gjorda 24/12). Schemalägg dem först när videorna är offentliga, annars går länken till en video som inte går att se.
+
+**52. Stillbild, tavla D** · lör 16/1 · `https://www.youtube.com/watch?v=ukd9CxqY3Sk` (offentlig 10/1 kl. 09)
+```
+Farm Animals for Toddlers | Farm Stories and Songs with a Cow, a Horse and Kittens (26 min)
+```
+```
+Milk the cow, feed the animals and visit the horse, the kittens and the shy donkey. In between there is a tractor song, a toothbrushing song and a little guessing game: who says moo? Farm stories and songs for toddlers, with animal sounds to say together.
+```
+
+**53. Stillbild, tavla D** · sön 24/1 · `https://www.youtube.com/watch?v=5d4-cbzZPnU` (offentlig 12/1 kl. 09)
+Den nya ljudleken med siluetter. Den gamla (`Hu53ZnAEX5k`) ligger kvar och behåller sina pins.
+```
+Guess the Sound Game for Toddlers | 19 Animal and Vehicle Silhouettes (10 min)
+```
+```
+Listen! Who makes that sound? The crayon colors in a silhouette while you listen, and there is time to guess before the answer appears. Nineteen animals and vehicles, one at a time. Make the sounds together: moo, oink, baa, choo-choo!
+```
+
+### Sparat till rätt årstid
+
+Sidor av populära videor som inte passar i februari. Texterna skrivs när det är dags.
+
+| När | Video | Sidor |
+|---|---|---|
+| Mars | ABC I till P | *P Is for Panda*: regn, palmblad och vattenpöl (31:32), till aprilregnet. *O Is for Owl*: dela ett mellanmål (27:15) |
+| Mars | ABC A till H | *F Is for Firefly* (21:49), *G Is for Grapes* (26:14), dansen i slutet av varje bokstav som klipp |
+| April | Summer in the Book (505) | sommarsaga med glass, bygga sandslott (*fill, flip, lift*, ett och två torn), svalka sig i dammen |
+| April | Learn the Seasons | sommardelen (10:25) |
+| Augusti | Fall in the Book (328) | hoppa i lövhögen, lövens färger (rött, gult, brunt), räkna ekollon, gula stövlar och vattenpöl |
+| Augusti | The Apples in the Book (335) | räkna äpplen till tre, igelkotten som snarkar i lövhögen (djur som sover på vintern), liten, större och stor lövhög |
+| Mitten av oktober | Christmas Stories, 13 sagor (696) | hela mixen, och en pin var för de mest sedda julsagorna (snögubben med katten 124, pepparkakorna med lammet 85) |
+| Mitten av oktober | Snow Tower with the Bunny (251) | bygga torn i snön, räkna till tre, snölyktan |
+| Mitten av oktober | Bus Ride to Grandma's | julresan till farmor, med julgranen i stan |
+
 ## Det som behöver byggas
 
 1. **En pinmall** (1000×1500) ur miniatyrernas delar. **Byggd 2026-12-24, mallen godkänd av Sanna samma dag, de 16 stillbilderna renderade:** hjältebilden överst, bandet i miniatyrens färg med titeln i Fredoka och en mindre rad under, en gul etikett med åldern på kanten (*For toddlers, ages 1–4*), minutcirkeln och *Tiny Crayon TV on YouTube* nederst. Sanna 24/12: åldersgruppen ska synas, och att det är en YouTube-video för små barn. Koden är `miniatyr.pin` i `verktyg/miniatyr.js`, en rad per pin i `verktyg/pin.html` (`PINS`), och `node verktyg/pin-render.mjs [id]` ger `pinterest/pin-NN.png` och `pinterest/granska.png` (alla stort och i telefonens flöde). Mallen för klippen (1080×1920) gjordes samma dag: samma band, etikett och text som stillbilderna, och i bildens plats rör sig filmen. Ramen ritas av samma `miniatyr.pin`, flyttad ner i en 9:16-ruta, i `pinterest/klipp.html` (raderna `KLIPP`). Koden ligger där och inte i `verktyg/`, så att ändringar i klippen inte stoppar molnrenderingar. Sanna har inte sett mallen än.
@@ -472,6 +697,7 @@ Dig a hole, drop a seed, wait for the rain. See how a carrot grows with the litt
 ## Obekräftat
 
 - ~~Om en YouTube-länk spelas upp inne i Pinterest eller alltid går vidare till YouTube.~~ Bekräftat 24/12 med pin 1: pinnen visar knappen *Besök webbplatsen på youtube.com* och länken går ut till YouTube, ingen uppspelning i Pinterest.
+- Om Pinterest behåller tiden i en YouTube-länk (`&t=529s`) och om klicket då hamnar på rätt ställe i videon. Prova med pin 42 innan de andra fem med tid i länken (39, 45, 47, 49, 51) läggs in.
 - Om YouTube-kanalen går att koppla till kontot. Troligen borttaget; titta under Inställningar.
 - Stillbildens format 2:3 står inte på Pinterests specifikationssida i dag, men är den vanliga standarden.
 - Pinterest kan märka bilder som "AI modified". Vi märker dem själva (Sanna 24/12), och pinnen får då etiketten *AI-modifierad*. Om märkningen minskar spridningen är okänt.

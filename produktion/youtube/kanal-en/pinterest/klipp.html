@@ -25,6 +25,7 @@
 // cx = filmens x (0–1920) som hamnar mitt i pinnen; filmen fyller rutans höjd, så knappt halva bredden syns.
 // Inget viktigt uppe till vänster (Pinterest lägger klippets längd där).
 // upp: bilden flyttas så många px uppåt och golvet dras ut under den, när fötter och saker annars hamnar bakom åldersetiketten (34).
+// ut: filmen mindre (0,8 = 80 %), när det som ska synas är bredare än rutan (45, 49). Väggen dras ut i luckan ovanför.
 // Varje bit börjar och slutar i en paus i rösten (mätt i ljudet och med whisper 24/12), så att inget ord klipps.
 const A = 'avsnitt/', M = 'produktion/youtube/mix/', ABC = 'produktion/youtube/alfabet/';
 const KH = 1778, NER = 230, F = (940 + NER) / 1080;   // rutans höjd (9:16), bandet så långt ner, filmens skala i rutan
@@ -38,7 +39,13 @@ const KLIPP = [
   { id:'34', film: A + '027-zebran-plockar-undan/film/avsnitt-027-en.mp4', farg:'#E0453A', titel:['Clean Up','Time'], under:'Toys in the basket', upp: 100, delar:[[130.2, 2.3, 1130], [137.2, 4.25, 680], [146.4, 4.75, 640]] },
   { id:'35', film: A + '072-kaninen-och-isen-i-boken/film/avsnitt-072-en.mp4', farg:'#2F6FD6', titel:['Skating','on the Ice'], under:'The crayon draws ice skates', delar:[[60.3, 4.4, 520], [73.9, 2.65, 520], [92.4, 7.6, 1000]] },
   { id:'36', film: M + 'gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4', farg:'#E0803A', titel:['What Goes','Chug Chug?'], under:'Guess the vehicle sound', delar:[[440.3, 12.6, 960]] },
-].map(k => ({ ...k, delar: k.delar.map(([start, langd, cx]) => ({ start, langd, x: Math.round(Math.min(1920 - 1000 / F, Math.max(0, cx - 500 / F))) })) }));   // x: filmens vänstra kant i rutan
+  // Omgång 3, vecka 8–10 (2026-12-24): nya sidor av de mest sedda videorna. 45 och 49 pekar in i mixarna (C 8:49 i A till H, L 13:39 i I till P);
+  // bilden tas ur bokstavens egen film. Bitarna börjar och slutar i pauser i rösten (röstbandets nivå var 0,1 s och whisper).
+  { id:'39', film: M + 'gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4', farg:'#7B2CBD', titel:['Who Says','Hoot?'], under:'Guess the animal sound', delar:[[401.6, 12.85, 940]] },
+  { id:'43', film: A + '047-katten-aker-buss/film/avsnitt-047-en.mp4', farg:'#2F7D4A', titel:['Push the','Button!'], under:'A first bus ride story', delar:[[264.5, 5.3, 600], [276.6, 3.6, 1085], [292.5, 3.05, 800]] },
+  { id:'45', film: ABC + 'abc-c-recept-3/abc-c-recept-3-en.mp4', farg:'#8E44C9', titel:["Which Doesn't",'Start with C?'], under:'A letter game, A to H', ut: 0.84, upp: 130, delar:[[197.4, 11.2, 964], [212.05, 3.15, 964]] },
+  { id:'49', film: ABC + 'abc-l-recept-3/abc-l-recept-3-en.mp4', farg:'#2FA3DC', titel:['Peekaboo','with the Lamb'], under:'Letters I to P in one video', ut: 0.8, upp: 124, delar:[[117.6, 2.4, 940], [121.0, 6.75, 1230]] },
+].map(k => { const b = 1000 / F / (k.ut || 1); return { ...k, delar: k.delar.map(([start, langd, cx]) => ({ start, langd, x: Math.round(Math.min(1920 - b, Math.max(0, cx - b / 2))) })) }; });   // b: så mycket av filmens bredd som syns, x: filmens vänstra kant i rutan
 const NS = 'http://www.w3.org/2000/svg', bara = new URLSearchParams(location.search).get('klipp'), ut = document.getElementById('ut');
 const ny = (tag, attr, parent) => { const e = parent.appendChild(document.createElementNS(NS, tag)); for (const a in attr) e.setAttribute(a, attr[a]); return e; };
 // Ramen: stillbildens pin ritad NER längre ner i en 1778 hög ruta. Bilderna tas bort (där syns filmen) och bandet dras ut till nederkanten.
@@ -52,7 +59,8 @@ async function ram(svg, k) {
   if (bara) document.body.classList.add('ram');
   for (const k of KLIPP.filter(k => !bara || k.id === bara)) for (const [i, d] of (bara ? [0] : k.delar).entries()) {
     const svg = ny('svg', { viewBox: `0 0 1000 ${KH}` }, ut);
-    if (!bara) ny('image', { href: `klipp/klipp-${k.id}-${i + 1}.jpg`, x: -d.x * F, y: -(k.upp || 0) / 1.08, width: 1920 * F, height: 1080 * F }, svg);
+    const z = k.ut || 1;
+    if (!bara) ny('image', { href: `klipp/klipp-${k.id}-${i + 1}.jpg`, x: -d.x * F * z, y: 1080 * F * (1 - z) - (k.upp || 0) / 1.08, width: 1920 * F * z, height: 1080 * F * z }, svg);
     await ram(svg, k);
   }
   document.body.dataset.klar = 1;
