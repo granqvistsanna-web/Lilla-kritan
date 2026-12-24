@@ -1,5 +1,5 @@
 {
- "at": 1798073620,
+ "at": 1798073630,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -147,6 +147,11 @@
    "vad": "render",
    "koad": 1798073619,
    "start": 1798073619
+  },
+  {
+   "text": "produktion/youtube/mix/godnatt-mix",
+   "vad": "render",
+   "koad": 1798073630
   }
  ]
 }
