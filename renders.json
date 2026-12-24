@@ -1,5 +1,5 @@
 {
- "at": 1798128438,
+ "at": 1798128453,
  "jobb": [
   {
    "text": "produktion/da2/dinon-och-flygdinon",
@@ -7,14 +7,6 @@
    "koad": 1798127261,
    "start": 1798127261,
    "slut": 1798127345,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-de.mp4",
-   "vad": "render",
-   "koad": 1798127270,
-   "start": 1798127270,
-   "slut": 1798127278,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798128256,
-   "start": 1798128437
+   "start": 1798128437,
+   "slut": 1798128452,
+   "kod": 0
   },
   {
    "text": "kolla.sh",
