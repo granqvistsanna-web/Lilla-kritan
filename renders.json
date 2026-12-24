@@ -1,5 +1,5 @@
 {
- "at": 1798141211,
+ "at": 1798141352,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798138393,
    "start": 1798138424,
    "slut": 1798139690,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/intro/rendera.mjs",
-   "vad": "render",
-   "koad": 1798138776,
-   "start": 1798139182,
-   "slut": 1798139331,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-effekter.wav",
    "vad": "render",
    "koad": 1798140936,
-   "start": 1798140937
+   "start": 1798140937,
+   "slut": 1798141351,
+   "kod": 0
   },
   {
    "text": "produktion/da2/",
