@@ -5,13 +5,16 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tidskarta } from '../../../verktyg/en-tid.mjs';
 const SPR = process.argv[2] ?? 'en', IS = process.argv[3] === 'isen', L = JSON.parse(readFileSync(`../../../avsnitt/${IS ? '106-bussen-till-isen' : '104-bussen-till-savannen'}/${SPR}/langder.json`)), FPS = 30;
 const DEL = IS ? [['intro', 300], ['vagen-in-is', 438], ['salen', 890], ['raven', 1028], ['valen', 1024], ['fika-is', 2295], ['isbjornen', 1093], ['slut-is', 1325], ['kort', 201]] : [['intro', 300], ['vagen-in', 438], ['giraffen', 876], ['lejonet', 898], ['zebran', 918], ['fika', 2184], ['elefanten', 998], ['slut', 1238], ['kort', 201]];   // rutor i den svenska filmen
-const s = x => { const [m, r] = x.split(':'); return +m * 60 + +r; }, malin = [], ljud = [];
+const s = x => { const [m, r] = x.split(':'); return +m * 60 + +r; }, malin = [], ljud = [], nalle = [];
 if (IS) for (const rad of readFileSync('ljud/is-lista.txt', 'utf8').split('\n')) { const m = rad.match(/^(\d+:[\d.]+) (MALIN)?\s*(\S+)/); if (!m) continue;
-  const n = m[3].replace('.m4a', ''); if (m[2]) malin.push({ t: s(m[1]), sv: L[n][0], en: L[n][1], ord: L[n][2], n }); else if (!n.includes('jingel')) ljud.push(s(m[1])); }
+  const n = m[3].replace('.m4a', ''); if (m[2]) malin.push({ t: s(m[1]), sv: L[n][0], en: L[n][1], ord: L[n][2], n }); else if (!n.includes('jingel')) { ljud.push(s(m[1])); if (/(^|\/)(brum|nalle)-/.test(n)) nalle.push(s(m[1])); } }
 else for (const rad of readFileSync('ljud/ljudlista.md', 'utf8').split('\n')) { const c = rad.replace(/^\||\|$/g, '').split('|').map(x => x.trim());
   if (c.length !== 8 || !c[3].startsWith('`')) continue; const t = s(c[0]), f = c[3].slice(1, -5);
   if (c[2] === 'Malin') { const n = L[f] ? f : Object.keys(L).find(k => k.startsWith(f.replace('malin-', '') + '-')); malin.push({ t, sv: L[n][0], en: L[n][1], ord: L[n][2], n }); }
-  else if (c[2] !== 'B' && !f.startsWith('savann')) ljud.push(t); }
+  else if (c[2] !== 'B' && !f.startsWith('savann')) { ljud.push(t); if (/^(brum|nalle)-/.test(f)) nalle.push(t); } }
+// nallen pratar inte i mun på berättaren (Sanna 24/12, 104 en 0:19: "avoid overlapping talk"): ett nalleläte som på svenska börjar i replikens sista 0,6 s
+// ("Hej nallen!" – "hej") börjar på språket först när repliken är slut. Flyttat hela bildrutor, så att delarna efter får samma tider som förut
+for (const m of malin) for (const t of nalle) { const u = t - m.t; if (!m.ord && u > m.sv - 0.6 && u < m.sv && m.en + 0.05 > u) m.ord = [[u, u + Math.ceil((m.en + 0.05 - u) * FPS - 1e-6) / FPS]]; }
 const K = tidskarta(malin, ljud), P = [];   // skarvarna hamnar på hela engelska bildrutor, så att bild och ljud aldrig glider isär
 let a = 0, skift = 0; const G = DEL.map(([n, r]) => { const g = [n, a / FPS, r]; a += r; return g; }), gr = [...G.map(g => g[1]), a / FPS];
 for (const x of [...new Set([...K.P.map(p => p[0]), ...gr])].sort((p, q) => p - q)) { let e = K.fram(x) + skift; if (gr.includes(x)) { const h = Math.ceil(e * FPS - 1e-6) / FPS; skift += h - e; e = h; } P.push([x, e]); }

@@ -9,9 +9,9 @@ warning: variable does not need to be mutable
    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
 
 warning: unused variable: `rander`
-   --> /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/savann-prov/fframes/src/lib.rs:663:17
+   --> /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/savann-prov/fframes/src/lib.rs:669:17
     |
-663 |             let rander = fframes::svgr!(<g filter="url(#randkrita)" fill={RAND_FARG} opacity="0.9">{
+669 |             let rander = fframes::svgr!(<g filter="url(#randkrita)" fill={RAND_FARG} opacity="0.9">{
     |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_rander`
     |
     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
@@ -28,16 +28,16 @@ warning: linker stderr: ld: ignoring file '/Applications/Xcode.app/Contents/Deve
   |
   = note: `#[warn(linker_messages)]` on by default
 
-rendering 448 frames
-frames 45/448 (10%) 2.6s
-frames 90/448 (20%) 3.0s
-frames 135/448 (30%) 3.3s
-frames 180/448 (40%) 3.7s
-frames 224/448 (50%) 4.1s
-frames 269/448 (60%) 4.5s
-frames 314/448 (70%) 5.2s
-frames 359/448 (80%) 6.0s
-frames 404/448 (90%) 6.9s
-frames 448/448 (100%) 9.8s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/en/del-vagen-in.mp4 in 12.8s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/en/del-vagen-in.mp4 frames 0..448 (0.00s..14.93s) 1920x1080 in 12.8s
+rendering 472 frames
+frames 48/472 (10%) 2.9s
+frames 95/472 (20%) 3.3s
+frames 142/472 (30%) 3.7s
+frames 189/472 (40%) 4.1s
+frames 236/472 (50%) 4.8s
+frames 284/472 (60%) 6.3s
+frames 331/472 (70%) 7.4s
+frames 378/472 (80%) 10.3s
+frames 425/472 (90%) 12.3s
+frames 472/472 (100%) 14.4s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/en/del-vagen-in.mp4 in 23.5s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/en/del-vagen-in.mp4 frames 0..472 (0.00s..15.73s) 1920x1080 in 23.5s

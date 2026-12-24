@@ -9,9 +9,9 @@ warning: variable does not need to be mutable
    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
 
 warning: unused variable: `rander`
-   --> /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/savann-prov/fframes/src/lib.rs:663:17
+   --> /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/savann-prov/fframes/src/lib.rs:669:17
     |
-663 |             let rander = fframes::svgr!(<g filter="url(#randkrita)" fill={RAND_FARG} opacity="0.9">{
+669 |             let rander = fframes::svgr!(<g filter="url(#randkrita)" fill={RAND_FARG} opacity="0.9">{
     |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_rander`
     |
     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
@@ -40,15 +40,15 @@ stoppet före: djurets högerkant i fönstret vid start -98 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -338 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
 rendering 964 frames
-frames 97/964 (10%) 6.6s
-frames 193/964 (20%) 8.6s
-frames 290/964 (30%) 11.4s
-frames 386/964 (40%) 16.2s
-frames 482/964 (50%) 22.1s
-frames 579/964 (60%) 28.6s
-frames 675/964 (70%) 33.5s
-frames 772/964 (80%) 38.5s
-frames 868/964 (90%) 45.3s
-frames 964/964 (100%) 54.3s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/en/del-zebran.mp4 in 69.7s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/en/del-zebran.mp4 frames 0..964 (0.00s..32.13s) 1920x1080 in 69.7s
+frames 97/964 (10%) 6.5s
+frames 193/964 (20%) 9.6s
+frames 290/964 (30%) 15.3s
+frames 386/964 (40%) 19.0s
+frames 482/964 (50%) 23.3s
+frames 579/964 (60%) 26.0s
+frames 675/964 (70%) 28.7s
+frames 772/964 (80%) 32.5s
+frames 868/964 (90%) 36.6s
+frames 964/964 (100%) 42.1s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/en/del-zebran.mp4 in 48.5s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/en/del-zebran.mp4 frames 0..964 (0.00s..32.13s) 1920x1080 in 48.5s

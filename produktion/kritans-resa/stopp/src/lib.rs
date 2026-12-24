@@ -254,7 +254,9 @@ impl Tider {
 /// dockans läge (riggens px och grader)
 #[derive(Default)]
 struct Lage { bara: &'static str,   // "" = hela djuret, annars bara delarna som hör till huvudet eller svansen
-    andas: f64, svans: f64, ora: f64, huvud: f64, ned: f64, ben: [f64; 4], gung: f64, mun: f64, bl: f64, gl: f64, skala: f64,
+    andas: f64, svans: f64, ora: f64, huvud: f64, ned: f64, ben: [f64; 4], gung: f64,
+    /// benens lutning i grader kring höften (+ = hoven framåt); travet
+    ben_v: [f64; 4], mun: f64, bl: f64, gl: f64, skala: f64,
     /// gapet 0–1 (gäspningen) och hur långt ner kroppen gått när djuret lägger sig (riggens px; benen trycks ihop mot fötterna)
     gap: f64, ligg: f64,
     /// 0–1: blundar långsamt; när ögat är nästan stängt ritas ett mjukt ögonlock i stället för strecket (isbjörnen)
@@ -369,14 +371,23 @@ impl StoppFilm {
                 l.ora -= 6. * ata;
             }
             Handling::Springer { .. } => {
-                // trav som riggtestets RIGG_TRAV: diagonala par, 2,6 steg/s, lyft 30, kroppen gungar; slutar när bussen står
+                // trav (Sanna 24/12: "improve zebra running animation"): benen tar steg i diagonala par, vridna kring höften (±12°), i stället
+                // för att bara lyftas rakt upp. Fasen följer sträckan, så att hoven står still på marken medan den bär (ett steg = 46 px i
+                // fönstret vid fart 0,4, 2,6 steg/s som förut, så att hovljudet och nallens klapp stämmer). Kroppen är högst i bytet mellan
+                // paren, huvudet sträcks fram och nickar strax efter, öronen läggs bakåt och svansen lyfts och fladdrar efter
                 let trav = fonster(t, tt.rull[0], tt.rull[1] + 0.55, 0.3);
-                let f = (t - tt.rull[0]) * 2.6;
-                let lyft = |p: f64| { let u = (f + p).rem_euclid(2.); if u < 1. { 30. * (PI * u).sin() * trav } else { 0. } };
-                for (i, p) in [0., 1., 1., 0.].iter().enumerate() { l.ben[i] = l.ben[i].max(lyft(*p)); }
-                l.gung += -6. * (PI * f).sin().abs() * trav;
-                l.huvud += -2.5 * (PI * f).sin() * trav;
-                l.svans += 8. * (PI * f).sin() * trav;
+                let f = 2.6 * (self.s(t.min(tt.rull[1] + 0.8)) - self.s(tt.rull[0])) / (PX_PER * tt.rull_v) + 1.04;
+                let langd = self.stopp.fot[1] - self.rv(&["delar", "ben-1", "vridpunkt", "1"]);   // höften till hoven
+                for (i, p) in [0., 1., 1., 0.].iter().enumerate() {
+                    let u = ((f + p) / 2.).rem_euclid(1.);   // 0–0,5 bär (hoven bakåt i markens fart), 0,5–1 svingar fram och lyfts
+                    let (v, lyft) = if u < 0.5 { (1. - 4. * u, 0.) } else { let w = (u - 0.5) * 2.; (-1. + 2. * mjuk(w), (PI * w).sin()) };
+                    l.ben_v[i] = 12. * v * trav;
+                    l.ben[i] = l.ben[i].max(22. * lyft * trav) - langd * (1. - l.ben_v[i].to_radians().cos());   // hoven kvar på marken när benet lutar
+                }
+                l.gung += -14. * (0.5 + 0.5 * (TAU * f).cos()) * trav;
+                l.huvud += (-4. - 3. * (TAU * f - 0.9).sin()) * trav;
+                l.ora += (6. + 3. * (TAU * f - 1.8).sin()) * trav;
+                l.svans += (20. + 8. * (TAU * f - 1.4).sin()) * trav;
             }
             Handling::Glider => { let gul = l.gul; return Lage { gul, ..self.sal_docka(t, l) } }
             Handling::Blaser => { let gul = l.gul; return Lage { gul, ..self.val_docka(t, l) } }
@@ -444,6 +455,7 @@ impl StoppFilm {
                 b if b.starts_with("ben-") => { let i: usize = b[4..].parse().unwrap();
                     if l.ligg > 0. { let p = vp(b); let k = (1. - l.ligg / 200.).max(0.2);
                         format!("translate(0 {:.2}) translate({} {}) scale(1 {k:.3}) translate({} {})", -l.ben[i - 1], p[0], p[1], -p[0], -p[1]) }
+                    else if l.ben_v[i - 1] != 0. { let p = vp(b); format!("translate(0 {:.2}) rotate({:.2} {} {})", -l.ben[i - 1], l.ben_v[i - 1], p[0], p[1]) }
                     else { format!("translate(0 {:.2})", -l.ben[i - 1]) } }
                 f if f.contains("fena") => { let p = vp(f); let v = match f { "fena-1" => l.ben[0], "fena-2" | "fena" => l.ben[1], _ => l.svans }; format!("rotate({v:.2} {} {})", p[0], p[1]) }
                 o if o.starts_with("ora") => { let p = vp(o); format!("{huvud} rotate({:.2} {} {})", -l.ora, p[0], p[1]) }
