@@ -22987,5 +22987,13 @@
   "file": "avsnitt/052-zebran-klar-pa-sig/film/avsnitt-052-pl.mp4",
   "status": "granska",
   "name": "052 Zebran klär på sig (polska)"
+ },
+ "060-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/060-pl-1224-1801.mp4",
+  "duration": 274.1,
+  "rendered": "2026-12-24 18:01 (polska, spår A 24/12, molnet)",
+  "file": "avsnitt/060-kaninen-gar-pa-pottan/film/avsnitt-060-pl.mp4",
+  "status": "granska",
+  "name": "060 Kaninen går på pottan (polska)"
  }
 }
