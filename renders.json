@@ -1,14 +1,6 @@
 {
- "at": 1798088510,
+ "at": 1798088517,
  "jobb": [
-  {
-   "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
-   "vad": "render",
-   "koad": 1798087584,
-   "start": 1798087584,
-   "slut": 1798087701,
-   "kod": 0
-  },
   {
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen --de",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1798088446,
-   "start": 1798088446
+   "start": 1798088446,
+   "slut": 1798088517,
+   "kod": 0
   },
   {
    "text": "radio.mjs",
