@@ -1,5 +1,5 @@
 {
- "at": 1798103013,
+ "at": 1798103030,
  "jobb": [
   {
    "text": "ord.sh",
@@ -39,14 +39,6 @@
    "text": "bygg-en.sh",
    "vad": "render",
    "koad": 1798100424
-  },
-  {
-   "text": "ord053.sh",
-   "vad": "render",
-   "koad": 1798100438,
-   "start": 1798101281,
-   "slut": 1798101319,
-   "kod": 0
   },
   {
    "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
@@ -148,7 +140,9 @@
    "text": "produktion/youtube/bilderbok-intro-en/djur.json --de",
    "vad": "render",
    "koad": 1798101956,
-   "start": 1798103012
+   "start": 1798103012,
+   "slut": 1798103029,
+   "kod": 0
   },
   {
    "text": "stillar.sh",
