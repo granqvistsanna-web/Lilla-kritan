@@ -1,14 +1,6 @@
 {
- "at": 1798139568,
+ "at": 1798139576,
  "jobb": [
-  {
-   "text": "klar-inne.sh",
-   "vad": "sätter ihop",
-   "koad": 1798131603,
-   "start": 1798131603,
-   "slut": 1798133132,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-en.mp4",
    "vad": "render",
    "koad": 1798139311,
-   "start": 1798139567
+   "start": 1798139567,
+   "slut": 1798139575,
+   "kod": 0
   },
   {
    "text": "produktion/three-rum/render-koda.mjs",
