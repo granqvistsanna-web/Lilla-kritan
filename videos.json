@@ -23375,5 +23375,28 @@
   "rendered": "2026-12-24 22:12",
   "status": "granska",
   "name": "Dinoland 3–6: platserna i dalen (plan)"
+ },
+ "dinoland-4-dal": {
+  "stills": [
+   {
+    "label": "Bredvid Dinoland 1 (överst till vänster)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1224-2236-1.jpg"
+   },
+   {
+    "label": "Kamerorna 0:05–1:20, i dag till vänster och Stenbacken till höger",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1224-2236-2.jpg"
+   },
+   {
+    "label": "Kamerorna 1:20–2:20",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1224-2236-3.jpg"
+   },
+   {
+    "label": "Kamerorna 2:20–slutet",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1224-2236-4.jpg"
+   }
+  ],
+  "rendered": "2026-12-24 22:36",
+  "status": "granska",
+  "name": "Dinoland 4: Dinorna gungar på Stenbacken (stillbilder)"
  }
 }
