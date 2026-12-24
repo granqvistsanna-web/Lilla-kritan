@@ -1,5 +1,5 @@
 {
- "at": 1798082261,
+ "at": 1798082296,
  "jobb": [
   {
    "text": "dela-b.sh",
@@ -136,6 +136,11 @@
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet/badet-pl-effekter.wav",
    "vad": "render",
    "koad": 1798082259
+  },
+  {
+   "text": "produktion/youtube/alfabet/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798082295
   }
  ]
 }
