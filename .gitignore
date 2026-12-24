@@ -44,3 +44,6 @@ target-rust/
 produktion/da2/.*-stills*/
 # Gissa-mixarnas ljud utan musik (gissa-bygg.sh gör om det)
 produktion/youtube/mix/*/.ljud/
+
+# Rust-byggmappar (cargo build utan den gemensamma target-rust)
+target/
