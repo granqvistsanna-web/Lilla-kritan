@@ -1,5 +1,5 @@
 {
- "at": 1798115041,
+ "at": 1798115055,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -17,14 +17,6 @@
    "koad": 1798100424,
    "start": 1798103030,
    "slut": 1798113831,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798100502,
-   "start": 1798101781,
-   "slut": 1798113611,
    "kod": 0
   },
   {
@@ -181,7 +173,9 @@
    "text": "avsnitt/059-raven-plockar-blabar",
    "vad": "render",
    "koad": 1798114855,
-   "start": 1798114855
+   "start": 1798114855,
+   "slut": 1798115055,
+   "kod": 0
   },
   {
    "text": "mat.mjs",
