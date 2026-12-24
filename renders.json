@@ -1,14 +1,6 @@
 {
- "at": 1798153034,
+ "at": 1798153121,
  "jobb": [
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "render",
-   "koad": 1798152001,
-   "start": 1798152318,
-   "slut": 1798152351,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798152544,
-   "start": 1798152997
+   "start": 1798152997,
+   "slut": 1798153121,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
