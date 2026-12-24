@@ -1,14 +1,6 @@
 {
- "at": 1798126923,
+ "at": 1798126924,
  "jobb": [
-  {
-   "text": "film-ff2.sh",
-   "vad": "sätter ihop",
-   "koad": 1798125311,
-   "start": 1798125537,
-   "slut": 1798126476,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-en.mp4",
    "vad": "render",
    "koad": 1798126919,
-   "start": 1798126919
+   "start": 1798126919,
+   "slut": 1798126922,
+   "kod": 0
   }
  ]
 }
