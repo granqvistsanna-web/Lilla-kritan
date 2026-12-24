@@ -1,14 +1,6 @@
 {
- "at": 1798099202,
+ "at": 1798099247,
  "jobb": [
-  {
-   "text": "avsnitt/022-kaninen-ater-frukost",
-   "vad": "render",
-   "koad": 1798090838,
-   "start": 1798090838,
-   "slut": 1798090906,
-   "kod": 0
-  },
   {
    "text": "avsnitt/055-raven-borstar-tanderna/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798099200,
-   "start": 1798099200
+   "start": 1798099200,
+   "slut": 1798099246,
+   "kod": 0
   }
  ]
 }
