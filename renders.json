@@ -1,14 +1,6 @@
 {
- "at": 1798152470,
+ "at": 1798152478,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
-   "vad": "render",
-   "koad": 1798151116,
-   "start": 1798151468,
-   "slut": 1798151690,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "hor.sh",
    "vad": "render",
    "koad": 1798152048,
-   "start": 1798152424
+   "start": 1798152424,
+   "slut": 1798152477,
+   "kod": 0
   },
   {
    "text": "miniatyr-render.mjs --en",
