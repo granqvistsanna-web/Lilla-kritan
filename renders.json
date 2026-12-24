@@ -1,14 +1,6 @@
 {
- "at": 1798149777,
+ "at": 1798149785,
  "jobb": [
-  {
-   "text": "k.sh",
-   "vad": "render",
-   "koad": 1798149396,
-   "start": 1798149396,
-   "slut": 1798149417,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/god-natt-dinon",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798149775,
-   "start": 1798149775
+   "start": 1798149775,
+   "slut": 1798149785,
+   "kod": 0
   },
   {
    "text": "strip.mjs",
