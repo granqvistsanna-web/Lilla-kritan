@@ -1,5 +1,5 @@
 {
- "at": 1798092897,
+ "at": 1798092930,
  "jobb": [
   {
    "text": "avsnitt/057-katten-tvattar-handerna/film/satt-ihop.sh",
@@ -120,6 +120,11 @@
    "start": 1798091791,
    "slut": 1798092896,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/029-leoparden-plockar-applen/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798092930
   }
  ]
 }
