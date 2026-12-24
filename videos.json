@@ -21320,5 +21320,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en.mp4",
   "status": "granska",
   "name": "104 engelska (Bussen till savannen)"
+ },
+ "059-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/059-de-1224-1314.mp4",
+  "duration": 248.2,
+  "rendered": "2026-12-24 13:14 (tyska, spår A 24/12, molnet)",
+  "file": "avsnitt/059-raven-plockar-blabar/film/avsnitt-059-de.mp4",
+  "status": "granska",
+  "name": "059 Räven plockar blåbär (tyska)"
  }
 }
