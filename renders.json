@@ -1,5 +1,5 @@
 {
- "at": 1798077866,
+ "at": 1798077973,
  "jobb": [
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798073879,
    "start": 1798074105,
    "slut": 1798075646,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
-   "vad": "render",
-   "koad": 1798074164,
-   "start": 1798074465,
-   "slut": 1798074481,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "avsnitt/055-raven-borstar-tanderna",
    "vad": "render",
    "koad": 1798077748,
-   "start": 1798077854
+   "start": 1798077854,
+   "slut": 1798077972,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
