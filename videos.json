@@ -20429,5 +20429,13 @@
   "file": "produktion/da2/dinon-vill-bada/dinon-vill-bada-snabb.mp4",
   "status": "granska",
   "name": "Dinoland 5: Dinon vill bada"
+ },
+ "103-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/103-en-1224-0351.mp4",
+  "duration": 215.0,
+  "rendered": "2026-12-24 03:51 (engelska, nattkörning 24/12, fframes)",
+  "file": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
+  "status": "granska",
+  "name": "103 What Are the Animals Doing? (EN)"
  }
 }
