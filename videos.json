@@ -16745,7 +16745,7 @@
  },
  "072-de": {
   "name": "072 Kaninen och isen i boken (tyska)",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-titta-en-bok",
@@ -16969,7 +16969,9 @@
   "rendered": "2026-12-21 02:24 (Slutrenderad i molnet, full kvalitet 1080p. Tyska (Mama), QA ren, tysk-ljudkoll 0 troliga fel, −14,2 LUFS)",
   "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-de.mp4",
   "approved": 1797575391821,
-  "final": true
+  "final": true,
+  "publish": "2027-01-17 09:00",
+  "youtube": "https://youtu.be/ARvL4qMyE5w"
  },
  "073-de": {
   "name": "073 Kaninen och stjärnorna i boken (tyska)",
