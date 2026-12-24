@@ -22939,5 +22939,13 @@
   "file": "produktion/da2/intro/dinoland-intro-b.mp4",
   "status": "granska",
   "name": "Dinoland intro B: rosa dinon går i dalen"
+ },
+ "dinoland-intro-c": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-c-1224-1720.mp4",
+  "duration": 15.0,
+  "rendered": "2026-12-24 17:20",
+  "file": "produktion/da2/intro/dinoland-intro-c.mp4",
+  "status": "granska",
+  "name": "Dinoland intro C: flygdinon över titeln"
  }
 }
