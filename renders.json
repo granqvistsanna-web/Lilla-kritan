@@ -1,5 +1,5 @@
 {
- "at": 1798118737,
+ "at": 1798118738,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -37,7 +37,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
-   "koad": 1798115495
+   "koad": 1798115495,
+   "start": 1798118738
   },
   {
    "text": "film-ff2.sh",
@@ -72,14 +73,6 @@
    "start": 1798118571,
    "slut": 1798118571,
    "kod": 1
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "render",
-   "koad": 1798117387,
-   "start": 1798117387,
-   "slut": 1798117515,
-   "kod": 0
   },
   {
    "text": "granser.py",
@@ -178,7 +171,9 @@
    "text": "avsnitt/068-musen-och-moroten-i-boken",
    "vad": "render",
    "koad": 1798118571,
-   "start": 1798118571
+   "start": 1798118571,
+   "slut": 1798118738,
+   "kod": 0
   },
   {
    "text": "avsnitt/027-zebran-plockar-undan/film/satt-ihop.sh --de",
