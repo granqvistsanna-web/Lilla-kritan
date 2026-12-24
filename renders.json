@@ -1,5 +1,5 @@
 {
- "at": 1798101128,
+ "at": 1798101129,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -186,6 +186,12 @@
    "start": 1798100940,
    "slut": 1798101127,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/022-kaninen-ater-frukost",
+   "vad": "render",
+   "koad": 1798101127,
+   "start": 1798101128
   }
  ]
 }
