@@ -1,5 +1,5 @@
 {
- "at": 1798125312,
+ "at": 1798125314,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -141,6 +141,11 @@
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4",
    "vad": "render",
    "koad": 1798124628
+  },
+  {
+   "text": "film-ff2.sh",
+   "vad": "sätter ihop",
+   "koad": 1798125311
   }
  ]
 }
