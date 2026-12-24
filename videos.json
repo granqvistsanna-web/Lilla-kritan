@@ -19628,7 +19628,7 @@
  },
  "080-en": {
   "name": "080 Leoparden odlar morötter i boken (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-en-bok",
@@ -19861,7 +19861,11 @@
     "[happy] And bye-bye, little leopard! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-23 22:01"
+  "manusAt": "2026-12-23 22:01",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/080-en-1224-0443.mp4",
+  "duration": 297.6,
+  "rendered": "2026-12-24 04:43 (engelska, nattkörning 24/12, molnet)",
+  "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-en.mp4"
  },
  "090-en": {
   "name": "090 Leoparden städar stallet i boken (engelska)",
