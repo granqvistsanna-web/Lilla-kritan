@@ -1,5 +1,5 @@
 {
- "at": 1798131088,
+ "at": 1798131093,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "hel.sh",
    "vad": "render",
-   "koad": 1798131047
+   "koad": 1798131047,
+   "start": 1798131093
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
