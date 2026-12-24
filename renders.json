@@ -1,5 +1,5 @@
 {
- "at": 1798093562,
+ "at": 1798093573,
  "jobb": [
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/film/satt-ihop.sh",
@@ -120,6 +120,11 @@
    "start": 1798093379,
    "slut": 1798093562,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/054-lammet-badar/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798093573
   }
  ]
 }
