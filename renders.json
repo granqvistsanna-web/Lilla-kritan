@@ -1,14 +1,6 @@
 {
- "at": 1798139774,
+ "at": 1798139809,
  "jobb": [
-  {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798137746,
-   "start": 1798137746,
-   "slut": 1798138238,
-   "kod": 1
-  },
   {
    "text": "produktion/da2/",
    "vad": "kort bit",
@@ -136,7 +128,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/en/rost.txt --en",
    "vad": "render",
    "koad": 1798139772,
-   "start": 1798139772
+   "start": 1798139772,
+   "slut": 1798139808,
+   "kod": 0
   }
  ]
 }
