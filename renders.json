@@ -1,14 +1,6 @@
 {
- "at": 1798085173,
+ "at": 1798085188,
  "jobb": [
-  {
-   "text": "avsnitt/054-lammet-badar/scener/badet",
-   "vad": "render",
-   "koad": 1798084667,
-   "start": 1798084667,
-   "slut": 1798084670,
-   "kod": 0
-  },
   {
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/053-leoparden-stadar/scener/sovrummet",
    "vad": "förhandsvisning",
    "koad": 1798085143,
-   "start": 1798085173
+   "start": 1798085173,
+   "slut": 1798085187,
+   "kod": 0
   }
  ]
 }
