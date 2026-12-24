@@ -1,5 +1,5 @@
 {
- "at": 1798084893,
+ "at": 1798084897,
  "jobb": [
   {
    "text": "avsnitt/053-leoparden-stadar/scener/sovrummet",
@@ -92,7 +92,8 @@
   {
    "text": "avsnitt/053-leoparden-stadar/scener/sovrummet/rader.json",
    "vad": "render",
-   "koad": 1798084701
+   "koad": 1798084701,
+   "start": 1798084896
   },
   {
    "text": "render.mjs",
