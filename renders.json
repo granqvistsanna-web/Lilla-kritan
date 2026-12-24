@@ -1,5 +1,5 @@
 {
- "at": 1798151328,
+ "at": 1798151363,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798150113,
    "start": 1798150114,
    "slut": 1798151051,
-   "kod": 0
-  },
-  {
-   "text": "strip.mjs",
-   "vad": "render",
-   "koad": 1798150358,
-   "start": 1798150373,
-   "slut": 1798150385,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
    "koad": 1798151074,
-   "start": 1798151170
+   "start": 1798151170,
+   "slut": 1798151361,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
