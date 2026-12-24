@@ -1,5 +1,5 @@
 {
- "at": 1798115726,
+ "at": 1798115806,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -53,14 +53,6 @@
    "koad": 1798112408,
    "start": 1798114429,
    "slut": 1798114565,
-   "kod": 0
-  },
-  {
-   "text": "job2.sh --de",
-   "vad": "render",
-   "koad": 1798113556,
-   "start": 1798113978,
-   "slut": 1798114180,
    "kod": 0
   },
   {
@@ -181,7 +173,9 @@
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1798115377,
-   "start": 1798115528
+   "start": 1798115528,
+   "slut": 1798115805,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
