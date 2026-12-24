@@ -1,5 +1,5 @@
 {
- "at": 1798082356,
+ "at": 1798082359,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh --en",
@@ -131,6 +131,11 @@
    "start": 1798082351,
    "slut": 1798082353,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/056-raven-gar-och-lagger-sig",
+   "vad": "render",
+   "koad": 1798082359
   }
  ]
 }
