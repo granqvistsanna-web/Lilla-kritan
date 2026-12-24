@@ -1,5 +1,5 @@
 {
- "at": 1798075574,
+ "at": 1798075582,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
-   "koad": 1798075356
+   "koad": 1798075356,
+   "start": 1798075582
   }
  ]
 }
