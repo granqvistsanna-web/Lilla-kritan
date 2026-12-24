@@ -1,5 +1,5 @@
 {
- "at": 1798101005,
+ "at": 1798101128,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -7,14 +7,6 @@
    "koad": 1798099283,
    "start": 1798099283,
    "slut": 1798099719,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
-   "vad": "render",
-   "koad": 1798099354,
-   "start": 1798099399,
-   "slut": 1798099414,
    "kod": 0
   },
   {
@@ -191,7 +183,9 @@
    "text": "avsnitt/022-kaninen-ater-frukost/film/avsnitt-022-de.mp4",
    "vad": "render",
    "koad": 1798100940,
-   "start": 1798100940
+   "start": 1798100940,
+   "slut": 1798101127,
+   "kod": 0
   }
  ]
 }
