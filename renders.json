@@ -1,5 +1,5 @@
 {
- "at": 1798130360,
+ "at": 1798130363,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten/fframes",
    "vad": "render",
-   "koad": 1798130359
+   "koad": 1798130359,
+   "start": 1798130359
   }
  ]
 }
