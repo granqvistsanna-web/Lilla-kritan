@@ -1,14 +1,6 @@
 {
- "at": 1798151966,
+ "at": 1798151980,
  "jobb": [
-  {
-   "text": "avsnitt/062-sommaren-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1798150113,
-   "start": 1798150114,
-   "slut": 1798151051,
-   "kod": 0
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/pl/rost.txt",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798151573,
-   "start": 1798151965
+   "start": 1798151965,
+   "slut": 1798151980,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
