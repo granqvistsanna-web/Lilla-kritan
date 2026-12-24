@@ -1,5 +1,5 @@
 {
- "at": 1798151185,
+ "at": 1798151224,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -152,6 +152,11 @@
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
    "koad": 1798151178
+  },
+  {
+   "text": "produktion/da2/dinorna-gungar",
+   "vad": "render",
+   "koad": 1798151221
   }
  ]
 }
