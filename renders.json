@@ -1,5 +1,5 @@
 {
- "at": 1798072423,
+ "at": 1798072424,
  "jobb": [
   {
    "text": "produktion/da2/dinon-gommer-sig",
@@ -142,6 +142,11 @@
    "vad": "render",
    "koad": 1798072421,
    "start": 1798072421
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada",
+   "vad": "kort bit",
+   "koad": 1798072424
   }
  ]
 }
