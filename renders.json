@@ -1,5 +1,5 @@
 {
- "at": 1798100502,
+ "at": 1798100524,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -7,14 +7,6 @@
    "koad": 1798099114,
    "start": 1798099114,
    "slut": 1798099317,
-   "kod": 0
-  },
-  {
-   "text": "dump.mjs",
-   "vad": "render",
-   "koad": 1798099264,
-   "start": 1798099264,
-   "slut": 1798099268,
    "kod": 0
   },
   {
@@ -158,7 +150,9 @@
    "text": "ord046.sh",
    "vad": "render",
    "koad": 1798100036,
-   "start": 1798100487
+   "start": 1798100487,
+   "slut": 1798100524,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
