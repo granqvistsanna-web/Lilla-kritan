@@ -1,19 +1,11 @@
 {
- "at": 1798143343,
+ "at": 1798143383,
  "jobb": [
   {
    "text": "rendera-flod.sh",
    "vad": "render",
    "koad": 1798142514,
    "start": 1798142514
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4",
-   "vad": "render",
-   "koad": 1798142783,
-   "start": 1798142889,
-   "slut": 1798142905,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -131,7 +123,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
    "koad": 1798143341,
-   "start": 1798143341
+   "start": 1798143341,
+   "slut": 1798143382,
+   "kod": 0
   }
  ]
 }
