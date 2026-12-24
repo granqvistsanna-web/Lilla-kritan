@@ -1,5 +1,5 @@
 {
- "at": 1798152014,
+ "at": 1798152019,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/pl/rost.txt",
@@ -135,7 +135,8 @@
   {
    "text": "mini.sh --en",
    "vad": "render",
-   "koad": 1798151639
+   "koad": 1798151639,
+   "start": 1798152018
   },
   {
    "text": "okänt jobb",
