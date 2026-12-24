@@ -1,5 +1,5 @@
 {
- "at": 1798140535,
+ "at": 1798140552,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798138393,
    "start": 1798138424,
    "slut": 1798139690,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798138416,
-   "start": 1798138476,
-   "slut": 1798138651,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-en.mp4",
    "vad": "render",
    "koad": 1798140457,
-   "start": 1798140533
+   "start": 1798140533,
+   "slut": 1798140551,
+   "kod": 0
   },
   {
    "text": "produktion/three-rum/render-koda.mjs",
