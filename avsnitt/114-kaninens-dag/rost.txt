@@ -1,0 +1,48 @@
+01-titta-en-kanin  [warm] Titta! En kanin.
+02-kaninen-sover  [quietly] Schh … Kaninen sover.
+03-var-ar-klockan  [curious] Men var är klockan?
+04-kritan-ritar  [curious] Kritan ritar något. Vad blir det?
+05-en-klocka  [happy] En klocka!
+06-tick-tack  [playful] Klockan säger tick, tack.
+08-klockan-ar-sju  [warm] Klockan är sju.
+09-dags-att-vakna  [happy] Dags att vakna!
+10-god-morgon  [happy] God morgon, kaninen!
+11-sovit-gott  [curious] Har du sovit gott?
+12-vad-harligt  [warm] Vad härligt!
+14-klockan-ar-tio  [warm] Klockan är tio.
+15-vad-ska-kaninen-gora-1  [curious] Vad ska kaninen göra nu?
+16-leka  [happy] Leka! Dags att leka.
+17-bygger-ett-torn  [warm] Kaninen bygger ett torn.
+18-oj  [surprised] Oj!
+19-tornet-star-kvar  [happy] Tornet står kvar. Vilket högt torn!
+21-klockan-ar-tolv  [warm] Klockan är tolv.
+23-kurrar-i-magen  [playful] Oj! Det kurrar i magen.
+24-dags-att-ata  [happy] Dags att äta!
+25-tallriken-ar-tom  [surprised] Men tallriken är tom.
+26-titta-kritan  [curious] Titta, kritan! Vad blir det?
+27-en-morot  [happy] En morot!
+28-varsagod  [warm] Varsågod, kaninen.
+29-tack-kritan  [happy] Tack, kritan!
+30-mums  [playful] Mums! Kaninen äter moroten.
+31-kaninen-ar-matt  [warm] Nu är kaninen mätt.
+33-klockan-ar-sex  [warm] Klockan är sex.
+34-vad-ska-kaninen-gora-2  [curious] Vad ska kaninen göra nu?
+35-borsta-tanderna  [happy] Borsta tänderna! Dags att borsta tänderna.
+36-kaninen-borstar  [warm] Kaninen borstar tänderna.
+37-rena-tander  [happy] Så rena tänder!
+39-klockan-ar-sju-igen  [warm] Klockan är sju igen.
+40-hela-varvet  [warm] Visaren har gått hela varvet runt.
+41-vilken-fin-dag  [happy] Åh, vilken fin dag!
+42-ska-du-sova  [curious] Vad sa du, kaninen? Ska du sova nu?
+43-ja-vad-skont  [warm] Ja, vad skönt!
+44-da-sager-vi-god-natt  [warm] Då säger vi god natt.
+45-god-natt-klockan  [warm] God natt, klockan!
+46-god-natt-manen  [warm] God natt, månen!
+47-god-natt-kaninen  [quietly] God natt, kaninen.
+48-en-gang-till  [happy] En gång till!
+49-sju-vakna  [happy] Klockan sju. Vakna!
+50-tio-leka  [happy] Klockan tio. Leka!
+51-tolv-ata  [happy] Klockan tolv. Äta!
+52-sex-borsta  [warm] Klockan sex. Borsta tänderna!
+53-sju-sova  [warm] Klockan sju. Sova.
+54-hej-da  [quietly] Hej då, kaninen. Vi ses!

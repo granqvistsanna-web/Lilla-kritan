@@ -151,7 +151,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Turkosa påfågeln | [pafagel-turkos.md](pafagel-turkos.md) | Gissa, Mix 10 |
 | Badringen | [badring.md](badring.md) | 028 |
 | Tavlan i sovrummet | [tavla-sovrum.md](tavla-sovrum.md) | 026, 027 |
-| Köksklockan | [klocka-rod.md](klocka-rod.md) | 022 |
+| Köksklockan | [klocka-rod.md](klocka-rod.md) | 022, 114 |
 | Väggskåpet | [vaggskap.md](vaggskap.md) | 022, 030 |
 | Tavlan | [tavlan.md](tavlan.md) | 030 |
 | Tavlan med tomte | [tavlan-tomte.md](tavlan-tomte.md) | 038 |
@@ -402,3 +402,5 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Kritans karta (dino) | [karta-dino.md](karta-dino.md) | 101 |
 | Trollsländan | [trollslanda.md](trollslanda.md) | 101 |
 | Ladan med öppna dörrar | [ladan-oppen.md](ladan-oppen.md) | 105 |
+| Resväskan (öppen, stängd, uppifrån med fyra fack) | [resvaska.md](resvaska.md) | Kritans ABC recept 4, Packa väskan B |
+| Bänken | [bank.md](bank.md) | Kritans ABC recept 4, Packa väskan B |

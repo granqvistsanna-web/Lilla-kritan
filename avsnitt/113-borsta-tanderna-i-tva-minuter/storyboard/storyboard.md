@@ -1,0 +1,134 @@
+# Storyboard – Avsnitt 113 · Borsta tänderna i två minuter (utkast)
+
+**Status:** utkast 2026-12-24, inte godkänt. Samma format som [030:s storyboard](../../030-borsta-borsta-gulliga-djur/storyboard/storyboard.md): tabellen ska senare styra filmen.
+
+**Tiderna är sångtid** ur [`../rader.txt`](../rader.txt) (`../sang.m4a`, 2:46,4, 96 bpm, en takt 2,5 s, en rad med eko 5,0 s). Sången klipps aldrig. Tider med **~** är räknade ur takten. Hur mycket som ligger före sången (titel eller intro) är inte bestämt, se Öppet.
+
+**Idén i bild:** någon borstar i varje bild från 0:17,5 till 2:17,2. Ett barn som borstar med ska aldrig se ett djur som står och väntar på sin tur i närbild. Bytet mellan djuren är ett hårt klipp till nästa djur, som redan har borsten i munnen.
+
+**Regler för bilden:** en plats (badrummet), tre utsnitt och **hårda klipp** mellan dem: helbild (1,0), ansiktet (2,8), munnen (4,0), plus de tre ansiktena (1,95) i slutet som i 030. Inga zoomar, ingen kameraåkning. Ett klipp per sjungen rad, på radens första ord. Lugn rörelse: tyngden på slaget, ingen studs, inga snurr. Det som sjungs syns när det sjungs. Ingen text i bild.
+
+**Vem gör vad:** versen visar var djuret börjar (lejonet uppe, zebran nere, alligatorn framme). I refrängen blir hela munnen ren, så att varje djur slutar med vita tänder på "hela munnen ler". I runda 4 är allas tänder redan vita och de borstar runt och runt tillsammans.
+
+**Uppställning:** handfatet med pallen står mitt i bild, tandborstmuggen står på handfatet. Den som borstar står vid handfatet. Den som senast blev klar väntar till höger med stängd mun och tittar på den som borstar (som i 030). I runda 4 och slutet står de på rad ett steg framför handfatet: lejonet, zebran, alligatorn.
+
+**Tandraden (⏱, behöver Sannas ja):** fyra små tänder i rad högst upp i bilden, lika i alla utsnitt (de ligger på bildytan, inte i rummet). De är matta från början. En blir vit när en runda är klar. Ingen klocka, inga siffror.
+
+| id | m:ss.s | plats | ljud | bild | ⏱ |
+|---|---|---|---|---|---|
+| 00 | 0:00.0 | Handfatet · nära (3,3) | *(intro, 3 takter)* · **plopp** (korken av), **plupp** (tandkrämen) | Som 030:s öppning: tandkrämstuben står vid handfatets vänstra ände, tandborsten ligger bredvid. En sak i taget: korken lossnar och landar bredvid · tuben lutar sig över borsten · en rand tandkräm på borsten · tuben ställer sig igen | – |
+| 01 | ~0:07.5 | Badrummet · helbild | Nu ska vi borsta tänderna! *(Borsta tänderna! 0:11.1)* | Hårt klipp. Lejonet tittar fram vid vänstra kanten på raden, zebran vid högra kanten på ekot. Borsten med tandkrämen ligger på handfatet | de fyra tänderna tonas in, matta |
+| 02 | ~0:12.5 | Badrummet · helbild | Nu ska vi borsta tänderna! *(Borsta tänderna! ~0:15.6)* | Alligatorn tittar upp bakom handfatet på raden. På ekot vinkar alla tre (armen bakom kroppen) | matta |
+| 10 | ~0:17.5 | Lejonet · ansiktet (2,8) | Lejonet gapar stort och brett! *(Stort och brett! ~0:20.6)* · lejonets ljud lågt 0:18.0 · **borstljud** från 0:20.6 | **Borstningen börjar.** Hårt klipp: lejonet står redan vid handfatet. Munnen öppnas stort på "gapar", matta tänder uppe och nere. På ekot kommer borsten upp och börjar gnugga | matta |
+| 11 | ~0:22.5 | Lejonet · munnen (4,0) | Borstar uppe, det går lätt! *(Det går lätt! 0:25.6)* | Borsten går längs övre raden, fram och tillbaka i takt. Lite skum | matta |
+| 12 | 0:27.5 | Lejonet · ansiktet (2,8) | Borsta, borsta, hit och dit! *(Hit och dit! 0:30.6)* | Borsten går åt vänster på "hit" och åt höger på "dit", och en gång till på ekot. Lejonet blundar glatt | matta |
+| 13 | 0:32.5 | Lejonet · munnen (4,0) | Tand för tand blir ren och vit! *(Ren och vit! 0:35.6)* · **tindra** 0:35.6 | Övre raden blir vit, en tand i taget, en per slag. På ekot sveper en glans över raden | matta |
+| 14 | 0:37.5 | Lejonet · munnen (4,0) | Borsta, borsta, lite mer! *(Lite mer! 0:40.5)* | Borsten flyttar till undre raden, som blir vit en tand i taget | matta |
+| 15 | 0:42.6 | Lejonet · ansiktet (2,8) | Titta, hela munnen ler! *(Munnen ler! 0:45.5)* · **glans** 0:45.5 | Borsten sänks ur bild. Brett tandleende, alla tänder vita. På ekot en glansstjärna på en tand | **tand 1 blir vit** 0:45.5 |
+| 20 | 0:47.5 | Badrummet · helbild | Zebran borstar nere sen! *(Nere sen! 0:50.5)* · zebrans ljud lågt 0:48.0 · **borstljud** hela raden | Hårt klipp: zebran står vid handfatet och borstar redan. Lejonet väntar till höger med stängd mun och tittar på zebran. På "nere" flyttar zebran borsten till undre raden | 1 vit |
+| 21 | 0:52.5 | Zebran · munnen (4,0) | Varje liten tand blir ren! *(Tand blir ren! 0:55.7)* | Borsten går längs undre raden, fram och tillbaka i takt. Lite skum | 1 vit |
+| 22 | 0:57.6 | Zebran · ansiktet (2,8) | Borsta, borsta, hit och dit! *(Hit och dit! 1:00.5)* | Borsten går åt vänster på "hit" och åt höger på "dit". Zebrans öron vickar i takt | 1 vit |
+| 23 | 1:02.5 | Zebran · munnen (4,0) | Tand för tand blir ren och vit! *(Ren och vit! 1:05.5)* · **tindra** 1:05.5 | Undre raden blir vit, en tand i taget. Glanssvep på ekot | 1 vit |
+| 24 | 1:07.4 | Zebran · munnen (4,0) | Borsta, borsta, lite mer! *(Lite mer! 1:10.5)* | Borsten flyttar till övre raden, som blir vit en tand i taget | 1 vit |
+| 25 | 1:12.4 | Zebran · ansiktet (2,8) | Titta, hela munnen ler! *(Munnen ler! 1:15.5)* · **glans** 1:15.5 | Borsten sänks ur bild. Brett tandleende, glansstjärna på ekot | **tand 2 blir vit** 1:15.5 |
+| 30 | 1:17.4 | Badrummet · helbild | Alligatorn har en lång rad! *(En lång rad! 1:20.6)* · alligatorns ljud lågt 1:17.9 · **borstljud** från 1:20.6 | Hårt klipp: alligatorn står vid handfatet, zebran väntar till höger och tittar. På "lång rad" gapar alligatorn: munnen går över hela den breda nosen och har dubbelt så många tänder som de andras. Zebran gör stora ögon. På ekot börjar borsten gnugga längst till vänster | 2 vita |
+| 31 | 1:22.3 | Alligatorn · ansiktet (2,8) | Borstar fram och blir så glad! *(Blir så glad! 1:25.5)* | **Den roliga bilden.** Borsten åker längs hela framraden, från ena änden till den andra. Det tar hela raden, och den är framme först på ekot. Alligatorn blundar glatt | 2 vita |
+| 32 | 1:27.2 | Alligatorn · munnen (4,0) | Borsta, borsta, hit och dit! *(Hit och dit! 1:30.5)* | Munnen är bredare än bilden: borsten åker ut ur bild åt vänster på "hit" och kommer tillbaka och åker ut åt höger på "dit" | 2 vita |
+| 33 | 1:32.4 | Alligatorn · ansiktet (2,8) | Tand för tand blir ren och vit! *(Ren och vit! 1:35.5)* · **tindra** 1:35.5 | Övre raden blir vit som en våg från vänster till höger, två tänder per slag. Glanssvep på ekot | 2 vita |
+| 34 | 1:37.4 | Alligatorn · ansiktet (2,8) | Borsta, borsta, lite mer! *(Lite mer! 1:40.5)* | Undre raden blir vit på samma sätt, från höger till vänster | 2 vita |
+| 35 | 1:42.4 | Alligatorn · ansiktet (2,8) | Titta, hela munnen ler! *(Munnen ler! 1:45.4)* · **glans** 1:45.4 | Borsten sänks ur bild. Filmens bredaste tandleende. Glansstjärna på ekot | **tand 3 blir vit** 1:45.4 |
+| 40 | 1:47.3 | Badrummet · helbild | Nu är alla tre igång! *(Tre igång! 1:50.4)* · **borstljud** (alla tre) till 2:15 | Hårt klipp: alla tre på rad framför handfatet, var och en med en likadan turkos borste. De börjar borsta tillsammans på "igång". Tänderna är redan vita | 3 vita |
+| 41 | 1:52.2 | Badrummet · helbild | Runt och runt till samma sång! *(Samma sång! ~1:55.5)* | Borstarna går i små cirklar, alla tre i takt, ett varv per slag. Kropparna väger lugnt från sida till sida, tyngden på slaget | 3 vita |
+| 42 | 1:57.2 | Lejonet · ansiktet (2,8) | Borsta, borsta, hit och dit! *(Hit och dit! ~2:00.4)* | Lejonet borstar i cirklar, skum i mungipan | 3 vita |
+| 43 | 2:02.4 | Zebran · ansiktet (2,8) | Tand för tand blir ren och vit! *(Ren och vit! ~2:05.5)* · **tindra** 2:05.5 | Zebran borstar i cirklar. Glanssvep över tänderna på ekot | 3 vita |
+| 44 | 2:07.4 | Alligatorn · ansiktet (2,8) | Borsta, borsta, lite mer! *(Lite mer! ~2:10.5)* | Alligatorn borstar i cirklar längs den långa raden | 3 vita |
+| 45 | 2:12.3 | Badrummet · helbild | Titta, hela munnen ler! *(Munnen ler! ~2:15.4)* · **glans** 2:15.4 | Hårt klipp till raden: borstarna sänks, tre tandleenden. På ekot en glansstjärna hos var och en, en i taget. **Borstningen är klar, två minuter** | **tand 4 blir vit** 2:15.4, alla fyra glänser till |
+| 46 | 2:17.2 | Badrummet · helbild | *(musik, 5 s)* · **klink** 2:18.0, 2:19.2, 2:20.4 | De ställer borstarna i muggen på handfatet, en i taget: lejonet, zebran, alligatorn. Sedan står de stilla på rad och stänger munnarna, ca 1 s före frågan | tandraden tonas bort 2:20.5 |
+| 50 | 2:22.2 | De tre ansiktena · nära (1,95) | Var är tänderna? *(till 2:24.2, sedan 4 s utan sång)* | Hårt klipp till de tre ansiktena sida vid sida, munnarna stängda, ögonen på tittaren. De lutar huvudet lite. Ca 2:26 tittar de på varandra och tillbaka på tittaren, så att väntan inte står helt still | – |
+| 51a | ~2:28.5 | Lejonet · ansiktet (2,8) | Där är dom! · **glans** | Hårt klipp: brett tandleende | – |
+| 51b | ~2:31.0 | Zebran · ansiktet (2,8) | Där är dom! · **glans** | Hårt klipp: brett tandleende | – |
+| 51c | ~2:33.5 | Alligatorn · ansiktet (2,8) | Där är dom! · **glans** | Hårt klipp: det långa tandleendet | – |
+| 51d | ~2:36.0 | De tre ansiktena · nära (1,95) | Där är dom! | Alla tre ler med tänderna samtidigt | – |
+| 51e | ~2:38.5 | De tre ansiktena · nära (1,95) | Där är dom! | Samma bild: de lutar huvudena mot varandra, kawaii-ögon | – |
+| 51f | ~2:41.0 | Badrummet · helbild | Där är dom! · **tindra** | Hårt klipp till raden: ett mjukt glädjehopp tillsammans, några gnistor | – |
+| 52 | 2:43.0 | Badrummet · helbild | Hej då! *(till 2:44.5)* | Samma bild. Alla tre vinkar (armen bakom kroppen). Kritirisen sluter sig 2:44.5–2:46.0 | – |
+
+**36 rader.** Sånglängd 2:46,4. Varje sjungen rad i `rader.txt` har en egen rad här. Det ger ca 12,5 bildbyten per minut och en ny bild var 5:e sekund under sången (`format/regelbok.md`: 6–23 per minut).
+
+**Om det inte är sex "Där är dom!":** är det tre, stryks 51d–51f och 51c följs av helbilden med hoppet. Lyssna ut det först (`rader.txt`).
+
+## Ljud som läggs i klippet (sångtid)
+
+Sången har inga ljudeffekter. De här läggs lågt under musiken.
+
+| Ljud | Tid | Rad |
+|---|---|---|
+| Tandkrämen: plopp, plupp | 0:01.5, 0:04.0 | 00 |
+| Lejonets ljud (mjukt, inte ett rytande) | 0:18.0 | 10 |
+| Borstljud | 0:20.6–0:42.6 | 10–14 |
+| Glanssvep (tindra) | 0:35.6 | 13 |
+| Glans | 0:45.5 | 15 |
+| Zebrans ljud | 0:48.0 | 20 |
+| Borstljud | 0:47.5–1:12.4 | 20–24 |
+| Glanssvep | 1:05.5 | 23 |
+| Glans | 1:15.5 | 25 |
+| Alligatorns ljud | 1:17.9 | 30 |
+| Borstljud | 1:20.6–1:42.4 | 30–34 |
+| Glanssvep | 1:35.5 | 33 |
+| Glans | 1:45.4 | 35 |
+| Borstljud (alla tre) | 1:47.3–2:15.0 | 40–45 |
+| Glanssvep | 2:05.5 | 43 |
+| Glans, tre i rad | 2:15.4 | 45 |
+| Klink (borsten i muggen) | 2:18.0, 2:19.2, 2:20.4 | 46 |
+| Glans | 2:28.5, 2:31.0, 2:33.5 | 51a–c |
+| Gnistor (tindra) | 2:41.0 | 51f |
+
+`skrubba`, `tindra`, `plopp` och `plupp` användes i 030–033. Lejonets, zebrans och alligatorns ljud och klinket är inte kollade mot ljudbanken än: sök först där, sedan Openverse (CC0/BY).
+
+## Det som måste finnas före bygget
+
+| Vad | Läge |
+|---|---|
+| **Figurerna** | De nya Rust-riggarna (Sanna 2026-12-24): `produktion/fframes-bok/src/v2/lage.rs`, `zebbe.rs`, `allie.rs`. Lejonet är det släta (`premium-v3/`), zebran och alligatorn v2 (`premium/`). Aldrig v1-bilderna |
+| **Det släta lejonet i Rust** | Gjort 2026-12-24: `lage.rs` ritar `premium-v3/`, figurprovet godkänt |
+| **Tandmunnen** | Finns i alla tre modulerna (`delar::tandmun`). Måtten i gapet är inte provade på de här tre: provbild |
+| **Tandborsten i handen** på alla tre | Gjord 2026-12-24, i JS-riggen och i Rust (`delar::Borste`) |
+| **Alligatorns långa tandrad** | Gjord 2026-12-24: åtta runda tänder per rad |
+| **Alligatorn framifrån** | Figuren är ritad framifrån med en bred platt nos, så den långa raden visas framifrån. Ingen ny pose från sidan behövs |
+| **Tre likadana borstar** i bild 40–46 | Samma turkosa urklipp tre gånger, ingen ny sak |
+| **Tandborstmuggen** | Finns (`assets/rekvisita/tandborstmuggen/`). Får tre borstar plats i den? Provbild |
+| **Provbilder** | Gjorda 2026-12-24 i `provbild/`: 10, 31 och 40. Väntar på Sanna |
+
+## Beslut inför bygget (2026-12-24)
+
+Sanna sa "Build the film" efter provbilderna utan att svara på frågorna nedan, så bygget följer förslagen. Allt går att ändra i förhandsvisningen.
+
+1. **Tandraden uppe i bild: med**, som i provbild 40 (den bild Sanna valde). Inte uttryckligen godkänd.
+2. **Före sången: inget eget intro.** Titeln "Borsta tänderna" står över bild 00 de första sekunderna. Prenumerera-kortet och outrot läggs efter kritirisen vid sammanslagningen.
+3. **Lejonets, zebrans och alligatorns ljud: inga.** Bara borstljud, plopp, glans och klink, lågt under sången. Inget i ljudbanken är kollat för de tre djuren, och inget nytt ljud görs utan Sannas ja.
+4. **Sex "Där är dom!"** (51a–51f), som båda whisper-modellerna hörde.
+5. **Rummet och kanten:** det lösare badrummet ur provbild 40 (handfatet mellan lejonet och zebran, skåpet med muggen och tavlan uppe till vänster, stora handduken till höger, ankan framför, ingen matta) och den tunnare vita kanten (Sanna 2026-12-24, i sessionen om komposition).
+6. **fframes med Rust-riggarna** (Sanna 2026-12-24).
+
+## Avvikelser i bygget (2026-12-24)
+
+Förhandsvisningen `film/113-forhandsvisning.mp4` (fframes, `fframes/src/video.rs`) följer tabellen ovan utom här:
+
+| Bild | Byggt så här | Varför |
+|---|---|---|
+| Alla | **Muggen och tuben står på handfatets läpp**, inte på skåpet som i provbild 40 | Borstarna ska ner i muggen i bild 46, och bild 00 behöver tuben och borsten vid handfatet |
+| Alla | **Tandraden sitter uppe till höger** i alla utsnitt, inte mitt i bild som i provbild 40 | Mitt i bild ligger den över huvudet i ansikts- och munbilderna |
+| Alla | **Rörelserna ligger på sångens mätta slag** (0,6246 s, första slaget 0,215 s), klippen på tabellens tider | Radernas tider ur whisper ligger 0,2–0,3 s före ettan |
+| 00 | Borsten ligger över muggen. Tuben lyfter från korken (korken står kvar på läppen), glider över borsten, klämmer och ställer sig på korken igen | Tuben står på sin kork, så korken kan inte "landa bredvid" utan att tuben välter |
+| 01–02 | Alla tre kommer in från kanterna och går till sin plats: lejonet från vänster (stannar och tittar fram vid kanten), zebran från höger på ekot i en enda promenad, alligatorn efter den på nästa rad. Lugn gång, högst ca 250 px/s, och stegen följer sträckan (100 px per steg) | Alligatorn kan inte titta upp bakom handfatet utan att gå genom det. Platserna är samma hela filmen: lejonet, handfatet, zebran, alligatorn. Zebran har 1 120 px att gå och hinner inte stanna vid kanten utan att fötterna glider |
+| 20, 30 | Alla tre står i bild, de som väntar tittar på den som borstar | Helbilden är samma rum hela filmen; ingen kliver ut och in |
+| 15, 25, 35, 45 | Tandleendet kommer direkt när borsten är nere (ca 1 s in i raden), stjärnan på ekot | "Titta, hela munnen ler!" sjungs från radens början |
+| 11, 13, 14, 21, 23, 24 | **Zoom 3,5** i stället för 4,0, med hela huvudet i bild (luft över manen och öronen, handfatet kapat i nederkant). Lejonet står lite till vänster i bilden | Vid 4,0 skars manen och zebrans öron av och tandraden låg över manen. 3,5 är det närmaste där munnen ändå ryms |
+| 32 | **Zoom 13** i stället för 4,0 | Alligatorns mun är 162 px bred i plattan. Först vid 13 är den bredare än bilden, så att borsten åker ut åt vänster på "hit" och åt höger på "dit" |
+| 46 | Borstarna flyger i en båge från tassarna ut åt sidan, över det egna huvudet och ner över muggens kant (ca 1 s var). Ingen går fram till muggen. Lejonets kast börjar 2:16,9, strax före bildens början (samma utsnitt som bild 45) | Lugnare än tre promenader på 4 s, och borsten går aldrig framför ett ansikte. Alligatorns borste går högt över zebran |
+| 50, 51d–e | **Zoom 1,33** i stället för 1,95, djuren 425 px isär, armarna intill kroppen | Tre djur med armar och svans är 1 280 px breda tillsammans när tassarna inte ska gå in i grannen: närmare än så skärs lejonet eller alligatorn av i kanten. Nu drygt 5 % luft på båda sidor |
+| 51e | Kawaii-ögonen byts i en bildruta, huvudena lutar sig sedan mjukt | Glada bågar och stora ögon går inte att blanda utan en suddig mellanbild |
+| 51a–c | Stjärnan och glansljudet kommer på "dom", 1 s efter klippet | Bilden på ordet |
+| 10–15, 42 | I lejonets närbilder ritas hela borstarmen framför kroppen (posens `hand` 0 i filmen), i helbild bara handen som i riggen | Lejonets pose "borstar" visar bara handen med tonad rot, som i närbild ser ut som en lös tass mot manen. Hela armens nedre ände är gömd bakom handfatet eller under bildkanten i närbilderna, men inte i helbild |
+| Alla | Blinkningarna är rena (ögonen öppna eller slutna, `rena_ogon`), och glada bågar och kawaii-ögon blinkar inte | Halvt sänkta ögonlock såg stränga ut i enstaka rutor |
+| Ljud | Borstljudet är `skrubb-1` i slinga, glanssvepet `tindra-4`, glansstjärnan `tindra-3`, `plopp-1`, `plupp-1`, muggklinket `mugg-klink-2..4` (ett per borste). Allt 8–20 dB under sången | Bara ljud som finns. Sången ligger orörd från t = 0 |

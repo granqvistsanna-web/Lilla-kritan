@@ -1,0 +1,194 @@
+# Kritans klocka – en dag på papperet, klockslag för klockslag (utkast)
+
+**Kritans klocka** är en serie där ett djurs dag berättas genom **fem hela klockslag** på en stor klocka som kritan ritar. Bilden är den från *Vad gör älgen?* ([kritans-ord-pa-papperet.md](kritans-ord-pa-papperet.md)): ett stort djur på ett rent, benvitt papper, som går längs en remsa och hittar en sak i taget. Piloten är [114 Kaninens dag](../avsnitt/114-kaninens-dag/manus.md).
+
+Idé: Sanna 2026-12-24 (*"plan learning time clock recept"*, *"Write both"*). Samma dag bytte hon bilden från pop-up-boken till papperet: *"lets use the same style as älgen gör saker, plain bg"*. Det första utkastet låg i Kritans bok med ett rum och ett fönster, och det är borta. Allt annat här är Claudes förslag och startvärden. Inget är provat.
+
+Det som inte står här görs som i Kritans ord på papperet: papperet, marklinjen, vandringen, klistermärkena, rösten, ljuden, QA och YouTube.
+
+## Vad barnet lär sig
+
+Barn på 1–4 år lär sig inte läsa av en klocka, och filmen försöker inte. Den lär tre saker som de kan ta in:
+
+| Vad | Hur det syns hos oss |
+|---|---|
+| Dagen har en ordning | morgon, dag, kväll och natt kommer alltid i samma ordning, och solen går i en båge över klockan |
+| Klockan har siffror och en visare som pekar | den korta visaren glider till en siffra, och siffran lyser |
+| Varje klockslag hör ihop med något barnet känner igen | *"Klockan är sju. Dags att vakna!"* |
+
+Klockan är vävd i en berättelse, som räkningen ([rakna.md](rakna.md), *Berättelsen först*). Den blir aldrig en lektion: ingen förklarar visarna, ingen räknar slagen och ingen frågar barnet vad klockan är.
+
+## Bilden
+
+Som i [kritans-ord-pa-papperet.md](kritans-ord-pa-papperet.md), *Bilden*:
+
+- **Papperet** är benvitt `#FAF8F2` och byter aldrig färg, inte heller på natten. Ingen himmel, inget rum, inget fönster.
+- **Marken** är en tunn, ljus kritlinje. Inne: inga grästuvor.
+- **Djuret är stort**, kroppen 55–60 % av bildens höjd. **En sak i bild åt gången**, v2-urklipp med vit kant och mjuk kritskugga.
+- **Klockan** är det enda som är nytt i bilden. Den finns uppe på papperet, ovanför marken, och är alltid ensam i sin bild.
+
+## Formen
+
+| Del | Vad som händer | Ca |
+|---|---|---|
+| Titeln | *Kaninens dag* står på papperet i 3 s. Inget långt intro | 3 s |
+| Djuret sover | sängen på papperet, djuret ligger på sidan och blundar | 8 s |
+| Klockan saknas | kameran glider upp till tomt papper. Kritan ritar klockan, gisspaus, *"En klocka!"*, *"Klockan säger tick, tack."* | 18 s |
+| Fem klockslag | klockslingan fem gånger (se nedan) | 5 × 25–40 s |
+| Hjälpen | vid **ett** klockslag saknas något, och kritan ritar en hjälpsak. *"Varsågod, …"* – *"Tack, kritan!"* | ingår |
+| God natt | sista klockslaget är samma siffra som det första, och djuret är tillbaka vid sängen | 25 s |
+| Dagsarket | fem klistermärken i rad med en liten klocka över varje. *"En gång till!"* | 20 s |
+| Hej då | djuret sover. Prenumerera-kortet och outrot | 5 s |
+
+**Längden:** räkna med 3:30–4:00, och räkna den ur raderna innan något lovas.
+
+**Varvet:** dagen börjar och slutar på samma siffra, så den korta visaren går exakt ett varv. Remsan gör samma sak: djuret går åt höger hela dagen och **åt vänster tillbaka till sängen** på kvällen.
+
+## Klockan
+
+Klockan är filmens huvudsak: den saknas först, och kritan ritar den. Den har inget ansikte och är ingen figur.
+
+- **Formen:** rund väggklocka rakt framifrån, tjock ram i en stark färg, gräddvit urtavla. Köksklockan ([`rekvisita/klocka-rod.md`](../rekvisita/klocka-rod.md)) är utgångsläget för formen.
+- **Urtavlan är en bild, siffror och visare är kod.** Ramen och tavlan är ett urklipp med tom tavla, så att siffrorna kan lysa och visarna röra sig.
+- **Siffrorna 1–12** står alla på tavlan, lika stora, i mörk krita och rund stil (samma typsnitt som titlarna). Ingen sekundvisare och inga minutstreck.
+- **Den korta visaren** är tjock och röd med rund spets. Det är den barnet ska titta på, och bara den rör sig.
+- **Den långa visaren** är smal och gråbrun och pekar alltid rakt upp. Vi visar bara hela timmar. Klockan tolv ligger visarna på varandra, den korta överst.
+- **Siffran lyser:** när visaren är framme får siffran en solgul rund platta bakom sig, som växer fram lugnt (0,3 s) med ett litet hopp. Plattan ligger kvar tills visaren går vidare.
+
+- **När kritan ritar klockan** pekar den korta visaren på fem, aldrig på sex eller tolv: då ligger visarna i en rak linje och ser ut som en enda. Kritan ritar konturen i ett drag, tavlans kant och de två visarna. Siffrorna kommer med fyllningen.
+
+**Vald klocka (Sanna 2026-12-24, *"A, the red one"*):** röda köksklockan. Urklippet med tom tavla är `assets/rekvisita/klocka-rod/cut/klocka-rod-tom.png` (prickarna bortmålade ur 022:s klocka) med konturen `klocka-rod-tom-kontur.json`. Tavlans mitt ligger i (448,5, 446,5), tavlan har radien 352 px och ramen 425,5 px. Måtten för siffrorna, plattan och visarna står i `avsnitt/114-kaninens-dag/grind2/klockor.html` (`tavla()`). De två andra varianterna (blå med tunn ram, väckarklocka med ben) valdes bort.
+
+## Klockbilden och solbågen
+
+**Klockbilden** är samma bild varje gång: klockan mitt på det rena papperet, ca 60 % av bildens höjd, och ingenting annat än **solbågen**. Kameran glider upp dit från djuret (0,8 s) och ner igen, som till klistermärkesarket i 112.
+
+**Solbågen** är dagens ordning utan himmel: en liten gul kritsol som går i en båge över klockan, från vänster till höger. Det finns ingen linje för bågen, bara solen. På kvällen går solen ner till höger och månen kommer upp med en stjärna.
+
+I klockbilden händer två saker samtidigt, och de hör ihop:
+
+1. Den korta visaren glider medurs till nästa klockslag. Glidningen tar 0,5 s per timme, minst 1,2 s och högst 3 s, mjukt i början och slutet, utan studs.
+2. Solen glider lika länge till sin nya plats i bågen.
+
+| Klockslag | Solen eller månen |
+|---|---|
+| 6–8 på morgonen | solen lågt till vänster om klockan, på väg upp |
+| 9–11 | solen halvvägs upp till vänster |
+| 12 | solen rakt över klockan |
+| 1–4 | solen halvvägs ner till höger |
+| 5–6 på kvällen | solen lågt till höger |
+| 7 på kvällen och senare | månen över klockan, en stjärna bredvid |
+
+Solen, månen och stjärnan ritas i kod med kritfyllning och vit kant, som klistermärken. De finns bara i klockbilden.
+
+## Klockslingan
+
+Samma ordning vid varje klockslag. Det som byts är siffran, saken på remsan, ledtråden och handlingen.
+
+| Steg | Bild | Malin | Ljud |
+|---|---|---|---|
+| 1 | kameran glider upp till klockbilden. Visaren och solen glider | – | ett lågt tick för varje siffra visaren går förbi |
+| 2 | siffran lyser | *"Klockan är tio."* | ett mjukt ding, **ett** slag oavsett siffra |
+| 3 | kameran glider ner. Djuret har hört dinget (öronen upp), ser något utanför bild och går dit, 2–3 s. Saken glider in. Reaktionsslag | – | steg, djurets ljud |
+| 4 | **ledtråden:** djuret tar upp saken | *"Vad ska kaninen göra nu?"* | – |
+| 5 | **gisspaus 2,5 s**, ledtråden pågår | – | – |
+| 6 | djuret börjar. **Klistermärket slås upp** ovanför, sitter 1,5 s och flyger upp ur bild | *"Leka! Dags att leka."* | `pop` |
+| 7 | handlingen på riktigt, 10–15 s, med en närbild och ett reaktionsslag | en eller två repliker **efter** det som händer | handlingens ljud |
+
+- **Frågan vid två eller tre klockslag, inte alla.** Första klockslaget har ingen fråga (djuret sover) och sista är god natt. Tillsammans med kritans två teckningar blir det högst fyra gisspauser per film.
+- **Ledtråden gör frågan möjlig att svara på.** Barnet kan inte läsa klockan, men det ser tandborsten i tassen.
+- **Ett klockslag får ett problem** av en ny sort per film (något saknas, är tomt, sitter fast, är kallt), och kritan ritar hjälpsaken. Då faller frågan bort vid det klockslaget.
+- **Malin gissar inte** som i charaden. Här frågar hon, och barnet gissar på ledtråden.
+- **Visa, vänta, säg:** visaren är framme innan Malin säger klockslaget, och djuret gör innan Malin kommenterar.
+
+## Klistermärkena och dagsarket
+
+- **Ett märke per klockslag:** djuret i handlingen, en stillbild ur riggen, som i 109 och 112.
+- **Dagsarket** sist: djuret sover, kameran glider upp till tomt papper, och de fem märkena ligger i **en** rad från vänster till höger, i dagens ordning. Över varje märke sitter en liten klocka som visar sitt klockslag, och över den solen eller månen.
+- Malin säger `[happy]` *"En gång till!"* och sedan klockslaget och ordet. Klockan tänds först, märket studsar på ordet, ca 2,5 s var: *"Klockan sju. Vakna!"* De två sista sägs lugnt.
+- Arket är också miniatyrens och Pinterest-bildens motiv: en dag i fem bilder.
+
+## Språket
+
+| När | Replik | Tagg |
+|---|---|---|
+| Klockan är ritad | *Klockan säger tick, tack.* | `[playful]` |
+| Klockslaget | *Klockan är tio.* | `[warm]` |
+| Frågan | *Vad ska kaninen göra nu?* | `[curious]` |
+| Svaret | *Leka! Dags att leka.* | `[happy]` |
+| Sista klockslaget | *Klockan är sju igen.* | `[warm]` |
+| Dagsarket | *Klockan sju. Vakna!* | `[happy]`, de två sista `[warm]` |
+
+- Klockslagen skrivs med bokstäver i manus: *sju*, inte *7*.
+- Bara hela timmar. Aldrig *halv*, *kvart*, *över* eller *i*, och aldrig *på morgonen* och *på kvällen* som förklaring: solen visar det.
+- Malin säger aldrig *tick, tack* medan visaren går. Det gör ljudet.
+- Ingen räkning av slag eller siffror. Vill en film räkna något gäller [rakna.md](rakna.md).
+- Reglerna i övrigt som i Kritans ord: inga djurnamn, inget *du* i berättelsen, inga stödrepliker, inga utdragna ord, aldrig *"Vad kan det vara?"*, Malin efter handlingen.
+
+## Ljudet
+
+- **Ticket** (`tick`) högst 0,3, och bara när visaren går.
+- **Dinget** är samma ljud i alla filmer. Prova `ding`, `pling` och `godnatt-pling` ur banken först. Ett nytt görs bara om inget passar, och då utan ord i prompten.
+- **Ingen ny musik.** `gissa-glad-plockig` på 0,2 under, som i 109 och 112, halverad från sista klockslaget.
+- Djurets ljud ett i taget och aldrig under Malin.
+
+## Det som byts per film
+
+Djuret, sakerna på remsan, de fem klockslagen med sina handlingar, problemet och hjälpsaken. Klockan, klockbilden, solbågen, klockslingan, dinget, dagsarket och replikerna är samma.
+
+**Välj klockslagen så här:** högst fem. Första och sista är samma siffra. De tre i mitten är olika siffror, utspridda runt tavlan, och varje handling är något ett litet barn gör själv varje dag.
+
+| Film | Djur och remsa | Klockslagen | Status |
+|---|---|---|---|
+| 1 · Kaninens dag | kaninen: sängen, klossarna, bordet, handfatet och tillbaka till sängen | sju vakna · tio leka · tolv äta · sex borsta tänderna · sju sova | ✅ grind 1 godkänd 2026-12-24, [avsnitt 114](../avsnitt/114-kaninens-dag/manus.md) |
+| 2 | förslag: ett annat djur ute (lekplatsens saker) | – | idé |
+
+Senare, när formen är godkänd: halva timmar för de äldsta barnen, en mix med flera dagar i rad, och engelska versioner (*"It's seven o'clock. Time to wake up!"*) efter godkänd svensk film.
+
+## Bygget
+
+- **I fframes**, från 112:s crate (`avsnitt/112-vad-gor-kaninen/fframes/`): papperet, kaninen och rörelserna som rena tal i `rorelser.rs`. Borsta tänderna vid handfatet och att ligga på sidan i sängen finns redan där.
+- **Nytt i kod:** klockan (siffrorna, visarna, den gula plattan) och solbågen. Båda styrs av **ett** tal, klockslaget, så att visaren och solen aldrig kan hamna i otakt. Koden ligger i avsnittet tills en andra film använder den, sedan flyttas den till `kritan`.
+- **Kritan ritar** klockan och hjälpsaken enligt skillen `kritan-ritar`: konturen i ett drag, några få streck, och bilden fylls i inifrån.
+
+## Grindarna
+
+Som 109 och 112. Det som är extra:
+
+| Grind | Extra |
+|---|---|
+| 1 · Manus | de fem klockslagen, saken och ledtråden per klockslag, vilket klockslag som har problemet. Kolla att första och sista siffran är samma |
+| 2 · Rekvisita | klockan i tre varianter, och klockbilden vid alla fem klockslagen sida vid sida |
+| Rörelserna (före 5) | riggprov av de nya rörelserna, som i 112 |
+| 5 · Animatik | dagsarket som stillbild |
+| 6 | täta bilder (6 per sekund) när visaren glider och när siffran tänds |
+
+## YouTube
+
+Förslag på titel: *Kaninens dag 🕖 Lär dig klockan | Första orden för små barn | Lilla Kritan*. Beskrivningen får en rad till de vuxna före prenumerera-raden: *"Titta på klockan tillsammans: när vaknar ni, när äter ni, när sover ni?"* Skriv "små barn", aldrig "bebisar", och kalla inte filmen lugn.
+
+## Checklista
+
+- [ ] Rent benvitt papper hela filmen, också på natten. En sak i bild åt gången.
+- [ ] Fem klockslag, bara hela timmar, första och sista samma siffra.
+- [ ] Klockan saknas först och kritan ritar den.
+- [ ] Bara den korta visaren rör sig, alltid medurs. Den långa pekar upp.
+- [ ] Visaren och solen glider samtidigt och lika länge. Solens plats stämmer med tabellen.
+- [ ] Siffran lyser och dinget kommer innan Malin säger klockslaget.
+- [ ] Djuret går till varje sak, kameran följer, och saken glider in. Tillbaka åt vänster till sängen sist.
+- [ ] Varje fråga har en ledtråd som syns innan frågan kommer.
+- [ ] Högst fyra gisspauser, 2,5 s var, och aldrig två i rad.
+- [ ] Ett klockslag har ett problem av en ny sort, och kritan ritar hjälpsaken.
+- [ ] Ett klistermärke per klockslag, och dagsarket med en klocka över varje.
+- [ ] Ticket högst 0,3 och bara när visaren går. Ett ding per klockslag.
+- [ ] Ingen räkning, inga halvtimmar, inga djurnamn, inga stödrepliker.
+- [ ] Djuret sover liggande på sidan och blundar, tassarna syns.
+- [ ] Längden är räknad ur raderna.
+
+## Öppet (väntar på Sanna)
+
+1. **Namnet:** *Kritans klocka* är ett arbetsnamn. Egen serie, eller nästa del av Kritans ord?
+2. **Solbågen:** en liten sol som går över klockan (förslaget), eller bara klockan på papperet.
+3. **Varvet eller fem olika siffror.** Receptet låter dagen sluta på samma siffra som den började.
+4. **Den långa visaren:** smal och stilla (receptet), eller ingen alls.
+5. **Frågan *"Vad är klockan?"*** före varje klockslag, som en ramsa. Receptet har den inte, eftersom barnet inte kan svara och det blir två frågor i rad.

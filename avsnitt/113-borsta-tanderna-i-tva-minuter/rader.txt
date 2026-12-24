@@ -1,0 +1,62 @@
+# Sångens rader med tider (sang.m4a, 2:46,4, Sannas tagning "Borsta tänderna!.m4a", 2026-12-24)
+
+Sångtid ur Whisper large-v3-turbo (-mc 0, -ml 40), ca ±0,3 s. ~ = räknad ur takten: 96 bpm, en takt 2,5 s, varje rad med eko är två takter (5,0 s), raden ca 3,1 s och ekot ca 1,9 s.
+Rutnätet håller hela vägen: en ny rad var 5,0 s från 0:07,5 till 2:17,5 (26 rader). Sången är inte klippt och klipps inte.
+
+**Borsttiden är 2:00:** från 0:17,5 (lejonets vers) till 2:17,2 (sista "munnen ler"), utan uppehåll.
+
+~0:00,0  (intro, 3 takter, ingen sång)
+
+# Öppning
+~0:07,5  Nu ska vi borsta tänderna! (Borsta tänderna! 0:11,1)
+~0:12,5  Nu ska vi borsta tänderna! (Borsta tänderna! ~0:15,6)
+
+# Runda 1 – lejonet, uppe
+~0:17,5  Lejonet gapar stort och brett! (Stort och brett! ~0:20,6)   [Whisper hörde "gapas": lyssna]
+~0:22,5  Borstar uppe, det går lätt! (Det går lätt! 0:25,6)
+0:27,5   Borsta, borsta, hit och dit! (Hit och dit! 0:30,6)
+0:32,5   Tand för tand blir ren och vit! (Ren och vit! 0:35,6)
+0:37,5   Borsta, borsta, lite mer! (Lite mer! 0:40,5)
+0:42,6   Titta, hela munnen ler! (Munnen ler! 0:45,5)
+
+# Runda 2 – zebran, nere
+0:47,5   Zebran borstar nere sen! (Nere sen! 0:50,5)
+0:52,5   Varje liten tand blir ren! (Tand blir ren! 0:55,7)
+0:57,6   Borsta, borsta, hit och dit! (Hit och dit! 1:00,5)
+1:02,5   Tand för tand blir ren och vit! (Ren och vit! 1:05,5)
+1:07,4   Borsta, borsta, lite mer! (Lite mer! 1:10,5)
+1:12,4   Titta, hela munnen ler! (Munnen ler! 1:15,5)
+
+# Runda 3 – alligatorn, framme
+1:17,4   Alligatorn har en lång rad! (En lång rad! 1:20,6)
+1:22,3   Borstar fram och blir så glad! (Blir så glad! 1:25,5)   [Whisper hörde "Borsta fram och bli": lyssna]
+1:27,2   Borsta, borsta, hit och dit! (Hit och dit! 1:30,5)
+1:32,4   Tand för tand blir ren och vit! (Ren och vit! 1:35,5)
+1:37,4   Borsta, borsta, lite mer! (Lite mer! 1:40,5)
+1:42,4   Titta, hela munnen ler! (Munnen ler! 1:45,4)
+
+# Runda 4 – alla tre, runt och runt
+1:47,3   Nu är alla tre igång! (Tre igång! 1:50,4)
+1:52,2   Runt och runt till samma sång! (Samma sång! ~1:55,5)   [Whisper hörde "tillsammans som": lyssna]
+1:57,2   Borsta, borsta, hit och dit! (Hit och dit! ~2:00,4)
+2:02,4   Tand för tand blir ren och vit! (Ren och vit! ~2:05,5)
+2:07,4   Borsta, borsta, lite mer! (Lite mer! ~2:10,5)
+2:12,3   Titta, hela munnen ler! (Munnen ler! ~2:15,4)
+2:17,2   (musik, 5 s)
+
+# Slut
+2:22,2   Var är tänderna?  (till 2:24,2)
+2:24,2   (4 s utan sång. Musiken fortsätter i samma styrka, det blir ingen tyst paus)
+~2:28,5  Där är dom!
+~2:31,0  Där är dom!
+~2:33,5  Där är dom!
+~2:36,0  Där är dom!
+~2:38,5  Där är dom!
+~2:41,0  Där är dom!
+2:43,0   Hej då!  (till 2:44,5)
+2:44,5   (musiken slutar, tyst 2:45,5; inget dansslut)
+
+## Att lyssna ut innan scenen tajmas
+- "Där är dom!" hörs sex gånger hos både Whisper large och small, med en takt (2,5 s) emellan. Texten hade en gång med eko. Är det sex, eller upprepar Whisper sig? Tiderna 2:28–2:42 är på hela sekunder hos Whisper, alltså ungefärliga.
+- Sången säger "dom", inte "de".
+- Öppningens två rader ligger i rutnätet (0:07,5 och 0:12,5) men Whisper drog ut första raden från 0:00. Kontrollera första ordet.

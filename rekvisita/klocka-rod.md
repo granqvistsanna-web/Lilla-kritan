@@ -4,7 +4,9 @@ En enkel rund väggklocka sedd rakt framifrån: en tjock rund ram i tomatröd (`
 
 **I 022:** hänger uppe till höger på köksväggen, 190 px i diameter i helbild, så att tickandet i hemmaljudet har en källa (Sanna 2026-11-11: "add clock to breakfast scene too"). Inte samma klocka som den blå väggklockan i 024 (`klocka.md`).
 
-Används i: 022 Kaninen äter frukost.
+Används i: 022 Kaninen äter frukost, 114 Kaninens dag.
+
+**I 114 (2026-12-24):** klockan är filmens huvudsak och ritas av kritan. Den använder `cut/klocka-rod-tom.png`, samma urklipp med de tolv prickarna bortmålade (`cv2.inpaint`), och konturen `cut/klocka-rod-tom-kontur.json`. Siffrorna 1–12, den gula plattan och visarna ritas i kod, se `format/kritans-klocka.md`. Tavlans mitt (448,5, 446,5), tavlans radie 352 px, ramens 425,5 px.
 
 **Bilder (2026-11-11, Google Flow, Nano Banana, 0 krediter, stilreferens bordet och pallen):** två tagningar i `assets/rekvisita/klocka-rod/original/klocka-rod-1…2.jpeg`. Vald nr 2 (renast ram), visarna bortmålade i `original/klocka-rod-utan-visare.png`, utklippt med `verktyg/egen_kant.py` till `cut/klocka-rod.png` (898×894), kanten omräknad till 9 px (1 %) med `tunn_kant.py`. Den ritade kanten ligger i `cut/klocka-rod-tjock.png`.
 

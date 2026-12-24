@@ -1,0 +1,125 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>114 · klockan, grind 2</title>
+<!-- Skiss för valet av klocka (grind 2). ?ark=varianter | timmar, ?v=A|B|C för timmarna.
+     Bara en skiss i kod: den valda klockans ram och tavla görs sedan som urklipp. -->
+<style>
+  @font-face { font-family: Fredoka; src: url(../../112-vad-gor-kaninen/fframes/media/fredoka-600.ttf); }
+  html, body { margin: 0; background: #FAF8F2; }
+  body { font-family: Fredoka, sans-serif; color: #4A3B33; }
+  #ark { display: grid; gap: 24px; padding: 24px; }
+  figure { margin: 0; }
+  figcaption { font-size: 34px; padding: 10px 4px 0; }
+  svg { display: block; width: 100%; height: auto; background: #FAF8F2; box-shadow: 0 0 0 2px #E9E3D6; }
+</style>
+<div id="ark"></div>
+<script src="klocka-ritning.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+const PAPPER = '#FAF8F2', MORK = '#4A3B33', ROD = '#E0533D', GRADDE = '#FFF4E2', SOL = '#FFC933';
+// en färg per klockslag på plattan bakom siffran (Sanna 2026-12-24), samma som FARG i fframes/src/rorelser.rs
+const FARG = { 7: '#FFD84D', 10: '#9AD47A', 12: '#FFAC52', 6: '#8CC9EE' }, KVALL = '#C6B4F0';
+const VARIANTER = {
+  A: { namn: 'A · Röda köksklockan (vald)', bild: '../../../assets/rekvisita/klocka-rod/cut/klocka-rod-tom.png', ram: ROD, ramMork: '#C94530', tjock: 0.15, siffra: 0.25, visare: ROD, vackar: false },
+  B: { namn: 'B · Blå, tunn ram, stora siffror', ram: '#7DB9E0', ramMork: '#5FA3D0', tjock: 0.09, siffra: 0.27, visare: ROD, vackar: false },
+  C: { namn: 'C · Väckarklockan med ben', ram: '#3FA79B', ramMork: '#2F8E84', tjock: 0.13, siffra: 0.25, visare: ROD, vackar: true },
+};
+// klockslaget → solens vinkel i bågen (grader, 180 = vänster, 90 = rakt över, 0 = höger); null = natt
+const BAGE = { 7: 163, 10: 125, 12: 90, 6: 17 };
+
+const pol = (cx, cy, r, grader) => [cx + r * Math.cos(grader * Math.PI / 180), cy - r * Math.sin(grader * Math.PI / 180)];
+const tim = (cx, cy, r, h) => pol(cx, cy, r, 90 - h * 30);          // siffrans plats på tavlan
+
+function sol(x, y, r) {
+  let s = `<g filter="url(#marke)">`;
+  for (let i = 0; i < 8; i++) {
+    const [x1, y1] = pol(x, y, r * 1.28, i * 45), [x2, y2] = pol(x, y, r * 1.62, i * 45);
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${SOL}" stroke-width="${r * 0.26}" stroke-linecap="round"/>`;
+  }
+  return s + `<circle cx="${x}" cy="${y}" r="${r}" fill="${SOL}"/></g>`;
+}
+function mane(x, y, r) {            // månen i en nattblå rund platta, så att natten syns på vitt papper
+  const st = (sx, sy, k) => { let d = ''; for (let i = 0; i < 10; i++) { const [px, py] = pol(sx, sy, i % 2 ? k * 0.45 : k, 90 + i * 36); d += (i ? 'L' : 'M') + px + ' ' + py; } return `<path d="${d}Z" fill="#FFE9A6"/>`; };
+  return `<g filter="url(#marke)"><circle cx="${x}" cy="${y}" r="${r}" fill="#34497A"/>
+    <path d="M ${x - r * 0.05} ${y - r * 0.55} a ${r * 0.55} ${r * 0.55} 0 1 0 ${r * 0.5} ${r * 0.78} a ${r * 0.45} ${r * 0.45} 0 1 1 ${-r * 0.5} ${-r * 0.78} Z" fill="#FFE9A6"/>
+    ${st(x + r * 0.42, y - r * 0.38, r * 0.2)}</g>`;
+}
+
+function klocka(v, cx, cy, R, h, lyser = FARG[h]) {   // lyser = plattans färg, false = ingen platta
+  const V = VARIANTER[v], K = window.KLOCKA_RITNING, rt = V.bild ? R * K.tavla / K.ram : R * (1 - V.tjock);   // tavlans radie
+  if (V.bild) {
+    const k = R / K.ram;
+    return `<image href="${V.bild}" x="${cx - K.mitt[0] * k}" y="${cy - K.mitt[1] * k}" width="${K.bild[0] * k}" height="${K.bild[1] * k}" filter="url(#skugga)"/>` + tavla(V, cx, cy, rt, h, lyser);
+  }
+  let s = `<g filter="url(#marke)">`;
+  if (V.vackar) {
+    for (const k of [-1, 1]) {
+      const [bx, by] = pol(cx, cy, R * 1.02, 90 - k * 38);
+      s += `<line x1="${cx + k * R * 0.5}" y1="${cy + R * 0.8}" x2="${cx + k * R * 0.78}" y2="${cy + R * 1.14}" stroke="${V.ramMork}" stroke-width="${R * 0.12}" stroke-linecap="round"/>`;
+      s += `<path d="M ${bx - R * 0.3} ${by + R * 0.08} a ${R * 0.3} ${R * 0.3} 0 0 1 ${R * 0.6} 0 Z" fill="${SOL}" transform="rotate(${k * 38} ${bx} ${by})"/>`;
+    }
+    s += `<line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy - R * 1.2}" stroke="${V.ramMork}" stroke-width="${R * 0.09}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy - R * 1.24}" r="${R * 0.09}" fill="${V.ramMork}"/>`;
+  }
+  s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${V.ram}"/><circle cx="${cx}" cy="${cy}" r="${rt + R * 0.025}" fill="${V.ramMork}"/></g>`;
+  return s + `<circle cx="${cx}" cy="${cy}" r="${rt}" fill="${GRADDE}"/>` + tavla(V, cx, cy, rt, h, lyser);
+}
+function tavla(V, cx, cy, rt, h, lyser) {      // siffrorna, plattan i klockslagets färg och visarna: det som blir kod i filmen
+  let s = `<g>`;
+  const rs = rt * 0.75;
+  if (lyser) { const [px, py] = tim(cx, cy, rs, h); s += `<circle cx="${px}" cy="${py}" r="${rt * 0.19}" fill="${lyser}"/>`; }
+  for (let n = 1; n <= 12; n++) {
+    const [x, y] = tim(cx, cy, rs, n);
+    s += `<text x="${x}" y="${y}" font-size="${rt * V.siffra}" text-anchor="middle" dominant-baseline="central" fill="${MORK}">${n}</text>`;
+  }
+  const [lx, ly] = tim(cx, cy, rt * 0.6, 12), [kx, ky] = tim(cx, cy, rt * 0.43, h);
+  s += `<line x1="${cx}" y1="${cy}" x2="${lx}" y2="${ly}" stroke="#9A8C80" stroke-width="${rt * 0.045}" stroke-linecap="round"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${kx}" y2="${ky}" stroke="${V.visare}" stroke-width="${rt * 0.115}" stroke-linecap="round"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${rt * 0.075}" fill="${MORK}"/></g>`;
+  return s;
+}
+
+function bild(v, h, natt = false, text = '') {
+  const cx = 960, cy = VARIANTER[v].vackar ? 640 : 620, R = VARIANTER[v].vackar ? 280 : 320, rb = VARIANTER[v].vackar ? 500 : 480;
+  let s = `<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="skugga" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="sk"/><feOffset in="sk" dy="7" result="sk2"/>
+        <feFlood flood-color="#6b5a45" flood-opacity=".16"/><feComposite in2="sk2" operator="in" result="skugga"/>
+        <feMerge><feMergeNode in="skugga"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="marke" x="-20%" y="-20%" width="140%" height="140%">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="kant"/>
+        <feFlood flood-color="#fff"/><feComposite in2="kant" operator="in" result="vit"/>
+        <feGaussianBlur in="kant" stdDeviation="7" result="sk"/><feOffset in="sk" dy="7" result="sk2"/>
+        <feFlood flood-color="#6b5a45" flood-opacity=".16"/><feComposite in2="sk2" operator="in" result="skugga"/>
+        <feMerge><feMergeNode in="skugga"/><feMergeNode in="vit"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <rect width="1920" height="1080" fill="${PAPPER}"/>`;
+  if (natt) s += mane(...pol(cx, cy, rb, 62), 92);
+  else if (BAGE[h] != null) s += sol(...pol(cx, cy, rb, BAGE[h]), 60);
+  s += klocka(v, cx, cy, R, h, natt ? KVALL : FARG[h]) + `</svg>`;
+  return `<figure>${s}${text ? `<figcaption>${text}</figcaption>` : ''}</figure>`;
+}
+
+const ark = document.getElementById('ark');
+if (Q.get('ark') === 'ritning') {
+  const K = window.KLOCKA_RITNING, L = 'fill="none" stroke="#4A3B33" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"';
+  const ram = (inne, t) => `<figure><svg viewBox="-60 -60 ${K.bild[0] + 120} ${K.bild[1] + 120}" xmlns="http://www.w3.org/2000/svg">${inne}</svg><figcaption>${t}</figcaption></figure>`;
+  const streck = `<path d="${K.kontur}Z" ${L}/>` + K.detaljer.map(d => `<path d="${d}" ${L}/>`).join('');
+  const bilden = `<image href="${VARIANTER.A.bild}" width="${K.bild[0]}" height="${K.bild[1]}"/>` + tavla(VARIANTER.A, K.mitt[0], K.mitt[1], K.tavla, 5, false);
+  ark.style.gridTemplateColumns = 'repeat(3, 1fr)'; ark.style.width = '2400px';
+  ark.innerHTML = ram(streck, 'Kritan ritar: konturen i ett drag, tavlans kant, två visare') + ram(bilden, 'Bilden den blir (klockan fem)') + ram(bilden + `<g opacity=".55">${streck}</g>`, 'Teckningen över bilden');
+} else if (Q.get('ark') === 'en') {
+  ark.style.padding = 0; ark.style.width = '1920px';
+  ark.innerHTML = bild(Q.get('v') || 'A', +(Q.get('h') || 10), !!Q.get('natt'));
+} else if ((Q.get('ark') || 'varianter') === 'varianter') {
+  ark.style.gridTemplateColumns = 'repeat(3, 1fr)';
+  ark.innerHTML = Object.keys(VARIANTER).map(v => bild(v, 10, false, VARIANTER[v].namn)).join('');
+} else {
+  const v = Q.get('v') || 'A';
+  ark.style.gridTemplateColumns = 'repeat(5, 1fr)';
+  ark.innerHTML = [[7, false, 'Klockan är sju'], [10, false, 'Klockan är tio'], [12, false, 'Klockan är tolv'], [6, false, 'Klockan är sex'], [7, true, 'Klockan är sju igen']]
+    .map(([h, n, t]) => bild(v, h, n, t)).join('');
+}
+</script>

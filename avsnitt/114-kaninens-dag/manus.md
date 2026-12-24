@@ -1,0 +1,212 @@
+# Avsnitt 114 – Kaninens dag
+
+Den första filmen i **Kritans klocka** ([`format/kritans-klocka.md`](../../format/kritans-klocka.md)): kaninens dag genom fem hela klockslag, på det rena, benvita papperet från *Vad gör älgen?* ([`format/kritans-ord-pa-papperet.md`](../../format/kritans-ord-pa-papperet.md)). Kaninen går längs remsan från sängen till klossarna, bordet och handfatet, och tillbaka till sängen. Ingen bok, ingen sång. Förlagan för bilden och bygget är [112 Vad gör kaninen?](../112-vad-gor-kaninen/manus.md).
+
+Idé: Sanna 2026-12-24 (*"plan learning time clock recept"*, *"Write both"*). Raderna är Claudes förslag.
+
+## Status
+
+| Grind | Status | Underlag |
+|---|---|---|
+| 1 · Manus | första versionen (i pop-up-boken) ✅ godkänd av Sanna 2026-12-24 (*"Approve the script"*). Samma dag: *"lets use the same style as älgen gör saker, plain bg"*. **Omskrivet för papperet 2026-12-24 och ✅ godkänt av Sanna samma dag (*"Approve the script"*).** Förslagen under *Öppet* gäller tills Sanna säger annat. Klockslagen, handlingarna och nästan alla repliker är desamma, se *Ändrat från bokversionen* | den här filen, [`rost.txt`](rost.txt) |
+| 2 · Rekvisita | alla saker på remsan har urklipp. **Klockan: Sanna valde A, röda köksklockan, 2026-12-24** (*"A, the red one"*), av tre skisser (B blå med tunn ram och C väckarklocka med ben valdes bort). Urklippet med tom tavla är gjort ur 022:s klocka (prickarna bortmålade) och konturen åt kritan är spårad. Siffrorna, plattan bakom siffran och visarna är kod. Klockan ritas med visaren på **fem**, så att de två visarna syns som två. Inget korn på klockan. Urklippet, teckningen och de fem klockbilderna väntar på Sanna under *Att granska* (`114-klocka`). Klockbilderna gjordes om 2026-12-24 kl. 23 med en färg per klockslag och den mindre plattan, som i `fframes/` | `assets/rekvisita/klocka-rod/cut/klocka-rod-tom.png` och `-kontur.json`, [`grind2/klocka-ritning.png`](grind2/klocka-ritning.png), [`grind2/klockbilden-A.png`](grind2/klockbilden-A.png), `grind2/klockbild-*.png`, `grind2/klockor.html` (`?ark=timmar&v=A`, `?ark=ritning`, `?ark=en&v=A&h=10`), `grind2/klocka-ritning.js` |
+| 3 · Röst | 48 repliker, Malin, Eleven v4, hela tagningar. **Kan spelas in tidigast 2026-12-28** (Sanna 2026-12-24 om 112: *"we cant record until 28 dec"*) | [`rost.txt`](rost.txt) |
+| 4 · Ljud | förslag i kolumnen *Ljud*, allt ur banken. Dinget väljs bland `ding`, `pling` och `godnatt-pling`. Ingen har lyssnat för den här filmen | – |
+| Rörelserna (före 5) | **riggprov klart 2026-12-24, väntar på Sanna** under *Att granska* (`114-rorelser`): klockbilden med alla fem glidningarna, vaknar, bygger tornet, äter moroten, borstar (112) och somnar, med ljudeffekter, utan röst. **En färg per klockslag** (Sanna 2026-12-24: *"lets add a color to each time"*) | *Rörelserna (riggprov)* nedan |
+| 5 · Animatik | – (väntar på rösten) | – |
+| 6 · Scenen | i fframes. Craten `klocka114` finns med rörelserna och klockbilden; kritan, vandringarna, märkena och dagsarket återstår | `fframes/` |
+
+## Kort
+
+| | |
+|---|---|
+| **Titel** | Kaninens dag (avsnitt 114) |
+| **YouTube-titel (förslag)** | *Kaninens dag 🕖 Lär dig klockan \| Första orden för små barn \| Lilla Kritan* |
+| **Figur (1)** | **kaninen** ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md)) |
+| **Plats (1)** | papperet: benvitt `#FAF8F2`, en tunn ljus kritlinje som golv. Inga grästuvor, det är inne |
+| **Klockslagen (5)** | sju vakna · tio leka · tolv äta · sex borsta tänderna · sju sova |
+| **Kritans teckningar** | **klockan** (den saknas på papperet) och **moroten** (tallriken är tom) |
+| **Klistermärken (5)** | kaninen i handlingen: vaknar, leker, äter, borstar tänderna, sover. På dagsarket med en liten klocka över varje |
+| **Kärna** | Klockan visar ett klockslag, kaninen går till nästa sak och gör det som hör dit, och solen går i en båge över klockan. När visaren har gått hela varvet är kaninen tillbaka vid sängen |
+| **Musik** | ingen ny: `gissa-glad-plockig` på 0,2 som i 109 och 112, halverad från sista klockslaget |
+| **Längd** | ca 3:30 före prenumerera-kortet, se *Längden* |
+
+## Ändrat från bokversionen
+
+| Bokversionen (godkänd) | På papperet |
+|---|---|
+| pop-up-boken, kaninens rum, blå vägg | rent benvitt papper, en sak i bild åt gången |
+| klockan på väggen bredvid fönstret, solen i fönstret | klockan ensam uppe på papperet, solen går i en båge över den |
+| kaninen skuttar runt i rummet | kaninen går längs remsan och sakerna glider in |
+| nattljus i rummet | papperet byter inte färg: månen, stjärnan och halverad musik |
+| *"Titta! En bok."*, *"Här bor kaninen."* | *"Titta! En kanin."* |
+| boken stängs | fem klistermärken, dagsarket (*"En gång till!"*) och *"Hej då, kaninen. Vi ses!"* |
+| gisspaus 3 s | gisspaus 2,5 s, som i 109 och 112 |
+
+## Saker på papperet
+
+Från vänster till höger på remsan. Alla har urklipp i `assets/rekvisita/<sak>/cut/`.
+
+| Sak | Bild | Klockslag |
+|---|---|---|
+| Sängen med kudden och täcket | `sangen`, `kudde`, `tacket` | sju vakna, sju sova |
+| Klossarna, fyra stycken | `klossar` (cirkel, fyrkant, trekant) | tio leka |
+| Bordet, pallen och tallriken | `bordet`, `pall`, `tallrik` | tolv äta |
+| Moroten, kritans teckning | `morot`, konturen finns (`morot-kontur.json`) | tolv äta |
+| Handfatet med muggen och tandborsten | `handfatet`, `tandborstmuggen`, `tandborsten` | sex borsta tänderna |
+| **Klockan**, kritans teckning | `klocka-rod-tom` (022:s röda köksklocka med tom tavla) med kontur, siffror och visare i kod | sju, tio, tolv, sex, sju |
+| Solen, månen, stjärnan, golvlinjen, skummet | kod | – |
+
+## Klockbilden
+
+Klockan mitt på det rena papperet, ca 60 % av bildens höjd. Kameran glider upp dit från kaninen och ner igen. Visaren och solen glider samtidigt.
+
+| Klockslag | Visaren | Över klockan | Glidning |
+|---|---|---|---|
+| före | pekar på fem | månen och en stjärna | – |
+| sju | fem → sju | månen går ner, solen kommer upp lågt till vänster | 1,2 s |
+| tio | sju → tio | solen halvvägs upp till vänster | 1,5 s |
+| tolv | tio → tolv | solen rakt över klockan | 1,2 s |
+| sex | tolv → sex | solen lågt till höger | 3 s |
+| sju | sex → sju | solen går ner, månen kommer upp, en stjärna tänds | 1,2 s |
+
+## Rader
+
+Bildkolumnen står i den ordning det händer. Där bilden kommer före repliken väntar Malin 0,4–0,8 s.
+
+| # | Bild | Malin säger | Ljud (förslag) |
+|---|---|---|---|
+| – | Tomt papper. Titeln *Kaninens dag* står på papperet i 3 s och tonas bort | – | `glimt` |
+| **Kaninen sover** | | | |
+| 01 | Sängen glider in. Kaninen ligger på sidan under täcket och blundar, tassarna över täckets kant | Titta! En kanin. | – |
+| 02 | Halvnära. Täcket häver sig lugnt, ett öra rycker till | Schh … Kaninen sover. | `snark-pip` lågt |
+| **Klockan saknas** | | | |
+| 03 | Kameran glider upp till tomt papper ovanför sängen | Men var är klockan? | – |
+| 04 | Kritan flyger in och ritar: ringen i ett drag, tavlans kant och de två visarna. **Gisspaus 2,5 s** | Kritan ritar något. Vad blir det? | `krita-ritar` |
+| 05 | Klockan fylls i inifrån och poppar upp. Den korta visaren pekar på fem. Månen och en stjärna tonas fram över klockan. Kritan flyger ut | En klocka! | `pop` |
+| 06 | Klockan vickar lite på varje tick | Klockan säger tick, tack. | `tick` × 2, före repliken |
+| **Sju · vakna** | | | |
+| 07 | Klockbilden. Visaren glider från fem till sju. Månen går ner och solen kommer upp till vänster | – | `tick` × 2 |
+| 08 | Sjuan får sin gula platta och hoppar | Klockan är sju. | ding |
+| 09 | Kameran glider ner till sängen. Ett öra reser sig, sedan det andra. Ögonen öppnas. Paus 0,8 s | Dags att vakna! | – |
+| 10 | Kaninen sätter sig upp, sträcker på sig och gäspar. Märket *vaknar* slås upp | God morgon, kaninen! | `gaspning`, `pop`, sedan `kanin-gullig-2` |
+| 11 | Kaninen tittar på oss. Efter frågan nickar den och svarar | Har du sovit gott? | `kanin-gullig-3b` i pausen |
+| 12 | Kaninen laddar (hukar, öronen bakåt) och hoppar ner på golvet | Vad härligt! | `hopp-mjuk`, `landa-mjuk` |
+| **Tio · leka** | | | |
+| 13 | Klockbilden. Visaren glider från sju till tio. Solen stiger | – | `tick` × 3 |
+| 14 | Tian lyser | Klockan är tio. | ding |
+| 15 | Kameran glider ner. Kaninen spetsar öronen, ser något till höger och går dit. Klossarna glider in. Kaninen blir glad och tar upp en kloss. **Gisspaus 2,5 s**, kaninen vänder på klossen | Vad ska kaninen göra nu? | `smasteg` |
+| 16 | Kaninen ställer klossen på golvet. Märket *leker* | Leka! Dags att leka. | `plopp`, `pop` |
+| 17 | Närbild tassarna. En kloss till ovanpå, och en till | Kaninen bygger ett torn. | `plopp` × 2 |
+| 18 | Helbild. Kaninen sträcker sig med den sista klossen och ställer den överst. Tornet vickar. Kaninen får stora ögon. **Paus 1 s utan ord** | Oj! | `tra-knarr` lågt |
+| 19 | Tornet står kvar. Kaninen gör ett glatt litet skutt | Tornet står kvar. Vilket högt torn! | `kanin-ny-fortjust` |
+| **Tolv · äta** | | | |
+| 20 | Klockbilden. Visaren glider från tio till tolv. Solen står rakt över klockan | – | `tick` × 2 |
+| 21 | Tolvan lyser, visarna ligger på varandra | Klockan är tolv. | ding |
+| 22 | Kameran glider ner. Magen kurrar, kaninen tittar ner på magen. **Paus 1 s utan ord** | – | `kurr` |
+| 23 | Kaninen lägger tassarna på magen | Oj! Det kurrar i magen. | – |
+| 24 | Kaninen ser något till höger och går dit. Bordet och pallen glider in. Kaninen sätter sig på pallen, fötterna sticker fram. Märket *äter* | Dags att äta! | `smasteg`, `pop` |
+| 25 | Närbild bordet. Tallriken är tom. Kaninen tittar på tallriken och öronen sjunker | Men tallriken är tom. | – |
+| 26 | Kritan flyger in och ritar en kontur på tallriken. **Gisspaus 2,5 s** | Titta, kritan! Vad blir det? | `krita-ritar` |
+| 27 | Moroten fylls i och poppar upp. Kaninens öron far upp | En morot! | `pop` |
+| 28 | Kaninen tar moroten, den ligger på båda tassarna | Varsågod, kaninen. | – |
+| 29 | Kaninen vinkar mot kritan (armen bakom kroppen), kritan flyger ut | Tack, kritan! | `kanin-gullig-2` |
+| 30 | Närbild. Kaninen knaprar, kinderna rör sig, moroten blir kortare | Mums! Kaninen äter moroten. | `knaper-morot`, `kanin-ny-mmm` |
+| 31 | Kaninen klappar sig på magen | Nu är kaninen mätt. | – |
+| **Sex · borsta tänderna** | | | |
+| 32 | Klockbilden. Visaren glider långsamt från tolv till sex. Solen sjunker ner till höger | – | `tick` × 6 |
+| 33 | Sexan lyser | Klockan är sex. | ding |
+| 34 | Kameran glider ner. Kaninen gäspar litet, ser något till höger och går dit. Handfatet glider in. Kaninen tar tandborsten ur muggen. **Gisspaus 2,5 s**, kaninen håller upp borsten | Vad ska kaninen göra nu? | `smasteg` |
+| 35 | Kaninen visar tänderna. Märket *borstar tänderna* | Borsta tänderna! Dags att borsta tänderna. | `pop` |
+| 36 | Närbild munnen. Kaninen borstar, skum och bubblor | Kaninen borstar tänderna. | `borsta` |
+| 37 | Kaninen sköljer, ställer borsten i muggen och ler stort, tänderna glimmar | Så rena tänder! | `kran`, `glimt` |
+| **Sju · sova** | | | |
+| 38 | Klockbilden. Visaren glider från sex till sju. Solen går ner, månen kommer upp och en stjärna tänds. Musiken halveras | – | `tick` |
+| 39 | Sjuan lyser | Klockan är sju igen. | `godnatt-pling` |
+| 40 | De gula plattorna vid sju, tio, tolv och sex tänds en i taget runt tavlan och slocknar igen | Visaren har gått hela varvet runt. | – |
+| 41 | Kameran glider ner. Kaninen sträcker på sig och gäspar stort | Åh, vilken fin dag! | `gaspning-2` |
+| 42 | Kaninen säger något och tittar **åt vänster** | Vad sa du, kaninen? Ska du sova nu? | `kanin-gullig-3b` före frågan |
+| 43 | Kaninen nickar och går åt vänster ur bild | Ja, vad skönt! | `smasteg` |
+| 44 | Klipp. Sängen. Kaninen kommer in från höger och kryper ner bakom täcket, tassarna över kanten. Märket *sover* faller in mjukt | Då säger vi god natt. | `lagga-sig`, `pop` |
+| 45 | Kameran glider upp. Klockan gör ett litet vick | God natt, klockan! | `tick` |
+| 46 | Månen och stjärnan blinkar till | God natt, månen! | – |
+| 47 | Kameran glider ner. Kaninen lägger sig på sidan och blundar | God natt, kaninen. | `lagga-sig` |
+| **Dagsarket** | | | |
+| 48 | Kameran glider upp till tomt papper. Fem märken faller in i en rad, med en liten klocka över varje | En gång till! | `glimt`, `pop` |
+| 49 | Klockan över första märket tänds, märket studsar på ordet | Klockan sju. Vakna! | `gaspning` lågt |
+| 50 | Andra märket | Klockan tio. Leka! | `plopp` lågt |
+| 51 | Tredje märket | Klockan tolv. Äta! | `knaper-morot` lågt |
+| 52 | Fjärde märket | Klockan sex. Borsta tänderna! | `borsta` lågt |
+| 53 | Femte märket, lugnt | Klockan sju. Sova. | – |
+| **Hej då** | | | |
+| 54 | Kameran glider ner till kaninen som sover | Hej då, kaninen. Vi ses! | `snark-pip` |
+| – | Prenumerera-kortet, outrot | – | – |
+
+## Så rör det sig
+
+| Stund | Rörelsen | Finns? |
+|---|---|---|
+| vaknar | öronen ett i taget, sitter upp, sträcker på sig, gäspar | **ny**. Att ligga på sidan i sängen finns i 112 |
+| går | gången åt höger mellan sakerna, åt vänster en gång (riktningsposen) | finns |
+| bygger | klossen ligger **på** tassen och ställs ovanpå tornet, tornet vickar som en helhet | **ny**, tornet i kod |
+| äter | sitter på pallen, moroten på båda tassarna, kinderna rör sig, moroten kortas | **ny**. `sitter` finns |
+| borstar | tandborsten ur muggen på handfatets kant, skum | finns i 112 (`borstar`) |
+| somnar | kryper ner bakom täcket, lägger sig på sidan, blundar | finns i 112 |
+
+Inget går genom något: kaninen är bakom täcket och framför sängen, klossarna står på varandra, moroten ligger på tassarna, kaninen står bakom handfatet. Kaninen vänds aldrig runt i bild. Hoppet ur sängen och den sista klossen laddas först.
+
+## Rörelserna (riggprov)
+
+Byggt 2026-12-24 i `fframes/` (craten `klocka114`): rörelserna är rena tal i `src/rorelser.rs`, ritningen i `src/video.rs`. Figurens matematik, handfatet och `borstar` hämtas ur 112:s crate (`ord112`) som beroende. 112:s ritfunktioner är privata och är därför kopierade till `video.rs`. Animatiken kan anropa samma funktioner med röstens tider.
+
+| Fil | Vad |
+|---|---|
+| [`rorelser/rorelser-prov.mp4`](rorelser/rorelser-prov.mp4) | provfilmen, 108 s: tio klipp i manusordning |
+| [`rorelser/kontaktark.jpg`](rorelser/kontaktark.jpg) | sex bilder per klipp |
+| [`rorelser/marken/`](rorelser/marken/) | fem kandidater till klistermärkena (hela bilden, inte frilagda) |
+
+Valt under bygget:
+
+- **En färg per klockslag** på plattan bakom siffran (Sanna 2026-12-24): sju gul `#FFD84D`, tio grön `#9AD47A`, tolv orange `#FFAC52`, sex blå `#8CC9EE`, sju på kvällen lila `#C6B4F0` (`FARG`). Papperet är oförändrat. I rad 40 tänds plattorna i sina egna färger. Provfilmens skyltar har samma färg. Färgerna är Claudes förslag.
+- **Klockan:** ett enda tal, `klockslag`, styr visaren, solen och månen. Solen och månen går upp och ner **bakom klockan**, som bakom en kulle.
+- **Plattan** är 0,19 av tavlans radie (även i `grind2/` sedan klockbilderna gjordes om), så att sexans och sjuans plattor inte går ihop i rad 40.
+- **Tornet:** det finns bara tre klossformer, så den blå fyrkanten är med två gånger: fyrkant, cirkel, fyrkant, trekant. Klossarna är ca 109 px höga, så att armen når den översta. Kloss två och fyra är redan i famnen när bilden klipper.
+- **Klossen och moroten ligger på tassen:** högertassen ritas bakom dem. Armen pekar alltid ut från axeln (`tass`, `svang`) och får inte släppa från kroppen (testet `armarna`).
+- **Moroten** tar slut på fem bett, från spetsen till blasten.
+- **Ljuden:** dinget är `ding-4`, tickandet `tick-1` på 0,3, ett tick per siffra. `godnatt-pling-1` är trasigt i banken (ett klick och sedan tystnad), och det är också `lagga-sig-1`, `smasteg-1`, `smasteg-2` och `gaspning-1`. De används inte i provet.
+
+Kör: `cargo test --release`, `klocka114 render -o …`, `LAGE=marke` för märkena (ruta 0–4). Byggen och renderingar genom `verktyg/rendera-plats.sh`.
+
+## Att tänka på i bygget
+
+- **Tillbaka åt vänster:** efter rad 43 går kaninen ur bild åt vänster, och rad 44 är filmens enda klipp, till sängen. Att gå hela remsan tillbaka tar för lång tid.
+- **Klockan följer med.** Den finns alltid rakt ovanför där kameran är, också när kaninen står vid handfatet. Den syns aldrig i samma bild som kaninen.
+- **Papperet byter inte färg på natten.** Kvällen syns på månen, stjärnan, gäspningarna och musiken.
+- **Tornet står kvar** på remsan. Det syns inte igen, eftersom vägen tillbaka är ett klipp.
+- **Märkena** är stillbilder ur riggen i handlingens tydligaste läge, som i 112 (`LAGE=marke`).
+
+## Längden
+
+48 repliker à ca 1,3 s (62 s), `GLES` 1,0 s × 54 rader (54 s), fyra gisspauser à 2,5 s (10 s), visarens fem glidningar (8 s), kameran upp och ner till klockan (8 s), tre vandringar (9 s), handlingarna utöver replikerna (ca 35 s), kritans två teckningar (10 s), titeln (3 s), dagsarket utöver replikerna (8 s): **ca 3:30**. Räknas om ur röstfilerna efter grind 3.
+
+## Gissa, lära, lugnt
+
+- **Gissa (fyra gånger, 2,5 s):** klockan (rad 04), leka (15), moroten (26), borsta tänderna (34). Varje gång syns ledtråden innan frågan kommer.
+- **Lära:** dagens ordning (solen går över klockan och månen kommer), fyra siffror som lyser och sägs (sju, tio, tolv, sex), och fem ord för vad man gör (vakna, leka, äta, borsta tänderna, sova). Dagsarket säger alla en gång till.
+- **Visa, vänta, säg:** visaren är framme innan Malin säger klockslaget. Kaninen vaknar, bygger, äter och borstar innan Malin säger det. Två pauser utan ord: tornet som vickar (18) och magen som kurrar (22).
+- **Lugnt:** ticket bara när visaren går, ett ding per klockslag, lugna skutt, ingen räkning, inga uppmaningar till barnet.
+
+## Regelkoll
+
+- En figur och en plats, inom `format/regler.md`. Avstegen är de som 109 och 112 redan har: ingen sång, inget ritintro, titeln på papperet i stället för introt.
+- Inga djurnamn. Inga stödrepliker. Aldrig *"Vad kan det vara?"*.
+- Malin säger *du* bara när hon pratar med kaninen (rad 11 och 42), aldrig i berättelsen.
+- Kaninen vinkar inte i slutet. Den sover, som i 112. I en mix läggs filmen sist.
+
+## Öppet
+
+1. **Solbågen:** en liten sol som går över klockan och en måne på kvällen (förslaget), eller bara klockan på papperet.
+2. **Sista klockslaget:** sju igen, så att visaren går hela varvet (förslaget), eller en egen siffra som åtta.
+3. **Klockan sex:** borsta tänderna (förslaget, lätt att gissa och finns redan i 112:s rörelser), eller plocka undan klossarna.
+4. **Rad 40** (*"Visaren har gått hela varvet runt."*) är filmens enda förklarande replik. Den kan strykas och bilden får säga det.
+5. **Lik 112:** båda filmerna har kaninen, sängen, handfatet och tandborsten. Vill du ha ett annat djur i den här, så att de inte liknar varandra för mycket?
