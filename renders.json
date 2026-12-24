@@ -1,14 +1,6 @@
 {
- "at": 1798088029,
+ "at": 1798088053,
  "jobb": [
-  {
-   "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
-   "vad": "render",
-   "koad": 1798087399,
-   "start": 1798087444,
-   "slut": 1798087462,
-   "kod": 0
-  },
   {
    "text": "b059.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "qa-uttal.py",
    "vad": "render",
    "koad": 1798088027,
-   "start": 1798088027
+   "start": 1798088027,
+   "slut": 1798088052,
+   "kod": 0
   }
  ]
 }
