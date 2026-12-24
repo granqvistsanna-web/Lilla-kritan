@@ -1,5 +1,5 @@
 {
- "at": 1798103030,
+ "at": 1798103032,
  "jobb": [
   {
    "text": "ord.sh",
@@ -38,7 +38,8 @@
   {
    "text": "bygg-en.sh",
    "vad": "render",
-   "koad": 1798100424
+   "koad": 1798100424,
+   "start": 1798103030
   },
   {
    "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
