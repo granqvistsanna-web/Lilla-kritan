@@ -1,5 +1,5 @@
 {
- "at": 1798151107,
+ "at": 1798151111,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798150113,
    "start": 1798150114,
    "slut": 1798151051,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "render",
-   "koad": 1798150183,
-   "start": 1798150184,
-   "slut": 1798150230,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/pl/rost.txt",
    "vad": "render",
    "koad": 1798150897,
-   "start": 1798150976
+   "start": 1798150976,
+   "slut": 1798151108,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
