@@ -1,5 +1,5 @@
 {
- "at": 1798118503,
+ "at": 1798118505,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -132,7 +132,8 @@
   {
    "text": "slutbit.py",
    "vad": "render",
-   "koad": 1798116982
+   "koad": 1798116982,
+   "start": 1798118505
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
