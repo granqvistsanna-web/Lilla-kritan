@@ -3,7 +3,7 @@
 //! (posens svans), fötterna är benen (yllenystanet-fot-l/r.png) och ansiktet är citronens, förstorat. Inga armar (armbilderna
 //! är tomma i JS) och ingen klappgnista (av i JS: g = 0). Utelämnat: skuggan och tårarna.
 use super::{Vb, bild, del, f1};
-use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
+use crate::rigg::{Ansikte, Pose, kl, mix2};
 use fframes::{FFramesContext, Svgr};
 
 pub const BLINK: u32 = 61;

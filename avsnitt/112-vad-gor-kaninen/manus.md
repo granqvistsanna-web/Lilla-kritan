@@ -1,0 +1,167 @@
+# Avsnitt 112 – Vad gör kaninen?
+
+Den andra charaden i **Kritans ord på papperet** ([`format/kritans-ord-pa-papperet.md`](../../format/kritans-ord-pa-papperet.md), film A under *Serien*): nio handlingsord ur kvällen hemma. Kaninen går över det rena, benvita papperet från handfatet till sängen. Malin gissar vad kaninen gör, ibland fel. Ingen bok, ingen sång. Förlagan är [109 Vad gör älgen?](../109-vad-gor-algen/manus.md).
+
+Idé: Sanna 2026-12-24 (*"plan more vad gör älgen episodes"*, *"Kaninen first"*). Orden, raderna och sakerna är Claudes förslag.
+
+## Status
+
+| Grind | Status | Underlag |
+|---|---|---|
+| 1 · Manus | ✅ godkänt av Sanna 2026-12-24 (*"Approve script"*). Förslagen under *Öppet* gäller tills Sanna säger annat: *tvättar sig* och *torkar sig*, *blundar* sist, *"God natt, grisen!"* | den här filen, [`rost.txt`](rost.txt) |
+| 2 · Rekvisita | genomgången 2026-12-24: **alla fjorton sakerna har urklipp** i `assets/rekvisita/<sak>/cut/`, inga nya saker. Två val för Sanna: vilket badkar (rosa `badkar`, blå `badkar-bla`, blå med kran) och vilken handduk (`handduk-krok` som hänger, eller den rutiga). Ingen har sett dem ihop på papperet än | *Saker på papperet* nedan |
+| 3 · Röst | **kan spelas in tidigast 2026-12-28** (Sanna 2026-12-24: *"we cant record until 28 dec"*). Till dess görs det som inte behöver rösten: grind 2 och 4 | [`rost.txt`](rost.txt) |
+| 4 · Ljud | genomgången mot ljudbankens anteckningar 2026-12-24: **allt finns, inga nya ljud**. Bytt ur första förslaget: `klunk` (är mjölk som hälls) → `slurp-3`–`6` (`slurp-1` och `-2` är tysta), `noff-gullig` → bara `-2` och `-4`. Ingen har lyssnat för den här filmen, se *Ljuden* nedan | kolumnen *Ljud* under Rader |
+| 5 · Animatik | – | – |
+| 6 · Scenen | – (fframes, som 109) | – |
+
+## Kort
+
+| | |
+|---|---|
+| **Titel** | Vad gör kaninen? (avsnitt 112) |
+| **YouTube-titel (förslag)** | *Vad gör kaninen? Badar, borstar tänderna, läser \| Första orden för små barn \| Lilla Kritan* |
+| **Figurer (2)** | **kaninen** ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md)) bär filmen, **grisen** ([`grisen-greta`](../../karaktarer/grisen-greta.md)) läser på golvkudden |
+| **Plats (1)** | papperet: benvitt `#FAF8F2`, en tunn ljus kritlinje som golv. Inga grästuvor, det är inne |
+| **Orden (9)** | tvättar sig, dricker, badar, plaskar, torkar sig, borstar, kramar, läser, blundar |
+| **Utbyggnaderna** | tassarna, välling, i badkaret, med ankan, öronen, tänderna, nallen, en bok |
+| **Felgissningar (3)** | *Dricker kaninen?* (badar), *Badar kaninen?* (borstar), *Plaskar grisen?* (läser). Varje felord har filmen redan lärt ut |
+| **Klistermärken (9)** | djuret i handlingen, en stillbild ur riggen per ord |
+| **Musik** | ingen ny: `gissa-glad-plockig` på 0,2 som i 109, halverad från sängen |
+| **Längd** | ca 3:50 före prenumerera-kortet (58 repliker mot 109:s 59). Räknas om ur röstfilerna |
+
+## Saker på papperet
+
+Från vänster till höger på remsan. Allt finns i `rekvisita/` och `assets/rekvisita/`.
+
+| Sak | Bild | Ord |
+|---|---|---|
+| Handfatet, med muggen och tandborsten på kanten | `handfatet`, `tandborstmuggen`, `tandborsten` | tvättar sig, borstar |
+| Pallen med vällingflaskan | `pall`, `vallingflaska` | dricker |
+| Badkaret, badankan, handduken över kanten | `badkar` (rosa, blå eller blå med kran), `badanka`, `handduk` (`handduk-krok` eller den rutiga) | badar, plaskar, torkar sig |
+| Nallen | `nalle` | kramar |
+| Golvkudden och bilderboken, grisen sitter där | `golvkudde` (från 109), `bilderbok` (stängd, sedd framifrån) | läser |
+| Sängen med kudden och täcket | `sangen`, `kudde`, `tacket` | blundar |
+| Golvlinjen, skummet, vattnet ur kranen, dropparna | kod | – |
+
+Tvålen har ingen bild i `assets/rekvisita/`. Skummet i kod räcker, så ingen ny sak behövs.
+
+**Rörelser.** Finns: gången, vinken, `borstar`, `sitter`, `haller`, `magen` och `stolt` i kaninens rigg, `bada` och `skum` i riggarna, grisens `sitter`. **Nya:** tvättar tassarna, dricker ur flaskan, plaskar, torkar öronen, kramar nallen, läser (håller boken), och kaninen **ligger på sidan** (kaninens rigg saknar `sover`-posen som älgen har).
+
+## Rader
+
+Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → Malins gissning → ordet (klistermärket slås upp) → meningen → utbyggnaden → kaninens svar → kaninen ser nästa sak och går dit.
+
+| # | Bild | Malin säger | Ljud |
+|---|---|---|---|
+| – | Tomt papper. Titeln *Vad gör kaninen?* står på papperet i 3 s och tonas bort | – | `glimt` |
+| 01 | Kaninen går in från vänster, stannar, vinkar (armen bakom kroppen) | Titta! En kanin. Hej, kaninen! | `smasteg`, `kanin-gullig-2` |
+| 02 | Halvnära, kaninen ser nyfiken ut. Den ser handfatet | Vad gör kaninen i kväll? | – |
+| **1 · tvättar sig** | | | |
+| 03 | Kaninen står bakom handfatet. Vattnet rinner, den gnuggar tassarna, skummet växer. Gisspaus | Vad gör kaninen? | `kran`, `skrubb` |
+| 04 | Halvnära. Märket *tvättar sig* | Jag vet! Tvättar sig! | `pop` |
+| 05 | Närbild tassarna i skummet | Kaninen tvättar sig. | `skrubb` |
+| 06 | Kaninen sköljer och håller upp två rena tassar | Kaninen tvättar tassarna! | `kran`, `droppar` |
+| | Svar: stolt, tassarna glimmar. Den ser flaskan på pallen | | `glimt`, `smasteg` |
+| **2 · dricker** | | | |
+| 07 | Kaninen tar flaskan med båda tassarna och dricker. Gisspaus | Vad gör kaninen? | `slurp-3` |
+| 08 | Halvnära. Märket *dricker* | Jag vet! Dricker! | `pop` |
+| 09 | Närbild nosen och flaskan, vällingen sjunker | Kaninen dricker. | `slurp-4`, `slurp-5` |
+| 10 | Kaninen håller upp den tomma flaskan | Kaninen dricker välling! | `kanin-ny-mmm` |
+| | Svar: kaninen ställer tillbaka flaskan och klappar sig på magen. Den ser badkaret och blir förvånad | | `smasteg` |
+| **3 · badar** | | | |
+| 11 | Helbild. Kaninen gör ett lugnt hopp in bakom badkarskanten. Huvudet och tassarna syns över kanten, skummet växer. Gisspaus | Vad gör kaninen? | `hopp-mjuk`, `plask` |
+| 12 | Kaninen tittar på tittaren | Dricker kaninen? | – |
+| 13 | Kaninen ruskar på öronen så att det stänker, fnissar | Nej! | `kanin-ny-fniss`, `droppar` |
+| 14 | Kaninen sjunker ner till nosen och kommer upp med skum på huvudet. Märket *badar* | Badar! | `pop`, `plask` |
+| 15 | Halvnära, skum på ena örat | Kaninen badar. | – |
+| 16 | Helbild, kaninen lutar sig nöjt mot kanten | Kaninen badar i badkaret! | `kanin-gullig-3b` |
+| **4 · plaskar** | | | |
+| 17 | Badankan guppar fram ur skummet. Kaninen plaskar med tassarna, dropparna flyger. Gisspaus | Vad gör kaninen? | `badanka-pip`, `plask` |
+| 18 | Halvnära. Märket *plaskar* | Jag vet! Plaskar! | `pop`, `plask` |
+| 19 | Närbild tassarna som slår i vattnet | Kaninen plaskar. | `plask` |
+| 20 | Ankan guppar i vågorna och hamnar på kaninens huvud | Kaninen plaskar med ankan! | `plask-stor`, `badanka-pip` |
+| | Svar: kaninen fnissar. Den kliver ur bakom kanten och skakar av sig vattnet | | `kanin-ny-fniss`, `skaka-vatten` |
+| **5 · torkar sig** | | | |
+| 21 | Halvnära. Kaninen tar handduken från badkarskanten och gnuggar magen. Gisspaus | Vad gör kaninen? | `handduk-gnugg` |
+| 22 | Märket *torkar sig* | Jag vet! Torkar sig! | `pop` |
+| 23 | Kaninen gnuggar kinderna | Kaninen torkar sig. | `handduk-gnugg` |
+| 24 | Närbild. Ett öra i taget gnuggas och ploppar upp, fluffigt | Kaninen torkar öronen! | `handduk-gnugg`, `pop` |
+| | Svar: mallig, båda öronen fluffiga. Kaninen hänger tillbaka handduken, tittar **åt vänster** och går tillbaka till handfatet | | `smasteg` |
+| **6 · borstar** | | | |
+| 25 | Kaninen tar tandborsten ur muggen och borstar. Gisspaus | Vad gör kaninen? | `borsta` |
+| 26 | Kaninen stannar med borsten i munnen | Badar kaninen? | – |
+| 27 | Kaninen skakar på huvudet, fnissar med skum runt munnen | Nej! | `kanin-ny-fniss` |
+| 28 | Den borstar vidare. Märket *borstar* | Borstar! | `pop`, `borsta` |
+| 29 | Halvnära | Kaninen borstar. | `borsta` |
+| 30 | Närbild munnen, borsten går över tänderna | Kaninen borstar tänderna! | `borsta` |
+| | Svar: kaninen sköljer, ställer borsten i muggen och ler stort, tänderna glimmar. Klipp | | `kran`, `glimt` |
+| **7 · kramar** | | | |
+| 31 | Kaninen går åt höger och ser nallen sitta på golvet. Den blir jätteglad, lyfter upp nallen och kramar den. Gisspaus | Vad gör kaninen? | `smasteg`, `kanin-ny-fortjust` |
+| 32 | Halvnära. Märket *kramar* | Jag vet! Kramar! | `pop` |
+| 33 | Närbild, kinden mot nallens huvud | Kaninen kramar. | `kanin-gullig-3b` |
+| 34 | Kaninen vaggar lugnt med nallen i famnen | Kaninen kramar nallen! | – |
+| | Svar: kaninen bär nallen under armen. Den hör något till höger och lyssnar | | `bokblad`, `smasteg` |
+| **8 · läser** | | | |
+| 35 | Golvkudden glider in. Grisen sitter på den med en bilderbok. Kaninen stannar bredvid | Titta, grisen! Hej, grisen! | `noff-gullig-2` |
+| 36 | Halvnära grisen, den tittar i boken och vänder blad. Gisspaus | Vad gör grisen? | `bokblad` |
+| 37 | Grisen tittar upp över bokens kant | Plaskar grisen? | – |
+| 38 | Grisen skakar på huvudet, kaninen fnissar | Nej! | `noff-fniss`, `kanin-ny-fniss` |
+| 39 | Grisen tittar i boken igen. Märket *läser* | Läser! | `pop`, `bokblad` |
+| 40 | Närbild grisen bakom boken, ögonen följer raden | Grisen läser. | – |
+| 41 | Kaninen sätter sig bredvid på kudden med nallen i knät, tassarna sticker ut. Grisen håller boken mellan dem | Kaninen läser också! | `landa-mjuk` |
+| 42 | Helbild, båda tittar i boken, grisen vänder blad | De läser en bok. | `bokblad` |
+| 43 | Kaninen gäspar, reser sig och vinkar. Grisen vinkar och stannar kvar. Kaninen går vidare åt höger | God natt, grisen! | `gaspning-2`, `noff-gullig-4`, `smasteg` |
+| **9 · blundar** | | | |
+| 44 | Sängen. Kaninen sitter på sängen med nallen. Den blundar, kikar med ett öga, blundar igen. Gisspaus | Vad gör kaninen? | `lagga-sig` |
+| 45 | Halvnära. Märket *blundar* faller in mjukt | Jag vet. Blundar. | `pop` |
+| 46 | Närbild ansiktet, ögonen slutna, ett öra sjunker | Kaninen blundar. | – |
+| 47 | Kaninen lägger sig på sidan med nallen, täcket dras upp. Helbild | God natt, kaninen. | `lagga-sig` |
+| **Klistermärkesarket** | | | |
+| 48 | Kameran glider upp till tomt papper. Nio märken faller in i två rader | En gång till! | `glimt`, `pop` |
+| 49–57 | Ett märke i taget studsar till på sitt ord, ca 2,5 s var. De två sista lugnt | Tvättar sig! Dricker! Badar! Plaskar! Torkar sig! Borstar! Kramar! Läser. Blundar. | handlingens ljud lågt |
+| **Hej då** | | | |
+| 58 | Kameran glider ner till kaninen som sover | Hej då, kaninen. Vi ses! | `snark-pip` |
+| – | Prenumerera-kortet, outrot | – | – |
+
+## Att tänka på i bygget
+
+- **Badet** görs som i 020: bara huvudet och tassarna över badkarskanten, kroppen bakom den. Allt spel sker med öronen, ögonen och tassarna. Inget går genom kanten: kaninen hoppar över den, in och ut.
+- **Tillbaka åt vänster:** kaninen går från badkaret tillbaka till handfatet för att borsta tänderna. Det är filmens vandring åt vänster, och pallen med den tomma flaskan står kvar på vägen.
+- **Ett klipp:** efter tandborstningen, från handfatet till nallen. Resten av vägen går kaninen, och kameran glider med, som 109 efter Sannas feedback (*"more seamless transition"*).
+- **Nallen följer med** från rad 31 till sängen: under armen när kaninen går, i knät när den sitter.
+- **Sitter:** tassarna sticker ut på golvkudden och på sängen ([[fotter-aldrig-gomda]]). **Sover:** liggande på sidan ([[sova-liggande]]).
+- **Blundar är inte sover:** kaninen sitter upp och kikar med ett öga i gisspausen, så att barnet ser att den är vaken. Först efter ordet lägger den sig.
+- **Boken** finns bara stängd och framifrån. Grisen håller den upprätt framför sig med pärmen mot oss och tittar över kanten, så syns det att den läser utan en ny bild.
+
+## Ljuden
+
+Allt finns i `assets/ljud/effekter/`. Det här ska lyssnas igenom innan animatiken, eftersom ingen har hört dem för den här filmen:
+
+- **Kaninen:** `kanin-gullig-2` och `-3b` är kollade i 109. `kanin-ny-fniss`, `-fortjust` och `-mmm` har namn efter whisper och ordningen de laddades ner i (`kanin-ny/provlyssna-kanin-ny.m4a`). Använd aldrig `kanin-ny-hej`, `-ja` eller `-jippi`: de säger ord.
+- **Grisen:** `noff-gullig-2` (förtjust) och `-4` (mysig suck). Inte `-1`, `-7` och `-8` (hej, pratar, hej då) förrän någon hört att de inte säger ord. `noff-fniss` är sjungande fniss och går bra.
+- **`skaka-vatten`** är inte avlyssnad (står så i ljudbanken).
+- **`smasteg`** är nyckelpigans steg i gräs. Prova mot `steg` för kaninen på golvet.
+- **`kran`** är 13,5 s och `skrubb` 3–5 s: klipp en bit i taget.
+- **`borsta`** är CC BY 4.0 (DjDust, Freesound). Kreditraden ska in i YouTube-beskrivningen.
+
+## Avvikelser från receptet
+
+- **Kaninen vinkar inte i slutet.** Den sover, som älgen i 109. I en mix läggs den här filmen sist.
+- **Sista ordet gissas rätt och lugnt** (*"Jag vet. Blundar."*), inte glatt.
+- **Inga grästuvor** på marklinjen, eftersom det är inne. Sakerna som glider förbi visar att kaninen rör sig.
+
+## Gissa, lära, lugnt
+
+- **Gissa (nio gånger, 2,5 s):** frågan kommer medan handlingen pågår.
+- **Lära:** nio handlingsord, vart och ett fyra gånger (ordet, meningen, utbyggnaden, arket) och åtta utbyggnadsord. Felgissningarna repeterar *dricker*, *badar* och *plaskar*.
+- **Visa, vänta, säg:** handlingen först, Malin efter.
+- **Lugnt:** lugna hopp, ingen figur vänds runt, inga stödrepliker, ingen rörelsefråga till barnet, inget *du*, inga djurnamn. Välling i flaska, inte mjölk.
+
+## Öppet
+
+1. **Orden och ordningen:** godkänn eller byt.
+2. ***Tvättar sig* och *torkar sig*** (som *gömmer sig* i 103), eller bara *tvättar* och *torkar*? Utan *sig* låter *"Kaninen tvättar."* som att den tvättar kläder.
+3. ***Blundar*** som sista ord (förslaget, kaninen kikar med ett öga), eller ***sover*** som i 109?
+4. **Gästen:** grisen läser (förslaget). Den bär sedan en egen film.
+5. ***"God natt, grisen!"*** när kaninen går vidare, eller *"Hej då, grisen!"* som i 109?

@@ -31,13 +31,14 @@ Slutsats: pins om alfabetet, färger, årstider och djurläten leder, vardagsrut
 - **Stående bild.** Videopins 9:16 (1080×1920), 4 s till 5 min. Håll text och figur borta från kanterna: 270 px uppe, 790 px nere, 65 px vänster, 195 px höger. Stillbilder 2:3 (1000×1500).
 - **Titel högst 100 tecken, beskrivning högst 500** (bulkuppladdningens gräns). Sökordet först, kanalnamnet behövs inte.
 - **Ny bild för varje pin.** Samma bild uppladdad igen kan räknas som skräp. En video kan få flera pins, men med olika bild och olika sökord.
-- **Våra egna regler gäller:** *toddler*, aldrig *baby*; lägsta ålder 2 år; "slow paced" och "low stimulation" bara på bilderböcker och godnattsagor, inte på sånger och ABC; sångerna kallas inte *calm*; inga djurnamn; inga andra serier eller varumärken, alltså inga listor av typen "10 low stimulation shows" med andras program; skriv inte att något är gjort utan AI.
+- **Åldern står i varje bild:** *For toddlers, ages 1–4* (Sanna 24/12). Regeln från 17/12 säger lägsta ålder 2 år i texter; vilken som gäller för pins är frågat men inte besvarat.
+- **Våra egna regler gäller:** *toddler*, aldrig *baby*; "slow paced" och "low stimulation" bara på bilderböcker och godnattsagor, inte på sånger och ABC; sångerna kallas inte *calm*; inga djurnamn; inga andra serier eller varumärken, alltså inga listor av typen "10 low stimulation shows" med andras program; skriv inte att något är gjort utan AI.
 - **Lugna bilder.** Små leenden, dova bakgrunder, inget konfetti. Föräldern väljer.
-- Texterna nedan är utkast. Läs varje text mot videon innan pinnen läggs upp.
+- Texterna till de 16 stillbilderna är lästa mot de engelska manusen och mixarnas listor 24/12 (sex rättade: 1, 2, 9, 10, 11, 13). Klippens texter (3, 7, 18, 20) är inte lästa än.
 
 ## Konto (Sanna, ca 20 min)
 
-Kontot skapar Sanna själv (företagskonto, gratis, behövs för bulkuppladdning och statistik).
+Kontot är skapat 2026-12-24: ett eget företagskonto för kanalen, `pinterest.com/tinycrayontv`, bredvid Sannas eget konto (byt mellan dem i kontomenyn). Namn, bio, länk och användarnamn är inlagda.
 
 - **Namn:** `Tiny Crayon TV | Learning Videos for Toddlers`
 - **Land och språk:** USA, engelska.
@@ -51,33 +52,31 @@ Slow paced crayon cartoons for toddlers and preschoolers. Learn the alphabet, co
 
 ## Tavlor
 
-Fyra tavlor från start, en femte i fas 2. Pinterest råder till 20–100 pins per tavla, så hellre få tavlor som fylls på.
+Fyra tavlor från start, en femte i fas 2. **De fyra är skapade 2026-12-24** (offentliga, tomma, med beskrivning). Ett tavelnamn får högst 50 tecken, så B, C och D är kortade. Pinterest råder till 20–100 pins per tavla, så hellre få tavlor som fylls på.
 
 | | Tavla | Beskrivning |
 |---|---|---|
-| A | `ABC for Toddlers – Learn the Alphabet` | `Alphabet videos for toddlers and preschoolers. A crayon draws each letter and a little animal story brings it to life. Good for letter of the week at home or in preschool.` |
-| B | `Toddler Routines – Bedtime, Brushing Teeth, Potty, Doctor` | `Little stories that help with everyday routines: brushing teeth, potty time, bath time, bedtime and getting ready for the doctor or dentist. Watch together before the real thing.` |
-| C | `Low Stimulation Shows for Toddlers – Slow Paced Stories` | `Slow paced crayon stories for toddlers. One thing happens at a time, with pauses to point, wave and say the words. Nothing is scary.` |
-| D | `Learning Videos for Toddlers – Colors, Seasons, Animal Sounds` | `Learning videos for toddlers: colors, the four seasons, animal sounds and first words, with songs and guessing games drawn in crayon.` |
+| A | `ABC for Toddlers – Learn the Alphabet` | `Alphabet videos for toddlers and preschoolers. A crayon draws each letter and a little story brings it to life. Good for letter of the week at home or in preschool.` |
+| B | `Toddler Routines – Bedtime, Teeth, Potty, Doctor` | `Little stories that help with everyday routines: brushing teeth, potty time, bath time, bedtime and getting ready for the doctor or dentist. Watch together before the real thing.` |
+| C | `Low Stimulation Shows for Toddlers – Slow Paced` | `Slow paced crayon stories for toddlers. One thing happens at a time, with pauses to look and point. Nothing is scary.` |
+| D | `Toddler Learning – Colors, Seasons, Animal Sounds` | `Learning videos for toddlers: colors, the four seasons and animal sounds, with songs and guessing games drawn in crayon.` |
 | E (fas 2) | `Free Printables for Toddlers – Coloring Pages and Routine Charts` | skrivs när det första bladet finns |
 
 ## De första 20 pinsen
 
-16 stillbilder och 4 korta klipp. Stillbilder leder, eftersom ett (svagt) mått visar att de ger fler klick ut än video. Fem pins i veckan i fyra veckor, en per vardag.
+16 stillbilder och 4 korta klipp. Texten i varje stillbild (titel, raden under och minuterna) står i `verktyg/pin.html`, och de 16 bilderna ligger i `pinterest/pin-NN.png`. Stillbilder leder, eftersom ett (svagt) mått visar att de ger fler klick ut än video. Fem pins i veckan i fyra veckor, en per vardag.
 
 ### Vecka 1
 
 **1. Stillbild, tavla A** · `https://www.youtube.com/watch?v=nWhbEMQwc_g`
-Text i bild: *Learn the ABC* / *Letters A to H* / *36 min*
 ```
 Learn the Alphabet for Toddlers | Letters A to H in Crayon (36 min)
 ```
 ```
-A crayon draws each letter, and a little animal story brings it to life. Letters A to H in one video, with pauses so your toddler can say the letters and the words. Good for letter of the week at home or in preschool.
+A crayon draws each letter, and a little animal story brings it to life. Letters A to H in one video, with pauses so your toddler can answer. Good for letter of the week at home or in preschool.
 ```
 
 **6. Stillbild, tavla D** · `https://www.youtube.com/watch?v=Hu53ZnAEX5k`
-Text i bild: *Guess the animal sound* / *11 min*
 ```
 Guess the Animal Sound | Animal and Vehicle Sounds for Toddlers (11 min)
 ```
@@ -86,21 +85,19 @@ Listen, guess, then see who it was. Animal and vehicle sounds for toddlers, with
 ```
 
 **10. Stillbild, tavla B** · `https://www.youtube.com/watch?v=0UNggw9j9vM`
-Text i bild: *Brushing teeth with the fox*
 ```
 Brushing Teeth Video for Toddlers | The Fox Brushes Teeth
 ```
 ```
-The fox can't find the toothpaste. Can your toddler help? A slow paced little story that makes brushing teeth part of the bedtime routine.
+The fox can't find the toothpaste. Can your toddler help? A slow paced little story about brushing teeth, step by step.
 ```
 
 **16. Stillbild, tavla C** · `https://www.youtube.com/watch?v=-XspU0_5JYg`
-Text i bild: *12 slow paced stories* / *55 min*
 ```
 12 Slow Paced Stories for Toddlers | Bath Time, Breakfast, Bedtime (55 min)
 ```
 ```
-Twelve little animal stories about everyday things: bath time, breakfast, getting dressed and bedtime. One thing happens at a time, with pauses to point and say the words. Nothing is scary.
+Twelve little animal stories about everyday things: bath time, breakfast, getting dressed and bedtime. One thing happens at a time, with pauses to look and point. Nothing is scary.
 ```
 
 **18. Klipp 8–12 s, tavla C** · `https://www.youtube.com/watch?v=o01k6M3g4Dw`
@@ -115,16 +112,14 @@ Open the book and it is winter. Build a snowman with the bunny in a slow paced c
 ### Vecka 2
 
 **2. Stillbild, tavla A** · `https://www.youtube.com/watch?v=LmNomeKVxDE`
-Text i bild: *Learn the ABC* / *Letters I to P* / *36 min*
 ```
-ABC Video for Toddlers | Letters I to P with Little Animal Stories (36 min)
+ABC Video for Toddlers | Letters I to P with Little Stories (36 min)
 ```
 ```
-Eight more letters, I to P. The crayon draws the letter, then a little animal story shows a word that starts with it. For toddlers and preschoolers who are learning the alphabet.
+Eight more letters, I to P. The crayon draws the letter, then a little story shows words that start with it. For toddlers and preschoolers who are learning the alphabet.
 ```
 
 **8. Stillbild, tavla D** · `https://www.youtube.com/watch?v=nVvQ1SD1Bck`
-Text i bild: *Learn the seasons* / *50 min*
 ```
 Learn the Seasons for Toddlers | Spring, Summer, Fall and Winter in a Pop-Up Book (50 min)
 ```
@@ -133,16 +128,14 @@ Four seasons in one pop-up book. Flowers in spring, ice cream in summer, leaves 
 ```
 
 **11. Stillbild, tavla B** · `https://www.youtube.com/watch?v=a72-ZAC9Fpg`
-Text i bild: *A song to brush to* / *2½ min*
 ```
 Toothbrushing Song for Toddlers | Brush Your Teeth with Dinosaurs (2½ min)
 ```
 ```
-A song to brush along to, with dinosaurs. About two and a half minutes, long enough for a good brush, morning and night.
+A song to brush along to, with dinosaurs. About two and a half minutes, for morning and night.
 ```
 
 **12. Stillbild, tavla B** · `https://www.youtube.com/watch?v=5ktW2zuB7Ls`
-Text i bild: *Potty time with the bunny*
 ```
 Potty Training Video for Toddlers | Potty Time with the Bunny
 ```
@@ -180,16 +173,14 @@ Who says moo? A guessing game with animal and vehicle sounds for toddlers. Liste
 ```
 
 **13. Stillbild, tavla B** · `https://www.youtube.com/watch?v=ipRRDBWUlA8`
-Text i bild: *Bedtime with the zebra* / *5 min*
 ```
 Bedtime Story for Toddlers | Bedtime with the Zebra (5 min)
 ```
 ```
-The zebra can't sleep without the teddy. Help find it, then say good night. A slow paced bedtime story for the last screen minutes of the day.
+It's bedtime, but where is the zebra's teddy? Help find it, then say good night. A slow paced bedtime story for the last screen minutes of the day.
 ```
 
 **14. Stillbild, tavla B** · `https://www.youtube.com/watch?v=2t_pGhvv33g`
-Text i bild: *Getting ready for the doctor*
 ```
 Getting Ready for the Doctor | A Doctor Visit Story for Toddlers
 ```
@@ -198,7 +189,6 @@ Is your toddler nervous about the doctor? The bunny goes for a check-up, one sma
 ```
 
 **17. Stillbild, tavla C** · `https://www.youtube.com/watch?v=AMEFxoBRA8A`
-Text i bild: *9 little animal stories* / *42 min*
 ```
 Low Stimulation Stories for Toddlers | 9 Little Animal Stories (42 min)
 ```
@@ -209,7 +199,6 @@ Nine slow paced crayon stories about sandcastles, apples and bedtime. A narrator
 ### Vecka 4
 
 **4. Stillbild, tavla A** · `https://www.youtube.com/watch?v=7ZwqjMQoI3A`
-Text i bild: *The letter D* / *The dino knocks on the door*
 ```
 Letter D for Toddlers | The Dino Knocks on the Door
 ```
@@ -218,7 +207,6 @@ Letter of the week: D. The crayon draws a big D, and the dino knocks on the door
 ```
 
 **5. Stillbild, tavla A** · `https://www.youtube.com/watch?v=nWhbEMQwc_g`
-Text i bild: *Letter of the week* / *8 letters, 8 little stories*
 ```
 Letter of the Week Videos for Toddlers | A to H
 ```
@@ -227,16 +215,14 @@ One letter, one little story. Eight letter of the week videos in a row, A to H, 
 ```
 
 **9. Stillbild, tavla D** · `https://www.youtube.com/watch?v=Q-CUuaC9X6s`
-Text i bild: *Learn colors* / *24 min*
 ```
-Learn Colors for Toddlers | Color Songs with Cars, Boats and Tractors (24 min)
+Learn Colors for Toddlers | Color Songs with a Car, a Boat and a Tractor (24 min)
 ```
 ```
-One color per song, with cars, boats and tractors. Our own songs, easy to sing along to, for toddlers who are learning their colors.
+Seven color songs with a car, a boat, a tractor and more. Our own songs, easy to sing along to, for toddlers who are learning their colors.
 ```
 
 **15. Stillbild, tavla B** · `https://www.youtube.com/watch?v=Vns8n_6VFkM`
-Text i bild: *First dentist visit*
 ```
 First Dentist Visit for Toddlers | Dentist Visit with the Bunny
 ```
@@ -245,7 +231,6 @@ The bunny goes to the dentist for the first time. A little story that shows what
 ```
 
 **19. Stillbild, tavla C** · `https://www.youtube.com/watch?v=LRHVVpH7jqs`
-Text i bild: *Spring in the book*
 ```
 Spring Story for Toddlers | Help the Little Flowers Grow
 ```
@@ -255,7 +240,7 @@ Open the book and it is spring. Help the little flowers grow in a slow paced cra
 
 ## Det som behöver byggas
 
-1. **En pinmall** (1000×1500) ur miniatyrernas delar: hjältebilden överst, bandet i avsnittets färg med titeln i Fredoka, en gul etikett på kanten, minutcirkeln och kanalnamnet. **Byggd 2026-12-24, väntar på Sannas godkännande:** `miniatyr.pin` i `verktyg/miniatyr.js`, en rad per pin i `verktyg/pin.html` (`PINS`), `node verktyg/pin-render.mjs [id]` → `pinterest/pin-NN.png` och `pinterest/granska.png` (alla stort och i telefonens flöde). Tre prov finns: 01, 10 och 16. Etiketten högst ca 16 tecken, annars går den inte att läsa i telefonen. Mallen för klippen (1080×1920) är inte gjord.
+1. **En pinmall** (1000×1500) ur miniatyrernas delar. **Byggd 2026-12-24, mallen godkänd av Sanna samma dag, de 16 stillbilderna renderade:** hjältebilden överst, bandet i miniatyrens färg med titeln i Fredoka och en mindre rad under, en gul etikett med åldern på kanten (*For toddlers, ages 1–4*), minutcirkeln och *Tiny Crayon TV on YouTube* nederst. Sanna 24/12: åldersgruppen ska synas, och att det är en YouTube-video för små barn. Koden är `miniatyr.pin` i `verktyg/miniatyr.js`, en rad per pin i `verktyg/pin.html` (`PINS`), och `node verktyg/pin-render.mjs [id]` ger `pinterest/pin-NN.png` och `pinterest/granska.png` (alla stort och i telefonens flöde). Mallen för klippen (1080×1920) är inte gjord.
 2. **Fyra klipp** ur de färdiga filmerna, stående, med 16:9-bilden i mitten och titeln ovanför.
 3. **En CSV** för bulkuppladdning (titel, bildlänk, tavla, beskrivning, länk, datum). Bilderna måste då ligga på en öppen adress. Annars läggs fem pins upp för hand varje vecka, vilket också går fort.
 

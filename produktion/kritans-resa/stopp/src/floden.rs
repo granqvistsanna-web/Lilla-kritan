@@ -18,7 +18,7 @@ pub const FLODEN: Land = Land { bakgrund: "floden.jpg", nara: Some(("flod-vassli
 pub const BG_FAS: f64 = 522.;
 
 /// true när klippet "nallen kliar sig på magen" finns (Sanna gör det i Flow): då får stopp 2 sin närbild med replik 14
-pub const NALLEN_KLIAR: bool = false;
+pub const NALLEN_KLIAR: bool = true;
 
 const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "", rigg_h: 900., fot: [0., 0.], nos_x: 0., hojd: 600., x: 0., del: [0., 0.], kliv: 0., kliv_d: 2.4, kryp: 30.,
     saker: &[], hela: &[], nyckel: "", gom_huvud: 0., forst: None, handling: Handling::Floden(Struts), harmning: Harmning::Gungar, avsked: Avsked::Nick, ljud: [("", 0.); 5], repliker: [("", 0.); 6] };

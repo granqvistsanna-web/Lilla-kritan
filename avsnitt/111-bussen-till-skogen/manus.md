@@ -10,7 +10,7 @@ Sanna 2026-12-24: *"let's build more kritans resa"*. Skogen står näst efter fl
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-24 (*"Approve script"*). Förslagen under **Öppet** gäller tills Sanna säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 1b · Haren | ✅ godkänd av Sanna 2026-12-24 (*"Approve hare"*), inskriven efter Sannas idé (*"maybe more animals"*, *"like a hare and älg in same view?"*): raderna 09b, 09c, 10 och 50. | stopp 1 |
-| 2 · Lager och djur | ⏳ djurens förlagor gjorda 2026-12-24 ([`djur-prov.jpg`](djur-prov.jpg)), **Sanna valde B för alla** (*"b"*), dockorna hopsatta ([`dockor-prov.jpg`](dockor-prov.jpg)), igelkotten F vald (*"use f"*, [`igelkott-prov.jpg`](igelkott-prov.jpg)). Fem nya djur (älgen, haren, ugglan, ekorren och igelkotten, som är F i hela filmen: *"Yes, use F"*). Skogens lager är gjorda, ⏳ väntar på Sanna ([`lager-prov.jpg`](lager-prov.jpg)) | [`bildlista.md`](bildlista.md) |
+| 2 · Lager och djur | ⏳ djurens förlagor gjorda 2026-12-24 ([`djur-prov.jpg`](djur-prov.jpg)), **Sanna valde B för alla** (*"b"*), dockorna hopsatta ([`dockor-prov.jpg`](dockor-prov.jpg)), igelkotten F vald (*"use f"*, [`igelkott-prov.jpg`](igelkott-prov.jpg)). Fem nya djur (älgen, haren, ugglan, ekorren och igelkotten, som är F i hela filmen: *"Yes, use F"*). Skogens lager är godkända 2026-12-24 ([`lager-prov.jpg`](lager-prov.jpg)) och ligger i `stopp/media/` | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klippet | inte börjat, ett nytt (nallen kurar ihop sig) | [`bildlista.md`](bildlista.md) |
 | 4 · Röst | inte inspelad, 64 repliker, fem tagningar | `rost-*.txt` |
 | 5 · Ljud | inte börjat | listan under **Ljud** |

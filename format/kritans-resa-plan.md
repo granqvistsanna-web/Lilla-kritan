@@ -10,7 +10,7 @@ Förslag från Claude 2026-12-22, utökat 2026-12-23 med **skogen** och **öknen
 | [106 Nordpolen](../avsnitt/106-bussen-till-isen/manus.md) | godkänd 23/12, småändringar efteråt väntar på Sanna |
 | [108 bondgården](../avsnitt/108-bussen-till-bondgarden/manus.md) | förhandsvisning klar, väntar på Sanna |
 | [107 djungeln](../avsnitt/107-bussen-till-djungeln/manus.md) | förhandsvisning klar (4:41), väntar på Sanna |
-| [110 floden](../avsnitt/110-bussen-till-floden/manus.md) | manus godkänt 23/12, byggd 24/12, väntar på Malins röst (krediter 28/12) och klippet där nallen kliar sig |
+| [110 floden](../avsnitt/110-bussen-till-floden/manus.md) | manus godkänt 23/12, byggd 24/12, väntar på Malins röst (krediter 28/12) |
 | [111 skogen](../avsnitt/111-bussen-till-skogen/manus.md) | manus godkänt 24/12, djuren görs först |
 
 De fyra första blir mixen [Resa med bussen](../produktion/youtube/mix/resa-mix/plan.md). Resorna nedan blir **resemix 2**.

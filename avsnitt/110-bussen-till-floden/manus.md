@@ -11,7 +11,7 @@ Sanna valde floden 2026-12-23 (*"Floden"*) ur [planen för nästa resor](../../f
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-23 (*"Approve script"*) | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 1b · Rättat efter reglerna 23/12 | 2026-12-24, väntar på Sannas ok i slutkollen: mjölken direkt efter fikafrågan (28b, 39 borttagen), `nalle-glad-1` i stället för `nalle-ja-3` vid 28, lila rullgardin i stället för gul, två nya faktarader (06b, 12b) | den här filen |
 | 2 · Lager och djur | krokodilen ✅ godkänd av Sanna 23/12, lagren klara 24/12 (Flow, 0 krediter), väntar på Sannas ok i slutkollen | [`krokodil-prov.jpg`](krokodil-prov.jpg), [`lager-prov.jpg`](lager-prov.jpg), [`bildlista.md`](bildlista.md) |
-| 3 · Flow-klippet | väntar på Sanna, ett nytt (nallen kliar sig på magen). Tills dess stannar stopp 2 på noshörningen och rad 14 används inte | [`bildlista.md`](bildlista.md) |
+| 3 · Flow-klippet | ✅ klart, Sannas klipp 24/12 (nallen kliar sig på magen), inlagt i stopp 2 med rad 14 | [`bildlista.md`](bildlista.md) |
 | 4 · Röst | inte inspelad. Sanna sa ja till krediterna 24/12, men ElevenLabs-kontot är slut (622 707 av 622 707) och fylls på 28/12 kl. 16:07. 64 repliker, fem tagningar. Förhandsvisningen har en skissröst (datorns Alva) med uppskattade längder | `rost-*.txt`, `langder.py`, `skissrost.py` |
 | 5 · Ljud | klart 24/12, inte lyssnat på av någon än | listan under **Ljud** |
 | 6 · Stillbilder, sedan förhandsvisning | inte börjat | |
@@ -190,8 +190,7 @@ Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. Hela blocke
 2. **Strutsens skak** härmas med klippet `gungar` i 2,2 gångers takt plus en liten huttring i kod. Titta i filmen om det ser ut som att skaka.
 3. **Shorten:** stopp 4, den stora bubblan (förslag).
 
-## När Malins röst eller nallens klipp kommer
+## När Malins röst kommer
 
 1. **Rösten:** hela tagningar till `assets/ljud/roster/bussen-till-floden/`, en fil per rad med samma namn som i `skissrost/`. Kör `python3 avsnitt/110-bussen-till-floden/langder.py`, som mäter filerna och skriver `stopp/src/flod_rader.rs`. Bygg om `kresa-stopp` och `kresa-fika`, sätt `FIKA` i `stopp/src/flod.rs` till det fikabinären skriver ut.
-2. **Klippet** (nallen kliar sig): `nalle-flow/klipp/720/nallen-kliar.npz`, sätt `NALLEN_KLIAR` till `true` i `stopp/src/floden.rs`. Då kommer närbilden och rad 14 med.
-3. Från `produktion/kritans-resa/nalle-flow/`, genom `verktyg/rendera-plats.sh`: `rendera-flod.sh`, `rendera-nalle-flod.sh <delarna>`, `bygg-gard.py` med `AVSNITT=floden`, `satt-ihop-flod.sh`.
+2. Från `produktion/kritans-resa/nalle-flow/`, genom `verktyg/rendera-plats.sh`: `rendera-flod.sh`, `rendera-nalle-flod.sh <delarna>`, `bygg-gard.py` med `AVSNITT=floden`, `satt-ihop-flod.sh`.

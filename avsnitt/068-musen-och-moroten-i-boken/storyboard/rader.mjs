@@ -40,7 +40,7 @@ export const ORD = PL ? ORD_PL() : DE ? ORD_DE() : EN ? ORD_EN() : { odling: 0.9
   knuff: 1.1, tugga: [0.15, 0.8], mums: 1.45, sol: 1.2, mull: 0.9 };
 function ORD_DE() { return { odling: 0.2, morot: 0.42, hal: [1.36, 1.28, 1.3], klapp: [0.06, 0.4], vaknar: 0.6, rot: 2.0, storlek: [1.31, 2.17, 2.94],
   knuff: 1.82, tugga: [0.05, 0.68], mums: 1.38, sol: 1.54, mull: 1.76 }; }   // Mamas filer, whisper -ml 1 + silencedetect −32 dB, 2026-12-15
-function ORD_PL() { return { odling: 0.35, morot: 0.1, hal: [1.50, 1.45, 1.75], klapp: [0.06, 0.30], vaknar: 0.7, rot: 2.15, storlek: [0.76, 1.40, 2.28],
+function ORD_PL() { return { odling: 0.35, morot: 0.1, hal: [1.50, 1.45, 1.75], klapp: [0.06, 0.30], vaknar: 0.7, rot: 2.15, storlek: [1.26, 1.91, 2.78],
   knuff: 1.72, tugga: [0.10, 0.43], mums: 1.08, sol: 1.50, mull: 1.70 }; }   // Julias filer, silencedetect −35 dB + whisper -ml 1, 2026-12-24
 function ORD_EN() { return { odling: 0.95, morot: 0.3, hal: [1.6, 1.55, 1.45], klapp: [0.05, 0.44], vaknar: 0.95, rot: 2.5, storlek: [1.95, 3.1, 4.05],
   knuff: 1.85, tugga: [0.15, 0.65], mums: 1.4, sol: 1.3, mull: 1.53 }; }   // whisper -ml 1 + silencedetect −32 dB, 2026-12-04

@@ -241,7 +241,7 @@ def laget(d,namn,kt,t):
         if 'glid' in d and t>d['glid'][0]:                          # samma nalle hela vägen: huvudet går mjukt från platsen i bussfönstret till platsen inne i bussen
             a,b=d['glid']; e=mjuk((t-a)/(b-a)); h=np.array([316.,125.]); p=(M+sk*h)*(1-e)+(np.array([X0,Y0])+SK*h)*e; sk=sk*(1-e)+SK*e; M=p-sk*h
     else:
-        _,cx,cy,z,g=d['kam'](t); nara=d['nara'][0]-1e-3<=t<d['nara'][1]-1e-3; sk=SK*(1.48 if nara else z)
+        _,cx,cy,z,g=d['kam'](t); nara=d['nara'][0]-1e-3<=t<d['nara'][1]-1e-3; sk=SK*(d.get('narskala',1.48) if nara else z)
         M=np.array([900-335*sk,105-28*sk]) if nara else np.array([W/2+z*(X0-cx),H/2+z*(Y0-cy)+g*z])          # närbilden: samma storlek och plats i alla stopp
         dy=d['hopp'](t); dx=0.
         luta='nos' in d and d['nos'][0]-1<t<d['nos'][2]-1e-3

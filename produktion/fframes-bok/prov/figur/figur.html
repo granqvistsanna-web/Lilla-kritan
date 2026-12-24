@@ -19,8 +19,13 @@
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
 const $ = id => document.getElementById(id), MAPP = new URLSearchParams(location.search).get('figur');
+// doktorerna: stetoskopet och lampan ligger i en egen fil, och rockens mönster (#rock) och vita kant (#dkant) i figurens egna defs
+if (MAPP.startsWith('doktorn')) await new Promise(ok => { const sk = document.createElement('script'); sk.src = '/verktyg/doktor-saker.js'; sk.onload = ok; document.head.appendChild(sk); });
 const L = await v2rigg(MAPP), G = L.figur(512, L.FOTTER, 1, $('figurer'));
+{ const bas = `/assets/karaktarer/${MAPP}/premium/`, doc = new DOMParser().parseFromString(await (await fetch(bas + 'uttryck.html')).text(), 'text/html');
+  doc.querySelectorAll('#dkant, #rock').forEach(e => { e.querySelectorAll('image').forEach(i => i.setAttribute('href', bas + i.getAttribute('href'))); $('defs').appendChild(document.importNode(e, true)); }); }
 G.querySelector('.skugga')?.setAttribute('display', 'none');
+await G.klar;   // ödlan och taxen ritar kroppen på en duk och laddar bilden själva: vänta in den
 // bilderna figuren använder (facit.mjs länkar dem till media/<mapp>/), sedan inbakade så att SVG:n går att rita på en duk
 window.bilder = [...new Set([...$('kort').querySelectorAll('image')].map(im => new URL(im.getAttribute('href'), location.href).pathname))];
 const dataUrl = async src => { const b = await (await fetch(src)).blob(); return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); };
@@ -52,7 +57,11 @@ window.rita = async (i, s) => {
   kantF.querySelector('feDisplacementMap').setAttribute('scale', (0.35 * ru).toFixed(3));
   const tu = kantF.querySelectorAll('feTurbulence'); tu[0].setAttribute('baseFrequency', (0.05 * s).toFixed(5)); tu[1].setAttribute('baseFrequency', (0.35 * s).toFixed(5));
   kantF.setAttribute('filterUnits', 'userSpaceOnUse'); for (const [k, v] of [['x', -700], ['y', -760], ['width', 2500], ['height', 2200]]) kantF.setAttribute(k, v);
-  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString($('kort'))], { type: 'image/svg+xml' }));
+  // en duk i en foreignObject (ödlans och taxens kropp) följer inte med i en serialiserad SVG: byt den mot en bild av duken i en kopia
+  const kort = $('kort').cloneNode(true), dukar = $('kort').querySelectorAll('foreignObject');
+  kort.querySelectorAll('foreignObject').forEach((fo, i) => { const bi = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+    for (const a of fo.attributes) bi.setAttribute(a.name, a.value); bi.setAttribute('href', dukar[i].querySelector('canvas').toDataURL()); fo.replaceWith(bi); });
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(kort)], { type: 'image/svg+xml' }));
   const im = new Image(); im.src = url; await im.decode(); URL.revokeObjectURL(url);
   const c = document.createElement('canvas'); c.width = 1864; c.height = 1860; c.getContext('2d').drawImage(im, 0, 0, 1864, 1860);
   return c.toDataURL('image/png');

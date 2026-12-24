@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Dinoland intro – tre skisser</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=block">
+<style>
+  html, body { margin: 0; background: #2b2523; color: #f6ece6; font-family: Fredoka, sans-serif; }
+  #rad { display: flex; gap: 8px; align-items: center; padding: 10px 14px; position: sticky; top: 0; background: #2b2523; z-index: 2; flex-wrap: wrap; }
+  button { font: 600 16px Fredoka, sans-serif; padding: 7px 14px; border-radius: 999px; border: 2px solid #f6ece6; background: none; color: inherit; cursor: pointer; }
+  button.vald { background: #f6ece6; color: #2b2523; }
+  #tid { margin-left: auto; font-variant-numeric: tabular-nums; opacity: .7; }
+  #ytor { display: grid; gap: 14px; padding: 0 14px 14px; }
+  #ytor.alla { grid-template-columns: repeat(2, 1fr); }
+  .yta svg { display: block; width: 100%; height: auto; border-radius: 10px; background: #000; }
+  .yta h2 { font: 600 17px Fredoka, sans-serif; margin: 8px 2px 2px; }
+  .yta p { margin: 0 2px; font: 500 14px/1.35 Fredoka, sans-serif; opacity: .75; max-width: 60ch; }
+  body.ren { background: #000; } body.ren #rad, body.ren h2, body.ren p { display: none; } body.ren #ytor { padding: 0; gap: 0; } body.ren .yta svg { border-radius: 0; width: 100vw; height: 100vh; }
+</style>
+<div id="rad">
+  <button data-v="1">1 Taggarna</button><button data-v="2">2 Tittut bakom kullen</button><button data-v="3">3 Genom o:et</button><button data-v="4">4 Flygturen</button><button data-v="0">0 Alla fyra</button>
+  <button id="spela">▶ Spela med musik</button><span id="tid"></span>
+</div>
+<div id="ytor"></div>
+<audio id="jingel" src="dino-jingel-c.m4a" preload="auto"></audio>
+<script src="flyg/antal.js"></script>
+<script>
+// Skisser, inte färdig kod. Varje förslag är en ren funktion av tiden (rita(t)), så att samma sida kan spelas och renderas till film.
+const q = new URLSearchParams(location.search), AVSNITT = q.get('avsnitt') ?? 'Avsnitt 1';
+const ROD = '#C8364A', TAGG = '#c9345b', LANGD = 5.4;
+const B = [0.07, 0.56, 1.04, 1.58, 2.07, 2.60], TADA = 2.76;          // jingel c: taktslagen och slutackordet (mätt)
+const HALV = [0.07, 0.31, 0.56, 0.80, 1.04, 1.31, 1.58, 1.82];         // åttondelarna, en bokstav var
+const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lin = (t, a, b) => kl((t - a) / (b - a));
+const mjuk = x => x * x * (3 - 2 * x), ut = x => 1 - (1 - kl(x)) ** 3, inn = x => kl(x) ** 3;
+const pop = x => { x = kl(x); const c = 2.0; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };   // lite över och tillbaka
+const mc = document.createElement('canvas').getContext('2d');
+const bredd = (s, fs) => { mc.font = `700 ${fs}px Fredoka`; return mc.measureText(s).width; };
+const text = (s, fs, fyll, kant, kb) => `<text font-size="${fs}" font-weight="700" fill="${fyll}" stroke="${kant}" stroke-width="${kb}" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">${s}</text>`;
+// titeln som lösa bokstäver, var och en i en grupp med origo mitt på baslinjen
+function bokstaver(id, ord, fs, x0, bas) {
+  let x = x0, h = '', P = [];
+  for (let i = 0; i < ord.length; i++) { const w = bredd(ord[i], fs); P.push({ x: x + w / 2, y: bas, w }); h += `<g id="${id}${i}">${text(ord[i], fs, ROD, '#fff', fs * 0.1)}</g>`; x += w; }
+  return { h, P, w: x - x0 };
+}
+const SKUGGA = `<filter id="skugga" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#7a2a3a" flood-opacity=".28"/></filter>`;
+const under = (id, x, y, fs = 86) => `<g id="${id}" transform="translate(${x} ${y})" opacity="0">${text(AVSNITT, fs, '#fff', ROD, fs * 0.13)}</g>`;
+const AVSN = `<image id="avs" href="bild/avsnitt-start.jpg" width="1920" height="1080"/>`;
+const tuva = (x, y, s, n = 1) => `<image href="bild/gras-${n}.png" x="${x - 110 * s}" y="${y - 135 * s}" width="${220 * s}" height="${150 * s}"/>`;
+
+const FORSLAG = {
+  // 1. Taggarna: miniatyrens ryggtaggar och rosa papper. Titeln på takten, dinorna tittar upp bakom taggarna.
+  1: {
+    namn: 'Taggarna', om: 'Miniatyrens rosa papper och ryggtaggar. Titeln hoppar in på takten, dinorna tittar upp bakom taggarna, och taggarna sveper sedan bort bilden.',
+    bygg(v) {
+      const fs = 290, w = bredd('Dinoland', fs), T = bokstaver(v + 'b', 'Dinoland', fs, 960 - w / 2, 400); this.P = T.P;
+      let tg = ''; for (let i = 0; i < 11; i++) tg += `<circle id="${v}t${i}" cx="${85 + i * 175}" cy="0" r="96" fill="${TAGG}"/>`;
+      return `<defs>${SKUGGA}<clipPath id="${v}klipp"><rect id="${v}kr" x="0" y="-200" width="1920" height="1400"/></clipPath></defs>${AVSN}
+        <g clip-path="url(#${v}klipp)"><rect width="1920" height="1080" fill="#f9c6de"/><circle cx="960" cy="330" r="620" fill="#fbd6e6" opacity=".7"/>
+          <g filter="url(#skugga)">${T.h}</g>${under(v + 'u', 960, 525, 112)}
+          <g id="${v}gul"><image href="bild/gul-glad.png" x="-200" y="0" width="400" height="774"/></g>
+          <g id="${v}rosa"><image href="bild/rosa-glad-sten.png" x="-330" y="0" width="600" height="905"/></g></g>
+        <g id="${v}band"><rect x="-10" y="0" width="1940" height="300" fill="${TAGG}"/>${tg}</g>`;
+    },
+    rita(t, e, v) {
+      const sv = inn(lin(t, 4.25, 4.95)), by = 900 - sv * 1350 + (1 - ut(lin(t, -0.1, 0.35))) * 220;   // bandet kommer upp i första bilden och sveper sist uppåt
+      e(v + 'band').setAttribute('transform', `translate(0 ${by})`); e(v + 'kr').setAttribute('height', by + 400);
+      for (let i = 0; i < 11; i++) { const p = pop(lin(t, 0.07 + i * 0.15, 0.07 + i * 0.15 + 0.3)), g = 6 * Math.sin(2 * Math.PI * (t / 1.02 - i * 0.12)) * lin(t, 1.9, 2.4); e(v + 't' + i).setAttribute('cy', 110 - 110 * p + g); }
+      this.P.forEach((p, i) => { const k = lin(t, HALV[i] - 0.12, HALV[i] + 0.2), s = pop(k), g = 7 * Math.sin(2 * Math.PI * (t / 1.02 - i * 0.14)) * lin(t, 2.2, 2.8); const b = e(v + 'b' + i); b.setAttribute('transform', `translate(${p.x} ${p.y + g - 70 * (1 - ut(k))}) scale(${s})`); b.setAttribute('opacity', kl(k * 4)); });
+      const u = lin(t, TADA, TADA + 0.3); e(v + 'u').setAttribute('transform', `translate(960 525) scale(${pop(u)})`); e(v + 'u').setAttribute('opacity', kl(u * 4));
+      const ner = lin(t, 4.05, 4.3), r = pop(lin(t, B[4], B[4] + 0.38)) - ner, g = pop(lin(t, B[5], B[5] + 0.38)) - ner, nick = Math.sin(2 * Math.PI * t / 2.04);
+      e(v + 'rosa').setAttribute('transform', `translate(1560 ${by - 96 + 60 - 400 * r}) rotate(${2.5 * nick * lin(t, 2.6, 3)})`); e(v + 'rosa').setAttribute('opacity', t > B[4] ? 1 : 0);
+      e(v + 'gul').setAttribute('transform', `translate(370 ${by - 96 + 60 - 370 * g}) rotate(${-2.5 * nick * lin(t, 3, 3.4)})`); e(v + 'gul').setAttribute('opacity', t > B[5] ? 1 : 0);
+    },
+  },
+  // 2. Tittut bakom kullen: i världen. Taggar vandrar bakom en kulle, rosa dinon tittar fram, sedan lilla dinon, och titeln poppar i himlen.
+  2: {
+    namn: 'Tittut bakom kullen', om: 'I Dinolands egen äng. Tre taggar vandrar bakom kullen, rosa dinon tittar fram, sedan lilla dinon, och titeln poppar i himlen. De dyker ner och avsnittet börjar med ett rakt klipp.',
+    kam: x => 705 + 0.00024 * (x - 960) ** 2,
+    bygg(v) {
+      const fs = 230, w = bredd('Dinoland', fs), T = bokstaver(v + 'b', 'Dinoland', fs, 960 - w / 2, 255); this.P = T.P;
+      let d = 'M0 1080'; for (let x = 0; x <= 1920; x += 40) d += `L${x} ${this.kam(x).toFixed(1)}`; d += 'L1920 1080Z';
+      let tg = ''; for (let i = 0; i < 3; i++) tg += `<circle id="${v}t${i}" r="50" fill="${TAGG}" stroke="#a82848" stroke-width="4"/>`;
+      return `<defs>${SKUGGA}</defs><g id="${v}in"><image href="bild/bakgrund.jpg" width="1920" height="1080"/>
+        <g filter="url(#skugga)">${T.h}</g>${under(v + 'u', 960, 365, 84)}
+        ${tg}<g id="${v}gul"><image href="bild/gul-glad.png" x="-180" y="0" width="360" height="696"/></g>
+        <g id="${v}rosa"><image href="bild/rosa-fram.png" x="-545" y="0" width="820" height="845"/></g>
+        <path d="${d}" fill="#93b062" stroke="#6f8f4a" stroke-width="7" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#b7cc83" stroke-width="5" transform="translate(0 9)" opacity=".7"/>
+        ${tuva(250, 830, 0.9, 1)}${tuva(960, 790, 0.8, 3)}${tuva(1740, 860, 0.9, 1)}${tuva(760, 1000, 1.1, 3)}${tuva(1250, 960, 1, 1)}</g>${AVSN}`;
+    },
+    rita(t, e, v) {
+      e('avs').setAttribute('opacity', t >= 4.62 ? 1 : 0);
+      const gx = 760 + 520 * mjuk(lin(t, 0, 1.5)), borta = 1 - mjuk(lin(t, 1.42, 1.6));   // taggarna går åt höger bakom kullen
+      for (let i = 0; i < 3; i++) { const x = gx - 96 + i * 96, steg = 12 * Math.abs(Math.sin(Math.PI * (t - B[0]) / 0.49 + i * 0.5)), upp = pop(lin(t, B[i] - 0.05, B[i] + 0.25)); const c = e(v + 't' + i); c.setAttribute('cx', x); c.setAttribute('cy', this.kam(x) + 70 - (62 + steg) * upp * borta); }
+      const ner = mjuk(lin(t, 4.3, 4.58)), r = pop(lin(t, B[3], B[3] + 0.4)) - ner, g = pop(lin(t, B[4], B[4] + 0.4)) - ner, nick = Math.sin(2 * Math.PI * t / 2.04);
+      e(v + 'rosa').setAttribute('transform', `translate(1360 ${this.kam(1360) + 60 - 400 * r}) rotate(${3 * nick * lin(t, 2.2, 2.7)})`); e(v + 'rosa').setAttribute('opacity', t > B[3] && t < 4.58 ? 1 : 0);
+      e(v + 'gul').setAttribute('transform', `translate(560 ${this.kam(560) + 60 - 370 * g}) rotate(${-3 * nick * lin(t, 2.6, 3.1)})`); e(v + 'gul').setAttribute('opacity', t > B[4] && t < 4.58 ? 1 : 0);
+      this.P.forEach((p, i) => { const t0 = B[5] - 0.1 + i * 0.04, k = lin(t, t0, t0 + 0.3), s = pop(k), gg = 6 * Math.sin(2 * Math.PI * (t / 1.02 - i * 0.14)) * lin(t, 3, 3.5); const b = e(v + 'b' + i); b.setAttribute('transform', `translate(${p.x} ${p.y + gg}) scale(${s})`); b.setAttribute('opacity', kl(k * 4)); });
+      const u = lin(t, 3.0, 3.3); e(v + 'u').setAttribute('transform', `translate(960 365) scale(${pop(u)})`); e(v + 'u').setAttribute('opacity', kl(u * 4));
+    },
+  },
+  // 3. Genom o:et: titeln står som stora bokstäver på ängen, o:et är en ring. Rosa dinon tittar ut genom ringen, och kameran åker in genom den till avsnittet.
+  3: {
+    namn: 'Genom o:et', om: 'Titeln står som stora bokstäver på ängen och o:et är en ring, som kritringen i slutet. Bokstäverna landar på takten, rosa dinon tittar ut genom ringen, och kameran åker in genom o:et till avsnittet.',
+    bygg(v) {
+      const fs = 300, bas = 800, R = 158, hal = 116, w1 = bredd('Din', fs), w2 = bredd('land', fs), tot = w1 + 2 * (R + 42) + 30 + w2, x0 = 960 - tot / 2;
+      const A = bokstaver(v + 'a', 'Din', fs, x0, bas), cx = x0 + w1 + 15 + R + 42, cy = bas - R - 42 + 12, C = bokstaver(v + 'c', 'land', fs, cx + R + 42 + 15, bas);
+      this.P = [...A.P.map((p, i) => ({ ...p, id: v + 'a' + i })), { x: cx, y: bas, id: v + 'o', ring: 1 }, ...C.P.map((p, i) => ({ ...p, id: v + 'c' + i }))]; this.o = { cx, cy, hal };
+      const sk = this.P.map(p => `<ellipse id="${p.id}s" cx="${p.x}" cy="${bas + 8}" rx="${p.ring ? 170 : p.w * 0.5}" ry="16" fill="#4d6b2c" opacity="0"/>`).join('');
+      return `<defs>${SKUGGA}<mask id="${v}mask" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000"><rect x="-3000" y="-3000" width="8000" height="8000" fill="#fff"/><circle id="${v}mh" cx="${cx}" cy="${cy}" r="0" fill="#000"/></mask>
+        <clipPath id="${v}hal"><circle cx="${cx}" cy="${cy}" r="${hal + 4}"/></clipPath><clipPath id="${v}over"><rect x="0" y="0" width="1920" height="${bas - 120}"/></clipPath></defs>${AVSN}
+        <g id="${v}in"><g mask="url(#${v}mask)"><image href="bild/bakgrund.jpg" width="1920" height="1080"/>${sk}
+          <g clip-path="url(#${v}over)"><g id="${v}gul"><image href="bild/gul-glad.png" x="-150" y="0" width="300" height="580"/></g></g>
+          <g clip-path="url(#${v}hal)"><g id="${v}rosa"><image href="bild/rosa-fram.png" x="-363" y="0" width="460" height="474"/></g></g>
+          <g filter="url(#skugga)">${A.h}<g id="${v}o">
+            <circle cx="0" cy="${-(R + 42) + 12}" r="${R}" fill="none" stroke="#fff" stroke-width="${84 + 54}"/><circle cx="0" cy="${-(R + 42) + 12}" r="${R}" fill="none" stroke="${ROD}" stroke-width="84"/></g>${C.h}</g>
+          ${tuva(215, 838, 0.7, 1)}${tuva(1745, 842, 0.7, 3)}${tuva(430, 1010, 1, 3)}${tuva(1560, 1020, 1.1, 1)}${under(v + 'u', 960, 950, 112)}</g></g>`;
+    },
+    rita(t, e, v) {
+      const { cx, cy, hal } = this.o;
+      this.P.forEach((p, i) => {   // bokstäverna faller och landar på slaget, med en liten tryckning
+        const land = HALV[i], f = lin(t, land - 0.24, land), y = p.y - 620 * (1 - f * f), tr = (p.ring ? 0.16 : 0.11) * Math.exp(-(t - land) / 0.09) * Math.cos((t - land) * 22) * (t >= land), g = e(p.id);
+        g.setAttribute('transform', `translate(${p.x} ${y}) scale(${1 + tr * 0.6} ${1 - tr})`); g.setAttribute('opacity', t > land - 0.26 ? 1 : 0); e(p.id + 's').setAttribute('opacity', 0.3 * f * f);
+      });
+      const ner = mjuk(lin(t, 3.5, 3.72)), r = pop(lin(t, B[5] - 0.05, B[5] + 0.35)) - ner, nick = Math.sin(2 * Math.PI * t / 2.04);
+      e(v + 'rosa').setAttribute('transform', `translate(${cx} ${cy + 110 - 205 * r}) rotate(${3 * nick * lin(t, 2.9, 3.3)} 0 200)`);
+      const g = pop(lin(t, 3.11, 3.5)) - mjuk(lin(t, 3.62, 3.84)), sista = this.P[this.P.length - 1];
+      e(v + 'gul').setAttribute('transform', `translate(${sista.x - 250} ${800 - 110 - 250 * g}) rotate(${3 * nick})`);
+      const u = lin(t, TADA, TADA + 0.3); e(v + 'u').setAttribute('transform', `translate(960 950) scale(${pop(u)})`); e(v + 'u').setAttribute('opacity', kl(u * 4));
+      const z = lin(t, 3.72, 4.55), s = Math.exp(Math.log(30) * z ** 1.7);   // in genom ringen: hålet öppnas mot avsnittets första bild
+      e(v + 'mh').setAttribute('r', hal * mjuk(lin(t, 3.66, 3.86))); e(v + 'in').setAttribute('transform', `translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`); e(v + 'in').setAttribute('opacity', z >= 1 ? 0 : 1);
+    },
+  },
+  // 4. Flygturen (Sannas idé): en genererad flygtur över hela dalen, kameran lyfter mot himlen, titeln sätter sig där och kameran går ner till avsnittet.
+  4: {
+    namn: 'Flygturen', langd: 6.8, ljud: 'dino-jingel-b.m4a', om: 'Sannas idé: en genererad flygtur över hela Dinoland. Kameran lyfter mot himlen, titeln sätter sig där, och kameran går ner till avsnittet som i dag.',
+    bygg(v) {
+      const fs = 250, w = bredd('Dinoland', fs), T = bokstaver(v + 'b', 'Dinoland', fs, 960 - w / 2, 500); this.P = T.P;
+      return `<defs>${SKUGGA}<linearGradient id="${v}ton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="${v}m" maskUnits="userSpaceOnUse" x="0" y="1080" width="1920" height="1080"><rect x="0" y="1080" width="1920" height="330" fill="url(#${v}ton)"/><rect x="0" y="1400" width="1920" height="760" fill="#fff"/></mask></defs>
+        <g id="${v}rull"><rect id="${v}botten" x="0" y="1000" width="1920" height="500" fill="#fdd5c0"/><image id="${v}f" width="1920" height="1080" preserveAspectRatio="none"/>
+          <image href="bild/avsnitt-start.jpg" y="1080" width="1920" height="1080" mask="url(#${v}m)"/><g filter="url(#skugga)">${T.h}</g>${under(v + 'u', 960, 615, 100)}</g>`;
+    },
+    rita(t, e, v) {
+      const N = FLYG.length, FLYGTID = 3.9, i = Math.min(N - 1, Math.max(0, Math.round(t / FLYGTID * (N - 1)))); if (N) e(v + 'f').setAttribute('href', FLYG[i].src);
+      this.P.forEach((p, k) => { const t0 = 3.2 + k * 0.11, q = lin(t, t0, t0 + 0.3), g = 7 * Math.sin(2 * Math.PI * (t / 1.02 - k * 0.14)) * lin(t, 4.2, 4.7); const b = e(v + 'b' + k); b.setAttribute('transform', `translate(${p.x} ${p.y + g}) scale(${pop(q)})`); b.setAttribute('opacity', kl(q * 4)); });
+      const u = lin(t, 4.3, 4.6); e(v + 'u').setAttribute('transform', `translate(960 615) scale(${pop(u)})`); e(v + 'u').setAttribute('opacity', kl(u * 4));
+      e(v + 'rull').setAttribute('transform', `translate(0 ${-1080 * mjuk(lin(t, 5.15, 6.25))})`);   // kameran går ner: himlen och titeln åker upp, avsnittet kommer nerifrån
+    },
+  },
+};
+const FLYG = [];
+const laddaFlyg = async () => { try { const n = window.FLYG_ANTAL ?? 0; await Promise.all(Array.from({ length: n }, (_, i) => new Promise(r => { const b = new Image(); b.onload = b.onerror = r; b.src = `flyg/${String(i).padStart(3, '0')}.jpg`; FLYG[i] = b; }))); } catch { } };
+
+const ytor = document.getElementById('ytor'), ljud = document.getElementById('jingel'), REN = q.has('ren');
+let syns = [], langd = LANGD, t0 = performance.now(), spelar = !REN && !q.has('t');
+function visa(val) {
+  syns = val === 0 ? [1, 2, 3, 4] : [val]; langd = Math.max(...syns.map(n => FORSLAG[n].langd ?? LANGD)); ljud.src = (val && FORSLAG[val].ljud) || 'dino-jingel-c.m4a'; ytor.className = val === 0 ? 'alla' : ''; ytor.innerHTML = '';
+  for (const n of syns) { const F = FORSLAG[n], d = document.createElement('div'); d.className = 'yta'; d.innerHTML = `<svg viewBox="0 0 1920 1080" font-family="Fredoka">${F.bygg('v' + n)}</svg><h2>${n} ${F.namn}</h2><p>${F.om}</p>`; ytor.append(d); F.svg = d.firstChild; }
+  document.querySelectorAll('button[data-v]').forEach(b => b.classList.toggle('vald', +b.dataset.v === val)); borja();
+}
+window.seek = t => { for (const n of syns) { const F = FORSLAG[n]; F.rita(t, id => F.svg.getElementById(id), 'v' + n); } document.getElementById('tid').textContent = t.toFixed(2) + ' s'; };
+function borja() { t0 = performance.now(); if (!ljud.paused) ljud.currentTime = 0; }
+document.querySelectorAll('button[data-v]').forEach(b => b.onclick = () => visa(+b.dataset.v));
+document.getElementById('spela').onclick = () => { ljud.currentTime = 0; ljud.play(); t0 = performance.now(); };
+addEventListener('keydown', k => { if ('01234'.includes(k.key)) visa(+k.key); if (k.key === ' ') { k.preventDefault(); document.getElementById('spela').click(); } });
+document.fonts.load('700 100px Fredoka', 'Dinoland Avsnitt 1').then(async () => {
+  await laddaFlyg();
+  if (REN) document.body.classList.add('ren');
+  visa(+(q.get('v') ?? 0));
+  if (q.has('t')) window.seek(+q.get('t'));
+  const loop = () => { if (spelar) { let t = (performance.now() - t0) / 1000; if (t > langd + 0.8) { borja(); if (!ljud.paused) ljud.play(); t = 0; } window.seek(Math.min(t, langd)); } requestAnimationFrame(loop); }; loop();
+  window.klar = true;
+});
+</script>
+</html>

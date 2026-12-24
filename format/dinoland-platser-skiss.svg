@@ -75,8 +75,8 @@
 </svg>
 <svg x="20" y="488" width="310" height="174" viewBox="0 0 320 180">
 <rect width="320" height="180" fill="#f7d3dc"/><rect y="40" width="320" height="50" fill="#fbe8d8"/>
-<ellipse cx="206" cy="64" rx="11" ry="5" fill="#a3bfae"/><path d="M214 62 L222 46" stroke="#a3bfae" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="223" cy="44" r="3.5" fill="#a3bfae"/>
-<path d="M0 80 Q90 58 170 76 T320 70 V180 H0Z" fill="#8fb39a"/>
+<ellipse cx="206" cy="64" rx="11" ry="5" fill="#a3bfae"/><path d="M214 62 L222 46" stroke="#a3bfae" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="223" cy="44" r="3.5" fill="#a3bfae"/><path d="M200 66 V74 M212 66 V74" stroke="#a3bfae" stroke-width="4"/>
+<path d="M148 84 Q206 60 264 86Z" fill="#8fb39a"/><path d="M0 80 Q90 58 170 76 T320 70 V180 H0Z" fill="#8fb39a"/>
 <path d="M150 118 H178 L244 180 H86Z" fill="#a9c47a"/>
 <path d="M158 118 H170 L214 180 H116Z" fill="#d9c39a"/>
 <path d="M0 68 C60 58 110 86 152 120 L116 180 H0Z" fill="#5e9a68"/>

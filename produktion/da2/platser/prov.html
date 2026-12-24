@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dinoland – prov av platserna</title>
+<!-- 3D-dinorna i de målade platserna. Läser avsnitt 2:s frusna scen bas.html, som inte ändras, och lägger in prov.js sist i dess modul. Från repots rot:
+     bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/da2/platser 0 1 2 --sida prov.html --fraga kritig   → stills/prov/
+     Bildernas nummer är ordningen i lagen.json. -->
+<script>
+Promise.all(['../dinon-sitter-fast/bas.html', 'prov.js', 'lagen.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, lagen]) => {
+  if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
+  document.open(); document.write(html.replace('/*FILM*/', () => `const LAGEN = ${lagen};\n${kod}`)); document.close();
+});
+</script>

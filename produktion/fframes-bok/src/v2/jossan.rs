@@ -3,7 +3,7 @@
 //! inga armar (armbilderna är tomma i JS). Jackan (posens jacka, jackaOppen, jackaY) är tre bilder: jacka-bak.png och
 //! jacka-fram-l/r.png ur rekvisita/jacka-abc/cut. Utelämnat: skuggan och tårarna.
 use super::{Vb, bild, del, f1, gnistor, tal};
-use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
+use crate::rigg::{Ansikte, Pose, kl, mix2};
 use fframes::{FFramesContext, Svgr};
 
 pub const BLINK: u32 = 43;

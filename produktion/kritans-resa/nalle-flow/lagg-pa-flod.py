@@ -27,8 +27,8 @@ def delen(n):
       nara=(a,b),glad=[(T['pop']+.1,T['pop']+1.6),(T['nick'],T['hejda']+1.4)],blink=[7.4,9.4,h+.2,b-.9,u+.3])
     if n=='strutsen':        # skakar också: Flow-klippet gungar i dubbel takt och hela nallen dallrar lite
         d['klipp'][2]=(a,SKAKAR(a,b),'klipp'); d.update(huttra=(a+.35,b-.75),glad=d['glad']+[(a+.3,b)],blink=[7.4,9.4,h+.2,u+.3],bryn=[(a+.2,'glad'),(b-.8,'av')])
-    if n=='noshorningen':    # ingen närbild förrän Flow-klippet nallen-kliar finns (NALLEN_KLIAR i ../stopp/src/floden.rs): nallen tittar på noshörningen hela tiden
-        if os.path.exists('klipp/720/nallen-kliar.npz') and b>a+.5: d['klipp'][2]=(a,L.fram('nallen-kliar',a),'klipp'); d['glad']+=[(a+.4,b)]
+    if n=='noshorningen':    # kliar sig också (Sannas Flow-klipp 24/12). Utan klippet, NALLEN_KLIAR = false i ../stopp/src/floden.rs: nallen tittar på noshörningen hela tiden
+        if os.path.exists('klipp/720/nallen-kliar.npz') and b>a+.5: d['klipp'][2]=(a,L.fram('nallen-kliar',a,.35),'klipp'); d['glad']+=[(a+.4,b)]; d['narskala']=1.32      # lite vidare: hela tassen på magen syns
         else: d.pop('nara'); d['klipp'][1:4]=[(6.5,titta('buss-1',7.6,.9,4.2,u-1.45,6.6),'klipp')]; d.update(glad=d['glad']+[(h+1.2,h+3.2)],blink=[7.4,9.4,13.2,h+.4,h+3.9,u+.3])
     if n=='krokodilen':      # häpen när stocken blinkar, och blundar i solen i närbilden
         o=T['vem']-1.4; d.update(forv=(o+.9,o+2.6),bryn=[(o+.8,'hapen'),(o+2.8,'av')],blunda=[(a+.55,b-.35)],blink=[5.2,9.6,h+.2,h+3.,u+.3])

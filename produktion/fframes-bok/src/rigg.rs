@@ -13,12 +13,13 @@ pub fn mix2(a: [f64; 2], b: [f64; 2], k: f64) -> [f64; 2] { [mix(a[0], b[0], k),
 
 /// Ansiktet (uttryckets parametrar, NEUTRAL i uttryck.html). Bara det som Kanels rita() läser; tänderna, tungan och tårarna
 /// är alltid av i bokavsnitten och finns inte här.
-#[derive(Clone, Debug, Deserialize, Serialize)]
-#[serde(rename_all = "camelCase")]
+/// Det som saknas i figurens JSON blir 0, som i JS (katterna och lejonet har inget sov, fjärilen inga armar eller ben).
+#[derive(Clone, Debug, Default, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase", default)]
 pub struct Ansikte {
     pub ogon_s: [f64; 2], pub titt: [f64; 2], pub ogon_y: f64, pub glad: [f64; 2], pub lock: [f64; 2], pub bryn: f64,
     pub bryn_y: [f64; 2], pub bryn_v: f64, pub kind: f64, pub le: f64, pub le_bred: f64, pub le_x: f64, pub streck: f64,
-    pub mun: [f64; 4], pub oron: [f64; 2], pub armar: [f64; 2], pub luta: f64, pub strack: f64, #[serde(deserialize_with = "tal_eller_par")] pub sov: f64,
+    pub mun: [f64; 4], pub oron: [f64; 2], pub armar: [f64; 2], pub luta: f64, pub strack: f64, #[serde(default, deserialize_with = "tal_eller_par")] pub sov: f64,
     /// kawaii saknas hos Pip; glans (större glans i ögonen) och tungan [k, x, vinkel] bara hos Pip (kansloRita: tungan, inte tårarna)
     #[serde(default)] pub kawaii: f64, #[serde(default)] pub glans: f64, #[serde(default)] pub tungan: [f64; 3],
     /// nya stilen (rigg-nystil.js): brynen lutar var för sig (grader) och munnen dras på sned (px, + = höger mungipa upp). Bara kanel.rs ritar dem än.
@@ -29,8 +30,8 @@ pub struct Ansikte {
 
 /// Posen (POSE0). Saker i handen, borsten, kläderna, ligga och golv finns inte här (används inte i bokavsnitten).
 /// gom finns bara i Kanels POSE0 och vink/vinkUt bara i Disas; det som saknas i figurens JSON blir 0.
-#[derive(Clone, Debug, Deserialize, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Clone, Debug, Default, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase", default)]
 pub struct Pose {
     pub luta: f64, pub rikt: f64, pub upp: f64, pub bred: f64, pub strack: f64, pub sank: f64, pub armar: [f64; 2], pub fram: [f64; 2],
     pub oron: [f64; 2], pub ben_fram: f64, pub ben: [f64; 2], pub ben_y: [f64; 2], pub ben_s: [f64; 2], pub lyft: f64, pub svans: f64,

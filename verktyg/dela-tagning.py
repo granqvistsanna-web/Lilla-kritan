@@ -6,7 +6,10 @@
 lista.txt: en rad per replik i samma ordning som i tagningen, "filnamn  [tagg] Text"
 (samma format som kodblocken i manus.md). Raderna utan text hoppas över.
 Utmapp är assets/ljud/roster/tittut om inget annat anges. Engelska tagningar: SPRAK=en python3 verktyg/dela-tagning.py … Befintliga filer skrivs inte över.
-Kräver ffmpeg och whisper-cli med modellen nedan. Skriver ut vad varje fil säger och kör QA:s koll av röstfilerna (börjar/slutar mitt i ett ord).
+Kräver ffmpeg och whisper-cli med modellen nedan. Skriver ut vad varje fil säger, jämför varje fil med sin manusrad (ord som saknas eller
+hör till raden bredvid) och kör QA:s koll av röstfilerna (börjar/slutar mitt i ett ord).
+
+  SPRAK=pl python3 verktyg/dela-tagning.py --kolla <lista.txt> <mapp>     bara jämförelsen, på filer som redan finns
 """
 import re, subprocess, sys, tempfile, os, difflib
 
@@ -14,18 +17,71 @@ MODELL = os.path.expanduser('~/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin')
 SPRAK = os.environ.get('SPRAK', 'sv')   # whispers språk
 bokst = lambda s: ''.join(c for c in s.lower() if c.isalpha())
 
-def whisper(wav, ord_for_ord):
-    ut = subprocess.run(['whisper-cli', '-m', MODELL, '-l', SPRAK, '-f', wav] + (['-ml', '1', '-sow'] if ord_for_ord else ['-nt']),
-                        capture_output=True, text=True).stdout
-    if not ord_for_ord: return ut.replace('\n', ' ').strip()
+def ordtider(wav):
+    ut = subprocess.run(['whisper-cli', '-m', MODELL, '-l', SPRAK, '-f', wav, '-ml', '1', '-sow'], capture_output=True, text=True).stdout
     t = lambda s: sum(float(x) * m for x, m in zip(s.split(':'), (3600, 60, 1)))
     return [(t(a), t(b), w) for a, b, w in re.findall(r'\[(\S+) --> (\S+)\][ \t]*(.*)', ut) if bokst(w)]
 
+def hor_alla(filer):
+    """Vad whisper hör i varje fil. En körning för alla, så att modellen bara laddas en gång."""
+    if not filer: return []
+    tmp = tempfile.mkdtemp(); wavar = [f'{tmp}/{k}.wav' for k in range(len(filer))]
+    for f, w in zip(filer, wavar):   # 0,6 s tystnad efter: annars tappar whisper ord i korta filer
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', f, '-af', 'apad=pad_dur=0.6', '-ar', '16000', '-ac', '1', w], check=True)
+    subprocess.run(['whisper-cli', '-m', MODELL, '-l', SPRAK, '-nt', '-otxt'] + [z for w in wavar for z in ('-f', w)], capture_output=True, check=True)
+    return [' '.join(open(w + '.txt').read().split()) for w in wavar]
+
+# whisper skriver "2." för "zwei"
+TAL = dict(zip(map(str, range(1, 11)), {'sv': 'ett två tre fyra fem sex sju åtta nio tio', 'en': 'one two three four five six seven eight nine ten',
+      'de': 'eins zwei drei vier fünf sechs sieben acht neun zehn', 'pl': 'jeden dwa trzy cztery pięć sześć siedem osiem dziewięć dziesięć'}.get(SPRAK, '').split()))
+
+def ordlista(s):   # orden utan läten som "mmm", "hm" och "brr" (ingen vokal), som whisper sällan hör
+    alla = [bokst(w) for w in re.sub(r'\d+', lambda t: TAL.get(t[0], t[0]), s).split() if bokst(w)]
+    return [w for w in alla if re.search('[aeiouyåäöüóąęæøéèà]', w)] or alla
+
+# suckar och skratt ur taggarna ([happy sigh]) hör whisper som "Ach". Räknas bara om de står i manus, annars flyttas snittet till efter sucken
+LATEN = set('ach ah åh aha oh och uff aj ai ay ha haha hihi'.split())
+enkel = lambda w: re.sub(r'(.)\1+', r'\1', w)   # "ahh" = "ah"
+def horda(manus, hort):
+    m = ordlista(manus)   # "Ha, ha!" i manus = "Haha" som det hörs
+    return [w for w in ordlista(hort) if enkel(w) not in LATEN or enkel(w) in map(enkel, m) or ''.join(m).startswith(w)]
+
+def skiljer(manus, hort, laten=False):
+    """Antal bokstäver som skiljer manus från det som hörs. laten: räkna även "hm" och suckar."""
+    m, h = (bokst(manus), bokst(hort)) if laten else (''.join(ordlista(manus)), ''.join(horda(manus, hort)))
+    return len(m) + len(h) - 2 * sum(b.size for b in difflib.SequenceMatcher(None, m, h, autojunk=False).get_matching_blocks())
+
+def jamfor(rader, hort):
+    """Rader där filen inte säger sin egen manusrad: ett ord saknas först eller sist, eller hör till raden bredvid."""
+    lik = lambda a, b: difflib.SequenceMatcher(None, a, b).ratio()
+    finns = lambda w, ord_: any(lik(w, x) >= .7 for x in ord_)
+    manus = [ordlista(t) for _, t in rader]; ut = []
+    for i, ((namn, text), h) in enumerate(zip(rader, hort)):
+        m, o = manus[i], horda(text, h); fel = []
+        if not o: fel.append('inget hörs')
+        else:
+            M, O = ''.join(m), ''.join(o)
+            if max(lik(m[0], w) for w in o[:2]) < .65 and lik(M[:5], O[:5]) < .6: fel.append(f'"{m[0]}" saknas först')
+            if max(lik(m[-1], w) for w in o[-2:]) < .65 and lik(M[-5:], O[-5:]) < .6: fel.append(f'"{m[-1]}" saknas sist')
+            if abs(len(M) - len(O)) >= 3 and lik(M, O) < .96: fel.append('för mycket' if len(O) > len(M) else 'för lite')
+            if i + 1 < len(rader) and finns(o[-1], manus[i + 1][:2]) and not finns(o[-1], m): fel.append(f'slutar med "{o[-1]}" ur nästa rad')
+            if i and finns(o[0], manus[i - 1][-2:]) and not finns(o[0], m): fel.append(f'börjar med "{o[0]}" ur raden före')
+        if fel: ut.append(f'{namn}: {", ".join(fel)} | manus: {text} | hörs: {h}')
+    return ut
+
+def las(lista):
+    return [m.groups() for m in (re.match(r'\s*(\S+)\s+(?:\[[^\]]*\]\s*)*(.+)', r) for r in open(lista)) if m]
+
+def kolla(lista, mapp):
+    rader = [(n, t) for n, t in las(lista) if os.path.exists(f'{mapp}/{n}.m4a')]
+    fel = jamfor(rader, hor_alla([f'{mapp}/{n}.m4a' for n, _ in rader]))
+    print(f'{mapp}: {len(rader)} filer, {len(fel)} att lyssna på' + ''.join('\n  ' + f for f in fel))
+
 def main(tagning, lista, utmapp='assets/ljud/roster/tittut'):
-    rader = [m.groups() for m in (re.match(r'\s*(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)', r) for r in open(lista)) if m]
+    rader = las(lista)
     tmp = tempfile.mkdtemp(); wav = f'{tmp}/t.wav'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tagning, '-ar', '16000', '-ac', '1', wav], check=True)
-    ord_ = whisper(wav, True)
+    ord_ = ordtider(wav)
     tyst = subprocess.run(['ffmpeg', '-i', wav, '-af', 'silencedetect=noise=-30dB:d=0.08', '-f', 'null', '-'], capture_output=True, text=True).stderr
     tyst = list(zip(map(float, re.findall(r'silence_start: ([\d.]+)', tyst)), map(float, re.findall(r'silence_end: ([\d.]+)', tyst))))
     # snittet läggs i pausens tystaste 20 ms, inte i mitten: en −30 dB-paus kan rymma ett svagt ordslut ("time")
@@ -68,6 +124,38 @@ def main(tagning, lista, utmapp='assets/ljud/roster/tittut'):
             inne = [p for p in tyst if p[0] > lo and p[1] < hi]
             if inne:
                 p = max(inne, key=lambda p: p[1] - p[0]); snitt[i] = tystast(*p)
+    # whispers ordtider kan ligga 0,3 s fel, så att svarsordet efter en fråga ("… podoba? | Żółty?", "… największa? | Tak") följer med
+    # frågan (062 och 068 på polska 2026-12-24). Lyssna därför på delarna: stämmer en del inte med sin rad provas pauserna runt
+    # snittet, och snittet flyttas dit där båda sidor stämmer bäst
+    def pauser(i):   # de tre längsta pauserna inom 1,2 s från snittet
+        nara = [p for p in tyst if p[1] > snitt[i] - 1.2 and p[0] < snitt[i] + 1.2]
+        return [tystast(*p) for p in sorted(nara, key=lambda p: p[0] - p[1])[:3]]
+    hort = {}   # (start, slut) -> det som hörs, så att samma del aldrig lyssnas på två gånger
+    def hor_delar(delar):
+        nya = [ab for ab in dict.fromkeys(delar) if ab not in hort]
+        for k, (a, b) in enumerate(nya):
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '16000', '-ac', '1', '-i', '-', f'{tmp}/del-{k}.wav'],
+                           input=x[int(a * 16000):int(b * 16000)].tobytes(), check=True)
+        hort.update(zip(nya, hor_alla([f'{tmp}/del-{k}.wav' for k in range(len(nya))])))
+        return [hort[ab] for ab in delar]
+    for _ in range(4):
+        d = [skiljer(t, h) for (_, t), h in zip(rader, hor_delar(list(zip(snitt, snitt[1:]))))]
+        prov = [(i, c) for i in range(1, len(rader)) if d[i - 1] + d[i] >= 3
+                for c in pauser(i)
+                if abs(c - snitt[i]) > 0.1 and snitt[i - 1] + 0.2 < c < snitt[i + 1] - 0.2]
+        h = hor_delar([ab for i, c in prov for ab in ((snitt[i - 1], c), (c, snitt[i + 1]))])
+        bast = {}
+        for k, (i, c) in enumerate(prov):
+            n, lika = (skiljer(rader[i - 1][1], h[2 * k], l) + skiljer(rader[i][1], h[2 * k + 1], l) for l in (False, True))
+            # lika bra: lätena avgör, så att "Hmm" stannar i "Hmm, vem är det där?"
+            if n <= d[i - 1] + d[i] - 3 and (n, lika) < bast.get(i, (999,))[:2]: bast[i] = (n, lika, c)
+        flyttade = set()
+        for i, (n, _, c) in sorted(bast.items(), key=lambda b: b[1]):   # det säkraste först; grannarna provas om i nästa varv
+            if {i - 1, i + 1} & flyttade: continue
+            flyttade.add(i)
+            print(f'snittet {rader[i - 1][0]} | {rader[i][0]} flyttat {snitt[i]:.2f} → {c:.2f} s ({d[i - 1] + d[i]} → {n} bokstäver fel)')
+            snitt[i] = c
+        if not bast: break
     os.makedirs(utmapp, exist_ok=True)
     for (namn, text), a, b in zip(rader, snitt, snitt[1:]):
         fil = f'{utmapp}/{namn}.m4a'
@@ -81,14 +169,14 @@ def main(tagning, lista, utmapp='assets/ljud/roster/tittut'):
         n = min(len(y), 882); y[:n] *= np.linspace(0, 1, n)   # tona in 0,02 s
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '44100', '-ac', '1', '-i', '-', '-c:a', 'aac', '-b:a', '128k', fil],
                        input=y.tobytes(), check=True)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', fil, '-ar', '16000', '-ac', '1', wav], check=True)
-        print(f'{namn:18} {b - a:4.1f} s  manus: {text:32} hörs: {whisper(wav, False)}')
-    # samma koll som QA (qa-scen.py, "röst filer"): filer som börjar eller slutar mitt i ett ord
+    hort = hor_alla([f'{utmapp}/{n}.m4a' for n, _ in rader])
+    for (namn, text), h in zip(rader, hort): print(f'{namn:18} manus: {text:32} hörs: {h}')
+    # samma koll som QA (qa-scen.py, "röst filer"): filer som börjar eller slutar mitt i ett ljud. Orden kollas i jamfor, så {} här
     import importlib.util as u
     sp = u.spec_from_file_location('qa', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qa-scen.py'))
     qa = u.module_from_spec(sp); sp.loader.exec_module(qa)
-    fel = qa.rost_filer([(n, f'{utmapp}/{n}.m4a') for n, _ in rader], {n: [t] for n, t in rader})
-    print('KONTROLLERA (lyssna, dela om):\n  ' + '\n  '.join(fel) if fel else 'Inga filer börjar eller slutar mitt i ett ord.')
+    fel = qa.rost_filer([(n, f'{utmapp}/{n}.m4a') for n, _ in rader], {}) + jamfor(rader, hort)
+    print('KONTROLLERA (lyssna, dela om):\n  ' + '\n  '.join(fel) if fel else 'Alla filer säger sin manusrad, inga börjar eller slutar mitt i ett ord.')
 
 if __name__ == '__main__':
-    main(*sys.argv[1:])
+    kolla(*sys.argv[2:]) if sys.argv[1] == '--kolla' else main(*sys.argv[1:])

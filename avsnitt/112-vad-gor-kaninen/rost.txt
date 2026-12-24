@@ -1,0 +1,58 @@
+01-hej-kaninen  [happy] Titta! En kanin. Hej, kaninen!
+02-vad-gor-kaninen-i-kvall  [curious] Vad gör kaninen i kväll?
+03-vad-gor-kaninen-1  [curious] Vad gör kaninen?
+04-tvattar-sig  [happy] Jag vet! Tvättar sig!
+05-kaninen-tvattar-sig  [warm] Kaninen tvättar sig.
+06-tvattar-tassarna  [happy] Kaninen tvättar tassarna!
+07-vad-gor-kaninen-2  [curious] Vad gör kaninen?
+08-dricker  [happy] Jag vet! Dricker!
+09-kaninen-dricker  [warm] Kaninen dricker.
+10-dricker-valling  [happy] Kaninen dricker välling!
+11-vad-gor-kaninen-3  [curious] Vad gör kaninen?
+12-dricker-kaninen  [curious] Dricker kaninen?
+13-nej-1  [playful] Nej!
+14-badar  [happy] Badar!
+15-kaninen-badar  [warm] Kaninen badar.
+16-badar-i-badkaret  [happy] Kaninen badar i badkaret!
+17-vad-gor-kaninen-4  [curious] Vad gör kaninen?
+18-plaskar  [happy] Jag vet! Plaskar!
+19-kaninen-plaskar  [warm] Kaninen plaskar.
+20-plaskar-med-ankan  [playful] Kaninen plaskar med ankan!
+21-vad-gor-kaninen-5  [curious] Vad gör kaninen?
+22-torkar-sig  [happy] Jag vet! Torkar sig!
+23-kaninen-torkar-sig  [warm] Kaninen torkar sig.
+24-torkar-oronen  [playful] Kaninen torkar öronen!
+25-vad-gor-kaninen-6  [curious] Vad gör kaninen?
+26-badar-kaninen  [curious] Badar kaninen?
+27-nej-2  [playful] Nej!
+28-borstar  [happy] Borstar!
+29-kaninen-borstar  [warm] Kaninen borstar.
+30-borstar-tanderna  [happy] Kaninen borstar tänderna!
+31-vad-gor-kaninen-7  [curious] Vad gör kaninen?
+32-kramar  [happy] Jag vet! Kramar!
+33-kaninen-kramar  [warm] Kaninen kramar.
+34-kramar-nallen  [warm] Kaninen kramar nallen!
+35-titta-grisen  [happy] Titta, grisen! Hej, grisen!
+36-vad-gor-grisen  [curious] Vad gör grisen?
+37-plaskar-grisen  [curious] Plaskar grisen?
+38-nej-3  [playful] Nej!
+39-laser  [happy] Läser!
+40-grisen-laser  [warm] Grisen läser.
+41-kaninen-laser-ocksa  [happy] Kaninen läser också!
+42-laser-en-bok  [warm] De läser en bok.
+43-god-natt-grisen  [warm] God natt, grisen!
+44-vad-gor-kaninen-8  [curious] Vad gör kaninen?
+45-blundar  [warm] Jag vet. Blundar.
+46-kaninen-blundar  [warm] Kaninen blundar.
+47-god-natt-kaninen  [warm] God natt, kaninen.
+48-en-gang-till  [happy] En gång till!
+49-m-tvattar-sig  [happy] Tvättar sig!
+50-m-dricker  [happy] Dricker!
+51-m-badar  [happy] Badar!
+52-m-plaskar  [happy] Plaskar!
+53-m-torkar-sig  [happy] Torkar sig!
+54-m-borstar  [happy] Borstar!
+55-m-kramar  [happy] Kramar!
+56-m-laser  [warm] Läser.
+57-m-blundar  [warm] Blundar.
+58-hej-da  [warm] Hej då, kaninen. Vi ses!

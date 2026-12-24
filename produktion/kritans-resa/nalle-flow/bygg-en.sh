@@ -1,12 +1,12 @@
 #!/bin/bash
 # 104 eller 106 på ett annat språk: samma film vid omräknade tider (en-karta.mjs). Den svenska filmen och dess plattor rörs inte.
-#   NALLE=fframes: nallen ritas i samma rendering som plattan (nalle-tabell.py + ../savann-prov/fframes/src/nalle_flow.rs), utan lagg-pa.py. Utan flaggan: den gamla vägen.
+#   NALLE=fframes: nallen ritas i samma rendering som plattan (nalle-tabell.py + ../savann-prov/fframes/src/nalle_flow.rs), utan lagg-pa.py. EN_KONTEXT=1 följer med: med flera GPU-kontexter tappar `render` bilder i enstaka rutor. Utan flaggan: den gamla vägen.
 #   [A=106] SPR=en bash ../../../verktyg/rendera-plats.sh bash bygg-en.sh [plattor|nalle|ihop|ljud …]   (SPR=en|de|pl, inte L: rendera-plats.sh har en egen L; utan argument: allt)  → film/avsnitt-$A-$L.mp4   (106 läser den svenska ljudlistan ljud/is-lista.txt)
 set -e; cd "$(dirname "$0")"; export L=${SPR:-en}; export P=$PWD/plattor/$L; R=../../..; A=${A:-104}; DEL="vagen-in giraffen lejonet zebran fika elefanten slut"; IS=; PL=; FARG=f28d3c
 [ $A = 104 ] || { DEL="vagen-in-is salen raven valen fika-is isbjornen slut-is"; IS=isen; PL=-is; FARG=4fc3e8; export GULKRITA=1; }; mkdir -p $P film/$L; node en-karta.mjs $L $IS > $P/karta$PL.log
 case $L$IS in en) NAMN=Savanna;; de) NAMN=Savanne;; pl) NAMN=Sawanna;; enisen) NAMN='North Pole';; deisen) NAMN=Nordpol;; plisen) NAMN='Biegun północny';; esac; export NAMN     # platsens namn i introt
 en() { d=${1%:*}; m=${1#*:}; export EN_TID=$P/tid-$d.txt U=$P/$d-utan-nalle.mp4; case $d in vagen-in*|slut*) U=$P/$d-$m.mp4;; esac
-  if [ "$NALLE" = fframes ]; then U=$PWD/film/$L/del-$d.mp4; export NALLE_TABELL=$P/nalle-$d.txt; EN=$L python3 nalle-tabell.py $d $NALLE_TABELL || return 1; fi
+  if [ "$NALLE" = fframes ]; then U=$PWD/film/$L/del-$d.mp4; export NALLE_TABELL=$P/nalle-$d.txt EN_KONTEXT=1; EN=$L python3 nalle-tabell.py $d $NALLE_TABELL || return 1; fi
   case $d in
   giraffen|lejonet|zebran|elefanten) i=1; for x in giraffen lejonet zebran elefanten; do [ $x = $d ] && break; i=$((i+1)); done
     cd ../stopp; UTAN_NALLE=1 STOPP=$i cargo run --release -q -- render -o $U;;

@@ -6,7 +6,7 @@ En rund, mörkbrun igelkott från sidan, vänd åt vänster, med mjuka taggar, g
 
 **I Kritans resa:** stopp 2 i [111 Bussen till skogen](../avsnitt/111-bussen-till-skogen/manus.md).
 
-**Riggen (`assets/rekvisita/igelkott-boll/`):** `python3 verktyg/djur_lager.py assets/rekvisita/igelkott-boll igelkott`. Tre lager: `ansikte` (glider fram bakom taggarna med `flytta`), `boll` (helt stängd) och `hel` (hela förlagan, visas när den är öppen). Rörelsen står i `igelkott(t)` och `igel_bild` i [`riggtest.py`](../avsnitt/111-bussen-till-skogen/riggtest.py).
+**Riggen (`assets/rekvisita/igelkott-boll/`):** `python3 verktyg/djur_lager.py assets/rekvisita/igelkott-boll igelkott`. Tre lager: `ansikte` (glider fram bakom taggarna med `flytta`), `boll` (helt stängd) och `hel` (hela förlagan, visas när den är öppen). Bytet mellan `hel` och `boll` är ett rakt klipp när båda är lika breda och nosen ligger på samma ställe, ingen toning: då syns två igelkottar genom varandra. I scenen ska ansiktet kika fram lite längre än i riggtestet, så att hela ögat går fritt från taggarna. Rörelsen står i `igelkott(t)` och `igel_bild` i [`riggtest.py`](../avsnitt/111-bussen-till-skogen/riggtest.py).
 
 **Bilder (2026-12-24, Google Flow, Nano Banana 2.1, 0 krediter):** förlagan med `igelkott-fyra/dockark.jpeg` som referens (`hel.jpeg`).
 

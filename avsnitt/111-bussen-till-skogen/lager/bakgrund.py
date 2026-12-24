@@ -43,7 +43,7 @@ def rad(fot, hojder, avstand, ton, mix, bjork):
         if kant_: b = t.width // 2 * 2; t = t.resize((b, t.height)); v = t.crop((0, 0, b // 2, t.height)); t.paste(v.transpose(0), (b // 2, 0))          # symmetriskt vid skarven
         a = np.asarray(t).astype(float); lj = a[..., :3].mean(2, keepdims=True); a[..., :3] = (a[..., :3] * .6 + lj * .4) * (1 - mix) + np.array(ton) * mix
         lag = Image.new('RGBA', bild.size); lag.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), (round(xx - t.width / 2), round(fot + slump.uniform(-2, 3) * (not kant_) - t.height))); bild.alpha_composite(lag)
-rad(VL + 2, (62, 92), 38, (178, 211, 204), .86, 0)
-rad(VL + 6, (74, 122), 62, (156, 196, 164), .72, .12)
-rad(VL + 13, (70, 150), 118, (138, 180, 116), .5, .22)
+rad(VL + 2, (62, 92), 38, (164, 203, 194), .84, 0)
+rad(VL + 6, (74, 122), 62, (128, 176, 142), .68, .12)
+rad(VL + 13, (70, 150), 118, (98, 152, 100), .45, .22)
 bild.convert('RGB').save(M / 'skogen.jpg', quality=95)

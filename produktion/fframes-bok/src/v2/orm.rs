@@ -170,7 +170,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
 
     ram("orm", vb, s, t, fframes::svgr!(<g transform={figuren}>
         <g transform={kropp_tr}>
-            {bild(ctx, "orm-body.png", String::new(), 1.)}
+            {bild(ctx, "ormen-body.png", String::new(), 1.)}
             <g transform={drag_tr}>
                 {ogon}
                 <g fill="#2a1d1a" opacity="0.8">

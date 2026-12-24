@@ -12,7 +12,7 @@ Det fasta (planeten, bussen, fönstret, kritan, rullgardinen, muggen, nallen, pr
 | 6 | Djur | noshörningen | [`noshorning-fyra`](../../rekvisita/noshorning-fyra.md) | ☑ |
 | 7 | Djur | flodhästen | [`flodhast-fyra`](../../rekvisita/flodhast-fyra.md), godkänd | ☑ |
 | 8 | Djur | krokodilen i profil | [`krokodil-fyra`](../../rekvisita/krokodil-fyra.md), förlaga A vald av Sanna 23/12 ([`krokodil-prov.jpg`](krokodil-prov.jpg)), riggad, godkänd 23/12 | ☑ |
-| 9 | Nallen | kliar sig på magen | väntar på Sannas Flow-klipp (prompt nedan). Stopp 2 stannar på noshörningen tills det finns | ☐ |
+| 9 | Nallen | kliar sig på magen | klart 24/12, Sannas Flow-klipp, `nalle-flow/klipp/720/nallen-kliar.mp4`. Närbilden är lite vidare än i de andra stoppen, så att tassen syns | ☑ |
 | 10 | Nallen | skakar, blundar, skrattar, vinkar | `gungar`, `andas`, `fnissar`, `arm` finns, blundandet i kod | ☑ |
 | 11 | Kod | bubblan, vattenytan framför krokodilen och flodhästen, löven och fjädrarna | klart 24/12, `stopp/src/flod.rs` och `floden.rs` | ☑ |
 

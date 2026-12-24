@@ -2,6 +2,7 @@
 """Datorns renderingskö till fliken Renderas på feedbacksidan (renders.json på grenen `data`). Anropas av rendera-plats.sh.
 
   renderlage.py koar PID KOMMANDO...    startar PID    klar PID KOD    publicera    --test
+  renderlage.py forst PID PLATS    slutar med kod 3 om ett annat levande jobb som kan ta platsen har väntat längre
 
 Sidan är offentlig: bara sökvägen i repot och flaggorna läggs upp, aldrig hela kommandot."""
 import fcntl, json, os, re, subprocess, sys, time
@@ -62,6 +63,12 @@ def andra(fn):
     return d
 
 
+def forst(d, plats):
+    """Jobbet (pid) som väntat längst på platsen. Ett jobb med LK_PLATSER=1 kan bara ta plats 1 och håller inte plats 2 tom."""
+    vantar = [p for p, j in d.items() if "start" not in j and "slut" not in j and j.get("platser", 2) >= plats]
+    return min(vantar, key=lambda p: d[p]["koad"], default=None)
+
+
 def publicera():
     from feedback import mutate
     with open(SENAST, "a+") as f:   # en i taget; den som väntat och inte har något nytt gör ingenting
@@ -74,7 +81,7 @@ def publicera():
 
         def skriv(r):
             r.clear()
-            r.update(at=int(time.time()), jobb=list(d.values()))
+            r.update(at=int(time.time()), jobb=[{k: v for k, v in j.items() if k != "platser"} for j in d.values()])
         mutate("renders", skriv, "renderingskön på datorn")
         f.seek(0), f.truncate()
         f.write(ny)
@@ -89,6 +96,8 @@ def test():
     d = {"1": {"koad": 1}, "2": {"koad": 1, "start": 2}, "3": {"koad": 1}, "4": {"koad": 1, "start": 2, "slut": 5, "kod": 0}}
     assert stada(d, 100, lambda p: p == "3") == {"2": {"koad": 1, "start": 2, "slut": 100, "kod": 137}, "3": {"koad": 1},
                                                 "4": {"koad": 1, "start": 2, "slut": 5, "kod": 0}}
+    d = {"1": {"koad": 1, "start": 2}, "2": {"koad": 9}, "3": {"koad": 5}, "4": {"koad": 5}, "5": {"koad": 4, "platser": 1}}
+    assert (forst(d, 1), forst(d, 2), forst({}, 1)) == ("5", "3", None)
     print("ok")
 
 
@@ -99,9 +108,12 @@ if __name__ == "__main__":
         test()
     elif vad == "publicera":
         publicera()
+    elif vad == "forst":
+        sys.exit(3 if forst(andra(lambda d: None), int(a[1])) not in (a[0], None) else 0)
     else:
         if vad == "koar":
-            andra(lambda d: d.update({a[0]: {**beskriv(a[1:]), "koad": nu}}))
+            platser = {"platser": int(os.environ["LK_PLATSER"])} if os.environ.get("LK_PLATSER") else {}
+            andra(lambda d: d.update({a[0]: {**beskriv(a[1:]), "koad": nu, **platser}}))
         elif vad == "startar":
             andra(lambda d: d.get(a[0], {}).update(start=nu))
         elif vad == "klar":

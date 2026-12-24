@@ -126,7 +126,104 @@ Varje ord får **ett klistermärke** ([klistermarken](../.claude/skills/klisterm
 
 Nio ord, ca 3:20 (9 × 15 s + 8 vandringar à 3 s + början 8 s + arket 25 s + hej då 6 s). Räkna om ur raderna innan något lovas.
 
-Sedan samma film med andra djur och andra saker (kaninen hemma: dricker, tvättar sig, borstar tänderna, badar), och **Film 2: Stor och liten** med älgen och kycklingen.
+Sedan samma film med andra djur och andra saker, se *Serien* nedan.
+
+## Serien – fler filmer (förslag 2026-12-24)
+
+Sanna 2026-12-24: *"plan more vad gör älgen episodes"*. Allt här är Claudes förslag, inget är godkänt. Inga avsnittsmappar och inga rader i `harriets-favoriter.md` förrän Sanna valt en film. Film A är vald och är avsnitt 112; nästa lediga nummer är 113.
+
+**Fast i varje film:** papperet, marklinjen, slingan med gisspaus 2,5 s, Malin som gissar (*"Jag vet!"*, fel ungefär vart tredje ord), ett klistermärke per ord och arket sist, `gissa-glad-plockig` lågt under, nio ord, ca 3:50, fframes.
+
+**Byts per film:** djuret, temat (sakerna på remsan), orden, gästen och slutet. Titeln är alltid *Vad gör [djuret]?*, så att varje film får sitt eget sökord.
+
+**Stafetten:** gästen i en film får bära en senare film. Kaninen grävde i 109 och bär film A, grisen läser i A och bär film D. Barnet känner igen djuret från förra filmen.
+
+| | Film | Tema | Gäst | Nytt som behövs | Arbete |
+|---|---|---|---|---|---|
+| A | **Vad gör kaninen?** → 112 | kvällen hemma | grisen | sju små rörelser, inga nya saker | medel |
+| B | **Vad gör elefanten?** | kroppen | musen | nästan inget, poserna finns | minst |
+| C | **Vad gör älgen i snön?** | vinter | kaninen | snön på vitt papper (bildprov först) | medel |
+| D | **Vad gör grisen?** | leker | lammet | boll som far rätt, cykel, såpbubblor (ny sak) | mest |
+| E | **Stor och liten** | motsatser, se ovan | kycklingen | – | medel |
+
+Förslag på ordning: A, B, C, D, E. Ska vinterfilmen ut medan det är vinter går C först. Alla sakerna i tabellerna finns i `rekvisita/` om inget annat står; att v2-bilden duger kollas i grind 2.
+
+### A · Vad gör kaninen? (kvällen hemma) → avsnitt 112
+
+Vald först av Sanna 2026-12-24 (*"Kaninen first"*). Manuset ligger i [`avsnitt/112-vad-gor-kaninen/manus.md`](../avsnitt/112-vad-gor-kaninen/manus.md) och grind 1 är godkänd 2026-12-24.
+
+Kaninen går från handfatet till sängen: tvättar sig, dricker (välling), badar, plaskar, torkar sig, borstar, kramar (nallen), läser (grisen är gäst), blundar. Felgissningar på badar, borstar och läser. Inga nya saker, sju nya små rörelser.
+
+### B · Vad gör elefanten? (kroppen)
+
+Elefanten ([`elefanten-elsa`](../karaktarer/elefanten-elsa.md)) och en liten mus. Nästan inga saker: orden är det kroppen gör. Poserna `stampar`, `lyssnar`, `pekar`, `strack`, klappen, gömman (`GOM`, `UT`) och vinken finns redan i alla v2-riggar.
+
+| # | Sak på papperet | Ord | Utbyggnad | Malin gissar |
+|---|---|---|---|---|
+| 1 | – | stampar | hårt | rätt |
+| 2 | – | klappar | snabbt | rätt |
+| 3 | en liten fågel som sjunger | lyssnar | på fågeln | fel: *"Stampar elefanten?"* |
+| 4 | en röd ballong svävar in | pekar | på ballongen | rätt |
+| 5 | ballongen stiger | sträcker sig | högt, och når snöret med snabeln | rätt |
+| 6 | stubben, **musen** gömmer sig | gömmer sig | bakom stubben, sedan *"Elefanten gömmer sig också."* | fel: *"Klappar musen?"* |
+| 7 | blå hinken med vatten | sprutar | vatten | rätt |
+| 8 | – | skrattar | tillsammans | rätt |
+| 9 | – | vinkar | hej då | fel: *"Sprutar elefanten?"* |
+
+- **Skämtet:** elefanten gömmer sig bakom den lilla stubben och syns överallt. Det leder vidare till *Stor och liten*.
+- **Slut:** vaken, båda vinkar (armen bakom kroppen).
+- **Nytt:** snabeln som sprutar finns i 096 men inte i Rust.
+
+### C · Vad gör älgen i snön? (vinter)
+
+Älgen igen, med kaninen som gäst som i 109. Älgens rörelser är redan räknade i Rust, så det mesta av arbetet är de nya orden.
+
+| # | Sak på papperet | Ord | Utbyggnad | Malin gissar |
+|---|---|---|---|---|
+| 1 | snöflingor faller | fryser | *"Brr!"* | rätt |
+| 2 | mössan, halsduken | klär på sig | varmt | rätt |
+| 3 | snöbollen | rullar | en stor snöboll | rätt |
+| 4 | snögubben | bygger | en snögubbe | fel: *"Fryser älgen?"* |
+| 5 | **kaninen** bakom snögubben | kastar | snöbollar, sedan *"Älgen kastar också."* | rätt |
+| 6 | pulkan, kaninen sitter på | drar | pulkan | fel: *"Kastar älgen?"* |
+| 7 | snöflingor | fångar | en snöflinga på tungan | rätt |
+| 8 | – | skakar | av sig snön | rätt |
+| 9 | muggen | dricker | varm choklad | fel: *"Rullar älgen?"* |
+
+- **Skämtet:** mössan hamnar på hornet först.
+- **Slut:** vaken, älgen och kaninen vinkar.
+- **Måste provas först:** snö syns inte på benvitt papper. Förslag: flingor, snöbollar och en mjuk snökant i ljusblå krita, papperet oförändrat. En stillbild till Sanna före manus.
+
+### D · Vad gör grisen? (leker)
+
+Grisen ([`grisen-greta`](../karaktarer/grisen-greta.md)) leker sig över papperet, lammet bygger med klossar.
+
+| # | Sak på papperet | Ord | Utbyggnad | Malin gissar |
+|---|---|---|---|---|
+| 1 | – | springer | fort | rätt |
+| 2 | röda bollen | rullar | bollen | rätt |
+| 3 | bollen | sparkar | långt | rätt |
+| 4 | bollen | kastar | högt | fel: *"Springer grisen?"* |
+| 5 | klossarna, **lammet** bygger | bygger | ett torn, sedan *"Grisen bygger också."* | rätt |
+| 6 | vaxkritan | ritar | en sol, rakt på papperet | fel: *"Bygger grisen?"* |
+| 7 | såpbubblorna (**ny sak**) | blåser | bubblor | rätt |
+| 8 | – | dansar | tillsammans | rätt |
+| 9 | cykeln, hjälmen | cyklar | med hjälm | fel: *"Dansar grisen?"* |
+
+- **Slut:** grisen cyklar ur bild, och kommer in och vinkar efter arket.
+- **Tyngst av filmerna:** tassen ska nå bollen och bollen fara rätt utan att gå genom något, och grisen ska sitta och trampa på cykeln.
+- *Rullar*, *kastar* och *bygger* finns också i C. Görs båda byts de tre i den som görs sist.
+
+### Mixen
+
+109 + A + B blir ca 12 min: **Första orden**, 27 handlingsord. Byggs som ABC-mixarna ([[abc-mix-struktur]]): kritövergång mellan filmerna, ett enda hej då sist, hela introt först ([[intro-bara-langa-mixar]]). A läggs sist, eftersom den slutar med god natt.
+
+### Öppet om serien
+
+1. **Ett djur per film** (förslaget) eller älgen i alla?
+2. **Vilken först:** A kaninen (förslaget), eller C snön medan det är vinter?
+3. **Nya saker:** såpbubblorna i D och snön i C görs ihop med Sanna.
+4. **När:** manus för nästa film kan skrivas nu. Scenen byggs helst efter att 109:s grind 6 är godkänd, så att det som ändras där följer med.
 
 ## Öppet (väntar på Sanna)
 

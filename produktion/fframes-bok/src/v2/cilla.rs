@@ -3,7 +3,7 @@
 //! inga armar: armbilderna är tomma i JS (cilla-tom.png), så armarna (och gången, riktningens armar) ritas inte alls.
 //! Utelämnat: skuggan och tårarna.
 use super::{Vb, bild, del, f1, gnistor};
-use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
+use crate::rigg::{Ansikte, Pose, kl, mix2};
 use fframes::{FFramesContext, Svgr};
 
 pub const BLINK: u32 = 37;

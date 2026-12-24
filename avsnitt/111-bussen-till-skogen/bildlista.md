@@ -5,11 +5,11 @@ Det fasta (planeten, bussen, fönstret, kritan, rullgardinen, muggen, nallen, pr
 | # | Typ | Vad | Finns? | Klar |
 |---|---|---|---|---|
 | 1 | Intro | platsen *Skogen* (en ny `Plats`), ikonen granen | `gran.png` finns i `nalle-flow/intro/media/`. Punkten på kartan: se **Öppet** i [`manus.md`](manus.md) | ☐ |
-| 2 | Bakgrund | ljus eftermiddagshimmel, låga skogsåsar, mossig mark | gjord, ⏳ väntar på Sanna | ☐ |
-| 3 | Lager | höga granen, björken, trädet med hål och gren | gjord, ⏳ väntar på Sanna | ☐ |
-| 4 | Lager | liten gran, stubben, mosskudden, blåbärsriset | gjord, ⏳ väntar på Sanna | ☐ |
-| 5 | Lager | lövhögen i sensommarfärger, i två delar (bakre och främre) så att igelkotten kan ligga i den och löven glida av | gjord, ⏳ väntar på Sanna. `lovhog-abc` är röd och orange höst och passar inte | ☐ |
-| 6 | Lager | grangrenarna i rutans överkant och grenen över bussens tak | egna bilder: `gren` och `grankant`, ⏳ väntar på Sanna | ☐ |
+| 2 | Bakgrund | ljus eftermiddagshimmel, låga skogsåsar, mossig mark | gjord | ✅ |
+| 3 | Lager | höga granen, björken, trädet med hål och gren | gjord | ✅ |
+| 4 | Lager | liten gran, stubben, mosskudden, blåbärsriset | gjord | ✅ |
+| 5 | Lager | lövhögen i klara färger, med lösa löv framför så att igelkotten kan ligga i den och löven glida av | gjord | ✅ |
+| 6 | Lager | grangrenarna i rutans överkant och grenen över bussens tak | egna bilder: `gren` och `grankant` | ✅ |
 | 7 | Djur | **älgen** i profil | ny, prompt nedan. `algen-ella` är tvåbent och framifrån | ☐ |
 | 7b | Djur | **haren** i profil, bredvid älgen i stopp 1 | ny, prompt nedan. Inte kaninen: varmt ljusbrun, smal, med långa ben och svarta örontippar | ☐ |
 | 8 | Djur | igelkotten, öppen | [`igelkott-boll`](../../rekvisita/igelkott-boll.md) i hela filmen (Sanna 2026-12-24: *"Yes, use F"*), inte `igelkott-fyra`. Den har inga gående ben, så den ligger | ☐ |
@@ -17,10 +17,10 @@ Det fasta (planeten, bussen, fönstret, kritan, rullgardinen, muggen, nallen, pr
 | 10 | Djur | **ugglan** på grenen vid hålet | ny, prompt nedan. `uggla-brun` är en annan stil | ☐ |
 | 11 | Djur | **ekorren** i profil, sitter upprätt | ny docka, prompt nedan. Färg och form från [`ekorre-abc`](../../rekvisita/ekorre-abc.md), som är en hel bild utan delar | ☐ |
 | 12 | Sak | kotten | [`kotte`](../../rekvisita/kotte.md), `cut/kotte-v2-premium.png`. Vita kanten är för tjock: `tunn_kant.py` till ca 1 % | ☐ |
-| 13 | Fikapausen | stubben | samma som nr 4. Reserv: [`stubbe`](../../rekvisita/stubbe.md), godkänd i 059. Konturen med `verktyg/kontur.py` (utan mossan) | ☐ |
-| 14 | Fikapausen | blåbären, och ett löst bär | [`blabar-klunga`](../../rekvisita/blabar-klunga.md) finns, det lösa bäret klipps ur den. Kontur behövs | ☐ |
-| 15 | Fikapausen | lövhögen | samma som nr 5, konturen behövs | ☐ |
-| 16 | Slutet | den höga granen i landskapets storlek | samma som nr 3 | ☐ |
+| 13 | Fikapausen | stubben | `form-stubbe.png` och `form-stubbe-kontur.json` (utan mossan), samma bild som nr 4 | ✅ |
+| 14 | Fikapausen | blåbären, och ett löst bär | `form-blabar.png` ([`blabar-klunga`](../../rekvisita/blabar-klunga.md)) och `form-blabar-kontur.json`. Det lösa bäret klipps ur den | ☐ löst bär |
+| 15 | Fikapausen | lövhögen | `form-lovhog.png` och `form-lovhog-kontur.json`, samma bild som nr 5 | ✅ |
+| 16 | Slutet | den höga granen i landskapets storlek | samma som nr 3 | ✅ |
 | 17 | Nallen | kurar ihop sig | **nytt Flow-klipp**, det enda, prompt nedan | ☐ |
 | 18 | Nallen | skakar på huvudet, blinkar, fnissar, vinkar | `tuggar` i snabbare fart utan tuggmun, `andas`, `fnissar`, `arm`. Blinkandet, blicken uppåt och tuggandet ritas i kod | ☑ |
 | 19 | Kod | lövet på hornet, bollen, ögonlocken, blå mun, mossan som växer, kottarna som studsar, kotten på listen, kameran på bussens tak | i `produktion/kritans-resa/stopp/` och `utsidan/` | ☐ |
@@ -99,14 +99,16 @@ Sanna gör klippet i Flow. Samma stillbild i båda rutorna: `start-framifran.jpg
 
 Lagren har ingen kontur och ingen vit kant, bara släta former med svagt kritkorn (Sanna 2026-12-23 i 107).
 
-**Gjort 2026-12-24** i Google Flow (Nano Banana 2.1, 0 krediter, två varianter av varje, originalen i `lager/original/`). ⏳ **Väntar på Sanna:** [`lager-prov.jpg`](lager-prov.jpg) visar bakgrunden, de fyra stoppen och fikapausens tre saker, och [`slutbild-prov.jpg`](slutbild-prov.jpg) hej då-bilden.
+**Gjort 2026-12-24** i Google Flow (Nano Banana 2.1, 0 krediter, två varianter av varje, originalen i `lager/original/`). **Godkänt av Sanna 2026-12-24** (*"Approve forest"*), och sedan ändrat efter hennes ord: *"add more forest bg in horisont"*, *"darker green trees"* och *"more colorful leaf hög"* (de tre ändringarna: ⏳ väntar på Sanna). [`lager-prov.jpg`](lager-prov.jpg) visar bakgrunden, de fyra stoppen och fikapausens tre saker, och [`slutbild-prov.jpg`](slutbild-prov.jpg) hej då-bilden.
 
-- `lager/bakgrund.py` gör `skogen.jpg` ur variant 2. Fönstret lägger bilden spegelvänd bredvid sig själv, så åsarna är låga och ligger plant vid kanterna.
+- `lager/bakgrund.py` gör `skogen.jpg` ur variant 2. Fönstret lägger bilden spegelvänd bredvid sig själv, så åsarna är låga och ligger plant vid kanterna. Vid horisonten står tre bleka rader av våra egna granar och björkar, med ett helt träd mitt på varje skarv.
 - `lager/klipp.py` klipper ut resten ur den rosa bottnen: `gran`, `bjork`, `ugglans-trad` (nära), `ugglans-trad-hel` (hela trädet, till återblicken), `gran-liten`, `stubbe`, `mossa`, `blabarsris`, `lovhog`, `lov-1` till `lov-4`, `gren` och `grankant`.
+- **Färgerna** ändras i `klipp.py` (`GRON` för träden, `LOV` för löven), inte i Flow. Kör sedan `bakgrund.py`, `prov.py` och `till-film.py`.
+- `lager/till-film.py` kopierar allt till `produktion/kritans-resa/stopp/media/`: `skogen.jpg`, `skog-*.png`, `form-stubbe`, `form-blabar`, `form-lovhog` och de fem djuren (med små kopior, `…liten`).
+- **Konturerna** till fikapausen ligger i `nalle-flow/fika/data/form-{stubbe,blabar,lovhog}-kontur.json`, med detaljstrecken i `detaljer`. [`kontur-prov.jpg`](kontur-prov.jpg) visar dem på bilderna och för sig.
 - `lager/prov.py` gör kontaktarket. Måtten och platserna där är utgångsläget för scenerna.
 - **Lövhögen:** högen ligger bakom igelkotten och en rad lösa löv framför. Löven kan därför glida av ett och ett.
 - **Grenarna** på hej då-bilden ritas bakom granen, så att de växer ut ur den.
-- Kvar: kopiorna till `stopp/media/` och konturerna till fikapausen (`verktyg/kontur.py`), när lagren är godkända.
 
 **Bakgrunden** (16:9, referens `produktion/kritans-resa/stopp/media/isen.jpg`)
 

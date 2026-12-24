@@ -195,7 +195,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
 
     let (a0, a1) = (&ad[0], &ad[1]);
     let inne = fframes::svgr!(<g transform={figuren}>
-        {img("tail", d(RIGG_SVANS, 0.35 * p.svans.clamp(-14., 14.), 0., lyft(RIGG_SVANS.1), [1., 1.]), 1.)}
+        {img("tail", d(RIGG_SVANS, p.svans, 0., lyft(RIGG_SVANS.1), [1., 1.]), 1.)}
         {ben(0, false)}{ben(1, false)}
         {arm(0, "arm-l", a0.v2, a0.op2)}{arm(1, "arm-r", a1.v2, a1.op2)}
         {arm(0, "arm-l", a0.v, a0.op[0])}{arm(1, "arm-r", a1.v, a1.op[0])}
