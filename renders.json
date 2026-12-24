@@ -1,5 +1,5 @@
 {
- "at": 1798101173,
+ "at": 1798101185,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -7,14 +7,6 @@
    "koad": 1798099283,
    "start": 1798099283,
    "slut": 1798099719,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1798099425,
-   "start": 1798099455,
-   "slut": 1798099469,
    "kod": 0
   },
   {
@@ -123,7 +115,9 @@
    "text": "ordtid.sh",
    "vad": "render",
    "koad": 1798100113,
-   "start": 1798101151
+   "start": 1798101151,
+   "slut": 1798101185,
+   "kod": 0
   },
   {
    "text": "ord3d.sh",
