@@ -1,5 +1,5 @@
 {
- "at": 1798147753,
+ "at": 1798147755,
  "jobb": [
   {
    "text": "_strip-fore.mjs",
@@ -120,6 +120,11 @@
    "start": 1798147742,
    "slut": 1798147753,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/platser",
+   "vad": "render",
+   "koad": 1798147754
   }
  ]
 }
