@@ -1,5 +1,5 @@
 {
- "at": 1798150183,
+ "at": 1798150184,
  "jobb": [
   {
    "text": "strip.mjs",
@@ -126,6 +126,12 @@
    "start": 1798150171,
    "slut": 1798150182,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/god-natt-dinon",
+   "vad": "render",
+   "koad": 1798150183,
+   "start": 1798150184
   }
  ]
 }
