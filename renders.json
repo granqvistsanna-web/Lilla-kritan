@@ -1,5 +1,5 @@
 {
- "at": 1798128739,
+ "at": 1798128741,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-de.mp4",
@@ -131,6 +131,11 @@
    "text": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-en.mp4",
    "vad": "render",
    "koad": 1798128577
+  },
+  {
+   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
+   "vad": "render",
+   "koad": 1798128741
   }
  ]
 }
