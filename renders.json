@@ -1,14 +1,6 @@
 {
- "at": 1798085768,
+ "at": 1798085813,
  "jobb": [
-  {
-   "text": "produktion/ljud-original/roster/",
-   "vad": "render",
-   "koad": 1798084698,
-   "start": 1798084713,
-   "slut": 1798084769,
-   "kod": 0
-  },
   {
    "text": "avsnitt/053-leoparden-stadar/scener/sovrummet/rader.json",
    "vad": "render",
@@ -130,7 +122,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken",
    "vad": "render",
    "koad": 1798085707,
-   "start": 1798085722
+   "start": 1798085722,
+   "slut": 1798085813,
+   "kod": 0
   },
   {
    "text": "avsnitt/059-raven-plockar-blabar",
