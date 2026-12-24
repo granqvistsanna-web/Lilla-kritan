@@ -1,5 +1,5 @@
 {
- "at": 1798070883,
+ "at": 1798070895,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -147,6 +147,11 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798070825
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-hemma/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798070893
   }
  ]
 }
