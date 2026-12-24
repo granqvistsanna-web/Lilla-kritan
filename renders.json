@@ -1,5 +1,5 @@
 {
- "at": 1798071983,
+ "at": 1798071991,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -7,14 +7,6 @@
    "koad": 1798070989,
    "start": 1798071292,
    "slut": 1798071409,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-hemma/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798071262,
-   "start": 1798071262,
-   "slut": 1798071312,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
    "koad": 1798071980,
-   "start": 1798071980
+   "start": 1798071980,
+   "slut": 1798071989,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
