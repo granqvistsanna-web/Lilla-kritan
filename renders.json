@@ -1,5 +1,5 @@
 {
- "at": 1798114568,
+ "at": 1798114604,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -54,14 +54,6 @@
    "koad": 1798101804,
    "start": 1798102904,
    "slut": 1798103010,
-   "kod": 0
-  },
-  {
-   "text": "verkstad.mjs",
-   "vad": "render",
-   "koad": 1798101938,
-   "start": 1798102134,
-   "slut": 1798102859,
    "kod": 0
   },
   {
@@ -186,7 +178,9 @@
    "text": "avsnitt/059-raven-plockar-blabar/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798114421,
-   "start": 1798114421
+   "start": 1798114421,
+   "slut": 1798114603,
+   "kod": 0
   },
   {
    "text": "bevis.sh",
