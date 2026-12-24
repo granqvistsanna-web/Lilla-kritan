@@ -1,5 +1,5 @@
 {
- "at": 1798088025,
+ "at": 1798088028,
  "jobb": [
   {
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
@@ -120,6 +120,11 @@
    "start": 1798088009,
    "slut": 1798088024,
    "kod": 1
+  },
+  {
+   "text": "qa-uttal.py",
+   "vad": "render",
+   "koad": 1798088027
   }
  ]
 }
