@@ -1,5 +1,5 @@
 {
- "at": 1798143784,
+ "at": 1798143792,
  "jobb": [
   {
    "text": "rendera-flod.sh",
@@ -7,14 +7,6 @@
    "koad": 1798142514,
    "start": 1798142514,
    "slut": 1798143675,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/047-katten-aker-buss/film/avsnitt-047-en.mp4",
-   "vad": "render",
-   "koad": 1798143406,
-   "start": 1798143421,
-   "slut": 1798143433,
    "kod": 0
   },
   {
@@ -85,7 +77,9 @@
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798143675,
-   "start": 1798143705
+   "start": 1798143705,
+   "slut": 1798143791,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
