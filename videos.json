@@ -21264,5 +21264,13 @@
   "file": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-pl.mp4",
   "status": "granska",
   "name": "056 Räven går och lägger sig (polska)"
+ },
+ "054-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/054-pl-1224-0745.mp4",
+  "duration": 272.2,
+  "rendered": "2026-12-24 07:46 (polska, nattkörning 24/12, molnet)",
+  "file": "avsnitt/054-lammet-badar/film/avsnitt-054-pl.mp4",
+  "status": "granska",
+  "name": "054 Lammet badar (polska)"
  }
 }
