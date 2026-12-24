@@ -1,5 +1,5 @@
 {
- "at": 1798151933,
+ "at": 1798151964,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798150113,
    "start": 1798150114,
    "slut": 1798151051,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "render",
-   "koad": 1798150895,
-   "start": 1798150911,
-   "slut": 1798150970,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798151510,
-   "start": 1798151933
+   "start": 1798151933,
+   "slut": 1798151963,
+   "kod": 0
   },
   {
    "text": "strip.mjs",
