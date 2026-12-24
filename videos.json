@@ -22947,5 +22947,13 @@
   "file": "produktion/da2/intro/dinoland-intro-c.mp4",
   "status": "granska",
   "name": "Dinoland intro C: flygdinon över titeln"
+ },
+ "dinoland-intro-d": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-d-1224-1720.mp4",
+  "duration": 15.0,
+  "rendered": "2026-12-24 17:20",
+  "file": "produktion/da2/intro/dinoland-intro-d.mp4",
+  "status": "granska",
+  "name": "Dinoland intro D: ny flygtur längs stigen"
  }
 }
