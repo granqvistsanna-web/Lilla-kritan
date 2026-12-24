@@ -23252,5 +23252,24 @@
   "status": "klar",
   "name": "Dinoland: snabb rendering, jämförelse",
   "approved": 1798141963501
+ },
+ "dinoland-dal-inspo": {
+  "stills": [
+   {
+    "label": "Översikt av dalen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-inspo-1224-2100-1.jpg"
+   },
+   {
+    "label": "Skog i tre djup och bäck",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-inspo-1224-2100-2.jpg"
+   },
+   {
+    "label": "Fjärrlager före och efter",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-inspo-1224-2100-3.jpg"
+   }
+  ],
+  "rendered": "2026-12-24 21:01",
+  "status": "granska",
+  "name": "Dinoland: förslag efter inspirationsbilden (provbilder)"
  }
 }
