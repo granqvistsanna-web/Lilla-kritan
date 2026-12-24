@@ -20421,5 +20421,13 @@
   "file": "produktion/da2/god-natt-dinon/god-natt-dinon-snabb.mp4",
   "status": "granska",
   "name": "Dinoland 6: God natt, dinon"
+ },
+ "dinoland-5": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-5-1224-0209.mp4",
+  "duration": 223.2,
+  "rendered": "2026-12-24 02:10 (Första grova hela filmen, byggd natten 24/12 utan frågor. Snabb förhandsvisning 30 bilder/s. Dammen fylls i tre steg av kritans moln, lilla dinon åker på rosa dinons rygg. Molnen, tankebubblan och plasket är bilder ur ElevenLabs. Inte sedd i rörelse av någon, granskad på bildremsor och mätningar. Lyssna på 'Moln nummer tre' (1:39).)",
+  "file": "produktion/da2/dinon-vill-bada/dinon-vill-bada-snabb.mp4",
+  "status": "granska",
+  "name": "Dinoland 5: Dinon vill bada"
  }
 }
