@@ -23015,7 +23015,7 @@
   "duration": 208.4,
   "rendered": "2026-12-24 20:11 (Titeln är ett förslag. Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-pl.mp4",
-  "status": "pagar",
+  "status": "klar",
   "name": "090 polska: Lampart sprząta stajnię",
   "manus": [
    [
@@ -23174,7 +23174,8 @@
     "[happy] Pa, pa, lamparciku! Do zobaczenia!"
    ]
   ],
-  "manusAt": "2026-12-24 20:11"
+  "manusAt": "2026-12-24 20:11",
+  "approved": 1798153481369
  },
  "046-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/046-pl-1224-2016.mp4",
