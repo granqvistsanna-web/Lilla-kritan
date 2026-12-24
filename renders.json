@@ -1,36 +1,12 @@
 {
- "at": 1798084685,
+ "at": 1798084686,
  "jobb": [
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1798083227,
-   "start": 1798083467,
-   "slut": 1798083563,
-   "kod": 0
-  },
   {
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798083243,
    "start": 1798084280,
    "slut": 1798084390,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/056-raven-gar-och-lagger-sig",
-   "vad": "render",
-   "koad": 1798083251,
-   "start": 1798083281,
-   "slut": 1798083415,
-   "kod": 0
-  },
-  {
-   "text": "w2.py",
-   "vad": "render",
-   "koad": 1798083313,
-   "start": 1798083419,
-   "slut": 1798083458,
    "kod": 0
   },
   {
@@ -48,14 +24,6 @@
    "start": 1798083939,
    "slut": 1798084278,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-en.mp4",
-   "vad": "render",
-   "koad": 1798083563,
-   "start": 1798083563,
-   "slut": 1798083772,
-   "kod": 0
   },
   {
    "text": "ord.sh",
@@ -117,7 +85,9 @@
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798084669,
-   "start": 1798084684
+   "start": 1798084684,
+   "slut": 1798084684,
+   "kod": 1
   },
   {
    "text": "avsnitt/054-lammet-badar/scener/badet",
@@ -126,6 +96,36 @@
    "start": 1798084670,
    "slut": 1798084674,
    "kod": 0
+  },
+  {
+   "text": "produktion/ljud-original/roster/",
+   "vad": "render",
+   "koad": 1798084684,
+   "start": 1798084684,
+   "slut": 1798084684,
+   "kod": 1
+  },
+  {
+   "text": "produktion/ljud-original/roster/",
+   "vad": "render",
+   "koad": 1798084684,
+   "start": 1798084685,
+   "slut": 1798084685,
+   "kod": 1
+  },
+  {
+   "text": "render.mjs",
+   "vad": "render",
+   "koad": 1798084685,
+   "start": 1798084685,
+   "slut": 1798084686,
+   "kod": 0
+  },
+  {
+   "text": "render.mjs",
+   "vad": "render",
+   "koad": 1798084686,
+   "start": 1798084686
   }
  ]
 }
