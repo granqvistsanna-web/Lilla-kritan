@@ -1,14 +1,6 @@
 {
- "at": 1798128581,
+ "at": 1798128672,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798127290,
-   "start": 1798127290,
-   "slut": 1798127387,
-   "kod": 0
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-de.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/platser",
    "vad": "förhandsvisning",
    "koad": 1798128459,
-   "start": 1798128580
+   "start": 1798128580,
+   "slut": 1798128671,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
