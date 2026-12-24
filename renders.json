@@ -1,5 +1,5 @@
 {
- "at": 1798101667,
+ "at": 1798101680,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -13,7 +13,9 @@
    "text": "ord.sh",
    "vad": "render",
    "koad": 1798099470,
-   "start": 1798101320
+   "start": 1798101320,
+   "slut": 1798101678,
+   "kod": 143
   },
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -23,7 +25,8 @@
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken --de",
    "vad": "render",
-   "koad": 1798099512
+   "koad": 1798099512,
+   "start": 1798101678
   },
   {
    "text": "okänt jobb",
@@ -32,14 +35,6 @@
    "start": 1798099642,
    "slut": 1798100825,
    "kod": 143
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten/rendera-sprak.sh",
-   "vad": "render",
-   "koad": 1798099721,
-   "start": 1798099722,
-   "slut": 1798100421,
-   "kod": 0
   },
   {
    "text": "ljud.sh",
