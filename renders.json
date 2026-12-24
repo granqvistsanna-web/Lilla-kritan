@@ -1,5 +1,5 @@
 {
- "at": 1798128996,
+ "at": 1798129007,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -7,14 +7,6 @@
    "koad": 1798127617,
    "start": 1798127617,
    "slut": 1798128735,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/platser",
-   "vad": "render",
-   "koad": 1798128153,
-   "start": 1798128424,
-   "slut": 1798128435,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "sok.sh",
    "vad": "render",
    "koad": 1798128809,
-   "start": 1798128839
+   "start": 1798128839,
+   "slut": 1798129006,
+   "kod": 0
   },
   {
    "text": "kolla.sh",
