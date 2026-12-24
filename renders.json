@@ -1,5 +1,5 @@
 {
- "at": 1798084704,
+ "at": 1798084709,
  "jobb": [
   {
    "text": "produktion/ljud-original/roster/",
@@ -24,14 +24,6 @@
    "start": 1798083939,
    "slut": 1798084278,
    "kod": 1
-  },
-  {
-   "text": "ord.sh",
-   "vad": "render",
-   "koad": 1798083657,
-   "start": 1798083793,
-   "slut": 1798083806,
-   "kod": 0
   },
   {
    "text": "dela08.sh",
@@ -135,7 +127,9 @@
    "text": "render.mjs",
    "vad": "render",
    "koad": 1798084703,
-   "start": 1798084703
+   "start": 1798084703,
+   "slut": 1798084709,
+   "kod": 0
   }
  ]
 }
