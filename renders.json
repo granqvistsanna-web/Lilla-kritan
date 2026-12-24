@@ -1,5 +1,5 @@
 {
- "at": 1798152787,
+ "at": 1798152828,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -16,14 +16,6 @@
    "start": 1798152279,
    "slut": 1798152310,
    "kod": 101
-  },
-  {
-   "text": "avsnitt/103-vad-gor-djuren-i-boken/pl/rost.txt",
-   "vad": "render",
-   "koad": 1798151839,
-   "start": 1798152067,
-   "slut": 1798152136,
-   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
    "koad": 1798152378,
-   "start": 1798152694
+   "start": 1798152694,
+   "slut": 1798152827,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
