@@ -1,5 +1,5 @@
 {
- "at": 1798155911,
+ "at": 1798155922,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken/scener/boken",
    "vad": "kontroll",
-   "koad": 1798155124
+   "koad": 1798155124,
+   "start": 1798155921
   },
   {
    "text": "okänt jobb",
