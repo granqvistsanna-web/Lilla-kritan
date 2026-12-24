@@ -1,5 +1,5 @@
 {
- "at": 1798143841,
+ "at": 1798143854,
  "jobb": [
   {
    "text": "rendera-flod.sh",
@@ -7,14 +7,6 @@
    "koad": 1798142514,
    "start": 1798142514,
    "slut": 1798143675,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/rorelser/rorelser-prov.mp4",
-   "vad": "render",
-   "koad": 1798143528,
-   "start": 1798143529,
-   "slut": 1798143624,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798143839,
-   "start": 1798143840
+   "start": 1798143840,
+   "slut": 1798143853,
+   "kod": 0
   }
  ]
 }
