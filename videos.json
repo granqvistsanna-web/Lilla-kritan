@@ -15220,9 +15220,11 @@
   "duration": 24.9,
   "rendered": "2026-12-13 20:19 (utan flaggan)",
   "file": "produktion/youtube/shorts/gissa/arstider/blomma/blomma-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Rate mal: Eine Blume (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "publish": "2027-02-21 17:00",
+  "youtube": "https://youtube.com/shorts/FKJOIw_qJUM"
  },
  "gissa-glass-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-glass-de-1213-2019.mp4",
