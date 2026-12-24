@@ -1,14 +1,6 @@
 {
- "at": 1798088519,
+ "at": 1798088688,
  "jobb": [
-  {
-   "text": "avsnitt/059-raven-plockar-blabar/scener/skogen --de",
-   "vad": "render",
-   "koad": 1798087587,
-   "start": 1798087707,
-   "slut": 1798087713,
-   "kod": 0
-  },
   {
    "text": "cut.py",
    "vad": "render",
@@ -130,7 +122,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-en.mp4",
    "vad": "render",
    "koad": 1798088517,
-   "start": 1798088517
+   "start": 1798088517,
+   "slut": 1798088687,
+   "kod": 0
   }
  ]
 }
