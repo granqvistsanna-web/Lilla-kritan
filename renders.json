@@ -1,5 +1,5 @@
 {
- "at": 1798116382,
+ "at": 1798116744,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -81,14 +81,6 @@
    "kod": 0
   },
   {
-   "text": "job2.sh --de",
-   "vad": "render",
-   "koad": 1798114180,
-   "start": 1798114180,
-   "slut": 1798114425,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/029-leoparden-plockar-applen/scener --de",
    "vad": "render",
    "koad": 1798114392,
@@ -145,7 +137,9 @@
    "text": "avsnitt/111-bussen-till-skogen/riggtest.py",
    "vad": "render",
    "koad": 1798115040,
-   "start": 1798116381
+   "start": 1798116381,
+   "slut": 1798116742,
+   "kod": 0
   },
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/film/satt-ihop.sh --de",
