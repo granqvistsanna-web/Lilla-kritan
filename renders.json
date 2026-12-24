@@ -1,5 +1,5 @@
 {
- "at": 1798151843,
+ "at": 1798151931,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798150113,
    "start": 1798150114,
    "slut": 1798151051,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-pl.mp4",
-   "vad": "render",
-   "koad": 1798150855,
-   "start": 1798150856,
-   "slut": 1798150897,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
    "koad": 1798151495,
-   "start": 1798151842
+   "start": 1798151842,
+   "slut": 1798151931,
+   "kod": 1
   },
   {
    "text": "produktion/fframes-bok",
