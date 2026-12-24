@@ -1,14 +1,6 @@
 {
- "at": 1798084665,
+ "at": 1798084667,
  "jobb": [
-  {
-   "text": "m.sh",
-   "vad": "render",
-   "koad": 1798083215,
-   "start": 1798083215,
-   "slut": 1798083230,
-   "kod": 0
-  },
   {
    "text": "render.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/054-lammet-badar/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1798084635,
-   "start": 1798084665
+   "start": 1798084665,
+   "slut": 1798084667,
+   "kod": 0
   }
  ]
 }
