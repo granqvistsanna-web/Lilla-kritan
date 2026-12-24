@@ -1,14 +1,6 @@
 {
- "at": 1798087574,
+ "at": 1798087579,
  "jobb": [
-  {
-   "text": "ord.sh",
-   "vad": "render",
-   "koad": 1798087099,
-   "start": 1798087099,
-   "slut": 1798087105,
-   "kod": 0
-  },
   {
    "text": "whl.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen --de",
    "vad": "render",
    "koad": 1798087572,
-   "start": 1798087572
+   "start": 1798087572,
+   "slut": 1798087579,
+   "kod": 0
   }
  ]
 }
