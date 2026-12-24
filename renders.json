@@ -1,5 +1,5 @@
 {
- "at": 1798102132,
+ "at": 1798102135,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -170,7 +170,8 @@
   {
    "text": "verkstad.mjs",
    "vad": "render",
-   "koad": 1798101938
+   "koad": 1798101938,
+   "start": 1798102134
   },
   {
    "text": "produktion/youtube/bilderbok-intro-en/djur.json --de",
