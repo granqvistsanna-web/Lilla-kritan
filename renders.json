@@ -1,14 +1,6 @@
 {
- "at": 1798088305,
+ "at": 1798088381,
  "jobb": [
-  {
-   "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
-   "vad": "render",
-   "koad": 1798087474,
-   "start": 1798087549,
-   "slut": 1798087564,
-   "kod": 0
-  },
   {
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen --de",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "ord.sh",
    "vad": "render",
    "koad": 1798088304,
-   "start": 1798088304
+   "start": 1798088304,
+   "slut": 1798088381,
+   "kod": 0
   }
  ]
 }
