@@ -22995,5 +22995,13 @@
   "file": "avsnitt/060-kaninen-gar-pa-pottan/film/avsnitt-060-pl.mp4",
   "status": "granska",
   "name": "060 Kaninen går på pottan (polska)"
+ },
+ "053-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/053-de-1224-1952.mp4",
+  "duration": 249.5,
+  "rendered": "2026-12-24 19:53 (tyska, spår A 24/12, molnet)",
+  "file": "avsnitt/053-leoparden-stadar/film/avsnitt-053-de.mp4",
+  "status": "granska",
+  "name": "053 Leoparden städar (tyska)"
  }
 }
