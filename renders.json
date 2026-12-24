@@ -1,5 +1,5 @@
 {
- "at": 1798141756,
+ "at": 1798141767,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/platser",
    "vad": "render",
-   "koad": 1798141706
+   "koad": 1798141706,
+   "start": 1798141766
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/bygg-en.sh",
