@@ -1,5 +1,5 @@
 {
- "at": 1798113616,
+ "at": 1798113645,
  "jobb": [
   {
    "text": "ord.sh",
@@ -61,20 +61,14 @@
    "text": "stillar.sh",
    "vad": "förhandsvisning",
    "koad": 1798101194,
-   "start": 1798113612
+   "start": 1798113612,
+   "slut": 1798113645,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798101389
-  },
-  {
-   "text": "avsnitt/053-leoparden-stadar",
-   "vad": "render",
-   "koad": 1798101526,
-   "start": 1798101526,
-   "slut": 1798101664,
-   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
