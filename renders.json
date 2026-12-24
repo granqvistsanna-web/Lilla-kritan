@@ -1,14 +1,6 @@
 {
- "at": 1798129646,
+ "at": 1798129682,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798127617,
-   "start": 1798127617,
-   "slut": 1798128735,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798128995,
-   "start": 1798129372
+   "start": 1798129372,
+   "slut": 1798129681,
+   "kod": 0
   },
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
