@@ -1,5 +1,5 @@
 {
- "at": 1798079206,
+ "at": 1798079212,
  "jobb": [
   {
    "text": "dumpa.sh",
@@ -121,7 +121,8 @@
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn",
    "vad": "render",
-   "koad": 1798078910
+   "koad": 1798078910,
+   "start": 1798079211
   },
   {
    "text": "dela-b.sh",
