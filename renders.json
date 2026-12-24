@@ -1,5 +1,5 @@
 {
- "at": 1798142120,
+ "at": 1798142121,
  "jobb": [
   {
    "text": "rendera-flod.sh",
@@ -147,6 +147,11 @@
    "text": "produktion/kritans-resa/nalle-flow/bygg-en.sh",
    "vad": "render",
    "koad": 1798142107
+  },
+  {
+   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
+   "vad": "render",
+   "koad": 1798142121
   }
  ]
 }
