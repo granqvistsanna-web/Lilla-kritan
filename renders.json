@@ -1,5 +1,5 @@
 {
- "at": 1798083029,
+ "at": 1798083031,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798081981,
    "start": 1798082987,
    "slut": 1798083011,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/055-raven-borstar-tanderna/scener/badet/badet-pl-effekter.wav",
-   "vad": "render",
-   "koad": 1798082259,
-   "start": 1798082334,
-   "slut": 1798082347,
    "kod": 0
   },
   {
@@ -124,7 +116,16 @@
   {
    "text": "render.mjs",
    "vad": "render",
-   "koad": 1798083028
+   "koad": 1798083028,
+   "start": 1798083029,
+   "slut": 1798083030,
+   "kod": 0
+  },
+  {
+   "text": "render.mjs",
+   "vad": "render",
+   "koad": 1798083030,
+   "start": 1798083030
   }
  ]
 }
