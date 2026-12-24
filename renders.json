@@ -1,5 +1,5 @@
 {
- "at": 1798088928,
+ "at": 1798088930,
  "jobb": [
   {
    "text": "bas.mjs",
@@ -120,6 +120,12 @@
    "start": 1798088923,
    "slut": 1798088928,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/027-zebran-plockar-undan",
+   "vad": "render",
+   "koad": 1798088928,
+   "start": 1798088928
   }
  ]
 }
