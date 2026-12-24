@@ -6,8 +6,10 @@ export const TITEL = 'Vad gör djuren?';
 export const ROSTMAPP = 'vad-gor-djuren';
 export const UPPSKATTAD = false;
 export const MATTA = ['lekplatsljud/lekplatsljud-1', 0.45];
-// EN: node med EN=1 eller sidan med ?en (exportera.mjs --sprak en). Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs)
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// språken: node med EN=1, DE=1 eller PL=1, eller sidan med ?en, ?de, ?pl (exportera.mjs --sprak en|de|pl). Rösternas längder i rostdata-<språk>.mjs
+// (verktyg/rostdata.mjs). EN är sant på alla tre: samma pauser
+const pa = l => globalThis.process?.env[l.toUpperCase()] === '1' || new URLSearchParams(globalThis.location?.search).has(l);
+export const DE = pa('de'), PL = pa('pl'), EN = pa('en') || DE || PL;
 // Malins repliker: [fil, längd i s, text], uppmätta med ffprobe (v4, en tagning 2026-12-20)
 const ROST_SV = [
   ['01-en-bok', 1.66, 'Titta! En bok.'], ['02-vad-gor-djuren', 1.56, 'Vad gör djuren i dag?'], ['03-vad-gor-kaninen', 1.25, 'Vad gör kaninen?'],
@@ -30,7 +32,7 @@ const ROST_SV = [
   ['49-s-dansar', 1.02, 'Dansar!'], ['50-s-aker', 0.81, 'Åker!'], ['51-s-grav', 0.96, 'Gräver!'],
   ['52-s-gommer-sig', 0.99, 'Gömmer sig!'], ['53-s-sitter', 0.83, 'Sitter!'], ['54a-oj-vad-mycket', 2.23, 'Oj, vad mycket vi har gjort!'], ['54b-bra-jobbat', 2.09, 'Bra jobbat, djuren!'], ['54c-vi-ses', 1.96, 'Vi ses en annan gång. Hej då!'],
 ];
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const ROST = EN ? (await import(`./rostdata-${DE ? 'de' : PL ? 'pl' : 'en'}.mjs`)).ROST : ROST_SV;
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1;
 export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
@@ -149,7 +151,7 @@ export const RADER = [
     ljudtext: 'prassel-tyg-1, landa-mjuk-1, musik E', bild: 'Korten ner, pärmen stängs, kritirisen', s: { vy: 'bord', parm: 0, kort: 0, k: [] } },
 ];
 if (EN) for (const r of RADER) {
-  // extra paus bara där Shanny är tydligt kortare än Malin (uppslag.js lägger annars 0,6 s på varje replik)
+  // extra paus bara där rösten är tydligt kortare än Malin (uppslag.js lägger annars 0,6 s på varje replik)
   r.enPaus = (r.malin || []).some(([n]) => ROST[n - 1][1] < ROST_SV[n - 1][1] - 0.1) ? 0.6 : 0;
   // djurets läte efter meningen i stället för mitt i den (de läten som inte hör till en rörelse)
   if (['14', '22', '34', '42'].includes(r.id)) r.ljud.at(-1)[1] = 0.3 + L(r.id) + 0.1;

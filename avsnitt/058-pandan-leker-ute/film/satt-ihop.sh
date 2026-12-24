@@ -35,6 +35,7 @@ if [ "$1" = --pl ]; then
   langd $UT; exit
 fi
 X=""; IX=""; [ "$1" = --en ] && X=-en && IX=-en-pandan-pim && shift
+[ "$1" = --de ] && X=-de && IX=-de-pandan-pim && shift   # tyska: Kleine Tiergeschichten! (2026-12-24)
 UT=${1:-film/avsnitt-058$X.mp4}   # annan utfil för förhandsvisningen
 INTRO=../../produktion/youtube/bilderbok-intro
 PREN=../../produktion/youtube/prenumerera

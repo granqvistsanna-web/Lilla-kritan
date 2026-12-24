@@ -12,8 +12,10 @@ export const UPPSKATTAD = false;
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 // PL=1 eller ?pl: polska versionen (Julia, rostdata-pl.mjs), samma PAUS och SLAG som EN (2026-12-16).
 export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+// DE=1 eller ?de: tyska versionen (Mama, rostdata-de.mjs), 2026-12-24. Raderna och händelserna som den svenska v2 (34b och 35b finns), inte som en/pl.
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
 const PAUS = 0.6;
-export const ROST = ((EN || PL) ? (await import(PL ? './rostdata-pl.mjs' : './rostdata-en.mjs')).ROST : [
+export const ROST = ((EN || PL || DE) ? (await import(DE ? './rostdata-de.mjs' : PL ? './rostdata-pl.mjs' : './rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 1.78, 'Kritan ritar …'],
   ['02-vad-blir-det', 2.25, 'Hm … vad blir det nu?'],
   ['03-oj-en-gungand', 1.77, 'Oj! En gungand!'],
@@ -90,8 +92,9 @@ const M = (k, o) => [NR(k), o];
 // FN = björnens korta fniss (brum-fniss 4–6), langd = ljudet kortas till så många sekunder.
 // EN: hej (1c, hörs som "Hey!") byts mot björnens engelska tagning 1 ("Hello!"); hej då 8/8b är redan brum utan ord.
 // PL: hej 1c ("Hej!") byts mot 4 ("Mmmm", mysig suck) och brum-fniss-5 ("Hej hej!", "Dzięki") mot 4 (tyst i whisper): inga ord (whisper-cli, 2026-12-16).
-const BR = (n, o, v) => [`brum-gullig/brum-gullig-${PL && n === '1c' ? '4' : EN && n === '1c' ? '1' : n === '7' || n === '7b' ? '5' : n}`, o, v];   // ingen fart (tonhöjd), 7/7b → 5 (Sanna 8/12: "odd sound effects")
-const FN = (n, o, v) => [`brum-fniss/brum-fniss-${PL && n === 5 ? 4 : n}`, o, v];
+// DE: hej 1c byts mot björnens tyska "Hallo!" (brum-gullig-de/1), brum-fniss-5 ("Hej hej!") mot 4.
+const BR = (n, o, v) => DE && n === '1c' ? ['brum-gullig-de/brum-gullig-1', o, v] : [`brum-gullig/brum-gullig-${PL && n === '1c' ? '4' : EN && n === '1c' ? '1' : n === '7' || n === '7b' ? '5' : n}`, o, v];   // ingen fart (tonhöjd), 7/7b → 5 (Sanna 8/12: "odd sound effects")
+const FN = (n, o, v) => [`brum-fniss/brum-fniss-${(PL || DE) && n === 5 ? 4 : n}`, o, v];
 const E = (f, o, v, langd) => [f, o, v, langd];
 
 // rad 22: "Vilken färg har äpplet?", 3 s paus på äpplet, sedan klipp till pandan: fråga, pandan skakar på huvudet (scenens SKAK), "Nej." (Sanna 8/12)
@@ -231,5 +234,5 @@ for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);
 // ordtider (whisper ord för ord, 2026-11-27): bollen stannar på "där", gunganden vippar på "gung". Mät om om en tagning byts.
 // Engelska (Shanny, 2026-12-04): början av "there" och "rock" ur pauserna i filerna (silencedetect −32 dB), whisper ord för ord som kontroll.
 // Polska (Julia, 2026-12-16): början av "o!" ur pauserna i filerna (silencedetect −32 dB, whisper ord för ord som kontroll); "Buju" i 16b och 46 likaså.
-export const DAR = PL ? { '19': 2.25, '20': 1.33, '24': 2.19 } : EN ? { '19': 2.93, '20': 1.69, '24': 3.04 } : { '19': 2.93, '20': 1.51, '24': 2.95 };   // sv: tagning v2 8/12
-export const GUNG = PL ? { '16b': [0.07, 0.65], '46': [0.90, 1.60] } : EN ? { '16b': [0.05, 0.49], '46': [1.42, 2.74] } : { '16b': [0.05, 0.32], '46': [1.80, 2.77] };
+export const DAR = DE ? null : PL ? { '19': 2.25, '20': 1.33, '24': 2.19 } : EN ? { '19': 2.93, '20': 1.69, '24': 3.04 } : { '19': 2.93, '20': 1.51, '24': 2.95 };   // sv: tagning v2 8/12
+export const GUNG = DE ? null : PL ? { '16b': [0.07, 0.65], '46': [0.90, 1.60] } : EN ? { '16b': [0.05, 0.49], '46': [1.42, 2.74] } : { '16b': [0.05, 0.32], '46': [1.80, 2.77] };

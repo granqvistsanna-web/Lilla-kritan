@@ -18,7 +18,8 @@ import * as RM from '../../storyboard/rader.mjs';
 import { VAGN, HAST as HASTP, HASTSIDA, TRAK, TRAKIN, PUFF } from '../../storyboard/platser.mjs';
 import { hastRigg } from './hasten.js';
 
-const EN_L = new URLSearchParams(location.search).has('en') && await (await fetch(new URL('../../en/langder.json', import.meta.url))).json();   // ?en: Shannys längder (verktyg/en-tid.mjs)
+const SPR = ['en', 'de', 'pl'].find(l => new URLSearchParams(location.search).has(l));   // ?en, ?de, ?pl
+const EN_L = SPR && await (await fetch(new URL(`../../${SPR}/langder.json`, import.meta.url))).json();   // det språkets längder (verktyg/en-tid.mjs)
 const NIV = await (await fetch(new URL('./nivaer.json', import.meta.url))).json();
 const RD = rader(RM), { RADER, L, ROSTMAPP, MATTA, FIA } = RM, DURATION = RD.DURATION, RR = Object.fromEntries(RADER.map(r => [r.id, r])), S = id => RR[id].t;
 const SC = scenen(), { scen, cam } = SC, O = await byggVarlden(SC), DOF = djupskarpa(SC), PI = Math.PI, GR = PI / 180;
@@ -343,5 +344,6 @@ EXTRA.push({ t: 3, fil: `${EF}${MATTA[0]}.mp3`, vol: VOL(MATTA[0]) * MATTA[1] / 
 starta({ ...RD, RAD: RD.RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => !l[3]) })) }, { ljud: [], rita: (t, b) => b() }, bildruta, { rost: ROSTMAPP, vol: VOL, matta: [MATTA[0], 0], RIT: [], extra: EXTRA });
 window.LJUD = window.LJUD.filter(c => c.vol > 0);   // mattan är en mp3 och ligger i EXTRA; starta() lägger sin egen (m4a) med volym 0
 // ?en: samma bild vid omräknade tider, så att hästen, traktorn och kaninen följer Shannys ord ("it's out!" när hjulet lossnar)
-if (EN_L) { const ORD = { '17-dra-dra-loss': [[1.85, 1.7]] };
+// ordet när vagnen lossnar (rad 17): "loss" 1,85 på svenska, "out", "raus" och "udało się" på de andra (whisper + silencedetect)
+if (EN_L) { const ORD = { '17-dra-dra-loss': [[1.85, { en: 1.7, de: null, pl: null }[SPR]]] };
   engelska(f => { const n = f.match(/roster\/.*\/(.+)\.m4a$/)?.[1]; return n && EN_L[n] && { sv: EN_L[n][0], en: EN_L[n][1], fil: f, ord: ORD[n] }; }); }

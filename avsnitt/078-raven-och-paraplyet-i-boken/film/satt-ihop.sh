@@ -3,14 +3,14 @@
 # ljud, effekterna och höstljudet i scener/boken/boken-effekter.wav) och sist prenumerera-kortet. Ingen logotyp före
 # (Sanna 2026-11-28: "remove lilla kritan intro and start with book"; boken är introt).
 # Prenumerera-kortet: produktion/youtube/prenumerera. Mixen som 058: effekterna +6 dB; mastras i två pass till −14 LUFS / −1,5 dBTP, AAC 192k → film/avsnitt-078.mp4.
-# --en: engelska versionen (boken-en, prenumerera-en) → film/avsnitt-078-en.mp4 (2026-12-04)
+# --en, --de, --pl: språkversionen (boken-<språk>, prenumerera-<språk>) → film/avsnitt-078-<språk>.mp4
 set -e
-X=""; [ "$1" = --en ] && X=-en
+X=""; case "$1" in --en|--de|--pl) X=-${1#--};; esac
 cd "$(dirname "$0")/.."
 if [ -n "$X" ]; then UT=film/avsnitt-078$X.mp4; else UT=${1:-film/avsnitt-078.mp4}; fi
 PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
-T=film/.tmp; mkdir -p $T
+T=film/.tmp$X; mkdir -p $T
 V="-c:v libx264 -pix_fmt yuv420p -r 30 -an"
 ffmpeg -loglevel error -y -i scener/boken/boken$X.mp4 -vf scale=1920:1080:out_range=tv -color_range tv $V $T/01.mp4
 ffmpeg -loglevel error -y -i $PREN/prenumerera$X.mp4 -vf scale=1920:1080:out_range=tv -color_range tv $V $T/02.mp4

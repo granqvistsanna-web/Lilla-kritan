@@ -2,11 +2,11 @@
 # Sätter ihop avsnitt 103 (kopia av 099:s, 2026-12-21) efter den lokala fframes-renderingen (fframes ritar med Metal och kan inte köras i molnet):
 # scenfilmen med sitt eget ljud (Malin och effekterna) och sist prenumerera-kortet, bokens musik (popupbok/musik.sh) i introt och slutet,
 # mastrad till −14 LUFS / −1,5 dBTP, AAC 192k, som 076.
-#   bash avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh [--en] [scenfilm]   → film/avsnitt-103.mp4 (den gamla flyttas till film/aldre/)
-# --en: engelska versionen (boken-en, prenumerera-en) → film/avsnitt-103-en.mp4 (2026-12-23)
+#   bash avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh [--en|--de|--pl] [scenfilm]   → film/avsnitt-103.mp4 (den gamla flyttas till film/aldre/)
+# --en, --de, --pl: språkversionen (boken-<språk>, prenumerera-<språk>) → film/avsnitt-103-<språk>.mp4
 set -e
 cd "$(dirname "$0")/.."
-X=""; [ "$1" = --en ] && { X=-en; shift; }
+X=""; case "$1" in --en|--de|--pl) X=-${1#--}; shift;; esac
 SCEN=${1:-scener/boken/boken$X.mp4}; UT=film/avsnitt-103$X.mp4
 PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }

@@ -5,8 +5,8 @@
 #   bash avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh [scenfilm]   → film/avsnitt-099.mp4 (den gamla flyttas till film/aldre/)
 set -e
 cd "$(dirname "$0")/.."
-X=""; [ "$1" = --en ] && { X=-en; shift; }   # --en: engelska versionen, prenumerera-en
-[ -n "$X" ] && STD=film/scen-099-en.mp4 || STD=film/scen-099-v3b.mp4
+X=""; case "$1" in --en|--de|--pl) X=-${1#--}; shift;; esac   # --en, --de, --pl: språkversionen, prenumerera-<språk>
+[ -n "$X" ] && STD=film/scen-099$X.mp4 || STD=film/scen-099-v3b.mp4
 SCEN=${1:-$STD}; UT=film/avsnitt-099$X.mp4
 PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }

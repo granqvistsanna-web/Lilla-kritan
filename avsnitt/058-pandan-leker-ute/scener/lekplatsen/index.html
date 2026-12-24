@@ -127,7 +127,7 @@ R.gung = R.sand - 140 + rv(1440, B_GUNG[0]); R.trad = R.gung + rv(B_GUNG[0], B_T
 R.krona = R.tradf - 260; R.hink = R.krona + 30; R.famn = R.hink - 120;
 
 let L, G, BLINKA, LF, KONT = {}, TT = 0, ZOOM = 1, RAD = [], RR = {}, ROSTER = [], DURATION = 0, J = {};
-const EN = new URLSearchParams(location.search).has('en'), PL = new URLSearchParams(location.search).has('pl'), X = PL ? '-pl' : EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst), 2026-12-04
+const EN = new URLSearchParams(location.search).has('en'), PL = new URLSearchParams(location.search).has('pl'), X = new URLSearchParams(location.search).has('de') ? '-de' : PL ? '-pl' : EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst), 2026-12-04
 let T_RIT, T_B, T_H, T_SITT;
 const LN = n => ROSTER[n - 1][1];
 const MO = (id, i = 0) => RR[id].malin[i][1];          // replik nr i (i raden) in i raden

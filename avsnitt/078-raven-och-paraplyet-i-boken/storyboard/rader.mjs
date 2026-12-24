@@ -3,8 +3,10 @@
 // s = läget (scen.js). Bara det nya skrivs, resten ärvs. Malins fart ändras aldrig.
 import { HEM, KOJA, UNDER, INNE, UTE } from './matt.js';
 export const TITEL = 'Räven och paraplyet i boken', ROSTMAPP = 'raven-och-paraplyet-i-boken', UPPSKATTAD = false;
-// EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs ur en/rost.txt), 2026-12-23
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// språken: ?en, ?de, ?pl i sidan, EN=1, DE=1, PL=1 i node. Rösternas längder i rostdata-<språk>.mjs (verktyg/rostdata.mjs ur <språk>/rost.txt), 2026-12-23
+// EN är sant på alla tre (samma pauser och omräknade tider)
+const pa = l => globalThis.process?.env[l.toUpperCase()] === '1' || new URLSearchParams(globalThis.location?.search).has(l);
+export const DE = pa('de'), PL = pa('pl'), EN = pa('en') || DE || PL;
 export const MATTA = ['skog-lugn/skog-lugn-1', 0.06];   // knappt hörbar, så att det aldrig blir helt digitalt tyst
 // 59–63 är andra halvan av 15, 27, 39, 44 och 47: samma tagning, delad i tystnaden så att svaret kan vänta
 const ROST_SV = [
@@ -72,10 +74,10 @@ const ROST_SV = [
   ['44b-nu-ar-det-tyst', 2.27, 'Vad hände? Det är alldeles tyst.'],
   ['47b-en-regnbage', 1.40, 'En regnbåge!'],
 ];
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const ROST = EN ? (await import(`./rostdata-${DE ? 'de' : PL ? 'pl' : 'en'}.mjs`)).ROST : ROST_SV;
 export const L = n => ROST[n - 1][1], LSV = n => ROST_SV[n - 1][1];
 // ordens tider inne i replikerna (whisper + silencedetect): talen i 41, färgerna i 49, "i kojan"/"in the fort" i 42
-export const ORD = EN ? { tal: [0.03, 0.97, 1.83], farg: [0, 0.99, 2.13, 3.67], kojan: 2.23 } : { tal: null, farg: [0, 0.86, 1.59, 2.41], kojan: 1.0 };
+export const ORD = DE || PL ? { de: null, pl: null }[DE ? 'de' : 'pl'] : EN ? { tal: [0.03, 0.97, 1.83], farg: [0, 0.99, 2.13, 3.67], kojan: 2.23 } : { tal: null, farg: [0, 0.86, 1.59, 2.41], kojan: 1.0 };
 // EN: tiderna i en rad är skrivna efter Malins längder. Före repliken ligger de kvar, inne i den flyttas de i proportion, efter den med skillnaden.
 // TID(id, x): Malins tid i raden -> den här versionens; TILLBAKA(id, x) åt andra hållet. På svenska ändras inget.
 const KARTA = {};
@@ -83,7 +85,8 @@ const flytta = (k, x) => { let d = 0; for (const [a, b, c, e] of k ?? []) { if (
 export const TID = (id, x) => EN ? flytta(KARTA[id], x) : x;
 export const TILLBAKA = (id, x) => EN ? flytta(KARTA[id]?.map(([a, b, c, e]) => [c, e, a, b]), x) : x;
 // de engelska hej-tagningarna är starkare än de svenska: ner till samma nivå (räven som i 069, musen mätt med volumedetect)
-const EN_VOL = { 'rav-gullig/rav-gullig-1': 0.47, 'rav-gullig/rav-gullig-8': 0.27, 'mus-hej/mus-hej-1': 0.67, 'mus-hejda/mus-hejda-1': 0.72 };
+// DE: räven som i 069, musens Hallo!/Tschüss! mätta med volumedetect. PL: som 069, inget ändrat
+const EN_VOL = DE ? { 'rav-gullig/rav-gullig-1': 0.4, 'rav-gullig/rav-gullig-8': 0.36, 'mus-hej/mus-hej-1': 0.73, 'mus-hejda/mus-hejda-3': 0.75 } : PL ? {} : { 'rav-gullig/rav-gullig-1': 0.47, 'rav-gullig/rav-gullig-8': 0.27, 'mus-hej/mus-hej-1': 0.67, 'mus-hejda/mus-hejda-1': 0.72 };
 export const GLES = 1.0, GISS = 3.0, SVAR = 1.0;   // luften i radens slut, gisspausen, pausen före Malins eget svar
 const START = { vy: 'bord', parm: 0, kort: 0, fig: null, gra: 0, regn: 0, sol: true, bage: 0, para: null, koja: false, mus: null, ig: null, lov: null, droppar: null, kontur: null, siffra: null, glimt: null };
 const ENG = { droppar: null, siffra: null, glimt: null };   // gäller bara sin rad
@@ -92,7 +95,7 @@ function R(id, plats, rep, svans, bild, s = {}, ljud = []) {
   let t = 0, ts = 0; KARTA[id] = [];
   const malin = rep.map(([n, fore]) => { t += fore; ts += fore; const m = [n, +t.toFixed(2)]; KARTA[id].push([ts, ts + LSV(n), t, t + L(n)]); t += L(n); ts += LSV(n); return m; });
   if (EN) ljud = ljud.map(([f, x, v, o]) => [f, +(ORDLJUD[id]?.(x) ?? TID(id, x)).toFixed(2), +((v ?? 0.5) * (EN_VOL[f] ?? 1)).toFixed(3), ...(o ? [{ ...o, langd: +(TID(id, x + o.langd) - TID(id, x)).toFixed(2) }] : [])]);
-  const enPaus = rep.some(([n]) => L(n) < LSV(n)) ? 0.6 : 0;   // extra luft bara där Shanny är kortare än Malin (som 069)
+  const enPaus = rep.some(([n]) => L(n) < LSV(n)) ? 0.6 : 0;   // extra luft bara där rösten är kortare än Malin (som 069)
   return { id, plats, bild, malin, ljud, ljudtext: ljud.map(l => l[0].split('/').pop()).filter((x, i, a) => a.indexOf(x) === i).join(', ') || '–', d: +(t + svans).toFixed(2), s: { ...ENG, ...s }, enPaus };
 }
 const F = (p, e = 'glad', po = {}) => ({ p, e, po }), HALL = { armar: [92, 0] }, H = (e, po = {}) => F(HEM, e, { ...HALL, ...po });   // H: räven håller paraplyet
@@ -153,7 +156,7 @@ export const RADER = [
   R('51', 'Halvbild', [[51, 2.2]], 2.2, 'Räven tittar på sin blöta svans och skakar den först. Nickar', { vy: 'halv', fig: F(UTE.rav, 'forvanad', { rikt: 0.6 }), droppar: [[UTE.rav[0] + 0.23, 0.09, 0.44, -0.9], [UTE.rav[0] + 0.21, 0.14, 0.44, -0.5], [UTE.rav[0] + 0.15, 0.15, 0.44, 0.2]] }, [['skaka-vatten/skaka-vatten-1', 0.1, 0.5], [rav('7c'), 4.9, 0.75]]),
   R('52', 'Halvbild', [[52, 0.5]], GLES, 'Räven nickar', { fig: F(UTE.rav, 'glad') }),
   R('53', 'Hela uppslaget', [[53, 0.6]], 1.2, 'Kameran glider ut lite', { vy: 'alla' }),
-  R('54', 'Musen', [[54, 0.6]], 1.6, 'Musen med sitt löv', { vy: 'mus2', lov: [UTE.mus[0] + 0.09, UTE.mus[1] - 0.03, 0.075, -0.25], ig: { p: [UTE.ig[0] - 0.03, UTE.ig[1]], mun: 'glad', hoger: false } }, [['mus-hejda/mus-hejda-1', 1.7, 0.3]]),
+  R('54', 'Musen', [[54, 0.6]], 1.6, 'Musen med sitt löv', { vy: 'mus2', lov: [UTE.mus[0] + 0.09, UTE.mus[1] - 0.03, 0.075, -0.25], ig: { p: [UTE.ig[0] - 0.03, UTE.ig[1]], mun: 'glad', hoger: false } }, [[`mus-hejda/mus-hejda-${DE || PL ? 3 : 1}`, 1.7, 0.3]]),
   R('55', 'Igelkotten', [[55, 0.6]], 1.6, 'Igelkotten nosar', { vy: 'ig2', lov: null, ig: { p: UTE.ig, oga: 'glad', mun: 'glad', hoger: false } }, [['nos/nos-3', 2.0, 0.65]]),
   R('56', 'Kojan', [[56, 0.6]], 1.4, 'Löven på kojan prasslar', { vy: 'koja-hej' }, [['prassel-lov/prassel-lov-1', 0.2, 0.35]]),
   R('57', 'Regnbågen', [[57, 0.6]], 1.4, 'Regnbågen glimtar', { vy: 'bage', glimt: [[0.3, 1.17, -0.8], [-0.1, 0.98, -0.8], [0.7, 0.98, -0.8]] }, [['glimt/glimt-2', 0.3, 0.4]]),
