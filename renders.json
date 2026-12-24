@@ -1,5 +1,5 @@
 {
- "at": 1798123699,
+ "at": 1798123724,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -31,14 +31,6 @@
    "koad": 1798118662,
    "start": 1798119563,
    "slut": 1798122957,
-   "kod": 0
-  },
-  {
-   "text": "rendera.mjs",
-   "vad": "render",
-   "koad": 1798118949,
-   "start": 1798120199,
-   "slut": 1798120239,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798123405,
-   "start": 1798123555
+   "start": 1798123555,
+   "slut": 1798123723,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/ny.mp4",
