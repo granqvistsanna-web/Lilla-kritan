@@ -1,5 +1,5 @@
 {
- "at": 1798081065,
+ "at": 1798081274,
  "jobb": [
   {
    "text": "dela-b.sh",
@@ -23,14 +23,6 @@
    "koad": 1798079507,
    "start": 1798080454,
    "slut": 1798080657,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/029-leoparden-plockar-applen",
-   "vad": "render",
-   "koad": 1798079739,
-   "start": 1798079740,
-   "slut": 1798079866,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-en.mp4",
    "vad": "render",
    "koad": 1798081063,
-   "start": 1798081063
+   "start": 1798081063,
+   "slut": 1798081273,
+   "kod": 0
   }
  ]
 }
