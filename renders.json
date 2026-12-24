@@ -1,5 +1,5 @@
 {
- "at": 1798101538,
+ "at": 1798101569,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -182,6 +182,11 @@
    "vad": "render",
    "koad": 1798101526,
    "start": 1798101526
+  },
+  {
+   "text": "produktion/da2/dinon-gommer-sig",
+   "vad": "förhandsvisning",
+   "koad": 1798101568
   }
  ]
 }
