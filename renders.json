@@ -1,5 +1,5 @@
 {
- "at": 1798083458,
+ "at": 1798083468,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -100,7 +100,8 @@
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
-   "koad": 1798083227
+   "koad": 1798083227,
+   "start": 1798083467
   },
   {
    "text": "kollwav.py",
