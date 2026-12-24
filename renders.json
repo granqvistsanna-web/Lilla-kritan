@@ -1,14 +1,6 @@
 {
- "at": 1798142121,
+ "at": 1798142130,
  "jobb": [
-  {
-   "text": "rendera-flod.sh",
-   "vad": "render",
-   "koad": 1798139947,
-   "start": 1798139947,
-   "slut": 1798140751,
-   "kod": 0
-  },
   {
    "text": "produktion/three-rum/render-koda.mjs",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798142014,
-   "start": 1798142119
+   "start": 1798142119,
+   "slut": 1798142130,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
