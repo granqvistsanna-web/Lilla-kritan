@@ -1,14 +1,6 @@
 {
- "at": 1798156089,
+ "at": 1798156134,
  "jobb": [
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "kort bit",
-   "koad": 1798153254,
-   "start": 1798154638,
-   "slut": 1798154710,
-   "kod": 0
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798155682,
-   "start": 1798156088
+   "start": 1798156088,
+   "slut": 1798156134,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-de.mp4",
