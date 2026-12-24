@@ -1,5 +1,5 @@
 {
- "at": 1798115356,
+ "at": 1798115379,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -187,6 +187,11 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1798115057
+  },
+  {
+   "text": "avsnitt/078-raven-och-paraplyet-i-boken/film/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1798115377
   }
  ]
 }
