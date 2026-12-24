@@ -1,14 +1,6 @@
 {
- "at": 1798075990,
+ "at": 1798076077,
  "jobb": [
-  {
-   "text": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
-   "vad": "render",
-   "koad": 1798073633,
-   "start": 1798073874,
-   "slut": 1798074161,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7.mp4",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798075897,
-   "start": 1798075898
+   "start": 1798075898,
+   "slut": 1798076077,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
