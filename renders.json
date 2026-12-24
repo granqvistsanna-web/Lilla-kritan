@@ -1,5 +1,5 @@
 {
- "at": 1798073668,
+ "at": 1798073682,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/fframes",
@@ -23,14 +23,6 @@
    "koad": 1798072432,
    "start": 1798072644,
    "slut": 1798072747,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798072480,
-   "start": 1798072480,
-   "slut": 1798072641,
    "kod": 0
   },
   {
@@ -151,7 +143,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798073661,
-   "start": 1798073662
+   "start": 1798073662,
+   "slut": 1798073681,
+   "kod": 0
   }
  ]
 }
