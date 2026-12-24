@@ -1,5 +1,5 @@
 {
- "at": 1798100423,
+ "at": 1798100425,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -192,6 +192,11 @@
    "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1798100301
+  },
+  {
+   "text": "bygg-en.sh",
+   "vad": "render",
+   "koad": 1798100424
   }
  ]
 }
