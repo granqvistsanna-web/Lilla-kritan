@@ -21248,5 +21248,13 @@
   "file": "avsnitt/022-kaninen-ater-frukost/film/avsnitt-022-pl.mp4",
   "status": "granska",
   "name": "022 Kaninen äter frukost (polska)"
+ },
+ "055-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/055-pl-1224-0651.mp4",
+  "duration": 234.5,
+  "rendered": "2026-12-24 06:52 (polska, nattkörning 24/12, molnet)",
+  "file": "avsnitt/055-raven-borstar-tanderna/film/avsnitt-055-pl.mp4",
+  "status": "granska",
+  "name": "055 Räven borstar tänderna (polska)"
  }
 }
