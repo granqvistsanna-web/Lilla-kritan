@@ -1,5 +1,5 @@
 {
- "at": 1798078976,
+ "at": 1798078978,
  "jobb": [
   {
    "text": "qa-film.sh",
@@ -41,7 +41,8 @@
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
-   "koad": 1798077866
+   "koad": 1798077866,
+   "start": 1798078977
   },
   {
    "text": "ord.sh",
