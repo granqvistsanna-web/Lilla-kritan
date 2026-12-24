@@ -1,5 +1,5 @@
 {
- "at": 1798131708,
+ "at": 1798137727,
  "jobb": [
   {
    "text": "klar-inne.sh",
@@ -7,22 +7,6 @@
    "koad": 1798129952,
    "start": 1798130012,
    "slut": 1798130472,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798130066,
-   "start": 1798130066,
-   "slut": 1798130078,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798130190,
-   "start": 1798130190,
-   "slut": 1798130309,
    "kod": 0
   },
   {
@@ -125,12 +109,23 @@
    "text": "klar-inne.sh",
    "vad": "sätter ihop",
    "koad": 1798131603,
-   "start": 1798131603
+   "start": 1798131603,
+   "slut": 1798133132,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
-   "koad": 1798131707
+   "koad": 1798131707,
+   "start": 1798135057,
+   "slut": 1798137724,
+   "kod": 1
+  },
+  {
+   "text": "klar-inne.sh",
+   "vad": "sätter ihop",
+   "koad": 1798133132,
+   "start": 1798133132
   }
  ]
 }
