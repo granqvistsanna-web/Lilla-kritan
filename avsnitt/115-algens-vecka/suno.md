@@ -1,6 +1,6 @@
-# Suno – Veckosången (förslag, inte gjord)
+# Suno – Veckosången *Det blir sju* (gjord)
 
-**Status:** förslag 2026-12-24 efter Sannas *"maybe end with a short song or something to help learning?"*. Ingen musik är gjord och manuset är inte ändrat. Ny musik kostar ([[ingen-ny-musik]]), så Sanna avgör om den ska göras och var.
+**Status:** **gjord av Sanna i Suno 2026-12-24** (*Det blir sju*, 38,0 s): [`assets/ljud/musik/veckodagar/det-blir-sju.m4a`](../../assets/ljud/musik/veckodagar/det-blir-sju.m4a), originalet bredvid. Kvar: mät ordens tider (vilken version av texten som sjungs är inte kontrollerad mot filen), lägg sången sist på arket i manuset och i scenen. Sången klipps inte ([[klipp-aldrig-sangen]]). Förslaget skrevs 2026-12-24 efter Sannas *"maybe end with a short song or something to help learning?"*.
 
 En kort sång sist på klistermärkesarket, ca 40 s. Dagarna sjungs i ordning två gånger och varje märke studsar på sitt namn. Mellanversen säger det filmen annars inte visar: efter söndag kommer måndag igen. Texten nämner inga sysslor, så **samma sång går i alla veckofilmer** och görs bara en gång.
 

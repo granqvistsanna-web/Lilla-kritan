@@ -171,7 +171,7 @@ Sanna 2026-12-24: *"any more pedagogic ideas on how to learn weekdays"*. Det hä
 3. ✅ **Inlagd** (se *Klistermärkesarket*). **En fråga på arket.** I stället för att bara säga dagarna en gång till: *"När badar älgen?"* (paus) *"På lördag!"*, och lördagens märke studsar. En eller två frågor, på de tydligaste dagarna.
 4. **Ramsan i takt.** De sju dagarna sägs på musikens slag, i samma rytm i varje film, så att den går att säga med.
 5. **Veckoraden i hörnet.** Sju prickar i dagarnas färger uppe i bild, och dagens prick lyser. Barnet ser var i veckan vi är.
-6. **Veckosången sist** (Sanna 2026-12-24: *"maybe end with a short song or something to help learning?"*). En sång på ca 40 s på arket, dagarna i ordning två gånger och *"Söndag somnar, natten lång. Måndag vaknar med en sång!"*, samma i alla veckofilmer. Text och Suno-prompt i [`avsnitt/115-algens-vecka/suno.md`](../avsnitt/115-algens-vecka/suno.md). Förslag: ingen musik är gjord, och ny musik kostar ([[ingen-ny-musik]]).
+6. **Veckosången sist** (Sanna 2026-12-24: *"maybe end with a short song or something to help learning?"*). En sång på ca 40 s på arket, dagarna i ordning två gånger och *"Söndag somnar, natten lång. Måndag vaknar med en sång!"*, samma i alla veckofilmer. Text och Suno-prompt i [`avsnitt/115-algens-vecka/suno.md`](../avsnitt/115-algens-vecka/suno.md). **Sången är gjord** (Sanna i Suno 2026-12-24, *Det blir sju*, 38,0 s): `assets/ljud/musik/veckodagar/det-blir-sju.m4a`. Kvar: ordens tider, och sången in i manuset och scenen.
 7. **Till de vuxna** i YouTube-beskrivningen: *"Vilken dag är det i dag? Vad gör ni på torsdagar?"*
 
 **Inte:** *i går* och *i morgon*, och vardag mot helg. Det är för svårt för 1–4 år.
