@@ -1,5 +1,5 @@
 {
- "at": 1798078967,
+ "at": 1798078976,
  "jobb": [
   {
    "text": "qa-film.sh",
@@ -7,14 +7,6 @@
    "koad": 1798075897,
    "start": 1798075898,
    "slut": 1798076077,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "render",
-   "koad": 1798075965,
-   "start": 1798075965,
-   "slut": 1798075990,
    "kod": 0
   },
   {
@@ -71,7 +63,9 @@
    "text": "dela-tagning.py",
    "vad": "render",
    "koad": 1798078275,
-   "start": 1798078966
+   "start": 1798078966,
+   "slut": 1798078976,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
