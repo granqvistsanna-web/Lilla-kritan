@@ -1,5 +1,5 @@
 {
- "at": 1798116100,
+ "at": 1798116374,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -86,14 +86,6 @@
    "koad": 1798114180,
    "start": 1798114180,
    "slut": 1798114425,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/059-raven-plockar-blabar",
-   "vad": "render",
-   "koad": 1798114272,
-   "start": 1798114272,
-   "slut": 1798114419,
    "kod": 0
   },
   {
@@ -186,7 +178,9 @@
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/film/avsnitt-078-en.mp4",
    "vad": "render",
    "koad": 1798115805,
-   "start": 1798115805
+   "start": 1798115805,
+   "slut": 1798116373,
+   "kod": 0
   },
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
