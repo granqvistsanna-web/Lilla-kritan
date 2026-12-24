@@ -1,5 +1,5 @@
 {
- "at": 1798151672,
+ "at": 1798151691,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798150113,
    "start": 1798150114,
    "slut": 1798151051,
-   "kod": 0
-  },
-  {
-   "text": "strip.mjs",
-   "vad": "render",
-   "koad": 1798150442,
-   "start": 1798150457,
-   "slut": 1798150469,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
    "koad": 1798151116,
-   "start": 1798151468
+   "start": 1798151468,
+   "slut": 1798151690,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
