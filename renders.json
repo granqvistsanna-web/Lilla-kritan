@@ -1,5 +1,5 @@
 {
- "at": 1798155790,
+ "at": 1798155798,
  "jobb": [
   {
    "text": "avsnitt/115-algens-vecka/film/algens-vecka-snabb.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "natt1.sh",
    "vad": "render",
-   "koad": 1798154985
+   "koad": 1798154985,
+   "start": 1798155798
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
