@@ -1,5 +1,5 @@
 {
- "at": 1798154313,
+ "at": 1798154350,
  "jobb": [
   {
    "text": "produktion/da2/dinon-vill-bada",
@@ -7,14 +7,6 @@
    "koad": 1798152469,
    "start": 1798152786,
    "slut": 1798152968,
-   "kod": 0
-  },
-  {
-   "text": "stillark.sh",
-   "vad": "render",
-   "koad": 1798152478,
-   "start": 1798152839,
-   "slut": 1798152924,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/063-hosten-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798152924,
-   "start": 1798153406
+   "start": 1798153406,
+   "slut": 1798154349,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4",
