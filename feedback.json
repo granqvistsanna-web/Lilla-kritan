@@ -27518,9 +27518,10 @@
   "sec": 142,
   "tags": [],
   "note": "add more facts to these sections",
-  "fixed": false,
+  "fixed": true,
   "at": 1798062161265,
-  "render": "2026-12-23 21:58 (Mörkare träd med brun stam, nya buskar, ladan från Leoparden hälsar på djuren (även i introt), nickningen borttagen, nytt glatt läte i stället för nallens ja i fikapausen)"
+  "render": "2026-12-23 21:58 (Mörkare träd med brun stam, nya buskar, ladan från Leoparden hälsar på djuren (även i introt), nickningen borttagen, nytt glatt läte i stället för nallens ja i fikapausen)",
+  "fixedAt": 1798071672082
  },
  "kgb8kdllwumy0oaheb": {
   "ep": "MIX-gissa-ljudet-musikinstrument",
