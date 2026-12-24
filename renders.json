@@ -1,5 +1,5 @@
 {
- "at": 1798153406,
+ "at": 1798153408,
  "jobb": [
   {
    "text": "produktion/fframes-bok",
@@ -129,7 +129,8 @@
   {
    "text": "avsnitt/063-hosten-i-boken/scener/boken",
    "vad": "kontroll",
-   "koad": 1798152924
+   "koad": 1798152924,
+   "start": 1798153406
   },
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4",
