@@ -1,14 +1,6 @@
 {
- "at": 1798150054,
+ "at": 1798150114,
  "jobb": [
-  {
-   "text": "strip.mjs",
-   "vad": "render",
-   "koad": 1798149721,
-   "start": 1798149721,
-   "slut": 1798149731,
-   "kod": 0
-  },
   {
    "text": "strip.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "stillark.sh",
    "vad": "render",
    "koad": 1798150052,
-   "start": 1798150052
+   "start": 1798150052,
+   "slut": 1798150113,
+   "kod": 0
   }
  ]
 }
