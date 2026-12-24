@@ -1,5 +1,5 @@
 {
- "at": 1798128577,
+ "at": 1798128581,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --de",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/platser",
    "vad": "förhandsvisning",
-   "koad": 1798128459
+   "koad": 1798128459,
+   "start": 1798128580
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
