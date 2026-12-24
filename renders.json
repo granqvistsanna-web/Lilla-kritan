@@ -1,5 +1,5 @@
 {
- "at": 1798139340,
+ "at": 1798139364,
  "jobb": [
   {
    "text": "klar-inne.sh",
@@ -132,11 +132,6 @@
    "vad": "render",
    "koad": 1798138888,
    "start": 1798139339
-  },
-  {
-   "text": "produktion/three-rum/render-koda.mjs",
-   "vad": "render",
-   "koad": 1798139182
   },
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-en.mp4",
