@@ -1,5 +1,5 @@
 {
- "at": 1798083063,
+ "at": 1798083073,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,14 +23,6 @@
    "koad": 1798082367,
    "start": 1798082683,
    "slut": 1798082692,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-r-recept-3/abc-r-recept-3.mp4",
-   "vad": "render",
-   "koad": 1798082433,
-   "start": 1798082433,
-   "slut": 1798082679,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "w.sh",
    "vad": "render",
    "koad": 1798083061,
-   "start": 1798083061
+   "start": 1798083061,
+   "slut": 1798083073,
+   "kod": 0
   }
  ]
 }
