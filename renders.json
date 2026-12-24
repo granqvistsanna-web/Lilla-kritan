@@ -1,5 +1,5 @@
 {
- "at": 1798143795,
+ "at": 1798143797,
  "jobb": [
   {
    "text": "rendera-flod.sh",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/platser",
    "vad": "render",
-   "koad": 1798143781
+   "koad": 1798143781,
+   "start": 1798143796
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
