@@ -1,5 +1,5 @@
 {
- "at": 1798100858,
+ "at": 1798100940,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -15,14 +15,6 @@
    "koad": 1798099354,
    "start": 1798099399,
    "slut": 1798099414,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1798099362,
-   "start": 1798099378,
-   "slut": 1798099390,
    "kod": 0
   },
   {
@@ -168,7 +160,9 @@
    "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1798100301,
-   "start": 1798100857
+   "start": 1798100857,
+   "slut": 1798100940,
+   "kod": 0
   },
   {
    "text": "bygg-en.sh",
