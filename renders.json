@@ -1,5 +1,5 @@
 {
- "at": 1798131010,
+ "at": 1798131024,
  "jobb": [
   {
    "text": "kolla.sh",
@@ -135,7 +135,8 @@
   {
    "text": "klar-inne.sh",
    "vad": "sätter ihop",
-   "koad": 1798130963
+   "koad": 1798130963,
+   "start": 1798131023
   }
  ]
 }
