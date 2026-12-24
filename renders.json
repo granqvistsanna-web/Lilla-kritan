@@ -1,5 +1,5 @@
 {
- "at": 1798141590,
+ "at": 1798141602,
  "jobb": [
   {
    "text": "produktion/three-rum/render-koda.mjs",
@@ -15,14 +15,6 @@
    "koad": 1798139587,
    "start": 1798139978,
    "slut": 1798140215,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/en/rost.txt --en",
-   "vad": "render",
-   "koad": 1798139772,
-   "start": 1798139772,
-   "slut": 1798139808,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798141588,
-   "start": 1798141588
+   "start": 1798141588,
+   "slut": 1798141601,
+   "kod": 0
   }
  ]
 }
