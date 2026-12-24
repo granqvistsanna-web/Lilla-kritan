@@ -1,5 +1,5 @@
 {
- "at": 1798114422,
+ "at": 1798114426,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -10,14 +10,6 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798099778
-  },
-  {
-   "text": "ord3d.sh",
-   "vad": "render",
-   "koad": 1798100144,
-   "start": 1798101738,
-   "slut": 1798102018,
-   "kod": 0
   },
   {
    "text": "bygg-en.sh",
@@ -177,7 +169,9 @@
    "text": "job2.sh --de",
    "vad": "render",
    "koad": 1798114180,
-   "start": 1798114180
+   "start": 1798114180,
+   "slut": 1798114425,
+   "kod": 0
   },
   {
    "text": "avsnitt/059-raven-plockar-blabar",
