@@ -1,5 +1,5 @@
 {
- "at": 1798080453,
+ "at": 1798080455,
  "jobb": [
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh --en",
@@ -73,7 +73,8 @@
   {
    "text": "koll.sh",
    "vad": "render",
-   "koad": 1798079507
+   "koad": 1798079507,
+   "start": 1798080454
   },
   {
    "text": "avsnitt/027-zebran-plockar-undan",
