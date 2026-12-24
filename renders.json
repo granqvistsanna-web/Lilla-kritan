@@ -1,5 +1,5 @@
 {
- "at": 1798102379,
+ "at": 1798102401,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -192,6 +192,11 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "förhandsvisning",
    "koad": 1798102378
+  },
+  {
+   "text": "produktion/da2/dinorna-gungar",
+   "vad": "kort bit",
+   "koad": 1798102400
   }
  ]
 }
