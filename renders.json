@@ -1,5 +1,5 @@
 {
- "at": 1798142827,
+ "at": 1798142829,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
-   "koad": 1798142646
+   "koad": 1798142646,
+   "start": 1798142827
   },
   {
    "text": "okänt jobb",
