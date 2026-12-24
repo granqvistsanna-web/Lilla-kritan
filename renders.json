@@ -1,14 +1,6 @@
 {
- "at": 1798128276,
+ "at": 1798128317,
  "jobb": [
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/rorelser/rorelser-prov.mp4",
-   "vad": "render",
-   "koad": 1798127069,
-   "start": 1798127069,
-   "slut": 1798127147,
-   "kod": 0
-  },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/fframes",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/ljud-original/roster/bussen-till-isen/tagning-",
    "vad": "render",
    "koad": 1798127824,
-   "start": 1798128261
+   "start": 1798128261,
+   "slut": 1798128316,
+   "kod": 0
   },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-en.mp4",
