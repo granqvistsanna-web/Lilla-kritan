@@ -1,5 +1,5 @@
 {
- "at": 1798081714,
+ "at": 1798081952,
  "jobb": [
   {
    "text": "dela-b.sh",
@@ -7,14 +7,6 @@
    "koad": 1798078988,
    "start": 1798080685,
    "slut": 1798080705,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103.mp4",
-   "vad": "render",
-   "koad": 1798079217,
-   "start": 1798080314,
-   "slut": 1798080451,
    "kod": 0
   },
   {
@@ -140,7 +132,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-en.mp4",
    "vad": "render",
    "koad": 1798081712,
-   "start": 1798081712
+   "start": 1798081712,
+   "slut": 1798081951,
+   "kod": 0
   }
  ]
 }
