@@ -1,5 +1,5 @@
 {
- "at": 1798071490,
+ "at": 1798071499,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
-   "koad": 1798071347
+   "koad": 1798071347,
+   "start": 1798071499
   },
   {
    "text": "produktion/da2/god-natt-dinon",
