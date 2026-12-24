@@ -19869,7 +19869,7 @@
  },
  "090-en": {
   "name": "090 Leoparden städar stallet i boken (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-en-bok",
@@ -20027,7 +20027,11 @@
     "[happy] And bye-bye, little leopard! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-23 22:01"
+  "manusAt": "2026-12-23 22:01",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/090-en-1224-0618.mp4",
+  "duration": 218.0,
+  "rendered": "2026-12-24 06:18 (engelska, nattkörning 24/12, molnet)",
+  "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-en.mp4"
  },
  "093-en": {
   "name": "093 God natt, bondgården (engelska)",
