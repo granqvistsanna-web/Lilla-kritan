@@ -1,14 +1,6 @@
 {
- "at": 1798084282,
+ "at": 1798084390,
  "jobb": [
-  {
-   "text": "w.sh",
-   "vad": "render",
-   "koad": 1798083061,
-   "start": 1798083061,
-   "slut": 1798083073,
-   "kod": 0
-  },
   {
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
@@ -69,7 +61,9 @@
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798083243,
-   "start": 1798084280
+   "start": 1798084280,
+   "slut": 1798084390,
+   "kod": 0
   },
   {
    "text": "avsnitt/056-raven-gar-och-lagger-sig",
