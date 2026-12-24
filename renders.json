@@ -1,5 +1,5 @@
 {
- "at": 1798116969,
+ "at": 1798116982,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -40,11 +40,6 @@
    "vad": "render",
    "koad": 1798102902,
    "start": 1798115929
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "förhandsvisning",
-   "koad": 1798103235
   },
   {
    "text": "verkstad.mjs",
