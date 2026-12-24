@@ -1,5 +1,5 @@
 {
- "at": 1798153382,
+ "at": 1798153384,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden --de",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "render",
-   "koad": 1798152916
+   "koad": 1798152916,
+   "start": 1798153384
   },
   {
    "text": "avsnitt/063-hosten-i-boken/scener/boken",
