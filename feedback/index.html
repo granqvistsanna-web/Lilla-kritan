@@ -220,10 +220,10 @@ a.rrow { cursor: pointer; } div.rrow:hover { background: none; }
 .knote { margin-top: var(--s-7); font-size: 13px; max-width: 80ch; }
 /* Bäst innehåll: de tre bästa med stor bild, sedan listan */
 .kpall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-9) var(--s-7); margin-bottom: var(--s-9); }
-.kpod { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-5) var(--s-6); align-content: start; text-decoration: none; color: var(--ink-2); font-size: 14px; font-variant-numeric: tabular-nums; min-width: 0; }
+.kpod { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-5) var(--s-6); align-content: start; text-decoration: none; color: var(--ink-2); font-size: 14px; font-variant-numeric: tabular-nums; min-width: 0; }
 .kpod .bild { grid-column: 1 / -1; position: relative; aspect-ratio: 16 / 9; border-radius: 20px; background: var(--surface-2); transition: transform var(--t-move) var(--spring), box-shadow var(--t-move); }
 .kpod .bild img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
-.kpod .bild b { position: absolute; left: -8px; top: -8px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--k); color: #17181a; font: 600 24px/1 var(--font-num); box-shadow: 0 0 0 5px var(--bg); transform: rotate(-6deg); }
+.kpod .plats { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--k); color: #17181a; font: 600 22px/1 var(--font-num); transform: rotate(-6deg); }
 .kpod:hover .bild { transform: translateY(-3px); box-shadow: var(--lift); }
 .kpod .name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink); font-weight: 500; line-height: 1.35; }
 .kpod .varde { text-align: right; } .kpod .varde b { display: block; font: 500 30px/1 var(--font-num); color: var(--ink); }
@@ -805,7 +805,7 @@ function plan(x, p, q) {
       <circle class="fram" cx="${X(t1).toFixed(1)}" cy="44" r="8"/></svg>
     <span class="e mal">${nr(mal)} ${enhet}</span><span class="e fram">${manad(p.n)}</span>${dx ? `<span class="e dub" style="left:${pc(dx, 640)}">${manad(q.n)} i dubbel takt</span>` : ""}
     <span class="e nu"><b>Idag</b> ${nr(tal(s))} ${enhet}</span><span class="e start">Start ${esc(when(new Date(x.c.start), true))}</span>
-    <span class="kkrita"><span><svg width="66" height="18" viewBox="0 0 66 18" aria-hidden="true"><path d="M0 9 14 2.5v13Z" fill="var(--k)"/><path d="M0 9 14 2.5v13Z" fill="#000" opacity=".18"/><rect x="13" y="1" width="52" height="16" rx="3.5" fill="var(--k)"/><rect x="22" y="1" width="34" height="16" fill="#fff" opacity=".34"/><path d="M26 1v16M52 1v16" stroke="#000" stroke-opacity=".2" stroke-width="1.5"/></svg></span></span></div>`;
+    <span class="kkrita"><span><svg width="66" height="18" viewBox="0 0 66 18" aria-hidden="true"><path d="M1 6 15 2v14L1 12Z" fill="var(--k)" stroke="var(--k)" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="1" width="52" height="16" rx="3" fill="var(--k)"/><rect x="19" y="1" width="42" height="16" fill="#fff" opacity=".4"/><path d="M24 1v16M56 1v16" stroke="#000" stroke-opacity=".2" stroke-width="1.5"/></svg></span></span></div>`;
 }
 const tidKvar = n => n < 60 ? `ungefär ${nr(Math.ceil(n))} ${plural(Math.ceil(n), "dag", "dagar")}` : n < 548 ? `ungefär ${nr(n / 30.4)} månader` : `ungefär ${nr(n / 365)} år`;
 function kanalKort(k, i, forst) {
@@ -869,8 +869,8 @@ function renderStat() {
   const lank = v => `href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" data-k="${esc(v.k)}"`, yt = (v, fil) => `https://i.ytimg.com/vi/${esc(v.id)}/${fil}.jpg`;
   const om = v => esc([stat.kanal === "alla" ? namn(v.k) : "", v.typ, v.s ? fmt(v.s) : "", "ute " + when(new Date(v.d), true)].filter(Boolean).join(", "));
   // Den stora bilden finns inte för alla videor: YouTube svarar då med en liten grå, och den mindre bilden tar över
-  put($("#statPall"), topp.slice(0, 3).map((v, i) => `<a class="kpod" ${lank(v)} style="--i:${i}"><span class="bild"><img src="${yt(v, "maxresdefault")}" data-liten="${yt(v, "mqdefault")}" onload="if(this.naturalWidth<200&&this.dataset.liten){this.src=this.dataset.liten;delete this.dataset.liten}" alt="" decoding="async"><b>${i + 1}</b></span>
-    <span style="min-width:0"><span class="name">${esc(v.t)}</span><span class="sub">${om(v)}</span></span><span class="varde"><b>${dagTal(v.tal)}</b><span class="sub">${per ? "per dag" : "visningar"}</span>${per ? `<span class="sub" style="margin:0">${nr(v.v)} totalt</span>` : ""}</span></a>`).join("") || `<div class="empty" style="grid-column:1/-1">Inga videor äldre än tre dagar.</div>`);
+  put($("#statPall"), topp.slice(0, 3).map((v, i) => `<a class="kpod" ${lank(v)} style="--i:${i}"><span class="bild"><img src="${yt(v, "maxresdefault")}" data-liten="${yt(v, "mqdefault")}" onload="if(this.naturalWidth<200&&this.dataset.liten){this.src=this.dataset.liten;delete this.dataset.liten}" alt="" decoding="async"></span>
+    <b class="plats">${i + 1}</b><span style="min-width:0"><span class="name">${esc(v.t)}</span><span class="sub">${om(v)}</span></span><span class="varde"><b>${dagTal(v.tal)}</b><span class="sub">${per ? "per dag" : "visningar"}</span>${per ? `<span class="sub" style="margin:0">${nr(v.v)} totalt</span>` : ""}</span></a>`).join("") || `<div class="empty" style="grid-column:1/-1">Inga videor äldre än tre dagar.</div>`);
   $("#statTop").hidden = topp.length < 4;
   put($("#statTop"), `<h3>Plats 4 till ${slut}</h3><p class="hint">Visningar${per}. Videor yngre än tre dagar är inte med. Raden är fylld så långt som videon når mot den bästa.</p>` + topp.slice(3, slut).map((v, i) => `<a class="ktop" ${lank(v)} style="--p:${(v.tal / bast * 100).toFixed(1)}%"><span class="sub">${i + 4}</span><img src="${yt(v, "mqdefault")}" alt="" loading="lazy" decoding="async"><span style="min-width:0"><span class="name">${esc(v.t)}</span><span class="sub">${om(v)}</span></span><span>${dagTal(v.tal)}<span class="sub">${per ? nr(v.v) + " totalt" : ""}</span></span></a>`).join("")
     + (topp.length > 15 ? `<button class="btn ghost small" type="button" data-salla style="margin-top:var(--s-6)">${stat.alla ? "Visa bara de 15 bästa" : `Visa alla ${topp.length} videor`}</button>` : ""));
