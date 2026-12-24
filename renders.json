@@ -1,5 +1,5 @@
 {
- "at": 1798142248,
+ "at": 1798142249,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/platser",
    "vad": "kort bit",
-   "koad": 1798142173
+   "koad": 1798142173,
+   "start": 1798142248
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
