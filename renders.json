@@ -1,5 +1,5 @@
 {
- "at": 1798131393,
+ "at": 1798131603,
  "jobb": [
   {
    "text": "klar-inne.sh",
@@ -7,14 +7,6 @@
    "koad": 1798129952,
    "start": 1798130012,
    "slut": 1798130472,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/platser",
-   "vad": "render",
-   "koad": 1798130026,
-   "start": 1798130026,
-   "slut": 1798130036,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "klar-inne.sh",
    "vad": "sätter ihop",
    "koad": 1798130963,
-   "start": 1798131023
+   "start": 1798131023,
+   "slut": 1798131603,
+   "kod": 0
   },
   {
    "text": "hel.sh",
