@@ -103,6 +103,43 @@ Efter Sannas feedback under dagen (orden står i [format/dinoland.md](../../../f
 
 Gömpalmen är kvar som gömställe: replikerna säger *”Bakom palmen!”*, så en sten i stället kräver nya tagningar av a04 och a05. Dinoland 4–6 har kopior av den gamla gången och kan få den nya.
 
+## Omgång 4: dalen (24/12)
+
+Med `&dal` i adressen står avsnittet i **Skogsbrynet** i den långa dalen (`../platser/README-dalen.md`). Utan `&dal` är filmen som förut. Palmens fot står vid −2,5 m, precis där skogsväggen tar slut: palmen och det höga gräset har skogen bakom sig, kritans tre buskar står på den öppna ängen.
+
+**Utbytt:** dungen, de lösa grupperna, tuvorna, himlen och horisonten är dalens. Gömpalmen, de tre buskarna och de sex lösa löven är omritade i skogens stil.
+**Orört:** höga gräset, bladbakgrunden i närbilden 2:42, dinorna, gömposerna, trollsländan, kritan och dess konturer, alla tider, repliker och ljud. **Ingen kamera är flyttad.**
+
+### Val (i `film.js`, sök på `DALEN`)
+
+- **Gömpalmen** var tegelröd mot skogens ljusa stammar. Den nya har samma form: stammens kanter ligger 1–3 px från den gamlas i en bild som är 1 452 px hög, så gömposerna stämmer. Inga frukter, eftersom klasarna klipptes av bildens överkant. Stammen är något mörkad, mot skogen och den gula dinon.
+- **Buskarna och löven** såg blanka och mjuka ut mot skogens tunna, mörka linje. De nya täcker de gamla till 99,6–99,9 %, så `kontur1–3.json` och bladens nerver används som de är.
+- **Skogen flyttas i sidled mellan klippen** (`SKOG_DZ`), så att ingen stam står rakt bakom ett huvud. Den står still inom varje bild. Grundläget är −0,9 m. Undantagen: 1.1 −1,8, 4.1 −1,5, 5.1 −0,4, 5.2 −1,3, 5.3 +0,1, 6.1 +1,1, 8.1 −0,4, 9.1 −1, 9.2 +0,4, 10.1 +0,4, 11.1 −1, 13.2 −1,3, 14.1 −1,3, 24.1 −0,7 och 28.1 −0,7.
+- **Horisontens palmer** ligger 7 m längre åt vänster (`bandZ` 41), så att de går fria från rosa dinons huvud bakom buskarna.
+- **Gömt:** fruktpalmen, dalens seglande löv (de såg ut som buskarnas), en rosa blomma vid rosa dinons fötter, och tuvor och blommor vid höga gräset och framför jättebusken.
+- **Titeln** har två moln i stället för fyra. De två nedre hamnade framför trädkronorna.
+- **Buskarnas tuvor** växer nu upp när busken landar. Utan `&dal` står de som en rad i gräset redan innan busken är ritad (syns i 22.1, 2:12).
+
+### Nya bilder
+
+Google Flow, Nano Banana 2.1, 0 krediter, två varianter av varje (löven en), i `~/flow-mcp-out/dinoland-3-plats/`. Referenser: den gamla bilden och skogsväggen. De valda ligger i `bilder/original/` (`palm-dal`, `busk1–3-dal`, `lov-dal`).
+
+### Kommandon
+
+```bash
+python3 bilder/frilagg-dal.py
+FRAGA='&dal' bash ../../../verktyg/rendera-plats.sh node strip.mjs dal-prov 6.83,45,95.65,150,217.36
+```
+
+Från avsnittets mapp. Det första friläggar bilderna och passar in dem i de gamlas mått, det andra tar stillbilder till `st/`.
+
+### Kontroller
+
+- **Utan `&dal`:** fem bilder med gammal och ny kod (0:06.8, 0:45, 1:35.7, 2:30, 3:37.4) är lika. I en av körningarna skilde inga pixlar. Annars rör sig tuvornas vind lite olika från körning till körning, även med den gamla koden mot sig själv.
+- **Med `&dal`:** alla 49 kameror bredvid dagens film (`st/dal-fore-efter-1.jpg` till `-3.jpg`), fem bilder bredvid Dinoland 1 (`st/dal-bredvid-dinoland-1.jpg`), kritan ritar de tre buskarna (`st/dal-ritar.jpg`) och hela filmen i en bild varannan sekund.
+
+**Inte kontrollerat:** ingen film är renderad, så inget är sett i rörelse. Bilderna är 960 × 540, inte 1920 × 1080. I de närmaste bilderna på buskarna (23.1, 24.4, 33.1) blir den mörka linjen tjock.
+
 ## Att putsa härnäst
 
 1. **Ljud i hukningen:** hoppen och puffarna har fått tydligare rörelser, och några av dem kan få ett eget litet ljud i hukningen.

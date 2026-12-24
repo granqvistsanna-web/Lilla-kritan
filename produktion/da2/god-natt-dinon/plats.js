@@ -32,6 +32,8 @@ function platsen(t, s) { const vy = s.L === GULD ? 'sida' : 'fram'; if (vy === '
 const VY = { sida: [46.3, 3.5, 0], fram: [50.2, -2.2, PI / 2 - 0.17] }, YAX = new THREE.Vector3(0, 1, 0), STEN = [];
 // stenens ljus per akt (linjära tal som bildens färg gångas med): [ljusa sidor, skuggor, grottans insida]. Insidan är varm och ljus även i violett
 GULD.sten = [[1.14, 0.98, 0.72], [1.0, 0.80, 0.70], [1.14, 0.98, 0.72]]; ROSA.sten = [[1.10, 0.88, 0.86], [0.80, 0.64, 0.84], [1.10, 1.02, 0.95]]; VIOL.sten = [[0.56, 0.52, 0.88], [0.38, 0.37, 0.76], [0.96, 0.84, 0.82]];
+// valvet per akt (en scen kan ha en egen myn): [meter åt höger, bredd, höjd]. Större i akt 3, så att rosa dinon ryms under det när hon sitter
+ROSA.myn = [0, 1, 1]; VIOL.myn = [0.3, 1.12, 1.16];
 const stenljus = (m, mask = null) => { const f = m.onBeforeCompile, k = m.customProgramCacheKey(), U = { uLj: { value: new THREE.Color() }, uSk: { value: new THREE.Color() }, uIn: { value: new THREE.Color() }, uMa: { value: mask } }; m.customProgramCacheKey = () => `${k} sten ${!!mask}`; m.needsUpdate = true; STEN.push({ m, U });
   m.onBeforeCompile = (sh, r2) => { f.call(m, sh, r2); Object.assign(sh.uniforms, U); sh.fragmentShader = 'uniform vec3 uLj, uSk, uIn; uniform sampler2D uMa;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
     { float l = smoothstep(.15, .55, dot(diffuseColor.rgb, vec3(.3, .59, .11))); diffuseColor.rgb *= ${mask ? 'mix(mix(uSk, uLj, l), uIn, texture2D(uMa, vMapUv).r)' : 'mix(uSk, uLj, l)'}; }`); }; };
@@ -41,10 +43,10 @@ if (window.DALEN) { [[-54, 15.6], [-64, 14.6], [-58.5, 19.4], [-48, 18.6]].forEa
   DALEN.flyttaForm('fraken-vagg', -11); for (const o of DALEN.blommor) o.visible = false; for (const n of ['klippa', 'klippa-2']) stenljus(DALEN.former[n].material); }
 // grottans mynning i närbild (Flow, bilder/mynning.py) står i klippans ställe i akt 2 och 3: den är skarp nära sängen, och insidan har en egen ton
 const MYNNING = window.DALEN && await (async () => { const K = DALEN.former.klippa, t = await laddaTex('mynning.png'), B = t.image.width / 317, h = B * t.image.height / t.image.width, mat = K.material.clone(); mat.map = t; stenljus(mat, await TL.loadAsync(BI + 'mynning-inne.png'));
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(B, h), mat); m.rotation.y = -PI / 2; m.position.set(K.position.x, h * 0.48, 45.7 + B / 2); m.renderOrder = K.renderOrder; DALEN.grupp.add(m); return m; })();
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(B, h), mat); m.rotation.y = -PI / 2; m.position.set(K.position.x, h * 0.48, 45.7 + B / 2); m.renderOrder = K.renderOrder; DALEN.grupp.add(m); m.userData.z = m.position.z; m.userData.y = m.position.y; return m; })();
 function dalen(t, s) { const G = DALEN.grupp, fram = s.L !== GULD, [m, bort, vr] = fram ? VY.fram : VY.sida, M0 = fram ? V3(SB[0], 0, SB[1]) : V3(0, 0, 0), kp = kam.position.clone(), kq = kam.quaternion.clone();
   if (fram) { kam.position.sub(M0).applyAxisAngle(YAX, -vr).add(M0); kam.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(YAX, -vr)); kam.updateMatrixWorld(); }
   G.rotation.y = 0; G.position.set(M0.x + bort, 0, M0.z - m); DALEN.stall(t);
   if (fram) { kam.position.copy(kp); kam.quaternion.copy(kq); kam.updateMatrixWorld(); G.position.sub(M0).applyAxisAngle(YAX, vr).add(M0); G.rotation.y = vr; vandKort(); }
-  MYNNING.visible = fram; for (const n of ['klippa', 'klippa-2']) DALEN.former[n].visible = !fram; for (const o of DALEN.tuvor) o.visible = !fram || Math.abs(o.position.x + bort + 0.9) > 1.8;   // inga tuvor runt sängen
+  MYNNING.visible = fram; if (fram) { const [dx, bx, by] = s.myn ?? s.L.myn; MYNNING.position.set(MYNNING.position.x, MYNNING.userData.y * by, MYNNING.userData.z + dx); MYNNING.scale.set(bx, by, 1); } for (const n of ['klippa', 'klippa-2']) DALEN.former[n].visible = !fram; for (const o of DALEN.tuvor) o.visible = !fram || Math.abs(o.position.x + bort + 0.9) > 1.8;   // inga tuvor runt sängen
   DALEN.farga(mark.material.color); for (const { m: a, U } of STEN) { a.color.copy(a.userData.f0 ?? a.color); s.L.sten.forEach((f, i) => U[['uLj', 'uSk', 'uIn'][i]].value.setRGB(...f).multiply(TON)); } }

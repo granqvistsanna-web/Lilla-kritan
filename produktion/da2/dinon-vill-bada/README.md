@@ -12,6 +12,8 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 | `tagning/` | Malins hela tagning (`tagning-1.mp3`) och omtagningarna (`tagning-2` till `-5`), orörda. *Moln nummer två* och *tre* kommer ur `tagning-4`. *Det räcker till tårna!* kommer ur `tagning-2`, för i den första lät det som *läcker* |
 | `bilder/` | de tre molnen, tankebubblan och plasket ur ElevenLabs, friställda. `original/` = som de kom, `jobb.json` = prompterna, `moln.json` = konturen och detaljstrecken som kritan ritar |
 | `bilder/fond.py`, `dungen.webp`, `raden.webp`, `fond.json` | växterna vid dammen ur Google Flow, frilagda (`original/dungen.jpg`, `original/raden.jpg`, prompterna i `bilder/flow-prompter.md`) |
+| `bilder/dal.py`, `back-torr.webp`, `sten-flat.webp`, `ormbunke.webp` | bilderna till `&dal`: den torra bäcken, trollsländans flata sten och trädormbunken (`original/ormbunke.jpg` ur Flow, prompten i `bilder/flow-prompter.md`) |
+| `st/dal-*.jpg` | stillbilderna från omgång 4: `dal-fore-efter-1` till `-3`, `dal-bredvid-dinoland-1`, `dal-a`, `dal-b` |
 | `stills/omgang-3/` | stillbilder före och efter omgång 3, en per kamera |
 | `rendera-snabb.sh` | förhandsvisningen (960 × 540, 15 bilder/s) med röst, ljud och prenumerera-kortet. `LK_FPS=30` före ger 30 bilder/s, så är filmen från 24/12 gjord |
 | `strip.mjs` | bildremsor direkt ur scenen: `node strip.mjs namn "a:b:steg,t" [kolumner] [bredd]`, till `st/` i mappen där den körs. Genom `rendera-plats.sh` |
@@ -109,6 +111,61 @@ Målet var att varje bild ska se ut att höra hemma i samma film som Dinoland 1:
 **Gången:** lilla dinon går in på land med avsnitt 3:s gång med viktöverföring (`torr: 1`).
 
 **Stillbilder:** `stills/omgang-3/fore-*.jpg` och `efter-*.jpg`, samma nummer är samma tid, och `ark-fore.jpg` och `ark-efter.jpg` med alla kameror.
+
+## Omgång 4: dalen (24/12)
+
+Med `&dal` i adressen står avsnittet i **Dammen** i den långa dalen (`../platser/dal.js`, [README-dalen.md](../platser/README-dalen.md)). Utan `&dal` är filmen som förut. All ny kod i `film.js` ligger bakom `D5 = window.DALEN`. Repliker, tider, ljud och handling är oförändrade, och `dal.js` är inte rörd.
+
+Stillbilder: `st/dal-fore-efter-1.jpg` till `-3.jpg` (vänster i dag, höger med dalen, scen.kamera och tid) och `st/dal-bredvid-dinoland-1.jpg` (Dinoland 1 uppe till vänster).
+
+```bash
+FRAGA='&dal' bash verktyg/rendera-plats.sh node strip.mjs namn "16.4,45.6,122.5" 3 640   # körs i den här mappen, med hela sökvägen till rendera-plats.sh
+uv run --with numpy --with pillow --with scipy python bilder/dal.py                       # bilderna till &dal
+```
+
+**Krocken: två dammar och en vägg långt bort.** Dalens egen damm och fräkenvägg är gjorda för en tom mitt, avsnittets damm är 9 × 13 m och ligger där dinorna är.
+
+| Sak | I dalen | Här |
+|---|---|---|
+| Dalens damm (`vatten.damm`) | syns | gömd, avsnittets damm är den enda |
+| Dammens mitt | – | dalmeter 23 (`DM_`), så att klippans vänsterkant inte syns |
+| Fräkenväggen, höjd | 5 m | 2,1 m (`VAGG_K` 0,42), ca 6,8 m bred |
+| Fräkenväggen, avstånd bakom dinorna | 18,5 m | 6,0 m (`VAGG_P`), ca 1,5 m bakom bortre stranden, foten i gräs och tuvor |
+| Bäcken | rinner förbi | flyttad så att mynningen möter dammens bortre vänstra hörn (`BACK_P`) |
+
+**Väggen flyttas mellan klipp:** 3,4 m åt vänster när moln 2 och 3 ritas (himlen ska vara tom) och 1,6 m åt höger från scen 23, när kameran står till höger om dammen (`vaggen`).
+
+**Bäcken** är en torr sandfåra fram till klippet 1:57, det första efter *Hela dammen är full!* Sedan rinner den ut i dammen (`backen`, `BACK_T`, `MYNN`). Ingen replik nämner det.
+
+**Utbytt:** palmen mot en trädormbunke, dungen och raden mot dalens växter, lösa tuvor mot dalens tuvor, den mörka strandkanten mot ljus sand som gräset växer in över, trollsländans sten mot en flat sten ur dalens damm. **Kvar som de var:** dammen, vattnet, speglingen, ringarna, glittret, den spruckna jorden, molnen, regnet, tankebubblan, dinorna, trollsländan och kritan.
+
+**Trädormbunken** ligger på palmkortets mått. Droppen hänger i samma punkt (`SPETS`), så puttandet, gungningen och droppens fall är desamma. Trollsländan sitter på bladets båge (`BLAD` 540, 232). Flows bild hade för kort stam (spetsen hängde en tredjedel upp), så `dal.py` lägger stammen två varv och behåller kronan. Vid foten står en ormbunke, vass och en ormbunke till.
+
+**Flyttad kamera:** en, närbilden på droppen (scen 8.2, 0:45–0:46): 0,45 m längre bort och 0,25 m högre, så att både trollsländan på bågen och droppen får plats. Alla andra kameror står där de stod. I scen 29 (2:48) är bara horisontbandet flyttat (`bandZ` 20 i stället för 48), annars tog bergen slut i bild.
+
+**Val som gjordes utan att fråga:**
+
+- Dalens fallande löv är gömda, de såg ut som smuts bredvid molnen och dropparna.
+- Bärklasen är borta med palmen.
+- Dinornas huvuden får stå mot väggen när den är en jämn, mörk massa, men inga ensamma strån står bakom ett ansikte.
+- Rutorna runt dammen där dinorna går (1,9 m framför till 0,9 m bakom) har inga tuvor.
+- Skuggan i dammen är en kopia av ängens skugga, och `dal.js` lägger den i kön för ogenomskinligt. Kopior måste få `transparent: true` igen, annars döljer de sanden och den blöta jorden.
+
+**Kontrollerat:** alla 48 stillbilder på slutkoden, de känsligaste i 960 × 540. Utan `&dal`: nio bilder med gammal och ny kod i samma ordning. Sju är identiska och två skiljer sig i högst 200 bildpunkter, lika lite som gammal kod mot sig själv.
+
+**Inte kontrollerat:**
+
+- Ingen film är renderad och ingen rörelse är sedd: droppens fall mot nosen, växternas vind, bäckens glimtar och molnens väg är bara stillbilder. Puttandet är sett i fem bilder.
+- Klippen där väggen flyttas (före och efter moln 2 och 3, och scen 23) är inte sedda i följd.
+- Inte sett i 1080p. Bäckens kant nära kameran och trädormbunkens stam (uppskalad ca 1,4 gånger) kan bli mjuka.
+- Den närmaste strandkanten är en tunn kant utan tuvor. Tuvor där skulle fylla bilden i närbilderna.
+- Ljudet är inte lyssnat på, inga ljudrader är ändrade.
+
+**Om Dammen ska se likadan ut från andra platser** måste dalens egna delar göras om (inget av det är gjort):
+
+- **Dammen:** samma form som här (två bukter, ca 9 m djup och 13 m bred), sandstrand med gräs som växer in i stället för kontur, och mitten vid dalmeter 23.
+- **Fräkenväggen:** ca 2,1 m hög och 6 m bakom gånglinjen, i stället för 5 m hög och 18,5 m bort. Från långt håll ser den då mindre ut, så Stora ängen och Stenbacken behöver nya stillbilder.
+- **Bäcken:** mynningen i dammens bortre vänstra hörn, och samma läge (torr eller rinnande) som i avsnittet.
 
 ## Kontroller (24/12, versionen från omgång 3, kl. 16:01)
 

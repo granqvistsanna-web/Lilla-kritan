@@ -148,7 +148,7 @@ Första försöket den här dagen lånade skogen ur avsnitt 3. Sanna tyckte att 
 
 ## Omgång 4: dalen (24/12)
 
-Med `&dal` i adressen utspelar sig avsnittet vid **Klippan, framför grottan**, i den långa dalen (`../platser/README-dalen.md`). Utan `&dal` är filmen som förut. Repliker, tider, ljud, poser, säng och händelser är orörda. **Ingen kamera är flyttad.**
+Med `&dal` i adressen utspelar sig avsnittet vid **Klippan, framför grottan**, i den långa dalen (`../platser/README-dalen.md`). Utan `&dal` är platsen som förut. Repliker, tider, ljud, poser, säng och händelser är orörda. Kudden är ändrad efteråt, i båda (*Kudden* nedan). **Ingen kamera är flyttad.**
 
 **Utbytt med `&dal`:** palmgruppen, bladbusken och de lösa tuvorna är borta. **Kvar:** nysgräset, sängen, kudden, täcket, dinorna, trollsländan, kritan och himlens tre bilder.
 
@@ -207,14 +207,27 @@ Mynningen är gjord i Google Flow (Nano Banana 2.1, **0 krediter**), med klippan
 ### Kontroll
 
 - **Alla 37 scener** är sedda med `&dal`, minst en stillbild var (44 bilder).
-- **Utan `&dal`:** åtta tider jämförda med koden före omgången, plus tre i introt. Sex av de åtta är exakt lika minst en körning av den gamla koden. 2:30 och 3:25 skiljer 108–283 av 518 400 bildpunkter i sista körningen, men var exakt lika i körningen före. Den gamla koden skiljer lika mycket från sig själv mellan två körningar.
+- **Utan `&dal`** (före kuddändringen)**:** åtta tider jämförda med koden före omgången, plus tre i introt. Sex av de åtta är exakt lika minst en körning av den gamla koden. 2:30 och 3:25 skiljer 108–283 av 518 400 bildpunkter i sista körningen, men var exakt lika i körningen före. Den gamla koden skiljer lika mycket från sig själv mellan två körningar.
 
 **Inte kontrollerat:**
 
 - Ingen film är renderad med `&dal`. Vinden i dalen, klippen mellan akterna och kritans rörelse mot stenen är inte sedda i rörelse.
 - Inget är sett i 1920 × 1080.
 - Vid 1:18 går valvets kant bakom lilla dinons nos, och vid 2:42–2:48 snuddar rosa dinons ryggtaggar vid den.
-- I akt 3 är kudden ljusast, men grottans insida ligger nära i ljus.
+
+### Kudden (24/12, kväll)
+
+Kudden låg längs med kroppen, framför magen, så att huvudena svävade bakom den. Nu ligger den snett in under huvudet, med snirkeln framåt till höger. Det gäller både med och utan `&dal`.
+
+- **Formen:** samma bild, men lagd runt en rulle med snirkeln på änden (`KUD` i `saker.js`). Den gamla formen gick bara att se rakt framifrån.
+- **Ensam** (`KUDP`): vriden 1,1 rad (ca 63°), mitt under lilla dinons huvud.
+- **Båda sover** (`NATT`): vriden 0,75 rad (ca 43°), 12 % större och 4 cm högre, så att den räcker under båda huvudena.
+- **Lilla dinon sitter** (`KUDS`): kudden ligger en bit bort, så att den inte går in i dinon eller täcket.
+- **Fallet:** rullen lossnar vriden 0,85 rad, så att snirkeln syns som på kritans teckning, och vrids på plats medan den faller.
+- **Knuffen:** rosa dinon står 16 cm längre till höger, så att nosen når kuddens nya ände.
+- **Bild:** `st/kudde-fore-efter.jpg`, fyra lägen före och nu. De andra `dal-`arken visar också den nya kudden.
+
+**Kontrollerat:** alla scener med kudden i stillbild med `&dal`, tolv tider utan `&dal`, och täta bilder av fallet (6/s), knuffen (12/s) och täcket som faller (6/s). **Inte kontrollerat:** rörelsen i en renderad film.
 
 ## Att putsa härnäst
 

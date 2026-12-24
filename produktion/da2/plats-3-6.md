@@ -1,19 +1,19 @@
-# Dinoland 3–6 i den långa dalen: planen (utkast 2026-12-24)
+# Dinoland 3–6 i den långa dalen: planen (2026-12-24)
 
-Sanna 24/12: *"with the new dinoland scenes plan the episodes 3-6 and set in new scenes that fit"*. **Väntar på Sannas ja.** Inget är byggt eller renderat efter den här planen.
+Sanna 24/12: *"with the new dinoland scenes plan the episodes 3-6 and set in new scenes that fit"*. Sanna sa *"Bygg stillbilderna"* samma kväll. **Läget står sist i filen.**
 
 De fyra filmerna finns som grova hela filmer (`<mapp>-snabb.mp4`) på egna små platser från omgång 3: två målade grupper på öppen äng. Här flyttas de in i [den långa dalen](../../format/dinoland.md#den-långa-dalen) (`platser/dal.js`), där varje plats är ett eget landskap. Berättelserna, replikerna, tiderna och ljudet är orörda. **Ingen replik behöver spelas in om.**
 
 ## En plats per avsnitt
 
-Dalen har sex platser och serien har sex avsnitt. Varje plats får ett avsnitt, och ingen plats används två gånger.
+Dalen har sex platser och serien har sex avsnitt. Tanken var en plats per avsnitt. Sedan Sanna flyttade avsnitt 4 till klippans kant står 4 och 6 tre meter från varandra vid Klippan, och Stenbacken är ledig (se *Läget*).
 
 | # | Avsnitt | Plats i dalen | Kameran står vid | Varför just där |
 |---|---|---|---|---|
 | 1 | Dinon vill ha frukt | Stora ängen | 7 m | klar och godkänd, rörs inte |
 | 2 | Dinon sitter fast | Jättarnas stig | 74,5 m | fotspåren och gropen. Ingår inte i den här planen |
 | 3 | **Dinon gömmer sig** | **Skogsbrynet**, skogens högra kant | −2,5 m | gömställena finns där skogen börjar, och buskarna ritas på den öppna sidan |
-| 4 | **Dinorna gungar** | **Stenbacken**, luckan mellan stenhögarna | 107 m | stocken och stenarna hör hemma där, och himlen är öppen där gungan går upp |
+| 4 | **Dinorna gungar** | **Klippans kant**, mellan dammen och klippan | 43,5 m | Sannas val 24/12 bland tre (Stenbacken, framför grottan, klippans kant): dammen och vassen bakom rosa dinon, klippan bakom lilla, öppen himmel där kritan ritar |
 | 5 | **Dinon vill bada** | **Dammen** | 32 m | dammen finns redan, med fräkenväggen bakom och bäcken som fyller den |
 | 6 | **God natt, dinon** | **Klippan**, framför grottan | 49,5 m | marken är hård där, grottan är ett sovrum, och stenen tar kvällsljuset vackert |
 
@@ -38,7 +38,9 @@ Stillbilderna av de fyra platserna, med dinorna där avsnittet utspelar sig, lig
 - **Tas bort:** avsnittets egen dunge och den lösa palmen på ängen. **Behålls:** buskarna, löven, gräset och bladbakgrunden till närbilden 2:32.
 - **Ny bild (Flow):** gömpalmen, målad med skogsväggen som referens så att den hör till skogen. Buskarna är gjorda i ElevenLabs: läggs de bredvid skogsväggen och ser ut som en annan stil, görs de om i Flow.
 
-## 4. Dinorna gungar: Stenbacken
+## 4. Dinorna gungar: Stenbacken (ersatt av klippans kant)
+
+**Gäller inte längre.** Stenbacken byggdes först (107 m) och visades. Sanna valde sedan klippans kant, 43,5 m. Det som gäller står i `dinorna-gungar/README.md` under *Omgång 4: dalen*. Texten nedan är det första förslaget.
 
 | | |
 |---|---|
@@ -104,8 +106,30 @@ Stillbilderna av de fyra platserna, med dinorna där avsnittet utspelar sig, lig
 - Lilla dinons storlek. Dalen krymper henne till 0,84, avsnitten har sina egna mått.
 - Inga tuvor mellan 0,9 m bakom och 1,9 m framför dinorna.
 
-## Frågor till Sanna
+## Läget (24/12, sent)
 
-1. **Klippan eller skogsgläntan för God natt, dinon?** Förslaget är klippan.
-2. **Dammen:** får avsnittets damm ersätta dalens, och får bäcken vara torr i början?
-3. **Stillbilder före rendering**, eller direkt till hela filmer?
+Dalen är en delad plats (`window.DALEN`, se [`platser/README-dalen.md`](platser/README-dalen.md)). Varje avsnitts val och kontroller står i avsnittets README under *Omgång 4: dalen*.
+
+| # | Plats | Byggt | På feedbacksidan | Slås på med |
+|---|---|---|---|---|
+| 3 | Skogsbrynet, −2,5 m | alla 49 kameror i stillbild | `dinoland-3-dal` | `&dal` |
+| 4 | Klippans kant, 43,5 m | alla 61 kameror och hela filmen i liten storlek (`dinorna-gungar-dalen.mp4`) | `dinoland-4-dal` | standard, `&utandal` ger gamla platsen |
+| 5 | Dammen, 32 m | 48 stillbilder | `dinoland-5-dal` | `&dal` |
+| 6 | Klippan framför grottan, 46,3 m | alla 37 scener i stillbild, tre kvällsljus, ny kudde | `dinoland-6-dal` | `&dal` (kudden gäller även utan) |
+
+**Svaren på frågorna i byggena:**
+- **Dammen (5):** avsnittets damm gäller och dalens är gömd. Bäcken är en torr sandfåra fram till 1:57.
+- **Klippan (6):** byggd vid grottan som föreslaget. Dalen vrids ett kvarts varv runt sängen i akt 2 och 3.
+
+**Kvar att bestämma (Sanna):**
+1. **4 och 6 står på samma plats.** Antingen flyttar 6 till skogsgläntan, eller så får de dela Klippan (olika håll och olika ljus).
+2. **Hela filmer** för 3, 5 och 6 när stillbilderna är godkända.
+
+**Natten 24–25/12 (inte sett av Sanna än):** Sanna sover och har bett att arbetet går vidare utan godkännanden (via manager-sessionen). Valen jag tog åt henne:
+- **6 stannar vid grottan** och får sin förhandsvisning där. Skogsgläntan görs som ett ark stillbilder i de tre ljusen (`god-natt-dinon/st/dal-glantan-tre-ljus.jpg`), så att hon kan välja med bilder.
+- **3, 5 och 6 går vidare till hela filmer** i liten storlek (`<mapp>-dalen.mp4`, den gamla `-snabb.mp4` ligger kvar), med rörelsekontroll i 6 bilder per sekund och 5–6 bilder i 1920 × 1080. Avsnitt 4 får samma kontroller på sin film.
+- Inget committas, laddas upp till YouTube eller kostar krediter i natt. Introt ändras inte.
+
+**Inte kontrollerat i något avsnitt:** rörelsen (vind, vatten, klipp där fonden flyttas) utom i 4:s lilla film, och bilden i 1920 × 1080.
+
+**Git:** commit `13ee73154c` (kl. 23:05, en annan session) tog med halvfärdiga filer. I den versionen är kudden i 6 helt svart. Rättningen och de färdiga filerna ligger bara i arbetsmappen. Committa dem före en molnrendering.
