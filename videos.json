@@ -21837,5 +21837,40 @@
   "file": "produktion/da2/intro/dinoland-intro-pa-avsnitt-1.mp4",
   "status": "granska",
   "name": "Dinolands intro: Flygturen (på avsnitt 1)"
+ },
+ "dinoland-7": {
+  "stills": [
+   {
+    "label": "Bredvid Dinoland 1 (vänster)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-7-1224-1637-1.jpg"
+   },
+   {
+    "label": "1 Flygdinon bredvid rosa dinon",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-7-1224-1637-2.jpg"
+   },
+   {
+    "label": "2 Helbilden",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-7-1224-1637-3.jpg"
+   },
+   {
+    "label": "3 Högst upp i studsen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-7-1224-1637-4.jpg"
+   },
+   {
+    "label": "3 Nos mot näbb",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-7-1224-1637-5.jpg"
+   },
+   {
+    "label": "4 Skuggan på gräset",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-7-1224-1637-6.jpg"
+   },
+   {
+    "label": "5 Flyger lågt",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-7-1224-1637-7.jpg"
+   }
+  ],
+  "rendered": "2026-12-24 16:37 (stillbilder, inget animerat)",
+  "status": "granska",
+  "name": "Dinoland 7: Dinon och flygdinon (stillbildsprov)"
  }
 }
