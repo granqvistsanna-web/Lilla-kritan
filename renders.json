@@ -1,5 +1,5 @@
 {
- "at": 1798142015,
+ "at": 1798142030,
  "jobb": [
   {
    "text": "rendera-flod.sh",
@@ -7,14 +7,6 @@
    "koad": 1798139947,
    "start": 1798139947,
    "slut": 1798140751,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-en.mp4",
-   "vad": "render",
-   "koad": 1798140457,
-   "start": 1798140533,
-   "slut": 1798140551,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798141889,
-   "start": 1798141950
+   "start": 1798141950,
+   "slut": 1798142030,
+   "kod": 101
   },
   {
    "text": "produktion/da2/platser",
