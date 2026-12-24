@@ -1,5 +1,5 @@
 {
- "at": 1798154706,
+ "at": 1798154711,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh --de",
@@ -7,14 +7,6 @@
    "koad": 1798152682,
    "start": 1798153179,
    "slut": 1798153334,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig/bild-dal.mp4",
-   "vad": "render",
-   "koad": 1798152707,
-   "start": 1798153265,
-   "slut": 1798153283,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
    "koad": 1798153254,
-   "start": 1798154638
+   "start": 1798154638,
+   "slut": 1798154710,
+   "kod": 0
   },
   {
    "text": "prov.mjs",
