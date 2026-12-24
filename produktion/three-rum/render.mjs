@@ -7,6 +7,7 @@
 //   node render.mjs <scenmapp> --snabb                  -> förhandsvisning 960×540, 15 fps (LK_FPS=30 före kommandot ger 30 fps, när en dans ska bedömas)
 //   node render.mjs <scenmapp> --en                     -> engelska: sidan får ?en, filerna -en (<scen>-en.mp4, -en-effekter.wav, stills-en/)
 //   node render.mjs <scenmapp> --fran 2 --till 4 [--ut fil.mp4] [--langd] [--bara-ljud] [--tider] [--fraga 'lucka=5&del=slut']   (för verktyg/render-delat.mjs)
+//   LK_KODA=1 node render.mjs …                         -> filmen kodas inne i sidan (koda-i-sidan.js), utan en skärmbild per ruta: hela filmer ca 3× fortare på Macen, samma bild. Av från början.
 // Sidan sätter window.ready (promise), window.seek(t) (promise, ritar bildrutan för tiden t) och window.DURATION.
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
@@ -33,8 +34,10 @@ const FPS = +process.env.LK_FPS || (snabb ? 15 : 30), VY = /\bshort\b/.test(FRAG
 const KOD = snabb ? ['-preset', 'veryfast', '-crf', '23'] : ['-preset', 'medium', '-crf', '18'];
 const VIDEO = process.platform === 'darwin' ? ['-c:v', 'h264_videotoolbox', '-b:v', snabb ? '4M' : '14M'] : ['-c:v', 'libx264', ...KOD];   // Macens hårdvarukodare, ca 2× fortare (prov på 006, 2026-12-05); molnet (Linux) kör x264
 
+let tagEmot;   // LK_KODA=1: tar emot den kodade filmen från sidan
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
 const server = createServer(async (req, res) => {
+  if (req.method === 'POST' && tagEmot) { for await (const d of req) await tagEmot(d); res.end(); return; }   // LK_KODA: de kodade rutorna
   try { const fil = join(ROT, decodeURIComponent(new URL(req.url, 'http://x').pathname)), data = await readFile(fil);
     res.writeHead(200, { 'Content-Type': TYP[extname(fil)] || 'application/octet-stream' }); res.end(data); }
   catch { console.error('saknas:', req.url); res.writeHead(404); res.end(); }
@@ -112,17 +115,30 @@ else if (baraLjud) { console.log(await effektWav());
   console.log(files.length > 1 ? join(STILLS, 'sheet.jpg') : files[0]);
 } else {
   const ljudIn = UT ? ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'] : ['-ss', fran, '-i', await effektWav()];   // bitarna (--ut) är stumma: render-delat lägger på wav:en
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', FPS, '-i', '-',
+  const KODA = process.env.LK_KODA === '1';
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', ...(KODA ? ['-f', 'h264', '-r', FPS] : ['-f', 'image2pipe', '-framerate', FPS]), '-i', '-',   // -r: -framerate räcker inte för rå h264
+   
     ...ljudIn, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '128k', '-t', till - fran,
-    ...VIDEO, '-pix_fmt', 'yuv420p', '-movflags', '+faststart', ut].map(String), { stdio: ['pipe', 'inherit', 'inherit'] });
+    ...(KODA ? ['-c:v', 'copy'] : [...VIDEO, '-pix_fmt', 'yuv420p']), '-movflags', '+faststart', ut].map(String), { stdio: ['pipe', 'inherit', 'inherit'] });
   const n0 = Math.round(fran * FPS), n1 = Math.round(till * FPS), t0 = Date.now();
   await seek(n0 / FPS); await p.waitForTimeout(300);   // uppvärmning: texturer och shaders klara före första rutan
-  for (let f = n0; f < n1; f++) {
+  const skriv = d => ff.stdin.write(d) || new Promise(r => ff.stdin.once('drain', r));
+  if (KODA) { tagEmot = skriv;
+    // de stillastående div:arna (vinjett, papper) en gång, var för sig på genomskinligt; blandningen läggs på i koda-i-sidan.js
+    const fast = {}, antal = await p.evaluate(() => [...document.body.children].filter(e => e.tagName === 'DIV').map((e, i) => e.dataset.koda = i + 1).length);
+    for (let k = 1; k <= antal; k++) { const s = await p.addStyleTag({ content: `html, body { background: transparent !important } body > * { visibility: hidden !important } body > [data-koda="${k}"] { visibility: visible !important; mix-blend-mode: normal !important }` });
+      fast[k] = 'data:image/png;base64,' + (await p.screenshot({ omitBackground: true })).toString('base64'); await s.evaluate(e => e.remove()); }
+    await p.exposeFunction('__skarm', async () => 'data:image/png;base64,' + (await p.screenshot()).toString('base64'));
+    const varst = await p.evaluate(a => import('/produktion/three-rum/koda-i-sidan.js').then(m => m.koda(a)), { fast, n0, n1, fps: FPS, bitrate: snabb ? 4e6 : 14e6 });
+    console.error(`kodat i sidan: ${n1 - n0} rutor på ${((Date.now() - t0) / 1000).toFixed(1)} s, största medelfel mot skärmbild ${varst.toFixed(2)}/255`);
+  } else for (let f = n0; f < n1; f++) {
     await seek(f / FPS); const bild = await p.screenshot({ type: 'jpeg', quality: snabb ? 85 : 93 });
-    if (!ff.stdin.write(bild)) await new Promise(r => ff.stdin.once('drain', r));
+    await skriv(bild);
     if ((f - n0) % 60 === 0) console.error(`ruta ${f - n0}/${n1 - n0}, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   }
   ff.stdin.end(); await new Promise(r => ff.on('close', r));
+  if (KODA) { const [antal, langd] = execFileSync('ffprobe', ['-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets,duration', '-of', 'default=nk=1:nw=1', ut], { encoding: 'utf8' }).trim().split('\n').map(Number).sort((x, y) => y - x);
+    if (antal !== n1 - n0 || Math.abs(langd - antal / FPS) > 0.05) throw new Error(`LK_KODA: ${antal} rutor, ${langd} s, väntade ${n1 - n0} rutor. Rendera utan LK_KODA`); }
   console.log(`${ut}, ${(n1 - n0) / FPS} s`);
 }
 await b.close();

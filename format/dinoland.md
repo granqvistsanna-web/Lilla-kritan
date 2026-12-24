@@ -197,6 +197,16 @@ bash produktion/da2/stenar-till-frukten/rendera-hel.sh
 ```
 Ändra aldrig `index.html` medan en rendering går. Är bara en kort bit ändrad: rendera den delen och foga ihop igen.
 
+**Snabb rendering av Dinoland 2–6** (kodning i sidan, Sanna 2026-12-24: *"Use page encoding"*). Samma three.js-scen och samma bild, men filmen kodas i webbläsaren i stället för med en skärmbild per ruta. Hel film i 1080p på 2–3,5 minuter på en full dator (dagens metod drygt 6):
+```bash
+LK_KODA=1 bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/da2/<film> --fraga rost --ut /hel/sökväg.mp4
+```
+- **En feedbackfix:** ändra i `film.js` och kör `LK_KODA=1 bash produktion/da2/<film>/rendera-snabb.sh`, som också lägger på ljudet och kortet. Ingen export och ingen Rust behövs.
+- Raden ovan ger bara bilden i 1080p. `--fran 60 --till 75` ger en bit, `--de`, `--en` och `--pl` språket (språken är inte provade med kodningen än). Ljudet ligger i `<film>-effekter.wav`, nivån står i `rendera-snabb.sh`.
+- **Den kontrollerar sig själv:** var 10:e sekund mot en riktig skärmbild, och antalet rutor till sist. Stannar den med ett fel: kör samma rad utan `LK_KODA=1`.
+- Mätningar och fallgropar: `produktion/da2/fframes-logg.md`.
+- Nya Dinolandfilmer byggs i fframes.
+
 **Kontroll före varje visning:**
 - `qa-film.sh`: längd, ljudnivå, svart, stillastående mer än 3 s, tystnad.
 - Repliker som går i varandra, ur ljudplanen (`window.LJUD` och filernas längd).
