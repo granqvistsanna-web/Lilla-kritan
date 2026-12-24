@@ -2,7 +2,7 @@
 
 **Schemalagd på YouTube 3 jan 2027 kl. 17:00:** https://youtu.be/kVyVM36b1So (uppladdad 2026-12-24).
 
-Den första uppladdningen (17 dec, `lU6zYVyQ-cc`) avbröts för att kanalen inte var verifierad. Den ligger kvar som misslyckad i Studio tills Sanna säger att den får raderas. Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `zima-mix-pl.mp4` (20:24, 1080p, −14,8 LUFS). Miniatyr: `thumbnail/miniatyr-bok-pl.png` (18 dec 2026, bokmallen, rad `zima-mix-pl` i `verktyg/miniatyr-bok.html`; inte granskad av Sanna).
+Den första uppladdningen (17 dec, `lU6zYVyQ-cc`) avbröts för att kanalen inte var verifierad. Den raderades 24 dec 2026 efter Sannas ja. Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `zima-mix-pl.mp4` (20:24, 1080p, −14,8 LUFS). Miniatyr: `thumbnail/miniatyr-bok-pl.png` (18 dec 2026, bokmallen, rad `zima-mix-pl` i `verktyg/miniatyr-bok.html`; inte granskad av Sanna).
 
 Byggd 17 dec 2026 med `satt-ihop.sh` (ordningen i `delar.sh`): de fyra polska vinterböckerna 064, 072, 073 och 066 (slutrenderade), klippta efter kaninens sista *Pa, pa!*, med *Zgadnij: sanki*, pusslet *śnieżynka*, *Zgadnij: bałwanek* och pusslet *rękawiczka* emellan (nya repliker med Julia 16/12), 066 hel med bokens slutmusik, sedan Subskrybuj-kortet. Skarvarna avlyssnade med whisper: varje hej då hörs helt. Ingen polsktalande har lyssnat.
 

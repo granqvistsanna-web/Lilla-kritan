@@ -64,7 +64,7 @@ Sanna 23/12: *"from planned videos i dont want to upload just gissateckningen 1 
 ### Kontroll i Studio natten till 24/12 (bara läst)
 
 - **Inget i avsnitt 2 ligger uppe än**, och alla föreslagna tider är lediga på alla fyra kanaler.
-- **Zimowe bajki:** den gamla uppladdningen (`lU6zYVyQ-cc`) ligger kvar i Studio på 3 jan 17:00 men är misslyckad: *"Bearbetningen avbröts. Videon är för lång."* Filmen måste laddas upp på nytt. Radera den gamla först efter Sannas ja.
+- **Zimowe bajki:** den misslyckade gamla uppladdningen (`lU6zYVyQ-cc`, *"Videon är för lång"*) är raderad 24/12 efter Sannas ja. Den nya (https://youtu.be/kVyVM36b1So) är färdigbearbetad och schemalagd 3 jan 17:00, kontrollerat efter raderingen.
 - **Mała Kredka är verifierad:** *Funktioner på mellannivå* (videor över 15 min, egna miniatyrer) är Aktiverad. *Avancerade funktioner* (fler uppladdningar per dygn) är inte påslagna.
 - **Guess the Sound v2:** den äldre *Guess the Animal Sound!* är offentlig sedan 21/12 (https://youtu.be/Hu53ZnAEX5k, 11:24) och får vara kvar. Den nya är en annan film med en annan titel.
 - **040-en Christmas Bedtime** (`fZjfybrk-eo`): Privat, inget datum, har aldrig varit offentlig. Enligt `avsnitt/040-…/film/qa-en-rapport.md` är det dessutom versionen före stjärnfixen den 5/12, så den ska laddas upp på nytt om den ska ut.
