@@ -1,5 +1,5 @@
 {
- "at": 1798138273,
+ "at": 1798138276,
  "jobb": [
   {
    "text": "klar-inne.sh",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/",
    "vad": "kort bit",
-   "koad": 1798138272
+   "koad": 1798138272,
+   "start": 1798138272
   }
  ]
 }
