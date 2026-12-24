@@ -1,5 +1,5 @@
 {
- "at": 1798083016,
+ "at": 1798083018,
  "jobb": [
   {
    "text": "slutkoll.sh",
@@ -125,6 +125,12 @@
    "start": 1798083013,
    "slut": 1798083016,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
+   "vad": "render",
+   "koad": 1798083016,
+   "start": 1798083016
   }
  ]
 }
