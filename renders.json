@@ -1,5 +1,5 @@
 {
- "at": 1798074486,
+ "at": 1798074518,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -132,6 +132,11 @@
    "vad": "kort bit",
    "koad": 1798074380,
    "start": 1798074485
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-snabb.mp4",
+   "vad": "render",
+   "koad": 1798074517
   }
  ]
 }
