@@ -1,14 +1,6 @@
 {
- "at": 1798155573,
+ "at": 1798155621,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798153034,
-   "start": 1798154313,
-   "slut": 1798154371,
-   "kod": 0
-  },
   {
    "text": "avsnitt/115-algens-vecka/film/algens-vecka-snabb.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
    "koad": 1798154589,
-   "start": 1798155447
+   "start": 1798155447,
+   "slut": 1798155620,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
