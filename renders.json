@@ -1,5 +1,5 @@
 {
- "at": 1798101150,
+ "at": 1798101152,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -122,7 +122,8 @@
   {
    "text": "ordtid.sh",
    "vad": "render",
-   "koad": 1798100113
+   "koad": 1798100113,
+   "start": 1798101151
   },
   {
    "text": "ord3d.sh",
