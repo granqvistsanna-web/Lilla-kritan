@@ -1,14 +1,6 @@
 {
- "at": 1798088718,
+ "at": 1798088721,
  "jobb": [
-  {
-   "text": "avsnitt/059-raven-plockar-blabar/scener/skogen --de",
-   "vad": "render",
-   "koad": 1798087746,
-   "start": 1798087746,
-   "slut": 1798087753,
-   "kod": 0
-  },
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet --de",
    "vad": "render",
    "koad": 1798088716,
-   "start": 1798088716
+   "start": 1798088716,
+   "slut": 1798088721,
+   "kod": 0
   }
  ]
 }
