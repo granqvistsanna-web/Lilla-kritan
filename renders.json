@@ -1,5 +1,5 @@
 {
- "at": 1798113557,
+ "at": 1798113566,
  "jobb": [
   {
    "text": "ord.sh",
@@ -192,6 +192,11 @@
    "text": "job2.sh --de",
    "vad": "render",
    "koad": 1798113556
+  },
+  {
+   "text": "avsnitt/059-raven-plockar-blabar/film/satt-ihop.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1798113565
   }
  ]
 }
