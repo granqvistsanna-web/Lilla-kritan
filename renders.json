@@ -1,5 +1,5 @@
 {
- "at": 1798154572,
+ "at": 1798154587,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
-   "koad": 1798153232
+   "koad": 1798153232,
+   "start": 1798154587
   },
   {
    "text": "produktion/da2/dinorna-gungar",
