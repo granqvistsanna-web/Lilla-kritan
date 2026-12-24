@@ -1,5 +1,5 @@
 {
- "at": 1798125561,
+ "at": 1798125567,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -8,14 +8,6 @@
    "start": 1798123137,
    "slut": 1798123367,
    "kod": 0
-  },
-  {
-   "text": "film-ff2.sh",
-   "vad": "sätter ihop",
-   "koad": 1798123218,
-   "start": 1798123233,
-   "slut": 1798123233,
-   "kod": 1
   },
   {
    "text": "film-ff2.sh",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4",
    "vad": "render",
    "koad": 1798124628,
-   "start": 1798125531
+   "start": 1798125531,
+   "slut": 1798125566,
+   "kod": 0
   },
   {
    "text": "film-ff2.sh",
