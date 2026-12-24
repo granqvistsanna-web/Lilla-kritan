@@ -1,5 +1,5 @@
 {
- "at": 1798101933,
+ "at": 1798101939,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -177,6 +177,11 @@
    "text": "job1.sh",
    "vad": "render",
    "koad": 1798101804
+  },
+  {
+   "text": "verkstad.mjs",
+   "vad": "render",
+   "koad": 1798101938
   }
  ]
 }
