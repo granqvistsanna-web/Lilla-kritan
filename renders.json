@@ -1,5 +1,5 @@
 {
- "at": 1798128354,
+ "at": 1798128356,
  "jobb": [
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/fframes",
@@ -151,6 +151,11 @@
    "text": "kolla.sh",
    "vad": "render",
    "koad": 1798128316
+  },
+  {
+   "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-de.mp4",
+   "vad": "render",
+   "koad": 1798128353
   }
  ]
 }
