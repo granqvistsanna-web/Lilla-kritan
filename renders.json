@@ -1,5 +1,5 @@
 {
- "at": 1798130537,
+ "at": 1798130699,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
@@ -132,6 +132,11 @@
    "vad": "sätter ihop",
    "koad": 1798130472,
    "start": 1798130472
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten/fframes",
+   "vad": "render",
+   "koad": 1798130698
   }
  ]
 }
