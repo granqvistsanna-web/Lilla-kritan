@@ -1,5 +1,5 @@
 {
- "at": 1798080966,
+ "at": 1798080967,
  "jobb": [
   {
    "text": "dela-b.sh",
@@ -125,6 +125,12 @@
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet",
    "vad": "render",
    "koad": 1798080766
+  },
+  {
+   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1798080965,
+   "start": 1798080965
   }
  ]
 }
