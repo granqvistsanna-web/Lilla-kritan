@@ -1,5 +1,5 @@
 {
- "at": 1798156606,
+ "at": 1798156626,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
@@ -7,14 +7,6 @@
    "koad": 1798153441,
    "start": 1798154704,
    "slut": 1798155433,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798154390,
-   "start": 1798155128,
-   "slut": 1798155247,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798155963,
-   "start": 1798156595
+   "start": 1798156595,
+   "slut": 1798156625,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
