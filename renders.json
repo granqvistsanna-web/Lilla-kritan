@@ -1,14 +1,6 @@
 {
- "at": 1798088874,
+ "at": 1798088886,
  "jobb": [
-  {
-   "text": "qa-uttal.py",
-   "vad": "render",
-   "koad": 1798088027,
-   "start": 1798088027,
-   "slut": 1798088052,
-   "kod": 0
-  },
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798088873,
-   "start": 1798088873
+   "start": 1798088873,
+   "slut": 1798088886,
+   "kod": 0
   }
  ]
 }
