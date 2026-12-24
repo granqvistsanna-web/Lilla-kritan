@@ -1,5 +1,5 @@
 {
- "at": 1798085897,
+ "at": 1798085899,
  "jobb": [
   {
    "text": "avsnitt/053-leoparden-stadar/scener/sovrummet/rader.json",
@@ -130,6 +130,12 @@
    "start": 1798085813,
    "slut": 1798085897,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken",
+   "vad": "render",
+   "koad": 1798085897,
+   "start": 1798085897
   }
  ]
 }
