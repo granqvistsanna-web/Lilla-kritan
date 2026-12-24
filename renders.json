@@ -1,5 +1,5 @@
 {
- "at": 1798101708,
+ "at": 1798101719,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -29,14 +29,6 @@
    "start": 1798101678,
    "slut": 1798101698,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798099641,
-   "start": 1798099642,
-   "slut": 1798100825,
-   "kod": 143
   },
   {
    "text": "ljud.sh",
@@ -161,7 +153,8 @@
   {
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
-   "koad": 1798101568
+   "koad": 1798101568,
+   "start": 1798101719
   },
   {
    "text": "job1.sh",
@@ -181,7 +174,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1798101706,
-   "start": 1798101706
+   "start": 1798101706,
+   "slut": 1798101719,
+   "kod": 0
   }
  ]
 }
