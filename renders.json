@@ -1,5 +1,5 @@
 {
- "at": 1798131603,
+ "at": 1798131605,
  "jobb": [
   {
    "text": "klar-inne.sh",
@@ -120,6 +120,12 @@
    "start": 1798131379,
    "slut": 1798131393,
    "kod": 0
+  },
+  {
+   "text": "klar-inne.sh",
+   "vad": "sätter ihop",
+   "koad": 1798131603,
+   "start": 1798131603
   }
  ]
 }
