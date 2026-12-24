@@ -1,5 +1,5 @@
 {
- "at": 1798114392,
+ "at": 1798114420,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -55,14 +55,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798101389
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "förhandsvisning",
-   "koad": 1798101568,
-   "start": 1798101719,
-   "slut": 1798101781,
-   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
@@ -191,7 +183,9 @@
    "text": "avsnitt/059-raven-plockar-blabar",
    "vad": "render",
    "koad": 1798114272,
-   "start": 1798114272
+   "start": 1798114272,
+   "slut": 1798114419,
+   "kod": 0
   },
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener --de",
