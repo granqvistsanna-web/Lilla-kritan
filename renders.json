@@ -1,14 +1,6 @@
 {
- "at": 1798091100,
+ "at": 1798091168,
  "jobb": [
-  {
-   "text": "bas2.mjs",
-   "vad": "render",
-   "koad": 1798089101,
-   "start": 1798089101,
-   "slut": 1798089105,
-   "kod": 0
-  },
   {
    "text": "bas2.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/055-raven-borstar-tanderna/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798091098,
-   "start": 1798091098
+   "start": 1798091098,
+   "slut": 1798091168,
+   "kod": 0
   }
  ]
 }
