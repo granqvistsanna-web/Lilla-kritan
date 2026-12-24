@@ -1,5 +1,5 @@
 {
- "at": 1798126959,
+ "at": 1798126990,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -120,6 +120,11 @@
    "start": 1798126949,
    "slut": 1798126959,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/platser",
+   "vad": "förhandsvisning",
+   "koad": 1798126990
   }
  ]
 }
