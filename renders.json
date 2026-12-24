@@ -1,5 +1,5 @@
 {
- "at": 1798087101,
+ "at": 1798087106,
  "jobb": [
   {
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
@@ -8,14 +8,6 @@
    "start": 1798086053,
    "slut": 1798086354,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken",
-   "vad": "render",
-   "koad": 1798085707,
-   "start": 1798085722,
-   "slut": 1798085813,
-   "kod": 0
   },
   {
    "text": "avsnitt/059-raven-plockar-blabar",
@@ -125,7 +117,9 @@
    "text": "ord.sh",
    "vad": "render",
    "koad": 1798087099,
-   "start": 1798087099
+   "start": 1798087099,
+   "slut": 1798087105,
+   "kod": 0
   }
  ]
 }
