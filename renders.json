@@ -1,5 +1,5 @@
 {
- "at": 1798070652,
+ "at": 1798070654,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -147,6 +147,11 @@
    "vad": "sätter ihop",
    "koad": 1798070608,
    "start": 1798070608
+  },
+  {
+   "text": "produktion/da2/dinorna-gungar",
+   "vad": "kort bit",
+   "koad": 1798070652
   }
  ]
 }
