@@ -1,5 +1,5 @@
 {
- "at": 1798073439,
+ "at": 1798073452,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -68,7 +68,8 @@
   {
    "text": "avsnitt/105-blunda-blunda/fframes",
    "vad": "render",
-   "koad": 1798072410
+   "koad": 1798072410,
+   "start": 1798073452
   },
   {
    "text": "okänt jobb",
