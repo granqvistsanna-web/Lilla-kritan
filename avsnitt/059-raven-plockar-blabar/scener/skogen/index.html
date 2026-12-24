@@ -93,7 +93,7 @@ const KORG_DETALJ = ['M215 485 C215 412 805 412 805 485 C805 552 215 552 215 487
 const PALL_DETALJ = ['M32 300 C130 304 250 304 350 300', 'M360 96 C480 100 630 100 748 94'];
 
 let LF, L, G, BLINKA, BK, PK, TT = 0, ZOOM = 1, RAD = [], RR = {}, ROSTER = [], ORD = {}, DURATION = 0;
-const PL = new URLSearchParams(location.search).has('pl'), EN = PL || new URLSearchParams(location.search).has('en'), X = PL ? '-pl' : EN ? '-en' : '';   // ?pl: polska (2026-12-24), rader-pl.json och -pl-ljud; ?en: engelska (rader-en.json, Shannys röst, rävens engelska hej/hej då), 2026-12-04
+const PL = new URLSearchParams(location.search).has('pl'), DE = new URLSearchParams(location.search).has('de'), EN = PL || DE || new URLSearchParams(location.search).has('en'), X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // ?pl: polska (2026-12-24), rader-pl.json och -pl-ljud; ?de: tyska på samma sätt; ?en: engelska (rader-en.json, Shannys röst, rävens engelska hej/hej då), 2026-12-04
 let T_RIT, T_K, T_P, KORG_STORA, STEG1, STEG2, FLYG = [], HAND = [], KORGN = [];
 const LN = n => ROSTER[n - 1][1];
 const M = (id, n) => RR[id].malin.find(x => x[0] === n)[1];

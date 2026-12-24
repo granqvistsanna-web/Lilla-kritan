@@ -15,7 +15,7 @@ const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../',
 const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/raven-plockar-blabar/';
 // scenens tider (grind 6): scener/skogen/rader.json
 await mkdir(HÄR + '../scener/skogen', { recursive: true });
-// EN=1 eller PL=1 node …/bygg.mjs: bara rader-en.json / rader-pl.json (engelska versionen), inga stillbilder eller tabeller. Djurljud med en engelsk fil
+// EN=1, PL=1 eller DE=1 node …/bygg.mjs: bara rader-en.json / -pl.json / -de.json (språkversionen), inga stillbilder eller tabeller. Djurljud med en engelsk fil
 // (effekter/<familj>-en/, samma filnamn: rävens hej och hej då) byts till den. Ordtiderna (ORD) läser scenen ur rader.mjs.
 const enLjud = ljud => ljud && ljud.map(([f, ...r]) => [f && existsSync(EFF + f.replace('/', X + '/') + '.m4a') ? f.replace('/', X + '/') : f, ...r]);
 await writeFile(HÄR + `../scener/skogen/rader${X}.json`, JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud: EN ? enLjud(ljud) : ljud })), ROST }));
