@@ -27251,9 +27251,10 @@
   "sec": -1,
   "tags": [],
   "note": "any ideas to add more motion to items when they come alive overall",
-  "fixed": false,
+  "fixed": true,
   "at": 1798055106018,
-  "render": "2026-12-23 13:10 (Musiken under är 2,5 dB starkare i hela mixen. \"I wonder\" är bytt: \"Hmm, what could it be?\" (0:55, 4:57), \"Can you guess?\" (2:09), \"What do you think it is?\" (3:48).)"
+  "render": "2026-12-23 13:10 (Musiken under är 2,5 dB starkare i hela mixen. \"I wonder\" är bytt: \"Hmm, what could it be?\" (0:55, 4:57), \"Can you guess?\" (2:09), \"What do you think it is?\" (3:48).)",
+  "fixedAt": 1798074738621
  },
  "p8s3kapinpmy0jne84": {
   "ep": "108",
@@ -27533,9 +27534,10 @@
   "sec": 101,
   "tags": [],
   "note": "better line here",
-  "fixed": false,
+  "fixed": true,
   "at": 1798063009426,
-  "render": "2026-12-23 13:07 (Musiken under är 2,5 dB starkare i hela mixen. Allt annat är som förut.)"
+  "render": "2026-12-23 13:07 (Musiken under är 2,5 dB starkare i hela mixen. Allt annat är som förut.)",
+  "fixedAt": 1798074738621
  },
  "94oy6zk4rsmy0oarrx": {
   "ep": "MIX-gissa-ljudet-musikinstrument",
@@ -27543,9 +27545,10 @@
   "sec": 136,
   "tags": [],
   "note": "improve animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1798063022877,
-  "render": "2026-12-23 13:07 (Musiken under är 2,5 dB starkare i hela mixen. Allt annat är som förut.)"
+  "render": "2026-12-23 13:07 (Musiken under är 2,5 dB starkare i hela mixen. Allt annat är som förut.)",
+  "fixedAt": 1798074738621
  },
  "b34xf9ed85my0obb12": {
   "ep": "MIX-gissa-ljudet-musikinstrument",
@@ -27553,9 +27556,10 @@
   "sec": -1,
   "tags": [],
   "note": "improve animation s of instrument playing music overall",
-  "fixed": false,
+  "fixed": true,
   "at": 1798063047830,
-  "render": "2026-12-23 13:07 (Musiken under är 2,5 dB starkare i hela mixen. Allt annat är som förut.)"
+  "render": "2026-12-23 13:07 (Musiken under är 2,5 dB starkare i hela mixen. Allt annat är som förut.)",
+  "fixedAt": 1798074738621
  },
  "sd7a2r2c8kmy0obwg2": {
   "ep": "ABC-v3",
