@@ -1,5 +1,5 @@
 {
- "at": 1798126901,
+ "at": 1798126905,
  "jobb": [
   {
    "text": "film-ff2.sh",
@@ -7,14 +7,6 @@
    "koad": 1798125311,
    "start": 1798125537,
    "slut": 1798126476,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "render",
-   "koad": 1798126312,
-   "start": 1798126327,
-   "slut": 1798126347,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798126897,
-   "start": 1798126898
+   "start": 1798126898,
+   "slut": 1798126904,
+   "kod": 0
   }
  ]
 }
