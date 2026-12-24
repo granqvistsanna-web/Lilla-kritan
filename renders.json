@@ -1,5 +1,5 @@
 {
- "at": 1798082242,
+ "at": 1798082246,
  "jobb": [
   {
    "text": "dela-b.sh",
@@ -129,7 +129,8 @@
   {
    "text": "avsnitt/029-leoparden-plockar-applen",
    "vad": "render",
-   "koad": 1798082186
+   "koad": 1798082186,
+   "start": 1798082246
   }
  ]
 }
