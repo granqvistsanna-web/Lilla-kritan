@@ -1,5 +1,5 @@
 {
- "at": 1798126920,
+ "at": 1798126923,
  "jobb": [
   {
    "text": "film-ff2.sh",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-en.mp4",
    "vad": "render",
-   "koad": 1798126919
+   "koad": 1798126919,
+   "start": 1798126919
   }
  ]
 }
