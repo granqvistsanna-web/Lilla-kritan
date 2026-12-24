@@ -27207,9 +27207,10 @@
   "sec": 126,
   "tags": [],
   "note": "add nostrils, check eyes, mouth and noses all animals",
-  "fixed": false,
+  "fixed": true,
   "at": 1798054971447,
-  "render": "2026-12-23 13:15 (Fordonen (6:10–9:40) frågar nu med 'vad': 'Hör du? Vad är det?' och 'Hmm … vad låter så?'. Djuren har kvar 'vem'.)"
+  "render": "2026-12-23 13:15 (Fordonen (6:10–9:40) frågar nu med 'vad': 'Hör du? Vad är det?' och 'Hmm … vad låter så?'. Djuren har kvar 'vem'.)",
+  "fixedAt": 1798073698239
  },
  "n36sohmsa5my0jj6dq": {
   "ep": "MIX-gissa-ljudet-hemma",
