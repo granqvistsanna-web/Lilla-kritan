@@ -3,7 +3,7 @@
 <!-- nattrapport -->
 ## Nattrapport, natten till 25 december 2026
 
-**Läget kl. 00.05 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
+**Läget kl. 00.06 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
 
 **Titlarna på de 33 nya tyska och polska filmerna är godkända av dig,** skrivet av dig i miniatyrsessionen den 24 december: *"Jag godkänner titlarna på de 33 nya tyska och polska filmerna. Ta bort "Titel inte beslutad" i youtube.md-filerna och miniatyrmallarna och uppdatera listan och kontrollistorna."* Bilden till 091 godkände du där samma kväll med *"Godkänn"*. De engelska och svenska titlarna nedan har du inte sett.
 
@@ -52,6 +52,14 @@ Extrakontrollen av de polska och tyska filmerna i språk A hittade detta, och ja
 Kapitlen slogs ihop för att YouTube kräver minst 10 sekunder per kapitel.
 
 **Att titta på:** miniatyren till 061 Tvättbjörnen bygger i sanden visar ett sandslott, men inget slott byggs i filmen. Bilden är samma på alla språk och är inte ändrad.
+
+**Äldre texter med kapitel under 10 sekunder.** Då visar YouTube troligen inga kapitel alls. De flesta är redan publicerade, så jag har inte ändrat dem:
+
+- Svenska: 005, 007, 011, 034, 035, 049, 052, 053, 054, 064, 065, 068, 072, 073, 080, 083 (och 113, som inte är klar)
+- Engelska: 003, 004, 019, 042, 047, 062, 068
+- Tyska: 069
+
+Rättningen är att slå ihop två kapitel i varje text och klistra in den nya beskrivningen i YouTube Studio.
 
 ### Val gjorda åt Sanna, inte sedda av henne
 
