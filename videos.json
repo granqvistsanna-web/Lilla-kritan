@@ -19315,12 +19315,21 @@
   "youtube": "https://youtu.be/5d4-cbzZPnU"
  },
  "MIX-gissa-ljudet-v2": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-1224-0037.mp4",
   "duration": 594.6,
-  "rendered": "2026-12-24 00:37 (musen, fåret och katten har två ögon, kattens och musens ögon längre isär)",
+  "rendered": "2026-12-24 01:53",
   "file": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
   "status": "granska",
-  "name": "Gissa ljudet v2: djur och fordon"
+  "name": "Gissa ljudet v2: djur och fordon",
+  "stills": [
+   {
+    "label": "Alla tolv djuren, före och efter",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-1224-0153-1.png"
+   },
+   {
+    "label": "Förslag, inte i filmen: två ögon på kon, hästen, hönan och ankan",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-1224-0153-2.png"
+   }
+  ]
  },
  "MIX-gissa-ljudet-hemma": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-hemma-1224-0125.mp4",
