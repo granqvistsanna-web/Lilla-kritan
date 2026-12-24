@@ -1,0 +1,47 @@
+{
+ "busk1": {
+  "prompt": "One tiny cute low bush made of only nine or ten big rounded leaves: a small round tuft, a bit wider than tall (about 1.6 to 1). Different leaf arrangement from a big bush: leaves fan out from the bottom middle like a rosette, three light fresh green leaves standing up at the top, medium green leaves to the sides, two dark cool green leaves low at the front. Leaf shape, painted shading, darker middle line, thin darker green crayon contour and colours exactly like the separate leaves in the reference image. Soft wax crayon texture, hand-made picture book look, dense with no gaps to see through. Seen straight from the side at eye level, flat bottom edge, no flowers, no berries, no text, no characters, no animals. Isolated on a plain pure white background with empty space all around, nothing cropped, no ground, no cast shadow.",
+  "bilder": [
+   "produktion/da2/dinon-gommer-sig/bilder/original/lov.png"
+  ],
+  "format": "4:3"
+ },
+ "busk2": {
+  "prompt": "One long low wide bush, more than twice as wide as tall (about 2.3 to 1), with a softly bumpy, almost level top. It is the bigger relative of the bush in the first reference image: same leaf shapes, same leaf size in relation to the drawing hand, same colours, same crayon contour. Same wax crayon hand as the palm in the reference image: large soft rounded overlapping leaves in layers, each leaf with gentle painted volume and one darker middle line, thin darker green crayon contour. Colours exactly like the palm leaves: deep cool leaf green (#4f8a5c) low and in the shadows between leaves, lighter fresh green (#7fbf72) on the leaves at the top where the light falls. Rich, cosy and full, hand-made picture book look. Seen straight from the side at eye level, flat bottom edge, no gaps to see through, no flowers, no berries, no trunk, no text, no characters, no animals. Isolated on a plain pure white background with empty space all around, nothing cropped, no ground, no grass, no cast shadow.",
+  "bilder": [
+   "produktion/da2/dinon-gommer-sig/bilder/original/busk1.png",
+   "produktion/da2/stenar-till-frukten/kritig/palm.png"
+  ],
+  "format": "16:9"
+ },
+ "busk3": {
+  "prompt": "One very big tall round bush, about 1.5 times as wide as tall, with three large soft bumps at the top, friendly and cosy, made of many leaves. It is the bigger relative of the bush in the first reference image: same leaf shapes, same leaf size in relation to the drawing hand, same colours, same crayon contour. Same wax crayon hand as the palm in the reference image: large soft rounded overlapping leaves in layers, each leaf with gentle painted volume and one darker middle line, thin darker green crayon contour. Colours exactly like the palm leaves: deep cool leaf green (#4f8a5c) low and in the shadows between leaves, lighter fresh green (#7fbf72) on the leaves at the top where the light falls. Rich, cosy and full, hand-made picture book look. Seen straight from the side at eye level, flat bottom edge, no gaps to see through, no flowers, no berries, no trunk, no text, no characters, no animals. Isolated on a plain pure white background with empty space all around, nothing cropped, no ground, no grass, no cast shadow.",
+  "bilder": [
+   "produktion/da2/dinon-gommer-sig/bilder/original/busk1.png",
+   "produktion/da2/stenar-till-frukten/kritig/palm.png"
+  ],
+  "format": "3:2"
+ },
+ "lov": {
+  "prompt": "Six separate single leaves spread out in two rows of three with wide empty space between them, the same rounded oval leaves as on the bush in the reference image, in slightly different sizes and angles: two deep green, two medium green, two light fresh green, each with one darker middle line. Soft wax crayon texture, gentle painted volume, thin darker green crayon contour, exactly the same hand and the same greens as the reference image. No text, no characters, no animals. Isolated on a plain pure white background with empty space all around, nothing cropped, no ground, no cast shadow.",
+  "bilder": [
+   "produktion/da2/dinon-gommer-sig/bilder/original/busk1.png"
+  ],
+  "format": "16:9"
+ },
+ "gras": {
+  "prompt": "One long horizontal band of tall soft meadow grass, about four times as wide as tall, broad thick rounded blades of uneven height bending gently in different directions, very dense so nothing can be seen through the lower two thirds, loose pointed tips at the top, medium leaf green with some lighter fresh blades and darker green between them, seen straight from the side at eye level. Soft wax crayon texture, gentle painted volume, thin darker green crayon contour, exactly the same hand and the same greens as the reference image. No text, no characters, no animals. Isolated on a plain pure white background with empty space all around, nothing cropped, no ground, no cast shadow.",
+  "bilder": [
+   "produktion/da2/dinon-gommer-sig/bilder/original/busk1.png",
+   "produktion/da2/stenar-till-frukten/kritig/palm.png"
+  ],
+  "format": "21:9"
+ },
+ "inne": {
+  "prompt": "A full-frame picture book background seen from inside the bush in the reference image: large soft rounded overlapping leaves fill the whole picture edge to edge, calm darker green leaves with very little detail in the middle, lighter fresh green leaves around the edges where warm daylight comes in, cosy and safe. Soft wax crayon texture, gentle painted volume, thin darker green crayon contour, exactly the same hand and the same greens as the reference image. No text, no characters, no animals. 16:9 wide format, no border, no white areas.",
+  "bilder": [
+   "produktion/da2/dinon-gommer-sig/bilder/original/busk1.png"
+  ],
+  "format": "16:9"
+ }
+}

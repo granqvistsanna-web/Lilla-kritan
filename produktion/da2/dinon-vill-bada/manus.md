@@ -93,9 +93,9 @@ Räkningen är invävd: varje moln får sitt tal en gång, när det är färdigr
 | 2:22 | Hon går ut i strandkanten. Vattnet når över tårna. Hon fnissar och viftar på svansen | **"Först tårna. Det kittlar!"** |
 | 2:29 | Två steg till, vattnet når magen. Hon känner framåt med ena framfoten, och den sjunker mycket djupare än de andra. Stora ögon. Hon drar upp foten och backar själv upp på stranden | **"Det blev för djupt. Klokt att backa, lilla dinon!"** |
 | 2:38 | Närbild: lilla dinon står på torr strand med hängande huvud och blanka ögon och ser på ringarna i vattnet. Ingen gråt | **"Åh. Lilla dinon ville så gärna plaska."** |
-| 2:46 | Rosa dinon slutar plaska direkt och vadar fram, nos mot nos. Hon tittar på sin egen rygg, som sticker upp ovanför ytan, på lilla dinon, på ryggen. Efter frågan 3 s paus | **"Hm … vad tänker rosa dinon på?"** |
+| 2:46 | Närbild på rosa dinon i vattnet: hon får syn på lilla dinon, slutar vifta och le och lägger huvudet på sned. Sedan vadar hon fram, nos mot nos. Hon tittar på sin egen rygg, som sticker upp ovanför ytan, på lilla dinon, på ryggen. Efter frågan 3 s paus | **"Hm … vad tänker rosa dinon på?"** |
 | 2:54 | Nära stranden sjunker hon långsamt ner, tills bara ryggen med taggarna, halsen och huvudet syns. Ringar i vattnet | **"Oj! Ryggen blev en ö!"** |
-| 3:00 | Lilla dinon tar sats i strandkanten. Klipp i hoppet: hon står på ön som i den godkända stillbilden, med framfötterna på ryggen och bakfötterna i vattnet. Rosa dinon ligger still | **"Nu badar lilla dinon med!"** |
+| 3:00 | Lilla dinon tar sats i strandkanten. Hela hoppet syns från sidan i vattenhöjd: hon hukar, hoppar och landar med alla fyra fötterna på ryggen, som gungar till. Rosa dinon ligger still | **"Nu badar lilla dinon med!"** |
 | 3:06 | Lilla dinon slår med svansen. Plask! Rosa dinon får vatten i ansiktet och blinkar. Hon doppar munnen … paus … och sprutar fontänen rakt upp. Det regnar ner över båda, och de fnissar | **"Vilken plasksvans!"** *(före fontänen, sedan tyst)* |
 | 3:14 | Trollsländan flyger undan stänket och landar på lilla dinons huvud: ett torn av tre | **"Trollsländan sitter högst upp. Där är det torrt!"** |
 | 3:20 | Lilla dinon hoppar ner i strandkanten. Klipp: båda står i gräset, droppande och nöjda. Ingen flämtar längre. Trollsländan sitter kvar på lilla dinons huvud | **"Färdigbadat för idag!"** |
@@ -230,7 +230,7 @@ Alla nivåer är provade i stillbild i dammen. Dammen är 0,75 m djup på mitten
 | Jättemoln | 0,62 m | bara ryggen, halsen och huvudet sticker upp. Runt dammen är det en smal torr strand |
 
 - **Ön fungerar.** När rosa dinon ligger ner sticker ryggen upp ca 14 cm. Då måste hon ligga där det är ca 0,48 m djupt, alltså en bit upp på sluttningen. I stillbilden ligger hon nära mitten, 14 cm över botten, vilket inte syns genom vattnet. I filmen flyttas hon närmare stranden.
-- **Lilla dinon** står med framfötterna på ryggen och bakfötterna i vattnet, åt andra hållet än rosa dinon. Då syns båda ansiktena.
+- **Lilla dinon** står med alla fyra fötterna på ryggen, åt samma håll som rosa dinon, och filmas från sidan. (I den godkända stillbilden stod bakfötterna i vattnet. Ändrat i putsomgången 24/12, eftersom det såg ut som om hon stod bakom.)
 - **Kameran:** raka klipp. De låga stränderna skymmer ingenting, så vattnet syns från alla håll snett uppifrån, ca 25–30° ner. I ögonhöjd blir ytan bara en smal rand.
 - **Badhoppet i början och jätteplasket har samma kamera och samma rörelse**, så att barnet känner igen hoppet och ser att det bara är vattnet som är nytt.
 
@@ -253,7 +253,7 @@ Bedömt mot riggarna och scenkoden 2026-12-24, inget är provat i rörelse. B = 
 | 2:04 och 3:06 | Fontänen | en båge som saften i avsnitt 1. Vid 3:06 rakt upp, så att rosa dinon inte behöver vrida sig bakåt | B |
 | 2:22 och 2:29 | Tårna och foten | ringar och ett benlyft | B |
 | 2:54 | Ryggen blir en ö | kroppen sänks i ogenomskinligt vatten, ingen liggande pose | B |
-| 3:00 | Lilla dinon på ryggen | klipp i hoppet till posen i den godkända stillbilden. Taggarna och vattnet gömmer kontakten | var C, nu B |
+| 3:00 | Lilla dinon på ryggen | hela hoppet från sidan, fötterna räknas mot ryggens höjd | var C, nu B |
 | 3:25 | Skakar sig torr | avsnitt 2:s huvudskak med droppar i stället för jord, svansen lite efter, fötterna utanför bild | B |
 
 **Bort, för att riggen inte kan eller för att det inte behövs:** korsade ögon, tungan som hänger ute (öppen flämtande mun räcker), stenen som rullar, sittandet på stranden, tre skutt upp ur vattnet.

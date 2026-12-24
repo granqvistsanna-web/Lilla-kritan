@@ -47,11 +47,11 @@
   const tillKant = (o, k, ix, sida, z, ut) => { for (let v = 0; v < 3; v++) { const b = lada(k, ix, true).z, d = sida < 0 ? z - ut - b[0] : z + ut - b[1]; o.position.z += d; o.updateMatrixWorld(true); (o === hel ? skuggaF : L.skugga).position.z += d; } };
   const kantV = i => BZ[i] - M[i][0] / 2, kantH = i => BZ[i] + M[i][0] / 2;
   const HUK = z => rosa(z, { huk: n_('huk', 1), nick: n_('nick', 45), brost: n_('brost', 8), tip: n_('tip', 14), svans: [n_('sv', 6), 0] });
-  const DUCK = () => { lilla(BZ[0], { ned: n_('ned', 0.3), hals: n_('hals', 88), tip: n_('ltip', 10), svans: n_('lsv', 4), rot: n_('lrot', 60) * RG, x: n_('lx', 0.12) }); tillKant(L.grp, L.km[0], LI, -1, kantV(0), n_('lut', 0.16)); };
+  const DUCK = (ned = 0.3, lut = 0.16) => { lilla(BZ[0], { ned: n_('ned', ned), hals: n_('hals', 88), tip: n_('ltip', 10), svans: n_('lsv', 4), rot: n_('lrot', 60) * RG, x: n_('lx', 0.12) }); tillKant(L.grp, L.km[0], LI, -1, kantV(0), n_('lut', lut)); };
   const RUMPA = () => { rosa(BZ[0], { fram: n_('rf', 1), nick: 45, brost: 8, tip: n_('rtip', 20), svans: [n_('rsv', 6), 0] }); tillKant(hel, kropp, RI, 1, kantH(0), -0.12); };
   // manus 2: ögonen ovanför den större busken (1:56). halsen (nick) provas fram så att ögonen hamnar over m ovanför bladen, sett från kameran
   const iPlan = p => { const f = (BX - kam.position.x) / (p.x - kam.position.x); return kam.position.y + (p.y - kam.position.y) * f; };
-  const OGON_UPP = (z, o, over) => { let a = 0, b = 45; for (let i = 0; i < 9; i++) { const k = (a + b) / 2; rosa(z, { huk: 1, tip: 12, brost: 8, ...o, nick: k }); if (iPlan(ogonMitt()) - M[1][1] > over) a = k; else b = k; } window.OGON_NICK = +b.toFixed(1); };
+  const OGON_UPP = (z, o, over) => { let a = -30, b = 45; for (let i = 0; i < 9; i++) { const k = (a + b) / 2; rosa(z, { huk: 1, tip: n_('otip', 4), ...o, nick: k }); if (iPlan(ogonMitt()) - M[1][1] > over) a = k; else b = k; } window.OGON_NICK = +b.toFixed(1); };
   const fran = (x, y, z) => new THREE.Vector3(x, y, z);
   // palmen som gömställe (0:17): kortet mellan dinorna, stammens fot vid PF, halva stammen ST m
   const PF = ZP + 0.6, ST = n_('stam', 0.33), NOS_STAM = o => { lilla(PF - 1.2, o); for (let v = 0; v < 2; v++) { const n = lillaNos(); if (o.rot) L.grp.position.x += -0.06 - n.x, L.grp.position.z += PF - n.z; else L.grp.position.z += PF - ST - 0.03 - n.z; L.grp.updateMatrixWorld(true); } L.skugga.position.set(L.grp.position.x, 0.004, L.grp.position.z); BLINK_L = 1; };
@@ -68,16 +68,16 @@
   { const g = PALM.geometry; g.computeBoundingBox(); const B = g.boundingBox; PALM.userData = { b: B.max.x - B.min.x, h: B.max.y - B.min.y, y0: B.min.y, z0: (B.max.x + B.min.x) / 2 }; }
   const LAGE_ = [
     { gras: 1, r: () => HUK(GZ), mal: [0.62, GZ, 2.7] }, { r: () => HUK(GZ), mal: [0.62, GZ, 2.7] },
-    { b: [0], l: DUCK, mal: [0.6, BZ[0], 2.1] }, { l: DUCK, mal: [0.6, BZ[0], 2.1] },
+    { b: [0], l: () => DUCK(), mal: [0.6, BZ[0], 2.1] }, { l: () => DUCK(), mal: [0.6, BZ[0], 2.1] },
     { b: [0], r: RUMPA, mal: [0.75, BZ[0] - 0.6, 2.7] },
     { b: [1], r: () => rosa(BZ[1], { vand: 30, nick: n_('n5', -12) }), mal: [0.85, BZ[1], 2.9] },
     { b: [2], r: () => { rosa(BZ[2], { rot: PI }); tillKant(hel, kropp, RI, 1, kantH(2), 0.2); }, mal: [1.0, BZ[2], 3.4] },
-    { b: [0, 1, 2], l: DUCK, r: () => { rosa(BZ[1], { rot: PI, nick: 45, tip: 12, fram: 0.7 }); tillKant(hel, kropp, RI, -1, kantH(1), 0.7); }, mal: [1.15, (kantV(0) + kantH(2)) / 2 - 0.1, 6.2] },
+    { b: [0, 1, 2], l: () => DUCK(0.36, 0.26), r: () => { rosa(BZ[1], { rot: PI, nick: 45, tip: 12, fram: 0.7 }); tillKant(hel, kropp, RI, -1, kantH(1), 0.7); }, mal: [1.15, (kantV(0) + kantH(2)) / 2 - 0.1, 6.2] },
     { b: [0, 1, 2], l: () => lilla(kantV(0) - 1.0, {}), r: () => rosa(kantH(2) + 1.2, {}), mal: [1.25, (kantV(0) + kantH(2)) / 2 + 0.1, 8.2] },
     { b: [2], l: () => { lilla(BZ[2], { x: 1.0 }); tillKant(L.grp, L.km[0], LI, -1, kantV(2), 0.2); }, r: () => { rosa(BZ[2], { rot: PI }); tillKant(hel, kropp, RI, 1, kantH(2), 0.2); }, mal: [1.0, BZ[2], 3.4] },
-    { b: [1], r: () => { OGON_UPP(BZ[1] - 0.2, { x: 0.6, rot: n_('orot', -78) * RG, vand: n_('ov', 0) }, n_('over', 0.09)); UT.leende = 0; UT.forv = 0.35; }, mal: [0.85, BZ[1], 2.6] },
-    { b: [1], r: () => { OGON_UPP(BZ[1] - 0.45, { x: 0.1, vand: 25 }, n_('over', 0.08)); UT.leende = 0; UT.forv = 0.45; }, l: () => { lilla(kantH(1) + 0.95, { rot: PI, hals: 14 }); vridL('neck1', 7 * RG, 25 * RG, 0); L.grp.updateMatrixWorld(true); }, mal: [0.85, BZ[1] + 0.55, 2.7] },
-    { palm: 1, r: () => { rosa(PF + n_('r12', -0.2), { x: 0.75, rot: PI, vand: -25, svans: [8, 0] }); UT.full = 1; UT.leende = 0.2; }, l: () => NOS_STAM({ hals: n_('h12', 50), tip: 4 }), mal: [0.95, PF - 0.1, 2.7] },
+    { b: [1], r: () => { OGON_UPP(BZ[1] - 0.2, { x: 0.72, huk: n_('ohuk', 0.85), rot: n_('orot', -78) * RG, vand: n_('ov', 0) }, n_('over', 0.08)); UT.leende = 0; UT.forv = 0.35; }, mal: [0.85, BZ[1], 2.6] },
+    { b: [1], r: () => { OGON_UPP(BZ[1] - 0.35, { x: 0.1, huk: n_('ohuk', 0.85), vand: 25 }, n_('over', 0.08)); UT.leende = 0; UT.forv = 0.45; }, l: () => { lilla(kantH(1) + 0.95, { rot: PI, hals: 14 }); vridL('neck1', 7 * RG, 25 * RG, 0); L.grp.updateMatrixWorld(true); }, mal: [0.85, BZ[1] + 0.55, 2.7] },
+    { palm: 1, r: () => { rosa(PF + n_('r12', -0.2), { x: 0.75, rot: PI, vand: -25, svans: [8, 0] }); UT.full = 1; UT.leende = 0.2; }, l: () => NOS_STAM({ hals: n_('h12', 42), vand: n_('v12', -40), tip: 4 }), mal: [0.95, PF - 0.1, 2.7] },
     { palm: 1, r: () => BAKSTAM(PF + 0.12), l: () => NOS_STAM({ rot: PI / 2 }), mal: [0.95, PF + 0.1, 2.7] },
     { lov: 1, r: () => { rosa(BZ[2], { rot: n_('nrot', -20) * RG }); sikta(fran(-3, 1.2, BZ[2] + 1.6), 0.8); hel.position.z += BZ[2] - 0.1 - ogonMitt().z; hel.updateMatrixWorld(true); UT.full = 1; UT.forv = 0.45; UT.leende = 0.1; }, mal: [1.24, BZ[2], 1.05] },
     { b: [2], l: () => { lilla(BZ[2], { x: 1.0, rot: PI }); vridL('neck_01', 0.5 * n_('h15', 45) * RG, 0, 0); vridL('neck1', 0, n_('lv', 40) * RG, 0); tillKant(L.grp, L.km[0], LI, -1, kantV(2), n_('l15', 0.34)); UTL.glad = 0; UTL.leende = 1; }, r: () => { rosa(BZ[2], { x: 0.05, nick: n_('n15', 35), vand: 35 }); tillKant(hel, kropp, RI, 1, kantH(2), n_('r15', 0.42)); UT.leende = 1; }, mal: [1.0, BZ[2], 3.4] }];
@@ -93,5 +93,5 @@
     for (const b of BUSK) b.rotation.y = -PI / 2; r.render(scen, kam); ctx.clearRect(0, 0, W, H); if (S.r) ansikte(); if (S.palm) skar(PALM); if (S.l) ansikteLilla(); if (S.b) BUSK.forEach((b, j) => S.b.includes(j) && skar(b)); if (S.gras) GR.filter(s => s.position.x < 0).forEach(skar); };
   // måtten: hur långt dinorna når, och hur mycket som sticker ut utanför busken (cm, minus = täckt)
   const cm = x => Math.round(100 * x), matt = i => { const S = stall(i), u = {}; for (const [n, k, ix, på] of [['rosa', kropp, RI, S.r], ['lilla', L.km[0], LI, S.l]]) if (på) { const b = lada(k, ix), syn = lada(k, ix, true), m = S.b?.length === 1 ? BUSK[S.b[0]] : null; u[n] = { hog: cm(b.y[1]), lang: cm(b.z[1] - b.z[0]), bred: cm(b.x[1] - b.x[0]), narmast_kameran: cm(b.x[0]) }; if (m) Object.assign(u[n], { ut_vanster: cm(m.position.z - m.userData.b / 2 - syn.z[0]), ut_hoger: cm(syn.z[1] - m.position.z - m.userData.b / 2), ut_over: cm(syn.y[1] - m.userData.h) }); } return u; };
-  window.TIDER = Object.fromEntries(LAGE_.map((_, i) => [i, matt(i)]));
+  window.TIDER = Object.fromEntries(LAGE_.map((_, i) => { window.OGON_NICK = null; const m = matt(i); if (OGON_NICK != null) m.rosa.ogon_nick = OGON_NICK, m.rosa.ogon_over = cm(iPlan(ogonMitt()) - M[1][1]); return [i, m]; }));
 }

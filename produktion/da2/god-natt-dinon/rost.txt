@@ -1,0 +1,32 @@
+a01-kvall         [warm] Nu blir det kväll i Dinoland.
+a02-jattegasp     [playful] En jättegäspning! Vill du sova, lilla dinon?
+a03-hard          [playful] Dunk! Marken är för hård att sova på.
+a04-hjalpa        [warm] Rosa dinon vill hjälpa till.
+a05-grassang      [happy] En säng av gräs! Den är mjuk.
+a06-kittlar       [curious] Gräset kittlar rosa dinon i nosen …
+a07-flog          [giggly] Oj, vilket atjo! Där flög hela sängen.
+a08-svansen       [warm] Rosa dinon lånar ut svansen som kudde.
+a09-viftar        [giggly] Rosa dinon blir så glad att svansen viftar!
+a10-stackars      [sad] Stackars lilla dinon. Så trött, och ingen säng.
+b01-kritan        [warm] Där kommer kritan! Kritan vill också hjälpa till.
+b02-ett           [happy] Ett blad! Det blir en säng.
+b03-mjukt         [warm] Bladet är mjukt, och det ligger still!
+b03b-huvudet      [curious] Men var ska lilla dinon ha huvudet?
+b04-tva           [warm] Två blad! Nummer två blir en kudde.
+b05-fryser        [warm] Brr! Det blåser, och lilla dinon fryser.
+b06-tre           [warm] Tre blad! Det största blir ett täcke.
+b07-forsvann      [playful] Oj, hela lilla dinon försvann!
+b08-tack          [warm] Tack, kritan!
+b09-antligen      [quietly] Äntligen sover lilla dinon.
+c01-gasp-till     [warm] En jättegäspning till! Nu är rosa dinon trött.
+c02-full          [warm] Men sängen är full. Var ska rosa dinon ligga?
+c03-lika-hard     [warm] Dunk! Marken är lika hård som förut.
+c04-plats         [warm] Får rosa dinon plats hos dig, lilla dinon?
+c05-kom-in        [warm] Kom in under täcket, rosa dinon!
+c06-tva           [warm] Täcket räcker till två, när de ligger nära.
+c07-trollslandan  [quietly] Trollsländan vill också sova.
+c08-igen          [quietly] Det kittlar rosa dinon i nosen igen …
+c09-puh           [quietly] Puh! Inget atjo. Sängen ligger kvar.
+c10-natt-troll    [quietly] God natt, trollsländan.
+c11-natt-lilla    [quietly] God natt, lilla dinon.
+c12-natt-rosa     [quietly] God natt, rosa dinon.

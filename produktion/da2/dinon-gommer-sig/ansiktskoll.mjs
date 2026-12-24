@@ -1,0 +1,5 @@
+// Hittar stunder där inget ansikte i bild ändras på över 2 s (blinkning, öppna/glada ögon, leende, storögdhet, bryn eller blick).  node ansiktskoll.mjs
+import { execFileSync } from 'node:child_process';
+const js = `(() => { const ut = [], D = DURATION - 1.5, d = (a, b) => a[0] !== b[0] || a[1] !== b[1] || Math.abs(a[2] - b[2]) > 0.2 || Math.abs(a[3] - b[3]) > 0.15 || Math.abs(a[4] - b[4]) > 0.2 || Math.hypot(a[5] - b[5], a[6] - b[6], a[7] - b[7]) > 0.13;
+  let ref = null, t0 = 0, g0 = 0; for (let t = 0.05; t < D; t += 0.1) { const m = FILM.min(t); if (m.r && m.l && m.r[0] && m.l[0]) { if (!g0) g0 = t; } else { if (g0 && t - g0 > 2.05) ut.push('båda blundar glatt ' + g0.toFixed(1) + '–' + t.toFixed(1)); g0 = 0; } const ny = !ref || m.a !== ref.a || !m.r !== !ref.r || !m.l !== !ref.l || (m.r && d(m.r, ref.r)) || (m.l && d(m.l, ref.l)) || (!m.r && !m.l); if (ny) { if (ref && t - t0 > 2.05) ut.push(t0.toFixed(1) + '–' + t.toFixed(1)); ref = m; t0 = t; } } return ut; })()`;
+console.log(execFileSync('node', ['strip.mjs', '--js', js]).toString());

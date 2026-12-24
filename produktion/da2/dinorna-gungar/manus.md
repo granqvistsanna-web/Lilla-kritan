@@ -1,6 +1,6 @@
 # Dinoland 4: Dinorna gungar (manus 1, utkast 2026-12-24)
 
-**Utkast. Hela manuset väntar på Sannas godkännande.** Inget är animerat, inspelat eller renderat som film. Tre lägen av gungan är provade som stillbilder (`stills/prov/`, 24/12). Sanna har sagt ja till namnet *Dinorna gungar*, den ledsna stunden och den gula blomman (24/12). **Kritikerns åtta replikändringar godkändes av Sanna 24/12** (*"approve all the critics' line changes in scripts 3–6"*). Följer [format/dinoland.md](../../../format/dinoland.md) och bygger på avsnitt 4 i [format/dinoland-plan.md](../../../format/dinoland-plan.md). Det som skiljer sig från planen står under *Ändrat mot planen*.
+**Byggt som grov hel film 24/12** (`dinorna-gungar-snabb.mp4`, 3:19 + kortet, se [README.md](README.md)). Tiderna nedan är manusets och stämmer inte exakt med filmen. Sanna har sagt ja till namnet *Dinorna gungar*, den ledsna stunden och den gula blomman (24/12). **Kritikerns åtta replikändringar godkändes av Sanna 24/12** (*"approve all the critics' line changes in scripts 3–6"*). Följer [format/dinoland.md](../../../format/dinoland.md) och bygger på avsnitt 4 i [format/dinoland-plan.md](../../../format/dinoland-plan.md). Det som skiljer sig från planen står under *Ändrat mot planen*.
 
 Manuset är granskat av kritikern och kontrollerat mot vad riggarna klarar samma dag, 2026-12-24.
 
@@ -38,7 +38,7 @@ En stock ligger tvärs över en sten: en gungbräda. Rosa dinon hoppar upp, och 
 | 0:53 | Ett pip svarar utanför bild. Lilla dinon kommer gående från höger, från den tomma sidan, och stannar med stora ögon på gungan. Efter frågan piper hon och nickar | **"Hej, lilla dinon! Vill du också gunga?"** |
 | 1:01 | Lilla dinon hoppar upp på den låga stenen, ett litet hopp. Närbild på rosa dinon, som följer henne med blicken, uppåt och uppåt. Klipp till helbild: lilla dinon sitter på högra änden, vänd mot rosa dinon, med tårna i luften | **"Nu sitter det en på varje sida!"** |
 | 1:09 | Ingenting händer. De ser på varandra, den ena långt ner och den andra högt upp. Efter repliken, halvnära: lilla dinon försöker göra sig tung. Hon drar in luft, kinderna och magen blir runda, hon håller andan … och pluff, luften går ur henne. Klipp till helbild: stocken har inte rört sig | **"Men lilla dinon sitter kvar uppe i luften."** |
-| 1:18 | Två detaljbilder, ca 2,5 s var, en till varje mening: rosa dinons stora fötter nere i gräset, och lilla dinons små tår som vickar uppe i luften | **"Rosa dinon är stor och tung. Lilla dinon är liten och lätt."** |
+| 1:18 | Två halvnära bilder med ansiktet, en till varje mening (ändrat 24/12, var detaljbilder på fötter): rosa dinon studsar till så att stocken dunsar, och lilla dinon guppar med och vickar på tårna uppe i luften | **"Rosa dinon är stor och tung. Lilla dinon är liten och lätt."** |
 | 1:24 | Närbild: lilla dinons huvud sjunker, blanka ögon. Ingen gråt. Rosa dinon svarar med ett mjukt läte nerifrån | **"Åh. Ingen gungtur för lilla dinon."** |
 
 Frukten gör två saker: den är skrattet i första akten, och den visar vad gungan gör med något som är lätt. Därför går det att förstå att lilla dinon också är för lätt.
@@ -125,7 +125,7 @@ Räknat ur måtten i avsnitt 1 (rosa dinon 0,72 × 1,56 × 1,90 m). Lilla dinons
 | Stocken | 7 m lång, **1,0 m bred**, 0,18 m tjock. Kluven: platt ljus ovansida att stå på, rund bark under. Med 0,8 m hade rosa dinon bara 4 cm till godo på var sida |
 | Stenen under | 0,45 m hög, rund upptill, så att stocken inte går genom kanten när den lutar. Stockens ovansida är då 0,63 m upp när den ligger vågrätt |
 | Trappsteget | en låg sten, 0,3 m, 1,3 m till **höger** om mitten, i gräset på vår sida, helt fri från stocken och den runda stenen |
-| Rosa dinon | 2,5 m till vänster om mitten, står på fyra ben, vänd mot mitten |
+| Rosa dinon | 2,5 m till vänster om mitten, står på fyra ben i akt 1, sitter från 1:01 (ändrat 24/12, posen ur avsnitt 6), vänd mot mitten |
 | Lilla dinon | 2,6 m till höger, sitter, vänd mot mitten |
 | Trollsländan | på lilla dinons huvud, på rosa dinons nos, eller mitt på stocken |
 | Bilden | hela gungan från sidan i ögonhöjd, **ca 4,6 m hög bild** (8,2 m bred), så att hela stocken får plats. Rosa dinon blir ca en tredjedel av bildhöjden. Ansiktena blir små där, så varje känsla får en närmare bild |
@@ -160,7 +160,7 @@ En riktig gungbräda stannar inte halvvägs, men här måste varje sten synas g�
 
 **Lilla dinon sitter så här:** rumpan på stocken, framfötterna platta, bakfötterna rakt fram på var sin sida om framfötterna med tårna uppåt. När hon är uppe i luften vickar hon på tårna. Kroppen är vriden 63° mot kameran och huvudet tillbaka mot rosa dinon, annars göms den bortre bakfoten helt. Prövat i alla tre lägena (24/12): alla fyra fötterna syns, den bortre bakfoten till 65–82 % och de andra till minst 98 %. Fötterna, rumpan och svansen ligger 1–2 cm över stocken och går aldrig genom den.
 
-**Gunget:** ±6,5° i fast takt, ett gung på två sekunder (0,5 Hz), alltså knappt 30 cm upp och lika mycket ner för dinorna. Stocken och båda dinorna vrids som en stel grupp. Det enda som läggs till är en liten knäböj hos rosa dinon när hennes ände är längst ner. Lilla dinon sitter still och reagerar bara med ansiktet. Änden når inte marken (ca 5 cm kvar), så gunget har inga dunsar. Det börjar och slutar genom att utslaget tonas, aldrig takten. Se val 1 under *Öppet*.
+**Gunget:** i fast takt, ett gung på två sekunder (0,5 Hz). Änden når gräset i varje vändning (±7,4°), studsar lite, dammar och dunsar tyst, och stenarna skakar till. Båda dinorna lutar sig bakåt på väg upp och framåt på väg ner, svansarna släpar efter, och fötterna står still på stocken. Det börjar och slutar genom att utslaget tonas, aldrig takten. Se val 1 under *Öppet*.
 
 ## Roligt och tydligt
 
@@ -310,7 +310,7 @@ Ja, med ändringarna i det här manuset. A = finns redan, B = litet nytt, C = st
 
 Sannas ord 24/12: *"animate assets needed using elevenlabs"*, om *"assets such as tree, background or something else"*. Här är det bara stillbilder av saker: inga klipp, inga dinor och ingen ny bakgrund. Dinorna och trollsländan är alltid 3D-riggarna. Rörelsen görs i scenen.
 
-**Inget genereras innan Sanna har sagt ja och sett en kostnadsuppskattning.** Den gula blomman är med (Sanna 24/12). Använd filmens egna kritbilder (avsnitt 1:s stenar) som stilreferens, och klipp ut sakerna från den vita bakgrunden.
+**Bilderna är gjorda 24/12**, prompterna som användes står i `bilder/jobb.json`. Den gula blomman är med (Sanna 24/12). Använd filmens egna kritbilder (avsnitt 1:s stenar) som stilreferens, och klipp ut sakerna från den vita bakgrunden.
 
 | Bild | Visar | Används | Behövs? |
 |---|---|---|---|
@@ -371,22 +371,10 @@ A single chunky block-shaped stone, slightly wider than it is high, with a flat 
 
 **Klart 24/12 (Sanna):** namnet *Dinorna gungar*, den ledsna stunden (1:24) är kvar, den gula blomman är med och lilla dinons sittpose är godkänd. Blomman ska vara stor nog att synas och får sin närbild (1:45).
 
-**Sanna väljer:**
+**Valt i bygget 24/12** (Sanna: *"ask me no further questions"*):
 
-1. **Gungets takt.** Manuset har nu ett gung på två sekunder (0,5 Hz) med ±6,5°, som liknar en riktig gungbräda. Receptet säger att gung ligger runt 1 Hz, och då är ±4° det mesta som ser rätt ut. Förslag: gör båda i rörelseprovet och välj där.
-2. **Bilderna i ElevenLabs.** Ja eller nej till listan ovan, efter en kostnadsuppskattning.
-
-**Nytt att bygga:**
-
-- **Gungan:** den långa kluvna stocken, den runda stenen, en lutning som styrs av vikten och en mjuk liten eftergungning när den stannar. En första version finns i `gung-prov.js`.
-- **Fäst i stocken:** båda dinorna, stenarna, frukten och trollsländan i stockens grupp.
-- **Trappsteget** ligger 1,3 m till höger om mitten, fritt från den runda stenen.
-- **Pluffet** (1:14): runda kinder i 2D-ansiktet och kroppen upp till 10 % större, sedan en snabb utandning.
-- **Rörelsekollen på hela gunget:** `glidkoll` mäter mot marken och skulle flagga allt som gungar. Den behöver mäta fötterna i stockens rum. Kör också `huvudkoll`, och titta på 12 bilder i sekunden när gunget börjar och slutar.
-- **Stenkorten** ska luta med stocken.
-- **Trollsländan** ska synas i helbild. Hon är liten och bilden är 8 m bred, så hon får en närmare bild varje gång hon är viktig (2:56).
-- **Palmen** är utanför helbilden. I mitten hamnade den bakom lilla dinon och stenarna, och längst till vänster ritades stammen framför stockens ände.
-- **Kritringen** i slutet siktar på mitten, där trollsländan sitter, och ska rymma båda dinorna, som sitter ca 5 m isär, så länge som möjligt.
-- **Ljud:** stockens knak i gunget, duns mot gräs, sten mot trä, frukten som flyger, luften som går ur. Leta bland de effekter som finns först.
-
-**Inte kontrollerat:** hoppet, gunget och trollsländans landningar är inte provade i rörelse. Stillbilderna visar slutläget, inte vägen dit. Tiderna är uppskattade ur replikernas längd.
+- **Gungets takt:** 0,5 Hz. I filmen når änden gräset i varje vändning (±7,4°). Proven gjordes med ±6,5°, och båda takterna är provade i rörelse (`prov/`). I 1 Hz ryms bara ±4°, och då syns gunget knappt i helbilden.
+- **Bilderna** är gjorda i ElevenLabs: rund sten, viktsten, blomma, bark och trä. Buskarna är avsnitt 3:s.
+- **Ny närbild:** trollsländan på rosa dinons nos, innan gungan tippar åt hennes håll.
+- **Stenarna** är 0,4 m höga och ligger 1,66, 1,14 och 0,62 m från mitten.
+- **Lilla dinons gränser** är mätta och står i README.

@@ -1,0 +1,56 @@
+{
+ "fond-rosa": {
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/bakgrund.jpg"
+  ],
+  "prompt": "Repaint this exact children's picture-book background as early evening just after sunset. Keep exactly the same low rounded hills, the same small trees in the same places and the same straight horizon line at the same height. Sky: soft rose pink with light mauve at the top, fading to pale apricot at the horizon. Hills in muted blue green with a hint of violet, the flat empty meadow in soft muted green, a little darker than by day but clear and friendly. Same soft wax crayon texture. Clean sky with no sun, no moon, no stars, no clouds. No animals, no people, no text."
+ },
+ "sang": {
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/palm.png",
+   "produktion/da2/stenar-till-frukten/kritig/sten2-gra.png"
+  ],
+  "prompt": "One very large oval leaf seen straight from above, lying horizontally, with a softly pointed tip on the left and a very short stem on the right, one simple lighter middle vein and four pairs of curved side veins. Fresh light green. It looks thick and soft like a mattress, slightly puffy between the veins. Paint it in exactly the same style as the reference pictures: soft wax crayon texture, gentle soft depth with a lighter top side and a slightly darker lower side, few big simple shapes, and a thin darker crayon outline of the same kind as on the palm tree and the stone. Plain pure white background, whole object visible with margin around it, no cast shadow, no text."
+ },
+ "tacke": {
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/palm.png",
+   "produktion/da2/stenar-till-frukten/kritig/sten2-gra.png"
+  ],
+  "prompt": "One huge broad rounded leaf seen straight from above, lying horizontally, almost as wide as it is long, wide and rounded on the right side and with a small soft tip on the left, one simple lighter middle vein and a few wide curved side veins. Light yellow green, a little lighter than ordinary grass. Smooth and cosy like a blanket, no holes, no folds. Paint it in exactly the same style as the reference pictures: soft wax crayon texture, gentle soft depth with a lighter top side and a slightly darker lower side, few big simple shapes, and a thin darker crayon outline of the same kind as on the palm tree and the stone. Plain pure white background, whole object visible with margin around it, no cast shadow, no text."
+ },
+ "kudde": {
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/palm.png",
+   "produktion/da2/stenar-till-frukten/kritig/sten2-gra.png"
+  ],
+  "format": "16:9",
+  "prompt": "One large green leaf rolled up into a thick, plump, long pillow, like a bolster, lying horizontally, seen exactly from the side. A simple spiral of the rolled leaf is visible at the right end. Two soft crayon lines run along the roll where the leaf edge ends. Light fresh green, soft rounded shape, looks squeezable. Paint it in exactly the same style as the reference pictures: soft wax crayon texture, gentle soft depth with a lighter top side and a slightly darker lower side, few big simple shapes, and a thin darker crayon outline of the same kind as on the palm tree and the stone. Plain pure white background, whole object visible with margin around it, no cast shadow, no text."
+ },
+ "gras": {
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/palm.png",
+   "produktion/da2/stenar-till-frukten/kritig/sten2-gra.png"
+  ],
+  "prompt": "One soft round heap of loose cut grass seen from the side, wide and low like a small cushion, with a few blades sticking out, and to the right of it, well apart from each other and from the heap, five small separate loose grass tufts in different shapes, each made of a few blades. Fresh yellow green. Nothing overlapping. Paint it in exactly the same style as the reference pictures: soft wax crayon texture, gentle soft depth with a lighter top side and a slightly darker lower side, few big simple shapes, and a thin darker crayon outline of the same kind as on the palm tree and the stone. Plain pure white background, whole object visible with margin around it, no cast shadow, no text."
+ },
+ "fond-guld": {
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/bakgrund.jpg"
+  ],
+  "prompt": "Repaint this exact children's picture-book background in golden late afternoon light. Sky: warm soft peach at the top, honey yellow in the middle, pale cream gold near the horizon, with one big round pale yellow sun, half hidden behind the low dip between the hills a little left of the middle. Keep exactly the same low rounded hills, the same small trees in the same places and the same straight horizon line at the same height. Hills and trees in warm sunlit green, the flat empty meadow in warm yellow green. Same soft wax crayon texture. No moon, no stars, no clouds. No animals, no people, no text."
+ },
+ "fond-violet": {
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/bakgrund.jpg"
+  ],
+  "prompt": "Repaint this exact children's picture-book background as late dusk, calm and cosy, not dark. Sky: soft lavender violet at the top, lighter lilac in the middle, a warm pale pink glow along the horizon, clean sky with no sun. Keep exactly the same low rounded hills, the same small trees in the same places and the same straight horizon line at the same height. Hills in muted blue violet, small trees in soft blue green, the flat empty meadow in soft blue green, still clearly readable. Same soft wax crayon texture. No moon, no stars, no clouds. No animals, no people, no text."
+ },
+ "gras2": {
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/palm.png",
+   "produktion/da2/stenar-till-frukten/kritig/sten2-gra.png"
+  ],
+  "prompt": "One low, wide, soft messy mound of loose long grass blades piled up like a bird's bed, seen straight from the side at ground level. The outline is made of many bent grass blades sticking out in different directions, thicker in the middle and thin at both ends, no flat top, no rim, no round cake shape. Fresh yellow green with a few lighter and darker blades. Paint it in the same style as the reference pictures: soft wax crayon texture, gentle depth, and a thin darker crayon outline. Plain pure white background, whole mound visible with margin around it, no cast shadow, no text."
+ }
+}

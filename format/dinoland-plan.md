@@ -18,6 +18,19 @@ Förslag från Claude 2026-12-24. Receptet (berättelsen, replikerna, rörelsen,
 
 Avsnitt 2 gick från idé till grov film på ett dygn, eftersom det laddar avsnitt 1:s scen (`bas.html`) och bara lägger till en egen `film.js`. Avsnitt 3–6 byggs på samma sätt.
 
+**Bygget av avsnitt 3–6 startade natten 24/12**, efter Sannas ord: *"lets build and create dinoland ep 3-6 … ask me no further questions"*. Alla fyra byggs samtidigt, i var sin session, efter den gemensamma byggplanen [`produktion/da2/bygge-3-6.md`](../produktion/da2/bygge-3-6.md). Där står också valen som gjordes åt Sanna i stället för frågor. Stoppet efter avsnitt 4 längre ner gäller därmed inte längre, och tabellen ovan är äldre än den här.
+
+| Avsnitt | Läge 24/12 kl. 02.40 |
+|---|---|
+| 3 [Dinon gömmer sig](../produktion/da2/dinon-gommer-sig/README.md) | grov hel film (3:54), två putsomgångar, under Att granska som `dinoland-3` |
+| 4 [Dinorna gungar](../produktion/da2/dinorna-gungar/README.md) | grov hel film (3:26), två putsomgångar, under Att granska som `dinoland-4` |
+| 5 [Dinon vill bada](../produktion/da2/dinon-vill-bada/README.md) | grov hel film (3:50), två putsomgångar, under Att granska som `dinoland-5` |
+| 6 [God natt, dinon](../produktion/da2/god-natt-dinon/README.md) | grov hel film (3:37), två putsomgångar, under Att granska som `dinoland-6` |
+
+Alla fyra är förhandsvisningar i 960 × 540 och 30 bilder/s. Ingen av filmerna är sedd i rörelse eller avlyssnad av någon: de är granskade på bildremsor, mätningar och whisper. Sanna har inte sett dem. Kvar efter hennes genomgång: slutrendering i 1920 × 1080, miniatyrer och YouTube-texter.
+
+**Manusen har gått om planen.** Avsnittens beskrivningar längre ner är det första förslaget. Kritikerna och animeringskollen ändrade en del 24/12 (dammen i stället för fotspåret, kupolen i stället för ett draperat täcke, trollsländans nya platser på gungan), och det som gäller står i varje avsnitts `manus.md`.
+
 ## Ordningen (förslag)
 
 | # | Namn | Rosa dinon vill | Kritan ritar | Det nya mot förra | Nytt att bygga |

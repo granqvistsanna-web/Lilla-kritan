@@ -1,0 +1,89 @@
+# Dinoland 3: Dinon gömmer sig
+
+Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manuset ligger i [manus.md](manus.md) (manus 2). Byggd natten 24/12 efter [bygge-3-6.md](../bygge-3-6.md).
+
+| Fil | Vad |
+|---|---|
+| `dinon-gommer-sig-snabb.mp4` | förhandsvisningen (960 × 540) med röst, ljud, intro, kritring och prenumerera-kort |
+| `film.js` | hela filmen: platsen, buskarna, gräset, gömposerna, scenerna, kritan och ljuden |
+| `index.html` | laddar avsnitt 2:s frusna `../dinon-sitter-fast/bas.html` med `film.js`. Basen läses bara, den ändras aldrig |
+| `rost/`, `rost.txt`, `rost-langd.json` | Malins repliker och deras längder. Hela tidslinjen räknas ur längderna |
+| `bilder/` | buskarna, löven, gräset och bladbakgrunden (frilagda), `original/` ur ElevenLabs, `jobb.json` prompterna, `frilagg.py` friläggningen, `kontur1–3.json` konturerna som kritan ritar |
+| `rendera-snabb.sh` | förhandsvisningen. `rendera-snabb.sh ljud` lägger bara nytt ljud på `bild.mp4` |
+| `strip.mjs` | bildremsor direkt ur scenen till `st/`: `node strip.mjs namn "a:b:steg,t,t" [kolumner] [bredd] [--js uttryck]` |
+| `rorelsekoll.mjs`, `ljudkoll.mjs` | glidande fötter och ryck i huvudet, och repliker ovanpå varandra eller på ett läte. Kommandona står överst i filerna |
+| `gom-prov.js`, `prov.html` | stillbildsproven av gömställena (godkända av Sanna) |
+
+## Så fungerar det
+
+- **Platsen:** palmen står på z 0. Gräset ligger bakom till vänster (`GX`, `GZ`), buskarna på rad till höger (`BM` = bredd och höjd, `GLUGG` = 1,6 m mellan dem). Allt räknas från de måtten.
+- **Gömposerna** (`rosaLos`, `lillaLos`) löses en gång när sidan laddas, i den kamera där de först syns: `kant` (sticker ut så många meter förbi buskens kant), `ogon` (ögonen så högt över bladen), `nosz` (nosen vid stammen). `blanda` låter en pose övergå i en annan med bakfötterna stilla.
+- **Buskarna rör sig** (`buskRor`): vinden alltid, `skak` när någon fnissar i dem, `gung` när någon puffar. Några lösa blad (`FAST`) rasslar för sig och andra faller (`LOVF`).
+- **Ansiktena** ritas ovanpå 3D-bilden och suddas där buskar, gräs, palm eller den närmare dinon står framför (`ansikten`).
+
+## Kommandon
+
+```bash
+bash produktion/da2/dinon-gommer-sig/rendera-snabb.sh
+```
+
+Kontrollerna körs från mappen:
+
+```bash
+node rorelsekoll.mjs /tmp/koll && uv run --with numpy python ../stenar-till-frukten/glidkoll.py /tmp/koll-glid.json
+```
+
+```bash
+node strip.mjs --js 'window.LJUD' > /tmp/l.json && node ljudkoll.mjs /tmp/l.json
+```
+
+## Val som gjordes i stället för att fråga
+
+- **Lövverket är nya bilder ur ElevenLabs** (åtta körningar: tre buskar, gräset, löven och bladbakgrunden) i samma krita som palmen. Dinorna, palmen, ängen och trollsländan är avsnitt 1 och 2:s.
+- **Palmen utan grästuvor vid foten** (`kritig/palm-utan-klase-utan-gras.png`): de gamla tuvorna hade vita rester. Tre av ängens tuvor står där i stället.
+- **Förvåningen är en liten rund mun** (`UT.forv`), inte den stora munnen med tänder, som såg skrämd ut.
+- **Slutet är en ny bild** där båda tittar mot barnet framför jättebusken. Kritringen skulle annars ha slutit sig om bara en buske.
+- **De svagt inspelade replikerna lyfts i mixen** (`LYFT_R`). Tagningarna är orörda.
+- **Lövet på huvudet och lövet på nosen** är små skämt som inte står i manuset. Inga repliker är ändrade.
+
+## ElevenLabs, 24/12
+
+| Körning | Krediter |
+|---|---|
+| Röst: Malin, 34 repliker i hela tagningar (v4) | 1 431 |
+| Bilder: 8 st, id `8nDAr5VMPwROQB3XcR4m`, `KazJ8gUTxIzRb89Guxio`, `Kyw9Zqrt4j6jLnCJdvKk`, `SigB35FDMCgVajGsrne0`, `hVvMDipVX7RNb0vHwgbV`, `QzBDBQiKEuZw4ykAzsUL`, `kdIzEUNJLzYN8BM5HJXG`, `nwih16HD2MRghFt3nWCc` | ca 2 000 |
+| **Summa** (budget 6 000) | **ca 3 450** |
+
+Inga nya ljudeffekter och ingen ny musik.
+
+## Kontrollerat 24/12
+
+- **Whisper på hela filmen:** alla 34 repliker hörs som i manuset. Ingen replik i en annan eller ovanpå ett tydligt dinoläte (`ljudkoll.mjs`).
+- **Hela bilden** genomgången i 2,5 bilder/s, kontakterna i 6 bilder/s.
+- **Fötterna:** glidkollen visar bara små fjädringar (högst 15 mm per ruta i bild, högst 50 mm per tillfälle) och 3:35, där båda drar in svansarna och fötterna är gömda bakom busken.
+- **qa-film.sh:** tom efter kolon (svart är bara när kritringen har slutit sig och sista halvsekunden av prenumerera-kortet), −14,8 LUFS, topp −1,7 dBFS (omgång 2, versionen från 02:33, 3:54).
+- **Räknas inte ut:** inget går genom något är granskat med ögat, inte med `--kontroll` (`verktyg/qa-3d.js`).
+
+## Efter samordnarens granskning 24/12 (versionen från 01:21)
+
+1. **Bakom palmen (0:20–0:32):** rosa dinon smyger in bakom stammen i bild (ny scen 4a). Sedan hoppar hon fram och tillbaka: när nosen syns försvinner rumpan, och tvärtom. Huvudena är isär (hon sträcker på halsen, lilla dinon lutar huvudet lägre). Nosen och svansen har var sin närbild på orden.
+2. **Ljudet:** gränsen i `rendera-snabb.sh` är sänkt till 0,72.
+3. **Räknebilden (2:16):** buskarna står tätare (`TATT`, bara i räknebilden och när trollsländan letar) och fyller bredden. De tänds en i taget, jättebusken sist och längst, och den sväller till på ordet *jättebuske* (`LYSER`, `SVALL`). Buskarnas mått är oförändrade.
+4. **Akt 3 (3:03–3:16):** närbild på rosa dinons ansikte i *"Nej, där är det tomt"*, och en halvnära när hon tittar upp bakom den större busken.
+5. **Gräset och jättebusken** granskade i 6 bilder/s: inget glider och inget går genom busken eller gräset framifrån.
+
+Inga nya krediter användes. 
+
+## Omgång 2, charm och rörelse (24/12)
+
+1. **Egna händelser, kinder, musikpaus:** trollsländan tror att kullarna i gräset är kullar och provar två, som båda hoppar till (`tr7`). Vid jättebusken sätter den sig på ett blad bredvid svansen, tittar på den och flyger fel (`tr20`). Bland löven har rosa dinon riktiga runda kinder i 3D-modellen, med konturen (`PUTA`, `PUFF`). Musiken tystnar 0,75 s före *Tittut!* och *Dubbelt tittut!* och börjar om på tittutet (`TYST`); den lilla busken darrar till först.
+2. **Förväntan och efterslag:** alla hopp går genom `lage()`, som nu har en längre och djupare hukning (minst 0,44 s när det finns tid), halsen 0,07 s efter kroppen och svansen led för led efter det. Hoppen bakom palmen och puffarna på svansen och busken tar sats bakåt. Buskarna svajar till när någon gått in bakom dem (`svaj`) och darrar när någon fnissar där bakom (`fnissB`).
+3. **Ansiktena:** en liten ändring var 1,8:e sekund, i otakt mellan de två (`LIV`), blinkningar i egen takt, korta blickar på den andra eller på barnet i scener med `titta: 1` (`glimt`), och lilla dinon nickar som om hon räknar när hon blundar. Scener med `stilla: 1` lämnas i fred. `node ansiktskoll.mjs` mäter att inget uttryck står still över 2 s och att båda inte blundar glatt längre än så: tom.
+4. **30 bilder/s:** `rendera-snabb.sh` renderar bilden i 30 bilder/s till `dinon-gommer-sig-ny.mp4`, som byter plats med den gamla först när den är kontrollerad.
+
+Inga nya bilder, inga nya krediter.
+
+## Att putsa härnäst
+
+1. **Ljud i hukningen:** hoppen och puffarna har fått tydligare rörelser, och några av dem kan få ett eget litet ljud i hukningen.
+2. **Slutrendering** i 1920 × 1080 när filmen är godkänd.

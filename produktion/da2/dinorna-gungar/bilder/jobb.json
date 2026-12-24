@@ -35,5 +35,13 @@
    "produktion/da2/stenar-till-frukten/kritig/sten2-gra.png"
   ],
   "format": "1:1"
+ },
+ "rundsten2": {
+  "prompt": "Same family and same hand as the reference images: thin soft crayon contour in a slightly darker tone, soft wax crayon texture, gentle depth and soft shading, few large simple shapes, muted warm colours. Hand-made children's picture book look. A single very low and very wide boulder, shaped like a flat loaf of bread: almost three times as wide as it is high, with a gently curved top like a shallow hill, short rounded ends and a flat base, seen straight from the side at eye level. Warm grey like the grey stones in the references, slightly darker towards the base, one or two very faint crayon marks, rounded friendly silhouette, no cracks, no moss. Centred, the whole object visible with space around it, plain pure white background, no shadow, no grass, no ground, no text.",
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/sten2-gra.png",
+   "produktion/da2/stenar-till-frukten/kritig/palm.png"
+  ],
+  "format": "16:9"
  }
 }
