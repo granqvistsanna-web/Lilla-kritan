@@ -1,5 +1,5 @@
 {
- "at": 1798100421,
+ "at": 1798100423,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -185,7 +185,8 @@
   {
    "text": "rendera-djungel.sh",
    "vad": "render",
-   "koad": 1798100300
+   "koad": 1798100300,
+   "start": 1798100421
   },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh --de",
