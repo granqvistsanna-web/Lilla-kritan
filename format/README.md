@@ -34,6 +34,7 @@ Alla avsnitt har **samma ram**. Bara berättelsen i mitten är ny. Intro, outro,
 | [rakna.md](rakna.md) | Räkna upp till 10: ordningen sak – prickar – siffra, femrader och femram för 6–10, tempot med paus efter fem och Malins fasta repliker. Gäller Kritans siffror, *Hur många?* och all räkning i avsnitten (utkast) |
 | [kritans-ord.md](kritans-ord.md) | Kritans ord: handlingsord för små barn i Kritans bok. *"Vad gör kaninen?"*, gisspaus, *"Hoppar!"*, *"Kaninen hoppar."*, och ett nytt ord som bygger ut (*högt*, *i sandlådan*). tio ord per film och ett kort hej då, tre ordlistor, 100 djur, sakord senare, mixar för längden (utkast) |
 | [kritans-ord-pa-papperet.md](kritans-ord-pa-papperet.md) | Kritans ord på papperet: ett stort djur på rent, benvitt papper som går och hittar en sak i taget. Charaden (Malin gissar vad djuret gör, ibland fel) och motsatser som liten berättelse, klistermärke per ord och klistermärkesark sist (utkast 2026-12-23) |
+| [veckodagar.md](veckodagar.md) | Veckodagarna: ett stort djur går längs sju väggar, en färg per dag, och gör en sak framför varje (*"På måndag gungar älgen."*). Formen från Kritans ord på papperet med vägg och benvitt golv, dagslingan, de fasta väggfärgerna, arket i veckans ordning och piloten *Älgens vecka* (utkast 2026-12-24) |
 | [tittut.md](tittut.md) | Serien Tittut: en figur gömmer sig bakom, under och i (recept v3, ca 1:20) |
 
 ## Tidslinje för ett avsnitt (ca 3–4 min)

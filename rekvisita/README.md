@@ -120,6 +120,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Mjölkglaset | [mjolkglas.md](mjolkglas.md) | Godnattsagorna, 022 |
 | Kudden | [kudde.md](kudde.md) | Godnattsagorna, Gissa teckningen (v2) |
 | Golvkudden | [golvkudde.md](golvkudde.md) | 109 Vad gör älgen? |
+| Pannkakorna | [pannkakor.md](pannkakor.md) | 115 Älgens vecka |
 | Pottan | [potta.md](potta.md) | Godnattsagorna |
 | Vällingflaskan | [vallingflaska.md](vallingflaska.md) | Godnattsagorna (lammets färd) |
 | Ullsäcken | [ullsack.md](ullsack.md) | 015 |

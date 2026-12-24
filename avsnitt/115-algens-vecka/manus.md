@@ -1,0 +1,178 @@
+# Avsnitt 115 – Älgens vecka
+
+Piloten för **Veckodagarna** ([`format/veckodagar.md`](../../format/veckodagar.md)): älgen går längs sju väggar, en färg per dag, och gör det som hör dagen till: förskolan på måndagen, pannkakor på torsdagen, fredagsmys, bad på lördagen. Malin gissar vad älgen gör, ibland fel. Ingen bok, ingen sång. Formen är [109 Vad gör älgen?](../109-vad-gor-algen/manus.md).
+
+Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar style to älgen gör saker but with new wall color for each weekday"*, om stillbilden: *"i like it"*, och efter det första manuset: *"maybe we can come up with things more typical for the weekdays also?"*, *"Skriv om manuset"*). Raderna och sysslorna är Claudes förslag.
+
+## Status
+
+| Grind | Status | Underlag |
+|---|---|---|
+| 1 · Manus | ✅ **version 2 godkänd av Sanna 2026-12-24** (*"Godkänn version 2"*): den typiska veckan, med ordningsfrågan och arkets frågor. Förslagen under *Öppet* gäller tills Sanna säger annat. Version 1, med 109:s sysslor, godkändes samma dag (*"Godkänn manuset"*) och ligger i [`aldre/`](aldre/manus-1.md). Slingan, meningen, de fasta replikerna och arket är oförändrade; sysslorna, sakerna och 10 av de 53 replikerna är nya | den här filen, [`rost.txt`](rost.txt) |
+| 2 · Stillbild och saker | väggarna: Sanna 2026-12-24 *"i like it"* (riktningen; bilden visar version 1:s sysslor). **Pannkakorna är klara** (Sannas bilder 2026-12-24, `rekvisita/pannkakor.md`, prov i `produktion/veckodagar/stillbild/pannkakor-prov.jpg`). Görs ihop med Sanna: papperet med hjärtat, om det inte ritas i kod. Kvar att visa: märket mot sin egen vägg, väggens överkant, den blå filten mot den blå väggen | [`produktion/veckodagar/stillbild/vaggar.jpg`](../../produktion/veckodagar/stillbild/vaggar.jpg), *Saker framför väggarna* nedan |
+| 3 · Röst | – (kan spelas in tidigast 2026-12-28, som 112) | [`rost.txt`](rost.txt) |
+| 4 · Ljud | förslag i kolumnen *Ljud*. Ett ljud saknas: penseln mot papperet (söks på Openverse). Ingen har lyssnat för den här filmen | *Rader* nedan |
+| 5 · Animatik | – | – |
+| 6 · Scenen | – (fframes, från 109:s `fframes/`) | – |
+
+## Kort
+
+| | |
+|---|---|
+| **Titel** | Älgens vecka (avsnitt 115) |
+| **YouTube-titel (förslag)** | *Veckans dagar för små barn \| Älgens vecka \| Lilla Kritan* |
+| **Figurer (2)** | **älgen** ([`algen-ella`](../../karaktarer/algen-ella.md)) bär filmen, **kaninen** ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md)) gräver i sandlådan på onsdagen |
+| **Plats (1)** | remsan med sju väggar och benvitt golv `#FAF8F2`. Papper utan vägg före måndagen och ovanför väggarna |
+| **Dagarna (7)** | måndag går till förskolan, tisdag målar, onsdag gräver, torsdag äter pannkakor, fredag myser, lördag badar, söndag vilar |
+| **Meningen** | *"På [dag] [gör] älgen [saken]."*, samma form alla sju dagarna |
+| **Felgissningar (2)** | *Målar älgen?* (gräver), *Äter älgen?* (badar). Båda felorden har filmen redan haft |
+| **Klistermärken (7)** | älgen i dagens handling framför dagens vägg, en rund stillbild per dag |
+| **Musik** | ingen ny: `gissa-glad-plockig` på 0,2 som i 109, halverad på söndagen |
+| **Längd** | ca 3:40 före prenumerera-kortet och outrot (57 repliker mot 109:s 59). Räknas om ur röstfilerna |
+
+## Varför de här sysslorna
+
+| Dag | Syssla | Det som hör dagen till |
+|---|---|---|
+| måndag | går till förskolan | veckan börjar: ryggsäcken hängs på kroken |
+| tisdag | målar | en vanlig dag med pyssel |
+| onsdag | gräver med kaninen | mitt i veckan, leker med en kompis |
+| torsdag | äter pannkakor | pannkakor på torsdagar |
+| fredag | myser under filten | fredagsmys |
+| lördag | badar | lördag kommer av *lögardag*, baddagen |
+| söndag | vilar | vilodagen |
+
+Lördagsgodis är valt bort: filmen är för barn på 1–4 år.
+
+## Saker framför väggarna
+
+| Dag | Vägg | Sak | Bild | Älgens rörelse |
+|---|---|---|---|---|
+| måndag | solgul `#F2B53A` | ryggsäcken på golvet, klädhängaren på väggen | `ryggsack` (grön) eller `ryggsack-brun`, väljs i grind 2; `kladhangare` | gången (109) med ryggsäcken i handen; **ny:** hänger upp den |
+| tisdag | korall `#F07A5F` | ett vitt papper på väggen, penseln | `pensel` (röd färg); papperet och hjärtat i kod | **ny:** målar (penseln i handen, tre drag) |
+| onsdag | grön `#5DB85C` | den låga sandlådan, spaden, kaninen | `sandlada-lag`, `spade` | `grava` (109) |
+| torsdag | teal `#2A8C7A` | pallen med tallriken och pannkakorna | `pall`, `tallrik`; `pannkakor` (traven och den rullade i klöven, Sannas bilder 2026-12-24) | `apple` (109) med pannkakan i stället för äpplet |
+| fredag | blå `#3F6EA6` | yllefilten, hopvikt på golvet | `yllefilt` (hopvikt och utbredd) | `sitter` (finns); **ny:** drar upp filten |
+| lördag | lila `#8A6BBE` | badkaret med badankan | `badkar-bla-kran`, `badanka` (som 112) | `bada` och `skum` (finns i riggen); kliver i över kanten som i 112 |
+| söndag | röd `#D9534A` | golvkudden | `rekvisita/golvkudde` | gäspar, lägger sig på sidan (109 rad 39–48) |
+
+Namnet på väggen, väggens kant mot golvet och prickarna ton i ton ritas i kod. Tre nya små rörelser (hänger upp, målar, drar upp filten). Pannkakorna är klara (`rekvisita/pannkakor.md`).
+
+## Rader
+
+Slingan är receptets: älgen går in framför den nya väggen → dagens namn (skrivs på väggen) → älgen går fram till saken och börjar → frågan → **gisspaus 2,5 s** → Malins gissning → märket slås upp → meningen → älgens svar → hej då till dagen (måndag och tisdag) eller ordningsfrågan *"Efter onsdag kommer …"* (från onsdagen), och skarven glider genom bilden.
+
+Handlingen kommer alltid före Malins replik. Namnet på väggen tonas bort när älgen går fram till saken.
+
+| # | Bild | Malin säger | Ljud |
+|---|---|---|---|
+| – | Benvitt papper utan vägg. Titeln *Älgens vecka* står på papperet i 3 s och tonas bort | – | `glimt` |
+| 01 | Älgen går in från vänster, stannar, vinkar (armen bakom kroppen) | Hej, älgen! | `steg`, `brum-glad-2` |
+| 02 | Halvnära, älgen ser klurig ut och tittar åt höger | Vad gör älgen den här veckan? | – |
+| | Älgen går åt höger. Den gula väggen glider in från höger | | `steg` |
+| **Måndag · går till förskolan** | | | |
+| 03 | Älgen stannar framför den gula väggen och ser sig om. *Måndag* skrivs på väggen | Måndag! | `krita-ritar` |
+| 04 | Älgen ser ryggsäcken på golvet, tar den i klöven och går åt höger. Kameran följer, väggens prickar glider förbi. Gisspaus | Vad gör älgen på måndag? | `steg` |
+| 05 | Helbild, älgen går med ryggsäcken. Märket *måndag* | Jag vet! Går! | `pop`, `steg` |
+| 06 | Klädhängaren glider in. Älgen stannar, sträcker sig och hänger ryggsäcken på en knopp | På måndag går älgen till förskolan. | `landa-mjuk` |
+| | Svar: älgen klappar ryggsäcken och nickar, mallig | | `brum-glad-4` |
+| 07 | Älgen tittar åt höger och går. Skarven glider genom bilden, gult ut, korall in | Hej då, måndag! | `steg` |
+| **Tisdag · målar** | | | |
+| 08 | Älgen stannar framför korallväggen, förvånad. *Tisdag* skrivs på väggen | Tisdag! | `krita-ritar` |
+| 09 | Älgen ser papperet på väggen och penseln på golvet, tar penseln och målar ett drag, ett till. Gisspaus, ett rött hjärta börjar synas | Vad gör älgen på tisdag? | `steg`, penseln |
+| 10 | Halvnära. Märket *tisdag* | Jag vet! Målar! | `pop` |
+| 11 | Närbild penseln: sista draget, hjärtat är klart. Älgen tar ett steg bakåt och tittar | På tisdag målar älgen ett hjärta. | penseln |
+| | Svar: älgen fnissar, den har en röd prick på mulen | | `brum-fniss-2` |
+| 12 | Älgen lägger ner penseln och går åt höger. Skarven: korall ut, grönt in | Hej då, tisdag! | `steg` |
+| **Onsdag · gräver** | | | |
+| 13 | Älgen stannar framför den gröna väggen. *Onsdag* skrivs på väggen | Onsdag! | `krita-ritar` |
+| 14 | Älgen hör något och tittar åt höger. Sandlådan glider in, kaninen sitter i sanden och gräver. Kaninen tittar upp, båda vinkar | Titta, kaninen! Hej, kaninen! | `sand`, `kanin-gullig-2` |
+| 15 | Älgen tar en spade, ställer sig bredvid lådan och gräver bakom en sandhög. Båda gräver. Gisspaus | Vad gör älgen på onsdag? | `grav`, `sand` |
+| 16 | Älgen stannar med spaden i luften och tittar på tittaren | Målar älgen? | – |
+| 17 | Älgen ser skeptisk ut och vaggar nej, kaninen ruskar på öronen | Nej! | `brum-fniss-1`, `kanin-gullig-3b` |
+| 18 | Båda gräver vidare. Märket *onsdag* | Gräver! | `pop`, `grav` |
+| 19 | Närbild spaden och sanden, sedan helbild | På onsdag gräver älgen i sanden. | `grav`, `sand` |
+| | Svar: de tittar på varandra och ler | | `brum-gullig-2b` |
+| 20 | Älgen ställer ner spaden och vinkar, kaninen vinkar och stannar kvar | Hej då, kaninen! | `kanin-gullig-2` |
+| 21 | Älgen går åt höger. Nästa färg tittar fram i bildens högerkant. **Paus 2 s** | Efter onsdag kommer … | `steg` |
+| **Torsdag · äter pannkakor** | | | |
+| 22 | Skarven glider genom bilden, grönt ut, teal in, och svaret kommer med färgen. Älgen stannar framför tealväggen och nosar i luften. *Torsdag* skrivs på väggen | Torsdag! | `krita-ritar` |
+| 23 | Älgen ser pallen med pannkakorna, går dit, tar en rullad pannkaka och tar en tugga. Gisspaus, en tugga till | Vad gör älgen på torsdag? | `steg`, `mums-6` |
+| 24 | Halvnära. Märket *torsdag* | Jag vet! Äter! | `pop` |
+| 25 | Närbild mulen, sista tuggan. Traven på tallriken har blivit lägre | På torsdag äter älgen pannkakor. | `mums-5` |
+| | Svar: älgen klappar sig på magen | | `brum-gullig-4` |
+| 26 | Älgen går åt höger. Nästa färg tittar fram i bildens högerkant. **Paus 2 s** | Efter torsdag kommer … | `steg` |
+| **Fredag · myser** | | | |
+| 27 | Skarven glider genom bilden, teal ut, blått in, och svaret kommer med färgen. Älgen stannar framför den blå väggen. *Fredag* skrivs på väggen | Fredag! | `krita-ritar` |
+| 28 | Älgen ser filten, går dit, sätter sig med klövarna framåt och drar upp filten till hakan. Den suckar nöjt och vaggar lite. Gisspaus | Vad gör älgen på fredag? | `steg`, `landa-mjuk`, `prassel-tyg` |
+| 29 | Halvnära. Märket *fredag* | Jag vet! Myser! | `pop` |
+| 30 | Närbild ansiktet över filtkanten, ögonen halvslutna, kinderna rosa | På fredag myser älgen under filten. | `brum-gullig-2b` |
+| | Svar: älgen kryper ihop lite till, klövarna sticker fram under filten | | `brum-gullig-4` |
+| 31 | Älgen viker undan filten, reser sig och går åt höger. Nästa färg tittar fram i bildens högerkant. **Paus 2 s** | Efter fredag kommer … | `prassel-tyg`, `steg` |
+| **Lördag · badar** | | | |
+| 32 | Skarven glider genom bilden, blått ut, lila in, och svaret kommer med färgen. Älgen stannar framför den lila väggen. *Lördag* skrivs på väggen | Lördag! | `krita-ritar` |
+| 33 | Älgen ser badkaret, går dit och kliver i över kanten. Skum, badankan guppar förbi, älgen plaskar lite. Gisspaus | Vad gör älgen på lördag? | `steg`, `plask`, `badanka-pip` |
+| 34 | Älgen stannar med klövarna på kanten och tittar på tittaren | Äter älgen? | – |
+| 35 | Älgen vaggar nej och fnissar, skum på hornet | Nej! | `brum-fniss-1` |
+| 36 | Älgen plaskar igen. Helbild. Märket *lördag* | Badar! | `pop`, `plask` |
+| 37 | Halvnära: älgen puttar på ankan, den guppar tillbaka | På lördag badar älgen med ankan. | `badanka-pip`, `plask` |
+| | Svar: älgen kliver ur över kanten och ruskar av sig vattnet | | `skaka-vatten`, `brum-glad-2` |
+| 38 | Älgen går åt höger, lite långsammare. Nästa färg tittar fram i bildens högerkant. **Paus 2 s** | Efter lördag kommer … | `steg` |
+| **Söndag · vilar** | | | |
+| 39 | Skarven glider genom bilden, lila ut, rött in, och svaret kommer med färgen. Älgen stannar framför den röda väggen och gäspar stort. *Söndag* skrivs på väggen | Söndag! | `gaspning-2`, `krita-ritar` |
+| 40 | Älgen ser golvkudden, går dit, kliver upp, sätter sig och lägger sig på sidan med huvudet på armen. Den blundar. Gisspaus | Vad gör älgen på söndag? | `steg`, `lagga-sig` |
+| 41 | Halvnära, älgen ligger stilla. Märket *söndag* faller in mjukt | Jag vet! Vilar. | `pop` |
+| 42 | Närbild ansiktet, lugna andetag | På söndag vilar älgen. | `brum-gullig-4b` |
+| 43 | Helbild, ett öra rycker till | Vila skönt, älgen. | – |
+| **Klistermärkesarket** | | | |
+| 44 | Kameran glider upp över väggens överkant till benvitt papper. Sju märken faller in, fyra över tre, i veckans ordning | En gång till! | `glimt`, `pop` |
+| 45–51 | Ett märke i taget studsar till på sitt ord, ca 2,5 s var. De två sista lugnt | Måndag! Tisdag! Onsdag! Torsdag! Fredag! Lördag. Söndag. | handlingens ljud lågt |
+| 52 | Alla sju märkena sitter stilla. **Gisspaus 2,5 s** | Vilken dag äter älgen pannkakor? | – |
+| 53 | Torsdagens märke studsar till och glimtar | På torsdag! | `pop`, `mums-5` lågt |
+| 54 | Alla märkena stilla igen. **Gisspaus 2,5 s** | Vilken dag badar älgen? | – |
+| 55 | Lördagens märke studsar till och glimtar | På lördag! | `pop`, `plask` lågt |
+| 56 | Alla sju märkena gungar till en gång tillsammans | En hel vecka! | `glimt` |
+| **Hej då** | | | |
+| 57 | Kameran glider ner till älgen som vilar på kudden | Hej då, älgen. Vi ses! | – |
+| – | Prenumerera-kortet, outrot | – | – |
+
+## Rösten
+
+Malin, Eleven v4, en tagg per replik: `[happy]`, `[curious]`, `[warm]`, `[playful]`. Hela manuset i en tagning, delat vid pauserna.
+
+**De fasta replikerna** används i alla veckofilmer och flyttas efter godkännandet till en egen mapp (`assets/ljud/roster/veckodagar/`): de sju namnen (03, 08, 13, 22, 27, 32, 39), de två hej då (07, 12), de fyra ordningsfrågorna (21, 26, 31, 38), arkets ramsa (45–51), *En gång till!* (44) och *En hel vecka!* (56). Nästa film spelar bara in sina egna 35 repliker.
+
+## Skillnader mot receptet
+
+- **Sysslorna hör dagen till**, i stället för 109:s lekplats. Det kostar tre nya små rörelser och en ny sak.
+- **Måndagens handling är att gå**, och klädhängaren visar vart: älgen hänger upp ryggsäcken, som i förskolans hall. Förskolan syns inte på annat sätt.
+- **Onsdagen frågar om älgen, inte om kaninen**, så att frågan och meningen har samma form alla sju dagarna.
+- **Meningen får saken med** där det finns en: *till förskolan*, *ett hjärta*, *i sanden*, *pannkakor*, *under filten*, *med ankan* ([[tydliga-repliker]]). Söndagen har bara handlingen.
+- **Ordningsfrågan och arkets frågor** är inlagda efter Sannas *"Lägg in båda"* (2026-12-24), se *Pedagogiska idéer* i receptet. Arkets fråga heter *"Vilken dag …?"* och inte *"När …?"*, så att barnet hör att svaret är en dag.
+- **Filmen börjar på papper utan vägg**, som 109. Veckan börjar när den gula väggen glider in.
+- **Väggen har en överkant**, så att kameran kan glida upp till papperet för arket.
+
+## Längden
+
+Uppskattning ca 3:40 (220 s): början 12 s, måndag 25 s, tisdag 23 s, onsdag 30 s, torsdag 21 s, fredag 22 s, lördag 25 s, söndag 20 s, arket 36 s, hej då 6 s. Räknas om ur röstfilerna och igen när rörelserna har fått sin tid (109 växte 12 s där).
+
+## Gissa, lära, lugnt
+
+- **Gissa (sju gånger, 2,5 s):** frågan kommer medan handlingen pågår.
+- **Ordningen (fyra gånger, 2 s):** *"Efter onsdag kommer …"* medan älgen går mot nästa vägg. Nästa färg tittar fram som ledtråd, och svaret är dagens namn när väggen glider in. Måndag och tisdag har *"Hej då"* i stället, så att barnet först får höra hur det går till.
+- **Minnas (två gånger, 2,5 s):** på arket frågar Malin vilken dag älgen åt pannkakor och badade, och märket svarar.
+- **Lära:** sju dagar, var och en fem gånger (namnet, frågan, meningen, hej då eller ordningsfrågan, arket; söndagen fyra), torsdag och lördag en gång till i arkets frågor. Varje dag har en syssla som barnet kan känna igen från sin egen vecka.
+- **Visa, vänta, säg:** handlingen först, Malin efter.
+- **Lugnt:** inget går genom något (älgen gräver bakom en sandhög, kliver i och ur badet över kanten, pannkakan och penseln går framför kroppen), ingen figur vänds runt, klövarna syns alltid (också under filten och i badet, över kanten), inga stödrepliker, ingen rörelsefråga till barnet, söndagen slutar stilla.
+
+## Öppet
+
+1. **Sysslorna:** godkänn eller byt, dag för dag.
+2. **Måndagen:** *går till förskolan* med ryggsäcken och klädhängaren (förslaget). Förskolan syns bara som kroken. Alternativ: tvättdag, älgen hänger tvätt på en lina.
+3. **Tisdagen:** älgen målar ett rött hjärta, eftersom penseln som finns är doppad i rött. Annat motiv?
+4. **Fredagen:** bara filten (förslaget), eller filten och nallen?
+5. **Lördagen:** badet (förslaget) eller lördagsgodis?
+6. **Söndagen:** *vilar* (förslaget) eller *sover*?
+7. **Andra språk:** pannkakor på torsdagar och bad på lördagar är svenskt. Den engelska filmen behöver minst en egen torsdag, alltså en ny bild och inte bara en ny röst.
+8. **Märket mot sin egen vägg** och den blå filten mot den blå väggen visas i en stillbild före animatiken.
+9. Receptets öppna punkter (väggfärgerna, prickarna, namnet på väggen, natten) gäller också här.

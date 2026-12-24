@@ -1,0 +1,53 @@
+01-hej-algen  [happy] Hej, älgen!
+02-den-har-veckan  [curious] Vad gör älgen den här veckan?
+03-mandag  [happy] Måndag!
+04-vad-gor-algen-pa-mandag  [curious] Vad gör älgen på måndag?
+05-gungar  [happy] Jag vet! Gungar!
+06-pa-mandag-gungar  [warm] På måndag gungar älgen.
+07-hej-da-mandag  [warm] Hej då, måndag!
+08-tisdag  [happy] Tisdag!
+09-vad-gor-algen-pa-tisdag  [curious] Vad gör älgen på tisdag?
+10-ater  [happy] Jag vet! Äter!
+11-pa-tisdag-ater  [warm] På tisdag äter älgen ett äpple.
+12-hej-da-tisdag  [happy] Hej då, tisdag!
+13-onsdag  [happy] Onsdag!
+14-titta-kaninen  [happy] Titta, kaninen! Hej, kaninen!
+15-vad-gor-algen-pa-onsdag  [curious] Vad gör älgen på onsdag?
+16-ater-algen  [curious] Äter älgen?
+17-nej-1  [playful] Nej!
+18-graver  [happy] Gräver!
+19-pa-onsdag-graver  [warm] På onsdag gräver älgen i sanden.
+20-hej-da-kaninen  [warm] Hej då, kaninen!
+21-hej-da-onsdag  [warm] Hej då, onsdag!
+22-torsdag  [happy] Torsdag!
+23-vad-gor-algen-pa-torsdag  [curious] Vad gör älgen på torsdag?
+24-aker  [happy] Jag vet! Åker!
+25-pa-torsdag-aker  [playful] På torsdag åker älgen rutschkana.
+26-hej-da-torsdag  [happy] Hej då, torsdag!
+27-fredag  [happy] Fredag!
+28-vad-gor-algen-pa-fredag  [curious] Vad gör älgen på fredag?
+29-graver-algen  [curious] Gräver älgen?
+30-nej-2  [playful] Nej!
+31-hoppar  [happy] Hoppar!
+32-pa-fredag-hoppar  [happy] På fredag hoppar älgen.
+33-hej-da-fredag  [warm] Hej då, fredag!
+34-lordag  [happy] Lördag!
+35-vad-gor-algen-pa-lordag  [curious] Vad gör älgen på lördag?
+36-laser  [happy] Jag vet! Läser!
+37-pa-lordag-laser  [warm] På lördag läser älgen en bok.
+38-hej-da-lordag  [warm] Hej då, lördag!
+39-sondag  [warm] Söndag!
+40-vad-gor-algen-pa-sondag  [curious] Vad gör älgen på söndag?
+41-vilar  [warm] Jag vet! Vilar.
+42-pa-sondag-vilar  [warm] På söndag vilar älgen.
+43-vila-skont  [warm] Vila skönt, älgen.
+44-en-gang-till  [happy] En gång till!
+45-m-mandag  [happy] Måndag!
+46-m-tisdag  [happy] Tisdag!
+47-m-onsdag  [happy] Onsdag!
+48-m-torsdag  [happy] Torsdag!
+49-m-fredag  [happy] Fredag!
+50-m-lordag  [warm] Lördag.
+51-m-sondag  [warm] Söndag.
+52-en-hel-vecka  [warm] En hel vecka!
+53-hej-da  [warm] Hej då, älgen. Vi ses!
