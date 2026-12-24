@@ -1,14 +1,6 @@
 {
- "at": 1798072276,
+ "at": 1798072311,
  "jobb": [
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "kort bit",
-   "koad": 1798071512,
-   "start": 1798071632,
-   "slut": 1798071744,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
    "koad": 1798072274,
-   "start": 1798072274
+   "start": 1798072274,
+   "slut": 1798072311,
+   "kod": 0
   }
  ]
 }
