@@ -1,5 +1,5 @@
 {
- "at": 1798099418,
+ "at": 1798099425,
  "jobb": [
   {
    "text": "avsnitt/029-leoparden-plockar-applen/film/satt-ihop.sh",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798099416,
    "start": 1798099416
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
+   "vad": "render",
+   "koad": 1798099425
   }
  ]
 }
