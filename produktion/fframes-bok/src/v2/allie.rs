@@ -1,7 +1,7 @@
 //! Alligatorn (Allie) ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/alligatorn-allie/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) och kansloRita (tungan) ur verktyg/rigg-motor.js. Byggd som orjan.rs: inga öron och ingen nosbild;
 //! näsborrarna, den långa leendebågen, ögonen och kinderna ritas i kod. Utelämnat: skuggan, sakerna,
-//! kläderna och ligga/golv (kroppRita; sidan anropar dem inte). JS-riggen har ingen tandborste. Tandmunnen och tårarna: delar.rs.
+//! kläderna och ligga/golv (kroppRita; sidan anropar dem inte). Tandmunnen (åtta tänder per rad), tandborsten och tårarna: delar.rs.
 use super::delar::{self, Tand};
 use super::{Vb, bild, del, f1, gnistor_farg};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
@@ -35,6 +35,8 @@ const TUNGA_KANT: &str = "#d9707f";
 const LINJE: &str = "#2a1d1a";
 const MUNLINJE: &str = "#4a6236";
 const MUNRGB: [f64; 3] = [122., 42., 28.]; // MUNFARG #7a2a1c
+// BORSTARM
+const BORSTE: delar::Borste = delar::Borste { axel: 125., l: 124., lut: -20., langd: 1., bubb_dx: 0. };
 const KIND: &str = "#f3a29e";
 const NASA: &str = "#4a6236";
 
@@ -76,6 +78,11 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let d = |xy: (f64, f64), grader: f64, dx: f64, dy: f64, skala: [f64; 2]| del(sx, xy, grader, dx, dy, skala);
     let img = |namn: &str, tr: String, op: f64| bild(ctx, &format!("allie-{namn}.png"), tr, op);
 
+    // borsten leds av munnen: huvudets plats (mal) och handens (grepp) i figurens ruta
+    let bm = delar::borst_mal(p, 512. + f.le_x, [f.mun[0] * MUNB, f.mun[1], f.mun[2], f.mun[3] + MY]);
+    let mal = [512. + sx * (bm[0] + 16. * r - 512.), FOTTER + sy * (bm[1] + 3. * a - 8. * u - FOTTER) + sank];
+    let grepp = delar::borst_grepp(&BORSTE, mal);
+
     // huvud(): skak och nick lägger förskjutningen framför ansiktet och öronen, boj skjuvar hela figuren från fötterna
     let (sk, ni) = (p.skak[0], p.nick[0]);
     let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
@@ -93,6 +100,8 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y - UT.3 * ut;
         let klapp = if p.klapp != 0. { p.klapp } else { 70. * p.fram[i] };
         let dx = sg * klapp + sg * GOM.3 * gom - sg * UT.2 * ut;
+        // borstarmen (vänster) följer borsten
+        let (dx, y0) = if i == 0 { delar::borst_arm(&BORSTE, p, grepp, vinkel, RIGG_ARM[0], sx, dx, y0) } else { (dx, y0) };
         if p.gang > 0. {   // gången: bakre armen framför kroppen ut över kanten, den främre tittar fram, de pendlar i otakt
             let sd = if sida == 0. { 1. } else { sida };
             let (bakre, g) = ((i == 0) == (sd > 0.), p.gang);
@@ -191,7 +200,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     } else { Svgr::empty() };
 
     let le_op = f.streck * (1. - kl(0., 1., (rx - 4.) / 10.));   // tandmunRita: leendet försvinner när munnen öppnas
-    let tandmun = delar::tandmun("allie", f, cx, [rx, f.mun[1], md, my], &mun_d, Some("#a33b45"), [Tand::Rund; 4]);
+    let tandmun = delar::tandmun("allie", f, cx, [rx, f.mun[1], md, my], &mun_d, Some("#a33b45"), [Tand::Rund; 8]);
     let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
@@ -217,6 +226,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 {kanslor}
             </g>
         </g>
+        {delar::borste(ctx, &BORSTE, p, grepp, mal)}
         {ben(0, true)}{ben(1, true)}
         {arm(0, "arm-l-fram", a0.v, a0.op[1])}{arm(1, "arm-r-fram", a1.v, a1.op[1])}
         {arm(0, "arm-l-klapp", a0.v, a0.op[2])}{arm(1, "arm-r-klapp", a1.v, a1.op[2])}

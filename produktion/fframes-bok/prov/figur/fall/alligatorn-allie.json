@@ -8,6 +8,7 @@
   "allie-arm-l.png",
   "allie-arm-r.png",
   "allie-body.png",
+  "tandborsten.png",
   "allie-arm-l-fram.png",
   "allie-arm-r-fram.png",
   "allie-arm-l-klapp.png",
@@ -70,6 +71,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -140,7 +149,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -198,6 +213,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -268,7 +291,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -326,6 +355,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -396,7 +433,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -454,6 +497,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -524,7 +575,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -582,6 +639,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -652,7 +717,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -710,6 +781,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -780,7 +859,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -838,6 +923,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -908,7 +1001,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -966,6 +1065,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -1036,7 +1143,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -1094,6 +1207,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -1164,7 +1285,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -1222,6 +1349,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -1292,7 +1427,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -1350,6 +1491,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -1420,7 +1569,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -1478,6 +1633,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -1548,7 +1711,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -1606,6 +1775,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -1676,7 +1853,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -1734,6 +1917,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -1804,7 +1995,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -1862,6 +2059,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -1932,7 +2137,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -1990,6 +2201,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -2060,7 +2279,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -2118,6 +2343,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -2188,7 +2421,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -2246,6 +2485,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -2316,7 +2563,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -2374,6 +2627,14 @@
     "tunga": 1,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -2444,7 +2705,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -2502,6 +2769,14 @@
     "tunga": 1,
     "tandNere": 0,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -2572,7 +2847,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -2630,6 +2911,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -2700,7 +2989,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -2758,6 +3053,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -2828,7 +3131,13 @@
      0
     ],
     "boj": -4.5,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -2886,6 +3195,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -2956,7 +3273,13 @@
      0
     ],
     "boj": 4.5,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -3014,6 +3337,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -3084,7 +3415,13 @@
      0
     ],
     "boj": 0,
-    "bada": 1
+    "bada": 1,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -3142,6 +3479,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -3212,7 +3557,13 @@
      0
     ],
     "boj": 0,
-    "bada": 1
+    "bada": 1,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -3270,6 +3621,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -3340,7 +3699,13 @@
      0
     ],
     "boj": 0,
-    "bada": 1
+    "bada": 1,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -3398,6 +3763,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -3468,7 +3841,13 @@
      0
     ],
     "boj": 2.5,
-    "bada": 1
+    "bada": 1,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -3526,6 +3905,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -3596,7 +3983,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -3654,6 +4047,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -3724,7 +4125,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -3782,6 +4189,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -3852,7 +4267,13 @@
      0
     ],
     "boj": 2.5,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -3910,6 +4331,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -3980,7 +4409,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -4038,6 +4473,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -4108,7 +4551,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -4166,6 +4615,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -4236,7 +4693,13 @@
      0
     ],
     "boj": -3.5,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -4294,6 +4757,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -4364,7 +4835,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -4422,6 +4899,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -4492,7 +4977,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -4550,6 +5041,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -4620,7 +5119,155 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
+   },
+   "utanfor": []
+  },
+  {
+   "n": "p-borstar",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": -2,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1.3,
+    "leBred": 1.15,
+    "leX": 0,
+    "streck": 1,
+    "mun": [
+     0,
+     0,
+     0,
+     462
+    ],
+    "oron": [
+     -4,
+     -4
+    ],
+    "armar": [
+     16,
+     16
+    ],
+    "luta": 0,
+    "strack": 1,
+    "sov": 0,
+    "kawaii": 0,
+    "glimt": 0,
+    "tand": 0,
+    "tunga": 0,
+    "tandNere": 1,
+    "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "glad"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     -223,
+     0
+    ],
+    "fram": [
+     1,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0,
+    "borste": 1,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -4678,6 +5325,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -4748,7 +5403,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -4806,6 +5467,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -4876,7 +5545,13 @@
      0
     ],
     "boj": 5.5,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -4934,6 +5609,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -5004,7 +5687,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -5062,6 +5751,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -5132,7 +5829,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -5190,6 +5893,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -5260,7 +5971,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -5318,6 +6035,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -5388,7 +6113,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -5446,6 +6177,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -5516,7 +6255,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -5574,6 +6319,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -5644,7 +6397,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -5702,6 +6461,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -5772,7 +6539,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -5830,6 +6603,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -5900,7 +6681,13 @@
      0
     ],
     "boj": 0,
-    "bada": 1
+    "bada": 1,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -5958,6 +6745,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -6028,7 +6823,13 @@
      0
     ],
     "boj": 0,
-    "bada": 1
+    "bada": 1,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -6086,6 +6887,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -6156,7 +6965,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0.5
+    "bada": 0.5,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -6214,6 +7029,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -6284,7 +7107,13 @@
      0
     ],
     "boj": -4.5,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -6342,6 +7171,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -6411,7 +7248,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -6469,6 +7312,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -6538,7 +7389,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -6596,6 +7453,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -6665,7 +7530,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -6723,6 +7594,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -6792,7 +7671,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -6850,6 +7735,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -6919,7 +7812,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -6977,6 +7876,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -7046,7 +7953,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -7104,6 +8017,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -7173,7 +8094,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -7231,6 +8158,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -7300,7 +8235,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -7358,6 +8299,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -7427,7 +8376,13 @@
      0
     ],
     "boj": 3.5,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -7485,6 +8440,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -7554,7 +8517,13 @@
      0
     ],
     "boj": 3.5,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -7612,6 +8581,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -7681,7 +8658,13 @@
      0
     ],
     "boj": 1.0925058032903188,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -7739,6 +8722,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -7808,7 +8799,13 @@
      0
     ],
     "boj": -2.5423467985414616,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -7866,6 +8863,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -7935,7 +8940,13 @@
      0
     ],
     "boj": 2.709890908892646,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -7993,6 +9004,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -8062,7 +9081,13 @@
      0
     ],
     "boj": 2.0572483830236576,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -8120,6 +9145,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -8189,7 +9222,13 @@
      0
     ],
     "boj": -3.5,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -8247,6 +9286,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -8316,7 +9363,13 @@
      0
     ],
     "boj": -2.057248383023654,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -8374,6 +9427,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -8444,7 +9505,13 @@
      0.5435778713738286
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -8502,6 +9569,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -8572,7 +9647,13 @@
      0.671010071662834
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -8630,6 +9711,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -8700,7 +9789,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -8758,6 +9853,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -8828,7 +9931,13 @@
      0.030153689607046064
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -8886,6 +9995,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -8955,7 +10072,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -9013,6 +10136,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -9082,7 +10213,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -9140,6 +10277,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -9209,7 +10354,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -9267,6 +10418,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -9336,7 +10495,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -9394,6 +10559,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -9463,7 +10636,13 @@
      0.23511410091698945
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   },
@@ -9521,6 +10700,14 @@
     "tunga": 0,
     "tandNere": 1,
     "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -9590,7 +10777,884 @@
      4.898587196589413e-17
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
+   },
+   "utanfor": []
+  },
+  {
+   "n": "r-borsta-0.8",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     -4
+    ],
+    "ogonY": 0,
+    "glad": [
+     0,
+     0
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     56,
+     42,
+     0.55,
+     469
+    ],
+    "oron": [
+     -3,
+     -3
+    ],
+    "armar": [
+     8,
+     8
+    ],
+    "luta": 0,
+    "strack": 1.02,
+    "sov": 0,
+    "kawaii": 0,
+    "glimt": 0,
+    "tand": 1,
+    "tunga": 1,
+    "tandNere": 1,
+    "tander": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "gapar"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     -223,
+     0
+    ],
+    "fram": [
+     1,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0,
+    "borste": 1,
+    "borstV": 0,
+    "borstX": 0.55,
+    "borstY": 0,
+    "borstNer": 185,
+    "skum": 0
+   },
+   "utanfor": []
+  },
+  {
+   "n": "r-borsta-2.2",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     1.0011660988921187,
+     1
+    ],
+    "ogonY": 0,
+    "glad": [
+     1,
+     1
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     56,
+     42,
+     0.55,
+     469
+    ],
+    "oron": [
+     -3,
+     -3
+    ],
+    "armar": [
+     8,
+     8
+    ],
+    "luta": 0,
+    "strack": 1.02,
+    "sov": 0,
+    "kawaii": 0,
+    "glimt": 0,
+    "tand": 1,
+    "tunga": 1,
+    "tandNere": 1,
+    "tander": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "gapar"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     -223,
+     0
+    ],
+    "fram": [
+     1,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0,
+    "borste": 1,
+    "borstV": -1.3572405786990278,
+    "borstX": 0.2502915247230297,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0.3164062500000002,
+    "bubblor": {
+     "k": 0.2592592592592597,
+     "t": 0.7000000000000002
+    }
+   },
+   "utanfor": []
+  },
+  {
+   "n": "r-borsta-4",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     -2.782131509385323,
+     1
+    ],
+    "ogonY": 0,
+    "glad": [
+     1,
+     1
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     56,
+     42,
+     0.55,
+     469
+    ],
+    "oron": [
+     -3,
+     -3
+    ],
+    "armar": [
+     8,
+     8
+    ],
+    "luta": 0,
+    "strack": 1.02,
+    "sov": 0,
+    "kawaii": 0,
+    "glimt": 0,
+    "tand": 1,
+    "tunga": 1,
+    "tandNere": 1,
+    "tander": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "gapar"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     -223,
+     0
+    ],
+    "fram": [
+     1,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0,
+    "borste": 1,
+    "borstV": -2.9410092598634125e-15,
+    "borstX": -0.6955328773463307,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 1,
+    "bubblor": {
+     "k": 1,
+     "t": 2.5
+    }
+   },
+   "utanfor": []
+  },
+  {
+   "n": "r-borsta-6",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     -0.9401675028447887,
+     -2
+    ],
+    "ogonY": 0,
+    "glad": [
+     1,
+     1
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     56,
+     42,
+     0.55,
+     469
+    ],
+    "oron": [
+     -3,
+     -3
+    ],
+    "armar": [
+     8,
+     8
+    ],
+    "luta": 0,
+    "strack": 1.02,
+    "sov": 0,
+    "kawaii": 0,
+    "glimt": 0,
+    "tand": 1,
+    "tunga": 1,
+    "tandNere": 1,
+    "tander": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "gapar"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     -223,
+     0
+    ],
+    "fram": [
+     1,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0,
+    "borste": 1,
+    "borstV": -1.155769864163683,
+    "borstX": -0.25815727299447083,
+    "borstY": -1,
+    "borstNer": 0,
+    "skum": 0.6,
+    "bubblor": {
+     "k": 1,
+     "t": 4.2
+    }
+   },
+   "utanfor": []
+  },
+  {
+   "n": "r-borsta-8",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     2.9227852486345016,
+     3
+    ],
+    "ogonY": 0,
+    "glad": [
+     1,
+     1
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     56,
+     42,
+     0.55,
+     469
+    ],
+    "oron": [
+     -3,
+     -3
+    ],
+    "armar": [
+     8,
+     8
+    ],
+    "luta": 0,
+    "strack": 1.02,
+    "sov": 0,
+    "kawaii": 0,
+    "glimt": 0,
+    "tand": 1,
+    "tunga": 1,
+    "tandNere": 1,
+    "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.6212922237554095
+    ],
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ],
+    "namn": "gapar"
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     -223,
+     0
+    ],
+    "fram": [
+     1,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0,
+    "borste": 1,
+    "borstV": 1.4265847744427305,
+    "borstX": 0.75922800764748,
+    "borstY": 1,
+    "borstNer": 0,
+    "skum": 0.6,
+    "bubblor": {
+     "k": 1,
+     "t": 5.8
+    }
+   },
+   "utanfor": []
+  },
+  {
+   "n": "r-borsta-11.5",
+   "f": {
+    "ogonS": [
+     1,
+     1
+    ],
+    "titt": [
+     0,
+     0
+    ],
+    "ogonY": 0,
+    "glad": [
+     1,
+     1
+    ],
+    "lock": [
+     0,
+     0
+    ],
+    "bryn": 0,
+    "brynY": [
+     0,
+     0
+    ],
+    "brynV": 0,
+    "kind": 1,
+    "le": 1,
+    "leBred": 1,
+    "leX": 0,
+    "streck": 0,
+    "mun": [
+     54,
+     30,
+     1,
+     448
+    ],
+    "oron": [
+     -5,
+     -5
+    ],
+    "armar": [
+     8,
+     8
+    ],
+    "luta": 0,
+    "strack": 1.03,
+    "sov": 0,
+    "kawaii": 0,
+    "glimt": 0.4285714285714277,
+    "tand": 1,
+    "tunga": 1,
+    "tandNere": 0,
+    "tander": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "tungan": [
+     0,
+     0,
+     0
+    ],
+    "tar": [
+     0,
+     0.3
+    ]
+   },
+   "p": {
+    "luta": 0,
+    "rikt": 0,
+    "upp": 0,
+    "bred": 0,
+    "strack": 0,
+    "sank": 0,
+    "armar": [
+     -223,
+     0
+    ],
+    "fram": [
+     1,
+     0
+    ],
+    "oron": [
+     0,
+     0
+    ],
+    "benFram": 0,
+    "ben": [
+     0,
+     0
+    ],
+    "benY": [
+     0,
+     0
+    ],
+    "benS": [
+     0,
+     0
+    ],
+    "lyft": 0,
+    "svans": 0,
+    "x": 0,
+    "klapp": 0,
+    "gang": 0,
+    "sving": 0,
+    "armY": 0,
+    "hand": 0,
+    "gnista": 0,
+    "skak": [
+     0,
+     0
+    ],
+    "nick": [
+     0,
+     0
+    ],
+    "boj": 0,
+    "bada": 0,
+    "borste": 1,
+    "borstV": 0,
+    "borstX": 0.5499999999999999,
+    "borstY": 1,
+    "borstNer": 185,
+    "skum": 0,
+    "bubblor": {
+     "k": 0,
+     "t": 9.3
+    }
    },
    "utanfor": []
   },
@@ -9655,6 +11719,14 @@
      1,
      1,
      0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "tungan": [
@@ -9718,7 +11790,13 @@
      0
     ],
     "boj": 0,
-    "bada": 0
+    "bada": 0,
+    "borste": 0,
+    "borstV": 0,
+    "borstX": -1,
+    "borstY": 0,
+    "borstNer": 0,
+    "skum": 0
    },
    "utanfor": []
   }

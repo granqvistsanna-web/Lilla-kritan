@@ -617,6 +617,28 @@
    ],
    "strack": 1.04
   },
+  "gapar": {
+   "namn": "gapar",
+   "titt": [
+    0,
+    -2
+   ],
+   "kind": 1,
+   "streck": 0,
+   "mun": [
+    62,
+    38,
+    0.55,
+    441
+   ],
+   "tand": 1,
+   "tunga": 1,
+   "oron": [
+    -3,
+    -3
+   ],
+   "strack": 1.02
+  },
   "flinar": {
    "namn": "visar tänderna",
    "glad": [
@@ -719,7 +741,13 @@
   ],
   "sakMun": 0,
   "sakBett": 0,
-  "sakPa": 0
+  "sakPa": 0,
+  "borste": 0,
+  "borstV": 0,
+  "borstX": -1,
+  "borstY": 0,
+  "borstNer": 0,
+  "skum": 0
  },
  "POSER": {
   "neutral": {
@@ -896,6 +924,18 @@
     6,
     6
    ]
+  },
+  "borstar": {
+   "namn": "borstar tänderna",
+   "armar": [
+    -228,
+    0
+   ],
+   "fram": [
+    1,
+    0
+   ],
+   "borste": 1
   },
   "stampar": {
    "namn": "stampar",

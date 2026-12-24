@@ -1751,6 +1751,7 @@ name = "kritan"
 version = "0.1.0"
 dependencies = [
  "fframes",
+ "image",
  "serde",
  "serde_json",
 ]

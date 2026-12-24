@@ -1,7 +1,7 @@
 //! Zebran (Zebbe) ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/zebran-zebbe/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) och kansloRita (tungan) ur verktyg/rigg-motor.js. Byggd som elsa.rs: mulen (zebbe-nos.png) med
 //! näsborrarna följer ansiktet, leendet ritas på mulen.
-//! Tandmunnen, saker i handen, tårarna och ligga/golv kommer ur delar.rs.
+//! Tandmunnen, tandborsten, saker i handen, tårarna och ligga/golv kommer ur delar.rs.
 //! Utelämnat: skuggan och kläderna.
 use super::delar::{self, Tand, Tillagg};
 use super::{Vb, bild, del, f1, gnistor};
@@ -37,6 +37,8 @@ const MUNLINJE: &str = "#4f342e";
 const KROPP: [f64; 4] = [508., 468., 288., 361.];
 const HAND: delar::Hand = delar::Hand { l: [168., 631.], r: [847., 630.], mun: [510., 546.], kant: 6. };
 const MUNRGB: [f64; 3] = [122., 46., 42.]; // MUNFARG #7a2e2a
+// BORSTARM
+const BORSTE: delar::Borste = delar::Borste { axel: 130., l: 121., lut: -20., langd: 1., bubb_dx: 0. };
 const KIND: &str = "#f4a7ad";
 const NASA: &str = "#a69084";
 
@@ -73,6 +75,11 @@ pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64,
     let d = |xy: (f64, f64), grader: f64, dx: f64, dy: f64, skala: [f64; 2]| del(sx, xy, grader, dx, dy, skala);
     let img = |namn: &str, tr: String, op: f64| bild(ctx, &format!("zebbe-{namn}.png"), tr, op);
 
+    // borsten leds av munnen: huvudets plats (mal) och handens (grepp) i figurens ruta
+    let bm = delar::borst_mal(p, 510. + f.le_x, [f.mun[0], f.mun[1], f.mun[2], f.mun[3] + MY]);
+    let mal = [512. + sx * (bm[0] + 36. * r - 512.), FOTTER + sy * (bm[1] + 4. * a - 10. * u - FOTTER) + sank];
+    let grepp = delar::borst_grepp(&BORSTE, mal);
+
     // huvud(): skak och nick lägger förskjutningen framför ansiktet och öronen, boj skjuvar hela figuren från fötterna
     let (sk, skl, ni, nil) = (p.skak[0], p.skak[1], p.nick[0], p.nick[1]);
     let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
@@ -98,6 +105,8 @@ pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64,
         let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y - UT.3 * ut;
         let klapp = if p.klapp != 0. { p.klapp } else { 70. * p.fram[i] };
         let dx = sg * klapp + sg * GOM.3 * gom - sg * UT.2 * ut;
+        // borstarmen (vänster) följer borsten
+        let (dx, y0) = if i == 0 { delar::borst_arm(&BORSTE, p, grepp, vinkel, RIGG_ARM[0], sx, dx, y0) } else { (dx, y0) };
         if p.gang > 0. {   // gången: bakre armen framför kroppen ut över kanten, den främre tittar fram, de pendlar i otakt
             let sd = if sida == 0. { 1. } else { sida };
             let (bakre, g) = ((i == 0) == (sd > 0.), p.gang);
@@ -231,6 +240,7 @@ pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64,
                 {kanslor}
             </g>
         </g>
+        {delar::borste(ctx, &BORSTE, p, grepp, mal)}
         {ben(0, true)}{ben(1, true)}
         {sak_fram}
         {img("arm-l-fram", arm_tr[0].clone(), arm_op[0][1])}{img("arm-r-fram", arm_tr[1].clone(), arm_op[1][1])}

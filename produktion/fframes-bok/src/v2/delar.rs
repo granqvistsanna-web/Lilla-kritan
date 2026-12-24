@@ -81,7 +81,6 @@ pub fn kropp(f: &Ansikte, p: &Pose, [cx, cy, rx, ry]: [f64; 4], fotter: f64) -> 
 
 // ---------- Tandmunnen (tandmun, tandmunRita) ----------
 
-const TANDX: [f64; 4] = [-0.6375, -0.2125, 0.2125, 0.6375];
 const MATT: [f64; 3] = [242., 226., 172.];
 const BLANK: [f64; 3] = [255., 255., 255.];
 const MUN: [f64; 3] = [196., 84., 92.];
@@ -95,29 +94,30 @@ fn rgb(a: [f64; 3], b: [f64; 3], k: f64) -> String {
     format!("rgb({},{},{})", c(0), c(1), c(2))
 }
 
-/// tandMatt: gapets överkant, underkant, tändernas höjd och bredd ur mun = [rx, ry, d, my]
-pub fn tand_matt([rx, ry, d, my]: [f64; 4]) -> (f64, f64, f64, f64) {
+/// tandMatt: gapets överkant, underkant och tändernas höjd ur mun = [rx, ry, d, my] (bredden, som beror på antalet, räknas i tandmun)
+pub fn tand_matt([_, ry, d, my]: [f64; 4]) -> (f64, f64, f64) {
     let (ovre, nedre) = (my - ry * (1. - d), my + ry);
     let h = nedre - ovre;
-    (ovre, nedre, 15f64.max(0.24 * h).min(h / 2. + 1.), 1.7 * rx / 4.)
+    (ovre, nedre, 15f64.max(0.24 * h).min(h / 2. + 1.))
 }
 
 /// gapets färg: varmt rosaröd när tänderna syns (f.tand); bas = figurens MUNFARG
 pub fn mun_farg(f: &Ansikte, bas: [f64; 3]) -> String { rgb(bas, MUN, kl(0., 1., tal(&f.ovrigt, "tand"))) }
 
-/// Lagren efter den öppna munnen i .munnen: tungan och åtta tänder klippta av munnen, munkanten och glansstjärnan. Munnen själv,
+/// Lagren efter den öppna munnen i .munnen: tungan och tänderna klippta av munnen, munkanten och glansstjärnan. Munnen själv,
 /// framtänderna och linjerna ritar figuren (leendets linje tonas med 1 − kl((rx − 4) / 10)). cx munnens mitt, mun = [rx, ry, d, my]
-/// med my i figurens ruta, mun_d = gapets path, kant = tandmun(id, kant), form = övre radens fyra tänder.
-pub fn tandmun<'a>(namn: &str, f: &Ansikte, cx: f64, mun: [f64; 4], mun_d: &str, kant: Option<&'static str>, form: [Tand; 4]) -> Svgr<'a> {
+/// med my i figurens ruta, mun_d = gapets path, kant = tandmun(id, kant), form = övre radens tänder: N (TANDMUN.antal) är
+/// antalet per rad, fyra hos alla utom alligatorn (åtta), och f.tander har 2 × N värden.
+pub fn tandmun<'a, const N: usize>(namn: &str, f: &Ansikte, cx: f64, mun: [f64; 4], mun_d: &str, kant: Option<&'static str>, form: [Tand; N]) -> Svgr<'a> {
     let [rx, ry, _, my] = mun;
     let (tand, tunga, glimt) = (tal(&f.ovrigt, "tand"), tal(&f.ovrigt, "tunga"), tal(&f.ovrigt, "glimt"));
     let tand_nere = f.ovrigt.get("tandNere").and_then(Value::as_f64).unwrap_or(1.);
-    let (ovre, nedre, th, tw) = tand_matt(mun);
+    let ((ovre, nedre, th), tw) = (tand_matt(mun), 1.7 * rx / N as f64);
     // tänderna och tungan tonar in först när munnen är så öppen att de går att läsa
     let las = kl(0., 1., (rx - 40.) / 10.) * kl(0., 1., (nedre - ovre - 18.) / 8.);
-    let tander: Vec<Svgr<'a>> = if tand * las > 0. { (0..8).map(|j| {
-        let rad = j >= 4;
-        let tx = cx - 0.85 * rx + ((j % 4) as f64 + 0.5) * tw;
+    let tander: Vec<Svgr<'a>> = if tand * las > 0. { (0..2 * N).map(|j| {
+        let rad = j >= N;
+        let tx = cx - 0.85 * rx + ((j % N) as f64 + 0.5) * tw;
         let kurva = (1. - ((tx - cx) / if rx != 0. { rx } else { 1. }).powi(2)).max(0.).sqrt();
         let ty = if rad { my + ry * kurva - th } else { ovre + if ovre < my { (my - ovre) * (1. - kurva) } else { 0. } - 4. };
         let bl = f.ovrigt.get("tander").and_then(|v| v.get(j)).and_then(Value::as_f64).unwrap_or(0.);
@@ -148,7 +148,7 @@ pub fn tandmun<'a>(namn: &str, f: &Ansikte, cx: f64, mun: [f64; 4], mun_d: &str,
     };
     // glansstjärnan växer fram och krymper på andra tanden uppe
     let stjarna: Svgr<'a> = if glimt > 0. && glimt < 1. {
-        let tr = format!("translate({} {}) scale({})", f1(cx + TANDX[2] * rx + 0.5 * tw), f1(ovre + 2.), f1((PI * glimt).sin()));
+        let tr = format!("translate({} {}) scale({})", f1(cx + 0.2125 * rx + 0.5 * tw), f1(ovre + 2.), f1((PI * glimt).sin()));
         fframes::svgr!(<path d="M0 -24 Q3 -3 24 0 Q3 3 0 24 Q-3 3 -24 0 Q-3 -3 0 -24Z" transform={tr} fill="#fff" stroke="#6fc3ee" stroke-width="3" stroke-linejoin="round" />)
     } else { Svgr::empty() };
     let (id, url) = (format!("{namn}-mun"), format!("url(#{namn}-mun)"));
@@ -170,7 +170,7 @@ pub struct Borste { pub axel: f64, pub l: f64, pub lut: f64, pub langd: f64, pub
 
 /// borstMal: borsthuvudets plats i ansiktets ruta, mun = [rx, ry, d, my] med my i figurens ruta
 pub fn borst_mal(p: &Pose, cx: f64, mun: [f64; 4]) -> [f64; 2] {
-    let (ovre, nedre, th, _) = tand_matt(mun);
+    let (ovre, nedre, th) = tand_matt(mun);
     [cx + tal(&p.ovrigt, "borstX") * mun[0], (ovre + nedre) / 2. + tal(&p.ovrigt, "borstY") * (nedre - ovre - th) / 2. + tal(&p.ovrigt, "borstNer")]
 }
 

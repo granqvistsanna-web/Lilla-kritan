@@ -19,10 +19,12 @@
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
 const $ = id => document.getElementById(id), MAPP = new URLSearchParams(location.search).get('figur');
+// det släta lejonet ligger i premium-v3 (samma rad i figurer/hamta.mjs), alla andra i premium
+const UNDER = MAPP === 'lejonet-lage' ? 'premium-v3' : 'premium';
 // doktorerna: stetoskopet och lampan ligger i en egen fil, och rockens mönster (#rock) och vita kant (#dkant) i figurens egna defs
 if (MAPP.startsWith('doktorn')) await new Promise(ok => { const sk = document.createElement('script'); sk.src = '/verktyg/doktor-saker.js'; sk.onload = ok; document.head.appendChild(sk); });
-const L = await v2rigg(MAPP), G = L.figur(512, L.FOTTER, 1, $('figurer'));
-{ const bas = `/assets/karaktarer/${MAPP}/premium/`, doc = new DOMParser().parseFromString(await (await fetch(bas + 'uttryck.html')).text(), 'text/html');
+const L = await v2rigg(MAPP, UNDER), G = L.figur(512, L.FOTTER, 1, $('figurer'));
+{ const bas = `/assets/karaktarer/${MAPP}/${UNDER}/`, doc = new DOMParser().parseFromString(await (await fetch(bas + 'uttryck.html')).text(), 'text/html');
   doc.querySelectorAll('#dkant, #rock').forEach(e => { e.querySelectorAll('image').forEach(i => i.setAttribute('href', bas + i.getAttribute('href'))); $('defs').appendChild(document.importNode(e, true)); }); }
 G.querySelector('.skugga')?.setAttribute('display', 'none');
 await G.klar;   // ödlan och taxen ritar kroppen på en duk och laddar bilden själva: vänta in den
@@ -30,7 +32,7 @@ await G.klar;   // ödlan och taxen ritar kroppen på en duk och laddar bilden s
 window.bilder = [...new Set([...$('kort').querySelectorAll('image')].map(im => new URL(im.getAttribute('href'), location.href).pathname))];
 // Sakerna i handen (figurens PROVSAKER: muggen, bullen, bollen, hatten) och kläderna (kaninens PROVKLADER, som står efter ROR i
 // sidan och därför läses ur texten). Bara saker som är bilder: en sak ritad i kod (skeden) skrivs i Rust av avsnittet.
-const sidan = await (await fetch(`/assets/karaktarer/${MAPP}/premium/uttryck.html`)).text(), rekv = t => t.replaceAll("'../../../rekvisita/", "'/assets/rekvisita/").replaceAll("'../../../../avsnitt/", "'/avsnitt/");
+const sidan = await (await fetch(`/assets/karaktarer/${MAPP}/${UNDER}/uttryck.html`)).text(), rekv = t => t.replaceAll("'../../../rekvisita/", "'/assets/rekvisita/").replaceAll("'../../../../avsnitt/", "'/avsnitt/");
 // sidans egna tandmunstal står efter ROR, utanför det v2-rigg.js läser in (röda dinon: TANDMUN.bubbDx = 170, bubblorna förbi noshornet)
 for (const [, k, v] of sidan.matchAll(/^TANDMUN\.(\w+) = ([-\d.]+);/gm)) if (L.TANDMUN) L.TANDMUN[k] = +v;
 // kaninens ATA (hur varje sak äts) står också efter ROR: ROR.ata läser den som global

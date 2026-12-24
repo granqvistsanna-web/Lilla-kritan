@@ -131,6 +131,14 @@
    1,
    1,
    1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
    1
   ],
   "tungan": [
@@ -689,7 +697,13 @@
    0
   ],
   "boj": 0,
-  "bada": 0
+  "bada": 0,
+  "borste": 0,
+  "borstV": 0,
+  "borstX": -1,
+  "borstY": 0,
+  "borstNer": 0,
+  "skum": 0
  },
  "POSER": {
   "neutral": {
@@ -866,6 +880,18 @@
     6,
     6
    ]
+  },
+  "borstar": {
+   "namn": "borstar tänderna",
+   "armar": [
+    -223,
+    0
+   ],
+   "fram": [
+    1,
+    0
+   ],
+   "borste": 1
   },
   "stampar": {
    "namn": "stampar",
