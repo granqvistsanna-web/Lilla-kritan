@@ -1,5 +1,5 @@
 {
- "at": 1798071637,
+ "at": 1798071677,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -7,14 +7,6 @@
    "koad": 1798070608,
    "start": 1798070608,
    "slut": 1798071137,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "kort bit",
-   "koad": 1798070652,
-   "start": 1798070825,
-   "slut": 1798070873,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
    "koad": 1798071347,
-   "start": 1798071499
+   "start": 1798071499,
+   "slut": 1798071677,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
