@@ -1,5 +1,5 @@
 {
- "at": 1798140729,
+ "at": 1798140751,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798138393,
    "start": 1798138424,
    "slut": 1798139690,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/intro/rendera.mjs",
-   "vad": "render",
-   "koad": 1798138500,
-   "start": 1798138741,
-   "slut": 1798138769,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "rendera-flod.sh",
    "vad": "render",
    "koad": 1798139947,
-   "start": 1798139947
+   "start": 1798139947,
+   "slut": 1798140751,
+   "kod": 0
   },
   {
    "text": "produktion/three-rum/render-koda.mjs",
