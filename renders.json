@@ -1,14 +1,6 @@
 {
- "at": 1798082296,
+ "at": 1798082334,
  "jobb": [
-  {
-   "text": "dela-b.sh",
-   "vad": "render",
-   "koad": 1798078988,
-   "start": 1798080685,
-   "slut": 1798080705,
-   "kod": 0
-  },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
    "vad": "render",
@@ -130,7 +122,9 @@
    "text": "avsnitt/029-leoparden-plockar-applen",
    "vad": "render",
    "koad": 1798082186,
-   "start": 1798082246
+   "start": 1798082246,
+   "slut": 1798082334,
+   "kod": 0
   },
   {
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet/badet-pl-effekter.wav",
