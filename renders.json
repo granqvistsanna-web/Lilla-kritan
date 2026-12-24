@@ -1,5 +1,5 @@
 {
- "at": 1798141547,
+ "at": 1798141581,
  "jobb": [
   {
    "text": "produktion/three-rum/render-koda.mjs",
@@ -15,14 +15,6 @@
    "koad": 1798139587,
    "start": 1798139978,
    "slut": 1798140215,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/078-raven-och-paraplyet-i-boken/en/rost.txt --en",
-   "vad": "render",
-   "koad": 1798139616,
-   "start": 1798139691,
-   "slut": 1798139772,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1798141405,
-   "start": 1798141405
+   "start": 1798141405,
+   "slut": 1798141581,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
