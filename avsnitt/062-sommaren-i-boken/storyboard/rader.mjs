@@ -7,10 +7,13 @@
 // Malins repliker, uppmätta (ffprobe, −3 dBFS, Sannas tagning 1 2026-11-27). Text ur ../rost.txt.
 import { ROST_EN } from './rost-en.mjs';
 import { ROST_DE } from './rost-de.mjs';
+import { ROST_PL } from './rost-pl.mjs';
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur ../en/rost.txt, längderna i rost-en.mjs (verktyg/rost-en.py), 2026-12-04
 // DE: tyska (?de, DE=1), Mamas repliker ur ../de/rost.txt, längderna i rost-de.mjs (verktyg/rost-en.py … de), 2026-12-13. EN är sann även för tyska: samma pauser som engelskan.
 export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
-export const EN = DE || (typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1');
+// PL: polska (?pl, PL=1), Julias repliker ur pl/rost.txt, längderna i rost-pl.mjs (verktyg/rost-en.py … pl), 2026-12-24. EN är sann även för polska.
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || (typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1');
 export const UPPSKATTAD = false;
 const ROST_SV = [
   ['01-titta-en-bok', 1.69, 'Titta! En bok.'],
@@ -108,7 +111,7 @@ const ROST_SV = [
   ['83-hejda-dammen', 1.09, 'Hej då, dammen!'],
   ['84-hejda-grodan-vi-ses', 2.13, 'Och hej då, grodan! Vi ses!'],
 ];
-export const ROST = DE ? ROST_SV.map((r, i) => ROST_DE[i + 1] ?? [r[0], 0, '']) : EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
+export const ROST = DE || PL ? ROST_SV.map((r, i) => (PL ? ROST_PL : ROST_DE)[i + 1] ?? [r[0], 0, '']) : EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
 export const L = n => ROST[n - 1][1];
 
 // Grodans röst (grind 4, Sanna 2026-11-27): befintliga ljud, valen i ../ljud-effekter.md.
@@ -118,13 +121,16 @@ const G = (f, o) => [f.replace(/-\d+$/, '') + '/' + f, o];
 // EN: Shanny är snabbare än Malin, så två repliker i rad i samma bild får 0,6 s mellan sig (sv 0,4), Sanna 4/12 "in between lines need pauses"
 export const MELLAN = EN ? 0.6 : 0.4;
 // de: Mamas filer, verktyg/qa-uttal.py (fonem för fonem) 2026-12-13. plask49: avståndet mellan de tre "platsch" i 49
-export const O = DE
+// pl: Julias filer, silencedetect −35 dB + whisper -ml 1, 2026-12-24. hoch: "w górę"
+export const O = PL
+  ? { hej: [0.42, 0.42, 0.40, 0.40], mums: 1.33, plask: 0.60, blom: [0.07, 0.03, 0.12, 1.25], torn: [0.06, 0.84], hoch: [1.20, 1.05] }
+  : DE
   ? { hej: [0.66, 0.54, 0.40, 0.72], mums: 1.50, plask: 0.68, blom: [0.40, 0.36, 0.34, 1.34], torn: [0.12, 0.88], hoch: [1.62, 1.40] }
   : EN
   ? { hej: [0.56, 0.6, 0.57, 0.6], mums: 1.48, plask: 0.74, blom: [0.15, 0.15, 0.48, 2.1], torn: [0.05, 0.93] }
   : { hej: [0.35, 0.35, 0.35, 0.35], mums: 2.1, plask: 0.9, blom: [0.15, 0.15, 0.55, 1.55], torn: [0.03, 0.55] };
 export const LYFT = [54, 56].map((n, i) => O.hoch ? O.hoch[i] : L(n) - 0.25);   // hinken lyfts: på "hoch" (de), i slutet av repliken (sv, en)
-export const PLASK49 = DE ? 0.53 : L(49) / 3;   // de tre plasken i 49
+export const PLASK49 = PL ? 0.31 : DE ? 0.53 : L(49) / 3;   // de tre plasken i 49
 const SVAR = 1.6;   // grodans svar i pausen mellan Malins fråga och hennes reaktion (som 056 och 059)
 // runda 12 (28/11): radernas egna tider som scenen också läser
 export const TA14 = 2.6, UPP15 = 1.7, FRAGA22B = 5.1, GRAV22F = 3.35, RIT22G = 5.4;   // tån i vattnet före frågan; laddar före hoppet; bygger före frågan; gräver tre skopor; kritan ritar slottet
@@ -284,4 +290,4 @@ export const GLES = 0.9;
 // snabbare intro (Sanna 27/11 "we need a faster intro"): öppningen får ingen extra luft, inte heller EN:s 0,6 s (enPaus 0 i 01a–02):
 // kritan börjar rita solen när intromusiken tar slut (musik.sh 9,05 s; EN 8,9 s, sv 9,0 s)
 for (const r of RADER) if (!['00', '01a', '01b', '02', '26'].includes(r.id)) r.d += GLES;
-if (DE) RADER.find(r => r.id === '02').d -= 0.5;   // Mamas öppning är längre: kritan börjar ändå när intromusiken tar slut (9,05 s)
+if (DE || PL) RADER.find(r => r.id === '02').d -= 0.5;   // Mamas (och Julias) öppning är längre: kritan börjar ändå när intromusiken tar slut (9,05 s)
