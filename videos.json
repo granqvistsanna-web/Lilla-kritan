@@ -21829,5 +21829,13 @@
    ]
   ],
   "manusAt": "2026-12-24 15:38"
+ },
+ "dinoland-intro": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-intro-1224-1627.mp4",
+  "duration": 15.1,
+  "rendered": "2026-12-24 16:27 (nytt intro, de första 15 s av avsnitt 1)",
+  "file": "produktion/da2/intro/dinoland-intro-pa-avsnitt-1.mp4",
+  "status": "granska",
+  "name": "Dinolands intro: Flygturen (på avsnitt 1)"
  }
 }
