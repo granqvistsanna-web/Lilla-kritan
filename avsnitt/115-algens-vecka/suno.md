@@ -1,6 +1,6 @@
 # Suno – Veckosången *Det blir sju* (gjord)
 
-**Status:** **gjord av Sanna i Suno 2026-12-24** (*Det blir sju*, 38,0 s): [`assets/ljud/musik/veckodagar/det-blir-sju.m4a`](../../assets/ljud/musik/veckodagar/det-blir-sju.m4a), originalet bredvid. Kvar: mät ordens tider (vilken version av texten som sjungs är inte kontrollerad mot filen), lägg sången sist på arket i manuset och i scenen. Sången klipps inte ([[klipp-aldrig-sangen]]). Förslaget skrevs 2026-12-24 efter Sannas *"maybe end with a short song or something to help learning?"*.
+**Status:** **gjord av Sanna i Suno 2026-12-24** (*Det blir sju*, 38,0 s): [`assets/ljud/musik/veckodagar/det-blir-sju.m4a`](../../assets/ljud/musik/veckodagar/det-blir-sju.m4a), originalet bredvid. Version 2 av texten nedan är den som sjungs, ord för ord, och ordens tider är mätta (*Tiderna*, 2026-12-24). Sången ligger sist på arket i manuset. Sången klipps inte ([[klipp-aldrig-sangen]]). Förslaget skrevs 2026-12-24 efter Sannas *"maybe end with a short song or something to help learning?"*.
 
 En kort sång sist på klistermärkesarket, ca 40 s. Dagarna sjungs i ordning två gånger och varje märke studsar på sitt namn. Mellanversen säger det filmen annars inte visar: efter söndag kommer måndag igen. Texten nämner inga sysslor, så **samma sång går i alla veckofilmer** och görs bara en gång.
 
@@ -39,6 +39,17 @@ lördag, söndag, det blir sju!
 
 [End]
 ```
+
+## Tiderna
+
+Mätta 2026-12-24 på den rena rösten (demucs): varje ords början i sekunder från sångens start, ur en inpassning av texten mot ljudet (torchaudio MMS_FA). Whisper (large-v3-turbo, vers för vers) hörde samma ord i samma ordning i alla tre verserna och ligger inom ca 0,3 s, utom första ordet i varje vers, där whisper börjar för tidigt. Ingen har lyssnat och jämfört med bilden än.
+
+| Vers | Orden |
+|---|---|
+| – | gitarr 0–2,4 |
+| 1 | **Måndag 2,9** först 3,6 och 4,1 **tisdag 4,3** sen 5,0 / **onsdag 5,8** kommer 6,4 efter 7,1 den 7,8 / **Torsdag 8,4** **fredag 9,0** räkna 9,8 nu 10,5 / **lördag 11,2** **söndag 11,8** det 12,6 blir 12,9 sju 13,2 (till 13,8) |
+| 2 | Sju 14,5 små 14,9 märken 15,3 på 16,0 en 16,4 rad 16,7 / hela 17,4 veckan 18,1 gör 18,8 mig 19,1 glad 19,4 / **Söndag 20,1** somnar 20,8 natten 21,5 lång 22,2 / **Måndag 22,9** vaknar 23,6 med 24,3 en 24,7 sång 24,9 (till 25,4) |
+| 3 | **Måndag 26,3** först 27,0 och 27,5 **tisdag 27,7** sen 28,4 / **onsdag 29,2** kommer 29,8 efter 30,5 den 31,2 / **Torsdag 31,8** **fredag 32,4** räkna 33,2 nu 33,9 / **lördag 34,5** **söndag 35,2** det 36,0 blir 36,6 sju 37,0 (till 37,6) |
 
 ## Bilden
 
