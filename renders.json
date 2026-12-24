@@ -1,14 +1,6 @@
 {
- "at": 1798127759,
+ "at": 1798127824,
  "jobb": [
-  {
-   "text": "produktion/da2/platser",
-   "vad": "förhandsvisning",
-   "koad": 1798126990,
-   "start": 1798126990,
-   "slut": 1798127036,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/ljud-original/roster/sommaren-i-boken-pl/julia-tagning-1.mp3",
    "vad": "render",
    "koad": 1798127615,
-   "start": 1798127615
+   "start": 1798127615,
+   "slut": 1798127824,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
