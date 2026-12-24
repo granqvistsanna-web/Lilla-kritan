@@ -1,5 +1,5 @@
 {
- "at": 1798088426,
+ "at": 1798088447,
  "jobb": [
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
@@ -120,6 +120,11 @@
    "start": 1798088391,
    "slut": 1798088426,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1798088446
   }
  ]
 }
