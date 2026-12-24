@@ -1,5 +1,5 @@
 {
- "at": 1798128573,
+ "at": 1798128577,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --de",
@@ -141,6 +141,11 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-pl.mp4",
    "vad": "render",
    "koad": 1798128557
+  },
+  {
+   "text": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-en.mp4",
+   "vad": "render",
+   "koad": 1798128577
   }
  ]
 }
