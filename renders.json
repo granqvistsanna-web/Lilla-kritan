@@ -1,14 +1,6 @@
 {
- "at": 1798090678,
+ "at": 1798090839,
  "jobb": [
-  {
-   "text": "dump.mjs",
-   "vad": "render",
-   "koad": 1798089086,
-   "start": 1798089087,
-   "slut": 1798089089,
-   "kod": 0
-  },
   {
    "text": "bas2.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/022-kaninen-ater-frukost/film/avsnitt-022-pl.mp4",
    "vad": "render",
    "koad": 1798090676,
-   "start": 1798090676
+   "start": 1798090676,
+   "slut": 1798090838,
+   "kod": 0
   }
  ]
 }
