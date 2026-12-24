@@ -1,5 +1,5 @@
 {
- "at": 1798139773,
+ "at": 1798139774,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -131,6 +131,12 @@
    "start": 1798139691,
    "slut": 1798139772,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/en/rost.txt --en",
+   "vad": "render",
+   "koad": 1798139772,
+   "start": 1798139772
   }
  ]
 }
