@@ -1,5 +1,5 @@
 {
- "at": 1798125834,
+ "at": 1798125838,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "rensa-target.py",
    "vad": "render",
-   "koad": 1798125461
+   "koad": 1798125461,
+   "start": 1798125838
   },
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
