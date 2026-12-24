@@ -1,14 +1,6 @@
 {
- "at": 1798093380,
+ "at": 1798093562,
  "jobb": [
-  {
-   "text": "avsnitt/057-katten-tvattar-handerna",
-   "vad": "render",
-   "koad": 1798089890,
-   "start": 1798089891,
-   "slut": 1798090007,
-   "kod": 0
-  },
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/029-leoparden-plockar-applen",
    "vad": "render",
    "koad": 1798093378,
-   "start": 1798093379
+   "start": 1798093379,
+   "slut": 1798093562,
+   "kod": 0
   }
  ]
 }
