@@ -1,5 +1,5 @@
 {
- "at": 1798151074,
+ "at": 1798151084,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798150113,
    "start": 1798150114,
    "slut": 1798151051,
-   "kod": 0
-  },
-  {
-   "text": "strip.mjs",
-   "vad": "render",
-   "koad": 1798150156,
-   "start": 1798150171,
-   "slut": 1798150182,
    "kod": 0
   },
   {
@@ -131,12 +123,15 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798150907,
-   "start": 1798151063
+   "start": 1798151063,
+   "slut": 1798151069,
+   "kod": 1
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
-   "koad": 1798150945
+   "koad": 1798150945,
+   "start": 1798151078
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
@@ -147,6 +142,11 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "render",
    "koad": 1798150995
+  },
+  {
+   "text": "produktion/da2/dinon-gommer-sig",
+   "vad": "förhandsvisning",
+   "koad": 1798151074
   }
  ]
 }
