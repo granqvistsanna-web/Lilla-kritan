@@ -1,5 +1,5 @@
 {
- "at": 1798084887,
+ "at": 1798084889,
  "jobb": [
   {
    "text": "dela08.sh",
@@ -113,7 +113,8 @@
   {
    "text": "avsnitt/054-lammet-badar/scener/badet",
    "vad": "render",
-   "koad": 1798084738
+   "koad": 1798084738,
+   "start": 1798084888
   },
   {
    "text": "produktion/ljud-original/roster/",
