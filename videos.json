@@ -23486,5 +23486,20 @@
   "rendered": "2026-12-24 23:18",
   "status": "granska",
   "name": "Dinoland 6: God natt, dinon vid grottan (stillbilder)"
+ },
+ "113-miniatyr": {
+  "stills": [
+   {
+    "label": "A lejonet nära (förslag)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/113-miniatyr-1224-2330-1.png"
+   },
+   {
+    "label": "B alla tre",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/113-miniatyr-1224-2330-2.png"
+   }
+  ],
+  "rendered": "2026-12-24 23:30 (två alternativ, inte sedda av Sanna än)",
+  "status": "granska",
+  "name": "113 Borsta tänderna: miniatyr, välj A eller B"
  }
 }
