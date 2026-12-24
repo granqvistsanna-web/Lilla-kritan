@@ -1,5 +1,5 @@
 {
- "at": 1798140751,
+ "at": 1798140932,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798138393,
    "start": 1798138424,
    "slut": 1798139690,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-pl.mp4",
-   "vad": "render",
-   "koad": 1798138651,
-   "start": 1798138772,
-   "slut": 1798139033,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/three-rum/render-koda.mjs",
    "vad": "render",
    "koad": 1798140726,
-   "start": 1798140726
+   "start": 1798140726,
+   "slut": 1798140931,
+   "kod": 0
   }
  ]
 }
