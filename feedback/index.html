@@ -168,7 +168,7 @@ a.rrow { cursor: pointer; } div.rrow:hover { background: none; }
 .ktile .tal { font: 500 clamp(32px, 4.2vw, 54px)/1 var(--font-num); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ktile .tal small { font-size: .4em; color: var(--ink-4); margin-right: .3em; }
 .ktile .delta { font-size: 13px; color: var(--ink-3); min-height: 1.5em; font-variant-numeric: tabular-nums; }
-.ktile .delta b { font-weight: 500; color: var(--ok); }
+.ktile .delta b { font-weight: 500; color: var(--ok); } .ktile .delta b.ner { color: var(--ember); }
 .kshare { display: flex; gap: 3px; height: 10px; margin-top: var(--s-4); filter: url(#vax); }
 .kshare i { flex: var(--n) 0 0; min-width: 3px; border-radius: 3px; background: var(--k); }
 /* Kanalerna: den största får vägen till målet uppritad, de andra var sitt kort */
@@ -183,10 +183,11 @@ a.rrow { cursor: pointer; } div.rrow:hover { background: none; }
 .kcard.stor .kwhen { font-size: clamp(38px, 4.6vw, 60px); line-height: 1; }
 .ktext { margin: calc(-1 * var(--s-2)) 0 0; font-size: 14px; color: var(--ink-2); }
 .kintro { margin-bottom: var(--s-7); }
-.kgoal { display: grid; grid-template-columns: 1fr auto; gap: var(--s-3) var(--s-4); font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.kgoal { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-3) var(--s-4); font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.kgoal > :nth-child(2), .kgoal .pct { margin-left: auto; }
 .kgoal b { font-weight: 500; color: var(--ink); }
 .kgoal .pct { font: 500 14px/1.4 var(--font-num); color: var(--ink); text-align: right; }
-.kbar { grid-column: 1 / -1; height: 12px; border-radius: var(--r-pill); background: var(--wash); }
+.kbar { grid-column: 1 / -1; flex: 0 0 100%; height: 12px; border-radius: var(--r-pill); background: var(--wash); }
 .kbar i { display: block; height: 100%; width: var(--p); min-width: 10px; max-width: 100%; border-radius: var(--r-pill); background: var(--k); filter: url(#vax); }
 .kcard label { margin-top: auto; font-size: 13px; color: var(--ink-4); display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); }
 .kcard input { width: 92px; height: var(--h-chip); border: 0; border-radius: var(--r-pill); padding: 0 var(--s-6); background: var(--wash); color: var(--ink); font: 500 13px var(--font-ui); text-align: right; }
@@ -212,7 +213,7 @@ a.rrow { cursor: pointer; } div.rrow:hover { background: none; }
 .kplan .e.mal { left: 0; top: calc(44 / 310 * 100% - 26px); }
 .kplan .e.fram { right: 0; top: calc(44 / 310 * 100% - 38px); font: 500 17px/1.2 var(--font-num); color: var(--ink); }
 .kplan .e.dub { top: calc(44 / 310 * 100% - 26px); transform: translateX(-50%); }
-.kplan .e.nu { left: var(--x); top: var(--y); transform: translate(16px, 6px); color: var(--ink-2); } .kplan .e.nu b { font-weight: 500; color: var(--ink); }
+.kplan .e.nu { left: var(--x); top: var(--y); transform: translate(16px, 1px); line-height: 1.1; color: var(--ink-2); } .kplan .e.nu b { font-weight: 500; color: var(--ink); }
 .kplan .e.start { left: 0; top: calc(100% + 4px); }
 .kkrita { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .22)); }
 .kkrita > span { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: rotate(-125deg); }
@@ -245,7 +246,8 @@ a.rrow { cursor: pointer; } div.rrow:hover { background: none; }
 .ktop > :last-child { text-align: right; color: var(--ink); font: 500 16px/1.3 var(--font-num); } .ktop > :last-child .sub { display: block; font: 400 12.5px/1.4 var(--font-ui); }
 @media (max-width: 860px) { .kcols, .kcard.stor { grid-template-columns: minmax(0, 1fr); } .kcard.stor { padding: var(--s-8); gap: var(--s-8); } .ksum { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .kpall, .kgrid { grid-template-columns: minmax(0, 1fr); } .kplan .e.dub { display: none; } .ktile { padding: var(--s-7); border-radius: 22px; }
-  .ktop { grid-template-columns: 18px 64px minmax(0, 1fr) auto; gap: var(--s-4); } .ktop img { width: 64px; } }
+  .ktop { grid-template-columns: 18px 64px minmax(0, 1fr) auto; gap: var(--s-4); } .ktop img { width: 64px; }
+  .ktop .name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; } .ktop .name + .sub { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 
 /* Manus bredvid det svenska, på videosidan */
 .manus { margin-bottom: var(--s-7); } .manus summary { list-style: none; cursor: pointer; margin: 0; } .manus summary::-webkit-details-marker { display: none; } .manus summary h2::before { content: "▸ "; color: var(--ink-4); } .manus[open] summary h2::before { content: "▾ "; } .manus[open] summary { margin-bottom: var(--s-4); } .manus table { width: 100%; border-collapse: collapse; font-size: 14px; } .manus td, .manus th { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-4); border-top: 1px solid var(--hairline); }
@@ -808,10 +810,11 @@ function plan(x, p, q) {
     <span class="kkrita"><span><svg width="66" height="18" viewBox="0 0 66 18" aria-hidden="true"><path d="M1 6 15 2v14L1 12Z" fill="var(--k)" stroke="var(--k)" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="1" width="52" height="16" rx="3" fill="var(--k)"/><rect x="19" y="1" width="42" height="16" fill="#fff" opacity=".4"/><path d="M24 1v16M56 1v16" stroke="#000" stroke-opacity=".2" stroke-width="1.5"/></svg></span></span></div>`;
 }
 const tidKvar = n => n < 60 ? `ungefär ${nr(Math.ceil(n))} ${plural(Math.ceil(n), "dag", "dagar")}` : n < 548 ? `ungefär ${nr(n / 30.4)} månader` : `ungefär ${nr(n / 365)} år`;
-function kanalKort(k, i, forst) {
+// Vägen går bara att rita när det finns ett datum inom fem år
+const ritas = k => { const x = kanalTal(k), n = prognos(x).n; return n > 0 && n <= 5 * 365 && x.folj >= 20; };
+function kanalKort(k, i, stor) {
   const x = kanalTal(k), p = prognos(x), q = prognos(x, 2), klar = !p.n, tidigt = x.folj < 20, ca = x.egna == null ? "ca " : "";
   const vecka = p.folj ? x.foljDag * 7 : x.timDag * 7, sak = p.folj ? "följare" : "timmar";
-  const stor = forst && !klar && !tidigt && p.n <= 5 * 365;   // bara då finns det en väg att rita
   // Ett krav: hur långt man kommit, och när just det blir klart
   const krav = (namn, nu, mal, enhet, n, c) => `<div class="kgoal"><b>${namn}</b><span>${n ? tidigt ? "" : !isFinite(n) ? "räcker inte i dagens takt" : n > 5 * 365 ? "klart om mer än 5 år" : "klart " + manad(n).toLowerCase() : "✓ klart"}</span><div class="kbar"><i style="--p:${Math.min(100, nu / mal * 100).toFixed(1)}%"></i></div><span>${c}${nr(nu)} av ${nr(mal)} ${enhet}</span><span class="pct">${nr(Math.min(100, nu / mal * 100), nu / mal < .01 ? 1 : 0)} %</span></div>`;
   const text = klar ? "Båda kraven ser ut att vara nådda. Kontrollera i Studio och ansök."
@@ -829,7 +832,7 @@ function kanalKort(k, i, forst) {
 function summa(ks) {
   const xs = ks.map(k => ({ k, ...kanalTal(k) })), sum = f => xs.reduce((n, x) => n + f(x), 0), forr = x => x.c.dagar[x.c.dagar.length - 2], sist = x => x.c.dagar[x.c.dagar.length - 1];
   const matt = xs.filter(forr), sedan = matt.length ? when(new Date(forr(matt[0])[0]), true) : "";
-  const okning = i => { if (!matt.length) return ""; const n = matt.reduce((a, x) => a + sist(x)[i] - forr(x)[i], 0); return n ? `<b>${n > 0 ? "+" : "−"}${nr(Math.abs(n))}</b> sedan ${esc(sedan)}` : `Samma som ${esc(sedan)}`; };
+  const okning = i => { if (!matt.length) return ""; const n = matt.reduce((a, x) => a + sist(x)[i] - forr(x)[i], 0); return n ? `<b${n < 0 ? ' class="ner"' : ""}>${n > 0 ? "+" : "−"}${nr(Math.abs(n))}</b> sedan ${esc(sedan)}` : `Samma som ${esc(sedan)}`; };
   const langa = stat.d.videor.filter(v => v.typ !== "Shorts").length, shorts = stat.d.videor.length - langa;
   const ruta = (i, namn, tal, ca, under, f) => `<div class="ktile" style="--i:${i}"><span class="lbl">${namn}</span><span class="tal">${ca ? "<small>ca</small>" : ""}<span data-tal="${Math.round(tal)}">${nr(tal)}</span></span><span class="delta">${under}</span>
     <div class="kshare">${xs.map(x => `<i data-k="${esc(x.k)}" style="--n:${f(x).toFixed(1)}" title="${esc(x.c.namn)}: ${nr(f(x))}"></i>`).join("")}</div></div>`;
@@ -851,10 +854,10 @@ function renderStat() {
   put($("#statLeg"), ks.map(k => `<span data-k="${esc(k)}"><i class="kdot"></i>${esc(namn(k))}</span>`).join(""));
   const sum = summa(ks);
   if ($("#statSum")._h !== sum) { put($("#statSum"), sum); raknaUpp($("#statSum")); }
-  const forst = ks.reduce((a, b) => kanalTal(b).folj > kanalTal(a).folj ? b : a);   // den största kanalen får det stora kortet
-  if (!$("#statKan").contains(document.activeElement)) put($("#statKan"), kanalKort(forst, 0, true) + `<div class="kgrid">${ks.filter(k => k !== forst).map((k, i) => kanalKort(k, i + 1)).join("")}</div>`);   // skriv inte över rutan medan hon fyller i den
-  $("#statKrav").textContent = "YouTube betalar först när en kanal har både 1 000 följare och tillräckligt mycket tittande. Datumet visar när båda är klara, om det fortsätter som nu.";
-  $("#statNote").textContent = `Tittandet ska vara 4 000 timmar på ett år, men 8 000 från 1 februari 2027. Shorts räknas inte. Efter det granskar YouTube kanalen innan pengarna börjar komma. "Ca" betyder att timmarna är gissade: jag räknar med att ${SEDD * 100} % av varje film ses. Den riktiga siffran står i Studio under Intäkter. Fyller du i den sparas den bara i den här webbläsaren.`;
+  const forst = ks.filter(ritas).reduce((a, b) => !a || kanalTal(b).folj > kanalTal(a).folj ? b : a, "");   // den största kanalen med en väg att rita får det stora kortet
+  if (!$("#statKan").contains(document.activeElement)) put($("#statKan"), (forst ? kanalKort(forst, 0, true) : "") + `<div class="kgrid">${ks.filter(k => k !== forst).map((k, i) => kanalKort(k, i + 1)).join("")}</div>`);   // skriv inte över rutan medan hon fyller i den
+  $("#statKrav").textContent = "YouTube betalar först när en kanal har både 1\u00a0000 följare och tillräckligt mycket tittande. Datumet visar när båda är klara, om det fortsätter som nu.";
+  $("#statNote").textContent = `Tittandet ska vara 4\u00a0000 timmar på ett år, men 8\u00a0000 från 1\u00a0februari 2027. Shorts räknas inte. Efter det granskar YouTube kanalen innan pengarna börjar komma. "Ca" betyder att timmarna är gissade: jag räknar med att ${SEDD * 100} % av varje film ses. Den riktiga siffran står i Studio under Intäkter. Fyller du i den sparas den bara i den här webbläsaren.`;
   const chip = (typ, v, txt, pa) => `<button class="chip" type="button" data-${typ}="${esc(v)}" aria-pressed="${pa}">${typ === "sk" && stat.d.kanaler[v] ? `<i class="kdot" data-k="${esc(v)}" style="margin:0"></i>` : ""}${esc(txt)}</button>`;
   put($("#statK"), chip("sk", "alla", "Alla kanaler", stat.kanal === "alla") + ks.map(k => chip("sk", k, namn(k), stat.kanal === k)).join(""));
   put($("#statS"), chip("ss", "dag", "Per dag", stat.sort === "dag") + chip("ss", "tot", "Totalt", stat.sort === "tot"));
