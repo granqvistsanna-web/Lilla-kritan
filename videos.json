@@ -23177,5 +23177,48 @@
   "file": "avsnitt/046-kaninen-gar-till-doktorn/film/avsnitt-046-pl.mp4",
   "status": "pagar",
   "name": "046 Kaninen går till doktorn (polska)"
+ },
+ "dinoland-dal-landskap": {
+  "stills": [
+   {
+    "label": "Hela dalen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-landskap-1224-2020-1.jpg"
+   },
+   {
+    "label": "1 Skogsbrynet",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-landskap-1224-2020-2.jpg"
+   },
+   {
+    "label": "1b Skogen, tätare",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-landskap-1224-2020-3.jpg"
+   },
+   {
+    "label": "2 Stora ängen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-landskap-1224-2020-4.jpg"
+   },
+   {
+    "label": "3 Dammen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-landskap-1224-2020-5.jpg"
+   },
+   {
+    "label": "4 Grottan",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-landskap-1224-2020-6.jpg"
+   },
+   {
+    "label": "4b Bergvägg hela bilden",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-landskap-1224-2020-7.jpg"
+   },
+   {
+    "label": "5 Jättarnas stig",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-landskap-1224-2020-8.jpg"
+   },
+   {
+    "label": "6 Stenbacken",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-landskap-1224-2020-9.jpg"
+   }
+  ],
+  "rendered": "2026-12-24 20:21",
+  "status": "granska",
+  "name": "Dinoland: nya landskap i dalen (skisser)"
  }
 }
