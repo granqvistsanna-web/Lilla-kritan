@@ -1,5 +1,5 @@
 {
- "at": 1798071945,
+ "at": 1798071947,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
-   "koad": 1798071945
+   "koad": 1798071945,
+   "start": 1798071945
   }
  ]
 }
