@@ -1,5 +1,5 @@
 {
- "at": 1798101300,
+ "at": 1798101319,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -31,14 +31,6 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken --de",
    "vad": "render",
    "koad": 1798099512
-  },
-  {
-   "text": "wh.sh",
-   "vad": "render",
-   "koad": 1798099609,
-   "start": 1798099609,
-   "slut": 1798099641,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -128,7 +120,9 @@
    "text": "ord053.sh",
    "vad": "render",
    "koad": 1798100438,
-   "start": 1798101281
+   "start": 1798101281,
+   "slut": 1798101319,
+   "kod": 0
   },
   {
    "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
