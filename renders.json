@@ -1,14 +1,6 @@
 {
- "at": 1798086475,
+ "at": 1798086590,
  "jobb": [
-  {
-   "text": "avsnitt/053-leoparden-stadar/scener/sovrummet",
-   "vad": "förhandsvisning",
-   "koad": 1798085143,
-   "start": 1798085173,
-   "slut": 1798085187,
-   "kod": 0
-  },
   {
    "text": "avsnitt/053-leoparden-stadar",
    "vad": "förhandsvisning",
@@ -85,7 +77,9 @@
    "text": "avsnitt/059-raven-plockar-blabar",
    "vad": "render",
    "koad": 1798085767,
-   "start": 1798086474
+   "start": 1798086474,
+   "slut": 1798086590,
+   "kod": 0
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken",
