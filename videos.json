@@ -21872,5 +21872,13 @@
   "rendered": "2026-12-24 16:37 (stillbilder, inget animerat)",
   "status": "granska",
   "name": "Dinoland 7: Dinon och flygdinon (stillbildsprov)"
+ },
+ "091-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/091-de-1224-1638.mp4",
+  "duration": 274.0,
+  "rendered": "2026-12-24 16:38 (Titeln är ett förslag. Språket är kollat av maskin, inte av en tysktalande.)",
+  "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-de.mp4",
+  "status": "granska",
+  "name": "091 Der Hund baut einen Spielplatz (tyska)"
  }
 }
