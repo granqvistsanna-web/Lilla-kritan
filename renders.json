@@ -1,14 +1,6 @@
 {
- "at": 1798088064,
+ "at": 1798088246,
  "jobb": [
-  {
-   "text": "b059.sh",
-   "vad": "render",
-   "koad": 1798087462,
-   "start": 1798087462,
-   "slut": 1798087506,
-   "kod": 0
-  },
   {
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "render",
    "koad": 1798088063,
-   "start": 1798088063
+   "start": 1798088063,
+   "slut": 1798088245,
+   "kod": 0
   }
  ]
 }
