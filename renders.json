@@ -1,5 +1,5 @@
 {
- "at": 1798146011,
+ "at": 1798146125,
  "jobb": [
   {
    "text": "produktion/da2/platser",
@@ -7,14 +7,6 @@
    "koad": 1798145318,
    "start": 1798145318,
    "slut": 1798145393,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/platser",
-   "vad": "render",
-   "koad": 1798145367,
-   "start": 1798145367,
-   "slut": 1798145379,
    "kod": 0
   },
   {
@@ -77,7 +69,9 @@
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
    "koad": 1798145845,
-   "start": 1798145846
+   "start": 1798145846,
+   "slut": 1798146124,
+   "kod": 0
   },
   {
    "text": "produktion/da2/platser",
