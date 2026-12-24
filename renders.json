@@ -1,14 +1,6 @@
 {
- "at": 1798139692,
+ "at": 1798139773,
  "jobb": [
-  {
-   "text": "klar-inne.sh",
-   "vad": "sätter ihop",
-   "koad": 1798133132,
-   "start": 1798133132,
-   "slut": 1798138153,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/en/rost.txt --en",
    "vad": "render",
    "koad": 1798139616,
-   "start": 1798139691
+   "start": 1798139691,
+   "slut": 1798139772,
+   "kod": 0
   }
  ]
 }
