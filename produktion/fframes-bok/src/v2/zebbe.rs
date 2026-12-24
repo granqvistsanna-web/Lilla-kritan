@@ -1,7 +1,9 @@
 //! Zebran (Zebbe) ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/zebran-zebbe/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) och kansloRita (tungan) ur verktyg/rigg-motor.js. Byggd som elsa.rs: mulen (zebbe-nos.png) med
-//! näsborrarna följer ansiktet, leendet ritas på mulen. Utelämnat: skuggan, tandmunnen, tårarna, tandborsten, sakerna, kläderna
-//! och ligga/golv (kroppRita).
+//! näsborrarna följer ansiktet, leendet ritas på mulen.
+//! Tandmunnen, saker i handen, tårarna och ligga/golv kommer ur delar.rs.
+//! Utelämnat: skuggan och kläderna.
+use super::delar::{self, Tand, Tillagg};
 use super::{Vb, bild, del, f1, gnistor};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use fframes::{FFramesContext, Svgr};
@@ -31,7 +33,10 @@ const TUNGA: &str = "#f6a6b0";
 const TUNGA_KANT: &str = "#d9707f";
 const LINJE: &str = "#2a1d1a";
 const MUNLINJE: &str = "#4f342e";
-const MUNFARG: &str = "#7a2e2a";
+// RORELSE.lagga.kropp och HAND
+const KROPP: [f64; 4] = [508., 468., 288., 361.];
+const HAND: delar::Hand = delar::Hand { l: [168., 631.], r: [847., 630.], mun: [510., 546.], kant: 6. };
+const MUNRGB: [f64; 3] = [122., 46., 42.]; // MUNFARG #7a2e2a
 const KIND: &str = "#f4a7ad";
 const NASA: &str = "#a69084";
 
@@ -53,6 +58,11 @@ fn mun_punkt(f: &Ansikte) -> [f64; 3] {
 }
 
 pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb) -> Svgr<'a> {
+    rita_med(ctx, f, p, s, t, vb, &Tillagg::default())
+}
+
+/// rita() med det figuren får utöver ansikte och pose (en sak i handen)
+pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb, till: &Tillagg<'_>) -> Svgr<'a> {
     let r = p.rikt.clamp(-1., 1.);
     let a = r.abs();
     let sida = if r > 0. { 1. } else if r < 0. { -1. } else { 0. };
@@ -68,7 +78,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
     let huvud_ora = if skl != 0. || nil != 0. { format!("translate({} {}) ", f1(10. * skl), f1(8. * nil)) } else { String::new() };
     let boj = if p.boj != 0. { format!(" translate(512 {FOTTER}) skewX({}) translate(-512 {})", f1(-p.boj), -FOTTER) } else { String::new() };
-    let figuren = format!("translate({} {}) rotate({} 512 {FOTTER}){boj}", f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
+    let figuren = format!("{}translate({} {}) rotate({} 512 {FOTTER}){boj}", delar::kropp(f, p, KROPP, FOTTER), f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
 
     // öronen: vrids kring leden, följer ansiktet 18 px åt sidan och lutar lite åt riktningen
     let ora = |i: usize| -> Svgr<'a> {
@@ -190,12 +200,21 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let gnist = gnistor(p.gnista, gx, gy, GNISTA);
 
     let (a0, a1) = (&ad[0], &ad[1]);
+    let tandmun = delar::tandmun("zebbe", f, cx, [rx, ry, md, my], &mun_d, Some("#a33b45"), [Tand::Rund; 4]);
+    let le_op = f.streck * (1. - kl(0., 1., (rx - 4.) / 10.));   // tandmunRita: leendet försvinner när munnen öppnas
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
+    // saken i handen: kan flytta armen och byta dess kopia, så den räknas före armarna ritas
+    let mut arm_tr: [String; 2] = std::array::from_fn(|i| d(RIGG_ARM[i], ad[i].v.0, ad[i].v.1, ad[i].v.2, [1., 1.]));
+    let mut arm_op = [ad[0].op, ad[1].op];
+    let [sak_bak, sak_fram, sak_over] = delar::sak(ctx, "zebbe", till.sak, p, &HAND, FOTTER, &figuren, &kropp_tr, &drag_tr, &mut arm_tr, &mut arm_op);
+
     let inne = fframes::svgr!(<g transform={figuren}>
         {ora(0)}{ora(1)}
         {img("tail", d(RIGG_SVANS, p.svans, 0., lyft(RIGG_SVANS.1), [1., 1.]), 1.)}
         {ben(0, false)}{ben(1, false)}
         {arm(0, "arm-l", a0.v2, a0.op2)}{arm(1, "arm-r", a1.v2, a1.op2)}
-        {arm(0, "arm-l", a0.v, a0.op[0])}{arm(1, "arm-r", a1.v, a1.op[0])}
+        {sak_bak}
+        {img("arm-l", arm_tr[0].clone(), arm_op[0][0])}{img("arm-r", arm_tr[1].clone(), arm_op[1][0])}
         <g transform={kropp_tr}>
             {img("body-tom", String::new(), 1.)}
             <g transform={drag_tr}>
@@ -205,16 +224,19 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 {kinder}
                 {ogon}
                 <g>
-                    <path d={mun_d} fill={MUNFARG} />
-                    <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round"><path d={le_d} opacity={f.streck} /></g>
+                    <path d={mun_d} fill={delar::mun_farg(f, MUNRGB)} />
+                    {tandmun}
+                    <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round"><path d={le_d} opacity={le_op} /></g>
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(0, true)}{ben(1, true)}
-        {arm(0, "arm-l-fram", a0.v, a0.op[1])}{arm(1, "arm-r-fram", a1.v, a1.op[1])}
-        {arm(0, "arm-l-klapp", a0.v, a0.op[2])}{arm(1, "arm-r-klapp", a1.v, a1.op[2])}
+        {sak_fram}
+        {img("arm-l-fram", arm_tr[0].clone(), arm_op[0][1])}{img("arm-r-fram", arm_tr[1].clone(), arm_op[1][1])}
+        {img("arm-l-klapp", arm_tr[0].clone(), arm_op[0][2])}{img("arm-r-klapp", arm_tr[1].clone(), arm_op[1][2])}
         {gnist}
+        {sak_over}
     </g>);
     super::ram("zebbe", vb, s, t, inne)
 }

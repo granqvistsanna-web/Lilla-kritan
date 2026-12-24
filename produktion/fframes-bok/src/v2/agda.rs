@@ -1,7 +1,9 @@
 //! Ankan Agda, rad för rad efter figur() och rita() i assets/karaktarer/ankan-agda/premium/uttryck.html, byggd som humle.rs.
 //! Ankan har inga öron (`oron` gör ingenting), stjärten följer posens `svans`, och näbben är två bilder (undernäbben sänks) med
 //! en mörk munhåla i kod. Sur näbb (le < 0) målar över konstens krokar. Tungan (mums) kommer ur kansloRita.
-//! Utelämnat (som i de andra modulerna): skuggan, tårarna, sovbilden och zzz, sakerna, kläderna och ligga/golv.
+//! Utelämnat (som i de andra modulerna): skuggan, sovbilden och zzz, sakerna, kläderna och ligga/golv.
+//! Tårarna kommer ur delar.rs.
+use super::delar;
 use crate::rigg::{Ansikte, Pose, kl, mix};
 use crate::v2::{Vb, bild, del, f1, gnistor, ram};
 use fframes::{FFramesContext, Svgr};
@@ -144,6 +146,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         fframes::svgr!(<path d={d} transform={tr} opacity={kl(0., 1., tk * 5.)} fill={TUNGA} stroke={TUNGA_KANT} stroke-width="3" stroke-linejoin="round" />)
     } else { Svgr::empty() };
 
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
 
@@ -166,7 +169,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                         <path d={surkrok} stroke="#b04a0c" stroke-width="7" />
                     </g>
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(true)}

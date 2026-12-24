@@ -1,8 +1,10 @@
 //! Leoparden Lova ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/leoparden-lova/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) ur verktyg/rigg-motor.js. Byggd som alma.rs. Lovas egna drag: magen (lova-mage.png) följer ansiktet till
 //! 40 %, nosfläcken är en bild (lova-nos.png), leendet en enda U-båge, och den ritade sovbilden (p.sovbild) med zzz (p.zt).
-//! Bilderna ur cut-tunn/. Utelämnat: skuggan, tandmunnen (tand, tunga, glimt), tårarna (kansloRita), saker i handen, kläder, ligga/golv
-//! och fig.riktArm (riktning() används inte i böckerna).
+//! Bilderna ur cut-tunn/.
+//! Tandmunnen, saker i handen, tårarna och ligga/golv kommer ur delar.rs.
+//! Utelämnat: skuggan, kläderna och fig.riktArm (riktning() används inte i böckerna).
+use super::delar::{self, Tand, Tillagg};
 use super::{Vb, bild, del, f1, gnistor, ram, tal, par};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use fframes::{FFramesContext, Svgr};
@@ -29,10 +31,19 @@ const SPETS: f64 = 36.;
 const GNISTA: [f64; 2] = [52., 22.];
 const LINJE: &str = "#2a1d1a";
 const MUNLINJE: &str = "#3a2a22";
-const MUNFARG: &str = "#7a2a1c";
+// RORELSE.lagga.kropp och HAND
+const KROPP: [f64; 4] = [510., 506., 286., 323.];
+// HAND saknar mun i uttryck.html (Lova äter inget)
+const HAND: delar::Hand = delar::Hand { l: [167., 635.], r: [854., 632.], mun: [0., 0.], kant: 6. };
+const MUNRGB: [f64; 3] = [122., 42., 28.]; // MUNFARG #7a2a1c
 const KIND: &str = "#ec8f96";
 
 pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb) -> Svgr<'a> {
+    rita_med(ctx, f, p, s, t, vb, &Tillagg::default())
+}
+
+/// rita() med det figuren får utöver ansikte och pose (en sak i handen)
+pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb, till: &Tillagg<'_>) -> Svgr<'a> {
     let r = p.rikt.clamp(-1., 1.);
     let (a, sida) = (r.abs(), if r > 0. { 1. } else if r < 0. { -1. } else { 0. });
     let (u, sx, sy, sank) = (p.upp, 1. + p.bred, f.strack + p.strack, p.sank);
@@ -42,7 +53,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
     let huvud_ora = if skl != 0. || nil != 0. { format!("translate({} {}) ", f1(10. * skl), f1(8. * nil)) } else { String::new() };
     let boj = if p.boj != 0. { format!(" translate(512 {FOTTER}) skewX({}) translate(-512 {})", f1(-p.boj), -FOTTER) } else { String::new() };
-    let figuren = format!("translate({} {}) rotate({} 512 {FOTTER}){boj}", f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
+    let figuren = format!("{}translate({} {}) rotate({} 512 {FOTTER}){boj}", delar::kropp(f, p, KROPP, FOTTER), f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
 
     // öronen: lutar med riktningen; ett öra som hänger utåt skjuts in mot huvudet
     let nara = |i: usize| (i == 0) == (sida < 0.);
@@ -181,11 +192,17 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             <path d="M-22 -22 H22 L-22 22 H22" stroke="#fff" stroke-width="21" /><path d="M-22 -22 H22 L-22 22 H22" stroke="#7a4a32" stroke-width="9" /></g>))
     }).collect();
 
+    let tandmun = delar::tandmun("lova", f, cx, [rx, ry, d, my], &mun_d, Some("#a33b45"), [Tand::Rund; 4]);
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
+    // saken i handen: kan flytta armen och byta dess kopia, så den räknas före armarna ritas
+    let [sak_bak, sak_fram, sak_over] = delar::sak(ctx, "lova", till.sak, p, &HAND, FOTTER, &figuren, &kropp_tr, &drag_tr, &mut arm_tr, &mut arm_op);
+
     ram("lova", vb, s, t, fframes::svgr!(<g><g transform={figuren} opacity={if sb { 0 } else { 1 }}>
         {ora(0)}{ora(1)}
         {bild(ctx, "lova-tail.png", del(sx, RIGG_SVANS, p.svans, 0., lyft(RIGG_SVANS.1), [1., 1.]), 1.)}
         {ben(0, false)}{ben(1, false)}
         {arm("lova-arm-l.png", &arm2_tr[0], arm2_op[0])}{arm("lova-arm-r.png", &arm2_tr[1], arm2_op[1])}
+        {sak_bak}
         {arm("lova-arm-l.png", &arm_tr[0], arm_op[0][0])}{arm("lova-arm-r.png", &arm_tr[1], arm_op[1][0])}
         <g transform={kropp_tr}>
             {bild(ctx, "lova-body-tom.png", String::new(), 1.)}
@@ -195,17 +212,20 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 <path d={NASA} fill="#5d3e34" />
                 {kinder}
                 {ogon}
-                <path d={mun_d} fill={MUNFARG} />
+                <path d={mun_d} fill={delar::mun_farg(f, MUNRGB)} />
+                {tandmun}
                 <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round">
                     <path d={nos_d} />
                     <path d={le_d} opacity={le_op} />
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(0, true)}{ben(1, true)}
+        {sak_fram}
         {arm("lova-arm-l-fram.png", &arm_tr[0], arm_op[0][1])}{arm("lova-arm-r-fram.png", &arm_tr[1], arm_op[1][1])}
         {arm("lova-arm-l-klapp.png", &arm_tr[0], arm_op[0][2])}{arm("lova-arm-r-klapp.png", &arm_tr[1], arm_op[1][2])}
         {gnistor(p.gnista, (RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., gy, GNISTA)}
+        {sak_over}
     </g>{sovbild}{zzz}</g>))
 }

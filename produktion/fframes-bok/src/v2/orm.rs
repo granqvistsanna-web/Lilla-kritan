@@ -1,7 +1,8 @@
 //! Ormen Olle, rad för rad efter figur() och rita() i assets/karaktarer/ormen-olle/premium/uttryck.html, byggd som humle.rs.
 //! Ansiktet (ögon, näsborrar, kluven tunga, flinet) sitter på huvudet i ormen-body.png. Armar och ben finns bara för samma API
 //! (alla deras bilder är den helt genomskinliga ormen-tom.png), så de ritas inte; kinderna har opacity 0 i JS och ritas inte.
-//! Utelämnat (som i de andra modulerna): skuggan, tårarna, sakerna, kläderna och ligga/golv.
+//! Utelämnat (som i de andra modulerna): skuggan, sakerna, kläderna och ligga/golv. Tårarna kommer ur delar.rs.
+use super::delar;
 use crate::rigg::{Ansikte, Pose, kl, mix};
 use crate::v2::{Vb, bild, f1, ram};
 use fframes::{FFramesContext, Svgr};
@@ -13,6 +14,7 @@ const FOTTER: f64 = 973.;
 // RIGG arm-l/arm-r (för gnistans mitt)
 const RIGG_ARM: [(f64, f64); 2] = [(420., 700.), (620., 700.)];
 const OGON: [[f64; 2]; 2] = [[452., 252.], [568., 246.]];
+const KINDER: [[f64; 2]; 2] = [[414., 326.], [608., 342.]]; // bara för tårarna (kinderna ritas inte)
 // KAWAII.ogon och .skala
 const KW_OGON: [[f64; 2]; 2] = [[448., 258.], [574., 252.]];
 const KW_SKALA: [f64; 2] = [1.35, 1.45];
@@ -150,6 +152,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let tr = format!("translate({} {}) rotate({})", f1(mx + tx * mb * 0.8), f1(my_t), f1(-tv));
         fframes::svgr!(<path d={d} transform={tr} opacity={kl(0., 1., tk * 5.)} fill={TUNGA} stroke={TUNGA_KANT} stroke-width="3" stroke-linejoin="round" />)
     } else { Svgr::empty() };
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
 
     // klappgnistan (ormens strecken börjar 16 px ut, inte 22 som v2::gnistor)
     let gn = p.gnista;
@@ -182,7 +185,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                     <path d={mun_d} fill={MUNFARG} />
                     <path d={le_d} fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round" opacity={f.streck} />
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {gnistor}

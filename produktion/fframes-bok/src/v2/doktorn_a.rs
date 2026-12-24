@@ -2,7 +2,8 @@
 //! assets/karaktarer/doktorn-a/premium/uttryck.html, med stetoskopet och öronlampan ur verktyg/doktor-saker.js (posens steto,
 //! lampa, ljus), huvud() (skak, nick, boj) och tungan ur kansloRita() i verktyg/rigg-motor.js. Byggd som doktorn_a.rs: armarna
 //! ritade i kod, huvudet en egen bild i ansiktsgruppen, figurens egen vita kant (#dkant) under ramens. Rockens mönster (#rock)
-//! behöver doktorn-a-rock-tile.png i media. Utelämnat: skuggan och tårarna (figuren har ingen tandmun eller kläder).
+//! behöver doktorn-a-rock-tile.png i media. Tårarna kommer ur delar.rs. Utelämnat: skuggan (figuren har ingen tandmun eller kläder).
+use super::delar;
 use super::{Vb, bild, del, f1, par, ram, tal};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use fframes::{FFramesContext, Svgr};
@@ -282,6 +283,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             fframes::svgr!(<path d={dd} transform={tt} opacity={kl(0., 1., tk * 5.)} fill={TUNGA} stroke={TUNGA_KANT} stroke-width="3" stroke-linejoin="round" />)
         }
     } else { Svgr::empty() };
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
 
     // rockens mönster (#rock)
     let rock: Svgr<'a> = match ctx.get_image("doktorn-a-rock-tile.png") {
@@ -318,7 +320,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                             <path d={mun_d} fill={MUNFARG} />
                             <g fill="none" stroke={MUNLINJE} stroke-width="5.5" stroke-linecap="round"><path d={le_d} opacity={f.streck} /></g>
                         </g>
-                        {tunga}
+                        {kanslor}
                     </g>
                 </g>
             </g>

@@ -3,8 +3,10 @@
 //! ansiktet, magen (rut-mage.png) 40 %, armarna göms bakom kroppen (GOM) och glider ut uppe (UT).
 //! Ansiktsmasken (mask#ansiktsmask, bilden cut/rut-kropp-mask.png) ligger i sidans <defs> utanför figur(): den används bara när
 //! rut-kropp-mask.png finns i media/ (på provsidan och i figurKort finns den inte, och då maskas inget).
-//! Utelämnat: skuggan, tandmunnen, tandborsten, tårarna, saker, kläder, ligga/golv, sovbilden.
-use super::{Vb, bild, del, f1, gnistor, ram};
+//! Tandmunnen, tårarna och
+//! tandborsten kommer ur delar.rs. Utelämnat: skuggan och sovbilden.
+use super::delar::{self, Tand};
+use super::{Vb, bild, del, f1, gnistor, ram, tal};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use fframes::{FFramesContext, Svgr};
 
@@ -32,7 +34,9 @@ const TUNGA_B: f64 = 22.;
 const TUNGA_L: f64 = 42.;
 const LINJE: &str = "#2a1d1a";
 const MUNLINJE: &str = "#3a2a22";
-const MUNFARG: &str = "#7a2a1c";
+const MUNRGB: [f64; 3] = [122., 42., 28.]; // MUNFARG #7a2a1c
+// BORSTARM
+const BORSTE: delar::Borste = delar::Borste { axel: 129., l: 124., lut: -4., langd: 1., bubb_dx: 0. };
 const KIND: &str = "#f5a9ab";
 
 fn sm(x: f64) -> f64 { let x = x.clamp(0., 1.); x * x * (3. - 2. * x) }
@@ -52,6 +56,11 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let lyft = |y: f64| -(sy - 1.) * (FOTTER - y) + sank;
     let nara = |i: usize| (i == 0) == (sida < 0.);
     let im = |namn: &str, tr: String, op: f64| bild(ctx, &format!("rut-{namn}.png"), tr, op);
+
+    // borsten leds av munnen: huvudets plats (mal) och handens (grepp) i figurens ruta
+    let bm = delar::borst_mal(p, 510. + f.le_x + 0.3 * tal(&p.ovrigt, "borstNer"), [f.mun[0], f.mun[1], f.mun[2], f.mun[3] + MY]);
+    let mal = [512. + sx * (bm[0] + 36. * r - 512.), FOTTER + sy * (bm[1] + 4. * a - 10. * u - FOTTER) + sank];
+    let grepp = delar::borst_grepp(&BORSTE, mal);
 
     // huvud(): skak och nick lägger förskjutningen framför ansiktet, skl och nil framför öronen, boj skjuvar hela figuren från fötterna
     let (sk, skl, ni, nil) = (p.skak[0], p.skak[1], p.nick[0], p.nick[1]);
@@ -80,6 +89,8 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y - UT.3 * ut;
         let klapp = if p.klapp != 0. { p.klapp } else { 70. * p.fram[i] };
         let dx = sg * klapp + sg * GOM.3 * gom - sg * UT.2 * ut;
+        // borstarmen (vänster) följer borsten
+        let (dx, y0) = if i == 0 { delar::borst_arm(&BORSTE, p, grepp, vinkel, RIGG_ARM[0], sx, dx, y0) } else { (dx, y0) };
         let d = |v: f64, x: f64, y: f64| del(sx, RIGG_ARM[i], v, x, y, [1., 1.]);
         if p.gang > 0. {   // gången: bakre armen framför kroppen ut över kanten, den främre tittar fram, de pendlar i otakt
             let sd = if sida == 0. { 1. } else { sida };
@@ -188,19 +199,23 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         }
     } else { Svgr::empty() };
 
+    let tandmun = delar::tandmun("rut", f, cx, [rx, ry, d, my], &mun_d, Some("#a33b45"), [Tand::Rund; 4]);
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
+
     let ansikte: Svgr<'a> = fframes::svgr!(<g transform={drag_tr}>
         {im("nos", String::new(), 1.)}
         {kinder}
         {ogon}
         <g>
-            <path d={mun_d} fill={MUNFARG} />
+            <path d={mun_d.clone()} fill={delar::mun_farg(f, MUNRGB)} />
+            {tandmun}
             <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
                 <path d={nos_d} />
-                <path d={le_d} opacity={f.streck} />
+                <path d={le_d} opacity={f.streck * (1. - kl(0., 1., (rx - 4.) / 10.))} />
             </g>
         </g>
         <path d="M510 444 C527 444 535 447 535 455 C535 464 520 474 510 474 C500 474 485 464 485 455 C485 447 493 444 510 444 Z" fill="#2f2120" />
-        {tunga}
+        {kanslor}
     </g>);
     // ansiktsmasken: kroppens fyllning, så att kindbandet aldrig sticker ut över kanten
     let ansikte = match ctx.get_image("rut-kropp-mask.png") {
@@ -226,6 +241,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             {im("mage", mage_tr, 1.)}
             {ansikte}
         </g>
+        {delar::borste(ctx, &BORSTE, p, grepp, mal)}
         {ben(0, true)}{ben(1, true)}
         {arm(0, "arm-l-fram", &tr, op[0][1])}{arm(1, "arm-r-fram", &tr, op[1][1])}
         {arm(0, "arm-l-klapp", &tr, op[0][2])}{arm(1, "arm-r-klapp", &tr, op[1][2])}

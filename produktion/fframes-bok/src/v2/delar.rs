@@ -256,6 +256,24 @@ pub fn kanslor<'a>(f: &Ansikte, ogon: [[f64; 2]; 2], kinder: [[f64; 2]; 2], ogon
     fframes::svgr!(<g>{pool}{tunga}{tarar}</g>)
 }
 
+/// munPunkt: [x, y, halv bredd] för tungan. mun = [rx, ry, d, my]: den öppna munnens ruta, annars leendets (mitt cx, le_y, halv bredd le_halv)
+pub fn mun_punkt(cx: f64, [rx, ry, d, my]: [f64; 4], le_y: f64, le_halv: f64) -> [f64; 3] {
+    let h = ry * 4. / 3.;
+    let topp = h * (1. - d);
+    if 2. * rx > 1. { [cx, my - 0.75 * topp + 0.75 * (topp + h) * 0.62, rx.max(10.)] }
+    else if 2. * le_halv > 1. { [cx, le_y, le_halv.max(10.)] } else { [512., 462., 20.] }
+}
+
+/// kansloRitas tunga med standardmåtten (KANSLOR0: 22 × 42) vid [mx, my, mb] = mun_punkt; ges till `kanslor`
+pub fn tunga<'a>(f: &Ansikte, [mx, my, mb]: [f64; 3]) -> Svgr<'a> {
+    let [tk, tx, tv] = f.tungan;
+    if tk <= 0.001 { return Svgr::empty(); }
+    let (l, w) = (42. * kl(0., 1., tk), 11.);
+    let d = if l < 2. { String::new() } else { let y = (l - w).max(0.); format!("M-11 -6 L-11 {} A11 11 0 0 0 11 {} L11 -6Z", f1(y), f1(y)) };
+    let tr = format!("translate({} {}) rotate({})", f1(mx + tx * mb * 0.8), f1(my), f1(-tv));
+    fframes::svgr!(<path d={d} transform={tr} opacity={kl(0., 1., tk * 5.)} fill="#f6a6b0" stroke="#d9707f" stroke-width="3" stroke-linejoin="round" />)
+}
+
 // ---------- Saker i handen (sakIn, handPunkt, sakRita) ----------
 
 /// saken på kroppen (sak.pa)

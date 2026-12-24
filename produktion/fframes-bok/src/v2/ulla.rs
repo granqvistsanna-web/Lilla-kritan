@@ -4,7 +4,9 @@
 //! halvan glider ner), örontofsarna rör sig 60 % (ORA), ingen svans.
 //! Ansiktsmasken (mask#ansiktsmask, bilden cut/ulla-kropp-mask.png) ligger i sidans <defs> utanför figur(): den används bara när
 //! ulla-kropp-mask.png finns i media/ (på provsidan och i figurKort finns den inte, och då maskas inget).
-//! Utelämnat: skuggan, tårarna, saker, kläder, ligga/golv (kroppRita), sovbilden.
+//! Tårarna och ligga/golv kommer ur delar.rs.
+//! Utelämnat: skuggan, kläderna och sovbilden.
+use super::delar;
 use super::{Vb, bild, del, f1, gnistor, ram};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use fframes::{FFramesContext, Svgr};
@@ -49,6 +51,9 @@ fn qext(a: f64, c: f64, b: f64) -> (f64, f64) {
     (a.min(b).min(m), a.max(b).max(m))
 }
 
+// RORELSE.lagga.kropp
+const KROPP: [f64; 4] = [508., 506., 290., 326.];
+
 pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb) -> Svgr<'a> {
     let r = p.rikt.clamp(-1., 1.);
     let a = r.abs();
@@ -63,7 +68,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
     let huvud_ora = if skl != 0. || nil != 0. { format!("translate({} {}) ", f1(10. * skl), f1(8. * nil)) } else { String::new() };
     let boj = if p.boj != 0. { format!(" translate(512 {FOTTER}) skewX({}) translate(-512 {})", f1(-p.boj), -FOTTER) } else { String::new() };
-    let figuren = format!("translate({} {}) rotate({} 512 {FOTTER}){boj}", f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
+    let figuren = format!("{}translate({} {}) rotate({} 512 {FOTTER}){boj}", delar::kropp(f, p, KROPP, FOTTER), f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
 
     // öronen: vrids kring leden, följer ansiktet 18 px åt sidan och lutar lite åt riktningen
     let ora = |i: usize| -> Svgr<'a> {
@@ -190,6 +195,8 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         }
     } else { Svgr::empty() };
 
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
+
     let ansikte: Svgr<'a> = fframes::svgr!(<g transform={drag_tr}>
         {im("nos", String::new(), 1.)}
         {kinder}
@@ -201,7 +208,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             <ellipse cx="522" cy="424" rx="3.5" ry="7" fill="#fff" stroke="none" opacity="0.55" transform="rotate(-12 522 424)" />
             <path d={le_d} fill="none" stroke-width="3.5" stroke-linecap="round" opacity={le_op} />
         </g>
-        {tunga}
+        {kanslor}
     </g>);
     // ansiktsmasken: kroppens fyllning, så att skivorna aldrig sticker ut över kanten
     let ansikte = match ctx.get_image("ulla-kropp-mask.png") {

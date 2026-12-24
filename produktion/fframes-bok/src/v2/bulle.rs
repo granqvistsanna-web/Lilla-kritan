@@ -1,8 +1,10 @@
 //! Björnen Bulle ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/bjornen-bulle/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) ur verktyg/rigg-motor.js. Byggd som alma.rs. Bulles egna drag: ingen svans, magen (bulle-mage.png) följer
 //! ansiktet till 40 %, nosfläcken är en bild (bulle-nos.png), egna bilder för benen framför kroppen (-fram). Bilderna ur cut-tunn/.
-//! Utelämnat: skuggan, tandmunnen (tand, tunga, glimt), tårarna (kansloRita), saker i handen, kläder, ligga/golv och fig.stil = 'kawaii'.
-use super::{Vb, bild, del, f1, gnistor, ram};
+//! Tandmunnen, saker i handen, tårarna och ligga/golv kommer ur delar.rs.
+//! Utelämnat: skuggan, kläderna och fig.stil = 'kawaii'.
+use super::delar::{self, Tand, Tillagg};
+use super::{Vb, bild, del, f1, gnistor, ram, tal};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use fframes::{FFramesContext, Svgr};
 
@@ -22,10 +24,18 @@ const SPETS: f64 = 30.;
 const GNISTA: [f64; 2] = [48., 22.];
 const LINJE: &str = "#2a1d1a";
 const MUNLINJE: &str = "#3a2a22";
-const MUNFARG: &str = "#7a2a1c";
+// RORELSE.lagga.kropp och HAND
+const KROPP: [f64; 4] = [512., 522., 279., 304.];
+const HAND: delar::Hand = delar::Hand { l: [205., 599.], r: [819., 599.], mun: [512., 472.], kant: 6. };
+const MUNRGB: [f64; 3] = [122., 42., 28.]; // MUNFARG #7a2a1c
 const KIND: &str = "#ec8f96";
 
 pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb) -> Svgr<'a> {
+    rita_med(ctx, f, p, s, t, vb, &Tillagg::default())
+}
+
+/// rita() med det figuren får utöver ansikte och pose (en sak i handen)
+pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb, till: &Tillagg<'_>) -> Svgr<'a> {
     let r = p.rikt.clamp(-1., 1.);
     let (a, sida) = (r.abs(), if r > 0. { 1. } else if r < 0. { -1. } else { 0. });
     let (u, sx, sy, sank) = (p.upp, 1. + p.bred, f.strack + p.strack, p.sank);
@@ -35,7 +45,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
     let huvud_ora = if skl != 0. || nil != 0. { format!("translate({} {}) ", f1(10. * skl), f1(8. * nil)) } else { String::new() };
     let boj = if p.boj != 0. { format!(" translate(512 {FOTTER}) skewX({}) translate(-512 {})", f1(-p.boj), -FOTTER) } else { String::new() };
-    let figuren = format!("translate({} {}) rotate({} 512 {FOTTER}){boj}", f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
+    let figuren = format!("{}translate({} {}) rotate({} 512 {FOTTER}){boj}", delar::kropp(f, p, KROPP, FOTTER), f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
 
     // öronen: lutar med riktningen; ett öra som hänger utåt skjuts in mot huvudet
     let nara = |i: usize| (i == 0) == (sida < 0.);
@@ -134,7 +144,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let my = my0 + MY;
     let h = ry * 4. / 3.;
     let topp = h * (1. - d);
-    let nos_d = format!("M513 442 L{} {}", f1(cx), f1(my * (1. - f.streck) + 474. * f.streck));
+    let nos_d = format!("M513 442 L{} {}", f1(cx), f1((my - 0.75 * tal(&f.ovrigt, "tand") * topp) * (1. - f.streck) + 474. * f.streck));
     let le_d = format!("M{} {} Q{} {} {} 474 Q{} {} {} {}", f1(cx - 30. * b), f1(ey), f1(cx - 15. * b), f1(474. + 4. * le), f1(cx), f1(cx + 15. * b), f1(474. + 4. * le), f1(cx + 30. * b), f1(ey));
     let le_op = f.streck * (1. - kl(0., 1., (rx - 4.) / 10.));
     let mun_d = format!("M{} {my} C{} {} {} {} {} {my} C{} {} {} {} {} {my}Z", f1(cx - rx), f1(cx - rx), f1(my - topp), f1(cx + rx), f1(my - topp), f1(cx + rx),
@@ -152,10 +162,16 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
 
     let gy = lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS;
 
+    let tandmun = delar::tandmun("bulle", f, cx, [rx, ry, d, my], &mun_d, Some("#a33b45"), [Tand::Rund; 4]);
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
+    // saken i handen: kan flytta armen och byta dess kopia, så den räknas före armarna ritas
+    let [sak_bak, sak_fram, sak_over] = delar::sak(ctx, "bulle", till.sak, p, &HAND, FOTTER, &figuren, &kropp_tr, &drag_tr, &mut arm_tr, &mut arm_op);
+
     ram("bulle", vb, s, t, fframes::svgr!(<g transform={figuren}>
         {ora(0)}{ora(1)}
         {ben(0, false)}{ben(1, false)}
         {arm("bulle-arm-l.png", &arm2_tr[0], arm2_op[0])}{arm("bulle-arm-r.png", &arm2_tr[1], arm2_op[1])}
+        {sak_bak}
         {arm("bulle-arm-l.png", &arm_tr[0], arm_op[0][0])}{arm("bulle-arm-r.png", &arm_tr[1], arm_op[1][0])}
         <g transform={kropp_tr}>
             {bild(ctx, "bulle-body-tom.png", String::new(), 1.)}
@@ -165,17 +181,20 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 <ellipse cx="510.5" cy="428" rx="25" ry="15.5" fill="#633328" />
                 {kinder}
                 {ogon}
-                <path d={mun_d} fill={MUNFARG} />
+                <path d={mun_d} fill={delar::mun_farg(f, MUNRGB)} />
+                {tandmun}
                 <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round">
                     <path d={nos_d} />
                     <path d={le_d} opacity={le_op} />
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(0, true)}{ben(1, true)}
+        {sak_fram}
         {arm("bulle-arm-l-fram.png", &arm_tr[0], arm_op[0][1])}{arm("bulle-arm-r-fram.png", &arm_tr[1], arm_op[1][1])}
         {arm("bulle-arm-l-klapp.png", &arm_tr[0], arm_op[0][2])}{arm("bulle-arm-r-klapp.png", &arm_tr[1], arm_op[1][2])}
         {gnistor(p.gnista, (RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., gy, GNISTA)}
+        {sak_over}
     </g>))
 }

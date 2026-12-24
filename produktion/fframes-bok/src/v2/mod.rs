@@ -7,7 +7,8 @@
 //! En figurs modul har: `pub const BLINK: u32` (sidans skapaBlinka-frö) och
 //! `pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb) -> Svgr<'a>`.
 //! Bilderna heter som i JS (rut-body-tom.png …) och läggs i avsnittets media/. Riggprovet för alla: prov/figur/ (prov.sh <mapp> <feature>).
-//! Det som är utelämnat i alla (som i de äldre modulerna): skuggan, tandmunnen, tandborsten, saker i handen, kläder, ligga/golv (kroppRita).
+//! Delarna som flera figurer delar (ligga/golv, tandmunnen, tandborsten, tårarna, saker i handen) ligger i delar.rs; en modul säger själv
+//! överst vad den utelämnar. Skuggan och kläderna är utelämnade i alla.
 pub mod delar;
 pub use delar::Tillagg;
 
@@ -94,6 +95,20 @@ pub fn rita_med<'a>(mapp: &str, ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &P
     match mapp {
         #[cfg(feature = "alma")]
         "alpackan-alma" => Some(alma::rita_med(ctx, f, p, s, t, vb, till)),
+        #[cfg(feature = "bulle")]
+        "bjornen-bulle" => Some(bulle::rita_med(ctx, f, p, s, t, vb, till)),
+        #[cfg(feature = "hulda")]
+        "hasten-hulda" => Some(hulda::rita_med(ctx, f, p, s, t, vb, till)),
+        #[cfg(feature = "lova")]
+        "leoparden-lova" => Some(lova::rita_med(ctx, f, p, s, t, vb, till)),
+        #[cfg(feature = "selma")]
+        "salen-selma" => Some(selma::rita_med(ctx, f, p, s, t, vb, till)),
+        #[cfg(feature = "vilma")]
+        "valen-vilma" => Some(vilma::rita_med(ctx, f, p, s, t, vb, till)),
+        #[cfg(feature = "wille")]
+        "wapitin-wille" => Some(wille::rita_med(ctx, f, p, s, t, vb, till)),
+        #[cfg(feature = "zebbe")]
+        "zebran-zebbe" => Some(zebbe::rita_med(ctx, f, p, s, t, vb, till)),
         _ => rita(mapp, ctx, f, p, s, t, vb),
     }
 }

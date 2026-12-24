@@ -1,6 +1,7 @@
 //! Pojken Olle ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/pojken-olle/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) och tungan ur kansloRita() i verktyg/rigg-motor.js. Byggd som kalle.rs, med näsbågen i stället för
-//! bollnäsan och smalare mun (MUNX). Utelämnat: skuggan, tårarna, tandborsten, sakerna, kläderna och ligga/golv (kroppRita).
+//! bollnäsan och smalare mun (MUNX). Tårarna kommer ur delar.rs. Utelämnat: skuggan, tandborsten, sakerna, kläderna och ligga/golv (kroppRita).
+use super::delar;
 use super::{Vb, bild, del, f1, ram};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use fframes::{FFramesContext, Svgr};
@@ -166,6 +167,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let tr = format!("translate({} {}) rotate({})", f1(mx + tx * mb * 0.8), f1(m_y), f1(-tv));
         fframes::svgr!(<path d={d} transform={tr} opacity={kl(0., 1., tk * 5.)} fill="#f6a6b0" stroke="#d9707f" stroke-width="3" stroke-linejoin="round" />)
     } else { Svgr::empty() };
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
 
     // klappgnistan: fyra kritstreck ut från händerna i 0,25 s efter varje klapp (v2::gnistor sprider dem 22 px, Olle 16)
     let gn = p.gnista;
@@ -196,7 +198,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round">
                     <path d={le_d} opacity={f.streck} />
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(0, true)}{ben(1, true)}

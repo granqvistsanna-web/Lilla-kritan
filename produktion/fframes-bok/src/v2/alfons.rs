@@ -1,7 +1,9 @@
 //! Apan (Alfons) ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/apan-alfons/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) och kansloRita (tungan) ur verktyg/rigg-motor.js. Byggd som zebbe.rs: ansiktsfläcken
 //! (alfons-nos.png) följer ansiktet, näsborrarna och leendet ritas på den; de runda öronen vrids hälften så mycket (ORA).
-//! Utelämnat: skuggan, tandmunnen, tårarna, tandborsten (sakerna, kläderna och kroppRita har sidan inte).
+//! Utelämnat: skuggan (tandborsten, sakerna, kläderna och kroppRita har sidan inte).
+//! Tandmunnen och tårarna kommer ur delar.rs.
+use super::delar::{self, Tand};
 use super::{Vb, bild, del, f1, gnistor};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use fframes::{FFramesContext, Svgr};
@@ -33,7 +35,7 @@ const TUNGA: &str = "#f6a6b0";
 const TUNGA_KANT: &str = "#d9707f";
 const LINJE: &str = "#2a1d1a";
 const MUNLINJE: &str = "#5e3530";
-const MUNFARG: &str = "#7a2a1c";
+const MUNRGB: [f64; 3] = [122., 42., 28.]; // MUNFARG #7a2a1c
 const KIND: &str = "#f3a29e";
 
 fn sm(x: f64) -> f64 { let x = x.clamp(0., 1.); x * x * (3. - 2. * x) }
@@ -186,6 +188,9 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         }
     } else { Svgr::empty() };
 
+    let le_op = f.streck * (1. - kl(0., 1., (rx - 4.) / 10.));   // tandmunRita: leendet försvinner när munnen öppnas
+    let tandmun = delar::tandmun("alfons", f, cx, [rx, ry, md, my], &mun_d, Some("#a33b45"), [Tand::Rund; 4]);
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
     let gnist = gnistor(p.gnista, gx, gy, GNISTA);
@@ -204,11 +209,12 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 {kinder}
                 {ogon}
                 <g>
-                    <path d={mun_d} fill={MUNFARG} />
-                    <path d={le_d} opacity={f.streck} fill="none" stroke={MUNLINJE} stroke-width="6" stroke-linecap="round" />
+                    <path d={mun_d} fill={delar::mun_farg(f, MUNRGB)} />
+                    {tandmun}
+                    <path d={le_d} opacity={le_op} fill="none" stroke={MUNLINJE} stroke-width="6" stroke-linecap="round" />
                 </g>
                 <path d="M489.5 429.5 L498.5 437.5 M530.5 429.5 L521.5 437.5" fill="none" stroke={MUNLINJE} stroke-width="10" stroke-linecap="round" />
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(0, true)}{ben(1, true)}

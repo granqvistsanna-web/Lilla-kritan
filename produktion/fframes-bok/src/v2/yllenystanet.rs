@@ -1,7 +1,8 @@
 //! Yllenystanet ritat som SVG, rad för rad efter figur() och rita() i assets/karaktarer/yllenystanet/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) och kansloRita (tungan) ur verktyg/rigg-motor.js. Byggd som cilla.rs. Trådänden är svansen
 //! (posens svans), fötterna är benen (yllenystanet-fot-l/r.png) och ansiktet är citronens, förstorat. Inga armar (armbilderna
-//! är tomma i JS) och ingen klappgnista (av i JS: g = 0). Utelämnat: skuggan och tårarna.
+//! är tomma i JS) och ingen klappgnista (av i JS: g = 0). Tårarna kommer ur delar.rs. Utelämnat: skuggan.
+use super::delar;
 use super::{Vb, bild, del, f1};
 use crate::rigg::{Ansikte, Pose, kl, mix2};
 use fframes::{FFramesContext, Svgr};
@@ -129,6 +130,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             fframes::svgr!(<path d={dd} transform={tt} opacity={kl(0., 1., tk * 5.)} fill={TUNGA} stroke={TUNGA_KANT} stroke-width="3" stroke-linejoin="round" />)
         }
     } else { Svgr::empty() };
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
 
     let inne = fframes::svgr!(<g transform={figuren}>
         {img("trad", d(RIGG_TRAD, p.svans + 2. * r, 0., lyft(RIGG_TRAD.1), [1., 1.]), 1.)}
@@ -142,7 +144,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                     <path d={mun_d} fill={MUNFARG} />
                     <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round"><path d={le_d} opacity={f.streck} /></g>
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(0, true)}{ben(1, true)}

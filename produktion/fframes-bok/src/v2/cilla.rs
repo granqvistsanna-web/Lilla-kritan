@@ -1,7 +1,8 @@
 //! Citronen (Cilla) ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/citronen-cilla/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) och kansloRita (tungan) ur verktyg/rigg-motor.js. Byggd som zebbe.rs. Inga öron, ingen svans och
 //! inga armar: armbilderna är tomma i JS (cilla-tom.png), så armarna (och gången, riktningens armar) ritas inte alls.
-//! Utelämnat: skuggan och tårarna.
+//! Utelämnat: skuggan. Tårarna kommer ur delar.rs.
+use super::delar;
 use super::{Vb, bild, del, f1, gnistor};
 use crate::rigg::{Ansikte, Pose, kl, mix2};
 use fframes::{FFramesContext, Svgr};
@@ -130,6 +131,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         }
     } else { Svgr::empty() };
 
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
     // cillas gnista startar 50 + 16 g ut (gnistor räknar 22 g)
@@ -146,7 +148,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                     <path d={mun_d} fill={MUNFARG} />
                     <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round"><path d={le_d} opacity={f.streck} /></g>
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(0, true)}{ben(1, true)}

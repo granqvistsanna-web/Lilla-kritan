@@ -1,7 +1,9 @@
 //! Musen Mille, rad för rad efter figur() och rita() i assets/karaktarer/musen-mille/premium/uttryck.html, byggd som igge.rs.
 //! Öronen vrids kring sin rot och skjuts in mot huvudet ju mer de lutar (orat), svansen följer `svans`, nosfläcken (mille-nos.png)
 //! följer ansiktet och brynen följer ögats storlek. Tungan (mums, usch) kommer ur kansloRita, med munPunkt räknad som bågarnas ruta.
-//! Utelämnat (som i de andra modulerna): skuggan, tandmunnen, tårarna, sovbilden och zzz och ligga/golv.
+//! Utelämnat (som i de andra modulerna): skuggan, sovbilden och zzz och ligga/golv.
+//! Tandmunnen och tårarna kommer ur delar.rs.
+use super::delar::{self, Tand};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use crate::v2::{Vb, bild, del, f1, gnistor, ram};
 use fframes::{FFramesContext, Svgr};
@@ -26,7 +28,7 @@ const GNISTA: [f64; 2] = [46., 20.];
 const NOS: &str = "M492.8 424.0 Q486.0 415.0 499.5 415.0 L517.5 415.0 Q531.0 415.0 524.2 424.0 L515.2 436.0 Q508.5 445.0 501.8 436.0 Z";
 const LINJE: &str = "#2a1d1a";
 const MUNLINJE: &str = "#3a2a22";
-const MUNFARG: &str = "#7a2a1c";
+const MUNRGB: [f64; 3] = [122., 42., 28.]; // MUNFARG #7a2a1c
 const KIND: &str = "#ec8f96";
 // KANSLOR0 i rigg-motor.js
 const TUNGA_B: f64 = 22.;
@@ -164,6 +166,9 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         fframes::svgr!(<path d={d} transform={tr} opacity={kl(0., 1., tk * 5.)} fill={TUNGA} stroke={TUNGA_KANT} stroke-width="3" stroke-linejoin="round" />)
     } else { Svgr::empty() };
 
+    let le_op = f.streck * (1. - kl(0., 1., (rx - 4.) / 10.));   // tandmunRita: leendet försvinner när munnen öppnas
+    let tandmun = delar::tandmun("mille", f, cx, [rx, ry, d, my], &mun_d, Some("#a33b45"), [Tand::Rund, Tand::Lang, Tand::Lang, Tand::Rund]);
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
 
@@ -181,13 +186,14 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 {kinder}
                 {ogon}
                 <g>
-                    <path d={mun_d} fill={MUNFARG} />
+                    <path d={mun_d} fill={delar::mun_farg(f, MUNRGB)} />
+                    {tandmun}
                     <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round">
                         <path d={nos_d} />
-                        <path d={le_d} opacity={f.streck} />
+                        <path d={le_d} opacity={le_op} />
                     </g>
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(true)}

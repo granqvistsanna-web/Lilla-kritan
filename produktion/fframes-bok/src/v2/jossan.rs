@@ -1,7 +1,8 @@
 //! Jordgubben (Jossan) ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/jordgubben-jossan/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) och kansloRita (tungan) ur verktyg/rigg-motor.js. Byggd som cilla.rs. Inga öron, ingen svans och
 //! inga armar (armbilderna är tomma i JS). Jackan (posens jacka, jackaOppen, jackaY) är tre bilder: jacka-bak.png och
-//! jacka-fram-l/r.png ur rekvisita/jacka-abc/cut. Utelämnat: skuggan och tårarna.
+//! jacka-fram-l/r.png ur rekvisita/jacka-abc/cut. Tårarna kommer ur delar.rs. Utelämnat: skuggan.
+use super::delar;
 use super::{Vb, bild, del, f1, gnistor, tal};
 use crate::rigg::{Ansikte, Pose, kl, mix2};
 use fframes::{FFramesContext, Svgr};
@@ -135,6 +136,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             fframes::svgr!(<path d={dd} transform={tt} opacity={kl(0., 1., tk * 5.)} fill={TUNGA} stroke={TUNGA_KANT} stroke-width="3" stroke-linejoin="round" />)
         }
     } else { Svgr::empty() };
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
 
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
@@ -153,7 +155,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                     <path d={mun_d} fill={MUNFARG} />
                     <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round"><path d={le_d} opacity={f.streck} /></g>
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(0, true)}{ben(1, true)}

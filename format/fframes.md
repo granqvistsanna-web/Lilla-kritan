@@ -20,6 +20,8 @@ Sedan 2026-12-18 görs nya videor i fframes (Rust, GPU) i stället för three.js
 | `kamera` | vyerna, glid, push, hold, öppningen, slutet, skärpan per bildruta |
 | `bok` | pärmen och fallningen (korten upp och ner) |
 | `rigg`, `kanel` | riggmotorn och kaninen som SVG. Nya stilen (knän, platta fötter, mjuka öron och svans, nya miner): `kanel::rita_ny`, `folj` och `ny_uttryck`, med delarna ur `premium/cut-krita/` (092) |
+| `v2` | de övriga v2-figurerna som SVG, en modul per figur bakom en cargo-feature med modulens namn (`features = ["rut"]`): `v2::rita(mapp, …)`, `v2::rita_med(mapp, …, &Tillagg { sak, .. })` med en sak i handen, `v2::rigg(mapp)`. De äldre modulerna (`ludde`, `hugo`, `disa`, `elsa`, `pip`, `ella`) har egna filer och går också genom `v2::rita_med` |
+| `v2::delar` | motorns delade delar: ligga och golv (`kropp`), tandmunnen, tandborsten, tårarna (`kanslor`), saker i handen (`sak`) och kläderna. Så kopplas de in: `prov/figur/README.md` |
 | `kritan_ritar`, `klistermarke`, `fagel` | kritan ritar, siffrorna 1–3, fågeln |
 
 En effekt flyttas till `kritan` när ett andra avsnitt använder den likadant. Byggen delar `target-rust/` i repots rot (`.cargo/config.toml`).
@@ -34,7 +36,7 @@ En effekt flyttas till `kritan` när ett andra avsnitt använder den likadant. B
    ```
    `data/bok.glb` (stor, inte i git) skrivs om på en ny dator med samma kommando.
 3. `fframes/src/video.rs`: allt med `BYT` – korten som inte fälls upp, vyerna och kamerans plan per rad, figurens plats och rörelser, ljuset, volymerna, kritans teckningar, överlägget. 072 (`avsnitt/072-…/fframes/`) visar en hel bok: rörelser i `kanin.rs`, vägar i `tider.rs`, effekter i `effekter.rs`, kameran i `kamera072.rs`.
-4. Figurens delar i `fframes/media/` (kaninens finns). En ny figur görs med skillen `lk-figur` och får riggprovet i Rust (16 poser, medelfel under 0,5 av 255) innan den används.
+4. Figurens delar i `fframes/media/` (kaninens finns). En ny figur görs med skillen `lk-figur`, skrivs som en modul i `produktion/fframes-bok/src/v2/` och får figurprovet (`bash produktion/fframes-bok/prov/figur/prov.sh <mapp> <feature>`: varje uttryck, pose och rörelse mot JS-riggen, medelfel under 0,5 av 255 och under 34 lokalt) innan den används. Se `produktion/fframes-bok/prov/figur/README.md`.
 
 ## Rendera
 

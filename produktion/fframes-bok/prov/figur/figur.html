@@ -31,6 +31,10 @@ window.bilder = [...new Set([...$('kort').querySelectorAll('image')].map(im => n
 // Sakerna i handen (figurens PROVSAKER: muggen, bullen, bollen, hatten) och kläderna (kaninens PROVKLADER, som står efter ROR i
 // sidan och därför läses ur texten). Bara saker som är bilder: en sak ritad i kod (skeden) skrivs i Rust av avsnittet.
 const sidan = await (await fetch(`/assets/karaktarer/${MAPP}/premium/uttryck.html`)).text(), rekv = t => t.replaceAll("'../../../rekvisita/", "'/assets/rekvisita/").replaceAll("'../../../../avsnitt/", "'/avsnitt/");
+// sidans egna tandmunstal står efter ROR, utanför det v2-rigg.js läser in (röda dinon: TANDMUN.bubbDx = 170, bubblorna förbi noshornet)
+for (const [, k, v] of sidan.matchAll(/^TANDMUN\.(\w+) = ([-\d.]+);/gm)) if (L.TANDMUN) L.TANDMUN[k] = +v;
+// kaninens ATA (hur varje sak äts) står också efter ROR: ROR.ata läser den som global
+{ const ata = sidan.match(/^const ATA = (\{.*\});/m); if (ata && typeof ATA === 'undefined') window.ATA = new Function('return ' + ata[1])(); }
 const SAKER = L.HAND && L.PROVSAKER ? Object.fromEntries(Object.entries(L.PROVSAKER).filter(([, g]) => /^<image/.test(g().svg))) : {};
 const KLADER = L.kladIn && /^const PROVKLADER = /m.test(sidan) ? new Function('FOTTER', rekv(sidan.match(/^const PROVKLADER = [\s\S]*?\};$/m)[0]) + ' return PROVKLADER;')(L.FOTTER) : {};
 const fil = u => decodeURIComponent(new URL(u, location.href).pathname);

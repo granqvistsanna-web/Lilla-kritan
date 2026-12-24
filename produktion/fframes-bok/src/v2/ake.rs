@@ -1,7 +1,8 @@
 //! Åsnan (Åke) ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/asnan-ake/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) och kansloRita (tungan) ur verktyg/rigg-motor.js. Byggd som zebbe.rs: ansiktet (ake-nos.png) med
-//! näsborrarna följer blicken, leendet är en bred båge med mungipor och den öppna munnen breddas med d (MUNB). Utelämnat: skuggan,
-//! tandmunnen, tårarna, tandborsten (borsteRita, borstArm), sakerna och kläderna.
+//! näsborrarna följer blicken, leendet är en bred båge med mungipor och den öppna munnen breddas med d (MUNB). Tandmunnen, tårarna och
+//! tandborsten kommer ur delar.rs. Utelämnat: skuggan.
+use super::delar::{self, Tand};
 use super::{Vb, bild, del, f1, gnistor};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use fframes::{FFramesContext, Svgr};
@@ -34,7 +35,9 @@ const TUNGA: &str = "#f6a6b0";
 const TUNGA_KANT: &str = "#d9707f";
 const LINJE: &str = "#1f1513";
 const MUNLINJE: &str = "#2a1d1a";
-const MUNFARG: &str = "#7a2a1c";
+const MUNRGB: [f64; 3] = [122., 42., 28.]; // MUNFARG #7a2a1c
+// BORSTARM och TANDMUN.bubbDx
+const BORSTE: delar::Borste = delar::Borste { axel: 130., l: 125., lut: -20., langd: 1., bubb_dx: 0. };
 const KIND: &str = "#ec9d92";
 const NASA: &str = "#5f524b";
 
@@ -91,6 +94,11 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let d = |xy: (f64, f64), grader: f64, dx: f64, dy: f64, skala: [f64; 2]| del(sx, xy, grader, dx, dy, skala);
     let img = |namn: &str, tr: String, op: f64| bild(ctx, &format!("ake-{namn}.png"), tr, op);
 
+    // borsten leds av munnen: huvudets plats (mal) och handens (grepp) i figurens ruta
+    let bm = delar::borst_mal(p, 511. + f.le_x, [f.mun[0], f.mun[1], f.mun[2], f.mun[3] + MY]);
+    let mal = [512. + sx * (bm[0] + 36. * r - 512.), FOTTER + sy * (bm[1] + 4. * a - 10. * u - FOTTER) + sank];
+    let grepp = delar::borst_grepp(&BORSTE, mal);
+
     // huvud(): skak och nick lägger förskjutningen framför ansiktet och öronen, boj skjuvar hela figuren från fötterna
     let (sk, skl, ni, nil) = (p.skak[0], p.skak[1], p.nick[0], p.nick[1]);
     let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
@@ -116,6 +124,8 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y - UT.3 * ut;
         let klapp = if p.klapp != 0. { p.klapp } else { 70. * p.fram[i] };
         let dx = sg * klapp + sg * GOM.3 * gom - sg * UT.2 * ut;
+        // borstarmen (vänster) följer borsten
+        let (dx, y0) = if i == 0 { delar::borst_arm(&BORSTE, p, grepp, vinkel, RIGG_ARM[0], sx, dx, y0) } else { (dx, y0) };
         if p.gang > 0. {   // gången: bakre armen framför kroppen ut över kanten, den främre tittar fram, de pendlar i otakt
             let sd = if sida == 0. { 1. } else { sida };
             let (bakre, g) = ((i == 0) == (sd > 0.), p.gang);
@@ -213,6 +223,9 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         }
     } else { Svgr::empty() };
 
+    let tandmun = delar::tandmun("ake", f, cx, [rx, ry, md, my], &mun_d, Some("#b8545e"), [Tand::Rund; 4]);
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
+
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
     let gnist = gnistor(p.gnista, gx, gy, GNISTA);
@@ -231,14 +244,16 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 {kinder}
                 {ogon}
                 <g>
-                    <path d={mun_d} fill={MUNFARG} />
-                    <g fill="none" stroke={MUNLINJE} stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d={le_d} opacity={f.streck} /></g>
+                    <path d={mun_d.clone()} fill={delar::mun_farg(f, MUNRGB)} />
+                    {tandmun}
+                    <g fill="none" stroke={MUNLINJE} stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d={le_d} opacity={f.streck * (1. - kl(0., 1., (rx - 4.) / 10.))} /></g>
                 </g>
                 <ellipse cx="478" cy="438" rx="8" ry="11" fill={NASA} />
                 <ellipse cx="540" cy="438" rx="8" ry="11" fill={NASA} />
-                {tunga}
+                {kanslor}
             </g>
         </g>
+        {delar::borste(ctx, &BORSTE, p, grepp, mal)}
         {ben(0, true)}{ben(1, true)}
         {arm(0, "arm-l-fram", a0.v, a0.op[1])}{arm(1, "arm-r-fram", a1.v, a1.op[1])}
         {arm(0, "arm-l-klapp", a0.v, a0.op[2])}{arm(1, "arm-r-klapp", a1.v, a1.op[2])}

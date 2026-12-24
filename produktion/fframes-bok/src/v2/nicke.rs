@@ -1,7 +1,8 @@
 //! Nyckelpigan Nicke, rad för rad efter figur() och rita() i assets/karaktarer/nyckelpigan-nicke/premium/uttryck.html, byggd som humle.rs.
 //! Antennerna rör sig som öron (`oron`, och `vick`), vingarna (`vinge` [synlighet, vinkel]) är ritade i kod bakom skalet, armarna göms
 //! med GOM och lyfts ut med UT. Munnen är ritad i kod (leende och öppen mun), tungan (mums, usch) kommer ur kansloRita.
-//! Utelämnat (som i de andra modulerna): skuggan, tårarna, sakerna, kläderna och ligga/golv.
+//! Utelämnat (som i de andra modulerna): skuggan, sakerna, kläderna och ligga/golv. Tårarna kommer ur delar.rs.
+use super::delar;
 use crate::rigg::{Ansikte, Pose, kl, mix};
 use crate::v2::{Vb, bild, del, f1, gnistor, par, ram, tal};
 use fframes::{FFramesContext, Svgr};
@@ -194,6 +195,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let tr = format!("translate({} {}) rotate({})", f1(mx + tx * mb * 0.8), f1(my_t), f1(-tv));
         fframes::svgr!(<path d={d} transform={tr} opacity={kl(0., 1., tk * 5.)} fill={TUNGA} stroke={TUNGA_KANT} stroke-width="3" stroke-linejoin="round" />)
     } else { Svgr::empty() };
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
 
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
@@ -213,7 +215,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                     <path d={mun_d} fill={MUNFARG} />
                     <path d={le_d} fill="none" stroke={MUNLINJE} stroke-width="6" stroke-linecap="round" opacity={f.streck} />
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(true)}

@@ -1,7 +1,9 @@
 //! Hästen Hulda, rad för rad efter figur() och rita() i assets/karaktarer/hasten-hulda/premium/uttryck.html, byggd som hugo.rs.
 //! Skillnader mot Hugo: ståöronen ligger bakom kroppsbilden (före hulda-body.png), nosfläcken är bakad i kroppen (ingen nos i kod),
 //! munnen är en båge under näsborrarna och ansiktet glider bara lite i riktningen. Tungan (mums) kommer ur kansloRita.
-//! Utelämnat (som i de andra modulerna): skuggan, tandmunnen, tårarna, sakerna, kläderna och ligga/golv.
+//! Tandmunnen, saker i handen, tårarna och ligga/golv kommer ur delar.rs.
+//! Utelämnat: skuggan och kläderna.
+use super::delar::{self, Tand, Tillagg};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use crate::v2::{Vb, bild, f1, gnistor, ram};
 use fframes::{FFramesContext, Svgr};
@@ -29,7 +31,10 @@ const SPETS: f64 = 23.;
 const GNISTA: [f64; 2] = [44., 22.];
 const LINJE: &str = "#2a1d1a";
 const MUNLINJE: &str = "#3a2a22";
-const MUNFARG: &str = "#7a2a1c";
+// RORELSE.lagga.kropp och HAND
+const KROPP: [f64; 4] = [510., 520., 288., 314.];
+const HAND: delar::Hand = delar::Hand { l: [159., 601.], r: [851., 601.], mun: [514., 548.], kant: 10. };
+const MUNRGB: [f64; 3] = [122., 42., 28.]; // MUNFARG #7a2a1c
 const KIND: &str = "#ec8f96";
 // KANSLOR0 i rigg-motor.js
 const TUNGA_B: f64 = 22.;
@@ -38,6 +43,11 @@ const TUNGA: &str = "#f6a6b0";
 const TUNGA_KANT: &str = "#d9707f";
 
 pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb) -> Svgr<'a> {
+    rita_med(ctx, f, p, s, t, vb, &Tillagg::default())
+}
+
+/// rita() med det figuren får utöver ansikte och pose (en sak i handen)
+pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb, till: &Tillagg<'_>) -> Svgr<'a> {
     let r = p.rikt.clamp(-1., 1.);
     let (a, sida) = (r.abs(), if r > 0. { 1. } else if r < 0. { -1. } else { 0. });
     let (u, sx, sy, sank) = (p.upp, 1. + p.bred, f.strack + p.strack, p.sank);
@@ -52,7 +62,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
     let huvud_ora = if skl != 0. || nil != 0. { format!("translate({} {}) ", f1(10. * skl), f1(8. * nil)) } else { String::new() };
     let boj = if p.boj != 0. { format!(" translate(512 {FOTTER}) skewX({}) translate(-512 {})", f1(-p.boj), -FOTTER) } else { String::new() };
-    let figuren = format!("translate({} {}) rotate({} 512 {FOTTER}){boj}", f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
+    let figuren = format!("{}translate({} {}) rotate({} 512 {FOTTER}){boj}", delar::kropp(f, p, KROPP, FOTTER), f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
     let kropp_tr = format!("translate(0 {}) translate(512 {FOTTER}) scale({} {}) translate(-512 {})", f1(sank), f1(sx), f1(sy), -FOTTER);
 
     // ståöronen bakom huvudet: vrids kring basen (ORONS), högst ±ORONMAX, och lutar lite med riktningen
@@ -174,9 +184,15 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
 
+    let tandmun = delar::tandmun("hulda", f, cx, [rx, ry, d, my], &mun_d, Some("#a33b45"), [Tand::Rund; 4]);
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
+    // saken i handen: kan flytta armen och byta dess kopia, så den räknas före armarna ritas
+    let [sak_bak, sak_fram, sak_over] = delar::sak(ctx, "hulda", till.sak, p, &HAND, FOTTER, &figuren, &kropp_tr, &drag_tr, &mut arm_tr, &mut arm_op);
+
     ram("hulda", vb, s, t, fframes::svgr!(<g transform={figuren}>
         {ben(false)}
         {bild(ARM[0], arm2_tr[0].clone(), arm2_op[0])}{bild(ARM[1], arm2_tr[1].clone(), arm2_op[1])}
+        {sak_bak}
         {bild(ARM[0], arm_tr[0].clone(), arm_op[0][0])}{bild(ARM[1], arm_tr[1].clone(), arm_op[1][0])}
         <g transform={kropp_tr}>
             {bild("tail", del(RIGG_SVANS, p.svans, 0., 0., [1., 1.], true), 1.)}
@@ -185,14 +201,17 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             <g transform={drag_tr}>
                 {kinder}
                 {ogon}
-                <path d={mun_d} fill={MUNFARG} />
+                <path d={mun_d} fill={delar::mun_farg(f, MUNRGB)} />
+                {tandmun}
                 <path d={le_d} fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round" opacity={le_op} />
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(true)}
+        {sak_fram}
         {bild(ARM_FRAM[0], arm_tr[0].clone(), arm_op[0][1])}{bild(ARM_FRAM[1], arm_tr[1].clone(), arm_op[1][1])}
         {bild(ARM_KLAPP[0], arm_tr[0].clone(), arm_op[0][2])}{bild(ARM_KLAPP[1], arm_tr[1].clone(), arm_op[1][2])}
         {gnistor(p.gnista, gx, gy, GNISTA)}
+        {sak_over}
     </g>))
 }

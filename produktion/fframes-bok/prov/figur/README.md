@@ -9,7 +9,11 @@ bash produktion/fframes-bok/prov/figur/prov.sh <mapp> <feature> --rust   # bara 
 ```
 
 `<mapp>` är mappen i `assets/karaktarer` (raven-rut), `<feature>` modulens namn (rut): listan står sist i `src/v2/mod.rs`.
-Godkänt: **varje fall under 0,5 av 255** i medelfel (`jamfor.py` slutar med 0). De färdiga figurerna ligger på 0,06–0,3.
+Flera figurer i ett bygge: `prov.sh <mapp> <feature> <mapp> <feature> … [--rust]`, alla: `prov.sh --alla`. En äldre modul utan
+feature (lammet, hunden …) får `-` som feature. Provet ställer sig själv i kön till renderplats 1 (`verktyg/rendera-plats.sh`):
+kör aldrig `cargo` bredvid.
+Godkänt: **varje fall under 0,5 av 255** i medelfel **och under 34 lokalt** (`jamfor.py` slutar med 0). Lokalt = värsta rutan om
+24 × 24 px: en saknad tår eller tand syns där (43–200) men inte i medelfelet. De färdiga figurerna ligger på 0,06–0,3 och 15–27.
 
 ## Vad provet gör
 
@@ -17,8 +21,10 @@ Godkänt: **varje fall under 0,5 av 255** i medelfel (`jamfor.py` slutar med 0).
   `js/<mapp>/NNN-namn.png`, `fall/<mapp>.json` (ansiktet `f` och posen `p` per fall, `bilder` = figurens bildfiler, `blink` = sidans
   `skapaBlinka`-frö) och `media/<mapp>/` (länkar till bilderna, med samma filnamn som i JS).
 - Fallen är desamma för alla figurer: varje uttryck (`u-…`), varje pose (`p-…`), blinkningen, öronen, riktningsposen (`rikt-…`),
-  lyft och böj, och rörelserna ur `ROR` (klappa, hoppa, ga, dansa, nicka, skaka) vid fyra tider (`r-…`).
-- `src/main.rs` ritar fall n som bildruta n med `kritan::v2::rita(mapp, …)` i `v2::VB` (−420 −560 1864 1860), s = 0,5, t = 0.
+  lyft och böj, och rörelserna ur `ROR` (klappa, hoppa, ga, dansa, nicka, skaka) vid fyra tider (`r-…`). För delarna i
+  `v2/delar.rs`: grata, satta, lagga, trappa, klattra, borsta, tandglimten (`x-glimt`), och med figurens egna provsaker
+  (`PROVSAKER`: muggen, bullen, bollen, hatten) halla, ata och plocka; kaninen också kla (mössan, tröjan, stövlarna).
+- `src/main.rs` ritar fall n som bildruta n med `kritan::v2::rita_med(mapp, …)` (fallets sak ur `saker` i `fall/<mapp>.json`) i `v2::VB` (−420 −560 1864 1860), s = 0,5, t = 0.
 - `jamfor.py` skriver medelfelet per fall och sparar `sida/<mapp>/NNN-namn.png` (JS | Rust | skillnad × 4) för varje fall som inte
   är godkänt och vart åttonde. **Titta på de bilderna** när ett fall skiljer: skillnaden visar vilken del som ligger fel.
 - Fall märkta `utanför: …` använder något som ingen Rust-modul har än (`sovbild`, `jord`, `kast`, `hog`: listan `UTANFOR` i

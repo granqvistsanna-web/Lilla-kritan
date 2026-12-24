@@ -1,7 +1,8 @@
 //! Rosa dinon Tuta ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/dinon-tuta/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) och tungan ur kansloRita() i verktyg/rigg-motor.js. Byggd som tuta.rs.
 //! Kammen (kam) ligger bakom kroppen; magen sitter i kroppen. Posens benX, benV och kam läses ur p.ovrigt.
-//! Utelämnat: skuggan, tandmunnen (tand, tänder, glimt), tårarna och sakerna och kläderna i motorn.
+//! Utelämnat: skuggan (sakerna och kläderna i motorn har sidan inte). Tandmunnen och tårarna: delar.rs.
+use super::delar::{self, Tand};
 use super::{Vb, bild, del, f1, par, ram, tal};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use fframes::{FFramesContext, Svgr};
@@ -36,7 +37,7 @@ const GNISTA: [f64; 2] = [50., 22.];
 const GNISTFARG: &str = "#8f5fae";
 const LINJE: &str = "#2a1d1a";
 const MUNLINJE: &str = "#3a2a22";
-const MUNFARG: &str = "#7a2a1c";
+const MUNRGB: [f64; 3] = [122., 42., 28.]; // MUNFARG #7a2a1c
 const KIND: &str = "#ec8f96";
 // KANSLOR0 (rigg-motor.js): tungan
 const TUNGA_B: f64 = 22.;
@@ -179,6 +180,8 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         fframes::svgr!(<path d={d} transform={tr} opacity={kl(0., 1., tk * 5.)} fill="#f6a6b0" stroke="#d9707f" stroke-width="3" stroke-linejoin="round" />)
     } else { Svgr::empty() };
 
+    let tandmun = delar::tandmun("tuta", f, cx, [rx, ry, d, my], &mun_d, Some("#b8545e"), [Tand::Rund; 4]);
+    let kanslor = delar::kanslor(f, OGON, KINDER, OGONR[1], tunga);
     // klappgnistan: fyra kritstreck ut från händerna i 0,25 s efter varje klapp (v2::gnistor har en annan färg)
     let gn = p.gnista;
     let gnistor: Vec<Svgr<'a>> = if gn > 0. && gn < 1. {
@@ -205,11 +208,12 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             <g transform={drag_tr}>
                 {kinder}
                 {ogon}
-                <path d={mun_d} fill={MUNFARG} />
+                <path d={mun_d} fill={delar::mun_farg(f, MUNRGB)} />
+                {tandmun}
                 <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
                     <path d={le_d} opacity={le_op} />
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(0, true)}{ben(1, true)}

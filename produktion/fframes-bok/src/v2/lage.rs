@@ -1,7 +1,9 @@
 //! Lejonet Lage, rad för rad efter figur() och rita() i assets/karaktarer/lejonet-lage/premium/uttryck.html.
 //! Svansen ligger först bakom allt, öronen ligger framför kroppen (utanför kroppsgruppen), nosfläcken (lage-nos.png) och nosen följer
 //! ansiktet, ingen mage. Framför kroppen används samma armbild som bakom (arm-l.png), klappen -klapp-kopian. Tungan kommer ur kansloRita.
-//! Utelämnat (som i de andra modulerna): skuggan, tandmunnen, tårarna, sakerna, kläderna och ligga/golv.
+//! Utelämnat (som i de andra modulerna): skuggan, sakerna, kläderna och ligga/golv.
+//! Tandmunnen och tårarna kommer ur delar.rs.
+use super::delar::{self, Tand};
 use crate::rigg::{Ansikte, Pose, kl, mix};
 use crate::v2::{Vb, bild, del, f1, gnistor, ram};
 use fframes::{FFramesContext, Svgr};
@@ -22,7 +24,7 @@ const SPETS: f64 = 36.;
 const GNISTA: [f64; 2] = [52., 22.];
 const LINJE: &str = "#2a1d1a";
 const MUNLINJE: &str = "#3a2a22";
-const MUNFARG: &str = "#7a2a1c";
+const MUNRGB: [f64; 3] = [122., 42., 28.]; // MUNFARG #7a2a1c
 const KIND: &str = "#ec8f96";
 // KANSLOR0 i rigg-motor.js
 const TUNGA_B: f64 = 22.;
@@ -156,6 +158,8 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         fframes::svgr!(<path d={d} transform={tr} opacity={kl(0., 1., tk * 5.)} fill={TUNGA} stroke={TUNGA_KANT} stroke-width="3" stroke-linejoin="round" />)
     } else { Svgr::empty() };
 
+    let tandmun = delar::tandmun("lage", f, cx, [rx, ry, d, my], &mun_d, Some("#a33b45"), [Tand::Rund; 4]);
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
 
@@ -171,12 +175,13 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 <path d="M510 443 C530 443 547 445 547 455 C547 466 525 483 510 483 C495 483 473 466 473 455 C473 445 490 443 510 443 Z" fill="#562e29" />
                 {kinder}
                 {ogon}
-                <path d={mun_d} fill={MUNFARG} />
+                <path d={mun_d} fill={delar::mun_farg(f, MUNRGB)} />
+                {tandmun}
                 <g fill="none" stroke={MUNLINJE} stroke-width="6" stroke-linecap="round">
                     <path d={nos_d} />
                     <path d={le_d} opacity={le_op} />
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {bild("ear-l", ora_tr[0].clone(), 1.)}{bild("ear-r", ora_tr[1].clone(), 1.)}

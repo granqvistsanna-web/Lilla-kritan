@@ -2,7 +2,8 @@
 //! Igge har inga öron (`oron` gör ingenting) och ingen svans. Armarna saknar vit kant: en kopia med kant (-kant) ligger bakom
 //! kroppen och följer armen bakom (i JS med en MutationObserver: samma transform och opacity), så att kanten bara syns utanför taggarna.
 //! Tungan (mums, usch) kommer ur kansloRita, med munPunkt räknad som bågarnas omskrivande ruta.
-//! Utelämnat (som i de andra modulerna): skuggan, tårarna och ligga/golv.
+//! Utelämnat (som i de andra modulerna): skuggan och ligga/golv. Tårarna kommer ur delar.rs.
+use super::delar;
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use crate::v2::{Vb, bild, del, f1, gnistor, ram};
 use fframes::{FFramesContext, Svgr};
@@ -150,6 +151,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let tr = format!("translate({} {}) rotate({})", f1(mx + tx * mb * 0.8), f1(my_p), f1(-tv));
         fframes::svgr!(<path d={d} transform={tr} opacity={kl(0., 1., tk * 5.)} fill={TUNGA} stroke={TUNGA_KANT} stroke-width="3" stroke-linejoin="round" />)
     } else { Svgr::empty() };
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
 
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
@@ -178,7 +180,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                         <path d={le_d} opacity={f.streck} />
                     </g>
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {ben(true)}

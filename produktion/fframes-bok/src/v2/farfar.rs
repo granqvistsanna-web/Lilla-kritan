@@ -1,8 +1,8 @@
 //! Farfar (grå katt), rad för rad efter figur() och rita() i assets/karaktarer/farfar-katt/premium/uttryck.html: Kajs rigg (kaj.rs)
 //! omfärgad grå, med huvud() (skak, nick, boj), tandmunRita (leendet) och kansloRita (tungan) ur verktyg/rigg-motor.js.
 //! Egna drag: mörka ögon direkt på pälsen, halsduken (klippt till kroppen) och kepsen i kod, svansen utan tak på vinkeln.
-//! Utelämnat (som i de andra modulerna): skuggan, tandmunnen (tänderna, tungan i gapet, glimten), tårarna, tandborsten, sakerna,
-//! motorns kladRita och ligga/golv.
+//! Tandmunnen, tårarna och tandborsten kommer ur delar.rs. Utelämnat: skuggan.
+use super::delar::{self, Tand};
 use crate::rigg::{Ansikte, Pose, kl, mix};
 use crate::v2::{Vb, bild, del, f1, gnistor, ram, tal};
 use fframes::{FFramesContext, Svgr};
@@ -25,7 +25,9 @@ const GRADDE: &str = "#3a2a24";
 const OGA: [f64; 2] = [18., 25.];
 const MORRF: &str = "#ffffff";
 const PUPILLF: &str = "#2a1d1a";
-const MUNFARG: &str = "#7c2226";
+const MUNRGB: [f64; 3] = [124., 34., 38.]; // MUNFARG #7c2226
+// BORSTARM och TANDMUN.bubbDx
+const BORSTE: delar::Borste = delar::Borste { axel: 130., l: 88., lut: -20., langd: 1., bubb_dx: 0. };
 const KIND: &str = "#ec8f96";
 /// halsduken och kepsen
 const HALSF: [&str; 3] = ["#d9a52b", "#a8781a", "#f0c75e"];
@@ -59,6 +61,11 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let lyft = |y: f64| -(sy - 1.) * (FOTTER - y) + sank;
     let del = |punkt, grader, dx, dy, skala| del(sx, punkt, grader, dx, dy, skala);
     let bild = |fil: &str, tr: String, op: f64| bild(ctx, &format!("farfar-{fil}.png"), tr, op);
+    // borsten leds av munnen: huvudets plats (mal) och handens (grepp) i figurens ruta
+    let bm = delar::borst_mal(p, 509. + f.le_x, f.mun);
+    let mal = [512. + sx * (bm[0] + 36. * r - 512.), FOTTER + sy * (bm[1] + 4. * a - 10. * u - FOTTER) + sank];
+    let grepp = delar::borst_grepp(&BORSTE, mal);
+
     // huvud(): skak och nick lägger förskjutningen framför ansiktet och öronen, boj skjuvar hela figuren från fötterna
     let (sk, skl, ni, nil) = (p.skak[0], p.skak[1], p.nick[0], p.nick[1]);
     let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
@@ -83,6 +90,8 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let vinkel = sg * (f.armar[i] + p.armar[i]);
         let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y;
         let dx = sg * if p.klapp != 0. { p.klapp } else { 70. * p.fram[i] };
+        // borstarmen (vänster) följer borsten
+        let (dx, y0) = if i == 0 { delar::borst_arm(&BORSTE, p, grepp, vinkel, RIGG_ARM[0], sx, dx, y0) } else { (dx, y0) };
         if p.gang > 0. {
             let sd = if sida != 0. { sida } else { 1. };
             let bak = (i == 0) == (sd > 0.);
@@ -226,6 +235,9 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         <circle cx="512" cy="195" r="10" fill={KEPSF[1]} />
     </g>);
 
+    let tandmun = delar::tandmun("farfar", f, cx, [rx, ry, d, my], &mun_d, None, [Tand::Spets, Tand::Rund, Tand::Rund, Tand::Spets]);
+    let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
+
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
 
@@ -245,16 +257,18 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 <g fill="none" stroke={MORRF} stroke-width="4" stroke-linecap="round" opacity="0.75">{morrhar}</g>
                 {ogon}
                 <g>
-                    <path d={mun_d} fill={MUNFARG} />
+                    <path d={mun_d.clone()} fill={delar::mun_farg(f, MUNRGB)} />
+                    {tandmun}
                     <g fill="none" stroke={GRADDE} stroke-width="5" stroke-linecap="round">
                         <path d={nos_d} />
                         <path d={le_d} opacity={le_op} />
                     </g>
                 </g>
                 <path d="M493 424 Q509 420 525 424 Q520 438 509 442 Q498 438 493 424 Z" fill={KIND} />
-                {tunga}
+                {kanslor}
             </g>
         </g>
+        {delar::borste(ctx, &BORSTE, p, grepp, mal)}
         {ben(true)}
         {bild("arm-l-fram", arm_tr[0].clone(), arm_op[0][1])}{bild("arm-r-fram", arm_tr[1].clone(), arm_op[1][1])}
         {bild("arm-l-klapp", arm_tr[0].clone(), arm_op[0][2])}{bild("arm-r-klapp", arm_tr[1].clone(), arm_op[1][2])}

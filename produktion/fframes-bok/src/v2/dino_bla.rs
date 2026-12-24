@@ -1,7 +1,8 @@
 //! Blå dinon ritad som SVG, rad för rad efter figur() och rita() i assets/karaktarer/dinon-bla/premium/uttryck.html,
 //! med huvud() (skak, nick, boj) och tungan ur kansloRita() i verktyg/rigg-motor.js. Byggd som disa.rs.
 //! Kammen (ear-l) ligger framför kroppen och magfläcken är en egen bild som följer ansiktet till 40 %.
-//! Utelämnat: skuggan, tandmunnen (tand, tänder, glimt), tårarna, tandborsten (borste) och sakerna och kläderna i motorn.
+//! Tandmunnen, tårarna och tandborsten kommer ur delar.rs. Utelämnat: skuggan.
+use super::delar::{self, Tand};
 use super::{Vb, bild, del, f1, ram};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
 use fframes::{FFramesContext, Svgr};
@@ -36,7 +37,9 @@ const GNISTA: [f64; 2] = [50., 22.];
 const GNISTFARG: &str = "#2f5f96";
 const LINJE: &str = "#2a1d1a";
 const MUNLINJE: &str = "#2f4a6b";
-const MUNFARG: &str = "#7a2a1c";
+const MUNRGB: [f64; 3] = [122., 42., 28.]; // MUNFARG #7a2a1c
+// BORSTARM och TANDMUN.bubbDx
+const BORSTE: delar::Borste = delar::Borste { axel: 130., l: 121., lut: -20., langd: 1., bubb_dx: 0. };
 const KIND: &str = "#f3a0b4";
 // KANSLOR0 (rigg-motor.js): tungan
 const TUNGA_B: f64 = 22.;
@@ -51,6 +54,11 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let lyft = |y: f64| -(sy - 1.) * (FOTTER - y) + sank;
     let en = [1., 1.];
     let im = |namn: &str, tr: String, op: f64| -> Svgr<'a> { bild(ctx, &format!("dinon-bla-{namn}.png"), tr, op) };
+    // borsten leds av munnen: huvudets plats (mal) och handens (grepp) i figurens ruta
+    let bm = delar::borst_mal(p, LE[0] + f.le_x, [f.mun[0], f.mun[1], f.mun[2], f.mun[3] + MY]);
+    let mal = [512. + sx * (bm[0] + 36. * r - 512.), FOTTER + sy * (bm[1] + 4. * a - 10. * u - FOTTER) + sank];
+    let grepp = delar::borst_grepp(&BORSTE, mal);
+
     // huvud(): skak och nick lägger förskjutningen framför ansiktet och kammen, boj skjuvar hela figuren från fötterna
     let ([sk, sl], [ni, nl]) = ((p.skak[0], p.skak[1]).into(), (p.nick[0], p.nick[1]).into());
     let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
@@ -76,6 +84,8 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y - UT.3 * ut - VINK * vk * ra.sin();
         let klapp = if p.klapp != 0. { p.klapp } else { 70. * p.fram[i] };
         let dx = sg * klapp + sg * GOM.3 * gom - sg * UT.2 * ut - sg * VINK * vk * ra.cos() - sg * p.vink_ut * vk * sm((v - 60.) / 30.);
+        // borstarmen (vänster) följer borsten
+        let (dx, y0) = if i == 0 { delar::borst_arm(&BORSTE, p, grepp, vinkel, RIGG_ARM[0], sx, dx, y0) } else { (dx, y0) };
         if p.gang > 0. {
             // gången: bakre armen framför kroppen ut över kanten, främre armen tittar fram, de pendlar i otakt
             let sd = if sida != 0. { sida } else { 1. };
@@ -179,6 +189,9 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         fframes::svgr!(<path d={d} transform={tr} opacity={kl(0., 1., tk * 5.)} fill="#f6a6b0" stroke="#d9707f" stroke-width="3" stroke-linejoin="round" />)
     } else { Svgr::empty() };
 
+    let tandmun = delar::tandmun("dino_bla", f, cx, [rx, ry, d, my], &mun_d, Some("#b8545e"), [Tand::Rund, Tand::Spets, Tand::Spets, Tand::Rund]);
+    let kanslor = delar::kanslor(f, OGON, KINDER, OGONR[1], tunga);
+
     // klappgnistan: fyra kritstreck ut från händerna i 0,25 s efter varje klapp (v2::gnistor har en annan färg)
     let gn = p.gnista;
     let gnistor: Vec<Svgr<'a>> = if gn > 0. && gn < 1. {
@@ -205,14 +218,16 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             <g transform={drag_tr}>
                 {kinder}
                 {ogon}
-                <path d={mun_d} fill={MUNFARG} />
+                <path d={mun_d.clone()} fill={delar::mun_farg(f, MUNRGB)} />
+                {tandmun}
                 <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
                     <path d={le_d} opacity={le_op} />
                 </g>
-                {tunga}
+                {kanslor}
             </g>
         </g>
         {im("ear-l", kam_tr, 1.)}
+        {delar::borste(ctx, &BORSTE, p, grepp, mal)}
         {ben(0, true)}{ben(1, true)}
         {arm(0, "-fram", 1)}{arm(1, "-fram", 1)}
         {arm(0, "-klapp", 2)}{arm(1, "-klapp", 2)}
