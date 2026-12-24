@@ -1,5 +1,5 @@
 {
- "at": 1798102861,
+ "at": 1798102896,
  "jobb": [
   {
    "text": "ord.sh",
@@ -26,14 +26,6 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798099778
-  },
-  {
-   "text": "ordtid.sh",
-   "vad": "render",
-   "koad": 1798100113,
-   "start": 1798101151,
-   "slut": 1798101185,
-   "kod": 0
   },
   {
    "text": "ord3d.sh",
@@ -181,7 +173,9 @@
    "text": "avsnitt/053-leoparden-stadar/scener --de",
    "vad": "render",
    "koad": 1798102406,
-   "start": 1798102859
+   "start": 1798102859,
+   "slut": 1798102895,
+   "kod": 0
   }
  ]
 }
