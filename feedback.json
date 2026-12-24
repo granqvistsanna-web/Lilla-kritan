@@ -27350,9 +27350,10 @@
   "sec": 1429,
   "tags": [],
   "note": "more smooth animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1798061894245,
-  "render": "2026-12-23 22:29 (26:10. Ny ordning, räven och zebran sover i slutet, kvällsintro och kvällskort, mjuk skarv vid 0:09, vaggvisan lägre i ljud, Gissa hårborsten och pyjamasen rör sig i pausen. Nya badkaret kommer i nästa bygge.)"
+  "render": "2026-12-23 22:29 (26:10. Ny ordning, räven och zebran sover i slutet, kvällsintro och kvällskort, mjuk skarv vid 0:09, vaggvisan lägre i ljud, Gissa hårborsten och pyjamasen rör sig i pausen. Nya badkaret kommer i nästa bygge.)",
+  "fixedAt": 1798075769861
  },
  "2bsrd3p53xmy0nn26p": {
   "ep": "mix-godnatt",
@@ -27360,9 +27361,10 @@
   "sec": 1445,
   "tags": [],
   "note": "more smooth bludna animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1798061916625,
-  "render": "2026-12-23 22:29 (26:10. Ny ordning, räven och zebran sover i slutet, kvällsintro och kvällskort, mjuk skarv vid 0:09, vaggvisan lägre i ljud, Gissa hårborsten och pyjamasen rör sig i pausen. Nya badkaret kommer i nästa bygge.)"
+  "render": "2026-12-23 22:29 (26:10. Ny ordning, räven och zebran sover i slutet, kvällsintro och kvällskort, mjuk skarv vid 0:09, vaggvisan lägre i ljud, Gissa hårborsten och pyjamasen rör sig i pausen. Nya badkaret kommer i nästa bygge.)",
+  "fixedAt": 1798075769861
  },
  "dg53ty2ntlmy0nndhb": {
   "ep": "mix-godnatt",
@@ -27370,9 +27372,10 @@
   "sec": 1452,
   "tags": [],
   "note": "use last updated bunny rig",
-  "fixed": false,
+  "fixed": true,
   "at": 1798061931262,
-  "render": "2026-12-23 22:29 (26:10. Ny ordning, räven och zebran sover i slutet, kvällsintro och kvällskort, mjuk skarv vid 0:09, vaggvisan lägre i ljud, Gissa hårborsten och pyjamasen rör sig i pausen. Nya badkaret kommer i nästa bygge.)"
+  "render": "2026-12-23 22:29 (26:10. Ny ordning, räven och zebran sover i slutet, kvällsintro och kvällskort, mjuk skarv vid 0:09, vaggvisan lägre i ljud, Gissa hårborsten och pyjamasen rör sig i pausen. Nya badkaret kommer i nästa bygge.)",
+  "fixedAt": 1798075769861
  },
  "l24txoik3omy0pwqc6": {
   "ep": "dinoland-2",
