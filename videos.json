@@ -21280,5 +21280,13 @@
   "file": "avsnitt/029-leoparden-plockar-applen/film/avsnitt-029-pl.mp4",
   "status": "granska",
   "name": "029 Leoparden plockar äpplen (polska)"
+ },
+ "dinoland-1-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-1-en-1224-0929.mp4",
+  "duration": 241.4,
+  "rendered": "2026-12-24 09:29 (engelsk version, Shanny)",
+  "file": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-en.mp4",
+  "status": "granska",
+  "name": "Dinoland 1 engelska (Dinon vill ha frukt)"
  }
 }
