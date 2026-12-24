@@ -1,5 +1,5 @@
 {
- "at": 1798079868,
+ "at": 1798080066,
  "jobb": [
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh --en",
@@ -15,14 +15,6 @@
    "koad": 1798078275,
    "start": 1798078966,
    "slut": 1798078976,
-   "kod": 0
-  },
-  {
-   "text": "produktion/ljud-original/roster/",
-   "vad": "render",
-   "koad": 1798078441,
-   "start": 1798078441,
-   "slut": 1798078514,
    "kod": 0
   },
   {
@@ -140,7 +132,9 @@
    "text": "avsnitt/046-kaninen-gar-till-doktorn",
    "vad": "render",
    "koad": 1798079866,
-   "start": 1798079867
+   "start": 1798079867,
+   "slut": 1798080065,
+   "kod": 0
   }
  ]
 }
