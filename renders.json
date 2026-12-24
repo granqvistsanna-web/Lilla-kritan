@@ -1,5 +1,5 @@
 {
- "at": 1798142346,
+ "at": 1798142353,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -7,14 +7,6 @@
    "koad": 1798141664,
    "start": 1798141665,
    "slut": 1798142111,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "kort bit",
-   "koad": 1798141676,
-   "start": 1798141676,
-   "slut": 1798141751,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798142254,
-   "start": 1798142300
+   "start": 1798142300,
+   "slut": 1798142352,
+   "kod": 0
   }
  ]
 }
