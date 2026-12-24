@@ -1,5 +1,5 @@
 {
- "at": 1798081976,
+ "at": 1798081979,
  "jobb": [
   {
    "text": "dela-b.sh",
@@ -113,7 +113,8 @@
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen/hagen.mp4",
    "vad": "render",
-   "koad": 1798081468
+   "koad": 1798081468,
+   "start": 1798081979
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh --en",
