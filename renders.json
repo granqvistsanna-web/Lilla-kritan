@@ -1,14 +1,6 @@
 {
- "at": 1798145054,
+ "at": 1798145063,
  "jobb": [
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/fframes/Cargo.toml",
-   "vad": "render",
-   "koad": 1798144072,
-   "start": 1798144087,
-   "slut": 1798144095,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798145052,
-   "start": 1798145052
+   "start": 1798145052,
+   "slut": 1798145062,
+   "kod": 0
   }
  ]
 }
