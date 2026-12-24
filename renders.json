@@ -1,5 +1,5 @@
 {
- "at": 1798099723,
+ "at": 1798099733,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
@@ -124,11 +124,6 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken --de",
    "vad": "render",
    "koad": 1798099512
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "förhandsvisning",
-   "koad": 1798099602
   },
   {
    "text": "wh.sh",
