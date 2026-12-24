@@ -1,5 +1,5 @@
 {
- "at": 1798083219,
+ "at": 1798083227,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -131,6 +131,11 @@
    "text": "render.mjs",
    "vad": "render",
    "koad": 1798083217
+  },
+  {
+   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1798083227
   }
  ]
 }
