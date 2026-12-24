@@ -22915,5 +22915,13 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-kullar-1224-1712.mp4",
   "duration": 40.0,
   "file": "produktion/da2/platser/dal-gang.mp4"
+ },
+ "resa-fframes": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/resa-fframes-1224-1715.mp4",
+  "duration": 44.4,
+  "rendered": "2026-12-24 17:15",
+  "file": "../../../../private/tmp/claude-501/s/459137844713/scratchpad/resa-fframes-jamforelse.mp4",
+  "status": "granska",
+  "name": "Kritans resa i fframes: jämförelse"
  }
 }
