@@ -1,28 +1,12 @@
 {
- "at": 1798126142,
+ "at": 1798126145,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "kort bit",
-   "koad": 1798124040,
-   "start": 1798124160,
-   "slut": 1798124462,
-   "kod": 0
-  },
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798124173,
    "start": 1798124383,
    "slut": 1798125527,
-   "kod": 0
-  },
-  {
-   "text": "film-ff2.sh",
-   "vad": "sätter ihop",
-   "koad": 1798124256,
-   "start": 1798124467,
-   "slut": 1798125311,
    "kod": 0
   },
   {
@@ -131,7 +115,23 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798126141,
-   "start": 1798126141
+   "start": 1798126141,
+   "slut": 1798126142,
+   "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798126142,
+   "start": 1798126142,
+   "slut": 1798126144,
+   "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798126144,
+   "start": 1798126144
   }
  ]
 }
