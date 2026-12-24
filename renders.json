@@ -1,5 +1,5 @@
 {
- "at": 1798102906,
+ "at": 1798103010,
  "jobb": [
   {
    "text": "ord.sh",
@@ -60,14 +60,6 @@
    "koad": 1798100664,
    "start": 1798102019,
    "slut": 1798102131,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/053-leoparden-stadar/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798101173,
-   "start": 1798101188,
-   "slut": 1798101298,
    "kod": 0
   },
   {
@@ -140,7 +132,9 @@
    "text": "job1.sh",
    "vad": "render",
    "koad": 1798101804,
-   "start": 1798102904
+   "start": 1798102904,
+   "slut": 1798103010,
+   "kod": 0
   },
   {
    "text": "verkstad.mjs",
