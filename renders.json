@@ -1,5 +1,5 @@
 {
- "at": 1798128560,
+ "at": 1798128573,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --de",
@@ -7,14 +7,6 @@
    "koad": 1798127290,
    "start": 1798127290,
    "slut": 1798127387,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/platser",
-   "vad": "render",
-   "koad": 1798127293,
-   "start": 1798127353,
-   "slut": 1798127363,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-e-recept-3/abc-e-recept-3-en.mp4",
    "vad": "render",
    "koad": 1798128392,
-   "start": 1798128557
+   "start": 1798128557,
+   "slut": 1798128572,
+   "kod": 0
   },
   {
    "text": "produktion/da2/platser",
