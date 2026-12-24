@@ -1,5 +1,5 @@
 {
- "at": 1798101282,
+ "at": 1798101299,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -8,14 +8,6 @@
    "start": 1798099283,
    "slut": 1798099719,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798099465,
-   "start": 1798099480,
-   "slut": 1798099609,
-   "kod": 143
   },
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -176,7 +168,9 @@
    "text": "avsnitt/053-leoparden-stadar/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798101173,
-   "start": 1798101188
+   "start": 1798101188,
+   "slut": 1798101298,
+   "kod": 0
   },
   {
    "text": "stillar.sh",
