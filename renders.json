@@ -1,14 +1,6 @@
 {
- "at": 1798148521,
+ "at": 1798148524,
  "jobb": [
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "render",
-   "koad": 1798148034,
-   "start": 1798148034,
-   "slut": 1798148044,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/platser",
    "vad": "render",
@@ -125,12 +117,15 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798148507,
-   "start": 1798148507
+   "start": 1798148507,
+   "slut": 1798148522,
+   "kod": 0
   },
   {
    "text": "strip.mjs",
    "vad": "render",
-   "koad": 1798148507
+   "koad": 1798148507,
+   "start": 1798148522
   }
  ]
 }
