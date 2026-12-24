@@ -1,5 +1,5 @@
 {
- "at": 1798130946,
+ "at": 1798130964,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -7,14 +7,6 @@
    "koad": 1798128995,
    "start": 1798129372,
    "slut": 1798129681,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798129321,
-   "start": 1798129381,
-   "slut": 1798129634,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "klar-inne.sh",
    "vad": "sätter ihop",
    "koad": 1798130472,
-   "start": 1798130472
+   "start": 1798130472,
+   "slut": 1798130963,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten/fframes",
