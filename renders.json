@@ -1,5 +1,5 @@
 {
- "at": 1798087746,
+ "at": 1798087748,
  "jobb": [
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket --de",
@@ -123,6 +123,12 @@
   },
   {
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen --de",
+   "vad": "render",
+   "koad": 1798087746,
+   "start": 1798087746
+  },
+  {
+   "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "render",
    "koad": 1798087746
   }
