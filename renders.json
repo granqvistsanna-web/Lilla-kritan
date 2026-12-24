@@ -1,5 +1,5 @@
 {
- "at": 1798089585,
+ "at": 1798089587,
  "jobb": [
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet/sovrummet-de-effekter.wav",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/057-katten-tvattar-handerna/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798089585
+   "koad": 1798089585,
+   "start": 1798089585
   }
  ]
 }
