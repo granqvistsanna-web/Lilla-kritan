@@ -452,7 +452,7 @@ Dig a hole, drop a seed, wait for the rain. See how a carrot grows with the litt
 
 ## Vecka 8–10: 15 nya pins ur de mest sedda videorna (gjorda och godkända av Sanna 2026-12-24)
 
-Sanna 24/12: *"plan more pinterest pins for tiny crayon, can be diffrent aspects of popular video"*. Samma dag: *"Build them"*. **De 13 stillbilderna (`pinterest/pin-37.png` … `pin-53.png`) och de 4 klippen (`pinterest/klipp/klipp-39.mp4`, `-43`, `-45`, `-49`) är gjorda. Sanna godkände alla 17 den 24/12 (*"Approve all 17"*). Inget är upplagt eller schemalagt på Pinterest än:** kalendern släpper in 8/2 från den 10 januari, och pin 52 och 53 väntar tills deras videor är offentliga (10/1 och 12/1). Alla 17 på ett ark: `pinterest/pins-omgang-3.jpg`. Raderna ligger i `verktyg/pin.html` (PINS) och `pinterest/klipp.html` (KLIPP). Texterna är lästa mot de engelska manusen (`en/rost.txt`), kapitellistorna och undertexterna 24/12.
+Sanna 24/12: *"plan more pinterest pins for tiny crayon, can be diffrent aspects of popular video"*. Samma dag: *"Build them"*. **De 13 stillbilderna (`pinterest/pin-37.png` … `pin-53.png`) och de 4 klippen (`pinterest/klipp/klipp-39.mp4`, `-43`, `-45`, `-49`) är gjorda. Sanna godkände alla 17 den 24/12 (*"Approve all 17"*). Bara pin 52 är schemalagd på Pinterest än (se nedan):** kalendern släpper in 8/2 från den 10 januari, och pin 53 väntar tills videon är offentlig (12/1). Alla 17 på ett ark: `pinterest/pins-omgang-3.jpg`. Raderna ligger i `verktyg/pin.html` (PINS) och `pinterest/klipp.html` (KLIPP). Texterna är lästa mot de engelska manusen (`en/rost.txt`), kapitellistorna och undertexterna 24/12.
 
 Tanken: varje pin tar **en ny sida av en video som redan går bra**. En bokstav ur mixen, en lek, ett lärmoment (storlek, färger, räkna) eller en vardagssituation, med eget sökord och egen bild. Videorna är valda efter visningar den 24/12:
 
@@ -643,6 +643,7 @@ Horse, hat, honeybee: they all start with H! The horse is hot, so the crayon dra
 Regeln under *Löpande* säger en stillbild samma vecka som en ny lång video blir offentlig. Två engelska mixar är schemalagda på YouTube i januari, och vardagarna är fulla till 5/2, så de får en helgdag var, valda så att tavla D inte kommer två dagar i rad. Bilderna är miniatyrernas hjältebilder utan text (`pin-52.png` och `pin-53.png`, gjorda 24/12). Schemalägg dem först när videorna är offentliga, annars går länken till en video som inte går att se.
 
 **52. Stillbild, tavla D** · lör 16/1 · `https://www.youtube.com/watch?v=ukd9CxqY3Sk` (offentlig 10/1 kl. 09)
+**Schemalagd 24/12** för lör 16/1 kl. 21 svensk tid (Sanna: *"Schedule pin 52 now"*), på tavla D med *Markera som AI-modifierad* på. Videon är privat till 10/1, så länken fungerar först då; flyttas videon på YouTube måste pinnen flyttas med. Kön har nu 22 pins, kollat i listan *Schemalagd pins*.
 ```
 Farm Animals for Toddlers | Farm Stories and Songs with a Cow, a Horse and Kittens (26 min)
 ```
