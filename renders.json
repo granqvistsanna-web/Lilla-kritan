@@ -1,14 +1,6 @@
 {
- "at": 1798152282,
+ "at": 1798152311,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "förhandsvisning",
-   "koad": 1798151074,
-   "start": 1798151170,
-   "slut": 1798151361,
-   "kod": 0
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
    "vad": "render",
@@ -77,7 +69,9 @@
    "text": "produktion/fframes-bok",
    "vad": "render",
    "koad": 1798151497,
-   "start": 1798152279
+   "start": 1798152279,
+   "slut": 1798152310,
+   "kod": 101
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
