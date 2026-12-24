@@ -21240,5 +21240,13 @@
   "file": "avsnitt/023-bjornen-tvattar-handerna/film/avsnitt-023-pl.mp4",
   "status": "granska",
   "name": "023 Björnen tvättar händerna (polska)"
+ },
+ "022-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/022-pl-1224-0642.mp4",
+  "duration": 199.0,
+  "rendered": "2026-12-24 06:42 (polska, nattkörning 24/12, molnet)",
+  "file": "avsnitt/022-kaninen-ater-frukost/film/avsnitt-022-pl.mp4",
+  "status": "granska",
+  "name": "022 Kaninen äter frukost (polska)"
  }
 }
