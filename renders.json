@@ -1,5 +1,5 @@
 {
- "at": 1798099779,
+ "at": 1798099825,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
@@ -162,6 +162,11 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798099778
+  },
+  {
+   "text": "djur.sh",
+   "vad": "render",
+   "koad": 1798099825
   }
  ]
 }
