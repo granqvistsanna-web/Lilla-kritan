@@ -1,5 +1,5 @@
 {
- "at": 1798122963,
+ "at": 1798123068,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -121,11 +121,6 @@
    "vad": "sätter ihop",
    "koad": 1798119677,
    "start": 1798121234
-  },
-  {
-   "text": "film-ff2.sh",
-   "vad": "sätter ihop",
-   "koad": 1798119691
   },
   {
    "text": "qa-uttal.py",
