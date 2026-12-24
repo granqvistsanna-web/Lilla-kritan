@@ -22704,5 +22704,13 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/112-rorelser-1224-1647.mp4",
   "duration": 90.6,
   "file": "avsnitt/112-vad-gor-kaninen/rorelser/rorelser-prov.mp4"
+ },
+ "090-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/090-de-1224-1707.mp4",
+  "duration": 210.1,
+  "rendered": "2026-12-24 17:07 (Titeln är ett förslag. Språket är kollat av maskin, inte av en tysktalande.)",
+  "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-de.mp4",
+  "status": "granska",
+  "name": "090 Der Leopard macht den Stall sauber (tyska)"
  }
 }
