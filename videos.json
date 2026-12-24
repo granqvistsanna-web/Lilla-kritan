@@ -23340,5 +23340,13 @@
   "status": "granska",
   "layout": "rader",
   "name": "Dinoland: putsad dal (före och efter)"
+ },
+ "dinoland-dal-puts-klipp": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-puts-klipp-1224-2200.mp4",
+  "duration": 20.0,
+  "rendered": "2026-12-24 22:00",
+  "file": "produktion/da2/platser/stills/puts/klipp-skogen-och-dammen.mp4",
+  "status": "granska",
+  "name": "Dinoland: putsad dal, rörelsen (skogen 0:00, dammen 0:10)"
  }
 }
