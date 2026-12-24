@@ -34,9 +34,10 @@ impl Video for Flod {
 }
 
 /// vägen in utifrån: samma strand som i fönstret, träd, buske och vass bakom bussen
-const UTE: Lager = Lager { bakgrund: "floden.jpg",
-    saker: &[Sak { fil: "flod-trad.png", bh: 859. / 1231., x: 235., y: 842., h: 600. }, Sak { fil: "flod-sten.png", bh: 500. / 150., x: 520., y: 850., h: 62. },
-        Sak { fil: "flod-buske.png", bh: 1011. / 593., x: 1300., y: 846., h: 190. }, Sak { fil: "flod-vass.png", bh: 704. / 1193., x: 1660., y: 838., h: 420. }, Sak { fil: "flod-vass.png", bh: 704. / 1193., x: 1780., y: 844., h: 470. }],
+const UTE: Lager = Lager { bakgrund: "floden-himmel.jpg",
+    saker: &[Sak { fil: "flod-trad.png", bh: 1606. / 1232., x: 215., y: 842., h: 600. }, Sak { fil: "flod-sten.png", bh: 500. / 150., x: 520., y: 850., h: 62. },
+        Sak { fil: "flod-buske.png", bh: 1050. / 747., x: 1300., y: 846., h: 210. }, Sak { fil: "flod-nackros.png", bh: 200. / 119., x: 420., y: 772., h: 70. },
+        Sak { fil: "flod-papyrus.png", bh: 440. / 616., x: 1510., y: 836., h: 370. }, Sak { fil: "flod-vass.png", bh: 704. / 1193., x: 1660., y: 838., h: 420. }, Sak { fil: "flod-vass.png", bh: 704. / 1193., x: 1780., y: 844., h: 470. }],
     tuvor: &[], tuvfarg: ["#7FA04C", "#7FA04C"] };
 pub struct VagenInFloden(VagenIn);
 impl VagenInFloden {

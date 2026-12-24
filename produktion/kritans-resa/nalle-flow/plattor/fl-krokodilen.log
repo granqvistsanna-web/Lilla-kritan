@@ -3,15 +3,15 @@ stoppet före: djurets högerkant i fönstret vid start -242 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1136 (ska vara < 0)
 rendering 1197 frames
 WARN  usvgr::parser::filter: Filter 'vitt' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 120/1197 (10%) 4.2s
-frames 240/1197 (20%) 7.8s
-frames 360/1197 (30%) 11.9s
-frames 479/1197 (40%) 18.1s
-frames 599/1197 (50%) 24.2s
-frames 719/1197 (60%) 30.6s
-frames 838/1197 (70%) 40.9s
-frames 958/1197 (80%) 45.8s
-frames 1078/1197 (90%) 52.1s
-frames 1197/1197 (100%) 62.4s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-krokodilen-utan-nalle.mp4 in 73.5s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-krokodilen-utan-nalle.mp4 frames 0..1197 (0.00s..39.90s) 1920x1080 in 73.5s
+frames 120/1197 (10%) 1.9s
+frames 240/1197 (20%) 3.8s
+frames 360/1197 (30%) 5.4s
+frames 479/1197 (40%) 10.6s
+frames 599/1197 (50%) 12.0s
+frames 719/1197 (60%) 13.2s
+frames 838/1197 (70%) 16.3s
+frames 958/1197 (80%) 18.2s
+frames 1078/1197 (90%) 20.0s
+frames 1197/1197 (100%) 23.2s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-krokodilen-utan-nalle.mp4 in 25.9s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-krokodilen-utan-nalle.mp4 frames 0..1197 (0.00s..39.90s) 1920x1080 in 25.9s

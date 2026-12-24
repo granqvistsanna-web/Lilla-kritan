@@ -29,12 +29,32 @@ for ark, namn in ARK.items():
         r = ndimage.find_objects(ndimage.binary_dilation(m, iterations=2).astype(int))[0]
         im = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), a * 255])[r].astype(np.uint8)); im.save(H / f'{k}.png', optimize=True); print(k, im.size)
 im = {k: Image.open(H / f'{k}.png') for k in sum(ARK.values(), [])}
+def kvallsljus(im, s, k=1.):
+    """kvällsljuset på trädet (Sanna 24/12: "make them look more integrated"): en varm kant mot solen uppe till vänster och en mjuk skugga
+    på andra sidan, målat i bilden så att det är samma i fönstret, vägen in och slutet. s: bildens px per px i bild, k: styrkan. Sådana bilder spegelvänds inte."""
+    a = np.asarray(im.convert('RGBA')).astype(float); al = a[..., 3] / 255
+    def kant(dx, dy, blur, farg, op):
+        m = ndimage.gaussian_filter(al * (1 - ndimage.shift(al, (dy * s, dx * s), order=1)), blur * s) * al * op * k
+        a[..., :3] = a[..., :3] * (1 - m[..., None]) + np.array(farg, float) * m[..., None]
+    kant(-22, -18, 14, (0x4F, 0x4A, 0x22), .32); kant(14, 12, 9, (0xFF, 0xE7, 0xA0), .55)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+# flodväxterna, omgång 2 (Sanna 24/12: "Flodträdet (A)", ur vaxter-v2.py): flodträdet och flodbusken i stället för det runda trädet och den blanka busken,
+# papyrus och näckrosor som dekor. Trädets fot står 0,36 in i bilden: tom marginal på ena sidan, så att foten hamnar mitt i bilden (Rust ställer saker på mitten).
+# Halvt kvällsljus på trädet; buskens och papyrusens smala blad blir suddiga av det och får vara.
+ny = {k: Image.open(H / f'ny/{k}.png').convert('RGBA') for k in ('flodtrad', 'flodbuske', 'papyrus', 'nackros')}
+def fot_i_mitten(im):
+    kol = np.nonzero(np.asarray(im)[-40:, :, 3].max(0) > 128)[0]; fot = (kol[0] + kol[-1]) // 2; b = 2 * max(fot, im.width - fot)
+    ut = Image.new('RGBA', (b, im.height)); ut.paste(im, (b // 2 - fot, 0)); return ut
+im['trad'] = fot_i_mitten(kvallsljus(ny['flodtrad'], 1232 / 700, .5)); im['buske'] = fot_i_mitten(ny['flodbuske'])
+print('trad', im['trad'].size, 'buske', im['buske'].size)
 # ön i floden: vattenringen i flodens gröna i stället för turkos
 o = np.asarray(im['o']).astype(float).copy(); hav = (o[..., 2] > o[..., 0] + 25)[..., None]; hav = ndimage.gaussian_filter(hav.astype(float), (1.2, 1.2, 0)); oflod = Image.fromarray(np.clip(o * (1 - hav) + (np.dstack([o[..., :3].mean(2)] * 3 + [o[..., 3]]) * [1.02, 1.17, .86, 1]) * hav, 0, 255).astype(np.uint8))
 for k, b in (('buske', im['buske'].width), ('trad', im['trad'].width), ('sten', 500), ('vass', im['vass'].width), ('lerpol', 760)): liten(im[k], b, M / f'flod-{k}.png')
 liten(oflod, 460, M / 'flod-o.png'); liten(im['vass'], 170, M / 'flod-vassliten.png')
+liten(fot_i_mitten(ny['papyrus']), 440, M / 'flod-papyrus.png'); liten(ny['nackros'], 200, M / 'flod-nackros.png')
 for k in ('vass', 'lerpol', 'o'): shutil.copy(H / f'{k}.png', M / f'form-{k}.png')          # fikapausens tre saker
 Image.open(H / 'floden.jpg').save(M / 'floden.jpg', quality=94)
+shutil.copy(H / 'floden-himmel.jpg', M / 'floden-himmel.jpg'); shutil.copy(H / 'moln-bred.png', M / 'flod-moln.png')          # molnen driver för sig: sex olika moln över två bildbredder (moln.py), så att samma moln inte syns två gånger i bild
 for mapp, n in (('struts-tva', 'struts'), ('noshorning-fyra', 'noshorning'), ('flodhast-fyra', 'flodhast'), ('krokodil-fyra', 'krokodil')):
     for f in (R / 'assets/rekvisita' / mapp / 'cut').glob('*.png'):
         if f.name.startswith(n) and not (M / f.name).exists(): shutil.copy(f, M / f.name)

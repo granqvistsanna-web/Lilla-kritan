@@ -9,7 +9,7 @@ use kritan::kritan_ritar::{self as kr, Kritan, Ruta, Tider as Rit};
 use std::f64::consts::{PI, TAU};
 
 pub const GARDEN: Land = Land { bakgrund: "gard.jpg", nara: Some(("gard-gras.png", 498. / 253.)),
-    saker: &[("gard-trad.png", 408. / 595., 1.0, 0.12), ("gard-buske.png", 527. / 290., 0.36, 0.15), ("gard-trad.png", 408. / 595., 0.8, 0.1), ("gard-buske-2.png", 527. / 290., 0.42, 0.1)] };
+    saker: &[("gard-trad.png", 408. / 595., 1.0, 0.12), ("gard-buske.png", 527. / 290., 0.36, 0.15), ("gard-trad.png", 408. / 595., 0.8, 0.1), ("gard-buske-2.png", 527. / 290., 0.42, 0.1)], liv: None };
 const PX_PER: f64 = 300.;
 /// marken där djuren står, i fönstrets px (1640 × 830)
 const MARK: f64 = 776.;

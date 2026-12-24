@@ -51,6 +51,10 @@ kant = 1 - np.maximum(mjuk((x - 1150) / 160), 1 - mjuk((x - 20) / 180))         
 moln = np.clip((J[..., 2] - rad[:, None][..., 2] - 25) / 40, 0, 1)[..., None] * ((y < 300) * kant)[..., None]
 kulle = mjuk((rad[:, None][..., 2] - J[..., 2] - 45) / 40)[..., None] * (y > 400)[..., None]
 J = J * kulle + (rad[:, None] + korn) * (1 - kulle)          # himlen är bara höjden plus kritkornet, så att skarven inte syns som ett ljust streck
-Hm = J - rad[:, None] + till; Hm = Hm * (1 - moln) + np.array([255, 248, 238]) * moln; Hm = Hm * (1 - kulle) + (J * [.93, 1., 1.12] + [0, 2, 14]) * kulle
-ut = Hm * himmel[..., None] + V * vatten[..., None] + S * sand[..., None]
-Image.fromarray(np.clip(ut, 0, 255).astype(np.uint8)).save(M / 'floden.jpg', quality=95)
+def klar(Hm): Hm = Hm * (1 - kulle) + (J * [.93, 1., 1.12] + [0, 2, 14]) * kulle; return Image.fromarray(np.clip(Hm * himmel[..., None] + V * vatten[..., None] + S * sand[..., None], 0, 255).astype(np.uint8))
+Hm = J - rad[:, None] + till
+klar(Hm * (1 - moln) + np.array([255, 248, 238]) * moln).save(M / 'floden.jpg', quality=95)
+# utsidan (stopp/src/slut_floden.rs): molnen driver för sig. Himlen utan moln, och molnen som ett eget lager (Sanna 24/12: "small animation to water trees in wind clouds")
+allt = gaussian_filter(np.clip((J[..., 2] - rad[:, None][..., 2] - 4) / 8, 0, 1) * (y < 320), 5)[..., None]          # hela molnet med sin mjuka kant
+klar((rad[:, None] + korn) * allt + J * (1 - allt) - rad[:, None] + till).save(M / 'floden-himmel.jpg', quality=95)
+Image.fromarray(np.dstack([np.full((320, W, 3), (255, 248, 238)), moln[:320] * 255]).astype(np.uint8)).save(M / 'moln.png', optimize=True)

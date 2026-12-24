@@ -12,7 +12,7 @@ use Djur::*;
 
 pub const DJUNGELN: Land = Land { bakgrund: "djungel.jpg", nara: Some(("djungel-planta.png", 475. / 347.)),
     // djungelns horisont ligger lägre än savannens MARK, så mellanlagrets saker skulle sväva: de görs osynligt små och stoppen ställer ut sina egna
-    saker: &[("djungel-planta.png", 475. / 347., 0.001, 0.)] };
+    saker: &[("djungel-planta.png", 475. / 347., 0.001, 0.)], liv: None };
 
 const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "", rigg_h: 1000., fot: [0., 0.], nos_x: 0., hojd: 600., x: 0., del: [0., 0.], kliv: 0., kliv_d: 1.8, kryp: 30.,
     saker: &[], hela: &[], nyckel: "", gom_huvud: 0., forst: None, handling: Handling::Djungel(Groda), harmning: Harmning::Gungar, avsked: Avsked::Nick, ljud: [("", 0.); 5], repliker: [("", 0.); 6] };

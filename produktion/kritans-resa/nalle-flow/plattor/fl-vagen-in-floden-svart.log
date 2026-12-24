@@ -1,14 +1,14 @@
 rendering 438 frames
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
 frames 44/438 (10%) 0.9s
-frames 88/438 (20%) 2.0s
-frames 132/438 (30%) 2.8s
-frames 176/438 (40%) 3.3s
-frames 219/438 (50%) 3.6s
-frames 263/438 (60%) 4.3s
-frames 307/438 (70%) 4.9s
-frames 351/438 (80%) 5.3s
-frames 395/438 (90%) 6.6s
-frames 438/438 (100%) 6.9s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/vagen-in-floden-svart.mp4 in 10.8s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/vagen-in-floden-svart.mp4 frames 0..438 (0.00s..14.60s) 1920x1080 in 10.8s
+frames 88/438 (20%) 1.2s
+frames 132/438 (30%) 1.6s
+frames 176/438 (40%) 2.2s
+frames 219/438 (50%) 2.6s
+frames 263/438 (60%) 3.0s
+frames 307/438 (70%) 3.4s
+frames 351/438 (80%) 4.1s
+frames 395/438 (90%) 5.2s
+frames 438/438 (100%) 8.5s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/vagen-in-floden-svart.mp4 in 19.8s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/vagen-in-floden-svart.mp4 frames 0..438 (0.00s..14.60s) 1920x1080 in 19.8s

@@ -8,7 +8,7 @@ use std::f64::consts::{PI, TAU};
 
 pub const ISEN: Land = Land { bakgrund: "isen.jpg", nara: Some(("isen-hog.png", 318. / 154.)),
     saker: &[("isen-block-1.png", 278. / 185., 0.32, 0.1), ("isen-driva-lag.png", 601. / 212., 0.36, 0.1), ("isen-pelare.png", 137. / 383., 0.62, 0.1),
-        ("isen-hog.png", 318. / 154., 0.3, 0.15), ("isen-block-2.png", 377. / 274., 0.44, 0.1)] };
+        ("isen-hog.png", 318. / 154., 0.3, 0.15), ("isen-block-2.png", 377. / 274., 0.44, 0.1)], liv: None };
 
 pub const SALEN: Stopp = Stopp {
     djur: "sal", spegel: false, rigg: include_str!("../../../../assets/rekvisita/sal-gra/sal-rigg.json"), rigg_h: 511., fot: [560., 960.], nos_x: 24.,

@@ -248,11 +248,19 @@ impl VagenIn {
     pub fn nalle_px(&self, k: Vec3, xb: f32) -> [f64; 2] { let (fx, fw) = FONSTER[NALLE_F]; self.px(k, vec3(xb + fx - fw + 0.032, FONSTER_Y - 0.015, Z_INNE)) }
 
     /// platsens bakgrund i helbildens px. Med GLID flyttad åt vänster, med samma bild spegelvänd efter (som i fönsterbilden)
-    fn bakgrund<'a>(&self, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    fn bakgrund<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let Some(im) = ctx.get_image(self.lager.bakgrund) else { return Svgr::empty() };
-        if !glid() { return fframes::svgr!(<image href={im.href()} x="0" y="-20" width="1920" height="1100" preserveAspectRatio="xMidYMid slice" />); }
-        let b = 1100. * 1640. / 923.; let x = GLID_BG - (b - 1920.) / 2. - self.prov.bg_fas * b / 1640.;
-        fframes::svgr!(<g><image transform={format!("translate({:.2} -20) scale(-1 1)", x + 2. * b)} href={im.href()} width={b + 1.5} height="1100" preserveAspectRatio="none" /><image href={im.href()} x={x} y="-20" width={b} height="1100" preserveAspectRatio="none" /></g>)
+        let b = 1100. * 1640. / 923.;
+        // landskapets liv (110: moln och vågor) på bilden, på fönsterbildens klocka så att det ligger på samma ställe genom glidet
+        let liv = |x: f64| Svgr::from(self.prov.land.liv.map(|(bak, _)| fframes::svgr!(<g transform={format!("translate({x:.2} -20) scale({:.5})", b / 1640.)}>{bak(t - GLID_D + PROV_T, 0., ctx)}</g>)));
+        if !glid() { return fframes::svgr!(<g><image href={im.href()} x="0" y="-20" width="1920" height="1100" preserveAspectRatio="xMidYMid slice" />{liv(-(b - 1920.) / 2.)}</g>); }
+        let x = GLID_BG - (b - 1920.) / 2. - self.prov.bg_fas * b / 1640.;
+        fframes::svgr!(<g><image transform={format!("translate({:.2} -20) scale(-1 1)", x + 2. * b)} href={im.href()} width={b + 1.5} height="1100" preserveAspectRatio="none" /><image href={im.href()} x={x} y="-20" width={b} height="1100" preserveAspectRatio="none" />{liv(x)}</g>)
+    }
+    /// platsens saker i helbildens px; med liv i landskapet får de skugga och vind
+    fn saker<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Vec<Svgr<'a>> {
+        self.lager.saker.iter().filter_map(|s| match self.prov.land.liv { Some((_, sak)) => Some(sak(t, (s.fil, s.bh), [s.x, s.y, s.h], ctx)),
+            None => ctx.get_image(s.fil).map(|im| fframes::svgr!(<image href={im.href()} x={s.x - s.h * s.bh / 2.} y={s.y - s.h} width={s.h * s.bh} height={s.h} />)) }).collect()
     }
     /// glidet: kameran går fram genom bussen (jämn zoom mot bortre väggen, mjuk start och stopp). Landskapet i bortre fönstret är hela tiden
     /// fönsterbildens, på den plats där utsidans kullar låg. Fönstrets list byts mot träramen när rörelsen är som snabbast
@@ -279,8 +287,7 @@ impl VagenIn {
         let delning = self.px(k, vec3(-0.008, 0., bort))[0];            // väggen mellan de två bortre fönstren: till höger syns utsidans egna lager
         let nos_l = Lage { x: 0., hopp: 0., nos: 0., rull: -X0 };
         let (bg_tr, _) = self.lager_tr(k, Z_BG); let (sak_tr, _) = self.lager_tr(k, Z_SAKER);
-        let saker: Vec<Svgr<'a>> = self.lager.saker.iter().filter_map(|s| ctx.get_image(s.fil).map(|im|
-            fframes::svgr!(<image href={im.href()} x={s.x - s.h * s.bh / 2.} y={s.y - s.h} width={s.h * s.bh} height={s.h} />))).collect();
+        let saker = self.saker(t, ctx);
         // nallens mask (svart/vitt) ligger framför ramen: han är närmare än bortre väggen
         let mask = match std::env::var("UTAN_NALLE").as_deref() {
             Ok(v @ ("svart" | "vitt")) => { let f = if v == "svart" { "#000" } else { "#FFF" };
@@ -290,7 +297,7 @@ impl VagenIn {
             _ => { let n = kresa_savann::nalle_flow::i_rutan(); if k.z < 0.1 { n } else { fframes::svgr!(<g><clipPath id="hal-glid"><path d={self.hal(k, (Vec3::ZERO, Quat::IDENTITY), NALLE_F, B / 2. + LIST_UT)} /></clipPath><g clip-path="url(#hal-glid)">{n}</g></g>) } }
         };
         fframes::svgr!(<g>
-            <g transform={bg_tr}>{self.bakgrund(ctx)}</g>
+            <g transform={bg_tr}>{self.bakgrund(t, ctx)}</g>
             <g transform={sak_tr}>{saker}</g>
             <clipPath id="till-vanster"><rect x="-200" y="-200" width={delning + 200.} height="1500" /></clipPath>
             <g clip-path="url(#till-vanster)"><g transform={land_tr.clone()}>{self.prov.landskap(klocka, ctx)}</g></g>
@@ -316,9 +323,8 @@ impl VagenIn {
         let (bg_tr, _) = self.lager_tr(k, Z_BG);
         let (sak_tr, sak_s) = self.lager_tr(k, Z_SAKER);
         let (tuv_tr, tuv_s) = self.lager_tr(k, Z_TUVOR);
-        let bg = self.bakgrund(ctx);
-        let saker: Vec<Svgr<'a>> = self.lager.saker.iter().filter_map(|s| ctx.get_image(s.fil).map(|im|
-            fframes::svgr!(<image href={im.href()} x={s.x - s.h * s.bh / 2.} y={s.y - s.h} width={s.h * s.bh} height={s.h} />))).collect();
+        let bg = self.bakgrund(t, ctx);
+        let saker = self.saker(t, ctx);
         let tuvor: Vec<Svgr<'a>> = self.lager.tuvor.iter().enumerate().map(|(i, &(x, s))| {
             let y = 540. + (self.f * K0[1] / (K0[2] - Z_TUVOR)) as f64 + 6.;
             let tr = format!("translate({x:.1} {y:.1}) scale({s:.3})");

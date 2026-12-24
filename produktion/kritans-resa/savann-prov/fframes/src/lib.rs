@@ -421,8 +421,14 @@ pub struct Prov {
 
 /// ett landskap: bakgrundsbilden, sakerna i mellanlagret (som TRAD) och det som far förbi närmast (None = grästuvor, annars en bild)
 #[derive(Clone, Copy)]
-pub struct Land { pub bakgrund: &'static str, pub saker: &'static [(&'static str, f64, f64, f64)], pub nara: Option<(&'static str, f64)> }
-pub const SAVANNEN: Land = Land { bakgrund: "savann.jpg", saker: &TRAD, nara: None };
+pub struct Land { pub bakgrund: &'static str, pub saker: &'static [(&'static str, f64, f64, f64)], pub nara: Option<(&'static str, f64)>,
+    /// liv i landskapet (110 floden, ../../stopp/src/floden.rs): moln, vågor, skuggor och vind. None = bara bilderna
+    pub liv: Option<(LivBak, LivSak)> }
+/// ritas över bakgrundsbilden, i bildens px (1640 × 923): tiden och hur långt bilden glidit
+pub type LivBak = for<'a, 'b, 'c> fn(f64, f64, &'c FFramesContext<'a, 'b>) -> Svgr<'a>;
+/// en sak på marken: tiden, (fil, bredd/höjd), [x, botten, höjd]
+pub type LivSak = for<'a, 'b, 'c> fn(f64, (&'static str, f64), [f64; 3], &'c FFramesContext<'a, 'b>) -> Svgr<'a>;
+pub const SAVANNEN: Land = Land { bakgrund: "savann.jpg", saker: &TRAD, nara: None, liv: None };
 
 /// nallen sedd utifrån, i bussens fönster (../../utsidan): lugn sittpose, egen min. vrid: huvudet i grader (+ bort från kameran,
 /// som NALLE_TITT), hopp: m uppåt
@@ -850,7 +856,8 @@ impl Prov {
     /// utsikten genom fönstret i fönstrets egna px (FW × FH), förskjuten s
     fn utsikt<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let s = self.s(t) * PX_PER;
-        let extra: Vec<Svgr<'a>> = self.extra.iter().filter_map(|&(fil, bh, x, y, h)| ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x - s - h * bh / 2.} y={y - h} width={h * bh} height={h} />))).collect();
+        let extra: Vec<Svgr<'a>> = self.extra.iter().filter_map(|&(fil, bh, x, y, h)| match self.land.liv { Some((_, sak)) => Some(sak(t, (fil, bh), [x - s, y, h], ctx)),
+            None => ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x - s - h * bh / 2.} y={y - h} width={h * bh} height={h} />)) }).collect();
         self.utsikt_med(t, s, &self.fri, if extra.is_empty() { Svgr::empty() } else { fframes::svgr!(<g>{extra}</g>) }, ctx)
     }
     /// bussens sträcka i fönstrets px vid t på provets klocka (stoppen fortsätter härifrån)
@@ -874,6 +881,7 @@ impl Prov {
             }).collect(),
             None => vec![],
         };
+        let liv = Svgr::from(self.land.liv.map(|(bak, _)| fframes::svgr!(<g transform={format!("translate(0 {BG_Y})")}>{bak(t, bx, ctx)}</g>)));
         // mellanlagret: akacior
         let mut mitt: Vec<Svgr<'a>> = vec![];
         let i0 = ((s - 400.) / 560.).floor() as i64;
@@ -892,7 +900,7 @@ impl Prov {
         let sn = s * 2.2; let j0 = (sn / 170.).floor() as i64;
         for j in j0 - 1..j0 + 12 {
             let x = j as f64 * 170. + 60. * h(j * 3) - sn;
-            if let Some((fil, bh)) = self.land.nara { if j % 4 == 0 { nara.push(akacia(ctx, fil, bh, x, FH + 34., 70. + 40. * h(j * 5))); } continue; }
+            if let Some((fil, bh)) = self.land.nara { if j % 4 == 0 { let hh = 70. + 40. * h(j * 5); nara.push(match self.land.liv { Some((_, sak)) => sak(t, (fil, bh), [x, FH + 34., hh], ctx), None => akacia(ctx, fil, bh, x, FH + 34., hh) }); } continue; }
             nara.push(tuva(x, FH + 6., 0.9 + 0.7 * h(j * 5), if h(j) > 0.5 { "#D9A03C" } else { "#E8B84E" }));
         }
         // giraffen
@@ -914,7 +922,7 @@ impl Prov {
         } else { (Svgr::empty(), Svgr::empty()) };
         fframes::svgr!(<g>
             // Flow-savannen (Nano Banana 2.1, 21/12) glider långsamt, varannan spegelvänd så att skarven inte syns
-            {bakgrund}
+            {bakgrund}{liv}
             // ingen sol (Sanna 21/12: "remove sun")
             <g filter="url(#boil)">{mitt}{Svgr::from(giraffen)}{lejonet}{extra}{nara}</g>
             {glimten}

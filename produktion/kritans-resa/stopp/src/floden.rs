@@ -11,8 +11,38 @@ use std::f64::consts::{PI, TAU};
 pub enum Djur { Struts, Noshorning, Krokodil, Flodhast }
 use Djur::*;
 
-pub const FLODEN: Land = Land { bakgrund: "floden.jpg", nara: Some(("flod-vassliten.png", 170. / 288.)),
-    saker: &[("flod-sten.png", 500. / 150., 0.001, 0.)] };   // mellanlagrets saker görs osynligt små, stoppen ställer ut sina egna (som djungeln)
+pub const FLODEN: Land = Land { bakgrund: "floden-himmel.jpg", nara: Some(("flod-vassliten.png", 170. / 288.)),
+    saker: &[("flod-sten.png", 500. / 150., 0.001, 0.)], liv: Some((liv_bak, liv_sak)) };   // mellanlagrets saker görs osynligt små, stoppen ställer ut sina egna (som djungeln)
+
+// ---- livet i landskapet (Sanna 24/12: "make them look more integrated and stunning, maybe small animation to water trees in wind clouds"), samma i fönstret, vägen in och slutet ----
+/// vinden (grader): en lugn våg och en liten by, olika fas på varje sak
+pub fn vind(t: f64, fas: f64) -> f64 { (TAU * t / 4.6 + fas).sin() + 0.35 * (TAU * t / 1.7 + 2.3 * fas).sin() }
+/// markskuggans halva bredd, delar av djurets höjd: strutsen, noshörningen, krokodilen
+pub const SKUGGA: [f64; 3] = [0.3, 0.72, 1.4];
+/// mjuk skugga på marken under foten (x, y), kvällssolen står lågt till vänster. Övertoningen ritas av `liv_bak`
+pub fn skugga<'a>(x: f64, y: f64, rx: f64) -> Svgr<'a> { fframes::svgr!(<ellipse cx={x + 0.12 * rx} cy={y} rx={rx} ry={(0.17 * rx).max(4.)} fill="url(#markskugga)" />) }
+/// över bakgrundsbilden, i bildens px (1640 × 923), bx: hur långt bilden glidit. Himlen i floden-himmel.jpg är tom: molnen ligger i ett eget lager,
+/// sex olika moln över två bildbredder (lager/moln.py; Sanna 24/12: "cloud pattern is mirrored on left and right side"), och driver sakta åt höger med vinden. Ljusa vågstreck tänds, glider en bit med strömmen och slocknar: glest, längre nära stranden
+pub fn liv_bak<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let mx = (bx - 7. * t).rem_euclid(3280.);
+    let moln: Vec<Svgr<'a>> = ctx.get_image("flod-moln.png").map(|im| (0..3).map(|i| fframes::svgr!(<image x={i as f64 * 3280. - mx} y="60" href={im.href()} width="3280" height="320" preserveAspectRatio="none" />)).collect()).unwrap_or_default();
+    let vagor: Vec<Svgr<'a>> = (0..16).map(|j| { let j = j as f64; let (u, nara) = ((t / (5. + 2. * sl(j)) + sl(j * 3. + 1.)).fract(), sl(j * 7. + 2.));
+        let (x, y, l) = ((j * 205. + 128. * sl(j * 5.) + 34. * u - bx).rem_euclid(3280.) - 170., 580. + 110. * nara + 1.3 * (TAU * t / 3.1 + j).sin(), 60. + 95. * nara);
+        fframes::svgr!(<path d={format!("M{x:.1} {y:.1} q{:.1} {:.1} {:.1} 0 t{:.1} 0", l / 4., -2.5 - 2.5 * nara, l / 2., l / 2.)} fill="none" stroke="#E4EDCC" stroke-width={1.7 + 1.7 * nara} stroke-linecap="round" opacity={0.55 * (PI * u).sin().powi(2)} />) }).collect();
+    fframes::svgr!(<g><radialGradient id="markskugga"><stop offset="0.3" stop-color="#8A5A28" stop-opacity="0.34" /><stop offset="1" stop-color="#8A5A28" stop-opacity="0" /></radialGradient>{moln}{vagor}</g>)
+}
+/// en saks grader i vinden och markskuggans halva bredd (delar av bildens bredd); ön, lerpölen och näckrosorna ligger platt.
+/// Flodträdets och flodbuskens bilder har tom marginal (foten mitt i bilden, lager/klipp.py), därav de små talen
+pub fn liv(fil: &str) -> (f64, f64) {
+    match fil { "flod-trad.png" => (0.7, 0.2), "flod-buske.png" => (0.8, 0.3), "flod-papyrus.png" => (1.2, 0.25), "flod-vass.png" => (1.2, 0.3), "flod-vassliten.png" => (3., 0.4), "flod-sten.png" => (0., 0.5), _ => (0., 0.) }
+}
+/// en sak med mitten nertill på (x, botten): skugga på marken och vajar i vinden kring foten. Trädet har kvällsljuset målat i bilden (lager/klipp.py) och lutar, och spegelvänds därför inte
+pub fn liv_sak<'a>(t: f64, (fil, bh): (&'static str, f64), [x, botten, h]: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let w = h * bh; if !(-400. - w..2400. + w).contains(&x) { return Svgr::empty(); }
+    let (v, sk) = liv(fil);
+    let bild = ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={format!("translate({x:.1} {botten:.1}) skewX({:.3})", v * vind(t, 0.37 * h))} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />));
+    fframes::svgr!(<g>{if sk > 0. { skugga(x, botten - 0.015 * h, sk * w) } else { Svgr::empty() }}{Svgr::from(bild)}</g>)
+}
 
 /// bakgrundens skarv: vid stoppen ligger den 290 px eller mer från fönstrets mitt (Sanna 24/12: "dont center it in the scene"); testet räknar
 pub const BG_FAS: f64 = 522.;
@@ -51,7 +81,7 @@ const LIGGER: [f64; 2] = [3.5, 4.7];
 /// strutsens vass och noshörningens buske och träd (från slutplatsen)
 const VASS: [(f64, f64, bool); 8] = [(300., 545., false), (392., 590., true), (470., 560., false), (556., 600., true), (640., 555., false), (724., 590., true), (806., 540., false), (890., 575., true)];
 const BUSKE: [f64; 2] = [688., 470.];
-const TRAD: [f64; 2] = [338., 720.];
+const TRAD: [f64; 2] = [285., 720.];          // flodträdets stam lutar åt höger: foten står längre in under djuret, så att rumpan når stammen
 /// så långt noshörningen backar till trädet
 const BACK: f64 = 34.;
 
@@ -101,8 +131,11 @@ pub struct Pose { pub kropp: [f64; 3], pub huvud: f64, pub ora: [f64; 2], pub sv
     pub gomd: f64 }
 
 type Vagsak = (&'static str, f64, f64, f64, f64);
-const T: (&str, f64) = ("flod-trad.png", 859. / 1231.);
-const B: (&str, f64) = ("flod-buske.png", 1011. / 593.);
+// flodträdet och flodbusken (Sanna 24/12: "Flodträdet (A)"), papyrus och näckrosor som dekor
+const T: (&str, f64) = ("flod-trad.png", 1606. / 1232.);
+const B: (&str, f64) = ("flod-buske.png", 1050. / 747.);
+const P: (&str, f64) = ("flod-papyrus.png", 440. / 616.);
+const N: (&str, f64) = ("flod-nackros.png", 200. / 119.);
 const S: (&str, f64) = ("flod-sten.png", 500. / 150.);
 const V: (&str, f64) = ("flod-vass.png", 704. / 1193.);
 const L: (&str, f64) = ("flod-lerpol.png", 760. / 270.);
@@ -111,10 +144,11 @@ const O: (&str, f64) = ("flod-o.png", 460. / 294.);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
         // fritt bakom nallens huvud tills bussen startar (24/12)
-        Struts => &[(B.0, B.1, -1740., 800., 250.), (T.0, T.1, -1655., 796., 620.), (S.0, S.1, -1180., 804., 80.)],
-        Noshorning => &[(S.0, S.1, -1250., 806., 85.), (V.0, V.1, -800., 690., 230.), (V.0, V.1, -690., 694., 200.)],
-        Krokodil => &[(T.0, T.1, -2250., 796., 640.), (O.0, O.1, -1560., 640., 100.), (L.0, L.1, -1060., 812., 100.), (V.0, V.1, 700., 690., 240.), (V.0, V.1, 815., 694., 210.), (B.0, B.1, 1750., 800., 260.), (T.0, T.1, 2350., 796., 640.)],
-        Flodhast => &[(S.0, S.1, -1500., 806., 85.), (B.0, B.1, -2050., 800., 260.), (V.0, V.1, 640., 690., 250.), (V.0, V.1, 750., 694., 220.), (T.0, T.1, 1700., 796., 640.), (S.0, S.1, 2350., 806., 85.)],
+        // papyrusen och näckrosorna är bara dekor: aldrig där ett djur gömmer sig eller badar. Flodträdets krona är bred: det står fritt till höger om nallens huvud när delen börjar
+        Struts => &[(T.0, T.1, -1370., 796., 660.), (B.0, B.1, -1130., 800., 280.), (N.0, N.1, -830., 624., 60.), (S.0, S.1, -790., 804., 80.), (P.0, P.1, -600., 694., 330.), (N.0, N.1, -330., 606., 52.)],
+        Noshorning => &[(N.0, N.1, -1560., 604., 52.), (N.0, N.1, -1040., 630., 64.), (P.0, P.1, -1480., 694., 340.), (S.0, S.1, -1250., 806., 85.), (V.0, V.1, -800., 690., 230.), (V.0, V.1, -690., 694., 200.)],
+        Krokodil => &[(P.0, P.1, -1300., 694., 330.), (N.0, N.1, -800., 620., 58.), (N.0, N.1, 1300., 612., 56.), (O.0, O.1, -1560., 640., 100.), (L.0, L.1, -1060., 812., 100.), (V.0, V.1, 700., 690., 240.), (V.0, V.1, 815., 694., 210.), (B.0, B.1, 1750., 800., 290.), (T.0, T.1, 2350., 796., 680.)],
+        Flodhast => &[(N.0, N.1, -700., 626., 62.), (N.0, N.1, 1240., 608., 54.), (S.0, S.1, -1330., 806., 85.), (P.0, P.1, -930., 694., 330.), (V.0, V.1, 640., 690., 250.), (V.0, V.1, 750., 694., 220.), (T.0, T.1, 1700., 796., 680.), (S.0, S.1, 2350., 806., 85.)],
     }
 }
 
@@ -259,13 +293,16 @@ impl StoppFilm {
         if !(-4200. ..4600.).contains(&x0) { return Svgr::empty(); }
         // en sak med mitten nertill på (x, botten); vrid: lutar kring foten
         let sak = |(fil, bh): (&str, f64), x: f64, botten: f64, h: f64, vand: bool, vrid: f64| { let w = h * bh; if !(-400. - w..2040. + w).contains(&x) { return None; }
-            ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={format!("translate({x:.1} {botten:.1}) skewX({:.3}) scale({} 1)", -vrid, if vand { -1 } else { 1 })} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />)) };
-        let vaj = |i: f64| 0.7 * (TAU * t / 3.4 + 1.7 * i).sin();
-        let vag: Vec<Svgr<'a>> = vagen(djur).iter().enumerate().filter_map(|(i, v)| sak((v.0, v.1), x0 + v.2, v.3, v.4, i % 2 == 1, if v.0 == V.0 { vaj(i as f64) } else { 0. })).collect();
+            let sk = if fil == V.0 { Svgr::empty() } else { skugga(x, botten - 0.015 * h, liv(fil).1 * w) };   // vassen står tätt och får en gemensam skugga
+            ctx.get_image(fil).map(|im| fframes::svgr!(<g>{sk}<image transform={format!("translate({x:.1} {botten:.1}) skewX({:.3}) scale({} 1)", -vrid, if vand { -1 } else { 1 })} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" /></g>)) };
+        let vaj = |i: f64| 1.2 * vind(t, 1.7 * i);
+        let vag: Vec<Svgr<'a>> = vagen(djur).iter().map(|v| liv_sak(t, (v.0, v.1), [x0 + v.2, v.3, v.4], ctx)).collect();
         let (q, rs, p) = self.fl_lage(djur, t); let x = q[0] - s;
         let e = self.fl_extra(djur); let mut l = self.lage(t); l.gul[1] = 17. / rs; if t > tt.fakta[0] - 0.2 { l.gul[0] = -1.; }   // borta i närbilden
         let id = format!("fl-{}", self.stopp.djur);
         let syns = (-700. ..2400.).contains(&x);
+        // djurets skugga på sanden (inte i vattnet); k: 0–1
+        let mark = |i: usize, k: f64| skugga(x, q[1], SKUGGA[i] * rs * self.stopp.rigg_h * k);
         let docka = |id: &str, l: &Lage| if syns { fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({:.4} {:.4}) translate({} {})", q[1], rs * l.skala, rs * l.skala * (1. + l.andas), -self.stopp.fot[0], -self.stopp.fot[1])}>{self.fl_docka(djur, l, &p, id, ctx)}</g>) } else { Svgr::empty() };
         // i vattnet: klippt vid en vågig linje, ett ljust band där vattnet möter djuret, och ringar
         let linje = |dy: f64| (0..=44).map(|i| { let xx = x - 880. + 40. * i as f64; format!("{}{xx:.1} {:.1}", if i == 0 { "M" } else { " L" }, VATTEN + dy + 2.6 * (xx / 58. + 1.6 * t).sin() + 1.5 * (xx / 25. - 1.1 * t).sin()) }).collect::<String>();
@@ -285,11 +322,11 @@ impl StoppFilm {
                 // två fjädrar dalar från kroppen och blir liggande på sanden
                 let fj: Vec<Svgr<'a>> = (0..2).filter_map(|i| { let f = i as f64; let u = t - tt.handl - 0.55 - 0.6 * f; if u < 0. { return None; } let v = (u / 2.7).min(1.); let still = 1. - mjuk((v - 0.75) / 0.25);
                     Some(fjader(x0 + 95. + 110. * f + 46. * (TAU * v * 1.4 + 2.6 * f).sin() * still, 400. + 20. * f + (378. - 20. * f) * v, 104. - 10. * f, 60. + 40. * f + 34. * (TAU * v * 1.4 + 2.6 * f).cos() * still, mjuk(u / 0.15))) }).collect();
-                fframes::svgr!(<g>{vass(false)}{docka(&id, &l)}{fj}{vass(true)}</g>)
+                fframes::svgr!(<g>{skugga(x0 + 595., 800., 360.)}{vass(false)}{mark(0, 1.)}{docka(&id, &l)}{fj}{vass(true)}</g>)
             }
             Noshorning => {
                 let (k, _) = self.fl_kliar(t); let (_, f) = self.fl_kliar(t - 0.12); let (tx, th) = (x0 + TRAD[0], TRAD[1]);
-                let trad = sak(T, tx, 792., th, false, 1.5 * f * k + 0.25 * vaj(0.));
+                let trad = sak(T, tx, 792., th, false, 1.5 * f * k + 0.7 * vind(t, 0.));
                 // tre löv dalar ur kronan; det första landar på nosen, ligger kvar tills djuret nickar och trillar av
                 let a = tt.handl + 1.3; let nos = { let h = [327., 803.]; let v = p.huvud.to_radians(); let d = [118. - h[0], 700. - h[1]];
                     [x + (h[0] + p.kropp[0] + d[0] * v.cos() - d[1] * v.sin() - self.stopp.fot[0]) * rs, q[1] + (h[1] + d[0] * v.sin() + d[1] * v.cos() - self.stopp.fot[1]) * rs - 8.] };
@@ -304,7 +341,8 @@ impl StoppFilm {
                     let u = t - a - 0.8 * g; if u < 0. { return None; } let v = (u / 2.9).min(1.); let still = 1. - mjuk((v - 0.8) / 0.2);
                     Some(lovet(tx - 40. + 150. * (g - 1.) + 44. * (TAU * 1.5 * v + g).sin() * still, 420. + (384. + 8. * g) * v, 36., 34. * (TAU * 1.5 * v + g).cos() * still + 10. * g, mjuk(u / 0.2))) }).collect();
                 let prassel = 1.6 * bump(t, tt.kliv[0] + 0.1, 1.2);
-                fframes::svgr!(<g>{trad}{docka(&id, &l)}{sak(B, x0 + BUSKE[0], 800., BUSKE[1], false, prassel)}{sak(S, x0 + BUSKE[0] + 300., 812., 90., false, 0.)}{lov}</g>)
+                let prassel = prassel + 0.8 * vind(t, 2.);          // flodbusken står som en liten dunge: långa blad som gömmer djuret
+                fframes::svgr!(<g>{trad}{mark(1, 1.)}{docka(&id, &l)}{sak(B, x0 + BUSKE[0] - 188., 796., 0.85 * BUSKE[1], false, 0.8 * prassel)}{sak(B, x0 + BUSKE[0], 800., BUSKE[1], false, prassel)}{sak(S, x0 + BUSKE[0] + 300., 812., 90., false, 0.)}{lov}</g>)
             }
             Krokodil => {
                 // stocken: ögat är stängt, öppnas och blinkar; sedan vaken tills den blundar i solen, och öppnar ögat till hej då
@@ -317,7 +355,7 @@ impl StoppFilm {
                     Some(vdroppe(x - 230. + 460. * sl(i + 9.), 596. + (VATTEN - 596.) * u * u, 6. + 4. * sl(i + 5.), 0.9)) }).collect();
                 let d = if i_v { i_vatten(&l, 1. - 0.7 * mjuk((t - h) / 1.), 250., 0.) } else { docka(&id, &l) };
                 let ring = if !i_v && t < h + 3.2 { let u = (t - h - RESER[1]) / 2.; let o = 0.6 * (1. - mjuk(u)); fframes::svgr!(<ellipse cx={x0 + self.stopp.kliv} cy={VATTEN - 2.} rx={260. + 90. * u} ry={12. + 4. * u} fill="none" stroke="#DDE8C6" stroke-width="3.5" opacity={o.max(0.)} />) } else { Svgr::empty() };
-                fframes::svgr!(<g>{ring}{d}{dr}</g>)
+                fframes::svgr!(<g>{ring}{if i_v { Svgr::empty() } else { mark(2, mjuk((t - h - RESER[1]) / 0.8)) }}{d}{dr}</g>)
             }
             Flodhast => {
                 l.bl = l.bl.min(1. - blink(t, &[tt.kliv[1] - 0.3, e[2] + 0.5]));

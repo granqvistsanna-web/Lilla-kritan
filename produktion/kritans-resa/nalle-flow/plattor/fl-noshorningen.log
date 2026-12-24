@@ -3,15 +3,15 @@ stoppet före: djurets högerkant i fönstret vid start -242 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1136 (ska vara < 0)
 rendering 1029 frames
 WARN  usvgr::parser::filter: Filter 'vitt' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 103/1029 (10%) 6.3s
-frames 206/1029 (20%) 10.3s
-frames 309/1029 (30%) 15.5s
-frames 412/1029 (40%) 24.0s
-frames 515/1029 (50%) 30.4s
-frames 618/1029 (60%) 39.0s
-frames 721/1029 (70%) 43.6s
-frames 824/1029 (80%) 50.6s
-frames 927/1029 (90%) 56.5s
-frames 1029/1029 (100%) 63.1s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-noshorningen-utan-nalle.mp4 in 73.5s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-noshorningen-utan-nalle.mp4 frames 0..1029 (0.00s..34.30s) 1920x1080 in 73.5s
+frames 103/1029 (10%) 4.0s
+frames 206/1029 (20%) 6.5s
+frames 309/1029 (30%) 9.3s
+frames 412/1029 (40%) 16.9s
+frames 515/1029 (50%) 18.7s
+frames 618/1029 (60%) 21.2s
+frames 721/1029 (70%) 24.7s
+frames 824/1029 (80%) 29.3s
+frames 927/1029 (90%) 32.1s
+frames 1029/1029 (100%) 33.8s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-noshorningen-utan-nalle.mp4 in 41.1s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-noshorningen-utan-nalle.mp4 frames 0..1029 (0.00s..34.30s) 1920x1080 in 41.1s

@@ -9,15 +9,15 @@ krokodil vem 6.80 kliv 10.30-11.50 pop 13.00 handl 15.45 k2 25.50 harm 25.80 k3 
 rendering 2383 frames
 WARN  usvgr::parser::filter: Filter 'vitt' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 239/2383 (10%) 3.9s
-frames 477/2383 (20%) 11.8s
-frames 715/2383 (30%) 17.5s
-frames 954/2383 (40%) 23.3s
-frames 1192/2383 (50%) 27.1s
-frames 1430/2383 (60%) 31.2s
-frames 1669/2383 (70%) 36.6s
-frames 1907/2383 (80%) 39.1s
-frames 2145/2383 (90%) 41.4s
-frames 2383/2383 (100%) 44.4s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 in 47.6s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 frames 0..2383 (0.00s..79.43s) 1920x1080 in 47.6s
+frames 239/2383 (10%) 6.3s
+frames 477/2383 (20%) 9.2s
+frames 715/2383 (30%) 11.5s
+frames 954/2383 (40%) 15.1s
+frames 1192/2383 (50%) 18.7s
+frames 1430/2383 (60%) 23.1s
+frames 1669/2383 (70%) 29.9s
+frames 1907/2383 (80%) 34.4s
+frames 2145/2383 (90%) 37.1s
+frames 2383/2383 (100%) 41.9s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 in 48.3s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 frames 0..2383 (0.00s..79.43s) 1920x1080 in 48.3s
