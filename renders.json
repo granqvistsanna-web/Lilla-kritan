@@ -1,14 +1,6 @@
 {
- "at": 1798138394,
+ "at": 1798138409,
  "jobb": [
-  {
-   "text": "klar-inne.sh",
-   "vad": "sätter ihop",
-   "koad": 1798130472,
-   "start": 1798130472,
-   "slut": 1798130963,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/",
    "vad": "kort bit",
    "koad": 1798138351,
-   "start": 1798138351
+   "start": 1798138351,
+   "slut": 1798138409,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
