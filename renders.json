@@ -1,5 +1,5 @@
 {
- "at": 1798143805,
+ "at": 1798143807,
  "jobb": [
   {
    "text": "rendera-flod.sh",
@@ -7,14 +7,6 @@
    "koad": 1798142514,
    "start": 1798142514,
    "slut": 1798143675,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798143422,
-   "start": 1798143437,
-   "slut": 1798143443,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798143781,
-   "start": 1798143796
+   "start": 1798143796,
+   "slut": 1798143806,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
