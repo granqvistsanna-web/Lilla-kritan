@@ -1,5 +1,5 @@
 {
- "at": 1798149665,
+ "at": 1798149667,
  "jobb": [
   {
    "text": "strip-fore.mjs",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/de/rost.txt --de",
    "vad": "render",
-   "koad": 1798149664
+   "koad": 1798149664,
+   "start": 1798149665
   }
  ]
 }
