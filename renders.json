@@ -1,5 +1,5 @@
 {
- "at": 1798125462,
+ "at": 1798125527,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -7,14 +7,6 @@
    "koad": 1798103375,
    "start": 1798123137,
    "slut": 1798123367,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798123078,
-   "start": 1798123198,
-   "slut": 1798123226,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798124173,
-   "start": 1798124383
+   "start": 1798124383,
+   "slut": 1798125527,
+   "kod": 0
   },
   {
    "text": "film-ff2.sh",
