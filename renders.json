@@ -1,5 +1,5 @@
 {
- "at": 1798153164,
+ "at": 1798153169,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -8,14 +8,6 @@
    "start": 1798152360,
    "slut": 1798152541,
    "kod": 1
-  },
-  {
-   "text": "hor.sh",
-   "vad": "render",
-   "koad": 1798152048,
-   "start": 1798152424,
-   "slut": 1798152477,
-   "kod": 0
   },
   {
    "text": "miniatyr-render.mjs --en",
@@ -125,7 +117,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798152615,
-   "start": 1798153128
+   "start": 1798153128,
+   "slut": 1798153168,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
