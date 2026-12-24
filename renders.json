@@ -1,5 +1,5 @@
 {
- "at": 1798084672,
+ "at": 1798084675,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --en",
@@ -7,14 +7,6 @@
    "koad": 1798083227,
    "start": 1798083467,
    "slut": 1798083563,
-   "kod": 0
-  },
-  {
-   "text": "kollwav.py",
-   "vad": "render",
-   "koad": 1798083240,
-   "start": 1798083240,
-   "slut": 1798083276,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "avsnitt/054-lammet-badar/scener/badet",
    "vad": "render",
    "koad": 1798084670,
-   "start": 1798084670
+   "start": 1798084670,
+   "slut": 1798084674,
+   "kod": 0
   }
  ]
 }
