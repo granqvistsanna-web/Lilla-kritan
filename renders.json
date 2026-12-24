@@ -1,5 +1,5 @@
 {
- "at": 1798088923,
+ "at": 1798088925,
  "jobb": [
   {
    "text": "bas.mjs",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet --de",
    "vad": "render",
-   "koad": 1798088923
+   "koad": 1798088923,
+   "start": 1798088923
   }
  ]
 }
