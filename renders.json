@@ -1,18 +1,10 @@
 {
- "at": 1798079217,
+ "at": 1798079361,
  "jobb": [
   {
    "text": "dumpa.sh",
    "vad": "render",
    "koad": 1798077742
-  },
-  {
-   "text": "avsnitt/055-raven-borstar-tanderna",
-   "vad": "render",
-   "koad": 1798077748,
-   "start": 1798077854,
-   "slut": 1798077972,
-   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
@@ -122,7 +114,9 @@
    "text": "avsnitt/046-kaninen-gar-till-doktorn",
    "vad": "render",
    "koad": 1798078910,
-   "start": 1798079211
+   "start": 1798079211,
+   "slut": 1798079361,
+   "kod": 0
   },
   {
    "text": "dela-b.sh",
