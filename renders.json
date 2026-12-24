@@ -1,5 +1,5 @@
 {
- "at": 1798078516,
+ "at": 1798078589,
  "jobb": [
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798073879,
    "start": 1798074105,
    "slut": 1798075646,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "förhandsvisning",
-   "koad": 1798074613,
-   "start": 1798075260,
-   "slut": 1798075573,
    "kod": 0
   },
   {
@@ -140,7 +132,9 @@
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798078514,
-   "start": 1798078514
+   "start": 1798078514,
+   "slut": 1798078589,
+   "kod": 0
   }
  ]
 }
