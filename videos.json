@@ -23513,5 +23513,16 @@
   "file": "avsnitt/115-algens-vecka/film/algens-vecka-snabb-text.mp4",
   "status": "granska",
   "name": "Älgens vecka"
+ },
+ "115-stillbild": {
+  "stills": [
+   {
+    "label": "Sysslorna, märkena, filten, papperet med hjärtat, överkanten, arket",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/115-stillbild-1225-0001-1.jpg"
+   }
+  ],
+  "rendered": "2026-12-25 00:01",
+  "status": "granska",
+  "name": "115 Älgens vecka: stillbilderna (grind 2)"
  }
 }
