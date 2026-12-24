@@ -1,5 +1,5 @@
 {
- "at": 1798155001,
+ "at": 1798155044,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -15,14 +15,6 @@
    "koad": 1798152780,
    "start": 1798153413,
    "slut": 1798154117,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "render",
-   "koad": 1798152916,
-   "start": 1798153384,
-   "slut": 1798153400,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur",
    "vad": "render",
    "koad": 1798154129,
-   "start": 1798155001
+   "start": 1798155001,
+   "slut": 1798155044,
+   "kod": 0
   },
   {
    "text": "stillark.sh",
