@@ -1,5 +1,5 @@
 {
- "at": 1798128767,
+ "at": 1798128773,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -7,14 +7,6 @@
    "koad": 1798127617,
    "start": 1798127617,
    "slut": 1798128735,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "render",
-   "koad": 1798127758,
-   "start": 1798128240,
-   "slut": 1798128256,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4",
    "vad": "render",
    "koad": 1798128764,
-   "start": 1798128764
+   "start": 1798128764,
+   "slut": 1798128773,
+   "kod": 0
   }
  ]
 }
