@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 060 Króliczek siada na nocniczek
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-060-pl.mp4` (4:34). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`, miniatyrtext: "Króliczek / na / nocniczku". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är uppmätta i den färdiga filmens ljud 2026-12-24 (replikens röstfil sökt i filmen), avrundat nedåt, minst 10 s per kapitel. Mät om ifall filmen ändras.
 
 **Krediten (CC BY) måste stå i beskrivningen.** Den är hämtad från den engelska versionen (`en/youtube.md`), eftersom avsnittet inte finns på tyska. Kontrollera att ljudet är med i den polska filmen.
 
@@ -22,24 +22,23 @@ Cześć, króliczku! Bawisz się piłką! Ojej, ale się wiercisz! Chce ci się 
 Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: gdzie jest papier toaletowy? Co kredka narysuje na koniec? Przy myciu łapek mówimy razem: myju, myju!
 
 0:00 Kredka rysuje. Co to będzie?
-[rad 04] Cześć, króliczku!
-[rad 09] Króliczek znowu się wierci
-[rad 11] Piłka poczeka obok nocniczka
-[rad 16] Kredka rysuje książeczkę
-[rad 20] O! Marchewka!
-[rad 24] Króliczek na nocniczku
-[rad 26] Czekamy… Hura, jest siusiu!
-[rad 29] Gdzie się schował papier toaletowy?
-[rad 31] Jest! Za toaletą!
-[rad 33] Wycieramy się. Pa, pa, siusiu!
-[rad 37] Łapki pod kran. Myju, myju!
-[rad 39] Kredka rysuje gwiazdkę
-[rad 44] Piłka czekała na króliczka
-[rad 46] Pa, pa, króliczku!
+0:18 Cześć, króliczku!
+0:45 Króliczek znowu się wierci
+1:01 Piłka poczeka obok nocniczka
+1:22 Kredka rysuje książeczkę
+1:47 O! Marchewka!
+2:05 Króliczek na nocniczku
+2:16 Czekamy… Hura, jest siusiu!
+2:33 Gdzie się schował papier toaletowy?
+2:49 Jest! Za toaletą!
+2:59 Wycieramy się. Pa, pa, siusiu!
+3:27 Łapki pod kran. Myju, myju!
+3:41 Kredka rysuje gwiazdkę
+4:06 Piłka czekała na króliczka. Pa, pa!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 
-Dźwięk: Plastic ball rolling 2 – giddster (freesound.org), CC BY 4.0.
+Dźwięk: Plastic ball rolling 2 – giddster (freesound.org), CC BY.
 
 Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłodszych.
 

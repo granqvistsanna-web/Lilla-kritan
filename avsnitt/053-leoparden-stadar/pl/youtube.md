@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 053 Lamparcik sprząta klocki
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-053-pl.mp4` (3:52). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`, miniatyrtext: "Lamparcik / sprząta / klocki". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är uppmätta i den färdiga filmens ljud 2026-12-24 (replikens röstfil sökt i filmen), avrundat nedåt, minst 10 s per kapitel. Mät om ifall filmen ändras.
 
 **Krediten för `klonk` (CC BY 4.0) måste stå i beskrivningen.** Den är tagen från den engelska versionen (`en/youtube.md`).
 
@@ -22,20 +22,19 @@ Och, trójkąt! Cześć, lamparciku! Bawiłeś się klockami? Ojej, wszędzie kl
 Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co rysuje kredka? Gdzie się schował trójkąt? Nazywamy kształty: kółko, kwadrat, trójkąt!
 
 0:00 Kredka rysuje. Co to będzie?
-[rad 04] Cześć, lamparciku!
-[rad 07] Wszędzie klocki!
-[rad 11] Posprzątamy klocki?
-[rad 13] Oj! Kółko spadło! Koszyk jest pełny
-[rad 17] Gdzie schowamy klocki?
-[rad 18] Kredka rysuje pudełko
-[rad 21] Podoba ci się pudełko?
-[rad 25] Spiczasta czapka z trójkąta!
-[rad 29] Sprzątamy! Kółko… pyk!
-[rad 33] Teraz kwadrat… pyk!
-[rad 35] Gdzie jest trójkąt?
-[rad 38] Jest! Za kaktusem!
-[rad 40] Posprzątane! Stuk, stuk!
-[rad 45] Pa, pa, lamparciku!
+0:22 Cześć, lamparciku!
+0:33 Wszędzie klocki!
+0:44 Posprzątamy klocki?
+0:57 Oj! Kółko spadło! Koszyk jest pełny
+1:17 Gdzie schowamy klocki? Kredka rysuje pudełko
+1:38 Podoba ci się pudełko?
+1:50 Spiczasta czapka z trójkąta!
+2:10 Sprzątamy! Kółko… pyk!
+2:29 Teraz kwadrat… pyk!
+2:41 Gdzie jest trójkąt?
+3:00 Jest! Za kaktusem!
+3:11 Posprzątane! Stuk, stuk!
+3:34 Pa, pa, lamparciku!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

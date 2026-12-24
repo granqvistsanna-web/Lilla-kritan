@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 054 Baranek się kąpie
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-054-pl.mp4` (4:32). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`, miniatyrtext: "Baranek / się kąpie". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är uppmätta i den färdiga filmens ljud 2026-12-24 (replikens röstfil sökt i filmen), avrundat nedåt, minst 10 s per kapitel. Mät om ifall filmen ändras.
 
 **Krediterna (CC BY 4.0) måste stå i beskrivningen**, samma som på tyska.
 
@@ -22,21 +22,19 @@ Cześć, baranku! Chcesz się wykąpać? Gumowa kaczuszka już czeka w wannie. H
 Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co mówi kaczuszka? Gdzie schowała się szczotka? Pokazujemy razem uszka i brzuszek.
 
 0:00 Kredka rysuje. Co to będzie?
-[rad 03] Gumowa kaczuszka! Cześć, baranku!
-[rad 05] Chcesz się wykąpać?
-[rad 08] Hop, hop i chlup!
-[rad 12] A co mówi kaczuszka?
-[rad 14] Czapka z piany
-[rad 43] O, stateczek! Tut, tut!
-[rad 52] Wychodzimy z wanny. Wełenka jest mokra
-[rad 21] Jak wysuszymy wełenkę?
-[rad 23] Duży ręcznik
-[rad 27] Szur, szur: uszka, brzuszek, cały baranek
-[rad 30] Puszysty jak chmurka
-[rad 46] A gdzie jest szczotka?
-[rad 35] Tu jest! Czeszemy, czeszemy
-[rad 38] Ale jesteś śliczny!
-[rad 41] Pa, pa, baranku!
+0:16 Gumowa kaczuszka! Cześć, baranku! Chcesz się wykąpać?
+0:39 Hop, hop i chlup!
+0:55 A co mówi kaczuszka?
+1:08 Czapka z piany
+1:30 O, stateczek! Tut, tut!
+1:40 Wychodzimy z wanny. Wełenka jest mokra
+2:09 Jak wysuszymy wełenkę?
+2:23 Duży ręcznik
+2:37 Szur, szur: uszka, brzuszek, cały baranek
+2:58 Puszysty jak chmurka
+3:21 A gdzie jest szczotka?
+3:36 Tu jest! Czeszemy, czeszemy
+4:04 Ale jesteś śliczny! Pa, pa, baranku!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

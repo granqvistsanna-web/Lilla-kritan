@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 023 Miś myje łapki
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-023-pl.mp4` (3:30). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`, miniatyrtext: "Miś / myje łapki". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är uppmätta i den färdiga filmens ljud 2026-12-24 (replikens röstfil sökt i filmen), avrundat nedåt, minst 10 s per kapitel. Mät om ifall filmen ändras.
 
 Inga ljud kräver kredit (samma ljud som på tyska). Kontrollera om nya polska djurljud läggs till.
 
@@ -22,19 +22,18 @@ O, to miś! Cześć, misiu! O rety, cały się lepisz! Zobacz, miód na podłodz
 Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: gdzie jeszcze został miód? Co rysuje kredka? Przy myciu mówimy razem: myju, myju! I klaszczemy: klap, klap, klap!
 
 0:00 Kredka rysuje. Co to będzie?
-[rad 03] To miś! Cześć, misiu!
-[rad 05] Cały się lepisz!
-[rad 07] Umyjemy łapki?
-[rad 10] Kredka coś rysuje
-[rad 11] Mydełko! Dziękujemy, kredko!
-[rad 14] Jakie śliskie mydełko!
-[rad 16] Teraz zmywamy miód
-[rad 19] Gdzie jeszcze został miód?
-[rad 21] Tu jest! Na nosku!
-[rad 23] Bańki mydlane! Ale czyste łapki
-[rad 25] Klap, klap, klap!
-[rad 26d] Kredka rysuje ręcznik
-[rad 27] Pa, pa, misiu!
+0:19 To miś! Cześć, misiu!
+0:29 Cały się lepisz!
+0:42 Umyjemy łapki?
+0:57 Kredka rysuje mydełko! Dziękujemy, kredko!
+1:22 Jakie śliskie mydełko!
+1:35 Teraz zmywamy miód
+1:53 Gdzie jeszcze został miód?
+2:08 Tu jest! Na nosku!
+2:22 Bańki mydlane! Ale czyste łapki
+2:35 Klap, klap, klap!
+2:51 Kredka rysuje ręcznik
+3:11 Pa, pa, misiu!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

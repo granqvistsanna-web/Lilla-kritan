@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 056 Dobranoc, lisku!
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-056-pl.mp4` (3:42). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`, miniatyrtext: "Dobranoc, / lisku!". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är uppmätta i den färdiga filmens ljud 2026-12-24 (replikens röstfil sökt i filmen), avrundat nedåt, minst 10 s per kapitel. Mät om ifall filmen ändras.
 
 **Krediten (CC BY 4.0) måste stå i beskrivningen.** Den kommer från den engelska versionen (`en/youtube.md`), eftersom det inte finns någon tysk. Kontrollera mot ljudspåret att `puff` (Cotton Thud) används i den polska filmen, annars ta bort raden.
 
@@ -22,20 +22,18 @@ Cześć, lisku! Ząbki już umyte? Super! Na niebie świecą gwiazdki, to już n
 Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: za mała, za duża czy w sam raz? Gdzie schował się miś? Który cień jest wielki, a który malutki?
 
 0:00 Kredka rysuje. Co to będzie?
-[rad 04] Cześć, lisku! Ząbki już umyte?
-[rad 07] O, gwiazdki! To już noc
-[rad 11] Hop! Do łóżka!
-[rad 14] Gasimy światło. Ale ciemno!
-[rad 16] Nie lubisz, jak jest ciemno?
-[rad 19] Kredka coś rysuje
-[rad 21] Pstryk! Za mała!
-[rad 23] Pstryk! Za duża!
-[rad 26] Pstryk! W sam raz!
-[rad 31] Cień na ścianie
-[rad 35] A gdzie jest miś?
-[rad 37] Jest! Pod łóżkiem!
-[rad 39] Mała lampka dla misia
-[rad 43] Dobranoc, lisku! Dobranoc, misiu!
+0:19 Cześć, lisku! Ząbki już umyte?
+0:31 O, gwiazdki! To już noc
+0:47 Hop! Do łóżka!
+1:01 Gasimy światło. Ale ciemno!
+1:11 Nie lubisz, jak jest ciemno?
+1:22 Kredka coś rysuje. Pstryk! Za mała!
+1:42 Pstryk! Za duża!
+1:57 Pstryk! W sam raz!
+2:16 Cień na ścianie
+2:36 A gdzie jest miś?
+2:50 Jest! Pod łóżkiem! Mała lampka dla misia
+3:20 Dobranoc, lisku! Dobranoc, misiu!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

@@ -21,7 +21,7 @@
   .titel { position: absolute; left: 44px; bottom: 168px; color: #fff; z-index: 2; }
   .titel b { display: block; font-weight: 700; font-size: 186px; line-height: .95; }
   .lar { position: absolute; left: 40px; top: 32px; font-size: 68px; font-weight: 700; line-height: 1; padding: 12px 32px 18px; border-radius: 60px; background: #FFD43B; color: #3A2414; border: 7px solid #fff; box-shadow: 0 8px 14px rgba(0,0,0,.2); white-space: nowrap; z-index: 3; }
-  .ak { position: relative; display: inline-block; } .ak::after { content: ''; position: absolute; left: 50%; top: var(--ay); background: #fff; filter: drop-shadow(0 6px 0 var(--sk)); }
+  .ak { position: relative; display: inline-block; } .ak::after { content: ''; position: absolute; left: 50%; top: var(--ay); background: currentColor; filter: drop-shadow(0 6px 0 var(--sk)); }
   .ak.a::after { width: .075em; height: .17em; margin-left: -.03em; border-radius: .05em; transform: rotate(32deg); } .ak.d::after { width: .105em; height: .105em; margin-left: -.052em; border-radius: 50%; }
   .svans { position: relative; } .svans svg { position: absolute; right: .1em; bottom: -.03em; width: .24em; height: .3em; overflow: visible; filter: drop-shadow(0 6px 0 var(--sk)); }
 </style>
@@ -51,9 +51,9 @@
   // avsnitten: hjälten ur thumbnail/hjalte-klipp.png, hojd i px (fötterna vid botten 665), x = hjältens mitt, y = egen botten.
   // Flera avsnitt per årstid skiljs åt av hjälten, posen och avsnittets sak (sak: bild, h höjd, x mitt, y nederkant, vrid, fram = framför hjälten) bredvid hjälten.
   const BOK = [
-    { id: '062', arstid: 'sommar', ut: 'avsnitt/062-sommaren-i-boken/thumbnail', hojd: 560, x: 970, en: {}, de: { stor: 172 },   // engelska 5/12
+    { id: '062', arstid: 'sommar', ut: 'avsnitt/062-sommaren-i-boken/thumbnail', hojd: 560, x: 970, en: {}, de: { stor: 172 }, pl: {},   // engelska 5/12
       sak: { bild: '/assets/rekvisita/glass-rosa/cut/glass-rosa.png', h: 210, x: 775, y: 500, vrid: -12, fram: 1 } },
-    { id: '063', arstid: 'host',   ut: 'avsnitt/063-hosten-i-boken/thumbnail',   hojd: 620, x: 985, y: 700, en: {}, de: {},   // lövhögen och ekollonet ur avsnittet (Sanna 2/12)
+    { id: '063', arstid: 'host',   ut: 'avsnitt/063-hosten-i-boken/thumbnail',   hojd: 620, x: 985, y: 700, en: {}, de: {}, pl: {},   // lövhögen och ekollonet ur avsnittet (Sanna 2/12)
       sak: [{ bild: '/assets/rekvisita/lov/cut/lov-rott.png', h: 96, x: 700, y: 700, vrid: 30, fram: 1 }, { bild: '/assets/rekvisita/lov/cut/lov-gult.png', h: 88, x: 790, y: 708, vrid: -20, fram: 1 }, { bild: '/assets/rekvisita/ekollon/cut/ekollon.png', h: 104, x: 615, y: 706, vrid: -8, fram: 1 }] },
     { id: '064', arstid: 'vinter', ut: 'avsnitt/064-vintern-i-boken/thumbnail',  hojd: 620, x: 1015, y: 700, en: {}, de: {}, pl: {},   // snögubben ur avsnittets slut (Sanna 2/12, skiss A)
       sak: { bild: '/assets/rekvisita/snogubbe/cut/snogubbe.png', h: 320, x: 712, y: 705, fram: 1 } },
@@ -67,12 +67,14 @@
       lar: 'Lär dig om vintern', ord: 'Hitta<br>vanten', stor: 165,
       sak: [{ bild: '/avsnitt/066-kaninen-och-vanten-i-boken/thumbnail/gren.png', h: 240, x: 1125, y: 380 },
             { bild: '/assets/rekvisita/tumvantar-rosa/cut/tumvante-rosa-1.png', h: 235, x: 1135, y: 420, vrid: 172, fram: 1 }],
+      de: { lar: 'Wintergeschichte', ord: 'Wo ist der<br>Fäustling?', stor: 108 },   // tyska 2026-12-24 (Kleine Kreide), med Flow-bilden (066-flow), titeln godkänd av Sanna 24/12
       pl: { lar: 'Poznaj zimę', ord: 'Szukamy<br>rękawiczki', stor: 98 },   // polska 2026-12-17 (Mała Kredka)
       en: { lar: 'Learn About Winter', ord: 'Find the<br>Mitten', stor: 150 } },   // engelska 5/12
     // 068: samma mus och årstid som 065, så titeln och märket är moroten (som 066) och musen står bredvid den stora moroten (engelska 5/12).
     { id: '068', arstid: 'var', ut: 'avsnitt/068-musen-och-moroten-i-boken/thumbnail', hjalte: '/avsnitt/065-varen-i-boken/thumbnail/hjalte-klipp.png', hojd: 610, x: 1010, y: 692,
       lar: 'Lär dig om våren', ord: 'Odla<br>morötter', stor: 150,   // 15/12 (Sanna "more clear title"): titeln säger vad som händer, moroten i musens famn i stället för över titeln, inget märke (som 066)
       sak: { bild: '/assets/rekvisita/morot/cut/morot-staende-1.png', h: 380, x: 860, y: 712, vrid: -6, fram: 1 },
+      pl: { lar: 'Poznaj wiosnę', ord: 'Siejemy<br>marchewkę', stor: 104 },   // polska 2026-12-24 (Mała Kredka), med Flow-bilden (068-flow-alla)
       de: { ord: 'Möhren<br>pflanzen', stor: 124 },   // tyska 2026-12-19 (Kleine Kreide)
       en: { lar: 'Learn About Spring', ord: 'Grow<br>Carrots', stor: 150 } },
     // 067: samma groda och årstid som 062, så titeln och märket är badbollen (som 066/068), grodan jublar (hurra) bakom bollen (engelska 5/12).
@@ -80,6 +82,7 @@
       lar: 'Lär dig om sommaren', ord: 'Badbollen', stor: 160, marke: '/assets/rekvisita/badboll/cut/badboll.png', vrid: 10,
       sak: { bild: '/assets/rekvisita/badboll/cut/badboll.png', h: 210, x: 1165, y: 712, vrid: -8, fram: 1 },
       de: { lar: 'Ruhige Geschichte', ord: 'Ballspiel<br>am Teich', stor: 118 },   // tyska 2026-12-21 (Sanna: tydligare titel, etikett för föräldrar) (Kleine Kreide), med Flow-bilden (067-flow-alla)
+      pl: { lar: 'Poznaj lato', ord: 'Piłka<br>plażowa', stor: 128 },   // polska 2026-12-24 (Mała Kredka), med Flow-bilden (067-flow-alla)
       en: { lar: 'Learn About Summer', ord: 'Beach Ball', stor: 150 } },
     // 069: samma räv och årstid som 063, så titeln och märket är äpplena, räven jublar (hurra) bredvid två äpplen (engelska 5/12).
     { id: '069', arstid: 'host', ut: 'avsnitt/069-raven-och-applena-i-boken/thumbnail', hojd: 620, x: 1000, y: 700,
@@ -141,7 +144,9 @@
       lar: 'Lär dig om bondgården', ord: 'Städa<br>stallet', stor: 126,
       sak: [{ bild: '/avsnitt/090-leoparden-stadar-stallet-i-boken/storyboard/kort/hast.png', h: 300, x: 745, y: 692 }, { bild: '/avsnitt/090-leoparden-stadar-stallet-i-boken/storyboard/kort/asna.png', h: 245, x: 590, y: 702 },
             { bild: RK + 'hogaffel/cut/hogaffel.png', h: 430, x: 905, y: 650, vrid: -10 }],
-      en: { lar: 'Learn About the Farm', ord: 'Clean the<br>Stable', stor: 120 } },
+      en: { lar: 'Learn About the Farm', ord: 'Clean the<br>Stable', stor: 120 },
+      de: { lar: 'Auf dem Bauernhof', ord: 'Stall<br>sauber<br>machen', stor: 100 },   // tyska och polska 2026-12-24, med Flow-bilden (090-flow-alla), titeln godkänd av Sanna 24/12
+      pl: { lar: 'Na wsi', ord: 'Sprzątamy<br>stajnię', stor: 96 } },
     // 078 (2026-12-17): samma räv och årstid som 063/069, så titeln säger vad som händer (som 066/068): räven håller paraplyet över musen och igelkotten.
     // Djuren: thumbnail/djur.mjs, räven: figur-klipp jatteglad nar (tassen uppe vid skaftet).
     { id: '078', arstid: 'host', ut: 'avsnitt/078-raven-och-paraplyet-i-boken/thumbnail', hojd: 520, x: 940, y: 700,
@@ -149,15 +154,21 @@
       sak: [{ bild: RK + 'paraply/cut/paraply.png', h: 540, x: 1068, y: 500, vrid: -14 },
             { bild: '/avsnitt/078-raven-och-paraplyet-i-boken/thumbnail/igelkott.png', h: 175, x: 640, y: 706, fram: 1 },
             { bild: '/avsnitt/078-raven-och-paraplyet-i-boken/thumbnail/mus.png', h: 165, x: 825, y: 714, fram: 1 }],
-      en: { lar: 'Learn About Fall', ord: 'Under the<br>Umbrella', stor: 120 } },
+      en: { lar: 'Learn About Fall', ord: 'Under the<br>Umbrella', stor: 120 },
+      de: { lar: 'Herbstgeschichte', ord: 'Unterm<br>Regenschirm', stor: 100 },   // tyska och polska 2026-12-24, med Flow-bilden (078-flow-alla), titeln godkänd av Sanna 24/12
+      pl: { lar: 'Poznaj jesień', ord: 'Lisek<br>i parasol', stor: 130 } },
     // 099 Dinon och ägget (2026-12-18): lila dinon jätteglad (figur-klipp neutral: hurra gav lösa armar) med det gröna ägget framför sig. Filmen räknar de fem små, därav etiketten
     { id: '099', arstid: 'sommar', ut: 'avsnitt/099-dinon-och-agget-i-boken/thumbnail', hojd: 540, x: 975, y: 690,
       lar: 'Lär dig räkna', ord: 'Hjälp<br>ägget', stor: 165,
+      de: { lar: 'Zählen lernen', ord: 'Der Dino<br>und das Ei', stor: 108 },   // tyska och polska 2026-12-24, med Flow-bilden (099-flow-alla), titeln godkänd av Sanna 24/12
+      pl: { lar: 'Uczymy się liczyć', ord: 'Dinozaur<br>i jajko', stor: 126 },
       sak: { bild: '/avsnitt/099-dinon-och-agget-i-boken/thumbnail/agg.png', h: 225, x: 715, y: 708, vrid: -8, fram: 1 } },
     // 103 Vad gör djuren? (2026-12-22, första Kritans ord): kaninen (pärmens siluett) i mitten med lammet och kycklingen, alla jätteglada med armarna upp (figur-klipp hurra)
     { id: '103', arstid: 'sommar', ut: 'avsnitt/103-vad-gor-djuren-i-boken/thumbnail', hjalte: '/avsnitt/103-vad-gor-djuren-i-boken/thumbnail/kanin.png', hojd: 440, x: 890, y: 700,
       lar: 'Lär dig 10 verb', ord: 'Vad gör<br>djuren?', stor: 120,
       en: { lar: 'Learn 10 Action Words', ord: 'What<br>Are They<br>Doing?', stor: 112 },   // engelska 23/12
+      de: { lar: '10 Verben lernen', ord: 'Was<br>machen<br>die Tiere?', stor: 100 },   // tyska och polska 2026-12-24, med Flow-bilden (103-flow), titeln godkänd av Sanna 24/12
+      pl: { lar: 'Poznaj 10 czasowników', ord: 'Co robią<br>zwierzątka?', stor: 84 },
       sak: [{ bild: '/avsnitt/103-vad-gor-djuren-i-boken/thumbnail/lamm.png', h: 300, x: 615, y: 690 },
             { bild: '/avsnitt/103-vad-gor-djuren-i-boken/thumbnail/kyckling.png', h: 310, x: 1140, y: 684 }] },
     // Räkna 01 Snögubbens knappar (2026-12-08): 064:s kanin bredvid snögubben, titeln är knapparna.
@@ -176,7 +187,7 @@
   const EN = new URLSearchParams(location.search).has('en'), DE = new URLSearchParams(location.search).has('de'), PL = new URLSearchParams(location.search).has('pl');
   // Fredoka saknar ę och ą (bara ł, Ł och ó finns av de polska): svansen ritas på Fredokas eget e och a. ponytail: ń ś ć ź ż saknas också, rita accenten på samma sätt när en titel behöver dem (Jesień)
   const AK = { ś: ['s', 'a'], ć: ['c', 'a'], ź: ['z', 'a'], ń: ['n', 'a'], ż: ['z', 'd'], Ś: ['S', 'a'], Ć: ['C', 'a'], Ź: ['Z', 'a'], Ń: ['N', 'a'], Ż: ['Z', 'd'] };   // accenten ritas över grundbokstaven (Fredoka har inte ś ć ź ń ż)
-  const pol = t => t.replace(/[śćźńżŚĆŹŃŻ]/g, c => `<span class="ak ${AK[c][1]}" style="--ay:${AK[c][0] === AK[c][0].toUpperCase() ? '.06em' : '.19em'}">${AK[c][0]}</span>`).replace(/[ęą]/g, c => `<span class="svans">${c === 'ę' ? 'e' : 'a'}<svg viewBox="0 0 24 30"><path d="M15 4 C5 11 5 24 19 22" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round"/></svg></span>`);
+  const pol = t => t.replace(/[śćźńżŚĆŹŃŻ]/g, c => `<span class="ak ${AK[c][1]}" style="--ay:${AK[c][0] === AK[c][0].toUpperCase() ? '.06em' : '.19em'}">${AK[c][0]}</span>`).replace(/[ęą]/g, c => `<span class="svans">${c === 'ę' ? 'e' : 'a'}<svg viewBox="0 0 24 30"><path d="M15 4 C5 11 5 24 19 22" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round"/></svg></span>`);
   const ny = r0 => { const r = EN ? { ...r0, lar: 'Learn the Seasons', ...r0.en, ord: r0.en?.ord } : DE ? { ...r0, lar: 'Die Jahreszeiten', ...r0.de, ord: r0.de?.ord } : PL ? { ...r0, lar: 'Pory roku', ...r0.pl, ord: r0.pl?.ord } : r0,
     a = { ...ARSTID[r.arstid], ...(EN && { ord: ARSTID[r.arstid].en }), ...(DE && { ord: ARSTID[r.arstid].de }), ...(PL && { ord: ARSTID[r.arstid].pl }), ...(r.ord && { ord: r.ord, marke: r0.marke, vrid: r0.vrid }) }, m = document.createElement('div'); m.className = 'm';
     m.style.background = `radial-gradient(circle at 75% 25%, ${a.himmel[0]}, ${a.himmel[1]} 70%)`;
@@ -188,7 +199,7 @@
       ${a.marke ? `<div class="marke" style="transform:rotate(${a.vrid || 0}deg)"><img src="${a.marke}"></div>` : ''}
       ${[r.sak || []].flat().map(k => `<img class="sak" src="${k.bild}" style="height:${k.h}px;bottom:${720 - k.y}px;left:${k.x}px;transform:translateX(-50%) rotate(${k.vrid || 0}deg);z-index:${k.fram ? 1 : 0}">`).join('')}
       <img class="hjalte" src="${r.hjalte || `/${r.ut}/hjalte-klipp.png`}" style="height:${r.hojd}px;bottom:${720 - (r.y || 665)}px;left:${r.x}px;transform:translateX(-50%)">
-      <div class="lar">${r.lar || 'Lär dig årstiderna'}</div><div class="titel" style="${r.gard ? 'bottom:198px;' : ''}--sk:${a.skugga};text-shadow:0 6px 0 ${a.skugga},0 0 22px ${a.skugga}"><b${r.stor ? ` style="font-size:${r.stor}px"` : ''}>${pol(a.ord)}</b></div>`;
+      <div class="lar">${PL ? pol(r.lar) : r.lar || 'Lär dig årstiderna'}</div><div class="titel" style="${r.gard ? 'bottom:198px;' : ''}--sk:${a.skugga};text-shadow:0 6px 0 ${a.skugga},0 0 22px ${a.skugga}"><b${r.stor ? ` style="font-size:${r.stor}px"` : ''}>${pol(a.ord)}</b></div>`;
     if (r.flow) m.innerHTML = `<img class="abs" src="${r.flow}" style="left:0;top:0;width:1280px;height:720px">` + m.querySelector('.lar').outerHTML + m.querySelector('.titel').outerHTML;   // Flow-hjälte: hela bilden ur Flow, bara etiketten och titeln från mallen
     if (a.ansikte) m.querySelector('.marke')?.append(document.getElementById('solansikte').content.cloneNode(true));
     return m; };
@@ -199,11 +210,13 @@
     BOK.splice(i + 1, 0, { ...a, id: `${id}-flow`, ut: `${a.ut}/flow`, flow: `/${a.ut}/flow/miniatyr-utan-text.png`, en: undefined, de: undefined });
   }
   BOK.find(r => r.id === '103-flow').en = BOK.find(r => r.id === '103').en;   // Sanna valde Flow-hjälten, engelskan får samma bild
+  for (const id of ['066', '103']) BOK.find(r => r.id === `${id}-flow`).de = BOK.find(r => r.id === id).de;   // tyska med samma Flow-bild 2026-12-24
   // Flow-hjältar på tyska (2026-12-19, Kleine Kreide): de publicerade tyska böckerna, samma sätt. Renderas till <ut>/flow/miniatyr-bok-de.png.
   for (const id of ['062', '063', '064', '077', '075', '080', '069', '068', '073', '072']) {
     const i = BOK.findIndex(r => r.id === id), a = BOK[i];
     BOK.splice(i + 1, 0, { ...a, id: `${id}-flow-de`, ut: `${a.ut}/flow`, flow: `/${a.ut}/flow/miniatyr-utan-text.png`, en: undefined, pl: undefined });
   }
+  for (const id of ['062', '063']) BOK.find(r => r.id === `${id}-flow-de`).pl = BOK.find(r => r.id === id).pl;   // polska med samma Flow-bild 2026-12-24
   // Flow-hjältar på alla språk avsnittet har (2026-12-19, bokavsnitten utan Flow-bild): NNN-flow-alla renderas till <ut>/flow/miniatyr-bok(-en/-de/-pl).png.
   for (const id of ['065', '067', '078', '090', '099', '068']) {
     const i = BOK.findIndex(r => r.id === id), a = BOK[i];

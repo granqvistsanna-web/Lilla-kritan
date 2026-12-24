@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 055 Lisek myje ząbki
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-055-pl.mp4` (3:54). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`, miniatyrtext: "Lisek / myje / ząbki". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är uppmätta i den färdiga filmens ljud 2026-12-24 (replikens röstfil sökt i filmen), avrundat nedåt, minst 10 s per kapitel. Mät om ifall filmen ändras.
 
 **Krediterna (CC BY 4.0) måste stå i beskrivningen**, samma som på tyska.
 
@@ -22,19 +22,19 @@ Cześć, lisku! Ojej, masz niebieskie ząbki! Jadłeś jagody? Mniam, pycha! To 
 Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: za mała, za duża czy w sam raz? Gdzie schowała się pasta do zębów? Przy myciu liczymy razem: raz, dwa, trzy!
 
 0:00 Kredka rysuje. Co to będzie?
-[rad 04] Cześć, lisku!
-[rad 07] Ojej, niebieskie ząbki!
-[rad 10] Umyjemy ząbki?
-[rad 13] Malutka szczoteczka, a tyle ząbków!
-[rad 17] Kredka coś rysuje
-[rad 43] Jaka wielka szczoteczka! Za duża!
-[rad 45] Kredka rysuje jeszcze jedną
-[rad 22] W sam raz!
-[rad 26] A gdzie jest pasta?
-[rad 29] Jest! Za kubkiem
-[rad 31] Szoru, szoru: raz, dwa, trzy!
-[rad 34] Zobacz, jak ząbki błyszczą!
-[rad 40] Miłej zabawy! Pa, pa, lisku!
+0:21 Cześć, lisku!
+0:33 Ojej, niebieskie ząbki!
+0:45 Umyjemy ząbki?
+0:59 Malutka szczoteczka, a tyle ząbków!
+1:18 Kredka coś rysuje
+1:29 Jaka wielka szczoteczka! Za duża!
+1:41 Kredka rysuje jeszcze jedną
+2:01 W sam raz!
+2:23 A gdzie jest pasta?
+2:42 Jest! Za kubkiem
+2:53 Szoru, szoru: raz, dwa, trzy!
+3:14 Zobacz, jak ząbki błyszczą!
+3:31 Miłej zabawy! Pa, pa, lisku!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

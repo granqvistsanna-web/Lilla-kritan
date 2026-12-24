@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 022 Króliczek je śniadanko
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-022-pl.mp4` (3:19). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`, miniatyrtext: "Króliczek / je / śniadanko". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel. Radnumren 15–18 finns två gånger i manuset, så raderna i `gamla/` skrivs ut som `[rad gamla/15]`.
+Kapitlen är uppmätta i den färdiga filmens ljud 2026-12-24 (replikens röstfil sökt i filmen), avrundat nedåt, minst 10 s per kapitel. Mät om ifall filmen ändras.
 
 **Krediten (CC BY 4.0) måste stå i beskrivningen.** Den är hämtad från den engelska versionen (`en/youtube.md`), eftersom avsnittet inte finns på tyska. Kontrollera att ljudet är med i den polska filmen.
 
@@ -22,16 +22,16 @@ Dzień dobry, króliczku! Ojej, burczy ci w brzuszku! A stół jest pusty. I co 
 Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: gdzie jest króliczek? Gdzie jest szklanka mleka? Przy każdym kęsie mówimy razem: am, mniam!
 
 0:00 Kredka rysuje. Co to będzie?
-[rad 04] Dzień dobry, króliczku!
-[rad 06] Stół jest pusty
-[rad 08] Kredka rysuje banana
-[rad 12] Kanapka i szklanka mleka
-[rad gamla/15] Ile pyszności! A kuku!
-[rad 19] Banan i kanapka. Am, mniam!
-[rad 15] Gdzie się podziała szklanka?
-[rad 17] Jest! O, tutaj!
-[rad 25] Łyk, łyk, łyk. Wąsy z mleka!
-[rad 28] Pa, pa, króliczku!
+0:28 Dzień dobry, króliczku!
+0:40 Stół jest pusty
+0:52 Kredka rysuje banana
+1:17 Kanapka i szklanka mleka
+1:35 Ile pyszności! A kuku!
+1:59 Banan i kanapka. Am, mniam!
+2:12 Gdzie się podziała szklanka?
+2:27 Jest! O, tutaj!
+2:39 Łyk, łyk, łyk. Wąsy z mleka!
+3:00 Pa, pa, króliczku!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

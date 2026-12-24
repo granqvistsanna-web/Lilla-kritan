@@ -1,0 +1,138 @@
+# Tyska och polska miniatyrer och YouTube-texter, 24 december 2026
+
+**Ingen med tyska eller polska som modersmål har läst texterna.** De är kontrollerade av fristående Claude-granskare: [tyskan](textkontroll-de-2026-12-24.md) och [polskan](textkontroll-pl-2026-12-24.md), med svensk betydelse rad för rad. Inget är uppladdat till YouTube och inga krediter är använda.
+
+**Titta igenom:** [tyska arket](miniatyrer-de-2026-12-24.jpg) (18 filmer) och [polska arket](miniatyrer-pl-2026-12-24.jpg) (25 filmer), varje bild stort och i mobilstorlek.
+
+Varje miniatyr finns med avsnittets vanliga bild (`thumbnail/miniatyr-…-de.png`) och, där den finns, med Flow- eller ElevenLabs-bilden (`thumbnail/flow/…`, `thumbnail/elevenlabs/…`). Arken och YouTube-filerna pekar på den senare, som är den kanalerna använder. De svenska och engelska miniatyrerna är orörda.
+
+## Saknar miniatyr, för Sanna att bestämma
+
+| Film | Kort | Vad som saknas |
+|---|---|---|
+| 091 Hunden bygger en lekplats | `091-de`, `091-pl` | Ingen miniatyr på något språk, ingen bild utan text, ingen rad i mallen. Tyska filmen är klar. |
+| 092 Kritan överraskar med färger | `092-de`, `092-pl` | Samma. Filmerna är inte klara. |
+| 098 Traktorn drar loss vagnen | `098-de`, `098-pl` | Samma. Filmerna är inte klara. |
+
+De behöver först en hjältebild på svenska. YouTube-texterna är skrivna, ur manuset.
+
+## Mät om innan uppladdning
+
+Filmen var inte klar, så längden i cirkeln är uppskattad. Ändra `tid` i `verktyg/miniatyr.html` och kör `node verktyg/miniatyr-render.mjs <id> --de` (eller `--pl`) om minuten blir en annan.
+
+| Kort | Uppskattad | Cirkeln | |
+|---|---|---|---|
+| `028-de` | 4:17 | 4 min |  |
+| `029-de` | 4:29 | 4 min | nära 4:30, kan bli 5 min |
+| `046-de` | 5:41 | 6 min |  |
+| `058-de` | 5:50 | 6 min | rösten är inte inspelad |
+| `061-pl` | 4:11 | 4 min |  |
+| `093-de` | 3:33 | 4 min | nära 3:30, kan bli 3 min |
+| `093-pl` | 3:31 | 4 min | nära 3:30, kan bli 3 min |
+| `104-de` | 4:40 | 5 min | ur den svenska filmen |
+| `104-pl` | 4:35 | 5 min | ur den svenska filmen, nära 4:30 |
+| `106-de` | 4:50 | 5 min | ur den svenska förhandsvisningen |
+| `106-pl` | 4:45 | 5 min | ur den svenska förhandsvisningen |
+
+Bokmallen och Dinoland har ingen längd i bilden.
+
+**Kapiteltider:** de färdiga filmerna har tider uppmätta i filmens ljud (varje röstfil sökt i filmen). `029-de`, `046-de`, `061-pl`, `099-de` och `103-de` är räknade ur filmens tidsdata, jämför med slutfilmen. Resten har platshållare, `[rad NN]`, tills filmen är klar: `028-de`, `058-de`, `062-pl`, `063-pl`, `066-de`, `067-pl`, `068-pl`, `078-de`, `078-pl`, `091-pl`, `092-de`, `092-pl`, `093-de`, `093-pl`, `098-de`, `098-pl`, `104-de`, `104-pl`, `106-de`, `106-pl`, `dinoland-1-de`, `dinoland-1-pl`.
+
+## Alla filmer
+
+"Godkänd 24/12" betyder att Sanna godkände titeln den dagen. "Finns på" är språken som har en miniatyr att utgå från. 100 Kulan rullar är inte med, eftersom den svenska filmen inte är godkänd.
+
+| Kort | Avsnitt | Språk | Film | Miniatyr på språket | Finns på | Bild utan text | Data | Titel | YouTube-text | På YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `020-de` | 020 grisen badar | tyska | klar | `miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Das Schwein badet 🐷🛁 / Bilderbuch für Kleinkinder: Wo ist noch Matsch? / Kleine Kreide | fanns | uppladdad |
+| `020-pl` | 020 grisen badar | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o kąpieli 🐷🛁 Świnka się kąpie / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `021-de` | 021 hunden leker | tyska | klar | `miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Hund spielt Ball 🐶⚽ / Bilderbuch für Kleinkinder: Wo ist der Ball? / Kleine Kreide | fanns | uppladdad |
+| `021-pl` | 021 hunden leker | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o piesku 🐶⚽ Piesek się bawi / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `022-de` | 022 kaninen ater frukost | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Hase frühstückt 🐰🍌 / Bilderbuch für Kleinkinder: Wo ist die Milch? / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `022-pl` | 022 kaninen ater frukost | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o śniadaniu 🐰🍌 Króliczek je śniadanko / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `023-de` | 023 bjornen tvattar handerna | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Bär wäscht sich die Pfoten 🐻🧼 / Bilderbuch für Kleinkinder: Wo klebt der Honig? / Kleine Kreide | fanns | uppladdad |
+| `023-pl` | 023 bjornen tvattar handerna | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o myciu rąk 🐻🧼 Miś myje łapki / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `024-de` | 024 lammet klar pa sig | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Das Lamm zieht sich an 🐑🧦 / Bilderbuch für Kleinkinder: Wo sind die Stiefel? / Kleine Kreide | fanns | uppladdad |
+| `024-pl` | 024 lammet klar pa sig | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o ubieraniu się 🐑🧦 Baranek się ubiera / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `026-de` | 026 zebran gar och lagger sig | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Das Zebra geht schlafen 🦓🌙 / Bilderbuch für Kleinkinder: Wo ist der Teddy? / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `026-pl` | 026 zebran gar och lagger sig | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka na dobranoc 🦓🌙 Zebra idzie spać / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `027-de` | 027 zebran plockar undan | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Das Zebra räumt auf 🦓🧸 / Bilderbuch für Kleinkinder: Wo ist der Ball? / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `027-pl` | 027 zebran plockar undan | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o sprzątaniu 🦓🧺 Zebra sprząta zabawki / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `028-de` | 028 leoparden bygger i sanden | tyska | inte klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Leopard backt Sandkuchen 🐆 / Bilderbuch für Kleinkinder: Wo ist die Schaufel? / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `028-pl` | 028 leoparden bygger i sanden | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o wakacjach 🐆🏖️ Lamparcik buduje w piasku / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `029-de` | 029 leoparden plockar applen | tyska | inte klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Leopard pflückt Äpfel 🐆🍎 / Bilderbuch für Kleinkinder: Wo ist der Apfel? / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `029-pl` | 029 leoparden plockar applen | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o jabłkach 🐆🍎 Lamparcik zbiera jabłka / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `046-de` | 046 kaninen gar till doktorn | tyska | inte klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Hase geht zur Ärztin 🐰🩺 / Bilderbuch für Kleinkinder: Arztbesuch / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `046-pl` | 046 kaninen gar till doktorn | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o wizycie u lekarza 🐰🩺 Króliczek u pani doktor / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
+| `049-de` | 049 kaninen gar till tandlakaren | tyska | klar | `miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Hase geht zum Zahnarzt 🐰🦷 / Bilderbuch für Kleinkinder: Wo ist die Zahnbürste? / Kleine Kreide | fanns | uppladdad |
+| `049-pl` | 049 kaninen gar till tandlakaren | polska | klar | `miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o dentyście 🐰🦷 Króliczek u dentysty / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `052-de` | 052 zebran klar pa sig | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Das Zebra zieht sich an 🦓🧣 / Bilderbuch für Kleinkinder: Wo ist die Socke? / Kleine Kreide | fanns | uppladdad |
+| `052-pl` | 052 zebran klar pa sig | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o ubieraniu się 🦓🧣 Zebra się ubiera / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `053-de` | 053 leoparden stadar | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Leopard räumt die Bauklötze auf 🐆🔺 / Bilderbuch für Kleinkinder: Formen lernen / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `053-pl` | 053 leoparden stadar | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o kształtach 🐆🔺 Lamparcik sprząta klocki / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `054-de` | 054 lammet badar | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Das Lamm badet 🐑🛁 / Bilderbuch für Kleinkinder: Wo ist die Bürste? / Kleine Kreide | fanns | uppladdad |
+| `054-pl` | 054 lammet badar | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o kąpieli 🐑🛁 Baranek się kąpie / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `055-de` | 055 raven borstar tanderna | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Fuchs putzt sich die Zähne 🦊🪥 / Bilderbuch für Kleinkinder: Zähne putzen / Kleine Kreide | fanns | uppladdad |
+| `055-pl` | 055 raven borstar tanderna | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o myciu zębów 🦊🪥 Lisek myje ząbki / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `056-de` | 056 raven gar och lagger sig | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Fuchs geht ins Bett 🦊🧸 / Gute-Nacht-Geschichte: Wo ist der Teddy? / Kleine Kreide | fanns | uppladdad |
+| `056-pl` | 056 raven gar och lagger sig | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka do snu 🦊🧸 Dobranoc, lisku! / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `057-de` | 057 katten tvattar handerna | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Die Katze wäscht sich die Pfoten 🐱🧼 / Bilderbuch für Kleinkinder: Hände waschen / Kleine Kreide | fanns | uppladdad |
+| `057-pl` | 057 katten tvattar handerna | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o myciu rąk 🐱🧼 Kotek myje łapki / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `058-de` | 058 pandan leker ute | tyska | inte klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Panda spielt draußen 🐼⚽ / Bilderbuch für Kleinkinder: Wo ist der Ball? / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `058-pl` | 058 pandan leker ute | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o placu zabaw 🐼⚽ Panda bawi się na dworze / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `059-de` | 059 raven plockar blabar | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Fuchs pflückt Beeren 🦊🫐 / Bilderbuch für Kleinkinder: Wo sind noch Beeren? / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `059-pl` | 059 raven plockar blabar | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o jagodach 🦊🫐 Lisek zbiera jagody / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `060-de` | 060 kaninen gar pa pottan | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Hase geht aufs Töpfchen 🐰🚽 / Bilderbuch für Kleinkinder: Wo ist das Klopapier? / Kleine Kreide | fanns | uppladdad |
+| `060-pl` | 060 kaninen gar pa pottan | polska | klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o nocniku 🐰🚽 Króliczek siada na nocniczek / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `061-de` | 061 tvattbjornen bygger i sanden | tyska | klar | `flow/miniatyr-strimma-de.png` | sv, en | ja | miniatyr.html | Der Waschbär buddelt im Sand 🦝🏖️ / Bilderbuch für Kleinkinder: Wo ist der Eimer? / Kleine Kreide | fanns | uppladdad |
+| `061-pl` | 061 tvattbjornen bygger i sanden | polska | inte klar | `flow/miniatyr-strimma-pl.png` | sv, en | ja | miniatyr.html | Bajka o plaży 🦝🏖️ Szop bawi się w piasku / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `062-de` | 062 sommaren i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Sommer im Buch ☀️ / Bilderbuch für Kleinkinder: Eis und eine Sandburg / Kleine Kreide | fanns | uppladdad |
+| `062-pl` | 062 sommaren i boken | polska | inte klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o lecie ☀️🐸 Lato w książeczce / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `063-de` | 063 hosten i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Herbst im Buch 🍂 / Bilderbuch für Kleinkinder: Blätter, Regen und Pfützen / Kleine Kreide | fanns | uppladdad |
+| `063-pl` | 063 hosten i boken | polska | inte klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o jesieni 🍂🦊 Jesień w książeczce / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `064-de` | 064 vintern i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Winter im Buch ❄️ / Bilderbuch für Kleinkinder: Wir bauen einen Schneemann / Kleine Kreide | fanns | uppladdad |
+| `064-pl` | 064 vintern i boken | polska | klar | `miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o śniegu ❄️⛄ Zima w książeczce / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `065-de` | 065 varen i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Frühling im Buch 🌷 / Bilderbuch für Kleinkinder: Die Blumen haben Durst / Kleine Kreide | fanns | uppladdad |
+| `065-pl` | 065 varen i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o wiośnie 🌷🐭 Wiosna w książeczce / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `066-de` | 066 kaninen och vanten i boken | tyska | inte klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Der Hase sucht den Fäustling 🐰🧤 / Bilderbuch für Kleinkinder: Schlitten fahren / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `066-pl` | 066 kaninen och vanten i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Zimowa bajka ❄️🧤 Rękawiczka w książeczce / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `067-de` | 067 grodan och badbollen i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Ballspiel am Teich 🐸☀️ / Ruhige Geschichte für Kleinkinder: Frosch und Ente / Kleine Kreide | fanns | uppladdad |
+| `067-pl` | 067 grodan och badbollen i boken | polska | inte klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o żabce 🏖️🐸 Piłka plażowa w książeczce / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `068-de` | 068 musen och moroten i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Die Maus und die Möhre 🥕🐭 / Bilderbuch für Kleinkinder: Wie wächst eine Möhre? / Kleine Kreide | fanns | uppladdad |
+| `068-pl` | 068 musen och moroten i boken | polska | inte klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o myszce 🥕🐭 Marchewka w książeczce / Spokojne bajki dla maluchów / Mała Kredka | fanns | nej |
+| `069-de` | 069 raven och applena i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Der Fuchs und die Äpfel 🍎🦊 / Bilderbuch für Kleinkinder: Äpfel pflücken im Herbst / Kleine Kreide | fanns | uppladdad |
+| `069-pl` | 069 raven och applena i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Jesienna bajka 🍎🦊 Jabłka w książeczce / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `072-de` | 072 kaninen och isen i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Der Hase läuft Schlittschuh ⛸️🐰 / Bilderbuch für Kleinkinder: Winter im Buch / Kleine Kreide | fanns | uppladdad |
+| `072-pl` | 072 kaninen och isen i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o łyżwach ⛸️🐰 Lód w książeczce / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `073-de` | 073 kaninen och stjarnorna i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Spuren und Sterne 🌙⭐🐰 / Gute-Nacht-Geschichte für Kleinkinder: Sterne zählen / Kleine Kreide | fanns | uppladdad |
+| `073-pl` | 073 kaninen och stjarnorna i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o gwiazdach 🌙⭐🐰 Gwiazdki w książeczce / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `075-de` | 075 leoparden matar djuren i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Der Leopard füttert die Tiere 🐄🐷 / Bilderbuch für Kleinkinder: Auf dem Bauernhof / Kleine Kreide | fanns | uppladdad |
+| `075-pl` | 075 leoparden matar djuren i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o farmie 🐄🐷 Lamparcik karmi zwierzątka / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `076-de` | 076 leoparden halsar pa djuren i boken | tyska | klar | `miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Der Leopard besucht die Tiere 🐴🐱 / Bilderbuch für Kleinkinder: Auf dem Bauernhof / Kleine Kreide | fanns | uppladdad |
+| `076-pl` | 076 leoparden halsar pa djuren i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Odgłosy zwierząt 🐴🐶 Lamparcik odwiedza zwierzątka / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `077-de` | 077 leoparden mjolkar kon i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Wir melken die Kuh 🐄🥛 / Bilderbuch für Kleinkinder: Auf dem Bauernhof / Kleine Kreide | fanns | uppladdad |
+| `077-pl` | 077 leoparden mjolkar kon i boken | polska | klar | `miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o krówce 🐄🥛 Doimy krówkę / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `078-de` | 078 raven och paraplyet i boken | tyska | inte klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Der Fuchs und der Regenschirm 🦊☔ / Bilderbuch für Kleinkinder: Regen und Regenbogen / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `078-pl` | 078 raven och paraplyet i boken | polska | inte klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o deszczu 🦊☔ Lisek i parasol / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
+| `080-de` | 080 leoparden odlar morotter i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Der Leopard pflanzt Möhren 🥕 / Bilderbuch für Kleinkinder: Auf dem Bauernhof / Kleine Kreide | fanns | uppladdad |
+| `080-pl` | 080 leoparden odlar morotter i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o ogródku 🐆🥕 Lamparcik i marchewki / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
+| `090-de` | 090 leoparden stadar stallet i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Der Leopard macht den Stall sauber 🐆🚜 / Bilderbuch für Kleinkinder: Pferd und Esel / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `090-pl` | 090 leoparden stadar stallet i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o stajni 🐆🚜 Lamparcik sprząta stajnię / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
+| `091-de` | 091 leoparden bygger en lekplats i boken | tyska | klar | **saknas** | – | nej | – | Der Hund baut einen Spielplatz 🐶🏗️ / Bilderbuch für Kleinkinder: Bagger und Kran / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `091-pl` | 091 leoparden bygger en lekplats i boken | polska | inte klar | **saknas** | – | nej | – | Bajka o koparce 🐶🏗️ Piesek buduje plac zabaw / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
+| `092-de` | 092 kritan overraskar med farger | tyska | inte klar | **saknas** | – | nej | – | Farben lernen mit dem Malstift 🍎🍌 / Für Kleinkinder: Welche Farbe hat der Apfel? / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `092-pl` | 092 kritan overraskar med farger | polska | inte klar | **saknas** | – | nej | – | Nauka kolorów 🍎🍌 Jakiego koloru jest jabłko? / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
+| `093-de` | 093 god natt bondgarden i boken | tyska | inte klar | `miniatyr-strimma-de.png` | sv | ja | miniatyr.html | Gute Nacht, Bauernhof 🌙🐮 / Gutenachtgeschichte für Kleinkinder: Sterne zählen / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `093-pl` | 093 god natt bondgarden i boken | polska | inte klar | `miniatyr-strimma-pl.png` | sv | ja | miniatyr.html | Bajka na dobranoc 🌙🐮 Dobranoc, farmo / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
+| `098-de` | 098 traktorn drar loss vagnen i boken | tyska | inte klar | **saknas** | – | nej | – | Der Traktor hilft dem Pferd 🚜🐴 / Bilderbuch für Kleinkinder: Der Wagen steckt fest / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `098-pl` | 098 traktorn drar loss vagnen i boken | polska | inte klar | **saknas** | – | nej | – | Bajka o traktorze 🚜🐴 Traktor pomaga konikowi / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
+| `099-de` | 099 dinon och agget i boken | tyska | inte klar | `flow/miniatyr-bok-de.png` | sv | ja | miniatyr-bok.html | Der Dino und das Ei 🦕🥚 / Bilderbuch für Kleinkinder: Zählen bis fünf / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `099-pl` | 099 dinon och agget i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv | ja | miniatyr-bok.html | Bajka o dinozaurach 🦕🥚 Dinozaur i jajko / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
+| `103-de` | 103 vad gor djuren i boken | tyska | inte klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Was machen die Tiere? 🐰🐥 / Erste Wörter für Kleinkinder: 10 Verben lernen / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `103-pl` | 103 vad gor djuren i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Pierwsze słowa 🐰🐥 Co robią zwierzątka? / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
+| `104-de` | 104 bussen till savannen | tyska | inte klar | `elevenlabs/miniatyr-strimma-de.png` | sv | ja | miniatyr.html | Mit dem Bus in die Savanne 🚌🦁 / Tiere lernen für Kleinkinder: Löwe, Giraffe, Zebra / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `104-pl` | 104 bussen till savannen | polska | inte klar | `elevenlabs/miniatyr-strimma-pl.png` | sv | ja | miniatyr.html | Zwierzęta dla dzieci 🚌🦁 Autobusem na sawannę / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
+| `106-de` | 106 bussen till isen | tyska | inte klar | `elevenlabs/miniatyr-strimma-de.png` | sv | ja | miniatyr.html | Mit dem Bus zum Nordpol 🚌🐻‍❄️ / Tiere lernen: Robbe, Fuchs, Wal und Eisbär / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `106-pl` | 106 bussen till isen | polska | inte klar | `elevenlabs/miniatyr-strimma-pl.png` | sv | ja | miniatyr.html | Zwierzęta dla dzieci 🚌❄️ Autobusem na biegun północny / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
+| `dinoland-1-de` | Dinoland 1 | tyska | inte klar | `miniatyr-dinoland-de.png` | sv | ja | miniatyr-dinoland.html | Der Dino will Früchte 🦕🍒 / Dinoland 1 / Geschichte für Kinder: Zählen bis sechs / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `dinoland-1-pl` | Dinoland 1 | polska | inte klar | `miniatyr-dinoland-pl.png` | sv | ja | miniatyr-dinoland.html | Bajka o dinozaurach 🦕🍒 Dinozaur chce owoce / Dinoland 1 / Spokojne bajki / Mała Kredka (godkänd 24/12) | ny | nej |

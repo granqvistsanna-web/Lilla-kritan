@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 029 Lamparcik zbiera jabłka
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-029-pl.mp4` (4:24). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`, miniatyrtext: "Lamparcik / zbiera / jabłka". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är uppmätta i den färdiga filmens ljud 2026-12-24 (replikens röstfil sökt i filmen), avrundat nedåt, minst 10 s per kapitel. Mät om ifall filmen ändras.
 
 Inga CC BY-krediter behövs, enligt den engelska versionen (`en/youtube.md`). `apple-studs` saknar källa i `assets/ljud/effekter/README.md`: kolla före uppladdning. Raderna 30–35 (schodki) spelas mellan rad 15 och 16; kapitlen följer filmens ordning.
 
@@ -22,20 +22,19 @@ Och, lamparcik! Cześć, lamparciku! Zobacz, ile jabłek! Oj, jedno ucieka. Ojej
 Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co rysuje kredka? Gdzie jest ostatnie jabłko? Bawimy się razem: a kuku!
 
 0:00 Kredka rysuje. Co to będzie?
-[rad 03] Lamparcik! Cześć, lamparciku!
-[rad 05] Zobacz, ile jabłek!
-[rad 06] Oj! Jabłka uciekają!
-[rad 09] Kredka coś rysuje
-[rad 10] Koszyk! Dziękujemy, kredko!
-[rad 13] Jabłko na główce!
-[rad 15] Zbieramy jabłka? Ale wysoko!
-[rad 32] Kredka znowu rysuje: schodki!
-[rad 35] Hop, hop! Jabłka do koszyka… pyk!
-[rad 18] Gdzie jest ostatnie jabłko?
-[rad 20] Jest! Za drzewem!
-[rad 22] Koszyk jest pełny! A lamparcik hop na drzewo!
-[rad 24] Gdzie jest lamparcik? A kuku!
-[rad 28] Pa, pa, lamparciku!
+0:19 Lamparcik! Cześć, lamparciku!
+0:31 Zobacz, ile jabłek! Oj, uciekają!
+0:56 Kredka coś rysuje
+1:08 Koszyk! Dziękujemy, kredko!
+1:23 Jabłko na główce!
+1:37 Zbieramy jabłka? Ale wysoko!
+1:53 Kredka znowu rysuje: schodki!
+2:16 Hop, hop! Jabłka do koszyka… pyk!
+2:44 Gdzie jest ostatnie jabłko?
+3:01 Jest! Za drzewem!
+3:21 Koszyk jest pełny! A lamparcik hop na drzewo!
+3:35 Gdzie jest lamparcik? A kuku!
+4:01 Pa, pa, lamparciku!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

@@ -1,4 +1,4 @@
-// Dinolands miniatyr: node verktyg/miniatyr-dinoland-render.mjs [id …] → <ut>/miniatyr-dinoland.png (1280×720)
+// Dinolands miniatyr: node verktyg/miniatyr-dinoland-render.mjs [id …] → <ut>/miniatyr-dinoland.png (1280×720). --de eller --pl → miniatyr-dinoland-de.png/-pl.png med radens titel på språket
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { join, dirname, extname } from 'node:path';
@@ -14,11 +14,11 @@ const server = createServer(async (req, res) => {
 const bas = `http://localhost:${server.address().port}/verktyg/miniatyr-dinoland.html`;
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 720 } });
 await p.goto(bas); await p.waitForSelector('body[data-klar]');
-const ids = process.argv.slice(2);
+const ids = process.argv.slice(2).filter(a => !a.startsWith('--')), l = ['de', 'pl'].find(l => process.argv.includes('--' + l));
 await p.goto(bas); await p.waitForSelector('body[data-klar]');
-for (const r of (await p.evaluate(() => DINO.map(({ id, ut }) => ({ id, ut })))).filter(r => !ids.length || ids.includes(r.id))) {
-  await p.goto(`${bas}?id=${r.id}`); await p.waitForSelector('body[data-klar]');
-  const fil = join(ROT, r.ut, 'miniatyr-dinoland.png'); await p.screenshot({ path: fil });
+for (const r of (await p.evaluate(() => DINO.map(({ id, ut, de, pl }) => ({ id, ut, de, pl })))).filter(r => (!l || r[l]) && (!ids.length || ids.includes(r.id)))) {
+  await p.goto(`${bas}?id=${r.id}${l ? '&' + l : ''}`); await p.waitForSelector('body[data-klar]');
+  const fil = join(ROT, r.ut, `miniatyr-dinoland${l ? '-' + l : ''}.png`); await p.screenshot({ path: fil });
   console.log(fil.slice(ROT.length + 1), Math.round((await stat(fil)).size / 1000), 'kB');
 }
 await b.close(); server.close();

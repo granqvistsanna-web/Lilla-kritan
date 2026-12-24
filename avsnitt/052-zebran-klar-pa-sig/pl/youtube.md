@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 052 Zebra się ubiera
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-052-pl.mp4` (4:16). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`, miniatyrtext: "Zebra / się ubiera". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är uppmätta i den färdiga filmens ljud 2026-12-24 (replikens röstfil sökt i filmen), avrundat nedåt, minst 10 s per kapitel. Mät om ifall filmen ändras.
 
 Inga ljud kräver kredit (samma ljud som på tyska). Kontrollera om nya polska djurljud läggs till.
 
@@ -22,19 +22,18 @@ Zobacz, pada śnieg! Zebra chce się pobawić na śniegu, ale najpierw trzeba si
 Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: gdzie jest niebieska skarpetka? Co zakładamy na główkę, a co na nóżki? Na koniec mówimy razem: skarpetki, czapka, szalik, kurtka i kalosze!
 
 0:00 Kredka rysuje. Co to będzie?
-[rad 04] O, zebra! Cześć!
-[rad 07] Zobacz, pada śnieg!
-[rad 10] Ubieramy się. Najpierw skarpetki
-[rad 12] A gdzie jest druga skarpetka?
-[rad 37] Pomożesz zebrze szukać?
-[rad 19] A co na główkę?
-[rad 22] Za mała! Za duża!
-[rad 27] W sam raz! Żółta czapka
-[rad 32] Czerwony szalik
-[rad 48] Zielona kurtka
-[rad 50] A co na nóżki? Kalosze!
-[rad 53] Skarpetki, czapka, szalik, kurtka i kalosze
-[rad 45] Pa, pa! Do zobaczenia!
+0:23 O, zebra! Cześć!
+0:34 Zobacz, pada śnieg!
+0:47 Ubieramy się. Najpierw skarpetki
+1:07 A gdzie jest druga skarpetka?
+1:33 Pomożesz zebrze szukać?
+1:55 A co na główkę?
+2:12 Za mała! Za duża!
+2:35 W sam raz! Żółta czapka
+2:54 Czerwony szalik
+3:10 Zielona kurtka. A co na nóżki? Kalosze!
+3:38 Skarpetki, czapka, szalik, kurtka i kalosze
+3:55 Pa, pa! Do zobaczenia!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

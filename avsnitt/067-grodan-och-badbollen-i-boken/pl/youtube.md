@@ -1,6 +1,6 @@
 # YouTube (polska) – Avsnitt 067 Piłka plażowa w książeczce
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-067-pl.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/flow/miniatyr-bok-pl.png`, miniatyrtext: "Poznaj lato / Piłka plażowa". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -17,7 +17,7 @@ Bajka o żabce 🏖️🐸 Piłka plażowa w książeczce | Spokojne bajki dla m
 ## Beskrivning
 
 ```
-Zobacz, książeczka! W środku jest lato. Żabka chce się pobawić nad stawkiem, ale nie ma się czym bawić. Kredka rysuje piłkę plażową. Ojej, jest całkiem płaska! Dmuch, dmuch… puf! Hop, piłka odleciała! Potrzebna jest zatyczka. A kto tam jest w trzcinach? Mała żółta kaczuszka! Raz, dwa, trzy, rzucamy. Chlup! Gdzie jest piłka? W zielonych listkach, a obok rosną poziomki. Ojej, wszystkie się poturlały! Kredka rysuje źdźbło trawy. Jedna, dwie, trzy poziomki: dla kaczuszki, dla żabki, a ostatnia dla ciebie!
+Zobacz, książeczka! W środku jest lato. Żabka chce się pobawić nad stawkiem, ale nie ma się czym bawić. Kredka rysuje piłkę plażową. Ojej, jest całkiem płaska! Dmuch, dmuch… puf! Hop, piłka odleciała! Potrzebna jest zatyczka. A kto tam jest w trzcinach? Mała żółta kaczuszka! Raz, dwa, trzy, rzucamy. Chlup! Gdzie jest piłka? W zielonych listkach, a obok rosną poziomki. Ojej, wszystkie się poturlały! Kredka rysuje długą trawkę. Jedna, dwie, trzy poziomki: dla kaczuszki, dla żabki, a ostatnia dla ciebie!
 
 Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co rysuje kredka? Kto siedzi w trzcinach? Gdzie jest piłka? Liczymy też do trzech.
 

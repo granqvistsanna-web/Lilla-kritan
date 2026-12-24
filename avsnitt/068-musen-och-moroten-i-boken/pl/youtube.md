@@ -1,6 +1,6 @@
 # YouTube (polska) – Avsnitt 068 Marchewka w książeczce
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-068-pl.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/flow/miniatyr-bok-pl.png`, miniatyrtext: "Poznaj wiosnę / Siejemy marchewkę". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -8,7 +8,7 @@ Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har
 
 Inga ljud kräver kredit, enligt den engelska versionen (`en/youtube.md`). Kontrollera om nya polska djurljud läggs till.
 
-Mullvaden heter *kret* här, inte *krecik* som i repliken: *Krecik* är också namnet på en känd tecknad figur i Polen.
+Mullvaden heter *kret*, i texten och i repliken (Sanna 24/12). *Krecik* används inte, det är också namnet på en känd tecknad figur i Polen.
 
 ## Titel
 
@@ -19,14 +19,14 @@ Bajka o myszce 🥕🐭 Marchewka w książeczce | Spokojne bajki dla maluchów 
 ## Beskrivning
 
 ```
-Zobacz, książeczka! W środku jest wiosna, a grządka jest pusta. Co tu urośnie? Kredka rysuje torebkę z nasionkami marchewki. Cześć, myszko! Kopiemy: jedna, dwie, trzy dziurki. Jedno nasionko… pyk! Nasionkom chce się pić, więc kredka rysuje chmurkę. Kap, kap. Oj, mokry nosek! Dobranoc, myszko! Dzień dobry! Są już zielone listki. Ciągniemy, ciągniemy… hop! Malutka marchewka, potem większa. Ale ostatnia nie chce wyjść! A kto tam kopie? To mały kret! Myszka ciągnie, kret pcha. Och, jaka wielka marchewka! Chrup, chrup… mniam!
+Zobacz, książeczka! W środku jest wiosna, a grządka jest pusta. Co tu urośnie? Kredka rysuje torebkę z nasionkami marchewki. Cześć, myszko! Kopiemy: jeden, dwa, trzy dołki. Jedno nasionko… pyk! Nasionkom chce się pić, więc kredka rysuje chmurkę. Kap, kap. Oj, mokry nosek! Dobranoc, myszko! Dzień dobry! Są już zielone listki. Ciągniemy, ciągniemy… hop! Malutka marchewka, potem większa. Ale ostatnia nie chce wyjść! A kto tam kopie? To mały kret! Myszka ciągnie, kret pcha. Och, jaka wielka marchewka! Chrup, chrup… mniam!
 
 Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co rysuje kredka? Która marchewka jest największa? Kto kopie pod ziemią? Liczymy też do trzech.
 
 0:00 Książeczka! W środku jest wiosna
 [rad 04] Kredka rysuje. Co to będzie?
 [rad 06] Cześć, myszko!
-[rad 47] Łopatka! Kopiemy trzy dziurki
+[rad 47] Łopatka! Kopiemy trzy dołki
 [rad 10] Jedno nasionko… pyk!
 [rad 14] Nasionkom chce się pić. Kredka rysuje chmurkę
 [rad 17] Kap, kap. Mokry nosek!
