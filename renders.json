@@ -1,14 +1,6 @@
 {
- "at": 1798083808,
+ "at": 1798083936,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "render",
-   "koad": 1798083030,
-   "start": 1798083030,
-   "slut": 1798083035,
-   "kod": 0
-  },
   {
    "text": "render.mjs",
    "vad": "render",
@@ -106,7 +98,9 @@
    "text": "avsnitt/054-lammet-badar",
    "vad": "render",
    "koad": 1798083477,
-   "start": 1798083808
+   "start": 1798083808,
+   "slut": 1798083936,
+   "kod": 0
   },
   {
    "text": "avsnitt/053-leoparden-stadar/scener/sovrummet",
