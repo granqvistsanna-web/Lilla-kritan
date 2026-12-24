@@ -1,5 +1,5 @@
 {
- "at": 1798153255,
+ "at": 1798153262,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -8,14 +8,6 @@
    "start": 1798152360,
    "slut": 1798152541,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
-   "vad": "render",
-   "koad": 1798152087,
-   "start": 1798152493,
-   "slut": 1798152509,
-   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden --de",
@@ -117,7 +109,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
    "koad": 1798152658,
-   "start": 1798153170
+   "start": 1798153170,
+   "slut": 1798153261,
+   "kod": 0
   },
   {
    "text": "prov.mjs",
