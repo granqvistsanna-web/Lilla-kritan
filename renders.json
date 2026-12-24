@@ -1,5 +1,5 @@
 {
- "at": 1798085708,
+ "at": 1798085721,
  "jobb": [
   {
    "text": "produktion/ljud-original/roster/",
@@ -15,14 +15,6 @@
    "koad": 1798084701,
    "start": 1798084896,
    "slut": 1798085106,
-   "kod": 0
-  },
-  {
-   "text": "render.mjs",
-   "vad": "render",
-   "koad": 1798084703,
-   "start": 1798084703,
-   "slut": 1798084709,
    "kod": 0
   },
   {
@@ -101,7 +93,9 @@
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen",
    "vad": "förhandsvisning",
    "koad": 1798085416,
-   "start": 1798085702
+   "start": 1798085702,
+   "slut": 1798085721,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
