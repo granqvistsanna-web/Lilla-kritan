@@ -1,5 +1,5 @@
 {
- "at": 1798152542,
+ "at": 1798152544,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -166,6 +166,11 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798152488
+  },
+  {
+   "text": "produktion/da2/hel.py",
+   "vad": "render",
+   "koad": 1798152542
   }
  ]
 }
