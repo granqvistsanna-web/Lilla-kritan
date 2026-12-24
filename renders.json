@@ -1,5 +1,5 @@
 {
- "at": 1798099505,
+ "at": 1798099513,
  "jobb": [
   {
    "text": "avsnitt/054-lammet-badar/film/satt-ihop.sh",
@@ -147,6 +147,11 @@
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
    "koad": 1798099504
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken --de",
+   "vad": "render",
+   "koad": 1798099512
   }
  ]
 }
