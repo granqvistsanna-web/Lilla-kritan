@@ -21272,5 +21272,13 @@
   "file": "avsnitt/054-lammet-badar/film/avsnitt-054-pl.mp4",
   "status": "granska",
   "name": "054 Lammet badar (polska)"
+ },
+ "029-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/029-pl-1224-0900.mp4",
+  "duration": 264.3,
+  "rendered": "2026-12-24 09:00 (polska, spår A 24/12, molnet)",
+  "file": "avsnitt/029-leoparden-plockar-applen/film/avsnitt-029-pl.mp4",
+  "status": "granska",
+  "name": "029 Leoparden plockar äpplen (polska)"
  }
 }
