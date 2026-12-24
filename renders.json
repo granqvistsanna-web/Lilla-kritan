@@ -1,5 +1,5 @@
 {
- "at": 1798101973,
+ "at": 1798101974,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -192,6 +192,11 @@
    "text": "stillar.sh",
    "vad": "förhandsvisning",
    "koad": 1798101972
+  },
+  {
+   "text": "avsnitt/062-sommaren-i-boken",
+   "vad": "render",
+   "koad": 1798101973
   }
  ]
 }
