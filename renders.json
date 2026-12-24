@@ -1,5 +1,5 @@
 {
- "at": 1798118654,
+ "at": 1798118657,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -168,7 +168,8 @@
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
-   "koad": 1798118265
+   "koad": 1798118265,
+   "start": 1798118656
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
