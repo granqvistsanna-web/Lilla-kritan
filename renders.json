@@ -1,14 +1,6 @@
 {
- "at": 1798085623,
+ "at": 1798085697,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "render",
-   "koad": 1798084686,
-   "start": 1798084686,
-   "slut": 1798084702,
-   "kod": 0
-  },
   {
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
@@ -135,7 +127,9 @@
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798085622,
-   "start": 1798085622
+   "start": 1798085622,
+   "slut": 1798085697,
+   "kod": 0
   }
  ]
 }
