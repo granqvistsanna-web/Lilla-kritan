@@ -1,5 +1,5 @@
 {
- "at": 1798115881,
+ "at": 1798115922,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -67,14 +67,8 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
    "koad": 1798113807,
-   "start": 1798115718
-  },
-  {
-   "text": "avsnitt/059-raven-plockar-blabar/film/avsnitt-059-de.mp4",
-   "vad": "render",
-   "koad": 1798114011,
-   "start": 1798114011,
-   "slut": 1798114272,
+   "start": 1798115718,
+   "slut": 1798115921,
    "kod": 0
   },
   {
