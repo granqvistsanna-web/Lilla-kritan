@@ -249,7 +249,7 @@ impl VagenIn {
     fn bakgrund<'a>(&self, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let Some(im) = ctx.get_image(self.lager.bakgrund) else { return Svgr::empty() };
         if !glid() { return fframes::svgr!(<image href={im.href()} x="0" y="-20" width="1920" height="1100" preserveAspectRatio="xMidYMid slice" />); }
-        let b = 1100. * 1640. / 923.; let x = GLID_BG - (b - 1920.) / 2.;
+        let b = 1100. * 1640. / 923.; let x = GLID_BG - (b - 1920.) / 2. - self.prov.bg_fas * b / 1640.;
         fframes::svgr!(<g><image transform={format!("translate({:.2} -20) scale(-1 1)", x + 2. * b)} href={im.href()} width={b + 1.5} height="1100" preserveAspectRatio="none" /><image href={im.href()} x={x} y="-20" width={b} height="1100" preserveAspectRatio="none" /></g>)
     }
     /// glidet: kameran går fram genom bussen (jämn zoom mot bortre väggen, mjuk start och stopp). Landskapet i bortre fönstret är hela tiden

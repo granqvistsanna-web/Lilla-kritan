@@ -11,6 +11,8 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 | `rost/`, `rost-langd.json`, `rost-niva.json` | replikerna, deras längder (hela tidslinjen räknas ur dem) och lyftet per replik till samma ljudstyrka |
 | `tagning/` | Malins hela tagning (`tagning-1.mp3`) och omtagningarna (`tagning-2` till `-5`), orörda. *Moln nummer två* och *tre* kommer ur `tagning-4`. *Det räcker till tårna!* kommer ur `tagning-2`, för i den första lät det som *läcker* |
 | `bilder/` | de tre molnen, tankebubblan och plasket ur ElevenLabs, friställda. `original/` = som de kom, `jobb.json` = prompterna, `moln.json` = konturen och detaljstrecken som kritan ritar |
+| `bilder/fond.py`, `dungen.webp`, `raden.webp`, `fond.json` | växterna vid dammen ur Google Flow, frilagda (`original/dungen.jpg`, `original/raden.jpg`, prompterna i `bilder/flow-prompter.md`) |
+| `stills/omgang-3/` | stillbilder före och efter omgång 3, en per kamera |
 | `rendera-snabb.sh` | förhandsvisningen (960 × 540, 15 bilder/s) med röst, ljud och prenumerera-kortet. `LK_FPS=30` före ger 30 bilder/s, så är filmen från 24/12 gjord |
 | `strip.mjs` | bildremsor direkt ur scenen: `node strip.mjs namn "a:b:steg,t" [kolumner] [bredd]`, till `st/` i mappen där den körs. Genom `rendera-plats.sh` |
 | `rorelsekoll.mjs` | glidkoll och huvudkoll för den här filmen |
@@ -28,6 +30,8 @@ bash produktion/da2/dinon-vill-bada/rendera-snabb.sh
 - **Plask:** `plask: [[tid, x, z, storlek, 1 = bakom dinorna]]` i scenen. Över 0,14 får det kronan ur `bilder/plask-krona.png`.
 - **Fontänen:** `font: [[start, slut, 1 = i en båge, 0 = rakt upp]]`.
 - **Rosa dinons gång:** `gaRosa`. Foten planteras i marken och benet räknas efter den, så att inget glider. `PER_R` är takten.
+- **Platsen:** `FONDER` (växtgrupperna), `RUGGAR` (krittuvornas ruggar längs strandkanten), trollsländans sten i `STENP`.
+- **Lilla dinons gång:** `torr: 1` i scenen ger avsnitt 3:s gång med viktöverföring (`gaFot`), annars gäller `gaVatten`.
 - **Skakningen:** 2 Hz i 1,7 s (`sks`), fötterna utanför bild.
 
 ## ElevenLabs

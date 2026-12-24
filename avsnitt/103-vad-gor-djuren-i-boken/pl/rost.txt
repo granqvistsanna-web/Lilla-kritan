@@ -1,0 +1,58 @@
+01-en-bok  [happy] Zobacz! Książeczka!
+02-vad-gor-djuren  [curious] Co dzisiaj robią zwierzątka?
+03-vad-gor-kaninen  [curious] Co robi króliczek?
+04-hoppar  [happy] Skacze!
+05-kaninen-hoppar  [warm] Króliczek skacze.
+06-hoppar-hogt  [playful] Króliczek skacze bardzo wysoko!
+07-vad-gor-kycklingen  [curious] Co robi kurczaczek?
+08-vinkar  [happy] Macha!
+09-kycklingen-vinkar  [warm] Kurczaczek macha.
+10-vinkar-till-kaninen  [happy] Kurczaczek macha do króliczka!
+11-vad-gor-lammet  [curious] Co robi baranek?
+12-gar  [happy] Idzie!
+13-lammet-gar  [warm] Baranek idzie.
+14-gar-langsamt  [warm] Baranek idzie powolutku.
+15-vad-gor-kaninen-2  [curious] A króliczek? Co teraz robi króliczek?
+16-springer  [happy] Biegnie!
+17-kaninen-springer  [warm] Króliczek biegnie.
+18-springer-fort  [playful] Króliczek biegnie bardzo szybko!
+19-vad-gor-kycklingen-2  [curious] Co robi kurczaczek?
+20-klappar  [happy] Klaszcze!
+21-kycklingen-klappar  [warm] Kurczaczek klaszcze.
+22-klappar-med-vingarna  [playful] Kurczaczek klaszcze skrzydełkami!
+22a-ritar-nagot  [curious] Kredka coś rysuje. Co to będzie?
+22b-en-radio  [happy] Radio! Teraz będzie muzyka!
+23-vad-gor-lammet-2  [curious] Co robi baranek?
+24-dansar  [happy] Tańczy!
+25-lammet-dansar  [warm] Baranek tańczy.
+26-dansar-med-kaninen  [happy] Baranek tańczy z króliczkiem!
+27-vad-gor-kycklingen-3  [curious] A kurczaczek? Co teraz robi kurczaczek?
+28-aker  [happy] Zjeżdża!
+29-kycklingen-aker  [warm] Kurczaczek zjeżdża.
+30-aker-rutschkana  [playful] Kurczaczek zjeżdża na zjeżdżalni!
+31-vad-gor-kaninen-3  [curious] Co robi króliczek?
+32-grav  [happy] Kopie!
+33-kaninen-grav  [warm] Króliczek kopie.
+34-grav-i-sandladan  [playful] Króliczek kopie w piaskownicy!
+35-vad-gor-lammet-3  [curious] Co robi baranek?
+36-gommer-sig  [happy] Chowa się!
+37-lammet-gommer-sig  [warm] Baranek się chowa.
+38-gommer-sig-bakom  [playful] Baranek chowa się za zjeżdżalnią!
+39-vad-gor-kycklingen-4  [curious] Co robi kurczaczek?
+40-sitter  [happy] Siedzi!
+41-kycklingen-sitter  [warm] Kurczaczek siedzi.
+42-sitter-pa-rutschkanan  [warm] Kurczaczek siedzi na samej górze zjeżdżalni.
+43-en-gang-till  [happy] I jeszcze raz!
+44-s-hoppar  [happy] Skacze!
+45-s-vinkar  [happy] Macha!
+46-s-gar  [happy] Idzie!
+47-s-springer  [happy] Biegnie!
+48-s-klappar  [happy] Klaszcze!
+49-s-dansar  [happy] Tańczy!
+50-s-aker  [happy] Zjeżdża!
+51-s-grav  [happy] Kopie!
+52-s-gommer-sig  [happy] Chowa się!
+53-s-sitter  [happy] Siedzi!
+54a-oj-vad-mycket  [happy] Ale się dzisiaj działo!
+54b-bra-jobbat  [warm] Brawo, zwierzątka!
+54c-vi-ses  [warm] Pa, pa! Do zobaczenia!

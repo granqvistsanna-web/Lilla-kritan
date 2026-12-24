@@ -155,6 +155,12 @@ pub fn klistermarke<'a>(t: f64, mk: &Marke) -> Svgr<'a> {
 /// t1 = borta (tonas ut de sista 0,3 s). gnistor: de tre gnistorna när det landar.
 #[allow(clippy::too_many_arguments)]
 pub fn skiva<'a>(t: f64, x: f64, y: f64, d: f64, t0: f64, t1: f64, farg: &str, tilt: f64, gnistor: bool) -> Svgr<'a> {
+    skiva_bild(t, x, y, d, t0, t1, farg, tilt, gnistor, None)
+}
+/// Ett märke med en bild på plattan (109: ordens märken, klistermarke(t, { …, bild }) med MARKE.BILD = `andel` av plattans bredd):
+/// `bild` = (bilden, andel); bilden är kvadratisk (hb 1). Utan bild som `skiva`.
+#[allow(clippy::too_many_arguments)]
+pub fn skiva_bild<'a>(t: f64, x: f64, y: f64, d: f64, t0: f64, t1: f64, farg: &str, tilt: f64, gnistor: bool, bild: Option<(&fframes::media::ImageData<'_>, f64)>) -> Svgr<'a> {
     let q = t - t0;
     if q < -FALL || t > t1 { return Svgr::empty(); }
     let (s, op) = (d / (2. * R), kl((t1 - t) / UT));
@@ -163,6 +169,7 @@ pub fn skiva<'a>(t: f64, x: f64, y: f64, d: f64, t0: f64, t1: f64, farg: &str, t
     let kant = (KANT_BAS + KANT_ANDEL * d) / s;
     let tr = format!("translate({} {}) rotate({}) scale({}) translate(0 {R}) scale({} {}) translate(0 {})",
         f(x), f(y + u.dy * s), f(tilt + u.rot), f(s), f(u.sx), f(u.sy), -R);
+    let inne = match bild { Some((im, andel)) => { let b = 2. * (R - kant) * andel; svgr!(<image href={im.href()} x={f(-b / 2.)} y={f(-b / 2.)} width={f(b)} height={f(b)} />) }, None => Svgr::empty() };
     let marke = svgr!(<g opacity={f(op)} transform={tr}>
         <defs>
             <filter id="mk-kant" x="-20%" y="-20%" width="140%" height="140%">
@@ -174,6 +181,7 @@ pub fn skiva<'a>(t: f64, x: f64, y: f64, d: f64, t0: f64, t1: f64, farg: &str, t
         <circle cx={SKUGGA_XY[0]} cy={SKUGGA_XY[1]} r={R} fill={SKUGGA} filter="url(#mk-skugga)" />
         <circle r={R} fill="#fff" filter="url(#mk-kant)" />
         <circle r={f(R - kant)} fill={farg.to_string()} />
+        {inne}
     </g>);
     let mut gn: Vec<Svgr<'a>> = vec![];
     if gnistor && (0. ..0.5).contains(&q) {

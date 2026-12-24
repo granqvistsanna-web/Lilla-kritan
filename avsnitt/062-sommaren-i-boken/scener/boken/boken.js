@@ -20,7 +20,7 @@ const FIGS = 1 - (1 - STOR) * 0.714, KDRAG = 1 + (1 - STOR) * 0.43;   // grodan 
 
 // ---- raderna ----
 // rader.mjs direkt (läget per rad, st, finns inte i rader.json; rader.json skrivs för qa-verktygen)
-const RM = await import('/avsnitt/062-sommaren-i-boken/storyboard/rader.mjs'), RD = rader(RM), { IN05, TA14, UPP15, FRAGA22B, GRAV22F, O, EN, DE, LYFT, PLASK49, MELLAN, UT, UT_T } = RM, { RAD, RR, S, LN, SVAR, MAL, DURATION, rad, GLES, UPPSKATTAD } = RD;
+const RM = await import('/avsnitt/062-sommaren-i-boken/storyboard/rader.mjs'), RD = rader(RM), { IN05, TA14, UPP15, FRAGA22B, GRAV22F, O, EN, DE, LYFT, PLASK49, MELLAN, UT, UT_T, PL } = RM, { RAD, RR, S, LN, SVAR, MAL, DURATION, rad, GLES, UPPSKATTAD } = RD;
 const [ORD_SOL, ORD_BLOM, ORD_SLOTT, ORD_DAMM] = O.hej;   // hej då-raderna: saken sägs så här långt in i repliken (rader.mjs O, sv och en)
 
 // ---- renderaren ----
@@ -1019,10 +1019,12 @@ const ROST_DB_EN = {1: 0.2, 2: -1.9, 3: -0.3, 4: -3.6, 5: 2.4, 6: -1.5, 7: -1.3,
   71: 0.4, 72: -0.3, 76: -0.3, 77: 1.2, 78: -0.7, 79: -2.9, 80: -2.3, 81: 0.5, 82: -1.8, 83: -1.1, 84: 0.2};
 // DE: Mamas filer (sommaren-i-boken-de/), samma mål −20 LUFS, ebur128 2026-12-13
 const ROST_DB_DE = {1: -2.5, 2: -1.0, 3: -1.3, 4: -4.1, 5: 2.5, 6: -1.2, 7: 0.3, 8: -1.7, 9: 0.1, 14: -4.2, 15: -0.2, 16: -2.3, 17: -1.2, 18: -2.5, 19: 1.5, 20: -1.9, 21: -0.9, 22: 3.3, 23: -0.3, 24: -2.5, 25: 1.0, 26: -1.4, 27: -2.1, 28: -2.1, 32: -1.6, 33: -5.3, 34: -3.1, 35: -3.5, 36: -1.9, 40: -4.0, 41: -0.9, 42: -1.4, 43: -3.0, 47: -3.4, 48: -1.5, 49: 0.0, 50: -0.7, 51: -1.8, 52: -1.7, 53: -2.0, 54: 0.0, 55: -3.3, 56: -1.1, 57: 0.1, 65: -1.6, 66: -0.5, 67: -0.2, 68: -0.6, 69: 0.0, 70: -2.4, 71: 0.2, 72: 0.5, 76: 1.0, 77: -0.7, 78: -0.5, 79: 0.8, 80: -2.4, 81: -1.7, 82: -2.3, 83: -3.0, 84: 1.6};
+// PL: Julias filer (sommaren-i-boken-pl/), samma mål −20 LUFS, ebur128 2026-12-24
+const ROST_DB_PL = {1: -1.3, 2: 2.3, 3: 1.1, 4: 0.5, 5: -0.8, 6: 0.8, 7: 0.6, 8: -4.4, 9: 0.1, 14: -0.1, 15: -0.8, 16: -1.0, 17: 0.6, 18: -3.6, 19: -2.9, 20: 0.0, 21: 2.5, 22: 2.5, 23: -2.5, 24: 0.4, 25: 2.6, 26: -2.3, 27: -1.6, 28: -2.7, 32: -2.8, 33: -3.5, 34: 0.0, 35: -1.8, 36: -0.7, 40: -0.9, 41: 0.6, 42: -1.4, 43: -2.5, 47: 0.5, 48: -2.6, 49: 1.3, 50: -0.8, 51: -2.6, 52: 2.2, 53: 0.6, 54: -1.2, 55: -1.9, 56: -1.5, 57: -1.0, 65: -1.4, 66: -2.0, 67: 0.7, 68: -1.3, 69: -2.3, 70: 0.3, 71: 2.5, 72: 2.4, 76: -1.5, 77: -0.8, 78: 2.4, 79: -0.9, 80: -0.7, 81: -1.1, 82: -3.2, 83: -2.5, 84: -1.1};
 const FIGUR_DB = {'groda-fniss-1': 0.9, 'groda-fniss-2': 2.5, 'groda-fniss-3': 2.1, 'groda-fortjust-1': -0.2, 'groda-fortjust-2': 0.5, 'groda-fortjust-3': -2.0, 'groda-hej-2': -5.6, 'groda-hejda-1': -1.5, 'groda-hejda-2': -2.0, 'groda-mysig-suck-2': -3.8, 'groda-mysig-suck-3': -2.1, 'groda-nyfiken-1': -3.9, 'groda-nyfiken-2': -2.9, 'groda-nyfiken-3': -3.4, 'groda-prat-1': 2.2, 'groda-prat-2': -0.8, 'oj-oj-1': -7.5};
 // EN: grodans engelska tagningar (effekter/groda-*-en/, samma filnamn, uppslag.js LJUD_EN) är starkare: samma mål −23 LUFS, ebur128 2026-12-04
 if (DE) Object.assign(FIGUR_DB, { 'groda-hej-2': -15.7, 'groda-hejda-1': -11.2, 'groda-hejda-2': -11.0 });   // tyska tagningarna; kvacken är de svenska (DE_FIL i uppslag.js)
-else if (EN) Object.assign(FIGUR_DB, { 'groda-fortjust-1': -4.3, 'groda-fortjust-2': -4.5, 'groda-fortjust-3': -2.1, 'groda-hej-2': -9.3, 'groda-hejda-1': -5.2, 'groda-hejda-2': -8.0,
+else if (EN && !PL) Object.assign(FIGUR_DB, { 'groda-fortjust-1': -4.3, 'groda-fortjust-2': -4.5, 'groda-fortjust-3': -2.1, 'groda-hej-2': -9.3, 'groda-hejda-1': -5.2, 'groda-hejda-2': -8.0,
   'groda-nyfiken-1': -5.4, 'groda-nyfiken-3': -5.7 });
 const dB = x => 10 ** (x / 20);
 starta(RD, plan, bildruta, { matta: ['skogsljud/skogsljud-1', 0.3], RIT: KR.RIT,
@@ -1033,4 +1035,4 @@ starta(RD, plan, bildruta, { matta: ['skogsljud/skogsljud-1', 0.3], RIT: KR.RIT,
     ...[1.0, 1.5, 2.0].map((k, i) => ({ t: S('10') + KLAPP10 + k, fil: `assets/ljud/effekter/klapp/klapp-${1 + i % 2}.m4a`, vol: 0.8 }))] });   // runda 10: klappen i rad 10
 // starta ger Malin 2,5 för alla filer: varje röstfil får här sin förstärkning ur ROST_DB
 { const N = new Map(RD.ROST.map(([fil], i) => [fil, i + 1]));
-  for (const c of window.LJUD) { const n = /\/(roster|platshallare)\//.test(c.fil) && N.get(c.fil.split('/').pop().replace(/\.m4a$/, '')); if (n) c.vol *= dB((DE ? ROST_DB_DE : EN ? ROST_DB_EN : ROST_DB)[n] ?? 0); } }
+  for (const c of window.LJUD) { const n = /\/(roster|platshallare)\//.test(c.fil) && N.get(c.fil.split('/').pop().replace(/\.m4a$/, '')); if (n) c.vol *= dB((PL ? ROST_DB_PL : DE ? ROST_DB_DE : EN ? ROST_DB_EN : ROST_DB)[n] ?? 0); } }

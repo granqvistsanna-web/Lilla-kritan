@@ -1,12 +1,16 @@
 """Hela ljudet till avsnitt 108 Bussen till bondgården: Malin och effekterna ur plattor/gard-<del>.json, introt och vägen in ur ljudlista.md, bussljud C som i bygg-ljud.py.
 python3 ljud/bygg-gard.py ut.wav [melodi.m4a dB]     (från nalle-flow/)  → mastrad −14 LUFS. Ingen melodi förrän Sanna har godkänt en.
-AVSNITT=isen ger 106 Bussen till isen, med stoppens tider ur bygg-is.py. AVSNITT=isen EN=en|de|pl: språkversionen vid omräknade tider (../en-karta.mjs <språk> isen); utan EN är allt som förut."""
+AVSNITT=isen ger 106 Bussen till isen, med stoppens tider ur bygg-is.py. AVSNITT=djungeln ger 107 ur bygg-djungel.py. AVSNITT=isen EN=en|de|pl: språkversionen vid omräknade tider (../en-karta.mjs <språk> isen); utan EN är allt som förut."""
 import re,subprocess,sys,json,os,glob,numpy as np
 from scipy.signal import butter,sosfiltfilt
 SR=48000; R='../../..'; ef=R+'/assets/ljud/effekter/'; ro=R+'/assets/ljud/roster/bussen-till-bondgarden/'; o=R+'/produktion/ljud-original/047-buss/'; KORT='kort/kort-resa.mp4'   # resans eget prenumerera-kort (kort/bygg.sh)
 DELAR=['kon','grisen','honan','fika','lamm-a','lamm-ute','lamm-b','slut']; D=os.environ.get('TIDER','plattor'); J={d:json.load(open(f'{D}/gard-{d}.json')) for d in DELAR}
 if os.environ.get('AVSNITT')=='isen':
     q={}; exec(open('ljud/bygg-is.py').read().split('\ndef las(')[0],q); ro=q['ro']; DELAR=['salen','raven','valen','fika','isbjornen','slut']; J={d:q['STOPP'][d] for d in DELAR}; J['slut']['tid']=q['Z']
+if os.environ.get('AVSNITT')=='djungeln':
+    q={'__name__':'djungeln'}; exec(open('ljud/bygg-djungel.py').read(),q); ro=q['ro']; DELAR=['grodan','apan','sengangaren','fika','papegojan','slut']; J={d:q['STOPP'][d] for d in DELAR}
+if os.environ.get('AVSNITT')=='floden':      # 110 ur bygg-flod.py
+    q={'__name__':'floden'}; exec(open('ljud/bygg-flod.py').read(),q); ro=q['ro']; DELAR=['strutsen','noshorningen','krokodilen','fika','flodhasten','slut']; J={d:q['STOPP'][d] for d in DELAR}
 SPR=os.environ.get('EN'); EN=json.load(open(f'plattor/{SPR}/karta-is.json')) if SPR else None; fram=till=lambda t:t      # svensk filmtid -> språkets, och tillbaka
 if EN: KS,KE=zip(*EN['P']); fram=lambda t:np.interp(t,KS,KE); till=lambda t:np.interp(t,KE,KS); ro=ro[:-1]+f'-{SPR}/'; KORT=f'kort/kort-resa-{SPR}.mp4'
 lang=lambda a,l:fram(a+l)-fram(a) if EN else l                      # en längd i svensk tid från a

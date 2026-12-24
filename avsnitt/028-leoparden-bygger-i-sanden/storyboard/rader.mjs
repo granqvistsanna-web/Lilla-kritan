@@ -50,7 +50,9 @@ const g = t => +(0.35 + 0.072 * t.length).toFixed(2);
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 // PL=1 (node) eller ?pl (webbläsaren): polska versionen, Julias repliker ur rostdata-pl.mjs, 2026-12-16 (ingen intro, prenumerera-pl sist)
 export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
-export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : [
+// DE=1 (node) eller ?de: tyska versionen (Mama, rostdata-de.mjs); samma pauser och reaktionsslag som EN, egna ordtider, 2026-12-24
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 'Kritan ritar …'],
   ['02-vad-blir-det', 'Hm … vad blir det nu?'],
   ['03-leopard', 'Oj! En leopard!'],
@@ -100,10 +102,15 @@ const MATT_EN = { '6 rasar 0': 1.65, '16 klapp 0': 2.23, '16 klapp 1': 2.59, '16
 const MATT_PL = { '6 rasar 0': 1.10, '16 klapp 0': 1.87, '16 klapp 1': 2.12, '16 sandkaka 1': 2.93, '17 klapp 0': 1.14, '17 klapp 1': 1.40,
   '17 sandkaka 1': 2.07, '21 klapp 0': 0.05, '21 klapp 1': 0.33, '21 sandkaka 0': 1.03, '20 där 0': 0.11, '23 hopp 0': 1.71, '25 hopp 0': 0.11,
   '10 hink 0': 0.12, '22 sandkakor 0': 1.00, '32 badring 0': 0.06, '26 hinken 0': 1.53 };
-const MATT = PL ? MATT_PL : EN ? MATT_EN : { '6 rasar 0': 1.55, '16 klapp 0': 1.98, '16 klapp 1': 2.26, '16 sandkaka 1': 2.96, '17 klapp 0': 1.51, '17 klapp 1': 1.80,
+// MATT_DE: Mamas tyska ord (whisper -ml 1 + silencedetect −35 dB + nivåkurvan, 2026-12-24): rasar = "rutscht", klapp = "Klopf",
+// sandkaka = "Tada", där = "Da", hopp = "Hopp", hink(en) = "Eimer", sandkakor = "Sandkuchen", badring = "Schwimmring"
+const MATT_DE = { '6 rasar 0': 0.88, '16 klapp 0': 1.50, '16 klapp 1': 1.80, '16 sandkaka 1': 2.50, '17 klapp 0': 1.16, '17 klapp 1': 1.46,
+  '17 sandkaka 1': 2.16, '21 klapp 0': 0.05, '21 klapp 1': 0.38, '21 sandkaka 0': 1.06, '20 där 0': 0.06, '23 hopp 0': 1.80, '25 hopp 0': 0.05,
+  '10 hink 0': 0.34, '22 sandkakor 0': 1.24, '32 badring 0': 0.17, '26 hinken 0': 1.72 };
+const MATT = PL ? MATT_PL : DE ? MATT_DE : EN ? MATT_EN : { '6 rasar 0': 1.55, '16 klapp 0': 1.98, '16 klapp 1': 2.26, '16 sandkaka 1': 2.96, '17 klapp 0': 1.51, '17 klapp 1': 1.80,
   '17 sandkaka 1': 2.52, '21 klapp 0': 0.05, '21 klapp 1': 0.39, '21 sandkaka 0': 1.18, '20 där 0': 0.37, '23 hopp 0': 2.58, '25 hopp 0': 0.08 };   // tagning a, whisper + silencedetect
 export const ORD = (n, ord, nr = 0) => { const k = `${n} ${ord} ${nr}`; if (k in MATT) return MATT[k];
-  if (EN || PL) throw new Error(`ORD saknas i MATT_${PL ? 'PL' : 'EN'}: ${k}`);   // engelska: alla ordtider är uppmätta, ingen gissning ur svensk text
+  if (EN || PL || DE) throw new Error(`ORD saknas i MATT_${PL ? 'PL' : DE ? 'DE' : 'EN'}: ${k}`);   // engelska: alla ordtider är uppmätta, ingen gissning ur svensk text
   const t = ROST[n - 1][2].toLowerCase(); let i = -1; for (let j = 0; j <= nr; j++) i = t.indexOf(ord, i + 1);
   return +(0.15 + (L(n) - 0.3) * i / t.length).toFixed(2); };
 
@@ -137,7 +144,7 @@ function badLjud() {
 
 // pausen efter 11 (barnet säger tack på svenska; på engelska säger Shanny det själv) och före "Hopp!" i rad 18 (barnet hoppar;
 // på engelska "…ready?" före "Jump!"); scenen läser samma tal
-export const TACK_P = EN || PL ? 1.0 : 2.5, HOPP_P = EN || PL ? 2.2 : 4.0;   // PL som EN: Julia säger tacket och "Hop!" själv
+export const TACK_P = EN || PL || DE ? 1.0 : 2.5, HOPP_P = EN || PL || DE ? 2.2 : 4.0;   // PL som EN: Julia säger tacket och "Hop!" själv
 export const RAS0 = 1.9;
 // skämten får en reaktion (berättelsegranskningen 2026-11-12): förvånad dubbelblinkning när det händer, sedan en kort paus innan Malin
 export const OJ_HALL = 0.8, HATT_M = 4.1;   // Malin efter rasets början (var 0,5) och efter att hinkhatten landat (3,4; var 3,6)   // rad 3: högen börjar rasa (efter andra skopan), Malin 0,5 s in, platt på "rasar"
@@ -224,7 +231,7 @@ for (const r of RADER) if (r.malin && !['01a', '01b', '01c', '5b', '18e'].includ
 // händelser. Läggs sist i raden, så att allt inne i raden står kvar på sina tider. Inte i ritintrot (01a–01c). Bara EN (som 023, 024).
 export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.5, '2': 0.6, '3': 0.6, '4': 0.8, '6': 0.4, '7': 0.6, '8': 0.4, '9': 0.6, '12': 0.6, '16': 0.6, '17b': 0.4, '18c': 0.6, '18f': 0.4, '19': 0.4 };
-if (EN || PL) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
+if (EN || PL || DE) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
 // fniss högst fyra gånger per film och aldrig två rader i rad (Sanna 2026-11-11: zebran skrattade alldeles för mycket).
 // De andra fnissen blir ett förtjust spinn (litet glatt hopp), eller den känsla som står här; null = inget ljud (raden har redan ett spinn).
 export const FNISS_RADER = ['8', '18'];   // högst två fniss (berättelsegranskningen 2026-11-12): hinkhatten och vågen
@@ -240,7 +247,7 @@ for (const r of RADER) if (NARBILD[r.id]) r.d += NARBILD[r.id][2] - 0.3 + (['5b'
 // EN: närbilden på badringen (18e) står kvar 1,1 s längre, så att klippet tillbaka hamnar efter "Here you go, little leopard" och inte
 // i pausen mitt i repliken (qa-scen.py: röst tvärt vid klipp 3:33, 2026-12-05). Bara klippet, raden blir inte längre.
 const NAR_EN = { '18e': 1.1 };
-export const NAR = id => { const r = RADER.find(x => x.id === id), [n, ord, h] = NARBILD[id], m = r.malin.find(x => x[0] === n)[1], a = m + ORD(n, ord) - 0.15; return [a, PL ? Math.max(a + h, m + L(n) + 0.1) : a + h + (EN ? NAR_EN[id] ?? 0 : 0)]; };   // PL: närbilden slutar efter repliken, aldrig mitt i den
+export const NAR = id => { const r = RADER.find(x => x.id === id), [n, ord, h] = NARBILD[id], m = r.malin.find(x => x[0] === n)[1], a = m + ORD(n, ord) - 0.15; return [a, PL || DE ? Math.max(a + h, m + L(n) + 0.1) : a + h + (EN ? NAR_EN[id] ?? 0 : 0)]; };   // PL/DE: närbilden slutar efter repliken, aldrig mitt i den
 // rad 16: jubelhoppet (och dess spinn) kommer efter närbilden på korgen/sandkakorna
 export const J16 = Math.max(1.0 + L(22), NAR('16')[1] + 0.2);
 { const r = RADER.find(x => x.id === '16'); r.ljud = r.ljud.map(l => l[0] === 'spinn förtjust' ? [l[0], J16 - 0.1] : l); }

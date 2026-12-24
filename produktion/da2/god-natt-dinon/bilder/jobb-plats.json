@@ -1,0 +1,17 @@
+{
+ "_": "Google Flow, Nano Banana 2.1, 16:9, 2 varianter, 0 krediter",
+ "boet-palmer": {
+  "prompt": "Children's picture book drawing in exactly the same soft wax crayon style as the two reference images: thick simple shapes, strong saturated colours, gentle depth, a thin slightly darker crayon outline. One compact group of plants on a plain pure white background: two stout palm trees with ringed warm brown trunks standing close together, one tall and one clearly shorter, with just a few very big broad leaves in fresh green and dark green, like the palm in the first image but without any fruit. At the foot of the trunks sits one low rounded mound of five or six very big, simple, rounded leaves in dark green and fresh green. Few big shapes, few details, no small leaves. The whole group is fully visible with white margin around it, seen straight from the front. No fruit, no flowers, no ground, no grass, no shadow on the ground, no characters, no text.",
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/palm-flow.jpg",
+   "produktion/da2/stenar-till-frukten/kritig/stenar-flow.jpg"
+  ]
+ },
+ "boet-blad": {
+  "bilder": [
+   "bilder/original/boet-palmer.jpg",
+   "produktion/da2/stenar-till-frukten/kritig/stenar-flow.jpg"
+  ],
+  "prompt": "Children's picture book drawing in exactly the same soft wax crayon style as the two reference images: thick simple shapes, strong saturated colours, gentle depth, a thin slightly darker crayon outline. One low wide bush of giant leaves on a plain pure white background, made of the same very big, simple, rounded leaves as the ones at the foot of the palm trees in the first image: seven or eight leaves fanning out from the ground, dark green ones behind and fresh green ones in front, each leaf with one single middle line. The bush is about twice as wide as it is tall, higher at the right side and lower at the left side. Few big shapes, few details, no small leaves. The whole bush is fully visible with white margin around it, seen straight from the front. No palm, no trunk, no fruit, no flowers, no ground, no grass, no shadow on the ground, no characters, no text."
+ }
+}

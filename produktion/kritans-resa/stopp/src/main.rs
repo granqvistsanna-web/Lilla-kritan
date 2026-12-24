@@ -15,8 +15,14 @@ fn main() -> ExitCode {
     if let Some(i) = ["salen", "raven", "valen", "isbjornen"].iter().position(|n| *n == val) { return kor(&kresa_stopp::isen::Isen::new(i)); }
     if val == "vagen-in-isen" { return kor(&kresa_stopp::isen::VagenInIsen::new()); }
     if val == "slut-isen" { let f = kresa_stopp::slut_isen::SlutIsen::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }   // 106 återblick och hej då, src/slut_isen.rs
-    // 107, src/djungeln.rs
-    if let Some(s) = match val.as_str() { "grodan" => Some(kresa_stopp::djungeln::GRODAN), "apan" => Some(kresa_stopp::djungeln::APAN), "sengangaren" => Some(kresa_stopp::djungeln::SENGANGAREN), "papegojan" => Some(kresa_stopp::djungeln::PAPEGOJAN), _ => None } { return kor(&StoppFilm::new(s, None)); }
+    if val == "slut-djungeln" { let f = kresa_stopp::slut_djungeln::SlutDjungeln::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }   // 107, src/slut_djungeln.rs
+    // 107, src/djungel.rs: stoppen hänger ihop, och vägen in (med GLID=1)
+    if let Some(i) = ["grodan", "apan", "sengangaren", "papegojan"].iter().position(|n| *n == val) { return kor(&kresa_stopp::djungel::Djungel::new(i)); }
+    // 110, src/flod.rs
+    if let Some(i) = ["strutsen", "noshorningen", "krokodilen", "flodhasten"].iter().position(|n| *n == val) { return kor(&kresa_stopp::flod::Flod::new(i)); }
+    if val == "slut-floden" { let f = kresa_stopp::slut_floden::SlutFloden::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
+    if val == "vagen-in-floden" { return kor(&kresa_stopp::flod::VagenInFloden::new()); }
+    if val == "vagen-in-djungeln" { return kor(&kresa_stopp::djungel::VagenInDjungeln::new()); }
     let mut giraffen = StoppFilm::new(GIRAFFEN, None);
     let mut lejonet = StoppFilm::new(LEJONET, Some(&giraffen));
     let mut zebran = StoppFilm::new(ZEBRAN, Some(&lejonet));
@@ -37,7 +43,7 @@ fn kor<V: Video + Send + Sync>(video: &V) -> ExitCode {
     let video = &kresa_savann::en::EnTid(video);   // EN_TID: språkversioner
     cli::new(video, RenderOptions { media: Some(&bilder), video_encoder_options: EncoderOptions { preferred_encoder: Some("libx264"),
         codec_params: Some(&[("crf", "20"), ("preset", "medium"), ("tune", "animation")]), ..Default::default() }, ..Default::default() })
-    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::MaxPerformance, ..Default::default() }).expect("skia renderer"))
+    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: if std::env::var("EN_KONTEXT").is_ok() { SkiaPipelineConcurrencyPolicy::OnePipeline } else { SkiaPipelineConcurrencyPolicy::MaxPerformance }, ..Default::default() }).expect("skia renderer"))
     .preview(fframes_native_player::cli_preview)
     .run()
 }

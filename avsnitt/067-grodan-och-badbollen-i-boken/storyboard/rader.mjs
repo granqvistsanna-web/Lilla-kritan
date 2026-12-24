@@ -10,7 +10,9 @@ export const UPPSKATTAD = false;
 // replikerna lika långt), och ord som bilden väntar på står i ORD (sv + en, mätta med whisper). PAUS_EN (0,6 s) läggs i uppslag.js rader().
 // DE: tyska (?de, DE=1): Mamas längder i rostdata-de.mjs (node verktyg/rostdata.mjs … --sprak de --mapp badbollen-i-boken), ORD mätta med whisper, 2026-12-15. EN är sann även för tyska.
 export const DE = typeof location !== 'undefined' ? new URLSearchParams(location.search).has('de') : process.env.DE === '1';
-export const EN = DE || (typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1');
+// PL: polska (?pl, PL=1): Julias längder i rostdata-pl.mjs (node verktyg/rostdata.mjs … --sprak pl --mapp badbollen-i-boken), 2026-12-24. EN är sann även för polska.
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || (typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1');
 const ROST_SV = [
   ['01-titta-en-bok', 1.86, 'Titta! En bok.'],
   ['02-sommar-i-boken', 1.59, 'Det är sommar i boken.'],
@@ -66,13 +68,15 @@ const ROST_SV = [
   ['52-hej-da-smultronen', 2.16, 'Hej då, smultronen!'],
   ['53-hej-da-grodan-vi-ses', 2.56, 'Och hej då, grodan! Vi ses!'],
 ];
-export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const L = n => ROST[n - 1][1];
 const LS = n => ROST_SV[n - 1][1];
 // ORD: s in i repliken där bilden väntar på ett ord (boken.js läser dem). sv mätt förut, en med whisper + silencedetect på Shannys filer (4/12).
 // puh (14, 21), propp (22), kasta: släppet (27), bar: små/röda/smultron (34) och glimtljuden där, stra (38), plopp (40–42), tillg/mums (44),
 // dig (45), dag (46), hejda: ankungen/badbollen/smultronen (50–52)
-export const ORD = DE   // de 2026-12-15: whisper -ml 1 + silencedetect −32 dB på Mamas filer (pff, Stöpsel, weg, kleine/rote/Erdbeeren, Grashalm/Frosch, plopp, eine/Mjam, dich, Sommertag, Ente/Wasserball/Erdbeeren)
+export const ORD = PL   // pl 2026-12-24: silencedetect −35 dB + whisper -ml 1 på Julias filer (puf, zatyczkę, rzucamy, Małe/czerwone/poziomki, trawka/żabko, pyk, jedna/Mniam, ciebie, dzień, kaczuszko/piłko/poziomki)
+  ? { puh: [1.60, 2.41], propp: 0.66, kasta: 1.31, bar: [0.98, 1.51, 2.02], barljud: [0.88, 1.41, 1.92], stra: [0.50, 1.94], plopp: [1.41, 1.35, 1.64], tillg: 0.15, mums: 1.46, dig: 1.45, dag: 1.5, hejda: [0.36, 0.40, 0.36] }
+  : DE   // de 2026-12-15: whisper -ml 1 + silencedetect −32 dB på Mamas filer (pff, Stöpsel, weg, kleine/rote/Erdbeeren, Grashalm/Frosch, plopp, eine/Mjam, dich, Sommertag, Ente/Wasserball/Erdbeeren)
   ? { puh: [1.47, 2.15], propp: 1.05, kasta: 2.45, bar: [0.85, 1.2, 1.75], barljud: [0.65, 1.0, 1.55], stra: [1.16, 2.15], plopp: [1.32, 1.41, 1.42], tillg: 0.25, mums: 1.68, dig: 1.58, dag: 1.2, hejda: [0.71, 0.44, 0.72] }   // hejda mätt om 2026-12-18 (nya tagningar 49–53)
   : EN
   ? { puh: [1.73, 2.59], propp: 1.05, kasta: 2.16, bar: [2.01, 2.52, 2.95], barljud: [1.8, 2.3, 2.75], stra: [2.2, 3.3], plopp: [1.56, 1.58, 1.84], tillg: 0.3, mums: 1.77, dig: 1.37, dag: 1.48, hejda: [0.7, 0.85, 0.5] }

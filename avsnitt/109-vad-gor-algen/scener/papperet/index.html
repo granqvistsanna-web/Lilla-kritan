@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>109 Vad gör älgen? – papperet (grind 6)</title>
+<!-- Scenen till 109 Vad gör älgen? (Kritans ord på papperet): benvitt papper, tunn marklinje, älgen gör nio saker och ett klistermärke slås upp per ord.
+     Tre lager med samma kamera: älgens riggsida (alg.js: världen, sakerna, älgen, kameran), kaninens riggsida (kanin.js: kaninen, spaden, sandhögarna)
+     och den här sidan (titeln, klistermärkena, arket). Riggarna körs i var sin iframe, eftersom de två riggsidorna har samma namn på allt.
+     Tiderna och rösten (assets/ljud/roster/vad-gor-algen/) kommer ur rader.json: node bygg-rader.mjs.
+     Filmen ritas i fframes (../../fframes/, Rust). Den här sidan är rörelsernas källa: ../../fframes/exportera.mjs öppnar den och sparar
+     varje bildrutas ansikte, pose, plats, kamera och märken som tal (window.data), och ljudlistan (window.LJUD). Rörelser och tider ändras här.
+     ../render.mjs kan fortfarande ta stillbilder ur sidan (node ../render.mjs . 34 62), som facit att jämföra Rust-bilden med. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=block">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#FAF8F2}
+#textur{position:absolute;inset:0;background:url(/verktyg/papper-textur.png) 0 0/100vw;opacity:.3;mix-blend-mode:soft-light}
+iframe,#over{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}</style>
+<script src="/verktyg/kritan-ritar.js"></script><script src="/verktyg/klistermarke.js"></script></head><body>
+<div id="textur"></div>
+<iframe id="alg" src="/assets/karaktarer/algen-ella/premium/uttryck.html?bara=neutral&pose=neutral"></iframe>
+<iframe id="kanin" src="/assets/karaktarer/kaninen-kanel/premium/uttryck.html?bara=neutral&pose=neutral"></iframe>
+<svg id="over" viewBox="0 0 1920 1080"><defs>
+  <filter id="krita" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.1" result="m"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d"/><feComposite in="d" in2="m" operator="in"/></filter></defs>
+  <text id="titel" x="960" y="580" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold" font-weight="600" font-size="170" fill="#8A5E3F" filter="url(#krita)" opacity="0">Vad gör älgen?</text>
+  <g id="marken"></g></svg>
+<script>
+const $ = id => document.getElementById(id), HAR = location.pathname.replace(/[^/]*$/, ''), mjuk = k => k * k * (3 - 2 * k), e = (x, a, b) => mjuk(Math.max(0, Math.min(1, (x - a) / (b - a))));
+// Världen: marken på y 900, en plats per sak, långt isär på samma papper (animatikens platser, 1000 px längre bort så att äpplet inte syns medan älgen går)
+window.S = { apple: 3600, kana: 7400, gunga: 11200, sand: 14600, slut: 18400 };
+window.HOPP37 = [0.7, 2.6];   // rad 37: älgen och kaninen lämnar marken samtidigt (s in i raden), 1 s i luften
+const ren = s => s.normalize('NFD').replace(/[^a-z]/g, ''), BILD = o => `${HAR}../../storyboard/kort/marke-${ren(o)}.png`;
+// Märket i filmen: [ord, x, y, d, s in i raden då det landar (på ordet)]
+const MARKE1 = { '04': ['går', 1440, 235, 340, 1.06], '08': ['äter', 1440, 235, 340, 1.09], '14': ['klättrar', 1040, 200, 340, 0.42], '18': ['åker', 960, 220, 340, 1.09], '23': ['gungar', 1690, 240, 340, 1.05],
+  '30': ['gräver', 640, 250, 340, 0.42], '35': ['hoppar', 1620, 220, 300, 1.07], '40': ['gäspar', 1440, 235, 340, 1.04], '46': ['sover', 1400, 260, 340, 0.42] };
+let A, K, D, RADER, forra = '';
+MARKE.BILD = 0.98;   // märkets bild är redan rund
+// Märkena i en bildruta som en lista av klistermarke()-val (tid, plats, bild …); dy flyttar arket med papperet
+function marken(r, s, t, ut) { const m = MARKE1[r.id], ORD = Object.keys(D.MARKEN);
+  if (m) return [{ tid: s, dy: 0, x: m[1], y: m[2], d: m[3], t0: m[4], t1: r.d, ord: m[0], ...D.MARKEN[m[0]], gnistor: m[0] !== 'sover' }];
+  if (+r.id < 49) return [];
+  // klistermärkesarket: fem över fyra, faller in i rad 49 och sitter på papperet (följer med när kameran glider); ett i taget studsar till på sitt ord
+  const ta = t - RADER.find(q => q.id === '49').t, nr = +r.id - 50, stor = nr >= 0 && nr < 9 ? e(s, 0.3, 0.45) * (1 - e(s, 1.05, 1.3)) : 0;
+  return ORD.map((o, i) => ({ tid: ta, dy: -ut.arkDy, x: i < 5 ? 960 + (i - 2) * 350 : 960 + (i - 6.5) * 350, y: i < 5 ? 300 : 760, d: 300 + (i === nr ? 72 * stor : 0), t0: 0.5 + 0.22 * i, t1: 1e9, ord: o, ...D.MARKEN[o], gnistor: true, overst: i === nr }))
+    .sort((a, b) => (a.overst ? 1 : 0) - (b.overst ? 1 : 0)); }
+const titel = (r, s) => r.id === '00' ? e(s, 0.3, 0.7) * (1 - e(s, 2.6, 3.0)) : 0;
+function over(r, s, t, ut) { $('titel').setAttribute('opacity', titel(r, s));
+  $('marken').innerHTML = marken(r, s, t, ut).map(m => `<g transform="translate(0 ${m.dy.toFixed(1)})">${klistermarke(m.tid, { ...m, bild: BILD(m.ord) })}</g>`).join(''); }
+const radVid = t => { let i = RADER.length - 1; while (RADER[i].t > t + 1e-9) i--; return RADER[i]; };
+// en bildruta som tal, för fframes (../../fframes/exportera.mjs)
+window.data = t => { const r = radVid(t), s = t - r.t, a = A.data(t), k = K.data(t, a.kam); return { t, rad: r.id, alg: a, kanin: k, titel: titel(r, s), marken: marken(r, s, t, { arkDy: a.ark }) }; };
+window.seek = async t => { t = Math.max(0, Math.min(D.LANGD - 0.001, t)); let i = RADER.length - 1; while (RADER[i].t > t + 1e-9) i--;
+  const r = RADER[i], s = t - r.t, ut = A.bild(t); K.bild(t, ut.kam); over(r, s, t, ut);
+  if (ut.nyckel !== forra) { forra = ut.nyckel; await new Promise(k => requestAnimationFrame(() => requestAnimationFrame(k))); } };   // ny figur eller nytt klipp: låt bilden målas
+window.ready = (async () => {
+  D = await (await fetch('rader.json')).json(); RADER = window.RADER = D.RADER; window.DURATION = D.LANGD;
+  const laddad = id => new Promise(ok => { const f = $(id), klar = () => f.contentWindow.figur && f.contentDocument.readyState === 'complete' ? ok() : setTimeout(klar, 50); klar(); });
+  const lagg = (id, fil) => new Promise((ok, fel) => { const d = $(id).contentDocument, s = d.createElement('script'); s.src = HAR + fil; s.onload = ok; s.onerror = () => fel(new Error('saknas ' + fil)); d.body.append(s); });
+  await laddad('alg'); await laddad('kanin'); await lagg('alg', 'alg.js'); await lagg('kanin', 'kanin.js'); A = $('alg').contentWindow; K = $('kanin').contentWindow;
+  // effekterna: radernas listor med alg.js ändringar, plus stegen och hoppen som räknas ur rörelsen
+  window.LJUD = [...D.LJUD, ...A.EFFEKTER().map(([f, t, v = 0.4, langd]) => { if (!D.TOPP[f]) throw new Error('ljudet saknas: ' + f);
+    return { fil: `assets/ljud/effekter/${f}.m4a`, t: +t.toFixed(3), vol: +(v * D.TOPP[f] / 0.4).toFixed(3), ...(langd ? { langd } : {}) }; })];
+  const bilder = [document, A.document, K.document].flatMap(d => [...d.querySelectorAll('image')].map(i => new URL(i.getAttribute('href'), d.baseURI).href)).concat(Object.keys(D.MARKEN).map(BILD));
+  await Promise.all([...new Set(bilder)].map(u => { const im = new Image(); im.src = u; return im.decode().catch(() => console.error('saknas ' + u)); }));
+  await document.fonts.load('600 170px Fredoka', 'Vad gör älgen?'); await document.fonts.ready; await window.seek(0);
+})();
+</script></body></html>

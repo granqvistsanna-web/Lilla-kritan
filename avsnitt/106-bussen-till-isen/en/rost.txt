@@ -1,0 +1,62 @@
+01-bussen-pa-isen  [happy] Look! The bus made it to the North Pole!
+02-hej-nallen  [warm] And there's the teddy bear! Hello, teddy bear!
+03-vem-bor-pa-isen  [curious] Who lives at the North Pole?
+04-nu-aker-vi  [cheerful] Here we go!
+05-vem-ar-det  [curious] Oh! Who's that?
+06-en-sal  [happy] A seal!
+07-salen-glider  [playful] Whee! The seal is sliding on its tummy!
+08-vad-sot-salen-ar  [warm] Aww, what a cute seal! It can swim in the water and rest on the ice.
+09-hej-da-salen  [happy] Bye, seal!
+10-nu-aker-vi-2  [cheerful] Off we go again!
+11-vem-ar-det-2  [curious] Hmm… who's hiding over there?
+12-en-vit-rav  [happy] A white fox!
+12b-raven-fryser-inte  [warm] Is the fox chilly? Nope! Its fur is thick and warm.
+13-raven-dyker  [surprised] Whoa! The fox jumped right into the snow!
+14-nallen-hoppar  [laughs] Ha-ha! That made the teddy bear jump!
+15-hej-da-raven  [happy] Bye, fox!
+16-nu-aker-vi-3  [cheerful] Roll along, little bus!
+28-dar-ar-havet  [happy] Look! There's the ocean!
+29-vatten-vem-ar-det  [curious] Oh, water! Who's that?
+30-en-val  [happy] A whale!
+31-valen-blaser-fakta  [surprised] Wow, look at the whale blow! It breathes through a little hole, right on top.
+32-nallen-blaser  [laughs] Now the teddy bear is blowing on the window!
+33-hej-da-valen  [happy] Bye, whale!
+34-nu-aker-vi-5  [cheerful] Let's go a little farther!
+17a-bussen-tar-paus  [warm] Time for a little break.
+17b-vill-du-fika  [curious] Let's find out more about the North Pole! And how about a snack, teddy bear?
+17c-ja-vad-kul  [happy] Yay, snack time!
+26b-nallen-dricker-varm-mjolk  [warm] Mmm! The teddy bear is drinking warm milk.
+17-kritan-ritar  [warm] Look, the crayon is drawing something.
+18-vad-blir-det  [curious] Hmm… what's it going to be?
+19-en-snoflinga  [happy] A snowflake!
+20-snon-ar-kall  [warm] Brrr! Snow is cold.
+21-vad-blir-det-nu  [curious] And what's this one going to be?
+22-ett-isberg  [happy] An iceberg!
+23-isberget-ar-stort  [warm] Whoa, it's so big! Way up high!
+24-och-vad-blir-det-nu  [curious] One more! Can you guess?
+25-ett-isflak  [happy] Floating ice!
+26-har-vilar-salen  [warm] This is where the seal takes a rest.
+27a-tack-kritan  [warm] Thank you, crayon!
+27-nu-aker-vi-4  [cheerful] All aboard! Here we go!
+35-nu-snoar-det  [happy] Look! It's snowing!
+36-en-nos-vem-ar-det  [curious] A nose! Who's that?
+37-en-isbjorn  [happy] A polar bear!
+38-precis-som-nallen  [warm] A bear, just like the teddy bear!
+39-isbjornen-nosen  [curious] The polar bear puts its nose right on the window.
+40-nos-mot-nos  [chuckles] And the teddy bear does too! Nose to nose!
+41-hej-da-isbjornen  [happy] Bye, polar bear!
+42-nu-aker-vi-6  [cheerful] We're almost there!
+43-vad-mycket-vi-sett  [happy] Wow, look at everything we saw!
+44-salen  [happy] The seal.
+45-raven  [happy] The fox.
+46-valen  [happy] The whale.
+47-isbjornen  [happy] The polar bear.
+48-snon  [warm] The snow.
+49-isberget  [warm] The iceberg.
+50-och-isflaket  [warm] And the floating ice.
+51-framme  [happy] We're here! At the great big iceberg!
+52-tack-bussen  [warm] Thank you, bus!
+53-vilken-fin-resa  [happy] Oh, what a fun ride!
+54-da-sager-vi-hej-da  [warm] Let's say goodbye.
+55-hej-da-isen  [happy] Bye, North Pole!
+56-hej-da-nallen  [happy] And bye-bye, teddy bear! See you soon!

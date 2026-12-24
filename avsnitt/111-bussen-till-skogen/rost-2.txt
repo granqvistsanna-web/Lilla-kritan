@@ -1,0 +1,16 @@
+05-vem-ar-det  [curious] Oj! Vem är det där?
+06-en-alg  [happy] En älg!
+07-storst-i-skogen  [warm] Den är störst i hela skogen!
+08-algen-skakar  [warm] Älgen skakar på huvudet.
+09-nallen-skakar  [laughs] Nallen skakar också på huvudet!
+09b-en-liten-hare  [surprised] Oj, en liten hare!
+09c-haren-skakar  [laughs] Haren skakar också på huvudet!
+10-hej-da-algen-och-haren  [happy] Hej då, älgen! Hej då, haren!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-taggar-vem-ar-det  [curious] Hm … taggar! Vem är det där?
+13-en-igelkott  [happy] En igelkott!
+14-igelkotten-blir-en-boll  [surprised] Oj! Igelkotten blir en boll.
+15-dar-ar-nosen  [playful] Titta, där är nosen!
+16-nallen-kurar-ihop-sig  [chuckles] Nallen kurar ihop sig!
+17-hej-da-igelkotten  [happy] Hej då, igelkotten!
+18-bussen-rullar-igen  [cheerful] Bussen rullar igen!

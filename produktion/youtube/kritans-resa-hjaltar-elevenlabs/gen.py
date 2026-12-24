@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Hjältebilder för Kritans resa via ElevenLabs API (Nano Banana 2, ca 250 krediter per bild).
-python3 gen.py <jobb.json> <utmapp> <id> [id …]   jobb.json: {id: {"prompt": …, "bilder": [sökväg från repots rot, …], "format": "1:1" (annars 16:9)}}
+python3 gen.py <jobb.json> <utmapp> <id> [id …]   jobb.json: {id: {"prompt": …, "bilder": [sökväg från repots rot, …], "format": "1:1" (annars 16:9), "upplosning": "2K" (annars 1K; 2K kostar 1 530 krediter per bild mot ca 250, mätt 2026-12-24)}}
 Nyckeln läses ur ELEVENLABS_API_KEY. Hoppar över id som redan har en bild, så att inget betalas två gånger."""
 import base64, io, json, os, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
@@ -26,7 +26,7 @@ def kor(id):
     if os.path.exists(fil): return f'{id}: finns redan'
     t = time.time(); j = jobb[id]
     try:
-        g = anrop(URL, {'model_id': 'gemini-3.1-flash-image', 'prompt': j['prompt'], 'aspect_ratio': j.get('format', '16:9'), 'resolution': '1K', 'images': [ref(p) for p in j['bilder']]})['id']
+        g = anrop(URL, {'model_id': 'gemini-3.1-flash-image', 'prompt': j['prompt'], 'aspect_ratio': j.get('format', '16:9'), 'resolution': j.get('upplosning', '1K'), 'images': [ref(p) for p in j['bilder']]})['id']
         while (r := anrop(f'{URL}/{g}'))['status'] in ('pending', 'generating'):
             if time.time() - t > 300: return f'{id}: väntar fortfarande, generation {g}'
             time.sleep(3)

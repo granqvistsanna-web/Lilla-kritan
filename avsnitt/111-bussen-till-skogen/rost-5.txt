@@ -1,0 +1,14 @@
+49-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+50-algen-och-haren  [warm] Älgen och haren.
+51-igelkotten  [warm] Igelkotten.
+52-ugglan  [warm] Ugglan.
+53-ekorren  [warm] Ekorren.
+54-stubben  [warm] Stubben.
+55-blabaren  [warm] Blåbären.
+56-och-lovhogen  [happy] Och lövhögen.
+57-framme-vid-granen  [happy] Nu är bussen framme, vid den höga granen!
+58-tack-bussen  [cheerful] Tack, bussen!
+59-fin-resa  [warm] Åh, vilken fin resa!
+60-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+61-hej-da-skogen  [happy] Hej då, skogen!
+62-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

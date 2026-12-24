@@ -41,7 +41,6 @@
 41-dags-att-saga-hej-da  [warm] No to robimy pa, pa!
 42-hej-da-molnet  [warm] Pa, pa, chmurko! Pa, pa, słoneczko!
 43-hej-da-mullvaden  [warm] Pa, pa, marchewko! Pa, pa, kreciku!
-44-hej-da-kritan  [warm] Pa, pa, kredko! Dziękujemy za pomoc!
 45-hej-da-musen  [warm] Pa, pa, myszko!
 46-vi-ses-snart  [warm] Do zobaczenia!
 47-en-spade  [happy] Patrz, łopatka! Kopiemy?

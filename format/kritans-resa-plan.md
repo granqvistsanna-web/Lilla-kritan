@@ -9,8 +9,9 @@ Förslag från Claude 2026-12-22, utökat 2026-12-23 med **skogen** och **öknen
 | [104 savannen](../avsnitt/104-bussen-till-savannen/manus.md) | godkänd, föreslagen till YouTube 6 januari |
 | [106 Nordpolen](../avsnitt/106-bussen-till-isen/manus.md) | godkänd 23/12, småändringar efteråt väntar på Sanna |
 | [108 bondgården](../avsnitt/108-bussen-till-bondgarden/manus.md) | förhandsvisning klar, väntar på Sanna |
-| [107 djungeln](../avsnitt/107-bussen-till-djungeln/manus.md) | stoppen godkända, ljud och hopsättning kvar. |
+| [107 djungeln](../avsnitt/107-bussen-till-djungeln/manus.md) | förhandsvisning klar (4:41), väntar på Sanna |
 | [110 floden](../avsnitt/110-bussen-till-floden/manus.md) | manus godkänt 23/12, krokodilen görs först |
+| [111 skogen](../avsnitt/111-bussen-till-skogen/manus.md) | manus godkänt 24/12, djuren görs först |
 
 De fyra första blir mixen [Resa med bussen](../produktion/youtube/mix/resa-mix/plan.md). Resorna nedan blir **resemix 2**.
 
@@ -64,6 +65,8 @@ Vald av Sanna 2026-12-23. Manuset är [110](../avsnitt/110-bussen-till-floden/ma
 ---
 
 ## 2 · Bussen till skogen
+
+Manuset är [111](../avsnitt/111-bussen-till-skogen/manus.md) (godkänt 2026-12-24) och gäller före tabellerna här. Ändrat: stubben med mossa i stället för mossan, ugglan blundar med båda ögonen på en gång, och en liten hare är med i älgens stopp.
 
 Den svenska skogen på sensommaren: höga granar, mjuk mossa, varmt eftermiddagsljus mellan stammarna. Aldrig mörkt eller tätt. Räven är inte med (den vita räven finns i 106), och inte björnen heller, för björnen som möter nallen är Nordpolens ögonblick.
 

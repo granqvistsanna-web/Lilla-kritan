@@ -1,0 +1,111 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "horn-bort",
+  "svans",
+  "ben-3",
+  "ben-1",
+  "body",
+  "ben-4",
+  "ben-2",
+  "ora",
+  "huvud",
+  "horn"
+ ],
+ "kopplad": {
+  "horn": "huvud",
+  "horn-bort": "huvud",
+  "ora": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "body": {
+   "fil": "cut/alg-body.png",
+   "vridpunkt": [
+    604,
+    610
+   ]
+  },
+  "huvud": {
+   "fil": "cut/alg-huvud.png",
+   "vridpunkt": [
+    362,
+    586
+   ]
+  },
+  "horn": {
+   "fil": "cut/alg-horn.png",
+   "vridpunkt": [
+    348,
+    482
+   ]
+  },
+  "horn-bort": {
+   "fil": "cut/alg-horn-bort.png",
+   "vridpunkt": [
+    245,
+    469
+   ]
+  },
+  "ora": {
+   "fil": "cut/alg-ora.png",
+   "vridpunkt": [
+    409,
+    536
+   ]
+  },
+  "svans": {
+   "fil": "cut/alg-svans.png",
+   "vridpunkt": [
+    893,
+    559
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/alg-ben-2.png",
+   "vridpunkt": [
+    515,
+    658
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/alg-ben-1.png",
+   "vridpunkt": [
+    443,
+    658
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/alg-ben-4.png",
+   "vridpunkt": [
+    813,
+    631
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/alg-ben-3.png",
+   "vridpunkt": [
+    754,
+    622
+   ]
+  }
+ },
+ "oga": [
+  [
+   268,
+   538,
+   17
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

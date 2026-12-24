@@ -13,7 +13,7 @@ Idé: Sanna 2026-12-23 (*"simpler approach"*, *"clean off white paper bg"*, *"ki
 | 3 · Röst | inspelad 2026-12-23 (Eleven v4, Malin, hela manuset i en tagning, 84,4 s), delad i 59 filer i `assets/ljud/roster/vad-gor-algen/`, 80,2 s tal. Whisper och en fonemmodell: rätt ord i alla, ä-orden uttalas rätt (whisper skriver *Jesper* för *gäspar*, ljuden är rätt: *jespar*). Ingen fil börjar eller slutar mitt i ett ord. **Omgjorda med grannraderna:** 21 och 31 (otydliga i tagningen), 42 och 58 (nästan viskade). Tretton svaga rader är höjda 0,4–6 dB. Ingen har lyssnat: 57 *Gäspar.* är fortfarande luftig. **Väntar på Sanna** | `produktion/ljud-original/roster/vad-gor-algen/` (`tagning-1.mp3`, `omtagningar/`, `ersatta/`), [`ljud/provlyssna-109-rost.m4a`](ljud/provlyssna-109-rost.m4a) (2:19) |
 | 4 · Ljud | genomgången 2026-12-23: **allt finns i ljudbanken, inga nya ljud**. Bytt ur första förslaget: `brum` (är bussens motor) → `brum-gullig-4b`, `gaspning-1` (tyst fil) → `gaspning-2`, `brum-glad-1`, `-3`, `-5` och `-6` (säger *hello* och *hej*) → bara `-2` och `-4`, `kanin-gullig` → bara `-2` och `-3b` (aldrig `kanin-hej`, `kanin-hejda`), `steg` på stegen → `tra-knarr`. **Musik (förslag):** `gissa-ljudet/glad/gissa-glad-plockig.m4a` lågt under hela filmen (4:13, 76 BPM, räcker utan skarv), halverad när älgen sover. **Väntar på Sanna** | kolumnen *Ljud* under Rader |
 | 5 · Animatik | ✅ godkänd av Sanna 2026-12-23 (*"Godkänn animatiken"*). Byggd 2026-12-23, 3:41, 65 rader och 279 stillbilder ur riggarna, med Malin, ljuden och musiken (ca 18 dB under rösten). På feedbacksidan: [animatik 1](https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/109-1223-1321.mp4). Att veta inför grind 6: *gäspar* är en ny pose av delar som redan finns, sandhögen är lånad från 103, märkena har fem pastellfärger (gult, persika, mint, ljusblått, lila), äpplet ligger framför älgen så att den går fram till det. | [`storyboard/`](storyboard/storyboard.md) (`rader.mjs`, `bygg.mjs --animatik`, `animatik.mp4`, [`kontaktark.jpg`](storyboard/kontaktark.jpg)) |
-| 6 · Scenen | – | – |
+| 6 · Scenen | byggd 2026-12-24 i **fframes** (Sanna: *"frrames"*), 3:52. **Väntar på Sanna** (förhandsvisning på feedbacksidan). Se *Scenen* nedan | [`fframes/`](fframes/) (Rust: `src/video.rs`, `src/kanin.rs`, älgen i `produktion/fframes-bok/src/ella.rs`), [`scener/papperet/`](scener/papperet/) (rörelserna: `alg.js`, `kanin.js`, `andra.mjs`) |
 
 ## Kort
 
@@ -28,7 +28,7 @@ Idé: Sanna 2026-12-23 (*"simpler approach"*, *"clean off white paper bg"*, *"ki
 | **Felgissningar (3)** | *Äter älgen?* (klättrar), *Gungar kaninen?* (gräver), *Hoppar älgen?* (sover). Varje felord har filmen redan lärt ut |
 | **Klistermärken (9)** | djuret i handlingen, en stillbild ur riggen per ord |
 | **Musik** | ingen ny. Förslag: `gissa-glad-plockig` lågt under (grind 4) |
-| **Längd** | 3:41 före prenumerera-kortet och outrot, räknat ur röstfilerna (se *Längden*) |
+| **Längd** | 3:52 före prenumerera-kortet och outrot (animatiken 3:41, se *Längden*) |
 
 ## Saker på papperet
 
@@ -120,6 +120,17 @@ Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → 
 | 59 | Kameran glider ner till älgen som sover | Hej då, älgen. Vi ses! | `snark-katt` |
 | – | Prenumerera-kortet, outrot | – | – |
 
+## Scenen (grind 6)
+
+**Så är den byggd.** Bilden ritas i fframes (Rust): papperet, marklinjen och tuvorna, sakerna, älgen, kaninen, kameran, titeln, märkena och ljudet. Älgens och kaninens riggar är flyttade till Rust och provade mot riggsidorna bild för bild (älgen 99 fall, medelfel 0,02 av 255; kaninen 37 fall, 0,09). **Rörelserna räknas ännu i riggsidorna**: `scener/papperet/` (alg.js och kanin.js körs inne i älgens och kaninens `uttryck.html`) räknar ansikte, pose, plats och kamera för varje bildruta, `fframes/exportera.mjs` sparar dem som tal (`fframes/data/lagen.json`, 16 MB, inte i git) och Rust ritar. Ändras en rörelse: ändra i alg.js/kanin.js, kör `node avsnitt/109-vad-gor-algen/fframes/exportera.mjs` och rendera om (`cd fframes && bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../scener/papperet/papperet.mp4`, ca 4 min).
+
+**Skillnader mot animatiken:**
+
+- **3:52** (231,9 s) i stället för 3:41. Sju rader är längre så att rörelsen hinner klart (`scener/papperet/andra.mjs`): 01 (går in) 6,5 s, 06s (går till äpplet) 6,8 s, 07 5,6 s, 10s (klappar magen) 6,4 s, 21s (hoppar av kanan) 7,7 s, 25s (går till sandlådan) 7,1 s, 39 (går och blir trött) 5,6 s med Malin 2,5 s in.
+- Platserna ligger 1000 px längre isär, så att nästa sak inte syns medan älgen går.
+- Älgen äter upp hela äpplet (tre tuggor), sandlådan och sandhögarna står kvar, älgen står bredvid lådan och gräver i den efter ett klipp, kaninen hoppar i takt med älgen.
+- Stegen och hoppens ljud räknas ur rörelsen (foten i marken), övriga ljud är animatikens.
+
 ## Avvikelser från receptet
 
 - **Älgen vinkar inte i slutet.** Den sover, så hej då sägs lugnt över den sovande älgen. Det ger ett lugnt slut i stället för ett uppvaknande.
@@ -127,7 +138,7 @@ Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → 
 
 ## Längden
 
-**3:41** (220,9 s) före prenumerera-kortet och outrot, räknat ur de 59 röstfilerna (80,2 s tal) och pauserna i animatiken: början 12,2 s, går 16,7 s, äter 17,4 s, klättrar 18,4 s, åker 23,5 s, gungar 18,4 s, gräver 28,7 s, hoppar 19,4 s, gäspar 14,0 s, sover 20,4 s, arket 26,3 s, hej då 5,4 s. Uppskattningen före inspelningen var ca 3:40.
+**Scenen (grind 6) är 3:52** (231,9 s), se *Scenen*. Animatiken var **3:41** (220,9 s) före prenumerera-kortet och outrot, räknat ur de 59 röstfilerna (80,2 s tal) och pauserna i animatiken: början 12,2 s, går 16,7 s, äter 17,4 s, klättrar 18,4 s, åker 23,5 s, gungar 18,4 s, gräver 28,7 s, hoppar 19,4 s, gäspar 14,0 s, sover 20,4 s, arket 26,3 s, hej då 5,4 s. Uppskattningen före inspelningen var ca 3:40.
 
 ## Gissa, lära, lugnt
 

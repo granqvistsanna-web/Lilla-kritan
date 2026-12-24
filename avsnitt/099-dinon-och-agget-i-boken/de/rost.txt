@@ -1,0 +1,55 @@
+02-stora-blad  [happy] Schau mal! Große grüne Blätter und ein blauer See!
+03-ritar-nagot-runt  [curious] Der Malstift malt was Rundes. Was wird das wohl?
+04-ett-agg  [happy] Ein Ei! Ein großes Ei mit Punkten!
+05a-vem-kommer  [curious] Raschel, raschel. Wer ist denn da im Busch?
+05-oj-titta-lila-dinon  [happy] Oh, schau mal! Der lila Dino! Hallo, lila Dino!
+05b-ser-forvanad-ut  [surprised] Huch! Wo kommt denn das Ei her?
+07-agget-rullar  [surprised] Oje! Das Ei rollt weg!
+07b-puh  [happy] Puh! Gut gefangen!
+07c-hjalpa-agget-hem  [curious] Bringst du das Ei nach Hause, lila Dino?
+07d-vill-hjalpa  [happy] Juhu! Wir helfen dem Ei!
+08-var-hor-agget-hemma  [curious] Wo ist das Ei denn zu Hause? Siehst du ein Nest?
+09-dar-ar-boet  [happy] Da! Ein Nest! Drüben, auf der anderen Seite!
+10-kan-du-simma  [curious] Kannst du schwimmen, lila Dino?
+10b-kan-inte-simma  [warm] Du kannst nicht schwimmen? Macht nichts!
+10c-kan-du-hoppa  [playful] Aber vielleicht kannst du springen! Wie weit springst du?
+10d-inte-langt  [warm] Hm. Das war nicht so weit.
+10e-vad-ska-vi-gora  [curious] Was machen wir jetzt? Wie kommt das Ei zum Nest?
+11-ritar-nagot-langt  [curious] Der Malstift malt was Langes. Weißt du schon, was das wird?
+12-en-bro  [happy] Eine Brücke! Bitte schön, lila Dino!
+13-tack-kritan  [happy] Danke, lieber Malstift!
+14-rulla-rulla  [playful] Rollen, rollen… schön langsam.
+14b-nastan  [surprised] Huch! Das war knapp!
+15-framme  [happy] Geschafft! Das Ei ist zu Hause im Nest!
+16-sa-manga-agg  [surprised] Oh! So viele Eier!
+17-agget-ror-sig  [surprised] Schau mal! Das Ei wackelt!
+18-hor-du  [curious] Hörst du das? Wer ist denn da drin?
+18b-ett-litet-oga  [curious] Da guckt ein kleines Auge raus!
+19-en-dinosaurieunge  [happy] Ein Dinobaby! Hallo, kleiner Dino!
+20-en-till  [surprised] Oh! Noch eins!
+21-alla-ror-sig  [surprised] Huch! Jetzt wackeln alle Eier!
+22-dinosaurieungar  [warm] Oh, so viele Dinobabys! Wie süß!
+23-hur-manga  [curious] Wie viele sind es denn?
+24-fem-sma  [happy] Eins, zwei, drei, vier, fünf! Fünf kleine Dinos!
+25-foljer-lila-dinon  [playful] Und alle hinterher! Hopp, hopp, hopp!
+25b-tror-de-mamma  [playful] Denken die Kleinen, der lila Dino ist ihre Mama?
+25c-en-kompis  [warm] Nein, nein! Der lila Dino ist ein Freund!
+26a-vad-ater-de  [curious] Oh, die Kleinen haben Hunger! Was fressen denn kleine Dinos?
+26b-vill-inte-ha-sten  [playful] Einen Stein? Nein, danke! Steine schmecken nicht!
+26c-hogt-upp  [happy] Schau mal! Grüne Blätter, hoch oben im Baum!
+26d-kan-du-na  [curious] Kommst du an die Blätter ran, lila Dino?
+26d2-for-hogt  [warm] Oh nein. Zu hoch!
+26e-vem-nar-sa-hogt  [curious] Wer ist denn groß genug? Wo ist die Mama?
+26f-vem-kommer  [curious] Hör mal! Wer kommt denn da?
+26g-en-stor-fot  [surprised] Huch! So ein großer Fuß!
+26h-det-ar-mamma  [warm] Die Mama ist da! Hallo, Mama!
+26i-mamma-nar  [happy] Die Mama kommt an die Blätter ran!
+26j-mums-bladen  [playful] Mampf, mampf! Leckere grüne Blätter!
+26k-mamma-ar-glad  [warm] Die Mama freut sich! Du hast das Ei nach Hause gebracht, lila Dino!
+27-ska-de-sova  [curious] Oh, die Kleinen sind ja müde! Ist jetzt Schlafenszeit, Mama?
+28-bra-ide  [warm] Ja! Gute Nacht, ihr Kleinen! Schlaft schön!
+29-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+30-hej-da-bron-boet  [warm] Tschüss, Brücke! Tschüss, Nest!
+31-hej-da-sma-dinosaurier  [warm] Tschüss, ihr kleinen Dinos!
+31b-hej-da-mamma  [warm] Tschüss, Mama!
+32-hej-da-lila-dinon  [happy] Tschüss, lila Dino! Bis bald!

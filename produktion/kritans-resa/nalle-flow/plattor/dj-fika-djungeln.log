@@ -1,0 +1,22 @@
+groda vem 5.35 kliv 7.47-8.77 pop 10.17 handl 12.51 k2 15.82 harm 16.12 k3 20.25 nick 20.75 hejda 21.35 tut 22.97 slut 29.50 rull 12.41-20.45
+stoppet före: djurets högerkant i fönstret vid start -6 (ska vara < 0)
+apa vem 5.35 kliv 8.74-11.14 pop 11.44 handl 13.76 k2 16.81 harm 17.11 k3 21.21 nick 21.71 hejda 22.31 tut 23.88 slut 30.44 rull 13.66-21.41
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+sengangare vem 5.35 kliv 8.57-11.17 pop 11.27 handl 13.90 k2 18.80 harm 19.10 k3 24.19 nick 24.69 hejda 25.29 tut 27.40 slut 34.04 rull 13.80-24.01
+stoppet före: djurets högerkant i fönstret vid start -1282 (ska vara < 0)
+papegoja vem 5.35 kliv 8.11-10.51 pop 10.81 handl 13.33 k2 22.06 harm 22.36 k3 26.21 nick 26.71 hejda 27.31 tut 29.15 slut 35.77 rull 13.23-21.66
+grodaliten vem 5.35 kliv 7.47-8.77 pop 10.17 handl 12.51 k2 15.82 harm 16.12 k3 20.25 nick 20.75 hejda 21.35 tut 22.97 slut 29.50 rull 12.41-20.45
+rendering 2279 frames
+frames 228/2279 (10%) 1.7s
+frames 456/2279 (20%) 3.2s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 684/2279 (30%) 4.4s
+frames 912/2279 (40%) 6.9s
+frames 1140/2279 (50%) 9.1s
+frames 1368/2279 (60%) 11.1s
+frames 1596/2279 (70%) 13.1s
+frames 1824/2279 (80%) 14.9s
+frames 2052/2279 (90%) 21.1s
+frames 2279/2279 (100%) 32.6s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-djungeln-utan-nalle.mp4 in 44.5s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-djungeln-utan-nalle.mp4 frames 0..2279 (0.00s..75.97s) 1920x1080 in 44.6s

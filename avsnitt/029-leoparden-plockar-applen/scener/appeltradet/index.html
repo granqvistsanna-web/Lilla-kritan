@@ -602,8 +602,8 @@ function ljud() {
       ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: v ?? 1.2 });
     }
   }
-  // polska: ett spinn som når in i nästa replik tonas ut innan den börjar (inga djurljud under rösten)
-  if (SPR === 'pl') for (const c of ut.filter(c => c.fil.includes('/spinn-'))) {
+  // polska och tyska: ett spinn som når in i nästa replik tonas ut innan den börjar (inga djurljud under rösten)
+  if (SPR === 'pl' || SPR === 'de') for (const c of ut.filter(c => c.fil.includes('/spinn-'))) {
     const nasta = Math.min(...ut.filter(v => v.fil.startsWith(ROSTMAPP) && v.t > c.t).map(v => v.t));
     if (nasta - c.t < 2.5) Object.assign(c, { langd: nasta - c.t, fade: 0.15 });
   }

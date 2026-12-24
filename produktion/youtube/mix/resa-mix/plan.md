@@ -24,11 +24,11 @@ Tolkat så här: ett Lilla Kritan-intro först och ett outro sist, varje resa be
 | 14 | Gissa ljudet: båten | 0:31 | klar |
 | 15 | Pussel: vanten | 0:36 | ✅ renderat 23/12 i 1080p utan musik |
 | 16 | Gissa ljudet: valrossen | 0:31 | ✅ renderat 23/12, `gissa-ljudet-v2/klipp/` |
-| 17 | **Bussen till djungeln** (107) med bussintrot, sist | ca 4:25 | inte hopsatt än |
+| 17 | **Bussen till djungeln** (107) med bussintrot, sist | 4:41 | förhandsvisning klar 24/12, väntar på Sannas ok |
 | 18 | Prenumerera-kortet | 0:07 | klart |
 | 19 | Outro | ca 0:07 | finns |
 
-Summa ca 24:45. Pusseltiden är räknad ur filmerna med två och tre pussel, djungelns tid är uppskattad.
+Summa ca 25:00. Pusseltiden är räknad ur filmerna med två och tre pussel.
 
 ## Varför så
 

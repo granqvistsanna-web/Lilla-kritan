@@ -9,11 +9,11 @@ Sanna valde djungeln 2026-12-22 (*"Start with djungeln"*). Berättelsen och rade
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-22 (*"Approve script"*) | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Rekvisita | ✅ godkänt av Sanna 2026-12-22 | De fyra djuren (apan med huvudet framifrån, *"Approve monkey"*), bakgrunden och lagren (*"Approve jungle"*, *"Approve trees"*). Konturerna till fikapausens tre saker återstår ([bildlista.md](bildlista.md)) |
+| 2 · Rekvisita | ✅ godkänt av Sanna 2026-12-22 | De fyra djuren (apan med huvudet framifrån, *"Approve monkey"*), bakgrunden och lagren (*"Approve jungle"*, *"Approve trees"*). Konturerna till fikapausens tre saker är klara 2026-12-24 ([bildlista.md](bildlista.md)) |
 | 3 · Röst | inspelad 2026-12-23 (Eleven v4, Malin, stability 0,5, fem tagningar), delad i 60 filer i `assets/ljud/roster/bussen-till-djungeln/`, toppen −3 dBFS. Whisper: alla rader stämmer. ✅ godkänd av Sanna 2026-12-23 (*"Godkänn rösten"*) | `produktion/ljud-original/roster/bussen-till-djungeln/tagning-1.mp3` … `-5.mp3`, [`ljud/provlyssna-107-rost.m4a`](ljud/provlyssna-107-rost.m4a) (alla rader i ordning, 0,7 s emellan) |
-| 4 · Ljud | påbörjat. Papegojans tut: ✅ `papegoja-tut-1` (förslag A) vald av Sanna 2026-12-23. Apan (`apa-1`, `-2`) och sengångaren (`sengangare-suck-1`, `-2`): ✅ godkända av Sanna 2026-12-23. Melodin: ✅ savannens, samma i alla resor (Sanna 2026-12-23). Ljudet ska mixas när scenerna är klara | [`ljud/provlyssna-107-papegoja-tut.m4a`](ljud/provlyssna-107-papegoja-tut.m4a), [`ljud/provlyssna-107-apa-sengangare.m4a`](ljud/provlyssna-107-apa-sengangare.m4a) |
-| 5 · Stillbilder ur scenen | ✅ djungeln och de fyra stoppen godkända 2026-12-23 (*"Approve jungle"*) | Nallen på plats i alla fyra stoppen, godkänt 2026-12-23 (*"Approve stops"*): `nalle-flow/lagg-pa-djungel.py`. Ljudet återstår, och landskapet ska skarvas mellan stoppen: `produktion/kritans-resa/stopp/src/djungeln.rs` Nallens gung vid apan är Flow-klippet `gungar`, ✅ godkänt av Sanna 2026-12-23 (*"Approve sway"*). |
-| 6 · Förhandsvisning | inte börjad | – |
+| 4 · Ljud | mixat 2026-12-24 på scenernas egna tider (`nalle-flow/ljud/bygg-djungel.py`, −15,2 LUFS, 106 har −15,0), väntar på Sanna i förhandsvisningen. Papegojans tut: ✅ `papegoja-tut-1` (förslag A) vald av Sanna 2026-12-23. Apan (`apa-1`, `-2`) och sengångaren (`sengangare-suck-1`, `-2`): ✅ godkända av Sanna 2026-12-23. Melodin: ✅ savannens, samma i alla resor (Sanna 2026-12-23). | [`ljud/provlyssna-107-papegoja-tut.m4a`](ljud/provlyssna-107-papegoja-tut.m4a), [`ljud/provlyssna-107-apa-sengangare.m4a`](ljud/provlyssna-107-apa-sengangare.m4a) |
+| 5 · Stillbilder ur scenen | ✅ djungeln och de fyra stoppen godkända 2026-12-23 (*"Approve jungle"*) | Nallen på plats i alla fyra stoppen, godkänt 2026-12-23 (*"Approve stops"*): `nalle-flow/lagg-pa-djungel.py`. Landskapet är skarvat mellan stoppen 2026-12-24 (`produktion/kritans-resa/stopp/src/djungel.rs`), med vägen in, fikapausen och slutet. Nallens gung vid apan är Flow-klippet `gungar`, ✅ godkänt av Sanna 2026-12-23 (*"Approve sway"*). |
+| 6 · Förhandsvisning | hela filmen klar 2026-12-24, 4:41, ligger under Att granska, väntar på Sanna | `film/avsnitt-107-forhandsvisning.mp4`. Bygg om allt eller en del: `produktion/kritans-resa/nalle-flow/bygg-107.sh`, bara ljudet: `BARA_LJUD=1` |
 
 ## Kort
 
@@ -21,7 +21,7 @@ Sanna valde djungeln 2026-12-22 (*"Start with djungeln"*). Berättelsen och rade
 |---|---|
 | **Titel** | Bussen till djungeln (avsnitt 107) |
 | **YouTube-titel (förslag)** | *Bussen till djungeln \| Groda, apa, sengångare och papegoja \| Lugn film för små barn \| Lilla Kritan* |
-| **Miniatyr** | klar, vald av Sanna 2026-12-22: `thumbnail/elevenlabs/miniatyr-strimma.png` (papegojan stor, nallen i bussfönstret, "Resa till" med *djungeln* i märket). Kolla längden i cirkeln när filmen är klar |
+| **Miniatyr** | klar, vald av Sanna 2026-12-22: `thumbnail/elevenlabs/miniatyr-strimma.png` (papegojan stor, nallen i bussfönstret, "Resa till" med *djungeln* i märket). Cirkeln ändrad till "5 min" 2026-12-24 (filmen är 4:41) |
 | **Resenären** | nallen ur Flow, med ögonbryn som i 106 |
 | **Platser (2)** | utsidan (bussen i djungeln) och bussen (fönsterbilden, även fikapausen) |
 | **Djuren (4)** | grodan, apan, sengångaren, papegojan: klistermärken i profil |

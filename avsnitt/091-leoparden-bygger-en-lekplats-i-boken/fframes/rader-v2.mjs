@@ -19,6 +19,8 @@ const ORDTID = { en: { DROM: [1.85, 3.10], TAL: [0.06, 0.68, 1.28, 1.82], HEJDA:
 const DROM = SPRAK ? ORDTID[SPRAK].DROM : [1.41, 2.29];
 // hundens ljud som säger ord på svenska (vov-ja hörs som "Yeah!" och står kvar, som 042)
 const HUNDLJUD = { en: { 'vov-hej/vov-hej-1': 'vov-hej-en/vov-hej-3', 'vov-hej/vov-hej-4': 'vov-hej-en/vov-hej-3', 'vov-hejda/vov-hejda-1': 'vov-hejda-en/vov-hejda-1' } };
+// tyska och polska: inga hundljud som säger "hej", glada pip och babbel i stället
+HUNDLJUD.de = HUNDLJUD.pl = { 'vov-hej/vov-hej-1': 'vov-pip/vov-pip-1', 'vov-hej/vov-hej-4': 'vov-babbel/vov-babbel-3', 'vov-hejda/vov-hejda-1': 'vov-pip/vov-pip-3' };
 const ROST = readFileSync(HAR + (SPRAK ? `../${SPRAK}/rost.txt` : '../rost.txt'), 'utf8').split('\n').filter(r => r.trim()).map(r => {
   const [fil, ...t] = r.trim().split(/\s+/); return [fil, langd(`${ROT}assets/ljud/roster/${ROSTMAPP}${X}/${fil}.m4a`), t.join(' ').replace(/^\[[a-z]+\] /, '')]; });
 if (SPRAK && !ORDTID[SPRAK]) throw new Error('ordtider saknas för ' + SPRAK);

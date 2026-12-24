@@ -1,0 +1,28 @@
+02-vag-vid-hagen  [happy] Zobacz, jaka ładna dróżka na wsi!
+03-hej-hasten  [happy] Cześć, koniku!
+04-vagn-med-applen  [happy] Ile jabłek! Cały wóz jabłek!
+05-fastnade-i-leran  [surprised] Ojej! Koło utknęło w błocie!
+06-drar-och-drar  [curious] Konik ciągnie i ciągnie.
+07-sitter-fast  [warm] Ale wóz ani drgnie.
+08-hor-du  [curious] Słyszysz?
+09-vem-puffar  [curious] Kto tak robi: pyr, pyr, pyr?
+10-en-traktor  [happy] Traktor!
+11-hej-kaninen  [happy] I króliczek! Cześć, króliczku!
+12-kan-du-dra-loss  [warm] Traktorku, wyciągniesz wóz z błota?
+13-fram-med-repet  [playful] Bierzemy linę!
+14-traktorn-drar  [playful] Zaczynamy! Ciągniemy, ciągniemy!
+15-lite-till  [curious] Jeszcze troszkę?
+16-dra-dra  [playful] Ciągniemy, ciągniemy!
+17-dra-dra-loss  [playful] Ciągniemy, ciągniemy… udało się!
+18-lera-pa-nosen  [surprised] Och! Króliczek ma błoto na nosku!
+19-bra-traktorn  [happy] Brawo, traktorku!
+04b-applet-trillade  [surprised] Ups! Spadło jabłko!
+04c-var-ar-applet  [curious] Gdzie się potoczyło?
+04d-bland-blommorna  [happy] Tam jest! W kwiatkach!
+04e-lagger-tillbaka  [warm] I hop, z powrotem na wóz!
+22-tack  [happy] Dziękujemy, traktorku! Dziękujemy, króliczku!
+23-hem-till-stallet  [playful] Brum, brum… wracamy do stajni!
+25-bra-att-du-hjalpte  [warm] Bardzo nam pomogłeś, króliczku!
+27-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+28-hej-da-traktorn  [warm] Pa, pa, traktorku! Pa, pa, koniku!
+29-hej-da-kaninen  [happy] Pa, pa, króliczku! Do zobaczenia!

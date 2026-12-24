@@ -1,0 +1,75 @@
+01-hej-kaninen  [warm] Hallo! Schau mal, da ist der Hase! Hallo, kleiner Hase!
+02-en-korg  [curious] Was hast du denn da, kleiner Hase? Einen Korb!
+03-picknick  [happy] Der Hase macht ein Picknick. Aber der Korb ist ja leer!
+04-hjalpa-till  [curious] Lieber Malstift, hilfst du uns?
+05-kritan-ritar  [happy] Ja! Der Malstift malt was.
+06-vad-blir-det  [curious] Was wird das wohl?
+07-ett-apple  [happy] Ein Apfel!
+08-farg-applet  [curious] Welche Farbe bekommt der Apfel?
+09-rod  [happy] Rot!
+10-rott-apple  [warm] Ein roter Apfel.
+11-ner-i-korgen  [playful] Rein in den Korb!
+12-ritar-igen  [curious] Der Malstift malt noch was.
+13-en-banan  [happy] Eine Banane!
+14-farg-bananen  [curious] Welche Farbe bekommt die Banane?
+15-bla-banan  [surprised] Huch! Eine blaue Banane?
+16-inte-bla  [laughs] Der Hase schüttelt den Kopf. Nein, Bananen sind doch nicht blau!
+17-vilken-ska  [curious] Welche Farbe hat denn eine Banane?
+18-gul  [happy] Gelb!
+19-mycket-battre  [warm] Eine gelbe Banane. Schon viel besser!
+20-nagot-runt  [curious] Jetzt malt der Malstift was Rundes.
+21-en-boll  [curious] Der Hase denkt, das ist ein Ball. Ist das ein Ball?
+22-ogon-och-ben  [surprised] Nein! Das hat ja Augen. Und Beine!
+23-en-groda  [happy] Das ist ein Frosch!
+24-farg-grodan  [curious] Welche Farbe bekommt der Frosch?
+25-gron  [happy] Grün!
+26-grodan-picknick  [laughs] Hopp! Der Frosch will mit zum Picknick!
+27-vet-redan  [laughs] Schau mal, der Hase weiß es schon! Du auch?
+28-en-morot  [happy] Eine Karotte!
+29-farg-moroten  [curious] Welche Farbe bekommt die Karotte?
+30-orange  [happy] Orange!
+31-varsagod  [warm] Bitte schön, kleiner Hase!
+32-knapra  [laughs] Knusper, knusper! Und weg ist die Karotte!
+33-pa-golvet  [surprised] Huch! Jetzt malt der Malstift auf den Boden!
+34-sma-bar  [happy] Drei kleine Beeren!
+35-farg-baren  [curious] Welche Farbe bekommen die Beeren?
+36-bla-blabar  [happy] Blau! Drei blaue Beeren!
+37-smakar-ett  [warm] Der Hase nascht eine. Mmm, lecker!
+38-strut-och-kula  [curious] Der Malstift malt eine Waffel… und eine Kugel… und noch eine Kugel!
+39-en-glass  [happy] Ein Eis!
+40-farg-glassen  [curious] Welche Farbe bekommt das Eis?
+41-rosa  [happy] Rosa!
+42-kall-och-god  [happy sigh] Mmm… ein rosa Eis.
+43-en-tva-tre  [playful] Ein Kreis. Zwei. Drei!
+44-druvor  [happy] Weintrauben!
+45-farg-druvorna  [curious] Welche Farbe bekommen die Weintrauben?
+46-lila  [happy] Lila!
+47-en-nalle  [happy] Ein Teddy!
+48-farg-nallen  [curious] Welche Farbe bekommt der Teddy?
+49-gron-nalle  [surprised] Huch! Ein grüner Teddy?
+50-kaninen-pekar  [laughs] Der Hase zeigt auf seinen Bauch. Welche Farbe soll der Teddy haben?
+51-brun  [happy] Braun! Genau wie der Hase.
+52-kram  [warm] Einmal ganz fest drücken!
+53-ett-agg  [happy] Ein Ei!
+54-farg-agget  [curious] Welche Farbe bekommt das Ei?
+55-vit  [happy] Weiß!
+56-forsiktigt  [warm] Vorsichtig, vorsichtig… rein in den Korb.
+57-korgen-full  [happy] Der Korb ist voll! Jetzt gibt es Picknick!
+58-nagot-rott  [curious] Was holt der Hase da raus? Etwas Rotes!
+59-det-roda  [happy] Der rote Apfel!
+60-nagot-gult  [curious] Und etwas Gelbes!
+61-den-gula  [happy] Die gelbe Banane!
+62-kvack  [laughs] Und wer macht quak? Der grüne Frosch!
+63-nagot-lila  [curious] Und was ist lila?
+64-de-lila  [happy] Die lila Weintrauben!
+65-nagot-rosa  [curious] Und was ist rosa?
+66-den-rosa  [happy] Das rosa Eis! Mmm!
+67-sista-sak  [curious] Schau mal, der Malstift malt noch was. Einen großen Bogen, über die ganze Wand!
+68-vilken-farg  [curious] Welche Farbe bekommt der Bogen?
+69-alla-farger  [surprised] Alle Farben!
+70-en-regnbage  [happy] Ein Regenbogen!
+71-tack-kritan  [warm] Danke, lieber Malstift! Wie schön!
+72-ska-kritan  [curious] Was sagst du, kleiner Hase? Soll der Malstift auch mit zum Picknick?
+73-bra-ide  [happy] Ja, gute Idee!
+74-hej-da  [warm] Jetzt sagen wir Tschüss.
+75-hej-da-kaninen  [happy] Tschüss, lieber Malstift! Tschüss, kleiner Hase! Bis bald!

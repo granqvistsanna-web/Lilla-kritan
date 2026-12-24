@@ -267,6 +267,7 @@ Fyra djur vid stoppen och tre saker i fikapausen (inte djur). De tre sakerna är
 | Isen (106, 4:35; introts bricka säger *Nordpolen*) | stoppen: säl, vit räv, val, isbjörn · fikapausen: snöflingan, isberget, isflaket. Havsisen i Arktis: inga pingviner, inget från tundran |
 | Bondgården (108, manus godkänt 22/12) | stoppen: ko, gris, höna med kyckling, lamm som får åka med · fikapausen: höstacken, moroten, ladan |
 | Floden (110, manus godkänt 23/12) | stoppen: struts, noshörning, krokodil, flodhäst · fikapausen: leran, vassen, den lilla ön |
+| Skogen (111, manus godkänt 24/12) | stoppen: älg (med en hare), igelkott, uggla, ekorre · fikapausen: stubben med mossa, blåbären, lövhögen |
 
 Djuren görs som dockor i profil med receptet [`djurdocka-profil.md`](djurdocka-profil.md) (Sanna 21/12). Regler: inga djurnamn, bara vad de är. Djur från sidan som ABC-djuren (vanliga djur, inte tvåbenta figurer). Högst 3 figurer gäller **figurer** (resenären + de som vinkar); djuren i fönstret är klistermärken.
 

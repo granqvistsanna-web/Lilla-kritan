@@ -1,6 +1,6 @@
 #!/bin/bash
 # Renderar ett stopp ruta för ruta med `frame` i stället för `render`: bash ../../../verktyg/rendera-plats.sh bash rendera-rutor.sh sengangaren ut.mp4 [skala]
-# `render` (flera GPU-kontexter samtidigt) förväxlade djungeldockornas delar i många rutor (107, 2026-12-23); `frame` gör det inte.
+# `render` (flera GPU-kontexter samtidigt) förväxlade djungeldockornas delar i många rutor (107, 2026-12-23); `frame` gör det inte. 107 renderas numera med `render` och EN_KONTEXT=1 (../nalle-flow/rendera-djungel.sh), som ger samma bild. Stoppen är kedjade: ge antalet rutor med RUTOR=n.
 set -e; cd "$(dirname "$0")"; s=$1; ut=$2; k=${3:-1}; T=$(mktemp -d); trap 'rm -r "$T"' EXIT
 slut=$(STOPP=$s TIDER=1 cargo run --release -q -- frame 0s --scale 0.1 -o $T/tid 2>&1 | sed -n 's/.* slut \([0-9.]*\) .*/\1/p' | head -1); n=${RUTOR:-$(python3 -c "print(int($slut*30))")}
 for ((a=0;a<n;a+=250)); do

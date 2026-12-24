@@ -8,7 +8,8 @@
 <body>
 <!-- 046 Kaninen går till doktorn: hela kodscenen (grind 6). Komposition och mått som storyboarden (../../storyboard/scen.html), tiden och
      raderna ur rader.json (skrivs av storyboard/bygg.mjs), ordtiderna inne i replikerna ur dess ORD.
-     ?en: engelska versionen (rader-en.json, Shannys röst i roster/kaninen-gar-till-doktorn-en/, hej och hej då ur effekter/*-en/), 2026-12-04. Rendera: node verktyg/render-delat.mjs avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen [--snabb].
+     ?en: engelska versionen (rader-en.json, Shannys röst i roster/kaninen-gar-till-doktorn-en/, hej och hej då ur effekter/*-en/), 2026-12-04.
+     ?pl / ?de: polska och tyska (rader-pl.json / -de.json, egna röstmappar, ljud som säger ett ord byts, se SPRAK_LJUD), 2026-12-24. Rendera: node verktyg/render-delat.mjs avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen [--snabb].
      Bara hårda klipp; den enda åkningen är zoomen in i teckningen. Kritan är liten, utan ansikte, knackar aldrig. Doktorn är tyst och står
      still vid britsen (rör armen, nickar, vinkar); i närbilderna flyttas doktorn så att bröstdelen eller lampan hamnar rätt (klipp).
      Rad 00 (logotypen) läggs på i sammanslagningen. -->
@@ -144,7 +145,7 @@ const mjuk = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => mjuk((t -
 const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
 const lerp2 = (A, B, k) => [lerp(A[0], B[0], k), lerp(A[1], B[1], k)];
 let TT = 0, RAD_L = [], RR = {}, ROSTER = [], DURATION = 0, CUR = null, ORD = {};
-const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
+const Q = new URLSearchParams(location.search), SPR = ['pl', 'de', 'en'].find(s => Q.has(s)) || '', X = SPR && '-' + SPR;
 const SVART = 0.6;
 const ML = n => ROSTER[n - 1][1];                                 // replikens längd
 const MT = (i = 0) => (CUR.malin || [])[i]?.[1] ?? 0;             // när radens i:te replik börjar (s in i raden)
@@ -498,24 +499,30 @@ function papper(s, tl, d) {
 const E = 'assets/ljud/effekter/';
 const VOL = f => /^doktor-/.test(f) ? 0.8 : /^kanin-/.test(f) ? 0.85 : /^(glitter|tindra)/.test(f) ? 0.7 : /^(dunk|hjartslag)/.test(f) ? 0.6 : /^krita-ritar/.test(f) ? 0.9 : /^(smasteg|hopp)/.test(f) ? 0.6 : 0.75;
 // ?en: hej och hej då på engelska ("Hi!", "Bye-bye!", "Good!" ur effekter/*-en/). kanin-hejda-1 säger "Hej då!": kanin-hejda-3 som 060.
+// ?de: kaninens "Hej!" → kanin-hej-4 och "Hej då!" → kanin-hejda-3 (kanin-gullig-de/, som 060 och 028); doktorns hej, hej då och bra →
+// det ordlösa doktor-mhm. ?pl: "Pa, pa!" (kanin-gullig-pl/kanin-hejda-2) och doktor-mhm; kaninens "Hej!" är en riktig polsk hälsning.
 // Namnen i rader.json är de svenska, så att doktorns mun (doktor-hej/…) följer ljuden som förut.
 const EN_LJUD = { 'kanin-gullig/kanin-hej-1': 'kanin-gullig-en/kanin-hej-1', 'kanin-gullig/kanin-hejda-1': 'kanin-gullig-en/kanin-hejda-3',
   'doktor-hej/doktor-hej-2': 'doktor-hej-en/doktor-hej-2', 'doktor-hejda/doktor-hejda-1': 'doktor-hejda-en/doktor-hejda-1', 'doktor-bra/doktor-bra-1': 'doktor-bra-en/doktor-bra-1' };
+const ORDLOS = { 'doktor-hej/doktor-hej-2': 'doktor-mhm/doktor-mhm-1', 'doktor-hejda/doktor-hejda-1': 'doktor-mhm/doktor-mhm-2', 'doktor-bra/doktor-bra-1': 'doktor-mhm/doktor-mhm-3' };
+const SPRAK_LJUD = { en: EN_LJUD,
+  de: { ...ORDLOS, 'kanin-gullig/kanin-hej-1': 'kanin-gullig-de/kanin-hej-4', 'kanin-gullig/kanin-hejda-1': 'kanin-gullig-de/kanin-hejda-3' },
+  pl: { ...ORDLOS, 'kanin-gullig/kanin-hejda-1': 'kanin-gullig-pl/kanin-hejda-2' } };
 const ROSTMAPP = 'assets/ljud/roster/kaninen-gar-till-doktorn';   // + X; skriven så att qa-scen.py hittar mappen
 const RITLANGD = { '01a': 7.9, '6a': 4.0, '31a': 2.0 };
 function ljud() {
   const ut = [];
   for (const r of RAD_L) {
     for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: ROSTMAPP + X + `/${ROSTER[n - 1][0]}.m4a`, vol: 1.0 });
-    for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + (EN && EN_LJUD[f] || f) + '.m4a', vol: VOL(f),
+    for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + (SPRAK_LJUD[SPR]?.[f] || f) + '.m4a', vol: VOL(f),
       ...(/^krita-ritar/.test(f) ? { loop: true, langd: RITLANGD[r.id] ?? 3, fade: 0.4 } : /^smasteg/.test(f) ? { loop: true, langd: 2.8, fade: 0.4 } : {}) });
   }
   // mottagningens rumsljud (ElevenLabs 2026-11-20, −33 LUFS, lågpass 1,8 kHz) från rad 1 till kritirisens slut, som i receptet
   const r1 = RR['1'], r39 = RR['39'];
   // rumsljudet är borttaget; i stället kanalens instrumentala slinga lågt under hela filmen (Sanna 2026-11-20: "use music we got loop",
   // abc-bad-lang.m4a som i shortsen, ABC och julkalendern; nivå som julbädden i 045)
-  // ?en: ingen slinga (Sanna 2026-12-05, feedback 1:02: "remove music"), som de andra engelska bilderböckerna
-  if (!EN) ut.push({ t: 0.2, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.075, langd: DURATION - 0.2, loop: true, fadeIn: 1.5, fade: 3.0 });
+  // ?en (och ?pl, ?de): ingen slinga (Sanna 2026-12-05, feedback 1:02: "remove music"), som de andra engelska bilderböckerna
+  if (!SPR) ut.push({ t: 0.2, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.075, langd: DURATION - 0.2, loop: true, fadeIn: 1.5, fade: 3.0 });
   return ut.filter(c => c.t < DURATION);
 }
 

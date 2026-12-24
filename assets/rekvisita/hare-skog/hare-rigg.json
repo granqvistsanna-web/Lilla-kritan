@@ -1,0 +1,102 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ora-bort",
+  "svans",
+  "ben-3",
+  "ben-1",
+  "body",
+  "ben-4",
+  "ben-2",
+  "huvud",
+  "ora"
+ ],
+ "kopplad": {
+  "ora": "huvud",
+  "ora-bort": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "body": {
+   "fil": "cut/hare-body.png",
+   "vridpunkt": [
+    544,
+    889
+   ]
+  },
+  "huvud": {
+   "fil": "cut/hare-huvud.png",
+   "vridpunkt": [
+    423,
+    460
+   ]
+  },
+  "ora": {
+   "fil": "cut/hare-ora.png",
+   "vridpunkt": [
+    447,
+    356
+   ]
+  },
+  "ora-bort": {
+   "fil": "cut/hare-ora-bort.png",
+   "vridpunkt": [
+    440,
+    334
+   ]
+  },
+  "svans": {
+   "fil": "cut/hare-svans.png",
+   "vridpunkt": [
+    731,
+    796
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/hare-ben-2.png",
+   "vridpunkt": [
+    426,
+    658
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/hare-ben-1.png",
+   "vridpunkt": [
+    379,
+    669
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/hare-ben-4.png",
+   "vridpunkt": [
+    599,
+    746
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/hare-ben-3.png",
+   "vridpunkt": [
+    533,
+    724
+   ]
+  }
+ },
+ "oga": [
+  [
+   336,
+   377,
+   14
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

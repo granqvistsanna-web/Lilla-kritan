@@ -4,13 +4,14 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 
 | Fil | Vad |
 |---|---|
-| `god-natt-dinon-snabb.mp4` | förhandsvisningen (960 × 540, 15 bilder/s) med röst, ljud, intro, kritring och prenumerera-kort |
+| `god-natt-dinon-snabb.mp4` | förhandsvisningen (960 × 540, 30 bilder/s) med röst, ljud, intro, kritring och prenumerera-kort |
 | `film.js` | hela filmen: scenerna akt för akt, kamerorna, ansiktena, kritan, trollsländan och ljuden |
 | `saker.js` | ljuset, bladen, kudden, gräshögen, tussarna, täckena och sitt- och sovposerna |
+| `plats.js` | platsen Boet: palmerna och bladbusken i två riktningar, krittuvorna och det långsamma svajet |
 | `rorelse.js` | gång, hopp, blick och de andra rörelserna |
-| `index.html` | laddar avsnitt 2:s frusna `../dinon-sitter-fast/bas.html` med de tre filerna. Basen läses bara, den ändras aldrig |
+| `index.html` | laddar avsnitt 2:s frusna `../dinon-sitter-fast/bas.html` med de fyra filerna. Basen läses bara, den ändras aldrig |
 | `rost/`, `rost.txt`, `rost-langd.json` | Malins 32 repliker och deras längder. Hela tidslinjen räknas ur längderna |
-| `bilder/` | himlarna, bladet, kudden, täcket, gräshögen och tussarna. `original/` ur ElevenLabs, `jobb.json` prompterna, `frilagg.py` friläggningen, `*-kontur.json` konturerna som kritan ritar |
+| `bilder/` | himlarna, bladet, kudden, täcket, gräshögen och tussarna. `original/` ur ElevenLabs, `jobb.json` prompterna, `frilagg.py` friläggningen, `boet.py` friläggningen av palmerna och bladbusken ur Flow (`boet-*.webp`), `*-kontur.json` konturerna som kritan ritar |
 | `ljud-original/` | tagningarna till gäspningen och nysningen |
 | `rendera-snabb.sh` | förhandsvisningen |
 | `strip.mjs` | bildremsor direkt ur scenen till `st/`: `node strip.mjs namn "a:b:steg,t,t" [kolumner] [bredd]`, eller `--js uttryck` |
@@ -20,7 +21,7 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 ## Så fungerar det
 
 - **Ljuset** byts vid klippen: `GULD` (akt 1), `ROSA` (akt 2), `VIOL` (akt 3). Himlen är en målad bild per akt, ängen färgas i koden så att gräset inte byter mönster.
-- **Kameran** står från sidan i akt 1 (`ogon`) och framifrån i akt 2 och 3 (`framifran`, `NARH`, `BADA`), så att båda ansiktena syns när dinorna ligger. Palmen flyttas per kamera (`palm`).
+- **Kameran** står från sidan i akt 1 (`ogon`) och framifrån i akt 2 och 3 (`framifran`, `NARH`, `BADA`), så att båda ansiktena syns när dinorna ligger. Skogen (`plats.js`) har en halva för varje riktning, bara den ena syns åt gången. Den gamla fruktpalmen används inte längre.
 - **Bladen** ritas mindre i luften och växer medan de faller, annars täcker kritans teckning ansiktena.
 - **Sovposerna** (`sovL`, `sovR`) ligger på sidan med huvudet på kudden. Andningen går alltid. Man klipper rakt till dem, ingen lägger sig i bild.
 - **Ansiktena** ritas ovanpå 3D-bilden och suddas där blad, täcke eller den andra dinon står framför. Därför ritas varje bild två gånger (`bara()`).
@@ -92,6 +93,56 @@ Filmen är 3:37 med kortet (3:30 utan). Siffrorna gäller versionen efter omgån
 - **Täta bilder** (6–15 per sekund) runt gången, dunsen, nysningen, skuttet på bladet, kudden, täcket och trollsländan.
 
 **Inte kontrollerat:** ingen har sett filmen i rörelse eller lyssnat på den, granskningen är gjord på bildremsor och mätningar. Ingen rendering i 1920 × 1080.
+
+## Omgång 3, bilden och platsen (24/12)
+
+Efter Sannas feedback på avsnitt 3 och reglerna i [format/dinoland.md](../../../format/dinoland.md) (*Platsen och kartan*, *Så byggs en bild*). Repliker, tider, ljud och händelser är orörda.
+
+Första försöket den här dagen lånade skogen ur avsnitt 3. Sanna tyckte att den såg dålig ut (blek, detaljerad akvarell som såg ditklistrad ut), så den är helt borttagen. Målet är bilden i Dinoland 1: rosa och persikofärgad himmel, låga kullar, slät äng och få saker med enkla former och kraftig krita.
+
+**Platsen, uppifrån** (x mot höger och z mot kameran framifrån, sängen vid x −0,3, z −0,35):
+
+| Lager | Vad | Var |
+|---|---|---|
+| Fond | himlen och de låga kullarna, som förut | `fond-*.jpg` |
+| Bakom scenen | två målade grupper ur Google Flow: palmerna till vänster och bladbusken till höger | `GRUPPER` i `plats.js`, ett läge från sidan (akt 1) och ett framifrån (akt 2 och 3) |
+| Scen | sängbladet, kudden, täcket, gräshögen | som förut |
+| Förgrund | små krittuvor vid gruppernas fot, runt sängens kant och i bildens nedre hörn. Nysgräset i akt 1 | `plats.js`, `DJUP` i `film.js` |
+
+1. **Två grupper, inte en skog.** De står vid bildens kanter, och mitten är öppen: där är huvudena, solen och det kritan ritar.
+2. **Fruktpalmen är borta.** Den stod ensam, och stammen låg precis bakom rosa dinons huvud i akt 2 och 3.
+3. **Nysgräset** låg som en neongul rad. Tussarna har fått ängens färg, tunnare kant och olika djup, och de är färre i bilderna efteråt.
+4. **Palmerna och bladen svajar** långsamt i toppen (ca 5 cm på 5,5 s), lite mer när vinden kommer (1:45).
+5. **Lilla dinons gång** i första scenen är avsnitt 3:s nya (`gaFot`: tyngden, höften, foten som rullar av).
+6. **Kritan väntar** 110 px längre åt höger i täcksscenen, så att den inte ligger på palmbladen. Tuvorna runt sängen kommer först när bladet har landat.
+7. **Busken** visas bara när minst en tredjedel av den ryms i bilden, så att det aldrig sticker in ett ensamt blad i kanten.
+8. **Siffermärkena** 1, 2 och 3 ligger uppe till höger mot ren himmel. Uppe till vänster står palmerna.
+
+**Per kamera, vad som var fel och vad som ändrats:**
+
+| Tid | Fel | Nu |
+|---|---|---|
+| 0:03–0:09 promenaden | ensam palm till höger, tom äng | palmerna till vänster, busken till höger, solen fri i mitten |
+| 0:09–0:29 gäspningen, dunsen, idén | tom äng, ett avskuret palmblad i hörnet, lilla dinon nära kanten | palmerna i vänsterkanten, 0:23 lite vidare och flyttad |
+| 0:29–0:46 gräshögen, nysningen | palmbladet i hörnet, gräset på rad | gräset utspritt på djupet |
+| 0:46–1:03 svansen | trångt, rosa dinon fyllde halva närbilden | närbilderna 1,3 → 1,5, halvbilderna 2,3 → 2,5 och flyttade så att båda ryms |
+| 1:03–1:09 stackars lilla dinon | rosa dinons svans avskuren | 2,6 → 2,9, båda hela |
+| 1:09–1:33, 1:50–2:11 kritan ritar, bladen | stammen bakom huvudet, sängen på bar äng | grupperna vid kanterna, lugnt där kritan ritar, tuvor runt sängen |
+| 1:25 huvudet sjunker | huvudet nära överkanten | 1,4 → 1,62, luft åt höger |
+| 2:19 jättegäspningen till | sängen avskuren till vänster | hela sängen syns |
+| 2:38–2:50 plats i sängen | rosa dinon i kanten | flyttad inåt, lite vidare |
+| 2:50–3:30 båda i sängen | tom äng, stam i kanten | grupperna ramar in, huvudena mot lugn äng, 3:10 lite vidare |
+
+**Bilderna** är gjorda i Google Flow (Nano Banana 2.1, avsnitt 1:s palm och stenar som stilreferens): **0 krediter**. Prompterna ligger i `bilder/jobb-plats.json`, originalen i `bilder/original/boet-*.jpg`, och `python3 bilder/boet.py` frilägger dem. En körning i ElevenLabs försöktes först 24/12 och nekades (`quota_exceeded`): 0 krediter använda.
+
+**Före och efter:** `st/fore-efter.jpg` (vänster före, höger efter). `st/bredvid-dinoland-1.jpg` visar två rutor ur avsnitt 1 bredvid två härifrån.
+
+**Kontroll 24/12:**
+
+- `rorelsekoll.mjs` och `glidkoll.py`: inget glid, för någon av dinorna. `huvudkoll.py`: bara klippen och samma snabba rörelser som förut.
+- `ljudkoll.mjs`: samma tre korta överlapp mellan läte och replik som förut (0,17, 0,25 och 0,21 s).
+- `qa-film.sh` på hela förhandsvisningen: inget fryst, tyst eller avklippt, ingen för stark line boil, −16,1 LUFS. Svart bara i slutet av kritringen och efter kortet.
+- Täta bilder (6/s) runt nysningen, bladen som landar och kvällen i sängen: inget går synligt igenom något.
 
 ## Att putsa härnäst
 

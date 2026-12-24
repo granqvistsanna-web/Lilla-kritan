@@ -103,10 +103,10 @@ const MATT_EN = { '14 korgen 0': 1.24, '16 vips 0': 1.93, '16 korgen 0': 3.29, '
 // (där äpplet landar) och "koszyk" annars, äpplen = "jabłek", korg = "Koszyk", pall = "Schodki"
 const MATT_PL = { '5 äpplen 0': 0.88, '10 korg 0': 0.06, '14 korgen 0': 0.30, '16 vips 0': 1.85, '16 korgen 0': 2.89, '17 vips 0': 1.20, '17 korgen 0': 2.25,
   '21 vips 0': 0.11, '21 korgen 0': 1.07, '22 korgen 0': 0.76, '28 korgen 0': 1.52, '33 pall 0': 0.15 };
-// ⚠ TYSKA ORDTIDER SAKNAS: mät på rösterna i roster/leoparden-plockar-applen-de/ och fyll i samma nycklar som MATT_PL.
-// Ingen reserv: ?de kastar fel tills tabellen är ifylld.
-const MATT_DE = null;
-if (DE && !MATT_DE) throw new Error('029: MATT_DE (tyska ordtider) är inte ifylld i storyboard/rader.mjs');
+// MATT_DE: Mamas tyska ord (whisper -ml 1 + silencedetect −35 dB + nivåkurvan, 2026-12-24): vips = "Rein", korgen = "plopp" i 16, 17, 21
+// (där äpplet landar) och "Korb" annars, äpplen = "Äpfel", korg = "Korb", pall = "Hocker"
+const MATT_DE = { '5 äpplen 0': 1.56, '10 korg 0': 0.32, '14 korgen 0': 0.96, '16 vips 0': 1.57, '16 korgen 0': 2.76, '17 vips 0': 1.04, '17 korgen 0': 2.24,
+  '21 vips 0': 0.07, '21 korgen 0': 1.30, '22 korgen 0': 0.98, '28 korgen 0': 1.75, '33 pall 0': 0.30 };
 const MATT = PL ? MATT_PL : DE ? MATT_DE : EN ? MATT_EN : { '14 korgen 0': 0.63, '16 vips 0': 1.80, '16 korgen 0': 2.62, '17 vips 0': 1.43, '17 korgen 0': 2.29, '21 vips 0': 0.05, '21 korgen 0': 0.88 };   // tagning a, whisper + silencedetect
 export const ORD = (n, ord, nr = 0) => { const k = `${n} ${ord} ${nr}`; if (k in MATT) return MATT[k];
   if (SPR) throw new Error(`ORD saknas i MATT_${SPR.toUpperCase()}: ${k}`);   // andra språk: alla ordtider är uppmätta, ingen gissning ur svensk text
@@ -133,6 +133,7 @@ export const T11 = { trappa: 0.2, upp: 2.7, ned: 4.4, ner: 4.4 + TR };   // upp 
 export const T15 = { ga: 0.2, upp: 0.2 + GA15, ga2: 0.3 + GA15 + PU, ner: 0.3 + 2 * GA15 + PU };   // går till äpplet, plockar, går tillbaka, lägger i
 export const T17 = { trappa: 0.3, hopp: [0.5 + TR, 1.3 + TR] };   // uppför pallen, sedan två skutt upp bakom kronan
 // Malin efter handlingen: repliken börjar 0,5–0,8 s in i rörelsen (rad 8, 11, 15 efter Sannas runda); MK lägger "korgen" 0,1 s efter släppet
+// tyska rad 11 börjar på MK, så att "plopp" hörs när äpplet ligger i korgen (2026-12-24)
 const MK = (t, n) => +(t + SLAPP(PN) + 0.1 - ORD(n, 'korgen')).toFixed(2);
 const STEG = o => [['tass/tass-3', o + 0.5, 0.55], ['tass/tass-4', o + 1.7, 0.55]];   // fötterna på pallens två steg
 const IKORG = o => [['apple-studs/apple-studs-1', o, 0.7], ['korg/korg-1', o + 0.02, 0.5]];   // äpplet läggs i korgen
@@ -188,7 +189,7 @@ export const RADER = [
     bild: 'Leoparden går uppför pallens två steg (riggens trappa); Malin börjar efter första steget', ljudtext: 'landningar, förtjust spinn', ansikte: 'glad' },
   { id: '10', d: MK(T10.ner, 16) + L(16) + 0.6, plats: 'Halvbild', malin: [[16, MK(T10.ner, 16)]], ljud: [LOV(0.75), ...STEG(T10.ned), ...IKORG(T10.ner + SLAPP(PN)), SP('förtjust', MK(T10.ner, 16) + L(16) + 0.2)],
     bild: 'Uppe på pallen plockar leoparden ett äpple i kronan med handen, går nerför pallen med det och lägger det i korgen på *"i korgen!"*', ljudtext: '`swoosh`, `apple-studs`, fniss', ansikte: 'glad → fnissig' },
-  { id: '11', d: MK(T11.ner, 17) + L(17) + 0.6, plats: 'Samma', malin: [[17, T11.ned + 0.6]], ljud: [...STEG(T11.trappa), LOV(T11.upp + 0.75), ...STEG(T11.ned), ...IKORG(T11.ner + SLAPP(PN)), SP('förtjust', MK(T11.ner, 17) + L(17) + 0.2)],
+  { id: '11', d: MK(T11.ner, 17) + L(17) + 0.6, plats: 'Samma', malin: [[17, DE ? MK(T11.ner, 17) : T11.ned + 0.6]], ljud: [...STEG(T11.trappa), LOV(T11.upp + 0.75), ...STEG(T11.ned), ...IKORG(T11.ner + SLAPP(PN)), SP('förtjust', MK(T11.ner, 17) + L(17) + 0.2)],
     bild: 'Upp på pallen igen, ett äpple till, ner och i korgen', ljudtext: '`swoosh`, `apple-studs`, fniss', ansikte: 'fnissig' },
   { id: '12', d: 3.0 + L(18) + 1.8, plats: 'Halvbild', malin: [[18, 3.0]], ljud: [VIND(0.0), ['prassel-lov/prassel-lov-1', 3.0 + L(18) + 0.2, 0.4], ['apple-studs/apple-studs-2', 1.5, 1.0], ['rull/rull-1', 1.6, 0.7], SP('nyfiken', 3.2 + L(18))],
     bild: 'En vindpust: det sista äpplet faller från kronan, landar till höger om stammen med en mjuk studs och rullar in bakom stammen (en röd kant syns kvar). Leoparden tittar åt andra hållet, på korgen. Sedan tittar leoparden åt vänster och åt höger (ögonen och ansiktet)', ljudtext: '`vind-hatt`, `apple-studs`, `rull`, frågande spinn', ansikte: 'glad → nyfiken' },

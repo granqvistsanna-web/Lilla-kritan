@@ -3,11 +3,13 @@
 //! hugo: hunden Hugo ritad som SVG (091, med Plats::SistIKropp för bygghjälmen)
 //! pip: kycklingen Pip ritad som SVG (097, med Plats::FramArm för glassen i vingen)
 //! ludde: lammet Ludde ritat som SVG (102, med saken i tassen: sak)
+//! ella: älgen Ella ritad som SVG (109, med äpplet och spaden; ansiktet och posen kommer ur JS-scenens lagen.json)
 //! rader: radernas tider · uppslag: bok.glb in i scenen · ljus: ljuset + graderingen · bild: renderaren, ramen, skärpan, kritirisen
 //! figur: en figur på ett kort · ljud: effektljudet · varld: en hel three.js-scen utan bok (exportera-scen.mjs)
 pub mod bild;
 pub mod bok;
 pub mod disa;
+pub mod ella;
 pub mod elsa;
 pub mod fagel;
 pub mod figur;

@@ -3,11 +3,14 @@
 // Längderna uppmätta (Malin v4, 2026-11-30). Malin börjar när rörelsen har landat (lead); tail = svar, reaktion och paus. Rösten ändras aldrig i fart.
 import { ROST_EN } from './rost-en.mjs';
 import { ROST_DE } from './rost-de.mjs';
+import { ROST_PL } from './rost-pl.mjs';
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur ../en/rost.txt, längderna i rost-en.mjs (verktyg/rost-en.py), 2026-12-04
 // DE: hälsningar: bara mus-hej-1 och mus-hejda-3 finns på tyska (DE_FIL), så 09 och 45 får ordlösa glada pip som 065, 35 Hallo! (mus-hej-1)
 // DE: tyska (?de, DE=1), Mamas repliker ur ../de/rost.txt, längderna i rost-de.mjs (verktyg/rost-en.py … de), 2026-12-15. EN är sann även för tyska: samma pauser
 export const DE = typeof location !== 'undefined' ? new URLSearchParams(location.search).has('de') : process.env.DE === '1';
-export const EN = DE || (typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1');
+// PL: polska (?pl, PL=1), Julias repliker ur ../pl/rost.txt, längderna i rost-pl.mjs (verktyg/rost-en.py … pl), 2026-12-24. EN är sann även för polska.
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || (typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1');
 export const UPPSKATTAD = false;
 const ROST_SV = [
   ['01-titta-en-bok', 1.54, 'Titta! En bok.'], ['02-var-i-boken', 1.84, 'Det är vår i boken.'], ['03-odlingsladan-ar-tom', 3.01, 'Odlingslådan är tom. Vad ska växa här?'],
@@ -29,14 +32,16 @@ const ROST_SV = [
   ['47-en-spade', 2.68, 'Titta, en spade! Ska du gräva?'], ['48-grav-1', 2.18, 'Gräv, gräv … ett hål!'], ['49-grav-2', 2.09, 'Gräv, gräv … två hål!'], ['50-grav-3', 2.15, 'Gräv, gräv … tre hål!'], ['51-knack', 2.19, 'Knäck! Två bitar.'],
   ['52-en-odlingslada', 3.95, 'Det här är en odlingslåda. I jorden kan man odla.'], ['53-vad-kul-det-var', 1.22, 'Vad kul det var!'],   // tillagda 2026-11-30, spelas i radernas ordning
 ];
-const ROST_X = DE ? ROST_DE : ROST_EN;
-export const ROST = EN ? ROST_SV.map((r, i) => ROST_X[i + 1] ?? r) : ROST_SV;
+const ROST_X = PL ? ROST_PL : DE ? ROST_DE : ROST_EN;
+export const ROST = EN ? ROST_SV.map((r, i) => ROST_X[i + 1] ?? (PL ? [r[0], 0, ''] : r)) : ROST_SV;
 export const L = n => ROST[n - 1][1];
 // Orden inne i replikerna (s in i röstfilen), som scenen och ljuden väntar på. sv = Malins (2026-11-30), en = Shannys (whisper, 2026-12-04)
-export const ORD = DE ? ORD_DE() : EN ? ORD_EN() : { odling: 0.9, morot: 0.4, hal: [1.43, 1.27, 1.2], klapp: [0.1, 0.6], vaknar: 1.2, rot: 1.9, storlek: [1.1, 1.8, 2.6],
+export const ORD = PL ? ORD_PL() : DE ? ORD_DE() : EN ? ORD_EN() : { odling: 0.9, morot: 0.4, hal: [1.43, 1.27, 1.2], klapp: [0.1, 0.6], vaknar: 1.2, rot: 1.9, storlek: [1.1, 1.8, 2.6],
   knuff: 1.1, tugga: [0.15, 0.8], mums: 1.45, sol: 1.2, mull: 0.9 };
 function ORD_DE() { return { odling: 0.2, morot: 0.42, hal: [1.36, 1.28, 1.3], klapp: [0.06, 0.4], vaknar: 0.6, rot: 2.0, storlek: [1.31, 2.17, 2.94],
   knuff: 1.82, tugga: [0.05, 0.68], mums: 1.38, sol: 1.54, mull: 1.76 }; }   // Mamas filer, whisper -ml 1 + silencedetect −32 dB, 2026-12-15
+function ORD_PL() { return { odling: 0.35, morot: 0.1, hal: [1.50, 1.45, 1.75], klapp: [0.06, 0.30], vaknar: 0.7, rot: 2.15, storlek: [0.76, 1.40, 2.28],
+  knuff: 1.72, tugga: [0.10, 0.43], mums: 1.08, sol: 1.50, mull: 1.70 }; }   // Julias filer, silencedetect −35 dB + whisper -ml 1, 2026-12-24
 function ORD_EN() { return { odling: 0.95, morot: 0.3, hal: [1.6, 1.55, 1.45], klapp: [0.05, 0.44], vaknar: 0.95, rot: 2.5, storlek: [1.95, 3.1, 4.05],
   knuff: 1.85, tugga: [0.15, 0.65], mums: 1.4, sol: 1.3, mull: 1.53 }; }   // whisper -ml 1 + silencedetect −32 dB, 2026-12-04
 const f = (n, o, v) => [n.replace(/-\d+(-stark)?$/, '') + '/' + n, o, v];
@@ -101,10 +106,12 @@ export const RADER = [
   rad('42', 42, 0.8, 1.2, 'Himlen', 'Molnet guppar, kameran glider, solen blinkar', { vy: 'himmel', moln: 'vid' }, a => [f('glimt-1', a + 1.5, 0.5)], 'glimt'),
   rad('43', 43, 0.6, 1.6, 'Odlingslådan, halvbild', 'Den mellersta moroten studsar. Mullvaden vinkar med en tass, sjunker ner, luckan stängs', { vy: 'hejda', mus: 'glad', mull: 'vinkar' }, (a, e) => [f('pop-1', a + 0.4, 0.4), f('fnys-sot-2', e, 0.6), f('prassel-tyg-1', e + 0.5, 0.5)], 'mullvadens fnys, prassel-tyg'),
   rad('44', 44, 1.0, 1.0, 'Musen och kritan, halvnära', 'Kritan glider in och svajar, musen nickar', { vy: 'mus', mus: 'nick', mull: '', lucka: 0, kritan: 'hej' }, () => [], '–'),
-  rad('45', 45, 0.5, 1.6, 'Musen, halvnära', 'Musen vinkar (armen bakom kroppen)', { mus: 'pekar', kritan: '' }, (a, e) => [f(DE ? 'mus-fortjust-1' : 'mus-hejda-1', e + 0.1)], 'mus-hejda'),
+  rad('45', 45, 0.5, 1.6, 'Musen, halvnära', 'Musen vinkar (armen bakom kroppen)', { mus: 'pekar', kritan: '' }, (a, e) => [f(DE || PL ? 'mus-fortjust-1' : 'mus-hejda-1', e + 0.1)], 'mus-hejda'),
   rad('46', 46, 0.5, 1.8, 'Musen, närmare', 'Musen vinkar klart', { vy: 'nara', mus: 'hurra' }, (a, e) => [f('mus-hejda-3', e + 0.1)], 'mus-hejda'),
   rad('47', 0, 0, 3.05, 'Boken, helbild', 'Kameran ut, musen först, lådan fälls ihop, pärmen slås igen', { vy: 'bord', parm: 0, kort: 0, mus: null }, () => [f('prassel-tyg-1', 0.8), f('landa-mjuk-1', 1.3, 0.8)], 'prassel-tyg, landa-mjuk'),
 ];
+// PL: rad 44 ("Hej då, kritan. Tack för hjälpen.") är struken, som i den svenska filmen (satt-ihop.sh klipper bort den, Sanna 2026-12-13): raden är 0 s
+if (PL) Object.assign(RADER.find(r => r.id === '44'), { d: 0, malin: [], ljud: [] });
 // EN (Sanna 4/12): uppslag.js rader() lägger 0,6 s paus efter varje replik, för att Shanny var snabbare än Malin. I 068 är hon långsammare
 // (+22,7 s på 53 repliker, 2026-12-04), så pausen läggs bara där hennes replik är kortare än Malins; raderna blir ändå längre av repliken själv.
 // Öppningen (01–03) får ingen extra paus: första teckningen (rad 04) ligger redan efter intromusiken (9,05 s) på svenska, 17,3 s.

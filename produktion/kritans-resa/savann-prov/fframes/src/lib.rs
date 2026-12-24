@@ -411,6 +411,10 @@ pub struct Prov {
     pub djur: bool,
     /// landskapet i fönstret: SAVANNEN, eller stoppens eget (../../stopp/src/salen.rs: ISEN)
     pub land: Land,
+    /// 107: egna saker i mellanlagret i `bild` och `landskap` (vägen in): fil, bredd/höjd, x i lagret, botten, höjd (fönstrets px)
+    pub extra: Vec<(&'static str, f64, f64, f64, f64)>,
+    /// bakgrunden förskjuten så här långt åt vänster (fönstrets px), så att skarven mellan plattorna inte hamnar mitt i bild vid ett stopp (110)
+    pub bg_fas: f64,
 }
 
 /// ett landskap: bakgrundsbilden, sakerna i mellanlagret (som TRAD) och det som far förbi närmast (None = grästuvor, annars en bild)
@@ -440,7 +444,7 @@ impl Prov {
         let stopp = vag[(BROMS[1] * 120.) as usize];
         let lejon_x = FW / 2. + 150. + vag[((BROMS[1] + LEJON_D) * 120.) as usize] * PX_PER;
         let vila_pos = { let mut sc = farg.clone(); katt.sitt(&mut sc); (sc.world_position(katt.ben["Head"]), sc.world_position(katt.ben["Hips"])) };
-        Prov { mat: std::env::var("KATT_MAT").unwrap_or_else(|_| MAT.into()), farg, mask, katt, vila_pos, renderer: kritan::bild::renderer(), vag, giraff_x: FW / 2. + stopp * PX_PER, lejon_x, fri: vec![], djur: true, land: SAVANNEN }
+        Prov { mat: std::env::var("KATT_MAT").unwrap_or_else(|_| MAT.into()), farg, mask, katt, vila_pos, renderer: kritan::bild::renderer(), vag, giraff_x: FW / 2. + stopp * PX_PER, lejon_x, fri: vec![], djur: true, land: SAVANNEN, extra: vec![], bg_fas: 0. }
     }
     fn s(&self, t: f64) -> f64 { let i = (t * 120.).clamp(0., (self.vag.len() - 2) as f64); let a = i.floor() as usize; self.vag[a] + (self.vag[a + 1] - self.vag[a]) * (i - a as f64) }
 
@@ -842,7 +846,11 @@ impl Prov {
     }
 
     /// utsikten genom fönstret i fönstrets egna px (FW × FH), förskjuten s
-    fn utsikt<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { self.utsikt_med(t, self.s(t) * PX_PER, &self.fri, Svgr::empty(), ctx) }
+    fn utsikt<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let s = self.s(t) * PX_PER;
+        let extra: Vec<Svgr<'a>> = self.extra.iter().filter_map(|&(fil, bh, x, y, h)| ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x - s - h * bh / 2.} y={y - h} width={h * bh} height={h} />))).collect();
+        self.utsikt_med(t, s, &self.fri, if extra.is_empty() { Svgr::empty() } else { fframes::svgr!(<g>{extra}</g>) }, ctx)
+    }
     /// bussens sträcka i fönstrets px vid t på provets klocka (stoppen fortsätter härifrån)
     pub fn s_px(&self, t: f64) -> f64 { self.s(t) * PX_PER }
     /// utsikten vid sträckan s (fönstrets px). fri: (x, halva bredden) i lagret där inga träd ställs; extra ritas i mellanlagret
@@ -852,7 +860,7 @@ impl Prov {
         let kx = -(s * 0.15).rem_euclid(1600.);
         let _kullar = format!("translate({kx:.1} 0)");
         // bakgrunden: himmel, kullar och slätt i en Flow-bild, 1640 × 922 i fönstrets px
-        let bx = (s * BG_FART).rem_euclid(2. * BG_B);
+        let bx = (s * BG_FART + self.bg_fas).rem_euclid(2. * BG_B);
         let bakgrund: Vec<Svgr<'a>> = match ctx.get_image(self.land.bakgrund) {
             Some(im) => (0..3).map(|k| {
                 let x0 = k as f64 * BG_B - bx;

@@ -6,13 +6,15 @@ cd "$(dirname "$0")/.."
 # --en: engelska versionen → film/avsnitt-046-en.mp4 (2026-12-04), i 054:s och 060:s mönster: det engelska bilderboksintrot
 # (Little Animal Stories!, kaninen i fönstret), scenen mottagningen-en och prenumerera-en, mixen +6 dB och mastrad i två pass.
 # Den svenska vägen nedanför är orörd (scenen ensam).
-if [ "$1" = --en ]; then
-  UT=film/avsnitt-046-en.mp4
-  INTRO=../../produktion/youtube/bilderbok-intro/intro-en-kaninen-kanel
-  PREN=../../produktion/youtube/prenumerera/prenumerera-en
-  SCEN=scener/mottagningen/mottagningen-en
+# --pl / --de: samma sak med språkets intro, scen (mottagningen-pl / -de) och prenumerera-kort (2026-12-24).
+if [ "$1" = --en ] || [ "$1" = --pl ] || [ "$1" = --de ]; then
+  L=${1#--}
+  UT=film/avsnitt-046-$L.mp4
+  INTRO=../../produktion/youtube/bilderbok-intro/intro-$L-kaninen-kanel
+  PREN=../../produktion/youtube/prenumerera/prenumerera-$L
+  SCEN=scener/mottagningen/mottagningen-$L
   langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
-  T=film/.tmp-en; mkdir -p $T
+  T=film/.tmp-$L; mkdir -p $T
   V="-c:v libx264 -pix_fmt yuv420p -r 30 -an"
   ffmpeg -loglevel error -y -i $INTRO.mp4 -vf scale=1920:1080:out_range=tv -color_range tv $V $T/00.mp4
   ffmpeg -loglevel error -y -i $SCEN.mp4 -vf scale=1920:1080:out_range=tv -color_range tv $V $T/01.mp4

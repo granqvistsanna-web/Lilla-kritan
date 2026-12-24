@@ -49,3 +49,20 @@ Pausat för att datorn var överbelastad. Uppdelningen mot de nya filmerna står
 - Koden för de pushade avsnitten ligger på `claude/sprakversioner` (arbetskopian `~/.cache/lk-sprakversioner`, gles utcheckning) och ocommittad i huvudrepot. Molnet renderar en 2D-bilderbok på 11–20 min: `cd ~/.cache/lk-sprakversioner && bash verktyg/molnrender.sh avsnitt/NNN-…/scener/<scen> --bitar 10 --pl`. Filmen hamnar i arbetskopian; `klar-pl.sh` i nattens scratchpad kopierade den till huvudrepot, körde `film/satt-ihop.sh --pl`, `qa-film.sh` och `qa-uttal.py … --sprak pl`.
 - `skicka.sh` i handover-mappen fungerar inte längre som den är (den polska koden är committad på huvudgrenen, så `git diff HEAD` är tom). Nattens `skicka2.sh` kopierar avsnittets filer och röstmapp i stället.
 - ElevenLabs 24/12: 26 431 tecken (tak 30 000).
+
+## Läget 24 dec kl. 13 (spår A, se `daglogg-2026-12-24-a.md`)
+
+| Avsnitt | Polska | Tyska |
+|---|---|---|
+| 022 | klar (`022-pl`) | **film klar** (`022-de`) |
+| 026, 027 | fanns / – | renderade i molnet, ska klippas ihop och kontrolleras |
+| 028 | – | kod klar och granskad, stillbilder kvar |
+| 029 | **film klar** (`029-pl`) | kod klar och granskad, stillbilder kvar |
+| 046 | kod granskad, i molnkön | kod granskad, i molnkön |
+| 052, 060 | i molnkön (052 renderas) | fanns |
+| 053 | **film klar** (`053-pl`) | kod granskad, i molnkön |
+| 059 | renderad, ska klippas ihop | renderad, ska klippas ihop |
+| 061, 062, 063, 067, 068 | kod klar, stillbilder och röstkoll kvar | fanns |
+| 066 | fanns | sist i molnkön |
+
+Inga ElevenLabs-omtagningar före 28/12 (krediterna slut). Tyska leopardintrot finns nu: `bilderbok-intro/intro-de-leoparden-lova.mp4`.

@@ -1,0 +1,201 @@
+{
+ "ark": "dockark.jpeg",
+ "bitar": {
+  "svans": [
+   0.832,
+   0.303
+  ],
+  "body": [
+   0.19,
+   0.318
+  ],
+  "huvud": [
+   0.513,
+   0.195
+  ],
+  "ora-m": [
+   0.447,
+   0.492
+  ],
+  "ora": [
+   0.569,
+   0.497
+  ],
+  "arm-r": [
+   0.664,
+   0.747
+  ],
+  "lar2": [
+   0.434,
+   0.798
+  ],
+  "lar": [
+   0.165,
+   0.805
+  ],
+  "arm": [
+   0.876,
+   0.757
+  ]
+ },
+ "lager": [
+  "svans",
+  "ora-bort",
+  "ben-1",
+  "arm-bort",
+  "body",
+  "ben-2",
+  "huvud",
+  "ora",
+  "arm"
+ ],
+ "delar": {
+  "svans": {
+   "bit": "svans",
+   "hojd": 739,
+   "fast": [
+    0.223,
+    0.949
+   ],
+   "plats": [
+    580,
+    810
+   ]
+  },
+  "body": {
+   "bit": "body",
+   "hojd": 540,
+   "fast": [
+    0.556,
+    0.981
+   ],
+   "plats": [
+    480,
+    850
+   ],
+   "smal": 1.1
+  },
+  "huvud": {
+   "bit": "huvud",
+   "hojd": 248,
+   "fast": [
+    0.832,
+    0.806
+   ],
+   "plats": [
+    320,
+    470
+   ]
+  },
+  "ora": {
+   "bit": "ora",
+   "hojd": 148,
+   "fast": [
+    0.5,
+    0.932
+   ],
+   "plats": [
+    308,
+    320
+   ]
+  },
+  "ora-bort": {
+   "bit": "ora-m",
+   "hojd": 140,
+   "fast": [
+    0.5,
+    0.929
+   ],
+   "plats": [
+    230,
+    310
+   ]
+  },
+  "arm": {
+   "bit": "arm",
+   "hojd": 195,
+   "fast": [
+    0.849,
+    0.233
+   ],
+   "plats": [
+    385,
+    560
+   ]
+  },
+  "arm-bort": {
+   "bit": "arm",
+   "hojd": 175,
+   "fast": [
+    0.854,
+    0.243
+   ],
+   "plats": [
+    285,
+    550
+   ],
+   "mork": [
+    0.82,
+    0.8,
+    0.8
+   ]
+  },
+  "ben-2": {
+   "bit": "lar",
+   "hojd": 280,
+   "fast": [
+    0.603,
+    0.443
+   ],
+   "plats": [
+    520,
+    770
+   ],
+   "spegla": true
+  },
+  "ben-1": {
+   "bit": "lar2",
+   "hojd": 268,
+   "fast": [
+    0.578,
+    0.44
+   ],
+   "plats": [
+    340,
+    760
+   ],
+   "spegla": true
+  }
+ },
+ "kopplad": {
+  "ora": "huvud",
+  "ora-bort": "huvud"
+ },
+ "ren_kant": [
+  "ora",
+  "ora-bort"
+ ],
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   0.36,
+   0.42,
+   0.055
+  ]
+ },
+ "poser": [
+  {},
+  {
+   "huvud": 7,
+   "arm": -14,
+   "svans": -5
+  },
+  {
+   "huvud": -6,
+   "arm": 10,
+   "arm-bort": 8,
+   "svans": 5,
+   "bl": 0
+  }
+ ]
+}

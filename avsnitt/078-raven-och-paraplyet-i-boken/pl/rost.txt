@@ -1,0 +1,63 @@
+01-titta-en-bok  [warm] Zobacz! Książeczka.
+02-host-i-boken  [happy] Och! W książeczce jest jesień!
+03-roda-och-gula-lov  [warm] Czerwone listki, żółte listki. Jak ładnie!
+04-hej-raven  [happy] Cześć, lisku!
+05-pa-promenad  [curious] Idziesz na spacer, lisku?
+06-hor-du  [curious] Słyszysz? Kap, kap, kap. Co to?
+07-det-regnar  [happy] Aha! Pada deszczyk!
+08-blota-oron  [surprised] Ojej! Co się stało, lisku? Zmokłeś?
+09-alldeles-blota  [warm] Oj, uszka całe mokre!
+10-kritan-ritar-tak  [curious] Patrz, kredka rysuje coś okrągłego, jak mały daszek. Co to będzie?
+11-ett-paraply  [happy] Parasol! Proszę, lisku!
+12-tack-kritan  [happy] Dziękujemy, kredko!
+13-dropp-pa-paraplyet  [playful] Kap, kap, kap na parasol!
+14-oronen-ar-torra  [warm] I już! Uszka są suche.
+15a-ett-lov-som-gar  [surprised] Och! Co to takiego?
+15b-ett-lov-som-gar  [happy] Listek na nóżkach!
+16-vem-ar-under-lovet  [curious] Kto jest pod listkiem?
+17-hej-musen  [happy] Mała myszka! Cześć, myszko!
+18-fryser-du  [curious] Zimno ci, myszko?
+19-far-musen-plats  [curious] Myszka zmieści się pod parasolem, lisku?
+20-kom-in-1  [playful] Chodź, chodź… o, tak!
+21-vad-skont  [happy sigh] Ach, od razu lepiej!
+22b-vad-ar-det-som-later  [curious] Słyszysz? Kto tam sapie?
+23-hej-igelkotten  [happy] Jeżyk! Cześć, jeżyku!
+24-vad-blot-du-ar  [surprised] Ojej, jaki jesteś mokry!
+25-far-igelkotten-plats  [curious] A jeżyk też się zmieści, lisku?
+26-kom-in-2  [playful] Chodź, chodź… o, tak!
+27a-taggarna-sticks  [surprised] Oj! Co się stało?
+27b-taggarna-sticks  [chuckles] Aha! Kolce kłują!
+28-flyttar-sig-lite  [warm] Jeżyk troszkę się przesunął. Teraz dobrze!
+29-alla-under-paraplyet  [warm] Teraz wszyscy są pod parasolem.
+30-vad-ar-det-som-droppar  [surprised] Ojej! Co tu kapie?
+31-svansen-far-inte-plats  [chuckles] To ogonek liska! Nie mieści się!
+32-for-litet  [curious] Hmm… parasol jest za mały. Co teraz zrobimy?
+33-kritan-ritar-stort  [curious] Kredka rysuje coś wielkiego. Zgadniesz, co to?
+34-en-koja  [happy] Och, domek z liści! Proszę, lisku!
+35-tack-for-kojan  [happy] Dziękujemy za domek, kredko!
+36-musen-gar-in  [playful] Najpierw wchodzi myszka.
+37-igelkotten-gar-in  [playful] Potem wchodzi jeżyk.
+38-kom-in-raven  [playful] Teraz ty, lisku. Chodź, chodź!
+39a-far-svansen-plats  [curious] Hmm… a ogonek?
+39b-far-svansen-plats  [curious] Zmieści się?
+40-hela-svansen  [happy] Tak! Zmieścił się cały ogonek!
+41-tre-djur  [warm] Jeden… dwa… trzy. Troje przyjaciół w domku!
+42-torrt-och-varmt  [warm] Na dworze pada deszcz. A w domku jest cieplutko.
+43-dropp-pa-taket  [playful] Kap, kap, kap na daszek! Jak przytulnie!
+44a-nu-ar-det-tyst  [curious] Ciii. Posłuchaj.
+44b-nu-ar-det-tyst  [curious] Co się stało? Jest tak cicho.
+45-regnet-har-slutat  [happy] Och! Deszczyk przestał padać! I jest słoneczko!
+46-alla-gar-ut  [cheerful] Wszyscy mogą już wyjść!
+47a-en-regnbage  [surprised] Och, spójrz w górę! Co to takiego?
+47b-en-regnbage  [happy] Tęcza!
+48-sol-och-regn  [warm] Kiedy pada deszczyk i świeci słoneczko, robi się tęcza.
+49-fargerna  [warm] Czerwony… żółty… zielony… i niebieski.
+50-mysig-hostdag  [warm] Jaki miły jesienny dzień!
+51-torka-svansen  [curious] Co mówisz, lisku? Idziesz do domu wysuszyć ogonek?
+52-bra-ide  [cheerful] Tak, dobry pomysł!
+53-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+54-hej-da-musen  [warm] Pa, pa, myszko!
+55-hej-da-igelkotten  [happy] Pa, pa, jeżyku!
+56-hej-da-kojan  [warm] Pa, pa, domku!
+57-hej-da-regnbagen  [warm] Pa, pa, tęczo!
+58-hej-da-raven  [happy] Pa, pa, lisku! Do zobaczenia!

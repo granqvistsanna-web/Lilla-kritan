@@ -1,0 +1,37 @@
+02-stor-grasmatta  [happy] Schau mal! So eine große Wiese!
+03-hej-hunden  [happy] Hallo, kleiner Hund!
+04-bygga-nagot  [curious] Was sagst du, kleiner Hund? Willst du was bauen?
+05-hunden-tanker  [curious] Hm… woran denkt der kleine Hund wohl?
+06-en-lekplats  [happy] Ein Spielplatz! Mit Sandkasten und Rutsche!
+07-hur-bygga  [curious] Oh! Aber wie soll ein kleiner Hund das alles bauen?
+t1-kritan-ritar  [curious] Schau mal! Der Malstift malt was für den Hund!
+t2-en-telefon  [happy] Ein Telefon! Danke, lieber Malstift!
+t3-hunden-ringer  [happy] Gute Idee! Wir rufen jemanden an!
+08-hor-du  [curious] Hörst du das?
+09-stor-skopa  [curious] Wer hat so eine große Schaufel?
+10-en-gravskopa  [happy] Ein Bagger!
+11-hej-gravskopan  [warm] Hallo, Bagger! Hier kommt der Sandkasten hin. Gräbst du uns ein Loch?
+15-bra-gravskopan  [happy] Das ist aber ein großes Loch! Toll gemacht, Bagger!
+g2-langa-gafflar  [curious] Wer hat zwei lange Gabeln?
+g3-en-gaffeltruck  [happy] Ein Gabelstapler!
+g4-hej-gaffeltrucken  [warm] Hallo, Gabelstapler! Legst du den Rahmen um das Loch?
+g6-bra-gaffeltrucken  [happy] Passt genau! Danke, Gabelstapler!
+16-vem-piper  [curious] Hör mal! Wer macht denn da piep, piep?
+17-stort-flak  [curious] Wer bringt denn so viel Sand?
+18-en-lastbil  [happy] Ein Kipplaster!
+21-en-sandlada  [happy] Tada! Ein Sandkasten!
+22-bra-lastbilen  [happy] So viel Sand! Super, Kipplaster!
+23-sa-tung  [warm] Uff! Die Rutsche ist ganz schön schwer!
+25-lang-arm  [curious] Wer hat einen langen Arm und einen Haken?
+26-en-kran  [happy] Ein Kran!
+27-hej-kranen  [warm] Hallo, Kran! Hebst du die Rutsche hoch?
+31-bra-kranen  [happy] Genau da kommt sie hin! Danke, Kran!
+32-lekplatsen-klar  [happy] Geschafft! Der Spielplatz ist fertig!
+33-ska-hunden-aka  [curious] Willst du mal rutschen, kleiner Hund?
+36-en-tva-tre-fyra  [happy] Eins, zwei, drei, vier! Bagger, Gabelstapler, Kipplaster und Kran!
+37-rolig-dag  [warm] Das war ein schöner Tag!
+38-en-gang-till  [curious] Was sagst du, kleiner Hund? Noch mal rutschen?
+39-vad-kul  [happy] Juhu! Noch einmal!
+40-da-sager-vi-hej-da  [warm] Aber erst sagen wir Tschüss.
+41-hej-da-fordonen  [warm] Tschüss, Bagger! Tschüss, Gabelstapler! Tschüss, Kipplaster! Tschüss, Kran!
+42-hej-da-hunden  [happy] Tschüss, kleiner Hund! Bis bald!

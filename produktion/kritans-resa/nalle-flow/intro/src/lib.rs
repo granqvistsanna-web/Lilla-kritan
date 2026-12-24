@@ -1,4 +1,4 @@
-//! Kritans resa: introt (format/kritans-resa.md), samma i varje avsnitt. Det enda ett avsnitt byter är `Plats` (PLATS=savannen|havet|isen).
+//! Kritans resa: introt (format/kritans-resa.md), samma i varje avsnitt. Det enda ett avsnitt byter är `Plats` (PLATS=savannen|havet|isen|bondgarden|djungeln|floden).
 //! Lilla planeten (Sanna 21/12: "Only C"): ett klot med Flow-kartan rullar under träbussen (Sculta, produktion/sculta/resa-buss),
 //! kritan ritar den streckade vägen framför bussen, platsens ikon poppar upp när bussen är framme
 //! och kameran går in mot ikonen. De sista 0,9 s täcks av kritövergången (verktyg/kritovergang/skarv.sh) in i avsnittet.
@@ -24,7 +24,11 @@ pub const HAVET: Plats = Plats { namn: "Havet", ikon: include_bytes!("../media/v
 pub const ISEN: Plats = Plats { namn: "Nordpolen", ikon: include_bytes!("../media/isberg.png"), ikon_hb: 473. / 640., karta: [0.035, 0.165], skugga: Some(include_bytes!("../media/isberg-skugga.png")) };
 /// bondgården (108): den röda ladan i Nordamerika, så att bussen kör över havet
 pub const BONDGARDEN: Plats = Plats { namn: "Bondgården", ikon: include_bytes!("../media/lada.png"), ikon_hb: 560. / 640., karta: [0.215, 0.27], skugga: None };
-pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, _ => SAVANNEN } }
+/// djungeln (107): palmen i Sydamerika
+pub const DJUNGELN: Plats = Plats { namn: "Djungeln", ikon: include_bytes!("../media/palm.png"), ikon_hb: 640. / 617., karta: [0.315, 0.645], skugga: None };
+/// floden (110): vassen i södra Afrika, väster om savannens punkt
+pub const FLODEN: Plats = Plats { namn: "Floden", ikon: include_bytes!("../media/vass.png"), ikon_hb: 760. / 457., karta: [0.538, 0.745], skugga: None };
+pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
 

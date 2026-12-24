@@ -1,0 +1,75 @@
+01-hej-kaninen  [warm] Oh, hello! Look, there's the bunny! Hi, little bunny!
+02-en-korg  [curious] What do you have there, little bunny? A basket!
+03-picknick  [happy] It's picnic day! But the basket is empty.
+04-hjalpa-till  [curious] Crayon, can you help?
+05-kritan-ritar  [happy] Yes! Here comes the crayon!
+06-vad-blir-det  [curious] What's it going to be?
+07-ett-apple  [happy] An apple!
+08-farg-applet  [curious] What color will the apple be?
+09-rod  [happy] Red!
+10-rott-apple  [warm] A red apple.
+11-ner-i-korgen  [playful] Into the basket!
+12-ritar-igen  [curious] The crayon is drawing again.
+13-en-banan  [happy] A banana!
+14-farg-bananen  [curious] What color will the banana be?
+15-bla-banan  [surprised] Wait! A blue banana?
+16-inte-bla  [laughs] The bunny shakes its head. No! Bananas aren't blue!
+17-vilken-ska  [curious] What color should the banana be?
+18-gul  [happy] Yellow!
+19-mycket-battre  [warm] A yellow banana. Much better!
+20-nagot-runt  [curious] Now the crayon is drawing something round.
+21-en-boll  [curious] The bunny thinks it's a ball. Is it a ball?
+22-ogon-och-ben  [surprised] No! It has eyes. And legs!
+23-en-groda  [happy] It's a frog!
+24-farg-grodan  [curious] What color will the frog be?
+25-gron  [happy] Green!
+26-grodan-picknick  [laughs] Hop! The frog wants to come to the picnic too!
+27-vet-redan  [laughs] Look! The bunny already knows! Do you know too?
+28-en-morot  [happy] A carrot!
+29-farg-moroten  [curious] What color will the carrot be?
+30-orange  [happy] Orange!
+31-varsagod  [warm] Here you go, little bunny!
+32-knapra  [laughs] Crunch, crunch! The bunny ate it all up!
+33-pa-golvet  [surprised] Whoa! Now the crayon is drawing on the floor!
+34-sma-bar  [happy] Three little berries!
+35-farg-baren  [curious] What color will the berries be?
+36-bla-blabar  [happy] Blue! Blueberries!
+37-smakar-ett  [warm] The bunny tries one. Yum!
+38-strut-och-kula  [curious] The crayon is drawing a cone… and a scoop… and one more scoop!
+39-en-glass  [happy] Ice cream!
+40-farg-glassen  [curious] What color will the ice cream be?
+41-rosa  [happy] Pink!
+42-kall-och-god  [happy sigh] Mmm… pink ice cream.
+43-en-tva-tre  [playful] One circle. Two. Three!
+44-druvor  [happy] Grapes!
+45-farg-druvorna  [curious] What color will the grapes be?
+46-lila  [happy] Purple!
+47-en-nalle  [happy] A teddy bear!
+48-farg-nallen  [curious] What color will the teddy bear be?
+49-gron-nalle  [surprised] Uh-oh! A green teddy bear?
+50-kaninen-pekar  [laughs] The bunny is pointing at its tummy. What color should the teddy bear be?
+51-brun  [happy] Brown! Just like the bunny.
+52-kram  [warm] A great big hug.
+53-ett-agg  [happy] An egg!
+54-farg-agget  [curious] What color will the egg be?
+55-vit  [happy] White!
+56-forsiktigt  [warm] Careful, careful… into the basket.
+57-korgen-full  [happy] The basket is full! Time for our picnic!
+58-nagot-rott  [curious] What did the bunny find? Something red!
+59-det-roda  [happy] The red apple!
+60-nagot-gult  [curious] And something yellow!
+61-den-gula  [happy] The yellow banana!
+62-kvack  [laughs] And who says ribbit? The green frog!
+63-nagot-lila  [curious] Something purple!
+64-de-lila  [happy] The purple grapes!
+65-nagot-rosa  [curious] Something pink!
+66-den-rosa  [happy] The pink ice cream! Yum!
+67-sista-sak  [curious] Look! The crayon is drawing one last thing. A great big curve, all across the wall!
+68-vilken-farg  [curious] What color will it be?
+69-alla-farger  [surprised] All the colors!
+70-en-regnbage  [happy] A rainbow!
+71-tack-kritan  [warm] Thank you, crayon! So pretty!
+72-ska-kritan  [curious] What's that, little bunny? Can the crayon come to the picnic too?
+73-bra-ide  [happy] Yes! Good idea!
+74-hej-da  [warm] Let's say goodbye.
+75-hej-da-kaninen  [happy] Bye, crayon! And bye-bye, little bunny! See you soon!

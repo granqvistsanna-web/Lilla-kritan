@@ -478,7 +478,8 @@ const ljudDe = f => { const n = f.split('/').pop(); return DE_FIL[n] ? `${DE_FIL
 // Polska: "hej" är en polsk hälsning, så de svenska tagningarna gäller; bara "hej då" byts, mot "Pa, pa!" (2026-12-13).
 // Musens hej då (065) säger "hej då": ett ordlöst glatt pip tills det finns en polsk tagning (2026-12-14).
 // 066: kanin-hejda-2 är en kopia av polska hejda-3; 069: rävens "Pa, pa!" (rav-gullig-pl/, ElevenLabs SFX 2026-12-15).
-const PL_FIL = { 'kanin-hejda-3': 'kanin-gullig-pl/kanin-hejda-3', 'kanin-hejda-2': 'kanin-gullig-pl/kanin-hejda-2', 'rav-gullig-8': 'rav-gullig-pl/rav-gullig-8', 'rav-gullig-8b': 'rav-gullig-pl/rav-gullig-8b', 'mus-hejda-3': 'mus-fortjust/mus-fortjust-1' };
+const PL_FIL = { 'kanin-hejda-3': 'kanin-gullig-pl/kanin-hejda-3', 'kanin-hejda-2': 'kanin-gullig-pl/kanin-hejda-2', 'rav-gullig-8': 'rav-gullig-pl/rav-gullig-8', 'rav-gullig-8b': 'rav-gullig-pl/rav-gullig-8b', 'mus-hejda-3': 'mus-fortjust/mus-fortjust-1',
+  'groda-hejda-1': 'groda-prat/groda-prat-3', 'groda-hejda-2': 'groda-prat/groda-prat-2', 'rav-gullig-8c': 'rav-gullig-pl/rav-gullig-8b' };   // 062, 067: ordlöst kväk; 063 (2026-12-24)
 const ljudPl = f => PL_FIL[f.split('/').pop()] ?? f;
 const ljudEn = f => { const n = f.split('/').pop(); return EN_FIL[n] ? `${EN_FIL[n]}/${n}` : f; };
 export function starta({ RAD, ROST, DURATION }, plan, bildruta, { rost, vol, matta, RIT, extra = [] }) {

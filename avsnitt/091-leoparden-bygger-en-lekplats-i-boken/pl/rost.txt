@@ -1,0 +1,37 @@
+02-stor-grasmatta  [happy] Zobacz! Jaka duża zielona łąka!
+03-hej-hunden  [happy] Cześć, piesku!
+04-bygga-nagot  [curious] Co mówisz, piesku? Chcesz coś zbudować?
+05-hunden-tanker  [curious] Hmm… o czym myśli piesek?
+06-en-lekplats  [happy] Plac zabaw! Z piaskownicą i zjeżdżalnią!
+07-hur-bygga  [curious] Ojej! Jak taki mały piesek to wszystko zbuduje?
+t1-kritan-ritar  [curious] Patrz! Kredka rysuje coś dla pieska!
+t2-en-telefon  [happy] Telefon! Dziękujemy, kredko!
+t3-hunden-ringer  [happy] Dobry pomysł! Dzwonimy po pomoc!
+08-hor-du  [curious] Słyszysz?
+09-stor-skopa  [curious] Kto ma taką wielką łyżkę?
+10-en-gravskopa  [happy] Koparka!
+11-hej-gravskopan  [warm] Cześć, koparko! Tu będzie piaskownica. Wykopiesz nam dół?
+15-bra-gravskopan  [happy] Ale duży dół! Brawo, koparko!
+g2-langa-gafflar  [curious] Kto ma takie długie widły?
+g3-en-gaffeltruck  [happy] Wózek widłowy!
+g4-hej-gaffeltrucken  [warm] Cześć, wózku widłowy! Położysz ramę dookoła dołu?
+g6-bra-gaffeltrucken  [happy] W sam raz! Dziękujemy, wózku widłowy!
+16-vem-piper  [curious] Posłuchaj! Kto robi pip, pip?
+17-stort-flak  [curious] Kto wiezie tyle piasku?
+18-en-lastbil  [happy] Wywrotka!
+21-en-sandlada  [happy] Ta-dam! Piaskownica!
+22-bra-lastbilen  [happy] Ile piasku! Brawo, wywrotko!
+23-sa-tung  [warm] Uff! Jaka ciężka zjeżdżalnia!
+25-lang-arm  [curious] Kto ma długie ramię i hak?
+26-en-kran  [happy] Dźwig!
+27-hej-kranen  [warm] Cześć, dźwigu! Podniesiesz zjeżdżalnię?
+31-bra-kranen  [happy] Idealnie! Dziękujemy, dźwigu!
+32-lekplatsen-klar  [happy] Hura! Plac zabaw gotowy!
+33-ska-hunden-aka  [curious] Chcesz zjechać, piesku?
+36-en-tva-tre-fyra  [happy] Jeden, dwa, trzy, cztery! Koparka, wózek widłowy, wywrotka i dźwig!
+37-rolig-dag  [warm] Ale fajny dzień!
+38-en-gang-till  [curious] Co mówisz, piesku? Jeszcze raz na zjeżdżalnię?
+39-vad-kul  [happy] Hura! Jeszcze raz!
+40-da-sager-vi-hej-da  [warm] Ale najpierw robimy pa, pa!
+41-hej-da-fordonen  [warm] Pa, pa, koparko! Pa, pa, wózku widłowy! Pa, pa, wywrotko! Pa, pa, dźwigu!
+42-hej-da-hunden  [happy] Pa, pa, piesku! Do zobaczenia!

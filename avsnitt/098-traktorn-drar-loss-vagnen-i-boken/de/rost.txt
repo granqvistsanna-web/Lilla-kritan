@@ -1,0 +1,28 @@
+02-vag-vid-hagen  [happy] Schau mal! Wir sind auf dem Bauernhof!
+03-hej-hasten  [happy] Hallo, liebes Pferd!
+04-vagn-med-applen  [happy] So viele Äpfel! Der ganze Wagen ist voll!
+05-fastnade-i-leran  [surprised] Oje! Das Rad steckt im Matsch fest.
+06-drar-och-drar  [curious] Das Pferd zieht und zieht.
+07-sitter-fast  [warm] Aber der Wagen bewegt sich nicht.
+08-hor-du  [curious] Hörst du das?
+09-vem-puffar  [curious] Wer macht denn da tuck, tuck, tuck?
+10-en-traktor  [happy] Ein Traktor!
+11-hej-kaninen  [happy] Und da ist der Hase! Hallo, kleiner Hase!
+12-kan-du-dra-loss  [warm] Lieber Traktor, kannst du den Wagen rausziehen?
+13-fram-med-repet  [playful] Her mit dem Seil!
+14-traktorn-drar  [playful] Und los! Ziehen, ziehen!
+15-lite-till  [curious] Noch ein bisschen?
+16-dra-dra  [playful] Ziehen, ziehen!
+17-dra-dra-loss  [playful] Ziehen, ziehen… und raus!
+18-lera-pa-nosen  [surprised] Oh! Der Hase hat Matsch auf der Nase!
+19-bra-traktorn  [happy] Super, Traktor!
+04b-applet-trillade  [surprised] Hoppla! Da ist ein Apfel runtergefallen.
+04c-var-ar-applet  [curious] Wo ist er denn hin?
+04d-bland-blommorna  [happy] Da ist er ja! Mitten in den Blumen!
+04e-lagger-tillbaka  [warm] Und zurück in den Wagen!
+22-tack  [happy] Danke, lieber Traktor! Danke, kleiner Hase!
+23-hem-till-stallet  [playful] Brumm, brumm… ab nach Hause in den Stall!
+25-bra-att-du-hjalpte  [warm] Du hast so toll geholfen, kleiner Hase!
+27-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+28-hej-da-traktorn  [warm] Tschüss, Traktor! Tschüss, liebes Pferd!
+29-hej-da-kaninen  [happy] Tschüss, kleiner Hase! Bis bald!

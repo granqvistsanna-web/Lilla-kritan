@@ -1,0 +1,60 @@
+01-bussen-pa-savannen  [happy] Zobacz! Autobus dojechał na sawannę!
+02-hej-nallen  [warm] A tu jest miś! Cześć, misiu!
+03-vem-bor-pa-savannen  [curious] Kto mieszka na sawannie?
+04-nu-aker-vi  [cheerful] Jedziemy!
+05-vem-ar-det  [curious] Oj! A kto to?
+06-en-giraff  [happy] Żyrafa!
+07-giraffen-ater-blad  [warm] Mniam, mniam! Żyrafa je listki.
+08-nallen-stracker-pa-halsen  [laughs] Miś też wyciąga szyję!
+09-hej-da-giraffen  [happy] Pa, pa, żyrafo!
+10-nu-aker-vi-2  [cheerful] Jedziemy dalej!
+11-vem-ar-det-2  [curious] Hmm… kto się tam schował?
+12-ett-lejon  [happy] Lew!
+13-lejonet-gaspar  [surprised] Och, jak lew ziewa!
+14-nallen-gaspar  [laughs] Teraz miś też ziewa!
+15-hej-da-lejonet  [happy] Pa, pa, lwie!
+16-nu-aker-vi-3  [cheerful] Autobus znowu rusza!
+28-dar-ar-tradet  [happy] Patrz! Drzewo jak parasol!
+29-randigt-vem-ar-det  [curious] Oj, paski! A kto to?
+30-en-zebra  [happy] Zebra!
+31-zebran-springer  [happy] Zebra biegnie razem z autobusem!
+32-nallen-klappar-med  [laughs] A miś klaszcze w łapki!
+33-hej-da-zebran  [happy] Pa, pa, zebro!
+34-nu-aker-vi-5  [cheerful] Jedziemy jeszcze kawałek!
+17a-bussen-tar-paus  [warm] Teraz autobus robi przerwę.
+17b-vill-du-fika  [curious] Zobaczymy, co jeszcze jest na sawannie? I napijesz się czegoś, misiu?
+17c-ja-vad-kul  [happy] O tak, ale fajnie!
+17-kritan-ritar  [warm] Patrz, kredka coś rysuje!
+18-vad-blir-det  [curious] Hmm… co to będzie?
+19-en-sol  [happy] Słoneczko!
+20-solen-ar-varm  [warm] Na sawannie słoneczko mocno grzeje.
+21-vad-blir-det-nu  [curious] A teraz? Co to będzie?
+22-ett-trad  [happy] Drzewo!
+23-platt-topp  [warm] To drzewo wygląda jak parasol.
+24-och-vad-blir-det-nu  [curious] I jeszcze jeden rysunek! Co to będzie?
+25-vatten  [happy] Woda!
+26-har-dricker-djuren  [warm] Tutaj zwierzątka piją wodę.
+26b-nallen-dricker-varm-mjolk  [chuckles] A miś pije ciepłe mleczko!
+27a-tack-kritan  [warm] Dziękujemy, kredko!
+27-nu-aker-vi-4  [cheerful] Koniec przerwy! Jedziemy!
+35-hor-du  [curious] Słyszysz?
+36-vem-ar-det-3  [curious] A kto to?
+37-en-elefant  [happy] Słoń!
+38-elefanten-sprutar  [laughs] Ojej! Słoń pryska wodą!
+39-rutan-ar-blot  [chuckles] Teraz szyba jest cała mokra!
+40-hej-da-elefanten  [happy] Pa, pa, słoniu!
+41-nu-aker-vi-6  [cheerful] Już prawie jesteśmy!
+42-vad-mycket-vi-sett  [happy] Ale dużo widzieliśmy!
+43-giraffen  [happy] Żyrafa.
+44-lejonet  [happy] Lew.
+45-zebran  [happy] Zebra.
+46-elefanten  [happy] Słoń.
+47-solen  [warm] Słoneczko.
+48-tradet  [warm] Drzewo.
+49-och-vattnet  [warm] I woda.
+50-framme  [happy] Jesteśmy na miejscu, przy wielkim drzewie!
+51-tack-bussen  [warm] Dziękujemy, autobusie!
+52-vilken-fin-resa  [happy] Och, jaka fajna wycieczka!
+53-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+54-hej-da-savannen  [happy] Pa, pa, sawanno!
+55-hej-da-nallen  [happy] Pa, pa, misiu! Do zobaczenia!

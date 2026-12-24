@@ -8,7 +8,7 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 | `film.js` | hela filmen: platsen, buskarna, gräset, gömposerna, scenerna, kritan och ljuden |
 | `index.html` | laddar avsnitt 2:s frusna `../dinon-sitter-fast/bas.html` med `film.js`. Basen läses bara, den ändras aldrig |
 | `rost/`, `rost.txt`, `rost-langd.json` | Malins repliker och deras längder. Hela tidslinjen räknas ur längderna |
-| `bilder/` | buskarna, löven, gräset och bladbakgrunden (frilagda), `original/` ur ElevenLabs, `jobb.json` prompterna, `frilagg.py` friläggningen, `kontur1–3.json` konturerna som kritan ritar |
+| `bilder/` | buskarna, löven och bladbakgrunden ur ElevenLabs, dungen och gräset ur Google Flow (frilagda), `original/` källbilderna, `jobb.json` prompterna, `frilagg.py` friläggningen, `kontur1–3.json` konturerna som kritan ritar |
 | `rendera-snabb.sh` | förhandsvisningen. `rendera-snabb.sh ljud` lägger bara nytt ljud på `bild.mp4` |
 | `strip.mjs` | bildremsor direkt ur scenen till `st/`: `node strip.mjs namn "a:b:steg,t,t" [kolumner] [bredd] [--js uttryck]` |
 | `rorelsekoll.mjs`, `ljudkoll.mjs` | glidande fötter och ryck i huvudet, och repliker ovanpå varandra eller på ett läte. Kommandona står överst i filerna |
@@ -52,7 +52,9 @@ node strip.mjs --js 'window.LJUD' > /tmp/l.json && node ljudkoll.mjs /tmp/l.json
 |---|---|
 | Röst: Malin, 34 repliker i hela tagningar (v4) | 1 431 |
 | Bilder: 8 st, id `8nDAr5VMPwROQB3XcR4m`, `KazJ8gUTxIzRb89Guxio`, `Kyw9Zqrt4j6jLnCJdvKk`, `SigB35FDMCgVajGsrne0`, `hVvMDipVX7RNb0vHwgbV`, `QzBDBQiKEuZw4ykAzsUL`, `kdIzEUNJLzYN8BM5HJXG`, `nwih16HD2MRghFt3nWCc` | ca 2 000 |
-| **Summa** (budget 6 000) | **ca 3 450** |
+| Bilder omgång 3, inga av dem används: berg, sten, träd, växter (`bilder/jobb-plats.json`), id `4YBMzAmupPG4YF9XhkKm`, `mYmXwFuKubgzNf3jSq5n`, `9Q2iwHhp3pqlox5wlvzu`, `OLvWNWLtN98g3QelmXfT` | ca 1 000 |
+| Skogsfond i 2K (`skog-h`), id `kYzggOxOaj7iM0I3Zm7g`. 2K kostar 1 530 per bild mot ca 250 i 1K. Används inte | 1 530 |
+| **Summa** (budget 6 000). Kontot var tomt 24/12 kl. 09:40, nya bilder görs i Google Flow | **ca 5 980** |
 
 Inga nya ljudeffekter och ingen ny musik.
 
@@ -82,6 +84,24 @@ Inga nya krediter användes.
 4. **30 bilder/s:** `rendera-snabb.sh` renderar bilden i 30 bilder/s till `dinon-gommer-sig-ny.mp4`, som byter plats med den gamla först när den är kontrollerad.
 
 Inga nya bilder, inga nya krediter.
+
+## Omgång 3, platsen och lilla dinons gång (24/12)
+
+Efter Sannas feedback under dagen (orden står i [format/dinoland.md](../../../format/dinoland.md) under *Platsen och kartan*). Måttet är Dinoland 1: en ren bild med få saker i kraftig krita.
+
+1. **Dungen:** gömpalmen stod ensam (*”the palm tree just looks randm and alone”*). Bakom det höga gräset står nu en dunge i EN bild ur Google Flow (`bilder/dunge.webp`: tre palmer, ormbunkar, en kottepalm), ritad med Dinoland 1:s palm som stilreferens. Den trappar ner mot gömpalmen, som blir dungens yttersta träd. Bakom buskarna står ingenting: där ritar kritan. Blocket ”platsen” i `film.js`.
+2. **Det höga gräset** är en ny tuva ur Flow i samma krita som palmens blad (`original/gras-tuva.jpg`), lagd fyra gånger i ett band av `frilagg.py`. Det gamla gräset ur ElevenLabs hade tunna streck i en annan stil. En glesare rad krittuvor längre fram och några runt ändarna gör att det växer ur ängen.
+3. **Tre vida bilder är omkadrerade** så att ingen dino klipps av bildkanten: när kritan ritar buske ett och två, och när lilla dinon tittar fram ur lilla busken.
+4. **Blundbilderna** (scen 2, 6, 12, 15, 19a) är halvbilder i stället för närbilder: hela lilla dinon syns med mark under fötterna och luft framför nosen.
+5. **Lilla dinons gång** (`gaFot`, `GANG`): kroppen väger över i takt med stegen, höften vickar, nosen nickar lite, foten rullar av och svansen följer efter. Fötterna står fortfarande på en punkt medan de bär.
+6. **Lilla dinons spring** (`spr: 1`, `SPR_L`): språng där bakbenen skjuter ifrån och frambenen tar emot, med en kort svävfas. Används i introt (i stället för de fem hoppen), när hon springer till svansen (scen 12) och när hon springer och gömmer sig (scen 27).
+7. **Kontrollerat:** glidkollen som förut (högst 16 mm per ruta i bild, 3:35 är de gömda fötterna), ljudkollen 34 repliker och 48 läten utan krockar, ansiktskollen tom.
+
+**Provat och borttaget samma dag:** lila berg i horisonten (*”remove the moutain in bg i dont like it”*), lösa träd, sten och markväxter utställda i gräset (*”they dont look seamless”*) och en blek målad skog som fond (*”it looks bad”*). Bilderna till dem kom ur ElevenLabs och ligger kvar i `bilder/original/` (berg, sten, trad, vaxter, skog-h) som kvitto, men används inte. `tradkoll.py` räknar hur länge en stam på en viss plats står bakom ett huvud (`python3 tradkoll.py 6,-5.3`), om lösa träd skulle bli aktuella igen.
+
+**Google Flow** (0 krediter, Nano Banana 2.1, referens `stenar-till-frukten/kritig/palm-flow.jpg`): dungen och grästuvan, två varianter av varje i `~/flow-mcp-out/dinoland-3-plats/`, de valda uppskalade i `bilder/original/dunge.jpg` och `gras-tuva.jpg`.
+
+Gömpalmen är kvar som gömställe: replikerna säger *”Bakom palmen!”*, så en sten i stället kräver nya tagningar av a04 och a05. Dinoland 4–6 har kopior av den gamla gången och kan få den nya.
 
 ## Att putsa härnäst
 

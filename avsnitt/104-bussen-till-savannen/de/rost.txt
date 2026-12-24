@@ -1,0 +1,60 @@
+01-bussen-pa-savannen  [happy] Schau mal! Der Bus ist in der Savanne!
+02-hej-nallen  [warm] Und da ist der Teddy! Hallo, Teddy!
+03-vem-bor-pa-savannen  [curious] Wer wohnt denn in der Savanne?
+04-nu-aker-vi  [cheerful] Los geht's!
+05-vem-ar-det  [curious] Oh! Wer ist denn das?
+06-en-giraff  [happy] Eine Giraffe!
+07-giraffen-ater-blad  [warm] Mampf, mampf! Die Giraffe frisst Blätter.
+08-nallen-stracker-pa-halsen  [laughs] Und der Teddy macht den Hals ganz lang!
+09-hej-da-giraffen  [happy] Tschüss, liebe Giraffe!
+10-nu-aker-vi-2  [cheerful] Weiter geht's!
+11-vem-ar-det-2  [curious] Hm… wer ist denn da?
+12-ett-lejon  [happy] Ein Löwe!
+13-lejonet-gaspar  [surprised] Oh, wie der Löwe gähnt!
+14-nallen-gaspar  [laughs] Jetzt gähnt der Teddy auch!
+15-hej-da-lejonet  [happy] Tschüss, lieber Löwe!
+16-nu-aker-vi-3  [cheerful] Und der Bus rollt weiter!
+28-dar-ar-tradet  [happy] Schau mal, ein Baum! Der ist oben ganz flach!
+29-randigt-vem-ar-det  [curious] Oh, Streifen! Wer ist denn das?
+30-en-zebra  [happy] Ein Zebra!
+31-zebran-springer  [happy] Das Zebra läuft mit dem Bus um die Wette!
+32-nallen-klappar-med  [laughs] Und der Teddy klatscht dazu!
+33-hej-da-zebran  [happy] Tschüss, liebes Zebra!
+34-nu-aker-vi-5  [cheerful] Wir fahren noch ein Stück!
+17a-bussen-tar-paus  [warm] Jetzt macht der Bus eine Pause.
+17b-vill-du-fika  [curious] Magst du was trinken, Teddy? Und noch mehr von der Savanne sehen?
+17c-ja-vad-kul  [happy] Au ja, das wird schön!
+17-kritan-ritar  [warm] Schau mal, der Malstift malt was!
+18-vad-blir-det  [curious] Hm… was wird das wohl?
+19-en-sol  [happy] Eine Sonne!
+20-solen-ar-varm  [warm] In der Savanne scheint die Sonne schön warm.
+21-vad-blir-det-nu  [curious] Und was malt er jetzt?
+22-ett-trad  [happy] Ein Baum!
+23-platt-topp  [warm] Oben ist der Baum ganz flach.
+24-och-vad-blir-det-nu  [curious] Und jetzt? Was wird das wohl?
+25-vatten  [happy] Wasser!
+26-har-dricker-djuren  [warm] Hier trinken die Tiere.
+26b-nallen-dricker-varm-mjolk  [chuckles] Und der Teddy trinkt warme Milch!
+27a-tack-kritan  [warm] Danke, lieber Malstift!
+27-nu-aker-vi-4  [cheerful] Pause vorbei! Los geht's!
+35-hor-du  [curious] Hörst du das?
+36-vem-ar-det-3  [curious] Wer ist denn das?
+37-en-elefant  [happy] Ein Elefant!
+38-elefanten-sprutar  [laughs] Huch! Der Elefant spritzt mit Wasser!
+39-rutan-ar-blot  [chuckles] Jetzt ist die Scheibe ganz nass!
+40-hej-da-elefanten  [happy] Tschüss, lieber Elefant!
+41-nu-aker-vi-6  [cheerful] Gleich sind wir da!
+42-vad-mycket-vi-sett  [happy] Oh, was wir alles gesehen haben!
+43-giraffen  [happy] Die Giraffe.
+44-lejonet  [happy] Der Löwe.
+45-zebran  [happy] Das Zebra.
+46-elefanten  [happy] Der Elefant.
+47-solen  [warm] Die Sonne.
+48-tradet  [warm] Der Baum.
+49-och-vattnet  [warm] Und das Wasser.
+50-framme  [happy] Jetzt sind wir da, am großen Baum!
+51-tack-bussen  [warm] Danke, lieber Bus!
+52-vilken-fin-resa  [happy] Ach, war das eine schöne Fahrt!
+53-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+54-hej-da-savannen  [happy] Tschüss, Savanne!
+55-hej-da-nallen  [happy] Tschüss, Teddy! Bis bald!

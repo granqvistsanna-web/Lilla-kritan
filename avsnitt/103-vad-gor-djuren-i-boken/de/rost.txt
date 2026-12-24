@@ -1,0 +1,58 @@
+01-en-bok  [happy] Schau mal! Ein Buch!
+02-vad-gor-djuren  [curious] Was machen die Tiere denn heute?
+03-vad-gor-kaninen  [curious] Was macht der Hase?
+04-hoppar  [happy] Hüpfen!
+05-kaninen-hoppar  [warm] Der Hase hüpft.
+06-hoppar-hogt  [playful] Der Hase hüpft ganz hoch!
+07-vad-gor-kycklingen  [curious] Was macht das Küken?
+08-vinkar  [happy] Winken!
+09-kycklingen-vinkar  [warm] Das Küken winkt.
+10-vinkar-till-kaninen  [happy] Das Küken winkt dem Hasen!
+11-vad-gor-lammet  [curious] Was macht das Lamm?
+12-gar  [happy] Gehen!
+13-lammet-gar  [warm] Das Lamm geht.
+14-gar-langsamt  [warm] Das Lamm geht ganz langsam.
+15-vad-gor-kaninen-2  [curious] Und der Hase? Was macht der Hase jetzt?
+16-springer  [happy] Rennen!
+17-kaninen-springer  [warm] Der Hase rennt.
+18-springer-fort  [playful] Der Hase rennt ganz schnell!
+19-vad-gor-kycklingen-2  [curious] Was macht das Küken?
+20-klappar  [happy] Klatschen!
+21-kycklingen-klappar  [warm] Das Küken klatscht.
+22-klappar-med-vingarna  [playful] Das Küken klatscht mit den Flügeln!
+22a-ritar-nagot  [curious] Der Malstift malt was. Was wird das wohl?
+22b-en-radio  [happy] Ein Radio! Jetzt gibt es Musik!
+23-vad-gor-lammet-2  [curious] Was macht das Lamm?
+24-dansar  [happy] Tanzen!
+25-lammet-dansar  [warm] Das Lamm tanzt.
+26-dansar-med-kaninen  [happy] Das Lamm tanzt mit dem Hasen!
+27-vad-gor-kycklingen-3  [curious] Und das Küken? Was macht das Küken jetzt?
+28-aker  [happy] Rutschen!
+29-kycklingen-aker  [warm] Das Küken rutscht.
+30-aker-rutschkana  [playful] Das Küken rutscht die Rutsche runter!
+31-vad-gor-kaninen-3  [curious] Was macht der Hase?
+32-grav  [happy] Buddeln!
+33-kaninen-grav  [warm] Der Hase buddelt.
+34-grav-i-sandladan  [playful] Der Hase buddelt im Sandkasten!
+35-vad-gor-lammet-3  [curious] Was macht das Lamm?
+36-gommer-sig  [happy] Verstecken!
+37-lammet-gommer-sig  [warm] Das Lamm versteckt sich.
+38-gommer-sig-bakom  [playful] Das Lamm versteckt sich hinter der Rutsche!
+39-vad-gor-kycklingen-4  [curious] Was macht das Küken?
+40-sitter  [happy] Sitzen!
+41-kycklingen-sitter  [warm] Das Küken sitzt.
+42-sitter-pa-rutschkanan  [warm] Das Küken sitzt oben auf der Rutsche.
+43-en-gang-till  [happy] Und noch einmal!
+44-s-hoppar  [happy] Hüpfen!
+45-s-vinkar  [happy] Winken!
+46-s-gar  [happy] Gehen!
+47-s-springer  [happy] Rennen!
+48-s-klappar  [happy] Klatschen!
+49-s-dansar  [happy] Tanzen!
+50-s-aker  [happy] Rutschen!
+51-s-grav  [happy] Buddeln!
+52-s-gommer-sig  [happy] Verstecken!
+53-s-sitter  [happy] Sitzen!
+54a-oj-vad-mycket  [happy] Oh, was die Tiere alles können!
+54b-bra-jobbat  [warm] Toll gemacht, ihr drei!
+54c-vi-ses  [warm] Tschüss! Bis zum nächsten Mal!

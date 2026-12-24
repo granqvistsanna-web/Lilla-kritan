@@ -1,0 +1,75 @@
+01-hej-kaninen  [warm] Cześć! Patrz, to króliczek! Cześć, króliczku!
+02-en-korg  [curious] Co tam masz, króliczku? Koszyk!
+03-picknick  [happy] Króliczek robi piknik. Ale koszyk jest pusty!
+04-hjalpa-till  [curious] Kredko, pomożesz?
+05-kritan-ritar  [happy] Tak! Kredka rysuje.
+06-vad-blir-det  [curious] Co to będzie?
+07-ett-apple  [happy] Jabłko!
+08-farg-applet  [curious] Jakiego koloru będzie jabłko?
+09-rod  [happy] Czerwone!
+10-rott-apple  [warm] Czerwone jabłko.
+11-ner-i-korgen  [playful] Hop, do koszyka!
+12-ritar-igen  [curious] Kredka znowu rysuje.
+13-en-banan  [happy] Banan!
+14-farg-bananen  [curious] Jakiego koloru będzie banan?
+15-bla-banan  [surprised] Och! Niebieski banan?
+16-inte-bla  [laughs] Króliczek kręci główką. Nie, banany nie są niebieskie!
+17-vilken-ska  [curious] To jakiego koloru ma być banan?
+18-gul  [happy] Żółty!
+19-mycket-battre  [warm] Żółty banan. Dużo lepiej!
+20-nagot-runt  [curious] Teraz kredka rysuje coś okrągłego.
+21-en-boll  [curious] Króliczek myśli, że to piłka. Czy to piłka?
+22-ogon-och-ben  [surprised] Nie! To ma oczka. I nóżki!
+23-en-groda  [happy] To żabka!
+24-farg-grodan  [curious] Jakiego koloru będzie żabka?
+25-gron  [happy] Zielona!
+26-grodan-picknick  [laughs] Hop! Żabka też chce iść na piknik!
+27-vet-redan  [laughs] Patrz, króliczek już wie! A ty wiesz?
+28-en-morot  [happy] Marchewka!
+29-farg-moroten  [curious] Jakiego koloru będzie marchewka?
+30-orange  [happy] Pomarańczowa!
+31-varsagod  [warm] Proszę, króliczku!
+32-knapra  [laughs] Chrup, chrup! Króliczek zjadł całą!
+33-pa-golvet  [surprised] Ojej! Teraz kredka rysuje na podłodze!
+34-sma-bar  [happy] Trzy małe owocki!
+35-farg-baren  [curious] Jakiego koloru będą owocki?
+36-bla-blabar  [happy] Niebieskie! To jagódki!
+37-smakar-ett  [warm] Króliczek próbuje jedną. Mniam!
+38-strut-och-kula  [curious] Kredka rysuje wafelek… i kulkę… i jeszcze jedną kulkę!
+39-en-glass  [happy] Lody!
+40-farg-glassen  [curious] Jakiego koloru będą lody?
+41-rosa  [happy] Różowe!
+42-kall-och-god  [happy sigh] Mmm… różowe lody.
+43-en-tva-tre  [playful] Jedno kółko. Dwa. Trzy!
+44-druvor  [happy] Winogrona!
+45-farg-druvorna  [curious] Jakiego koloru będą winogrona?
+46-lila  [happy] Fioletowe!
+47-en-nalle  [happy] Miś!
+48-farg-nallen  [curious] Jakiego koloru będzie miś?
+49-gron-nalle  [surprised] Och! Zielony miś?
+50-kaninen-pekar  [laughs] Króliczek pokazuje na brzuszek. Jakiego koloru ma być miś?
+51-brun  [happy] Brązowy! Tak jak króliczek.
+52-kram  [warm] Wielki przytulas.
+53-ett-agg  [happy] Jajko!
+54-farg-agget  [curious] Jakiego koloru będzie jajko?
+55-vit  [happy] Białe!
+56-forsiktigt  [warm] Ostrożnie, ostrożnie… do koszyka.
+57-korgen-full  [happy] Koszyk jest pełny! Pora na piknik!
+58-nagot-rott  [curious] Co wyjmuje króliczek? Coś czerwonego!
+59-det-roda  [happy] Czerwone jabłko!
+60-nagot-gult  [curious] I coś żółtego!
+61-den-gula  [happy] Żółty banan!
+62-kvack  [laughs] A kto robi kum, kum? Zielona żabka!
+63-nagot-lila  [curious] Coś fioletowego!
+64-de-lila  [happy] Fioletowe winogrona!
+65-nagot-rosa  [curious] Coś różowego!
+66-den-rosa  [happy] Różowe lody! Mniam!
+67-sista-sak  [curious] Patrz, kredka rysuje coś jeszcze. Wielki łuk, przez całą ścianę!
+68-vilken-farg  [curious] Jaki to będzie kolor?
+69-alla-farger  [surprised] Wszystkie kolory!
+70-en-regnbage  [happy] Tęcza!
+71-tack-kritan  [warm] Dziękujemy, kredko! Jak pięknie!
+72-ska-kritan  [curious] Co mówisz, króliczku? Kredka też pójdzie na piknik?
+73-bra-ide  [happy] Tak, dobry pomysł!
+74-hej-da  [warm] No to robimy pa, pa!
+75-hej-da-kaninen  [happy] Pa, pa, kredko! Pa, pa, króliczku! Do zobaczenia!

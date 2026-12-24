@@ -7,11 +7,14 @@
 // Malins repliker, uppmätta (ffprobe, filernas längd ur dela-tagning.py). Tagning 1 + omtagningen av 07, 08, 11, 28, 30 (grind 3 godkänd 2026-11-27).
 import { ROST_EN } from './rost-en.mjs';
 import { ROST_DE } from './rost-de.mjs';
+import { ROST_PL } from './rost-pl.mjs';
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur en/rost.txt, längderna i rost-en.mjs (verktyg/rost-en.py), 2026-12-04
 // DE: tyska (?de, DE=1), Mamas repliker ur de/rost.txt, längderna i rost-de.mjs (verktyg/rost-en.py … de), 2026-12-13. EN är sann även för tyska: samma
 // pauser som engelskan. Den strukna repliken (35) har längd 0 och spelas inte (uppslag.js).
 export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
-export const EN = DE || (typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1');
+// PL: polska (?pl, PL=1), Julias repliker ur pl/rost.txt, längderna i rost-pl.mjs (verktyg/rost-en.py … pl), 2026-12-24. EN är sann även för polska.
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || (typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1');
 export const UPPSKATTAD = false;
 const ROST_SV = [
   ['01-titta-en-bok', 1.78, 'Titta! En bok.'],
@@ -89,7 +92,7 @@ const ROST_SV = [
   ['71-hejda-vattenpolen', 1.82, 'Hej då, vattenpölen!'],
   ['72-och-hejda-raven', 2.21, 'Och hej då, räven! Vi ses!'],
 ];
-export const ROST = DE ? ROST_SV.map((r, i) => ROST_DE[i + 1] ?? [r[0], 0, '']) : EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
+export const ROST = DE || PL ? ROST_SV.map((r, i) => (PL ? ROST_PL : ROST_DE)[i + 1] ?? [r[0], 0, '']) : EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
 export const L = n => ROST[n - 1][1];
 
 // Alla tider inne i en replik (s in i röstfilen), svenska (Malin, uppmätta 27–30/11) och engelska (Shanny, whisper -ml 1 + energi, 2026-12-04).
@@ -98,7 +101,11 @@ export const L = n => ROST[n - 1][1];
 // "till"/"more" (56). plask63/plask59: hoppet lyfter och landar på "plask"/"splash". sol: solen börjar, uppe på "Titta"/"Look", glitter (61).
 // hogIn: rad 23c hade fast längd för Malins "Ja, det låter mysigt!" (räven går och hoppar i högen efter repliken).
 // de: Mamas filer, verktyg/qa-uttal.py (fonem för fonem) 2026-12-13: "Blätter", "so", "hüpf", "Eins zwei drei", "Hallo", "Pilz", "Stiefel" och "einer", "platsch", "Schau mal"
-export const ORD = DE
+// pl: Julias filer, silencedetect −35 dB + whisper -ml 1, 2026-12-24: "listków", "już", "hop", "Jeden dwa trzy", "Cześć", "Grzybek", "kaloszek" och "drugi", "chlup", "Patrz"
+export const ORD = PL
+  ? { lov: 0.85, sadar: 1.60, hopp: [1.37, 1.90], rakna: [1.23, 2.09, 2.90], hejEkorre: 1.55, vink: 1.2, svamp: 0.1, stovel: [0.45, 1.62],
+      plask63: [0.09, 0.65], plask59: [1.07, 1.70], sol: [0.6, 1.4, 2.0], hogIn: 4.0 }
+  : DE
   ? { lov: 1.18, sadar: 1.86, hopp: [0.98, 1.50], rakna: [1.16, 2.04, 2.82], hejEkorre: 1.98, vink: 1.6, svamp: 0.38, stovel: [0.72, 1.90],
       plask63: [0.12, 0.76], plask59: [1.08, 1.70], sol: [0.9, 1.8, 2.4], hogIn: 4.0 }
   : EN

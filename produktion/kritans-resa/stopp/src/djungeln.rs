@@ -16,15 +16,15 @@ pub const DJUNGELN: Land = Land { bakgrund: "djungel.jpg", nara: Some(("djungel-
 
 const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "", rigg_h: 1000., fot: [0., 0.], nos_x: 0., hojd: 600., x: 0., del: [0., 0.], kliv: 0., kliv_d: 1.8, kryp: 30.,
     saker: &[], hela: &[], nyckel: "", gom_huvud: 0., forst: None, handling: Handling::Djungel(Groda), harmning: Harmning::Gungar, avsked: Avsked::Nick, ljud: [("", 0.); 5], repliker: [("", 0.); 6] };
-// ponytail: replikernas längder är uppskattade ur 104 och 106; byt mot de riktiga när rösten är inspelad (rost-2, rost-4)
+// replikernas längder: assets/ljud/roster/bussen-till-djungeln/05–16 och 33–46
 pub const GRODAN: Stopp = Stopp { djur: "groda", rigg: include_str!("../../../../assets/rekvisita/groda-tradgroda/groda-rigg.json"), fot: [365., 900.], nos_x: -8., hojd: 560., x: 1330., del: [300., 420.],
-    kliv_d: 1.3, handling: Handling::Djungel(Groda), harmning: Harmning::Fnissar, repliker: [("", 1.8), ("", 1.1), ("", 2.1), ("", 1.8), ("", 1.2), ("", 1.0)], ..GRUND };
+    kliv_d: 1.3, handling: Handling::Djungel(Groda), harmning: Harmning::Fnissar, repliker: [("", 1.82), ("", 1.14), ("", 2.01), ("", 2.03), ("", 1.12), ("", 1.03)], ..GRUND };
 pub const APAN: Stopp = Stopp { djur: "apa", rigg: include_str!("../../../../assets/rekvisita/apa-brun/apa-rigg.json"), fot: [203., 184.], nos_x: 30., hojd: 600., x: 850., del: [650., 1130.],
-    kliv_d: 2.4, handling: Handling::Djungel(Apa), repliker: [("", 2.6), ("", 1.1), ("", 2.0), ("", 1.9), ("", 1.1), ("", 1.0)], ..GRUND };
+    kliv_d: 2.4, handling: Handling::Djungel(Apa), repliker: [("", 3.09), ("", 1.12), ("", 1.75), ("", 2.0), ("", 1.07), ("", 1.06)], ..GRUND };
 pub const SENGANGAREN: Stopp = Stopp { djur: "sengangare", rigg: include_str!("../../../../assets/rekvisita/sengangare/sengangare-rigg.json"), fot: [512., 292.], nos_x: 90., hojd: 620., x: 930., del: [0., 0.],
-    kliv: 770., kliv_d: 2.6, forst: Some(("", 1.8)), handling: Handling::Djungel(Sengangare), repliker: [("", 2.6), ("", 1.3), ("", 2.6), ("", 2.6), ("", 1.5), ("", 1.0)], ..GRUND };
+    kliv: 770., kliv_d: 2.6, forst: Some(("", 1.95)), handling: Handling::Djungel(Sengangare), repliker: [("", 2.92), ("", 1.43), ("", 3.22), ("", 2.99), ("", 1.61), ("", 1.14)], ..GRUND };
 pub const PAPEGOJAN: Stopp = Stopp { djur: "papegoja", rigg: include_str!("../../../../assets/rekvisita/papegoja-rod/papegoja-rigg.json"), fot: [480., 602.], nos_x: 227., hojd: 620., x: 930., del: [560., 800.],
-    kliv: 475., kliv_d: 2.4, forst: Some(("", 1.8)), handling: Handling::Djungel(Papegoja), harmning: Harmning::Fnissar, repliker: [("", 2.4), ("", 1.2), ("", 2.4), ("", 1.6), ("", 1.3), ("", 1.0)], ..GRUND };
+    kliv: 475., kliv_d: 2.4, forst: Some(("", 1.7)), handling: Handling::Djungel(Papegoja), harmning: Harmning::Fnissar, repliker: [("", 2.46), ("", 1.32), ("", 2.68), ("", 1.75), ("", 1.34), ("", 1.12)], ..GRUND };
 
 /// grodans två blad: ytan där fötterna står, hoppet åt vänster (längd, höjd, start efter handl, tid) och hur djupt den sitter gömd
 const BLAD_Y: f64 = 600.;
@@ -60,7 +60,20 @@ pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
 /// en del: extra vridning (grader moturs, som riggtestet) och förskjutning (riggens px)
 type Delar<'b> = &'b [(&'static str, f64, [f64; 2])];
 
+/// träden och buskarna på vägen mellan stoppen: fil, bredd/höjd, x från djurets slutplats, botten, höjd. De står i luckorna mellan stoppens egna träd
+pub(crate) fn vagen(djur: Djur) -> &'static [(&'static str, f64, f64, f64, f64)] {
+    const T: (&str, f64) = ("djungel-trad-stort.png", 569. / 665.); const P: (&str, f64) = ("djungel-planta.png", 475. / 347.); const B: (&str, f64) = ("djungel-bananklase.png", 377. / 324.);
+    match djur {
+        Groda => &[(P.0, P.1, -2050., 790., 230.), (T.0, T.1, -1560., 771., 831.)],
+        Apa => &[(B.0, B.1, -1330., 505., 165.), (T.0, T.1, -1457., 765., 700.)],   // bananklasen under kronan glider förbi högt upp, ingen replik
+        Sengangare => &[(P.0, P.1, -1499., 790., 230.), (T.0, T.1, -1069., 771., 831.), (P.0, P.1, 1681., 800., 230.), (T.0, T.1, 2131., 771., 831.)],
+        Papegoja => &[(P.0, P.1, 1620., 800., 230.), (T.0, T.1, 2070., 771., 831.)],
+    }
+}
+
 impl StoppFilm {
+    /// det som syns av vägen före stoppet redan i vägen in (kresa_savann::Prov::extra): fil, bredd/höjd, x i lagret, botten, höjd
+    pub fn dj_vag(&self, djur: Djur) -> Vec<(&'static str, f64, f64, f64, f64)> { vagen(djur).iter().map(|v| (v.0, v.1, self.lag_x + v.2, v.3, v.4)).collect() }
     /// var djuret är: riggens fast punkt (`fot`) i lagret
     fn dj_plats(&self, djur: Djur, t: f64) -> [f64; 2] {
         let tt = &self.t;
@@ -109,9 +122,31 @@ impl StoppFilm {
         fframes::svgr!(<g>{ut}</g>)
     }
 
+    /// djuret för sig, i slutet (slut_djungeln.rs) och grodan i fikapausen (små kopior av delarna: `Stopp::djur` = "<djur>liten"). Riggens px, fotpunkten i `Stopp::fot`.
+    /// hopp: grodans hopp 0–1 (1 = sitter). svar 0–1: nickar, tutar. bara: "" = alla delar, "svans" eller "ej svans" (papegojan sitter på grenen med svansen bakom)
+    pub fn dj_docka<'a>(&self, t: f64, hopp: f64, svar: f64, blinkar: &[f64], gul: [f64; 2], bara: &str, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let Handling::Djungel(djur) = self.stopp.handling else { return Svgr::empty() };
+        let l = Lage { bl: 1. - crate::blink(t, blinkar), gl: 1., gul, ..Default::default() };
+        let (lugn, luft) = ((TAU * t / 2.8).sin(), (PI * hopp).sin().max(0.));
+        let i_luften = hopp > 0.1 && hopp < 0.86;
+        let n = [0.; 2];
+        let ror: Vec<(&'static str, f64, [f64; 2])> = match djur {
+            Groda => vec![("huvud", 1.2 * lugn - 7. * luft + 9. * svar, n), ("arm", -52. * luft, n), ("arm-bort", -44. * luft, n), ("ben-ut", 10. * (2. * hopp - 1.), n), ("ben-ut-bort", 14. * (2. * hopp - 1.), n)],
+            Apa => vec![("huvud", 1.5 * lugn + 8. * svar, n), ("arm", 2. * lugn + 4. * svar, n), ("ben", 1.6 * lugn, n), ("ben-bort", -1.6 * lugn, n), ("svans", 4. * (TAU * t / 2.4).sin(), n)],
+            // vinkar fortfarande, jättesakta
+            Sengangare => { let s = (TAU * t / 3.4).sin(); vec![("arm-bort", 55. + 13. * (TAU * t / 3.2).sin(), [-105., -8.]), ("huvud", 1.2 * s - 5. + 7. * svar, n), ("body", 0.5 * s, n)] }
+            Papegoja => vec![("huvud", 1.2 * lugn - 6. * svar, n), ("nabb-under", 25. * svar, n), ("vinge", 0.8 * lugn + 5. * svar, n), ("svans", 2.5 * (TAU * t / 2.4).sin() - 4. * svar, n)],
+        };
+        self.lager_docka(&l, &format!("fri{bara}-{}", self.stopp.djur).replace(' ', ""), &ror, |d| match djur {
+            Groda => if d.starts_with("ben-ut") { i_luften } else if d.starts_with("ben") { !i_luften } else { true },
+            _ => bara.is_empty() || (d == "svans") == (bara == "svans"),
+        }, ctx)
+    }
+
     pub(crate) fn dj_landskap<'a>(&self, djur: Djur, t: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (tt, rs, x0) = (&self.t, self.rs(), self.lag_x - s);
-        if !(-2400. ..3600.).contains(&x0) { return Svgr::empty(); }
+        if !(-3900. ..4300.).contains(&x0) { return Svgr::empty(); }
+        let id = |n: &str| format!("dj{n}-{}", self.stopp.djur);   // grannstoppen ritas i samma bild
         // en sak: mitten nertill på (x, botten), höjd
         let sak = |fil: &str, bh: f64, x: f64, botten: f64, h: f64| ctx.get_image(fil).map(|im| { let w = h * bh;
             fframes::svgr!(<image href={im.href()} x={x - w / 2.} y={botten - h} width={w} height={h} />) });
@@ -125,9 +160,10 @@ impl StoppFilm {
         let lugn = (TAU * t / 2.8).sin();
         let kring = |vrid: f64, sx: f64, sy: f64| format!("translate({x:.1} {y:.1}) rotate({:.2}) scale({:.4} {:.4}) translate({} {})", -vrid, rs * sx, rs * sy, -fot[0], -fot[1]);
         // djungeln på vägen till och från stoppet
-        let vag = fframes::svgr!(<g>{planta(x0 - 2050., 790., 230.)}{trad(x0 - 1560., -60., 1.25)}{planta(x0 + 1750., 800., 230.)}{trad(x0 + 2250., -60., 1.25)}</g>);
-        // floden ligger bakom vägens träd, så att de står på den närmsta stranden
-        let flod = if djur == Sengangare { ctx.get_image("djungel-flod.png").map(|im| fframes::svgr!(<image href={im.href()} x={x0 - 3000.} y="528" width="6100" height="225" preserveAspectRatio="none" />)) } else { None };
+        let vag: Vec<Svgr<'a>> = vagen(djur).iter().filter_map(|v| sak(v.0, v.1, x0 + v.2, v.3, v.4)).collect();
+        let syns = (-700. ..2400.).contains(&x);
+        // floden ligger bakom vägens träd, så att de står på den närmsta stranden. Den börjar när apan är borta och tar slut före papegojan
+        let flod = if djur == Sengangare { ctx.get_image("djungel-flod.png").map(|im| fframes::svgr!(<image href={im.href()} x={x0 - 1000.} y="528" width="3780" height="225" preserveAspectRatio="none" />)) } else { None };
         let scen = match djur {
             Groda => {
                 let (h, x2) = (self.hopp_u(t), x0 + HOPP[0]);
@@ -144,11 +180,11 @@ impl StoppFilm {
                 let dy = if h <= 0. { g1 } else if h >= 1. { g2 } else { 0. };
                 let ror = [("huvud", 1.2 * lugn - 7. * luft + 9. * nick + 3. * bump(t, tt.pop + 0.1, 0.6), [0.; 2]), ("arm", -52. * luft, [0.; 2]), ("arm-bort", -44. * luft, [0.; 2]),
                     ("ben-ut", 10. * (2. * h - 1.), [0.; 2]), ("ben-ut-bort", 14. * (2. * h - 1.), [0.; 2])];
-                let docka = self.lager_docka(&l, "dj", &ror, |d| if d.starts_with("ben-ut") { i_luften } else if d.starts_with("ben") { !i_luften } else { true }, ctx);
+                let docka = if !syns { Svgr::empty() } else { self.lager_docka(&l, &id(""), &ror, |d| if d.starts_with("ben-ut") { i_luften } else if d.starts_with("ben") { !i_luften } else { true }, ctx) };
                 let groda = fframes::svgr!(<g transform={format!("translate(0 {dy:.1})")}><g transform={kring(luta, l.skala * (1. + tryck * 0.5), l.skala * (1. - tryck) * (1. + l.andas))}>{docka}</g></g>);
-                let bakre = if bakom { fframes::svgr!(<g clip-path="url(#bladkant)">{groda.clone()}</g>) } else { Svgr::empty() };
+                let bakre = if bakom { fframes::svgr!(<g clip-path={format!("url(#{})", id("kant"))}>{groda.clone()}</g>) } else { Svgr::empty() };
                 fframes::svgr!(<g>
-                    <clipPath id="bladkant"><rect x={x0 - 600.} y="-400" width="1200" height={BLAD_Y + 400. - 14.} /></clipPath>
+                    <clipPath id={id("kant")}><rect x={x0 - 600.} y="-400" width="1200" height={BLAD_Y + 400. - 14.} /></clipPath>
                     {planta(x0 + 480., 800., 200.)}
                     {bakre}{blad(x2, g2)}{blad(x0, g1)}
                     {if bakom { Svgr::empty() } else { groda }}
@@ -161,7 +197,7 @@ impl StoppFilm {
                 let gomd = 1. - mjuk((t - tt.kliv[0]) / 0.35);
                 let ror = [("huvud", 8. * nick + slap(0.18, 0.5) + 3. * bump(t, tt.pop + 0.1, 0.6), [0.; 2]), ("arm", 2. * lugn + slap(0.35, 1.4), [0.; 2]), ("ben", 1.2 * lugn + slap(0.28, 1.1), [0.; 2]),
                     ("ben-bort", -1.2 * lugn + slap(0.34, 1.1), [0.; 2]), ("svans", (3. + 9. * gomd) * (TAU * t / 2.4).sin() + slap(0.45, 1.6), [0., 330. * gomd])];
-                let docka = self.lager_docka(&l, "dj", &ror, |_| true, ctx);
+                let docka = if syns { self.lager_docka(&l, &id(""), &ror, |_| true, ctx) } else { Svgr::empty() };
                 // lianen sänks med apan, så att handen håller samma ställe hela tiden
                 let (topp, slut) = (TOPP - 700., y + 420.);
                 let lian = format!("M{:.1} {topp} V{slut:.1} a9 9 0 0 0 18 0 V{topp} Z", x - 9.);
@@ -185,7 +221,7 @@ impl StoppFilm {
                 let ror = [("arm-bort", 55. * upp + vink * upp + steg, [-105. * upp, -8. * upp]), ("arm", -steg, [0.; 2]), ("ben", steg, [0.; 2]), ("ben-bort", -steg, [0.; 2]),
                     ("huvud", 1.2 * sakta - 5. * upp + 7. * nick, [0.; 2]), ("body", 0.5 * sakta, [0.; 2])];
                 // i nallens närbild skulle bara den vinkande handen sticka in vid kanten
-                let docka = if x < 2000. && !(tt.k2..tt.k3).contains(&t) { self.lager_docka(&l, "dj", &ror, |_| true, ctx) } else { Svgr::empty() };
+                let docka = if syns && x < 2000. && !(tt.k2..tt.k3).contains(&t) { self.lager_docka(&l, &id(""), &ror, |_| true, ctx) } else { Svgr::empty() };
                 // den långa armen ur bladen: håller om grenen, två klor lyfts lite, dras sedan in
                 let kant = x0 + FRAM_DX[0];
                 let inne = mjuk((t - tt.kliv[0]) / 0.45);
@@ -193,8 +229,8 @@ impl StoppFilm {
                     let sk = [kant - 400. + 330. * inne, GREN_S + 200. * 52_f64.to_radians().cos()];
                     ctx.get_image("sengangare-arm.png").map(|im| fframes::svgr!(<image href={im.href()} width="1024" height="1024" transform={format!("translate({:.1} {:.1}) rotate({:.2}) scale({rs:.4}) translate(-490 -618)", sk[0], sk[1], -v)} />)) } else { None };
                 fframes::svgr!(<g>
-                    <clipPath id="grenslut"><rect x={x0 - 400.} y="0" width={400. + FRAM_DX[0]} height="600" /></clipPath>
-                    <g clip-path="url(#grenslut)">{sak("djungel-gren-bara.png", 800. / 60., x0 - 330. + 800., GREN_S + 60., 120.)}</g>
+                    <clipPath id={id("gren")}><rect x={x0 - 400.} y="0" width={400. + FRAM_DX[0]} height="600" /></clipPath>
+                    <g clip-path={format!("url(#{})", id("gren"))}>{sak("djungel-gren-bara.png", 800. / 60., x0 - 330. + 800., GREN_S + 60., 120.)}</g>
                     {planta(x0 + 330., 860., 200.)}
                     <g transform={kring(0., l.skala, l.skala)}>{docka}</g>
                     {arm}
@@ -212,7 +248,6 @@ impl StoppFilm {
                 let ror = [("huvud", 1.2 * lugn + 11. * lyss - 6. * eget + 9. * nick * (1. - eget), [0.; 2]), ("nabb-under", 25. * eget, [0.; 2]), ("vinge", 0.8 * lugn + 5. * eget, [0.; 2]),
                     ("svans", (2.5 + 3. * (1. - mjuk(u))) * (TAU * t / 2.4).sin() - 4. * eget, [0.; 2]), ("fot-1", 0., f(0.)), ("fot-2", 0., f(PI))];
                 let tr = kring(0., l.skala, l.skala);
-                let syns = x < 2000.;
                 let del = |id: &str, svans: bool| if syns { self.lager_docka(&l, id, &ror, |d| (d == "svans") == svans, ctx) } else { Svgr::empty() };
                 // regnet: några stora, lugna droppar som slutar före detaljbilden
                 let regn: Vec<Svgr<'a>> = (0..46).filter_map(|i| { let i = i as f64; let t0 = -0.6 + 4.6 * i / 46.; let v = (t - t0) / 1.25;
@@ -220,10 +255,10 @@ impl StoppFilm {
                     Some(droppe(1640. * ((i * 0.618) % 1.), -40. + 860. * v, 16. + 8. * sl(i + 3.), 1.45, 1. - mjuk((v - 0.9) / 0.1))) }).collect();
                 fframes::svgr!(<g>
                     {planta(x0 + 260., 800., 230.)}
-                    <g transform={tr.clone()}>{del("djs", true)}</g>
-                    <clipPath id="grenslut"><rect x={x0 - 1600.} y="-900" width={1600. + FRAM_DX[1]} height="2200" /></clipPath>
-                    <g clip-path="url(#grenslut)">{sak("djungel-gren-hoger.png", 1221. / 635., x0 - 470. + (1002. - 610.5) * 1.9, GREN_P + 277.5 * 1.9, 635. * 1.9)}</g>
-                    <g transform={tr}>{del("dj", false)}</g>
+                    <g transform={tr.clone()}>{del(&id("s"), true)}</g>
+                    <clipPath id={id("gren")}><rect x={x0 - 1600.} y="-900" width={1600. + FRAM_DX[1]} height="2200" /></clipPath>
+                    <g clip-path={format!("url(#{})", id("gren"))}>{sak("djungel-gren-hoger.png", 1221. / 635., x0 - 470. + (1002. - 610.5) * 1.9, GREN_P + 277.5 * 1.9, 635. * 1.9)}</g>
+                    <g transform={tr}>{del(&id(""), false)}</g>
                     {trad(x0 + FRAM_DX[1], -120., 2.05)}
                     {regn}
                 </g>)

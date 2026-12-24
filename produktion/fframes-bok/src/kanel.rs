@@ -137,8 +137,18 @@ pub fn rita_vb<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, 
 pub fn rita_ny<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>, o: &Ritning, ny: &Ny) -> Svgr<'a> {
     rita_alla(ctx, f, p, s, t, tl, o, Some(ny))
 }
+/// Det som ligger inne i figurens <g> i uttryck.html (109): skuggan och kaninen i riggens ruta, utan <svg>, vit kant och line boil (dem lägger
+/// den som anropar på). sist: något överst i figurens grupp (109:s spade). pre: framför namnen på klippen, så att de inte krockar med en annan figurs i samma bild.
+pub fn rita_naken<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, pre: &str, sist: Svgr<'a>) -> Svgr<'a> {
+    let (klipp, kanel) = delar(ctx, f, p, &Tillagg { lagg: &|_| Svgr::empty(), byt_ben: [false; 2] }, &Ritning::default(), None, pre, sist);
+    let hojd = (-p.lyft / 220.).min(1.);
+    fframes::svgr!(<g><defs>{klipp}</defs>
+        <ellipse cx={f1(512. + p.x)} cy={FOTTER - 30.} rx={f1(300. * (1. - 0.4 * hojd))} ry="34" fill="#000" opacity={0.1 * (1. - 0.3 * hojd)} />
+        {kanel}</g>)
+}
+/// klippen (till <defs>) och figurens grupp (.kanel), som rita_alla och rita_naken sätter ihop
 #[allow(clippy::too_many_arguments)]
-fn rita_alla<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>, o: &Ritning, ny: Option<&Ny>) -> Svgr<'a> {
+fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'_, 'a>, o: &Ritning, ny: Option<&Ny>, pre: &str, sist: Svgr<'a>) -> (Svgr<'a>, Svgr<'a>) {
     let tillagg = tl.lagg;
     let bild = |namn: &str, transform: String, opacity: f64| -> Svgr<'a> {
         match ctx.get_image(&format!("kanel-{namn}.png")) {
@@ -175,10 +185,10 @@ fn rita_alla<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t:
                 let (pp, ss) = (RIGG_ORA[i], NY_ORA_SPETS[i]);
                 let l = (ss.0 - pp.0).hypot(ss.1 - pp.1);
                 let th = (if i == 1 { g } else { -g }).to_radians();
-                let b = bojd(&format!("ora{i}"), &|tr| bild(fil, tr, 1.), pp, ((ss.0 - pp.0) / l, (ss.1 - pp.1) / l), 0.25 * l, l, 3., &|s| th * kl(0., 1., (s - 0.25 * l) / (0.75 * l)));
-                fframes::svgr!(<g clip-path="url(#orrot)">{b}</g>)
+                let b = bojd(&format!("{pre}ora{i}"), &|tr| bild(fil, tr, 1.), pp, ((ss.0 - pp.0) / l, (ss.1 - pp.1) / l), 0.25 * l, l, 3., &|s| th * kl(0., 1., (s - 0.25 * l) / (0.75 * l)));
+                fframes::svgr!(<g clip-path={format!("url(#{pre}orrot)")}>{b}</g>)
             }
-            None => match ctx.get_image(&format!("kanel-{fil}.png")) { Some(im) => fframes::svgr!(<image href={im.href()} width="1024" height="1024" clip-path="url(#orrot)" />), None => Svgr::empty() },
+            None => match ctx.get_image(&format!("kanel-{fil}.png")) { Some(im) => fframes::svgr!(<image href={im.href()} width="1024" height="1024" clip-path={format!("url(#{pre}orrot)")} />), None => Svgr::empty() },
         };
         fframes::svgr!(<g transform={tr}>{im}{tillagg(Plats::Ora(i))}</g>)
     };
@@ -262,7 +272,7 @@ fn rita_alla<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t:
         let tr = format!("translate(0 {}) {} rotate({} {bx} {by})", f1(kp), ben_tr(i), f1(extra));
         let im = if v_kna.abs() < 0.05 && v_ankel.abs() < 0.05 { bild(fil, String::new(), 1.) } else {
             let zon = |s: f64, [a, b]: [f64; 2]| { let u = kl(0., 1., (s - a) / (b - a)); 0.7 * u + 0.3 * mjuk(u) };
-            bojd(&format!("ben{i}"), &|tr| bild(fil, tr, 1.), (bx, 0.), (0., 1.), kna[0].min(ankel[0]), kna[1].max(ankel[1]), 1., &|s| (v_kna * zon(s, kna) + v_ankel * zon(s, ankel)).to_radians())
+            bojd(&format!("{pre}ben{i}"), &|tr| bild(fil, tr, 1.), (bx, 0.), (0., 1.), kna[0].min(ankel[0]), kna[1].max(ankel[1]), 1., &|s| (v_kna * zon(s, kna) + v_ankel * zon(s, ankel)).to_radians())
         };
         fframes::svgr!(<g transform={tr}>{im}{tillagg(Plats::Ben(i))}</g>)
     };
@@ -272,7 +282,7 @@ fn rita_alla<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t:
         let Some(b) = ny.map(|n| n.boj_svans).filter(|b| b.abs() > 0.05) else { return bild("tail", tr, 1.) };
         let (pp, ss) = (NY_SVANS[0], NY_SVANS[1]);
         let l = (ss.0 - pp.0).hypot(ss.1 - pp.1);
-        fframes::svgr!(<g transform={tr}>{bojd("svans", &|tr| bild("tail", tr, 1.), pp, ((ss.0 - pp.0) / l, (ss.1 - pp.1) / l), 0., l, 3., &|s| -b.to_radians() * kl(0., 1., s / l))}</g>)
+        fframes::svgr!(<g transform={tr}>{bojd(&format!("{pre}svans"), &|tr| bild("tail", tr, 1.), pp, ((ss.0 - pp.0) / l, (ss.1 - pp.1) / l), 0., l, 3., &|s| -b.to_radians() * kl(0., 1., s / l))}</g>)
     };
 
     // ansiktet glider med riktningen och blicken, magen följer 40 %
@@ -300,8 +310,8 @@ fn rita_alla<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t:
         let glad_tr = format!("translate({} {}) scale({} {})", f1(x), f1(y + dy), if stora { 1.25 } else { 1. }, f1(bage));
         let sg = if i == 1 { 1. } else { -1. };
         let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - (52. + 14. * kw) + f.bryn_y[i] + dy), f1(sg * (f.bryn_v + f.bryn_v2[i])));
-        let id = format!("lock-{i}");
-        let url = format!("url(#lock-{i})");
+        let id = format!("{pre}lock-{i}");
+        let url = format!("url(#{pre}lock-{i})");
         fframes::svgr!(<g>
             <g transform={oga_tr} opacity={oga_op}>
                 <clipPath id={id}><path d={klipp} /></clipPath>
@@ -350,33 +360,14 @@ fn rita_alla<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t:
         }).collect()
     } else { vec![] };
 
-    // vita kanten (verktyg/kant.js, grundkanten 3 px i bild) och line boil (2,5 px i bild, ny brusbild 6 gånger/s), som figurKort.textur
-    let ru = o.kant / s;
-    let seed = (t * 6.).floor() as i64 % 50 + 1;
-    let vb = o.vb;
-    let (rx0, rw) = if vb == VB { (-400., 2000.) } else { (vb.0 - 100., vb.2 + 276.) };   // filtrens ruta
     let mage_tr = format!("translate({} {})", f1(0.4 * fx), f1(0.4 * fy));
     let no = if ny.is_some() { 1. } else { 0. };   // nya stilen: nosfläckens två halvor överlappar 1 px, annars syns en hårfin skarv
-    fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" viewBox={format!("{} {} {} {}", vb.0, vb.1, vb.2, vb.3)} width={vb.2} height={vb.3}>
-        <defs>
-            <clipPath id="orrot"><rect width="1024" height="308" /></clipPath>
-            <filter id="boil" filterUnits="userSpaceOnUse" x={rx0} y="-400" width={rw} height="1800">
-                <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed={seed} />
-                <feDisplacementMap in="SourceGraphic" scale={f1(2.5 / s)} />
-            </filter>
-            <filter id="kant" filterUnits="userSpaceOnUse" x={rx0} y="-400" width={rw} height="1800" color-interpolation-filters="sRGB">
-                <feMorphology in="SourceAlpha" operator="dilate" radius={f1(ru)} result="d" />
-                <feTurbulence type="fractalNoise" baseFrequency={format!("{:.5}", 0.05 * s)} numOctaves="2" seed="8" result="b" />
-                <feDisplacementMap in="d" in2="b" scale={f1(0.35 * ru)} xChannelSelector="R" yChannelSelector="G" result="dd" />
-                <feTurbulence type="fractalNoise" baseFrequency={format!("{:.5}", 0.35 * s)} numOctaves="1" seed="2" result="k" />
-                <feColorMatrix in="k" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.9 1.45" result="kk" />
-                <feComposite in="kk" in2="dd" operator="in" result="vit" />
-                <feMerge><feMergeNode in="vit" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-            <clipPath id="nosinre"><rect x={470. - no} y={412. - no} width={84. + 2. * no} height={68. + 2. * no} /></clipPath>
-            <clipPath id="nosyttre"><path d="M0 0H1024V1024H0Z M480 412h58v40h-58Z" clip-rule="evenodd" /></clipPath>
-        </defs>
-        <g filter="url(#boil)"><g filter="url(#kant)"><g transform={kanel}>
+    (fframes::svgr!(<g>
+            <clipPath id={format!("{pre}orrot")}><rect width="1024" height="308" /></clipPath>
+            <clipPath id={format!("{pre}nosinre")}><rect x={470. - no} y={412. - no} width={84. + 2. * no} height={68. + 2. * no} /></clipPath>
+            <clipPath id={format!("{pre}nosyttre")}><path d="M0 0H1024V1024H0Z M480 412h58v40h-58Z" clip-rule="evenodd" /></clipPath>
+        </g>),
+        fframes::svgr!(<g transform={kanel}>
             {ora(0)}{ora(1)}
             {svans()}
             {ben(0, false)}{ben(1, false)}
@@ -388,8 +379,8 @@ fn rita_alla<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t:
                 {bild("mage", mage_tr, 1.)}
                 {tillagg(Plats::EfterMage)}
                 <g transform={drag_tr}>
-                    <g clip-path="url(#nosinre)">{bild("nos", String::new(), 1.)}</g>
-                    <g clip-path="url(#nosyttre)">{bild("nos", nosvaxt, 1.)}</g>
+                    <g clip-path={format!("url(#{pre}nosinre)")}>{bild("nos", String::new(), 1.)}</g>
+                    <g clip-path={format!("url(#{pre}nosyttre)")}>{bild("nos", nosvaxt, 1.)}</g>
                     <path d="M492.8 425.3 Q486.0 416.0 499.5 416.0 L517.5 416.0 Q531.0 416.0 524.2 425.3 L515.2 437.7 Q508.5 447.0 501.8 437.7 Z"
                         fill="#f98ca7" stroke="#b47377" stroke-width="2.5" stroke-linejoin="round" />
                     {kinder}
@@ -406,6 +397,34 @@ fn rita_alla<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t:
             {arm(0, al(0), &arm_tr[0], arm_op[0][1])}{arm(1, al(1), &arm_tr[1], arm_op[1][1])}
             {arm(0, "arm-l-klapp", &arm_tr[0], arm_op[0][2])}{arm(1, "arm-r-klapp", &arm_tr[1], arm_op[1][2])}
             {gnistor}
-        </g></g></g>
+            {sist}
+        </g>))
+}
+#[allow(clippy::too_many_arguments)]
+fn rita_alla<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>, o: &Ritning, ny: Option<&Ny>) -> Svgr<'a> {
+    let (klipp, kanel) = delar(ctx, f, p, tl, o, ny, "", Svgr::empty());
+    // vita kanten (verktyg/kant.js, grundkanten 3 px i bild) och line boil (2,5 px i bild, ny brusbild 6 gånger/s), som figurKort.textur
+    let ru = o.kant / s;
+    let seed = (t * 6.).floor() as i64 % 50 + 1;
+    let vb = o.vb;
+    let (rx0, rw) = if vb == VB { (-400., 2000.) } else { (vb.0 - 100., vb.2 + 276.) };   // filtrens ruta
+    fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" viewBox={format!("{} {} {} {}", vb.0, vb.1, vb.2, vb.3)} width={vb.2} height={vb.3}>
+        <defs>
+            <filter id="boil" filterUnits="userSpaceOnUse" x={rx0} y="-400" width={rw} height="1800">
+                <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed={seed} />
+                <feDisplacementMap in="SourceGraphic" scale={f1(2.5 / s)} />
+            </filter>
+            <filter id="kant" filterUnits="userSpaceOnUse" x={rx0} y="-400" width={rw} height="1800" color-interpolation-filters="sRGB">
+                <feMorphology in="SourceAlpha" operator="dilate" radius={f1(ru)} result="d" />
+                <feTurbulence type="fractalNoise" baseFrequency={format!("{:.5}", 0.05 * s)} numOctaves="2" seed="8" result="b" />
+                <feDisplacementMap in="d" in2="b" scale={f1(0.35 * ru)} xChannelSelector="R" yChannelSelector="G" result="dd" />
+                <feTurbulence type="fractalNoise" baseFrequency={format!("{:.5}", 0.35 * s)} numOctaves="1" seed="2" result="k" />
+                <feColorMatrix in="k" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.9 1.45" result="kk" />
+                <feComposite in="kk" in2="dd" operator="in" result="vit" />
+                <feMerge><feMergeNode in="vit" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+            {klipp}
+        </defs>
+        <g filter="url(#boil)"><g filter="url(#kant)">{kanel}</g></g>
     </svg>)
 }

@@ -1,0 +1,193 @@
+{
+ "ark": "dockark.jpeg",
+ "bitar": {
+  "body": [
+   0.223,
+   0.3
+  ],
+  "svans": [
+   0.854,
+   0.849
+  ],
+  "ora": [
+   0.826,
+   0.191
+  ],
+  "huvud": [
+   0.558,
+   0.183
+  ],
+  "ora-b": [
+   0.466,
+   0.505
+  ],
+  "ben-f2": [
+   0.832,
+   0.538
+  ],
+  "ben-f": [
+   0.696,
+   0.541
+  ],
+  "lar": [
+   0.185,
+   0.795
+  ],
+  "lar2": [
+   0.565,
+   0.794
+  ]
+ },
+ "lager": [
+  "ora-bort",
+  "svans",
+  "ben-3",
+  "ben-1",
+  "body",
+  "ben-4",
+  "ben-2",
+  "huvud",
+  "ora"
+ ],
+ "delar": {
+  "body": {
+   "bit": "body",
+   "hojd": 506,
+   "fast": [
+    0.545,
+    0.93
+   ],
+   "plats": [
+    544,
+    889
+   ]
+  },
+  "huvud": {
+   "bit": "huvud",
+   "hojd": 231,
+   "fast": [
+    0.729,
+    0.781
+   ],
+   "plats": [
+    423,
+    460
+   ]
+  },
+  "ora": {
+   "bit": "ora",
+   "hojd": 251,
+   "fast": [
+    0.004,
+    0.939
+   ],
+   "plats": [
+    447,
+    356
+   ]
+  },
+  "ora-bort": {
+   "bit": "ora-b",
+   "hojd": 297,
+   "fast": [
+    0.5,
+    0.963
+   ],
+   "plats": [
+    440,
+    334
+   ],
+   "vrid": -34
+  },
+  "svans": {
+   "bit": "svans",
+   "hojd": 134,
+   "fast": [
+    0.2,
+    0.59
+   ],
+   "plats": [
+    731,
+    796
+   ]
+  },
+  "ben-2": {
+   "bit": "ben-f",
+   "hojd": 314,
+   "fast": [
+    0.8,
+    0.079
+   ],
+   "plats": [
+    426,
+    658
+   ],
+   "spegla": true
+  },
+  "ben-1": {
+   "bit": "ben-f2",
+   "hojd": 280,
+   "fast": [
+    0.789,
+    0.108
+   ],
+   "plats": [
+    379,
+    669
+   ],
+   "spegla": true
+  },
+  "ben-4": {
+   "bit": "lar",
+   "hojd": 312,
+   "fast": [
+    0.644,
+    0.373
+   ],
+   "plats": [
+    599,
+    746
+   ],
+   "spegla": true
+  },
+  "ben-3": {
+   "bit": "lar2",
+   "hojd": 253,
+   "fast": [
+    0.645,
+    0.361
+   ],
+   "plats": [
+    533,
+    724
+   ]
+  }
+ },
+ "kopplad": {
+  "ora": "huvud",
+  "ora-bort": "huvud"
+ },
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   0.42,
+   0.42,
+   0.052
+  ]
+ },
+ "poser": [
+  {},
+  {
+   "huvud": 8,
+   "ora": -8,
+   "ora-bort": -6,
+   "svans": 8
+  },
+  {
+   "huvud": -5,
+   "ora": 8,
+   "ora-bort": 10,
+   "bl": 0
+  }
+ ]
+}

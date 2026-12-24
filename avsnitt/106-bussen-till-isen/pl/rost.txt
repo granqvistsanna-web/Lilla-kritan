@@ -1,0 +1,62 @@
+01-bussen-pa-isen  [happy] Zobacz! Autobus dojechał na biegun północny!
+02-hej-nallen  [warm] A tu jest miś! Cześć, misiu!
+03-vem-bor-pa-isen  [curious] Kto mieszka na biegunie?
+04-nu-aker-vi  [cheerful] Jedziemy!
+05-vem-ar-det  [curious] Oj! A kto to?
+06-en-sal  [happy] Foczka!
+07-salen-glider  [playful] Foczka ślizga się na brzuszku!
+08-vad-sot-salen-ar  [warm] Och, jaka słodka foczka! Raz jest w wodzie, a raz na lodzie.
+09-hej-da-salen  [happy] Pa, pa, foczko!
+10-nu-aker-vi-2  [cheerful] Jedziemy dalej!
+11-vem-ar-det-2  [curious] Hmm… kto się tam schował?
+12-en-vit-rav  [happy] Biały lisek!
+12b-raven-fryser-inte  [warm] Liskowi nie jest zimno. Ma grube, ciepłe futerko!
+13-raven-dyker  [surprised] Oj! Lisek wskoczył w śnieg!
+14-nallen-hoppar  [laughs] A miś aż podskoczył!
+15-hej-da-raven  [happy] Pa, pa, lisku!
+16-nu-aker-vi-3  [cheerful] Autobus znowu rusza!
+28-dar-ar-havet  [happy] Patrz! Morze!
+29-vatten-vem-ar-det  [curious] Oj, woda! A kto to?
+30-en-val  [happy] Wieloryb!
+31-valen-blaser-fakta  [surprised] Och, ale fontanna! Wieloryb oddycha przez małą dziurkę, o tu, na górze.
+32-nallen-blaser  [laughs] A teraz miś chucha na szybę!
+33-hej-da-valen  [happy] Pa, pa, wielorybie!
+34-nu-aker-vi-5  [cheerful] Jedziemy jeszcze kawałek!
+17a-bussen-tar-paus  [warm] Teraz autobus robi przerwę.
+17b-vill-du-fika  [curious] Napijesz się czegoś, misiu? A potem zobaczymy, co jeszcze jest na biegunie!
+17c-ja-vad-kul  [happy] O tak, ale fajnie!
+26b-nallen-dricker-varm-mjolk  [warm] Mmm! Miś pije ciepłe mleczko.
+17-kritan-ritar  [warm] Patrz, kredka coś rysuje!
+18-vad-blir-det  [curious] Hmm… co to będzie?
+19-en-snoflinga  [happy] Płatek śniegu!
+20-snon-ar-kall  [warm] Brrr! Śnieg jest zimny.
+21-vad-blir-det-nu  [curious] A teraz? Co to będzie?
+22-ett-isberg  [happy] Góra lodowa!
+23-isberget-ar-stort  [warm] Góra lodowa jest ogromna!
+24-och-vad-blir-det-nu  [curious] I jeszcze jeden rysunek! Co to będzie?
+25-ett-isflak  [happy] Kra lodowa!
+26-har-vilar-salen  [warm] Tu odpoczywa foczka.
+27a-tack-kritan  [warm] Dziękujemy, kredko!
+27-nu-aker-vi-4  [cheerful] Koniec przerwy! Jedziemy!
+35-nu-snoar-det  [happy] Zobacz! Pada śnieg!
+36-en-nos-vem-ar-det  [curious] Nosek! A kto to?
+37-en-isbjorn  [happy] Miś polarny!
+38-precis-som-nallen  [warm] To też miś, zupełnie jak nasz!
+39-isbjornen-nosen  [curious] Miś polarny przykłada nosek do szyby.
+40-nos-mot-nos  [chuckles] I nasz miś też! Nosek do noska!
+41-hej-da-isbjornen  [happy] Pa, pa, misiu polarny!
+42-nu-aker-vi-6  [cheerful] Już prawie jesteśmy!
+43-vad-mycket-vi-sett  [happy] Ale dużo widzieliśmy!
+44-salen  [happy] Foczka.
+45-raven  [happy] Lisek.
+46-valen  [happy] Wieloryb.
+47-isbjornen  [happy] Miś polarny.
+48-snon  [warm] Śnieg.
+49-isberget  [warm] Góra lodowa.
+50-och-isflaket  [warm] I kra lodowa.
+51-framme  [happy] Jesteśmy na miejscu, przy wielkiej górze lodowej!
+52-tack-bussen  [warm] Dziękujemy, autobusie!
+53-vilken-fin-resa  [happy] Och, jaka fajna wycieczka!
+54-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+55-hej-da-isen  [happy] Pa, pa, biegunie północny!
+56-hej-da-nallen  [happy] Pa, pa, misiu! Do zobaczenia!

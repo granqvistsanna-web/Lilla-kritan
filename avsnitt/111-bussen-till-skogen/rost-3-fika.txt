@@ -1,0 +1,17 @@
+26-bussen-tar-paus  [warm] Nu tar bussen en paus.
+27-vill-du-fika  [curious] Vill du fika och lära dig mer om skogen, nallen?
+28-ja-vad-kul  [happy] Ja, vad kul!
+29-nallen-dricker-varm-mjolk  [warm] Mm! Nallen dricker varm mjölk.
+30-kritan-ritar  [warm] Kritan ritar …
+31-vad-blir-det  [curious] Hm … vad blir det?
+32-en-stubbe  [happy] En stubbe!
+33-mossan-ar-mjuk  [warm] Mossan på stubben är mjuk.
+34-vad-blir-det-nu  [curious] Vad blir det nu?
+35-blabar  [happy] Blåbär!
+36-blabaren-vaxer  [warm] Blåbären växer i skogen.
+37-bla-om-munnen  [laughs] Oj, nallen blir blå om munnen!
+38-och-vad-blir-det-nu  [curious] Och vad blir det nu?
+39-en-lovhog  [happy] En lövhög!
+40-har-sover-igelkotten  [warm] Här sover igelkotten.
+41-tack-kritan  [warm] Tack, kritan!
+42-nu-aker-vi-2  [cheerful] Nu åker vi!

@@ -8,7 +8,7 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 |---|---|---|
 | 🦋 Fjäril | Fjärilen Fia | 001 (B), 003 (B), 004 (B), 005 (B), 006 (S, plan), 007 (B, plan), 008 (S, plan), 011 (B, plan), 014 (S) |
 | 🐝 Humla | Humlan Humle | 001 (B), 005 (S), 008 (S, plan), 009 (S, plan), 010 (S, plan), 011 (S, plan) |
-| 🚌 Buss | Bussen Bettan | 001, 002, 003, 004, 013 (S, plan), 104 (träbussen, plan), 106 (träbussen, plan), 107 (träbussen, plan), 110 (träbussen, plan) |
+| 🚌 Buss | Bussen Bettan | 001, 002, 003, 004, 013 (S, plan), 104 (träbussen, plan), 106 (träbussen, plan), 107 (träbussen, plan), 110 (träbussen, plan), 111 (träbussen, plan) |
 | ✈️ Flygplan | Flygplanet Pella | 003 (B), 004 (B), 009 (B, plan), 010 (B, plan), 011 (B, plan), 012 (S, plan), 013 (B, plan), 014 (B), 087 (plan) |
 | 🚜 Traktor | Traktorn Tuff, Gröna traktorn (sak) | 002 (S), 003 (S), 004 (S), 008 (B, plan), 012 (S, plan), 014 (Gröna traktorn), 093 (sak, plan) |
 | 🐭 Mus | Musen Mille | 001, 002, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 019 (plan), 083 (plan), 095 (plan) |
@@ -153,3 +153,4 @@ Bygger på de mest sedda svenska barnvideorna på YouTube (vidIQ, 6–7 nov 2026
 | **82. Bussen till bondgården** → 108 (✅ grind 1 godkänd 2026-12-22), se `avsnitt/108-bussen-till-bondgarden/manus.md`. Kritans resa: nallen åker bussen till bondgården, fyra stopp (kon, grisen, hönan med kycklingen, lammet som får åka med), fikapaus, framme vid den röda ladan. | nallen | bussen, bondgården | höstacken, moroten, ladan |
 | **83. Vad gör älgen?** → 109 (manusutkast 2026-12-23, väntar på Sanna), se `avsnitt/109-vad-gor-algen/manus.md`. Första filmen i Kritans ord på papperet (`format/kritans-ord-pa-papperet.md`): älgen går över ett rent benvitt papper och hittar en sak i taget, Malin gissar vad den gör, ibland fel. Går, äter, klättrar, åker, gungar, gräver, hoppar, gäspar, sover. Klistermärke per ord och klistermärkesark sist. | Ella, Kanel | Papperet | – |
 | **84. Bussen till floden** → 110 (✅ grind 1 godkänd 2026-12-23), se `avsnitt/110-bussen-till-floden/manus.md`. Kritans resa: nallen åker bussen längs floden, fyra stopp (strutsen, noshörningen, krokodilen som ser ut som en stock, flodhästen som blåser en jättebubbla), fikapaus, framme vid den höga vassen. | nallen | bussen, floden | leran, vassen, den lilla ön |
+| **85. Bussen till skogen** → 111 (✅ grind 1 godkänd 2026-12-24), se `avsnitt/111-bussen-till-skogen/manus.md`. Kritans resa: nallen åker bussen genom skogen, fyra stopp (älgen med en liten hare, igelkotten som blir en boll, ugglan, ekorren som tappar kottar på bussens tak), fikapaus, framme vid den höga granen. | nallen | bussen, skogen | stubben med mossa, blåbären, lövhögen |

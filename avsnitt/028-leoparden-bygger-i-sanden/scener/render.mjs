@@ -7,6 +7,7 @@
 //   node render.mjs <scenmapp> --snabb                -> förhandsvisning: 960×540, 15 fps, snabbare kodning (ca 4–8× fortare).
 //                                                       Samma filnamn, så grovklippet tar den; slutrenderingen körs utan --snabb.
 //   --pl: polska versionen (?pl, filerna får -pl; ingen sång, Julias repliker). Utan --pl är allt som förut.
+//   --de: tyska versionen (?de, filerna får -de; Mamas repliker).
 //   --en (var som helst): engelska versionen, tajmad till ../en/sang.m4a via ../en/rader.txt (kit.js ?en);
 //        filerna får -en: <scen>-en.mp4, <scen>-en-effekter.wav, stills-en/. Utan --en är allt som förut.
 // Sidan hämtas via en liten lokal server från repots rot, så att kit.js kan läsa riggarnas json.
@@ -19,8 +20,8 @@ import { fileURLToPath } from 'node:url';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MJS ?? join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 const HAR = dirname(fileURLToPath(import.meta.url)), ROT = resolve(HAR, '../../..'), SANG = join(HAR, '../sang-v5.m4a');
-const args = process.argv.slice(2), EN = args.includes('--en') && !!args.splice(args.indexOf('--en'), 1), PL = args.includes('--pl') && !!args.splice(args.indexOf('--pl'), 1), dir = resolve(args.shift());
-const SANG_FIL = EN ? join(HAR, '../en/sang.m4a') : SANG, X = PL ? '-pl' : EN ? '-en' : '', STILLS = join(dir, `stills${X}`);
+const args = process.argv.slice(2), EN = args.includes('--en') && !!args.splice(args.indexOf('--en'), 1), PL = args.includes('--pl') && !!args.splice(args.indexOf('--pl'), 1), DE = args.includes('--de') && !!args.splice(args.indexOf('--de'), 1), dir = resolve(args.shift());
+const SANG_FIL = EN ? join(HAR, '../en/sang.m4a') : SANG, X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '', STILLS = join(dir, `stills${X}`);
 const flagga = n => { const i = args.indexOf(n); return i < 0 ? undefined : +args.splice(i, 2)[1]; };
 const baraLjud = args.includes('--bara-ljud') && !!args.splice(args.indexOf('--bara-ljud'), 1);
 const snabb = args.includes('--snabb') && !!args.splice(args.indexOf('--snabb'), 1);
@@ -35,7 +36,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': TYP[extname(fil)] || 'application/octet-stream' }); res.end(data); }
   catch { console.error('saknas:', req.url); res.writeHead(404); res.end(); }
 }).listen(0);
-const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html${PL ? '?pl' : EN ? '?en' : ''}`;
+const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html${PL ? '?pl' : DE ? '?de' : EN ? '?en' : ''}`;
 
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: VY });

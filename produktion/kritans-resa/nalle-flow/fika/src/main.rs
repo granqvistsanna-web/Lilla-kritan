@@ -2,9 +2,12 @@
 //! ritar formlekens tre saker på den. Teckningarna, fyllningen, tiderna och rörelserna är formlekens (../../stopp/src/formlek.rs), flyttade till höger
 //! om nallen. Bara plattan: nallen ur Flow läggs på med ../lagg-pa.py fika, och ljudet ur ../ljud/ljudlista.md.
 //! TIDER=mapp skriver kamera-fika.txt och fika-tider.txt dit. PLATS=isen är 106 (isen.rs): kamera-fika-is.txt och fika-is-tider.txt.
+//! PLATS=djungeln är 107 (djungeln.rs): kamera-fika-djungeln.txt och fika-djungeln-tider.txt, renderas med EN_KONTEXT=1. PLATS=floden är 110 (floden.rs), på samma sätt.
 #[cfg(all(not(test), feature = "dynamic-linking", any(target_os = "macos", target_os = "linux"), not(target_feature = "crt-static")))]
 use fframes_dylib as _;
 mod isen;
+mod djungeln;
+mod floden;
 mod farg;
 use fframes::{cli, Duration, EncoderOptions, FFramesContext, Frame, RenderOptions, Svgr, Video};
 use fframes_skia_renderer::{metal::SkiaMetalCtx, SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig};
@@ -19,7 +22,7 @@ fn bump(t: f64, t0: f64, d: f64) -> f64 { let x = (t - t0) / d; if (0. ..=1.).co
 fn fonster(t: f64, a: f64, b: f64, d: f64) -> f64 { mjuk((t - a) / d) - mjuk((t - b) / d) }
 
 #[derive(Clone, Copy, PartialEq)]
-enum Liv { Varm, Gungar, Dricker, Dalar, Vaxer, Vilar }
+enum Liv { Varm, Gungar, Dricker, Dalar, Vaxer, Vilar, Regnar, Lyfter, Sitter, Lera, Vass, Kryper }
 pub struct Sak { bild: &'static str, kontur: &'static str, wh: [f64; 2], s: f64, mitt: [f64; 2], botten: &'static str, platta: &'static str, plr: [f64; 2], linje: &'static str,
     rit: f64, vanta: [f64; 2], liv: Liv, fraga: f64, namn: f64, fakta: f64 }
 /// formlekens saker, till höger om nallen (huvudet slutar vid x ca 560). fraga, namn, fakta: replikernas längd
@@ -47,12 +50,15 @@ const BROMS: [f64; 2] = [0.4, 2.4];
 
 struct Tid { t0: f64, inn: f64, rit: [f64; 2], fraga: f64, fyll: [f64; 2], pop: f64, namn: f64, liv: f64, fakta: f64, slut: f64 }
 /// grannar (106): valens och isbjörnens stopp, så att landskapet fortsätter genom pausen
-struct Fika { saker: &'static [Sak; 3], is: bool, grannar: Option<[kresa_stopp::StoppFilm; 2]>, tid: Vec<Tid>, kritan: Kritan<'static>, prov: Prov, paus: f64, vill: f64, brum: f64, kul: f64, ner: [f64; 2], klunk: f64, dricker: f64, tack: f64, upp: [f64; 2], aker: f64, tut: f64, slut: f64, vag: Vec<f64> }
+/// is: grannar och tidig mjölk (106 och 107); groda: 107, den lilla grodan som hoppar upp på bladet
+struct Fika { saker: &'static [Sak; 3], is: bool, groda: Option<kresa_stopp::StoppFilm>, grannar: Option<[kresa_stopp::StoppFilm; 2]>, tid: Vec<Tid>, kritan: Kritan<'static>, prov: Prov, paus: f64, vill: f64, brum: f64, kul: f64, ner: [f64; 2], klunk: f64, dricker: f64, tack: f64, upp: [f64; 2], aker: f64, tut: f64, slut: f64, vag: Vec<f64> }
 
 impl Fika {
-    fn new(is: bool) -> Self {
-        let saker: &'static [Sak; 3] = if is { &isen::SAKER } else { &SAKER };
-        let paus = 2.9; let vill = paus + 1.95 + 0.35; let brum = vill + 2.75 + 0.15; let kul = brum + 1.83 + 0.2;
+    fn new(plats: &str) -> Self {
+        let djungel = plats == "djungeln"; let flod = plats == "floden"; let is = plats == "isen" || djungel || flod;
+        let saker: &'static [Sak; 3] = if flod { &floden::SAKER } else if djungel { &djungeln::SAKER } else if is { &isen::SAKER } else { &SAKER };
+        let l = if flod { floden::LANGD } else if djungel { djungeln::LANGD } else { [1.95, 2.75, 0.83] };   // paus, vill, nu åker vi
+        let paus = 2.9; let vill = paus + l[0] + 0.35; let brum = vill + l[1] + 0.15; let kul = brum + 1.83 + 0.2;
         // 106: mjölken kommer direkt efter fikafrågan (Sanna 23/12: "nalle should take a zip earlier"), muggen är nere igen innan rullgardinen går ner
         let (mut klunk, mut dricker, mut tack) = (kul + 3.1, kul + 3.7, 0.);
         let ner = if is { [klunk + 5.1, klunk + 6.6] } else { [kul + 1.45 + 0.2, kul + 1.45 + 1.7] };
@@ -66,7 +72,7 @@ impl Fika {
             let pop = fyll[1] + 0.4;
             let namn = pop + 0.25;
             let liv = namn + k.namn + 0.3;
-            let fakta = liv + match k.liv { Liv::Dricker => 2.3, Liv::Vilar => isen::VILAR + 0.2, _ => 0.6 };
+            let fakta = liv + match k.liv { Liv::Dricker => 2.3, Liv::Vilar => isen::VILAR + 0.2, Liv::Sitter => djungeln::SITTER + 0.35, Liv::Lyfter => 1.0, Liv::Vass => 0.8, Liv::Kryper => floden::LAGD + 0.3, _ => 0.6 };
             let mut slut = fakta + k.fakta + 0.9;
             let ut = [f0, f0 + 0.8];                                    // kritan är borta när saken är ifylld
             if i == 0 { slut += 0.6; }                                   // nallen njuter av värmen en stund till
@@ -82,13 +88,14 @@ impl Fika {
             t0 = slut;
         }
         let upp = [tack + 1.4, tack + 2.7];
-        let aker = upp[1] + 0.4; let tut = aker + 0.83 + 0.15; let slut = ((tut + 2.1) * 30.).round() / 30.;
-        let grannar = is.then(|| { let [_, _, val, bjorn] = kresa_stopp::isen::stoppen(); [val, bjorn] });
-        let mut f = Fika { saker, is, grannar, tid, kritan, prov: Prov::new(), paus, vill, brum, kul, ner, klunk, dricker, tack, upp, aker, tut, slut, vag: vec![0.] };
+        let aker = upp[1] + 0.4; let tut = aker + l[2] + 0.15; let slut = ((tut + 2.1) * 30.).round() / 30.;
+        let grannar = is.then(|| { let [_, _, val, bjorn] = if flod { kresa_stopp::flod::stoppen() } else if djungel { kresa_stopp::djungel::stoppen() } else { kresa_stopp::isen::stoppen() }; [val, bjorn] });
+        let groda = if flod { Some(floden::krokodilen()) } else { djungel.then(djungeln::grodan) };
+        let mut f = Fika { saker, is, groda, grannar, tid, kritan, prov: Prov::new(), paus, vill, brum, kul, ner, klunk, dricker, tack, upp, aker, tut, slut, vag: vec![0.] };
         f.prov.djur = false;
-        if is { f.prov.land = kresa_stopp::salen::ISEN; }
+        if is { if flod { f.prov.bg_fas = kresa_stopp::floden::BG_FAS; } f.prov.land = if flod { kresa_stopp::floden::FLODEN } else if djungel { kresa_stopp::djungeln::DJUNGELN } else { kresa_stopp::salen::ISEN }; }
         for i in 1..(slut * 120.) as usize + 2 { let v = f.vag[i - 1] + PX_PER * f.fart(i as f64 / 120.) / 120.; f.vag.push(v); }
-        if is { let (k, n) = (kresa_stopp::isen::FIKA, [f.slut, *f.vag.last().unwrap()]); assert!((k[0] - n[0]).abs() < 0.002 && (k[1] - n[1]).abs() < 1., "FIKA i ../../stopp/src/isen.rs ska vara {n:?}"); }
+        if is { let (k, n) = (if flod { kresa_stopp::flod::FIKA } else if djungel { kresa_stopp::djungel::FIKA } else { kresa_stopp::isen::FIKA }, [f.slut, *f.vag.last().unwrap()]); assert!((k[0] - n[0]).abs() < 0.002 && (k[1] - n[1]).abs() < 1., "FIKA i ../../stopp/src/{plats}.rs (107: djungel.rs) ska vara {n:?}"); }
         f
     }
     fn fart(&self, t: f64) -> f64 { if t < BROMS[1] { 1. - mjuk((t - BROMS[0]) / (BROMS[1] - BROMS[0])) } else { mjuk((t - self.tut - 0.1) / 1.5) } }
@@ -112,10 +119,14 @@ impl Fika {
             Liv::Dalar => vrid = 5. * pa * (TAU * u / 4.4).sin(),                     // flingan vajar lugnt
             Liv::Vaxer => s *= 1. + 0.12 * mjuk((u - 0.3) / 1.6),                      // isberget växer uppåt från foten
             Liv::Vilar => dy = isen::gupp(t, d.liv),
-            Liv::Dricker => {}
+            Liv::Lyfter => dy = djungeln::lyft(u),
+            Liv::Sitter => { skev = djungeln::vaj(u); dy = djungeln::dopp(u); }
+            Liv::Lera => skev = floden::dallr(u),
+            Liv::Vass => skev = floden::vaj(u),
+            Liv::Dricker | Liv::Regnar | Liv::Kryper => {}
         }
         let (w, h, m) = (k.wh[0], k.wh[1], k.mitt);
-        let fot = match k.liv { Liv::Gungar => 0.955 * h, Liv::Vaxer => h - 14., _ => h / 2. };
+        let fot = match k.liv { Liv::Gungar => 0.955 * h, Liv::Sitter | Liv::Lera | Liv::Vass => h - 10., Liv::Vaxer => h - 14., _ => h / 2. };
         let tr = format!("translate({:.1} {:.1}) skewX({:.3}) rotate({vrid:.2}) scale({s:.4}) translate({} {})", m[0], m[1] + dy + k.s * (fot - h / 2.), skev, -w / 2., -fot);
         let bild = || ctx.get_image(k.bild).map(|im| fframes::svgr!(<image href={im.href()} width={w} height={h} />));
         let gul = if t > d.pop { gulkrita::kontur("sak", bild().into_iter().collect(), t - d.pop, 17. / k.s, [w / 2., h / 2.], [0., 0., w, h]) } else { Svgr::empty() };
@@ -171,7 +182,7 @@ impl Fika {
         </g>)
     }
     fn skriv(&self, m: &str) {
-        let n = (self.slut * 30.).round() as usize; let namn = if self.is { "fika-is" } else { "fika" };
+        let n = (self.slut * 30.).round() as usize; let namn = if std::ptr::eq(self.saker, &floden::SAKER) { "fika-floden" } else if self.groda.is_some() { "fika-djungeln" } else if self.is { "fika-is" } else { "fika" };
         let r: Vec<String> = (0..n).map(|i| { let t = i as f64 / 30.; format!("{t:.4} 960 540 1 {:.3}", 2.5 * (TAU * 1.7 * self.klocka(t)).sin() * self.fart(t)) }).collect();
         std::fs::write(format!("{m}/kamera-{namn}.txt"), r.join("\n")).expect("kamera");
         let mut ut = vec![("paus", self.paus), ("vill", self.vill), ("brum", self.brum), ("kul", self.kul), ("ner0", self.ner[0]), ("ner1", self.ner[1]), ("klunk", self.klunk), ("dricker", self.dricker), ("tack", self.tack), ("upp0", self.upp[0]), ("upp1", self.upp[1]), ("aker", self.aker), ("tut", self.tut), ("slut", self.slut)]
@@ -208,8 +219,8 @@ impl Video for Fika {
             // teckningen sitter på duken: den följer med upp när gardinen rullas upp. Listen i ljust trä är fönsterlistens färg
             let dy = -922. * (1. - g);
             let lagd = if !nere { Svgr::empty() } else {
-                let extra = if k.liv == Liv::Varm { self.varme(t) } else { Svgr::empty() };
-                let ovan = match k.liv { Liv::Dricker => fframes::svgr!(<g>{self.ringar(t, NABB)}{self.fagel(t, ctx)}</g>), Liv::Dalar => isen::flingor(t, self.tid[i].liv - 0.3, ctx), Liv::Vilar => isen::salen(t, self.tid[i].liv, ctx), _ => Svgr::empty() };
+                let extra = match k.liv { Liv::Varm => self.varme(t), Liv::Regnar => djungeln::regn(t, self.tid[i].liv, self.tid[i].slut), Liv::Vass => floden::vatten(t, self.tid[i].liv, false), _ => Svgr::empty() };
+                let ovan = match k.liv { Liv::Dricker => fframes::svgr!(<g>{self.ringar(t, NABB)}{self.fagel(t, ctx)}</g>), Liv::Dalar => isen::flingor(t, self.tid[i].liv - 0.3, ctx), Liv::Vilar => isen::salen(t, self.tid[i].liv, ctx), Liv::Sitter => djungeln::hoppar(self.groda.as_ref(), t, self.tid[i].liv, k, ctx), Liv::Lera => floden::fotspar(t, self.tid[i].liv), Liv::Vass => floden::vatten(t, self.tid[i].liv, true), Liv::Kryper => floden::kryper(self.groda.as_ref(), t, self.tid[i].liv, ctx), _ => Svgr::empty() };
                 fframes::svgr!(<g opacity={kvar}>{extra}{self.sak(i, t, ctx)}{ovan}</g>)
             };
             let fonster = ctx.get_image("buss-fonster-ny.png").map(|im| { let (fx, fy) = (1848. / 1661., 940. / 827.); fframes::svgr!(<image href={im.href()} x={36. - 129. * fx} y={30. - 125. * fy} width={1920. * fx} height={1080. * fy} preserveAspectRatio="none" />) });
@@ -236,12 +247,12 @@ impl Video for Fika {
 }
 
 fn main() -> ExitCode {
-    let f = Fika::new(std::env::var("PLATS").as_deref() == Ok("isen")); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); }
+    let f = Fika::new(&std::env::var("PLATS").unwrap_or_default()); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); }
     let bilder = Bilder::new().expect("media");
     let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT).expect("GPU context");
     cli::new(&kresa_savann::en::EnTid(&f), RenderOptions { media: Some(&bilder), video_encoder_options: EncoderOptions { preferred_encoder: Some("libx264"),
         codec_params: Some(&[("crf", "16"), ("preset", "medium"), ("tune", "animation")]), ..Default::default() }, ..Default::default() })
-    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::MaxPerformance, ..Default::default() }).expect("skia renderer"))
+    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: if std::env::var("EN_KONTEXT").is_ok() { SkiaPipelineConcurrencyPolicy::OnePipeline } else { SkiaPipelineConcurrencyPolicy::MaxPerformance }, ..Default::default() }).expect("skia renderer"))
     .preview(fframes_native_player::cli_preview)
     .run()
 }

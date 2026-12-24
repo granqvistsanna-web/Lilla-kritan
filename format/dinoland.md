@@ -142,7 +142,9 @@ Sanna 2026-12-24: *"the assets might look better grouped sometimes. like pretty 
 8. **Siluetten först.** Hållningen ska gå att läsa som en form mot fonden, och det finns luft i blickens riktning. Den som blundar och räknar syns i halvbild (*"too close cramped"*).
 9. **Planera före bygget:** platsen på kartan, en skiss uppifrån (vad är fond, scen och förgrund), en stillbild per kamera, sedan scenen.
 
-**Nya bilder varje avsnitt** (*"dino land always need new asstes that fit the prehistoric and style, use the other assets as ref and create new ones usign elevenlabs"*): ElevenLabs med sakerna som redan finns som referens, aldrig ritade i kod. Växterna är kottepalm, trädormbunke, fräken och ormbunke. Beställ i 1K (ca 250 krediter): en bild i 2K kostar 1 530. **Inga berg i horisonten** (*"remove the moutain in bg i dont like it"*).
+**Nya bilder varje avsnitt** (*"dino land always need new asstes that fit the prehistoric and style, use the other assets as ref and create new ones"*) görs i **Google Flow** (Sanna 2026-12-24: *"use google flow"*), aldrig ritade i kod: `mcp__flow__flow_generate`, `model: "Nano Banana 2.1"`, 0 krediter. Stilreferens är alltid Dinoland 1:s egna Flow-bilder, `produktion/da2/stenar-till-frukten/kritig/palm-flow.jpg` och `bakgrund-flow.jpg`, så att allt nytt får samma kraftiga krita, samma färgstyrka och samma enkla former. Växterna är kottepalm, trädormbunke, fräken och ormbunke. **Inga berg i horisonten** (*"remove the moutain in bg i dont like it"*).
+
+**Dinoland 1 är måttet** (*"balanced and visually stunning scenes that match dinoland 1"*). Den bilden är ren: himmel, en låg rad kullar, slät äng med små krittuvor och några få saker i kraftig krita. En blek, detaljrik akvarellskog som fond provades i avsnitt 3 den 24/12 och föll (*"looking at your sketches still of scenes it looks bad"*): den hade en annan stil än palmen och såg påklistrad ut. Lägg en stillbild bredvid en bild ur Dinoland 1 före varje rendering. Kunde de vara ur samma film?
 
 ## Saker som kritan ritar
 

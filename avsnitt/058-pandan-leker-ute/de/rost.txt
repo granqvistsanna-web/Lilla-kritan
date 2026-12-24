@@ -1,0 +1,65 @@
+01-kritan-ritar  [warm] Der Malstift malt was!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-oj-en-gungand  [happy] Oh! Eine Schaukelente!
+03b-vilken-farg-gunganden  [curious] Welche Farbe hat die Schaukelente?
+03c-gul-gungand  [happy] Gelb! Eine gelbe Schaukelente!
+04-hej-pandan  [happy] Hallo, kleiner Panda!
+04b-roligt-att-du-kom-ut  [warm] Schön, dass du da bist!
+05-vill-du-leka-ute  [curious] Willst du draußen spielen?
+06-vad-kul-nu-leker-vi  [happy] Au ja! Jetzt spielen wir!
+07-vad-sager-du  [curious] Was sagst du, kleiner Panda?
+08-inget-att-leka-med  [warm] Hast du nichts zum Spielen?
+09-massor-av-saker  [curious] Hm… auf dem Spielplatz gibt es doch so viel!
+09b-vill-du-gunga  [curious] Willst du auf der Ente schaukeln?
+09c-inte-nu-okej  [warm] Jetzt nicht? Okay.
+09d-vill-du-leka-i-sandladan  [curious] Willst du in den Sandkasten?
+09e-inte-det-heller  [warm] Auch nicht.
+10-naha-oj-da  [warm] Oje. Schade.
+11-vad-ska-pandan-leka-med  [curious] Hm… womit kann der Panda denn spielen?
+12-kritan-ritar-nagot  [happy] Schau mal! Der Malstift malt was auf den Boden.
+13-en-boll  [happy] Ein Ball! Bitte schön!
+14-tack-kritan  [happy] Danke, lieber Malstift!
+14b-vilken-farg-bollen  [curious] Welche Farbe hat der Ball?
+14c-rod-boll  [happy] Rot! Ein roter Ball!
+15-puffar-pa-bollen  [surprised] Huch! Der Panda stupst den Ball an!
+16-bollen-gungar  [laughs] Haha! Der Ball schaukelt auf der Ente!
+16b-gung-gung-bollen  [playful] Schaukel, schaukel, kleiner Ball!
+17-ska-bollen-rulla  [curious] Soll der Ball jetzt rollen, kleiner Panda?
+18-ja-bra-ide  [happy] Ja, gute Idee!
+19-i-sandladan  [happy] Der Ball rollt los. Rollen, rollen… da! Im Sandkasten!
+19b-full-av-sand  [laughs] Haha, der Ball ist ja voller Sand!
+20-bakom-gunganden  [happy] Rollen, rollen… da! Hinter der Ente!
+20b-ser-du-bollen  [curious] Siehst du den Ball, kleiner Panda? Ja, da ist er!
+21-bollen-ar-borta  [curious] Huch! Der Ball ist weg! Wo ist er denn?
+22-kan-du-hjalpa  [warm] Hilfst du dem Panda? Siehst du den Ball?
+23-bakom-tradet  [happy] Ja, da! Hinter dem Baum!
+24-bollen-rullar-fram  [happy] Da kommt er! Rollen, rollen… da!
+25-bollen-ar-tillbaka  [happy] Der Ball ist wieder da! Der Panda freut sich!
+26-puffade-hogt  [surprised] Hui! So hoch!
+27-fastnade-i-tradet  [surprised] Oh nein! Der Ball steckt oben im Baum fest!
+28-kan-du-na-bollen  [curious] Kommst du an den Ball ran, kleiner Panda?
+29-tradet-ar-for-hogt  [warm] Nein, der Baum ist zu hoch.
+31-ett-apple  [surprised] Oh! Ein Apfel ist runtergefallen!
+32-applet-rullade-ivag  [warm] Ups! Der Apfel ist weggerollt.
+33-vilken-farg  [curious] Welche Farbe hat der Apfel?
+34-ar-det-gront  [playful] Ist er grün?
+34b-nej  [playful] Nein!
+35-ar-det-gult  [playful] Ist er gelb?
+35b-nej  [playful] Nein!
+36-det-ar-rott  [happy] Er ist rot! Genau wie der Ball!
+37-rott-apple-rod-boll  [warm] Ein roter Apfel und ein roter Ball.
+39-kritan-ritar-under-tradet  [happy] Schau mal! Der Malstift malt noch was.
+40-en-hink  [happy] Ein Eimer! Da kann der Ball reinfallen!
+41-tack-for-hinken  [happy] Danke, lieber Malstift!
+42-puffa-en-gang-till  [playful] Und noch ein Stups gegen den Baum!
+43-rakt-ner-i-hinken  [happy] Da kommt der Ball! Mitten in den Eimer!
+44-ska-du-smaka  [curious] Willst du mal abbeißen, kleiner Panda?
+45-mums-vad-gott  [happy] Mmm, lecker!
+45b-nu-far-pandan-gunga  [happy] Und jetzt will der Panda schaukeln!
+46-nu-gungar-pandan  [warm] Der Panda schaukelt! Schaukel… schaukel.
+46c-vad-mysigt  [happy] Ach, ist das schön!
+47-var-det-roligt  [warm] Hat dir das Spielen Spaß gemacht?
+48-ja-det-tyckte-jag  [happy] Ja, mir auch!
+49-hej-da-pandan  [happy] Tschüss, kleiner Panda! Tschüss, roter Ball!
+49b-hej-da-gunganden  [happy] Tschüss, Schaukelente!
+50-vi-ses-snart  [warm] Tschüss! Bis bald!

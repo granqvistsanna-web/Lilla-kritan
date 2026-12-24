@@ -1,0 +1,19 @@
+{
+ "not": "Google Flow (flow_generate, type image, model Nano Banana 2.1, 16:9, 2 varianter, 0 krediter), 2026-12-24. Vald variant står vid varje bild. Stocken i vänstra bilden ströks efteråt med utan_stock.py.",
+ "stengrupp-v": {
+  "vald": "v2",
+  "ref": [
+   "produktion/da2/stenar-till-frukten/kritig/stenar-gra-flow.jpg",
+   "produktion/da2/stenar-till-frukten/kritig/palm-flow.jpg"
+  ],
+  "prompt": "One small scenery group for a children's picture book, drawn in exactly the same wax crayon style as the two reference images: the stones like the grey stones in image 1, the leaves in the same greens and the same simple big leaf shapes as the tree in image 2. The group, seen straight from the side: one very big rounded blue-grey boulder, one medium rounded warm grey stone leaning close to it on its right, and one thick fallen brown log lying in front of the medium stone, its round cut end facing right with two simple rings. Behind the big boulder one bold tuft of five big broad dark green leaves. Only these four things, overlapping into one clear shape, highest on the left and lowest on the right. Simple rounded shapes, strong saturated wax crayon colours, soft crayon shading, thin crayon outline, very few details. All of them stand on the same straight horizontal base line. The whole group in frame with space around it, on a plain pure white background. No ground, no grass, no sky, no cast shadow, no animals, no text."
+ },
+ "stengrupp-h": {
+  "vald": "v1",
+  "ref": [
+   "produktion/da2/stenar-till-frukten/kritig/stenar-gra-flow.jpg",
+   "produktion/da2/stenar-till-frukten/kritig/palm-flow.jpg"
+  ],
+  "prompt": "One small scenery group for a children's picture book, drawn in exactly the same wax crayon style as the two reference images: the stones like the grey stones in image 1, the leaves in the same greens and the same simple big leaf shapes as the tree in image 2. The group, seen straight from the side: one big wide rounded warm grey stone on the right, one small rounded blue-grey stone close to it on its left, and between them, growing up from behind, one bold plant with six big broad leaves, some light green and some dark green. Only these three things, overlapping into one clear shape, highest on the right and lowest on the left. Simple rounded shapes, strong saturated wax crayon colours, soft crayon shading, thin crayon outline, very few details. All of them stand on the same straight horizontal base line. The whole group in frame with space around it, on a plain pure white background. No ground, no grass, no sky, no cast shadow, no animals, no text."
+ }
+}

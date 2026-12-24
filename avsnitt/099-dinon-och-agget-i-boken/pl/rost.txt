@@ -1,0 +1,55 @@
+02-stora-blad  [happy] Zobacz! Wielkie zielone liście i niebieskie jezioro!
+03-ritar-nagot-runt  [curious] Kredka rysuje coś okrągłego. Co to będzie?
+04-ett-agg  [happy] Jajko! Wielkie jajko w kropki!
+05a-vem-kommer  [curious] Szu, szu. Kto siedzi w krzaczkach?
+05-oj-titta-lila-dinon  [happy] Och, patrz! Fioletowy dinozaurek! Cześć, dinozaurku!
+05b-ser-forvanad-ut  [surprised] Ojej! Skąd się wzięło to jajko?
+07-agget-rullar  [surprised] O nie! Jajko się toczy!
+07b-puh  [happy] Uff! Złapane!
+07c-hjalpa-agget-hem  [curious] Pomożesz jajku wrócić do domu, dinozaurku?
+07d-vill-hjalpa  [happy] Hura! Pomagamy jajku!
+08-var-hor-agget-hemma  [curious] Gdzie mieszka jajko? Widzisz gniazdko?
+09-dar-ar-boet  [happy] Tam jest! Gniazdko! Po drugiej stronie jeziora!
+10-kan-du-simma  [curious] Umiesz pływać, dinozaurku?
+10b-kan-inte-simma  [warm] Nie umiesz? Nic nie szkodzi!
+10c-kan-du-hoppa  [playful] A może skoczysz? Jak daleko umiesz skoczyć?
+10d-inte-langt  [warm] Hmm. Troszkę za blisko.
+10e-vad-ska-vi-gora  [curious] Co teraz zrobimy? Jak jajko trafi do gniazdka?
+11-ritar-nagot-langt  [curious] Kredka rysuje coś długiego. Zgadniesz, co to?
+12-en-bro  [happy] Mostek! Proszę, dinozaurku!
+13-tack-kritan  [happy] Dziękujemy, kredko!
+14-rulla-rulla  [playful] Turlu, turlu… powolutku.
+14b-nastan  [surprised] Och! Mało brakowało!
+15-framme  [happy] Udało się! Jajko jest w domu, w gniazdku!
+16-sa-manga-agg  [surprised] Ojej! Ile jajek!
+17-agget-ror-sig  [surprised] Patrz! Jajko się rusza!
+18-hor-du  [curious] Słyszysz? Kto tam jest w środku?
+18b-ett-litet-oga  [curious] Widzę małe oczko!
+19-en-dinosaurieunge  [happy] Mały dinozaur! Cześć, maluszku!
+20-en-till  [surprised] Och! Jeszcze jeden!
+21-alla-ror-sig  [surprised] Ojej! Teraz ruszają się wszystkie jajka!
+22-dinosaurieungar  [warm] Ooo, ile małych dinozaurów! Jakie słodkie!
+23-hur-manga  [curious] Ile ich jest?
+24-fem-sma  [happy] Jeden, dwa, trzy, cztery, pięć! Pięć małych dinozaurów!
+25-foljer-lila-dinon  [playful] Wszystkie idą za dinozaurkiem! Hop, hop, hop!
+25b-tror-de-mamma  [playful] Maluchy myślą, że to ich mama?
+25c-en-kompis  [warm] Ha, ha! To ich przyjaciel!
+26a-vad-ater-de  [curious] Ojej, głodne brzuszki! Co jedzą małe dinozaury?
+26b-vill-inte-ha-sten  [playful] Kamień? Nie, dziękujemy! Kamienie są niedobre!
+26c-hogt-upp  [happy] Patrz w górę! Zielone listki, wysoko na drzewie!
+26d-kan-du-na  [curious] Dosięgniesz listków, dinozaurku?
+26d2-for-hogt  [warm] O nie. Za wysoko!
+26e-vem-nar-sa-hogt  [curious] Kto sięgnie tak wysoko? Gdzie jest mama?
+26f-vem-kommer  [curious] Posłuchaj! Kto idzie?
+26g-en-stor-fot  [surprised] Och! Jaka wielka noga!
+26h-det-ar-mamma  [warm] To mama! Cześć, mamo!
+26i-mamma-nar  [happy] Mama dosięgła listków!
+26j-mums-bladen  [playful] Chrup, chrup! Pyszne zielone listki!
+26k-mamma-ar-glad  [warm] Mama się cieszy! Jajko wróciło do domu dzięki tobie, dinozaurku!
+27-ska-de-sova  [curious] Ooo, maluchy ziewają. Pora spać, mamo?
+28-bra-ide  [warm] Tak! Dobranoc, maluchy! Słodkich snów!
+29-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+30-hej-da-bron-boet  [warm] Pa, pa, mostku! Pa, pa, gniazdko!
+31-hej-da-sma-dinosaurier  [warm] Pa, pa, małe dinozaury!
+31b-hej-da-mamma  [warm] Pa, pa, mamo!
+32-hej-da-lila-dinon  [happy] Pa, pa, fioletowy dinozaurku! Do zobaczenia!

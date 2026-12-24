@@ -1,0 +1,102 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "ora-bort",
+  "ben-1",
+  "arm-bort",
+  "body",
+  "ben-2",
+  "huvud",
+  "ora",
+  "arm"
+ ],
+ "kopplad": {
+  "ora": "huvud",
+  "ora-bort": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/ekorre-svans.png",
+   "vridpunkt": [
+    580,
+    810
+   ]
+  },
+  "body": {
+   "fil": "cut/ekorre-body.png",
+   "vridpunkt": [
+    480,
+    850
+   ]
+  },
+  "huvud": {
+   "fil": "cut/ekorre-huvud.png",
+   "vridpunkt": [
+    320,
+    470
+   ]
+  },
+  "ora": {
+   "fil": "cut/ekorre-ora.png",
+   "vridpunkt": [
+    308,
+    320
+   ]
+  },
+  "ora-bort": {
+   "fil": "cut/ekorre-ora-bort.png",
+   "vridpunkt": [
+    230,
+    310
+   ]
+  },
+  "arm": {
+   "fil": "cut/ekorre-arm.png",
+   "vridpunkt": [
+    385,
+    560
+   ]
+  },
+  "arm-bort": {
+   "fil": "cut/ekorre-arm-bort.png",
+   "vridpunkt": [
+    285,
+    550
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/ekorre-ben-2.png",
+   "vridpunkt": [
+    520,
+    770
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/ekorre-ben-1.png",
+   "vridpunkt": [
+    340,
+    760
+   ]
+  }
+ },
+ "oga": [
+  [
+   178,
+   374,
+   16
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

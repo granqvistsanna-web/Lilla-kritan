@@ -1,0 +1,62 @@
+01-bussen-pa-isen  [happy] Schau mal! Der Bus ist am Nordpol!
+02-hej-nallen  [warm] Und da ist der Teddy! Hallo, Teddy!
+03-vem-bor-pa-isen  [curious] Wer wohnt denn am Nordpol?
+04-nu-aker-vi  [cheerful] Los geht's!
+05-vem-ar-det  [curious] Oh! Wer ist denn das?
+06-en-sal  [happy] Eine Robbe!
+07-salen-glider  [playful] Hui! Die Robbe rutscht auf dem Bauch!
+08-vad-sot-salen-ar  [warm] Oh, ist die Robbe süß! Sie ist mal im Wasser und mal auf dem Eis.
+09-hej-da-salen  [happy] Tschüss, kleine Robbe!
+10-nu-aker-vi-2  [cheerful] Weiter geht's!
+11-vem-ar-det-2  [curious] Hm… wer ist denn da?
+12-en-vit-rav  [happy] Ein weißer Fuchs!
+12b-raven-fryser-inte  [warm] Dem Fuchs ist gar nicht kalt. Er hat ein dickes, warmes Fell!
+13-raven-dyker  [surprised] Huch! Der Fuchs ist in den Schnee gesprungen!
+14-nallen-hoppar  [laughs] Hopp! Da macht der Teddy einen Hüpfer!
+15-hej-da-raven  [happy] Tschüss, kleiner Fuchs!
+16-nu-aker-vi-3  [cheerful] Und der Bus rollt weiter!
+28-dar-ar-havet  [happy] Oh, da ist das Meer!
+29-vatten-vem-ar-det  [curious] Huch, da spritzt was! Wer ist denn das?
+30-en-val  [happy] Ein Wal!
+31-valen-blaser-fakta  [surprised] Oh, wie der Wal pustet! Er atmet durch ein kleines Loch, ganz oben.
+32-nallen-blaser  [laughs] Jetzt pustet der Teddy gegen die Scheibe!
+33-hej-da-valen  [happy] Tschüss, lieber Wal!
+34-nu-aker-vi-5  [cheerful] Wir fahren noch ein Stück!
+17a-bussen-tar-paus  [warm] Jetzt macht der Bus eine Pause.
+17b-vill-du-fika  [curious] Magst du was trinken, Teddy? Und noch mehr vom Nordpol sehen?
+17c-ja-vad-kul  [happy] Au ja, das wird schön!
+26b-nallen-dricker-varm-mjolk  [warm] Mmm! Der Teddy trinkt warme Milch.
+17-kritan-ritar  [warm] Schau mal, der Malstift malt was!
+18-vad-blir-det  [curious] Hm… was wird das wohl?
+19-en-snoflinga  [happy] Eine Schneeflocke!
+20-snon-ar-kall  [warm] Brrr! Schnee ist ganz kalt.
+21-vad-blir-det-nu  [curious] Und was malt er jetzt?
+22-ett-isberg  [happy] Ein Eisberg!
+23-isberget-ar-stort  [warm] Der Eisberg ist riesengroß!
+24-och-vad-blir-det-nu  [curious] Und jetzt? Was wird das wohl?
+25-ett-isflak  [happy] Eine Eisscholle!
+26-har-vilar-salen  [warm] Hier ruht sich die Robbe aus.
+27a-tack-kritan  [warm] Danke, lieber Malstift!
+27-nu-aker-vi-4  [cheerful] Pause vorbei! Los geht's!
+35-nu-snoar-det  [happy] Oh, jetzt schneit es!
+36-en-nos-vem-ar-det  [curious] Eine Nase! Wer ist denn das?
+37-en-isbjorn  [happy] Ein Eisbär!
+38-precis-som-nallen  [warm] Ein Bär, genau wie der Teddy!
+39-isbjornen-nosen  [curious] Der Eisbär drückt die Nase an die Scheibe.
+40-nos-mot-nos  [chuckles] Und der Teddy auch! Nase an Nase!
+41-hej-da-isbjornen  [happy] Tschüss, lieber Eisbär!
+42-nu-aker-vi-6  [cheerful] Gleich sind wir da!
+43-vad-mycket-vi-sett  [happy] Oh, was wir alles gesehen haben!
+44-salen  [happy] Die Robbe.
+45-raven  [happy] Der Fuchs.
+46-valen  [happy] Der Wal.
+47-isbjornen  [happy] Der Eisbär.
+48-snon  [warm] Der Schnee.
+49-isberget  [warm] Der Eisberg.
+50-och-isflaket  [warm] Und die Eisscholle.
+51-framme  [happy] Jetzt sind wir da, am großen Eisberg!
+52-tack-bussen  [warm] Danke, lieber Bus!
+53-vilken-fin-resa  [happy] Ach, war das eine schöne Fahrt!
+54-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+55-hej-da-isen  [happy] Tschüss, Nordpol!
+56-hej-da-nallen  [happy] Tschüss, Teddy! Bis bald!

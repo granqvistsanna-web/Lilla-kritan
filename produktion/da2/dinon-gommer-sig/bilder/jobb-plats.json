@@ -1,0 +1,68 @@
+{
+ "berg": {
+  "prompt": "Edit the reference picture book background. Keep everything exactly as it is: the same soft pink to peach to cream sky with no clouds, the same flat fresh green meadow filling the lower half, the horizon line at exactly the same height, the same soft wax crayon texture, thin crayon contours and colours. Change only what stands along the horizon: replace the low hills with a calm, friendly mountain range far away, in two layers only. At the back, four big soft rounded mountains in pale dusty lilac-blue haze with very low contrast: the tallest is a wide gentle cone a little left of the middle that reaches about one third of the way up the sky, one lower mountain to its left, two lower ones to the right, their slopes overlapping. In front of them one continuous row of low dark green foothills with a few tiny palm trees and round trees, like the hills in the reference, lower in the middle. Few big simple shapes, very calm. No snow, no sharp peaks, no smoke, no clouds, no sun, no text, no characters, no animals. 16:9 wide format, no border.",
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/bakgrund.jpg"
+  ],
+  "format": "16:9"
+ },
+ "sten": {
+  "prompt": "One very big friendly rock formation, about 1.5 times as wide as tall: one large soft rounded grey boulder, a smaller rounded boulder leaning against its left side and a little one at its right foot. A few small tufts of green moss on top and one little fern growing in the gap. Exactly the same wax crayon hand, warm grey colour, gentle painted shading and thin darker crayon contour as the grey stone in the first reference image, and the same greens as the palm in the second. Hand-made picture book look. Seen straight from the side at eye level, flat bottom edge. No text, no characters, no animals, no faces. Isolated on a plain pure white background with empty space all around, nothing cropped, no ground, no grass, no cast shadow.",
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/sten3-gra.png",
+   "produktion/da2/stenar-till-frukten/kritig/palm.png"
+  ],
+  "format": "3:2"
+ },
+ "trad": {
+  "prompt": "Three different prehistoric trees standing side by side in one row with wide empty white space between them, all complete from the foot of the trunk to the top. Left: a tall slim palm with a gently curved ringed brown trunk and a small round crown of big soft leaves. Middle: a short stout cycad, a thick barrel trunk half as tall as the palm with a wide crown of long arching fronds. Right: a tree fern of middle height with a straight trunk and an umbrella of soft feathery fronds. No fruit, no flowers. Exactly the same wax crayon hand, the same ringed brown trunk, the same leaf greens, gentle painted shading and thin darker crayon contour as the palm in the reference image. Hand-made picture book look. Seen straight from the side at eye level, flat bottom edges on the same line. No text, no characters, no animals. Isolated on a plain pure white background, nothing cropped, no ground, no grass, no cast shadow.",
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/palm.png"
+  ],
+  "format": "16:9"
+ },
+ "vaxter": {
+  "prompt": "Three different prehistoric ground plants standing side by side in one row with wide empty white space between them, all complete. Left: a big low clump of fern, many soft arching fronds fanning out from one point, twice as wide as tall. Middle: a group of five giant horsetails, straight slim segmented green stems of different heights with rings of short thin branches at every joint and a small cone on top of the tallest. Right: a young cycad, a short round brown stump with a rosette of eight long arching fronds, as wide as tall. No flowers, no fruit. Exactly the same wax crayon hand, the same leaf greens, gentle painted shading and thin darker crayon contour as the palm in the first reference image and the bush in the second. Few big simple shapes. Hand-made picture book look. Seen straight from the side at eye level, flat bottom edges on the same line. No text, no characters, no animals. Isolated on a plain pure white background, nothing cropped, no ground, no grass, no cast shadow.",
+  "bilder": [
+   "produktion/da2/stenar-till-frukten/kritig/palm.png",
+   "produktion/da2/dinon-gommer-sig/bilder/busk1.png"
+  ],
+  "format": "16:9"
+ },
+ "skog-v": {
+  "prompt": "The edge of a prehistoric fern forest, painted as ONE continuous mass for the background of a picture book, seen straight from the side at eye level. The forest is tallest at the left end of the picture, where it reaches almost to the top of the picture, and it steps down gradually to the right, ending at the right edge in low ferns and one small cycad. The treeline makes one long gentle diagonal from top left to bottom right. Inside the mass: tall tree ferns with umbrella crowns, slim palms with ringed brown trunks, stout cycads, giant horsetails, and big ferns as undergrowth. The trees overlap each other in two or three depth layers, and the back layer is paler and a little bluer. Along the whole foot of the forest there is a soft fringe of ferns and grass tufts, so no bare trunk foot shows. Few big simple shapes, calm, not busy, no single tree standing apart from the mass. Exactly the same wax crayon hand, leaf greens, ringed brown trunks, gentle painted shading and thin darker crayon contour as the trees and the palm in the reference images, but a little softer and lower in contrast, because this is a background layer. No fruit, no flowers, no text, no characters, no animals. The forest stands on the bottom edge of the picture and reaches from the left edge to the right edge. Everything above and around it is plain pure white: no sky, no ground plane, no hills, no cast shadow.",
+  "bilder": [
+   "produktion/da2/dinon-gommer-sig/bilder/original/trad.png",
+   "produktion/da2/stenar-till-frukten/kritig/palm.png",
+   "produktion/da2/dinon-gommer-sig/bilder/original/vaxter.png"
+  ],
+  "format": "16:9",
+  "upplosning": "2K"
+ },
+ "skog-h": {
+  "prompt": "A small grove at the edge of a prehistoric fern forest, painted as ONE continuous mass for the background of a picture book, seen straight from the side at eye level. The grove is tallest at the right end of the picture, where it reaches about two thirds of the picture height, and it steps down to the left, ending at the left edge in low ferns and a rounded grey boulder with moss. The treeline makes one gentle diagonal from bottom left to top right. Inside the mass: tall tree ferns with umbrella crowns, slim palms with ringed brown trunks, stout cycads, giant horsetails, and big ferns as undergrowth. The trees overlap each other in two or three depth layers, and the back layer is paler and a little bluer. Along the whole foot of the forest there is a soft fringe of ferns and grass tufts, so no bare trunk foot shows. Few big simple shapes, calm, not busy, no single tree standing apart from the mass. Exactly the same wax crayon hand, leaf greens, ringed brown trunks, gentle painted shading and thin darker crayon contour as the trees and the palm in the reference images, but a little softer and lower in contrast, because this is a background layer. No fruit, no flowers, no text, no characters, no animals. The forest stands on the bottom edge of the picture and reaches from the left edge to the right edge. Everything above and around it is plain pure white: no sky, no ground plane, no hills, no cast shadow.",
+  "bilder": [
+   "produktion/da2/dinon-gommer-sig/bilder/original/trad.png",
+   "produktion/da2/stenar-till-frukten/kritig/palm.png",
+   "produktion/da2/dinon-gommer-sig/bilder/original/vaxter.png"
+  ],
+  "format": "16:9",
+  "upplosning": "2K"
+ },
+ "_flow": {
+  "not": "Google Flow (mcp flow_generate, type image, model Nano Banana 2.1, 16:9, 2 varianter, 0 krediter), 2026-12-24. De enda bilderna härifrån som används i filmen.",
+  "dunge": {
+   "ref": [
+    "produktion/da2/stenar-till-frukten/kritig/palm-flow.jpg",
+    "produktion/da2/stenar-till-frukten/kritig/bakgrund-flow.jpg"
+   ],
+   "prompt": "Image 1 shows the drawing style to copy exactly: a soft wax crayon drawing for a picture book for small children, simple rounded shapes, very few details, gentle crayon texture with soft depth, a warm brown trunk with a few darker rings, mid green and dark green leaves, soft coloured crayon outlines. Image 2 shows the world the drawing belongs to. Draw ONE wide group of prehistoric plants standing close together as the edge of a forest, on a plain white background, seen straight from the side: three palm trees of exactly the same kind as in image 1 but WITHOUT any fruit, in three clearly different heights (one tall, one medium, one small), overlapping each other; in front of and between the trunks two big round fern bushes, each with only a few large simple fronds, and one low rounded cycad with a short stubby trunk. The group is tallest at its left end and steps down to low ferns at its right end. Along the foot a soft uneven band of green grass tufts so the whole group stands on the ground. Big simple shapes, the same colours, the same colour strength and the same crayon as image 1. Everything inside the frame with a white margin all around. No animals, no fruit, no flowers, no sky, no hills, no shadow on the background, no text."
+  },
+  "gras-tuva": {
+   "ref": [
+    "produktion/da2/stenar-till-frukten/kritig/palm-flow.jpg"
+   ],
+   "prompt": "Image 1 shows the drawing style to copy exactly: a soft wax crayon drawing for a picture book for small children, simple rounded shapes, very few details, gentle crayon texture with soft depth, mid green and dark green leaves like the leaves of the tree in image 1, soft dark green crayon outlines. Draw ONE wide clump of tall prehistoric grass on a plain white background, seen straight from the side: about twenty long broad blades, each a big simple leaf shape with a rounded point, leaning gently outwards to both sides like a fan, the tallest in the middle and shorter at both ends, the back blades dark green and the front blades mid green. The clump is about twice as wide as it is tall and dense enough to hide a small animal behind it. The bottom edge is a soft uneven row of short grass tufts. The same greens, the same colour strength and the same crayon as the leaves in image 1. Everything inside the frame with a white margin all around. No trunk, no flowers, no animals, no ground, no sky, no shadow on the background, no text."
+  }
+ }
+}

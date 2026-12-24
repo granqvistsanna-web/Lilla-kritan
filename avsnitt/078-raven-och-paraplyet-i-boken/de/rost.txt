@@ -1,0 +1,63 @@
+01-titta-en-bok  [warm] Schau mal! Ein Buch.
+02-host-i-boken  [happy] Oh! Im Buch ist Herbst!
+03-roda-och-gula-lov  [warm] Rote Blätter, gelbe Blätter. Wie schön!
+04-hej-raven  [happy] Hallo, kleiner Fuchs!
+05-pa-promenad  [curious] Gehst du spazieren, kleiner Fuchs?
+06-hor-du  [curious] Hörst du das? Tropf, tropf, tropf. Was ist das?
+07-det-regnar  [happy] Ach so, es regnet!
+08-blota-oron  [surprised] Huch! Was ist passiert, kleiner Fuchs? Bist du nass geworden?
+09-alldeles-blota  [warm] Oje, die Ohren sind ganz nass!
+10-kritan-ritar-tak  [curious] Schau mal, der Malstift malt was Rundes, wie ein kleines Dach. Was wird das wohl?
+11-ett-paraply  [happy] Ein Regenschirm! Bitte schön, kleiner Fuchs!
+12-tack-kritan  [happy] Danke, lieber Malstift!
+13-dropp-pa-paraplyet  [playful] Tropf, tropf, tropf, auf den Schirm!
+14-oronen-ar-torra  [warm] So! Jetzt sind die Ohren wieder trocken.
+15a-ett-lov-som-gar  [surprised] Oh! Was ist das denn?
+15b-ett-lov-som-gar  [happy] Ein Blatt mit kleinen Füßen!
+16-vem-ar-under-lovet  [curious] Wer ist denn da unter dem Blatt?
+17-hej-musen  [happy] Eine kleine Maus! Hallo, kleine Maus!
+18-fryser-du  [curious] Ist dir kalt, kleine Maus?
+19-far-musen-plats  [curious] Passt die Maus noch unter den Schirm, kleiner Fuchs?
+20-kom-in-1  [playful] Komm drunter, komm drunter… ja, so!
+21-vad-skont  [happy sigh] Ah, schon viel besser!
+22b-vad-ar-det-som-later  [curious] Hör mal! Wer schnüffelt denn da?
+23-hej-igelkotten  [happy] Ein Igel! Hallo, kleiner Igel!
+24-vad-blot-du-ar  [surprised] Oje, du bist ja ganz nass!
+25-far-igelkotten-plats  [curious] Ist noch Platz für den Igel, kleiner Fuchs?
+26-kom-in-2  [playful] Komm drunter, komm drunter… ja, so!
+27a-taggarna-sticks  [surprised] Huch! Was ist passiert?
+27b-taggarna-sticks  [chuckles] Ach so! Die Stacheln piksen!
+28-flyttar-sig-lite  [warm] Der Igel rutscht ein Stück zur Seite. Ja, so geht's!
+29-alla-under-paraplyet  [warm] Jetzt sind alle unter dem Schirm.
+30-vad-ar-det-som-droppar  [surprised] Huch! Was tropft denn da?
+31-svansen-far-inte-plats  [chuckles] Der Schwanz vom Fuchs! Der guckt ja raus!
+32-for-litet  [curious] Hm… der Schirm ist zu klein. Was machen wir jetzt?
+33-kritan-ritar-stort  [curious] Der Malstift malt was ganz Großes. Weißt du schon, was das wird?
+34-en-koja  [happy] Wow, eine Blätterhütte! Bitte schön, kleiner Fuchs!
+35-tack-for-kojan  [happy] Danke für die Hütte, lieber Malstift!
+36-musen-gar-in  [playful] Zuerst geht die Maus rein.
+37-igelkotten-gar-in  [playful] Dann geht der Igel rein.
+38-kom-in-raven  [playful] Und jetzt du, kleiner Fuchs! Komm rein!
+39a-far-svansen-plats  [curious] Hm… da guckt noch was raus!
+39b-far-svansen-plats  [curious] Passt der Fuchs ganz rein?
+40-hela-svansen  [happy] Ja! Der ganze Fuchs ist drin!
+41-tre-djur  [warm] Eins… zwei… drei. Drei Freunde in der Hütte!
+42-torrt-och-varmt  [warm] Draußen regnet es. Aber in der Hütte ist es schön warm.
+43-dropp-pa-taket  [playful] Tropf, tropf, tropf, aufs Dach! So gemütlich!
+44a-nu-ar-det-tyst  [curious] Psst. Hör mal.
+44b-nu-ar-det-tyst  [curious] Was ist denn los? Es ist ganz still.
+45-regnet-har-slutat  [happy] Oh! Der Regen hat aufgehört! Und da ist die Sonne!
+46-alla-gar-ut  [cheerful] Jetzt können alle wieder raus!
+47a-en-regnbage  [surprised] Oh, schau mal, da oben! Was ist das?
+47b-en-regnbage  [happy] Ein Regenbogen!
+48-sol-och-regn  [warm] Wenn die Sonne auf den Regen scheint, kommt ein Regenbogen.
+49-fargerna  [warm] Rot… gelb… grün… und blau.
+50-mysig-hostdag  [warm] Was für ein schöner Herbsttag!
+51-torka-svansen  [curious] Was sagst du, kleiner Fuchs? Nach Hause und schön abtrocknen?
+52-bra-ide  [cheerful] Ja, gute Idee!
+53-da-sager-vi-hej-da  [warm] Dann sagen wir Tschüss.
+54-hej-da-musen  [warm] Tschüss, kleine Maus!
+55-hej-da-igelkotten  [happy] Tschüss, kleiner Igel!
+56-hej-da-kojan  [warm] Tschüss, Hütte!
+57-hej-da-regnbagen  [warm] Tschüss, Regenbogen!
+58-hej-da-raven  [happy] Tschüss, kleiner Fuchs! Bis bald!

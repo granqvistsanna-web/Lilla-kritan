@@ -1,0 +1,13 @@
+19-stora-ogon-vem-ar-det  [curious] Titta, stora ögon! Vem är det där?
+20-en-uggla  [happy] En uggla!
+21-vaken-pa-natten  [warm] Den är vaken på natten och trött på dagen.
+22-ugglan-blinkar  [warm] Ugglan blinkar långsamt.
+23-nallen-blinkar  [laughs] Nallen blinkar också!
+24-hej-da-ugglan  [happy] Hej då, ugglan!
+25-vi-aker-lite-till  [cheerful] Då åker vi lite till!
+43-vad-later-sa  [curious] Hm … vad låter så?
+44-en-ekorre  [happy] En ekorre!
+45-ekorren-tappar-kottar  [surprised] Oj! Ekorren tappar kottar på taket!
+46-nallen-far-en-kotte  [happy] Nallen får en kotte!
+47-hej-da-ekorren  [happy] Hej då, ekorren! Tack för kotten!
+48-snart-framme  [cheerful] Snart är vi framme!

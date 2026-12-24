@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>099 titel, tyska</title>
+<!-- bara den tyska titelns bokstäver, så att den svenska scen.glb inte exporteras om (Rust: Varld::byt_titel)
+     node produktion/fframes-bok/exportera-scen.mjs avsnitt/099-dinon-och-agget-i-boken/scener/titel-de avsnitt/099-dinon-och-agget-i-boken/fframes/data/titel-de -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=block">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
+const scen = window.SCEN = new THREE.Scene(); window.seek = () => {};
+// titeln är ett förslag (manus-granskning-2026-12-24-de.md), inte godkänd
+window.ready = (async () => {
+  // två rader i en grupp 'titel' (samma höjd, färg och plats som den svenska, boken.js)
+  const G = new THREE.Group(); G.name = 'titel'; G.position.set(0, 3.075, -3.0); scen.add(G);
+  for (const [s, y] of [['Der Dino', 0.36], ['und das Ei', -0.36]]) { const { G: r, lista } = await titeln(scen, s, 0.5, '#7A4FB5', 3); scen.remove(r); for (const { o } of lista) { o.position.y = y; G.add(o); } }
+})();
+</script></body></html>

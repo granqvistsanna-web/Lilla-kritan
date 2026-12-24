@@ -14,7 +14,10 @@ const matt = Object.fromEntries([...las('../rost-langder-uppskattade.txt'), ...l
 // EN=1 (node) eller ?en: engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs, mätta med ffprobe), 2026-12-04.
 // Svenska längderna står kvar i ../rost-langder.txt.
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
+// PL=1 / ?pl (Julia, rostdata-pl.mjs) och DE=1 / ?de (Mama, rostdata-de.mjs): samma tajming som EN, egna ordtider (ORD), 2026-12-24
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
 export const L = n => ROST[n - 1][2];
 // Ordtider inne i replikerna, s från replikens början (receptändring 3: alla tider inne i en replik står här, sv och en; scenen läser
 // bara ORD ur rader.json). Svenska: de gamla bråkdelarna av replikens längd, oförändrade. Engelska: whisper -ml 1 på Shannys filer (4/12),
@@ -26,7 +29,12 @@ export const L = n => ROST[n - 1][2];
 //   gapa54, fniss54  "Gapa" / "Open wide" och "oj" / "oh!" (54): kaninen gapar och visar, sedan fnissar (rad 23)
 //   gapa31     "aaa" / "aaah" (31): kaninen gapar (rad 24)
 //   klipp28    klippet till pallen i rad 28 kommer så här långt efter frågan (replik 57) + 1 s; på svenska den gamla repliken 36:s längd
-export const ORD = EN
+// PL och DE: whisper -ml 1 + silencedetect -35 dB på Julias och Mamas filer (24/12), samma avstånd till ordet som på svenska och engelska
+export const ORD = PL
+  ? { hopp15a: 1.60, hopp15b: 2.15, klick22: 1.27, tindra53: 3.41, dunk52: 3.01, dunk18: 2.63, gapa54: 2.06, fniss54: 3.28, gapa31: 2.42, klipp28: L(57) }
+  : DE
+  ? { hopp15a: 1.33, hopp15b: 1.93, klick22: 1.71, tindra53: 3.71, dunk52: 2.79, dunk18: 2.56, gapa54: 2.14, fniss54: 3.23, gapa31: 2.42, klipp28: L(57) }
+  : EN
   ? { hopp15a: 0.96, hopp15b: 2.77, klick22: 1.78, tindra53: 3.34, dunk52: 2.18, dunk18: 2.88, gapa54: 1.64, fniss54: 3.44, gapa31: 2.11, klipp28: L(57) }
   : { hopp15a: L(15) * 0.55, hopp15b: L(15) * 0.95, klick22: L(22) * 0.4, tindra53: L(53) * 0.8, dunk52: L(52) * 0.62, dunk18: L(18) * 0.62,
       gapa54: L(54) * 0.22, fniss54: L(54) * 0.5, gapa31: L(31) * 0.55, klipp28: L(36) };
@@ -163,9 +171,9 @@ export const RADER = [
 // Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
 // aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
 // händelser, där kaninens svar, öronen, skutten eller doktorns nick hinner synas före nästa replik. Läggs sist i raden, så att allt inne i
-// raden (ljuden, ORD, rörelserna) står kvar på sina tider. Inte i ritintrot (01a–01c). Bara EN.
+// raden (ljuden, ORD, rörelserna) står kvar på sina tider. Inte i ritintrot (01a–01c). EN, PL och DE.
 export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.4, '2': 0.4, '3': 0.6, '4': 0.6, '5': 0.6, '6b': 0.6, '8': 0.4, '9': 0.4, '10': 0.6, '11': 0.4, '12': 0.4,
   '13': 0.6, '14': 0.4, '15': 0.4, '21': 0.4, '16': 0.4, '17': 0.4, '18': 0.6, '19': 0.8, '20': 0.6, '23': 0.6, '24': 0.4, '25': 0.6,
   '26': 1.0, '27': 0.6, '29': 0.6, '30': 0.6, '31b': 0.6, '32': 0.4, '33': 0.4, '34': 0.6, '35': 0.4, '37': 0.6 };
-if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
+if (EN || PL || DE) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

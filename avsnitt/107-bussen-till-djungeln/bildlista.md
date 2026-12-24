@@ -4,20 +4,20 @@ Det fasta (planeten, bussen, fönstret, kritan, kritövergången, rullgardinen, 
 
 | # | Typ | Vad | Finns? | Klar |
 |---|---|---|---|---|
-| 1 | Intro | platsen *djungeln*, ikonen palmen | `palm.png` finns i `nalle-flow/intro/media/`; en `Plats` över Sydamerika behövs | ☐ |
+| 1 | Intro | platsen *djungeln*, ikonen palmen | `palm.png` i `nalle-flow/intro/media/`, platsen `DJUNGELN` över Sydamerika i `intro/src/lib.rs` (`PLATS=djungeln`) | ☑ |
 | 2 | Bakgrund | himmel, trädvägg och mark | klar, [`lager/djungeln.jpeg`](lager/djungeln.jpeg), godkänd av Sanna 2026-12-22 (*"Approve jungle"*) | ☑ |
 | 3 | Lager | floden, träd med lianer, stora blad, buskar, bananknippe | klippta i [`lager/`](lager/) (`flod`, `trad-stort`, `trad-gren`, `blad-platt`, `blad-stort`, `planta`, `bananklase`), godkända av Sanna 2026-12-22; lianen ritas i kod | ☑ |
 | 4 | Djur | apan med huvudet framifrån, hänger i lianen, lång svans som egen bit | docka klar, [`apa-brun`](../../rekvisita/apa-brun.md) (förlaga A i [`djur-prov.jpg`](djur-prov.jpg)) | ☑ |
 | 5 | Djur | sengångaren i profil under grenen, den vinkande armen som egen bit | docka klar, [`sengangare`](../../rekvisita/sengangare.md) (förlaga B i [`djur-prov.jpg`](djur-prov.jpg)) | ☑ |
 | 6 | Djur | papegojan i profil på gren, undernäbben som egen bit så att den kan öppnas | docka klar, [`papegoja-rod`](../../rekvisita/papegoja-rod.md) (förlaga B i [`djur-prov.jpg`](djur-prov.jpg)) | ☑ |
 | 7 | Djur | grodan i profil, sitter och hoppar | docka klar, [`groda-tradgroda`](../../rekvisita/groda-tradgroda.md) (förlaga A i [`djur-prov.jpg`](djur-prov.jpg)) (`groda-abc` och `groda-gron` är andra stilar) | ☑ |
-| 8 | Fikapausen | regnmolnet | [`lager/regnmoln.png`](lager/regnmoln.png), konturen ur `verktyg/kontur.py` kvar | ☐ |
-| 9 | Fikapausen | bananen | [`lager/banan.png`](lager/banan.png) i djungelns stil, konturen kvar | ☐ |
-| 10 | Fikapausen | det stora bladet | [`lager/blad-stort.png`](lager/blad-stort.png), konturen kvar | ☐ |
+| 8 | Fikapausen | regnmolnet | [`lager/regnmoln.png`](lager/regnmoln.png), kontur och detaljstreck i `produktion/kritans-resa/nalle-flow/fika/data/form-regnmoln-kontur.json` | ☑ |
+| 9 | Fikapausen | bananen | [`lager/banan.png`](lager/banan.png) i djungelns stil, kontur och detaljstreck i `produktion/kritans-resa/nalle-flow/fika/data/form-banan-kontur.json` | ☑ |
+| 10 | Fikapausen | det stora bladet | [`lager/blad-stort.png`](lager/blad-stort.png), kontur och detaljstreck i `produktion/kritans-resa/nalle-flow/fika/data/form-blad-stort-kontur.json` | ☑ |
 | 11 | Slutet | den höga palmen i landskapets storlek | [`lager/palm.png`](lager/palm.png), samma form som ikonen | ☑ |
-| 12 | Nallen | hoppa till, gunga, vinka i halv fart, fnissa | hoppa och gunga ur 106 om de godkänns; `arm` och `fnissar` finns. **Inget nytt Flow-klipp** | ☐ |
-| 13 | Kod | nya handlingar: hoppar i båge, gungar i lian, vinkar sakta, tutar med näbben | i `produktion/kritans-resa/stopp/` | ☐ |
-| 14 | Ljud | papegojans tut, apan (mjukt), sengångarens suck | nya, Openverse först; tutet byggs på `leksakstut-2` | ☐ |
+| 12 | Nallen | hoppa till, gunga, vinka i halv fart, fnissa | bara klipp som redan fanns, ligger på i alla delar (`nalle-flow/lagg-pa-djungel.py`). **Inget nytt Flow-klipp** | ☑ |
+| 13 | Kod | nya handlingar: hoppar i båge, gungar i lian, vinkar sakta, tutar med näbben | i `produktion/kritans-resa/stopp/src/` (`djungeln.rs`, `djungel.rs`, `slut_djungeln.rs`) | ☑ |
+| 14 | Ljud | papegojans tut, apan (mjukt), sengångarens suck | `papegoja-tut-1`–`3`, `apa-1`, `-2`, `sengangare-suck-1`, `-2`, i mixen (`nalle-flow/ljud/bygg-djungel.py`) | ☑ |
 
 ## Prompter till djuren
 

@@ -1,0 +1,18 @@
+warning: linker stderr: ld: ignoring file '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/QTKit.framework/QTKit.tbd': tapi error: missing required architecture arm64 in file /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/QTKit.framework/Versions/A/QTKit.tbd
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+rendering 300 frames
+frames 30/300 (10%) 7.1s
+frames 60/300 (20%) 7.4s
+frames 90/300 (30%) 7.7s
+frames 120/300 (40%) 7.9s
+frames 150/300 (50%) 8.2s
+frames 180/300 (60%) 8.4s
+frames 210/300 (70%) 8.6s
+frames 240/300 (80%) 8.8s
+frames 270/300 (90%) 9.1s
+frames 300/300 (100%) 9.2s
+encoding audio
+wrote ../film/intro-djungeln.mp4 in 16.9s
+../film/intro-djungeln.mp4 frames 0..300 (0.00s..10.00s) 1920x1080 in 16.9s

@@ -137,4 +137,4 @@ Sedan samma film med andra djur och andra saker (kaninen hemma: dricker, tvätta
 5. **Film 1:** älgen och de nio orden i tabellen – godkänn eller byt.
 6. **Namnet:** egen serie eller nästa del av Kritans ord?
 7. **Musik:** ingen ny ([[ingen-ny-musik]]). Vilket befintligt lugnt spår ligger lågt under?
-8. **Teknik:** fframes ([[fframes-framtida-videor]]). Älgens rigg ligger i `uttryck.html`/`rigg-motor.js`; piloten avgör hur den kommer in.
+8. **Teknik:** fframes ([[fframes-framtida-videor]]). Piloten (109): riggen ritas i Rust (`kritan::ella`, provad mot riggsidan) och rörelserna räknas i riggsidan och sparas som tal per bildruta (`avsnitt/109-vad-gor-algen/fframes/exportera.mjs`), se 109:s manus, *Scenen*.

@@ -1,0 +1,84 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "fot-1",
+  "fot-2",
+  "body",
+  "vinge",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "body": {
+   "fil": "cut/uggla-body.png",
+   "vridpunkt": [
+    534,
+    817
+   ]
+  },
+  "huvud": {
+   "fil": "cut/uggla-huvud.png",
+   "vridpunkt": [
+    380,
+    470
+   ]
+  },
+  "vinge": {
+   "fil": "cut/uggla-vinge.png",
+   "vridpunkt": [
+    672,
+    459
+   ]
+  },
+  "svans": {
+   "fil": "cut/uggla-svans.png",
+   "vridpunkt": [
+    699,
+    723
+   ]
+  },
+  "fot-1": {
+   "fil": "cut/uggla-fot-1.png",
+   "vridpunkt": [
+    430,
+    839
+   ]
+  },
+  "fot-2": {
+   "fil": "cut/uggla-fot-2.png",
+   "vridpunkt": [
+    589,
+    842
+   ]
+  }
+ },
+ "oga": [
+  [
+   241,
+   312,
+   38
+  ],
+  [
+   461,
+   310,
+   38
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [],
+ "iris": {
+  "farg": "#F5BE46",
+  "r": 1.75
+ }
+}

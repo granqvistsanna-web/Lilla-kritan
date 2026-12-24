@@ -1,0 +1,14 @@
+rendering 438 frames
+WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 44/438 (10%) 2.7s
+frames 88/438 (20%) 4.9s
+frames 132/438 (30%) 6.9s
+frames 176/438 (40%) 8.1s
+frames 219/438 (50%) 8.8s
+frames 263/438 (60%) 9.4s
+frames 307/438 (70%) 10.3s
+frames 351/438 (80%) 12.9s
+frames 395/438 (90%) 15.5s
+frames 438/438 (100%) 18.2s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/vagen-in-djungeln-svart.mp4 in 28.8s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/lager/vagen-in-djungeln-svart.mp4 frames 0..438 (0.00s..14.60s) 1920x1080 in 28.8s

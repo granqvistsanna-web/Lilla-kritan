@@ -9,9 +9,10 @@ Sanna valde floden 2026-12-23 (*"Floden"*) ur [planen för nästa resor](../../f
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-23 (*"Approve script"*) | den här filen, `rost-1.txt` … `rost-5.txt` |
+| 1b · Rättat efter reglerna 23/12 | 2026-12-24, väntar på Sannas ok i slutkollen: mjölken direkt efter fikafrågan (28b, 39 borttagen), `nalle-glad-1` i stället för `nalle-ja-3` vid 28, lila rullgardin i stället för gul, två nya faktarader (06b, 12b) | den här filen |
 | 2 · Lager och djur | krokodilen ✅ godkänd av Sanna 23/12, lagren inte började | [`krokodil-prov.jpg`](krokodil-prov.jpg), [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klippet | inte börjat, ett nytt (nallen kliar sig på magen) | [`bildlista.md`](bildlista.md) |
-| 4 · Röst | inte inspelad, 62 repliker, fem tagningar | `rost-*.txt` |
+| 4 · Röst | inte inspelad (väntar på Sannas ja till krediter), 64 repliker, fem tagningar | `rost-*.txt` |
 | 5 · Ljud | inte börjat | listan under **Ljud** |
 | 6 · Stillbilder, sedan förhandsvisning | inte börjat | |
 
@@ -67,6 +68,7 @@ Planeten, bussen landar, kritan ritar vägen, **ett knippe hög vass** poppar p�
 | klipp: detalj på huvudet, som blinkar | 05 *Oj! Vem är det där?* | |
 | gisspaus 3 s: strutsen kliver fram ur vassen och står still | – | `prassel-gras` |
 | strutsen poppar | 06 *En struts!* | `pop`, strutsen |
+| klipp: närbild på de långa benen, som trampar på stället. Klipp tillbaka till helbild | 06b *Strutsen har långa ben. Den springer fort!* | |
 | **strutsen skakar på kroppen**, tofsen vippar och två fjädrar dalar | 0,6 s in: 07 *Strutsen skakar på fjädrarna.* | fjäderprassel |
 | klipp: närbild på nallen, som gungar i sidled i snabbare takt | 08 *Nallen skakar också!* | `nalle-fniss` |
 | klipp: helbild. Strutsen nickar | 09 *Hej då, strutsen!* | `nalle-hejda` |
@@ -80,6 +82,7 @@ Planeten, bussen landar, kritan ritar vägen, **ett knippe hög vass** poppar p�
 | klipp: detalj på hornet, som vickar | 11 *Hm … ett horn! Vem är det där?* | |
 | gisspaus 3 s: noshörningen kliver fram, med trädet strax bakom sig, och står still | – | tunga, mjuka steg |
 | noshörningen poppar | 12 *En noshörning!* | `pop`, noshörningen |
+| klipp: närbild på de två hornen, som vickar. Klipp tillbaka till helbild | 12b *Den har två horn, ett stort och ett litet.* | |
 | **noshörningen backar ett litet steg och kliar rumpan mot trädet**, fram och tillbaka. Kronan vajar och tre löv dalar | 0,6 s in: 13 *Noshörningen kliar sig mot trädet.* | mjukt skrap, `prassel-lov` |
 | klipp: närbild på nallen, som kliar sig på magen i samma takt | 14 *Nallen kliar sig på magen!* | `nalle-fniss` |
 | klipp: helbild. Ett löv landar på noshörningens nos, den nickar och lövet trillar av | 15 *Hej då, noshörningen!* | `nalle-hejda` |
@@ -110,7 +113,8 @@ Krokodilen har alltid stängd mun och inga tänder. Den är sömnig, aldrig smyg
 |---|---|---|
 | bussen stannar, nallen vänder sig mot oss | 26 *Nu tar bussen en paus.* | bussen tystnar |
 | | 27 *Vill du fika och lära dig mer om floden, nallen?* | |
-| nallen blir glad och svarar | 28 *Ja, vad kul!* | `nalle-ja-3` |
+| nallen blir glad och svarar | 28 *Ja, vad kul!* | `nalle-glad-1` |
+| nallen dricker ur den gula muggen | 28b *Mm! Nallen dricker varm mjölk.* | `slurp-5` |
 | **korallröd rullgardin**, kritan ritar lerpölen | 29 *Kritan ritar …* | `prassel-tyg`, `krita-ritar` |
 | kritan väntar, gisspaus 3 s | 30 *Hm … vad blir det?* | |
 | leran fylls i | 31 *Lera!* | `pling`, `pop` |
@@ -118,10 +122,9 @@ Krokodilen har alltid stängd mun och inga tänder. Den är sömnig, aldrig smyg
 | mjukt färgbyte: **ljusblå rullgardin**, kritan ritar vassen, gisspaus 3 s | 33 *Vad blir det nu?* | `krita-ritar` |
 | vassen fylls i | 34 *Vass!* | `pling`, `pop` |
 | vatten stiger runt stråna och vassen vajar. Nallen tittar upp mot topparna | 35 *Vassen växer i vattnet.* | `prassel-gras` |
-| mjukt färgbyte: **gul rullgardin**, kritan ritar ön, gisspaus 3 s | 36 *Och vad blir det nu?* | `krita-ritar` |
+| mjukt färgbyte: **lila rullgardin** (inte gul, då syns inte den gula konturen), kritan ritar ön, gisspaus 3 s | 36 *Och vad blir det nu?* | `krita-ritar` |
 | ön fylls i | 37 *En liten ö!* | `pling`, `pop` |
 | den lilla krokodilen kryper upp på ön, lägger sig och blundar | 38 *Här vilar krokodilen.* | `plask` (lågt) |
-| nallen dricker ur den gula muggen | 39 *Och nallen dricker varm mjölk!* | `slurp-5` |
 | | 40 *Tack, kritan!* | |
 | rullgardinen upp, bussen kör | 41 *Nu åker vi!* | `leksakstut-2` |
 

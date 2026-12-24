@@ -14,6 +14,8 @@
   "kopplad": {"nabb-under": "huvud"},   följer en annan dels vridning
   "sjalvkant": {"huvud": ["ora"]}       delar vars vita kant tas bort där de ligger på andra delar (bara kritlinjen)
   "ren_kant": ["huvud"]                 delar med fina spetsar: teckningen lämnas helt orörd och kanten läggs utanför
+  "tona": {"ben": [0.1, 0.4]}           delens överkant tonas in i kroppen (andel av höjden: osynlig till, hel från), för sömlösa ben
+  "iris": {"farg": "#F5BE46", "r": 1.7} färgad ring runt ögat (ugglan), r i ögats radie; ögonlocket är en båge när den blundar
   "bakom_gren": ["svans"]               delar som hänger bakom grenen eller lianen (först i "lager")
   "ansikte": {"pa": "huvud", "oga": [fx, fy, r], "kind": [fx, fy, r], "mun": [fx, fy, bredd], "mun_lyft": 0}   (oga och kind får vara listor av flera) andel av delens ruta, r och bredd av bredden
   "poser": [{}, {"huvud": 8, "bl": 0}]  proven i prov.jpg: grader per del, bl 0 = blundar, "dolj": [delar], "visa": [delar]
@@ -53,7 +55,7 @@ def lagg(im, d):
     if 'smal' in d: im = im.resize((round(im.width * d['smal']), im.height), Image.LANCZOS)
     x, y = d['plats']; ut = Image.new('RGBA', (N, N)); ut.paste(im, (round(x - d['fast'][0] * im.width), round(y - d['fast'][1] * im.height)))
     if d.get('vrid'): ut = ut.rotate(d['vrid'], center=(x, y), resample=Image.BICUBIC)
-    a = np.asarray(ut).copy(); a[..., :3] = (a[..., :3] * d.get('mork', 1)).astype(np.uint8); a[a[..., 3] == 0, :3] = 255
+    a = np.asarray(ut).copy(); a[..., :3] = np.clip(a[..., :3] * np.array(d.get('mork', 1)), 0, 255).astype(np.uint8); a[a[..., 3] == 0, :3] = 255
     return a
 
 
@@ -86,7 +88,11 @@ def bygg(m, namn):
     A = {k: lagg(b[d.get('bit', k)], d) for k, d in S['delar'].items()}
     for k, a in A.items():
         pa = S.get('sjalvkant', {}).get(k, []); utan = np.any([tunn_kant.fyllning(A[q]) for q in ([pa] if isinstance(pa, str) else pa)], axis=0) if pa else None
-        Image.fromarray(kant(a, utan, kant_ren if k in S.get('ren_kant', []) else None)).save(m / 'cut' / f'{namn}-{k}.png', optimize=True)
+        ut = kant(a, utan, kant_ren if k in S.get('ren_kant', []) else None)
+        if k in S.get('tona', {}):
+            ys = np.nonzero(a[..., 3])[0]; y0, h = ys.min(), np.ptp(ys); u, v = S['tona'][k]
+            t = np.clip((np.arange(N) - y0 - u * h) / ((v - u) * h), 0, 1); ut[..., 3] = (ut[..., 3] * (t * t * (3 - 2 * t))[:, None]).astype(np.uint8)
+        Image.fromarray(ut).save(m / 'cut' / f'{namn}-{k}.png', optimize=True)
         al = a[[0, -1]][..., 3].any() or a[:, [0, -1]][..., 3].any()
         if al: print('OBS: går utanför riggens ruta:', k)
     f = S['ansikte']; ys, xs = np.nonzero(A[f['pa']][..., 3] > 128); x0, y0, w, h = xs.min(), ys.min(), np.ptp(xs), np.ptp(ys)
@@ -97,6 +103,7 @@ def bygg(m, namn):
          'oga': fl(f['oga']), 'oga_hojd': 1.2, 'kinder': fl(f['kind']) if 'kind' in f else [], 'kind_farg': f.get('kind_farg', '#EE8C95'),
          'dolda': S.get('dolda', []), 'bakom_gren': S.get('bakom_gren', [])}
     if 'mun' in f: R |= {'mun': q(f['mun']), 'mun_stil': {'farg': f.get('mun_farg', '#4A3328'), 'tjock': 5, 'djup': 10, 'lyft': f.get('mun_lyft', 7)}}
+    if 'iris' in S: R['iris'] = S['iris']
     json.dump(R, open(m / f'{namn}-rigg.json', 'w'), indent=1)
     return S
 
@@ -134,6 +141,7 @@ class Docka:
             x += st.get('blick', 0); ry = r * R['oga_hojd'] * bl
             if bl < .2: linje([(x + v * r * 1.15, y + r * .45 * (1 - v * v)) for v in u], m, 5)
             else:
+                if 'iris' in R: q = R['iris']['r']; d.ellipse([(x - r * q) * Z, (y - r * q * bl) * Z, (x + r * q) * Z, (y + r * q * bl) * Z], fill=(*h(R['iris']['farg']), 255), outline=(150, 105, 40, 255), width=4 * Z)
                 d.ellipse([(x - r) * Z, (y - ry) * Z, (x + r) * Z, (y + ry) * Z], fill=m)
                 if bl > .5: d.ellipse([(x - r * .62) * Z, (y - r * .8) * Z, (x + r * .06) * Z, (y - r * .12) * Z], fill=(255, 255, 255, 225))
         if 'mun' in R:
