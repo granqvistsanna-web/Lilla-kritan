@@ -29,6 +29,12 @@ bash produktion/youtube/inspelning-2026-12-28/spela-in.sh
 bash verktyg/rendera-plats.sh bash -c 'for x in "091 pl" "078 de" "078 pl" "098 de" "098 pl" "058 de" "092 en" "092 de" "092 pl"; do bash produktion/youtube/inspelning-2026-12-28/dela.sh $x; done'
 ```
 
+Delningen jämför varje fil med sin manusrad och säger till när ett ord ligger i fel fil. Kör jämförelsen en gång till på varje färdig mapp, även efter omtagningar, och rätta innan något renderas (session A hittade felet i tre av fyra polska böcker 24/12, och `qa-uttal.py` visade det inte tydligt):
+
+```bash
+SPRAK=pl python3 verktyg/dela-tagning.py --kolla <rost.txt> <röstmapp>
+```
+
 Sedan `qa-uttal.py` på varje röstmapp (tyska: skillen `tysk-ljudkoll`). Lyssna extra på: *Psst* och *Ciii* (078: 44a), *pyr, pyr, pyr* (098 pl: 09), *Orange!* (092 de: 30, ska låta som färgen).
 
 ## 2. Kvar per film när rösten finns
@@ -57,10 +63,8 @@ Ordtid = tystnadens slut före ordet (`silencedetect=n=-35dB:d=0.06`, whisper or
 4. Introt med pandan är renderat 24/12: `produktion/youtube/bilderbok-intro/intro-de-pandan-pim.mp4` (5,2 s, som de andra tyska; filmen ligger lokalt, inte i git).
 5. Stillbilder, push, molnet, `satt-ihop.sh --de`.
 
-**092 en, de och pl** (2D i fframes, renderas lokalt; molnet kan inte rendera den). Växeln är skriven 24/12: `storyboard/rader.mjs`, `fframes/hamta.mjs --sprak`, `fframes/src` (`--sprak`) och `film/satt-ihop.sh --en/--de/--pl`. **Rust-koden är inte byggd**, det väntar på en tur från förvaltarsessionen. Tiderna är provade i node med uppskattade längder: ca 404 s (en), 409 s (de) och 388 s (pl) mot svenska 383 s, inga krockar mellan repliker. Bilden har ingen text utom introts titel.
-Före den 28:e, när turen kommer (behöver ingen röst):
-- I `fframes/`: `bash ../../../verktyg/rendera-plats.sh cargo build --release`. Rendera sedan svenskans ljud till en fil utanför repot (`cargo run --release -- audio render -o …`) och jämför md5 med `scener/rummet/rummet-effekter.wav`: växeln ska inte ändra svenskan.
-- Introt per språk: `bash produktion/youtube/sang-intro-v2/fframes/render.sh turkos "<titel>" avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-<l>.mp4 --<l> --kort` (5,5 s, instrumentalt). Titlarna är förslag: *Learn Colors with Crayon Surprises*, *Farben lernen mit dem Malstift*, *Nauka kolorów z kredką*. De är längre än den svenska: titta på en stillbild så att de får plats.
+**092 en, de och pl** (2D i fframes, renderas lokalt; molnet kan inte rendera den). Växeln är skriven 24/12: `storyboard/rader.mjs`, `fframes/hamta.mjs --sprak`, `fframes/src` (`--sprak`) och `film/satt-ihop.sh --en/--de/--pl`. **Byggt och provat 24/12:** svenskans ljud är identiskt med det i filmen (md5), och provbilder med `--sprak de` och uppskattade tider ritar kulorna och ringarna rätt. Längder med uppskattade repliker: ca 404 s (en), 409 s (de) och 388 s (pl) mot svenska 383 s, inga krockar mellan repliker. Bilden har ingen text utom introts titel.
+Intronen per språk ligger i `intro/intro-v2-<l>.mp4` (8,7 s, instrumentala; i det korta på 5,5 s hinner titeln inte skrivas klart före svepet). Titlarna är förslag: *Learn Colors with Crayon Surprises*, *Farben lernen mit dem Malstift*, *Nauka kolorów z kredką*. Byts en titel: `bash produktion/youtube/sang-intro-v2/fframes/render.sh turkos "<titel>" $PWD/avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-<l>.mp4 --<l> --jingel c2`.
 När rösten finns, per språk (`<l>` = en, de, pl):
 1. `node verktyg/rostdata.mjs avsnitt/092-kritan-overraskar-med-farger --sprak <l> --mapp kritan-overraskar-med-farger`. Den listar `../hmm-1…7` som utan replik, det är rätt: de delade hmm i `roster/<l>/` används.
 2. `ORDTID` i `storyboard/rader.mjs` (nu `null`, hamta.mjs stoppar tills de finns), sekunder in i ljudfilen: `kula` = när första och andra kulan sägs i 38 (*scoop, scoop*; *Kugel, Kugel*; *kulkę, kulkę*), `ring` = två och tre i 43 (*Two, Three*; *Zwei, Drei*; *Dwa, Trzy*).
@@ -69,11 +73,21 @@ När rösten finns, per språk (`<l>` = en, de, pl):
 5. `bash verktyg/rendera-plats.sh bash avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh --<l>`. Slutar med prenumerera-kortet: kaninoutrot säger "lilla kritan" och finns bara på svenska.
 Titta extra på: kulorna (38) och ringarna (43) mot orden, grodan (20, 22) och *Mmm* efter moroten (32). Kaninens *hej*, *tack* och *hejdå* är bytta mot språkets läten eller läten utan ord. På polska finns inget *hej*, där ligger det svenska kvar (*hej* är samma ord på polska).
 
-Alla: `qa-film.sh` och `qa-uttal.py --sprak <l>` på filmen, svenska filmens md5 oförändrad, kort `NNN-<l>` på feedbacksidan. `dump.mjs <scenmapp> <ut.json> sv,en` före och efter ändringar visar att de färdiga språken är orörda.
+Alla: `qa-film.sh` och `qa-uttal.py --sprak <l>` på filmen, svenska filmens md5 oförändrad. `dump.mjs <scenmapp> <ut.json> sv,en` före och efter ändringar visar att de färdiga språken är orörda.
+
+**Uppladdning (ny regel, Sanna 24/12 kl. 20.05–20.22):**
+- **Tyska och polska** (078, 098, 058, 091, 092, och 099 de och 103 de efter omtagningen): kortet `NNN-<l>` med `--status pagar`, aldrig granska. Klar först efter extrakontrollen nedan. Skriv en rad per film i `produktion/youtube/sprakkontroller-2026-12-24-b.md`.
+- **Extrakontroll av varje tysk och polsk film**, efter radjämförelsen, `qa-film.sh` och `qa-uttal.py`: en ny Claude-subagent (`general-purpose`, inte Kimi, Gemini eller OpenRouter) som inte sett arbetet, en åt gången. Den jämför filmens tal med `rost.txt` rad för rad, ger svensk betydelse mot originalet och läser titel, miniatyrtext och YouTube-beskrivning. Hela proceduren: sista punkten i `produktion/youtube/dagsplan-2026-12-24.md`. En flagga: rätta och kör om. Inga flaggor: skriv filmen som godkänd i listan, en rad per kontroll, och sätt kortet till klar (`python3 verktyg/feedback.py status klar NNN-<l>`; Sanna 24/12, till huvudsessionen: *"Yes, set klar"*). En flagga som inte går att avgöra: kortet står kvar på pagar och flaggan går till Sanna med svensk betydelse. Finns ingen YouTube-beskrivning eller miniatyr på språket: skriv det i listan, de kontrolleras innan filmen laddas upp.
+- **Engelska** (092 en): `--status granska`, som förut.
+- Inget läggs på YouTube.
+
+```bash
+python3 verktyg/feedback.py video NNN-de <film> --namn "NNN <titel> (tyska)" --status pagar --not "Titeln är ett förslag. Språket är kollat av maskin, inte av en tysktalande."
+```
 
 ## 3. Omtagningar i det som redan är inspelat
 
-En film som behöver en omtagning laddas inte upp. Tre tagningar per rad, i samma tagning som grannraderna, sedan `qa-uttal.py` på de nya filerna.
+En film som behöver en omtagning laddas inte upp förrän den är gjord. Tre tagningar per rad, i samma tagning som grannraderna, sedan `qa-uttal.py` på de nya filerna.
 
 | Film | Rad | Text | Varför |
 |---|---|---|---|
