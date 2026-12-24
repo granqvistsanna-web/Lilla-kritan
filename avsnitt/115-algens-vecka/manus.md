@@ -13,7 +13,7 @@ Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar s
 | 3 · Röst | – (kan spelas in tidigast 2026-12-28, som 112) | [`rost.txt`](rost.txt) |
 | 4 · Ljud | 🟡 alla ljud ligger i förhandsvisningen. Penseln mot papperet kommer från Freesound (`assets/ljud/effekter/pensel/`, **CC BY 4.0**, ska stå i YouTube-texten: *Brush Strokes on a Canvas by ChamoneSteyn (freesound.org), CC BY 4.0*). Ingen har lyssnat för den här filmen | *Rader* nedan, `ljud()` i `fframes/src/veckan.rs` |
 | 5 · Animatik | 🟡 replikernas tider är uppskattade ur textlängden tills rösten finns. `node fframes/bygg-rader.mjs` tar de riktiga längderna när filerna ligger i `assets/ljud/roster/algens-vecka/` och `veckodagar/` | [`fframes/src/rader.json`](fframes/src/rader.json) |
-| 6 · Scenen | 🟡 **första förhandsvisningen 2026-12-24, väntar på Sanna**, utan röst, med sången och effekterna. Ingen slutrendering | [`fframes/`](fframes/), `film/algens-vecka-snabb.mp4` |
+| 6 · Scenen | 🟡 **första förhandsvisningen 2026-12-24, väntar på Sanna**, utan röst (replikerna står som text), med sången och effekterna. Ligger under Att granska på feedbacksidan som 115, kontaktarket som 115-stillbild. Ingen slutrendering | [`fframes/`](fframes/), `film/algens-vecka-snabb.mp4`, `film/algens-vecka-snabb-text.mp4` |
 
 ## Kort
 
