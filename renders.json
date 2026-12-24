@@ -1,5 +1,5 @@
 {
- "at": 1798073634,
+ "at": 1798073635,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -7,14 +7,6 @@
    "koad": 1798072371,
    "start": 1798072371,
    "slut": 1798072619,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798072385,
-   "start": 1798072445,
-   "slut": 1798072457,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798073619,
-   "start": 1798073619
+   "start": 1798073619,
+   "slut": 1798073635,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/godnatt-mix",
