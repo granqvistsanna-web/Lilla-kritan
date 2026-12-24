@@ -1,5 +1,5 @@
 {
- "at": 1798114183,
+ "at": 1798114273,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -62,14 +62,6 @@
    "koad": 1798101568,
    "start": 1798101719,
    "slut": 1798101781,
-   "kod": 0
-  },
-  {
-   "text": "job1.sh",
-   "vad": "render",
-   "koad": 1798101575,
-   "start": 1798101665,
-   "slut": 1798101738,
    "kod": 0
   },
   {
@@ -180,7 +172,9 @@
    "text": "avsnitt/059-raven-plockar-blabar/film/avsnitt-059-de.mp4",
    "vad": "render",
    "koad": 1798114011,
-   "start": 1798114011
+   "start": 1798114011,
+   "slut": 1798114272,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
