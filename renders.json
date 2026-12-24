@@ -1,5 +1,5 @@
 {
- "at": 1798082999,
+ "at": 1798083011,
  "jobb": [
   {
    "text": "slutkoll.sh",
@@ -7,14 +7,6 @@
    "koad": 1798081298,
    "start": 1798082109,
    "slut": 1798082242,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798081312,
-   "start": 1798081958,
-   "slut": 1798081976,
    "kod": 0
   },
   {
@@ -29,7 +21,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798081981,
-   "start": 1798082987
+   "start": 1798082987,
+   "slut": 1798083011,
+   "kod": 0
   },
   {
    "text": "avsnitt/029-leoparden-plockar-applen",
