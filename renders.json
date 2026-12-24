@@ -1,5 +1,5 @@
 {
- "at": 1798122843,
+ "at": 1798122853,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -96,11 +96,6 @@
    "start": 1798118762,
    "slut": 1798118772,
    "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798118765
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
