@@ -1,5 +1,5 @@
 {
- "at": 1798153625,
+ "at": 1798153664,
  "jobb": [
   {
    "text": "produktion/fframes-bok",
@@ -197,6 +197,11 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "render",
    "koad": 1798153624
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798153664
   }
  ]
 }
