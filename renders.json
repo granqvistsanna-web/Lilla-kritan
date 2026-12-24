@@ -1,19 +1,11 @@
 {
- "at": 1798143656,
+ "at": 1798143671,
  "jobb": [
   {
    "text": "rendera-flod.sh",
    "vad": "render",
    "koad": 1798142514,
    "start": 1798142514
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798143134,
-   "start": 1798143149,
-   "slut": 1798143186,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -131,7 +123,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
    "koad": 1798143535,
-   "start": 1798143655
+   "start": 1798143655,
+   "slut": 1798143670,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
