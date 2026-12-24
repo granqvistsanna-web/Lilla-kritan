@@ -22075,7 +22075,300 @@
   "rendered": "2026-12-24 16:39 (Titeln är ett förslag. Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-pl.mp4",
   "status": "granska",
-  "name": "103 Co robią zwierzątka? (polska)"
+  "name": "103 Co robią zwierzątka? (polska)",
+  "manus": [
+   [
+    "01-en-bok",
+    "Titta! En bok.",
+    "[happy] Zobacz! Książeczka!"
+   ],
+   [
+    "02-vad-gor-djuren",
+    "Vad gör djuren i dag?",
+    "[curious] Co dzisiaj robią zwierzątka?"
+   ],
+   [
+    "03-vad-gor-kaninen",
+    "Vad gör kaninen?",
+    "[curious] Co robi króliczek?"
+   ],
+   [
+    "04-hoppar",
+    "Hoppar!",
+    "[happy] Skacze!"
+   ],
+   [
+    "05-kaninen-hoppar",
+    "Kaninen hoppar.",
+    "[warm] Króliczek skacze."
+   ],
+   [
+    "06-hoppar-hogt",
+    "Kaninen hoppar högt!",
+    "[playful] Króliczek skacze bardzo wysoko!"
+   ],
+   [
+    "07-vad-gor-kycklingen",
+    "Vad gör kycklingen?",
+    "[curious] Co robi kurczaczek?"
+   ],
+   [
+    "08-vinkar",
+    "Vinkar!",
+    "[happy] Macha!"
+   ],
+   [
+    "09-kycklingen-vinkar",
+    "Kycklingen vinkar.",
+    "[warm] Kurczaczek macha."
+   ],
+   [
+    "10-vinkar-till-kaninen",
+    "Kycklingen vinkar till kaninen!",
+    "[happy] Kurczaczek macha do króliczka!"
+   ],
+   [
+    "11-vad-gor-lammet",
+    "Vad gör lammet?",
+    "[curious] Co robi baranek?"
+   ],
+   [
+    "12-gar",
+    "Går!",
+    "[happy] Idzie!"
+   ],
+   [
+    "13-lammet-gar",
+    "Lammet går.",
+    "[warm] Baranek idzie."
+   ],
+   [
+    "14-gar-langsamt",
+    "Lammet går långsamt.",
+    "[warm] Baranek idzie powolutku."
+   ],
+   [
+    "15-vad-gor-kaninen-2",
+    "Och kaninen? Vad gör kaninen?",
+    "[curious] A króliczek? Co teraz robi króliczek?"
+   ],
+   [
+    "16-springer",
+    "Springer!",
+    "[happy] Biegnie!"
+   ],
+   [
+    "17-kaninen-springer",
+    "Kaninen springer.",
+    "[warm] Króliczek biegnie."
+   ],
+   [
+    "18-springer-fort",
+    "Kaninen springer fort!",
+    "[playful] Króliczek biegnie bardzo szybko!"
+   ],
+   [
+    "19-vad-gor-kycklingen-2",
+    "Vad gör kycklingen?",
+    "[curious] Co robi kurczaczek?"
+   ],
+   [
+    "20-klappar",
+    "Klappar!",
+    "[happy] Klaszcze!"
+   ],
+   [
+    "21-kycklingen-klappar",
+    "Kycklingen klappar.",
+    "[warm] Kurczaczek klaszcze."
+   ],
+   [
+    "22-klappar-med-vingarna",
+    "Kycklingen klappar med vingarna!",
+    "[playful] Kurczaczek klaszcze skrzydełkami!"
+   ],
+   [
+    "22a-ritar-nagot",
+    "Kritan ritar något. Vad blir det?",
+    "[curious] Kredka coś rysuje. Co to będzie?"
+   ],
+   [
+    "22b-en-radio",
+    "En radio! Nu blir det musik.",
+    "[happy] Radio! Teraz będzie muzyka!"
+   ],
+   [
+    "23-vad-gor-lammet-2",
+    "Vad gör lammet?",
+    "[curious] Co robi baranek?"
+   ],
+   [
+    "24-dansar",
+    "Dansar!",
+    "[happy] Tańczy!"
+   ],
+   [
+    "25-lammet-dansar",
+    "Lammet dansar.",
+    "[warm] Baranek tańczy."
+   ],
+   [
+    "26-dansar-med-kaninen",
+    "Lammet dansar med kaninen!",
+    "[happy] Baranek tańczy z króliczkiem!"
+   ],
+   [
+    "27-vad-gor-kycklingen-3",
+    "Och kycklingen? Vad gör kycklingen?",
+    "[curious] A kurczaczek? Co teraz robi kurczaczek?"
+   ],
+   [
+    "28-aker",
+    "Åker!",
+    "[happy] Zjeżdża!"
+   ],
+   [
+    "29-kycklingen-aker",
+    "Kycklingen åker.",
+    "[warm] Kurczaczek zjeżdża."
+   ],
+   [
+    "30-aker-rutschkana",
+    "Kycklingen åker rutschkana!",
+    "[playful] Kurczaczek zjeżdża na zjeżdżalni!"
+   ],
+   [
+    "31-vad-gor-kaninen-3",
+    "Vad gör kaninen?",
+    "[curious] Co robi króliczek?"
+   ],
+   [
+    "32-grav",
+    "Gräver!",
+    "[happy] Kopie!"
+   ],
+   [
+    "33-kaninen-grav",
+    "Kaninen gräver.",
+    "[warm] Króliczek kopie."
+   ],
+   [
+    "34-grav-i-sandladan",
+    "Kaninen gräver i sandlådan!",
+    "[playful] Króliczek kopie w piaskownicy!"
+   ],
+   [
+    "35-vad-gor-lammet-3",
+    "Vad gör lammet?",
+    "[curious] Co robi baranek?"
+   ],
+   [
+    "36-gommer-sig",
+    "Gömmer sig!",
+    "[happy] Chowa się!"
+   ],
+   [
+    "37-lammet-gommer-sig",
+    "Lammet gömmer sig.",
+    "[warm] Baranek się chowa."
+   ],
+   [
+    "38-gommer-sig-bakom",
+    "Lammet gömmer sig bakom rutschkanan!",
+    "[playful] Baranek chowa się za zjeżdżalnią!"
+   ],
+   [
+    "39-vad-gor-kycklingen-4",
+    "Vad gör kycklingen?",
+    "[curious] Co robi kurczaczek?"
+   ],
+   [
+    "40-sitter",
+    "Sitter!",
+    "[happy] Siedzi!"
+   ],
+   [
+    "41-kycklingen-sitter",
+    "Kycklingen sitter.",
+    "[warm] Kurczaczek siedzi."
+   ],
+   [
+    "42-sitter-pa-rutschkanan",
+    "Kycklingen sitter på rutschkanan.",
+    "[warm] Kurczaczek siedzi na samej górze zjeżdżalni."
+   ],
+   [
+    "43-en-gang-till",
+    "En gång till!",
+    "[happy] I jeszcze raz!"
+   ],
+   [
+    "44-s-hoppar",
+    "Hoppar!",
+    "[happy] Skacze!"
+   ],
+   [
+    "45-s-vinkar",
+    "Vinkar!",
+    "[happy] Macha!"
+   ],
+   [
+    "46-s-gar",
+    "Går!",
+    "[happy] Idzie!"
+   ],
+   [
+    "47-s-springer",
+    "Springer!",
+    "[happy] Biegnie!"
+   ],
+   [
+    "48-s-klappar",
+    "Klappar!",
+    "[happy] Klaszcze!"
+   ],
+   [
+    "49-s-dansar",
+    "Dansar!",
+    "[happy] Tańczy!"
+   ],
+   [
+    "50-s-aker",
+    "Åker!",
+    "[happy] Zjeżdża!"
+   ],
+   [
+    "51-s-grav",
+    "Gräver!",
+    "[happy] Kopie!"
+   ],
+   [
+    "52-s-gommer-sig",
+    "Gömmer sig!",
+    "[happy] Chowa się!"
+   ],
+   [
+    "53-s-sitter",
+    "Sitter!",
+    "[happy] Siedzi!"
+   ],
+   [
+    "54a-oj-vad-mycket",
+    "Oj, vad mycket vi har gjort!",
+    "[happy] Ale się dzisiaj działo!"
+   ],
+   [
+    "54b-bra-jobbat",
+    "Bra jobbat, djuren!",
+    "[warm] Brawo, zwierzątka!"
+   ],
+   [
+    "54c-vi-ses",
+    "Vi ses en annan gång. Hej då!",
+    "[warm] Pa, pa! Do zobaczenia!"
+   ]
+  ],
+  "manusAt": "2026-12-24 16:39"
  },
  "099-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-pl-1224-1639.mp4",
