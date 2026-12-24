@@ -38,15 +38,24 @@ pub struct Pose {
     #[serde(default)] pub rack: [f64; 2], #[serde(default)] pub sak_v: f64, #[serde(default)] pub sak_grepp: f64,
     #[serde(default = "ett")] pub sak_lager: f64, #[serde(default = "sak_fri")] pub sak_fri: [f64; 3],
     #[serde(default)] pub sak_mun: f64, #[serde(default)] pub sak_bett: f64,
+    /// handen i dit utan sak: med Sak::Ingen når hand i punkten mal[i] (riggens ruta, före figurens lutning) med styrkan rack[i] (115: badkarets kant, filten)
+    #[serde(default)] pub mal: [[f64; 2]; 2],
     /// spadens jord (gravDel): ritas inte av rita(), men 109 räknar sandkornen ur kast
     #[serde(default)] pub jord: f64, #[serde(default)] pub kast: f64, #[serde(default)] pub hog: f64,
 }
 fn ett() -> f64 { 1. }
 fn sak_fri() -> [f64; 3] { [512., FOTTER, 0.] }
 
-/// Saken i handen (sakIn): 109:s äpple (tre tuggor) och spaden
+/// Saken i handen (sakIn): 109:s äpple (tre tuggor) och spaden, 115:s ryggsäck, pensel och rullade pannkaka (tre tuggor)
+#[derive(Clone, Copy, PartialEq, Debug, Default)]
+pub enum Sak { #[default] Ingen, Apple, Spade, Ryggsack, Pensel, Pannkaka }
+impl Sak {
+    fn tal(self) -> Option<&'static SakTal> { match self { Sak::Ingen => None, Sak::Apple => Some(&APPLE), Sak::Spade => Some(&SPADE), Sak::Ryggsack => Some(&RYGGSACK), Sak::Pensel => Some(&PENSEL), Sak::Pannkaka => Some(&PANNKAKA) } }
+}
+/// Vad rita_del ritar: allt, figuren utan det som är framför kroppen, eller bara armarna och saken framför kroppen. Så kan scenen lägga
+/// något emellan (115: badkarets kant och filten).
 #[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Sak { Ingen, Apple, Spade }
+pub enum Del { Allt, UtanFram, BaraFram }
 
 /// Bilderna som rita() hämtar med ctx.get_image
 pub const BILDER: [&str; 17] = ["ella-body-tom.png", "ella-nos.png", "ella-tail.png", "ella-horn-l.png", "ella-horn-r.png", "ella-ear-l.png",
@@ -98,11 +107,20 @@ const MUNRGB: [f64; 3] = [122., 42., 28.];
 const BORSTE: delar::Borste = delar::Borste { axel: 130., l: 125., lut: -20., langd: 1., bubb_dx: 0. };
 
 /// PROVSAKER i uttryck.html (folj 0 och v 0 för båda)
-struct SakTal { fil: &'static str, w: f64, h: f64, grepp: P2, grepp_fram: P2, fot: P2, skala: f64, kant: f64, mun: Option<P2>, bett: &'static [[f64; 3]] }
+struct SakTal { fil: &'static str, w: f64, h: f64, grepp: P2, grepp_fram: P2, fot: P2, skala: f64, kant: f64, mun: Option<P2>, bett: &'static [[f64; 3]],
+    /// så långt munnens punkt flyttas per tugga · handen ritas en gång till ovanpå saken när armen är bakom kroppen
+    mun_steg: P2, hand_over: bool }
 const APPLE: SakTal = SakTal { fil: "applet-rott-v3-tunn.png", w: 729., h: 836., grepp: (430., 330.), grepp_fram: (110., 600.), fot: (360., 805.), skala: 0.19,
-    kant: 13., mun: Some((560., 330.)), bett: &[[690., 330., 165.], [660., 580., 165.], [364., 418., 700.]] };   // tredje tuggan tar resten (alg.js)
+    kant: 13., mun: Some((560., 330.)), bett: &[[690., 330., 165.], [660., 580., 165.], [364., 418., 700.]], mun_steg: (0., 0.), hand_over: false };   // tredje tuggan tar resten (alg.js)
 const SPADE: SakTal = SakTal { fil: "spade.png", w: 1024., h: 1371., grepp: (505., 200.), grepp_fram: (505., 200.), fot: (511., 1257.), skala: 0.36,
-    kant: 12., mun: None, bett: &[] };
+    kant: 12., mun: None, bett: &[], mun_steg: (0., 0.), hand_over: false };
+// fot = greppet på ryggsäcken (handtaget) och spetsen på penseln: sak_fri säger var den punkten är
+const RYGGSACK: SakTal = SakTal { fil: "ryggsack.png", w: 513., h: 604., grepp: (256., 34.), grepp_fram: (256., 34.), fot: (256., 34.), skala: 0.36,
+    kant: 13., mun: None, bett: &[], mun_steg: (0., 0.), hand_over: true };
+const PENSEL: SakTal = SakTal { fil: "pensel.png", w: 1244., h: 309., grepp: (600., 155.), grepp_fram: (600., 155.), fot: (1212., 112.), skala: 0.34,
+    kant: 15., mun: None, bett: &[], mun_steg: (0., 0.), hand_over: true };
+const PANNKAKA: SakTal = SakTal { fil: "pannkaka-rullad.png", w: 708., h: 246., grepp: (130., 140.), grepp_fram: (130., 140.), fot: (354., 235.), skala: 0.3,
+    kant: 34., mun: Some((640., 120.)), bett: &[[740., 110., 150.], [590., 120., 165.], [300., 120., 460.]], mun_steg: (-130., 0.), hand_over: true };
 
 type P2 = (f64, f64);
 /// SVG:s matrix(a b c d e f). Sakens plats räknas genom armens, ansiktets och hela figurens transform, så allt är matriser.
@@ -182,22 +200,34 @@ fn sak_svg<'a>(ctx: &FFramesContext<'a, '_>, lager: &str, t: &SakTal, m: M, bett
 
 /// Figuren i riggens ruta (det som ligger i figurens `<g>`), med skuggan.
 pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak) -> Svgr<'a> {
-    let (skugga, figur) = inre(ctx, f, p, sak, None);
+    rita_del(ctx, f, p, sak, Del::Allt, Svgr::empty())
+}
+/// Som rita, men bara en del av figuren. pa_huvudet: något som följer huvudet (115: färgpricken på mulen, skummet), i riggens ruta.
+pub fn rita_del<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, del: Del, pa_huvudet: Svgr<'a>) -> Svgr<'a> {
+    let (skugga, figur) = inre(ctx, f, p, sak, None, del, pa_huvudet);
+    let skugga = if del == Del::BaraFram { Svgr::empty() } else { skugga };
     fframes::svgr!(<g>
         {skugga}
         {figur}
     </g>)
 }
+/// Saken utan älgen (på golvet, på kroken), med samma storlek och kant som i handen. fri: var sakens fot är, i älgens ruta, och vinkeln.
+pub fn sak_ensam<'a>(ctx: &FFramesContext<'a, '_>, id: &str, sak: Sak, [x, y, v]: [f64; 3]) -> Svgr<'a> {
+    let Some(t) = sak.tal() else { return Svgr::empty() };
+    sak_svg(ctx, id, t, kedja(&[flytt(x, y), vrid(v), skala(t.skala, t.skala), flytt(-t.fot.0, -t.fot.1)]), 0., 1.)
+}
+/// (riggpx från spetsen till greppet, greppets riktning sett från spetsen i grader) för penseln: scenen räknar var handen hamnar
+pub fn pensel_skaft() -> (f64, f64) { let (x, y) = (PENSEL.grepp.0 - PENSEL.fot.0, PENSEL.grepp.1 - PENSEL.fot.1); (x.hypot(y) * PENSEL.skala, y.atan2(x).to_degrees()) }
 
 /// Figuren med de delade delarna, i vb med v2:s vita kant, utan skugga. p: motorns pose (älgens egna nycklar ligger i ovrigt).
 pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &rigg::Pose, s: f64, t: f64, vb: v2::Vb, till: &v2::Tillagg<'_>) -> Svgr<'a> {
     let Some(egen) = serde_json::to_value(p).ok().and_then(|v| serde_json::from_value::<Pose>(v).ok()) else { return Svgr::empty() };
-    let (_, figur) = inre(ctx, f, &egen, Sak::Ingen, Some((p, till)));
+    let (_, figur) = inre(ctx, f, &egen, Sak::Ingen, Some((p, till)), Del::Allt, Svgr::empty());
     v2::ram("ella", vb, s, t, figur)
 }
 
 /// (skuggan, figuren). med: Some slår på delarna (rita_med), med motorns pose som delarna i v2/delar.rs läser; None ritar som förut.
-fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: Option<(&rigg::Pose, &v2::Tillagg<'_>)>) -> (Svgr<'a>, Svgr<'a>) {
+fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: Option<(&rigg::Pose, &v2::Tillagg<'_>)>, del_: Del, pa_huvudet: Svgr<'a>) -> (Svgr<'a>, Svgr<'a>) {
     let pa = med.is_some();
     let b = &p.bas;
     let r = b.rikt.clamp(-1., 1.);
@@ -335,7 +365,11 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: 
         kring(skala(1. - 0.08 * a, 1.), 512., 430.), kring(vrid(SOV_ANSIKTE * l), 512., 430.)]);
 
     // saken i handen (sakRita): handen når den (rack), den följer handen (hall) och når munnen (sakMun)
-    let tal = match sak { Sak::Ingen => None, Sak::Apple => Some(&APPLE), Sak::Spade => Some(&SPADE) };
+    let tal = sak.tal();
+    if tal.is_none() { for i in 0..2 { if p.rack[i] > 0. {   // handen till en punkt utan sak
+        let (m, hand, k) = (pkt(invers(figuren), (p.mal[i][0], p.mal[i][1])), pkt(arm_m[i], HAND[i]), p.rack[i].min(1.));
+        arm_m[i] = mul(flytt((m.0 - hand.0) * k, (m.1 - hand.1) * k), arm_m[i]);
+    } } }
     let (mut sak_bak, mut sak_fram) = (Svgr::empty(), Svgr::empty());
     if let Some(t) = tal {
         let i = if b.hall[1] + p.rack[1] > b.hall[0] + p.rack[0] { 1 } else { 0 };
@@ -348,7 +382,7 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: 
         let v = mix(fv - grader(figuren), p.sak_v, k);
         if let Some(mun) = t.mun {
             let (hand, mal, mu) = (pkt(arm_m[i], HAND[i]), pkt(mul(kropp, drag), HAND_MUN), kl(0., 1., p.sak_mun));
-            let ur = pkt(mul(vrid(v), skala(t.skala, t.skala)), (mun.0 - grepp.0, mun.1 - grepp.1));
+            let ur = pkt(mul(vrid(v), skala(t.skala, t.skala)), (mun.0 + t.mun_steg.0 * p.sak_bett - grepp.0, mun.1 + t.mun_steg.1 * p.sak_bett - grepp.1));
             arm_m[i] = mul(flytt((mal.0 - hand.0 - ur.0) * mu, (mal.1 - hand.1 - ur.1) * mu), arm_m[i]);
         }
         let hand = pkt(arm_m[i], HAND[i]);
@@ -361,6 +395,7 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: 
             arm_op[i][0] = 1.; arm_op[i][2] = tona;
             if k > 0.5 { op = (1., tona); }
         }
+        if t.hand_over && op.1 > 0. && arm_op[i][0] > 0. { arm_op[i][2] = (k + rk).min(1.); }
         sak_bak = sak_svg(ctx, "bak", t, m, p.sak_bett, op.0);
         sak_fram = sak_svg(ctx, "fram", t, m, p.sak_bett, op.1);
     }
@@ -447,6 +482,8 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: 
     let gnistor = if pa { v2::gnistor(b.gnista, (RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + b.arm_y - 32., [50., 22.]) } else { vec![] };
 
     let skugga = fframes::svgr!(<ellipse cx={512. + b.x} cy={FOTTER - 18.} rx={skugga_rx} ry="34" fill="#000" opacity={skugga_op} transform={format!("translate(0 {skugga_y})")} />);
+    let fram = if del_ == Del::UtanFram { Svgr::empty() } else { fframes::svgr!(<g>{sak_fram}{hand_fram}{arm(0, 1)}{arm(1, 1)}{arm(0, 2)}{arm(1, 2)}</g>) };
+    if del_ == Del::BaraFram { return (skugga, fframes::svgr!(<g transform={ms(figuren)}>{fram}</g>)); }
     let figur = fframes::svgr!(<g transform={ms(figuren)}>
             {bild(ctx, "tail", svans)}{horn(0)}{horn(1)}{ora(0)}{ora(1)}{ben_vid(0, false)}{ben_vid(1, false)}
             {arm2(0)}{arm2(1)}
@@ -459,11 +496,11 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: 
                     {tandmun}
                     <path d={le_d} fill="none" stroke={MUNLINJE} stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity={f.streck * (1. - kl(0., 1., (rx - 4.) / 10.))} />
                     <ellipse cx="476" cy="436" rx="11" ry="13" fill="#4a2c20" /><ellipse cx="542" cy="436" rx="11" ry="13" fill="#4a2c20" />
-                    {kanslor}
+                    {kanslor}{pa_huvudet}
                 </g>
             </g>
             {borsten}{ben_vid(0, true)}{ben_vid(1, true)}
-            {sak_fram}{hand_fram}{arm(0, 1)}{arm(1, 1)}{arm(0, 2)}{arm(1, 2)}
+            {fram}
             {gnistor}
             {hand_over}
         </g>);

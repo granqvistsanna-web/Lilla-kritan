@@ -31,6 +31,29 @@ Godkänt: **varje fall under 0,5 av 255** i medelfel **och under 34 lokalt** (`j
   `figur.html`). De räknas inte, men får inte krascha. Fall med tandmun, tårar, borste, sak i handen, ligga och golv **räknas**:
   de går inte igenom förrän modulen har kopplat in delarna (nedan). Kläderna (bara kaninen) räknas också.
 
+## Tätt rörelseprov (--tat)
+
+```bash
+bash produktion/fframes-bok/prov/figur/prov.sh <mapp> <feature> [<mapp> <feature> …] --tat [--rust]
+```
+
+I stället för standardfallen ritas rörelserna avsnitten använder, tätt i tiden (`figur.html?figur=<mapp>&tat=1`), 6 bilder/s om inget
+annat står. En rörelse figuren saknar hoppas över; runt 300 fall per figur.
+
+| Fall | Vad | Längd |
+|---|---|---|
+| `t-ga` | `ROR.ga` | 8 s |
+| `t-vinka` | `ARMROR.vinka` med `inUt`, glad | 3 s |
+| `t-satta` · `t-sattsig` · `t-resa` | `ROR.satta` · `STUNDER.satta` · `STUNDER.resa` | 7 s · 1,6 s · 1,6 s |
+| `t-blink-neutral` · `-glad` | sidans blinkning, första efter t = 0, ± 0,2 s, **30 bilder/s** | 0,65 s |
+| `t-stilla` | `vila` + `liv` | 4 s |
+| `t-prata` | `prata(f, 'hej hej')` (bara kaninen) | 0,8 s |
+| `t-mun-neutral` · `-glad` | `f.mun` mot öppet gap och tillbaka | 1 s |
+| `t-hoppa` · `t-klappa` · `t-dansa` · `t-nicka` · `t-skaka` | ur `ROR`, hela loopen | 2,4 · 3 · 4 · 2,4 · 3,4 s |
+
+Filerna hamnar i `js/<mapp>-tat/`, `fall/<mapp>-tat.json`, `rust/<mapp>-tat/` och `sida/<mapp>-tat/`, och committas inte.
+Standardprovets filer rörs inte.
+
 ## Så skrivs en modul
 
 1. Läs figurens `function figur` och `function rita` i `uttryck.html` (och konstanterna ovanför: RIGG, OGON, KINDER, GOM, UT, MUN …),

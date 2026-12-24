@@ -1,0 +1,761 @@
+{
+ "LANGD": 314.17,
+ "RADER": [
+  {
+   "id": "00",
+   "t": 0,
+   "d": 3.2,
+   "malin": null,
+   "l": 0,
+   "text": "",
+   "tyst": false
+  },
+  {
+   "id": "01",
+   "t": 3.2,
+   "d": 6.3,
+   "malin": 3.4,
+   "l": 1.425,
+   "text": "Hej, älgen!",
+   "tyst": true
+  },
+  {
+   "id": "02",
+   "t": 9.5,
+   "d": 3.2,
+   "malin": 0.4,
+   "l": 1.901,
+   "text": "Vad gör älgen den här veckan?",
+   "tyst": true
+  },
+  {
+   "id": "02s",
+   "t": 12.7,
+   "d": 1.6,
+   "malin": null,
+   "l": 0,
+   "text": "",
+   "tyst": false
+  },
+  {
+   "id": "03",
+   "t": 14.3,
+   "d": 5.2,
+   "malin": 1.4,
+   "l": 1.01,
+   "text": "Måndag!",
+   "tyst": true
+  },
+  {
+   "id": "04",
+   "t": 19.5,
+   "d": 6.898,
+   "malin": 2.7,
+   "l": 1.698,
+   "text": "Vad gör älgen på måndag?",
+   "tyst": true
+  },
+  {
+   "id": "05",
+   "t": 26.398,
+   "d": 2.607,
+   "malin": 0.2,
+   "l": 1.506,
+   "text": "Jag vet! Går!",
+   "tyst": true
+  },
+  {
+   "id": "06",
+   "t": 29.005,
+   "d": 5.843,
+   "malin": 3,
+   "l": 2.143,
+   "text": "På måndag går älgen till förskolan.",
+   "tyst": true
+  },
+  {
+   "id": "06s",
+   "t": 34.848,
+   "d": 2.7,
+   "malin": null,
+   "l": 0,
+   "text": "",
+   "tyst": false
+  },
+  {
+   "id": "07",
+   "t": 37.548,
+   "d": 3.6,
+   "malin": 0.5,
+   "l": 1.587,
+   "text": "Hej då, måndag!",
+   "tyst": true
+  },
+  {
+   "id": "08",
+   "t": 41.148,
+   "d": 5.2,
+   "malin": 1.4,
+   "l": 1.01,
+   "text": "Tisdag!",
+   "tyst": true
+  },
+  {
+   "id": "09",
+   "t": 46.348,
+   "d": 8.898,
+   "malin": 4.7,
+   "l": 1.698,
+   "text": "Vad gör älgen på tisdag?",
+   "tyst": true
+  },
+  {
+   "id": "10",
+   "t": 55.246,
+   "d": 2.688,
+   "malin": 0.2,
+   "l": 1.587,
+   "text": "Jag vet! Målar!",
+   "tyst": true
+  },
+  {
+   "id": "11",
+   "t": 57.934,
+   "d": 5.4,
+   "malin": 1.7,
+   "l": 2.063,
+   "text": "På tisdag målar älgen ett hjärta.",
+   "tyst": true
+  },
+  {
+   "id": "11s",
+   "t": 63.334,
+   "d": 2.6,
+   "malin": null,
+   "l": 0,
+   "text": "",
+   "tyst": false
+  },
+  {
+   "id": "12",
+   "t": 65.934,
+   "d": 5,
+   "malin": 1.5,
+   "l": 1.587,
+   "text": "Hej då, tisdag!",
+   "tyst": true
+  },
+  {
+   "id": "13",
+   "t": 70.934,
+   "d": 5.2,
+   "malin": 1.4,
+   "l": 1.01,
+   "text": "Onsdag!",
+   "tyst": true
+  },
+  {
+   "id": "14",
+   "t": 76.134,
+   "d": 7.063,
+   "malin": 3.4,
+   "l": 2.663,
+   "text": "Titta, kaninen! Hej, kaninen!",
+   "tyst": true
+  },
+  {
+   "id": "15",
+   "t": 83.197,
+   "d": 5.298,
+   "malin": 1.1,
+   "l": 1.698,
+   "text": "Vad gör älgen på onsdag?",
+   "tyst": true
+  },
+  {
+   "id": "16",
+   "t": 88.495,
+   "d": 2.512,
+   "malin": 0.6,
+   "l": 1.212,
+   "text": "Målar älgen?",
+   "tyst": true
+  },
+  {
+   "id": "17",
+   "t": 91.007,
+   "d": 2.9,
+   "malin": 0.9,
+   "l": 0.888,
+   "text": "Nej!",
+   "tyst": true
+  },
+  {
+   "id": "18",
+   "t": 93.907,
+   "d": 2.51,
+   "malin": 0.4,
+   "l": 1.01,
+   "text": "Gräver!",
+   "tyst": true
+  },
+  {
+   "id": "19",
+   "t": 96.417,
+   "d": 4.6,
+   "malin": 0.7,
+   "l": 2.022,
+   "text": "På onsdag gräver älgen i sanden.",
+   "tyst": true
+  },
+  {
+   "id": "19s",
+   "t": 101.017,
+   "d": 2,
+   "malin": null,
+   "l": 0,
+   "text": "",
+   "tyst": false
+  },
+  {
+   "id": "20",
+   "t": 103.017,
+   "d": 3.428,
+   "malin": 0.7,
+   "l": 1.628,
+   "text": "Hej då, kaninen!",
+   "tyst": true
+  },
+  {
+   "id": "21",
+   "t": 106.445,
+   "d": 4.277,
+   "malin": 0.7,
+   "l": 1.577,
+   "text": "Efter onsdag kommer …",
+   "tyst": true
+  },
+  {
+   "id": "22",
+   "t": 110.722,
+   "d": 5.4,
+   "malin": 1.4,
+   "l": 1.05,
+   "text": "Torsdag!",
+   "tyst": true
+  },
+  {
+   "id": "23",
+   "t": 116.122,
+   "d": 9.439,
+   "malin": 5.2,
+   "l": 1.738,
+   "text": "Vad gör älgen på torsdag?",
+   "tyst": true
+  },
+  {
+   "id": "24",
+   "t": 125.561,
+   "d": 2.647,
+   "malin": 0.2,
+   "l": 1.547,
+   "text": "Jag vet! Äter!",
+   "tyst": true
+  },
+  {
+   "id": "25",
+   "t": 128.208,
+   "d": 5.6,
+   "malin": 1.6,
+   "l": 2.022,
+   "text": "På torsdag äter älgen pannkakor.",
+   "tyst": true
+  },
+  {
+   "id": "25s",
+   "t": 133.808,
+   "d": 2.6,
+   "malin": null,
+   "l": 0,
+   "text": "",
+   "tyst": false
+  },
+  {
+   "id": "26",
+   "t": 136.408,
+   "d": 4.317,
+   "malin": 0.7,
+   "l": 1.617,
+   "text": "Efter torsdag kommer …",
+   "tyst": true
+  },
+  {
+   "id": "27",
+   "t": 140.725,
+   "d": 5.2,
+   "malin": 1.4,
+   "l": 1.01,
+   "text": "Fredag!",
+   "tyst": true
+  },
+  {
+   "id": "28",
+   "t": 145.925,
+   "d": 9.198,
+   "malin": 5,
+   "l": 1.698,
+   "text": "Vad gör älgen på fredag?",
+   "tyst": true
+  },
+  {
+   "id": "29",
+   "t": 155.123,
+   "d": 2.688,
+   "malin": 0.2,
+   "l": 1.587,
+   "text": "Jag vet! Myser!",
+   "tyst": true
+  },
+  {
+   "id": "30",
+   "t": 157.811,
+   "d": 3.543,
+   "malin": 0.5,
+   "l": 2.143,
+   "text": "På fredag myser älgen under filten.",
+   "tyst": true
+  },
+  {
+   "id": "30s",
+   "t": 161.354,
+   "d": 2.2,
+   "malin": null,
+   "l": 0,
+   "text": "",
+   "tyst": false
+  },
+  {
+   "id": "31",
+   "t": 163.554,
+   "d": 5.877,
+   "malin": 2.3,
+   "l": 1.577,
+   "text": "Efter fredag kommer …",
+   "tyst": true
+  },
+  {
+   "id": "32",
+   "t": 169.431,
+   "d": 5.2,
+   "malin": 1.4,
+   "l": 1.01,
+   "text": "Lördag!",
+   "tyst": true
+  },
+  {
+   "id": "33",
+   "t": 174.631,
+   "d": 8.598,
+   "malin": 4.4,
+   "l": 1.698,
+   "text": "Vad gör älgen på lördag?",
+   "tyst": true
+  },
+  {
+   "id": "34",
+   "t": 183.229,
+   "d": 2.471,
+   "malin": 0.6,
+   "l": 1.171,
+   "text": "Äter älgen?",
+   "tyst": true
+  },
+  {
+   "id": "35",
+   "t": 185.7,
+   "d": 2.9,
+   "malin": 0.9,
+   "l": 0.888,
+   "text": "Nej!",
+   "tyst": true
+  },
+  {
+   "id": "36",
+   "t": 188.6,
+   "d": 2.469,
+   "malin": 0.4,
+   "l": 0.969,
+   "text": "Badar!",
+   "tyst": true
+  },
+  {
+   "id": "37",
+   "t": 191.069,
+   "d": 5,
+   "malin": 1.5,
+   "l": 2.022,
+   "text": "På lördag badar älgen med ankan.",
+   "tyst": true
+  },
+  {
+   "id": "37s",
+   "t": 196.069,
+   "d": 4,
+   "malin": null,
+   "l": 0,
+   "text": "",
+   "tyst": false
+  },
+  {
+   "id": "38",
+   "t": 200.069,
+   "d": 4.277,
+   "malin": 0.7,
+   "l": 1.577,
+   "text": "Efter lördag kommer …",
+   "tyst": true
+  },
+  {
+   "id": "39",
+   "t": 204.346,
+   "d": 6.5,
+   "malin": 1.4,
+   "l": 1.01,
+   "text": "Söndag!",
+   "tyst": true
+  },
+  {
+   "id": "40",
+   "t": 210.846,
+   "d": 10.598,
+   "malin": 6.4,
+   "l": 1.698,
+   "text": "Vad gör älgen på söndag?",
+   "tyst": true
+  },
+  {
+   "id": "41",
+   "t": 221.444,
+   "d": 3.087,
+   "malin": 0.3,
+   "l": 1.587,
+   "text": "Jag vet! Vilar.",
+   "tyst": true
+  },
+  {
+   "id": "42",
+   "t": 224.531,
+   "d": 3.417,
+   "malin": 0.6,
+   "l": 1.617,
+   "text": "På söndag vilar älgen.",
+   "tyst": true
+  },
+  {
+   "id": "43",
+   "t": 227.948,
+   "d": 3.709,
+   "malin": 0.8,
+   "l": 1.709,
+   "text": "Vila skönt, älgen.",
+   "tyst": true
+  },
+  {
+   "id": "44",
+   "t": 231.657,
+   "d": 4.152,
+   "malin": 2.4,
+   "l": 1.252,
+   "text": "En gång till!",
+   "tyst": true
+  },
+  {
+   "id": "45",
+   "t": 235.809,
+   "d": 2.4,
+   "malin": 0.3,
+   "l": 1.01,
+   "text": "Måndag!",
+   "tyst": true
+  },
+  {
+   "id": "46",
+   "t": 238.209,
+   "d": 2.4,
+   "malin": 0.3,
+   "l": 1.01,
+   "text": "Tisdag!",
+   "tyst": true
+  },
+  {
+   "id": "47",
+   "t": 240.609,
+   "d": 2.4,
+   "malin": 0.3,
+   "l": 1.01,
+   "text": "Onsdag!",
+   "tyst": true
+  },
+  {
+   "id": "48",
+   "t": 243.009,
+   "d": 2.4,
+   "malin": 0.3,
+   "l": 1.05,
+   "text": "Torsdag!",
+   "tyst": true
+  },
+  {
+   "id": "49",
+   "t": 245.409,
+   "d": 2.4,
+   "malin": 0.3,
+   "l": 1.01,
+   "text": "Fredag!",
+   "tyst": true
+  },
+  {
+   "id": "50",
+   "t": 247.809,
+   "d": 2.7,
+   "malin": 0.3,
+   "l": 1.01,
+   "text": "Lördag.",
+   "tyst": true
+  },
+  {
+   "id": "51",
+   "t": 250.509,
+   "d": 2.9,
+   "malin": 0.3,
+   "l": 1.01,
+   "text": "Söndag.",
+   "tyst": true
+  },
+  {
+   "id": "52",
+   "t": 253.409,
+   "d": 4.922,
+   "malin": 0.4,
+   "l": 2.022,
+   "text": "Vilken dag äter älgen pannkakor?",
+   "tyst": true
+  },
+  {
+   "id": "53",
+   "t": 258.331,
+   "d": 2.372,
+   "malin": 0.2,
+   "l": 1.171,
+   "text": "På torsdag!",
+   "tyst": true
+  },
+  {
+   "id": "54",
+   "t": 260.703,
+   "d": 4.558,
+   "malin": 0.4,
+   "l": 1.657,
+   "text": "Vilken dag badar älgen?",
+   "tyst": true
+  },
+  {
+   "id": "55",
+   "t": 265.261,
+   "d": 2.331,
+   "malin": 0.2,
+   "l": 1.131,
+   "text": "På lördag!",
+   "tyst": true
+  },
+  {
+   "id": "56",
+   "t": 267.592,
+   "d": 2.353,
+   "malin": 0.3,
+   "l": 1.252,
+   "text": "En hel vecka!",
+   "tyst": true
+  },
+  {
+   "id": "56s",
+   "t": 269.945,
+   "d": 38.4,
+   "malin": null,
+   "l": 0,
+   "text": "",
+   "tyst": false
+  },
+  {
+   "id": "57",
+   "t": 308.345,
+   "d": 5.825,
+   "malin": 1.3,
+   "l": 2.125,
+   "text": "Hej då, älgen. Vi ses!",
+   "tyst": true
+  }
+ ],
+ "LJUD": [
+  {
+   "fil": "assets/ljud/musik/veckodagar/det-blir-sju.m4a",
+   "t": 269.945,
+   "vol": 1.25
+  },
+  {
+   "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
+   "t": 0,
+   "ss": 0,
+   "langd": 204.946,
+   "vol": 0.5,
+   "fadeIn": 1.5,
+   "fade": 0.6
+  },
+  {
+   "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
+   "t": 204.346,
+   "ss": 204.346,
+   "langd": 27.911,
+   "vol": 0.25,
+   "fadeIn": 0.6,
+   "fade": 0.6
+  },
+  {
+   "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
+   "t": 231.657,
+   "ss": 0,
+   "langd": 38.288,
+   "vol": 0.5,
+   "fadeIn": 0.6,
+   "fade": 0.8
+  },
+  {
+   "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
+   "t": 308.34499999999997,
+   "ss": 0,
+   "langd": 5.825,
+   "vol": 0.25,
+   "fadeIn": 0.6,
+   "fade": 2.5
+  }
+ ],
+ "TOPP": {
+  "steg/steg-1": 30.903,
+  "steg/steg-2": 55.5904,
+  "steg/steg-3": 16.4059,
+  "steg/steg-4": 19.2752,
+  "landa-mjuk/landa-mjuk-1": 1,
+  "landa-mjuk/landa-mjuk-2": 1,
+  "landa-mjuk/landa-mjuk-3": 1,
+  "landa-mjuk/landa-mjuk-4": 1.0116,
+  "landa-mjuk/landa-mjuk-5": 1,
+  "landa-mjuk/landa-mjuk-6": 1,
+  "landa-mjuk/landa-mjuk-7": 1.0116,
+  "landa-mjuk/landa-mjuk-8": 1.0233,
+  "hopp-mjuk/hopp-mjuk-1": 1,
+  "hopp-mjuk/hopp-mjuk-2": 1,
+  "hopp-mjuk/hopp-mjuk-3": 1,
+  "hopp-mjuk/hopp-mjuk-4": 1,
+  "hopp-mjuk/hopp-mjuk-5": 1.0116,
+  "hopp-mjuk/hopp-mjuk-6": 0.9886,
+  "pop/pop-1": 0.5821,
+  "pop/pop-2": 0.7762,
+  "pop/pop-3": 88.1049,
+  "pop/pop-4": 2.3714,
+  "glimt/glimt-1": 6.2373,
+  "glimt/glimt-2": 3.4674,
+  "krita-ritar/krita-ritar-1": 2.0184,
+  "krita-ritar/krita-ritar-2": 3.2359,
+  "krita-ritar/krita-ritar-3": 4.3652,
+  "krita-ritar/krita-ritar-4": 3.5075,
+  "krita-ritar/krita-ritar-5": 2.4831,
+  "krita-ritar/krita-ritar-6": 3.3113,
+  "krita-ritar/krita-ritar-7": 2.1878,
+  "krita-ritar/krita-ritar-8": 3.0549,
+  "pensel/pensel-1": 1.0471,
+  "pensel/pensel-2": 0.9886,
+  "pensel/pensel-3": 1.0233,
+  "brum-glad/brum-glad-1": 0.6998,
+  "brum-glad/brum-glad-2": 0.7161,
+  "brum-glad/brum-glad-3": 0.7079,
+  "brum-glad/brum-glad-4": 0.7161,
+  "brum-glad/brum-glad-5": 0.6683,
+  "brum-glad/brum-glad-6": 0.6839,
+  "brum-fniss/brum-fniss-1": 0.7161,
+  "brum-fniss/brum-fniss-2": 0.7161,
+  "brum-fniss/brum-fniss-3": 0.7244,
+  "brum-fniss/brum-fniss-4": 0.7161,
+  "brum-fniss/brum-fniss-5": 0.6998,
+  "brum-fniss/brum-fniss-6": 0.8414,
+  "brum-gullig/brum-gullig-1": 0.6998,
+  "brum-gullig/brum-gullig-1b": 0.7079,
+  "brum-gullig/brum-gullig-1c": 0.6683,
+  "brum-gullig/brum-gullig-1d-lag": 0.7586,
+  "brum-gullig/brum-gullig-1d": 0.7244,
+  "brum-gullig/brum-gullig-1e": 0.6839,
+  "brum-gullig/brum-gullig-1f": 0.6683,
+  "brum-gullig/brum-gullig-2": 0.7161,
+  "brum-gullig/brum-gullig-2b": 0.7161,
+  "brum-gullig/brum-gullig-3": 0.7161,
+  "brum-gullig/brum-gullig-3b": 0.7161,
+  "brum-gullig/brum-gullig-4": 0.6998,
+  "brum-gullig/brum-gullig-4b": 0.7079,
+  "brum-gullig/brum-gullig-5": 0.6998,
+  "brum-gullig/brum-gullig-5b": 0.7079,
+  "brum-gullig/brum-gullig-6": 0.6998,
+  "brum-gullig/brum-gullig-6b": 0.7244,
+  "brum-gullig/brum-gullig-7": 0.7244,
+  "brum-gullig/brum-gullig-7b": 0.7674,
+  "brum-gullig/brum-gullig-8": 0.6998,
+  "brum-gullig/brum-gullig-8b": 0.7161,
+  "brum-gullig/brum-gullig-fniss-lang": 0.7244,
+  "kanin-gullig/kanin-gullig-1": 0.7079,
+  "kanin-gullig/kanin-gullig-1b": 0.6998,
+  "kanin-gullig/kanin-gullig-2": 0.6918,
+  "kanin-gullig/kanin-gullig-2b": 0.7328,
+  "kanin-gullig/kanin-gullig-3": 0.6839,
+  "kanin-gullig/kanin-gullig-3b": 0.6839,
+  "kanin-gullig/kanin-gullig-4": 0.7161,
+  "kanin-gullig/kanin-gullig-4b": 0.7079,
+  "kanin-gullig/kanin-gullig-5": 0.7244,
+  "kanin-gullig/kanin-gullig-5b": 0.7244,
+  "kanin-gullig/kanin-gullig-6": 0.7079,
+  "kanin-gullig/kanin-gullig-6b": 0.7161,
+  "kanin-gullig/kanin-gullig-7": 0.7586,
+  "kanin-gullig/kanin-gullig-7b": 0.7413,
+  "kanin-gullig/kanin-gullig-8": 0.7328,
+  "kanin-gullig/kanin-gullig-8b": 0.6839,
+  "kanin-gullig/kanin-hej-1": 0.7244,
+  "kanin-gullig/kanin-hej-2": 0.7328,
+  "kanin-gullig/kanin-hej-3": 0.7674,
+  "kanin-gullig/kanin-hej-4": 0.7328,
+  "kanin-gullig/kanin-hejda-1": 0.7244,
+  "kanin-gullig/kanin-hejda-2": 0.7413,
+  "kanin-gullig/kanin-hejda-3": 0.7328,
+  "kanin-gullig/kanin-hejda-4": 0.7413,
+  "sand/sand-1": 8.5114,
+  "sand/sand-2": 9.3325,
+  "sand/sand-3": 11.0917,
+  "sand/sand-4": 9.7724,
+  "grav/grav-1": 5.3703,
+  "mums/mums-1": 4.217,
+  "mums/mums-2": 2.7542,
+  "mums/mums-3": 2.884,
+  "mums/mums-4": 3.2359,
+  "mums/mums-5": 0.6998,
+  "mums/mums-6": 0.7079,
+  "mums/mums-7": 0.7079,
+  "mums/mums-8": 0.7244,
+  "prassel-tyg/prassel-tyg-1": 3.6308,
+  "plask/plask-1": 0.6457,
+  "plask/plask-2": 1.2162,
+  "plask/plask-3": 0.7499,
+  "plask/plask-4": 4.0738,
+  "badanka-pip/badanka-pip-1": 0.7328,
+  "badanka-pip/badanka-pip-2": 0.7586,
+  "skaka-vatten/skaka-vatten-1": 1.3646,
+  "gaspning/gaspning-1": 103.5142,
+  "gaspning/gaspning-2": 2.4547,
+  "lagga-sig/lagga-sig-1": 0.631
+ }
+}

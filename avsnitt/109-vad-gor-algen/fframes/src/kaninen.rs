@@ -5,6 +5,7 @@
 //! Testet längst ner jämför allt med JS-scenens tal i data/ (exportera.mjs).
 use crate::rader::{HOPP37, S, SANDY, rad, rad_vid};
 use crate::video::{Kam, Kanin};
+use kritan::kanel_grav;
 use kritan::rigg::{Ansikte, Pose, Rigg, in_ut, kl, liv, mix, mjuk, puls};
 use std::{f64::consts::PI, sync::LazyLock};
 
@@ -29,12 +30,10 @@ fn mot(u: &str) -> Fp { (min(u, [-8., 0.]), Pose { rikt: -0.4, ..R.pose0() }) }
 /// En rad vid en tid: platsen, figuren, spaden [handens höjd, vinkel] och kornens tid (av utanför 0–1)
 struct Lage { pos: [f64; 2], fp: Fp, sp: Option<[f64; 2]>, korn: f64 }
 fn bredvid(fp: Fp) -> Lage { Lage { pos: BREDVID, fp, sp: None, korn: -1. } }
-/// gräver (1,3 s per tag): bladet nere i högen, lyfter och kastar, sandkornen flyger. k 0–1 hur mycket den gräver (0 = spaden står i sanden)
+/// gräver (1,3 s per tag, kanel_grav): k 0–1 hur mycket den gräver (0 = spaden står i sanden)
 fn grav(t: f64, u: &str, k: f64) -> Lage {
-    let c = (((t - rad("25s").t) / 1.3) % 1. + 1.) % 1.;
-    let a = e(c, 0.35, 0.55) * (1. - e(c, 0.7, 1.)) * k;
-    let p = Pose { strack: -0.04 - 0.02 * puls(c, 0., 0.3) * k + 0.015 * a, ..R.blanda_pose(&R.pose0(), &R.pose("huka"), 0.5) };
-    Lage { pos: LADAN, fp: (R.uttryck(u), p), sp: Some([mix(-24., 2., a), mix(-8., -28., a)]), korn: if k > 0.5 { (c - 0.5) / 0.4 } else { -1. } }
+    let (fp, sp, korn) = kanel_grav::grav(&R, ((t - rad("25s").t) / 1.3).rem_euclid(1.), u, k);
+    Lage { pos: LADAN, fp, sp: Some(sp), korn }
 }
 /// rad 37: hukar, 1 s i luften, landar
 fn hopp(s: f64) -> Fp {
@@ -78,12 +77,6 @@ fn lage(id: &str, s: f64, t: f64) -> Option<Lage> {
     })
 }
 
-/// sandkornen när kaninen kastar (kornL): [x, y, r, täckning]
-fn korn_l(k: f64) -> Vec<[f64; 4]> {
-    if k <= 0. || k >= 1. { return vec![]; }
-    (0..9).map(|i| { let i = i as f64; let (a, r) = (-0.3 - i * 0.28, 95. * (0.5 + ((i * 0.618) % 1.) * 0.7) * (0.35 + 0.65 * k));
-        [S.sand + 410. + a.cos() * r * 1.3, SANDY - 115. + a.sin() * r + 120. * k * k, 7. + (i % 3.) * 3., 1. - k * k * k] }).collect()
-}
 /// window.data(t, k): kaninen i filmens sekund t, k = älgens kamera (alg(t).kam)
 pub fn kanin(t: f64, kam: &Kam) -> Kanin {
     let r = rad_vid(t);
@@ -99,13 +92,12 @@ pub fn kanin(t: f64, kam: &Kam) -> Kanin {
     if let Some(st) = lage(&r.id, t - r.t, t) {
         let (mut f, mut p) = st.fp;
         if let Some([h, rot]) = st.sp {
-            (f, p) = R.satt(&f, &p, 1, h, 1.);
-            let [x, y] = R.tass(1, h);
-            ut.spade = Some(format!("translate({} {}) rotate({rot}) scale(0.36) translate(-512 -150)", x + 6., y + 4.));
+            let tr; (f, p, tr) = kanel_grav::spade(&R, &f, &p, h, rot);
+            ut.spade = Some(tr);
         }
         ut.syns = true;
         ut.plats = Some(format!("translate({} {}) translate(-960 -1000)", st.pos[0], st.pos[1]));
-        ut.korn = korn_l(st.korn);
+        ut.korn = kanel_grav::korn(st.korn, [S.sand + 410., SANDY - 115.]);
         ut.p = Some(liv(&f, &p, t));
         ut.f = Some(f);
     }

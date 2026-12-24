@@ -1,4 +1,5 @@
 //! Figurprovet, Rust-sidan: bildruta n är fall n i fall/<mapp>.json (facit.mjs), ritat med figurens modul i kritan::v2.
+//!   FALL=<namn> byter fallista (fall/<namn>.json, t.ex. <mapp>-tat); utan den är den <mapp>.
 //!   FIGUR=<mapp> cargo run --release --features kritan/<feature> -- frame 0,1,2,… -o rust/<mapp>     (prov.sh gör allt)
 #[cfg(all(not(test), feature = "dynamic-linking", any(target_os = "macos", target_os = "linux"), not(target_feature = "crt-static")))]
 use fframes_dylib as _;
@@ -28,7 +29,7 @@ impl Video for Prov {
 fn main() -> ExitCode {
     let mapp = std::env::var("FIGUR").expect("FIGUR=<mapp>");
     if v2::rigg(&mapp).is_none() { eprintln!("{mapp}: figurens feature är inte påslagen (--features kritan/<feature>) eller mappen är okänd"); return ExitCode::FAILURE; }
-    let j: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(format!("fall/{mapp}.json")).expect("fall/<mapp>.json: kör facit.mjs")).expect("json");
+    let j: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(format!("fall/{}.json", std::env::var("FALL").unwrap_or_else(|_| mapp.clone()))).expect("fall/<mapp>.json: kör facit.mjs")).expect("json");
     let fall = j["fall"].as_array().expect("fall").iter()
         .map(|c| (serde_json::from_value(c["f"].clone()).expect("f"), serde_json::from_value(c["p"].clone()).expect("p"), c["sak"].as_str().map(str::to_string), c["klad"].as_str().map(str::to_string))).collect();
     let saker = j.get("saker").map_or_else(HashMap::new, |v| serde_json::from_value(v.clone()).expect("saker"));

@@ -2,7 +2,8 @@
 <html lang="sv"><head><meta charset="utf-8"><title>Figurprovet: JS-facit</title>
 <!-- En v2-figurs rigg i JS (?figur=<mapp>), i samma #kort som 102:s (viewBox −420 −560 1864 1860) och figurKort med kanten 3.
      facit.mjs ritar fallen här, src/main.rs i Rust, jamfor.py jämför. Fallen är desamma för alla figurer: varje uttryck, varje pose,
-     blinkningen, riktningsposen och rörelserna ur ROR (klappa, hoppa, ga, dansa, nicka, skaka) vid några tider. -->
+     blinkningen, riktningsposen och rörelserna ur ROR (klappa, hoppa, ga, dansa, nicka, skaka) vid några tider.
+     &tat=1: i stället rörelserna avsnitten använder, tätt i tiden (se README). -->
 <style>#kort { position: absolute; left: -99999px; top: 0; visibility: hidden; }</style></head>
 <body>
 <svg id="kort" xmlns="http://www.w3.org/2000/svg" viewBox="-420 -560 1864 1860" width="1864" height="1860">
@@ -19,6 +20,7 @@
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
 const $ = id => document.getElementById(id), MAPP = new URLSearchParams(location.search).get('figur');
+const TAT = new URLSearchParams(location.search).has('tat');   // läses nu: ror() skriver om adressen
 // det släta lejonet ligger i premium-v3 (samma rad i figurer/hamta.mjs), alla andra i premium
 const UNDER = MAPP === 'lejonet-lage' ? 'premium-v3' : 'premium';
 // doktorerna: stetoskopet och lampan ligger i en egen fil, och rockens mönster (#rock) och vita kant (#dkant) i figurens egna defs
@@ -79,6 +81,33 @@ if (SAKER.boll) ror('plocka', [0.7, 1.0, 1.4, 2.8, 4.4, 5.2], { sak: 'boll' });
 if (SAKER.hatt) ror('kla', [0.7, 1.4, 1.8, 2.4, 3.9], { sak: 'hatt' }, 'mossa');
 if (KLADER.troja) ror('kla', [0.9, 1.3, 1.9, 2.2, 3.9], { klad: 'troja' }, 'troja');
 if (KLADER.stovlar) ror('kla', [0.8, 1.2, 1.9, 2.6, 3.9], { klad: 'stovlar' }, 'stovlar');
+// Tätt rörelseprov (&tat=1, prov.sh --tat): i stället för fallen ovan, varje rörelse i 6 bilder/s (blinkningen 30), t-<rörelse>-<t>.
+// En rörelse figuren saknar hoppas över. Ansikte och pose fylls i som i ror().
+if (TAT) {
+  FALL.length = 0;
+  // tat(namn, fn, slut): fn(t) → [f, p] för t = t0 + k / fps så länge t < slut
+  const tat = (namn, fn, slut, fps = 6, t0 = 0) => { for (let k = 0, t = t0; t < slut; t = t0 + ++k / fps)
+    try { const [f, p] = fn(t); FALL.push([`t-${namn}-${t.toFixed(2)}`, { ...L.NEUTRAL, ...f, armar: L.NEUTRAL.armar }, P(p)]); }
+    catch (e) { console.log('ingen rörelse', namn, e.message); break; } };
+  const ROR = (n, d) => { if (L.ROR[n]) tat(n, L.ROR[n], d); };
+  ROR('ga', 8);
+  // vinkningen: ARMROR.vinka med armen upp och ner (inUt) på 3 s
+  if (L.ARMROR) tat('vinka', t => L.ARMROR.vinka({ ...GLAD, armar: L.NEUTRAL.armar }, P(), t, L.ARMROR.inUt(t, 3)), 3.001);
+  ROR('satta', 7);
+  if (L.STUNDER && L.POSER[L.RORELSE?.satta?.pose || 'sitter']) { tat('sattsig', t => L.STUNDER.satta(t, 1.6), 1.601); tat('resa', t => L.STUNDER.resa(t, 1.6), 1.601); }
+  // blinkningen: sidans egen (L.blinka), första efter t = 0, från 0,2 s före till 0,2 s efter (den varar 0,25 s)
+  if (L.blinka) { const N = { ...L.NEUTRAL }; let t0 = 0; while (t0 < 20 && L.blinka(N, t0) === N) t0 += 0.001;
+    for (const [n, f] of [['neutral', N], ['glad', GLAD]]) tat('blink-' + n, t => [L.blinka(f, t), P()], t0 + 0.45, 30, t0 - 0.2); }
+  tat('stilla', t => { const [f, p] = L.vila({ ...L.NEUTRAL }, P(), t); return [f, L.liv ? L.liv(f, p, t) : p]; }, 4);
+  // prata (verktyg/rigg-mesh.js, bara på sidor som laddar den: kaninen): 'hej hej', 6 bokstäver à 0,13 s
+  if (/<script[^>]*rigg-mesh\.js/.test(sidan)) {
+    const prata = new Function('blanda', 'mjuk', 'kl', await (await fetch('/verktyg/rigg-mesh.js')).text() + '; return prata;')(L.blanda, k => k * k * (3 - 2 * k), (a, b, x) => Math.max(a, Math.min(b, x)));
+    tat('prata', t => [prata(GLAD, 'hej hej', t), P()], 0.78); }
+  // munnen öppnas och stängs som i avsnitten: f.mun mot jätteglads gap [22, 20, 1, 456] och strecket bort, 0 → 1 → 0 på 1 s
+  for (const [n, f] of [['neutral', L.NEUTRAL], ['glad', GLAD]]) tat('mun-' + n, t => { const k = 1 - Math.abs(2 * t - 1);
+    return [{ ...f, mun: f.mun.map((v, i) => v + ([22, 20, 1, 456][i] - v) * k), streck: f.streck * (1 - k) }, P()]; }, 1.001);
+  ROR('hoppa', 2.4); ROR('klappa', 3); ROR('dansa', 4); ROR('nicka', 2.4); ROR('skaka', 3.4);
+}
 window.fall = FALL.map(([n, f, p, extra]) => ({ n, f, p, ...extra, utanfor: UTANFOR.filter(k => annat(f[k], L.NEUTRAL[k]) || annat(p[k], L.POSE0[k])) }));
 window.blink = +(sidan.match(/skapaBlinka\((\d+)\)/)?.[1] || 62);
 window.rita = async (i, s) => {
