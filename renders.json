@@ -1,14 +1,6 @@
 {
- "at": 1798154391,
+ "at": 1798154561,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "render",
-   "koad": 1798152488,
-   "start": 1798152924,
-   "slut": 1798152987,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/hel.py",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/hel.py",
    "vad": "kort bit",
    "koad": 1798153161,
-   "start": 1798154379
+   "start": 1798154379,
+   "slut": 1798154561,
+   "kod": 1
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
