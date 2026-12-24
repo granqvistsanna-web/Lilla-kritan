@@ -1,5 +1,5 @@
 {
- "at": 1798148075,
+ "at": 1798148081,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
@@ -120,6 +120,11 @@
    "start": 1798148066,
    "slut": 1798148075,
    "kod": 0
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798148081
   }
  ]
 }
