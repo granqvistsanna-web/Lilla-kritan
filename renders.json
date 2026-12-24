@@ -1,5 +1,5 @@
 {
- "at": 1798118620,
+ "at": 1798118654,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -36,14 +36,6 @@
    "text": "fanga.mjs",
    "vad": "render",
    "koad": 1798114921
-  },
-  {
-   "text": "avsnitt/111-bussen-till-skogen/riggtest.py",
-   "vad": "render",
-   "koad": 1798115040,
-   "start": 1798116381,
-   "slut": 1798116742,
-   "kod": 0
   },
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/film/satt-ihop.sh --de",
@@ -221,7 +213,9 @@
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
    "koad": 1798118619,
-   "start": 1798118619
+   "start": 1798118619,
+   "slut": 1798118653,
+   "kod": 0
   }
  ]
 }
