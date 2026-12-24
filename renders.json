@@ -1,5 +1,5 @@
 {
- "at": 1798083227,
+ "at": 1798083230,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1798082359,
    "start": 1798082750,
    "slut": 1798082966,
-   "kod": 0
-  },
-  {
-   "text": "dela-tagning.py",
-   "vad": "render",
-   "koad": 1798082713,
-   "start": 1798082713,
-   "slut": 1798082722,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "m.sh",
    "vad": "render",
    "koad": 1798083215,
-   "start": 1798083215
+   "start": 1798083215,
+   "slut": 1798083230,
+   "kod": 0
   },
   {
    "text": "render.mjs",
