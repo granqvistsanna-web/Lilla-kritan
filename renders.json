@@ -1,5 +1,5 @@
 {
- "at": 1798119564,
+ "at": 1798119567,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -156,7 +156,8 @@
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
    "vad": "sätter ihop",
-   "koad": 1798118662
+   "koad": 1798118662,
+   "start": 1798119563
   },
   {
    "text": "qa-uttal.py",
