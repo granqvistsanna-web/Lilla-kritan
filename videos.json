@@ -23406,5 +23406,32 @@
   "file": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
   "status": "granska",
   "name": "113 Borsta tänderna i två minuter"
+ },
+ "dinoland-3-dal": {
+  "stills": [
+   {
+    "label": "Bredvid Dinoland 1 (överst till vänster)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1224-2317-1.jpg"
+   },
+   {
+    "label": "Kritan ritar de tre buskarna",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1224-2317-2.jpg"
+   },
+   {
+    "label": "Kamerorna del 1, i dag till vänster och Skogsbrynet till höger",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1224-2317-3.jpg"
+   },
+   {
+    "label": "Kamerorna del 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1224-2317-4.jpg"
+   },
+   {
+    "label": "Kamerorna del 3",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1224-2317-5.jpg"
+   }
+  ],
+  "rendered": "2026-12-24 23:17",
+  "status": "granska",
+  "name": "Dinoland 3: Dinon gömmer sig i Skogsbrynet (stillbilder)"
  }
 }
