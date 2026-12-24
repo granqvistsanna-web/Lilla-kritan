@@ -1,5 +1,5 @@
 {
- "at": 1798115524,
+ "at": 1798115527,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -53,14 +53,6 @@
    "koad": 1798112408,
    "start": 1798114429,
    "slut": 1798114565,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "förhandsvisning",
-   "koad": 1798113359,
-   "start": 1798113646,
-   "slut": 1798113975,
    "kod": 0
   },
   {
@@ -171,7 +163,9 @@
    "text": "mat.mjs",
    "vad": "render",
    "koad": 1798114883,
-   "start": 1798115289
+   "start": 1798115289,
+   "slut": 1798115526,
+   "kod": 0
   },
   {
    "text": "fanga.mjs",
