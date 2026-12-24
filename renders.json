@@ -1,19 +1,11 @@
 {
- "at": 1798126290,
+ "at": 1798126301,
  "jobb": [
   {
    "text": "film-ff2.sh",
    "vad": "sätter ihop",
    "koad": 1798125311,
    "start": 1798125537
-  },
-  {
-   "text": "avsnitt/064-vintern-i-boken/film/avsnitt-064-en.mp4",
-   "vad": "render",
-   "koad": 1798126001,
-   "start": 1798126062,
-   "slut": 1798126068,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "render",
    "koad": 1798126287,
-   "start": 1798126287
+   "start": 1798126287,
+   "slut": 1798126300,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
