@@ -1,5 +1,5 @@
 {
- "at": 1798122785,
+ "at": 1798122833,
  "jobb": [
   {
    "text": "stillar.sh",
@@ -177,11 +177,6 @@
    "text": "rendera.mjs",
    "vad": "render",
    "koad": 1798122135
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798122378
   },
   {
    "text": "produktion/da2/stenar-till-frukten/fframes",
