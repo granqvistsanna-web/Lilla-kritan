@@ -1,14 +1,6 @@
 {
- "at": 1798126952,
+ "at": 1798126959,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "render",
-   "koad": 1798126484,
-   "start": 1798126484,
-   "slut": 1798126496,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798126949,
-   "start": 1798126949
+   "start": 1798126949,
+   "slut": 1798126959,
+   "kod": 0
   }
  ]
 }
