@@ -1,5 +1,5 @@
 {
- "at": 1798151372,
+ "at": 1798151464,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798150113,
    "start": 1798150114,
    "slut": 1798151051,
-   "kod": 0
-  },
-  {
-   "text": "strip.mjs",
-   "vad": "render",
-   "koad": 1798150398,
-   "start": 1798150398,
-   "slut": 1798150412,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/de/rost.txt",
    "vad": "render",
    "koad": 1798151109,
-   "start": 1798151371
+   "start": 1798151371,
+   "slut": 1798151462,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
@@ -152,6 +146,11 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "förhandsvisning",
    "koad": 1798151314
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/pl/rost.txt",
+   "vad": "render",
+   "koad": 1798151462
   }
  ]
 }
