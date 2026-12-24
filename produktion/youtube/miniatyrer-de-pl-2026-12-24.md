@@ -1,5 +1,67 @@
 # Tyska och polska miniatyrer och YouTube-texter, 24 december 2026
 
+<!-- nattrapport -->
+## Nattrapport, natten till 25 december 2026
+
+**Läget kl. 00.20 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
+
+**Titlarna på de 33 nya tyska och polska filmerna är godkända av dig,** skrivet av dig i miniatyrsessionen den 24 december: *"Jag godkänner titlarna på de 33 nya tyska och polska filmerna. Ta bort "Titel inte beslutad" i youtube.md-filerna och miniatyrmallarna och uppdatera listan och kontrollistorna."* Bilden till 091 godkände du där samma kväll med *"Godkänn"*. De engelska och svenska titlarna nedan har du inte sett.
+
+### Klart per film och språk
+
+| Film | Svenska | Engelska | Tyska och polska |
+|---|---|---|---|
+| 078 paraplyet | fanns | miniatyr fanns, text ny (språk B) | miniatyr och text, tider saknas tills rösten finns |
+| 080 morötterna | fanns | **miniatyr ny**, text ny (språk B) | uppladdade |
+| 090 stallet | fanns | miniatyr fanns, text ny (språk B) | klara |
+| 091 lekplatsen | miniatyr klar, **text ny** | **miniatyr ny**, text ny (språk B) | tyska klar, polska väntar på rösten |
+| 092 färgerna | **text ny**, miniatyr saknar bild | **text ny**, miniatyr saknar bild | text klar, miniatyr saknar bild |
+| 093 god natt | fanns | **miniatyr ny**, text ny (språk B) | miniatyr och text, längd och tider när filmerna blir klara i natt |
+| 098 traktorn | **text ny**, miniatyr saknar bild | text ny (språk B), miniatyr saknar bild | text klar, miniatyr saknar bild |
+| 099 ägget | fanns | **miniatyr ny**, text ny (språk B) | miniatyr och text klara |
+| 103 vad gör djuren | fanns | miniatyr fanns, text ny (språk B) | miniatyr och text klara |
+| 104 savannen | fanns | **miniatyr och text nya** | miniatyr och text, tider saknas tills rösten finns |
+| 106 Nordpolen | miniatyr fanns, **text ny** | **miniatyr och text nya**, tider saknas | miniatyr och text, tider saknas tills rösten finns |
+| Dinoland 1 | fanns | **miniatyr och text nya** | miniatyr och text, tider saknas tills rösten finns |
+| 058 pandan | fanns | fanns | miniatyr och text, tyska tider saknas tills rösten finns |
+
+### Tyska och polska filmer som blev klara i natt
+
+Inga av de tio väntade (028, 029, 046, 066 och 093 på tyska, 061, 062, 063, 067 och 093 på polska) är klara än. Deras längder och kapiteltider mäts och skrivs in när filmerna finns.
+
+### Flaggor
+
+Den fristående kontrollen av de nya engelska och svenska texterna fann inga fel men fem saker att förbättra, alla rättade: [rapporten](textkontroll-en-sv-2026-12-25.md). Kontrollen av språk B:s åtta engelska texter: [rapporten](textkontroll-en-2026-12-24-b.md). Extrakontrollerna av de tyska och polska filmerna har inte flaggat någon titel, beskrivning eller miniatyrtext än.
+
+### Val gjorda åt Sanna, inte sedda av henne
+
+| Vad | Valet | Betyder | Om du vill ändra |
+|---|---|---|---|
+| 104, engelsk titel | *The Bus to the Savanna* | Bussen till savannen | huvudförslaget i manusgranskningen |
+| 106, engelsk titel | *The Bus to the North Pole … Arctic Animals for Toddlers* | Bussen till Nordpolen, arktiska djur | djuren står med så att ingen väntar sig tomten |
+| Dinoland 1, engelsk titel | *The Dino Wants Some Fruit* | Dinon vill ha lite frukt | på bilden kortare: *The Dino Wants Fruit* |
+| 092, engelsk titel på YouTube | *Learn Colors with the Crayon* | Lär dig färgerna med kritan | **introt säger *Learn Colors with Crayon Surprises*,** nästan ordagrant en känd videos titel. Jag föreslår att introts titel också byts före inspelningen |
+| Svenska titlar | *Hunden bygger en lekplats*, *Lär dig färgerna*, *Traktorn drar loss vagnen*, *Bussen till Nordpolen* | | står i varje `youtube.md` |
+| 091, engelsk miniatyr | *Let's Build!* och *Learn Vehicles* | Nu bygger vi! Lär dig fordon | *Playground* blev för litet i mobilen |
+| 099, engelsk miniatyr | *Help the Egg* och *Learn to Count* | Hjälp ägget, lär dig räkna | samma som den svenska |
+| 104 och 106, engelska miniatyrer | *Bus to the* + *savanna* / *North Pole*, *Learn Words* | Buss till savannen/Nordpolen, lär dig ord | samma mall som svenskan |
+| 092, miniatyrtext | *Gissa färgen!*, *Guess the Color!*, *Welche Farbe?*, *Jaki to kolor?* | vilken färg? | syns först när bilden finns |
+| 098, miniatyrtext | *Traktorn hjälper till!*, *Tractor to the Rescue!*, *Der Traktor hilft!*, *Traktor pomaga!* | traktorn till undsättning, traktorn hjälper | syns först när bilden finns |
+
+Inget tidigare är överskrivet: de äldre engelska miniatyrerna ligger kvar.
+
+### Väntar på dig (HELD)
+
+- **Hjältebilderna till 092 och 098.** Prompten, referensbilderna och raderna för fyra språk ligger klara: [092](../../avsnitt/092-kritan-overraskar-med-farger/thumbnail/flow/README.md) och [098](../../avsnitt/098-traktorn-drar-loss-vagnen-i-boken/thumbnail/flow/README.md). En godkänd bild per film gör alla fyra miniatyrerna.
+- **Uppladdning till YouTube** av alla språk.
+- **Rösten den 28 december.** När en film är klar: `python3 verktyg/youtube-kapitel.py <youtube.md> <filmen> <röstmappen> --skriv` byter platshållarna mot uppmätta tider och skriver in längden. Blir minuten en annan ändras `tid` i `verktyg/miniatyr.html` och miniatyren renderas om.
+
+### Inte gjort, och varför
+
+- Längder och kapiteltider för tyska och polska filmer som inte är färdiga, se ovan.
+- Miniatyrer till 092 och 098: bilden väntar på dig.
+<!-- /nattrapport -->
+
 **Ingen med tyska eller polska som modersmål har läst texterna.** De är kontrollerade av fristående Claude-granskare: [tyskan](textkontroll-de-2026-12-24.md) och [polskan](textkontroll-pl-2026-12-24.md), med svensk betydelse rad för rad. Inget är uppladdat till YouTube och inga krediter är använda.
 
 **Titta igenom:** [tyska arket](miniatyrer-de-2026-12-24.jpg) (18 filmer) och [polska arket](miniatyrer-pl-2026-12-24.jpg) (25 filmer), varje bild stort och i mobilstorlek.
@@ -13,7 +75,7 @@ Varje miniatyr finns med avsnittets vanliga bild (`thumbnail/miniatyr-…-de.png
 | 092 Kritan överraskar med färger | `092-de`, `092-pl` | Ingen miniatyr på något språk, ingen bild utan text, ingen rad i mallen. Filmerna är inte klara. |
 | 098 Traktorn drar loss vagnen | `098-de`, `098-pl` | Samma. Filmerna är inte klara. |
 
-De behöver först en hjältebild på svenska. YouTube-texterna är skrivna, ur manuset.
+De behöver först en hjältebild. Prompten och raderna för fyra språk ligger klara i avsnittets `thumbnail/flow/README.md` (25/12). YouTube-texterna är skrivna, ur manuset.
 
 091 Hunden bygger en lekplats fick sin hjältebild senare på kvällen 24/12 (Google Flow, 0 krediter) och finns på svenska, tyska och polska, godkänd av Sanna samma kväll. Den är inte med på arken.
 
