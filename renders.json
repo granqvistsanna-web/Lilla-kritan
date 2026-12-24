@@ -1,5 +1,5 @@
 {
- "at": 1798071889,
+ "at": 1798071891,
  "jobb": [
   {
    "text": "strip.mjs",
@@ -7,14 +7,6 @@
    "koad": 1798070697,
    "start": 1798071186,
    "slut": 1798071208,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "förhandsvisning",
-   "koad": 1798070812,
-   "start": 1798070903,
-   "slut": 1798071188,
    "kod": 0
   },
   {
@@ -125,13 +117,21 @@
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
    "koad": 1798071877,
-   "start": 1798071878
+   "start": 1798071878,
+   "slut": 1798071889,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
    "koad": 1798071887,
    "start": 1798071888
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
+   "vad": "render",
+   "koad": 1798071890,
+   "start": 1798071890
   }
  ]
 }
