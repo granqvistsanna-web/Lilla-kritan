@@ -1,5 +1,5 @@
 {
- "at": 1798138416,
+ "at": 1798138425,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
-   "koad": 1798138393
+   "koad": 1798138393,
+   "start": 1798138424
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
