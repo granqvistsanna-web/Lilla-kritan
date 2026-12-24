@@ -1,5 +1,5 @@
 {
- "at": 1798150973,
+ "at": 1798150978,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/pl/rost.txt",
    "vad": "render",
-   "koad": 1798150897
+   "koad": 1798150897,
+   "start": 1798150976
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
