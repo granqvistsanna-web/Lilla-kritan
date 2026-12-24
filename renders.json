@@ -1,5 +1,5 @@
 {
- "at": 1798126139,
+ "at": 1798126142,
  "jobb": [
   {
    "text": "produktion/da2/dinon-vill-bada",
@@ -7,14 +7,6 @@
    "koad": 1798124040,
    "start": 1798124160,
    "slut": 1798124462,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/platser",
-   "vad": "förhandsvisning",
-   "koad": 1798124116,
-   "start": 1798124266,
-   "slut": 1798124371,
    "kod": 0
   },
   {
@@ -130,7 +122,16 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798126138
+   "koad": 1798126138,
+   "start": 1798126139,
+   "slut": 1798126140,
+   "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798126141,
+   "start": 1798126141
   }
  ]
 }
