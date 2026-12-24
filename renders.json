@@ -1,5 +1,5 @@
 {
- "at": 1798073825,
+ "at": 1798073826,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/fframes",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7.mp4",
    "vad": "render",
-   "koad": 1798073824
+   "koad": 1798073824,
+   "start": 1798073824
   }
  ]
 }
