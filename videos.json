@@ -22679,11 +22679,12 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-1224-1654-5.jpg"
    }
   ],
-  "rendered": "2026-12-24 16:55",
+  "rendered": "2026-12-24 16:55 (Den helt raka versionen, som du tyckte var för rak. En ny med kullar i mellanplanet är på väg.)",
   "status": "granska",
   "name": "Dinoland: den långa dalen (prov, ny horisont du inte sett än)",
   "duration": 20.0,
-  "file": "produktion/da2/platser/dal-gang.mp4"
+  "file": "produktion/da2/platser/v3-prov/dal-gang.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-1224-1655.mp4"
  },
  "112-rorelser": {
   "stills": [
