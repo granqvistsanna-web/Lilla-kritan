@@ -1,14 +1,6 @@
 {
- "at": 1798143937,
+ "at": 1798143947,
  "jobb": [
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798143653,
-   "start": 1798143683,
-   "slut": 1798143704,
-   "kod": 0
-  },
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798143906,
-   "start": 1798143936
+   "start": 1798143936,
+   "slut": 1798143947,
+   "kod": 0
   }
  ]
 }
