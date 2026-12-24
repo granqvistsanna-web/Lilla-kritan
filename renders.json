@@ -1,5 +1,5 @@
 {
- "at": 1798086775,
+ "at": 1798086791,
  "jobb": [
   {
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen",
@@ -7,14 +7,6 @@
    "koad": 1798085416,
    "start": 1798085702,
    "slut": 1798085721,
-   "kod": 0
-  },
-  {
-   "text": "produktion/ljud-original/roster/",
-   "vad": "render",
-   "koad": 1798085474,
-   "start": 1798085474,
-   "slut": 1798085542,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
    "vad": "render",
    "koad": 1798086757,
-   "start": 1798086772
+   "start": 1798086772,
+   "slut": 1798086791,
+   "kod": 0
   },
   {
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen",
