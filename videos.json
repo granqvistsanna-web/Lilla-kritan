@@ -22655,5 +22655,28 @@
    ]
   ],
   "manusAt": "2026-12-24 16:39"
+ },
+ "dinoland-dal": {
+  "stills": [
+   {
+    "label": "Skogskanten",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-dal-1224-1645-1.jpg"
+   },
+   {
+    "label": "Fruktpalmen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-dal-1224-1645-2.jpg"
+   },
+   {
+    "label": "Dammen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-dal-1224-1645-3.jpg"
+   },
+   {
+    "label": "Grottan",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-dal-1224-1645-4.jpg"
+   }
+  ],
+  "rendered": "2026-12-24 16:46",
+  "status": "granska",
+  "name": "Dinoland: den långa dalen (prov, ny horisont du inte sett än)"
  }
 }
