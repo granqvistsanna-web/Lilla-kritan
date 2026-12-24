@@ -1,5 +1,5 @@
 {
- "at": 1798128748,
+ "at": 1798128750,
  "jobb": [
   {
    "text": "produktion/ljud-original/roster/sommaren-i-boken-pl/julia-tagning-1.mp3",
@@ -131,6 +131,12 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798128741
+  },
+  {
+   "text": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-en.mp4",
+   "vad": "render",
+   "koad": 1798128749,
+   "start": 1798128749
   }
  ]
 }
