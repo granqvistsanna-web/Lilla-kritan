@@ -1,14 +1,6 @@
 {
- "at": 1798099643,
+ "at": 1798099720,
  "jobb": [
-  {
-   "text": "avsnitt/054-lammet-badar",
-   "vad": "render",
-   "koad": 1798094291,
-   "start": 1798094291,
-   "slut": 1798094683,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
@@ -53,7 +45,9 @@
    "text": "bygg-alla.sh",
    "vad": "render",
    "koad": 1798099283,
-   "start": 1798099283
+   "start": 1798099283,
+   "slut": 1798099719,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
