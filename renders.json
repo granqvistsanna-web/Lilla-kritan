@@ -1,14 +1,6 @@
 {
- "at": 1798128743,
+ "at": 1798128748,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-de.mp4",
-   "vad": "render",
-   "koad": 1798127387,
-   "start": 1798127387,
-   "slut": 1798127562,
-   "kod": 0
-  },
   {
    "text": "produktion/ljud-original/roster/sommaren-i-boken-pl/julia-tagning-1.mp3",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-en.mp4",
    "vad": "render",
    "koad": 1798128577,
-   "start": 1798128742
+   "start": 1798128742,
+   "slut": 1798128747,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
