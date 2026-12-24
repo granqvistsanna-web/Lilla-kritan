@@ -1,14 +1,6 @@
 {
- "at": 1798082732,
+ "at": 1798082748,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798081285,
-   "start": 1798081285,
-   "slut": 1798081602,
-   "kod": 0
-  },
   {
    "text": "slutkoll.sh",
    "vad": "render",
@@ -135,7 +127,9 @@
    "text": "qa-uttal.py",
    "vad": "render",
    "koad": 1798082730,
-   "start": 1798082730
+   "start": 1798082730,
+   "slut": 1798082748,
+   "kod": 0
   }
  ]
 }
