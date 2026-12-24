@@ -1,5 +1,5 @@
 {
- "at": 1798078797,
+ "at": 1798078892,
  "jobb": [
   {
    "text": "produktion/da2/dinon-gommer-sig",
@@ -7,14 +7,6 @@
    "koad": 1798075287,
    "start": 1798075647,
    "slut": 1798075965,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "kort bit",
-   "koad": 1798075330,
-   "start": 1798075601,
-   "slut": 1798075855,
    "kod": 0
   },
   {
@@ -145,7 +137,9 @@
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798078794,
-   "start": 1798078794
+   "start": 1798078794,
+   "slut": 1798078892,
+   "kod": 0
   }
  ]
 }
