@@ -1,14 +1,6 @@
 {
- "at": 1798142130,
+ "at": 1798142132,
  "jobb": [
-  {
-   "text": "produktion/three-rum/render-koda.mjs",
-   "vad": "render",
-   "koad": 1798140726,
-   "start": 1798140726,
-   "slut": 1798140931,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-effekter.wav",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/da2/platser",
    "vad": "kort bit",
    "koad": 1798141969,
-   "start": 1798142044
+   "start": 1798142044,
+   "slut": 1798142130,
+   "kod": 0
   },
   {
    "text": "produktion/da2/platser",
@@ -130,7 +124,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798142039
+   "koad": 1798142039,
+   "start": 1798142130
   },
   {
    "text": "okänt jobb",
