@@ -1,5 +1,5 @@
 {
- "at": 1798114175,
+ "at": 1798114182,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -70,14 +70,6 @@
    "koad": 1798101575,
    "start": 1798101665,
    "slut": 1798101738,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1798101706,
-   "start": 1798101706,
-   "slut": 1798101719,
    "kod": 0
   },
   {
@@ -162,7 +154,9 @@
    "text": "job2.sh --de",
    "vad": "render",
    "koad": 1798113556,
-   "start": 1798113978
+   "start": 1798113978,
+   "slut": 1798114180,
+   "kod": 0
   },
   {
    "text": "avsnitt/059-raven-plockar-blabar/film/satt-ihop.sh --de",
