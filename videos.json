@@ -23525,5 +23525,13 @@
   "rendered": "2026-12-25 00:01",
   "status": "granska",
   "name": "115 Älgens vecka: stillbilderna (grind 2)"
+ },
+ "ABC-b4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-b4-1225-0033.mp4",
+  "duration": 203.6,
+  "rendered": "2026-12-25 00:33 (Första förhandsvisningen av recept 4, byggd natten 24–25/12. Inte sett av Sanna: manuset, den öppna väskan (byggd i kod), lappen, filten ut åt höger. Malins röst är inte inspelad, replikerna står som text nere i bild. Utan intro och outro.)",
+  "file": "produktion/youtube/alfabet/packa-b/film/packa-b-snabb.mp4",
+  "status": "granska",
+  "name": "Kritans ABC B (recept 4, utkast): Älgen packar väskan"
  }
 }
