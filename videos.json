@@ -21879,6 +21879,194 @@
   "rendered": "2026-12-24 16:38 (Titeln är ett förslag. Språket är kollat av maskin, inte av en tysktalande.)",
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-de.mp4",
   "status": "granska",
-  "name": "091 Der Hund baut einen Spielplatz (tyska)"
+  "name": "091 Der Hund baut einen Spielplatz (tyska)",
+  "manus": [
+   [
+    "02-stor-grasmatta",
+    "Titta, en stor gräsmatta!",
+    "[happy] Schau mal! So eine große Wiese!"
+   ],
+   [
+    "03-hej-hunden",
+    "Hej, hunden!",
+    "[happy] Hallo, kleiner Hund!"
+   ],
+   [
+    "04-bygga-nagot",
+    "Vad sa du? Ska du bygga något här?",
+    "[curious] Was sagst du, kleiner Hund? Willst du was bauen?"
+   ],
+   [
+    "05-hunden-tanker",
+    "Hunden tänker på något. Vad är det?",
+    "[curious] Hm… woran denkt der kleine Hund wohl?"
+   ],
+   [
+    "06-en-lekplats",
+    "En lekplats! En sandlåda och en rutschkana.",
+    "[happy] Ein Spielplatz! Mit Sandkasten und Rutsche!"
+   ],
+   [
+    "07-hur-bygga",
+    "Men hur ska hunden bygga allt det här?",
+    "[curious] Oh! Aber wie soll ein kleiner Hund das alles bauen?"
+   ],
+   [
+    "t1-kritan-ritar",
+    "Titta, kritan ritar något till hunden!",
+    "[curious] Schau mal! Der Malstift malt was für den Hund!"
+   ],
+   [
+    "t2-en-telefon",
+    "En telefon! Tack, kritan!",
+    "[happy] Ein Telefon! Danke, lieber Malstift!"
+   ],
+   [
+    "t3-hunden-ringer",
+    "Hunden ringer efter hjälp.",
+    "[happy] Gute Idee! Wir rufen jemanden an!"
+   ],
+   [
+    "08-hor-du",
+    "Hör du?",
+    "[curious] Hörst du das?"
+   ],
+   [
+    "09-stor-skopa",
+    "Vem har en stor skopa?",
+    "[curious] Wer hat so eine große Schaufel?"
+   ],
+   [
+    "10-en-gravskopa",
+    "En grävskopa!",
+    "[happy] Ein Bagger!"
+   ],
+   [
+    "11-hej-gravskopan",
+    "Hej, grävskopan! Sandlådan behöver en grop. Kan du gräva här?",
+    "[warm] Hallo, Bagger! Hier kommt der Sandkasten hin. Gräbst du uns ein Loch?"
+   ],
+   [
+    "15-bra-gravskopan",
+    "Grävskopan gräver. Bra, grävskopan!",
+    "[happy] Das ist aber ein großes Loch! Toll gemacht, Bagger!"
+   ],
+   [
+    "g2-langa-gafflar",
+    "Vem har två långa gafflar?",
+    "[curious] Wer hat zwei lange Gabeln?"
+   ],
+   [
+    "g3-en-gaffeltruck",
+    "En gaffeltruck!",
+    "[happy] Ein Gabelstapler!"
+   ],
+   [
+    "g4-hej-gaffeltrucken",
+    "Hej, gaffeltrucken! Kan du lägga ramen runt gropen?",
+    "[warm] Hallo, Gabelstapler! Legst du den Rahmen um das Loch?"
+   ],
+   [
+    "g6-bra-gaffeltrucken",
+    "Gaffeltrucken bär. Bra, gaffeltrucken!",
+    "[happy] Passt genau! Danke, Gabelstapler!"
+   ],
+   [
+    "16-vem-piper",
+    "Hör du? Vem piper så?",
+    "[curious] Hör mal! Wer macht denn da piep, piep?"
+   ],
+   [
+    "17-stort-flak",
+    "Vem har ett stort flak med sand?",
+    "[curious] Wer bringt denn so viel Sand?"
+   ],
+   [
+    "18-en-lastbil",
+    "En lastbil!",
+    "[happy] Ein Kipplaster!"
+   ],
+   [
+    "21-en-sandlada",
+    "Titta! En sandlåda!",
+    "[happy] Tada! Ein Sandkasten!"
+   ],
+   [
+    "22-bra-lastbilen",
+    "Lastbilen tippar. Bra, lastbilen!",
+    "[happy] So viel Sand! Super, Kipplaster!"
+   ],
+   [
+    "23-sa-tung",
+    "Rutschkanan är så tung.",
+    "[warm] Uff! Die Rutsche ist ganz schön schwer!"
+   ],
+   [
+    "25-lang-arm",
+    "Vem har en lång arm och en krok?",
+    "[curious] Wer hat einen langen Arm und einen Haken?"
+   ],
+   [
+    "26-en-kran",
+    "En kran!",
+    "[happy] Ein Kran!"
+   ],
+   [
+    "27-hej-kranen",
+    "Hej, kranen! Kan du lyfta rutschkanan?",
+    "[warm] Hallo, Kran! Hebst du die Rutsche hoch?"
+   ],
+   [
+    "31-bra-kranen",
+    "Kranen lyfter. Bra, kranen!",
+    "[happy] Genau da kommt sie hin! Danke, Kran!"
+   ],
+   [
+    "32-lekplatsen-klar",
+    "Lekplatsen är klar!",
+    "[happy] Geschafft! Der Spielplatz ist fertig!"
+   ],
+   [
+    "33-ska-hunden-aka",
+    "Ska hunden åka?",
+    "[curious] Willst du mal rutschen, kleiner Hund?"
+   ],
+   [
+    "36-en-tva-tre-fyra",
+    "En, två, tre, fyra! Grävskopan, gaffeltrucken, lastbilen och kranen!",
+    "[happy] Eins, zwei, drei, vier! Bagger, Gabelstapler, Kipplaster und Kran!"
+   ],
+   [
+    "37-rolig-dag",
+    "Åh, vilken rolig dag!",
+    "[warm] Das war ein schöner Tag!"
+   ],
+   [
+    "38-en-gang-till",
+    "Vad sa du, hunden? Ska du åka en gång till?",
+    "[curious] Was sagst du, kleiner Hund? Noch mal rutschen?"
+   ],
+   [
+    "39-vad-kul",
+    "Ja, vad kul!",
+    "[happy] Juhu! Noch einmal!"
+   ],
+   [
+    "40-da-sager-vi-hej-da",
+    "Då säger vi hej då.",
+    "[warm] Aber erst sagen wir Tschüss."
+   ],
+   [
+    "41-hej-da-fordonen",
+    "Hej då, grävskopan! Hej då, gaffeltrucken! Hej då, lastbilen! Hej då, kranen!",
+    "[warm] Tschüss, Bagger! Tschüss, Gabelstapler! Tschüss, Kipplaster! Tschüss, Kran!"
+   ],
+   [
+    "42-hej-da-hunden",
+    "Och hej då, hunden! Vi ses!",
+    "[happy] Tschüss, kleiner Hund! Bis bald!"
+   ]
+  ],
+  "manusAt": "2026-12-24 16:38"
  }
 }
