@@ -1,5 +1,5 @@
 {
- "at": 1798124041,
+ "at": 1798124044,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798124010,
    "start": 1798124040
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada",
+   "vad": "kort bit",
+   "koad": 1798124040
   }
  ]
 }
