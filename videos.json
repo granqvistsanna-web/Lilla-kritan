@@ -21336,5 +21336,13 @@
   "file": "avsnitt/059-raven-plockar-blabar/film/avsnitt-059-pl.mp4",
   "status": "granska",
   "name": "059 Räven plockar blåbär (polska)"
+ },
+ "078-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/078-en-1224-1347.mp4",
+  "duration": 345.4,
+  "rendered": "2026-12-24 13:49 (engelska, full kvalitet, Shanny)",
+  "file": "avsnitt/078-raven-och-paraplyet-i-boken/film/avsnitt-078-en.mp4",
+  "status": "granska",
+  "name": "078 Räven och paraplyet i boken (engelska)"
  }
 }
