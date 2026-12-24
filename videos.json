@@ -23243,5 +23243,13 @@
   "rendered": "2026-12-24 20:42 (skiss i kod, grind 2)",
   "status": "granska",
   "name": "114 Kaninens dag · välj klocka"
+ },
+ "dinoland-snabb": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-snabb-1224-2043.mp4",
+  "duration": 199.4,
+  "rendered": "2026-12-24 20:43 (Dinorna gungar två gånger: överst som i dag, underst den nya snabba renderingen. Bilden ska se likadan ut. Titta gärna på ansiktena, kritan och kanterna.)",
+  "file": "../../../../private/tmp/claude-501/s/700487329791/scratchpad/dinoland-snabb-jamforelse.mp4",
+  "status": "granska",
+  "name": "Dinoland: snabb rendering, jämförelse"
  }
 }
