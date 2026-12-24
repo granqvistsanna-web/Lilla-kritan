@@ -1,18 +1,12 @@
 {
- "at": 1798126472,
+ "at": 1798126476,
  "jobb": [
   {
    "text": "film-ff2.sh",
    "vad": "sätter ihop",
    "koad": 1798125311,
-   "start": 1798125537
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798126142,
-   "start": 1798126142,
-   "slut": 1798126144,
+   "start": 1798125537,
+   "slut": 1798126476,
    "kod": 0
   },
   {
