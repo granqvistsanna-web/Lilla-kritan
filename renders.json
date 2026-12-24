@@ -1,14 +1,6 @@
 {
- "at": 1798087979,
+ "at": 1798088001,
  "jobb": [
-  {
-   "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
-   "vad": "render",
-   "koad": 1798087253,
-   "start": 1798087268,
-   "slut": 1798087390,
-   "kod": 0
-  },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket --de",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen --de",
    "vad": "render",
    "koad": 1798087764,
-   "start": 1798087944
+   "start": 1798087944,
+   "slut": 1798088001,
+   "kod": 0
   },
   {
    "text": "dela060.sh",
