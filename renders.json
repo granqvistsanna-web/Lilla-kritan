@@ -1,5 +1,5 @@
 {
- "at": 1798138276,
+ "at": 1798138307,
  "jobb": [
   {
    "text": "klar-inne.sh",
@@ -7,14 +7,6 @@
    "koad": 1798130472,
    "start": 1798130472,
    "slut": 1798130963,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten/fframes",
-   "vad": "render",
-   "koad": 1798130698,
-   "start": 1798130728,
-   "slut": 1798130891,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/",
    "vad": "kort bit",
    "koad": 1798138272,
-   "start": 1798138272
+   "start": 1798138272,
+   "slut": 1798138306,
+   "kod": 0
   }
  ]
 }
