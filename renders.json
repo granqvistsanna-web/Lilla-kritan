@@ -1,14 +1,6 @@
 {
- "at": 1798147857,
+ "at": 1798147867,
  "jobb": [
-  {
-   "text": "produktion/fframes-bok",
-   "vad": "render",
-   "koad": 1798147503,
-   "start": 1798147518,
-   "slut": 1798147537,
-   "kod": 0
-  },
   {
    "text": "strip.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798147841,
-   "start": 1798147856
+   "start": 1798147856,
+   "slut": 1798147865,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar",
