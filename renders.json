@@ -1,5 +1,5 @@
 {
- "at": 1798072441,
+ "at": 1798072446,
  "jobb": [
   {
    "text": "produktion/da2/dinon-gommer-sig",
@@ -122,7 +122,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798072385
+   "koad": 1798072385,
+   "start": 1798072445
   },
   {
    "text": "avsnitt/105-blunda-blunda/fframes",
