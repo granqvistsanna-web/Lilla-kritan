@@ -1,5 +1,5 @@
 {
- "at": 1798152048,
+ "at": 1798152054,
  "jobb": [
   {
    "text": "produktion/da2/dinon-vill-bada",
@@ -167,6 +167,11 @@
    "text": "hor.sh",
    "vad": "render",
    "koad": 1798152048
+  },
+  {
+   "text": "miniatyr-render.mjs --en",
+   "vad": "render",
+   "koad": 1798152053
   }
  ]
 }
