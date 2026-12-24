@@ -1,5 +1,5 @@
 {
- "at": 1798125532,
+ "at": 1798125535,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -13,14 +13,6 @@
    "text": "film-ff2.sh",
    "vad": "sätter ihop",
    "koad": 1798123218,
-   "start": 1798123233,
-   "slut": 1798123233,
-   "kod": 1
-  },
-  {
-   "text": "film-ff2.sh",
-   "vad": "sätter ihop",
-   "koad": 1798123233,
    "start": 1798123233,
    "slut": 1798123233,
    "kod": 1
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-vill-bada/ny2.mp4",
    "vad": "render",
    "koad": 1798124495,
-   "start": 1798125355
+   "start": 1798125355,
+   "slut": 1798125534,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4",
