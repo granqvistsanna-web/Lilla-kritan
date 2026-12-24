@@ -1,5 +1,5 @@
 {
- "at": 1798101738,
+ "at": 1798101740,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -59,7 +59,8 @@
   {
    "text": "ord3d.sh",
    "vad": "render",
-   "koad": 1798100144
+   "koad": 1798100144,
+   "start": 1798101738
   },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh --de",
