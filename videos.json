@@ -21312,5 +21312,13 @@
   "file": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
   "status": "granska",
   "name": "107 Bussen till djungeln"
+ },
+ "104-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-en-1224-1310.mp4",
+  "duration": 284.3,
+  "rendered": "2026-12-24 13:10 (engelsk version, Shanny)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en.mp4",
+  "status": "granska",
+  "name": "104 engelska (Bussen till savannen)"
  }
 }
