@@ -1,5 +1,5 @@
 {
- "at": 1798129952,
+ "at": 1798130013,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
@@ -7,14 +7,6 @@
    "koad": 1798128741,
    "start": 1798128756,
    "slut": 1798128859,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4",
-   "vad": "render",
-   "koad": 1798128764,
-   "start": 1798128764,
-   "slut": 1798128773,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/platser",
    "vad": "förhandsvisning",
    "koad": 1798129895,
-   "start": 1798129925
+   "start": 1798129925,
+   "slut": 1798130012,
+   "kod": 0
   },
   {
    "text": "klar-inne.sh",
