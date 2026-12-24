@@ -15238,9 +15238,11 @@
   "duration": 23.4,
   "rendered": "2026-12-13 20:20 (utan flaggan)",
   "file": "produktion/youtube/shorts/gissa/arstider/lov/lov-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Rate mal: Ein Blatt (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "publish": "2027-02-19 17:00",
+  "youtube": "https://youtube.com/shorts/_yurqBk78f4"
  },
  "gissa-snogubbe-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-snogubbe-de-1213-2020.mp4",
