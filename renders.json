@@ -1,5 +1,5 @@
 {
- "at": 1798124333,
+ "at": 1798124371,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -15,14 +15,6 @@
    "koad": 1798116774,
    "start": 1798122959,
    "slut": 1798123193,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken --en",
-   "vad": "sätter ihop",
-   "koad": 1798119677,
-   "start": 1798121234,
-   "slut": 1798123070,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/platser",
    "vad": "förhandsvisning",
    "koad": 1798124116,
-   "start": 1798124266
+   "start": 1798124266,
+   "slut": 1798124371,
+   "kod": 0
   },
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
