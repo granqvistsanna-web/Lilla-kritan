@@ -1,6 +1,6 @@
 // Renderar Pinterest-pinsen i verktyg/pin.html till PNG, 1000×1500, i produktion/youtube/kanal-en/pinterest/.
 //   node verktyg/pin-render.mjs        -> alla, plus granska.png (hela sidan med telefonflödet)
-//   node verktyg/pin-render.mjs 01 10  -> bara de här
+//   node verktyg/pin-render.mjs 01 10  -> bara de här (38b = pin 38 i stil B, sagoboksidan)
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import { join, dirname, extname } from 'node:path';
@@ -21,8 +21,9 @@ const klar = async (p, url) => { await p.goto(url); await p.waitForSelector('bod
 await mkdir(UT, { recursive: true });
 const browser = await chromium.launch(), p = await browser.newPage({ viewport: { width: 1000, height: 1500 } });
 await klar(p, bas);
-for (const id of (await p.evaluate('PINS.map(p => p.id)')).filter(id => !ids.length || ids.includes(id))) {
-  await klar(p, `${bas}?id=${id}`);
+const alla = await p.evaluate('PINS.map(p => p.id)');   // 38b = pin 38 i stil B (sagoboksidan)
+for (const id of (ids.length ? ids.filter(id => alla.includes(id.replace(/b$/, ''))) : alla)) {
+  await klar(p, `${bas}?id=${id.replace(/b$/, '')}${id.endsWith('b') ? '&stil=b' : ''}`);
   await p.screenshot({ path: join(UT, `pin-${id}.png`) });
   console.log(`pin-${id}.png`);
 }

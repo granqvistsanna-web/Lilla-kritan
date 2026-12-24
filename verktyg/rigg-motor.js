@@ -864,6 +864,7 @@ const klaSlinga = (t, sort, o) => { const T = t % 8, d = 3.4;
 // tander [8] varje tand 0 matt … 1 blank (övre raden vänster → höger, sedan nedre), posen borstar med borste 0–1 och borstV.
 // Gulligt, inte argt (Sanna 2026-11-11): små runda tänder med luft emellan, varmt rosaröd mun, stor tunga, och tandleendet visar bara övre raden.
 const TANDMUN = { matt: [242, 226, 172], blank: [255, 255, 255], tunga: '#f6a6b0', mun: [196, 84, 92], grep: [700, 150], huvud: [115, 95], sk: 0.28,
+  antal: 4,   // tänder per rad; en figur kan ha fler (alligatorn: TANDMUN.antal = 8 före ROR, och 2 × antal värden i tander)
   prov: [1, 0, 1, 1, 1, 1, 0, 1] };   // provbildernas tänder: blanka utom två matta
 // Läggs efter <path class="mun"> i .munnen. kant = färgen på munnens kontur ovanpå tänderna: på ljus päls flyter de vita
 // tänderna annars ihop med pälsen (katten är svart och får ingen: tandmun(id)).
@@ -871,24 +872,24 @@ const TANDMUN = { matt: [242, 226, 172], blank: [255, 255, 255], tunga: '#f6a6b0
 // { spetsiga: [0, 3] } kattens små rundade spetsar på de yttre, { mjuka: [0, 1, 2, 3] } röda dinons stora tänder med mjuk, trubbig
 // spets (spetsiga i den storleken såg vassa ut). Utan form är alla tänder runda (pandan).
 const tandmun = (id, kant, form = {}) => `<clipPath id="mun-${id}"><path class="munklipp"/></clipPath>
-  <g clip-path="url(#mun-${id})"><ellipse class="tunga" fill="${TANDMUN.tunga}"/>${Array.from({ length: 8 }, (_, j) =>
+  <g clip-path="url(#mun-${id})"><ellipse class="tunga" fill="${TANDMUN.tunga}"/>${Array.from({ length: 2 * TANDMUN.antal }, (_, j) =>
     `<g class="tand" data-form="${(form.langa || []).includes(j) ? 'lang' : (form.spetsiga || []).includes(j) ? 'spets' : (form.mjuka || []).includes(j) ? 'mjuk' : 'rund'}"><path stroke-linejoin="round"/><circle r="3.2" fill="#cfeeff"/></g>`).join('')}</g>
   ${kant ? `<path class="munkant" fill="none" stroke="${kant}" stroke-width="3" stroke-linejoin="round"/>` : ''}
   <path class="glimt" d="M0 -24 Q3 -3 24 0 Q3 3 0 24 Q-3 3 -24 0 Q-3 -3 0 -24Z" fill="#fff" stroke="#6fc3ee" stroke-width="3" stroke-linejoin="round"/>`;
 // Gapets överkant, underkant och tändernas höjd ur mun = [rx, ry, d, my]. Tänderna växer med gapet.
 const tandMatt = ([rx, ry, d, my]) => { const ovre = my - ry * (1 - d), nedre = my + ry, H = nedre - ovre;
-  return { ovre, nedre, th: Math.min(Math.max(15, 0.24 * H), H / 2 + 1), tw: 1.7 * rx / 4 }; };
-const TANDX = [-0.6375, -0.2125, 0.2125, 0.6375];   // tändernas mitt i sidled, i delar av munnens halva bredd (rx)
+  return { ovre, nedre, th: Math.min(Math.max(15, 0.24 * H), H / 2 + 1), tw: 1.7 * rx / TANDMUN.antal }; };
+const tandX = () => Array.from({ length: TANDMUN.antal }, (_, j) => (j + 0.5 - TANDMUN.antal / 2) * 1.7 / TANDMUN.antal);   // tändernas mitt i sidled, i delar av munnens halva bredd (rx)
 // Anropas i rita() efter att .mun har fått sin form. cx munnens mitt, mun = [rx, ry, d, my] med my i figurens ruta.
-const tandmunRita = (fig, f, cx, [rx, ry, d, my]) => { const q = s => fig.querySelector(s), m = q('.mun'), munD = m.getAttribute('d');
+const tandmunRita = (fig, f, cx, [rx, ry, d, my]) => { const q = s => fig.querySelector(s), m = q('.mun'), munD = m.getAttribute('d'), n = TANDMUN.antal;
   // munnen blir varmt rosaröd när tänderna syns (figurens egen mörka munfärg är kvar i de andra uttrycken)
   m.dataset.farg ||= m.getAttribute('fill'); const bas = m.dataset.farg.match(/\w\w/g).map(h => parseInt(h, 16));
   m.setAttribute('fill', `rgb(${mix(bas, TANDMUN.mun, kl(0, 1, f.tand)).map(Math.round)})`);
   q('.munklipp').setAttribute('d', munD); const mk = q('.munkant'); if (mk) { mk.setAttribute('d', munD); mk.setAttribute('opacity', f.tand); }
-  // Fyra tänder längs överkanten och fyra längs underkanten, klippta av munnen. I det låga tandleendet möts raderna.
+  // Fyra tänder (TANDMUN.antal) längs överkanten och lika många längs underkanten, klippta av munnen. I det låga tandleendet möts raderna.
   const { ovre, nedre, th, tw } = tandMatt([rx, ry, d, my]);
   // Glansstjärnan (glimt 0–1): växer fram och krymper på andra tanden uppe, vrids inte.
-  const g = f.glimt || 0; q('.glimt').setAttribute('transform', `translate(${cx + TANDX[2] * rx + 0.5 * tw} ${ovre + 2}) scale(${Math.sin(Math.PI * kl(0, 1, g))})`);
+  const g = f.glimt || 0; q('.glimt').setAttribute('transform', `translate(${cx + 0.2125 * rx + 0.5 * tw} ${ovre + 2}) scale(${Math.sin(Math.PI * kl(0, 1, g))})`);
   const tu = q('.tunga'); tu.setAttribute('cx', cx); tu.setAttribute('cy', nedre - 2); tu.setAttribute('rx', 0.62 * rx); tu.setAttribute('ry', 0.5 * ry);
   // tänderna och tungan tonar in först när munnen är så öppen att de går att läsa (halva bredden över 40–50 px, höjden över 18–26 px):
   // i en halvöppen mun blev de åtta små tänderna ett rörigt rutnät
@@ -896,7 +897,7 @@ const tandmunRita = (fig, f, cx, [rx, ry, d, my]) => { const q = s => fig.queryS
   // leendets linje försvinner så fort munnen öppnas (halva bredden 4–14 px): förut låg den kvar som en brun båge över den halvöppna munnen
   const le = q('.le'); if (le) le.setAttribute('opacity', (+le.getAttribute('opacity') || 0) * (1 - kl(0, 1, (rx - 4) / 10)));
   tu.setAttribute('opacity', f.tunga * las);
-  fig.querySelectorAll('.tand').forEach((e, j) => { const rad = j < 4 ? 0 : 1, tx = cx - 0.85 * rx + (j % 4 + 0.5) * tw;
+  fig.querySelectorAll('.tand').forEach((e, j) => { const rad = j < n ? 0 : 1, tx = cx - 0.85 * rx + (j % n + 0.5) * tw;
     const kurva = Math.sqrt(Math.max(0, 1 - ((tx - cx) / (rx || 1)) ** 2));
     const ty = rad ? my + ry * kurva - th : ovre + (ovre < my ? (my - ovre) * (1 - kurva) : 0) - 4;
     const [re, gl] = e.children, bl = f.tander[j];
@@ -912,7 +913,7 @@ const tandmunRita = (fig, f, cx, [rx, ry, d, my]) => { const q = s => fig.queryS
 const borsteBild = href => `<g class="borste"><image href="${href}" width="877" height="238"/>
   <g class="skum" fill="#fff" stroke="#cfe6f2" stroke-width="7">${[[62, 30, 34], [122, 6, 40], [176, 34, 30], [112, 52, 26]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g></g><g class="bubblor"></g>`;
 // Borsten leds av munnen och armen följer (030): borstMal ger borsthuvudets plats i ansiktets ruta ur posen:
-// borstX −1 … 1 över munnens bredd (−1 = vänstra mungipan, tänderna i TANDX), borstY −1 övre raden … 0 mitten … 1 nedre raden,
+// borstX −1 … 1 över munnens bredd (−1 = vänstra mungipan, tänderna i tandX()), borstY −1 övre raden … 0 mitten … 1 nedre raden,
 // borstNer px = hela borsten och handen sänkta (ner bakom handfatet). borstGrepp ger handens plats: borsten är BORSTL lång
 // och pekar snett upp mot munnen i vinkeln lut (grader). Figurens rita() flyttar borstarmen dit, i ett stycke.
 const BORSTL = Math.hypot(TANDMUN.grep[0] - TANDMUN.huvud[0], TANDMUN.grep[1] - TANDMUN.huvud[1]) * TANDMUN.sk;
@@ -967,7 +968,8 @@ const provBorsta = (zoom, ror, MARK = 935, SK = 0.5, HX = 960) => { let Z = +zoo
 // Lugnt: borsten glider, gnuggar ±5 px 2,6 gånger i sekunden; figuren studsar inte och ingenting vänds.
 // Medan den borstar blundar figuren glatt och små bubblor stiger från borsten (Sanna 2026-11-11: "some bubble and closed eyes").
 const borstDel = (del, tl, d, o = {}) => { const ner = o.ner ?? 185, at = o.at ?? 0.55, u = kl(0, 1, tl / d), gn = Math.sin(2 * Math.PI * 2.6 * tl);
-  const gap = (tander, titt = [0, -4], blund = 1) => ({ ...param('gapar'), tander: Array.isArray(tander) ? tander : Array(8).fill(tander), titt, glad: [blund, blund] });
+  const rad = v => Array(TANDMUN.antal).fill(v), rad2 = v => [...rad(v), ...rad(v)];
+  const gap = (tander, titt = [0, -4], blund = 1) => ({ ...param('gapar'), tander: Array.isArray(tander) ? tander : rad2(tander), titt, glad: [blund, blund] });
   const bubb = k => ({ k, t: tl + ({ skrubba: 0, uppe: 3.1, nere: 5.3, klar: 7.9 })[del] });
   const B = (x, y, mer) => ({ ...blandaPose('neutral', 'borstar', 1), borstX: x, borstY: y, borstV: 1.5 * gn, ...mer });
   if (del === 'upp') { const k = mjuk(kl(0, 1, (tl - (d - 0.7)) / 0.6));        // väntar sänkt, kommer upp de sista 0,7 s
@@ -979,12 +981,12 @@ const borstDel = (del, tl, d, o = {}) => { const ner = o.ner ?? 185, at = o.at ?
     // 0–12 %: borsten flyttar sig till radens början, 12–92 %: glider längs raden, sedan stilla
     // (raden börjar och slutar strax utanför yttersta tanden, ±0,85, så att tänderna blir vita mjukt och delarna hakar i varandra)
     const k0 = mjuk(kl(0, 1, u / 0.12)), g = kl(0, 1, (u - 0.12) / 0.8), x = upp ? mix(mix(-0.6375, -0.85, k0), 0.85, 0.7 * g + 0.3 * mjuk(g)) : mix(0.85, -0.85, 0.7 * g + 0.3 * mjuk(g));
-    const xg = -s * 0.85 + s * 1.7 * (0.7 * g + 0.3 * mjuk(g)), tander = TANDX.map(tx => mjuk(kl(0, 1, (s * (xg - tx)) / 0.16 + 0.5)));
-    return [gap(upp ? [...tander, 0, 0, 0, 0] : [1, 1, 1, 1, ...tander], [4 * x, upp ? mix(1, -2, k0) : mix(-2, 3, k0)]),
+    const xg = -s * 0.85 + s * 1.7 * (0.7 * g + 0.3 * mjuk(g)), tander = tandX().map(tx => mjuk(kl(0, 1, (s * (xg - tx)) / 0.16 + 0.5)));
+    return [gap(upp ? [...tander, ...rad(0)] : [...rad(1), ...tander], [4 * x, upp ? mix(1, -2, k0) : mix(-2, 3, k0)]),
       B(x + 0.03 * gn * mjuk(kl(0, 1, g / 0.08)) * mjuk(kl(0, 1, (1 - g) / 0.08)), upp ? -k0 : mix(-1, 1, k0), { skum: 0.6, bubblor: bubb(1) })]; }
   // klar: borsten sjunker (0–0,5 s), munnen går till tandleendet (0,3–0,8 s), stjärnan i 0,7 s
   const bort = kl(0, 1, tl / 0.5), le = mjuk(kl(0, 1, (tl - 0.3) / 0.5)), gl = kl(0, 1, (tl - (o.glans ?? 1.1)) / 0.7);
-  return [{ ...blanda(gap(1, [-3.4, 3], 1), { ...param('flinar'), tander: Array(8).fill(1) }, le), glimt: gl },
+  return [{ ...blanda(gap(1, [-3.4, 3], 1), { ...param('flinar'), tander: rad2(1) }, le), glimt: gl },
     B(mix(-0.85, at, mjuk(bort)), 1, { borstNer: ner * bort * bort, skum: 0.6 * (1 - mjuk(bort)), borstV: 0, bubblor: bubb(1 - mjuk(kl(0, 1, tl / 0.8))) })]; };
 // Hela borstningen i en slinga (13 s), för ?rorelse=borsta och provbilderna. Figuren lägger in den i sin ROR: borsta.
 const BORSTA = [['upp', 1.5], ['skrubba', 3.4], ['uppe', 2.6], ['nere', 2.6], ['klar', 2.9]];
