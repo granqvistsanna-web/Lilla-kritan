@@ -1,5 +1,5 @@
 {
- "at": 1798123237,
+ "at": 1798123240,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -126,6 +126,12 @@
    "start": 1798123234,
    "slut": 1798123234,
    "kod": 1
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada",
+   "vad": "kort bit",
+   "koad": 1798123237,
+   "start": 1798123237
   }
  ]
 }
