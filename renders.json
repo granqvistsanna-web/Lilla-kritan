@@ -1,5 +1,5 @@
 {
- "at": 1798142880,
+ "at": 1798142889,
  "jobb": [
   {
    "text": "produktion/da2/platser",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4",
    "vad": "render",
-   "koad": 1798142783
+   "koad": 1798142783,
+   "start": 1798142889
   },
   {
    "text": "okänt jobb",
