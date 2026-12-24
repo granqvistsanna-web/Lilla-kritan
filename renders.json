@@ -1,5 +1,5 @@
 {
- "at": 1798128240,
+ "at": 1798128258,
  "jobb": [
   {
    "text": "avsnitt/112-vad-gor-kaninen/rorelser/rorelser-prov.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798127069,
    "start": 1798127069,
    "slut": 1798127147,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/platser",
-   "vad": "förhandsvisning",
-   "koad": 1798127077,
-   "start": 1798127077,
-   "slut": 1798127124,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "render",
    "koad": 1798127758,
-   "start": 1798128240
+   "start": 1798128240,
+   "slut": 1798128256,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/bussen-till-isen/tagning-",
