@@ -13,7 +13,9 @@ export const TITEL = 'Zebran plockar undan', ROSTMAPP = 'zebran-plockar-undan';
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 // PL=1 (node) eller ?pl: polska versionen (Mała Kredka), Julias repliker ur rostdata-pl.mjs; samma tajming som EN (pauser, reaktionsslag), egna ordtider (ORD), 2026-12-16
 export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
-export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : [
+// DE=1 (node) eller ?de: tyska versionen (Mama, rostdata-de.mjs); samma tajming som EN, egna ordtider, 2026-12-24
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 1.75, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.97, 'Hm … vad blir det nu?'],
   ['03-zebra', 2.27, 'Oj! En zebra!'],
@@ -63,7 +65,13 @@ export const L = n => ROST[n - 1][1] ?? Math.max(0.7, 0.075 * ROST[n - 1][2].len
 // båten → boat, bollen → ball. paus6 = pausen efter "Thank you, crayon!" (rad 6): på svenska säger barnet tack, på engelska Shanny själv.
 // Polska (Julia, 2026-12-16; whisper kan ligga 0,2 s tidigt, därför kontrollerade mot ljudstyrkan: "Pa, pa, koszyku!" börjar efter pausen 1,04, zabawek ca 1,0): whisper -ml 1 + silencedetect −35 dB på zebran-plockar-undan-pl/: Turlu → Rulla, Ciebie → dig, zebry → zebran,
 // i → och, z powrotem → tillbaka, piłka → bollen, Raz/dwa → Ett/två, do koszyka → i korgen, koszyka/koszyku → korgen, autko → bilen, łódeczka → båten, zabawek → leksaker.
-export const ORD = PL ? { 5: { 'leksaker': 1.0 }, 10: { 'korg': 0.05 }, 21: { 'Rulla': 0.68, 'dig': 1.99 }, 23: { 'Rulla': 0.08, 'zebran': 1.05 },
+// Tyska (Mama 2026-12-24; whisper -ml 1, silencedetect −35 dB och energin per 30 ms): Spielsachen, Korb, Rollen → Rulla, dir → dig,
+// Zebra, und → och, wieder → tillbaka, Ball → bollen, Eins/zwei → Ett/två, "in (den Korb)" → i korgen (i 25, så att studsen på huvudet
+// hinns med; i 34 och 37 "rein"), Korb → korgen, Radio, Auto → bilen, Boot → båten.
+const DEORD = { 5: { 'leksaker': 1.04 }, 10: { 'korg': 0.31 }, 21: { 'Rulla': 1.49, 'dig': 3.0 }, 23: { 'Rulla': 0.06, 'zebran': 1.70 },
+  24: { 'och': 0.87, 'tillbaka': 1.14 }, 25: { 'bollen': 0.39, 'Ett': 1.14, 'två': 1.98, 'i korgen': 2.86, 'korgen': 3.40 }, 27: { 'korgen': 1.79 },
+  30: { 'radio': 0.21 }, 32: { 'bilen': 0.55 }, 34: { 'två': 0.07, 'i korgen': 0.88 }, 35: { 'båten': 0.52 }, 37: { 'två': 0.07, 'i korgen': 0.85 }, paus6: 1.2 };
+export const ORD = DE ? DEORD : PL ? { 5: { 'leksaker': 1.0 }, 10: { 'korg': 0.05 }, 21: { 'Rulla': 0.68, 'dig': 1.99 }, 23: { 'Rulla': 0.08, 'zebran': 1.05 },
     24: { 'och': 0.57, 'tillbaka': 0.63 }, 25: { 'bollen': 0.29, 'Ett': 1.02, 'två': 1.59, 'i korgen': 2.21, 'korgen': 2.33 }, 27: { 'korgen': 1.04 },
     30: { 'radio': 0.06 }, 32: { 'bilen': 0.6 }, 34: { 'två': 0.02, 'i korgen': 0.36 }, 35: { 'båten': 0.51 }, 37: { 'två': 0.02, 'i korgen': 0.30 }, paus6: 1.2 }
   : EN ? { 5: { 'leksaker': 1.51 }, 10: { 'korg': 0.20 }, 21: { 'Rulla': 1.61, 'dig': 3.28 }, 23: { 'Rulla': 0.19, 'zebran': 1.91 },
@@ -93,11 +101,11 @@ export const RADER = [
     bild: 'Den riktiga zebran fylls i inifrån. Sista 0,8 s: zoom in i teckningen', ljudtext: '–', ansikte: 'glad' },
   { id: '1', d: 1.6 + L(4) + 1.5, plats: 'Sovrummet på dagen, helbild', malin: [[4, 1.6]], ljud: [['trav/trav-1', 0.2], GN('hej', 1.9 + L(4))],
     bild: 'Zebran går in från höger bakom sängen (riggens gång), stannar mitt bakom sängen och vinkar. Leksakerna ligger på golvet. **Hej med vinkning**', ljudtext: '`trav`, glatt gnägg', ansikte: 'jätteglad' },
-  { id: '2', nara: [[5, 'leksaker', 'LEKSAKER', EN || PL ? 2.6 : 2.0]], still: 0.9, d: 1.8 + L(5) + 1.5, plats: 'Golvet, helbild', malin: [[5, 1.8]], ljud: [['badanka-pip/badanka-pip-1', 0.75], GN('nyfiken', 2.0 + L(5))],
+  { id: '2', nara: [[5, 'leksaker', 'LEKSAKER', EN || PL || DE ? 2.6 : 2.0]], still: 0.9, d: 1.8 + L(5) + 1.5, plats: 'Golvet, helbild', malin: [[5, 1.8]], ljud: [['badanka-pip/badanka-pip-1', 0.75], GN('nyfiken', 2.0 + L(5))],
     bild: 'Zebran leker först: lutar sig ner och knuffar ankan, som piper och vaggar (granskningen 2026-11-12). Sedan: nallen, bilen, ankan, båten och hinken ligger huller om buller framför sängen', ljudtext: 'nyfiket gnägg', ansikte: 'fnissig' },
   { id: '5a', still: 6.5, d: 1.0 + 4.0 + 4.0, plats: 'Halvbild → närbild golvet bredvid sängen', malin: [[9, 1.4]], ljud: [['skrrrrt-kort/skrrrrt-kort-1', 1.0]],
     bild: 'Kritan kommer in och ritar korgens kontur på golvet till vänster om sängen (4 s), väntar sedan bredvid och vajar: gisspaus 3 s', ljudtext: 'kritan ritar', ansikte: 'nyfiken' },
-  { id: '5b', nara: [[10, 'korg', 'KORG', EN ? 3.4 : PL ? 2.5 : 2.0]], still: 0.5, d: 1.3 + L(10) + 0.5, plats: 'Samma → golvet och korgen', malin: [[10, 1.3]], ljud: [['glitter/glitter-1', 0.0]],
+  { id: '5b', nara: [[10, 'korg', 'KORG', EN ? 3.4 : PL || DE ? 2.5 : 2.0]], still: 0.5, d: 1.3 + L(10) + 0.5, plats: 'Samma → golvet och korgen', malin: [[10, 1.3]], ljud: [['glitter/glitter-1', 0.0]],
     bild: 'Den riktiga korgen fylls i inifrån. *Varsågod*', ljudtext: 'glitter', ansikte: 'förvånad' },
   { id: '6', d: 0.2 + L(11) + ORD.paus6 + L(12) + 1.2, plats: 'Golvet och korgen', malin: [[11, 0.2], [12, 0.2 + L(11) + ORD.paus6]], ljud: [GN('nyfiken', 0.4 + L(11)), GN('förtjust', 0.3 + L(11) + ORD.paus6 + L(12))],
     bild: 'Zebran tittar på korgen, öronen reser sig. Paus 4 s: barnet säger tack. Efter *Tack!* nickar zebran', ljudtext: 'nyfiket gnägg, sedan förtjust gnägg', ansikte: 'nyfiken → jätteglad' },
@@ -108,7 +116,7 @@ export const RADER = [
   // Sanna 2026-11-12: zebran vill inte städa, sedan ritar kritan musik (radion) och "vi kan lyssna på en låt"
   { id: '4b', still: 5.4, d: 1.0 + 4.0 + 1.6, plats: 'Halvbild → närbild sängens fotände', malin: [[29, 0.6]], ljud: [['skrrrrt-kort/skrrrrt-kort-1', 1.0]],
     bild: 'Kritan kommer in och ritar radions kontur på sängens fotände: lådan med handtaget, högtalaren, skalfönstret, två rattar och tre noter ovanför (4 s). Konturen står kvar 1,6 s medan kritan vajar', ljudtext: '`krita-ritar`', ansikte: 'trumpen → nyfiken' },
-  { id: '4c', nara: [[30, 'radio', 'RADIO', PL ? 2.4 : 2.0]], still: 0.5, d: 1.3 + L(30) + 0.4, plats: 'Samma → halvbild', malin: [[30, 1.3]], ljud: [['glitter/glitter-1', 0.0], ['pling/pling-3', 1.3]],
+  { id: '4c', nara: [[30, 'radio', 'RADIO', PL || DE ? 2.4 : 2.0]], still: 0.5, d: 1.3 + L(30) + 0.4, plats: 'Samma → halvbild', malin: [[30, 1.3]], ljud: [['glitter/glitter-1', 0.0], ['pling/pling-3', 1.3]],
     bild: 'Den riktiga radion fylls i inifrån (1,6 s), skimrar. Närbild på radion på *"radio"*', ljudtext: '`glitter`, `pling`', ansikte: 'förvånad → glad' },
   { id: '4d', d: 5.6, plats: 'Halvbild', ljud: [GN('förtjust', 1.2)],
     bild: 'Klick: radion spelar (stada-radion), noter stiger. Zebran piggnar till (öronen upp, jätteglad) och gungar i takten', ljudtext: 'klick, radions musik, förtjust gnägg', ansikte: 'jätteglad' },
@@ -161,4 +169,4 @@ for (const r of RADER) { if (r.malin && !['01a', '01b'].includes(r.id)) r.d += G
 export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.5, '2': 0.6, '5b': 0.4, '6': 0.4, '3': 0.6, '4': 0.6, '4c': 0.4, '7': 0.6, '8': 0.4, '9': 0.6,
   '10': 0.4, '11': 0.4, '12': 0.6, '14': 0.4, '15': 0.4, '17': 0.4, '18': 0.6, '19': 0.4 };
-if (EN || PL) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
+if (EN || PL || DE) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
