@@ -1,5 +1,5 @@
 {
- "at": 1798078966,
+ "at": 1798078967,
  "jobb": [
   {
    "text": "qa-film.sh",
@@ -70,7 +70,8 @@
   {
    "text": "dela-tagning.py",
    "vad": "render",
-   "koad": 1798078275
+   "koad": 1798078275,
+   "start": 1798078966
   },
   {
    "text": "produktion/ljud-original/roster/",
