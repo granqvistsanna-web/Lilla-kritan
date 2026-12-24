@@ -2,9 +2,11 @@
 //! med huvud() (skak, nick, boj) ur verktyg/rigg-motor.js. DOM:en i JS är tillståndsfull (rita() sätter attribut på befintliga
 //! element); här byggs hela figuren varje bildruta ur [ansikte, pose]. Det som aldrig syns i bokavsnitten är utelämnat:
 //! skuggan (figurKort döljer den), gången (gang, bara i `rita_vb`), tänderna och tungan (tand 0), tårarna, borsten, sakerna och kläderna i motorn.
+//! `rita_med` ritar däremot delarna ur v2/delar.rs (ligga/golv, tandmunnen, tungan och tårarna, borsten, saker i handen, kläderna) och gången.
 //! Avsnittets egna saker på figuren (pannband, skridskor, vantar, snö) läggs in genom `tillagg` på samma platser som i boken.js.
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2, mjuk};
 use crate::sak::Sak;
+use crate::v2::{self, delar::{self as motor, Tand}};
 use fframes::{FFramesContext, Svgr};
 
 /// #kort:s viewBox i uppslag.js (VB)
@@ -26,6 +28,11 @@ const MUNLINJE: &str = "#3a2a22";
 const MUNFARG: &str = "#7a2a1c";
 const KIND: &str = "#ec8f96";
 const NEUTRAL_ARMAR: [f64; 2] = [8., 8.];
+// RORELSE.lagga.kropp, HAND, MUNFARG och BORSTARM som tal (rita_med)
+const KROPP: [f64; 4] = [506., 512., 273., 316.];
+const HAND_SAK: motor::Hand = motor::Hand { l: [135., 643.], r: [875., 642.], mun: [512., 466.], kant: 6. };
+const MUNRGB: [f64; 3] = [122., 42., 28.];
+const BORSTE: motor::Borste = motor::Borste { axel: 135., l: 138., lut: -20., langd: 1., bubb_dx: 0. };
 
 /// Nya stilen (verktyg/rigg-nystil.js, Sanna 2026-12-23) i `rita_ny`: knän och fötter som står platt, mjuka öron och svans, och de nya
 /// uttrycken (`ny_uttryck`). Bilderna i avsnittets media/ ska vara premium/cut-krita (kritskugga, längre benrötter, svansens tofs).
@@ -140,7 +147,7 @@ pub fn rita_ny<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, 
 /// Det som ligger inne i figurens <g> i uttryck.html (109): skuggan och kaninen i riggens ruta, utan <svg>, vit kant och line boil (dem lägger
 /// den som anropar på). sist: något överst i figurens grupp (109:s spade). pre: framför namnen på klippen, så att de inte krockar med en annan figurs i samma bild.
 pub fn rita_naken<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, pre: &str, sist: Svgr<'a>) -> Svgr<'a> {
-    let (klipp, kanel) = delar(ctx, f, p, &Tillagg { lagg: &|_| Svgr::empty(), byt_ben: [false; 2] }, &Ritning::default(), None, pre, sist);
+    let (klipp, kanel) = delar(ctx, f, p, &Tillagg { lagg: &|_| Svgr::empty(), byt_ben: [false; 2] }, &Ritning::default(), None, pre, sist, None);
     let hojd = (-p.lyft / 220.).min(1.);
     fframes::svgr!(<g><defs>{klipp}</defs>
         <ellipse cx={f1(512. + p.x)} cy={FOTTER - 30.} rx={f1(300. * (1. - 0.4 * hojd))} ry="34" fill="#000" opacity={0.1 * (1. - 0.3 * hojd)} />
@@ -148,7 +155,12 @@ pub fn rita_naken<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, pre: 
 }
 /// klippen (till <defs>) och figurens grupp (.kanel), som rita_alla och rita_naken sätter ihop
 #[allow(clippy::too_many_arguments)]
-fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'_, 'a>, o: &Ritning, ny: Option<&Ny>, pre: &str, sist: Svgr<'a>) -> (Svgr<'a>, Svgr<'a>) {
+/// med: Some slår på delarna i v2/delar.rs (rita_med); None ritar som förut
+#[allow(clippy::too_many_arguments)]
+fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'_, 'a>, o: &Ritning, ny: Option<&Ny>, pre: &str, sist: Svgr<'a>, med: Option<&v2::Tillagg<'_>>) -> (Svgr<'a>, Svgr<'a>) {
+    let pa = med.is_some();
+    let klader = med.and_then(|m| m.klad);
+    let namn = "kanel";
     let tillagg = tl.lagg;
     let bild = |namn: &str, transform: String, opacity: f64| -> Svgr<'a> {
         match ctx.get_image(&format!("kanel-{namn}.png")) {
@@ -169,7 +181,13 @@ fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'
     let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
     let huvud_ora = if skl != 0. || nil != 0. { format!("translate({} {}) ", f1(10. * skl), f1(8. * nil)) } else { String::new() };
     let boj = if p.boj != 0. { format!(" translate(512 {FOTTER}) skewX({}) translate(-512 {})", f1(-p.boj), -FOTTER) } else { String::new() };
-    let kanel = format!("translate({} {}) rotate({} 512 {FOTTER}){boj}", f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
+    let golv = if pa { motor::kropp(f, p, KROPP, FOTTER) } else { String::new() };
+    let kanel = format!("{golv}translate({} {}) rotate({} 512 {FOTTER}){boj}", f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
+    // munnens mått, och borsten som leds av munnen: huvudets plats (mal) och handens (grepp) i figurens ruta
+    let mcx = 512. + f.le_x;
+    let bm = motor::borst_mal(p, mcx, f.mun);
+    let mal = [512. + sx * (bm[0] + 36. * r - 512.), FOTTER + sy * (bm[1] + 4. * a - 10. * u - FOTTER) + sank];
+    let grepp = motor::borst_grepp(&BORSTE, mal);
 
     // öronen: lutar med riktningen; ett öra som hänger utåt skjuts in mot huvudet
     let nara = |i: usize| (i == 0) == (sida < 0.);
@@ -205,6 +223,8 @@ fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'
         let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y;
         let klapp = if p.klapp != 0. { p.klapp } else { 70. * p.fram[i] };
         let dx = sg * (klapp + 200. * p.gom[i]);
+        // borstarmen (vänster) följer borsten
+        let (dx, y0) = if pa && i == 0 { motor::borst_arm(&BORSTE, p, grepp, vinkel, RIGG_ARM[0], sx, dx, y0) } else { (dx, y0) };
         arm_lage[i] = (vinkel, dx, y0);
         if o.gang && p.gang > 0. {   // gången: bakre armen framför kroppen ut över kanten, den främre tittar fram, de pendlar i otakt
             let (sd, g) = (if sida != 0. { sida } else { 1. }, p.gang);
@@ -227,10 +247,27 @@ fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'
         for j in 0..3 { arm_op[i][j] = if vis == j { syns } else { 0. }; }
         arm2_op[i] = if nara(i) && aa > 0. { 1. } else { 0. };
     }
-    let arm = |i: usize, fil: &str, tr: &String, op: f64| -> Svgr<'a> {
+    // ansiktet glider med riktningen och blicken, magen följer 40 %
+    let (fx, fy) = (36. * r, 4. * a - 10. * u);
+    let drag_tr = format!("{huvud_drag}translate({} {}) rotate({} 512 430) translate(512 430) scale({} 1) translate(-512 -430)", f1(fx), f1(fy), f1(5. * r), f1(1. - 0.08 * a));
+    let kropp_tr = format!("translate(0 {}) translate(512 {FOTTER}) scale({} {}) translate(-512 {})", f1(sank), f1(sx), f1(sy), -FOTTER);
+    // saken i handen (rita_med): kan flytta armen och byta dess kopia, så den räknas före armarna ritas
+    let [hand_bak, hand_fram, hand_over] = match med {
+        Some(m) => motor::sak(ctx, namn, m.sak, p, &HAND_SAK, FOTTER, &kanel, &kropp_tr, &drag_tr, &mut arm_tr, &mut arm_op),
+        None => [Svgr::empty(), Svgr::empty(), Svgr::empty()],
+    };
+    // j: kopian som får en tröjärm (0 bak, 1 fram, 2 klapp; None för riktningsposens arm-l2/r2)
+    let arm = |i: usize, fil: &str, tr: &String, op: f64, j: Option<usize>| -> Svgr<'a> {
         if op == 0. { return Svgr::empty(); }
         let im = bild(fil, String::new(), 1.);
-        fframes::svgr!(<g transform={tr.clone()}>{im}{tillagg(Plats::Arm(i))}</g>)
+        // op under 1 bara när en sak byter lager (rita_med)
+        let armen: Svgr<'a> = if op == 1. { fframes::svgr!(<g transform={tr.clone()}>{im}{tillagg(Plats::Arm(i))}</g>) }
+            else { fframes::svgr!(<g transform={tr.clone()} opacity={op}>{im}{tillagg(Plats::Arm(i))}</g>) };
+        match j {
+            Some(j) if klader.is_some() => { let arm_klad = motor::klad_arm(ctx, namn, klader, p, &HAND_SAK, i, j, &format!("kanel-{fil}.png"), tr, op);
+                fframes::svgr!(<g>{armen}{arm_klad}</g>) }
+            _ => armen,
+        }
     };
     let al = |i: usize| if i == 1 { "arm-r" } else { "arm-l" };
     // saken i handen (sakRita, hall 1): handen ur armens läge, samma lager som armen
@@ -246,6 +283,10 @@ fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'
     // benen: bakom kroppen, eller framför (benFram)
     let ben_tr = |i: usize| if i == 0 { del(RIGG_BEN[0], p.ben[0], 0., sank + p.ben_y[0], [1., 1. + p.ben_s[0]]) }
         else { del(RIGG_BEN[1], -p.ben[1], 0., sank + p.ben_y[1], [1., 1. + p.ben_s[1]]) };
+    let stovel = |i: usize, fram: bool| -> Svgr<'a> {
+        if (p.ben_fram > 0.5) != fram { return Svgr::empty(); }
+        motor::klad_ben(ctx, namn, klader, p, HAND_SAK.kant, i, &ben_tr(i))
+    };
     let ben = |i: usize, fram: bool| -> Svgr<'a> {
         if (p.ben_fram > 0.5) != fram { return Svgr::empty(); }
         let fil = if i == 1 { "leg-r" } else { "leg-l" };
@@ -284,11 +325,6 @@ fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'
         let l = (ss.0 - pp.0).hypot(ss.1 - pp.1);
         fframes::svgr!(<g transform={tr}>{bojd(&format!("{pre}svans"), &|tr| bild("tail", tr, 1.), pp, ((ss.0 - pp.0) / l, (ss.1 - pp.1) / l), 0., l, 3., &|s| -b.to_radians() * kl(0., 1., s / l))}</g>)
     };
-
-    // ansiktet glider med riktningen och blicken, magen följer 40 %
-    let (fx, fy) = (36. * r, 4. * a - 10. * u);
-    let drag_tr = format!("{huvud_drag}translate({} {}) rotate({} 512 430) translate(512 430) scale({} 1) translate(-512 -430)", f1(fx), f1(fy), f1(5. * r), f1(1. - 0.08 * a));
-    let kropp_tr = format!("translate(0 {}) translate(512 {FOTTER}) scale({} {}) translate(-512 {})", f1(sank), f1(sx), f1(sy), -FOTTER);
 
     // ögonen: kawaii blandar mot de stora ögonen; glada ögon plattas till ett streck och bågen växer ur det
     let kw = f.kawaii;
@@ -345,6 +381,20 @@ fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'
     let vaxt = kl(0., 1., (my + ry - 495.) / 30.);
     let nosvaxt = format!("translate(512 393) scale({} {}) translate(-512 -393)", f1(1. + 0.2 * vaxt), f1(1. + 0.34 * vaxt));
 
+    // delarna (rita_med): tandmunnen, borsten, tårarna och tungan
+    let munfarg = if pa { motor::mun_farg(f, MUNRGB) } else { MUNFARG.to_string() };
+    let tandmun = if pa { motor::tandmun(namn, f, mcx, f.mun, &mun_d, Some("#b8545e"), [Tand::Rund, Tand::Lang, Tand::Lang, Tand::Rund]) } else { Svgr::empty() };
+    let borsten = if pa { motor::borste(ctx, &BORSTE, p, grepp, mal) } else { Svgr::empty() };
+    let kanslor = if pa {
+        // leendets ruta (för tungan när munnen är stängd): bågens y går från ey till 454, kontrollen i cy
+        let (a0, c) = (ey - 454., 14. * le);
+        let y = |t: f64| a0 * (1. - t) * (1. - t) + 2. * c * t * (1. - t);
+        let ys = [a0, 0., y(if a0 != 2. * c { kl(0., 1., (a0 - c) / (a0 - 2. * c)) } else { 0. })];
+        let le_y = 454. + (ys.iter().cloned().fold(f64::MAX, f64::min) + ys.iter().cloned().fold(f64::MIN, f64::max)) / 2.;
+        motor::kanslor(f, OGON, KINDER, 25., motor::tunga(f, motor::mun_punkt(mcx, f.mun, le_y, 28. * b)))
+    } else { Svgr::empty() };
+    let troja = motor::klad_troja(ctx, namn, klader, p, HAND_SAK.kant, "kanel-body-tom.png");
+
     // klappgnistan: fyra kritstreck ut från händerna i 0,25 s efter varje klapp
     let gn = p.gnista;
     let gnistor: Vec<Svgr<'a>> = if gn > 0. && gn < 1. {
@@ -370,10 +420,10 @@ fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'
         fframes::svgr!(<g transform={kanel}>
             {ora(0)}{ora(1)}
             {svans()}
-            {ben(0, false)}{ben(1, false)}
-            {arm(0, "arm-l", &arm2_tr[0], arm2_op[0])}{arm(1, "arm-r", &arm2_tr[1], arm2_op[1])}
-            {sak(false)}
-            {arm(0, al(0), &arm_tr[0], arm_op[0][0])}{arm(1, al(1), &arm_tr[1], arm_op[1][0])}
+            {ben(0, false)}{stovel(0, false)}{ben(1, false)}{stovel(1, false)}
+            {arm(0, "arm-l", &arm2_tr[0], arm2_op[0], None)}{arm(1, "arm-r", &arm2_tr[1], arm2_op[1], None)}
+            {sak(false)}{hand_bak}
+            {arm(0, al(0), &arm_tr[0], arm_op[0][0], Some(0))}{arm(1, al(1), &arm_tr[1], arm_op[1][0], Some(0))}
             <g transform={kropp_tr}>
                 {bild("body-tom", String::new(), 1.)}
                 {bild("mage", mage_tr, 1.)}
@@ -385,24 +435,36 @@ fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'
                         fill="#f98ca7" stroke="#b47377" stroke-width="2.5" stroke-linejoin="round" />
                     {kinder}
                     {ogon}
-                    <path d={mun_d} fill={MUNFARG} />
+                    <path d={mun_d.clone()} fill={munfarg} />
+                    {tandmun}
                     <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round">
                         <path d={nos_d} stroke-width={mix(5., 4., oppen)} opacity={mix(1., 0.55, oppen)} />
                         <path d={le_d} opacity={le_op} />
                     </g>
+                    {kanslor}
                 </g>
+                {troja}
             </g>
-            {ben(0, true)}{ben(1, true)}
-            {sak(true)}
-            {arm(0, al(0), &arm_tr[0], arm_op[0][1])}{arm(1, al(1), &arm_tr[1], arm_op[1][1])}
-            {arm(0, "arm-l-klapp", &arm_tr[0], arm_op[0][2])}{arm(1, "arm-r-klapp", &arm_tr[1], arm_op[1][2])}
+            {borsten}
+            {ben(0, true)}{stovel(0, true)}{ben(1, true)}{stovel(1, true)}
+            {sak(true)}{hand_fram}
+            {arm(0, al(0), &arm_tr[0], arm_op[0][1], Some(1))}{arm(1, al(1), &arm_tr[1], arm_op[1][1], Some(1))}
+            {arm(0, "arm-l-klapp", &arm_tr[0], arm_op[0][2], Some(2))}{arm(1, "arm-r-klapp", &arm_tr[1], arm_op[1][2], Some(2))}
             {gnistor}
             {sist}
+            {hand_over}
         </g>))
+}
+/// Figuren med de delade delarna och gången, utan avsnittets egna tillägg (v2:s vita kant och filterruta)
+pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: v2::Vb, till: &v2::Tillagg<'_>) -> Svgr<'a> {
+    let lagg = |_: Plats| -> Svgr<'a> { Svgr::empty() };
+    let o = Ritning { vb, gang: true, ..Default::default() };
+    let (klipp, kanel) = delar(ctx, f, p, &Tillagg { lagg: &lagg, byt_ben: [false; 2] }, &o, None, "kanel-", Svgr::empty(), Some(till));
+    v2::ram("kanel", vb, s, t, fframes::svgr!(<g><defs>{klipp}</defs>{kanel}</g>))
 }
 #[allow(clippy::too_many_arguments)]
 fn rita_alla<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>, o: &Ritning, ny: Option<&Ny>) -> Svgr<'a> {
-    let (klipp, kanel) = delar(ctx, f, p, tl, o, ny, "", Svgr::empty());
+    let (klipp, kanel) = delar(ctx, f, p, tl, o, ny, "", Svgr::empty(), None);
     // vita kanten (verktyg/kant.js, grundkanten 3 px i bild) och line boil (2,5 px i bild, ny brusbild 6 gånger/s), som figurKort.textur
     let ru = o.kant / s;
     let seed = (t * 6.).floor() as i64 % 50 + 1;

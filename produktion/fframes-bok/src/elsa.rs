@@ -4,10 +4,12 @@
 //! (följer ansiktet), munnen är ett litet snett leende bredvid snabeln. Armarna göms bakom kroppen mellan vila och uppe (GOM) och glider
 //! ut när de är uppe (UT), som Disas. Det som aldrig syns i bokavsnitten är utelämnat: skuggan (figurKort döljer den), tårarna
 //! (kansloRita ritar bara tungan här), tandborsten och sakerna och kläderna i motorn, sovbilden (filmläget i uttryck.html).
+//! `rita_med` ritar däremot tårarna ur v2/delar.rs (tungan och gången fanns redan).
 //! Gången (p.gang, bara Elsas egen gång i uttryck.html) är med; 097 använder bara benen, lyftet och riktningen ur Rigg::steg.
 //! Avsnittets egna saker på figuren läggs in genom `tillagg`, som i disa.rs; glassen i tassen ligger på `Plats::FramFore(1)`
 //! (före högra armens framkopia, i armens koordinater) och tassens plats ges av `arm_fram_punkt`.
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
+use crate::v2::{self, delar};
 use fframes::{FFramesContext, Svgr};
 
 /// #kort:s viewBox i 097:s index.html (VB.h = 1500 på grund av öronen; uppslag.js har annars 1200)
@@ -163,6 +165,18 @@ fn mun_punkt(f: &Ansikte) -> [f64; 3] {
 /// Figurens SVG i #kort:s viewBox. s: px i bild per riggpixel (vita kanten KANT px och boilen 2,5 px i bild räknas mot den, som
 /// figurKort.textur), t: sekunder (brusbilden byts 6 gånger/s).
 pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>) -> Svgr<'a> {
+    inre(ctx, f, p, s, t, tl, VB, false)
+}
+
+/// Figuren med tårarna, utan avsnittets egna tillägg (hon tar ingen sak: `till` används inte)
+pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: v2::Vb, _till: &v2::Tillagg<'_>) -> Svgr<'a> {
+    let lagg = |_: Plats| -> Svgr<'a> { Svgr::empty() };
+    inre(ctx, f, p, s, t, &Tillagg { lagg: &lagg, byt_ben: [false; 2] }, vb, true)
+}
+
+/// pa: tårarna (rita_med, med v2:s vita kant och filterruta); av ritar som förut
+#[allow(clippy::too_many_arguments)]
+fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>, vb: v2::Vb, pa: bool) -> Svgr<'a> {
     let tillagg = tl.lagg;
     let bild = |namn: &str, transform: String, opacity: f64| -> Svgr<'a> {
         match ctx.get_image(&format!("elsa-{namn}.png")) {
@@ -277,6 +291,8 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         }
     } else { Svgr::empty() };
 
+    let tunga = if pa { delar::kanslor(f, OGON, KINDER, 25., tunga) } else { tunga };
+
     // klappgnistan: fyra kritstreck ut från händerna i 0,25 s efter varje klapp
     let gn = p.gnista;
     let gnistor: Vec<Svgr<'a>> = if gn > 0. && gn < 1. {
@@ -292,27 +308,8 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         }).collect()
     } else { vec![] };
 
-    // vita kanten (verktyg/kant.js, grundkanten KANT px i bild) och line boil (2,5 px i bild, ny brusbild 6 gånger/s), som figurKort.textur
-    let ru = KANT / s;
-    let seed = (t * 6.).floor() as i64 % 50 + 1;
     let (a0, a1) = (&ad[0], &ad[1]);
-    fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" viewBox={format!("{} {} {} {}", VB.0, VB.1, VB.2, VB.3)} width={VB.2} height={VB.3}>
-        <defs>
-            <filter id="elsa-boil" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800">
-                <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed={seed} />
-                <feDisplacementMap in="SourceGraphic" scale={f1(2.5 / s)} />
-            </filter>
-            <filter id="elsa-kant" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800" color-interpolation-filters="sRGB">
-                <feMorphology in="SourceAlpha" operator="dilate" radius={f1(ru)} result="d" />
-                <feTurbulence type="fractalNoise" baseFrequency={format!("{:.5}", 0.05 * s)} numOctaves="2" seed="8" result="b" />
-                <feDisplacementMap in="d" in2="b" scale={f1(0.35 * ru)} xChannelSelector="R" yChannelSelector="G" result="dd" />
-                <feTurbulence type="fractalNoise" baseFrequency={format!("{:.5}", 0.35 * s)} numOctaves="1" seed="2" result="k" />
-                <feColorMatrix in="k" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.9 1.45" result="kk" />
-                <feComposite in="kk" in2="dd" operator="in" result="vit" />
-                <feMerge><feMergeNode in="vit" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-        </defs>
-        <g filter="url(#elsa-boil)"><g filter="url(#elsa-kant)"><g transform={figuren}>
+    let innehall = fframes::svgr!(<g transform={figuren}>
             {ora(0)}{ora(1)}
             {bild("tail", del(RIGG_SVANS, p.svans, 0., k.lyft(RIGG_SVANS.1), [1., 1.]), 1.)}
             {ben(0, false)}{ben(1, false)}
@@ -339,6 +336,28 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             {arm(0, "arm-l-fram", tr3(a0.v, 0), a0.op[1], true)}{arm(1, "arm-r-fram", tr3(a1.v, 1), a1.op[1], true)}
             {arm(0, "arm-l-klapp", tr3(a0.v, 0), a0.op[2], false)}{arm(1, "arm-r-klapp", tr3(a1.v, 1), a1.op[2], false)}
             {gnistor}
-        </g></g></g>
+        </g>);
+    if pa { return v2::ram("elsa", vb, s, t, innehall); }
+
+    // vita kanten (verktyg/kant.js, grundkanten KANT px i bild) och line boil (2,5 px i bild, ny brusbild 6 gånger/s), som figurKort.textur
+    let ru = KANT / s;
+    let seed = (t * 6.).floor() as i64 % 50 + 1;
+    fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" viewBox={format!("{} {} {} {}", VB.0, VB.1, VB.2, VB.3)} width={VB.2} height={VB.3}>
+        <defs>
+            <filter id="elsa-boil" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800">
+                <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed={seed} />
+                <feDisplacementMap in="SourceGraphic" scale={f1(2.5 / s)} />
+            </filter>
+            <filter id="elsa-kant" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800" color-interpolation-filters="sRGB">
+                <feMorphology in="SourceAlpha" operator="dilate" radius={f1(ru)} result="d" />
+                <feTurbulence type="fractalNoise" baseFrequency={format!("{:.5}", 0.05 * s)} numOctaves="2" seed="8" result="b" />
+                <feDisplacementMap in="d" in2="b" scale={f1(0.35 * ru)} xChannelSelector="R" yChannelSelector="G" result="dd" />
+                <feTurbulence type="fractalNoise" baseFrequency={format!("{:.5}", 0.35 * s)} numOctaves="1" seed="2" result="k" />
+                <feColorMatrix in="k" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.9 1.45" result="kk" />
+                <feComposite in="kk" in2="dd" operator="in" result="vit" />
+                <feMerge><feMergeNode in="vit" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+        </defs>
+        <g filter="url(#elsa-boil)"><g filter="url(#elsa-kant)">{innehall}</g></g>
     </svg>)
 }

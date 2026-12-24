@@ -17,7 +17,10 @@
 //! nicken (nick), benen framför kroppen (benFram), båda armarna åt ett håll (bada, kopiorna arm-l2/r2), klappgnistan (gnista), tandborsten
 //! (borst*, skum) och saken på kroppen (sakPa). Jorden på spaden (jord, kast, hog) ritas inte heller i JS: 109 har fig.jord = false, sanden
 //! ritas i världen. Klippet som jordIn() lägger på spaden (y 970) är kvar.
-use crate::rigg::{self, kl, mix, mjuk};
+//! `rita_med` ritar däremot det uttryck.html har: tandmunnen, tungan och tårarna, borsten, saker i handen (v2/delar.rs), kawaii-ögonen,
+//! nicken, benen framför, armarna åt ett håll och klappgnistan, utan skuggan.
+use crate::rigg::{self, kl, mix, mix2, mjuk};
+use crate::v2::{self, delar::{self, Tand}};
 use fframes::{FFramesContext, Svgr};
 use serde::{Deserialize, Serialize};
 
@@ -86,6 +89,13 @@ const SOV_GOLV: f64 = 909.;
 const SOV_ARM: [f64; 3] = [112., 34., -80.];
 /// RORELSE.lagga.kropp: kroppens ellips [cx, cy, rx, ry]
 const LAGGA: [f64; 4] = [511., 525., 268., 300.];
+
+// HAND, KAWAII, MUNFARG och BORSTARM som tal (rita_med)
+const HAND_SAK: delar::Hand = delar::Hand { l: [196., 606.], r: [820., 606.], mun: [511., 492.], kant: 10. };
+const KAWAII_OGON: [[f64; 2]; 2] = [[396., 364.], [622., 364.]];
+const KAWAII_KINDER: [[f64; 2]; 2] = [[334., 460.], [684., 460.]];
+const MUNRGB: [f64; 3] = [122., 42., 28.];
+const BORSTE: delar::Borste = delar::Borste { axel: 130., l: 125., lut: -20., langd: 1., bubb_dx: 0. };
 
 /// PROVSAKER i uttryck.html (folj 0 och v 0 för båda)
 struct SakTal { fil: &'static str, w: f64, h: f64, grepp: P2, grepp_fram: P2, fot: P2, skala: f64, kant: f64, mun: Option<P2>, bett: &'static [[f64; 3]] }
@@ -172,6 +182,23 @@ fn sak_svg<'a>(ctx: &FFramesContext<'a, '_>, lager: &str, t: &SakTal, m: M, bett
 
 /// Figuren i riggens ruta (det som ligger i figurens `<g>`), med skuggan.
 pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak) -> Svgr<'a> {
+    let (skugga, figur) = inre(ctx, f, p, sak, None);
+    fframes::svgr!(<g>
+        {skugga}
+        {figur}
+    </g>)
+}
+
+/// Figuren med de delade delarna, i vb med v2:s vita kant, utan skugga. p: motorns pose (älgens egna nycklar ligger i ovrigt).
+pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &rigg::Pose, s: f64, t: f64, vb: v2::Vb, till: &v2::Tillagg<'_>) -> Svgr<'a> {
+    let Some(egen) = serde_json::to_value(p).ok().and_then(|v| serde_json::from_value::<Pose>(v).ok()) else { return Svgr::empty() };
+    let (_, figur) = inre(ctx, f, &egen, Sak::Ingen, Some((p, till)));
+    v2::ram("ella", vb, s, t, figur)
+}
+
+/// (skuggan, figuren). med: Some slår på delarna (rita_med), med motorns pose som delarna i v2/delar.rs läser; None ritar som förut.
+fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: Option<(&rigg::Pose, &v2::Tillagg<'_>)>) -> (Svgr<'a>, Svgr<'a>) {
+    let pa = med.is_some();
     let b = &p.bas;
     let r = b.rikt.clamp(-1., 1.);
     let (a, sida) = (r.abs(), if r > 0. { 1. } else if r < 0. { -1. } else { 0. });
@@ -206,7 +233,8 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak) -
 
     // öronen och hornen följer huvudet; skaket flyttar bara öronen
     let nara = |i: usize| (i == 0) == (sida < 0.);
-    let ora = |i: usize| bild(ctx, ["ear-l", "ear-r"][i], mul(flytt(10. * b.skak[1], 0.), del(RIGG_ORA[i],
+    let (nick, nick_ora) = if pa { (b.nick[0], b.nick[1]) } else { (0., 0.) };   // huvud(): nicken
+    let ora = |i: usize| bild(ctx, ["ear-l", "ear-r"][i], mul(flytt(10. * b.skak[1], 8. * nick_ora), del(RIGG_ORA[i],
         -sg(i) * (f.oron[i] + b.oron[i]) + sida * a * (if nara(i) { 10. } else { 6. }), 18. * r, lyft(RIGG_ORA[i].1) + 4. * a - 6. * u, 1.)));
     let horn = |i: usize| bild(ctx, ["horn-l", "horn-r"][i], del(RIGG_HORN[i], sida * a * 4. - sg(i) * p.horn[i], 18. * r, lyft(RIGG_HORN[i].1) + 4. * a - 6. * u, 1.));
 
@@ -217,6 +245,20 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak) -
     let inne = 130. * (1. - (2. * byt - 1.).abs());
     let mut svans = del(RIGG_SVANS, b.svans + 48. * ls - 40. * vik, -0.86 * inne, lyft(RIGG_SVANS.1) - 0.51 * inne, 1.);
     if byt > 0.5 { svans = mul([-1., 0., 0., 1., 1017., 0.], svans); }
+
+    // borsten leds av munnen: huvudets plats (mal) och handens (grepp) i figurens ruta
+    let [mal, grepp] = match med {
+        Some((mp, _)) => {
+            let bm = delar::borst_mal(mp, 511. + f.le_x, [f.mun[0], f.mun[1], f.mun[2], f.mun[3] + MY]);
+            let mal = [512. + sx * (bm[0] + 36. * r - 512.), FOTTER + sy * (bm[1] + 4. * a - 10. * u - FOTTER) + sank];
+            [mal, delar::borst_grepp(&BORSTE, mal)]
+        }
+        None => [[0.; 2]; 2],
+    };
+    // riktningsposen (rita_med): aa = så mycket armarna följer riktningen, kopiorna arm-l2/r2 bakom kroppen
+    let aa = if pa { a * b.bada } else { 0. };
+    let mut arm2_m = [EN; 2];
+    let mut arm2_op = [0.; 2];
 
     // armarna. lager: 0 bakom kroppen, 1 framför (-fram), 2 framför med bara handen (-klapp)
     let mut arm_m = [EN; 2];
@@ -232,6 +274,10 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak) -
         let in_ = if ledig { 0. } else if b.klapp != 0. { b.klapp } else { 70. * b.fram[i] };
         let mut dx = s * (in_ + GOM.3 * gom - UT.2 * ut);
         if i == 1 { dx += p.hand2[0]; y0 += p.hand2[1]; }
+        if let (0, Some((mp, _))) = (i, med) {   // borstarmen följer borsten
+            (dx, y0) = delar::borst_arm(&BORSTE, mp, grepp, s * v, RIGG_ARM[0], sx, dx, y0);
+        }
+        let mut syns = 1.;
         let lager;
         if b.gang > 0. {   // gången: bakre armen framför kroppen, främre armen tittar fram, de pendlar i otakt
             let (sd, g) = (if sida == 0. { 1. } else { sida }, b.gang);
@@ -241,9 +287,22 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak) -
             lager = if bakre && g > 0.5 { 1 } else { 0 };
         } else {
             arm_m[i] = del(RIGG_ARM[i], s * v, dx, y0, 1.);
+            if aa > 0. {
+                // den närmre armen lite högre med kopian under, den bortre glider in bakom kroppen
+                const IN: f64 = 200.;
+                let lyftet = aa * (1. - ut);
+                if (i == 0) == (sida < 0.) {
+                    arm_m[i] = del(RIGG_ARM[i], s * v, dx, y0 - 45. * lyftet, 1.);
+                    arm2_m[i] = del(RIGG_ARM[i], s * v - s * 16. * aa, dx + s * (10. * lyftet + IN * (1. - lyftet)), y0 + 40. * lyftet, 1.);
+                    arm2_op[i] = 1.;
+                } else {
+                    arm_m[i] = del(RIGG_ARM[i], s * v, dx + s * IN * aa, y0, 1.);
+                    if aa >= 0.98 { syns = 0.; }
+                }
+            }
             lager = if b.fram[i] <= 0.85 { 0 } else if b.hand > 0.5 && b.hall[i] == 0. { 2 } else { 1 };
         }
-        arm_op[i][lager] = 1.;
+        arm_op[i][lager] = syns;
         if l > 0. && i == 0 { arm_m[0] = del(RIGG_ARM[0], SOV_ARM[0] * l, SOV_ARM[1] + 60. * (1. - l), lyft(RIGG_ARM[0].1) + SOV_ARM[2] * l, 1.); }
         let upp = kl(0., 1., (v - UT.0) / (UT.1 - UT.0));
         handled[i] = if p.ligg != 0. || b.hall[i] != 0. || p.rack[i] != 0. { 0. } else if b.gang > 0. { 9. * b.sving }
@@ -265,11 +324,14 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak) -
         let ankel = if p.ligg != 0. || sitter > 0. { SOV_ANKEL * l } else { kl(-32., 32., -(lar + kna + lutning) * (1. - lyfts) + g * 14. * lyfts) };
         led(ctx, ["leg-l", "leg-r"][i], m, (RIGG_BEN[i].0, 0.), 0., &[(mix(kna, SOV_KNA[i], l), KNA), (ankel, ANKEL)])
     };
+    // benen framför kroppen (benFram, rita_med)
+    let ben_fram = pa && b.ben_fram > 0.5;
+    let ben_vid = |i: usize, fram: bool| -> Svgr<'a> { if ben_fram == fram { ben(i) } else { Svgr::empty() } };
 
     // kroppen och ansiktet
     let kropp = mul(flytt(0., sank), kring(skala(sx, sy), 512., FOTTER));
     let sk = b.skak[0];
-    let drag = kedja(&[flytt(24. * sk, 0.), kring(vrid(3. * sk), 512., 430.), flytt(36. * r, 4. * a - 10. * u), kring(vrid(5. * r), 512., 430.),
+    let drag = kedja(&[flytt(24. * sk, 20. * nick), kring(vrid(3. * sk), 512., 430.), flytt(36. * r, 4. * a - 10. * u), kring(vrid(5. * r), 512., 430.),
         kring(skala(1. - 0.08 * a, 1.), 512., 430.), kring(vrid(SOV_ANSIKTE * l), 512., 430.)]);
 
     // saken i handen (sakRita): handen når den (rack), den följer handen (hall) och når munnen (sakMun)
@@ -302,33 +364,58 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak) -
         sak_bak = sak_svg(ctx, "bak", t, m, p.sak_bett, op.0);
         sak_fram = sak_svg(ctx, "fram", t, m, p.sak_bett, op.1);
     }
+    let (kropp_tr, drag_tr) = (ms(kropp), ms(drag));
+    let mut arm_tr = [ms(arm_m[0]), ms(arm_m[1])];
+    let [hand_bak, hand_fram, hand_over] = match med {
+        Some((mp, till)) => delar::sak(ctx, "ella", till.sak, mp, &HAND_SAK, FOTTER, &ms(figuren), &kropp_tr, &drag_tr, &mut arm_tr, &mut arm_op),
+        None => [Svgr::empty(), Svgr::empty(), Svgr::empty()],
+    };
+    let arm2 = |i: usize| -> Svgr<'a> {
+        if arm2_op[i] == 0. { return Svgr::empty(); }
+        led(ctx, ["arm-l", "arm-r"][i], arm2_m[i], RIGG_ARM[i], 54. * sg(i), &[(handled[i], HANDLED)])
+    };
     let arm = |i: usize, j: usize| -> Svgr<'a> {
         if arm_op[i][j] == 0. { return Svgr::empty(); }
         let namn = [["arm-l", "arm-l-fram", "arm-l-klapp"], ["arm-r", "arm-r-fram", "arm-r-klapp"]][i][j];
-        fframes::svgr!(<g opacity={arm_op[i][j]}>{led(ctx, namn, arm_m[i], RIGG_ARM[i], 54. * sg(i), &[(handled[i], HANDLED)])}</g>)
+        if !pa { return fframes::svgr!(<g opacity={arm_op[i][j]}>{led(ctx, namn, arm_m[i], RIGG_ARM[i], 54. * sg(i), &[(handled[i], HANDLED)])}</g>); }
+        // rita_med: saken kan ha skjutit armen (arm_tr)
+        fframes::svgr!(<g opacity={arm_op[i][j]} transform={arm_tr[i].clone()}>{led(ctx, namn, EN, RIGG_ARM[i], 54. * sg(i), &[(handled[i], HANDLED)])}</g>)
     };
 
     // ögonen: öppet öga (kläms ihop) eller båge, bytet är hårt vid 0,5
+    let kw = if pa { kl(0., 1., f.kawaii) } else { 0. };
+    let os = mix2([1., 1.], [1.4, 1.5], kw);
     let ogon: Vec<Svgr<'a>> = (0..2).map(|i| {
-        let (x, y) = (OGON[i].0, OGON[i].1 + f.ogon_y - 4. * u);
+        let [ox, oy] = mix2([OGON[i].0, OGON[i].1], KAWAII_OGON[i], kw);
+        let (x, y) = (ox, oy + f.ogon_y - 4. * u);
         let stang = f.glad[i].max(f.sov);
         let oga = if stang < 0.5 {
             let ly = -26. + f.lock[i] * 40.;
             let w = 17. * (1. - (ly / 25.).powi(2)).max(0.).sqrt();
             let id = format!("ella-lock-{i}");
             let url = format!("url(#{id})");
-            fframes::svgr!(<g transform={format!("translate({} {}) scale({} {})", x + f.titt[0], y + f.titt[1], f.ogon_s[0], f.ogon_s[1] * (1. - stang))}>
+            let glans: Svgr<'a> = if !pa { fframes::svgr!(<circle cx="-6" cy="-10" r="6" fill="#fff" />) } else {
+                // kawaii: glansen tonar över till två glanspunkter
+                fframes::svgr!(<g><circle cx="-6" cy="-10" r="6" fill="#fff" opacity={1. - kw} />
+                    <g opacity={kw}><circle cx="-5.3" cy="-9.9" r="7" fill="#fff" /><circle cx="5.6" cy="9.4" r="2.5" fill="#fff" /></g></g>)
+            };
+            fframes::svgr!(<g transform={format!("translate({} {}) scale({} {})", x + f.titt[0], y + f.titt[1], f.ogon_s[0] * os[0], f.ogon_s[1] * os[1] * (1. - stang))}>
                 <clipPath id={id}><path d={format!("M-40 {ly} H{} Q0 {} {w} {ly} H40 V60 H-40Z", -w, ly + 8.)} /></clipPath>
-                <g clip-path={url}><ellipse rx="18" ry="26" fill={LINJE} /><circle cx="-6" cy="-10" r="6" fill="#fff" /></g>
+                <g clip-path={url}><ellipse rx="18" ry="26" fill={LINJE} />{glans}</g>
                 <path d={format!("M{} {ly} Q0 {} {w} {ly}", -w, ly + 8.)} fill="none" stroke={LINJE} stroke-width="6" stroke-linecap="round" opacity={(f.lock[i] * 8.).min(1.)} /></g>)
         } else {
             let (d, w) = if f.sov >= f.glad[i] { ("M-19 -2 Q0 14 19 -2", 6.) } else { ("M-20 6 Q0 -18 20 6", 7.) };
-            fframes::svgr!(<path d={d} transform={format!("translate({x} {y})")} fill="none" stroke={LINJE} stroke-width={w} stroke-linecap="round" />)
+            let tr = if !pa { format!("translate({x} {y})") } else {
+                let sk = if f.sov >= f.glad[i] { [1. + 0.3 * kw, 1. + 0.15 * kw] } else { [1. + 0.25 * kw; 2] };
+                format!("translate({x} {y}) scale({} {})", sk[0], sk[1])
+            };
+            fframes::svgr!(<path d={d} transform={tr} fill="none" stroke={LINJE} stroke-width={w} stroke-linecap="round" />)
         };
-        let bryn = format!("translate({} {}) rotate({})", x + f.titt[0], y + 0.5 * f.titt[1] - 52. - 30. * (f.ogon_s[1] - 1.) + f.bryn_y[i], -sg(i) * (f.bryn_v + f.bryn_v2[i]));
+        let bryn = format!("translate({} {}) rotate({})", x + f.titt[0], y + 0.5 * f.titt[1] - 52. - 30. * (f.ogon_s[1] * os[1] - 1.) + f.bryn_y[i], -sg(i) * (f.bryn_v + f.bryn_v2[i]));
         fframes::svgr!(<g>{oga}<path d="M-16 3 Q0 -6 16 3" transform={bryn} fill="none" stroke={LINJE} stroke-width="6" stroke-linecap="round" opacity={f.bryn} /></g>)
     }).collect();
-    let kinder: Vec<Svgr<'a>> = KINDER.iter().map(|&(x, y)| fframes::svgr!(<ellipse cx={x} cy={y} rx="34" ry="22" fill="#e8876f" opacity={f.kind} />)).collect();
+    let kinder: Vec<Svgr<'a>> = (0..2).map(|i| { let [x, y] = mix2([KINDER[i].0, KINDER[i].1], KAWAII_KINDER[i], kw);
+        fframes::svgr!(<ellipse cx={x} cy={y} rx="34" ry="22" fill="#e8876f" opacity={f.kind} />) }).collect();
 
     // munnen: leendet (försvinner när munnen öppnas) och den öppna munnen
     let (cx, le) = (510. + f.le_x, f.le);
@@ -342,21 +429,43 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak) -
     let (vx, hx, topp) = (cx - rx, cx + rx, my - h * (1. - platt));
     let mun_d = format!("M{vx} {my} C{vx} {topp} {hx} {topp} {hx} {my} C{hx} {} {vx} {} {vx} {my}Z", my + h, my + h);
 
-    fframes::svgr!(<g>
-        <ellipse cx={512. + b.x} cy={FOTTER - 18.} rx={skugga_rx} ry="34" fill="#000" opacity={skugga_op} transform={format!("translate(0 {skugga_y})")} />
-        <g transform={ms(figuren)}>
-            {bild(ctx, "tail", svans)}{horn(0)}{horn(1)}{ora(0)}{ora(1)}{ben(0)}{ben(1)}
-            {sak_bak}{arm(0, 0)}{arm(1, 0)}
+    // delarna (rita_med): tandmunnen, borsten, tårarna, tungan och klappgnistan
+    let mun = [rx, ry, platt, my];
+    let munfarg = if pa { delar::mun_farg(f, MUNRGB) } else { "#7a2a1c".to_string() };
+    let tandmun = if pa { delar::tandmun("ella", f, cx, mun, &mun_d, Some("#b8545e"), [Tand::Rund; 4]) } else { Svgr::empty() };
+    let borsten = match med { Some((mp, _)) => delar::borste(ctx, &BORSTE, mp, grepp, mal), None => Svgr::empty() };
+    let kanslor = if pa {
+        // leendets ruta (för tungan när munnen är stängd): mittbågen går från ev + gi till eh + gi, kontrollen i ly
+        let (y0, y2) = (ev + gi, eh + gi);
+        let bage = |t: f64| y0 * (1. - t) * (1. - t) + 2. * ly * t * (1. - t) + y2 * t * t;
+        let n = y0 - 2. * ly + y2;
+        let ys = [ev - 1.2 * gi, eh - 1.2 * gi, y0, y2, bage(if n != 0. { kl(0., 1., (y0 - ly) / n) } else { 0. })];
+        let le_y = (ys.iter().cloned().fold(f64::MAX, f64::min) + ys.iter().cloned().fold(f64::MIN, f64::max)) / 2.;
+        let par2 = |p: [P2; 2]| p.map(|(x, y)| [x, y]);
+        delar::kanslor(f, par2(OGON), par2(KINDER), 25., delar::tunga(f, delar::mun_punkt(cx, mun, le_y, w + gi)))
+    } else { Svgr::empty() };
+    let gnistor = if pa { v2::gnistor(b.gnista, (RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + b.arm_y - 32., [50., 22.]) } else { vec![] };
+
+    let skugga = fframes::svgr!(<ellipse cx={512. + b.x} cy={FOTTER - 18.} rx={skugga_rx} ry="34" fill="#000" opacity={skugga_op} transform={format!("translate(0 {skugga_y})")} />);
+    let figur = fframes::svgr!(<g transform={ms(figuren)}>
+            {bild(ctx, "tail", svans)}{horn(0)}{horn(1)}{ora(0)}{ora(1)}{ben_vid(0, false)}{ben_vid(1, false)}
+            {arm2(0)}{arm2(1)}
+            {sak_bak}{hand_bak}{arm(0, 0)}{arm(1, 0)}
             <g transform={ms(kropp)}>
                 {bild(ctx, "body-tom", EN)}
                 <g transform={ms(drag)}>
                     {bild(ctx, "nos", EN)}{kinder}{ogon}
-                    <path d={mun_d} fill="#7a2a1c" />
+                    <path d={mun_d.clone()} fill={munfarg} />
+                    {tandmun}
                     <path d={le_d} fill="none" stroke={MUNLINJE} stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity={f.streck * (1. - kl(0., 1., (rx - 4.) / 10.))} />
                     <ellipse cx="476" cy="436" rx="11" ry="13" fill="#4a2c20" /><ellipse cx="542" cy="436" rx="11" ry="13" fill="#4a2c20" />
+                    {kanslor}
                 </g>
             </g>
-            {sak_fram}{arm(0, 1)}{arm(1, 1)}{arm(0, 2)}{arm(1, 2)}
-        </g>
-    </g>)
+            {borsten}{ben_vid(0, true)}{ben_vid(1, true)}
+            {sak_fram}{hand_fram}{arm(0, 1)}{arm(1, 1)}{arm(0, 2)}{arm(1, 2)}
+            {gnistor}
+            {hand_over}
+        </g>);
+    (skugga, figur)
 }

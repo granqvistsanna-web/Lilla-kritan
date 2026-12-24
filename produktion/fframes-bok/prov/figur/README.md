@@ -29,7 +29,7 @@ Godkänt: **varje fall under 0,5 av 255** i medelfel **och under 34 lokalt** (`j
   är godkänt och vart åttonde. **Titta på de bilderna** när ett fall skiljer: skillnaden visar vilken del som ligger fel.
 - Fall märkta `utanför: …` använder något som ingen Rust-modul har än (`sovbild`, `jord`, `kast`, `hog`: listan `UTANFOR` i
   `figur.html`). De räknas inte, men får inte krascha. Fall med tandmun, tårar, borste, sak i handen, ligga och golv **räknas**:
-  de går inte igenom förrän modulen har kopplat in delarna (nedan). Kläderna finns inte i Rust än.
+  de går inte igenom förrän modulen har kopplat in delarna (nedan). Kläderna (bara kaninen) räknas också.
 
 ## Så skrivs en modul
 
@@ -70,6 +70,7 @@ Exemplet är `src/v2/alma.rs`: gör likadant. Koppla bara in det figurens JS-`ri
 | `borsteBild` + `borsteRita` | `borste(ctx, &BORSTE, p, grepp, mal)` (borsten och bubblorna) | där `${borsteBild(…)}` står (Alma: efter `.kropp`, före benen framför) | som ovan |
 | `kansloRita(fig, f)` | `kanslor(f, OGON, KINDER, ogon_ry, tunga)` | sist i `.drag` | `ogon_ry` = `KANSLOR.ogonRy`, annars `OGONR[1]`, annars 25. `tunga` är modulens egen tunga (`Svgr::empty()` utan); `KANSLOR` `tungaB`/`tungaL` hör till den |
 | `sakIn` + `sakRita` | `sak(ctx, namn, till.sak, p, &HAND, FOTTER, &figuren, &kropp_tr, &drag_tr, &mut arm_tr, &mut arm_op)` → `[bak, fram, over]` | anropas efter armslingan och **före** armarna ritas. `bak` före armarna bakom kroppen, `fram` efter benen framför och före `-fram`-armarna, `over` sist i figuren (efter gnistan) | `HAND` = `Hand { l, r, mun, kant }` ur `const HAND` |
+| `kladIn` + `kladRita` | `klad_troja(ctx, namn, till.klad, p, HAND.kant, kroppsbilden)`, `klad_arm(ctx, namn, klad, p, &HAND, i, j, armbilden, &arm_tr[i], arm_op[i][j])`, `klad_ben(ctx, namn, klad, p, HAND.kant, i, &benets_transform)` | tröjan sist i `.kropp`, ärmen direkt efter varje armkopia (inte `arm-x2`), stöveln direkt efter den synliga benkopian | `Klader` = `PROVKLADER` i `uttryck.html` (bara kaninen, `kanel.rs`) |
 
 - `sak()` vill ha armarna som `arm_tr: [String; 2]` (samma transform för `.arm-x`, `-fram` och `-klapp`) och
   `arm_op: [[f64; 3]; 2]` (bak, fram, klapp): den flyttar armen och byter kopia. `drag_tr` ska ha `huvud()`:s förskjutning med, och

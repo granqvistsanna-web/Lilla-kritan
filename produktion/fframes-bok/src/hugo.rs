@@ -5,9 +5,11 @@
 //! armen ligger framför kroppen) och gången (gang, sving) med bakre armen framför kroppen.
 //! Det som aldrig syns i bokavsnitten är utelämnat: skuggan (figurKort döljer den), tandmunnen (tand, tunga, glimt, munkant:
 //! uttrycken gapar och flinar), tungan och tårarna (kansloRita), ligga/golv (kroppRita), sakerna (sakRita) och kläderna i motorn.
+//! `rita_med` ritar däremot delarna ur v2/delar.rs (tandmunnen, tungan och tårarna, ligga/golv, saker i handen).
 //! Avsnittets egna saker läggs in genom `Tillagg`: Plats::SistIKropp är JS:s G.querySelector('.kropp').insertAdjacentHTML('beforeend', …)
 //! (091:s bygghjälm), Ben och Arm som i disa.rs.
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
+use crate::v2::{self, delar::{self, Tand}};
 use fframes::{FFramesContext, Svgr};
 
 /// #kort:s viewBox i uppslag.js (VB)
@@ -38,6 +40,11 @@ const MUNLINJE: &str = "#3a2a22";
 const MUNFARG: &str = "#7a2a1c";
 const KIND: &str = "#ec8f96";
 
+// RORELSE.lagga.kropp, HAND och MUNFARG som tal (rita_med)
+const KROPP: [f64; 4] = [510., 520., 288., 314.];
+const HAND: delar::Hand = delar::Hand { l: [165., 622.], r: [853., 618.], mun: [512., 458.], kant: 10. };
+const MUNRGB: [f64; 3] = [122., 42., 28.];
+
 /// Platserna där avsnittet kan lägga sina egna saker: sist i kroppens grupp (efter ansiktet, inom kroppens transform),
 /// i benets grupp och i armens grupp. i: 0 vänster, 1 höger. Arm: alla armkopiorna får samma sak.
 #[derive(Clone, Copy)]
@@ -51,6 +58,19 @@ fn f1(x: f64) -> String { format!("{:.3}", x) }
 /// Figurens SVG i #kort:s viewBox. s: px i bild per riggpixel (vita kanten KANT px och boilen 2,5 px i bild räknas mot den, som
 /// figurKort.textur), t: sekunder (brusbilden byts 6 gånger/s).
 pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>) -> Svgr<'a> {
+    inre(ctx, f, p, s, t, tl, VB, None)
+}
+
+/// Figuren med de delade delarna, utan avsnittets egna tillägg
+pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: v2::Vb, till: &v2::Tillagg<'_>) -> Svgr<'a> {
+    let lagg = |_: Plats| -> Svgr<'a> { Svgr::empty() };
+    inre(ctx, f, p, s, t, &Tillagg { lagg: &lagg, byt_ben: [false; 2] }, vb, Some(till))
+}
+
+/// med: Some slår på delarna i v2/delar.rs (rita_med, med v2:s vita kant och filterruta); None ritar som förut
+#[allow(clippy::too_many_arguments)]
+fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, tl: &Tillagg<'_, 'a>, vb: v2::Vb, med: Option<&v2::Tillagg<'_>>) -> Svgr<'a> {
+    let pa = med.is_some();
     let tillagg = tl.lagg;
     let bild = |namn: &str, transform: String| -> Svgr<'a> {
         match ctx.get_image(&format!("hugo-{namn}.png")) {
@@ -71,7 +91,8 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let huvud_drag = if sk != 0. || ni != 0. { format!("translate({} {}) rotate({} 512 430) ", f1(24. * sk), f1(20. * ni), f1(3. * sk)) } else { String::new() };
     let huvud_ora = if skl != 0. || nil != 0. { format!("translate({} {}) ", f1(10. * skl), f1(8. * nil)) } else { String::new() };
     let boj = if p.boj != 0. { format!(" translate(512 {FOTTER}) skewX({}) translate(-512 {})", f1(-p.boj), -FOTTER) } else { String::new() };
-    let figuren = format!("translate({} {}) rotate({} 512 {FOTTER}){boj}", f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
+    let golv = if pa { delar::kropp(f, p, KROPP, FOTTER) } else { String::new() };
+    let figuren = format!("{golv}translate({} {}) rotate({} 512 {FOTTER}){boj}", f1(p.x), f1(p.lyft), f1(f.luta + p.luta + 2. * r));
     let kropp_tr = format!("translate(0 {}) translate(512 {FOTTER}) scale({} {}) translate(-512 {})", f1(sank), f1(sx), f1(sy), -FOTTER);
 
     // hängöronen: vrids bara kring basen, små utslag (ORONS), högst ±ORONMAX, och lutar lite med riktningen
@@ -115,11 +136,6 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         for j in 0..3 { arm_op[i][j] = if vis == j { syns } else { 0. }; }
         arm2_op[i] = if nara(i) && aa > 0. { 1. } else { 0. };
     }
-    let arm = |i: usize, fil: &str, tr: &String, op: f64| -> Svgr<'a> {
-        if op == 0. { return Svgr::empty(); }
-        let im = bild(fil, String::new());
-        fframes::svgr!(<g transform={tr.clone()}>{im}{tillagg(Plats::Arm(i))}</g>)
-    };
     let al = |i: usize| if i == 1 { "arm-r" } else { "arm-l" };
 
     // benen: bakom kroppen, eller framför (benFram)
@@ -134,6 +150,17 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     // hela ansiktet (nosfläcken, nosen, kinderna, ögonen, munnen) glider med riktningen och blicken
     let (fx, fy) = (36. * r, 4. * a - 10. * u);
     let drag_tr = format!("{huvud_drag}translate({} {}) rotate({} 512 450) translate(512 450) scale({} 1) translate(-512 -450)", f1(fx), f1(fy), f1(5. * r), f1(1. - 0.08 * a));
+
+    // saken i handen (rita_med): kan flytta armen och byta dess kopia, så den räknas före armarna ritas
+    let [hand_bak, hand_fram, hand_over] = match med {
+        Some(m) => delar::sak(ctx, "hugo", m.sak, p, &HAND, FOTTER, &figuren, &kropp_tr, &drag_tr, &mut arm_tr, &mut arm_op),
+        None => [Svgr::empty(), Svgr::empty(), Svgr::empty()],
+    };
+    let arm = |i: usize, fil: &str, tr: &String, op: f64| -> Svgr<'a> {
+        if op == 0. { return Svgr::empty(); }
+        let im = bild(fil, String::new());
+        fframes::svgr!(<g transform={tr.clone()} opacity={op}>{im}{tillagg(Plats::Arm(i))}</g>)
+    };
 
     // ögonen: kawaii blandar mot de stora ögonen, glansen tonar över till två glanspunkter
     let kw = f.kawaii;
@@ -182,6 +209,18 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         f1(cx + rx), f1(my + h), f1(cx - rx), f1(my + h), f1(cx - rx), f1(my));
     let nos_d = format!("M512 438 L{} {}", f1(cx), f1(my - 0.75 * topp + (452. - (my - 0.75 * topp)) * f.streck));
 
+    let mun = [rx, ry, d, my];
+    let munfarg = if pa { delar::mun_farg(f, MUNRGB) } else { MUNFARG.to_string() };
+    let tandmun = if pa { delar::tandmun("hugo", f, cx, mun, &mun_d, Some("#a33b45"), [Tand::Rund; 4]) } else { Svgr::empty() };
+    let kanslor = if pa {
+        // leendets ruta (för tungan när munnen är stängd): bågens y går från ey till 452, kontrollen i cy
+        let (a0, c) = (ey - 452., cy - 452.);
+        let y = |t: f64| a0 * (1. - t) * (1. - t) + 2. * c * t * (1. - t);
+        let ys = [a0, 0., y(if a0 != 2. * c { kl(0., 1., (a0 - c) / (a0 - 2. * c)) } else { 0. })];
+        let le_y = 452. + (ys.iter().cloned().fold(f64::MAX, f64::min) + ys.iter().cloned().fold(f64::MIN, f64::max)) / 2.;
+        delar::kanslor(f, OGON, KINDER, 25., delar::tunga(f, delar::mun_punkt(cx, mun, le_y, 30. * b)))
+    } else { Svgr::empty() };
+
     // klappgnistan: fyra korta kritstreck ut från händerna där de möts, i 0,25 s efter varje klapp
     let gn = p.gnista;
     let gnistor: Vec<Svgr<'a>> = if gn > 0. && gn < 1. {
@@ -196,6 +235,40 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
              fframes::svgr!(<path d={dd} fill="none" stroke="#7a4a32" stroke-width="9" stroke-linecap="round" opacity={op} />)]
         }).collect()
     } else { vec![] };
+
+    let innehall = fframes::svgr!(<g transform={figuren}>
+            {ben(0, false)}{ben(1, false)}
+            {arm(0, "arm-l", &arm2_tr[0], arm2_op[0])}{arm(1, "arm-r", &arm2_tr[1], arm2_op[1])}
+            {hand_bak}
+            {arm(0, al(0), &arm_tr[0], arm_op[0][0])}{arm(1, al(1), &arm_tr[1], arm_op[1][0])}
+            <g transform={kropp_tr}>
+                {bild("tail", del(RIGG_SVANS, p.svans, 0., 0., [1., 1.], true))}
+                {bild("body-tom", String::new())}
+                {ora(0)}{ora(1)}
+                <g transform={drag_tr}>
+                    {bild("nos", String::new())}
+                    <ellipse cx="512" cy="424" rx="22" ry="14" fill={LINJE} />
+                    <ellipse cx="505" cy="419" rx="6" ry="3.5" fill="#fff" opacity="0.8" />
+                    {kinder}
+                    {ogon}
+                    <path d={mun_d.clone()} fill={munfarg} />
+                    {tandmun}
+                    <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round">
+                        <path d={nos_d} />
+                        <path d={le_d} opacity={le_op} />
+                    </g>
+                    {kanslor}
+                </g>
+                {tillagg(Plats::SistIKropp)}
+            </g>
+            {ben(0, true)}{ben(1, true)}
+            {hand_fram}
+            {arm(0, "arm-l-fram", &arm_tr[0], arm_op[0][1])}{arm(1, "arm-r-fram", &arm_tr[1], arm_op[1][1])}
+            {arm(0, "arm-l-klapp", &arm_tr[0], arm_op[0][2])}{arm(1, "arm-r-klapp", &arm_tr[1], arm_op[1][2])}
+            {gnistor}
+            {hand_over}
+        </g>);
+    if pa { return v2::ram("hugo", vb, s, t, innehall); }
 
     // vita kanten (verktyg/kant.js, grundkanten KANT px i bild) och line boil (2,5 px i bild, ny brusbild 6 gånger/s), som figurKort.textur
     let ru = KANT / s;
@@ -216,32 +289,6 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 <feMerge><feMergeNode in="vit" /><feMergeNode in="SourceGraphic" /></feMerge>
             </filter>
         </defs>
-        <g filter="url(#hugo-boil)"><g filter="url(#hugo-kant)"><g transform={figuren}>
-            {ben(0, false)}{ben(1, false)}
-            {arm(0, "arm-l", &arm2_tr[0], arm2_op[0])}{arm(1, "arm-r", &arm2_tr[1], arm2_op[1])}
-            {arm(0, al(0), &arm_tr[0], arm_op[0][0])}{arm(1, al(1), &arm_tr[1], arm_op[1][0])}
-            <g transform={kropp_tr}>
-                {bild("tail", del(RIGG_SVANS, p.svans, 0., 0., [1., 1.], true))}
-                {bild("body-tom", String::new())}
-                {ora(0)}{ora(1)}
-                <g transform={drag_tr}>
-                    {bild("nos", String::new())}
-                    <ellipse cx="512" cy="424" rx="22" ry="14" fill={LINJE} />
-                    <ellipse cx="505" cy="419" rx="6" ry="3.5" fill="#fff" opacity="0.8" />
-                    {kinder}
-                    {ogon}
-                    <path d={mun_d} fill={MUNFARG} />
-                    <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round">
-                        <path d={nos_d} />
-                        <path d={le_d} opacity={le_op} />
-                    </g>
-                </g>
-                {tillagg(Plats::SistIKropp)}
-            </g>
-            {ben(0, true)}{ben(1, true)}
-            {arm(0, "arm-l-fram", &arm_tr[0], arm_op[0][1])}{arm(1, "arm-r-fram", &arm_tr[1], arm_op[1][1])}
-            {arm(0, "arm-l-klapp", &arm_tr[0], arm_op[0][2])}{arm(1, "arm-r-klapp", &arm_tr[1], arm_op[1][2])}
-            {gnistor}
-        </g></g></g>
+        <g filter="url(#hugo-boil)"><g filter="url(#hugo-kant)">{innehall}</g></g>
     </svg>)
 }

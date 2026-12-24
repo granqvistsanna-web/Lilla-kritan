@@ -8,7 +8,7 @@
 //! `pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb) -> Svgr<'a>`.
 //! Bilderna heter som i JS (rut-body-tom.png …) och läggs i avsnittets media/. Riggprovet för alla: prov/figur/ (prov.sh <mapp> <feature>).
 //! Delarna som flera figurer delar (ligga/golv, tandmunnen, tandborsten, tårarna, saker i handen) ligger i delar.rs; en modul säger själv
-//! överst vad den utelämnar. Skuggan och kläderna är utelämnade i alla.
+//! överst vad den utelämnar. Skuggan är utelämnad i alla; kläderna (delar.rs) ritas bara av kaninens rita_med.
 pub mod delar;
 pub use delar::Tillagg;
 
@@ -93,6 +93,13 @@ pub fn ram<'a>(namn: &str, vb: Vb, s: f64, t: f64, innehall: Svgr<'a>) -> Svgr<'
 #[allow(unused_variables, clippy::too_many_arguments)]
 pub fn rita_med<'a>(mapp: &str, ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb, till: &Tillagg<'_>) -> Option<Svgr<'a>> {
     match mapp {
+        "lammet-ludde" => Some(crate::ludde::rita_med(ctx, f, p, s, t, vb, till)),
+        "hunden-hugo" => Some(crate::hugo::rita_med(ctx, f, p, s, t, vb, till)),
+        "dinon-disa" => Some(crate::disa::rita_med(ctx, f, p, s, t, vb, till)),
+        "kaninen-kanel" => Some(crate::kanel::rita_med(ctx, f, p, s, t, vb, till)),
+        "algen-ella" => Some(crate::ella::rita_med(ctx, f, p, s, t, vb, till)),
+        "elefanten-elsa" => Some(crate::elsa::rita_med(ctx, f, p, s, t, vb, till)),
+        "kycklingen-pip" => Some(crate::pip::rita_med(ctx, f, p, s, t, vb, till)),
         #[cfg(feature = "alma")]
         "alpackan-alma" => Some(alma::rita_med(ctx, f, p, s, t, vb, till)),
         #[cfg(feature = "bulle")]
@@ -130,6 +137,12 @@ macro_rules! figurer {
         pub fn rigg(mapp: &str) -> Option<Rigg> {
             match mapp {
                 "lammet-ludde" => Some(Rigg::ludde()),
+                "hunden-hugo" => Some(Rigg::hugo()),
+                "dinon-disa" => Some(Rigg::disa()),
+                "kaninen-kanel" => Some(Rigg::kanel()),
+                "algen-ella" => Some(Rigg::ella()),
+                "elefanten-elsa" => Some(Rigg::elsa()),
+                "kycklingen-pip" => Some(Rigg::pip()),
                 $(#[cfg(feature = $feat)] $mapp => Some(Rigg::ny(include_str!(concat!("../../figurer/", $mapp, ".json")), $modul::BLINK)),)*
                 _ => None,
             }

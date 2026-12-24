@@ -1,6 +1,7 @@
 //! Delarna som alla v2-figurer delar, rad för rad ur verktyg/rigg-motor.js: ligga/golv (kroppRita), tandmunnen (tandmun,
 //! tandmunRita), tandborsten (borsteBild, borstMal, borstGrepp, borstArm, borsteRita), tårarna (kansloRita) och saker i handen
-//! (sakIn, handPunkt, sakRita). Kläderna (kladIn, kladRita, klaDel) finns inte här än. Figurens egna tal ges som argument.
+//! (sakIn, handPunkt, sakRita) och kläderna (kladIn, kladRita). klaDel (rörelsen) finns inte: posen kommer färdig. Figurens
+//! egna tal ges som argument.
 //! Allt är avstängt när dess nycklar är 0 eller saknas. Så kopplas de in: prov/figur/README.md och alma.rs.
 use super::{f1, par, tal};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2, mjuk};
@@ -20,7 +21,7 @@ pub struct Matris(pub [f64; 6]);
 
 impl Matris {
     pub const ETT: Self = Self([1., 0., 0., 1., 0., 0.]);
-    /// en transform-sträng som modulen själv byggt: translate, rotate(a [cx cy]), scale, skewX
+    /// en transform-sträng som modulen själv byggt: translate, rotate(a [cx cy]), scale, skewX, matrix
     pub fn las(s: &str) -> Self {
         let mut m = Self::ETT;
         for bit in s.split(')') {
@@ -35,6 +36,7 @@ impl Matris {
                     let (x, y) = (g(1, 0.), g(2, 0.));
                     Self([c, s, -s, c, x - c * x + s * y, y - s * x - c * y])
                 }
+                "matrix" => Self([g(0, 1.), g(1, 0.), g(2, 0.), g(3, 1.), g(4, 0.), g(5, 0.)]),
                 "skewX" => Self([1., 0., g(0, 0.).to_radians().tan(), 1., 0., 0.]),
                 _ => Self::ETT,
             };
@@ -309,7 +311,7 @@ pub struct Sak {
 
 /// det en figur kan få utöver ansikte och pose
 #[derive(Clone, Copy, Default)]
-pub struct Tillagg<'t> { pub sak: Option<&'t Sak> }
+pub struct Tillagg<'t> { pub sak: Option<&'t Sak>, pub klad: Option<&'t Klader> }
 
 /// figurens HAND i uttryck.html
 pub struct Hand { pub l: [f64; 2], pub r: [f64; 2], pub mun: [f64; 2], pub kant: f64 }
@@ -421,4 +423,98 @@ pub fn sak<'a>(ctx: &FFramesContext<'a, '_>, namn: &str, sak: Option<&Sak>, p: &
             <g filter={url}>{ting}</g>
         </g>)
     })
+}
+
+// ---------- Kläderna (kladIn, kladRita) ----------
+
+/// PROVKLADER.troja: tröjan ritad i kod
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Troja { pub farg: String, pub mork: String, pub hals: f64, pub fall: f64, pub topp: f64, pub hand: f64 }
+
+/// PROVKLADER.stovlar: två urklipp [vänster, höger] ur media
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Stovlar { pub fil: [String; 2], pub w: f64, pub h: f64, pub fot: [f64; 2], pub skala: f64, pub spegel: [bool; 2], pub ben: [[f64; 2]; 2], pub golv: [[f64; 2]; 2] }
+
+/// figurens kläder (kladIn). Posens troja 0–1 och stovlar [v, h] 0–1 flyttar dem.
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Klader { pub troja: Option<Troja>, pub stovlar: Option<Stovlar> }
+
+/// den vita kanten runt ett plagg (kant i kladIn)
+fn klad_kant<'a>(id: String, r: f64) -> Svgr<'a> {
+    fframes::svgr!(<filter id={id} x="-0.5" y="-0.5" width="2" height="2">
+        <feMorphology in="SourceAlpha" operator="dilate" radius={r} result="d" /><feFlood flood-color="#fff" /><feComposite in2="d" operator="in" />
+        <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>)
+}
+
+/// masken i en bilds form, krympt r px (innanför den vita kanten). Görs vit, så att alfa och ljushet ger samma mask.
+fn klad_mask<'a>(ctx: &FFramesContext<'a, '_>, id: &str, fil: &str, r: f64) -> Svgr<'a> {
+    let Some(im) = ctx.get_image(fil) else { return Svgr::empty() };
+    let (f, m) = (format!("{id}-krymp"), id.to_string());
+    let url = format!("url(#{f})");
+    fframes::svgr!(<g><filter id={f}><feMorphology operator="erode" radius={r} />
+            <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" /></filter>
+        <mask id={m} maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><image href={im.href()} width="1024" height="1024" filter={url} /></mask></g>)
+}
+
+/// tröjan på kroppen: sist i .kropp. kant = HAND.kant, kropp_fil = kroppsbilden.
+pub fn klad_troja<'a>(ctx: &FFramesContext<'a, '_>, namn: &str, k: Option<&Klader>, p: &Pose, kant: f64, kropp_fil: &str) -> Svgr<'a> {
+    let Some(t) = k.and_then(|k| k.troja.as_ref()) else { return Svgr::empty() };
+    let dy = -(1. - mjuk(kl(0., 1., tal(&p.ovrigt, "troja")))) * (t.fall - t.topp);
+    // halsen en mjuk båge (lägst i mitten), resår i halsen och fållen, några stickade ränder
+    let hals = format!("M0 {} Q512 {} 1024 {}", t.hals - 30., t.hals + 50., t.hals - 30.);
+    let form = format!("{hals} V{} H0Z", t.fall);
+    let ranna: Vec<Svgr<'a>> = [380, 450, 512, 574, 644].iter().map(|x| {
+        let d = format!("M{x} {} V{}", t.hals + 40., t.fall - 40.);
+        fframes::svgr!(<path d={d} stroke={t.mork.clone()} stroke-width="5" opacity="0.35" />)
+    }).collect();
+    let (mask, ram, klipp) = (format!("{namn}-klad-kropp"), format!("{namn}-klad-troja"), format!("{namn}-klad-form"));
+    let (mask_u, ram_u, klipp_u) = (format!("url(#{mask})"), format!("url(#{ram})"), format!("url(#{klipp})"));
+    fframes::svgr!(<g transform={format!("translate(0 {})", f1(dy))}>
+        {klad_mask(ctx, &mask, kropp_fil, kant)}{klad_kant(ram, kant)}
+        <clipPath id={klipp}><path d={form} /></clipPath>
+        <g filter={ram_u}><g mask={mask_u}><g clip-path={klipp_u}>
+            <rect width="1024" height="1024" fill={t.farg.clone()} />{ranna}<path d={hals} fill="none" stroke={t.mork.clone()} stroke-width="36" />
+            <rect y={t.fall - 30.} width="1024" height="30" fill={t.mork.clone()} />
+        </g></g></g>
+    </g>)
+}
+
+/// tröjans ärm på en armkopia: direkt efter armen, med dess transform och opacity. i: 0 vänster, 1 höger, j: kopian (unika id),
+/// fil: armkopians bild. Ingen vit kant: i kladIn har ärmens filter samma id som masken, så Chrome ritar den utan.
+#[allow(clippy::too_many_arguments)]
+pub fn klad_arm<'a>(ctx: &FFramesContext<'a, '_>, namn: &str, k: Option<&Klader>, p: &Pose, hand: &Hand, i: usize, j: usize, fil: &str, tr: &str, op: f64) -> Svgr<'a> {
+    let Some(t) = k.and_then(|k| k.troja.as_ref()) else { return Svgr::empty() };
+    // ärmarna tonar in när tröjan passerar axlarna
+    let o = mjuk(kl(0., 1., (tal(&p.ovrigt, "troja") - 0.72) / 0.18)) * op;
+    if o <= 0. { return Svgr::empty(); }
+    let [hx, hy] = if i == 1 { hand.r } else { hand.l };
+    let m = format!("{namn}-klad-arm{i}{j}");
+    let klipp = format!("{m}-c");
+    let (mask_u, klipp_u) = (format!("url(#{m})"), format!("url(#{klipp})"));
+    let r = t.hand;
+    let form = format!("M0 0H1024V1024H0Z M{} {hy} a{r} {r} 0 1 0 {} 0 a{r} {r} 0 1 0 {} 0Z", hx - r, 2. * r, -2. * r);
+    fframes::svgr!(<g transform={tr.to_string()} opacity={o}>
+        {klad_mask(ctx, &m, fil, hand.kant)}
+        <clipPath id={klipp}><path d={form} clip-rule="evenodd" /></clipPath>
+        <g clip-path={klipp_u}><g mask={mask_u}><rect width="1024" height="1024" fill={t.farg.clone()} /></g></g>
+    </g>)
+}
+
+/// stöveln vid ett ben: direkt efter den synliga benkopian. ben_tr = benets transform, i: 0 vänster, 1 höger.
+pub fn klad_ben<'a>(ctx: &FFramesContext<'a, '_>, namn: &str, k: Option<&Klader>, p: &Pose, kant: f64, i: usize, ben_tr: &str) -> Svgr<'a> {
+    let Some(s) = k.and_then(|k| k.stovlar.as_ref()) else { return Svgr::empty() };
+    let Some(im) = ctx.get_image(&s.fil[i]) else { return Svgr::empty() };
+    let u = kl(0., 1., par(&p.ovrigt, "stovlar")[i]);
+    let m = Matris::las(ben_tr);
+    // på foten: benets plats och vridning (stel); på golvet bredvid: rak, i figurens ruta; däremellan en låg båge
+    let (pt, [gx, gy]) = (m.punkt(s.ben[i]), s.golv[i]);
+    let (x, y, v) = (mix(gx, pt[0], mjuk(u)), mix(gy, pt[1], mjuk(u)) - 30. * (PI * u).sin(), mix(0., m.grader(), mjuk(u)));
+    let tr = format!("translate({} {}) rotate({}) scale({} {}) translate({} {})", f1(x), f1(y), f1(v), if s.spegel[i] { -s.skala } else { s.skala }, s.skala, -s.fot[0], -s.fot[1]);
+    let id = format!("{namn}-klad-s{i}");
+    let url = format!("url(#{id})");
+    fframes::svgr!(<g>{klad_kant(id, kant)}<g filter={url}><image href={im.href()} width={s.w} height={s.h} transform={tr} /></g></g>)
 }

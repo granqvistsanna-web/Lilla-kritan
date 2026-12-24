@@ -20,7 +20,7 @@ Sedan 2026-12-18 görs nya videor i fframes (Rust, GPU) i stället för three.js
 | `kamera` | vyerna, glid, push, hold, öppningen, slutet, skärpan per bildruta |
 | `bok` | pärmen och fallningen (korten upp och ner) |
 | `rigg`, `kanel` | riggmotorn och kaninen som SVG. Nya stilen (knän, platta fötter, mjuka öron och svans, nya miner): `kanel::rita_ny`, `folj` och `ny_uttryck`, med delarna ur `premium/cut-krita/` (092) |
-| `v2` | de övriga v2-figurerna som SVG, en modul per figur bakom en cargo-feature med modulens namn (`features = ["rut"]`): `v2::rita(mapp, …)`, `v2::rita_med(mapp, …, &Tillagg { sak, .. })` med en sak i handen, `v2::rigg(mapp)`. De äldre modulerna (`ludde`, `hugo`, `disa`, `elsa`, `pip`, `ella`) har egna filer och går också genom `v2::rita_med` |
+| `v2` | de övriga v2-figurerna som SVG, en modul per figur bakom en cargo-feature med modulens namn (`features = ["rut"]`): `v2::rita(mapp, …)`, `v2::rita_med(mapp, …, &Tillagg { sak, .. })` med en sak i handen, `v2::rigg(mapp)`. De äldre modulerna (`kanel`, `ludde`, `hugo`, `disa`, `elsa`, `pip`, `ella`) har egna filer; deras `rita` ritar som filmerna gjordes, och `rita_med` (också genom `v2::rita_med`) ritar som figurens sida med alla delar. Kaninens kläder skickas i `Tillagg.klad` |
 | `v2::delar` | motorns delade delar: ligga och golv (`kropp`), tandmunnen, tandborsten, tårarna (`kanslor`), saker i handen (`sak`) och kläderna. Så kopplas de in: `prov/figur/README.md` |
 | `kritan_ritar`, `klistermarke`, `fagel` | kritan ritar, siffrorna 1–3, fågeln |
 
