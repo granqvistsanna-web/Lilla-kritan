@@ -1,5 +1,5 @@
 {
- "at": 1798079653,
+ "at": 1798079655,
  "jobb": [
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh --en",
@@ -135,6 +135,12 @@
    "start": 1798079571,
    "slut": 1798079653,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/028-leoparden-bygger-i-sanden",
+   "vad": "render",
+   "koad": 1798079653,
+   "start": 1798079653
   }
  ]
 }
