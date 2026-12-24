@@ -450,9 +450,9 @@ How Do Carrots Grow? | Spring Story for Toddlers (5 min)
 Dig a hole, drop a seed, wait for the rain. See how a carrot grows with the little mouse, one small step at a time. A slow paced spring story in a pop-up book, good before you plant seeds together.
 ```
 
-## Vecka 8–10: 15 nya pins ur de mest sedda videorna (byggda 2026-12-24, väntar på Sanna)
+## Vecka 8–10: 15 nya pins ur de mest sedda videorna (gjorda och godkända av Sanna 2026-12-24)
 
-Sanna 24/12: *"plan more pinterest pins for tiny crayon, can be diffrent aspects of popular video"*. Samma dag: *"Build them"*. **De 13 stillbilderna (`pinterest/pin-37.png` … `pin-53.png`) och de 4 klippen (`pinterest/klipp/klipp-39.mp4`, `-43`, `-45`, `-49`) är gjorda och väntar på Sannas granskning. Inget är upplagt eller schemalagt på Pinterest.** Alla 17 på ett ark: `pinterest/pins-omgang-3.jpg`. Raderna ligger i `verktyg/pin.html` (PINS) och `pinterest/klipp.html` (KLIPP). Texterna är lästa mot de engelska manusen (`en/rost.txt`), kapitellistorna och undertexterna 24/12.
+Sanna 24/12: *"plan more pinterest pins for tiny crayon, can be diffrent aspects of popular video"*. Samma dag: *"Build them"*. **De 13 stillbilderna (`pinterest/pin-37.png` … `pin-53.png`) och de 4 klippen (`pinterest/klipp/klipp-39.mp4`, `-43`, `-45`, `-49`) är gjorda. Sanna godkände alla 17 den 24/12 (*"Approve all 17"*). Inget är upplagt eller schemalagt på Pinterest än:** kalendern släpper in 8/2 från den 10 januari, och pin 52 och 53 väntar tills deras videor är offentliga (10/1 och 12/1). Alla 17 på ett ark: `pinterest/pins-omgang-3.jpg`. Raderna ligger i `verktyg/pin.html` (PINS) och `pinterest/klipp.html` (KLIPP). Texterna är lästa mot de engelska manusen (`en/rost.txt`), kapitellistorna och undertexterna 24/12.
 
 Tanken: varje pin tar **en ny sida av en video som redan går bra**. En bokstav ur mixen, en lek, ett lärmoment (storlek, färger, räkna) eller en vardagssituation, med eget sökord och egen bild. Videorna är valda efter visningar den 24/12:
 
