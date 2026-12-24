@@ -1,5 +1,5 @@
 {
- "at": 1798119655,
+ "at": 1798119661,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -39,11 +39,6 @@
    "start": 1798118738,
    "slut": 1798118874,
    "kod": 1
-  },
-  {
-   "text": "film-ff2.sh",
-   "vad": "sätter ihop",
-   "koad": 1798115665
   },
   {
    "text": "produktion/da2/dinon-sitter-fast",
