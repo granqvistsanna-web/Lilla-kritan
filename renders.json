@@ -1,5 +1,5 @@
 {
- "at": 1798073759,
+ "at": 1798073781,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/fframes",
@@ -7,14 +7,6 @@
    "koad": 1798072410,
    "start": 1798073452,
    "slut": 1798073556,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "förhandsvisning",
-   "koad": 1798072634,
-   "start": 1798072754,
-   "slut": 1798072933,
    "kod": 0
   },
   {
@@ -103,7 +95,8 @@
   {
    "text": "produktion/youtube/mix/godnatt-mix",
    "vad": "render",
-   "koad": 1798073630
+   "koad": 1798073630,
+   "start": 1798073780
   },
   {
    "text": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
@@ -146,7 +139,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "render",
    "koad": 1798073757,
-   "start": 1798073757
+   "start": 1798073757,
+   "slut": 1798073780,
+   "kod": 0
   }
  ]
 }
