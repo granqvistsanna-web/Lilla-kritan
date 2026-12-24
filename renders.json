@@ -1,5 +1,5 @@
 {
- "at": 1798123735,
+ "at": 1798123951,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -137,11 +137,6 @@
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
    "koad": 1798123699
-  },
-  {
-   "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798123734
   }
  ]
 }
