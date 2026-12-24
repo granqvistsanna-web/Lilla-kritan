@@ -22681,5 +22681,21 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-dal-1224-1646.mp4",
   "duration": 20.0,
   "file": "produktion/da2/platser/dal-gang.mp4"
+ },
+ "112-rorelser": {
+  "stills": [
+   {
+    "label": "Välj badkar A, B eller C och handduk 1 eller 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/112-rorelser-1224-1646-1.png"
+   },
+   {
+    "label": "Klistermärken, ett per ord: tvättar sig, dricker, badar, plaskar, torkar sig, borstar, kramar, läser, blundar",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/112-rorelser-1224-1646-2.jpg"
+   }
+  ],
+  "rendered": "2026-12-24 16:47",
+  "status": "granska",
+  "layout": "rader",
+  "name": "112 Vad gör kaninen? Rörelserna (riggprov)"
  }
 }
