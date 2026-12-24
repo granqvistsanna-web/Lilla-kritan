@@ -1,5 +1,5 @@
 {
- "at": 1798082757,
+ "at": 1798082967,
  "jobb": [
   {
    "text": "slutkoll.sh",
@@ -23,14 +23,6 @@
    "koad": 1798081468,
    "start": 1798081979,
    "slut": 1798082107,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1798081602,
-   "start": 1798081602,
-   "slut": 1798081712,
    "kod": 0
   },
   {
@@ -82,7 +74,9 @@
    "text": "avsnitt/056-raven-gar-och-lagger-sig",
    "vad": "render",
    "koad": 1798082359,
-   "start": 1798082750
+   "start": 1798082750,
+   "slut": 1798082966,
+   "kod": 0
   },
   {
    "text": "dela-tagning.py",
