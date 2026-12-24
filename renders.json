@@ -1,5 +1,5 @@
 {
- "at": 1798140379,
+ "at": 1798140460,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798140377,
    "start": 1798140377
+  },
+  {
+   "text": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-en.mp4",
+   "vad": "render",
+   "koad": 1798140457
   }
  ]
 }
