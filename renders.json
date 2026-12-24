@@ -1,14 +1,6 @@
 {
- "at": 1798154129,
+ "at": 1798154306,
  "jobb": [
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "kort bit",
-   "koad": 1798152378,
-   "start": 1798152694,
-   "slut": 1798152827,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4",
    "vad": "render",
    "koad": 1798152991,
-   "start": 1798154120
+   "start": 1798154120,
+   "slut": 1798154305,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
