@@ -22376,6 +22376,284 @@
   "rendered": "2026-12-24 16:39 (Titeln är ett förslag. Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
   "status": "granska",
-  "name": "099 Dinozaur i jajko (polska)"
+  "name": "099 Dinozaur i jajko (polska)",
+  "manus": [
+   [
+    "02-stora-blad",
+    "Titta! Stora blad och en blå sjö.",
+    "[happy] Zobacz! Wielkie zielone liście i niebieskie jezioro!"
+   ],
+   [
+    "03-ritar-nagot-runt",
+    "Kritan ritar något runt. Vad blir det?",
+    "[curious] Kredka rysuje coś okrągłego. Co to będzie?"
+   ],
+   [
+    "04-ett-agg",
+    "Ett ägg! Ett stort, prickigt ägg.",
+    "[happy] Jajko! Wielkie jajko w kropki!"
+   ],
+   [
+    "05a-vem-kommer",
+    "Det prasslar i busken. Vem kommer?",
+    "[curious] Szu, szu. Kto siedzi w krzaczkach?"
+   ],
+   [
+    "05-oj-titta-lila-dinon",
+    "Oj, titta! Här kommer lila dinon! Hej, hej, lila dinon!",
+    "[happy] Och, patrz! Fioletowy dinozaurek! Cześć, dinozaurku!"
+   ],
+   [
+    "05b-ser-forvanad-ut",
+    "Lila dinon ser förvånad ut. Det har dykt upp ett ägg!",
+    "[surprised] Ojej! Skąd się wzięło to jajko?"
+   ],
+   [
+    "07-agget-rullar",
+    "Oj! Ägget rullar!",
+    "[surprised] O nie! Jajko się toczy!"
+   ],
+   [
+    "07b-puh",
+    "Puh! Lila dinon fångade ägget.",
+    "[happy] Uff! Złapane!"
+   ],
+   [
+    "07c-hjalpa-agget-hem",
+    "Kan du hjälpa ägget att hitta hem, lila dinon?",
+    "[curious] Pomożesz jajku wrócić do domu, dinozaurku?"
+   ],
+   [
+    "07d-vill-hjalpa",
+    "Ja! Lila dinon vill hjälpa.",
+    "[happy] Hura! Pomagamy jajku!"
+   ],
+   [
+    "08-var-hor-agget-hemma",
+    "Var hör ägget hemma? Ser du ett bo?",
+    "[curious] Gdzie mieszka jajko? Widzisz gniazdko?"
+   ],
+   [
+    "09-dar-ar-boet",
+    "Där! Ett bo, på andra sidan vattnet.",
+    "[happy] Tam jest! Gniazdko! Po drugiej stronie jeziora!"
+   ],
+   [
+    "10-kan-du-simma",
+    "Kan du simma, lila dinon?",
+    "[curious] Umiesz pływać, dinozaurku?"
+   ],
+   [
+    "10b-kan-inte-simma",
+    "Nej. Lila dinon kan inte simma.",
+    "[warm] Nie umiesz? Nic nie szkodzi!"
+   ],
+   [
+    "10c-kan-du-hoppa",
+    "Men du kanske kan hoppa? Hur långt kan du hoppa?",
+    "[playful] A może skoczysz? Jak daleko umiesz skoczyć?"
+   ],
+   [
+    "10d-inte-langt",
+    "Nej, det var inte långt. Hmm …",
+    "[warm] Hmm. Troszkę za blisko."
+   ],
+   [
+    "10e-vad-ska-vi-gora",
+    "Vad ska vi göra? Hur ska ägget komma hem till boet?",
+    "[curious] Co teraz zrobimy? Jak jajko trafi do gniazdka?"
+   ],
+   [
+    "11-ritar-nagot-langt",
+    "Kritan ritar något långt. Vad blir det?",
+    "[curious] Kredka rysuje coś długiego. Zgadniesz, co to?"
+   ],
+   [
+    "12-en-bro",
+    "En bro! Varsågod, lila dinon.",
+    "[happy] Mostek! Proszę, dinozaurku!"
+   ],
+   [
+    "13-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Dziękujemy, kredko!"
+   ],
+   [
+    "14-rulla-rulla",
+    "Rulla, rulla … försiktigt …",
+    "[playful] Turlu, turlu… powolutku."
+   ],
+   [
+    "14b-nastan",
+    "Oj! Nästan!",
+    "[surprised] Och! Mało brakowało!"
+   ],
+   [
+    "15-framme",
+    "Framme! Nu är ägget hemma i boet.",
+    "[happy] Udało się! Jajko jest w domu, w gniazdku!"
+   ],
+   [
+    "16-sa-manga-agg",
+    "Oj! Så många ägg!",
+    "[surprised] Ojej! Ile jajek!"
+   ],
+   [
+    "17-agget-ror-sig",
+    "Titta! Ägget rör sig!",
+    "[surprised] Patrz! Jajko się rusza!"
+   ],
+   [
+    "18-hor-du",
+    "Hör du? Vem är det där inne?",
+    "[curious] Słyszysz? Kto tam jest w środku?"
+   ],
+   [
+    "18b-ett-litet-oga",
+    "Titta! Ett litet öga!",
+    "[curious] Widzę małe oczko!"
+   ],
+   [
+    "19-en-dinosaurieunge",
+    "En dinosaurieunge! Hej, du!",
+    "[happy] Mały dinozaur! Cześć, maluszku!"
+   ],
+   [
+    "20-en-till",
+    "Oj! En till!",
+    "[surprised] Och! Jeszcze jeden!"
+   ],
+   [
+    "21-alla-ror-sig",
+    "Titta! Alla äggen rör sig!",
+    "[surprised] Ojej! Teraz ruszają się wszystkie jajka!"
+   ],
+   [
+    "22-dinosaurieungar",
+    "Åh, så många dinosaurieungar! Vad söta!",
+    "[warm] Ooo, ile małych dinozaurów! Jakie słodkie!"
+   ],
+   [
+    "23-hur-manga",
+    "Hur många är de?",
+    "[curious] Ile ich jest?"
+   ],
+   [
+    "24-fem-sma",
+    "Ett, två, tre, fyra, fem! Fem små dinosaurier!",
+    "[happy] Jeden, dwa, trzy, cztery, pięć! Pięć małych dinozaurów!"
+   ],
+   [
+    "25-foljer-lila-dinon",
+    "Alla följer lila dinon. Hopp, hopp, hopp!",
+    "[playful] Wszystkie idą za dinozaurkiem! Hop, hop, hop!"
+   ],
+   [
+    "25b-tror-de-mamma",
+    "Tror de små att lila dinon är mamma?",
+    "[playful] Maluchy myślą, że to ich mama?"
+   ],
+   [
+    "25c-en-kompis",
+    "Nej! Lila dinon är en kompis.",
+    "[warm] Ha, ha! To ich przyjaciel!"
+   ],
+   [
+    "26a-vad-ater-de",
+    "De små är hungriga. Vad äter små dinosaurier?",
+    "[curious] Ojej, głodne brzuszki! Co jedzą małe dinozaury?"
+   ],
+   [
+    "26b-vill-inte-ha-sten",
+    "En sten? Nej, de små vill inte ha en sten.",
+    "[playful] Kamień? Nie, dziękujemy! Kamienie są niedobre!"
+   ],
+   [
+    "26c-hogt-upp",
+    "Titta! Gröna blad, högt upp i trädet.",
+    "[happy] Patrz w górę! Zielone listki, wysoko na drzewie!"
+   ],
+   [
+    "26d-kan-du-na",
+    "Kan du nå bladen, lila dinon?",
+    "[curious] Dosięgniesz listków, dinozaurku?"
+   ],
+   [
+    "26d2-for-hogt",
+    "Nej, det är för högt.",
+    "[warm] O nie. Za wysoko!"
+   ],
+   [
+    "26e-vem-nar-sa-hogt",
+    "Vem kan nå så högt? Var är mamma?",
+    "[curious] Kto sięgnie tak wysoko? Gdzie jest mama?"
+   ],
+   [
+    "26f-vem-kommer",
+    "Hör du? Vem kommer där?",
+    "[curious] Posłuchaj! Kto idzie?"
+   ],
+   [
+    "26g-en-stor-fot",
+    "Oj! En stor fot!",
+    "[surprised] Och! Jaka wielka noga!"
+   ],
+   [
+    "26h-det-ar-mamma",
+    "Det är mamma! Hej, mamma!",
+    "[warm] To mama! Cześć, mamo!"
+   ],
+   [
+    "26i-mamma-nar",
+    "Mamma når de gröna bladen.",
+    "[happy] Mama dosięgła listków!"
+   ],
+   [
+    "26j-mums-bladen",
+    "Mums, mums! De små äter bladen.",
+    "[playful] Chrup, chrup! Pyszne zielone listki!"
+   ],
+   [
+    "26k-mamma-ar-glad",
+    "Mamma är glad. Lila dinon bar hem ägget.",
+    "[warm] Mama się cieszy! Jajko wróciło do domu dzięki tobie, dinozaurku!"
+   ],
+   [
+    "27-ska-de-sova",
+    "De små gäspar. Ska de sova nu, mamma?",
+    "[curious] Ooo, maluchy ziewają. Pora spać, mamo?"
+   ],
+   [
+    "28-bra-ide",
+    "Ja, bra idé!",
+    "[warm] Tak! Dobranoc, maluchy! Słodkich snów!"
+   ],
+   [
+    "29-da-sager-vi-hej-da",
+    "Då säger vi hej då.",
+    "[warm] No to robimy pa, pa!"
+   ],
+   [
+    "30-hej-da-bron-boet",
+    "Hej då, bron! Hej då, boet!",
+    "[warm] Pa, pa, mostku! Pa, pa, gniazdko!"
+   ],
+   [
+    "31-hej-da-sma-dinosaurier",
+    "Hej då, små dinosaurier!",
+    "[warm] Pa, pa, małe dinozaury!"
+   ],
+   [
+    "31b-hej-da-mamma",
+    "Hej då, mamma!",
+    "[warm] Pa, pa, mamo!"
+   ],
+   [
+    "32-hej-da-lila-dinon",
+    "Och hej då, lila dinon! Vi ses!",
+    "[happy] Pa, pa, fioletowy dinozaurku! Do zobaczenia!"
+   ]
+  ],
+  "manusAt": "2026-12-24 16:39"
  }
 }
