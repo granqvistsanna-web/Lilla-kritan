@@ -1,14 +1,6 @@
 {
- "at": 1798086722,
+ "at": 1798086737,
  "jobb": [
-  {
-   "text": "ord2.sh",
-   "vad": "render",
-   "koad": 1798085368,
-   "start": 1798085368,
-   "slut": 1798085389,
-   "kod": 0
-  },
   {
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "cut.py",
    "vad": "render",
    "koad": 1798086718,
-   "start": 1798086718
+   "start": 1798086718,
+   "slut": 1798086736,
+   "kod": 0
   },
   {
    "text": "kor.sh",
