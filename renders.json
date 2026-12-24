@@ -1,14 +1,6 @@
 {
- "at": 1798086595,
+ "at": 1798086698,
  "jobb": [
-  {
-   "text": "avsnitt/053-leoparden-stadar",
-   "vad": "förhandsvisning",
-   "koad": 1798085240,
-   "start": 1798085240,
-   "slut": 1798085338,
-   "kod": 0
-  },
   {
    "text": "ord2.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "wh052.sh",
    "vad": "render",
    "koad": 1798086384,
-   "start": 1798086594
+   "start": 1798086594,
+   "slut": 1798086698,
+   "kod": 0
   }
  ]
 }
