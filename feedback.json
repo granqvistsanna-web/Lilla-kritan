@@ -27603,9 +27603,10 @@
   "sec": 96,
   "tags": [],
   "note": "polish mouth position",
-  "fixed": false,
+  "fixed": true,
   "at": 1798114382957,
-  "render": "2026-12-24 00:50 (Lilla dinons fötter glider inte längre när hon går, backar och puttar (0:58, 1:27, 1:54, 2:13, 2:38). Snabb förhandsvisning.)"
+  "render": "2026-12-24 00:50 (Lilla dinons fötter glider inte längre när hon går, backar och puttar (0:58, 1:27, 1:54, 2:13, 2:38). Snabb förhandsvisning.)",
+  "fixedAt": 1798123344237
  },
  "uix2tra004my1iweuw": {
   "ep": "dinoland-2",
@@ -27613,9 +27614,10 @@
   "sec": 208,
   "tags": [],
   "note": "polish big dino face",
-  "fixed": false,
+  "fixed": true,
   "at": 1798114421048,
-  "render": "2026-12-24 00:50 (Lilla dinons fötter glider inte längre när hon går, backar och puttar (0:58, 1:27, 1:54, 2:13, 2:38). Snabb förhandsvisning.)"
+  "render": "2026-12-24 00:50 (Lilla dinons fötter glider inte längre när hon går, backar och puttar (0:58, 1:27, 1:54, 2:13, 2:38). Snabb förhandsvisning.)",
+  "fixedAt": 1798123344237
  },
  "44t664tds5my1jomo7": {
   "ep": "109",
