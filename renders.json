@@ -1,14 +1,6 @@
 {
- "at": 1798099285,
+ "at": 1798099317,
  "jobb": [
-  {
-   "text": "avsnitt/055-raven-borstar-tanderna/film/avsnitt-055-pl.mp4",
-   "vad": "render",
-   "koad": 1798091168,
-   "start": 1798091168,
-   "slut": 1798091367,
-   "kod": 0
-  },
   {
    "text": "avsnitt/055-raven-borstar-tanderna",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
    "koad": 1798099114,
-   "start": 1798099114
+   "start": 1798099114,
+   "slut": 1798099317,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
