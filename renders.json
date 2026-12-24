@@ -1,5 +1,5 @@
 {
- "at": 1798084390,
+ "at": 1798084402,
  "jobb": [
   {
    "text": "produktion/ljud-original/roster/",
@@ -124,7 +124,8 @@
   {
    "text": "dela08.sh",
    "vad": "render",
-   "koad": 1798083951
+   "koad": 1798083951,
+   "start": 1798084402
   },
   {
    "text": "avsnitt/053-leoparden-stadar/scener/sovrummet",
