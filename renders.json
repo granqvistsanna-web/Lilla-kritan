@@ -1,5 +1,5 @@
 {
- "at": 1798072479,
+ "at": 1798072481,
  "jobb": [
   {
    "text": "produktion/da2/dinon-gommer-sig",
@@ -141,6 +141,12 @@
    "start": 1798072458,
    "slut": 1798072479,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798072480,
+   "start": 1798072480
   }
  ]
 }
