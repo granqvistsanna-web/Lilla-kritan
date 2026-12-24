@@ -1,5 +1,5 @@
 {
- "at": 1798080705,
+ "at": 1798080707,
  "jobb": [
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn",
@@ -120,6 +120,12 @@
    "start": 1798080663,
    "slut": 1798080678,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
+   "vad": "render",
+   "koad": 1798080705,
+   "start": 1798080705
   }
  ]
 }
