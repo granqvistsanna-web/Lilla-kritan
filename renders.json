@@ -1,19 +1,11 @@
 {
- "at": 1798126213,
+ "at": 1798126215,
  "jobb": [
   {
    "text": "film-ff2.sh",
    "vad": "sätter ihop",
    "koad": 1798125311,
    "start": 1798125537
-  },
-  {
-   "text": "produktion/da2/intro/rendera.mjs",
-   "vad": "render",
-   "koad": 1798125414,
-   "start": 1798125580,
-   "slut": 1798125833,
-   "kod": 0
   },
   {
    "text": "rensa-target.py",
@@ -131,7 +123,15 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798126210,
-   "start": 1798126210
+   "start": 1798126210,
+   "slut": 1798126214,
+   "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798126214,
+   "start": 1798126214
   }
  ]
 }
