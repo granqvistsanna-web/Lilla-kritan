@@ -1,5 +1,5 @@
 {
- "at": 1798156084,
+ "at": 1798156087,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -7,14 +7,6 @@
    "koad": 1798153254,
    "start": 1798154638,
    "slut": 1798154710,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-de.mp4",
-   "vad": "render",
-   "koad": 1798153338,
-   "start": 1798154676,
-   "slut": 1798154704,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798155572,
-   "start": 1798156039
+   "start": 1798156039,
+   "slut": 1798156087,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
