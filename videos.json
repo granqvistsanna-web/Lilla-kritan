@@ -23433,5 +23433,28 @@
   "rendered": "2026-12-24 23:17",
   "status": "granska",
   "name": "Dinoland 3: Dinon gömmer sig i Skogsbrynet (stillbilder)"
+ },
+ "dinoland-5-dal": {
+  "stills": [
+   {
+    "label": "Bredvid Dinoland 1 (överst till vänster): torr damm och torr bäck, sedan full",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1224-2317-1.jpg"
+   },
+   {
+    "label": "Kamerorna del 1, i dag till vänster och Dammen till höger",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1224-2317-2.jpg"
+   },
+   {
+    "label": "Kamerorna del 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1224-2317-3.jpg"
+   },
+   {
+    "label": "Kamerorna del 3",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1224-2317-4.jpg"
+   }
+  ],
+  "rendered": "2026-12-24 23:17",
+  "status": "granska",
+  "name": "Dinoland 5: Dinon vill bada vid Dammen (stillbilder)"
  }
 }
