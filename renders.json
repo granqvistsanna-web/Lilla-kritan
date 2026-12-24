@@ -1,5 +1,5 @@
 {
- "at": 1798150114,
+ "at": 1798150115,
  "jobb": [
   {
    "text": "strip.mjs",
@@ -120,6 +120,12 @@
    "start": 1798150052,
    "slut": 1798150113,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/062-sommaren-i-boken/scener/boken",
+   "vad": "kontroll",
+   "koad": 1798150113,
+   "start": 1798150114
   }
  ]
 }
