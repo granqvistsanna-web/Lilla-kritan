@@ -1,5 +1,5 @@
 {
- "at": 1798088269,
+ "at": 1798088271,
  "jobb": [
   {
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
@@ -7,14 +7,6 @@
    "koad": 1798087474,
    "start": 1798087549,
    "slut": 1798087564,
-   "kod": 0
-  },
-  {
-   "text": "ord.sh",
-   "vad": "render",
-   "koad": 1798087507,
-   "start": 1798087507,
-   "slut": 1798087520,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "bas.mjs",
    "vad": "render",
    "koad": 1798088267,
-   "start": 1798088267
+   "start": 1798088267,
+   "slut": 1798088271,
+   "kod": 0
   }
  ]
 }
