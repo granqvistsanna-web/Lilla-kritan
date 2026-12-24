@@ -27217,9 +27217,10 @@
   "sec": 44,
   "tags": [],
   "note": "mroe classic ring tone rrrr",
-  "fixed": false,
+  "fixed": true,
   "at": 1798055016974,
-  "render": "2026-12-23 13:13 (Ny modern mobiltelefon med ny ringsignal: siluett, bild och ljud 0:35–1:03, och i slutet 5:05. Resten som förut.)"
+  "render": "2026-12-23 13:13 (Ny modern mobiltelefon med ny ringsignal: siluett, bild och ljud 0:35–1:03, och i slutet 5:05. Resten som förut.)",
+  "fixedAt": 1798072010238
  },
  "j3jmw89xrfmy0jk0hc": {
   "ep": "MIX-gissa-ljudet-hemma",
@@ -27227,9 +27228,10 @@
   "sec": 263,
   "tags": [],
   "note": "add more text placeholder to book open",
-  "fixed": false,
+  "fixed": true,
   "at": 1798055055984,
-  "render": "2026-12-23 13:13 (Ny modern mobiltelefon med ny ringsignal: siluett, bild och ljud 0:35–1:03, och i slutet 5:05. Resten som förut.)"
+  "render": "2026-12-23 13:13 (Ny modern mobiltelefon med ny ringsignal: siluett, bild och ljud 0:35–1:03, och i slutet 5:05. Resten som förut.)",
+  "fixedAt": 1798072010238
  },
  "evzn0c92tkmy0jkb6r": {
   "ep": "MIX-gissa-ljudet-hemma",
@@ -27237,9 +27239,10 @@
   "sec": -1,
   "tags": [],
   "note": "add more animation to objects overall",
-  "fixed": false,
+  "fixed": true,
   "at": 1798055069859,
-  "render": "2026-12-23 13:13 (Ny modern mobiltelefon med ny ringsignal: siluett, bild och ljud 0:35–1:03, och i slutet 5:05. Resten som förut.)"
+  "render": "2026-12-23 13:13 (Ny modern mobiltelefon med ny ringsignal: siluett, bild och ljud 0:35–1:03, och i slutet 5:05. Resten som förut.)",
+  "fixedAt": 1798072010238
  },
  "fhi4q1pqgxmy0jl336": {
   "ep": "MIX-gissa-ljudet-musikinstrument-en",
