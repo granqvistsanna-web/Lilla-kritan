@@ -1,5 +1,5 @@
 {
- "at": 1798071285,
+ "at": 1798071294,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -108,7 +108,8 @@
   {
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
-   "koad": 1798070989
+   "koad": 1798070989,
+   "start": 1798071292
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
