@@ -1,5 +1,5 @@
 {
- "at": 1798154986,
+ "at": 1798154990,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -7,14 +7,6 @@
    "koad": 1798152751,
    "start": 1798153297,
    "slut": 1798153406,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798152761,
-   "start": 1798153349,
-   "slut": 1798153381,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798153495,
-   "start": 1798154954
+   "start": 1798154954,
+   "slut": 1798154990,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur",
