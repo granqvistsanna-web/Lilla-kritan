@@ -1,5 +1,5 @@
 {
- "at": 1798081287,
+ "at": 1798081298,
  "jobb": [
   {
    "text": "dela-b.sh",
@@ -126,6 +126,11 @@
    "vad": "render",
    "koad": 1798081285,
    "start": 1798081285
+  },
+  {
+   "text": "slutkoll.sh",
+   "vad": "render",
+   "koad": 1798081298
   }
  ]
 }
