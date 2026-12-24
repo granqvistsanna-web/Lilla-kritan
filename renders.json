@@ -1,5 +1,5 @@
 {
- "at": 1798091099,
+ "at": 1798091100,
  "jobb": [
   {
    "text": "bas2.mjs",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/055-raven-borstar-tanderna/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798091098
+   "koad": 1798091098,
+   "start": 1798091098
   }
  ]
 }
