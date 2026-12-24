@@ -51,7 +51,7 @@ Ordtid = tystnadens slut före ordet (`silencedetect=n=-35dB:d=0.06`, whisper or
 1. `node verktyg/rostdata.mjs avsnitt/058-pandan-leker-ute --sprak de`
 2. `DAR` (19, 20, 24: *da!*) och `GUNG` (16b, 46: de två *Schaukel*) i `storyboard/rader.mjs` (nu `null`).
 3. `DE=1 node avsnitt/058-pandan-leker-ute/storyboard/bygg.mjs` skriver `rader-de.json`.
-4. Introt med pandan (`intro-de-pandan-pim`): se dagloggen om det redan är renderat, annars `SPRAK=de produktion/youtube/bilderbok-intro-en/render.sh pandan-pim`.
+4. Introt med pandan är renderat 24/12: `produktion/youtube/bilderbok-intro/intro-de-pandan-pim.mp4` (5,2 s, som de andra tyska; filmen ligger lokalt, inte i git).
 5. Stillbilder, push, molnet, `satt-ihop.sh --de`.
 
 Alla: `qa-film.sh` och `qa-uttal.py --sprak <l>` på filmen, svenska filmens md5 oförändrad, kort `NNN-<l>` på feedbacksidan. `dump.mjs <scenmapp> <ut.json> sv,en` före och efter ändringar visar att de färdiga språken är orörda.
