@@ -22711,6 +22711,164 @@
   "rendered": "2026-12-24 17:07 (Titeln är ett förslag. Språket är kollat av maskin, inte av en tysktalande.)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-de.mp4",
   "status": "granska",
-  "name": "090 Der Leopard macht den Stall sauber (tyska)"
+  "name": "090 Der Leopard macht den Stall sauber (tyska)",
+  "manus": [
+   [
+    "01-en-bok",
+    "En bok!",
+    "[warm] Ein Buch!"
+   ],
+   [
+    "02-ett-stall",
+    "Titta, ett stall!",
+    "[happy] Schau mal, ein Stall!"
+   ],
+   [
+    "03-vem-later-sa",
+    "Hör du? Vem låter så?",
+    "[curious] Hörst du das? Wer ist denn da drin?"
+   ],
+   [
+    "04-hej-hasten",
+    "Hästen! Hej, hästen!",
+    "[happy] Ein Pferd! Hallo, liebes Pferd!"
+   ],
+   [
+    "05-hej-asnan",
+    "Och åsnan! Hej, åsnan!",
+    "[happy] Und ein Esel! Hallo, kleiner Esel!"
+   ],
+   [
+    "06-brum-hej-leoparden",
+    "Brum, brum! Hej, leoparden!",
+    "[playful] Brumm, brumm! Hallo, kleiner Leopard!"
+   ],
+   [
+    "07-gamla-hoet",
+    "Oj! Titta på det gamla höet.",
+    "[surprised] Oje! Das Heu ist ja ganz alt."
+   ],
+   [
+    "08-vill-inte-ata",
+    "Hästen och åsnan vill inte äta det.",
+    "[warm] Das wollen die beiden nicht fressen."
+   ],
+   [
+    "09-stada-stallet",
+    "Ska du städa stallet, leoparden?",
+    "[curious] Willst du den Stall sauber machen, kleiner Leopard?"
+   ],
+   [
+    "10-hur-lyfta",
+    "Hm … hur ska leoparden lyfta allt höet?",
+    "[curious] Hm… aber wie heben wir das ganze Heu hoch?"
+   ],
+   [
+    "11-langa-pinnar",
+    "Titta, kritan ritar något med långa pinnar. Vad blir det?",
+    "[curious] Schau mal, der Malstift malt was mit langen Spitzen. Was wird das wohl?"
+   ],
+   [
+    "12-en-hogaffel",
+    "En högaffel! Varsågod, leoparden.",
+    "[happy] Eine Heugabel! Bitte schön, kleiner Leopard."
+   ],
+   [
+    "13-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Danke, lieber Malstift!"
+   ],
+   [
+    "14-lyft-lyft",
+    "Lyft, lyft … i släpet!",
+    "[playful] Hau ruck… und rein in den Anhänger!"
+   ],
+   [
+    "16x-asnan-ater",
+    "Oj! Åsnan äter det gamla höet!",
+    "[surprised] Huch! Der Esel frisst ja das alte Heu!"
+   ],
+   [
+    "17-nej-nej-asnan",
+    "Nej, nej, åsnan! Det är gammalt hö.",
+    "[playful] Nein, nein, kleiner Esel! Das Heu ist doch alt."
+   ],
+   [
+    "20-slapet-fullt",
+    "Nu är släpet fullt!",
+    "[happy] Jetzt ist der Anhänger voll!"
+   ],
+   [
+    "20b-hasten-bajsade",
+    "Oj! Hästen bajsade!",
+    "[surprised] Ups! Das Pferd hat Kacka gemacht!"
+   ],
+   [
+    "20c-ocksa-i-slapet",
+    "Det ska också i släpet.",
+    "[warm] Das kommt auch in den Anhänger."
+   ],
+   [
+    "22-stallet-rent",
+    "Nu är stallet rent!",
+    "[happy] Geschafft! Der Stall ist sauber!"
+   ],
+   [
+    "23-hungriga",
+    "Men hästen och åsnan är hungriga.",
+    "[warm] Aber das Pferd und der Esel haben Hunger."
+   ],
+   [
+    "24-stort-fyrkantigt",
+    "Kritan ritar något stort och fyrkantigt. Vad blir det?",
+    "[curious] Der Malstift malt was Großes, Eckiges. Was wird das wohl?"
+   ],
+   [
+    "25-en-hobal",
+    "En höbal! Nytt hö till hästen och åsnan.",
+    "[happy] Ein Heuballen! Frisches Heu für das Pferd und den Esel."
+   ],
+   [
+    "27-lite-ho",
+    "Lite hö till hästen … och lite hö till åsnan!",
+    "[happy] Heu für das Pferd… und Heu für den Esel!"
+   ],
+   [
+    "28-mums-mums",
+    "Mums, mums! Nytt hö är gott.",
+    "[happy] Mmm, lecker! Frisches Heu!"
+   ],
+   [
+    "30-rolig-dag",
+    "Åh, vilken rolig dag i stallet!",
+    "[warm] Ach, war das schön im Stall!"
+   ],
+   [
+    "31-kora-igen",
+    "Vad sa du, leoparden? Ska du köra traktorn igen?",
+    "[curious] Was sagst du, kleiner Leopard? Du willst noch mal Traktor fahren?"
+   ],
+   [
+    "32-bra-ide",
+    "Ja, bra idé!",
+    "[happy] Ja, gute Idee!"
+   ],
+   [
+    "33-da-sager-vi-hej-da",
+    "Då säger vi hej då.",
+    "[warm] Jetzt sagen wir Tschüss."
+   ],
+   [
+    "34-hej-da-hasten-asnan",
+    "Hej då, hästen! Hej då, åsnan!",
+    "[warm] Tschüss, liebes Pferd! Tschüss, kleiner Esel!"
+   ],
+   [
+    "35-hej-da-leoparden",
+    "Och hej då, leoparden! Vi ses!",
+    "[happy] Tschüss, kleiner Leopard! Bis bald!"
+   ]
+  ],
+  "manusAt": "2026-12-24 17:07"
  }
 }
