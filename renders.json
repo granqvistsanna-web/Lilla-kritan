@@ -1,5 +1,5 @@
 {
- "at": 1798083023,
+ "at": 1798083025,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798081981,
    "start": 1798082987,
    "slut": 1798083011,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/029-leoparden-plockar-applen",
-   "vad": "render",
-   "koad": 1798082186,
-   "start": 1798082246,
-   "slut": 1798082334,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798082976,
-   "start": 1798083022
+   "start": 1798083022,
+   "slut": 1798083024,
+   "kod": 0
   },
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
