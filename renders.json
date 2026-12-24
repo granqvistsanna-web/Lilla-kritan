@@ -1,5 +1,5 @@
 {
- "at": 1798081278,
+ "at": 1798081283,
  "jobb": [
   {
    "text": "dela-b.sh",
@@ -23,14 +23,6 @@
    "koad": 1798079507,
    "start": 1798080454,
    "slut": 1798080657,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/046-kaninen-gar-till-doktorn",
-   "vad": "render",
-   "koad": 1798079866,
-   "start": 1798079867,
-   "slut": 1798080065,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet",
    "vad": "render",
    "koad": 1798080766,
-   "start": 1798081277
+   "start": 1798081277,
+   "slut": 1798081282,
+   "kod": 0
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/satt-ihop.sh --en",
