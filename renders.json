@@ -1,5 +1,5 @@
 {
- "at": 1798152005,
+ "at": 1798152014,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/pl/rost.txt",
@@ -161,6 +161,11 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
    "koad": 1798152003
+  },
+  {
+   "text": "produktion/da2/hel.py",
+   "vad": "kort bit",
+   "koad": 1798152014
   }
  ]
 }
