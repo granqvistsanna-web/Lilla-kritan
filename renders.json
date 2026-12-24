@@ -1,5 +1,5 @@
 {
- "at": 1798090007,
+ "at": 1798090291,
  "jobb": [
   {
    "text": "bas.mjs",
@@ -120,6 +120,11 @@
    "start": 1798089891,
    "slut": 1798090007,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/023-bjornen-tvattar-handerna/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798090291
   }
  ]
 }
