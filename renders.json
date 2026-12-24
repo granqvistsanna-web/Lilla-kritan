@@ -1,5 +1,5 @@
 {
- "at": 1798118706,
+ "at": 1798118727,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -10,14 +10,6 @@
    "text": "stillar.sh",
    "vad": "förhandsvisning",
    "koad": 1798101972
-  },
-  {
-   "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen/mottagningen-",
-   "vad": "render",
-   "koad": 1798102902,
-   "start": 1798115929,
-   "slut": 1798117273,
-   "kod": 0
   },
   {
    "text": "verkstad.mjs",
@@ -122,7 +114,9 @@
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
    "koad": 1798118117,
-   "start": 1798118704
+   "start": 1798118704,
+   "slut": 1798118726,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
