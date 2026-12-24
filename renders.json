@@ -1,5 +1,5 @@
 {
- "at": 1798084437,
+ "at": 1798084635,
  "jobb": [
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
@@ -131,6 +131,11 @@
    "vad": "render",
    "koad": 1798084405,
    "start": 1798084435
+  },
+  {
+   "text": "avsnitt/054-lammet-badar/storyboard/bygg.mjs",
+   "vad": "render",
+   "koad": 1798084635
   }
  ]
 }
