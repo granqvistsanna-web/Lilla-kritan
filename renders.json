@@ -1,14 +1,6 @@
 {
- "at": 1798153266,
+ "at": 1798153284,
  "jobb": [
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "kort bit",
-   "koad": 1798152014,
-   "start": 1798152360,
-   "slut": 1798152541,
-   "kod": 1
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden --de",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-gommer-sig/bild-dal.mp4",
    "vad": "render",
    "koad": 1798152707,
-   "start": 1798153265
+   "start": 1798153265,
+   "slut": 1798153283,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
