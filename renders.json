@@ -1,5 +1,5 @@
 {
- "at": 1798073558,
+ "at": 1798073568,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -7,14 +7,6 @@
    "koad": 1798071982,
    "start": 1798072117,
    "slut": 1798072354,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
-   "vad": "render",
-   "koad": 1798072274,
-   "start": 1798072274,
-   "slut": 1798072311,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798072836,
-   "start": 1798073557
+   "start": 1798073557,
+   "slut": 1798073568,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
