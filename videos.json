@@ -21304,5 +21304,13 @@
   "file": "avsnitt/053-leoparden-stadar/film/avsnitt-053-pl.mp4",
   "status": "granska",
   "name": "053 Leoparden städar (polska)"
+ },
+ "107": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/107-1224-1305.mp4",
+  "duration": 281.1,
+  "rendered": "2026-12-24 13:06",
+  "file": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
+  "status": "granska",
+  "name": "107 Bussen till djungeln"
  }
 }
