@@ -1,5 +1,5 @@
 {
- "at": 1798070496,
+ "at": 1798070508,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -15,14 +15,6 @@
    "koad": 1798070196,
    "start": 1798070226,
    "slut": 1798070227,
-   "kod": 0
-  },
-  {
-   "text": "ruta.sh",
-   "vad": "render",
-   "koad": 1798070212,
-   "start": 1798070212,
-   "slut": 1798070213,
    "kod": 0
   },
   {
@@ -88,7 +80,9 @@
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
    "koad": 1798070365,
-   "start": 1798070487
+   "start": 1798070487,
+   "slut": 1798070508,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
