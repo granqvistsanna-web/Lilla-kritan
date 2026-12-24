@@ -22660,25 +22660,28 @@
   "stills": [
    {
     "label": "Skogskanten",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-dal-1224-1645-1.jpg"
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-1224-1654-1.jpg"
    },
    {
     "label": "Fruktpalmen",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-dal-1224-1645-2.jpg"
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-1224-1654-2.jpg"
    },
    {
     "label": "Dammen",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-dal-1224-1645-3.jpg"
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-1224-1654-3.jpg"
    },
    {
     "label": "Grottan",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-dal-1224-1645-4.jpg"
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-1224-1654-4.jpg"
+   },
+   {
+    "label": "Jättarnas stig",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-1224-1654-5.jpg"
    }
   ],
-  "rendered": "2026-12-24 16:46 (Gångprov 20 s utan ljud. Byggt på en horisont du inte har godkänt än: Dinoland 1:s raka horisont, tre nivåer, plan äng. Den förra dalen är kvar.)",
+  "rendered": "2026-12-24 16:55",
   "status": "granska",
   "name": "Dinoland: den långa dalen (prov, ny horisont du inte sett än)",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-dal-1224-1646.mp4",
   "duration": 20.0,
   "file": "produktion/da2/platser/dal-gang.mp4"
  },
