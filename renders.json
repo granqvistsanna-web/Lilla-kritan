@@ -1,5 +1,5 @@
 {
- "at": 1798153262,
+ "at": 1798153266,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-gommer-sig/bild-dal.mp4",
    "vad": "render",
-   "koad": 1798152707
+   "koad": 1798152707,
+   "start": 1798153265
   },
   {
    "text": "produktion/da2/god-natt-dinon",
