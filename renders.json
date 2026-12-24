@@ -1,5 +1,5 @@
 {
- "at": 1798119694,
+ "at": 1798119728,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -192,6 +192,11 @@
    "text": "film-ff2.sh",
    "vad": "sätter ihop",
    "koad": 1798119691
+  },
+  {
+   "text": "qa-uttal.py",
+   "vad": "render",
+   "koad": 1798119727
   }
  ]
 }
