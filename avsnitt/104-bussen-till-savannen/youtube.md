@@ -1,5 +1,7 @@
 # YouTube – 104 Bussen till savannen
 
+**Schemalagd på YouTube 6 jan 2027 kl. 12:00:** https://youtu.be/vXkGK-5lSx8 (uppladdad 2026-12-24).
+
 **Film:** `produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4` (4:28, med prenumerera-kortet). Inte `film/avsnitt-104.mp4`, det är den gamla versionen med 3D-nallen.
 **Miniatyr:** `thumbnail/elevenlabs/miniatyr-strimma.png` (ett djur, vald av Sanna 2026-12-22)
 **Målgrupp:** Gjort för barn

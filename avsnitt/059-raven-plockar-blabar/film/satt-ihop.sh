@@ -9,6 +9,10 @@ set -e
 cd "$(dirname "$0")/.."
 # --en: engelska versionen (Little Animal Stories!-introt med räven i fönstret, skogen-en, prenumerera-en) → film/avsnitt-059-en.mp4 (2026-12-04, som 055)
 X=""; IX=""; [ "$1" = --en ] && X=-en && IX=-en-raven-rut && shift
+# --pl: polska versionen (polskt intro med räven, skogen-pl, prenumerera-pl) → film/avsnitt-059-pl.mp4 (2026-12-24)
+[ "$1" = --pl ] && X=-pl && IX=-pl-raven-rut && shift
+# --de: samma sak på tyska → film/avsnitt-059-de.mp4 (2026-12-24)
+[ "$1" = --de ] && X=-de && IX=-de-raven-rut && shift
 UT=${1:-film/avsnitt-059$X.mp4}   # annan utfil för förhandsvisningen
 INTRO=../../produktion/youtube/bilderbok-intro
 PREN=../../produktion/youtube/prenumerera

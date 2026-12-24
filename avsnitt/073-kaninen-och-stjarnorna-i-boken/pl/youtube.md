@@ -1,5 +1,7 @@
 # YouTube (polska) – Avsnitt 073 Gwiazdki w książeczce
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-bok-pl.png` (https://youtu.be/NtTCXGOZ1uI).
+
 **Offentlig sedan 19 dec 2026 kl. 23.45** (Sanna: *"gör fler polska videor offentliga"*, alla schemalagda), i stället för det schemalagda datumet.
 
 Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.

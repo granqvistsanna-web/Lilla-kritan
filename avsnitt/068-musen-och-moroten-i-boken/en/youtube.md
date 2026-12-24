@@ -1,4 +1,6 @@
 # YouTube (engelska) – Avsnitt 068 The Carrot in the Book
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-bok-en.png` (https://youtu.be/KR0m8wkqMRg).
 Uppladdad 5 dec 2026, schemalagd 10 dec 2026 09:00: https://youtu.be/KR0m8wkqMRg
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-068-en.mp4` (5:28). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn About Spring", "Carrot", ingen längd, musen med en morot på blå himmel).

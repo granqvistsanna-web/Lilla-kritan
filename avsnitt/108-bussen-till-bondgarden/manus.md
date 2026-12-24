@@ -10,10 +10,11 @@ Sanna valde bondgården 2026-12-22 (*"The farm"*), som nästa resa efter isen. S
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-22 (*"farm script approved"*), med lammet som åker med och djurens ansikten mot oss | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Rekvisita | bakgrunden, lagren, höstacken och ladan gjorda i ElevenLabs 2026-12-22 (Sanna: *"use elevenlabs to make images"*), väntar på Sannas ok | [`bildlista.md`](bildlista.md) |
-| 3 · Röst | inspelad och delad, 62 repliker. Lyssna på *kon* i 06, 07 och 09: whisper hörde "korn" | `assets/ljud/roster/bussen-till-bondgarden/` |
-| 4 · Ljud | mixen byggs ur scenernas tider. Melodin är savannens, samma i alla resor (Sanna 2026-12-23), inte inlagd än | `nalle-flow/ljud/bygg-gard.py` |
+| 3 · Röst | inspelad och delad, 72 repliker (tio fakta till 2026-12-24). Lyssna på *kon* i 06, 07 och 09: whisper hörde "korn" | `assets/ljud/roster/bussen-till-bondgarden/` |
+| 4 · Ljud | mixen byggs ur scenernas tider. Melodin är savannens, samma i alla resor (Sanna 2026-12-23), inlagd 2026-12-24 | `nalle-flow/ljud/bygg-gard.py` |
 | 5 · Stillbilder ur scenen | gjorda 2026-12-23, väntar på Sannas ok | [`stillbilder-prov.jpg`](stillbilder-prov.jpg) |
-| 6 · Förhandsvisning | klar 2026-12-23, 4:32, QA utan anmärkning, väntar på Sannas ok. Byggs om med `nalle-flow/bygg-108.sh` | `film/avsnitt-108-forhandsvisning.mp4` |
+| 6 · Förhandsvisning | klar 2026-12-24, 5:14, med de tio nya faktaraderna och resans melodi, QA utan anmärkning, väntar på Sannas ok. Byggs om med `nalle-flow/bygg-108.sh` | `film/avsnitt-108-forhandsvisning.mp4` |
+| 6b · Sannas feedback | 2026-12-24, väntar på Sanna: *"add more facts to these sections"* vid 2:22 (moroten i fikapausen). Tio nya rader: fem i fikapausen (23b, 26b, 26c, 28b, 30b) och fem vid djuren (06b, 12b, 34b, 36b, 42b). Melodin är inlagd (saknades förut), och de omrenderade delarna har gul kritkontur i stället för gnistor | `rost-6-fakta.txt` |
 
 ## Kort
 
@@ -32,7 +33,7 @@ Sanna valde bondgården 2026-12-22 (*"The farm"*), som nästa resa efter isen. S
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet. Under filmen seriens fasta melodi, savannens (Sanna 2026-12-23): `assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a`, −13,9 dB |
 | **Ordet markeras** | gul kritkontur runt djuret eller saken (Sanna 2026-12-23), samma kod som i 106 (`stopp/src/gulkrita.rs`), inga gnistor |
-| **Längd** | ca 4:30–4:45, uppskattad från 104 (4:28). Räknas ur rösten när den är inspelad |
+| **Längd** | 5:14 (4:28 före faktaraderna 2026-12-24) |
 
 **Det som skiljer den från savannen och isen:** barnet kan redan djuren. Därför hörs **lätet först**, i gisspausen, och Malin svarar efter barnet. Allt är sommargrönt, med en röd lada, gula fält och en grusväg.
 
@@ -70,6 +71,7 @@ Planeten, bussen landar, kritan ritar vägen, **den röda ladan** poppar på ta-
 | klipp: detalj på svansen | 05 *Oj! Vem är det där?* | |
 | gisspaus 3 s: *Mu!* hörs, sedan kliver kon fram och står still | – | `mu` |
 | kon poppar | 06 *En ko!* | `pop`, `glimt` |
+| klipp: närbild på kons huvud. Hornen vaggar, sedan vippar öronen. Klipp tillbaka till helbild | 06b *Den har två horn, och stora mjuka öron.* | |
 | **kon böjer sig ner, tar en tuss gräs och tuggar** | 0,6 s in: 07 *Kon tuggar på gräset.* | tuggljud |
 | klipp: närbild på nallen, munnen och kinderna tuggar i samma takt | 08 *Nallen tuggar också!* | `nalle-mums` |
 | klipp: helbild. Kon nickar | 09 *Hej då, kon!* | `brum-gullig-8` |
@@ -83,6 +85,7 @@ Planeten, bussen landar, kritan ritar vägen, **den röda ladan** poppar på ta-
 | klipp: detalj på knorren, som vickar | 11 *Hm … vem är det där?* | |
 | gisspaus 3 s: *Nöff!* hörs, grisen kliver fram vid lerpölen och står still | – | `noff-gullig` |
 | grisen poppar | 12 *En gris!* | `pop`, `glimt` |
+| klipp: närbild på trynet. Grisen sniffar i luften. Klipp tillbaka till helbild | 12b *Grisen har ett runt tryne. Det luktar den med!* | `nos-2` |
 | **grisen hoppar i lerpölen**, leran skvätter åt sidorna och grisen får en prick på nosen | 0,6 s in: 13 *Oj! Grisen hoppar i leran.* | `lera`, `plask` (litet) |
 | klipp: närbild på nallen, som gör ett litet hopp och fnissar | 14 *Nallen hoppar också!* | `nalle-fniss` |
 | klipp: helbild. Grisen nickar | 15 *Hej då, grisen!* | `brum-gullig-8` |
@@ -98,9 +101,11 @@ En höstack glider förbi före stoppet utan att Malin säger vad det är.
 | klipp: detalj på kammen, som åker upp och ner | 33 *Vem är det där?* | |
 | gisspaus 3 s: *Kluck, kluck!* hörs, hönan kliver fram och står still | – | `kluck` |
 | hönan poppar | 34 *En höna!* | `pop`, `glimt` |
+| klipp: närbild på kammen, som gungar. Klipp tillbaka till helbild | 34b *Hönan har en röd kam på huvudet.* | |
 | **hönan pickar i gruset**, tre gånger | 0,6 s in: 35 *Hönan pickar i gruset.* | `pick` |
 | **en gul kyckling tittar fram bakom hönan** och ställer sig bredvid. Paus 1 s | 36 *Oj, och en liten kyckling!* | `pip`, `pop` |
-| samma helbild (närbilden med *Nallen nickar med!* är borttagen, Sanna 2026-12-23). Hönan och kycklingen nickar | 38 *Hej då, hönan!* | `brum-gullig-8` |
+| klipp: hönan och kycklingen nära. Hönan lutar huvudet mot kycklingen, som skuttar | 36b *Hönan är kycklingens mamma.* | `pip` (lågt) |
+| klipp: helbild (närbilden med *Nallen nickar med!* är borttagen, Sanna 2026-12-23). Hönan och kycklingen nickar | 38 *Hej då, hönan!* | `brum-gullig-8` |
 | tut, landskapet glider | 39 *Nu åker vi!* | `leksakstut` |
 
 ### Fikapausen ⚓, `rost-3-fika`
@@ -114,13 +119,18 @@ En höstack glider förbi före stoppet utan att Malin säger vad det är.
 | kritan väntar, gisspaus 3 s | 21 *Hm … vad blir det?* | |
 | höstacken fylls i | 22 *En höstack!* | `pling`, `pop` |
 | nallen lutar huvudet mot höet och blundar | 23 *Höet är mjukt.* | `nalle-nojd` |
+| kon går fram till höstacken, sänker huvudet och tuggar hö. Nallen tittar på | 23b *Hö är torkat gräs. Det äter kon!* | `prassel-ho`, tuggljud |
 | rakt byte: **grön rullgardin**, kritan ritar moroten med blasten uppåt, gisspaus 3 s | 24 *Vad blir det nu?* | `krita-ritar` |
 | moroten fylls i | 25 *En morot!* | `pling`, `pop` |
 | moroten sjunker ner i jorden, så att bara blasten syns | 26 *Moroten växer i jorden.* | `glimt` |
+| blasten vajar ovanför jorden | 26b *Bara den gröna blasten syns.* | `prassel-lov` (lågt) |
+| moroten dras upp ur jorden, som sjunker undan | 26c *Moroten är en rot, som man kan äta!* | `plopp`, `nalle-mums` |
 | rakt byte: **turkos rullgardin** (inte gul, då syns inte den gula konturen), kritan ritar ladan, gisspaus 3 s | 27 *Och vad blir det nu?* | `krita-ritar` |
 | ladan fylls i | 28 *En lada!* | `pling`, `pop` |
+| kon går fram och ställer sig i ladans dörr | 28b *Dörren är stor, så att kon får plats.* | |
 | kycklingen tultar fram till ladan, lägger sig och blundar | 29 *Här sover djuren.* | `pip` (lågt) |
 | nallen dricker ur den gula muggen | 30 *Och nallen dricker varm mjölk!* | `slurp-5` |
+| kon i ladans dörr får gul kritkontur, nickar och svarar | 30b *Mjölken kommer från kon!* | `mu` (lågt) |
 | | 31 *Tack, kritan!* | |
 | rullgardinen upp, bussen kör | 32 *Nu åker vi!* | `leksakstut` |
 
@@ -132,6 +142,7 @@ En höstack glider förbi före stoppet utan att Malin säger vad det är.
 | klipp: utsidan, detalj: **en ullig rumpa med en liten svans sticker ut ur busken vid vägen** | 41 *Vem är det där?* | |
 | gisspaus 3 s: *Bä!* hörs, lammet kliver ut framför bussen, som står helt stilla | – | `ba-gullig` |
 | lammet poppar | 42 *Ett lamm!* | `pop`, `glimt` |
+| klipp: närbild på lammet, som skakar på ullen och sedan blundar | 42b *Lammet har krullig ull. Den är varm och mjuk!* | |
 | utsidan, helbild: bussen och lammet mitt emot varandra. Paus 1 s | 43 *Oj, mitt på vägen!* | |
 | lammet tittar upp mot bussen och svarar på frågan med ett skutt | 44 *Vill lammet åka med?* | sedan `ba-gullig` |
 | **klipp: fönsterbilden. Lammet sitter bredvid nallen** och tittar ut. Paus 1 s | 45 *Nu sitter lammet bredvid nallen.* | `pop`, `ba-fniss` |
@@ -168,7 +179,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. Hela blocket i en tagning och dela vid pauserna. `rost-4` har stopp 3 och 4, `rost-3-fika` ligger mellan dem i filmen.
+Tio rader till 2026-12-24 i `rost-6-fakta.txt` (`tagning-6-fakta.mp3`; 06b i `tagning-7-kon-horn.mp3`, för i den första tagningen blev *kon* en glasskon). Resten: fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. Hela blocket i en tagning och dela vid pauserna. `rost-4` har stopp 3 och 4, `rost-3-fika` ligger mellan dem i filmen.
 
 ## Öppet
 

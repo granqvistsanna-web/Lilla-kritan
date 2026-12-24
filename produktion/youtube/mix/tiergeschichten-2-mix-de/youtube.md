@@ -1,6 +1,8 @@
 # YouTube (tyska) – Kleine Tiergeschichten 2, mixen
 
-**Godkänd av Sanna 22 dec 2026, inte uppladdad.** Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `tiergeschichten-2-mix-de.mp4` (26:10). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (orange strimma, "Tiergeschichten 2", "26 min", grisen i badet).
+**Schemalagd på YouTube 10 jan 2027 kl. 09:00:** https://youtu.be/xTrjdD8LmqE (uppladdad 2026-12-24).
+
+**Godkänd av Sanna 22 dec 2026.** Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `tiergeschichten-2-mix-de.mp4` (26:10). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (orange strimma, "Tiergeschichten 2", "26 min", grisen i badet).
 
 Byggd med `satt-ihop.sh` (ordningen i `delar.sh`): 024, 021, 020, 049, 060 och 056 med fem *Rate mal!* emellan, inga nya röster. Inga av berättelserna är med i första Tiergeschichten-mixen. Ingen tysktalande har lyssnat.
 

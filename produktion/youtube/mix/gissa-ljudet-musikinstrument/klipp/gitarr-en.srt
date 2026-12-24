@@ -15,5 +15,5 @@ Hmm.
 A guitar!
 
 5
-00:00:30,001 --> 00:00:32,284
-Listen to those guitar strings.
+00:00:30,001 --> 00:00:32,429
+The strings wiggle and hum.

@@ -8,6 +8,8 @@ Klippt ur `film/avsnitt-085.mp4` med `avsnitt/gor-shorts-ur-srt.py 085` (2026-12
 
 ## 01-formerna (26 s, film 1:43,2–2:09,2)
 
+**Schemalagd på YouTube 17 jan 2027 kl. 17:00:** https://youtube.com/shorts/hmk_xmbVVZk (uppladdad 2026-12-24).
+
 ```
 Fyrkant, trekant, cirkel rund 🟦🔺🟡 | Fyrkant, trekant, cirkel | lilla kritan
 ```

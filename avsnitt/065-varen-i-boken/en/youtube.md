@@ -1,4 +1,6 @@
 # YouTube (engelska) – Avsnitt 065 Spring in the Book
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-bok-en.png` (https://youtu.be/LRHVVpH7jqs).
 Uppladdad 5 dec 2026, schemalagd 6 dec 2026 09:00: https://youtu.be/LRHVVpH7jqs
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-065-en.mp4` (5:26). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn the Seasons", "Spring", ingen längd).

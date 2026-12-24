@@ -8,6 +8,8 @@ Klippt ur `film/avsnitt-087.mp4` med `avsnitt/gor-shorts-ur-srt.py 087` (2026-12
 
 ## 01-refrangen (26 s, film 0:06,8–0:33,0)
 
+**Schemalagd på YouTube 8 jan 2027 kl. 17:00:** https://youtube.com/shorts/ACQ7hH2QMys (uppladdad 2026-12-24).
+
 ```
 Flygplan, flygplan, upp mot skyn! ✈️🐶 | Flygplanet | lilla kritan
 ```

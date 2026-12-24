@@ -1,5 +1,7 @@
 # ABC Mix 1, A–D – text till YouTube
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/elevenlabs/miniatyr-strimma.png` (https://youtu.be/8cbpPkPwwLY).
+
 **Live:** https://youtu.be/8cbpPkPwwLY (uppladdad och publicerad 2026-12-10).
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/8cbpPkPwwLY: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.

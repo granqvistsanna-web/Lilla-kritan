@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 068 Musen och moroten i boken
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-bok.png` (https://youtu.be/LMmbDs6Lb5g).
+
 **Uppladdad på nytt 2026-12-13, schemalagd 14 dec 2026 12:00:** https://youtu.be/LMmbDs6Lb5g. Musens "ooh" är bytt mot ett pip, och Malins "Plipp, plipp" och "Hej då, kritan. Tack för hjälpen." är borta (Sanna 13/12). Den första uppladdningen, https://youtu.be/4Qpr9mZekNE, är privat och ska inte användas. (spellistor Lilla Kritan – alla avsnitt och Vardagsberättelser, svenska, gjord för barn, taggar och miniatyr inlagda. Inga svenska undertexter än.)
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-068.mp4` (5:00, godkänd 30 nov 2026, ljudet ändrat 13 dec). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Lär dig om våren", musen och moroten, renderad 7 dec med `node verktyg/miniatyr-bok-render.mjs 068`). Ställ in **Ja, det är gjort för barn**.

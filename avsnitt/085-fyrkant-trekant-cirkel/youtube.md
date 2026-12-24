@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 085 Fyrkant, trekant, cirkel
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/KKeusv_AvBk).
+
 **Utkast 2026-12-17, skrivet av Claude ur manus och sångtext (Sanna har inte läst det).** Uppladdad och schemalagd 2026-12-17: https://youtu.be/KKeusv_AvBk, publiceras 31 dec 2026 17:00 (titel, beskrivning, taggar, spellistor Barnsånger för de minsta + alla avsnitt, gjord för barn, miniatyr). Kapitlen är inte avstämda mot filmen bild för bild (filmen är 2:41).
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-085.mp4` (2:40, 160 s: sången 153,3 s + prenumerera-kortet). Miniatyr: `thumbnail/miniatyr-strimma.png` (väntar på Sanna). Ställ in **Ja, det är gjort för barn**.

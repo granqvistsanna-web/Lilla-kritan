@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 016 Blinka lilla stjärna
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/JC6coV6B3O0).
+
 **Live 13 dec 2026: https://youtu.be/JC6coV6B3O0** (spellistor: lilla kritan – alla avsnitt, Barnsånger för de minsta). Ersätter https://youtu.be/lYuuZQYO4WY (live 13 nov–13 dec, 249 visningar, nu privat).
 
 Ny i den här versionen: ett uggleho som hörs, vid 0:21 och 2:24 (förut nästan tyst), och bilden som renderades om 27 nov. Länken är bytt i de fyra Blinka-shortsen och i lucka 11.

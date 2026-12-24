@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 070 Turkosa sången
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/4sjxZsn6w_Q).
+
 **Uppladdad 2026-12-04, schemalagd 11 dec 2026 12:00:** https://youtu.be/4sjxZsn6w_Q (godkänd på feedbacksidan 4/12; spellistor, taggar, miniatyr och barninställning satta och kontrollerade i Studio)
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/4sjxZsn6w_Q: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.

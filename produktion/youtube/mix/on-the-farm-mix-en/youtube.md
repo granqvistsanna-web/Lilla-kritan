@@ -1,6 +1,8 @@
 # On the Farm (engelska bondgårdsmixen) – text till YouTube
 
-**Godkänd av Sanna 22 dec 2026, inte uppladdad.** Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `on-the-farm-mix-en.mp4` (25:41). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (röd strimma, "On the Farm", "26 min", leoparden, kon och hönan).
+**Schemalagd på YouTube 10 jan 2027 kl. 09:00:** https://youtu.be/ukd9CxqY3Sk (uppladdad 2026-12-24).
+
+**Godkänd av Sanna 22 dec 2026.** Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `on-the-farm-mix-en.mp4` (25:41). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (röd strimma, "On the Farm", "26 min", leoparden, kon och hönan).
 
 Byggd med `satt-ihop.sh` (ordningen i `delar.sh`; `klipp-sanger.sh` gör sångerna utan prenumerera-kort): böckerna 077, 075 och 076, sångerna 082, 031 och 081 och fem *Guess the drawing*. Inga nya röster eller ny musik. 080 (morötterna) finns inte på engelska.
 

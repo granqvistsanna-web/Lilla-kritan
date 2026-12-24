@@ -1,4 +1,6 @@
 # YouTube (engelska) – Avsnitt 050 Snow Tower with the Bunny
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/dHqzXlNMKkA).
 Uploaded 7 Dec 2026, scheduled 21 Dec 2026 17:00: https://youtu.be/dHqzXlNMKkA
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-050-en.mp4` (3:50, slutrenderad i molnet 7 dec, godkänd 7 dec, QA ren 7 dec: "röst tvärt vid klipp" 3:02 är rösten över ett bildklipp, ljudet obrutet). Miniatyr: `thumbnail/miniatyr-strimma-en.png` ("Snow Tower!", 4 min).

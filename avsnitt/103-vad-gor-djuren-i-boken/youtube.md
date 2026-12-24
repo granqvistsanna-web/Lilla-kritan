@@ -1,6 +1,8 @@
 # YouTube – Avsnitt 103 Vad gör djuren?
 
-**Titel, text och miniatyr godkända av Sanna 2026-12-24. Inte uppladdad.**
+**Schemalagd på YouTube 12 jan 2027 kl. 12:00:** https://youtu.be/htPoOCsjqJ4 (uppladdad 2026-12-24).
+
+**Titel, text och miniatyr godkända av Sanna 2026-12-24.**
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-103.mp4` (3:15, 1920×1080). Miniatyr: `thumbnail/flow/miniatyr-bok.png`. Ställ in **Ja, det är gjort för barn**.
 

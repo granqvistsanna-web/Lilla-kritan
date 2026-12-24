@@ -1,6 +1,8 @@
 # YouTube – Avsnitt 099 Dinon och ägget
 
-**Titel, text och miniatyr godkända av Sanna 2026-12-24. Inte uppladdad.**
+**Schemalagd på YouTube 18 jan 2027 kl. 12:00:** https://youtu.be/ACwnr3V3c2g (uppladdad 2026-12-24).
+
+**Titel, text och miniatyr godkända av Sanna 2026-12-24.**
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-099.mp4` (5:14, 1920×1080). Miniatyr: `thumbnail/flow/miniatyr-bok.png`. Ställ in **Ja, det är gjort för barn**.
 

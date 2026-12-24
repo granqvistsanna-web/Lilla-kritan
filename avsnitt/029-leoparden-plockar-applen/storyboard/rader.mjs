@@ -101,7 +101,8 @@ const MATT_EN = { '14 korgen 0': 1.24, '16 vips 0': 1.93, '16 korgen 0': 3.29, '
   '5 äpplen 0': 1.88, '10 korg 0': 0.13, '33 pall 0': 0.13, '22 korgen 0': 0.94, '28 korgen 0': 1.93 };   // Shanny 2026-12-05, whisper -ml 1 + silencedetect −35 dB
 // MATT_PL: Julias polska ord (whisper -ml 1 + silencedetect −35 dB, 2026-12-23): vips = "Do" (koszyka), korgen = "pyk" i 16, 17, 21
 // (där äpplet landar) och "koszyk" annars, äpplen = "jabłek", korg = "Koszyk", pall = "Schodki"
-const MATT_PL = {};
+const MATT_PL = { '5 äpplen 0': 0.88, '10 korg 0': 0.06, '14 korgen 0': 0.30, '16 vips 0': 1.85, '16 korgen 0': 2.89, '17 vips 0': 1.20, '17 korgen 0': 2.25,
+  '21 vips 0': 0.11, '21 korgen 0': 1.07, '22 korgen 0': 0.76, '28 korgen 0': 1.52, '33 pall 0': 0.15 };
 // ⚠ TYSKA ORDTIDER SAKNAS: mät på rösterna i roster/leoparden-plockar-applen-de/ och fyll i samma nycklar som MATT_PL.
 // Ingen reserv: ?de kastar fel tills tabellen är ifylld.
 const MATT_DE = null;

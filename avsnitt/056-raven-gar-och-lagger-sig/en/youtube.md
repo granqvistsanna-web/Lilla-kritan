@@ -1,5 +1,7 @@
 # YouTube (engelska) – Avsnitt 056 Good Night with the Fox
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/g4KRWSyxbbM).
+
 Uploaded 7 Dec 2026, scheduled 24 Dec 2026 17:00: https://youtu.be/g4KRWSyxbbM
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-056-en.mp4` (4:10, ombyggd 4 dec 2026 med stjärnor i nattfönstret). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Good Night!", "4 min").

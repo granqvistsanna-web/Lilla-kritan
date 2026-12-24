@@ -22,7 +22,10 @@ def delen(n):
         return stopp(n,nasta('grisen'),mer=lambda T,a,b:dict(glad=[(T['pop']+.1,T['pop']+1.6),(T['kyck']+.8,b+2.4)],bryn=[(T['kyck']+.5,'glad'),(a,'av')]))
     if n=='fika':
         q=J(n); F={**q['tid'],'sakslut_2':q['tid']['klunk']}; d=L.fikan(F,'gard-fika',round(-nasta('honan')*24)); V2,V3=F['liv_1']-.05,F['inn_2']-.1
-        d['klipp']=[(V2,tittafram(V2,V3),'mjuk') if abs(a-V2)<1e-6 else (a,g,m) for a,g,m in d['klipp']]; return d
+        d['klipp']=[(V2,tittafram(V2,V3),'mjuk') if abs(a-V2)<1e-6 else (a,g,m) for a,g,m in d['klipp']]
+        # nallen tittar på kon vid höstacken, och är glad en kort stund när ladan fylls i
+        K=F['ko_0']; d['klipp'].append((K,tittafram(K,F['inn_1']-.2),'mjuk')); d['klipp'].sort(key=lambda k:k[0]); d['blunda']=[(F['fakta_0'],K-.3)]
+        d['glad']=[(a,F['pop_2']+1.6) if abs(a-F['pop_2'])<1e-6 else (a,b) for a,b in d['glad']]+[(F['upp_1']+.8,F['sakslut_1']-.6),(F['mjolk']+1.,F['tack']-.3)]; return d
     if n=='lamm-a':     # bussen stannar: nallen vänder sig in från fönstret och blir häpen
         f=J('fika'); k0=round((f['slut']-f['tid']['upp0']-.2)*24)
         def in_(t): k=k0-24*1.35*t; return ('aker-loop',(k-88)/24) if k>=88 else ('slut-tur',max(k,0)/24)

@@ -9,15 +9,15 @@
 Barnet får gissa vad som låter och sedan se färgbilden bakom varje siluett. I filmen för små barn i åldern 1–4 år hörs tio vardagsljud hemma, som knackningar, ringning, skrammel och droppar.
 
 0:09 Dörren
-0:35 Telefonen
-1:03 Nycklarna
-1:31 Klockan
-2:00 Dammsugaren
-2:30 Kranen
-3:00 Tandborsten
-3:28 Tvättmaskinen
-3:58 Boken
-4:27 Sängen
+0:37 Telefonen
+1:10 Nycklarna
+1:39 Klockan
+2:12 Dammsugaren
+2:44 Kranen
+3:16 Tandborsten
+3:47 Tvättmaskinen
+4:17 Boken
+4:47 Sängen
 
 Ljudkrediter:
 Wooden Door Knocking by Cpfcfan10 (freesound.org), CC BY 4.0
@@ -36,15 +36,15 @@ Prenumerera på lilla kritan för fler sånger och små berättelser för de min
 Your child can guess ten everyday sounds, watch the crayon draw each silhouette, and discover the colorful object. Made for ages 1 to 4, the film includes knocking, ringing, jingling, dripping, brushing, and other home sounds.
 
 0:08 Door
-0:36 Telephone
-1:07 Keys
-1:36 Alarm clock
-2:07 Vacuum cleaner
-2:40 Faucet
-3:11 Toothbrush
-3:42 Washing machine
-4:14 Book
-4:45 Bed
+0:39 Telephone
+1:14 Keys
+1:44 Alarm clock
+2:18 Vacuum cleaner
+2:54 Faucet
+3:27 Toothbrush
+4:00 Washing machine
+4:32 Book
+5:05 Bed
 
 Sound credits:
 Wooden Door Knocking by Cpfcfan10 (freesound.org), CC BY 4.0

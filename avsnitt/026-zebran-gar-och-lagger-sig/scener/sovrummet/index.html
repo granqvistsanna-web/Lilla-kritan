@@ -18,9 +18,9 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, L as LANGD, ord, ORD, PL } from '/avsnitt/026-zebran-gar-och-lagger-sig/storyboard/rader.mjs';
+import { RADER, ROST, L as LANGD, ord, ORD, PL, DE } from '/avsnitt/026-zebran-gar-och-lagger-sig/storyboard/rader.mjs';
 // ?en: engelska versionen (rader.mjs läser Shannys repliker ur rostdata-en.mjs, rösterna i roster/zebran-gar-och-lagger-sig-en/), 2026-12-04
-const EN = new URLSearchParams(location.search).has('en'), X = PL ? '-pl' : EN ? '-en' : '';   // ?pl: polska versionen (PL ur rader.mjs, Julia, 2026-12-16)
+const EN = new URLSearchParams(location.search).has('en'), X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // ?pl: polska versionen (PL ur rader.mjs, Julia, 2026-12-16); ?de: tyska (Mama, 2026-12-24)
 import * as R from '/avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet/rum.js';
 const { $, kl, lerp, mjuk, del, bump, f1, lagg, K, ZX, RIM, GS, KUDDE, NALLE, NALLE_POS, ANS, POS, gasp, oronVipp, nick, skaka } = R;
 
@@ -351,7 +351,13 @@ async function ljud() {
 const PL_LJUD = { 'gnagg-gullig-8c': ['gnagg-gullig/gnagg-gullig-5', 1.09], 'gnagg-gullig-8d': ['gnagg-gullig/gnagg-gullig-7', 1.39],
   'gnagg-gullig-6': ['gnagg-mjuk/gnagg-mjuk-trumpen', 1.64], 'gnagg-gullig-6b': ['gnagg-mjuk/gnagg-mjuk-trumpen-b', 1.64] };
 const plLjud = c => { const b = PL_LJUD[c.fil.split('/').pop().replace('.m4a', '')]; return b ? { ...c, fil: E + b[0] + '.m4a', vol: b[1] } : c; };
-  const ut = (await R.ljudLista(RAD, ROST, 'zebran-gar-och-lagger-sig' + X, MER)).map(c => PL ? plLjud(c) : EN ? R.enLjud(c) : c);
+// ?de: zebrans "hallo" och "tschüss" ur de tyska tagningarna (effekter/*-de); "trumpen" (6/6b, whisper: "baby's light", "Baby!") byts
+// mot de ordlösa gnagg-mjuk-trumpen, som i polskan.
+const DE_LJUD = { 'gnagg-gullig-1c': ['gnagg-gullig-de/gnagg-gullig-1c'], 'gnagg-gullig-1d': ['gnagg-gullig-de/gnagg-gullig-1c'],
+  'gnagg-gullig-8c': ['gnagg-gullig-de/gnagg-gullig-8c'], 'gnagg-gullig-8d': ['gnagg-gullig-de/gnagg-gullig-8c'],
+  'gnagg-gullig-6': PL_LJUD['gnagg-gullig-6'], 'gnagg-gullig-6b': PL_LJUD['gnagg-gullig-6b'] };
+const deLjud = c => { const b = DE_LJUD[c.fil.split('/').pop().replace('.m4a', '')]; return b ? { ...c, fil: E + b[0] + '.m4a', vol: b[1] ?? c.vol } : c; };
+  const ut = (await R.ljudLista(RAD, ROST, 'zebran-gar-och-lagger-sig' + X, MER)).map(c => PL ? plLjud(c) : DE ? deLjud(c) : EN ? R.enLjud(c) : c);
   ut.push({ t: 2.5, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: R.KT, loop: true, fade: 0.4 });                 // kritan ritar zebran
   ut.push({ t: Rd['5a'].s + 1.0, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4.0, loop: true, fade: 0.3 });   // och kudden
   ut.push({ t: Rd['18d'].s + 1.0, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4.0, loop: true, fade: 0.3 });  // och täcket

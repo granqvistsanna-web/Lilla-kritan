@@ -37,7 +37,7 @@ export const ROST = [
   ["35-var-ar-nallen",2.87,"Ojej, a gdzie jest miś? Gdzie się schował?"],
   ["36-ser-du-nallen",2.18,"Pomożesz liskowi? Widzisz misia?"],
   ["37-ja-dar-under-sangen",1.56,"Jest! Pod łóżkiem!"],
-  ["38-dar-ar-nallen-igen",1.21,"A kuku, misiu!"],
+  ["38-dar-ar-nallen-igen",1.37,"A kuku, misiu!"],
   ["39-lilla-lampan",2.21,"A mała lampka… będzie dla misia!"],
   ["40-lysa-hela-natten",2.34,"Lampki mogą świecić całą noc."],
   ["41-ar-du-somnig",1.13,"Chce ci się spać?"],

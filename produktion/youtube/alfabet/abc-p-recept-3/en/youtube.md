@@ -1,4 +1,6 @@
 # YouTube (engelska) – Crayon's ABC: The Letter P
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/w9S5L65QA_8).
 Uppladdad 13 dec 2026, schemalagd 6 jan 2027 17:00: https://youtu.be/w9S5L65QA_8
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/w9S5L65QA_8: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.

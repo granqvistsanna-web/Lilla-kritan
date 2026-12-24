@@ -1,5 +1,7 @@
 # YouTube (tyska) – Avsnitt 056 Der Fuchs geht ins Bett
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-de.png` (https://youtu.be/I-N6ND0-Ozc).
+
 Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-056-de.mp4` (3:50). Miniatyr: `thumbnail/miniatyr-strimma-de.png`. Uppladdad 19 dec 2026, schemalagd till 3 jan 2027 kl. 09:00: https://youtu.be/I-N6ND0-Ozc (spellistor Alle Folgen + Kleine Tiergeschichten). **Miniatyren är en automatisk bild ur filmen:** Studio krävde engångsverifiering för fler egna miniatyrer 19/12; byt till filen när gränsen släppt (videons ⋮-meny/Ändra). Taggarna kortades 19/12 (utan *ab 3 jahren* och *deutsch für kinder*): Studio tar högst 500 tecken.
 
 En bilderbok utan sång (Kleine Tiergeschichten), en godnattsaga: Mama (ElevenLabs) berättar och räven svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. *Gute-Nacht-Geschichte* står i titeln eftersom föräldrar söker på det (`produktion/youtube/kanal-de/research-2026-12-17.md`).

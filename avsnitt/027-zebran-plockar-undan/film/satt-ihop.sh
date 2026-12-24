@@ -34,6 +34,8 @@ if [ "$1" = --pl ]; then
   langd $UT; exit
 fi
 X=""; I=intro; R=""; [ "$1" = --en ] && X=-en && I=intro-en-zebran-zebbe && R=:out_range=tv && shift
+# --de: samma sak på tyska (tyskt intro med zebran, sovrummet-de, prenumerera-de) → film/avsnitt-027-de.mp4 (2026-12-24)
+[ "$1" = --de ] && X=-de && I=intro-de-zebran-zebbe && R=:out_range=tv && shift
 UT=${1:-film/avsnitt-027$X.mp4}   # annan utfil för förhandsvisningen
 INTRO=../../produktion/youtube/bilderbok-intro
 PREN=../../produktion/youtube/prenumerera

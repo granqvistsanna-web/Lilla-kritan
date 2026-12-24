@@ -1,5 +1,7 @@
 # YouTube (engelska) – Avsnitt 082 Tractor Song
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/KNaMRFEYQ6c).
+
 **Uppladdad 2026-12-19, schemalagd 9 jan 2027 17:00: https://youtu.be/KNaMRFEYQ6c** (Tiny Crayon TV, kontrollerad i Studio). Miniatyr `thumbnail/miniatyr-strimma-en.png` med etiketten, gjord för barn, engelska (USA), 25 taggar, spellistor All episodes, Kids songs och Cars, buses and boats. Texten är utkastet från 17/12 oförändrad (kapitlen stämmer med whisper-tiderna i `en/sang.md`).
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-082-en.mp4` (1:40, sången 1:33 + prenumerera-kortet). Miniatyr: `thumbnail/miniatyr-strimma-en.png`. Ställ in **Yes, it's made for kids**, English (US).

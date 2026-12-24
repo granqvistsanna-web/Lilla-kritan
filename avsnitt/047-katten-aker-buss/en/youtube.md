@@ -1,4 +1,6 @@
 # YouTube (engelska) – Avsnitt 047 Bus Ride to Grandma's with the Kitty
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/0yuDZ004Sqg).
 Uploaded 8 Dec 2026, scheduled 21 Dec 2026 09:00: https://youtu.be/0yuDZ004Sqg
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-047-en.mp4` (5:45, slutrenderad i molnet 8 dec, godkänd 7 dec, QA ren 8 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png` ("Bus Ride!", 6 min).

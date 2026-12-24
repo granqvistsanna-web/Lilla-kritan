@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 053 Leoparden städar
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/zBMx7D2r3Jw).
+
 **Offentlig sedan 2026-12-02:** https://youtu.be/zBMx7D2r3Jw (filmen från 2 dec; "Återanvänd detaljer" från den gamla, miniatyren laddad igen. Den gamla uppladdningen https://youtu.be/QXmL56ugviU är privat sedan 2026-12-02.)
 
 En bilderbok utan sång, som 020 Grisen badar: Malin berättar och leoparden svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång.

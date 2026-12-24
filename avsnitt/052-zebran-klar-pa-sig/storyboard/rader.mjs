@@ -16,8 +16,9 @@ const UPPSKATTAD = [];
 const langd = (namn, text) => existsSync(ROSTER + namn + '.m4a')
   ? +(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ROSTER + namn + '.m4a'])).toFixed(2)
   : (UPPSKATTAD.push(namn), gissa(text));
-export const DE = globalThis.process?.env.DE === '1', EN = DE || globalThis.process?.env.EN === '1';
-export const X = DE ? '-de' : EN ? '-en' : '';   // DE=1: tyska versionen (Mama, 2026-12-13), samma rytm som den engelska (PAUS, SLAG) med egna ordtider
+// PL=1: polska versionen (Julia, rostdata-pl.mjs, 2026-12-24), samma rytm som den engelska med egna ordtider
+export const DE = globalThis.process?.env.DE === '1', PL = globalThis.process?.env.PL === '1', EN = DE || PL || globalThis.process?.env.EN === '1';
+export const X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // DE=1: tyska versionen (Mama, 2026-12-13), samma rytm som den engelska (PAUS, SLAG) med egna ordtider
 // Engelska: Shanny är snabbare (Sanna 4/12 "Shanny is overall a bit too fast"): rösten rörs inte (minnet malin-taltempo), i stället räknas
 // varje replik PAUS längre, så att allt efter den (zebrans svar, nästa replik, scenens reaktioner via rader-en.json) kommer 0,6 s senare.
 export const PAUS = EN ? 0.6 : 0;
@@ -27,8 +28,8 @@ export const ROST = EN ? (await import(`./rostdata${X}.mjs`)).ROST.map(([n, t, l
 // reply to what goes on first"): 10 = 10a, 54 = 10b (ROST-platser efter de 53 svenska; rostdata-en.mjs har hela tagningen).
 if (EN) { const ENR = new URL(`../../../assets/ljud/roster/zebran-klar-pa-sig${X}/`, import.meta.url).pathname,
   m = n => +(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ENR + n + '.m4a'])).toFixed(2) + PAUS;
-  ROST[9] = ['10a-kla-pa-kroken-forst', DE ? 'Erst mal anziehen! Da hängen die Sachen. Hm… was kommt zuerst?' : "Let's get dressed! Clothes on the hook. Hmm… what goes on first?", m('10a-kla-pa-kroken-forst')];
-  ROST[53] = ['10b-strumporna-bra-ide', DE ? 'Die Socken? Genau! Erst die Socken.' : 'Socks? Good idea! Socks first.', m('10b-strumporna-bra-ide')]; }
+  ROST[9] = ['10a-kla-pa-kroken-forst', PL ? 'No to się ubieramy! Tu wiszą ubranka. Hmm… od czego zaczniemy?' : DE ? 'Erst mal anziehen! Da hängen die Sachen. Hm… was kommt zuerst?' : "Let's get dressed! Clothes on the hook. Hmm… what goes on first?", m('10a-kla-pa-kroken-forst')];
+  ROST[53] = ['10b-strumporna-bra-ide', PL ? 'Od skarpetek? No pewnie! Najpierw skarpetki.' : DE ? 'Die Socken? Genau! Erst die Socken.' : 'Socks? Good idea! Socks first.', m('10b-strumporna-bra-ide')]; }
 const L = n => ROST[n - 1][2];
 const PA_MATT = { 11: 1.99, 30: 1.86, 33: 1.97, 39: 1.99, 49: 1.55, 52: 1.43 };   // 49, 52: tagning 4 (2026-11-26)
 // nya repliker (49, 52) innan de mätts: uppskattat ur texten fram till "…"
@@ -37,7 +38,11 @@ const PA_MATT = { 11: 1.99, 30: 1.86, 33: 1.97, 39: 1.99, 49: 1.55, 52: 1.43 }; 
 //   (nyfiken, svar); kul = [nicket, skuttet] i replik 9; upp18 = "tillsammans"/"together" (öronen lyfts); lyft25 = "där inne"/"in there"
 //   (mössans kant lyfts); klader = strumpor, mössa, halsduk, jacka, stövlar i 53 (varje plagg glimtar).
 // Engelska: tystnaderna i Shannys filer (silencedetect) och whisper ord för ord, 2026-12-04. Svenska som förut (bråkdelar av replikens längd).
-export const ORD = DE
+export const ORD = PL
+  ? { pa: { 11: 1.53, 30: 1.21, 33: 1.28, 39: 1.50, 49: 1.49, 52: 1.26 },   // Julia, silencedetect −35 dB + whisper på bitarna 2026-12-24
+      rad10: { krok: 1.37, nyfiken: 2.3, tillbaka: 2.74, svar: 4.65, b: 7.35, str: 2.09, strNr: 54 },   // 10a 4,45 s, 10b = "Od skarpetek? …", str = "Najpierw"
+      kul: [0.8, 1.73], upp18: 1.2, lyft25: 1.01, klader: [0.07, 1.11, 1.48, 2.52, 3.37] }
+  : DE
   ? { pa: { 11: 1.12, 30: 1.14, 33: 1.24, 39: 1.14, 49: 1.20, 52: 1.34 },   // Mama, mätt med fonemen i qa-uttal.py 2026-12-13
       rad10: { krok: 1.2, nyfiken: 1.55, tillbaka: 2.85, svar: 4.57, b: 7.26, str: 1.62, strNr: 54 },
       kul: [1.2, 1.9], upp18: 1.0, lyft25: 1.06, klader: [0.16, 0.82, 1.52, 2.14, 3.12] }
@@ -137,6 +142,11 @@ for (const r of RADER) r.d = +r.d.toFixed(2);
 // engelska: zebrans hej/hej då ur <familj>-en/ (samma filnamn) där en engelsk tagning finns (plan-alla-avsnitt.md, receptändring 4)
 const EF = new URL('../../../assets/ljud/effekter/', import.meta.url).pathname;
 if (EN) for (const r of RADER) for (const l of r.ljud || []) { const [fam, fil] = l[0].split('/'); if (existsSync(`${EF}${fam}${X}/${fil}.m4a`)) l[0] = `${fam}${X}/${fil}`; }
+// polska: svenska ord i zebrans ljud (whisper 2026-12-24: "hej då", "nej" hörs som "Nie!") byts mot ordlösa läten ur samma familj; "Hej!" får vara kvar
+const PL_LJUD = { [HEJDA]: Z('fortjust', 'b'), [Z('hejda')]: Z('fniss', 'b'), [NEJ]: Z('trumpen'), [Z('nej')]: Z('trumpen', 'b') };
+if (PL) for (const r of RADER) for (const l of r.ljud || []) l[0] = PL_LJUD[l[0]] || l[0];
+// polska: det nyfikna lätet i rad 4 läggs i Julias paus efter "ubranka." (2,29–2,74 s) och kortas så att det inte ligger under rösten
+if (PL) RADER.find(r => r.id === '4').ljud.find(l => l[0] === Z('nyfiken')).push(0.45);   // tredje värdet = längd i s
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   writeFileSync(HAR + `../scener/sovrummet/rader${X}.json`, JSON.stringify({ RADER, ROST: ROST.map(([n, t, l]) => [n, l, t]), PA: Object.fromEntries([11, 30, 33, 39, 49, 52].map(n => [n, +PA(n).toFixed(2)])), UPPSKATTAD, ORD }, null, 1));

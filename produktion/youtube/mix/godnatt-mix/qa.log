@@ -1,9 +1,10 @@
-godnatt-mix-utkast-6 längd 1569.933333   I: -14.6 LUFS  Peak: -1.7 dBFS 
+plats 1: bash verktyg/qa-film.sh produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7.mp4
+godnatt-mix-utkast-7 längd 1569.933333   I: -14.6 LUFS  Peak: -1.7 dBFS 
  svart: black_start:1562.766667 black_end:1563.366667;black_start:1569.233333 black_end:1569.9;
  fryst >3s: freeze_start: 913.966667 freeze_duration: 3.2 
  tyst >3s: 
  färgomfång: 
  boil film (median 0.0 px/s, gräns 4.0): 1135-1139s(6)
  röst tvärt vid klipp (148 klipp): 1211.24s 1245.37s 1291.13s
- kontaktark: produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-6-qa.jpg
+ kontaktark: produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7-qa.jpg
  titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

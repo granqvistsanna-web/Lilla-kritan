@@ -1,4 +1,6 @@
 # YouTube (engelska) – Crayon's ABC: The Letter D
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/7ZwqjMQoI3A).
 Uppladdad 7 dec 2026, schemalagd 16 dec 2026 17:00: https://youtu.be/7ZwqjMQoI3A
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/7ZwqjMQoI3A: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; kontrollerad mot den offentliga bilden.

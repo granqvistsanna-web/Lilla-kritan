@@ -1,0 +1,10 @@
+06b-kon-horn  [warm] Den har två horn, och stora mjuka öron.
+12b-grisens-tryne  [warm] Grisen har ett runt tryne. Det luktar den med!
+34b-honans-kam  [warm] Hönan har en röd kam på huvudet.
+36b-honan-mamma  [warm] Hönan är kycklingens mamma.
+42b-lammets-ull  [warm] Lammet har krullig ull. Den är varm och mjuk!
+23b-ho-ar-gras  [warm] Hö är torkat gräs. Det äter kon!
+26b-blasten  [curious] Bara den gröna blasten syns.
+26c-moroten-ar-en-rot  [happy] Moroten är en rot, som man kan äta!
+28b-stor-dorr  [warm] Dörren är stor, så att kon får plats.
+30b-mjolken-fran-kon  [happy] Mjölken kommer från kon!

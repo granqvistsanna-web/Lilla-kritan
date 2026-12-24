@@ -602,6 +602,11 @@ function ljud() {
       ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: v ?? 1.2 });
     }
   }
+  // polska: ett spinn som når in i nästa replik tonas ut innan den börjar (inga djurljud under rösten)
+  if (SPR === 'pl') for (const c of ut.filter(c => c.fil.includes('/spinn-'))) {
+    const nasta = Math.min(...ut.filter(v => v.fil.startsWith(ROSTMAPP) && v.t > c.t).map(v => v.t));
+    if (nasta - c.t < 2.5) Object.assign(c, { langd: nasta - c.t, fade: 0.15 });
+  }
   ut.push({ t: INN, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: 7, loop: true, fade: 0.4 });
   ut.push({ t: R['5a'].s + 0.6 + LANGD(9), fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4.0, loop: true, fade: 0.3 });
   ut.push({ t: R['9c'].s + 0.6 + LANGD(32), fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: RITP, loop: true, fade: 0.3 });

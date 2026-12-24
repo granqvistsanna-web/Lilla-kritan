@@ -18,14 +18,14 @@
 19-bredvid-kon  [warm] Baranek chce spać przy krówce. Jak miło.
 20-god-natt-lammet  [warm] Dobranoc, baranku. Słodkich snów.
 41-hej-honan  [warm] A tu jest kurka. Cześć, kurko.
-42-kycklingarna  [happy] I są kurczaczki. Pi, pi, pi!
+42-kycklingarna  [happy] A tu są kurczaczki. Pi, pi, pi!
 43-under-vingen  [warm] Kurczaczki chowają się mamie pod skrzydełko. Jak cieplutko.
 44-god-natt-honan  [warm] Dobranoc, kurko. Dobranoc, kurczaczki.
 21-bara-ladan  [warm] Została już tylko stodoła.
 23-god-natt-ladan  [warm] Dobranoc, stodoło.
 24-stjarnorna-lyser  [warm] Zobacz, gwiazdki świecą.
 25-atta-stjarnor  [warm] Jedna, dwie, trzy, cztery, pięć, sześć, siedem, osiem. Osiem gwiazdek!
-26-var-och-en  [warm] Dla każdego śpioszka jedna gwiazdka.
+26-var-och-en  [warm] Jedna gwiazdka dla każdego, kto śpi.
 27-alla-sover  [warm] Cała farma już śpi.
 28-manen-lyser  [warm] A księżyc świeci całą noc.
 29-god-natt-garden  [warm] Dobranoc, farmo.

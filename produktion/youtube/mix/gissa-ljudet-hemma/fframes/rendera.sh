@@ -8,6 +8,7 @@ export PATH=$HOME/.cargo/bin:$PATH
 SAKER=${@:-dorr telefon nycklar klocka dammsugare kran tandborste tvattmaskin bok sang}
 mkdir -p ../klipp
 python3 prep.py $SAKER
+for s in $SAKER; do [ $s = tvattmaskin ] || [ -d ../delar/$s ] || python3 ../delar/bygg.py $s; done   # de rörliga delarna
 cargo build --release --offline 2>&1 | grep -E '^error' -A8 && exit 1
 sprak() { for s in $SAKER; do
   export SAK=$s SPRAK=$1; ut=../klipp/$s; [ $1 = en ] && ut=$ut-en

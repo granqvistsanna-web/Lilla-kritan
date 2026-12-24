@@ -15,5 +15,5 @@ Hmm…
 En gitarr!
 
 5
-00:00:28,218 --> 00:00:30,632
-Gitarrens strängar klingar.
+00:00:28,218 --> 00:00:30,772
+Strängarna darrar och sjunger.

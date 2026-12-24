@@ -1,8 +1,10 @@
 # Guess the Sound v2 (engelska) – text till YouTube
 
-**Titel, text och miniatyr godkända av Sanna 2026-12-24. Inte uppladdad.**
+**Titel, text och miniatyr godkända av Sanna 2026-12-24.**
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `gissa-ljudet-v2-en-ansikten.mp4` (10:25, 1920×1080). Undertexter: `gissa-ljudet-v2-en.srt` (engelska, med tidskoder). Miniatyr: `thumbnail/miniatyr-strimma-en.png`.
+**Schemalagd på YouTube 12 jan 2027 kl. 09:00:** https://youtu.be/5d4-cbzZPnU (uppladdad 2026-12-24, filmen från 24/12 kl. 00:16).
+
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `gissa-ljudet-v2-en.mp4` (10:25, 1920×1080). Undertexter: `gissa-ljudet-v2-en.srt` (engelska, med tidskoder). Miniatyr: `thumbnail/miniatyr-strimma-en.png`.
 
 Ny version med siluetter av `../gissa-ljudet-liggande/`, som ligger uppe och får vara kvar: https://youtu.be/Hu53ZnAEX5k. Därför en annan titel än den.
 

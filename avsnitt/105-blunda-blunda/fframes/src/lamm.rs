@@ -35,18 +35,24 @@ fn vrid([x, y]: [f64; 2], grader: f64) -> [f64; 6] { let (s, c) = grader.to_radi
 fn tr(m: [f64; 6]) -> String { format!("matrix({:.5} {:.5} {:.5} {:.5} {:.3} {:.3})", m[0], m[1], m[2], m[3], m[4], m[5]) }
 
 /// en form som glider mellan en fylld ellips [cx, cy, rx, ry] (k 0) och en båge längs ellipsen b från a° till c° (k 1), utan byte och utan toning:
-/// ögat som sluts, munnen som öppnas. Ritas med fyllning och en linje som växer till bågens bredd.
+/// munnen som öppnas. Ritas med fyllning och en linje som växer till bågens bredd.
 pub fn form_d(e: [f64; 4], b: [f64; 4], [a, c]: [f64; 2], k: f64) -> String {
     const N: usize = 24;
     let q = |i: usize, s: f64| { let u = i as f64 / N as f64; let (w, v) = (PI * u, (a + (c - a) * u).to_radians());
         let l = |x: f64, y: f64| x + (y - x) * k; format!("{:.2} {:.2}", l(e[0] - e[2] * w.cos(), b[0] + b[2] * v.cos()), l(e[1] - s * e[3] * w.sin(), b[1] + b[3] * v.sin())) };
     format!("M{}Z", (0..=N).map(|i| q(i, 1.)).chain((0..=N).rev().map(|i| q(i, -1.))).collect::<Vec<_>>().join("L"))
 }
-/// ett öga som sluts: glansen [dx, dy, r] krymper och följer ögats övre kant ner, linjen växer till bredden w
-pub fn oga<'a>(e: [f64; 4], b: [f64; 4], v: [f64; 2], k: f64, w: f64, farg: &'a str, [gx, gy, gr]: [f64; 3]) -> Svgr<'a> {
-    let r = gr * (1. - k / 0.6).max(0.);
-    svgr!(<g><path d={form_d(e, b, v, k)} fill={farg} stroke={farg} stroke-width={w * k} stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx={e[0] + gx} cy={e[1] + gy * (1. - k) + (b[1] + b[3] - e[1]) * k} r={r} fill="#fff" /></g>)
+/// ett öga som sluts, k 0–1: det trycks mjukt ihop från båda hållen till en tunn lins och böjs först sist till bågen. Ett lock som sänks uppifrån
+/// skar ögat rakt av och såg surt ut halvvägs (Sanna 2026-12-22 "Soften the eyes"). Glansen [dx, dy, r] krymper, linjen växer till bredden w.
+pub fn oga<'a>(e: [f64; 4], b: [f64; 4], [a, c]: [f64; 2], k: f64, w: f64, farg: &'a str, [gx, gy, gr]: [f64; 3]) -> Svgr<'a> {
+    const N: usize = 24;
+    let r = gr * (1. - k / 0.6).max(0.); let bojs = mjuk((k - 0.6) / 0.4);
+    let mitt = { let m = ((a + c) / 2.).to_radians().sin(); b[1] + b[3] * (a.to_radians().sin() + m) / 2. };   // bågens mitt i höjdled: dit sjunker linsen
+    let q = |i: usize, s: f64| { let u = i as f64 / N as f64; let (w, v) = (PI * u, (a + (c - a) * u).to_radians()); let l = |x: f64, y: f64, k: f64| x + (y - x) * k;
+        format!("{:.2} {:.2}", l(e[0] - e[2] * w.cos(), b[0] + b[2] * v.cos(), k), l(l(e[1], mitt, k), b[1] + b[3] * v.sin(), bojs) - s * e[3] * (1. - k) * w.sin()) };
+    let d = format!("M{}Z", (0..=N).map(|i| q(i, 1.)).chain((0..=N).rev().map(|i| q(i, -1.))).collect::<Vec<_>>().join("L"));
+    svgr!(<g><path d={d} fill={farg} stroke={farg} stroke-width={w * k} stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx={e[0] + gx} cy={e[1] + gy * (1. - k) + (mitt - e[1]) * k} r={r} fill="#fff" /></g>)
 }
 
 impl Lamm {

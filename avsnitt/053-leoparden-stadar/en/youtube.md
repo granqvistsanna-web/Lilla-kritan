@@ -1,4 +1,6 @@
 # YouTube (engelska) – Avsnitt 053 Tidy Up
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/F8rCyimMsyY).
 Uppladdad 5 dec 2026, schemalagd 7 dec 2026 17:00: https://youtu.be/F8rCyimMsyY
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-053-en.mp4` (4:18). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Tidy Up!", "4 min").

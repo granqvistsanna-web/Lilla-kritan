@@ -4,6 +4,11 @@ Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och raden *Å, Ä
 
 **Scenen är byggd och förhandsvisningen (4:28 med prenumerera-kortet, `--snabb`, instrumentalt disco) ligger under Att granska som ABC-ae3 sedan 2026-12-23. Väntar på Sannas granskning av filmen och riggen, sedan slutrendering i 1080p.**
 
+## Feedback 24 december 2026 (gäller före allt nedan)
+
+- **Älgen är större i hela filmen** (Sanna, 0:59 *"bigger elk"*), som åsnan i Å: `MITT` 1,5 och `NARA` 1,62 (var 1,2 och 1,35), vid rutschkanan `KOMPIS` och `NARAK` 1,25 (var 0,95, höjden 537 px mot 408), i discot 1,45 (var 1,15) och 60 px längre åt vänster, så att arm och svans går fria från klossen. I närbilderna vid rutschkanan glider Ä-märket upp ur bild (`markeUt`, `markeIn`), annars går hornen in under det, och kameran står lite längre bort: 1,6 när älgen är ledsen (var 2,0), 1,28 när ägget och äpplet åker (var 1,4, så att hornen ryms i hoppen) och 1,35 i discot (var 1,5). Klossarna och gömleken är som förut.
+- **Ä-märkets toner är nya** (0:09 *"when letter ä says ä sounds like ah"*): alla sex mäter F1 660–950 och F2 2 100–2 370 Hz (de gamla 1 640–1 960). `x-glad`, `x-ja` och `x-hejda` lästes in en gång till 24/12 efter *"Bä! Ä! Bä! Ä!"* (`olivia-15-ba`, `olivia-16-ba`), eftersom 23 decembers versioner låg nära *a* (F2 1 765–2 000, sparade i `aldre/lat-som-a-2/`).
+
 **Meningen:** Älgen vill åka rutschkana, men rutschkanan är för liten för en älg. Malin ber kritan rita något som kan åka, på Ä. Kritan ritar fel (en ballong, som flyger iväg i stället för att åka, hej då!). Kritan ritar ett ägg, som åker ner: wiii! Sedan rullar något rött in vid kanten. Det är ett äpple! Det hoppar uppför stegen och åker också, och sedan åker ägget och äpplet tillsammans en gång till.
 
 Orden är **älg, ägg, äpple**, alla med **kort ä** (som i *älg*, samma ä i alla tre). Ä före r låter öppnare (*ärta*, *ärm*) och långt ä (*äta*) låter annorlunda, så de tas inte med. Ballongen är den udda både i berättelsen och i muren.

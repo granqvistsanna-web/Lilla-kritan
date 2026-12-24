@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 081 Lilla morot
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/fStwC7UUbvg).
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-081.mp4` (slutrenderad 16 dec 2026, `satt-ihop-musik.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (väntar på Sanna). Uppladdad som privat 16 dec 2026: https://youtu.be/vYPpxpA2U1Q (titel, beskrivning, taggar, spellistor, gjord för barn, ingen miniatyr). Inget datum än.
 
 **Ny uppladdning 2026-12-17 (Sanna: ersätt med nya filer):** schemalagd https://youtu.be/fStwC7UUbvg, publiceras 18 dec 2026 17:00, med titel, beskrivning, taggar, spellistor, gjord för barn och miniatyren `thumbnail/miniatyr-strimma.png`. Den gamla privata videon vYPpxpA2U1Q är raderad (0 visningar). Länkarna ovan till vYPpxpA2U1Q gäller inte längre.

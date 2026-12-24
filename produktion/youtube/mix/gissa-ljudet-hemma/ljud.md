@@ -6,7 +6,11 @@ Length: 1.8 seconds. Close, dry sound of three slow, friendly knocks on a solid 
 
 ## 2. Telefonen (`telefon`)
 
-Ingen prompt: en mobilsignal gjord i kod, `ringsignal.py` (2026-12-23, Sanna: *"very old timey phone, make more modern"*). Sex mjuka marimbatoner två gånger och telefonens vibration, 2,4 s. ElevenLabs sex försök samma dag lät i spektrogrammet som en gammal klocka och användes inte.
+Ingen prompt: en klassisk ringklocka, "rrrring … rrrring" (2026-12-24, Sanna: *"more classic ring tone rrrr"*). Två klockor (1 283 och 1 656 Hz), 20 slag i sekunden, två signaler med paus emellan, 3,3 s, `gissa-telefon-5`. `ringsignal.py` gör den ur `ringklocka-original.mp3`.
+
+Källa: "Old style phone ringer" av MPTSound, CC0 1.0, https://freesound.org/people/MPTSound/sounds/552484 (via Openverse). CC0 kräver ingen kredit på YouTube.
+
+Mobilsignalen från 2026-12-23 (marimba, gjord i kod) är kvar som `gissa-telefon-4`.
 
 ## 3. Nycklarna (`nycklar`)
 

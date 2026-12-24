@@ -8,6 +8,8 @@ Klippt ur `film/avsnitt-083.mp4` med `avsnitt/gor-shorts-ur-srt.py 083` (2026-12
 
 ## 01-refrangen (29 s, film 0:10,3–0:38,9)
 
+**Schemalagd på YouTube 11 jan 2027 kl. 17:00:** https://youtube.com/shorts/Vl489bvaH9Q (uppladdad 2026-12-24).
+
 ```
 Tuff, tuff, tuff, tåget går! 🚂🐭 | Tåget går | lilla kritan
 ```

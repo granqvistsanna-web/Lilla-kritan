@@ -399,7 +399,6 @@ const TAL = {
   'n-vatten-v': 'Något med vatten, på Ve, tack!',
   'p-vattenkanna': 'En vattenkanna!',
   'p-ocksa-vattenkanna': 'Vattenkanna börjar också på Ve!',
-  'n-stril': 'Stril, stril! Nu får grodden vatten.',
   'n-vaxer': 'Titta! Grodden växer!',
   'n-tack': 'Tack, kritan!',
   'n-rankan': 'Rankan växer och växer!',
@@ -632,20 +631,20 @@ kanner(kanna.svar + 0.3, kanna.svar + 2.4, 'jatteglad', 'hurra'); fxf(kanna.svar
   flytta(kanna, a, ...HALL_P, 0.9); HALLA[0] = a; kanna.levande.push(HALLA);
   kamTill(a, 430, 614, 1.45, 1.0);   // handtaget går fritt under V-märket
   kompis.levande.push([a + 0.2, 'titta', b + 2.4, 'nyfiken', { rikt: -1, bada: 1, upp: -0.4 }]);
-  DROPPAR[0] = b; DROPPAR[1] = b + 2.0; fxf(b, 'droppar/droppar-1', 0.7); fxf(b + 0.6, 'regn-droppar/regn-droppar-2', 0.45, { langd: 1.6, fade: 0.5 });
-  VX.torr.push([b + 0.2, 1], [b + 2.0, 0]);   // jorden mörknar: den får vatten
-  t = sag(b + 0.5, 'n-stril') + 0.3;
+  DROPPAR[0] = b; DROPPAR[1] = b + 1.8; fxf(b, 'droppar/droppar-1', 0.7); fxf(b + 0.6, 'regn-droppar/regn-droppar-2', 0.45, { langd: 1.6, fade: 0.5 });
+  VX.torr.push([b + 0.2, 1], [b + 1.8, 0]);   // jorden mörknar: den får vatten
+  // ingen replik här (Sanna 2026-12-23: "this line stril makes no sense, remove"): vattnet, kannans färd och grodden bär stunden, lite tätare än förut
   // kannan rätar upp sig och svävar över valen till golvet till höger, innan grodden växer: annars växer den in i strilmunstycket
-  HALLA[2] = b + 2.9; kamTill(b + 2.5, 960, 540, 1, 1.0);
-  const c0 = flytta(kanna, b + 2.7, ...KANNA_SIDA, 0.7), c1 = flytta(kanna, c0, ...KANNA_GOLV, 2.0);   // först lite åt höger (fri från bokstavsmärket), sedan i en båge över valen
+  HALLA[2] = b + 2.6; kamTill(b + 2.2, 960, 540, 1, 1.0);
+  const c0 = flytta(kanna, b + 2.3, ...KANNA_SIDA, 0.6), c1 = flytta(kanna, c0, ...KANNA_GOLV, 1.8);   // först lite åt höger (fri från bokstavsmärket), sedan i en båge över valen
   kanna.bagar.push([c0, c1, 365]); kanna.skuggaFran = c1 - 0.5; kanna.levande.push([c0, 'gunga', c1]); fx(c0, 'swoosh', 0.4); fxf(c1 - 0.05, 'duns/duns-2', 0.35);
-  kompis.levande.push([c0 + 0.2, 'titta', c1 + 0.2, 'glad', { rikt: 1, bada: 1, upp: 0.6 }]);
+  kompis.levande.push([c0 + 0.2, 'titta', c1 - 0.2, 'glad', { rikt: 1, bada: 1, upp: 0.6 }]);
   // grodden reser sig och bladen blir större, valen jublar
-  const g0 = Math.max(t, c1 + 0.8); kamTill(c1 + 0.1, 430, 650, 1.45, 0.9); VX.hang.push([g0, 1.25], [g0 + 1.2, 0]); VX.stor.push([g0, 1], [g0 + 1.4, 1.8]);
-  kompis.levande.push([c1 + 0.5, 'titta', g0 + 0.8, 'nyfiken', { rikt: -1, bada: 1, upp: -0.4 }]);
-  fxf(g0 + 0.1, 'fro-prassel/fro-prassel-1', 0.7); fx(g0 + 1.2, 'pling', 0.4); GN.push([g0 + 1.2, KRUKA_P[0], 640, 110, 80]);
-  kanner(g0 + 0.9, g0 + 1.5 + D['n-vaxer'] + 0.5, 'jatteglad', 'hurra'); fxf(g0 + 1.0, BRUM(2), 0.8, { langd: 1.6, fade: 0.3 });
-  t = sag(g0 + 1.6, 'n-vaxer') + 0.4; kamTill(t - 0.2, 960, 540, 1, 1.0); }
+  const g0 = c1 + 0.4; kamTill(c1 - 0.05, 430, 650, 1.45, 0.9); VX.hang.push([g0, 1.25], [g0 + 1.0, 0]); VX.stor.push([g0, 1], [g0 + 1.2, 1.8]);
+  kompis.levande.push([c1, 'titta', g0 + 0.4, 'nyfiken', { rikt: -1, bada: 1, upp: -0.4 }]);
+  fxf(g0 + 0.1, 'fro-prassel/fro-prassel-1', 0.7); fx(g0 + 0.9, 'pling', 0.4); GN.push([g0 + 0.9, KRUKA_P[0], 640, 110, 80]);
+  kanner(g0 + 0.5, g0 + 1.0 + D['n-vaxer'] + 0.5, 'jatteglad', 'hurra'); fxf(g0 + 0.5, BRUM(2), 0.8, { langd: 1.6, fade: 0.3 });
+  t = sag(g0 + 1.1, 'n-vaxer') + 0.4; kamTill(t - 0.2, 960, 540, 1, 1.0); }
 // valen nickar till kritan: tack!
 { const a = t + 0.2, k1 = a + 0.7 + D['n-tack'] + 0.8;
   KVISA.push([a, k1]); kompis.levande.push([a + 0.3, 'nicka']);

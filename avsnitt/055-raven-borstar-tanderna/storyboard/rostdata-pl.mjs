@@ -8,7 +8,7 @@ export const ROST = [
   ["06-vad-roligt",1.68,"Dobrze? To się cieszę!"],
   ["07-bla-bar",2.22,"Ojej! Masz niebieskie ząbki!"],
   ["08-atit-blabar",1.08,"Jadłeś jagody?"],
-  ["09-vad-gott",1.54,"Mniam, pycha!"],
+  ["09-vad-gott",1.63,"Mniam, pycha!"],
   ["10-ska-vi-borsta",1.08,"Umyjemy ząbki?"],
   ["11-bra-ide",1.62,"Tak? No to super!"],
   ["12-for-liten",2.21,"Oj! Jaka malutka szczoteczka!"],

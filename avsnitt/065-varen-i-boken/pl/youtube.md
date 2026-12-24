@@ -1,5 +1,7 @@
 # YouTube (polska) – Avsnitt 065 Wiosna w książeczce
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-bok-pl.png` (https://youtu.be/2IKc_YigaZk).
+
 **Offentlig sedan 19 dec 2026 kl. 23.45** (Sanna: *"gör fler polska videor offentliga"*, alla schemalagda), i stället för det schemalagda datumet.
 
 **Schemalagd 28 feb 2027 kl. 17:00** (19 dec 2026): https://youtu.be/2IKc_YigaZk, med titel, beskrivning och taggar nedan och miniatyren `miniatyr-bok-pl.png` inlagd. Spellista *Bajki w książeczce*.

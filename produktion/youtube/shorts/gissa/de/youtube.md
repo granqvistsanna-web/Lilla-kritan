@@ -2,6 +2,8 @@
 
 Titlar och beskrivningar för de 34 Shorts som är inspelade på tyska (2026-12-13). Filmerna: `<tema>/<ord>/<ord>-staende-de.mp4`, undertexter: `../../undertexter/gissa-<ord>-de.srt`. Ingen tysktalande har läst texterna.
 
+**Schemalagda 2026-12-24 (kl. 17:00):** spade 17 feb 2027 https://youtube.com/shorts/tWhLwsdrohY, lov 19 feb https://youtube.com/shorts/_yurqBk78f4, blomma 21 feb https://youtube.com/shorts/FKJOIw_qJUM, glass 23 feb https://youtube.com/shorts/EcPt_BntUGU.
+
 **Samma för alla:** Kanal Kleine Kreide. Gjort för barn: **Ja**. Språk: tyska. Beskrivningen nämner bara det som ritas före frågan och aldrig svaret med ord.
 
 **Titel:** `Was malt der Malstift? <emoji> | Ratespiel für Kinder | Kleine Kreide`
@@ -16,7 +18,7 @@ Abonniert Kleine Kreide und entdeckt neue kleine Geschichten für die Kleinsten.
 
 **Taggar (alla):** `ratespiel für kinder, rate mal, was ist das, bilder raten, malen für kinder, zeichnen für kinder, erste wörter, sprechen lernen, wörter lernen, kleinkinder, ab 1 jahr, ab 2 jahren, kleine kreide`
 
-**Spellistor (förslag, finns inte på kanalen än):** `Rate mal! Bauernhof`, `Rate mal! Fahrzeuge`, `Rate mal! Spielplatz`, `Rate mal! Wald`, `Rate mal! Jahreszeiten`
+**Spellistor (finns på kanalen):** `Rate mal! Bauernhof`, `Rate mal! Fahrzeuge`, `Rate mal! Spielplatz`, `Rate mal! Wald`, `Rate mal! Jahreszeiten`
 
 ## Bauernhof (bondgarden)
 

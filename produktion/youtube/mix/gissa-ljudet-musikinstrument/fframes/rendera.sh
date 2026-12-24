@@ -8,6 +8,7 @@ export PATH=$HOME/.cargo/bin:$PATH
 SAKER=${@:-trumma piano gitarr trumpet flojt fiol triangel maracas dragspel xylofon}
 mkdir -p ../klipp
 python3 prep.py $SAKER
+for s in $SAKER; do case $s in piano|gitarr|trumpet|fiol|dragspel|xylofon) [ -d ../delar/$s ] || python3 ../delar/bygg.py $s;; esac; done   # de rörliga delarna
 cargo build --release --offline 2>&1 | grep -E '^error' -A8 && exit 1
 sprak() { for s in $SAKER; do
   export SAK=$s SPRAK=$1 SIST=; [ $s = xylofon ] && SIST=1; ut=../klipp/$s; [ $1 = en ] && ut=$ut-en

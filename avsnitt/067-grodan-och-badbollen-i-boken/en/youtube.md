@@ -1,4 +1,6 @@
 # YouTube (engelska) – Avsnitt 067 The Beach Ball in the Book
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-bok-en.png` (https://youtu.be/USQIumbWVlk).
 Uppladdad 5 dec 2026, schemalagd 8 dec 2026 09:00: https://youtu.be/USQIumbWVlk
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-067-en.mp4` (4:50). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn About Summer", "Beach Ball", ingen längd).

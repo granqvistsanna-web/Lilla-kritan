@@ -293,7 +293,7 @@ const nej = (tl, a) => { const [sk, sl] = R.skaka(tl, a, a + 1.3); return [{ lut
 
 // --- Raderna ----------------------------------------------------------------------------------------------------------------
 let L, G, RAD = [], RR = {}, IDX = {}, ROST = [], PAW = {}, ORD = {}, DURATION = 0, LJUD = [];
-const DE = new URLSearchParams(location.search).has('de'), EN = DE || new URLSearchParams(location.search).has('en'), X = DE ? '-de' : EN ? '-en' : '';   // ?de: tyska (2026-12-13), samma som ?en med rader-de.json och -de-ljud
+const DE = new URLSearchParams(location.search).has('de'), PL = new URLSearchParams(location.search).has('pl'), EN = DE || PL || new URLSearchParams(location.search).has('en'), X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // ?pl: polska (Julia, 2026-12-24)   // ?de: tyska (2026-12-13), samma som ?en med rader-de.json och -de-ljud
     // ?en: engelska (rader-en.json, Shannys röst, zebrans -en-ljud), 2026-12-04
 const SVART = 0.6, SVAR = 1.0;
 const LN = n => ROST[n - 1][1];   // rader.json: ROST = [namn, längd, text]
@@ -597,12 +597,14 @@ async function ljud() {
   const ut = [];
   for (const r of RAD) {
     for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/zebran-klar-pa-sig${X}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
-    for (const [f, o] of r.ljud || []) if (!/^krita-ritar\//.test(f)) ut.push({ t: r.s + o, fil: EF + f + '.m4a', vol: VOL(f) });
+    for (const [f, o, langd] of r.ljud || []) if (!/^krita-ritar\//.test(f)) ut.push({ t: r.s + o, fil: EF + f + '.m4a', vol: VOL(f), ...(langd ? { langd, fade: 0.1 } : {}) });
   }
   const rit = (T, n) => ut.push({ t: T.rit[0], fil: EF + `krita-ritar/krita-ritar-${n}.m4a`, vol: 1.2, langd: T.rit[1] - T.rit[0] + 0.3, loop: true, fade: 0.4 });
   rit(T_RIT, 1); RITN.forEach((d, i) => rit(d.T, i + 2));
   ut.push({ t: 0.2, fil: EF + 'skogsljud/skogsljud-1.m4a', vol: 0.4, langd: RR['1'].s + 1.2, loop: true, fadeIn: 1.0, fade: 1.2 });
   // hemmaljud-1 (klockan som tickar) borttagen (Sanna 2026-11-26, 2:09: "remove the ticking noise")
+  // ?pl: ett zebraläte som når in i nästa replik tonas ut före den (2026-12-24)
+  if (PL) for (const c of ut) { const v = /gnagg/.test(c.fil) && !c.langd && Math.min(...ut.filter(x => x.fil.includes('/roster/') && x.t > c.t).map(x => x.t)); if (v && v - c.t < 3) Object.assign(c, { langd: v - c.t - 0.03, fade: 0.2 }); }
   return R.bara(ut.filter(c => c.t < DURATION));   // rösten saknas tills grind 3: tystnad på de platserna
 }
 

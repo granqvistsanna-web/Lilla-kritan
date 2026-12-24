@@ -1,5 +1,7 @@
 # Vardagsberättelser-mixen (Djuren hittar på!) – text till YouTube
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/m8vnWgYNNVU).
+
 **Offentlig sedan 2026-11-22:** https://youtu.be/eAZVjhmLzMo (gjord för barn, svenska, taggar och miniatyr inlagda).
 Kanal: **lilla kritan**. Fil: `vardagsberattelser-mix.mp4` (37:50, −14,1 LUFS), byggd 2026-11-22 med `satt-ihop.sh` (motorn `../kategori-mix.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (grön strimma, "Djuren hittar på!", "38 min", kaninen vid frukostbordet).
 **Ny version 2026-11-23:** 037 Kaninen städar (städsången) borttagen, 046 Kaninen går till doktorn in på dess plats. `vardagsberattelser-mix-utan-stad.mp4` (37:15, −14,4 LUFS). **Offentlig sedan 2026-11-23: https://youtu.be/m8vnWgYNNVU** (Återanvänd detaljer från den gamla, ny beskrivning, taggar och miniatyr "37 min"). Den gamla (eAZVjhmLzMo, med städsången) satt till Privat 2026-11-23.

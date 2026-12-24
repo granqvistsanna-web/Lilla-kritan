@@ -4,7 +4,7 @@ trumma-saga  [playful] The drum goes boom, boom, boom.
 piano-svar  [excited] A piano!
 piano-saga  [warm] The piano goes plink, plonk.
 gitarr-svar  [excited] A guitar!
-gitarr-saga  [warm] Listen to those guitar strings.
+gitarr-saga  [warm] The strings wiggle and hum.
 trumpet-svar  [excited] A trumpet!
 trumpet-saga  [playful] The trumpet goes toot-toot-toot!
 flojt-svar  [excited] A recorder!

@@ -1,5 +1,5 @@
 //! Gissa ljudet: musikinstrument (2026-12-22). Kopia av ../../gissa-ljudet-hemma/fframes: samma tider, krita, papper och ljudnivåer.
-//! Eget här: instrumenten spelar när ljudet kommer efter svaret (spel: pinnar, stråke, klubbor, bälg i takt med slag i ../ljud.json),
+//! Eget här: instrumenten spelar när ljudet kommer efter svaret (delarna: slagen i ../ljud.json, delarna ur ../delar/bygg.py, 2026-12-24),
 //! de lämnar bilden först när tonen har klingat ut, och hur de gör det (sak_info).
 use fframes::{AudioMap, AudioTimestamp::*, AudioTrack, Color, Duration, FFramesContext, Frame, Svgr, Video};
 use serde::Deserialize;
@@ -41,13 +41,11 @@ fn jamn(k: f32) -> f32 { let r = 0.12; let v = 1. / (1. - r); if k < r { v * k *
 fn in_ut(k: f32) -> f32 { if k < 0.5 { 2. * k * k } else { 1. - (-2. * k + 2.).powi(2) / 2. } }
 // ---------- saken (data/<sak>.json) ----------
 #[derive(Deserialize)]
-struct DelData { fil: String, roll: String, vrid: Option<[f32; 2]>, #[serde(default)] dx: f32, r: Option<f32> }
+struct DelData { fil: String, roll: String }
 #[derive(Deserialize)]
 struct SakData {
     storlek: [f32; 2], bbox: [f32; 4], form: String, kontur: String, bredd: f32, fyll: String, fyllbredd: f32, delar: Vec<DelData>,
-    #[serde(default)] ogon: Vec<[f32; 3]>, #[serde(default)] ogonvita: bool, mun: Option<[f32; 3]>, #[serde(default)] kinder: Vec<[f32; 3]>, kind_farg: Option<String>,
     siluett: Option<String>, siluettfarg: Option<String>,
-    #[serde(default)] hjulklipp: Vec<[f32; 3]>, propeller: Option<[f32; 3]>,
 }
 
 /// Hur saken blir levande (gissa.js liv), per sak som i dess index.html
@@ -294,6 +292,9 @@ impl GissaLjud {
         let mut filer: Vec<(String, String)> = ljud.iter().map(|l| (lank(&l.fil), l.fil.clone())).collect();
         for l in &mut ljud { l.fil = lank(&l.fil); }
         for dl in &sak.delar { filer.push((lank(&dl.fil), dl.fil.clone())); }
+        if let Ok(m) = std::fs::read_dir(format!("{ROT}/{MAPP}/delar/{sak_namn}")) {
+            for f in m.flatten() { let n = f.file_name().to_string_lossy().to_string(); if n.ends_with(".png") { filer.push((format!("del_{n}"), format!("{MAPP}/delar/{sak_namn}/{n}"))); } }
+        } else if ["piano", "gitarr", "trumpet", "fiol", "dragspel", "xylofon"].contains(&sak_namn) { panic!("kör python3 ../delar/bygg.py {sak_namn}"); }
         if let Some(f) = &sak.siluett { filer.push((lank(f), f.clone())); }
         filer.sort(); filer.dedup();
 
@@ -348,35 +349,6 @@ impl GissaLjud {
         mapp
     }
 
-    /// 0–1: hur nära en ton det är (upp på 0,13 s, tillbaka på 0,2 s), bara tonerna som `vilka` väljer
-    fn anslag(&self, t: f32, vilka: impl Fn(usize) -> bool) -> f32 {
-        self.slag.iter().enumerate().filter(|(i, _)| vilka(*i)).map(|(_, &s)| in_ut(if t < s { clamp(1. - (s - t) / 0.13) } else { clamp(1. - (t - s) / 0.2) })).fold(0., f32::max)
-    }
-    /// en lös dels rörelse när instrumentet spelar: (vrid i grader, dx, dy) i bildens px. r = graderna fram till trumskinnet, staven, triangeln
-    fn spel(&self, roll: &str, r: f32, t: f32) -> (f32, f32, f32) {
-        match roll {
-            "slag-a" => (r * self.anslag(t, |i| i % 2 == 0), 0., 0.),
-            "slag-b" => (r * self.anslag(t, |i| i % 2 == 1), 0., 0.),
-            "pinne" => (r * self.anslag(t, |_| true), 0., 0.),
-            "skak-a" | "skak-b" => (r * self.anslag(t, |_| true), 0., 0.),
-            // stråken läggs tvärs över strängarna, stryker ett drag per ton och läggs tillbaka
-            "strake" => {
-                let (a, b) = (self.slag[0], self.t.liv.0 - 0.1);
-                let pa = in_ut(del((a - 0.6, a - 0.05), t)) * (1. - in_ut(del((b - 0.5, b), t)));
-                let (mut d, mut fran) = (-1., -1.);
-                for (i, &s) in self.slag.iter().enumerate() {
-                    let till = if i % 2 == 0 { 1. } else { -1. };
-                    let slut = self.slag.get(i + 1).copied().unwrap_or(s + 0.45) - 0.04;
-                    d = lerp(fran, till, in_ut(del((s, slut), t)));
-                    if t < slut { break; }
-                    fran = till;
-                }
-                (-91. * pa, pa * (-448. + 150. * d * 0.89), pa * (17. + 150. * d * 0.45))
-            }
-            _ => (0., 0., 0.),
-        }
-    }
-
     /// livet: (dx, dy, vrid i grader, benens sving, hjulens rullning i px, sving för svans/huvud)
     fn levande(&self, t: f32) -> (f32, f32, f32, f32, f32) {
         let (a, b) = self.t.liv;
@@ -427,71 +399,181 @@ impl GissaLjud {
         (u < 1.).then(|| glid(p, UT, u, 0.))
     }
 
-    /// bilden: delarna i lager, benen och hjulen vridna, ögon, kinder och mun i kod
-    fn bild<'a>(&self, ctx: &FFramesContext<'a, '_>, t: f32, ben: f32, rull: f32) -> Svgr<'a> {
+    /// 0–1: slaget. Lyfter `lyft` åt andra hållet före (0,36 s innan), slår ner på 0,1 s och är tillbaka 0,18 s efter
+    fn slaget(x: f32, lyft: f32) -> f32 {
+        if x < 0. { lerp(-lyft * in_ut(del((-0.36, -0.12), x)), 1., del((-0.1, 0.), x).powi(2)) } else { 1. - in_ut(del((0.02, 0.2), x)) }
+    }
+    /// korta kritstreck ut från en träffpunkt, borta på 0,36 s; vinklar i grader, 0 = höger, -90 = upp
+    fn streck<'a>(x: f32, (cx, cy): (f32, f32), vinklar: &[f32], (r0, r1): (f32, f32), farg: &str) -> Svgr<'a> {
+        if !(0. ..0.36).contains(&x) { return Svgr::empty(); }
+        let u = x / 0.36; let ut = 1. - (1. - u) * (1. - u); let l = (r1 - r0) * 0.55;
+        let d: String = vinklar.iter().map(|v| { let (s, c) = v.to_radians().sin_cos(); let a = r0 + (r1 - r0 - l) * ut; format!("M{:.1} {:.1}L{:.1} {:.1}", cx + a * c, cy + a * s, cx + (a + l) * c, cy + (a + l) * s) }).collect();
+        fframes::svgr!(<path d={d} fill="none" stroke={farg.to_string()} stroke-width="22" stroke-linecap="round" opacity={1. - u * u * u} />)
+    }
+    /// en not som kommer ut ur instrumentet och seglar från a till b på 1,5 s
+    fn not<'a>(x: f32, a: (f32, f32), b: (f32, f32), stor: f32, farg: &str) -> Svgr<'a> {
+        if !(0. ..1.5).contains(&x) { return Svgr::empty(); }
+        let u = x / 1.5; let k = 1. - (1. - u).powi(3);
+        let (px, py) = (lerp(a.0, b.0, k) + 14. * (x * 5.).sin(), lerp(a.1, b.1, k));
+        let tr = format!("translate({px:.1} {py:.1}) rotate({:.1}) scale({:.3})", 7. * (x * 4.).sin(), stor * lerp(0.35, 1., in_ut(del((0., 0.35), x))));
+        fframes::svgr!(<g transform={tr} opacity={del((0., 0.1), x) * (1. - del((1.15, 1.5), x))} stroke-linejoin="round" stroke-linecap="round">
+            <path d="M-6 34 L-6 -52 Q26 -44 28 -14 M-26 34 a20 16 0 1 0 40 0 a20 16 0 1 0 -40 0" fill="none" stroke="#fff" stroke-width="38" />
+            <path d="M-6 34 L-6 -52 Q26 -44 28 -14" transform="translate(16 0)" fill="none" stroke="#fff" stroke-width="38" />
+            <ellipse cx="-6" cy="34" rx="25" ry="20" fill={farg.to_string()} />
+            <path d="M10 32 L10 -52 Q42 -44 44 -14" fill="none" stroke={farg.to_string()} stroke-width="14" />
+        </g>)
+    }
+    /// en sträng mellan två fästen som svänger åt sidan med d px på mitten; suddig när den svänger
+    fn strang<'a>((x0, y0): (f32, f32), (x1, y1): (f32, f32), d: f32, bredd: f32) -> Svgr<'a> {
+        let l = (x1 - x0).hypot(y1 - y0); let (nx, ny) = (-(y1 - y0) / l, (x1 - x0) / l);
+        let bana = |d: f32| format!("M{x0} {y0}Q{:.1} {:.1} {x1} {y1}", (x0 + x1) / 2. + 2. * d * nx, (y0 + y1) / 2. + 2. * d * ny);
+        let skugga = if d.abs() > 1.5 { fframes::svgr!(<path d={bana(-0.7 * d)} fill="none" stroke="#FFEFC9" stroke-width={bredd} stroke-linecap="round" opacity="0.4" />) } else { Svgr::empty() };
+        fframes::svgr!(<g>{skugga}<path d={bana(d)} fill="none" stroke="#FCE3B4" stroke-width={bredd} stroke-linecap="round" /></g>)
+    }
+
+    /// instrumentet som det spelas: bara delen som låter rör sig, i takt med slagen i ../ljud.json (delarna: ../delar/bygg.py). Allt i dukens px
+    fn delarna<'a>(&self, ctx: &FFramesContext<'a, '_>, t: f32) -> Svgr<'a> {
+        let sak = self.namn.trim_start_matches("gissaljud-musik-").trim_end_matches("-en");
         let [w, h] = self.sak.storlek;
-        let rull_grad = |r: f32| rull / self.s / r * 180. / PI;
-        // delarna ligger i siluettens läge när bilden tonar fram, sedan börjar öronen, svansen och huvudet röra sig
-        let mjukt = in_ut(del((self.t.svar + TONA, self.t.svar + TONA + 1.), t));
-        let gung = (t * 2.3).sin() * mjukt;
-        // vingarna: biet fladdrar lätt hela tiden (4 slag/s), ugglan rör dem lite och slår på riktigt när den flyger (2,5 slag/s)
-        let vingar: Vec<f32> = self.sak.delar.iter().filter(|d| d.roll == "vinge").filter_map(|d| d.vrid).map(|v| v[0]).collect();
-        let vingmitt = vingar.iter().sum::<f32>() / vingar.len().max(1) as f32;
-        let ving = 9. * (t * 8. * PI).sin() * mjukt;
-        let delar: Vec<Svgr<'a>> = self.sak.delar.iter().filter_map(|dl| {
-            let im = ctx.get_image(&lank(&dl.fil))?;
-            let [vx, vy] = dl.vrid.unwrap_or([0., 0.]);
-            let vinkel = match dl.roll.as_str() {
-                "ben-a" => ben, "ben-b" => -ben,
-                "svans" => 10. * (t * 5.).sin() * mjukt,
-                "ora" => 4. * (t * 3.1 + vx * 0.01).sin() * mjukt,
-                "huvud" => 2.5 * gung,
-                "vinge" => if vx < vingmitt { ving } else { -ving },   // speglat: båda lyfter utåt samtidigt
-                "hjul" => rull_grad(dl.r.unwrap_or(110.)),
-                _ => 0.,
-            };
-            let (sv, sx, sy) = self.spel(&dl.roll, dl.r.unwrap_or(0.), t);
-            let tr = format!("translate({:.1} {sy:.1}) rotate({:.2} {} {})", dl.dx + sx, vinkel + sv, vx - dl.dx, vy);
-            Some(fframes::svgr!(<image href={im.href()} width={w} height={h} transform={tr} />))
-        }).collect();
-        // bussens målade hjul: en cirkel ur bilden som rullar
-        let hjulklipp: Vec<Svgr<'a>> = self.sak.hjulklipp.iter().enumerate().filter_map(|(i, &[cx, cy, r])| {
-            let im = ctx.get_image(&lank(&self.sak.delar[0].fil))?;
-            let id = format!("hk{i}");
-            let tr = format!("rotate({:.2} {cx} {cy})", rull_grad(r));
-            Some(fframes::svgr!(<g><clipPath id={id.clone()}><circle cx={cx} cy={cy} r={r} /></clipPath>
-                <g clip-path={format!("url(#{id})")}><image href={im.href()} width={w} height={h} transform={tr} /></g></g>))
-        }).collect();
-        // blinkar var tredje sekund (0,15 s), som gissa.js
-        let f = ((t - self.t.svar) % 3. + 3.) % 3.;
-        let blink = if f > 1.2 && f < 1.35 { (PI * (f - 1.2) / 0.15).cos().abs() } else { 1. };
-        let ogon: Vec<Svgr<'a>> = self.sak.ogon.iter().map(|&[x, y, r]| {
-            let ry = r * blink.max(0.12);
-            let gl = if blink > 0.6 { fframes::svgr!(<circle cx={x + r * 0.3} cy={y - r * 0.35} r={r * 0.32} fill="#fff" />) } else { Svgr::empty() };
-            // ögonvita: på ett mörkt huvud (biet) ett vitt öga runt pupillen, annars syns den inte
-            let vita = if self.sak.ogonvita { fframes::svgr!(<ellipse cx={x - r * 0.25} cy={y} rx={r * 1.7} ry={r * 1.7 * blink.max(0.12)} fill="#FFFDF7" />) } else { Svgr::empty() };
-            fframes::svgr!(<g>{vita}<ellipse cx={x} cy={y} rx={r} ry={ry} fill="#2B2523" />{gl}</g>)
-        }).collect();
-        let kind_farg = self.sak.kind_farg.clone().unwrap_or("#EFA3A8".into());
-        let kinder: Vec<Svgr<'a>> = self.sak.kinder.iter().map(|&[x, y, r]| fframes::svgr!(<circle cx={x} cy={y} r={r} fill={kind_farg.clone()} opacity="0.75" />)).collect();
-        let mun = self.sak.mun.map(|[x, y, b]| fframes::svgr!(<path d={format!("M{} {y} Q{x} {} {} {y}", x - b / 2., y + b * 0.42, x + b / 2.)}
-            fill="none" stroke={if self.sak.ogonvita { "#FFFDF7" } else { "#2B1D1D" }} stroke-width={b * 0.13} stroke-linecap="round" />)).unwrap_or(Svgr::empty());
-        // planets propeller: två grå blad som trycks ihop när de snurrar, navet framför
-        let prop = self.sak.propeller.map(|[px, py, r]| {
-            let v = 22. * (t - self.t.svar - TONA).max(0.);
-            let hh = r * v.cos().abs().max(0.1);
-            fframes::svgr!(<g><rect x={px - 16.} y={py - hh} width="32" height={2. * hh} rx="16" fill="#8F9198" stroke="#fff" stroke-width="12" paint-order="stroke" />
-                <circle cx={px} cy={py} r="30" fill="#C9CBD0" stroke="#fff" stroke-width="10" paint-order="stroke" /></g>)
-        }).unwrap_or(Svgr::empty());
-        // dragspelet: bälgen ut och in, ett drag per slag, och fram och tillbaka när det går
-        let drag = if let Liv::Ga { takt, .. } = &self.liv {
-            self.slag.iter().enumerate().map(|(i, &s)| {
-                let slut = self.slag.get(i + 1).copied().unwrap_or(self.t.liv.0 - 0.3);
-                (if i % 2 == 0 { 1. } else { -1. }) * in_ut(del((s, slut), t))
-            }).sum::<f32>() + 0.5 * (1. - ((t - self.t.liv.0).max(0.) * takt * 2. * PI).cos()) * 0.6
-        } else { 0. };
-        let mx = self.fot.0;
-        fframes::svgr!(<g transform={format!("translate({mx} 0) scale({:.4} 1) translate({} 0)", 1. + 0.1 * drag, -mx)}>{delar}{hjulklipp}{kinder}{ogon}{mun}{prop}</g>)
+        let s = &self.slag; let (s0, sn) = (s[0], *s.last().unwrap());
+        let x = |i: usize| t - s[i];
+        let mjuk = |a: f32, b: f32| in_ut(del((a, b), t));
+        let img = |f: String, tr: String| ctx.get_image(&f).map_or(Svgr::empty(), |im| fframes::svgr!(<image href={im.href()} width={w} height={h} transform={tr} />));
+        let bit = |n: &str, tr: String| img(format!("del_{n}.png"), tr);
+        let roll = |r: &str, tr: String| self.sak.delar.iter().find(|d| d.roll == r).map_or(Svgr::empty(), |d| img(lank(&d.fil), tr));
+        let vrid = |v: f32, (x, y): (f32, f32)| format!("rotate({v:.2} {x} {y})");
+        let still = String::new;
+        // nedtryckt från slag i till strax före nästa (tangent, ventil, knapp)
+        let nere = |i: usize, slut: f32| { let b = s.get(i + 1).copied().unwrap_or(slut); del((s[i] - 0.03, s[i] + 0.05), t) * (1. - del((b - 0.09, b), t)) };
+        match sak {
+            // ---------- trumman: pinnen lyfts och slår, skinnet ger efter där den träffar, en ring går ut i skinnet och trumman trycks ihop lite
+            "trumma" => {
+                let traff = [(575., 556.), (935., 556.)];
+                let pinne = |j: usize| s.iter().enumerate().filter(|(i, _)| i % 2 == j).map(|(_, &k)| Self::slaget(t - k, 0.55)).fold(0., |a: f32, b| if b.abs() > a.abs() { b } else { a });
+                let ner: f32 = (0..s.len()).map(|i| if x(i) < 0. { 0. } else { del((0., 0.05), x(i)) * (1. - in_ut(del((0.05, 0.3), x(i)))) }).sum();
+                let ringar: Vec<Svgr<'a>> = (0..s.len()).filter(|&i| (0. ..0.5).contains(&x(i))).map(|i| {
+                    let (cx, cy) = traff[i % 2]; let u = x(i) / 0.5; let k = 1. - (1. - u) * (1. - u); let dal = 1. - in_ut(del((0.04, 0.3), x(i)));
+                    fframes::svgr!(<g><ellipse cx={cx} cy={cy} rx="120" ry="40" fill="#E9C98C" opacity={0.9 * dal} />
+                        <ellipse cx={cx} cy={cy} rx={90. + 260. * k} ry={30. + 80. * k} fill="none" stroke="#E3B765" stroke-width="16" opacity={1. - u * u} /></g>)
+                }).collect();
+                let streck: Vec<Svgr<'a>> = (0..s.len()).map(|i| Self::streck(x(i), traff[i % 2], if i % 2 == 0 { &[-190., -160.] } else { &[10., -20.] }, (95., 235.), "#E0301E")).collect();
+                fframes::svgr!(<g><defs><clipPath id="skinn"><ellipse cx="742" cy="568" rx="380" ry="111" /></clipPath></defs>
+                    <g transform={format!("translate(742 1022) scale({:.4} {:.4}) translate(-742 -1022)", 1. + 0.012 * ner, 1. - 0.035 * ner)}>{roll("kropp", still())}<g clip-path="url(#skinn)">{ringar}</g></g>
+                    {streck}{roll("slag-a", format!("translate({:.1} {:.1}) {}", 20. * pinne(0), 70. * pinne(0), vrid(17. * pinne(0), (193., 153.))))}{roll("slag-b", format!("translate({:.1} {:.1}) {}", -20. * pinne(1), 70. * pinne(1), vrid(-17. * pinne(1), (1324., 159.))))}</g>)
+            }
+            // ---------- pianot: rätt tangent går ner på varje ton, och en not stiger ur flygeln
+            "piano" => {
+                let tangenter: Vec<Svgr<'a>> = (0..5).map(|i| { let n = nere(i, sn + 0.75); let tr = format!("translate(0 {:.1})", 15. * n);
+                    fframes::svgr!(<g>{bit(&format!("tangent-{i}"), tr.clone())}<g opacity={n}>{bit(&format!("ton-{i}"), tr)}</g></g>) }).collect();
+                let gnist: Vec<Svgr<'a>> = (0..5).map(|i| { let u = ([0., 2., 4., 7., 9.][i] + 0.5) / 14.; Self::streck(x(i), (346. + 635. * u, 700. + 25. * u), &[-125., -90., -55.], (22., 88.), "#FFDF9E") }).collect();
+                let noter: Vec<Svgr<'a>> = [0, 2, 4].into_iter().map(|i| Self::not(x(i), (1160., 455.), [(1430., 400.), (1330., 200.), (1540., 230.)][i / 2], 1.4, "#F2A01E")).collect();
+                fframes::svgr!(<g><defs><clipPath id="klaviatur"><path d="M340 690 L985 715 L964 776 L294 743 L294 722 Z" /></clipPath></defs>
+                    {bit("kropp", still())}<g clip-path="url(#klaviatur)">{tangenter}</g>{bit("svarta", still())}{gnist}{noter}</g>)
+            }
+            // ---------- gitarren: strängarna dras åt sidan en efter en, släpps på slaget och svänger ut
+            "gitarr" => {
+                let strangar: Vec<Svgr<'a>> = [((371., 736.), (1187., 223.)), ((386., 762.), (1208., 252.)), ((407., 797.), (1157., 308.))].iter().enumerate().map(|(j, &(p, q))| {
+                    let d: f32 = (0..s.len()).map(|i| { let y = x(i) - 0.045 * j as f32; if y < 0. { 19. * in_ut(del((-0.1, 0.), y)) } else { 19. * (-y / 0.42).exp() * (y * 7.3 * 2. * PI).cos() * (1. - del((0.85, 0.98), y)) } }).sum();
+                    Self::strang(p, q, d, 10.)
+                }).collect();
+                let noter: Vec<Svgr<'a>> = (0..s.len()).map(|i| Self::not(x(i) - 0.05, (540., 510.), [(330., 380.), (470., 250.), (300., 250.)][i], 1.6, "#C2571B")).collect();
+                fframes::svgr!(<g>{bit("kropp", still())}{strangar}{noter}</g>)
+            }
+            // ---------- trumpeten: höjs, en ventil i taget går ner, klockstycket vidgas och ljudet far ut
+            "trumpet" => {
+                let slut = s0 + 1.68;
+                let lyft = -6. * mjuk(s0 - 0.5, s0 - 0.08) * (1. - mjuk(slut, slut + 0.4));
+                let e = if t < s0 || t > slut + 0.2 { 0. } else {
+                    let i = s.iter().rposition(|&k| t >= k).unwrap_or(0); let y = x(i); let b = s.get(i + 1).copied().unwrap_or(slut + 0.1);
+                    lerp(if i == 0 { 0. } else { 0.25 }, 1., del((0., 0.07), y)) * (1. - 0.3 * in_ut(del((0.08, 0.3), y))) * (1. - 0.75 * del((b - 0.08, b), t)) + if y > 0.35 { 0.2 * (y * 5. * 2. * PI).sin() * (1. - del((slut - 0.1, slut), t)) } else { 0. } };
+                let n = (9. * e.clamp(0., 1.)).round() as usize;
+                let v: Vec<(String, String)> = (0..3).map(|i| (format!("ventil-{i}"), format!("translate(0 {:.1})", 40. * nere(i, slut)))).collect();
+                let kanter: Vec<Svgr<'a>> = v.iter().map(|(f, tr)| bit(&format!("{f}-kant"), tr.clone())).collect(); let ventiler: Vec<Svgr<'a>> = v.iter().map(|(f, tr)| bit(f, tr.clone())).collect();
+                let ljud: Vec<Svgr<'a>> = s.iter().copied().chain([sn + 0.34, sn + 0.68]).map(|k| Self::streck(t - k, (1330., 578.), &[2., 24., 46.], (190., 400.), "#F29A00")).collect();
+                let noter: Vec<Svgr<'a>> = (0..3).map(|i| Self::not(x(i) - 0.04, (1460., 520.), [(1790., 480.), (1730., 300.), (1590., 190.)][i], 1.3 + 0.2 * i as f32, ["#E8542F", "#2F8FD0", "#4FA53C"][i])).collect();
+                fframes::svgr!(<g transform={vrid(lyft, (140., 600.))}>{bit(&format!("kropp-{n}-kant"), still())}{kanter}{ventiler}{bit(&format!("kropp-{n}"), still())}{ljud}{noter}</g>)
+            }
+            // ---------- flöjten: luften far genom röret till hålet som låter, hålet öppnar sig och en not kommer ut, högre upp för varje ton
+            "flojt" => {
+                let hal = [(480., 803.), (627., 687.), (786., 570.), (933., 453.)];
+                let i = s.iter().rposition(|&k| t >= k).unwrap_or(0); let pa = nere(i, sn + 0.75); let (hx, hy) = hal[i];
+                let luft: Vec<Svgr<'a>> = (0..5).map(|j| { let u = ((t - s0) * 1.7 + j as f32 / 5.).rem_euclid(1.); let (a, b): ((f32, f32), (f32, f32)) = ((1110., 318.), (hx, hy)); let l = (b.0 - a.0).hypot(b.1 - a.1); let (ex, ey) = ((b.0 - a.0) / l, (b.1 - a.1) / l); let sida = [-26., 24., 0., -20., 27.][j];
+                    let (px, py) = (lerp(a.0, b.0, u) - ey * sida, lerp(a.1, b.1, u) + ex * sida);
+                    fframes::svgr!(<path d={format!("M{px:.1} {py:.1}l{:.1} {:.1}", ex * 62., ey * 62.)} stroke="#FFF7FF" stroke-width="13" stroke-linecap="round" opacity={0.85 * pa * (6. * u * (1. - u)).min(1.)} />) }).collect();
+                let halet = fframes::svgr!(<ellipse cx={hx} cy={hy} rx={17. + 15. * pa} ry={16. + 15. * pa} fill="#5A2A6B" />);
+                let ut: Vec<Svgr<'a>> = (0..4).map(|i| fframes::svgr!(<g>{Self::streck(x(i), hal[i], &[-157., -127., -97.], (75., 200.), "#8E4FC0")}{Self::not(x(i) - 0.06, (hal[i].0 - 45., hal[i].1 - 60.), (hal[i].0 - 190., hal[i].1 - 270.), 1.35, "#8E4FC0")}</g>)).collect();
+                fframes::svgr!(<g>{roll("kropp", still())}{luft}{halet}{ut}</g>)
+            }
+            // ---------- fiolen: stråken stryker ett drag per ton och strängen under den svänger så länge den stryks
+            "fiol" => {
+                let slut = sn + 0.62; let i = s.iter().rposition(|&k| t >= k).unwrap_or(0);
+                let e = if t < s0 { 0. } else { del((0., 0.08), x(i)) * (1. - del((slut, slut + 0.25), t)) };
+                let strangar: Vec<Svgr<'a>> = [((852., 336.), (610., 781.)), ((869., 345.), (636., 791.)), ((886., 354.), (663., 803.))].iter().enumerate().map(|(j, &(p, q))| Self::strang(p, q, e * if j == 2 - i.min(2) { 10. } else { 2.5 } * (t * 8.2 * 2. * PI + j as f32).sin(), 8.)).collect();
+                // stråken läggs tvärs över strängarna, stryker och läggs tillbaka
+                let b = self.t.liv.0 - 0.1; let pa = mjuk(s0 - 0.6, s0 - 0.05) * (1. - mjuk(b - 0.5, b));
+                let (mut d, mut fran) = (-1., -1.);
+                for (i, &k) in s.iter().enumerate() { let till = if i % 2 == 0 { 1. } else { -1. }; let sl = s.get(i + 1).copied().unwrap_or(slut) - 0.04; d = lerp(fran, till, jamn(del((k, sl), t))); if t < sl { break; } fran = till; }
+                let strake = format!("translate({:.1} {:.1}) {}", pa * (-448. + 150. * d), pa * (17. + 76. * d), vrid(-91. * pa, (1113., 718.)));
+                let noter: Vec<Svgr<'a>> = (0..s.len()).map(|i| Self::not(x(i) - 0.05, (560., 470.), [(330., 330.), (430., 170.), (600., 90.)][i], 1.45, "#9C3F12")).collect();
+                fframes::svgr!(<g>{bit("kropp", still())}{strangar}{roll("strake", strake)}{noter}</g>)
+            }
+            // ---------- triangeln: pinnen slår, triangeln gungar i sin topp och darrar, klangen går ut i bågar tills den har klingat av
+            "triangel" => {
+                let y = x(0);
+                let v = if y < 0. { 0. } else { (-y / 1.1).exp() * (6. * (y * 2. * PI / 1.05).sin() + 0.5 * (y * 11. * 2. * PI).sin()) };
+                let klang: Vec<Svgr<'a>> = (0..4).filter_map(|i| { let u = (y - 0.06 - 0.42 * i as f32) / 0.8; (0. ..1.).contains(&u).then(|| { let r = 60. + 150. * u; let op = (1. - u * u) * (1. - 0.18 * i as f32);
+                    // vågen följer triangelns vänstra sida och topp, utanför den
+                    let d = format!("M{:.1} {:.1}L{:.1} {:.1}M{:.1} {:.1}Q{:.1} {:.1} {:.1} {:.1}", 250. - 0.87 * r, 690. - 0.5 * r, 430. - 0.87 * r, 380. - 0.5 * r, 520. - 0.5 * r, 230. - 0.85 * r, 593., 130. - 1.05 * r, 666. + 0.5 * r, 230. - 0.85 * r);
+                    fframes::svgr!(<path d={d} fill="none" stroke="#38A9E8" stroke-width={24. - 6. * u} stroke-linecap="round" opacity={op} />) }) }).collect();
+                fframes::svgr!(<g>{klang}{roll("kropp", vrid(v, (593., 215.)))}{Self::streck(y, (800., 350.), &[-85., -52., -19.], (85., 230.), "#1B86C9")}{roll("pinne", vrid(-8. * Self::slaget(y, 0.9), (1366., 980.)))}</g>)
+            }
+            // ---------- maracasen: svänger kring handtagen, lyfts och slås ner på varje skak; på det långa skaket går det fort
+            "maracas" => {
+                let aktiv = mjuk(s0 - 0.3, s0 - 0.1) * (1. - mjuk(sn + 0.15, sn + 0.4));
+                let k = (0..s.len()).map(|i| { let fore = if i == 0 { 0.2 } else { ((s[i] - s[i - 1]) / 2.).min(0.13) }; let efter = s.get(i + 1).map_or(0.2, |n| ((n - s[i]) / 2.).min(0.2)); in_ut(if x(i) < 0. { clamp(1. + x(i) / fore) } else { clamp(1. - x(i) / efter) }) }).fold(0., f32::max);
+                let v = aktiv * (22. * k - 8.); let ner = aktiv * (34. * k - 24.);
+                let streck: Vec<Svgr<'a>> = (0..s.len()).map(|i| fframes::svgr!(<g>{Self::streck(x(i), (300., 340.), &[180., 207., 234.], (235., 350.), "#D94B8C")}{Self::streck(x(i), (1125., 340.), &[0., -27., -54.], (235., 350.), "#D94B8C")}</g>)).collect();
+                fframes::svgr!(<g>{streck}{roll("skak-a", format!("translate(0 {ner:.1}) {}", vrid(-v, (503., 956.))))}{roll("skak-b", format!("translate(0 {ner:.1}) {}", vrid(v, (895., 959.))))}</g>)
+            }
+            // ---------- dragspelet: gavlarna dras isär och trycks ihop, bälgens veck följer med, och en knapp och en tangent trycks ner per ton
+            "dragspel" => {
+                let liv = self.t.liv.0; let mal = [1., -0.9, 0.35, -0.9]; let slut = [s0 + 1.0, s[1] + 0.82, s[2] + 0.58, s0 + 4.4];
+                let mut d = 0.; let mut fran = 0.;
+                for i in 0..4 { d = lerp(fran, mal[i], jamn(del((s[i], slut[i]), t))); if t < slut[i] { break; } fran = mal[i]; }
+                if t > liv { d = -0.9 * ((t - liv) * 1.6 * PI).cos(); }   // bälgen går ut och in när det går därifrån
+                let n = (12. + d * if d > 0. { 10. } else { 12. }).round(); let gav = (n - 12.) * 7.;
+                let ner = |i: usize| del((s[i] - 0.03, s[i] + 0.05), t) * (1. - del((slut[i] - 0.1, slut[i]), t));
+                let knappar: Vec<Svgr<'a>> = [(201., 422.), (226., 526.), (254., 628.), (281., 734.)].iter().enumerate().map(|(j, &(cx, cy))| { let i = [0, 2, 1, 3][j]; let k = 1. - 0.24 * ner(i); bit(&format!("knapp-{j}"), format!("translate({:.1} {:.1}) scale({k:.3}) translate({} {})", cx - gav, cy + 5. * ner(i), -cx, -cy)) }).collect();
+                let tangenter: Vec<Svgr<'a>> = [("M1066 312 L1136 327 L1127 396 L1048 379 Z", 3), ("M1044 394 L1124 412 L1108 468 L1024 463 Z", 2), ("M1022 480 L1102 495 L1099 534 L1243 561 L1236 590 L1003 549 Z", 0), ("M977 645 L1066 663 L1050 716 L960 717 Z", 1)].iter().map(|&(d, i)| fframes::svgr!(<path d={d} transform={format!("translate({gav:.1} 0)")} fill="#F2A63A" stroke="#F2A63A" stroke-width="8" stroke-linejoin="round" opacity={0.85 * ner(i)} />)).collect();
+                let noter: Vec<Svgr<'a>> = (0..4).map(|i| Self::not(x(i) - 0.05, (640., 190.), [(500., 0.), (760., -20.), (560., -50.), (720., 10.)][i], 1.3, "#D9481C")).collect();
+                fframes::svgr!(<g>{noter}{bit(&format!("dragspel-{n:02}"), still())}{knappar}{tangenter}</g>)
+            }
+            // ---------- xylofonen: klubborna klättrar uppför stavarna, en stav per ton, och staven ger efter där de träffar; en gång till när den skuttar i väg
+            "xylofon" => {
+                let bar = |i: usize| ([286., 433., 573., 707., 838.][i], [460., 503., 543., 582., 616.][i]);
+                let om = self.t.liv.0 - self.t.lat; let slag: Vec<(f32, usize)> = s.iter().enumerate().map(|(i, &k)| (k, i)).chain(s.iter().enumerate().map(|(i, &k)| (k + om, i))).collect();
+                let ner = |i: usize| slag.iter().filter(|(_, j)| *j == i).map(|(k, _)| { let y = t - k; if y < 0. { 0. } else { del((0., 0.04), y) * (1. - in_ut(del((0.05, 0.24), y))) } }).sum::<f32>();
+                let klubba = |vila: (f32, f32), vinkel: f32, mina: std::ops::Range<usize>, upp: f32| {   // (läget, vinkeln)
+                    let m: Vec<(f32, (f32, f32))> = slag.iter().filter(|(_, j)| mina.contains(j)).map(|&(k, j)| (k, bar(j))).collect(); let hojd = 105.;
+                    let fram = mjuk(m[0].0 - upp, m[0].0 - 0.14); let nu = m.iter().rposition(|p| t >= p.0);
+                    let mut p = (lerp(vila.0, m[0].1.0, fram), lerp(vila.1, m[0].1.1 - hojd, fram)); let slar;
+                    match nu {
+                        None => { let k = del((m[0].0 - 0.11, m[0].0), t).powi(2); p.1 += hojd * k; slar = k; }
+                        Some(i) => { let y = t - m[i].0; let (a, b) = (m[i].1, m.get(i + 1).copied()); let gap = b.map_or(9., |b| b.0 - m[i].0);
+                            let studs = in_ut(del((0.02, 0.17), y)); let till = b.map_or(a, |b| b.1); let g = in_ut(if gap < 0.5 { del((0.03, gap - 0.08), y) } else { del((0.02, 0.42), y) });
+                            let slag = del((gap - 0.11, gap), y).powi(2); p = (lerp(a.0, till.0, g), lerp(a.1, till.1, g) - hojd * studs * (1. - slag)); slar = (1. - studs).max(slag); }
+                    }
+                    (p, vinkel * fram * (1. - 0.16 * slar))
+                };
+                let (pa, va) = klubba((269., 225.), -100., 0..3, 0.75); let (pb, vb) = klubba((1210., 225.), 100., 3..5, 0.8);
+                let namn = ["rest", "stav-0", "stav-1", "stav-2", "stav-3", "stav-4"]; let tr = |i: usize| if i == 0 { String::new() } else { format!("translate(0 {:.1})", 15. * ner(i - 1)) };
+                let kanter: Vec<Svgr<'a>> = (0..6).map(|i| bit(&format!("{}-kant", namn[i]), tr(i))).collect(); let stavar: Vec<Svgr<'a>> = (0..6).map(|i| bit(namn[i], tr(i))).collect();
+                let streck: Vec<Svgr<'a>> = slag.iter().map(|&(k, i)| Self::streck(t - k, bar(i), &[-138., -42.], (100., 215.), ["#2E6B35", "#E2503F", "#E89A12", "#7C9A4C", "#EE7A66"][i])).collect();
+                let sla = |r: &str, vila: (f32, f32), p: (f32, f32), v: f32| roll(r, format!("translate({:.1} {:.1}) {}", p.0 - vila.0, p.1 - vila.1, vrid(v, vila)));
+                fframes::svgr!(<g>{kanter}{stavar}{streck}{sla("slag-a", (269., 225.), pa, va)}{sla("slag-b", (1210., 225.), pb, vb)}</g>)
+            }
+            _ => panic!("okänd sak {sak}"),
+        }
     }
 }
 
@@ -525,15 +607,14 @@ impl Video for GissaLjud {
         // de sista glipporna mellan dragen fylls medan kritan gör klart
         let helt = del((tt.fyll.1 - 0.08, tt.fyll.1 + 0.12), t);
 
-        // svaret: poppar och tonar över i bilden; på lätet ett litet hopp; sedan livet
+        // svaret: poppar och tonar över i bilden; sedan livet
         let p = if t > tt.svar { 1. + 0.08 * (PI * clamp((t - tt.svar) / 0.5)).sin() } else { 1. };
-        let hopp = if self.sak.delar.len() > 1 { 0. } else { -16. * self.anslag(t, |_| true) };   // ett litet hopp per ton; pinnar och stråke spelar i stället
-        let (dx, dy, vrid, ben, rull) = self.levande(t);
+        let (dx, dy, vrid, ..) = self.levande(t);
         let b = in_ut(del((tt.svar, tt.svar + TONA), t));   // siluetten ligger kvar under tills bilden täcker
         let (fx, fy) = (self.ox + self.s * self.fot.0, self.oy + self.s * self.fot.1);
         let hela = format!("translate({:.1} {:.1}) rotate({vrid:.2}) scale({p:.4}) translate({:.1} {:.1}) translate({:.2} {:.2}) scale({:.5})",
-            fx + dx, fy + hopp + dy, -fx, -fy, self.ox, self.oy, self.s);
-        let bild = if b > 0. { fframes::svgr!(<g opacity={b}>{self.bild(ctx, t, ben, rull)}</g>) } else { Svgr::empty() };
+            fx + dx, fy + dy, -fx, -fy, self.ox, self.oy, self.s);
+        let bild = if b > 0. { fframes::svgr!(<g opacity={b}>{self.delarna(ctx, t)}</g>) } else { Svgr::empty() };
         let synlig = if t >= tt.liv.1 { 0. } else { 1. };
 
         let krita = if let Some((kx, ky)) = self.kritan(t) { fframes::svgr!(

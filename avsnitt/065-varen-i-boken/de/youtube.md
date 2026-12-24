@@ -1,5 +1,7 @@
 # YouTube (tyska) – Avsnitt 065 Frühling im Buch
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-bok-de.png` (https://youtu.be/KZrpmyW9Bic).
+
 Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-065-de.mp4` (4:59). Miniatyr: `thumbnail/miniatyr-bok-de.png` (Kritans bok, "Die Jahreszeiten", "Frühling", tulpanen och vattenkannan bredvid musen, ingen längd). Uppladdad 13 dec 2026, schemalagd 28 feb 2027 09:00: https://youtu.be/KZrpmyW9Bic. **Miniatyren är en bild ur filmen** tills kanalen är telefonverifierad, byt sedan till filen ovan.
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och djuret svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.

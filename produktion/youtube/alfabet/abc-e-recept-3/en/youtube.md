@@ -1,5 +1,7 @@
 # YouTube (engelska) – Crayon's ABC: The Letter E
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/sUwSPr0JeQQ).
+
 **Uppladdad 9 dec 2026, schemalagd 31 dec 17:00:** https://youtu.be/sUwSPr0JeQQ. Utkast 2026-12-09, filmen godkänd av Sanna på feedbacksidan (status klar). Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-e-recept-3-en.mp4` (4:32, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "5 min"). Ställ in **Ja, det är gjort för barn**.
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/sUwSPr0JeQQ: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.

@@ -19,10 +19,10 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, L as LANGD, ord, ORD, PL, BAR, barStart, B0 } from '/avsnitt/027-zebran-plockar-undan/storyboard/rader.mjs';
+import { RADER, ROST, L as LANGD, ord, ORD, PL, DE, BAR, barStart, B0 } from '/avsnitt/027-zebran-plockar-undan/storyboard/rader.mjs';
 // ?en: engelska versionen (rader.mjs läser Shannys repliker ur rostdata-en.mjs, rösterna i roster/zebran-plockar-undan-en/, radiomusiken
 // radio-musik-en.m4a byggd ur de engelska tiderna med EN=1 node radio.mjs), 2026-12-04
-const EN = new URLSearchParams(location.search).has('en'), X = PL ? '-pl' : EN ? '-en' : '';   // ?pl: polska versionen (PL ur rader.mjs, 16/12; radio-musik-pl.m4a med PL=1 node radio.mjs)
+const EN = new URLSearchParams(location.search).has('en'), X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // ?pl: polska versionen (PL ur rader.mjs, 16/12; radio-musik-pl.m4a med PL=1 node radio.mjs); ?de: tyska på samma sätt (DE=1 node radio.mjs, 24/12)
 import * as R from '/avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet/rum.js';
 import { PA, AV, SLAG, sankt, spelar, fas, nastaSlag } from '/avsnitt/027-zebran-plockar-undan/storyboard/radio-tider.mjs';
 const { $, kl, lerp, mjuk, del, bump, f1, lagg, K, ZX, VID, RIM, GS, GOLV, BED, ANS, POS, vink, oronVipp, nick, skaka } = R;
@@ -391,6 +391,10 @@ async function ljud() {
   const ut = await Promise.all((await R.ljudLista(RAD, ROST, 'zebran-plockar-undan' + X, MER)).map(async c => { const m = mjukRost(c); return m !== c && await R.finns('/' + m.fil) ? m : c; }));
   // ?pl: zebrans "hej då" (gnagg-mjuk-hejda, -b) säger det svenska ordet (whisper 16/12) och byts mot det ordlösa fortjust-b (Mhihi). "Hej!" och "Nie." är riktiga polska ord och står kvar.
   if (PL) for (const c of ut) if (/gnagg-mjuk-hejda(-b)?\.m4a$/.test(c.fil)) c.fil = c.fil.replace(/gnagg-mjuk-hejda(-b)?\.m4a$/, 'gnagg-mjuk-fortjust-b.m4a');
+  // ?de: zebrans hej, hej då och nej ur de tyska tagningarna (hejda-b saknas: samma hejda; nej-b: gnagg-nej-de), 2026-12-24
+  const DE_LJUD = { hej: 'gnagg-mjuk-de/gnagg-mjuk-hej', 'hej-b': 'gnagg-mjuk-de/gnagg-mjuk-hej-b', hejda: 'gnagg-mjuk-de/gnagg-mjuk-hejda',
+    'hejda-b': 'gnagg-mjuk-de/gnagg-mjuk-hejda', nej: 'gnagg-mjuk-de/gnagg-mjuk-nej', 'nej-b': 'gnagg-nej-de/gnagg-nej-3' };
+  if (DE) for (const c of ut) { const k = c.fil.match(/gnagg-mjuk\/gnagg-mjuk-(.+)\.m4a$/)?.[1]; if (DE_LJUD[k]) c.fil = E + DE_LJUD[k] + '.m4a'; }
   if (EN) ut.splice(0, ut.length, ...ut.map(R.enLjud));   // zebrans engelska hej, hej då och nej   // gamla tagningen tills den mjuka finns
   ut.push({ t: 2.5, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: R.KT, loop: true, fade: 0.4 });                 // kritan ritar zebran
   ut.push({ t: Rd['5a'].s + 1.0, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4.0, loop: true, fade: 0.3 });   // och korgen

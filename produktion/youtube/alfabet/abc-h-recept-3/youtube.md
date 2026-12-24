@@ -1,5 +1,7 @@
 # YouTube – Kritans ABC H
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/QNXR6UDBivE).
+
 **Uppladdad 2026-12-09, schemalagd 21 dec 2026 12:00:** https://youtu.be/QNXR6UDBivE
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/QNXR6UDBivE: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag. Första bytet gick inte igenom trots att det rapporterades som klart; bytt igen och kontrollerat samma dag.

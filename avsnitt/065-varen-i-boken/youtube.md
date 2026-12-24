@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 065 Våren i boken
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-bok.png` (https://youtu.be/xGBCGVc8wXA).
+
 **Uppladdad 2026-12-02, schemalagd 7 dec 2026 12:00:** https://youtu.be/xGBCGVc8wXA (filmen från 2 dec; "Återanvänd detaljer" från den gamla, miniatyren laddad igen. Svenska undertexter uppladdade. Den gamla uppladdningen https://youtu.be/VLI17iFdObM är privat sedan 2026-12-02.)
 
 

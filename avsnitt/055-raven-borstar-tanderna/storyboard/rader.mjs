@@ -76,7 +76,9 @@ export const L = n => ROST[n - 1][1];
 // Alla ordtider inne i replikerna (receptändring 3): rakna = "ett, två, tre"/"one, two, three" i 31–33, plutt = "plutt!"/"plop!" i 30,
 // tre = de tre borstarna i 49 (liten, jättestor, lagom / "Too small", "too big", "just right"; scenens rad '9').
 // Engelska 2026-12-04: whisper (-ml 1) hamnade ett ord för sent i 31–33, så orden är tagna ur pauserna (energi per 25 ms).
-export const ORD = DE
+export const ORD = PL
+  ? { rakna: { 31: [2.86, 3.47, 4.15], 32: [2.61, 3.20, 3.85], 33: [2.49, 3.07, 3.70] }, plutt: 1.62, tre: [0.05, 1.08, 2.10] }   // Julia, pauserna (silencedetect −35 dB) 2026-12-24; plutt = "pyk!", tre = "Za mała", "za duża", "i w sam raz"
+  : DE
   ? { rakna: { 31: [2.22, 3.10, 3.92], 32: [2.48, 3.18, 3.84], 33: [2.52, 3.22, 3.82] }, plutt: 1.36, tre: [0.12, 1.10, 2.22] }   // Mama, mätt med fonemen i qa-uttal.py 2026-12-13
   : EN
   ? { rakna: { 31: [2.73, 3.38, 3.85], 32: [2.90, 3.52, 3.95], 33: [2.65, 3.17, 3.52] }, plutt: 1.90, tre: [0.10, 1.68, 3.40] }

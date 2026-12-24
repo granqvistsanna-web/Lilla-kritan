@@ -1,4 +1,6 @@
 # YouTube (engelska) – Crayon's ABC: The Letter N
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/3Oe8Vf9Cvwk).
 Uppladdad 13 dec 2026, schemalagd 8 jan 2027 17:00: https://youtu.be/3Oe8Vf9Cvwk
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/3Oe8Vf9Cvwk: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.

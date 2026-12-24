@@ -1,5 +1,7 @@
 # ABC Mix 2, E–H – text till YouTube
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/elevenlabs/miniatyr-strimma.png` (https://youtu.be/UTlRpKsys6c).
+
 **Schemalagd:** https://youtu.be/UTlRpKsys6c, offentlig 2026-12-21 kl. 17:00 (uppladdad 2026-12-10, flyttad från 18/12). F är ute sedan 13/12 och H går ut för sig 21/12 kl. 12:00 (G är inte uppladdad för sig): mixen kommer efter dem.
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/UTlRpKsys6c: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.

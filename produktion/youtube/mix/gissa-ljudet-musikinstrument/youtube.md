@@ -18,7 +18,7 @@ Barnet hör ett instrument, ser kritan rita en siluett och får gissa vad det ä
 2:52 Fiolen
 3:24 Triangeln
 3:55 Maracas
-4:24 Dragspelet
+4:25 Dragspelet
 5:05 Xylofonen
 
 Prenumerera på lilla kritan för fler sånger och små berättelser för de minsta.
@@ -39,7 +39,7 @@ Your child hears an instrument, watches the crayon draw its silhouette, and gues
 1:55 Trumpet
 2:26 Recorder
 2:59 Violin
-3:33 Triangle
+3:34 Triangle
 4:07 Maracas
 4:37 Accordion
 5:19 Xylophone

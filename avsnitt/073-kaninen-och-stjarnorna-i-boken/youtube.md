@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 073 Kaninen och stjärnorna i boken
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-bok.png` (https://youtu.be/oFwU5Qjd1YQ).
+
 **Uppladdad 2026-12-13, schemalagd 20 dec 2026 12:00:** https://youtu.be/oFwU5Qjd1YQ (slutfilmen med fix 11, spellistor, taggar, miniatyr och svenska inställda). Ersätter https://youtu.be/D9yPzDToWeE (uppladdad 2026-12-08), som är satt till Privat och inte raderad.
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-073.mp4` (4:07, slutrenderad i molnet 2026-12-13 med fix 11, 1920×1080, samma längd som den förra, så kapitlen gäller, QA utan anmärkning). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Stjärnorna", 064:s kanin, månen och stjärnan). Ställ in **Ja, det är gjort för barn**.

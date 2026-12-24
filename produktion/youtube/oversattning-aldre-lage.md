@@ -22,3 +22,30 @@ Pausat för att datorn var överbelastad. Uppdelningen mot de nya filmerna står
 - **Gäller före uppgiftens steg 2:** hämta inte de två gamla körningarna. Starta om 066 de (`molnrender.sh avsnitt/066-kaninen-och-vanten-i-boken/scener/boken --de`) och 057 pl (`… avsnitt/057-katten-tvattar-handerna/scener/badet --pl`) från `~/.cache/lk-sprakversioner`.
 - 068 pl är klar: 52 röstfiler.
 - Svenska fframes-ingrepp går före: står sådana jobb i molnkön eller renderkön, låt dem gå först och starta högst en eller två översättningar i molnet åt gången.
+
+## Läget 24 dec kl. 07 (efter nattkörningen, se `nattlogg-2026-12-24.md`)
+
+| Avsnitt | Polska | Tyska |
+|---|---|---|
+| 022 | **film klar**, under Att granska (`022-pl`) | röst inspelad 24/12, kod klar och pushad, ej renderad |
+| 023 | **film klar** (`023-pl`) | fanns redan (`023-de`) |
+| 026 | fanns | röst inspelad, kod klar (ej granskad av huvudsessionen, ej pushad) |
+| 027 | – | röst inspelad, kod klar (ej granskad, ej pushad) |
+| 028 | – | röst inspelad, ingen kod; `intro-de-leoparden-lova` saknas |
+| 029 | film renderad men **inte klar** (QA-flagga vid 242,9 s), inte upplagd | röst inspelad, ingen kod; leopardintrot saknas |
+| 046 | röst inspelad 24/12, ingen kod | röst inspelad, ingen kod |
+| 052 | kod klar (ej granskad av huvudsessionen, ej pushad) | fanns |
+| 053 | kod klar och pushad, ej renderad | röst inspelad (5 rader omtagna), ingen kod; leopardintrot saknas |
+| 054 | **film klar** (`054-pl`) | fanns |
+| 055 | **film klar** (`055-pl`) | fanns |
+| 056 | **film klar** (`056-pl`) | fanns |
+| 057 | **film klar** (`057-pl`) | fanns |
+| 059 | kod klar och pushad, ej renderad | röst inspelad, kod klar och pushad, ej renderad |
+| 060 | kod klar (ej granskad, ej pushad) | fanns |
+| 061, 062, 063, 067, 068 | röst finns, ingen kod | – |
+| 066 | fanns | kod och röst klara sedan förut, **inte renderad** (3D-bok, ca 80 min i molnet; startades inte i natt) |
+| 090, 093 | röst inspelad 24/12, ingen kod | röst inspelad 24/12, ingen kod |
+
+- Koden för de pushade avsnitten ligger på `claude/sprakversioner` (arbetskopian `~/.cache/lk-sprakversioner`, gles utcheckning) och ocommittad i huvudrepot. Molnet renderar en 2D-bilderbok på 11–20 min: `cd ~/.cache/lk-sprakversioner && bash verktyg/molnrender.sh avsnitt/NNN-…/scener/<scen> --bitar 10 --pl`. Filmen hamnar i arbetskopian; `klar-pl.sh` i nattens scratchpad kopierade den till huvudrepot, körde `film/satt-ihop.sh --pl`, `qa-film.sh` och `qa-uttal.py … --sprak pl`.
+- `skicka.sh` i handover-mappen fungerar inte längre som den är (den polska koden är committad på huvudgrenen, så `git diff HEAD` är tom). Nattens `skicka2.sh` kopierar avsnittets filer och röstmapp i stället.
+- ElevenLabs 24/12: 26 431 tecken (tak 30 000).

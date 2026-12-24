@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 084 Ett, två, tre
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/KaIsr5gzNi0).
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-084.mp4` (slutrenderad 16 dec 2026, `satt-ihop-musik.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (väntar på Sanna). Uppladdad som privat 16 dec 2026: https://youtu.be/XCaDoalPX9o (titel, beskrivning, taggar, spellistor, gjord för barn, ingen miniatyr). Inget datum än.
 
 **Ny uppladdning 2026-12-17 (Sanna: ersätt med nya filer):** schemalagd https://youtu.be/KaIsr5gzNi0, publiceras 23 dec 2026 17:00, med titel, beskrivning, taggar, spellistor, gjord för barn och miniatyren `thumbnail/miniatyr-strimma.png`. Den gamla privata videon XCaDoalPX9o är raderad (0 visningar). Länkarna ovan till XCaDoalPX9o gäller inte längre.

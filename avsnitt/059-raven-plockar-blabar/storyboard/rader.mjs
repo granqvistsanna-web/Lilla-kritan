@@ -9,9 +9,14 @@ export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04.
 // Shanny är snabbare än Malin (Sanna 4/12): rösten saktas inte ner; i stället PAUS efter varje replik (räknas in i längden, så att bild,
 // ljud och scenens LN() följer med) och SLAG, ett reaktionsslag i slutet av raden efter frågor och händelser (längst ner).
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// PL=1 eller ?pl: polska versionen (Julia, rostdata-pl.mjs, 2026-12-24), samma rytm som den engelska med egna ordtider.
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+// DE=1 eller ?de: tyska versionen (Mama, rostdata-de.mjs, 2026-12-24), på samma sätt.
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = PL || DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';
 const PAUS = 0.6;
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
+export const ROST = EN ? (await import(PL ? './rostdata-pl.mjs' : DE ? './rostdata-de.mjs' : './rostdata-en.mjs')).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
   ['01-kritan-ritar', 1.58, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.76, 'Hm … vad blir det nu?'],
   ['03-en-blabarsbuske', 1.98, 'Oj! En blåbärsbuske!'],
@@ -69,7 +74,15 @@ export const L = n => ROST[n - 1][1];
 //   p38    = 38 "Plocka, plocka … i korgen"/"Pick, pick… into the basket": [prassel, bären i korgen ×3] i rad '21'
 //   mums   = 40 "Mums, mums"/"Yum, yum": munsbitarna
 //   tunga  = 41: tungan räcks ut och skrattet (s in i repliken), före "blå tunga"/"blue tongue"
-export const ORD = EN
+// Polska (Julia, 2026-12-24; whisper -ml 1, silencedetect -35 dB och energin per 30 ms): "jagód" 0,72, "Pyk, pyk" 1,61 / 1,85,
+// "Raz… dwa" 1,39 / 1,98, "koszyku" 1,31, "Pyk, pyk… do koszyka" 1,59 / 1,85 / 2,39, "Mniam, mniam" 1,16 / 1,72, "i języczek" ca 2,1.
+// Tyska (Mama, 2026-12-24; whisper -ml 1, silencedetect -35 dB och energin per 30 ms): "Beeren" 1,37, "Plopp, plopp" 1,80 / 2,22,
+// "Eins… zwei" 1,41 / 2,15, "Korb" 1,81, "Zupf, zupf … in den Korb" 1,42 / 1,89 / 2,53 (slut 3,36), "Mjam, mjam" 1,20 / 1,65, "und eine blaue Zunge" 2,46.
+export const ORD = PL
+  ? { blabar: [0.56, 0.46], plopp: [1.61, 1.85], steg: [1.4, 2.0], korgen: [1.36, 1.46], p38: [1.4, 2.0, 2.3, 2.85], mums: [1.16, 1.72], tunga: 1.75 }
+  : DE
+  ? { blabar: [1.2, 1.1], plopp: [1.8, 2.22], steg: [1.41, 2.15], korgen: [1.86, 1.96], p38: [1.25, 1.75, 2.4, 3.2], mums: [1.2, 1.65], tunga: 2.1 }
+  : EN
   ? { blabar: [0.78, 0.68], plopp: [1.88, 2.33], steg: [1.56, 2.82], korgen: [2.85, 2.95], p38: [1.55, 2.15, 2.47, 3.12], mums: [1.2, 1.85], tunga: 1.75 }
   : { blabar: [1.0, 0.9], plopp: [2.16, 2.36], steg: [2.1, 3.0],
       korgen: [1.6, 1.7], p38: [1.3, 1.9, 2.4, 3.1], mums: [1.88, 2.31], tunga: 1.4 };

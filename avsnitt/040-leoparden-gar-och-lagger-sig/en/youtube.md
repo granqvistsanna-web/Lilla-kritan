@@ -1,4 +1,6 @@
 # YouTube (engelska) – Avsnitt 040 Christmas Bedtime with the Leopard
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/fZjfybrk-eo).
 Uppladdad 5 dec 2026, schemalagd 7 dec 2026 09:00: https://youtu.be/fZjfybrk-eo
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-040-en.mp4` (4:30, slutrenderad i molnet 5 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Christmas Bedtime!", "5 min").

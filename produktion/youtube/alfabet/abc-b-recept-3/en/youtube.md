@@ -1,4 +1,6 @@
 # YouTube (engelska) – Crayon's ABC: The Letter B
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/GEaQQVSG_uk).
 Uppladdad 7 dec 2026, schemalagd 16 dec 2026 09:00: https://youtu.be/GEaQQVSG_uk (omladdad 7 dec efter fixen av de stilla bilderna; den första uppladdningen https://youtu.be/YKaT2i2_inc är privat)
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/GEaQQVSG_uk: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; kontrollerad mot den offentliga bilden.

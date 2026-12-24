@@ -59,7 +59,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 | 4 Fel | Kritan ritar badankan till höger om krukan: konturen, stjärten, näbben (frågan på näbben) | Hmm … · Vad blir det? · Badanka? · Oj, en badanka! | `x-undrar`, `x-nej` |
 | | Badankan vickar glatt, *kvack*. Inget vatten någonstans. Kritan vickar blygt. Valen skakar på huvudet. Badankan vickar ut åt höger | Ha ha! Busiga kritan! · Badankan vill också bada! · Badanka börjar inte på Ve. · Hej då, badankan! | |
 | 5 Vattenkannan | Kritan ritar vattenkannan ovanför krukan: konturen, handtaget, pipen, strilmunstycket sist (frågan på strilmunstycket) | Vi provar igen! · Något med vatten, på Ve, tack! · Hmm … · Vad blir det? · En vattenkanna! · Vattenkanna börjar också på Ve! | `p-v-v-vattenkanna`, `x-ja` |
-| | Kannan lutar sig av sig själv över krukan. Korta droppar strilar ner i jorden, *stril* | Stril, stril! Nu får grodden vatten. | |
+| | Kannan lutar sig av sig själv över krukan. Korta droppar strilar ner i jorden, *stril* | (ingen replik, borttagen: Sanna 2026-12-23) | |
 | | Grodden reser sig, bladen blir större. Valen jublar | Titta! Grodden växer! | |
 | | Valen nickar till kritan. Kannan rätar upp sig och glider åt sidan | Tack, kritan! | |
 | 6 Vattenmelonen | En lång ranka slingrar sig ut ur krukan åt höger längs golvet, stora blad poppar fram ett i taget. Längst ut sväller något runt och grönt, en rand i taget (frågan, paus 3 s) | Rankan växer och växer! · Vad blir det? | |

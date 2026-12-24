@@ -1,6 +1,8 @@
 # YouTube (tyska) – Avsnitt 072 Der Hase läuft Schlittschuh
 
-**Titel, text och miniatyr godkända av Sanna 2026-12-24. Inte uppladdad.**
+**Schemalagd på YouTube 17 jan 2027 kl. 09:00:** https://youtu.be/ARvL4qMyE5w (uppladdad 2026-12-24).
+
+**Titel, text och miniatyr godkända av Sanna 2026-12-24.**
 
 Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-072-de.mp4` (3:54, 1920×1080). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png` ("Wintergeschichte", "Schlittschuh laufen").
 

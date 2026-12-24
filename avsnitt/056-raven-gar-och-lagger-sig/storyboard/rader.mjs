@@ -65,6 +65,7 @@ export const L = n => ROST[n - 1][1];
 // ordet står först). Engelska 2026-12-04: whisper -ml 1 och energi per 25 ms, klicket på K-et (som Malins: ca 0,08 s före vokalen).
 // Svenska 14 skrivs som förut i rad '6' (L(14) − 0,4), så att flyttalen och rader.json blir byte-lika.
 export const ORD = DE ? { klick: { 14: 1.58, 21: 0.05, 23: 0.05, 26: 0.05 } }   // Mama, silencedetect -35 dB + energi per 25 ms 2026-12-16: "aus" i "Licht aus!", K-et i "Klick"
+  : PL ? { klick: { 14: 1.35, 21: 0.08, 23: 0.1, 26: 0.1 } }   // Julia, whisper -ml 1 och silencedetect 2026-12-24: "światło" i "gasimy światło!", P:et i "Pstryk"
   : EN ? { klick: { 14: 1.50, 21: 0.08, 23: 0.13, 26: 0.08 } } : { klick: { 14: L(14) - 0.4, 21: 0.1, 23: 0.05, 26: 0.05 } };
 
 // Rävens röst (grind 4, Sanna 2026-11-25 "Pick the first takes"): rav-gullig-N, N = 1 hej, 2 förtjust, 3 kort fniss, 4 mysig suck,

@@ -4,7 +4,7 @@ trumma-saga  [playful] Trumman säger bom, bom, bom.
 piano-svar  [excited] Ett piano!
 piano-saga  [warm] Pianot säger pling plong.
 gitarr-svar  [excited] En gitarr!
-gitarr-saga  [warm] Gitarrens strängar klingar.
+gitarr-saga  [warm] Strängarna darrar och sjunger.
 trumpet-svar  [excited] En trumpet!
 trumpet-saga  [playful] Trumpeten säger tu-tu-tuu.
 flojt-svar  [excited] En flöjt!

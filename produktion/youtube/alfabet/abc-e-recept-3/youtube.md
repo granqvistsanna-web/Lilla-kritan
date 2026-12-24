@@ -1,5 +1,7 @@
 # YouTube – Kritans ABC E (Elefanten vill leka)
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/om7-TshsNGE).
+
 **Offentlig sedan 2026-11-27:** https://youtu.be/om7-TshsNGE. Godkänd 2026-11-27. Kanal: **lilla kritan**. Fil: `abc-e-recept-3.mp4` (4:14, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, "4 min"). Ställ in **Ja, det är gjort för barn**.
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/om7-TshsNGE: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.

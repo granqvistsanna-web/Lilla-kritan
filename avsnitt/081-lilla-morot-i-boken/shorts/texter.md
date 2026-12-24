@@ -8,6 +8,8 @@ Klippt ur `film/avsnitt-081.mp4` med `avsnitt/gor-shorts-ur-srt.py 081` (2026-12
 
 ## 01-refrangen (39 s, film 0:10,2–0:48,8)
 
+**Schemalagd på YouTube 3 jan 2027 kl. 17:00:** https://youtube.com/shorts/pw0QIOWOvEM (uppladdad 2026-12-24).
+
 ```
 Väx, väx, lilla morot! 🥕🐰 | Lilla morot | lilla kritan
 ```

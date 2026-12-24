@@ -1,6 +1,8 @@
 # YouTube – Avsnitt 093 God natt, bondgården
 
-**Titel, text och miniatyr godkända av Sanna 2026-12-24. Inte uppladdad.**
+**Schemalagd på YouTube 16 jan 2027 kl. 12:00:** https://youtu.be/PIEgwEQQ1eo (uppladdad 2026-12-24).
+
+**Titel, text och miniatyr godkända av Sanna 2026-12-24.**
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-093.mp4` (3:23, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png`. Ställ in **Ja, det är gjort för barn**.
 

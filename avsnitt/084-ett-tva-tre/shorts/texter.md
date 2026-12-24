@@ -8,6 +8,8 @@ Klippt ur `film/avsnitt-084.mp4` med `avsnitt/gor-shorts-ur-srt.py 084` (2026-12
 
 ## 01-rakningen (27 s, film 0:13,4–0:40,3)
 
+**Schemalagd på YouTube 13 jan 2027 kl. 17:00:** https://youtube.com/shorts/_sH0LXmTlTA (uppladdad 2026-12-24).
+
 ```
 Ett, två, tre – tre ägg! 🥚🐸 | Ett, två, tre | lilla kritan
 ```

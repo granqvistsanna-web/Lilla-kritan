@@ -1,5 +1,7 @@
 # YouTube (engelska) – Crayon's ABC: The Letter I
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/_1tfZXs0c4c).
+
 **Uppladdad 9 dec 2026, schemalagd 4 jan 2027 09:00:** https://youtu.be/_1tfZXs0c4c. Utkast 2026-12-09, filmen godkänd av Sanna på feedbacksidan (status klar). Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-i-recept-3-en.mp4` (4:30, 1920×1080, renderad i molnet 9 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "4 min"). Ställ in **Ja, det är gjort för barn**.
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/_1tfZXs0c4c: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.

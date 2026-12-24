@@ -1,4 +1,6 @@
 # YouTube (engelska) – Crayon's ABC: The Letter K
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/G4izFAOSFNg).
 Uploaded 7 Dec 2026, scheduled 29 Dec 2026 09:00: https://youtu.be/G4izFAOSFNg
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/G4izFAOSFNg: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.

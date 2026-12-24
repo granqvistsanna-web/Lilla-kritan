@@ -1,4 +1,6 @@
 # Christmas Stories! (engelska julmixen) – text till YouTube
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/elevenlabs/miniatyr-strimma-en.png` (https://youtu.be/TIVEFpxGPCM).
 Uppladdad och publicerad (offentlig) 15 dec 2026, direkt efter YouTubes kontroller (inga problem): https://youtu.be/TIVEFpxGPCM
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `christmas-stories-en.mp4` (60:47, 1920×1080, byggd med `satt-ihop.sh` ur de tretton färdiga engelska filmerna 034–051, inget nytt ljud eller ny musik). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (röd strimma, "Christmas Stories!", "61 min", musen vid granen).

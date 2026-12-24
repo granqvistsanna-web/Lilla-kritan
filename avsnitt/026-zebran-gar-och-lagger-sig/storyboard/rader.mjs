@@ -11,7 +11,9 @@ export const TITEL = 'Zebran går och lägger sig', ROSTMAPP = 'zebran-gar-och-l
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 // PL=1 eller ?pl: polska versionen (Julia, rostdata-pl.mjs), samma pauser och reaktionsslag som EN (2026-12-16)
 export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
-export const ROST = (EN || PL) ? (await import(PL ? './rostdata-pl.mjs' : './rostdata-en.mjs')).ROST : [
+// DE=1 eller ?de: tyska versionen (Mama, rostdata-de.mjs), samma pauser och reaktionsslag som EN (2026-12-24)
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const ROST = (EN || PL || DE) ? (await import(PL ? './rostdata-pl.mjs' : DE ? './rostdata-de.mjs' : './rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 2.17, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.93, 'Hm … vad blir det nu?'],
   ['03-zebra', 2.53, 'Oj! En zebra!'],
@@ -66,7 +68,12 @@ export const L = n => ROST[n - 1][1] ?? Math.max(0.7, 0.075 * ROST[n - 1][2].len
 const PLORD = { 5: { 'månen': 1.43 }, 10: { 'kudde': 0.05 }, 13: { 'kudde': 1.44 }, 19: { 'lampan': 0.59, 'Gäsp': 1.55, 'natt': 2.34 },
     20: { 'månen': 0.48, 'Gäsp': 1.45, 'natt': 2.28 }, 24: { 'Gäsp': 0.10, 'natt': 1.74 }, 27: { 'kudden': 1.23 }, 29: { 'täcke': 0.73 },
     31: { 'täcke': 0.04 }, 37: { 'nallen': 1.20 }, paus6: 1.2, paus18a: 1.6 };
-export const ORD = PL ? PLORD : EN ? { 5: { 'månen': 2.50 }, 10: { 'kudde': 0.28 }, 13: { 'kudde': 2.21 }, 19: { 'lampan': 0.87, 'Gäsp': 1.95, 'natt': 3.32 },
+// Tyska (Mama 2026-12-24; whisper -ml 1, silencedetect −35 dB och energin per 30 ms): närbildsorden Mond, Kissen, Lampe, Decke,
+// Teddy; Gäsp = var "Gähn" börjar och natt = var "gute Nacht" börjar (19: 1,30 / 2,30, 20: 1,74 / 2,74, 24: 0,12 / 1,00). paus6 som EN.
+const DEORD = { 5: { 'månen': 2.0 }, 10: { 'kudde': 0.37 }, 13: { 'kudde': 2.52 }, 19: { 'lampan': 0.45, 'Gäsp': 1.30, 'natt': 2.30 },
+  20: { 'månen': 0.82, 'Gäsp': 1.74, 'natt': 2.74 }, 24: { 'Gäsp': 0.12, 'natt': 1.00 }, 27: { 'kudden': 2.31 }, 29: { 'täcke': 1.15 },
+  31: { 'täcke': 0.45 }, 37: { 'nallen': 1.65 }, paus6: 1.2, paus18a: 1.6 };
+export const ORD = PL ? PLORD : DE ? DEORD : EN ? { 5: { 'månen': 2.50 }, 10: { 'kudde': 0.28 }, 13: { 'kudde': 2.21 }, 19: { 'lampan': 0.87, 'Gäsp': 1.95, 'natt': 3.32 },
     20: { 'månen': 1.05, 'Gäsp': 1.86, 'natt': 3.15 }, 24: { 'Gäsp': 0.90, 'natt': 1.58 }, 27: { 'kudden': 2.10 }, 29: { 'täcke': 1.50 },
     31: { 'täcke': 0.15 }, 37: { 'nallen': 2.32 }, paus6: 1.2, paus18a: 1.6 }
   : { 19: { 'Gäsp': 2.40, 'natt': 4.60 }, 20: { 'Gäsp': 1.92, 'natt': 4.30 }, 24: { 'Gäsp': 0.86, 'natt': 3.15 }, paus6: 2.5, paus18a: 4.0 };   // uppmätt 2026-11-11 (whisper-cli + silencedetect, tagning b)
@@ -162,4 +169,4 @@ for (const r of RADER) { if (r.malin && !['01a', '01b'].includes(r.id)) r.d += G
 export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.5, '2': 0.6, '3': 0.6, '4': 0.6, '5b': 0.4, '6': 0.4, '6w': 0.4, '7': 0.6, '10': 0.6, '11': 0.6, '12': 0.4,
   '13': 0.6, '14': 0.6, '14b': 0.6, '16': 0.6, '17': 0.4, '18c': 0.6, '18e': 0.4, '18f': 0.4, '19': 0.4 };
-if (EN || PL) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
+if (EN || PL || DE) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

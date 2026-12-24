@@ -8,6 +8,8 @@ Klippt ur `film/avsnitt-089.mp4` med `avsnitt/gor-shorts-ur-srt.py 089` (2026-12
 
 ## 01-refrangen (26 s, film 0:11,0–0:37,2)
 
+**Schemalagd på YouTube 15 jan 2027 kl. 17:00:** https://youtube.com/shorts/A7NKM9j6DT8 (uppladdad 2026-12-24).
+
 ```
 Guppa, guppa, upp och ner! ⛵🐼 | Båten guppar | lilla kritan
 ```

@@ -1,5 +1,7 @@
 # YouTube – Dinoland 1: Dinon vill ha frukt
 
+**Schemalagd på YouTube 8 jan 2027 kl. 12:00:** https://youtu.be/5jTH6IC5STE (uppladdad 2026-12-24).
+
 **Film:** `kritig/dinoland-stenar-till-frukten.mp4` (3:49, med prenumerera-kortet)
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn

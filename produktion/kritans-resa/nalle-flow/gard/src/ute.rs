@@ -69,15 +69,15 @@ fn ram<'a>(ute: &VagenIn, t: f64, inne: Svgr<'a>) -> Svgr<'a> {
 }
 
 // ---- stopp 4 utifrån: rumpan ur busken, lammet mitt på vägen, vill lammet åka med ----
-pub struct LammUte { ute: VagenIn, lamm: Docka, vem: f64, kliv: [f64; 2], pop: f64, namn: f64, hel: f64, mitt: f64, vill: f64, skutt: f64, slut: f64 }
+pub struct LammUte { ute: VagenIn, lamm: Docka, vem: f64, kliv: [f64; 2], pop: f64, namn: f64, /* närbilden på ullen, och Malin där */ fakta: f64, m_fakta: f64, hel: f64, mitt: f64, vill: f64, skutt: f64, slut: f64 }
 const BUSKE_X: f64 = 0.62; const LAMM_H: f64 = 0.175;
 impl LammUte {
     pub fn new() -> Self {
-        let vem = 0.5; let giss = vem + l("41"); let pop = giss + 3.4; let namn = pop + 0.5; let hel = namn + l("42") + 0.7; let mitt = hel + 0.9; let vill = mitt + l("43") + 1.0; let skutt = vill + l("44") + 0.25;
-        LammUte { ute: VagenIn::new(UTE), lamm: docka::lammet(), vem, kliv: [giss + 1.2, giss + 2.9], pop, namn, hel, mitt, vill, skutt, slut: ((skutt + 2.1) * 30.).round() / 30. }
+        let vem = 0.5; let giss = vem + l("41"); let pop = giss + 3.4; let namn = pop + 0.5; let fakta = namn + l("42") + 0.95; let m_fakta = fakta + 0.6; let hel = m_fakta + l("42b") + 0.7; let mitt = hel + 0.9; let vill = mitt + l("43") + 1.0; let skutt = vill + l("44") + 0.25;
+        LammUte { ute: VagenIn::new(UTE), lamm: docka::lammet(), vem, kliv: [giss + 1.2, giss + 2.9], pop, namn, fakta, m_fakta, hel, mitt, vill, skutt, slut: ((skutt + 2.1) * 30.).round() / 30. }
     }
     pub fn skriv(&self, mapp: &str) {
-        crate::skriv_json(mapp, "lamm-ute", self.slut, [-2., -1.], 1e9, &[(self.vem, "41"), (self.namn, "42"), (self.mitt, "43"), (self.vill, "44")],
+        crate::skriv_json(mapp, "lamm-ute", self.slut, [-2., -1.], 1e9, &[(self.vem, "41"), (self.namn, "42"), (self.m_fakta, "42b"), (self.mitt, "43"), (self.vill, "44")],
             &[(self.vem + l("41") + 0.5, "ba-gullig/ba-gullig-6", -9.), (self.kliv[0] + 0.1, "prassel-lov/prassel-lov-1", -9.), (self.pop, "pop/pop-2", -3.1), (self.pop + 0.05, "glimt/glimt-1", -7.), (self.skutt, "ba-gullig/ba-gullig-1", -9.), (self.skutt + 0.9, "ba-fniss/ba-fniss-2", -13.)],
             &[("hel".into(), self.hel), ("skutt".into(), self.skutt), ("slut".into(), self.slut)]);
     }
@@ -88,7 +88,7 @@ impl Video for LammUte {
     fn audio(&self) -> fframes::AudioMap<'_> { fframes::AudioMap(None) }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.seconds() as f64;
-        let k = if t < self.hel { vec3(0.51, 0.115, 0.78) } else { vec3(0.13, 0.17, 1.33) };
+        let k = if t >= self.fakta && t < self.hel { vec3(0.40, 0.105, 0.50) } else if t < self.hel { vec3(0.51, 0.115, 0.78) } else { vec3(0.13, 0.17, 1.33) };
         let r = Rit { ute: &self.ute, k };
         let u = (t - self.kliv[0] - 0.3) / (self.kliv[1] - self.kliv[0] - 0.3); let g = mjuk(u); let gar = mjuk(u / 0.12) * mjuk((1. - u) / 0.12); let v = TAU * 1.9 * t;
         let hopp = |a: f64| { let q = (t - a) / 0.42; if (0. ..1.).contains(&q) { 4. * q * (1. - q) } else { 0. } }; let luft = hopp(self.skutt) + 0.7 * hopp(self.skutt + 0.5);
@@ -99,6 +99,8 @@ impl Video for LammUte {
             huvud: 9. * titt, hdy: -10. * titt, skala: 1. + 0.07 * bump(t, self.pop, 0.45), bl: 1. - blink(t, &[self.kliv[1] + 0.3, self.hel + 1.4, self.vill + 0.5]), glad: fonster(t, self.pop, self.hel, 0.3).max(mjuk((t - self.skutt) / 0.2)), gul: [t - self.pop, 17.], ..Default::default() };
         let (x, z) = (BUSKE_X - 0.03 + (0.40 - BUSKE_X + 0.03) * g, -0.33 + 0.34 * g as f32); let hojd = LAMM_H * (0.62 + 0.38 * g);
         let gomd = t < self.kliv[0] + 0.3;
+        // ullen: skakar på sig på "krullig", blundar på "varm och mjuk"
+        let v = t - self.m_fakta; let mut li = li; li.lut += 2.2 * (TAU * 2.6 * v).sin() * fonster(v, 0.8, 2.1, 0.25); li.svans += 14. * (TAU * 2.6 * v).sin() * fonster(v, 0.8, 2.1, 0.25); li.bl *= 1. - fonster(v, 2.5, 4.2, 0.15);
         // rumpan: bara kroppen och svansen, till höger ur busken, vickar. Den dras in bakom busken innan lammet går fram
         let rumpa = if gomd { let (sx, sy, m) = r.plats(BUSKE_X + 0.085 - 0.13 * mjuk((t - self.kliv[0]) / 0.35), -0.33); let s = m * LAMM_H * 0.8 / self.lamm.h(); let w = 2.6 * (TAU * t / 0.9).sin();
             fframes::svgr!(<g transform={format!("rotate({w:.2} {sx:.1} {sy:.1})")}>{self.lamm.del("svans", li.svans, sx + 0.27 * s * 1000., sy - 0.545 * s * 1000., s, ctx)}{self.lamm.del("body", 0., sx, sy + 0.02 * s * 1000., s, ctx)}</g>) } else { Svgr::empty() };

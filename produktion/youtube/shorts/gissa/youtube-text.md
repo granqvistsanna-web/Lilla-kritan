@@ -1,5 +1,7 @@
 # Gissa teckningen – text till YouTube
 
+**Borttagna från schemat 2026-12-24** (Sanna: inga videor med bara en gissateckning). De här 14 liggande (16:9) är satta till **Privat** utan publiceringsdatum på Lilla Kritan, inget är raderat: pizza `SDtgxa3C_wY`, apelsin `d2PpicDEhi4`, spagetti `L0ii4kt3AxA`, banan `lxeNbVEBJMo`, hamburgare `1S9tliI15YA`, melon `aUodWLMHRdM`, pumpa `bjaSgvGV5To`, potatis `nJ82SYo5jYI`, lök `7nmhLXkdTpU`, ärtskida `i_mFgSSz-nA`, aubergine `FvZpYQAib3Y`, rödbeta `Vbrzq10YpBs`, sol `f70OCXvMrUo`, blomma `K_gcWbdbTKg`. Shorts som redan var schemalagda ligger kvar.
+
 Filmerna ligger i `export/gissa-<ord>.mp4` och `export/gissa-<ord>-en.mp4`, undertexterna i `../undertexter/gissa-<ord>.srt` och `gissa-<ord>-en.srt`. Undertexterna görs ur sidornas egna tider och manusen i `ljud-att-gora.md` med `node produktion/youtube/shorts/gissa/srt.mjs`, så de stämmer med renderingen. Kör den igen efter varje ny rendering.
 
 **Samma för alla:** Gjort för barn: **Ja**. Ingen text i bild. Undertexter: Undertexter → Ladda upp fil → Med tidskoder (avstängda som standard).

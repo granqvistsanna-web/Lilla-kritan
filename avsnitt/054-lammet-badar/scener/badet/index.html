@@ -620,7 +620,12 @@ function ljud() {
     for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/lammet-badar${X}/${ROSTER.find(x => +x[0].slice(0, 2) === n)[0]}.m4a`, vol: 2.5 });
     for (const [f, o] of r.ljud || []) if (f && !/^krita-ritar\//.test(f)) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f), ...(/^handduk-gnugg/.test(f) ? { langd: 1.4, fade: 0.3 } : {}) });   // gnugget ca 1,4 s per torkning
   }
-  const rit = (T, n) => ut.push({ t: T.rit[0], fil: E + `krita-ritar/krita-ritar-${n}.m4a`, vol: 1.2, langd: T.rit[1] - T.rit[0] + 0.3, loop: true, fade: 0.4 });
+  // polska: ett läte som når in i nästa replik tonas ut innan den börjar (inga djurljud under rösten)
+  if (PL) for (const c of ut.filter(c => c.fil.includes('effekter/ba-'))) {
+    const nasta = Math.min(...ut.filter(v => v.fil.includes('/roster/') && v.t > c.t).map(v => v.t));
+    if (nasta - c.t < 2.5) Object.assign(c, { langd: nasta - c.t, fade: 0.15 });
+  }
+  const rit = (T, n) =>ut.push({ t: T.rit[0], fil: E + `krita-ritar/krita-ritar-${n}.m4a`, vol: 1.2, langd: T.rit[1] - T.rit[0] + 0.3, loop: true, fade: 0.4 });
   rit(T_RIT, 1); rit(T_HD, 2); rit(T_BAT, 3);
   // skogsljud under ritintrot, sedan badrummets matta från rad 1 till slutet
   ut.push({ t: 0.2, fil: E + 'skogsljud/skogsljud-1.m4a', vol: 0.4, langd: RR['1'].s + 1.2, loop: true, fadeIn: 1.0, fade: 1.2 });

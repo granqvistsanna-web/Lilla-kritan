@@ -1,5 +1,7 @@
 # YouTube – Kritans ABC C (Citronen vill cykla)
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/Es0RHPjSU6o).
+
 **Offentlig sedan 2026-11-27:** https://youtu.be/Es0RHPjSU6o. Godkänd 2026-11-27. Kanal: **lilla kritan**. Fil: `abc-c-recept-3.mp4` (4:17, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, "4 min"). Ställ in **Ja, det är gjort för barn**.
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/Es0RHPjSU6o: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.

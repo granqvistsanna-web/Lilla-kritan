@@ -1,5 +1,5 @@
 //! Malins repliker: namn och längd (s), ur assets/ljud/roster/bussen-till-bondgarden
-pub const ROST: [(&str, f64); 62] = [
+pub const ROST: [(&str, f64); 72] = [
     ("01-bussen-till-bondgarden", 2.73),
     ("02-hej-nallen", 2.35),
     ("03-vem-bor-pa-bondgarden", 1.74),
@@ -62,4 +62,14 @@ pub const ROST: [(&str, f64); 62] = [
     ("60-da-sager-vi-hej-da", 1.27),
     ("61-hej-da-bondgarden", 1.29),
     ("62-hej-da-nallen", 1.99),
+    ("06b-kon-horn", 3.89),
+    ("12b-grisens-tryne", 3.36),
+    ("34b-honans-kam", 2.56),
+    ("36b-honan-mamma", 1.95),
+    ("42b-lammets-ull", 3.92),
+    ("23b-ho-ar-gras", 3.13),
+    ("26b-blasten", 2.15),
+    ("26c-moroten-ar-en-rot", 2.53),
+    ("28b-stor-dorr", 2.73),
+    ("30b-mjolken-fran-kon", 1.94),
 ];

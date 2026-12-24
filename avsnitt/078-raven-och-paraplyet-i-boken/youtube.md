@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 078 Räven och paraplyet i boken
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-bok.png` (https://youtu.be/C5UrmFWnk3U).
+
 **Uppladdad 2026-12-17: https://youtu.be/C5UrmFWnk3U, schemalagd 3 jan 2027 kl. 12:00.**
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-078.mp4` (5:04, slutrenderad 2026-12-17). Undertexter: `film/avsnitt-078.sv.srt` (uppladdade 2026-12-17). Miniatyr: `thumbnail/miniatyr-bok.png`. Ställ in **Ja, det är gjort för barn**.

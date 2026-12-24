@@ -15,6 +15,8 @@
 # bara har två korta Gissa på ljust papper. Räven och zebran ur kallor/*-sover.mp4 (kallor/sover.sh): djuret sover ca 5 s i bild, "Vi ses snart" utsläckt, typ sang = filens eget ljud.
 # Nedtrappning i ljud: zebran -16, vaggvisan -17 (nionde fältet). Kvällsvariant av intro och kort (Sanna 23/12: "make the evening intro and card too", sang-intro-v2/fframes render.sh --kvall).
 # Skarven intro → badkaret: kallor/oppna.sh intro/intro-kvall.mp4 tonar introts svep över i övergångens täckbild (not 0:09).
+# UTKAST 7 (2026-12-24): bara 105:s bild är ny (mjukare rörelse och blundande, nya kaninriggen). Bilden före 23:10,2, kortet och hela ljudet är kopierade ur utkast 6.
+# kallor/badkar-oppnad.mp4 är nyare (23/12 22:48) än utkast 6 och 7: nya badkaret kommer med först när mixen byggs om från början.
 DELAR=(
   "kort|intro/intro-kvall.mp4|||||Intro"
   "gissa|kallor/badkar-oppnad.mp4|||||Gissa teckningen: badkaret"

@@ -52,8 +52,8 @@ impl Takt {
     pub fn lutar(&self, t: f64) -> f64 { self.refr.iter().flat_map(|r| [r.blunda[1], r.blunda[3]]).map(|a| bump(a - 0.5, a + 2.2, t, 1.)).sum::<f64>().min(1.) }
     pub fn godnatt(&self, t: f64) -> f64 { self.refr.iter().flat_map(|r| r.godnatt).map(|a| bump(a - 0.2, a + 2., t, 0.5)).sum::<f64>().min(1.) }
 }
-/// en mjuk blinkning, 0–1: ner på 0,15 s, upp på 0,22 s
-pub fn blink(t: f64, f: f64) -> f64 { [(t + f) % 3.7, (t + f) % 9.1 - 8.68].map(|u| if (0. ..0.42).contains(&u) { mjuk(u / 0.15).min(mjuk((0.42 - u) / 0.22)) } else { 0. }).into_iter().fold(0., f64::max) }
+/// en mjuk blinkning, 0–1: ner på 0,15 s, upp på 0,22 s. Ingen tätt intill ett "blunda", då fladdrade ögonen (stängt, öppet, stängt)
+pub fn blink(t: f64, f: f64) -> f64 { [(t + f) % 3.7, (t + f) % 9.1 - 8.68].map(|u| if (0. ..0.42).contains(&u) && !BLUND.iter().any(|&[a, b]| t - u > a - 1.2 && t - u < b + 1.4) { mjuk(u / 0.15).min(mjuk((0.42 - u) / 0.22)) } else { 0. }).into_iter().fold(0., f64::max) }
 /// örat rycker till: ut, in, ut
 pub fn ryck(t: f64, tt: &[f64]) -> f64 { tt.iter().filter(|&&a| t > a && t < a + 0.8).map(|a| bage(t, *a, 0.8) * (3. * PI * (t - a) / 0.8).sin()).sum() }
 

@@ -1,6 +1,8 @@
 # YouTube – Tittut med fordonen i sandlådan
 
-**Titel, text och miniatyr godkända av Sanna 2026-12-24. Inte uppladdad.**
+**Schemalagd på YouTube 20 jan 2027 kl. 12:00:** https://youtu.be/CPaMtvIvQTY (uppladdad 2026-12-24).
+
+**Titel, text och miniatyr godkända av Sanna 2026-12-24.**
 
 Kanal: **lilla kritan**. Fil: `fframes/film/fordon.mp4` (2:33, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png`. Ställ in **Ja, det är gjort för barn**.
 

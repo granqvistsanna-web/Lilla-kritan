@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 067 Grodan och badbollen i boken
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-bok.png` (https://youtu.be/7gfKXaslk-s).
+
 **Uppladdad 2026-12-08, schemalagd 16 dec 2026 12:00:** https://youtu.be/7gfKXaslk-s (spellistor och svenska inställda)
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-067.mp4` (4:28, slutrenderad i molnet 2026-12-08, 1920×1080, samma som den godkända förhandsvisningen). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Badbollen", grodan jublar bakom bollen). Ställ in **Ja, det är gjort för barn**.

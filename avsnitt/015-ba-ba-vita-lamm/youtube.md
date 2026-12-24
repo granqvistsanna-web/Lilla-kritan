@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 015 Bä, bä, vita lamm
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/T4rOmKyDu9g).
+
 
 **Live 9 nov 2026: https://youtu.be/T4rOmKyDu9g**
 

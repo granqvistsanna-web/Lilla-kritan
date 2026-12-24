@@ -1,5 +1,7 @@
 # YouTube (engelska) – Crayon's ABC: The Letter G
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-en.png` (https://youtu.be/aNVirMceoXs).
+
 **Uppladdad 9 dec 2026, schemalagd 2 jan 2027 17:00:** https://youtu.be/aNVirMceoXs. Utkast 2026-12-09, filmen godkänd av Sanna på feedbacksidan (status klar). Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-g-recept-3-en.mp4` (4:48, 1920×1080, renderad i molnet 9 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "5 min"). Ställ in **Ja, det är gjort för barn**.
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/aNVirMceoXs: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; privat eller schemalagd, kontrollerad mot bilden i Studio samma dag.

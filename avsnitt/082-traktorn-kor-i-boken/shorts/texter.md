@@ -8,6 +8,8 @@ Klippt ur `film/avsnitt-082.mp4` med `avsnitt/gor-shorts-ur-srt.py 082` (2026-12
 
 ## 01-refrangen (27 s, film 0:12,2–0:38,9)
 
+**Schemalagd på YouTube 6 jan 2027 kl. 17:00:** https://youtube.com/shorts/9ygHelSUiyo (uppladdad 2026-12-24).
+
 ```
 Kör, kör, traktorn kör! 🚜🥕 | Traktorn kör | lilla kritan
 ```

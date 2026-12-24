@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 071 Silversången
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/gIzLMLZhw3k).
+
 **Uppladdad 2026-12-04, schemalagd 12 dec 2026 12:00:** https://youtu.be/gIzLMLZhw3k (godkänd på feedbacksidan 4/12; spellistor, taggar, miniatyr och barninställning satta och kontrollerade i Studio)
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/gIzLMLZhw3k: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.

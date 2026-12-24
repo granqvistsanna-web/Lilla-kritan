@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 083 Tåget går
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma.png` (https://youtu.be/On7bohWbcUU).
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-083.mp4` (slutrenderad 16 dec 2026, `satt-ihop-musik.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (väntar på Sanna). Uppladdad som privat 16 dec 2026: https://youtu.be/fqWG09Waju8 (titel, beskrivning, taggar, spellistor, gjord för barn, ingen miniatyr). Inget datum än.
 
 **Ny uppladdning 2026-12-17 (Sanna: ersätt med nya filer):** schemalagd https://youtu.be/On7bohWbcUU, publiceras 20 dec 2026 17:00, med titel, beskrivning, taggar, spellistor, gjord för barn och miniatyren `thumbnail/miniatyr-strimma.png`. Den gamla privata videon fqWG09Waju8 är raderad (0 visningar). Länkarna ovan till fqWG09Waju8 gäller inte längre.

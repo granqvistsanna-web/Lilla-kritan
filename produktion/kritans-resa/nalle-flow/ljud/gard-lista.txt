@@ -1,4 +1,4 @@
-delar {'kon': 24.6, 'grisen': 53.83, 'honan': 83.17, 'fika': 111.27, 'lamm-a': 186.03, 'lamm-ute': 191.03, 'lamm-b': 205.77, 'slut': 222.0} slut 261.63 film 268.33
+delar {'kon': 24.6, 'grisen': 59.97, 'honan': 94.9, 'fika': 130.87, 'lamm-a': 226.6, 'lamm-ute': 231.6, 'lamm-b': 251.8, 'slut': 268.03} slut 307.67 film 314.37
 0:00.40   resa-jingel-f.m4a
 0:00.46   leksakstut-2.m4a
 0:00.46   pop-2.m4a
@@ -22,138 +22,156 @@ delar {'kon': 24.6, 'grisen': 53.83, 'honan': 83.17, 'fika': 111.27, 'lamm-a': 1
 0:35.03   pop/pop-2
 0:35.08   glimt/glimt-1
 0:35.58 MALIN 06-en-ko.m4a
-0:38.14   prassel-gras/prassel-gras-1
-0:39.34 MALIN 07-kon-tuggar.m4a
-0:39.39   triceratops-tugg/triceratops-tugg-1
-0:42.12   nalle-mums/nalle-mums-1
-0:42.82 MALIN 08-nallen-tuggar.m4a
-0:44.62   nalle-mums/nalle-mums-1
-0:46.82 MALIN 09-hej-da-kon.m4a
-0:47.90   brum-gullig/brum-gullig-8
-0:48.60   leksakstut/leksakstut-2
-0:49.30 MALIN 10-nu-aker-vi-2.m4a
-0:59.18 MALIN 11-vem-ar-det-2.m4a
-1:01.79   noff-gullig/noff-gullig-3
-1:02.64   prassel-gras/prassel-gras-1
-1:04.54   pop/pop-2
-1:04.59   glimt/glimt-1
-1:05.09 MALIN 12-en-gris.m4a
-1:07.89   lera/lera-1
-1:07.91   plask/plask-3
-1:07.96 MALIN 13-grisen-hoppar.m4a
-1:09.16   lera/lera-2
-1:11.97   nalle-fniss/nalle-fniss-4
-1:12.07 MALIN 14-nallen-hoppar.m4a
-1:16.06 MALIN 15-hej-da-grisen.m4a
-1:17.19   brum-gullig/brum-gullig-8
-1:17.89   leksakstut/leksakstut-2
-1:18.59 MALIN 16-nu-aker-vi-3.m4a
-1:18.97   tuff-tuff/tuff-tuff-3
-1:28.52 MALIN 33-vem-ar-det-3.m4a
-1:30.30   kluck/kluck-2
-1:31.10   kluck/kluck-3
-1:33.05   pop/pop-2
-1:33.10   glimt/glimt-1
-1:33.60 MALIN 34-en-hona.m4a
-1:36.06   pick/pick-1
-1:36.22 MALIN 35-honan-pickar.m4a
-1:39.11   pip/pip-1
-1:39.46   pop/pop-2
-1:39.71 MALIN 36-en-kyckling.m4a
-1:44.01   pip/pip-1
-1:44.21 MALIN 38-hej-da-honan.m4a
-1:45.33   brum-gullig/brum-gullig-8
-1:46.03   leksakstut/leksakstut-2
-1:46.73 MALIN 39-nu-aker-vi-4.m4a
-1:54.17 MALIN 17-bussen-tar-en-paus.m4a
-1:56.46 MALIN 18-vill-du-fika.m4a
-1:59.42   nalle-glad/nalle-glad-1
-2:00.57 MALIN 19-ja-vad-kul.m4a
-2:02.22   prassel-tyg/prassel-tyg-1
-2:04.42   krita-ritar/krita-ritar-1
-2:04.72 MALIN 20-kritan-ritar.m4a
-2:09.02 MALIN 21-vad-blir-det.m4a
-2:13.93   pling/pling-1
-2:14.93   pop/pop-2
-2:15.18 MALIN 22-en-hostack.m4a
-2:17.33 MALIN 23-hoet-ar-mjukt.m4a
-2:18.23   nalle-nojd/nalle-nojd-1
-2:21.09   krita-ritar/krita-ritar-2
-2:25.89 MALIN 24-vad-blir-det-nu.m4a
-2:30.07   pling/pling-1
-2:31.07   pop/pop-2
-2:31.32 MALIN 25-en-morot.m4a
-2:33.38   prassel-tyg/prassel-tyg-1
-2:34.28   glimt/glimt-1
-2:34.48 MALIN 26-moroten-vaxer.m4a
-2:38.03   krita-ritar/krita-ritar-3
-2:43.23 MALIN 27-och-vad-blir-det-nu.m4a
-2:47.45   pling/pling-1
-2:48.45   pop/pop-2
-2:48.70 MALIN 28-en-lada.m4a
-2:50.43   pip/pip-1
-2:51.43   pip/pip-1
-2:53.03 MALIN 29-har-sover-djuren.m4a
-2:56.10   slurp/slurp-5
-2:56.70 MALIN 30-varm-mjolk.m4a
-2:59.81 MALIN 31-tack-kritan.m4a
-3:00.81   nalle-nojd/nalle-nojd-2
-3:01.21   prassel-tyg/prassel-tyg-1
-3:02.91 MALIN 32-nu-aker-vi-5.m4a
-3:03.93   leksakstut/leksakstut-2
-3:07.63 MALIN 40-bussen-stannar.m4a
-3:08.53   nalle-oj/nalle-oj-5
-3:11.53 MALIN 41-vem-star-dar.m4a
-3:13.21   ba-gullig/ba-gullig-6
-3:14.01   prassel-lov/prassel-lov-1
-3:16.11   pop/pop-2
-3:16.16   glimt/glimt-1
-3:16.61 MALIN 42-ett-lamm.m4a
-3:19.28 MALIN 43-mitt-pa-vagen.m4a
-3:22.09 MALIN 44-vill-lammet-aka-med.m4a
-3:23.66   ba-gullig/ba-gullig-1
-3:24.56   ba-fniss/ba-fniss-2
-3:25.92   pop/pop-2
-3:26.17   ba-fniss/ba-fniss-3
-3:26.77 MALIN 45-lammet-bredvid-nallen.m4a
-3:30.61 MALIN 46-nallen-blir-glad.m4a
-3:32.35   nalle-nojd/nalle-nojd-2
-3:33.85   leksakstut/leksakstut-2
-3:34.55 MALIN 48-nu-aker-vi-6.m4a
-3:37.08 MALIN 47-de-aker-tillsammans.m4a
-3:39.02   ba-gullig/ba-gullig-2
-3:42.60 MALIN 49-vad-mycket-vi-har-sett.m4a
-3:45.35   pop/pop-2
-3:45.60 MALIN 50-kon.m4a
-3:46.37   mu/mu-3
-3:47.50   pop/pop-2
-3:47.75 MALIN 51-grisen.m4a
-3:48.69   noff-gullig/noff-gullig-3
-3:49.65   pop/pop-2
-3:49.90 MALIN 52-honan.m4a
-3:50.75   kluck/kluck-2
-3:51.80   pop/pop-2
-3:52.05 MALIN 53-lammet.m4a
-3:52.72   ba-gullig/ba-gullig-2b
-3:53.95   pop/pop-2
-3:54.00   glimt/glimt-1
-3:54.20 MALIN 54-hostacken.m4a
-3:56.10   pop/pop-2
-3:56.15   glimt/glimt-1
-3:56.35 MALIN 55-moroten.m4a
-3:58.25   pop/pop-2
-3:58.30   glimt/glimt-1
-3:58.50 MALIN 56-och-ladan.m4a
-3:59.80   pschhh/pschhh-2
-4:00.35 MALIN 57-framme-vid-ladan.m4a
-4:03.52 MALIN 58-tack-bussen.m4a
-4:04.75   leksakstut/leksakstut-2
-4:06.45 MALIN 59-fin-resa.m4a
-4:08.58   nalle-nojd/nalle-nojd-1
-4:10.28 MALIN 60-da-sager-vi-hej-da.m4a
-4:12.85 MALIN 61-hej-da-bondgarden.m4a
-4:14.34   mu/mu-2
-4:14.64   ba-gullig/ba-gullig-2
-4:14.99   kluck/kluck-4
-4:16.49 MALIN 62-hej-da-nallen.m4a
-4:18.53   brum-gullig/brum-gullig-8
+0:38.24 MALIN 06b-kon-horn.m4a
+0:44.28   prassel-gras/prassel-gras-1
+0:45.48 MALIN 07-kon-tuggar.m4a
+0:45.53   triceratops-tugg/triceratops-tugg-1
+0:48.26   nalle-mums/nalle-mums-1
+0:48.96 MALIN 08-nallen-tuggar.m4a
+0:50.76   nalle-mums/nalle-mums-1
+0:52.96 MALIN 09-hej-da-kon.m4a
+0:54.04   brum-gullig/brum-gullig-8
+0:54.74   leksakstut/leksakstut-2
+0:55.44 MALIN 10-nu-aker-vi-2.m4a
+1:05.32 MALIN 11-vem-ar-det-2.m4a
+1:07.93   noff-gullig/noff-gullig-3
+1:08.78   prassel-gras/prassel-gras-1
+1:10.68   pop/pop-2
+1:10.73   glimt/glimt-1
+1:11.23 MALIN 12-en-gris.m4a
+1:13.90 MALIN 12b-grisens-tryne.m4a
+1:16.10   nos/nos-2
+1:19.64   lera/lera-1
+1:19.66   plask/plask-3
+1:19.71 MALIN 13-grisen-hoppar.m4a
+1:20.91   lera/lera-2
+1:23.72   nalle-fniss/nalle-fniss-4
+1:23.82 MALIN 14-nallen-hoppar.m4a
+1:27.81 MALIN 15-hej-da-grisen.m4a
+1:28.94   brum-gullig/brum-gullig-8
+1:29.64   leksakstut/leksakstut-2
+1:30.34 MALIN 16-nu-aker-vi-3.m4a
+1:30.70   tuff-tuff/tuff-tuff-3
+1:40.25 MALIN 33-vem-ar-det-3.m4a
+1:42.03   kluck/kluck-2
+1:42.83   kluck/kluck-3
+1:44.78   pop/pop-2
+1:44.83   glimt/glimt-1
+1:45.33 MALIN 34-en-hona.m4a
+1:48.10 MALIN 34b-honans-kam.m4a
+1:52.60   pick/pick-1
+1:52.76 MALIN 35-honan-pickar.m4a
+1:55.65   pip/pip-1
+1:56.00   pop/pop-2
+1:56.25 MALIN 36-en-kyckling.m4a
+1:59.55 MALIN 36b-honan-mamma.m4a
+2:00.65   pip/pip-1
+2:03.60   pip/pip-1
+2:03.80 MALIN 38-hej-da-honan.m4a
+2:04.92   brum-gullig/brum-gullig-8
+2:05.62   leksakstut/leksakstut-2
+2:06.32 MALIN 39-nu-aker-vi-4.m4a
+2:13.77 MALIN 17-bussen-tar-en-paus.m4a
+2:16.06 MALIN 18-vill-du-fika.m4a
+2:19.02   nalle-glad/nalle-glad-1
+2:20.17 MALIN 19-ja-vad-kul.m4a
+2:21.82   prassel-tyg/prassel-tyg-1
+2:24.02   krita-ritar/krita-ritar-1
+2:24.32 MALIN 20-kritan-ritar.m4a
+2:28.62 MALIN 21-vad-blir-det.m4a
+2:33.53   pling/pling-1
+2:34.53   pop/pop-2
+2:34.78 MALIN 22-en-hostack.m4a
+2:36.93 MALIN 23-hoet-ar-mjukt.m4a
+2:37.83   nalle-nojd/nalle-nojd-1
+2:40.64 MALIN 23b-ho-ar-gras.m4a
+2:42.44   prassel-ho/prassel-ho-1
+2:42.64   triceratops-tugg/triceratops-tugg-1
+2:46.02   krita-ritar/krita-ritar-2
+2:50.82 MALIN 24-vad-blir-det-nu.m4a
+2:55.00   pling/pling-1
+2:56.00   pop/pop-2
+2:56.25 MALIN 25-en-morot.m4a
+2:58.31   prassel-tyg/prassel-tyg-1
+2:59.21   glimt/glimt-1
+2:59.41 MALIN 26-moroten-vaxer.m4a
+3:02.01 MALIN 26b-blasten.m4a
+3:02.21   prassel-lov/prassel-lov-1
+3:04.96   plopp/plopp-1
+3:05.76 MALIN 26c-moroten-ar-en-rot.m4a
+3:08.39   nalle-mums/nalle-mums-1
+3:10.14   krita-ritar/krita-ritar-3
+3:15.34 MALIN 27-och-vad-blir-det-nu.m4a
+3:19.56   pling/pling-1
+3:20.56   pop/pop-2
+3:20.81 MALIN 28-en-lada.m4a
+3:24.84 MALIN 28b-stor-dorr.m4a
+3:28.47   pip/pip-1
+3:29.47   pip/pip-1
+3:31.07 MALIN 29-har-sover-djuren.m4a
+3:34.14   slurp/slurp-5
+3:34.74 MALIN 30-varm-mjolk.m4a
+3:37.55 MALIN 30b-mjolken-fran-kon.m4a
+3:39.54   mu/mu-3
+3:40.39 MALIN 31-tack-kritan.m4a
+3:41.39   nalle-nojd/nalle-nojd-2
+3:41.79   prassel-tyg/prassel-tyg-1
+3:43.49 MALIN 32-nu-aker-vi-5.m4a
+3:44.51   leksakstut/leksakstut-2
+3:48.20 MALIN 40-bussen-stannar.m4a
+3:49.10   nalle-oj/nalle-oj-5
+3:52.10 MALIN 41-vem-star-dar.m4a
+3:53.78   ba-gullig/ba-gullig-6
+3:54.58   prassel-lov/prassel-lov-1
+3:56.68   pop/pop-2
+3:56.73   glimt/glimt-1
+3:57.18 MALIN 42-ett-lamm.m4a
+3:59.80 MALIN 42b-lammets-ull.m4a
+4:05.32 MALIN 43-mitt-pa-vagen.m4a
+4:08.13 MALIN 44-vill-lammet-aka-med.m4a
+4:09.70   ba-gullig/ba-gullig-1
+4:10.60   ba-fniss/ba-fniss-2
+4:11.95   pop/pop-2
+4:12.20   ba-fniss/ba-fniss-3
+4:12.80 MALIN 45-lammet-bredvid-nallen.m4a
+4:16.64 MALIN 46-nallen-blir-glad.m4a
+4:18.38   nalle-nojd/nalle-nojd-2
+4:19.88   leksakstut/leksakstut-2
+4:20.58 MALIN 48-nu-aker-vi-6.m4a
+4:23.11 MALIN 47-de-aker-tillsammans.m4a
+4:25.05   ba-gullig/ba-gullig-2
+4:28.63 MALIN 49-vad-mycket-vi-har-sett.m4a
+4:31.38   pop/pop-2
+4:31.63 MALIN 50-kon.m4a
+4:32.40   mu/mu-3
+4:33.53   pop/pop-2
+4:33.78 MALIN 51-grisen.m4a
+4:34.72   noff-gullig/noff-gullig-3
+4:35.68   pop/pop-2
+4:35.93 MALIN 52-honan.m4a
+4:36.78   kluck/kluck-2
+4:37.83   pop/pop-2
+4:38.08 MALIN 53-lammet.m4a
+4:38.75   ba-gullig/ba-gullig-2b
+4:39.98   pop/pop-2
+4:40.03   glimt/glimt-1
+4:40.23 MALIN 54-hostacken.m4a
+4:42.13   pop/pop-2
+4:42.18   glimt/glimt-1
+4:42.38 MALIN 55-moroten.m4a
+4:44.28   pop/pop-2
+4:44.33   glimt/glimt-1
+4:44.53 MALIN 56-och-ladan.m4a
+4:45.83   pschhh/pschhh-2
+4:46.38 MALIN 57-framme-vid-ladan.m4a
+4:49.55 MALIN 58-tack-bussen.m4a
+4:50.78   leksakstut/leksakstut-2
+4:52.48 MALIN 59-fin-resa.m4a
+4:54.61   nalle-nojd/nalle-nojd-1
+4:56.31 MALIN 60-da-sager-vi-hej-da.m4a
+4:58.88 MALIN 61-hej-da-bondgarden.m4a
+5:00.37   mu/mu-2
+5:00.67   ba-gullig/ba-gullig-2
+5:01.02   kluck/kluck-4
+5:02.52 MALIN 62-hej-da-nallen.m4a
+5:04.56   brum-gullig/brum-gullig-8

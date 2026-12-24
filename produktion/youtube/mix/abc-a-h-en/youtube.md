@@ -1,4 +1,6 @@
 # Crayon's ABC A–H (engelska mixen) – text till YouTube
+
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/elevenlabs/miniatyr-strimma-en.png` (https://youtu.be/nWhbEMQwc_g).
 Uploaded 15 Dec 2026, public: https://youtu.be/nWhbEMQwc_g
 
 **Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/nWhbEMQwc_g: `thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; kontrollerad mot den offentliga bilden.

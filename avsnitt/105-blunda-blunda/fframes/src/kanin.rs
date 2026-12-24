@@ -23,13 +23,13 @@ pub struct Kanin {
     pub klar: f64, pub uppe: f64, pub nara: f64, pub badd0: f64, pub sov0: f64, pub klapp: [f64; 2], nallen: f64,
 }
 pub struct Laget { pub f: Ansikte, pub p: Pose, pub x: f64, pub y: f64, pub z: f64, pub skala: f64, pub luft: f64, pub skugga: bool, pub hand: usize }
-/// kaninen blundar, k 0 → 1: ögonlocket glider ner medan ögat trycks ihop, och det sista av ögat är u-bågens form när bågen tar över.
+/// kaninen blundar, k 0 → 1: ögat trycks mjukt ihop från båda hållen (inget lock uppifrån, det såg surt ut halvvägs), och den tunna linsen blir u-bågen.
 /// Mun, öron och hållning glider med hela vägen (förut slog allt om på en bildruta)
 fn blund(r: &Rigg, f: &Ansikte, k: f64) -> Ansikte {
     if k <= 0. { return f.clone(); }
-    let mut g = r.blanda(f, &r.uttryck("sover"), k); let q = k01(k / 0.9);
-    g.sov = if q < 1. { 0. } else { 1. };
-    g.lock = f.lock.map(|l| lerp(l, 0.95, q)); g.ogon_s = [f.ogon_s[0] * lerp(1., 1.27, q), f.ogon_s[1] * lerp(1., 0.7, q)]; g.titt = [f.titt[0] * (1. - q), lerp(f.titt[1], -10., q)];
+    let mut g = r.blanda(f, &r.uttryck("sover"), k); let q = k01(k / 0.85);
+    g.sov = mjuk((k - 0.8) / 0.12);   // linsen och bågen ligger på varandra när de byts
+    g.lock = f.lock; g.ogon_s = [f.ogon_s[0] * lerp(1., 1.15, q), f.ogon_s[1] * lerp(1., 0.13, q)]; g.titt = [f.titt[0] * (1. - q), lerp(f.titt[1], 3., q)];
     g
 }
 fn stund(l: &[[f64; 3]], t: f64) -> f64 { l.iter().map(|&[a, b, k]| k * bump(a, b, t, 0.4)).sum() }
@@ -124,7 +124,7 @@ mod test {
     #[test]
     fn mjukt() {
         let tk = Takt::las(); let k = Kanin::ny(&tk, tk.narmast(tk.refr[0].igen[1] + 0.35) + 2.95); let mut fel = vec![];
-        let tal = |t: f64| { let l = k.laget(&tk, t); let (f, p) = (l.f, l.p); let blund = if f.sov > 0. { 1. } else { f.lock[0] };
+        let tal = |t: f64| { let l = k.laget(&tk, t); let (f, p) = (l.f, l.p); let blund = 1. - f.ogon_s[1] * (1. - f.sov);
             // [namn, värde, högsta ändring per bildruta]
             vec![("blund", blund, 0.36), ("mun", f.mun[1], 6.), ("streck", f.streck, 0.36), ("le", f.le, 0.2), ("strack", f.strack + p.strack, 0.022), ("luta", f.luta + p.luta, 1.6), ("boj", p.boj, 0.8), ("rikt", p.rikt, 0.12),
                 ("skak", p.skak[0], 0.1), ("upp", p.upp, 0.2), ("titt", f.titt[0], 6.), ("ora", f.oron[0] + p.oron[0], 4.5), ("arm", f.armar[1] + p.armar[1], 20.), ("x", l.x / ENHET, 60.), ("y", l.y / ENHET, 60.)] };

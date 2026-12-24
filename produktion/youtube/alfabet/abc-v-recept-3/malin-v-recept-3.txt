@@ -29,7 +29,6 @@ p-engang  [happy] Vi provar igen!
 n-vatten-v  [playful] Något med vatten, på Ve, tack!
 p-vattenkanna  [happy] En vattenkanna!
 p-ocksa-vattenkanna  [warm] Vattenkanna börjar också på Ve!
-n-stril  [happy] Stril, stril! Nu får grodden vatten.
 n-vaxer  [happy] Titta! Grodden växer!
 n-tack  [happy] Tack, kritan!
 n-rankan  [curious] Rankan växer och växer!

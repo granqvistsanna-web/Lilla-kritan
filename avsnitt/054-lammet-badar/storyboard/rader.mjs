@@ -23,13 +23,18 @@ export const L = n => R(n)[2];
 
 // Lammets röst (ba-gullig, 024): 1 hej, 2 förtjust, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 frågande/pratar, 8 hej då.
 // b = andra tagningen. Det långa fnisset är ba-fniss. Ankan: badanka-pip 1 frågande, 2 mjukt sjunkande.
-const B = (n, b = '') => `ba-gullig/ba-gullig-${n}${b}`, FNISS = n => `ba-fniss/ba-fniss-${n}`, PIP = n => `badanka-pip/badanka-pip-${n}`;
+// Polska: ba-gullig-2/2b hörs som "Nie!" (nej), så där låter lammet 1b (ooo) och 8 (ett vanligt bä) i stället (2026-12-24, som 024)
+const B = (n, b = '') => `ba-gullig/ba-gullig-${PL && n === 2 ? (b ? '8' : '1b') : n + b}`, FNISS = n => `ba-fniss/ba-fniss-${n}`, PIP = n => `badanka-pip/badanka-pip-${n}`;
 // Ordtider inne i replikerna (whisper ord för ord): torrt = "torrt!"/"dry", skutt = skutten i 8 och 16, gnugg = första
 // "blött"/"Rub" (handduken gnuggar), borsta = de två "borsta"/"Brush" i 49–51 (borstdragen i scenen, rad 26a–c).
 // Svenska 2026-11-25 (omgång 3), engelska 2026-12-04.
 export const ORD = DE
   ? { torrt: { 27: 2.88, 28: 2.88, 29: 3.86 }, skutt: { 8: [0.08, 0.60, 1.64], 16: [0.08, 0.56, 1.42] }, gnugg: { 27: 1.30, 28: 1.30, 29: 2.28 },   // Mama, mätt med fonemen i qa-uttal.py 2026-12-13
       borsta: { 49: [1.28, 1.92], 50: [1.22, 1.86], 51: [2.18, 2.82] }, svar: { 4: [-0.3, 0.75], 10: [-0.3, 0.5], 21: [-0.3, 0.75] }, bat: { tut: 0.15, bonk: null } }
+  : PL
+  // Julia (whisper -ml 1 + silencedetect −35 dB, 2026-12-24): torrt = "suche/suchy", gnugg = första "szur", borsta = de två "czeszemy"
+  ? { torrt: { 27: 3.09, 28: 2.86, 29: 3.83 }, skutt: { 8: [0.12, 0.76, 1.39], 16: [0.08, 0.68, 1.22] }, gnugg: { 27: 1.34, 28: 1.16, 29: 2.13 },
+      borsta: { 49: [1.28, 2.06], 50: [1.22, 2.00], 51: [2.15, 2.93] }, svar: { 4: [-0.3, 0.75], 10: [-0.3, 0.5], 21: [-0.3, 0.75] }, bat: { tut: 0.15, bonk: null } }
   : EN
   ? { torrt: { 27: 4.23, 28: 3.92, 29: 4.66 }, skutt: { 8: [2.04, 2.89, 3.95], 16: [0.30, 1.09, 2.00] }, gnugg: { 27: 2.30, 28: 1.56, 29: 3.05 },
       borsta: { 49: [1.90, 2.47], 50: [1.52, 2.17], 51: [2.70, 3.28] },   // Shanny, en fil per replik (eleven-repliker.py)
@@ -61,7 +66,7 @@ export const RADER = [
 
   // --- Badrummet: hej, badet ---
   { id: '1', d: 2.1 + L(4) + 0.9, plats: 'Badrummet, helbild', malin: [[4, 2.1]],
-    ljud: [['tass/tass-1', 0.45], ['tass/tass-2', 0.9], ['tass/tass-3', 1.3], ['tass/tass-4', 1.7], [EN ? `ba-gullig${X}/ba-gullig-1` : B(1), 2.2 + L(4)]],
+    ljud: [['tass/tass-1', 0.45], ['tass/tass-2', 0.9], ['tass/tass-3', 1.3], ['tass/tass-4', 1.7], [EN && !PL ? `ba-gullig${X}/ba-gullig-1` : B(1), 2.2 + L(4)]],
     bild: 'Ankan guppar i karet, borsten ligger på skumhögen vid kranen. Lammet går in från vänster (gångcykel, kameran följer), stannar och vinkar', ljudtext: '`tass`, hej (1)', ansikte: 'glad' },
   { id: '1b', d: 0.3 + L(5) + SVAR + L(6) + 0.6, plats: 'Halvnära lammet', malin: [[5, 0.3], [6, 0.3 + L(5) + SVAR]], ljud: [[B(2), 0.4 + L(5)]],
     bild: 'Lammet tittar mot karet och tillbaka, nickar i pausen, öronen vippar', ljudtext: 'förtjust (2) i pausen', ansikte: 'nyfiken → jätteglad' },

@@ -1,5 +1,7 @@
 # YouTube (tyska) – Kleine Tiergeschichten, mixen
 
+**Miniatyren på YouTube bytt 2026-12-24** till `thumbnail/flow/miniatyr-strimma-de.png` (https://youtu.be/nS76BH_buDU).
+
 **Uppladdad 15 dec 2026, offentlig samma dag (Sanna släppte schemat 28 dec):** https://youtu.be/nS76BH_buDU (miniatyren inlagd, spellistor Alle Folgen och Kleine Tiergeschichten). Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `tiergeschichten-mix-de.mp4` (26:10). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (turkos strimma, "Tiergeschichten", "26 min", zebran i mössan).
 
 Laddas upp efter att 023 (Der Bär wäscht sich die Pfoten) har haft premiär den 27 dec 2026. De fem andra ligger redan ute.

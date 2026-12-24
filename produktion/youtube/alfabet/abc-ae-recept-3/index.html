@@ -299,7 +299,7 @@ const BRUM = k => `brum-glad/brum-glad-${(k - 1) % 6 + 1}`;   // älgens mjuka b
 const LAT = { alg: [BRUM(1), 0.6], ballong: ['puff/puff-1', 0.4], agg: ['knack/knack-1', 0.35], apple: ['dunk/dunk-2', 0.5] };
 const latFx = (s, t, langd = 0.85) => { const [p, v] = LAT[s.namn]; fxf(t, p, v, { langd, fade: 0.25 }); };
 const TEMPO = 0.8, MELLAN = 0.12, PAUS = 3.3, FYLL = 0.7;   // PAUS 4 → 3,3 (som E, Sanna 2026-11-25: snabbare tempo)
-const MITT = [960, 590, 1.2], NARA = [960, 640, 1.35];   // där teckningen ritas: mitt i bild (Sanna 2026-11-18), och "närbilden": saken kliver fram på "En kompis!"
+const MITT = [960, 560, 1.5], NARA = [960, 580, 1.62];   // älgen större i hela filmen, som åsnan i Å (Sanna 2026-12-24, 0:59 "bigger elk"; var 1,2 och 1,35)   // där teckningen ritas: mitt i bild (Sanna 2026-11-18), och "närbilden": saken kliver fram på "En kompis!"
 kompis.tempo = 0.4; ballong.tempo = agg.tempo = apple.tempo = 0.5;
 for (const s of Object.values(SAKER)) { s.bagar = []; s.luta = []; }   // bagar: [från, till, px] hopp i en båge; luta: [från, till, grader] riggen lutar kring fötterna
 // Klossarnas lägen: kk = [t, x, y, z, sidan, båge, fall] (mitten i px, z mot kameran; båge = lyft på vägen dit, fall = faller dit)
@@ -380,7 +380,7 @@ const kSvarY = t => KSVAR.reduce((n, [t0, typ]) => n + (typ === 'ja' ? 26 * (bag
   : typ === 'hopp' ? -35 * bage(clamp((t - t0) / 0.5)) : typ === 'busig' ? 10 * bage(clamp((t - t0) / 1.2)) : 0), 0);
 const kSvarV = t => KSVAR.reduce((v, [t0, typ]) => v + (typ === 'busig' ? 8 * Math.sin((t - t0) * Math.PI * 5) * bage(clamp((t - t0) / 1.2))
   : typ === 'hopp' ? -6 * bage(clamp((t - t0) / 0.5)) : 0), 0);
-const KOMPIS = [330, 700, 0.95], NARAK = [362, 700, 0.95];   // älgen till vänster (y + 252 · skalan = 939), sedan bredvid stegen
+const KOMPIS = [288, 670, 1.25], NARAK = [315, 670, 1.25];   // älgen till vänster, stor (Sanna 2026-12-24, var 0,95) och lite närmare tittaren än rutschkanan (y + 252 · skalan = 985), sedan bredvid stegen
 const hoppLjud = t0 => { fx(t0 + 0.35, 'hopp-mjuk', 0.8); fx(t0 + 1.33, 'dunk', 0.5); };   // grisens hopp: tar sats 0,35 s, landar 1,35 s
 function ritaOchGissa(s, rit) {   // kritan ritar, "Hmm …", frågan, pausen och svaret: teckningen blir bilden
   const start = t + 0.6, klar = ritaSak(s, start, rit), hmm = sag(start + 0.8, 'p-hmm');
@@ -430,6 +430,8 @@ kompis.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-algen'] + 0.4]); fxf(t
 
 // 3. Viljan: rutschkanan glider in från höger och stannar bredvid älgen. Älgen hoppar av glädje, ställer sig vid stegen, tittar upp och ner: den är för liten.
 const titta = (t0, t1, ansikte = 'nyfiken', mer = {}) => kompis.levande.push([t0, 'titta', t1, ansikte, { rikt: 0.8, upp: -0.1, ...mer }]);
+// I närbilderna glider märket upp ur bild, annars går hornen in under det (som i Å, älgen är större sedan 2026-12-24)
+const markeUt = t0 => flyttaK(A, t0, [AHORN[0], -160, 0], AHS, 0.4), markeIn = t0 => flyttaK(A, t0, AHORN, AHS, 0.5);
 const skutt = (t0, mal) => { const e = flytta(kompis, t0, ...mal, 0.6); kompis.hopp.push(t0 + 0.05); fx(t0 + 0.45, 'dunk', 0.35); return e; };
 const SLUT = { agg: [1234, KMARK], apple: [1130, KMARK] }, APPLE_IN = 1336;   // där de stannar på golvet efter rännan: ägget först och längst bort, så att äpplet aldrig åker in i det. APPLE_IN: där äpplet rullar in
 const led = (s, a, b, f, fri) => { (s.led ??= []).push([a, b, f, fri]); s.ledSlut ??= 1e9; return b; };
@@ -446,22 +448,22 @@ const aker = (s, t0, sek = 1.9) => { const e = SLUT[s.namn], p = PINNAR[2];
   KX.x.push([a, 1700], [a + 2.8, 0]); fxf(a + 0.2, 'glid/glid-1', 0.3); fxf(a + 2.7, 'dunk/dunk-1', 0.35);
   titta(a + 0.7, a + 4.0); fxf(a + 1.0, BRUM(4), 0.5, { langd: 1.2, fade: 0.3 });
   t = sag(a + 2.2, 'n-rutschkana') + 0.3;
-  kompis.levande.push([t, 'hoppa']); hoppLjud(t); fxf(t + 0.1, BRUM(2), 0.6, { langd: 1.2, fade: 0.3 });
+  markeUt(t - 0.3); kompis.levande.push([t, 'hoppa']); hoppLjud(t); fxf(t + 0.1, BRUM(2), 0.6, { langd: 1.2, fade: 0.3 });   // märket ut redan före hoppet: hornen når upp till det
   t = sag(t + 0.7, 'n-vill-aka') + 0.5;
   skutt(t, NARAK); kamTill(t, 700, 680, 1.35, 1.2);
   titta(t + 0.7, t + 1.8, 'nyfiken', { upp: 0.6 }); titta(t + 1.8, t + 2.9, 'forvanad', { upp: -0.8 });   // tittar upp på rutschkanan, sedan ner
   t = sag(t + 2.2, 'n-for-liten') + 0.2;
-  kamTill(t - 0.6, NARAK[0], 720, 2.0, 1.0);   // närbild på älgen
+  kamTill(t - 0.6, NARAK[0], 740, 1.6, 1.0);   // närbild på älgen
   kompis.levande.push([t - 0.4, 'reagera', t + 1.9, 'ledsen', 'ner']); fxf(t, 'fnys-sot/fnys-sot-1', 0.4, { langd: 0.9, fade: 0.3 }); t += 2.0;
-  kamTill(t, 960, 540, 1, 1.0);
+  kamTill(t, 960, 540, 1, 1.0); markeIn(t + 0.6);
   KVISA.push(t + 0.2);   // kritan kommer fram när Malin pratar med den och står kvar tills den ritar
   kanner(t + 1.0, t + 1.0 + D['n-rita-aka'] + 0.4, 'nyfiken'); t = sag(t + 0.9, 'n-rita-aka') + 0.5; kSvar(t - 0.4, 'hopp');
   kanner(t, t + 1.9 + D['n-vad-sa-du'] + 0.4, 'nyfiken', 'lyssnar');   // lutar sig och "viskar"
-  kamTill(t - 0.2, NARAK[0] + 200, NARAK[1] - 10, 1.5, 0.9);
+  markeUt(t - 0.4); kamTill(t - 0.2, NARAK[0] + 200, NARAK[1] - 10, 1.5, 0.9);
   fxf(t + 0.35, BRUM(6), 0.5, { langd: 1.2, fade: 0.3 }); kompis.hopp.push(t + 0.7, t + 1.15);
   t = sag(t + 1.9, 'n-vad-sa-du') + 0.5;
   t = sag(t, 'n-maste-ae'); kompis.levande.push([t, 'nicka']); kompis.hopp.push(t + 0.1); fxf(t + 0.15, BRUM(2), 0.6);
-  t += 0.9; kamTill(t - 0.1, 960, 540, 1, 0.9);
+  t += 0.9; kamTill(t - 0.1, 960, 540, 1, 0.9); markeIn(t + 0.4);
   t = sag(t + 0.9, 'n-kan-du-kritan') + 0.3; kSvar(t - 0.1, 'ja'); t += 0.5; }
 
 // 4. Kritan ritar fel: ballongen. Den ställer sig på rutschkanans topp, men i stället för att åka lyfter den sakta rakt upp och ut ur bild.
@@ -491,11 +493,11 @@ kanner(agg.svar + 0.3, agg.svar + 2.4, 'jatteglad', 'hurra'); fxf(agg.svar + 0.6
 const tillToppen = (s, f) => { s.levande.push([f - 0.1, 'still']); flytta(s, f, PINNAR[2][0], PINNAR[2][1] - 250 * SAKS, SAKS, 1.3); s.bagar.push([f, f + 1.3, 90]); fx(f, 'swoosh', 0.35); dunk(f + 1.27); return f + 1.3; };
 { const l = tillToppen(agg, t + 0.4);
   led(agg, l, l + 0.8, k => [...PINNAR[2], 9 * Math.sin(k * Math.PI * 4) * (1 - k)]);   // vickar till
-  titta(l - 1.0, l + 1.2, 'nyfiken', { upp: 0.6 }); kamTill(l - 0.4, 800, 680, 1.4, 1.2);
+  titta(l - 1.0, l + 1.2, 'nyfiken', { upp: 0.6 }); markeUt(l - 0.6); kamTill(l - 0.4, 750, 680, 1.28, 1.2);
   const e = aker(agg, l + 0.9, 1.9); titta(l + 1.2, e + 0.2, 'forvanad', { upp: 0 });
   sag(l + 1.5, 'n-wiii');
   kompis.levande.push([e + 0.1, 'hoppa']); hoppLjud(e + 0.1); fxf(e + 0.2, BRUM(1), 0.6, { langd: 1.2, fade: 0.3 }); GN.push([e, SLUT.agg[0], 850, 130, 110]); fx(e, 'pling', 0.4);
-  t = Math.max(e + 1.8, l + 1.5 + D['n-wiii'] + 0.5); kamTill(t - 0.3, 960, 540, 1, 1.0);
+  t = Math.max(e + 1.8, l + 1.5 + D['n-wiii'] + 0.5); kamTill(t - 0.3, 960, 540, 1, 1.0); markeIn(t + 0.2);
   const k1 = t + 0.9 + D['n-tack'] + 0.9; KVISA.push([t, k1]); kompis.levande.push([t + 0.3, 'nicka']);
   kSvar(sag(t + 0.8, 'n-tack') + 0.2, 'ja'); t = k1 + 0.2; }
 
@@ -522,9 +524,9 @@ const tillToppen = (s, f) => { s.levande.push([f - 0.1, 'still']); flytta(s, f, 
   t = sag(u + 0.6, 'p-ocksa-apple') + 0.6;
   // framför rutschkanan till stegen (närmare oss: underkanten på FRAM), upp för stegen och ner
   const vagen = (t0, sek, X0) => { const m = t0 + 0.35; led(apple, t0, m, hoppL([X0, KMARK], [X0 - 30, FRAM], 20)); dunk(m); const x0 = X0 - 30, n = -360 * 2; const b = led(apple, m, m + sek, k => { const q = inUt(k); return [lerp(x0, PINNAR[0][0], q), FRAM, n * q, FRAM]; }); for (let i = 0; i < sek - 0.2; i += 0.35) dunk(m + i, 0.2); return b; };
-  titta(t, t + 6.5, 'nyfiken', { upp: 0 }); sag(t + 0.8, 'n-apple-aka'); kamTill(t + 0.2, 780, 690, 1.42, 1.4);
+  titta(t, t + 6.5, 'nyfiken', { upp: 0 }); sag(t + 0.8, 'n-apple-aka'); markeUt(t); kamTill(t + 0.2, 750, 690, 1.28, 1.4);
   let k = vagen(t, 2.2, APPLE_IN); k = klattra(apple, k + 0.15, [PINNAR[0][0], FRAM]);
-  let e = aker(apple, k + 0.2, 1.9); sag(k + 0.8, 'n-wiii-2'); kamTill(k, 780, 690, 1.42, 1.2);
+  let e = aker(apple, k + 0.2, 1.9); sag(k + 0.8, 'n-wiii-2'); kamTill(k, 750, 690, 1.28, 1.2);
   kompis.levande.push([e - 0.1, 'hoppa']); hoppLjud(e - 0.1); fxf(e, BRUM(4), 0.6, { langd: 1.2, fade: 0.3 });
   // en gång till, tillsammans: ägget hoppar fram först, äpplet rullar efter
   t = e + 1.6; titta(t, t + 6.5, 'glad', { upp: 0 }); sag(t + 0.2, 'n-en-gang-till');
@@ -534,7 +536,7 @@ const tillToppen = (s, f) => { s.levande.push([f - 0.1, 'still']); flytta(s, f, 
   const kb = klattra(apple, vagen(t + 1.8, 2.1, SLUT.apple[0]) + 0.1, [PINNAR[0][0], FRAM]), eb = aker(apple, Math.max(kb, ka + 1.1) + 0.1, 1.9);
   sag(ka + 0.7, 'n-wiii-3'); kanner(ka, eb, 'glad'); kompis.levande.push([eb - 0.6, 'reagera', eb + 1.8, 'jatteglad', 'hurra']); kompis.hopp.push(eb - 0.3, eb + 0.2, eb + 0.7); fxf(eb - 0.4, BRUM(5), 0.7, { langd: 1.3, fade: 0.3 }); fx(eb + 0.1, 'jippi', 0.4); GN.push([eb, 1180, 800, 250, 170]);
   // rutschkanan glider ut med ägget och äpplet bredvid, och älgen vinkar
-  const ut = eb + 2.0; kamTill(ut - 0.6, 960, 540, 1, 1.0); KX.x.push([ut, 0], [ut + 2.6, 1700]); fxf(ut, 'glid/glid-1', 0.3);
+  const ut = eb + 2.0; kamTill(ut - 0.6, 960, 540, 1, 1.0); markeIn(ut - 0.1); KX.x.push([ut, 0], [ut + 2.6, 1700]); fxf(ut, 'glid/glid-1', 0.3);
   kompis.levande.push([ut + 0.1, 'vinka', ut + 2.4]);
   const g = ut + 2.65;
   for (const [s, i] of [[agg, 1], [apple, 2]]) { s.ledSlut = g; s.kf.push([g - 0.01, ...lageKf(s, g)], [g, RC[i][0], -420, 0.7]); s.levande.push([g, 'andas']); }
@@ -718,7 +720,8 @@ const slag = k => MUSIK_DISCO + 0.1 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
   for (const s of RADEN) s.slutAv = [slag(1), slag(1) + 0.9, 1e9, 1e9 + 1];   // rak i tornen och pyramiden, annars går de in i varandra (ABC-b3)
   RADEN.forEach(s => flyttaK(s, slag(1), torn(START.get(s), 0), PS, 0.9, s === kompis && Math.abs(START.get(s) - 960) > 400 ? 330 : 0)); fx(slag(1), 'swoosh', 0.5);   // kompisens kloss hoppar över den andra (klosskrockar 2026-11-22)
   const UR = [slag(0), slag(1)], IN = [sang(SANG.hopp[1]) - 0.6, sang(SANG.hopp[1])];   // hoppet ut i introt, och in på andra "hopp"
-  kompis.av = [...UR, ...IN]; kompis.kf.push([UR[0] - 0.01, ...NARAK], [UR[0], 960, 694, 1.15]);   // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
+  kompis.av = [...UR, ...IN]; kompis.kf.push([UR[0] - 0.01, ...NARAK], [UR[0], 900, 624, 1.45]);   // större älg i discot (Sanna 2026-12-24, var 1,15), lite åt vänster så att arm och svans går fria från klossen till höger
+    // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
   fx(UR[0] - 0.1, 'nalle-hopp', 0.7, { langd: 1.4, fade: 0.4 }); fxf(UR[0], BRUM(2), 0.9, { langd: 0.7, fade: 0.25 });   // jublar i hoppet, före Malins replik
   kompis.levande.push([UR[1], 'dansa', IN[0] - 0.2]); kamTill(slag(4), 960, 620, 1.15, 2.4); kamTill(sang(SANG.intro), 960, 540, 1, 0.5);   // lugn inåkning i det långa introt
   sag(UR[1] + 0.1, 'n-algen-dansar');   // i introt, före sången
@@ -729,8 +732,8 @@ const slag = k => MUSIK_DISCO + 0.1 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
     flyttaK(s, t0, mal, PS, 0.9, s === c1 ? 240 : 130);   // upp på en kloss: högt nog att gå fri när den snurrar
     s.spinn.push([t0, t0 + 0.9]); s.landa.push(t0 + 0.9);
     latFx(s, t0 + 0.15); fx(t0 + 0.9, 'duns', 0.35); });
-  { const [a, e] = SANG.gunga.map(sang); kamTill(a, 960, 690, 1.5, 0.8); kamTill(e - 0.3, 960, 540, 1, 0.8);   // kortare: instrumentalen är snabbare än J:s sång   // närbild på den som dansar: "vi gungar hit, vi gungar dit"
-    GN.push([a + 1.2, 960, 640, 300, 250], [e - 0.9, 960, 640, 300, 250]); }   // stjärnregn runt den som dansar
+  { const [a, e] = SANG.gunga.map(sang); kamTill(a, 900, 680, 1.35, 0.8); kamTill(e - 0.3, 960, 540, 1, 0.8);   // kortare: instrumentalen är snabbare än J:s sång   // närbild på den som dansar: "vi gungar hit, vi gungar dit"
+    GN.push([a + 1.2, 900, 640, 300, 250], [e - 0.9, 900, 640, 300, 250]); }   // stjärnregn runt den som dansar
   [[lb, torn(LX, 0), sang(SANG.paus) - 1.0], [c1, torn(RX0, 1), sang(SANG.paus)]].forEach(([s, mal, t0]) => {   // klossarna snurrar en i taget mellan vers och refräng
     flyttaK(s, t0, mal, PS, 0.9, s === c1 ? 240 : 130); s.spinn.push([t0, t0 + 0.9]); s.landa.push(t0 + 0.9); });
   for (const s of [lb, c1]) s.hopp.push(sang(SANG.hopp[0]) - 0.2);   // första "hopp"

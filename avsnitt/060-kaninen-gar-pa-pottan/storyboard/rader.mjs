@@ -10,8 +10,10 @@ export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
 // DE=1 / ?de: tyska versionen (Mama, 2026-12-16), samma rytm som den engelska (PAUS_EN, SLAG_EN, SVAR 2,2) med egna ordtider (ORD) och rostdata-de.mjs.
 export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
-export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const X = DE ? '-de' : EN ? '-en' : '';
+// PL=1 / ?pl: polska versionen (Julia, rostdata-pl.mjs, 2026-12-24), samma rytm som den engelska med egna ordtider
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';
 export const ROST = EN ? (await import(`./rostdata${X}.mjs`)).ROST : [
   ['01-kritan-ritar', 1.53, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.75, 'Hm … vad blir det nu?'],
@@ -73,7 +75,10 @@ export const L = n => ROST[n - 1][1];
 //             blir lika mycket längre och resten av raden flyttas lika mycket
 const GAR10_SV = 1.98;
 // Tyska (Mama, silencedetect −35 dB 2026-12-16): gar10 = "aufs Töpfchen" (som "to the potty"), var29 = "wo", klart33 = "fertig", tvatta37 = "schrubb, schrubb".
-export const ORD = DE
+// Polska (Julia, silencedetect −35 dB + whisper på bitarna 2026-12-24): gar10 = "idziemy (na nocniczek)", var29 = "a gdzie", klart33 = "gotowe", tvatta37 = "myju, myju".
+export const ORD = PL
+  ? { gar10: 3.17, var29: 2.5, klart33: 2.51, tvatta37: 2.21, skift4b: 3.17 - GAR10_SV, skift24b: Math.max(0, L(36) - 1.28) }
+  : DE
   ? { gar10: 4.49, var29: 2.60, klart33: 3.10, tvatta37: 2.22, skift4b: 4.49 - GAR10_SV, skift24b: Math.max(0, L(36) - 1.28) }
   : EN
   ? { gar10: 3.60, var29: 3.0, klart33: 3.5, tvatta37: 2.4, skift4b: 3.60 - GAR10_SV, skift24b: Math.max(0, L(36) - 1.28) }
@@ -221,3 +226,5 @@ export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.5, '1b': 0.4, '2': 0.6, '3a': 0.4, '4': 0.4, '4b': 0.6, '5': 0.4, '7': 0.6, '9': 0.4, '11': 0.6, '12': 0.4,
   '13b': 0.4, '15b': 0.6, '17': 1.0, '17b': 0.6, '18': 0.8, '20': 0.6, '22': 0.4, '23': 0.4, '24': 0.4, '26': 0.4, '28': 0.6, '28b': 0.6 };
 if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c', '19a'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
+// polska: nickljudet i rad 22 låg under slutet av "gotowe"; det kommer strax efter repliken i stället (nicken i bild står kvar på ordet)
+if (PL) RADER.find(r => r.id === '22').ljud.find(l => l[0].startsWith('kanin-ny/kanin-ny-ja'))[1] = 0.6 + L(33) + 0.05;

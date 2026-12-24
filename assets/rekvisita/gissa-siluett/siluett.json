@@ -651,7 +651,16 @@
    ]
   ],
   "kind_farg": "#EE8C7A",
-  "riktning": 1
+  "riktning": 1,
+  "nasa": [
+   [
+    945,
+    235,
+    6,
+    8
+   ]
+  ],
+  "nas_farg": "#2F1A12"
  },
  "groda": {
   "delar": [
@@ -694,7 +703,12 @@
     5
    ]
   ],
-  "nas_farg": "#23692C"
+  "nas_farg": "#23692C",
+  "mun": [
+   915,
+   302,
+   48
+  ]
  },
  "mus": {
   "delar": [
