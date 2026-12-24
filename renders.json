@@ -1,5 +1,5 @@
 {
- "at": 1798113361,
+ "at": 1798113557,
  "jobb": [
   {
    "text": "ord.sh",
@@ -187,6 +187,11 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "förhandsvisning",
    "koad": 1798113359
+  },
+  {
+   "text": "job2.sh --de",
+   "vad": "render",
+   "koad": 1798113556
   }
  ]
 }
