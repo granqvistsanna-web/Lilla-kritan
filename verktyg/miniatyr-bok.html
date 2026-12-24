@@ -160,6 +160,7 @@
     // 099 Dinon och ägget (2026-12-18): lila dinon jätteglad (figur-klipp neutral: hurra gav lösa armar) med det gröna ägget framför sig. Filmen räknar de fem små, därav etiketten
     { id: '099', arstid: 'sommar', ut: 'avsnitt/099-dinon-och-agget-i-boken/thumbnail', hojd: 540, x: 975, y: 690,
       lar: 'Lär dig räkna', ord: 'Hjälp<br>ägget', stor: 165,
+      en: { lar: 'Learn to Count', ord: 'Help<br>the Egg', stor: 150 },   // engelska 2026-12-25: förslag, inte sett av Sanna
       de: { lar: 'Zählen lernen', ord: 'Der Dino<br>und das Ei', stor: 108 },   // tyska och polska 2026-12-24, med Flow-bilden (099-flow-alla), titeln godkänd av Sanna 24/12
       pl: { lar: 'Uczymy się liczyć', ord: 'Dinozaur<br>i jajko', stor: 126 },
       sak: { bild: '/avsnitt/099-dinon-och-agget-i-boken/thumbnail/agg.png', h: 225, x: 715, y: 708, vrid: -8, fram: 1 } },
@@ -209,7 +210,7 @@
     const i = BOK.findIndex(r => r.id === id), a = BOK[i];
     BOK.splice(i + 1, 0, { ...a, id: `${id}-flow`, ut: `${a.ut}/flow`, flow: `/${a.ut}/flow/miniatyr-utan-text.png`, en: undefined, de: undefined });
   }
-  BOK.find(r => r.id === '103-flow').en = BOK.find(r => r.id === '103').en;   // Sanna valde Flow-hjälten, engelskan får samma bild
+  for (const id of ['080', '103']) BOK.find(r => r.id === `${id}-flow`).en = BOK.find(r => r.id === id).en;   // Sanna valde Flow-hjälten, engelskan får samma bild (080 på engelska 2026-12-25)
   for (const id of ['066', '103']) BOK.find(r => r.id === `${id}-flow`).de = BOK.find(r => r.id === id).de;   // tyska med samma Flow-bild 2026-12-24
   // Flow-hjältar på tyska (2026-12-19, Kleine Kreide): de publicerade tyska böckerna, samma sätt. Renderas till <ut>/flow/miniatyr-bok-de.png.
   for (const id of ['062', '063', '064', '077', '075', '080', '069', '068', '073', '072']) {

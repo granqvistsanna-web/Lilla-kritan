@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <!-- Dinolands egen miniatyr (Sanna 2026-12-22: "these need their own type of thumbnails"): filmens titelbokstäver, inte färgstrimman.
      Mallen "ryggtaggarna" (Sanna valde B 22/12): vänstra fältet är en dinorygg med taggar mot bilden, färgen byts per avsnitt.
-     En rad per avsnitt i DINO. ?id=1 visar en ensam (&titel=En sten|till! provar en annan titel, &de och &pl tar radens tyska och polska titel), utan id alla i stort och 168 px. Rendera: node verktyg/miniatyr-dinoland-render.mjs [id …] -->
+     En rad per avsnitt i DINO. ?id=1 visar en ensam (&titel=En sten|till! provar en annan titel, &en, &de och &pl tar radens titel på språket), utan id alla i stort och 168 px. Rendera: node verktyg/miniatyr-dinoland-render.mjs [id …] -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=block">
 <style>
   body { margin: 0; background: #e9e7e3; font-family: Fredoka, sans-serif; color: #3A2414; }
@@ -13,7 +13,7 @@
 const T = '/produktion/da2/stenar-till-frukten/thumbnail/';
 // titel: högst två rader, ca 11 tecken per rad. Färgerna tas ur filmen: farg = introts titel, ljus = himlen i introt, tagg och kontur = figurens taggar och kritkontur. zoom: [skala, x, y] flyttar hjälten
 const DINO = [
-  { id: '1', ut: T, bild: T + 'miniatyr-utan-text.png', titel: ['Dinon vill', 'ha frukt'], de: ['Der Dino', 'will Früchte'], pl: ['Dinozaur', 'chce owoce'], farg: '#C8364A', ljus: '#F6BCD3', tagg: '#C83B65', kontur: '#6E2245' },
+  { id: '1', ut: T, bild: T + 'miniatyr-utan-text.png', titel: ['Dinon vill', 'ha frukt'], en: ['The Dino', 'Wants Fruit'], de: ['Der Dino', 'will Früchte'], pl: ['Dinozaur', 'chce owoce'], farg: '#C8364A', ljus: '#F6BCD3', tagg: '#C83B65', kontur: '#6E2245' },
 ];
 const GRADDE = '#FFFDF6';
 // krita: taggarnas kanter darrar lite och konturen har små korn, som figurerna i filmen. Bokstäverna är släta som i introt
@@ -42,7 +42,7 @@ const svg = (m, w) => { const [s, x, y] = m.zoom ?? [1, 0, 0]; return `<svg view
 const q = new URLSearchParams(location.search);
 document.fonts.load('700 100px Fredoka', 'Dinolandåäö').then(async () => {
   const ut = document.getElementById('ut');
-  if (q.has('id')) { const m = DINO.find(m => m.id === q.get('id')), l = ['de', 'pl'].find(l => q.has(l)); ut.innerHTML = svg({ ...m, ...(l && { titel: m[l] }), ...(q.has('titel') && { titel: q.get('titel').split('|') }) }, 1280); }
+  if (q.has('id')) { const m = DINO.find(m => m.id === q.get('id')), l = ['en', 'de', 'pl'].find(l => q.has(l)); ut.innerHTML = svg({ ...m, ...(l && { titel: m[l] }), ...(q.has('titel') && { titel: q.get('titel').split('|') }) }, 1280); }
   else ut.innerHTML = `<div class="rad">${DINO.map(m => svg(m, 700) + svg(m, 168)).join('')}</div>`;
   await Promise.all([...document.querySelectorAll('image')].map(i => { const b = new Image(); b.src = i.getAttribute('href'); return b.decode().catch(() => {}); }));
   document.body.dataset.klar = 1;
