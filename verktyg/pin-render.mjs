@@ -26,5 +26,5 @@ for (const id of (await p.evaluate('PINS.map(p => p.id)')).filter(id => !ids.len
   await p.screenshot({ path: join(UT, `pin-${id}.png`) });
   console.log(`pin-${id}.png`);
 }
-if (!ids.length) { await p.setViewportSize({ width: 1130, height: 900 }); await klar(p, bas); await p.screenshot({ path: join(UT, 'granska.png'), fullPage: true }); }
+if (!ids.length) { await p.setViewportSize({ width: 1470, height: 900 }); await klar(p, bas); await p.screenshot({ path: join(UT, 'granska.png'), fullPage: true }); }
 await browser.close(); server.close();

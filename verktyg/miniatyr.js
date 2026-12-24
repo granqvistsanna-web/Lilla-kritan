@@ -231,15 +231,19 @@ async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = nul
 
 // Pinterest-pinnen (Tiny Crayon TV, 2026-12-24; verktyg/pin.html): färgstrimmans delar i en stående 1000×1500-ruta, så att pinnen
 // och YouTube-miniatyren känns igen som samma kanal. Hjälten överst, bandet i avsnittets färg nederst med sned överkant,
-// en gul etikett på kanten, titeln på två rader och cirkeln med längden uppe till vänster. Bilden är hjältebilden (1280×720):
+// en gul etikett med åldern på kanten, titeln på två rader med en mindre rad under, cirkeln med längden uppe till vänster
+// och "Tiny Crayon TV on YouTube" nederst. Bilden är hjältebilden (1280×720):
 // hjalte = [skala, x i bilden som hamnar mitt i pinnen, pinnens y för bildens överkant]. Bakom ligger samma bild suddig, som fyller luckor.
 const BAND = 'M-40 940 L1040 812 V1540 H-40 Z';
-async function pin(svg, { bild, hjalte = [1.4, 870, 0], farg, titel, etikett = '', cirkel = [], kanal = 'Tiny Crayon TV' }) {
+async function pin(svg, { bild, hjalte = [1.3, 870, 0], farg, titel, under = '', etikett = 'For toddlers, ages 1–4', cirkel = [], kanal = 'Tiny Crayon TV on YouTube' }) {
   defs(svg);
-  await document.fonts.load('600 100px Fredoka', titel.join(' ') + etikett + kanal + '0123456789 min');
+  await document.fonts.load('600 100px Fredoka', titel.join(' ') + under + etikett + kanal + '0123456789 min');
   const [s, cx, y0] = hjalte, ljus = ljushet(farg) > 0.4, fg = ljus ? MORK_TEXT : '#fff';
   el('image', { href: bild, x: -80, y: -80, width: 1160, height: 1160, preserveAspectRatio: 'none', style: 'filter:blur(40px)' }, svg);
-  el('image', { href: bild, x: Math.min(0, Math.max(1000 - 1280 * s, 500 - cx * s)), y: y0, width: 1280 * s, height: 720 * s }, svg);   // aldrig en lucka i sidan
+  const x0 = Math.min(0, Math.max(1000 - 1280 * s, 500 - cx * s));   // aldrig en lucka i sidan
+  el('image', { href: bild, x: x0, y: y0, width: 1280 * s, height: 720 * s }, svg);
+  if (y0 > 0) el('image', { href: bild, width: 1280, height: 720 },   // bilden flyttad ner: de översta raderna (väggen) dras ut över luckan
+    el('svg', { x: x0, y: 0, width: 1280 * s, height: y0 + 2, viewBox: '0 0 1280 6', preserveAspectRatio: 'none' }, svg));
   const b = el('g', { filter: 'url(#mi-sax)' }, el('g', { filter: 'url(#mi-skugga)' }, svg));
   el('path', { d: BAND, fill: '#fff', stroke: '#fff', 'stroke-width': 28, 'stroke-linejoin': 'round' }, b);
   el('path', { d: BAND, fill: farg }, b);
@@ -251,18 +255,20 @@ async function pin(svg, { bild, hjalte = [1.4, 870, 0], farg, titel, etikett = '
     el('circle', { cx: x, cy: y, r, fill: GUL, filter: 'url(#mi-vax)' }, c);
     text(cirkel[0], x + 6, y + 28, r * 0.86, r * 1.3, MORK_TEXT, c); text(cirkel[1], x + 6, y + 90, r * 0.4, r, MORK_TEXT, c);
   }
+  // titeln (förälderns sökord) på två rader och en mindre rad under som säger vad just den här videon är
   const t = el('g', { transform: 'rotate(-7 500 1180)', filter: ljus ? '' : 'url(#mi-skugga-text)' }, svg);
-  text(titel[0], 500, 1112, 158, 860, fg, t);
-  if (titel[1]) text(titel[1], 500, 1272, 158, 840, fg, t);
-  if (etikett) {   // på bandets kant, lutad som kanten
+  text(titel[0], 500, 1082, 150, 860, fg, t);
+  if (titel[1]) text(titel[1], 500, 1226, 150, 840, fg, t);
+  if (under) text(under, 500, 1322, 72, 780, fg, t, { opacity: 0.95 });
+  if (etikett) {   // åldern, på bandets kant och lutad som kanten (Sanna 2026-12-24: åldersgruppen ska synas); vit på ett ljust band
     const m = el('g', { transform: 'rotate(-7 500 876)', filter: 'url(#mi-skugga)' }, svg), r = el('rect', {}, m);
     const w = text(etikett, 500, 897, 60, 700, '#3A2414', m).getComputedTextLength() + 84;
-    Object.entries({ x: 500 - w / 2, y: 828, width: w, height: 96, rx: 48, fill: '#FFD43B', stroke: '#fff', 'stroke-width': 8 }).forEach(([k, v]) => r.setAttribute(k, v));
+    Object.entries({ x: 500 - w / 2, y: 828, width: w, height: 96, rx: 48, fill: ljus ? '#fdfbf4' : '#FFD43B', stroke: '#fff', 'stroke-width': 8 }).forEach(([k, v]) => r.setAttribute(k, v));
   }
-  if (kanal) {   // kanalnamnet med en liten spela-knapp: pinnen sparas vidare utan kontots namn, och knappen säger att det är en video
-    const f = el('g', { opacity: 0.95 }, svg), w = text(kanal, 530, 1450, 54, 640, fg, f).getComputedTextLength(), x = 530 - w / 2 - 50;
-    el('circle', { cx: x, cy: 1431, r: 28, fill: fg }, f);
-    el('path', { d: `M${x - 8} ${1431 - 13} L${x + 14} 1431 L${x - 8} ${1431 + 13} Z`, fill: farg }, f);
+  if (kanal) {   // var videon finns, med en liten spela-knapp: pinnen sparas vidare utan kontots namn, och knappen säger att det är en video
+    const f = el('g', { opacity: 0.95 }, svg), w = text(kanal, 530, 1452, 50, 760, fg, f).getComputedTextLength(), x = 530 - w / 2 - 48;
+    el('circle', { cx: x, cy: 1434, r: 27, fill: fg }, f);
+    el('path', { d: `M${x - 8} ${1434 - 13} L${x + 14} 1434 L${x - 8} ${1434 + 13} Z`, fill: farg }, f);
   }
 }
 
