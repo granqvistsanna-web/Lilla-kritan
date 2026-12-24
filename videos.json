@@ -21232,5 +21232,13 @@
   "file": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-pl.mp4",
   "status": "granska",
   "name": "057 Katten tvättar händerna (polska)"
+ },
+ "023-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/023-pl-1224-0637.mp4",
+  "duration": 210.4,
+  "rendered": "2026-12-24 06:37 (polska, nattkörning 24/12, molnet)",
+  "file": "avsnitt/023-bjornen-tvattar-handerna/film/avsnitt-023-pl.mp4",
+  "status": "granska",
+  "name": "023 Björnen tvättar händerna (polska)"
  }
 }
