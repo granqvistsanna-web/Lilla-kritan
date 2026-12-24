@@ -20436,6 +20436,299 @@
   "rendered": "2026-12-24 03:51 (engelska, nattkörning 24/12, fframes)",
   "file": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
   "status": "granska",
-  "name": "103 What Are the Animals Doing? (EN)"
+  "name": "103 What Are the Animals Doing? (EN)",
+  "manus": [
+   [
+    "01-en-bok",
+    "Titta! En bok.",
+    "[happy] Look! A book!"
+   ],
+   [
+    "02-vad-gor-djuren",
+    "Vad gör djuren i dag?",
+    "[curious] What are the animals doing today?"
+   ],
+   [
+    "03-vad-gor-kaninen",
+    "Vad gör kaninen?",
+    "[curious] What's the bunny doing?"
+   ],
+   [
+    "04-hoppar",
+    "Hoppar!",
+    "[happy] Hopping!"
+   ],
+   [
+    "05-kaninen-hoppar",
+    "Kaninen hoppar.",
+    "[warm] The bunny is hopping."
+   ],
+   [
+    "06-hoppar-hogt",
+    "Kaninen hoppar högt!",
+    "[playful] The bunny is hopping so high!"
+   ],
+   [
+    "07-vad-gor-kycklingen",
+    "Vad gör kycklingen?",
+    "[curious] What's the chick doing?"
+   ],
+   [
+    "08-vinkar",
+    "Vinkar!",
+    "[happy] Waving!"
+   ],
+   [
+    "09-kycklingen-vinkar",
+    "Kycklingen vinkar.",
+    "[warm] The chick is waving."
+   ],
+   [
+    "10-vinkar-till-kaninen",
+    "Kycklingen vinkar till kaninen!",
+    "[happy] The chick is waving to the bunny!"
+   ],
+   [
+    "11-vad-gor-lammet",
+    "Vad gör lammet?",
+    "[curious] What's the lamb doing?"
+   ],
+   [
+    "12-gar",
+    "Går!",
+    "[happy] Walking!"
+   ],
+   [
+    "13-lammet-gar",
+    "Lammet går.",
+    "[warm] The lamb is walking."
+   ],
+   [
+    "14-gar-langsamt",
+    "Lammet går långsamt.",
+    "[warm] The lamb is walking nice and slow."
+   ],
+   [
+    "15-vad-gor-kaninen-2",
+    "Och kaninen? Vad gör kaninen?",
+    "[curious] And the bunny? What's the bunny doing now?"
+   ],
+   [
+    "16-springer",
+    "Springer!",
+    "[happy] Running!"
+   ],
+   [
+    "17-kaninen-springer",
+    "Kaninen springer.",
+    "[warm] The bunny is running."
+   ],
+   [
+    "18-springer-fort",
+    "Kaninen springer fort!",
+    "[playful] The bunny is running so fast!"
+   ],
+   [
+    "19-vad-gor-kycklingen-2",
+    "Vad gör kycklingen?",
+    "[curious] What's the chick doing?"
+   ],
+   [
+    "20-klappar",
+    "Klappar!",
+    "[happy] Clapping!"
+   ],
+   [
+    "21-kycklingen-klappar",
+    "Kycklingen klappar.",
+    "[warm] The chick is clapping."
+   ],
+   [
+    "22-klappar-med-vingarna",
+    "Kycklingen klappar med vingarna!",
+    "[playful] The chick is clapping with its wings!"
+   ],
+   [
+    "22a-ritar-nagot",
+    "Kritan ritar något. Vad blir det?",
+    "[curious] The crayon is drawing something. What's it going to be?"
+   ],
+   [
+    "22b-en-radio",
+    "En radio! Nu blir det musik.",
+    "[happy] A radio! Let's play some music!"
+   ],
+   [
+    "23-vad-gor-lammet-2",
+    "Vad gör lammet?",
+    "[curious] What's the lamb doing?"
+   ],
+   [
+    "24-dansar",
+    "Dansar!",
+    "[happy] Dancing!"
+   ],
+   [
+    "25-lammet-dansar",
+    "Lammet dansar.",
+    "[warm] The lamb is dancing."
+   ],
+   [
+    "26-dansar-med-kaninen",
+    "Lammet dansar med kaninen!",
+    "[happy] The lamb is dancing with the bunny!"
+   ],
+   [
+    "27-vad-gor-kycklingen-3",
+    "Och kycklingen? Vad gör kycklingen?",
+    "[curious] And the chick? What's the chick doing now?"
+   ],
+   [
+    "28-aker",
+    "Åker!",
+    "[happy] Sliding!"
+   ],
+   [
+    "29-kycklingen-aker",
+    "Kycklingen åker.",
+    "[warm] The chick is sliding."
+   ],
+   [
+    "30-aker-rutschkana",
+    "Kycklingen åker rutschkana!",
+    "[playful] The chick is sliding down the slide!"
+   ],
+   [
+    "31-vad-gor-kaninen-3",
+    "Vad gör kaninen?",
+    "[curious] What's the bunny doing?"
+   ],
+   [
+    "32-grav",
+    "Gräver!",
+    "[happy] Digging!"
+   ],
+   [
+    "33-kaninen-grav",
+    "Kaninen gräver.",
+    "[warm] The bunny is digging."
+   ],
+   [
+    "34-grav-i-sandladan",
+    "Kaninen gräver i sandlådan!",
+    "[playful] The bunny is digging in the sandbox!"
+   ],
+   [
+    "35-vad-gor-lammet-3",
+    "Vad gör lammet?",
+    "[curious] What's the lamb doing?"
+   ],
+   [
+    "36-gommer-sig",
+    "Gömmer sig!",
+    "[happy] Hiding!"
+   ],
+   [
+    "37-lammet-gommer-sig",
+    "Lammet gömmer sig.",
+    "[warm] The lamb is hiding."
+   ],
+   [
+    "38-gommer-sig-bakom",
+    "Lammet gömmer sig bakom rutschkanan!",
+    "[playful] The lamb is hiding behind the slide!"
+   ],
+   [
+    "39-vad-gor-kycklingen-4",
+    "Vad gör kycklingen?",
+    "[curious] What's the chick doing?"
+   ],
+   [
+    "40-sitter",
+    "Sitter!",
+    "[happy] Sitting!"
+   ],
+   [
+    "41-kycklingen-sitter",
+    "Kycklingen sitter.",
+    "[warm] The chick is sitting."
+   ],
+   [
+    "42-sitter-pa-rutschkanan",
+    "Kycklingen sitter på rutschkanan.",
+    "[warm] The chick is sitting at the top of the slide."
+   ],
+   [
+    "43-en-gang-till",
+    "En gång till!",
+    "[happy] One more time!"
+   ],
+   [
+    "44-s-hoppar",
+    "Hoppar!",
+    "[happy] Hopping!"
+   ],
+   [
+    "45-s-vinkar",
+    "Vinkar!",
+    "[happy] Waving!"
+   ],
+   [
+    "46-s-gar",
+    "Går!",
+    "[happy] Walking!"
+   ],
+   [
+    "47-s-springer",
+    "Springer!",
+    "[happy] Running!"
+   ],
+   [
+    "48-s-klappar",
+    "Klappar!",
+    "[happy] Clapping!"
+   ],
+   [
+    "49-s-dansar",
+    "Dansar!",
+    "[happy] Dancing!"
+   ],
+   [
+    "50-s-aker",
+    "Åker!",
+    "[happy] Sliding!"
+   ],
+   [
+    "51-s-grav",
+    "Gräver!",
+    "[happy] Digging!"
+   ],
+   [
+    "52-s-gommer-sig",
+    "Gömmer sig!",
+    "[happy] Hiding!"
+   ],
+   [
+    "53-s-sitter",
+    "Sitter!",
+    "[happy] Sitting!"
+   ],
+   [
+    "54a-oj-vad-mycket",
+    "Oj, vad mycket vi har gjort!",
+    "[happy] Wow! We did so many things!"
+   ],
+   [
+    "54b-bra-jobbat",
+    "Bra jobbat, djuren!",
+    "[warm] Great job, animals!"
+   ],
+   [
+    "54c-vi-ses",
+    "Vi ses en annan gång. Hej då!",
+    "[warm] See you next time. Bye-bye!"
+   ]
+  ],
+  "manusAt": "2026-12-24 03:51"
  }
 }
