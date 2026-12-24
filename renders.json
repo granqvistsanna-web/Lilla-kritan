@@ -1,5 +1,5 @@
 {
- "at": 1798123091,
+ "at": 1798123131,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -19,14 +19,6 @@
    "vad": "förhandsvisning",
    "koad": 1798116774,
    "start": 1798122959
-  },
-  {
-   "text": "granser.py",
-   "vad": "render",
-   "koad": 1798117542,
-   "start": 1798118777,
-   "slut": 1798119498,
-   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -128,7 +120,9 @@
    "text": "produktion/da2/platser",
    "vad": "förhandsvisning",
    "koad": 1798122063,
-   "start": 1798123090
+   "start": 1798123090,
+   "slut": 1798123130,
+   "kod": 0
   },
   {
    "text": "rendera.mjs",
