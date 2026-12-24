@@ -1,5 +1,5 @@
 {
- "at": 1798089114,
+ "at": 1798089250,
  "jobb": [
   {
    "text": "avsnitt/027-zebran-plockar-undan",
@@ -120,6 +120,11 @@
    "start": 1798089109,
    "slut": 1798089114,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1798089250
   }
  ]
 }
