@@ -1,5 +1,5 @@
 {
- "at": 1798151319,
+ "at": 1798151323,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -157,6 +157,11 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "förhandsvisning",
    "koad": 1798151314
+  },
+  {
+   "text": "produktion/da2/hel.py",
+   "vad": "kort bit",
+   "koad": 1798151318
   }
  ]
 }
