@@ -1,5 +1,5 @@
 {
- "at": 1798087254,
+ "at": 1798087256,
  "jobb": [
   {
    "text": "avsnitt/059-raven-plockar-blabar",
@@ -7,14 +7,6 @@
    "koad": 1798085767,
    "start": 1798086474,
    "slut": 1798086590,
-   "kod": 0
-  },
-  {
-   "text": "produktion/ljud-original/roster/",
-   "vad": "render",
-   "koad": 1798086061,
-   "start": 1798086361,
-   "slut": 1798086462,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket --de",
    "vad": "render",
    "koad": 1798087145,
-   "start": 1798087250
+   "start": 1798087250,
+   "slut": 1798087255,
+   "kod": 0
   },
   {
    "text": "om-mat.sh",
