@@ -1,5 +1,5 @@
 {
- "at": 1798100036,
+ "at": 1798100110,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
@@ -172,6 +172,11 @@
    "text": "ord046.sh",
    "vad": "render",
    "koad": 1798100036
+  },
+  {
+   "text": "produktion/da2/dinon-gommer-sig",
+   "vad": "förhandsvisning",
+   "koad": 1798100109
   }
  ]
 }
