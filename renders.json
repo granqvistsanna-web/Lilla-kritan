@@ -1,5 +1,5 @@
 {
- "at": 1798117231,
+ "at": 1798117274,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -39,7 +39,9 @@
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen/mottagningen-",
    "vad": "render",
    "koad": 1798102902,
-   "start": 1798115929
+   "start": 1798115929,
+   "slut": 1798117273,
+   "kod": 0
   },
   {
    "text": "verkstad.mjs",
@@ -60,14 +62,6 @@
    "koad": 1798113807,
    "start": 1798115718,
    "slut": 1798115921,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "kort bit",
-   "koad": 1798114175,
-   "start": 1798114566,
-   "slut": 1798114614,
    "kod": 0
   },
   {
