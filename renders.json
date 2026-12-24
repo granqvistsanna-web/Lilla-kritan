@@ -1,11 +1,6 @@
 {
- "at": 1798122839,
+ "at": 1798122843,
  "jobb": [
-  {
-   "text": "stillar.sh",
-   "vad": "förhandsvisning",
-   "koad": 1798101972
-  },
   {
    "text": "verkstad.mjs",
    "vad": "render",
