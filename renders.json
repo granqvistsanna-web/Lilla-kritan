@@ -1,5 +1,5 @@
 {
- "at": 1798118521,
+ "at": 1798118531,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -31,14 +31,6 @@
    "text": "verkstad.mjs",
    "vad": "render",
    "koad": 1798103375
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798113791,
-   "start": 1798115356,
-   "slut": 1798115716,
-   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -190,7 +182,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798118234,
-   "start": 1798118521
+   "start": 1798118521,
+   "slut": 1798118530,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
