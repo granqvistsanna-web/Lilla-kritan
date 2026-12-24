@@ -1,5 +1,5 @@
 {
- "at": 1798088717,
+ "at": 1798088718,
  "jobb": [
   {
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen --de",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet --de",
    "vad": "render",
-   "koad": 1798088716
+   "koad": 1798088716,
+   "start": 1798088716
   }
  ]
 }
