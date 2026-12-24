@@ -1,14 +1,6 @@
 {
- "at": 1798145163,
+ "at": 1798145172,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798144137,
-   "start": 1798144137,
-   "slut": 1798144143,
-   "kod": 0
-  },
   {
    "text": "avsnitt/112-vad-gor-kaninen/rorelser/rorelser-prov.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798145161,
-   "start": 1798145162
+   "start": 1798145162,
+   "slut": 1798145172,
+   "kod": 0
   }
  ]
 }
