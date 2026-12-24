@@ -1,5 +1,5 @@
 {
- "at": 1798114830,
+ "at": 1798114850,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -182,6 +182,11 @@
    "text": "avsnitt/111-bussen-till-skogen/riggtest.py",
    "vad": "render",
    "koad": 1798114771
+  },
+  {
+   "text": "avsnitt/029-leoparden-plockar-applen/scener --de",
+   "vad": "render",
+   "koad": 1798114849
   }
  ]
 }
