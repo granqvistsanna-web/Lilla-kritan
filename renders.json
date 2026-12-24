@@ -1,14 +1,6 @@
 {
- "at": 1798139949,
+ "at": 1798139972,
  "jobb": [
-  {
-   "text": "produktion/da2/",
-   "vad": "kort bit",
-   "koad": 1798137780,
-   "start": 1798138161,
-   "slut": 1798138258,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/",
    "vad": "kort bit",
@@ -109,7 +101,9 @@
    "text": "produktion/three-rum/render-koda.mjs",
    "vad": "render",
    "koad": 1798139431,
-   "start": 1798139582
+   "start": 1798139582,
+   "slut": 1798139971,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
