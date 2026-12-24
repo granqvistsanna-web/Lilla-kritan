@@ -1,5 +1,5 @@
 {
- "at": 1798152924,
+ "at": 1798152926,
  "jobb": [
   {
    "text": "produktion/fframes-bok",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
-   "koad": 1798152488
+   "koad": 1798152488,
+   "start": 1798152924
   },
   {
    "text": "produktion/da2/hel.py",
@@ -186,6 +187,11 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "render",
    "koad": 1798152916
+  },
+  {
+   "text": "avsnitt/063-hosten-i-boken/scener/boken",
+   "vad": "kontroll",
+   "koad": 1798152924
   }
  ]
 }
