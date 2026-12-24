@@ -14,7 +14,9 @@ const langd = f => +(+spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'for
 const SPRAK = process.argv.includes('--sprak') ? process.argv[process.argv.indexOf('--sprak') + 1] : null, X = SPRAK ? `-${SPRAK}` : '';
 const ROSTMAPP = 'dinon-och-agget-i-boken';
 // orden som bilden väntar på, s in i ljudfilen (whisper + ansatserna, 2026-12-23): ett–fem (24), hopp (25), boet (30)
-const ORDTID = { en: { tal: [0.06, 0.80, 1.58, 2.27, 2.83], hopp: [1.84, 2.19, 2.50], bo: 1.5 } };
+const ORDTID = { en: { tal: [0.06, 0.80, 1.58, 2.27, 2.83], hopp: [1.84, 2.19, 2.50], bo: 1.5 },
+  // Mama och Julia: silencedetect −35 dB, whisper och tonande/tonlöst per 30 ms, 2026-12-24
+  de: { tal: [0.07, 0.85, 1.76, 2.45, 3.20], hopp: [1.44, 1.86, 2.26], bo: 1.49 }, pl: { tal: [0.07, 0.75, 1.44, 2.07, 2.73], hopp: [1.93, 2.23, 2.50], bo: 1.40 } };
 const ROST = readFileSync(HAR + (SPRAK ? `../${SPRAK}/rost.txt` : '../rost.txt'), 'utf8').split('\n').filter(r => r.trim()).map(r => {
   const [fil, ...t] = r.trim().split(/\s+/); return [fil, langd(`${ROT}assets/ljud/roster/${ROSTMAPP}${X}/${fil}.m4a`), t.join(' ').replace(/^\[[a-z]+\] /, '')]; });
 if (SPRAK && !ORDTID[SPRAK]) throw new Error('ordtider saknas för ' + SPRAK);

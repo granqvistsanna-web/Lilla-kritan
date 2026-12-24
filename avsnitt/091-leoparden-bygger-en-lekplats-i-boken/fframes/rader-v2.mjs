@@ -15,7 +15,9 @@ const langd = f => +(+spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'for
 const SPRAK = process.argv.includes('--sprak') ? process.argv[process.argv.indexOf('--sprak') + 1] : null, X = SPRAK ? `-${SPRAK}` : '';
 const ROSTMAPP = 'hunden-bygger-en-lekplats';
 // orden som bilden väntar på, s in i ljudfilen (whisper + ansatserna, 2026-12-23): sandlådan och rutschkanan (06), ett–fyra (36), fordonens namn (41)
-const ORDTID = { en: { DROM: [1.85, 3.10], TAL: [0.06, 0.68, 1.28, 1.82], HEJDA: [0.4, 2.1, 3.65, 5.1] } };
+const ORDTID = { en: { DROM: [1.85, 3.10], TAL: [0.06, 0.68, 1.28, 1.82], HEJDA: [0.4, 2.1, 3.65, 5.1] },
+  // Mama: silencedetect −35 dB, whisper och tonande/tonlöst per 30 ms, 2026-12-24. pl fylls i när Julia är inspelad (28/12)
+  de: { DROM: [1.42, 2.60], TAL: [0.07, 0.75, 1.51, 2.05], HEJDA: [0.36, 1.38, 2.76, 4.01] } };
 const DROM = SPRAK ? ORDTID[SPRAK].DROM : [1.41, 2.29];
 // hundens ljud som säger ord på svenska (vov-ja hörs som "Yeah!" och står kvar, som 042)
 const HUNDLJUD = { en: { 'vov-hej/vov-hej-1': 'vov-hej-en/vov-hej-3', 'vov-hej/vov-hej-4': 'vov-hej-en/vov-hej-3', 'vov-hejda/vov-hejda-1': 'vov-hejda-en/vov-hejda-1' } };
