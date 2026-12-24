@@ -1,14 +1,6 @@
 {
- "at": 1798099055,
+ "at": 1798099083,
  "jobb": [
-  {
-   "text": "avsnitt/022-kaninen-ater-frukost/film/avsnitt-022-pl.mp4",
-   "vad": "render",
-   "koad": 1798090676,
-   "start": 1798090676,
-   "slut": 1798090838,
-   "kod": 0
-  },
   {
    "text": "avsnitt/022-kaninen-ater-frukost",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
    "vad": "render",
    "koad": 1798099053,
-   "start": 1798099053
+   "start": 1798099053,
+   "slut": 1798099083,
+   "kod": 0
   }
  ]
 }
