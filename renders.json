@@ -1,5 +1,5 @@
 {
- "at": 1798114182,
+ "at": 1798114183,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -186,6 +186,12 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
    "koad": 1798114175
+  },
+  {
+   "text": "job2.sh --de",
+   "vad": "render",
+   "koad": 1798114180,
+   "start": 1798114180
   }
  ]
 }
