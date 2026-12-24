@@ -1,14 +1,6 @@
 {
- "at": 1798074865,
+ "at": 1798075013,
  "jobb": [
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "förhandsvisning",
-   "koad": 1798073473,
-   "start": 1798073699,
-   "slut": 1798073873,
-   "kod": 0
-  },
   {
    "text": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
    "koad": 1798074613,
-   "start": 1798074703
+   "start": 1798074703,
+   "slut": 1798075013,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
