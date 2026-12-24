@@ -1,5 +1,5 @@
 {
- "at": 1798129926,
+ "at": 1798129952,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
@@ -132,6 +132,11 @@
    "vad": "förhandsvisning",
    "koad": 1798129895,
    "start": 1798129925
+  },
+  {
+   "text": "klar-inne.sh",
+   "vad": "sätter ihop",
+   "koad": 1798129952
   }
  ]
 }
