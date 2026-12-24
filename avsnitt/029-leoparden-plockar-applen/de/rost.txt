@@ -1,0 +1,35 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-leopard  [happy] Oh! Ein Leopard!
+04-hej-leoparden-hej  [happy] Hallo, kleiner Leopard!
+05-sa-manga-applen  [surprised] Schau mal, so viele Äpfel!
+06-applet-rullar  [surprised] Huch! Der Apfel rollt ja weg!
+07-applena-rullar-visst  [chuckles] Oje! Und noch einer!
+08-vad-gor  [curious] Hm… was machen wir denn da?
+09-titta-kritan-ritar  [happy] Schau mal, der Malstift malt was!
+10-korg-varsagod-leoparden  [happy] Ein Korb! Bitte schön, kleiner Leopard.
+11-saga-tack  [happy] Danke, lieber Malstift!
+12-tack  [cheerful] Juhu!
+13-apple-pa-huvudet  [surprised] Ups! Ein Apfel auf dem Kopf!
+14-och-i-korgen  [laughs] Und rein in den Korb! Haha!
+15-plocka-applen-nu  [curious] Wollen wir jetzt Äpfel pflücken?
+16-forst-ett-apple  [happy] Erst mal ein Apfel. Rein in den Korb… plopp!
+17-och-ett-till  [happy] Und noch einer. Rein in den Korb… plopp!
+18-apple-kvar-vet  [curious] Huch! Ein Apfel fehlt noch. Wo ist er denn hin?
+19-hjalpa-leoparden-se  [warm] Hilfst du dem Leoparden? Siehst du den Apfel?
+20-dar-bakom-tradet  [happy] Da ist er ja! Hinter dem Baum!
+21-vips-i-korgen  [happy] Rein in den Korb… plopp!
+22-korgen-full  [happy] Geschafft! Der Korb ist voll!
+23-klattrar-upp  [surprised] Hui! Rauf auf den Baum!
+24-var-ar-leoparden  [playful] Wo ist denn der Leopard?
+25-tittut  [laughs] Kuckuck!
+26-var-ar-leoparden  [playful] Wo ist denn der Leopard?
+27-tittut  [happy] Kuckuck! Da bist du ja!
+28-hej-da-leoparden-korgen  [happy] Tschüss, kleiner Leopard! Tschüss, Korb!
+29-hej-ses-snart  [warm] Lass dir die Äpfel schmecken! Bis bald!
+30-applena-hogt-upp  [curious] Oh! Die Äpfel hängen ja ganz weit oben.
+31-nar-inte  [warm] Och. Kommst du nicht ran?
+32-kritan-ritar-igen  [happy] Schau mal! Der Malstift malt noch was!
+33-pall-varsagod  [happy] Ein Hocker! Bitte schön, kleiner Leopard.
+34-tack-kritan  [happy] Danke, lieber Malstift!
+35-upp-pa-pallen-hopp  [cheerful] Rauf auf den Hocker! Hopp, hopp!

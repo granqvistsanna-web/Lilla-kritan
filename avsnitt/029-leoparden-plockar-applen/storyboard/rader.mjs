@@ -49,7 +49,12 @@ const LANGDER = Object.fromEntries([
 const g = t => +(0.35 + 0.072 * t.length).toFixed(2);
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-05
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
+// PL=1 eller ?pl: polska versionen (Julia, rostdata-pl.mjs), DE=1 eller ?de: tyska (rostdata-de.mjs). Samma pauser och
+// reaktionsslag som EN (2026-12-23). SPR = '' (svenska), 'en', 'pl' eller 'de': röstmappen, filnamnen och pauserna följer den.
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const SPR = PL ? 'pl' : DE ? 'de' : EN ? 'en' : '';
+export const ROST = SPR ? (await import(`./rostdata-${SPR}.mjs`)).ROST : [
   ['01-kritan-ritar', 'Kritan ritar …'],
   ['02-vad-blir-det', 'Hm … vad blir det nu?'],
   ['03-leopard', 'Oj! En leopard!'],
@@ -94,9 +99,17 @@ export const SAKNAS = new Set(ROST.filter(r => !(r[0] in LANGDER)).map(r => r[0]
 // korgen = "plop" i 16, 17, 21 (där äpplet landar) och "basket" annars, äpplen = "apples", korg = "basket", pall = "step stool"
 const MATT_EN = { '14 korgen 0': 1.24, '16 vips 0': 1.93, '16 korgen 0': 3.29, '17 vips 0': 1.45, '17 korgen 0': 2.79, '21 vips 0': 0.04, '21 korgen 0': 1.58,
   '5 äpplen 0': 1.88, '10 korg 0': 0.13, '33 pall 0': 0.13, '22 korgen 0': 0.94, '28 korgen 0': 1.93 };   // Shanny 2026-12-05, whisper -ml 1 + silencedetect −35 dB
-const MATT = EN ? MATT_EN : { '14 korgen 0': 0.63, '16 vips 0': 1.80, '16 korgen 0': 2.62, '17 vips 0': 1.43, '17 korgen 0': 2.29, '21 vips 0': 0.05, '21 korgen 0': 0.88 };   // tagning a, whisper + silencedetect
+// MATT_PL: Julias polska ord (whisper -ml 1 + silencedetect −35 dB, 2026-12-23): vips = "Do" (koszyka), korgen = "pyk" i 16, 17, 21
+// (där äpplet landar) och "koszyk" annars, äpplen = "jabłek", korg = "Koszyk", pall = "Schodki"
+const MATT_PL = { '5 äpplen 0': 0.88, '10 korg 0': 0.06, '14 korgen 0': 0.30, '16 vips 0': 1.85, '16 korgen 0': 2.89, '17 vips 0': 1.20, '17 korgen 0': 2.25,
+  '21 vips 0': 0.11, '21 korgen 0': 1.07, '22 korgen 0': 0.76, '28 korgen 0': 1.52, '33 pall 0': 0.15 };
+// ⚠ TYSKA ORDTIDER SAKNAS: mät på rösterna i roster/leoparden-plockar-applen-de/ och fyll i samma nycklar som MATT_PL.
+// Ingen reserv: ?de kastar fel tills tabellen är ifylld.
+const MATT_DE = null;
+if (DE && !MATT_DE) throw new Error('029: MATT_DE (tyska ordtider) är inte ifylld i storyboard/rader.mjs');
+const MATT = PL ? MATT_PL : DE ? MATT_DE : EN ? MATT_EN : { '14 korgen 0': 0.63, '16 vips 0': 1.80, '16 korgen 0': 2.62, '17 vips 0': 1.43, '17 korgen 0': 2.29, '21 vips 0': 0.05, '21 korgen 0': 0.88 };   // tagning a, whisper + silencedetect
 export const ORD = (n, ord, nr = 0) => { const k = `${n} ${ord} ${nr}`; if (k in MATT) return MATT[k];
-  if (EN) throw new Error(`ORD saknas i MATT_EN: ${k}`);   // engelska: alla ordtider är uppmätta, ingen gissning ur svensk text
+  if (SPR) throw new Error(`ORD saknas i MATT_${SPR.toUpperCase()}: ${k}`);   // andra språk: alla ordtider är uppmätta, ingen gissning ur svensk text
   const t = ROST[n - 1][2].toLowerCase(); let i = -1; for (let j = 0; j <= nr; j++) i = t.indexOf(ord, i + 1);
   return +(0.15 + (L(n) - 0.3) * i / t.length).toFixed(2); };
 
@@ -106,8 +119,8 @@ let nf = 0;   // fnisset: spinn-fniss 1 och 2 växlar ("hee hee"; 6 lät som "No
 const FNISS = o => [`spinn-fniss/spinn-fniss-${(nf++ % 2) + 1}`, o, 1.1];
 const VIND = o => ['vind-hatt/vind-hatt-3', o, 0.9];   // vindpusten som skakar loss äpplena (Sanna: äpplen faller av en anledning)
 // vindpustarna (s in i raden): [start, när äpplet lossnar, när det landar]
-// pausen efter 11: barnet säger tack på svenska; på engelska säger Shanny "Thank you, crayon!" själv (scenen läser samma tal)
-export const TACK_P = EN ? 1.0 : 2.5;
+// pausen efter 11: barnet säger tack på svenska; på engelska (polska, tyska) säger rösten tacket själv (scenen läser samma tal)
+export const TACK_P = SPR ? 1.0 : 2.5;
 export const PUST = { '3': [0.0, 0.7, 1.4], '4': [0.0, 0.6, 1.3], '7': [0.0, 0.6, 1.4], '12': [0.0, 0.6, 1.5] };
 // Riggens trappa och plocka (Sanna 2026-11-12: "no rigs to use for stairs and picking up stuff?"): pallen har två steg i riggens
 // steghöjd, leoparden går upp och ner med L.trappa (1,2 s per steg) och plockar, bär och lägger i äpplena med L.plockaDel.
@@ -208,10 +221,10 @@ for (const r of RADER) if (r.malin && !['01a', '01b', '5b', '9d'].includes(r.id)
 
 // Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
 // aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
-// händelser. Läggs sist i raden, så att allt inne i raden står kvar på sina tider. Inte i ritintrot (01a–01c). Bara EN (som 023, 024).
+// händelser. Läggs sist i raden, så att allt inne i raden står kvar på sina tider. Inte i ritintrot (01a–01c). EN, PL och DE.
 export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.5, '2': 0.6, '3': 0.6, '4': 0.8, '6': 0.4, '7': 0.6, '8': 0.4, '9': 0.6, '9b': 0.6, '9e': 0.4, '12': 0.6, '16': 0.6, '17': 0.4, '22': 0.4 };
-if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
+if (SPR) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
 // fniss högst fyra gånger per film och aldrig två rader i rad (Sanna 2026-11-11: zebran skrattade alldeles för mycket).
 // De andra fnissen blir ett förtjust spinn (litet glatt hopp), eller den känsla som står här; null = inget ljud (raden har redan ett spinn).
 // Berättelsegranskningen 2026-11-12: högst två fniss, skämtet med äpplet på huvudet (rad 7: förvånad blink, fniss, paus, Malin) och tittut (19).
@@ -225,7 +238,7 @@ for (const r of RADER) if (r.ljud && !FNISS_RADER.includes(r.id)) r.ljud = r.lju
 // NARBILD[id] = [replikens nr, ordet, h]; NAR(id) = [start, slut] i raden. Kameran står i scenen (NARKAM).
 export const NARBILD = { '2': [5, 'äpplen', 2.0], '5b': [10, 'korg', 1.8], '8': [14, 'korgen', 1.5], '9d': [33, 'pall', 1.8], '10': [16, 'korgen', 1.4], '11': [17, 'korgen', 1.4], '15': [21, 'korgen', 1.4], '16': [22, 'korgen', 2.0], '21': [28, 'korgen', 1.6] };
 for (const r of RADER) if (NARBILD[r.id]) r.d += NARBILD[r.id][2] - 0.3 + (['5b', '9d', '18e'].includes(r.id) ? 0.5 : 0);   // + långsammare ifyllning
-export const NAR = id => { const r = RADER.find(x => x.id === id), [n, ord, h] = NARBILD[id], m = r.malin.find(x => x[0] === n)[1], a = m + ORD(n, ord) - 0.15; return [a, a + h]; };
+export const NAR = id => { const r = RADER.find(x => x.id === id), [n, ord, h] = NARBILD[id], m = r.malin.find(x => x[0] === n)[1], a = m + ORD(n, ord) - 0.15; return [a, PL || DE ? Math.max(a + h, m + L(n) + 0.1) : a + h]; };   // PL/DE: närbilden slutar efter repliken, aldrig mitt i den (som 028)
 // rad 16: jubelhoppet (och dess spinn) kommer efter närbilden på korgen/sandkakorna
 export const J16 = Math.max(1.0 + L(22), NAR('16')[1] + 0.2);
 { const r = RADER.find(x => x.id === '16'); r.ljud = r.ljud.map(l => l[0] === 'spinn förtjust' ? [l[0], J16 - 0.1] : l); }

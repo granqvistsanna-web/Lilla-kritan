@@ -80,7 +80,7 @@
 <script src="/verktyg/kritan-ritar.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { EN, TACK_P, RADER, ROST, L as LANGD, ORD, VIPS, KANSLA, SPINN, UPPSKATTAD, PUST, SAKNAS, TR, PU, PN, GA15, SLAPP, T8, T9F, T10, T11, T15, T17, STRACK, RITP, NARBILD, NAR, J16 } from '/avsnitt/029-leoparden-plockar-applen/storyboard/rader.mjs';
+import { SPR, TACK_P, RADER, ROST, L as LANGD, ORD, VIPS, KANSLA, SPINN, UPPSKATTAD, PUST, SAKNAS, TR, PU, PN, GA15, SLAPP, T8, T9F, T10, T11, T15, T17, STRACK, RITP, NARBILD, NAR, J16 } from '/avsnitt/029-leoparden-plockar-applen/storyboard/rader.mjs';
 const $ = id => document.getElementById(id);
 const A = '/assets/';
 // v2-plattan utan träd (gräsrand rad 556–586, golv från 587 = 76 %) och det breda trädet utan äpplen; äpplena läggs i kod (KRONAPPLEN).
@@ -585,20 +585,27 @@ function ritaTrad(st, t) {
 const E = 'assets/ljud/effekter/';
 // Sanna 2026-11-11: inget "hello" och inget "sweet baby": hej = svenska tagningarna 1c–1f (växlar), hej då = 8c.
 let nh = 0;
-const ROSTMAPP = 'assets/ljud/roster/leoparden-plockar-applen';   // + -en med ?en; skriven så att qa-scen.py hittar mappen
-const SPINNFIL = n => n === 1 ? `spinn-gullig-1${'cdef'[nh++ % 4]}` : n === 8 ? 'spinn-gullig-8c' : `spinn-gullig-${n}`;
+const ROSTMAPP = 'assets/ljud/roster/leoparden-plockar-applen';   // + -en/-pl/-de med ?en/?pl/?de; skriven så att qa-scen.py hittar mappen
+// ?pl/?de: spinn-gullig hej (1) och hej då (8) säger svenska ord (som 028): byts mot ordlösa spinn, 1 → 17 ivrig, 8 → 14 lättad
+const PLSPINN = SPR === 'pl' || SPR === 'de' ? { 1: ['17', '17b'], 8: ['14', '14b'] } : {};
+const SPINNFIL = n => PLSPINN[n] ? `spinn-gullig-${PLSPINN[n][nh++ % 2]}` : n === 1 ? `spinn-gullig-1${'cdef'[nh++ % 4]}` : n === 8 ? 'spinn-gullig-8c' : `spinn-gullig-${n}`;
 // engelska: hej (1) och hej då (8) ur spinn-gullig-en ("Hi!", "Bye-bye!", samma filnamn, gjorda för 053), resten samma spinn
-const SPINNMAPP = n => EN && (n === 1 || n === 8) ? 'spinn-gullig-en' : 'spinn-gullig';
+const SPINNMAPP = n => SPR === 'en' && (n === 1 || n === 8) ? 'spinn-gullig-en' : 'spinn-gullig';
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    if (!UPPSKATTAD) for (const [n, o] of r.malin || []) if (!SAKNAS.has(ROST[n - 1][0])) ut.push({ t: r.s + o, fil: ROSTMAPP + (EN ? '-en' : '') + `/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    if (!UPPSKATTAD) for (const [n, o] of r.malin || []) if (!SAKNAS.has(ROST[n - 1][0])) ut.push({ t: r.s + o, fil: ROSTMAPP + (SPR ? '-' + SPR : '') + `/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f, o, v] of r.ljud || []) {
       if (f.startsWith('spinn ')) { const n = KANSLA[f.slice(6)], fil = SPINNFIL(n), mapp = SPINNMAPP(n);
         ut.push(SPINN ? { t: r.s + o, fil: E + `${mapp}/${fil}.m4a`, vol: 1.0 } : { t: r.s + o, fil: E + `spinn-fniss/spinn-fniss-${(n % 6) + 1}.m4a`, vol: 1.0, langd: 0.8, fade: 0.3 });
         continue; }
       ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: v ?? 1.2 });
     }
+  }
+  // polska: ett spinn som når in i nästa replik tonas ut innan den börjar (inga djurljud under rösten)
+  if (SPR === 'pl') for (const c of ut.filter(c => c.fil.includes('/spinn-'))) {
+    const nasta = Math.min(...ut.filter(v => v.fil.startsWith(ROSTMAPP) && v.t > c.t).map(v => v.t));
+    if (nasta - c.t < 2.5) Object.assign(c, { langd: nasta - c.t, fade: 0.15 });
   }
   ut.push({ t: INN, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: 7, loop: true, fade: 0.4 });
   ut.push({ t: R['5a'].s + 0.6 + LANGD(9), fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4.0, loop: true, fade: 0.3 });
