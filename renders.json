@@ -1,5 +1,5 @@
 {
- "at": 1798072644,
+ "at": 1798072652,
  "jobb": [
   {
    "text": "produktion/da2/dinon-vill-bada",
@@ -142,6 +142,16 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "förhandsvisning",
    "koad": 1798072634
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
+   "vad": "render",
+   "koad": 1798072652
+  },
+  {
+   "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
+   "vad": "render",
+   "koad": 1798072652
   }
  ]
 }
