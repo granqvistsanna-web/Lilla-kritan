@@ -1,5 +1,5 @@
 {
- "at": 1798082704,
+ "at": 1798082713,
  "jobb": [
   {
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet",
@@ -7,14 +7,6 @@
    "koad": 1798080766,
    "start": 1798081277,
    "slut": 1798081282,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-en.mp4",
-   "vad": "render",
-   "koad": 1798081063,
-   "start": 1798081063,
-   "slut": 1798081273,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "dela-tagning.py",
    "vad": "render",
    "koad": 1798082703,
-   "start": 1798082703
+   "start": 1798082703,
+   "slut": 1798082713,
+   "kod": 0
   }
  ]
 }
