@@ -1,5 +1,5 @@
 {
- "at": 1798123068,
+ "at": 1798123070,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -21,14 +21,6 @@
    "start": 1798118874,
    "slut": 1798119334,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798115495,
-   "start": 1798118738,
-   "slut": 1798118874,
-   "kod": 1
   },
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -120,7 +112,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken --en",
    "vad": "sätter ihop",
    "koad": 1798119677,
-   "start": 1798121234
+   "start": 1798121234,
+   "slut": 1798123070,
+   "kod": 0
   },
   {
    "text": "qa-uttal.py",
