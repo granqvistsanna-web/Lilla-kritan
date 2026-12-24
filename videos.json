@@ -23257,7 +23257,8 @@
   "duration": 199.4,
   "rendered": "2026-12-24 20:43 (Dinorna gungar två gånger: överst som i dag, underst den nya snabba renderingen. Bilden ska se likadan ut. Titta gärna på ansiktena, kritan och kanterna.)",
   "file": "../../../../private/tmp/claude-501/s/700487329791/scratchpad/dinoland-snabb-jamforelse.mp4",
-  "status": "granska",
-  "name": "Dinoland: snabb rendering, jämförelse"
+  "status": "klar",
+  "name": "Dinoland: snabb rendering, jämförelse",
+  "approved": 1798141963501
  }
 }
