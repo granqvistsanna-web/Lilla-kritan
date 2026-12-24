@@ -20031,7 +20031,7 @@
  },
  "093-en": {
   "name": "093 God natt, bondgården (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "02-solen-gar-ner-pa-garden",
@@ -20194,7 +20194,11 @@
     "[warm] Sweet dreams."
    ]
   ],
-  "manusAt": "2026-12-23 22:01"
+  "manusAt": "2026-12-23 22:01",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/093-en-1224-0605.mp4",
+  "duration": 220.2,
+  "rendered": "2026-12-24 06:05 (engelska, nattkörning 24/12, molnet)",
+  "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-en.mp4"
  },
  "100-en": {
   "name": "100 Kulan rullar (engelska)",
