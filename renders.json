@@ -1,5 +1,5 @@
 {
- "at": 1798126062,
+ "at": 1798126070,
  "jobb": [
   {
    "text": "film-ff2.sh",
@@ -7,14 +7,6 @@
    "koad": 1798123253,
    "start": 1798123373,
    "slut": 1798124256,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
-   "vad": "render",
-   "koad": 1798123699,
-   "start": 1798124015,
-   "slut": 1798124029,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/064-vintern-i-boken/film/avsnitt-064-en.mp4",
    "vad": "render",
    "koad": 1798126001,
-   "start": 1798126062
+   "start": 1798126062,
+   "slut": 1798126068,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
