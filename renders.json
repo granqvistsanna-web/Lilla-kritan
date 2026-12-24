@@ -1,5 +1,5 @@
 {
- "at": 1798129896,
+ "at": 1798129912,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
@@ -7,14 +7,6 @@
    "koad": 1798128741,
    "start": 1798128756,
    "slut": 1798128859,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-en.mp4",
-   "vad": "render",
-   "koad": 1798128749,
-   "start": 1798128749,
-   "slut": 1798128759,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "kolla.sh",
    "vad": "render",
    "koad": 1798129876,
-   "start": 1798129876
+   "start": 1798129876,
+   "slut": 1798129911,
+   "kod": 0
   },
   {
    "text": "produktion/da2/platser",
