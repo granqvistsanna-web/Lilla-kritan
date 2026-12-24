@@ -1899,9 +1899,11 @@
   "duration": 364.9,
   "rendered": "2026-12-23 22:58 (Pinnen och äpplet hålls i tassen hela tiden, med hel, rak arm. Nya prenumerera-kortet.)",
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "058 Pandan leker ute (ny version, aldrig uppladdad)",
-  "approved": 1798064877552
+  "approved": 1798064877552,
+  "publish": "2027-01-14 12:00",
+  "youtube": "https://youtu.be/dJPSO4k-Q-o"
  },
  "060": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/060-1202-0750.mp4",
