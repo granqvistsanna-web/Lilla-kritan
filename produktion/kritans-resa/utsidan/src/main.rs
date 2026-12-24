@@ -10,8 +10,9 @@ fn main() -> ExitCode {
     let video = VagenIn::new(SAVANNEN);
     let bilder = Bilder::new().expect("media");
     let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT).expect("GPU context");
-    cli::new(&kresa_savann::en::EnTid(&video), RenderOptions { media: Some(&bilder), video_encoder_options: EncoderOptions { preferred_encoder: Some("libx264"),
-        codec_params: Some(&[("crf", "20"), ("preset", "medium"), ("tune", "animation")]), ..Default::default() }, ..Default::default() })
+    let video = kresa_savann::en::EnTid(&video);
+    cli::new(&kresa_savann::nalle_flow::MedNalle(&video), RenderOptions { media: Some(&bilder), video_encoder_options: EncoderOptions { preferred_encoder: Some("libx264"),
+        codec_params: kresa_savann::nalle_flow::kodning(&[("crf", "20"), ("preset", "medium"), ("tune", "animation")]), ..Default::default() }, ..Default::default() })
     .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::MaxPerformance, ..Default::default() }).expect("skia renderer"))
     .preview(fframes_native_player::cli_preview)
     .run()

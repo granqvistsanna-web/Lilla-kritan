@@ -9,7 +9,7 @@ Idé: Sanna 2026-12-23 (*"simpler approach"*, *"clean off white paper bg"*, *"ki
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-23 (*"Approve, record"*). Förslagen under *Öppet* gäller tills Sanna säger annat | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | ingen ny sak | *Saker på papperet* nedan |
+| 2 · Rekvisita | två nya saker efter Sannas feedback 2026-12-24: **golvkudden** (älgen sover på den) och en **låg sandlåda** (`sandlada-lag`), båda ur Google Flow | *Saker på papperet* nedan |
 | 3 · Röst | inspelad 2026-12-23 (Eleven v4, Malin, hela manuset i en tagning, 84,4 s), delad i 59 filer i `assets/ljud/roster/vad-gor-algen/`, 80,2 s tal. Whisper och en fonemmodell: rätt ord i alla, ä-orden uttalas rätt (whisper skriver *Jesper* för *gäspar*, ljuden är rätt: *jespar*). Ingen fil börjar eller slutar mitt i ett ord. **Omgjorda med grannraderna:** 21 och 31 (otydliga i tagningen), 42 och 58 (nästan viskade). Tretton svaga rader är höjda 0,4–6 dB. Ingen har lyssnat: 57 *Gäspar.* är fortfarande luftig. **Väntar på Sanna** | `produktion/ljud-original/roster/vad-gor-algen/` (`tagning-1.mp3`, `omtagningar/`, `ersatta/`), [`ljud/provlyssna-109-rost.m4a`](ljud/provlyssna-109-rost.m4a) (2:19) |
 | 4 · Ljud | genomgången 2026-12-23: **allt finns i ljudbanken, inga nya ljud**. Bytt ur första förslaget: `brum` (är bussens motor) → `brum-gullig-4b`, `gaspning-1` (tyst fil) → `gaspning-2`, `brum-glad-1`, `-3`, `-5` och `-6` (säger *hello* och *hej*) → bara `-2` och `-4`, `kanin-gullig` → bara `-2` och `-3b` (aldrig `kanin-hej`, `kanin-hejda`), `steg` på stegen → `tra-knarr`. **Musik (förslag):** `gissa-ljudet/glad/gissa-glad-plockig.m4a` lågt under hela filmen (4:13, 76 BPM, räcker utan skarv), halverad när älgen sover. **Väntar på Sanna** | kolumnen *Ljud* under Rader |
 | 5 · Animatik | ✅ godkänd av Sanna 2026-12-23 (*"Godkänn animatiken"*). Byggd 2026-12-23, 3:41, 65 rader och 279 stillbilder ur riggarna, med Malin, ljuden och musiken (ca 18 dB under rösten). På feedbacksidan: [animatik 1](https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/109-1223-1321.mp4). Att veta inför grind 6: *gäspar* är en ny pose av delar som redan finns, sandhögen är lånad från 103, märkena har fem pastellfärger (gult, persika, mint, ljusblått, lila), äpplet ligger framför älgen så att den går fram till det. | [`storyboard/`](storyboard/storyboard.md) (`rader.mjs`, `bygg.mjs --animatik`, `animatik.mp4`, [`kontaktark.jpg`](storyboard/kontaktark.jpg)) |
@@ -27,8 +27,8 @@ Idé: Sanna 2026-12-23 (*"simpler approach"*, *"clean off white paper bg"*, *"ki
 | **Utbyggnaderna** | långsamt, ett äpple, upp, rutschkana, högt, i sanden, tillsammans, trött |
 | **Felgissningar (3)** | *Äter älgen?* (klättrar), *Gungar kaninen?* (gräver), *Hoppar älgen?* (sover). Varje felord har filmen redan lärt ut |
 | **Klistermärken (9)** | djuret i handlingen, en stillbild ur riggen per ord |
-| **Musik** | ingen ny. Förslag: `gissa-glad-plockig` lågt under (grind 4) |
-| **Längd** | 3:52 före prenumerera-kortet och outrot (animatiken 3:41, se *Längden*) |
+| **Musik** | ingen ny: `gissa-glad-plockig` under hela filmen. Höjd 2026-12-24 från 0,12 till 0,2 (`MUSIKVOL` i `scener/papperet/andra.mjs`, samma nivå som i ABC-filmerna), efter Sannas *"consider adding nice bg music"*: den låg ca 18 dB under rösten och hördes knappt |
+| **Längd** | 3:53 före prenumerera-kortet och outrot (animatiken 3:41, se *Längden*) |
 
 ## Saker på papperet
 
@@ -39,7 +39,8 @@ Från vänster till höger på remsan. Allt finns.
 | Äpplet | `rekvisita/applet-rott`, älgens `apple` | äter |
 | Rutschkanan med stege | `rutschkana-gul-v2`, älgens `rutschkana` | klättrar, åker |
 | Gungan | `gungstallning`, älgens `gunga` | gungar |
-| Sandlådan och spaden | `sandlada`, `spade`, älgens `grava` | gräver |
+| Sandlådan och spaden | `sandlada` (den låga, `cut/sandlada-lag.png`), `spade`, älgens `grava` | gräver |
+| Golvkudden | `rekvisita/golvkudde` | gäspar, sover |
 | Marklinjen, grästuvorna, sanden som stänker | kod | – |
 
 Ny rörelse: **gäspar** (munnen öppen, handen mot mulen, ögonen kniper). Allt annat är godkänt i älgens rigg 2026-12-23.
@@ -128,10 +129,18 @@ Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → 
 
 **Skillnader mot animatiken:**
 
-- **3:52** (231,9 s) i stället för 3:41. Sju rader är längre så att rörelsen hinner klart (`scener/papperet/andra.mjs`): 01 (går in) 6,5 s, 06s (går till äpplet) 6,8 s, 07 5,6 s, 10s (klappar magen) 6,4 s, 21s (hoppar av kanan) 7,7 s, 25s (går till sandlådan) 7,1 s, 39 (går och blir trött) 5,6 s med Malin 2,5 s in.
-- Platserna ligger 1000 px längre isär, så att nästa sak inte syns medan älgen går.
+- **3:53** (233,0 s) i stället för 3:41. Sju rader är längre så att rörelsen hinner klart (`scener/papperet/andra.mjs`): 01 (går in) 6,5 s, 06s (går till äpplet) 6,8 s, 07 5,6 s, 10s (klappar magen och går till stegen) 7,5 s, 21s (hoppar av kanan) 7,7 s, 25s (går till sandlådan) 7,1 s, 39 (går och blir trött) 5,6 s med Malin 2,5 s in.
+- Platserna ligger så långt isär att nästa sak inte syns i förväg, men äpplet, kanan och gungan så nära varandra att älgen kan gå hela vägen (`window.S` i `index.html`).
 - Älgen äter upp hela äpplet (tre tuggor), sandlådan och sandhögarna står kvar, älgen står bredvid lådan och gräver i den efter ett klipp, kaninen hoppar i takt med älgen.
 - Stegen och hoppens ljud räknas ur rörelsen (foten i marken), övriga ljud är animatikens.
+
+**Efter Sannas feedback på förhandsvisningen 13:23 (2026-12-24):**
+
+- **0:49 och 1:33, *"more seamless transition"*:** inga klipp där längre. Älgen går hela vägen från äpplet till stegen (rad 10s) och från kanan till gungan (rad 21s), och kameran glider med. Klippen till sandlådan (rad 25s) och till slutet (rad 38) är kvar.
+- **1:16, *"angle body a bit more so they better match feet"*:** kroppen lutar 13° bakåt nere på kanan, så att den följer benen som pekar framåt (`BAK` i `alg.js`).
+- **2:02, *"lower sandlådam make new one flow"*:** ny låg sandlåda ur Google Flow (`assets/rekvisita/sandlada/cut/sandlada-lag.png`), en bräda hög och sedd lite uppifrån. Sandens yta ligger 164 px över marken i stället för 315 (`window.SANDY`), och älgen står fritt bredvid lådans hörn.
+- **3:18, *"better position legs sleeping, maybe sleep on big pillow"*:** älgen hoppar upp på en stor blå golvkudde (ny sak, `rekvisita/golvkudde`), sätter sig och lägger sig på sidan med benen vilande mot kudden (`sover`, `sovY`, `LIGGBEN` i `alg.js`). Märket *sover* är nytaget ur scenen, med kudden.
+- **Musiken** höjd, se *Musik* överst.
 
 ## Avvikelser från receptet
 
@@ -140,7 +149,7 @@ Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → 
 
 ## Längden
 
-**Scenen (grind 6) är 3:52** (231,9 s), se *Scenen*. Animatiken var **3:41** (220,9 s) före prenumerera-kortet och outrot, räknat ur de 59 röstfilerna (80,2 s tal) och pauserna i animatiken: början 12,2 s, går 16,7 s, äter 17,4 s, klättrar 18,4 s, åker 23,5 s, gungar 18,4 s, gräver 28,7 s, hoppar 19,4 s, gäspar 14,0 s, sover 20,4 s, arket 26,3 s, hej då 5,4 s. Uppskattningen före inspelningen var ca 3:40.
+**Scenen (grind 6) är 3:53** (233,0 s), se *Scenen*. Animatiken var **3:41** (220,9 s) före prenumerera-kortet och outrot, räknat ur de 59 röstfilerna (80,2 s tal) och pauserna i animatiken: början 12,2 s, går 16,7 s, äter 17,4 s, klättrar 18,4 s, åker 23,5 s, gungar 18,4 s, gräver 28,7 s, hoppar 19,4 s, gäspar 14,0 s, sover 20,4 s, arket 26,3 s, hej då 5,4 s. Uppskattningen före inspelningen var ca 3:40.
 
 ## Gissa, lära, lugnt
 

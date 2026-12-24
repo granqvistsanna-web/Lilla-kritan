@@ -3,16 +3,17 @@
 //! ritningen i kanin.rs.
 //!   kanin(t, kam): en bildruta (window.data), kam = älgens kamera · hogar(): sandhögarnas rutor (VARLD)
 //! Testet längst ner jämför allt med JS-scenens tal i data/ (exportera.mjs).
-use crate::rader::{HOPP37, S, rad, rad_vid};
+use crate::rader::{HOPP37, S, SANDY, rad, rad_vid};
 use crate::video::{Kam, Kanin};
 use kritan::rigg::{Ansikte, Pose, Rigg, in_ut, kl, liv, mix, mjuk, puls};
 use std::{f64::consts::PI, sync::LazyLock};
 
 type Fp = (Ansikte, Pose);
 static R: LazyLock<Rigg> = LazyLock::new(Rigg::kanel_sidan);
-const LADAN: [f64; 2] = [S.sand + 180., 585.];     // i sandlådan
+const LADAN: [f64; 2] = [S.sand + 180., SANDY];     // i sandlådan
 const BREDVID: [f64; 2] = [S.sand + 1890., 900.];  // bredvid den (hoppen)
 const HOGX: f64 = S.sand - 385.;                   // älgens hög
+const HOGY: f64 = SANDY + 43.;                     // högarnas underkant: strax framför fötterna
 
 fn e(x: f64, a: f64, b: f64) -> f64 { mjuk((x - a) / (b - a)) }
 fn stund(x: f64, a: f64, b: f64, d: f64) -> f64 { e(x, a, a + d) * (1. - e(x, b - d, b)) }
@@ -81,7 +82,7 @@ fn lage(id: &str, s: f64, t: f64) -> Option<Lage> {
 fn korn_l(k: f64) -> Vec<[f64; 4]> {
     if k <= 0. || k >= 1. { return vec![]; }
     (0..9).map(|i| { let i = i as f64; let (a, r) = (-0.3 - i * 0.28, 95. * (0.5 + ((i * 0.618) % 1.) * 0.7) * (0.35 + 0.65 * k));
-        [S.sand + 410. + a.cos() * r * 1.3, 470. + a.sin() * r + 120. * k * k, 7. + (i % 3.) * 3., 1. - k * k * k] }).collect()
+        [S.sand + 410. + a.cos() * r * 1.3, SANDY - 115. + a.sin() * r + 120. * k * k, 7. + (i % 3.) * 3., 1. - k * k * k] }).collect()
 }
 /// window.data(t, k): kaninen i filmens sekund t, k = älgens kamera (alg(t).kam)
 pub fn kanin(t: f64, kam: &Kam) -> Kanin {
@@ -91,7 +92,7 @@ pub fn kanin(t: f64, kam: &Kam) -> Kanin {
     let h2 = 0.6 * tippar("32") + 0.4 * tippar("33");
     let mut ut = Kanin {
         tr: Some(format!("translate(960 1000) scale(0.7) translate(-512 {})", -R.fotter)),
-        hog2: (h2 > 0.).then(|| format!("translate({HOGX} 628) scale({h2:.3}) translate({} -628)", -HOGX)),
+        hog2: (h2 > 0.).then(|| format!("translate({HOGX} {HOGY}) scale({h2:.3}) translate({} {})", -HOGX, -HOGY)),
         boil: [2.5 / kam.z, (t * 6.).floor() % 50. + 1.],
         ..Default::default()
     };
@@ -112,7 +113,7 @@ pub fn kanin(t: f64, kam: &Kam) -> Kanin {
 }
 /// sandhögarna [x, y, bredd, höjd]: kaninens (hog1) och älgens (hog2)
 pub fn hogar() -> ([f64; 4], [f64; 4]) {
-    let hog = |x: f64, w: f64| [x - w / 2., 628. - w * 0.24, w, w * 0.24];
+    let hog = |x: f64, w: f64| [x - w / 2., HOGY - w * 0.24, w, w * 0.24];
     (hog(S.sand + 210., 520.), hog(HOGX, 620.))
 }
 

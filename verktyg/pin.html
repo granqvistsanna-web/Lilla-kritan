@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinterest-pins</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=block">
+<style>
+  body { margin:0; background:#e9e9e9; font:500 13px system-ui, sans-serif; color:#555; }
+  main { padding:20px; }
+  h2 { font:500 12px system-ui; text-transform:uppercase; letter-spacing:.06em; margin:26px 0 10px; }
+  .rad { display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start; }
+  svg { display:block; background:#fff; }
+  .stor svg { width:340px; height:510px; border-radius:18px; }
+  .mobil { width:390px; padding:8px; background:#fff; border-radius:24px; gap:8px; }
+  .mobil svg { width:183px; height:274px; border-radius:16px; }
+  body.en-bild main { padding:0; } body.en-bild h2 { display:none; } body.en-bild svg { width:100vw; height:100vh; border-radius:0; }
+</style>
+</head>
+<body>
+<!-- Pinterest-pins för Tiny Crayon TV (produktion/youtube/kanal-en/pinterest-plan.md). Mallen ritas av miniatyr.pin i miniatyr.js.
+     Öppna från repots rot (python3 -m http.server) på /verktyg/pin.html: alla stort och som i telefonens flöde (två kolumner).
+     En enda pin för render: ?id=01 (verktyg/pin-render.mjs). Numren är planens. -->
+<main id="ut"></main>
+<script src="miniatyr.js"></script>
+<script>
+// bild: hjältebilden utan text (1280×720). hjalte: [skala, x i bilden som hamnar mitt i pinnen, y för bildens överkant].
+// etikett: högst ca 16 tecken, annars går den inte att läsa i telefonen. titel: två rader, förälderns sökord. cirkel: videons längd.
+const PINS = [
+  { id:'01', bild:'produktion/youtube/mix/abc-a-h-en/thumbnail/miniatyr-utan-text.png', hjalte:[1.27, 902, 0], farg:'#2FA3DC',
+    etikett:'Letters A to H', titel:['Learn the','ABC'], cirkel:['36','min'] },
+  { id:'10', bild:'avsnitt/055-raven-borstar-tanderna/thumbnail/miniatyr-utan-text.png', hjalte:[1.3, 770, 0], farg:'#7B2CBD',
+    etikett:'A little story', titel:['Brushing','Teeth'], cirkel:['4','min'] },
+  { id:'16', bild:'avsnitt/020-grisen-badar/thumbnail/miniatyr-utan-text.png', hjalte:[1.5, 700, 0], farg:'#F28D3C',
+    etikett:'Slow paced', titel:['12 Little','Stories'], cirkel:['55','min'] },
+];
+const NS = 'http://www.w3.org/2000/svg', bara = new URLSearchParams(location.search).get('id'), ut = document.getElementById('ut');
+async function rad(klass, rubrik) {
+  ut.insertAdjacentHTML('beforeend', `<h2>${rubrik}</h2><div class="rad ${klass}"></div>`);
+  for (const p of PINS.filter(p => !bara || p.id === bara)) {
+    const svg = ut.lastElementChild.appendChild(document.createElementNS(NS, 'svg'));
+    svg.setAttribute('viewBox', '0 0 1000 1500');
+    await miniatyr.pin(svg, { ...p, bild: '../' + p.bild });
+  }
+}
+(async () => {
+  if (bara) document.body.classList.add('en-bild');
+  await rad('stor', 'Pins');
+  if (!bara) await rad('mobil', 'I telefonens flöde');
+  document.body.dataset.klar = 1;
+})();
+</script>
+</body>
+</html>

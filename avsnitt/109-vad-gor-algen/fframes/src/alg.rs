@@ -3,7 +3,7 @@
 //! varandra. Det som är lika för alla figurer (steg, vila, satt, vinka, liv …) ligger i kritan::rigg.
 //!   alg(t): en bildruta (window.data) · varld(): världens fasta delar (VARLD) · ljud(): röst och effekter (index.html window.LJUD)
 //! Testet längst ner jämför allt med JS-scenens tal i data/ (exportera.mjs).
-use crate::rader::{self, LANGD, RADER, S, rad, rad_vid};
+use crate::rader::{self, LANGD, RADER, S, SANDY, rad, rad_vid};
 use crate::video::{Alg, Bit, Kam, Varld};
 use kritan::ella::{Ansikte, FOTTER, Pose};
 use kritan::rigg::{self, Rigg, StegTal, in_ut, kl, liv, mix, mix2, mjuk, puls};
@@ -217,7 +217,10 @@ fn klattra_upp(mut f: Ansikte, mut p: Pose, tl: f64) -> Fp {
 }
 /// rutschBen(lut) → [ben, benX, benY]: sittande ben, båda klövarna framåt nerför backen (sittBen, R 226)
 fn rutsch_ben(lut: f64) -> [[f64; 2]; 3] {
-    let v = [-46. + 0.0072 * lut * lut, 67. - 0.13 * lut];
+    sitt_ben([-46. + 0.0072 * lut * lut, 67. - 0.13 * lut])
+}
+/// sittBen(v, h) → [ben, benX, benY]
+fn sitt_ben(v: [f64; 2]) -> [[f64; 2]; 3] {
     let ut = v.map(|g| 78. - 226. * g.to_radians().sin());
     [v, [ut[0], -ut[1]], v.map(|g| -240. + 226. * g.to_radians().cos())]
 }
@@ -348,10 +351,9 @@ fn med_svans(rorelse: fn(f64) -> Fp, t: f64) -> Fp {
 
 // ==== alg.js ====
 const K: f64 = 1.5;                               // rutschkanans skala i världen
-const SANDY: f64 = 585.;
 const STEGE: f64 = S.kana + (START - 960.) * K;   // stegens mitt i världen
-const PLATS_KANA: &str = "translate(7400 900) scale(1.5) translate(-960 -1045)";
-const PLATS_GUNGA: &str = "translate(11200 900) translate(-960 -1000)";
+const PLATS_KANA: &str = "translate(5900 900) scale(1.5) translate(-960 -1045)";
+const PLATS_GUNGA: &str = "translate(8500 900) translate(-960 -1000)";
 const Q: f64 = 0.86;
 static GPL: LazyLock<String> = LazyLock::new(|| format!("translate({} {}) scale({Q})", 960. - 906. * Q, 1000. - 1175. * Q));
 fn plats(fig: &str, x: f64, y: f64) -> String {
@@ -368,7 +370,7 @@ fn plats(fig: &str, x: f64, y: f64) -> String {
 /// VARLD: marklinjens bitar och sakernas platser. Kaninens högar (hog1, hog2) kommer ur kanin.js och är tomma här.
 pub fn varld() -> Varld {
     let slump = |n: f64| { let x = (n * 127.1).sin() * 43758.5; x - x.floor() };
-    let utom = [(S.kana, 1250.), (S.gunga, 800.), (S.sand, 700.)];   // UTOM: inga tuvor bakom sakerna
+    let utom = [(S.kana - 1250., S.kana + 1250.), (S.gunga - 800., S.gunga + 800.), (S.sand - 880., S.sand + 860.)];   // UTOM: inga tuvor bakom sakerna
     // markBit(x0): marklinjen och tuvorna i en bit på 1920 px
     let mark_bit = |x0: f64| {
         let mut d = vec![(0..=32).map(|i| { let x = x0 + 60. * i as f64; format!("{}{x} {:.1}", if i > 0 { "L" } else { "M" }, MARK + 4. * (slump(x) - 0.5)) }).collect::<String>()];
@@ -376,21 +378,24 @@ pub fn varld() -> Varld {
         while i * 430. < x0 + 2350. {
             let (x, k) = (i * 430. + 170. * slump(i + 3.), 0.8 + 0.5 * slump(i + 9.));
             i += 1.;
-            if x < x0 || x >= x0 + 1920. || utom.iter().any(|(m, b)| (x - m).abs() < *b) { continue; }
+            if x < x0 || x >= x0 + 1920. || utom.iter().any(|&(a, b)| x > a && x < b) { continue; }
             for (dx, h) in [(-26., 36.), (-9., 52.), (9., 52.), (27., 36.)] {
                 d.push(format!("M{} {MARK} Q{} {} {} {}", x + dx * 0.5 * k, x + dx * 0.6 * k, MARK - 24. * k, x + dx * 1.25 * k, MARK - h * k));
             }
         }
         Bit { x: x0, d }
     };
-    const LADA: f64 = 1.42;
+    const LADW: f64 = 1640.;
+    const LADX: f64 = S.sand - 10.;
+    const KUDDE: f64 = 900.;   // den stora kudden älgen sover på
     const AS: f64 = 0.19 * 0.75;
     Varld {
         mark: (-2..).map(|i| i as f64 * 1920.).take_while(|&x| x < S.slut + 1920.).map(mark_bit).collect(),
         kana: PLATS_KANA.into(), gunga: PLATS_GUNGA.into(), gpl: GPL.clone(),
         halva: format!("translate({} {}) scale({} {})", L.x + L.bredd * L.k, L.golv - L.fot * L.k, -L.k, L.k), w: L.w,
         apple: [S.apple + 271. - 729. * AS / 2., MARK + 30. * AS - 836. * AS, 729. * AS, 836. * AS],
-        lada: [S.sand - 512. * LADA, 912. + (1024. - 696.) * LADA - 1024. * LADA, 1024. * LADA, 1024. * LADA],
+        lada: [LADX - LADW / 2., 912. - 640. * LADW / 1858., LADW, LADW * 658. / 1858.],
+        kudde: [S.slut - 20. - KUDDE / 2., MARK + 6. - KUDDE * 681. / 1763., KUDDE, KUDDE * 681. / 1763.],
         ..Default::default()
     }
 }
@@ -484,6 +489,8 @@ fn kmitt(t: f64) -> [f64; 2] {
     let [dx, dy, _] = flytt(t);
     [S.kana + (START + dx - 960.) * K, MARK + (-L.s * (golv + L.r) + dy) * K]
 }
+/// BAK(T): sitter nere på kanan, kroppen lutar bakåt
+fn bak(t: f64) -> f64 { -13. * e(t, SLUT - 0.3, SLUT + 0.3) * (1. - e(t, RES, RES + 0.35)) }
 /// medel: mjuk kamera, medel av platsen 0,7 s före och efter
 fn medel(plats: impl Fn(f64) -> [f64; 2], s: f64, lo: f64, hi: f64) -> [f64; 2] {
     (0..15).fold([0.; 2], |m, i| { let q = plats(kl(lo, hi, s + (i as f64 - 7.) * 0.1)); [m[0] + q[0] / 15., m[1] + q[1] / 15.] })
@@ -496,7 +503,7 @@ fn g_styrka(t: f64) -> f64 { let g0 = T0("22"); let (a, h, ner) = (t - g0, T0("2
     mix(mix(0.45, 0.6, e(a, 0., 3.)), 1., e(a, h - 0.2, h + 1.5)) * (1. - e(a, ner + 0.1, ner + 2.9)) }
 fn g_vn(t: f64) -> f64 { -g_styrka(t) * (2. * PI * (t - T0("22")) / G.t + 0.6).sin() }
 fn gung(t: f64, kam: Kam, fx: impl FnOnce(Ansikte) -> Ansikte) -> Lage { let vn = g_vn(t); let (f, p) = gung_pose(vn, g_styrka(t), t); Lage { fig: "gunga", vn, fp: Some((fx(f), p)), kam, ..Default::default() } }
-const VID: f64 = S.sand - 960.;
+const VID: f64 = S.sand - 1040.;
 /// gravT: två tag med spaden, ett per rad (32 och 33)
 fn grav_t(t: f64) -> f64 { let (a, d1, d2) = (t - T0("32"), D("32"), D("33")); if a < d1 { 4.4 * a / d1 } else if a < d1 + d2 { 4.4 + 4.39 * (a - d1) / d2 } else { 8.79 } }
 const HX: f64 = S.sand + 1250.;                    // hoppen bredvid sandlådan
@@ -518,13 +525,24 @@ fn handen() -> Pose {
     p
 }
 /// sover(t): lägger sig 0,3 s in i rad 43 och ligger sedan och andas till filmens slut
-fn sover(t: f64) -> Fp { lagga_sig(&somn(1.), &P0, t - (T0("43") + 0.3)) }
+fn sover(t: f64) -> Fp {
+    const LIGGV: f64 = 0.84;
+    let (f, mut p) = lagga_sig(&somn(1.), &P0, t - (T0("43") + 0.3));
+    let k = p.ligg / -90.;
+    let [ben, ben_x, ben_y] = sitt_ben([58., -22.]);   // LIGGBEN: benen vilar mot kudden
+    p.ligg *= LIGGV; p.ben_x = mix2(p.ben_x, ben_x, k); p.bas.ben = mix2(p.bas.ben, ben, k); p.bas.ben_y = mix2(p.bas.ben_y, ben_y, k);
+    (f, p)
+}
+/// sovY(t): ett litet hopp upp på kudden (KUDDLYFT 132), sedan sätter den sig
+fn sov_y(t: f64) -> f64 { let k = e(t - (T0("43") + 0.3), 0.15, 0.75); MARK - 132. * k - 46. * (PI * k).sin() }
+/// en bildruta med den sovande älgen
+fn sov(t: f64, fp: Fp, kam: Kam) -> Lage { Lage { y: Some(sov_y(t)), ..fri(S.slut, fp, kam) } }
 fn ata3(tl: f64) -> Fp { let (f, p) = ata_del(tl, 2.); (Ansikte { armar: NEU, ..f }, p) }   // ATA3: tredje tuggan
 const UPP_ARK: f64 = 1500.;
 fn ark_kam(k: f64) -> Kam { let h = kam(S.slut, HEL, 930.); Kam { y: h.y - UPP_ARK * k, ark: Some(k), ..h } }   // arket: kameran glider upp till tomt papper
 /// SOVMITT: den sovande älgens mitt i världen (kameran i rad 44, 45 och 47). alg.js mäter den i webbläsaren (.kropp getBoundingClientRect i
 /// sover(SOV0 + 8)); talen är lästa ur data/lagen.json: rad 44:s kamera är [x, y − 60]. Ändras sovställningen: läs av dem igen.
-const SOVMITT: [f64; 2] = [18381.3447, 736.919];
+const SOVMITT: [f64; 2] = [15678.3047, 591.0371];
 
 /// gungande fniss: kroppen skakar lite (0,014 × sin 3 Hz)
 fn fniss(p: &mut Pose, s: f64, k: f64) { p.bas.strack += 0.014 * (2. * PI * 3. * s).sin() * k; }
@@ -538,7 +556,7 @@ fn lage(t: f64) -> (&'static str, Lage) {
     let x05 = x04 + W * D("05");
     let x06 = x05 + 82. * D("06");
     let (gh, gm, gn) = (|| kxy(S.gunga + 200., 420., 0.92), || kxy(S.gunga, 420., 0.92), || kxy(S.gunga - 10., 500., 1.2));
-    let (sh, sn, sb, sv) = (|| kam(S.sand, 0.8, 960.), || kxy(S.sand + 180., 420., 1.2), || kxy(S.sand - 30., 440., 0.95), || kam(S.sand - 330., 0.78, 960.));
+    let (sh, sn, sb, sv) = (|| kam(S.sand, 0.8, 960.), || kxy(S.sand + 180., SANDY - 165., 1.2), || kxy(S.sand - 30., SANDY - 145., 0.95), || kam(S.sand - 330., 0.78, 960.));
     let hk = || kam(S.sand + 1550., 0.82, 960.);
     let hopp = |t: f64, kam: Kam| Lage { hopp: true, ..fri(HX, ror(gladhopp, t), kam) };
     let spade = |g: f64, kam: Kam| Lage { fig: "spade", fp: Some(ror(grava, g)), kam, ..Default::default() };
@@ -564,13 +582,14 @@ fn lage(t: f64) -> (&'static str, Lage) {
         "08" => apple(ror(apple_slinga, 6.4 + 1.4 * s / d), kam(S.apple + 60., 0.95, 930.)),
         "09" => apple(ror(apple_slinga, 8.85 + s), kxy(S.apple, 500., 2.)),   // närbild, andra tuggan vid 0,4 s
         "10" => apple(ata3(s), kam1(S.apple)),                                // resten av äpplet
-        "10s" => { let s0 = 3.1;   // klappar magen, ser rutschkanan; klipp: går fram till stegen
+        "10s" => { let s0 = 3.1;   // klappar magen, ser rutschkanan och går hela vägen fram till stegen, utan klipp
             if s < s0 {
                 let bett = |(f, p): Fp| (f, Pose { sak_bett: 3., ..p });
                 let (f, mut p) = bl(bl(ata3(D("10")), bett(star("mallig", "magen", 0., None)), e(s, 0., 0.5)), bett(star("glad", "neutral", -0.55, Some([-12., 1.]))), e(s, 2.1, 2.5));   // speglad figur: − är höger i bild
                 p.bas.strack += 0.012 * (2. * PI * 1.6 * s).sin() * stund(s, 0.5, 2.0, 0.3);
-                apple((blinka(f, t), p), kam1(S.apple + 150. * e(s, 2.1, 3.0)))
-            } else { let g = ga(s - s0, STEGE - 900., STEGE, d - s0, 0., 0.5); Lage { klipp: true, kam: kam1(g.x + mix(420., 250., e(s - s0, 0., d - s0))), ..g } } }
+                apple((blinka(f, t), p), kam1(S.apple + 420. * e(s, 2.1, 3.0)))
+            } else { let mut g = ga_o(s - s0, S.apple, STEGE, d - s0, 0.4, 0.5, 140., 1.); g.fp = g.fp.map(|fp| bl(ser(), fp, e(s - s0, 0., 0.3)));
+                Lage { kam: kam1(g.x + mix(420., 250., e(s - s0, 0., d - s0))), ..g } } }
         // 3 klättrar: en pinne i taget (T 0,6 + 1,1 k), stannar på pinne 2
         "11" => { let tf = |u| lin(u, &[(0., 0.25), (0.4, 0.6), (1.5, 1.7), (1.9, 1.7), (3.0, 2.8), (99., 2.8)]);
             Lage { klipp: s >= 1.7, ..kana(tf(s), if s < 1.7 { kh() } else { kfolj(s, d, tf, 0.95, 220., 0.) }, som) } }
@@ -593,12 +612,15 @@ fn lage(t: f64) -> (&'static str, Lage) {
         "20" => { let [x, y] = kland(); Lage { y: Some(mix(y, MARK, e(s, 1.5, 2.3))), kam: kh(), ..ga(s - 1.5, x, x - W * (d - 1.7), d - 1.5, 0.4, 0.) } }
         "21" => { let tf = |u| lin(u, &[(0., 8.3), (0.4, 8.7), (2.9, 11.2), (3.3, 11.6), (99., 11.6)]);   // klipp: toppen, en gång till
             kana(tf(s), kfolj(s, d, tf, 1., 120., 0.), |f, p| (byt(f, "jatteglad", e(s, 2.95, 3.1)), p)) }
-        "21s" => { let (s1, s2, s3) = (1.5, 3.3, 4.4);   // reser sig och hoppar av, glada hoppet, ser gungan; klipp: går dit
-            if s >= s3 { let g = ga(s - s3, S.gunga - 1950., S.gunga - 1050., d - s3, 0., 0.5); Lage { klipp: true, kam: kam(g.x + mix(560., 380., e(s - s3, 0., d - s3)), 0.92, 930.), ..g } }
+        "21s" => { let (s1, s2, s3) = (1.5, 3.3, 4.4);   // reser sig och hoppar av, glada hoppet, ser gungan och går dit, utan klipp
+            if s >= s3 { let mut g = ga(s - s3, kland()[0], S.gunga - 1050., d - s3, 0.4, 0.5); g.fp = g.fp.map(|fp| bl(ser(), fp, e(s - s3, 0., 0.3)));
+                Lage { kam: kam(g.x + mix(500., 380., e(s - s3, 0., d - s3)), 0.92, 930.), ..g } }
             else {
                 let [x, y] = kland();
                 let [cx, cy] = medel(|u| if u < s1 { kmitt(11.6 + u) } else { [x, MARK - L.s * L.r * K] }, s, 0., s3);
-                let k = kxy(cx + 120., mix(cy, MARK - 390., e(s, 0.6, 2.0)), 1.);
+                let ser_k = e(s, s2 + 0.1, s3);
+                let z = mix(1., 0.92, ser_k);
+                let k = kxy(cx + mix(120., 500., ser_k), mix(cy, MARK - 390. / z, e(s, 0.6, 2.0)), z);
                 if s < s1 { kana(11.6 + s, k, som) }
                 else { Lage { y: Some(mix(y, MARK, e(s, s1, s1 + 0.8))), hopp: true, ..fri(x, bl(ror(gladhopp, 0.25 + s - s1), ser(), e(s, s2, s2 + 0.35)), k) } }
             } }
@@ -618,7 +640,7 @@ fn lage(t: f64) -> (&'static str, Lage) {
         "29" if s < 2.17 => fri(VID, lev(till(), t), sn()),   // klipp ut: älgen fnissar med händerna på magen
         "29" => { let mut fp = star("fnissig", "magen", 0.3, None); fniss(&mut fp.1, s, 1.); Lage { klipp: true, ..fri(VID, fp, sv()) } }
         "30" => fri(VID, lev(till(), t), kam(S.sand - 130., 0.8, 960.)),   // lite åt vänster, så att älgen får plats
-        "31" => fri(VID, lev(till(), t), kxy(S.sand + 300., 470., 2.)),
+        "31" => fri(VID, lev(till(), t), kxy(S.sand + 300., SANDY - 115., 2.)),
         "32" => spade(grav_t(t), sb()),
         "33" => spade(grav_t(t), sh()),
         "33s" => { let (mut l, k) = (spade(8.79, sb()), e(s, 0.15, 0.3));   // tittar på kaninen och ler
@@ -643,16 +665,16 @@ fn lage(t: f64) -> (&'static str, Lage) {
         "41" => fri(S.slut, gasp_fp((Ansikte { armar: NEU, ..blinka(somn(1.), t) }, handen()), gasp(s, 1.2, 2.6)), kxy(S.slut, 490., 1.9)),   // närbild, handen framför mulen
         "42" => fri(S.slut, bl((blinka(somn(1.), t), p0()), (blinka(somn(1.), t), pose("huka")), e(s, 0.2, 1.5)), kam1(S.slut)),   // sjunker ihop lite
         // 9 sover
-        "43" => fri(S.slut, bl((somn(1.), pose("huka")), sover(t), e(s, 0., 0.5)), kam1(S.slut)),
-        "44" => fri(S.slut, sover(t), kxy(SOVMITT[0], SOVMITT[1] - 60., 1.2)),
+        "43" => sov(t, bl((somn(1.), pose("huka")), sover(t), e(s, 0., 0.5)), kam1(S.slut)),
+        "44" => sov(t, sover(t), kxy(SOVMITT[0], SOVMITT[1] - 60., 1.2)),
         "45" => { let ((f, mut p), r) = (sover(t), puls(s, 0.9, 1.3)); p.bas.oron[0] += 14. * r; p.bas.oron[1] -= 4. * r;   // ett öra rycker
-            fri(S.slut, (f, p), kxy(SOVMITT[0], SOVMITT[1] - 60., 1.2)) }
-        "46" => fri(S.slut, sover(t), kam1(S.slut)),
-        "47" => fri(S.slut, sover(t), kxy(SOVMITT[0] - 130., SOVMITT[1], 1.8)),
-        "48" => fri(S.slut, sover(t), kam(S.slut, HEL, 930.)),
-        "49" => fri(S.slut, sover(t), ark_kam(e(s, 0., 0.9))),
-        "59" => fri(S.slut, sover(t), ark_kam(1. - e(s, 0.2, 1.9))),
-        _ => fri(S.slut, sover(t), ark_kam(1.)),   // rad 50–58: arket
+            sov(t, (f, p), kxy(SOVMITT[0], SOVMITT[1] - 60., 1.2)) }
+        "46" => sov(t, sover(t), kam1(S.slut)),
+        "47" => sov(t, sover(t), kxy(SOVMITT[0] - 130., SOVMITT[1], 1.8)),
+        "48" => sov(t, sover(t), kam(S.slut, HEL, 930.)),
+        "49" => sov(t, sover(t), ark_kam(e(s, 0., 0.9))),
+        "59" => sov(t, sover(t), ark_kam(1. - e(s, 0.2, 1.9))),
+        _ => sov(t, sover(t), ark_kam(1.)),   // rad 50–58: arket
     };
     (&r.id, l)
 }
@@ -674,7 +696,7 @@ pub fn alg(t: f64) -> Alg {
         let p = Pose { bas: liv(&f, &p.bas, t), ..p };
         ut.tr = Some(match st.fig {
             "kana" => { let [dx, dy, v] = flytt(st.tk);
-                format!("translate({dx} {dy}) rotate({v} {START} {}) translate({START} {}) scale({}) translate(-512 {})", L.golv - L.s * (p.golv[0] + L.r), L.golv, L.s, -FOTTER) }
+                format!("translate({dx} {dy}) rotate({} {START} {}) translate({START} {}) scale({}) translate(-512 {})", v + bak(st.tk), L.golv - L.s * (p.golv[0] + L.r), L.golv, L.s, -FOTTER) }
             "gunga" => { let (k, y) = gl(st.vn); format!("{} translate({} {}) scale({}) translate(-512 {})", *GPL, G.x, y + 6., G.s * k, -G.bas) }
             _ => format!("translate(960 1000) scale(0.75) translate(-512 {})", -FOTTER),
         });

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Figurprovet: JS-facit</title>
+<!-- En v2-figurs rigg i JS (?figur=<mapp>), i samma #kort som 102:s (viewBox −420 −560 1864 1860) och figurKort med kanten 3.
+     facit.mjs ritar fallen här, src/main.rs i Rust, jamfor.py jämför. Fallen är desamma för alla figurer: varje uttryck, varje pose,
+     blinkningen, riktningsposen och rörelserna ur ROR (klappa, hoppa, ga, dansa, nicka, skaka) vid några tider. -->
+<style>#kort { position: absolute; left: -99999px; top: 0; visibility: hidden; }</style></head>
+<body>
+<svg id="kort" xmlns="http://www.w3.org/2000/svg" viewBox="-420 -560 1864 1860" width="1864" height="1860">
+  <defs id="defs">
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-700" y="-760" width="2500" height="2200">
+      <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
+      <feDisplacementMap id="boilStyrka" in="SourceGraphic" scale="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#boil)"><g id="figurer"></g></g>
+</svg>
+<script src="/verktyg/blinka.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script type="module">
+const $ = id => document.getElementById(id), MAPP = new URLSearchParams(location.search).get('figur');
+const L = await v2rigg(MAPP), G = L.figur(512, L.FOTTER, 1, $('figurer'));
+G.querySelector('.skugga')?.setAttribute('display', 'none');
+// bilderna figuren använder (facit.mjs länkar dem till media/<mapp>/), sedan inbakade så att SVG:n går att rita på en duk
+window.bilder = [...new Set([...$('kort').querySelectorAll('image')].map(im => new URL(im.getAttribute('href'), location.href).pathname))];
+const dataUrl = async src => { const b = await (await fetch(src)).blob(); return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); };
+await Promise.all([...$('kort').querySelectorAll('image')].map(async im => im.setAttribute('href', await dataUrl(im.getAttribute('href')))));
+window.kant.lagg(G); const kantF = $('defs').lastElementChild;
+const P = o => ({ ...L.POSE0, ...o }), pose = n => { const { namn, ...q } = L.POSER[n]; return q; }, U = n => L.param(n);
+const GLAD = L.UTTRYCK.glad ? U('glad') : { ...L.NEUTRAL };
+// det som Rust-modulerna utelämnar (v2/mod.rs): ett fall som använder något av det räknas för sig i jamfor.py
+const UTANFOR = ['tand', 'tander', 'tandNere', 'glimt', 'tar', 'tunga', 'ligg', 'liggSk', 'golv', 'borste', 'skum', 'rack', 'sakFri', 'sakMun', 'sakBett', 'sakPa', 'hall',
+  'jacka', 'troja', 'stovlar', 'sovbild', 'steto', 'lampa', 'jord', 'kast', 'hog'];
+const annat = (v, v0) => v !== undefined && JSON.stringify(v) !== JSON.stringify(v0);   // nyckeln har lämnat sitt vilovärde
+const FALL = [];
+for (const n of Object.keys(L.UTTRYCK)) FALL.push(['u-' + n, U(n), P()]);
+for (const n of Object.keys(L.POSER)) FALL.push(['p-' + n, GLAD, P(pose(n))]);
+FALL.push(['blink', { ...GLAD, lock: [0.7, 0.4] }, P({ armar: [30, 30] })], ['oron', GLAD, P({ oron: [18, 18] })],
+  ['rikt-v', GLAD, P({ rikt: -0.35 })], ['rikt-h', GLAD, P({ rikt: 0.35 })], ['rikt-v-bada', GLAD, P({ rikt: -1, bada: 1 })], ['rikt-h-bada', GLAD, P({ rikt: 1, bada: 1 })],
+  ['rikt-halv', GLAD, P({ rikt: 0.6, bada: 0.5, upp: 0.5 })], ['x-lyft-boj', GLAD, P({ lyft: -60, x: 40, boj: -4.5, luta: -1.5, ben: [10, 10], benY: [-20, -30], upp: 0.5 })]);
+for (const n of ['klappa', 'hoppa', 'ga', 'dansa', 'nicka', 'skaka']) for (const t of [0.35, 1.1, 1.75, 2.6]) {
+  try { const [f, p] = L.ROR[n](t); FALL.push([`r-${n}-${t}`, { ...L.NEUTRAL, ...f, armar: L.NEUTRAL.armar }, P(p)]); } catch (e) { if (t === 0.35) console.log('ingen rörelse', n, e.message); } }
+window.fall = FALL.map(([n, f, p]) => ({ n, f, p, utanfor: UTANFOR.filter(k => annat(f[k], L.NEUTRAL[k]) || annat(p[k], L.POSE0[k])) }));
+window.blink = +(MAPP && (await (await fetch(`/assets/karaktarer/${MAPP}/premium/uttryck.html`)).text()).match(/skapaBlinka\((\d+)\)/)?.[1] || 62);
+window.rita = async (i, s) => {
+  const { f, p } = window.fall[i];
+  L.rita(G, f, p);
+  await 0;   // igelkottens kantkopior följer armen genom en MutationObserver, som körs först efter en mikrouppgift
+  $('brus').setAttribute('seed', 1); $('boilStyrka').setAttribute('scale', (2.5 / s).toFixed(3));
+  const ru = 3 / s;   // figurKorts kant 3
+  kantF.querySelector('feMorphology[result="d"]').setAttribute('radius', ru.toFixed(3));
+  kantF.querySelector('feDisplacementMap').setAttribute('scale', (0.35 * ru).toFixed(3));
+  const tu = kantF.querySelectorAll('feTurbulence'); tu[0].setAttribute('baseFrequency', (0.05 * s).toFixed(5)); tu[1].setAttribute('baseFrequency', (0.35 * s).toFixed(5));
+  kantF.setAttribute('filterUnits', 'userSpaceOnUse'); for (const [k, v] of [['x', -700], ['y', -760], ['width', 2500], ['height', 2200]]) kantF.setAttribute(k, v);
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString($('kort'))], { type: 'image/svg+xml' }));
+  const im = new Image(); im.src = url; await im.decode(); URL.revokeObjectURL(url);
+  const c = document.createElement('canvas'); c.width = 1864; c.height = 1860; c.getContext('2d').drawImage(im, 0, 0, 1864, 1860);
+  return c.toDataURL('image/png');
+};
+window.ready = true;
+</script>
+</body></html>

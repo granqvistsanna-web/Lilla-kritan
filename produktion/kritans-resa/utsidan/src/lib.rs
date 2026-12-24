@@ -214,6 +214,8 @@ impl VagenIn {
             use std::io::Write;
             if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(fil) { let _ = f.write_all(format!("{t:.4} {:.2} {:.2} {huvud:.3} {:.3}\n", mal[0], mal[1], -(nos as f64).to_degrees()).as_bytes()); }
         }
+        // NALLE_TABELL: Flow-nallen direkt på fönstrets plats. Under glidet ligger den framför ramen i stället (glider())
+        let flow = if glid() && t >= GLID[0] - 1e-3 { Svgr::empty() } else { kresa_savann::nalle_flow::i_rutan() };
         // ryggsäcken i det främre fönstret, botten under listen (den står på sätet)
         let (sh_, sw) = (0.046_f32, 0.046 * 645. / 721.);
         let sm_ = lok(vec3(FONSTER[SACK_F].0 - FONSTER[SACK_F].1 + 0.03, FONSTER_Y - FONSTER_HH - 0.006, Z_INNE));   // ryggsäckens fot, mitt
@@ -238,7 +240,7 @@ impl VagenIn {
             <ellipse cx={sm[0]} cy={sm[1] - ry * 0.2} rx={(sh[0] - sv[0]) / 2.} ry={ry} fill="#8A5A28" opacity={skugga} filter="url(#bussskugga)" />
             <image href={bild.href()} x="0" y="0" width="1920" height="1080" />
             // nallen och ryggsäcken syns bara genom hålet: klippta till öppningen i bussens mitt och i den närmaste sidan
-            <g clip-path="url(#hal-nara-n)"><g clip-path={if mask_n { "none" } else { "url(#hal-mitt-n)" }}><g transform={nalle_tr}>{nalle}</g></g></g>
+            <g clip-path="url(#hal-nara-n)"><g clip-path={if mask_n { "none" } else { "url(#hal-mitt-n)" }}><g transform={nalle_tr}>{nalle}</g></g>{flow}</g>
             <g clip-path="url(#hal-nara-s)"><g clip-path="url(#hal-mitt-s)">{Svgr::from(bak)}{sack()}</g></g>
         </g>)
     }
@@ -284,7 +286,8 @@ impl VagenIn {
             Ok(v @ ("svart" | "vitt")) => { let f = if v == "svart" { "#000" } else { "#FFF" };
                 if k.z < 0.1 { fframes::svgr!(<rect width="1920" height="1080" fill={f} />) }
                 else { fframes::svgr!(<g><clipPath id="hal-glid"><path d={self.hal(k, (Vec3::ZERO, Quat::IDENTITY), NALLE_F, B / 2. + LIST_UT)} /></clipPath><g clip-path="url(#hal-glid)"><rect width="1920" height="1080" fill={f} /></g></g>) } }
-            _ => Svgr::empty(),
+            // Flow-nallen på samma plats (NALLE_TABELL)
+            _ => { let n = kresa_savann::nalle_flow::i_rutan(); if k.z < 0.1 { n } else { fframes::svgr!(<g><clipPath id="hal-glid"><path d={self.hal(k, (Vec3::ZERO, Quat::IDENTITY), NALLE_F, B / 2. + LIST_UT)} /></clipPath><g clip-path="url(#hal-glid)">{n}</g></g>) } }
         };
         fframes::svgr!(<g>
             <g transform={bg_tr}>{self.bakgrund(ctx)}</g>

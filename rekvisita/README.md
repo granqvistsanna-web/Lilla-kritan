@@ -119,6 +119,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Bruna hästen | [hast-brun.md](hast-brun.md) | Shorts: gissa teckningen |
 | Mjölkglaset | [mjolkglas.md](mjolkglas.md) | Godnattsagorna, 022 |
 | Kudden | [kudde.md](kudde.md) | Godnattsagorna, Gissa teckningen (v2) |
+| Golvkudden | [golvkudde.md](golvkudde.md) | 109 Vad gör älgen? |
 | Pottan | [potta.md](potta.md) | Godnattsagorna |
 | Vällingflaskan | [vallingflaska.md](vallingflaska.md) | Godnattsagorna (lammets färd) |
 | Ullsäcken | [ullsack.md](ullsack.md) | 015 |
@@ -336,6 +337,11 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Flodhästen (i profil, målade ben) | [flodhast-fyra.md](flodhast-fyra.md) | Kritans resa |
 | Isbjörnen (i profil, målade ben) | [isbjorn-fyra.md](isbjorn-fyra.md) | Kritans resa (106) |
 | Noshörningen (i profil, målade ben) | [noshorning-fyra.md](noshorning-fyra.md) | Kritans resa |
+| Igelkotten som boll (i profil) | [igelkott-boll.md](igelkott-boll.md) | Kritans resa (111) |
+| Älgen (i profil) | [alg-fyra.md](alg-fyra.md) | Kritans resa (111) |
+| Haren (i profil, sitter) | [hare-skog.md](hare-skog.md) | Kritans resa (111) |
+| Ugglan (sitter på en gren) | [uggla-parl.md](uggla-parl.md) | Kritans resa (111) |
+| Ekorren (i profil, sitter upprätt) | [ekorre-skog.md](ekorre-skog.md) | Kritans resa (111) |
 | Krokodilen (i profil, målade ben) | [krokodil-fyra.md](krokodil-fyra.md) | Kritans resa (110) |
 | Giraffen (i profil, hals och huvud i en bit) | [giraff-fyra.md](giraff-fyra.md) | 104 |
 | Vattenhålet | [vattenhal.md](vattenhal.md) | 104 |

@@ -1,25 +1,27 @@
 #!/bin/bash
 # 104 eller 106 på ett annat språk: samma film vid omräknade tider (en-karta.mjs). Den svenska filmen och dess plattor rörs inte.
+#   NALLE=fframes: nallen ritas i samma rendering som plattan (nalle-tabell.py + ../savann-prov/fframes/src/nalle_flow.rs), utan lagg-pa.py. Utan flaggan: den gamla vägen.
 #   [A=106] SPR=en bash ../../../verktyg/rendera-plats.sh bash bygg-en.sh [plattor|nalle|ihop|ljud …]   (SPR=en|de|pl, inte L: rendera-plats.sh har en egen L; utan argument: allt)  → film/avsnitt-$A-$L.mp4   (106 läser den svenska ljudlistan ljud/is-lista.txt)
 set -e; cd "$(dirname "$0")"; export L=${SPR:-en}; export P=$PWD/plattor/$L; R=../../..; A=${A:-104}; DEL="vagen-in giraffen lejonet zebran fika elefanten slut"; IS=; PL=; FARG=f28d3c
 [ $A = 104 ] || { DEL="vagen-in-is salen raven valen fika-is isbjornen slut-is"; IS=isen; PL=-is; FARG=4fc3e8; export GULKRITA=1; }; mkdir -p $P film/$L; node en-karta.mjs $L $IS > $P/karta$PL.log
 case $L$IS in en) NAMN=Savanna;; de) NAMN=Savanne;; pl) NAMN=Sawanna;; enisen) NAMN='North Pole';; deisen) NAMN=Nordpol;; plisen) NAMN='Biegun północny';; esac; export NAMN     # platsens namn i introt
-en() { d=${1%:*}; m=${1#*:}; export EN_TID=$P/tid-$d.txt
+en() { d=${1%:*}; m=${1#*:}; export EN_TID=$P/tid-$d.txt U=$P/$d-utan-nalle.mp4; case $d in vagen-in*|slut*) U=$P/$d-$m.mp4;; esac
+  if [ "$NALLE" = fframes ]; then U=$PWD/film/$L/del-$d.mp4; export NALLE_TABELL=$P/nalle-$d.txt; EN=$L python3 nalle-tabell.py $d $NALLE_TABELL || return 1; fi
   case $d in
   giraffen|lejonet|zebran|elefanten) i=1; for x in giraffen lejonet zebran elefanten; do [ $x = $d ] && break; i=$((i+1)); done
-    cd ../stopp; UTAN_NALLE=1 STOPP=$i cargo run --release -q -- render -o $P/$d-utan-nalle.mp4;;
-  salen|raven|valen|isbjornen) cd ../stopp; UTAN_NALLE=1 STOPP=$d cargo run --release -q -- render -o $P/$d-utan-nalle.mp4;;
-  fika-is) cd fika; UTAN_NALLE=1 PLATS=isen cargo run --release -q -- render -o $P/$d-utan-nalle.mp4;;
-  vagen-in-is) cd ../stopp; UTAN_NALLE=$m GLID=1 STOPP=vagen-in-isen cargo run --release -q -- render -o $P/$d-$m.mp4;;
-  slut-is) cd ../stopp; UTAN_NALLE=$m STOPP=slut-isen cargo run --release -q -- render -o $P/$d-$m.mp4;;
-  fika) cd fika; UTAN_NALLE=1 cargo run --release -q -- render -o $P/fika-utan-nalle.mp4;;
-  vagen-in) cd ../utsidan; GLID=1 UTAN_NALLE=$m cargo run --release -q -- render -o $P/$d-$m.mp4;;
-  slut) cd ../stopp; UTAN_NALLE=$m STOPP=slut cargo run --release -q -- render -o $P/$d-$m.mp4;; esac >$P/$d-$m.log 2>&1 && echo "platta $1 klar $(date +%T)"; }
+    cd ../stopp; UTAN_NALLE=1 STOPP=$i cargo run --release -q -- render -o $U;;
+  salen|raven|valen|isbjornen) cd ../stopp; UTAN_NALLE=1 STOPP=$d cargo run --release -q -- render -o $U;;
+  fika-is) cd fika; UTAN_NALLE=1 PLATS=isen cargo run --release -q -- render -o $U;;
+  vagen-in-is) cd ../stopp; UTAN_NALLE=$m GLID=1 STOPP=vagen-in-isen cargo run --release -q -- render -o $U;;
+  slut-is) cd ../stopp; UTAN_NALLE=$m STOPP=slut-isen cargo run --release -q -- render -o $U;;
+  fika) cd fika; UTAN_NALLE=1 cargo run --release -q -- render -o $U;;
+  vagen-in) cd ../utsidan; GLID=1 UTAN_NALLE=$m cargo run --release -q -- render -o $U;;
+  slut) cd ../stopp; UTAN_NALLE=$m STOPP=slut cargo run --release -q -- render -o $U;; esac >$P/$d-$m.log 2>&1 && echo "platta $1 klar $(date +%T)"; }
 export -f en; rutor() { ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$1" | tr -d ,; }
 for steg in ${*:-plattor nalle ihop ljud}; do case $steg in
-plattor) for d in $DEL; do case $d in vagen-in*|slut*) printf '%s\n' $d:1 $d:svart $d:vitt;; *) echo $d:1;; esac; done | xargs -P 2 -I{} bash -c 'en {}'
+plattor) for d in $DEL; do case $NALLE$d in vagen-in*|slut*) printf '%s\n' $d:1 $d:svart $d:vitt;; *) echo $d:1;; esac; done | xargs -P 2 -I{} bash -c 'en {}'
   (cd intro && PLATS=$IS cargo run --release -q -- render -o ../film/$L/del-intro$PL.mp4 >$P/intro$PL.log 2>&1); [ -f kort/kort-resa-$L.mp4 ] || bash kort/bygg.sh $L;;
-nalle) for d in $DEL; do p=$P/$d-utan-nalle.mp4; [ -f $p ] || p=$P/$d-1.mp4; n=$(rutor $p); [ $n = $(wc -l < $P/tid-$d.txt) ]; T=$(mktemp -d)
+nalle) for d in $DEL; do if [ "$NALLE" = fframes ]; then [ $(rutor film/$L/del-$d.mp4) = $(wc -l < $P/tid-$d.txt) ]; continue; fi; p=$P/$d-utan-nalle.mp4; [ -f $p ] || p=$P/$d-1.mp4; n=$(rutor $p); [ $n = $(wc -l < $P/tid-$d.txt) ]; T=$(mktemp -d)
     for i in 0 1 2 3; do EN=$L python3 lagg-pa.py $d $T/$i.mp4 $((n*i/4)) $((n*(i+1)/4)) & echo "file '$T/$i.mp4'" >> $T/l.txt; done; wait
     ffmpeg -v error -y -f concat -safe 0 -i $T/l.txt -c copy -movflags +faststart film/$L/del-$d.mp4; rm -r $T; [ $(rutor film/$L/del-$d.mp4) = $n ]; echo "nallen $d $n $(date +%T)"; done;;
 ihop) T=$(mktemp -d); bash $R/verktyg/kritovergang/skarv.sh film/$L/del-intro$PL.mp4 film/$L/del-vagen-in$PL.mp4 b-$FARG $T/a.mp4

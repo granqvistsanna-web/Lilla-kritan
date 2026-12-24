@@ -24,7 +24,7 @@ const SAND: &str = "#E8C77E";
     #[serde(default)] pub ark: Option<f64> }
 #[derive(Clone, Default, Deserialize, Serialize)] pub struct Bit { pub x: f64, pub d: Vec<String> }
 /// världens fasta delar (alg.js och kanin.js VARLD): marklinjens bitar, sakernas platser [x, y, bredd, höjd] och transformer
-#[derive(Clone, Default, Deserialize, Serialize)] pub struct Varld { pub mark: Vec<Bit>, pub kana: String, pub gunga: String, pub gpl: String, pub halva: String, pub w: f64, pub apple: [f64; 4], pub lada: [f64; 4], pub hog1: [f64; 4], pub hog2: [f64; 4] }
+#[derive(Clone, Default, Deserialize, Serialize)] pub struct Varld { pub mark: Vec<Bit>, pub kana: String, pub gunga: String, pub gpl: String, pub halva: String, pub w: f64, pub apple: [f64; 4], pub lada: [f64; 4], pub kudde: [f64; 4], pub hog1: [f64; 4], pub hog2: [f64; 4] }
 #[derive(Clone, Default, Deserialize, Serialize)] pub struct Alg { pub kam: Kam, pub fig: Option<String>, pub f: Option<ella::Ansikte>, pub p: Option<ella::Pose>, pub plats: Option<String>, pub tr: Option<String>, pub gunga: [String; 3],
     #[serde(rename = "rannaBak")] pub ranna_bak: bool, pub apple: bool, pub korn: Vec<[f64; 4]>, pub boil: [f64; 2],
     /// så långt (px i bild) klistermärkesarket är från sin plats (alg.js arkDy)
@@ -153,7 +153,8 @@ impl Video for Filmen {
                 {self.halva(ctx, "stegen", v.w - 1., 1863.)}
                 {a.ranna_bak.then(ranna)}
                 {self.gunga(ctx, &a.gunga)}
-                {bild(ctx, "sandlada.png", v.lada)}
+                {bild(ctx, "sandlada-lag.png", v.lada)}
+                {bild(ctx, "golvkudde.png", v.kudde)}
                 {algen}
                 {(!a.ranna_bak).then(ranna)}
                 {korn(&a.korn)}

@@ -4,8 +4,9 @@
      Tre lager med samma kamera: älgens riggsida (alg.js: världen, sakerna, älgen, kameran), kaninens riggsida (kanin.js: kaninen, spaden, sandhögarna)
      och den här sidan (titeln, klistermärkena, arket). Riggarna körs i var sin iframe, eftersom de två riggsidorna har samma namn på allt.
      Tiderna och rösten (assets/ljud/roster/vad-gor-algen/) kommer ur rader.json: node bygg-rader.mjs.
-     Filmen ritas i fframes (../../fframes/, Rust). Den här sidan är rörelsernas källa: ../../fframes/exportera.mjs öppnar den och sparar
-     varje bildrutas ansikte, pose, plats, kamera och märken som tal (window.data), och ljudlistan (window.LJUD). Rörelser och tider ändras här.
+     Filmen räknas och ritas i fframes (../../fframes/, Rust). Den här sidan är facit: ../../fframes/exportera.mjs öppnar den och sparar
+     varje bildrutas ansikte, pose, plats, kamera och märken som tal (window.data), och ljudlistan (window.LJUD), och cargo test jämför Rust med dem.
+     En rörelse ändras på båda ställena: här först, exportera, och sedan i Rust tills testet går igenom.
      ../render.mjs kan fortfarande ta stillbilder ur sidan (node ../render.mjs . 34 62), som facit att jämföra Rust-bilden med. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=block">
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#FAF8F2}
@@ -21,8 +22,9 @@ iframe,#over{position:absolute;inset:0;width:100%;height:100%;border:0;display:b
   <g id="marken"></g></svg>
 <script>
 const $ = id => document.getElementById(id), HAR = location.pathname.replace(/[^/]*$/, ''), mjuk = k => k * k * (3 - 2 * k), e = (x, a, b) => mjuk(Math.max(0, Math.min(1, (x - a) / (b - a))));
-// Världen: marken på y 900, en plats per sak, långt isär på samma papper (animatikens platser, 1000 px längre bort så att äpplet inte syns medan älgen går)
-window.S = { apple: 3600, kana: 7400, gunga: 11200, sand: 14600, slut: 18400 };
+// Världen: marken på y 900, en plats per sak, på samma papper (animatikens ordning)
+window.S = { apple: 3600, kana: 5900, gunga: 8500, sand: 11900, slut: 15700 };   // äpplet → stegen och kanan → gungan går älgen hela vägen (2026-12-24): så nära att vägen blir kort, så långt att nästa sak inte syns i förväg
+window.SANDY = 736;   // sandens yta i lådan, där kaninen och älgen står (marken är 900)
 window.HOPP37 = [0.7, 2.6];   // rad 37: älgen och kaninen lämnar marken samtidigt (s in i raden), 1 s i luften
 const ren = s => s.normalize('NFD').replace(/[^a-z]/g, ''), BILD = o => `${HAR}../../storyboard/kort/marke-${ren(o)}.png`;
 // Märket i filmen: [ord, x, y, d, s in i raden då det landar (på ordet)]

@@ -10,7 +10,7 @@ Sanna 2026-12-24: *"let's build more kritans resa"*. Skogen står näst efter fl
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-24 (*"Approve script"*). Förslagen under **Öppet** gäller tills Sanna säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 1b · Haren | ✅ godkänd av Sanna 2026-12-24 (*"Approve hare"*), inskriven efter Sannas idé (*"maybe more animals"*, *"like a hare and älg in same view?"*): raderna 09b, 09c, 10 och 50. | stopp 1 |
-| 2 · Lager och djur | ⏳ djurens förlagor gjorda 2026-12-24 ([`djur-prov.jpg`](djur-prov.jpg)), **Sanna valde B för alla** (*"b"*), dockarken görs nu. Fyra nya djur (älgen, haren, ugglan, ekorren) och en bild av igelkotten som boll | [`bildlista.md`](bildlista.md) |
+| 2 · Lager och djur | ⏳ djurens förlagor gjorda 2026-12-24 ([`djur-prov.jpg`](djur-prov.jpg)), **Sanna valde B för alla** (*"b"*), dockorna hopsatta ([`dockor-prov.jpg`](dockor-prov.jpg)), igelkotten F vald (*"use f"*, [`igelkott-prov.jpg`](igelkott-prov.jpg)). Fem nya djur (älgen, haren, ugglan, ekorren och igelkotten, som är F i hela filmen: *"Yes, use F"*). Skogens lager är gjorda, ⏳ väntar på Sanna ([`lager-prov.jpg`](lager-prov.jpg)) | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klippet | inte börjat, ett nytt (nallen kurar ihop sig) | [`bildlista.md`](bildlista.md) |
 | 4 · Röst | inte inspelad, 64 repliker, fem tagningar | `rost-*.txt` |
 | 5 · Ljud | inte börjat | listan under **Ljud** |
@@ -46,7 +46,7 @@ Sanna 2026-12-24: *"let's build more kritans resa"*. Skogen står näst efter fl
 Samma som i 104, 106, 108 och 110: ingen sång, fler än 6 utsnitt, fler än 2 nya saker och introt utan titelkort. Inom seriens recept finns tre avsteg till:
 
 - **Stopp 4 frågar *"Vad låter så?"*** i stället för *"Vem är det där?"*, för inget syns än. Ekorren poppar i en bild utifrån, som lammet i 108, för bussens tak syns inte genom fönstret.
-- **Ugglan har ansiktet mot oss** och kroppen från sidan. Annars syns bara ett öga, och då går det inte att se att den blinkar. Igelkotten finns redan med ansiktet mot oss, som djuren i 108.
+- **Ugglan har ansiktet mot oss** och kroppen från sidan. Annars syns bara ett öga, och då går det inte att se att den blinkar. De andra djuren är i profil, också igelkotten.
 - **Ingen närbild på djuret vid stopp 2 och 4.** De har ingen faktarad (en liten sann sak bara vid stopp 1 och 3, regel 2).
 
 ## Raderna
@@ -95,12 +95,12 @@ Malin nämner inte lövet, för lövhögen ritas i fikapausen.
 |---|---|---|
 | helbild: en lövhög under en björk. **Några taggar rör sig överst i högen.** Bussen bromsar | – | `prassel-lov` |
 | klipp: detalj på taggarna, som åker upp och ner och sedan står still | 12 *Hm … taggar! Vem är det där?* | |
-| gisspaus 3 s: igelkotten kommer fram ur lövhögen, syns hel och står still. Ett löv trillar av | – | `prassel-lov`, `tass` |
+| gisspaus 3 s: löven glider av ryggen och lägger sig runt igelkotten, som syns hel och ligger still. Nosen vädrar. Ett löv sitter kvar på ryggen och trillar av | – | `prassel-lov` |
 | igelkotten poppar | 13 *En igelkott!* | `pop`, `nos-2` (snabbt nosande, lågt) |
-| **igelkotten rullar ihop sig till en boll** där den står. Bollen är alldeles still i 1 s | 0,6 s in: 14 *Oj! Igelkotten blir en boll.* | `landa-mjuk` |
+| **igelkotten rullar ihop sig till en boll** där den ligger. Bollen är alldeles still i 1 s | 0,6 s in: 14 *Oj! Igelkotten blir en boll.* | `landa-mjuk` |
 | bollen vickar till, och **nosen tittar fram** | när nosen är ute: 15 *Titta, där är nosen!* | `pop` (lågt) |
 | klipp: närbild på nallen, som kurar ihop sig med tassarna på magen och tittar upp igen | 16 *Nallen kurar ihop sig!* | `nalle-nojd-1` (−14,0) |
-| klipp: helbild. Igelkotten står på fötterna igen och nickar | 17 *Hej då, igelkotten!* | `nalle-hejda-2` (−5,2) |
+| klipp: helbild. Igelkotten har öppnat sig igen och nickar | 17 *Hej då, igelkotten!* | `nalle-hejda-2` (−5,2) |
 | tut, landskapet glider | 18 *Bussen rullar igen!* | `leksakstut-2` |
 
 Igelkotten leker, den är inte rädd: den ler när nosen kommer fram. Bollen rullar inte iväg. Malin säger inte vad högen är.
@@ -141,7 +141,7 @@ Ugglan blundar med båda ögonen på en gång, inte ett i taget som i planen: de
 | ett bär rullar ner till nallen, som tuggar. **Hela munnen blir blå** | 0,6 s in: 37 *Oj, nallen blir blå om munnen!* | `nalle-fniss-5` (−2,2) |
 | mjukt färgbyte: **turkos rullgardin** (inte gul, då syns inte den gula konturen). Det blå tonas bort från munnen. Kritan ritar lövhögen, gisspaus 3 s | 38 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
 | lövhögen fylls i | 39 *En lövhög!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| den lilla igelkotten kryper in i högen, lägger sig och blundar. Bara ansiktet syns | 40 *Här sover igelkotten.* | `prassel-lov` (lågt) |
+| den lilla igelkotten tittar fram i högen. Löven lägger sig över ryggen, och den blundar. Bara ansiktet syns | 40 *Här sover igelkotten.* | `prassel-lov` (lågt) |
 | | 41 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 42 *Nu åker vi!* | `leksakstut-2` |
 
@@ -194,7 +194,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 | bussen tutar tillbaka | 58 *Tack, bussen!* | `leksakstut-2` |
 | klipp närmare: nallen i fönstret ler, kotten syns på listen | 59 *Åh, vilken fin resa!* | `nalle-nojd-1` (−14,0) |
 | | 60 *Då säger vi hej då.* | |
-| klipp: helbild. Älgen står bredvid granen med haren framför sig, igelkotten sitter i mossan, ugglan på en låg gren och ekorren på en högre. Alla svarar | 61 *Hej då, skogen!* | djurljuden, lågt |
+| klipp: helbild. Älgen står bredvid granen med haren framför sig, igelkotten ligger i mossan, ugglan på en låg gren och ekorren på en högre. Alla svarar | 61 *Hej då, skogen!* | djurljuden, lågt |
 | klipp: närbild på nallen, som vinkar | 62 *Och hej då, nallen! Vi ses!* | `nalle-hejda-2` (−5,2) |
 | kritirisen, prenumerera-kortet för resorna | – | `resa-jingel-f`, hela vägen ut |
 
@@ -238,7 +238,7 @@ Lyssna särskilt på *älg* (g:et ska höras som *j*, "älj"), *mossan* (inte *m
 - Varje djur nämns högst fyra gånger i stoppen och återblicken. Igelkotten får en femte i fikapausen med flit, som sälen i 106. ✅
 - Inget avslöjas före gissningen: lövhögen, stubben och blåbärsriset syns utan namn, och ekorren och kottarna syns inte alls före stopp 4. ✅
 - Sensommar stämmer för allt: älgen har horn, blåbären är mogna, björklöven börjar gulna och ekorren äter kottar. ✅
-- **Kolla i täta bilder:** älgens horn mot granens grenar, igelkotten på väg ut ur och in i högen (högen i två lager), ugglan över hålets kant, kottarna mot taket, ekorrens fötter på grenen.
+- **Kolla i täta bilder:** älgens horn mot granens grenar, löven som glider av och lägger sig på igelkotten (högen i två lager), ugglan över hålets kant, kottarna mot taket, ekorrens fötter på grenen.
 
 ## Öppet
 

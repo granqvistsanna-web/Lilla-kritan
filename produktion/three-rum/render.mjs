@@ -59,7 +59,7 @@ const till = tillArg ?? DURATION, ut = UT ?? join(dir, `${basename(dir)}${X}${fr
 async function effektWav() {
   const ljud = await p.evaluate(() => window.LJUD || []), ing = ['-f', 'lavfi', '-t', DURATION, '-i', 'anullsrc=r=48000:cl=stereo'], ked = [], nmn = ['[0:a]'];
   ljud.forEach((c, i) => { if (c.loop) ing.push('-stream_loop', -1); ing.push('-i', join(ROT, c.fil));   // loop, langd, fade och fadeIn som i avsnittens render.mjs (055): utan dem tog mattan slut efter ett varv
-    let f = `[${i + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=${c.fadeIn ?? 0.02}`;
+    let f = `[${i + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo${c.fran ? `,atrim=start=${c.fran.toFixed(3)},asetpts=PTS-STARTPTS` : ''},afade=t=in:d=${c.fadeIn ?? 0.02}`;   // fran: börja så långt in i filen (en replik som delas i sin paus)
     if (c.langd != null) { const fade = c.fade ?? 0.3; f += `,atrim=0:${c.langd.toFixed(3)},afade=t=out:st=${Math.max(0, c.langd - fade).toFixed(3)}:d=${(+fade).toFixed(3)}`; }   // toFixed: 5.55e-15 får ffmpeg att fela
     ked.push(f + `,volume=${(c.vol * 0.4).toFixed(3)},adelay=${Math.round(c.t * 1000)}:all=1[e${i}]`); nmn.push(`[e${i}]`); });
   const wav = join(dir, `${basename(dir)}${X}-effekter.wav`);

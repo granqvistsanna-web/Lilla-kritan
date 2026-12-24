@@ -41,8 +41,9 @@ fn kor<V: Video + Send + Sync>(video: &V) -> ExitCode {
     let bilder = Bilder::new().expect("media");
     let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT).expect("GPU context");
     let video = &kresa_savann::en::EnTid(video);   // EN_TID: språkversioner
+    let video = &kresa_savann::nalle_flow::MedNalle(video);   // NALLE_TABELL: nallen ur Flow i samma rendering
     cli::new(video, RenderOptions { media: Some(&bilder), video_encoder_options: EncoderOptions { preferred_encoder: Some("libx264"),
-        codec_params: Some(&[("crf", "20"), ("preset", "medium"), ("tune", "animation")]), ..Default::default() }, ..Default::default() })
+        codec_params: kresa_savann::nalle_flow::kodning(&[("crf", "20"), ("preset", "medium"), ("tune", "animation")]), ..Default::default() }, ..Default::default() })
     .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: if std::env::var("EN_KONTEXT").is_ok() { SkiaPipelineConcurrencyPolicy::OnePipeline } else { SkiaPipelineConcurrencyPolicy::MaxPerformance }, ..Default::default() }).expect("skia renderer"))
     .preview(fframes_native_player::cli_preview)
     .run()

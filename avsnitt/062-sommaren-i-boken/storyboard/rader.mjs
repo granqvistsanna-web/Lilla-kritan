@@ -123,7 +123,7 @@ export const MELLAN = EN ? 0.6 : 0.4;
 // de: Mamas filer, verktyg/qa-uttal.py (fonem för fonem) 2026-12-13. plask49: avståndet mellan de tre "platsch" i 49
 // pl: Julias filer, silencedetect −35 dB + whisper -ml 1, 2026-12-24. hoch: "w górę"
 export const O = PL
-  ? { hej: [0.42, 0.42, 0.40, 0.35], mums: 1.33, plask: 0.60, blom: [0.07, 0.03, 0.12, 1.25], torn: [0.06, 0.84], hoch: [1.20, 1.05] }
+  ? { hej: [0.42, 0.42, 0.40, 0.40], mums: 1.33, plask: 0.60, blom: [0.07, 0.03, 0.12, 1.25], torn: [0.06, 0.84], hoch: [1.20, 1.05] }
   : DE
   ? { hej: [0.66, 0.54, 0.40, 0.72], mums: 1.50, plask: 0.68, blom: [0.40, 0.36, 0.34, 1.34], torn: [0.12, 0.88], hoch: [1.62, 1.40] }
   : EN

@@ -1,0 +1,23 @@
+struts vem 5.35 kliv 7.47-9.87 pop 10.17 handl 16.20 k2 19.40 harm 19.70 k3 23.50 nick 24.00 hejda 24.60 tut 26.25 slut 32.80 rull 16.10-23.70
+stoppet före: djurets högerkant i fönstret vid start -236 (ska vara < 0)
+noshorning vem 5.35 kliv 8.15-10.55 pop 10.85 handl 17.05 k2 21.05 harm 21.05 k3 21.05 nick 21.55 hejda 22.55 tut 24.40 slut 31.00 rull 16.95-20.05
+stoppet före: djurets högerkant i fönstret vid start -242 (ska vara < 0)
+krokodil vem 6.80 kliv 10.30-11.50 pop 13.00 handl 15.45 k2 25.50 harm 25.80 k3 29.65 nick 30.15 hejda 31.25 tut 33.05 slut 39.90 rull 13.90-21.75
+stoppet före: djurets högerkant i fönstret vid start -1136 (ska vara < 0)
+flodhast vem 5.35 kliv 8.35-10.65 pop 11.05 handl 13.45 k2 20.35 harm 22.75 k3 26.45 nick 26.95 hejda 27.55 tut 29.40 slut 36.25 rull 13.35-20.95
+krokodil vem 6.80 kliv 10.30-11.50 pop 13.00 handl 15.45 k2 25.50 harm 25.80 k3 29.65 nick 30.15 hejda 31.25 tut 33.05 slut 39.90 rull 13.90-21.75
+rendering 2383 frames
+WARN  usvgr::parser::filter: Filter 'vitt' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 239/2383 (10%) 6.6s
+frames 477/2383 (20%) 9.4s
+frames 715/2383 (30%) 12.7s
+frames 954/2383 (40%) 19.6s
+frames 1192/2383 (50%) 25.7s
+frames 1430/2383 (60%) 29.3s
+frames 1669/2383 (70%) 36.5s
+frames 1907/2383 (80%) 43.6s
+frames 2145/2383 (90%) 49.1s
+frames 2383/2383 (100%) 58.0s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 in 65.9s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 frames 0..2383 (0.00s..79.43s) 1920x1080 in 65.9s

@@ -1,0 +1,90 @@
+{
+ "ark": "dockark.jpeg",
+ "bitar": {
+  "boll": [
+   0.317,
+   0.505
+  ],
+  "ansikte": [
+   0.79,
+   0.51
+  ]
+ },
+ "lager": [
+  "ansikte",
+  "boll",
+  "hel"
+ ],
+ "delar": {
+  "ansikte": {
+   "bit": "ansikte",
+   "hojd": 366,
+   "fast": [
+    0.5,
+    0.5
+   ],
+   "plats": [
+    299,
+    685
+   ]
+  },
+  "boll": {
+   "bit": "boll",
+   "hojd": 657,
+   "fast": [
+    0.5,
+    0.5
+   ],
+   "plats": [
+    596,
+    558
+   ]
+  },
+  "hel": {
+   "bit": "hel",
+   "hojd": 656,
+   "fast": [
+    0.5,
+    0.5
+   ],
+   "plats": [
+    520,
+    561
+   ]
+  }
+ },
+ "egna": {
+  "hel": "hel.jpeg"
+ },
+ "dolda": [
+  "hel"
+ ],
+ "ansikte": {
+  "pa": "ansikte",
+  "oga": [
+   0.385,
+   0.45,
+   0.046
+  ]
+ },
+ "poser": [
+  {},
+  {
+   "flytta": {
+    "ansikte": [
+     240,
+     -40
+    ]
+   }
+  },
+  {
+   "dolj": [
+    "ansikte",
+    "boll"
+   ],
+   "visa": [
+    "hel"
+   ]
+  }
+ ]
+}

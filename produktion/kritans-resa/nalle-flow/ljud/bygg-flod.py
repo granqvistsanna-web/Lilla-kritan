@@ -13,17 +13,17 @@ def T_(n): x=open(f'plattor/flod-{n}.txt').read(); return {**{a:float(b) for a,b
 def stopp(n,malin,eff):
     T=T_(n); e,z=malin(T),eff(T)
     return dict(slut=T['slut'],broms=(3,5),tut=T['tut'],malin=[m(*x) for x in e],eff=[(T['pop'],'pop/pop-2',-3.1),(T['pop']+.05,'glimt/glimt-1',-7)]+z+[(T['tut'],'leksakstut/leksakstut-2',-6)])
-def gnugg(T): a,b=T['handl']+.8,T['nick']-.9; return [(a+k/2.3-.18,f'skrap-bark/skrap-bark-{k%2+1}',-11) for k in range(int((b-a)*2.3)+1)]      # ett drag per halv sväng (fl_kliar i floden.rs, 1,15 Hz)
+def gnugg(T): a,b=T['handl']+.8,T['nick']-.9; return [(a+k/2.3-.18,f'skrap-bark/skrap-bark-{k%2+1}',-18) for k in range(int((b-a)*2.3)+1)]      # ett drag per halv sväng (fl_kliar i floden.rs, 1,15 Hz)
 bubbla=lambda T:(lambda b:(b,b+1.8,max(b+1.8+L['45']-1.1,b+2.6),T['harm']))(T['handl']+.6+L['44']+.2)      # börjar växa, 45, släpper, spricker (extra() i floden.rs)
 STOPP=dict(
   strutsen=stopp('strutsen',lambda T:[(T['vem'],'05'),(T['pop']+.7,'06'),(T['pop']+1.1+L['06']+.15,'06b'),(T['handl']+.6,'07'),(T['harm']+1.6,'08'),(T['hejda'],'09'),(T['tut']+.7,'10')],
-    lambda T:[(T['kliv']-.1,'prassel-gras/prassel-gras-1',-9),(T['pop']+.2,'struts-bo/struts-bo-1',-5),(T['handl']+.05,'fjader-prassel/fjader-prassel-1',-7),(T['handl']+.55,'fjader-prassel/fjader-prassel-2',-8),
-      (T['k2']+.5,'nalle-fniss/nalle-fniss-4',-14),(T['nick']+.1,'struts-bo/struts-bo-2',-7)]),
+    lambda T:[(T['kliv']-.1,'prassel-gras/prassel-gras-1',-9),(T['pop']+.2,'struts-bo/struts-bo-1',-12),(T['handl']+.05,'fjader-prassel/fjader-prassel-1',-17),(T['handl']+.55,'fjader-prassel/fjader-prassel-2',-8),
+      (T['k2']+.5,'nalle-fniss/nalle-fniss-4',-14),(T['nick']+.1,'struts-bo/struts-bo-2',-13)]),
   noshorningen=stopp('noshorningen',lambda T:[(T['vem'],'11'),(T['pop']+.7,'12'),(T['pop']+1.1+L['12']+.15,'12b'),(T['handl']+.6,'13')]+([(T['harm']+1.6,'14')] if T['k3']>T['k2']+.5 else [])+[(T['hejda'],'15'),(T['tut']+.7,'16')],
-    lambda T:[(T['kliv'],'triceratops-steg/triceratops-steg-1',-12),(T['pop']+.2,'noshorning-puff/noshorning-puff-3',-6)]+gnugg(T)+[(T['handl']+1.2,'prassel-lov/prassel-lov-1',-12),(T['handl']+2.6,'prassel-lov/prassel-lov-1',-14),(T['nick']+.1,'noshorning-puff/noshorning-puff-1',-7)]),
+    lambda T:[(T['kliv'],'triceratops-steg/triceratops-steg-1',-12),(T['pop']+.2,'noshorning-puff/noshorning-puff-3',-13)]+gnugg(T)+[(T['handl']+1.2,'prassel-lov/prassel-lov-1',-12),(T['handl']+2.6,'prassel-lov/prassel-lov-1',-14),(T['nick']+.1,'noshorning-puff/noshorning-puff-1',-13)]),
   krokodilen=stopp('krokodilen',lambda T:(lambda h:[(1.9,'17'),(T['vem'],'18'),(T['vem']+L['18']+.45,'19'),(T['pop']+.7,'20'),(h,'21'),(h+L['21']+.9,'22'),(T['harm']+1.6,'23'),(T['hejda'],'24'),(T['tut']+.7,'25')])(T['handl']+4.9),
-    lambda T:[(T['vem']-.6,'glimt/glimt-1',-7),(T['vem']-.45,'nalle-oj/nalle-oj-5',-13),(T['kliv'],'blubb/blubb-3',-12),(T['pop']+.2,'krokodil-brum/krokodil-brum-1',-6),(T['handl']+.45,'plask/plask-1',-13),(T['handl']+4.4,'landa-mjuk/landa-mjuk-1',-12),
-      (T['handl']+4.9+L['21']+.35,'krokodil-brum/krokodil-brum-2',-9),(T['k2']+.5,'nalle-nojd/nalle-nojd-1',-14),(T['nick']+.1,'krokodil-brum/krokodil-brum-1',-9)]),
+    lambda T:[(T['vem']-.6,'glimt/glimt-1',-7),(T['vem']-.6,'nalle-oj/nalle-oj-5',-13),(T['kliv'],'blubb/blubb-3',-12),(T['pop']+.2,'krokodil-brum/krokodil-brum-1',-13),(T['handl']+.45,'plask/plask-1',-13),(T['handl']+4.4,'landa-mjuk/landa-mjuk-1',-12),
+      (T['handl']+4.9+L['21']+.35,'krokodil-brum/krokodil-brum-2',-14),(T['k2']+.5,'nalle-nojd/nalle-nojd-1',-14),(T['nick']+.1,'krokodil-brum/krokodil-brum-1',-13)]),
   flodhasten=stopp('flodhasten',lambda T:[(T['vem'],'42'),(T['pop']+.7,'43'),(T['handl']+.6,'44'),(bubbla(T)[1],'45'),(T['harm']+1.6,'46'),(T['hejda'],'47'),(T['tut']+.7,'48')],
     lambda T:(lambda b:[(T['kliv'],'blubb/blubb-3',-10),(T['pop']+.2,'gissa-flodhast/gissa-flodhast-1',-6),(T['handl']+.7,'blubb/blubb-4',-7),(b[2],'swoosh/swoosh-1',-20),(b[3],'plopp/plopp-1',-3),(b[3]+.05,'glimt/glimt-1',-9),(b[3]+.12,'nalle-oj/nalle-oj-5',-10),
       (b[3]+.95,'nalle-fniss/nalle-fniss-5',-13),(T['nick']+.1,'gissa-flodhast/gissa-flodhast-1',-12),(T['nick']+.4,'blubb/blubb-4',-14)])(bubbla(T))))
@@ -34,16 +34,16 @@ STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['t
   eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+2.75,'nalle-mums/nalle-mums-1',-13),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (svar(0,'30'),'nalle-ooo/nalle-ooo-1',-13),(l0+.15,'lera/lera-3',-6),(l0+1.55,'lera/lera-3',-6),(F['fakta_0']+L['32']+.15,'nalle-fniss/nalle-fniss-4',-14),
        (svar(1,'33'),'nalle-hmm/nalle-hmm-1',-13),(l1,'porl/porl-1',-12,2.6),(l1+.5,'prassel-gras/prassel-gras-2',-12),(F['fakta_1']+L['35']+.1,'nalle-ah/nalle-ah-1',-13),
-       (svar(2,'36'),'nalle-ooo/nalle-ooo-2',-13),(l2+.3,'plask/plask-1',-15),(F['fakta_2']+L['38']+.1,'krokodil-brum/krokodil-brum-2',-9),(F['tack']+1.15,'nalle-tack/nalle-tack-1',-12)]
+       (svar(2,'36'),'nalle-ooo/nalle-ooo-2',-13),(l2+.3,'plask/plask-1',-15),(F['fakta_2']+L['38']+.1,'krokodil-brum/krokodil-brum-2',-14),(F['tack']+1.15,'nalle-tack/nalle-tack-1',-12)]
       +[e for i in range(3) for e in ((F[f'rit0_{i}'],f'krita-ritar/krita-ritar-{i+1}',1.6,F[f'rit1_{i}']-F[f'rit0_{i}']),(F[f'fyll_{i}'],'pling/pling-1',-.9),(F[f'pop_{i}'],'pop/pop-2',-3.1))])
 # slutet: plattor/slut-floden.json (../stopp/src/slut_floden.rs)
 Z=json.load(open('plattor/slut-floden.json')); O=Z['ord']; efter=lambda i:O[i]+L[str(50+i)]-.05
 STOPP['slut']=dict(slut=Z['slut'],broms=(Z['broms'],Z['stopp']),tut=1e6,av=Z['stopp']+.4,tid=Z,
   malin=[m(Z['sett'],'49')]+[m(t,str(50+i)) for i,t in enumerate(O)]+[m(Z[a],nr) for a,nr in (('framme','57'),('tack','58'),('fin','59'),('da','60'),('plats','61'),('hejda','62'))],
   eff=[(t-.25,'pop/pop-2',-6) for t in O]
-      +[(efter(0),'struts-bo/struts-bo-2',-8),(efter(1),'noshorning-puff/noshorning-puff-1',-9),(efter(2),'krokodil-brum/krokodil-brum-1',-9),(efter(3),'blubb/blubb-4',-10),
+      +[(efter(0),'struts-bo/struts-bo-2',-14),(efter(1),'noshorning-puff/noshorning-puff-1',-14),(efter(2),'krokodil-brum/krokodil-brum-1',-14),(efter(3),'blubb/blubb-4',-10),
         (efter(4),'lera/lera-3',-9),(O[5]+.1,'prassel-gras/prassel-gras-1',-12),(O[6]-.2,'glimt/glimt-1',-8),
         (Z['stopp']+.05,'pschhh/pschhh-2',-4),(Z['tut'],'leksakstut/leksakstut-2',-6),(Z['brum'],'nalle-nojd/nalle-nojd-2',-12),
-        (Z['nick'],'struts-bo/struts-bo-2',-9),(Z['nick']+.35,'noshorning-puff/noshorning-puff-1',-11),(Z['nick']+.6,'krokodil-brum/krokodil-brum-1',-12),(Z['nick']+.9,'gissa-flodhast/gissa-flodhast-1',-13),(Z['hejda']+1.98,'nalle-hejda/nalle-hejda-1',-12),
+        (Z['nick'],'struts-bo/struts-bo-2',-17),(Z['nick']+.35,'noshorning-puff/noshorning-puff-1',-17),(Z['nick']+.6,'krokodil-brum/krokodil-brum-1',-17),(Z['nick']+.9,'gissa-flodhast/gissa-flodhast-1',-13),(Z['hejda']+1.98,'nalle-hejda/nalle-hejda-1',-12),
         (Z['iris']-1.,'../musik/kritans-resa/resa-jingel-f',-9,Z['slut']-Z['iris']+1.)])
 if __name__=='__main__': kod=open('ljud/bygg-is.py').read(); exec(kod[kod.index('def las('):])

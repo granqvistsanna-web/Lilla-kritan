@@ -5,6 +5,7 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 | Fil | Vad |
 |---|---|
 | `god-natt-dinon-snabb.mp4` | förhandsvisningen (960 × 540, 30 bilder/s) med röst, ljud, intro, kritring och prenumerera-kort |
+| `god-natt-dinon-snabb-forra.mp4` | förra förhandsvisningen (24/12 kl. 02.34), sparas tills den nya är godkänd |
 | `film.js` | hela filmen: scenerna akt för akt, kamerorna, ansiktena, kritan, trollsländan och ljuden |
 | `saker.js` | ljuset, bladen, kudden, gräshögen, tussarna, täckena och sitt- och sovposerna |
 | `plats.js` | platsen Boet: palmerna och bladbusken i två riktningar, krittuvorna och det långsamma svajet |

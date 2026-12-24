@@ -1,0 +1,587 @@
+{
+ "RIGG": {
+  "arm-l": [
+   628,
+   700
+  ],
+  "arm-r": [
+   722,
+   700
+  ],
+  "leg-l": [
+   190,
+   700
+  ],
+  "leg-r": [
+   284,
+   700
+  ],
+  "ear-l": [
+   672,
+   296
+  ],
+  "ear-r": [
+   672,
+   296
+  ],
+  "tail": [
+   128,
+   484
+  ]
+ },
+ "LINJE": "#2a1d1a",
+ "MUNLINJE": "#5a2c16",
+ "MUNFARG": "#7a2a1c",
+ "NEUTRAL": {
+  "ogonS": [
+   1,
+   1
+  ],
+  "titt": [
+   0,
+   0
+  ],
+  "ogonY": 0,
+  "glad": [
+   0,
+   0
+  ],
+  "lock": [
+   0,
+   0
+  ],
+  "bryn": 0,
+  "brynY": [
+   0,
+   0
+  ],
+  "brynV": 0,
+  "kind": 0.55,
+  "le": 0.7,
+  "leBred": 1,
+  "leX": 0,
+  "streck": 1,
+  "mun": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "oron": [
+   0,
+   0
+  ],
+  "armar": [
+   0,
+   0
+  ],
+  "luta": 0,
+  "strack": 1,
+  "sov": 0,
+  "kawaii": 0,
+  "huv": 0,
+  "vift": 0
+ },
+ "UTTRYCK": {
+  "neutral": {
+   "namn": "neutral"
+  },
+  "glad": {
+   "namn": "glad",
+   "kind": 0.75,
+   "le": 1.15,
+   "huv": -2,
+   "vift": 0.35
+  },
+  "jatteglad": {
+   "namn": "jätteglad",
+   "glad": [
+    1,
+    1
+   ],
+   "kind": 0.95,
+   "streck": 0,
+   "mun": [
+    30,
+    24,
+    1,
+    0
+   ],
+   "oron": [
+    5,
+    5
+   ],
+   "strack": 1.015,
+   "huv": -6,
+   "vift": 1
+  },
+  "forvanad": {
+   "namn": "förvånad",
+   "ogonS": [
+    1.2,
+    1.2
+   ],
+   "bryn": 1,
+   "brynY": [
+    -13,
+    -13
+   ],
+   "kind": 0.5,
+   "streck": 0,
+   "mun": [
+    11,
+    12,
+    0,
+    0
+   ],
+   "oron": [
+    9,
+    9
+   ],
+   "huv": -5,
+   "strack": 1.02
+  },
+  "nyfiken": {
+   "namn": "nyfiken",
+   "titt": [
+    5,
+    -1
+   ],
+   "ogonS": [
+    1.06,
+    1.08
+   ],
+   "bryn": 0.9,
+   "brynY": [
+    -7,
+    -7
+   ],
+   "le": 0.6,
+   "leBred": 0.85,
+   "oron": [
+    -5,
+    -5
+   ],
+   "huv": 3,
+   "vift": 0.2
+  },
+  "tanker": {
+   "namn": "tänker",
+   "titt": [
+    2,
+    -8
+   ],
+   "bryn": 0.9,
+   "brynY": [
+    -6,
+    -6
+   ],
+   "brynV": 8,
+   "le": 0.3,
+   "leBred": 0.7,
+   "oron": [
+    -3,
+    -3
+   ],
+   "huv": -4
+  },
+  "ledsen": {
+   "namn": "lite ledsen",
+   "titt": [
+    2,
+    6
+   ],
+   "lock": [
+    0.1,
+    0.1
+   ],
+   "bryn": 1,
+   "brynY": [
+    -3,
+    -3
+   ],
+   "brynV": 24,
+   "kind": 0.4,
+   "le": -0.6,
+   "leBred": 0.75,
+   "oron": [
+    -3,
+    -3
+   ],
+   "huv": 11,
+   "strack": 0.98
+  },
+  "arg": {
+   "namn": "arg",
+   "titt": [
+    3,
+    1
+   ],
+   "lock": [
+    0.2,
+    0.2
+   ],
+   "bryn": 1,
+   "brynY": [
+    7,
+    7
+   ],
+   "brynV": -18,
+   "kind": 0.8,
+   "le": -0.7,
+   "leBred": 0.8,
+   "oron": [
+    4,
+    4
+   ],
+   "huv": 4
+  },
+  "mums": {
+   "namn": "mums",
+   "glad": [
+    1,
+    1
+   ],
+   "kind": 0.95,
+   "le": 1.4,
+   "leBred": 1.05,
+   "oron": [
+    2,
+    2
+   ],
+   "huv": -2,
+   "vift": 0.7
+  },
+  "skrattar": {
+   "namn": "skrattar",
+   "glad": [
+    1,
+    1
+   ],
+   "kind": 1,
+   "streck": 0,
+   "mun": [
+    34,
+    29,
+    1,
+    0
+   ],
+   "oron": [
+    7,
+    7
+   ],
+   "huv": -9,
+   "strack": 1.02,
+   "vift": 1
+  },
+  "usch": {
+   "namn": "usch",
+   "lock": [
+    0.75,
+    0.75
+   ],
+   "bryn": 1,
+   "brynY": [
+    9,
+    9
+   ],
+   "brynV": -14,
+   "kind": 0.6,
+   "le": -0.9,
+   "leBred": 0.8,
+   "oron": [
+    6,
+    6
+   ],
+   "huv": -4
+  },
+  "gratar": {
+   "namn": "gråter",
+   "titt": [
+    1,
+    6
+   ],
+   "lock": [
+    0.15,
+    0.15
+   ],
+   "bryn": 1,
+   "brynY": [
+    -5,
+    -5
+   ],
+   "brynV": 28,
+   "kind": 0.6,
+   "le": -0.9,
+   "leBred": 0.75,
+   "oron": [
+    -3,
+    -3
+   ],
+   "huv": 14,
+   "strack": 0.97
+  },
+  "somnig": {
+   "namn": "sömnig",
+   "titt": [
+    0,
+    3
+   ],
+   "lock": [
+    0.62,
+    0.62
+   ],
+   "kind": 0.55,
+   "streck": 0,
+   "mun": [
+    10,
+    9,
+    0,
+    0
+   ],
+   "huv": 9,
+   "strack": 0.98
+  },
+  "fnissig": {
+   "namn": "fnissig",
+   "glad": [
+    1,
+    1
+   ],
+   "kind": 1,
+   "streck": 0,
+   "mun": [
+    20,
+    13,
+    1,
+    0
+   ],
+   "oron": [
+    4,
+    4
+   ],
+   "huv": 4,
+   "vift": 0.8
+  },
+  "blinkar": {
+   "namn": "blinkar",
+   "glad": [
+    1,
+    1
+   ],
+   "kind": 0.9,
+   "le": 1.3,
+   "huv": -3
+  },
+  "ivrig": {
+   "namn": "ivrig",
+   "ogonS": [
+    1.08,
+    1.1
+   ],
+   "kind": 0.95,
+   "streck": 0,
+   "mun": [
+    30,
+    24,
+    1,
+    0
+   ],
+   "oron": [
+    5,
+    5
+   ],
+   "huv": -6,
+   "vift": 1
+  },
+  "kawaii": {
+   "namn": "kawaii",
+   "kawaii": 1,
+   "kind": 0.95,
+   "le": 1.15,
+   "huv": -2,
+   "vift": 0.4
+  },
+  "sover": {
+   "namn": "sover",
+   "sov": 1,
+   "kind": 0.7,
+   "le": 0.6,
+   "huv": 16,
+   "strack": 0.97
+  },
+  "stolt": {
+   "namn": "stolt",
+   "lock": [
+    0.18,
+    0.18
+   ],
+   "kawaii": 0.5,
+   "kind": 0.95,
+   "le": 1.2,
+   "huv": -11,
+   "strack": 1.03,
+   "vift": 0.3
+  }
+ },
+ "POSE0": {
+  "luta": 0,
+  "rikt": 0,
+  "upp": 0,
+  "bred": 0,
+  "strack": 0,
+  "sank": 0,
+  "armar": [
+   0,
+   0
+  ],
+  "fram": [
+   0,
+   0
+  ],
+  "oron": [
+   0,
+   0
+  ],
+  "benFram": 0,
+  "ben": [
+   0,
+   0
+  ],
+  "benY": [
+   0,
+   0
+  ],
+  "benS": [
+   0,
+   0
+  ],
+  "lyft": 0,
+  "svans": 0,
+  "svansBoj": 0,
+  "x": 0,
+  "klapp": 0,
+  "gang": 0,
+  "sving": 0,
+  "armY": 0,
+  "hand": 0,
+  "gnista": 0,
+  "skak": [
+   0,
+   0
+  ],
+  "nick": [
+   0,
+   0
+  ],
+  "boj": 0,
+  "bada": 0,
+  "vink": 0,
+  "ligg": 0,
+  "golv": [
+   0,
+   0
+  ],
+  "huv": 0,
+  "bug": 0
+ },
+ "POSER": {
+  "neutral": {
+   "namn": "neutral"
+  },
+  "lutaV": {
+   "namn": "huvudet på sned",
+   "luta": -2,
+   "huv": -5,
+   "boj": -2,
+   "oron": [
+    5,
+    5
+   ]
+  },
+  "lutaH": {
+   "namn": "lutar fram",
+   "luta": 2,
+   "huv": 4,
+   "boj": 2,
+   "oron": [
+    -4,
+    -4
+   ]
+  },
+  "vanster": {
+   "namn": "drar sig bakåt",
+   "rikt": -1
+  },
+  "hoger": {
+   "namn": "sträcker fram",
+   "rikt": 1
+  },
+  "nar": {
+   "namn": "nosar fram",
+   "rikt": 1,
+   "luta": 2,
+   "huv": 12
+  },
+  "upp": {
+   "namn": "tittar upp",
+   "upp": 1
+  },
+  "ner": {
+   "namn": "tittar ner",
+   "upp": -1
+  },
+  "hurra": {
+   "namn": "hurra",
+   "luta": -3,
+   "huv": -7,
+   "strack": 0.02,
+   "oron": [
+    6,
+    6
+   ]
+  },
+  "blyg": {
+   "namn": "blyg",
+   "luta": 1,
+   "huv": 13,
+   "boj": -2,
+   "svans": -14,
+   "oron": [
+    -3,
+    -3
+   ]
+  },
+  "huka": {
+   "namn": "hukar",
+   "strack": -0.06,
+   "bred": 0.02,
+   "bug": 6
+  },
+  "lyssnar": {
+   "namn": "lyssnar",
+   "luta": 1.5,
+   "huv": -4,
+   "rikt": 0.6,
+   "oron": [
+    -10,
+    -10
+   ]
+  },
+  "stolt": {
+   "namn": "stolt",
+   "luta": -2.5,
+   "huv": -6
+  },
+  "nosar": {
+   "namn": "nosar på golvet",
+   "huv": 54,
+   "bug": 40,
+   "oron": [
+    0,
+    0
+   ]
+  }
+ },
+ "blick": 57
+}

@@ -19,12 +19,12 @@
 //! ritas i världen. Klippet som jordIn() lägger på spaden (y 970) är kvar.
 use crate::rigg::{self, kl, mix, mjuk};
 use fframes::{FFramesContext, Svgr};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 pub use crate::rigg::Ansikte;
 
 /// Posen: motorns pose och det som bara älgen (och sakerna i handen) har
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Pose {
     #[serde(flatten)] pub bas: rigg::Pose,
@@ -35,6 +35,8 @@ pub struct Pose {
     #[serde(default)] pub rack: [f64; 2], #[serde(default)] pub sak_v: f64, #[serde(default)] pub sak_grepp: f64,
     #[serde(default = "ett")] pub sak_lager: f64, #[serde(default = "sak_fri")] pub sak_fri: [f64; 3],
     #[serde(default)] pub sak_mun: f64, #[serde(default)] pub sak_bett: f64,
+    /// spadens jord (gravDel): ritas inte av rita(), men 109 räknar sandkornen ur kast
+    #[serde(default)] pub jord: f64, #[serde(default)] pub kast: f64, #[serde(default)] pub hog: f64,
 }
 fn ett() -> f64 { 1. }
 fn sak_fri() -> [f64; 3] { [512., FOTTER, 0.] }

@@ -2,7 +2,7 @@
 // ovanpå älgens lager med samma kamera. Här finns kaninen (rad 25s–38), den röda spaden i tassen, sandkornen och sandhögarna
 // (högarna ligger framför både kaninens och älgens fötter, därför här). Tiderna ur rader.json, platserna ur parent.S.
 {
-const S = parent.S, RADER = parent.RADER, $ = s => document.querySelector(s), svg = $('svg'), FIGURER = $('#figurer'), MARK = 900, SANDY = 585;
+const S = parent.S, RADER = parent.RADER, $ = s => document.querySelector(s), svg = $('svg'), FIGURER = $('#figurer'), MARK = 900, SANDY = parent.SANDY, HOGY = SANDY + 43;   // högarnas underkant: strax framför fötterna
 const e = (x, a, b) => mjuk(kl(0, 1, (x - a) / (b - a))), stund = (x, a, b, d = 0.3) => e(x, a, a + d) * (1 - e(x, b - d, b));
 const rad = id => RADER.find(r => r.id === id), T0 = id => rad(id).t, D = id => rad(id).d;
 window.stilla = true;
@@ -12,7 +12,7 @@ svg.querySelector(':scope > rect').remove(); $('#etiketter').remove(); FIGURER.i
 
 const fig = figur(960, 1000, 0.7), LADAN = [S.sand + 180, SANDY], BREDVID = [S.sand + 1890, MARK];   // i sandlådan · bredvid den (hoppen)
 fig.querySelector('.kropp').parentNode.insertAdjacentHTML('beforeend', '<image class="egen" href="/assets/rekvisita/spade-rod/cut/spade-rod-tunn.png" width="1024" height="1024"/>');
-const SPADE = fig.querySelector('.egen'), HOG = '/avsnitt/103-vad-gor-djuren-i-boken/fframes/media/sandhog.png', hog = (id, x, w) => `<image id="${id}" href="${HOG}" x="${x - w / 2}" y="${628 - w * 0.24}" width="${w}" height="${w * 0.24}"/>`;
+const SPADE = fig.querySelector('.egen'), HOG = '/avsnitt/103-vad-gor-djuren-i-boken/fframes/media/sandhog.png', hog = (id, x, w) => `<image id="${id}" href="${HOG}" x="${x - w / 2}" y="${HOGY - w * 0.24}" width="${w}" height="${w * 0.24}"/>`;
 $('#forgrund').innerHTML = `${hog('hog1', S.sand + 210, 520)}${hog('hog2', S.sand - 385, 620)}<g id="korn"></g>`;
 
 // line boil som älgens sida: 2,5 px i bild (delat med kamerazoomen), ny brusbild 6 gånger/s
@@ -54,7 +54,7 @@ const A = {
 };
 const H1 = T0('32') + 0.68 * D('32'), H2 = T0('33') + 0.68 * D('33');   // älgen tippar spaden: dess hög växer
 const kornL = k => k > 0 && k < 1 ? Array.from({ length: 9 }, (_, i) => { const a = -0.3 - i * 0.28, r = 95 * (0.5 + ((i * 0.618) % 1) * 0.7) * (0.35 + 0.65 * k);
-  return [+(S.sand + 410 + Math.cos(a) * r * 1.3).toFixed(1), +(470 + Math.sin(a) * r + 120 * k * k).toFixed(1), 7 + (i % 3) * 3, +(1 - k * k * k).toFixed(2)]; }) : [];   // [x, y, r, täckning]
+  return [+(S.sand + 410 + Math.cos(a) * r * 1.3).toFixed(1), +(SANDY - 115 + Math.sin(a) * r + 120 * k * k).toFixed(1), 7 + (i % 3) * 3, +(1 - k * k * k).toFixed(2)]; }) : [];   // [x, y, r, täckning]
 const korn = k => kornL(k).map(([x, y, r, o]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#E8C77E" stroke="#FFFDF6" stroke-width="2" opacity="${o}"/>`).join('');
 let kornNu = [];
 window.bild = (t, k) => { let i = RADER.length - 1; while (RADER[i].t > t + 1e-9) i--; const r = RADER[i], fn = A[r.id], st = fn && fn(t - r.t, r.d, t), B = 960 / k.z;
@@ -63,7 +63,7 @@ window.bild = (t, k) => { let i = RADER.length - 1; while (RADER[i].t > t + 1e-9
     if (st.sp) { const [h, rot] = st.sp; [f, p] = ARMROR.satt(f, p, 1, h); const [x, y] = ARMROR.tass('r', h); SPADE.setAttribute('transform', `translate(${x + 6} ${y + 4}) rotate(${rot}) scale(0.36) translate(-512 -150)`); }
     FIGURER.setAttribute('transform', `translate(${st.pos[0]} ${st.pos[1]}) translate(-960 -1000)`); p = liv(f, p, t); fig.ansikte = f; fig.pose = p; rita(fig, f, p); }
   const h2 = 0.6 * e(t, H1, H1 + 0.3) + 0.4 * e(t, H2, H2 + 0.3), hx = S.sand - 385;   // älgens hög: syns från första kastet och ligger kvar
-  $('#hog2').setAttribute('display', h2 > 0 ? 'inline' : 'none'); $('#hog2').setAttribute('transform', `translate(${hx} 628) scale(${h2.toFixed(3)}) translate(${-hx} -628)`);
+  $('#hog2').setAttribute('display', h2 > 0 ? 'inline' : 'none'); $('#hog2').setAttribute('transform', `translate(${hx} ${HOGY}) scale(${h2.toFixed(3)}) translate(${-hx} ${-HOGY})`);
   svg.setAttribute('viewBox', `${(k.x - B).toFixed(2)} ${(k.y - 540 / k.z).toFixed(2)} ${(2 * B).toFixed(2)} ${(1080 / k.z).toFixed(2)}`); boil(t, k.z); };
 // det fframes behöver för en bildruta: kaninen som den ritades, spaden i tassen, sandkornen och älgens hög
 window.data = (t, k) => { window.bild(t, k); const syns = fig.getAttribute('display') !== 'none';

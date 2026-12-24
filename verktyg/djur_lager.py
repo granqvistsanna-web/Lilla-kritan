@@ -15,10 +15,10 @@
   "sjalvkant": {"huvud": ["ora"]}       delar vars vita kant tas bort där de ligger på andra delar (bara kritlinjen)
   "ren_kant": ["huvud"]                 delar med fina spetsar: teckningen lämnas helt orörd och kanten läggs utanför
   "tona": {"ben": [0.1, 0.4]}           delens överkant tonas in i kroppen (andel av höjden: osynlig till, hel från), för sömlösa ben
-  "iris": {"farg": "#F5BE46", "r": 1.7} färgad ring runt ögat (ugglan), r i ögats radie; ögonlocket är en båge när den blundar
+  "iris": {"farg": "#F5BE46", "r": 1.7} färgad ring runt ögat (ugglan), r i ögats radie. Ögat förblir runt och ett ögonlock ("lock": färg) går ner över det
   "bakom_gren": ["svans"]               delar som hänger bakom grenen eller lianen (först i "lager")
   "ansikte": {"pa": "huvud", "oga": [fx, fy, r], "kind": [fx, fy, r], "mun": [fx, fy, bredd], "mun_lyft": 0}   (oga och kind får vara listor av flera) andel av delens ruta, r och bredd av bredden
-  "poser": [{}, {"huvud": 8, "bl": 0}]  proven i prov.jpg: grader per del, bl 0 = blundar, "dolj": [delar], "visa": [delar]
+  "poser": [{}, {"huvud": 8, "bl": 0}]  proven i prov.jpg: grader per del, bl 0 = blundar, "dolj": [delar], "visa": [delar], "flytta": {del: [dx, dy]}
   "prov_lian": x / "prov_gren": y       ritar en lian eller gren bakom djuret i provbilderna (scenen har sin egen)
 """
 import json, sys
@@ -123,6 +123,7 @@ class Docka:
             if st.get(k): im = im.rotate(st[k], center=D[k]['vridpunkt'], resample=Image.BICUBIC)
             f = s.R['kopplad'].get(k)
             if f and st.get(f): im = im.rotate(st[f], center=D[f]['vridpunkt'], resample=Image.BICUBIC)
+            if k in st.get('flytta', {}): fx, fy = st['flytta'][k]; im = im.transform(im.size, Image.AFFINE, (1, 0, -fx, 0, 1, -fy), resample=Image.BICUBIC)
             o, dx, dy, sty = SKUGGA; a = im.getchannel('A').filter(ImageFilter.GaussianBlur(o)).transform(im.size, Image.AFFINE, (1, 0, -dx, 0, 1, -dy))
             a = ImageChops.multiply(a, ut.getchannel('A')).point(lambda v: v * sty); sh = Image.new('RGBA', im.size, (45, 32, 25, 0)); sh.putalpha(a)
             ut.alpha_composite(sh); ut.alpha_composite(im)
@@ -139,9 +140,20 @@ class Docka:
         bl = st.get('bl', 1); m = (43, 37, 35, 255); u = np.linspace(-1, 1, 24)
         for x, y, r in R['oga']:
             x += st.get('blick', 0); ry = r * R['oga_hojd'] * bl
+            if 'iris' in R:
+                q = r * R['iris']['r']; E = lambda a, b_, rx, ry_: [(a - rx) * Z, (b_ - ry_) * Z, (a + rx) * Z, (b_ + ry_) * Z]
+                d.ellipse(E(x, y, q, q), fill=(*h(R['iris']['farg']), 255)); d.ellipse(E(x, y, r, r * R['oga_hojd']), fill=m); d.ellipse(E(x - r * .28, y - r * .46, r * .34, r * .34), fill=(255, 255, 255, 225))
+                kl = 2 * q * (1 - bl) - q        # lockets kant, -q öppet, q stängt
+                if bl < 1:
+                    p = [(x + v * np.sqrt(max(0, q * q - kl * kl)), y + kl + .12 * q * (1 - v * v) * (1 - abs(kl) / q)) for v in u]
+                    v0 = np.arctan2(-kl, np.sqrt(max(0, q * q - kl * kl))); ov = [(x + q * np.cos(a), y - q * np.sin(a)) for a in np.linspace(v0, np.pi - v0, 40)]
+                    d.polygon([(a * Z, c * Z) for a, c in p + ov], fill=(*h(R['iris'].get('lock', '#DCC9A3')), 255))
+                    if bl > .06: linje(p, (110, 82, 50, 255), 4)
+                d.ellipse(E(x, y, q, q), outline=(150, 105, 40, 255), width=4 * Z)
+                if bl <= .06: linje([(x + q * np.sin(a), y + q * np.cos(a)) for a in np.linspace(-1.15, 1.15, 24)], (90, 64, 40, 255), 7)
+                continue
             if bl < .2: linje([(x + v * r * 1.15, y + r * .45 * (1 - v * v)) for v in u], m, 5)
             else:
-                if 'iris' in R: q = R['iris']['r']; d.ellipse([(x - r * q) * Z, (y - r * q * bl) * Z, (x + r * q) * Z, (y + r * q * bl) * Z], fill=(*h(R['iris']['farg']), 255), outline=(150, 105, 40, 255), width=4 * Z)
                 d.ellipse([(x - r) * Z, (y - ry) * Z, (x + r) * Z, (y + ry) * Z], fill=m)
                 if bl > .5: d.ellipse([(x - r * .62) * Z, (y - r * .8) * Z, (x + r * .06) * Z, (y - r * .12) * Z], fill=(255, 255, 255, 225))
         if 'mun' in R:

@@ -1,0 +1,53 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ansikte",
+  "boll",
+  "hel"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "ansikte",
+ "delar": {
+  "ansikte": {
+   "fil": "cut/igelkott-ansikte.png",
+   "vridpunkt": [
+    299,
+    685
+   ]
+  },
+  "boll": {
+   "fil": "cut/igelkott-boll.png",
+   "vridpunkt": [
+    596,
+    558
+   ]
+  },
+  "hel": {
+   "fil": "cut/igelkott-hel.png",
+   "vridpunkt": [
+    520,
+    561
+   ]
+  }
+ },
+ "oga": [
+  [
+   250,
+   666,
+   19
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [],
+ "kind_farg": "#EE8C95",
+ "dolda": [
+  "hel"
+ ],
+ "bakom_gren": []
+}

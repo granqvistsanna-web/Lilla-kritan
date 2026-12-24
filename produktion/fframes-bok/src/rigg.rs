@@ -18,11 +18,13 @@ pub fn mix2(a: [f64; 2], b: [f64; 2], k: f64) -> [f64; 2] { [mix(a[0], b[0], k),
 pub struct Ansikte {
     pub ogon_s: [f64; 2], pub titt: [f64; 2], pub ogon_y: f64, pub glad: [f64; 2], pub lock: [f64; 2], pub bryn: f64,
     pub bryn_y: [f64; 2], pub bryn_v: f64, pub kind: f64, pub le: f64, pub le_bred: f64, pub le_x: f64, pub streck: f64,
-    pub mun: [f64; 4], pub oron: [f64; 2], pub armar: [f64; 2], pub luta: f64, pub strack: f64, pub sov: f64,
+    pub mun: [f64; 4], pub oron: [f64; 2], pub armar: [f64; 2], pub luta: f64, pub strack: f64, #[serde(deserialize_with = "tal_eller_par")] pub sov: f64,
     /// kawaii saknas hos Pip; glans (större glans i ögonen) och tungan [k, x, vinkel] bara hos Pip (kansloRita: tungan, inte tårarna)
     #[serde(default)] pub kawaii: f64, #[serde(default)] pub glans: f64, #[serde(default)] pub tungan: [f64; 3],
     /// nya stilen (rigg-nystil.js): brynen lutar var för sig (grader) och munnen dras på sned (px, + = höger mungipa upp). Bara kanel.rs ritar dem än.
     #[serde(default)] pub bryn_v2: [f64; 2], #[serde(default)] pub sned: f64,
+    /// figurens övriga nycklar (tand, tar, morr, vingar …): följer med genom blandningarna, läses av figurens modul med v2::tal/v2::par
+    #[serde(flatten)] pub ovrigt: serde_json::Map<String, Value>,
 }
 
 /// Posen (POSE0). Saker i handen, borsten, kläderna, ligga och golv finns inte här (används inte i bokavsnitten).
@@ -37,6 +39,14 @@ pub struct Pose {
     #[serde(default)] pub vink: f64, #[serde(default)] pub vink_ut: f64,
     /// saken i handen [vänster, höger] 0–1 (bara Luddes rigg har den; ludde.rs/sak.rs läser den)
     #[serde(default)] pub hall: [f64; 2],
+    /// figurens övriga nycklar (vinge, ligg, borste, armbage …), som Ansikte::ovrigt
+    #[serde(flatten)] pub ovrigt: serde_json::Map<String, Value>,
+}
+
+/// sov är ett tal, hos grodan ett par [v, h] (alltid lika i uttrycken): paret blir det största av de två, som i verktyg/blinka.js
+fn tal_eller_par<'d, D: serde::Deserializer<'d>>(d: D) -> Result<f64, D::Error> {
+    let v = Value::deserialize(d)?;
+    Ok(v.as_f64().unwrap_or_else(|| v.as_array().map_or(0., |a| a.iter().filter_map(Value::as_f64).fold(0., f64::max))))
 }
 
 fn mixv(a: &Value, b: &Value, k: f64) -> Value {
@@ -90,6 +100,8 @@ pub struct StegTal { pub luta: f64, pub boj: bool }
 pub struct Rigg {
     pub d: Value,
     pub fotter: f64,
+    /// kroppens ellips [cx, cy, rx, ry] (RORELSE.lagga.kropp, annars KROPPROR0): vinka läser den. Står inte i figurens JSON.
+    pub kropp: [f64; 4],
     blink: Blinka,
     blickar: Vec<(f64, f64, f64, f64, bool)>,
 }
@@ -113,9 +125,14 @@ impl Rigg {
             }
             ut
         });
-        Self { d, fotter, blink: Blinka::new(blink), blickar }
+        Self { d, fotter, kropp: [512., 506., 290., 326.], blink: Blinka::new(blink), blickar }
     }
-    pub fn kanel() -> Self { Self::ny(include_str!("../figurer/kaninen-kanel.json"), 62) }
+    pub fn kanel() -> Self { Self { kropp: [506., 512., 273., 316.], ..Self::ny(include_str!("../figurer/kaninen-kanel.json"), 62) } }
+    /// Kaninen med riggsidans eget blinkfrö (skapaBlinka(7)), för scener som körs i uttryck.html i stället för med figurKort (109)
+    pub fn kanel_sidan() -> Self { Self { blink: Blinka::new(7), ..Self::kanel() } }
+    /// Älgen Ella (109: riggsidans skapaBlinka(37)). Ellas blandaPose är rak (ingen gömning), och posen har fler fält (ella::Pose):
+    /// använd pose_som, pa_som och blanda_som.
+    pub fn ella() -> Self { Self { kropp: [511., 525., 268., 300.], ..Self::ny(include_str!("../figurer/algen-ella.json"), 37) } }
     /// Lila dinon (099: figurKort utan eget blink-frö, alltså 62 som Kanel). Disas blandaPose är rak (ingen gömning, se blanda_rak).
     pub fn disa() -> Self { Self::ny(include_str!("../figurer/dinon-disa.json"), 62) }
     /// Elefanten (Elsa; 097: figurKort blink 41, blickarna ur RORELSE.blick 17)
@@ -130,6 +147,11 @@ impl Rigg {
     pub fn pose(&self, namn: &str) -> Pose { fran(fyll(&self.d["POSE0"], &self.d["POSER"], namn)) }
     /// POSER[namn] lagt ovanpå p ({ ...p, ...POSER[namn] })
     pub fn pa(&self, p: &Pose, namn: &str) -> Pose { fran(fyll(&till(p), &self.d["POSER"], namn)) }
+
+    /// pose(namn), pa() och blanda_rak() för en figur med en egen, större pose (ella::Pose)
+    pub fn pose_som<T: for<'d> Deserialize<'d>>(&self, namn: &str) -> T { fran(fyll(&self.d["POSE0"], &self.d["POSER"], namn)) }
+    pub fn pa_som<T: Serialize + for<'d> Deserialize<'d>>(&self, p: &T, namn: &str) -> T { fran(fyll(&till(p), &self.d["POSER"], namn)) }
+    pub fn blanda_som<T: Serialize + for<'d> Deserialize<'d>>(&self, a: &T, b: &T, k: f64) -> T { fran(mixv(&till(a), &till(b), k.clamp(0., 1.))) }
 
     pub fn blanda(&self, a: &Ansikte, b: &Ansikte, k: f64) -> Ansikte { fran(mixv(&till(a), &till(b), k.clamp(0., 1.))) }
     pub fn blanda_rak(&self, a: &Pose, b: &Pose, k: f64) -> Pose { fran(mixv(&till(a), &till(b), k.clamp(0., 1.))) }
@@ -196,6 +218,49 @@ impl Rigg {
         let ([px, py], [hx, hy]) = (par(&self.d["RIGG"][format!("arm-{n}")]), par(&self.d["HAND"][n]));
         let (l, s, a) = ((hx - px).hypot(hy - py), if i == 1 { 1. } else { -1. }, h.to_radians());
         [px + s * l * a.cos(), py - l * a.sin()]
+    }
+    /// ARMROR.vinka(f, p, tl, k, { hand }): armen bakom kroppen, snett upp och ut förbi kanten (HAND.vinka, standard 30° ± 16°, 1,3 gånger/s),
+    /// kroppen lutar lite med. hand 0 vänster, 1 höger (JS standard). k ur in_ut().
+    pub fn vinka(&self, f: &Ansikte, p: &Pose, tl: f64, k: f64, hand: usize) -> (Ansikte, Pose) {
+        let (h, sv) = self.vink_tal(hand);
+        let s = (2. * PI * 1.3 * tl).sin();
+        let (f, mut p) = self.satt(f, p, hand, h + sv * s, k);
+        p.luta += (if hand == 1 { -1. } else { 1. }) * k * (1.5 + 1.2 * s);
+        (f, p)
+    }
+    /// ARMROR.vinkTal med synlig, fri och zon: höjden sänks tills hela tassen syns utanför kroppen, och lyfts ur gömzonen (GOM)
+    fn vink_tal(&self, i: usize) -> (f64, f64) {
+        let (h0, sv) = self.d["HAND"]["vinka"].as_array().map_or((30., 16.), |a| (a[0].as_f64().unwrap_or(30.), a[1].as_f64().unwrap_or(16.)));
+        let n = if i == 1 { "r" } else { "l" };
+        let (a, t, [cx, cy, rx, ry]) = (par(&self.d["RIGG"][format!("arm-{n}")]), par(&self.d["HAND"][n]), self.kropp);
+        let m = 0.3 * (t[0] - a[0]).hypot(t[1] - a[1]);
+        let fri = |h: f64| { let [x, y] = self.tass(i, h); ((x - cx) / (rx + m)).powi(2) + ((y - cy) / (ry + m)).powi(2) >= 1. };
+        let mut h = h0 + sv;
+        while h > -10. && !fri(h) { h -= 2.; }
+        h -= sv;
+        if let Some(till) = self.d["GOM"]["till"].as_f64() { if h - sv - self.vila_vinkel(i) < till { h = till + self.vila_vinkel(i) + sv; } }
+        (h, sv)
+    }
+    /// ROR.hoppa(t) i rigg-motor.js (slinga 2,4 s): huk 0,35 s, 1 s i luften, landning 0,3 s. hopp_arm = RORELSE.hoppArm: armarna i luften
+    /// ur l 0–1 (Kanel, Hugo, Ludde, Pip |_| 32., standard |l| 16. * (PI * l).sin()). RORELSE0.hopp gäller (Ella har egna öron i hoppet).
+    pub fn hoppa(&self, t: f64, hopp_arm: impl Fn(f64) -> f64) -> (Ansikte, Pose) {
+        let k = t % 2.4;
+        let (mut lyft, mut vy, mut fot, mut glad) = (0., 0., 0., 0.);
+        let (sy, sx, arm) = if k > 0.35 && k < 1.35 {
+            let l = k - 0.35;
+            let kant = mjuk(l / 0.1) * mjuk((1. - l) / 0.1);
+            let fart = (1. - 2. * l).abs() * kant;
+            lyft = -4. * 220. * l * (1. - l); vy = -4. * 220. * (1. - 2. * l) / 30. * kant; fot = -30. * kant; glad = kant;
+            (0.1 * fart, -0.075 * fart, hopp_arm(l) * kant)
+        } else {
+            let tryck = if k <= 0.35 { (k / 0.35 * PI).sin() } else { (kl(0., 1., (k - 1.35) / 0.3) * PI).sin() };
+            (-0.12 * tryck, 0.1 * tryck, -12. * tryck)
+        };
+        let ora = kl(-25., 25., vy * 0.9);
+        let mut p = self.pose0();
+        p.lyft = lyft; p.strack = sy; p.bred = sx; p.armar = [arm, arm]; p.ben_y = [fot, fot]; p.oron = [ora, ora];
+        p.svans = (t * 3.).sin() * 3.;   // RORELSE0.svans
+        (self.blinka(&self.blanda(&self.uttryck("glad"), &self.uttryck("jatteglad"), glad), t), p)
     }
     /// ARMROR.bara vid sidan (k 1): armen HAND.bara (standard 10°) ut från vilan, saken i handen (hall)
     pub fn bara(&self, f: &Ansikte, p: &Pose, i: usize) -> (Ansikte, Pose) {
@@ -286,6 +351,8 @@ impl Rigg {
         p.svans = (t * 3.).sin() * 3.;   // RORELSE0.svans
         p
     }
+    /// blinka(f, t): riggsidans skapaBlinka(frö)
+    pub fn blinka(&self, f: &Ansikte, t: f64) -> Ansikte { self.blink.bl(f, t) }
     /// renaOgon(BL, f, t) i uppslag.js: ögonen byter direkt mellan öppna och slutna, blinkningen blir u-bågen
     pub fn rena_ogon(&self, f: &Ansikte, t: f64) -> Ansikte {
         let mut f = f.clone();
@@ -295,6 +362,19 @@ impl Rigg {
         Ansikte { lock: f.lock, sov: if blink { 1. } else { f.sov }, ..g }
     }
 }
+
+/// liv(f, p, t): andas (3,6 s per andetag), inte när den sover
+pub fn liv(f: &Ansikte, p: &Pose, t: f64) -> Pose {
+    let mut p = p.clone();
+    if f.sov > 0.5 { return p; }
+    let a = (1. - (2. * PI * t / 3.6).cos()) / 2.;
+    p.strack += 0.012 * a; p.bred += 0.006 * a; p.oron = p.oron.map(|o| o - 2. * a);
+    p
+}
+/// ARMROR.inUt(tl, d, r): 0 → 1 → 0, r s in och ut (JS standard 0,4)
+pub fn in_ut(tl: f64, d: f64, r: f64) -> f64 { mjuk((tl / r).min((d - tl) / r)) }
+/// puls(u, a, b): 0 → 1 → 0 mellan a och b
+pub fn puls(u: f64, a: f64, b: f64) -> f64 { (PI * kl(0., 1., (u - a) / (b - a))).sin() }
 
 /// vink(f, p, tl, d, stor) i uppslag.js: armen bakom kroppen men högt (86–133°, så att tassen och underarmen syns utanför kanten),
 /// stor = hej då (högre, 1,5 varv/s). Före tl 0 och efter d är den av.

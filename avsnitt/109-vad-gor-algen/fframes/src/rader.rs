@@ -23,7 +23,9 @@ pub static MARKEN: LazyLock<&HashMap<String, Marken>> = LazyLock::new(|| &FIL.ma
 
 /// Världen: marken på y 900, en plats per sak
 pub struct Platser { pub apple: f64, pub kana: f64, pub gunga: f64, pub sand: f64, pub slut: f64 }
-pub const S: Platser = Platser { apple: 3600., kana: 7400., gunga: 11200., sand: 14600., slut: 18400. };
+pub const S: Platser = Platser { apple: 3600., kana: 5900., gunga: 8500., sand: 11900., slut: 15700. };
+/// sandens yta i lådan, där kaninen och älgen står (marken är 900)
+pub const SANDY: f64 = 736.;
 /// rad 37: älgen och kaninen lämnar marken samtidigt (s in i raden), 1 s i luften
 pub const HOPP37: [f64; 2] = [0.7, 2.6];
 

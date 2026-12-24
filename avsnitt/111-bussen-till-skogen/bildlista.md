@@ -5,15 +5,15 @@ Det fasta (planeten, bussen, fönstret, kritan, rullgardinen, muggen, nallen, pr
 | # | Typ | Vad | Finns? | Klar |
 |---|---|---|---|---|
 | 1 | Intro | platsen *Skogen* (en ny `Plats`), ikonen granen | `gran.png` finns i `nalle-flow/intro/media/`. Punkten på kartan: se **Öppet** i [`manus.md`](manus.md) | ☐ |
-| 2 | Bakgrund | ljus eftermiddagshimmel, låga skogsåsar, mossig mark | prompt nedan | ☐ |
-| 3 | Lager | höga granen, björken, trädet med hål och gren | prompt nedan | ☐ |
-| 4 | Lager | liten gran, stubben, mosskudden, blåbärsriset | prompt nedan | ☐ |
-| 5 | Lager | lövhögen i sensommarfärger, i två delar (bakre och främre) så att igelkotten kan komma ur den | prompt nedan. `lovhog-abc` är röd och orange höst och passar inte | ☐ |
-| 6 | Lager | grangrenarna i rutans överkant och grenen över bussens tak | klipps ur nr 3 | ☐ |
+| 2 | Bakgrund | ljus eftermiddagshimmel, låga skogsåsar, mossig mark | gjord, ⏳ väntar på Sanna | ☐ |
+| 3 | Lager | höga granen, björken, trädet med hål och gren | gjord, ⏳ väntar på Sanna | ☐ |
+| 4 | Lager | liten gran, stubben, mosskudden, blåbärsriset | gjord, ⏳ väntar på Sanna | ☐ |
+| 5 | Lager | lövhögen i sensommarfärger, i två delar (bakre och främre) så att igelkotten kan ligga i den och löven glida av | gjord, ⏳ väntar på Sanna. `lovhog-abc` är röd och orange höst och passar inte | ☐ |
+| 6 | Lager | grangrenarna i rutans överkant och grenen över bussens tak | egna bilder: `gren` och `grankant`, ⏳ väntar på Sanna | ☐ |
 | 7 | Djur | **älgen** i profil | ny, prompt nedan. `algen-ella` är tvåbent och framifrån | ☐ |
 | 7b | Djur | **haren** i profil, bredvid älgen i stopp 1 | ny, prompt nedan. Inte kaninen: varmt ljusbrun, smal, med långa ben och svarta örontippar | ☐ |
-| 8 | Djur | igelkotten | [`igelkott-fyra`](../../rekvisita/igelkott-fyra.md), godkänd | ☑ |
-| 9 | Djur | igelkotten som boll | ny bild till samma figur, prompt nedan. Kroppen i riggen har ljus mage och ser inte ut som en boll av taggar | ☐ |
+| 8 | Djur | igelkotten, öppen | [`igelkott-boll`](../../rekvisita/igelkott-boll.md) i hela filmen (Sanna 2026-12-24: *"Yes, use F"*), inte `igelkott-fyra`. Den har inga gående ben, så den ligger | ☐ |
+| 9 | Djur | igelkotten som boll | samma docka, lagren `boll` och `ansikte` | ☐ |
 | 10 | Djur | **ugglan** på grenen vid hålet | ny, prompt nedan. `uggla-brun` är en annan stil | ☐ |
 | 11 | Djur | **ekorren** i profil, sitter upprätt | ny docka, prompt nedan. Färg och form från [`ekorre-abc`](../../rekvisita/ekorre-abc.md), som är en hel bild utan delar | ☐ |
 | 12 | Sak | kotten | [`kotte`](../../rekvisita/kotte.md), `cut/kotte-v2-premium.png`. Vita kanten är för tjock: `tunn_kant.py` till ca 1 % | ☐ |
@@ -75,6 +75,18 @@ Use the first reference only for the drawing style, the thin white sticker rims 
 The reference shows a hedgehog puppet in separate parts. Copy its dark brown color, its soft rounded scalloped edge, its small light brown V-shaped spine marks and its crayon texture exactly. Draw the same hedgehog rolled up into one ball, seen from the side: a perfectly round, plump ball, spines all the way around, with the same soft scalloped edge all around the circle and the small light V-marks evenly spread. No tummy, no face, no nose, no legs, no feet, no ears, no tail. The spines are soft and rounded, never sharp. Flat colors, soft wax crayon texture, one thin clean white sticker rim around the whole ball. Plain light blue background, one single object, centered, nothing else in the picture.
 ```
 
+Omgång 2, efter Sannas *"improve hedgehog"* 2026-12-24: C och D är den slutna bollen, E och F visar nosen. De ligger i [`igelkott-prov.jpg`](igelkott-prov.jpg). ✅ **Sanna valde F 2026-12-24** (*"use f"*). Referens: igelkottens `dockark.jpeg`.
+
+```prompt
+The reference shows a hedgehog puppet in separate parts. Use its warm dark brown, its light brown, its cream and its soft wax crayon texture. Draw the same friendly hedgehog curled up into a round ball, seen from the side, for a toddler picture book. It must clearly read as a curled-up hedgehog, not as a biscuit, a flower or a button. The ball is round and plump. It is covered in short, thick, soft spines with rounded tips, drawn as overlapping rows like leaves, all sweeping in the same direction around the ball from the lower left, over the top and down the back. The spines alternate between warm dark brown and medium brown with lighter tips, so the rows are easy to see. The rounded tips stick out a little all along the outer edge. At the lower left the ball closes in a soft curved fold, where only a small edge of cream forehead and one small round light brown ear are tucked in. No eyes, no mouth, no nose, no legs. The spines are soft and friendly, never sharp. Flat colors, thin slightly darker crayon outline, very little shading, few large shapes. One thin clean white sticker rim around the whole ball, no white lines inside. Plain light blue background, one single object, centered, nothing else in the picture.
+```
+
+```prompt
+The reference shows a hedgehog puppet in separate parts. Use its warm dark brown, its light brown, its cream and its soft wax crayon texture. Draw the same friendly hedgehog sleeping-style curled up into a round ball, seen from the side and facing left, for a toddler picture book. It must clearly read as a curled-up hedgehog, not as a biscuit, a flower or a button. The ball is round and plump and covered in short, thick, soft spines with rounded tips in overlapping rows, sweeping from the face backwards around the ball, in warm dark brown and medium brown with lighter tips. In the lower left part of the ball the hedgehog's small cream face is tucked in against its tummy, partly covered by the spines: a small soft cream shape with one round dark brown nose at the tip, one small round light brown ear, and two tiny cream paws tucked right under the nose. The face is blank: no eyes, no mouth, no cheeks. The spines are soft and friendly, never sharp. Flat colors, thin slightly darker crayon outline, very little shading, few large shapes. One thin clean white sticker rim around the whole hedgehog, no white lines inside. Plain light blue background, one single object, centered, nothing else in the picture.
+```
+
+**Dockorna** (älgen, haren, ugglan, ekorren, igelkotten) är hopsatta: [`dockor-prov.jpg`](dockor-prov.jpg). Mått och prompter ligger i `rekvisita/alg-fyra.md`, `hare-skog.md`, `uggla-parl.md`, `ekorre-skog.md` och `igelkott-boll.md`. Rörelserna provas i `riggtest.py`: [`riggtest-ark.jpg`](riggtest-ark.jpg), och `riggtest.mp4` när den är renderad.
+
 ## Nallen kurar ihop sig
 
 Sanna gör klippet i Flow. Samma stillbild i båda rutorna: `start-framifran.jpg`. 16:9, 720p. Ansiktet ritas i kod, så huvudet får bara sänkas lite och aldrig vridas bort.
@@ -85,18 +97,41 @@ Sanna gör klippet i Flow. Samma stillbild i båda rutorna: `start-framifran.jpg
 
 ## Lagren
 
-Lagren görs utan kontur och utan vit kant, i släta former med svagt kritkorn (Sanna 2026-12-23 i 107). Stilreferens till växterna: `akacia-1.png`, `baobab.png` och `buske.png` i `produktion/kritans-resa/stopp/media/`.
+Lagren har ingen kontur och ingen vit kant, bara släta former med svagt kritkorn (Sanna 2026-12-23 i 107).
+
+**Gjort 2026-12-24** i Google Flow (Nano Banana 2.1, 0 krediter, två varianter av varje, originalen i `lager/original/`). ⏳ **Väntar på Sanna:** [`lager-prov.jpg`](lager-prov.jpg) visar bakgrunden, de fyra stoppen och fikapausens tre saker, och [`slutbild-prov.jpg`](slutbild-prov.jpg) hej då-bilden.
+
+- `lager/bakgrund.py` gör `skogen.jpg` ur variant 2. Fönstret lägger bilden spegelvänd bredvid sig själv, så åsarna är låga och ligger plant vid kanterna.
+- `lager/klipp.py` klipper ut resten ur den rosa bottnen: `gran`, `bjork`, `ugglans-trad` (nära), `ugglans-trad-hel` (hela trädet, till återblicken), `gran-liten`, `stubbe`, `mossa`, `blabarsris`, `lovhog`, `lov-1` till `lov-4`, `gren` och `grankant`.
+- `lager/prov.py` gör kontaktarket. Måtten och platserna där är utgångsläget för scenerna.
+- **Lövhögen:** högen ligger bakom igelkotten och en rad lösa löv framför. Löven kan därför glida av ett och ett.
+- **Grenarna** på hej då-bilden ritas bakom granen, så att de växer ut ur den.
+- Kvar: kopiorna till `stopp/media/` och konturerna till fikapausen (`verktyg/kontur.py`), när lagren är godkända.
 
 **Bakgrunden** (16:9, referens `produktion/kritans-resa/stopp/media/isen.jpg`)
 
 ```prompt
-Same picture as the reference in composition, crayon texture and calm flat side view: the same horizon height and the same large open sky with a few small soft clouds. Change the place to a friendly Swedish forest landscape in late summer, in warm afternoon light. Light blue sky that turns soft warm cream near the horizon, bright and open. Far away two or three very low, wide, rounded forest ridges in pale blue green and soft sage green, drawn as simple smooth shapes. The ground is one smooth, open, even clearing in warm moss green with a few long soft curved crayon strokes, empty so that animals can be placed there. Very minimal, large simple shapes, no outlines, subtle crayon grain. Bright, warm and airy, never dark, never dense. No trees in the foreground, no bushes, no mushrooms, no flowers, no water, no road, no animals, no people, no buildings, no text. The left and right edges match so the picture can repeat. Fills the whole picture edge to edge.
+Same picture as the reference in composition, crayon texture and calm flat side view: the same horizon height and the same large open sky with two small soft clouds near the middle. Change the place to a friendly Swedish forest landscape in late summer, in warm afternoon light. Light blue sky that turns soft warm cream near the horizon, bright and open. Far away two very low, wide, gently rounded forest ridges in pale blue green and soft sage green, drawn as simple smooth shapes, low and almost flat at the left and right edges of the picture. The ground is one smooth, open, even clearing in warm moss green with a few long soft curved crayon strokes, empty so that animals can be placed there. Very minimal, large simple shapes, no outlines, subtle crayon grain. Bright, warm and airy, never dark, never dense. No trees, no bushes, no mushrooms, no flowers, no snow, no water, no road, no animals, no people, no buildings, no text. The left and right edges match so the picture can repeat. Fills the whole picture edge to edge.
 ```
 
-**Träden** (stilreferenserna ovan, och `nalle-flow/intro/media/gran.png` för granens form)
+**Granen och björken**
 
 ```prompt
-Use the first references only for the soft wax crayon texture and simple picture-book shapes. The last reference shows the shape of the spruce tree: keep its silhouette with four soft tiers. Simple big rounded shapes, very few details, flat colors, two or three close tones per shape, no outlines, subtle crayon grain. No white sticker rim, no shadows on the ground, no animals, no people, no faces, no text. Seen straight from the side. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture. Three separate tall trees. Left: one tall friendly spruce tree in warm fresh green with four wide soft rounded tiers and a short brown trunk, no cones. Middle: one slim birch tree with a straight cream white trunk with a few soft grey marks and one light rounded crown in soft green with a little yellow. Right: one sturdy old tree with a very thick, straight, smooth warm brown trunk, one large round hole in the upper half of the trunk in a warm medium brown, not black, one short, thick, perfectly straight horizontal branch just below the hole reaching to the left, and one large rounded leafy crown in fresh green. Flat bottoms.
+Use the first reference only for the soft wax crayon texture and simple picture-book shapes. The second reference shows only the silhouette of the spruce tree: keep its friendly shape with soft rounded tiers, but without its dark outline and without its white rim. Simple big rounded shapes, very few details, flat colors, two or three close tones per shape, no outlines, subtle crayon grain. No white sticker rim, no shadows on the ground, no animals, no people, no faces, no text. Seen straight from the side. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture, both filling almost the whole height of the picture. Two separate tall trees. Left: one tall friendly spruce tree in warm fresh green with four wide soft rounded tiers and a short brown trunk, no cones. Right: one tall slim birch tree with a straight cream white trunk with a few soft grey marks and one light rounded crown in soft green with a little yellow. Flat bottoms.
+```
+
+Referenser: `lager/original/stilreferens.jpg` och `gran-form.jpg` (granens form ur introt). Resten har bara stilreferensen.
+
+**Ugglans träd, helt**
+
+```prompt
+Use the reference only for the soft wax crayon texture and simple picture-book shapes. Simple big rounded shapes, very few details, flat colors, two or three close tones per shape, no outlines, subtle crayon grain. No white sticker rim, no shadows on the ground, no animals, no people, no faces, no text. Seen straight from the side. Flat plain bright pink background, the object completely inside the picture and filling almost the whole height. One single sturdy old tree with a very thick, straight, smooth warm brown trunk, about one third as wide as the picture. In the middle of the trunk one large, simple, round hole in a warm medium brown, a little darker than the trunk, not black, empty inside. Just below the hole one thick, long, perfectly straight horizontal branch reaching out to the left, smooth, with only two small green leaves at its tip. On top one large rounded leafy crown in fresh green, wider than the trunk. Flat bottom.
+```
+
+**Ugglans träd, nära, 1:1, referens: det hela trädet, variant 2 används**
+
+```prompt
+Same tree as the reference: the same colors, the same soft wax crayon texture, the same simple rounded picture-book shapes, no outlines, subtle crayon grain, the same flat plain pink background. Change only the proportions: show the tree closer, so that the thick straight trunk is almost half as wide as the picture and goes straight down to the bottom, and only the lower part of the large rounded green leafy crown is seen as a wide band along the top of the picture. The round hole in the trunk is much bigger, a simple clean circle more than half as wide as the trunk, in warm medium brown, a little darker than the trunk, not black, empty inside, with a slightly lighter soft rim along its lower edge. The straight horizontal branch reaches out to the left from the trunk just below the hole; it is twice as thick as in the reference, smooth, perfectly straight along the top, and has only two small green leaves at its tip. No animals, no faces, no text, no shadows, no white rim.
 ```
 
 **Liten gran, stubbe, mossa och blåbärsris**
@@ -105,9 +140,14 @@ Use the first references only for the soft wax crayon texture and simple picture
 Use the reference only for the soft wax crayon texture and simple picture-book shapes. Simple big rounded shapes, very few details, flat colors, two or three close tones per shape, no outlines, subtle crayon grain. No white sticker rim, no shadows on the ground, no animals, no people, no faces, no text. Seen straight from the side. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture. Four separate objects in a row. First: one small, round, chubby young spruce tree in fresh green with three soft tiers. Second: one short, wide tree stump in warm brown with softly flared roots, three soft bark lines, and a light oval top with two growth rings, clear simple shape that is easy to draw in one stroke, no moss. Third: one low, wide, soft cushion of bright moss green moss, shaped like a thick rounded cap that could lie on top of the stump, with a soft bumpy edge. Fourth: one low, wide blueberry plant with small rounded green leaves and seven large round deep blue berries. Flat bottoms.
 ```
 
-**Lövhögen**
+**Lövhögen och de lösa löven**
 
 ```prompt
-Use the reference only for the soft wax crayon texture and simple picture-book shapes. Simple big rounded shapes, very few details, flat colors, no outlines, subtle crayon grain. No white sticker rim, no shadows on the ground, no animals, no people, no faces, no text. Seen straight from the side. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture. Two separate objects. Left: one low, wide, rounded pile of dry birch leaves in late summer colors, soft yellow, ochre, light brown and a few pale green leaves, about twice as wide as it is tall, with five or six whole, large, simple oval leaves clearly readable on top, a clear simple outline that is easy to draw in one stroke, no red leaves. Right: the front part of the same pile alone, one low wide strip of the same leaves with a soft uneven top edge, half as tall as the pile and just as wide. Flat bottoms.
+Use the reference only for the soft wax crayon texture and simple picture-book shapes. Simple big rounded shapes, very few details, flat colors, no outlines, subtle crayon grain. No white sticker rim, no shadows on the ground, no animals, no people, no faces, no text. Seen straight from the side. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture. Left, large: one low, wide, rounded pile of dry birch leaves in late summer colors, soft yellow, ochre, light brown and a few pale green leaves, about twice as wide as it is tall, with whole, large, simple oval leaves clearly readable all over it, a clear simple outline that is easy to draw in one stroke, no red leaves. Right, four loose single leaves of the same kind, well apart from each other, each one large simple oval birch leaf with one soft middle line: one yellow, one ochre, one light brown, one pale green. Flat bottom on the pile.
 ```
 
+**Grenarna**
+
+```prompt
+Use the reference only for the soft wax crayon texture and simple picture-book shapes. Simple big rounded shapes, very few details, flat colors, two or three close tones per shape, no outlines, subtle crayon grain. No white sticker rim, no shadows, no animals, no people, no faces, no cones, no text. Seen straight from the side. Flat plain bright pink background, objects well apart and not touching, every object completely inside the picture. Two separate spruce branches, one above the other, each almost as wide as the picture. Top: one long, thick, perfectly straight horizontal warm brown branch, smooth and clearly visible along its whole upper side so that a small animal could stand on it, with one row of large soft rounded fresh green spruce sprays hanging down below it. Bottom: one long soft drooping spruce bough in fresh green, made of five large rounded scalloped tiers of needles, like the edge of a curtain, straight along the top.
+```

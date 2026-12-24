@@ -25,7 +25,7 @@ Rosa dinon springer efter trollsländan, tittar inte på marken och ramlar ner i
 | Tid | I bild | Malin |
 |---|---|---|
 | 0:00 | Titeln, kameran går ner från himlen. Rosa dinon springer in efter trollsländan, med nosen i vädret | **"Titta! En trollslända. Rosa dinon vill leka."** |
-| 0:10 | Helbild: gropen syns i gräset framför henne, och längre bort två likadana gropar på rad mot kullarna. Hon tittar bara uppåt | **"Oj! Akta gropen, rosa dinon!"** |
+| 0:10 | Helbild: gropen syns i gräset framför henne, och längre bort två likadana gropar på rad mot kullarna. Ett svagt dunk långt borta, blommorna vid kanten darrar (24/12). Hon tittar bara uppåt | **"Oj! Akta gropen, rosa dinon!"** |
 | 0:14 | Framfötterna kliver i luften, hon tippar ner. Damm. Trollsländan flyger sin väg | **"Hoppsan! Rakt ner."** |
 | 0:18 | Huvudet kommer upp över kanten, häpet. Hon skakar av sig lite jord. En klump ligger kvar på huvudet, och hon pustar bort den | **"Gick det bra, rosa dinon?"** · hon svarar med ett litet läte och nickar · **"Vilken tur. Det var mjukt där nere."** |
 | 0:26 | Hon tittar upp mot kanten, åt båda håll | **"Men hur ska rosa dinon komma upp?"** |
@@ -69,7 +69,7 @@ Räkningen är invävd: varje stock får sitt tal när den landar i gräset och 
 | 3:02 | Hon poppar upp över kanten. Rosa dinon hoppar till och skrattar | **"Tittut!"** |
 | 3:06 | Lilla dinon hoppar upp igen, tre hopp, ut i gräset | **"Stockarna är en trappa. Lilla dinon klarar det alldeles själv."** |
 | 3:14 | Dunk … dunk. Småstenarna på kanten hoppar till och blommorna skakar. Båda dinorna tittar upp med öppen mun (närmare bild), sedan mot kullarna | **"Hör! Det dunkar i marken."** |
-| 3:19 | Långt borta går en jättedino förbi. Dinorna tittar på den och sedan ner i gropen. Översikt snett uppifrån: en rund häl och tre tår, och spåren som leder bort mot kullarna. Kritan ritar en gul linje runt fotspåret, och sedan lyser de andra spåren upp | **"En jättedino! Och gropen är ett jättefotspår!"** |
+| 3:19 | Långt borta går en jättedino förbi. Dinorna tittar på den, sedan på varandra och på oss med stora ögon (ett kort reaktionsslag i replikens paus, 24/12), och sedan ner i gropen. Översikt snett uppifrån: en rund häl och tre tår, och spåren som leder bort mot kullarna. Kritan ritar en gul linje runt fotspåret, och sedan lyser de andra spåren upp | **"En jättedino! Och gropen är ett jättefotspår!"** |
 | 3:26 | Trollsländan kommer tillbaka. Rosa dinon följer den med nosen i vädret, lilla dinon piper, och rosa dinon stannar precis vid kanten och tittar ner. Trollsländan landar på hennes nos | **"Haha! Inte en gång till."** |
 | 3:34 | De vinkar med huvudet och svansen. Trollsländan är med och landar på lilla dinons huvud. Kritringen, svart, kortet | **"Hej då, rosa dinon! Hej då, lilla dinon!"** |
 

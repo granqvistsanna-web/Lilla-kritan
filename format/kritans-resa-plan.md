@@ -10,7 +10,7 @@ Förslag från Claude 2026-12-22, utökat 2026-12-23 med **skogen** och **öknen
 | [106 Nordpolen](../avsnitt/106-bussen-till-isen/manus.md) | godkänd 23/12, småändringar efteråt väntar på Sanna |
 | [108 bondgården](../avsnitt/108-bussen-till-bondgarden/manus.md) | förhandsvisning klar, väntar på Sanna |
 | [107 djungeln](../avsnitt/107-bussen-till-djungeln/manus.md) | förhandsvisning klar (4:41), väntar på Sanna |
-| [110 floden](../avsnitt/110-bussen-till-floden/manus.md) | manus godkänt 23/12, krokodilen görs först |
+| [110 floden](../avsnitt/110-bussen-till-floden/manus.md) | manus godkänt 23/12, byggd 24/12, väntar på Malins röst (krediter 28/12) och klippet där nallen kliar sig |
 | [111 skogen](../avsnitt/111-bussen-till-skogen/manus.md) | manus godkänt 24/12, djuren görs först |
 
 De fyra första blir mixen [Resa med bussen](../produktion/youtube/mix/resa-mix/plan.md). Resorna nedan blir **resemix 2**.
@@ -20,7 +20,7 @@ De fyra första blir mixen [Resa med bussen](../produktion/youtube/mix/resa-mix/
 | # | Resa | Stora ögonblicket | Djurdockor att göra | Varför här |
 |---|---|---|---|---|
 | 1 | **Bussen till floden** | flodhästen blåser en jättebubbla | **1** (krokodilen); strutsen, noshörningen och flodhästen finns | snabbast att göra |
-| 2 | **Bussen till skogen** (ny) | dunk på taket: ekorren tappar kottar | 3 (älgen, ugglan, ekorren); igelkotten finns | svenska djur som barnet kan träffa på. Granen till introt, mossa-, blåbärs- och kottebilder finns |
+| 2 | **Bussen till skogen** (ny) | dunk på taket: ekorren tappar kottar | 5 (älgen, haren, ugglan, ekorren, igelkotten i profil) | svenska djur som barnet kan träffa på. Granen till introt, mossa-, blåbärs- och kottebilder finns |
 | 3 | **Bussen till havet** | delfinen simmar runt bussen (tittut) | 4 (krabban och delfinen har bara en gammal bild) | bussen under vattnet är en ny värld, men också mest nytt i bild |
 | 4 | **Bussen till öknen** (ny) | bussen sitter fast, kamelen puttar loss den | 3 (kamelen, ökenräven, ökenråttan); ödlan har en ny figur | första gången bussen behöver hjälp av en kompis |
 | 5 | **Bussen till Australien** | ungen tittar upp ur pungen | 4 (emun har bara en gammal bild) | mest nytt, bäst när resten går på rutin |
@@ -91,7 +91,7 @@ Stopp 4 frågar *"Vad låter så?"* i stället för *"Vem är det där?"*, efter
 |---|---|---|
 | mossa | *Mossa! Mossan är mjuk.* | nallen lutar kinden mot den och blundar |
 | blåbär | *Blåbär! Blåbären växer i skogen.* | ett bär rullar fram, nallen blir blå om munnen |
-| en lövhög | *En lövhög! Här sover igelkotten.* | den lilla igelkotten kryper in och blundar |
+| en lövhög | *En lövhög! Här sover igelkotten.* | löven lägger sig över den lilla igelkotten, som blundar |
 
 Ekorren och kotten nämns inte i pausen, för de är hemliga till stopp 4. Mossan är svår att känna igen som teckning: prova den på en sten, annars byts den mot en stubbe (*"En stubbe! Barken är skrovlig."*).
 

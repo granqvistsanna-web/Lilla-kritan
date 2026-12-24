@@ -8,6 +8,8 @@
 //! vit mask genom #toon, konturen ett baksideskal på ett spökskelett som skjuts bort från kameran (konturdjup), så att linjen blir ren
 //! (Sanna 21/12: "cat needs to have clean lines"). Ingen line boil eller pastell på katten; svag line boil på 2D-delarna.
 pub mod en;
+pub mod nalle_bild;
+pub mod nalle_flow;
 use fframes::three_d::*;
 fframes::include_media_dir!(pub struct Bilder, "media");
 use fframes::{AudioMap, AudioTimestamp::{Eof, Second}, AudioTrack, Duration, FFramesContext, Frame, Svgr, Video};

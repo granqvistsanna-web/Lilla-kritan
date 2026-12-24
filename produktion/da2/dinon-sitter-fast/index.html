@@ -7,6 +7,13 @@
 <script>
 Promise.all(['bas.html', 'film.js', 'rost-langd.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost]) => {
   if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
-  document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replace('/*FILM*/', () => `const ROST_L = ${rost};\n${kod}`)); document.close();
+  // Munnen rakt framifrån (Sanna 24/12, 1:36: "polish mouth position"): den öppna munnen satt i leendets botten, på hakans kant. Framifrån öppnas den nu
+  // mitt på läpplinjen (kurvan före leendets häng), från sidan som förut.
+  const BYT = [['antialias: true,', 'antialias: true, alpha: true,'],
+    ['if (UT.leende > 0.02) { const a = j[0], b = j.at(-1), l = Math.hypot', 'const j0 = j; if (UT.leende > 0.02) { const a = j[0], b = j.at(-1), l = Math.hypot'],
+    ['const op = Math.max(UT.oppen, UT.forv > 0.5', 'const fr_ = 1 - mjukk((Math.abs(c) - 0.25) / 0.3), i_ = Math.floor(j.length * (0.62 - 0.12 * fr_)), mA = [j[i_][0] + (j0[i_][0] - j[i_][0]) * fr_, j[i_][1] + (j0[i_][1] - j[i_][1]) * fr_]; window.MUN_PX = [mA[0] * 1920 / W, mA[1] * 1920 / W];   /* munnens plats i bild, för saften */ const op = Math.max(UT.oppen, UT.forv > 0.5'],
+    ['const m = j[Math.floor(j.length * 0.62)], r0 =', 'const m = mA, r0 =']];
+  for (const [fran, till] of BYT) { if (html.split(fran).length !== 2) throw new Error('bas.html: hittar inte ' + fran); html = html.replace(fran, () => till); }
+  document.open(); document.write(html.replace('/*FILM*/', () => `const ROST_L = ${rost};\n${kod}`)); document.close();
 });
 </script>

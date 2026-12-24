@@ -233,8 +233,9 @@ def ansikte(bild,inne,djup,q,i,namn,M,sk,min_):
     else:                                                           # runt O (gäspningen, häpen): en öppen mun strax under nosen
         ho=nb*(.06+.36*g)*sk; bb=nb*(.13+.17*g)*sk*(1-.15*max(f,0)); C=Q(lut*1.6,.19+.06+.36*g); mm=pe.ell(C,(bb,ho),q['nr'][i]); pa(mm,MUN)
         if g>.4: pa(np.minimum(mm,pe.ell(C+v*ho*.75,(bb*.72,ho*.55),q['nr'][i])),(226,112,112),mjuk((g-.4)/.3))
-def nalle(d,namn,kt,t):
-    x,q=rutor(namn),sparat(namn); nara=False; pad=0; k=x.shape[2]/640; i=int(np.clip(round(kt*24),0,len(x)-1)); vrid=0.; ute=t<d['ute']; im=x[i]
+def laget(d,namn,kt,t):
+    """allt om nallen vid t utom bildpunkterna: klippets ruta, platsen, skalan, vridningen och minen (nalle() här, och nalle-tabell.py för nallen i fframes)"""
+    x,q=rutor(namn),sparat(namn); nara=False; pad=0; k=x.shape[2]/640; i=int(np.clip(round(kt*24),0,len(x)-1)); vrid=0.; ute=t<d['ute']
     if ute:                                                         # utifrån: huvudet på samma plats och 15 % större och lite längre ner än 3D-nallens (Sanna 22/12: "make bear a bit bigger and move down a bit"; lage-*.txt: halsens punkt och huvudets höjd)
         _,mx,my,hh,vrid=d['lage'](min(t,d['glid'][0]-1/FPS) if 'glid' in d else t); sk=.0108*1.15*hh; M=np.array([mx+(.17 if t>d.get('iris',1e9)-1e-3 else .02)*hh-316*sk,my+.375*hh-205*sk])
         if 'glid' in d and t>d['glid'][0]:                          # samma nalle hela vägen: huvudet går mjukt från platsen i bussfönstret till platsen inne i bussen
@@ -258,20 +259,26 @@ def nalle(d,namn,kt,t):
         if 'gung' in d and nara: M[1]-=LYFT      # ritas högre upp och flyttas ner efter vridningen, annars kapas magen snett i underkanten
     if M[0]+480*sk<0 or M[0]>W: return None
     if namn=='hoppar': M[1]-=60*sk-(.6*max(q['m'][0,1]-q['m'][i,1],0)*sk if nara else 0)                                   # klippet har 120 px mer luft uppåt (laga-hopp.py)
+    lyft=LYFT if 'gung' in d and nara else 0; c=(d['lage'](t)[1],d['lage'](t)[2]) if ute else (M[0]+316*sk,M[1]+360*sk); min_=None
+    if q is not None:
+        bl=max([np.exp(-((t-b-.08)/.055)**2) for b in d['blink']]+[fonster(t,a,b,.3) for a,b in d.get('blunda',())]+[0]); ga=0.
+        if 'gasp' in d: ga=fonster(t,*d['gasp'],.45); bl=max(bl,mjuk((ga-.2)/.3))
+        if 'blas' in d: ga=max(ga,.3*max(fonster(t,a,b,.16) for a,b in d['blas']))      # liten rund mun, ögonen öppna
+        fo=fonster(t,*d['forv'],.14) if 'forv' in d else 0.
+        min_=(bl,any(a<=t<=b for a,b in d['glad']) and ga<.05 and fo<.05,ga,fo,bryn_vid(d,t) if 'bryn' in d else None,(fonster(t,*d['tugg'][:2],.2),max(t-d['tugg'][0],0)/d['tugg'][2]) if 'tugg' in d else (0.,0.))
+    return i,k,M,sk,vrid,c,pad,lyft,min_
+def nalle(d,namn,kt,t):
+    if (g:=laget(d,namn,kt,t)) is None: return None
+    i,k,M,sk,vrid,c,pad,lyft,min_=g; im=rutor(namn)[i]
     B=(W+2*pad,H+2*pad)                                             # luften runt om när nallen lutar sig, annars kapas örat och ärmen vid bildkanten
     while sk/k<.55: im=cv2.resize(im,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); k/=2
     s1=sk/k; A=np.array([[s1,0,M[0]+(s1-1)/2],[0,s1,M[1]+(s1-1)/2]])
     rgb,al=nyckla(im); wa=lambda x:cv2.warpAffine(x,A,B,flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
     rgb=np.clip(wa(rgb),0,255); al=cv2.GaussianBlur(wa(al),(0,0),max(1.25*s1,1.05*sk,.4)); al=np.clip((al-.56)*max(2.2*sk,1.8)+.5,0,1)   # trapporna från 360p slätas ut, konturen skärps igen
     hel=(al>.5).astype(np.uint8); djup=cv2.distanceTransform(hel,cv2.DIST_L2,5); inne=np.clip(djup-3.2*sk,0,1)
-    if q is not None:
-        bl=max([np.exp(-((t-b-.08)/.055)**2) for b in d['blink']]+[fonster(t,a,b,.3) for a,b in d.get('blunda',())]+[0]); ga=0.
-        if 'gasp' in d: ga=fonster(t,*d['gasp'],.45); bl=max(bl,mjuk((ga-.2)/.3))
-        if 'blas' in d: ga=max(ga,.3*max(fonster(t,a,b,.16) for a,b in d['blas']))      # liten rund mun, ögonen öppna
-        fo=fonster(t,*d['forv'],.14) if 'forv' in d else 0.
-        ansikte(rgb,inne,djup,q,i,namn,M,sk,(bl,any(a<=t<=b for a,b in d['glad']) and ga<.05 and fo<.05,ga,fo,bryn_vid(d,t) if 'bryn' in d else None,(fonster(t,*d['tugg'][:2],.2),max(t-d['tugg'][0],0)/d['tugg'][2]) if 'tugg' in d else (0.,0.)))
+    if min_ is not None: ansikte(rgb,inne,djup,sparat(namn),i,namn,M,sk,min_)
     r=min(3+.01*360*sk,.03*360*sk); kant=np.clip(r-cv2.distanceTransform(1-hel,cv2.DIST_L2,5)+.5,0,1)      # 3 px + 1 % av höjden; tunnare när nallen är pytteliten
-    if vrid or ('gung' in d and nara): c=(d['lage'](t)[1],d['lage'](t)[2]) if ute else (M[0]+316*sk,M[1]+360*sk); Rm=cv2.getRotationMatrix2D(c,-vrid,1); Rm[1,2]+=LYFT if 'gung' in d and nara else 0; rgb,al,kant=(cv2.warpAffine(x,Rm,B,flags=cv2.INTER_LINEAR) for x in (rgb,al,kant))
+    if vrid or lyft: Rm=cv2.getRotationMatrix2D(c,-vrid,1); Rm[1,2]+=lyft; rgb,al,kant=(cv2.warpAffine(x,Rm,B,flags=cv2.INTER_LINEAR) for x in (rgb,al,kant))
     if pad: rgb,al,kant=(x[pad:-pad,pad:-pad] for x in (rgb,al,kant))
     return rgb,al[...,None],kant[...,None]*.985
 TONA=5/30                                                           # mjuk skarv på framifrånposen

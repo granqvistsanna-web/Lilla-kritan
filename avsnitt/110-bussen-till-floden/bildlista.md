@@ -4,17 +4,17 @@ Det fasta (planeten, bussen, fönstret, kritan, rullgardinen, muggen, nallen, pr
 
 | # | Typ | Vad | Finns? | Klar |
 |---|---|---|---|---|
-| 1 | Intro | platsen *floden* (en `Plats` över södra Afrika, Zambezi som förebild, inte samma ställe som savannen), ikonen vassknippet | görs, samma bild som nr 4 | ☐ |
-| 2 | Bakgrund | kvällsgul himmel, låga kullar, floden, strand | prompt nedan | ☐ |
-| 3 | Lager | buske, träd med tjock stam, stenar | prompt nedan | ☐ |
-| 4 | Lager | vassknippet, lerpölen, den lilla ön (även fikapausen, konturer med `verktyg/kontur.py`) | prompt nedan | ☐ |
+| 1 | Intro | platsen *floden* (en `Plats` över södra Afrika, Zambezi som förebild, inte samma ställe som savannen), ikonen vassknippet | klar 24/12, `nalle-flow/intro/media/vass.png` | ☑ |
+| 2 | Bakgrund | kvällshimmel i persika och gult (så att den gula kritkonturen syns), låga kullar, floden, strand | klar 24/12, Flow 0 krediter ([`lager-prov.jpg`](lager-prov.jpg)) | ☑ |
+| 3 | Lager | buske, träd med tjock stam, stenar | klar 24/12, Flow 0 krediter | ☑ |
+| 4 | Lager | vassknippet, lerpölen, den lilla ön (även fikapausen, konturer med `verktyg/kontur.py`) | klar 24/12, Flow 0 krediter | ☑ |
 | 5 | Djur | strutsen | [`struts-tva`](../../rekvisita/struts-tva.md), godkänd | ☑ |
 | 6 | Djur | noshörningen | [`noshorning-fyra`](../../rekvisita/noshorning-fyra.md) | ☑ |
 | 7 | Djur | flodhästen | [`flodhast-fyra`](../../rekvisita/flodhast-fyra.md), godkänd | ☑ |
 | 8 | Djur | krokodilen i profil | [`krokodil-fyra`](../../rekvisita/krokodil-fyra.md), förlaga A vald av Sanna 23/12 ([`krokodil-prov.jpg`](krokodil-prov.jpg)), riggad, godkänd 23/12 | ☑ |
-| 9 | Nallen | kliar sig på magen | nytt Flow-klipp (prompt nedan) | ☐ |
+| 9 | Nallen | kliar sig på magen | väntar på Sannas Flow-klipp (prompt nedan). Stopp 2 stannar på noshörningen tills det finns | ☐ |
 | 10 | Nallen | skakar, blundar, skrattar, vinkar | `gungar`, `andas`, `fnissar`, `arm` finns, blundandet i kod | ☑ |
-| 11 | Kod | bubblan, vattenytan framför krokodilen och flodhästen, löven och fjädrarna | i `produktion/kritans-resa/stopp/` | ☐ |
+| 11 | Kod | bubblan, vattenytan framför krokodilen och flodhästen, löven och fjädrarna | klart 24/12, `stopp/src/flod.rs` och `floden.rs` | ☑ |
 
 ## Krokodilen, förlagan
 
