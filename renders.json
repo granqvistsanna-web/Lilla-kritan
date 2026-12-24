@@ -1,5 +1,5 @@
 {
- "at": 1798101722,
+ "at": 1798101738,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -93,14 +93,6 @@
    "koad": 1798100664
   },
   {
-   "text": "wh.sh",
-   "vad": "render",
-   "koad": 1798100825,
-   "start": 1798100825,
-   "slut": 1798100856,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/022-kaninen-ater-frukost/film/avsnitt-022-de.mp4",
    "vad": "render",
    "koad": 1798100940,
@@ -160,7 +152,9 @@
    "text": "job1.sh",
    "vad": "render",
    "koad": 1798101575,
-   "start": 1798101665
+   "start": 1798101665,
+   "slut": 1798101738,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden --de",
