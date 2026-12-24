@@ -302,7 +302,7 @@ fn ater(x: f64, t: f64) -> Lage {
     l.sak = Sak::Pannkaka;
     let m = t - T("25s");
     l.fp = if t < sista { let s = if a < 7.8 { a } else { 7.8 + (a - 7.8).min(4.6) }; ror(|u| { let (f, mut p) = sak_slinga(u, [PANNKAKA[0], PANNKAKA[1]]); p.sak_fri = PANNKAKA; p.bas.armar[0] += 50. * p.rack[0]; p.bas.luta -= 5. * p.rack[0]; (f, p) }, s) } else { ror(|u| ata_del(u, 2.), (t - sista).min(4.6)) };
-    if m > -0.4 { let mut mage = st("jatteglad", "magen", 0., [0., 0.]); mage.1.bas.klapp += 34. + 16. * (2. * PI * 1.6 * m).sin() * e(m, 0.1, 0.4); l.fp = bl(l.fp, blinka_fp(mage, t), e(m, -0.4, 0.1)); if m > -0.2 { l.sak = Sak::Ingen; l.fp.1.sak_mun = 0.; } fniss(&mut l.fp.1, m, 0.4); }
+    if m > -0.4 { let mut mage = st("jatteglad", "magen", 0., [0., 0.]); mage.1.bas.klapp += 34. + 16. * (2. * PI * 1.6 * m).sin() * e(m, 0.1, 0.4); l.fp = bl(l.fp, blinka_fp(mage, t), e(m, -0.4, 0.1)); if m > -0.45 { l.sak = Sak::Ingen; l.fp.1.sak_mun = 0.; } fniss(&mut l.fp.1, m, 0.4); }
     if !matches!(rad_vid(t).id.as_str(), "23" | "24" | "25" | "25s") { l.fp = lugn(t); l.sak = Sak::Ingen; }
     l
 }
@@ -385,7 +385,7 @@ static KAMERA: LazyLock<Vec<Nyckel>> = LazyLock::new(|| { use X::*;
     let sov = [v.kudde - 22., 591.];
     n("40", 0.5, 2.6, Folj(60.), g1, 1.); n("40", 3.5, 0., Vid(v.kudde), fot(0.95, 930.), 0.95); n("41", 0., 0., Vid(sov[0] + 60.), sov[1] - 40., 1.2); n("42", 0., 0., Vid(sov[0] - 130.), sov[1], 1.8); n("43", 0., 0., Vid(v.kudde), fot(HEL, 930.), HEL);
     // arket: upp över väggens överkant till tomt papper · sången: längre ut, så att väggen och älgen syns under raden · ner igen
-    n("44", 0.1, 2.2, Vid(v.kudde), -1080., HEL); n("56s", 0., 2.4, Vid(v.kudde + 60.), 1085. - 540. / 0.62, 0.62); n("57", 0., 1.8, Vid(v.kudde), fot(HEL, 930.), HEL);
+    n("44", 0.1, 2.2, Vid(v.kudde), -1080., HEL); n("56s", 0., 2.4, Vid(v.kudde + 60.), 985. - 540. / 0.62, 0.62); n("57", 0., 1.8, Vid(v.kudde), fot(HEL, 930.), HEL);
     k.sort_by(|a, b| a.t.total_cmp(&b.t)); k });
 pub fn kamera(t: f64) -> Kam {
     let ax = algen_rad(t).map_or(760., |l| l.x);
@@ -422,7 +422,7 @@ pub fn marken(t: f64) -> Vec<Marke> {
     let mut ut: Vec<(f64, Marke)> = (0..7).map(|i| {
         let j = i as f64; let sen = if i < 4 { 0. } else { 0.7 }; let rada = e(t, sang + sen, sang + sen + 1.5);   // den övre raden först, så att märkena inte möts
         let ark = if i < 4 { [390. + 380. * j, 330.] } else { [580. + 380. * (j - 4.), 745.] };
-        let [_, mut y] = mix2(ark, [0., 108.], rada); let at = if i < 4 { rada } else { e(t, sang + 0.3, sang + 1.3) }; let mut x = mix(ark[0], 192. + 256. * j, at); let d = mix(330., 196., at);
+        let [_, mut y] = mix2(ark, [0., 132.], rada); let at = if i < 4 { rada } else { e(t, sang + 0.3, sang + 1.3) }; let x = mix(ark[0], 192. + 256. * j, at); let mut d = mix(330., 214., at);
         // studsarna: ramsan, svaren och sången. Märket lyfter före ordet och landar på det
         let mut slag = vec![t44 + 2.0 + 0.16 * j, T(["45", "46", "47", "48", "49", "50", "51"][i]) + 0.45];
         if i == 3 { slag.push(T("53") + 0.35); } if i == 5 { slag.push(T("55") + 0.35); }
@@ -433,8 +433,11 @@ pub fn marken(t: f64) -> Vec<Marke> {
         y -= 0.13 * d * lyft; let t0 = slag[n];
         let gung = GUNG.iter().map(|[a, b]| stund(u, *a, *b, 0.4)).sum::<f64>() * (2. * PI * u / 1.45).sin() + stund(t, T("56") + 0.9, T("56") + 3., 0.4) * (2. * PI * (t - T("56")) / 1.1).sin();
         let vila = if i == 6 { stund(u, 20.7, 26.0, 0.6) } else { 0. };   // "Söndag somnar": lutar sig och vilar
-        x += 0.; y += 10. * vila - 420. * bort;
-        (if t - t0 < 0.6 || lyft > 0. { 1. } else { 0. }, Marke { i, t0, t1: 1e9, x, y, d, tilt: TILT[i] * (1. - vila) + 7. * gung + 16. * vila, gnistor: n < 1 || i == 3 && t0 == T("53") + 0.35 || i == 5 && t0 == T("55") + 0.35 })
+        // den dag som sjungs växer (nedåt, så att överkanten ligger still) och krymper när nästa ord kommer
+        let sjungs = if u > 1. { SANG[i].iter().map(|a| { let nasta = SANG.iter().flat_map(|d| d.iter()).filter(|b| *b > a).fold(1e9, |m: f64, b| m.min(*b)); stund(u, a - 0.2, (a + 0.95).min(nasta + 0.02), 0.25) }).fold(0., f64::max) } else { 0. };
+        y += 0.17 * d * sjungs; d *= 1. + 0.34 * sjungs;
+        y += 10. * vila - 420. * bort;
+        (if t - t0 < 0.6 || lyft > 0. || sjungs > 0. { 1. } else { 0. }, Marke { i, t0, t1: 1e9, x, y, d, tilt: TILT[i] * (1. - vila) + 7. * gung + 16. * vila, gnistor: n < 1 || i == 3 && t0 == T("53") + 0.35 || i == 5 && t0 == T("55") + 0.35 })
     }).collect();
     ut.sort_by(|a, b| a.0.total_cmp(&b.0));
     ut.into_iter().map(|m| m.1).collect()

@@ -132,7 +132,7 @@ Handlingen kommer alltid före Malins replik. Namnet på väggen tonas bort när
 | 54 | Alla märkena stilla igen. **Gisspaus 2,5 s** | Vilken dag badar älgen? | – |
 | 55 | Lördagens märke studsar till och glimtar | På lördag! | `pop`, `plask` lågt |
 | 56 | Alla sju märkena gungar till en gång tillsammans | En hel vecka! | `glimt` |
-| – **ny** | **Sången** (tillagd 2026-12-24, inte en del av den godkända version 2; replikerna är orörda). Märkena lägger sig i en rad högst upp och kameran åker ner, så att älgen på kudden syns under dem. Varje märke studsar på sitt dagnamn. På *"det blir sju"* och *"Sju små märken på en rad"* gungar alla sju. På *"Söndag somnar"* lutar sig söndagens märke, på *"Måndag vaknar"* studsar måndagens. Älgen vilar och viftar med ett öra i takt | – (sången, tiderna i [`suno.md`](suno.md)) | `det-blir-sju` hel, en gång, bakgrundsmusiken tyst |
+| – **ny** | **Sången** (tillagd 2026-12-24, inte en del av den godkända version 2; replikerna är orörda). Märkena lägger sig i en rad högst upp och kameran åker ner, så att älgen på kudden syns under dem. Varje märke studsar och växer på sitt dagnamn och krymper när nästa sjungs. På *"det blir sju"* och *"Sju små märken på en rad"* gungar alla sju. På *"Söndag somnar"* lutar sig söndagens märke, på *"Måndag vaknar"* studsar måndagens. Älgen vilar och viftar med ett öra i takt | – (sången, tiderna i [`suno.md`](suno.md)) | `det-blir-sju` hel, en gång, bakgrundsmusiken tyst |
 | **Hej då** | | | |
 | 57 | Kameran glider ner till älgen som vilar på kudden | Hej då, älgen. Vi ses! | – |
 | – | Prenumerera-kortet, outrot | – | – |
