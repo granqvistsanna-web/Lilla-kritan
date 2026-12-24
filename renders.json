@@ -1,5 +1,5 @@
 {
- "at": 1798113831,
+ "at": 1798113837,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -180,7 +180,8 @@
   {
    "text": "avsnitt/059-raven-plockar-blabar/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
-   "koad": 1798113565
+   "koad": 1798113565,
+   "start": 1798113836
   },
   {
    "text": "okänt jobb",
