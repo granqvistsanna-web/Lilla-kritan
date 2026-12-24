@@ -1,5 +1,5 @@
 {
- "at": 1798127291,
+ "at": 1798127294,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -126,6 +126,17 @@
    "start": 1798127278,
    "slut": 1798127290,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1798127290,
+   "start": 1798127290
+  },
+  {
+   "text": "produktion/da2/platser",
+   "vad": "render",
+   "koad": 1798127293
   }
  ]
 }
