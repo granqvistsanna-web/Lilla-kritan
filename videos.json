@@ -22931,5 +22931,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-fframes.mp4",
   "status": "granska",
   "name": "104 engelska, ny rendering utan trasiga rutor"
+ },
+ "dinoland-intro-b": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-b-1224-1719.mp4",
+  "duration": 15.0,
+  "rendered": "2026-12-24 17:19",
+  "file": "produktion/da2/intro/dinoland-intro-b.mp4",
+  "status": "granska",
+  "name": "Dinoland intro B: rosa dinon går i dalen"
  }
 }
