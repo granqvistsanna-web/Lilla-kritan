@@ -1,5 +1,5 @@
 {
- "at": 1798124259,
+ "at": 1798124267,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/platser",
    "vad": "förhandsvisning",
-   "koad": 1798124116
+   "koad": 1798124116,
+   "start": 1798124266
   },
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
