@@ -1,14 +1,6 @@
 {
- "at": 1798086384,
+ "at": 1798086462,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "render",
-   "koad": 1798084897,
-   "start": 1798085107,
-   "slut": 1798085123,
-   "kod": 0
-  },
   {
    "text": "kollwav.py",
    "vad": "render",
@@ -130,7 +122,9 @@
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798086061,
-   "start": 1798086361
+   "start": 1798086361,
+   "slut": 1798086462,
+   "kod": 0
   },
   {
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
