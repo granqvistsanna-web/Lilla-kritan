@@ -1,5 +1,5 @@
 {
- "at": 1798089060,
+ "at": 1798089063,
  "jobb": [
   {
    "text": "radio.mjs",
@@ -7,14 +7,6 @@
    "koad": 1798088509,
    "start": 1798088705,
    "slut": 1798088707,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-en.mp4",
-   "vad": "render",
-   "koad": 1798088517,
-   "start": 1798088517,
-   "slut": 1798088687,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "bas.mjs",
    "vad": "render",
    "koad": 1798089058,
-   "start": 1798089058
+   "start": 1798089058,
+   "slut": 1798089062,
+   "kod": 0
   }
  ]
 }
