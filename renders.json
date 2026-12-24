@@ -1,5 +1,5 @@
 {
- "at": 1798101003,
+ "at": 1798101005,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -52,7 +52,8 @@
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
    "vad": "render",
-   "koad": 1798099470
+   "koad": 1798099470,
+   "start": 1798101004
   },
   {
    "text": "ord.sh",
