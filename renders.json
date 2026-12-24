@@ -1,5 +1,5 @@
 {
- "at": 1798073781,
+ "at": 1798073817,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/fframes",
@@ -7,14 +7,6 @@
    "koad": 1798072410,
    "start": 1798073452,
    "slut": 1798073556,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
-   "vad": "render",
-   "koad": 1798072652,
-   "start": 1798072878,
-   "slut": 1798073439,
    "kod": 0
   },
   {
@@ -96,7 +88,9 @@
    "text": "produktion/youtube/mix/godnatt-mix",
    "vad": "render",
    "koad": 1798073630,
-   "start": 1798073780
+   "start": 1798073780,
+   "slut": 1798073817,
+   "kod": 0
   },
   {
    "text": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
