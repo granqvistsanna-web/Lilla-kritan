@@ -1,5 +1,5 @@
 {
- "at": 1798099083,
+ "at": 1798099114,
  "jobb": [
   {
    "text": "avsnitt/022-kaninen-ater-frukost",
@@ -120,6 +120,11 @@
    "start": 1798099053,
    "slut": 1798099083,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-sitter-fast",
+   "vad": "förhandsvisning",
+   "koad": 1798099114
   }
  ]
 }
