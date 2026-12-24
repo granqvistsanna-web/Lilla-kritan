@@ -1,5 +1,5 @@
 {
- "at": 1798149702,
+ "at": 1798149721,
  "jobb": [
   {
    "text": "strip-g.mjs",
@@ -120,6 +120,26 @@
    "start": 1798149688,
    "slut": 1798149701,
    "kod": 0
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798149721
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798149721
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798149721
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798149721
   }
  ]
 }
