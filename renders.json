@@ -1,5 +1,5 @@
 {
- "at": 1798149873,
+ "at": 1798149892,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -120,6 +120,11 @@
    "start": 1798149863,
    "slut": 1798149872,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/pl/rost.txt",
+   "vad": "render",
+   "koad": 1798149891
   }
  ]
 }
