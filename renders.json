@@ -1,5 +1,5 @@
 {
- "at": 1798118729,
+ "at": 1798118735,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -63,14 +63,6 @@
    "koad": 1798116982,
    "start": 1798118505,
    "slut": 1798118515,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "förhandsvisning",
-   "koad": 1798116997,
-   "start": 1798116998,
-   "slut": 1798117387,
    "kod": 0
   },
   {
@@ -177,7 +169,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798118545,
-   "start": 1798118726
+   "start": 1798118726,
+   "slut": 1798118734,
+   "kod": 0
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken",
