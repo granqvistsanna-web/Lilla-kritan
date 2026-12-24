@@ -1,14 +1,6 @@
 {
- "at": 1798137781,
+ "at": 1798138153,
  "jobb": [
-  {
-   "text": "klar-inne.sh",
-   "vad": "sätter ihop",
-   "koad": 1798129952,
-   "start": 1798130012,
-   "slut": 1798130472,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten/fframes",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "klar-inne.sh",
    "vad": "sätter ihop",
    "koad": 1798133132,
-   "start": 1798133132
+   "start": 1798133132,
+   "slut": 1798138153,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
