@@ -1,14 +1,6 @@
 {
- "at": 1798156716,
+ "at": 1798156761,
  "jobb": [
-  {
-   "text": "produktion/da2/",
-   "vad": "render",
-   "koad": 1798154561,
-   "start": 1798155253,
-   "slut": 1798155553,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "natt2-kor.sh",
    "vad": "render",
    "koad": 1798156084,
-   "start": 1798156716
+   "start": 1798156716,
+   "slut": 1798156761,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
