@@ -19,10 +19,10 @@ Bajka o lecie ☀️🐸 Lato w książeczce | Spokojne bajki dla maluchów | Ma
 ```
 Zobacz, książeczka! W środku jest lato. Kredka rysuje słoneczko. Hura! Cześć, żabko! Uff, jak gorąco! Przydałoby się coś zimnego. Kredka rysuje lody. Mniam, zimne i pyszne! Ojej, lody na nosku! A potem hop i chlup do wody! Pływamy sobie w stawku. Co jeszcze mamy latem? Kwiatki: czerwony, żółty, fioletowy i różowy. Który podoba ci się najbardziej? Jest też piasek, wiaderko i łopatka. Kopiemy, odwracamy i w górę. Wieża! I jeszcze jedna. Tadam, zamek z piasku!
 
-Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co rysuje kredka? Który kwiatek jest najładniejszy? Ile wież ma zamek? Szukamy też czterech kolorów.
+Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co rysuje kredka? Który kwiatek jest najładniejszy? Ile wież buduje żabka? Szukamy też czterech kolorów.
 
 0:00 Książeczka! W środku jest lato
-[rad 04] Kredka rysuje. Co to będzie?
+[rad 05] Kredka rysuje. Co to będzie?
 [rad 07] Cześć, żabko!
 [rad 67] Uff, ale gorąco!
 [rad 14] Kredka rysuje coś zimnego

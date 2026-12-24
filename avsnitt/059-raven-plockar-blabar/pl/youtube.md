@@ -17,7 +17,7 @@ Bajka o jagodach 🦊🫐 Lisek zbiera jagody | Spokojne bajki dla maluchów | M
 ## Beskrivning
 
 ```
-Cześć, lisku! Zbierasz jagody? Pyk, pyk, pyk, prosto do łapek! Ojej, łapki są pełne i jagódka ucieka! Kredka rysuje koszyk. Dziękujemy, kredko! Mniam, jaka słodziutka jagódka! Ha, ha, lisek ma niebieski języczek! Ale na dużym krzaczku jagody rosną bardzo wysoko. Kredka rysuje schodki. Wchodzimy na górę: raz, dwa! Są jeszcze jakieś jagody? Pomożesz liskowi je znaleźć? Są, za pieńkiem! Tadam, cały koszyk jagód! A lisek ma niebieski nosek, niebieski języczek i niebieskie ząbki.
+Cześć, lisku! Zbierasz jagody? Pyk, pyk, pyk, prosto do łapek! Ojej, łapki są pełne i jagódka ucieka! Kredka rysuje koszyk. Dziękujemy, kredko! Mniam, jaka słodziutka jagódka! Ha, ha, lisek ma niebieski języczek! Ale na dużym krzaczku jagody rosną bardzo wysoko. Kredka rysuje schodki. Wchodzimy na górę: raz, dwa! Są jeszcze jakieś jagody? Pomożesz liskowi je znaleźć? Są, za pieńkiem! Ta-dam, cały koszyk jagód! A lisek ma niebieski nosek, niebieski języczek i niebieskie ząbki.
 
 Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co rysuje kredka? Gdzie jeszcze rosną jagody? Zbieramy razem: pyk, pyk, do koszyka!
 

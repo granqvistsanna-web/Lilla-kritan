@@ -32,8 +32,7 @@ Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótk
 [rad 25] Bawimy się razem: raz, dwa, trzy!
 [rad 30] Ale daleko! Gdzie jest piłka?
 [rad 33] Coś czerwonego! Poziomki
-[rad 36] Ojej! Wszystkie się poturlały
-[rad 37] Tylko jedna kreska? Co to będzie?
+[rad 36] Ojej! Wszystkie się poturlały. Co rysuje kredka?
 [rad 40] Jedna, dwie, trzy poziomki
 [rad 43] Dla kaczuszki, dla żabki i dla ciebie
 [rad 46] Ale to był piękny letni dzień!

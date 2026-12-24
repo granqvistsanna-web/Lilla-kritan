@@ -15,7 +15,7 @@ Der Fuchs pflückt Beeren 🦊🫐 | Bilderbuch für Kleinkinder: Wo sind noch B
 ## Beskrivning
 
 ```
-Der Malstift malt einen Busch mit blauen Beeren. Und wer ist da im Wald? Der Fuchs! Schau mal, so viele Beeren! Zupf, zupf, rein in die Pfoten. Huch, die Pfoten sind voll, und eine Beere kullert weg! Wo kommen die denn alle rein? Da malt der Malstift einen Korb. Bitte schön, kleiner Fuchs! Danke, lieber Malstift! Plopp, plopp, rein damit! Einmal naschen? Mjam! Haha, eine blaue Zunge! Am großen Busch hängen die Beeren ganz weit oben, und der Malstift malt einen Hocker. Gibt es noch mehr Beeren? Hilfst du dem Fuchs beim Suchen? Am Ende ist der Korb voll, und der Fuchs hat eine blaue Nase und eine blaue Zunge.
+Der Malstift malt einen Busch mit blauen Beeren. Und wer ist da im Wald? Der Fuchs! Schau mal, so viele Beeren! Zupf, zupf, rein in die Pfoten. Huch, die Pfoten sind voll, und eine Beere kullert weg! Wo kommen die Beeren denn alle rein? Da malt der Malstift einen Korb. Bitte schön, kleiner Fuchs! Danke, lieber Malstift! Plopp, plopp, rein damit! Einmal naschen? Mjam! Haha, eine blaue Zunge! Am großen Busch hängen die Beeren ganz weit oben, und der Malstift malt einen Hocker. Gibt es noch mehr Beeren? Hilfst du dem Fuchs beim Suchen? Am Ende ist der Korb voll, und der Fuchs hat eine blaue Nase und eine blaue Zunge.
 
 Ein gezeichnetes Bilderbuch übers Beerenpflücken im Wald, für kleine Kinder von etwa 1 bis 3 Jahren, mit kurzen Sätzen, vielen Wiederholungen und Zeit zum Schauen. Zum Mitmachen: Wo sind noch mehr Beeren? Und beim Pflücken sagen wir zusammen: zupf, zupf, rein in den Korb!
 

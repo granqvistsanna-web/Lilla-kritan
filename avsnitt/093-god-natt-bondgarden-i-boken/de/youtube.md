@@ -1,10 +1,10 @@
 # YouTube (tyska) – Avsnitt 093 Gute Nacht, Bauernhof
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-093-de.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/miniatyr-strimma-de.png`, miniatyrtext: "Gute Nacht, / Bauernhof!". Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-093-de.mp4` (3:33). Miniatyr: `thumbnail/miniatyr-strimma-de.png`, miniatyrtext: "Gute Nacht, / Bauernhof!". Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`de/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 **Krediten (CC BY) måste stå i beskrivningen.** Samma ljud som i den svenska filmen.
 
@@ -22,14 +22,14 @@ Auf dem Bauernhof geht die Sonne unter, und jetzt wollen alle schlafen. Der Mals
 Eine kurze gezeichnete Gutenachtgeschichte für kleine Kinder von etwa 1 bis 3 Jahren, zum gemeinsamen Anschauen vor dem Schlafengehen. Zum Mitmachen: Wir sagen den Tieren Gute Nacht, einem nach dem anderen, gähnen mit dem Lamm und zählen die Sterne.
 
 0:00 Auf dem Bauernhof geht die Sonne unter
-[rad 05] Der Traktor fährt nach Hause
-[rad 10] Gute Nacht, liebe Kuh
-[rad 14] Gute Nacht, kleines Schwein
-[rad 17] Gute Nacht, kleines Lamm
-[rad 41] Gute Nacht, liebes Huhn! Gute Nacht, ihr Küken!
-[rad 21] Gute Nacht, Scheune
-[rad 24] Acht Sterne
-[rad 27] Jetzt schlafen alle auf dem Bauernhof
+0:18 Der Traktor fährt nach Hause
+0:46 Gute Nacht, liebe Kuh
+1:13 Gute Nacht, kleines Schwein
+1:37 Gute Nacht, kleines Lamm
+2:07 Gute Nacht, liebes Huhn! Gute Nacht, ihr Küken!
+2:35 Gute Nacht, Scheune
+2:47 Acht Sterne
+3:05 Jetzt schlafen alle auf dem Bauernhof
 
 Kleine Kreide: gezeichnete Geschichten für kleine Kinder. Es passiert immer nur eine Sache auf einmal, mit vielen Wiederholungen.
 

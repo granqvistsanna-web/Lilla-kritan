@@ -46,7 +46,7 @@ Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłod
 ## Taggar
 
 ```
-bajka o jabłkach, jesień bajka dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, jabłka, jabłko, zbieranie jabłek, zbieramy jabłka, jabłoń, sad, jesień, owoce, koszyk, a kuku, zabawa w a kuku, akuku, zabawa w chowanego, lamparcik, lampart, bajka o jablkach, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
+bajka o jabłkach, jesienna bajka dla dzieci, spokojne bajki, bajki dla maluchów, bajki dla najmłodszych, bajki dla dzieci, bajki dla dwulatka, bajki dla 2 latka, bajki o zwierzętach, jabłka, jabłko, zbieranie jabłek, zbieramy jabłka, jabłoń, sad, jesień, owoce, koszyk, a kuku, zabawa w a kuku, akuku, zabawa w chowanego, lamparcik, lampart, bajka o jablkach, bajki dla maluchow, bajki dla najmlodszych, nauka mówienia, mała kredka
 ```
 
 ## Inställningar

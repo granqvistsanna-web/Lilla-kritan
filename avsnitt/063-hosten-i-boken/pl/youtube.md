@@ -22,15 +22,14 @@ Zobacz, książeczka! W środku jest jesień. Kredka rysuje listek, a potem list
 Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co rysuje kredka? Gdzie są żołędzie? Liczymy do trzech i szukamy czerwonego, żółtego i brązowego listka.
 
 0:00 Książeczka! W środku jest jesień
-[rad 04] Kredka rysuje. Co to będzie?
-[rad 06] Listek! Ale dużo listków!
-[rad 10] Cześć, lisku!
-[rad 12] Oj, ale wieje! Jak zimno!
+[rad 05] Kredka rysuje. Co to będzie?
+[rad 07] Listek! Ale dużo listków!
+[rad 10] Cześć, lisku! Oj, ale wieje!
 [rad 15] Kredka rysuje coś ciepłego
 [rad 19] Miękki i ciepły szalik
 [rad 22] Wielka góra listków! Hop!
 [rad 30] Czerwony, żółty i brązowy listek
-[rad 33] Liczymy żołędzie
+[rad 34] Liczymy żołędzie
 [rad 38] Patrz, wiewiórka!
 [rad 40] Grzybek, czerwony w białe kropki
 [rad 50] Kropelka na nosku! Pada deszczyk

@@ -3,7 +3,7 @@
 <!-- nattrapport -->
 ## Nattrapport, natten till 25 december 2026
 
-**Läget kl. 00.20 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
+**Läget kl. 00.05 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
 
 **Titlarna på de 33 nya tyska och polska filmerna är godkända av dig,** skrivet av dig i miniatyrsessionen den 24 december: *"Jag godkänner titlarna på de 33 nya tyska och polska filmerna. Ta bort "Titel inte beslutad" i youtube.md-filerna och miniatyrmallarna och uppdatera listan och kontrollistorna."* Bilden till 091 godkände du där samma kväll med *"Godkänn"*. De engelska och svenska titlarna nedan har du inte sett.
 
@@ -27,11 +27,31 @@
 
 ### Tyska och polska filmer som blev klara i natt
 
-Inga av de tio väntade (028, 029, 046, 066 och 093 på tyska, 061, 062, 063, 067 och 093 på polska) är klara än. Deras längder och kapiteltider mäts och skrivs in när filmerna finns.
+Längd och kapiteltider är uppmätta i den färdiga filmen.
+
+| Film | Längd | Miniatyren |
+|---|---|---|
+| 093-de | 3:33 | oförändrad |
+
 
 ### Flaggor
 
-Den fristående kontrollen av de nya engelska och svenska texterna fann inga fel men fem saker att förbättra, alla rättade: [rapporten](textkontroll-en-sv-2026-12-25.md). Kontrollen av språk B:s åtta engelska texter: [rapporten](textkontroll-en-2026-12-24-b.md). Extrakontrollerna av de tyska och polska filmerna har inte flaggat någon titel, beskrivning eller miniatyrtext än.
+Den fristående kontrollen av de nya engelska och svenska texterna fann inga fel men fem saker att förbättra, alla rättade: [rapporten](textkontroll-en-sv-2026-12-25.md). Kontrollen av språk B:s åtta engelska texter: [rapporten](textkontroll-en-2026-12-24-b.md). 
+
+Extrakontrollen av de polska och tyska filmerna i språk A hittade detta, och jag kontrollerade det mot manusen innan jag ändrade:
+
+| Film | Ändrat | Betyder |
+|---|---|---|
+| 062 pl | beskrivningen: *Ile wież buduje żabka?* i stället för *Ile wież ma zamek?*; ett kapitel flyttat | hur många torn bygger grodan (två), inte hur många torn slottet har (tre) |
+| 063 pl | två kapitel hopslagna till *Cześć, lisku! Oj, ale wieje!*, tre flyttade | "Hej räven! Oj, vad det blåser!" |
+| 067 pl | två kapitel hopslagna till *Ojej! Wszystkie się poturlały. Co rysuje kredka?* | "Oj! Alla rullade iväg. Vad ritar kritan?" |
+| 029 pl | en tagg: *jesienna bajka dla dzieci* | höstsaga för barn, rätt böjt |
+| 059 de | *Wo kommen die Beeren denn alle rein?* | "Var ska alla bären få plats?", förut kunde det syfta på tassarna |
+| 059 pl | *Ta-dam*, stavat som i manuset | tadaa |
+
+Kapitlen slogs ihop för att YouTube kräver minst 10 sekunder per kapitel.
+
+**Att titta på:** miniatyren till 061 Tvättbjörnen bygger i sanden visar ett sandslott, men inget slott byggs i filmen. Bilden är samma på alla språk och är inte ändrad.
 
 ### Val gjorda åt Sanna, inte sedda av henne
 
@@ -92,7 +112,6 @@ Filmen var inte klar, så längden i cirkeln är uppskattad. Ändra `tid` i `ver
 | `061-pl` | 4:11 | 4 min |  |
 | `091-pl` | 4:25 | 4 min | rösten är inte inspelad, nära 4:30 |
 | `091` (svenska) | 4:27 | 4 min | nära 4:30, kan bli 5 min |
-| `093-de` | 3:33 | 4 min | nära 3:30, kan bli 3 min |
 | `093-pl` | 3:31 | 4 min | nära 3:30, kan bli 3 min |
 | `104-de` | 4:40 | 5 min | ur den svenska filmen |
 | `104-pl` | 4:35 | 5 min | ur den svenska filmen, nära 4:30 |
@@ -101,7 +120,7 @@ Filmen var inte klar, så längden i cirkeln är uppskattad. Ändra `tid` i `ver
 
 Bokmallen och Dinoland har ingen längd i bilden.
 
-**Kapiteltider:** de färdiga filmerna har tider uppmätta i filmens ljud (varje röstfil sökt i filmen). `029-de`, `046-de`, `061-pl`, `099-de` och `103-de` är räknade ur filmens tidsdata, jämför med slutfilmen. Resten har platshållare, `[rad NN]`, tills filmen är klar: `028-de`, `058-de`, `062-pl`, `063-pl`, `066-de`, `067-pl`, `068-pl`, `078-de`, `078-pl`, `091-pl`, `092-de`, `092-pl`, `093-de`, `093-pl`, `098-de`, `098-pl`, `104-de`, `104-pl`, `106-de`, `106-pl`, `dinoland-1-de`, `dinoland-1-pl`.
+**Kapiteltider:** de färdiga filmerna har tider uppmätta i filmens ljud (varje röstfil sökt i filmen). `029-de`, `046-de`, `061-pl`, `099-de` och `103-de` är räknade ur filmens tidsdata, jämför med slutfilmen. Resten har platshållare, `[rad NN]`, tills filmen är klar: `028-de`, `058-de`, `062-pl`, `063-pl`, `066-de`, `067-pl`, `068-pl`, `078-de`, `078-pl`, `091-pl`, `092-de`, `092-pl`, `093-pl`, `098-de`, `098-pl`, `104-de`, `104-pl`, `106-de`, `106-pl`, `dinoland-1-de`, `dinoland-1-pl`.
 
 ## Alla filmer
 
