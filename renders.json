@@ -1,5 +1,5 @@
 {
- "at": 1798118546,
+ "at": 1798118571,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -59,14 +59,6 @@
    "koad": 1798115057,
    "start": 1798117228,
    "slut": 1798117585,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/078-raven-och-paraplyet-i-boken/film/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1798115377,
-   "start": 1798115528,
-   "slut": 1798115805,
    "kod": 0
   },
   {
@@ -206,7 +198,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig",
    "vad": "render",
    "koad": 1798118383,
-   "start": 1798118383
+   "start": 1798118383,
+   "slut": 1798118570,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
