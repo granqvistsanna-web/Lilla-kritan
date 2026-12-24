@@ -1,5 +1,5 @@
 {
- "at": 1798071186,
+ "at": 1798071189,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -31,14 +31,6 @@
    "koad": 1798070530,
    "start": 1798070591,
    "slut": 1798070607,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798070576,
-   "start": 1798070576,
-   "slut": 1798070590,
    "kod": 0
   },
   {
@@ -107,7 +99,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "förhandsvisning",
    "koad": 1798070812,
-   "start": 1798070903
+   "start": 1798070903,
+   "slut": 1798071188,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
