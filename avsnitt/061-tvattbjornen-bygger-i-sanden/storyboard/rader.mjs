@@ -12,8 +12,10 @@ export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04.
 // Shanny är snabbare än Malin (Sanna 4/12): rösten saktas inte ner; i stället PAUS efter varje replik och SLAG (längst ner).
 export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
-export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const X = DE ? '-de' : EN ? '-en' : '';   // DE: tyska versionen (Mama, rostdata-de.mjs, 2026-12-13), samma rytm som den engelska med egna ordtider
+// PL=1 eller ?pl: polska versionen (Julia, rostdata-pl.mjs, 2026-12-24), samma rytm som den engelska med egna ordtider
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // DE: tyska versionen (Mama, rostdata-de.mjs, 2026-12-13), samma rytm som den engelska med egna ordtider
 const PAUS = 0.6;
 export const ROST = EN ? (await import(`./rostdata${X}.mjs`)).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
   ['01-kritan-ritar', 1.76, 'Kritan ritar …'],
@@ -70,16 +72,18 @@ export const L = n => ROST[n - 1][1];
 // RAD9 (s in i rad 9, fast för den svenska repliken): [tittar bort mot pölen på "fylla på pölen"/"back to the puddle", börjar gå].
 // Svenska rader.json saknar KLIPP och RAD9: scenen faller då tillbaka på samma tal som förut.
 // Tyska (Mama, mätt med fonemen i qa-uttal.py, 2026-12-13): "Wasser", "Rubbel, rubbel", "rausgelaufen", "platsch"; RAD9 på "schnell zurück".
-export const VATTEN = DE ? { 11: 1.24 } : EN ? { 11: 0.75 } : { 11: 1.05 };
-export const GNUGG = DE ? { 13: [1.37, 1.79], 33: [2.57, 2.99] } : EN ? { 13: [2.2, 2.58], 33: [2.0, 2.5] } : { 13: [3.43, 3.85], 33: [2.48, 2.92] };
-export const RINNER = DE ? { 18: 1.15, 19: 2.77 } : EN ? { 18: 1.85, 19: 2.92 } : { 18: 1.34, 19: 2.0 };
-export const PLASK = DE ? { 30: 1.30, 32: 2.38, 38: 1.36, 41: [0.06, 0.62] } : EN ? { 30: 1.8, 32: 2.6, 38: 1.75, 41: [0.1, 0.9] } : { 30: 1.85, 32: 3.42, 38: 1.80, 41: [0.05, 0.68] };
-export const KLIPP = DE ? { 11: 1.55, 17: 1.05 } : EN ? { 11: 2.0, 17: 1.15 } : { 11: 1.35, 17: 1.45 };
-export const RAD9 = DE ? [2.7, 3.2] : [3.2, 3.7];
+// Polska (Julia, silencedetect −35 dB + whisper -ml 1, 2026-12-24): "woda", "Myju, myju", "uciekła", "chlup"; RAD9 på "i szybko"
+export const VATTEN = PL ? { 11: 1.2 } : DE ? { 11: 1.24 } : EN ? { 11: 0.75 } : { 11: 1.05 };
+export const GNUGG = PL ? { 13: [1.12, 1.66], 33: [2.2, 2.7] } : DE ? { 13: [1.37, 1.79], 33: [2.57, 2.99] } : EN ? { 13: [2.2, 2.58], 33: [2.0, 2.5] } : { 13: [3.43, 3.85], 33: [2.48, 2.92] };
+export const RINNER = PL ? { 18: 1.03, 19: 2.45 } : DE ? { 18: 1.15, 19: 2.77 } : EN ? { 18: 1.85, 19: 2.92 } : { 18: 1.34, 19: 2.0 };
+export const PLASK = PL ? { 30: 1.75, 32: 2.74, 38: 1.75, 41: [0.08, 0.42] } : DE ? { 30: 1.30, 32: 2.38, 38: 1.36, 41: [0.06, 0.62] } : EN ? { 30: 1.8, 32: 2.6, 38: 1.75, 41: [0.1, 0.9] } : { 30: 1.85, 32: 3.42, 38: 1.80, 41: [0.05, 0.68] };
+export const KLIPP = PL ? { 11: 1.3, 17: 0.95 } : DE ? { 11: 1.55, 17: 1.05 } : EN ? { 11: 2.0, 17: 1.15 } : { 11: 1.35, 17: 1.45 };
+export const RAD9 = PL ? [2.68, 3.18] : DE ? [2.7, 3.2] : [3.2, 3.7];
 
 const M23 = DE ? 0.8 : 0.4;   // tyskans "platsch" kommer tidigt: repliken börjar senare, så att hinken hinner tippa efter klippet
 // 1 hej, 2 förtjust, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då. Tagning: '2', '2b', '2c', '2d' (hej: 1–1c)
-const TB = (n, o, v) => [`tvattbjorn-gullig/tvattbjorn-gullig-${n}`, o, v];
+// Polska: "hej då" (8, 8b) byts mot ordlösa läten (fniss 3d, mysig suck 4d), "Hej" (1) är en riktig polsk hälsning
+const TB = (n, o, v) => [`tvattbjorn-gullig/tvattbjorn-gullig-${PL ? { 8: '3d', '8b': '4d' }[n] ?? n : n}`, o, v];
 const VAG = (n = 1, v = 0.22) => [`vagor/vagor-${n}`, 0, v];
 
 export const RADER = [
