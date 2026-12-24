@@ -1,5 +1,5 @@
 {
- "at": 1798119567,
+ "at": 1798119570,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -51,14 +51,6 @@
    "koad": 1798116774
   },
   {
-   "text": "avsnitt/067-grodan-och-badbollen-i-boken",
-   "vad": "render",
-   "koad": 1798117228,
-   "start": 1798118571,
-   "slut": 1798118571,
-   "kod": 1
-  },
-  {
    "text": "granser.py",
    "vad": "render",
    "koad": 1798117542,
@@ -88,14 +80,6 @@
    "koad": 1798118149,
    "start": 1798118736,
    "slut": 1798118759,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798118235,
-   "start": 1798118536,
-   "slut": 1798118619,
    "kod": 0
   },
   {
@@ -162,13 +146,18 @@
   {
    "text": "qa-uttal.py",
    "vad": "render",
-   "koad": 1798118696
+   "koad": 1798118696,
+   "start": 1798119567,
+   "slut": 1798119568,
+   "kod": 1
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
    "koad": 1798118738,
-   "start": 1798119534
+   "start": 1798119534,
+   "slut": 1798119566,
+   "kod": 0
   },
   {
    "text": "produktion/da2/platser",
@@ -191,7 +180,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
-   "koad": 1798118891
+   "koad": 1798118891,
+   "start": 1798119568
   },
   {
    "text": "rendera.mjs",
