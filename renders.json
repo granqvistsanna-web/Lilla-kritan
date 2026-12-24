@@ -1,14 +1,6 @@
 {
- "at": 1798131024,
+ "at": 1798131046,
  "jobb": [
-  {
-   "text": "kolla.sh",
-   "vad": "render",
-   "koad": 1798129360,
-   "start": 1798129646,
-   "slut": 1798129695,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798130775,
-   "start": 1798130895
+   "start": 1798130895,
+   "slut": 1798131046,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
