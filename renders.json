@@ -1,5 +1,5 @@
 {
- "at": 1798071678,
+ "at": 1798071706,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -8,14 +8,6 @@
    "start": 1798070608,
    "slut": 1798071137,
    "kod": 0
-  },
-  {
-   "text": "strip.mjs",
-   "vad": "render",
-   "koad": 1798070697,
-   "start": 1798070882,
-   "slut": 1798070901,
-   "kod": 1
   },
   {
    "text": "strip.mjs",
@@ -136,7 +128,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "render",
    "koad": 1798071677,
-   "start": 1798071677
+   "start": 1798071677,
+   "slut": 1798071705,
+   "kod": 0
   }
  ]
 }
