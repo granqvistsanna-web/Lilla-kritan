@@ -22963,5 +22963,13 @@
   "file": "produktion/da2/intro/dinoland-intro-e.mp4",
   "status": "granska",
   "name": "Dinoland intro E: rosa dinon går, gjord i Flow (min rekommendation)"
+ },
+ "dinoland-intro-f": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-f-1224-1730.mp4",
+  "duration": 15.0,
+  "rendered": "2026-12-24 17:30",
+  "file": "produktion/da2/intro/dinoland-intro-f.mp4",
+  "status": "granska",
+  "name": "Dinoland intro F: som E, med flygdinon över titeln"
  }
 }
