@@ -1,5 +1,5 @@
 {
- "at": 1798071294,
+ "at": 1798071297,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -132,6 +132,11 @@
    "vad": "sätter ihop",
    "koad": 1798071262,
    "start": 1798071262
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada",
+   "vad": "kort bit",
+   "koad": 1798071296
   }
  ]
 }
