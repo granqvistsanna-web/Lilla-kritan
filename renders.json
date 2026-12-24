@@ -1,5 +1,5 @@
 {
- "at": 1798071140,
+ "at": 1798071143,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -7,14 +7,6 @@
    "koad": 1798070325,
    "start": 1798070496,
    "slut": 1798070643,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798070330,
-   "start": 1798070511,
-   "slut": 1798070542,
    "kod": 0
   },
   {
@@ -135,7 +127,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798070825
+   "koad": 1798070825,
+   "start": 1798071141
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-hemma/satt-ihop.sh",
@@ -146,7 +139,9 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798070944,
-   "start": 1798071140
+   "start": 1798071140,
+   "slut": 1798071141,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar",
