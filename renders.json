@@ -1,5 +1,5 @@
 {
- "at": 1798155254,
+ "at": 1798155433,
  "jobb": [
   {
    "text": "avsnitt/063-hosten-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798152924,
    "start": 1798153406,
    "slut": 1798154349,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4",
-   "vad": "render",
-   "koad": 1798152991,
-   "start": 1798154120,
-   "slut": 1798154305,
    "kod": 0
   },
   {
@@ -85,7 +77,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
    "koad": 1798153441,
-   "start": 1798154704
+   "start": 1798154704,
+   "slut": 1798155433,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon/god-natt-dinon-dalen.mp4",
