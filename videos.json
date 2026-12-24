@@ -15511,9 +15511,11 @@
   "duration": 24.6,
   "rendered": "2026-12-13 15:22 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/lekplatsen/spade/spade-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Rate mal: Eine Schaufel (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "publish": "2027-02-17 17:00",
+  "youtube": "https://youtube.com/shorts/tWhLwsdrohY"
  },
  "gissa-bi-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-bi-de-1213-1522.mp4",
