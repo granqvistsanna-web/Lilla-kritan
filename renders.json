@@ -1,5 +1,5 @@
 {
- "at": 1798075015,
+ "at": 1798075040,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798073633,
    "start": 1798073874,
    "slut": 1798074161,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798073866,
-   "start": 1798073866,
-   "slut": 1798073884,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "render",
    "koad": 1798075013,
-   "start": 1798075013
+   "start": 1798075013,
+   "slut": 1798075040,
+   "kod": 0
   }
  ]
 }
