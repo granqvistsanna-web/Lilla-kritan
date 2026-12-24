@@ -1,5 +1,5 @@
 {
- "at": 1798149139,
+ "at": 1798149141,
  "jobb": [
   {
    "text": "strip.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "strip-g.mjs",
    "vad": "render",
-   "koad": 1798149125
+   "koad": 1798149125,
+   "start": 1798149140
   },
   {
    "text": "strip.mjs",
