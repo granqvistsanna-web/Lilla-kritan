@@ -9,7 +9,9 @@ export const MATTA = ['skog-lugn/skog-lugn-3', 0.11];
 export const UT_T = { ner: 1.35, landa: 2.6, hopp: [1.8, 2.25, 2.7], vink: 3.5, vinkD: 3.0, iris: 6.7 };   // slutet (rad 36), som 080
 export const KORTEN = ['star', 'hej', 'glad', 'oj', 'undrar', 'vand', 'ga', 'ledsen', 'gaffel', 'lyft', 'stolt'];
 // EN: engelska (?en i sidan, EN=1 i node): Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs ur en/rost.txt), 2026-12-23
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// DE/PL: tyska (?de, DE=1) och polska (?pl, PL=1): Mamas och Julias längder i rostdata-de/-pl.mjs. EN är sann även där (samma pauser), ENG bara för engelskan, 2026-12-24
+const pa = l => globalThis.process?.env[l.toUpperCase()] === '1' || new URLSearchParams(globalThis.location?.search).has(l);
+export const DE = pa('de'), PL = pa('pl'), EN = DE || PL || pa('en'), ENG = EN && !DE && !PL;
 // Malins repliker: [fil, längd i s, text], uppmätta med ffprobe (v4, en tagning 2026-12-17, godkänd av Sanna). 13 och 14 används igen
 const ROST_SV = [
   ['01-en-bok', 1.10, 'En bok!'],
@@ -44,7 +46,7 @@ const ROST_SV = [
   ['34-hej-da-hasten-asnan', 2.30, 'Hej då, hästen! Hej då, åsnan!'],
   ['35-hej-da-leoparden', 2.34, 'Och hej då, leoparden! Vi ses!'],
 ];
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : PL ? (await import('./rostdata-pl.mjs')).ROST : ENG ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1;
 export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
@@ -52,7 +54,8 @@ const GLES = 1.1, GISS = 3.0;
 // orden (whisper -ml 1 på Malins filer 2026-12-17): "Lyft, lyft … i släpet!" (lyft 0,09 och 0,63, "i släpet" 0,87),
 // "En, två, tre" (1,10 1,36 2,01), "Brum, brum … tipp!" (tipp 1,54), "… till hästen … till åsnan" (hästen 0,99, åsnan 2,32)
 // EN: "Scoop, scoop… into the trailer!" (0,05 0,55, "into" 1,08), "… for the horse… for the donkey" (horse 1,17, donkey 3,09)
-export const ORD14 = EN ? { lyft: [0.05, 0.55], slap: 1.08 } : { lyft: [0.09, 0.63], slap: 0.87 }, TAL = [1.1, 1.36, 2.01], TIPP = 1.54, HO27 = EN ? [1.17, 3.05] : [0.99, 2.32];
+// DE: "Hau ruck… und rein in den Anhänger!" (Hau 0,08, ruck 0,30, "und rein" 1,02), "… Pferd… … Esel" (0,77 2,32). PL: "Podnosimy… i hop, na przyczepę!" (0,04, "-simy" 0,55, "i hop" 1,13), "… konika… … osiołka" (0,82 2,10); silencedetect −35 dB + whisper 2026-12-24
+export const ORD14 = DE ? { lyft: [0.08, 0.6], slap: 1.02 } : PL ? { lyft: [0.04, 0.55], slap: 1.13 } : ENG ? { lyft: [0.05, 0.55], slap: 1.08 } : { lyft: [0.09, 0.63], slap: 0.87 }, TAL = [1.1, 1.36, 2.01], TIPP = 1.54, HO27 = DE ? [0.77, 2.32] : PL ? [0.82, 2.10] : ENG ? [1.17, 3.05] : [0.99, 2.32];
 // platser i uppslaget (scen.js): leoparden vid höet (LX), vid tråget (TRX), i traktorn ('tr')
 const LX = 0.0, LZ = 0.13, TRX = -0.45;   // rad 24–31: leoparden står till höger om höbalen (0,38), så att kritan ritar den fritt (Sanna 2026-12-17)
 // när hon lastar står hon bakom högen (gaffelprovet), och bakom bajset på rad 20d (stallet.js: BAJSX −0,232, BAJSZ −0,13)
@@ -147,8 +150,8 @@ export const RADER = [
     ljudtext: 'prassel-tyg, landa-mjuk, hopp-mjuk × 3, spinn-gullig-7, musik E', bild: 'Som 080: korten ner, pärmen stängs, leoparden skuttar in framför boken och vinkar, kritirisen', s: { vy: 'bord', parm: 0, kort: 0, leo: null } },
 ];
 // EN: 0,6 s extra luft bara där Shannys replik är kortare än Malins (som 077), 2026-12-23
-// Åsnans svenska i-a och leopardens "hej då" byts mot de engelska tagningarna (som 076)
+// ENG: åsnans svenska i-a och leopardens "hej då" byts mot de engelska tagningarna (som 076). DE och PL: i-a är samma läte där (som 076), "hej då" (8c) blir spinn-gullig-7 (som 080)
 if (EN) for (const r of RADER) { r.enPaus = (r.malin || []).some(([n]) => ROST[n - 1][1] < ROST_SV[n - 1][1]) ? 0.6 : 0;
-  r.ljud = r.ljud?.map(([f, ...v]) => [/^i-a\/i-a-(sur-1|hejda-1)$/.test(f) ? f.replace('i-a/', 'i-a-en/') : f === S + '8c' ? 'spinn-gullig-en/spinn-gullig-8c' : f, ...v]); }
+  r.ljud = r.ljud?.map(([f, ...v]) => [!ENG ? f === S + '8c' ? S + '7' : f : /^i-a\/i-a-(sur-1|hejda-1)$/.test(f) ? f.replace('i-a/', 'i-a-en/') : f === S + '8c' ? 'spinn-gullig-en/spinn-gullig-8c' : f, ...v]); }
 // arv: varje rad tar det förra lägets värden och ändrar bara sina egna
 for (let i = 0, f = {}; i < RADER.length; i++) { RADER[i].s = f = { ...f, ...RADER[i].s }; }

@@ -14,12 +14,15 @@ const HONAN = [['41-hej-honan', 2.80, 'Och där är hönan. Hej, hönan.'], ['42
   ['43-under-vingen', 3.97, 'Kycklingarna kryper in under hönans vinge. Så varmt.'], ['44-god-natt-honan', 2.52, 'God natt, hönan. God natt, kycklingarna.']];
 const ROST_SV = [...R0.map(r => NYA[+r[0].slice(0, 2)] ?? r), ...HONAN];
 // EN: engelska (?en i sidan, EN=1 i node): Shannys längder i rostdata-en.mjs (samma ordning, ur en/rost.txt), 2026-12-23
-const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+// DE/PL: tyska (?de, DE=1) och polska (?pl, PL=1): Mamas och Julias längder i rostdata-de/-pl.mjs, samma luft som engelskan, 2026-12-24
+const pa = l => globalThis.process?.env[l.toUpperCase()] === '1' || new URLSearchParams(globalThis.location?.search).has(l);
+const DE = pa('de'), PL = pa('pl'), EN = DE || PL || pa('en');
+export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : PL ? (await import('./rostdata-pl.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 const LUFT = nr => EN && L(nr) < ROST_SV[N(nr) - 1][1] ? 0.3 : 0;   // lite mer luft där Shanny är kortare än Malin (0,3: godnattsagan ska inte få långa pauser)
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1, L = nr => ROST[N(nr) - 1][1];
-export const ENG = EN;   // inte EN: uppslag.js lägger annars på sin egen luft (PAUS_EN) en gång till
-export const TAL = EN ? [0.05, 0.84, 1.70, 2.65, 3.57, 4.25, 4.80, 5.50] : [0.34, 0.66, 1.50, 2.06, 2.70, 3.30, 3.90, 4.46];   // en … åtta i 25-atta-stjarnor (teckentiderna i honan/tagning-1.json)
+export const ENG = EN, TITLAR = DE ? ['Gute Nacht,', 'Bauernhof'] : PL ? ['Dobranoc,', 'farmo'] : EN ? ['Good Night,', 'Farm'] : ['God natt,', 'bondgården'];   // inte EN: uppslag.js lägger annars på sin egen luft (PAUS_EN) en gång till
+// DE och PL: silencedetect −35 dB (0,06 s) på Mamas och Julias filer, ordstart = tystnadens slut, 2026-12-24
+export const TAL = DE ? [0.07, 1.04, 2.15, 3.06, 4.02, 4.96, 5.80, 6.75] : PL ? [0.04, 0.86, 1.72, 2.46, 3.30, 4.03, 4.79, 5.64] : EN ? [0.05, 0.84, 1.70, 2.65, 3.57, 4.25, 4.80, 5.50] : [0.34, 0.66, 1.50, 2.06, 2.70, 3.30, 3.90, 4.46];   // en … åtta i 25-atta-stjarnor (teckentiderna i honan/tagning-1.json)
 // rad(id, replikens start, luften efter, ljud, nr): längden följer repliken
 const rad = (id, s, luft, ljud = [], nr = id) => ({ id, d: s + L(nr) + luft + LUFT(nr), malin: [[N(nr), s]], ljud });
 const tyst = (id, d, ljud = []) => ({ id, d, ljud });
