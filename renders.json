@@ -1,5 +1,5 @@
 {
- "at": 1798128685,
+ "at": 1798128735,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-de.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798127387,
    "start": 1798127387,
    "slut": 1798127562,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/platser",
-   "vad": "förhandsvisning",
-   "koad": 1798127400,
-   "start": 1798127400,
-   "slut": 1798127447,
    "kod": 0
   },
   {
@@ -37,7 +29,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798127617,
-   "start": 1798127617
+   "start": 1798127617,
+   "slut": 1798128735,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
