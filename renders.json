@@ -1,5 +1,5 @@
 {
- "at": 1798156712,
+ "at": 1798156716,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -130,7 +130,8 @@
   {
    "text": "natt2-kor.sh",
    "vad": "render",
-   "koad": 1798156084
+   "koad": 1798156084,
+   "start": 1798156716
   },
   {
    "text": "okänt jobb",
