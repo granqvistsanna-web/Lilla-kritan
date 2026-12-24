@@ -1,14 +1,6 @@
 {
- "at": 1798142939,
+ "at": 1798143005,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798142039,
-   "start": 1798142130,
-   "slut": 1798142137,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/bygg-en.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798142905,
-   "start": 1798142936
+   "start": 1798142936,
+   "slut": 1798143003,
+   "kod": 0
   },
   {
    "text": "avsnitt/047-katten-aker-buss/film/avsnitt-047-en.mp4",
