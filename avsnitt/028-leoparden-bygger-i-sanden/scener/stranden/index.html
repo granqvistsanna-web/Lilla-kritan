@@ -87,7 +87,7 @@
 <script src="/verktyg/kritan-ritar.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { EN, PL, TACK_P, HOPP_P, BAD_PLASK, RADER, ROST, L as LANGD, ORD, KLAPP, KANSLA, SPINN, UPPSKATTAD, H8, RAS0, SAKNAS, PLASKEN, BAD_TAKT, BAD_FLYT, RITR, NARBILD, NAR, J16, OJ_HALL, HATT_M } from '/avsnitt/028-leoparden-bygger-i-sanden/storyboard/rader.mjs';
+import { EN, PL, DE, TACK_P, HOPP_P, BAD_PLASK, RADER, ROST, L as LANGD, ORD, KLAPP, KANSLA, SPINN, UPPSKATTAD, H8, RAS0, SAKNAS, PLASKEN, BAD_TAKT, BAD_FLYT, RITR, NARBILD, NAR, J16, OJ_HALL, HATT_M } from '/avsnitt/028-leoparden-bygger-i-sanden/storyboard/rader.mjs';
 const $ = id => document.getElementById(id);
 const A = '/assets/';
 const PLATTA = A + 'bakgrunder/stranden/stranden-v2.png';
@@ -408,7 +408,7 @@ function byggRad(tl, d, id, i, hem, efter, nasta, fore = null) {
   const fgl = L.blanda(ANS('glad', { titt: [10, 4] }), ANS('fnissig'), del(b.klapp[2] + 0.4, b.klapp[2] + 0.8, tl));
   let w = trav(tl, g0, g1, fran, till, fgl, POS({ rikt: 0.3, luta: -2 * kl(b.hs.rack) }));
   if (fore && tl < fore.t1) w = trav(tl, 0, fore.t1, fore.fran, fran, ANS('glad', { titt: [10, 2] }), POS({ rikt: 0.3 }));
-  return STR({ pos: w.pos, kam: tl >= b.klapp[0] - (EN || PL ? 0.9 : 0.5) && tl < b.klapp[2] + 0.9 ? K_KLAPP(i) : K_BYGG, ras: 1, hs: b.hs, spade: b.spade, korn: b.korn, kornTill: KAKOR[i][1] - H_ÖPP + 2, f: w.f, p: w.p });
+  return STR({ pos: w.pos, kam: tl >= b.klapp[0] - (EN || PL || DE ? 0.9 : 0.5) && tl < b.klapp[2] + 0.9 ? K_KLAPP(i) : K_BYGG, ras: 1, hs: b.hs, spade: b.spade, korn: b.korn, kornTill: KAKOR[i][1] - H_ÖPP + 2, f: w.f, p: w.p });
 }
 
 // EN: klippet till klapp-närbilden kommer 0,4 s tidigare, så att sandkakan landar i närbilden och klippet inte hamnar på landningsdunsen
@@ -624,21 +624,26 @@ const E = 'assets/ljud/effekter/';
 // Sanna 2026-11-11: inget "hello" och inget "sweet baby": hej = svenska tagningarna 1c–1f (växlar), hej då = 8c.
 let nh = 0;
 const ROSTMAPP = 'assets/ljud/roster/leoparden-bygger-i-sanden';   // + -en med ?en; skriven så att qa-scen.py hittar mappen
-// ?pl: spinn-gullig hej (1) och hej då (8) säger svenska ord ("Hey!", "Hey, no!", whisper 2026-12-16): byts mot ordlösa spinn, 1 → 17 ivrig, 8 → 14 lättad
+// ?pl/?de: spinn-gullig hej (1) och hej då (8) säger svenska ord ("Hey!", "Hey, no!", whisper 2026-12-16): byts mot ordlösa spinn, 1 → 17 ivrig, 8 → 14 lättad
 const PLSPINN = { 1: ['17', '17b'], 8: ['14', '14b'] };
-const SPINNFIL = n => PL && PLSPINN[n] ? `spinn-gullig-${PLSPINN[n][nh++ % 2]}` : n === 1 ? `spinn-gullig-1${'cdef'[nh++ % 4]}` : n === 8 ? 'spinn-gullig-8c' : `spinn-gullig-${n}`;
+const SPINNFIL = n => (PL || DE) && PLSPINN[n] ? `spinn-gullig-${PLSPINN[n][nh++ % 2]}` : n === 1 ? `spinn-gullig-1${'cdef'[nh++ % 4]}` : n === 8 ? 'spinn-gullig-8c' : `spinn-gullig-${n}`;
 // engelska: hej (1) och hej då (8) ur spinn-gullig-en ("Hi!", "Bye-bye!", samma filnamn, gjorda för 053), resten samma spinn
 const SPINNMAPP = n => !PL && EN && (n === 1 || n === 8) ? 'spinn-gullig-en' : 'spinn-gullig';
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    if (!UPPSKATTAD) for (const [n, o] of r.malin || []) if (!SAKNAS.has(ROST[n - 1][0])) ut.push({ t: r.s + o, fil: ROSTMAPP + (PL ? '-pl' : EN ? '-en' : '') + `/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    if (!UPPSKATTAD) for (const [n, o] of r.malin || []) if (!SAKNAS.has(ROST[n - 1][0])) ut.push({ t: r.s + o, fil: ROSTMAPP + (PL ? '-pl' : DE ? '-de' : EN ? '-en' : '') + `/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f, o, v] of r.ljud || []) {
       if (f.startsWith('spinn ')) { const n = KANSLA[f.slice(6)];
         ut.push(SPINN ? { t: r.s + o, fil: E + `${SPINNMAPP(n)}/${SPINNFIL(n)}.m4a`, vol: 1.0 } : { t: r.s + o, fil: E + `spinn-fniss/spinn-fniss-${(n % 6) + 1}.m4a`, vol: 1.0, langd: 0.8, fade: 0.3 });
         continue; }
       ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: v ?? 1.2 });
     }
+  }
+  // tyska: ett spinn som når in i nästa replik tonas ut innan den börjar (inga djurljud under rösten, som 029 pl)
+  if (DE) for (const c of ut.filter(c => c.fil.includes('/spinn-'))) {
+    const nasta = Math.min(...ut.filter(v => v.fil.startsWith(ROSTMAPP) && v.t > c.t).map(v => v.t));
+    if (nasta - c.t < 2.5) Object.assign(c, { langd: nasta - c.t, fade: 0.15 });
   }
   ut.push({ t: INN, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: 7, loop: true, fade: 0.4 });          // kritan ritar leoparden
   ut.push({ t: R['5a'].s + 0.6 + LANGD(9), fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4.0, loop: true, fade: 0.3 });

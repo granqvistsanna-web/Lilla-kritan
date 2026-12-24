@@ -1,0 +1,34 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-leopard  [happy] Oh! Ein Leopard!
+04-hej-leoparden-hej  [happy] Hallo, kleiner Leopard!
+05-bygga-i-sanden  [curious] Na, willst du im Sand bauen?
+06-sanden-rasar  [surprised] Ups! Der Sand rutscht runter!
+07-sanden-vill-visst  [warm] Och. Der Sand hält einfach nicht.
+08-vad-gor  [curious] Hm… was machen wir denn da?
+09-titta-kritan-ritar  [happy] Schau mal, der Malstift malt was!
+10-hink-varsagod-leoparden  [happy] Ein Eimer! Bitte schön, kleiner Leopard.
+11-saga-tack  [happy] Danke, lieber Malstift!
+12-tack  [cheerful] Juhu!
+13-hinken-pa-huvudet  [surprised] Huch! Ein Eimer auf dem Kopf!
+14-en-hinkhatt  [laughs] Der Eimer ist ein Hut!
+15-bygga-nu  [curious] Na, wollen wir jetzt bauen?
+16-forst-en-sandkaka  [happy] Erst ein Sandkuchen. Klopf, klopf… tada!
+17-och-en-till  [happy] Und noch einer. Klopf, klopf… tada!
+18-spaden-leoparden-vet  [curious] Huch! Und die Schaufel? Wo ist sie denn?
+19-hjalpa-leoparden-se  [warm] Hilfst du dem Leoparden? Siehst du die Schaufel?
+20-dar-bakom-hinken  [happy] Da ist sie! Hinter dem Eimer!
+21-klapp-sandkaka  [happy] Klopf, klopf… tada!
+22-tre-sandkakor  [surprised] Wow! Drei Sandkuchen!
+23-sma-vagor-hopp  [happy] Schau mal, kleine Wellen! Hopp!
+24-kan-du-hoppa  [playful] Oh, da kommt die nächste Welle! Hüpfst du noch mal?
+25-hopp  [cheerful] Hopp!
+26-hej-da-leoparden-hinken  [happy] Tschüss, kleiner Leopard! Tschüss, Eimer!
+27-hej-ses-snart  [warm] Viel Spaß noch am Strand! Bis bald!
+28-plask-plask-badar  [laughs] Platsch, platsch! Jetzt wird gebadet!
+29-vattnet-sa-stort  [surprised] Oh! Ist das viel Wasser!
+30-vill-bada-vagar-inte  [warm] Och. Traust du dich noch nicht?
+31-kritan-ritar-igen  [happy] Schau mal, der Malstift malt noch was!
+32-badring-varsagod  [happy] Ein Schwimmring! Bitte schön, kleiner Leopard.
+33-tack-kritan  [happy] Danke, lieber Malstift!
+34-nu-flyter  [happy] Hui, du schwimmst ja!

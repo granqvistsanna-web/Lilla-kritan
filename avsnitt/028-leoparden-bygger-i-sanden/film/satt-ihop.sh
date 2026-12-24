@@ -33,7 +33,9 @@ if [ "$1" = --pl ]; then
   rm -rf $T
   langd $UT; exit
 fi
-X=""; IN0=intro; R=""; [ "$1" = --en ] && X=-en && IN0=intro-en-leoparden-lova && R=:out_range=tv && shift   # R: allt i tv-omfång som 027 (introt och kortet är pc, qa: färgomfång blandat, 2026-12-05)
+X=""; IN0=intro; R=""; [ "$1" = --en ] && X=-en && IN0=intro-en-leoparden-lova && R=:out_range=tv && shift
+[ "$1" = --de ] && X=-de && IN0=intro-de-leoparden-lova && R=:out_range=tv && shift   # tyska: som --en → film/avsnitt-028-de.mp4 (2026-12-24)
+# R: allt i tv-omfång som 027 (introt och kortet är pc, qa: färgomfång blandat, 2026-12-05)
 LIM=0.8; [ -n "$X" ] && LIM=0.66   # EN: limitern som 054/058 (−2,5 dBTP); svenska orörd
 UT=${UT:-film/avsnitt-028$X.mp4}   # förhandsvisning: UT=film/forhands-028.mp4
 INTRO=../../produktion/youtube/bilderbok-intro
