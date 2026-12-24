@@ -1,14 +1,6 @@
 {
- "at": 1798074466,
+ "at": 1798074482,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798072836,
-   "start": 1798073843,
-   "slut": 1798073854,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/god-natt-dinon",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
    "koad": 1798074164,
-   "start": 1798074465
+   "start": 1798074465,
+   "slut": 1798074481,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar",
