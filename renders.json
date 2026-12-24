@@ -1,14 +1,6 @@
 {
- "at": 1798092804,
+ "at": 1798092897,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798089484,
-   "start": 1798089484,
-   "slut": 1798089499,
-   "kod": 0
-  },
   {
    "text": "avsnitt/057-katten-tvattar-handerna/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/056-raven-gar-och-lagger-sig",
    "vad": "render",
    "koad": 1798091791,
-   "start": 1798091791
+   "start": 1798091791,
+   "slut": 1798092896,
+   "kod": 0
   }
  ]
 }
