@@ -1,14 +1,6 @@
 {
- "at": 1798154891,
+ "at": 1798154950,
  "jobb": [
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798152682,
-   "start": 1798153179,
-   "slut": 1798153334,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/god-natt-dinon",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/god-natt-dinon/god-natt-dinon-dalen.mp4",
    "vad": "render",
    "koad": 1798153452,
-   "start": 1798154715
+   "start": 1798154715,
+   "slut": 1798154949,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
