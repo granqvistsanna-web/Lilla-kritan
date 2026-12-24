@@ -1,5 +1,5 @@
 {
- "at": 1798118778,
+ "at": 1798118875,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -24,13 +24,16 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798115378
+   "koad": 1798115378,
+   "start": 1798118874
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798115495,
-   "start": 1798118738
+   "start": 1798118738,
+   "slut": 1798118874,
+   "kod": 1
   },
   {
    "text": "film-ff2.sh",
@@ -63,14 +66,6 @@
    "vad": "render",
    "koad": 1798117542,
    "start": 1798118777
-  },
-  {
-   "text": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-de.mp4",
-   "vad": "render",
-   "koad": 1798117585,
-   "start": 1798117585,
-   "slut": 1798118383,
-   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
