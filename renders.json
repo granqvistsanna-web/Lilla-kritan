@@ -1,5 +1,5 @@
 {
- "at": 1798125314,
+ "at": 1798125326,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
-   "koad": 1798124332
+   "koad": 1798124332,
+   "start": 1798125326
   },
   {
    "text": "produktion/da2/dinon-vill-bada/ny2.mp4",
