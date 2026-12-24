@@ -1,14 +1,6 @@
 {
- "at": 1798086061,
+ "at": 1798086354,
  "jobb": [
-  {
-   "text": "avsnitt/053-leoparden-stadar/scener/sovrummet/rader.json",
-   "vad": "render",
-   "koad": 1798084701,
-   "start": 1798084896,
-   "slut": 1798085106,
-   "kod": 0
-  },
   {
    "text": "render.mjs",
    "vad": "render",
@@ -77,7 +69,9 @@
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
    "vad": "render",
    "koad": 1798085482,
-   "start": 1798086053
+   "start": 1798086053,
+   "slut": 1798086354,
+   "kod": 1
   },
   {
    "text": "produktion/ljud-original/roster/",
