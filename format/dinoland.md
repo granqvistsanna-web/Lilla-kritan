@@ -10,7 +10,7 @@ Från Dinoland 1 *Dinon vill ha frukt* (`produktion/da2/stenar-till-frukten/`, g
 |---|---|
 | Längd | ca 3:20–3:45 + prenumerera-kortet (6,7 s) |
 | Figurer | rosa dinon, från mitten lilla dinon, en liten gäst (trollsländan). Högst tre |
-| Plats | en: den olivgröna ängen, mörkgröna kullar, rosa–persika himmel utan moln, ett träd |
+| Plats | en per avsnitt, vald på [världskartan](#platsen-och-kartan). Alltid den friska gröna ängen, mörkgröna kullar och rosa–persika himmel utan moln |
 | Berättare | Malin. Dinorna svarar med läten, aldrig med ord |
 | Hjälpen | kritan ritar en sak som behövs, tre gånger |
 | Titel | i filmen *Dinoland* + *Avsnitt N*. Avsnittets namn står bara på YouTube och miniatyren |
@@ -103,6 +103,46 @@ Standard sedan 22/12 (Sanna, efter stillbilder och förhandsvisning: *"Gör till
 - **En varm ljuspöl på marken** där det händer (vid stenarna), 0,34.
 - Lite mer mättnad och kontrast i 3D-bilden (8 % och 5 %). Kritan, siffrorna och titeln ligger över och ändras inte.
 - `&ljus=0` ger det gamla ljuset, `&sol=` och `&pol=` ändrar styrkan. En kvällsvariant (guld och violett) provades och valdes bort.
+
+## Platsen och kartan
+
+Utkast 2026-12-24. Sanna: *"lets draw a map of scenes for dinoland to understand the layout and be consistant"*, och om första försöket, som var en ritning av avsnittens scener: *"this map is very specfic to the episodes. consider map more concept world building"*. Kartan väntar på hennes ja.
+
+![Världskartan över Dinoland](dinoland-karta.svg)
+
+Kartan visar platser och stämningar, inte mått. Den ritas av [`dinoland-karta.py`](dinoland-karta.py) (`python3 format/dinoland-karta.py`): ändra platserna där.
+
+| Plats | Så ser det ut | Det händer här | Fonden bakom | Hittills |
+|---|---|---|---|---|
+| **Stora ängen** | öppet och ljust, frisk grön, krittuvor. Fruktpalmen står mitt på | leka, springa, kritan ritar | kullarna | 1 |
+| **Skogsbrynet** | där ängen möter skogen: högt gräs, ormbunkar, en mossig sten | kurragömma, titta fram | skogsbrynet på ena sidan, öppet mot kullarna på den andra | 3 |
+| **Ormbunksskogen** | tätt och svalt, mörkare grönt: trädormbunkar, kottepalmer, fräken | gömma sig, utforska, hitta något | skog runt om, ljusfläckar | |
+| **Boet** | en glänta i skogsbrynet med stora blad | kväll, mysa, sova | skogen, kvällshimmel | 6 |
+| **Jättarnas stig** | stora fotspår tvärs över ängen mot kullarna, en grop | ramla i, hjälpa upp, de stora dinorna går förbi långt bort | kullarna och Jättarnas land | 2 |
+| **Stenbacken** | stenar och stockar vid kullarnas fot | klättra, väga, balansera | kullarna nära | 4 |
+| **Dammen och Fräkenkärret** | vatten, fräken längs kanten. Trollsländan bor här | bada, plaska, regn | fräken och vass, kullarna | 5 |
+| **Bäcken** | rinner från kullarna till dammen | hoppa över, följa något som flyter | | |
+| **Sandbacken** | ledig plats: varm sand | ägg, gräva? | | |
+| **Kullarna** | mjuka och mörkgröna, alltid i horisonten. Inga berg | | | |
+
+- **Varje avsnitt utspelar sig på en plats på kartan** och ärver platsens växter, färger och fond. En ny plats ritas in på kartan innan scenen byggs.
+- **Avsnitt 2, 4, 5 och 6 byggdes före kartan** och står på bar äng med kullarna bakom. De kan få sin plats fond när de putsas.
+
+### Så byggs en bild: tecknarnas regler
+
+Sanna 2026-12-24: *"the assets might look better grouped sometimes. like pretty hard to genereate individual assets and place in the grass they dont look seamless. might be better to create a backdrop element for such as a forest image if its not needed for interactions. consider such animation cartoon principles and insights when planning scenes"*.
+
+1. **Tre lager.** Fonden (himmel, kullar, skog) är målade bilder. Scenen är det figurerna rör vid (palmen, gräset, buskarna, stenarna). Förgrunden är tuvor och blad.
+2. **Bara det någon rör vid är en egen sak.** Allt annat målas ihop i en bild (ett skogsbryn, en stenbacke, en vasskant), så att ljus, skala och kanter hör ihop. Lösa träd och stenar utställda i gräset ser inklistrade ut.
+3. **Massor, inte enstaka saker.** Stort, mellan och litet som överlappar. Ingenting står ensamt (*"the palm tree just looks randm and alone"*): gömpalmen står i skogsbrynet.
+4. **Öppet där det händer.** Bakom figurerna och där kritan ritar är fonden lugn och ljus. Massorna står vid bildens kanter, högst ytterst och lägst in mot mitten, och ramar in.
+5. **Fonden ligger bakom i valör:** blekare, lägre kontrast och mindre detalj än figurerna. De bakersta träden är nästan bara dis.
+6. **Inga tangenter.** Ingen stam eller kant precis bakom ett huvud eller längs en kontur. Avsnittets `tradkoll.py` mäter det för lösa träd.
+7. **Allt står på marken.** Foten tonar ut i gräs, och det som växer får krittuvor framför sig (*"maybe some small crayon grass to bottom"*).
+8. **Siluetten först.** Hållningen ska gå att läsa som en form mot fonden, och det finns luft i blickens riktning. Den som blundar och räknar syns i halvbild (*"too close cramped"*).
+9. **Planera före bygget:** platsen på kartan, en skiss uppifrån (vad är fond, scen och förgrund), en stillbild per kamera, sedan scenen.
+
+**Nya bilder varje avsnitt** (*"dino land always need new asstes that fit the prehistoric and style, use the other assets as ref and create new ones usign elevenlabs"*): ElevenLabs med sakerna som redan finns som referens, aldrig ritade i kod. Växterna är kottepalm, trädormbunke, fräken och ormbunke. Beställ i 1K (ca 250 krediter): en bild i 2K kostar 1 530. **Inga berg i horisonten** (*"remove the moutain in bg i dont like it"*).
 
 ## Saker som kritan ritar
 
