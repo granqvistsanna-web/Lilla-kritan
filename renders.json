@@ -1,5 +1,5 @@
 {
- "at": 1798150783,
+ "at": 1798150785,
  "jobb": [
   {
    "text": "strip.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/de/rost.txt",
    "vad": "render",
-   "koad": 1798150783
+   "koad": 1798150783,
+   "start": 1798150783
   }
  ]
 }
