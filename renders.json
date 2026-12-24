@@ -1,14 +1,6 @@
 {
- "at": 1798085143,
+ "at": 1798085172,
  "jobb": [
-  {
-   "text": "avsnitt/054-lammet-badar/storyboard/bygg.mjs",
-   "vad": "render",
-   "koad": 1798084635,
-   "start": 1798084665,
-   "slut": 1798084667,
-   "kod": 0
-  },
   {
    "text": "avsnitt/054-lammet-badar/scener/badet",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "kollwav.py",
    "vad": "render",
    "koad": 1798085123,
-   "start": 1798085123
+   "start": 1798085123,
+   "slut": 1798085172,
+   "kod": 0
   },
   {
    "text": "avsnitt/053-leoparden-stadar/scener/sovrummet",
