@@ -1,5 +1,5 @@
 {
- "at": 1798129616,
+ "at": 1798129635,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -7,14 +7,6 @@
    "koad": 1798127617,
    "start": 1798127617,
    "slut": 1798128735,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/platser",
-   "vad": "förhandsvisning",
-   "koad": 1798128459,
-   "start": 1798128580,
-   "slut": 1798128671,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798129321,
-   "start": 1798129381
+   "start": 1798129381,
+   "slut": 1798129634,
+   "kod": 0
   },
   {
    "text": "kolla.sh",
