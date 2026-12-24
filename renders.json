@@ -1,5 +1,5 @@
 {
- "at": 1798140932,
+ "at": 1798140937,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -120,6 +120,11 @@
    "start": 1798140726,
    "slut": 1798140931,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinorna-gungar/dinorna-gungar-effekter.wav",
+   "vad": "render",
+   "koad": 1798140936
   }
  ]
 }
