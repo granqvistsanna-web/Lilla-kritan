@@ -1,5 +1,5 @@
 {
- "at": 1798074132,
+ "at": 1798074161,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -18,18 +18,12 @@
    "kod": 0
   },
   {
-   "text": "produktion/youtube/mix/godnatt-mix",
-   "vad": "render",
-   "koad": 1798073630,
-   "start": 1798073780,
-   "slut": 1798073817,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
    "vad": "render",
    "koad": 1798073633,
-   "start": 1798073874
+   "start": 1798073874,
+   "slut": 1798074161,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7.mp4",
