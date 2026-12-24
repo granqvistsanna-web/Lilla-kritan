@@ -1,5 +1,5 @@
 {
- "at": 1798085125,
+ "at": 1798085143,
  "jobb": [
   {
    "text": "avsnitt/054-lammet-badar/storyboard/bygg.mjs",
@@ -126,6 +126,11 @@
    "vad": "render",
    "koad": 1798085123,
    "start": 1798085123
+  },
+  {
+   "text": "avsnitt/053-leoparden-stadar/scener/sovrummet",
+   "vad": "förhandsvisning",
+   "koad": 1798085143
   }
  ]
 }
