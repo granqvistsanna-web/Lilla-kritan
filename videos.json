@@ -21670,5 +21670,13 @@
   "file": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-de.mp4",
   "status": "granska",
   "name": "026 Zebran går och lägger sig (tyska)"
+ },
+ "110": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/110-1224-1537.mp4",
+  "duration": 297.9,
+  "rendered": "2026-12-24 15:37 (Förhandsvisning 24/12, 4:58. Rösten är en datorröst som håller platsen, Malin spelas in när krediterna fylls på 28/12. Lyssna gärna på strutsen, noshörningen, krokodilen, fjädrarna och barken.)",
+  "file": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
+  "status": "granska",
+  "name": "Bussen till floden"
  }
 }
