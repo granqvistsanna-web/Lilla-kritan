@@ -1,5 +1,5 @@
 {
- "at": 1798141393,
+ "at": 1798141405,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -126,6 +126,11 @@
    "start": 1798141371,
    "slut": 1798141392,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/stopp",
+   "vad": "render",
+   "koad": 1798141405
   }
  ]
 }
