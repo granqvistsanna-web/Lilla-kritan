@@ -23010,6 +23010,164 @@
   "rendered": "2026-12-24 20:11 (Titeln är ett förslag. Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-pl.mp4",
   "status": "granska",
-  "name": "090 polska: Lampart sprząta stajnię"
+  "name": "090 polska: Lampart sprząta stajnię",
+  "manus": [
+   [
+    "01-en-bok",
+    "En bok!",
+    "[warm] Książeczka!"
+   ],
+   [
+    "02-ett-stall",
+    "Titta, ett stall!",
+    "[happy] Zobacz, stajnia!"
+   ],
+   [
+    "03-vem-later-sa",
+    "Hör du? Vem låter så?",
+    "[curious] Słyszysz? Kto tam jest?"
+   ],
+   [
+    "04-hej-hasten",
+    "Hästen! Hej, hästen!",
+    "[happy] Konik! Cześć, koniku!"
+   ],
+   [
+    "05-hej-asnan",
+    "Och åsnan! Hej, åsnan!",
+    "[happy] I osiołek! Cześć, osiołku!"
+   ],
+   [
+    "06-brum-hej-leoparden",
+    "Brum, brum! Hej, leoparden!",
+    "[playful] Brum, brum! Cześć, lamparciku!"
+   ],
+   [
+    "07-gamla-hoet",
+    "Oj! Titta på det gamla höet.",
+    "[surprised] Ojej! To sianko jest już stare."
+   ],
+   [
+    "08-vill-inte-ata",
+    "Hästen och åsnan vill inte äta det.",
+    "[warm] Konik i osiołek nie chcą go jeść."
+   ],
+   [
+    "09-stada-stallet",
+    "Ska du städa stallet, leoparden?",
+    "[curious] Posprzątasz stajnię, lamparciku?"
+   ],
+   [
+    "10-hur-lyfta",
+    "Hm … hur ska leoparden lyfta allt höet?",
+    "[curious] Hmm… czym podniesiemy tyle siana?"
+   ],
+   [
+    "11-langa-pinnar",
+    "Titta, kritan ritar något med långa pinnar. Vad blir det?",
+    "[curious] Patrz, kredka rysuje coś z długimi ząbkami. Co to będzie?"
+   ],
+   [
+    "12-en-hogaffel",
+    "En högaffel! Varsågod, leoparden.",
+    "[happy] Widły! Proszę, lamparciku."
+   ],
+   [
+    "13-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Dziękujemy, kredko!"
+   ],
+   [
+    "14-lyft-lyft",
+    "Lyft, lyft … i släpet!",
+    "[playful] Podnosimy… i hop, na przyczepę!"
+   ],
+   [
+    "16x-asnan-ater",
+    "Oj! Åsnan äter det gamla höet!",
+    "[surprised] Oj! Osiołek zjada stare sianko!"
+   ],
+   [
+    "17-nej-nej-asnan",
+    "Nej, nej, åsnan! Det är gammalt hö.",
+    "[playful] Nie, nie, osiołku! To stare sianko."
+   ],
+   [
+    "20-slapet-fullt",
+    "Nu är släpet fullt!",
+    "[happy] Przyczepa już pełna!"
+   ],
+   [
+    "20b-hasten-bajsade",
+    "Oj! Hästen bajsade!",
+    "[surprised] Ups! Konik zrobił kupkę!"
+   ],
+   [
+    "20c-ocksa-i-slapet",
+    "Det ska också i släpet.",
+    "[warm] Kupka też na przyczepę!"
+   ],
+   [
+    "22-stallet-rent",
+    "Nu är stallet rent!",
+    "[happy] Gotowe! Stajnia jest czysta!"
+   ],
+   [
+    "23-hungriga",
+    "Men hästen och åsnan är hungriga.",
+    "[warm] Ale konik i osiołek są głodne."
+   ],
+   [
+    "24-stort-fyrkantigt",
+    "Kritan ritar något stort och fyrkantigt. Vad blir det?",
+    "[curious] Kredka rysuje coś dużego i kwadratowego. Co to będzie?"
+   ],
+   [
+    "25-en-hobal",
+    "En höbal! Nytt hö till hästen och åsnan.",
+    "[happy] Kostka siana! Świeże sianko dla konika i osiołka."
+   ],
+   [
+    "27-lite-ho",
+    "Lite hö till hästen … och lite hö till åsnan!",
+    "[happy] Sianko dla konika… i sianko dla osiołka!"
+   ],
+   [
+    "28-mums-mums",
+    "Mums, mums! Nytt hö är gott.",
+    "[happy] Mniam, mniam! Świeże sianko jest pyszne."
+   ],
+   [
+    "30-rolig-dag",
+    "Åh, vilken rolig dag i stallet!",
+    "[warm] Och, jak fajnie było w stajni!"
+   ],
+   [
+    "31-kora-igen",
+    "Vad sa du, leoparden? Ska du köra traktorn igen?",
+    "[curious] Co mówisz, lamparciku? Znowu chcesz pojeździć traktorem?"
+   ],
+   [
+    "32-bra-ide",
+    "Ja, bra idé!",
+    "[happy] Tak, dobry pomysł!"
+   ],
+   [
+    "33-da-sager-vi-hej-da",
+    "Då säger vi hej då.",
+    "[warm] No to robimy pa, pa!"
+   ],
+   [
+    "34-hej-da-hasten-asnan",
+    "Hej då, hästen! Hej då, åsnan!",
+    "[warm] Pa, pa, koniku! Pa, pa, osiołku!"
+   ],
+   [
+    "35-hej-da-leoparden",
+    "Och hej då, leoparden! Vi ses!",
+    "[happy] Pa, pa, lamparciku! Do zobaczenia!"
+   ]
+  ],
+  "manusAt": "2026-12-24 20:11"
  }
 }
