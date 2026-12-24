@@ -1,14 +1,6 @@
 {
- "at": 1798152087,
+ "at": 1798152137,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "render",
-   "koad": 1798150946,
-   "start": 1798151121,
-   "slut": 1798151164,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinorna-gungar",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "avsnitt/103-vad-gor-djuren-i-boken/pl/rost.txt",
    "vad": "render",
    "koad": 1798151839,
-   "start": 1798152067
+   "start": 1798152067,
+   "slut": 1798152136,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
