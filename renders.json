@@ -1,14 +1,6 @@
 {
- "at": 1798088871,
+ "at": 1798088873,
  "jobb": [
-  {
-   "text": "dela060.sh",
-   "vad": "render",
-   "koad": 1798087979,
-   "start": 1798088009,
-   "slut": 1798088024,
-   "kod": 1
-  },
   {
    "text": "qa-uttal.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "de.mjs",
    "vad": "render",
    "koad": 1798088869,
-   "start": 1798088869
+   "start": 1798088869,
+   "slut": 1798088871,
+   "kod": 0
   }
  ]
 }
