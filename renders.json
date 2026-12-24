@@ -1,14 +1,6 @@
 {
- "at": 1798150950,
+ "at": 1798150973,
  "jobb": [
-  {
-   "text": "stillark.sh",
-   "vad": "render",
-   "koad": 1798150052,
-   "start": 1798150052,
-   "slut": 1798150113,
-   "kod": 0
-  },
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "render",
    "koad": 1798150895,
-   "start": 1798150911
+   "start": 1798150911,
+   "slut": 1798150970,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/pl/rost.txt",
