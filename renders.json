@@ -1,5 +1,5 @@
 {
- "at": 1798102904,
+ "at": 1798102906,
  "jobb": [
   {
    "text": "ord.sh",
@@ -60,14 +60,6 @@
    "koad": 1798100664,
    "start": 1798102019,
    "slut": 1798102131,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/022-kaninen-ater-frukost",
-   "vad": "render",
-   "koad": 1798101127,
-   "start": 1798101128,
-   "slut": 1798101279,
    "kod": 0
   },
   {
@@ -140,12 +132,15 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "render",
    "koad": 1798101719,
-   "start": 1798102895
+   "start": 1798102895,
+   "slut": 1798102904,
+   "kod": 0
   },
   {
    "text": "job1.sh",
    "vad": "render",
-   "koad": 1798101804
+   "koad": 1798101804,
+   "start": 1798102904
   },
   {
    "text": "verkstad.mjs",
