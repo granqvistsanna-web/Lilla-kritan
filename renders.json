@@ -1,5 +1,5 @@
 {
- "at": 1798141935,
+ "at": 1798141937,
  "jobb": [
   {
    "text": "rendera-flod.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/platser",
    "vad": "render",
-   "koad": 1798141800
+   "koad": 1798141800,
+   "start": 1798141935
   },
   {
    "text": "okänt jobb",
