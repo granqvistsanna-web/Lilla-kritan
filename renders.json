@@ -1,5 +1,5 @@
 {
- "at": 1798102494,
+ "at": 1798102593,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -34,11 +34,6 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798099778
-  },
-  {
-   "text": "djur.sh",
-   "vad": "render",
-   "koad": 1798099825
   },
   {
    "text": "ordtid.sh",
