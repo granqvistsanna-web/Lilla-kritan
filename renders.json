@@ -1,19 +1,11 @@
 {
- "at": 1798143535,
+ "at": 1798143625,
  "jobb": [
   {
    "text": "rendera-flod.sh",
    "vad": "render",
    "koad": 1798142514,
    "start": 1798142514
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-l-recept-3/abc-l-recept-3-en.mp4",
-   "vad": "render",
-   "koad": 1798143094,
-   "start": 1798143094,
-   "slut": 1798143100,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -131,7 +123,9 @@
    "text": "avsnitt/112-vad-gor-kaninen/rorelser/rorelser-prov.mp4",
    "vad": "render",
    "koad": 1798143528,
-   "start": 1798143529
+   "start": 1798143529,
+   "slut": 1798143624,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
