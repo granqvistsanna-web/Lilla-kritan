@@ -1,5 +1,5 @@
 {
- "at": 1798129738,
+ "at": 1798129842,
  "jobb": [
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-pl.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798128557,
    "start": 1798128738,
    "slut": 1798128753,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-en.mp4",
-   "vad": "render",
-   "koad": 1798128577,
-   "start": 1798128742,
-   "slut": 1798128747,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "produktion/da2/platser",
    "vad": "förhandsvisning",
    "koad": 1798129735,
-   "start": 1798129736
+   "start": 1798129736,
+   "slut": 1798129841,
+   "kod": 0
   }
  ]
 }
