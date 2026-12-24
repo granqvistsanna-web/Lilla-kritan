@@ -1,14 +1,6 @@
 {
- "at": 1798084405,
+ "at": 1798084435,
  "jobb": [
-  {
-   "text": "produktion/ljud-original/roster/",
-   "vad": "render",
-   "koad": 1798083089,
-   "start": 1798083089,
-   "slut": 1798083188,
-   "kod": 0
-  },
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "dela08.sh",
    "vad": "render",
    "koad": 1798083951,
-   "start": 1798084402
+   "start": 1798084402,
+   "slut": 1798084434,
+   "kod": 0
   },
   {
    "text": "avsnitt/053-leoparden-stadar/scener/sovrummet",
