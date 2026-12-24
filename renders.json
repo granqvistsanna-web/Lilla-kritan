@@ -1,5 +1,5 @@
 {
- "at": 1798148357,
+ "at": 1798148360,
  "jobb": [
   {
    "text": "produktion/da2/platser",
@@ -130,7 +130,8 @@
   {
    "text": "strip.mjs",
    "vad": "render",
-   "koad": 1798148344
+   "koad": 1798148344,
+   "start": 1798148359
   }
  ]
 }
