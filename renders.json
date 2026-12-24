@@ -1,5 +1,5 @@
 {
- "at": 1798115930,
+ "at": 1798116004,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -186,11 +186,6 @@
    "text": "film-ff2.sh",
    "vad": "sätter ihop",
    "koad": 1798115665
-  },
-  {
-   "text": "rendera-nalle-flod.sh",
-   "vad": "render",
-   "koad": 1798115725
   },
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/film/avsnitt-078-en.mp4",
