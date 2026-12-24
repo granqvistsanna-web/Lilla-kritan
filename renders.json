@@ -1,14 +1,6 @@
 {
- "at": 1798148661,
+ "at": 1798148683,
  "jobb": [
-  {
-   "text": "produktion/da2/platser",
-   "vad": "render",
-   "koad": 1798148232,
-   "start": 1798148232,
-   "slut": 1798148242,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "render",
    "koad": 1798148658,
-   "start": 1798148658
+   "start": 1798148658,
+   "slut": 1798148682,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar",
