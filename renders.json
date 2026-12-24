@@ -1,5 +1,5 @@
 {
- "at": 1798115808,
+ "at": 1798115881,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -186,11 +186,6 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798115495
-  },
-  {
-   "text": "produktion/da2/dinon-sitter-fast",
-   "vad": "förhandsvisning",
-   "koad": 1798115523
   },
   {
    "text": "film-ff2.sh",
